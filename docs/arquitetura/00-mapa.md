@@ -28,4 +28,4 @@ um mod nosso é montado e compilado?", vá para [[02-anatomia-de-um-mod]].
 | aprendizados | "essa ideia já tem resposta?" | [[../aprendizados/00-indice]] |
 | modpack | "esse mod conflita? o que muda se adicionar X?" | [[../modpack/00-catalogo]] |
 | lore | "o que é o mundo do Devils Den?" (somente leitura) | [[../lore/00-canone]] |
-| memória | "o que foi decidido, e por quê?" | `MEMORY.md` na pasta de memória do Claude Code |
+| memória | "o que foi decidido, e por quê?" | `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\`, fora do projeto. Link como [[fabric-1-20-1]], sem pasta, é memória |

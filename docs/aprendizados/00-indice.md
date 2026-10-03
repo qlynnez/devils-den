@@ -28,7 +28,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | se a proposta é do tipo… | leia |
 |---|---|
 | "vamos usar só um Java" / "o build reclamou do Java" | [[gradle-no-25-mod-no-17]] |
-| "copiei do tutorial/wiki e não compila" | [[yarn-nao-e-mojmap]] |
+| "copiei do tutorial/wiki e não compila" / "cannot find symbol" em Identifier, Registries ou Item.Settings | [[yarn-nao-e-mojmap]] |
+| "o método não existe" / exemplo que parece de outra versão | [[mcp-devolve-a-versao-mais-nova]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

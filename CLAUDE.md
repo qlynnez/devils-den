@@ -18,10 +18,11 @@ transcrição.
 | se a pergunta é sobre… | vá para | exemplo |
 |---|---|---|
 | uma IDEIA NOVA, ou "já tentamos isso?" | `docs/aprendizados/00-indice.md` | "e se a gente fizesse X?" |
+| código de modding que NÃO COMPILA, ou exemplo do MCP/tutorial | `docs/aprendizados/00-indice.md` (a busca reversa) | "copiei do wiki e deu erro" |
 | CONFLITO entre mods, ou o IMPACTO de mudar/adicionar algo | `docs/modpack/00-catalogo.md` | "esse mod briga com aquele?" |
 | como o ambiente e os mods funcionam hoje | `docs/arquitetura/00-mapa.md` | "como eu compilo um mod?" |
 | a HISTÓRIA do universo (somente leitura) | `docs/lore/00-canone.md` | "isso combina com a lore?" |
-| o que foi decidido, e por quê | a memória (`MEMORY.md`) | "por que Fabric e não NeoForge?" |
+| o que foi decidido, e por quê | a memória: `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\` (fora do projeto; os `[[links]]` sem pasta nos documentos apontam para lá) | "por que Fabric e não NeoForge?" |
 | como REGISTRAR algo novo | a seção "Como adicionar conhecimento" abaixo | "aprendi algo, onde escrevo?" |
 
 Não troque os acervos: a documentação descreve o presente, a memória guarda o porquê.

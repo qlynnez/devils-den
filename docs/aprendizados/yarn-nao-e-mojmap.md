@@ -35,6 +35,9 @@ Traduções **confirmadas pelo compilador** neste projeto:
 
 ## Os limites
 - Só as três linhas da tabela foram confirmadas pelo compilador. O resto é para conferir.
+- FabricItemSettings é uma classe da Fabric API, não um nome Yarn do jogo. O próprio tutorial diz
+  que ela deixou de ser usada a partir do 1.20.5. Se ela existe na Fabric API 0.92.12 para 1.20.1
+  **não foi testado**; Item.Properties funcionou e basta.
 - A partir do Minecraft 26.1 o jogo não é mais ofuscado e a documentação nova do Fabric usa os
   nomes da Mojang. Por isso a documentação 26.x se parece mais com o nosso código, mas a API
   mudou muito (ver [[mcp-devolve-a-versao-mais-nova]]).
