@@ -10,7 +10,8 @@ Comece aqui:
 - "o que está instalado e onde?" → [[01-ambiente]];
 - "como um mod é montado?" → [[02-anatomia-de-um-mod]];
 - "como compilo os mods do pack?" → [[04-os-mods-do-pack]];
-- "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]].
+- "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]];
+- "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]].
 
 | documento | responde |
 |---|---|
@@ -19,11 +20,14 @@ Comece aqui:
 | [[03-fontes-para-1-20-1]] | onde procurar como algo funciona **no 1.20.1**: o código do jogo gerado localmente, o MCP, a documentação online, em ordem de confiança |
 | [[04-os-mods-do-pack]] | o build com vários mods em `mods/`: versões, dependências entre os nossos mods, onde ficam os jars (fora do OneDrive) |
 | [[05-ferramentas-de-teste]] | o `devilsden_dev`: roteiro automático, mapa visto de cima, contagem e fotos, ou seja, como o agente "vê" o mundo |
+| [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água, o relevo, os 5 biomas, os blocos novos, as árvores mortas e o "nenhum mob comum" |
 
 ## Estado em 03/10/2026
 
-- **M0 (fundação) concluído:** `mods/` com núcleo, terra (ainda vazia) e as ferramentas de teste.
-  Ver [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
+- **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
+  [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
+- **M1 (o chão do mundo) feito, aguardando a aprovação do dono pelas fotos:** ver
+  [[06-o-chao-do-mundo]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

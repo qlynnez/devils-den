@@ -1,0 +1,6 @@
+# Amostra os biomas num raio de 8 km (sem gerar terreno) e salva o clima cru de cada ponto, para
+# acertar a proporção dos biomas fora do jogo. Usa o mundo do M1a (o clima só depende da semente).
+mundo teste_m1a 20261003
+comando dd biomas 8192 32 amplo
+esperar 40
+sair

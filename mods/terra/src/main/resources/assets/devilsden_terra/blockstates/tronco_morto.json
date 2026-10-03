@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "devilsden_terra:block/tronco_morto_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "devilsden_terra:block/tronco_morto"
+    },
+    "axis=z": {
+      "model": "devilsden_terra:block/tronco_morto_horizontal",
+      "x": 90
+    }
+  }
+}

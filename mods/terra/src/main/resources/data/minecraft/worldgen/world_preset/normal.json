@@ -1,0 +1,172 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "minecraft:overworld",
+      "generator": {
+        "type": "minecraft:noise",
+        "settings": "devilsden_terra:ermo",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "biomes": [
+            {
+              "biome": "devilsden_terra:leito_seco",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -2.0,
+                  -0.355
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "devilsden_terra:floresta_morta",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  0.048
+                ],
+                "humidity": [
+                  0.104,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.355,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "devilsden_terra:ermo_de_pedra",
+              "parameters": {
+                "temperature": [
+                  -2.0,
+                  0.048
+                ],
+                "humidity": [
+                  -2.0,
+                  0.104
+                ],
+                "continentalness": [
+                  -0.355,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "devilsden_terra:terras_vulcanicas",
+              "parameters": {
+                "temperature": [
+                  0.048,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.355,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  -0.206
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "devilsden_terra:deserto_queimado",
+              "parameters": {
+                "temperature": [
+                  0.048,
+                  2.0
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.355,
+                  2.0
+                ],
+                "erosion": [
+                  -0.206,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "minecraft:the_end": {
+      "type": "minecraft:the_end",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:the_end"
+        },
+        "settings": "minecraft:end"
+      }
+    },
+    "minecraft:the_nether": {
+      "type": "minecraft:the_nether",
+      "generator": {
+        "type": "minecraft:noise",
+        "biome_source": {
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
+        },
+        "settings": "minecraft:nether"
+      }
+    }
+  }
+}

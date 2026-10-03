@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_terra:block/areia_queimada"
+      },
+      {
+        "model": "devilsden_terra:block/areia_queimada",
+        "y": 90
+      },
+      {
+        "model": "devilsden_terra:block/areia_queimada",
+        "y": 180
+      },
+      {
+        "model": "devilsden_terra:block/areia_queimada",
+        "y": 270
+      }
+    ]
+  }
+}

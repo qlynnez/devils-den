@@ -101,7 +101,19 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
 - **Pronto quando:** gradlew.bat build passa com todos os jars, e uma rodada automática gera mapa,
   contagem e fotos de um mundo comum, que o agente lê.
 
-### M1 — O chão do mundo (Terra) · a fazer
+### M1 — O chão do mundo (Terra) · ✅ feito em 03/10/2026, aguardando a aprovação do dono
+- **Medido:**
+  - 0 blocos de água em 1.024×1.024 blocos, em três rodadas;
+  - os 5 biomas em proporção calibrada (35/24/17/16/8%), todos a até 544 m do início;
+  - 94% do chão entre Y 48 e 79;
+  - nenhum mob (só blocos caindo).
+- **Fotos para aprovar:** `docs/design/fotos/m1/prancha-m1.png`.
+- **Achados do marco:** o mundo pedia backup a cada abertura (resolvido no Terra), e os biomas no
+  chute deram 70% de ermo (agora são calibrados).
+- **Em aberto para o dono:** as manchas de granito, diorito e cobre na pedra do ermo (0,4% da
+  superfície); e se ele quer mais montanhas (hoje quase não há).
+- **Como funciona:** [[../arquitetura/06-o-chao-do-mundo]].
+- O plano original do marco, mantido como registro:
 - **Tipo de mundo Devils Den** como padrão da tela de criação e do servidor.
 - **Terreno:**
   - nível do mar no fundo do mundo, sem reservas de água subterrâneas, sem nascentes e sem

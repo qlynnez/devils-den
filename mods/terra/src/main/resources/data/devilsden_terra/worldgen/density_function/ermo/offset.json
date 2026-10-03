@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:add",
+  "argument1": -0.45,
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": 0.4,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": 0.45,
+      "argument2": "minecraft:overworld/offset"
+    }
+  }
+}

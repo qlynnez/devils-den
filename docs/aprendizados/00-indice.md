@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **6 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **8 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -22,6 +22,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-que-veio-depois-do-1-20-1]] | o que a documentação mostra do 1.20.5 em diante não existe no 1.20.1; conferir no código do jogo com `python lab/fonte_mc.py` | FORTE | fontes |
 | [[gerado-fora-do-onedrive]] | tudo que o build gera (build, cache, jogo de teste) fica em C:\Users\pedro\.devilsden-build; o código fica no OneDrive | FUNDAMENTAL | build |
 | [[getheight-do-chunk-ja-e-o-topo]] | ChunkAccess.getHeight devolve o bloco do topo; Level.getHeight devolve o ar acima (topo + 1) | ÚTIL | jogo |
+| [[biomas-proprios-viram-experimental]] | overworld com biomas próprios vira "experimental" (aviso + backup a cada abertura); o MundoEstavelMixin resolve | FORTE | jogo |
+| [[calibrar-biomas-pelo-clima-medido]] | a proporção dos biomas se acerta medindo o clima no jogo (/dd biomas) e calibrando, nunca no chute | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -38,6 +40,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "Unable to delete directory" / build que falha na segunda vez | [[gerado-fora-do-onedrive]] |
 | "vamos pôr o run/ ou o build/ na pasta do projeto" | [[gerado-fora-do-onedrive]] |
 | altura do chão errada por 1 / "ar" no topo / jogador dentro do chão | [[getheight-do-chunk-ja-e-o-topo]] |
+| "aparece aviso de configurações experimentais" / "pede backup ao abrir o mundo" | [[biomas-proprios-viram-experimental]] |
+| "quero mais (ou menos) deste bioma" / "o bioma está longe demais" | [[calibrar-biomas-pelo-clima-medido]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

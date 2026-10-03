@@ -1,0 +1,11 @@
+{
+	"generator.minecraft.normal": "Devils Den",
+	"biome.devilsden_terra.ermo_de_pedra": "Stone Wastes",
+	"biome.devilsden_terra.deserto_queimado": "Burnt Desert",
+	"biome.devilsden_terra.terras_vulcanicas": "Volcanic Lands",
+	"biome.devilsden_terra.leito_seco": "Dry Seabed",
+	"biome.devilsden_terra.floresta_morta": "Dead Forest",
+	"block.devilsden_terra.areia_queimada": "Burnt Sand",
+	"block.devilsden_terra.tronco_morto": "Dead Log",
+	"block.devilsden_terra.tabuas_mortas": "Dead Planks"
+}

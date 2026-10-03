@@ -1,0 +1,50 @@
+# M1c: fechamento do M1. Sem as manchas de pedra na superfície, com o mixin sem mobs comuns, e as
+# fotos para o dono aprovar: cada bioma visto do alto e na altura dos olhos.
+mundo teste_m1c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd mapa 512 m1c
+aguardar_arquivo saida/m1c/PRONTO 24000
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 45 30 50
+esperar 160
+foto m1c_ermo_de_pedra_alto
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 1 30 3
+esperar 120
+foto m1c_ermo_de_pedra_olhos
+comando dd ir_bioma devilsden_terra:deserto_queimado 45 30 50
+esperar 160
+foto m1c_deserto_queimado_alto
+comando dd ir_bioma devilsden_terra:deserto_queimado 1 30 3
+esperar 120
+foto m1c_deserto_queimado_olhos
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 45 30 50
+esperar 160
+foto m1c_terras_vulcanicas_alto
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 1 30 3
+esperar 120
+foto m1c_terras_vulcanicas_olhos
+comando dd ir_bioma devilsden_terra:leito_seco 45 30 50
+esperar 160
+foto m1c_leito_seco_alto
+comando dd ir_bioma devilsden_terra:leito_seco 1 30 3
+esperar 120
+foto m1c_leito_seco_olhos
+comando dd ir_bioma devilsden_terra:floresta_morta 45 30 50
+esperar 160
+foto m1c_floresta_morta_alto
+comando dd ir_bioma devilsden_terra:floresta_morta 1 30 3
+esperar 120
+foto m1c_floresta_morta_olhos
+# vitrine no chão do deserto: tronco morto (esq.), areia queimada (meio), tábuas mortas (dir.)
+comando dd ir_bioma devilsden_terra:deserto_queimado 0 0 25
+esperar 80
+comando execute at @s run setblock ~1 ~ ~3 devilsden_terra:tronco_morto
+comando execute at @s run setblock ~1 ~1 ~3 devilsden_terra:tronco_morto
+comando execute at @s run setblock ~0 ~ ~3 devilsden_terra:areia_queimada
+comando execute at @s run setblock ~0 ~1 ~3 devilsden_terra:tronco_morto[axis=x]
+comando execute at @s run setblock ~-1 ~ ~3 devilsden_terra:tabuas_mortas
+comando execute at @s run setblock ~-1 ~1 ~3 devilsden_terra:tabuas_mortas
+esperar 40
+foto m1c_vitrine
+sair

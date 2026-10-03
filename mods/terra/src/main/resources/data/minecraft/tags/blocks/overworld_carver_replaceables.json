@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:packed_mud",
+    "minecraft:clay"
+  ]
+}

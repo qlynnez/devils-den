@@ -97,6 +97,8 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/mcp_instala_mappings.mjs` | reinstala o banco Parchment do MCP sem o menu interativo | quando sair um release novo do MCP |
 | `lab/fonte_mc.py` | mostra ou procura no código do Minecraft 1.20.1 e da Fabric API, com nomes Mojmap | antes de usar qualquer classe ou método ([[03-fontes-para-1-20-1]]) |
 | `mods/dev/roteiros/*.txt` | roteiros prontos para o jogo de teste automático | a cada marco, para ver e medir o mundo ([[05-ferramentas-de-teste]]) |
+| `lab/gera_terra.py` | escreve todo o JSON de mundo do mod Terra (preset, terreno, relevo, biomas, árvores); `--calibrar` acha os limites dos biomas | ao mexer no mundo ([[06-o-chao-do-mundo]]) |
+| `lab/gera_texturas.py` | gera as texturas 16x16 por código; `--previa` salva uma prévia ampliada | ao criar ou mudar textura |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
 
 ## Onde quebra, e como se percebe

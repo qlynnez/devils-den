@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:mul",
+  "argument1": 0.3,
+  "argument2": "minecraft:overworld/jaggedness"
+}

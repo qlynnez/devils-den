@@ -1,0 +1,24 @@
+# M1a: o chão do mundo, primeira olhada. Terreno sem água e os 5 biomas, ainda com blocos do jogo
+# (a areia queimada e a madeira morta entram no M1b). Critério de pronto: docs/design/02-roteiro-capitulo-1.md.
+mundo teste_m1a 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd mapa 512 m1a
+aguardar_arquivo saida/m1a/PRONTO 24000
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 30 0 25
+esperar 200
+foto m1a_ermo_de_pedra
+comando dd ir_bioma devilsden_terra:deserto_queimado 30 0 25
+esperar 200
+foto m1a_deserto_queimado
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 30 0 25
+esperar 200
+foto m1a_terras_vulcanicas
+comando dd ir_bioma devilsden_terra:leito_seco 30 0 25
+esperar 200
+foto m1a_leito_seco
+comando dd ir_bioma devilsden_terra:floresta_morta 30 0 25
+esperar 200
+foto m1a_floresta_morta
+sair

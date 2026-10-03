@@ -43,6 +43,26 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
   - `PRONTO`, sempre por último.
 - `/dd ir X Z ALTURA YAW PITCH`: voa até a posição, ALTURA blocos acima do chão, olhando para onde
   pedir. Serve para posicionar a câmera das fotos.
+- `/dd ir_bioma BIOMA ALTURA YAW PITCH`: acha o bioma mais perto (a mesma busca do /locate biome) e
+  anda mais 48 blocos para dentro dele, para a foto não sair na borda. Mesmo assim, a câmera olhando
+  para o horizonte pega os vizinhos. Para o bioma ocupar o quadro, use ALTURA 45 e PITCH 50.
+- `/dd biomas RAIO PASSO NOME`: amostra os biomas num quadrado enorme **sem gerar terreno** e salva
+  em `saida/NOME/`:
+  - `biomas_amplo.png`, um pixel por amostra, com legenda, área e distância até o mais perto;
+  - `biomas_amplo.json`;
+  - `clima_amplo.csv`, o clima cru de cada ponto, que é o que calibra os biomas (python
+    lab/gera_terra.py --calibrar).
+  16×16 km a cada 32 blocos (262 mil pontos) leva cerca de 4 s.
+
+### Os roteiros prontos (mods/dev/roteiros/)
+
+| roteiro | para quê |
+|---|---|
+| m0-prova-das-ferramentas.txt | mundo comum: prova que as ferramentas funcionam |
+| m1a-terreno-e-biomas.txt | primeira olhada no terreno e nos biomas |
+| biomas-amplo.txt | só a amostra de 16×16 km, para calibrar |
+| m1b-blocos-e-arvores.txt | biomas calibrados, blocos novos, árvores e vitrine |
+| m1c-fechamento.txt | fotos de cada bioma do alto e na altura dos olhos, e a vitrine no chão |
 
 ### Os cuidados que já estão no código
 - **Tela de acessibilidade e pausa automática.** O executor desliga a tela de acessibilidade da

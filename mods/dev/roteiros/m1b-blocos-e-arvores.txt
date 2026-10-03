@@ -1,0 +1,41 @@
+# M1b: biomas na proporção calibrada, areia queimada, lama seca no leito seco, árvores mortas.
+# Mundo novo (o terreno mudou), mesma semente do M1a para comparar.
+mundo teste_m1b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd mapa 512 m1b
+aguardar_arquivo saida/m1b/PRONTO 24000
+comando dd biomas 8192 32 m1b
+# fotos mais do alto e olhando para baixo: o bioma ocupa o quadro (no M1a a câmera pegava o vizinho)
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 45 30 50
+esperar 200
+foto m1b_ermo_de_pedra
+comando dd ir_bioma devilsden_terra:deserto_queimado 45 30 50
+esperar 200
+foto m1b_deserto_queimado
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 45 30 50
+esperar 200
+foto m1b_terras_vulcanicas
+comando dd ir_bioma devilsden_terra:leito_seco 45 30 50
+esperar 200
+foto m1b_leito_seco
+comando dd ir_bioma devilsden_terra:floresta_morta 45 30 50
+esperar 200
+foto m1b_floresta_morta
+# de perto, na altura de uma pessoa: as árvores mortas
+comando dd ir_bioma devilsden_terra:floresta_morta 2 0 5
+esperar 160
+foto m1b_floresta_de_perto
+# vitrine dos blocos novos, no céu, para ver as texturas sem nada em volta
+comando dd ir 0 0 120 0 15
+esperar 60
+comando execute at @s run fill ~-2 ~-1 ~4 ~2 ~-1 ~6 devilsden_terra:areia_queimada
+comando execute at @s run setblock ~-1 ~ ~5 devilsden_terra:tronco_morto
+comando execute at @s run setblock ~-1 ~1 ~5 devilsden_terra:tronco_morto
+comando execute at @s run setblock ~0 ~ ~5 devilsden_terra:tronco_morto[axis=x]
+comando execute at @s run setblock ~1 ~ ~5 devilsden_terra:tabuas_mortas
+comando execute at @s run setblock ~1 ~1 ~5 devilsden_terra:tabuas_mortas
+esperar 40
+foto m1b_vitrine
+sair

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "devilsden_terra:tronco_morto"
+    }
+  ],
+  "result": {
+    "item": "devilsden_terra:tabuas_mortas",
+    "count": 4
+  }
+}

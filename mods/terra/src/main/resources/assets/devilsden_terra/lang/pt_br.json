@@ -1,2 +1,11 @@
 {
+	"generator.minecraft.normal": "Devils Den",
+	"biome.devilsden_terra.ermo_de_pedra": "Ermo de Pedra",
+	"biome.devilsden_terra.deserto_queimado": "Deserto Queimado",
+	"biome.devilsden_terra.terras_vulcanicas": "Terras Vulcânicas",
+	"biome.devilsden_terra.leito_seco": "Leito Seco",
+	"biome.devilsden_terra.floresta_morta": "Floresta Morta",
+	"block.devilsden_terra.areia_queimada": "Areia Queimada",
+	"block.devilsden_terra.tronco_morto": "Tronco Morto",
+	"block.devilsden_terra.tabuas_mortas": "Tábuas Mortas"
 }
