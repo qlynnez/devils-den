@@ -41,6 +41,14 @@ class RoteiroTest {
 	}
 
 	@Test
+	void distanciaVaiDeDoisATrintaEDoisChunks() {
+		assertEquals(32, Roteiro.ler(List.of("distancia 32")).get(0).inteiro(0));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("distancia 64")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("distancia 1")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("distancia longe")));
+	}
+
+	@Test
 	void sementeNegativaFunciona() {
 		assertEquals(-42L, Roteiro.ler(List.of("mundo x -42")).get(0).longo(1));
 	}

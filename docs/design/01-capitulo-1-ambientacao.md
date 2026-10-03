@@ -120,6 +120,44 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
 - **Depois, sem prioridade:** um brainstorm de blocos novos que façam sentido para o jogo. A areia
   queimada "foi apenas uma sugestão" dele.
 
+## O bioma vulcânico e a nova proporção (pedido de 03/10/2026, depois do M1d)
+
+**O bioma vulcânico vira o mais raro do jogo**, com "eventos específicos para ele" depois:
+- Cada um ocupa "no mínimo, uma área de aproximadamente mil blocos quadrados (cerca de um
+  quilômetro)". O agente leu como uma região de cerca de 1 km de diâmetro.
+- **Crateras** "pequenas e médias em formato circular, com lava no interior". Elas devem
+  "provocar efeitos de erupção ocasionalmente, mas sem espalhar lava por todo o bioma; a lava
+  deve desaparecer eventualmente".
+- **Fogo verde** "em pontos específicos", porque "será fogo queimando material radioativo".
+- No centro, "um vulcão de cerca de cem blocos de altura, formando uma terra vulcânica
+  radioativa". É a "assinatura do bioma": quem achar o bioma vê o vulcão.
+- "Adicione o fogo verde e a lógica completa do bioma vulcânico, incluindo recursos visuais
+  específicos."
+
+**A proporção dos biomas** ("não precisamos dividir os biomas em porcentagens iguais"):
+- O raciocínio do dono:
+  - o ermo de pedra "equivale ao deserto queimado, mudando apenas o bloco";
+  - o leito seco e a floresta morta "são semelhantes", e a diferença está nas árvores e nas
+    depressões do solo.
+- A distribuição pedida:
+
+| bioma | parte do mapa |
+|---|---|
+| Leito Seco | 40%, o mais comum |
+| Deserto Queimado e Ermo de Pedra | 40% juntos, em partes parecidas |
+| Floresta Morta | 15%: "menos frequente, pois tem árvores", e ajuda o jogador a achar madeira |
+| Terras Vulcânicas | 5%: "extremamente raras" |
+
+**As outras respostas, no mesmo dia:**
+- Espinhos e crateras do leito seco: "está ótimo; podemos deixar assim".
+- Os líquidos: "também podem permanecer desse jeito, tudo certo". Isso vale para as decisões do
+  agente: cores, sem fonte infinita, baldes e raridades.
+- **Minérios:** "remova todas" as manchas do ermo e, "por enquanto, elimine 100% dos minérios do
+  jogo; depois explicarei a lógica que usaremos para inserir minério no mod".
+- **Montanhas:** "devem permanecer como estão", porque virão cidades, estruturas e decoração. A
+  exceção é o vulcão.
+- **Depois disso, o M2** (atmosfera e clima).
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

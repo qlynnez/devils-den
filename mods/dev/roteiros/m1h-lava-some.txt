@@ -1,0 +1,22 @@
+# M1h: a lava das erupções some sozinha? Abre o mundo do m1h-vulcao (teste_m1h2), força a erupção de
+# uma cratera e conta a lava passageira em volta (o campo "fluidos" do contagem.json) logo depois e
+# 5 minutos depois, com o tick aleatório do jogo no normal (randomTickSpeed 3).
+mundo teste_m1h2 20261003
+comando gamerule doDaylightCycle false
+comando time set noon
+comando dd ir_vulcao 250 0 0
+sincronizar 2000
+comando dd ir_bloco devilsden_terra:respiradouro 10 14 0 35
+sincronizar 4000
+esperar 100
+comando dd erupcao 48
+sincronizar 2000
+esperar 100
+comando dd mapa 48 lava_t0
+aguardar_arquivo saida/lava_t0/PRONTO 2400
+foto m1h_lava_t0
+esperar 6000
+comando dd mapa 48 lava_t5
+aguardar_arquivo saida/lava_t5/PRONTO 2400
+foto m1h_lava_t5
+sair

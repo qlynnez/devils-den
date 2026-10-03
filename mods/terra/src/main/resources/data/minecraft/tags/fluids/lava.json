@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "devilsden_terra:magma_radioativo",
-    "devilsden_terra:magma_radioativo_corrente"
+    "devilsden_terra:magma_radioativo_corrente",
+    "devilsden_terra:lava_passageira",
+    "devilsden_terra:lava_passageira_corrente"
   ]
 }

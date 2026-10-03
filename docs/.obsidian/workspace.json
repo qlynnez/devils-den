@@ -11,14 +11,10 @@
             "id": "16c925dd87baf379",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "arquitetura/01-ambiente.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "01-ambiente"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Visualização em gráfico"
             }
           }
         ]
@@ -187,6 +183,7 @@
   },
   "active": "16c925dd87baf379",
   "lastOpenFiles": [
+    "arquitetura/01-ambiente.md",
     "arquitetura/06-o-chao-do-mundo.md",
     "design/fotos/m1/prancha-m1.png",
     "design/fotos/m1/biomas_16km.png",

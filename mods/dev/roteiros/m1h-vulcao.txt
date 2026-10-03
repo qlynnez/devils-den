@@ -1,0 +1,63 @@
+# M1h: o bioma vulcânico (o mais raro, ~1 km, vulcão de 100 blocos no centro, crateras de lava,
+# fogo verde, erupções), a proporção nova dos biomas (leito 40, deserto 20, ermo 20, floresta 15,
+# vulcânico 5) e o mundo sem minérios. Pedido do dono de 03/10/2026.
+mundo teste_m1h2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+# 1. A proporção: 32 x 32 km de biomas, sem gerar terreno (o clima cru vai para o CSV).
+comando dd biomas 16384 32 m1h
+sincronizar 6000
+# 2. O vulcão mais perto: mapa de 1,2 km em volta do centro (blocos, biomas e a contagem dos minérios).
+comando dd ir_vulcao 0 120 90
+sincronizar 2000
+comando dd mapa 600 m1h_vulcao
+aguardar_arquivo saida/m1h_vulcao/PRONTO 36000
+# 3. As fotos. De longe, a "assinatura" do bioma: o vulcão no horizonte, com a fumaça.
+distancia 32
+comando dd ir_vulcao 420 40 2
+sincronizar 4000
+esperar 600
+foto m1h_assinatura
+comando dd ir_vulcao 260 140 30
+sincronizar 2000
+esperar 300
+foto m1h_vulcao_alto
+# a caldeira, de perto: magma radioativo, borda de escória e fogo verde
+comando dd ir_vulcao 24 22 50
+sincronizar 2000
+esperar 160
+foto m1h_caldeira
+# uma cratera de lava, longe do topo, vista de lado (a câmera recua para enquadrar)
+comando dd ir_vulcao 250 0 0
+sincronizar 2000
+comando dd ir_bloco devilsden_terra:respiradouro 10 14 0 35
+sincronizar 4000
+esperar 160
+foto m1h_cratera
+# a erupção da mesma cratera: logo depois do estouro e, 3 s depois, a lava passageira no chão
+comando dd erupcao 48
+sincronizar 2000
+esperar 6
+foto m1h_erupcao
+esperar 60
+foto m1h_erupcao_depois
+# o fogo verde, de dia e de noite
+comando dd ir_bloco devilsden_terra:fogo_radioativo 10 3 30 30
+sincronizar 4000
+esperar 160
+foto m1h_fogo_verde
+comando time set midnight
+esperar 60
+foto m1h_fogo_verde_noite
+comando time set noon
+# a erupção grande, da caldeira, vista da encosta
+comando dd ir_vulcao 70 30 20
+sincronizar 2000
+esperar 200
+comando dd erupcao_vulcao
+sincronizar 2000
+esperar 10
+foto m1h_erupcao_caldeira
+distancia 12
+sair

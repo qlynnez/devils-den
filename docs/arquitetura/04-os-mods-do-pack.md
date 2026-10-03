@@ -13,12 +13,12 @@ jar, e o `dev` abre o jogo de teste com todos juntos. A lista de mods planejados
 conversam estão em [[../design/02-roteiro-capitulo-1]]. O molde de mod sozinho continua sendo o
 `lab/mod-teste/` ([[02-anatomia-de-um-mod]]).
 
-Estado em 03/10/2026 (fim do M0):
+Estado em 03/10/2026 (M1h):
 
 | subprojeto | mod (id) | o que tem hoje |
 |---|---|---|
 | `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log |
-| `mods/terra` | devilsden_terra | só carrega; o conteúdo chega no M1 |
+| `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas e o vulcão ([[06-o-chao-do-mundo]]) |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** |
 
 ## Como funciona

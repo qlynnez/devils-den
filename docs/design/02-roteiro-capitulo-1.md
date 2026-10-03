@@ -171,6 +171,35 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
 - **Também pendente:** o brainstorm de blocos novos, sem prioridade.
 - **Como funciona:** [[../arquitetura/06-o-chao-do-mundo]].
 
+### M1h — O vulcão, a proporção nova e o mundo sem minérios · ✅ feito em 03/10/2026, aguardando o retorno do dono
+- **O pedido:** [[01-capitulo-1-ambientacao]], seção "O bioma vulcânico e a nova proporção". Ele
+  respondeu às perguntas do M1d:
+  - espinhos, crateras e líquidos ficam como estão;
+  - os minérios saem todos;
+  - as montanhas ficam como estão, exceto o vulcão;
+  - o tamanho dos biomas virou a escala de raridade.
+- **Feito:**
+  - o bioma vulcânico por geometria: um vulcão por quadrado de 4 km, região de ~1 km, cone de 100
+    blocos;
+  - a caldeira de magma radioativo;
+  - crateras de lava com erupções (bombas e lava passageira que some);
+  - o fogo verde sobre a escória radioativa e a coluna de fumaça;
+  - a proporção nova, calibrada;
+  - zero minério.
+- **Medido:**
+  - biomas em 33×33 km: leito 41,6%, deserto 20,2%, ermo 18,8%, floresta 14,3%, vulcânico 5,1%
+    (pedido: 40/20/20/15/5);
+  - região vulcânica atravessada em 896 blocos (mediana);
+  - topo do vulcão em Y 172, com o chão em volta na média Y 77;
+  - 124 crateras por vulcão;
+  - 0 minério, 0 água comum e 0 mobs em 1.200×1.200 blocos.
+- **Fotos:** `docs/design/fotos/m1h/prancha-m1h.png`.
+- **Para o dono decidir:**
+  - o Nether ainda tem minérios (quartzo, ouro, detritos antigos): tirar também?
+  - a frequência das erupções e do fogo verde, pelas fotos;
+  - os "eventos específicos" do vulcão (o dono pediu para depois).
+- **Pendente do M1d:** o brainstorm de blocos novos, sem prioridade.
+
 ### M2 — Atmosfera e clima · a fazer (escolhido pelo dono como o próximo depois do M1)
 - Neblina densa com a cor do bioma; partículas de poeira e cinza; sons de ambiente.
 - Nunca chove. A neve do inverno chega no M6.

@@ -31,6 +31,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | aguardar_arquivo CAMINHO TICKS | espera um arquivo aparecer (o PRONTO do mapa) |
 | foto NOME | foto sem a interface, em screenshots/NOME.png |
 | sincronizar TICKS | espera o servidor terminar todos os comandos já enviados (no máximo TICKS) |
+| distancia CHUNKS | a distância de visão do jogo (2 a 32). Foto de longe pede 32; volte a 12 antes de sair |
 | sair | fecha o mundo e o jogo |
 
 ### Os comandos do jogo
@@ -72,6 +73,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m1e-ajustes.txt | biomas com 1/3 do tamanho; fotos das poças raras, com `sincronizar` |
 | m1f-leito-seco.txt | espinho de rocha e cratera postos na frente da câmera com `/dd colocar` |
 | m1g-ermo-sem-lajotas.txt | o ermo sem a Pedra Lisa: fotos com `/dd ir` no ponto exato das do M1e (antes e depois), e o mapa que mede a mistura |
+| m1h-vulcao.txt | o bioma vulcânico: biomas em 32×32 km, mapa de 1,2 km do vulcão (minérios, crateras), fotos de longe, da caldeira, de uma cratera, de erupções e do fogo verde de dia e de noite |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -88,6 +90,16 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 - **No contagem.json, desde o M1d:**
   - `fluidos`: cada fluido pelo nome; a "água" é só a comum;
   - `topo_por_bioma`: os 8 blocos de topo mais comuns em cada bioma, em %.
+
+### Os comandos do vulcão (desde o M1h)
+- `/dd ir_vulcao DISTANCIA ALTURA PITCH`: põe a câmera DISTANCIA blocos ao sul do centro do vulcão
+  mais perto, olhando para ele (norte). Com distância 0, fica em cima da caldeira. Escreve o
+  centro no log.
+- `/dd ir_bloco BLOCO RAIO_CHUNKS ALTURA YAW PITCH`: como o ir_fluido, mas para um bloco (o
+  respiradouro de uma cratera, o fogo radioativo). Com pitch abaixo de 60, a câmera recua para o
+  achado ficar no meio da foto.
+- `/dd erupcao RAIO`: força a erupção do respiradouro mais perto, nos chunks carregados.
+- `/dd erupcao_vulcao`: força a erupção grande da caldeira do vulcão mais perto.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
@@ -126,7 +138,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste:** RoteiroTest (7 casos) e CoresTest (6 casos). Mudou o formato do
+- **Lógica pura tem teste:** RoteiroTest (8 casos) e CoresTest (6 casos); no Terra, VulcoesTest
+  (6 casos: tamanho, raridade e altura do vulcão). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 

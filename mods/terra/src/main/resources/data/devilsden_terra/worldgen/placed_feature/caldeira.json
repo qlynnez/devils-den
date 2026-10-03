@@ -1,0 +1,8 @@
+{
+  "feature": "devilsden_terra:caldeira",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

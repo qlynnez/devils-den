@@ -2,12 +2,14 @@ package com.devilsden.terra.client;
 
 import com.devilsden.terra.DevilsDenTerra;
 import com.devilsden.terra.fluido.FluidosTerra;
+import com.devilsden.terra.vulcao.BlocosVulcao;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Como os líquidos do ermo aparecem na tela.
@@ -32,5 +34,10 @@ public class DevilsDenTerraClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(),
 				FluidosTerra.AGUA_CONTAMINADA, FluidosTerra.AGUA_CONTAMINADA_CORRENTE,
 				FluidosTerra.AGUA_RADIOATIVA, FluidosTerra.AGUA_RADIOATIVA_CORRENTE);
+		// A lava passageira é lava: usa a textura da lava do jogo, referenciada pelo nome.
+		FluidRenderHandlerRegistry.INSTANCE.register(FluidosTerra.LAVA_PASSAGEIRA, FluidosTerra.LAVA_PASSAGEIRA_CORRENTE,
+				new SimpleFluidRenderHandler(new ResourceLocation("minecraft", "block/lava_still"), new ResourceLocation("minecraft", "block/lava_flow")));
+		// O fogo verde tem partes transparentes, como o fogo do jogo.
+		BlockRenderLayerMap.INSTANCE.putBlock(BlocosVulcao.FOGO_RADIOATIVO, RenderType.cutout());
 	}
 }

@@ -170,6 +170,11 @@ public final class ExecutorRoteiro {
 			}
 			case "foto" -> this.foto(mc, passo);
 			case "sincronizar" -> this.sincronizar(mc, passo);
+			case "distancia" -> {
+				// No mundo de um jogador, o servidor manda os chunks até a distância de visão do cliente.
+				mc.options.renderDistance().set(passo.inteiro(0));
+				this.avancar(passo);
+			}
 			case "sair" -> this.sair(mc);
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}

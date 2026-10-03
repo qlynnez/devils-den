@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "forca=1": {
+      "model": "devilsden_terra:block/respiradouro"
+    },
+    "forca=2": {
+      "model": "devilsden_terra:block/respiradouro"
+    },
+    "forca=3": {
+      "model": "devilsden_terra:block/respiradouro"
+    }
+  }
+}

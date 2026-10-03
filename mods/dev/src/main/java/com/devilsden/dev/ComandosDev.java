@@ -7,6 +7,11 @@ import java.util.function.Predicate;
 
 import com.devilsden.dev.mapa.AmostraBiomas;
 import com.devilsden.dev.mapa.TarefaMapa;
+import com.devilsden.terra.vulcao.BlocosVulcao;
+import com.devilsden.terra.vulcao.Erupcao;
+import com.devilsden.terra.vulcao.Respiradouro;
+import com.devilsden.terra.vulcao.SalDosVulcoes;
+import com.devilsden.terra.vulcao.Vulcoes;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.datafixers.util.Pair;
@@ -26,6 +31,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.material.Fluid;
@@ -39,7 +47,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <pre>
  * /dd mapa &lt;raio&gt; &lt;nome&gt;                     mapa + contagem de um quadrado em volta de quem chamou
  * /dd ir &lt;x&gt; &lt;z&gt; &lt;altura&gt; &lt;yaw&gt; &lt;pitch&gt;    voa até (x, z), "altura" blocos acima do chão, olhando para onde pedir
+ * /dd ir_vulcao &lt;distancia&gt; &lt;altura&gt; &lt;pitch&gt;   câmera ao sul do vulcão mais perto, olhando para ele
+ * /dd erupcao &lt;raio&gt; · /dd erupcao_vulcao        força a erupção de uma cratera perto, ou da caldeira
  * </pre>
+ * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco) estão em docs/arquitetura/05-ferramentas-de-teste.md.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -75,7 +86,21 @@ public final class ComandosDev {
 										.then(camera(ComandosDev::irFluido)))))
 				.then(Commands.literal("ir_bioma")
 						.then(Commands.argument("bioma", ResourceLocationArgument.id())
-								.then(camera(ComandosDev::irBioma)))));
+								.then(camera(ComandosDev::irBioma))))
+				.then(Commands.literal("ir_bloco")
+						.then(Commands.argument("bloco", ResourceLocationArgument.id())
+								.then(Commands.argument("raio_chunks", IntegerArgumentType.integer(1, 64))
+										.then(camera(ComandosDev::irBloco)))))
+				.then(Commands.literal("ir_vulcao")
+						.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 1000))
+								.then(Commands.argument("altura", IntegerArgumentType.integer(0, 300))
+										.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
+												.executes(ComandosDev::irVulcao)))))
+				.then(Commands.literal("erupcao")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(1, 128))
+								.executes(ComandosDev::erupcao)))
+				.then(Commands.literal("erupcao_vulcao")
+						.executes(ComandosDev::erupcaoVulcao)));
 	}
 
 	/** Os três argumentos de câmera comuns a ir e ir_bioma: altura acima do chão, yaw e pitch. */
@@ -218,7 +243,8 @@ public final class ComandosDev {
 					if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
 						continue;
 					}
-					BlockPos achado = procurarNoChunk(level.getChunk((inicio.getX() >> 4) + dx, (inicio.getZ() >> 4) + dz), alvo);
+					BlockPos achado = procurarNoChunk(level.getChunk((inicio.getX() >> 4) + dx, (inicio.getZ() >> 4) + dz),
+							estado -> estado.getFluidState().getType().isSame(alvo));
 					if (achado != null) {
 						voar(ctx, achado.getX(), achado.getZ());
 						fonte.sendSuccess(() -> Component.literal("[dd] " + id + " em (" + achado.getX() + ", " + achado.getY() + ", " + achado.getZ() + ")"), false);
@@ -231,18 +257,19 @@ public final class ComandosDev {
 		return 0;
 	}
 
-	private static BlockPos procurarNoChunk(LevelChunk chunk, Fluid alvo) {
+	/** O primeiro bloco que satisfaz 'procurado' no chunk, de cima para baixo. */
+	private static BlockPos procurarNoChunk(LevelChunk chunk, Predicate<BlockState> procurado) {
 		LevelChunkSection[] secoes = chunk.getSections();
 		for (int s = secoes.length - 1; s >= 0; s--) {
 			LevelChunkSection secao = secoes[s];
-			if (secao.hasOnlyAir() || !secao.getStates().maybeHas(estado -> estado.getFluidState().getType().isSame(alvo))) {
+			if (secao.hasOnlyAir() || !secao.getStates().maybeHas(procurado)) {
 				continue;
 			}
 			int y0 = (chunk.getMinSection() + s) << 4;
 			for (int y = 15; y >= 0; y--) {
 				for (int z = 0; z < 16; z++) {
 					for (int x = 0; x < 16; x++) {
-						if (secao.getBlockState(x, y, z).getFluidState().getType().isSame(alvo)) {
+						if (procurado.test(secao.getBlockState(x, y, z))) {
 							return new BlockPos(chunk.getPos().getMinBlockX() + x, y0 + y, chunk.getPos().getMinBlockZ() + z);
 						}
 					}
@@ -252,15 +279,153 @@ public final class ComandosDev {
 		return null;
 	}
 
-	private static void voar(CommandContext<CommandSourceStack> ctx, int x, int z) throws CommandSyntaxException {
+	/**
+	 * Como o ir_fluido, mas para um bloco (o fogo radioativo, o respiradouro de uma cratera): anel por
+	 * anel a partir de quem chamou. A câmera fica ALTURA blocos acima do chão do achado e, com pitch
+	 * abaixo de 60, recua para trás o bastante para o achado ficar no meio da foto.
+	 */
+	private static int irBloco(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		CommandSourceStack fonte = ctx.getSource();
+		ServerLevel level = fonte.getLevel();
+		ResourceLocation id = ResourceLocationArgument.getId(ctx, "bloco");
+		Block alvo = BuiltInRegistries.BLOCK.get(id);
+		if (alvo == Blocks.AIR) {
+			fonte.sendFailure(Component.literal("[dd] bloco desconhecido: " + id));
+			return 0;
+		}
+		int raio = IntegerArgumentType.getInteger(ctx, "raio_chunks");
+		BlockPos inicio = BlockPos.containing(fonte.getPosition());
+		for (int r = 0; r <= raio; r++) {
+			for (int dx = -r; dx <= r; dx++) {
+				for (int dz = -r; dz <= r; dz++) {
+					if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+						continue;
+					}
+					BlockPos achado = procurarNoChunk(level.getChunk((inicio.getX() >> 4) + dx, (inicio.getZ() >> 4) + dz), estado -> estado.is(alvo));
+					if (achado != null) {
+						voarOlhando(fonte.getPlayerOrException(), achado.getX(), achado.getZ(), IntegerArgumentType.getInteger(ctx, "altura"),
+								FloatArgumentType.getFloat(ctx, "yaw"), FloatArgumentType.getFloat(ctx, "pitch"));
+						fonte.sendSuccess(() -> Component.literal("[dd] " + id + " em (" + achado.getX() + ", " + achado.getY() + ", " + achado.getZ() + ")"), false);
+						return 1;
+					}
+				}
+			}
+		}
+		fonte.sendFailure(Component.literal("[dd] nenhum " + id + " a até " + raio + " chunks"));
+		return 0;
+	}
+
+	/**
+	 * Põe a câmera DISTANCIA blocos ao sul do centro do vulcão mais perto, ALTURA blocos acima do chão,
+	 * olhando para o norte (para o vulcão). Com distância 0, fica em cima da caldeira.
+	 */
+	private static int irVulcao(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		Vulcoes.Centro vulcao = Vulcoes.maisPerto(SalDosVulcoes.de(level), jogador.getBlockX(), jogador.getBlockZ());
+		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		voarPara(jogador, vulcao.x(), vulcao.z() + distancia, IntegerArgumentType.getInteger(ctx, "altura"), 180.0F,
+				FloatArgumentType.getFloat(ctx, "pitch"));
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] vulcão em (" + vulcao.x() + ", " + vulcao.z() + ")"), false);
+		return 1;
+	}
+
+	/** Força a erupção do respiradouro mais perto de quem chamou, a até RAIO blocos (chunks carregados). */
+	private static int erupcao(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		BlockPos perto = null;
+		double menor = Double.MAX_VALUE;
+		int cx = jogador.getBlockX() >> 4;
+		int cz = jogador.getBlockZ() >> 4;
+		int r = (raio >> 4) + 1;
+		for (int dx = -r; dx <= r; dx++) {
+			for (int dz = -r; dz <= r; dz++) {
+				LevelChunk chunk = level.getChunk(cx + dx, cz + dz);
+				LevelChunkSection[] secoes = chunk.getSections();
+				for (int s = 0; s < secoes.length; s++) {
+					if (secoes[s].hasOnlyAir() || !secoes[s].getStates().maybeHas(estado -> estado.is(BlocosVulcao.RESPIRADOURO))) {
+						continue;
+					}
+					int y0 = (chunk.getMinSection() + s) << 4;
+					for (int y = 0; y < 16; y++) {
+						for (int z = 0; z < 16; z++) {
+							for (int x = 0; x < 16; x++) {
+								if (secoes[s].getBlockState(x, y, z).is(BlocosVulcao.RESPIRADOURO)) {
+									BlockPos pos = new BlockPos(chunk.getPos().getMinBlockX() + x, y0 + y, chunk.getPos().getMinBlockZ() + z);
+									double d = pos.distSqr(jogador.blockPosition());
+									if (d < menor && Math.sqrt(d) <= raio + 64) {
+										menor = d;
+										perto = pos;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		if (perto == null) {
+			ctx.getSource().sendFailure(Component.literal("[dd] nenhum respiradouro a até " + raio + " blocos"));
+			return 0;
+		}
+		BlockPos achado = perto;
+		Erupcao.erupcao(level, achado, level.getBlockState(achado).getValue(Respiradouro.FORCA), level.getRandom());
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] erupção em (" + achado.getX() + ", " + achado.getY() + ", " + achado.getZ() + ")"), false);
+		return 1;
+	}
+
+	/** Força a erupção grande da caldeira do vulcão mais perto (procura o respiradouro na coluna do centro). */
+	private static int erupcaoVulcao(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		Vulcoes.Centro vulcao = Vulcoes.maisPerto(SalDosVulcoes.de(level), jogador.getBlockX(), jogador.getBlockZ());
+		LevelChunk chunk = level.getChunk(vulcao.x() >> 4, vulcao.z() >> 4);
+		for (int y = level.getMaxBuildHeight() - 1; y >= level.getMinBuildHeight(); y--) {
+			BlockPos pos = new BlockPos(vulcao.x(), y, vulcao.z());
+			if (chunk.getBlockState(pos).is(BlocosVulcao.RESPIRADOURO)) {
+				Erupcao.erupcao(level, pos, chunk.getBlockState(pos).getValue(Respiradouro.FORCA), level.getRandom());
+				ctx.getSource().sendSuccess(() -> Component.literal("[dd] erupção da caldeira em (" + pos.getX() + ", " + pos.getY() + ", " + pos.getZ() + ")"), false);
+				return 1;
+			}
+		}
+		ctx.getSource().sendFailure(Component.literal("[dd] a caldeira em (" + vulcao.x() + ", " + vulcao.z() + ") não tem respiradouro"));
+		return 0;
+	}
+
+	private static void voar(CommandContext<CommandSourceStack> ctx, int x, int z) throws CommandSyntaxException {
+		voarPara(ctx.getSource().getPlayerOrException(), x, z, IntegerArgumentType.getInteger(ctx, "altura"),
+				FloatArgumentType.getFloat(ctx, "yaw"), FloatArgumentType.getFloat(ctx, "pitch"));
+	}
+
+	/** Como voarPara, mas recuando na direção contrária ao olhar, para (x, z) ficar no meio da foto. */
+	private static void voarOlhando(ServerPlayer jogador, int x, int z, int altura, float yaw, float pitch) {
+		if (pitch >= 60) {
+			voarPara(jogador, x, z, altura, yaw, pitch);
+			return;
+		}
+		ServerLevel level = jogador.serverLevel();
+		int topo = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
+		// os olhos ficam 1,6 acima dos pés; yaw 0 olha para +z, então a câmera vai para -z do alvo
+		double recuo = (altura + 1.6) / Math.tan(Math.toRadians(Math.max(pitch, 5.0F)));
+		double r = Math.toRadians(yaw);
+		double cx = x + 0.5 + Math.sin(r) * recuo;
+		double cz = z + 0.5 - Math.cos(r) * recuo;
+		int bx = (int) Math.floor(cx);
+		int bz = (int) Math.floor(cz);
+		int chaoDaCamera = level.getChunk(bx >> 4, bz >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, bx & 15, bz & 15);
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, cx, Math.max(topo + 1 + altura, chaoDaCamera + 2), cz, yaw, pitch);
+	}
+
+	private static void voarPara(ServerPlayer jogador, int x, int z, int altura, float yaw, float pitch) {
 		ServerLevel level = jogador.serverLevel();
 		// ChunkAccess.getHeight devolve o bloco do topo; o ar logo acima é +1.
 		int topo = level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
-		double y = topo + 1 + IntegerArgumentType.getInteger(ctx, "altura");
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
-		jogador.teleportTo(level, x + 0.5, y, z + 0.5,
-				FloatArgumentType.getFloat(ctx, "yaw"), FloatArgumentType.getFloat(ctx, "pitch"));
+		jogador.teleportTo(level, x + 0.5, topo + 1 + altura, z + 0.5, yaw, pitch);
 	}
 }

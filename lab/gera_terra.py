@@ -38,15 +38,20 @@ CENTRO = -0.45
 ACHATAMENTO = 0.40      # 1.0 = relevo vanilla; 0.40 = sobra 40% do desnivel
 PICOS = 0.30            # forca da "jaggedness" (o que deixa os picos pontiagudos): 1.0 = vanilla
 
-# OS BIOMAS. Abaixo do LIMITE_LEITO de continentalidade, o antigo fundo de mar seco (Leito Seco).
-# O resto se divide por temperatura, umidade e erosao. ⚑ 03/10/2026 — CALIBRADO, nao chutado:
-# `python lab/gera_terra.py --calibrar clima_amplo.csv` com o clima medido no jogo (262.144 pontos,
-# 16x16 km, semente 20261003) para o ALVO la' embaixo (ermo 35%, deserto 25%, leito 15%, floresta
-# 15%, vulcanico 10%). Os primeiros limites, no chute, deram ermo 70,8% e vulcanico 1,7%.
-LIMITE_LEITO = -0.355
-QUENTE = 0.048          # temperatura acima disso: deserto ou vulcanico
-UMIDO = 0.104           # umidade acima disso (nos nao quentes): floresta morta
-EROSAO_VULCAO = -0.206  # erosao abaixo disso (relevo mais acidentado) nos quentes: vulcanico
+# OS BIOMAS. ⚑ 03/10/2026 (pedido do dono) — leito seco 40%, deserto e ermo 40% juntos (20 + 20),
+# floresta morta 15%, terras vulcanicas 5% (o mais raro). O ALVO esta' la' embaixo.
+# - O VULCANICO NAO SAI DO CLIMA: sao regioes de ~1 km em volta de vulcoes sorteados pela semente
+#   (mods/terra/.../vulcao/Vulcoes.java). Dentro delas o roteador troca a temperatura por 1.5, e so'
+#   o vulcanico aceita temperatura >= VULCANICO; fora delas a temperatura e' cortada logo abaixo.
+# - O resto e' clima: abaixo do LIMITE_LEITO de continentalidade, o antigo fundo de mar seco (Leito
+#   Seco); acima, deserto (quente), floresta (fria e umida) ou ermo (fria e seca).
+# CALIBRADO, nao chutado: `python lab/gera_terra.py --calibrar clima_amplo.csv` com o clima medido
+# no jogo (262.144 pontos, 16x16 km, semente 20261003). Os primeiros limites, no chute, deram ermo
+# 70,8% e vulcanico 1,7%.
+LIMITE_LEITO = -0.046
+QUENTE = 0.115          # temperatura acima disso (fora dos vulcoes): deserto
+UMIDO = 0.041           # umidade acima disso (nos nao quentes): floresta morta
+VULCANICO = 1.2         # so' as regioes dos vulcoes chegam aqui (o roteador poe 1.5 nelas)
 
 AREIA = "devilsden_terra:areia_queimada"
 ARENITO = "minecraft:sandstone"
@@ -80,12 +85,22 @@ def escrever(caminho, obj):
 # ---------------------------------------------------------------- funcoes de densidade (relevo)
 def funcoes_de_densidade():
     df = f"data/{NS}/worldgen/density_function/ermo"
+    # ⚑ 03/10/2026 — os vulcoes (pedido do dono): a funcao devilsden_terra:vulcao (codigo Java) diz
+    # onde fica cada regiao vulcanica e quanto o cone levanta o chao. O ruido "vulcao" so' serve
+    # para ela chegar a' semente do mundo (vulcao/SalDosVulcoes.java).
+    escrever(f"data/{NS}/worldgen/noise/vulcao.json", {"firstOctave": -4, "amplitudes": [1.0, 1.0]})
+    for saida in ("regiao", "altura"):
+        escrever(f"data/{NS}/worldgen/density_function/vulcao/{saida}.json",
+                 {"type": f"{NS}:vulcao", "noise": f"{NS}:vulcao", "saida": saida})
+    achatado = {"type": "minecraft:add", "argument1": CENTRO,
+                "argument2": {"type": "minecraft:mul", "argument1": ACHATAMENTO,
+                              "argument2": {"type": "minecraft:add", "argument1": -CENTRO,
+                                            "argument2": "minecraft:overworld/offset"}}}
     feitos = [
+        # o relevo achatado + o cone do vulcao (calculado uma vez por coluna: flat_cache)
         escrever(f"{df}/offset.json", {
-            "type": "minecraft:add", "argument1": CENTRO,
-            "argument2": {"type": "minecraft:mul", "argument1": ACHATAMENTO,
-                          "argument2": {"type": "minecraft:add", "argument1": -CENTRO,
-                                        "argument2": "minecraft:overworld/offset"}}}),
+            "type": "minecraft:add", "argument1": achatado,
+            "argument2": {"type": "minecraft:flat_cache", "argument": f"{NS}:vulcao/altura"}}),
         escrever(f"{df}/jaggedness.json", {
             "type": "minecraft:mul", "argument1": PICOS, "argument2": "minecraft:overworld/jaggedness"}),
     ]
@@ -192,6 +207,9 @@ def configuracao_de_ruido():
     d["sea_level"] = -64
     d["default_fluid"] = {"Name": "minecraft:air"}
     d["aquifers_enabled"] = False
+    # ⚑ 03/10/2026 — "por enquanto, elimine 100% dos minerios do jogo" (o dono). Os veios gigantes
+    # de cobre e ferro saem do terreno, nao de feature: desliga aqui. As features saem em um_bioma.
+    d["ore_veins_enabled"] = False
     roteador = json.dumps(d["noise_router"])
     roteador = roteador.replace('"minecraft:overworld/depth"', f'"{NS}:ermo/depth"')
     roteador = roteador.replace('"minecraft:overworld/sloped_cheese"', f'"{NS}:ermo/sloped_cheese"')
@@ -202,21 +220,24 @@ def configuracao_de_ruido():
     erosao = ler_vanilla("data/minecraft/worldgen/density_function/overworld/erosion.json")
     erosao["argument"]["xz_scale"] = erosao["argument"]["xz_scale"] * FATOR_BIOMAS
     d["noise_router"]["erosion"] = erosao
+    # Nas regioes dos vulcoes, temperatura 1.5 (so' o bioma vulcanico aceita); fora, a do clima,
+    # cortada logo abaixo de VULCANICO para nunca cair no vulcanico por acaso.
+    d["noise_router"]["temperature"] = {
+        "type": "minecraft:range_choice", "input": f"{NS}:vulcao/regiao",
+        "min_inclusive": 0.5, "max_exclusive": 2.0, "when_in_range": 1.5,
+        "when_out_of_range": {"type": "minecraft:clamp", "input": d["noise_router"]["temperature"],
+                              "min": -2.0, "max": VULCANICO - 0.01}}
     d["surface_rule"] = regra_de_superficie(d["surface_rule"])
     return escrever(f"data/{NS}/worldgen/noise_settings/ermo.json", d)
 
 
 # ---------------------------------------------------------------- biomas
-# ⛑ 03/10/2026 — as bolhas "_upper" de granito, diorito e andesito (e as de terra e cascalho) ficam
-# perto da superficie. No vanilla, a terra as esconde; aqui o chao do ermo e' pedra, e elas viravam
-# manchas brancas e rosadas por todo lado nas fotos do M1b. Ficam so' as "_lower" (abaixo de Y 60).
-MINERIOS = [
-    "minecraft:ore_granite_lower", "minecraft:ore_diorite_lower",
-    "minecraft:ore_andesite_lower", "minecraft:ore_tuff", "minecraft:ore_coal_upper", "minecraft:ore_coal_lower",
-    "minecraft:ore_iron_upper", "minecraft:ore_iron_middle", "minecraft:ore_iron_small", "minecraft:ore_gold",
-    "minecraft:ore_gold_lower", "minecraft:ore_redstone", "minecraft:ore_redstone_lower", "minecraft:ore_diamond",
-    "minecraft:ore_diamond_large", "minecraft:ore_diamond_buried", "minecraft:ore_lapis",
-    "minecraft:ore_lapis_buried", "minecraft:ore_copper"]
+# ⚑ 03/10/2026 — NENHUM MINERIO. O dono: "remova todas" as manchas do ermo e, "por enquanto, elimine
+# 100% dos minerios do jogo; depois explicarei a logica". Sairam todas as features "ore_*" (carvao,
+# ferro, ouro, redstone, diamante, lapis, cobre, e as bolhas de granito, diorito, andesito e tufo),
+# o geodo de ametista, os veios do terreno (ore_veins_enabled) e o carvao e o diamante grudados nos
+# fosseis (fossil_sem_minerio, abaixo). Historico: no M1b ja tinham saido as bolhas "_upper", que
+# viravam manchas brancas e rosadas no chao do ermo.
 # ⚠ Ficam FORA, de proposito (ver memoria agua-nao-gerada e sem-mobs-comuns):
 #   spring_water, desert_well, underwater_magma, disk_* (agua) · monster_room* (spawner de mob)
 #   freeze_top_layer (gelo e neve: a neve do inverno e' do M6)
@@ -236,8 +257,6 @@ def um_bioma(nome, temperatura, neblina, ceu, extras=None, particula=None, chanc
         efeitos["ambient_sound"] = som
     passos = [[] for _ in range(11)]
     passos[1] = ["minecraft:lake_lava_underground"]
-    passos[2] = ["minecraft:amethyst_geode"]
-    passos[6] = list(MINERIOS)
     passos[8] = ["minecraft:spring_lava"]
     passos[9] = ["minecraft:glow_lichen"]
     for passo, lista in (extras or {}).items():
@@ -297,7 +316,27 @@ def features_do_ermo():
     ravina["config"]["probability"] = 0.05
     ravina["config"]["shape"]["thickness"] = {"type": "minecraft:trapezoid", "value": {"min": 0.0, "max": 8.0, "plateau": 3.0}}
     escrever(f"data/{NS}/worldgen/configured_carver/ravina_leito.json", ravina)
-    return ["features do ermo (arvores, crateras, espinhos, lagos, ravina)"]
+    # Os fosseis do jogo vem com carvao (os de cima) e diamante (os de baixo) grudados: aqui, os
+    # mesmos ossos, com o minerio "apodrecido" por inteiro (block_rot com integridade 0).
+    escrever(f"data/{NS}/worldgen/processor_list/sem_minerio.json",
+             {"processors": [{"processor_type": "minecraft:block_rot", "integrity": 0.0}]})
+    for nome, base in (("fossil_superior", "fossil_upper"), ("fossil_inferior", "fossil_lower")):
+        colocado_vanilla = ler_vanilla(f"data/minecraft/worldgen/placed_feature/{base}.json")
+        config = ler_vanilla(f"data/{colocado_vanilla['feature'].replace(':', '/worldgen/configured_feature/', 1)}.json")
+        config["config"]["overlay_processors"] = f"{NS}:sem_minerio"
+        escrever(f"data/{NS}/worldgen/configured_feature/{nome}.json", config)
+        colocado(nome, f"{NS}:{nome}", colocado_vanilla["placement"])
+    # ⚑ 03/10/2026 — o bioma vulcanico (pedido do dono): crateras de lava 1/14 chunks, focos de
+    # escoria radioativa com fogo verde 1/20, e a caldeira no topo do vulcao (roda em todo chunk do
+    # bioma e so' faz algo no chunk do centro: por isso so' o filtro de bioma).
+    # ⛑ 03/10/2026 — com focos a 1/5, o fogo verde salpicava o bioma inteiro (7.620 blocos de fogo na
+    # rodada m1h). O dono pediu fogo "em pontos especificos": 1/20.
+    for nome in ("cratera_de_lava", "caldeira", "foco_radioativo"):
+        escrever(f"data/{NS}/worldgen/configured_feature/{nome}.json", {"type": f"{NS}:{nome}", "config": {}})
+    colocado("cratera_de_lava_vulcao", f"{NS}:cratera_de_lava", raro(14))
+    colocado("foco_radioativo_vulcao", f"{NS}:foco_radioativo", raro(20))
+    colocado("caldeira", f"{NS}:caldeira", [{"type": "minecraft:biome"}])
+    return ["features do ermo (arvores, crateras, espinhos, lagos, ravina, fosseis, vulcao)"]
 
 
 def biomas():
@@ -308,11 +347,12 @@ def biomas():
                  particula="minecraft:white_ash", chance=0.004),
         um_bioma("deserto_queimado", 2.0, 0xC9A27E, 0xD9B48F, {9: ["minecraft:patch_dead_bush_2"]}),
         um_bioma("terras_vulcanicas", 2.0, 0x5A3A33, 0x6B4038,
-                 {1: [f"{NS}:lago_magma_radioativo_vulcao", f"{NS}:lago_lava_vulcao"]},
+                 {1: [f"{NS}:lago_magma_radioativo_vulcao", f"{NS}:lago_lava_vulcao"],
+                  2: [f"{NS}:cratera_de_lava_vulcao", f"{NS}:caldeira", f"{NS}:foco_radioativo_vulcao"]},
                  particula="minecraft:white_ash", chance=0.05, som="minecraft:ambient.basalt_deltas.loop"),
         um_bioma("leito_seco", 1.2, 0xB8B0A0, 0xC2BCAE,
                  {2: [f"{NS}:cratera_leito", f"{NS}:espinho_leito"],
-                  3: ["minecraft:fossil_upper", "minecraft:fossil_lower"], 9: ["minecraft:patch_dead_bush"]},
+                  3: [f"{NS}:fossil_superior", f"{NS}:fossil_inferior"], 9: ["minecraft:patch_dead_bush"]},
                  cavadores=[f"{NS}:ravina_leito"]),
         # agua turva: e' a cor de quem mergulhar nas pocas (a neblina debaixo d'agua vem do bioma)
         um_bioma("floresta_morta", 0.7, 0x7E7A6E, 0x8E8B80,
@@ -331,11 +371,11 @@ def fonte_de_biomas():
     """Caixas que NAO se sobrepoem: cada ponto do clima cai em exatamente um bioma."""
     terra = (LIMITE_LEITO, 2.0)
     pontos = [
-        ("leito_seco", parametros((-2.0, LIMITE_LEITO))),
+        ("leito_seco", parametros((-2.0, LIMITE_LEITO), t=(-2.0, VULCANICO))),
         ("floresta_morta", parametros(terra, t=(-2.0, QUENTE), h=(UMIDO, 2.0))),
         ("ermo_de_pedra", parametros(terra, t=(-2.0, QUENTE), h=(-2.0, UMIDO))),
-        ("terras_vulcanicas", parametros(terra, t=(QUENTE, 2.0), e=(-2.0, EROSAO_VULCAO))),
-        ("deserto_queimado", parametros(terra, t=(QUENTE, 2.0), e=(EROSAO_VULCAO, 2.0))),
+        ("deserto_queimado", parametros(terra, t=(QUENTE, VULCANICO))),
+        ("terras_vulcanicas", parametros((-2.0, 2.0), t=(VULCANICO, 2.0))),
     ]
     return {"type": "minecraft:multi_noise",
             "biomes": [{"biome": f"{NS}:{b}", "parameters": p} for b, p in pontos]}
@@ -356,26 +396,30 @@ def calibrar(csv, alvo):
     resultado aplicando as mesmas regras de fonte_de_biomas() aos pontos medidos."""
     import numpy as np
     d = np.genfromtxt(csv, delimiter=",", names=True)
-    t, h, c, e = d["t"], d["h"], d["c"], d["e"]
-    limite = float(np.quantile(c, alvo["leito_seco"]))
-    terra = c >= limite
-    quentes_frac = (alvo["deserto_queimado"] + alvo["terras_vulcanicas"]) / (1 - alvo["leito_seco"])
-    quente = float(np.quantile(t[terra], 1 - quentes_frac))
-    eh_quente = terra & (t >= quente)
-    erosao = float(np.quantile(e[eh_quente], alvo["terras_vulcanicas"] / (alvo["deserto_queimado"] + alvo["terras_vulcanicas"])))
+    t, h, c = d["t"], d["h"], d["c"]
+    # Os vulcoes nao saem do clima (sao geometria, ~5% do mapa): os limites dividem o RESTO.
+    fora = t < VULCANICO
+    resto = 1 - alvo["terras_vulcanicas"]
+    limite = float(np.quantile(c[fora], alvo["leito_seco"] / resto))
+    terra = fora & (c >= limite)
+    nao_leito = alvo["deserto_queimado"] + alvo["ermo_de_pedra"] + alvo["floresta_morta"]
+    quente = float(np.quantile(t[terra], 1 - alvo["deserto_queimado"] / nao_leito))
     frios = terra & (t < quente)
     umido = float(np.quantile(h[frios], 1 - alvo["floresta_morta"] / (alvo["floresta_morta"] + alvo["ermo_de_pedra"])))
-    print(f"  {len(t)} pontos medidos em {csv}")
-    print(f"  LIMITE_LEITO = {limite:.3f}\n  QUENTE = {quente:.3f}\n  UMIDO = {umido:.3f}\n  EROSAO_VULCAO = {erosao:.3f}")
+    print(f"  {len(t)} pontos medidos em {csv} ({100 * (~fora).mean():.1f}% dentro dos vulcoes)")
+    print(f"  LIMITE_LEITO = {limite:.3f}\n  QUENTE = {quente:.3f}\n  UMIDO = {umido:.3f}")
     resultado = {
-        "leito_seco": ~terra, "floresta_morta": frios & (h >= umido), "ermo_de_pedra": frios & (h < umido),
-        "terras_vulcanicas": eh_quente & (e < erosao), "deserto_queimado": eh_quente & (e >= erosao)}
+        "leito_seco": fora & (c < limite), "floresta_morta": frios & (h >= umido),
+        "ermo_de_pedra": frios & (h < umido), "deserto_queimado": terra & (t >= quente), "terras_vulcanicas": ~fora}
+    print("  (fora dos vulcoes; no mundo, cada um encolhe na mesma proporcao para dar lugar aos ~5% deles)")
     for nome, mascara in resultado.items():
-        print(f"     {nome:20s} alvo {100 * alvo[nome]:5.1f}%   obtido {100 * mascara.mean():5.1f}%")
+        obtido = mascara[fora].mean() if nome != "terras_vulcanicas" else mascara.mean()
+        esperado = alvo[nome] / resto if nome != "terras_vulcanicas" else alvo[nome]
+        print(f"     {nome:20s} alvo {100 * esperado:5.1f}%   obtido {100 * obtido:5.1f}%")
 
 
-ALVO = {"ermo_de_pedra": 0.35, "deserto_queimado": 0.25, "leito_seco": 0.15, "floresta_morta": 0.15,
-        "terras_vulcanicas": 0.10}
+ALVO = {"leito_seco": 0.40, "deserto_queimado": 0.20, "ermo_de_pedra": 0.20, "floresta_morta": 0.15,
+        "terras_vulcanicas": 0.05}
 
 if __name__ == "__main__":
     if "--calibrar" in sys.argv:
@@ -389,4 +433,4 @@ if __name__ == "__main__":
     for f in feitos:
         print(f"     {f}")
     print(f"  relevo: CENTRO={CENTRO} ACHATAMENTO={ACHATAMENTO} PICOS={PICOS}")
-    print(f"  biomas: LIMITE_LEITO={LIMITE_LEITO} QUENTE={QUENTE} UMIDO={UMIDO} EROSAO_VULCAO={EROSAO_VULCAO}")
+    print(f"  biomas: LIMITE_LEITO={LIMITE_LEITO} QUENTE={QUENTE} UMIDO={UMIDO} VULCANICO={VULCANICO}")

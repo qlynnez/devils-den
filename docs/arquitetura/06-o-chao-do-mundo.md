@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
 atualizado: 03/10/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, o pacote fluido, os mixins MundoEstavel, SemMobsComuns e GarrafaNaoPotavel, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns e GarrafaNaoPotavel, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -9,11 +9,14 @@ cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeR
 ## O que é
 
 O mod `devilsden_terra` troca o overworld inteiro pelo mundo do Devils Den:
-- **nunca há água comum gerada** e o relevo é plano;
-- são **5 biomas próprios**, sem nenhum mob comum;
-- os blocos novos são areia queimada, rocha destruída, tronco morto e tábuas mortas;
-- há **três líquidos novos** (água contaminada, água radioativa e magma radioativo) e árvores
-  mortas.
+- **nunca há água comum gerada** e o relevo é plano, menos nos vulcões;
+- são **5 biomas próprios**, sem nenhum mob comum e **sem nenhum minério**;
+- os blocos novos são areia queimada, rocha destruída, tronco morto, tábuas mortas e os do vulcão
+  (escória radioativa, fogo radioativo, respiradouro, bomba de lava);
+- há **quatro líquidos novos** (água contaminada, água radioativa, magma radioativo e a lava
+  passageira das erupções) e árvores mortas;
+- o bioma vulcânico, o mais raro, tem um **vulcão** de 100 blocos no centro, com crateras de lava
+  que entram em erupção.
 
 O Nether e o End continuam os do jogo. O pedido do dono está em
 [[../design/01-capitulo-1-ambientacao]]; o plano, em [[../design/02-roteiro-capitulo-1]].
@@ -21,6 +24,7 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 ![O M1 aprovado pelo dono em 03/10/2026](../design/fotos/m1/prancha-m1.png)
 ![Os refinamentos do M1d, 03/10/2026](../design/fotos/m1d/prancha-m1d.png)
 ![O ermo sem as lajotas (M1g), antes e depois, do mesmo ponto](../design/fotos/m1g/antes-e-depois.png)
+![O vulcão e a proporção nova dos biomas (M1h)](../design/fotos/m1h/prancha-m1h.png)
 
 ## Como funciona
 
@@ -57,15 +61,19 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 
 ### Os biomas
 
-| bioma | o chão (topo) | céu / neblina | extra | área (16×16 km, M1e) |
-|---|---|---|---|---|
-| Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 31,5% |
-| Deserto Queimado | areia queimada sobre arenito | alaranjado | arbustos mortos | 27,4% |
-| Leito Seco | lama seca 66%, cascalho 19%, argila 6%, areia 4% | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis | 15,7% |
-| Floresta Morta | terra grossa, terra com raízes, cascalho | cinza-esverdeado | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 15,5% |
-| Terras Vulcânicas | basalto, pedra-negra, magma | vermelho-escuro | magma radioativo 1/7, lava 1/30, cinza no ar, som do Nether | 10,0% |
+| bioma | o chão (topo) | céu / neblina | extra | área (33×33 km, M1h) | pedido do dono |
+|---|---|---|---|---|---|
+| Leito Seco | lama seca 66%, cascalho 19%, argila 6%, areia 4% | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis sem minério | 41,6% | 40% |
+| Deserto Queimado | areia queimada sobre arenito | alaranjado | arbustos mortos | 20,2% | 20% |
+| Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 18,8% | 20% |
+| Floresta Morta | terra grossa, terra com raízes, cascalho | cinza-esverdeado | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 14,3% | 15% |
+| Terras Vulcânicas | basalto 61%, pedra-negra 32%, magma, escória radioativa | vermelho-escuro | o VULCÃO (abaixo); magma radioativo 1/7, lava 1/30, cinza no ar, som do Nether | 5,1% | 5% |
 
-- **Proporções calibradas** pelo clima medido ([[../aprendizados/calibrar-biomas-pelo-clima-medido]]).
+- **Os quatro primeiros saem do clima**, calibrado pelo clima medido
+  ([[../aprendizados/calibrar-biomas-pelo-clima-medido]]): leito seco abaixo de uma
+  continentalidade; acima, deserto (quente), floresta (fria e úmida) ou ermo (fria e seca).
+- **O vulcânico sai da geometria:** uma região de ~1 km em volta de cada vulcão
+  ([[../aprendizados/bioma-por-geometria-pela-temperatura]]).
 - **Nenhum bioma chove.**
 - **O chão do ermo são quatro blocos**: pedra, rocha destruída, cascalho e pedregulho.
   - ⛑ No M1d entrou também a Pedra Lisa do jogo (smooth_stone), que no chão parece piso de lajotas
@@ -74,9 +82,19 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
   - **Medido na rodada M1g** (1.024×1.024 blocos): 0 blocos de Pedra Lisa; pedra 47,1%, rocha
     destruída 31,8%, cascalho 12,1%, pedregulho 6,5%.
   - Antes e depois, do mesmo ponto: `docs/design/fotos/m1g/antes-e-depois.png`.
-- **Os minérios** são os do jogo, menos as bolhas de pedra decorativa perto da superfície. Granito,
-  andesito, diorito, carvão e cobre ainda afloram em cerca de 2% do chão do ermo (M1g; decisão
-  pendente do dono).
+
+### Sem minérios (pedido do dono, 03/10/2026)
+- "Por enquanto, elimine 100% dos minérios do jogo": a lógica de minério do dono vem depois
+  ([[sem-minerios-por-enquanto]]).
+- **O que saiu:**
+  - todas as features "ore_*" (carvão, ferro, ouro, redstone, diamante, lápis, cobre e as bolhas de
+    granito, diorito, andesito e tufo);
+  - o geodo de ametista;
+  - os veios gigantes do terreno (`ore_veins_enabled` falso);
+  - o minério grudado nos fósseis (`fossil_superior` e `fossil_inferior`, com o processador
+    `sem_minerio`).
+- **Medido na rodada M1h**, em 1.200×1.200 blocos em volta do vulcão: **0 blocos de minério**. O
+  único bloco da lista que aparece é o tufo (981), que vem dos espinhos de rocha do leito seco.
 
 ### O tamanho dos biomas
 - **O dono pediu:** não trocar de bioma "a cada 15 segundos" andando reto, mas também não passar
@@ -85,17 +103,58 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
   (temperatura, umidade e uma cópia da erosão). O relevo não muda. O Leito Seco segue as bacias do
   relevo, por isso não encolhe.
 
-| medido com lab/analisa_biomas.py (16×16 km) | fator 1 (o do jogo) | fator 2 | **fator 3 (hoje)** |
-|---|---|---|---|
-| troca de bioma andando reto (mediana) | 384 blocos, 89 s | 288 blocos, 67 s | **224 blocos, 52 s andando, 40 s correndo** |
-| 25% das trocas acontecem em menos de | 160 blocos | 128 blocos | 96 blocos (22 s) |
-| manchas vistas da torre, renderização 32 chunks | 4 | 6 | **9 (de 6 a 15)** |
-| manchas vistas da torre, 16 chunks | 2 | 3 | 4 |
+| medido com lab/analisa_biomas.py | fator 1 (o do jogo) | fator 2 | fator 3, proporção antiga | **fator 3 + proporção do M1h (hoje, 33×33 km)** |
+|---|---|---|---|---|
+| troca de bioma andando reto (mediana) | 384 blocos, 89 s | 288 blocos, 67 s | 224 blocos, 52 s | **224 blocos, 52 s andando, 40 s correndo** |
+| 25% das trocas acontecem em menos de | 160 blocos | 128 blocos | 96 blocos | 96 blocos (22 s) |
+| manchas vistas da torre, renderização 32 chunks | 4 | 6 | 9 (de 6 a 15) | **8 (de 4 a 13)** |
+| manchas vistas da torre, 16 chunks | 2 | 3 | 4 | 4 |
 
-- **Os dois desejos brigam:** chegar a ~15 manchas na torre exige biomas menores, e então mais de
-  um quarto das trocas cairia abaixo de 15 s. A escolha final é do dono.
-- **Desde o fator 3, o vulcânico não acompanha mais o relevo acidentado**, porque usa a cópia da
-  erosão.
+- **Atravessar cada bioma (mediana, M1h):**
+  - leito seco 352 blocos (82 s);
+  - deserto 320 (74 s);
+  - ermo 192 (44 s);
+  - floresta 160 (37 s);
+  - vulcânico 896 (208 s).
+- **A resposta do dono à briga dos dois desejos** (~15 manchas da torre contra trocas de pelo menos
+  15 s) foi a escala de raridade: o leito seco é a base, e o vulcânico é raro e grande.
+
+### O vulcão (pedido do dono, 03/10/2026)
+O bioma vulcânico é o mais raro (5%), e cada um tem um vulcão de ~100 blocos no centro: a
+"assinatura" que o jogador vê ao achar o bioma. O código está em `mods/terra/.../vulcao/`.
+
+- **Onde fica (Vulcoes):**
+  - o mundo é dividido em quadrados de 4.096 × 4.096 blocos, com **um vulcão por quadrado**, num
+    ponto sorteado pela semente;
+  - em volta dele, a região vulcânica: um disco de raio ~520 (de 463 a 577, com a borda
+    ondulada), ou seja, ~1 km de diâmetro;
+  - a semente chega pelo "sal" de um ruído próprio
+    ([[../aprendizados/semente-no-terreno-vem-de-um-ruido]]).
+- **O relevo (DensidadeVulcao "altura"):** o cone soma ao offset do terreno. São 100 blocos num
+  platô de raio 20, descendo côncavo até o chão em raio 300. Como entra no terreno, cavernas e
+  regras de superfície valem nele. Medido: topo em Y 172, com o chão em volta na média Y 77.
+- **O bioma (DensidadeVulcao "regiao"):** dentro da região, o roteador põe temperatura 1,5, e só o
+  vulcânico aceita temperatura acima de 1,2 ([[../aprendizados/bioma-por-geometria-pela-temperatura]]).
+- **As features do bioma:**
+
+| feature | o que é | quanto (medido no M1h) |
+|---|---|---|
+| Caldeira | no topo: tigela de raio 12 com magma radioativo, borda de pedra-negra e escória com fogo verde; respiradouro de força 3 no fundo | 1 por vulcão |
+| CrateraDeLava | redonda, raio 3 a 5 (pequena) ou 6 a 9 (média), borda de basalto e pedra-negra, lava dentro e um respiradouro no fundo; não nasce no topo nem em encosta íngreme | 1 a cada 14 chunks: 124 por vulcão |
+| FocoRadioativo | mancha de escória radioativa com fogo verde em parte dela; maior no cone | 1 a cada 20 chunks: 4.590 blocos de escória e 1.848 de fogo por vulcão |
+
+- **As erupções (Respiradouro, Erupcao):**
+  - cada respiradouro recebe o tick aleatório do jogo (em média um a cada 68 s, só perto de
+    jogador). A chance de erupção por tick é 3% numa cratera (uma a cada ~38 min) e 15% na
+    caldeira (uma a cada ~8 min). Perto do vulcão há dezenas de crateras ao alcance;
+  - a erupção estoura com som grave e solta lava, fumaça e chamas, visíveis a até 512 blocos. Faz a
+    lava subir num borbotão de lava passageira e atira bombas de lava, que viram lava passageira
+    onde caem;
+  - a lava passageira some sozinha (abaixo). Bomba que cai em líquido devolve o líquido: a cratera
+    não seca.
+- **A fumaça (FumacaDoVulcao):** a cada meio segundo, quem estiver a até 600 blocos de um vulcão
+  carregado recebe fumaça de sinal em três alturas sobre a caldeira. De perto, é uma coluna; a 420
+  blocos, quase some.
 
 ### Os blocos
 
@@ -105,8 +164,14 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 | devilsden_terra:rocha_destruida | Rocha Destruída | parece granito, porém cinza; dura como pedra, picareta; serve no lugar do pedregulho em fornalha e ferramentas de pedra |
 | devilsden_terra:tronco_morto | Tronco Morto | tronco em 3 eixos; "logs" (carvão vegetal, combustível); machado; queima |
 | devilsden_terra:tabuas_mortas | Tábuas Mortas | 4 por tronco; "planks" (todas as receitas de madeira); queima |
+| devilsden_terra:escoria_radioativa | Escória Radioativa | rocha vulcânica com veios verdes, luz 3, solta pó verde; picareta; a base do fogo verde (tag devilsden_terra:base_do_fogo_radioativo) |
+| devilsden_terra:fogo_radioativo | Fogo Radioativo | o fogo verde: como o fogo das almas, só existe na sua base, queima para sempre, não se espalha, luz 12, solta pó verde; sem item |
+| devilsden_terra:respiradouro | Respiradouro Vulcânico | fundo das crateras e da caldeira, debaixo da lava; força 1 a 3; as erupções saem dele; sem item nem drop |
+| devilsden_terra:bomba_de_lava | Bomba de Lava | o bloco que voa na erupção, com a cara do bloco de magma; vira lava passageira ao cair; sem item |
 
-O comportamento vem das tags em `data/minecraft/tags/`.
+O comportamento vem das tags em `data/minecraft/tags/`. O fogo verde está também na tag
+`minecraft:fire` (água de poção apaga). As texturas do fogo (32 quadros) e da escória são nossas;
+o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
 
 ### Os líquidos (pedido do dono, 03/10/2026)
 
@@ -115,7 +180,8 @@ O comportamento vem das tags em `data/minecraft/tags/`.
 | Água Contaminada | oliva turvo | como água (tag water) | enjoo 8 s e fome 10 s | Floresta Morta, 1 lago a cada 100 chunks |
 | Água Radioativa | verde tóxico, brilha (luz 6) | como água (tag water) | veneno 5 s, fraqueza 10 s, enjoo 6 s | Floresta Morta, 1 a cada 200 chunks |
 | Magma Radioativo | roxo incandescente, animado | como lava (tag lava): queima, põe fogo | murchar 5 s (além da queimadura) | Terras Vulcânicas 1/7 (maioria); Ermo 1/700 (raro) |
-| Lava (do jogo) | laranja | lava | queima | Terras Vulcânicas 1/30; Ermo 1/200 |
+| Lava (do jogo) | laranja | lava | queima | Terras Vulcânicas 1/30 e dentro das crateras; Ermo 1/200 |
+| Lava Passageira | laranja (a textura da lava do jogo, pelo nome) | como lava (tag lava), mas a fonte vira ar a cada tick aleatório com 50% de chance: some em ~2 min | queima | só nas erupções; no balde, vira lava comum |
 
 - **As classes:** AguaToxica e MagmaToxico estendem a água e a lava do jogo e só trocam a
   identidade (fluido, bloco e balde). O bloco é LiquidoNocivo, que aplica os efeitos a cada meio
@@ -125,7 +191,8 @@ O comportamento vem das tags em `data/minecraft/tags/`.
   `devilsden_terra:radioativo` para isso.
 - **Não potáveis:** o `GarrafaNaoPotavelMixin` impede que as duas águas encham frasco. Sem ele,
   dariam um frasco de água limpa.
-- **Sem fonte infinita:** água ruim não se cultiva. Foi decisão do agente, que o dono confirma.
+- **Sem fonte infinita:** água ruim não se cultiva. Foi decisão do agente, confirmada pelo dono em
+  03/10/2026 (como as cores, os baldes e as raridades).
 - **Os três têm balde,** na aba de ferramentas do criativo. O balde é o do jogo, referenciado pelo
   nome; o líquido é uma camada nossa.
 - **Na tela:** as águas usam a textura da água do jogo tingida (`SimpleFluidRenderHandler.coloredWater`);
@@ -156,6 +223,12 @@ O comportamento vem das tags em `data/minecraft/tags/`.
   Conhecido.
 - **Poça rara que não aparece em foto:** use `/dd ir_fluido` a partir da Floresta Morta, com
   `sincronizar` ([[../aprendizados/comando-do-roteiro-so-envia]]).
+- **O vulcão sumiu, ou a caldeira saiu fora do topo:** o relevo e as features calculam o sal por
+  caminhos diferentes. Se divergirem, o cone e a caldeira se separam.
+- **Um bioma comum apareceu redondo, ou o vulcânico saiu do clima:** a temperatura do roteador
+  deixou de ser cortada abaixo de 1,2 (`VULCANICO` em lab/gera_terra.py).
+- **Nuvens cortando o vulcão:** as nuvens do jogo ficam na altura Y 192, perto do topo (Y ~170). A
+  atmosfera é do M2.
 
 ## O que conferir antes de mexer
 
@@ -163,5 +236,9 @@ O comportamento vem das tags em `data/minecraft/tags/`.
 - **Raridades e tamanhos** ficam todos em `lab/gera_terra.py`, com o porquê de cada número.
 - **Bioma novo:** precisa de entrada em `fonte_de_biomas()`, `calibrar()`, `analisa_biomas.py`, na
   regra de superfície e nas cores do mapa (Cores.java).
+- **O tamanho e a raridade do vulcão** ficam em Vulcoes.java (CELULA, RAIO_REGIAO, ALTURA,
+  RAIO_CONE). O VulcoesTest confere que a região não sai do quadrado e dá ~5% do mapa: ajuste o
+  teste junto.
+- **Minério de volta:** só quando o dono explicar a lógica dele ([[sem-minerios-por-enquanto]]).
 
-Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[agua-nao-gerada]] · [[sem-mobs-comuns]] · [[liquidos-do-ermo]] · [[ambientacao-e-a-base]]
+Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[agua-nao-gerada]] · [[sem-mobs-comuns]] · [[liquidos-do-ermo]] · [[sem-minerios-por-enquanto]] · [[ambientacao-e-a-base]]

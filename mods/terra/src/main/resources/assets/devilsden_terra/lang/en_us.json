@@ -14,5 +14,10 @@
 	"block.devilsden_terra.magma_radioativo": "Radioactive Magma",
 	"item.devilsden_terra.balde_agua_contaminada": "Contaminated Water Bucket",
 	"item.devilsden_terra.balde_agua_radioativa": "Radioactive Water Bucket",
-	"item.devilsden_terra.balde_magma_radioativo": "Radioactive Magma Bucket"
+	"item.devilsden_terra.balde_magma_radioativo": "Radioactive Magma Bucket",
+	"block.devilsden_terra.fogo_radioativo": "Radioactive Fire",
+	"block.devilsden_terra.escoria_radioativa": "Radioactive Slag",
+	"block.devilsden_terra.respiradouro": "Volcanic Vent",
+	"block.devilsden_terra.bomba_de_lava": "Lava Bomb",
+	"block.devilsden_terra.lava_passageira": "Fleeting Lava"
 }

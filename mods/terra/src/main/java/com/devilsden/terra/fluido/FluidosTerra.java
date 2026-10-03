@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.material.MapColor;
  * - ÁGUA CONTAMINADA: turva, causa enjoo (e, no futuro, doenças). Poças raras, só na floresta morta.
  * - ÁGUA RADIOATIVA: verde e brilhante, faz mal. Poças ainda mais raras, só na floresta morta.
  * - MAGMA RADIOATIVO: lava roxa. Pouco no ermo de pedra; a maior parte da lava nas terras vulcânicas.
+ * - LAVA PASSAGEIRA: a lava das erupções do vulcão, que some sozinha (LavaPassageira).
  * A lava normal é a do jogo. Onde cada um nasce está em lab/gera_terra.py.
  *
  * ⚠ A ordem dos campos importa: o bloco líquido pergunta pelos fluidos ao ser criado, então os
@@ -52,6 +54,13 @@ public final class FluidosTerra {
 	public static final FlowingFluid MAGMA_RADIOATIVO_CORRENTE = fluido("magma_radioativo_corrente", new MagmaToxico.Corrente(
 			() -> FluidosTerra.MAGMA_RADIOATIVO, () -> FluidosTerra.MAGMA_RADIOATIVO_CORRENTE,
 			() -> FluidosTerra.BALDE_MAGMA_RADIOATIVO, () -> FluidosTerra.BLOCO_MAGMA_RADIOATIVO));
+	// A lava das erupções: some sozinha. Num balde, vira lava comum (é lava).
+	public static final FlowingFluid LAVA_PASSAGEIRA = fluido("lava_passageira", new LavaPassageira(
+			() -> FluidosTerra.LAVA_PASSAGEIRA, () -> FluidosTerra.LAVA_PASSAGEIRA_CORRENTE,
+			() -> Items.LAVA_BUCKET, () -> FluidosTerra.BLOCO_LAVA_PASSAGEIRA));
+	public static final FlowingFluid LAVA_PASSAGEIRA_CORRENTE = fluido("lava_passageira_corrente", new MagmaToxico.Corrente(
+			() -> FluidosTerra.LAVA_PASSAGEIRA, () -> FluidosTerra.LAVA_PASSAGEIRA_CORRENTE,
+			() -> Items.LAVA_BUCKET, () -> FluidosTerra.BLOCO_LAVA_PASSAGEIRA));
 
 	// Provisório: efeitos do jogo no lugar da radiação e das doenças (ver LiquidoNocivo).
 	public static final Block BLOCO_AGUA_CONTAMINADA = bloco("agua_contaminada", new LiquidoNocivo(AGUA_CONTAMINADA,
@@ -69,6 +78,9 @@ public final class FluidosTerra {
 			BlockBehaviour.Properties.copy(Blocks.LAVA).mapColor(MapColor.COLOR_PURPLE), vivo -> {
 				vivo.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
 			}));
+
+	public static final Block BLOCO_LAVA_PASSAGEIRA = bloco("lava_passageira", new LiquidBlock(LAVA_PASSAGEIRA,
+			BlockBehaviour.Properties.copy(Blocks.LAVA)));
 
 	public static final Item BALDE_AGUA_CONTAMINADA = balde("balde_agua_contaminada", AGUA_CONTAMINADA);
 	public static final Item BALDE_AGUA_RADIOATIVA = balde("balde_agua_radioativa", AGUA_RADIOATIVA);

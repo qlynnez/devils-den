@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **11 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **13 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -27,6 +27,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[fluido-na-familia-agua-herda-tudo]] | líquido novo na tag water ou lava herda TODO o comportamento, inclusive os furos (frasco enche de água limpa; contagem pela tag erra) | FORTE | jogo |
 | [[comando-do-roteiro-so-envia]] | no roteiro, "comando" só envia; depois de comando demorado, "sincronizar" antes da foto | ÚTIL | build |
 | [[a-janela-do-teste-recebe-o-teclado]] | a janela do teste pode roubar o foco do dono; o executor ignora teclado e mouse, e o log diz onde cada foto saiu | ÚTIL | build |
+| [[semente-no-terreno-vem-de-um-ruido]] | função de densidade não recebe a semente: um ruído próprio vira o "sal", e terreno e features chegam ao mesmo ruído | FORTE | jogo |
+| [[bioma-por-geometria-pela-temperatura]] | bioma por geometria (raro, redondo, com tamanho mínimo) entra trocando a temperatura no roteador por um valor que só ele aceita | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -48,6 +50,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "vamos fazer um líquido novo" / "a contagem de água subiu" / "dá para beber isso?" | [[fluido-na-familia-agua-herda-tudo]] |
 | "a foto saiu antes de a câmera chegar" / "a foto saiu igual à anterior" | [[comando-do-roteiro-so-envia]] |
 | "a foto saiu em outro lugar" / "o jogador andou sozinho" / "posso usar o computador durante o teste?" | [[a-janela-do-teste-recebe-o-teclado]] |
+| "sortear onde fica cada vulcão (cidade, cratera)" / "o terreno e a feature precisam concordar no lugar" | [[semente-no-terreno-vem-de-um-ruido]] |
+| "quero um bioma raro, redondo, em volta de algo" / "o bioma tem de ter tamanho mínimo" | [[bioma-por-geometria-pela-temperatura]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

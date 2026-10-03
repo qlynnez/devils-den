@@ -254,13 +254,25 @@
     },
     "ridges": "minecraft:overworld/ridges",
     "temperature": {
-      "type": "minecraft:shifted_noise",
-      "noise": "minecraft:temperature",
-      "shift_x": "minecraft:shift_x",
-      "shift_y": 0.0,
-      "shift_z": "minecraft:shift_z",
-      "xz_scale": 0.75,
-      "y_scale": 0.0
+      "type": "minecraft:range_choice",
+      "input": "devilsden_terra:vulcao/regiao",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": 1.5,
+      "when_out_of_range": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:shifted_noise",
+          "noise": "minecraft:temperature",
+          "shift_x": "minecraft:shift_x",
+          "shift_y": 0.0,
+          "shift_z": "minecraft:shift_z",
+          "xz_scale": 0.75,
+          "y_scale": 0.0
+        },
+        "min": -2.0,
+        "max": 1.19
+      }
     },
     "vegetation": {
       "type": "minecraft:shifted_noise",
@@ -339,7 +351,7 @@
       }
     }
   },
-  "ore_veins_enabled": true,
+  "ore_veins_enabled": false,
   "sea_level": -64,
   "spawn_target": [
     {

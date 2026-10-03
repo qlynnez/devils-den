@@ -1,0 +1,90 @@
+{
+  "multipart": [
+    {
+      "apply": [
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_floor0"
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_floor1"
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side0"
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side1"
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt0"
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt1"
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side0",
+          "y": 90
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side1",
+          "y": 90
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt0",
+          "y": 90
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt1",
+          "y": 90
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side0",
+          "y": 180
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side1",
+          "y": 180
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt0",
+          "y": 180
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt1",
+          "y": 180
+        }
+      ]
+    },
+    {
+      "apply": [
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side0",
+          "y": 270
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side1",
+          "y": 270
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt0",
+          "y": 270
+        },
+        {
+          "model": "devilsden_terra:block/fogo_radioativo_side_alt1",
+          "y": 270
+        }
+      ]
+    }
+  ]
+}

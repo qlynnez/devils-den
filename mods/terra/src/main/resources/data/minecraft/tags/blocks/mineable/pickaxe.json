@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "devilsden_terra:rocha_destruida"
+    "devilsden_terra:rocha_destruida",
+    "devilsden_terra:escoria_radioativa",
+    "devilsden_terra:respiradouro"
   ]
 }

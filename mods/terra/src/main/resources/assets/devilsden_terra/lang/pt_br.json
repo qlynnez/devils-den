@@ -14,5 +14,10 @@
 	"block.devilsden_terra.magma_radioativo": "Magma Radioativo",
 	"item.devilsden_terra.balde_agua_contaminada": "Balde de Água Contaminada",
 	"item.devilsden_terra.balde_agua_radioativa": "Balde de Água Radioativa",
-	"item.devilsden_terra.balde_magma_radioativo": "Balde de Magma Radioativo"
+	"item.devilsden_terra.balde_magma_radioativo": "Balde de Magma Radioativo",
+	"block.devilsden_terra.fogo_radioativo": "Fogo Radioativo",
+	"block.devilsden_terra.escoria_radioativa": "Escória Radioativa",
+	"block.devilsden_terra.respiradouro": "Respiradouro Vulcânico",
+	"block.devilsden_terra.bomba_de_lava": "Bomba de Lava",
+	"block.devilsden_terra.lava_passageira": "Lava Passageira"
 }

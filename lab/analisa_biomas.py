@@ -32,16 +32,17 @@ NOMES = ["leito_seco", "floresta_morta", "ermo_de_pedra", "terras_vulcanicas", "
 
 
 def classificar(t, h, c, e):
-    """As caixas de fonte_de_biomas(), em numpy. Devolve o indice do bioma em NOMES."""
+    """As caixas de fonte_de_biomas(), em numpy. Devolve o indice do bioma em NOMES.
+    O vulcanico e' onde o roteador pos a temperatura dos vulcoes (>= VULCANICO); o resto e' clima."""
     b = np.full(t.shape, -1)
-    terra = c >= gt.LIMITE_LEITO
-    b[~terra] = 0
+    vulcao = t >= gt.VULCANICO
+    terra = ~vulcao & (c >= gt.LIMITE_LEITO)
+    b[~vulcao & ~terra] = 0
     frio = terra & (t < gt.QUENTE)
     b[frio & (h >= gt.UMIDO)] = 1
     b[frio & (h < gt.UMIDO)] = 2
-    quente = terra & (t >= gt.QUENTE)
-    b[quente & (e < gt.EROSAO_VULCAO)] = 3
-    b[quente & (e >= gt.EROSAO_VULCAO)] = 4
+    b[vulcao] = 3
+    b[terra & (t >= gt.QUENTE)] = 4
     return b
 
 
@@ -89,6 +90,7 @@ if __name__ == "__main__":
     grade, passo = carregar(sys.argv[1])
     print(f"  amostra: {grade.shape[1]}x{grade.shape[0]} pontos a cada {passo} blocos "
           f"({grade.shape[1] * passo / 1000:.0f}x{grade.shape[0] * passo / 1000:.0f} km)")
+    print("  area: " + " · ".join(f"{nome} {100 * (grade == b).mean():.1f}%" for b, nome in enumerate(NOMES)))
     tr = travessias(grade, passo)
     print(f"\n  ANDANDO EM LINHA RETA: o bioma muda a cada {np.median(tr):.0f} blocos (mediana); "
           f"media {tr.mean():.0f}; 25% dos trechos tem menos de {np.percentile(tr, 25):.0f}")

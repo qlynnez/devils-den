@@ -15,6 +15,7 @@ import java.util.Map;
  * aguardar_arquivo &lt;caminho&gt; &lt;ticks&gt;  espera um arquivo aparecer (ex.: saida/m0/PRONTO)
  * foto &lt;nome&gt;                         tira uma foto sem a interface, em screenshots/&lt;nome&gt;.png
  * sincronizar &lt;ticks&gt;                  espera o servidor terminar TODOS os comandos já enviados
+ * distancia &lt;chunks&gt;                  a distância de visão do jogo de teste (2 a 32; foto de longe pede 32)
  * sair                                fecha o mundo e o jogo
  * </pre>
  *
@@ -33,6 +34,7 @@ public final class Roteiro {
 			"aguardar_arquivo", 2,
 			"foto", 1,
 			"sincronizar", 1,
+			"distancia", 1,
 			"sair", 0);
 
 	private Roteiro() {
@@ -69,6 +71,12 @@ public final class Roteiro {
 				case "esperar" -> passo.inteiro(0);
 				case "aguardar_arquivo" -> passo.inteiro(1);
 				case "sincronizar" -> passo.inteiro(0);
+				case "distancia" -> {
+					int chunks = passo.inteiro(0);
+					if (chunks < 2 || chunks > 32) {
+						throw new IllegalArgumentException("linha " + passo.linha() + ": a distância vai de 2 a 32 chunks");
+					}
+				}
 				default -> {
 				}
 			}

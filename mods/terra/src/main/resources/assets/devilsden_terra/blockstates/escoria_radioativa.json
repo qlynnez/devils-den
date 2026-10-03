@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_terra:block/escoria_radioativa"
+      },
+      {
+        "model": "devilsden_terra:block/escoria_radioativa",
+        "y": 90
+      },
+      {
+        "model": "devilsden_terra:block/escoria_radioativa",
+        "y": 180
+      },
+      {
+        "model": "devilsden_terra:block/escoria_radioativa",
+        "y": 270
+      }
+    ]
+  }
+}

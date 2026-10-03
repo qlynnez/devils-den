@@ -13,7 +13,7 @@
               "parameters": {
                 "temperature": [
                   -2.0,
-                  2.0
+                  1.2
                 ],
                 "humidity": [
                   -2.0,
@@ -21,7 +21,7 @@
                 ],
                 "continentalness": [
                   -2.0,
-                  -0.355
+                  -0.046
                 ],
                 "erosion": [
                   -2.0,
@@ -40,14 +40,14 @@
               "parameters": {
                 "temperature": [
                   -2.0,
-                  0.048
+                  0.115
                 ],
                 "humidity": [
-                  0.104,
+                  0.041,
                   2.0
                 ],
                 "continentalness": [
-                  -0.355,
+                  -0.046,
                   2.0
                 ],
                 "erosion": [
@@ -67,14 +67,41 @@
               "parameters": {
                 "temperature": [
                   -2.0,
-                  0.048
+                  0.115
                 ],
                 "humidity": [
                   -2.0,
-                  0.104
+                  0.041
                 ],
                 "continentalness": [
-                  -0.355,
+                  -0.046,
+                  2.0
+                ],
+                "erosion": [
+                  -2.0,
+                  2.0
+                ],
+                "weirdness": [
+                  -2.0,
+                  2.0
+                ],
+                "depth": 0.0,
+                "offset": 0.0
+              }
+            },
+            {
+              "biome": "devilsden_terra:deserto_queimado",
+              "parameters": {
+                "temperature": [
+                  0.115,
+                  1.2
+                ],
+                "humidity": [
+                  -2.0,
+                  2.0
+                ],
+                "continentalness": [
+                  -0.046,
                   2.0
                 ],
                 "erosion": [
@@ -93,7 +120,7 @@
               "biome": "devilsden_terra:terras_vulcanicas",
               "parameters": {
                 "temperature": [
-                  0.048,
+                  1.2,
                   2.0
                 ],
                 "humidity": [
@@ -101,38 +128,11 @@
                   2.0
                 ],
                 "continentalness": [
-                  -0.355,
+                  -2.0,
                   2.0
                 ],
                 "erosion": [
                   -2.0,
-                  -0.206
-                ],
-                "weirdness": [
-                  -2.0,
-                  2.0
-                ],
-                "depth": 0.0,
-                "offset": 0.0
-              }
-            },
-            {
-              "biome": "devilsden_terra:deserto_queimado",
-              "parameters": {
-                "temperature": [
-                  0.048,
-                  2.0
-                ],
-                "humidity": [
-                  -2.0,
-                  2.0
-                ],
-                "continentalness": [
-                  -0.355,
-                  2.0
-                ],
-                "erosion": [
-                  -0.206,
                   2.0
                 ],
                 "weirdness": [

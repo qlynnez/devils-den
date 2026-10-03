@@ -1,6 +1,11 @@
 package com.devilsden.terra;
 
 import com.devilsden.terra.fluido.FluidosTerra;
+import com.devilsden.terra.vulcao.BlocosVulcao;
+import com.devilsden.terra.vulcao.Caldeira;
+import com.devilsden.terra.vulcao.CrateraDeLava;
+import com.devilsden.terra.vulcao.DensidadeVulcao;
+import com.devilsden.terra.vulcao.FocoRadioativo;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
@@ -19,7 +24,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Terra: o chão do mundo do Devils Den. O tipo de mundo, o terreno sem água e os biomas são dados
- * (JSON gerado por lab/gera_terra.py). Os blocos de base e as árvores mortas são código.
+ * (JSON gerado por lab/gera_terra.py). Os blocos de base, as árvores mortas e o vulcão (pacote
+ * vulcao) são código.
  * Como funciona: docs/arquitetura/06-o-chao-do-mundo.md.
  */
 public class DevilsDenTerra implements ModInitializer {
@@ -33,14 +39,23 @@ public class DevilsDenTerra implements ModInitializer {
 	public static final Feature<NoneFeatureConfiguration> ARVORE_MORTA = new ArvoreMorta(NoneFeatureConfiguration.CODEC);
 	public static final Feature<NoneFeatureConfiguration> CRATERA = new Cratera(NoneFeatureConfiguration.CODEC);
 	public static final Feature<NoneFeatureConfiguration> ESPINHO_DE_ROCHA = new EspinhoDeRocha(NoneFeatureConfiguration.CODEC);
+	public static final Feature<NoneFeatureConfiguration> CRATERA_DE_LAVA = new CrateraDeLava(NoneFeatureConfiguration.CODEC);
+	public static final Feature<NoneFeatureConfiguration> CALDEIRA = new Caldeira(NoneFeatureConfiguration.CODEC);
+	public static final Feature<NoneFeatureConfiguration> FOCO_RADIOATIVO = new FocoRadioativo(NoneFeatureConfiguration.CODEC);
 
 	@Override
 	public void onInitialize() {
 		BlocosTerra.iniciar();
 		FluidosTerra.iniciar();
+		BlocosVulcao.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("arvore_morta"), ARVORE_MORTA);
 		Registry.register(BuiltInRegistries.FEATURE, id("cratera"), CRATERA);
 		Registry.register(BuiltInRegistries.FEATURE, id("espinho_de_rocha"), ESPINHO_DE_ROCHA);
+		Registry.register(BuiltInRegistries.FEATURE, id("cratera_de_lava"), CRATERA_DE_LAVA);
+		Registry.register(BuiltInRegistries.FEATURE, id("caldeira"), CALDEIRA);
+		Registry.register(BuiltInRegistries.FEATURE, id("foco_radioativo"), FOCO_RADIOATIVO);
+		// O tipo de função de densidade dos vulcões, usado pelo terreno (data/.../density_function/vulcao/).
+		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("vulcao"), DensidadeVulcao.CODEC.codec());
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

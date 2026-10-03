@@ -71,9 +71,10 @@ def normalizar(v):
 
 
 def salvar(img, mod, nome):
+    """Salva RGB, ou RGBA quando a imagem tem 4 canais (o fogo tem partes transparentes)."""
     os.makedirs(TEXTURAS[mod], exist_ok=True)
     caminho = os.path.join(TEXTURAS[mod], nome + ".png")
-    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(caminho)
+    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGBA" if img.shape[2] == 4 else "RGB").save(caminho)
     return caminho
 
 
@@ -190,6 +191,65 @@ def magma_radioativo_correndo():
     return np.vstack([_magma_quadro(6008, 32, 2 * k, 2 * np.pi * k / 16) for k in range(16)])
 
 
+# ---------------------------------------------------------------------------- o bioma vulcanico
+def escoria_radioativa():
+    """Rocha vulcanica quase preta com veios verdes que brilham: o material radioativo onde queima o
+    fogo verde (pedido do dono, 03/10/2026). Os veios sao as cristas de um ruido (onde ele passa
+    pelo meio), entao formam linhas finas e emendam nas bordas como o resto."""
+    # ⛑ 03/10/2026 — com as cristas de um ruido so', os veios cobriam o bloco num padrao de colmeia,
+    # verde demais e repetido. Misturar duas escalas quebra a regularidade; limites mais altos afinam.
+    rng = np.random.default_rng(7007)
+    v = normalizar(0.55 * ruido(rng, 8) + 0.25 * ruido(rng, 4) + 0.20 * rng.random((N, N)))
+    img = paleta(v, ["#1D1F20", "#26292A", "#303335", "#3B3F41"])
+    crista = 1 - np.abs(2 * normalizar(0.7 * ruido(rng, 4) + 0.3 * ruido(rng, 8)) - 1)
+    img[crista > 0.88] = hexa("#1B5E2A")
+    img[crista > 0.93] = hexa("#2FCB45")
+    img[crista > 0.975] = hexa("#8CFF7A")
+    pintas = rng.random((N, N))
+    img[pintas > 0.99] = hexa("#5CFF6A")
+    return img
+
+
+def _ruido_alto(rng, celulas_x, celulas_y, largura, altura):
+    """Ruido suave que da' a volta, num retangulo (o fogo anima subindo por uma faixa alta)."""
+    grade = rng.random((celulas_y, celulas_x))
+    saida = np.zeros((altura, largura))
+    for y in range(altura):
+        for x in range(largura):
+            gx, gy = x * celulas_x / largura, y * celulas_y / altura
+            x0, y0 = int(gx) % celulas_x, int(gy) % celulas_y
+            x1, y1 = (x0 + 1) % celulas_x, (y0 + 1) % celulas_y
+            fx, fy = gx - int(gx), gy - int(gy)
+            fx, fy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+            a = grade[y0, x0] * (1 - fx) + grade[y0, x1] * fx
+            b = grade[y1, x0] * (1 - fx) + grade[y1, x1] * fx
+            saida[y, x] = a * (1 - fy) + b * fy
+    return saida
+
+
+def fogo_radioativo(semente):
+    """O fogo verde, animado: 32 quadros 16x16, como o fogo do jogo (mesmo formato, arte nossa).
+    Um ruido que da' a volta numa faixa de 64 de altura sobe 2 pixels por quadro: depois de 32
+    quadros volta ao comeco, e a animacao emenda sem pulo. O ruido vira chama onde passa de um
+    limite (mais forte embaixo, sumindo no alto), com o miolo quase branco e a borda verde-escura."""
+    # ⛑ 03/10/2026 — com o perfil (y/16)^0.85, a chama so' ocupava o terco de baixo do bloco. O fogo
+    # do jogo sobe quase ate' o alto: o perfil agora comeca em 0.35 e as celulas do ruido sao
+    # mais altas que largas (linguas de fogo em pe').
+    rng = np.random.default_rng(semente)
+    faixa = 0.65 * _ruido_alto(rng, 6, 6, N, 64) + 0.35 * _ruido_alto(rng, 12, 12, N, 64)
+    altura = 0.35 + 0.65 * ((np.arange(N) + 1) / N) ** 0.7     # fraco no alto, forte embaixo
+    cores = [("#0E5A1C", 0.42), ("#1E9E2E", 0.53), ("#4EE04A", 0.66), ("#A8FF7A", 0.80), ("#E8FFD0", 0.95)]
+    quadros = []
+    for k in range(32):
+        v = np.roll(faixa, -2 * k, axis=0)[0:N] * altura[:, None] * 1.3
+        img = np.zeros((N, N, 4))
+        for cor, limite in cores:
+            img[v >= limite, :3] = hexa(cor)
+            img[v >= limite, 3] = 255
+        quadros.append(img)
+    return np.vstack(quadros)
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -216,10 +276,13 @@ GERADORES = [
     ("devilsden_terra", "tronco_morto_topo", tronco_morto_topo),
     ("devilsden_terra", "tabuas_mortas", tabuas_mortas),
     ("devilsden_terra", "rocha_destruida", rocha_destruida),
+    ("devilsden_terra", "escoria_radioativa", escoria_radioativa),
 ]
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),
+    ("devilsden_terra", "fogo_radioativo_0", lambda: fogo_radioativo(8008), 1),
+    ("devilsden_terra", "fogo_radioativo_1", lambda: fogo_radioativo(8009), 1),
 ]
 ITENS_GERADOS = [
     ("devilsden_terra", "liquido_balde_contaminada", lambda: liquido_no_balde("#8C8A4A", "#6B6A30", "#4E4D22")),

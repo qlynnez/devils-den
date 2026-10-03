@@ -1,0 +1,28 @@
+# M1h, só as erupções: abre o mundo do m1h-vulcao (teste_m1h2) e fotografa uma cratera e a caldeira
+# no meio da erupção (forçada com /dd erupcao e /dd erupcao_vulcao) e um pouco depois.
+mundo teste_m1h2 20261003
+comando gamerule doDaylightCycle false
+comando time set noon
+distancia 16
+comando dd ir_vulcao 250 0 0
+sincronizar 2000
+comando dd ir_bloco devilsden_terra:respiradouro 10 14 0 35
+sincronizar 4000
+esperar 160
+comando dd erupcao 48
+sincronizar 2000
+esperar 14
+foto m1h_erupcao
+esperar 100
+foto m1h_erupcao_depois
+comando dd ir_vulcao 70 30 20
+sincronizar 2000
+esperar 200
+comando dd erupcao_vulcao
+sincronizar 2000
+esperar 14
+foto m1h_erupcao_caldeira
+esperar 100
+foto m1h_erupcao_caldeira_depois
+distancia 12
+sair
