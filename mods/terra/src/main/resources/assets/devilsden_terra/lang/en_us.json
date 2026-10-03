@@ -7,5 +7,12 @@
 	"biome.devilsden_terra.floresta_morta": "Dead Forest",
 	"block.devilsden_terra.areia_queimada": "Burnt Sand",
 	"block.devilsden_terra.tronco_morto": "Dead Log",
-	"block.devilsden_terra.tabuas_mortas": "Dead Planks"
+	"block.devilsden_terra.tabuas_mortas": "Dead Planks",
+	"block.devilsden_terra.rocha_destruida": "Shattered Rock",
+	"block.devilsden_terra.agua_contaminada": "Contaminated Water",
+	"block.devilsden_terra.agua_radioativa": "Radioactive Water",
+	"block.devilsden_terra.magma_radioativo": "Radioactive Magma",
+	"item.devilsden_terra.balde_agua_contaminada": "Contaminated Water Bucket",
+	"item.devilsden_terra.balde_agua_radioativa": "Radioactive Water Bucket",
+	"item.devilsden_terra.balde_magma_radioativo": "Radioactive Magma Bucket"
 }

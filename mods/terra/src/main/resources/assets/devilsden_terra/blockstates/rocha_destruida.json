@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_terra:block/rocha_destruida"
+      },
+      {
+        "model": "devilsden_terra:block/rocha_destruida",
+        "y": 90
+      },
+      {
+        "model": "devilsden_terra:block/rocha_destruida",
+        "y": 180
+      },
+      {
+        "model": "devilsden_terra:block/rocha_destruida",
+        "y": 270
+      }
+    ]
+  }
+}

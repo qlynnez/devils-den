@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
 		"MundoEstavelMixin",
-		"SemMobsComunsMixin"
+		"SemMobsComunsMixin",
+		"GarrafaNaoPotavelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

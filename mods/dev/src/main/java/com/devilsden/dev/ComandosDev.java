@@ -1,5 +1,8 @@
 package com.devilsden.dev;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.function.Predicate;
 
 import com.devilsden.dev.mapa.AmostraBiomas;
@@ -19,8 +22,14 @@ import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -52,6 +61,18 @@ public final class ComandosDev {
 								.then(Commands.argument("passo", IntegerArgumentType.integer(4, 256))
 										.then(Commands.argument("nome", StringArgumentType.word())
 												.executes(ComandosDev::biomas)))))
+				.then(Commands.literal("colocar")
+						.then(Commands.argument("feature", ResourceLocationArgument.id())
+								.then(Commands.argument("frente", IntegerArgumentType.integer(-64, 64))
+										.then(Commands.argument("lado", IntegerArgumentType.integer(-64, 64))
+												.executes(ComandosDev::colocar)))))
+				.then(Commands.literal("sinal")
+						.then(Commands.argument("n", IntegerArgumentType.integer(0))
+								.executes(ComandosDev::sinal)))
+				.then(Commands.literal("ir_fluido")
+						.then(Commands.argument("fluido", ResourceLocationArgument.id())
+								.then(Commands.argument("raio_chunks", IntegerArgumentType.integer(1, 64))
+										.then(camera(ComandosDev::irFluido)))))
 				.then(Commands.literal("ir_bioma")
 						.then(Commands.argument("bioma", ResourceLocationArgument.id())
 								.then(camera(ComandosDev::irBioma)))));
@@ -60,7 +81,7 @@ public final class ComandosDev {
 	/** Os três argumentos de câmera comuns a ir e ir_bioma: altura acima do chão, yaw e pitch. */
 	private static ArgumentBuilder<CommandSourceStack, ?> camera(com.mojang.brigadier.Command<CommandSourceStack> executar) {
 		return Commands.argument("altura", IntegerArgumentType.integer(0, 300))
-				.then(Commands.argument("yaw", FloatArgumentType.floatArg(-180, 180))
+				.then(Commands.argument("yaw", FloatArgumentType.floatArg(-360, 360))
 						.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
 								.executes(executar)));
 	}
@@ -81,6 +102,49 @@ public final class ComandosDev {
 		}
 		fonte.sendSuccess(() -> Component.literal("[dd] mapa '" + nome + "' começou (raio " + raio + ")"), false);
 		return 1;
+	}
+
+	/**
+	 * Põe uma feature configurada (a mesma da geração natural) no chão, "frente" blocos adiante de quem
+	 * chamou e "lado" blocos para a direita. Serve para fotografar de perto o que é raro (um espinho de
+	 * rocha, uma cratera). ⛑ 03/10/2026 — o "/place feature" do jogo, chamado pelo roteiro, foi
+	 * recusado como "comando desconhecido" sem dizer o motivo; este caminho não depende dele.
+	 */
+	private static int colocar(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		CommandSourceStack fonte = ctx.getSource();
+		ServerPlayer jogador = fonte.getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		ResourceLocation id = ResourceLocationArgument.getId(ctx, "feature");
+		var feature = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(id);
+		if (feature == null) {
+			fonte.sendFailure(Component.literal("[dd] feature desconhecida: " + id));
+			return 0;
+		}
+		double yaw = Math.toRadians(jogador.getYRot());
+		double fx = -Math.sin(yaw);
+		double fz = Math.cos(yaw);
+		int frente = IntegerArgumentType.getInteger(ctx, "frente");
+		int lado = IntegerArgumentType.getInteger(ctx, "lado");
+		int x = (int) Math.floor(jogador.getX() + fx * frente - fz * lado);
+		int z = (int) Math.floor(jogador.getZ() + fz * frente + fx * lado);
+		int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+		boolean ok = feature.place(level, level.getChunkSource().getGenerator(), level.getRandom(), new BlockPos(x, y, z));
+		fonte.sendSuccess(() -> Component.literal("[dd] " + id + (ok ? " colocada em " : " NÃO coube em ") + "(" + x + ", " + y + ", " + z + ")"), false);
+		return ok ? 1 : 0;
+	}
+
+	/** A barreira do roteiro: grava saida/sinal-N. Como o servidor executa em ordem, sai depois de tudo o que veio antes. */
+	private static int sinal(CommandContext<CommandSourceStack> ctx) {
+		Path arquivo = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida")
+				.resolve("sinal-" + IntegerArgumentType.getInteger(ctx, "n"));
+		try {
+			Files.createDirectories(arquivo.getParent());
+			Files.writeString(arquivo, "ok");
+			return 1;
+		} catch (IOException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] não deu para gravar o sinal: " + e));
+			return 0;
+		}
 	}
 
 	private static int biomas(CommandContext<CommandSourceStack> ctx) {
@@ -130,6 +194,62 @@ public final class ComandosDev {
 		BlockPos destino = alvo;
 		fonte.sendSuccess(() -> Component.literal("[dd] em " + id + " (" + destino.getX() + ", " + destino.getZ() + ")"), false);
 		return 1;
+	}
+
+	/**
+	 * Procura o fluido pedido nos chunks em volta, anel por anel a partir de quem chamou, de cima para
+	 * baixo, e voa até o primeiro achado. Serve para fotografar o que é raro (as poças de água
+	 * contaminada, por exemplo). Gera os chunks que ainda não existem, então raio grande demora.
+	 */
+	private static int irFluido(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		CommandSourceStack fonte = ctx.getSource();
+		ServerLevel level = fonte.getLevel();
+		ResourceLocation id = ResourceLocationArgument.getId(ctx, "fluido");
+		Fluid alvo = BuiltInRegistries.FLUID.get(id);
+		if (alvo == Fluids.EMPTY) {
+			fonte.sendFailure(Component.literal("[dd] fluido desconhecido: " + id));
+			return 0;
+		}
+		int raio = IntegerArgumentType.getInteger(ctx, "raio_chunks");
+		BlockPos inicio = BlockPos.containing(fonte.getPosition());
+		for (int r = 0; r <= raio; r++) {
+			for (int dx = -r; dx <= r; dx++) {
+				for (int dz = -r; dz <= r; dz++) {
+					if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+						continue;
+					}
+					BlockPos achado = procurarNoChunk(level.getChunk((inicio.getX() >> 4) + dx, (inicio.getZ() >> 4) + dz), alvo);
+					if (achado != null) {
+						voar(ctx, achado.getX(), achado.getZ());
+						fonte.sendSuccess(() -> Component.literal("[dd] " + id + " em (" + achado.getX() + ", " + achado.getY() + ", " + achado.getZ() + ")"), false);
+						return 1;
+					}
+				}
+			}
+		}
+		fonte.sendFailure(Component.literal("[dd] nenhum " + id + " a até " + raio + " chunks"));
+		return 0;
+	}
+
+	private static BlockPos procurarNoChunk(LevelChunk chunk, Fluid alvo) {
+		LevelChunkSection[] secoes = chunk.getSections();
+		for (int s = secoes.length - 1; s >= 0; s--) {
+			LevelChunkSection secao = secoes[s];
+			if (secao.hasOnlyAir() || !secao.getStates().maybeHas(estado -> estado.getFluidState().getType().isSame(alvo))) {
+				continue;
+			}
+			int y0 = (chunk.getMinSection() + s) << 4;
+			for (int y = 15; y >= 0; y--) {
+				for (int z = 0; z < 16; z++) {
+					for (int x = 0; x < 16; x++) {
+						if (secao.getBlockState(x, y, z).getFluidState().getType().isSame(alvo)) {
+							return new BlockPos(chunk.getPos().getMinBlockX() + x, y0 + y, chunk.getPos().getMinBlockZ() + z);
+						}
+					}
+				}
+			}
+		}
+		return null;
 	}
 
 	private static void voar(CommandContext<CommandSourceStack> ctx, int x, int z) throws CommandSyntaxException {

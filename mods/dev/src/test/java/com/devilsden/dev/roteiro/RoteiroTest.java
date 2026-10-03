@@ -34,6 +34,13 @@ class RoteiroTest {
 	}
 
 	@Test
+	void sincronizarPedeUmLimiteEmTicks() {
+		assertEquals(6000, Roteiro.ler(List.of("sincronizar 6000")).get(0).inteiro(0));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("sincronizar")));
+		assertThrows(IllegalArgumentException.class, () -> Roteiro.ler(List.of("sincronizar logo")));
+	}
+
+	@Test
 	void sementeNegativaFunciona() {
 		assertEquals(-42L, Roteiro.ler(List.of("mundo x -42")).get(0).longo(1));
 	}

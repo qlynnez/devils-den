@@ -1,0 +1,36 @@
+package com.devilsden.terra.client;
+
+import com.devilsden.terra.DevilsDenTerra;
+import com.devilsden.terra.fluido.FluidosTerra;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.minecraft.client.renderer.RenderType;
+
+/**
+ * Como os líquidos do ermo aparecem na tela.
+ * - As duas águas usam a textura da água do PRÓPRIO jogo (referenciada pelo nome, não copiada),
+ *   tingida com a nossa cor, e ficam translúcidas como água.
+ * - O magma radioativo tem textura nossa, animada (lab/gera_texturas.py), e é opaco como a lava.
+ */
+public class DevilsDenTerraClient implements ClientModInitializer {
+	/** Turva: verde-oliva amarronzado. */
+	public static final int COR_CONTAMINADA = 0x6B6A30;
+	/** Verde tóxico. */
+	public static final int COR_RADIOATIVA = 0x58E03C;
+
+	@Override
+	public void onInitializeClient() {
+		FluidRenderHandlerRegistry.INSTANCE.register(FluidosTerra.AGUA_CONTAMINADA, FluidosTerra.AGUA_CONTAMINADA_CORRENTE,
+				SimpleFluidRenderHandler.coloredWater(COR_CONTAMINADA));
+		FluidRenderHandlerRegistry.INSTANCE.register(FluidosTerra.AGUA_RADIOATIVA, FluidosTerra.AGUA_RADIOATIVA_CORRENTE,
+				SimpleFluidRenderHandler.coloredWater(COR_RADIOATIVA));
+		FluidRenderHandlerRegistry.INSTANCE.register(FluidosTerra.MAGMA_RADIOATIVO, FluidosTerra.MAGMA_RADIOATIVO_CORRENTE,
+				new SimpleFluidRenderHandler(DevilsDenTerra.id("block/magma_radioativo_still"), DevilsDenTerra.id("block/magma_radioativo_flow")));
+		BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(),
+				FluidosTerra.AGUA_CONTAMINADA, FluidosTerra.AGUA_CONTAMINADA_CORRENTE,
+				FluidosTerra.AGUA_RADIOATIVA, FluidosTerra.AGUA_RADIOATIVA_CORRENTE);
+	}
+}

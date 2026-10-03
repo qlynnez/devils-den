@@ -53,6 +53,8 @@ public final class ExecutorRoteiro {
 	private boolean mundoPedido;
 	private boolean fotoPreparada;
 	private boolean encerrando;
+	private int sinal;
+	private boolean sinalEnviado;
 
 	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
 		this.passos = passos;
@@ -144,6 +146,7 @@ public final class ExecutorRoteiro {
 				}
 			}
 			case "foto" -> this.foto(mc, passo);
+			case "sincronizar" -> this.sincronizar(mc, passo);
 			case "sair" -> this.sair(mc);
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}
@@ -183,6 +186,34 @@ public final class ExecutorRoteiro {
 		mc.options.hideGui = false;
 		this.fotoPreparada = false;
 		this.avancar(passo);
+	}
+
+	/**
+	 * Barreira: manda "/dd sinal N" e espera o arquivo saida/sinal-N. O servidor executa os comandos
+	 * em ordem, então o sinal só aparece depois que TODOS os anteriores terminaram.
+	 */
+	private void sincronizar(Minecraft mc, Passo passo) {
+		Path arquivo = this.dir.resolve("saida").resolve("sinal-" + this.sinal);
+		if (!this.sinalEnviado) {
+			this.sinal++;
+			arquivo = this.dir.resolve("saida").resolve("sinal-" + this.sinal);
+			try {
+				Files.deleteIfExists(arquivo);
+			} catch (IOException e) {
+				DevilsDenDev.LOGGER.warn("[roteiro] não deu para apagar {}", arquivo, e);
+			}
+			mc.player.connection.sendCommand("dd sinal " + this.sinal);
+			this.sinalEnviado = true;
+			return;
+		}
+		if (Files.exists(arquivo)) {
+			this.sinalEnviado = false;
+			this.avancar(passo);
+		} else if (++this.aguardando > passo.inteiro(0)) {
+			this.registrar("o servidor não respondeu ao sinal " + this.sinal + " a tempo");
+			this.sinalEnviado = false;
+			this.avancar(passo);
+		}
 	}
 
 	private void sair(Minecraft mc) {

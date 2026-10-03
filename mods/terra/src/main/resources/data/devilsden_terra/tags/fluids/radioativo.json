@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_terra:agua_radioativa",
+    "devilsden_terra:agua_radioativa_corrente",
+    "devilsden_terra:magma_radioativo",
+    "devilsden_terra:magma_radioativo_corrente"
+  ]
+}

@@ -1,0 +1,47 @@
+# M1e: biomas com 1/3 do tamanho (agora a erosão que escolhe o bioma também), mistura nova do chão do
+# ermo, e as fotos das poças sincronizadas (o servidor termina a busca ANTES de a foto ser tirada).
+mundo teste_m1e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd mapa 512 m1e
+aguardar_arquivo saida/m1e/PRONTO 24000
+comando dd biomas 8192 32 m1e
+sincronizar 2000
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 1 30 3
+sincronizar 2000
+esperar 120
+foto m1e_ermo_olhos
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 45 30 50
+sincronizar 2000
+esperar 140
+foto m1e_ermo_alto
+# leito seco de mais perto, para ver crateras e espinhos de rocha
+comando dd ir_bioma devilsden_terra:leito_seco 14 30 30
+sincronizar 2000
+esperar 140
+foto m1e_leito_perto
+comando dd ir_bioma devilsden_terra:leito_seco 45 210 50
+sincronizar 2000
+esperar 140
+foto m1e_leito_alto
+# as poças: a busca começa DE DENTRO da floresta morta, onde elas nascem
+comando dd ir_bioma devilsden_terra:floresta_morta 10 0 40
+sincronizar 2000
+comando dd ir_fluido devilsden_terra:agua_contaminada 48 10 0 55
+sincronizar 12000
+esperar 140
+foto m1e_agua_contaminada
+comando dd ir_bioma devilsden_terra:floresta_morta 10 0 40
+sincronizar 2000
+comando dd ir_fluido devilsden_terra:agua_radioativa 48 10 0 55
+sincronizar 12000
+esperar 140
+foto m1e_agua_radioativa
+comando dd ir_bioma devilsden_terra:terras_vulcanicas 10 0 40
+sincronizar 2000
+comando dd ir_fluido devilsden_terra:magma_radioativo 32 16 0 60
+sincronizar 12000
+esperar 140
+foto m1e_magma_radioativo
+sair

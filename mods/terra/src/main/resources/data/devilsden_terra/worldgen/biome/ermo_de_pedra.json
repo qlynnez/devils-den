@@ -41,7 +41,9 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "minecraft:lake_lava_surface",
+      "devilsden_terra:lago_magma_radioativo_ermo"
     ],
     [
       "minecraft:amethyst_geode"

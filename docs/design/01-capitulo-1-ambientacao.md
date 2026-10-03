@@ -90,6 +90,31 @@ O que vale copiar como **técnica** está no [[02-roteiro-capitulo-1]].
   quente, e à noite esfria, por ser deserto. No inverno, à noite, fica ainda mais frio.
 - No futuro: criaturas específicas de cada estação.
 
+## Pedidos depois de aprovar o M1 (03/10/2026)
+
+O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pediu:
+- **Os quatro líquidos:**
+  - **água contaminada:** causa enjoo e "pode gerar doenças ao contato";
+  - **água radioativa:** "tom verde ou roxo escuro, não potável, emite radiação que afeta o
+    jogador";
+  - as duas são poças "extremamente raras", que "não apareceriam nos biomas mais quentes;
+    apareceriam apenas na floresta morta";
+  - **lava normal** do Minecraft e **magma radioativo**: no ermo de pedra, lava normal "com baixa
+    chance de magma radioativo"; nas terras vulcânicas, "a proporção seria invertida: maior parte
+    magma radioativo e menor parte lava normal".
+- **Leito seco mais irregular**, "inspirado na ravina que pode ser vista na foto": um terreno mais
+  destruído, com crateras e "espinhos de pedra, como placas tectônicas colidindo e levantando o
+  terreno para cima". Nem tão comuns "a ponto de comprometer a visualização do bioma, nem tão
+  raras que o jogador nunca as encontrasse".
+- **Ermo de pedra mais variado**, sem repetir tanto o pedregulho: pedregulho, pedra lisa, cascalho
+  e um bloco novo, a **rocha destruída** ("semelhante a granito, porém mais cinza"). A paleta
+  continua cinza, com uma diferença sutil.
+- **Tamanho dos biomas:** grandes o bastante para não trocar "a cada 15 segundos" andando em linha
+  reta, mas não tanto que o jogador passe horas sem achar outro. "Se eu construir uma torre e
+  observar o horizonte, verei cerca de 15 biomas, com repetições."
+- **Depois, sem prioridade:** um brainstorm de blocos novos que façam sentido para o jogo. A areia
+  queimada "foi apenas uma sugestão" dele.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

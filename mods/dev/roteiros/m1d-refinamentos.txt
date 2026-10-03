@@ -1,0 +1,46 @@
+# M1d: os refinamentos pedidos pelo dono depois de aprovar o M1 (03/10/2026).
+# Biomas com metade do tamanho, ermo com rocha destruída, leito seco destruído, os quatro líquidos.
+mundo teste_m1d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd mapa 512 m1d
+aguardar_arquivo saida/m1d/PRONTO 24000
+comando dd biomas 8192 32 m1d
+# o ermo com a mistura nova de chão
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 1 30 3
+esperar 120
+foto m1d_ermo_olhos
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 45 30 50
+esperar 160
+foto m1d_ermo_alto
+# o leito seco destruído: ravinas, crateras, espinhos de rocha
+comando dd ir_bioma devilsden_terra:leito_seco 45 30 50
+esperar 160
+foto m1d_leito_alto
+comando dd ir_bioma devilsden_terra:leito_seco 2 30 5
+esperar 120
+foto m1d_leito_olhos
+# as poças raras (procuradas nos chunks do mapa)
+comando dd ir_fluido devilsden_terra:agua_contaminada 32 10 0 55
+esperar 140
+foto m1d_agua_contaminada
+comando dd ir_fluido devilsden_terra:agua_radioativa 32 10 0 55
+esperar 140
+foto m1d_agua_radioativa
+comando dd ir_fluido devilsden_terra:magma_radioativo 32 14 0 55
+esperar 140
+foto m1d_magma_radioativo
+# vitrine: os três baldes numa parede de rocha destruída e uma poça de cada líquido no chão
+comando dd ir 0 0 0 0 20
+esperar 80
+comando execute at @s run fill ~-3 ~ ~5 ~3 ~2 ~5 devilsden_terra:rocha_destruida
+comando execute at @s run summon item_frame ~-1 ~1 ~4 {Facing:2b,Item:{id:"devilsden_terra:balde_agua_contaminada",Count:1b}}
+comando execute at @s run summon item_frame ~0 ~1 ~4 {Facing:2b,Item:{id:"devilsden_terra:balde_agua_radioativa",Count:1b}}
+comando execute at @s run summon item_frame ~1 ~1 ~4 {Facing:2b,Item:{id:"devilsden_terra:balde_magma_radioativo",Count:1b}}
+comando execute at @s run setblock ~-2 ~-1 ~3 devilsden_terra:agua_contaminada
+comando execute at @s run setblock ~0 ~-1 ~3 devilsden_terra:agua_radioativa
+comando execute at @s run setblock ~2 ~-1 ~3 devilsden_terra:magma_radioativo
+esperar 60
+foto m1d_vitrine
+sair

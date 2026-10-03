@@ -5,8 +5,8 @@
   "effects": {
     "fog_color": 8288878,
     "sky_color": 9341824,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
+    "water_color": 4082218,
+    "water_fog_color": 2765600,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -41,7 +41,9 @@
   "features": [
     [],
     [
-      "minecraft:lake_lava_underground"
+      "minecraft:lake_lava_underground",
+      "devilsden_terra:lago_contaminado_floresta",
+      "devilsden_terra:lago_radioativo_floresta"
     ],
     [
       "minecraft:amethyst_geode"

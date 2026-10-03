@@ -43,7 +43,8 @@
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "devilsden_terra:lago_magma_radioativo_vulcao",
+      "devilsden_terra:lago_lava_vulcao"
     ],
     [
       "minecraft:amethyst_geode"

@@ -27,6 +27,10 @@ TEXTURAS = {
     "devilsden_terra": os.path.join(RAIZ, "mods", "terra", "src", "main", "resources", "assets",
                                     "devilsden_terra", "textures", "block"),
 }
+ITENS = {
+    "devilsden_terra": os.path.join(RAIZ, "mods", "terra", "src", "main", "resources", "assets",
+                                    "devilsden_terra", "textures", "item"),
+}
 N = 16
 
 
@@ -138,11 +142,89 @@ def tabuas_mortas():
     return img
 
 
+def rocha_destruida():
+    """Parece granito (pedido do dono, 03/10/2026), porem cinza: manchas medias de cinza claro e
+    escuro, pintas e algumas rachaduras finas. Mais 'quebrada' que a pedra, mais lisa que o pedregulho."""
+    rng = np.random.default_rng(4005)
+    v = normalizar(0.45 * ruido(rng, 8) + 0.30 * ruido(rng, 4) + 0.25 * rng.random((N, N)))
+    img = paleta(v, ["#5E5E5C", "#6E6E6B", "#7D7D79", "#8C8C87", "#9C9C96"])
+    pintas = rng.random((N, N))
+    img[pintas < 0.06] = hexa("#4A4A48")
+    img[pintas > 0.95] = hexa("#B0B0A8")
+    for _ in range(2):
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        for _ in range(int(rng.integers(4, 8))):
+            img[y % N, x % N] = hexa("#3E3E3C")
+            x += int(rng.integers(-1, 2))
+            y += 1
+    return img
+
+
+# ------------------------------------------------------------------------- o magma radioativo
+def _magma_quadro(rng_base, tamanho, desloc_y, fase):
+    """Um quadro do magma: ruido que da' a volta, deslocado (para correr) e pulsando (fase)."""
+    global N
+    salvo, N = N, tamanho
+    try:
+        a = ruido(np.random.default_rng(rng_base), 4)
+        b = ruido(np.random.default_rng(rng_base + 1), 8)
+    finally:
+        N = salvo
+    v = 0.6 * np.roll(a, desloc_y, axis=0) + 0.4 * np.roll(b, -desloc_y // 2, axis=1)
+    v = normalizar(v) * (0.85 + 0.15 * np.sin(fase))
+    cores = [hexa(c) for c in ["#2A0A3A", "#4B1268", "#7A1FA2", "#B23CE0", "#E07BFF", "#F6C8FF"]]
+    idx = np.clip((v * len(cores)).astype(int), 0, len(cores) - 1)
+    img = np.zeros((tamanho, tamanho, 3))
+    for i, c in enumerate(cores):
+        img[idx == i] = c
+    return img
+
+
+def magma_radioativo_parado():
+    """Lava roxa e incandescente (a cor da radiacao aqui), borbulhando devagar: 20 quadros 16x16."""
+    return np.vstack([_magma_quadro(6006, 16, k // 2, 2 * np.pi * k / 20) for k in range(20)])
+
+
+def magma_radioativo_correndo():
+    """O mesmo magma descendo: 16 quadros 32x32 (texturas de fluido correndo tem o dobro do tamanho)."""
+    return np.vstack([_magma_quadro(6008, 32, 2 * k, 2 * np.pi * k / 16) for k in range(16)])
+
+
+# --------------------------------------------------------------------- o liquido dentro do balde
+# ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
+# so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
+# tiradas da diferenca entre o balde vazio e o de agua do jogo, em 03/10/2026; nenhum pixel deles vem para ca'.
+BOCA_DO_BALDE = ["....######......", "..##########....", "..##########....", "....######......"]
+
+
+def liquido_no_balde(clara, media, escura):
+    img = np.zeros((N, N, 4))
+    for i, linha in enumerate(BOCA_DO_BALDE):
+        y = 2 + i
+        for x, ch in enumerate(linha):
+            if ch == "#":
+                xx = x + 1
+                cor = clara if (i == 0 or xx < 6) else (escura if i == 3 else media)
+                img[y, xx, :3] = hexa(cor)
+                img[y, xx, 3] = 255
+    return img
+
+
 GERADORES = [
     ("devilsden_terra", "areia_queimada", areia_queimada),
     ("devilsden_terra", "tronco_morto", tronco_morto_lado),
     ("devilsden_terra", "tronco_morto_topo", tronco_morto_topo),
     ("devilsden_terra", "tabuas_mortas", tabuas_mortas),
+    ("devilsden_terra", "rocha_destruida", rocha_destruida),
+]
+ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
+    ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
+    ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),
+]
+ITENS_GERADOS = [
+    ("devilsden_terra", "liquido_balde_contaminada", lambda: liquido_no_balde("#8C8A4A", "#6B6A30", "#4E4D22")),
+    ("devilsden_terra", "liquido_balde_radioativa", lambda: liquido_no_balde("#A8FF8A", "#58E03C", "#3A9E26")),
+    ("devilsden_terra", "liquido_balde_magma", lambda: liquido_no_balde("#F6C8FF", "#B23CE0", "#7A1FA2")),
 ]
 
 
@@ -163,6 +245,16 @@ if __name__ == "__main__":
         img = gerar()
         print(f"  {salvar(img, mod, nome)}")
         feitas.append(img)
+    for mod, nome, gerar, ticks in ANIMADAS:
+        caminho = salvar(gerar(), mod, nome)
+        with open(caminho + ".mcmeta", "w", encoding="utf-8", newline="\n") as f:
+            f.write('{\n  "animation": {\n    "frametime": %d\n  }\n}\n' % ticks)
+        print(f"  {caminho} (+ .mcmeta, animada)")
+    for mod, nome, gerar in ITENS_GERADOS:
+        os.makedirs(ITENS[mod], exist_ok=True)
+        caminho = os.path.join(ITENS[mod], nome + ".png")
+        Image.fromarray(np.clip(gerar(), 0, 255).astype(np.uint8), "RGBA").save(caminho)
+        print(f"  {caminho}")
     if "--previa" in sys.argv:
         destino = os.path.join(os.environ.get("TEMP", RAIZ), "devilsden_previa_texturas.png")
         print(f"  previa: {previa(feitas, destino)}")

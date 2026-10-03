@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **8 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **10 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -24,6 +24,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[getheight-do-chunk-ja-e-o-topo]] | ChunkAccess.getHeight devolve o bloco do topo; Level.getHeight devolve o ar acima (topo + 1) | ÚTIL | jogo |
 | [[biomas-proprios-viram-experimental]] | overworld com biomas próprios vira "experimental" (aviso + backup a cada abertura); o MundoEstavelMixin resolve | FORTE | jogo |
 | [[calibrar-biomas-pelo-clima-medido]] | a proporção dos biomas se acerta medindo o clima no jogo (/dd biomas) e calibrando, nunca no chute | FORTE | jogo |
+| [[fluido-na-familia-agua-herda-tudo]] | líquido novo na tag water ou lava herda TODO o comportamento, inclusive os furos (frasco enche de água limpa; contagem pela tag erra) | FORTE | jogo |
+| [[comando-do-roteiro-so-envia]] | no roteiro, "comando" só envia; depois de comando demorado, "sincronizar" antes da foto | ÚTIL | build |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -42,6 +44,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | altura do chão errada por 1 / "ar" no topo / jogador dentro do chão | [[getheight-do-chunk-ja-e-o-topo]] |
 | "aparece aviso de configurações experimentais" / "pede backup ao abrir o mundo" | [[biomas-proprios-viram-experimental]] |
 | "quero mais (ou menos) deste bioma" / "o bioma está longe demais" | [[calibrar-biomas-pelo-clima-medido]] |
+| "vamos fazer um líquido novo" / "a contagem de água subiu" / "dá para beber isso?" | [[fluido-na-familia-agua-herda-tudo]] |
+| "a foto saiu antes de a câmera chegar" / "a foto saiu igual à anterior" | [[comando-do-roteiro-so-envia]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

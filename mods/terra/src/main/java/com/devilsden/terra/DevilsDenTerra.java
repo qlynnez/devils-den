@@ -1,5 +1,7 @@
 package com.devilsden.terra;
 
+import com.devilsden.terra.fluido.FluidosTerra;
+
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,13 +29,18 @@ public class DevilsDenTerra implements ModInitializer {
 	/** O terreno do Devils Den (data/devilsden_terra/worldgen/noise_settings/ermo.json). */
 	public static final ResourceKey<NoiseGeneratorSettings> TERRENO = ResourceKey.create(Registries.NOISE_SETTINGS, id("ermo"));
 
-	/** A árvore morta (usada em data/devilsden_terra/worldgen/configured_feature/arvore_morta.json). */
+	/** As features feitas em código, usadas pelos JSON de data/devilsden_terra/worldgen/configured_feature/. */
 	public static final Feature<NoneFeatureConfiguration> ARVORE_MORTA = new ArvoreMorta(NoneFeatureConfiguration.CODEC);
+	public static final Feature<NoneFeatureConfiguration> CRATERA = new Cratera(NoneFeatureConfiguration.CODEC);
+	public static final Feature<NoneFeatureConfiguration> ESPINHO_DE_ROCHA = new EspinhoDeRocha(NoneFeatureConfiguration.CODEC);
 
 	@Override
 	public void onInitialize() {
 		BlocosTerra.iniciar();
+		FluidosTerra.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("arvore_morta"), ARVORE_MORTA);
+		Registry.register(BuiltInRegistries.FEATURE, id("cratera"), CRATERA);
+		Registry.register(BuiltInRegistries.FEATURE, id("espinho_de_rocha"), ESPINHO_DE_ROCHA);
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

@@ -7,5 +7,12 @@
 	"biome.devilsden_terra.floresta_morta": "Floresta Morta",
 	"block.devilsden_terra.areia_queimada": "Areia Queimada",
 	"block.devilsden_terra.tronco_morto": "Tronco Morto",
-	"block.devilsden_terra.tabuas_mortas": "Tábuas Mortas"
+	"block.devilsden_terra.tabuas_mortas": "Tábuas Mortas",
+	"block.devilsden_terra.rocha_destruida": "Rocha Destruída",
+	"block.devilsden_terra.agua_contaminada": "Água Contaminada",
+	"block.devilsden_terra.agua_radioativa": "Água Radioativa",
+	"block.devilsden_terra.magma_radioativo": "Magma Radioativo",
+	"item.devilsden_terra.balde_agua_contaminada": "Balde de Água Contaminada",
+	"item.devilsden_terra.balde_agua_radioativa": "Balde de Água Radioativa",
+	"item.devilsden_terra.balde_magma_radioativo": "Balde de Magma Radioativo"
 }

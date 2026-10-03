@@ -101,13 +101,14 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
 - **Pronto quando:** gradlew.bat build passa com todos os jars, e uma rodada automática gera mapa,
   contagem e fotos de um mundo comum, que o agente lê.
 
-### M1 — O chão do mundo (Terra) · ✅ feito em 03/10/2026, aguardando a aprovação do dono
+### M1 — O chão do mundo (Terra) · ✅ APROVADO pelo dono em 03/10/2026
 - **Medido:**
   - 0 blocos de água em 1.024×1.024 blocos, em três rodadas;
   - os 5 biomas em proporção calibrada (35/24/17/16/8%), todos a até 544 m do início;
   - 94% do chão entre Y 48 e 79;
   - nenhum mob (só blocos caindo).
-- **Fotos para aprovar:** `docs/design/fotos/m1/prancha-m1.png`.
+- **Fotos (aprovadas):** `docs/design/fotos/m1/prancha-m1.png`. Os refinamentos que o dono pediu
+  ao aprovar viraram o M1d, logo abaixo.
 - **Achados do marco:** o mundo pedia backup a cada abertura (resolvido no Terra), e os biomas no
   chute deram 70% de ermo (agora são calibrados).
 - **Em aberto para o dono:** as manchas de granito, diorito e cobre na pedra do ermo (0,4% da
@@ -139,6 +140,31 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - a maior parte do terreno é plana, pelo histograma de altura (a meta exata se fecha com as
     primeiras fotos);
   - **o dono aprova as fotos** de cada bioma.
+
+### M1d — Refinamentos pedidos pelo dono · ✅ feito em 03/10/2026, aguardando o retorno do dono
+- **O pedido:** [[01-capitulo-1-ambientacao]], seção "Pedidos depois de aprovar o M1".
+- **Feito:**
+  - os quatro líquidos (água contaminada, água radioativa, lava, magma radioativo), com baldes e
+    raridades;
+  - o leito seco destruído (ravinas 5×, crateras, espinhos de rocha);
+  - a rocha destruída e a mistura nova do chão do ermo;
+  - biomas com cerca de 1/3 do tamanho do jogo.
+- **Medido:**
+  - água comum 0;
+  - mobs 0;
+  - biomas 31/27/16/16/10%;
+  - troca de bioma a cada 224 blocos (52 s andando);
+  - 9 manchas da torre (32 chunks);
+  - ermo com pedra 39%, rocha 32%, cascalho 12%, pedra lisa 8% e pedregulho 7%.
+- **Fotos:** `docs/design/fotos/m1d/prancha-m1d.png`.
+- **Para o dono decidir:**
+  - a "pedra lisa" (o bloco do jogo parece lajotas): fica ou vira pedra comum?
+  - o tamanho dos biomas: menor (mais variedade da torre, mas trocas rápidas) ou fica?
+  - os espinhos: forma e frequência;
+  - os efeitos provisórios dos líquidos;
+  - as manchas de minério na pedra do ermo (pendente do M1).
+- **Também pendente:** o brainstorm de blocos novos, sem prioridade.
+- **Como funciona:** [[../arquitetura/06-o-chao-do-mundo]].
 
 ### M2 — Atmosfera e clima · a fazer (escolhido pelo dono como o próximo depois do M1)
 - Neblina densa com a cor do bioma; partículas de poeira e cinza; sons de ambiente.

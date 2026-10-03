@@ -29,6 +29,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | comando TEXTO | roda um comando sem a barra (time set noon, dd mapa 256 m0…) |
 | aguardar_arquivo CAMINHO TICKS | espera um arquivo aparecer (o PRONTO do mapa) |
 | foto NOME | foto sem a interface, em screenshots/NOME.png |
+| sincronizar TICKS | espera o servidor terminar todos os comandos já enviados (no máximo TICKS) |
 | sair | fecha o mundo e o jogo |
 
 ### Os comandos do jogo
@@ -63,6 +64,25 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | biomas-amplo.txt | só a amostra de 16×16 km, para calibrar |
 | m1b-blocos-e-arvores.txt | biomas calibrados, blocos novos, árvores e vitrine |
 | m1c-fechamento.txt | fotos de cada bioma do alto e na altura dos olhos, e a vitrine no chão |
+| m1d-refinamentos.txt | líquidos, leito seco destruído, rocha destruída; vitrine com os baldes e as poças |
+| m1e-ajustes.txt | biomas com 1/3 do tamanho; fotos das poças raras, com `sincronizar` |
+| m1f-leito-seco.txt | espinho de rocha e cratera postos na frente da câmera com `/dd colocar` |
+
+### Mais comandos (desde o M1d)
+- `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
+  baixo, e voa até o primeiro achado. ⚠ Gera os chunks que faltam, e um raio grande demora: use
+  `sincronizar` depois.
+- `/dd colocar FEATURE FRENTE LADO`: põe uma feature configurada (a mesma da geração natural) no
+  chão, FRENTE blocos à frente e LADO à direita. O `/place feature` do jogo, mandado pelo roteiro,
+  foi recusado como comando desconhecido, sem dizer o motivo (03/10/2026).
+- `/dd sinal N` e o passo sincronizar: a barreira do roteiro. O `sincronizar` só termina
+  quando o servidor acabou tudo o que foi mandado antes
+  ([[../aprendizados/comando-do-roteiro-so-envia]]).
+- **Ângulos:** YAW aceita de -360 a 360. ⛑ Um 210 com o limite antigo de 180 fez o comando falhar
+  em silêncio, e a foto saiu igual à anterior.
+- **No contagem.json, desde o M1d:**
+  - `fluidos`: cada fluido pelo nome; a "água" é só a comum;
+  - `topo_por_bioma`: os 8 blocos de topo mais comuns em cada bioma, em %.
 
 ### Os cuidados que já estão no código
 - **Tela de acessibilidade e pausa automática.** O executor desliga a tela de acessibilidade da
@@ -95,7 +115,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste:** RoteiroTest (6 casos) e CoresTest (6 casos). Mudou o formato do
+- **Lógica pura tem teste:** RoteiroTest (7 casos) e CoresTest (6 casos). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 

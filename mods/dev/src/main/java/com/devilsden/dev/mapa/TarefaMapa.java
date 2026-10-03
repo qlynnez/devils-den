@@ -28,7 +28,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -68,6 +68,9 @@ public final class TarefaMapa {
 	private final Map<String, Integer> indiceBioma = new HashMap<>();
 	private final Map<String, Long> blocos = new TreeMap<>();
 	private final Map<String, Long> topo = new TreeMap<>();
+	private final Map<String, Map<String, Long>> topoPorBioma = new HashMap<>();
+	/** Todo fluido, pelo nome. ⚠ Os líquidos do Devils Den são da família "água" do jogo (tag water): contar pela tag inflaria a água comum. */
+	private final Map<String, Long> fluidos = new TreeMap<>();
 	private final long inicio = System.currentTimeMillis();
 	private long agua;
 	private long lava;
@@ -145,8 +148,10 @@ public final class TarefaMapa {
 				int i = (wz - this.z0) * this.largura + (wx - this.x0);
 				this.altura[i] = y;
 				this.cor[i] = estado.getMapColor(this.level, pos).col;
-				this.topo.merge(BuiltInRegistries.BLOCK.getKey(estado.getBlock()).toString(), 1L, Long::sum);
+				String idBloco = BuiltInRegistries.BLOCK.getKey(estado.getBlock()).toString();
+				this.topo.merge(idBloco, 1L, Long::sum);
 				String id = this.level.getBiome(pos).unwrapKey().map(k -> k.location().toString()).orElse("?");
+				this.topoPorBioma.computeIfAbsent(id, k -> new TreeMap<>()).merge(idBloco, 1L, Long::sum);
 				this.bioma[i] = (short) (int) this.indiceBioma.computeIfAbsent(id, k -> {
 					this.biomas.add(k);
 					return this.biomas.size() - 1;
@@ -162,10 +167,15 @@ public final class TarefaMapa {
 					return;
 				}
 				this.blocos.merge(BuiltInRegistries.BLOCK.getKey(estado.getBlock()).toString(), (long) n, Long::sum);
-				if (estado.getFluidState().is(FluidTags.WATER)) {
-					this.agua += n;
-				} else if (estado.getFluidState().is(FluidTags.LAVA)) {
-					this.lava += n;
+				FluidState fluido = estado.getFluidState();
+				if (!fluido.isEmpty()) {
+					String idFluido = BuiltInRegistries.FLUID.getKey(fluido.getType()).toString();
+					this.fluidos.merge(idFluido, (long) n, Long::sum);
+					if (idFluido.equals("minecraft:water") || idFluido.equals("minecraft:flowing_water")) {
+						this.agua += n;
+					} else if (idFluido.equals("minecraft:lava") || idFluido.equals("minecraft:flowing_lava")) {
+						this.lava += n;
+					}
 				}
 			});
 		}
@@ -207,6 +217,7 @@ public final class TarefaMapa {
 		json.put("area", Map.of("x0", this.x0, "z0", this.z0, "largura_blocos", this.largura, "chunks", this.ladoChunks * this.ladoChunks));
 		json.put("blocos_de_agua", this.agua);
 		json.put("blocos_de_lava", this.lava);
+		json.put("fluidos", this.fluidos);
 		Map<String, String> biomasPct = new LinkedHashMap<>();
 		for (int b = 0; b < this.biomas.size(); b++) {
 			biomasPct.put(this.biomas.get(b), String.format("%.1f%%", 100.0 * porBioma[b] / colunas));
@@ -222,6 +233,14 @@ public final class TarefaMapa {
 		json.put("altura_do_chao", alturas);
 		json.put("mobs_na_area", entidades);
 		json.put("bloco_do_topo", ordenarPorValor(this.topo, 25));
+		Map<String, Map<String, String>> porBiomaPct = new TreeMap<>();
+		this.topoPorBioma.forEach((b, contagem) -> {
+			long colunasDoBioma = contagem.values().stream().mapToLong(Long::longValue).sum();
+			Map<String, String> pct = new LinkedHashMap<>();
+			ordenarPorValor(contagem, 8).forEach((bloco, n) -> pct.put(bloco, String.format("%.1f%%", 100.0 * n / colunasDoBioma)));
+			porBiomaPct.put(b, pct);
+		});
+		json.put("topo_por_bioma", porBiomaPct);
 		json.put("todos_os_blocos", ordenarPorValor(this.blocos, 60));
 		json.put("tempo_ms", System.currentTimeMillis() - this.inicio);
 

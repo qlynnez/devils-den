@@ -14,8 +14,13 @@ import java.util.Map;
  * comando &lt;texto...&gt;                   roda um comando, sem a barra (ex.: time set noon)
  * aguardar_arquivo &lt;caminho&gt; &lt;ticks&gt;  espera um arquivo aparecer (ex.: saida/m0/PRONTO)
  * foto &lt;nome&gt;                         tira uma foto sem a interface, em screenshots/&lt;nome&gt;.png
+ * sincronizar &lt;ticks&gt;                  espera o servidor terminar TODOS os comandos já enviados
  * sair                                fecha o mundo e o jogo
  * </pre>
+ *
+ * ⛑ 03/10/2026 — "comando" só ENVIA: o servidor executa depois, no tempo dele. Uma busca que gera
+ * chunks (/dd ir_fluido) levou mais que o "esperar" seguinte, e a foto saiu antes de a câmera se
+ * mover. Depois de comando demorado, use "sincronizar" antes do "esperar".
  *
  * Lógica pura, sem Minecraft: testada por {@code RoteiroTest}.
  */
@@ -27,6 +32,7 @@ public final class Roteiro {
 			"comando", 1,
 			"aguardar_arquivo", 2,
 			"foto", 1,
+			"sincronizar", 1,
 			"sair", 0);
 
 	private Roteiro() {
@@ -62,6 +68,7 @@ public final class Roteiro {
 				case "mundo" -> passo.longo(1);
 				case "esperar" -> passo.inteiro(0);
 				case "aguardar_arquivo" -> passo.inteiro(1);
+				case "sincronizar" -> passo.inteiro(0);
 				default -> {
 				}
 			}

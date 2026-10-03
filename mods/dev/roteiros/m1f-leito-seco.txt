@@ -1,0 +1,20 @@
+# M1f: o leito seco destruído, de perto. Abre o mundo do M1e, mostra um espinho de rocha e uma cratera
+# postos na frente da câmera com o /dd colocar (as mesmas features da geração natural; o /place feature do
+# jogo foi recusado quando mandado pelo roteiro) e
+# tira uma foto aérea do leito com os naturais.
+mundo teste_m1e 20261003
+comando gamerule doDaylightCycle false
+comando time set noon
+comando dd ir_bioma devilsden_terra:leito_seco 6 0 12
+sincronizar 2000
+comando dd colocar devilsden_terra:espinho_de_rocha 14 0
+comando dd colocar devilsden_terra:espinho_de_rocha 22 -9
+comando dd colocar devilsden_terra:cratera 20 10
+sincronizar 2000
+esperar 100
+foto m1f_espinho_e_cratera
+comando dd ir_bioma devilsden_terra:leito_seco 40 210 45
+sincronizar 2000
+esperar 160
+foto m1f_leito_alto
+sair

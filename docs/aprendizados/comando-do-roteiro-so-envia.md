@@ -1,0 +1,33 @@
+---
+title: No roteiro, "comando" só envia; o que demora pede "sincronizar"
+atualizado: 03/10/2026
+forca: ÚTIL
+tema: build
+responde: "a foto saiu antes de a câmera chegar" · "a foto saiu igual à anterior" · "o roteiro não esperou o comando"
+---
+
+## A regra
+O passo `comando` do roteiro de teste **envia** o comando ao servidor e segue em frente. O servidor
+executa quando der. Depois de um comando que pode demorar, use `sincronizar` antes de
+`esperar` e `foto`. Isso vale para `/dd ir_fluido` (gera chunks), `/dd ir_bioma` longe e `/dd biomas`.
+O `sincronizar` só termina quando o servidor acabou tudo o que veio antes.
+
+## O que foi medido
+03/10/2026, rodada M1d:
+- A foto do magma radioativo foi salva às **14:22:40** e o servidor só achou o magma às **14:22:41**.
+- As fotos das duas poças saíram **iguais** à anterior, porque a câmera ainda não tinha se movido.
+  As buscas que falharam geraram milhares de chunks antes de desistir.
+- **A correção:** o passo `sincronizar` manda `/dd sinal N` e espera o arquivo `saida/sinal-N`. O
+  servidor executa os comandos em ordem, então o sinal só aparece depois de tudo o que veio antes.
+
+## Como usar
+- `comando dd ir_fluido ...` → `sincronizar 12000` → `esperar 140` → `foto ...`
+- Foto que saiu idêntica à anterior: falta `sincronizar`, ou o comando falhou. O log do jogo mostra
+  a resposta do `/dd`.
+
+## Os limites
+- `sincronizar` espera o servidor, não a tela. O `esperar` depois dele continua necessário, para os
+  chunks aparecerem desenhados.
+
+## De onde veio
+`mods/dev` (Roteiro, ExecutorRoteiro, ComandosDev) · [[../arquitetura/05-ferramentas-de-teste]]

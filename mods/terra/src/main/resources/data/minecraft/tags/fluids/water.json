@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_terra:agua_contaminada",
+    "devilsden_terra:agua_contaminada_corrente",
+    "devilsden_terra:agua_radioativa",
+    "devilsden_terra:agua_radioativa_corrente"
+  ]
+}

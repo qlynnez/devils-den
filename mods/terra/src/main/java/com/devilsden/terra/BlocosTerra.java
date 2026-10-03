@@ -27,6 +27,14 @@ public final class BlocosTerra {
 	public static final Block AREIA_QUEIMADA = registrar("areia_queimada", new SandBlock(0x7D6E5A,
 			BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND)));
 
+	/**
+	 * Rocha destruída: parece granito, porém mais cinza (pedido do dono, 03/10/2026), para o ermo não
+	 * repetir tanto o pedregulho. Dura como pedra e precisa de picareta. Serve no lugar do pedregulho
+	 * em fornalha e ferramentas de pedra (tags stone_crafting_materials e stone_tool_materials).
+	 */
+	public static final Block ROCHA_DESTRUIDA = registrar("rocha_destruida", new Block(
+			BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
+
 	/** Tronco de árvore morta e seca, sem folhas. */
 	public static final Block TRONCO_MORTO = registrar("tronco_morto", Blocks.log(MapColor.COLOR_GRAY, MapColor.TERRACOTTA_GRAY));
 
@@ -48,9 +56,11 @@ public final class BlocosTerra {
 	public static void iniciar() {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(aba -> {
 			aba.accept(AREIA_QUEIMADA);
+			aba.accept(ROCHA_DESTRUIDA);
 			aba.accept(TRONCO_MORTO);
 		});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> {
+			aba.accept(ROCHA_DESTRUIDA);
 			aba.accept(TRONCO_MORTO);
 			aba.accept(TABUAS_MORTAS);
 		});

@@ -29,7 +29,8 @@
     "air": [
       "minecraft:cave",
       "minecraft:cave_extra_underground",
-      "minecraft:canyon"
+      "minecraft:canyon",
+      "devilsden_terra:ravina_leito"
     ]
   },
   "features": [
@@ -38,7 +39,9 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "devilsden_terra:cratera_leito",
+      "devilsden_terra:espinho_leito"
     ],
     [
       "minecraft:fossil_upper",

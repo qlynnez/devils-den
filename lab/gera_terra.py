@@ -50,6 +50,17 @@ EROSAO_VULCAO = -0.206  # erosao abaixo disso (relevo mais acidentado) nos quent
 
 AREIA = "devilsden_terra:areia_queimada"
 ARENITO = "minecraft:sandstone"
+ROCHA = "devilsden_terra:rocha_destruida"
+
+# O TAMANHO DOS BIOMAS. Multiplica a frequencia dos ruidos de temperatura e umidade (os que decidem
+# ermo, deserto, floresta e parte do vulcanico; o leito seco segue o relevo e nao muda). 2.0 = manchas
+# com metade do tamanho. ⚑ 03/10/2026 — medido ANTES (fator 1, o do jogo), com lab/analisa_biomas.py:
+# o bioma mudava a cada 384 blocos andando reto (89 s) e da torre (32 chunks) se viam 4 manchas. O dono
+# quer nao trocar "a cada 15 segundos" e ver "cerca de 15 biomas" da torre. Alvo: ~200 blocos, ~15.
+# ⛑ Com 2.0 so' na temperatura e umidade: 288 blocos e 6 manchas. A divisao deserto/vulcanico usa a
+# EROSAO, que ficava no tamanho do jogo e segurava os desertos grandes. Agora a erosao que ESCOLHE O
+# BIOMA e' uma copia mais frequente; a do relevo nao muda (o vulcanico deixa de seguir o relevo).
+FATOR_BIOMAS = 3.0
 
 
 def ler_vanilla(caminho):
@@ -128,10 +139,16 @@ FUNDO = profundidade(True, 6)       # mais fundo ainda
 def regra_de_superficie(vanilla):
     # ⛑ 03/10/2026 — no M1a o cascalho do ermo saia acima de 0.25 de ruido e cobriu 44% do topo do
     # mundo (tudo cinza no mapa). Subiu para 0.45.
+    # ⚑ 03/10/2026 (M1d, pedido do dono) — o pedregulho repetia demais nas fotos. Agora o chao do ermo
+    # mistura pedra, rocha destruida (bloco novo), cascalho, pedregulho (menos) e pedra lisa, todos
+    # cinza, com diferenca sutil. A proporcao medida fica em docs/arquitetura/06-o-chao-do-mundo.md.
+    # Medido no M1d (limites 0.45/-0.55/0.15/-0.45): pedra 55%, rocha 27%, cascalho 8%, pedregulho
+    # 4%, pedra lisa 3%. A pedra ainda dominava; os limites abaixo abrem espaco para os outros.
     pedra_de_topo = seq(
-        se(ruido("minecraft:surface", 0.45), bloco("minecraft:gravel")),
-        se(ruido("minecraft:surface", -INF, -0.35), bloco("minecraft:cobblestone")),
-        se(ruido("minecraft:patch", 0.45), bloco("minecraft:andesite")),
+        se(ruido("minecraft:surface", 0.38), bloco("minecraft:gravel")),
+        se(ruido("minecraft:surface", -INF, -0.48), bloco("minecraft:cobblestone")),
+        se(ruido("minecraft:patch", 0.08), bloco(ROCHA)),
+        se(ruido("minecraft:patch", -INF, -0.32), bloco("minecraft:smooth_stone")),
         bloco("minecraft:stone"))
     nossas = seq(
         se(bioma("deserto_queimado"), seq(
@@ -161,7 +178,8 @@ def regra_de_superficie(vanilla):
             se(CAMADA, bloco("minecraft:dirt")))),
         se(bioma("ermo_de_pedra"), seq(
             se(TOPO, pedra_de_topo),
-            se(CAMADA, seq(se(ruido("minecraft:surface", 0.25), bloco("minecraft:gravel")),
+            se(CAMADA, seq(se(ruido("minecraft:surface", 0.38), bloco("minecraft:gravel")),
+                           se(ruido("minecraft:patch", 0.08), bloco(ROCHA)),
                            bloco("minecraft:stone"))))))
     leito_de_rocha, _, ardosia = vanilla["sequence"]
     return seq(leito_de_rocha, se({"type": "minecraft:above_preliminary_surface"}, nossas), ardosia)
@@ -178,6 +196,12 @@ def configuracao_de_ruido():
     roteador = roteador.replace('"minecraft:overworld/depth"', f'"{NS}:ermo/depth"')
     roteador = roteador.replace('"minecraft:overworld/sloped_cheese"', f'"{NS}:ermo/sloped_cheese"')
     d["noise_router"] = json.loads(roteador)
+    for clima in ("temperature", "vegetation"):
+        d["noise_router"][clima]["xz_scale"] = d["noise_router"][clima]["xz_scale"] * FATOR_BIOMAS
+    # a erosao do roteador so' escolhe bioma; o relevo usa "minecraft:overworld/erosion" por dentro
+    erosao = ler_vanilla("data/minecraft/worldgen/density_function/overworld/erosion.json")
+    erosao["argument"]["xz_scale"] = erosao["argument"]["xz_scale"] * FATOR_BIOMAS
+    d["noise_router"]["erosion"] = erosao
     d["surface_rule"] = regra_de_superficie(d["surface_rule"])
     return escrever(f"data/{NS}/worldgen/noise_settings/ermo.json", d)
 
@@ -200,9 +224,10 @@ SEM_MOBS = {c: [] for c in ("ambient", "axolotls", "creature", "misc", "monster"
                             "underground_water_creature", "water_ambient", "water_creature")}
 
 
-def um_bioma(nome, temperatura, neblina, ceu, extras=None, particula=None, chance=0.0, som=None):
+def um_bioma(nome, temperatura, neblina, ceu, extras=None, particula=None, chance=0.0, som=None,
+             cavadores=(), agua=(4159204, 329011)):
     efeitos = {
-        "fog_color": neblina, "sky_color": ceu, "water_color": 4159204, "water_fog_color": 329011,
+        "fog_color": neblina, "sky_color": ceu, "water_color": agua[0], "water_fog_color": agua[1],
         "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave",
                        "tick_delay": 6000}}
     if particula:
@@ -220,42 +245,80 @@ def um_bioma(nome, temperatura, neblina, ceu, extras=None, particula=None, chanc
     return escrever(f"data/{NS}/worldgen/biome/{nome}.json", {
         "has_precipitation": False, "temperature": temperatura, "downfall": 0.0,
         "effects": efeitos, "spawners": SEM_MOBS, "spawn_costs": {},
-        "carvers": {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"]},
+        "carvers": {"air": ["minecraft:cave", "minecraft:cave_extra_underground", "minecraft:canyon"] + list(cavadores)},
         "features": passos})
 
 
-def arvores_mortas():
-    """A feature da arvore morta e onde ela nasce: muitas na floresta morta, raras no ermo."""
-    escrever(f"data/{NS}/worldgen/configured_feature/arvore_morta.json",
-             {"type": f"{NS}:arvore_morta", "config": {}})
-    no_chao = [{"type": "minecraft:in_square"},
-               {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
-               {"type": "minecraft:biome"}]
-    escrever(f"data/{NS}/worldgen/placed_feature/arvore_morta_floresta.json", {
-        "feature": f"{NS}:arvore_morta",
-        "placement": [{"type": "minecraft:count",
-                       "count": {"type": "minecraft:uniform", "value": {"min_inclusive": 2, "max_inclusive": 6}}}] + no_chao})
-    escrever(f"data/{NS}/worldgen/placed_feature/arvore_morta_esparsa.json", {
-        "feature": f"{NS}:arvore_morta",
-        "placement": [{"type": "minecraft:rarity_filter", "chance": 12}] + no_chao})
-    return [f"data/{NS}/worldgen/configured_feature/arvore_morta.json",
-            f"data/{NS}/worldgen/placed_feature/arvore_morta_floresta.json",
-            f"data/{NS}/worldgen/placed_feature/arvore_morta_esparsa.json"]
+NO_CHAO = [{"type": "minecraft:in_square"},
+           {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"},
+           {"type": "minecraft:biome"}]
+
+
+def raro(chance):
+    """Uma vez a cada 'chance' chunks, em media."""
+    return [{"type": "minecraft:rarity_filter", "chance": chance}] + NO_CHAO
+
+
+def lago(nome, fluido, barreira):
+    """Um lago do tipo do jogo (o mesmo dos lagos de lava), com o nosso fluido."""
+    escrever(f"data/{NS}/worldgen/configured_feature/{nome}.json", {"type": "minecraft:lake", "config": {
+        "fluid": {"type": "minecraft:simple_state_provider", "state": {"Name": fluido, "Properties": {"level": "0"}}},
+        "barrier": {"type": "minecraft:simple_state_provider", "state": {"Name": barreira}}}})
+
+
+def colocado(nome, feature, regras):
+    escrever(f"data/{NS}/worldgen/placed_feature/{nome}.json", {"feature": feature, "placement": regras})
+
+
+# ⚑ 03/10/2026 (M1d, pedido do dono) — os quatro liquidos e onde nascem. Uma vez a cada N chunks:
+#   floresta morta: agua contaminada 1/100, agua radioativa 1/200  ("extremamente raras"; e SO' ali)
+#   ermo de pedra: lava normal 1/200 (o lago de lava do jogo), magma radioativo 1/700 ("baixa chance")
+#   terras vulcanicas: magma radioativo 1/7, lava normal 1/30 ("invertido": maioria radioativa)
+# O leito seco ganha ravinas 5x mais frequentes que as do jogo (como a da foto do M1), crateras 1/18
+# e grupos de espinhos de rocha 1/14 ("nem tao comuns, nem tao raros"). Ajustar pelas fotos.
+def features_do_ermo():
+    escrever(f"data/{NS}/worldgen/configured_feature/arvore_morta.json", {"type": f"{NS}:arvore_morta", "config": {}})
+    colocado("arvore_morta_floresta", f"{NS}:arvore_morta", [{"type": "minecraft:count", "count": {
+        "type": "minecraft:uniform", "value": {"min_inclusive": 2, "max_inclusive": 6}}}] + NO_CHAO)
+    colocado("arvore_morta_esparsa", f"{NS}:arvore_morta", raro(12))
+    escrever(f"data/{NS}/worldgen/configured_feature/cratera.json", {"type": f"{NS}:cratera", "config": {}})
+    escrever(f"data/{NS}/worldgen/configured_feature/espinho_de_rocha.json", {"type": f"{NS}:espinho_de_rocha", "config": {}})
+    colocado("cratera_leito", f"{NS}:cratera", raro(18))
+    colocado("espinho_leito", f"{NS}:espinho_de_rocha", raro(14))
+    lago("lago_contaminado", f"{NS}:agua_contaminada", "minecraft:mud")
+    lago("lago_radioativo", f"{NS}:agua_radioativa", "minecraft:mud")
+    lago("lago_magma_radioativo", f"{NS}:magma_radioativo", "minecraft:blackstone")
+    colocado("lago_contaminado_floresta", f"{NS}:lago_contaminado", raro(100))
+    colocado("lago_radioativo_floresta", f"{NS}:lago_radioativo", raro(200))
+    colocado("lago_magma_radioativo_ermo", f"{NS}:lago_magma_radioativo", raro(700))
+    colocado("lago_magma_radioativo_vulcao", f"{NS}:lago_magma_radioativo", raro(7))
+    colocado("lago_lava_vulcao", "minecraft:lake_lava", raro(30))
+    ravina = ler_vanilla("data/minecraft/worldgen/configured_carver/canyon.json")
+    ravina["config"]["probability"] = 0.05
+    ravina["config"]["shape"]["thickness"] = {"type": "minecraft:trapezoid", "value": {"min": 0.0, "max": 8.0, "plateau": 3.0}}
+    escrever(f"data/{NS}/worldgen/configured_carver/ravina_leito.json", ravina)
+    return ["features do ermo (arvores, crateras, espinhos, lagos, ravina)"]
 
 
 def biomas():
     return [
         um_bioma("ermo_de_pedra", 0.9, 0x9A9A92, 0xA7A9A6,
-                 {9: [f"{NS}:arvore_morta_esparsa", "minecraft:patch_dead_bush"]},
+                 {1: ["minecraft:lake_lava_surface", f"{NS}:lago_magma_radioativo_ermo"],
+                  9: [f"{NS}:arvore_morta_esparsa", "minecraft:patch_dead_bush"]},
                  particula="minecraft:white_ash", chance=0.004),
         um_bioma("deserto_queimado", 2.0, 0xC9A27E, 0xD9B48F, {9: ["minecraft:patch_dead_bush_2"]}),
-        um_bioma("terras_vulcanicas", 2.0, 0x5A3A33, 0x6B4038, {1: ["minecraft:lake_lava_surface"]},
+        um_bioma("terras_vulcanicas", 2.0, 0x5A3A33, 0x6B4038,
+                 {1: [f"{NS}:lago_magma_radioativo_vulcao", f"{NS}:lago_lava_vulcao"]},
                  particula="minecraft:white_ash", chance=0.05, som="minecraft:ambient.basalt_deltas.loop"),
         um_bioma("leito_seco", 1.2, 0xB8B0A0, 0xC2BCAE,
-                 {3: ["minecraft:fossil_upper", "minecraft:fossil_lower"], 9: ["minecraft:patch_dead_bush"]}),
+                 {2: [f"{NS}:cratera_leito", f"{NS}:espinho_leito"],
+                  3: ["minecraft:fossil_upper", "minecraft:fossil_lower"], 9: ["minecraft:patch_dead_bush"]},
+                 cavadores=[f"{NS}:ravina_leito"]),
+        # agua turva: e' a cor de quem mergulhar nas pocas (a neblina debaixo d'agua vem do bioma)
         um_bioma("floresta_morta", 0.7, 0x7E7A6E, 0x8E8B80,
-                 {9: [f"{NS}:arvore_morta_floresta", "minecraft:patch_dead_bush_badlands"]},
-                 particula="minecraft:white_ash", chance=0.01),
+                 {1: [f"{NS}:lago_contaminado_floresta", f"{NS}:lago_radioativo_floresta"],
+                  9: [f"{NS}:arvore_morta_floresta", "minecraft:patch_dead_bush_badlands"]},
+                 particula="minecraft:white_ash", chance=0.01, agua=(0x3E4A2A, 0x2A3320)),
     ]
 
 
@@ -321,7 +384,7 @@ if __name__ == "__main__":
     if not os.path.exists(JAR):
         print(f"  *** jar do Minecraft nao encontrado: {JAR} (rode um build do Loom antes)")
         sys.exit(1)
-    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + arvores_mortas() + biomas() + [tipo_de_mundo()]
+    feitos = funcoes_de_densidade() + [configuracao_de_ruido()] + features_do_ermo() + biomas() + [tipo_de_mundo()]
     print(f"  {len(feitos)} arquivos gerados em mods/terra/src/main/resources/:")
     for f in feitos:
         print(f"     {f}")
