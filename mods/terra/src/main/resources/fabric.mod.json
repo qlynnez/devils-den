@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_terra",
+	"version": "${version}",
+	"name": "Devils Den: Terra",
+	"description": "O chão do mundo do Devils Den: terreno sem água, biomas do ermo, areia queimada e árvores mortas.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.terra.DevilsDenTerra"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*"
+	}
+}

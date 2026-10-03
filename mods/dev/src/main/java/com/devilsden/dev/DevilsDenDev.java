@@ -1,0 +1,27 @@
+package com.devilsden.dev;
+
+import com.devilsden.dev.mapa.TarefaMapa;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Ferramentas de teste do Devils Den. Só existe no jogo de desenvolvimento e NUNCA entra no pack.
+ * Lado do servidor: os comandos /dd e a tarefa que gera mapas. Lado do cliente: o roteiro automático
+ * (ver {@code com.devilsden.dev.client.ExecutorRoteiro}). Como usar: docs/arquitetura/05-ferramentas-de-teste.md.
+ */
+public class DevilsDenDev implements ModInitializer {
+	public static final String MOD_ID = "devilsden_dev";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitialize() {
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosDev.registrar(dispatcher));
+		ServerTickEvents.END_SERVER_TICK.register(server -> TarefaMapa.tick());
+		LOGGER.info("[{}] carregado (ferramentas de teste)", MOD_ID);
+	}
+}

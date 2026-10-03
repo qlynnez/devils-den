@@ -1,0 +1,36 @@
+// Dev: ferramentas de teste. Abre o jogo com TODOS os mods juntos (gradlew.bat :dev:runClient).
+// Nunca entra no pack.
+dependencies {
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+	implementation project(path: ':terra', configuration: 'namedElements')
+	clientImplementation rootProject.project(':terra').sourceSets.client.output
+}
+
+loom {
+	// Cada mod é um grupo separado no jogo de teste: o Fabric enxerga mods distintos, como no pack.
+	mods {
+		"devilsden_nucleo" {
+			sourceSet("main", ":nucleo")
+			sourceSet("client", ":nucleo")
+		}
+		"devilsden_terra" {
+			sourceSet("main", ":terra")
+			sourceSet("client", ":terra")
+		}
+		"devilsden_dev" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
+	runs {
+		// O jogo de teste (mundos, fotos, mapas, roteiro.txt) roda fora do OneDrive.
+		client {
+			runDirectory.set(new File(rootProject.foraDoOneDrive, "run"))
+		}
+		server {
+			runDirectory.set(new File(rootProject.foraDoOneDrive, "run-servidor"))
+		}
+	}
+}

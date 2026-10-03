@@ -1,0 +1,72 @@
+package com.devilsden.dev.roteiro;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Lê o roteiro de teste ({@code run/roteiro.txt}): um passo por linha, {@code #} comenta.
+ *
+ * <pre>
+ * mundo &lt;nome&gt; &lt;semente&gt;             cria (ou abre, se já existir) um mundo e espera ele carregar
+ * esperar &lt;ticks&gt;                      espera (20 ticks = 1 segundo)
+ * comando &lt;texto...&gt;                   roda um comando, sem a barra (ex.: time set noon)
+ * aguardar_arquivo &lt;caminho&gt; &lt;ticks&gt;  espera um arquivo aparecer (ex.: saida/m0/PRONTO)
+ * foto &lt;nome&gt;                         tira uma foto sem a interface, em screenshots/&lt;nome&gt;.png
+ * sair                                fecha o mundo e o jogo
+ * </pre>
+ *
+ * Lógica pura, sem Minecraft: testada por {@code RoteiroTest}.
+ */
+public final class Roteiro {
+	/** Ação → número mínimo de argumentos. */
+	private static final Map<String, Integer> MINIMO = Map.of(
+			"mundo", 2,
+			"esperar", 1,
+			"comando", 1,
+			"aguardar_arquivo", 2,
+			"foto", 1,
+			"sair", 0);
+
+	private Roteiro() {
+	}
+
+	public static List<Passo> ler(List<String> linhas) {
+		List<Passo> passos = new ArrayList<>();
+		for (int n = 0; n < linhas.size(); n++) {
+			String linha = linhas.get(n).strip();
+			if (linha.isEmpty() || linha.startsWith("#")) {
+				continue;
+			}
+			String[] partes = linha.split("\\s+");
+			String acao = partes[0];
+			List<String> args = List.copyOf(Arrays.asList(partes).subList(1, partes.length));
+			Integer minimo = MINIMO.get(acao);
+			if (minimo == null) {
+				throw new IllegalArgumentException("linha " + (n + 1) + ": ação desconhecida '" + acao + "'");
+			}
+			if (args.size() < minimo) {
+				throw new IllegalArgumentException("linha " + (n + 1) + ": '" + acao + "' precisa de " + minimo + " argumento(s)");
+			}
+			Passo passo = new Passo(acao, args, n + 1);
+			validarNumeros(passo);
+			passos.add(passo);
+		}
+		return passos;
+	}
+
+	private static void validarNumeros(Passo passo) {
+		try {
+			switch (passo.acao()) {
+				case "mundo" -> passo.longo(1);
+				case "esperar" -> passo.inteiro(0);
+				case "aguardar_arquivo" -> passo.inteiro(1);
+				default -> {
+				}
+			}
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("linha " + passo.linha() + ": número inválido em '" + passo.acao() + "'", e);
+		}
+	}
+}

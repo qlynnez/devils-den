@@ -1,0 +1,219 @@
+package com.devilsden.dev.client;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+import com.devilsden.dev.DevilsDenDev;
+import com.devilsden.dev.roteiro.Passo;
+import com.devilsden.dev.roteiro.Roteiro;
+
+import net.fabricmc.fabric.impl.resource.loader.ModResourcePackUtil;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
+/**
+ * Roda o roteiro de teste sozinho. Se existir {@code run/roteiro.txt} quando o jogo abre, ele vira
+ * {@code roteiro.em_execucao.txt} e os passos rodam um por tick (o formato está em {@link Roteiro}).
+ * No fim, ele vira {@code roteiro.feito.txt} e o jogo fecha: abrir o jogo de novo à mão não repete o
+ * roteiro. O que aconteceu fica em {@code run/saida/roteiro.log}.
+ *
+ * ⚠ O mundo criado usa {@code ModResourcePackUtil.createDefaultDataConfiguration()}, da Fabric API
+ * (pacote impl, interno). É o mesmo que a tela de criar mundo usa, e é o que liga os dados dos mods
+ * (biomas, terreno). Sem isso, o mundo nasceria sem o conteúdo do Devils Den.
+ */
+public final class ExecutorRoteiro {
+	private static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;
+	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
+	private static ExecutorRoteiro atual;
+
+	private final List<Passo> passos;
+	private final Path dir;
+	private final Path emExecucao;
+	private final long inicio = System.currentTimeMillis();
+	private int indice;
+	private int espera;
+	private int aguardando;
+	private boolean mundoPedido;
+	private boolean fotoPreparada;
+	private boolean encerrando;
+
+	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
+		this.passos = passos;
+		this.dir = dir;
+		this.emExecucao = emExecucao;
+	}
+
+	public static void iniciarSeHouver(Minecraft mc) {
+		Path dir = mc.gameDirectory.toPath();
+		Path arquivo = dir.resolve("roteiro.txt");
+		if (!Files.exists(arquivo)) {
+			return;
+		}
+		try {
+			List<Passo> passos = Roteiro.ler(Files.readAllLines(arquivo, StandardCharsets.UTF_8));
+			Path emExecucao = dir.resolve("roteiro.em_execucao.txt");
+			Files.move(arquivo, emExecucao, StandardCopyOption.REPLACE_EXISTING);
+			Files.createDirectories(dir.resolve("saida"));
+			// Sem isto o roteiro trava: a tela de acessibilidade da 1ª vez, e a pausa automática quando
+			// a janela perde o foco (o dono pode estar usando outra janela; o mundo pararia junto).
+			mc.options.onboardAccessibility = false;
+			mc.options.pauseOnLostFocus = false;
+			atual = new ExecutorRoteiro(passos, dir, emExecucao);
+			atual.registrar("roteiro com " + passos.size() + " passos");
+		} catch (Exception e) {
+			DevilsDenDev.LOGGER.error("[roteiro] não deu para ler roteiro.txt", e);
+			try {
+				Files.move(arquivo, dir.resolve("roteiro.erro.txt"), StandardCopyOption.REPLACE_EXISTING);
+			} catch (IOException ignorado) {
+				// sem o que fazer: o log acima já diz o motivo
+			}
+		}
+	}
+
+	public static void tickGlobal(Minecraft mc) {
+		if (atual != null) {
+			atual.tick(mc);
+		}
+	}
+
+	private void tick(Minecraft mc) {
+		if (this.encerrando || mc.getOverlay() != null) {
+			return;
+		}
+		if (System.currentTimeMillis() - this.inicio > TEMPO_MAXIMO_MS) {
+			this.registrar("TEMPO ESGOTADO");
+			this.sair(mc);
+			return;
+		}
+		if (mc.screen instanceof PauseScreen) {
+			mc.setScreen(null);
+		}
+		if (this.espera > 0) {
+			this.espera--;
+			return;
+		}
+		if (this.indice >= this.passos.size()) {
+			this.registrar("fim do roteiro");
+			this.sair(mc);
+			return;
+		}
+		Passo passo = this.passos.get(this.indice);
+		try {
+			this.executar(mc, passo);
+		} catch (Exception e) {
+			this.registrar("ERRO na linha " + passo.linha() + ": " + e);
+			DevilsDenDev.LOGGER.error("[roteiro] erro", e);
+			this.sair(mc);
+		}
+	}
+
+	private void executar(Minecraft mc, Passo passo) {
+		switch (passo.acao()) {
+			case "mundo" -> this.mundo(mc, passo);
+			case "esperar" -> {
+				this.espera = passo.inteiro(0);
+				this.avancar(passo);
+			}
+			case "comando" -> {
+				mc.player.connection.sendCommand(passo.resto(0));
+				this.avancar(passo);
+			}
+			case "aguardar_arquivo" -> {
+				if (Files.exists(this.dir.resolve(passo.texto(0)))) {
+					this.avancar(passo);
+				} else if (++this.aguardando > passo.inteiro(1)) {
+					this.registrar("o arquivo não apareceu a tempo: " + passo.texto(0));
+					this.avancar(passo);
+				}
+			}
+			case "foto" -> this.foto(mc, passo);
+			case "sair" -> this.sair(mc);
+			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
+		}
+	}
+
+	private void mundo(Minecraft mc, Passo passo) {
+		String nome = passo.texto(0);
+		if (!this.mundoPedido) {
+			this.mundoPedido = true;
+			if (mc.getLevelSource().levelExists(nome)) {
+				this.registrar("abrindo o mundo existente '" + nome + "'");
+				mc.createWorldOpenFlows().loadLevel(new TitleScreen(), nome);
+			} else {
+				this.registrar("criando o mundo '" + nome + "' com a semente " + passo.longo(1));
+				LevelSettings ajustes = new LevelSettings(nome, GameType.CREATIVE, false, Difficulty.NORMAL, true,
+						new GameRules(), ModResourcePackUtil.createDefaultDataConfiguration());
+				mc.createWorldOpenFlows().createFreshLevel(nome, ajustes, new WorldOptions(passo.longo(1), true, false),
+						WorldPresets::createNormalWorldDimensions);
+			}
+			return;
+		}
+		if (mc.level != null && mc.player != null && mc.screen == null) {
+			this.espera = 40;
+			this.avancar(passo);
+		}
+	}
+
+	private void foto(Minecraft mc, Passo passo) {
+		if (!this.fotoPreparada) {
+			mc.options.hideGui = true;
+			this.fotoPreparada = true;
+			this.espera = 5;
+			return;
+		}
+		Screenshot.grab(mc.gameDirectory, passo.texto(0) + ".png", mc.getMainRenderTarget(),
+				mensagem -> this.registrar("foto: " + mensagem.getString()));
+		mc.options.hideGui = false;
+		this.fotoPreparada = false;
+		this.avancar(passo);
+	}
+
+	private void sair(Minecraft mc) {
+		this.encerrando = true;
+		this.registrar("saindo do jogo");
+		try {
+			Files.move(this.emExecucao, this.dir.resolve("roteiro.feito.txt"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			DevilsDenDev.LOGGER.warn("[roteiro] não deu para marcar o roteiro como feito", e);
+		}
+		if (mc.level != null) {
+			mc.level.disconnect();
+			mc.clearLevel(new GenericDirtMessageScreen(Component.literal("Saindo...")));
+		}
+		mc.stop();
+	}
+
+	private void avancar(Passo passo) {
+		this.registrar("ok linha " + passo.linha() + ": " + passo.acao() + " " + String.join(" ", passo.args()));
+		this.indice++;
+		this.aguardando = 0;
+	}
+
+	private void registrar(String mensagem) {
+		DevilsDenDev.LOGGER.info("[roteiro] {}", mensagem);
+		try {
+			Files.writeString(this.dir.resolve("saida").resolve("roteiro.log"),
+					LocalTime.now().format(HORA) + "  " + mensagem + System.lineSeparator(),
+					StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+		} catch (IOException e) {
+			DevilsDenDev.LOGGER.warn("[roteiro] não deu para escrever o log", e);
+		}
+	}
+}

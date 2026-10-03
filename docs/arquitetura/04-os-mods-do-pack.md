@@ -1,0 +1,83 @@
+---
+title: Os mods do pack — o build multi-projeto em mods/
+atualizado: 03/10/2026
+cobre: mods/settings.gradle, mods/gradle.properties, mods/build.gradle, os build.gradle de nucleo, terra e dev; onde ficam os jars e tudo o que é gerado
+---
+
+# Os mods do pack
+
+## O que é
+
+`mods/` é **um build Gradle com vários mods**: cada subprojeto é um mod separado, com o próprio
+jar, e o `dev` abre o jogo de teste com todos juntos. A lista de mods planejados e como eles
+conversam estão em [[../design/02-roteiro-capitulo-1]]. O molde de mod sozinho continua sendo o
+`lab/mod-teste/` ([[02-anatomia-de-um-mod]]).
+
+Estado em 03/10/2026 (fim do M0):
+
+| subprojeto | mod (id) | o que tem hoje |
+|---|---|---|
+| `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log |
+| `mods/terra` | devilsden_terra | só carrega; o conteúdo chega no M1 |
+| `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** |
+
+## Como funciona
+
+### Onde fica cada coisa
+- **Versões, uma vez só:** `mods/gradle.properties` (Minecraft 1.20.1, Loader 0.19.5, Loom 1.18,
+  Fabric API 0.92.12, JUnit 5.14.4). Mudar ali muda todos os mods.
+- **Configuração comum:** o bloco subprojects do `mods/build.gradle`. Ele aplica o Loom,
+  separa main e client, usa nomes Mojmap, a toolchain 17 e os testes JUnit.
+- **Cada mod:** o próprio `build.gradle` só diz de quem depende e o bloco loom.mods.
+
+### Dependência entre os nossos mods
+- Um mod que usa outro declara dois itens no próprio `build.gradle`:
+  - `implementation project(path: ':nucleo', configuration: 'namedElements')`
+  - `clientImplementation rootProject.project(':nucleo').sourceSets.client.output`
+- E repete a dependência no `fabric.mod.json`, em "depends".
+- ⚠ Dentro do bloco de dependências, o project(':x') puro devolve uma *dependência*, e não o
+  projeto. Por isso é rootProject.project: o primeiro build quebrou exatamente aí.
+- ⚠ Nunca usar modImplementation entre subprojetos: o Loom tentaria ler um jar que ainda não
+  existe (issue 1049 do Loom).
+
+### Tudo que é gerado fica FORA do OneDrive
+- **Código e documentos:** continuam no OneDrive, como o dono decidiu
+  ([[projeto-fica-no-onedrive]]).
+- **O que se refaz sozinho:** vai para `C:\Users\pedro\.devilsden-build\`, pelas linhas:
+  - `org.gradle.projectcachedir=C:/Users/pedro/.devilsden-build/gradle-projeto`
+  - `layout.buildDirectory = new File(rootProject.foraDoOneDrive, "mods/${project.name}")`
+  - `runDirectory.set(new File(rootProject.foraDoOneDrive, "run"))`
+- **Por quê:** [[../aprendizados/gerado-fora-do-onedrive]].
+
+| o quê | onde |
+|---|---|
+| jars dos mods | `C:\Users\pedro\.devilsden-build\mods\<mod>\libs\devilsden-<mod>-0.1.0.jar` |
+| resultado dos testes | `C:\Users\pedro\.devilsden-build\mods\<mod>\test-results\` |
+| cache do Gradle e do Loom deste projeto | `C:\Users\pedro\.devilsden-build\gradle-projeto\` |
+| o jogo de teste (mundos, fotos, mapas) | `C:\Users\pedro\.devilsden-build\run\` |
+
+A pasta `mods/.gradle` ainda é criada, mas fica vazia.
+
+### Compilar e testar
+- Na pasta `mods/`: gradlew.bat build compila todos os mods, roda os testes e gera os jars.
+- Testes de lógica pura (JUnit, sem abrir o jogo) ficam em `src/test/java` de cada mod.
+- Medido em 03/10/2026:
+  - **primeiro build:** 57 s;
+  - **build refeito do zero** (com os testes de novo): 11 s;
+  - **testes:** 12, todos passando (6 do RoteiroTest e 6 do CoresTest).
+
+## Onde quebra, e como se percebe
+
+- **"Could not get unknown property 'sourceSets'"**: faltou o rootProject antes do project.
+- **"Unable to delete directory" em build/**: alguma pasta gerada voltou para dentro do OneDrive.
+  Confira as três linhas acima.
+- **Mod que não aparece no jogo de teste**: falta no settings.gradle, no bloco loom.mods do
+  `mods/dev/build.gradle` ou nas dependências do dev.
+
+## O que conferir antes de mexer
+
+- **Mod novo:** um include no `settings.gradle`, uma pasta com `build.gradle` e
+  `fabric.mod.json`, e a entrada no loom.mods e nas dependências do `mods/dev/build.gradle`.
+- **Versão nova de qualquer coisa:** só no `mods/gradle.properties`, e todos os mods mudam juntos.
+
+Vizinhos: [[00-mapa]] · [[05-ferramentas-de-teste]] · [[01-ambiente]]   Origem: [[ambientacao-e-a-base]] · [[java-do-build]]

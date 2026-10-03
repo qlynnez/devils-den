@@ -1,0 +1,13 @@
+# M0: prova das ferramentas de teste num mundo comum (a Terra ainda não muda nada).
+# Uso: copiar para mods/dev/run/roteiro.txt e rodar gradlew.bat :dev:runClient (ver docs/arquitetura/05-ferramentas-de-teste.md).
+mundo teste_m0 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+comando dd mapa 256 m0
+aguardar_arquivo saida/m0/PRONTO 12000
+comando dd ir 0 0 40 45 35
+esperar 200
+foto m0_vista
+sair

@@ -1,0 +1,9 @@
+// Núcleo: o que os outros mods compartilham. Não depende de nenhum mod nosso.
+loom {
+	mods {
+		"devilsden_nucleo" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

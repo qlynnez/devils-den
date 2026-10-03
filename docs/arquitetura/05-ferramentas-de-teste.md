@@ -1,0 +1,82 @@
+---
+title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
+atualizado: 03/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+---
+
+# Ferramentas de teste
+
+## O que é
+
+O mod `devilsden_dev` faz o jogo de teste **rodar sozinho**: cria um mundo com semente fixa, gera
+uma área, salva um **mapa visto de cima** e uma **contagem** em números, tira **fotos** e fecha.
+O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca entra no pack.
+
+## Como funciona
+
+### Uma rodada, passo a passo
+1. Copiar um roteiro de `mods/dev/roteiros/` para `C:\Users\pedro\.devilsden-build\run\roteiro.txt`.
+2. Na pasta `mods/`: gradlew.bat :dev:runClient.
+3. O jogo abre (⚠ **na tela do dono**), roda os passos e fecha sozinho.
+4. O roteiro vira `roteiro.feito.txt`: abrir o jogo de novo à mão não repete nada.
+
+### Os passos do roteiro (um por linha, # comenta)
+
+| passo | faz |
+|---|---|
+| mundo NOME SEMENTE | cria o mundo, ou abre se já existir, e espera carregar |
+| esperar TICKS | espera (20 ticks = 1 s) |
+| comando TEXTO | roda um comando sem a barra (time set noon, dd mapa 256 m0…) |
+| aguardar_arquivo CAMINHO TICKS | espera um arquivo aparecer (o PRONTO do mapa) |
+| foto NOME | foto sem a interface, em screenshots/NOME.png |
+| sair | fecha o mundo e o jogo |
+
+### Os comandos do jogo
+- `/dd mapa RAIO NOME`: gera o quadrado em volta de quem chamou, até 40 ms por tick, e salva em
+  `saida/NOME/`:
+  - `mapa_blocos.png`, com a cor de mapa de cada bloco e o relevo sombreado;
+  - `mapa_biomas.png`, com a legenda e a porcentagem de área. Os nossos biomas têm cor fixa (ver
+    Cores);
+  - `mapa_altura.png`, em tons de cinza;
+  - `contagem.json`: blocos de água e de lava, todos os blocos, o bloco do topo, os biomas, o
+    histograma de alturas e os mobs da área;
+  - `PRONTO`, sempre por último.
+- `/dd ir X Z ALTURA YAW PITCH`: voa até a posição, ALTURA blocos acima do chão, olhando para onde
+  pedir. Serve para posicionar a câmera das fotos.
+
+### Os cuidados que já estão no código
+- **Tela de acessibilidade e pausa automática.** O executor desliga a tela de acessibilidade da
+  primeira vez e a **pausa automática** quando a janela perde o foco
+  (`mc.options.pauseOnLostFocus = false`). Sem isso, o mundo de um jogador para e o roteiro
+  trava.
+- **Dados dos mods ligados.** O mundo nasce com
+  `ModResourcePackUtil.createDefaultDataConfiguration()`, que é o que liga os dados dos mods.
+  ⚠ É uma classe interna da Fabric API, usada só aqui.
+- **Altura do chão.** `chunk.getHeight(Heightmap.Types.WORLD_SURFACE, lx, lz)` já devolve o bloco
+  do topo ([[../aprendizados/getheight-do-chunk-ja-e-o-topo]]).
+
+### Medido em 03/10/2026 (roteiro m0-prova-das-ferramentas, mundo comum, semente 20261003)
+- **A rodada inteira:** cerca de 1 min, do jogo abrindo ao jogo fechando.
+- **O mapa:** 512×512 blocos (1.024 chunks) em cerca de 14 s.
+- **Linha de base do mundo comum**, que o M1 tem de zerar:
+  - 3,7 milhões de blocos de água;
+  - 51% de oceano;
+  - 25 zumbis e 26 esqueletos, entre outros mobs.
+
+## Onde quebra, e como se percebe
+
+- **Foto preta ou vazia**: a janela estava minimizada. Ela pode ficar atrás de outras, mas não
+  minimizada.
+- **O roteiro para no passo do mundo**: veja `saida/roteiro.log`, que registra cada passo com a
+  hora. Erro de leitura do roteiro vira `roteiro.erro.txt`.
+- **Mapa com "ar" no bloco do topo**: é sinal de altura lida errada. O caso real está na lição
+  getheight-do-chunk-ja-e-o-topo.
+- **Rodada que não fecha**: há um limite de 20 minutos, e depois o jogo fecha sozinho.
+
+## O que conferir antes de mexer
+
+- **Lógica pura tem teste:** RoteiroTest (6 casos) e CoresTest (6 casos). Mudou o formato do
+  roteiro ou as cores? Ajuste o teste junto.
+- **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
+
+Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

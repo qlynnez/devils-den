@@ -75,6 +75,11 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 
 - Pasta do projeto: `C:\Users\pedro\OneDrive\Documentos\Claude Code\Minecraft Devils Den`. Fica
   no OneDrive por decisão do dono ([[projeto-fica-no-onedrive]]).
+- **O que o build dos mods gera fica fora do OneDrive**, em `C:\Users\pedro\.devilsden-build\`:
+  - `mods\<mod>\libs`: os jars;
+  - `gradle-projeto`: o cache;
+  - `run`: o jogo de teste, com mundos, fotos e mapas.
+  Por quê: [[../aprendizados/gerado-fora-do-onedrive]]. Detalhes: [[04-os-mods-do-pack]].
 - Git local na raiz do projeto, sem remoto. O `.gitignore` tira `build/`, `.gradle/` e `run/`.
 - Cofre do Obsidian: `C:\Users\pedro\Obsidian\DevilsDen`, só com junções para as pastas reais e
   o `000-INICIO.md`. Edita-se sempre pelo caminho real.
@@ -91,6 +96,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/backup_memoria.py` | espelha a memória para o OneDrive, só de ida | depois de mexer na memória |
 | `lab/mcp_instala_mappings.mjs` | reinstala o banco Parchment do MCP sem o menu interativo | quando sair um release novo do MCP |
 | `lab/fonte_mc.py` | mostra ou procura no código do Minecraft 1.20.1 e da Fabric API, com nomes Mojmap | antes de usar qualquer classe ou método ([[03-fontes-para-1-20-1]]) |
+| `mods/dev/roteiros/*.txt` | roteiros prontos para o jogo de teste automático | a cada marco, para ver e medir o mundo ([[05-ferramentas-de-teste]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
 
 ## Onde quebra, e como se percebe

@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_dev",
+	"version": "${version}",
+	"name": "Devils Den: Ferramentas de Teste",
+	"description": "Só para desenvolvimento, nunca entra no pack: cria o mundo sozinho, gera mapas e contagens e tira fotos.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.dev.DevilsDenDev"
+		],
+		"client": [
+			"com.devilsden.dev.client.DevilsDenDevClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*"
+	}
+}

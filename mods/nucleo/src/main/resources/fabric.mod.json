@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_nucleo",
+	"version": "${version}",
+	"name": "Devils Den: Núcleo",
+	"description": "O que os mods do Devils Den compartilham e o caminho por onde eles conversam.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.nucleo.DevilsDenNucleo"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}

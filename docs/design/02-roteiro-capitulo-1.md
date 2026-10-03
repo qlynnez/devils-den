@@ -82,7 +82,14 @@ os números, e o dono aprova pelas fotos.
 Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória datada, a lição
 (se houver), `python lab/t_docs.py` passando, e um commit.
 
-### M0 — Fundação · a fazer
+### M0 — Fundação · ✅ concluído em 03/10/2026
+- **Resultado:**
+  - build com núcleo, terra e dev em 57 s, e 12 testes passando;
+  - uma rodada automática gerou mapa, contagem e foto de um mundo comum em cerca de 1 min;
+  - de quebra, duas lições: o OneDrive trava pastas de build (tudo que é gerado saiu dele), e a
+    altura do chunk já é o topo.
+- **Como funciona hoje:** [[../arquitetura/04-os-mods-do-pack]] · [[../arquitetura/05-ferramentas-de-teste]].
+- O plano original do marco, mantido como registro:
 - O multi-projeto em `mods/`, com núcleo, terra (vazio) e dev. O build gera os jars.
 - O `devilsden_dev` com:
   - mundo automático (semente fixa);

@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **4 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **6 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -20,6 +20,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[yarn-nao-e-mojmap]] | nosso código usa nomes Mojmap; tutorial com Identifier, Registries ou Item.Settings é Yarn e precisa tradução | FORTE | fontes |
 | [[mcp-devolve-a-versao-mais-nova]] | a busca de docs do MCP devolve a 26.x primeiro e não filtra versão; conferir a versão de cada resultado | FORTE | fontes |
 | [[o-que-veio-depois-do-1-20-1]] | o que a documentação mostra do 1.20.5 em diante não existe no 1.20.1; conferir no código do jogo com `python lab/fonte_mc.py` | FORTE | fontes |
+| [[gerado-fora-do-onedrive]] | tudo que o build gera (build, cache, jogo de teste) fica em C:\Users\pedro\.devilsden-build; o código fica no OneDrive | FUNDAMENTAL | build |
+| [[getheight-do-chunk-ja-e-o-topo]] | ChunkAccess.getHeight devolve o bloco do topo; Level.getHeight devolve o ar acima (topo + 1) | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -33,6 +35,9 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "o método não existe" / exemplo que parece de outra versão | [[mcp-devolve-a-versao-mais-nova]] e [[o-que-veio-depois-do-1-20-1]] |
 | "vi isso num vídeo/mod novo, vamos fazer igual" | [[o-que-veio-depois-do-1-20-1]] |
 | "qual o impacto de a documentação ser de outra versão?" | [[o-que-veio-depois-do-1-20-1]] |
+| "Unable to delete directory" / build que falha na segunda vez | [[gerado-fora-do-onedrive]] |
+| "vamos pôr o run/ ou o build/ na pasta do projeto" | [[gerado-fora-do-onedrive]] |
+| altura do chão errada por 1 / "ar" no topo / jogador dentro do chão | [[getheight-do-chunk-ja-e-o-topo]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

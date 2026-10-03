@@ -6,19 +6,24 @@ cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE
 
 # Mapa da arquitetura
 
-Comece aqui. Se a pergunta é "o que está instalado e onde?", vá para [[01-ambiente]]. Se é "como
-um mod nosso é montado e compilado?", vá para [[02-anatomia-de-um-mod]].
+Comece aqui:
+- "o que está instalado e onde?" → [[01-ambiente]];
+- "como um mod é montado?" → [[02-anatomia-de-um-mod]];
+- "como compilo os mods do pack?" → [[04-os-mods-do-pack]];
+- "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]].
 
 | documento | responde |
 |---|---|
 | [[01-ambiente]] | o que está instalado na máquina, onde, em que versão, e para que serve: os dois Javas, o MCP, o Minecraft, o CurseForge, o cofre e as ferramentas do `lab/` |
 | [[02-anatomia-de-um-mod]] | o molde `lab/mod-teste`: arquivos, versões, como compilar, como abrir o jogo de teste, e onde quebra |
 | [[03-fontes-para-1-20-1]] | onde procurar como algo funciona **no 1.20.1**: o código do jogo gerado localmente, o MCP, a documentação online, em ordem de confiança |
+| [[04-os-mods-do-pack]] | o build com vários mods em `mods/`: versões, dependências entre os nossos mods, onde ficam os jars (fora do OneDrive) |
+| [[05-ferramentas-de-teste]] | o `devilsden_dev`: roteiro automático, mapa visto de cima, contagem e fotos, ou seja, como o agente "vê" o mundo |
 
 ## Estado em 03/10/2026
 
-- **Nenhum mod do Devils Den existe ainda.** Só o mod de teste, que prova que o ambiente
-  compila e carrega no jogo.
+- **M0 (fundação) concluído:** `mods/` com núcleo, terra (ainda vazia) e as ferramentas de teste.
+  Ver [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

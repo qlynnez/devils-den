@@ -119,8 +119,11 @@ def d_cit_comentario(p, m, c):
 
 
 def d_codigo_sumiu(p, m, c):
-    # o mod mudou e a documentacao nao: o modo real de apodrecimento em massa.
+    # o codigo mudou e a documentacao nao: o modo real de apodrecimento em massa.
+    # ⛑ 03/10/2026 — apagar so' o lab/mod-teste deixou de derrubar a taxa: com o mods/ no ar, os
+    # mesmos trechos (toolchain, mappings) existem nos dois lugares. A prova acusou o defeito fraco.
     apagar(os.path.join(p, "lab", "mod-teste"))
+    apagar(os.path.join(p, "mods"))
 
 
 def d_mem_fora_indice(p, m, c):
