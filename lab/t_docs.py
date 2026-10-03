@@ -60,8 +60,13 @@ MCP_DIST = _arg("mcp", os.path.join(os.environ.get("APPDATA", ""), "npm", "node_
 #     aprendizados/  as licoes: essa ideia ja' tem resposta?
 #     modpack/       os mods do pack, dependencias e conflitos (pergunta n.1 do dono)
 #     lore/          o canon do universo — SOMENTE LEITURA para o agente
+#     design/        o que o dono PEDIU, capitulo por capitulo, e o roteiro (03/10/2026)
 PASTAS = [("arquitetura", "00-mapa"), ("aprendizados", "00-indice"),
-          ("modpack", "00-catalogo"), ("lore", "00-canone")]
+          ("modpack", "00-catalogo"), ("lore", "00-canone"), ("design", "00-capitulos")]
+# ⚠ `design/` descreve o que AINDA VAI existir (ids como areia_queimada, antes do codigo). Cobrar
+# que esses trechos existam no codigo afundaria a taxa com falsos alarmes. Por isso o acervo fica
+# fora da conferencia de trechos (so' dela: links, portas e datas continuam valendo).
+SEM_CONFERENCIA_DE_TRECHOS = {"design"}
 
 EXT_CIT = ("java", "py", "json", "gradle", "properties", "mjs")
 RX_CIT = re.compile(r"([\w/\\.-]+\.(?:" + "|".join(EXT_CIT) + r")):(\d+)(?:-(\d+))?")
@@ -268,6 +273,8 @@ def existe(t):
 
 testados, perdidos = 0, []
 for pasta, nome, caminho in docs:
+    if pasta in SEM_CONFERENCIA_DE_TRECHOS:
+        continue
     for m in RX_CRASE.finditer(ler(caminho)):
         t = m.group(1).strip()
         if parece_codigo(t):

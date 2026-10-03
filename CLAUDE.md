@@ -22,6 +22,7 @@ transcrição.
 | CONFLITO entre mods, ou o IMPACTO de mudar/adicionar algo | `docs/modpack/00-catalogo.md` | "esse mod briga com aquele?" |
 | como o ambiente e os mods funcionam hoje | `docs/arquitetura/00-mapa.md` | "como eu compilo um mod?" |
 | a HISTÓRIA do universo (somente leitura) | `docs/lore/00-canone.md` | "isso combina com a lore?" |
+| o que o dono PEDIU, o que falta, a ORDEM dos marcos | `docs/design/00-capitulos.md` | "o que vem depois da atmosfera?" |
 | o que foi decidido, e por quê | a memória: `MEMORY.md` em `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory\` (fora do projeto; os `[[links]]` sem pasta nos documentos apontam para lá) | "por que Fabric e não NeoForge?" |
 | como REGISTRAR algo novo | a seção "Como adicionar conhecimento" abaixo | "aprendi algo, onde escrevo?" |
 
@@ -56,6 +57,8 @@ para o que você mesmo afirmou antes: se a medida desmentir, diga.
 | um mod entrou, saiu ou mudou de versão no pack; conflito descoberto | ficha em `docs/modpack/` e a linha no `00-catalogo.md` |
 | como o ambiente ou um mod funciona hoje | editar o documento de `docs/arquitetura/` que já existe |
 | texto novo da lore enviado pelo dono | `docs/lore/`, só copiando o que o dono mandou, mais a linha no `00-canone.md` |
+| pedido novo do dono para o jogo (um capítulo, uma mecânica) | `docs/design/`, fiel ao que ele disse; ideia do agente marcada como proposta |
+| marco do roteiro concluído | a situação no `docs/design/02-roteiro-capitulo-1.md` e o "como funciona" em `docs/arquitetura/` |
 | script novo no `lab/` | a tabela de ferramentas em `docs/arquitetura/01-ambiente.md` |
 
 Passos de toda escrita:

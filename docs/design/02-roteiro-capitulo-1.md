@@ -1,0 +1,151 @@
+---
+title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
+atualizado: 03/10/2026
+cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
+---
+
+# Roteiro do capítulo 1
+
+O pedido está em [[01-capitulo-1-ambientacao]]. Este documento é o **plano**: o que vamos
+construir, em que ordem, e como saber que ficou pronto. Ele é atualizado ao fim de cada marco. O
+que já existe e funciona vai para [[../arquitetura/00-mapa]].
+
+## Os mods
+
+Vários mods que se conversam, como o dono pediu. Nomes internos em português, sem acento
+([[ids-em-portugues]]).
+
+| mod (id) | nome no jogo | faz | depende de |
+|---|---|---|---|
+| devilsden_nucleo | Devils Den: Núcleo | o relógio das estações; o registro de **zonas** (cratera, cidade, área radioativa); utilidades comuns | Fabric API |
+| devilsden_terra | Devils Den: Terra | o tipo de mundo, o terreno sem água, os biomas, os blocos de base (areia queimada, madeira morta) e as árvores mortas | núcleo |
+| devilsden_atmosfera | Devils Den: Atmosfera | neblina por bioma; nada de chuva ("neve ou nada"); tempestade de areia, raios secos e terremotos | núcleo, terra |
+| devilsden_ruinas | Devils Den: Ruínas | cidades, estradas, prédios, postes, entulho e carros abandonados | núcleo, terra |
+| devilsden_crateras | Devils Den: Crateras | as zonas de impacto, raras, que sobrescrevem as cidades | núcleo, terra |
+| devilsden_radiacao | Devils Den: Radiação | a exposição, o acúmulo e os efeitos, somando as fontes registradas no núcleo | núcleo |
+| devilsden_temperatura | Devils Den: Temperatura | a temperatura do jogador por bioma, estação, hora, altitude e abrigo; o calor e o frio que matam | núcleo |
+| devilsden_flora | Devils Den: Flora (proposta do agente) | plantas mutantes, carnívoras, fungos que se espalham | núcleo, terra |
+| devilsden_dev | (só para testes, **fora do pack**) | cria o mundo sozinho, gera o mapa visto de cima, conta blocos, tira fotos e força eventos | todos |
+
+### Como eles conversam
+
+- **Pelo núcleo, e não um direto no outro.** A exceção é a Terra, que é a base de blocos e biomas.
+  - "Que estação é agora?" → o núcleo responde.
+  - "Este lugar é zona de quê?" → o núcleo guarda o registro de zonas. As Crateras registram as
+    delas. As Ruínas perguntam antes de construir, e é assim que a cratera "sobrescreve" a
+    cidade. A Radiação soma todas as fontes.
+  - A Temperatura pergunta ao núcleo os modificadores de ambiente que outros registram (por
+    exemplo, a tempestade de areia esquenta).
+- **Por tags de bioma e de bloco (dados).** Exemplo: uma tag "desértico" diz à Atmosfera onde há
+  tempestade de areia.
+- **Por quê:** assim um mod pode sair do pack sem quebrar os outros, e cada um pode ser testado
+  sozinho.
+
+### A estrutura do código (proposta do agente)
+
+- `mods/` vira um **build Gradle multi-projeto**: um subprojeto por mod, cada um gerando o próprio
+  jar, com as versões num único `gradle.properties`.
+- O `devilsden_dev` é quem abre o jogo de teste com todos os mods juntos.
+- O `lab/mod-teste/` continua como está: é a prova do ambiente.
+- Técnica, pela pesquisa de 03/10/2026:
+  - dependência entre subprojetos pela configuração namedElements, mais a saída do conjunto
+    `client` à parte;
+  - nunca usar modImplementation entre subprojetos (issue 1049 do Loom).
+
+### O que copiar como técnica (inspiração, sem dependência)
+
+- **Do Lost Cities:**
+  - a cidade é uma *feature* que roda chunk a chunk, numa grade de chunks;
+  - prédios alinhados ao chunk, com andares fixos;
+  - paletas com variante "danificada";
+  - explosões sorteadas por chunk, que espalham destroços para os vizinhos;
+  - ruínas que cortam o topo dos prédios.
+- **Do RoadWeaver:** planejar a rede de estradas ligando os vizinhos mais próximos, e só depois
+  traçar.
+- **Do próprio Minecraft 1.20.1:**
+  - os processadores de estrutura block_rot (deterioração) e rule (troca aleatória de blocos),
+    os mesmos das ruínas vanilla;
+  - o sistema de animação do camelo, para os carros;
+  - funções de densidade, para cavar as crateras no próprio terreno.
+
+## Como eu "vejo" o mundo (para mostrar ao dono)
+
+O `devilsden_dev` faz tudo sozinho: cria um mundo com semente fixa, gera uma área, salva um
+**mapa visto de cima** (blocos e biomas, em PNG), salva uma **contagem** (blocos de água, de lava,
+área de cada bioma, alturas, mobs) e tira **fotos** em pontos marcados. O agente lê as imagens e
+os números, e o dono aprova pelas fotos.
+
+⚠ Cada rodada abre a janela do Minecraft na tela do dono por alguns minutos.
+
+## Os marcos
+
+Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória datada, a lição
+(se houver), `python lab/t_docs.py` passando, e um commit.
+
+### M0 — Fundação · a fazer
+- O multi-projeto em `mods/`, com núcleo, terra (vazio) e dev. O build gera os jars.
+- O `devilsden_dev` com:
+  - mundo automático (semente fixa);
+  - mapa PNG visto de cima (blocos, biomas e altura);
+  - contagem em JSON;
+  - fotos automáticas;
+  - saída do jogo sozinho ao terminar.
+- Testes de lógica pura (JUnit) rodando no build.
+- **Pronto quando:** gradlew.bat build passa com todos os jars, e uma rodada automática gera mapa,
+  contagem e fotos de um mundo comum, que o agente lê.
+
+### M1 — O chão do mundo (Terra) · a fazer
+- **Tipo de mundo Devils Den** como padrão da tela de criação e do servidor.
+- **Terreno:**
+  - nível do mar no fundo do mundo, sem reservas de água subterrâneas, sem nascentes e sem
+    nenhuma feature que ponha água;
+  - plano, com poucas montanhas.
+- **Biomas v1 (proposta do agente; o dono confirma pelas fotos):**
+  - **Ermo de Pedra:** pedra lisa, pedregulho e cascalho; plano.
+  - **Deserto Queimado:** areia queimada, dunas baixas.
+  - **Terras Vulcânicas:** basalto, pedra-negra, magma e lava.
+  - **Leito Seco:** antigo fundo de mar, com cascalho e argila; são as "praias de cascalho".
+  - **Floresta Morta:** as árvores mortas.
+  - Cada um com a própria cor de neblina e de céu.
+- **Blocos:**
+  - **areia queimada:** cai como areia e vira vidro no forno;
+  - **tronco morto** e **tábuas mortas:** funcionam em todas as receitas de madeira;
+  - texturas geradas por código.
+- **Árvores mortas** sem folhas.
+- **Nenhum mob comum.** Isso inclui phantoms, mercadores e patrulhas. Nenhuma estrutura vanilla.
+- **Pronto quando:**
+  - **0 blocos de água** contados numa área de 1024×1024 blocos;
+  - os 5 biomas aparecem no mapa;
+  - nenhum mob comum na contagem;
+  - a maior parte do terreno é plana, pelo histograma de altura (a meta exata se fecha com as
+    primeiras fotos);
+  - **o dono aprova as fotos** de cada bioma.
+
+### M2 — Atmosfera e clima · a fazer (escolhido pelo dono como o próximo depois do M1)
+- Neblina densa com a cor do bioma; partículas de poeira e cinza; sons de ambiente.
+- Nunca chove. A neve do inverno chega no M6.
+- **Eventos:**
+  - tempestade de areia: visibilidade quase nula, vento e partículas;
+  - raios secos;
+  - terremoto: tremor de câmera e blocos caindo.
+- Um comando para forçar cada evento.
+- **Pronto quando:** o dono aprova as fotos de cada evento, e nenhuma chuva aparece em dias de
+  jogo acelerados.
+
+### Depois do M2 (ordem proposta; o dono confirma ao fim do M2)
+- **M3 — Cidades e estradas:**
+  - rede de estradas entre as cidades;
+  - quarteirões com prédios em ruínas;
+  - os prédios especiais do pedido (posto, loja de conveniência, mercado, hospital, delegacia,
+    escola, shopping);
+  - postes, calçadas e entulho;
+  - loot.
+- **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao
+  clicar, sucata ao quebrar.
+- **M5 — Radiação e crateras:** a mecânica de radiação; crateras raras e gigantes que sobrescrevem
+  cidades, com radiação extrema e o melhor loot.
+- **M6 — Estações e temperatura:** o relógio das estações; verão que mata, inverno nuclear com
+  neve, a regra do deserto.
+- **M7 — Flora mutante:** plantas mutantes, plantas carnívoras, fungos que se espalham.
+
+Vizinhos: [[00-capitulos]] · [[01-capitulo-1-ambientacao]]   Origem: [[ambientacao-e-a-base]] · [[fabric-1-20-1]]
