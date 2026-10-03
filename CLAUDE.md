@@ -33,7 +33,9 @@ Não troque os acervos: a documentação descreve o presente, a memória guarda 
    (ferramentas `mcp__mcmodding__*`). Para nome exato de classe ou método, use `search_mappings`
    ou `get_class_details` com `minecraft_version` 1.20.1.
 2. Confira a versão de cada resultado: a busca de docs devolve a 26.x primeiro
-   (`docs/aprendizados/mcp-devolve-a-versao-mais-nova.md`).
+   (`docs/aprendizados/mcp-devolve-a-versao-mais-nova.md`). Quase nada documenta o 1.20.1: a
+   fonte de verdade é o código do próprio jogo, consultado com `python lab/fonte_mc.py Classe` ou
+   `python lab/fonte_mc.py --busca texto` (`docs/arquitetura/03-fontes-para-1-20-1.md`).
 3. Nosso código usa nomes **Mojmap**; tutorial com Identifier ou Item.Settings é Yarn
    (`docs/aprendizados/yarn-nao-e-mojmap.md`).
 4. Quem decide é o compilador: `gradlew.bat build` na pasta do mod. Mod novo nasce copiando o

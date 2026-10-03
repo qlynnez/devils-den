@@ -30,8 +30,10 @@ não tem filtro de versão. Todo resultado se lê olhando o campo **Minecraft Ve
 4. Se o código vier do wiki antigo, ele está em Yarn: ver [[yarn-nao-e-mojmap]].
 
 ## Os limites
-- Medido em uma consulta de itens. Outras categorias (blocos, entidades, rede) podem ter mais
-  páginas 1.20.x. Não foi conferido.
+- A ordem dos resultados foi medida numa consulta de itens. Mas a contagem do banco inteiro
+  (03/10/2026) confirma o quadro: de 1.351 páginas, **nenhuma** é Fabric marcada 1.20.1, e a mais
+  próxima é a documentação Fabric 1.20.4, com 31 páginas. As fontes certas para o 1.20.1 estão em
+  [[../arquitetura/03-fontes-para-1-20-1]]; o que mudou depois, em [[o-que-veio-depois-do-1-20-1]].
 - O banco do MCP se atualiza sozinho toda semana; a ordem dos resultados pode mudar.
 
 ## De onde veio

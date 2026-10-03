@@ -13,6 +13,7 @@ um mod nosso é montado e compilado?", vá para [[02-anatomia-de-um-mod]].
 |---|---|
 | [[01-ambiente]] | o que está instalado na máquina, onde, em que versão, e para que serve: os dois Javas, o MCP, o Minecraft, o CurseForge, o cofre e as ferramentas do `lab/` |
 | [[02-anatomia-de-um-mod]] | o molde `lab/mod-teste`: arquivos, versões, como compilar, como abrir o jogo de teste, e onde quebra |
+| [[03-fontes-para-1-20-1]] | onde procurar como algo funciona **no 1.20.1**: o código do jogo gerado localmente, o MCP, a documentação online, em ordem de confiança |
 
 ## Estado em 03/10/2026
 

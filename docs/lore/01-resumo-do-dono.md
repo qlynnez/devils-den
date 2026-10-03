@@ -26,10 +26,10 @@ cobre: o universo Devils Den em linhas gerais — fonte única: o dono, por dita
 
 ## As criaturas
 
-- Existem criaturas atraídas por essa eletricidade, pela energia radioativa que sai do solo, e
-  ligadas a coisas minerais.
-- ⚠ **Termo a confirmar com o dono:** a transcrição registrou "criaturas **de alturas**". O sentido
-  não está claro (gigantes? vindas do alto?). Não interpretar até ele responder.
+- Existem **criaturas que buscam a eletricidade**: são atraídas por ela, pela energia radioativa
+  que sai do solo, e ligadas a coisas minerais.
+- (Correção do dono em 03/10/2026: a transcrição tinha registrado "criaturas de alturas"; o certo é
+  "criaturas que buscam a eletricidade".)
 
 ## A referência
 

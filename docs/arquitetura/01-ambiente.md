@@ -90,6 +90,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/t_docs_prova.py` | planta um defeito de cada tipo numa cópia e confirma que o t_docs reprova cada um | quando o t_docs mudar |
 | `lab/backup_memoria.py` | espelha a memória para o OneDrive, só de ida | depois de mexer na memória |
 | `lab/mcp_instala_mappings.mjs` | reinstala o banco Parchment do MCP sem o menu interativo | quando sair um release novo do MCP |
+| `lab/fonte_mc.py` | mostra ou procura no código do Minecraft 1.20.1 e da Fabric API, com nomes Mojmap | antes de usar qualquer classe ou método ([[03-fontes-para-1-20-1]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
 
 ## Onde quebra, e como se percebe
@@ -109,4 +110,4 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 - Desinstalar o Temurin 17 quebra a compilação e o jogo de teste de todos os mods.
 - Atualizar o MCP (npm) não apaga os bancos: eles moram em `%APPDATA%\mcmodding-mcp`, fora do pacote.
 
-Vizinhos: [[00-mapa]] · [[02-anatomia-de-um-mod]]   Origem: [[java-do-build]] · [[mcp-mcmodding]] · [[fabric-1-20-1]]
+Vizinhos: [[00-mapa]] · [[02-anatomia-de-um-mod]] · [[03-fontes-para-1-20-1]]   Origem: [[java-do-build]] · [[mcp-mcmodding]] · [[fabric-1-20-1]]
