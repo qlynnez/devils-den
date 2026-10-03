@@ -1,0 +1,34 @@
+---
+title: Aprendizados — a porta de entrada
+atualizado: 03/10/2026
+cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
+---
+
+# Aprendizados
+
+Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
+coluna **a regra** antes de investigar qualquer coisa nova. São **3 lições** hoje.
+
+Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
+quase sempre · **ÚTIL** poupa trabalho.
+
+## As regras
+
+| lição | a regra, em uma frase | força | tema |
+|---|---|---|---|
+| [[gradle-no-25-mod-no-17]] | o Gradle roda no Java 25, o mod compila e roda no 17: são dois Javas com papéis diferentes | FUNDAMENTAL | build |
+| [[yarn-nao-e-mojmap]] | nosso código usa nomes Mojmap; tutorial com Identifier, Registries ou Item.Settings é Yarn e precisa tradução | FORTE | fontes |
+| [[mcp-devolve-a-versao-mais-nova]] | a busca de docs do MCP devolve a 26.x primeiro e não filtra versão; conferir a versão de cada resultado | FORTE | fontes |
+
+Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
+· **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
+
+## Busca reversa
+
+| se a proposta é do tipo… | leia |
+|---|---|
+| "vamos usar só um Java" / "o build reclamou do Java" | [[gradle-no-25-mod-no-17]] |
+| "copiei do tutorial/wiki e não compila" | [[yarn-nao-e-mojmap]] |
+| "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
+
+Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

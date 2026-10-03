@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.devilsden.teste.client.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"client": [
+		"ExemploClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -1,0 +1,8 @@
+# Fim de linha dos scripts do Gradle (vale para o gradlew de QUALQUER mod, em qualquer pasta).
+# O script Linux precisa de LF; os do Windows, de CRLF.
+gradlew         text eol=lf
+*.bat           text eol=crlf
+
+# Binários
+*.jar           binary
+*.png           binary

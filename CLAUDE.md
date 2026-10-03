@@ -1,0 +1,73 @@
+# Devils Den — como achar a resposta antes de procurar
+
+## O que é este projeto (e o que não é)
+
+Devils Den é um universo literário do dono, um sonho de infância, que vira **mods e um modpack de
+Minecraft**. O mundo vem depois de um holocausto nuclear, a energia elétrica é a moeda, e Devils Den
+é a última cidade de pé. Plataforma fechada: **Fabric + Minecraft 1.20.1**. Nada está publicado
+ainda: não há servidor nem página.
+
+**Intocáveis:** a lore (`docs/lore/`) e a escolha Fabric 1.20.1. Só se alteram por pedido
+explícito do dono.
+
+Responder sempre em **português**. O dono dita por voz: nomes estranhos podem ser erro de
+transcrição.
+
+## A ordem de consulta. Siga antes de abrir qualquer outra coisa.
+
+| se a pergunta é sobre… | vá para | exemplo |
+|---|---|---|
+| uma IDEIA NOVA, ou "já tentamos isso?" | `docs/aprendizados/00-indice.md` | "e se a gente fizesse X?" |
+| CONFLITO entre mods, ou o IMPACTO de mudar/adicionar algo | `docs/modpack/00-catalogo.md` | "esse mod briga com aquele?" |
+| como o ambiente e os mods funcionam hoje | `docs/arquitetura/00-mapa.md` | "como eu compilo um mod?" |
+| a HISTÓRIA do universo (somente leitura) | `docs/lore/00-canone.md` | "isso combina com a lore?" |
+| o que foi decidido, e por quê | a memória (`MEMORY.md`) | "por que Fabric e não NeoForge?" |
+| como REGISTRAR algo novo | a seção "Como adicionar conhecimento" abaixo | "aprendi algo, onde escrevo?" |
+
+Não troque os acervos: a documentação descreve o presente, a memória guarda o porquê.
+
+## Antes de escrever código de modding
+
+1. **Não confie na memória do modelo para API de Fabric.** Consulte o MCP `mcmodding`
+   (ferramentas `mcp__mcmodding__*`). Para nome exato de classe ou método, use `search_mappings`
+   ou `get_class_details` com `minecraft_version` 1.20.1.
+2. Confira a versão de cada resultado: a busca de docs devolve a 26.x primeiro
+   (`docs/aprendizados/mcp-devolve-a-versao-mais-nova.md`).
+3. Nosso código usa nomes **Mojmap**; tutorial com Identifier ou Item.Settings é Yarn
+   (`docs/aprendizados/yarn-nao-e-mojmap.md`).
+4. Quem decide é o compilador: `gradlew.bat build` na pasta do mod. Mod novo nasce copiando o
+   molde `lab/mod-teste/` (`docs/arquitetura/02-anatomia-de-um-mod.md`).
+
+## Trava de coerência
+
+Se algo lido divergir do que está rodando, do build ou do dado medido: **PARE**, cite as duas
+versões e pergunte ao dono qual vale. Não escolha sozinho, não corrija em silêncio. Vale também
+para o que você mesmo afirmou antes: se a medida desmentir, diga.
+
+## Como adicionar conhecimento
+
+| o que é | onde |
+|---|---|
+| fato datado, decisão, medida, pedido ou correção do dono, o porquê | memória, um arquivo por fato, mais a linha no `MEMORY.md` |
+| regra que responde uma classe de propostas futuras | lição em `docs/aprendizados/`, mais as duas linhas do `00-indice.md` (regras e busca reversa) |
+| um mod entrou, saiu ou mudou de versão no pack; conflito descoberto | ficha em `docs/modpack/` e a linha no `00-catalogo.md` |
+| como o ambiente ou um mod funciona hoje | editar o documento de `docs/arquitetura/` que já existe |
+| texto novo da lore enviado pelo dono | `docs/lore/`, só copiando o que o dono mandou, mais a linha no `00-canone.md` |
+| script novo no `lab/` | a tabela de ferramentas em `docs/arquitetura/01-ambiente.md` |
+
+Passos de toda escrita:
+1. **Procurar** antes: existe? Atualize. Está errado? Corrija.
+2. **Copiar o molde** de um vizinho do mesmo tipo (o manual está em `MANUAL-SEGUNDO-CEREBRO.md`).
+3. **Ligar nos dois sentidos** e pôr a linha na porta (ou no `MEMORY.md`).
+4. **Atualizar as contagens** ("são N lições"), em todo lugar onde aparecem.
+5. Datas sempre absolutas (DD/MM/AAAA). Número só com fonte e data.
+
+Pasta nova em `docs/`: só quando nenhum acervo couber. No mesmo dia: porta, a lista do
+`lab/t_docs.py`, o `00-mapa.md`, esta tabela, a junção no cofre `C:\Users\pedro\Obsidian\DevilsDen`
+e o `000-INICIO.md` do cofre.
+
+## Antes de dar por terminado
+
+- `python lab/t_docs.py` tem de passar.
+- Mexeu na memória: `python lab/backup_memoria.py`.
+- Mexeu num mod: `gradlew.bat build` passou na pasta dele.

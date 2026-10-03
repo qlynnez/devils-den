@@ -1,0 +1,112 @@
+---
+title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
+atualizado: 03/10/2026
+cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
+---
+
+# O ambiente
+
+## O que é
+
+Tudo o que precisa existir na máquina para escrever, compilar e testar um mod Fabric 1.20.1, e
+para o agente consultar a documentação de modding. Conferido em 03/10/2026, no notebook do dono
+(Ryzen 7 7735HS, 22,7 GB de RAM, Windows 11).
+
+## Como funciona
+
+### Os Javas (são quatro, cada um com um papel)
+
+| Java | onde | papel | origem |
+|---|---|---|---|
+| **Temurin 25.0.4.1 LTS** | `C:\Users\pedro\.jdks\temurin-25` | **roda o Gradle e o Loom** | ZIP oficial da Adoptium, SHA-256 conferido, 03/10/2026 |
+| **Temurin 17.0.20.1** | `C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot` | **compila o mod e roda o jogo de teste** (toolchain) | winget, 03/10/2026 |
+| Oracle 27 | `C:\Program Files\Java\jdk-27` | nenhum no projeto | já existia |
+| Oracle JRE 8 | `C:\Program Files\Java\jre1.8.0_503` | nenhum | já existia |
+
+- O instalador do 17 pôs o 17 no `JAVA_HOME` e no começo do PATH da máquina. O `java` de um
+  terminal novo é o 17.
+- O 25 **não** está no `JAVA_HOME` nem no PATH, de propósito: cada mod aponta para ele no
+  próprio `gradle.properties`. A pasta não tem número de versão, para que atualizar o JDK não
+  quebre os mods.
+- Por que dois Javas: [[../aprendizados/gradle-no-25-mod-no-17]]. A decisão: [[java-do-build]].
+
+### Gradle
+
+Não há Gradle instalado. Cada mod traz o seu (o wrapper `gradlew.bat`), e a versão vem do
+`distributionUrl` do `gradle-wrapper.properties`: hoje **9.7.1**. Na primeira execução o wrapper
+baixa o Gradle, e o Loom baixa o Minecraft 1.20.1, os mappings e os assets do jogo. Tudo isso vai
+para `C:\Users\pedro\.gradle`, **fora do OneDrive**.
+
+### O MCP mcmodding
+
+| peça | onde | estado em 03/10/2026 |
+|---|---|---|
+| pacote npm | `%APPDATA%\npm\node_modules\mcmodding-mcp` | 0.5.0, instalado pelo dono às 10:06 |
+| registro no Claude Code | escopo local deste projeto, em `~/.claude.json` | comando: claude mcp add mcmodding -- cmd /c mcmodding-mcp |
+| banco de documentação | `%APPDATA%\mcmodding-mcp\mcmodding-docs.db` | 730 MB, manifesto de 27/09/2026; Fabric e NeoForge até o 26.3 |
+| banco de mappings Parchment | `%APPDATA%\mcmodding-mcp\parchment-mappings.db` | 270 MB, nomes Mojmap de 1.16.5 a 1.21.11 (inclui 1.20.1); instalado pelo agente com o SHA-256 conferido |
+| banco Mod Examples | — | **não existe**: não está publicado em nenhum dos 13 releases do repositório |
+
+- 10 ferramentas ativas. As de documentação são `search_fabric_docs`, `get_example`,
+  explain_fabric_concept e `get_minecraft_version`; as de mappings são `search_mappings`,
+  `get_class_details`, lookup_obfuscated, get_method_signature, list_mapping_versions e
+  browse_package.
+- O banco de documentação confere atualização sozinho toda vez que o servidor sobe.
+- O Parchment se reinstala com `node lab/mcp_instala_mappings.mjs`. O caminho oficial,
+  `npx mcmodding-mcp manage`, é interativo e precisa de um humano no terminal.
+- Como usar sem cair nas armadilhas: [[../aprendizados/mcp-devolve-a-versao-mais-nova]] e
+  [[../aprendizados/yarn-nao-e-mojmap]].
+
+### Minecraft e CurseForge (do dono, para jogar)
+
+| o quê | onde |
+|---|---|
+| Minecraft Launcher | `C:\XboxGames\Minecraft Launcher`; dados em `%APPDATA%\.minecraft` (versões 26.3 e 26.4-snapshot-1) |
+| CurseForge | app em `%LOCALAPPDATA%\Programs\CurseForge Windows`; instâncias em `C:\Users\pedro\curseforge\minecraft\Instances` |
+
+O ambiente de desenvolvimento **não usa** nenhum dos dois: o jogo de teste roda pela cópia que o
+Loom baixou no cache do Gradle.
+
+### Outras ferramentas da máquina
+
+Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
+
+### O projeto, o Git e o cofre
+
+- Pasta do projeto: `C:\Users\pedro\OneDrive\Documentos\Claude Code\Minecraft Devils Den`. Fica
+  no OneDrive por decisão do dono ([[projeto-fica-no-onedrive]]).
+- Git local na raiz do projeto, sem remoto. O `.gitignore` tira `build/`, `.gradle/` e `run/`.
+- Cofre do Obsidian: `C:\Users\pedro\Obsidian\DevilsDen`, só com junções para as pastas reais e
+  o `000-INICIO.md`. Edita-se sempre pelo caminho real.
+- Memória: `C:\Users\pedro\.claude\projects\C--Users-pedro-OneDrive-Documentos-Claude-Code-Minecraft-Devils-Den\memory`
+  (fora do OneDrive). Espelho somente leitura em
+  `C:\Users\pedro\OneDrive\Documentos\Claude Code\_backup_memoria_devils_den`.
+
+### As ferramentas do lab/
+
+| arquivo | faz | quando rodar |
+|---|---|---|
+| `lab/t_docs.py` | reprova link quebrado, documento órfão, porta incompleta, memória fora do índice e código citado que sumiu | antes de dar qualquer trabalho por terminado |
+| `lab/t_docs_prova.py` | planta um defeito de cada tipo numa cópia e confirma que o t_docs reprova cada um | quando o t_docs mudar |
+| `lab/backup_memoria.py` | espelha a memória para o OneDrive, só de ida | depois de mexer na memória |
+| `lab/mcp_instala_mappings.mjs` | reinstala o banco Parchment do MCP sem o menu interativo | quando sair um release novo do MCP |
+| `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
+
+## Onde quebra, e como se percebe
+
+- **Build reclama da versão do Java** ("requires at least JVM runtime version 25"): o mod está
+  sem a linha da `org.gradle.java.home` no `gradle.properties`.
+- **O Loom avisa a cada build** que o projeto está no OneDrive ("known to cause issues and
+  slower performance"). É o aviso que o dono já conhece. Não é erro.
+- **As ferramentas `mcp__mcmodding__*` não aparecem na sessão**: o registro é local deste
+  caminho. Sessão aberta em outra pasta não vê o MCP. Conferir com claude mcp get mcmodding.
+- **O `java` do terminal mudou de versão**: algum instalador mexeu no `JAVA_HOME`. Os mods não
+  dependem dele para o Gradle, mas a toolchain 17 precisa achar o Temurin 17 instalado.
+
+## O que conferir antes de mexer
+
+- Atualizar o JDK 25: trocar o **conteúdo** de `C:\Users\pedro\.jdks\temurin-25`, sem renomear.
+- Desinstalar o Temurin 17 quebra a compilação e o jogo de teste de todos os mods.
+- Atualizar o MCP (npm) não apaga os bancos: eles moram em `%APPDATA%\mcmodding-mcp`, fora do pacote.
+
+Vizinhos: [[00-mapa]] · [[02-anatomia-de-um-mod]]   Origem: [[java-do-build]] · [[mcp-mcmodding]] · [[fabric-1-20-1]]

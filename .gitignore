@@ -1,0 +1,32 @@
+# Gerado pelo build dos mods (Gradle/Loom). Recria-se sozinho; não versionar.
+.gradle/
+build/
+out/
+classes/
+run/
+
+# IDEs (o dono não usa, mas não custa)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+bin/
+.classpath
+.project
+*.launch
+
+# Java
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Python
+__pycache__/
+
+# Sistema
+*.DS_Store
+Thumbs.db
+desktop.ini
