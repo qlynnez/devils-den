@@ -17,7 +17,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 ### Uma rodada, passo a passo
 1. Copiar um roteiro de `mods/dev/roteiros/` para `C:\Users\pedro\.devilsden-build\run\roteiro.txt`.
 2. Na pasta `mods/`: gradlew.bat :dev:runClient.
-3. O jogo abre (⚠ **na tela do dono**), roda os passos e fecha sozinho.
+3. O jogo abre (⚠ **na tela do dono**), roda os passos e fecha sozinho. O teclado e o mouse do dono
+   não chegam ao jogo enquanto o roteiro roda.
 4. O roteiro vira `roteiro.feito.txt`: abrir o jogo de novo à mão não repete nada.
 
 ### Os passos do roteiro (um por linha, # comenta)
@@ -47,6 +48,9 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 - `/dd ir_bioma BIOMA ALTURA YAW PITCH`: acha o bioma mais perto (a mesma busca do /locate biome) e
   anda mais 48 blocos para dentro dele, para a foto não sair na borda. Mesmo assim, a câmera olhando
   para o horizonte pega os vizinhos. Para o bioma ocupar o quadro, use ALTURA 45 e PITCH 50.
+  ⚠ A busca parte de onde o jogador está, e cada mundo novo nasce num ponto um pouco diferente.
+  Para comparar antes e depois, use `/dd ir` com as coordenadas que a rodada anterior escreveu no
+  log ("[dd] em BIOMA (x, z)").
 - `/dd biomas RAIO PASSO NOME`: amostra os biomas num quadrado enorme **sem gerar terreno** e salva
   em `saida/NOME/`:
   - `biomas_amplo.png`, um pixel por amostra, com legenda, área e distância até o mais perto;
@@ -67,6 +71,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m1d-refinamentos.txt | líquidos, leito seco destruído, rocha destruída; vitrine com os baldes e as poças |
 | m1e-ajustes.txt | biomas com 1/3 do tamanho; fotos das poças raras, com `sincronizar` |
 | m1f-leito-seco.txt | espinho de rocha e cratera postos na frente da câmera com `/dd colocar` |
+| m1g-ermo-sem-lajotas.txt | o ermo sem a Pedra Lisa: fotos com `/dd ir` no ponto exato das do M1e (antes e depois), e o mapa que mede a mistura |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -85,6 +90,12 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
   - `topo_por_bioma`: os 8 blocos de topo mais comuns em cada bioma, em %.
 
 ### Os cuidados que já estão no código
+- **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
+  executor solta todas as teclas e libera o mouse no começo de cada tick. Se alguém apertar algo, o
+  log avisa: "⚠ teclado ou mouse chegou à janela do jogo"
+  ([[../aprendizados/a-janela-do-teste-recebe-o-teclado]]).
+- **Onde saiu cada foto.** Antes de cada foto, o log escreve a posição e o ângulo da câmera: "câmera
+  de NOME em (x, y, z), yaw, pitch".
 - **Tela de acessibilidade e pausa automática.** O executor desliga a tela de acessibilidade da
   primeira vez e a **pausa automática** quando a janela perde o foco
   (`mc.options.pauseOnLostFocus = false`). Sem isso, o mundo de um jogador para e o roteiro

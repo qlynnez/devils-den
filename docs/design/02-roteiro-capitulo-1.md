@@ -121,7 +121,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
     nenhuma feature que ponha água;
   - plano, com poucas montanhas.
 - **Biomas v1 (proposta do agente; o dono confirma pelas fotos):**
-  - **Ermo de Pedra:** pedra lisa, pedregulho e cascalho; plano.
+  - **Ermo de Pedra:** pedra lisa, pedregulho e cascalho; plano. ("Pedra lisa" aqui é a pedra
+    comum: ver a correção do dono no M1d.)
   - **Deserto Queimado:** areia queimada, dunas baixas.
   - **Terras Vulcânicas:** basalto, pedra-negra, magma e lava.
   - **Leito Seco:** antigo fundo de mar, com cascalho e argila; são as "praias de cascalho".
@@ -157,12 +158,16 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - 9 manchas da torre (32 chunks);
   - ermo com pedra 39%, rocha 32%, cascalho 12%, pedra lisa 8% e pedregulho 7%.
 - **Fotos:** `docs/design/fotos/m1d/prancha-m1d.png`.
+- **Respondido pelo dono (03/10/2026):** a "pedra lisa" era a pedra comum. As lajotas (o bloco Pedra
+  Lisa do jogo) saíram, e o ermo ficou com quatro blocos. Medido na rodada M1g: pedra 47%, rocha
+  destruída 32%, cascalho 12% e pedregulho 7%, e nenhuma Pedra Lisa. Antes e depois:
+  `docs/design/fotos/m1g/antes-e-depois.png`.
 - **Para o dono decidir:**
-  - a "pedra lisa" (o bloco do jogo parece lajotas): fica ou vira pedra comum?
   - o tamanho dos biomas: menor (mais variedade da torre, mas trocas rápidas) ou fica?
   - os espinhos: forma e frequência;
   - os efeitos provisórios dos líquidos;
-  - as manchas de minério na pedra do ermo (pendente do M1).
+  - as manchas de minério na pedra do ermo (pendente do M1): cerca de 2% do chão na rodada M1g,
+    somando granito, andesito, diorito, carvão e cobre.
 - **Também pendente:** o brainstorm de blocos novos, sem prioridade.
 - **Como funciona:** [[../arquitetura/06-o-chao-do-mundo]].
 

@@ -1,0 +1,24 @@
+# M1g: o ermo de pedra sem as lajotas (a Pedra Lisa do jogo saiu, a pedra comum ficou no lugar).
+# Semente do M1e. As fotos usam "dd ir" com as coordenadas que o ir_bioma do M1e escreveu no log,
+# "(18, 279)": o mesmo ponto e o mesmo ângulo, para comparar antes e depois. O ir_bioma parte de
+# onde o jogador está, e o ponto de nascer muda a cada mundo novo.
+# Depois das fotos, o mapa em volta do mesmo ponto mede a mistura nova do chão (topo_por_bioma).
+mundo teste_m1g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir 18 279 1 30 3
+sincronizar 2000
+esperar 120
+foto m1g_ermo_olhos
+comando dd ir 18 279 45 30 50
+sincronizar 2000
+esperar 140
+foto m1g_ermo_alto
+comando dd ir 18 279 6 30 45
+sincronizar 2000
+esperar 100
+foto m1g_ermo_perto
+comando dd mapa 512 m1g
+aguardar_arquivo saida/m1g/PRONTO 24000
+sair

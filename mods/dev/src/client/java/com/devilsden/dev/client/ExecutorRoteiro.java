@@ -15,6 +15,7 @@ import com.devilsden.dev.roteiro.Passo;
 import com.devilsden.dev.roteiro.Roteiro;
 
 import net.fabricmc.fabric.impl.resource.loader.ModResourcePackUtil;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
@@ -55,6 +56,7 @@ public final class ExecutorRoteiro {
 	private boolean encerrando;
 	private int sinal;
 	private boolean sinalEnviado;
+	private int teclasIgnoradas;
 
 	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
 		this.passos = passos;
@@ -92,6 +94,27 @@ public final class ExecutorRoteiro {
 	public static void tickGlobal(Minecraft mc) {
 		if (atual != null) {
 			atual.tick(mc);
+		}
+	}
+
+	/**
+	 * ⛑ 03/10/2026 — a janela do jogo abre na tela do dono e pode roubar o foco. No roteiro m1g, o
+	 * jogador andou centenas de blocos sem nenhum comando, e as fotos saíram longe do lugar pedido
+	 * (aprendizados/a-janela-do-teste-recebe-o-teclado). Enquanto o roteiro roda, no começo de cada
+	 * tick, antes de o jogo ler as teclas: solta todas e libera o mouse (mouse solto não gira a câmera).
+	 */
+	public static void ignorarTecladoEMouse(Minecraft mc) {
+		if (atual == null || atual.encerrando) {
+			return;
+		}
+		boolean apertada = false;
+		for (KeyMapping tecla : mc.options.keyMappings) {
+			apertada |= tecla.isDown();
+		}
+		KeyMapping.releaseAll();
+		mc.mouseHandler.releaseMouse();
+		if (apertada && atual.teclasIgnoradas++ == 0) {
+			atual.registrar("⚠ teclado ou mouse chegou à janela do jogo: ignorado, o roteiro segue");
 		}
 	}
 
@@ -181,6 +204,9 @@ public final class ExecutorRoteiro {
 			this.espera = 5;
 			return;
 		}
+		// A posição da câmera vai para o log: dá para conferir depois onde cada foto foi tirada.
+		this.registrar(String.format("câmera de %s em (%d, %d, %d), yaw %.0f, pitch %.0f", passo.texto(0),
+				mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ(), mc.player.getYRot(), mc.player.getXRot()));
 		Screenshot.grab(mc.gameDirectory, passo.texto(0) + ".png", mc.getMainRenderTarget(),
 				mensagem -> this.registrar("foto: " + mensagem.getString()));
 		mc.options.hideGui = false;
@@ -218,6 +244,9 @@ public final class ExecutorRoteiro {
 
 	private void sair(Minecraft mc) {
 		this.encerrando = true;
+		if (this.teclasIgnoradas > 0) {
+			this.registrar("teclado ou mouse ignorado em " + this.teclasIgnoradas + " tick(s)");
+		}
 		this.registrar("saindo do jogo");
 		try {
 			Files.move(this.emExecucao, this.dir.resolve("roteiro.feito.txt"), StandardCopyOption.REPLACE_EXISTING);

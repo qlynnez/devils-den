@@ -39,7 +39,8 @@ O que vale copiar como **técnica** está no [[02-roteiro-capitulo-1]].
   nenhuma lá." "A água jamais será gerada no mundo."
 - **Biomas** (o dono deu a linha; a lista fechada está no roteiro como proposta do agente):
   - biomas inteiros com o chão misturando pedra lisa, pedregulho e cascalho, planos e com poucas
-    montanhas;
+    montanhas. ⚑ Para o dono, "pedra lisa" é **a pedra comum**, "a pedra gerada naturalmente", e
+    não o bloco Pedra Lisa do jogo, que parece piso de lajotas (esclarecido em 03/10/2026);
   - desertos inteiros de **areia queimada**, um bloco novo, queimado pela explosão nuclear;
   - outros biomas na mesma linha de mundo pós-apocalíptico;
   - na referência: praias de cascalho, desertos e áreas vulcânicas.
@@ -109,6 +110,10 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
 - **Ermo de pedra mais variado**, sem repetir tanto o pedregulho: pedregulho, pedra lisa, cascalho
   e um bloco novo, a **rocha destruída** ("semelhante a granito, porém mais cinza"). A paleta
   continua cinza, com uma diferença sutil.
+  - ⛑ **Correção do dono, no mesmo dia:** o agente pôs o bloco Pedra Lisa do jogo, e o dono
+    explicou: "é a pedra comum mesmo, tá? É a pedra gerada naturalmente". Ele pediu para remover
+    "essas lajotas claras", porque "eu realmente quis que fossem os outros quatro tipos": pedra,
+    pedregulho, cascalho e rocha destruída.
 - **Tamanho dos biomas:** grandes o bastante para não trocar "a cada 15 segundos" andando em linha
   reta, mas não tanto que o jogador passe horas sem achar outro. "Se eu construir uma torre e
   observar o horizonte, verei cerca de 15 biomas, com repetições."

@@ -140,15 +140,15 @@ def regra_de_superficie(vanilla):
     # ⛑ 03/10/2026 — no M1a o cascalho do ermo saia acima de 0.25 de ruido e cobriu 44% do topo do
     # mundo (tudo cinza no mapa). Subiu para 0.45.
     # ⚑ 03/10/2026 (M1d, pedido do dono) — o pedregulho repetia demais nas fotos. Agora o chao do ermo
-    # mistura pedra, rocha destruida (bloco novo), cascalho, pedregulho (menos) e pedra lisa, todos
+    # mistura quatro blocos: pedra, rocha destruida (bloco novo), cascalho e pedregulho (menos), todos
     # cinza, com diferenca sutil. A proporcao medida fica em docs/arquitetura/06-o-chao-do-mundo.md.
-    # Medido no M1d (limites 0.45/-0.55/0.15/-0.45): pedra 55%, rocha 27%, cascalho 8%, pedregulho
-    # 4%, pedra lisa 3%. A pedra ainda dominava; os limites abaixo abrem espaco para os outros.
+    # ⛑ 03/10/2026 — a "pedra lisa" do pedido virou o bloco Pedra Lisa (smooth_stone), que no chao
+    # parece piso de lajotas claras. O dono corrigiu: "pedra lisa" era a pedra comum, a gerada
+    # naturalmente. As lajotas sairam e a pedra ocupa o lugar delas.
     pedra_de_topo = seq(
         se(ruido("minecraft:surface", 0.38), bloco("minecraft:gravel")),
         se(ruido("minecraft:surface", -INF, -0.48), bloco("minecraft:cobblestone")),
         se(ruido("minecraft:patch", 0.08), bloco(ROCHA)),
-        se(ruido("minecraft:patch", -INF, -0.32), bloco("minecraft:smooth_stone")),
         bloco("minecraft:stone"))
     nossas = seq(
         se(bioma("deserto_queimado"), seq(

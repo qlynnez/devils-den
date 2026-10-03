@@ -20,6 +20,7 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 
 ![O M1 aprovado pelo dono em 03/10/2026](../design/fotos/m1/prancha-m1.png)
 ![Os refinamentos do M1d, 03/10/2026](../design/fotos/m1d/prancha-m1d.png)
+![O ermo sem as lajotas (M1g), antes e depois, do mesmo ponto](../design/fotos/m1g/antes-e-depois.png)
 
 ## Como funciona
 
@@ -58,7 +59,7 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 
 | bioma | o chão (topo) | céu / neblina | extra | área (16×16 km, M1e) |
 |---|---|---|---|---|
-| Ermo de Pedra | pedra 39%, rocha destruída 32%, cascalho 12%, pedra lisa 8%, pedregulho 7% | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 31,5% |
+| Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 31,5% |
 | Deserto Queimado | areia queimada sobre arenito | alaranjado | arbustos mortos | 27,4% |
 | Leito Seco | lama seca 66%, cascalho 19%, argila 6%, areia 4% | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis | 15,7% |
 | Floresta Morta | terra grossa, terra com raízes, cascalho | cinza-esverdeado | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 15,5% |
@@ -66,8 +67,16 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
 
 - **Proporções calibradas** pelo clima medido ([[../aprendizados/calibrar-biomas-pelo-clima-medido]]).
 - **Nenhum bioma chove.**
+- **O chão do ermo são quatro blocos**: pedra, rocha destruída, cascalho e pedregulho.
+  - ⛑ No M1d entrou também a Pedra Lisa do jogo (smooth_stone), que no chão parece piso de lajotas
+    claras. Para o dono, "pedra lisa" era a pedra comum ([[nomes-de-blocos-do-dono]]).
+  - A Pedra Lisa saiu em 03/10/2026, e a pedra comum ocupou o lugar dela.
+  - **Medido na rodada M1g** (1.024×1.024 blocos): 0 blocos de Pedra Lisa; pedra 47,1%, rocha
+    destruída 31,8%, cascalho 12,1%, pedregulho 6,5%.
+  - Antes e depois, do mesmo ponto: `docs/design/fotos/m1g/antes-e-depois.png`.
 - **Os minérios** são os do jogo, menos as bolhas de pedra decorativa perto da superfície. Granito,
-  diorito e cobre ainda afloram em cerca de 0,5% do chão do ermo (decisão pendente do dono).
+  andesito, diorito, carvão e cobre ainda afloram em cerca de 2% do chão do ermo (M1g; decisão
+  pendente do dono).
 
 ### O tamanho dos biomas
 - **O dono pediu:** não trocar de bioma "a cada 15 segundos" andando reto, mas também não passar
