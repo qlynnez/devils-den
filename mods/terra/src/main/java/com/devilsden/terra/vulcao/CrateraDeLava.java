@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -91,9 +92,14 @@ public class CrateraDeLava extends Feature<NoneFeatureConfiguration> {
 		return true;
 	}
 
-	/** O bloco do topo em (x, z). No mundo em geração, getHeight devolve o ar acima (aprendizados/getheight-do-chunk-ja-e-o-topo). */
+	/**
+	 * O bloco do topo em (x, z). getHeight devolve o ar acima (aprendizados/getheight-do-chunk-ja-e-o-topo).
+	 * Na geração, o mapa de alturas é o "_WG"; com o jogo rodando (a grande erupção abre crateras
+	 * perto do jogador, mod Atmosfera), só o normal existe.
+	 */
 	static int topo(WorldGenLevel level, int x, int z) {
-		return level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+		Heightmap.Types tipo = level instanceof WorldGenRegion ? Heightmap.Types.WORLD_SURFACE_WG : Heightmap.Types.WORLD_SURFACE;
+		return level.getHeight(tipo, x, z) - 1;
 	}
 
 	/** Basalto e pedra-negra; perto da lava, também bloco de magma. */

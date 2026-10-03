@@ -1,0 +1,25 @@
+{
+  "ambiente.vento": {
+    "sounds": [
+      {
+        "name": "devilsden_atmosfera:vento",
+        "stream": true
+      }
+    ]
+  },
+  "tempestade.rajada": {
+    "subtitle": "subtitles.devilsden_atmosfera.rajada",
+    "sounds": [
+      "devilsden_atmosfera:rajada_1",
+      "devilsden_atmosfera:rajada_2",
+      "devilsden_atmosfera:rajada_3"
+    ]
+  },
+  "terremoto.tremor": {
+    "subtitle": "subtitles.devilsden_atmosfera.tremor",
+    "sounds": [
+      "devilsden_atmosfera:tremor_1",
+      "devilsden_atmosfera:tremor_2"
+    ]
+  }
+}

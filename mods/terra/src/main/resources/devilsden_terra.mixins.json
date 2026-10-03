@@ -5,7 +5,9 @@
 	"mixins": [
 		"MundoEstavelMixin",
 		"SemMobsComunsMixin",
-		"GarrafaNaoPotavelMixin"
+		"GarrafaNaoPotavelMixin",
+		"NetherDesligadoMixin",
+		"ServidorSemNetherMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

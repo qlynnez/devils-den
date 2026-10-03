@@ -13,13 +13,17 @@ jar, e o `dev` abre o jogo de teste com todos juntos. A lista de mods planejados
 conversam estão em [[../design/02-roteiro-capitulo-1]]. O molde de mod sozinho continua sendo o
 `lab/mod-teste/` ([[02-anatomia-de-um-mod]]).
 
-Estado em 03/10/2026 (M1h):
+Estado em 03/10/2026 (M2):
 
-| subprojeto | mod (id) | o que tem hoje |
-|---|---|---|
-| `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log |
-| `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas e o vulcão ([[06-o-chao-do-mundo]]) |
-| `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** |
+| subprojeto | mod (id) | o que tem hoje | depende de |
+|---|---|---|---|
+| `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log | — |
+| `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas, o vulcão e o Nether desligado ([[06-o-chao-do-mundo]]) | núcleo |
+| `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
+| `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
+
+- **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e
+  o bloco loom.mods do `mods/dev/build.gradle` (o jogo de teste abre com todos), e esta tabela.
 
 ## Como funciona
 

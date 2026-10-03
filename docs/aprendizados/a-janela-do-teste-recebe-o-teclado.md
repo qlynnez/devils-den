@@ -29,8 +29,10 @@ roteiro roda. Para confirmar onde cada foto saiu, leia a linha "câmera de NOME 
   - o log passou a registrar a câmera de cada foto;
   - as fotos de antes e depois passaram a usar `/dd ir` com coordenadas fixas.
 - **A rodada seguinte** pôs as três câmeras exatamente em (18, 279), no ângulo pedido. Nela
-  nenhuma tecla chegou, então o bloqueio ainda não foi visto em ação. Quando for, o log avisa: "⚠
-  teclado ou mouse chegou à janela do jogo".
+  nenhuma tecla chegou.
+- **Visto em ação no M2** (rodada m2-atmosfera, 03/10/2026, 17:20:09): o log avisou "⚠ teclado ou
+  mouse chegou à janela do jogo: ignorado". As fotos seguintes saíram no lugar pedido, e o
+  roteiro terminou normalmente.
 
 ## Como usar
 - O dono pode usar o computador durante a rodada: o que ele digitar não chega ao jogo.

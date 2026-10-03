@@ -15,4 +15,5 @@ rootProject.name = 'devilsden'
 // O `dev` é só para testes: abre o jogo com todos os mods e nunca entra no pack.
 include 'nucleo'
 include 'terra'
+include 'atmosfera'
 include 'dev'

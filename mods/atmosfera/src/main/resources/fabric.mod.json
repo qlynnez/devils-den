@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_atmosfera",
+	"version": "${version}",
+	"name": "Devils Den: Atmosfera",
+	"description": "O clima do Devils Den: neblina da manhã, cinzas no ar, chuva ácida, tempestades de areia e de poeira, raios secos, terremotos e a grande erupção do vulcão.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.atmosfera.DevilsDenAtmosfera"
+		],
+		"client": [
+			"com.devilsden.atmosfera.client.DevilsDenAtmosferaClient"
+		]
+	},
+	"mixins": [
+		"devilsden_atmosfera.mixins.json",
+		{
+			"config": "devilsden_atmosfera.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*"
+	}
+}

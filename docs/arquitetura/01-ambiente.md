@@ -69,7 +69,8 @@ Loom baixou no cache do Gradle.
 
 ### Outras ferramentas da máquina
 
-Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
+Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian. O ffmpeg 9.0.1
+(o pacote Gyan.FFmpeg do winget, que já estava instalado) converte os sons para OGG.
 
 ### O projeto, o Git e o cofre
 
@@ -99,6 +100,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `mods/dev/roteiros/*.txt` | roteiros prontos para o jogo de teste automático | a cada marco, para ver e medir o mundo ([[05-ferramentas-de-teste]]) |
 | `lab/gera_terra.py` | escreve todo o JSON de mundo do mod Terra (preset, terreno, relevo, biomas, árvores); `--calibrar` acha os limites dos biomas | ao mexer no mundo ([[06-o-chao-do-mundo]]) |
 | `lab/gera_texturas.py` | gera as texturas 16x16 por código (também as animadas e as camadas dos baldes); `--previa` salva uma prévia ampliada | ao criar ou mudar textura |
+| `lab/gera_sons.py` | gera os sons por código (ruído filtrado: vento, rajadas, tremor) e converte para OGG com o ffmpeg | ao criar ou mudar som ([[07-a-atmosfera]]) |
 | `lab/analisa_biomas.py` | mede o tamanho dos biomas como o jogador sente: a cada quantos blocos e segundos o bioma muda andando reto, e quantas manchas se veem da torre | ao mexer no tamanho dos biomas ([[06-o-chao-do-mundo]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |
 

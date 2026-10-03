@@ -19,7 +19,7 @@ Vários mods que se conversam, como o dono pediu. Nomes internos em português, 
 |---|---|---|---|
 | devilsden_nucleo | Devils Den: Núcleo | o relógio das estações; o registro de **zonas** (cratera, cidade, área radioativa); utilidades comuns | Fabric API |
 | devilsden_terra | Devils Den: Terra | o tipo de mundo, o terreno sem água, os biomas, os blocos de base (areia queimada, madeira morta) e as árvores mortas | núcleo |
-| devilsden_atmosfera | Devils Den: Atmosfera | neblina por bioma; nada de chuva ("neve ou nada"); tempestade de areia, raios secos e terremotos | núcleo, terra |
+| devilsden_atmosfera | Devils Den: Atmosfera | neblina da manhã na cor do bioma; cinzas e vento; chuva ácida só na Floresta Morta e no Leito Seco; tempestades de areia e de poeira, raios secos, terremotos e a grande erupção | núcleo, terra |
 | devilsden_ruinas | Devils Den: Ruínas | cidades, estradas, prédios, postes, entulho e carros abandonados | núcleo, terra |
 | devilsden_crateras | Devils Den: Crateras | as zonas de impacto, raras, que sobrescrevem as cidades | núcleo, terra |
 | devilsden_radiacao | Devils Den: Radiação | a exposição, o acúmulo e os efeitos, somando as fontes registradas no núcleo | núcleo |
@@ -194,22 +194,29 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - 124 crateras por vulcão;
   - 0 minério, 0 água comum e 0 mobs em 1.200×1.200 blocos.
 - **Fotos:** `docs/design/fotos/m1h/prancha-m1h.png`.
-- **Para o dono decidir:**
-  - o Nether ainda tem minérios (quartzo, ouro, detritos antigos): tirar também?
-  - a frequência das erupções e do fogo verde, pelas fotos;
-  - os "eventos específicos" do vulcão (o dono pediu para depois).
+- **Respondido pelo dono (03/10/2026):**
+  - os minérios voltam no futuro, como minérios do próprio mod;
+  - o Nether "será desligado completamente" (feito no M2, abaixo);
+  - o evento do vulcão (a grande erupção) entrou no M2.
 - **Pendente do M1d:** o brainstorm de blocos novos, sem prioridade.
 
-### M2 — Atmosfera e clima · a fazer (escolhido pelo dono como o próximo depois do M1)
-- Neblina densa com a cor do bioma; partículas de poeira e cinza; sons de ambiente.
-- Nunca chove. A neve do inverno chega no M6.
-- **Eventos:**
-  - tempestade de areia: visibilidade quase nula, vento e partículas;
-  - raios secos;
-  - terremoto: tremor de câmera e blocos caindo.
-- Um comando para forçar cada evento.
-- **Pronto quando:** o dono aprova as fotos de cada evento, e nenhuma chuva aparece em dias de
-  jogo acelerados.
+### M2 — Atmosfera e clima · ✅ feito em 03/10/2026, aguardando o retorno do dono
+- **O pedido:** [[01-capitulo-1-ambientacao]], seção "O M2 em detalhe":
+  - neblina densa na cor do bioma, só de manhã, dissipando ao longo do dia;
+  - cinzas no ar e sons de ambiente;
+  - chuva ácida só na Floresta Morta e no Leito Seco: fere o jogador e os mobs passivos, mata
+    plantação exposta, contamina a água;
+  - eventos: tempestade de areia (deserto; tira visão e velocidade, menos em ambiente fechado),
+    tempestade de poeira (ermo), raios secos e terremoto (qualquer bioma), e a grande erupção do
+    vulcão (cinzas que tapam a visão, tremor, crateras de lava);
+  - o Nether desligado.
+- **Feito:**
+  - o mod novo `devilsden_atmosfera`, que fala com a Terra pelas tags de bioma;
+  - sons e partículas nossos;
+  - o comando /clima, que força cada evento;
+  - o Nether desligado na Terra.
+- **Como funciona:** [[../arquitetura/07-a-atmosfera]].
+- **Pronto quando:** o dono aprova as fotos de cada evento e o que mede cada pedido.
 
 ### Depois do M2 (ordem proposta; o dono confirma ao fim do M2)
 - **M3 — Cidades e estradas:**

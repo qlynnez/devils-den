@@ -74,6 +74,10 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m1f-leito-seco.txt | espinho de rocha e cratera postos na frente da câmera com `/dd colocar` |
 | m1g-ermo-sem-lajotas.txt | o ermo sem a Pedra Lisa: fotos com `/dd ir` no ponto exato das do M1e (antes e depois), e o mapa que mede a mistura |
 | m1h-vulcao.txt | o bioma vulcânico: biomas em 32×32 km, mapa de 1,2 km do vulcão (minérios, crateras), fotos de longe, da caldeira, de uma cratera, de erupções e do fogo verde de dia e de noite |
+| m1h-erupcao.txt | só as erupções (cratera e caldeira), no mundo do m1h-vulcao |
+| m1h-lava-some.txt | a lava passageira em volta de uma cratera, logo depois da erupção e 5 min depois |
+| m2-atmosfera.txt | o M2 inteiro, medido e fotografado: o portal que não acende, a neblina em quatro horas, a chuva ácida, as tempestades (fora e debaixo de teto), os raios secos, o terremoto e a grande erupção |
+| m2-chuva.txt | só a chuva ácida, medida em posições fixas: plantação de 17×17 e piscina de 15 blocos a céu aberto, antes e depois de 4 min |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -100,6 +104,18 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
   achado ficar no meio da foto.
 - `/dd erupcao RAIO`: força a erupção do respiradouro mais perto, nos chunks carregados.
 - `/dd erupcao_vulcao`: força a erupção grande da caldeira do vulcão mais perto.
+
+### Os comandos de medir (desde o M2)
+- `/dd vida`: escreve a vida e a velocidade de quem chamou. Mede o dano da chuva ácida e a
+  lentidão da tempestade de areia: a velocidade de andar é 0,1, e com a lentidão cai para 0,06.
+  ⚠ Com a regeneração natural ligada, o jogador sara mais rápido do que a chuva fere: no teste,
+  use `gamerule naturalRegeneration false` e o modo sobrevivência.
+- `/dd contar BLOCO DY RAIO`: conta um bloco numa camada (DY acima dos pés), num quadrado de raio
+  RAIO. Mede os portais e os blocos que caem no terremoto.
+- `/dd contar_em BLOCO X Y Z RAIO`: o mesmo numa posição fixa. ⛑ Use este quando o jogador puder
+  se mexer entre as contagens: no teste da chuva, ao virar sobrevivência, ele desceu um bloco, e o
+  contar relativo passou a olhar a camada errada.
+- **Os eventos do clima** se forçam com o `/clima` do mod Atmosfera ([[07-a-atmosfera]]).
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
@@ -138,8 +154,10 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste:** RoteiroTest (8 casos) e CoresTest (6 casos); no Terra, VulcoesTest
-  (6 casos: tamanho, raridade e altura do vulcão). Mudou o formato do
+- **Lógica pura tem teste**, 31 casos ao todo:
+  - RoteiroTest (8) e CoresTest (6);
+  - no Terra, VulcoesTest (6: tamanho, raridade e altura do vulcão);
+  - na Atmosfera, NeblinaDaManhaTest (5) e AgendaTest (6). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 

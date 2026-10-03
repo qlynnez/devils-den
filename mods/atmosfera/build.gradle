@@ -1,0 +1,19 @@
+// Atmosfera: neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima (tempestades, raios
+// secos, terremoto, grande erupção). Depende do núcleo e da Terra (biomas e vulcões).
+dependencies {
+	// Entre subprojetos: namedElements (o conjunto main) + a saída do conjunto client à parte.
+	// Nunca modImplementation project(...): o Loom tenta ler um jar que ainda não existe.
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+	implementation project(path: ':terra', configuration: 'namedElements')
+	clientImplementation rootProject.project(':terra').sourceSets.client.output
+}
+
+loom {
+	mods {
+		"devilsden_atmosfera" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

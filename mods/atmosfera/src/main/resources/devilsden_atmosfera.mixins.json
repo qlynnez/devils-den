@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.devilsden.atmosfera.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"ChuvaNoChaoMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

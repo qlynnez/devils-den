@@ -30,6 +30,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -100,7 +101,80 @@ public final class ComandosDev {
 						.then(Commands.argument("raio", IntegerArgumentType.integer(1, 128))
 								.executes(ComandosDev::erupcao)))
 				.then(Commands.literal("erupcao_vulcao")
-						.executes(ComandosDev::erupcaoVulcao)));
+						.executes(ComandosDev::erupcaoVulcao))
+				.then(Commands.literal("vida")
+						.executes(ComandosDev::vida))
+				.then(Commands.literal("contar")
+						.then(Commands.argument("bloco", ResourceLocationArgument.id())
+								.then(Commands.argument("dy", IntegerArgumentType.integer(-64, 64))
+										.then(Commands.argument("raio", IntegerArgumentType.integer(0, 64))
+												.executes(ComandosDev::contar)))))
+				.then(Commands.literal("contar_em")
+						.then(Commands.argument("bloco", ResourceLocationArgument.id())
+								.then(Commands.argument("x", IntegerArgumentType.integer())
+										.then(Commands.argument("y", IntegerArgumentType.integer(-64, 320))
+												.then(Commands.argument("z", IntegerArgumentType.integer())
+														.then(Commands.argument("raio", IntegerArgumentType.integer(0, 64))
+																.executes(ComandosDev::contarEm))))))));
+	}
+
+	/**
+	 * Como o contar, mas numa posição fixa (X, Y, Z): não depende de onde o jogador está. ⛑ 03/10/2026
+	 * — no teste da chuva, o jogador desceu um bloco ao virar sobrevivência (pousou na terra arada), e
+	 * o contar relativo passou a olhar a camada errada.
+	 */
+	private static int contarEm(CommandContext<CommandSourceStack> ctx) {
+		ResourceLocation id = ResourceLocationArgument.getId(ctx, "bloco");
+		Block alvo = BuiltInRegistries.BLOCK.get(id);
+		BlockPos centro = new BlockPos(IntegerArgumentType.getInteger(ctx, "x"), IntegerArgumentType.getInteger(ctx, "y"),
+				IntegerArgumentType.getInteger(ctx, "z"));
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		int n = 0;
+		for (int dx = -raio; dx <= raio; dx++) {
+			for (int dz = -raio; dz <= raio; dz++) {
+				if (ctx.getSource().getLevel().getBlockState(centro.offset(dx, 0, dz)).is(alvo)) {
+					n++;
+				}
+			}
+		}
+		int total = n;
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] " + id + " em Y " + centro.getY() + " (raio " + raio + " em volta de "
+				+ centro.getX() + ", " + centro.getZ() + "): " + total), false);
+		return 1;
+	}
+
+	/**
+	 * Escreve no log a vida e a velocidade de quem chamou: mede o dano da chuva ácida e a lentidão da
+	 * tempestade de areia (a velocidade de andar do jogador é 0,1; com a lentidão, 0,06).
+	 */
+	private static int vida(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		String texto = String.format(java.util.Locale.ROOT, "[dd] vida %.1f de %.1f, velocidade %.3f, em (%d, %d, %d)",
+				jogador.getHealth(), jogador.getMaxHealth(), jogador.getAttributeValue(Attributes.MOVEMENT_SPEED),
+				jogador.getBlockX(), jogador.getBlockY(), jogador.getBlockZ());
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/** Conta um bloco numa camada: DY blocos acima dos pés de quem chamou, num quadrado de raio RAIO. */
+	private static int contar(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ResourceLocation id = ResourceLocationArgument.getId(ctx, "bloco");
+		Block alvo = BuiltInRegistries.BLOCK.get(id);
+		int dy = IntegerArgumentType.getInteger(ctx, "dy");
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		BlockPos pes = jogador.blockPosition();
+		int n = 0;
+		for (int dx = -raio; dx <= raio; dx++) {
+			for (int dz = -raio; dz <= raio; dz++) {
+				if (jogador.serverLevel().getBlockState(pes.offset(dx, dy, dz)).is(alvo)) {
+					n++;
+				}
+			}
+		}
+		int total = n;
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] " + id + " na camada " + dy + " (raio " + raio + "): " + total), false);
+		return 1;
 	}
 
 	/** Os três argumentos de câmera comuns a ir e ir_bioma: altura acima do chão, yaw e pitch. */

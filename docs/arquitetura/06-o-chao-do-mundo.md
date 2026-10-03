@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
 atualizado: 03/10/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns e GarrafaNaoPotavel, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -18,7 +18,10 @@ O mod `devilsden_terra` troca o overworld inteiro pelo mundo do Devils Den:
 - o bioma vulcânico, o mais raro, tem um **vulcão** de 100 blocos no centro, com crateras de lava
   que entram em erupção.
 
-O Nether e o End continuam os do jogo. O pedido do dono está em
+O End continua o do jogo (sem fortaleza, não há como chegar lá). **O Nether está desligado**
+(decisão do dono, 03/10/2026): nenhum portal acende (NetherDesligadoMixin) e o servidor diz que
+o Nether está fechado, como o allow-nether=false (ServidorSemNetherMixin). Medido no M2: um portal
+de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
 [[../design/01-capitulo-1-ambientacao]]; o plano, em [[../design/02-roteiro-capitulo-1]].
 
 ![O M1 aprovado pelo dono em 03/10/2026](../design/fotos/m1/prancha-m1.png)
@@ -74,7 +77,8 @@ O Nether e o End continuam os do jogo. O pedido do dono está em
   continentalidade; acima, deserto (quente), floresta (fria e úmida) ou ermo (fria e seca).
 - **O vulcânico sai da geometria:** uma região de ~1 km em volta de cada vulcão
   ([[../aprendizados/bioma-por-geometria-pela-temperatura]]).
-- **Nenhum bioma chove.**
+- **A Terra gera os biomas sem chuva.** Quem liga a chuva ácida na Floresta Morta e no Leito Seco
+  é o mod Atmosfera, pelas tags ([[07-a-atmosfera]]): sem ele, nada chove.
 - **O chão do ermo são quatro blocos**: pedra, rocha destruída, cascalho e pedregulho.
   - ⛑ No M1d entrou também a Pedra Lisa do jogo (smooth_stone), que no chão parece piso de lajotas
     claras. Para o dono, "pedra lisa" era a pedra comum ([[nomes-de-blocos-do-dono]]).

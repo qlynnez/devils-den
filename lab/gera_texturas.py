@@ -31,6 +31,11 @@ ITENS = {
     "devilsden_terra": os.path.join(RAIZ, "mods", "terra", "src", "main", "resources", "assets",
                                     "devilsden_terra", "textures", "item"),
 }
+# A Atmosfera: as particulas das tempestades e a textura da chuva. A chuva do jogo e' substituida
+# pela NOSSA (o mod traz assets/minecraft/textures/environment/rain.png): desenho nosso, do zero.
+ATMOSFERA = os.path.join(RAIZ, "mods", "atmosfera", "src", "main", "resources", "assets")
+PARTICULAS = os.path.join(ATMOSFERA, "devilsden_atmosfera", "textures", "particle")
+CHUVA = os.path.join(ATMOSFERA, "minecraft", "textures", "environment", "rain.png")
 N = 16
 
 
@@ -250,6 +255,51 @@ def fogo_radioativo(semente):
     return np.vstack(quadros)
 
 
+# --------------------------------------------------------------------------- a atmosfera (M2)
+def particula(semente, cores, raio, alfa):
+    """Uma particula 8x8: uma mancha de raio ~'raio' com borda irregular e transparencia 'alfa'."""
+    rng = np.random.default_rng(semente)
+    yy, xx = np.mgrid[0:8, 0:8]
+    d = np.sqrt((xx - 3.5 + rng.uniform(-0.6, 0.6)) ** 2 + (yy - 3.5 + rng.uniform(-0.6, 0.6)) ** 2)
+    d = d + rng.uniform(-0.5, 0.5, (8, 8))
+    img = np.zeros((8, 8, 4))
+    dentro = d <= raio
+    escolha = rng.integers(0, len(cores), (8, 8))
+    for i, c in enumerate(cores):
+        img[dentro & (escolha == i), :3] = hexa(c)
+    img[dentro, 3] = alfa * np.clip(1.2 - d[dentro] / (raio + 0.01), 0.35, 1.0)
+    return img
+
+
+def chuva_acida():
+    """A chuva ácida: riscos finos verde-amarelados (64x256, como a textura de chuva do jogo, que
+    o jogo faz descer). Cada risco tem cabeça mais forte e cauda que some."""
+    rng = np.random.default_rng(9301)
+    img = np.zeros((256, 64, 4))
+    for _ in range(170):
+        x = int(rng.integers(0, 64))
+        y = int(rng.integers(0, 256))
+        comprimento = int(rng.integers(4, 12))
+        cor = hexa(["#B9F25A", "#9EDB45", "#D8FF8C"][int(rng.integers(0, 3))])
+        for k in range(comprimento):
+            img[(y + k) % 256, x, :3] = cor
+            img[(y + k) % 256, x, 3] = 210 * (0.35 + 0.65 * k / comprimento)
+    return img
+
+
+PARTICULAS_GERADAS = [
+    ("areia_0", lambda: particula(9401, ["#C9A27E", "#B08A62", "#D8B78F"], 1.3, 230)),
+    ("areia_1", lambda: particula(9402, ["#C9A27E", "#B08A62", "#D8B78F"], 1.8, 230)),
+    ("areia_2", lambda: particula(9403, ["#BC9A74", "#A27F5A", "#D0AE86"], 1.0, 230)),
+    ("poeira_0", lambda: particula(9411, ["#8E8C86", "#9C9A94", "#7E7C77"], 3.0, 130)),
+    ("poeira_1", lambda: particula(9412, ["#8E8C86", "#9C9A94", "#7E7C77"], 3.6, 110)),
+    ("poeira_2", lambda: particula(9413, ["#85837E", "#96948E"], 2.6, 140)),
+    ("cinza_0", lambda: particula(9421, ["#2A2725", "#3A3633", "#1E1C1B"], 1.5, 235)),
+    ("cinza_1", lambda: particula(9422, ["#2A2725", "#3A3633", "#4A4541"], 2.0, 225)),
+    ("cinza_2", lambda: particula(9423, ["#1E1C1B", "#2A2725"], 1.2, 240)),
+]
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -318,6 +368,14 @@ if __name__ == "__main__":
         caminho = os.path.join(ITENS[mod], nome + ".png")
         Image.fromarray(np.clip(gerar(), 0, 255).astype(np.uint8), "RGBA").save(caminho)
         print(f"  {caminho}")
+    os.makedirs(PARTICULAS, exist_ok=True)
+    for nome, gerar in PARTICULAS_GERADAS:
+        caminho = os.path.join(PARTICULAS, nome + ".png")
+        Image.fromarray(np.clip(gerar(), 0, 255).astype(np.uint8), "RGBA").save(caminho)
+        print(f"  {caminho}")
+    os.makedirs(os.path.dirname(CHUVA), exist_ok=True)
+    Image.fromarray(np.clip(chuva_acida(), 0, 255).astype(np.uint8), "RGBA").save(CHUVA)
+    print(f"  {CHUVA}")
     if "--previa" in sys.argv:
         destino = os.path.join(os.environ.get("TEMP", RAIZ), "devilsden_previa_texturas.png")
         print(f"  previa: {previa(feitas, destino)}")

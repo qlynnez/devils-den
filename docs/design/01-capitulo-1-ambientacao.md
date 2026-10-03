@@ -78,7 +78,8 @@ O que vale copiar como **técnica** está no [[02-roteiro-capitulo-1]].
 
 ### 7. Atmosfera e eventos
 - Neblina na tela que muda de acordo com a cor do bioma.
-- Nunca chove.
+- Nunca chove. ⛑ **Mudou em 03/10/2026:** chuva ácida só na Floresta Morta e no Leito Seco (ver "O
+  M2 em detalhe", abaixo).
 - Eventos:
   - tempestades de areia que começam de repente;
   - tempestades de raios elétricos sem chuva, só o raio atingindo a terra;
@@ -158,6 +159,40 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
   exceção é o vulcão.
 - **Depois disso, o M2** (atmosfera e clima).
 
+**As respostas ao M1h (03/10/2026):**
+- **Minérios:** voltam no futuro, e "serão minérios do próprio mod".
+- **Nether:** "será desligado completamente, impossibilitando o acesso".
+
+## O M2 em detalhe (pedido de 03/10/2026)
+
+**Atmosfera:**
+- **Neblina densa** com a cor de cada bioma, "visível apenas pela manhã e dissipando ao longo do
+  dia".
+- Partículas de **cinzas no ar** e **sons ambientais**.
+
+**Chuva:**
+- Desativada no vulcânico, no deserto e no Ermo de Pedra. Fica **só na Floresta Morta e no Leito
+  Seco**.
+- A chuva é **radioativa**, "podendo ser chamada de chuva ácida":
+  - causa dano ao jogador;
+  - destrói plantações expostas;
+  - contamina a água normal (potável);
+  - afeta quaisquer mobs passivos.
+
+**Eventos climáticos:**
+
+| evento | onde |
+|---|---|
+| Tempestade de areia | só no Deserto Queimado |
+| Tempestade de poeira | só no Ermo de Pedra |
+| Raios secos | em todos os biomas |
+| Terremoto | em qualquer bioma, sem restrições |
+
+- A tempestade de areia "reduz a visão e diminui a velocidade de movimentação do jogador". Em
+  ambiente fechado, nem a visão nem a movimentação são afetadas.
+- **No vulcão:** um evento de **grande erupção**, com chuva de cinzas e um tremor que "bloqueará
+  totalmente a visão do jogador" e "criará crateras no chão contendo lava abaixo".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
@@ -173,7 +208,8 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
   água achado no loot.
 - **Sem animais:** a comida vai ter que vir do loot e das plantas. Decidir no capítulo da
   jogabilidade.
-- **Neve no inverno é precipitação:** o caminho é "neve ou nada", nunca chuva.
+- **Neve no inverno é precipitação:** o caminho era "neve ou nada". Desde 03/10/2026, há chuva
+  ácida na Floresta Morta e no Leito Seco; a neve do inverno (M6) precisa conviver com ela.
 - **Sem estruturas vanilla:** isso inclui as fortalezas, e sem fortaleza não há acesso ao End.
   Decidir no capítulo do objetivo.
 

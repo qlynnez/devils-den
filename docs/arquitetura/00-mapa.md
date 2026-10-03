@@ -11,7 +11,8 @@ Comece aqui:
 - "como um mod é montado?" → [[02-anatomia-de-um-mod]];
 - "como compilo os mods do pack?" → [[04-os-mods-do-pack]];
 - "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]];
-- "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]].
+- "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
+- "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]].
 
 | documento | responde |
 |---|---|
@@ -20,14 +21,16 @@ Comece aqui:
 | [[03-fontes-para-1-20-1]] | onde procurar como algo funciona **no 1.20.1**: o código do jogo gerado localmente, o MCP, a documentação online, em ordem de confiança |
 | [[04-os-mods-do-pack]] | o build com vários mods em `mods/`: versões, dependências entre os nossos mods, onde ficam os jars (fora do OneDrive) |
 | [[05-ferramentas-de-teste]] | o `devilsden_dev`: roteiro automático, mapa visto de cima, contagem e fotos, ou seja, como o agente "vê" o mundo |
-| [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água, o relevo, os 5 biomas, os blocos novos, as árvores mortas e o "nenhum mob comum" |
+| [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água nem minério, o relevo, os 5 biomas, o vulcão, os blocos e líquidos novos, as árvores mortas, o "nenhum mob comum" e o Nether desligado |
+| [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
 
 ## Estado em 03/10/2026
 
 - **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
   [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
-- **M1 (o chão do mundo) feito, aguardando a aprovação do dono pelas fotos:** ver
+- **M1 (o chão do mundo) aprovado**, com os refinamentos M1d, M1g e M1h (o vulcão): ver
   [[06-o-chao-do-mundo]].
+- **M2 (atmosfera e clima) feito, aguardando o dono:** ver [[07-a-atmosfera]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 
