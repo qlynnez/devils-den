@@ -19,8 +19,9 @@ import net.minecraft.world.level.material.FogType;
 
 /**
  * A neblina do Devils Den por cima da do jogo: depois que o jogo calcula até onde se vê e a cor da
- * neblina, encurta a distância e puxa a cor conforme o Ceu (manhã, tempestades, cinzas). Debaixo
- * d'água, na lava, na neve em pó e com cegueira, o jogo decide sozinho.
+ * neblina, muda o começo e o fim dela e puxa a cor conforme o Ceu (manhã, tempestades, cinzas, céu
+ * fechado). Debaixo de teto, a neblina começa na parede (Ceu.neblina). Debaixo d'água, na lava, na
+ * neve em pó e com cegueira, o jogo decide sozinho.
  */
 @Mixin(FogRenderer.class)
 public class NeblinaMixin {
@@ -36,9 +37,9 @@ public class NeblinaMixin {
 		if (!Ceu.algumEfeito() || !devilsden$podeMudar(camera)) {
 			return;
 		}
-		float fim = Ceu.visao(RenderSystem.getShaderFogEnd());
-		RenderSystem.setShaderFogEnd(fim);
-		RenderSystem.setShaderFogStart(Math.min(RenderSystem.getShaderFogStart(), fim * 0.05F));
+		float[] neblina = Ceu.neblina(RenderSystem.getShaderFogStart(), RenderSystem.getShaderFogEnd());
+		RenderSystem.setShaderFogStart(neblina[0]);
+		RenderSystem.setShaderFogEnd(neblina[1]);
 	}
 
 	@Inject(method = "setupColor", at = @At("RETURN"))

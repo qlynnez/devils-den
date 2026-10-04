@@ -193,6 +193,16 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
 - **No vulcão:** um evento de **grande erupção**, com chuva de cinzas e um tremor que "bloqueará
   totalmente a visão do jogador" e "criará crateras no chão contendo lava abaixo".
 
+**Ajustes pedidos depois das fotos do M2 (04/10/2026), antes do M3:**
+- **Raios secos:** "o céu fica um pouco mais escuro, o céu fecha e fica um pouco mais nublado".
+- **Tempestades vistas de dentro:**
+  - quem se fecha num lugar não deve ter neblina "de dentro do lugar onde ele ficou";
+  - mas o lado de fora continua com a tempestade. O vidro mostrava o lado de fora limpo, e "fora,
+    deveria continuar a tempestade. Só dentro dos blocos onde ele está que ele deve ter visão
+    clara. Fora, deve continuar nublado";
+  - o dono não sabia se era possível. "Tirando isso, com esses dois ajustes, a gente pode seguir
+    para o M3."
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

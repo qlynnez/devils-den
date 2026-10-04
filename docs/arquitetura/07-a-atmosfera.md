@@ -1,7 +1,7 @@
 ---
 title: A atmosfera — o mod Atmosfera (neblina da manhã, cinzas, sons, chuva ácida e os eventos do clima)
 atualizado: 03/10/2026
-cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede e client, os mixins ChuvaNoChao, Neblina e Tremor), lab/gera_sons.py e a parte da Atmosfera em lab/gera_texturas.py
+cobre: mods/atmosfera (DevilsDenAtmosfera, TagsAtmosfera, BiomasAtmosfera, SonsAtmosfera, ParticulasAtmosfera, ComandoClima, NeblinaDaManha, os pacotes evento, chuva, rede e client, os mixins ChuvaNoChao, Neblina, Tremor e CeuNublado), lab/gera_sons.py e a parte da Atmosfera em lab/gera_texturas.py
 ---
 
 # A atmosfera (mod Atmosfera)
@@ -80,6 +80,31 @@ A Fabric Biome Modification muda os biomas da Terra sem mexer nos arquivos dela:
 - ⚑ **Os tempos e as forças são proposta do agente**, para o dono ajustar.
 - **"Debaixo de teto"** é não ver o céu: a luz do céu na cabeça não chega ao máximo
   (`Level.canSeeSky`). Paredes de vidro com teto de pedra contam como dentro.
+
+### Debaixo de teto: limpo dentro, tempestade fora (ajuste do dono, 04/10/2026)
+- **O pedido:** "só dentro dos blocos onde ele está que ele deve ter visão clara. Fora, deve
+  continuar nublado". Antes, debaixo de teto, a neblina sumia toda, e pelo vidro se via o lado de
+  fora limpo.
+- **Como:** a neblina do jogo é medida pela distância até a câmera. Debaixo de teto, o Ceu
+  procura, em 16 direções na altura dos olhos, a menor distância até um ponto que vê o céu (a
+  janela, a porta, o lado de fora do vidro). A neblina começa ali e fecha logo depois. Dentro fica
+  limpo; pela janela, a tempestade continua.
+- **Onde vale:** a tempestade, as cinzas e a neblina da manhã. Sem céu aberto até 24 blocos (uma
+  caverna, um porão), o clima não chega.
+- **Partículas:** só nascem onde se vê o céu. De dentro, a areia aparece do lado de fora do vidro.
+- **Sons:** as rajadas soam abafadas (40%).
+- **Medido no jogo:** de dentro da caixa de vidro com teto de pedra, o interior ficou limpo e a
+  areia fechou a vista logo depois do vidro. Do lado de fora, a tempestade continuou.
+
+### O céu fechado dos raios secos (ajuste do dono, 04/10/2026)
+- **O pedido:** "o céu fica um pouco mais escuro, o céu fecha e fica um pouco mais nublado".
+- **Como (CeuNubladoMixin):** o jogo só escurece o céu com chuva. Enquanto duram os raios secos,
+  sem chuva:
+  - o céu puxa para um cinza escuro (75%);
+  - as nuvens escurecem (55%);
+  - a luz do dia cai até 25%.
+  O efeito entra e sai em ~5 s.
+- **Medido no jogo:** fotos antes, durante e depois no ermo, ao meio-dia (`m2-ajustes.txt`).
 
 ### O comando /clima (operador)
 - `/clima evento <tipo> [segundos]`: começa agora. A erupção vai para o vulcão mais perto.

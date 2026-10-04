@@ -1,0 +1,30 @@
+# M2, os ajustes do dono (04/10/2026), no mundo do m2-atmosfera (teste_m2):
+# 1. raios secos: o céu fecha e escurece (antes, durante e depois);
+# 2. tempestade de areia vista de dentro da caixa de vidro com teto de pedra que o m2-atmosfera
+#    montou no deserto (371, 81, 136): limpo dentro, tempestade do lado de fora do vidro.
+mundo teste_m2 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando weather clear
+comando dd ir_bioma devilsden_terra:ermo_de_pedra 1 30 3
+sincronizar 2000
+esperar 100
+foto m2_raios_antes
+comando clima evento raios_secos 120
+esperar 140
+foto m2_raios_ceu_fechado
+comando clima parar raios_secos
+esperar 140
+foto m2_raios_depois
+comando tp @s 371.5 81 136.5 30 3
+sincronizar 2000
+esperar 100
+comando clima evento tempestade_de_areia 600
+esperar 120
+foto m2_areia_de_dentro
+comando tp @s 371.5 81 141.5 210 3
+esperar 60
+foto m2_areia_de_fora
+comando clima parar tempestade_de_areia
+sair

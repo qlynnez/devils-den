@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **13 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **14 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -29,6 +29,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-janela-do-teste-recebe-o-teclado]] | a janela do teste pode roubar o foco do dono; o executor ignora teclado e mouse, e o log diz onde cada foto saiu | ÚTIL | build |
 | [[semente-no-terreno-vem-de-um-ruido]] | função de densidade não recebe a semente: um ruído próprio vira o "sal", e terreno e features chegam ao mesmo ruído | FORTE | jogo |
 | [[bioma-por-geometria-pela-temperatura]] | bioma por geometria (raro, redondo, com tamanho mínimo) entra trocando a temperatura no roteador por um valor que só ele aceita | FORTE | jogo |
+| [[dentro-de-casa-e-nao-ver-o-ceu]] | abrigado é não ver o céu (canSeeSky); para limpo dentro e tempo ruim fora, a neblina começa na distância até o céu aberto | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -52,6 +53,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "a foto saiu em outro lugar" / "o jogador andou sozinho" / "posso usar o computador durante o teste?" | [[a-janela-do-teste-recebe-o-teclado]] |
 | "sortear onde fica cada vulcão (cidade, cratera)" / "o terreno e a feature precisam concordar no lugar" | [[semente-no-terreno-vem-de-um-ruido]] |
 | "quero um bioma raro, redondo, em volta de algo" / "o bioma tem de ter tamanho mínimo" | [[bioma-por-geometria-pela-temperatura]] |
+| "o clima não deve entrar em casa" / "de dentro, o lado de fora continua feio" / "o jogador está abrigado?" | [[dentro-de-casa-e-nao-ver-o-ceu]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

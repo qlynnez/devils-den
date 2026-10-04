@@ -217,6 +217,12 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - o Nether desligado na Terra.
 - **Como funciona:** [[../arquitetura/07-a-atmosfera]].
 - **Pronto quando:** o dono aprova as fotos de cada evento e o que mede cada pedido.
+- **Ajustes do dono (04/10/2026), feitos no mesmo dia:**
+  - os raios secos fecham e escurecem o céu;
+  - debaixo de teto, o interior fica limpo e a tempestade continua do lado de fora do vidro.
+  - Fotos: `docs/design/fotos/m2/` (raios_antes, raios_ceu_fechado, areia_de_dentro,
+    areia_de_fora).
+  - O dono: "com esses dois ajustes, a gente pode seguir para o M3".
 
 ### Depois do M2 (ordem proposta; o dono confirma ao fim do M2)
 - **M3 — Cidades e estradas:**
