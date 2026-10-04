@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:asfalto",
+    "devilsden_ruinas:asfalto_rachado",
+    "devilsden_ruinas:asfalto_arenoso",
+    "devilsden_ruinas:asfalto_empoeirado",
+    "devilsden_ruinas:concreto",
+    "devilsden_ruinas:concreto_rachado",
+    "devilsden_ruinas:asfalto_com_faixa",
+    "devilsden_ruinas:laje_de_asfalto",
+    "devilsden_ruinas:laje_de_asfalto_rachado",
+    "devilsden_ruinas:laje_de_asfalto_arenoso",
+    "devilsden_ruinas:laje_de_asfalto_empoeirado",
+    "devilsden_ruinas:poste",
+    "devilsden_ruinas:luminaria"
+  ]
+}

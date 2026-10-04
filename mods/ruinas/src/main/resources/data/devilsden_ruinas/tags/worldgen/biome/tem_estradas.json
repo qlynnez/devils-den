@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "devilsden_terra:ermo_de_pedra",
+      "required": false
+    },
+    {
+      "id": "devilsden_terra:deserto_queimado",
+      "required": false
+    },
+    {
+      "id": "devilsden_terra:leito_seco",
+      "required": false
+    },
+    {
+      "id": "devilsden_terra:floresta_morta",
+      "required": false
+    }
+  ]
+}

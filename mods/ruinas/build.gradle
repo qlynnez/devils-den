@@ -1,0 +1,19 @@
+// Ruínas: os povoados (ruínas, vilas, metrópoles) e as rodovias entre eles. Depende do núcleo e da
+// Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é construído).
+dependencies {
+	// Entre subprojetos: namedElements (o conjunto main) + a saída do conjunto client à parte.
+	// Nunca modImplementation project(...): o Loom tenta ler um jar que ainda não existe.
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+	implementation project(path: ':terra', configuration: 'namedElements')
+	clientImplementation rootProject.project(':terra').sourceSets.client.output
+}
+
+loom {
+	mods {
+		"devilsden_ruinas" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 03/10/2026
+atualizado: 04/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -12,7 +12,8 @@ Comece aqui:
 - "como compilo os mods do pack?" → [[04-os-mods-do-pack]];
 - "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]];
 - "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
-- "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]].
+- "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
+- "onde ficam as cidades e como as estradas são construídas?" → [[08-cidades-e-estradas]].
 
 | documento | responde |
 |---|---|
@@ -23,14 +24,17 @@ Comece aqui:
 | [[05-ferramentas-de-teste]] | o `devilsden_dev`: roteiro automático, mapa visto de cima, contagem e fotos, ou seja, como o agente "vê" o mundo |
 | [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água nem minério, o relevo, os 5 biomas, o vulcão, os blocos e líquidos novos, as árvores mortas, o "nenhum mob comum" e o Nether desligado |
 | [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
+| [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles, e as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes) |
 
-## Estado em 03/10/2026
+## Estado em 04/10/2026
 
 - **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
   [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
 - **M1 (o chão do mundo) aprovado**, com os refinamentos M1d, M1g e M1h (o vulcão): ver
   [[06-o-chao-do-mundo]].
-- **M2 (atmosfera e clima) feito, aguardando o dono:** ver [[07-a-atmosfera]].
+- **M2 (atmosfera e clima) feito, com os ajustes do dono:** ver [[07-a-atmosfera]].
+- **M3a (povoados e estradas) feito, aguardando o dono:** ver [[08-cidades-e-estradas]]. Os
+  prédios das ruínas, das vilas e das metrópoles vêm no M3b e no M3c.
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

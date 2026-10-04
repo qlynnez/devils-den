@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "devilsden_ruinas:block/asfalto_empoeirado",
+    "top": "devilsden_ruinas:block/asfalto_empoeirado",
+    "side": "devilsden_ruinas:block/asfalto_empoeirado"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 03/10/2026
+atualizado: 04/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -224,14 +224,50 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
     areia_de_fora).
   - O dono: "com esses dois ajustes, a gente pode seguir para o M3".
 
-### Depois do M2 (ordem proposta; o dono confirma ao fim do M2)
-- **M3 — Cidades e estradas:**
-  - rede de estradas entre as cidades;
-  - quarteirões com prédios em ruínas;
-  - os prédios especiais do pedido (posto, loja de conveniência, mercado, hospital, delegacia,
-    escola, shopping);
-  - postes, calçadas e entulho;
-  - loot.
+### M3 — Cidades e estradas · em andamento (o dono mandou seguir em 04/10/2026)
+- **O pedido:** [[01-capitulo-1-ambientacao]], seções "3. Cidades, estradas e ruínas" e "O M3 em
+  detalhe".
+- **O mod novo `devilsden_ruinas`** (núcleo, terra). Ele põe as estradas e os povoados nos biomas
+  da Terra por modificação de bioma, sem mexer nos arquivos dela, como a Atmosfera.
+- **Proposta do agente: quatro passos, cada um com fotos para o dono:**
+  - **M3a — Povoados e estradas:**
+    - onde nasce cada povoado: grades sorteadas pela semente, como os vulcões, para preencher o
+      mapa sem amontoar nem deixar vazio. Proposta de densidade: ruína ~1 a cada km², vila ~1 a
+      cada 2 a 3 km, metrópole ~1 a cada 8 a 9 km; nada dentro dos vulcões;
+    - as rodovias ligando cada vila ou metrópole às duas mais perto;
+    - asfalto que muda com o bioma (arenoso no deserto, empoeirado no ermo);
+    - buracos, trechos sumidos, postes quebrados, aterro, corte e pontes com pilares.
+  - **M3b — As ruínas e as vilas:** cascas de prédios, paredes de pé, entulho; ruas com calçada
+    nas vilas.
+  - **M3c — Os prédios especiais e as metrópoles:** posto, loja de conveniência, mercado,
+    hospital, delegacia, escola e shopping, soltos pelo caminho e nas cidades; prédios altos e
+    quebrados nas metrópoles.
+  - **M3d — O loot:** baús com itens comuns por tipo de prédio.
+- **Pronto quando:** o dono aprova as fotos de cada passo.
+- **M3a feito em 04/10/2026, aguardando o dono.** Como funciona: [[../arquitetura/08-cidades-e-estradas]].
+  - **O que ficou:**
+    - o mapa dos povoados (ruínas, vilas e metrópoles), por enquanto só o lugar de cada um;
+    - as rodovias ligando cada vila e metrópole às duas mais perto, construídas no mundo, com
+      asfalto arenoso no deserto, empoeirado no ermo e rachado no leito e na floresta;
+    - buracos, borda esfarelada, trechos destruídos e cobertos pelo bioma, faixa amarela apagada;
+    - aterro, corte com rampas, pontes de concreto com pilares e mureta quebrada;
+    - postes inteiros, quebrados, caídos ou sumidos, com a luminária apagada.
+  - **Medido** (rodada m3a-estradas, mundo teste_m3c, semente 20261003; mapa de 32×32 km):
+    - 12 metrópoles, 164 vilas, 1.002 ruínas e 381,7 km de rodovia;
+    - de qualquer ponto até a estrada ou o povoado mais perto: 382 blocos em média, 833 em 95%
+      dos pontos; o maior vazio, 1.466 blocos;
+    - a subida da estrada nunca passa de 1 bloco a cada 3 (GreideTest).
+  - **A 1a rodada achou defeitos**, corrigidos antes das fotos finais:
+    - o asfalto do deserto e o do ermo, claros demais, sumiam no chão;
+    - na encosta íngreme, a estrada virava escada;
+    - o galho da árvore cortada ficava voando;
+    - o estrago cobria demais a pista.
+  - **Fotos:** `docs/design/fotos/m3a/prancha-m3a.png` e o mapa `mapa-povoados.png`.
+  - ⚑ **Para o dono decidir pelas fotos:** a densidade (das ruínas, das vilas e das metrópoles), a
+    largura da pista (7 blocos), a quantidade de estrago e a cor dos asfaltos. Todos os números
+    são proposta do agente.
+
+### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
 - **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao
   clicar, sucata ao quebrar.
 - **M5 — Radiação e crateras:** a mecânica de radiação; crateras raras e gigantes que sobrescrevem

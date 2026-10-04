@@ -1,0 +1,18 @@
+# M3a, os postes de perto (04/10/2026), no mundo do m3a-estradas (teste_m3c). Na foto m3a_postes
+# do m3a-estradas, olhando ao longo da estrada, nenhum poste entrou no quadro. Aqui a câmera vai
+# direto a uma luminária (só os postes inteiros têm) e a fotografa de dois lados.
+mundo teste_m3c 20261003
+comando gamerule doDaylightCycle false
+comando time set noon
+comando dd ir 746 -1527 20 0 60
+sincronizar 2000
+esperar 200
+comando dd ir_bloco devilsden_ruinas:luminaria 10 3 200 20
+sincronizar 2000
+esperar 300
+foto m3a_poste_inteiro
+comando dd ir_bloco devilsden_ruinas:luminaria 10 3 20 20
+sincronizar 2000
+esperar 200
+foto m3a_poste_inteiro_2
+sair

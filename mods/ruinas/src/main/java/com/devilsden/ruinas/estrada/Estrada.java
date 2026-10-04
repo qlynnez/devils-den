@@ -1,0 +1,431 @@
+package com.devilsden.ruinas.estrada;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Posicao;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.terra.BlocosTerra;
+import com.mojang.serialization.Codec;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+/**
+ * A RODOVIA, construída chunk a chunk (pedido do dono, 04/10/2026). Roda uma vez em cada chunk, no
+ * último passo da geração (depois das árvores, das crateras e dos lagos), e só mexe nas colunas do
+ * próprio chunk; o poste pode passar 2 blocos para o vizinho.
+ *
+ * Em cada coluna, olhando a rodovia mais perto (Rodovias) e a altura do asfalto ali (Greide):
+ * - PISTA (7 blocos de largura): asfalto do bioma (Piso), com faixa no meio, buracos, borda
+ *   esfarelada e trechos cobertos (Desgaste); meio bloco de altura vira laje;
+ * - ACOSTAMENTO (1 bloco de cada lado): o chão do bioma. Não há calçada;
+ * - por baixo: se o chão está até VAO_DA_PONTE blocos abaixo, ATERRO até o asfalto; mais fundo,
+ *   PONTE de concreto, com pilares e mureta quebrada;
+ * - por cima: o que estiver acima do asfalto sai (o CORTE no morro, as árvores, os arbustos);
+ * - dos lados, até TALUDE blocos: rampas de 45°, descendo do aterro ou subindo para o morro.
+ * Nos trechos destruídos, a pista some e sobra entulho; na ponte, sobra o vão e os pilares.
+ * Os postes ficam no acostamento, a cada ESPACO_POSTE blocos, alternando o lado.
+ * Nada fica "voando": todo bloco solto (entulho, poste caído) é posto em cima de chão firme.
+ */
+public class Estrada extends Feature<NoneFeatureConfiguration> {
+	/** Meia largura da pista: 7 blocos de asfalto. */
+	static final double MEIA_PISTA = 3.5;
+	/** Até aqui é acostamento: 1 bloco de cada lado. */
+	static final double BORDA = 4.5;
+	/** A rampa de cada lado (do aterro e do corte) vai até esta distância da borda. */
+	static final int TALUDE = 8;
+	/** Mais que isto de vão entre o chão e o asfalto vira ponte; até isto, aterro. */
+	static final int VAO_DA_PONTE = 4;
+	/** Pilares da ponte: um par a cada ESPACO_PILAR blocos, a LADO_DO_PILAR do meio da pista. */
+	static final double ESPACO_PILAR = 16;
+	static final double LADO_DO_PILAR = 2.5;
+	static final double RAIO_DO_PILAR = 0.85;
+	/** Um poste a cada ESPACO_POSTE blocos, alternando o lado; inteiros, ALTURA_POSTE blocos. */
+	static final double ESPACO_POSTE = 36;
+	static final int ALTURA_POSTE = 6;
+
+	/** O que a estrada sabe de uma coluna: o trecho mais perto, a estação, o lado e a altura do asfalto. */
+	record Coluna(Trecho trecho, double estacao, double lado, double altura) {
+	}
+
+	public Estrada(Codec<NoneFeatureConfiguration> codec) {
+		super(codec);
+	}
+
+	@Override
+	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+		WorldGenLevel level = ctx.level();
+		ChunkPos chunk = new ChunkPos(ctx.origin());
+		int x0 = chunk.getMinBlockX();
+		int z0 = chunk.getMinBlockZ();
+		Rodovias rodovias = Rodovias.de(level.getLevel());
+		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+		if (trechos.isEmpty()) {
+			return false;
+		}
+		Coluna[] colunas = colunas(rodovias, trechos, x0, z0);
+		boolean fez = false;
+		for (int i = 0; i < 256; i++) {
+			if (colunas[i] != null) {
+				construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i]);
+				fez = true;
+			}
+		}
+		if (fez) {
+			postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
+		}
+		return fez;
+	}
+
+	/** Para cada coluna do chunk (índice lz * 16 + lx), a rodovia mais perto, se estiver a até BORDA + TALUDE. */
+	static Coluna[] colunas(Rodovias rodovias, List<Trecho> trechos, int x0, int z0) {
+		int[][] faixas = new int[trechos.size()][];
+		for (int i = 0; i < trechos.size(); i++) {
+			faixas[i] = Povoados.indicesPerto(trechos.get(i), x0, z0, x0 + 15, z0 + 15, Rodovias.ALCANCE + Povoados.PASSO);
+		}
+		Coluna[] colunas = new Coluna[256];
+		for (int lz = 0; lz < 16; lz++) {
+			for (int lx = 0; lx < 16; lx++) {
+				Trecho melhorTrecho = null;
+				Posicao melhor = null;
+				for (int i = 0; i < trechos.size(); i++) {
+					if (faixas[i] == null) {
+						continue;
+					}
+					Posicao p = Povoados.posicao(trechos.get(i), x0 + lx + 0.5, z0 + lz + 0.5, faixas[i][0], faixas[i][1]);
+					if (p != null && Math.abs(p.lado()) < BORDA + TALUDE && (melhor == null || Math.abs(p.lado()) < Math.abs(melhor.lado()))) {
+						melhor = p;
+						melhorTrecho = trechos.get(i);
+					}
+				}
+				if (melhor != null) {
+					colunas[lz * 16 + lx] = new Coluna(melhorTrecho, melhor.estacao(), melhor.lado(),
+							rodovias.greide().altura(melhorTrecho, melhor.estacao()));
+				}
+			}
+		}
+		return colunas;
+	}
+
+	// ------------------------------------------------------------------------------ uma coluna
+	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		double a = Math.abs(c.lado());
+		int h = (int) Math.floor(c.altura());
+		boolean meioBloco = c.altura() - h >= 0.5;
+		int chao = chao(level, pos, x, z);
+		boolean ponte = h - chao - 1 > VAO_DA_PONTE;
+		Piso piso = Piso.de(level.getBiome(pos.set(x, h, z)));
+		boolean destruido = d.destruido(c.trecho(), c.estacao());
+
+		if (a >= BORDA) {
+			talude(level, pos, x, z, h, chao, ponte, (int) Math.ceil(a - BORDA + 1e-6), piso);
+			return;
+		}
+		if (ponte) {
+			if (pilar(c)) {
+				// o pilar vai do chão até debaixo do tabuleiro; na ponte que caiu, sobra um toco mais baixo
+				int topo = destruido ? h - 2 - (int) (d.dado(x, z, 40) * 5) : h - 2;
+				for (int y = chao + 1; y <= topo; y++) {
+					colocar(level, pos.set(x, y, z), BlocosRuinas.CONCRETO);
+				}
+			}
+			if (destruido) {
+				return;
+			}
+			colocar(level, pos.set(x, h - 1, z), BlocosRuinas.CONCRETO);
+		} else {
+			for (int y = chao + 1; y < h; y++) {
+				colocar(level, pos.set(x, y, z), piso.aterro);
+			}
+		}
+		limparAcima(level, pos, x, h + 1, z);
+		if (destruido) {
+			entulho(level, pos, x, z, h, piso, d);
+		} else if (a < MEIA_PISTA) {
+			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c);
+		} else if (ponte) {
+			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
+			// a mureta da ponte: um bloco de altura, com falhas
+			double r = d.ruido(x, z, 2.0, 12);
+			if (r > 0.3) {
+				colocar(level, pos.set(x, h + 1, z), r > 0.55 ? BlocosRuinas.CONCRETO : BlocosRuinas.CONCRETO_RACHADO);
+			}
+		} else {
+			colocar(level, pos.set(x, h, z), piso.acostamento);
+		}
+	}
+
+	private static void pista(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, boolean ponte,
+			Piso piso, Desgaste d, Coluna c) {
+		double cobre = d.cobertura(c.trecho(), c.estacao());
+		if (cobre > 0 && d.ruido(x, z, 2.0, 7) < cobre) {
+			colocar(level, pos.set(x, h, z), piso.cobertura);
+			if (piso.monte != null && cobre > 0.5 && d.ruido(x, z, 3.0, 8) < cobre - 0.35) {
+				colocar(level, pos.set(x, h + 1, z), piso.monte);
+			}
+			return;
+		}
+		if (!ponte && d.buraco(x, z)) {
+			colocar(level, pos.set(x, h, z), piso.buraco);
+			return;
+		}
+		if (Math.abs(c.lado()) > MEIA_PISTA - 0.9 && d.ruido(x, z, 3.0, 9) < 0.3) {
+			// a borda esfarelada: o asfalto quebrou e ficou o chão (na ponte, o concreto)
+			colocar(level, pos.set(x, h, z), ponte ? BlocosRuinas.CONCRETO_RACHADO : piso.acostamento);
+			return;
+		}
+		if (Math.abs(c.lado()) <= 0.5 && !meioBloco && d.faixa(c.trecho(), c.estacao())) {
+			// uma coluna só por estação: na estrada em diagonal, a faixa larga de 1 bloco pegaria 2
+			// colunas lado a lado, e saíam duas listras (⛑ 04/10/2026, foto m3a_deserto)
+			double[] dir = Povoados.direcaoNaEstacao(c.trecho(), c.estacao());
+			if (Math.abs(c.lado()) <= 0.5 * Math.max(Math.abs(dir[0]), Math.abs(dir[1]))) {
+				Direction.Axis eixo = Math.abs(dir[0]) > Math.abs(dir[1]) ? Direction.Axis.X : Direction.Axis.Z;
+				level.setBlock(pos.set(x, h, z), BlocosRuinas.ASFALTO_COM_FAIXA.defaultBlockState().setValue(AsfaltoComFaixa.EIXO, eixo), 2);
+				return;
+			}
+		}
+		Block asfalto = d.ruido(x, z, 6.0, 10) < piso.chanceAsfalto ? piso.asfalto : piso.alternativa;
+		colocar(level, pos.set(x, h, z), asfalto);
+		Block laje = BlocosRuinas.lajeDe(asfalto);
+		if (meioBloco && laje != null) {
+			colocar(level, pos.set(x, h + 1, z), laje);
+		}
+	}
+
+	/** Onde a pista sumiu: o chão do bioma, pedaços de asfalto e, aqui e ali, entulho em cima. */
+	private static void entulho(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, Piso piso, Desgaste d) {
+		double r = d.dado(x, z, 41);
+		colocar(level, pos.set(x, h, z), r < 0.2 ? BlocosRuinas.ASFALTO_RACHADO : piso.cobertura);
+		if (r > 0.94) {
+			Block pedaco = r > 0.98 ? BlocosRuinas.ASFALTO_RACHADO : r > 0.96 ? Blocks.COBBLESTONE : BlocosTerra.ROCHA_DESTRUIDA;
+			colocar(level, pos.set(x, h + 1, z), pedaco);
+		}
+	}
+
+	/** O lado da estrada: rampa de 45° descendo do aterro, ou subindo do corte até o morro. */
+	private static void talude(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, int chao, boolean ponte,
+			int distancia, Piso piso) {
+		if (chao < h) {
+			// ao lado de uma ponte, sem rampa: viraria um morro de terra
+			int alvo = h - distancia;
+			if (ponte || alvo <= chao) {
+				return;
+			}
+			for (int y = chao + 1; y < alvo; y++) {
+				colocar(level, pos.set(x, y, z), piso.aterro);
+			}
+			colocar(level, pos.set(x, alvo, z), piso.talude);
+		} else if (chao > h) {
+			int alvo = h + distancia;
+			if (chao <= alvo) {
+				return;
+			}
+			limparAcima(level, pos, x, alvo + 1, z);
+			colocar(level, pos.set(x, alvo, z), piso.talude);
+		}
+	}
+
+	/** Esta coluna (de ponte) é de um pilar? Um par de pilares redondos a cada ESPACO_PILAR blocos. */
+	static boolean pilar(Coluna c) {
+		double ds = c.estacao() - (Math.floor(c.estacao() / ESPACO_PILAR) * ESPACO_PILAR + ESPACO_PILAR / 2);
+		double dl = Math.abs(c.lado()) - LADO_DO_PILAR;
+		return ds * ds + dl * dl < RAIO_DO_PILAR * RAIO_DO_PILAR;
+	}
+
+	// --------------------------------------------------------------------------------- postes
+	/**
+	 * Os postes deste chunk: um a cada ESPACO_POSTE blocos, alternando o lado, no acostamento. Longe
+	 * dos povoados (eles terão os seus) e fora dos trechos destruídos. Sorteio: 35% inteiros (com
+	 * braço e luminária), 25% quebrados (um toco), 20% caídos ao longo da estrada, 20% sumidos.
+	 */
+	private static void postes(WorldGenLevel level, Desgaste d, int x0, int z0, List<Trecho> trechos, Coluna[] colunas) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (Trecho t : trechos) {
+			double menor = Double.MAX_VALUE;
+			double maior = -Double.MAX_VALUE;
+			for (Coluna c : colunas) {
+				if (c != null && c.trecho() == t) {
+					menor = Math.min(menor, c.estacao());
+					maior = Math.max(maior, c.estacao());
+				}
+			}
+			if (menor > maior) {
+				continue;
+			}
+			for (long k = (long) Math.floor(menor / ESPACO_POSTE) - 1; k <= (long) Math.ceil(maior / ESPACO_POSTE); k++) {
+				double s = k * ESPACO_POSTE + ESPACO_POSTE / 2;
+				if (s < Desgaste.INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - Desgaste.INTEIRA_PERTO_DO_POVOADO || d.destruido(t, s)) {
+					continue;
+				}
+				int lado = (k & 1) == 0 ? 1 : -1;
+				double[] p = Povoados.pontoNaEstacao(t, s);
+				double[] dir = Povoados.direcaoNaEstacao(t, s);
+				double nx = -dir[1];
+				double nz = dir[0];
+				int bx = (int) Math.floor(p[0] + nx * lado * (MEIA_PISTA + 0.5));
+				int bz = (int) Math.floor(p[1] + nz * lado * (MEIA_PISTA + 0.5));
+				if (bx < x0 || bx > x0 + 15 || bz < z0 || bz > z0 + 15) {
+					continue;
+				}
+				Coluna c = colunas[(bz - z0) * 16 + (bx - x0)];
+				if (c == null || c.trecho() != t) {
+					continue;
+				}
+				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista
+				int h = (int) Math.floor(c.altura());
+				int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz) - 1;
+				if (topo < h - 1 || topo > h + 1 || !level.getBlockState(pos.set(bx, topo, bz)).isFaceSturdy(level, pos, Direction.UP)) {
+					continue;
+				}
+				poste(level, pos, bx, topo + 1, bz, -lado * nx, -lado * nz, dir, d.dado(t.semente(), k, 31));
+			}
+		}
+	}
+
+	private static void poste(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, double bracoX, double bracoZ,
+			double[] dir, double sorte) {
+		BlockState emPe = BlocosRuinas.POSTE.defaultBlockState();
+		if (sorte < 0.35) {
+			for (int i = 0; i < ALTURA_POSTE; i++) {
+				if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+					return;
+				}
+			}
+			Direction braco = Direction.getNearest(bracoX, 0, bracoZ);
+			BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, braco.getAxis());
+			int alto = y + ALTURA_POSTE - 1;
+			colocarSeLivre(level, pos.set(x + braco.getStepX(), alto, z + braco.getStepZ()), deitado);
+			if (colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto, z + 2 * braco.getStepZ()), deitado)) {
+				colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto - 1, z + 2 * braco.getStepZ()), BlocosRuinas.LUMINARIA.defaultBlockState());
+			}
+		} else if (sorte < 0.6) {
+			int toco = 1 + (int) ((sorte - 0.35) / 0.25 * 3);
+			for (int i = 0; i < toco; i++) {
+				if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+					return;
+				}
+			}
+		} else if (sorte < 0.8) {
+			// caído ao longo da estrada: o toco em pé e o resto deitado no chão, só onde há chão firme embaixo
+			colocarSeLivre(level, pos.set(x, y, z), emPe);
+			Direction ao = Direction.getNearest(dir[0], 0, dir[1]);
+			BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ao.getAxis());
+			for (int i = 1; i <= 4; i++) {
+				int px = x + ao.getStepX() * i;
+				int pz = z + ao.getStepZ() * i;
+				if (!level.getBlockState(pos.set(px, y - 1, pz)).isFaceSturdy(level, pos, Direction.UP)
+						|| !colocarSeLivre(level, pos.set(px, y, pz), deitado)) {
+					break;
+				}
+			}
+		}
+		// senão, o poste sumiu (levaram o metal)
+	}
+
+	// ------------------------------------------------------------------------------- ajudantes
+	/**
+	 * O topo do chão firme da coluna: desce do bloco mais alto pulando o ar, os líquidos, as plantas,
+	 * os troncos e o que a própria estrada pôs (poste, luminária).
+	 */
+	static int chao(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+		int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+		while (y > level.getMinBuildHeight()) {
+			BlockState s = level.getBlockState(pos.set(x, y, z));
+			if (!s.isAir() && s.getFluidState().isEmpty() && s.blocksMotion() && !s.is(BlockTags.LOGS) && !daEstrada(s)) {
+				return y;
+			}
+			y--;
+		}
+		return y;
+	}
+
+	/**
+	 * Tira tudo da coluna de y0 para cima (morro, árvore, arbusto), menos o que a estrada pôs. Se cortar
+	 * um tronco, derruba o resto da árvore (derrubar).
+	 */
+	private static void limparAcima(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y0, int z) {
+		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+		List<BlockPos> troncos = null;
+		for (int y = y0; y < topo; y++) {
+			BlockState s = level.getBlockState(pos.set(x, y, z));
+			if (!s.isAir() && !daEstrada(s)) {
+				if (s.is(BlockTags.LOGS)) {
+					if (troncos == null) {
+						troncos = new ArrayList<>();
+					}
+					troncos.add(pos.immutable());
+				}
+				level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+			}
+		}
+		if (troncos != null) {
+			derrubar(level, troncos, x >> 4, z >> 4);
+		}
+	}
+
+	/**
+	 * O resto da árvore que a estrada cortou: os troncos encostados nos que saíram (também na
+	 * diagonal), até 64 blocos, sem passar dos chunks vizinhos (o limite de escrita da geração).
+	 * ⛑ 04/10/2026 — sem isto, o galho de fora do corte ficava voando (foto m3a_corte).
+	 */
+	private static void derrubar(WorldGenLevel level, List<BlockPos> cortados, int cx, int cz) {
+		ArrayDeque<BlockPos> fila = new ArrayDeque<>(cortados);
+		Set<BlockPos> vistos = new HashSet<>(cortados);
+		int derrubados = 0;
+		while (!fila.isEmpty() && derrubados < 64) {
+			BlockPos p = fila.poll();
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dy = -1; dy <= 1; dy++) {
+					for (int dz = -1; dz <= 1; dz++) {
+						BlockPos q = p.offset(dx, dy, dz);
+						if (Math.abs((q.getX() >> 4) - cx) > 1 || Math.abs((q.getZ() >> 4) - cz) > 1 || !vistos.add(q)) {
+							continue;
+						}
+						if (level.getBlockState(q).is(BlockTags.LOGS)) {
+							level.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+							derrubados++;
+							fila.add(q);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private static boolean daEstrada(BlockState s) {
+		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA);
+	}
+
+	private static void colocar(WorldGenLevel level, BlockPos pos, Block bloco) {
+		level.setBlock(pos, bloco.defaultBlockState(), 2);
+	}
+
+	/** Põe o bloco se o lugar estiver livre (ar ou planta); diz se pôs. */
+	private static boolean colocarSeLivre(WorldGenLevel level, BlockPos pos, BlockState estado) {
+		BlockState atual = level.getBlockState(pos);
+		if (!atual.canBeReplaced() || !atual.getFluidState().isEmpty()) {
+			return false;
+		}
+		level.setBlock(pos, estado, 2);
+		return true;
+	}
+}

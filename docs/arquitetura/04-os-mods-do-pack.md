@@ -1,7 +1,7 @@
 ---
 title: Os mods do pack — o build multi-projeto em mods/
-atualizado: 03/10/2026
-cobre: mods/settings.gradle, mods/gradle.properties, mods/build.gradle, os build.gradle de nucleo, terra e dev; onde ficam os jars e tudo o que é gerado
+atualizado: 04/10/2026
+cobre: mods/settings.gradle, mods/gradle.properties, mods/build.gradle, os build.gradle de nucleo, terra, atmosfera, ruinas e dev; onde ficam os jars e tudo o que é gerado
 ---
 
 # Os mods do pack
@@ -13,13 +13,14 @@ jar, e o `dev` abre o jogo de teste com todos juntos. A lista de mods planejados
 conversam estão em [[../design/02-roteiro-capitulo-1]]. O molde de mod sozinho continua sendo o
 `lab/mod-teste/` ([[02-anatomia-de-um-mod]]).
 
-Estado em 03/10/2026 (M2):
+Estado em 04/10/2026 (M3a):
 
 | subprojeto | mod (id) | o que tem hoje | depende de |
 |---|---|---|---|
 | `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log | — |
 | `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas, o vulcão e o Nether desligado ([[06-o-chao-do-mundo]]) | núcleo |
 | `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
+| `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles) e as rodovias entre eles, com asfalto por bioma, pontes e postes ([[08-cidades-e-estradas]]) | núcleo, terra |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 
 - **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e
@@ -69,6 +70,7 @@ A pasta `mods/.gradle` ainda é criada, mas fica vazia.
   - **primeiro build:** 57 s;
   - **build refeito do zero** (com os testes de novo): 11 s;
   - **testes:** 12, todos passando (6 do RoteiroTest e 6 do CoresTest).
+- Em 04/10/2026, com as Ruínas: 44 testes, todos passando (terra 6, atmosfera 11, ruínas 13, dev 14).
 
 ## Onde quebra, e como se percebe
 

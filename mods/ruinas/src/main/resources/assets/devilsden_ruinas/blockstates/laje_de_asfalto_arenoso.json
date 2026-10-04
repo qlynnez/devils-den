@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "devilsden_ruinas:block/laje_de_asfalto_arenoso"
+    },
+    "type=double": {
+      "model": "devilsden_ruinas:block/asfalto_arenoso"
+    },
+    "type=top": {
+      "model": "devilsden_ruinas:block/laje_de_asfalto_arenoso_top"
+    }
+  }
+}

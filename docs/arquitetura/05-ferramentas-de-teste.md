@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 03/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+atualizado: 04/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -78,6 +78,9 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m1h-lava-some.txt | a lava passageira em volta de uma cratera, logo depois da erupção e 5 min depois |
 | m2-atmosfera.txt | o M2 inteiro, medido e fotografado: o portal que não acende, a neblina em quatro horas, a chuva ácida, as tempestades (fora e debaixo de teto), os raios secos, o terremoto e a grande erupção |
 | m2-chuva.txt | só a chuva ácida, medida em posições fixas: plantação de 17×17 e piscina de 15 blocos a céu aberto, antes e depois de 4 min |
+| m2-ajustes.txt | os ajustes do dono no M2: o céu fechado dos raios secos e a tempestade vista de dentro da caixa de vidro |
+| m3a-estradas.txt | o M3a: o mapa dos povoados em 32×32 km, a estrada em cada bioma, ponte, corte, trecho destruído e coberto, de cima e no centro de uma vila |
+| m3a-postes.txt | um poste inteiro de perto (`/dd ir_bloco` na luminária), no mundo do m3a-estradas |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -116,6 +119,25 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
   se mexer entre as contagens: no teste da chuva, ao virar sobrevivência, ele desceu um bloco, e o
   contar relativo passou a olhar a camada errada.
 - **Os eventos do clima** se forçam com o `/clima` do mod Atmosfera ([[07-a-atmosfera]]).
+
+### Os comandos das estradas (desde o M3a)
+Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar sem gerar terreno.
+- `/dd povoados RAIO PASSO NOME`: o mapa dos povoados e das rodovias num quadrado de lado 2×RAIO,
+  um pixel a cada PASSO blocos, em `saida/NOME/`:
+  - `povoados.png`: os biomas apagados, as rodovias em preto, as metrópoles em vermelho, as vilas
+    em laranja e as ruínas em branco, com a legenda;
+  - `povoados.json`: quantos de cada (e por 100 km²), os km de rodovia e a distância de cada ponto
+    até a coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio.
+- `/dd ir_estrada ALVO VISTA DISTANCIA ALTURA PITCH`: põe a câmera na rodovia mais perto que sirva
+  ao ALVO:
+  - `qualquer`, `ponte`, `corte`, `aterro`, `destruida`, `coberta`, ou o nome de um bioma
+    (`deserto_queimado`, `ermo_de_pedra`…);
+  - VISTA `frente`: DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela;
+  - VISTA `lado`: DISTANCIA blocos para o lado, olhando para a estrada;
+  - ALTURA conta a partir do asfalto. O log escreve onde foi ("[dd] estrada (ALVO) em (x, z)…").
+  ⚠ O alvo `ponte` mede o terreno cru: as pontes sobre crateras e ravinas não entram na busca.
+- `/dd ir_povoado TIPO ALTURA YAW PITCH`: voa até o centro do povoado mais perto do TIPO (`vila`,
+  `metropole` ou `ruina`), com a câmera do ir_bloco.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

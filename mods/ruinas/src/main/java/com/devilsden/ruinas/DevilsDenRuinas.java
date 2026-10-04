@@ -1,0 +1,49 @@
+package com.devilsden.ruinas;
+
+import com.devilsden.ruinas.estrada.Estrada;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Ruínas: o que sobrou da civilização no ermo do Devils Den (o M3 do capítulo 1). Os povoados
+ * (ruínas, vilas e metrópoles) ficam no pacote povoado; as rodovias entre eles, no pacote estrada.
+ * Como funciona: docs/arquitetura/08-cidades-e-estradas.md.
+ *
+ * A estrada entra nos biomas da Terra sem mexer nos arquivos dela (Fabric Biome Modification), nos
+ * biomas da tag tem_estradas, no último passo da geração (depois das árvores e das crateras).
+ */
+public class DevilsDenRuinas implements ModInitializer {
+	public static final String MOD_ID = "devilsden_ruinas";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	public static final Feature<NoneFeatureConfiguration> ESTRADA = new Estrada(NoneFeatureConfiguration.CODEC);
+	/** data/devilsden_ruinas/worldgen/placed_feature/estrada.json: sem filtro, roda uma vez em cada chunk. */
+	public static final ResourceKey<PlacedFeature> ESTRADA_NO_MUNDO = ResourceKey.create(Registries.PLACED_FEATURE, id("estrada"));
+
+	@Override
+	public void onInitialize() {
+		BlocosRuinas.iniciar();
+		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
+		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
+				ESTRADA_NO_MUNDO);
+		LOGGER.info("[{}] carregado", MOD_ID);
+	}
+
+	public static ResourceLocation id(String caminho) {
+		return new ResourceLocation(MOD_ID, caminho);
+	}
+}

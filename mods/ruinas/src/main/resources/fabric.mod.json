@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_ruinas",
+	"version": "${version}",
+	"name": "Devils Den: Ruínas",
+	"description": "O que sobrou da civilização no ermo: rodovias quebradas entre ruínas, vilas e metrópoles abandonadas.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.ruinas.DevilsDenRuinas"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*"
+	}
+}

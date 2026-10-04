@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "devilsden_terra:leito_seco",
+      "required": false
+    }
+  ]
+}

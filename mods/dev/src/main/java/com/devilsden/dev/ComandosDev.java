@@ -6,7 +6,14 @@ import java.nio.file.Path;
 import java.util.function.Predicate;
 
 import com.devilsden.dev.mapa.AmostraBiomas;
+import com.devilsden.dev.mapa.MapaPovoados;
 import com.devilsden.dev.mapa.TarefaMapa;
+import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.terra.vulcao.BlocosVulcao;
 import com.devilsden.terra.vulcao.Erupcao;
 import com.devilsden.terra.vulcao.Respiradouro;
@@ -26,6 +33,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -51,7 +59,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * /dd ir_vulcao &lt;distancia&gt; &lt;altura&gt; &lt;pitch&gt;   câmera ao sul do vulcão mais perto, olhando para ele
  * /dd erupcao &lt;raio&gt; · /dd erupcao_vulcao        força a erupção de uma cratera perto, ou da caldeira
  * </pre>
- * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco) estão em docs/arquitetura/05-ferramentas-de-teste.md.
+ * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
+ * ir_estrada, ir_povoado) estão em docs/arquitetura/05-ferramentas-de-teste.md.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -109,6 +118,21 @@ public final class ComandosDev {
 								.then(Commands.argument("dy", IntegerArgumentType.integer(-64, 64))
 										.then(Commands.argument("raio", IntegerArgumentType.integer(0, 64))
 												.executes(ComandosDev::contar)))))
+				.then(Commands.literal("povoados")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(512, 32768))
+								.then(Commands.argument("passo", IntegerArgumentType.integer(4, 256))
+										.then(Commands.argument("nome", StringArgumentType.word())
+												.executes(ComandosDev::povoados)))))
+				.then(Commands.literal("ir_estrada")
+						.then(Commands.argument("alvo", StringArgumentType.word())
+								.then(Commands.argument("vista", StringArgumentType.word())
+										.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 200))
+												.then(Commands.argument("altura", IntegerArgumentType.integer(0, 200))
+														.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
+																.executes(ComandosDev::irEstrada)))))))
+				.then(Commands.literal("ir_povoado")
+						.then(Commands.argument("tipo", StringArgumentType.word())
+								.then(camera(ComandosDev::irPovoado))))
 				.then(Commands.literal("contar_em")
 						.then(Commands.argument("bloco", ResourceLocationArgument.id())
 								.then(Commands.argument("x", IntegerArgumentType.integer())
@@ -466,6 +490,160 @@ public final class ComandosDev {
 		}
 		ctx.getSource().sendFailure(Component.literal("[dd] a caldeira em (" + vulcao.x() + ", " + vulcao.z() + ") não tem respiradouro"));
 		return 0;
+	}
+
+	/** O mapa dos povoados e das rodovias (MapaPovoados), sem gerar terreno. */
+	private static int povoados(CommandContext<CommandSourceStack> ctx) {
+		CommandSourceStack fonte = ctx.getSource();
+		try {
+			String resumo = MapaPovoados.executar(fonte, IntegerArgumentType.getInteger(ctx, "raio"),
+					IntegerArgumentType.getInteger(ctx, "passo"), StringArgumentType.getString(ctx, "nome"));
+			DevilsDenDev.LOGGER.info(resumo);
+			fonte.sendSuccess(() -> Component.literal(resumo), false);
+			return 1;
+		} catch (Exception e) {
+			DevilsDenDev.LOGGER.error("[dd] mapa dos povoados falhou", e);
+			fonte.sendFailure(Component.literal("[dd] mapa dos povoados falhou: " + e));
+			return 0;
+		}
+	}
+
+	/** Um ponto de rodovia candidato a foto: o trecho, a estação e a distância até quem chamou. */
+	private record PontoDeEstrada(Trecho trecho, double estacao, double distancia) {
+	}
+
+	/**
+	 * Põe a câmera numa rodovia, no ponto mais perto de quem chamou que sirva ao ALVO:
+	 * qualquer · ponte (o asfalto mais de 7 blocos acima do chão cru) · corte (o chão cru mais de 5
+	 * acima) · aterro (de 2,5 a 4,5 acima) · destruida (logo antes de um trecho destruído) · coberta
+	 * (o meio de um trecho coberto) · ou o nome de um bioma (deserto_queimado, ermo_de_pedra…).
+	 * VISTA frente: a câmera fica DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela.
+	 * VISTA lado: DISTANCIA blocos para o lado, olhando para a estrada. ALTURA conta a partir do asfalto.
+	 * A busca sai da conta (greide e desgaste), sem gerar terreno; longe dos povoados (150 blocos).
+	 * ⚠ O "chão cru" não tem as crateras nem as ravinas: as pontes sobre elas não entram na busca.
+	 */
+	private static int irEstrada(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		Rodovias rodovias = Rodovias.de(level);
+		Greide greide = rodovias.greide();
+		Desgaste desgaste = rodovias.desgaste();
+		String alvo = StringArgumentType.getString(ctx, "alvo");
+		String vista = StringArgumentType.getString(ctx, "vista");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		java.util.List<PontoDeEstrada> pontos = new java.util.ArrayList<>();
+		for (Trecho t : rodovias.povoados().trechosPerto(px - 6000, pz - 6000, px + 6000, pz + 6000, 0)) {
+			for (double s = 150; s < t.comprimento() - 150; s += 8) {
+				double[] p = Povoados.pontoNaEstacao(t, s);
+				pontos.add(new PontoDeEstrada(t, s, Math.hypot(p[0] - px, p[1] - pz)));
+			}
+		}
+		pontos.sort(java.util.Comparator.comparingDouble(PontoDeEstrada::distancia));
+		var biomas = level.getChunkSource().getGenerator().getBiomeSource();
+		var amostrador = level.getChunkSource().randomState().sampler();
+		for (PontoDeEstrada ponto : pontos) {
+			Trecho t = ponto.trecho();
+			double s = ponto.estacao();
+			boolean serve = switch (alvo) {
+				case "qualquer" -> true;
+				case "ponte" -> greide.altura(t, s) - greide.chaoNoMeio(t, s) > 7 && !desgaste.destruido(t, s);
+				case "corte" -> greide.chaoNoMeio(t, s) - greide.altura(t, s) > 5 && !desgaste.destruido(t, s);
+				case "aterro" -> {
+					double vao = greide.altura(t, s) - greide.chaoNoMeio(t, s);
+					yield vao >= 2.5 && vao <= 4.5 && !desgaste.destruido(t, s);
+				}
+				case "destruida" -> desgaste.destruido(t, s + 16) && !desgaste.destruido(t, s);
+				// a cobertura chega no máximo a 3/4 da pista (Desgaste.COBERTURA_MAXIMA)
+				case "coberta" -> desgaste.cobertura(t, s) > 0.6;
+				default -> {
+					double[] p = Povoados.pontoNaEstacao(t, s);
+					yield biomas.getNoiseBiome(QuartPos.fromBlock((int) p[0]), QuartPos.fromBlock(64), QuartPos.fromBlock((int) p[1]), amostrador)
+							.unwrapKey().map(k -> k.location().getPath().equals(alvo)).orElse(false) && desgaste.cobertura(t, s) == 0
+							&& !desgaste.destruido(t, s);
+				}
+			};
+			if (!serve) {
+				continue;
+			}
+			double[] p = Povoados.pontoNaEstacao(t, s);
+			double[] dir = Povoados.direcaoNaEstacao(t, s);
+			double h = greide.altura(t, s);
+			int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+			double cx;
+			double cz;
+			float yaw;
+			if (vista.equals("lado")) {
+				// do lado da normal (-dirZ, dirX), olhando de volta para a estrada
+				cx = p[0] - dir[1] * distancia;
+				cz = p[1] + dir[0] * distancia;
+				yaw = (float) Math.toDegrees(Math.atan2(-dir[1], -dir[0]));
+			} else {
+				// atrás, olhando ao longo da estrada (yaw 0 olha para +z; o olhar é (-sen yaw, cos yaw))
+				cx = p[0] - dir[0] * distancia;
+				cz = p[1] - dir[1] * distancia;
+				yaw = (float) Math.toDegrees(Math.atan2(-dir[0], dir[1]));
+			}
+			// ⛑ 04/10/2026 — contando só do asfalto do alvo, duas câmeras nasceram dentro do morro
+			// (m3a_floresta e m3a_ponte): agora ficam também acima do chão cru de onde estão e, olhando
+			// ao longo da estrada, acima do asfalto de onde estão.
+			double y = Math.floor(h) + 1 + IntegerArgumentType.getInteger(ctx, "altura");
+			y = Math.max(y, greide.chaoEm((int) Math.floor(cx), (int) Math.floor(cz)) + 3);
+			if (!vista.equals("lado")) {
+				y = Math.max(y, Math.floor(greide.altura(t, Math.max(0, s - distancia))) + 3);
+			}
+			jogador.getAbilities().flying = true;
+			jogador.onUpdateAbilities();
+			jogador.teleportTo(level, cx, y, cz, yaw, FloatArgumentType.getFloat(ctx, "pitch"));
+			String texto = String.format(java.util.Locale.ROOT,
+					"[dd] estrada (%s) em (%.0f, %.0f): estação %.0f de %.0f, de (%d, %d) a (%d, %d), asfalto em Y %.1f, chão cru em Y %d; %s",
+					alvo, p[0], p[1], s, t.comprimento(), t.a().x(), t.a().z(), t.b().x(), t.b().z(), h, greide.chaoNoMeio(t, s), rodovias.custo());
+			DevilsDenDev.LOGGER.info(texto);
+			ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+			return 1;
+		}
+		ctx.getSource().sendFailure(Component.literal("[dd] nenhuma estrada (" + alvo + ") a até 6 km"));
+		return 0;
+	}
+
+	/** Voa até o centro do povoado mais perto do TIPO (vila, metropole ou ruina), com a câmera de sempre. */
+	private static int irPovoado(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Povoados povoados = Rodovias.de(jogador.serverLevel()).povoados();
+		String tipo = StringArgumentType.getString(ctx, "tipo");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		java.util.List<Povoado> candidatos = new java.util.ArrayList<>();
+		if (tipo.equals("ruina")) {
+			int cx = Math.floorDiv(px, Povoados.CELULA_RUINA);
+			int cz = Math.floorDiv(pz, Povoados.CELULA_RUINA);
+			for (int i = -6; i <= 6; i++) {
+				for (int j = -6; j <= 6; j++) {
+					Povoado r = povoados.ruinaDaCelula(cx + i, cz + j);
+					if (r != null) {
+						candidatos.add(r);
+					}
+				}
+			}
+		} else {
+			for (Povoado no : povoados.nosPerto(px, pz, 4)) {
+				if (no.tipo().name().equalsIgnoreCase(tipo)) {
+					candidatos.add(no);
+				}
+			}
+		}
+		Povoado achado = candidatos.stream().min(java.util.Comparator.comparingDouble(n -> n.distancia(px, pz))).orElse(null);
+		if (achado == null) {
+			ctx.getSource().sendFailure(Component.literal("[dd] nenhum povoado do tipo " + tipo + " por perto"));
+			return 0;
+		}
+		voarOlhando(jogador, achado.x(), achado.z(), IntegerArgumentType.getInteger(ctx, "altura"), FloatArgumentType.getFloat(ctx, "yaw"),
+				FloatArgumentType.getFloat(ctx, "pitch"));
+		String texto = "[dd] " + achado.tipo().name().toLowerCase(java.util.Locale.ROOT) + " em (" + achado.x() + ", " + achado.z()
+				+ "), raio " + achado.raio();
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	private static void voar(CommandContext<CommandSourceStack> ctx, int x, int z) throws CommandSyntaxException {

@@ -26,6 +26,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEXTURAS = {
     "devilsden_terra": os.path.join(RAIZ, "mods", "terra", "src", "main", "resources", "assets",
                                     "devilsden_terra", "textures", "block"),
+    "devilsden_ruinas": os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources", "assets",
+                                     "devilsden_ruinas", "textures", "block"),
 }
 ITENS = {
     "devilsden_terra": os.path.join(RAIZ, "mods", "terra", "src", "main", "resources", "assets",
@@ -300,6 +302,150 @@ PARTICULAS_GERADAS = [
 ]
 
 
+# ------------------------------------------------------------------------- as rodovias (M3a)
+def _rachaduras(img, rng, quantas, cor):
+    """Rachaduras finas e tortas: caminhadas que mudam de rumo aos poucos e dao a volta no bloco
+    (o desenho emenda com o vizinho e vira uma rede, em vez de um simbolo repetido)."""
+    # ⛑ 04/10/2026 — a 1a versao andava em linha reta com degraus e um pixel claro ao lado: na
+    # previa 3x3, cada bloco tinha o mesmo "simbolo" (um + e um |). Com o rumo mudando aos poucos e
+    # rachaduras mais compridas, elas atravessam a borda e ligam umas nas outras.
+    for _ in range(quantas):
+        fx, fy = float(rng.integers(0, N)), float(rng.integers(0, N))
+        rumo = rng.uniform(0, 2 * np.pi)
+        for _ in range(int(rng.integers(10, 19))):
+            img[int(round(fy)) % N, int(round(fx)) % N] = hexa(cor)
+            rumo += rng.normal(0, 0.45)
+            fx += np.cos(rumo)
+            fy += np.sin(rumo)
+    return img
+
+
+def _asfalto_base(semente, cores, agregado, escuro):
+    """Grao fino (o betume) com pedrinhas do agregado, claras e escuras, espalhadas."""
+    rng = np.random.default_rng(semente)
+    v = normalizar(0.55 * rng.random((N, N)) + 0.25 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
+    img = paleta(v, cores)
+    pedras = rng.random((N, N))
+    img[pedras > 0.94] = hexa(agregado)
+    img[pedras < 0.04] = hexa(escuro)
+    return img, rng
+
+
+def asfalto():
+    """Asfalto velho: cinza-escuro de grao fino, com as pedrinhas claras do agregado aparecendo."""
+    img, _ = _asfalto_base(9001, ["#2F3032", "#37383B", "#3F4043", "#48494C"], "#6E6E6A", "#232325")
+    return img
+
+
+def asfalto_rachado():
+    """O asfalto comum com rachaduras escuras e lascas claras na borda delas."""
+    img, rng = _asfalto_base(9002, ["#323335", "#3A3B3E", "#434447", "#4C4D50"], "#707070", "#262628")
+    return _rachaduras(img, rng, 2, "#19191B")
+
+
+def asfalto_arenoso():
+    """O asfalto do deserto: coberto por uma camada de areia, 'levemente amarelado' (o dono,
+    04/10/2026). O asfalto todo puxado para o bege, graos de areia por cima e, onde o vento juntou
+    mais, manchas ralas de areia queimada (as cores da areia do bioma)."""
+    # ⛑ 04/10/2026 — a 1a versao tinha manchas grandes e cheias de areia: na previa 3x3 parecia
+    # camuflagem. A 2a, clara demais, sumiu no deserto na foto do jogo (m3a_deserto): o asfalto
+    # precisa ser bem mais escuro que a areia em volta, e o amarelado so' um tom.
+    rng = np.random.default_rng(9003)
+    v = normalizar(0.55 * rng.random((N, N)) + 0.25 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
+    img = paleta(v, ["#423E37", "#4A453E", "#524D45", "#5B554B"])
+    areia = ruido(rng, 4)
+    camada = paleta(normalizar(rng.random((N, N))), ["#7A6E58", "#857761", "#968770"])
+    junta = (areia > 0.66) & (rng.random((N, N)) < 0.6)
+    img[junta] = camada[junta]
+    graos = rng.random((N, N))
+    img[graos > 0.94] = hexa("#8C7F66")
+    img[graos < 0.03] = hexa("#332F2A")
+    return _rachaduras(img, rng, 1, "#36312B")
+
+
+def asfalto_empoeirado():
+    """O asfalto do ermo: 'mais empoeirado… cinza apagado' (o dono, 04/10/2026). Pouco contraste,
+    pontos de poeira clara e rachaduras que a poeira entupiu (mais claras que no asfalto comum)."""
+    # ⛑ 04/10/2026 — a 1a versao (cinza medio, #58 a #73) ficou igual a pedra e ao cascalho do ermo
+    # na foto do jogo (m3a_ermo): a estrada sumiu. Agora e' um cinza escuro apagado, entre o
+    # asfalto comum e a pedra, com a poeira em pontos claros.
+    img, rng = _asfalto_base(9004, ["#494948", "#51514F", "#595957", "#61615E"], "#7A7974", "#3A3A39")
+    poeira = ruido(rng, 4)
+    img[poeira > 0.72] = img[poeira > 0.72] * 0.88 + hexa("#8E8D88") * 0.12
+    return _rachaduras(img, rng, 2, "#3E3E3D")
+
+
+def asfalto_com_faixa():
+    """O asfalto rachado com a faixa amarela do meio da pista, desbotada e falhada. A faixa corre de
+    cima a baixo na textura (no topo do bloco, de norte a sul): o bloco gira para seguir a estrada."""
+    img = asfalto_rachado()
+    rng = np.random.default_rng(9005)
+    tinta = paleta(normalizar(rng.random((N, N))), ["#9A8340", "#AD9447", "#BFA352"])
+    largura = np.zeros((N, N), dtype=bool)
+    largura[:, 6:10] = True
+    borda = rng.random(N)
+    largura[borda < 0.25, 5] = True
+    largura[borda > 0.8, 10] = True
+    falha = normalizar(0.6 * ruido(rng, 8) + 0.4 * rng.random((N, N))) < 0.22
+    pinta = largura & ~falha
+    img[pinta] = tinta[pinta]
+    return img
+
+
+def concreto():
+    """Concreto velho de ponte: cinza-claro com poros escuros e manchas de chuva."""
+    rng = np.random.default_rng(9006)
+    v = normalizar(0.45 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
+    img = paleta(v, ["#888884", "#93938F", "#9E9E99", "#A8A8A3"])
+    img[ruido(rng, 4) < 0.25] *= 0.93
+    poros = rng.random((N, N))
+    img[poros < 0.06] = hexa("#6F6F6A")
+    return img
+
+
+def concreto_rachado():
+    """O concreto com rachaduras, lascas que mostram o miolo mais escuro e um fio de ferrugem da
+    armacao."""
+    img = concreto()
+    rng = np.random.default_rng(9007)
+    lasca = ruido(rng, 4) < 0.16
+    img[lasca] = img[lasca] * 0.86
+    img = _rachaduras(img, rng, 2, "#5C5C56")
+    x = int(rng.integers(2, N - 2))
+    for y in range(int(rng.integers(2, 6)), int(rng.integers(8, 14))):
+        img[y, x] = hexa("#7A5434")
+    return img
+
+
+def poste():
+    """Cano de metal enferrujado, em faixas de cima a baixo (o modelo usa so' 4 colunas do meio)."""
+    rng = np.random.default_rng(9008)
+    colunas = ruido(rng, 8)[0:1, :].repeat(N, axis=0)
+    v = normalizar(0.6 * colunas + 0.4 * rng.random((N, N)))
+    img = paleta(v, ["#53565A", "#5E6165", "#696C70", "#75787C"])
+    ferrugem = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N)))
+    tons = paleta(normalizar(rng.random((N, N))), ["#6B412A", "#7C4D2E", "#8E5A34"])
+    img[ferrugem > 0.62] = tons[ferrugem > 0.62]
+    return img
+
+
+def luminaria():
+    """A caixa de metal da luminaria: cinza-escuro, com ferrugem e o parafuso das bordas."""
+    rng = np.random.default_rng(9009)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 8))
+    img = paleta(v, ["#3C3E41", "#45474A", "#4E5053", "#57595C"])
+    img[ruido(rng, 4) > 0.7] = hexa("#6E452C")
+    return img
+
+
+def luminaria_vidro():
+    """O vidro da luminaria, apagado: quase preto, com sujeira e rachaduras claras."""
+    rng = np.random.default_rng(9010)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4))
+    img = paleta(v, ["#1F2629", "#272F33", "#30393D", "#39444A"])
+    return _rachaduras(img, rng, 2, "#6E7C82")
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -327,6 +473,16 @@ GERADORES = [
     ("devilsden_terra", "tabuas_mortas", tabuas_mortas),
     ("devilsden_terra", "rocha_destruida", rocha_destruida),
     ("devilsden_terra", "escoria_radioativa", escoria_radioativa),
+    ("devilsden_ruinas", "asfalto", asfalto),
+    ("devilsden_ruinas", "asfalto_rachado", asfalto_rachado),
+    ("devilsden_ruinas", "asfalto_arenoso", asfalto_arenoso),
+    ("devilsden_ruinas", "asfalto_empoeirado", asfalto_empoeirado),
+    ("devilsden_ruinas", "asfalto_com_faixa", asfalto_com_faixa),
+    ("devilsden_ruinas", "concreto", concreto),
+    ("devilsden_ruinas", "concreto_rachado", concreto_rachado),
+    ("devilsden_ruinas", "poste", poste),
+    ("devilsden_ruinas", "luminaria", luminaria),
+    ("devilsden_ruinas", "luminaria_vidro", luminaria_vidro),
 ]
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),

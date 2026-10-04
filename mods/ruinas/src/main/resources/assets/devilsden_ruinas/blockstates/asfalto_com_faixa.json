@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "devilsden_ruinas:block/asfalto_com_faixa",
+      "y": 90
+    },
+    "axis=z": {
+      "model": "devilsden_ruinas:block/asfalto_com_faixa"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "devilsden_terra:floresta_morta",
+      "required": false
+    }
+  ]
+}

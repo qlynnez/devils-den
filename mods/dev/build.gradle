@@ -7,6 +7,8 @@ dependencies {
 	clientImplementation rootProject.project(':terra').sourceSets.client.output
 	implementation project(path: ':atmosfera', configuration: 'namedElements')
 	clientImplementation rootProject.project(':atmosfera').sourceSets.client.output
+	implementation project(path: ':ruinas', configuration: 'namedElements')
+	clientImplementation rootProject.project(':ruinas').sourceSets.client.output
 }
 
 loom {
@@ -23,6 +25,10 @@ loom {
 		"devilsden_atmosfera" {
 			sourceSet("main", ":atmosfera")
 			sourceSet("client", ":atmosfera")
+		}
+		"devilsden_ruinas" {
+			sourceSet("main", ":ruinas")
+			sourceSet("client", ":ruinas")
 		}
 		"devilsden_dev" {
 			sourceSet sourceSets.main

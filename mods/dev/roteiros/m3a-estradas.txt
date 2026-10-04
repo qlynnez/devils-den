@@ -1,0 +1,68 @@
+# M3a, as rodovias (pedido do dono, 04/10/2026): o mapa dos povoados e das estradas em 32 x 32 km,
+# e fotos da estrada em cada bioma, numa ponte, num corte, num aterro, num trecho destruído e num
+# coberto, os postes, a vista de cima e o centro de uma vila (onde as estradas se encontram).
+# As posições saem da conta (/dd ir_estrada), não de busca no terreno: o log escreve onde foi cada uma.
+# ⛑ 04/10/2026 — a 1a rodada (mundo teste_m3) achou defeitos: asfalto claro demais no deserto e no
+# ermo, câmeras dentro do morro, galho voando, subida íngreme. Cada rodada usa um mundo novo: os
+# chunks de um mundo antigo continuam com a estrada velha. Esta é a 3a (teste_m3c).
+mundo teste_m3c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd povoados 16000 32 m3a_povoados
+sincronizar 2400
+comando dd ir_estrada deserto_queimado frente 14 6 18
+sincronizar 2000
+esperar 400
+comando clima parar tempestade_de_areia
+esperar 40
+foto m3a_deserto
+comando dd mapa 128 m3a_mapa_deserto
+aguardar_arquivo saida/m3a_mapa_deserto/PRONTO 3000
+comando dd ir_estrada deserto_queimado frente 0 40 80
+sincronizar 2000
+esperar 300
+foto m3a_deserto_de_cima
+comando dd ir_estrada ermo_de_pedra frente 14 6 18
+sincronizar 2000
+esperar 400
+comando clima parar tempestade_de_poeira
+esperar 40
+foto m3a_ermo
+comando dd ir_estrada ermo_de_pedra frente 0 40 80
+sincronizar 2000
+esperar 300
+foto m3a_ermo_de_cima
+comando dd ir_estrada leito_seco frente 14 6 18
+sincronizar 2000
+esperar 400
+foto m3a_leito
+comando dd ir_estrada floresta_morta frente 14 6 18
+sincronizar 2000
+esperar 400
+foto m3a_floresta
+comando dd ir_estrada ponte lado 30 4 8
+sincronizar 2000
+esperar 400
+foto m3a_ponte
+comando dd ir_estrada corte frente 16 4 12
+sincronizar 2000
+esperar 400
+foto m3a_corte
+comando dd ir_estrada destruida frente 10 6 25
+sincronizar 2000
+esperar 400
+foto m3a_destruida
+comando dd ir_estrada coberta frente 12 5 20
+sincronizar 2000
+esperar 400
+foto m3a_coberta
+comando dd ir_estrada qualquer frente 24 2 4
+sincronizar 2000
+esperar 400
+foto m3a_postes
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+esperar 400
+foto m3a_vila_de_cima
+sair

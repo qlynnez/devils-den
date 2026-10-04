@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "devilsden_terra:ermo_de_pedra",
+      "required": false
+    }
+  ]
+}

@@ -203,6 +203,35 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
   - o dono não sabia se era possível. "Tirando isso, com esses dois ajustes, a gente pode seguir
     para o M3."
 
+## O M3 em detalhe (respostas do dono, 04/10/2026)
+
+**Os povoados: as três categorias juntas.**
+- "Espalhar ruínas pelo mapa, inserir cidades menores a cada poucos quilômetros e, raramente,
+  colocar metrópoles, cidades grandes e áreas desérticas entre elas. Cada elemento complementa o
+  outro."
+- As grandes cidades são raras e as ruínas pequenas são mais frequentes. Entre elas, as vilas.
+- "Precisamos de um método que preencha o mapa sem sobrecarregá-lo de estruturas nem deixar
+  espaços vazios": nem pouco demais, nem frequente demais.
+- Todos ligados por estradas.
+
+**As estradas:**
+- **Variam com o bioma:** "parcialmente quebrada, com trechos ausentes, sem calçada ou com postes
+  de iluminação danificados, dependendo do ambiente".
+- **Seguem o terreno:**
+  - nas depressões e nos relevos fortes, "pontes ou suportes adequados, evitando blocos voando";
+  - ou então "elevar o bloco que está no chão", para ficar mais real.
+- **O material muda com o bioma:**
+  - no deserto, asfalto coberto por uma camada de areia, "levemente amarelado";
+  - nas áreas de pedra, uma superfície mais empoeirada, "um tom cinza apagado".
+- A referência é o jogo **Mad Max**.
+
+**As outras respostas:**
+- Estilo dos prédios: **misto, sem país** (um urbano genérico de concreto e vidro).
+- A cidade de Devils Den, a última de pé e habitada, fica para um **capítulo próprio**. O M3 faz
+  só o mundo destruído.
+- **Loot já no M3**: baús com itens comuns do jogo por tipo de prédio, trocados pelos itens próprios
+  quando existirem.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

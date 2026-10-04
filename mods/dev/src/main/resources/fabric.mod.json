@@ -23,6 +23,7 @@
 		"java": ">=17",
 		"fabric-api": "*",
 		"devilsden_nucleo": "*",
-		"devilsden_terra": "*"
+		"devilsden_terra": "*",
+		"devilsden_ruinas": "*"
 	}
 }

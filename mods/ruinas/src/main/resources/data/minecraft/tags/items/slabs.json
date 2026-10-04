@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "devilsden_ruinas:laje_de_asfalto",
+    "devilsden_ruinas:laje_de_asfalto_rachado",
+    "devilsden_ruinas:laje_de_asfalto_arenoso",
+    "devilsden_ruinas:laje_de_asfalto_empoeirado"
+  ]
+}

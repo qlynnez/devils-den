@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "devilsden_ruinas:block/poste",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "devilsden_ruinas:block/poste"
+    },
+    "axis=z": {
+      "model": "devilsden_ruinas:block/poste",
+      "x": 90
+    }
+  }
+}
