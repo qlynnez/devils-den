@@ -1,7 +1,7 @@
 ---
-title: As cidades e as estradas — o mod Ruínas (os povoados e as rodovias)
+title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 04/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada) e bloco (AsfaltoComFaixa, Poste, Luminaria)), a parte das rodovias em lab/gera_texturas.py e os comandos povoados, ir_estrada e ir_povoado do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, Planta, Predio, Explosao, Estrago, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria), e o client DevilsDenRuinasClient), as partes das rodovias e das vilas em lab/gera_texturas.py e os comandos povoados, planta, ir_estrada e ir_povoado do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -9,11 +9,13 @@ cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoad
 ## O que é
 
 O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedido pelo dono em
-04/10/2026 ([[../design/01-capitulo-1-ambientacao]], "O M3 em detalhe"). Hoje (M3a) ele tem:
-- **o mapa dos povoados:** onde ficam as ruínas, as vilas e as metrópoles. Os prédios vêm no M3b e
-  no M3c; por enquanto, só o lugar de cada um;
-- **as rodovias** entre as vilas e as metrópoles, construídas no mundo. O asfalto muda com o bioma,
-  a estrada tem estrago, aterro, corte, ponte com pilares e postes quebrados.
+04/10/2026 ([[../design/01-capitulo-1-ambientacao]], "O M3 em detalhe"). Hoje ele tem:
+- **o mapa dos povoados (M3a):** onde ficam as ruínas, as vilas e as metrópoles;
+- **as rodovias (M3a)** entre as vilas e as metrópoles, construídas no mundo. O asfalto muda com o
+  bioma, a estrada tem estrago, aterro, corte, ponte com pilares e postes quebrados;
+- **as vilas e as ruínas (M3b):** ruas em grade com calçada, a praça, os prédios destruídos (casas,
+  sobrados, esqueletos de concreto, muros), as explosões e o entulho; e as ruínas soltas no ermo.
+  As metrópoles ainda são só o lugar (M3c).
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -117,6 +119,75 @@ Todos são duros como pedra e pedem picareta:
 - **poste**: um cano de 4 pixels, em pé ou deitado;
 - **luminária apagada**: sem energia no ermo.
 
+### As vilas (PlantaDaVila, M3b)
+A planta de cada vila é feita uma vez e guardada (Rodovias.planta):
+- **As ruas** formam uma grade dentro do círculo da vila, alinhada ao mundo: a cruz principal pelo
+  centro e ruas paralelas a cada 32 a 40 blocos (sorteado), algumas mais curtas. Cada trecho entre
+  duas esquinas é uma rua de 5 blocos de asfalto e 2 de calçada de cada lado, meio bloco acima da
+  pista (o meio-fio), com postes a cada 20 blocos. A rua usa a mesma construção da rodovia (Estrada),
+  com outro corte.
+- **A altura das esquinas** sai do chão de cada uma e é combinada com as vizinhas para nenhuma rua
+  subir mais que 1 bloco a cada 3. O centro fica na altura da vila, a mesma das rodovias que chegam
+  nele. A rua vai em linha reta entre as duas esquinas.
+- **A praça** é um quadrado de 19 blocos de calçada no centro, onde as rodovias chegam.
+- **Os lotes** se enfileiram dos dois lados de cada rua, com 8 a 13 blocos de frente e 8 a 12 de
+  fundo, a partir do 6º bloco do meio da rua (sobra 1 de quintal). As esquinas ficam com as ruas
+  norte-sul. Nenhum lote sai do círculo, encosta na praça, na faixa de uma rua ou numa rodovia.
+- **Os prédios:** mais perto do centro, mais lotes ocupados e mais sobrados; na borda, casas, muros
+  e lotes vazios.
+
+| tipo | andares | como é |
+|---|---|---|
+| casa | 1 ou 2 | paredes do estilo, janelas de 1 bloco a cada 3, a porta na fachada |
+| sobrado | 2 a 4 | pilares de concreto a cada 4 blocos, janelas largas e mais altas |
+| esqueleto | 2 a 5 | só a estrutura de concreto: pilares e lajes |
+| muro | — | o muro baixo, com falhas, e entulho dentro |
+
+- **O estilo** sai do bioma no centro da vila (Piso.estilos), sorteado prédio a prédio. ⚑ Proposta
+  do agente:
+
+| bioma | reboco | tijolo queimado | concreto | madeira morta |
+|---|---|---|---|---|
+| Deserto Queimado | 50 | 15 | 30 | 5 |
+| Ermo de Pedra | 25 | 25 | 45 | 5 |
+| Leito Seco | 35 | 35 | 20 | 10 |
+| Floresta Morta | 20 | 30 | 15 | 35 |
+
+- **O quanto sobrou** (o estado, de 0 a 1): cada vila sorteia um estado entre 0,35 e 0,8, e cada
+  prédio varia ±0,3 em volta dele; 12% sobram quase inteiros, com telhado.
+- **As explosões:** 2 + raio/40 esferas de raio 7 a 16, soltas pela vila.
+
+### As ruínas soltas (PlantaDaRuina, M3b)
+Em cada ruína do mapa, de 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5): casa, esqueleto ou
+muro, de 7 a 12 blocos de lado, na altura do chão do seu centro, sem se encostar e longe das
+rodovias. Mais 1 ou 2 explosões que espalham entulho em volta: "pedaços destruídos que o jogador
+nem reconhece" (o dono).
+
+### A construção dos prédios (Construcao, Estrago)
+Roda no mesmo chunk, logo depois das estradas, coluna por coluna:
+- a **fundação** enche do chão até o piso (na encosta fica à mostra, como um muro de arrimo); acima
+  do piso, sai o morro e a árvore (com o "derrubar" das estradas);
+- nas **bordas**, a parede até onde o Estrago deixou: janelas vazias ou de vidro quebrado (30%), a
+  porta na fachada (para a rua), pilares nos cantos e uma faixa de concreto na altura de cada laje;
+- por **dentro**, as lajes de cada andar e o telhado, com buracos, e entulho no térreo, mais onde o
+  de cima caiu;
+- **fora dos prédios**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão, só em
+  cima de chão firme.
+
+**Sem bloco voando** (Estrago):
+- o alto do prédio cai mais quanto menor o estado, com a borda irregular; os cantos aguentam 2
+  blocos a mais;
+- onde a explosão pega a parede, cai tudo o que estava acima. Parede não fica pendurada sobre o
+  buraco ([[../aprendizados/explosao-derruba-a-coluna-inteira]]);
+- a laje de dentro só fica até onde as quatro paredes em volta ainda chegam.
+
+Cada prédio só sente as explosões da própria planta: a coluna de um chunk concorda com a do vizinho.
+
+### Os blocos das vilas (M3b)
+Reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje, para os
+montes), vidro quebrado (um painel translúcido com furos; quebrado, não dá nada, só com toque de
+seda) e calçada (e a laje, que faz o meio-fio). Texturas em lab/gera_texturas.py.
+
 ## Medido
 
 ### Na conta (PovoadosTest e GreideTest, 04/10/2026, sal de teste)
@@ -141,6 +212,18 @@ Todos são duros como pedra e pedem picareta:
 
 As fotos estão em `docs/design/fotos/m3a/` (a prancha: `prancha-m3a.png`; o mapa:
 `mapa-povoados.png`).
+
+### As vilas e as ruínas (M3b, 04/10/2026)
+| o quê | medida |
+|---|---|
+| uma vila de raio 130 (PlantaDaVilaTest, conta pura) | 84 trechos de rua, 50 casas, 22 sobrados, 14 esqueletos, 16 muros e a praça |
+| 200 ruínas (PlantaDaRuinaTest) | 372 prédios, 1,9 por ruína |
+| a vila em (-615, -887), raio 106, no Leito Seco (rodada m3b-vilas, mundo teste_m3e) | 55 trechos de rua; 33 casas, 4 sobrados, 7 esqueletos, 6 muros e a praça; 18 de tijolo, 15 de reboco, 10 de concreto e 7 de madeira; 4 explosões |
+| blocos num quadrado de 320 blocos em volta dela | 5.942 de calçada e 2.169 lajes de calçada; 984 de tijolo queimado; 859 de reboco (357 rachado); 819 de entulho e 361 lajes; 185 vidros quebrados; 91 de poste e 9 luminárias |
+
+As fotos estão em `docs/design/fotos/m3b/` (a prancha: `prancha-m3b.png`; a planta da vila:
+`planta-da-vila.png`). Na 1ª rodada, quase nenhum prédio tinha telhado; na 2ª, 12% sobram quase
+inteiros.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -167,6 +250,12 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   diferente em cada bioma.
 - **O /dd ir_estrada ponte não acha as pontes sobre crateras e ravinas:** ele mede o chão cru, que
   não tem crateras nem ravinas.
+- **Prédio no meio da rua:** algum lote encostou na faixa de uma rua. O PlantaDaVilaTest confere
+  todas as colunas de todos os prédios.
+- **Bloco de parede ou laje voando:** alguma regra do Estrago foi furada (ver "Sem bloco voando").
+- **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).
+- **Prédio com o piso fora da rua:** o piso sai da altura da rua da frente; se mudar o greide das
+  ruas, o piso muda junto.
 
 ## O que conferir antes de mexer
 
@@ -176,5 +265,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **O estrago:** as constantes de Desgaste.
 - **O material de cada bioma:** Piso e as tags piso_*. Um bioma novo com estrada entra na tag
   tem_estradas e numa piso_*; nenhum código muda.
+- **O traçado das vilas:** as constantes de PlantaDaVila (MEIA_RUA, RECUO, PRACA) e o sorteio do
+  quarteirão; confira pela planta (`/dd planta`) antes de gerar o mundo.
+- **O estrago dos prédios:** Estrago (o corte do alto, as explosões, o apoio das lajes) e os
+  estados em PlantaDaVila e PlantaDaRuina.
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

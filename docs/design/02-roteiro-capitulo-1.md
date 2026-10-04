@@ -244,7 +244,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
     quebrados nas metrópoles.
   - **M3d — O loot:** baús com itens comuns por tipo de prédio.
 - **Pronto quando:** o dono aprova as fotos de cada passo.
-- **M3a feito em 04/10/2026, aguardando o dono.** Como funciona: [[../arquitetura/08-cidades-e-estradas]].
+- **M3a APROVADO pelo dono em 04/10/2026** ("Gostei das estradas, pode seguir para o M3b"), sem
+  mudar nenhum número. Como funciona: [[../arquitetura/08-cidades-e-estradas]].
   - **O que ficou:**
     - o mapa dos povoados (ruínas, vilas e metrópoles), por enquanto só o lugar de cada um;
     - as rodovias ligando cada vila e metrópole às duas mais perto, construídas no mundo, com
@@ -263,9 +264,31 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
     - o galho da árvore cortada ficava voando;
     - o estrago cobria demais a pista.
   - **Fotos:** `docs/design/fotos/m3a/prancha-m3a.png` e o mapa `mapa-povoados.png`.
-  - ⚑ **Para o dono decidir pelas fotos:** a densidade (das ruínas, das vilas e das metrópoles), a
-    largura da pista (7 blocos), a quantidade de estrago e a cor dos asfaltos. Todos os números
-    são proposta do agente.
+  - A densidade (das ruínas, das vilas e das metrópoles), a largura da pista (7 blocos), o estrago
+    e a cor dos asfaltos eram proposta do agente; o dono aprovou como estão.
+- **M3b feito em 04/10/2026, aguardando o dono.** Como funciona: [[../arquitetura/08-cidades-e-estradas]].
+  Fotos: `docs/design/fotos/m3b/prancha-m3b.png` e a planta `planta-da-vila.png`. Medido: uma vila
+  de raio 106 com 55 trechos de rua, 50 prédios e a praça; ruínas com 1,9 prédio em média. Duas
+  rodadas: na 1ª, quase nenhum prédio tinha telhado; na 2ª, 12% sobram quase inteiros.
+  A proposta (o dono mandou seguir em 04/10/2026), a partir do pedido
+  ("prédios em ruínas e pedaços destruídos: entulho que o jogador nem reconhece, porque houve
+  explosões"; "calçadas, postes de iluminação quebrados no caminho, elementos urbanos"):
+  - **As vilas:**
+    - ruas em grade dentro do círculo da vila, com uma praça no centro, onde as rodovias chegam;
+    - quarteirões de 32 a 40 blocos;
+    - ruas de 5 blocos de asfalto, com calçada de 2 de cada lado (meio bloco acima da rua, o
+      meio-fio) e postes.
+  - **Os prédios:** casas de 1 ou 2 andares, sobrados de 2 a 4, esqueletos de concreto (só pilares
+    e lajes) e lotes onde só sobrou o muro. Estilo misto, sem país. O material muda com o bioma:
+    reboco, tijolo queimado, concreto, madeira morta.
+  - **O estrago:**
+    - o alto dos prédios cortado e as paredes caídas;
+    - janelas sem vidro ou com vidro quebrado;
+    - explosões que arrancam pedaços dos prédios e espalham entulho em volta.
+  - **As ruínas soltas:** 1 a 3 prédios bem destruídos e entulho, no meio do nada.
+  - **Sem bloco voando:** a parede só fica em pé onde a de baixo ficou; a laje, só onde há parede
+    dos lados.
+  - **O loot fica para o M3d** (os baús).
 
 ### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
 - **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao

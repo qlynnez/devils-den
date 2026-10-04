@@ -446,6 +446,120 @@ def luminaria_vidro():
     return _rachaduras(img, rng, 2, "#6E7C82")
 
 
+# ------------------------------------------------------------------- as vilas e as ruinas (M3b)
+def reboco():
+    """Parede de reboco pintada, desbotada: bege-claro de grao fino, com manchas de chuva e sujeira."""
+    rng = np.random.default_rng(9101)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.3 * ruido(rng, 8) + 0.2 * ruido(rng, 4))
+    img = paleta(v, ["#A9A293", "#B3AC9D", "#BDB6A7", "#C6C0B1"])
+    mancha = ruido(rng, 4)
+    img[mancha < 0.3] *= 0.9
+    pontos = rng.random((N, N))
+    img[pontos < 0.04] = hexa("#8E877A")
+    return img
+
+
+def reboco_rachado():
+    """O reboco com rachaduras e lascas que caíram e mostram o tijolo por baixo."""
+    img = reboco()
+    rng = np.random.default_rng(9102)
+    # ⛑ 04/10/2026 — com o ruído pixel a pixel, as lascas viraram pintinhas vermelhas por todo o bloco
+    # (parecia sarampo). Só o ruído largo: poucas lascas, maiores.
+    lasca = normalizar(ruido(rng, 4)) > 0.8
+    tijolo = paleta(normalizar(rng.random((N, N))), ["#6A3B2C", "#7A4534", "#88503C"])
+    img[lasca] = tijolo[lasca]
+    return _rachaduras(img, rng, 2, "#6E675C")
+
+
+def tijolo_queimado():
+    """Tijolo vermelho-escuro, queimado: fileiras de 4 pixels desencontradas, rejunte cinza e fuligem."""
+    rng = np.random.default_rng(9103)
+    img = np.zeros((N, N, 3))
+    tons = ["#5A3226", "#653A2C", "#714233", "#7C4A38"]
+    for fileira in range(4):
+        y0 = fileira * 4
+        deslocamento = 0 if fileira % 2 == 0 else 4
+        for k in range(2):
+            x0 = (deslocamento + k * 8) % N
+            cor = hexa(tons[int(rng.integers(0, len(tons)))]) + rng.uniform(-6, 6)
+            for dy in range(3):
+                for dx in range(7):
+                    img[y0 + dy, (x0 + dx) % N] = cor + rng.uniform(-7, 7)
+            for dy in range(4):
+                img[y0 + dy, (x0 + 7) % N] = hexa("#4A443D")
+        img[y0 + 3, :] = hexa("#4A443D")
+    # a fuligem: manchas largas mais escuras (na 1a versão, pretas e grandes demais, repetiam o desenho)
+    fuligem = ruido(rng, 4)
+    img[fuligem > 0.72] = img[fuligem > 0.72] * 0.72
+    return img
+
+
+def entulho():
+    """Entulho: pedaços de concreto, de tijolo e de reboco misturados com pó e frestas escuras. E' para
+    o jogador nem reconhecer o que era (pedido do dono)."""
+    rng = np.random.default_rng(9104)
+    img = np.zeros((N, N, 3))
+    pedacos = [("#8C8C87", "#9E9E98"), ("#6E3E2E", "#82503C"), ("#ADA697", "#BDB6A7"), ("#5E5E5A", "#6E6E6A")]
+    celulas = (ruido(rng, 4) * 7 + ruido(rng, 8) * 5).astype(int) % len(pedacos)
+    claro = rng.random((N, N))
+    for i, (escuro, claro_hex) in enumerate(pedacos):
+        img[celulas == i] = hexa(escuro)
+        img[(celulas == i) & (claro > 0.6)] = hexa(claro_hex)
+    fresta = rng.random((N, N))
+    img[fresta < 0.08] = hexa("#2E2C2A")
+    img[fresta > 0.95] = hexa("#B8B2A6")
+    return img
+
+
+def calcada():
+    """Calçada de placas de concreto (4 por bloco), com o rejunte escuro, sujeira e uma placa trincada."""
+    rng = np.random.default_rng(9105)
+    v = normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8))
+    img = paleta(v, ["#8F8C85", "#99968F", "#A3A099", "#ACA9A2"])
+    for k in range(N):
+        img[k, 0] = hexa("#6A6761")
+        img[k, 8] = hexa("#6A6761")
+        img[0, k] = hexa("#6A6761")
+        img[8, k] = hexa("#6A6761")
+    sujeira = ruido(rng, 4)
+    img[sujeira < 0.25] *= 0.88
+    for k in range(5):
+        img[9 + k, 10 + (k // 2)] = hexa("#5E5B55")
+    return img
+
+
+def vidro_quebrado():
+    """O vidro da janela, quebrado e sujo: cinza-esverdeado translucido, com rachaduras claras e
+    buracos (pixels transparentes) onde o vidro caiu. RGBA."""
+    rng = np.random.default_rng(9106)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.3 * rng.random((N, N))), ["#5E6E6A", "#6E7E7A", "#7E8E8A"])
+    img[..., 3] = 120
+    buraco = normalizar(0.8 * ruido(rng, 4) + 0.2 * rng.random((N, N))) > 0.62
+    img[buraco, 3] = 0
+    for _ in range(3):
+        fx, fy = float(rng.integers(0, N)), float(rng.integers(0, N))
+        rumo = rng.uniform(0, 2 * np.pi)
+        for _ in range(int(rng.integers(6, 12))):
+            x, y = int(round(fx)) % N, int(round(fy)) % N
+            if img[y, x, 3] > 0:
+                img[y, x, :3] = hexa("#D2DCDA")
+                img[y, x, 3] = 200
+            rumo += rng.normal(0, 0.5)
+            fx += np.cos(rumo)
+            fy += np.sin(rumo)
+    return img
+
+
+def vidro_quebrado_borda():
+    """A borda do painel (o fio de cima do vidro, visto de lado): a mesma cor, mais opaca."""
+    rng = np.random.default_rng(9107)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(rng.random((N, N))), ["#5A6A66", "#6A7A76"])
+    img[..., 3] = 170
+    return img
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -483,6 +597,13 @@ GERADORES = [
     ("devilsden_ruinas", "poste", poste),
     ("devilsden_ruinas", "luminaria", luminaria),
     ("devilsden_ruinas", "luminaria_vidro", luminaria_vidro),
+    ("devilsden_ruinas", "reboco", reboco),
+    ("devilsden_ruinas", "reboco_rachado", reboco_rachado),
+    ("devilsden_ruinas", "tijolo_queimado", tijolo_queimado),
+    ("devilsden_ruinas", "entulho", entulho),
+    ("devilsden_ruinas", "calcada", calcada),
+    ("devilsden_ruinas", "vidro_quebrado", vidro_quebrado),
+    ("devilsden_ruinas", "vidro_quebrado_borda", vidro_quebrado_borda),
 ]
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
@@ -502,6 +623,9 @@ def previa(imagens, destino):
     lado = N * 3 * 8
     folha = Image.new("RGB", (len(imagens) * (lado + 8), lado), (32, 32, 32))
     for i, img in enumerate(imagens):
+        if img.shape[2] == 4:  # transparente (o vidro): sobre um cinza, para ver os buracos
+            alfa = img[..., 3:] / 255.0
+            img = img[..., :3] * alfa + 64 * (1 - alfa)
         bloco = Image.fromarray(np.clip(np.tile(img, (3, 3, 1)), 0, 255).astype(np.uint8), "RGB")
         folha.paste(bloco.resize((lado, lado), Image.NEAREST), (i * (lado + 8), 0))
     folha.save(destino)

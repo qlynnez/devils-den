@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side",
+  "textures": {
+    "pane": "devilsden_ruinas:block/vidro_quebrado",
+    "edge": "devilsden_ruinas:block/vidro_quebrado_borda"
+  }
+}

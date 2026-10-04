@@ -12,6 +12,9 @@
 	"entrypoints": {
 		"main": [
 			"com.devilsden.ruinas.DevilsDenRuinas"
+		],
+		"client": [
+			"com.devilsden.ruinas.client.DevilsDenRuinasClient"
 		]
 	},
 	"depends": {

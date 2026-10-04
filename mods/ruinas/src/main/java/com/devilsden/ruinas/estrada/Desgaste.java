@@ -35,9 +35,9 @@ public final class Desgaste {
 		this.povoados = povoados;
 	}
 
-	/** A estrada sumiu nesta estação? (sobra o chão, com entulho) */
+	/** A estrada sumiu nesta estação? (sobra o chão, com entulho) A rua de vila é curta e não some inteira. */
 	public boolean destruido(Trecho t, double s) {
-		if (s < INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - INTEIRA_PERTO_DO_POVOADO) {
+		if (t.rua() || s < INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - INTEIRA_PERTO_DO_POVOADO) {
 			return false;
 		}
 		long k = (long) Math.floor(s / CADA_DESTRUIDO);
@@ -49,9 +49,9 @@ public final class Desgaste {
 		return s >= inicio && s < fim;
 	}
 
-	/** Quanto a pista está coberta (de areia, cascalho ou terra) nesta estação: de 0 a 1. */
+	/** Quanto a pista está coberta (de areia, cascalho ou terra) nesta estação: de 0 a 3/4. */
 	public double cobertura(Trecho t, double s) {
-		if (s < INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - INTEIRA_PERTO_DO_POVOADO) {
+		if (!t.rua() && (s < INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - INTEIRA_PERTO_DO_POVOADO)) {
 			return 0;
 		}
 		long k = (long) Math.floor(s / CADA_COBERTURA);
@@ -63,8 +63,11 @@ public final class Desgaste {
 		return COBERTURA_MAXIMA * Math.max(0, 1 - Math.abs(s - centro) / meia);
 	}
 
-	/** Nesta estação, o meio da pista tem faixa pintada? */
+	/** Nesta estação, o meio da pista tem faixa pintada? (a rua de vila não tem) */
 	public boolean faixa(Trecho t, double s) {
+		if (t.rua()) {
+			return false;
+		}
 		long k = (long) Math.floor(s / (2 * TRACO));
 		return s - k * 2 * TRACO < TRACO && this.povoados.dado(t.semente(), k, 17) >= FAIXA_APAGADA;
 	}

@@ -58,8 +58,16 @@ public final class Greide {
 		this.chao = chao;
 	}
 
-	/** A altura do asfalto (o y do bloco, com fração) na estação 's' do trecho. */
+	/**
+	 * A altura do asfalto (o y do bloco, com fração) na estação 's' do trecho. A RUA de vila é curta
+	 * (de uma esquina à outra) e vai em linha reta entre as alturas das duas esquinas, que a planta da
+	 * vila já combinou entre si (fixarAltura): não mede o chão.
+	 */
 	public double altura(Trecho t, double s) {
+		if (t.rua()) {
+			double u = Math.max(0, Math.min(1, s / t.comprimento()));
+			return this.alturaDoNo(t.a()) + (this.alturaDoNo(t.b()) - this.alturaDoNo(t.a())) * u;
+		}
 		double[] h = this.perfil(t);
 		int n = h.length - 1;
 		double k = Math.max(0, Math.min(n, s / t.comprimento() * n));
@@ -76,6 +84,14 @@ public final class Greide {
 	/** O chão cru em (x, z). */
 	public int chaoEm(int x, int z) {
 		return this.chao.em(x, z);
+	}
+
+	/**
+	 * Fixa a altura de uma esquina (ou de um povoado), antes de qualquer rua perguntar. A planta da
+	 * vila combina as alturas das esquinas vizinhas e as grava aqui.
+	 */
+	public void fixarAltura(Povoado no, double altura) {
+		this.nos.put(no.semente(), altura);
 	}
 
 	/** A altura de um povoado: a mediana do chão no centro e em 8 pontos a 16 blocos dele. */

@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **16 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **17 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -32,6 +32,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[dentro-de-casa-e-nao-ver-o-ceu]] | abrigado é não ver o céu (canSeeSky); para limpo dentro e tempo ruim fora, a neblina começa na distância até o céu aberto | ÚTIL | jogo |
 | [[emendar-somando-a-diferenca]] | para emendar uma altura num valor fixo, some a diferença que vai a zero; misturar achata e depois empina (até 1,69 vez a subida) | ÚTIL | jogo |
 | [[quem-corta-o-terreno-derruba-a-arvore]] | feature que corta o terreno derruba a árvore inteira (os troncos encostados), senão o galho de fora fica voando | ÚTIL | jogo |
+| [[explosao-derruba-a-coluna-inteira]] | no estrago de prédio, a explosão derruba tudo acima do ponto mais baixo que pega; a laje só fica onde as quatro paredes chegam | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -58,6 +59,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "o clima não deve entrar em casa" / "de dentro, o lado de fora continua feio" / "o jogador está abrigado?" | [[dentro-de-casa-e-nao-ver-o-ceu]] |
 | "a estrada (o terreno) tem de chegar na altura do povoado" / "nivelar o chão em volta do prédio" / "a subida empinou perto da ponta" | [[emendar-somando-a-diferenca]] |
 | "a obra abre espaço no terreno" / "tem bloco solto no ar perto da estrada" / "como limpar o chão para construir?" | [[quem-corta-o-terreno-derruba-a-arvore]] |
+| "vamos explodir (desmoronar) prédios na geração" / "tem pedaço de parede ou de laje voando" | [[explosao-derruba-a-coluna-inteira]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

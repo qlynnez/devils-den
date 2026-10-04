@@ -14,6 +14,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,6 +30,10 @@ import net.minecraft.world.level.material.MapColor;
  * CONCRETO faz as pontes (tabuleiro, pilares e mureta). O POSTE e a LUMINÁRIA, apagada, são a
  * iluminação, quase sempre quebrada.
  * Todos são duros como pedra e pedem picareta (tag mineable/pickaxe).
+ *
+ * Os das vilas e das ruínas (M3b): o REBOCO (a parede pintada, e a rachada), o TIJOLO QUEIMADO, o
+ * ENTULHO (e a laje dele, para os montes), o VIDRO QUEBRADO das janelas e a CALÇADA (e a laje dela,
+ * que faz o meio-fio).
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -44,6 +49,17 @@ public final class BlocosRuinas {
 
 	public static final Block CONCRETO = registrar("concreto", concreto());
 	public static final Block CONCRETO_RACHADO = registrar("concreto_rachado", concreto());
+
+	public static final Block REBOCO = registrar("reboco", parede(MapColor.TERRACOTTA_WHITE));
+	public static final Block REBOCO_RACHADO = registrar("reboco_rachado", parede(MapColor.TERRACOTTA_WHITE));
+	public static final Block TIJOLO_QUEIMADO = registrar("tijolo_queimado", parede(MapColor.TERRACOTTA_BROWN));
+	public static final Block ENTULHO = registrar("entulho", new Block(propriedadesDoEntulho()));
+	public static final Block LAJE_DE_ENTULHO = registrar("laje_de_entulho", new SlabBlock(propriedadesDoEntulho()));
+	/** O vidro da janela, quebrado: um painel (como a vidraça do jogo) com furos. Não dá nada ao quebrar, só com toque de seda. */
+	public static final Block VIDRO_QUEBRADO = registrar("vidro_quebrado", new IronBarsBlock(BlockBehaviour.Properties.of()
+			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+	public static final Block CALCADA = registrar("calcada", new Block(propriedadesDaCalcada()));
+	public static final Block LAJE_DE_CALCADA = registrar("laje_de_calcada", new SlabBlock(propriedadesDaCalcada()));
 
 	public static final Block POSTE = registrar("poste", new Poste(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
@@ -62,6 +78,21 @@ public final class BlocosRuinas {
 		return new Block(propriedadesDoAsfalto());
 	}
 
+	private static Block parede(MapColor cor) {
+		return new Block(BlockBehaviour.Properties.of().mapColor(cor).instrument(NoteBlockInstrument.BASEDRUM)
+				.requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+	}
+
+	private static BlockBehaviour.Properties propriedadesDoEntulho() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
+				.requiresCorrectToolForDrops().strength(1.0F, 3.0F).sound(SoundType.GRAVEL);
+	}
+
+	private static BlockBehaviour.Properties propriedadesDaCalcada() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+				.requiresCorrectToolForDrops().strength(1.5F, 6.0F);
+	}
+
 	private static Block concreto() {
 		return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
 				.requiresCorrectToolForDrops().strength(1.8F, 6.0F));
@@ -78,7 +109,8 @@ public final class BlocosRuinas {
 	public static void iniciar() {
 		List<Block> todos = List.of(ASFALTO, ASFALTO_RACHADO, ASFALTO_ARENOSO, ASFALTO_EMPOEIRADO, ASFALTO_COM_FAIXA,
 				LAJE_DE_ASFALTO, LAJE_DE_ASFALTO_RACHADO, LAJE_DE_ASFALTO_ARENOSO, LAJE_DE_ASFALTO_EMPOEIRADO,
-				CONCRETO, CONCRETO_RACHADO, POSTE, LUMINARIA);
+				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO,
+				CALCADA, LAJE_DE_CALCADA, POSTE, LUMINARIA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 

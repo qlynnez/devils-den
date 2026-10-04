@@ -11,5 +11,13 @@
   "block.devilsden_ruinas.concreto": "Old Concrete",
   "block.devilsden_ruinas.concreto_rachado": "Cracked Old Concrete",
   "block.devilsden_ruinas.poste": "Lamp Post",
-  "block.devilsden_ruinas.luminaria": "Dead Street Lamp"
+  "block.devilsden_ruinas.luminaria": "Dead Street Lamp",
+  "block.devilsden_ruinas.reboco": "Plaster",
+  "block.devilsden_ruinas.reboco_rachado": "Cracked Plaster",
+  "block.devilsden_ruinas.tijolo_queimado": "Burnt Bricks",
+  "block.devilsden_ruinas.entulho": "Rubble",
+  "block.devilsden_ruinas.laje_de_entulho": "Rubble Slab",
+  "block.devilsden_ruinas.vidro_quebrado": "Broken Glass Pane",
+  "block.devilsden_ruinas.calcada": "Sidewalk",
+  "block.devilsden_ruinas.laje_de_calcada": "Sidewalk Slab"
 }

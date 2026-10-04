@@ -1,0 +1,48 @@
+package com.devilsden.ruinas.cidade;
+
+/**
+ * Um prédio da vila ou de uma ruína, só a "ficha": onde fica (o retângulo [x0, x1] × [z0, z1],
+ * alinhado à grade do mundo), quantos andares tem, de que é feito, para que lado fica a fachada e
+ * quanto sobrou dele (o estado, de 0 a 1). Quem constrói é a Construcao, coluna por coluna.
+ *
+ * O PISO é o y do bloco do chão do térreo: na vila, um acima do asfalto da rua da frente (o degrau
+ * da porta); na ruína solta, a altura do terreno.
+ */
+public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int piso, Estilo estilo, Frente frente, double estado,
+		long semente) {
+	/** Cada andar tem 4 blocos: a laje e 3 de pé-direito. */
+	public static final int ALTURA_DO_ANDAR = 4;
+
+	public enum Tipo {
+		/** 1 ou 2 andares, paredes e janelas. */
+		CASA,
+		/** 2 a 4 andares, com pilares de concreto nas paredes. */
+		SOBRADO,
+		/** Só a estrutura de concreto: pilares e lajes, sem paredes. */
+		ESQUELETO,
+		/** O que sobrou de uma casa derrubada: o muro baixo e o entulho. */
+		MURO,
+		/** A praça do centro da vila, onde as rodovias chegam: só o chão de calçada. */
+		PRACA
+	}
+
+	/** De que o prédio é feito (Paleta): estilo misto, sem país (pedido do dono, 04/10/2026). */
+	public enum Estilo { REBOCO, TIJOLO, CONCRETO, MADEIRA }
+
+	/** O lado da fachada, virado para a rua: é onde fica a porta. */
+	public enum Frente { NORTE, SUL, LESTE, OESTE }
+
+	public boolean contem(int x, int z) {
+		return x >= this.x0 && x <= this.x1 && z >= this.z0 && z <= this.z1;
+	}
+
+	/** A altura total, do piso ao telhado. */
+	public int altura() {
+		return this.andares * ALTURA_DO_ANDAR;
+	}
+
+	/** O retângulo do prédio, alargado de 'folga', encosta no retângulo [ax0, ax1] × [az0, az1]? */
+	public boolean encosta(int ax0, int az0, int ax1, int az1, int folga) {
+		return this.x1 + folga >= ax0 && this.x0 - folga <= ax1 && this.z1 + folga >= az0 && this.z0 - folga <= az1;
+	}
+}

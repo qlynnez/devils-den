@@ -8,13 +8,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaRuina;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.povoado.SalDosPovoados;
 
+import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -27,6 +35,9 @@ import net.minecraft.world.level.levelgen.RandomState;
  * O chão do greide é o terreno "cru" dado pelo gerador de chunks (getBaseHeight): sai da semente e
  * da posição, sem gerar o chunk. Por isso o greide de um ponto é o mesmo, gere-se primeiro o chunk
  * da esquerda ou o da direita.
+ *
+ * Desde o M3b, também as PLANTAS das vilas e das ruínas (as ruas, os prédios, as explosões), feitas
+ * uma vez e guardadas. O estilo dos prédios sai do bioma no centro de cada uma (Piso.estilos).
  */
 public final class Rodovias {
 	/** Até quantos blocos do meio da pista a estrada mexe no mundo (pista, acostamento e taludes). */
@@ -42,6 +53,10 @@ public final class Rodovias {
 	private final AtomicLong medidas = new AtomicLong();
 	private final AtomicLong nanos = new AtomicLong();
 	private final Desgaste desgaste;
+	/** O piso (o bioma) em (x, z), pela fonte de biomas: decide os estilos dos prédios. */
+	private final PisoEm pisoEm;
+	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
+	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Trecho>> mais) {
@@ -49,8 +64,19 @@ public final class Rodovias {
 		}
 	};
 
+	/** O piso do bioma em (x, z). */
+	@FunctionalInterface
+	public interface PisoEm {
+		Piso em(int x, int z);
+	}
+
 	public Rodovias(Povoados povoados, Greide.Chao chao) {
+		this(povoados, chao, (x, z) -> Piso.COMUM);
+	}
+
+	public Rodovias(Povoados povoados, Greide.Chao chao, PisoEm pisoEm) {
 		this.povoados = povoados;
+		this.pisoEm = pisoEm;
 		this.greide = new Greide((x, z) -> {
 			long inicio = System.nanoTime();
 			int y = chao.em(x, z);
@@ -72,9 +98,12 @@ public final class Rodovias {
 		return POR_MUNDO.computeIfAbsent(level, mundo -> {
 			ChunkGenerator gerador = mundo.getChunkSource().getGenerator();
 			RandomState estado = mundo.getChunkSource().randomState();
+			BiomeSource biomas = gerador.getBiomeSource();
+			Climate.Sampler amostrador = estado.sampler();
 			// getBaseHeight devolve o primeiro ar acima do chão; o topo do chão é um abaixo
 			return new Rodovias(SalDosPovoados.de(mundo),
-					(x, z) -> gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, mundo, estado) - 1);
+					(x, z) -> gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, mundo, estado) - 1,
+					(x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z), amostrador)));
 		});
 	}
 
@@ -90,7 +119,7 @@ public final class Rodovias {
 		return this.desgaste;
 	}
 
-	/** As rodovias que passam a até ALCANCE blocos do retângulo [x0, x1] × [z0, z1]. */
+	/** As rodovias (e as ruas das vilas) que passam a até ALCANCE blocos do retângulo [x0, x1] × [z0, z1]. */
 	public List<Trecho> trechosPerto(int x0, int z0, int x1, int z1) {
 		Set<Trecho> vistos = Collections.newSetFromMap(new IdentityHashMap<>());
 		List<Trecho> perto = new ArrayList<>();
@@ -100,6 +129,73 @@ public final class Rodovias {
 					if (vistos.add(t) && Povoados.indicesPerto(t, x0, z0, x1, z1, ALCANCE) != null) {
 						perto.add(t);
 					}
+				}
+			}
+		}
+		for (Povoado vila : this.vilasPerto(x0, z0, x1, z1, ALCANCE)) {
+			for (Trecho rua : this.planta(vila).ruas()) {
+				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(rua);
+				}
+			}
+		}
+		return perto;
+	}
+
+	/** As vilas cujo círculo (alargado de 'folga') encosta no retângulo. As metrópoles ficam para o M3c. */
+	private List<Povoado> vilasPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<Povoado> perto = new ArrayList<>();
+		for (Povoado no : this.povoados.nosPerto((x0 + x1) / 2, (z0 + z1) / 2, 1)) {
+			if (no.tipo() != Povoados.Tipo.VILA) {
+				continue;
+			}
+			double dx = Math.max(0, Math.max(x0 - no.x(), no.x() - x1));
+			double dz = Math.max(0, Math.max(z0 - no.z(), no.z() - z1));
+			if (Math.hypot(dx, dz) <= no.raio() + folga) {
+				perto.add(no);
+			}
+		}
+		return perto;
+	}
+
+	/** A planta da vila, feita uma vez e guardada. */
+	public PlantaDaVila planta(Povoado vila) {
+		return this.vilas.computeIfAbsent(vila.semente(), chave -> {
+			int r = vila.raio() + 32;
+			List<Trecho> rodovias = this.povoados.trechosPerto(vila.x() - r, vila.z() - r, vila.x() + r, vila.z() + r, 0);
+			return PlantaDaVila.de(vila, this.povoados, this.greide, rodovias, this.pisoEm.em(vila.x(), vila.z()).estilos);
+		});
+	}
+
+	/** A planta da ruína, feita uma vez e guardada. */
+	public PlantaDaRuina plantaDaRuina(Povoado ruina) {
+		return this.ruinas.computeIfAbsent(ruina.semente(), chave -> {
+			int r = ruina.raio() + 32;
+			List<Trecho> rodovias = this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0);
+			return PlantaDaRuina.de(ruina, this.povoados, this.greide, rodovias, this.pisoEm.em(ruina.x(), ruina.z()).estilos);
+		});
+	}
+
+	/**
+	 * As plantas (de vila e de ruína) com algo a até 40 blocos do retângulo: os prédios, as explosões e
+	 * o entulho que elas espalham (até 1,7 raio, raio de no máximo 16).
+	 */
+	public List<Planta> plantasPerto(int x0, int z0, int x1, int z1) {
+		List<Planta> perto = new ArrayList<>();
+		for (Povoado vila : this.vilasPerto(x0, z0, x1, z1, 40)) {
+			perto.add(this.planta(vila));
+		}
+		int folga = 34 + 40;
+		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {
+			for (int cz = Math.floorDiv(z0 - folga, Povoados.CELULA_RUINA); cz <= Math.floorDiv(z1 + folga, Povoados.CELULA_RUINA); cz++) {
+				Povoado ruina = this.povoados.ruinaDaCelula(cx, cz);
+				if (ruina == null) {
+					continue;
+				}
+				double dx = Math.max(0, Math.max(x0 - ruina.x(), ruina.x() - x1));
+				double dz = Math.max(0, Math.max(z0 - ruina.z(), ruina.z() - z1));
+				if (Math.hypot(dx, dz) <= ruina.raio() + 40) {
+					perto.add(this.plantaDaRuina(ruina));
 				}
 			}
 		}

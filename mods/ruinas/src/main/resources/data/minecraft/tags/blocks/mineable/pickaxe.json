@@ -7,12 +7,20 @@
     "devilsden_ruinas:asfalto_empoeirado",
     "devilsden_ruinas:concreto",
     "devilsden_ruinas:concreto_rachado",
+    "devilsden_ruinas:reboco",
+    "devilsden_ruinas:reboco_rachado",
+    "devilsden_ruinas:tijolo_queimado",
+    "devilsden_ruinas:entulho",
+    "devilsden_ruinas:calcada",
     "devilsden_ruinas:asfalto_com_faixa",
     "devilsden_ruinas:laje_de_asfalto",
     "devilsden_ruinas:laje_de_asfalto_rachado",
     "devilsden_ruinas:laje_de_asfalto_arenoso",
     "devilsden_ruinas:laje_de_asfalto_empoeirado",
+    "devilsden_ruinas:laje_de_entulho",
+    "devilsden_ruinas:laje_de_calcada",
     "devilsden_ruinas:poste",
-    "devilsden_ruinas:luminaria"
+    "devilsden_ruinas:luminaria",
+    "devilsden_ruinas:vidro_quebrado"
   ]
 }

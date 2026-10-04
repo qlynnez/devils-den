@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "devilsden_ruinas:block/laje_de_entulho"
+    },
+    "type=double": {
+      "model": "devilsden_ruinas:block/entulho"
+    },
+    "type=top": {
+      "model": "devilsden_ruinas:block/laje_de_entulho_top"
+    }
+  }
+}

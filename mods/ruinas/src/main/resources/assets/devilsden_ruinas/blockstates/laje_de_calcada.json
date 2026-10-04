@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "devilsden_ruinas:block/laje_de_calcada"
+    },
+    "type=double": {
+      "model": "devilsden_ruinas:block/calcada"
+    },
+    "type=top": {
+      "model": "devilsden_ruinas:block/laje_de_calcada_top"
+    }
+  }
+}

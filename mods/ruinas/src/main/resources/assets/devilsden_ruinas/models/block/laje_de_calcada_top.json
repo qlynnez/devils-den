@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "devilsden_ruinas:block/calcada",
+    "top": "devilsden_ruinas:block/calcada",
+    "side": "devilsden_ruinas:block/calcada"
+  }
+}

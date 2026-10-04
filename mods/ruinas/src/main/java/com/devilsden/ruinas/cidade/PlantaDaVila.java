@@ -1,0 +1,353 @@
+package com.devilsden.ruinas.cidade;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.devilsden.ruinas.cidade.Predio.Estilo;
+import com.devilsden.ruinas.cidade.Predio.Frente;
+import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+
+/**
+ * A PLANTA de uma vila (M3b, proposta do agente aprovada no roteiro): as ruas, os lotes com os
+ * prédios, a praça e as explosões. Conta pura, feita uma vez por vila e guardada (Rodovias).
+ *
+ * - **Ruas em grade** dentro do círculo da vila, alinhadas ao mundo: uma cruz principal passando pelo
+ *   centro e ruas paralelas a cada QUARTEIRAO (32 a 40 blocos, sorteado), cada uma até a borda do
+ *   círculo, algumas mais curtas. As esquinas são CRUZAMENTOs; o centro é a própria vila, onde as
+ *   rodovias chegam. A altura de cada esquina sai do chão e é combinada com as vizinhas para nenhuma
+ *   rua subir mais que a subida máxima do greide; o centro fica na altura da vila.
+ * - **A rua** tem 5 blocos de asfalto e 2 de calçada de cada lado (Estrada). O lote começa no 6º
+ *   bloco a partir do meio da rua: sobra 1 de quintal entre a calçada e o prédio.
+ * - **Os lotes** se enfileiram dos dois lados de cada rua, com 8 a 13 blocos de frente e 8 a 12 de
+ *   fundo. As esquinas ficam com as ruas norte-sul. Fica fora o lote que sairia do círculo, que
+ *   encostaria na praça ou numa rodovia.
+ * - **Os prédios:** mais perto do centro, mais cheio e mais alto (sobrados); na borda, casas, muros
+ *   e lotes vazios. O estilo sai dos pesos do bioma.
+ * - **As explosões:** 2 + raio/40 esferas soltas pela vila, que arrancam pedaços dos prédios
+ *   (Estrago) e espalham entulho.
+ */
+public final class PlantaDaVila implements Planta {
+	/** Meia largura da rua com a calçada: as colunas de -4 a +4 do meio da rua. */
+	public static final int MEIA_RUA = 4;
+	/** O lote começa a este número de blocos do meio da rua. */
+	public static final int RECUO = 6;
+	/** Meio lado da praça do centro. */
+	public static final int PRACA = 9;
+	static final int LOTE_MINIMO = 8;
+
+	private final Povoado vila;
+	private final List<Trecho> ruas = new ArrayList<>();
+	private final List<Predio> predios = new ArrayList<>();
+	private final List<Explosao> explosoes = new ArrayList<>();
+
+	private PlantaDaVila(Povoado vila) {
+		this.vila = vila;
+	}
+
+	public Povoado vila() {
+		return this.vila;
+	}
+
+	public List<Trecho> ruas() {
+		return Collections.unmodifiableList(this.ruas);
+	}
+
+	@Override
+	public List<Predio> predios() {
+		return Collections.unmodifiableList(this.predios);
+	}
+
+	@Override
+	public List<Explosao> explosoes() {
+		return Collections.unmodifiableList(this.explosoes);
+	}
+
+	/**
+	 * A planta da vila. 'rodovias' são as rodovias que passam perto dela (nenhum lote encosta nelas);
+	 * 'pesos' é o quanto cada Estilo aparece (na ordem de Estilo.values()), conforme o bioma.
+	 */
+	public static PlantaDaVila de(Povoado vila, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos) {
+		PlantaDaVila planta = new PlantaDaVila(vila);
+		long sv = vila.semente();
+		int cx = vila.x();
+		int cz = vila.z();
+		int raio = vila.raio();
+		int quarteirao = 32 + (int) (povoados.dado(sv, 1, 101) * 9);
+		int linhas = Math.max(1, (raio - 12) / quarteirao);
+
+		// 1. até onde vai cada linha de rua (norte-sul i, em x = cx + i·q; leste-oeste j, em z = cz + j·q)
+		int[] meiaNS = new int[2 * linhas + 1];
+		int[] meiaLO = new int[2 * linhas + 1];
+		for (int i = -linhas; i <= linhas; i++) {
+			double corda = Math.sqrt(Math.max(0, (double) raio * raio - (double) i * quarteirao * i * quarteirao));
+			meiaNS[i + linhas] = i == 0 ? raio : (int) (corda * (0.7 + 0.3 * povoados.dado(sv, 2, i)));
+			meiaLO[i + linhas] = i == 0 ? raio : (int) (corda * (0.7 + 0.3 * povoados.dado(sv, 3, i)));
+		}
+
+		// 2. as esquinas e os fins de rua, e as ruas entre eles
+		Map<Long, Povoado> nos = new LinkedHashMap<>();
+		for (int i = -linhas; i <= linhas; i++) {
+			List<Povoado> aoLongo = new ArrayList<>();
+			int x = cx + i * quarteirao;
+			for (int j = -linhas; j <= linhas; j++) {
+				if (Math.abs(j * quarteirao) <= meiaNS[i + linhas] && Math.abs(i * quarteirao) <= meiaLO[j + linhas]) {
+					aoLongo.add(no(nos, vila, x, cz + j * quarteirao));
+				}
+			}
+			planta.ligar(nos, vila, aoLongo, x, cz - meiaNS[i + linhas], x, cz + meiaNS[i + linhas], true);
+		}
+		for (int j = -linhas; j <= linhas; j++) {
+			List<Povoado> aoLongo = new ArrayList<>();
+			int z = cz + j * quarteirao;
+			for (int i = -linhas; i <= linhas; i++) {
+				if (Math.abs(j * quarteirao) <= meiaNS[i + linhas] && Math.abs(i * quarteirao) <= meiaLO[j + linhas]) {
+					aoLongo.add(no(nos, vila, cx + i * quarteirao, z));
+				}
+			}
+			planta.ligar(nos, vila, aoLongo, cx - meiaLO[j + linhas], z, cx + meiaLO[j + linhas], z, false);
+		}
+
+		// 3. a altura de cada esquina: o chão, combinado com as vizinhas (a subida máxima do greide);
+		// o centro fica preso na altura da vila, a mesma das rodovias que chegam nele
+		Map<Povoado, Double> altura = new LinkedHashMap<>();
+		for (Povoado no : nos.values()) {
+			altura.put(no, no.equals(vila) ? greide.alturaDoNo(vila) : (double) greide.chaoEm(no.x(), no.z()));
+		}
+		for (int volta = 0; volta < 40; volta++) {
+			for (Trecho rua : planta.ruas) {
+				double ha = altura.get(rua.a());
+				double hb = altura.get(rua.b());
+				double sobra = Math.abs(hb - ha) - rua.comprimento() * Greide.INCLINACAO_MAXIMA;
+				if (sobra <= 0) {
+					continue;
+				}
+				double sinal = Math.signum(hb - ha);
+				if (rua.a().equals(vila)) {
+					altura.put(rua.b(), hb - sinal * sobra);
+				} else if (rua.b().equals(vila)) {
+					altura.put(rua.a(), ha + sinal * sobra);
+				} else {
+					altura.put(rua.a(), ha + sinal * sobra / 2);
+					altura.put(rua.b(), hb - sinal * sobra / 2);
+				}
+			}
+		}
+		altura.forEach((no, h) -> {
+			if (!no.equals(vila)) {
+				greide.fixarAltura(no, h);
+			}
+		});
+
+		// 4. a praça e os lotes
+		int alturaDaVila = (int) Math.floor(greide.alturaDoNo(vila));
+		planta.predios.add(new Predio(Tipo.PRACA, cx - PRACA, cz - PRACA, cx + PRACA, cz + PRACA, 0, alturaDaVila, Estilo.CONCRETO,
+				Frente.NORTE, 1, sv));
+		int fundoMaximo = Math.min(12, quarteirao / 2 - RECUO - 1);
+		double estadoDaVila = 0.35 + 0.45 * povoados.dado(sv, 4, 0);
+		List<int[]> perto = indicesPerto(rodovias, cx, cz, raio);
+		for (int k = 0; k < planta.ruas.size(); k++) {
+			planta.lotes(povoados, planta.ruas.get(k), altura, rodovias, perto, fundoMaximo, estadoDaVila, pesos);
+		}
+
+		// 5. as explosões
+		int quantas = 2 + raio / 40;
+		for (int e = 0; e < quantas; e++) {
+			double angulo = povoados.dado(sv, 5, e) * 2 * Math.PI;
+			double distancia = Math.sqrt(povoados.dado(sv, 6, e)) * raio * 0.9;
+			planta.explosoes.add(new Explosao(cx + Math.cos(angulo) * distancia, alturaDaVila + 2 + povoados.dado(sv, 7, e) * 10,
+					cz + Math.sin(angulo) * distancia, 7 + povoados.dado(sv, 8, e) * 9));
+		}
+		return planta;
+	}
+
+	private static Povoado no(Map<Long, Povoado> nos, Povoado vila, int x, int z) {
+		long chave = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+		return nos.computeIfAbsent(chave, k -> x == vila.x() && z == vila.z() ? vila
+				: new Povoado(Povoados.Tipo.CRUZAMENTO, x, z, 0, Povoados.mistura(vila.semente() ^ Povoados.mistura(k))));
+	}
+
+	/** Liga as esquinas de uma linha em ordem, mais os fins de rua (se passarem 6 blocos da última esquina). */
+	private void ligar(Map<Long, Povoado> nos, Povoado vila, List<Povoado> esquinas, int xa, int za, int xb, int zb, boolean norteSul) {
+		if (esquinas.isEmpty()) {
+			return;
+		}
+		List<Povoado> linha = new ArrayList<>();
+		Povoado primeira = esquinas.get(0);
+		Povoado ultima = esquinas.get(esquinas.size() - 1);
+		if ((norteSul ? primeira.z() - za : primeira.x() - xa) >= 6) {
+			linha.add(no(nos, vila, xa, za));
+		}
+		linha.addAll(esquinas);
+		if ((norteSul ? zb - ultima.z() : xb - ultima.x()) >= 6) {
+			linha.add(no(nos, vila, xb, zb));
+		}
+		for (int k = 0; k + 1 < linha.size(); k++) {
+			this.ruas.add(Povoados.rua(linha.get(k), linha.get(k + 1)));
+		}
+	}
+
+	/** Os lotes dos dois lados de uma rua, com os prédios. */
+	private void lotes(Povoados povoados, Trecho rua, Map<Povoado, Double> altura, List<Trecho> rodovias, List<int[]> perto,
+			int fundoMaximo, double estadoDaVila, double[] pesos) {
+		Povoado a = rua.a();
+		Povoado b = rua.b();
+		boolean norteSul = a.x() == b.x();
+		int sentido = norteSul ? Integer.signum(b.z() - a.z()) : Integer.signum(b.x() - a.x());
+		int comprimento = (int) Math.round(rua.comprimento());
+		int margemA = this.margem(a, norteSul, fundoMaximo);
+		int margemB = this.margem(b, norteSul, fundoMaximo);
+		for (int lado = -1; lado <= 1; lado += 2) {
+			int t = margemA;
+			for (int indice = 0; t + LOTE_MINIMO <= comprimento - margemB; indice++) {
+				long chave = lado * 7919L + indice * 104729L;
+				int frente = Math.min(LOTE_MINIMO + (int) (povoados.dado(rua.semente(), chave, 301) * 6), comprimento - margemB - t);
+				if (frente < LOTE_MINIMO) {
+					break;
+				}
+				int fundo = 8 + (int) (povoados.dado(rua.semente(), chave, 302) * (fundoMaximo - 7));
+				int[] r = norteSul
+						? retangulo(a.x() + lado * RECUO, a.x() + lado * (RECUO + fundo - 1), a.z() + sentido * t, a.z() + sentido * (t + frente - 1))
+						: retangulo(a.x() + sentido * t, a.x() + sentido * (t + frente - 1), a.z() + lado * RECUO, a.z() + lado * (RECUO + fundo - 1));
+				if (this.cabe(r, rodovias, perto)) {
+					double meio = t + frente / 2.0;
+					double h = altura.get(a) + (altura.get(b) - altura.get(a)) * meio / rua.comprimento();
+					Frente fachada = norteSul ? (lado > 0 ? Frente.OESTE : Frente.LESTE) : (lado > 0 ? Frente.NORTE : Frente.SUL);
+					Predio p = this.predio(povoados, rua.semente() ^ chave, r, (int) Math.floor(h) + 1, fachada, estadoDaVila, pesos);
+					if (p != null) {
+						this.predios.add(p);
+					}
+				}
+				t += frente + 1 + (int) (povoados.dado(rua.semente(), chave, 303) * 2);
+			}
+		}
+	}
+
+	/** Quantos blocos deixar livres na ponta da rua: a outra rua, a praça ou o canto (que fica com a norte-sul). */
+	private int margem(Povoado no, boolean norteSul, int fundoMaximo) {
+		if (no.equals(this.vila)) {
+			return PRACA + 2;
+		}
+		boolean esquina = this.ruas.stream().anyMatch(r -> (r.a().equals(no) || r.b().equals(no)) && (r.a().x() == r.b().x()) != norteSul);
+		if (!esquina) {
+			return 2;
+		}
+		return norteSul ? MEIA_RUA + 2 : RECUO + fundoMaximo + 1;
+	}
+
+	private static int[] retangulo(int xa, int xb, int za, int zb) {
+		return new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb)};
+	}
+
+	/** O lote cabe: dentro do círculo, longe da praça, das rodovias e dos outros lotes. */
+	private boolean cabe(int[] r, List<Trecho> rodovias, List<int[]> perto) {
+		int cx = this.vila.x();
+		int cz = this.vila.z();
+		double limite = this.vila.raio() - 2;
+		for (int[] canto : new int[][] {{r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
+			if (Math.hypot(canto[0] - cx, canto[1] - cz) > limite) {
+				return false;
+			}
+		}
+		if (r[2] >= cx - PRACA - 1 && r[0] <= cx + PRACA + 1 && r[3] >= cz - PRACA - 1 && r[1] <= cz + PRACA + 1) {
+			return false;
+		}
+		for (Predio outro : this.predios) {
+			if (outro.encosta(r[0], r[1], r[2], r[3], 1)) {
+				return false;
+			}
+		}
+		// ⛑ 04/10/2026 — a rua sem saída de uma linha pode terminar dentro dos lotes da rua perpendicular
+		// (PlantaDaVilaTest): o lote não pode encostar na faixa de nenhuma rua (calçada e 1 de quintal).
+		for (Trecho rua : this.ruas) {
+			int folga = MEIA_RUA + 1;
+			int xa = Math.min(rua.a().x(), rua.b().x()) - folga;
+			int xb = Math.max(rua.a().x(), rua.b().x()) + folga;
+			int za = Math.min(rua.a().z(), rua.b().z()) - folga;
+			int zb = Math.max(rua.a().z(), rua.b().z()) + folga;
+			if (r[2] >= xa && r[0] <= xb && r[3] >= za && r[1] <= zb) {
+				return false;
+			}
+		}
+		double mx = (r[0] + r[2]) / 2.0;
+		double mz = (r[1] + r[3]) / 2.0;
+		double[][] pontos = {{r[0], r[1]}, {r[2] + 1, r[1]}, {r[0], r[3] + 1}, {r[2] + 1, r[3] + 1}, {mx, mz}, {mx, r[1]}, {mx, r[3] + 1},
+				{r[0], mz}, {r[2] + 1, mz}};
+		for (int k = 0; k < rodovias.size(); k++) {
+			int[] faixa = perto.get(k);
+			if (faixa == null) {
+				continue;
+			}
+			for (double[] p : pontos) {
+				Povoados.Posicao pos = Povoados.posicao(rodovias.get(k), p[0], p[1], faixa[0], faixa[1]);
+				if (pos != null && Math.abs(pos.lado()) < MEIA_RUA + 0.5 + 3) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** O prédio do lote (ou null, lote vazio): mais cheio e mais alto perto do centro. */
+	private Predio predio(Povoados povoados, long semente, int[] r, int piso, Frente fachada, double estadoDaVila, double[] pesos) {
+		double distancia = Math.hypot((r[0] + r[2]) / 2.0 - this.vila.x(), (r[1] + r[3]) / 2.0 - this.vila.z()) / this.vila.raio();
+		double sorteio = povoados.dado(semente, 1, 311);
+		double tipo = povoados.dado(semente, 2, 311);
+		// ⛑ 04/10/2026 — com ±0,2 em volta do estado da vila, quase nenhum prédio ficou com telhado (1a
+		// rodada do m3b-vilas, vista de cima). Agora a variação é maior, e 12% sobram quase inteiros.
+		double estado = povoados.dado(semente, 7, 311) < 0.12 ? 0.9 + 0.07 * povoados.dado(semente, 8, 311)
+				: Math.max(0.1, Math.min(0.95, estadoDaVila + 0.6 * (povoados.dado(semente, 3, 311) - 0.5)));
+		Estilo estilo = estilo(pesos, povoados.dado(semente, 4, 311));
+		if (sorteio >= 0.88 - 0.35 * distancia) {
+			return povoados.dado(semente, 5, 311) < 0.35 ? new Predio(Tipo.MURO, r[0], r[1], r[2], r[3], 0, piso, estilo, fachada, estado, semente)
+					: null;
+		}
+		Tipo escolhido;
+		if (distancia < 0.4) {
+			escolhido = tipo < 0.45 ? Tipo.SOBRADO : tipo < 0.8 ? Tipo.CASA : Tipo.ESQUELETO;
+		} else if (distancia < 0.75) {
+			escolhido = tipo < 0.6 ? Tipo.CASA : tipo < 0.85 ? Tipo.SOBRADO : Tipo.ESQUELETO;
+		} else {
+			escolhido = tipo < 0.75 ? Tipo.CASA : tipo < 0.9 ? Tipo.ESQUELETO : Tipo.SOBRADO;
+		}
+		double andares = povoados.dado(semente, 6, 311);
+		int n = switch (escolhido) {
+			case CASA -> andares < 0.35 ? 2 : 1;
+			case SOBRADO -> 2 + (int) (andares * 3);
+			default -> 2 + (int) (andares * 4);
+		};
+		return new Predio(escolhido, r[0], r[1], r[2], r[3], n, piso, estilo, fachada, estado, semente);
+	}
+
+	/** O estilo sorteado pelos pesos (na ordem de Estilo.values()). */
+	static Estilo estilo(double[] pesos, double sorteio) {
+		double total = 0;
+		for (double p : pesos) {
+			total += p;
+		}
+		double soma = 0;
+		Estilo[] estilos = Estilo.values();
+		for (int i = 0; i < estilos.length; i++) {
+			soma += pesos[i] / total;
+			if (sorteio < soma) {
+				return estilos[i];
+			}
+		}
+		return estilos[estilos.length - 1];
+	}
+
+	/** Para cada rodovia, os pontos dela perto da vila (ou null), para as contas de distância. */
+	static List<int[]> indicesPerto(List<Trecho> rodovias, int cx, int cz, int raio) {
+		List<int[]> perto = new ArrayList<>();
+		for (Trecho t : rodovias) {
+			perto.add(Povoados.indicesPerto(t, cx - raio, cz - raio, cx + raio, cz + raio, 16));
+		}
+		return perto;
+	}
+}

@@ -11,5 +11,13 @@
   "block.devilsden_ruinas.concreto": "Concreto",
   "block.devilsden_ruinas.concreto_rachado": "Concreto Rachado",
   "block.devilsden_ruinas.poste": "Poste",
-  "block.devilsden_ruinas.luminaria": "Luminária Apagada"
+  "block.devilsden_ruinas.luminaria": "Luminária Apagada",
+  "block.devilsden_ruinas.reboco": "Reboco",
+  "block.devilsden_ruinas.reboco_rachado": "Reboco Rachado",
+  "block.devilsden_ruinas.tijolo_queimado": "Tijolo Queimado",
+  "block.devilsden_ruinas.entulho": "Entulho",
+  "block.devilsden_ruinas.laje_de_entulho": "Laje de Entulho",
+  "block.devilsden_ruinas.vidro_quebrado": "Vidro Quebrado",
+  "block.devilsden_ruinas.calcada": "Calçada",
+  "block.devilsden_ruinas.laje_de_calcada": "Laje de Calçada"
 }

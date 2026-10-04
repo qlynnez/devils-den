@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.function.Predicate;
 
 import com.devilsden.dev.mapa.AmostraBiomas;
+import com.devilsden.dev.mapa.MapaPlanta;
 import com.devilsden.dev.mapa.MapaPovoados;
 import com.devilsden.dev.mapa.TarefaMapa;
 import com.devilsden.ruinas.estrada.Desgaste;
@@ -60,7 +61,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * /dd erupcao &lt;raio&gt; · /dd erupcao_vulcao        força a erupção de uma cratera perto, ou da caldeira
  * </pre>
  * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
- * ir_estrada, ir_povoado) estão em docs/arquitetura/05-ferramentas-de-teste.md.
+ * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -123,6 +124,9 @@ public final class ComandosDev {
 								.then(Commands.argument("passo", IntegerArgumentType.integer(4, 256))
 										.then(Commands.argument("nome", StringArgumentType.word())
 												.executes(ComandosDev::povoados)))))
+				.then(Commands.literal("planta")
+						.then(Commands.argument("nome", StringArgumentType.word())
+								.executes(ComandosDev::planta)))
 				.then(Commands.literal("ir_estrada")
 						.then(Commands.argument("alvo", StringArgumentType.word())
 								.then(Commands.argument("vista", StringArgumentType.word())
@@ -508,13 +512,28 @@ public final class ComandosDev {
 		}
 	}
 
+	/** A planta da vila mais perto (MapaPlanta), sem gerar terreno. */
+	private static int planta(CommandContext<CommandSourceStack> ctx) {
+		CommandSourceStack fonte = ctx.getSource();
+		try {
+			String resumo = MapaPlanta.executar(fonte, StringArgumentType.getString(ctx, "nome"));
+			DevilsDenDev.LOGGER.info(resumo);
+			fonte.sendSuccess(() -> Component.literal(resumo), false);
+			return 1;
+		} catch (Exception e) {
+			DevilsDenDev.LOGGER.error("[dd] planta falhou", e);
+			fonte.sendFailure(Component.literal("[dd] planta falhou: " + e));
+			return 0;
+		}
+	}
+
 	/** Um ponto de rodovia candidato a foto: o trecho, a estação e a distância até quem chamou. */
 	private record PontoDeEstrada(Trecho trecho, double estacao, double distancia) {
 	}
 
 	/**
 	 * Põe a câmera numa rodovia, no ponto mais perto de quem chamou que sirva ao ALVO:
-	 * qualquer · ponte (o asfalto mais de 7 blocos acima do chão cru) · corte (o chão cru mais de 5
+	 * qualquer · rua (uma rua de vila, a até 400 blocos) · ponte (o asfalto mais de 7 blocos acima do chão cru) · corte (o chão cru mais de 5
 	 * acima) · aterro (de 2,5 a 4,5 acima) · destruida (logo antes de um trecho destruído) · coberta
 	 * (o meio de um trecho coberto) · ou o nome de um bioma (deserto_queimado, ermo_de_pedra…).
 	 * VISTA frente: a câmera fica DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela.
@@ -533,8 +552,13 @@ public final class ComandosDev {
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		java.util.List<PontoDeEstrada> pontos = new java.util.ArrayList<>();
-		for (Trecho t : rodovias.povoados().trechosPerto(px - 6000, pz - 6000, px + 6000, pz + 6000, 0)) {
-			for (double s = 150; s < t.comprimento() - 150; s += 8) {
+		// "rua": as ruas das vilas a até 400 blocos; o resto: as rodovias a até 6 km, longe dos povoados
+		java.util.List<Trecho> candidatos = alvo.equals("rua")
+				? rodovias.trechosPerto(px - 400, pz - 400, px + 400, pz + 400).stream().filter(Trecho::rua).toList()
+				: rodovias.povoados().trechosPerto(px - 6000, pz - 6000, px + 6000, pz + 6000, 0);
+		for (Trecho t : candidatos) {
+			double pontas = t.rua() ? 8 : 150;
+			for (double s = pontas; s < t.comprimento() - pontas; s += t.rua() ? 4 : 8) {
 				double[] p = Povoados.pontoNaEstacao(t, s);
 				pontos.add(new PontoDeEstrada(t, s, Math.hypot(p[0] - px, p[1] - pz)));
 			}
@@ -546,7 +570,7 @@ public final class ComandosDev {
 			Trecho t = ponto.trecho();
 			double s = ponto.estacao();
 			boolean serve = switch (alvo) {
-				case "qualquer" -> true;
+				case "qualquer", "rua" -> true;
 				case "ponte" -> greide.altura(t, s) - greide.chaoNoMeio(t, s) > 7 && !desgaste.destruido(t, s);
 				case "corte" -> greide.chaoNoMeio(t, s) - greide.altura(t, s) > 5 && !desgaste.destruido(t, s);
 				case "aterro" -> {

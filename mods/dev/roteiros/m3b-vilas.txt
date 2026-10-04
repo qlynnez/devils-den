@@ -1,0 +1,51 @@
+# M3b, as vilas e as ruínas (04/10/2026): a planta da vila mais perto (sem gerar terreno), a vila de
+# cima e de lado, as ruas com calçada, o mapa da vila com a contagem dos blocos, e ruínas soltas.
+# Mundo novo a cada rodada: os chunks de um mundo antigo não mudam quando o código muda.
+mundo teste_m3e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd planta m3b_planta
+sincronizar 600
+comando dd ir_povoado vila 110 0 90
+sincronizar 2000
+esperar 600
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+esperar 40
+foto m3b_vila_de_cima
+comando dd ir_povoado vila 35 0 40
+sincronizar 2000
+esperar 300
+foto m3b_vila_de_lado
+comando dd ir_estrada rua frente 10 3 10
+sincronizar 2000
+esperar 300
+foto m3b_rua
+comando dd ir_estrada rua lado 14 6 20
+sincronizar 2000
+esperar 300
+foto m3b_rua_de_lado
+comando dd ir_estrada rua frente 12 2 3
+sincronizar 2000
+esperar 200
+foto m3b_rua_olhos
+comando dd ir_bloco devilsden_ruinas:vidro_quebrado 6 2 200 12
+sincronizar 2000
+esperar 200
+foto m3b_janela
+comando dd ir_bloco devilsden_ruinas:vidro_quebrado 6 3 20 15
+sincronizar 2000
+esperar 200
+foto m3b_janela_2
+comando dd mapa 160 m3b_mapa_vila
+aguardar_arquivo saida/m3b_mapa_vila/PRONTO 3000
+comando dd ir_povoado ruina 14 0 35
+sincronizar 2000
+esperar 400
+foto m3b_ruina
+comando dd ir_povoado ruina 6 135 20
+sincronizar 2000
+esperar 200
+foto m3b_ruina_2
+sair

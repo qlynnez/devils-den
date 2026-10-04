@@ -8,6 +8,7 @@ import java.util.Set;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.cidade.Construcao;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -44,10 +45,16 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Nos trechos destruídos, a pista some e sobra entulho; na ponte, sobra o vão e os pilares.
  * Os postes ficam no acostamento, a cada ESPACO_POSTE blocos, alternando o lado.
  * Nada fica "voando": todo bloco solto (entulho, poste caído) é posto em cima de chão firme.
+ *
+ * A RUA de vila (M3b) usa o mesmo caminho, mais estreita: 5 blocos de asfalto, sem faixa, e no lugar
+ * do acostamento a CALÇADA de 2 blocos, meio bloco acima da rua (o meio-fio); postes a cada 20.
+ * Depois das estradas, o mesmo chunk recebe os prédios das vilas e das ruínas (Construcao).
  */
 public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/** Meia largura da pista: 7 blocos de asfalto. */
 	static final double MEIA_PISTA = 3.5;
+	/** Na rua de vila: 5 blocos de asfalto. */
+	static final double MEIA_PISTA_RUA = 2.5;
 	/** Até aqui é acostamento: 1 bloco de cada lado. */
 	static final double BORDA = 4.5;
 	/** A rampa de cada lado (do aterro e do corte) vai até esta distância da borda. */
@@ -60,6 +67,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	static final double RAIO_DO_PILAR = 0.85;
 	/** Um poste a cada ESPACO_POSTE blocos, alternando o lado; inteiros, ALTURA_POSTE blocos. */
 	static final double ESPACO_POSTE = 36;
+	static final double ESPACO_POSTE_RUA = 20;
 	static final int ALTURA_POSTE = 6;
 
 	/** O que a estrada sabe de uma coluna: o trecho mais perto, a estação, o lado e a altura do asfalto. */
@@ -78,21 +86,21 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		int z0 = chunk.getMinBlockZ();
 		Rodovias rodovias = Rodovias.de(level.getLevel());
 		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
-		if (trechos.isEmpty()) {
-			return false;
-		}
-		Coluna[] colunas = colunas(rodovias, trechos, x0, z0);
 		boolean fez = false;
-		for (int i = 0; i < 256; i++) {
-			if (colunas[i] != null) {
-				construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i]);
-				fez = true;
+		if (!trechos.isEmpty()) {
+			Coluna[] colunas = colunas(rodovias, trechos, x0, z0);
+			for (int i = 0; i < 256; i++) {
+				if (colunas[i] != null) {
+					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i]);
+					fez = true;
+				}
+			}
+			if (fez) {
+				postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
 			}
 		}
-		if (fez) {
-			postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
-		}
-		return fez;
+		// depois das estradas, os prédios das vilas e das ruínas
+		return Construcao.construir(level, x0, z0, rodovias) || fez;
 	}
 
 	/** Para cada coluna do chunk (índice lz * 16 + lx), a rodovia mais perto, se estiver a até BORDA + TALUDE. */
@@ -129,6 +137,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		double a = Math.abs(c.lado());
+		double meiaPista = c.trecho().rua() ? MEIA_PISTA_RUA : MEIA_PISTA;
 		int h = (int) Math.floor(c.altura());
 		boolean meioBloco = c.altura() - h >= 0.5;
 		int chao = chao(level, pos, x, z);
@@ -160,8 +169,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		limparAcima(level, pos, x, h + 1, z);
 		if (destruido) {
 			entulho(level, pos, x, z, h, piso, d);
-		} else if (a < MEIA_PISTA) {
-			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c);
+		} else if (a < meiaPista) {
+			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
 			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
 			// a mureta da ponte: um bloco de altura, com falhas
@@ -169,13 +178,32 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			if (r > 0.3) {
 				colocar(level, pos.set(x, h + 1, z), r > 0.55 ? BlocosRuinas.CONCRETO : BlocosRuinas.CONCRETO_RACHADO);
 			}
+		} else if (c.trecho().rua()) {
+			calcada(level, pos, x, z, h, meioBloco, piso, d);
 		} else {
 			colocar(level, pos.set(x, h, z), piso.acostamento);
 		}
 	}
 
+	/**
+	 * A calçada da rua de vila: meio bloco acima da rua (o meio-fio). Na rua com laje (meio bloco), a
+	 * calçada é um bloco inteiro a mais. Algumas placas sumiram (fica o chão) ou quebraram (fica a base).
+	 */
+	private static void calcada(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, Piso piso,
+			Desgaste d) {
+		double r = d.ruido(x, z, 2.0, 14);
+		if (r < 0.12) {
+			colocar(level, pos.set(x, h, z), piso.cobertura);
+			return;
+		}
+		colocar(level, pos.set(x, h, z), BlocosRuinas.CALCADA);
+		if (r >= 0.2) {
+			colocar(level, pos.set(x, h + 1, z), meioBloco ? BlocosRuinas.CALCADA : BlocosRuinas.LAJE_DE_CALCADA);
+		}
+	}
+
 	private static void pista(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, boolean ponte,
-			Piso piso, Desgaste d, Coluna c) {
+			Piso piso, Desgaste d, Coluna c, double meiaPista) {
 		double cobre = d.cobertura(c.trecho(), c.estacao());
 		if (cobre > 0 && d.ruido(x, z, 2.0, 7) < cobre) {
 			colocar(level, pos.set(x, h, z), piso.cobertura);
@@ -188,7 +216,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			colocar(level, pos.set(x, h, z), piso.buraco);
 			return;
 		}
-		if (Math.abs(c.lado()) > MEIA_PISTA - 0.9 && d.ruido(x, z, 3.0, 9) < 0.3) {
+		if (Math.abs(c.lado()) > meiaPista - 0.9 && d.ruido(x, z, 3.0, 9) < 0.3) {
 			// a borda esfarelada: o asfalto quebrou e ficou o chão (na ponte, o concreto)
 			colocar(level, pos.set(x, h, z), ponte ? BlocosRuinas.CONCRETO_RACHADO : piso.acostamento);
 			return;
@@ -271,9 +299,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			if (menor > maior) {
 				continue;
 			}
-			for (long k = (long) Math.floor(menor / ESPACO_POSTE) - 1; k <= (long) Math.ceil(maior / ESPACO_POSTE); k++) {
-				double s = k * ESPACO_POSTE + ESPACO_POSTE / 2;
-				if (s < Desgaste.INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - Desgaste.INTEIRA_PERTO_DO_POVOADO || d.destruido(t, s)) {
+			double espaco = t.rua() ? ESPACO_POSTE_RUA : ESPACO_POSTE;
+			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
+			for (long k = (long) Math.floor(menor / espaco) - 1; k <= (long) Math.ceil(maior / espaco); k++) {
+				double s = k * espaco + espaco / 2;
+				if (s < pontas || s > t.comprimento() - pontas || d.destruido(t, s)) {
 					continue;
 				}
 				int lado = (k & 1) == 0 ? 1 : -1;
@@ -346,7 +376,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * O topo do chão firme da coluna: desce do bloco mais alto pulando o ar, os líquidos, as plantas,
 	 * os troncos e o que a própria estrada pôs (poste, luminária).
 	 */
-	static int chao(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+	public static int chao(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
 		int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
 		while (y > level.getMinBuildHeight()) {
 			BlockState s = level.getBlockState(pos.set(x, y, z));
@@ -362,7 +392,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * Tira tudo da coluna de y0 para cima (morro, árvore, arbusto), menos o que a estrada pôs. Se cortar
 	 * um tronco, derruba o resto da árvore (derrubar).
 	 */
-	private static void limparAcima(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y0, int z) {
+	public static void limparAcima(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y0, int z) {
 		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
 		List<BlockPos> troncos = null;
 		for (int y = y0; y < topo; y++) {

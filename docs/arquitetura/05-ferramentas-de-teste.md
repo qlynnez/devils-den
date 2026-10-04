@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 04/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -81,6 +81,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m2-ajustes.txt | os ajustes do dono no M2: o céu fechado dos raios secos e a tempestade vista de dentro da caixa de vidro |
 | m3a-estradas.txt | o M3a: o mapa dos povoados em 32×32 km, a estrada em cada bioma, ponte, corte, trecho destruído e coberto, de cima e no centro de uma vila |
 | m3a-postes.txt | um poste inteiro de perto (`/dd ir_bloco` na luminária), no mundo do m3a-estradas |
+| m3b-vilas.txt | o M3b: a planta da vila mais perto, a vila de cima e de lado, as ruas com calçada, o mapa da vila com a contagem e ruínas soltas |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -132,12 +133,18 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   ao ALVO:
   - `qualquer`, `ponte`, `corte`, `aterro`, `destruida`, `coberta`, ou o nome de um bioma
     (`deserto_queimado`, `ermo_de_pedra`…);
+  - `rua`: uma rua de vila (M3b), a até 400 blocos;
   - VISTA `frente`: DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela;
   - VISTA `lado`: DISTANCIA blocos para o lado, olhando para a estrada;
   - ALTURA conta a partir do asfalto. O log escreve onde foi ("[dd] estrada (ALVO) em (x, z)…").
   ⚠ O alvo `ponte` mede o terreno cru: as pontes sobre crateras e ravinas não entram na busca.
 - `/dd ir_povoado TIPO ALTURA YAW PITCH`: voa até o centro do povoado mais perto do TIPO (`vila`,
   `metropole` ou `ruina`), com a câmera do ir_bloco.
+- `/dd planta NOME` (desde o M3b): a planta da vila mais perto, sem gerar terreno, em
+  `saida/NOME/`:
+  - `planta.png`, 2 pixels por bloco: as ruas com a calçada, a praça, os lotes pintados pelo tipo de
+    prédio (casa, sobrado, esqueleto, muro), as explosões em vermelho e as rodovias em preto;
+  - `planta.json`, quantos prédios de cada tipo e de cada estilo.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

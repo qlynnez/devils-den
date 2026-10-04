@@ -27,7 +27,8 @@ import java.util.function.BiPredicate;
  * agente, para o dono ajustar pelo mapa e pelas fotos.
  */
 public final class Povoados {
-	public enum Tipo { RUINA, VILA, METROPOLE }
+	/** CRUZAMENTO é a esquina (ou o fim) de uma rua dentro da vila: não é povoado, mas tem altura própria. */
+	public enum Tipo { RUINA, VILA, METROPOLE, CRUZAMENTO }
 
 	public record Povoado(Tipo tipo, int x, int z, int raio, long semente) {
 		public double distancia(double px, double pz) {
@@ -37,8 +38,11 @@ public final class Povoados {
 		}
 	}
 
-	/** Uma rodovia entre dois povoados: a curva já desenhada, ponto a ponto. */
-	public record Trecho(Povoado a, Povoado b, long semente, double[] xs, double[] zs, double[] s) {
+	/**
+	 * Uma rodovia entre dois povoados (ou uma RUA de vila entre duas esquinas): a curva já desenhada,
+	 * ponto a ponto. A rua é mais estreita, tem calçada e não tem faixa (Estrada).
+	 */
+	public record Trecho(Povoado a, Povoado b, long semente, double[] xs, double[] zs, double[] s, boolean rua) {
 		public double comprimento() {
 			return this.s[this.s.length - 1];
 		}
@@ -308,7 +312,29 @@ public final class Povoados {
 				s[i] = s[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]);
 			}
 		}
-		return new Trecho(a, b, semente, xs, zs, s);
+		return new Trecho(a, b, semente, xs, zs, s, false);
+	}
+
+	/**
+	 * Uma rua reta de vila, da esquina a até a esquina b, com pontos a cada PASSO blocos. A linha passa
+	 * pelo MEIO dos blocos (x + 0,5): assim a pista de 5 blocos fica centrada na coluna da esquina.
+	 */
+	public static Trecho rua(Povoado a, Povoado b) {
+		long semente = mistura(a.semente() ^ mistura(b.semente() + 0x5EED_2B1AL));
+		double dx = b.x() - a.x();
+		double dz = b.z() - a.z();
+		double comprimento = Math.sqrt(dx * dx + dz * dz);
+		int n = Math.max(2, (int) Math.ceil(comprimento / PASSO) + 1);
+		double[] xs = new double[n];
+		double[] zs = new double[n];
+		double[] s = new double[n];
+		for (int i = 0; i < n; i++) {
+			double t = (double) i / (n - 1);
+			xs[i] = a.x() + 0.5 + dx * t;
+			zs[i] = a.z() + 0.5 + dz * t;
+			s[i] = comprimento * t;
+		}
+		return new Trecho(a, b, semente, xs, zs, s, true);
 	}
 
 	/**
