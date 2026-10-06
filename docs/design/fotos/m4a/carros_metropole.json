@@ -1,0 +1,40 @@
+{
+  "centro": {
+    "z": -4573,
+    "x": -2720
+  },
+  "raio": 600,
+  "carros": 434,
+  "por_via": {
+    "avenida": 171,
+    "estacionamento": 5,
+    "mercado": 2,
+    "posto": 2,
+    "rodovia": 3,
+    "rua": 250,
+    "shopping": 1
+  },
+  "por_tipo": {
+    "hatch": 141,
+    "picape": 86,
+    "seda": 144,
+    "van": 63
+  },
+  "como_estao": {
+    "capotados": 16,
+    "batidos": 35,
+    "em_engarrafamento": 1,
+    "so_os_aros": 70,
+    "sem_rodas": 69,
+    "porta_aberta": 39,
+    "porta_faltando": 34,
+    "vidro_inteiro": 167,
+    "vidro_trincado": 162,
+    "sem_vidro": 105,
+    "sem_ferrugem": 0,
+    "ferrugem_1": 137,
+    "ferrugem_2": 173,
+    "ferrugem_3": 124,
+    "na_laje": 197
+  }
+}

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -80,6 +81,19 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	static final double ESPACO_ARVORE = 12;
 	static final int ALTURA_POSTE = 6;
 
+	/**
+	 * Quem constrói no chunk depois das estradas e dos prédios (o mod dos carros, M4). Um gancho em vez de
+	 * outra feature: assim a ordem é sempre a mesma em todos os biomas (estrada, prédio, o resto).
+	 */
+	@FunctionalInterface
+	public interface DepoisDasRuinas {
+		/** Constrói o que é seu nas colunas do chunk de canto (x0, z0); diz se pôs algo. */
+		boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias);
+	}
+
+	/** Os ganchos de DepoisDasRuinas, na ordem em que os mods se inscreveram. */
+	public static final List<DepoisDasRuinas> DEPOIS = new CopyOnWriteArrayList<>();
+
 	/** O que a estrada sabe de uma coluna: o trecho mais perto, a estação, o lado e a altura do asfalto. */
 	record Coluna(Trecho trecho, double estacao, double lado, double altura) {
 	}
@@ -110,8 +124,12 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
 			}
 		}
-		// depois das estradas, os prédios das vilas e das ruínas
-		return Construcao.construir(level, x0, z0, rodovias) || fez;
+		// depois das estradas, os prédios das vilas e das ruínas; depois, o que os outros mods pediram (os carros)
+		fez = Construcao.construir(level, x0, z0, rodovias) || fez;
+		for (DepoisDasRuinas depois : DEPOIS) {
+			fez = depois.construir(level, x0, z0, rodovias) || fez;
+		}
+		return fez;
 	}
 
 	/**

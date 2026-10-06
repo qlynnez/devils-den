@@ -1,0 +1,138 @@
+# M4a, os carros abandonados (proposta do agente, 06/10/2026): os carros nas rodovias, nas ruas, nas
+# avenidas, nos estacionamentos e nos postos. De perto, cada tipo; o engarrafamento, o capotado, a
+# porta e o porta-malas abertos, o sem pneus (nos aros), o sem rodas, o batido e o da subida. Antes, a
+# contagem dos carros em volta da vila e da metrópole, em saida/m4a_*. Cada ir_carro parte do centro da
+# vila (ou da metrópole): o índice conta do mais perto de lá.
+# O carro só nasce no chunk gerado depois do mod: o mundo teste_m4b foi criado pela 2ª passada (o
+# teste_m4a, da 1ª, não tem os carros dos lotes). As texturas e os modelos são do cliente: o mesmo mundo
+# serve depois de mudá-los. A vila e a metrópole vão por coordenada (o mundo guarda onde o jogador
+# parou, e o ir_povoado acharia outra vila).
+# ⛑ O que as passadas acharam:
+# - 1ª: as portas abriam para dentro da cabine (sumiam); um carro da avenida ficou na praça do centro;
+# - 2ª: o totem do posto, o entulho de um prédio e um poste taparam fotos; o vidro trincado parecia
+#   camuflagem; a porta aberta ficou do lado de lá do carro (a vista "aberta" vai para o lado dela);
+# - 3ª e retoque: a lateral cobria a roda inteira (o aro nem aparecia): entraram os arcos das rodas.
+mundo teste_m4b 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -1625 -5331 90 0 90
+sincronizar 2000
+comando dd carros 1500 m4a_carros_vila
+comando dd ir_carro fila 0 tras 14 5
+sincronizar 3000
+esperar 200
+foto m4a_engarrafamento
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro hatch 0 diagonal 6 2
+sincronizar 3000
+esperar 200
+foto m4a_hatch
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro seda 0 diagonal 6 2
+sincronizar 3000
+esperar 200
+foto m4a_seda
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro picape 0 diagonal 7 2
+sincronizar 3000
+esperar 200
+foto m4a_picape
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro van 0 diagonal 7 2
+sincronizar 3000
+esperar 200
+foto m4a_van
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro capotado 0 diagonal 7 2
+sincronizar 3000
+esperar 200
+foto m4a_capotado
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro porta 1 aberta 6 2
+sincronizar 3000
+esperar 200
+foto m4a_porta
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro porta_malas 0 tras 6 2
+sincronizar 3000
+esperar 200
+foto m4a_porta_malas
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro aro 0 esquerda 4 1
+sincronizar 3000
+esperar 200
+foto m4a_aro
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro aro 2 esquerda 4 1
+sincronizar 3000
+esperar 200
+foto m4a_aro_b
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro sem_rodas 0 esquerda 6 1
+sincronizar 3000
+esperar 200
+foto m4a_sem_rodas
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro batido 0 diagonal 9 4
+sincronizar 3000
+esperar 200
+foto m4a_batido
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro inclinado 1 esquerda 7 2
+sincronizar 3000
+esperar 200
+foto m4a_subida
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro rua 0 diagonal 9 4
+sincronizar 3000
+esperar 200
+foto m4a_rua
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro posto 0 diagonal_direita 8 4
+sincronizar 3000
+esperar 200
+foto m4a_posto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+esperar 100
+comando dd carros 600 m4a_carros_metropole
+comando dd ir_carro avenida 0 diagonal 10 5
+sincronizar 3000
+esperar 300
+foto m4a_avenida
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro rua 0 diagonal 9 4
+sincronizar 3000
+esperar 300
+foto m4a_rua_metropole
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro estacionamento 0 cima 0 16
+sincronizar 3000
+esperar 300
+foto m4a_estacionamento
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro estacionamento 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_estacionamento_perto
+sair

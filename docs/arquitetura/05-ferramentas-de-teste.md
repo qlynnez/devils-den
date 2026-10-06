@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 06/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -86,6 +86,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c2-estabelecimentos.txt | o M3c2: a lista dos estabelecimentos em volta da mesma vila, a vila de cima e de lado, cada tipo de estabelecimento na quina (o mais perto, mesmo longe), o shopping por dentro, a escola por trás (a quadra) e as bombas do posto |
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
 | m3d-loot.txt | o M3d: o sorteio de todas as tabelas (2.000 vezes cada) e a contagem dos guardados em volta da vila e da metrópole; em cada tipo de prédio, o guardado mais baixo visto de perto e aberto (a tela do baú com o loot), com a visão noturna |
+| m4a-carros.txt | o M4a, no mundo teste_m4b (a vila e a metrópole por coordenada): a contagem dos carros em volta da vila e da metrópole e cada carro de perto: o engarrafamento, os quatro tipos, o capotado, a porta e o porta-malas abertos, os aros, o sem rodas, o batido, o da subida, a rua, o posto, a avenida, a rua da metrópole e o estacionamento |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -196,6 +197,17 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     número INDICE do TIPO (só os que têm guardado), olhando para ele;
   - `/dd abrir_bau`: abre o guardado do último ir_bau, como o jogador abriria (o jogo sorteia o loot
     na primeira vez); a foto mostra a tela do baú. `/dd fechar` fecha a tela.
+- Os comandos dos carros (desde o M4a, em ComandosCarros; ver [[09-os-carros]]):
+  - `/dd carros RAIO NOME`: os carros a até RAIO blocos, pela conta (sem gerar terreno), em
+    `saida/NOME/carros.json`: por lugar (rodovia, rua, avenida, estacionamento, mercado, shopping,
+    posto), por tipo e como estão (capotados, batidos, em engarrafamento, sem pneus, sem rodas, portas,
+    vidros, ferrugem, na laje);
+  - `/dd ir_carro FILTRO INDICE VISTA DIST ALT`: a câmera a DIST blocos do carro de número INDICE (do
+    mais perto ao mais longe) que passa no FILTRO, ALT blocos acima do chão dele, olhando para o meio
+    dele. FILTRO: qualquer, rodovia, rua, avenida, estacionamento, posto, hatch, seda, picape, van,
+    capotado, fila, batido, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro, inclinado, laje.
+    VISTA: frente, tras, esquerda, direita, diagonal, diagonal_direita, diagonal_tras, cima e aberta (do
+    lado da porta aberta; por trás, se é o porta-malas). Procura a até 400 blocos; das rodovias, a até 6 km.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

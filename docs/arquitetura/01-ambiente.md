@@ -1,6 +1,6 @@
 ---
 title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
-atualizado: 03/10/2026
+atualizado: 06/10/2026
 cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
 ---
 
@@ -101,6 +101,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/gera_terra.py` | escreve todo o JSON de mundo do mod Terra (preset, terreno, relevo, biomas, árvores); `--calibrar` acha os limites dos biomas | ao mexer no mundo ([[06-o-chao-do-mundo]]) |
 | `lab/gera_texturas.py` | gera as texturas 16x16 por código (também as animadas e as camadas dos baldes); `--previa` salva uma prévia ampliada | ao criar ou mudar textura |
 | `lab/gera_loot.py` | gera as tabelas de loot dos baús e barris das ruínas, uma por categoria de prédio (M3d); `--lista` mostra a chance de cada item | ao mexer no loot ([[08-cidades-e-estradas]]) |
+| `lab/gera_carros.py` | gera os carros abandonados (M4a): o modelo de cada tipo no formato do Blockbench (`.bbmodel`) e as texturas (a pintura, os detalhes de cada vidro e os 3 graus de ferrugem); `--previa` salva as texturas lado a lado | ao mexer nos carros ([[09-os-carros]]) |
 | `lab/gera_sons.py` | gera os sons por código (ruído filtrado: vento, rajadas, tremor) e converte para OGG com o ffmpeg | ao criar ou mudar som ([[07-a-atmosfera]]) |
 | `lab/analisa_biomas.py` | mede o tamanho dos biomas como o jogador sente: a cada quantos blocos e segundos o bioma muda andando reto, e quantas manchas se veem da torre | ao mexer no tamanho dos biomas ([[06-o-chao-do-mundo]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |

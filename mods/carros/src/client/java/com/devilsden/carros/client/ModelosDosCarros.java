@@ -1,0 +1,51 @@
+package com.devilsden.carros.client;
+
+import java.io.Reader;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Optional;
+
+import com.devilsden.carros.DevilsDenCarros;
+import com.devilsden.carros.TipoDeCarro;
+import com.google.gson.JsonParser;
+
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
+
+/**
+ * Os modelos dos carros, lidos dos .bbmodel em assets/devilsden_carros/models/carro/ toda vez que o jogo
+ * carrega os recursos (F3+T relê). Um modelo que não abrir fica de fora (o carro dele some) e o log diz.
+ */
+public final class ModelosDosCarros implements SimpleSynchronousResourceReloadListener {
+	private static final Map<TipoDeCarro, ModeloDoCarro> MODELOS = new EnumMap<>(TipoDeCarro.class);
+
+	public static ModeloDoCarro de(TipoDeCarro tipo) {
+		return MODELOS.get(tipo);
+	}
+
+	@Override
+	public ResourceLocation getFabricId() {
+		return DevilsDenCarros.id("modelos_dos_carros");
+	}
+
+	@Override
+	public void onResourceManagerReload(ResourceManager recursos) {
+		MODELOS.clear();
+		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			ResourceLocation id = DevilsDenCarros.id("models/carro/" + tipo.nome() + ".bbmodel");
+			Optional<Resource> recurso = recursos.getResource(id);
+			if (recurso.isEmpty()) {
+				DevilsDenCarros.LOGGER.warn("[{}] não achei o modelo {}", DevilsDenCarros.MOD_ID, id);
+				continue;
+			}
+			try (Reader leitor = recurso.get().openAsReader()) {
+				MODELOS.put(tipo, ModeloDoCarro.ler(JsonParser.parseReader(leitor).getAsJsonObject(), tipo));
+			} catch (Exception e) {
+				DevilsDenCarros.LOGGER.error("[{}] não deu para ler o modelo {}", DevilsDenCarros.MOD_ID, id, e);
+			}
+		}
+		DevilsDenCarros.LOGGER.info("[{}] {} modelos de carro lidos", DevilsDenCarros.MOD_ID, MODELOS.size());
+	}
+}

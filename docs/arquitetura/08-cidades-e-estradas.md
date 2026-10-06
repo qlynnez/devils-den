@@ -98,6 +98,8 @@ asfalto ali:
 - **Os postes:** um a cada 36 blocos, alternando o lado, no acostamento, longe dos povoados. 35%
   inteiros (6 blocos, braço de 2 e a luminária apagada), 25% um toco de 1 a 3, 20% caídos ao longo
   da estrada (só em chão firme) e 20% sumidos.
+- **Depois das estradas e dos prédios,** os ganchos de `Estrada.DEPOIS`: outro mod constrói no mesmo
+  chunk, sempre nesta ordem (desde o M4a, os carros abandonados: [[09-os-carros]]).
 
 ### O asfalto de cada bioma (Piso, tags piso_*)
 | bioma | asfalto | acostamento e talude | aterro | coberto por |
@@ -358,7 +360,9 @@ a até uns 50 blocos (os postos) e, desde o M3c3, as das metrópoles.
 
 ### O loot (Arquiteto.guardar, Construcao.encher, lab/gera_loot.py; M3d)
 O pedido do dono (04/10/2026): "baús com itens comuns do jogo por tipo de prédio, trocados pelos itens
-próprios quando existirem". O resto é proposta do agente.
+próprios quando existirem". O resto é proposta do agente. ⚑ Provisório: o loot passará por um
+overhaul ([[loot-overhaul-futuro]]): sem baús do jogo, só móveis (armários, estantes, gabinetes, mesas,
+bolsas) com os itens exclusivos do modpack; a lógica de onde e quantos é o que fica.
 - **Os guardados** são peças do desenho (BAU, BARRIL em pé, BARRIL_DEITADO), postos no fim do
   estrago: em cima do piso (piso ou laje), com o vão livre em cima, debaixo de um teto até 3 andares
   acima (menos no muro, a ruína aberta), longe da escada e encostados numa parede de verdade (não no
@@ -634,4 +638,4 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram
   fora) e pelas fotos (`/dd ir_predio TIPO 0 quina ...`).
 
-Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

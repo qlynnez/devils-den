@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 04/10/2026
+atualizado: 06/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -13,7 +13,8 @@ Comece aqui:
 - "como vejo o mundo gerado?" → [[05-ferramentas-de-teste]];
 - "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
-- "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]].
+- "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
+- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]].
 
 | documento | responde |
 |---|---|
@@ -25,6 +26,7 @@ Comece aqui:
 | [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água nem minério, o relevo, os 5 biomas, o vulcão, os blocos e líquidos novos, as árvores mortas, o "nenhum mob comum" e o Nether desligado |
 | [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
+| [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
 
 ## Estado em 06/10/2026
 
@@ -39,8 +41,11 @@ Comece aqui:
 - **M3c2 (os estabelecimentos) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
 - **M3c3 (as metrópoles) APROVADO em 06/10/2026, com o ajuste do estrago das torres** (o aço em
   qualquer andar, não em todas, e os prédios desabados de um lado). Ver [[08-cidades-e-estradas]].
-- **M3d (o loot) feito em 06/10/2026, esperando o dono:** baús e barris dentro dos prédios, com itens
-  do jogo por tipo de prédio. Ver [[08-cidades-e-estradas]].
+- **M3d (o loot) APROVADO em 06/10/2026:** baús e barris dentro dos prédios, com itens do jogo por
+  tipo de prédio, provisórios até o overhaul (móveis e itens próprios). Ver [[08-cidades-e-estradas]].
+- **M4 (carros abandonados) em andamento:** o M4a (os carros no mundo: nas rodovias, nas ruas, nas
+  avenidas, nos estacionamentos e nos postos) feito em 06/10/2026, esperando o dono. Ver
+  [[09-os-carros]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

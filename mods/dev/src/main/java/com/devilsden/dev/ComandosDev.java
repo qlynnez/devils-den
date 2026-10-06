@@ -69,7 +69,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * </pre>
  * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
  * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md. Os do loot (M3d: loot,
- * baus, ir_bau, abrir_bau, fechar), em ComandosLoot.
+ * baus, ir_bau, abrir_bau, fechar), em ComandosLoot. Os dos carros (M4a: carros, ir_carro), em ComandosCarros.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -173,6 +173,17 @@ public final class ComandosDev {
 												.executes(ComandosLoot::irBau)))))
 				.then(Commands.literal("abrir_bau").executes(ComandosLoot::abrirBau))
 				.then(Commands.literal("fechar").executes(ComandosLoot::fechar))
+				.then(Commands.literal("carros")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(16, 4000))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(ComandosCarros::carros))))
+				.then(Commands.literal("ir_carro")
+						.then(Commands.argument("filtro", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 500))
+										.then(Commands.argument("vista", StringArgumentType.word())
+												.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 200))
+														.then(Commands.argument("altura", IntegerArgumentType.integer(0, 200))
+																.executes(ComandosCarros::irCarro)))))))
 				.then(Commands.literal("perfil")
 						.then(Commands.argument("x", IntegerArgumentType.integer())
 								.then(Commands.argument("z", IntegerArgumentType.integer())

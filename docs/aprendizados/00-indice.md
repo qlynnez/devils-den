@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **21 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **22 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -37,6 +37,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-icone-pequeno-engana]] | o desenho de 12 pixels lê como outra coisa (o livro virou "88", a sacola virou cadeado): silhueta simples e conferir na prévia ampliada | ÚTIL | jogo |
 | [[a-ligacao-termina-na-primeira-rua]] | a ligação entre povoados desenhada de centro a centro corta a cidade grande: termine-a na primeira rua, vindo de fora, com a rua presa na altura dela | ÚTIL | jogo |
 | [[o-detalhe-de-todos-vira-padrao]] | o detalhe que todos de um tipo têm, no mesmo lugar, vira padrão visível: faça dele uma chance por objeto, com lugar e tamanho sorteados, e meça a variedade | FORTE | jogo |
+| [[o-modelo-invertido-inverte-a-rotacao]] | no modelo de entidade (X e Y invertidos, como os mobs), a rotação das partes também inverte: faça a conta da ponta e confira a peça aberta numa foto | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -68,6 +69,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "vamos fazer um letreiro (símbolo, ícone)" / "o desenho não se entende" / "a textura parece outra coisa" | [[o-icone-pequeno-engana]] |
 | "a rodovia corta a cidade" / "quarteirões vazios em diagonal" / "trilho, linha de energia ou duto entre as cidades" | [[a-ligacao-termina-na-primeira-rua]] |
 | "todas as torres com…" / "todo X tem Y" / "isso está com cara de padrão" | [[o-detalhe-de-todos-vira-padrao]] |
+| "a porta (a tampa, o braço) gira para o lado errado" / "a parte aberta sumiu dentro do modelo" / "vamos animar o porta-malas" | [[o-modelo-invertido-inverte-a-rotacao]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

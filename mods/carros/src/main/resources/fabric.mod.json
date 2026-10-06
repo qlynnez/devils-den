@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_carros",
+	"version": "${version}",
+	"name": "Devils Den: Carros",
+	"description": "Os carros abandonados nas estradas e nas ruas do ermo, enferrujados, com o que sobrou dentro.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.carros.DevilsDenCarros"
+		],
+		"client": [
+			"com.devilsden.carros.client.DevilsDenCarrosClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*",
+		"devilsden_ruinas": "*"
+	}
+}

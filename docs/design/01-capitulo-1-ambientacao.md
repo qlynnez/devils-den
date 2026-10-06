@@ -290,6 +290,12 @@ outras construções que fazem parte da sociedade".
 
 **Para depois:** as explosões e as crateras pelo mapa ficam para a fase delas (o M5).
 
+**O M3d foi aprovado (06/10/2026):** "por enquanto, está ótimo já ter trabalhado na lógica de
+distribuição do loot pelo mapa. Agora, seguimos para o M4". E o **overhaul futuro do loot**, que ele
+pediu para registrar: "os baús comuns do Minecraft deixarão de existir, e no lugar existirão
+armários, estantes, gabinetes, mesas, bolsas etc., e o loot em si será os itens exclusivos do
+modpack".
+
 **O M3c3 foi aprovado com o ajuste (06/10/2026):** "Gostei do ajuste, excelente trabalho. Pode seguir
 para o M3d." As duas perguntas do agente (a frequência dos desabados, perto de 7%, e se as casas, os
 sobrados e os estabelecimentos também desabam de um lado) ficaram sem resposta: tudo fica como está.

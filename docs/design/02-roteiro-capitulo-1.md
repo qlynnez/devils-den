@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 04/10/2026
+atualizado: 06/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -242,8 +242,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - **M3c — Os prédios especiais e as metrópoles:** posto, loja de conveniência, mercado,
     hospital, delegacia, escola e shopping, soltos pelo caminho e nas cidades; prédios altos e
     quebrados nas metrópoles.
-  - **M3d — O loot:** baús com itens comuns por tipo de prédio (feito em 06/10/2026, esperando o
-    dono; o detalhe está mais abaixo, depois do M3c).
+  - **M3d — O loot: APROVADO pelo dono em 06/10/2026** (o detalhe está mais abaixo, depois do M3c).
+    Com ele, o M3 inteiro está aprovado.
 - **Pronto quando:** o dono aprova as fotos de cada passo.
 - **M3a APROVADO pelo dono em 04/10/2026** ("Gostei das estradas, pode seguir para o M3b"), sem
   mudar nenhum número. Como funciona: [[../arquitetura/08-cidades-e-estradas]].
@@ -373,7 +373,11 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       parque num caixote acima da rua): entraram o fim da rodovia na primeira rua e o chão
       aplainado. Os retoques refizeram duas fotos.
 
-### M3d — O loot (feito em 06/10/2026, esperando o dono)
+### M3d — O loot (APROVADO pelo dono em 06/10/2026)
+O dono: "por enquanto, está ótimo já ter trabalhado na lógica de distribuição do loot pelo mapa". O
+loot passará por um **overhaul**: sem os baús do jogo, só móveis (armários, estantes, gabinetes,
+mesas, bolsas) com os itens exclusivos do modpack ([[loot-overhaul-futuro]]). O que fica é a lógica
+de onde e quantos.
 Fotos: `docs/design/fotos/m3d/prancha-m3d.png`. Como funciona: [[../arquitetura/08-cidades-e-estradas]],
 "O loot". Medido: por prédio quase inteiro, a casa tem 0,5 guardado em média e o shopping 6,4; o
 prédio destruído guarda quase metade do inteiro; cada guardado traz de 2 a 5 pilhas (o mercado, mais);
@@ -398,13 +402,41 @@ próprios quando existirem". O resto é **proposta do agente**:
   ferramentas de ferro. **Nunca:** minério, diamante, esmeralda nem ouro em barra
   ([[sem-minerios-por-enquanto]]: o metal vem da sucata, em pedaços).
 
-### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
-- **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao
-  clicar, sucata ao quebrar.
+### Depois do M3 (ordem proposta; o dono seguiu para o M4 em 06/10/2026)
+- **M4 — Carros abandonados (em andamento desde 06/10/2026):** o detalhe está logo abaixo.
 - **M5 — Radiação e crateras:** a mecânica de radiação; crateras raras e gigantes que sobrescrevem
   cidades, com radiação extrema e o melhor loot.
 - **M6 — Estações e temperatura:** o relógio das estações; verão que mata, inverno nuclear com
   neve, a regra do deserto.
 - **M7 — Flora mutante:** plantas mutantes, plantas carnívoras, fungos que se espalham.
+
+### M4 — Carros abandonados (em andamento desde 06/10/2026)
+O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros
+enferrujados e abandonados no meio da estrada; o botão direito abre o porta-malas ou as portas, com
+animação, para procurar o loot; minerar o carro dropa ferro, sucata de metal e outros itens.
+Decoração agora; veículos que andam, no futuro. O resto é **proposta do agente**, em três passos,
+cada um com fotos:
+- **O mod novo `devilsden_carros`** (núcleo, terra, ruínas): os carros sabem onde ficam as estradas
+  pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
+- **M4a — Os carros no mundo:**
+  - os modelos no formato do Blockbench (o arquivo .bbmodel, que o dono pode abrir e mexer), feitos
+    pelo agente por código, e o jogo desenha o carro a partir deles: hatch, sedã, picape e van (e,
+    se couber, o ônibus); as portas e o porta-malas já separados, para a animação do M4b;
+  - nada com cara de padrão ([[nada-com-cara-de-padrao]]): a cor desbotada sorteada, a ferrugem
+    (pouca ou muita), os vidros (inteiros, trincados ou sem), as rodas (com pneu, só o aro ou sem
+    roda, o carro no chão), uma porta faltando, e de vez em quando um capotado;
+  - onde ficam: nas rodovias (sozinhos, tortos no acostamento, e às vezes um engarrafamento de
+    vários), nas ruas das vilas e das metrópoles, nos estacionamentos e nos postos;
+  - o carro ocupa os blocos dele: dá para subir em cima, não dá para atravessar.
+  - **Situação (06/10/2026): feito, esperando o dono** (as fotos em `fotos/m4a/`; como funciona em
+    [[../arquitetura/09-os-carros]]). Entrou tudo do plano menos o ônibus, que fica para depois se o
+    dono quiser. A mais do plano: a porta ou o porta-malas às vezes já abertos (o mesmo desenho que o
+    M4b vai animar), e a sujeira embaixo da lataria. Na pista coberta de areia ou de cascalho, o carro
+    fica enterrado até a metade (a areia juntou em volta).
+- **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
+  com a animação, e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
+  próprios ([[loot-overhaul-futuro]]); uns vazios, já saqueados.
+- **M4c — A sucata:** minerar o carro (com picareta, demora como metal) solta ferro em pedaços, a
+  **sucata de metal** (o primeiro item próprio do modpack) e outros restos (vidro, borracha).
 
 Vizinhos: [[00-capitulos]] · [[01-capitulo-1-ambientacao]]   Origem: [[ambientacao-e-a-base]] · [[fabric-1-20-1]]

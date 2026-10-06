@@ -24,6 +24,7 @@
 		"fabric-api": "*",
 		"devilsden_nucleo": "*",
 		"devilsden_terra": "*",
-		"devilsden_ruinas": "*"
+		"devilsden_ruinas": "*",
+		"devilsden_carros": "*"
 	}
 }
