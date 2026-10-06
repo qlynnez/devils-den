@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **19 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **20 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -33,8 +33,9 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[emendar-somando-a-diferenca]] | para emendar uma altura num valor fixo, some a diferença que vai a zero; misturar achata e depois empina (até 1,69 vez a subida) | ÚTIL | jogo |
 | [[quem-corta-o-terreno-derruba-a-arvore]] | feature que corta o terreno derruba a árvore inteira (os troncos encostados), senão o galho de fora fica voando | ÚTIL | jogo |
 | [[o-que-ficou-solto-desaba]] | desenhe a estrutura inteira, estrague, e no fim derrube o que ficou sem ligação com o chão (busca pelas seis faces); parte vira entulho embaixo | FORTE | jogo |
-| [[a-faixa-que-sobra-mostra-o-morro]] | a faixa entre a rua e o lote que nenhum prédio cobre fica com o chão natural e o talude da rua: no morro, vira monte; encolha o lote só onde a faixa é plana | ÚTIL | jogo |
+| [[a-faixa-que-sobra-mostra-o-morro]] | a faixa entre a rua e o lote que nenhum prédio cobre fica com o chão natural e o talude da rua: no morro, vira monte; encolha o lote só onde a faixa é plana e, na cidade grande, aplaine o chão antes | FORTE | jogo |
 | [[o-icone-pequeno-engana]] | o desenho de 12 pixels lê como outra coisa (o livro virou "88", a sacola virou cadeado): silhueta simples e conferir na prévia ampliada | ÚTIL | jogo |
+| [[a-ligacao-termina-na-primeira-rua]] | a ligação entre povoados desenhada de centro a centro corta a cidade grande: termine-a na primeira rua, vindo de fora, com a rua presa na altura dela | ÚTIL | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -62,8 +63,9 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "a estrada (o terreno) tem de chegar na altura do povoado" / "nivelar o chão em volta do prédio" / "a subida empinou perto da ponta" | [[emendar-somando-a-diferenca]] |
 | "a obra abre espaço no terreno" / "tem bloco solto no ar perto da estrada" / "como limpar o chão para construir?" | [[quem-corta-o-terreno-derruba-a-arvore]] |
 | "vamos explodir (desmoronar) prédios na geração" / "tem pedaço de parede, laje ou viga voando" | [[o-que-ficou-solto-desaba]] |
-| "o prédio grande encolhe para desviar da praça" / "monte de terra na frente do prédio" / "quarteirões da metrópole" | [[a-faixa-que-sobra-mostra-o-morro]] |
+| "o prédio grande encolhe para desviar da praça" / "monte de terra na frente do prédio" / "quarteirões da metrópole" / "a cidade ficou sobre o morro" | [[a-faixa-que-sobra-mostra-o-morro]] |
 | "vamos fazer um letreiro (símbolo, ícone)" / "o desenho não se entende" / "a textura parece outra coisa" | [[o-icone-pequeno-engana]] |
+| "a rodovia corta a cidade" / "quarteirões vazios em diagonal" / "trilho, linha de energia ou duto entre as cidades" | [[a-ligacao-termina-na-primeira-rua]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

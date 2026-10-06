@@ -263,6 +263,8 @@ outras construções que fazem parte da sociedade".
 
 **O M3c1 foi aprovado (06/10/2026):** "Gostei dos prédios, pode seguir para o M3c2".
 
+**O M3c2 foi aprovado (06/10/2026):** "Gostei dos estabelecimentos, pode seguir para o M3c3".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

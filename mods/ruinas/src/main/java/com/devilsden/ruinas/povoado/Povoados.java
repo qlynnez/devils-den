@@ -39,12 +39,42 @@ public final class Povoados {
 	}
 
 	/**
-	 * Uma rodovia entre dois povoados (ou uma RUA de vila entre duas esquinas): a curva já desenhada,
-	 * ponto a ponto. A rua é mais estreita, tem calçada e não tem faixa (Estrada).
+	 * O tipo de via, com as larguras a partir do meio dela (Estrada): até 'meiaPista' é asfalto; até
+	 * 'borda', o acostamento ou a calçada.
 	 */
-	public record Trecho(Povoado a, Povoado b, long semente, double[] xs, double[] zs, double[] s, boolean rua) {
+	public enum Via {
+		/** A rodovia entre os povoados: 7 de asfalto, com a faixa no meio, e 1 de acostamento de cada lado. */
+		RODOVIA(3.5, 4.5),
+		/** A rua de vila (M3b): 5 de asfalto e 2 de calçada de cada lado, meio bloco acima (o meio-fio). */
+		RUA(2.5, 4.5),
+		/**
+		 * A avenida da metrópole (M3c3): o canteiro central de 3 (com as árvores mortas), 4 de asfalto
+		 * de cada lado e 2 de calçada: 15 blocos de uma calçada à outra.
+		 */
+		AVENIDA(5.5, 7.5);
+
+		public final double meiaPista;
+		public final double borda;
+
+		Via(double meiaPista, double borda) {
+			this.meiaPista = meiaPista;
+			this.borda = borda;
+		}
+	}
+
+	/**
+	 * Uma rodovia entre dois povoados (ou uma RUA de vila, ou uma AVENIDA de metrópole, entre duas
+	 * esquinas): a curva já desenhada, ponto a ponto. A rua e a avenida têm calçada e não têm faixa
+	 * (Estrada).
+	 */
+	public record Trecho(Povoado a, Povoado b, long semente, double[] xs, double[] zs, double[] s, Via via) {
 		public double comprimento() {
 			return this.s[this.s.length - 1];
+		}
+
+		/** É rua de povoado (rua de vila ou avenida), e não rodovia? */
+		public boolean rua() {
+			return this.via != Via.RODOVIA;
 		}
 	}
 
@@ -312,7 +342,7 @@ public final class Povoados {
 				s[i] = s[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]);
 			}
 		}
-		return new Trecho(a, b, semente, xs, zs, s, false);
+		return new Trecho(a, b, semente, xs, zs, s, Via.RODOVIA);
 	}
 
 	/**
@@ -320,6 +350,15 @@ public final class Povoados {
 	 * pelo MEIO dos blocos (x + 0,5): assim a pista de 5 blocos fica centrada na coluna da esquina.
 	 */
 	public static Trecho rua(Povoado a, Povoado b) {
+		return reta(a, b, Via.RUA);
+	}
+
+	/** Uma avenida reta de metrópole (M3c3), como a rua, mais larga. */
+	public static Trecho avenida(Povoado a, Povoado b) {
+		return reta(a, b, Via.AVENIDA);
+	}
+
+	private static Trecho reta(Povoado a, Povoado b, Via via) {
 		long semente = mistura(a.semente() ^ mistura(b.semente() + 0x5EED_2B1AL));
 		double dx = b.x() - a.x();
 		double dz = b.z() - a.z();
@@ -334,7 +373,7 @@ public final class Povoados {
 			zs[i] = a.z() + 0.5 + dz * t;
 			s[i] = comprimento * t;
 		}
-		return new Trecho(a, b, semente, xs, zs, s, true);
+		return new Trecho(a, b, semente, xs, zs, s, via);
 	}
 
 	/**

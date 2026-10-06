@@ -303,7 +303,9 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       padrão de janelas, sacadas, chaminé, caixa d'água, ar-condicionado, muro com portão;
     - o estrago: onde o concreto caiu, ficam as vigas de metal e os vergalhões; dentro, entulho;
     - sem bloco voando: o que ficar solto depois do estrago cai e vira entulho no andar de baixo.
-  - **M3c2 — Os estabelecimentos: feito em 06/10/2026, aguardando o dono.** Fotos:
+  - **M3c2 — Os estabelecimentos: APROVADO pelo dono em 06/10/2026** ("Gostei dos estabelecimentos,
+    pode seguir para o M3c3"), sem pedir mudança: os doze tipos, as quantidades e os letreiros só com
+    desenho ficam como propostos. Fotos:
     `docs/design/fotos/m3c2/prancha-m3c2.png`. Como funciona: [[../arquitetura/08-cidades-e-estradas]].
     O que foi feito:
     - doze tipos, cada um com a cara do que era: loja de rua, farmácia, loja de conveniência, posto
@@ -332,7 +334,31 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       [[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]); a 2ª e a 3ª, a escola sem lugar para a
       quadra, o entulho espalhado demais no shopping (agora em montes) e poucos postos. Na prévia das
       texturas, o livro e a sacola liam como outra coisa ([[../aprendizados/o-icone-pequeno-engana]]).
-  - **M3c3 — As metrópoles:** os prédios altos.
+  - **M3c3 — As metrópoles: FEITO em 06/10/2026, esperando o dono.** O pedido do dono: "raramente,
+    colocar metrópoles, cidades grandes" (04/10/2026) e os "prédios altos e quebrados" do M3; o resto
+    é proposta do agente. Fotos: `docs/design/fotos/m3c3/prancha-m3c3.png`, com a planta da metrópole.
+    Como funciona: [[../arquitetura/08-cidades-e-estradas]]. O que foi feito:
+    - a cidade grande em grade, com quarteirões de 46 a 57 blocos, as avenidas largas (a cruz do
+      centro e cada terceira linha, com o canteiro central e as árvores mortas) e a praça grande no
+      cruzamento delas;
+    - do centro para fora: as torres de 10 a 28 andares (com pele de vidro ou janelas em fita, o
+      saguão, o núcleo com a escada e o poço do elevador, às vezes escalonadas ou com heliponto), os
+      edifícios de apartamentos (com sacadas, aparelhos de ar e o térreo de lojas, pilotis ou
+      portaria), depois os sobrados e as casas, e os galpões na borda;
+    - os quarteirões inteiros: torres na praça seca perto do centro, os estabelecimentos grandes do
+      M3c2, parques secos (a fonte vazia, os caminhos, as árvores mortas) e estacionamentos;
+    - o estrago: no alto dos prédios altos, sobra só o esqueleto de aço (o pedido do M3c), e as
+      explosões são mais e mais altas que as das vilas;
+    - o chão da cidade aplainado (as ruas sobem no máximo 1 bloco a cada 12, e o chão entre elas
+      acompanha), e as rodovias que chegam terminam na primeira rua, em vez de cortar a cidade.
+    - Medido: numa metrópole de teste, 202 edifícios e 57 torres (17 delas de 10 andares ou mais no
+      centro); 60 torres do mesmo tamanho, 60 desenhos diferentes; o chão aplainado sem degrau de
+      mais de 1 bloco entre vizinhos. No mundo de teste, a metrópole de raio 485 tem 238 edifícios e
+      64 torres. Na primeira vez que a câmera chega perto dela, o servidor para uns 5 s.
+    - Foram duas rodadas no jogo e uma de retoques. A 1ª achou as rodovias cortando o centro na
+      diagonal até a praça e a cidade sobre o morro (montes de terra entre a calçada e os prédios, o
+      parque num caixote acima da rua): entraram o fim da rodovia na primeira rua e o chão
+      aplainado. Os retoques refizeram duas fotos.
 
 ### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
 - **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao

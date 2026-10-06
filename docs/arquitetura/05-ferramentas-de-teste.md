@@ -85,6 +85,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c1-predios.txt | o M3c1: a mesma vila, as casas e os sobrados de perto, por fora e por dentro (com a escada), um esqueleto com as vigas, uma rua e uma ruína |
 | m3c2-estabelecimentos.txt | o M3c2: a lista dos estabelecimentos em volta da mesma vila, a vila de cima e de lado, cada tipo de estabelecimento na quina (o mais perto, mesmo longe), o shopping por dentro, a escola por trás (a quadra) e as bombas do posto |
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
+| m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -136,7 +137,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   ao ALVO:
   - `qualquer`, `ponte`, `corte`, `aterro`, `destruida`, `coberta`, ou o nome de um bioma
     (`deserto_queimado`, `ermo_de_pedra`…);
-  - `rua`: uma rua de vila (M3b), a até 400 blocos;
+  - `rua`: uma rua de vila (M3b) ou de metrópole, a até 400 blocos;
+  - `avenida`: uma avenida de metrópole (M3c3), a até 400 blocos;
+  - `chegada` (M3c3): 6 blocos antes do fim de uma rodovia que termina numa metrópole a até 1.500
+    blocos, olhando para a cidade;
   - VISTA `frente`: DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela;
   - VISTA `lado`: DISTANCIA blocos para o lado, olhando para a estrada;
   - ALTURA conta a partir do asfalto. O log escreve onde foi ("[dd] estrada (ALVO) em (x, z)…").
@@ -146,7 +150,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - `/dd ir_predio TIPO INDICE VISTA DISTANCIA ALTURA PITCH` (desde o M3c1): põe a câmera no prédio de
   número INDICE (0 é o mais perto de quem chamou) do TIPO: casa, sobrado, esqueleto, muro, praca e,
   desde o M3c2, os estabelecimentos (loja, farmacia, conveniencia, posto, mercado, hospital,
-  delegacia, escola, shopping, igreja, bombeiros, galpao):
+  delegacia, escola, shopping, igreja, bombeiros, galpao); desde o M3c3, torre, edificio,
+  estacionamento e parque:
   - procura nas vilas, nas ruínas (os estabelecimentos soltos) e na beira das rodovias (os postos),
     a até 1.500 blocos; se não achar, a até 4.000 e a 8.000 (⛑ 06/10/2026: na 1ª rodada do M3c2, o
     shopping, o galpão e a conveniência não estavam a 1.500 da vila). A busca longa gera nada, mas a
@@ -158,6 +163,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     pátio da delegacia);
   - VISTA `quina` (M3c2): na diagonal da quina da frente, olhando para o meio do prédio: mostra duas
     fachadas. ⚠ No lote de casa, a quina cai no vizinho: use `fora`;
+  - VISTA `saguao` (M3c3): 5 blocos antes do meio do lote, olhando para o meio: na torre, o saguão e o
+    núcleo com a porta da escada. ⚠ `dentro` na torre cai na parede do núcleo, que fica no meio;
+  - ⚠ o INDICE conta do lugar de quem chamou: dois `ir_predio` seguidos, com índices diferentes, podem
+    cair no mesmo prédio (⛑ 06/10/2026, rodada 1 do M3c3). Volte antes ao mesmo lugar (por exemplo,
+    `/dd ir_povoado metropole 80 0 90`, que põe a câmera em cima do centro);
   - o log escreve o lote, os andares, o estilo, o estado e a fachada.
 - `/dd estabelecimentos RAIO NOME` (desde o M3c2): os estabelecimentos a até RAIO blocos, sem gerar
   terreno, em `saida/NOME/estabelecimentos.json`: o tipo, de onde (`vila`, `solto` ou `rodovia`), o
@@ -165,12 +175,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   que aconteceu com os candidatos a posto até ali (quantos, e por que cada um ficou fora: na ponta
   ou com a estrada destruída, sem lugar do lado, pista inclinada, chão longe do asfalto, perto de
   outra coisa).
-- `/dd planta NOME` (desde o M3b): a planta da vila mais perto, sem gerar terreno, em
+- `/dd planta NOME` (desde o M3b): a planta da vila (ou, desde o M3c3, da metrópole) mais perto, sem
+  gerar terreno, com as avenidas mais largas e o canteiro, em
   `saida/NOME/`:
   - `planta.png`, 2 pixels por bloco: as ruas com a calçada, a praça, os lotes pintados pelo tipo de
     prédio (casa, sobrado, esqueleto, muro e, desde o M3c2, cada estabelecimento com a sua cor), as
-    explosões em vermelho e as rodovias em preto;
+    explosões em vermelho e as rodovias em preto (na metrópole, só até a primeira rua, onde terminam);
   - `planta.json`, quantos prédios de cada tipo e de cada estilo.
+- `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
+  passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
+  ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a
+  metrópole pede, o prédio do lote (o tipo e o piso) e a rua mais perto (a distância e a altura do
+  asfalto). O log diz quantos pontos fora dos lotes e das ruas ficaram com o chão diferente do
+  aplainado. ⛑ 06/10/2026: mostrou que os degraus de terra ao lado de uma avenida eram a subida do
+  morro, e não erro do aplainamento.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

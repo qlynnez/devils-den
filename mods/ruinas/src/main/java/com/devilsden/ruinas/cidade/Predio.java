@@ -24,6 +24,14 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		MURO,
 		/** A praça do centro da vila, onde as rodovias chegam: só o chão de calçada. */
 		PRACA,
+		/** A torre da metrópole (M3c3): 8 a 24 andares de escritório, pele de vidro, o núcleo com a escada e o elevador. */
+		TORRE,
+		/** O prédio de apartamentos da metrópole (M3c3): 4 a 14 andares, sacadas, às vezes pilotis ou lojas no térreo. */
+		EDIFICIO,
+		/** O estacionamento descoberto (M3c3): o asfalto com as vagas, a cerca, a guarita e os postes. */
+		ESTACIONAMENTO,
+		/** O parque seco (M3c3): os caminhos, as árvores mortas, os bancos e a fonte sem água. */
+		PARQUE,
 		/** Os estabelecimentos pequenos (M3c2), num lote de casa: a loja de rua, a farmácia, a loja de conveniência. */
 		LOJA, FARMACIA, CONVENIENCIA,
 		/**

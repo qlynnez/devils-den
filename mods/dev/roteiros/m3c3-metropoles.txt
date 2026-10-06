@@ -1,0 +1,102 @@
+# M3c3, as metrópoles (proposta do agente, 06/10/2026): a metrópole mais perto da vila do m3b, vista de
+# longe (o horizonte dos prédios altos), o centro de cima e de lado, duas torres na quina, a torre por
+# dentro (um andar de cima, o núcleo com a escada), dois edifícios de apartamentos, a avenida saindo da
+# praça e outra subindo o morro, a chegada de uma rodovia na cidade, o parque e o estacionamento. A
+# planta e a lista ficam em saida/m3c3_planta/ e saida/m3c3_lista/.
+# A cidade tem quase 1 km de lado: a foto de longe pede a distância de visão maior e mais tempo.
+# ⛑ Rodada 2 (06/10/2026), mundo novo (o da rodada 1 já tinha a metrópole gerada com o código antigo):
+# - a foto de longe desceu para baixo das nuvens do jogo (Y 192), que na rodada 1 cobriam a cidade;
+# - antes de cada ir_predio, a câmera volta ao centro: o índice conta de onde ela está (na rodada 1,
+#   "torre 0" e "torre 2" caíram no mesmo prédio);
+# - a torre por dentro usa a vista saguao, num andar de cima e com a visão noturna (com "dentro", a
+#   câmera caiu na parede do núcleo; sem a visão noturna, o saguão saiu preto);
+# - o 2º edifício é o de índice 1: com o 5, a câmera da quina caiu dentro do vizinho.
+mundo teste_m3m 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+comando dd ir_povoado metropole 60 0 10
+sincronizar 4000
+comando dd planta m3c3_planta
+comando dd estabelecimentos 700 m3c3_lista
+sincronizar 6000
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+esperar 3600
+foto m3c3_horizonte
+distancia 16
+comando dd ir_povoado metropole 80 0 90
+sincronizar 2000
+esperar 800
+foto m3c3_centro_de_cima
+comando dd ir_povoado metropole 45 0 30
+sincronizar 2000
+esperar 600
+foto m3c3_centro_de_lado
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio torre 0 quina 20 24 12
+sincronizar 6000
+esperar 400
+foto m3c3_torre_1
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio torre 3 quina 20 30 8
+sincronizar 2000
+esperar 400
+foto m3c3_torre_2
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando effect give @p minecraft:night_vision 99999 0 true
+comando dd ir_predio torre 0 saguao 0 12 10
+sincronizar 2000
+esperar 200
+foto m3c3_torre_andar
+comando effect clear @p minecraft:night_vision
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio edificio 0 quina 14 10 15
+sincronizar 2000
+esperar 300
+foto m3c3_edificio_1
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio edificio 1 quina 14 10 15
+sincronizar 2000
+esperar 300
+foto m3c3_edificio_2
+# a avenida que sobe o morro: o lugar exato da rodada 2 (o ir_estrada acha a avenida mais perto de onde a
+# câmera está, e o lugar muda com a ordem das fotos)
+comando tp @p -2688 76 -4429 -90 -8
+sincronizar 2000
+esperar 400
+foto m3c3_avenida
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_estrada avenida frente 24 2 -8
+sincronizar 2000
+esperar 400
+foto m3c3_avenida_centro
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_estrada chegada frente 30 4 5
+sincronizar 4000
+esperar 600
+foto m3c3_chegada
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio parque 0 quina 14 12 30
+sincronizar 2000
+esperar 400
+foto m3c3_parque
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio estacionamento 0 quina 14 12 30
+sincronizar 2000
+esperar 400
+foto m3c3_estacionamento
+distancia 12
+sair

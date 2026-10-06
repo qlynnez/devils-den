@@ -10,11 +10,13 @@ import com.devilsden.dev.mapa.MapaPlanta;
 import com.devilsden.dev.mapa.MapaPovoados;
 import com.devilsden.dev.mapa.TarefaMapa;
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -154,6 +156,14 @@ public final class ComandosDev {
 				.then(Commands.literal("ir_povoado")
 						.then(Commands.argument("tipo", StringArgumentType.word())
 								.then(camera(ComandosDev::irPovoado))))
+				.then(Commands.literal("perfil")
+						.then(Commands.argument("x", IntegerArgumentType.integer())
+								.then(Commands.argument("z", IntegerArgumentType.integer())
+										.then(Commands.argument("dx", IntegerArgumentType.integer(-1, 1))
+												.then(Commands.argument("dz", IntegerArgumentType.integer(-1, 1))
+														.then(Commands.argument("passos", IntegerArgumentType.integer(1, 1024))
+																.then(Commands.argument("nome", StringArgumentType.word())
+																		.executes(ComandosDev::perfil))))))))
 				.then(Commands.literal("contar_em")
 						.then(Commands.argument("bloco", ResourceLocationArgument.id())
 								.then(Commands.argument("x", IntegerArgumentType.integer())
@@ -161,6 +171,95 @@ public final class ComandosDev {
 												.then(Commands.argument("z", IntegerArgumentType.integer())
 														.then(Commands.argument("raio", IntegerArgumentType.integer(0, 64))
 																.executes(ComandosDev::contarEm))))))));
+	}
+
+	/**
+	 * O perfil do chão ao longo de uma linha (M3c3): de (X, Z), PASSOS passos de (DX, DZ). Em cada ponto: o
+	 * topo do que está lá (com os prédios), o chão firme (Estrada.chao), o chão cru do gerador, o chão
+	 * aplainado que a metrópole pede ali, o prédio do lote (o tipo e o piso) e a rua mais perto (a
+	 * distância e a altura do asfalto). Salva em saida/NOME/perfil.csv. Só nos chunks já gerados.
+	 */
+	private static int perfil(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerLevel level = ctx.getSource().getLevel();
+		Rodovias rodovias = Rodovias.de(level);
+		int x0 = IntegerArgumentType.getInteger(ctx, "x");
+		int z0 = IntegerArgumentType.getInteger(ctx, "z");
+		int dx = IntegerArgumentType.getInteger(ctx, "dx");
+		int dz = IntegerArgumentType.getInteger(ctx, "dz");
+		int passos = IntegerArgumentType.getInteger(ctx, "passos");
+		String nome = StringArgumentType.getString(ctx, "nome");
+		int xa = Math.min(x0, x0 + dx * passos);
+		int xb = Math.max(x0, x0 + dx * passos);
+		int za = Math.min(z0, z0 + dz * passos);
+		int zb = Math.max(z0, z0 + dz * passos);
+		java.util.List<PlantaDaMetropole> metropoles = rodovias.metropolesPerto(xa, za, xb, zb, PlantaDaMetropole.FORA_DO_CHAO);
+		java.util.List<Trecho> ruas = rodovias.trechosPerto(xa, za, xb, zb);
+		java.util.List<Planta> plantas = rodovias.plantasPerto(xa, za, xb, zb);
+		StringBuilder csv = new StringBuilder("x;z;topo;chao_firme;chao_cru;aplainado;predio;piso;lado_da_rua;asfalto\n");
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int medidos = 0;
+		int diferentes = 0;
+		for (int k = 0; k <= passos; k++) {
+			int x = x0 + dx * k;
+			int z = z0 + dz * k;
+			if (!level.hasChunk(x >> 4, z >> 4)) {
+				csv.append(x).append(';').append(z).append(";sem chunk\n");
+				continue;
+			}
+			int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+			int firme = Estrada.chao(level, pos, x, z);
+			int cru = rodovias.greide().chaoEm(x, z);
+			String aplainado = "";
+			for (PlantaDaMetropole m : metropoles) {
+				int alvo = m.chaoAplainado(x, z, cru);
+				aplainado = String.valueOf(alvo);
+			}
+			String predio = "";
+			String piso = "";
+			for (Planta planta : plantas) {
+				for (Predio p : planta.predios()) {
+					if (x >= p.x0() && x <= p.x1() && z >= p.z0() && z <= p.z1()) {
+						predio = p.tipo().name().toLowerCase(java.util.Locale.ROOT);
+						piso = String.valueOf(p.piso());
+					}
+				}
+			}
+			Trecho rua = null;
+			Povoados.Posicao naRua = null;
+			for (Trecho t : ruas) {
+				Povoados.Posicao q = Povoados.posicao(t, x + 0.5, z + 0.5);
+				if (q != null && (naRua == null || Math.abs(q.lado()) < Math.abs(naRua.lado()))) {
+					naRua = q;
+					rua = t;
+				}
+			}
+			String lado = naRua == null ? "" : String.format(java.util.Locale.ROOT, "%.1f", Math.abs(naRua.lado()));
+			String asfalto = rua == null ? "" : String.format(java.util.Locale.ROOT, "%.2f", rodovias.greide().altura(rua, naRua.estacao()));
+			csv.append(x).append(';').append(z).append(';').append(topo).append(';').append(firme).append(';').append(cru).append(';')
+					.append(aplainado).append(';').append(predio).append(';').append(piso).append(';').append(lado).append(';').append(asfalto)
+					.append('\n');
+			medidos++;
+			if (predio.isEmpty() && !aplainado.isEmpty() && naRua != null && Math.abs(naRua.lado()) > (rua.via().borda + 1)
+					&& firme != Integer.parseInt(aplainado)) {
+				diferentes++;
+			}
+		}
+		try {
+			Path pasta = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
+			Files.createDirectories(pasta);
+			Files.writeString(pasta.resolve("perfil.csv"), csv.toString(), java.nio.charset.StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] não deu para salvar o perfil: " + e));
+			return 0;
+		}
+		int medidosFinal = medidos;
+		int diferentesFinal = diferentes;
+		String texto = String.format(java.util.Locale.ROOT,
+				"[dd] perfil '%s': %d pontos medidos; fora dos lotes e das ruas, %d com o chão firme diferente do aplainado", nome,
+				medidosFinal, diferentesFinal);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	/**
@@ -534,10 +633,12 @@ public final class ComandosDev {
 	 * busca vai a 1.500 blocos e, se não achar, a 4.000 e a 8.000): o de número INDICE (0 é o mais perto)
 	 * do TIPO (casa, sobrado, esqueleto, muro, praca
 	 * e, desde o M3c2, os estabelecimentos: loja, farmacia, conveniencia, posto, mercado, hospital,
-	 * delegacia, escola, shopping, igreja, bombeiros, galpao). VISTA fora: DISTANCIA blocos à frente da
-	 * fachada, olhando para ela; dentro: no meio do térreo, olhando para o fundo; fundo: DISTANCIA blocos
-	 * atrás do prédio, olhando para ele; quina: na diagonal da quina da frente, olhando para o meio dele.
-	 * ALTURA conta a partir do piso.
+	 * delegacia, escola, shopping, igreja, bombeiros, galpao; e, desde o M3c3, torre, edificio,
+	 * estacionamento e parque). O "mais perto" é de quem chamou: para o mesmo prédio, volte antes ao mesmo
+	 * lugar. VISTA fora: DISTANCIA blocos à frente da fachada, olhando para ela; dentro: no meio do térreo,
+	 * olhando para o fundo; fundo: DISTANCIA blocos atrás do prédio, olhando para ele; quina: na diagonal da
+	 * quina da frente, olhando para o meio dele; saguao (M3c3): 5 blocos antes do meio do lote, olhando para
+	 * o núcleo da torre. ALTURA conta a partir do piso.
 	 */
 	private static int irPredio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
@@ -594,6 +695,14 @@ public final class ComandosDev {
 				cz = mz;
 				yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
 			}
+			case "saguao" -> {
+				// no saguão da torre ou do edifício (M3c3): 5 blocos antes do meio do lote, olhando para o núcleo
+				// (⛑ 06/10/2026 — com "dentro", a câmera caiu na parede do núcleo, que fica no meio)
+				double recuo = (nx != 0 ? p.x1() - p.x0() + 1 : p.z1() - p.z0() + 1) / 2.0 - 5;
+				cx = fx - nx * recuo;
+				cz = fz - nz * recuo;
+				yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
+			}
 			case "fundo" -> {
 				// atrás do prédio, olhando para o fundo dele
 				double bx = nx < 0 ? p.x1() + 1 : nx > 0 ? p.x0() : mx;
@@ -645,7 +754,7 @@ public final class ComandosDev {
 		java.util.List<java.util.Map<String, Object>> lista = new java.util.ArrayList<>();
 		for (Planta planta : rodovias.plantasPerto(px - raio, pz - raio, px + raio, pz + raio)) {
 			String origem = planta instanceof PlantaDaVila ? "vila" : planta instanceof PlantaDaRuina ? "solto" : planta instanceof PlantaDaRodovia
-					? "rodovia" : "?";
+					? "rodovia" : planta instanceof com.devilsden.ruinas.cidade.PlantaDaMetropole ? "metropole" : "?";
 			for (Predio p : planta.predios()) {
 				double distancia = Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz);
 				if (!p.tipo().estabelecimento() || distancia > raio) {
@@ -711,7 +820,8 @@ public final class ComandosDev {
 	 * Põe a câmera numa rodovia, no ponto mais perto de quem chamou que sirva ao ALVO:
 	 * qualquer · rua (uma rua de vila, a até 400 blocos) · ponte (o asfalto mais de 7 blocos acima do chão cru) · corte (o chão cru mais de 5
 	 * acima) · aterro (de 2,5 a 4,5 acima) · destruida (logo antes de um trecho destruído) · coberta
-	 * (o meio de um trecho coberto) · ou o nome de um bioma (deserto_queimado, ermo_de_pedra…).
+	 * (o meio de um trecho coberto) · chegada (M3c3: o fim da rodovia que chega numa metrópole a até 1.500
+	 * blocos, olhando para a cidade) · ou o nome de um bioma (deserto_queimado, ermo_de_pedra…).
 	 * VISTA frente: a câmera fica DISTANCIA blocos para trás, no meio da pista, olhando ao longo dela.
 	 * VISTA lado: DISTANCIA blocos para o lado, olhando para a estrada. ALTURA conta a partir do asfalto.
 	 * A busca sai da conta (greide e desgaste), sem gerar terreno; longe dos povoados (150 blocos).
@@ -728,10 +838,29 @@ public final class ComandosDev {
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		java.util.List<PontoDeEstrada> pontos = new java.util.ArrayList<>();
-		// "rua": as ruas das vilas a até 400 blocos; o resto: as rodovias a até 6 km, longe dos povoados
-		java.util.List<Trecho> candidatos = alvo.equals("rua")
-				? rodovias.trechosPerto(px - 400, pz - 400, px + 400, pz + 400).stream().filter(Trecho::rua).toList()
+		// "rua": as ruas das vilas e das metrópoles a até 400 blocos; "avenida": as avenidas das metrópoles (M3c3);
+		// o resto: as rodovias a até 6 km, longe dos povoados
+		java.util.List<Trecho> candidatos = alvo.equals("rua") || alvo.equals("avenida")
+				? rodovias.trechosPerto(px - 400, pz - 400, px + 400, pz + 400).stream()
+						.filter(t -> alvo.equals("rua") ? t.rua() : t.via() == Povoados.Via.AVENIDA).toList()
+				: alvo.equals("chegada") ? java.util.List.of()
 				: rodovias.povoados().trechosPerto(px - 6000, pz - 6000, px + 6000, pz + 6000, 0);
+		// "chegada" (M3c3): 6 blocos antes do fim da rodovia que termina numa metrópole a até 1.500 blocos
+		java.util.Map<Trecho, Boolean> paraTras = new java.util.IdentityHashMap<>();
+		if (alvo.equals("chegada")) {
+			for (Trecho t : rodovias.povoados().trechosPerto(px - 1500, pz - 1500, px + 1500, pz + 1500, 0)) {
+				double[] dePe = rodovias.faixaConstruida(t, px - 1500, pz - 1500, px + 1500, pz + 1500);
+				if (dePe == null) {
+					continue;
+				}
+				// a metrópole na ponta b: olhar para a frente; na ponta a, para trás
+				boolean naPontaB = dePe[0] == 0;
+				double s = naPontaB ? dePe[1] - 6 : dePe[0] + 6;
+				double[] p = Povoados.pontoNaEstacao(t, s);
+				pontos.add(new PontoDeEstrada(t, s, Math.hypot(p[0] - px, p[1] - pz)));
+				paraTras.put(t, !naPontaB);
+			}
+		}
 		for (Trecho t : candidatos) {
 			double pontas = t.rua() ? 8 : 150;
 			for (double s = pontas; s < t.comprimento() - pontas; s += t.rua() ? 4 : 8) {
@@ -746,7 +875,7 @@ public final class ComandosDev {
 			Trecho t = ponto.trecho();
 			double s = ponto.estacao();
 			boolean serve = switch (alvo) {
-				case "qualquer", "rua" -> true;
+				case "qualquer", "rua", "avenida", "chegada" -> true;
 				case "ponte" -> greide.altura(t, s) - greide.chaoNoMeio(t, s) > 7 && !desgaste.destruido(t, s);
 				case "corte" -> greide.chaoNoMeio(t, s) - greide.altura(t, s) > 5 && !desgaste.destruido(t, s);
 				case "aterro" -> {
@@ -768,6 +897,10 @@ public final class ComandosDev {
 			}
 			double[] p = Povoados.pontoNaEstacao(t, s);
 			double[] dir = Povoados.direcaoNaEstacao(t, s);
+			boolean virar = paraTras.getOrDefault(t, false);
+			if (virar) {
+				dir = new double[] {-dir[0], -dir[1]};
+			}
 			double h = greide.altura(t, s);
 			int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
 			double cx;
@@ -790,7 +923,8 @@ public final class ComandosDev {
 			double y = Math.floor(h) + 1 + IntegerArgumentType.getInteger(ctx, "altura");
 			y = Math.max(y, greide.chaoEm((int) Math.floor(cx), (int) Math.floor(cz)) + 3);
 			if (!vista.equals("lado")) {
-				y = Math.max(y, Math.floor(greide.altura(t, Math.max(0, s - distancia))) + 3);
+				double atras = virar ? Math.min(t.comprimento(), s + distancia) : Math.max(0, s - distancia);
+				y = Math.max(y, Math.floor(greide.altura(t, atras)) + 3);
 			}
 			jogador.getAbilities().flying = true;
 			jogador.onUpdateAbilities();

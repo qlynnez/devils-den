@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
@@ -43,11 +44,13 @@ import net.minecraft.world.level.levelgen.RandomState;
  *
  * Desde o M3b, também as PLANTAS das vilas e das ruínas (as ruas, os prédios, as explosões), feitas
  * uma vez e guardadas. O estilo dos prédios sai do bioma no centro de cada uma (Piso.estilos).
- * Desde o M3c2, também as das rodovias (os postos da beira da estrada).
+ * Desde o M3c2, também as das rodovias (os postos da beira da estrada); desde o M3c3, as das
+ * metrópoles (as ruas, as avenidas e os prédios altos), que também dizem onde a rodovia que chega
+ * nelas termina (faixaConstruida) e o chão aplainado (Terraplenagem).
  */
 public final class Rodovias {
-	/** Até quantos blocos do meio da pista a estrada mexe no mundo (pista, acostamento e taludes). */
-	public static final double ALCANCE = Estrada.BORDA + Estrada.TALUDE + 1;
+	/** Até quantos blocos do meio da via a estrada mexe no mundo (pista, calçada e taludes), na via mais larga (a avenida). */
+	public static final double ALCANCE = Povoados.Via.AVENIDA.borda + Estrada.TALUDE + 1;
 	/** As rodovias perto de cada quadrado deste tamanho ficam guardadas. */
 	static final int REGIAO = 256;
 
@@ -64,6 +67,7 @@ public final class Rodovias {
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
+	private final Map<Long, PlantaDaMetropole> metropoles = new ConcurrentHashMap<>();
 	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
 	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
 	private static final int VOLUMES = 4000;
@@ -149,19 +153,64 @@ public final class Rodovias {
 				}
 			}
 		}
+		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, ALCANCE)) {
+			for (Trecho rua : this.plantaDaMetropole(metro).ruas()) {
+				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(rua);
+				}
+			}
+		}
 		return perto;
 	}
 
-	/** As vilas cujo círculo (alargado de 'folga') encosta no retângulo. As metrópoles ficam para o M3c. */
-	private List<Povoado> vilasPerto(int x0, int z0, int x1, int z1, double folga) {
-		List<Povoado> perto = new ArrayList<>();
-		for (Povoado no : this.povoados.nosPerto((x0 + x1) / 2, (z0 + z1) / 2, 1)) {
-			if (no.tipo() != Povoados.Tipo.VILA) {
+	/**
+	 * O pedaço de pé da rodovia ({de, até}, em estações), para quem está no retângulo: a rodovia que chega
+	 * numa metrópole termina na primeira rua dela (M3c3). Null: o trecho inteiro (a rua, ou a rodovia longe
+	 * das metrópoles).
+	 */
+	public double[] faixaConstruida(Trecho t, int x0, int z0, int x1, int z1) {
+		if (t.rua()) {
+			return null;
+		}
+		double[] faixa = null;
+		for (Povoado ponta : new Povoado[] {t.a(), t.b()}) {
+			if (ponta.tipo() != Povoados.Tipo.METROPOLE || !encosta(ponta, x0, z0, x1, z1, ALCANCE + 16)) {
 				continue;
 			}
-			double dx = Math.max(0, Math.max(x0 - no.x(), no.x() - x1));
-			double dz = Math.max(0, Math.max(z0 - no.z(), no.z() - z1));
-			if (Math.hypot(dx, dz) <= no.raio() + folga) {
+			double[] daqui = this.plantaDaMetropole(ponta).rodoviaConstruida(t);
+			if (daqui != null) {
+				faixa = faixa == null ? daqui : new double[] {Math.max(faixa[0], daqui[0]), Math.min(faixa[1], daqui[1])};
+			}
+		}
+		return faixa;
+	}
+
+	/** As plantas das metrópoles cujo círculo (alargado de 'folga') encosta no retângulo. */
+	public List<PlantaDaMetropole> metropolesPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<PlantaDaMetropole> perto = new ArrayList<>();
+		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, folga)) {
+			perto.add(this.plantaDaMetropole(metro));
+		}
+		return perto;
+	}
+
+	/** O círculo do povoado, alargado de 'folga', encosta no retângulo? */
+	private static boolean encosta(Povoado no, int x0, int z0, int x1, int z1, double folga) {
+		double dx = Math.max(0, Math.max(x0 - no.x(), no.x() - x1));
+		double dz = Math.max(0, Math.max(z0 - no.z(), no.z() - z1));
+		return Math.hypot(dx, dz) <= no.raio() + folga;
+	}
+
+	/** As vilas cujo círculo (alargado de 'folga') encosta no retângulo. */
+	private List<Povoado> vilasPerto(int x0, int z0, int x1, int z1, double folga) {
+		return this.perto(Povoados.Tipo.VILA, x0, z0, x1, z1, folga);
+	}
+
+	/** Os povoados do tipo (vila ou metrópole) cujo círculo (alargado de 'folga') encosta no retângulo. */
+	private List<Povoado> perto(Povoados.Tipo tipo, int x0, int z0, int x1, int z1, double folga) {
+		List<Povoado> perto = new ArrayList<>();
+		for (Povoado no : this.povoados.nosPerto((x0 + x1) / 2, (z0 + z1) / 2, 1)) {
+			if (no.tipo() == tipo && encosta(no, x0, z0, x1, z1, folga)) {
 				perto.add(no);
 			}
 		}
@@ -174,6 +223,15 @@ public final class Rodovias {
 			int r = vila.raio() + 32;
 			List<Trecho> rodovias = this.povoados.trechosPerto(vila.x() - r, vila.z() - r, vila.x() + r, vila.z() + r, 0);
 			return PlantaDaVila.de(vila, this.povoados, this.greide, rodovias, this.pisoEm.em(vila.x(), vila.z()).estilos);
+		});
+	}
+
+	/** A planta da metrópole (M3c3), feita uma vez e guardada. */
+	public PlantaDaMetropole plantaDaMetropole(Povoado metro) {
+		return this.metropoles.computeIfAbsent(metro.semente(), chave -> {
+			int r = metro.raio() + 32;
+			List<Trecho> rodovias = this.povoados.trechosPerto(metro.x() - r, metro.z() - r, metro.x() + r, metro.z() + r, 0);
+			return PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias, this.pisoEm.em(metro.x(), metro.z()).estilos);
 		});
 	}
 
@@ -216,6 +274,9 @@ public final class Rodovias {
 		}
 		for (Povoado vila : this.vilasPerto(x0, z0, x1, z1, 40)) {
 			perto.add(this.planta(vila));
+		}
+		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, 40)) {
+			perto.add(this.plantaDaMetropole(metro));
 		}
 		int folga = 34 + 40;
 		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {

@@ -47,6 +47,10 @@ public final class Arquiteto {
 			case ESQUELETO -> esqueleto(w, d, p.andares(), r);
 			case MURO -> muro(w, d, p.estado(), r);
 			case PRACA -> praca(w, d, r);
+			case TORRE -> PrediosDaMetropole.torre(w, d, p.andares(), p.estado(), r);
+			case EDIFICIO -> PrediosDaMetropole.edificio(w, d, p.andares(), p.estado(), r);
+			case ESTACIONAMENTO -> PrediosDaMetropole.estacionamento(w, d, p.estado(), r);
+			case PARQUE -> PrediosDaMetropole.parque(w, d, r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 		};
 		Volume v = desenho.volume().girado(p.frente());
@@ -710,14 +714,23 @@ public final class Arquiteto {
 		// 1. o alto que caiu (só abaixo de 0,6): a borda irregular por um ruído suave. O estabelecimento de
 		// 1 andar não perde o alto (sumiria a cobertura do posto, a faixa do mercado): perde pedaços do teto
 		boolean umAndar = p.tipo().estabelecimento() && p.andares() <= 1;
-		if (estado < 0.6 && p.tipo() != Tipo.MURO && !umAndar) {
+		boolean aberto = p.tipo() == Tipo.MURO || p.tipo() == Tipo.PARQUE || p.tipo() == Tipo.ESTACIONAMENTO;
+		// no prédio alto (M3c3), o aço que sobra acima do corte vai só de 4 a 14 blocos; dali para cima, caiu tudo
+		boolean predioAlto = (p.tipo() == Tipo.TORRE || p.tipo() == Tipo.EDIFICIO || p.tipo() == Tipo.ESQUELETO) && p.andares() >= 6;
+		if (estado < 0.6 && !aberto && !umAndar) {
 			double base = alto * (0.35 + 0.9 * estado);
 			double[][] ruido = ruido(v.largura, v.profundidade, r);
+			double[][] aco = predioAlto ? ruido(v.largura, v.profundidade, r) : null;
 			for (int x = 0; x < v.largura; x++) {
 				for (int z = 0; z < v.profundidade; z++) {
 					double corte = base + (ruido[x][z] - 0.5) * alto * 0.5 * (1 - estado);
+					double fimDoAco = aco == null ? Double.MAX_VALUE : corte + 4 + 10 * aco[x][z];
 					for (int y = Math.max(1, (int) Math.ceil(corte)); y < v.altura; y++) {
-						cortar(v, x, y, z, armacao, r);
+						if (y > fimDoAco) {
+							v.por(x, y, z, Peca.AR);
+						} else {
+							cortar(v, x, y, z, armacao, r);
+						}
 					}
 				}
 			}
@@ -743,6 +756,13 @@ public final class Arquiteto {
 			double ex = e.x() - p.x0();
 			double ey = e.y() - p.piso();
 			double ez = e.z() - p.z0();
+			// a explosão que não alcança a caixa do prédio fica de fora (a metrópole tem dezenas delas)
+			double fx = Math.max(0, Math.max(-ex, ex - v.largura));
+			double fy = Math.max(0, Math.max(-ey, ey - v.altura));
+			double fz = Math.max(0, Math.max(-ez, ez - v.profundidade));
+			if (fx * fx + fy * fy + fz * fz >= e.raio() * e.raio()) {
+				continue;
+			}
 			for (int x = 0; x < v.largura; x++) {
 				for (int z = 0; z < v.profundidade; z++) {
 					for (int y = 1; y < v.altura; y++) {

@@ -1,9 +1,9 @@
 ---
 title: A faixa entre a rua e o lote que nenhum prédio cobre mostra o morro (e o talude da rua)
 atualizado: 06/10/2026
-forca: ÚTIL
+forca: FORTE
 tema: jogo
-responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte de terra na frente do prédio" · "quarteirão com o prédio recuado" · "como fazer os quarteirões da metrópole?"
+responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte de terra na frente do prédio" · "quarteirão com o prédio recuado" · "como fazer os quarteirões da metrópole?" · "a cidade grande ficou sobre o morro"
 ---
 
 ## A regra
@@ -15,6 +15,8 @@ responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte 
   use o lote só onde ela é plana (o chão a até 1 bloco do piso) ou cubra a faixa com outro lote
   (calçada, pátio).
 - Vire a fachada para o lado que **não** encolheu: a faixa fica do lado do prédio, não na frente.
+- **Na cidade grande, aplaine tudo antes** (a metrópole, M3c3): o chão entre as ruas vai para a altura
+  combinada delas, antes das ruas e dos prédios. Aí nenhuma faixa fica sem dono.
 
 ## O que foi medido
 06/10/2026, os estabelecimentos do M3c2 (mod Ruínas), vila em (-615, -887), Leito Seco:
@@ -25,10 +27,18 @@ responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte 
   e só vale se a faixa for plana (medida no chão cru, de 4 em 4 blocos). A delegacia foi para um
   quarteirão inteiro, sem monte na frente.
 
+06/10/2026, as metrópoles do M3c3, metrópole em (-2720, -4573), raio 485:
+- **Rodada 1 (mundo teste_m3l):** a regra na escala da cidade. Sem dono, o miolo dos quarteirões e a
+  faixa entre a calçada e os prédios mostraram o morro: montes de terra em degraus, e o parque (um
+  quarteirão inteiro no piso da rua da frente) num caixote 3 blocos acima das outras ruas, que subiam
+  1 em 3.
+- **Rodada 2 (mundo teste_m3m):** o chão da metrópole inteiro aplainado antes de tudo (a
+  Terraplenagem), com as ruas subindo no máximo 1 em 12. Medido com o `/dd perfil` (563 pontos em
+  volta de uma avenida): fora dos lotes e das ruas, nenhum ponto diferente do chão planejado.
+
 ## Como usar
-- As metrópoles (M3c3): quarteirões grandes, prédios recuados, praças e estacionamentos. Toda área
-  entre a rua e o prédio que não for de nenhum lote precisa de um dono (calçada, pátio) ou de chão
-  plano.
+- As metrópoles (M3c3): o dono de todo o chão é o chão aplainado. O preço: no morro, o chão sobe
+  em degraus de 1 bloco ao lado das ruas (a subida delas, 1 a cada 12 no máximo).
 - Qualquer obra que recua da estrada: o posto da beira da rodovia tem o pátio a 5 blocos do meio da
   pista e fica só onde o chão está a até 4 blocos do asfalto.
 
@@ -38,5 +48,6 @@ responde: "o prédio grande encolhe para desviar da praça (de algo)" · "monte 
 - **O chão cru não tem as crateras** nem as ravinas: uma cratera na faixa passa pela medida.
 
 ## De onde veio
-`mods/ruinas/.../cidade/PlantaDaVila.java` (estabelecimentos) · fotos da rodada m3c2-estabelecimentos ·
+`mods/ruinas/.../cidade/PlantaDaVila.java` (estabelecimentos) · `cidade/Terraplenagem.java` e
+`PlantaDaMetropole.chaoAplainado` (M3c3) · fotos das rodadas m3c2-estabelecimentos e m3c3-metropoles ·
 [[../arquitetura/08-cidades-e-estradas]]

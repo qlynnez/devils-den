@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 06/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, Volume, Peca, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas e dos estabelecimentos em lab/gera_texturas.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado e ir_predio do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas e dos estabelecimentos em lab/gera_texturas.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado e ir_predio do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -20,7 +20,11 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **os estabelecimentos (M3c2):** loja de rua, farmácia, loja de conveniência, posto, mercado,
   hospital, delegacia, escola, shopping, igreja, bombeiros e galpão, cada um com a cara do que era.
   Ficam nos quarteirões e nos lotes das vilas, na beira das rodovias (os postos) e soltos no meio do
-  nada. As metrópoles (M3c3) ainda não existem.
+  nada;
+- **as metrópoles (M3c3):** as cidades grandes (raio de 380 a 520), com avenidas largas, a praça
+  grande, as torres de até 28 andares com o esqueleto de aço no alto, os edifícios de
+  apartamentos, os estabelecimentos, os parques secos e os estacionamentos, sobre o chão aplainado;
+  a rodovia que chega termina na primeira rua.
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -255,6 +259,72 @@ agente.
   10, escola 10, galpão 10, delegacia 9, igreja 8, shopping 7, bombeiros 6, farmácia 4. Precisa de chão
   plano (os cantos a até 5 blocos do piso) e de distância das rodovias; senão, fica a ruína de sempre.
 
+### As metrópoles (PlantaDaMetropole, PrediosDaMetropole; M3c3)
+O pedido do dono (04/10/2026): "raramente, colocar metrópoles, cidades grandes"; o roteiro do M3 pôs
+nelas os "prédios altos e quebrados". O resto é proposta do agente. A planta é a da vila em escala
+maior (conta pura, feita uma vez por metrópole e guardada):
+- **As ruas em grade**, com quarteirões de 46 a 57 blocos. A cruz do centro e cada terceira linha são
+  AVENIDAS (ver abaixo); as outras, ruas como as da vila. As linhas vão quase até a borda do círculo
+  (85% a 100% da corda). As esquinas são combinadas como na vila, com a subida máxima mais suave: 1
+  bloco a cada 12 andados (INCLINACAO; a da vila e a da rodovia é 1 a cada 3). O centro fica na
+  altura da metrópole.
+- **As rodovias que chegam** terminam na primeira rua da grade, vindo de fora (o encontro): o resto
+  delas, até o centro, não é construído (Rodovias.faixaConstruida, que a Estrada e o mapa da planta
+  consultam). As duas esquinas da rua do encontro ficam presas na altura da rodovia ali, e as
+  outras se combinam com elas; o perfil da rodovia não depende da planta, e por isso o encontro não
+  tem degrau, gere-se primeiro o chunk que for.
+- **O chão aplainado** (Terraplenagem, em cada chunk antes das ruas e dos prédios): cada coluna vai
+  para um bloco acima do asfalto combinado das quatro linhas da grade em volta (a altura de cada uma
+  no ponto dela mais perto, com peso 1/d²), a altura do quintal dos lotes; corta o morro ou aterra o
+  buraco, e o topo fica com o bloco que já era o do chão ali. Em cima da rua, é a altura dela. Da
+  borda do círculo menos 24 blocos até 16 além dela, volta aos poucos ao chão natural.
+- **A praça do centro**, de 33 por 33, sobre o cruzamento das avenidas.
+- **Os quarteirões inteiros** (6 + raio/60): perto da praça, as TORRES maiores (16 a 28 andares, no
+  meio de uma praça seca com canteiros de árvore morta); depois, numa lista em ordem, cada um com a
+  sua chance: shopping, hospital (4 a 8 andares), parque, igreja, mercado, escola, estacionamento,
+  delegacia, bombeiros, galpões (estes e os bombeiros nos quarteirões de fora), e alguns de novo. A
+  escola e o shopping pedem quarteirão de 22 de fundo; o mercado, de 19. O quarteirão inteiro fica no
+  piso da rua da frente, e o chão aplainado nos cantos e no meio dele não pode passar 3 blocos acima
+  nem abaixo desse piso.
+- **Os lotes** dos dois lados das ruas, de 12 a 22 de frente. O fundo vai até o meio do quarteirão
+  (até 20); na metade de dentro da cidade, o lote usa o fundo todo. O lote fica a 6 blocos do meio da
+  rua e a 9 do meio da avenida.
+- **As zonas**, pela distância ao centro (de 0 a 1):
+
+| zona | os prédios |
+|---|---|
+| até 0,28 (o centro) | torre de 10 a 24 andares (50%), edifício de 8 a 14 (25%), esqueleto de 6 a 15 (10%), comércio (10%) |
+| até 0,55 | torre de 8 a 14 (20%), edifício de 5 a 10 (40%), sobrado (15%), comércio (12%), esqueleto de 3 a 8 |
+| até 0,8 | edifício de 4 a 7 (25%), sobrado (30%), casa (20%), comércio (8%), esqueleto, muro |
+| a borda | casa (40%), sobrado, galpão, muro e lotes vazios |
+
+  Na avenida, o comércio dobra. A torre pede lote de 14 por 14 (senão vira edifício); o galpão, de 15.
+- **O estrago:** 8 + raio/25 explosões de raio 8 a 22, até 70 blocos acima do chão; o estado da
+  cidade fica entre 0,25 e 0,65 (10% dos prédios quase inteiros). No prédio alto (torre, edifício ou
+  esqueleto de 6 andares ou mais), acima do corte sobra só o aço, por 4 a 14 blocos; dali para cima,
+  caiu tudo. A explosão que não alcança a caixa de um prédio fica fora da conta dele.
+
+**Os prédios da metrópole (PrediosDaMetropole):**
+
+| tipo | o que tem |
+|---|---|
+| torre | 8 a 28 andares sobre a estrutura de concreto, com pele de vidro (fumê ou sujo) ou janelas em fita; às vezes escalonada (o alto mais estreito, com o terraço); o saguão de vidro com a marquise; no meio, o núcleo de paredes com a escada de todos os andares e o poço do elevador vazio; pilares por dentro; na laje, a casinha, o ar-condicionado, a antena e, às vezes, o heliponto |
+| edifício | 4 a 14 andares de apartamentos, estrutura aparente, janelas em pares, simples ou em faixa; sacadas com grade (em todas as janelas da frente ou alternadas) ou aparelhos de ar; o térreo de pilotis, de lojas (vitrine, porta de aço, toldo) ou com a portaria; o núcleo com a escada e o elevador; a parede entre os apartamentos; a caixa d'água e as antenas |
+| estacionamento | o asfalto do bioma com as fileiras de vagas e os corredores, os postes, a guarita, a cerca de alambrado e a mureta da frente com a entrada |
+| parque | o chão do bioma com os caminhos de calçada em cruz e em volta, as árvores mortas, os bancos, a fonte sem água com a estátua quebrada, os postes e a grade com os portões |
+
+### A avenida (Povoados.Via, Estrada; M3c3)
+Cada trecho tem a sua via, com as larguras a partir do meio dela:
+
+| via | asfalto | do lado | de uma borda à outra |
+|---|---|---|---|
+| rodovia | 7 blocos, com a faixa | 1 de acostamento | 9 |
+| rua (vila e metrópole) | 5 | 2 de calçada (o meio-fio) | 9 |
+| avenida (metrópole) | 4 de cada lado do canteiro de 3 (calçada levantada, uma árvore morta a cada 12) | 2 de calçada | 15 |
+
+Na avenida, os postes ficam a cada 24 blocos, na beira da calçada. A estrada mexe no mundo até 16,5
+blocos do meio da via (a avenida com o talude).
+
 ### A construção dos prédios (Construcao)
 Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
 - a **fundação** enche do chão até o piso (no prédio, com a base do estilo; no quintal, com o aterro
@@ -263,8 +333,8 @@ Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
 - o desenho, peça por peça, com o bloco do estilo (o esqueleto é sempre de concreto); o chão do
   quintal é o do bioma; o asfalto do estacionamento e do posto, o da pista do bioma;
 - **fora dos lotes**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão firme.
-As plantas de um chunk são as das vilas e das ruínas perto e, desde o M3c2, as das rodovias que
-passam a até uns 50 blocos (os postos).
+As plantas de um chunk são as das vilas e das ruínas perto, desde o M3c2 as das rodovias que passam
+a até uns 50 blocos (os postos) e, desde o M3c3, as das metrópoles.
 
 ### Os blocos das vilas (M3b, M3c1 e M3c2)
 - **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
@@ -368,6 +438,32 @@ Foram três rodadas e uma de retoques (mundos teste_m3h, teste_m3i, teste_m3j e 
   prédio na frente, o galpão de frente e o shopping por dentro, com os montes).
 Antes do jogo, a prévia das texturas trocou dois desenhos ([[../aprendizados/o-icone-pequeno-engana]]).
 
+### As metrópoles (M3c3, 06/10/2026)
+| o quê | medida |
+|---|---|
+| metrópole de raio 460 no relevo de teste (PlantaDaMetropoleTest) | 538 trechos de rua (176 de avenida), 26 explosões, a torre mais alta com 26 andares, 17 torres de 10 andares ou mais no centro; 202 edifícios, 57 torres, 221 casas, 167 sobrados, 63 esqueletos, 60 muros, 63 lojas, 21 farmácias, 9 conveniências, 6 galpões, 2 parques, 2 escolas, 1 mercado, 1 hospital, 1 delegacia, 1 shopping e 1 igreja |
+| a rodovia de teste, de 4.303 blocos | termina numa avenida a 412 blocos do centro (raio 460), na altura dela |
+| o chão aplainado no relevo de teste | 6.270 pontos em cima das ruas, todos a 1 bloco do asfalto; o maior degrau entre dois vizinhos, 1 bloco (dentro, na borda e fora do círculo) |
+| 60 torres do mesmo tamanho (ArquitetoTest) | 60 desenhos diferentes |
+| 40 torres de 18 andares (72 blocos) destruídas, estado 0,25 | todas com o aço à mostra no alto; 59 blocos de altura em média |
+| a metrópole do mundo de teste, em (-2720, -4573), raio 485 (rodada 2, mundo teste_m3m) | 588 trechos de rua; 238 edifícios, 64 torres, 231 casas, 181 sobrados, 68 esqueletos, 74 muros, 74 lojas, 20 farmácias, 11 conveniências, 7 galpões, 2 mercados, 2 parques, 1 escola, 1 hospital, 1 delegacia, 1 shopping, 1 igreja, 1 bombeiros e 1 estacionamento |
+| o chão ali (`/dd perfil`, 4 linhas em volta de uma avenida, 563 pontos) | fora dos lotes e das ruas, nenhum ponto diferente do chão aplainado; a avenida sobe 11 blocos em 144 (1 a cada 13) |
+| a primeira vez que a câmera chega perto da metrópole | o servidor para 5,4 s (a planta e o terreno em volta; 7,3 s na rodada 1, que media o chão cru em cada canto de quarteirão) |
+
+Fotos: `docs/design/fotos/m3c3/prancha-m3c3.png`, com a planta (`planta-da-metropole.png`) e a lista
+dos estabelecimentos. Foram duas rodadas e uma de retoques (mundos teste_m3l e teste_m3m):
+- **a 1ª** achou as rodovias indo até a praça na diagonal, com uma faixa de quarteirões vazios no
+  centro ([[../aprendizados/a-ligacao-termina-na-primeira-rua]]), e a cidade sobre o morro natural:
+  montes de terra entre a calçada e os prédios, o parque num caixote acima da rua, ruas de subida 1
+  em 3 ([[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]). Na câmera, a foto de longe saiu acima das nuvens
+  do jogo (Y 192), a torre por dentro caiu na parede do núcleo e "torre 0" e "torre 2" deram o mesmo
+  prédio (o índice conta de onde a câmera está);
+- **a 2ª**, com a rodovia terminando na primeira rua, o chão aplainado e a subida de 1 em 12, saiu
+  com o chão plano entre os prédios. Os degraus de terra ao lado de uma avenida eram a subida do
+  morro (o `/dd perfil` mediu);
+- **os retoques** refizeram a torre por dentro (num andar de cima, com a visão noturna: o saguão sem
+  luz saía preto) e o segundo edifício (a câmera da quina caiu dentro do vizinho).
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -408,6 +504,16 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Posto dentro da pista ou de costas para ela:** o PlantaDaRodoviaTest confere o recuo e a fachada.
 - **Monte de terra na frente de um estabelecimento:** é a faixa de chão entre a rua e um lote aparado
   ([[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]).
+- **Rodovia cortando a metrópole até a praça, com quarteirões vazios em volta:** a planta não achou o
+  encontro, ou a Estrada deixou de olhar a faixaConstruida
+  ([[../aprendizados/a-ligacao-termina-na-primeira-rua]]). O PlantaDaMetropoleTest confere onde a
+  rodovia termina e a altura da rua ali.
+- **Monte de terra ou degrau no meio da metrópole:** o chão aplainado não rodou (a Terraplenagem vem
+  antes das estradas na Estrada.place) ou discorda da rua. O PlantaDaMetropoleTest confere que, em
+  cima da rua, o chão fica 1 bloco acima do asfalto e que dois blocos vizinhos não passam de 1 de
+  diferença.
+- **Paredão de terra na borda da metrópole:** é a volta do chão aplainado ao natural (40 blocos). Num
+  morro muito alto, a volta fica íngreme.
 
 ## O que conferir antes de mexer
 
@@ -422,6 +528,12 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **O desenho e o estrago dos prédios:** o Arquiteto (cada tipo tem a sua função; o estrago, o
   desabar e o entulho no fim) e os estados em PlantaDaVila e PlantaDaRuina. Confira pelas fotos do
   `/dd ir_predio` (por fora e por dentro).
+- **As metrópoles:** o traçado, as zonas, os quarteirões inteiros, o estrago, o encontro das rodovias
+  e o chão aplainado ficam em PlantaDaMetropole (a Terraplenagem só aplica o chão); os desenhos da
+  torre, do edifício, do estacionamento e do parque, em PrediosDaMetropole. Confira pela planta
+  (`/dd planta` perto de uma metrópole: a rodovia aparece só até o encontro) e pelas fotos (roteiro
+  m3c3-metropoles). Mudar a INCLINACAO muda o piso de todos os prédios da metrópole e o tanto de
+  corte e aterro na borda.
 - **Os estabelecimentos:** os desenhos, o estilo, os andares, os lotes e o sorteio dos soltos ficam em
   Estabelecimentos; o lugar, em PlantaDaVila.estabelecimentos, PlantaDaRodovia e PlantaDaRuina.SOLTO.
   Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram

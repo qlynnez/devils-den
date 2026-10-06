@@ -336,4 +336,82 @@ class ArquitetoTest {
 		assertEquals(2, sul.rumo(2, 0, 1));
 		assertEquals(3, sul.rumo(0, 0, 0));
 	}
+
+	// ------------------------------------------------------------------ os prédios da metrópole (M3c3)
+	@Test
+	void osPrediosDaMetropoleNaoVoam() {
+		SplittableRandom r = new SplittableRandom(21);
+		Tipo[] tipos = {Tipo.TORRE, Tipo.EDIFICIO, Tipo.ESQUELETO, Tipo.ESTACIONAMENTO, Tipo.PARQUE};
+		for (int i = 0; i < 150; i++) {
+			Tipo tipo = tipos[i % tipos.length];
+			int andares = tipo == Tipo.TORRE ? 8 + r.nextInt(17) : tipo == Tipo.EDIFICIO ? 4 + r.nextInt(11) : tipo == Tipo.ESQUELETO ? 6 + r.nextInt(10)
+					: 0;
+			Predio p = predio(tipo, 14 + r.nextInt(14), 14 + r.nextInt(12), andares, 0.1 + 0.87 * r.nextDouble(), Frente.values()[r.nextInt(4)],
+					r.nextLong());
+			List<Explosao> explosoes = r.nextBoolean() ? List.of()
+					: List.of(new Explosao(100 + r.nextInt(28), 72 + r.nextInt(80), 200 + r.nextInt(26), 6 + r.nextInt(14)));
+			Volume v = Arquiteto.projetar(p, explosoes);
+			assertEquals(0, soltas(v), "peças soltas em " + p);
+		}
+	}
+
+	@Test
+	void aEscadaDaTorreEDoEdificioChegaEmTodosOsAndaresEnaLaje() {
+		SplittableRandom r = new SplittableRandom(22);
+		for (int i = 0; i < 40; i++) {
+			Tipo tipo = i % 2 == 0 ? Tipo.TORRE : Tipo.EDIFICIO;
+			int andares = tipo == Tipo.TORRE ? 8 + r.nextInt(17) : 4 + r.nextInt(11);
+			Predio p = predio(tipo, 14 + r.nextInt(12), 14 + r.nextInt(6), andares, 0.97, Frente.values()[r.nextInt(4)], r.nextLong());
+			Volume v = Arquiteto.projetar(p, List.of());
+			for (int k = 1; k <= andares; k++) {
+				assertTrue(contar(v, k * Predio.ALTURA_DO_ANDAR) > 0, tipo + " " + p + ": nenhuma escada chega no nível " + k * Predio.ALTURA_DO_ANDAR);
+			}
+		}
+	}
+
+	@Test
+	void aTorreDestruidaMostraOAcoNoAlto() {
+		int comAco = 0;
+		int altura = 0;
+		for (long semente = 1; semente <= 40; semente++) {
+			Predio p = predio(Tipo.TORRE, 20, 20, 18, 0.25, Frente.NORTE, semente * 31);
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (v.contar(Peca.VIGA_X) + v.contar(Peca.VIGA_Z) + v.contar(Peca.VIGA_Y) > 20) {
+				comAco++;
+			}
+			// a altura que sobrou: a do bloco mais alto
+			for (int y = v.altura - 1; y > 0; y--) {
+				boolean achou = false;
+				for (int x = 0; x < v.largura && !achou; x++) {
+					for (int z = 0; z < v.profundidade && !achou; z++) {
+						achou = v.em(x, y, z).solida();
+					}
+				}
+				if (achou) {
+					altura += y;
+					break;
+				}
+			}
+		}
+		System.out.printf("[medida] 40 torres de 18 andares (72 blocos) destruídas (estado 0,25): %d com o aço à mostra no alto, %d blocos de "
+				+ "altura em média%n", comAco, altura / 40);
+		assertTrue(comAco >= 32, "torres com aço à mostra: " + comAco);
+		assertTrue(altura / 40 < 72, "a torre destruída não perdeu o alto");
+	}
+
+	@Test
+	void duasTorresDoMesmoTamanhoNaoSaemIguais() {
+		Set<String> assinaturas = new HashSet<>();
+		for (long semente = 1; semente <= 60; semente++) {
+			Predio p = predio(Tipo.TORRE, 20, 20, 14, 0.9, Frente.NORTE, semente * 7907);
+			Volume v = Arquiteto.projetar(p, List.of());
+			StringBuilder assinatura = new StringBuilder();
+			for (Peca peca : Peca.values()) {
+				assinatura.append(v.contar(peca)).append(',');
+			}
+			assinaturas.add(assinatura.toString());
+		}
+		System.out.printf("[medida] 60 torres do mesmo tamanho: %d desenhos diferentes%n", assinaturas.size());
+		assertTrue(assinaturas.size() >= 55);
+	}
 }
