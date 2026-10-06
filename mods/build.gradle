@@ -4,8 +4,11 @@ plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
 
-// Tudo que é gerado vai para fora do OneDrive (ver o comentário no gradle.properties).
-ext.foraDoOneDrive = new File(System.getProperty("user.home"), ".devilsden-build")
+// Tudo que é gerado vai para fora do OneDrive (ver o comentário no gradle.properties). A variável de
+// ambiente DEVILSDEN_BUILD troca a pasta: uma segunda cópia do projeto (um git worktree) compila e testa
+// sem pisar nos arquivos da primeira.
+ext.foraDoOneDrive = System.getenv("DEVILSDEN_BUILD") ? new File(System.getenv("DEVILSDEN_BUILD"))
+		: new File(System.getProperty("user.home"), ".devilsden-build")
 layout.buildDirectory = new File(foraDoOneDrive, "mods/_raiz")
 
 subprojects {

@@ -8,9 +8,9 @@ trocados de sinal na montagem e desvirados no desenho.
 Serve para conferir a forma, as proporções e a textura de um modelo novo (o agente lê o PNG); a palavra
 final é a foto dentro do jogo.
 
-    python lab/previa_carros.py TIPO [--cor RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
-                                     [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--saida ARQ.png]
-                                     [--escala N]
+    python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
+                                     [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
+                                     [--saida ARQ.png] [--escala N]
 """
 import math
 import os
@@ -211,9 +211,17 @@ def desenhar(polis, textura, vista, escala):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
-def textura_composta(base, det, ferr, cor, vidro, ferrugem):
+def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=None):
+    """As passadas do CarroRenderer numa textura só: a pintura tingida com a cor, a pintura 2 tingida com a cor 2
+    (se o modelo tem), os detalhes do vidro e a ferrugem."""
     t = base.astype(float).copy()
     t[..., :3] *= np.array(cor, float) / 255.0
+    if base2 is not None:
+        b2 = base2.astype(float)
+        b2[..., :3] *= np.array(cor2 or cor, float) / 255.0
+        a = b2[..., 3:4] > 0
+        t[..., :3] = np.where(a, b2[..., :3], t[..., :3])
+        t[..., 3:4] = np.maximum(t[..., 3:4], b2[..., 3:4])
     for camada in [det[vidro]] + ([ferr[ferrugem - 1]] if ferrugem > 0 else []):
         a = camada[..., 3:4] > 0
         t[..., :3] = np.where(a, camada[..., :3], t[..., :3])
@@ -231,6 +239,10 @@ def main():
     base, det, ferr = gc.texturas(m)
     cor_hex = arg("cor", "A8AAAC")
     cor = tuple(int(cor_hex[i:i + 2], 16) for i in (0, 2, 4))
+    cor2_hex = arg("cor2", "D8D2C0")
+    cor2 = tuple(int(cor2_hex[i:i + 2], 16) for i in (0, 2, 4))
+    # os acessórios (os grupos extra_*): todos, nenhum, ou os nomes pedidos (--extras giroflex,escada)
+    pedidos = arg("extras", "todos")
     vidro = arg("vidro", "inteiro")
     ferrugem = int(arg("ferrugem", "1"))
     rodas = int(arg("rodas", "0"))
@@ -249,7 +261,11 @@ def main():
         pose["rotacoes"]["porta_malas"] = (abertura, 0, 0)
     for extra in getattr(m, "ocultos_padrao", ()):
         pose["ocultos"].append(extra)
-    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem)
+    for g in m.grupos:
+        if g.startswith("extra_"):
+            if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
+                pose["ocultos"].append(g)
+    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2)
     polis = montar(m, pose)
     vistas = [desenhar(polis, textura, v, escala) for v in VISTAS]
     margem = 10
