@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/bandeira",
+    "pano": "devilsden_ruinas:block/bandeira"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        2,
+        0
+      ],
+      "to": [
+        8.5,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            14
+          ],
+          "texture": "#pano"
+        },
+        "west": {
+          "uv": [
+            16,
+            0,
+            0,
+            14
+          ],
+          "texture": "#pano"
+        },
+        "north": {
+          "uv": [
+            7,
+            0,
+            8,
+            14
+          ],
+          "texture": "#pano"
+        },
+        "south": {
+          "uv": [
+            7,
+            0,
+            8,
+            14
+          ],
+          "texture": "#pano"
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            8,
+            16
+          ],
+          "texture": "#pano"
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            8,
+            16
+          ],
+          "texture": "#pano"
+        }
+      }
+    }
+  ]
+}

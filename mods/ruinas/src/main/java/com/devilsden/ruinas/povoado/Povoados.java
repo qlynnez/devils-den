@@ -421,6 +421,11 @@ public final class Povoados {
 		return new double[] {t.xs()[i] + (t.xs()[i + 1] - t.xs()[i]) * u, t.zs()[i] + (t.zs()[i + 1] - t.zs()[i]) * u};
 	}
 
+	/** Aqui nada nasce? (as regiões dos vulcões) */
+	public boolean proibido(int x, int z) {
+		return this.proibido.test(x, z);
+	}
+
 	/** Um número de 0 a 1 que só depende da semente do mundo e dos números dados (o "dado" da estrada). */
 	public double dado(long a, long b, long c) {
 		return uniforme(mistura(this.sal ^ mistura(a * 0x632BE59BD9B4E019L ^ mistura(b * 0x9E3779B97F4A7C15L ^ c))));

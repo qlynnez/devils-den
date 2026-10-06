@@ -3,8 +3,13 @@ package com.devilsden.ruinas;
 import java.util.List;
 
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.bloco.Bandeira;
+import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.Forma;
+import com.devilsden.ruinas.bloco.Letreiro;
 import com.devilsden.ruinas.bloco.Luminaria;
 import com.devilsden.ruinas.bloco.Poste;
+import com.devilsden.ruinas.bloco.Toldo;
 import com.devilsden.ruinas.bloco.Vergalhao;
 import com.devilsden.ruinas.bloco.Viga;
 import com.devilsden.terra.BlocosTerra;
@@ -43,6 +48,12 @@ import net.minecraft.world.level.material.MapColor;
  * que sobra quando o concreto cai), a CHAPA ENFERRUJADA, a GRADE ENFERRUJADA (sacadas, muros), o
  * VIDRO SUJO (o vidro que sobrou inteiro), a TELHA (com a escada e a laje dela, para o telhado de
  * duas águas), as ESCADAS de concreto e de tábuas (as escadas de dentro) e o AR-CONDICIONADO.
+ *
+ * Os dos estabelecimentos (M3c2, pedido do dono de 06/10/2026: "outros tipos de blocos que ajudem na
+ * imersão"): o PAINEL de fachada em cinco cores, o LETREIRO de cada estabelecimento (sem palavra
+ * nenhuma, só o desenho: o estilo é "sem país"), o TOLDO listrado, a BOMBA de combustível, a PORTA DE
+ * AÇO de enrolar, o ALAMBRADO, o VIDRO FUMÊ, o piso da QUADRA (e a faixa dela), a BANDEIRA rasgada, os
+ * PNEUS empilhados e o TAMBOR de óleo.
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -88,6 +99,40 @@ public final class BlocosRuinas {
 					.instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
 	public static final Block AR_CONDICIONADO = registrar("ar_condicionado", new Block(metal().strength(2.0F, 4.0F)));
 
+	public static final Block PAINEL_VERMELHO = registrar("painel_vermelho", painel(MapColor.COLOR_RED));
+	public static final Block PAINEL_AZUL = registrar("painel_azul", painel(MapColor.COLOR_BLUE));
+	public static final Block PAINEL_VERDE = registrar("painel_verde", painel(MapColor.COLOR_GREEN));
+	public static final Block PAINEL_AMARELO = registrar("painel_amarelo", painel(MapColor.COLOR_YELLOW));
+	public static final Block PAINEL_BRANCO = registrar("painel_branco", painel(MapColor.QUARTZ));
+	public static final Block LETREIRO_HOSPITAL = registrar("letreiro_hospital", letreiro(MapColor.QUARTZ));
+	public static final Block LETREIRO_FARMACIA = registrar("letreiro_farmacia", letreiro(MapColor.QUARTZ));
+	public static final Block LETREIRO_POSTO = registrar("letreiro_posto", letreiro(MapColor.COLOR_RED));
+	public static final Block LETREIRO_MERCADO = registrar("letreiro_mercado", letreiro(MapColor.COLOR_GREEN));
+	public static final Block LETREIRO_DELEGACIA = registrar("letreiro_delegacia", letreiro(MapColor.COLOR_BLUE));
+	public static final Block LETREIRO_ESCOLA = registrar("letreiro_escola", letreiro(MapColor.COLOR_YELLOW));
+	public static final Block LETREIRO_BOMBEIROS = registrar("letreiro_bombeiros", letreiro(MapColor.COLOR_RED));
+	public static final Block LETREIRO_LOJA = registrar("letreiro_loja", letreiro(MapColor.COLOR_PURPLE));
+	public static final Block TOLDO_VERMELHO = registrar("toldo_vermelho", new Toldo(propriedadesDoToldo(MapColor.COLOR_RED)));
+	public static final Block TOLDO_VERDE = registrar("toldo_verde", new Toldo(propriedadesDoToldo(MapColor.COLOR_GREEN)));
+	public static final Block TOLDO_AZUL = registrar("toldo_azul", new Toldo(propriedadesDoToldo(MapColor.COLOR_BLUE)));
+	public static final Block BOMBA_DE_COMBUSTIVEL = registrar("bomba_de_combustivel", new Bomba(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_RED).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+	public static final Block PORTA_DE_ACO = registrar("porta_de_aco", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+			.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+	public static final Block ALAMBRADO = registrar("alambrado", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+			.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()));
+	/** O vidro escuro dos prédios comerciais. Como o vidro do jogo: quebrado, só com toque de seda. */
+	public static final Block VIDRO_FUME = registrar("vidro_fume", new IronBarsBlock(BlockBehaviour.Properties.of()
+			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+	public static final Block QUADRA = registrar("quadra", new Block(propriedadesDoConcreto(MapColor.COLOR_CYAN)));
+	public static final Block QUADRA_COM_FAIXA = registrar("quadra_com_faixa", new AsfaltoComFaixa(propriedadesDoConcreto(MapColor.COLOR_CYAN)));
+	public static final Block BANDEIRA = registrar("bandeira", new Bandeira(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL)
+			.strength(0.3F).sound(SoundType.WOOL).noCollission().noOcclusion().ignitedByLava()));
+	public static final Block PNEUS = registrar("pneus", new Forma(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+			.strength(1.0F, 2.0F).sound(SoundType.WOOL), Block.box(2.0, 0.0, 2.0, 14.0, 15.0, 14.0)));
+	public static final Block TAMBOR = registrar("tambor", new Forma(metal().strength(2.5F, 6.0F).noOcclusion(),
+			Block.box(2.5, 0.0, 2.5, 13.5, 15.0, 13.5)));
+
 	public static final Block POSTE = registrar("poste", new Poste(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
 	public static final Block LUMINARIA = registrar("luminaria", new Luminaria(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
@@ -124,6 +169,25 @@ public final class BlocosRuinas {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops().sound(SoundType.METAL);
 	}
 
+	private static Block painel(MapColor cor) {
+		return new Block(BlockBehaviour.Properties.of().mapColor(cor).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+				.strength(2.0F, 6.0F).sound(SoundType.METAL));
+	}
+
+	private static Block letreiro(MapColor cor) {
+		return new Letreiro(BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(1.5F, 6.0F)
+				.sound(SoundType.METAL));
+	}
+
+	private static BlockBehaviour.Properties propriedadesDoToldo(MapColor cor) {
+		return BlockBehaviour.Properties.of().mapColor(cor).strength(0.5F).sound(SoundType.WOOL).noOcclusion().ignitedByLava();
+	}
+
+	private static BlockBehaviour.Properties propriedadesDoConcreto(MapColor cor) {
+		return BlockBehaviour.Properties.of().mapColor(cor).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
+				.strength(1.8F, 6.0F);
+	}
+
 	private static BlockBehaviour.Properties propriedadesDaTelha() {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
 				.requiresCorrectToolForDrops().strength(1.5F, 6.0F);
@@ -147,7 +211,10 @@ public final class BlocosRuinas {
 				LAJE_DE_ASFALTO, LAJE_DE_ASFALTO_RACHADO, LAJE_DE_ASFALTO_ARENOSO, LAJE_DE_ASFALTO_EMPOEIRADO,
 				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO,
 				CALCADA, LAJE_DE_CALCADA, VIGA_DE_METAL, VERGALHAO, CHAPA_ENFERRUJADA, GRADE_ENFERRUJADA, VIDRO_SUJO, TELHA,
-				ESCADA_DE_TELHA, LAJE_DE_TELHA, ESCADA_DE_CONCRETO, ESCADA_DE_TABUAS_MORTAS, AR_CONDICIONADO, POSTE, LUMINARIA);
+				ESCADA_DE_TELHA, LAJE_DE_TELHA, ESCADA_DE_CONCRETO, ESCADA_DE_TABUAS_MORTAS, AR_CONDICIONADO, PAINEL_VERMELHO, PAINEL_AZUL,
+				PAINEL_VERDE, PAINEL_AMARELO, PAINEL_BRANCO, LETREIRO_HOSPITAL, LETREIRO_FARMACIA, LETREIRO_POSTO, LETREIRO_MERCADO,
+				LETREIRO_DELEGACIA, LETREIRO_ESCOLA, LETREIRO_BOMBEIROS, LETREIRO_LOJA, TOLDO_VERMELHO, TOLDO_VERDE, TOLDO_AZUL,
+				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 

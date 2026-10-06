@@ -24,9 +24,9 @@ Comece aqui:
 | [[05-ferramentas-de-teste]] | o `devilsden_dev`: roteiro automático, mapa visto de cima, contagem e fotos, ou seja, como o agente "vê" o mundo |
 | [[06-o-chao-do-mundo]] | o mod Terra: o tipo de mundo, por que não há água nem minério, o relevo, os 5 biomas, o vulcão, os blocos e líquidos novos, as árvores mortas, o "nenhum mob comum" e o Nether desligado |
 | [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
-| [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões) e as ruínas soltas |
+| [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas e os estabelecimentos (posto, mercado, hospital, escola…) |
 
-## Estado em 04/10/2026
+## Estado em 06/10/2026
 
 - **M0 (fundação) concluído:** `mods/` com núcleo, terra e as ferramentas de teste. Ver
   [[04-os-mods-do-pack]] e [[05-ferramentas-de-teste]].
@@ -35,8 +35,9 @@ Comece aqui:
 - **M2 (atmosfera e clima) feito, com os ajustes do dono:** ver [[07-a-atmosfera]].
 - **M3a (povoados e estradas) aprovado pelo dono:** ver [[08-cidades-e-estradas]].
 - **M3b (vilas e ruínas) aprovado pelo dono.**
-- **M3c1 (prédios completos e variados) feito, aguardando o dono:** ver [[08-cidades-e-estradas]].
-  Os estabelecimentos (M3c2) e as metrópoles (M3c3) vêm depois.
+- **M3c1 (prédios completos e variados) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
+- **M3c2 (os estabelecimentos) feito em 06/10/2026, aguardando o dono:** ver [[08-cidades-e-estradas]].
+  As metrópoles (M3c3) vêm depois.
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

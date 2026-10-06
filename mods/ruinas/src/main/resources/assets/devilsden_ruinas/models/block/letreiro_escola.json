@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "devilsden_ruinas:block/letreiro_escola",
+    "north": "devilsden_ruinas:block/letreiro_escola",
+    "south": "devilsden_ruinas:block/letreiro_escola",
+    "east": "devilsden_ruinas:block/letreiro_lado",
+    "west": "devilsden_ruinas:block/letreiro_lado",
+    "up": "devilsden_ruinas:block/letreiro_lado",
+    "down": "devilsden_ruinas:block/letreiro_lado"
+  }
+}

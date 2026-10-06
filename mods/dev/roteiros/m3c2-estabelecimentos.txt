@@ -1,0 +1,96 @@
+# M3c2, os estabelecimentos (pedido do dono, 06/10/2026): a vila de cima e de lado, com os
+# estabelecimentos grandes nos quarteirões e as lojas de rua; cada tipo de perto (na quina, para
+# mostrar duas fachadas; o lote de casa, de frente); o shopping por dentro; a escola por trás (a
+# quadra); as bombas do posto. A busca do ir_predio parte de onde a câmera está e cresce até 8 km:
+# primeiro os da vila do m3b e do m3c1 (-615, -887), depois os que podem estar longe.
+# A lista do que existe em volta (tipo, lugar, estado) e o que aconteceu com os candidatos a posto
+# ficam em saida/m3c2_lista/estabelecimentos.json.
+# ⛑ 06/10/2026 — rodada 1 (teste_m3h): a busca ia só a 1.500 blocos, e o shopping, o galpão e a
+# conveniência não apareceram; a câmera "quina" de uma loja caiu dentro do vizinho (lote de casa:
+# "fora"). Rodada 2 (teste_m3i): o galpão ficou atrás de um morro (câmera mais alta) e a vista
+# "dentro" do posto caiu ao lado da loja (as bombas, de "fora", olhando para baixo).
+mundo teste_m3j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+comando dd planta m3c2_planta
+comando dd estabelecimentos 4000 m3c2_lista
+sincronizar 6000
+esperar 600
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+esperar 40
+foto m3c2_vila_de_cima
+comando dd ir_povoado vila 30 0 35
+sincronizar 2000
+esperar 300
+foto m3c2_vila_de_lado
+comando dd ir_predio escola 0 quina 12 8 22
+sincronizar 6000
+esperar 400
+foto m3c2_escola
+comando dd ir_predio escola 0 fundo 4 12 40
+sincronizar 2000
+esperar 200
+foto m3c2_escola_quadra
+comando dd ir_predio delegacia 0 quina 12 7 22
+sincronizar 6000
+esperar 300
+foto m3c2_delegacia
+comando dd ir_predio hospital 0 quina 14 12 22
+sincronizar 6000
+esperar 300
+foto m3c2_hospital
+comando dd ir_predio loja 0 fora 8 3 8
+sincronizar 6000
+esperar 300
+foto m3c2_loja_1
+comando dd ir_predio loja 1 fora 8 3 8
+sincronizar 2000
+esperar 200
+foto m3c2_loja_2
+comando dd ir_predio farmacia 0 fora 8 3 8
+sincronizar 6000
+esperar 300
+foto m3c2_farmacia
+comando dd ir_predio conveniencia 0 fora 9 3 8
+sincronizar 6000
+esperar 400
+foto m3c2_conveniencia
+comando dd ir_predio igreja 0 quina 14 8 18
+sincronizar 6000
+esperar 400
+foto m3c2_igreja
+comando dd ir_predio mercado 0 quina 13 9 25
+sincronizar 6000
+esperar 400
+foto m3c2_mercado
+comando dd ir_predio posto 0 quina 10 9 28
+sincronizar 6000
+esperar 400
+foto m3c2_posto
+comando dd ir_predio posto 0 fora 2 5 35
+sincronizar 2000
+esperar 200
+foto m3c2_posto_bombas
+comando dd ir_predio shopping 0 quina 16 13 25
+sincronizar 6000
+esperar 400
+foto m3c2_shopping
+comando dd ir_predio shopping 0 dentro 0 1 20
+sincronizar 2000
+esperar 200
+foto m3c2_shopping_dentro
+comando dd ir_predio galpao 0 quina 14 14 32
+sincronizar 6000
+esperar 400
+foto m3c2_galpao
+comando dd ir_predio bombeiros 0 quina 12 7 22
+sincronizar 6000
+esperar 400
+foto m3c2_bombeiros
+comando dd estabelecimentos 1000 m3c2_postos
+sincronizar 2000
+sair

@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_ruinas:block/pneus_lado",
+    "lado": "devilsden_ruinas:block/pneus_lado",
+    "topo": "devilsden_ruinas:block/pneus_topo"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "south": {
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "east": {
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            14,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#topo"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#topo",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

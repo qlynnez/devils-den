@@ -22,14 +22,14 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
  * 3. buracos nas paredes e nas lajes, e paredes gastas, mais quanto menor o estado;
  * 4. DESABAR: o que ficou sem ligação com o chão cai e vira entulho no andar de baixo. Nenhum
  *    bloco fica voando;
- * 5. entulho espalhado pelos pisos, mais nos prédios mais destruídos.
+ * 5. entulho em montes pelos pisos, mais nos prédios mais destruídos.
  * Conta pura: só depende da ficha do prédio, das explosões e da semente (ArquitetoTest).
  */
 public final class Arquiteto {
 	static final int A = Predio.ALTURA_DO_ANDAR;
 
 	/** O desenho e se ele tem armação de aço (o concreto que cai deixa vigas). */
-	private record Desenho(Volume volume, boolean armacao) {
+	record Desenho(Volume volume, boolean armacao) {
 	}
 
 	private Arquiteto() {
@@ -47,12 +47,14 @@ public final class Arquiteto {
 			case ESQUELETO -> esqueleto(w, d, p.andares(), r);
 			case MURO -> muro(w, d, p.estado(), r);
 			case PRACA -> praca(w, d, r);
+			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 		};
 		Volume v = desenho.volume().girado(p.frente());
 		if (p.tipo() != Tipo.PRACA) {
 			estragar(v, p, explosoes, desenho.armacao(), r);
 			desabar(v, r);
 			entulhoDentro(v, p.estado(), r);
+			consertarBombas(v);
 		}
 		return v;
 	}
@@ -401,7 +403,7 @@ public final class Arquiteto {
 
 	// ------------------------------------------------------------------------------ as partes
 	/** O chão do lote todo (o quintal, nivelado). */
-	private static void quintal(Volume v, int w, int d) {
+	static void quintal(Volume v, int w, int d) {
 		for (int x = 0; x < w; x++) {
 			for (int z = 0; z < d; z++) {
 				v.por(x, 0, z, Peca.CHAO);
@@ -410,7 +412,7 @@ public final class Arquiteto {
 	}
 
 	/** O corpo: o piso, o ar de dentro e as paredes do contorno (os cantos são pilares; o rodapé, a primeira fileira de base). */
-	private static void corpo(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, boolean rodape) {
+	static void corpo(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, boolean rodape) {
 		for (int x = bx0; x <= bx1; x++) {
 			for (int z = bz0; z <= bz1; z++) {
 				boolean borda = x == bx0 || x == bx1 || z == bz0 || z == bz1;
@@ -424,7 +426,7 @@ public final class Arquiteto {
 	}
 
 	/** A laje no nível y, por dentro do contorno; com 'vao', nas linhas dos pilares ela leva viga. */
-	private static void laje(Volume v, int bx0, int bz0, int bx1, int bz1, int y, int[] vao) {
+	static void laje(Volume v, int bx0, int bz0, int bx1, int bz1, int y, int[] vao) {
 		for (int x = bx0 + 1; x < bx1; x++) {
 			for (int z = bz0 + 1; z < bz1; z++) {
 				Peca peca = Peca.LAJE;
@@ -441,12 +443,12 @@ public final class Arquiteto {
 	}
 
 	/** Está numa linha de pilares? (a cada 'vao' a partir de a, e sempre em b) */
-	private static boolean linha(int c, int a, int b, int vao) {
+	static boolean linha(int c, int a, int b, int vao) {
 		return c == a || c == b || (c - a) % vao == 0;
 	}
 
 	/** A laje do alto e a mureta em volta (com falhas). */
-	private static void lajeComMureta(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, SplittableRandom r) {
+	static void lajeComMureta(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, SplittableRandom r) {
 		for (int x = bx0 + 1; x < bx1; x++) {
 			for (int z = bz0 + 1; z < bz1; z++) {
 				if (v.em(x, topo, z) == Peca.AR) {
@@ -465,7 +467,7 @@ public final class Arquiteto {
 	}
 
 	/** Telhado de duas águas com telha, sobre as paredes; devolve a altura da cumeeira. */
-	private static int duasAguas(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, boolean cumeeiraEmX) {
+	static int duasAguas(Volume v, int bx0, int bz0, int bx1, int bz1, int topo, boolean cumeeiraEmX) {
 		int cumeeira = topo;
 		int comprimento = cumeeiraEmX ? bz1 - bz0 : bx1 - bx0;
 		for (int i = 0; i <= comprimento; i++) {
@@ -493,7 +495,7 @@ public final class Arquiteto {
 	}
 
 	/** A porta da frente (1 ou 2 de largura, 2 de altura). */
-	private static void porta(Volume v, int meio, int bz0, boolean larga) {
+	static void porta(Volume v, int meio, int bz0, boolean larga) {
 		for (int y = 1; y <= 2; y++) {
 			v.por(meio, y, bz0, Peca.AR);
 			if (larga) {
@@ -503,7 +505,7 @@ public final class Arquiteto {
 	}
 
 	/** O vidro de uma janela: inteiro e sujo, quebrado ou sem nada (os inteiros sobram mais nos prédios inteiros). */
-	private static Peca vidro(SplittableRandom r, boolean paredeEmX, double estado) {
+	static Peca vidro(SplittableRandom r, boolean paredeEmX, double estado) {
 		double s = r.nextDouble();
 		double inteiro = 0.12 + 0.3 * estado;
 		if (s < inteiro) {
@@ -516,7 +518,7 @@ public final class Arquiteto {
 	}
 
 	/** As janelas da casa nas quatro paredes: 0 simples (1 a cada 3), 1 duplas (2 por 2), 2 altas (1 a cada 2, 2 de altura). */
-	private static void janelas(Volume v, SplittableRandom r, int bx0, int bz0, int bx1, int bz1, int andares, int padrao, double estado) {
+	static void janelas(Volume v, SplittableRandom r, int bx0, int bz0, int bx1, int bz1, int andares, int padrao, double estado) {
 		for (int k = 0; k < andares; k++) {
 			for (int lado = 0; lado < 4; lado++) {
 				boolean emX = lado < 2;
@@ -542,7 +544,7 @@ public final class Arquiteto {
 	}
 
 	/** As janelas do sobrado, entre os pilares: 0 em faixa, 1 em pares, 2 simples; o térreo da loja fica de fora. */
-	private static void janelasEntrePilares(Volume v, SplittableRandom r, int bx0, int bz0, int bx1, int bz1, int andares, int vao, int padrao,
+	static void janelasEntrePilares(Volume v, SplittableRandom r, int bx0, int bz0, int bx1, int bz1, int andares, int vao, int padrao,
 			double estado, boolean loja) {
 		for (int k = 0; k < andares; k++) {
 			for (int lado = 0; lado < 4; lado++) {
@@ -580,7 +582,7 @@ public final class Arquiteto {
 	 * Um lance de escada: 4 degraus de (x0, z0) andando (dx, dz), do nível 'base' ao de cima; abre a
 	 * laje de cima sobre os 3 primeiros degraus (o 4º já é o nível da laje).
 	 */
-	private static void lance(Volume v, int x0, int z0, int dx, int dz, int base) {
+	static void lance(Volume v, int x0, int z0, int dx, int dz, int base) {
 		Peca degrau = dz < 0 ? Peca.ESCADA_N : dz > 0 ? Peca.ESCADA_S : dx > 0 ? Peca.ESCADA_L : Peca.ESCADA_O;
 		for (int k = 1; k <= A; k++) {
 			int x = x0 + dx * (k - 1);
@@ -599,7 +601,7 @@ public final class Arquiteto {
 	 * A escada em zigue-zague: os lances pares sobem de (x0, z0) andando (dx, dz); os ímpares, na raia
 	 * ao lado (ox, oz), voltam no sentido contrário. Cada lance começa ao lado de onde o anterior chegou.
 	 */
-	private static void escadaria(Volume v, int x0, int z0, int dx, int dz, int ox, int oz, int lances) {
+	static void escadaria(Volume v, int x0, int z0, int dx, int dz, int ox, int oz, int lances) {
 		for (int f = 0; f < lances; f++) {
 			if (f % 2 == 0) {
 				lance(v, x0, z0, dx, dz, f * A);
@@ -610,7 +612,7 @@ public final class Arquiteto {
 	}
 
 	/** A casinha da escada na laje, em volta das duas raias; devolve o retângulo dela (x0, z0, x1, z1). */
-	private static int[] casinha(Volume v, int[] escada, int andares, int topo) {
+	static int[] casinha(Volume v, int[] escada, int andares, int topo) {
 		int xa = Math.min(escada[0], escada[0] + escada[4] + escada[2] * (A - 1));
 		int xb = Math.max(escada[0], escada[0] + escada[4] + escada[2] * (A - 1));
 		int za = Math.min(escada[1], escada[1] + escada[5] + escada[3] * (A - 1));
@@ -641,12 +643,12 @@ public final class Arquiteto {
 		return new int[] {x0, z0, x1, z1};
 	}
 
-	private static boolean dentroDe(int[] ret, int x, int z) {
+	static boolean dentroDe(int[] ret, int x, int z) {
 		return ret != null && x >= ret[0] - 1 && x <= ret[2] + 1 && z >= ret[1] - 1 && z <= ret[3] + 1;
 	}
 
 	/** A caixa d'água: 4 pernas de aço e o tanque de chapa 2×2×2 em cima. */
-	private static void caixaDagua(Volume v, int x0, int z0, int topo, int[] casinha) {
+	static void caixaDagua(Volume v, int x0, int z0, int topo, int[] casinha) {
 		for (int x = x0; x <= x0 + 1; x++) {
 			for (int z = z0; z <= z0 + 1; z++) {
 				if (dentroDe(casinha, x, z)) {
@@ -705,8 +707,10 @@ public final class Arquiteto {
 				}
 			}
 		}
-		// 1. o alto que caiu (só abaixo de 0,6): a borda irregular por um ruído suave
-		if (estado < 0.6 && p.tipo() != Tipo.MURO) {
+		// 1. o alto que caiu (só abaixo de 0,6): a borda irregular por um ruído suave. O estabelecimento de
+		// 1 andar não perde o alto (sumiria a cobertura do posto, a faixa do mercado): perde pedaços do teto
+		boolean umAndar = p.tipo().estabelecimento() && p.andares() <= 1;
+		if (estado < 0.6 && p.tipo() != Tipo.MURO && !umAndar) {
 			double base = alto * (0.35 + 0.9 * estado);
 			double[][] ruido = ruido(v.largura, v.profundidade, r);
 			for (int x = 0; x < v.largura; x++) {
@@ -714,6 +718,22 @@ public final class Arquiteto {
 					double corte = base + (ruido[x][z] - 0.5) * alto * 0.5 * (1 - estado);
 					for (int y = Math.max(1, (int) Math.ceil(corte)); y < v.altura; y++) {
 						cortar(v, x, y, z, armacao, r);
+					}
+				}
+			}
+		}
+		if (estado < 0.6 && umAndar) {
+			double[][] mancha = ruido(v.largura, v.profundidade, r);
+			double limite = (0.6 - estado) * 0.9;
+			for (int x = 0; x < v.largura; x++) {
+				for (int z = 0; z < v.profundidade; z++) {
+					if (mancha[x][z] >= limite) {
+						continue;
+					}
+					for (int y = 3; y < v.altura; y++) {
+						if (cobertura(v.em(x, y, z))) {
+							v.por(x, y, z, Peca.AR);
+						}
 					}
 				}
 			}
@@ -752,6 +772,8 @@ public final class Arquiteto {
 						}
 					} else if ((peca == Peca.LAJE || peca == Peca.TELHADO) && r.nextDouble() < (1 - estado) * 0.12) {
 						v.por(x, y, z, Peca.AR);
+					} else if (painel(peca) && r.nextDouble() < (1 - estado) * 0.06) {
+						v.por(x, y, z, Peca.AR);
 					} else if (armacao && peca == Peca.PILAR && v.em(x, y + 1, z) == Peca.AR && y >= A && r.nextDouble() < 0.6) {
 						for (int k = 1; k <= 1 + r.nextInt(2); k++) {
 							if (v.em(x, y + k, z) == Peca.AR) {
@@ -762,6 +784,19 @@ public final class Arquiteto {
 				}
 			}
 		}
+	}
+
+	/** O que é teto ou telhado (o estabelecimento de 1 andar perde em pedaços; as vigas ficam). */
+	private static boolean cobertura(Peca peca) {
+		return switch (peca) {
+			case LAJE, LAJE_VIGA_X, LAJE_VIGA_Z, TELHADO, TELHA, TELHA_N, TELHA_L, TELHA_S, TELHA_O, TELHA_LAJE, CHAPA -> true;
+			default -> painel(peca);
+		};
+	}
+
+	static boolean painel(Peca peca) {
+		return peca == Peca.PAINEL_VERMELHO || peca == Peca.PAINEL_AZUL || peca == Peca.PAINEL_VERDE || peca == Peca.PAINEL_AMARELO
+				|| peca == Peca.PAINEL_BRANCO;
 	}
 
 	/** Tira o bloco: o concreto cai; na laje com viga, fica a viga; no pilar, às vezes a coluna de aço. */
@@ -781,7 +816,7 @@ public final class Arquiteto {
 	}
 
 	/** Um ruído suave de 0 a 1 na planta do lote (quadrados de 4 blocos interpolados). */
-	private static double[][] ruido(int w, int d, SplittableRandom r) {
+	static double[][] ruido(int w, int d, SplittableRandom r) {
 		int gw = w / 4 + 2;
 		int gd = d / 4 + 2;
 		double[][] grade = new double[gw][gd];
@@ -866,23 +901,82 @@ public final class Arquiteto {
 		}
 	}
 
-	/** O entulho espalhado pelos pisos: mais no prédio mais destruído, nunca em cima da escada nem colado nela. */
+	/**
+	 * O entulho pelos pisos, em MONTES: em cada andar, um monte para cada 6 blocos que a chance cobriria,
+	 * cada um de raio 1 ou 2, mais alto no meio (o bloco inteiro e, às vezes, outro em cima) e com lajes
+	 * na borda; e uns poucos pedaços soltos. Mais no prédio mais destruído; nunca em cima da escada nem
+	 * colado nela.
+	 * ⛑ 06/10/2026 — espalhado por igual (e depois com um ruído suave), o salão do shopping virou um campo
+	 * de cubos soltos (rodadas 2 e 3 do m3c2): o que desaba junta em montes.
+	 */
 	static void entulhoDentro(Volume v, double estado, SplittableRandom r) {
 		double chance = 0.03 + 0.14 * (1 - estado);
 		for (int y = 0; y + 1 < v.altura; y++) {
+			java.util.List<int[]> pisos = new java.util.ArrayList<>();
 			for (int z = 0; z < v.profundidade; z++) {
 				for (int x = 0; x < v.largura; x++) {
-					Peca chao = v.em(x, y, z);
-					boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z
-							|| chao == Peca.TELHADO;
-					if (!piso || v.em(x, y + 1, z) != Peca.AR || pertoDeEscada(v, x, y + 1, z)) {
-						continue;
+					if (livreParaEntulho(v, x, y, z)) {
+						pisos.add(new int[] {x, z});
 					}
-					if (r.nextDouble() < chance) {
-						v.por(x, y + 1, z, Peca.ENTULHO);
-						if (r.nextDouble() < 0.3 && v.em(x, y + 2, z) == Peca.AR) {
-							v.por(x, y + 2, z, Peca.ENTULHO_LAJE);
+				}
+			}
+			if (pisos.isEmpty()) {
+				continue;
+			}
+			for (int[] c : pisos) {
+				if (r.nextDouble() < chance * 0.15) {
+					v.por(c[0], y + 1, c[1], r.nextBoolean() ? Peca.ENTULHO : Peca.ENTULHO_LAJE);
+				}
+			}
+			int montes = (int) Math.floor(pisos.size() * chance / 6.0 + r.nextDouble());
+			for (int m = 0; m < montes; m++) {
+				int[] c = pisos.get(r.nextInt(pisos.size()));
+				int raio = 1 + r.nextInt(2);
+				for (int dx = -raio; dx <= raio; dx++) {
+					for (int dz = -raio; dz <= raio; dz++) {
+						double d = Math.hypot(dx, dz);
+						int x = c[0] + dx;
+						int z = c[1] + dz;
+						if (d > raio + 0.3 || !livreParaEntulho(v, x, y, z) || r.nextDouble() >= 0.9 - 0.3 * d) {
+							continue;
 						}
+						boolean meio = dx == 0 && dz == 0;
+						v.por(x, y + 1, z, meio || r.nextDouble() < 0.55 ? Peca.ENTULHO : Peca.ENTULHO_LAJE);
+						if (meio && v.em(x, y + 2, z) == Peca.AR) {
+							v.por(x, y + 2, z, r.nextBoolean() ? Peca.ENTULHO : Peca.ENTULHO_LAJE);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/** Dá para pôr entulho em cima deste bloco? (é piso, laje ou telhado, com ar em cima e longe da escada) */
+	private static boolean livreParaEntulho(Volume v, int x, int y, int z) {
+		Peca chao = v.em(x, y, z);
+		boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z || chao == Peca.TELHADO;
+		return piso && v.em(x, y + 1, z) == Peca.AR && !pertoDeEscada(v, x, y + 1, z);
+	}
+
+	/**
+	 * A bomba de combustível tem dois blocos: a metade que ficou sem a outra (o estrago levou uma) sai
+	 * também. No jogo, a metade sozinha sumiria no primeiro toque.
+	 */
+	static void consertarBombas(Volume v) {
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (v.em(x, y, z) == Peca.BOMBA_BAIXO && (v.em(x, y + 1, z) != Peca.BOMBA_CIMA || v.rumo(x, y + 1, z) != v.rumo(x, y, z))) {
+						v.por(x, y, z, Peca.AR);
+					}
+				}
+			}
+		}
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (v.em(x, y, z) == Peca.BOMBA_CIMA && v.em(x, y - 1, z) != Peca.BOMBA_BAIXO) {
+						v.por(x, y, z, Peca.AR);
 					}
 				}
 			}

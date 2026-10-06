@@ -702,6 +702,474 @@ def ar_condicionado_topo():
     return img
 
 
+# ------------------------------------------------------------- os estabelecimentos (M3c2)
+def _envelhecer(img, rng, sujeira=0.06, desbote=0.12):
+    """Desbota (puxa para o cinza) e suja de pontos escuros: tudo no ermo esta' velho."""
+    cinza = img[..., :3].mean(axis=2, keepdims=True)
+    img[..., :3] = img[..., :3] * (1 - desbote) + cinza * desbote
+    pontos = rng.random((N, N))
+    img[pontos < sujeira, :3] *= 0.72
+    return img
+
+
+def _escorrido(img, rng, quantos, forca=0.82):
+    """Escorridos de chuva: linhas verticais mais escuras descendo do alto."""
+    for _ in range(quantos):
+        x = int(rng.integers(0, N))
+        for y in range(int(rng.integers(3, 12))):
+            img[y, x, :3] *= forca
+    return img
+
+
+def _painel(semente, cores, escorrido=0.82):
+    """O painel de fachada (o ACM): a chapa pintada lisa, com a junta escura embaixo e na direita (as
+    placas emendam de bloco em bloco), escorridos de chuva e a tinta desbotada."""
+    rng = np.random.default_rng(semente)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), cores)
+    img[N - 1, :] = img[N - 1, :] * 0.62
+    img[:, N - 1] = img[:, N - 1] * 0.62
+    img[0, :] = img[0, :] * 1.08
+    img = _escorrido(img, rng, 3, escorrido)
+    return _envelhecer(img, rng, 0.03, 0.08)
+
+
+def painel_vermelho():
+    return _painel(9301, ["#74302A", "#80362F", "#8C3D35", "#97453C"])
+
+
+def painel_azul():
+    return _painel(9302, ["#2F4664", "#354E6F", "#3C577A", "#446084"])
+
+
+def painel_verde():
+    return _painel(9303, ["#30573A", "#366242", "#3D6C49", "#457751"])
+
+
+def painel_amarelo():
+    return _painel(9304, ["#9A7A2E", "#A68534", "#B2903B", "#BD9B43"])
+
+
+def painel_branco():
+    return _painel(9305, ["#A9A69E", "#B4B1A9", "#BEBBB3", "#C8C5BD"], 0.93)
+
+
+# Os desenhos dos letreiros (12x12, no meio do bloco): '.' e' o fundo; as outras letras, as cores de
+# cada um. Sem palavra nenhuma: o estilo e' "sem pais" (pedido do dono, 04/10/2026).
+# ⛑ 06/10/2026 — na 1a previa, o livro com linhas escuras parecia um "88" de calculadora e a sacola
+# parecia um cadeado: o livro ficou com as linhas claras, e a loja ganhou a etiqueta de preco.
+DESENHOS = {
+    "cruz": [
+        "....####....",
+        "....####....",
+        "....####....",
+        "....####....",
+        "############",
+        "############",
+        "############",
+        "############",
+        "....####....",
+        "....####....",
+        "....####....",
+        "....####....",
+    ],
+    "bomba": [
+        ".######.....",
+        ".#oooo#.#...",
+        ".#oooo#..#..",
+        ".######..#..",
+        ".######..#..",
+        ".######..#..",
+        ".######..#..",
+        ".######.##..",
+        ".######.#...",
+        ".######.#...",
+        ".######.....",
+        "########....",
+    ],
+    "carrinho": [
+        "#...........",
+        ".#..........",
+        ".##########.",
+        "..#.#.#.#.#.",
+        "..#########.",
+        "...#.#.#.#..",
+        "...########.",
+        "....#.......",
+        "....#######.",
+        "............",
+        "....##..##..",
+        "....##..##..",
+    ],
+    "estrela": [
+        ".....##.....",
+        ".....##.....",
+        "....####....",
+        "....####....",
+        "############",
+        ".##########.",
+        "..########..",
+        "...######...",
+        "...######...",
+        "..###..###..",
+        "..##....##..",
+        ".##......##.",
+    ],
+    "livro": [
+        "............",
+        "............",
+        "##........##",
+        "#w##....##w#",
+        "#wwww##wwww#",
+        "#w--w##w--w#",
+        "#wwww##wwww#",
+        "#w--w##w--w#",
+        "#wwww##wwww#",
+        "#####ww#####",
+        "....####....",
+        "............",
+    ],
+    "chama": [
+        ".....#......",
+        ".....##.....",
+        "....###.....",
+        "....####....",
+        "...#####..#.",
+        "..######.##.",
+        ".###oo######",
+        ".##oooo#####",
+        ".##ooooo####",
+        ".##ooYoo###.",
+        "..##oYYo##..",
+        "...######...",
+    ],
+    "etiqueta": [
+        ".......#####",
+        "......######",
+        ".....###oo##",
+        "....####oo##",
+        "...#########",
+        "..#########.",
+        ".#########..",
+        "#########...",
+        ".#######....",
+        "..#####.....",
+        "...###......",
+        "....#.......",
+    ],
+}
+
+
+def _letreiro(semente, fundo, desenho, cores):
+    """O letreiro: a moldura de metal escuro com ferrugem, o fundo pintado e o desenho no meio, tudo
+    desbotado, sujo e riscado."""
+    rng = np.random.default_rng(semente)
+    img = paleta(normalizar(0.7 * rng.random((N, N)) + 0.3 * ruido(rng, 4)), fundo)
+    for y, linha in enumerate(DESENHOS[desenho]):
+        for x, ch in enumerate(linha):
+            if ch != ".":
+                img[2 + y, 2 + x] = hexa(cores[ch]) + rng.uniform(-8, 8)
+    moldura = paleta(normalizar(rng.random((N, N))), ["#34312E", "#3E3A36", "#48433E"])
+    borda = np.zeros((N, N), dtype=bool)
+    borda[0, :] = borda[N - 1, :] = borda[:, 0] = borda[:, N - 1] = True
+    img[borda] = moldura[borda]
+    ferrugem = borda & (rng.random((N, N)) < 0.25)
+    img[ferrugem] = hexa("#6E452C")
+    img = _escorrido(img, rng, 2, 0.86)
+    for _ in range(2):
+        x, y = int(rng.integers(2, 13)), int(rng.integers(2, 13))
+        for k in range(int(rng.integers(2, 5))):
+            if 0 < x + k < N - 1:
+                img[y, x + k] = img[y, x + k] * 0.8 + hexa("#D8D4CC") * 0.2
+    return _envelhecer(img, rng, 0.05, 0.12)
+
+
+BRANCO_VELHO = ["#B8B4AA", "#C2BEB4", "#CBC7BD"]
+
+
+def letreiro_hospital():
+    return _letreiro(9311, BRANCO_VELHO, "cruz", {"#": "#A8302A"})
+
+
+def letreiro_farmacia():
+    return _letreiro(9312, BRANCO_VELHO, "cruz", {"#": "#3A8A4A"})
+
+
+def letreiro_posto():
+    return _letreiro(9313, ["#7E2B25", "#8A312A", "#953830"], "bomba", {"#": "#D8D2C6", "o": "#3A3A3A"})
+
+
+def letreiro_mercado():
+    return _letreiro(9314, ["#335E3B", "#3A6943", "#41734A"], "carrinho", {"#": "#D8D2C6"})
+
+
+def letreiro_delegacia():
+    return _letreiro(9315, ["#2A4168", "#304A74", "#36527E"], "estrela", {"#": "#C9A440"})
+
+
+def letreiro_escola():
+    return _letreiro(9316, ["#A8842C", "#B48E33", "#BF983A"], "livro", {"#": "#3A2E26", "w": "#D8D2C6", "-": "#8E8A82"})
+
+
+def letreiro_bombeiros():
+    return _letreiro(9317, ["#7E2B25", "#8A312A", "#953830"], "chama", {"#": "#D8782E", "o": "#E8C04A", "Y": "#F0E0A0"})
+
+
+def letreiro_loja():
+    return _letreiro(9318, ["#4E3460", "#583B6B", "#624276"], "etiqueta", {"#": "#D8D2C6", "o": "#4E3460"})
+
+
+def letreiro_lado():
+    """O lado e o alto da caixa do letreiro: chapa de metal escuro, a junta e a ferrugem."""
+    rng = np.random.default_rng(9319)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#3A3734", "#433F3B", "#4C4843"])
+    img[:, 0] = img[:, N - 1] = hexa("#2C2A27")
+    return _ferrugem(img, rng, 0.7)
+
+
+def _toldo(semente, cor):
+    """O toldo (RGBA): a lona listrada de cor e de branco sujo, as listras descendo a rampa, a barra de
+    franjas na ponta de fora (o alto da textura) e rasgos onde a lona apodreceu."""
+    rng = np.random.default_rng(semente)
+    img = np.zeros((N, N, 4))
+    clara = paleta(normalizar(rng.random((N, N))), ["#B5AE9C", "#BFB8A6", "#C9C2B0"])
+    escura = paleta(normalizar(rng.random((N, N))), cor)
+    listra = (np.arange(N) // 3) % 2 == 0
+    img[..., :3] = np.where(listra[None, :, None], escura, clara)
+    img[..., 3] = 255
+    img = _envelhecer(img, rng, 0.04, 0.15)
+    img[..., :3] *= (0.86 + 0.14 * np.linspace(1, 0, N))[:, None, None]
+    for x in range(N):
+        if x % 4 in (2, 3):
+            img[0, x, 3] = 0
+    rasgo = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N))) > 0.83
+    rasgo[0:2, :] = False
+    img[rasgo, 3] = 0
+    return img
+
+
+def toldo_vermelho():
+    return _toldo(9321, ["#7A2C26", "#86322B", "#913931"])
+
+
+def toldo_verde():
+    return _toldo(9322, ["#2E5A38", "#346440", "#3A6E47"])
+
+
+def toldo_azul():
+    return _toldo(9323, ["#2C4466", "#324C71", "#38547C"])
+
+
+def _chapa_pintada(rng, cores):
+    return paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), cores)
+
+
+def bomba_lado():
+    """O lado da bomba: a chapa branca suja com a faixa vermelha da bandeira no meio e a ferrugem."""
+    rng = np.random.default_rng(9331)
+    img = _chapa_pintada(rng, ["#A9A59B", "#B3AFA5", "#BDB9AF"])
+    img[5:9, :] = _chapa_pintada(rng, ["#7E2B25", "#8A312A", "#953830"])[5:9, :]
+    img[:, 0] = img[:, N - 1] = hexa("#5E5A54")
+    img = _ferrugem(img, rng, 0.74)
+    return _escorrido(img, rng, 3)
+
+
+def bomba_frente():
+    """A frente de baixo da bomba: a chapa com a faixa e o bico preso no encaixe (o buraco escuro)."""
+    img = bomba_lado()
+    rng = np.random.default_rng(9332)
+    img[9:14, 5:11] = hexa("#2A2826")
+    img[10:13, 7:9] = hexa("#141312")
+    img[9, 6:10] = hexa("#3A3836")
+    img[2:4, 3:13] = hexa("#4A4743")
+    return _envelhecer(img, rng, 0.04, 0.05)
+
+
+def bomba_tela():
+    """O mostrador: a tela apagada, rachada, com os números desbotados, e os botões embaixo."""
+    rng = np.random.default_rng(9333)
+    img = _chapa_pintada(rng, ["#A9A59B", "#B3AFA5", "#BDB9AF"])
+    img[2:10, 2:14] = hexa("#1E2421")
+    for x in range(3, 13):
+        if x % 3 != 2:
+            img[4, x] = hexa("#3E4A42")
+            img[7, x] = hexa("#3E4A42")
+    for k in range(5):
+        img[3 + k, 5 + k] = hexa("#6E7C74")
+    for x in (4, 7, 10):
+        img[12, x] = hexa("#3A3836")
+        img[12, x + 1] = hexa("#3A3836")
+    img[:, 0] = img[:, N - 1] = hexa("#5E5A54")
+    return _ferrugem(img, rng, 0.78)
+
+
+def bomba_marca():
+    """A placa da bandeira no alto da bomba: a cor dela e uma faixa branca."""
+    rng = np.random.default_rng(9334)
+    img = _chapa_pintada(rng, ["#7E2B25", "#8A312A", "#953830"])
+    img[6:9, :] = _chapa_pintada(rng, ["#B8B4AA", "#C2BEB4", "#CBC7BD"])[6:9, :]
+    return _envelhecer(_escorrido(img, rng, 2), rng)
+
+
+def bomba_topo():
+    """O alto e o fundo da bomba: chapa cinza encardida."""
+    rng = np.random.default_rng(9335)
+    img = _chapa_pintada(rng, ["#6E6B66", "#787570", "#827F7A"])
+    return _ferrugem(img, rng, 0.7)
+
+
+def porta_de_aco():
+    """A porta de aço de enrolar: as lâminas horizontais (claro em cima, escuro na dobra), amassados e
+    a ferrugem escorrendo."""
+    rng = np.random.default_rng(9341)
+    img = np.zeros((N, N, 3))
+    for y in range(N):
+        tom = ["#8A8D90", "#7A7D80", "#62656A", "#6E7175"][y % 4]
+        img[y, :] = hexa(tom)
+    img += (rng.random((N, N, 1)) - 0.5) * 10
+    img = _ferrugem(img, rng, 0.66, ("#6A4A32", "#7E5638", "#8E623E"))
+    amassado = normalizar(ruido(rng, 4)) > 0.85
+    img[amassado] *= 0.8
+    return img
+
+
+def porta_de_aco_borda():
+    rng = np.random.default_rng(9342)
+    return _chapa_pintada(rng, ["#5E6164", "#686B6E", "#727578"])
+
+
+def alambrado():
+    """O alambrado (RGBA): a tela de arame em losangos, cinza e enferrujada, e o vão transparente."""
+    rng = np.random.default_rng(9343)
+    img = np.zeros((N, N, 4))
+    tons = paleta(normalizar(rng.random((N, N))), ["#6E6A64", "#7E7A74", "#8E8A84"])
+    yy, xx = np.mgrid[0:N, 0:N]
+    arame = ((xx + yy) % 4 == 0) | ((xx - yy) % 4 == 0)
+    img[arame, :3] = tons[arame]
+    img[arame, 3] = 255
+    ferrugem = arame & (normalizar(ruido(rng, 4)) > 0.7)
+    img[ferrugem, :3] = hexa("#7A5236")
+    return img
+
+
+def alambrado_borda():
+    rng = np.random.default_rng(9344)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(rng.random((N, N))), ["#6E6A64", "#7E7A74"])
+    img[..., 3] = 255
+    return img
+
+
+def vidro_fume():
+    """O vidro fumê (RGBA): escuro, azulado, quase sem ver dentro; um reflexo claro na diagonal e a
+    poeira juntando embaixo."""
+    rng = np.random.default_rng(9345)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.2 * rng.random((N, N))), ["#26313A", "#2C3842", "#333F4A"])
+    img[..., 3] = 175
+    for k in range(7):
+        if 0 <= 12 - k < N:
+            img[2 + k, 12 - k, :3] = hexa("#7A8A96")
+            img[2 + k, 12 - k, 3] = 200
+    img[12:, :, :3] = img[12:, :, :3] * 0.7 + hexa("#6E665A") * 0.3
+    img[12:, :, 3] = 200
+    return img
+
+
+def vidro_fume_borda():
+    rng = np.random.default_rng(9346)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(rng.random((N, N))), ["#232C34", "#2A343D"])
+    img[..., 3] = 210
+    return img
+
+
+def quadra():
+    """O piso da quadra: o cimento pintado de verde-azulado, gasto (o cimento aparece) e rachado."""
+    rng = np.random.default_rng(9351)
+    img = paleta(normalizar(0.55 * rng.random((N, N)) + 0.45 * ruido(rng, 8)), ["#3B6259", "#416A61", "#477269", "#4D7A70"])
+    gasto = normalizar(ruido(rng, 4)) > 0.78
+    img[gasto] = img[gasto] * 0.4 + hexa("#8E8C86") * 0.6
+    img = _rachaduras(img, rng, 1, "#2E4741")
+    return _envelhecer(img, rng, 0.03, 0.1)
+
+
+def quadra_com_faixa():
+    """O piso da quadra com a faixa branca gasta, de cima a baixo (o bloco gira para seguir a linha)."""
+    img = quadra()
+    rng = np.random.default_rng(9352)
+    tinta = paleta(normalizar(rng.random((N, N))), ["#B0ADA4", "#BAB7AE", "#C4C1B8"])
+    faixa = np.zeros((N, N), dtype=bool)
+    faixa[:, 6:10] = True
+    falha = normalizar(0.6 * ruido(rng, 8) + 0.4 * rng.random((N, N))) < 0.2
+    img[faixa & ~falha] = tinta[faixa & ~falha]
+    return img
+
+
+def bandeira():
+    """A bandeira (RGBA): o pano desbotado até ninguém saber de onde era, com uma faixa escura gasta
+    no meio, rasgado na ponta e furado."""
+    rng = np.random.default_rng(9361)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#A49C88", "#AEA692", "#B8B09C"])
+    img[6:10, :, :3] = paleta(normalizar(rng.random((N, N))), ["#6A4A3C", "#764F40", "#805646"])[6:10, :]
+    img[..., 3] = 255
+    for y in range(2, N):
+        rasgo = int(rng.integers(0, 5))
+        img[y, :rasgo, 3] = 0
+    img[0:2, :, 3] = 0
+    furos = normalizar(ruido(rng, 4) + 0.3 * rng.random((N, N))) > 0.86
+    img[furos, 3] = 0
+    return _envelhecer(img, rng, 0.04, 0.1)
+
+
+def pneus_lado():
+    """A pilha de três pneus vista de lado: a borracha preta gasta, a banda de rodagem e as frestas entre eles."""
+    rng = np.random.default_rng(9371)
+    img = paleta(normalizar(rng.random((N, N))), ["#1E1E1E", "#262626", "#2E2E2E"])
+    for y0 in (0, 5, 10):
+        for x in range(N):
+            if (x + y0) % 3 == 0:
+                img[y0 + 2, x] = hexa("#3A3A3A")
+        img[min(N - 1, y0 + 4), :] = hexa("#101010")
+    img[N - 1, :] = hexa("#101010")
+    return _envelhecer(img, rng, 0.02, 0.0)
+
+
+def pneus_topo():
+    """O pneu de cima visto do alto: o anel de borracha e o buraco do meio."""
+    rng = np.random.default_rng(9372)
+    yy, xx = np.mgrid[0:N, 0:N]
+    d = np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2)
+    img = paleta(normalizar(rng.random((N, N))), ["#1E1E1E", "#262626", "#2E2E2E"])
+    img[d < 3.6] = hexa("#0C0C0C")
+    img[(d >= 3.6) & (d < 4.4)] = hexa("#3A3A3A")
+    return img
+
+
+def tambor_lado():
+    """O tambor de óleo: a tinta azul desbotada, os dois frisos, a ferrugem comendo de baixo."""
+    rng = np.random.default_rng(9381)
+    img = _chapa_pintada(rng, ["#2C4A6A", "#325274", "#385A7E"])
+    for y in (4, 11):
+        img[y, :] = img[y, :] * 0.7
+        img[y - 1, :] = img[y - 1, :] * 1.15
+    img[0, :] = img[N - 1, :] = hexa("#3A3836")
+    ferrugem = (normalizar(ruido(rng, 4)) + np.linspace(0, 0.5, N)[:, None]) > 1.05
+    img[ferrugem] = paleta(normalizar(rng.random((N, N))), ["#5E3A24", "#74462A", "#8A5530"])[ferrugem]
+    return _escorrido(img, rng, 2)
+
+
+def tambor_topo():
+    """A tampa do tambor: a chapa com o aro, o bocal e a ferrugem."""
+    rng = np.random.default_rng(9382)
+    yy, xx = np.mgrid[0:N, 0:N]
+    d = np.sqrt((xx - 7.5) ** 2 + (yy - 7.5) ** 2)
+    img = _chapa_pintada(rng, ["#33506E", "#395878", "#3F6082"])
+    img[(d > 5.6) & (d < 6.6)] = hexa("#24384E")
+    img[(xx - 10.5) ** 2 + (yy - 5.5) ** 2 < 2.2] = hexa("#5A5A58")
+    return _ferrugem(img, rng, 0.72)
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -756,6 +1224,41 @@ GERADORES = [
     ("devilsden_ruinas", "telha", telha),
     ("devilsden_ruinas", "ar_condicionado", ar_condicionado),
     ("devilsden_ruinas", "ar_condicionado_topo", ar_condicionado_topo),
+    ("devilsden_ruinas", "painel_vermelho", painel_vermelho),
+    ("devilsden_ruinas", "painel_azul", painel_azul),
+    ("devilsden_ruinas", "painel_verde", painel_verde),
+    ("devilsden_ruinas", "painel_amarelo", painel_amarelo),
+    ("devilsden_ruinas", "painel_branco", painel_branco),
+    ("devilsden_ruinas", "letreiro_hospital", letreiro_hospital),
+    ("devilsden_ruinas", "letreiro_farmacia", letreiro_farmacia),
+    ("devilsden_ruinas", "letreiro_posto", letreiro_posto),
+    ("devilsden_ruinas", "letreiro_mercado", letreiro_mercado),
+    ("devilsden_ruinas", "letreiro_delegacia", letreiro_delegacia),
+    ("devilsden_ruinas", "letreiro_escola", letreiro_escola),
+    ("devilsden_ruinas", "letreiro_bombeiros", letreiro_bombeiros),
+    ("devilsden_ruinas", "letreiro_loja", letreiro_loja),
+    ("devilsden_ruinas", "letreiro_lado", letreiro_lado),
+    ("devilsden_ruinas", "toldo_vermelho", toldo_vermelho),
+    ("devilsden_ruinas", "toldo_verde", toldo_verde),
+    ("devilsden_ruinas", "toldo_azul", toldo_azul),
+    ("devilsden_ruinas", "bomba_lado", bomba_lado),
+    ("devilsden_ruinas", "bomba_frente", bomba_frente),
+    ("devilsden_ruinas", "bomba_tela", bomba_tela),
+    ("devilsden_ruinas", "bomba_marca", bomba_marca),
+    ("devilsden_ruinas", "bomba_topo", bomba_topo),
+    ("devilsden_ruinas", "porta_de_aco", porta_de_aco),
+    ("devilsden_ruinas", "porta_de_aco_borda", porta_de_aco_borda),
+    ("devilsden_ruinas", "alambrado", alambrado),
+    ("devilsden_ruinas", "alambrado_borda", alambrado_borda),
+    ("devilsden_ruinas", "vidro_fume", vidro_fume),
+    ("devilsden_ruinas", "vidro_fume_borda", vidro_fume_borda),
+    ("devilsden_ruinas", "quadra", quadra),
+    ("devilsden_ruinas", "quadra_com_faixa", quadra_com_faixa),
+    ("devilsden_ruinas", "bandeira", bandeira),
+    ("devilsden_ruinas", "pneus_lado", pneus_lado),
+    ("devilsden_ruinas", "pneus_topo", pneus_topo),
+    ("devilsden_ruinas", "tambor_lado", tambor_lado),
+    ("devilsden_ruinas", "tambor_topo", tambor_topo),
 ]
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),

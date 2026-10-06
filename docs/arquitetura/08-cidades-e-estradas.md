@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 04/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, Planta, Predio, Explosao, Arquiteto, Volume, Peca, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao), e o client DevilsDenRuinasClient), as partes das rodovias e das vilas em lab/gera_texturas.py e os comandos povoados, planta, ir_estrada, ir_povoado e ir_predio do devilsden_dev
+atualizado: 06/10/2026
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, Volume, Peca, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas e dos estabelecimentos em lab/gera_texturas.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado e ir_predio do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -16,8 +16,11 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **as vilas e as ruínas (M3b):** ruas em grade com calçada, a praça, os prédios (casas, sobrados,
   esqueletos de concreto, muros), as explosões e o entulho; e as ruínas soltas no ermo;
 - **os prédios completos e variados (M3c1):** cada prédio desenhado inteiro (Arquiteto), com telhado,
-  escada interna, vidro nas janelas, entulho dentro e as vigas de aço onde o concreto caiu.
-  Os estabelecimentos (M3c2) e as metrópoles (M3c3) ainda não existem.
+  escada interna, vidro nas janelas, entulho dentro e as vigas de aço onde o concreto caiu;
+- **os estabelecimentos (M3c2):** loja de rua, farmácia, loja de conveniência, posto, mercado,
+  hospital, delegacia, escola, shopping, igreja, bombeiros e galpão, cada um com a cara do que era.
+  Ficam nos quarteirões e nos lotes das vilas, na beira das rodovias (os postos) e soltos no meio do
+  nada. As metrópoles (M3c3) ainda não existem.
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -187,9 +190,70 @@ para o norte e gira para a rua do lote; tudo sai da semente do prédio.
    cortados;
 4. **desabar:** o que ficou sem ligação com o chão cai, e um terço vira entulho no andar de baixo
    ([[../aprendizados/o-que-ficou-solto-desaba]]);
-5. entulho espalhado pelos pisos, mais no prédio mais destruído (nunca na escada).
+5. entulho em montes pelos pisos (raio 1 ou 2, mais alto no meio, lajes na borda) e uns pedaços
+   soltos, mais no prédio mais destruído (nunca na escada). ⛑ Até o M3c2, espalhado por igual, ele
+   virava um campo de cubos soltos no salão grande do shopping.
 
 **O vidro** de cada janela é sorteado: inteiro e sujo (mais no prédio inteiro), quebrado ou vazio.
+
+### Os estabelecimentos (Estabelecimentos; M3c2)
+O pedido do dono (06/10/2026): "estruturas que realmente lembrem estabelecimentos da vida real,
+postos de gasolina, lojas de conveniência, mercados, hospitais, delegacias, escolas, shoppings e
+outras construções que fazem parte da sociedade", diferentes das casas na largura, no tamanho e no
+material. O Arquiteto desenha cada um com a cara do que era; tudo sai da semente do prédio (os
+tamanhos, as cores, o que tem e o que não tem). A igreja, os bombeiros e o galpão são proposta do
+agente.
+
+| tipo | a cara dele |
+|---|---|
+| loja de rua | no lote de casa, até a calçada: uma ou duas frentes de loja (vitrine com a porta, porta de aço fechada ou meio aberta, ou arrombada), a faixa de painel colorido, às vezes o toldo listrado e o letreiro da etiqueta; com 2 andares, a casa de cima, com a escada |
+| farmácia | a mesma loja, com a faixa verde ou branca, a cruz verde na faixa e outra para fora, na quina; às vezes a cruz verde grande na fachada de cima |
+| loja de conveniência | a frente toda de vidro, a faixa e o letreiro |
+| posto | o pátio de asfalto; a cobertura (a laje fina sobre os pilares, com a faixa funda nas duas cores da bandeira e o letreiro da bomba); as ilhas de concreto, cada uma com o pilar e as bombas nas pontas (algumas levaram); a loja de conveniência no fundo; às vezes a oficina aberta, com os pneus; o totem com o letreiro na beira da estrada |
+| mercado | a caixa grande de 5 ou 6 de pé-direito, com colunas por dentro; a frente de vidro, a entrada larga, a faixa da bandeira até a mureta com os letreiros do carrinho; a marquise; a doca de carga com a porta de aço; o estoque; o estacionamento com as vagas e os postes |
+| hospital | 3 a 5 andares de estrutura aparente, janelas em fita (vidro sujo ou fumê); a marquise das ambulâncias com o letreiro; a cruz vermelha num quadrado branco na fachada; o corredor de ponta a ponta com os quartos; a escada até a laje; o heliponto pintado |
+| delegacia | a faixa azul e a mureta branca, a porta com a marquise e a estrela; grades nas janelas do térreo; as celas no fundo; o mastro com a bandeira; o pátio murado com alambrado em cima e o portão de aço |
+| escola | as salas em fila, com as janelas grandes e a faixa colorida em cada andar; a galeria aberta no fundo (pilares e guarda-corpo); o letreiro do livro; a grade da frente e o mastro; atrás, a quadra com as faixas, as traves e o alambrado, às vezes coberta |
+| shopping | o vidro fumê no meio da fachada e os lados revestidos de painel em duas cores; a marquise com os letreiros; por dentro, o átrio vazado com o guarda-corpo (em cima dele, só a armação de aço) e as lojas dos dois lados, com a vitrine ou a porta de aço e a faixa do nome; a escada até a laje; o estacionamento |
+| igreja | a nave alta de duas águas, as pilastras e as janelas compridas, a rosácea; a torre com os vãos do sino, o sino e a cruz (na frente ou do lado); o altar e a cruz na parede do fundo; a grade em volta |
+| bombeiros | a garagem com 2 ou 3 portas largas, a faixa vermelha com a chama, o escritório; o alojamento em cima, com a escada; a torre de treino |
+| galpão | a parede baixa e a chapa ondulada até o alto, os pilares, o telhado de chapa sobre as treliças de aço, o portão grande; às vezes o mezanino com a escada; tambores e pneus |
+
+- **O material** não segue sempre a vila: o hospital é de reboco (branco) ou de concreto; o mercado,
+  o shopping, o posto e a conveniência, de reboco ou concreto; o galpão, de concreto; a delegacia e
+  os bombeiros, de reboco, concreto ou tijolo; a escola, de tijolo, reboco ou concreto. A igreja e a
+  loja de rua seguem a vila (na floresta, há capela de madeira).
+- **O estrago** é o dos prédios, com duas diferenças: o estabelecimento de 1 andar não perde o alto
+  (sumiriam a cobertura do posto e a faixa do mercado): perde pedaços do teto, em manchas, mais
+  quanto pior o estado, e as vigas ficam; e o painel cai aos pedaços. A bomba que perdeu uma metade
+  sai inteira (consertarBombas).
+- **As peças com direção** (o letreiro, o toldo, a bomba, a bandeira, a porta de aço, o alambrado, o
+  vidro fumê, as faixas e o cano) guardam a direção no rumo da célula do Volume, que gira junto com
+  o prédio.
+
+### Onde ficam os estabelecimentos (M3c2)
+- **Na vila (PlantaDaVila):** os grandes ocupam um quarteirão inteiro, o miolo entre as quatro ruas
+  (menos o recuo), de frente para a rua que existe mais perto do centro. Ficam fora o quarteirão que
+  sai do círculo, o que uma rodovia corta e o de morro (o chão a mais de 6 blocos do piso). O do canto
+  da praça perde a faixa dela, fica de frente para a outra rua principal e só vale se a faixa de chão
+  que sobra for plana. Quantos: 1 + raio/45, sorteados em ordem, cada um com a sua chance: igreja
+  80%, mercado 90%, escola 85%, delegacia 60%, hospital 45% (vila de raio 100 ou mais), shopping 25%
+  (raio 120 ou mais), bombeiros 35%, galpão 40%. Os primeiros pegam os quarteirões de dentro (a escola
+  e o shopping, um com 22 de fundo; o mercado, 19); o galpão e os bombeiros, os de fora.
+- **Nos lotes de casa:** as lojas de rua, as farmácias e as conveniências. Viram comércio 45% dos
+  lotes construídos na cruz das ruas principais (até 0,7 do raio), 22% perto do centro (até 0,45) e 6%
+  no resto: loja de rua 62%, conveniência 18%, farmácia 20%.
+- **Na beira da rodovia (PlantaDaRodovia):** os postos. Em cada ponta que chega numa vila ou
+  metrópole, metade de chance de um posto logo antes da entrada (de 35 a 125 blocos depois da
+  borda); no caminho, um terço de chance a cada 1.600 blocos. De frente para a pista, com o pátio a 5
+  blocos do meio dela, na altura do asfalto. Fica fora onde a pista sobe (mais de 2 blocos em 24),
+  onde o chão foge mais de 3 blocos do asfalto, onde a estrada sumiu ali perto, perto de outra
+  rodovia, de vila, de ruína ou de vulcão.
+- **Soltos no meio do nada (PlantaDaRuina):** 18% dos lugares de ruína têm um estabelecimento
+  sozinho, mais inteiro (estado de 0,45 a 0,95), "como se realmente tudo em volta fosse completamente
+  evaporado e só sobrassem elas" (o dono). O sorteio: conveniência 14, posto 12, mercado 12, hospital
+  10, escola 10, galpão 10, delegacia 9, igreja 8, shopping 7, bombeiros 6, farmácia 4. Precisa de chão
+  plano (os cantos a até 5 blocos do piso) e de distância das rodovias; senão, fica a ruína de sempre.
 
 ### A construção dos prédios (Construcao)
 Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
@@ -197,17 +261,34 @@ Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
   do bioma). Na encosta fica à mostra, como um muro de arrimo;
 - acima do piso, sai o morro e a árvore (com o "derrubar" das estradas);
 - o desenho, peça por peça, com o bloco do estilo (o esqueleto é sempre de concreto); o chão do
-  quintal é o do bioma;
+  quintal é o do bioma; o asfalto do estacionamento e do posto, o da pista do bioma;
 - **fora dos lotes**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão firme.
+As plantas de um chunk são as das vilas e das ruínas perto e, desde o M3c2, as das rodovias que
+passam a até uns 50 blocos (os postos).
 
-### Os blocos das vilas (M3b e M3c1)
+### Os blocos das vilas (M3b, M3c1 e M3c2)
 - **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
   para os montes), vidro quebrado (painel translúcido com furos; só sai com toque de seda) e calçada
   (e a laje, que faz o meio-fio).
 - **M3c1:** a viga de metal (perfil I, em pé ou deitada), o vergalhão, a chapa enferrujada, a grade
   enferrujada, o vidro sujo (o que sobrou inteiro), a telha (com a escada e a laje dela), as escadas
   de concreto e de tábuas mortas e o ar-condicionado.
-- Texturas em lab/gera_texturas.py.
+- **M3c2 (25 blocos):**
+  - o painel de fachada em cinco cores (vermelho, azul, verde, amarelo e branco), com a junta e os
+    escorridos de chuva;
+  - os letreiros, um por estabelecimento, sem palavra nenhuma (o estilo é "sem país"): a cruz
+    vermelha do hospital, a cruz verde da farmácia, a bomba do posto, o carrinho do mercado, a estrela
+    da delegacia, o livro da escola, a chama dos bombeiros e a etiqueta de preço da loja (e do
+    shopping). O desenho fica nas duas faces, para servir também de placa para fora da parede;
+  - o toldo listrado (vermelho, verde ou azul), rasgado: a lona fina descendo 22,5° da parede;
+  - a bomba de combustível, de dois blocos, como a porta do jogo: quebrou uma metade, a outra cai
+    junto, e o item sai só da de baixo;
+  - a porta de aço de enrolar, o alambrado e o vidro fumê (painéis, como a vidraça; o fumê só sai com
+    toque de seda);
+  - o piso da quadra e a faixa dela (gira para seguir a linha);
+  - a bandeira rasgada (sem colisão), a pilha de pneus e o tambor de óleo.
+- Texturas em lab/gera_texturas.py; os modelos, os estados e o loot saem de um script do agente
+  (recursos_ruinas.py, do scratchpad), e os JSON ficam no mod.
 
 ## Medido
 
@@ -259,6 +340,34 @@ Fotos da mesma vila do M3b, com o gerador novo: `docs/design/fotos/m3c1/prancha-
 m3c1-predios, mundo teste_m3g). Na 1ª rodada, um esqueleto saiu de madeira (o estilo da vila); agora
 a estrutura é sempre de concreto.
 
+### Os estabelecimentos (M3c2, 06/10/2026)
+| o quê | medida |
+|---|---|
+| 600 estabelecimentos sorteados, de todos os tipos e tamanhos, com e sem explosão (ArquitetoTest) | nenhuma peça solta |
+| 180 de vários andares (hospital, escola, shopping, bombeiros, delegacia, loja) | a escada chega em todos os andares |
+| 240 quase inteiros (estado 0,97) | cada um com a sua cara: o letreiro e a faixa, as bombas do posto, a cruz do hospital, a grade da delegacia, a quadra da escola de 22 de fundo, a cruz e o sino da igreja, a chapa e as treliças do galpão |
+| 300 postos sorteados, com e sem explosão | 1.090 bombas inteiras, nenhuma pela metade |
+| 100 postos, 100 mercados e 100 lojas do mesmo tamanho | 100 desenhos diferentes de cada |
+| 12 vilas de raio 100 a 144 (PlantaDaVilaTest) | 38 estabelecimentos grandes (3,2 por vila) e 98 lojas de rua (8,2 por vila) |
+| 129 km de rodovia no plano (PlantaDaRodoviaTest) | 77 postos (1 a cada 1,7 km), todos fora da pista, de frente para ela e na altura do asfalto |
+| 200 lugares de ruína (PlantaDaRuinaTest) | 34 com um estabelecimento solto (17%) |
+| a até 4 km da vila em (-615, -887), no jogo (rodada 3, mundo teste_m3j) | 46 estabelecimentos: 38 nas vilas (12 grandes: 3 escolas, 3 igrejas, 3 mercados, 2 delegacias e 1 hospital; e 26 lojas de rua, farmácias e conveniências), 6 soltos no ermo e 2 postos |
+| os candidatos a posto ali (o terreno do Leito Seco) | 22 candidatos, 9 postos; ficaram fora 7 pelo chão longe do asfalto, 3 pela pista inclinada e 3 pela estrada destruída |
+
+Fotos: `docs/design/fotos/m3c2/prancha-m3c2.png` (rodadas m3c2-estabelecimentos e m3c2-retoques).
+Foram três rodadas e uma de retoques (mundos teste_m3h, teste_m3i, teste_m3j e teste_m3k):
+- **a 1ª** achou um monte de terra na frente da delegacia: a faixa de chão que sobra entre a rua e o
+  quarteirão da praça ([[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]). E a busca do
+  `/dd ir_predio`, de 1.500 blocos, não achou o shopping, o galpão nem a conveniência;
+- **a 2ª**: a escola sem lugar para a quadra no quarteirão de 21 de fundo (as salas ficaram mais
+  rasas no lote raso); o entulho espalhado por igual no salão do shopping (agora junta em montes); e
+  poucos postos (de 6 em 18 candidatos: as chances subiram e o terreno ficou mais tolerante);
+- **a 3ª** tirou as fotos finais e mostrou que o entulho, com o ruído suave, ainda saía espalhado:
+  agora ele junta em montes;
+- **os retoques** refizeram quatro fotos (a quadra coberta na altura dos olhos, uma conveniência sem
+  prédio na frente, o galpão de frente e o shopping por dentro, com os montes).
+Antes do jogo, a prévia das texturas trocou dois desenhos ([[../aprendizados/o-icone-pequeno-engana]]).
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -292,6 +401,13 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).
 - **Prédio com o piso fora da rua:** o piso sai da altura da rua da frente; se mudar o greide das
   ruas, o piso muda junto.
+- **Letreiro ou toldo virado para a parede:** o rumo não girou com o prédio. O Volume.girado soma as
+  voltas ao rumo (ArquitetoTest.girarGiraORumoDasPecas).
+- **Bomba de combustível pela metade:** a metade sozinha some no primeiro toque do jogo. O
+  consertarBombas tira a que ficou sem a outra (ArquitetoTest, 300 postos).
+- **Posto dentro da pista ou de costas para ela:** o PlantaDaRodoviaTest confere o recuo e a fachada.
+- **Monte de terra na frente de um estabelecimento:** é a faixa de chão entre a rua e um lote aparado
+  ([[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]).
 
 ## O que conferir antes de mexer
 
@@ -306,5 +422,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **O desenho e o estrago dos prédios:** o Arquiteto (cada tipo tem a sua função; o estrago, o
   desabar e o entulho no fim) e os estados em PlantaDaVila e PlantaDaRuina. Confira pelas fotos do
   `/dd ir_predio` (por fora e por dentro).
+- **Os estabelecimentos:** os desenhos, o estilo, os andares, os lotes e o sorteio dos soltos ficam em
+  Estabelecimentos; o lugar, em PlantaDaVila.estabelecimentos, PlantaDaRodovia e PlantaDaRuina.SOLTO.
+  Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram
+  fora) e pelas fotos (`/dd ir_predio TIPO 0 quina ...`).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

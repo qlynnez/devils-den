@@ -32,14 +32,20 @@ import net.minecraft.server.level.ServerLevel;
 
 /**
  * A planta da vila mais perto de quem chamou, SEM gerar terreno (M3b): as ruas, a praça, os lotes
- * coloridos pelo tipo de prédio, as explosões e as rodovias que chegam. Serve para acertar o traçado
+ * coloridos pelo tipo de prédio (cada estabelecimento do M3c2 com a sua cor), as explosões e as
+ * rodovias que chegam. Serve para acertar o traçado
  * em segundos. Salva em {@code saida/<nome>/}: {@code planta.png} (2 pixels por bloco) e
  * {@code planta.json} (quantos de cada tipo, de cada estilo, e onde fica a vila).
  */
 public final class MapaPlanta {
 	private static final int ESCALA = 2;
-	private static final Map<Predio.Tipo, Integer> CORES = Map.of(Predio.Tipo.CASA, 0xD9B38C, Predio.Tipo.SOBRADO, 0xE07B39,
-			Predio.Tipo.ESQUELETO, 0x9A9A9A, Predio.Tipo.MURO, 0x7A5A3A, Predio.Tipo.PRACA, 0xC8C8C8);
+	private static final Map<Predio.Tipo, Integer> CORES = Map.ofEntries(Map.entry(Predio.Tipo.CASA, 0xD9B38C),
+			Map.entry(Predio.Tipo.SOBRADO, 0xE07B39), Map.entry(Predio.Tipo.ESQUELETO, 0x9A9A9A), Map.entry(Predio.Tipo.MURO, 0x7A5A3A),
+			Map.entry(Predio.Tipo.PRACA, 0xC8C8C8), Map.entry(Predio.Tipo.LOJA, 0xC77DD6), Map.entry(Predio.Tipo.FARMACIA, 0x5FCB6E),
+			Map.entry(Predio.Tipo.CONVENIENCIA, 0xF2D35B), Map.entry(Predio.Tipo.POSTO, 0xFF5A3C), Map.entry(Predio.Tipo.MERCADO, 0x3FAF5A),
+			Map.entry(Predio.Tipo.HOSPITAL, 0xFFFFFF), Map.entry(Predio.Tipo.DELEGACIA, 0x3C64D2), Map.entry(Predio.Tipo.ESCOLA, 0xF0B428),
+			Map.entry(Predio.Tipo.SHOPPING, 0xB43CB4), Map.entry(Predio.Tipo.IGREJA, 0x8C5A3C), Map.entry(Predio.Tipo.BOMBEIROS, 0xC8281E),
+			Map.entry(Predio.Tipo.GALPAO, 0x6E7882));
 
 	private MapaPlanta() {
 	}

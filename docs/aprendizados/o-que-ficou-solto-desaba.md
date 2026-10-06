@@ -23,6 +23,10 @@ responde: "vamos explodir (desmoronar, destruir) prédios na geração" · "tem 
 - **Antes (M3b):** o estrago era regra por coluna (a explosão derruba a coluna acima, a laje só onde
   as paredes chegam). Funcionava para caixas simples, mas não servia para telhado de duas águas,
   sacada, escada, caixa d'água e vigas.
+- **06/10/2026, os estabelecimentos do M3c2:** a mesma busca segurou desenhos bem mais soltos (a
+  cobertura do posto em cima dos pilares, a quadra coberta, o átrio do shopping, o totem, o mastro):
+  600 estabelecimentos sorteados, de 8 a 40 blocos, com e sem explosão, nenhuma peça solta. A peça
+  de dois blocos (a bomba de combustível) pediu uma regra a mais: a metade que fica sem a outra sai.
 
 ## Como usar
 - Toda estrutura que se estraga na geração: os estabelecimentos (M3c2), as metrópoles (M3c3) e as

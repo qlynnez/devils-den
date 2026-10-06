@@ -9,6 +9,9 @@ import com.devilsden.dev.mapa.AmostraBiomas;
 import com.devilsden.dev.mapa.MapaPlanta;
 import com.devilsden.dev.mapa.MapaPovoados;
 import com.devilsden.dev.mapa.TarefaMapa;
+import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaRodovia;
+import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Desgaste;
@@ -137,6 +140,10 @@ public final class ComandosDev {
 				.then(Commands.literal("planta")
 						.then(Commands.argument("nome", StringArgumentType.word())
 								.executes(ComandosDev::planta)))
+				.then(Commands.literal("estabelecimentos")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 4000))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(ComandosDev::estabelecimentos))))
 				.then(Commands.literal("ir_estrada")
 						.then(Commands.argument("alvo", StringArgumentType.word())
 								.then(Commands.argument("vista", StringArgumentType.word())
@@ -523,38 +530,49 @@ public final class ComandosDev {
 	}
 
 	/**
-	 * Põe a câmera num prédio da vila mais perto: o de número INDICE (0 é o mais perto) do TIPO (casa,
-	 * sobrado, esqueleto, muro). VISTA fora: na rua, DISTANCIA blocos à frente da fachada, olhando para
-	 * ela; VISTA dentro: no meio do térreo, olhando para o fundo. ALTURA conta a partir do piso.
+	 * Põe a câmera num prédio perto de quem chamou (nas vilas, nas ruínas e na beira das rodovias; a
+	 * busca vai a 1.500 blocos e, se não achar, a 4.000 e a 8.000): o de número INDICE (0 é o mais perto)
+	 * do TIPO (casa, sobrado, esqueleto, muro, praca
+	 * e, desde o M3c2, os estabelecimentos: loja, farmacia, conveniencia, posto, mercado, hospital,
+	 * delegacia, escola, shopping, igreja, bombeiros, galpao). VISTA fora: DISTANCIA blocos à frente da
+	 * fachada, olhando para ela; dentro: no meio do térreo, olhando para o fundo; fundo: DISTANCIA blocos
+	 * atrás do prédio, olhando para ele; quina: na diagonal da quina da frente, olhando para o meio dele.
+	 * ALTURA conta a partir do piso.
 	 */
 	private static int irPredio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		Povoado vila = null;
-		for (Povoado no : rodovias.povoados().nosPerto(px, pz, 3)) {
-			if (no.tipo() == Povoados.Tipo.VILA && (vila == null || no.distancia(px, pz) < vila.distancia(px, pz))) {
-				vila = no;
-			}
-		}
-		if (vila == null) {
-			ctx.getSource().sendFailure(Component.literal("[dd] nenhuma vila por perto"));
-			return 0;
-		}
 		Predio.Tipo tipo;
 		try {
 			tipo = Predio.Tipo.valueOf(StringArgumentType.getString(ctx, "tipo").toUpperCase(java.util.Locale.ROOT));
 		} catch (IllegalArgumentException e) {
-			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: casa, sobrado, esqueleto, muro ou praca"));
+			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + java.util.Arrays.toString(Predio.Tipo.values())));
 			return 0;
 		}
-		PlantaDaVila planta = rodovias.planta(vila);
-		java.util.List<Predio> doTipo = new java.util.ArrayList<>(planta.predios().stream().filter(p -> p.tipo() == tipo).toList());
-		doTipo.sort(java.util.Comparator.comparingDouble(p -> Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz)));
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		// ⛑ 06/10/2026 — na 1a rodada do M3c2, o shopping, o galpão e a conveniência não estavam a 1.500 blocos da
+		// vila: a busca cresce (1.500, 4.000 e 8.000) até achar o bastante do tipo
+		java.util.List<Predio> doTipo = new java.util.ArrayList<>();
+		int alcance = 0;
+		for (int busca : new int[] {1500, 4000, 8000}) {
+			alcance = busca;
+			doTipo.clear();
+			for (Planta planta : rodovias.plantasPerto(px - busca, pz - busca, px + busca, pz + busca)) {
+				for (Predio p : planta.predios()) {
+					if (p.tipo() == tipo && !doTipo.contains(p)) {
+						doTipo.add(p);
+					}
+				}
+			}
+			if (doTipo.size() > indice) {
+				break;
+			}
+		}
+		doTipo.sort(java.util.Comparator.comparingDouble(p -> Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz)));
 		if (doTipo.size() <= indice) {
-			ctx.getSource().sendFailure(Component.literal("[dd] a vila só tem " + doTipo.size() + " do tipo " + tipo));
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + doTipo.size() + " do tipo " + tipo + " a até " + alcance + " blocos"));
 			return 0;
 		}
 		Predio p = doTipo.get(indice);
@@ -565,18 +583,106 @@ public final class ComandosDev {
 		double mz = (p.z0() + p.z1() + 1) / 2.0;
 		double fx = nx > 0 ? p.x1() + 1 : nx < 0 ? p.x0() : mx;
 		double fz = nz > 0 ? p.z1() + 1 : nz < 0 ? p.z0() : mz;
-		boolean dentro = StringArgumentType.getString(ctx, "vista").equals("dentro");
+		String vista = StringArgumentType.getString(ctx, "vista");
 		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
-		double cx = dentro ? mx : fx + nx * distancia;
-		double cz = dentro ? mz : fz + nz * distancia;
-		// olhando para dentro do prédio (o contrário da normal); yaw 0 olha para +z
-		float yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
+		double cx;
+		double cz;
+		float yaw;
+		switch (vista) {
+			case "dentro" -> {
+				cx = mx;
+				cz = mz;
+				yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
+			}
+			case "fundo" -> {
+				// atrás do prédio, olhando para o fundo dele
+				double bx = nx < 0 ? p.x1() + 1 : nx > 0 ? p.x0() : mx;
+				double bz = nz < 0 ? p.z1() + 1 : nz > 0 ? p.z0() : mz;
+				cx = bx - nx * distancia;
+				cz = bz - nz * distancia;
+				yaw = (float) Math.toDegrees(Math.atan2(-nx, nz));
+			}
+			case "quina" -> {
+				// na diagonal da quina da frente (a da esquerda de quem olha a fachada), olhando para o meio do prédio
+				double tx = -nz;
+				double tz = nx;
+				double meiaFachada = (nx != 0 ? p.z1() - p.z0() + 1 : p.x1() - p.x0() + 1) / 2.0;
+				cx = fx + tx * (meiaFachada + distancia * 0.7) + nx * distancia;
+				cz = fz + tz * (meiaFachada + distancia * 0.7) + nz * distancia;
+				yaw = (float) Math.toDegrees(Math.atan2(-(mx - cx), mz - cz));
+			}
+			default -> {
+				cx = fx + nx * distancia;
+				cz = fz + nz * distancia;
+				// olhando para dentro do prédio (o contrário da normal); yaw 0 olha para +z
+				yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
+			}
+		}
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), cx, p.piso() + 1 + IntegerArgumentType.getInteger(ctx, "altura"), cz, yaw,
 				FloatArgumentType.getFloat(ctx, "pitch"));
 		String texto = String.format(java.util.Locale.ROOT, "[dd] %s %d de %d: lote (%d, %d) a (%d, %d), %d andar(es), estilo %s, estado %.2f, fachada %s",
 				tipo, indice, doTipo.size(), p.x0(), p.z0(), p.x1(), p.z1(), p.andares(), p.estilo(), p.estado(), p.frente());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * Os estabelecimentos (M3c2) a até RAIO blocos de quem chamou, sem gerar terreno: onde fica cada um,
+	 * de que tipo, de onde (vila, ruína ou rodovia), o piso e o estado. Salva em
+	 * saida/NOME/estabelecimentos.json e diz quantos há de cada tipo.
+	 */
+	private static int estabelecimentos(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		String nome = StringArgumentType.getString(ctx, "nome");
+		java.util.Map<String, Integer> contagem = new java.util.TreeMap<>();
+		java.util.List<java.util.Map<String, Object>> lista = new java.util.ArrayList<>();
+		for (Planta planta : rodovias.plantasPerto(px - raio, pz - raio, px + raio, pz + raio)) {
+			String origem = planta instanceof PlantaDaVila ? "vila" : planta instanceof PlantaDaRuina ? "solto" : planta instanceof PlantaDaRodovia
+					? "rodovia" : "?";
+			for (Predio p : planta.predios()) {
+				double distancia = Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz);
+				if (!p.tipo().estabelecimento() || distancia > raio) {
+					continue;
+				}
+				contagem.merge(p.tipo().name().toLowerCase(java.util.Locale.ROOT), 1, Integer::sum);
+				java.util.Map<String, Object> item = new java.util.LinkedHashMap<>();
+				item.put("tipo", p.tipo().name().toLowerCase(java.util.Locale.ROOT));
+				item.put("origem", origem);
+				item.put("x", (p.x0() + p.x1()) / 2);
+				item.put("z", (p.z0() + p.z1()) / 2);
+				item.put("lote", (p.x1() - p.x0() + 1) + "x" + (p.z1() - p.z0() + 1));
+				item.put("andares", p.andares());
+				item.put("piso", p.piso());
+				item.put("estado", Math.round(p.estado() * 100) / 100.0);
+				item.put("fachada", p.frente().name().toLowerCase(java.util.Locale.ROOT));
+				item.put("distancia", (int) distancia);
+				lista.add(item);
+			}
+		}
+		lista.sort(java.util.Comparator.comparingInt(m -> (Integer) m.get("distancia")));
+		try {
+			Path pasta = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
+			Files.createDirectories(pasta);
+			java.util.Map<String, Object> json = new java.util.LinkedHashMap<>();
+			json.put("centro", java.util.Map.of("x", px, "z", pz));
+			json.put("raio", raio);
+			json.put("quantos", contagem);
+			json.put("candidatos_a_posto", PlantaDaRodovia.motivos());
+			json.put("estabelecimentos", lista);
+			Files.writeString(pasta.resolve("estabelecimentos.json"), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json),
+					java.nio.charset.StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] não deu para gravar a lista: " + e));
+			return 0;
+		}
+		String texto = "[dd] estabelecimentos a até " + raio + " blocos: " + contagem + "; os candidatos a posto: " + PlantaDaRodovia.motivos();
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;

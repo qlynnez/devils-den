@@ -3,6 +3,8 @@ package com.devilsden.ruinas.cidade;
 import java.util.List;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.bloco.Bomba;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
@@ -14,10 +16,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -32,6 +36,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * - acima do piso sai o morro e a árvore (com o "derrubar" das estradas);
  * - o desenho, peça por peça.
  * Fora dos lotes, em volta das explosões, o entulho espalhado no chão firme.
+ *
+ * Desde o M3c2, também os estabelecimentos das vilas, os postos da beira da rodovia (PlantaDaRodovia)
+ * e os soltos no meio do nada (PlantaDaRuina). O asfalto do estacionamento e do posto é o do bioma.
  */
 public final class Construcao {
 	private Construcao() {
@@ -105,17 +112,23 @@ public final class Construcao {
 		}
 		Estrada.limparAcima(level, pos, x, piso + 1, z);
 		BlockState chaoDoQuintal = Estrada.chaoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
+		BlockState asfalto = null;
 		for (int ly = 0; ly < v.altura; ly++) {
 			Peca peca = v.em(lx, ly, lz);
 			if (peca == Peca.NADA || peca == Peca.AR) {
 				continue;
 			}
-			level.setBlock(pos.set(x, piso + ly, z), bloco(peca, m, chaoDoQuintal), 2);
+			if (peca == Peca.ASFALTO && asfalto == null) {
+				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
+			}
+			level.setBlock(pos.set(x, piso + ly, z), bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto), 2);
 		}
 	}
 
-	/** O bloco do jogo de cada peça. */
-	private static BlockState bloco(Peca peca, Materiais m, BlockState chaoDoQuintal) {
+	/** O bloco do jogo de cada peça (o rumo vale para as peças dos estabelecimentos: ver Peca). */
+	private static BlockState bloco(Peca peca, int rumo, Materiais m, BlockState chaoDoQuintal, BlockState asfalto) {
+		boolean correEmX = rumo % 2 == 1;
+		Direction.Axis eixoDaFaixa = correEmX ? Direction.Axis.X : Direction.Axis.Z;
 		return switch (peca) {
 			case CHAO -> chaoDoQuintal;
 			case PISO -> m.piso;
@@ -155,6 +168,36 @@ public final class Construcao {
 			case POSTE -> BlocosRuinas.POSTE.defaultBlockState();
 			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState();
 			case TRONCO -> BlocosTerra.TRONCO_MORTO.defaultBlockState();
+			case PAINEL_VERMELHO -> BlocosRuinas.PAINEL_VERMELHO.defaultBlockState();
+			case PAINEL_AZUL -> BlocosRuinas.PAINEL_AZUL.defaultBlockState();
+			case PAINEL_VERDE -> BlocosRuinas.PAINEL_VERDE.defaultBlockState();
+			case PAINEL_AMARELO -> BlocosRuinas.PAINEL_AMARELO.defaultBlockState();
+			case PAINEL_BRANCO -> BlocosRuinas.PAINEL_BRANCO.defaultBlockState();
+			case LETREIRO_HOSPITAL -> virado(BlocosRuinas.LETREIRO_HOSPITAL, rumo);
+			case LETREIRO_FARMACIA -> virado(BlocosRuinas.LETREIRO_FARMACIA, rumo);
+			case LETREIRO_POSTO -> virado(BlocosRuinas.LETREIRO_POSTO, rumo);
+			case LETREIRO_MERCADO -> virado(BlocosRuinas.LETREIRO_MERCADO, rumo);
+			case LETREIRO_DELEGACIA -> virado(BlocosRuinas.LETREIRO_DELEGACIA, rumo);
+			case LETREIRO_ESCOLA -> virado(BlocosRuinas.LETREIRO_ESCOLA, rumo);
+			case LETREIRO_BOMBEIROS -> virado(BlocosRuinas.LETREIRO_BOMBEIROS, rumo);
+			case LETREIRO_LOJA -> virado(BlocosRuinas.LETREIRO_LOJA, rumo);
+			case TOLDO_VERMELHO -> virado(BlocosRuinas.TOLDO_VERMELHO, rumo);
+			case TOLDO_VERDE -> virado(BlocosRuinas.TOLDO_VERDE, rumo);
+			case TOLDO_AZUL -> virado(BlocosRuinas.TOLDO_AZUL, rumo);
+			case BOMBA_BAIXO -> virado(BlocosRuinas.BOMBA_DE_COMBUSTIVEL, rumo).setValue(Bomba.METADE, DoubleBlockHalf.LOWER);
+			case BOMBA_CIMA -> virado(BlocosRuinas.BOMBA_DE_COMBUSTIVEL, rumo).setValue(Bomba.METADE, DoubleBlockHalf.UPPER);
+			case BANDEIRA -> virado(BlocosRuinas.BANDEIRA, rumo);
+			case PORTAO -> painel(BlocosRuinas.PORTA_DE_ACO, correEmX);
+			case ALAMBRADO -> painel(BlocosRuinas.ALAMBRADO, correEmX);
+			case VIDRO_FUME -> painel(BlocosRuinas.VIDRO_FUME, correEmX);
+			case QUADRA -> BlocosRuinas.QUADRA.defaultBlockState();
+			case QUADRA_FAIXA -> BlocosRuinas.QUADRA_COM_FAIXA.defaultBlockState().setValue(AsfaltoComFaixa.EIXO, eixoDaFaixa);
+			case ASFALTO -> asfalto != null ? asfalto : BlocosRuinas.ASFALTO_RACHADO.defaultBlockState();
+			case VAGA -> BlocosRuinas.ASFALTO_COM_FAIXA.defaultBlockState().setValue(AsfaltoComFaixa.EIXO, eixoDaFaixa);
+			case CANO -> eixo(BlocosRuinas.POSTE, eixoDaFaixa);
+			case CONCRETO -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case PNEUS -> BlocosRuinas.PNEUS.defaultBlockState();
+			case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}
@@ -164,6 +207,17 @@ public final class Construcao {
 		BlockState estado = bloco.defaultBlockState();
 		return emX ? estado.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true)
 				: estado.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+	}
+
+	/** O bloco com a frente (facing) para o rumo: 0 norte, 1 leste, 2 sul, 3 oeste. */
+	private static BlockState virado(Block bloco, int rumo) {
+		Direction para = switch (rumo & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+		return bloco.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, para);
 	}
 
 	private static BlockState eixo(Block bloco, Direction.Axis eixo) {

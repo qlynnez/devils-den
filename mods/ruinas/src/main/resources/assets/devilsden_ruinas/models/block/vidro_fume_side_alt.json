@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_side_alt",
+  "textures": {
+    "pane": "devilsden_ruinas:block/vidro_fume",
+    "edge": "devilsden_ruinas:block/vidro_fume_borda"
+  }
+}

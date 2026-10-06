@@ -14,6 +14,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
@@ -42,6 +43,7 @@ import net.minecraft.world.level.levelgen.RandomState;
  *
  * Desde o M3b, também as PLANTAS das vilas e das ruínas (as ruas, os prédios, as explosões), feitas
  * uma vez e guardadas. O estilo dos prédios sai do bioma no centro de cada uma (Piso.estilos).
+ * Desde o M3c2, também as das rodovias (os postos da beira da estrada).
  */
 public final class Rodovias {
 	/** Até quantos blocos do meio da pista a estrada mexe no mundo (pista, acostamento e taludes). */
@@ -61,6 +63,7 @@ public final class Rodovias {
 	private final PisoEm pisoEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
+	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
 	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
 	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
 	private static final int VOLUMES = 4000;
@@ -191,12 +194,26 @@ public final class Rodovias {
 		});
 	}
 
+	/** A planta da rodovia (os postos da beira dela), feita uma vez e guardada. */
+	public PlantaDaRodovia plantaDaRodovia(Trecho rodovia) {
+		return this.postos.computeIfAbsent(rodovia.semente(), chave -> PlantaDaRodovia.de(rodovia, this.povoados, this.greide, this.desgaste));
+	}
+
 	/**
-	 * As plantas (de vila e de ruína) com algo a até 40 blocos do retângulo: os prédios, as explosões e
-	 * o entulho que elas espalham (até 1,7 raio, raio de no máximo 16).
+	 * As plantas (de vila, de ruína e de rodovia) com algo a até 40 blocos do retângulo: os prédios, as
+	 * explosões e o entulho que elas espalham (até 1,7 raio, raio de no máximo 16). O posto vai até uns
+	 * 50 blocos do meio da pista.
 	 */
 	public List<Planta> plantasPerto(int x0, int z0, int x1, int z1) {
 		List<Planta> perto = new ArrayList<>();
+		for (Trecho t : this.trechosPerto(x0 - 45, z0 - 45, x1 + 45, z1 + 45)) {
+			if (!t.rua()) {
+				PlantaDaRodovia planta = this.plantaDaRodovia(t);
+				if (!planta.predios().isEmpty()) {
+					perto.add(planta);
+				}
+			}
+		}
 		for (Povoado vila : this.vilasPerto(x0, z0, x1, z1, 40)) {
 			perto.add(this.planta(vila));
 		}

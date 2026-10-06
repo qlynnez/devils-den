@@ -190,4 +190,150 @@ class ArquitetoTest {
 			}
 		}
 	}
+
+	// ------------------------------------------------------------------ os estabelecimentos (M3c2)
+	private static final Tipo[] ESTABELECIMENTOS = {Tipo.LOJA, Tipo.FARMACIA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.MERCADO, Tipo.HOSPITAL,
+			Tipo.DELEGACIA, Tipo.ESCOLA, Tipo.SHOPPING, Tipo.IGREJA, Tipo.BOMBEIROS, Tipo.GALPAO};
+
+	/** Um estabelecimento do tipo, de tamanho sorteado: os pequenos num lote de casa; os grandes, de 15 a 40. */
+	private static Predio estabelecimento(Tipo tipo, SplittableRandom r, double estado) {
+		boolean pequeno = tipo == Tipo.LOJA || tipo == Tipo.FARMACIA || tipo == Tipo.CONVENIENCIA;
+		int largura = pequeno ? 8 + r.nextInt(6) : 15 + r.nextInt(26);
+		int fundo = pequeno ? 8 + r.nextInt(5) : 15 + r.nextInt(26);
+		return predio(tipo, largura, fundo, Estabelecimentos.andares(tipo, r.nextDouble()), estado, Frente.values()[r.nextInt(4)], r.nextLong());
+	}
+
+	@Test
+	void nenhumEstabelecimentoFicaVoando() {
+		SplittableRandom r = new SplittableRandom(11);
+		for (int i = 0; i < 600; i++) {
+			Tipo tipo = ESTABELECIMENTOS[i % ESTABELECIMENTOS.length];
+			Predio p = estabelecimento(tipo, r, 0.1 + 0.87 * r.nextDouble());
+			List<Explosao> explosoes = r.nextBoolean() ? List.of()
+					: List.of(new Explosao(100 + r.nextInt(30), 72 + r.nextInt(14), 200 + r.nextInt(30), 4 + r.nextInt(9)));
+			Volume v = Arquiteto.projetar(p, explosoes);
+			assertEquals(0, soltas(v), "peças soltas no estabelecimento " + p);
+		}
+	}
+
+	@Test
+	void aEscadaChegaEmCadaAndarDosEstabelecimentos() {
+		SplittableRandom r = new SplittableRandom(12);
+		Tipo[] comAndares = {Tipo.HOSPITAL, Tipo.ESCOLA, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.DELEGACIA, Tipo.LOJA};
+		for (int i = 0; i < 180; i++) {
+			Tipo tipo = comAndares[i % comAndares.length];
+			int andares = tipo == Tipo.DELEGACIA || tipo == Tipo.LOJA ? 2 : Estabelecimentos.andares(tipo, r.nextDouble());
+			int largura = tipo == Tipo.LOJA ? 9 + r.nextInt(5) : 16 + r.nextInt(20);
+			int fundo = tipo == Tipo.LOJA ? 12 : 16 + r.nextInt(20);
+			Predio p = predio(tipo, largura, fundo, andares, 0.97, Frente.values()[r.nextInt(4)], r.nextLong());
+			Volume v = Arquiteto.projetar(p, List.of());
+			for (int k = 1; k < andares; k++) {
+				int nivel = k * Predio.ALTURA_DO_ANDAR;
+				assertTrue(contar(v, nivel) > 0, tipo + " " + p + ": nenhuma escada chega no nível " + nivel);
+			}
+		}
+	}
+
+	@Test
+	void cadaEstabelecimentoTemACaraDoQueEra() {
+		SplittableRandom r = new SplittableRandom(13);
+		for (int i = 0; i < 240; i++) {
+			Tipo tipo = ESTABELECIMENTOS[i % ESTABELECIMENTOS.length];
+			Predio p = estabelecimento(tipo, r, 0.97);
+			Volume v = Arquiteto.projetar(p, List.of());
+			int paineis = v.contar(Peca.PAINEL_VERMELHO) + v.contar(Peca.PAINEL_AZUL) + v.contar(Peca.PAINEL_VERDE) + v.contar(Peca.PAINEL_AMARELO)
+					+ v.contar(Peca.PAINEL_BRANCO);
+			String qual = tipo + " " + p;
+			switch (tipo) {
+				case POSTO -> {
+					assertTrue(v.contar(Peca.LETREIRO_POSTO) >= 2, "sem o letreiro: " + qual);
+					assertTrue(v.contar(Peca.BOMBA_BAIXO) >= 1, "sem bomba: " + qual);
+				}
+				case MERCADO -> assertTrue(v.contar(Peca.LETREIRO_MERCADO) >= 1 && paineis > 10, "sem a faixa e o letreiro: " + qual);
+				case HOSPITAL -> {
+					assertTrue(v.contar(Peca.LETREIRO_HOSPITAL) >= 1, "sem o letreiro: " + qual);
+					assertTrue(v.contar(Peca.PAINEL_VERMELHO) >= 5, "sem a cruz vermelha: " + qual);
+				}
+				case DELEGACIA -> assertTrue(v.contar(Peca.LETREIRO_DELEGACIA) >= 1 && v.contar(Peca.PAINEL_AZUL) > 5
+						&& v.contar(Peca.GRADE_X) + v.contar(Peca.GRADE_Z) > 0, "sem a estrela, a faixa azul ou a grade: " + qual);
+				case ESCOLA -> {
+					assertTrue(v.contar(Peca.LETREIRO_ESCOLA) >= 1, "sem o letreiro: " + qual);
+					int fundo = p.frente() == Frente.LESTE || p.frente() == Frente.OESTE ? p.largura() : p.profundidade();
+					if (fundo >= 22) {
+						assertTrue(v.contar(Peca.QUADRA) > 0, "sem a quadra: " + qual);
+					}
+				}
+				case SHOPPING -> assertTrue(v.contar(Peca.LETREIRO_LOJA) >= 3 && paineis > 10, "sem os letreiros e o painel: " + qual);
+				case IGREJA -> assertTrue(v.contar(Peca.CANO) >= 2 && v.contar(Peca.CHAPA) >= 1, "sem a cruz ou o sino: " + qual);
+				case BOMBEIROS -> assertTrue(v.contar(Peca.LETREIRO_BOMBEIROS) >= 1 && v.contar(Peca.PAINEL_VERMELHO) > 5, "sem a faixa e a chama: " + qual);
+				case GALPAO -> assertTrue(v.contar(Peca.CHAPA) > 20 && v.contar(Peca.VIGA_X) + v.contar(Peca.VIGA_Z) > 0, "sem a chapa e as treliças: " + qual);
+				case FARMACIA -> assertTrue(v.contar(Peca.LETREIRO_FARMACIA) >= 2, "sem as cruzes verdes: " + qual);
+				case CONVENIENCIA -> assertTrue(v.contar(Peca.LETREIRO_LOJA) >= 1 && paineis > 3, "sem o letreiro: " + qual);
+				default -> assertTrue(paineis > 3, "sem a faixa da loja: " + qual);
+			}
+		}
+	}
+
+	@Test
+	void aBombaNuncaFicaPelaMetade() {
+		SplittableRandom r = new SplittableRandom(14);
+		int bombas = 0;
+		for (int i = 0; i < 300; i++) {
+			Predio p = predio(Tipo.POSTO, 18 + r.nextInt(9), 16 + r.nextInt(5), 1, 0.1 + 0.87 * r.nextDouble(), Frente.values()[r.nextInt(4)],
+					r.nextLong());
+			List<Explosao> explosoes = r.nextBoolean() ? List.of()
+					: List.of(new Explosao(100 + r.nextInt(26), 70 + r.nextInt(6), 200 + r.nextInt(20), 3 + r.nextInt(6)));
+			Volume v = Arquiteto.projetar(p, explosoes);
+			for (int y = 0; y < v.altura; y++) {
+				for (int z = 0; z < v.profundidade; z++) {
+					for (int x = 0; x < v.largura; x++) {
+						if (v.em(x, y, z) == Peca.BOMBA_BAIXO) {
+							bombas++;
+							assertEquals(Peca.BOMBA_CIMA, v.em(x, y + 1, z), "bomba sem a metade de cima em " + p);
+							assertEquals(v.rumo(x, y, z), v.rumo(x, y + 1, z), "as metades viradas para lados diferentes em " + p);
+						} else if (v.em(x, y, z) == Peca.BOMBA_CIMA) {
+							assertEquals(Peca.BOMBA_BAIXO, v.em(x, y - 1, z), "bomba sem a metade de baixo em " + p);
+						}
+					}
+				}
+			}
+		}
+		System.out.printf("[medida] 300 postos sorteados: %d bombas inteiras%n", bombas);
+		assertTrue(bombas > 300);
+	}
+
+	@Test
+	void doisEstabelecimentosDoMesmoTipoNaoSaemIguais() {
+		for (Tipo tipo : new Tipo[] {Tipo.POSTO, Tipo.MERCADO, Tipo.LOJA}) {
+			Set<String> assinaturas = new HashSet<>();
+			for (long semente = 1; semente <= 100; semente++) {
+				boolean pequeno = tipo == Tipo.LOJA;
+				Predio p = predio(tipo, pequeno ? 10 : 22, pequeno ? 10 : 20, 1, 0.8, Frente.NORTE, semente * 104729);
+				Volume v = Arquiteto.projetar(p, List.of());
+				StringBuilder assinatura = new StringBuilder();
+				for (Peca peca : Peca.values()) {
+					assinatura.append(v.contar(peca)).append(',');
+				}
+				assinaturas.add(assinatura.toString());
+			}
+			System.out.printf("[medida] 100 do tipo %s do mesmo tamanho: %d desenhos diferentes%n", tipo, assinaturas.size());
+			assertTrue(assinaturas.size() >= 90, tipo + ": desenhos diferentes " + assinaturas.size());
+		}
+	}
+
+	@Test
+	void girarGiraORumoDasPecas() {
+		Volume v = new Volume(3, 1, 2);
+		v.por(0, 0, 0, Peca.LETREIRO_POSTO, 0);
+		v.por(2, 0, 1, Peca.TOLDO_AZUL, 1);
+		Volume leste = v.girado(Frente.LESTE);
+		// a frente desenhada (norte) vai para o leste: o letreiro que olhava para o norte olha para o leste
+		assertEquals(Peca.LETREIRO_POSTO, leste.em(1, 0, 0));
+		assertEquals(1, leste.rumo(1, 0, 0));
+		assertEquals(Peca.TOLDO_AZUL, leste.em(0, 0, 2));
+		assertEquals(2, leste.rumo(0, 0, 2));
+		Volume sul = v.girado(Frente.SUL);
+		assertEquals(2, sul.rumo(2, 0, 1));
+		assertEquals(3, sul.rumo(0, 0, 0));
+	}
 }

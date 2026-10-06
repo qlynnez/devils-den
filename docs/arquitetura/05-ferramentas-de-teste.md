@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 04/10/2026
+atualizado: 06/10/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
@@ -83,6 +83,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3a-postes.txt | um poste inteiro de perto (`/dd ir_bloco` na luminária), no mundo do m3a-estradas |
 | m3b-vilas.txt | o M3b: a planta da vila mais perto, a vila de cima e de lado, as ruas com calçada, o mapa da vila com a contagem e ruínas soltas |
 | m3c1-predios.txt | o M3c1: a mesma vila, as casas e os sobrados de perto, por fora e por dentro (com a escada), um esqueleto com as vigas, uma rua e uma ruína |
+| m3c2-estabelecimentos.txt | o M3c2: a lista dos estabelecimentos em volta da mesma vila, a vila de cima e de lado, cada tipo de estabelecimento na quina (o mais perto, mesmo longe), o shopping por dentro, a escola por trás (a quadra) e as bombas do posto |
+| m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -142,16 +144,32 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - `/dd ir_povoado TIPO ALTURA YAW PITCH`: voa até o centro do povoado mais perto do TIPO (`vila`,
   `metropole` ou `ruina`), com a câmera do ir_bloco.
 - `/dd ir_predio TIPO INDICE VISTA DISTANCIA ALTURA PITCH` (desde o M3c1): põe a câmera no prédio de
-  número INDICE (0 é o mais perto) do TIPO (casa, sobrado, esqueleto, muro, praca) da vila mais
-  perto:
-  - VISTA `fora`: na rua, DISTANCIA blocos à frente da fachada, olhando para ela. ⚠ Até 8 ou 9 blocos:
-    mais longe, a câmera cai dentro do prédio do outro lado da rua;
+  número INDICE (0 é o mais perto de quem chamou) do TIPO: casa, sobrado, esqueleto, muro, praca e,
+  desde o M3c2, os estabelecimentos (loja, farmacia, conveniencia, posto, mercado, hospital,
+  delegacia, escola, shopping, igreja, bombeiros, galpao):
+  - procura nas vilas, nas ruínas (os estabelecimentos soltos) e na beira das rodovias (os postos),
+    a até 1.500 blocos; se não achar, a até 4.000 e a 8.000 (⛑ 06/10/2026: na 1ª rodada do M3c2, o
+    shopping, o galpão e a conveniência não estavam a 1.500 da vila). A busca longa gera nada, mas a
+    ida até lá gera os chunks: `sincronizar` e `esperar` mais;
+  - VISTA `fora`: DISTANCIA blocos à frente da fachada, olhando para ela. ⚠ No lote de casa, até 8 ou 9
+    blocos: mais longe, a câmera cai dentro do prédio do outro lado da rua;
   - VISTA `dentro`: no meio do térreo, olhando para o fundo (onde fica a escada);
+  - VISTA `fundo` (M3c2): DISTANCIA blocos atrás do prédio, olhando para ele (a quadra da escola, o
+    pátio da delegacia);
+  - VISTA `quina` (M3c2): na diagonal da quina da frente, olhando para o meio do prédio: mostra duas
+    fachadas. ⚠ No lote de casa, a quina cai no vizinho: use `fora`;
   - o log escreve o lote, os andares, o estilo, o estado e a fachada.
+- `/dd estabelecimentos RAIO NOME` (desde o M3c2): os estabelecimentos a até RAIO blocos, sem gerar
+  terreno, em `saida/NOME/estabelecimentos.json`: o tipo, de onde (`vila`, `solto` ou `rodovia`), o
+  centro, o lote, os andares, o piso, o estado, a fachada e a distância; quantos de cada tipo; e o
+  que aconteceu com os candidatos a posto até ali (quantos, e por que cada um ficou fora: na ponta
+  ou com a estrada destruída, sem lugar do lado, pista inclinada, chão longe do asfalto, perto de
+  outra coisa).
 - `/dd planta NOME` (desde o M3b): a planta da vila mais perto, sem gerar terreno, em
   `saida/NOME/`:
   - `planta.png`, 2 pixels por bloco: as ruas com a calçada, a praça, os lotes pintados pelo tipo de
-    prédio (casa, sobrado, esqueleto, muro), as explosões em vermelho e as rodovias em preto;
+    prédio (casa, sobrado, esqueleto, muro e, desde o M3c2, cada estabelecimento com a sua cor), as
+    explosões em vermelho e as rodovias em preto;
   - `planta.json`, quantos prédios de cada tipo e de cada estilo.
 
 ### Os cuidados que já estão no código

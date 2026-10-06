@@ -5,18 +5,23 @@ import java.util.Arrays;
 /**
  * O prédio desenhado, bloco a bloco, antes de ir para o mundo: uma caixa de Peca com x (largura), y
  * (altura, a partir do piso do térreo) e z (profundidade). Fora da caixa, é NADA.
+ *
+ * Cada célula guarda também um RUMO (0 norte, 1 leste, 2 sul, 3 oeste): a direção das peças dos
+ * estabelecimentos (Peca). Pôr uma peça sem rumo zera o rumo da célula.
  */
 public final class Volume {
 	public final int largura;
 	public final int altura;
 	public final int profundidade;
 	private final Peca[] celulas;
+	private final byte[] rumos;
 
 	public Volume(int largura, int altura, int profundidade) {
 		this.largura = largura;
 		this.altura = altura;
 		this.profundidade = profundidade;
 		this.celulas = new Peca[largura * altura * profundidade];
+		this.rumos = new byte[largura * altura * profundidade];
 		Arrays.fill(this.celulas, Peca.NADA);
 	}
 
@@ -28,16 +33,32 @@ public final class Volume {
 		return this.dentro(x, y, z) ? this.celulas[(y * this.profundidade + z) * this.largura + x] : Peca.NADA;
 	}
 
+	/** O rumo da célula: 0 norte, 1 leste, 2 sul, 3 oeste. */
+	public int rumo(int x, int y, int z) {
+		return this.dentro(x, y, z) ? this.rumos[(y * this.profundidade + z) * this.largura + x] : 0;
+	}
+
 	public void por(int x, int y, int z, Peca peca) {
+		this.por(x, y, z, peca, 0);
+	}
+
+	/** Põe a peça com o rumo dela (0 norte, 1 leste, 2 sul, 3 oeste). */
+	public void por(int x, int y, int z, Peca peca, int rumo) {
 		if (this.dentro(x, y, z)) {
-			this.celulas[(y * this.profundidade + z) * this.largura + x] = peca;
+			int i = (y * this.profundidade + z) * this.largura + x;
+			this.celulas[i] = peca;
+			this.rumos[i] = (byte) (rumo & 3);
 		}
 	}
 
 	/** Põe a peça só onde ainda não há nada sólido. */
 	public void porSeVazio(int x, int y, int z, Peca peca) {
+		this.porSeVazio(x, y, z, peca, 0);
+	}
+
+	public void porSeVazio(int x, int y, int z, Peca peca, int rumo) {
 		if (!this.em(x, y, z).solida()) {
-			this.por(x, y, z, peca);
+			this.por(x, y, z, peca, rumo);
 		}
 	}
 
@@ -50,6 +71,12 @@ public final class Volume {
 		int w = troca ? this.profundidade : this.largura;
 		int d = troca ? this.largura : this.profundidade;
 		Volume girado = new Volume(w, this.altura, d);
+		int voltas = switch (frente) {
+			case NORTE -> 0;
+			case LESTE -> 1;
+			case SUL -> 2;
+			case OESTE -> 3;
+		};
 		for (int y = 0; y < this.altura; y++) {
 			for (int z = 0; z < this.profundidade; z++) {
 				for (int x = 0; x < this.largura; x++) {
@@ -73,7 +100,7 @@ public final class Volume {
 							lz = z;
 						}
 					}
-					girado.por(lx, y, lz, this.em(x, y, z).girada(frente));
+					girado.por(lx, y, lz, this.em(x, y, z).girada(frente), this.rumo(x, y, z) + voltas);
 				}
 			}
 		}

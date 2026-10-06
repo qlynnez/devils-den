@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devilsden_ruinas:block/toldo_azul"
+    },
+    "facing=east": {
+      "model": "devilsden_ruinas:block/toldo_azul",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devilsden_ruinas:block/toldo_azul",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devilsden_ruinas:block/toldo_azul",
+      "y": 270
+    }
+  }
+}

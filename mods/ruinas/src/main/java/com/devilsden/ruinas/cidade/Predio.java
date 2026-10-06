@@ -23,7 +23,19 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		/** O que sobrou de uma casa derrubada: o muro baixo e o entulho. */
 		MURO,
 		/** A praça do centro da vila, onde as rodovias chegam: só o chão de calçada. */
-		PRACA
+		PRACA,
+		/** Os estabelecimentos pequenos (M3c2), num lote de casa: a loja de rua, a farmácia, a loja de conveniência. */
+		LOJA, FARMACIA, CONVENIENCIA,
+		/**
+		 * Os estabelecimentos grandes (M3c2): num quarteirão inteiro da vila, à beira da rodovia (o
+		 * posto) ou soltos no meio do nada (Estabelecimentos).
+		 */
+		POSTO, MERCADO, HOSPITAL, DELEGACIA, ESCOLA, SHOPPING, IGREJA, BOMBEIROS, GALPAO;
+
+		/** É um estabelecimento (M3c2), e não uma casa? */
+		public boolean estabelecimento() {
+			return this.ordinal() >= LOJA.ordinal();
+		}
 	}
 
 	/** De que o prédio é feito (Paleta): estilo misto, sem país (pedido do dono, 04/10/2026). */

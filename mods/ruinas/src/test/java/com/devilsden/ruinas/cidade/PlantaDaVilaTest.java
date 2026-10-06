@@ -52,8 +52,39 @@ class PlantaDaVilaTest {
 				p.explosoes().size(), tipos);
 		assertEquals(1, tipos.getOrDefault(Tipo.PRACA, 0));
 		assertTrue(p.ruas().size() >= 8, "ruas: " + p.ruas().size());
-		int construidos = tipos.getOrDefault(Tipo.CASA, 0) + tipos.getOrDefault(Tipo.SOBRADO, 0) + tipos.getOrDefault(Tipo.ESQUELETO, 0);
+		int construidos = 0;
+		for (Predio predio : p.predios()) {
+			construidos += predio.tipo() != Tipo.PRACA && predio.tipo() != Tipo.MURO ? 1 : 0;
+		}
 		assertTrue(construidos >= 20 && construidos <= 120, "prédios: " + construidos);
+	}
+
+	@Test
+	void temEstabelecimentosGrandesELojasDeRua() {
+		int grandes = 0;
+		int lojas = 0;
+		int vilas = 0;
+		for (int i = 0; i < 12; i++) {
+			Povoado vila = new Povoado(Povoados.Tipo.VILA, 1000 + i * 4096, 2000, 100 + i * 4, 4242 + i);
+			PlantaDaVila p = PlantaDaVila.de(vila, POVOADOS, terreno(), List.of(), PESOS);
+			vilas++;
+			for (Predio predio : p.predios()) {
+				if (!predio.tipo().estabelecimento()) {
+					continue;
+				}
+				boolean pequeno = predio.tipo() == Tipo.LOJA || predio.tipo() == Tipo.FARMACIA || predio.tipo() == Tipo.CONVENIENCIA;
+				if (pequeno) {
+					lojas++;
+				} else {
+					grandes++;
+					// o grande ocupa o miolo do quarteirão: maior que qualquer lote de casa
+					assertTrue(predio.largura() >= 15 && predio.profundidade() >= 15, "estabelecimento pequeno demais: " + predio);
+				}
+			}
+		}
+		System.out.printf("[medida] %d vilas: %d estabelecimentos grandes e %d lojas de rua%n", vilas, grandes, lojas);
+		assertTrue(grandes >= vilas, "estabelecimentos grandes: " + grandes);
+		assertTrue(lojas >= 2 * vilas, "lojas de rua: " + lojas);
 	}
 
 	@Test

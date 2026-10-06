@@ -261,6 +261,8 @@ outras construções que fazem parte da sociedade".
   concreto que caíram, deixando apenas as vigas de sustentação";
 - "dentre outros tipos de blocos que ajudem na imersão do jogador nessa paisagem desolada".
 
+**O M3c1 foi aprovado (06/10/2026):** "Gostei dos prédios, pode seguir para o M3c2".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

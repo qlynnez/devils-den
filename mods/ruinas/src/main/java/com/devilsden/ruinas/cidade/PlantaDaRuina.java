@@ -16,9 +16,18 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * Uma RUÍNA solta no meio do nada (M3b): 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5) e 1 ou 2
  * explosões que espalham entulho em volta, "pedaços destruídos que o jogador nem reconhece" (pedido
  * do dono). Cada prédio fica na altura do chão do seu centro. Nenhum encosta numa rodovia.
+ *
+ * Desde o M3c2, 18% dos lugares de ruína têm, em vez disso, um ESTABELECIMENTO SOLTO (pedido do dono:
+ * lojas de conveniência, postos, shoppings inteiros, hospitais, delegacias, mercados e escolas
+ * "espalhados de tempos em tempos pelo mapa, como se realmente tudo em volta fosse completamente
+ * evaporado e só sobrassem elas"): um só, mais inteiro (estado de 0,45 a 0,95), no chão plano do
+ * centro (os cantos a até 5 blocos do piso). Se não couber, fica a ruína de sempre.
  * Conta pura, feita uma vez por ruína e guardada (Rodovias).
  */
 public final class PlantaDaRuina implements Planta {
+	/** A parte dos lugares de ruína que tem um estabelecimento solto (proposta do agente). */
+	static final double SOLTO = 0.18;
+
 	private final Povoado ruina;
 	private final List<Predio> predios = new ArrayList<>();
 	private final List<Explosao> explosoes = new ArrayList<>();
@@ -44,7 +53,18 @@ public final class PlantaDaRuina implements Planta {
 	public static PlantaDaRuina de(Povoado ruina, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos) {
 		PlantaDaRuina planta = new PlantaDaRuina(ruina);
 		long sr = ruina.semente();
-		List<int[]> perto = PlantaDaVila.indicesPerto(rodovias, ruina.x(), ruina.z(), ruina.raio() + 16);
+		List<int[]> perto = PlantaDaVila.indicesPerto(rodovias, ruina.x(), ruina.z(), ruina.raio() + 40);
+		if (povoados.dado(sr, 9, 401) < SOLTO) {
+			Predio solto = planta.solto(povoados, greide, rodovias, perto, pesos);
+			if (solto != null) {
+				planta.predios.add(solto);
+				if (povoados.dado(sr, 10, 401) < 0.4) {
+					planta.explosoes.add(new Explosao(solto.x0() + povoados.dado(sr, 11, 401) * solto.largura(), solto.piso() + 2,
+							solto.z0() + povoados.dado(sr, 12, 401) * solto.profundidade(), 4 + povoados.dado(sr, 13, 401) * 4));
+				}
+				return planta;
+			}
+		}
 		int quantos = 1 + (int) (povoados.dado(sr, 1, 401) * 3);
 		for (int k = 0; k < quantos; k++) {
 			for (int tentativa = 0; tentativa < 8; tentativa++) {
@@ -83,6 +103,32 @@ public final class PlantaDaRuina implements Planta {
 					ruina.z() + Math.sin(angulo) * distancia, 5 + povoados.dado(sr, 6, 401 + e) * 7));
 		}
 		return planta;
+	}
+
+	/** O estabelecimento solto no centro da ruína, ou null se ali não cabe (rodovia perto, chão torto). */
+	private Predio solto(Povoados povoados, Greide greide, List<Trecho> rodovias, List<int[]> perto, double[] pesos) {
+		long s = Povoados.mistura(this.ruina.semente() ^ 0x50170L);
+		Tipo tipo = Estabelecimentos.solto(povoados.dado(s, 1, 403));
+		int[] lote = Estabelecimentos.lote(tipo, povoados.dado(s, 2, 403), povoados.dado(s, 3, 403));
+		Frente frente = Frente.values()[(int) (povoados.dado(s, 4, 403) * 4)];
+		boolean troca = frente == Frente.LESTE || frente == Frente.OESTE;
+		int lx = troca ? lote[1] : lote[0];
+		int lz = troca ? lote[0] : lote[1];
+		int x0 = this.ruina.x() - lx / 2;
+		int z0 = this.ruina.z() - lz / 2;
+		int[] r = {x0, z0, x0 + lx - 1, z0 + lz - 1};
+		if (!PlantaDaVila.longeDasRodovias(r, rodovias, perto, 7.5)) {
+			return null;
+		}
+		int piso = greide.chaoEm(this.ruina.x(), this.ruina.z());
+		for (int[] c : new int[][] {{r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
+			if (Math.abs(greide.chaoEm(c[0], c[1]) - piso) > 5) {
+				return null;
+			}
+		}
+		Estilo estilo = Estabelecimentos.estilo(tipo, PlantaDaVila.estilo(pesos, povoados.dado(s, 5, 403)), povoados.dado(s, 6, 403));
+		return new Predio(tipo, r[0], r[1], r[2], r[3], Estabelecimentos.andares(tipo, povoados.dado(s, 7, 403)), piso, estilo, frente,
+				0.45 + 0.5 * povoados.dado(s, 8, 403), s);
 	}
 
 	/** O prédio cabe aqui: não encosta (com 2 de folga) noutro nem chega a 7,5 blocos de uma rodovia. */

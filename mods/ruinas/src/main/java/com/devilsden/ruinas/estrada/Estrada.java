@@ -446,6 +446,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		return Piso.de(level.getBiome(pos)).acostamento;
 	}
 
+	/** O asfalto da pista no bioma em pos (o do estacionamento e do posto, M3c2). */
+	public static Block asfaltoDoBioma(WorldGenLevel level, BlockPos pos) {
+		return Piso.de(level.getBiome(pos)).asfalto;
+	}
+
 	/** O que enche o aterro no bioma em pos. */
 	public static Block aterroDoBioma(WorldGenLevel level, BlockPos pos) {
 		return Piso.de(level.getBiome(pos)).aterro;

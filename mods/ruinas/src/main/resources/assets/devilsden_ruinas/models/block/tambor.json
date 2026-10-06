@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_ruinas:block/tambor_lado",
+    "lado": "devilsden_ruinas:block/tambor_lado",
+    "topo": "devilsden_ruinas:block/tambor_topo"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        2.5
+      ],
+      "to": [
+        13.5,
+        15,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            1,
+            13.5,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            1,
+            13.5,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            1,
+            13.5,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            1,
+            13.5,
+            16
+          ],
+          "texture": "#lado"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#topo"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.5,
+            13.5,
+            13.5
+          ],
+          "texture": "#topo",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

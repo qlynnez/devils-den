@@ -292,7 +292,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
 - **M3b APROVADO pelo dono em 06/10/2026**: a quantidade, os prédios e os estilos de cada bioma. O
   pedido seguinte está em [[01-capitulo-1-ambientacao]], "Depois do M3b: prédios de verdade".
 - **O M3c refeito em três passos (proposta do agente, 06/10/2026):**
-  - **M3c1 — Prédios completos e variados: feito em 06/10/2026, aguardando o dono.** Fotos:
+  - **M3c1 — Prédios completos e variados: APROVADO pelo dono em 06/10/2026** ("Gostei dos
+    prédios, pode seguir para o M3c2"). Fotos:
     `docs/design/fotos/m3c1/prancha-m3c1.png`. Medido: 200 casas do mesmo tamanho, 200 desenhos
     diferentes; 400 prédios sorteados sem nenhuma peça solta; a escada chega em todos os andares.
     O que foi feito:
@@ -302,10 +303,35 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       padrão de janelas, sacadas, chaminé, caixa d'água, ar-condicionado, muro com portão;
     - o estrago: onde o concreto caiu, ficam as vigas de metal e os vergalhões; dentro, entulho;
     - sem bloco voando: o que ficar solto depois do estrago cai e vira entulho no andar de baixo.
-  - **M3c2 — Os estabelecimentos:** posto de gasolina, loja de conveniência, mercado, farmácia,
-    hospital, delegacia, escola e shopping, mais igreja, corpo de bombeiros e galpão (proposta). Cada
-    um com a cara de verdade (o posto com cobertura e bombas; o hospital com a cruz vermelha; a
-    escola com a quadra), nas vilas, à beira das rodovias e soltos no meio do nada.
+  - **M3c2 — Os estabelecimentos: feito em 06/10/2026, aguardando o dono.** Fotos:
+    `docs/design/fotos/m3c2/prancha-m3c2.png`. Como funciona: [[../arquitetura/08-cidades-e-estradas]].
+    O que foi feito:
+    - doze tipos, cada um com a cara do que era: loja de rua, farmácia, loja de conveniência, posto
+      de gasolina, mercado, hospital, delegacia, escola e shopping, mais igreja, corpo de bombeiros e
+      galpão (os três, proposta do agente). O posto tem a cobertura, as ilhas com as bombas, a loja e
+      o totem; o hospital, a cruz vermelha, a marquise das ambulâncias e o heliponto; a escola, a
+      galeria e a quadra com as traves; o shopping, o átrio e as lojas por dentro;
+    - diferentes das casas no tamanho (os grandes ocupam um quarteirão inteiro), no material (o
+      hospital é branco, o galpão é de chapa, a escola de tijolo ou reboco) e na cara (a faixa de
+      painel colorido, o letreiro, o vidro fumê, a porta de aço, o toldo);
+    - onde ficam: os grandes nos quarteirões das vilas; as lojas de rua, as farmácias e as
+      conveniências nos lotes da rua principal e perto da praça; os postos na beira das rodovias
+      (na entrada das vilas e no caminho); e, em 18% dos lugares de ruína, um estabelecimento sozinho
+      no ermo, "como se realmente tudo em volta fosse completamente evaporado e só sobrassem elas";
+    - 25 blocos novos: o painel de fachada em cinco cores, oito letreiros sem palavras (a cruz
+      vermelha, a cruz verde, a bomba, o carrinho, a estrela, o livro, a chama e a etiqueta de preço),
+      o toldo listrado em três cores, a bomba de combustível, a porta de aço, o alambrado, o vidro
+      fumê, o piso da quadra e a faixa dela, a bandeira rasgada, os pneus e o tambor;
+    - continuam valendo os pedidos do M3c1: a escada até os andares de cima, o vidro nas janelas, o
+      entulho dentro (agora em montes) e nada voando.
+    - Medido: 600 estabelecimentos sorteados sem nenhuma peça solta; 100 postos (e 100 mercados,
+      e 100 lojas) do mesmo tamanho, 100 desenhos diferentes; a escada chega em todos os andares; a
+      até 4 km da vila de teste, 46 estabelecimentos (38 nas vilas, 6 soltos no ermo e 2 postos).
+    - Foram três rodadas no jogo e uma de retoques. A 1ª achou um monte de terra na frente da
+      delegacia (a faixa de chão que sobra entre a rua e o quarteirão da praça:
+      [[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]); a 2ª e a 3ª, a escola sem lugar para a
+      quadra, o entulho espalhado demais no shopping (agora em montes) e poucos postos. Na prévia das
+      texturas, o livro e a sacola liam como outra coisa ([[../aprendizados/o-icone-pequeno-engana]]).
   - **M3c3 — As metrópoles:** os prédios altos.
 
 ### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)

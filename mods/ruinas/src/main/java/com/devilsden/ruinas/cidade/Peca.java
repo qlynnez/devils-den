@@ -8,6 +8,11 @@ package com.devilsden.ruinas.cidade;
  * As LAJE_VIGA são lajes com uma viga de aço dentro: inteiras, parecem laje; quando o concreto cai
  * (o estrago), sobra a viga (pedido do dono, 06/10/2026: "como se fossem partes de concreto que
  * caíram, deixando apenas as vigas de sustentação").
+ *
+ * As peças dos estabelecimentos (M3c2) não têm uma peça por direção: a direção fica no RUMO da célula
+ * (Volume.rumo: 0 norte, 1 leste, 2 sul, 3 oeste), que gira junto com o prédio. Nos letreiros, no
+ * toldo, na bomba e na bandeira, o rumo é para onde a peça olha; nos painéis (portão, alambrado, vidro
+ * fumê), nas faixas (da quadra, da vaga) e no cano, é para onde eles correm.
  */
 public enum Peca {
 	/** Fora do prédio: a Construcao não mexe. */
@@ -22,7 +27,29 @@ public enum Peca {
 	VIGA_X, VIGA_Y, VIGA_Z, VERGALHAO,
 	ESCADA_N, ESCADA_L, ESCADA_S, ESCADA_O,
 	TELHA, TELHA_N, TELHA_L, TELHA_S, TELHA_O, TELHA_LAJE,
-	ENTULHO, ENTULHO_LAJE, CHAPA, AR_CONDICIONADO, CHAMINE, POSTE, LUMINARIA, TRONCO;
+	ENTULHO, ENTULHO_LAJE, CHAPA, AR_CONDICIONADO, CHAMINE, POSTE, LUMINARIA, TRONCO,
+	// ------------------------------------------------------------- os estabelecimentos (M3c2)
+	/** O painel de fachada colorido: a faixa e o revestimento das lojas, a bandeira do posto. */
+	PAINEL_VERMELHO, PAINEL_AZUL, PAINEL_VERDE, PAINEL_AMARELO, PAINEL_BRANCO,
+	/** O letreiro com o desenho de cada estabelecimento, nas duas faces (rumo: para onde olha). */
+	LETREIRO_HOSPITAL, LETREIRO_FARMACIA, LETREIRO_POSTO, LETREIRO_MERCADO, LETREIRO_DELEGACIA, LETREIRO_ESCOLA, LETREIRO_BOMBEIROS,
+	LETREIRO_LOJA,
+	/** O toldo listrado, rasgado (rumo: para onde ele desce, longe da parede). */
+	TOLDO_VERMELHO, TOLDO_VERDE, TOLDO_AZUL,
+	/** A bomba de combustível, de dois blocos (rumo: para onde o mostrador olha). */
+	BOMBA_BAIXO, BOMBA_CIMA,
+	/** A bandeira rasgada, presa no mastro (rumo: do mastro para a bandeira). */
+	BANDEIRA,
+	/** A porta de aço de enrolar, o alambrado e o vidro fumê (rumo: para onde correm). */
+	PORTAO, ALAMBRADO, VIDRO_FUME,
+	/** O piso da quadra e a faixa dela; o asfalto do estacionamento e a faixa da vaga (rumo: para onde a faixa corre). */
+	QUADRA, QUADRA_FAIXA, ASFALTO, VAGA,
+	/** O cano, um poste deitado: a trave do gol, o braço da cruz e o do poste (rumo: para onde corre). */
+	CANO,
+	/** O concreto, em qualquer estilo: as ilhas do posto, os pátios. */
+	CONCRETO,
+	/** Os pneus empilhados e o tambor de óleo, largados em volta. */
+	PNEUS, TAMBOR;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

@@ -1,0 +1,33 @@
+# M3c2, os retoques (06/10/2026): quatro fotos refeitas depois da rodada 3 do m3c2-estabelecimentos,
+# num mundo novo e com o entulho em montes: a quadra coberta da escola na altura dos olhos (de cima, o
+# telhado escondia a quadra), uma loja de conveniência sem prédio na frente, o galpão de frente (o
+# portão grande) e o shopping por dentro.
+mundo teste_m3k 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+esperar 300
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir_predio escola 0 fundo 3 3 10
+sincronizar 6000
+esperar 400
+foto m3c2_escola_quadra
+comando dd ir -8644 -4469 20 0 60
+sincronizar 2000
+esperar 300
+comando dd ir_predio conveniencia 0 fora 9 3 8
+sincronizar 6000
+esperar 400
+foto m3c2_conveniencia
+comando dd ir_predio galpao 0 fora 14 7 18
+sincronizar 6000
+esperar 400
+foto m3c2_galpao
+comando dd ir_predio shopping 0 dentro 0 1 20
+sincronizar 6000
+esperar 400
+foto m3c2_shopping_dentro
+sair

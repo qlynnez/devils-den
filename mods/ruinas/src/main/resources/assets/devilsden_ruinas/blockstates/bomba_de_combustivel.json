@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "devilsden_ruinas:block/bomba_baixo"
+    },
+    "facing=north,half=upper": {
+      "model": "devilsden_ruinas:block/bomba_cima"
+    },
+    "facing=east,half=lower": {
+      "model": "devilsden_ruinas:block/bomba_baixo",
+      "y": 90
+    },
+    "facing=east,half=upper": {
+      "model": "devilsden_ruinas:block/bomba_cima",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "devilsden_ruinas:block/bomba_baixo",
+      "y": 180
+    },
+    "facing=south,half=upper": {
+      "model": "devilsden_ruinas:block/bomba_cima",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "devilsden_ruinas:block/bomba_baixo",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "devilsden_ruinas:block/bomba_cima",
+      "y": 270
+    }
+  }
+}

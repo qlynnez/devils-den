@@ -2,6 +2,7 @@ package com.devilsden.ruinas.cidade;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +33,10 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *   e lotes vazios. O estilo sai dos pesos do bioma.
  * - **As explosões:** 2 + raio/40 esferas soltas pela vila, que arrancam pedaços dos prédios
  *   (Arquiteto) e espalham entulho.
+ * - **Os estabelecimentos (M3c2):** os grandes (igreja, mercado, escola, delegacia, hospital,
+ *   shopping, bombeiros, galpão) ocupam um quarteirão inteiro, de frente para a rua mais perto do
+ *   centro; as lojas de rua, as farmácias e as lojas de conveniência ficam nos lotes de casa, mais na
+ *   cruz das ruas principais e perto da praça.
  */
 public final class PlantaDaVila implements Planta {
 	/** Meia largura da rua com a calçada: as colunas de -4 a +4 do meio da rua. */
@@ -145,13 +150,14 @@ public final class PlantaDaVila implements Planta {
 			}
 		});
 
-		// 4. a praça e os lotes
+		// 4. a praça, os estabelecimentos grandes (um quarteirão cada) e os lotes
 		int alturaDaVila = (int) Math.floor(greide.alturaDoNo(vila));
 		planta.predios.add(new Predio(Tipo.PRACA, cx - PRACA, cz - PRACA, cx + PRACA, cz + PRACA, 0, alturaDaVila, Estilo.CONCRETO,
 				Frente.NORTE, 1, sv));
 		int fundoMaximo = Math.min(12, quarteirao / 2 - RECUO - 1);
 		double estadoDaVila = 0.35 + 0.45 * povoados.dado(sv, 4, 0);
 		List<int[]> perto = indicesPerto(rodovias, cx, cz, raio);
+		planta.estabelecimentos(povoados, quarteirao, linhas, altura, greide, rodovias, perto, estadoDaVila, pesos);
 		for (int k = 0; k < planta.ruas.size(); k++) {
 			planta.lotes(povoados, planta.ruas.get(k), altura, rodovias, perto, fundoMaximo, estadoDaVila, pesos);
 		}
@@ -193,6 +199,167 @@ public final class PlantaDaVila implements Planta {
 		}
 	}
 
+	/** Um quarteirão livre para um estabelecimento grande: o retângulo, a fachada, o piso e as distâncias. */
+	private record Quadra(int[] r, Frente frente, int piso, double distanciaDaRua, double distanciaAoCentro) {
+	}
+
+	/**
+	 * Os estabelecimentos grandes (M3c2): cada um no miolo de um quarteirão (entre as quatro ruas, menos
+	 * o recuo), de frente para a rua que existe mais perto do centro. Fica fora o quarteirão que sai do
+	 * círculo, que uma rodovia corta e o de morro (o chão a mais de 6 blocos do piso); o do canto da praça
+	 * perde a faixa dela. Quantos: 1 + raio/45, sorteados em ordem (igreja, mercado, escola, delegacia,
+	 * hospital, shopping, bombeiros, galpão), cada um com a sua chance. Os do centro ficam nos
+	 * quarteirões de dentro; o galpão e os bombeiros, nos de fora. ⚑ Proposta do agente.
+	 */
+	private void estabelecimentos(Povoados povoados, int q, int linhas, Map<Povoado, Double> altura, Greide greide, List<Trecho> rodovias,
+			List<int[]> perto, double estadoDaVila, double[] pesos) {
+		long sv = this.vila.semente();
+		int cx = this.vila.x();
+		int cz = this.vila.z();
+		List<Quadra> livres = new ArrayList<>();
+		for (int i = -linhas; i < linhas; i++) {
+			for (int j = -linhas; j < linhas; j++) {
+				int x0 = cx + i * q + RECUO;
+				int x1 = cx + (i + 1) * q - RECUO;
+				int z0 = cz + j * q + RECUO;
+				int z1 = cz + (j + 1) * q - RECUO;
+				// o quarteirão do canto da praça perde a faixa dela (fica uma faixa de chão entre a rua e o lote)
+				boolean aparado = i >= -1 && i <= 0 && (j == 0 || j == -1);
+				if (aparado && j == 0) {
+					z0 = Math.max(z0, cz + PRACA + 2);
+				}
+				if (aparado && j == -1) {
+					z1 = Math.min(z1, cz - PRACA - 2);
+				}
+				int[] r = {x0, z0, x1, z1};
+				if (x1 - x0 < 14 || z1 - z0 < 14 || !this.cabe(r, rodovias, perto) || !longeDasRodovias(r, rodovias, perto, MEIA_RUA + 3.5)) {
+					continue;
+				}
+				Quadra melhor = null;
+				for (Frente f : Frente.values()) {
+					// o aparado não fica de frente para a faixa de chão: fica para a outra rua principal
+					if (aparado && (j == 0 ? f == Frente.NORTE : f == Frente.SUL)) {
+						continue;
+					}
+					boolean norteSul = f == Frente.LESTE || f == Frente.OESTE;
+					int linha = switch (f) {
+						case NORTE -> cz + j * q;
+						case SUL -> cz + (j + 1) * q;
+						case OESTE -> cx + i * q;
+						case LESTE -> cx + (i + 1) * q;
+					};
+					int meio = norteSul ? (z0 + z1) / 2 : (x0 + x1) / 2;
+					Trecho rua = this.ruaAoLongo(norteSul, linha, meio);
+					if (rua == null) {
+						continue;
+					}
+					double t = norteSul ? Math.abs(meio - rua.a().z()) : Math.abs(meio - rua.a().x());
+					double h = altura.get(rua.a()) + (altura.get(rua.b()) - altura.get(rua.a())) * t / rua.comprimento();
+					double distanciaDaRua = Math.abs(linha - (norteSul ? cx : cz));
+					if (melhor == null || distanciaDaRua < melhor.distanciaDaRua()) {
+						melhor = new Quadra(r, f, (int) Math.floor(h) + 1, distanciaDaRua, Math.hypot((x0 + x1) / 2.0 - cx, (z0 + z1) / 2.0 - cz));
+					}
+				}
+				if (melhor == null) {
+					continue;
+				}
+				boolean plano = true;
+				for (int[] c : new int[][] {{x0, z0}, {x1, z0}, {x0, z1}, {x1, z1}, {(x0 + x1) / 2, (z0 + z1) / 2}}) {
+					plano &= Math.abs(greide.chaoEm(c[0], c[1]) - melhor.piso()) <= 6;
+				}
+				// ⛑ 06/10/2026 — na 1a rodada do M3c2, a faixa de chão do quarteirão aparado era um morro de 5 blocos
+				// na frente da delegacia: o aparado só vale onde a faixa é plana
+				if (aparado) {
+					int zFaixa = j == 0 ? (cz + MEIA_RUA + 1 + z0) / 2 : (z1 + cz - MEIA_RUA - 1) / 2;
+					for (int x = x0; x <= x1; x += 4) {
+						plano &= Math.abs(greide.chaoEm(x, zFaixa) - melhor.piso()) <= 1;
+					}
+				}
+				if (plano) {
+					livres.add(melhor);
+				}
+			}
+		}
+		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
+		int quantos = Math.min(livres.size(), 1 + this.vila.raio() / 45);
+		Tipo[] ordem = {Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA, Tipo.DELEGACIA, Tipo.HOSPITAL, Tipo.SHOPPING, Tipo.BOMBEIROS, Tipo.GALPAO};
+		double[] chance = {0.8, 0.9, 0.85, 0.6, 0.45, 0.25, 0.35, 0.4};
+		for (int k = 0; k < ordem.length && !livres.isEmpty() && quantos > 0; k++) {
+			Tipo tipo = ordem[k];
+			if (tipo == Tipo.SHOPPING && this.vila.raio() < 120 || tipo == Tipo.HOSPITAL && this.vila.raio() < 100
+					|| povoados.dado(sv, 20 + k, 501) >= chance[k]) {
+				continue;
+			}
+			// o de dentro pega o quarteirão mais perto do centro que tenha o fundo que ele pede (a escola, a quadra;
+			// o mercado e o shopping, o estacionamento); o galpão e os bombeiros, o mais longe
+			boolean deFora = tipo == Tipo.GALPAO || tipo == Tipo.BOMBEIROS;
+			int fundoMinimo = tipo == Tipo.ESCOLA || tipo == Tipo.SHOPPING ? 22 : tipo == Tipo.MERCADO ? 19 : 0;
+			Quadra qd = null;
+			for (int n = 0; n < livres.size() && qd == null; n++) {
+				Quadra candidata = livres.get(deFora ? livres.size() - 1 - n : n);
+				int[] c = candidata.r();
+				int fundo = candidata.frente() == Frente.NORTE || candidata.frente() == Frente.SUL ? c[3] - c[1] + 1 : c[2] - c[0] + 1;
+				if (fundo >= fundoMinimo) {
+					qd = candidata;
+				}
+			}
+			if (qd == null) {
+				qd = livres.get(deFora ? livres.size() - 1 : 0);
+			}
+			livres.remove(qd);
+			quantos--;
+			long semente = Povoados.mistura(sv ^ (0x5E5E1L + qd.r()[0] * 31L + qd.r()[1] * 131L));
+			double estado = povoados.dado(semente, 7, 311) < 0.12 ? 0.9 + 0.07 * povoados.dado(semente, 8, 311)
+					: Math.max(0.25, Math.min(0.95, estadoDaVila + 0.5 * (povoados.dado(semente, 3, 311) - 0.5)));
+			Estilo estilo = Estabelecimentos.estilo(tipo, estilo(pesos, povoados.dado(semente, 4, 311)), povoados.dado(semente, 9, 311));
+			int andares = Estabelecimentos.andares(tipo, povoados.dado(semente, 6, 311));
+			this.predios.add(new Predio(tipo, qd.r()[0], qd.r()[1], qd.r()[2], qd.r()[3], andares, qd.piso(), estilo, qd.frente(), estado, semente));
+		}
+	}
+
+	/** A rua que passa ao longo da linha (x, se norteSul; senão, z) cobrindo o ponto 'meio' da outra coordenada. */
+	private Trecho ruaAoLongo(boolean norteSul, int linha, int meio) {
+		for (Trecho rua : this.ruas) {
+			if (norteSul ? rua.a().x() != linha || rua.b().x() != linha : rua.a().z() != linha || rua.b().z() != linha) {
+				continue;
+			}
+			int a = norteSul ? rua.a().z() : rua.a().x();
+			int b = norteSul ? rua.b().z() : rua.b().x();
+			if (meio >= Math.min(a, b) && meio <= Math.max(a, b)) {
+				return rua;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * O retângulo está longe das rodovias: todas as colunas do contorno, e a do meio, a mais de 'folga'
+	 * do meio da pista. (Os 9 pontos do 'cabe' bastam para o lote pequeno; o grande pede o contorno.)
+	 */
+	static boolean longeDasRodovias(int[] r, List<Trecho> rodovias, List<int[]> perto, double folga) {
+		for (int k = 0; k < rodovias.size(); k++) {
+			int[] faixa = perto.get(k);
+			if (faixa == null) {
+				continue;
+			}
+			Trecho t = rodovias.get(k);
+			for (int x = r[0]; x <= r[2]; x++) {
+				for (int z = r[1]; z <= r[3]; z++) {
+					boolean contorno = x == r[0] || x == r[2] || z == r[1] || z == r[3];
+					boolean meio = x == (r[0] + r[2]) / 2 && z == (r[1] + r[3]) / 2;
+					if (!contorno && !meio) {
+						continue;
+					}
+					Povoados.Posicao pos = Povoados.posicao(t, x + 0.5, z + 0.5, faixa[0], faixa[1]);
+					if (pos != null && Math.abs(pos.lado()) <= folga) {
+						return false;
+					}
+				}
+			}
+		}
+		return true;
+	}
+
 	/** Os lotes dos dois lados de uma rua, com os prédios. */
 	private void lotes(Povoados povoados, Trecho rua, Map<Povoado, Double> altura, List<Trecho> rodovias, List<int[]> perto,
 			int fundoMaximo, double estadoDaVila, double[] pesos) {
@@ -203,6 +370,7 @@ public final class PlantaDaVila implements Planta {
 		int comprimento = (int) Math.round(rua.comprimento());
 		int margemA = this.margem(a, norteSul, fundoMaximo);
 		int margemB = this.margem(b, norteSul, fundoMaximo);
+		boolean principal = norteSul ? a.x() == this.vila.x() : a.z() == this.vila.z();
 		for (int lado = -1; lado <= 1; lado += 2) {
 			int t = margemA;
 			for (int indice = 0; t + LOTE_MINIMO <= comprimento - margemB; indice++) {
@@ -219,7 +387,7 @@ public final class PlantaDaVila implements Planta {
 					double meio = t + frente / 2.0;
 					double h = altura.get(a) + (altura.get(b) - altura.get(a)) * meio / rua.comprimento();
 					Frente fachada = norteSul ? (lado > 0 ? Frente.OESTE : Frente.LESTE) : (lado > 0 ? Frente.NORTE : Frente.SUL);
-					Predio p = this.predio(povoados, rua.semente() ^ chave, r, (int) Math.floor(h) + 1, fachada, estadoDaVila, pesos);
+					Predio p = this.predio(povoados, rua.semente() ^ chave, r, (int) Math.floor(h) + 1, fachada, estadoDaVila, pesos, principal);
 					if (p != null) {
 						this.predios.add(p);
 					}
@@ -294,8 +462,13 @@ public final class PlantaDaVila implements Planta {
 		return true;
 	}
 
-	/** O prédio do lote (ou null, lote vazio): mais cheio e mais alto perto do centro. */
-	private Predio predio(Povoados povoados, long semente, int[] r, int piso, Frente fachada, double estadoDaVila, double[] pesos) {
+	/**
+	 * O prédio do lote (ou null, lote vazio): mais cheio e mais alto perto do centro. Desde o M3c2, parte
+	 * dos lotes vira comércio: 45% na cruz das ruas principais (até 0,7 do raio), 22% perto do centro e
+	 * 6% no resto; a loja de rua (62%), a de conveniência (18%) ou a farmácia (20%).
+	 */
+	private Predio predio(Povoados povoados, long semente, int[] r, int piso, Frente fachada, double estadoDaVila, double[] pesos,
+			boolean principal) {
 		double distancia = Math.hypot((r[0] + r[2]) / 2.0 - this.vila.x(), (r[1] + r[3]) / 2.0 - this.vila.z()) / this.vila.raio();
 		double sorteio = povoados.dado(semente, 1, 311);
 		double tipo = povoados.dado(semente, 2, 311);
@@ -317,6 +490,13 @@ public final class PlantaDaVila implements Planta {
 			escolhido = tipo < 0.75 ? Tipo.CASA : tipo < 0.9 ? Tipo.ESQUELETO : Tipo.SOBRADO;
 		}
 		double andares = povoados.dado(semente, 6, 311);
+		double comercio = principal && distancia < 0.7 ? 0.45 : distancia < 0.45 ? 0.22 : 0.06;
+		if (povoados.dado(semente, 9, 311) < comercio) {
+			double t = povoados.dado(semente, 10, 311);
+			Tipo loja = t < 0.62 ? Tipo.LOJA : t < 0.8 ? Tipo.CONVENIENCIA : Tipo.FARMACIA;
+			return new Predio(loja, r[0], r[1], r[2], r[3], Estabelecimentos.andares(loja, andares), piso,
+					Estabelecimentos.estilo(loja, estilo, povoados.dado(semente, 11, 311)), fachada, estado, semente);
+		}
 		int n = switch (escolhido) {
 			case CASA -> andares < 0.35 ? 2 : 1;
 			case SOBRADO -> 2 + (int) (andares * 3);
