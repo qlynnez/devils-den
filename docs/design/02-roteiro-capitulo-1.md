@@ -242,7 +242,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - **M3c — Os prédios especiais e as metrópoles:** posto, loja de conveniência, mercado,
     hospital, delegacia, escola e shopping, soltos pelo caminho e nas cidades; prédios altos e
     quebrados nas metrópoles.
-  - **M3d — O loot:** baús com itens comuns por tipo de prédio.
+  - **M3d — O loot:** baús com itens comuns por tipo de prédio (feito em 06/10/2026, esperando o
+    dono; o detalhe está mais abaixo, depois do M3c).
 - **Pronto quando:** o dono aprova as fotos de cada passo.
 - **M3a APROVADO pelo dono em 04/10/2026** ("Gostei das estradas, pode seguir para o M3b"), sem
   mudar nenhum número. Como funciona: [[../arquitetura/08-cidades-e-estradas]].
@@ -334,9 +335,10 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       [[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]); a 2ª e a 3ª, a escola sem lugar para a
       quadra, o entulho espalhado demais no shopping (agora em montes) e poucos postos. Na prévia das
       texturas, o livro e a sacola liam como outra coisa ([[../aprendizados/o-icone-pequeno-engana]]).
-  - **M3c3 — As metrópoles: feito em 06/10/2026; o dono aprovou a avenida, as torres, as zonas e a
-    cidade no morro, e pediu um ajuste no estrago (feito no mesmo dia, esperando o dono).** O pedido
-    está em [[01-capitulo-1-ambientacao]], "O M3c3 visto pelo dono". O ajuste (proposta do agente):
+  - **M3c3 — As metrópoles: APROVADO pelo dono em 06/10/2026, com o ajuste** ("Gostei do ajuste,
+    excelente trabalho. Pode seguir para o M3d"). Antes, ele tinha aprovado a avenida, as torres, as
+    zonas e a cidade no morro e pedido o ajuste no estrago. O pedido está em
+    [[01-capitulo-1-ambientacao]], "O M3c3 visto pelo dono". O ajuste (proposta do agente):
     - o aço não aparece mais em todas as torres nem só no alto: cada prédio de andares sorteia o
       estrago pelo índice de destruição (1 − estado): o alto que cai (até 75%), as feridas em
       qualquer andar (um trecho de 1 a 3 andares de uma fachada sem o concreto, com as vigas à
@@ -370,6 +372,31 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       diagonal até a praça e a cidade sobre o morro (montes de terra entre a calçada e os prédios, o
       parque num caixote acima da rua): entraram o fim da rodovia na primeira rua e o chão
       aplainado. Os retoques refizeram duas fotos.
+
+### M3d — O loot (feito em 06/10/2026, esperando o dono)
+Fotos: `docs/design/fotos/m3d/prancha-m3d.png`. Como funciona: [[../arquitetura/08-cidades-e-estradas]],
+"O loot". Medido: por prédio quase inteiro, a casa tem 0,5 guardado em média e o shopping 6,4; o
+prédio destruído guarda quase metade do inteiro; cada guardado traz de 2 a 5 pilhas (o mercado, mais);
+a metrópole de teste tem 967 guardados em 979 prédios, 16% saqueados. A proposta (o dono mandou
+seguir em 06/10/2026):
+O pedido do dono (04/10/2026): "baús com itens comuns do jogo por tipo de prédio, trocados pelos itens
+próprios quando existirem". O resto é **proposta do agente**:
+- **Onde:** dentro dos prédios, em cima do piso, encostados numa parede, em andares sorteados (nunca
+  na escada nem a céu aberto). Baú na casa, no apartamento, no escritório, na escola, na igreja, na
+  delegacia, na farmácia e no hospital; barril (em pé ou caído) no mercado, na conveniência, no
+  posto, no galpão e nos bombeiros, misturado com baús.
+- **Quantos:** pelo tamanho e pelo tipo, com sorteio (nem todo prédio tem): a casa, um baú em pouco
+  mais da metade; o edifício e a torre, perto de um a cada três andares; o mercado, o hospital e o
+  shopping, vários. O prédio mais destruído perde parte deles, e uns 15% estão vazios (já saqueados).
+- **O quê, por tipo de prédio** (itens do jogo, numa tabela por categoria, para trocar depois pelos
+  itens próprios): comida em casa e no mercado (a comida vem do loot: não há animais); remédio na
+  farmácia e no hospital (poções, mel, leite, água engarrafada, lã para curativo); combustível no
+  posto (carvão vegetal, balde); armas gastas na delegacia; papel e livros na escola e no
+  escritório; ferramentas, sucata de ferro e corrente no galpão; balde, machado e couro nos
+  bombeiros; vela e livro na igreja; restos de obra no esqueleto e sucata no entulho.
+- **Raro:** o balde de água (a água só não é gerada: [[agua-nao-gerada]]), o leite, as poções e as
+  ferramentas de ferro. **Nunca:** minério, diamante, esmeralda nem ouro em barra
+  ([[sem-minerios-por-enquanto]]: o metal vem da sucata, em pedaços).
 
 ### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
 - **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao

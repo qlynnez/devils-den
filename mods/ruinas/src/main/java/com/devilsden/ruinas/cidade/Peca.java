@@ -49,7 +49,13 @@ public enum Peca {
 	/** O concreto, em qualquer estilo: as ilhas do posto, os pátios. */
 	CONCRETO,
 	/** Os pneus empilhados e o tambor de óleo, largados em volta. */
-	PNEUS, TAMBOR;
+	PNEUS, TAMBOR,
+	// ---------------------------------------------------------------------------- o loot (M3d)
+	/**
+	 * Os guardados com o loot: o baú (rumo: para onde a tampa abre, longe da parede), o barril em pé e
+	 * o barril caído (rumo: para onde a tampa olha). A Construcao liga a tabela de loot do tipo do prédio.
+	 */
+	BAU, BARRIL, BARRIL_DEITADO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

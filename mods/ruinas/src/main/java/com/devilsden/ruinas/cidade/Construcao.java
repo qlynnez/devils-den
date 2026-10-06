@@ -3,6 +3,7 @@ package com.devilsden.ruinas.cidade;
 import java.util.List;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Bomba;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
@@ -14,7 +15,10 @@ import com.devilsden.terra.BlocosTerra;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -22,6 +26,7 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -42,9 +47,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Desde o M3c2, também os estabelecimentos das vilas, os postos da beira da rodovia (PlantaDaRodovia)
  * e os soltos no meio do nada (PlantaDaRuina). O asfalto do estacionamento e do posto é o do bioma.
  * Desde o M3c3, o monte de entulho do prédio que desabou de um lado sai do lote e entra na calçada e
- * na rua (monteNaRua).
+ * na rua (monteNaRua). Desde o M3d, os baús e os barris recebem a tabela de loot do tipo do prédio
+ * (encher); uns 15% ficam vazios, já saqueados.
  */
 public final class Construcao {
+	/** A fração dos guardados que já foram saqueados (vazios). Proposta do agente. */
+	static final double SAQUEADO = 0.15;
+
 	private Construcao() {
 	}
 
@@ -192,7 +201,32 @@ public final class Construcao {
 				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 			}
 			level.setBlock(pos.set(x, piso + ly, z), bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto), 2);
+			if (peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO) {
+				encher(level, pos, p);
+			}
 		}
+	}
+
+	/**
+	 * O loot do guardado (M3d): a tabela da categoria do prédio (Arquiteto.categoriaDoLoot), com a semente
+	 * do lugar; o jogo sorteia os itens na primeira vez que alguém abre. Uns 15% ficam vazios (saqueados).
+	 */
+	private static void encher(WorldGenLevel level, BlockPos pos, Predio p) {
+		String categoria = Arquiteto.categoriaDoLoot(p.tipo());
+		if (categoria == null || saqueado(p, pos)) {
+			return;
+		}
+		RandomizableContainerBlockEntity.setLootTable(level, RandomSource.create(semente(p, pos)), pos,
+				new ResourceLocation(DevilsDenRuinas.MOD_ID, "chests/" + categoria));
+	}
+
+	/** O guardado do prédio neste lugar já foi saqueado (vazio)? Uns 15%, pelo sorteio do lugar. */
+	public static boolean saqueado(Predio p, BlockPos pos) {
+		return (Povoados.mistura(semente(p, pos) ^ 0x5A0_7EADL) >>> 11) * 0x1.0p-53 < SAQUEADO;
+	}
+
+	private static long semente(Predio p, BlockPos pos) {
+		return Povoados.mistura(p.semente() ^ pos.asLong() * 0x9E3779B97F4A7C15L);
 	}
 
 	/** O bloco do jogo de cada peça (o rumo vale para as peças dos estabelecimentos: ver Peca). */
@@ -268,6 +302,14 @@ public final class Construcao {
 			case CONCRETO -> BlocosRuinas.CONCRETO.defaultBlockState();
 			case PNEUS -> BlocosRuinas.PNEUS.defaultBlockState();
 			case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
+			case BAU -> virado(Blocks.CHEST, rumo);
+			case BARRIL -> Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP);
+			case BARRIL_DEITADO -> Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, switch (rumo & 3) {
+				case 1 -> Direction.EAST;
+				case 2 -> Direction.SOUTH;
+				case 3 -> Direction.WEST;
+				default -> Direction.NORTH;
+			});
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

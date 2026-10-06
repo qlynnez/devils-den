@@ -28,7 +28,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * 4. DESABAR: o que ficou sem ligação com o chão cai e vira entulho no andar de baixo. Nenhum
  *    bloco fica voando;
  * 4b. o monte de entulho do desabamento, na parte do lote a céu aberto (o resto vai para a rua);
- * 5. entulho em montes pelos pisos, mais nos prédios mais destruídos.
+ * 5. entulho em montes pelos pisos, mais nos prédios mais destruídos;
+ * 6. os GUARDADOS com o loot (M3d): baús e barris em cima do piso, encostados numa parede (guardar).
  * Conta pura: só depende da ficha do prédio, das explosões e da semente (ArquitetoTest).
  */
 public final class Arquiteto {
@@ -66,6 +67,7 @@ public final class Arquiteto {
 			monteNoLote(v, p);
 			entulhoDentro(v, p.estado(), r);
 			consertarBombas(v);
+			guardar(v, p);
 		}
 		return v;
 	}
@@ -1099,6 +1101,185 @@ public final class Arquiteto {
 				}
 			}
 		}
+	}
+
+	// ----------------------------------------------------------------------------- o loot (M3d)
+	/**
+	 * A categoria do loot do prédio (a tabela data/devilsden_ruinas/loot_tables/chests/CATEGORIA.json,
+	 * gerada por lab/gera_loot.py); null para quem não guarda nada (a praça, o parque). Proposta do agente
+	 * para o pedido do dono de 04/10/2026: "baús com itens comuns do jogo por tipo de prédio, trocados
+	 * pelos itens próprios quando existirem".
+	 */
+	public static String categoriaDoLoot(Tipo tipo) {
+		return switch (tipo) {
+			case CASA, SOBRADO, EDIFICIO -> "casa";
+			case TORRE -> "escritorio";
+			case MERCADO, CONVENIENCIA -> "mercado";
+			case FARMACIA, HOSPITAL -> "farmacia";
+			case POSTO -> "posto";
+			case DELEGACIA -> "delegacia";
+			case ESCOLA -> "escola";
+			case SHOPPING, LOJA -> "shopping";
+			case IGREJA -> "igreja";
+			case BOMBEIROS -> "bombeiros";
+			case GALPAO, ESTACIONAMENTO -> "galpao";
+			case ESQUELETO -> "obra";
+			case MURO -> "entulho";
+			case PRACA, PARQUE -> null;
+		};
+	}
+
+	/**
+	 * Quantos guardados o prédio tinha, antes do estrago: pelo tipo e pelo tamanho, com sorteio (nem
+	 * todo prédio tem; nenhum tipo tem sempre o mesmo número). No máximo 12.
+	 */
+	static int quantosGuardados(Predio p, SplittableRandom q) {
+		double u = q.nextDouble();
+		int andares = Math.max(1, p.andares());
+		int n = switch (p.tipo()) {
+			case CASA -> (u < 0.55 ? 1 : 0) + (andares >= 2 && u < 0.12 ? 1 : 0);
+			case SOBRADO -> (int) Math.round(andares * (0.25 + 0.5 * u));
+			case EDIFICIO -> (int) Math.round(andares * (0.15 + 0.3 * u));
+			case TORRE -> (int) Math.round(andares * (0.12 + 0.25 * u));
+			case ESQUELETO -> u < 0.25 ? 1 : 0;
+			case MURO -> u < 0.2 ? 1 : 0;
+			case LOJA -> 1 + (u < 0.35 ? 1 : 0);
+			case FARMACIA, CONVENIENCIA -> 1 + (int) (u * 3);
+			case POSTO, IGREJA -> 1 + (u < 0.5 ? 1 : 0);
+			case MERCADO -> 3 + (int) (u * 4);
+			case HOSPITAL -> 2 + (int) (andares * (0.3 + 0.4 * u));
+			case DELEGACIA, BOMBEIROS -> 2 + (int) (u * 3);
+			case ESCOLA, GALPAO -> 2 + (int) (u * 4);
+			case SHOPPING -> 4 + (int) (u * 7);
+			case ESTACIONAMENTO -> u < 0.3 ? 1 : 0;
+			case PRACA, PARQUE -> 0;
+		};
+		return Math.min(12, n);
+	}
+
+	/** O mercado, a conveniência, o posto, o galpão, o estacionamento e os bombeiros guardam também em barris. */
+	static boolean usaBarril(Tipo tipo) {
+		return switch (tipo) {
+			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS -> true;
+			default -> false;
+		};
+	}
+
+	/**
+	 * Os GUARDADOS (M3d): baús e barris onde sobrou piso, debaixo de um teto (menos no muro, a ruína sem
+	 * teto), encostados numa parede, longe da escada, um por andar sorteado (depois repete). No prédio
+	 * mais destruído, uma parte sumiu: cada um fica com a chance 0,45 + 0,55 × estado. Sorteio próprio
+	 * do prédio: não mexe no resto do desenho.
+	 */
+	static void guardar(Volume v, Predio p) {
+		if (categoriaDoLoot(p.tipo()) == null) {
+			return;
+		}
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(p.semente() ^ 0x10_07L));
+		int quantos = 0;
+		for (int k = quantosGuardados(p, q); k > 0; k--) {
+			if (q.nextDouble() < 0.45 + 0.55 * p.estado()) {
+				quantos++;
+			}
+		}
+		if (quantos == 0) {
+			return;
+		}
+		// os lugares de cada andar (a altura do piso + 1)
+		boolean teto = p.tipo() != Tipo.MURO;
+		java.util.TreeMap<Integer, List<int[]>> porAndar = new java.util.TreeMap<>();
+		for (int y = 1; y + 1 < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					int parede = lugarDeGuardar(v, x, y, z, teto);
+					if (parede >= 0) {
+						porAndar.computeIfAbsent(y, k -> new ArrayList<>()).add(new int[] {x, z, parede});
+					}
+				}
+			}
+		}
+		if (porAndar.isEmpty()) {
+			return;
+		}
+		List<Integer> andares = new ArrayList<>(porAndar.keySet());
+		for (int i = andares.size() - 1; i > 0; i--) {
+			int j = q.nextInt(i + 1);
+			Integer troca = andares.get(i);
+			andares.set(i, andares.get(j));
+			andares.set(j, troca);
+		}
+		boolean barris = usaBarril(p.tipo());
+		int postos = 0;
+		for (int volta = 0; postos < quantos && volta < 12; volta++) {
+			for (int a = 0; a < andares.size() && postos < quantos; a++) {
+				int y = andares.get(a);
+				List<int[]> lugares = porAndar.get(y);
+				for (int tentativa = 0; tentativa < 6; tentativa++) {
+					int[] c = lugares.get(q.nextInt(lugares.size()));
+					// o lugar ainda está livre (outro guardado pode ter ocupado ao lado)?
+					if (lugarDeGuardar(v, c[0], y, c[1], teto) < 0 || vizinhoGuardado(v, c[0], y, c[1])) {
+						continue;
+					}
+					int rumo = (c[2] + 2) & 3;
+					double s = q.nextDouble();
+					if (barris && s < 0.6) {
+						v.por(c[0], y, c[1], s < 0.18 ? Peca.BARRIL_DEITADO : Peca.BARRIL, rumo);
+					} else {
+						v.por(c[0], y, c[1], Peca.BAU, rumo);
+					}
+					postos++;
+					break;
+				}
+			}
+		}
+	}
+
+	/**
+	 * Dá para guardar algo em (x, y, z)? O piso embaixo, o ar ali e em cima, um teto até 3 andares acima
+	 * (se 'teto': o galpão e o átrio do shopping são altos), longe da escada e com uma parede ao lado. Devolve o lado da parede (0 norte, 1 leste,
+	 * 2 sul, 3 oeste), ou -1.
+	 */
+	private static int lugarDeGuardar(Volume v, int x, int y, int z, boolean teto) {
+		Peca chao = v.em(x, y - 1, z);
+		boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z;
+		// o vão: AR dentro do prédio; NADA no lote aberto (o muro), que a Construcao também deixa vazio
+		if (!piso || v.em(x, y, z).solida() || v.em(x, y + 1, z).solida() || pertoDeEscada(v, x, y, z)) {
+			return -1;
+		}
+		boolean coberto = !teto;
+		for (int k = 2; k <= 3 * A && !coberto; k++) {
+			coberto = v.em(x, y + k, z).solida();
+		}
+		if (!coberto) {
+			return -1;
+		}
+		int[][] lados = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+		for (int lado = 0; lado < 4; lado++) {
+			if (encostavel(v.em(x + lados[lado][0], y, z + lados[lado][1]))) {
+				return lado;
+			}
+		}
+		return -1;
+	}
+
+	/** Uma parede de verdade, para encostar (não o vidro, a grade, o portão nem a escada). */
+	private static boolean encostavel(Peca peca) {
+		return switch (peca) {
+			case PAREDE, PAREDE_GASTA, BASE, PILAR, FAIXA, CONCRETO, CHAPA, PAINEL_VERMELHO, PAINEL_AZUL, PAINEL_VERDE, PAINEL_AMARELO,
+					PAINEL_BRANCO -> true;
+			default -> false;
+		};
+	}
+
+	/** Já há um guardado colado (dois lado a lado viram o baú duplo do jogo). */
+	private static boolean vizinhoGuardado(Volume v, int x, int y, int z) {
+		for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+			Peca peca = v.em(x + d[0], y, z + d[1]);
+			if (peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** O que é teto ou telhado (o estabelecimento de 1 andar perde em pedaços; as vigas ficam). */

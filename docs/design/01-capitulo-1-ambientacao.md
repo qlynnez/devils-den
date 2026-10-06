@@ -290,6 +290,10 @@ outras construções que fazem parte da sociedade".
 
 **Para depois:** as explosões e as crateras pelo mapa ficam para a fase delas (o M5).
 
+**O M3c3 foi aprovado com o ajuste (06/10/2026):** "Gostei do ajuste, excelente trabalho. Pode seguir
+para o M3d." As duas perguntas do agente (a frequência dos desabados, perto de 7%, e se as casas, os
+sobrados e os estabelecimentos também desabam de um lado) ficaram sem resposta: tudo fica como está.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

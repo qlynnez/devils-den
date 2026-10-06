@@ -85,6 +85,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c1-predios.txt | o M3c1: a mesma vila, as casas e os sobrados de perto, por fora e por dentro (com a escada), um esqueleto com as vigas, uma rua e uma ruína |
 | m3c2-estabelecimentos.txt | o M3c2: a lista dos estabelecimentos em volta da mesma vila, a vila de cima e de lado, cada tipo de estabelecimento na quina (o mais perto, mesmo longe), o shopping por dentro, a escola por trás (a quadra) e as bombas do posto |
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
+| m3d-loot.txt | o M3d: o sorteio de todas as tabelas (2.000 vezes cada) e a contagem dos guardados em volta da vila e da metrópole; em cada tipo de prédio, o guardado mais baixo visto de perto e aberto (a tela do baú com o loot), com a visão noturna |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -184,6 +185,17 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     prédio (casa, sobrado, esqueleto, muro e, desde o M3c2, cada estabelecimento com a sua cor), as
     explosões em vermelho e as rodovias em preto (na metrópole, só até a primeira rua, onde terminam);
   - `planta.json`, quantos prédios de cada tipo e de cada estilo.
+- Os comandos do loot (desde o M3d, em ComandosLoot):
+  - `/dd loot CATEGORIA VEZES NOME`: sorteia a tabela da categoria (ou `todas`) VEZES vezes e grava em
+    `saida/NOME/loot.json`, por categoria, em quantos por cento dos guardados cada item aparece, o total
+    de cada um e quantas pilhas sai por guardado. Diz também se a tabela não existe;
+  - `/dd baus RAIO NOME`: os guardados dos prédios a até RAIO blocos, pelo desenho de cada um (sem gerar
+    terreno), em `saida/NOME/baus.json`: por tipo de prédio, quantos prédios, quantos com guardado,
+    quantos guardados, quantos saqueados e quantos barris;
+  - `/dd ir_bau TIPO INDICE PITCH`: a câmera 2 blocos na frente do guardado mais baixo do prédio de
+    número INDICE do TIPO (só os que têm guardado), olhando para ele;
+  - `/dd abrir_bau`: abre o guardado do último ir_bau, como o jogador abriria (o jogo sorteia o loot
+    na primeira vez); a foto mostra a tela do baú. `/dd fechar` fecha a tela.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

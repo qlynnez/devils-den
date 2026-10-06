@@ -1,0 +1,142 @@
+# M3d, o loot (proposta do agente, 06/10/2026): os baús e os barris dentro dos prédios, por tipo. Em
+# cada prédio, a câmera na frente do guardado mais baixo (foto) e o guardado aberto (foto da tela do
+# baú, com o loot que o jogo sorteou ali). Antes, o sorteio de todas as tabelas (2.000 vezes cada) e a
+# contagem dos guardados em volta da vila e da metrópole, em saida/m3d_*.
+# Por dentro, com a visão noturna: o cômodo sem luz sai preto (lição da torre por dentro, M3c3).
+# ⛑ Na 1ª passada, a delegacia 0 estava saqueada (vazia: fica, para mostrar) e não havia galpão com
+# guardado a 4 km do posto: entraram a delegacia 1 (a da metrópole, pela busca de 8 km) e o galpão e a
+# conveniência da metrópole.
+mundo teste_m3o 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+comando dd loot todas 2000 m3d_loot
+comando dd baus 1500 m3d_baus_vila
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando effect give @p minecraft:night_vision 99999 0 true
+comando dd ir_bau casa 0 30
+sincronizar 3000
+esperar 200
+foto m3d_casa
+comando dd abrir_bau
+esperar 40
+foto m3d_casa_aberto
+comando dd fechar
+comando dd ir_bau mercado 0 30
+sincronizar 3000
+esperar 200
+foto m3d_mercado
+comando dd abrir_bau
+esperar 40
+foto m3d_mercado_aberto
+comando dd fechar
+comando dd ir_bau farmacia 0 30
+sincronizar 3000
+esperar 200
+comando dd abrir_bau
+esperar 40
+foto m3d_farmacia_aberto
+comando dd fechar
+comando dd ir_bau delegacia 0 30
+sincronizar 3000
+esperar 200
+comando dd abrir_bau
+esperar 40
+foto m3d_delegacia_aberto
+comando dd fechar
+comando dd ir_povoado vila 90 0 90
+sincronizar 1000
+comando dd ir_bau delegacia 1 30
+sincronizar 3000
+esperar 200
+comando dd abrir_bau
+esperar 40
+foto m3d_delegacia_aberto_b
+comando dd fechar
+comando dd ir_povoado vila 90 0 90
+sincronizar 1000
+comando dd ir_bau escola 0 30
+sincronizar 3000
+esperar 200
+comando dd abrir_bau
+esperar 40
+foto m3d_escola_aberto
+comando dd fechar
+comando dd ir_bau igreja 0 30
+sincronizar 3000
+esperar 200
+comando dd abrir_bau
+esperar 40
+foto m3d_igreja_aberto
+comando dd fechar
+comando dd ir_bau posto 0 30
+sincronizar 4000
+esperar 300
+foto m3d_posto
+comando dd abrir_bau
+esperar 40
+foto m3d_posto_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 4000
+comando dd baus 700 m3d_baus_metropole
+comando dd ir_bau torre 0 30
+sincronizar 3000
+esperar 300
+foto m3d_torre
+comando dd abrir_bau
+esperar 40
+foto m3d_torre_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_bau edificio 0 30
+sincronizar 3000
+esperar 300
+comando dd abrir_bau
+esperar 40
+foto m3d_edificio_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_bau hospital 0 30
+sincronizar 3000
+esperar 300
+comando dd abrir_bau
+esperar 40
+foto m3d_hospital_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_bau shopping 0 30
+sincronizar 3000
+esperar 300
+foto m3d_shopping
+comando dd abrir_bau
+esperar 40
+foto m3d_shopping_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_bau galpao 0 30
+sincronizar 3000
+esperar 300
+foto m3d_galpao
+comando dd abrir_bau
+esperar 40
+foto m3d_galpao_aberto
+comando dd fechar
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_bau conveniencia 0 30
+sincronizar 3000
+esperar 300
+foto m3d_conveniencia
+comando dd abrir_bau
+esperar 40
+foto m3d_conveniencia_aberto
+comando dd fechar
+sair

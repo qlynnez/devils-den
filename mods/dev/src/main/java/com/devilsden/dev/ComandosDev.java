@@ -68,7 +68,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * /dd erupcao &lt;raio&gt; · /dd erupcao_vulcao        força a erupção de uma cratera perto, ou da caldeira
  * </pre>
  * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
- * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md.
+ * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md. Os do loot (M3d: loot,
+ * baus, ir_bau, abrir_bau, fechar), em ComandosLoot.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -156,6 +157,22 @@ public final class ComandosDev {
 				.then(Commands.literal("ir_povoado")
 						.then(Commands.argument("tipo", StringArgumentType.word())
 								.then(camera(ComandosDev::irPovoado))))
+				.then(Commands.literal("loot")
+						.then(Commands.argument("categoria", StringArgumentType.word())
+								.then(Commands.argument("vezes", IntegerArgumentType.integer(1, 100000))
+										.then(Commands.argument("nome", StringArgumentType.word())
+												.executes(ComandosLoot::loot)))))
+				.then(Commands.literal("baus")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(16, 4000))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(ComandosLoot::baus))))
+				.then(Commands.literal("ir_bau")
+						.then(Commands.argument("tipo", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+										.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
+												.executes(ComandosLoot::irBau)))))
+				.then(Commands.literal("abrir_bau").executes(ComandosLoot::abrirBau))
+				.then(Commands.literal("fechar").executes(ComandosLoot::fechar))
 				.then(Commands.literal("perfil")
 						.then(Commands.argument("x", IntegerArgumentType.integer())
 								.then(Commands.argument("z", IntegerArgumentType.integer())

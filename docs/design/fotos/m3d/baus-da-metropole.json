@@ -1,0 +1,142 @@
+{
+  "centro": {
+    "x": -2720,
+    "z": -4573
+  },
+  "raio": 700,
+  "por_tipo": {
+    "bombeiros": {
+      "com_guardado": 1,
+      "predios": 1,
+      "guardados": 2,
+      "barris": 2,
+      "saqueados": 0
+    },
+    "casa": {
+      "com_guardado": 78,
+      "predios": 231,
+      "guardados": 82,
+      "barris": 0,
+      "saqueados": 11
+    },
+    "conveniencia": {
+      "com_guardado": 10,
+      "predios": 11,
+      "guardados": 14,
+      "barris": 8,
+      "saqueados": 1
+    },
+    "delegacia": {
+      "com_guardado": 1,
+      "predios": 1,
+      "guardados": 4,
+      "barris": 0,
+      "saqueados": 0
+    },
+    "edificio": {
+      "com_guardado": 202,
+      "predios": 238,
+      "guardados": 375,
+      "barris": 0,
+      "saqueados": 58
+    },
+    "escola": {
+      "com_guardado": 1,
+      "predios": 1,
+      "guardados": 2,
+      "barris": 0,
+      "saqueados": 2
+    },
+    "esqueleto": {
+      "com_guardado": 13,
+      "predios": 68,
+      "guardados": 13,
+      "barris": 0,
+      "saqueados": 2
+    },
+    "estacionamento": {
+      "com_guardado": 0,
+      "predios": 1,
+      "guardados": 0,
+      "barris": 0,
+      "saqueados": 0
+    },
+    "farmacia": {
+      "com_guardado": 20,
+      "predios": 20,
+      "guardados": 39,
+      "barris": 0,
+      "saqueados": 7
+    },
+    "galpao": {
+      "com_guardado": 7,
+      "predios": 7,
+      "guardados": 22,
+      "barris": 15,
+      "saqueados": 3
+    },
+    "hospital": {
+      "com_guardado": 1,
+      "predios": 1,
+      "guardados": 1,
+      "barris": 0,
+      "saqueados": 0
+    },
+    "igreja": {
+      "com_guardado": 0,
+      "predios": 1,
+      "guardados": 0,
+      "barris": 0,
+      "saqueados": 0
+    },
+    "loja": {
+      "com_guardado": 60,
+      "predios": 74,
+      "guardados": 71,
+      "barris": 0,
+      "saqueados": 13
+    },
+    "mercado": {
+      "com_guardado": 2,
+      "predios": 2,
+      "guardados": 3,
+      "barris": 2,
+      "saqueados": 1
+    },
+    "muro": {
+      "com_guardado": 7,
+      "predios": 74,
+      "guardados": 7,
+      "barris": 0,
+      "saqueados": 2
+    },
+    "posto": {
+      "com_guardado": 2,
+      "predios": 2,
+      "guardados": 4,
+      "barris": 3,
+      "saqueados": 1
+    },
+    "shopping": {
+      "com_guardado": 1,
+      "predios": 1,
+      "guardados": 5,
+      "barris": 0,
+      "saqueados": 0
+    },
+    "sobrado": {
+      "com_guardado": 141,
+      "predios": 181,
+      "guardados": 187,
+      "barris": 0,
+      "saqueados": 31
+    },
+    "torre": {
+      "com_guardado": 57,
+      "predios": 64,
+      "guardados": 136,
+      "barris": 0,
+      "saqueados": 26
+    }
+  }
+}

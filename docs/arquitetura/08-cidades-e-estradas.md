@@ -24,7 +24,8 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **as metrópoles (M3c3):** as cidades grandes (raio de 380 a 520), com avenidas largas, a praça
   grande, as torres de até 28 andares com o esqueleto de aço no alto, os edifícios de
   apartamentos, os estabelecimentos, os parques secos e os estacionamentos, sobre o chão aplainado;
-  a rodovia que chega termina na primeira rua.
+  a rodovia que chega termina na primeira rua;
+- **o loot (M3d):** baús e barris dentro dos prédios, com itens do jogo por tipo de prédio.
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -355,6 +356,46 @@ Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
 As plantas de um chunk são as das vilas e das ruínas perto, desde o M3c2 as das rodovias que passam
 a até uns 50 blocos (os postos) e, desde o M3c3, as das metrópoles.
 
+### O loot (Arquiteto.guardar, Construcao.encher, lab/gera_loot.py; M3d)
+O pedido do dono (04/10/2026): "baús com itens comuns do jogo por tipo de prédio, trocados pelos itens
+próprios quando existirem". O resto é proposta do agente.
+- **Os guardados** são peças do desenho (BAU, BARRIL em pé, BARRIL_DEITADO), postos no fim do
+  estrago: em cima do piso (piso ou laje), com o vão livre em cima, debaixo de um teto até 3 andares
+  acima (menos no muro, a ruína aberta), longe da escada e encostados numa parede de verdade (não no
+  vidro nem na grade), com a tampa para longe dela. Um por andar sorteado; nunca dois colados (viram o
+  baú duplo do jogo). Sorteio próprio do prédio: não mexe no resto do desenho.
+- **Quantos**, antes do estrago (Arquiteto.quantosGuardados): a casa, um em 55% (às vezes dois); o
+  sobrado, de 0,25 a 0,75 por andar; o edifício, de 0,15 a 0,45; a torre, de 0,12 a 0,37; o esqueleto,
+  um em 25%; o muro, em 20%; a loja, 1 ou 2; a farmácia e a conveniência, 1 a 3; o posto e a igreja,
+  1 ou 2; o mercado, 3 a 6; o hospital, 2 mais 0,3 a 0,7 por andar; a delegacia e os bombeiros, 2 a 4;
+  a escola e o galpão, 2 a 5; o shopping, 4 a 10; a guarita do estacionamento, um em 30%. No máximo 12.
+  Cada um fica com a chance 0,45 + 0,55 × estado: o prédio mais destruído perdeu parte deles.
+- **Baú ou barril:** o mercado, a conveniência, o posto, o galpão, o estacionamento e os bombeiros
+  guardam também em barris (60%, um em cada 5 deitado); os outros, só em baús.
+- **O loot** (Construcao.encher): o bloco recebe a tabela da categoria do prédio, com a semente do
+  lugar; o jogo sorteia os itens na primeira vez que alguém abre. Uns 15% ficam vazios, já saqueados
+  (Construcao.saqueado).
+- **As tabelas** saem de lab/gera_loot.py, uma por categoria, em
+  `data/devilsden_ruinas/loot_tables/chests/`: um sorteio COMUM (de 1 a 6 itens) e um RARO (quase sempre
+  vazio). Só itens do jogo, por enquanto; nunca minério, diamante, esmeralda, redstone nem ouro em barra
+  (o metal vem da sucata, em pedaços); a comida importa (não há animais); o balde de água é raro.
+
+| categoria | os prédios | o comum | o raro |
+|---|---|---|---|
+| casa | casa, sobrado, edifício | pão, batata, cenoura, maçã, biscoito, garrafa, papel, barbante, vela, sementes | balde de água, balde, roupa de couro, tesoura, relógio, bússola, pepitas de ferro, mel, leite |
+| escritorio | torre | papel, livro, garrafa, biscoito, pepitas de ferro, pão, alga seca | mapa, bússola, relógio, luneta, etiqueta, mel |
+| mercado | mercado, conveniência | pão, biscoito, batata, cenoura, beterraba, maçã, alga seca, açúcar, mel, frutas, torta | leite, água engarrafada, sementes, cenoura dourada, balde de água |
+| farmacia | farmácia, hospital | garrafas, mel, papel, barbante e lã (curativo), água engarrafada | poção de cura e de regeneração, leite, cenoura dourada, maçã dourada |
+| posto | posto | carvão vegetal, biscoito, alga seca, tocha, pepitas de ferro, corrente | balde, balde de lava, isqueiro, mapa |
+| delegacia | delegacia | flechas, pepitas de ferro, papel, corrente, couro | espadas, arco, besta, escudo e cota de malha, gastos; luneta |
+| escola | escola | papel, livros, pena, barbante, lã, maçã, biscoito | relógio, bússola, mapa, luneta, etiqueta |
+| shopping | shopping, loja | roupa de couro gasta, barbante, livro, vela, biscoito, mel, lã, vaso | relógio, bússola, luneta, etiqueta, discos de música |
+| igreja | igreja | velas, livro, papel, pão, lã | pepitas de ouro, maçã dourada, livro para escrever, relógio |
+| bombeiros | bombeiros | baldes, capacete e botas de couro, corrente, guia, barbante | balde de água, machados gastos, tesoura, isqueiro, leite |
+| galpao | galpão, estacionamento | pepitas de ferro, corrente, gravetos, barbante, carvão vegetal, sílex | barras de ferro e de cobre, picaretas e pás gastas, tesoura, balde |
+| obra | esqueleto | tijolos, pepitas de ferro, gravetos, barbante, sílex | picareta e pá gastas, balde |
+| entulho | muro | gravetos, barbante, papel, pepitas de ferro, sílex, garrafa | pão, maçã, balde, botas gastas |
+
 ### Os blocos das vilas (M3b, M3c1 e M3c2)
 - **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
   para os montes), vidro quebrado (painel translúcido com furos; só sai com toque de seda) e calçada
@@ -494,6 +535,21 @@ para fora e o monte no meio da rua. A câmera da quina e a da rua caíram dentro
 duas vezes: na metrópole, os prédios de perto escondem a vista (as fotos boas são as de cima e da
 quina a 14 blocos).
 
+### O loot (M3d, 06/10/2026)
+| o quê | medida |
+|---|---|
+| 720 prédios quase inteiros, de 18 tipos (LootTest) | todo guardado em cima do piso, com o vão livre, nenhum colado em outro, de costas para a parede; por prédio, em média: casa 0,5 (de 0 a 2), sobrado 1,5, edifício 2,5, torre 3,1, mercado 3,5, hospital 4,0, shopping 6,4, muro 0,3 |
+| 80 edifícios de 10 andares | 232 guardados quase inteiros (estado 0,95), 124 destruídos (estado 0,15) |
+| as 13 tabelas, sorteadas 2.000 vezes cada no jogo (`/dd loot`) | de 1,7 (o entulho) a 4,8 (o mercado) pilhas por guardado; o item mais comum de cada uma: o pão na casa (33%), o papel na escola e no escritório (51% e 55%), a flecha na delegacia (54%), o carvão vegetal no posto (49%), a pepita de ferro no galpão (61%), a garrafa na farmácia (56%) |
+| a metrópole do mundo de teste (`/dd baus 700`, mundo teste_m3o) | 979 prédios, 604 com guardado, 967 guardados (30 barris), 158 saqueados (16%) |
+| em volta da vila de teste (`/dd baus 1500`) | 55 prédios, 22 com guardado, 32 guardados, 5 saqueados |
+
+Fotos: `docs/design/fotos/m3d/prancha-m3d.png`, com o sorteio das tabelas (`loot-sorteado.json`) e a
+contagem da metrópole (`baus-da-metropole.json`). Foram uma rodada e uma de retoques (mundo teste_m3o):
+a 1ª achou o muro sem nenhum baú (no lote aberto, o vão em cima do piso é NADA, e não AR) e, no jogo,
+a delegacia mais perto saqueada e nenhum galpão com guardado a 4 km (a busca do ir_bau passou a ir a
+8 km); os retoques fotografaram outra delegacia, o galpão e a conveniência da metrópole.
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -544,6 +600,11 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   diferença.
 - **Paredão de terra na borda da metrópole:** é a volta do chão aplainado ao natural (40 blocos). Num
   morro muito alto, a volta fica íngreme.
+- **Baú sempre vazio:** a tabela não carregou (ao abrir o mundo, o log do jogo reclama do JSON, e o
+  `/dd loot` diz que não há a tabela), ou o nome da categoria e o do arquivo não batem (o LootTest
+  confere).
+- **Baú duplo onde não devia:** dois guardados colados viram um baú duplo no jogo; o guardar evita, e
+  o LootTest confere.
 
 ## O que conferir antes de mexer
 
@@ -558,6 +619,10 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **O desenho e o estrago dos prédios:** o Arquiteto (cada tipo tem a sua função; o estrago, o
   desabar e o entulho no fim) e os estados em PlantaDaVila e PlantaDaRuina. Confira pelas fotos do
   `/dd ir_predio` (por fora e por dentro).
+- **O loot:** onde e quantos guardados, em Arquiteto (guardar, quantosGuardados, categoriaDoLoot); os
+  itens, em lab/gera_loot.py (rode-o depois de mudar, e o LootTest confere as tabelas); o saqueado, em
+  Construcao.SAQUEADO. Confira pelo `/dd baus` (quantos em volta), pelo `/dd loot` (o que sai) e pelas
+  fotos (`/dd ir_bau` e `/dd abrir_bau`).
 - **As metrópoles:** o traçado, as zonas, os quarteirões inteiros, o estrago, o encontro das rodovias
   e o chão aplainado ficam em PlantaDaMetropole (a Terraplenagem só aplica o chão); os desenhos da
   torre, do edifício, do estacionamento e do parque, em PrediosDaMetropole. Confira pela planta

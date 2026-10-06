@@ -20,7 +20,7 @@ Estado em 04/10/2026 (M3a):
 | `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log | — |
 | `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas, o vulcão e o Nether desligado ([[06-o-chao-do-mundo]]) | núcleo |
 | `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
-| `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo) e as metrópoles com os prédios altos ([[08-cidades-e-estradas]]) | núcleo, terra |
+| `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]) | núcleo, terra |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 
 - **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e
@@ -76,6 +76,7 @@ A pasta `mods/.gradle` ainda é criada, mas fica vazia.
 - Em 06/10/2026, com os estabelecimentos do M3c2: 65 testes, todos passando (terra 6, atmosfera 11, ruínas 34, dev 14).
 - Em 06/10/2026, com as metrópoles do M3c3: 76 testes, todos passando (terra 6, atmosfera 11, ruínas 45, dev 14).
 - Em 06/10/2026, com o ajuste do estrago das torres (M3c3): 77 testes, todos passando (terra 6, atmosfera 11, ruínas 46, dev 14).
+- Em 06/10/2026, com o loot (M3d): 80 testes, todos passando (terra 6, atmosfera 11, ruínas 49, dev 14).
 
 ## Onde quebra, e como se percebe
 
