@@ -17,6 +17,10 @@ cobre: o pedido do dono para a ambientação (ditado em 03/10/2026), organizado 
 - **Vários mods separados que se conversam**, e não um mod só.
 - **Mods próprios, feitos do zero**, "por mais que eu saiba que existam alguns no mercado. Eu
   quero fazer os meus mesmo."
+- **Nada com cara de padrão** (06/10/2026): "Por mais que exista uma lógica padronizada no
+  algoritmo que nós criamos para construir a cidade, a visualização da cidade, a impressão que ela
+  causa no jogador, não deve ser padronizado." Um detalhe obrigatório em todos (o aço sempre no alto
+  das torres) "quebra um pouco da aleatoriedade do acaso, que o mundo de Devils Den tenta trazer".
 - A lore por trás está em [[../lore/01-resumo-do-dono]].
 
 ## As referências (inspiração, não dependência)
@@ -264,6 +268,27 @@ outras construções que fazem parte da sociedade".
 **O M3c1 foi aprovado (06/10/2026):** "Gostei dos prédios, pode seguir para o M3c2".
 
 **O M3c2 foi aprovado (06/10/2026):** "Gostei dos estabelecimentos, pode seguir para o M3c3".
+
+## O M3c3 visto pelo dono (06/10/2026)
+
+**O que fica como está:**
+- a avenida: "tá excelente também, tá tudo bem";
+- a altura das torres e a mistura das zonas: "tá tudo certo";
+- a cidade acompanhando o morro: "tá ótimo".
+
+**O aço e o estrago das torres (o ajuste pedido):**
+- a quantidade de esqueleto de aço "tá bom, tá excelente";
+- mas "não necessariamente nas torres é obrigatório que o resquício do aço esteja aparecendo em
+  todas elas";
+- o concreto que caiu "pode acontecer em qualquer andar", e "não precisa ser uma regra que apenas
+  nos andares superiores esteja desse jeito": as vigas de aço podem aparecer "em literalmente
+  qualquer andar, qualquer nível do prédio";
+- um índice de destruição "de 0 a 1" sorteado para cada prédio, para o grau de destruição dele: o
+  prédio "meio caído em qualquer andar", a parede caída, as vigas de aço à mostra;
+- "não muito frequentemente, mas também não tão raro a ponto de nunca ver", um prédio "que metade
+  dele caiu", com o entulho "no meio da rua".
+
+**Para depois:** as explosões e as crateras pelo mapa ficam para a fase delas (o M5).
 
 ## As decisões do dono (03/10/2026)
 

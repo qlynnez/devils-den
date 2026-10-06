@@ -37,8 +37,9 @@ Comece aqui:
 - **M3b (vilas e ruínas) aprovado pelo dono.**
 - **M3c1 (prédios completos e variados) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
 - **M3c2 (os estabelecimentos) APROVADO em 06/10/2026:** ver [[08-cidades-e-estradas]].
-- **M3c3 (as metrópoles) feito em 06/10/2026, esperando o dono:** as torres e os edifícios, as
-  avenidas, o chão aplainado e a rodovia que termina na primeira rua. Ver [[08-cidades-e-estradas]].
+- **M3c3 (as metrópoles):** a avenida, as torres, as zonas e a cidade no morro aprovados pelo dono
+  em 06/10/2026; o ajuste que ele pediu no estrago das torres (o aço em qualquer andar, não em todas,
+  e os prédios desabados de um lado) feito no mesmo dia, esperando o dono. Ver [[08-cidades-e-estradas]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

@@ -334,10 +334,21 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       [[../aprendizados/a-faixa-que-sobra-mostra-o-morro]]); a 2ª e a 3ª, a escola sem lugar para a
       quadra, o entulho espalhado demais no shopping (agora em montes) e poucos postos. Na prévia das
       texturas, o livro e a sacola liam como outra coisa ([[../aprendizados/o-icone-pequeno-engana]]).
-  - **M3c3 — As metrópoles: FEITO em 06/10/2026, esperando o dono.** O pedido do dono: "raramente,
-    colocar metrópoles, cidades grandes" (04/10/2026) e os "prédios altos e quebrados" do M3; o resto
-    é proposta do agente. Fotos: `docs/design/fotos/m3c3/prancha-m3c3.png`, com a planta da metrópole.
-    Como funciona: [[../arquitetura/08-cidades-e-estradas]]. O que foi feito:
+  - **M3c3 — As metrópoles: feito em 06/10/2026; o dono aprovou a avenida, as torres, as zonas e a
+    cidade no morro, e pediu um ajuste no estrago (feito no mesmo dia, esperando o dono).** O pedido
+    está em [[01-capitulo-1-ambientacao]], "O M3c3 visto pelo dono". O ajuste (proposta do agente):
+    - o aço não aparece mais em todas as torres nem só no alto: cada prédio de andares sorteia o
+      estrago pelo índice de destruição (1 − estado): o alto que cai (até 75%), as feridas em
+      qualquer andar (um trecho de 1 a 3 andares de uma fachada sem o concreto, com as vigas à
+      mostra) e, às vezes, o desabamento de um lado (até 15%: de 30% a 65% do prédio cai a partir
+      de um andar qualquer, com o aço para fora na quebra e o monte de entulho no meio da rua);
+    - medido: em 120 torres, 76 com o aço no alto, 81 com o aço nos andares de baixo e 13 sem aço
+      à mostra; 6,6% dos prédios de andares desabados de um lado; 25 na metrópole de teste. Fotos:
+      `docs/design/fotos/m3c3/prancha-m3c3-ajuste.png`.
+    Antes do ajuste: o pedido do dono foi "raramente, colocar metrópoles, cidades grandes"
+    (04/10/2026) e os "prédios altos e quebrados" do M3; o resto é proposta do agente. Fotos:
+    `docs/design/fotos/m3c3/prancha-m3c3.png`, com a planta da metrópole. Como funciona:
+    [[../arquitetura/08-cidades-e-estradas]]. O que foi feito:
     - a cidade grande em grade, com quarteirões de 46 a 57 blocos, as avenidas largas (a cruz do
       centro e cada terceira linha, com o canteiro central e as árvores mortas) e a praça grande no
       cruzamento delas;
@@ -347,8 +358,8 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
       portaria), depois os sobrados e as casas, e os galpões na borda;
     - os quarteirões inteiros: torres na praça seca perto do centro, os estabelecimentos grandes do
       M3c2, parques secos (a fonte vazia, os caminhos, as árvores mortas) e estacionamentos;
-    - o estrago: no alto dos prédios altos, sobra só o esqueleto de aço (o pedido do M3c), e as
-      explosões são mais e mais altas que as das vilas;
+    - o estrago: no alto dos prédios altos, sobrava só o esqueleto de aço (o pedido do M3c; o ajuste
+      tirou o "sempre no alto"), e as explosões são mais e mais altas que as das vilas;
     - o chão da cidade aplainado (as ruas sobem no máximo 1 bloco a cada 12, e o chão entre elas
       acompanha), e as rodovias que chegam terminam na primeira rua, em vez de cortar a cidade.
     - Medido: numa metrópole de teste, 202 edifícios e 57 torres (17 delas de 10 andares ou mais no

@@ -75,6 +75,7 @@ A pasta `mods/.gradle` ainda é criada, mas fica vazia.
 - Em 06/10/2026, com o Arquiteto do M3c1: 57 testes, todos passando (terra 6, atmosfera 11, ruínas 26, dev 14).
 - Em 06/10/2026, com os estabelecimentos do M3c2: 65 testes, todos passando (terra 6, atmosfera 11, ruínas 34, dev 14).
 - Em 06/10/2026, com as metrópoles do M3c3: 76 testes, todos passando (terra 6, atmosfera 11, ruínas 45, dev 14).
+- Em 06/10/2026, com o ajuste do estrago das torres (M3c3): 77 testes, todos passando (terra 6, atmosfera 11, ruínas 46, dev 14).
 
 ## Onde quebra, e como se percebe
 

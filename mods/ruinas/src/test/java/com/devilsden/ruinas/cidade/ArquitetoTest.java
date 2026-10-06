@@ -369,34 +369,117 @@ class ArquitetoTest {
 		}
 	}
 
+	/**
+	 * Ajuste do dono no M3c3 (06/10/2026): o aço não aparece em todas as torres nem só no alto; aparece
+	 * "em literalmente qualquer andar".
+	 */
 	@Test
-	void aTorreDestruidaMostraOAcoNoAlto() {
-		int comAco = 0;
-		int altura = 0;
-		for (long semente = 1; semente <= 40; semente++) {
-			Predio p = predio(Tipo.TORRE, 20, 20, 18, 0.25, Frente.NORTE, semente * 31);
+	void oAcoApareceEmQualquerAndarENaoEmTodasAsTorres() {
+		int comAcoNoAlto = 0;
+		int comAcoEmBaixo = 0;
+		int semAco = 0;
+		int[] maisBaixo = new int[3];
+		for (long semente = 1; semente <= 120; semente++) {
+			// 120 torres de 18 andares (72 blocos), do estado 0,2 ao 0,8 (o índice de destruição de 0,8 a 0,2)
+			double estado = 0.2 + 0.6 * ((semente * 37) % 101) / 100.0;
+			Predio p = predio(Tipo.TORRE, 20, 20, 18, estado, Frente.NORTE, semente * 31);
 			Volume v = Arquiteto.projetar(p, List.of());
-			if (v.contar(Peca.VIGA_X) + v.contar(Peca.VIGA_Z) + v.contar(Peca.VIGA_Y) > 20) {
-				comAco++;
-			}
-			// a altura que sobrou: a do bloco mais alto
-			for (int y = v.altura - 1; y > 0; y--) {
-				boolean achou = false;
-				for (int x = 0; x < v.largura && !achou; x++) {
-					for (int z = 0; z < v.profundidade && !achou; z++) {
-						achou = v.em(x, y, z).solida();
+			int noAlto = 0;
+			int emBaixo = 0;
+			int menor = Integer.MAX_VALUE;
+			for (int y = 1; y < v.altura; y++) {
+				for (int x = 0; x < v.largura; x++) {
+					for (int z = 0; z < v.profundidade; z++) {
+						Peca peca = v.em(x, y, z);
+						if (peca == Peca.VIGA_X || peca == Peca.VIGA_Y || peca == Peca.VIGA_Z) {
+							if (y > 48) {
+								noAlto++;
+							} else {
+								emBaixo++;
+							}
+							menor = Math.min(menor, y);
+						}
 					}
 				}
-				if (achou) {
-					altura += y;
-					break;
+			}
+			comAcoNoAlto += noAlto >= 10 ? 1 : 0;
+			comAcoEmBaixo += emBaixo >= 10 ? 1 : 0;
+			semAco += noAlto + emBaixo < 10 ? 1 : 0;
+			if (menor != Integer.MAX_VALUE) {
+				maisBaixo[Math.min(2, (menor - 1) / 24)]++;
+			}
+		}
+		System.out.printf("[medida] 120 torres de 18 andares (estado 0,2 a 0,8): %d com o aço no terço de cima, %d com o aço nos dois "
+				+ "terços de baixo, %d sem aço à mostra; o aço mais baixo de cada uma, por terço (baixo, meio, alto): %s%n", comAcoNoAlto,
+				comAcoEmBaixo, semAco, java.util.Arrays.toString(maisBaixo));
+		assertTrue(comAcoNoAlto >= 20 && comAcoNoAlto <= 100, "com o aço no alto: " + comAcoNoAlto);
+		assertTrue(comAcoEmBaixo >= 30, "com o aço embaixo: " + comAcoEmBaixo);
+		assertTrue(maisBaixo[0] >= 10 && maisBaixo[1] >= 10, "o aço mais baixo, por terço: " + java.util.Arrays.toString(maisBaixo));
+		assertTrue(semAco >= 5, "torres sem aço à mostra: " + semAco);
+	}
+
+	/**
+	 * Ajuste do dono no M3c3: "não muito frequentemente, mas também não tão raro a ponto de nunca ver", um
+	 * prédio "que metade dele caiu", com o entulho no meio da rua.
+	 */
+	@Test
+	void algunsPrediosDeAndaresDesabamDeUmLado() {
+		int desabados = 0;
+		double ladoQueCaiu = 0;
+		double outroLado = 0;
+		for (long semente = 1; semente <= 500; semente++) {
+			Tipo tipo = semente % 2 == 0 ? Tipo.TORRE : Tipo.EDIFICIO;
+			int andares = tipo == Tipo.TORRE ? 10 + (int) (semente % 15) : 6 + (int) (semente % 9);
+			double estado = 0.15 + 0.7 * ((semente * 53) % 101) / 100.0;
+			Predio p = predio(tipo, 16 + (int) (semente % 10), 16 + (int) (semente % 8), andares, estado, Frente.values()[(int) (semente % 4)],
+					semente * 7919);
+			Arquiteto.Desabamento dz = Arquiteto.desabamento(p);
+			if (dz == null) {
+				continue;
+			}
+			desabados++;
+			Volume v = Arquiteto.projetar(p, List.of());
+			assertEquals(0, soltas(v), "peças soltas no desabado " + p);
+			// dois andares acima da quebra mais alta: o quarto de fora do lado que caiu contra o do lado oposto
+			int y0 = (int) Math.ceil((dz.andar() + dz.inclinacao() + 1) * Predio.ALTURA_DO_ANDAR);
+			ladoQueCaiu += cheio(v, dz.lado(), y0, y0 + 2 * Predio.ALTURA_DO_ANDAR);
+			outroLado += cheio(v, (dz.lado() + 2) & 3, y0, y0 + 2 * Predio.ALTURA_DO_ANDAR);
+			assertTrue(dz.monte((dz.ax() + dz.bx()) / 2, (dz.az() + dz.bz()) / 2) >= 1, "sem monte no pé de " + p);
+		}
+		System.out.printf("[medida] 500 prédios de andares (estado 0,15 a 0,85): %d desabados de um lado (%.1f%%); acima da quebra, o "
+				+ "quarto do lado que caiu tem %.2f do concreto do quarto oposto%n", desabados, desabados / 5.0,
+				outroLado == 0 ? 0 : ladoQueCaiu / outroLado);
+		assertTrue(desabados >= 10 && desabados <= 75, "desabados: " + desabados);
+		assertTrue(ladoQueCaiu < 0.35 * outroLado, "o lado que caiu não caiu: " + ladoQueCaiu + " contra " + outroLado);
+	}
+
+	/** A fração do quarto de fora do lote, do lado (0 norte, 1 leste, 2 sul, 3 oeste), de y0 a y1, que é concreto (sem o aço nem o entulho). */
+	private static double cheio(Volume v, int lado, int y0, int y1) {
+		int n = 0;
+		int cheios = 0;
+		int extensao = lado == 0 || lado == 2 ? v.profundidade : v.largura;
+		for (int y = y0; y <= Math.min(y1, v.altura - 1); y++) {
+			for (int x = 0; x < v.largura; x++) {
+				for (int z = 0; z < v.profundidade; z++) {
+					int deFora = switch (lado) {
+						case 0 -> z;
+						case 2 -> v.profundidade - 1 - z;
+						case 1 -> v.largura - 1 - x;
+						default -> x;
+					};
+					if (deFora >= extensao / 4) {
+						continue;
+					}
+					n++;
+					Peca peca = v.em(x, y, z);
+					boolean aco = peca == Peca.VIGA_X || peca == Peca.VIGA_Y || peca == Peca.VIGA_Z || peca == Peca.VERGALHAO;
+					if (peca.solida() && !aco && peca != Peca.ENTULHO && peca != Peca.ENTULHO_LAJE) {
+						cheios++;
+					}
 				}
 			}
 		}
-		System.out.printf("[medida] 40 torres de 18 andares (72 blocos) destruídas (estado 0,25): %d com o aço à mostra no alto, %d blocos de "
-				+ "altura em média%n", comAco, altura / 40);
-		assertTrue(comAco >= 32, "torres com aço à mostra: " + comAco);
-		assertTrue(altura / 40 < 72, "a torre destruída não perdeu o alto");
+		return n == 0 ? 0 : (double) cheios / n;
 	}
 
 	@Test

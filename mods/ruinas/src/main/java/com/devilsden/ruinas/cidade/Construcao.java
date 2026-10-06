@@ -9,6 +9,7 @@ import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.terra.BlocosTerra;
 
 import net.minecraft.core.BlockPos;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -39,6 +41,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *
  * Desde o M3c2, também os estabelecimentos das vilas, os postos da beira da rodovia (PlantaDaRodovia)
  * e os soltos no meio do nada (PlantaDaRuina). O asfalto do estacionamento e do posto é o do bioma.
+ * Desde o M3c3, o monte de entulho do prédio que desabou de um lado sai do lote e entra na calçada e
+ * na rua (monteNaRua).
  */
 public final class Construcao {
 	private Construcao() {
@@ -96,7 +100,73 @@ public final class Construcao {
 				fez |= entulhoEspalhado(level, pos, x0, z0, e, plantas, desgaste);
 			}
 		}
+		// o monte do prédio que desabou de um lado, fora dos lotes (M3c3)
+		for (Planta planta : plantas) {
+			for (Predio p : planta.predios()) {
+				Arquiteto.Desabamento dz = Arquiteto.desabamento(p);
+				if (dz != null && dz.encosta(x0, z0, x0 + 15, z0 + 15)) {
+					fez |= monteNaRua(level, pos, x0, z0, p, dz, plantas);
+				}
+			}
+		}
 		return fez;
+	}
+
+	/**
+	 * O resto do monte de entulho do prédio que desabou de um lado (M3c3): fora dos lotes, na calçada e
+	 * na rua, em cima do chão firme e perto do nível do pé do prédio (a laje da calçada vira a base do
+	 * monte). A parte de dentro do lote é do Arquiteto (monteNoLote); as duas usam a mesma altura
+	 * (Desabamento.monte), e o monte sai inteiro, gere-se primeiro o chunk que for.
+	 */
+	private static boolean monteNaRua(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Predio p, Arquiteto.Desabamento dz,
+			List<Planta> plantas) {
+		boolean emX = dz.lado() == 0 || dz.lado() == 2;
+		int xa = Math.max(x0, (int) Math.floor(Math.min(dz.ax(), dz.bx()) - dz.raio()));
+		int xb = Math.min(x0 + 15, (int) Math.ceil(Math.max(dz.ax(), dz.bx()) + dz.raio()));
+		int za = Math.max(z0, (int) Math.floor(Math.min(dz.az(), dz.bz()) - dz.raio()));
+		int zb = Math.min(z0 + 15, (int) Math.ceil(Math.max(dz.az(), dz.bz()) + dz.raio()));
+		boolean fez = false;
+		for (int x = xa; x <= xb; x++) {
+			for (int z = za; z <= zb; z++) {
+				double h = dz.monte(x + 0.5, z + 0.5);
+				int n = (int) Math.floor(h);
+				boolean meia = h - n >= 0.5;
+				if (n == 0 && !meia || dentroDeAlgum(plantas, x, z)) {
+					continue;
+				}
+				int chao = Estrada.chao(level, pos, x, z);
+				if (Math.abs(chao + 1 - p.piso()) > 3) {
+					continue;
+				}
+				BlockState embaixo = level.getBlockState(pos.set(x, chao, z));
+				int base;
+				if (embaixo.getBlock() instanceof SlabBlock) {
+					base = chao;
+				} else if (embaixo.isFaceSturdy(level, pos, Direction.UP) && level.getBlockState(pos.set(x, chao + 1, z)).canBeReplaced()) {
+					base = chao + 1;
+				} else {
+					continue;
+				}
+				for (int k = 0; k < n; k++) {
+					level.setBlock(pos.set(x, base + k, z), pedaco(dz, x, base + k, z, emX), 2);
+				}
+				if (meia) {
+					level.setBlock(pos.set(x, base + n, z), BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState(), 2);
+				}
+				fez = true;
+			}
+		}
+		return fez;
+	}
+
+	/** Um pedaço do monte: quase sempre entulho; às vezes concreto rachado ou uma viga caída ao longo da fachada. */
+	private static BlockState pedaco(Arquiteto.Desabamento dz, int x, int y, int z, boolean emX) {
+		long h = Povoados.mistura(dz.semente() ^ x * 0x632BE59BD9B4E019L ^ y * 0x9E3779B97F4A7C15L ^ z * 0xBF58476D1CE4E5B9L);
+		double u = (h >>> 11) * 0x1.0p-53;
+		if (u < 0.08) {
+			return eixo(BlocosRuinas.VIGA_DE_METAL, emX ? Direction.Axis.X : Direction.Axis.Z);
+		}
+		return u < 0.3 ? BlocosRuinas.CONCRETO_RACHADO.defaultBlockState() : BlocosRuinas.ENTULHO.defaultBlockState();
 	}
 
 	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, Volume v, Materiais m) {

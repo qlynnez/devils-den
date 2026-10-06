@@ -1,0 +1,80 @@
+# M3c3, o ajuste do dono (06/10/2026): o estrago das torres sem padrão. O aço não aparece em todas
+# nem só no alto (as feridas em qualquer andar), e de vez em quando um prédio desabou de um lado, com o
+# monte de entulho no meio da rua. A mesma metrópole do m3c3-metropoles, num mundo novo (o de lá já tem
+# os prédios do estrago antigo). Antes de cada ir_predio, a câmera volta ao centro: o índice conta de
+# onde ela está.
+# ⛑ As câmeras do desabado 2 visto da rua e da torre 2 caíram dentro de prédios duas vezes (na 1ª
+# passada e nos retoques): ficaram de fora, e o monte visto da rua é o do desabado 3. Os edifícios
+# também saíram: a prancha mostra as torres e os desabados.
+mundo teste_m3n 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+comando dd ir_povoado metropole 60 0 10
+sincronizar 4000
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+esperar 3600
+foto m3c3a_horizonte
+distancia 16
+comando dd ir_povoado metropole 45 0 30
+sincronizar 2000
+esperar 600
+foto m3c3a_centro_de_lado
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 0 fora 10 25 30
+sincronizar 3000
+esperar 400
+foto m3c3a_desabado_1
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 1 quina 14 20 20
+sincronizar 3000
+esperar 400
+foto m3c3a_desabado_2
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 3 quina 14 20 20
+sincronizar 3000
+esperar 400
+foto m3c3a_desabado_3
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 3 fora 6 2 -5
+sincronizar 2000
+esperar 400
+foto m3c3a_desabado_rua_b
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 4 quina 14 20 20
+sincronizar 3000
+esperar 400
+foto m3c3a_desabado_4
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio desabado 5 quina 14 20 20
+sincronizar 3000
+esperar 400
+foto m3c3a_desabado_5
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio torre 0 quina 20 24 12
+sincronizar 2000
+esperar 400
+foto m3c3a_torre_1
+comando dd ir_povoado metropole 80 0 90
+sincronizar 1000
+comando dd ir_predio torre 4 quina 20 24 10
+sincronizar 2000
+esperar 400
+foto m3c3a_torre_3
+comando dd ir_povoado metropole 30 45 12
+sincronizar 3000
+esperar 600
+foto m3c3a_torres_de_perto
+distancia 12
+sair

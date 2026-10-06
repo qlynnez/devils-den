@@ -85,6 +85,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c1-predios.txt | o M3c1: a mesma vila, as casas e os sobrados de perto, por fora e por dentro (com a escada), um esqueleto com as vigas, uma rua e uma ruína |
 | m3c2-estabelecimentos.txt | o M3c2: a lista dos estabelecimentos em volta da mesma vila, a vila de cima e de lado, cada tipo de estabelecimento na quina (o mais perto, mesmo longe), o shopping por dentro, a escola por trás (a quadra) e as bombas do posto |
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
+| m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 ### Mais comandos (desde o M1d)
@@ -151,7 +152,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   número INDICE (0 é o mais perto de quem chamou) do TIPO: casa, sobrado, esqueleto, muro, praca e,
   desde o M3c2, os estabelecimentos (loja, farmacia, conveniencia, posto, mercado, hospital,
   delegacia, escola, shopping, igreja, bombeiros, galpao); desde o M3c3, torre, edificio,
-  estacionamento e parque:
+  estacionamento e parque; e `desabado`, qualquer prédio que desabou de um lado (a vista olha o lado
+  que caiu, e o log diz o lado, o andar da quebra e quanto do prédio caiu):
   - procura nas vilas, nas ruínas (os estabelecimentos soltos) e na beira das rodovias (os postos),
     a até 1.500 blocos; se não achar, a até 4.000 e a 8.000 (⛑ 06/10/2026: na 1ª rodada do M3c2, o
     shopping, o galpão e a conveniência não estavam a 1.500 da vila). A busca longa gera nada, mas a

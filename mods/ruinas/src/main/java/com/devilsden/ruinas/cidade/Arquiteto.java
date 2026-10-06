@@ -1,10 +1,12 @@
 package com.devilsden.ruinas.cidade;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.SplittableRandom;
 
 import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.povoado.Povoados;
 
 /**
  * O ARQUITETO desenha cada prédio inteiro (um Volume de peças) antes de ele ir para o mundo (M3c1,
@@ -16,12 +18,16 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
  * janelas e os enfeites; nenhum sai igual ao vizinho.
  *
  * Depois do desenho, o estrago (no sistema do lote):
- * 1. só os prédios com estado abaixo de 0,6 perdem o alto, com a borda irregular. Ali o concreto
- *    cai: nas lajes com viga, fica a VIGA de aço; nos pilares, a coluna de aço ou o VERGALHÃO;
+ * 1. o alto cai, com a borda irregular: nos prédios de andares (torre, edifício e esqueleto de 4 ou
+ *    mais), pelo sorteio do estrago (ver estrago, ajuste do dono no M3c3); nos outros, abaixo do
+ *    estado 0,6. Onde o concreto cai, nas lajes com viga fica a VIGA de aço; nos pilares, a coluna
+ *    de aço ou o VERGALHÃO;
+ * 1b. nos prédios de andares, as FERIDAS em qualquer andar e, às vezes, o DESABAMENTO de um lado;
  * 2. as explosões da planta arrancam pedaços (no miolo, até o aço);
  * 3. buracos nas paredes e nas lajes, e paredes gastas, mais quanto menor o estado;
  * 4. DESABAR: o que ficou sem ligação com o chão cai e vira entulho no andar de baixo. Nenhum
  *    bloco fica voando;
+ * 4b. o monte de entulho do desabamento, na parte do lote a céu aberto (o resto vai para a rua);
  * 5. entulho em montes pelos pisos, mais nos prédios mais destruídos.
  * Conta pura: só depende da ficha do prédio, das explosões e da semente (ArquitetoTest).
  */
@@ -57,6 +63,7 @@ public final class Arquiteto {
 		if (p.tipo() != Tipo.PRACA) {
 			estragar(v, p, explosoes, desenho.armacao(), r);
 			desabar(v, r);
+			monteNoLote(v, p);
 			entulhoDentro(v, p.estado(), r);
 			consertarBombas(v);
 		}
@@ -711,16 +718,18 @@ public final class Arquiteto {
 				}
 			}
 		}
-		// 1. o alto que caiu (só abaixo de 0,6): a borda irregular por um ruído suave. O estabelecimento de
-		// 1 andar não perde o alto (sumiria a cobertura do posto, a faixa do mercado): perde pedaços do teto
+		// 1. o alto que caiu: a borda irregular por um ruído suave. O estabelecimento de 1 andar não perde o
+		// alto (sumiria a cobertura do posto, a faixa do mercado): perde pedaços do teto
 		boolean umAndar = p.tipo().estabelecimento() && p.andares() <= 1;
 		boolean aberto = p.tipo() == Tipo.MURO || p.tipo() == Tipo.PARQUE || p.tipo() == Tipo.ESTACIONAMENTO;
-		// no prédio alto (M3c3), o aço que sobra acima do corte vai só de 4 a 14 blocos; dali para cima, caiu tudo
-		boolean predioAlto = (p.tipo() == Tipo.TORRE || p.tipo() == Tipo.EDIFICIO || p.tipo() == Tipo.ESQUELETO) && p.andares() >= 6;
-		if (estado < 0.6 && !aberto && !umAndar) {
-			double base = alto * (0.35 + 0.9 * estado);
+		// no prédio de andares, o alto cai pelo sorteio (nem todos), e o aço acima do corte vai só de 4 a 14
+		// blocos; dali para cima, caiu tudo. Nos outros, cai o alto de todos abaixo do estado 0,6.
+		Estrago estrago = estrago(p);
+		boolean cortaOAlto = estrago != null ? estrago.alto() : estado < 0.6;
+		if (cortaOAlto && !aberto && !umAndar) {
+			double base = alto * (0.35 + 0.9 * Math.min(estado, 0.7));
 			double[][] ruido = ruido(v.largura, v.profundidade, r);
-			double[][] aco = predioAlto ? ruido(v.largura, v.profundidade, r) : null;
+			double[][] aco = estrago != null ? ruido(v.largura, v.profundidade, r) : null;
 			for (int x = 0; x < v.largura; x++) {
 				for (int z = 0; z < v.profundidade; z++) {
 					double corte = base + (ruido[x][z] - 0.5) * alto * 0.5 * (1 - estado);
@@ -749,6 +758,16 @@ public final class Arquiteto {
 						}
 					}
 				}
+			}
+		}
+		// 1b. as feridas em qualquer andar e o desabamento de um lado (prédio de andares)
+		int[] caixa = estrago == null ? null : caixaDoCorpo(v);
+		if (caixa != null) {
+			for (Ferida f : estrago.feridas()) {
+				ferir(v, f, caixa, p.andares(), armacao, r);
+			}
+			if (estrago.desabamento() != null) {
+				desabarUmLado(v, estrago.desabamento(), caixa, armacao, r);
 			}
 		}
 		// 2. as explosões: no miolo, tudo; na casca, o concreto (fica o aço)
@@ -801,6 +820,282 @@ public final class Arquiteto {
 							}
 						}
 					}
+				}
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------- o estrago do prédio de andares
+	/**
+	 * O sorteio do estrago de um prédio de andares (torre, edifício ou esqueleto de 4 andares ou mais).
+	 * Ajuste do dono no M3c3 (06/10/2026): o aço não pode aparecer em todas as torres nem só no alto, "em
+	 * literalmente qualquer andar"; um índice de destruição de 0 a 1 por prédio; e, "não muito
+	 * frequentemente, mas também não tão raro a ponto de nunca ver", um prédio "que metade dele caiu", com
+	 * o entulho no meio da rua. O índice de destruição é 1 − estado (o estado já é sorteado para cada
+	 * prédio em volta do da cidade). Proposta do agente, para o dono ajustar pelas fotos:
+	 * - o ALTO cai (fica o aço acima do corte): chance 1,1 × índice − 0,1, até 75%;
+	 * - as FERIDAS (0,3 + 2,2 × índice, em média): de 1 a 3 andares de uma fachada, num andar qualquer,
+	 *   perdem o concreto até 2 a 6 blocos para dentro (às vezes dobrando a quina); ficam as vigas, e os
+	 *   andares de cima seguem presos no aço e no resto do prédio;
+	 * - o DESABAMENTO de um lado (6 andares ou mais; chance 0,16 × índice − 0,01, até 15%): de 30% a 65%
+	 *   do prédio, do lado da frente (60%) ou de um dos lados, cai a partir de um andar dos 70% de baixo,
+	 *   com a quebra inclinada; o aço fica para fora na borda, e o entulho faz um monte no pé, que sai
+	 *   do lote e entra na rua (Construcao).
+	 * Sai de um sorteio próprio do prédio (não do desenho): a Construcao refaz o mesmo para o monte.
+	 */
+	record Estrago(boolean alto, List<Ferida> feridas, Desabamento desabamento) {
+	}
+
+	/** Uma ferida: a fachada (0 norte, 1 leste, 2 sul, 3 oeste), se dobra a quina, a altura (0 a 1), os andares, onde e o fundo. */
+	record Ferida(int lado, boolean quina, double andar, int andares, double inicio, double comprimento, int fundo) {
+	}
+
+	/**
+	 * O desabamento de um lado: a fachada (0 norte, 1 leste, 2 sul, 3 oeste), a fração do prédio que
+	 * caiu, o andar da quebra, a inclinação dela (em andares) e o monte de entulho no pé, no mundo: o
+	 * segmento ao longo da borda do lote, o raio e a altura.
+	 */
+	public record Desabamento(int lado, double fracao, int andar, double inclinacao, double ax, double az, double bx, double bz,
+			double raio, double altura, long semente) {
+		/** A altura do monte em (x, z), no mundo: mais alto perto da fachada, irregular; 0 longe dele. */
+		public double monte(double x, double z) {
+			double vx = this.bx - this.ax;
+			double vz = this.bz - this.az;
+			double tamanho = vx * vx + vz * vz;
+			double u = tamanho == 0 ? 0 : Math.max(0, Math.min(1, ((x - this.ax) * vx + (z - this.az) * vz) / tamanho));
+			double d = Math.hypot(x - (this.ax + vx * u), z - (this.az + vz * u));
+			if (d >= this.raio) {
+				return 0;
+			}
+			long h = Povoados.mistura(this.semente ^ (long) Math.floor(x) * 0x632BE59BD9B4E019L ^ (long) Math.floor(z) * 0x9E3779B97F4A7C15L);
+			return this.altura * Math.pow(1 - d / this.raio, 1.3) * (0.7 + 0.6 * ((h >>> 11) * 0x1.0p-53));
+		}
+
+		/** O monte encosta no retângulo [x0, x1] × [z0, z1]? */
+		public boolean encosta(int x0, int z0, int x1, int z1) {
+			return Math.min(this.ax, this.bx) - this.raio <= x1 + 1 && Math.max(this.ax, this.bx) + this.raio >= x0
+					&& Math.min(this.az, this.bz) - this.raio <= z1 + 1 && Math.max(this.az, this.bz) + this.raio >= z0;
+		}
+	}
+
+	/** O sorteio do estrago do prédio de andares (ver Estrago); null para os outros, que seguem a regra do alto abaixo de 0,6. */
+	static Estrago estrago(Predio p) {
+		boolean deAndares = (p.tipo() == Tipo.TORRE || p.tipo() == Tipo.EDIFICIO || p.tipo() == Tipo.ESQUELETO) && p.andares() >= 4;
+		if (!deAndares) {
+			return null;
+		}
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(p.semente() ^ 0x0E57_2A60L));
+		double indice = 1 - p.estado();
+		boolean alto = q.nextDouble() < Math.max(0, Math.min(0.75, 1.1 * indice - 0.1));
+		int quantas = (int) Math.floor(0.3 + 2.2 * indice + q.nextDouble());
+		List<Ferida> feridas = new ArrayList<>();
+		for (int k = 0; k < quantas; k++) {
+			feridas.add(new Ferida(q.nextInt(4), q.nextDouble() < 0.35, q.nextDouble(), 1 + q.nextInt(3), q.nextDouble(),
+					0.25 + 0.45 * q.nextDouble(), 2 + q.nextInt(5)));
+		}
+		Desabamento desabamento = null;
+		if (p.andares() >= 6 && q.nextDouble() < Math.max(0, Math.min(0.15, 0.16 * indice - 0.01))) {
+			int frente = switch (p.frente()) {
+				case NORTE -> 0;
+				case LESTE -> 1;
+				case SUL -> 2;
+				case OESTE -> 3;
+			};
+			double s = q.nextDouble();
+			int lado = s < 0.6 ? frente : s < 0.8 ? (frente + 1) & 3 : (frente + 3) & 3;
+			double fracao = 0.3 + 0.35 * q.nextDouble();
+			int andar = 1 + q.nextInt(Math.max(1, (int) (p.andares() * 0.7) - 1));
+			double inclinacao = 0.5 + 2 * q.nextDouble();
+			int caidos = p.andares() - andar;
+			double raio = Math.max(4, Math.min(10, 3 + caidos * 0.5));
+			double altura = Math.max(2, Math.min(5, 1 + caidos * 0.25));
+			// o monte: ao longo da borda do lote desse lado, meio bloco para fora, sem as pontas
+			double ax;
+			double az;
+			double bx;
+			double bz;
+			switch (lado) {
+				case 0 -> {
+					ax = p.x0() + 2;
+					bx = p.x1() - 1;
+					az = p.z0() - 0.5;
+					bz = az;
+				}
+				case 2 -> {
+					ax = p.x0() + 2;
+					bx = p.x1() - 1;
+					az = p.z1() + 1.5;
+					bz = az;
+				}
+				case 1 -> {
+					az = p.z0() + 2;
+					bz = p.z1() - 1;
+					ax = p.x1() + 1.5;
+					bx = ax;
+				}
+				default -> {
+					az = p.z0() + 2;
+					bz = p.z1() - 1;
+					ax = p.x0() - 0.5;
+					bx = ax;
+				}
+			}
+			desabamento = new Desabamento(lado, fracao, andar, inclinacao, ax, az, bx, bz, raio, altura, q.nextLong());
+		}
+		return new Estrago(alto, feridas, desabamento);
+	}
+
+	/** O desabamento de um lado do prédio, ou null: o mesmo sorteio do Arquiteto (a Construcao põe o resto do monte na rua). */
+	public static Desabamento desabamento(Predio p) {
+		Estrago e = estrago(p);
+		return e == null ? null : e.desabamento();
+	}
+
+	/** A caixa do corpo do prédio (x0, z0, x1, z1): o que há de sólido acima do térreo; null se não houver. */
+	static int[] caixaDoCorpo(Volume v) {
+		int[] caixa = {Integer.MAX_VALUE, Integer.MAX_VALUE, -1, -1};
+		for (int y = A + 1; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (v.em(x, y, z).solida()) {
+						caixa[0] = Math.min(caixa[0], x);
+						caixa[1] = Math.min(caixa[1], z);
+						caixa[2] = Math.max(caixa[2], x);
+						caixa[3] = Math.max(caixa[3], z);
+					}
+				}
+			}
+		}
+		return caixa[2] < 0 ? null : caixa;
+	}
+
+	/**
+	 * A ferida: de 1 a 3 andares de uma fachada, a partir de um andar qualquer, perdem o concreto até 'fundo'
+	 * blocos para dentro (ficam as vigas e as colunas de aço). A laje de cima vai junto (o andar de cima
+	 * fica com o buraco e as vigas); a de baixo fica, para o entulho. Se dobra a quina, vai até ela e
+	 * continua no lado vizinho.
+	 */
+	private static void ferir(Volume v, Ferida f, int[] caixa, int andares, boolean armacao, SplittableRandom r) {
+		int k0 = Math.max(1, Math.min(andares - 1, (int) Math.round(f.andar() * (andares - 1))));
+		int y0 = k0 * A + 1;
+		int y1 = Math.min(v.altura - 1, (k0 + f.andares()) * A);
+		boolean noComeco = f.inicio() < 0.5;
+		ferirLado(v, f.lado(), f.quina() ? (noComeco ? 0 : 1) : f.inicio(), f.comprimento(), f.fundo(), y0, y1, caixa, armacao, r);
+		if (f.quina()) {
+			// o lado vizinho na quina: o começo das fachadas norte e sul é o oeste; o das leste e oeste, o norte
+			boolean emX = f.lado() == 0 || f.lado() == 2;
+			int vizinho = emX ? (noComeco ? 3 : 1) : (noComeco ? 0 : 2);
+			boolean vizinhoNoComeco = f.lado() == 0 || f.lado() == 3;
+			ferirLado(v, vizinho, vizinhoNoComeco ? 0 : 1, 0.2 + 0.2 * r.nextDouble(), f.fundo(), y0, y1, caixa, armacao, r);
+		}
+	}
+
+	/** Um pedaço de fachada sem concreto: ao longo dela, de 'inicio' (0 a 1) por 'comprimento' (fração), e 'fundo' blocos para dentro. */
+	private static void ferirLado(Volume v, int lado, double inicio, double comprimento, int fundo, int y0, int y1, int[] caixa, boolean armacao,
+			SplittableRandom r) {
+		boolean emX = lado == 0 || lado == 2;
+		int a0 = emX ? caixa[0] : caixa[1];
+		int a1 = emX ? caixa[2] : caixa[3];
+		int tamanho = a1 - a0 + 1;
+		int trecho = Math.min(tamanho, Math.max(3, (int) Math.round(comprimento * tamanho)));
+		int s0 = a0 + (int) Math.round(inicio * (tamanho - trecho));
+		for (int a = s0; a < s0 + trecho; a++) {
+			int fundoAqui = Math.max(1, fundo + r.nextInt(3) - 1);
+			// a borda de cima irregular: às vezes a laje de cima fica
+			int topo = r.nextDouble() < 0.35 ? y1 - 1 - r.nextInt(2) : y1;
+			for (int k = 0; k < fundoAqui; k++) {
+				int x = switch (lado) {
+					case 0, 2 -> a;
+					case 1 -> caixa[2] - k;
+					default -> caixa[0] + k;
+				};
+				int z = switch (lado) {
+					case 0 -> caixa[1] + k;
+					case 2 -> caixa[3] - k;
+					default -> a;
+				};
+				if (!v.dentro(x, 0, z)) {
+					continue;
+				}
+				for (int y = y0; y <= topo; y++) {
+					cortar(v, x, y, z, armacao, r);
+				}
+			}
+		}
+	}
+
+	/**
+	 * O desabamento de um lado: a fatia do corpo desse lado cai acima da quebra, que sobe para dentro (a
+	 * inclinação) e é irregular. Perto da borda que ficou (1 a 3 blocos), fica o aço para fora; em cima
+	 * do toco, entulho.
+	 */
+	private static void desabarUmLado(Volume v, Desabamento dz, int[] caixa, boolean armacao, SplittableRandom r) {
+		boolean emX = dz.lado() == 0 || dz.lado() == 2;
+		int extensao = emX ? caixa[3] - caixa[1] + 1 : caixa[2] - caixa[0] + 1;
+		int fatia = Math.max(2, (int) Math.round(dz.fracao() * extensao));
+		double[][] ruido = ruido(v.largura, v.profundidade, r);
+		double[][] borda = ruido(v.largura, v.profundidade, r);
+		for (int x = caixa[0]; x <= caixa[2]; x++) {
+			for (int z = caixa[1]; z <= caixa[3]; z++) {
+				int deFora = switch (dz.lado()) {
+					case 0 -> z - caixa[1];
+					case 2 -> caixa[3] - z;
+					case 1 -> caixa[2] - x;
+					default -> x - caixa[0];
+				};
+				if (deFora >= fatia) {
+					continue;
+				}
+				double t = (deFora + 0.5) / fatia;
+				int quebra = Math.max(A + 1, (int) Math.round(dz.andar() * A + dz.inclinacao() * A * t + (ruido[x][z] - 0.5) * A * 0.8));
+				boolean ponta = fatia - deFora <= 1 + (int) (borda[x][z] * 3);
+				for (int y = quebra + 1; y < v.altura; y++) {
+					if (ponta) {
+						cortar(v, x, y, z, armacao, r);
+					} else if (v.em(x, y, z) != Peca.AR) {
+						v.por(x, y, z, Peca.AR);
+					}
+				}
+				if (quebra + 1 < v.altura && v.em(x, quebra, z).solida() && v.em(x, quebra + 1, z) == Peca.AR && r.nextDouble() < 0.4) {
+					v.por(x, quebra + 1, z, r.nextDouble() < 0.6 ? Peca.ENTULHO : Peca.ENTULHO_LAJE);
+				}
+			}
+		}
+	}
+
+	/**
+	 * O monte de entulho do desabamento dentro do lote, onde o chão está a céu aberto (o recuo, a praça
+	 * seca); o resto do monte, fora do lote, a Construcao põe na calçada e na rua.
+	 */
+	static void monteNoLote(Volume v, Predio p) {
+		Desabamento dz = desabamento(p);
+		if (dz == null) {
+			return;
+		}
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				if (!v.em(x, 0, z).solida()) {
+					continue;
+				}
+				boolean aberto = true;
+				for (int y = 1; y < v.altura && aberto; y++) {
+					aberto = !v.em(x, y, z).solida();
+				}
+				if (!aberto) {
+					continue;
+				}
+				double h = dz.monte(p.x0() + x + 0.5, p.z0() + z + 0.5);
+				int n = (int) Math.floor(h);
+				for (int y = 1; y <= n && y < v.altura; y++) {
+					// como o da rua (Construcao.pedaco): quase sempre entulho, às vezes concreto ou uma viga caída
+					long s = Povoados.mistura(dz.semente() ^ (p.x0() + x) * 0x632BE59BD9B4E019L ^ (p.piso() + y) * 0x9E3779B97F4A7C15L
+							^ (p.z0() + z) * 0xBF58476D1CE4E5B9L);
+					double u = (s >>> 11) * 0x1.0p-53;
+					boolean emX = dz.lado() == 0 || dz.lado() == 2;
+					v.por(x, y, z, u < 0.08 ? (emX ? Peca.VIGA_X : Peca.VIGA_Z) : u < 0.3 ? Peca.CONCRETO : Peca.ENTULHO);
+				}
+				if (h - n >= 0.5 && n + 1 < v.altura) {
+					v.por(x, n + 1, z, Peca.ENTULHO_LAJE);
 				}
 			}
 		}

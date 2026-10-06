@@ -634,8 +634,8 @@ public final class ComandosDev {
 	 * do TIPO (casa, sobrado, esqueleto, muro, praca
 	 * e, desde o M3c2, os estabelecimentos: loja, farmacia, conveniencia, posto, mercado, hospital,
 	 * delegacia, escola, shopping, igreja, bombeiros, galpao; e, desde o M3c3, torre, edificio,
-	 * estacionamento e parque). O "mais perto" é de quem chamou: para o mesmo prédio, volte antes ao mesmo
-	 * lugar. VISTA fora: DISTANCIA blocos à frente da fachada, olhando para ela; dentro: no meio do térreo,
+	 * estacionamento, parque e desabado: qualquer prédio que desabou de um lado, com a vista virada para o
+	 * lado que caiu). O "mais perto" é de quem chamou: para o mesmo prédio, volte antes ao mesmo lugar. VISTA fora: DISTANCIA blocos à frente da fachada, olhando para ela; dentro: no meio do térreo,
 	 * olhando para o fundo; fundo: DISTANCIA blocos atrás do prédio, olhando para ele; quina: na diagonal da
 	 * quina da frente, olhando para o meio dele; saguao (M3c3): 5 blocos antes do meio do lote, olhando para
 	 * o núcleo da torre. ALTURA conta a partir do piso.
@@ -645,12 +645,17 @@ public final class ComandosDev {
 		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		Predio.Tipo tipo;
-		try {
-			tipo = Predio.Tipo.valueOf(StringArgumentType.getString(ctx, "tipo").toUpperCase(java.util.Locale.ROOT));
-		} catch (IllegalArgumentException e) {
-			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + java.util.Arrays.toString(Predio.Tipo.values())));
-			return 0;
+		// "desabado" (M3c3): qualquer prédio que desabou de um lado; a vista olha o lado que caiu
+		boolean desabados = StringArgumentType.getString(ctx, "tipo").equals("desabado");
+		Predio.Tipo tipo = null;
+		if (!desabados) {
+			try {
+				tipo = Predio.Tipo.valueOf(StringArgumentType.getString(ctx, "tipo").toUpperCase(java.util.Locale.ROOT));
+			} catch (IllegalArgumentException e) {
+				ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + java.util.Arrays.toString(Predio.Tipo.values())
+						+ " ou desabado"));
+				return 0;
+			}
 		}
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
 		// ⛑ 06/10/2026 — na 1a rodada do M3c2, o shopping, o galpão e a conveniência não estavam a 1.500 blocos da
@@ -662,7 +667,8 @@ public final class ComandosDev {
 			doTipo.clear();
 			for (Planta planta : rodovias.plantasPerto(px - busca, pz - busca, px + busca, pz + busca)) {
 				for (Predio p : planta.predios()) {
-					if (p.tipo() == tipo && !doTipo.contains(p)) {
+					boolean serve = desabados ? com.devilsden.ruinas.cidade.Arquiteto.desabamento(p) != null : p.tipo() == tipo;
+					if (serve && !doTipo.contains(p)) {
 						doTipo.add(p);
 					}
 				}
@@ -673,13 +679,19 @@ public final class ComandosDev {
 		}
 		doTipo.sort(java.util.Comparator.comparingDouble(p -> Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz)));
 		if (doTipo.size() <= indice) {
-			ctx.getSource().sendFailure(Component.literal("[dd] só há " + doTipo.size() + " do tipo " + tipo + " a até " + alcance + " blocos"));
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + doTipo.size() + " do tipo " + (desabados ? "desabado" : tipo) + " a até "
+					+ alcance + " blocos"));
 			return 0;
 		}
 		Predio p = doTipo.get(indice);
-		// a normal da fachada (para fora) e o meio dela
+		// a normal da fachada (para fora) e o meio dela; no desabado, a do lado que caiu
 		int nx = p.frente() == Predio.Frente.LESTE ? 1 : p.frente() == Predio.Frente.OESTE ? -1 : 0;
 		int nz = p.frente() == Predio.Frente.SUL ? 1 : p.frente() == Predio.Frente.NORTE ? -1 : 0;
+		com.devilsden.ruinas.cidade.Arquiteto.Desabamento caiu = desabados ? com.devilsden.ruinas.cidade.Arquiteto.desabamento(p) : null;
+		if (caiu != null) {
+			nx = caiu.lado() == 1 ? 1 : caiu.lado() == 3 ? -1 : 0;
+			nz = caiu.lado() == 2 ? 1 : caiu.lado() == 0 ? -1 : 0;
+		}
 		double mx = (p.x0() + p.x1() + 1) / 2.0;
 		double mz = (p.z0() + p.z1() + 1) / 2.0;
 		double fx = nx > 0 ? p.x1() + 1 : nx < 0 ? p.x0() : mx;
@@ -731,8 +743,10 @@ public final class ComandosDev {
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), cx, p.piso() + 1 + IntegerArgumentType.getInteger(ctx, "altura"), cz, yaw,
 				FloatArgumentType.getFloat(ctx, "pitch"));
-		String texto = String.format(java.util.Locale.ROOT, "[dd] %s %d de %d: lote (%d, %d) a (%d, %d), %d andar(es), estilo %s, estado %.2f, fachada %s",
-				tipo, indice, doTipo.size(), p.x0(), p.z0(), p.x1(), p.z1(), p.andares(), p.estilo(), p.estado(), p.frente());
+		String texto = String.format(java.util.Locale.ROOT, "[dd] %s %d de %d: lote (%d, %d) a (%d, %d), %d andar(es), estilo %s, estado %.2f, fachada %s%s",
+				desabados ? "DESABADO " + p.tipo() : tipo, indice, doTipo.size(), p.x0(), p.z0(), p.x1(), p.z1(), p.andares(), p.estilo(), p.estado(),
+				p.frente(), caiu == null ? "" : String.format(java.util.Locale.ROOT, "; caiu o lado %d a partir do andar %d (%.0f%% do prédio)",
+						caiu.lado(), caiu.andar(), caiu.fracao() * 100));
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;

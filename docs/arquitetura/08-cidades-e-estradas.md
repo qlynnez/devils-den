@@ -187,8 +187,9 @@ para o norte e gira para a rua do lote; tudo sai da semente do prédio.
 | praça | calçada com placas quebradas, o monumento, bancos, canteiros com árvore morta e postes |
 
 **O estrago**, depois do desenho:
-1. só o prédio com estado abaixo de 0,6 perde o alto, com a borda irregular. Ali o concreto cai: na
-   laje com viga, fica a viga de aço; no pilar, a coluna de aço;
+1. o alto cai, com a borda irregular: no prédio comum, quando o estado está abaixo de 0,6; no prédio
+   de andares, pelo sorteio dele (ver "O estrago do prédio de andares", abaixo). Ali o concreto cai:
+   na laje com viga, fica a viga de aço; no pilar, a coluna de aço;
 2. as explosões da planta arrancam pedaços (no miolo, até o aço);
 3. buracos nas paredes e nas lajes, paredes gastas, vergalhões para fora no alto dos pilares
    cortados;
@@ -199,6 +200,23 @@ para o norte e gira para a rua do lote; tudo sai da semente do prédio.
    virava um campo de cubos soltos no salão grande do shopping.
 
 **O vidro** de cada janela é sorteado: inteiro e sujo (mais no prédio inteiro), quebrado ou vazio.
+
+**O estrago do prédio de andares** (torre, edifício e esqueleto de 4 andares ou mais; Arquiteto.estrago,
+ajuste do dono no M3c3, 06/10/2026). O pedido: o aço não pode aparecer em todas as torres nem só no
+alto, um índice de destruição de 0 a 1 para cada prédio, e de vez em quando um prédio "que metade
+dele caiu". O índice de destruição é 1 − estado (o estado é sorteado para cada prédio em volta do da
+cidade). Os números são proposta do agente:
+
+| o quê | a chance | como fica |
+|---|---|---|
+| o alto cai | 1,1 × índice − 0,1, até 75% | acima do corte, o aço por 4 a 14 blocos; dali para cima, nada |
+| feridas | 0,3 + 2,2 × índice, em média | de 1 a 3 andares de uma fachada, num andar qualquer, perdem o concreto até 2 a 6 blocos para dentro (às vezes dobrando a quina): ficam as vigas e as colunas de aço, e os andares de cima seguem presos nelas |
+| desabamento de um lado (6 andares ou mais) | 0,16 × índice − 0,01, até 15% | de 30% a 65% do prédio, do lado da frente (60%) ou de um dos lados, cai a partir de um andar dos 70% de baixo, com a quebra inclinada (0,5 a 2,5 andares) e irregular; o aço fica para fora na borda que ficou, há entulho em cima do toco, e o monte de entulho no pé sai do lote e entra na calçada e na rua |
+
+O sorteio é do prédio (não do desenho), e por isso a Construcao refaz o mesmo e põe a parte do monte
+que fica fora do lote (monteNaRua): na calçada e na rua, em cima do chão firme perto do nível do pé
+do prédio, nunca dentro de outro lote. A altura do monte (até 2 a 5 blocos, num raio de 4 a 10) é a
+mesma conta dos dois lados (Desabamento.monte): o monte sai inteiro, gere-se primeiro o chunk que for.
 
 ### Os estabelecimentos (Estabelecimentos; M3c2)
 O pedido do dono (06/10/2026): "estruturas que realmente lembrem estabelecimentos da vida real,
@@ -300,9 +318,10 @@ maior (conta pura, feita uma vez por metrópole e guardada):
 
   Na avenida, o comércio dobra. A torre pede lote de 14 por 14 (senão vira edifício); o galpão, de 15.
 - **O estrago:** 8 + raio/25 explosões de raio 8 a 22, até 70 blocos acima do chão; o estado da
-  cidade fica entre 0,25 e 0,65 (10% dos prédios quase inteiros). No prédio alto (torre, edifício ou
-  esqueleto de 6 andares ou mais), acima do corte sobra só o aço, por 4 a 14 blocos; dali para cima,
-  caiu tudo. A explosão que não alcança a caixa de um prédio fica fora da conta dele.
+  cidade fica entre 0,25 e 0,65 (10% dos prédios quase inteiros). As torres e os edifícios seguem o
+  estrago do prédio de andares (ver "O prédio desenhado inteiro", acima): o alto que cai, as feridas
+  em qualquer andar e o desabamento de um lado. A explosão que não alcança a caixa de um prédio fica
+  fora da conta dele.
 
 **Os prédios da metrópole (PrediosDaMetropole):**
 
@@ -449,6 +468,9 @@ Antes do jogo, a prévia das texturas trocou dois desenhos ([[../aprendizados/o-
 | a metrópole do mundo de teste, em (-2720, -4573), raio 485 (rodada 2, mundo teste_m3m) | 588 trechos de rua; 238 edifícios, 64 torres, 231 casas, 181 sobrados, 68 esqueletos, 74 muros, 74 lojas, 20 farmácias, 11 conveniências, 7 galpões, 2 mercados, 2 parques, 1 escola, 1 hospital, 1 delegacia, 1 shopping, 1 igreja, 1 bombeiros e 1 estacionamento |
 | o chão ali (`/dd perfil`, 4 linhas em volta de uma avenida, 563 pontos) | fora dos lotes e das ruas, nenhum ponto diferente do chão aplainado; a avenida sobe 11 blocos em 144 (1 a cada 13) |
 | a primeira vez que a câmera chega perto da metrópole | o servidor para 5,4 s (a planta e o terreno em volta; 7,3 s na rodada 1, que media o chão cru em cada canto de quarteirão) |
+| 120 torres de 18 andares, estado 0,2 a 0,8, com o estrago do ajuste (ArquitetoTest) | 76 com o aço no terço de cima, 81 com o aço nos dois terços de baixo, 13 sem aço à mostra; o aço mais baixo de cada uma, no terço de baixo em 51, no do meio em 42 e no de cima em 25 |
+| 500 prédios de andares, estado 0,15 a 0,85 | 33 desabados de um lado (6,6%), nenhum com peça solta; acima da quebra, o lado que caiu ficou sem nada do concreto |
+| a metrópole do mundo de teste, com o estrago do ajuste (mundo teste_m3n) | 25 prédios desabados de um lado (torres, edifícios e esqueletos) |
 
 Fotos: `docs/design/fotos/m3c3/prancha-m3c3.png`, com a planta (`planta-da-metropole.png`) e a lista
 dos estabelecimentos. Foram duas rodadas e uma de retoques (mundos teste_m3l e teste_m3m):
@@ -463,6 +485,14 @@ dos estabelecimentos. Foram duas rodadas e uma de retoques (mundos teste_m3l e t
   morro (o `/dd perfil` mediu);
 - **os retoques** refizeram a torre por dentro (num andar de cima, com a visão noturna: o saguão sem
   luz saía preto) e o segundo edifício (a câmera da quina caiu dentro do vizinho).
+
+**O ajuste do dono** (06/10/2026, mundo teste_m3n, roteiro m3c3-ajustes, fotos em
+`docs/design/fotos/m3c3/prancha-m3c3-ajuste.png`): o aço deixou de aparecer em todas as torres e só
+no alto ([[../aprendizados/o-detalhe-de-todos-vira-padrao]]). A torre de 28 andares da rodada 2
+ganhou uma ferida no meio da fachada; os desabados mostram o lado caído, a quebra inclinada com o aço
+para fora e o monte no meio da rua. A câmera da quina e a da rua caíram dentro de prédios vizinhos
+duas vezes: na metrópole, os prédios de perto escondem a vista (as fotos boas são as de cima e da
+quina a 14 blocos).
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
