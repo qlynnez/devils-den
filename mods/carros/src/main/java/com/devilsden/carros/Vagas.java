@@ -74,7 +74,14 @@ public final class Vagas {
 			double z = p.z0() + lugar.z() + (lugar.emX() ? 0 : folga);
 			// o rumo como o do jogo: 0 olha para +z, 90 para -x, 180 para -z, 270 para +x
 			float rumo = (float) ((lugar.emX() ? (deFrente ? 90 : 270) : (deFrente ? 0 : 180)) + sorteio.giro());
-			Carro c = sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, 0);
+			// o que virou no lote fica capotado ou de lado (sem apoio para a diagonal), num sorteio à parte
+			float rolagem = 0;
+			if (sorteio.virou()) {
+				SplittableRandom rp = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xCA77_0004L));
+				double u = rp.nextDouble();
+				rolagem = u < 0.5 ? 180 : u < 0.75 ? 90 : -90;
+			}
+			Carro c = sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, Postura.Apoio.CHAO, 0);
 			if (cabe(c, p, v)) {
 				carros.add(c);
 			}

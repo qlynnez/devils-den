@@ -43,7 +43,7 @@ class CarrosTest {
 	private static final Path MODELOS = Path.of("src/main/resources/assets/devilsden_carros/models/carro");
 
 	private static Carro carro(TipoDeCarro tipo, float rumo, boolean capotado) {
-		return new Carro(tipo, 100.5, 200.5, 70, rumo, 0, 0xA8AAAC, 1, 0, 0, -1, -1, capotado, 0, 1);
+		return new Carro(tipo, 100.5, 200.5, 70, rumo, 0, capotado ? 180 : 0, Postura.Apoio.CHAO, 0xA8AAAC, 1, 0, 0, -1, -1, 0, 1);
 	}
 
 	@Test
@@ -105,8 +105,11 @@ class CarrosTest {
 				Povoados.Posicao pos = Povoados.posicao(t, c.x(), c.z());
 				assertTrue(Math.abs(pos.lado()) <= Povoados.Via.RODOVIA.borda + 0.3, "carro fora da pista: " + pos.lado());
 				// o topo do asfalto no chão plano de 68: o bloco inteiro (69) ou a laje (68,5), conforme o
-				// greide caia em 68 ou em 67,999... (a Estrada usa a mesma regra do meio bloco)
-				assertTrue(c.chao() == 69 || c.chao() == 68.5, "o chão do carro é o topo do asfalto: " + c.chao());
+				// greide caia em 68 ou em 67,999... (a Estrada usa a mesma regra do meio bloco); o virado se
+				// apoia na lateral, no teto ou no barranco, e o chão de referência é outro
+				if (c.deRodas() && c.apoio() == Postura.Apoio.CHAO) {
+					assertTrue(Math.abs(c.chao() - 69) < 1e-9 || Math.abs(c.chao() - 68.5) < 1e-9, "o chão do carro é o topo do asfalto: " + c.chao());
+				}
 				for (int j = k + 1; j < lista.size(); j++) {
 					Carro o = lista.get(j);
 					double dist = Math.hypot(o.x() - c.x(), o.z() - c.z());
@@ -232,6 +235,69 @@ class CarrosTest {
 		assertTrue(nasVagas > vagas * 0.12 && nasVagas < vagas * 0.4, "lotação: " + nasVagas + " de " + vagas);
 		assertTrue(nosPostos > bombas * 0.12 && nosPostos < bombas * 0.45, "nos postos: " + nosPostos + " de " + bombas);
 		assertEquals(4, frentes.size(), "carros nos lotes virados para os quatro lados: " + frentes);
+	}
+
+	@Test
+	void asCoresSaoAsDaVidaReal() {
+		// o pedido do dono (06/10/2026): branco, prata, preto e cinza quase sempre; vermelho e azul raros; verde,
+		// laranja, roxo e rosa infinitamente menos frequentes
+		SplittableRandom r = new SplittableRandom(9);
+		Map<Integer, Integer> conta = new TreeMap<>();
+		int n = 100000;
+		for (int i = 0; i < n; i++) {
+			conta.merge(Frota.corComum(r), 1, Integer::sum);
+		}
+		int neutras = conta.get(0xD8D6CE) + conta.get(0xA9ABAD) + conta.get(0x2E2F31) + conta.get(0x6B6E72);
+		int raras = conta.get(0x8E3328) + conta.get(0x3F5C80);
+		int rarissimas = n - neutras - raras;
+		System.out.printf("[medida] cores em %d carros: neutras %.1f%%, vermelho e azul %.1f%%, as outras %.1f%%%n", n, 100.0 * neutras / n,
+				100.0 * raras / n, 100.0 * rarissimas / n);
+		assertTrue(neutras > n * 0.88, "branco, prata, preto e cinza: " + neutras);
+		assertTrue(raras > n * 0.04 && raras < n * 0.09, "vermelho e azul: " + raras);
+		assertTrue(rarissimas > 0 && rarissimas < n * 0.03, "verde, laranja, roxo e rosa: " + rarissimas);
+		assertEquals(Frota.PALETA.length, conta.size(), "todas as cores aparecem");
+	}
+
+	@Test
+	void naSubidaOCarroSegueARuaEEncostaNoAsfaltoSemAfundar() {
+		// ⛑ 06/10/2026 — o dono: na subida, o carro parecia "invertido, levitando sobre a rua"
+		Greide g = new Greide((x, z) -> 68);
+		Desgaste d = new Desgaste(POVOADOS);
+		int subindo = 0;
+		int descendo = 0;
+		double rampa = Math.toDegrees(Math.atan(10.0 / 120));
+		for (int i = 0; i < 80; i++) {
+			Povoado a = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 0, 0, 500 + i);
+			Povoado b = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 120, 0, 600 + i);
+			g.fixarAltura(a, 68);
+			g.fixarAltura(b, 78);
+			Trecho rua = Povoados.rua(a, b);
+			for (Carro c : Frota.sortear(rua, g, d)) {
+				// encosta no asfalto de verdade e não afunda: assentar de novo não mexe no carro
+				assertEquals(c.chao(), Frota.assentar(c, rua, g, false).chao(), 1e-6, "o carro assentado: " + c);
+				if (!c.deRodas()) {
+					continue;
+				}
+				// a frente aponta para (-sen rumo, cos rumo): para +z é subir a rua (de 68 a 78)
+				double paraFrente = Math.cos(Math.toRadians(c.rumo()));
+				if (Math.abs(paraFrente) < 0.95) {
+					continue;
+				}
+				// a frente (z = -L/2 do modelo) fica mais alta que a traseira quando o carro olha a subida
+				Postura.Matriz m = Postura.matriz(c);
+				double frente = m.noMundo(0, 0, -c.tipo().comprimento / 32.0)[1];
+				double tras = m.noMundo(0, 0, c.tipo().comprimento / 32.0)[1];
+				assertEquals(rampa * Math.signum(paraFrente), c.inclinacao(), 1.0, "a inclinação é a da rua: " + c);
+				if (paraFrente > 0) {
+					assertTrue(frente > tras, "de frente para a subida, a frente mais alta: " + c);
+					subindo++;
+				} else {
+					assertTrue(frente < tras, "de costas para a subida, a frente mais baixa: " + c);
+					descendo++;
+				}
+			}
+		}
+		assertTrue(subindo > 10 && descendo > 10, "carros nos dois sentidos: " + subindo + " e " + descendo);
 	}
 
 	@Test

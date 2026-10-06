@@ -2,6 +2,7 @@ package com.devilsden.carros.bloco;
 
 import com.devilsden.carros.BlocosCarros;
 import com.devilsden.carros.Carro;
+import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 
 import net.minecraft.core.BlockPos;
@@ -30,7 +31,8 @@ public class CarroBlockEntity extends BlockEntity {
 	private int rodas;
 	private int portaAberta = -1;
 	private int portaFaltando = -1;
-	private boolean capotado;
+	private float rolagem;
+	private Postura.Apoio apoio = Postura.Apoio.CHAO;
 
 	public CarroBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosCarros.TIPO_CARRO, pos, estado);
@@ -50,7 +52,8 @@ public class CarroBlockEntity extends BlockEntity {
 		this.rodas = c.rodas();
 		this.portaAberta = c.portaAberta();
 		this.portaFaltando = c.portaFaltando();
-		this.capotado = c.capotado();
+		this.rolagem = c.rolagem();
+		this.apoio = c.apoio();
 		this.setChanged();
 	}
 
@@ -69,7 +72,8 @@ public class CarroBlockEntity extends BlockEntity {
 		tag.putByte("rodas", (byte) this.rodas);
 		tag.putByte("porta_aberta", (byte) this.portaAberta);
 		tag.putByte("porta_faltando", (byte) this.portaFaltando);
-		tag.putBoolean("capotado", this.capotado);
+		tag.putFloat("rolagem", this.rolagem);
+		tag.putByte("apoio", (byte) this.apoio.ordinal());
 	}
 
 	@Override
@@ -91,7 +95,9 @@ public class CarroBlockEntity extends BlockEntity {
 		this.rodas = tag.getByte("rodas");
 		this.portaAberta = tag.getByte("porta_aberta");
 		this.portaFaltando = tag.getByte("porta_faltando");
-		this.capotado = tag.getBoolean("capotado");
+		this.rolagem = tag.getFloat("rolagem");
+		int a = tag.getByte("apoio");
+		this.apoio = Postura.Apoio.values()[Math.max(0, Math.min(Postura.Apoio.values().length - 1, a))];
 	}
 
 	@Override
@@ -107,8 +113,7 @@ public class CarroBlockEntity extends BlockEntity {
 	/** O carro inteiro de novo (para achar os blocos que ele ocupa). */
 	public Carro carro() {
 		return new Carro(this.tipo, this.worldPosition.getX() + this.dx, this.worldPosition.getZ() + this.dz, this.worldPosition.getY() + this.dy,
-				this.rumo, this.inclinacao, this.cor, this.ferrugem, this.vidro, this.rodas, this.portaAberta, this.portaFaltando, this.capotado,
-				0, 0);
+				this.rumo, this.inclinacao, this.rolagem, this.apoio, this.cor, this.ferrugem, this.vidro, this.rodas, this.portaAberta, this.portaFaltando, 0, 0);
 	}
 
 	public TipoDeCarro tipo() {
@@ -160,7 +165,16 @@ public class CarroBlockEntity extends BlockEntity {
 		return this.portaFaltando;
 	}
 
+	public float rolagem() {
+		return this.rolagem;
+	}
+
+	public Postura.Apoio apoio() {
+		return this.apoio;
+	}
+
+	/** De rodas para cima (a rolagem perto de 180). */
 	public boolean capotado() {
-		return this.capotado;
+		return Postura.Jeito.de(this.rolagem) == Postura.Jeito.CAPOTADO;
 	}
 }

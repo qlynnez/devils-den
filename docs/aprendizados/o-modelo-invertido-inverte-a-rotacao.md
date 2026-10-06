@@ -8,8 +8,12 @@ responde: "a porta (a tampa, o braço) gira para o lado errado" · "a parte aber
 
 ## A regra
 - O jogo monta os modelos de entidade (ModelPart) com X e Y trocados de sinal e desvira no desenho
-  (a escala (-1, -1, 1), como nos mobs). A rotação de uma parte em volta de Y e de Z também troca de
-  sentido: o ângulo que abriria para fora abre para dentro.
+  (a escala (-1, -1, 1), como nos mobs). A rotação de uma parte em volta de **X e de Y** troca de
+  sentido; a em volta de Z, não (a conta: S·R·S com S = diag(-1, -1, 1)). ⛑ 06/10/2026 — esta lição
+  dizia "Y e Z"; a conta e o porta-malas do sedã (xRot) mostraram que é X e Y.
+- Só as rotações das PARTES (xRot, yRot, zRot, e a "rotation" dos grupos do .bbmodel) invertem. As da
+  pilha antes da escala (o rumo, a inclinação da rua, o capotar, no CarroRenderer) agem no espaço do
+  gerador e não invertem: a inclinação positiva (a frente mais alta) é XP(+inclinação).
 - O sentido de abrir depende de onde está a dobradiça: a porta da esquerda e a da direita giram com
   sinais opostos; a tampa presa em cima e a presa embaixo também (TipoDeCarro.abertura).
 - Faça a conta da ponta da peça (onde ela vai parar) e confira numa foto de perto, de um ângulo em

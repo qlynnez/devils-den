@@ -64,11 +64,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/** Até aqui é acostamento: 1 bloco de cada lado (na rodovia; a avenida vai mais longe). */
 	static final double BORDA = Via.RODOVIA.borda;
 	/** O canteiro central da avenida: as colunas a menos disto do meio. */
-	static final double CANTEIRO = 1.5;
+	public static final double CANTEIRO = 1.5;
 	/** A rampa de cada lado (do aterro e do corte) vai até esta distância da borda. */
-	static final int TALUDE = 8;
+	public static final int TALUDE = 8;
 	/** Mais que isto de vão entre o chão e o asfalto vira ponte; até isto, aterro. */
-	static final int VAO_DA_PONTE = 4;
+	public static final int VAO_DA_PONTE = 4;
 	/** Pilares da ponte: um par a cada ESPACO_PILAR blocos, a LADO_DO_PILAR do meio da pista. */
 	static final double ESPACO_PILAR = 16;
 	static final double LADO_DO_PILAR = 2.5;

@@ -27,6 +27,7 @@ num .bbmodel que o dono pode abrir no Blockbench; o jogo le o mesmo arquivo (Mod
     python lab/gera_carros.py --previa   tambem salva uma previa (as texturas lado a lado) no scratchpad
 """
 import base64
+import math
 import io
 import json
 import os
@@ -55,21 +56,37 @@ VIDROS = ("inteiro", "trincado", "sem")
 class Modelo:
     """Os cubos de um carro: cada um com o grupo, o 'de' e o 'ate' (pixels) e o material de cada face."""
 
-    def __init__(self, nome):
+    def __init__(self, nome, lado=None):
         self.nome = nome
         self.cubos = []
         self.grupos = {"carro": (0, 0, 0)}
+        # o grupo-pai de cada grupo (o que não está aqui é filho de "carro") e a rotação dele, em graus,
+        # como o Blockbench guarda ([x, y, z] em volta do pivô, no espaço do gerador); o jogo converte
+        # (ModeloDoCarro: X e Y trocam de sinal, docs/aprendizados/o-modelo-invertido-inverte-a-rotacao.md)
+        self.pais = {}
+        self.rotacoes = {}
+        # os grupos que o jogo e o Blockbench escondem de saída (as versões amassadas, os aros)
+        self.ocultos_padrao = set()
+        self.lado = lado or LADO
 
-    def grupo(self, nome, pivo):
+    def grupo(self, nome, pivo, pai="carro", rotacao=None, oculto=False):
         self.grupos[nome] = pivo
+        if pai != "carro":
+            self.pais[nome] = pai
+        if rotacao is not None and any(rotacao):
+            self.rotacoes[nome] = tuple(rotacao)
+        if oculto:
+            self.ocultos_padrao.add(nome)
 
-    def cubo(self, nome, de, ate, material="pintura", faces=None, grupo="carro"):
+    def cubo(self, nome, de, ate, material="pintura", faces=None, grupo="carro", zona=None):
         """'material' vale para todas as faces; 'faces' troca o de algumas (n, s, l, o, c, b: norte, sul,
-        leste (+X), oeste (-X), cima, baixo)."""
+        leste (+X), oeste (-X), cima, baixo). 'zona' diz de que parte da lataria o cubo é, para os amassados:
+        "frente", "traseira", "teto", "lado_e" (o lado esquerdo, -X), "lado_d" (+X), ou None (o que não
+        amassa: rodas, interior, vidros soltos)."""
         m = {f: material for f in "nslocb"}
         if faces:
             m.update(faces)
-        self.cubos.append({"nome": nome, "de": list(de), "ate": list(ate), "faces": m, "grupo": grupo})
+        self.cubos.append({"nome": nome, "de": list(de), "ate": list(ate), "faces": m, "grupo": grupo, "zona": zona})
 
 
 def rodas(m, x_meio, zf, zr, raio=4, largura=4):
@@ -77,7 +94,7 @@ def rodas(m, x_meio, zf, zr, raio=4, largura=4):
     pneu (1,5 pixel menor de raio, no mesmo eixo): o jogo mostra um grupo ou o outro, e o carro sem pneu
     desce 1,5 pixel (Carro.baixar). No Blockbench, os aros ficam escondidos (e dentro dos pneus)."""
     m.grupo("rodas", (0, 0, 0))
-    m.grupo("aros", (0, 0, 0))
+    m.grupo("aros", (0, 0, 0), oculto=True)
     cortar_arcos(m, x_meio, (zf, zr), raio)
     r = raio - 1.5
     for lado, x in (("e", -x_meio), ("d", x_meio)):
@@ -122,7 +139,8 @@ def cortar_arcos(m, x_meio, eixos, raio):
                     if b[1] > topo:
                         partes.append(((a[0], topo, max(a[2], z0)), (b[0], b[1], min(b[2], z1))))
                     for de2, ate2 in partes:
-                        proximos.append({"nome": p["nome"], "de": list(de2), "ate": list(ate2), "faces": dict(p["faces"]), "grupo": p["grupo"]})
+                        proximos.append({"nome": p["nome"], "de": list(de2), "ate": list(ate2), "faces": dict(p["faces"]), "grupo": p["grupo"],
+                                         "zona": p.get("zona")})
                 pedacos = proximos
         novos.extend(pedacos)
     # os nomes, únicos (o uuid do Blockbench sai do nome)
@@ -133,6 +151,77 @@ def cortar_arcos(m, x_meio, eixos, raio):
         if n:
             c["nome"] = f"{c['nome']}_{n}"
     m.cubos = novos
+
+
+PASSO = 48          # o maior comprimento de um cubo comprido (seg): a caixa de UV dele cabe na textura
+
+
+def seg(m, nome, de, ate, material="pintura", faces=None, grupo="carro", passo=None, zona=None):
+    """Um cubo comprido em z cortado em pedaços de até 'passo' px: a caixa de UV de cada um cabe na textura.
+    As faces de dentro (as juntas) ficam "nada" (não pintam)."""
+    passo = passo or PASSO
+    z0, z1 = de[2], ate[2]
+    n = max(1, math.ceil((z1 - z0) / passo - 1e-9))
+    cortes = [z0 + round((z1 - z0) * i / n) for i in range(n)] + [z1]
+    for i in range(n):
+        f = dict(faces or {})
+        if i > 0:
+            f["n"] = "nada"
+        if i < n - 1:
+            f["s"] = "nada"
+        m.cubo(f"{nome}_{i}" if n > 1 else nome, (de[0], de[1], cortes[i]), (ate[0], ate[1], cortes[i + 1]), material, f, grupo, zona)
+
+
+def lado_seg(m, z0, z1, meio, y0, y1, nome, grupo="carro", material="pintura", lados="ed", zona=True):
+    """Como lateral(), em pedaços, e só nos lados pedidos ("e", "d"); a zona é o lado (lado_e, lado_d)."""
+    for lado, x, interno in (("e", -meio, "l"), ("d", meio - 1, "o")):
+        if lado not in lados:
+            continue
+        gr = grupo.replace("LADO", "esquerda" if lado == "e" else "direita")
+        seg(m, f"{nome}_{lado}", (x, y0, z0), (x + 1, y1, z1), material, {interno: "interior"}, gr,
+            zona=(f"lado_{lado}" if zona is True else zona))
+
+
+def rodas_eixos(m, x_meio, eixos, raio=8, largura=5, duplas=()):
+    """As rodas de N eixos (rodas() faz 2): 'duplas' são os índices dos eixos com roda dupla (o pneu de dentro
+    0,5 px para dentro do de fora). Os aros e as caixas de roda como em rodas()."""
+    m.grupo("rodas", (0, 0, 0))
+    m.grupo("aros", (0, 0, 0), oculto=True)
+    cortar_arcos(m, x_meio, eixos, raio)
+    r = raio - 1.5
+    for lado, sx in (("e", -1), ("d", 1)):
+        for i, z in enumerate(eixos):
+            centros = [x_meio] + ([x_meio - largura - 0.5] if i in duplas else [])
+            for k, xc in enumerate(centros):
+                x = sx * xc
+                m.cubo(f"roda_{i}{k}{lado}", (x - largura / 2, 0, z - raio), (x + largura / 2, 2 * raio, z + raio), "pneu",
+                       faces={"l": "roda", "o": "roda"}, grupo="rodas")
+                xa = x + sx * 0.5
+                m.cubo(f"aro_{i}{k}{lado}", (xa - 1.5, raio - r, z - r), (xa + 1.5, raio + r, z + r), "aro",
+                       faces={"l": "aro_lado", "o": "aro_lado"}, grupo="aros")
+            xc = x_meio + 1.05
+            m.cubo(f"caixa_de_roda_{i}{lado}", (-xc if lado == "e" else xc - 1, 3, z - raio - 1),
+                   (-xc + 1 if lado == "e" else xc, 2 * raio + 1, z + raio + 1), "chassi")
+
+
+def janelas(m, meio, lado, colunas, y0, y1, material="pintura2", grupo="carro"):
+    """As colunas (1 px) nas posições 'colunas' e o vidro (plano) entre elas, num lado ("e" ou "d")."""
+    x = -meio if lado == "e" else meio - 1
+    xv = -meio + 0.5 if lado == "e" else meio - 0.5
+    interno = "l" if lado == "e" else "o"
+    for z in colunas:
+        m.cubo(f"coluna_{lado}{z}", (x, y0, z), (x + 1, y1, z + 1), material, faces={interno: "interior"}, grupo=grupo, zona=f"lado_{lado}")
+    for i in range(len(colunas) - 1):
+        a, b = colunas[i] + 1, colunas[i + 1]
+        if b - a >= 2:
+            m.cubo(f"janela_{lado}{a}", (xv, y0, a), (xv, y1, b), "vidro", grupo=grupo)
+
+
+def grupos_vazios(m, *nomes):
+    """Os grupos que o jogo procura (as portas, o porta-malas, as rodas, os aros) e que este veículo não tem."""
+    for n in nomes:
+        if n not in m.grupos:
+            m.grupo(n, (0, 0, 0), oculto=(n == "aros"))
 
 
 def cabine(m, z0, z1, x_meio, y0, y1, colunas, vidro_tras=True, vidro_frente=True, laterais=None):
@@ -271,6 +360,28 @@ def van():
 
 TIPOS = {"hatch": hatch, "seda": seda, "picape": picape, "van": van}
 
+
+def tipos_de_lab_veiculos():
+    """Os veículos de lab/veiculos/<nome>.py (um arquivo por tipo, cada um com a função modelo(), que devolve o
+    Modelo, e o dicionário META com as medidas que o jogo precisa: ver lab/veiculos/LEIA.md)."""
+    import importlib.util
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos")
+    achados = {}
+    if not os.path.isdir(pasta):
+        return achados
+    for arquivo in sorted(os.listdir(pasta)):
+        if not arquivo.endswith(".py") or arquivo.startswith("_"):
+            continue
+        nome = arquivo[:-3]
+        spec = importlib.util.spec_from_file_location(f"veiculos.{nome}", os.path.join(pasta, arquivo))
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        achados[nome] = modulo.modelo
+    return achados
+
+
+TIPOS.update(tipos_de_lab_veiculos())
+
 # ---------------------------------------------------------------------------------- as caixas de UV
 
 
@@ -288,13 +399,16 @@ def empacotar(m):
     caixas.sort(key=lambda x: -x[2])
     x = y = altura = 0
     for c, largura, alt in caixas:
-        if x + largura > LADO:
+        if largura > m.lado:
+            raise ValueError(f"{m.nome}: o cubo {c['nome']} pede {largura} de largura na textura (o modelo tem {m.lado}); "
+                             "divida o cubo ou aumente o 'lado' do modelo")
+        if x + largura > m.lado:
             x, y, altura = 0, y + altura, 0
         c["uv"] = [x, y]
         x += largura
         altura = max(altura, alt)
     usado = y + altura
-    m.altura_textura = LADO
+    m.altura_textura = 16
     while m.altura_textura < usado:
         m.altura_textura *= 2
 
@@ -353,11 +467,257 @@ def propensao(face, h, w, rng):
     return p
 
 
+def cor_hex(texto):
+    return np.array([int(texto[i:i + 2], 16) for i in (0, 2, 4)], float)
+
+
+def decalque(det, reg, pedido, rng):
+    """Os decalques por cima da pintura, na camada dos detalhes (não tingem com a cor do carro): as faixas
+    e os símbolos das viaturas e do ônibus. 'pedido' é "faixa:RRGGBB:de:ate" (as linhas da face, de cima),
+    "coluna:RRGGBB:de:ate" (as colunas, da esquerda), "xadrez:RRGGBB:RRGGBB:de:ate", "cruz:RRGGBB",
+    "estrela:RRGGBB" (o brasão) ou "listras:RRGGBB" (as diagonais de alerta)."""
+    u0, v0, u1, v1 = reg
+    w, h = u1 - u0, v1 - v0
+    partes = pedido.split(":")
+    tipo, cor = partes[0], cor_hex(partes[1])
+    alvo = np.zeros((h, w), bool)
+    yy, xx = np.mgrid[0:h, 0:w]
+    if tipo == "faixa":
+        a, b = int(partes[2]), int(partes[3])
+        alvo[max(0, a):min(h, b), :] = True
+    elif tipo == "coluna":
+        a, b = int(partes[2]), int(partes[3])
+        alvo[:, max(0, a):min(w, b)] = True
+    elif tipo == "xadrez":
+        cor2 = cor_hex(partes[2])
+        a, b = int(partes[3]), int(partes[4])
+        lado = max(1, (b - a) // 2)
+        faixa = (yy >= a) & (yy < b)
+        quadro = ((xx // lado) + ((yy - a) // lado)) % 2 == 0
+        um = faixa & quadro
+        dois = faixa & ~quadro
+        det[v0:v1, u0:u1, :3][dois] = np.clip(cor2 + (rng.random((int(dois.sum()), 3)) - 0.5) * 10, 0, 255).astype(np.uint8)
+        det[v0:v1, u0:u1, 3][dois] = 255
+        alvo = um
+    elif tipo == "cruz":
+        cy, cx = h / 2 - 0.5, w / 2 - 0.5
+        r = max(1.5, min(w, h) * 0.32)
+        g = max(1.0, r * 0.38)
+        alvo = ((abs(yy - cy) <= g) & (abs(xx - cx) <= r)) | ((abs(xx - cx) <= g) & (abs(yy - cy) <= r))
+    elif tipo == "estrela":
+        cy, cx = h / 2 - 0.5, w / 2 - 0.5
+        r = max(2.0, min(w, h) * 0.4)
+        ang = np.arctan2(yy - cy, xx - cx)
+        dist = np.hypot(yy - cy, xx - cx)
+        alvo = dist <= r * (0.55 + 0.45 * np.cos(5 * (ang + np.pi / 2)) ** 2)
+    elif tipo == "listras":
+        alvo = ((xx + yy) // 3) % 2 == 0
+    elif tipo == "batimento":
+        # a linha do batimento (o símbolo da ambulância: a cruz vermelha em fundo branco é emblema protegido)
+        meio = h // 2
+        linha = np.full(w, meio)
+        if w >= 8:
+            q = w // 8
+            linha[3 * q:3 * q + q // 2 + 1] = max(0, meio - h // 3)
+            linha[4 * q:4 * q + q // 2 + 1] = min(h - 1, meio + h // 4)
+        alvo = np.zeros((h, w), bool)
+        for x in range(w):
+            alvo[min(linha[x], linha[x - 1] if x else linha[x]):max(linha[x], linha[x - 1] if x else linha[x]) + 1, x] = True
+    det[v0:v1, u0:u1, :3][alvo] = np.clip(cor + (rng.random((int(alvo.sum()), 3)) - 0.5) * 12, 0, 255).astype(np.uint8)
+    det[v0:v1, u0:u1, 3][alvo] = 255
+
+
+# a camada da pintura 2 do modelo que está sendo pintado (texturas() troca a cada modelo)
+PINTURA2 = [None]
+
+
+def _bloco(det, reg, cor, ruido_=14, rng=None, alfa=None):
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    c = np.clip(np.array(cor, float) + ((rng.random((h, w, 1)) - 0.5) * ruido_ if rng is not None else 0), 0, 255)
+    det[v0:v1, u0:u1, :3] = c.astype(np.uint8)
+    det[v0:v1, u0:u1, 3] = 255 if alfa is None else alfa
+    return h, w
+
+
+def _aco(det, reg, rng, face, cor=(104, 104, 100)):
+    h, w = _bloco(det, reg, cor, 18, rng)
+    u0, v0, u1, v1 = reg
+    mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=3) > 0.66
+    det[v0:v1, u0:u1, :3][mancha] = (np.array((112, 60, 30)) + (rng.random((int(mancha.sum()), 3)) - 0.5) * 16).clip(0, 255).astype(np.uint8)
+
+
+def _letreiro(det, reg, rng, face):
+    # o letreiro de itinerário apagado: escuro, com os pontos âmbar mortos (sem texto)
+    h, w = _bloco(det, reg, (24, 22, 20), 6, rng)
+    u0, v0, u1, v1 = reg
+    for y in range(v0 + 1, v1 - 1, 2):
+        for x in range(u0 + 1, u1 - 1, 2):
+            if rng.random() < 0.35:
+                det[y, x, :3] = (70, 52, 22)
+
+
+def _persiana(det, reg, rng, face):
+    # a persiana de alumínio dos compartimentos: cinza claro, uma linha a cada 2 px (alumínio não enferruja)
+    h, w = _bloco(det, reg, (176, 178, 176), 10, rng)
+    u0, v0, u1, v1 = reg
+    for y in range(v0 + 1, v1, 2):
+        det[y, u0:u1, :3] = (det[y, u0:u1, :3] * 0.78).astype(np.uint8)
+
+
+def _vazado(det, reg, rng, cor, passo_x, passo_y, grossura=1):
+    """Grade, escada, cesta: as barras na cor, transparente entre elas."""
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    yy, xx = np.mgrid[0:h, 0:w]
+    barra = np.zeros((h, w), bool)
+    if passo_x:
+        barra |= (xx % passo_x) < grossura
+    if passo_y:
+        barra |= (yy % passo_y) < grossura
+    barra[:, 0] = barra[:, -1] = True
+    c = np.clip(np.array(cor, float) + (rng.random((h, w, 1)) - 0.5) * 16, 0, 255).astype(np.uint8)
+    det[v0:v1, u0:u1, :3][barra] = c[barra]
+    det[v0:v1, u0:u1, 3][barra] = 255
+
+
+def _roda_raios(det, reg, rng, face, pneu=True):
+    # a roda da bicicleta vista de lado: o pneu (anel), o aro, 8 raios e o cubo; transparente no resto
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    if face not in ("l", "o"):
+        _bloco(det, reg, (30, 30, 32), 8, rng)
+        return
+    cy, cx = h / 2 - 0.5, w / 2 - 0.5
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.hypot(yy - cy, xx - cx)
+    r = min(w, h) / 2
+    ang = np.arctan2(yy - cy, xx - cx)
+    anel = (d <= r) & (d > r - 1.2)
+    aro = (d <= r - 1.0) & (d > r - 2.0)
+    raios = (d < r - 1.5) & (np.abs(((ang * 8 / (2 * np.pi)) % 1) - 0.5) > 0.42)
+    cubo = d <= 1.0
+    if pneu:
+        det[v0:v1, u0:u1, :3][anel] = (28, 28, 30)
+        det[v0:v1, u0:u1, 3][anel] = 255
+    for alvo, cor in ((aro, (120, 116, 108)), (raios, (130, 128, 122)), (cubo, (60, 58, 54))):
+        det[v0:v1, u0:u1, :3][alvo] = cor
+        det[v0:v1, u0:u1, 3][alvo] = 255
+
+
+def _motor(det, reg, rng, face):
+    h, w = _bloco(det, reg, (58, 56, 54), 12, rng)
+    u0, v0, u1, v1 = reg
+    for y in range(v0 + 1, v1, 2):
+        det[y, u0:u1, :3] = (det[y, u0:u1, :3] * 0.7).astype(np.uint8)
+
+
+def _tampo_tanque(det, reg, rng, face):
+    # o tampo de trás do tanque: o inox, o losango de risco e o painel laranja lisos (sem números)
+    _aco(det, reg, rng, face, (172, 174, 172))
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    if w >= 10 and h >= 10:
+        cy, cx = v0 + h // 3, u0 + w // 2
+        r = max(2, min(w, h) // 6)
+        yy, xx = np.mgrid[v0:v1, u0:u1]
+        los = (np.abs(yy - cy) + np.abs(xx - cx)) <= r
+        det[..., :3][v0:v1, u0:u1][los[0:h, 0:w]] = (200, 160, 40)
+        py = v0 + 2 * h // 3
+        det[py:py + 3, cx - r:cx + r, :3] = (196, 110, 40)
+
+
+MATERIAIS_FIXOS = {
+    "aco": lambda det, reg, rng, face: _aco(det, reg, rng, face),
+    "aco_escuro": lambda det, reg, rng, face: _aco(det, reg, rng, face, (54, 54, 52)),
+    "letreiro": _letreiro,
+    "persiana": _persiana,
+    "escada": lambda det, reg, rng, face: _vazado(det, reg, rng, (150, 150, 146), 0, 3),
+    "grade_aco": lambda det, reg, rng, face: _vazado(det, reg, rng, (90, 88, 84), 2, 2),
+    "grade": lambda det, reg, rng, face: _vazado(det, reg, rng, (40, 40, 40), 2, 2),
+    "cesta": lambda det, reg, rng, face: _vazado(det, reg, rng, (110, 108, 100), 2, 2),
+    "roda_raios": _roda_raios,
+    "aro_raios": lambda det, reg, rng, face: _roda_raios(det, reg, rng, face, pneu=False),
+    "motor": _motor,
+    "banco": lambda det, reg, rng, face: _bloco(det, reg, (34, 30, 28), 10, rng),
+    "farol": lambda det, reg, rng, face: _bloco(det, reg, (206, 204, 168), 10, rng),
+    "lanterna": lambda det, reg, rng, face: _bloco(det, reg, (122, 26, 22), 10, rng),
+    "lona": lambda det, reg, rng, face: _bloco(det, reg, (92, 96, 70), 16, rng),
+    "caixote": lambda det, reg, rng, face: _bloco(det, reg, (124, 96, 62), 22, rng),
+    "tambor": lambda det, reg, rng, face: _aco(det, reg, rng, face, (52, 82, 120)),
+    "tampo_tanque": _tampo_tanque,
+}
+
+
 def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
     u0, v0, u1, v1 = reg
     if u1 <= u0 or v1 <= v0:
         return
+    if "+" in material:
+        # a base e os decalques por cima (na ordem)
+        base_mat, *decalques = material.split("+")
+        pintar_face(base, det, ferr, reg, base_mat, vidro, rng, face)
+        for d in decalques:
+            decalque(det, reg, d, rng)
+        return
     w, h = u1 - u0, v1 - v0
+    if material == "nada":
+        return
+    if material == "pintura2":
+        # a segunda cor (o teto do ônibus, o baú do caminhão, a faixa): igual à pintura, mas na textura
+        # <tipo>_pintura2.png, que o jogo tinge com a cor 2 do veículo
+        pintar_face(PINTURA2[0], det, ferr, reg, "pintura", vidro, rng, face)
+        return
+    if material == "madeira":
+        # a madeira da carroceria: as tábuas no cinza da pintura 2 (tingem com a cor 2)
+        pintar_face(PINTURA2[0], det, ferr, reg, "pintura", vidro, rng, face)
+        alvo = PINTURA2[0]
+        if face in ("c", "b"):
+            for x in range(u0 + 3, u1, 4):
+                alvo[v0:v1, x, :3] = (alvo[v0:v1, x, :3] * 0.72).astype(np.uint8)
+        else:
+            for y in range(v0 + 3, v1, 4):
+                alvo[y, u0:u1, :3] = (alvo[y, u0:u1, :3] * 0.72).astype(np.uint8)
+        return
+    if material == "porta_bau":
+        # a porta de trás do baú: a pintura 2, as duas barras de trinco e as dobradiças
+        pintar_face(PINTURA2[0], det, ferr, reg, "pintura", vidro, rng, face)
+        for x in (u0 + w // 4, u1 - 1 - w // 4):
+            det[v0 + 1:v1 - 1, x, :3] = (70, 70, 66)
+            det[v0 + 1:v1 - 1, x, 3] = 255
+        for y in (v0 + 2, v1 - 3):
+            det[y, u0:u0 + 2, :3] = (60, 58, 54)
+            det[y, u0:u0 + 2, 3] = 255
+            det[y, u1 - 2:u1, :3] = (60, 58, 54)
+            det[y, u1 - 2:u1, 3] = 255
+        return
+    if material in MATERIAIS_FIXOS:
+        MATERIAIS_FIXOS[material](det, reg, rng, face)
+        return
+    if material.startswith("luz:"):
+        # a lente do giroflex: a cor viva no meio, a borda escura, um reflexo claro
+        cor = cor_hex(material[4:])
+        lente = np.clip(cor + (rng.random((h, w, 1)) - 0.5) * 18, 0, 255)
+        if w > 2 and h > 2:
+            lente[0, :] *= 0.6
+            lente[-1, :] *= 0.6
+            lente[:, 0] *= 0.6
+            lente[:, -1] *= 0.6
+            lente[1, 1:min(w - 1, 3)] = np.minimum(255, cor * 0.5 + 140)
+        det[v0:v1, u0:u1, :3] = lente.astype(np.uint8)
+        det[v0:v1, u0:u1, 3] = 255
+        return
+    if material.startswith("cor:"):
+        # a pintura de cor fixa (a viatura, o caminhão de bombeiro): vai na camada dos detalhes, sem tingir,
+        # com o mesmo desbote, a mesma sujeira e a mesma ferrugem da pintura comum
+        fixa = cor_hex(material[4:])
+        provisoria = np.zeros_like(base[v0:v1, u0:u1])
+        pintar_face(base_falsa := np.zeros_like(base), det, ferr, reg, "pintura", vidro, rng, face)
+        tom = base_falsa[v0:v1, u0:u1, :3].astype(float) / 255.0 / 0.84
+        det[v0:v1, u0:u1, :3] = np.clip(fixa * tom, 0, 255).astype(np.uint8)
+        det[v0:v1, u0:u1, 3] = 255
+        del provisoria
+        return
     if material in ("pintura", "frente", "traseira", "traseira_alta"):
         # o cinza que o jogo tinge com a cor do carro: desbotado em manchas largas (mais no que pega sol)
         desbote = ruido(int(rng.integers(1 << 30)), (h, w), escala=6)
@@ -473,8 +833,9 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
 def texturas(m):
     """A pintura, os detalhes (um por vidro) e a ferrugem (3 graus) do modelo."""
     rng = np.random.default_rng(zlib.crc32(m.nome.encode("utf-8")))
-    forma = (m.altura_textura, LADO, 4)
+    forma = (m.altura_textura, m.lado, 4)
     base = np.zeros(forma, np.uint8)
+    base2 = np.zeros(forma, np.uint8)
     ferr = [np.zeros(forma, np.uint8) for _ in range(3)]
     det = {vid: np.zeros(forma, np.uint8) for vid in VIDROS}
     for c in m.cubos:
@@ -483,8 +844,10 @@ def texturas(m):
             semente = int(rng.integers(1 << 30))
             for vid in VIDROS:
                 r = np.random.default_rng(semente)
+                PINTURA2[0] = base2 if vid == "inteiro" else np.zeros_like(base2)
                 pintar_face(base if vid == "inteiro" else np.zeros_like(base), det[vid],
                             ferr if vid == "inteiro" else [np.zeros_like(base)] * 3, reg[face], material, vid, r, face)
+    m.pintura2 = base2 if (base2[..., 3] > 0).any() else None
     # a ferrugem de cada grau tem a do grau de baixo
     for k in (1, 2):
         menor = ferr[k - 1][..., 3] > 0
@@ -512,22 +875,26 @@ def bbmodel(m, previa_png):
     for c in m.cubos:
         filhos[c["grupo"]].append(ids[c["nome"]])
 
-    def grupo(nome, filhos_extra=()):
-        return {"name": nome, "origin": list(m.grupos[nome]), "color": 0, "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, m.nome + "#" + nome)),
-                "export": True, "mirror_uv": False, "isOpen": True, "locked": False, "visibility": nome != "aros", "autouv": 0,
-                "children": filhos[nome] + list(filhos_extra)}
+    def grupo(nome):
+        """O grupo do Blockbench com os cubos dele e os subgrupos (os filhos, pelo m.pais), a rotação e se
+        aparece; os escondidos (os aros, as versões amassadas) ficam invisíveis ao abrir."""
+        g = {"name": nome, "origin": list(m.grupos[nome]), "color": 0, "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, m.nome + "#" + nome)),
+             "export": True, "mirror_uv": False, "isOpen": True, "locked": False, "visibility": nome not in m.ocultos_padrao,
+             "autouv": 0, "children": filhos[nome] + [grupo(f) for f in m.grupos if f != "carro" and m.pais.get(f, "carro") == nome]}
+        if nome in m.rotacoes:
+            g["rotation"] = list(m.rotacoes[nome])
+        return g
 
-    sub = [grupo(g) for g in m.grupos if g != "carro"]
     return {
         "meta": {"format_version": "4.5", "model_format": "modded_entity", "box_uv": True},
         "name": m.nome, "model_identifier": m.nome, "modded_entity_version": "1.17", "visible_box": [4, 2, 0],
         "variable_placeholders": "", "variable_placeholder_buttons": [], "timeline_setups": [], "unhandled_root_fields": {},
-        "resolution": {"width": LADO, "height": m.altura_textura},
+        "resolution": {"width": m.lado, "height": m.altura_textura},
         "elements": elementos,
-        "outliner": [grupo("carro", sub)],
+        "outliner": [grupo("carro")],
         "textures": [{
-            "path": "", "name": m.nome + "_previa.png", "folder": "", "namespace": "", "id": "0", "width": LADO,
-            "height": m.altura_textura, "uv_width": LADO, "uv_height": m.altura_textura, "particle": False, "render_mode": "default", "visible": True, "mode": "bitmap",
+            "path": "", "name": m.nome + "_previa.png", "folder": "", "namespace": "", "id": "0", "width": m.lado,
+            "height": m.altura_textura, "uv_width": m.lado, "uv_height": m.altura_textura, "particle": False, "render_mode": "default", "visible": True, "mode": "bitmap",
             "saved": True, "uuid": str(uuid.uuid5(uuid.NAMESPACE_URL, m.nome + "@textura")),
             "source": "data:image/png;base64," + base64.b64encode(previa_png).decode("ascii"),
         }],
@@ -547,6 +914,11 @@ def main():
         empacotar(m)
         base, det, ferr = texturas(m)
         salvar(base, os.path.join(TEXTURAS, f"{nome}_pintura.png"))
+        caminho2 = os.path.join(TEXTURAS, f"{nome}_pintura2.png")
+        if m.pintura2 is not None:
+            salvar(m.pintura2, caminho2)
+        elif os.path.exists(caminho2):
+            os.remove(caminho2)
         for vid in VIDROS:
             salvar(det[vid], os.path.join(TEXTURAS, f"{nome}_detalhes_{vid}.png"))
         for k in range(3):

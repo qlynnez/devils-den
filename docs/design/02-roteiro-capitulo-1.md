@@ -403,7 +403,8 @@ próprios quando existirem". O resto é **proposta do agente**:
   ([[sem-minerios-por-enquanto]]: o metal vem da sucata, em pedaços).
 
 ### Depois do M3 (ordem proposta; o dono seguiu para o M4 em 06/10/2026)
-- **M4 — Carros abandonados (em andamento desde 06/10/2026):** o detalhe está logo abaixo.
+- **M4 — Carros abandonados (em andamento desde 06/10/2026):** o detalhe está logo abaixo; antes do
+  M4b, o ajuste do M4a, o M4A1 (ferrovias, metrô, aeroportos) e o M4A2 (aviões), pedidos pelo dono.
 - **M5 — Radiação e crateras:** a mecânica de radiação; crateras raras e gigantes que sobrescrevem
   cidades, com radiação extrema e o melhor loot.
 - **M6 — Estações e temperatura:** o relógio das estações; verão que mata, inverno nuclear com
@@ -433,8 +434,49 @@ cada um com fotos:
     dono quiser. A mais do plano: a porta ou o porta-malas às vezes já abertos (o mesmo desenho que o
     M4b vai animar), e a sujeira embaixo da lataria. Na pista coberta de areia ou de cascalho, o carro
     fica enterrado até a metade (a areia juntou em volta).
+- **Ajuste do M4a (em andamento desde 06/10/2026).** O dono viu as fotos e pediu mais
+  ([[01-capitulo-1-ambientacao]], "O M4a visto pelo dono"; [[veiculos-do-dono]]). Ficam como estão a
+  quantidade de carros, a ferrugem e o carro enterrado na areia. O plano do agente (**proposta**),
+  com os números a acertar nas fotos:
+  - **a inclinação certa:** o carro da subida inclinava para o lado contrário da rua;
+  - **as cores da vida real** (os civis): branco, preto e prata/cinza quase sempre; vermelho e azul
+    raros; verde, roxo, laranja e rosa raríssimos;
+  - **os tipos novos:** ônibus, uma segunda picape (cabine dupla), polícia, ambulância, caminhões de
+    carga (baú, tanque e carroceria aberta), bombeiros, motos e bicicletas. Os de serviço têm
+    pintura própria e ficam também perto dos prédios deles (a polícia na delegacia, a ambulância no
+    hospital, os bombeiros no quartel); o ônibus nas avenidas e nos pontos; o caminhão nas rodovias,
+    nos postos e nos galpões; as motos e as bicicletas nas ruas;
+  - **as poses:** de rodas para cima, de lado e na diagonal (apoiado no barranco da rodovia ou meio
+    enterrado), para todos; as motos e as bicicletas deitadas ou apoiadas;
+  - **os amassados:** por zona (a frente, a traseira, o teto, os lados, as portas), leves ou
+    pesados, e coerentes com a batida (o carro torto bate de frente; no engarrafamento, um bate na
+    traseira do outro; o capotado tem o teto amassado);
+  - **o mobiliário das ruas** (no mod Ruínas): pontos de ônibus (o abrigo na metrópole, só a placa
+    na vila), semáforos apagados e estragados (inteiros, tortos, caídos ou só a estrutura), faixas de
+    pedestre e placas (pare, pedestres, atenção), cada coisa só numa parte das ruas.
+- **M4A1 — Os outros meios de transporte (pedido do dono, 06/10/2026; [[transportes-m4a1]]).** Antes
+  do M4b. O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
+  - **onde mora cada coisa:** a ferrovia, o metrô, o aeroporto e o mobiliário das ruas entram no mapa
+    do mod Ruínas, como a rodovia, porque a planta das vilas, dos postos e das ruínas soltas precisa
+    saber por onde passa a linha (os lotes não podem cair nos trilhos); os trens (e, no M4A2, os
+    aviões) são veículos, no mod Carros;
+  - **M4A1a — A malha ferroviária:** poucas linhas, ligando as metrópoles (uma rede rala, não todas
+    com todas), com desvios que levam a algumas vilas perto da linha; o trilho enferrujado sobre os
+    dormentes e o lastro, com subidas suaves, cortes, aterros e pontes; trechos destruídos (trilho
+    arrancado, ponte caída); onde a linha cruza a rodovia, a passagem de nível com as cancelas
+    (abaixadas, levantadas, quebradas ou caídas) e a placa da cruz;
+  - **M4A1b — Os pátios, as estações e os trens:** os galpões de carga junto da linha (o destino da
+    mercadoria), as estações de passageiros raras nas vilas da linha (nas metrópoles, não), e os
+    trens (locomotiva e vagões) e o maquinário, descarrilados e enferrujados, na proporção do dono:
+    a cada 10 galpões, 2 trens e 2 maquinários;
+  - **M4A1c — O metrô:** só nas maiores metrópoles, as linhas subterrâneas sob as avenidas, as
+    estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados;
+  - **M4A1d — Os aeroportos:** em ~20% das metrópoles (as maiores primeiro), fora da cidade e ligados
+    a ela por uma estrada: a pista, o pátio, o terminal, a torre de controle e os hangares, sem
+    aviões.
+- **M4A2 — Os aviões** (pedido do dono): nos aeroportos; e a revisão da taxa de 20%.
 - **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
-  com a animação, e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
+  com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
   próprios ([[loot-overhaul-futuro]]); uns vazios, já saqueados.
 - **M4c — A sucata:** minerar o carro (com picareta, demora como metal) solta ferro em pedaços, a
   **sucata de metal** (o primeiro item próprio do modpack) e outros restos (vidro, borracha).

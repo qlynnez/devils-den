@@ -300,6 +300,69 @@ modpack".
 para o M3d." As duas perguntas do agente (a frequência dos desabados, perto de 7%, e se as casas, os
 sobrados e os estabelecimentos também desabam de um lado) ficaram sem resposta: tudo fica como está.
 
+## O M4a visto pelo dono (06/10/2026)
+
+"Gostei bastante dos carros, mas gostaria de adicionar mais tipos." As respostas às perguntas do
+agente: a quantidade de carros e a ferrugem ficam como estão ("está ótima"); as cores e a ferrugem
+pouca, "excelente"; o carro meio enterrado na pista coberta de areia fica, "criando um efeito de
+sandstorm que o engoliu".
+
+**Os veículos novos:** ônibus, pickups, carros de polícia, ambulância, caminhões de carga, caminhões
+de bombeiro, motos ("ainda não vi nenhuma") e bicicletas.
+
+**A capotagem:** além do carro de rodas para cima, "inclinado na diagonal direita ou esquerda"; o
+mesmo para as motos e os outros veículos.
+
+**As batidas:** "melhorar a física das batidas, dos amassados e das variações de amassados".
+
+**As cores, como na vida real:** brancos, pretos e prata (cinza) os mais comuns; vermelhos e azuis
+"em menor quantidade, aparecendo raramente"; verde, roxo, laranja e rosa "bem-vindas, ainda que
+infinitamente menos frequentes".
+
+**As ruas:**
+- pontos de ônibus pelas metrópoles; nas vilas, "apenas um símbolo ou placa na rua";
+- semáforos desativados ("falta de energia, danos, amassados ou até totalmente destruídos, restando
+  apenas a estrutura de ferro"), mas não em toda esquina: "a ideia é variar";
+- faixas de pedestres "aqui e ali, mas sem saturar 100% das ruas", para evitar a "sensação de
+  cópia-cola";
+- placas de vez em quando: "Pare aqui", pedestres, avisos de atenção.
+
+**A inclinação:** na foto da subida, "parece que o carro está invertido, levitando sobre a rua".
+Corrigir para que siga a direção da rua.
+
+**Para depois (registrado na memória, [[props-junto-dos-veiculos]]):** quando vierem os props, rodas,
+pneus e peças jogados perto do veículo, e portas amassadas ou caídas.
+
+**O M4b fica depois:** "provavelmente exigirá o Blender para animações complexas (até o braço do
+personagem abrindo a porta)"; o dono quer "trabalhar como se fosse um jogo, não apenas Minecraft".
+Antes dele, este ajuste e o M4A1.
+
+## O M4A1: os outros meios de transporte (pedido de 06/10/2026)
+
+Uma fase nova, um "detour" antes da animação: aeroportos, linhas ferroviárias, estações de trem e
+metrôs. "Seria algo complexo, por isso proponho uma nova fase. Vamos por partes."
+
+- **Aeroportos:** só nas maiores megalópoles, "uma taxa baixa, cerca de 20% (uma em cada cinco
+  cidades)", porque nem toda cidade tem aeroporto. Os **aviões** ficam para a fase seguinte (o
+  M4A2), que também revê a taxa de 20%.
+- **Metrôs:** exclusivos das maiores cidades; nas cidades pequenas, não. "Nas grandes cidades, os
+  metrôs interligarão a cidade de forma subterrânea."
+- **Linhas férreas:** ligam as grandes cidades, com uma lógica diferente das rodovias, "menos
+  onipresente": passam pelas grandes cidades e, de vez em quando, pelas menores, sem ligar 100% das
+  cidades. O desvio leva a uma cidade menor.
+- **Galpões** junto às ferrovias, "como destino final da mercadoria transportada pelos trens"; e,
+  raras, **estações de passageiros** na superfície, só nas cidades menores (nas megalópoles, o metrô
+  faz esse papel).
+- **Trens e maquinário:** esparsos, "muitas vezes descarrilados e enferrujados". Por exemplo, "a
+  cada 10 galpões de estoque, 2 trens e 2 maquinários"; bem menos frequentes que os carros.
+- **O cruzamento com a rodovia:** o script reconhece onde a ferrovia cruza a rodovia e põe "a
+  clássica cancela para o trem passar".
+- Tudo com decadência e destruição: "mantendo a estética de um mundo pós-apocalíptico e reforçando a
+  imersão do jogador".
+
+"Quando tudo isso estiver pronto, será uma grande atualização. Então, poderemos seguir para a fase
+M4B."
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

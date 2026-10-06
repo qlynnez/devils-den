@@ -15,6 +15,7 @@ import java.util.TreeMap;
 
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
+import com.devilsden.carros.Postura;
 import com.devilsden.carros.Vagas;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
@@ -126,14 +127,20 @@ final class ComandosCarros {
 			case "estacionamento" -> a.predio() != null && a.predio().tipo() != Predio.Tipo.POSTO;
 			case "posto" -> a.predio() != null && a.predio().tipo() == Predio.Tipo.POSTO;
 			case "capotado" -> c.capotado();
+			case "de_lado" -> c.postura() == Postura.Jeito.DE_LADO || c.postura() == Postura.Jeito.TOMBADO;
+			case "na_diagonal" -> c.postura() == Postura.Jeito.NA_DIAGONAL;
+			case "virado" -> !c.deRodas();
+			case "no_talude" -> c.apoio() == Postura.Apoio.TALUDE;
+			case "no_corte" -> c.apoio() == Postura.Apoio.CORTE;
+			case "na_areia" -> c.apoio() == Postura.Apoio.AREIA;
 			case "fila" -> c.fila() > 0;
-			case "batido" -> !c.capotado() && torto(a);
-			case "aro" -> c.rodas() == 1 && !c.capotado();
-			case "sem_rodas" -> c.rodas() == 2 && !c.capotado();
-			case "porta" -> c.portaAberta() >= 0 && c.portaAberta() < 2 && !c.capotado();
-			case "porta_malas" -> c.portaAberta() == 2 && !c.capotado();
-			case "sem_porta" -> c.portaFaltando() >= 0 && !c.capotado();
-			case "sem_vidro" -> c.vidro() == 2 && !c.capotado();
+			case "batido" -> c.deRodas() && torto(a);
+			case "aro" -> c.rodas() == 1 && c.deRodas();
+			case "sem_rodas" -> c.rodas() == 2 && c.deRodas();
+			case "porta" -> c.portaAberta() >= 0 && c.portaAberta() < 2 && c.deRodas();
+			case "porta_malas" -> c.portaAberta() == 2 && c.deRodas();
+			case "sem_porta" -> c.portaFaltando() >= 0 && c.deRodas();
+			case "sem_vidro" -> c.vidro() == 2 && c.deRodas();
 			case "inclinado" -> Math.abs(c.inclinacao()) > 3;
 			case "laje" -> c.chao() != Math.floor(c.chao());
 			default -> c.tipo().nome().equals(filtro);
@@ -213,7 +220,9 @@ final class ComandosCarros {
 				filtro, indice, c.tipo().nome(), c.x(), c.chao(), c.z(), a.lugar(), c.rumo(), c.inclinacao(),
 				c.cor(), c.ferrugem(), c.vidro(), c.rodas() == 1 ? ", só os aros" : c.rodas() == 2 ? ", sem rodas" : "",
 				c.portaAberta() >= 0 ? ", porta aberta " + c.portaAberta() : "",
-				c.portaFaltando() >= 0 ? ", sem a porta " + c.portaFaltando() : "", c.capotado() ? ", capotado" : "",
+				c.portaFaltando() >= 0 ? ", sem a porta " + c.portaFaltando() : "",
+				c.deRodas() ? "" : String.format(Locale.ROOT, ", %s (rolagem %.0f, apoio %s)", c.postura().name().toLowerCase(Locale.ROOT), c.rolagem(),
+						c.apoio().name().toLowerCase(Locale.ROOT)),
 				c.fila() > 0 ? ", engarrafamento de " + c.fila() : "");
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
@@ -232,7 +241,7 @@ final class ComandosCarros {
 		Map<String, Integer> porVia = new TreeMap<>();
 		Map<String, Integer> porTipo = new TreeMap<>();
 		Map<String, Integer> estado = new LinkedHashMap<>();
-		for (String chave : new String[] {"capotados", "batidos", "em_engarrafamento", "so_os_aros", "sem_rodas", "porta_aberta", "porta_faltando", "vidro_inteiro",
+		for (String chave : new String[] {"capotados", "de_lado", "na_diagonal", "batidos", "em_engarrafamento", "so_os_aros", "sem_rodas", "porta_aberta", "porta_faltando", "vidro_inteiro",
 				"vidro_trincado", "sem_vidro", "sem_ferrugem", "ferrugem_1", "ferrugem_2", "ferrugem_3", "na_laje"}) {
 			estado.put(chave, 0);
 		}
@@ -241,7 +250,9 @@ final class ComandosCarros {
 			porVia.merge(a.lugar(), 1, Integer::sum);
 			porTipo.merge(c.tipo().nome(), 1, Integer::sum);
 			estado.merge("capotados", c.capotado() ? 1 : 0, Integer::sum);
-			estado.merge("batidos", !c.capotado() && torto(a) ? 1 : 0, Integer::sum);
+			estado.merge("de_lado", c.postura() == Postura.Jeito.DE_LADO || c.postura() == Postura.Jeito.TOMBADO ? 1 : 0, Integer::sum);
+			estado.merge("na_diagonal", c.postura() == Postura.Jeito.NA_DIAGONAL ? 1 : 0, Integer::sum);
+			estado.merge("batidos", c.deRodas() && torto(a) ? 1 : 0, Integer::sum);
 			estado.merge("em_engarrafamento", c.fila() > 0 ? 1 : 0, Integer::sum);
 			estado.merge("so_os_aros", c.rodas() == 1 ? 1 : 0, Integer::sum);
 			estado.merge("sem_rodas", c.rodas() == 2 ? 1 : 0, Integer::sum);

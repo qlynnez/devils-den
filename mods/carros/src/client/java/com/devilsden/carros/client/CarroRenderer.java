@@ -1,5 +1,6 @@
 package com.devilsden.carros.client;
 
+import com.devilsden.carros.Postura;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -10,14 +11,15 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
 /**
- * Desenha o carro inteiro a partir do bloco do meio (M4a). Três passadas, com a mesma geometria:
+ * Desenha o veículo inteiro a partir do bloco do meio. Três passadas, com a mesma geometria:
  * 1. a PINTURA, tingida com a cor do carro (a textura é cinza; transparente onde não é pintura);
- * 2. os DETALHES do vidro do carro (inteiro, trincado ou sem): vidro, pneu, farol, grade, interior;
+ * 2. os DETALHES do vidro do carro (inteiro, trincado ou sem): vidro, pneu, aro, farol, grade, interior e os
+ *    decalques das viaturas;
  * 3. a FERRUGEM (se tiver), por cima da pintura.
- * O carro gira para o rumo, inclina com a estrada, desce sem os pneus (fica nos aros) ou sem as rodas e
- * vira de rodas para cima se capotou; a porta aberta gira na dobradiça (o porta-malas, o quanto o tipo
- * pede: TipoDeCarro.abertura) e a que falta some. É desenhado mesmo fora da tela do
- * bloco do meio (o carro passa dos limites do chunk) e até 128 blocos.
+ * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
+ * mesma conta da colisão (Postura). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
+ * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu.
+ * É desenhado mesmo fora da tela do bloco do meio (o veículo passa dos limites do bloco) e até 128 blocos.
  */
 public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 	public CarroRenderer(BlockEntityRendererProvider.Context contexto) {
@@ -31,25 +33,43 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		}
 		pose.pushPose();
 		pose.translate(be.dx(), be.dy(), be.dz());
-		pose.mulPose(Axis.YP.rotationDegrees(180 - be.rumo()));
-		pose.mulPose(Axis.XP.rotationDegrees(-be.inclinacao()));
-		if (be.capotado()) {
-			pose.translate(0, be.tipo().alturaMaxima() / 16.0F, 0);
-			pose.mulPose(Axis.ZP.rotationDegrees(180));
-		} else if (be.rodas() > 0) {
-			// sem os pneus, o carro fica nos aros (1,5 pixel mais baixo); sem as rodas, na lataria (3)
-			pose.translate(0, (be.rodas() == 1 ? -1.5F : -3F) / 16, 0);
-		}
+		Postura.aplicar(be.tipo(), be.rumo(), be.inclinacao(), be.rolagem(), be.rodas(), new Postura.Destino() {
+			@Override
+			public void mover(double x, double y, double z) {
+				pose.translate(x, y, z);
+			}
+
+			@Override
+			public void girarX(double graus) {
+				pose.mulPose(Axis.XP.rotationDegrees((float) graus));
+			}
+
+			@Override
+			public void girarY(double graus) {
+				pose.mulPose(Axis.YP.rotationDegrees((float) graus));
+			}
+
+			@Override
+			public void girarZ(double graus) {
+				pose.mulPose(Axis.ZP.rotationDegrees((float) graus));
+			}
+		});
 		pose.scale(-1, -1, 1);
 		m.rodas.visible = be.rodas() == 0;
 		m.aros.visible = be.rodas() == 1;
 		m.portaEsquerda.visible = be.portaFaltando() != 0;
 		m.portaDireita.visible = be.portaFaltando() != 1;
-		// ⛑ 06/10/2026 — com os sinais trocados, as portas abriam para dentro da cabine e sumiam (rodada
-		// m4a-carros): no modelo (X invertido), a da esquerda abre girando para +Y, a da direita para -Y
-		m.portaEsquerda.yRot = be.portaAberta() == 0 ? 1.1F : 0;
-		m.portaDireita.yRot = be.portaAberta() == 1 ? -1.1F : 0;
-		m.portaMalas.xRot = be.portaAberta() == 2 ? be.tipo().abertura : 0;
+		// deitado (rolagem de 30 graus ou mais), a porta do lado de baixo não abre, e a de cima, de lado,
+		// abre para o céu (passa da vertical); a rolagem positiva desce o lado direito
+		float rol = be.rolagem();
+		boolean direitaEmbaixo = rol >= 30 && rol < 150;
+		boolean esquerdaEmbaixo = rol <= -30 && rol > -150;
+		float abreDeLado = Math.abs(rol) >= 60 && Math.abs(rol) < 120 ? 1.9F : 1.1F;
+		// ⛑ 06/10/2026 — com os sinais trocados, as portas abriam para dentro da cabine e sumiam: no modelo (X
+		// invertido), a da esquerda abre girando para +Y, a da direita para -Y
+		m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaEmbaixo ? abreDeLado : 0;
+		m.portaDireita.yRot = be.portaAberta() == 1 && !direitaEmbaixo ? -abreDeLado : 0;
+		m.portaMalas.xRot = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
 		float g = ((cor >> 8) & 255) / 255.0F;
