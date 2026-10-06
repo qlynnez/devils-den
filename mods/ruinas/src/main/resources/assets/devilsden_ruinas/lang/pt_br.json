@@ -19,5 +19,16 @@
   "block.devilsden_ruinas.laje_de_entulho": "Laje de Entulho",
   "block.devilsden_ruinas.vidro_quebrado": "Vidro Quebrado",
   "block.devilsden_ruinas.calcada": "Calçada",
-  "block.devilsden_ruinas.laje_de_calcada": "Laje de Calçada"
+  "block.devilsden_ruinas.laje_de_calcada": "Laje de Calçada",
+  "block.devilsden_ruinas.viga_de_metal": "Viga de Metal",
+  "block.devilsden_ruinas.vergalhao": "Vergalhão",
+  "block.devilsden_ruinas.chapa_enferrujada": "Chapa Enferrujada",
+  "block.devilsden_ruinas.grade_enferrujada": "Grade Enferrujada",
+  "block.devilsden_ruinas.vidro_sujo": "Vidro Sujo",
+  "block.devilsden_ruinas.telha": "Telha",
+  "block.devilsden_ruinas.escada_de_telha": "Escada de Telha",
+  "block.devilsden_ruinas.laje_de_telha": "Laje de Telha",
+  "block.devilsden_ruinas.escada_de_concreto": "Escada de Concreto",
+  "block.devilsden_ruinas.escada_de_tabuas_mortas": "Escada de Tábuas Mortas",
+  "block.devilsden_ruinas.ar_condicionado": "Ar-Condicionado"
 }

@@ -5,6 +5,9 @@ import java.util.List;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Luminaria;
 import com.devilsden.ruinas.bloco.Poste;
+import com.devilsden.ruinas.bloco.Vergalhao;
+import com.devilsden.ruinas.bloco.Viga;
+import com.devilsden.terra.BlocosTerra;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
@@ -17,6 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -34,6 +38,11 @@ import net.minecraft.world.level.material.MapColor;
  * Os das vilas e das ruínas (M3b): o REBOCO (a parede pintada, e a rachada), o TIJOLO QUEIMADO, o
  * ENTULHO (e a laje dele, para os montes), o VIDRO QUEBRADO das janelas e a CALÇADA (e a laje dela,
  * que faz o meio-fio).
+ *
+ * Os dos prédios completos (M3c1, pedido do dono de 06/10/2026): a VIGA DE METAL e o VERGALHÃO (o aço
+ * que sobra quando o concreto cai), a CHAPA ENFERRUJADA, a GRADE ENFERRUJADA (sacadas, muros), o
+ * VIDRO SUJO (o vidro que sobrou inteiro), a TELHA (com a escada e a laje dela, para o telhado de
+ * duas águas), as ESCADAS de concreto e de tábuas (as escadas de dentro) e o AR-CONDICIONADO.
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -60,6 +69,24 @@ public final class BlocosRuinas {
 			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
 	public static final Block CALCADA = registrar("calcada", new Block(propriedadesDaCalcada()));
 	public static final Block LAJE_DE_CALCADA = registrar("laje_de_calcada", new SlabBlock(propriedadesDaCalcada()));
+
+	public static final Block VIGA_DE_METAL = registrar("viga_de_metal", new Viga(metal().strength(5.0F, 6.0F).noOcclusion()));
+	public static final Block VERGALHAO = registrar("vergalhao", new Vergalhao(metal().strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block CHAPA_ENFERRUJADA = registrar("chapa_enferrujada", new Block(metal().strength(3.0F, 6.0F)));
+	public static final Block GRADE_ENFERRUJADA = registrar("grade_enferrujada", new IronBarsBlock(metal().strength(4.0F, 6.0F).noOcclusion()));
+	/** O vidro que sobrou inteiro, sujo de poeira. Como o vidro do jogo: quebrado, só com toque de seda. */
+	public static final Block VIDRO_SUJO = registrar("vidro_sujo", new IronBarsBlock(BlockBehaviour.Properties.of()
+			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+	public static final Block TELHA = registrar("telha", new Block(propriedadesDaTelha()));
+	public static final Block ESCADA_DE_TELHA = registrar("escada_de_telha", new StairBlock(TELHA.defaultBlockState(), propriedadesDaTelha()));
+	public static final Block LAJE_DE_TELHA = registrar("laje_de_telha", new SlabBlock(propriedadesDaTelha()));
+	public static final Block ESCADA_DE_CONCRETO = registrar("escada_de_concreto", new StairBlock(CONCRETO.defaultBlockState(),
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
+					.requiresCorrectToolForDrops().strength(1.8F, 6.0F)));
+	public static final Block ESCADA_DE_TABUAS_MORTAS = registrar("escada_de_tabuas_mortas", new StairBlock(
+			BlocosTerra.TABUAS_MORTAS.defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
+					.instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava()));
+	public static final Block AR_CONDICIONADO = registrar("ar_condicionado", new Block(metal().strength(2.0F, 4.0F)));
 
 	public static final Block POSTE = registrar("poste", new Poste(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
@@ -93,6 +120,15 @@ public final class BlocosRuinas {
 				.requiresCorrectToolForDrops().strength(1.5F, 6.0F);
 	}
 
+	private static BlockBehaviour.Properties metal() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops().sound(SoundType.METAL);
+	}
+
+	private static BlockBehaviour.Properties propriedadesDaTelha() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM)
+				.requiresCorrectToolForDrops().strength(1.5F, 6.0F);
+	}
+
 	private static Block concreto() {
 		return new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM)
 				.requiresCorrectToolForDrops().strength(1.8F, 6.0F));
@@ -110,7 +146,8 @@ public final class BlocosRuinas {
 		List<Block> todos = List.of(ASFALTO, ASFALTO_RACHADO, ASFALTO_ARENOSO, ASFALTO_EMPOEIRADO, ASFALTO_COM_FAIXA,
 				LAJE_DE_ASFALTO, LAJE_DE_ASFALTO_RACHADO, LAJE_DE_ASFALTO_ARENOSO, LAJE_DE_ASFALTO_EMPOEIRADO,
 				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO,
-				CALCADA, LAJE_DE_CALCADA, POSTE, LUMINARIA);
+				CALCADA, LAJE_DE_CALCADA, VIGA_DE_METAL, VERGALHAO, CHAPA_ENFERRUJADA, GRADE_ENFERRUJADA, VIDRO_SUJO, TELHA,
+				ESCADA_DE_TELHA, LAJE_DE_TELHA, ESCADA_DE_CONCRETO, ESCADA_DE_TABUAS_MORTAS, AR_CONDICIONADO, POSTE, LUMINARIA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 

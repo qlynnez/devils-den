@@ -41,6 +41,16 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		return this.andares * ALTURA_DO_ANDAR;
 	}
 
+	/** O lote no eixo x. */
+	public int largura() {
+		return this.x1 - this.x0 + 1;
+	}
+
+	/** O lote no eixo z. */
+	public int profundidade() {
+		return this.z1 - this.z0 + 1;
+	}
+
 	/** O retângulo do prédio, alargado de 'folga', encosta no retângulo [ax0, ax1] × [az0, az1]? */
 	public boolean encosta(int ax0, int az0, int ax1, int az1, int folga) {
 		return this.x1 + folga >= ax0 && this.x0 - folga <= ax1 && this.z1 + folga >= az0 && this.z0 - folga <= az1;

@@ -11,9 +11,13 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -57,6 +61,9 @@ public final class Rodovias {
 	private final PisoEm pisoEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
+	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
+	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
+	private static final int VOLUMES = 4000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Trecho>> mais) {
@@ -165,6 +172,14 @@ public final class Rodovias {
 			List<Trecho> rodovias = this.povoados.trechosPerto(vila.x() - r, vila.z() - r, vila.x() + r, vila.z() + r, 0);
 			return PlantaDaVila.de(vila, this.povoados, this.greide, rodovias, this.pisoEm.em(vila.x(), vila.z()).estilos);
 		});
+	}
+
+	/** O prédio desenhado inteiro, com o estrago (Arquiteto), feito uma vez e guardado. */
+	public Volume volume(Predio p, List<Explosao> explosoes) {
+		if (this.volumes.size() > VOLUMES) {
+			this.volumes.clear();
+		}
+		return this.volumes.computeIfAbsent(p.semente(), chave -> Arquiteto.projetar(p, explosoes));
 	}
 
 	/** A planta da ruína, feita uma vez e guardada. */

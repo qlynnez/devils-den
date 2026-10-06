@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "devilsden_ruinas:block/viga_de_metal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "devilsden_ruinas:block/viga_de_metal"
+    },
+    "axis=z": {
+      "model": "devilsden_ruinas:block/viga_de_metal",
+      "x": 90
+    }
+  }
+}

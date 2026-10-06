@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 04/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, Planta, Predio, Explosao, Estrago, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria), e o client DevilsDenRuinasClient), as partes das rodovias e das vilas em lab/gera_texturas.py e os comandos povoados, planta, ir_estrada e ir_povoado do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada), cidade (PlantaDaVila, PlantaDaRuina, Planta, Predio, Explosao, Arquiteto, Volume, Peca, Construcao) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao), e o client DevilsDenRuinasClient), as partes das rodovias e das vilas em lab/gera_texturas.py e os comandos povoados, planta, ir_estrada, ir_povoado e ir_predio do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -13,9 +13,11 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **o mapa dos povoados (M3a):** onde ficam as ruínas, as vilas e as metrópoles;
 - **as rodovias (M3a)** entre as vilas e as metrópoles, construídas no mundo. O asfalto muda com o
   bioma, a estrada tem estrago, aterro, corte, ponte com pilares e postes quebrados;
-- **as vilas e as ruínas (M3b):** ruas em grade com calçada, a praça, os prédios destruídos (casas,
-  sobrados, esqueletos de concreto, muros), as explosões e o entulho; e as ruínas soltas no ermo.
-  As metrópoles ainda são só o lugar (M3c).
+- **as vilas e as ruínas (M3b):** ruas em grade com calçada, a praça, os prédios (casas, sobrados,
+  esqueletos de concreto, muros), as explosões e o entulho; e as ruínas soltas no ermo;
+- **os prédios completos e variados (M3c1):** cada prédio desenhado inteiro (Arquiteto), com telhado,
+  escada interna, vidro nas janelas, entulho dentro e as vigas de aço onde o concreto caiu.
+  Os estabelecimentos (M3c2) e as metrópoles (M3c3) ainda não existem.
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -163,30 +165,49 @@ muro, de 7 a 12 blocos de lado, na altura do chão do seu centro, sem se encosta
 rodovias. Mais 1 ou 2 explosões que espalham entulho em volta: "pedaços destruídos que o jogador
 nem reconhece" (o dono).
 
-### A construção dos prédios (Construcao, Estrago)
-Roda no mesmo chunk, logo depois das estradas, coluna por coluna:
-- a **fundação** enche do chão até o piso (na encosta fica à mostra, como um muro de arrimo); acima
-  do piso, sai o morro e a árvore (com o "derrubar" das estradas);
-- nas **bordas**, a parede até onde o Estrago deixou: janelas vazias ou de vidro quebrado (30%), a
-  porta na fachada (para a rua), pilares nos cantos e uma faixa de concreto na altura de cada laje;
-- por **dentro**, as lajes de cada andar e o telhado, com buracos, e entulho no térreo, mais onde o
-  de cima caiu;
-- **fora dos prédios**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão, só em
-  cima de chão firme.
+### O prédio desenhado inteiro (Arquiteto, Volume, Peca; M3c1)
+O pedido do dono (06/10/2026): prédios que pareçam completos, com escada interna, restos de vidro e de
+blocos dentro, e variações de verdade, sem "Ctrl+C / Ctrl+V". Cada prédio é desenhado inteiro, peça
+por peça (um Volume de Peca), uma vez só, e guardado (Rodovias.volume). O desenho sai com a frente
+para o norte e gira para a rua do lote; tudo sai da semente do prédio.
 
-**Sem bloco voando** (Estrago):
-- o alto do prédio cai mais quanto menor o estado, com a borda irregular; os cantos aguentam 2
-  blocos a mais;
-- onde a explosão pega a parede, cai tudo o que estava acima. Parede não fica pendurada sobre o
-  buraco ([[../aprendizados/explosao-derruba-a-coluna-inteira]]);
-- a laje de dentro só fica até onde as quatro paredes em volta ainda chegam.
+| tipo | o que sorteia |
+|---|---|
+| casa | o quintal (1 a 3 blocos na frente); telhado de duas águas com telha (60%, a cumeeira em X ou em Z) ou laje com mureta; janelas simples, duplas ou altas; porta de 1 ou 2; rodapé de pedra; varanda com postes; chaminé; ar-condicionado na parede; uma parede por dentro; muro, grade com portão ou nada; com 2 andares, a escada |
+| sobrado | pilares a cada 3 ou 4; faixa de concreto nas lajes; janelas em faixa, em pares ou simples; sacadas com grade; loja no térreo (vitrine); ar-condicionado na fachada; escada em zigue-zague até a laje, com a casinha da escada; caixa d'água, ar-condicionado e antena em cima; a parede entre os apartamentos |
+| esqueleto | pilares em grade (também por dentro), lajes com buracos, paredes de tijolo começadas, vergalhões para fora, escada; sempre de concreto |
+| muro | o contorno baixo com falhas, o piso, entulho e, às vezes, a chaminé de pé |
+| praça | calçada com placas quebradas, o monumento, bancos, canteiros com árvore morta e postes |
 
-Cada prédio só sente as explosões da própria planta: a coluna de um chunk concorda com a do vizinho.
+**O estrago**, depois do desenho:
+1. só o prédio com estado abaixo de 0,6 perde o alto, com a borda irregular. Ali o concreto cai: na
+   laje com viga, fica a viga de aço; no pilar, a coluna de aço;
+2. as explosões da planta arrancam pedaços (no miolo, até o aço);
+3. buracos nas paredes e nas lajes, paredes gastas, vergalhões para fora no alto dos pilares
+   cortados;
+4. **desabar:** o que ficou sem ligação com o chão cai, e um terço vira entulho no andar de baixo
+   ([[../aprendizados/o-que-ficou-solto-desaba]]);
+5. entulho espalhado pelos pisos, mais no prédio mais destruído (nunca na escada).
 
-### Os blocos das vilas (M3b)
-Reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje, para os
-montes), vidro quebrado (um painel translúcido com furos; quebrado, não dá nada, só com toque de
-seda) e calçada (e a laje, que faz o meio-fio). Texturas em lab/gera_texturas.py.
+**O vidro** de cada janela é sorteado: inteiro e sujo (mais no prédio inteiro), quebrado ou vazio.
+
+### A construção dos prédios (Construcao)
+Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
+- a **fundação** enche do chão até o piso (no prédio, com a base do estilo; no quintal, com o aterro
+  do bioma). Na encosta fica à mostra, como um muro de arrimo;
+- acima do piso, sai o morro e a árvore (com o "derrubar" das estradas);
+- o desenho, peça por peça, com o bloco do estilo (o esqueleto é sempre de concreto); o chão do
+  quintal é o do bioma;
+- **fora dos lotes**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão firme.
+
+### Os blocos das vilas (M3b e M3c1)
+- **M3b:** reboco e reboco rachado (as lascas mostram o tijolo), tijolo queimado, entulho (e a laje,
+  para os montes), vidro quebrado (painel translúcido com furos; só sai com toque de seda) e calçada
+  (e a laje, que faz o meio-fio).
+- **M3c1:** a viga de metal (perfil I, em pé ou deitada), o vergalhão, a chapa enferrujada, a grade
+  enferrujada, o vidro sujo (o que sobrou inteiro), a telha (com a escada e a laje dela), as escadas
+  de concreto e de tábuas mortas e o ar-condicionado.
+- Texturas em lab/gera_texturas.py.
 
 ## Medido
 
@@ -225,6 +246,19 @@ As fotos estão em `docs/design/fotos/m3b/` (a prancha: `prancha-m3b.png`; a pla
 `planta-da-vila.png`). Na 1ª rodada, quase nenhum prédio tinha telhado; na 2ª, 12% sobram quase
 inteiros.
 
+### Os prédios completos (M3c1, 06/10/2026)
+| o quê | medida |
+|---|---|
+| 400 prédios sorteados, de todos os tipos, com e sem explosão (ArquitetoTest) | nenhuma peça solta |
+| 200 casas do mesmo tamanho | 200 desenhos diferentes; 125 com telhado de duas águas |
+| 100 casas inteiras (estado 0,97) | todas com vidro nas janelas e telhado |
+| 50 sobrados destruídos (estado 0,2) | todos com vigas de aço à mostra |
+| sobrados e casas de 2 andares | a escada chega em todos os andares (e na laje do sobrado) |
+
+Fotos da mesma vila do M3b, com o gerador novo: `docs/design/fotos/m3c1/prancha-m3c1.png` (rodada
+m3c1-predios, mundo teste_m3g). Na 1ª rodada, um esqueleto saiu de madeira (o estilo da vila); agora
+a estrutura é sempre de concreto.
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -252,7 +286,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   não tem crateras nem ravinas.
 - **Prédio no meio da rua:** algum lote encostou na faixa de uma rua. O PlantaDaVilaTest confere
   todas as colunas de todos os prédios.
-- **Bloco de parede ou laje voando:** alguma regra do Estrago foi furada (ver "Sem bloco voando").
+- **Bloco voando num prédio:** o desabar do Arquiteto deixou passar algo. O ArquitetoTest confere 400
+  prédios sorteados; se aparecer no jogo, foi peça posta depois dele (o entulho de fora fica só em
+  chão firme).
 - **Vila com um lado vazio:** é o corredor da rodovia que passa por ela (nenhum lote encosta).
 - **Prédio com o piso fora da rua:** o piso sai da altura da rua da frente; se mudar o greide das
   ruas, o piso muda junto.
@@ -267,7 +303,8 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   tem_estradas e numa piso_*; nenhum código muda.
 - **O traçado das vilas:** as constantes de PlantaDaVila (MEIA_RUA, RECUO, PRACA) e o sorteio do
   quarteirão; confira pela planta (`/dd planta`) antes de gerar o mundo.
-- **O estrago dos prédios:** Estrago (o corte do alto, as explosões, o apoio das lajes) e os
-  estados em PlantaDaVila e PlantaDaRuina.
+- **O desenho e o estrago dos prédios:** o Arquiteto (cada tipo tem a sua função; o estrago, o
+  desabar e o entulho no fim) e os estados em PlantaDaVila e PlantaDaRuina. Confira pelas fotos do
+  `/dd ir_predio` (por fora e por dentro).
 
 Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

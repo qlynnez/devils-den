@@ -232,6 +232,35 @@ O dono aprovou o visual do M1 ("as cores ficaram boas e os biomas também") e pe
 - **Loot já no M3**: baús com itens comuns do jogo por tipo de prédio, trocados pelos itens próprios
   quando existirem.
 
+## Depois do M3b: prédios de verdade (pedido do dono, 06/10/2026)
+
+**O M3b foi aprovado:** "gostei bastante da quantidade e os prédios também estão ok. O estilo combina
+com cada bioma".
+
+**Os estabelecimentos (o M3c):** "estruturas que realmente lembrem estabelecimentos da vida real,
+postos de gasolina, lojas de conveniência, mercados, hospitais, delegacias, escolas, shoppings e
+outras construções que fazem parte da sociedade".
+
+**Antes, diferenciar os prédios das casas:**
+- detalhes que variem a largura, o tamanho e o material;
+- "restos de vidro nas janelas";
+- "escadas internas que permitam acessar os andares superiores, como em um prédio real";
+- "restos de blocos dentro das estruturas".
+
+**O prédio precisa parecer completo:**
+- "a estrutura precisa parecer mais um prédio completo; atualmente vemos apenas a fundação, sem a
+  sensação de um edifício acabado";
+- os móveis (gaveteiros, camas etc.) ficam para a fase de decoração.
+
+**Mais diversidade:**
+- "atualmente parece que foi usado Ctrl+C / Ctrl+V várias vezes apenas para aumentar o volume";
+- "a ideia é criar variações reais, inclusive com elementos decorativos diferentes".
+
+**Blocos novos:**
+- vigas de metal "que surgem na parte superior da estrutura dos prédios, como se fossem partes de
+  concreto que caíram, deixando apenas as vigas de sustentação";
+- "dentre outros tipos de blocos que ajudem na imersão do jogador nessa paisagem desolada".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

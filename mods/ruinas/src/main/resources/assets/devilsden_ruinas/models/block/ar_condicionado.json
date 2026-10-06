@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "devilsden_ruinas:block/ar_condicionado_topo",
+    "side": "devilsden_ruinas:block/ar_condicionado"
+  }
+}

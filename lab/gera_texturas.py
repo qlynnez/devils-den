@@ -560,6 +560,148 @@ def vidro_quebrado_borda():
     return img
 
 
+# ----------------------------------------------------------- os predios completos (M3c1)
+def _ferrugem(img, rng, limite, tons=("#5E3A24", "#74462A", "#8A5530")):
+    """Manchas de ferrugem por um ruido largo (acima do 'limite' vira ferrugem)."""
+    mancha = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N)))
+    cor = paleta(normalizar(rng.random((N, N))), list(tons))
+    img[mancha > limite] = cor[mancha > limite]
+    return img
+
+
+def viga_de_metal():
+    """Aco de viga enferrujado: cinza-escuro, rebites em fileiras e a ferrugem escorrendo (pedido do
+    dono, 06/10/2026: as vigas que sobram quando o concreto cai)."""
+    rng = np.random.default_rng(9201)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 8))
+    img = paleta(v, ["#3E3B38", "#47433F", "#504B46", "#59534D"])
+    img = _ferrugem(img, rng, 0.62)
+    for y in (2, 13):
+        for x in range(1, N, 4):
+            img[y, x] = hexa("#706860")
+            img[y + 1, x] = hexa("#2C2926")
+    return img
+
+
+def vergalhao():
+    """O vergalhao: a barra de aco com as nervuras inclinadas, tomada de ferrugem."""
+    rng = np.random.default_rng(9202)
+    img = paleta(normalizar(rng.random((N, N))), ["#5A3A26", "#6B452C", "#7B5032"])
+    for y in range(N):
+        for x in range(N):
+            if (x + y) % 4 == 0:
+                img[y, x] = hexa("#3E2A1C")
+    return img
+
+
+def chapa_enferrujada():
+    """Chapa ondulada enferrujada: as ondas de cima a baixo (claro, medio, escuro) e manchas de ferrugem e de tinta velha."""
+    rng = np.random.default_rng(9203)
+    onda = ["#6E6A64", "#7E7A73", "#5E5A55", "#4E4B47"]
+    img = np.zeros((N, N, 3))
+    for x in range(N):
+        img[:, x] = hexa(onda[x % 4])
+    img += (rng.random((N, N, 1)) - 0.5) * 10
+    img = _ferrugem(img, rng, 0.55, ("#6A3E24", "#7E4A2A", "#935A32"))
+    return img
+
+
+def grade_enferrujada():
+    """A grade enferrujada (RGBA): barras de pe a cada 4 pixels, uma travessa no meio e o vao transparente."""
+    rng = np.random.default_rng(9204)
+    img = np.zeros((N, N, 4))
+    tons = paleta(normalizar(rng.random((N, N))), ["#4E3626", "#62432E", "#7A5436"])
+    for x in (1, 2, 7, 8, 13, 14):
+        img[:, x, :3] = tons[:, x]
+        img[:, x, 3] = 255
+    for y in (0, 7, 8, 15):
+        img[y, :, :3] = tons[y, :]
+        img[y, :, 3] = 255
+    return img
+
+
+def grade_enferrujada_borda():
+    """A borda do painel da grade (a barra vista de cima)."""
+    rng = np.random.default_rng(9205)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(rng.random((N, N))), ["#4E3626", "#62432E", "#7A5436"])
+    img[..., 3] = 255
+    return img
+
+
+def vidro_sujo():
+    """O vidro que sobrou inteiro (RGBA): cinza-amarronzado translucido, escorrido de poeira de cima para
+    baixo, um reflexo claro na diagonal e uma rachadura fina."""
+    rng = np.random.default_rng(9206)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(ruido(rng, 4) + 0.2 * rng.random((N, N))), ["#5F5A50", "#6B665B", "#777166"])
+    escorrido = np.linspace(0, 1, N)[:, None] * normalizar(ruido(rng, 8)[0:1, :].repeat(N, axis=0) + 0.3)
+    img[..., 3] = 95 + 110 * escorrido
+    for k in range(5):
+        img[3 + k, 10 - k, :3] = hexa("#B8B2A6")
+        img[3 + k, 10 - k, 3] = 150
+    return img
+
+
+def vidro_sujo_borda():
+    """A borda do vidro sujo (o fio de cima, visto de lado)."""
+    rng = np.random.default_rng(9207)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(rng.random((N, N))), ["#5A554B", "#666156"])
+    img[..., 3] = 180
+    return img
+
+
+def telha():
+    """Telhas de barro velhas: fileiras de 4 pixels com a curva de cada telha (claro em cima, escuro
+    embaixo), desbotadas e encardidas, e algumas mais escuras (trocadas ou queimadas)."""
+    rng = np.random.default_rng(9208)
+    img = np.zeros((N, N, 3))
+    tons = ["#6E3B28", "#7E4630", "#8E5238", "#9C5E40"]
+    for fileira in range(4):
+        y0 = fileira * 4
+        deslocamento = 0 if fileira % 2 == 0 else 2
+        for k in range(4):
+            x0 = (deslocamento + k * 4) % N
+            base = rng.integers(0, 3)
+            escura = rng.random() < 0.15
+            for dy in range(4):
+                cor = hexa(tons[min(3, base + (1 if dy == 0 else 0))]) * (0.9 if dy == 3 else 1.0)
+                if escura:
+                    cor = cor * 0.65
+                for dx in range(4):
+                    img[y0 + dy, (x0 + dx) % N] = cor + rng.uniform(-6, 6)
+            img[y0 + 3, x0 % N] = hexa("#4A2A1E")
+    sujeira = ruido(rng, 4)
+    img[sujeira > 0.7] *= 0.8
+    return img
+
+
+def ar_condicionado():
+    """O lado do ar-condicionado: caixa de metal cinza com as aletas da grade e a ferrugem escorrida."""
+    rng = np.random.default_rng(9209)
+    img = paleta(normalizar(rng.random((N, N))), ["#8C8E90", "#96989A", "#A0A2A4"])
+    for y in range(3, 13):
+        if y % 2 == 1:
+            img[y, 2:14] = hexa("#5E6062")
+    img[0, :] = img[N - 1, :] = hexa("#6E7072")
+    img[:, 0] = img[:, N - 1] = hexa("#6E7072")
+    for k in range(int(rng.integers(3, 6))):
+        x = int(rng.integers(2, 14))
+        for y in range(int(rng.integers(8, 12)), N - 1):
+            img[y, x] = hexa("#7A5434")
+    return img
+
+
+def ar_condicionado_topo():
+    """O alto e o fundo do ar-condicionado: chapa cinza encardida."""
+    rng = np.random.default_rng(9210)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#7E8082", "#888A8C", "#929496"])
+    img[0, :] = img[N - 1, :] = hexa("#6E7072")
+    img[:, 0] = img[:, N - 1] = hexa("#6E7072")
+    return img
+
+
 # --------------------------------------------------------------------- o liquido dentro do balde
 # ⚑ O balde em si e' o do jogo, referenciado pelo nome no modelo do item (nao copiado). Esta camada
 # so' pinta o liquido na boca do balde. As posicoes (linhas 2 a 5, colunas 3 a 12, 32 pixels) foram
@@ -604,6 +746,16 @@ GERADORES = [
     ("devilsden_ruinas", "calcada", calcada),
     ("devilsden_ruinas", "vidro_quebrado", vidro_quebrado),
     ("devilsden_ruinas", "vidro_quebrado_borda", vidro_quebrado_borda),
+    ("devilsden_ruinas", "viga_de_metal", viga_de_metal),
+    ("devilsden_ruinas", "vergalhao", vergalhao),
+    ("devilsden_ruinas", "chapa_enferrujada", chapa_enferrujada),
+    ("devilsden_ruinas", "grade_enferrujada", grade_enferrujada),
+    ("devilsden_ruinas", "grade_enferrujada_borda", grade_enferrujada_borda),
+    ("devilsden_ruinas", "vidro_sujo", vidro_sujo),
+    ("devilsden_ruinas", "vidro_sujo_borda", vidro_sujo_borda),
+    ("devilsden_ruinas", "telha", telha),
+    ("devilsden_ruinas", "ar_condicionado", ar_condicionado),
+    ("devilsden_ruinas", "ar_condicionado_topo", ar_condicionado_topo),
 ]
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),

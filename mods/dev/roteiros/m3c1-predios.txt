@@ -1,0 +1,63 @@
+# M3c1, os prédios completos e variados (pedido do dono, 06/10/2026): a vila de cima e de lado, casas
+# e sobrados de perto (por fora e por dentro, com a escada), um esqueleto com as vigas, uma rua na
+# altura dos olhos e uma ruína solta. É a mesma vila do m3b-vilas (-615, -887), para comparar.
+# ⛑ 06/10/2026 — com a câmera a 15 blocos da fachada, ela caiu dentro do prédio do outro lado da rua:
+# a 8 ou 9 blocos, fica na rua (a rua e a calçada vão até 6 blocos do lote).
+mundo teste_m3g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd planta m3c1_planta
+sincronizar 600
+comando dd ir_povoado vila 90 0 90
+sincronizar 2000
+esperar 600
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+esperar 40
+foto m3c1_vila_de_cima
+comando dd ir_povoado vila 30 0 35
+sincronizar 2000
+esperar 300
+foto m3c1_vila_de_lado
+comando dd ir_predio casa 0 fora 10 3 8
+sincronizar 2000
+esperar 200
+foto m3c1_casa_1
+comando dd ir_predio casa 3 fora 10 3 8
+sincronizar 2000
+esperar 200
+foto m3c1_casa_2
+comando dd ir_predio casa 6 fora 9 4 12
+sincronizar 2000
+esperar 200
+foto m3c1_casa_3
+comando dd ir_predio sobrado 0 fora 8 7 18
+sincronizar 2000
+esperar 200
+foto m3c1_sobrado_1
+comando dd ir_predio sobrado 1 fora 8 8 20
+sincronizar 2000
+esperar 200
+foto m3c1_sobrado_2
+comando dd ir_predio sobrado 0 dentro 0 0 5
+sincronizar 2000
+esperar 200
+foto m3c1_sobrado_dentro
+comando dd ir_predio casa 1 dentro 0 0 5
+sincronizar 2000
+esperar 200
+foto m3c1_casa_dentro
+comando dd ir_predio esqueleto 0 fora 8 8 20
+sincronizar 2000
+esperar 200
+foto m3c1_esqueleto
+comando dd ir_estrada rua frente 12 2 3
+sincronizar 2000
+esperar 200
+foto m3c1_rua
+comando dd ir_povoado ruina 14 0 35
+sincronizar 2000
+esperar 400
+foto m3c1_ruina
+sair

@@ -34,8 +34,9 @@ Comece aqui:
   [[06-o-chao-do-mundo]].
 - **M2 (atmosfera e clima) feito, com os ajustes do dono:** ver [[07-a-atmosfera]].
 - **M3a (povoados e estradas) aprovado pelo dono:** ver [[08-cidades-e-estradas]].
-- **M3b (vilas e ruínas) feito, aguardando o dono:** ver [[08-cidades-e-estradas]]. As metrópoles
-  vêm no M3c.
+- **M3b (vilas e ruínas) aprovado pelo dono.**
+- **M3c1 (prédios completos e variados) feito, aguardando o dono:** ver [[08-cidades-e-estradas]].
+  Os estabelecimentos (M3c2) e as metrópoles (M3c3) vêm depois.
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

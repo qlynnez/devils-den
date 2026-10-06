@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "devilsden_terra:block/tabuas_mortas",
+    "top": "devilsden_terra:block/tabuas_mortas",
+    "side": "devilsden_terra:block/tabuas_mortas"
+  }
+}

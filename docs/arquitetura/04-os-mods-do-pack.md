@@ -72,6 +72,7 @@ A pasta `mods/.gradle` ainda é criada, mas fica vazia.
   - **testes:** 12, todos passando (6 do RoteiroTest e 6 do CoresTest).
 - Em 04/10/2026, com as Ruínas: 44 testes, todos passando (terra 6, atmosfera 11, ruínas 13, dev 14).
 - Em 04/10/2026, com as vilas do M3b: 53 testes, todos passando (terra 6, atmosfera 11, ruínas 22, dev 14).
+- Em 06/10/2026, com o Arquiteto do M3c1: 57 testes, todos passando (terra 6, atmosfera 11, ruínas 26, dev 14).
 
 ## Onde quebra, e como se percebe
 

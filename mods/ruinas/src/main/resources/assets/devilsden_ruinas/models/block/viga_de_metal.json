@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_ruinas:block/viga_de_metal",
+    "viga": "devilsden_ruinas:block/viga_de_metal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga"
+        },
+        "south": {
+          "texture": "#viga"
+        },
+        "west": {
+          "texture": "#viga"
+        },
+        "east": {
+          "texture": "#viga"
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga"
+        },
+        "south": {
+          "texture": "#viga"
+        },
+        "west": {
+          "texture": "#viga"
+        },
+        "east": {
+          "texture": "#viga"
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        0,
+        4
+      ],
+      "to": [
+        9.5,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#viga"
+        },
+        "south": {
+          "texture": "#viga"
+        },
+        "west": {
+          "texture": "#viga"
+        },
+        "east": {
+          "texture": "#viga"
+        },
+        "up": {
+          "texture": "#viga"
+        },
+        "down": {
+          "texture": "#viga"
+        }
+      }
+    }
+  ]
+}

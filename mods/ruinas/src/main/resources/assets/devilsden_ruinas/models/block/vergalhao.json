@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_ruinas:block/vergalhao",
+    "barra": "devilsden_ruinas:block/vergalhao"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#barra"
+        },
+        "south": {
+          "texture": "#barra"
+        },
+        "west": {
+          "texture": "#barra"
+        },
+        "east": {
+          "texture": "#barra"
+        },
+        "up": {
+          "texture": "#barra"
+        },
+        "down": {
+          "texture": "#barra"
+        }
+      }
+    }
+  ]
+}

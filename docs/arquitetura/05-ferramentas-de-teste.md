@@ -82,6 +82,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3a-estradas.txt | o M3a: o mapa dos povoados em 32×32 km, a estrada em cada bioma, ponte, corte, trecho destruído e coberto, de cima e no centro de uma vila |
 | m3a-postes.txt | um poste inteiro de perto (`/dd ir_bloco` na luminária), no mundo do m3a-estradas |
 | m3b-vilas.txt | o M3b: a planta da vila mais perto, a vila de cima e de lado, as ruas com calçada, o mapa da vila com a contagem e ruínas soltas |
+| m3c1-predios.txt | o M3c1: a mesma vila, as casas e os sobrados de perto, por fora e por dentro (com a escada), um esqueleto com as vigas, uma rua e uma ruína |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -140,6 +141,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   ⚠ O alvo `ponte` mede o terreno cru: as pontes sobre crateras e ravinas não entram na busca.
 - `/dd ir_povoado TIPO ALTURA YAW PITCH`: voa até o centro do povoado mais perto do TIPO (`vila`,
   `metropole` ou `ruina`), com a câmera do ir_bloco.
+- `/dd ir_predio TIPO INDICE VISTA DISTANCIA ALTURA PITCH` (desde o M3c1): põe a câmera no prédio de
+  número INDICE (0 é o mais perto) do TIPO (casa, sobrado, esqueleto, muro, praca) da vila mais
+  perto:
+  - VISTA `fora`: na rua, DISTANCIA blocos à frente da fachada, olhando para ela. ⚠ Até 8 ou 9 blocos:
+    mais longe, a câmera cai dentro do prédio do outro lado da rua;
+  - VISTA `dentro`: no meio do térreo, olhando para o fundo (onde fica a escada);
+  - o log escreve o lote, os andares, o estilo, o estado e a fachada.
 - `/dd planta NOME` (desde o M3b): a planta da vila mais perto, sem gerar terreno, em
   `saida/NOME/`:
   - `planta.png`, 2 pixels por bloco: as ruas com a calçada, a praça, os lotes pintados pelo tipo de

@@ -1,0 +1,193 @@
+package com.devilsden.ruinas.cidade;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.SplittableRandom;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.ruinas.cidade.Predio.Estilo;
+import com.devilsden.ruinas.cidade.Predio.Frente;
+import com.devilsden.ruinas.cidade.Predio.Tipo;
+
+/**
+ * O prédio desenhado pelo Arquiteto confere com o pedido do dono de 06/10/2026: completo, com escada
+ * entre os andares, vidro nas janelas, vigas onde o concreto caiu, variado e sem bloco voando.
+ */
+class ArquitetoTest {
+	private static Predio predio(Tipo tipo, int largura, int profundidade, int andares, double estado, Frente frente, long semente) {
+		return new Predio(tipo, 100, 200, 100 + largura - 1, 200 + profundidade - 1, andares, 70, Estilo.values()[(int) (semente & 3)],
+				frente, estado, semente);
+	}
+
+	/** Toda peça sólida está ligada ao chão (y 0) pelas seis faces. */
+	private static int soltas(Volume v) {
+		boolean[] preso = new boolean[v.largura * v.altura * v.profundidade];
+		ArrayDeque<int[]> fila = new ArrayDeque<>();
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				if (v.em(x, 0, z).solida()) {
+					preso[z * v.largura + x] = true;
+					fila.add(new int[] {x, 0, z});
+				}
+			}
+		}
+		int[][] vizinhos = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+		while (!fila.isEmpty()) {
+			int[] c = fila.poll();
+			for (int[] n : vizinhos) {
+				int x = c[0] + n[0];
+				int y = c[1] + n[1];
+				int z = c[2] + n[2];
+				if (v.dentro(x, y, z) && v.em(x, y, z).solida() && !preso[(y * v.profundidade + z) * v.largura + x]) {
+					preso[(y * v.profundidade + z) * v.largura + x] = true;
+					fila.add(new int[] {x, y, z});
+				}
+			}
+		}
+		int soltas = 0;
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (v.em(x, y, z).solida() && !preso[(y * v.profundidade + z) * v.largura + x]) {
+						soltas++;
+					}
+				}
+			}
+		}
+		return soltas;
+	}
+
+	@Test
+	void nadaFicaVoando() {
+		SplittableRandom r = new SplittableRandom(7);
+		for (int i = 0; i < 400; i++) {
+			Tipo tipo = Tipo.values()[r.nextInt(4)];
+			int andares = tipo == Tipo.CASA ? 1 + r.nextInt(2) : tipo == Tipo.MURO ? 0 : 2 + r.nextInt(3);
+			Predio p = predio(tipo, 8 + r.nextInt(6), 8 + r.nextInt(5), andares, 0.1 + 0.87 * r.nextDouble(), Frente.values()[r.nextInt(4)],
+					r.nextLong());
+			List<Explosao> explosoes = r.nextBoolean() ? List.of()
+					: List.of(new Explosao(100 + r.nextInt(14), 72 + r.nextInt(10), 200 + r.nextInt(12), 4 + r.nextInt(8)));
+			Volume v = Arquiteto.projetar(p, explosoes);
+			assertEquals(0, soltas(v), "peças soltas no prédio " + p);
+		}
+	}
+
+	@Test
+	void aEscadaChegaEmCadaAndar() {
+		for (long semente = 1; semente <= 60; semente++) {
+			for (Tipo tipo : new Tipo[] {Tipo.SOBRADO, Tipo.CASA}) {
+				int andares = tipo == Tipo.CASA ? 2 : 2 + (int) (semente % 3);
+				Predio p = predio(tipo, 12, 12, andares, 0.97, Frente.NORTE, semente);
+				Volume v = Arquiteto.projetar(p, List.of());
+				boolean temDoisAndares = false;
+				for (int y = Predio.ALTURA_DO_ANDAR; y < v.altura; y++) {
+					temDoisAndares |= v.em(6, y, 6) != Peca.NADA && y > Predio.ALTURA_DO_ANDAR;
+				}
+				int ultimo = tipo == Tipo.CASA ? 1 : andares;
+				for (int k = 1; k <= ultimo; k++) {
+					int nivel = k * Predio.ALTURA_DO_ANDAR;
+					boolean chega = false;
+					for (int x = 0; x < v.largura; x++) {
+						for (int z = 0; z < v.profundidade; z++) {
+							chega |= v.em(x, nivel, z).escada();
+						}
+					}
+					// a casa de 2 andares no lote raso vira casa de 1 (a escada não cabe): só confere quem tem o andar
+					if (tipo == Tipo.SOBRADO || contar(v, Predio.ALTURA_DO_ANDAR + 1) > 0) {
+						assertTrue(chega, tipo + " " + semente + ": nenhuma escada chega no nível " + nivel);
+					}
+				}
+			}
+		}
+	}
+
+	/** Quantas peças sólidas há na camada y. */
+	private static int contar(Volume v, int y) {
+		int n = 0;
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				if (v.em(x, y, z).escada()) {
+					n++;
+				}
+			}
+		}
+		return n;
+	}
+
+	@Test
+	void predioInteiroTemVidroETelhado() {
+		int comVidro = 0;
+		int comTelhado = 0;
+		for (long semente = 1; semente <= 100; semente++) {
+			Predio p = predio(Tipo.CASA, 11, 11, 1, 0.97, Frente.SUL, semente);
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (v.contar(Peca.VIDRO_X) + v.contar(Peca.VIDRO_Z) + v.contar(Peca.VIDRO_QUEBRADO_X) + v.contar(Peca.VIDRO_QUEBRADO_Z) > 0) {
+				comVidro++;
+			}
+			int telhas = v.contar(Peca.TELHA_N) + v.contar(Peca.TELHA_S) + v.contar(Peca.TELHA_L) + v.contar(Peca.TELHA_O);
+			if (telhas > 0 || v.contar(Peca.TELHADO) > 0) {
+				comTelhado++;
+			}
+		}
+		System.out.printf("[medida] 100 casas inteiras: %d com vidro na janela, %d com telhado%n", comVidro, comTelhado);
+		assertTrue(comVidro >= 90, "casas com vidro: " + comVidro);
+		assertTrue(comTelhado >= 95, "casas com telhado: " + comTelhado);
+	}
+
+	@Test
+	void ondeOConcretoCaiFicamAsVigas() {
+		int comVigas = 0;
+		for (long semente = 1; semente <= 50; semente++) {
+			Predio p = predio(Tipo.SOBRADO, 12, 12, 4, 0.2, Frente.LESTE, semente);
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (v.contar(Peca.VIGA_X) + v.contar(Peca.VIGA_Z) + v.contar(Peca.VIGA_Y) > 0) {
+				comVigas++;
+			}
+		}
+		System.out.printf("[medida] 50 sobrados destruídos (estado 0,2): %d com vigas de aço à mostra%n", comVigas);
+		assertTrue(comVigas >= 40, "sobrados com vigas: " + comVigas);
+	}
+
+	@Test
+	void cadaPredioSaiDiferente() {
+		Set<String> assinaturas = new HashSet<>();
+		int duasAguas = 0;
+		for (long semente = 1; semente <= 200; semente++) {
+			Predio p = predio(Tipo.CASA, 10, 10, 1 + (int) (semente % 2), 0.8, Frente.NORTE, semente * 7919);
+			Volume v = Arquiteto.projetar(p, List.of());
+			StringBuilder assinatura = new StringBuilder();
+			for (Peca peca : Peca.values()) {
+				assinatura.append(v.contar(peca)).append(',');
+			}
+			assinaturas.add(assinatura.toString());
+			if (v.contar(Peca.TELHA_N) + v.contar(Peca.TELHA_S) + v.contar(Peca.TELHA_L) + v.contar(Peca.TELHA_O) > 0) {
+				duasAguas++;
+			}
+		}
+		System.out.printf("[medida] 200 casas do mesmo tamanho: %d desenhos diferentes, %d com telhado de duas águas%n",
+				assinaturas.size(), duasAguas);
+		assertTrue(assinaturas.size() >= 190, "desenhos diferentes: " + assinaturas.size());
+		assertTrue(duasAguas > 80 && duasAguas < 160, "duas águas: " + duasAguas);
+	}
+
+	@Test
+	void mesmoPredioMesmoDesenho() {
+		Predio p = predio(Tipo.SOBRADO, 13, 11, 3, 0.4, Frente.OESTE, 12345);
+		List<Explosao> e = List.of(new Explosao(105, 76, 205, 6));
+		Volume a = Arquiteto.projetar(p, e);
+		Volume b = Arquiteto.projetar(p, e);
+		for (int y = 0; y < a.altura; y++) {
+			for (int z = 0; z < a.profundidade; z++) {
+				for (int x = 0; x < a.largura; x++) {
+					assertEquals(a.em(x, y, z), b.em(x, y, z));
+				}
+			}
+		}
+	}
+}

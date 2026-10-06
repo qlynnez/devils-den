@@ -9,6 +9,8 @@ import com.devilsden.dev.mapa.AmostraBiomas;
 import com.devilsden.dev.mapa.MapaPlanta;
 import com.devilsden.dev.mapa.MapaPovoados;
 import com.devilsden.dev.mapa.TarefaMapa;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -124,6 +126,14 @@ public final class ComandosDev {
 								.then(Commands.argument("passo", IntegerArgumentType.integer(4, 256))
 										.then(Commands.argument("nome", StringArgumentType.word())
 												.executes(ComandosDev::povoados)))))
+				.then(Commands.literal("ir_predio")
+						.then(Commands.argument("tipo", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+										.then(Commands.argument("vista", StringArgumentType.word())
+												.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 100))
+														.then(Commands.argument("altura", IntegerArgumentType.integer(0, 100))
+																.then(Commands.argument("pitch", FloatArgumentType.floatArg(-90, 90))
+																		.executes(ComandosDev::irPredio))))))))
 				.then(Commands.literal("planta")
 						.then(Commands.argument("nome", StringArgumentType.word())
 								.executes(ComandosDev::planta)))
@@ -510,6 +520,66 @@ public final class ComandosDev {
 			fonte.sendFailure(Component.literal("[dd] mapa dos povoados falhou: " + e));
 			return 0;
 		}
+	}
+
+	/**
+	 * Põe a câmera num prédio da vila mais perto: o de número INDICE (0 é o mais perto) do TIPO (casa,
+	 * sobrado, esqueleto, muro). VISTA fora: na rua, DISTANCIA blocos à frente da fachada, olhando para
+	 * ela; VISTA dentro: no meio do térreo, olhando para o fundo. ALTURA conta a partir do piso.
+	 */
+	private static int irPredio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		Povoado vila = null;
+		for (Povoado no : rodovias.povoados().nosPerto(px, pz, 3)) {
+			if (no.tipo() == Povoados.Tipo.VILA && (vila == null || no.distancia(px, pz) < vila.distancia(px, pz))) {
+				vila = no;
+			}
+		}
+		if (vila == null) {
+			ctx.getSource().sendFailure(Component.literal("[dd] nenhuma vila por perto"));
+			return 0;
+		}
+		Predio.Tipo tipo;
+		try {
+			tipo = Predio.Tipo.valueOf(StringArgumentType.getString(ctx, "tipo").toUpperCase(java.util.Locale.ROOT));
+		} catch (IllegalArgumentException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: casa, sobrado, esqueleto, muro ou praca"));
+			return 0;
+		}
+		PlantaDaVila planta = rodovias.planta(vila);
+		java.util.List<Predio> doTipo = new java.util.ArrayList<>(planta.predios().stream().filter(p -> p.tipo() == tipo).toList());
+		doTipo.sort(java.util.Comparator.comparingDouble(p -> Math.hypot((p.x0() + p.x1()) / 2.0 - px, (p.z0() + p.z1()) / 2.0 - pz)));
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		if (doTipo.size() <= indice) {
+			ctx.getSource().sendFailure(Component.literal("[dd] a vila só tem " + doTipo.size() + " do tipo " + tipo));
+			return 0;
+		}
+		Predio p = doTipo.get(indice);
+		// a normal da fachada (para fora) e o meio dela
+		int nx = p.frente() == Predio.Frente.LESTE ? 1 : p.frente() == Predio.Frente.OESTE ? -1 : 0;
+		int nz = p.frente() == Predio.Frente.SUL ? 1 : p.frente() == Predio.Frente.NORTE ? -1 : 0;
+		double mx = (p.x0() + p.x1() + 1) / 2.0;
+		double mz = (p.z0() + p.z1() + 1) / 2.0;
+		double fx = nx > 0 ? p.x1() + 1 : nx < 0 ? p.x0() : mx;
+		double fz = nz > 0 ? p.z1() + 1 : nz < 0 ? p.z0() : mz;
+		boolean dentro = StringArgumentType.getString(ctx, "vista").equals("dentro");
+		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		double cx = dentro ? mx : fx + nx * distancia;
+		double cz = dentro ? mz : fz + nz * distancia;
+		// olhando para dentro do prédio (o contrário da normal); yaw 0 olha para +z
+		float yaw = (float) Math.toDegrees(Math.atan2(nx, -nz));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), cx, p.piso() + 1 + IntegerArgumentType.getInteger(ctx, "altura"), cz, yaw,
+				FloatArgumentType.getFloat(ctx, "pitch"));
+		String texto = String.format(java.util.Locale.ROOT, "[dd] %s %d de %d: lote (%d, %d) a (%d, %d), %d andar(es), estilo %s, estado %.2f, fachada %s",
+				tipo, indice, doTipo.size(), p.x0(), p.z0(), p.x1(), p.z1(), p.andares(), p.estilo(), p.estado(), p.frente());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	/** A planta da vila mais perto (MapaPlanta), sem gerar terreno. */

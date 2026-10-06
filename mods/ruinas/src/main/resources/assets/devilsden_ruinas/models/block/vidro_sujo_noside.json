@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "devilsden_ruinas:block/vidro_sujo",
+    "edge": "devilsden_ruinas:block/vidro_sujo_borda"
+  }
+}

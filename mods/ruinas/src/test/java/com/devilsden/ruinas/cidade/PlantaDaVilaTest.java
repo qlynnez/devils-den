@@ -11,13 +11,12 @@ import java.util.TreeMap;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.cidade.Predio.Tipo;
-import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
-/** A planta da vila e o estrago dos prédios conferem com a proposta do M3b (04/10/2026). */
+/** A planta da vila confere com a proposta do M3b (04/10/2026). O estrago dos prédios está no ArquitetoTest. */
 class PlantaDaVilaTest {
 	private static final Povoados POVOADOS = new Povoados(77, (x, z) -> false);
 	private static final double[] PESOS = {25, 25, 25, 25};
@@ -144,42 +143,5 @@ class PlantaDaVilaTest {
 			conferidos++;
 		}
 		assertTrue(conferidos > 10);
-	}
-
-	@Test
-	void paredeNuncaFicaPenduradaSobreAExplosao() {
-		Estrago estrago = new Estrago(new Desgaste(POVOADOS));
-		Predio p = new Predio(Tipo.SOBRADO, 0, 0, 13, 11, 4, 70, Predio.Estilo.CONCRETO, Predio.Frente.NORTE, 0.9, 5);
-		List<Explosao> explosoes = List.of(new Explosao(6, 76, 0, 6));
-		int cortadas = 0;
-		for (int x = p.x0(); x <= p.x1(); x++) {
-			for (int z = p.z0(); z <= p.z1(); z++) {
-				int h = estrago.alturaDaParede(p, x, z, explosoes);
-				Explosao e = explosoes.get(0);
-				double d = e.distancia(x, z);
-				double raioMinimo = e.raio() * 0.85;
-				if (d < raioMinimo) {
-					// a esfera pega a coluna: nada fica acima do ponto mais baixo dela
-					double baixo = e.y() - Math.sqrt(raioMinimo * raioMinimo - d * d) - p.piso();
-					assertTrue(h <= Math.max(0, baixo) + 1e-9, "parede de " + h + " acima do buraco em " + baixo);
-					cortadas++;
-				}
-				assertTrue(estrago.alturaDentro(p, x, z, explosoes) <= h || (x != p.x0() && x != p.x1() && z != p.z0() && z != p.z1()));
-			}
-		}
-		assertTrue(cortadas > 0);
-	}
-
-	@Test
-	void predioInteiroFicaQuaseTodoDePe() {
-		Estrago estrago = new Estrago(new Desgaste(POVOADOS));
-		Predio p = new Predio(Tipo.CASA, 0, 0, 9, 9, 2, 70, Predio.Estilo.REBOCO, Predio.Frente.SUL, 0.95, 9);
-		int soma = 0;
-		int colunas = 0;
-		for (int x = p.x0(); x <= p.x1(); x++) {
-			soma += estrago.alturaDaParede(p, x, p.z0(), List.of());
-			colunas++;
-		}
-		assertTrue(soma >= colunas * p.altura() * 0.85, "parede média de " + (double) soma / colunas + " em " + p.altura());
 	}
 }

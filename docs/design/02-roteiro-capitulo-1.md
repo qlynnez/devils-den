@@ -289,6 +289,24 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
   - **Sem bloco voando:** a parede só fica em pé onde a de baixo ficou; a laje, só onde há parede
     dos lados.
   - **O loot fica para o M3d** (os baús).
+- **M3b APROVADO pelo dono em 06/10/2026**: a quantidade, os prédios e os estilos de cada bioma. O
+  pedido seguinte está em [[01-capitulo-1-ambientacao]], "Depois do M3b: prédios de verdade".
+- **O M3c refeito em três passos (proposta do agente, 06/10/2026):**
+  - **M3c1 — Prédios completos e variados: feito em 06/10/2026, aguardando o dono.** Fotos:
+    `docs/design/fotos/m3c1/prancha-m3c1.png`. Medido: 200 casas do mesmo tamanho, 200 desenhos
+    diferentes; 400 prédios sorteados sem nenhuma peça solta; a escada chega em todos os andares.
+    O que foi feito:
+    - um gerador novo que desenha o prédio inteiro antes de pôr no mundo: paredes, lajes, telhado,
+      escada interna entre os andares, janelas com restos de vidro, porta;
+    - variedade de verdade: largura, altura, telhado (duas águas com telha, laje com mureta),
+      padrão de janelas, sacadas, chaminé, caixa d'água, ar-condicionado, muro com portão;
+    - o estrago: onde o concreto caiu, ficam as vigas de metal e os vergalhões; dentro, entulho;
+    - sem bloco voando: o que ficar solto depois do estrago cai e vira entulho no andar de baixo.
+  - **M3c2 — Os estabelecimentos:** posto de gasolina, loja de conveniência, mercado, farmácia,
+    hospital, delegacia, escola e shopping, mais igreja, corpo de bombeiros e galpão (proposta). Cada
+    um com a cara de verdade (o posto com cobertura e bombas; o hospital com a cruz vermelha; a
+    escola com a quadra), nas vilas, à beira das rodovias e soltos no meio do nada.
+  - **M3c3 — As metrópoles:** os prédios altos.
 
 ### Depois do M3 (ordem proposta; o dono confirma ao fim do M3)
 - **M4 — Carros abandonados:** modelos no Blockbench, animação de porta e porta-malas, loot ao

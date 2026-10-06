@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_post",
+  "textures": {
+    "pane": "devilsden_ruinas:block/grade_enferrujada",
+    "edge": "devilsden_ruinas:block/grade_enferrujada_borda"
+  }
+}

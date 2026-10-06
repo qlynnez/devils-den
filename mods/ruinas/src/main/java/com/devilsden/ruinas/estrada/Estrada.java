@@ -441,6 +441,16 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		}
 	}
 
+	/** O chão do bioma em pos (o do acostamento: areia queimada, cascalho, lama seca, terra grossa). */
+	public static Block chaoDoBioma(WorldGenLevel level, BlockPos pos) {
+		return Piso.de(level.getBiome(pos)).acostamento;
+	}
+
+	/** O que enche o aterro no bioma em pos. */
+	public static Block aterroDoBioma(WorldGenLevel level, BlockPos pos) {
+		return Piso.de(level.getBiome(pos)).aterro;
+	}
+
 	private static boolean daEstrada(BlockState s) {
 		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA);
 	}

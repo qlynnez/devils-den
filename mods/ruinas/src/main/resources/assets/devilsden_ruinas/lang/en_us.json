@@ -19,5 +19,16 @@
   "block.devilsden_ruinas.laje_de_entulho": "Rubble Slab",
   "block.devilsden_ruinas.vidro_quebrado": "Broken Glass Pane",
   "block.devilsden_ruinas.calcada": "Sidewalk",
-  "block.devilsden_ruinas.laje_de_calcada": "Sidewalk Slab"
+  "block.devilsden_ruinas.laje_de_calcada": "Sidewalk Slab",
+  "block.devilsden_ruinas.viga_de_metal": "Steel Beam",
+  "block.devilsden_ruinas.vergalhao": "Rebar",
+  "block.devilsden_ruinas.chapa_enferrujada": "Rusty Sheet Metal",
+  "block.devilsden_ruinas.grade_enferrujada": "Rusty Bars",
+  "block.devilsden_ruinas.vidro_sujo": "Dirty Glass Pane",
+  "block.devilsden_ruinas.telha": "Roof Tiles",
+  "block.devilsden_ruinas.escada_de_telha": "Roof Tile Stairs",
+  "block.devilsden_ruinas.laje_de_telha": "Roof Tile Slab",
+  "block.devilsden_ruinas.escada_de_concreto": "Concrete Stairs",
+  "block.devilsden_ruinas.escada_de_tabuas_mortas": "Dead Plank Stairs",
+  "block.devilsden_ruinas.ar_condicionado": "Air Conditioner"
 }

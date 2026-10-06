@@ -31,7 +31,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * - **Os prédios:** mais perto do centro, mais cheio e mais alto (sobrados); na borda, casas, muros
  *   e lotes vazios. O estilo sai dos pesos do bioma.
  * - **As explosões:** 2 + raio/40 esferas soltas pela vila, que arrancam pedaços dos prédios
- *   (Estrago) e espalham entulho.
+ *   (Arquiteto) e espalham entulho.
  */
 public final class PlantaDaVila implements Planta {
 	/** Meia largura da rua com a calçada: as colunas de -4 a +4 do meio da rua. */

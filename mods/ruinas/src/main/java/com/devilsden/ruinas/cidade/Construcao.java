@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
-import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.terra.BlocosTerra;
@@ -15,42 +15,46 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
- * Ergue os prédios das vilas e das ruínas (M3b), chunk a chunk, depois das estradas: cada chunk só
- * mexe nas próprias colunas, e a coluna sai igual seja qual for o chunk gerado primeiro, porque tudo
- * vem da ficha do prédio (Predio), das explosões da planta e do Estrago.
+ * Põe os prédios das vilas e das ruínas no mundo, chunk a chunk, depois das estradas. O prédio já vem
+ * desenhado inteiro, com o estrago (Arquiteto, guardado em Rodovias.volume); aqui só se escolhe o
+ * bloco de cada peça (pelo estilo e pelo bioma) e se escreve a parte que cai neste chunk. Assim a
+ * coluna de um chunk concorda com a do vizinho, seja qual for gerado primeiro.
  *
- * Em cada coluna de um prédio:
- * - a FUNDAÇÃO enche do chão até o piso (a encosta fica à mostra, como um muro de arrimo); acima do
- *   piso, sai o morro e a árvore;
- * - nas BORDAS, a parede, até onde o Estrago deixou: janelas (vazias ou de vidro quebrado), a porta
- *   na fachada, pilares de concreto nos cantos (e, no sobrado, a cada 4 blocos);
- * - por DENTRO, as lajes de cada andar e o telhado, com buracos, só até onde as paredes em volta
- *   ainda chegam; no térreo, entulho (mais onde o de cima caiu).
- * Fora dos prédios, em volta das explosões, o entulho espalhado no chão.
+ * Em cada coluna do lote:
+ * - a FUNDAÇÃO enche do chão até o piso (no prédio, com a base do estilo; no quintal, com o aterro
+ *   do bioma). Na encosta, fica à mostra, como um muro de arrimo;
+ * - acima do piso sai o morro e a árvore (com o "derrubar" das estradas);
+ * - o desenho, peça por peça.
+ * Fora dos lotes, em volta das explosões, o entulho espalhado no chão firme.
  */
 public final class Construcao {
 	private Construcao() {
 	}
 
 	/** Os blocos de cada estilo. */
-	private record Materiais(Block parede, Block paredeGasta, BlockState pilar, Block piso, Block laje, Block telhado, Block base) {
+	private record Materiais(BlockState parede, BlockState paredeGasta, BlockState pilar, BlockState piso, BlockState laje,
+			BlockState telhado, BlockState base, BlockState faixa, Block escada) {
 	}
 
 	private static Materiais materiais(Estilo estilo) {
 		BlockState concreto = BlocosRuinas.CONCRETO.defaultBlockState();
+		BlockState rachado = BlocosRuinas.CONCRETO_RACHADO.defaultBlockState();
+		BlockState tabuas = BlocosTerra.TABUAS_MORTAS.defaultBlockState();
 		return switch (estilo) {
-			case REBOCO -> new Materiais(BlocosRuinas.REBOCO, BlocosRuinas.REBOCO_RACHADO, concreto, BlocosRuinas.CONCRETO,
-					BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO_RACHADO);
-			case TIJOLO -> new Materiais(BlocosRuinas.TIJOLO_QUEIMADO, BlocosRuinas.REBOCO_RACHADO, concreto, BlocosTerra.TABUAS_MORTAS,
-					BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO_RACHADO, Blocks.COBBLESTONE);
-			case CONCRETO -> new Materiais(BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO_RACHADO, concreto, BlocosRuinas.CONCRETO,
-					BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO_RACHADO, BlocosRuinas.CONCRETO_RACHADO);
-			case MADEIRA -> new Materiais(BlocosTerra.TABUAS_MORTAS, BlocosTerra.TABUAS_MORTAS, BlocosTerra.TRONCO_MORTO.defaultBlockState(),
-					BlocosTerra.TABUAS_MORTAS, BlocosTerra.TABUAS_MORTAS, BlocosTerra.TABUAS_MORTAS, Blocks.COBBLESTONE);
+			case REBOCO -> new Materiais(BlocosRuinas.REBOCO.defaultBlockState(), BlocosRuinas.REBOCO_RACHADO.defaultBlockState(), concreto,
+					concreto, concreto, concreto, rachado, concreto, BlocosRuinas.ESCADA_DE_CONCRETO);
+			case TIJOLO -> new Materiais(BlocosRuinas.TIJOLO_QUEIMADO.defaultBlockState(), BlocosRuinas.REBOCO_RACHADO.defaultBlockState(),
+					concreto, tabuas, concreto, rachado, Blocks.COBBLESTONE.defaultBlockState(), concreto, BlocosRuinas.ESCADA_DE_TABUAS_MORTAS);
+			case CONCRETO -> new Materiais(concreto, rachado, concreto, concreto, concreto, rachado, rachado, rachado,
+					BlocosRuinas.ESCADA_DE_CONCRETO);
+			case MADEIRA -> new Materiais(tabuas, tabuas, BlocosTerra.TRONCO_MORTO.defaultBlockState(), tabuas, tabuas, tabuas,
+					Blocks.COBBLESTONE.defaultBlockState(), BlocosTerra.TRONCO_MORTO.defaultBlockState(), BlocosRuinas.ESCADA_DE_TABUAS_MORTAS);
 		};
 	}
 
@@ -60,7 +64,7 @@ public final class Construcao {
 		if (plantas.isEmpty()) {
 			return false;
 		}
-		Estrago estrago = new Estrago(rodovias.desgaste());
+		Desgaste desgaste = rodovias.desgaste();
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		boolean fez = false;
 		for (Planta planta : plantas) {
@@ -68,9 +72,13 @@ public final class Construcao {
 				if (!p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
 					continue;
 				}
+				Volume v = rodovias.volume(p, planta.explosoes());
+				// ⛑ 06/10/2026 — o esqueleto no estilo madeira saiu de tronco e tábua (rodada m3c1): a estrutura
+				// é sempre de concreto, seja qual for o estilo da vila
+				Materiais m = materiais(p.tipo() == Predio.Tipo.ESQUELETO ? Estilo.CONCRETO : p.estilo());
 				for (int x = Math.max(x0, p.x0()); x <= Math.min(x0 + 15, p.x1()); x++) {
 					for (int z = Math.max(z0, p.z0()); z <= Math.min(z0 + 15, p.z1()); z++) {
-						coluna(level, pos, x, z, p, planta.explosoes(), estrago);
+						coluna(level, pos, x, z, p, v, m);
 						fez = true;
 					}
 				}
@@ -78,168 +86,98 @@ public final class Construcao {
 		}
 		for (Planta planta : plantas) {
 			for (Explosao e : planta.explosoes()) {
-				fez |= entulhoEspalhado(level, pos, x0, z0, e, plantas, estrago);
+				fez |= entulhoEspalhado(level, pos, x0, z0, e, plantas, desgaste);
 			}
 		}
 		return fez;
 	}
 
-	// ------------------------------------------------------------------------------ uma coluna
-	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, List<Explosao> explosoes,
-			Estrago estrago) {
+	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, Volume v, Materiais m) {
+		int lx = x - p.x0();
+		int lz = z - p.z0();
 		int piso = p.piso();
 		int chao = Estrada.chao(level, pos, x, z);
-		Materiais m = materiais(p.estilo());
+		Peca embaixo = v.em(lx, 0, lz);
+		BlockState enchimento = embaixo == Peca.CHAO || embaixo == Peca.NADA ? Estrada.aterroDoBioma(level, pos.set(x, piso, z)).defaultBlockState()
+				: m.base;
 		for (int y = chao + 1; y < piso; y++) {
-			colocar(level, pos.set(x, y, z), m.base);
+			level.setBlock(pos.set(x, y, z), enchimento, 2);
 		}
 		Estrada.limparAcima(level, pos, x, piso + 1, z);
-		if (p.tipo() == Tipo.PRACA) {
-			double r = estrago.ruido(x, z, 2.0, 77);
-			colocar(level, pos.set(x, piso, z), r < 0.1 ? BlocosRuinas.ENTULHO : BlocosRuinas.CALCADA);
-			return;
-		}
-		boolean borda = x == p.x0() || x == p.x1() || z == p.z0() || z == p.z1();
-		colocar(level, pos.set(x, piso, z), borda ? m.base : m.piso);
-		switch (p.tipo()) {
-			case MURO -> muro(level, pos, x, z, p, m, borda, estrago);
-			case ESQUELETO -> esqueleto(level, pos, x, z, p, explosoes, borda, estrago);
-			default -> paredes(level, pos, x, z, p, explosoes, m, borda, estrago);
-		}
-	}
-
-	/** A casa e o sobrado: paredes com janelas e porta, lajes e telhado por dentro. */
-	private static void paredes(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, List<Explosao> explosoes,
-			Materiais m, boolean borda, Estrago estrago) {
-		int piso = p.piso();
-		if (!borda) {
-			dentro(level, pos, x, z, p, explosoes, m.laje, m.telhado, estrago);
-			return;
-		}
-		boolean ladoX = x == p.x0() || x == p.x1();
-		boolean ladoZ = z == p.z0() || z == p.z1();
-		boolean canto = ladoX && ladoZ;
-		int u = ladoX ? z - p.z0() : x - p.x0();
-		int h = estrago.alturaDaParede(p, x, z, explosoes);
-		BlockState vidro = BlocosRuinas.VIDRO_QUEBRADO.defaultBlockState();
-		vidro = ladoX ? vidro.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true)
-				: vidro.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true);
-		for (int k = 1; k <= h; k++) {
-			int y = piso + k;
-			int noAndar = k % Predio.ALTURA_DO_ANDAR;
-			if (!canto && porta(p, x, z, k)) {
+		BlockState chaoDoQuintal = Estrada.chaoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
+		for (int ly = 0; ly < v.altura; ly++) {
+			Peca peca = v.em(lx, ly, lz);
+			if (peca == Peca.NADA || peca == Peca.AR) {
 				continue;
 			}
-			if (!canto && noAndar != 0 && janela(p, u, noAndar)) {
-				if (k < h && estrago.dado(x, y, z, 72) < 0.3) {
-					level.setBlock(pos.set(x, y, z), vidro, 2);
-				}
-				continue;
-			}
-			boolean pilar = canto || noAndar == 0 || (p.tipo() == Tipo.SOBRADO && u % 4 == 0);
-			if (pilar) {
-				level.setBlock(pos.set(x, y, z), m.pilar, 2);
-			} else {
-				colocar(level, pos.set(x, y, z), estrago.ruido(x + y * 7, z, 3.0, 73) < 0.3 ? m.paredeGasta : m.parede);
-			}
+			level.setBlock(pos.set(x, piso + ly, z), bloco(peca, m, chaoDoQuintal), 2);
 		}
 	}
 
-	/** A estrutura de concreto: pilares nos cantos e a cada 4 blocos da borda, e as lajes. */
-	private static void esqueleto(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, List<Explosao> explosoes,
-			boolean borda, Estrago estrago) {
-		if (!borda) {
-			dentro(level, pos, x, z, p, explosoes, BlocosRuinas.CONCRETO, BlocosRuinas.CONCRETO_RACHADO, estrago);
-			return;
-		}
-		boolean ladoX = x == p.x0() || x == p.x1();
-		boolean ladoZ = z == p.z0() || z == p.z1();
-		int u = ladoX ? z - p.z0() : x - p.x0();
-		boolean pilar = (ladoX && ladoZ) || u % 4 == 0;
-		int h = estrago.alturaDaParede(p, x, z, explosoes);
-		for (int k = 1; k <= h; k++) {
-			if (pilar || k % Predio.ALTURA_DO_ANDAR == 0) {
-				colocar(level, pos.set(x, p.piso() + k, z), BlocosRuinas.CONCRETO);
-			}
-		}
-	}
-
-	/** O que sobrou de uma casa derrubada: o muro baixo, com falhas, e entulho dentro. */
-	private static void muro(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, Materiais m, boolean borda,
-			Estrago estrago) {
-		if (borda) {
-			if (estrago.ruido(x, z, 2.0, 76) >= 0.3) {
-				int altura = p.estado() > 0.5 ? 2 : 1;
-				for (int k = 1; k <= altura; k++) {
-					colocar(level, pos.set(x, p.piso() + k, z), estrago.dado(x, k, z, 79) < 0.3 ? m.paredeGasta : m.parede);
-				}
-			}
-			return;
-		}
-		double r = estrago.dado(x, 0, z, 75);
-		if (r < 0.3) {
-			colocar(level, pos.set(x, p.piso() + 1, z), r < 0.1 ? m.paredeGasta : BlocosRuinas.ENTULHO);
-			if (r < 0.08) {
-				colocar(level, pos.set(x, p.piso() + 2, z), BlocosRuinas.LAJE_DE_ENTULHO);
-			}
-		}
-	}
-
-	/** Por dentro: as lajes dos andares e o telhado (com buracos), até onde as paredes chegam; entulho no térreo. */
-	private static void dentro(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, List<Explosao> explosoes,
-			Block laje, Block telhado, Estrago estrago) {
-		int h = estrago.alturaDentro(p, x, z, explosoes);
-		for (int andar = 1; andar <= p.andares(); andar++) {
-			int nivel = andar * Predio.ALTURA_DO_ANDAR;
-			if (nivel > h) {
-				break;
-			}
-			if (estrago.ruido(x, z + nivel * 31, 2.5, 74) < 0.08 + 0.35 * (1 - p.estado())) {
-				continue;
-			}
-			colocar(level, pos.set(x, p.piso() + nivel, z), andar == p.andares() ? telhado : laje);
-		}
-		double caiu = 1 - (double) h / Math.max(1, p.altura());
-		double r = estrago.dado(x, 0, z, 75);
-		if (r < 0.1 + 0.5 * caiu) {
-			colocar(level, pos.set(x, p.piso() + 1, z), BlocosRuinas.ENTULHO);
-			if (r < 0.03 + 0.2 * caiu) {
-				colocar(level, pos.set(x, p.piso() + 2, z), BlocosRuinas.LAJE_DE_ENTULHO);
-			}
-		}
-	}
-
-	/** A porta: na fachada, no meio (2 de largura se a parede tiver 10 ou mais), no térreo. */
-	private static boolean porta(Predio p, int x, int z, int k) {
-		if (k > 2) {
-			return false;
-		}
-		boolean naFachada = switch (p.frente()) {
-			case OESTE -> x == p.x0();
-			case LESTE -> x == p.x1();
-			case NORTE -> z == p.z0();
-			case SUL -> z == p.z1();
+	/** O bloco do jogo de cada peça. */
+	private static BlockState bloco(Peca peca, Materiais m, BlockState chaoDoQuintal) {
+		return switch (peca) {
+			case CHAO -> chaoDoQuintal;
+			case PISO -> m.piso;
+			case LAJE, LAJE_VIGA_X, LAJE_VIGA_Z -> m.laje;
+			case TELHADO -> m.telhado;
+			case PAREDE -> m.parede;
+			case PAREDE_GASTA -> m.paredeGasta;
+			case BASE -> m.base;
+			case PILAR -> m.pilar;
+			case FAIXA -> m.faixa;
+			case CALCADA -> BlocosRuinas.CALCADA.defaultBlockState();
+			case VIDRO_X -> painel(BlocosRuinas.VIDRO_SUJO, true);
+			case VIDRO_Z -> painel(BlocosRuinas.VIDRO_SUJO, false);
+			case VIDRO_QUEBRADO_X -> painel(BlocosRuinas.VIDRO_QUEBRADO, true);
+			case VIDRO_QUEBRADO_Z -> painel(BlocosRuinas.VIDRO_QUEBRADO, false);
+			case GRADE_X -> painel(BlocosRuinas.GRADE_ENFERRUJADA, true);
+			case GRADE_Z -> painel(BlocosRuinas.GRADE_ENFERRUJADA, false);
+			case VIGA_X -> eixo(BlocosRuinas.VIGA_DE_METAL, Direction.Axis.X);
+			case VIGA_Y -> eixo(BlocosRuinas.VIGA_DE_METAL, Direction.Axis.Y);
+			case VIGA_Z -> eixo(BlocosRuinas.VIGA_DE_METAL, Direction.Axis.Z);
+			case VERGALHAO -> BlocosRuinas.VERGALHAO.defaultBlockState();
+			case ESCADA_N -> escada(m.escada, Direction.NORTH);
+			case ESCADA_L -> escada(m.escada, Direction.EAST);
+			case ESCADA_S -> escada(m.escada, Direction.SOUTH);
+			case ESCADA_O -> escada(m.escada, Direction.WEST);
+			case TELHA -> BlocosRuinas.TELHA.defaultBlockState();
+			case TELHA_N -> escada(BlocosRuinas.ESCADA_DE_TELHA, Direction.NORTH);
+			case TELHA_L -> escada(BlocosRuinas.ESCADA_DE_TELHA, Direction.EAST);
+			case TELHA_S -> escada(BlocosRuinas.ESCADA_DE_TELHA, Direction.SOUTH);
+			case TELHA_O -> escada(BlocosRuinas.ESCADA_DE_TELHA, Direction.WEST);
+			case TELHA_LAJE -> BlocosRuinas.LAJE_DE_TELHA.defaultBlockState();
+			case ENTULHO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case ENTULHO_LAJE -> BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState();
+			case CHAPA -> BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState();
+			case AR_CONDICIONADO -> BlocosRuinas.AR_CONDICIONADO.defaultBlockState();
+			case CHAMINE -> BlocosRuinas.TIJOLO_QUEIMADO.defaultBlockState();
+			case POSTE -> BlocosRuinas.POSTE.defaultBlockState();
+			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState();
+			case TRONCO -> BlocosTerra.TRONCO_MORTO.defaultBlockState();
+			default -> Blocks.AIR.defaultBlockState();
 		};
-		if (!naFachada) {
-			return false;
-		}
-		boolean frenteEmZ = p.frente() == Predio.Frente.OESTE || p.frente() == Predio.Frente.LESTE;
-		int comprimento = frenteEmZ ? p.z1() - p.z0() + 1 : p.x1() - p.x0() + 1;
-		int u = frenteEmZ ? z - p.z0() : x - p.x0();
-		return u == comprimento / 2 || (comprimento >= 10 && u == comprimento / 2 - 1);
 	}
 
-	/** A janela: na casa, uma de 1 bloco a cada 3; no sobrado, largas, entre os pilares, e mais altas. */
-	private static boolean janela(Predio p, int u, int noAndar) {
-		if (p.tipo() == Tipo.SOBRADO) {
-			return (noAndar == 2 || noAndar == 3) && u % 4 != 0;
-		}
-		return noAndar == 2 && u % 3 == 1;
+	/** Um painel (vidro, grade) ligado ao longo da parede: em X, de leste a oeste; em Z, de norte a sul. */
+	private static BlockState painel(Block bloco, boolean emX) {
+		BlockState estado = bloco.defaultBlockState();
+		return emX ? estado.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true)
+				: estado.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
 	}
 
-	/** O entulho que a explosão espalhou no chão em volta, fora dos prédios: mais perto, mais. */
+	private static BlockState eixo(Block bloco, Direction.Axis eixo) {
+		return bloco.defaultBlockState().setValue(RotatedPillarBlock.AXIS, eixo);
+	}
+
+	/** A escada que sobe para o lado 'para' (o degrau alto fica desse lado). */
+	private static BlockState escada(Block bloco, Direction para) {
+		return bloco.defaultBlockState().setValue(StairBlock.FACING, para);
+	}
+
+	/** O entulho que a explosão espalhou no chão em volta, fora dos lotes: mais perto, mais. */
 	private static boolean entulhoEspalhado(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Explosao e, List<Planta> plantas,
-			Estrago estrago) {
+			Desgaste desgaste) {
 		double alcance = e.raio() * 1.7;
 		int xa = Math.max(x0, (int) Math.floor(e.x() - alcance));
 		int xb = Math.min(x0 + 15, (int) Math.ceil(e.x() + alcance));
@@ -253,7 +191,7 @@ public final class Construcao {
 					continue;
 				}
 				double chance = 0.5 * Math.pow(1 - d / alcance, 2);
-				double r = estrago.dado(x, (int) e.y(), z, 78);
+				double r = desgaste.dado(x * 0x632BE59BL + z, (int) e.y(), 78);
 				if (r >= chance) {
 					continue;
 				}
@@ -261,7 +199,7 @@ public final class Construcao {
 				if (!level.getBlockState(pos.set(x, topo, z)).isFaceSturdy(level, pos, Direction.UP)) {
 					continue;
 				}
-				colocar(level, pos.set(x, topo + 1, z), r < chance * 0.5 ? BlocosRuinas.ENTULHO : BlocosRuinas.LAJE_DE_ENTULHO);
+				level.setBlock(pos.set(x, topo + 1, z), (r < chance * 0.5 ? BlocosRuinas.ENTULHO : BlocosRuinas.LAJE_DE_ENTULHO).defaultBlockState(), 2);
 				fez = true;
 			}
 		}
@@ -277,9 +215,5 @@ public final class Construcao {
 			}
 		}
 		return false;
-	}
-
-	private static void colocar(WorldGenLevel level, BlockPos pos, Block bloco) {
-		level.setBlock(pos, bloco.defaultBlockState(), 2);
 	}
 }

@@ -12,6 +12,8 @@
     "devilsden_ruinas:tijolo_queimado",
     "devilsden_ruinas:entulho",
     "devilsden_ruinas:calcada",
+    "devilsden_ruinas:chapa_enferrujada",
+    "devilsden_ruinas:telha",
     "devilsden_ruinas:asfalto_com_faixa",
     "devilsden_ruinas:laje_de_asfalto",
     "devilsden_ruinas:laje_de_asfalto_rachado",
@@ -19,8 +21,16 @@
     "devilsden_ruinas:laje_de_asfalto_empoeirado",
     "devilsden_ruinas:laje_de_entulho",
     "devilsden_ruinas:laje_de_calcada",
+    "devilsden_ruinas:laje_de_telha",
+    "devilsden_ruinas:escada_de_telha",
+    "devilsden_ruinas:escada_de_concreto",
+    "devilsden_ruinas:vidro_quebrado",
+    "devilsden_ruinas:vidro_sujo",
+    "devilsden_ruinas:grade_enferrujada",
     "devilsden_ruinas:poste",
+    "devilsden_ruinas:viga_de_metal",
+    "devilsden_ruinas:vergalhao",
     "devilsden_ruinas:luminaria",
-    "devilsden_ruinas:vidro_quebrado"
+    "devilsden_ruinas:ar_condicionado"
   ]
 }
