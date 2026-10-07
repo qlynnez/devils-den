@@ -1,45 +1,257 @@
 {
   "variants": {
-    "estado=inteira,facing=north,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre"
-    },
-    "estado=torta,facing=north,furada=false": [
+    "estado=inteira,facing=north,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras"
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1a"
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente"
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda"
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita"
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1b"
       }
     ],
-    "estado=caida,facing=north,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida"
-    },
-    "estado=inteira,facing=north,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_furada"
-    },
-    "estado=torta,facing=north,furada=true": [
+    "estado=torta,facing=north,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada"
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1a"
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada"
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1b"
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada"
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1a"
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada"
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1b"
       }
     ],
-    "estado=caida,facing=north,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida_furada"
-    },
+    "estado=caida,facing=north,ferrugem=1,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1b"
+      }
+    ],
+    "estado=inteira,facing=north,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2b"
+      }
+    ],
+    "estado=torta,facing=north,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2b"
+      }
+    ],
+    "estado=caida,facing=north,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2b"
+      }
+    ],
+    "estado=inteira,facing=north,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3b"
+      }
+    ],
+    "estado=torta,facing=north,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3b"
+      }
+    ],
+    "estado=caida,facing=north,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3b"
+      }
+    ],
+    "estado=inteira,facing=north,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1b"
+      }
+    ],
+    "estado=torta,facing=north,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1b"
+      }
+    ],
+    "estado=caida,facing=north,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1b"
+      }
+    ],
+    "estado=inteira,facing=north,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2b"
+      }
+    ],
+    "estado=torta,facing=north,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2b"
+      }
+    ],
+    "estado=caida,facing=north,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2b"
+      }
+    ],
+    "estado=inteira,facing=north,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3b"
+      }
+    ],
+    "estado=torta,facing=north,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3b"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3b"
+      }
+    ],
+    "estado=caida,facing=north,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3a"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3b"
+      }
+    ],
     "estado=toco,facing=north": [
       {
         "model": "devilsden_ruinas:block/placa_toco",
@@ -50,58 +262,330 @@
         "weight": 1
       }
     ],
-    "estado=inteira,facing=east,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre",
-      "y": 90
-    },
-    "estado=torta,facing=east,furada=false": [
+    "estado=inteira,facing=east,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1a",
         "y": 90
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente",
-        "y": 90
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda",
-        "y": 90
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1b",
         "y": 90
       }
     ],
-    "estado=caida,facing=east,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida",
-      "y": 90
-    },
-    "estado=inteira,facing=east,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_furada",
-      "y": 90
-    },
-    "estado=torta,facing=east,furada=true": [
+    "estado=torta,facing=east,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1a",
         "y": 90
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1b",
         "y": 90
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1a",
         "y": 90
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1b",
         "y": 90
       }
     ],
-    "estado=caida,facing=east,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida_furada",
-      "y": 90
-    },
+    "estado=caida,facing=east,ferrugem=1,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1b",
+        "y": 90
+      }
+    ],
+    "estado=inteira,facing=east,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=torta,facing=east,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=inteira,facing=east,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3b",
+        "y": 90
+      }
+    ],
+    "estado=torta,facing=east,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3b",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3b",
+        "y": 90
+      }
+    ],
+    "estado=inteira,facing=east,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1b",
+        "y": 90
+      }
+    ],
+    "estado=torta,facing=east,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1b",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1b",
+        "y": 90
+      }
+    ],
+    "estado=inteira,facing=east,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=torta,facing=east,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2b",
+        "y": 90
+      }
+    ],
+    "estado=inteira,facing=east,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3b",
+        "y": 90
+      }
+    ],
+    "estado=torta,facing=east,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3b",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3b",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3a",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3b",
+        "y": 90
+      }
+    ],
     "estado=toco,facing=east": [
       {
         "model": "devilsden_ruinas:block/placa_toco",
@@ -114,58 +598,330 @@
         "weight": 1
       }
     ],
-    "estado=inteira,facing=south,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre",
-      "y": 180
-    },
-    "estado=torta,facing=south,furada=false": [
+    "estado=inteira,facing=south,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1a",
         "y": 180
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente",
-        "y": 180
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda",
-        "y": 180
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1b",
         "y": 180
       }
     ],
-    "estado=caida,facing=south,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida",
-      "y": 180
-    },
-    "estado=inteira,facing=south,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_furada",
-      "y": 180
-    },
-    "estado=torta,facing=south,furada=true": [
+    "estado=torta,facing=south,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1a",
         "y": 180
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1b",
         "y": 180
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1a",
         "y": 180
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1b",
         "y": 180
       }
     ],
-    "estado=caida,facing=south,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida_furada",
-      "y": 180
-    },
+    "estado=caida,facing=south,ferrugem=1,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1b",
+        "y": 180
+      }
+    ],
+    "estado=inteira,facing=south,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=torta,facing=south,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=inteira,facing=south,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3b",
+        "y": 180
+      }
+    ],
+    "estado=torta,facing=south,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3b",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3b",
+        "y": 180
+      }
+    ],
+    "estado=inteira,facing=south,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1b",
+        "y": 180
+      }
+    ],
+    "estado=torta,facing=south,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1b",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1b",
+        "y": 180
+      }
+    ],
+    "estado=inteira,facing=south,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=torta,facing=south,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2b",
+        "y": 180
+      }
+    ],
+    "estado=inteira,facing=south,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3b",
+        "y": 180
+      }
+    ],
+    "estado=torta,facing=south,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3b",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3b",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3a",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3b",
+        "y": 180
+      }
+    ],
     "estado=toco,facing=south": [
       {
         "model": "devilsden_ruinas:block/placa_toco",
@@ -178,58 +934,330 @@
         "weight": 1
       }
     ],
-    "estado=inteira,facing=west,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre",
-      "y": 270
-    },
-    "estado=torta,facing=west,furada=false": [
+    "estado=inteira,facing=west,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1a",
         "y": 270
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente",
-        "y": 270
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda",
-        "y": 270
-      },
-      {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita",
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_1b",
         "y": 270
       }
     ],
-    "estado=caida,facing=west,furada=false": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida",
-      "y": 270
-    },
-    "estado=inteira,facing=west,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_furada",
-      "y": 270
-    },
-    "estado=torta,facing=west,furada=true": [
+    "estado=torta,facing=west,ferrugem=1,furada=false": [
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1a",
         "y": 270
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_1b",
         "y": 270
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1a",
         "y": 270
       },
       {
-        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada",
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_1b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_1b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_1b",
         "y": 270
       }
     ],
-    "estado=caida,facing=west,furada=true": {
-      "model": "devilsden_ruinas:block/placa_pedestre_caida_furada",
-      "y": 270
-    },
+    "estado=caida,facing=west,ferrugem=1,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_1b",
+        "y": 270
+      }
+    ],
+    "estado=inteira,facing=west,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=torta,facing=west,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,ferrugem=2,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=inteira,facing=west,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_ferrugem_3b",
+        "y": 270
+      }
+    ],
+    "estado=torta,facing=west,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_ferrugem_3b",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,ferrugem=3,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_ferrugem_3b",
+        "y": 270
+      }
+    ],
+    "estado=inteira,facing=west,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_1b",
+        "y": 270
+      }
+    ],
+    "estado=torta,facing=west,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_1b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_1b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_1b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_1b",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,ferrugem=1,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_1b",
+        "y": 270
+      }
+    ],
+    "estado=inteira,facing=west,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=torta,facing=west,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_2b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,ferrugem=2,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_2b",
+        "y": 270
+      }
+    ],
+    "estado=inteira,facing=west,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_furada_ferrugem_3b",
+        "y": 270
+      }
+    ],
+    "estado=torta,facing=west,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_tras_furada_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_frente_furada_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_esquerda_furada_ferrugem_3b",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_torta_direita_furada_ferrugem_3b",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,ferrugem=3,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3a",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pedestre_caida_furada_ferrugem_3b",
+        "y": 270
+      }
+    ],
     "estado=toco,facing=west": [
       {
         "model": "devilsden_ruinas:block/placa_toco",

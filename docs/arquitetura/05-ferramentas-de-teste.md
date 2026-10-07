@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
@@ -90,6 +90,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a-ajuste.txt | o ajuste do M4a inteiro, num mundo NOVO (teste_m4d): as fotos do m4a-ruas (o mobiliário) e as dos veículos: o batido torto na subida e o de lado, os tipos novos (o ônibus, o escolar, a polícia, a ambulância, o bombeiro, a picape dupla, os quatro caminhões, a moto e a bicicleta), os amassados (a frente na parede, na quina e na parede torta, a traseira, o engavetado, o teto, o lado, o raspado), as poses (capotado, de lado, na diagonal) e uma rua de cima; antes, as contagens em `saida/m4a_ajuste_carros_*` |
 | m4a-ajuste-retoques.txt | os retoques do m4a-ajuste, num mundo NOVO (teste_m4e): o cruzamento, a PARE com e sem a palavra lado a lado, o segundo abrigo, a PARE do fim da rodovia, a placa da vila, a subida, as formas dos amassados, de lado e na diagonal, o veículo na frente do prédio e a viatura |
 | m4a-ruas.txt | o ajuste do M4a, as ruas, num mundo NOVO (teste_m4c: o mobiliário só nasce no chunk gerado depois do mod; a vila e a metrópole do m4a-carros, por coordenada): a contagem do mobiliário em volta da metrópole e da vila; um cruzamento com semáforo de cima e de lado; o semáforo com braço, o torto, o amassado, o caído e o só estrutura; a faixa de pedestre; a PARE, e a PARE com a palavra ao lado (`/dd comparar_pare`); a de pedestres; dois abrigos de ônibus; a PARE onde a rodovia acaba na metrópole; a placa de ônibus da vila e a de atenção na rodovia |
+| m4a-placas.txt | as placas depois das respostas do dono de 07/10/2026, num mundo NOVO (teste_m4f): a PARE do mundo com STOP (duas), a PARE com STOP ao lado da sem palavra e o mostruário da ferrugem de cada tipo de placa (`/dd placas`), no alto |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -231,9 +232,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     placa e o semáforo olham para quem chega; o abrigo, para a rua; a faixa, para fora do cruzamento),
     tras, esquerda, direita, diagonal, diagonal_esquerda e cima. Procura a até 1.500 blocos e, se não
     achar o bastante, a até 4.000;
-  - `/dd comparar_pare INDICE`: ao lado da PARE inteira de número INDICE, 2 blocos mais perto do
-    cruzamento, põe a PARE com a palavra (placa_pare_escrita) e leva a câmera para a frente das duas: a
-    foto para o dono escolher. ⚠ Escreve no mundo de teste.
+  - `/dd comparar_pare INDICE`: ao lado da PARE inteira de número INDICE, põe a outra PARE (desde
+    07/10/2026 a do mundo é a escrita, com STOP; a outra é a sem palavra), com a mesma ferrugem e a mesma
+    furada, e leva a câmera para a frente das duas. ⚠ Escreve no mundo de teste;
+  - `/dd placas TIPO` (desde 07/10/2026): o mostruário da ferrugem das placas. Seis placas do TIPO (pare,
+    pare_escrita, pedestre, atencao, onibus), 8 blocos à frente, na altura de quem chamou, numa faixa de
+    calçada: da esquerda para a direita, a ferrugem 1, 2 e 3 e as mesmas furadas; a câmera fica de frente.
+    Chamado do alto, o fundo é o céu. ⚠ Escreve no mundo de teste.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

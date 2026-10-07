@@ -64,8 +64,8 @@ import net.minecraft.world.level.material.MapColor;
  *
  * Os do mobiliário das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): a FAIXA DE PEDESTRE (o
  * asfalto do bioma pintado), o SEMÁFORO apagado (a cabeça; o poste e o braço são o POSTE), o POSTE TORTO
- * e o POSTE CAÍDO (no chão), as PLACAS de PARE (sem palavra; a escrita fica à parte, para o dono
- * escolher), de PEDESTRES, de ATENÇÃO e de ÔNIBUS, e a COBERTURA e o BANCO do ponto de ônibus.
+ * e o POSTE CAÍDO (no chão), as PLACAS de PARE (a escrita, com STOP, vai para o mundo; a sem palavra
+ * fica para comparar), de PEDESTRES, de ATENÇÃO e de ÔNIBUS, e a COBERTURA e o BANCO do ponto de ônibus.
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -154,7 +154,7 @@ public final class BlocosRuinas {
 	public static final Block POSTE_TORTO = registrar("poste_torto", new PosteTorto(propriedadesDoPoste()));
 	public static final Block POSTE_CAIDO = registrar("poste_caido", new PosteCaido(propriedadesDoPoste()));
 	public static final Block PLACA_PARE = registrar("placa_pare", placa(MapColor.COLOR_RED));
-	/** A PARE com a palavra escrita: fora do mundo até o dono decidir (Sinalizacao.PARE_COM_PALAVRA). */
+	/** A PARE com a palavra escrita (STOP): a que vai para o mundo desde 07/10/2026 (Sinalizacao.PARE_COM_PALAVRA). */
 	public static final Block PLACA_PARE_ESCRITA = registrar("placa_pare_escrita", placa(MapColor.COLOR_RED));
 	public static final Block PLACA_PEDESTRE = registrar("placa_pedestre", placa(MapColor.COLOR_YELLOW));
 	public static final Block PLACA_ATENCAO = registrar("placa_atencao", placa(MapColor.QUARTZ));

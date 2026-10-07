@@ -1297,14 +1297,18 @@ def semaforo_anteparo():
     return _envelhecer(_escorrido(img, rng, 2, 0.8), rng, 0.05, 0.1)
 
 
-# As placas (RGBA: o contorno e' o alfa; o bloco fica na camada cutout). Cada uma tem a frente, o verso
-# (a chapa galvanizada, com o alfa ESPELHADO: a face sul ve a textura ao contrario da norte) e a furada
-# (ferrugem e furos de bala, com o verso dela).
+# As placas (RGBA: o contorno e' o alfa; o bloco fica na camada cutout). Cada uma tem a frente limpa (o
+# icone do item), o verso (a chapa galvanizada, com o alfa ESPELHADO: a face sul ve a textura ao contrario
+# da norte), a furada (os furos de bala, com o verso dela) e a ferrugem: 3 graus x 2 desenhos de mancha,
+# lisa e furada (_enferrujar).
 FONTE_3X5 = {
     "P": ["###", "#.#", "###", "#..", "#.."],
     "A": [".#.", "#.#", "###", "#.#", "#.#"],
     "R": ["##.", "#.#", "##.", "#.#", "#.#"],
     "E": ["###", "#..", "##.", "#..", "###"],
+    "S": ["###", "#..", "###", "..#", "###"],
+    "T": ["###", ".#.", ".#.", ".#.", ".#."],
+    "O": ["###", "#.#", "#.#", "#.#", "###"],
 }
 PEDESTRE = ["..##..", "..##..", ".####.", "#.##.#", "..##..", ".#..#.", ".#..#.", "#....#"]
 EXCLAMACAO = ["##", "##", "##", "##", "##", "..", "##"]
@@ -1340,69 +1344,89 @@ def _chapa_da_placa(semente, forma, fundo, anel):
     return img, borda, rng
 
 
-def _pintar(img, desenho, x0, y0, cor, rng):
+def _pintar(img, desenho, x0, y0, cor, rng, mascara=None):
+    """Pinta o desenho; marca na 'mascara' (se houver) os pixels pintados (a ferrugem poupa um pouco o desenho)."""
     for y, linha in enumerate(desenho):
         for x, ch in enumerate(linha):
             if ch == "#":
                 img[y0 + y, x0 + x, :3] = hexa(cor) + rng.uniform(-6, 6)
+                if mascara is not None:
+                    mascara[y0 + y, x0 + x] = True
 
 
 def placa_pare(texto=None):
-    """O octogono vermelho de borda branca. Sem texto (o padrao): so' o octogono, a regra "sem palavras,
-    sem pais" dos letreiros. Com texto: 'PARE' na fonte 3x5 (15 pixels de largura), que so' cabe com o
+    """O octogono vermelho de borda branca. Sem texto: so' o octogono, a regra "sem palavras, sem pais"
+    dos letreiros. Com texto: a palavra na fonte 3x5 (4 letras, 15 pixels de largura), que so' cabe com o
     anel branco aberto nas linhas do texto (previa 06/10/2026). As duas usam a mesma chapa (semente
-    9421): a placa_pare e a placa_pare_escrita so' diferem na palavra. O dono decide qual vai para o
-    mundo (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas)."""
+    9421): a placa_pare e a placa_pare_escrita so' diferem na palavra. A escrita leva STOP, em ingles: a
+    excecao que o dono aprovou em 07/10/2026 ("Voce pode escrever a palavra 'stop'; isso e' valido"), e e'
+    a que vai para o mundo (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas). Devolve a imagem e o desenho."""
     img, borda, rng = _chapa_da_placa(9421, "octogono", ["#80261F", "#8C2C24", "#98322A"], ["#B8B4AA", "#C2BEB4"])
+    desenho = np.zeros((N, N), bool)
     if texto:
         img[borda[:, :] & (np.arange(N)[:, None] >= 6) & (np.arange(N)[:, None] <= 10), :3] = hexa("#8C2C24")
         x = 1
         for letra in texto:
-            _pintar(img, FONTE_3X5[letra], x, 6, "#CCC8BE", rng)
+            _pintar(img, FONTE_3X5[letra], x, 6, "#CCC8BE", rng, desenho)
             x += 4
-    return _envelhecer(img, rng, 0.04, 0.12)
+    return _envelhecer(img, rng, 0.04, 0.12), desenho
 
 
 def placa_pedestre():
     """O losango amarelo de borda preta com a pessoa de frente (a de lado nao se le em 16 pixels)."""
     img, borda, rng = _chapa_da_placa(9422, "losango", ["#A8862C", "#B49034", "#BE9A3C"], ["#232120", "#2A2826"])
-    _pintar(img, PEDESTRE, 5, 4, "#1E1C1A", rng)
-    return _envelhecer(img, rng, 0.04, 0.15)
+    desenho = np.zeros((N, N), bool)
+    _pintar(img, PEDESTRE, 5, 4, "#1E1C1A", rng, desenho)
+    return _envelhecer(img, rng, 0.04, 0.15), desenho
 
 
 def placa_atencao():
     """O triangulo branco de borda vermelha com o '!' (o aviso geral, de qualquer pais)."""
     img, borda, rng = _chapa_da_placa(9423, "triangulo", ["#B4B0A6", "#BEBAB0", "#C8C4BA"], ["#8C2C24", "#962F27"])
-    _pintar(img, EXCLAMACAO, 7, 6, "#1E1C1A", rng)
-    return _envelhecer(img, rng, 0.04, 0.12)
+    desenho = np.zeros((N, N), bool)
+    _pintar(img, EXCLAMACAO, 7, 6, "#1E1C1A", rng, desenho)
+    return _envelhecer(img, rng, 0.04, 0.12), desenho
 
 
 def placa_onibus():
     """O retangulo azul (12 de largura) de borda branca com o onibus de frente."""
     img, borda, rng = _chapa_da_placa(9424, "retangulo", ["#24406A", "#2A4874", "#30507E"], ["#B0ACA2", "#B8B4AA"])
-    _pintar(img, ONIBUS, 4, 4, "#C8C4BA", rng)
-    return _envelhecer(img, rng, 0.04, 0.15)
+    desenho = np.zeros((N, N), bool)
+    _pintar(img, ONIBUS, 4, 4, "#C8C4BA", rng, desenho)
+    return _envelhecer(img, rng, 0.04, 0.15), desenho
 
 
-def _furada(frente, semente, furos=5):
-    """Ferrugem por cima da pintura e furos de bala: o pixel do furo fica transparente; em volta, o
-    metal cru e a ferrugem (a tinta saltou)."""
+def _furada(frente, desenho, semente, furos=5):
+    """Os furos de bala: o pixel do furo fica transparente; em volta, o metal cru e um pouco de ferrugem
+    (a tinta saltou). Os furos nao caem em cima do desenho (a palavra, o simbolo). ⛑ 07/10/2026: antes a
+    furada trazia tambem uma mancha de ferrugem; a ferrugem passou a ser a parte (_enferrujar, em graus),
+    e a furada ficou so' com os furos; e um furo na letra fazia STOP ler "UTS". O furo e o anel 3x3 em
+    volta ficam inteiros na chapa, e um furo nao encosta no anel do outro (⛑ 07/10/2026: sorteado em
+    qualquer pixel da chapa, o furo caia no contorno e virava um dente na silhueta, 3 dos 4 da de
+    onibus; e 3 furos colados liam como um rasgo). Placa pequena fica com menos de 'furos'."""
     rng = np.random.default_rng(semente)
     img = frente.copy()
-    fora = img[..., 3] > 0
-    mancha = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N))) > 0.66
-    tons = paleta(normalizar(rng.random((N, N))), ["#5E3A24", "#74462A", "#8A5530"])
-    img[mancha & fora, :3] = img[mancha & fora, :3] * 0.35 + tons[mancha & fora] * 0.65
-    ys, xs = np.nonzero(fora)
+
+    def vizinhos(m):  # a mascara deslocada para os 9 pixels do anel 3x3 (fora da imagem conta como vazio)
+        p = np.pad(m, 1)
+        return [p[1 + dy:N + 1 + dy, 1 + dx:N + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+
+    dentro = np.all(vizinhos(img[..., 3] > 0), axis=0)
+    livre = dentro & ~np.any(vizinhos(desenho), axis=0)
+    if not livre.any():  # a chapa toda desenhada: o anel pode encostar no desenho, o furo nao
+        livre = dentro & ~desenho
     for _ in range(furos):
+        ys, xs = np.nonzero(livre)
+        if len(ys) == 0:
+            break
         i = int(rng.integers(0, len(ys)))
         y, x = int(ys[i]), int(xs[i])
-        if 1 <= x <= N - 2 and 1 <= y <= N - 2:
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    if img[y + dy, x + dx, 3] > 0:
-                        img[y + dy, x + dx, :3] = hexa("#8E9092") if (dx + dy) % 2 else hexa("#6E4A30")
-            img[y, x, 3] = 0
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if img[y + dy, x + dx, 3] > 0:
+                    img[y + dy, x + dx, :3] = hexa("#8E9092") if (dx + dy) % 2 else hexa("#6E4A30")
+        img[y, x, 3] = 0
+        livre[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = False
     return _envelhecer(img, rng, 0.05, 0.2)
 
 
@@ -1424,22 +1448,88 @@ def haste_de_placa():
     return _ferrugem(img, rng, 0.74, ("#6B412A", "#7C4D2E", "#8E5A34"))
 
 
-PLACAS = {  # tipo -> (gerador da frente, semente da furada, semente do verso)
-    "pare": (placa_pare, 9425, 9435),
-    "pare_escrita": (lambda: placa_pare("PARE"), 9429, 9439),
-    "pedestre": (placa_pedestre, 9426, 9436),
-    "atencao": (placa_atencao, 9427, 9437),
-    "onibus": (placa_onibus, 9428, 9438),
+# A ferrugem das placas (o dono, 07/10/2026: "aplique a mesma logica do efeito de ferrugem em todas as
+# placas, da mesma forma que temos nos veiculos"): a dos carros (lab/gera_carros.py, propensao) numa chapa
+# de 16x16. Toda placa tem alguma (o grau sai da conta, no mod: 1 em 35%, 2 em 40%, 3 em 25%); os graus
+# sao cumulativos (o 2 contem o 1), comecam pelo contorno e por baixo e, do 2 para cima, escorrem. Dois
+# desenhos de mancha por grau (o blockstate sorteia pela posicao): duas placas do mesmo grau nao ficam
+# iguais (nada-com-cara-de-padrao). O desenho (a palavra, o simbolo) enferruja menos: STOP se le no 3.
+FERRUGEM_CLARA = np.array([156, 84, 36], float)
+FERRUGEM_ESCURA = np.array([78, 40, 22], float)
+COBERTURA_DA_FERRUGEM = (0.10, 0.24, 0.42)   # a fracao da chapa com ferrugem em cada grau (proposta do agente)
+ESCORRIDOS_DA_FERRUGEM = (0, 2, 4)           # quantos escorridos em cada grau
+VARIANTES_DA_FERRUGEM = "ab"
+
+
+def _encolher(m):
+    """A mascara sem o anel de fora (vizinhanca de 4; fora da imagem conta como vazio)."""
+    p = np.pad(m, 1)
+    return p[1:-1, 1:-1] & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+
+
+def _enferrujar(base, forma, desenho, grau, semente):
+    """A placa 'base' (a lisa ou a furada) com a ferrugem do 'grau' (1 a 3), no desenho de mancha da
+    'semente'. A mancha so' depende da forma e da semente: a lisa e a furada do mesmo grau e desenho tem a
+    mesma ferrugem, e o grau de cima contem a do de baixo."""
+    rng = np.random.default_rng(semente)
+    yy, xx = np.mgrid[0:N, 0:N]
+    # onde enferruja primeiro: manchas largas e finas, o contorno (2 aneis) e a parte de baixo
+    p = 0.50 * normalizar(ruido(rng, 4)) + 0.22 * normalizar(ruido(rng, 8)) + 0.28 * rng.random((N, N))
+    anel1 = forma & ~_encolher(forma)
+    anel2 = _encolher(forma) & ~_encolher(_encolher(forma))
+    p = p + 0.24 * anel1 + 0.09 * anel2 + 0.32 * ((yy + 0.5) / N) ** 2
+    tremor = rng.random((N, N, 1)) * 24 - 12
+    # os escorridos: de um ponto enferrujado da metade de cima, para baixo (os primeiros valem no grau 2)
+    candidatos = np.argwhere(forma & (yy < N * 0.6) & (p > np.quantile(p[forma], 0.6)))
+    escorridos = []
+    for _ in range(ESCORRIDOS_DA_FERRUGEM[-1]):
+        y0, x0 = candidatos[int(rng.integers(len(candidatos)))]
+        escorridos.append((int(x0), int(y0), int(rng.integers(3, 7))))
+    limite = np.quantile(p[forma], 1 - COBERTURA_DA_FERRUGEM[grau - 1])
+    fundo = np.clip((p - limite) / 0.12, 0, 1)[..., None]
+    cor = FERRUGEM_CLARA * (1 - fundo) + FERRUGEM_ESCURA * fundo + tremor
+    mistura = (0.75 + 0.25 * fundo[..., 0]) * (p > limite)
+    # em volta da mancha, a tinta descascando: mais clara, puxando para o metal (o contraste em qualquer cor)
+    descascado = forma & ~desenho & (p <= limite) & (p > limite - 0.05)
+    cor[descascado] = hexa("#9A9690") + tremor[descascado]
+    mistura[descascado] = 0.45
+    for x0, y0, comprimento in escorridos[: ESCORRIDOS_DA_FERRUGEM[grau - 1]]:
+        comprimento += 2 * (grau - 2)
+        for i, y in enumerate(range(y0, min(N, y0 + comprimento))):
+            if (mistura[y, x0] < 0.7 or descascado[y, x0]) and not desenho[y, x0]:
+                cor[y, x0] = (FERRUGEM_CLARA + FERRUGEM_ESCURA) / 2 + tremor[y, x0]
+                mistura[y, x0] = 0.85 - 0.45 * i / max(1, comprimento - 1)
+    # o desenho (a palavra, o simbolo) enferruja pouco, para ainda se ler no grau 3 (⛑ 07/10/2026: com
+    # 0,4, o P de STOP, na borda, sumia na ferrugem do contorno e a placa lia "STOI")
+    mistura = np.where(desenho, np.minimum(mistura, 0.25), mistura) * forma
+    img = base.copy()
+    img[..., :3] = img[..., :3] * (1 - mistura[..., None]) + cor * mistura[..., None]
+    return img
+
+
+PLACAS = {  # tipo -> (gerador da frente, semente da furada, semente do verso, semente da ferrugem)
+    "pare": (placa_pare, 9425, 9435, 9451),
+    "pare_escrita": (lambda: placa_pare("STOP"), 9429, 9439, 9451),
+    "pedestre": (placa_pedestre, 9426, 9436, 9452),
+    "atencao": (placa_atencao, 9427, 9437, 9453),
+    "onibus": (placa_onibus, 9428, 9438, 9454),
 }
 
 
 def _texturas_das_placas():
+    """Por tipo: a frente limpa (o icone do item), o verso, o verso da furada e a frente de cada ferrugem
+    (placa_TIPO[_furada]_ferrugem_GRAU[a|b]): 3 graus x 2 desenhos, lisa e furada."""
     feitas = []
-    for tipo, (gerar, s_furo, s_verso) in PLACAS.items():
-        frente = gerar()
-        furada = _furada(frente, s_furo)
+    for tipo, (gerar, s_furo, s_verso, s_ferrugem) in PLACAS.items():
+        frente, desenho = gerar()
+        forma = frente[..., 3] > 0
+        furada = _furada(frente, desenho, s_furo)
         feitas += [(f"placa_{tipo}", frente), (f"placa_{tipo}_verso", _verso(frente, s_verso)),
-                   (f"placa_{tipo}_furada", furada), (f"placa_{tipo}_furada_verso", _verso(furada, s_verso))]
+                   (f"placa_{tipo}_furada_verso", _verso(furada, s_verso))]
+        for fim, base in (("", frente), ("_furada", furada)):
+            for grau in (1, 2, 3):
+                for i, v in enumerate(VARIANTES_DA_FERRUGEM):
+                    feitas.append((f"placa_{tipo}{fim}_ferrugem_{grau}{v}", _enferrujar(base, forma, desenho, grau, s_ferrugem + 10 * i)))
     return feitas
 
 

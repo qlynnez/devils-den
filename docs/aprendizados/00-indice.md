@@ -34,7 +34,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[quem-corta-o-terreno-derruba-a-arvore]] | feature que corta o terreno derruba a árvore inteira (os troncos encostados), senão o galho de fora fica voando | ÚTIL | jogo |
 | [[o-que-ficou-solto-desaba]] | desenhe a estrutura inteira, estrague, e no fim derrube o que ficou sem ligação com o chão (busca pelas seis faces); parte vira entulho embaixo | FORTE | jogo |
 | [[a-faixa-que-sobra-mostra-o-morro]] | a faixa entre a rua e o lote que nenhum prédio cobre fica com o chão natural e o talude da rua: no morro, vira monte; encolha o lote só onde a faixa é plana e, na cidade grande, aplaine o chão antes | FORTE | jogo |
-| [[o-icone-pequeno-engana]] | o desenho de 12 pixels lê como outra coisa (o livro virou "88", a sacola virou cadeado): silhueta simples e conferir na prévia ampliada | ÚTIL | jogo |
+| [[o-icone-pequeno-engana]] | o desenho de 12 pixels lê como outra coisa (o livro virou "88", a sacola virou cadeado; a ferrugem e o furo na letra fizeram STOP ler "STOI"): silhueta simples, proteger o desenho e conferir na prévia ampliada | ÚTIL | jogo |
 | [[a-ligacao-termina-na-primeira-rua]] | a ligação entre povoados desenhada de centro a centro corta a cidade grande: termine-a na primeira rua, vindo de fora, com a rua presa na altura dela | ÚTIL | jogo |
 | [[o-detalhe-de-todos-vira-padrao]] | o detalhe que todos de um tipo têm, no mesmo lugar, vira padrão visível: faça dele uma chance por objeto, com lugar e tamanho sorteados, e meça a variedade | FORTE | jogo |
 | [[o-modelo-invertido-inverte-a-rotacao]] | no modelo de entidade (X e Y invertidos, como os mobs), a rotação das partes também inverte, e o cubo girado vira uma sub-parte: faça a conta da ponta e confira a peça aberta numa foto | ÚTIL | jogo |

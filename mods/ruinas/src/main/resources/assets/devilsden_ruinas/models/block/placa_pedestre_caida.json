@@ -1,7 +1,0 @@
-{
-  "parent": "devilsden_ruinas:block/molde_placa_caida",
-  "textures": {
-    "frente": "devilsden_ruinas:block/placa_pedestre",
-    "verso": "devilsden_ruinas:block/placa_pedestre_verso"
-  }
-}

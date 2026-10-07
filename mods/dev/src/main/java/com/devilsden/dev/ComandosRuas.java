@@ -14,6 +14,8 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.DevilsDenRuinas;
+import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.estrada.Sinalizacao.Objeto;
@@ -27,9 +29,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -41,9 +45,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *                                            saida/NOME/mobiliario.json: por tipo e por estado
  * /dd ir_rua TIPO INDICE VISTA DIST ALT      a câmera a DIST blocos da peça (a INDICE-ésima mais perto do TIPO),
  *                                            ALT blocos acima do pé dela, olhando para ela
- * /dd comparar_pare INDICE                   ao lado da INDICE-ésima PARE inteira mais perto, põe a PARE com a palavra
- *                                            (placa_pare_escrita), 2 blocos mais perto do cruzamento, e leva a câmera
- *                                            para a frente das duas: a foto para o dono escolher (PARE_COM_PALAVRA)
+ * /dd comparar_pare INDICE                   ao lado da INDICE-ésima PARE inteira mais perto, põe a outra PARE (a do
+ *                                            mundo é a escrita, STOP, desde 07/10/2026; a outra, a sem palavra), com a
+ *                                            mesma ferrugem, e leva a câmera para a frente das duas
+ * /dd placas TIPO                            o mostruário da ferrugem: 6 placas do TIPO (ferrugem 1, 2, 3 e as mesmas
+ *                                            furadas) 8 blocos à frente, e a câmera de frente para elas
  * </pre>
  * TIPO: semaforo (um poste), semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado),
  * semaforo_amassado, semaforo_estrutura (só a estrutura de ferro), semaforo_braco (com o braço sobre a rua),
@@ -176,8 +182,9 @@ final class ComandosRuas {
 	}
 
 	/**
-	 * A PARE com a palavra ao lado da sem palavra, para a foto (o dono decide qual vai para o mundo). Escreve
-	 * no mundo de teste: a placa escrita, e o concreto debaixo dela se o chão for a laje da calçada.
+	 * A outra PARE ao lado da que está no mundo, para a foto: desde 07/10/2026 a do mundo é a escrita (STOP,
+	 * Sinalizacao.PARE_COM_PALAVRA), e a outra é a sem palavra; com a mesma ferrugem e a mesma furada. Escreve
+	 * no mundo de teste: a placa, e o concreto debaixo dela se o chão for a laje da calçada.
 	 */
 	static int compararPare(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
@@ -215,8 +222,14 @@ final class ComandosRuas {
 			level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 3);
 		}
 		level.setBlock(pos.set(x, topo + 1, z), Blocks.AIR.defaultBlockState(), 3);
-		level.setBlock(pos.set(x, topo + 2, z), BlocosRuinas.PLACA_PARE_ESCRITA.defaultBlockState()
-				.setValue(HorizontalDirectionalBlock.FACING, Direction.from2DDataValue((o.rumo() + 2) & 3)), 3);
+		// a mesma ferrugem e a mesma furada da do mundo (o bloco da placa inteira, um acima do pé)
+		Sinalizacao.Bloco daPlaca = o.blocos().stream().filter(b -> b.coisa().placa() && b.estado() == Sinalizacao.PLACA_INTEIRA).findFirst()
+				.orElse(null);
+		Block outra = Sinalizacao.PARE_COM_PALAVRA ? BlocosRuinas.PLACA_PARE : BlocosRuinas.PLACA_PARE_ESCRITA;
+		level.setBlock(pos.set(x, topo + 2, z), outra.defaultBlockState()
+				.setValue(HorizontalDirectionalBlock.FACING, Direction.from2DDataValue((o.rumo() + 2) & 3))
+				.setValue(Placa.FERRUGEM, daPlaca == null ? 1 : Math.max(1, Math.min(3, daPlaca.ferrugem())))
+				.setValue(Placa.FURADA, daPlaca != null && daPlaca.marca()), 3);
 		// a câmera na frente das duas, olhando para o meio delas
 		double meioX = (o.x() + x) / 2.0 + 0.5;
 		double meioZ = (o.z() + z) / 2.0 + 0.5;
@@ -227,7 +240,58 @@ final class ComandosRuas {
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(level, camX, camY, camZ, yaw, (float) Math.toDegrees(Math.atan2(camY + 1.62 - (o.y() + 2.5), 6)));
-		String texto = String.format(Locale.ROOT, "[dd] PARE sem palavra em (%d, %d, %d) e a escrita em (%d, %d, %d)", o.x(), o.y(), o.z(), x, topo + 1, z);
+		String texto = String.format(Locale.ROOT, "[dd] PARE %s em (%d, %d, %d) e a %s em (%d, %d, %d), ferrugem %d%s",
+				Sinalizacao.PARE_COM_PALAVRA ? "escrita" : "sem palavra", o.x(), o.y(), o.z(), Sinalizacao.PARE_COM_PALAVRA ? "sem palavra" : "escrita",
+				x, topo + 1, z, daPlaca == null ? 1 : daPlaca.ferrugem(), daPlaca != null && daPlaca.marca() ? ", furada" : "");
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * O mostruário da ferrugem das placas (pedido do dono de 07/10/2026): 6 placas do TIPO (pare,
+	 * pare_escrita, pedestre, atencao, onibus) em fileira, 8 blocos na frente de quem chamou, de 2 em 2
+	 * blocos, da esquerda para a direita: a ferrugem 1, 2 e 3 e, depois, as mesmas furadas. Ficam na altura
+	 * de quem chamou, numa faixa de calçada (chamado do alto, o fundo é o céu, sem prédio na frente); a câmera
+	 * fica de frente para elas. O desenho da mancha (2 por grau) é o que o blockstate sorteia pela posição.
+	 * ⚠ Escreve no mundo de teste.
+	 */
+	static int placas(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		String tipo = StringArgumentType.getString(ctx, "tipo");
+		Block bloco = BuiltInRegistries.BLOCK.get(DevilsDenRuinas.id("placa_" + tipo));
+		if (!(bloco instanceof Placa)) {
+			ctx.getSource().sendFailure(Component.literal("[dd] tipo de placa desconhecido: " + tipo + " (pare, pare_escrita, pedestre, atencao, onibus)"));
+			return 0;
+		}
+		Direction olhar = jogador.getDirection();
+		int fx = olhar.getStepX();
+		int fz = olhar.getStepZ();
+		int px = jogador.getBlockX();
+		int py = jogador.getBlockY();
+		int pz = jogador.getBlockZ();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		// à direita de quem olha para (fx, fz) fica (-fz, fx); a faixa de calçada vai de -6 a 6
+		for (int lado = -6; lado <= 6; lado++) {
+			for (int fundo = 7; fundo <= 9; fundo++) {
+				level.setBlock(pos.set(px + fx * fundo - fz * lado, py - 1, pz + fz * fundo + fx * lado), BlocosRuinas.CALCADA.defaultBlockState(), 3);
+			}
+		}
+		for (int i = 0; i < 6; i++) {
+			int lado = (i - 3) * 2 + 1;
+			int x = px + fx * 8 - fz * lado;
+			int z = pz + fz * 8 + fx * lado;
+			level.setBlock(pos.set(x, py, z), Blocks.AIR.defaultBlockState(), 3);
+			level.setBlock(pos.set(x, py + 1, z), bloco.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, olhar.getOpposite())
+					.setValue(Placa.FERRUGEM, 1 + i % 3).setValue(Placa.FURADA, i >= 3), 3);
+		}
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		// os olhos (1,62 acima dos pés) quase na altura do meio da chapa (2,5 acima da calçada)
+		jogador.teleportTo(level, px + 0.5, py + 0.4, pz + 0.5, olhar.toYRot(), -3.0F);
+		String texto = String.format(Locale.ROOT, "[dd] mostruário da placa_%s em (%d, %d, %d): ferrugem 1, 2 e 3, e furada 1, 2 e 3", tipo,
+				px + fx * 8, py, pz + fz * 8);
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;

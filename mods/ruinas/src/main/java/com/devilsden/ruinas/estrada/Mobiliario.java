@@ -3,6 +3,7 @@ package com.devilsden.ruinas.estrada;
 import java.util.List;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Cobertura;
@@ -19,6 +20,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -214,7 +217,7 @@ public final class Mobiliario {
 			case POSTE_CAIDO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, eixo(b.rumo()));
 			case PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS -> placa(b.coisa()).defaultBlockState()
 					.setValue(HorizontalDirectionalBlock.FACING, frente).setValue(Placa.ESTADO, Placa.Estado.values()[b.estado()])
-					.setValue(Placa.FURADA, b.marca());
+					.setValue(Placa.FURADA, b.marca()).setValue(Placa.FERRUGEM, Mth.clamp(b.ferrugem(), 1, 3));
 			case COBERTURA -> BlocosRuinas.COBERTURA_DO_PONTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(Cobertura.ESTADO, Cobertura.Estado.values()[b.estado()]).setValue(Cobertura.FRENTE, b.marca());
 			case BANCO -> BlocosRuinas.BANCO_DO_PONTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
@@ -225,14 +228,12 @@ public final class Mobiliario {
 		};
 	}
 
-	/** O bloco de cada placa; a PARE escrita só se o dono decidir (Sinalizacao.PARE_COM_PALAVRA). */
+	/**
+	 * O bloco de cada placa, pelo nome que a conta dá (Sinalizacao.blocoDaPlaca: a PARE é a escrita, com
+	 * STOP, desde 07/10/2026; o PlacasTest confere que cada nome tem o blockstate).
+	 */
 	private static Block placa(Coisa coisa) {
-		return switch (coisa) {
-			case PLACA_PEDESTRE -> BlocosRuinas.PLACA_PEDESTRE;
-			case PLACA_ATENCAO -> BlocosRuinas.PLACA_ATENCAO;
-			case PLACA_ONIBUS -> BlocosRuinas.PLACA_ONIBUS;
-			default -> Sinalizacao.PARE_COM_PALAVRA ? BlocosRuinas.PLACA_PARE_ESCRITA : BlocosRuinas.PLACA_PARE;
-		};
+		return BuiltInRegistries.BLOCK.get(DevilsDenRuinas.id(Sinalizacao.blocoDaPlaca(coisa)));
 	}
 
 	/** O vidro ligado ao longo do fundo do abrigo: em X, de leste a oeste; em Z, de norte a sul (como o Construcao.painel). */

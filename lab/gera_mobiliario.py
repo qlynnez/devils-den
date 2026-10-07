@@ -240,9 +240,13 @@ def postes():
 
 
 # ======================================================================================= as placas
-# a PARE sem palavra (placa_pare) e a escrita (placa_pare_escrita): o dono decide qual vai para o mundo
-# (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco
+# a PARE sem palavra (placa_pare) e a escrita (placa_pare_escrita, com STOP): a escrita vai para o mundo
+# desde 07/10/2026 (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco
 TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus")
+# a ferrugem (o dono, 07/10/2026: a mesma dos veiculos em todas as placas): o grau e' a propriedade do bloco
+# (a conta decide); os 2 desenhos de mancha de cada grau, o blockstate sorteia pela posicao
+GRAUS_DE_FERRUGEM = (1, 2, 3)
+DESENHOS_DA_FERRUGEM = "ab"
 
 
 def _haste(de_y, ate_y):
@@ -292,18 +296,25 @@ def placas():
                                 "elements": girar(toco, [8, 0, 9], "x", 22.5)})
     for tipo in TIPOS_DE_PLACA:
         nome = f"placa_{tipo}"
+        # um modelo por forma (inteira, 4 tortas, caida), furada, grau e desenho: placa_TIPO[_FORMA][_furada]_ferrugem_GRAU[a|b]
         for furada, fim in (("false", ""), ("true", "_furada")):
-            t = {"frente": f"placa_{tipo}{fim}", "verso": f"placa_{tipo}{fim}_verso"}
-            modelo(f"{nome}{fim}", filho("molde_placa_inteira", **t))
-            for torta in TORTAS:
-                modelo(f"{nome}_torta_{torta}{fim}", filho(f"molde_placa_torta_{torta}", **t))
-            modelo(f"{nome}_caida{fim}", filho("molde_placa_caida", **t))
+            for grau in GRAUS_DE_FERRUGEM:
+                for d in DESENHOS_DA_FERRUGEM:
+                    ferr = f"_ferrugem_{grau}{d}"
+                    t = {"frente": f"placa_{tipo}{fim}{ferr}", "verso": f"placa_{tipo}{fim}_verso"}
+                    modelo(f"{nome}{fim}{ferr}", filho("molde_placa_inteira", **t))
+                    for torta in TORTAS:
+                        modelo(f"{nome}_torta_{torta}{fim}{ferr}", filho(f"molde_placa_torta_{torta}", **t))
+                    modelo(f"{nome}_caida{fim}{ferr}", filho("molde_placa_caida", **t))
         variantes = {}
         for f, y in GIRO.items():
             for furada, fim in (("false", ""), ("true", "_furada")):
-                variantes[chave(estado="inteira", facing=f, furada=furada)] = var(f"{nome}{fim}", y)
-                variantes[chave(estado="torta", facing=f, furada=furada)] = [var(f"{nome}_torta_{t}{fim}", y) for t in TORTAS]
-                variantes[chave(estado="caida", facing=f, furada=furada)] = var(f"{nome}_caida{fim}", y)
+                for grau in GRAUS_DE_FERRUGEM:
+                    ferr = [f"_ferrugem_{grau}{d}" for d in DESENHOS_DA_FERRUGEM]
+                    k = {"facing": f, "furada": furada, "ferrugem": grau}
+                    variantes[chave(estado="inteira", **k)] = [var(f"{nome}{fim}{e}", y) for e in ferr]
+                    variantes[chave(estado="torta", **k)] = [var(f"{nome}_torta_{t}{fim}{e}", y) for t in TORTAS for e in ferr]
+                    variantes[chave(estado="caida", **k)] = [var(f"{nome}_caida{fim}{e}", y) for e in ferr]
             variantes[chave(estado="toco", facing=f)] = [var("placa_toco", y, 2), var("placa_toco_torto", y, 1)]
         estados(nome, {"variants": variantes})
         item(nome, {"parent": "minecraft:item/generated", "textures": {"layer0": tex(nome)}})
@@ -369,8 +380,8 @@ PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockst
     "semaforo": {"estado": ["inteiro", "torto", "carcaca", "caido"], "facing": list(GIRO), "pendurado": ["false", "true"]},
     "poste_torto": {"facing": list(GIRO), "inclinacao": ["meia", "forte"]},
     "poste_caido": {"axis": ["x", "z"]},
-    **{f"placa_{t}": {"estado": ["inteira", "torta", "caida", "toco"], "facing": list(GIRO), "furada": ["false", "true"]}
-       for t in TIPOS_DE_PLACA},
+    **{f"placa_{t}": {"estado": ["inteira", "torta", "caida", "toco"], "facing": list(GIRO), "furada": ["false", "true"],
+                      "ferrugem": [str(g) for g in GRAUS_DE_FERRUGEM]} for t in TIPOS_DE_PLACA},
     "cobertura_do_ponto": {"estado": ["inteira", "torta"], "facing": list(GIRO), "frente": ["false", "true"]},
     "banco_do_ponto": {"estado": ["inteiro", "quebrado"], "facing": list(GIRO)},
 }
@@ -405,6 +416,13 @@ def conferir():
                     erros += 1
             if "rotation" in e and e["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
                 print("ERRO", n, "angulo", e["rotation"]["angle"])
+                erros += 1
+    # a textura citada tem de existir (⛑ 07/10/2026: a que falta so' aparecia no jogo, roxa e preta)
+    pasta_t = os.path.join(ASSETS, "textures", "block")
+    for n, m in modelos.items():
+        for t in m.get("textures", {}).values():
+            if t.startswith(NS + "block/") and not os.path.exists(os.path.join(pasta_t, t.split("block/")[1] + ".png")):
+                print("ERRO", n, "textura inexistente", t)
                 erros += 1
     print({k: len(v) for k, v in ESCRITOS.items()}, "erros:", erros)
 
