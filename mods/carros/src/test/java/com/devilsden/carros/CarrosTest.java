@@ -151,6 +151,10 @@ class CarrosTest {
 			g.fixarAltura(b, 68);
 			Trecho rua = Povoados.rua(a, b);
 			for (Carro c : Frota.sortear(rua, g, d)) {
+				// o batido no poste sobe na calçada de propósito (o NoPosteTest confere)
+				if (NoPoste.batidoNoPoste(c)) {
+					continue;
+				}
 				carros++;
 				double lado = Math.abs(Povoados.posicao(rua, c.x(), c.z()).lado());
 				assertTrue(lado <= Povoados.Via.RUA.meiaPista, "carro fora do asfalto da rua: " + lado);
@@ -591,10 +595,7 @@ class CarrosTest {
 		assertTrue(lote > deLote.size() * 0.04 && lote < deLote.size() * 0.20, "amassados nos lotes: " + lote);
 		for (Amassado.Zona z : Amassado.Zona.values()) {
 			for (int f = 1; f < Amassado.formas(z); f++) {
-				// o batido no poste ainda não tem a situação dele (fica para depois)
-				if (z == Amassado.Zona.FRENTE && f == Amassado.POSTE) {
-					continue;
-				}
+				// a frente na forma do poste é a do batido no poste (NoPoste, 07/10/2026)
 				assertTrue(combinacoes.containsKey(z.nome() + "_" + f), "a forma " + z.nome() + "_" + f + " nunca aparece: " + combinacoes);
 			}
 		}

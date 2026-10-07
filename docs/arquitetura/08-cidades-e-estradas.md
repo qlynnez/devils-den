@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 06/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua e comparar_pare do devilsden_dev
+atualizado: 07/10/2026
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua e comparar_pare do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -101,7 +101,15 @@ asfalto ali:
   pilares, mais baixos.
 - **Os postes:** um a cada 36 blocos, alternando o lado, no acostamento, longe dos povoados. 35%
   inteiros (6 blocos, braço de 2 e a luminária apagada), 25% um toco de 1 a 3, 20% caídos ao longo
-  da estrada (só em chão firme) e 20% sumidos.
+  da estrada (só em chão firme) e 20% sumidos. Desde 07/10/2026, 1 em cada 10 inteiros é **batido**
+  (3,5% dos postes; ~0,9 por km de rodovia; proposta do agente, para o pedido do dono "veículos batidos
+  nos postes"): o toco de 1 ou 2 e o poste dobrado para fora da pista (o poste torto, meia ou forte), sem
+  a luminária; o carro que bateu é do mod dos carros ([[09-os-carros]], NoPoste).
+  - A regra (a estação, o lado, a coluna e o estado) é conta pura, num lugar só: `PostesDeLuz`. A Estrada
+    (o mundo: a coluna é do chunk e do trecho, o chão é firme), a Sinalizacao (o mobiliário desvia dos
+    postes) e os carros perguntam a ela.
+  - O poste só nasce em chão firme, e a laje da calçada não é firme por cima. Só o batido força a base:
+    a laje debaixo dele vira concreto (a sapata, como a do semáforo).
 - **Depois das estradas e dos prédios,** os ganchos de `Estrada.DEPOIS`: outro mod constrói no mesmo
   chunk, sempre nesta ordem (desde o M4a, os carros abandonados: [[09-os-carros]]).
 
@@ -610,6 +618,22 @@ a delegacia mais perto saqueada e nenhum galpão com guardado a 4 km (a busca do
 
 Ainda sem rodada no jogo: o roteiro é o m4a-ruas ([[05-ferramentas-de-teste]]).
 
+### Os postes de luz (07/10/2026, na conta: PostesDeLuzTest)
+| o quê | medida |
+|---|---|
+| 40 rodovias, 40 ruas e avenidas retas e a metrópole de raio 460 | 5.198 postes, a mesma estação, lado, coluna e sorteio da regra antiga da Estrada (e a mesma resposta da cópia antiga da Sinalizacao): inteiro 1.628, batido 180, toco 1.246, caído 1.080, sumido 1.064; batidos na rodovia, 0,86 por km |
+| a metrópole de raio 460 do SinalizacaoTest | 1.066 postes desenhados nas ruas e avenidas, 1.064 na calçada da própria rua; a coluna é firme em 596 (56%); dos que não sumiram, nascem 471 de 829 (57%); os 43 batidos nascem todos (a sapata) |
+| as 13 vilas do SinalizacaoTest | 1.152 desenhados, 1.121 na calçada da própria rua; firmes 674 (60%); dos que não sumiram, nascem 547 de 905 (60%); os 43 batidos nascem todos |
+
+⚑ **Pergunta aberta para o dono (07/10/2026):** em cerca de 4 de cada 10 colunas de poste das ruas e
+das avenidas, o poste não nasce. A Estrada só põe o poste em chão firme, e a laje da calçada (o meio
+bloco de cima, onde o greide não está no meio bloco) não é firme por cima (conferido no código do
+1.20.1: SupportType.FULL). A coluna é firme no meio bloco (a calçada inteira) ou onde a placa de cima
+falta. A conta mediu, sem mudar nada: pode ser que o dono goste da rua com menos postes, ou que queira
+todos (a sapata em todos, como no semáforo e no batido). A leitura do código de 07/10/2026 de manhã, sem
+medida, estimava 80%; medido na conta, são ~40% (o meio bloco, cerca de metade das colunas, também é firme).
+Ainda não conferido no jogo.
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -676,13 +700,17 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   LeitoTest confere o mapa do cruzamento e o SinalizacaoTest, cada bloco.
 - **Placa ou poste faltando no jogo (a conta diz que está lá):** o escritor não troca o que é firme
   (o monte de um prédio, o poste de luz). O `/dd mobiliario` conta pela conta; a foto mostra o mundo.
+- **Poste de luz faltando na calçada da rua:** a laje da calçada não é firme, e só o batido força a
+  base (a pergunta aberta das medidas, 07/10/2026). Carro batido sem o poste: a regra do PostesDeLuz
+  mudou de um lado só (a Estrada e os carros perguntam a ela; o NoPosteTest confere).
 - **A faixa de pedestre some na rua:** ela só pinta um dos quatro asfaltos; o coberto de areia, o
   buraco e a borda esfarelada ficam sem tinta, e a faixa amarela da parada some na rua de meio bloco.
 
 ## O que conferir antes de mexer
 
 - **A distribuição:** as constantes de Povoados, o PovoadosTest e o mapa do `/dd povoados`.
-- **A largura, as pontes e os postes:** as constantes de Estrada.
+- **A largura, as pontes e os postes:** as constantes de Estrada; a regra dos postes (o espaço, o lado,
+  a coluna e os estados), em PostesDeLuz (o PostesDeLuzTest confere a regra e mede os que a laje recusa).
 - **A subida máxima e a suavidade:** as constantes de Greide (o GreideTest confere).
 - **O estrago:** as constantes de Desgaste.
 - **O material de cada bioma:** Piso e as tags piso_*. Um bioma novo com estrada entra na tag

@@ -16,7 +16,9 @@ import java.util.TreeMap;
 import com.devilsden.carros.Amassado;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
+import com.devilsden.carros.NaCalcada;
 import com.devilsden.carros.NaFrente;
+import com.devilsden.carros.NoPoste;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.Vagas;
@@ -46,7 +48,8 @@ import net.minecraft.server.level.ServerPlayer;
  * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), o tipo (hatch,
  * seda, picape, van, picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto,
  * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, na_frente (o veículo
- * na frente do prédio dele: a viatura na delegacia...); as poses dos de quatro rodas (capotado, de_lado,
+ * na frente do prédio dele: a viatura na delegacia...), no_poste (o carro batido no poste de luz), na_calcada (a moto
+ * ou a bicicleta na calçada); as poses dos de quatro rodas (capotado, de_lado,
  * na_diagonal, virado, no_talude, no_corte, na_areia); fila (no engarrafamento), batido (torto na pista), aro
  * (sem os pneus), sem_rodas, porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro,
  * inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco);
@@ -170,6 +173,9 @@ final class ComandosCarros {
 			case "escolar" -> c.tipo() == TipoDeCarro.ONIBUS && c.cor2() == 0x2E2C2A;
 			case "giroflex" -> (c.extras() & c.tipo().bit("giroflex")) != 0;
 			case "duas_rodas" -> c.tipo().categoria.duasRodas();
+			// os de 07/10/2026: o carro batido no poste de luz e a moto (ou a bicicleta) na calçada
+			case "no_poste" -> a.trecho() != null && NoPoste.batidoNoPoste(c);
+			case "na_calcada" -> a.trecho() != null && NaCalcada.naCalcada(c, a.trecho());
 			case "frente_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.FRENTE);
 			case "traseira_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.TRASEIRA);
 			case "engavetado" -> Amassado.encostado(c.amassado());
@@ -225,7 +231,7 @@ final class ComandosCarros {
 				passam.add(a);
 			}
 		}
-		if (passam.size() <= indice && !List.of("rua", "avenida", "estacionamento", "posto").contains(filtro)) {
+		if (passam.size() <= indice && !List.of("rua", "avenida", "estacionamento", "posto", "na_calcada").contains(filtro)) {
 			passam.clear();
 			List<Trecho> estradas = new ArrayList<>(rodovias.trechosPerto(px - 400, pz - 400, px + 400, pz + 400));
 			estradas.addAll(rodovias.povoados().trechosPerto(px - 6000, pz - 6000, px + 6000, pz + 6000, 0));
@@ -304,7 +310,7 @@ final class ComandosCarros {
 		Map<String, Integer> estado = new LinkedHashMap<>();
 		for (String chave : new String[] {"capotados", "de_lado", "na_diagonal", "batidos", "em_engarrafamento", "so_os_aros", "sem_rodas", "porta_aberta", "porta_faltando", "vidro_inteiro",
 				"vidro_trincado", "sem_vidro", "sem_ferrugem", "ferrugem_1", "ferrugem_2", "ferrugem_3", "na_laje", "amassados", "amassado_pesado",
-				"engavetados"}) {
+				"engavetados", "no_poste", "na_calcada"}) {
 			estado.put(chave, 0);
 		}
 		for (Achado a : achados) {
@@ -330,6 +336,8 @@ final class ComandosCarros {
 			}
 			estado.merge("amassado_pesado", pesado ? 1 : 0, Integer::sum);
 			estado.merge("engavetados", Amassado.encostado(c.amassado()) ? 1 : 0, Integer::sum);
+			estado.merge("no_poste", passa(a, "no_poste") ? 1 : 0, Integer::sum);
+			estado.merge("na_calcada", passa(a, "na_calcada") ? 1 : 0, Integer::sum);
 		}
 		Map<String, Object> json = new LinkedHashMap<>();
 		json.put("centro", Map.of("x", px, "z", pz));

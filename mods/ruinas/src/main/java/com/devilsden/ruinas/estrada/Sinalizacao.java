@@ -459,23 +459,14 @@ public final class Sinalizacao {
 			return true;
 		}
 
-		/** O espaço dos postes de luz do trecho (Estrada.postes). */
+		/** O espaço dos postes de luz do trecho (PostesDeLuz, a regra da Estrada.postes). */
 		private static double espacoDosPostes(Trecho t) {
-			return t.via() == Via.AVENIDA ? Estrada.ESPACO_POSTE_AVENIDA : t.rua() ? Estrada.ESPACO_POSTE_RUA : Estrada.ESPACO_POSTE;
+			return PostesDeLuz.espaco(t);
 		}
 
-		/** Há um poste de luz (Estrada.postes) no lado 'lado' do trecho a menos de 'folga' da estação 's'? */
+		/** Há um poste de luz (a regra do PostesDeLuz, a mesma da Estrada) no lado 'lado' do trecho a menos de 'folga' da estação 's'? */
 		private boolean posteDeLuz(Trecho t, double s, int lado, double folga) {
-			double espaco = espacoDosPostes(t);
-			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
-			for (long k = (long) Math.floor((s - folga) / espaco) - 1; k <= (long) Math.ceil((s + folga) / espaco); k++) {
-				double sk = k * espaco + espaco / 2;
-				int ladoK = (k & 1) == 0 ? 1 : -1;
-				if (ladoK == lado && Math.abs(sk - s) < folga && sk >= pontas && sk <= t.comprimento() - pontas && !this.desgaste.destruido(t, sk)) {
-					return true;
-				}
-			}
-			return false;
+			return PostesDeLuz.perto(t, this.desgaste, s, lado, folga);
 		}
 
 		// ------------------------------------------------------------------------- um cruzamento
