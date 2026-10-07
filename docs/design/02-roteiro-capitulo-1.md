@@ -467,8 +467,29 @@ cada um com fotos:
     - Perguntas ao dono: a PARE com ou sem a palavra; a cruz vermelha do hospital (emblema protegido); os
       compridos só amassarem os lados; as cores da moto e da bicicleta; o braço de parada do escolar; a
       memória de textura (86 MB).
+  - **Retoques do ajuste (07/10/2026), com as respostas do dono** ([[01-capitulo-1-ambientacao]], "O ajuste
+    do M4a visto pelo dono, e as decisões do M4A1"; [[respostas-do-ajuste-m4a]]). Feitos:
+    - a PARE com STOP (a única palavra das placas) e a ferrugem dos veículos em todas as placas (3 graus,
+      2 desenhos de mancha);
+    - a cruz vermelha na ambulância, no lugar do batimento;
+    - a frente dos compridos com os detalhes da batida (o para-choque pendurado ou caído, o vidro
+      estourado, o radiador à mostra), sem recuo;
+    - as portas do ônibus em duas folhas que dobram para dentro;
+    - o check-up do ônibus "levitando": era a pose, não o modelo. O asfalto sobe em degraus de meio bloco,
+      e o veículo apoiava a caixa no degrau mais alto (6 de 8 ônibus e ~30% dos carros com uma roda no
+      ar). Agora todo veículo de rodas se apoia nas quatro rodas (a suspensão);
+    - a ferrugem da moto e da bicicleta com os três graus distintos;
+    - os carros batidos nos postes (o poste dobrado para fora da pista), as motos e as bicicletas nas
+      calçadas (cerca de um terço dos veículos da rua) e os bicicletários de ferro nas vilas, alguns com a
+      bicicleta presa;
+    - os postes de luz das ruas: um defeito antigo fazia ~40% deles não nascerem (a laje da calçada não
+      segura o poste); o dono mandou consertar, e todos nascem na sapata de concreto.
 - **M4A1 — Os outros meios de transporte (pedido do dono, 06/10/2026; [[transportes-m4a1]]).** Antes
-  do M4b. O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
+  do M4b. As cinco decisões do dono (07/10/2026; o plano em `estudos/m4a1/plano-m4a1a.md`): o trilho de 3
+  blocos de largura num bloco próprio; a linha termina num pátio fora da cidade, em ~3 de cada 10
+  metrópoles; o metrô só nas maiores; os galpões só no pátio da borda da metrópole; a lança da cancela
+  desenhada em qualquer ângulo. **Situação (07/10/2026): o M4A1a em andamento** (a conta da malha e do
+  perfil, os blocos do trilho e a cancela). O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
   - **onde mora cada coisa:** a ferrovia, o metrô, o aeroporto e o mobiliário das ruas entram no mapa
     do mod Ruínas, como a rodovia, porque a planta das vilas, dos postos e das ruínas soltas precisa
     saber por onde passa a linha (os lotes não podem cair nos trilhos); os trens (e, no M4A2, os

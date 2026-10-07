@@ -1,0 +1,178 @@
+# Os retoques do ajuste do M4a, depois das respostas do dono de 07/10/2026 (proposta do agente): a PARE com STOP
+# e a ferrugem das placas; o ônibus com as portas de duas folhas para dentro e as quatro rodas no asfalto (o
+# check-up do "levitando"); a cruz da ambulância; a frente batida dos compridos (o para-choque caído, o vidro
+# estourado, o radiador); a ferrugem da moto e da bicicleta; os carros batidos nos postes; as motos e as
+# bicicletas nas calçadas; os postes das ruas (agora todos, na sapata); os bicicletários da vila; o caminhão e o
+# quartel dos bombeiros. Mundo NOVO (teste_m4g): tudo isso só nasce em chunk novo. A metrópole e a vila são as
+# das rodadas m4a-ajuste, por coordenada.
+mundo teste_m4g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd carros 700 m4a_retoques_metropole
+comando dd mobiliario 700 m4a_retoques_ruas_metropole
+comando dd ir_rua pare 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_pare_stop
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pedestre 0 diagonal 5 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_placa_pedestre
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+porta 0 aberta 6 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_porta
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+porta 0 direita 9 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_porta_de_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+avenida 0 direita 10 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_rodas
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+avenida 1 esquerda 10 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_rodas_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro ambulancia 0 direita 7 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_ambulancia
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+frente_pesada 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_frente
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_bau+frente_pesada 0 diagonal 8 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bau_frente
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro basculante+amassado 0 diagonal 8 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_basculante_frente
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro moto 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_moto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_calcada 0 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_na_calcada
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_calcada 3 frente 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_na_calcada_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro no_poste 0 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_retoques_no_poste
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro no_poste 1 frente 6 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_no_poste_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro rodovia+no_poste 0 diagonal 8 3
+sincronizar 3000
+esperar 300
+foto m4a_retoques_no_poste_rodovia
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua faixa 0 diagonal 16 9
+sincronizar 3000
+esperar 300
+foto m4a_retoques_postes_da_rua
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_predio bombeiros 0 quina 14 8 22
+sincronizar 3000
+esperar 300
+foto m4a_retoques_quartel_bombeiros
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro bombeiro 0 diagonal 10 4
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bombeiro
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro bombeiro 1 diagonal_direita 10 4
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bombeiro_b
+comando dd ir -1625 -5331 90 0 90
+sincronizar 3000
+comando dd carros 500 m4a_retoques_vila
+comando dd mobiliario 500 m4a_retoques_ruas_vila
+comando dd ir_rua bicicletario 0 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicletario
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_rua bicicletario 1 frente 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicletario_b
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro bicicletario 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicleta_presa
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro bicicleta 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicleta
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro na_calcada 0 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_na_calcada_vila
+comando dd ir -2720 -4573 60 0 0
+sincronizar 2000
+comando dd placas pare_escrita
+sincronizar 1000
+esperar 300
+foto m4a_retoques_ferrugem_pare
+comando dd placas onibus
+sincronizar 1000
+esperar 300
+foto m4a_retoques_ferrugem_onibus
+sair
