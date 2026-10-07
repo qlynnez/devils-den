@@ -138,7 +138,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   um pixel a cada PASSO blocos, em `saida/NOME/`:
   - `povoados.png`: os biomas apagados, as rodovias em preto, as metrópoles em vermelho, as vilas
     em laranja e as ruínas em branco, com a legenda; desde o M4A1a, também a malha ferroviária
-    (MalhaFerroviaria): as linhas em vinho, os ramais em ocre tracejado, os pátios em lilás;
+    (MalhaFerroviaria): as linhas em vinho, os ramais em ocre tracejado, os pátios (um por metrópole com trem,
+    com o tronco de onde as linhas saem) em lilás;
   - `povoados.json`: quantos de cada (e por 100 km²), os km de rodovia e a distância de cada ponto
     até a coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio; e, em
     `ferrovia`, os km de linha, de ramal e de pátio, os pátios, as metrópoles com pátio e as vilas com

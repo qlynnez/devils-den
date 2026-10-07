@@ -34,7 +34,8 @@ import com.devilsden.ruinas.povoado.Roteador;
  * O perfil do trilho (M4A1a), com chão de mentira e rodovias retas: a subida nunca passa do limite, o NÍVEL fica
  * exatamente no topo do asfalto, POR CIMA e POR BAIXO com o vão, a ponte é a mesma da Estrada, o trilho de menos
  * prioridade fica CORTADA no outro (e a agulha não conta), o pino que não cabe vira CORTADA, o morro vira túnel e o vale
- * viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão, e a rodovia não muda.
+ * viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão, a rodovia não muda, e a linha
+ * fica em H na chave do tronco.
  */
 class PerfilDoTrilhoTest {
 	private static final Povoados POVOADOS = new Povoados(42, (x, z) -> false);
@@ -431,5 +432,77 @@ class PerfilDoTrilhoTest {
 				100 * obras[0] / (km * 1000), 100 * obras[1] / (km * 1000), 100 * obras[2] / (km * 1000), tuneis / km);
 		assertTrue(total > 20, "só " + total + " cruzamentos");
 		assertTrue(tipos[Tipo.NIVEL.ordinal()] >= 0.5 * total, "pouco NIVEL");
+	}
+
+	/**
+	 * Na chave, a linha fica em H enquanto os dormentes dela tocam os do tronco (⛑ 07/10/2026, a revisão: presa em H só
+	 * no ponto da ponta, a linha já subia ou descia a 1 em 40 em cima do tronco, e 35 das 84 pontas ficavam com um degrau
+	 * de 2 ou 4 px na junção). Na malha de teste (5 mundos de 49 × 49 km, sem vulcões, o chão suave): de cada ponta de linha, que fica em cima
+	 * de um trilho do pátio (o tronco, ou a principal na garganta), a linha andando enquanto passa a menos de 2,5 do eixo
+	 * dele (os dormentes de 2,5 blocos se tocam) fica a no máximo 2 px de H (o degrau normal da rampa).
+	 */
+	@Test
+	void aLinhaFicaEmHNaChave() {
+		// a conta, direto: a linha fica plana em H nos PONTA_PLANA blocos de cada ponta, mesmo no chão acidentado
+		Perfil plana = perfil(new Greide(PerfilDoTrilhoTest::acidentado)).perfil(reta(70, 75));
+		for (double s = 0; s <= Ferrovias.PONTA_PLANA; s += 0.5) {
+			assertEquals(70, plana.altura(s), 1e-9, "a ponta A fora de H em " + s);
+			assertEquals(75, plana.altura(6000 - s), 1e-9, "a ponta B fora de H em " + (6000 - s));
+		}
+		subidaAte(plana, Ferrovias.SUBIDA_LINHA);
+		int pontas = 0;
+		int deLado = 0;
+		int foraDeH = 0;
+		int maior = 0;
+		for (long sal : new long[] {11, 22, 33, 44, 55}) {
+			Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> false);
+			Greide g = new Greide(PerfilDoTrilhoTest::suave);
+			Ferrovias f = new Ferrovias(p, (x, z) -> g.chaoEm(x, z), Ferrovias.SEM_VULCOES);
+			PerfilDoTrilho pt = new PerfilDoTrilho(g, p, f);
+			List<Trilho> todos = f.trilhosPerto(0, 0, 49152, 49152, 0);
+			List<Trilho> doPatio = todos.stream().filter(t -> t.papel() == Papel.PATIO && t.ordem() <= 1).toList();
+			for (Trilho t : todos) {
+				if (t.papel() != Papel.LINHA) {
+					continue;
+				}
+				double l = t.trecho().comprimento();
+				for (boolean a : new boolean[] {true, false}) {
+					double[] q = Povoados.pontoNaEstacao(t.trecho(), a ? 0 : l);
+					Trilho base = null;
+					for (Trilho o : doPatio) {
+						if (Math.abs(Povoados.posicao(o.trecho(), q[0], q[1]).lado()) < 0.5) {
+							base = o;
+							break;
+						}
+					}
+					if (base == null && (q[0] < 0 || q[0] > 49152 || q[1] < 0 || q[1] > 49152)) {
+						// a ponta fora da área: o pátio dela não veio na lista
+						continue;
+					}
+					assertNotNull(base, "a ponta da linha em " + q[0] + "," + q[1] + " fora do pátio");
+					pontas++;
+					int h = PerfilDoTrilho.topo(base.alturaA());
+					int juntos = 0;
+					int desta = 0;
+					for (double d = 0; d <= l; d += 0.5) {
+						double s = a ? d : l - d;
+						double[] r = Povoados.pontoNaEstacao(t.trecho(), s);
+						if (Math.abs(Povoados.posicao(base.trecho(), r[0], r[1]).lado()) >= 2.5) {
+							break;
+						}
+						desta = Math.max(desta, Math.abs(pt.topoDoTrilho(t, s) - h));
+						juntos++;
+					}
+					// mais de 5 blocos juntos: a chave de lado (na reta e na garganta a linha se afasta do eixo em 2,5)
+					deLado += juntos > 10 ? 1 : 0;
+					foraDeH += desta > 0 ? 1 : 0;
+					maior = Math.max(maior, desta);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a linha na chave: %d pontas (%d de lado), %d fora de H com os dormentes juntos, a maior diferença %d px%n",
+				pontas, deLado, foraDeH, maior);
+		assertTrue(deLado > 20, "só " + deLado + " chaves de lado");
+		assertTrue(maior <= 2, "um degrau de " + maior + " px na junção da linha com o tronco");
 	}
 }
