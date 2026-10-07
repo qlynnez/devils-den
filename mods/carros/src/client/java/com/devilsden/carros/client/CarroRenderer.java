@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
  *    decalques das viaturas;
  * 3. a FERRUGEM (se tiver), por cima da pintura.
  * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
- * mesma conta da colisão (Postura). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
+ * mesma conta da colisão (Postura); cada zona mostra a forma dela, a normal ou uma amassada (Amassado). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
  * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu.
  * É desenhado mesmo fora da tela do bloco do meio (o veículo passa dos limites do bloco) e até 128 blocos.
  */
@@ -33,7 +33,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		}
 		pose.pushPose();
 		pose.translate(be.dx(), be.dy(), be.dz());
-		Postura.aplicar(be.tipo(), be.rumo(), be.inclinacao(), be.rolagem(), be.rodas(), new Postura.Destino() {
+		Postura.aplicar(be.tipo(), be.rumo(), be.inclinacao(), be.rolagem(), be.rodas(), be.amassado(), new Postura.Destino() {
 			@Override
 			public void mover(double x, double y, double z) {
 				pose.translate(x, y, z);
@@ -55,6 +55,8 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			}
 		});
 		pose.scale(-1, -1, 1);
+		// a forma de cada zona (a normal ou uma amassada): o modelo é um só, e cada carro mostra a dele
+		m.amassar(be.amassado());
 		m.rodas.visible = be.rodas() == 0;
 		m.aros.visible = be.rodas() == 1;
 		m.portaEsquerda.visible = be.portaFaltando() != 0;

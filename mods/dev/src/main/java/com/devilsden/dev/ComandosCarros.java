@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
+import com.devilsden.carros.Amassado;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
 import com.devilsden.carros.Postura;
@@ -42,7 +43,9 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), hatch, seda,
  * picape, van, capotado, fila (no engarrafamento), batido (torto na pista), aro (sem os pneus), sem_rodas,
- * porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro, inclinado, laje (no meio bloco).
+ * porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro, inclinado, laje (no meio bloco);
+ * os amassados: amassado (qualquer zona), frente_pesada, traseira_pesada, engavetado (o da fila que bateu),
+ * teto_amassado, lado_amassado, raspado, e "zona=forma" (frente=2: a frente na forma 2; Amassado).
  * VISTA, em volta do carro: frente, tras, esquerda, direita, diagonal (frente e esquerda), diagonal_direita,
  * diagonal_tras (trás e direita), cima (de cima, olhando para baixo) e aberta (do lado da porta aberta, ou
  * por trás, se é o porta-malas).
@@ -143,8 +146,40 @@ final class ComandosCarros {
 			case "sem_vidro" -> c.vidro() == 2 && c.deRodas();
 			case "inclinado" -> Math.abs(c.inclinacao()) > 3;
 			case "laje" -> c.chao() != Math.floor(c.chao());
-			default -> c.tipo().nome().equals(filtro);
+			case "amassado" -> Amassado.algum(c.amassado());
+			case "frente_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.FRENTE);
+			case "traseira_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.TRASEIRA);
+			case "engavetado" -> Amassado.encostado(c.amassado());
+			case "teto_amassado" -> c.amassado(Amassado.Zona.TETO) != 0;
+			case "lado_amassado" -> Amassado.pesado(c.amassado(), Amassado.Zona.LADO_E) || Amassado.pesado(c.amassado(), Amassado.Zona.LADO_D);
+			case "raspado" -> raspado(c, Amassado.Zona.LADO_E) || raspado(c, Amassado.Zona.LADO_D);
+			default -> filtro.contains("=") ? naForma(c, filtro) : c.tipo().nome().equals(filtro);
 		};
+	}
+
+	private static boolean raspado(Carro c, Amassado.Zona z) {
+		return Amassado.base(z, c.amassado(z)) == Amassado.RASPADA;
+	}
+
+	/** "zona=forma": a zona (frente, traseira, teto, lado_e, lado_d) na forma pedida. */
+	private static boolean naForma(Carro c, String filtro) {
+		String[] p = filtro.split("=");
+		try {
+			return c.amassado(Amassado.Zona.valueOf(p[0].toUpperCase(Locale.ROOT))) == Integer.parseInt(p[1]);
+		} catch (IllegalArgumentException e) {
+			return false;
+		}
+	}
+
+	/** Os amassados em texto: "frente 2, teto 1" (só as zonas amassadas), ou "nenhum". */
+	private static String amassados(Carro c) {
+		StringBuilder b = new StringBuilder();
+		for (Amassado.Zona z : Amassado.Zona.values()) {
+			if (c.amassado(z) != 0) {
+				b.append(b.length() > 0 ? ", " : "").append(z.nome()).append(' ').append(c.amassado(z));
+			}
+		}
+		return (b.length() > 0 ? b.toString() : "nenhum") + (Amassado.encostado(c.amassado()) ? ", encostado" : "");
 	}
 
 	static int irCarro(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -216,14 +251,14 @@ final class ComandosCarros {
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
 		String texto = String.format(Locale.ROOT,
-				"[dd] carro (%s) %d: %s em (%.1f, %.1f, %.1f) no lugar %s, rumo %.0f, inclinação %.1f, cor %06X, ferrugem %d, vidro %d%s%s%s%s%s",
+				"[dd] carro (%s) %d: %s em (%.1f, %.1f, %.1f) no lugar %s, rumo %.0f, inclinação %.1f, cor %06X, ferrugem %d, vidro %d%s%s%s%s%s; amassados: %s",
 				filtro, indice, c.tipo().nome(), c.x(), c.chao(), c.z(), a.lugar(), c.rumo(), c.inclinacao(),
 				c.cor(), c.ferrugem(), c.vidro(), c.rodas() == 1 ? ", só os aros" : c.rodas() == 2 ? ", sem rodas" : "",
 				c.portaAberta() >= 0 ? ", porta aberta " + c.portaAberta() : "",
 				c.portaFaltando() >= 0 ? ", sem a porta " + c.portaFaltando() : "",
 				c.deRodas() ? "" : String.format(Locale.ROOT, ", %s (rolagem %.0f, apoio %s)", c.postura().name().toLowerCase(Locale.ROOT), c.rolagem(),
 						c.apoio().name().toLowerCase(Locale.ROOT)),
-				c.fila() > 0 ? ", engarrafamento de " + c.fila() : "");
+				c.fila() > 0 ? ", engarrafamento de " + c.fila() : "", amassados(c));
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
@@ -242,7 +277,8 @@ final class ComandosCarros {
 		Map<String, Integer> porTipo = new TreeMap<>();
 		Map<String, Integer> estado = new LinkedHashMap<>();
 		for (String chave : new String[] {"capotados", "de_lado", "na_diagonal", "batidos", "em_engarrafamento", "so_os_aros", "sem_rodas", "porta_aberta", "porta_faltando", "vidro_inteiro",
-				"vidro_trincado", "sem_vidro", "sem_ferrugem", "ferrugem_1", "ferrugem_2", "ferrugem_3", "na_laje"}) {
+				"vidro_trincado", "sem_vidro", "sem_ferrugem", "ferrugem_1", "ferrugem_2", "ferrugem_3", "na_laje", "amassados", "amassado_pesado",
+				"engavetados"}) {
 			estado.put(chave, 0);
 		}
 		for (Achado a : achados) {
@@ -261,6 +297,13 @@ final class ComandosCarros {
 			estado.merge(c.vidro() == 0 ? "vidro_inteiro" : c.vidro() == 1 ? "vidro_trincado" : "sem_vidro", 1, Integer::sum);
 			estado.merge(c.ferrugem() == 0 ? "sem_ferrugem" : "ferrugem_" + c.ferrugem(), 1, Integer::sum);
 			estado.merge("na_laje", c.chao() != Math.floor(c.chao()) ? 1 : 0, Integer::sum);
+			estado.merge("amassados", Amassado.algum(c.amassado()) ? 1 : 0, Integer::sum);
+			boolean pesado = false;
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				pesado |= Amassado.pesado(c.amassado(), z);
+			}
+			estado.merge("amassado_pesado", pesado ? 1 : 0, Integer::sum);
+			estado.merge("engavetados", Amassado.encostado(c.amassado()) ? 1 : 0, Integer::sum);
 		}
 		Map<String, Object> json = new LinkedHashMap<>();
 		json.put("centro", Map.of("x", px, "z", pz));

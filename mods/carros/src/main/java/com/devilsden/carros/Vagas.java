@@ -81,7 +81,10 @@ public final class Vagas {
 				double u = rp.nextDouble();
 				rolagem = u < 0.5 ? 180 : u < 0.75 ? 90 : -90;
 			}
-			Carro c = sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, Postura.Apoio.CHAO, 0);
+			// os amassados de quem ficou no lote (pouco: as batidas de manobra), num sorteio à parte
+			SplittableRandom q = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xA3A5_5AD0L));
+			int amassado = Amassado.daPostura(Amassado.sortear(Amassado.Situacao.VAGA, q, false), rolagem, Postura.Apoio.CHAO, q);
+			Carro c = Amassado.coerente(sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, Postura.Apoio.CHAO, amassado, 0), q);
 			if (cabe(c, p, v)) {
 				carros.add(c);
 			}

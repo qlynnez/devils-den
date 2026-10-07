@@ -43,7 +43,7 @@ class CarrosTest {
 	private static final Path MODELOS = Path.of("src/main/resources/assets/devilsden_carros/models/carro");
 
 	private static Carro carro(TipoDeCarro tipo, float rumo, boolean capotado) {
-		return new Carro(tipo, 100.5, 200.5, 70, rumo, 0, capotado ? 180 : 0, Postura.Apoio.CHAO, 0xA8AAAC, 1, 0, 0, -1, -1, 0, 1);
+		return new Carro(tipo, 100.5, 200.5, 70, rumo, 0, capotado ? 180 : 0, Postura.Apoio.CHAO, 0xA8AAAC, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1);
 	}
 
 	@Test
@@ -115,7 +115,9 @@ class CarrosTest {
 					double dist = Math.hypot(o.x() - c.x(), o.z() - c.z());
 					double minimo = (c.tipo().comprimento + o.tipo().comprimento) / 32.0;
 					boolean ladoALado = Math.abs(Povoados.posicao(t, o.x(), o.z()).lado() - pos.lado()) > 2;
-					assertTrue(dist >= minimo || ladoALado, "carros encostados: " + c + " e " + o);
+					// os da fila que bateram ficam encostados de propósito (naFilaABatidaEncosta confere o vão)
+					boolean engavetados = Amassado.encostado(c.amassado()) && Amassado.encostado(o.amassado());
+					assertTrue(dist >= minimo || ladoALado || engavetados, "carros encostados: " + c + " e " + o);
 				}
 			}
 		}
@@ -300,10 +302,46 @@ class CarrosTest {
 		assertTrue(subindo > 10 && descendo > 10, "carros nos dois sentidos: " + subindo + " e " + descendo);
 	}
 
+	/** Os elementos (pelo uuid) e o nome do grupo de cada um, percorrendo o "outliner" do .bbmodel. */
+	private static Map<String, String> grupoDeCadaElemento(JsonObject json) {
+		Map<String, String> dono = new TreeMap<>();
+		List<JsonObject> pilha = new ArrayList<>();
+		for (JsonElement g : json.getAsJsonArray("outliner")) {
+			pilha.add(g.getAsJsonObject());
+		}
+		while (!pilha.isEmpty()) {
+			JsonObject g = pilha.remove(pilha.size() - 1);
+			for (JsonElement f : g.getAsJsonArray("children")) {
+				if (f.isJsonPrimitive()) {
+					dono.put(f.getAsString(), g.get("name").getAsString());
+				} else {
+					pilha.add(f.getAsJsonObject());
+				}
+			}
+		}
+		return dono;
+	}
+
+	private static JsonObject modelo(TipoDeCarro tipo) throws IOException {
+		return JsonParser.parseString(Files.readString(MODELOS.resolve(tipo.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
+	}
+
+	/** A forma do grupo ("carro__frente_2" -> 2), ou 0 (a geometria normal, fora das zonas). */
+	private static int formaDoGrupo(String grupo, String zona) {
+		String sufixo = "__" + zona + "_";
+		int i = grupo.lastIndexOf(sufixo);
+		return i < 0 ? -1 : Integer.parseInt(grupo.substring(i + sufixo.length()));
+	}
+
+	private static boolean normal(String grupo) {
+		return !grupo.matches(".*__(frente|traseira|teto|lado_e|lado_d)_[1-9]$");
+	}
+
 	@Test
 	void asMedidasBatemComOsModelosDoBlockbench() throws IOException {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
-			JsonObject json = JsonParser.parseString(Files.readString(MODELOS.resolve(tipo.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
+			JsonObject json = modelo(tipo);
+			Map<String, String> grupos = grupoDeCadaElemento(json);
 			float minX = Float.MAX_VALUE;
 			float maxX = -Float.MAX_VALUE;
 			float minZ = Float.MAX_VALUE;
@@ -311,6 +349,10 @@ class CarrosTest {
 			float maxY = 0;
 			for (JsonElement e : json.getAsJsonArray("elements")) {
 				JsonObject el = e.getAsJsonObject();
+				// só a geometria normal: as formas amassadas e os adesivos passam da caixa, por desenho
+				if (!normal(grupos.getOrDefault(el.get("uuid").getAsString(), "carro"))) {
+					continue;
+				}
 				minX = Math.min(minX, el.getAsJsonArray("from").get(0).getAsFloat());
 				maxX = Math.max(maxX, el.getAsJsonArray("to").get(0).getAsFloat());
 				minZ = Math.min(minZ, el.getAsJsonArray("from").get(2).getAsFloat());
@@ -320,13 +362,269 @@ class CarrosTest {
 			assertEquals(tipo.largura, maxX - minX, 0.01, tipo + ": a largura");
 			assertEquals(tipo.comprimento, maxZ - minZ, 0.01, tipo + ": o comprimento");
 			assertEquals(tipo.alturaMaxima(), maxY, 0.01, tipo + ": a altura");
-			List<String> grupos = new ArrayList<>();
+			List<String> filhos = new ArrayList<>();
 			for (JsonElement g : json.getAsJsonArray("outliner").get(0).getAsJsonObject().getAsJsonArray("children")) {
 				if (g.isJsonObject()) {
-					grupos.add(g.getAsJsonObject().get("name").getAsString());
+					filhos.add(g.getAsJsonObject().get("name").getAsString());
 				}
 			}
-			assertTrue(grupos.containsAll(List.of("porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")), tipo + ": " + grupos);
+			assertTrue(filhos.containsAll(List.of("porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")), tipo + ": " + filhos);
 		}
+	}
+
+	@Test
+	void asFormasDosAmassadosBatemComOModelo() throws IOException {
+		// cada zona tem todas as formas que a ficha conhece; a ponta de cada fatia da frente e da traseira recua o
+		// que o Amassado.recuo diz (trava o gerador e o jogo juntos); o teto afundado desce o que o tipo diz
+		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			JsonObject json = modelo(tipo);
+			Map<String, String> grupos = grupoDeCadaElemento(json);
+			Set<String> nomes = new HashSet<>(grupos.values());
+			double meio = tipo.largura / 2.0;
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				for (int f = 0; f < Amassado.formas(z); f++) {
+					String sufixo = "__" + z.nome() + "_" + f;
+					assertTrue(nomes.stream().anyMatch(n -> n.endsWith(sufixo)), tipo + " sem a forma " + sufixo);
+				}
+			}
+			for (Amassado.Zona z : new Amassado.Zona[] {Amassado.Zona.FRENTE, Amassado.Zona.TRASEIRA}) {
+				boolean frente = z == Amassado.Zona.FRENTE;
+				// a ponta de cada canto (o menor z da frente, o maior da traseira), em cada forma
+				double[][] ponta = new double[Amassado.formas(z)][3];
+				for (double[] p : ponta) {
+					java.util.Arrays.fill(p, frente ? Double.MAX_VALUE : -Double.MAX_VALUE);
+				}
+				for (JsonElement e : json.getAsJsonArray("elements")) {
+					JsonObject el = e.getAsJsonObject();
+					int f = formaDoGrupo(grupos.getOrDefault(el.get("uuid").getAsString(), ""), z.nome());
+					String nome = el.get("name").getAsString();
+					float[] de = numeros(el, "from");
+					float[] ate = numeros(el, "to");
+					// o para-choque, os adesivos (planos) e as peças finas aparadas não marcam a ponta
+					if (f < 0 || nome.startsWith("para_choque") || de[2] == ate[2] || ate[0] - de[0] <= 1.01) {
+						continue;
+					}
+					double t = ((de[0] + ate[0]) / 2 + meio) / (2 * meio);
+					int canto = t < 0.36 ? 0 : t < 0.64 ? 1 : 2;
+					ponta[f][canto] = frente ? Math.min(ponta[f][canto], de[2]) : Math.max(ponta[f][canto], ate[2]);
+				}
+				for (int f = 1; f < Amassado.formas(z); f++) {
+					for (int canto = 0; canto < 3; canto++) {
+						if (Math.abs(ponta[0][canto]) > 1e6 || Math.abs(ponta[f][canto]) > 1e6) {
+							continue;
+						}
+						double recuo = frente ? ponta[f][canto] - ponta[0][canto] : ponta[0][canto] - ponta[f][canto];
+						assertEquals(Amassado.recuo(z, f, canto), recuo, 0.05, tipo + " " + z + " forma " + f + " canto " + canto);
+					}
+				}
+			}
+			// o teto: o alto do teto afundado e do torto
+			double[] alto = new double[Amassado.formas(Amassado.Zona.TETO)];
+			for (JsonElement e : json.getAsJsonArray("elements")) {
+				JsonObject el = e.getAsJsonObject();
+				int f = formaDoGrupo(grupos.getOrDefault(el.get("uuid").getAsString(), ""), "teto");
+				float[] ate = numeros(el, "to");
+				float[] de = numeros(el, "from");
+				if (f >= 0 && de[1] != ate[1]) {
+					alto[f] = Math.max(alto[f], ate[1]);
+				}
+			}
+			assertEquals(tipo.afundaTeto, alto[0] - alto[Amassado.AFUNDADO], 0.05, tipo + ": o teto afundado");
+			assertEquals(1, alto[0] - alto[Amassado.TETO_E], 0.05, tipo + ": o teto torto");
+		}
+	}
+
+	private static float[] numeros(JsonObject el, String chave) {
+		float[] n = new float[3];
+		for (int i = 0; i < 3; i++) {
+			n[i] = el.getAsJsonArray(chave).get(i).getAsFloat();
+		}
+		return n;
+	}
+
+	@Test
+	void aFichaGuardaOAmassado() {
+		SplittableRandom r = new SplittableRandom(3);
+		for (int i = 0; i < 2000; i++) {
+			int a = r.nextBoolean() ? Amassado.ENCOSTADO : 0;
+			int[] formas = new int[5];
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				formas[z.ordinal()] = r.nextInt(Amassado.formas(z));
+				a = Amassado.com(a, z, formas[z.ordinal()]);
+			}
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				assertEquals(formas[z.ordinal()], Amassado.forma(a, z), "a forma de " + z);
+			}
+			assertEquals((a & Amassado.ENCOSTADO) != 0, Amassado.encostado(a));
+		}
+	}
+
+	/** Os carros de rodovia, rua, avenida e lote que os testes já montam. */
+	private static List<Carro> muitosCarros(List<Carro> deEstrada, List<Carro> deLote) {
+		Greide g = new Greide((x, z) -> 68);
+		Desgaste d = new Desgaste(POVOADOS);
+		for (int i = 0; i < 80; i++) {
+			Povoado a = new Povoado(Povoados.Tipo.VILA, i * 5000, 0, 100, 10 + i);
+			Povoado b = new Povoado(Povoados.Tipo.VILA, i * 5000 + 3000, 1500, 100, 1000 + i);
+			deEstrada.addAll(Frota.sortear(POVOADOS.trecho(a, b), g, d));
+		}
+		for (int i = 0; i < 120; i++) {
+			Povoado a = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 0, 0, 77 + i);
+			Povoado b = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 400, 0, 177 + i);
+			g.fixarAltura(a, 68);
+			g.fixarAltura(b, 68);
+			deEstrada.addAll(Frota.sortear(i % 3 == 0 ? Povoados.avenida(a, b) : Povoados.rua(a, b), g, d));
+		}
+		SplittableRandom r = new SplittableRandom(5);
+		Predio.Tipo[] tipos = {Predio.Tipo.ESTACIONAMENTO, Predio.Tipo.MERCADO, Predio.Tipo.SHOPPING, Predio.Tipo.POSTO};
+		for (int i = 0; i < 320; i++) {
+			Predio.Tipo tipo = tipos[i % tipos.length];
+			Predio.Frente frente = Predio.Frente.values()[r.nextInt(4)];
+			Predio p = tipo == Predio.Tipo.POSTO ? lote(tipo, 18 + r.nextInt(9), 16 + r.nextInt(5), frente, r.nextLong())
+					: lote(tipo, 20 + r.nextInt(21), 20 + r.nextInt(21), frente, r.nextLong());
+			deLote.addAll(Vagas.sortear(p, Arquiteto.projetar(p, List.of())));
+		}
+		List<Carro> todos = new ArrayList<>(deEstrada);
+		todos.addAll(deLote);
+		return todos;
+	}
+
+	@Test
+	void osAmassadosVariamSemCaraDePadrao() {
+		List<Carro> deEstrada = new ArrayList<>();
+		List<Carro> deLote = new ArrayList<>();
+		List<Carro> todos = muitosCarros(deEstrada, deLote);
+		int amassados = 0;
+		int pesados = 0;
+		Map<String, Integer> combinacoes = new TreeMap<>();
+		for (Carro c : deEstrada) {
+			if (Amassado.algum(c.amassado())) {
+				amassados++;
+			}
+			boolean pesado = false;
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				pesado |= Amassado.pesado(c.amassado(), z);
+			}
+			pesados += pesado ? 1 : 0;
+		}
+		int lote = 0;
+		for (Carro c : deLote) {
+			lote += Amassado.algum(c.amassado()) ? 1 : 0;
+		}
+		int comAlgum = 0;
+		for (Carro c : todos) {
+			int zonas = 0;
+			for (Amassado.Zona z : Amassado.Zona.values()) {
+				int f = c.amassado(z);
+				if (f != 0) {
+					zonas++;
+					combinacoes.merge(z.nome() + "_" + f, 1, Integer::sum);
+				}
+			}
+			comAlgum += zonas > 0 ? 1 : 0;
+			assertTrue(zonas < 5, "as cinco zonas amassadas: " + c);
+			if (c.capotado()) {
+				assertTrue(c.amassado(Amassado.Zona.TETO) != 0, "capotado com o teto inteiro: " + c);
+			}
+		}
+		System.out.printf("[medida] amassados: %d de %d carros de estrada (%.0f%%), %d pesados (%.0f%%); nos lotes %d de %d (%.0f%%); formas %s%n", amassados,
+				deEstrada.size(), 100.0 * amassados / deEstrada.size(), pesados, 100.0 * pesados / deEstrada.size(), lote, deLote.size(),
+				100.0 * lote / deLote.size(), combinacoes);
+		assertTrue(amassados > deEstrada.size() * 0.15 && amassados < deEstrada.size() * 0.40, "amassados na estrada: " + amassados);
+		assertTrue(pesados > deEstrada.size() * 0.04 && pesados < deEstrada.size() * 0.20, "pesados na estrada: " + pesados);
+		assertTrue(lote > deLote.size() * 0.04 && lote < deLote.size() * 0.20, "amassados nos lotes: " + lote);
+		for (Amassado.Zona z : Amassado.Zona.values()) {
+			for (int f = 1; f < Amassado.formas(z); f++) {
+				// o batido no poste ainda não tem a situação dele (fica para depois)
+				if (z == Amassado.Zona.FRENTE && f == Amassado.POSTE) {
+					continue;
+				}
+				assertTrue(combinacoes.containsKey(z.nome() + "_" + f), "a forma " + z.nome() + "_" + f + " nunca aparece: " + combinacoes);
+			}
+		}
+		for (Map.Entry<String, Integer> e : combinacoes.entrySet()) {
+			assertTrue(e.getValue() < comAlgum * 0.3, "uma forma em mais de 30% dos amassados: " + e);
+		}
+	}
+
+	@Test
+	void asCoerenciasDoAmassado() {
+		List<Carro> todos = muitosCarros(new ArrayList<>(), new ArrayList<>());
+		for (Carro c : todos) {
+			int a = c.amassado();
+			assertFalse(c.portaAberta() == 0 && Amassado.pesado(a, Amassado.Zona.LADO_E), "a porta esquerda aberta no lado amassado: " + c);
+			assertFalse(c.portaAberta() == 1 && Amassado.pesado(a, Amassado.Zona.LADO_D), "a porta direita aberta no lado amassado: " + c);
+			assertFalse(c.portaAberta() == 2 && Amassado.pesado(a, Amassado.Zona.TRASEIRA), "o porta-malas aberto na traseira amassada: " + c);
+			assertFalse(c.vidro() == 0 && c.amassado(Amassado.Zona.TETO) == Amassado.AFUNDADO, "o vidro inteiro no teto afundado: " + c);
+		}
+	}
+
+	@Test
+	void naFilaABatidaEncosta() {
+		Greide g = new Greide((x, z) -> 68);
+		Desgaste d = new Desgaste(POVOADOS);
+		int pares = 0;
+		for (int i = 0; i < 80; i++) {
+			Povoado a = new Povoado(Povoados.Tipo.VILA, i * 5000, 0, 100, 10 + i);
+			Povoado b = new Povoado(Povoados.Tipo.VILA, i * 5000 + 3000, 1500, 100, 1000 + i);
+			Trecho t = POVOADOS.trecho(a, b);
+			List<Carro> lista = Frota.sortear(t, g, d);
+			for (int k = 0; k + 1 < lista.size(); k++) {
+				Carro c = lista.get(k);
+				Carro o = lista.get(k + 1);
+				if (c.fila() == 0 || o.fila() == 0 || !Amassado.encostado(c.amassado()) || !Amassado.encostado(o.amassado())) {
+					continue;
+				}
+				double[] dir = Povoados.direcaoNaEstacao(t, Povoados.posicao(t, o.x(), o.z()).estacao());
+				double vao = Frota.alcance(o, dir)[0] - Frota.alcance(c, dir)[1];
+				assertTrue(vao > -0.05, "os da fila se sobrepõem: " + vao + "\n" + c + "\n" + o);
+				if (vao < 0.15) {
+					pares++;
+					// quem bateu: a frente do de trás e a traseira do da frente (o sentido diz quem está atrás)
+					boolean temFrente = c.amassado(Amassado.Zona.FRENTE) != 0 || o.amassado(Amassado.Zona.FRENTE) != 0;
+					boolean temTraseira = c.amassado(Amassado.Zona.TRASEIRA) != 0 || o.amassado(Amassado.Zona.TRASEIRA) != 0;
+					assertTrue(temFrente || temTraseira, "o par encostado sem amassado na ponta: " + c + " e " + o);
+				}
+			}
+		}
+		System.out.printf("[medida] pares encostados nas filas de 80 rodovias: %d%n", pares);
+		assertTrue(pares > 3, "nenhum engavetamento: " + pares);
+	}
+
+	@Test
+	void oBatidoNaSubidaApoiaAsQuatroRodas() {
+		// ⛑ 06/10/2026, a revisão: com o sinal da rolagem trocado, o batido de lado para a subida ficava com uma roda
+		// no ar. A rua norte-sul sobe de 68 a 78 em 120: os quatro cantos de baixo seguem o plano da rua
+		Greide g = new Greide((x, z) -> 68);
+		Desgaste d = new Desgaste(POVOADOS);
+		int conferidos = 0;
+		for (int i = 0; i < 400; i++) {
+			Povoado a = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 0, 0, 500 + i);
+			Povoado b = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 120, 0, 600 + i);
+			g.fixarAltura(a, 68);
+			g.fixarAltura(b, 78);
+			Trecho rua = Povoados.rua(a, b);
+			for (Carro c : Frota.sortear(rua, g, d)) {
+				if (!c.deRodas() || Math.abs(Math.sin(Math.toRadians(c.rumo()))) < 0.5) {
+					continue;
+				}
+				Postura.Matriz m = Postura.matriz(c);
+				double w = c.tipo().largura / 32.0;
+				double l = c.tipo().comprimento / 32.0;
+				double b0 = TipoDeCarro.fundo(c.rodas()) / 16.0;
+				double menor = Double.MAX_VALUE;
+				double maior = -Double.MAX_VALUE;
+				for (double[] canto : new double[][] {{-w, -l}, {w, -l}, {-w, l}, {w, l}}) {
+					double[] p = m.noMundo(canto[0], b0, canto[1]);
+					double rua0 = 68 + 10 * (c.z() + p[2]) / 120;
+					double fora = c.chao() + p[1] - rua0;
+					menor = Math.min(menor, fora);
+					maior = Math.max(maior, fora);
+				}
+				assertTrue(maior - menor < 0.05, "um canto fora do plano da rua (" + (maior - menor) + "): " + c);
+				conferidos++;
+			}
+		}
+		assertTrue(conferidos > 5, "batidos de lado na subida: " + conferidos);
 	}
 }

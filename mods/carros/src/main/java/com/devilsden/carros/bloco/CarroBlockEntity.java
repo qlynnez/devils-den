@@ -16,7 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * A ficha do carro, guardada no bloco do meio dele (o BlocoCarro): o tipo, onde fica o meio do carro em
  * relação ao bloco, o rumo, a inclinação e como ele está (a cor, a ferrugem, os vidros, as rodas, as
- * portas, se capotou). O cliente recebe a ficha com o chunk e desenha o carro (CarroRenderer).
+ * portas, a pose, os amassados, os acessórios). O cliente recebe a ficha com o chunk e desenha o carro
+ * (CarroRenderer). A ficha antiga, sem os campos novos, fica com o carro inteiro e de uma cor só.
  */
 public class CarroBlockEntity extends BlockEntity {
 	private TipoDeCarro tipo = TipoDeCarro.HATCH;
@@ -33,6 +34,9 @@ public class CarroBlockEntity extends BlockEntity {
 	private int portaFaltando = -1;
 	private float rolagem;
 	private Postura.Apoio apoio = Postura.Apoio.CHAO;
+	private int cor2 = -1;
+	private int amassado;
+	private int extras;
 
 	public CarroBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosCarros.TIPO_CARRO, pos, estado);
@@ -54,6 +58,9 @@ public class CarroBlockEntity extends BlockEntity {
 		this.portaFaltando = c.portaFaltando();
 		this.rolagem = c.rolagem();
 		this.apoio = c.apoio();
+		this.cor2 = c.cor2();
+		this.amassado = c.amassado();
+		this.extras = c.extras();
 		this.setChanged();
 	}
 
@@ -74,6 +81,9 @@ public class CarroBlockEntity extends BlockEntity {
 		tag.putByte("porta_faltando", (byte) this.portaFaltando);
 		tag.putFloat("rolagem", this.rolagem);
 		tag.putByte("apoio", (byte) this.apoio.ordinal());
+		tag.putInt("cor2", this.cor2);
+		tag.putInt("amassado", this.amassado);
+		tag.putInt("extras", this.extras);
 	}
 
 	@Override
@@ -98,6 +108,10 @@ public class CarroBlockEntity extends BlockEntity {
 		this.rolagem = tag.getFloat("rolagem");
 		int a = tag.getByte("apoio");
 		this.apoio = Postura.Apoio.values()[Math.max(0, Math.min(Postura.Apoio.values().length - 1, a))];
+		// sem a tag, o getInt dá 0, que é preto: a ficha antiga fica sem a cor 2
+		this.cor2 = tag.contains("cor2") ? tag.getInt("cor2") : -1;
+		this.amassado = tag.getInt("amassado");
+		this.extras = tag.getInt("extras");
 	}
 
 	@Override
@@ -110,10 +124,14 @@ public class CarroBlockEntity extends BlockEntity {
 		return this.saveWithoutMetadata();
 	}
 
-	/** O carro inteiro de novo (para achar os blocos que ele ocupa). */
+	/**
+	 * O carro inteiro de novo (para achar os blocos que ele ocupa: os amassados e os acessórios entram, porque mudam
+	 * o volume, e o pedaço do carro tem de achar a mesma Pegada).
+	 */
 	public Carro carro() {
 		return new Carro(this.tipo, this.worldPosition.getX() + this.dx, this.worldPosition.getZ() + this.dz, this.worldPosition.getY() + this.dy,
-				this.rumo, this.inclinacao, this.rolagem, this.apoio, this.cor, this.ferrugem, this.vidro, this.rodas, this.portaAberta, this.portaFaltando, 0, 0);
+				this.rumo, this.inclinacao, this.rolagem, this.apoio, this.cor, this.cor2, this.ferrugem, this.vidro, this.rodas, this.portaAberta,
+				this.portaFaltando, this.amassado, this.extras, 0, 0);
 	}
 
 	public TipoDeCarro tipo() {
@@ -171,6 +189,21 @@ public class CarroBlockEntity extends BlockEntity {
 
 	public Postura.Apoio apoio() {
 		return this.apoio;
+	}
+
+	/** A segunda cor, ou -1. */
+	public int cor2() {
+		return this.cor2;
+	}
+
+	/** A forma de cada zona e o bit do encostado (Amassado). */
+	public int amassado() {
+		return this.amassado;
+	}
+
+	/** Os acessórios (um bit por grupo extra_* do modelo). */
+	public int extras() {
+		return this.extras;
 	}
 
 	/** De rodas para cima (a rolagem perto de 180). */

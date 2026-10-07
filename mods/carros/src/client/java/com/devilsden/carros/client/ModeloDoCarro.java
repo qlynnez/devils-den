@@ -3,8 +3,12 @@ package com.devilsden.carros.client;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import com.devilsden.carros.Amassado;
 import com.devilsden.carros.DevilsDenCarros;
 import com.devilsden.carros.TipoDeCarro;
 import com.google.gson.JsonArray;
@@ -24,7 +28,10 @@ import net.minecraft.resources.ResourceLocation;
  * dono pode abrir e mexer). Monta as peças como as dos mobs do jogo: cada grupo do Blockbench vira uma
  * parte (com o pivô no "origin" do grupo), cada cubo uma caixa com a "uv_offset", e X e Y trocam de
  * sinal (o desenhista, CarroRenderer, desvira com a escala (-1, -1, 1), como o jogo faz com os mobs).
- * As partes que se mexem: as duas portas da frente, o porta-malas, as rodas e os aros (a roda sem o pneu).
+ * O cubo girado (a chapa dobrada do amassado, ou um que o dono girar no Blockbench) vira uma sub-parte com o
+ * pivô no "origin" dele, como o exportador do Blockbench faz (o osso "<cubo>_r1").
+ * As partes que se mexem: as duas portas da frente, o porta-malas, as rodas e os aros (a roda sem o pneu);
+ * e as formas de cada zona ("<pai>__<zona>_<forma>"): uma aparece, as outras somem (amassar).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -38,6 +45,10 @@ public final class ModeloDoCarro {
 	public final ResourceLocation pintura;
 	public final ResourceLocation[] detalhes = new ResourceLocation[3];
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
+	private static final Pattern VARIANTE = Pattern.compile("__(frente|traseira|teto|lado_e|lado_d)_(\\d)$");
+	/** As partes de cada forma de cada zona: [zona][forma] (null: o modelo não tem). */
+	@SuppressWarnings("unchecked")
+	private final List<ModelPart>[][] variantes = new List[Amassado.Zona.values().length][8];
 
 	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos) {
 		this.raiz = raiz;
@@ -46,7 +57,17 @@ public final class ModeloDoCarro {
 			for (String nome : caminho) {
 				p = p.getChild(nome);
 			}
-			this.partes.put(caminho.get(caminho.size() - 1), p);
+			String nome = caminho.get(caminho.size() - 1);
+			this.partes.put(nome, p);
+			Matcher x = VARIANTE.matcher(nome);
+			if (x.find()) {
+				int z = Amassado.Zona.valueOf(x.group(1).toUpperCase(Locale.ROOT)).ordinal();
+				int f = Integer.parseInt(x.group(2));
+				if (this.variantes[z][f] == null) {
+					this.variantes[z][f] = new ArrayList<>();
+				}
+				this.variantes[z][f].add(p);
+			}
 		}
 		ModelPart carro = raiz.getChild("carro");
 		this.portaEsquerda = carro.getChild("porta_esquerda");
@@ -60,6 +81,24 @@ public final class ModeloDoCarro {
 		for (int i = 0; i < 3; i++) {
 			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[i] + ".png");
 			this.ferrugem[i] = DevilsDenCarros.id("textures/carro/" + n + "_ferrugem_" + (i + 1) + ".png");
+		}
+	}
+
+	/** Mostra a forma de cada zona (a que o modelo não tiver vira a normal; a zona sem formas fica como está). */
+	public void amassar(int amassado) {
+		for (Amassado.Zona z : Amassado.Zona.values()) {
+			List<ModelPart>[] formas = this.variantes[z.ordinal()];
+			int f = Amassado.forma(amassado, z);
+			if (formas[f] == null) {
+				f = 0;
+			}
+			for (int i = 0; i < formas.length; i++) {
+				if (formas[i] != null) {
+					for (ModelPart p : formas[i]) {
+						p.visible = i == f;
+					}
+				}
+			}
 		}
 	}
 
@@ -95,10 +134,15 @@ public final class ModeloDoCarro {
 		float[] r = g.has("rotation") ? numeros(g.getAsJsonArray("rotation")) : new float[3];
 		CubeListBuilder cubos = CubeListBuilder.create();
 		List<JsonObject> subgrupos = new ArrayList<>();
+		List<JsonObject> girados = new ArrayList<>();
 		for (JsonElement filho : g.getAsJsonArray("children")) {
 			if (filho.isJsonPrimitive()) {
 				JsonObject e = elementos.get(filho.getAsString());
 				if (e == null) {
+					continue;
+				}
+				if (girado(e)) {
+					girados.add(e);
 					continue;
 				}
 				float[] de = numeros(e.getAsJsonArray("from"));
@@ -113,9 +157,36 @@ public final class ModeloDoCarro {
 		PartDefinition parte = pai.addOrReplaceChild(g.get("name").getAsString(), cubos,
 				PartPose.offsetAndRotation(-(o[0] - origemDoPai[0]), -(o[1] - origemDoPai[1]), o[2] - origemDoPai[2],
 						(float) Math.toRadians(-r[0]), (float) Math.toRadians(-r[1]), (float) Math.toRadians(r[2])));
+		for (JsonObject e : girados) {
+			// a sub-parte do cubo girado: o pivô no "origin" do cubo; X e Y trocam de sinal, na posição e na rotação
+			// (S·R·S), como no grupo
+			float[] pv = numeros(e.getAsJsonArray("origin"));
+			float[] rc = numeros(e.getAsJsonArray("rotation"));
+			float[] de = numeros(e.getAsJsonArray("from"));
+			float[] ate = numeros(e.getAsJsonArray("to"));
+			float[] uv = numeros(e.getAsJsonArray("uv_offset"));
+			parte.addOrReplaceChild(e.get("name").getAsString() + "_r",
+					CubeListBuilder.create().texOffs((int) uv[0], (int) uv[1]).addBox(-(ate[0] - pv[0]), -(ate[1] - pv[1]), de[2] - pv[2], ate[0] - de[0],
+							ate[1] - de[1], ate[2] - de[2]),
+					PartPose.offsetAndRotation(-(pv[0] - o[0]), -(pv[1] - o[1]), pv[2] - o[2], (float) Math.toRadians(-rc[0]), (float) Math.toRadians(-rc[1]),
+							(float) Math.toRadians(rc[2])));
+		}
 		for (JsonObject s : subgrupos) {
 			grupo(parte, s, o, elementos, caminho, caminhos);
 		}
+	}
+
+	/** O cubo tem rotação (alguma diferente de zero)? */
+	private static boolean girado(JsonObject e) {
+		if (!e.has("rotation")) {
+			return false;
+		}
+		for (float v : numeros(e.getAsJsonArray("rotation"))) {
+			if (Math.abs(v) > 1e-4) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static float[] numeros(JsonArray a) {

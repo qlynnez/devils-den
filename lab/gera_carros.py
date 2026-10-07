@@ -23,8 +23,13 @@ num .bbmodel que o dono pode abrir no Blockbench; o jogo le o mesmo arquivo (Mod
   <tipo>_ferrugem_<1..3>.png (manchas por cima da pintura).
 - Arte NOSSA, do zero: nada copiado da Mojang.
 
+- Os AMASSADOS (lab/amassados.py): cada zona (frente, traseira, teto, lado_e, lado_d) ganha as formas amassadas,
+  grupos "<pai>__<zona>_<forma>" escondidos; o cubo girado (a chapa dobrada) leva "rotation" e "origin" (o pivo),
+  como o Blockbench guarda. A pintura de cada pedaco recorta a da peca original (amassados.pintar).
+
     python lab/gera_carros.py            escreve os .bbmodel e as texturas no mod
     python lab/gera_carros.py --previa   tambem salva uma previa (as texturas lado a lado) no scratchpad
+    python lab/gera_carros.py TIPO ...   so os tipos pedidos
 """
 import base64
 import math
@@ -37,6 +42,9 @@ import zlib
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import amassados  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -170,6 +178,10 @@ def seg(m, nome, de, ate, material="pintura", faces=None, grupo="carro", passo=N
         if i < n - 1:
             f["s"] = "nada"
         m.cubo(f"{nome}_{i}" if n > 1 else nome, (de[0], de[1], cortes[i]), (ate[0], ate[1], cortes[i + 1]), material, f, grupo, zona)
+        if n > 1:
+            # os pedacos recortam a pintura do cubo inteiro: a sujeira, o desbote e a ferrugem correm sem emenda
+            # (a revisao de 06/10/2026: sem isso, o onibus e o bau tinham uma junta a cada 3 blocos)
+            m.cubos[-1]["fonte"] = {"nome": nome, "de": list(de), "ate": list(ate)}
 
 
 def lado_seg(m, z0, z1, meio, y0, y1, nome, grupo="carro", material="pintura", lados="ed", zona=True):
@@ -359,6 +371,8 @@ def van():
 
 
 TIPOS = {"hatch": hatch, "seda": seda, "picape": picape, "van": van}
+# o META de cada veiculo de lab/veiculos/ (as medidas e as regras que o jogo precisa)
+METAS = {}
 
 
 def tipos_de_lab_veiculos():
@@ -369,6 +383,7 @@ def tipos_de_lab_veiculos():
     achados = {}
     if not os.path.isdir(pasta):
         return achados
+    METAS.clear()
     for arquivo in sorted(os.listdir(pasta)):
         if not arquivo.endswith(".py") or arquivo.startswith("_"):
             continue
@@ -377,6 +392,7 @@ def tipos_de_lab_veiculos():
         modulo = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(modulo)
         achados[nome] = modulo.modelo
+        METAS[nome] = getattr(modulo, "META", {})
     return achados
 
 
@@ -866,11 +882,16 @@ def bbmodel(m, previa_png):
         nomes_face = {"n": "north", "s": "south", "l": "east", "o": "west", "c": "up", "b": "down"}
         reg = regioes(c)
         faces = {nome: {"uv": list(reg[f]), "texture": 0} for f, nome in nomes_face.items()}
-        elementos.append({
+        el = {
             "name": c["nome"], "box_uv": True, "rescale": False, "locked": False, "render_order": "default",
             "allow_mirror_modeling": True, "from": c["de"], "to": c["ate"], "autouv": 0, "color": 0,
             "origin": list(m.grupos[c["grupo"]]), "uv_offset": c["uv"], "faces": faces, "type": "cube", "uuid": ident,
-        })
+        }
+        if "rot" in c:
+            # o cubo girado (a chapa dobrada do amassado): graus, em volta do pivo dele, como o Blockbench guarda
+            el["rotation"] = list(c["rot"])
+            el["origin"] = list(c["pivo"])
+        elementos.append(el)
     filhos = {g: [] for g in m.grupos}
     for c in m.cubos:
         filhos[c["grupo"]].append(ids[c["nome"]])
@@ -905,14 +926,26 @@ def salvar(arr, caminho):
     Image.fromarray(arr, "RGBA").save(caminho, optimize=True)
 
 
+def gerar(nome):
+    """O modelo pronto: os amassados (se o veiculo amassa), as caixas de UV e as texturas (em m.texturas)."""
+    m = TIPOS[nome]()
+    m.amassa = METAS.get(nome, {}).get("amassa", True) and getattr(m, "amassa", True)
+    amassados.amassar(m, np.random.default_rng(zlib.crc32(("amassar/" + nome).encode("utf-8"))))
+    amassados.empacotar(m)
+    m.texturas = amassados.pintar(m, sys.modules[__name__])
+    return m
+
+
 def main():
     os.makedirs(MODELOS, exist_ok=True)
     os.makedirs(TEXTURAS, exist_ok=True)
     previas = []
+    pedidos = [a for a in sys.argv[1:] if not a.startswith("--")]
     for nome, fazer in TIPOS.items():
-        m = fazer()
-        empacotar(m)
-        base, det, ferr = texturas(m)
+        if pedidos and nome not in pedidos:
+            continue
+        m = gerar(nome)
+        base, det, ferr = m.texturas
         salvar(base, os.path.join(TEXTURAS, f"{nome}_pintura.png"))
         caminho2 = os.path.join(TEXTURAS, f"{nome}_pintura2.png")
         if m.pintura2 is not None:
