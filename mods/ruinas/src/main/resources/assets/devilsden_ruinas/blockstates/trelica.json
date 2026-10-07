@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,peca=sobe": {
+      "model": "devilsden_ruinas:block/trelica_sobe"
+    },
+    "axis=x,peca=desce": {
+      "model": "devilsden_ruinas:block/trelica_desce"
+    },
+    "axis=x,peca=cruz": {
+      "model": "devilsden_ruinas:block/trelica_cruz"
+    },
+    "axis=z,peca=sobe": {
+      "model": "devilsden_ruinas:block/trelica_sobe",
+      "y": 90
+    },
+    "axis=z,peca=desce": {
+      "model": "devilsden_ruinas:block/trelica_desce",
+      "y": 90
+    },
+    "axis=z,peca=cruz": {
+      "model": "devilsden_ruinas:block/trelica_cruz",
+      "y": 90
+    }
+  }
+}

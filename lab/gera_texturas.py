@@ -302,6 +302,207 @@ PARTICULAS_GERADAS = [
 ]
 
 
+# ----------------------------------------------------------------------- a ferrovia (M4A1a)
+# A bitola larga do dono (07/10/2026). As faixas de UV de cada textura sao as de GeometriaDoTrilho.uv (mods/ruinas):
+# o dormente e o trilho usam linhas da textura, nao o quadrado inteiro. Sementes 9501 a 9512.
+def _pedras(rng, quantas, tons, contorno):
+    """Brita angulosa (tileavel): cada pixel e' da pedra cujo centro esta' mais perto, dando a volta no bloco; cada
+    pedra tem um tom; a borda de baixo de cada pedra e' a sombra (o contorno escuro) e a de cima, o brilho."""
+    # ⛑ 07/10/2026 — com o contorno em toda a volta (onde duas pedras quase empatam), pedras de 2-3 px viravam metade
+    # contorno: a brita ficava escura e manchada. A sombra so' embaixo deixa o volume e um terco escuro.
+    centros = rng.random((quantas, 2)) * N
+    cor = rng.integers(0, len(tons), quantas)
+    luz = rng.uniform(-8, 8, quantas)
+    grao = rng.uniform(-6, 6, (N, N))
+    dona = np.zeros((N, N), dtype=int)
+    for y in range(N):
+        for x in range(N):
+            d = (centros - (x + 0.5, y + 0.5) + N / 2) % N - N / 2
+            dona[y, x] = int(np.argmin(np.hypot(d[:, 0], d[:, 1])))
+    img = np.zeros((N, N, 3))
+    for y in range(N):
+        for x in range(N):
+            a = dona[y, x]
+            img[y, x] = hexa(tons[cor[a]]) + luz[a] + grao[y, x]
+            if dona[(y + 1) % N, x] != a:
+                img[y, x] = hexa(contorno) + grao[y, x] * 0.5
+            elif dona[(y - 1) % N, x] != a:
+                img[y, x] += 14
+    return img
+
+
+def lastro():
+    """A brita da via: pedras angulosas de 2 a 3 px, cinza (do escuro ao claro), contorno escuro e uns pontos de
+    ferrugem (o po' do trilho que a chuva leva para o lastro)."""
+    # ⛑ 07/10/2026 — a 1a versao (cinco tons do #4F4C48 ao #9E978C) virou camuflagem na previa 3x3: as pedras
+    # claras grandes faziam um desenho que se repetia. Tons mais perto uns dos outros.
+    rng = np.random.default_rng(9501)
+    img = _pedras(rng, 30, ["#5E5A55", "#6A665F", "#77726A", "#847E75", "#8F897F"], "#3A3632")
+    sorteio = rng.random((N, N))
+    img[sorteio < 0.03] = hexa("#6B4A33")
+    return img
+
+
+def cascalho():
+    """O cascalho da berma: mais fino e mais marrom que o lastro, com terra entre as pedrinhas."""
+    rng = np.random.default_rng(9502)
+    img = _pedras(rng, 52, ["#5A5045", "#6B6053", "#7D7262", "#8E8372"], "#40382F")
+    terra = normalizar(0.6 * ruido(rng, 4) + 0.4 * rng.random((N, N)))
+    img[terra > 0.72] = paleta(normalizar(rng.random((N, N))), ["#4A3F33", "#55493B"])[terra > 0.72]
+    return img
+
+
+def _veio(rng, linhas, tons):
+    """Linhas de madeira com o veio ao comprido (ruido esticado em u)."""
+    v = normalizar(0.55 * np.repeat(rng.random((N, 1)), N, axis=1) + 0.30 * ruido(rng, 4) + 0.15 * rng.random((N, N)))
+    return paleta(v, tons)[:linhas]
+
+
+def dormente_madeira():
+    """O dormente de madeira (faixas de UV): linhas 0-3 o topo (o veio comprido, duas rachaduras e as placas escuras
+    onde passam os trilhos, em u 3 e 12), linha 4 o lado; linhas 6-9 o topo podre (escuro, cinza, a borda comida) e 10
+    o lado podre. A madeira velha e' cinza-marrom, com o creosoto escuro."""
+    # ⛑ 07/10/2026 — a 1a versao (do #3B2E25 ao #7A6450, o creosoto novo) sumia no lastro na previa vista de cima: o
+    # dormente velho e' cinza-marrom, desbotado pelo sol.
+    rng = np.random.default_rng(9503)
+    tons = ["#4E4034", "#5C4C3E", "#6A5847", "#786551", "#86725C"]
+    img = np.zeros((N, N, 3))
+    img[:] = _veio(rng, N, tons)
+    # as rachaduras ao comprido, finas e fora do meio (no meio, todo dormente ganhava a mesma risca escura)
+    for y, x0 in ((1, int(rng.integers(5, 8))), (2, int(rng.integers(9, 11)))):
+        img[y, x0:x0 + int(rng.integers(2, 4))] = hexa("#463A2F")
+    for x in (2, 3, 12, 13):                                        # a placa de apoio do trilho, de aco enferrujado
+        img[0:4, x] = hexa("#3A2A22" if x in (2, 13) else "#5E3A24")
+    img[4] = _veio(rng, 1, ["#3A2E25", "#45372C", "#504033"])[0]
+    img[5] = img[4]
+    podre = _veio(rng, 5, ["#3A322B", "#463C33", "#52473C", "#5E5245"])
+    img[6:11] = podre
+    for x in range(N):                                              # a borda comida do topo podre
+        if rng.random() < 0.35:
+            img[6 if rng.random() < 0.5 else 9, x] = hexa("#17120F")
+    img[10] = _veio(rng, 1, ["#1E1814", "#29211B", "#332A22"])[0]
+    img[11:] = _veio(rng, 5, tons)
+    return img
+
+
+def dormente_concreto():
+    """O dormente de concreto (o mesmo arranjo do de madeira): cinza claro, os grampos escuros enferrujados em u 3 e
+    12, o meio mais estreito (mais escuro); nas linhas 6-10, o trincado."""
+    rng = np.random.default_rng(9504)
+    v = normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8))
+    img = paleta(v, ["#7E7B74", "#8A8780", "#97948C", "#A8A59C"])
+    img[0:4, 6:10] *= 0.86                                          # o meio afinado (a sombra da cintura)
+    img[6:10, 6:10] *= 0.86
+    for x in (2, 3, 12, 13):                                        # o grampo (o clipe que prende o trilho)
+        for y in (0, 3, 6, 9):
+            img[y, x] = hexa("#4A3A30")
+        img[1:3, x] = hexa("#5E3A24")
+        img[7:9, x] = hexa("#5E3A24")
+    img[4] = img[4] * 0.78
+    img[5] = img[4]
+    img[10] = img[10] * 0.78
+    for _ in range(2):                                              # as trincas do trincado
+        x = int(rng.integers(1, 15))
+        for y in range(6, 11):
+            img[y, x % N] = hexa("#4C4A45")
+            x += int(rng.integers(-1, 2))
+    img[6:10, 0] = hexa("#5C5A54")                                  # a ponta lascada
+    img[9, 14:16] = hexa("#5C5A54")
+    return img
+
+
+def trilho():
+    """O trilho enferrujado (faixas de UV): linhas 0-1 o boleto visto de cima (ferrugem, um fio mais claro no meio,
+    gasto pelas rodas antes do fim), 2-3 a alma escura (o lado; o sulco da passagem usa a linha 2), 4-5 a ponta (o
+    perfil em I). O resto, ferrugem."""
+    rng = np.random.default_rng(9505)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8)), ["#4E3020", "#5E3A26", "#6C432B", "#7A4C31"])
+    # ⛑ 07/10/2026 — o boleto na cor da alma (do #6C432B ao #86563A) nao se destacava do dormente na previa: o topo
+    # do trilho e' a ferrugem mais clara, onde a roda gastou antes do fim.
+    img[0] = paleta(normalizar(rng.random((N, N))), ["#7A4C31", "#8A5838", "#9A6440", "#A56C46"])[0]
+    img[1] = paleta(normalizar(rng.random((N, N))), ["#6C432B", "#7A4C31", "#86563A"])[1]
+    img[2] = paleta(normalizar(rng.random((N, N))), ["#241914", "#2E211A", "#382820"])[2]
+    img[3] = paleta(normalizar(rng.random((N, N))), ["#2E211A", "#3A2A20", "#4A3226"])[3]
+    img[4:6, 0:2] = hexa("#2A1E17")                                 # o perfil em I: o boleto, a alma e o patim
+    img[4, 0:2] = hexa("#6C432B")
+    img[5, 0:2] = hexa("#4E3020")
+    return img
+
+
+def passagem():
+    """O painel da passagem de nivel: borracha escura com estrias finas, em placas de 8 texels separadas por juntas
+    escuras, e as travas (os parafusos) de concreto claro nos cantos."""
+    rng = np.random.default_rng(9506)
+    v = normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4))
+    img = paleta(v, ["#2C2C2E", "#333335", "#3A3A3C", "#424244"])
+    for y in range(N):
+        if y % 2 == 1:
+            img[y] += 6                                             # as estrias da borracha
+    img[:, (0, 8)] = hexa("#1C1C1E")                                # as juntas
+    img[(0, 8), :] = hexa("#1C1C1E")
+    for x in (2, 6, 10, 14):
+        for y in (2, 6, 10, 14):
+            if rng.random() < 0.8:
+                img[y, x] = hexa("#6E6C68")
+    return img
+
+
+def _barra_diagonal(img, rng, sobe=True):
+    """A barra de aco enferrujada de canto a canto (3 px), com rebites: emenda na diagonal do bloco vizinho."""
+    tons = paleta(normalizar(rng.random((N, N))), ["#4A3426", "#5A3E2C", "#6B4832", "#7A5236"])
+    for y in range(N):
+        for x in range(N):
+            d = (x + y - (N - 1)) if sobe else (x - y)
+            if abs(d) <= 1:
+                img[y, x, :3] = tons[y, x]
+                img[y, x, 3] = 255
+                if d == 0 and (x % 5 == 2):
+                    img[y, x, :3] = hexa("#8A6A4E")                 # o rebite
+    return img
+
+
+def trelica():
+    """O painel da trelica (RGBA, recorte): a barra que SOBE, de baixo a esquerda para cima a direita; o resto e' vao."""
+    rng = np.random.default_rng(9507)
+    return _barra_diagonal(np.zeros((N, N, 4)), rng, True)
+
+
+def trelica_cruz():
+    """A cruz da trelica (RGBA): as duas barras."""
+    rng = np.random.default_rng(9508)
+    img = _barra_diagonal(np.zeros((N, N, 4)), rng, True)
+    return _barra_diagonal(img, rng, False)
+
+
+def para_choque():
+    """O para-choque da via (faixas de UV): em cima a esquerda (12 x 6) a frente da viga, listrada em diagonal de
+    vermelho e branco desbotados; embaixo dela (12 x 4) o topo da viga; a direita (4 x 12) o lado do poste com os
+    parafusos e (4 x 4) o topo dele; o resto, aco enferrujado."""
+    rng = np.random.default_rng(9509)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8)), ["#3E3B38", "#4A4540", "#55504A"])
+    img = _ferrugem(img, rng, 0.5, ("#5E3A24", "#74462A", "#8A5530"))
+    for y in range(6):
+        for x in range(12):
+            listra = ((x + y) // 3) % 2 == 0
+            img[y, x] = hexa("#8E3B32" if listra else "#CFC8B8") + rng.uniform(-12, 8)
+    sujeira = rng.random((6, 12)) < 0.18
+    img[0:6, 0:12][sujeira] = hexa("#6B4A33")
+    img[0, 0:12] *= 0.8
+    img[5, 0:12] *= 0.8
+    for y in (2, 9):
+        img[y, 13] = hexa("#7A706A")
+        img[y, 14] = hexa("#7A706A")
+    return img
+
+
+def geradores_da_ferrovia():
+    """As entradas (mod, nome, gerador) para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    return [(m, "lastro", lastro), (m, "cascalho", cascalho), (m, "dormente_madeira", dormente_madeira),
+            (m, "dormente_concreto", dormente_concreto), (m, "trilho", trilho), (m, "passagem", passagem),
+            (m, "trelica", trelica), (m, "trelica_cruz", trelica_cruz), (m, "para_choque", para_choque)]
+
+
 # ------------------------------------------------------------------------- as rodovias (M3a)
 def _rachaduras(img, rng, quantas, cor):
     """Rachaduras finas e tortas: caminhadas que mudam de rumo aos poucos e dao a volta no bloco
@@ -1693,6 +1894,7 @@ GERADORES = [
     ("devilsden_ruinas", "tambor_topo", tambor_topo),
 ]
 GERADORES += geradores_do_mobiliario()
+GERADORES += geradores_da_ferrovia()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

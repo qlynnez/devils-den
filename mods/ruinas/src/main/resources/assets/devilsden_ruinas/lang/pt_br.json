@@ -67,5 +67,15 @@
   "block.devilsden_ruinas.placa_onibus": "Placa de Ponto de Ônibus",
   "block.devilsden_ruinas.cobertura_do_ponto": "Cobertura de Ponto de Ônibus",
   "block.devilsden_ruinas.banco_do_ponto": "Banco de Ponto de Ônibus",
-  "block.devilsden_ruinas.bicicletario": "Bicicletário"
+  "block.devilsden_ruinas.bicicletario": "Bicicletário",
+  "block.devilsden_ruinas.lastro": "Lastro",
+  "block.devilsden_ruinas.cascalho": "Cascalho",
+  "block.devilsden_ruinas.trilho": "Trilho",
+  "block.devilsden_ruinas.trilho_na_curva": "Trilho na Curva",
+  "block.devilsden_ruinas.trilho_na_passagem": "Trilho na Passagem de Nível",
+  "block.devilsden_ruinas.passagem": "Painel de Passagem de Nível",
+  "block.devilsden_ruinas.laje_de_passagem": "Laje de Passagem de Nível",
+  "block.devilsden_ruinas.para_choque": "Para-choque de Via",
+  "block.devilsden_ruinas.trilho_solto": "Trilho Solto",
+  "block.devilsden_ruinas.trelica": "Treliça de Aço"
 }

@@ -20,7 +20,7 @@ Estado em 06/10/2026 (M4a):
 | `mods/nucleo` | devilsden_nucleo | só carrega e escreve no log | — |
 | `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas, o vulcão e o Nether desligado ([[06-o-chao-do-mundo]]) | núcleo |
 | `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
-| `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]) | núcleo, terra |
+| `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]); desde o M4A1a, os blocos da ferrovia: o trilho em bloco dono, as curvas, a passagem de nível, o para-choque ([[10-a-ferrovia]]) | núcleo, terra |
 | `mods/carros` | devilsden_carros | os veículos abandonados (M4a): quinze tipos nas rodovias, nas ruas, nas avenidas, nos estacionamentos, nos postos e nos pontos de ônibus, com a pose, os amassados e a colisão, desenhados a partir dos modelos do Blockbench ([[09-os-carros]]) | núcleo, terra, ruínas |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 

@@ -15,7 +15,7 @@ Comece aqui:
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
 - "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
 - "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
-- "por onde passa a ferrovia, onde ficam os pátios, e como a altura do trilho é calculada?" → [[10-a-ferrovia]].
+- "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, e como é o trilho em blocos?" → [[10-a-ferrovia]].
 
 | documento | responde |
 |---|---|
@@ -29,6 +29,7 @@ Comece aqui:
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
 | [[10-a-ferrovia]] | a ferrovia (M4A1a, a conta pura da rodada 1): quem tem trem e quem liga com quem, os pátios terminais fora das metrópoles, o traçado octilinear com o arco em cordas, os ramais para as vilas, os donos das colunas, o perfil do trilho e os tipos das passagens de nível; os números medidos |
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
+| [[10-a-ferrovia]] | a ferrovia (M4A1a, no mod Ruínas): o trilho de bitola larga em blocos (o bloco dono que desenha a via inteira, as 76 formas de reta, corda e dobra, a altura de 2 em 2 px), os modelos feitos em código, as texturas, a passagem de nível, o para-choque, a treliça e a vitrine |
 
 ## Estado em 06/10/2026
 

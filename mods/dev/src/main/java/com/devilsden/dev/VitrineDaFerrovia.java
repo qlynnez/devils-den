@@ -1,0 +1,127 @@
+package com.devilsden.dev;
+
+import java.util.List;
+
+import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.Camadas;
+import com.devilsden.ruinas.bloco.ParaChoque;
+import com.devilsden.ruinas.bloco.Trelica;
+import com.devilsden.ruinas.bloco.Trilho;
+import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
+import com.devilsden.ruinas.bloco.TrilhoNaPassagem.PisoDaPassagem;
+import com.devilsden.ruinas.bloco.TrilhoSolto;
+import com.devilsden.ruinas.estrada.VitrineDoTrilho;
+import com.devilsden.ruinas.estrada.VitrineDoTrilho.Lugar;
+import com.devilsden.ruinas.estrada.VitrineDoTrilho.Tipo;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+
+/**
+ * A vitrine da ferrovia (M4A1a), debaixo de {@code /dd ferrovia} (o perfil está em ComandosFerrovia):
+ * <pre>
+ * /dd ferrovia vitrine     põe todos os blocos da ferrovia numa grade ao lado (a leste e ao sul) de quem chamou, para a foto
+ * </pre>
+ * A vitrine (VitrineDoTrilho.lugares, a conta de onde vai cada um): as 76 formas do bloco dono nos níveis 0, 3 e 7, de
+ * madeira e de concreto (seis painéis de 10 × 8, a forma i na coluna i % 10 e na linha i / 10); a passagem de nível nas 76
+ * formas e nos 5 pisos; os para-choques nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; e os trechos (a reta, as
+ * diagonais, a virada de R = 48, a agulha e a rampa de 2 em 2 px). O chão vira cascalho e o ar acima é limpo; cada dono
+ * ganha o lastro nas 8 vizinhas (no mesmo nível) e o bloco cheio embaixo. Não gera terreno: é só para olhar.
+ */
+final class VitrineDaFerrovia {
+	private static final int FLAGS = Block.UPDATE_CLIENTS;
+
+	private VitrineDaFerrovia() {
+	}
+
+	static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("ferrovia").then(Commands.literal("vitrine")
+				.executes(VitrineDaFerrovia::vitrine))));
+	}
+
+	private static int vitrine(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = ctx.getSource().getLevel();
+		BlockPos p = jogador.blockPosition();
+		int ox = p.getX() + 3, oz = p.getZ() + 3, y0 = p.getY();
+		List<Lugar> lugares = VitrineDoTrilho.lugares();
+		int x0 = Integer.MAX_VALUE, z0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z1 = Integer.MIN_VALUE, alto = 0;
+		for (Lugar l : lugares) {
+			x0 = Math.min(x0, l.x() - 4);
+			z0 = Math.min(z0, l.z() - 4);
+			x1 = Math.max(x1, l.x() + 4);
+			z1 = Math.max(z1, l.z() + 4);
+			alto = Math.max(alto, l.dy());
+		}
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		BlockState cascalho = BlocosRuinas.CASCALHO.defaultBlockState();
+		BlockState lastro = BlocosRuinas.LASTRO.defaultBlockState();
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				level.setBlock(pos.set(ox + x, y0 - 1, oz + z), cascalho, FLAGS);
+				for (int y = y0; y <= y0 + alto + 6; y++) {
+					level.setBlock(pos.set(ox + x, y, oz + z), Blocks.AIR.defaultBlockState(), FLAGS);
+				}
+			}
+		}
+		// as vizinhas primeiro (o lastro no nível do dono, ou o piso da pista), depois os donos por cima
+		for (Lugar l : lugares) {
+			int y = y0 + l.dy();
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					int x = ox + l.x() + dx, z = oz + l.z() + dz;
+					if (l.tipo() == Tipo.TRILHO || l.tipo() == Tipo.PARA_CHOQUE) {
+						for (int k = y0 - 1; k < y; k++) {
+							level.setBlock(pos.set(x, k, z), lastro, FLAGS);
+						}
+						if (l.nivel() > 0) {
+							level.setBlock(pos.set(x, y, z), lastro.setValue(Camadas.CAMADAS, l.nivel()), FLAGS);
+						}
+					} else if (l.tipo() == Tipo.PASSAGEM) {
+						PisoDaPassagem piso = PisoDaPassagem.values()[l.piso()];
+						level.setBlock(pos.set(x, y0 - 1, z), BlocosRuinas.CONCRETO.defaultBlockState(), FLAGS);
+						level.setBlock(pos.set(x, y0, z), l.metade() ? piso.laje().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)
+								: piso.bloco().defaultBlockState(), FLAGS);
+					}
+				}
+			}
+		}
+		int postos = 0;
+		for (Lugar l : lugares) {
+			int y = y0 + l.dy();
+			BlockState s = switch (l.tipo()) {
+				case TRILHO -> Trilho.estado(l.forma(), l.nivel(), l.trilhos(), l.madeira());
+				case PASSAGEM -> BlocosRuinas.TRILHO_NA_PASSAGEM.defaultBlockState().setValue(TrilhoNaPassagem.FORMA, l.forma())
+						.setValue(TrilhoNaPassagem.METADE, l.metade()).setValue(TrilhoNaPassagem.PISO, PisoDaPassagem.values()[l.piso()]);
+				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, l.rumo()).setValue(Trilho.NIVEL, l.nivel())
+						.setValue(Trilho.DORMENTE, l.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
+				case TRILHO_SOLTO -> BlocosRuinas.TRILHO_SOLTO.defaultBlockState().setValue(TrilhoSolto.RUMO, l.rumo())
+						.setValue(TrilhoSolto.POSE, l.erguido() ? TrilhoSolto.Pose.ERGUIDO : TrilhoSolto.Pose.DEITADO);
+				case TRELICA -> BlocosRuinas.TRELICA.defaultBlockState().setValue(Trelica.EIXO, l.eixoZ() ? Direction.Axis.Z : Direction.Axis.X)
+						.setValue(Trelica.PECA, Trelica.PecaDaTrelica.values()[l.peca()]);
+			};
+			if (l.tipo() == Tipo.TRILHO || l.tipo() == Tipo.PARA_CHOQUE) {
+				level.setBlock(pos.set(ox + l.x(), y - 1, oz + l.z()), lastro, FLAGS);
+			}
+			level.setBlock(pos.set(ox + l.x(), y, oz + l.z()), s, FLAGS);
+			postos++;
+		}
+		int n = postos, cx = ox, cz = oz, largura = x1 - x0 + 1, fundo = z1 - z0 + 1;
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] vitrine da ferrovia: " + n + " peças a partir de (" + cx + ", " + y0 + ", " + cz
+				+ "), " + largura + " × " + fundo + " blocos (as formas a leste e ao sul; os trechos a partir de x + 160)"), false);
+		return n;
+	}
+}

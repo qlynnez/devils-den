@@ -1,6 +1,6 @@
 ---
 title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
 ---
 
@@ -101,6 +101,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/gera_terra.py` | escreve todo o JSON de mundo do mod Terra (preset, terreno, relevo, biomas, árvores); `--calibrar` acha os limites dos biomas | ao mexer no mundo ([[06-o-chao-do-mundo]]) |
 | `lab/gera_texturas.py` | gera as texturas 16x16 por código (também as animadas e as camadas dos baldes); `--previa` salva uma prévia ampliada | ao criar ou mudar textura |
 | `lab/gera_mobiliario.py` | gera os JSON do mobiliário das ruas (o ajuste do M4a): os blockstates, os modelos e o loot da faixa de pedestre, do semáforo, dos postes torto e caído, das placas, do abrigo de ônibus e do bicicletário; no fim, confere que cada estado casa com uma chave só e que todo modelo existe | ao mexer nesses blocos ([[08-cidades-e-estradas]]); as texturas deles saem do `lab/gera_texturas.py` |
+| `lab/gera_ferrovia.py` | gera os JSON da ferrovia (M4A1a): os blockstates, os modelos e o loot do lastro e do cascalho em camadas, do painel da passagem de nível e da laje dele e da treliça, e os modelos de item do trilho, do para-choque e do trilho solto (que apontam para os modelos feitos em código); no fim, confere os estados, os modelos e as texturas | ao mexer nesses blocos ([[10-a-ferrovia]]); as texturas saem do `lab/gera_texturas.py` |
 | `lab/gera_loot.py` | gera as tabelas de loot dos baús e barris das ruínas, uma por categoria de prédio (M3d); `--lista` mostra a chance de cada item | ao mexer no loot ([[08-cidades-e-estradas]]) |
 | `lab/gera_carros.py` | gera os veículos abandonados (M4a): o modelo de cada tipo no formato do Blockbench (`.bbmodel`), com as formas dos amassados, e as texturas (a pintura, a pintura 2, os detalhes de cada vidro e os 3 graus de ferrugem); os veículos do ajuste vêm de `lab/veiculos/<tipo>.py` (o `modelo()` e o `META`); `--previa` salva as texturas lado a lado; `python lab/gera_carros.py TIPO` gera só os pedidos | ao mexer nos veículos ([[09-os-carros]]) |
 | `lab/amassados.py` | as formas dos amassados de cada zona (a frente, a traseira, o teto e os lados), o empacotador das caixas de UV e a pintura que recorta a peça inteira; usado pelo `gera_carros.py` | ao mexer nos amassados ([[09-os-carros]]); o `Amassado.java` anda junto |
