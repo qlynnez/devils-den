@@ -429,7 +429,8 @@ class CarrosTest {
 	@Test
 	void asFormasDosAmassadosBatemComOModelo() throws IOException {
 		// cada zona tem todas as formas que a ficha conhece; a ponta de cada fatia da frente e da traseira recua o
-		// que o Amassado.recuo diz (trava o gerador e o jogo juntos); o teto afundado desce o que o tipo diz
+		// que o TipoDeCarro.recuo diz (trava o gerador e o jogo juntos; a frente reta não recua); o teto afundado desce o
+		// que o tipo diz
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
 			JsonObject json = modelo(tipo);
 			Map<String, String> grupos = grupoDeCadaElemento(json);
@@ -468,8 +469,25 @@ class CarrosTest {
 							continue;
 						}
 						double recuo = frente ? ponta[f][canto] - ponta[0][canto] : ponta[0][canto] - ponta[f][canto];
-						assertEquals(Amassado.recuo(z, f, canto), recuo, 0.05, tipo + " " + z + " forma " + f + " canto " + canto);
+						assertEquals(tipo.recuo(z, f, canto), recuo, 0.05, tipo + " " + z + " forma " + f + " canto " + canto);
 					}
+				}
+			}
+			if (tipo.frenteReta) {
+				// ⛑ 07/10/2026 — a frente reta batida não recua (lab/amassados.py, frente_reta): toda forma mostra o para-choque
+				// fora do lugar (pendurado, no chão ou dobrado em V), um cubo girado
+				boolean[] fora = new boolean[Amassado.formas(Amassado.Zona.FRENTE)];
+				for (JsonElement e : json.getAsJsonArray("elements")) {
+					JsonObject el = e.getAsJsonObject();
+					int f = formaDoGrupo(grupos.getOrDefault(el.get("uuid").getAsString(), ""), "frente");
+					if (f > 0 && el.get("name").getAsString().startsWith("para_choque_f") && el.has("rotation")) {
+						for (JsonElement v : el.getAsJsonArray("rotation")) {
+							fora[f] |= Math.abs(v.getAsFloat()) > 1e-3;
+						}
+					}
+				}
+				for (int f = 1; f < fora.length; f++) {
+					assertTrue(fora[f], tipo + ": a frente reta na forma " + f + " sem o para-choque fora do lugar");
 				}
 			}
 			// o teto: o alto do teto afundado e do torto
@@ -486,6 +504,93 @@ class CarrosTest {
 			if (tipo.temForma(Amassado.Zona.TETO, Amassado.AFUNDADO)) {
 				assertEquals(tipo.afundaTeto, alto[0] - alto[Amassado.AFUNDADO], 0.05, tipo + ": o teto afundado");
 				assertEquals(1, alto[0] - alto[Amassado.TETO_E], 0.05, tipo + ": o teto torto");
+			}
+		}
+	}
+
+	/** Os grupos do .bbmodel pelo nome (percorrendo o "outliner"). */
+	private static Map<String, JsonObject> gruposPorNome(JsonObject json) {
+		Map<String, JsonObject> saida = new TreeMap<>();
+		List<JsonObject> pilha = new ArrayList<>();
+		for (JsonElement g : json.getAsJsonArray("outliner")) {
+			pilha.add(g.getAsJsonObject());
+		}
+		while (!pilha.isEmpty()) {
+			JsonObject g = pilha.remove(pilha.size() - 1);
+			saida.put(g.get("name").getAsString(), g);
+			for (JsonElement f : g.getAsJsonArray("children")) {
+				if (f.isJsonObject()) {
+					pilha.add(f.getAsJsonObject());
+				}
+			}
+		}
+		return saida;
+	}
+
+	@Test
+	void asFolhasDaPortaDoOnibusDobramParaDentro() throws IOException {
+		// ⛑ 07/10/2026 — o dono: a porta do ônibus abria como a de um carro, "enquanto um ônibus normalmente abre para
+		// dentro, em duas partes". Cada folha aberta gira o TipoDeCarro.giroDaFolha em Y no modelo; a conta do jogo (o X
+		// invertido: o ponto a (dx, dz) da dobradiça vai para (cos·dx - sen·dz, sen·dx + cos·dz) no gerador) leva os
+		// cantos da folha para dentro do veículo, sem sair do vão da porta, e as duas folhas não se cruzam
+		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			JsonObject json = modelo(tipo);
+			Map<String, JsonObject> porNome = gruposPorNome(json);
+			assertEquals(tipo.portasDobraveis, porNome.containsKey("porta_direita_f0"), tipo + ": as folhas das portas");
+			if (!tipo.portasDobraveis) {
+				continue;
+			}
+			Map<String, String> grupos = grupoDeCadaElemento(json);
+			for (String porta : new String[] {"porta_esquerda", "porta_direita"}) {
+				double vao0 = Double.MAX_VALUE;
+				double vao1 = -Double.MAX_VALUE;
+				double[][] aberta = new double[2][];
+				List<Double> zs = new ArrayList<>();
+				for (int folha = 0; folha < 2; folha++) {
+					String nome = porta + "_f" + folha;
+					float[] o = new float[3];
+					for (int i = 0; i < 3; i++) {
+						o[i] = porNome.get(nome).getAsJsonArray("origin").get(i).getAsFloat();
+					}
+					double ang = TipoDeCarro.giroDaFolha(folha);
+					double cos = Math.cos(ang);
+					double sen = Math.sin(ang);
+					double maisDentro = Double.MAX_VALUE;
+					aberta[folha] = new double[] {Double.MAX_VALUE, -Double.MAX_VALUE};
+					int pecas = 0;
+					for (JsonElement e : json.getAsJsonArray("elements")) {
+						JsonObject el = e.getAsJsonObject();
+						String g = grupos.getOrDefault(el.get("uuid").getAsString(), "");
+						// as peças da folha na forma normal (as do lado amassado giram junto, por desenho)
+						if (!(g.equals(nome) || g.startsWith(nome + "__")) || !normal(g)) {
+							continue;
+						}
+						pecas++;
+						float[] de = numeros(el, "from");
+						float[] ate = numeros(el, "to");
+						vao0 = Math.min(vao0, de[2]);
+						vao1 = Math.max(vao1, ate[2]);
+						for (float x : new float[] {de[0], ate[0]}) {
+							for (float z : new float[] {de[2], ate[2]}) {
+								double dx = x - o[0];
+								double dz = z - o[2];
+								double xa = o[0] + cos * dx - sen * dz;
+								double za = o[2] + sen * dx + cos * dz;
+								assertTrue(Math.abs(xa) <= Math.abs(o[0]) + 0.5, tipo + " " + nome + ": um canto da folha aberta sai do veículo (x " + xa + ")");
+								maisDentro = Math.min(maisDentro, Math.abs(xa));
+								aberta[folha][0] = Math.min(aberta[folha][0], za);
+								aberta[folha][1] = Math.max(aberta[folha][1], za);
+								zs.add(za);
+							}
+						}
+					}
+					assertTrue(pecas > 3, tipo + " " + nome + ": a folha sem peças");
+					assertTrue(maisDentro < Math.abs(o[0]) - 6, tipo + " " + nome + ": a folha aberta não entra no veículo (" + maisDentro + ")");
+				}
+				for (double z : zs) {
+					assertTrue(z >= vao0 - 0.5 && z <= vao1 + 0.5, tipo + " " + porta + ": a folha aberta sai do vão (z " + z + ")");
+				}
+				assertTrue(aberta[0][1] < aberta[1][0], tipo + " " + porta + ": as duas folhas abertas se cruzam");
 			}
 		}
 	}
@@ -608,8 +713,9 @@ class CarrosTest {
 		List<Carro> todos = muitosCarros(new ArrayList<>(), new ArrayList<>());
 		for (Carro c : todos) {
 			int a = c.amassado();
-			assertFalse(c.portaAberta() == 0 && Amassado.pesado(a, Amassado.Zona.LADO_E), "a porta esquerda aberta no lado amassado: " + c);
-			assertFalse(c.portaAberta() == 1 && Amassado.pesado(a, Amassado.Zona.LADO_D), "a porta direita aberta no lado amassado: " + c);
+			// (no ônibus as duas portas ficam à direita: TipoDeCarro.ladoDaPorta)
+			assertFalse(c.portaAberta() == 0 && Amassado.pesado(a, c.tipo().ladoDaPorta(0)), "a porta esquerda aberta no lado amassado: " + c);
+			assertFalse(c.portaAberta() == 1 && Amassado.pesado(a, c.tipo().ladoDaPorta(1)), "a porta direita aberta no lado amassado: " + c);
 			assertFalse(c.portaAberta() == 2 && Amassado.pesado(a, Amassado.Zona.TRASEIRA), "o porta-malas aberto na traseira amassada: " + c);
 			assertFalse(c.vidro() == 0 && c.amassado(Amassado.Zona.TETO) == Amassado.AFUNDADO, "o vidro inteiro no teto afundado: " + c);
 		}
@@ -639,7 +745,8 @@ class CarrosTest {
 					// quem bateu: a frente do de trás e a traseira do da frente (o sentido diz quem está atrás)
 					boolean temFrente = c.amassado(Amassado.Zona.FRENTE) != 0 || o.amassado(Amassado.Zona.FRENTE) != 0;
 					boolean temTraseira = c.amassado(Amassado.Zona.TRASEIRA) != 0 || o.amassado(Amassado.Zona.TRASEIRA) != 0;
-					// o comprido (o ônibus, o caminhão) não tem as formas da ponta: o par dele fica só encostado
+					// a moto e a bicicleta não amassam: o par delas pode ficar só encostado (o ônibus e o caminhão amassam a
+					// frente desde 07/10/2026: a frente reta)
 					boolean podem = c.tipo().temForma(Amassado.Zona.FRENTE, Amassado.LEVE) || o.tipo().temForma(Amassado.Zona.FRENTE, Amassado.LEVE);
 					assertTrue(temFrente || temTraseira || !podem, "o par encostado sem amassado na ponta: " + c + " e " + o);
 				}

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """A AMBULÂNCIA (M4a, os veículos novos; proposta do agente): o furgão de teto alto com o baú do paciente.
-Sem palavra escrita ("sem palavras, sem país", pedido do dono) e SEM a cruz vermelha em fundo branco (é
-emblema protegido pelas Convenções de Genebra): o que diz "ambulância" é a cor branca, a FAIXA na cor 2
-(a da cidade) embaixo, ao longo do lado e da traseira, e no alto do baú, a LINHA DO BATIMENTO no lado do
-baú, o giroflex e a forma.
+Sem palavra escrita ("sem palavras, sem país", pedido do dono). O que diz "ambulância" é a cor branca, a FAIXA
+na cor 2 (a da cidade) embaixo, ao longo do lado e da traseira, e no alto do baú, a CRUZ VERMELHA no lado do baú e
+no teto, o giroflex e a forma. ⛑ 07/10/2026 — no lugar da cruz ficava a linha do batimento (a cruz vermelha em
+fundo branco é emblema protegido); o dono: "estamos tratando de um jogo quadrado para crianças. Não é necessário
+usar o batimento cardíaco na ambulância; basta colocar a cruz vermelha".
 
 - a frente curta (o capô baixo), o para-brisa reto e, em cima dele, a testa do teto alto;
 - as portas da frente com o vidro; o baú comprido, com uma janela pequena de cada lado;
@@ -26,7 +27,7 @@ import gera_carros as gc  # noqa: E402
 
 MEIO = 16           # a metade da largura (px)
 L = 44              # a metade do comprimento
-BATIMENTO = "A8302A"   # a linha do batimento (vermelho; a faixa da cidade varia)
+CRUZ = "A8302A"        # a cruz vermelha, desbotada (fixa, nos detalhes; a faixa da cidade varia)
 
 META = {
     "tipo": "AMBULANCIA",
@@ -56,8 +57,9 @@ META = {
         "fixa. As faixas são pintura2: a de baixo (y 14..18) na cabine, no baú e nas folhas de trás; a de cima "
         "(y 33..35) no baú. A cor 2 é a da cidade (vermelho 9C3A2E 50%, azul 3F5C80 30%, verde 4E7A4A 20%; o "
         "laranja da especificação lia como ferrugem); a lataria é branca (D8D6CE 50%, gelo E2DFD6 30%, branco "
-        "amarelado de sol CEC6B0 20%). A linha do batimento (vermelho A8302A, fixo, nos detalhes) fica no lado do "
-        "baú, nos dois lados. Sem cruz (emblema protegido). Extras: extra_giroflex (80%: a barra da frente em z "
+        "amarelado de sol CEC6B0 20%). A CRUZ vermelha (A8302A, fixa, nos detalhes; a ferrugem passa por cima): "
+        "12 px, os braços de 4, no painel do lado do baú (os dois lados), e 14 px no teto, atrás da caixa do ar (o "
+        "dono, 07/10/2026: 'basta colocar a cruz vermelha'; antes, a linha do batimento). Extras: extra_giroflex (80%: a barra da frente em z "
         "-37..-33 e as duas luzes das quinas de trás, até y 42) e extra_ar (45%: a caixa do ar no teto, z 4..18, "
         "até y 42). As zonas: zF -34, zR 30, yc 13, ycT = ycL = yT = 32."
     ),
@@ -111,7 +113,7 @@ def modelo():
     parede(m, "porta_alto", -34, -20, 30, 32, grupo="porta_LADO")
     m.cubo("vidro_porta_e", (-meio + 0.5, 18, -34), (-meio + 0.5, 30, -21), "vidro", grupo="porta_esquerda")
     m.cubo("vidro_porta_d", (meio - 0.5, 18, -34), (meio - 0.5, 30, -21), "vidro", grupo="porta_direita")
-    # ---- o baú: o baixo e a faixa (lado até z 30, traseira depois), a janela pequena, o painel do batimento
+    # ---- o baú: o baixo e a faixa (lado até z 30, traseira depois), a janela pequena, o painel da cruz
     parede(m, "bau_baixo", -20, 30, 3, 14)
     parede(m, "bau_faixa", -20, 30, 14, 18, "pintura2")
     parede(m, "bau_baixo_tras", 30, L, 3, 14, zona="traseira")
@@ -121,17 +123,21 @@ def modelo():
     parede(m, "bau_sobre_janela", -17, -8, 29, 32)
     m.cubo("janela_bau_e", (-meio + 0.5, 21, -17), (-meio + 0.5, 29, -8), "vidro")
     m.cubo("janela_bau_d", (meio - 0.5, 21, -17), (meio - 0.5, 29, -8), "vidro")
-    # o painel do batimento: uma chapa só (o decalque cruza a face inteira; 38 px, para o pico ler de longe)
+    # o painel da cruz: uma chapa só, 38 x 14 px; a cruz de 12 px no meio dela (os braços de 4: lê de longe), com 1 px
+    # de branco em cima e embaixo
     for ld, x, interno, fora in (("e", -meio, "l", "o"), ("d", meio - 1, "o", "l")):
-        m.cubo(f"bau_batimento_{ld}", (x, 18, -8), (x + 1, 32, 30), faces={interno: "interior", fora: f"pintura+batimento:{BATIMENTO}"},
+        m.cubo(f"bau_cruz_{ld}", (x, 18, -8), (x + 1, 32, 30), faces={interno: "interior", fora: f"pintura+cruz:{CRUZ}:12"},
                zona=f"lado_{ld}")
     parede(m, "bau_alto_tras", 30, L, 18, 32, zona="traseira")
     # a faixa de cima do baú (2 px na cor 2, como a de baixo) no teto alto
     parede(m, "bau_teto_alto", -20, L, 32, 33, zona="teto")
     parede(m, "bau_faixa_alta", -20, L, 33, 35, "pintura2", zona="teto")
     parede(m, "bau_beiral", -20, L, 35, 39, zona="teto")
-    # ---- o teto (a chapa de cima, cobre as paredes)
-    gc.seg(m, "teto", (-meio, 39, -38), (meio, 40, L), faces={"b": "interior"}, passo=21, zona="teto")
+    # ---- o teto (a chapa de cima, cobre as paredes), com a cruz de 14 px vista de cima: atrás da caixa do ar (z 4..18)
+    # e na frente das luzes de trás, com o meio em z 30 (a face de cima conta o v a partir de trás: v = 44 - 30 = 14);
+    # os pedaços recortam a face inteira, a cruz atravessa a emenda
+    gc.seg(m, "teto", (-meio, 39, -38), (meio, 40, L), faces={"b": "interior", "c": f"pintura+cruz:{CRUZ}:14:{meio}:{L - 30}"}, passo=21,
+           zona="teto")
     # ---- dentro: os bancos, a divisória, a maca, o banco do lado e o armário
     gc.bancos(m, 13, -30, None, meio)
     m.cubo("divisoria", (-meio + 1, 13, -20), (meio - 1, 32, -19), "interior")

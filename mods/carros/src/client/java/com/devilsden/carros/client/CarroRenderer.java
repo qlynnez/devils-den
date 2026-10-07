@@ -1,6 +1,7 @@
 package com.devilsden.carros.client;
 
 import com.devilsden.carros.Postura;
+import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -20,7 +21,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
  * Os acessórios (o giroflex, a escada, o baú da moto) aparecem pelo bit de cada um.
  * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
  * mesma conta da colisão (Postura); cada zona mostra a forma dela, a normal ou uma amassada (Amassado). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
- * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu.
+ * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu. A porta do
+ * ônibus não gira: as duas folhas dela dobram para dentro (TipoDeCarro.portasDobraveis).
  * É desenhado mesmo fora da tela do bloco do meio (o veículo passa dos limites do bloco) e até 128 blocos.
  */
 public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
@@ -79,8 +81,21 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		// o ônibus tem as duas portas do lado direito (a do grupo porta_esquerda é a do meio): as duas travam com a
 		// direita embaixo
 		boolean esquerdaTravada = be.tipo().portasADireita ? direitaEmbaixo : esquerdaEmbaixo;
-		m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaTravada ? abreDeLado : 0;
-		m.portaDireita.yRot = be.portaAberta() == 1 && !direitaEmbaixo ? -abreDeLado : 0;
+		if (m.folhas != null) {
+			// ⛑ 07/10/2026 — o dono: a porta do ônibus abria como a de um carro, "enquanto um ônibus normalmente abre para
+			// dentro, em duas partes". A porta fica no vão e as duas folhas dobram para dentro (o sinal: TipoDeCarro.giroDaFolha)
+			m.portaEsquerda.yRot = 0;
+			m.portaDireita.yRot = 0;
+			for (int porta = 0; porta < 2; porta++) {
+				boolean abre = be.portaAberta() == porta && !(porta == 0 ? esquerdaTravada : direitaEmbaixo);
+				for (int folha = 0; folha < 2; folha++) {
+					m.folhas[porta][folha].yRot = abre ? TipoDeCarro.giroDaFolha(folha) : 0;
+				}
+			}
+		} else {
+			m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaTravada ? abreDeLado : 0;
+			m.portaDireita.yRot = be.portaAberta() == 1 && !direitaEmbaixo ? -abreDeLado : 0;
+		}
 		// o porta-malas: sobe, levanta ou desce (em X); a porta de trás da ambulância e a do baú abrem de lado (em Y)
 		float malas = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
 		m.portaMalas.xRot = be.tipo().tampaDeLado ? 0 : malas;

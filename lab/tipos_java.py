@@ -145,10 +145,14 @@ def java(f):
         linhas.append(f".portas({meta['portas']})")
     if f["nome"] == "onibus":
         linhas.append(".portasADireita()")
+    if meta.get("portasDobraveis"):
+        linhas.append(".portasDobraveis()")
     if meta.get("fundoSemRodas", 3) != 3:
         linhas.append(f".semRodas({meta['fundoSemRodas']})")
     if f["afunda"] != 3:
         linhas.append(f".afunda({f['afunda']})")
+    if f["nome"] in amassados.FRENTE_RETA:
+        linhas.append(".frenteReta()")
     if any(x != (1 << amassados_formas(z)) - 1 for z, x in zip(amassados.ZONAS, f["formas"])):
         linhas.append(".formas(" + ", ".join(f"0b{x:b}" for x in f["formas"]) + ")")
     if f["nomes"]:

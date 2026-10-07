@@ -64,7 +64,8 @@ public final class Amassado {
 	/**
 	 * O recuo da ponta batida, em pixels, no canto esquerdo, no meio e no canto direito, pela forma (o RECUO de
 	 * lab/amassados.py): leve (1, 1, 1), parede (4, 4, 4), quina esquerda (6, 3, 1), direita (1, 3, 6), poste
-	 * (2, 7, 2), parede torta (3, 5, 4). A frente e a traseira têm os índices do "b" em lugares diferentes.
+	 * (2, 7, 2), parede torta (3, 5, 4). A frente e a traseira têm os índices do "b" em lugares diferentes. A frente
+	 * reta (o ônibus, o caminhão) não recua: o recuo do tipo é o TipoDeCarro.recuo.
 	 */
 	private static final int[][] RECUO_FRENTE = {{0, 0, 0}, {1, 1, 1}, {4, 4, 4}, {6, 3, 1}, {1, 3, 6}, {2, 7, 2}, {1, 1, 1}, {3, 5, 4}};
 	private static final int[][] RECUO_TRASEIRA = {{0, 0, 0}, {1, 1, 1}, {4, 4, 4}, {6, 3, 1}, {1, 3, 6}, {1, 1, 1}, {3, 5, 4}, {0, 0, 0}};
@@ -388,16 +389,17 @@ public final class Amassado {
 	 * inteiro; o teto afundado estoura os vidros em metade das vezes.
 	 */
 	public static Carro coerente(Carro c, SplittableRandom q) {
-		// só as formas que o modelo do tipo tem (o ônibus só amassa os lados; a moto não amassa)
+		// só as formas que o modelo do tipo tem (o ônibus não amassa a traseira; a moto não amassa)
 		int a = c.tipo().filtrar(c.amassado());
 		int aberta = c.portaAberta();
 		int faltando = c.portaFaltando();
 		int vidro = c.vidro();
-		for (int lado = 0; lado < 2; lado++) {
-			if (aberta == lado && pesado(a, lado == 0 ? Zona.LADO_E : Zona.LADO_D)) {
+		for (int porta = 0; porta < 2; porta++) {
+			// ⛑ 07/10/2026 — a porta 0 emperrava pelo lado esquerdo também no ônibus, que tem as duas portas à direita
+			if (aberta == porta && pesado(a, c.tipo().ladoDaPorta(porta))) {
 				aberta = -1;
 				if (q.nextDouble() < 0.25 && faltando < 0) {
-					faltando = lado;
+					faltando = porta;
 				}
 			}
 		}

@@ -74,6 +74,9 @@ def modelo():
     m = gc.Modelo("moto", lado=128)
     m.abertura = META["abertura"]          # a prévia (lab/previa_carros.py) abre o banco com este ângulo
     m.amassa = META["amassa"]              # lab/amassados.py: o que não amassa passa direto
+    # a ferrugem fina (gera_carros.FERRUGEM_FINA): as peças finas sem o a mais das bordas e o aço enferrujando pelo
+    # grau (o dono, 07/10/2026: a ferrugem também na moto e na bicicleta, com os três graus diferentes)
+    m.ferrugem_fina = True
 
     # ---------------------------------------------------------------- o motor, o quadro e o escape
     m.cubo("carter", (-2, 3, -4), (2, 7, 2), "aco", faces={"c": "motor"})

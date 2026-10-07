@@ -75,8 +75,12 @@ def cabine(m, L, z_tras, eixo, grade="escada"):
                    (f"frente_lado_{lado}", min(a * MEIO, a * 14), max(a * MEIO, a * 14), 16, Y_BRISA - 1, "pintura")]
     for nome, x0, x1, y0, y1, mat in frente:
         m.cubo(nome, (x0, y0, zg), (x1, y1, zc), mat, faces={"s": "interior"} if mat == "pintura" else None, zona="frente")
-    m.cubo("grade", (-14, 16, zg), (14, Y_BRISA - 1, zc), "plastico", faces={"n": grade}, zona="frente")
-    m.cubo("para_brisa", (-MEIO + 1, Y_BRISA, zc + 0.5), (MEIO - 1, Y_TESTEIRA, zc + 0.5), "vidro")
+    # a grade vazada mostra, 1 px atrás, o RADIADOR (fora das zonas: a frente batida arranca ou dobra a grade e ele
+    # aparece; o dono, 07/10/2026: "o motor/radiador expostos"); o assoalho, o túnel e o painel começam atrás dele
+    m.cubo("grade", (-14, 16, zg), (14, Y_BRISA - 1, zc), "plastico", faces={"n": grade, "s": "nada"}, zona="frente")
+    m.cubo("radiador", (-14, 16, zc + 1), (14, Y_BRISA - 1, zc + 2), "aco_escuro", faces={"n": "radiador", "s": "nada"})
+    # o para-brisa é da zona da frente: a frente batida trinca ou estoura o dela (lab/amassados.py, frente_reta)
+    m.cubo("para_brisa", (-MEIO + 1, Y_BRISA, zc + 0.5), (MEIO - 1, Y_TESTEIRA, zc + 0.5), "vidro", zona="frente")
     # --- a faixa de cima (a zona do teto, como a dos carros): a testeira em cima do para-brisa e o teto
     m.cubo("testeira", (-MEIO + 1, Y_TESTEIRA, zc), (MEIO - 1, ALTO - 1, zc + 1), "pintura", faces={"s": "interior"}, zona="teto")
     m.cubo("teto_cabine", (-MEIO, ALTO - 1, zc), (MEIO, ALTO, z_tras), "pintura", faces={"b": "interior"}, zona="teto")
@@ -106,9 +110,9 @@ def cabine(m, L, z_tras, eixo, grade="escada"):
         for k, y in enumerate((FUNDO, 11)):
             m.cubo(f"degrau_{k}{lado}", (xp0, y, zp1 + 1), (xp1, y + 1, z_tras), "aco_escuro")
     # --- por dentro: o assoalho, o túnel do motor, o painel, o volante e os bancos
-    m.cubo("assoalho_cabine", (-MEIO + 1, Y_PISO - 1, zc + 1), (MEIO - 1, Y_PISO, z_tras - 1), "chassi", faces={"c": "interior"})
-    m.cubo("tunel_motor", (-5, Y_PISO, zc + 1), (5, 22, z_tras - 9), "interior")
-    m.cubo("painel", (-MEIO + 1, 24, zc + 1), (MEIO - 1, 29, zc + 5), "interior")
+    m.cubo("assoalho_cabine", (-MEIO + 1, Y_PISO - 1, zc + 2), (MEIO - 1, Y_PISO, z_tras - 1), "chassi", faces={"c": "interior"})
+    m.cubo("tunel_motor", (-5, Y_PISO, zc + 2), (5, 22, z_tras - 9), "interior")
+    m.cubo("painel", (-MEIO + 1, 24, zc + 2), (MEIO - 1, 29, zc + 5), "interior")
     m.cubo("volante", (-15, 28, zc + 6), (-7, 35, zc + 7), "plastico")
     m.cubo("coluna_volante", (-12, 27, zc + 5), (-10, 30, zc + 6), "plastico")
     for nome, x0, x1 in (("motorista", -MEIO + 3, -6), ("passageiro", 6, MEIO - 3)):

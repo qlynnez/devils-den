@@ -80,6 +80,9 @@ def modelo():
     m = gc.Modelo("bicicleta", lado=64)
     m.abertura = META["abertura"]
     m.amassa = META["amassa"]              # lab/amassados.py: o que não amassa passa direto
+    # a ferrugem fina (gera_carros.FERRUGEM_FINA): os tubos de 1 px eram borda inteira e enferrujavam quase todos já
+    # no grau 1; agora sem o a mais das bordas, e o aço enferrujando pelo grau (o dono, 07/10/2026)
+    m.ferrugem_fina = True
     F, R = (RAIO, EIXO_F), (RAIO, EIXO_T)       # os eixos (y, z)
     B = (4.0, 1.0)                              # o movimento central (os pedais)
     cx_baixo = _ponto(F, DIRECAO, 6)            # o pé da caixa de direção (o topo do garfo)

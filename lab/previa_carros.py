@@ -9,7 +9,8 @@ O modelo é o que o gerador escreve (gera_carros.gerar: os amassados, as caixas 
 girado (a chapa dobrada do amassado) vira uma sub-parte, como no ModeloDoCarro.
 
 Serve para conferir a forma, as proporções e a textura de um modelo novo (o agente lê o PNG); a palavra
-final é a foto dentro do jogo.
+final é a foto dentro do jogo. No ônibus, --aberta direita (a porta da frente) e --aberta esquerda (a do meio)
+dobram as duas folhas da porta para dentro (pose_das_portas).
 
     python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
                                      [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
@@ -233,6 +234,50 @@ def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=Non
     return t
 
 
+# o quanto a folha da porta dobrável gira aberta (radianos): o TipoDeCarro.FOLHA_ABERTA do jogo
+FOLHA_ABERTA = 1.45
+
+
+def no_grupo(m, c, grupo):
+    """O cubo está no grupo (ou num filho dele: a forma amassada, a sub-parte do cubo girado)?"""
+    g = c["grupo"]
+    while g is not None:
+        if g == grupo:
+            return True
+        g = m.pais.get(g, "carro" if g != "carro" else None)
+    return False
+
+
+def giro_da_folha(m, folha):
+    """O yRot (radianos, no modelo) da folha aberta da porta dobrável (o ônibus: porta_*_f0, _f1): o que leva a ponta
+    da folha para dentro do veículo. No modelo, o ponto a dz da dobradiça vai para x = -dz·sen(yRot) no gerador (o X
+    invertido: lição o-modelo-invertido-inverte-a-rotacao); a prévia tira o sinal da geometria (a ponta vai para o
+    lado contrário ao da dobradiça), e o CarrosTest confere o do jogo (TipoDeCarro.giroDaFolha) do mesmo jeito."""
+    px, _, pz = m.grupos[folha]
+    zs = [z for c in m.cubos if no_grupo(m, c, folha) for z in (c["de"][2], c["ate"][2])]
+    dz = max(zs, key=lambda z: abs(z - pz)) - pz
+    return FOLHA_ABERTA if dz * px > 0 else -FOLHA_ABERTA
+
+
+def pose_das_portas(m, meta, aberta):
+    """As rotações (radianos, no espaço do modelo, como o CarroRenderer põe) da porta aberta: 'esquerda', 'direita' ou
+    'malas'. A porta de duas folhas (o ônibus) não gira: as folhas dobram para dentro."""
+    rot = {}
+    porta = {"esquerda": "porta_esquerda", "direita": "porta_direita"}.get(aberta)
+    abertura = meta.get("abertura", getattr(m, "abertura", 1.2))
+    if porta and f"{porta}_f0" in m.grupos:
+        for k in (0, 1):
+            rot[f"{porta}_f{k}"] = (0, giro_da_folha(m, f"{porta}_f{k}"), 0)
+    elif aberta == "esquerda":
+        rot["porta_esquerda"] = (0, 1.1, 0)
+    elif aberta == "direita":
+        rot["porta_direita"] = (0, -1.1, 0)
+    elif aberta == "malas":
+        # a porta de trás da ambulância e a do baú abrem de lado (em Y), como o CarroRenderer
+        rot["porta_malas"] = (0, abertura, 0) if meta.get("tampaDeLado") else (abertura, 0, 0)
+    return rot
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1].startswith("--"):
         print(__doc__)
@@ -269,14 +314,7 @@ def main():
     pose["ocultos"] += ["aros"] if rodas != 1 else ["rodas"]
     if rodas == 2:
         pose["ocultos"] += ["rodas", "aros"]
-    abertura = meta.get("abertura", getattr(m, "abertura", 1.2))
-    if aberta == "esquerda":
-        pose["rotacoes"]["porta_esquerda"] = (0, 1.1, 0)
-    elif aberta == "direita":
-        pose["rotacoes"]["porta_direita"] = (0, -1.1, 0)
-    elif aberta == "malas":
-        # a porta de trás da ambulância e a do baú abrem de lado (em Y), como o CarroRenderer
-        pose["rotacoes"]["porta_malas"] = (0, abertura, 0) if meta.get("tampaDeLado") else (abertura, 0, 0)
+    pose["rotacoes"].update(pose_das_portas(m, meta, aberta))
     for g in m.grupos:
         if "__" in g and not g.endswith("_r"):
             # as formas dos amassados: só a pedida (ou a normal) de cada zona
