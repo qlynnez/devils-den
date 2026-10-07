@@ -130,10 +130,15 @@ def modelo():
     m.cubo("frente", (-meio, 8, -L + 1), (meio, 24, -L + 2), faces={"n": "frente", "s": "interior"}, zona="frente")
     for ld, x in (("e", -meio), ("d", meio - 2)):
         m.cubo(f"coluna_frente_{ld}", (x, 24, -L + 1), (x + 2, 38, -L + 2))
-    m.cubo("para_brisa", (-meio + 2, 24, -L + 1.5), (meio - 2, 38, -L + 1.5), "vidro")
+    # o para-brisa é da zona da frente: a frente batida trinca ou estoura o dela (lab/amassados.py, frente_reta)
+    m.cubo("para_brisa", (-meio + 2, 24, -L + 1.5), (meio - 2, 38, -L + 1.5), "vidro", zona="frente")
     m.cubo("testa", (-meio, 38, -L + 1), (meio, 44, -L + 2), "pintura2", faces={"s": "interior"}, zona="teto")
     gc.seg(m, "teto_cabine", (-meio, 43, -L + 2), (meio, 44, -28), "pintura2", {"b": "interior"}, passo=18, zona="teto")
-    m.cubo("cabine_baixo", (-meio + 1, 8, -L + 2), (meio - 1, 17, -28), "chassi", faces={"c": "interior"})
+    # o RADIADOR, 1 px atrás da grade pintada na frente (x -7..7, y 10..22; fora das zonas): a frente batida arranca ou
+    # dobra a grade e ele aparece (o dono, 07/10/2026: "o motor/radiador expostos"); a parte de baixo da cabine
+    # começa atrás dele
+    m.cubo("radiador", (-7, 10, -L + 3), (7, 22, -L + 4), "aco_escuro", faces={"n": "radiador", "s": "nada"})
+    m.cubo("cabine_baixo", (-meio + 1, 8, -L + 4), (meio - 1, 17, -28), "chassi", faces={"c": "interior"})
     m.cubo("cabine_fundo", (-meio + 1, 17, -29), (meio - 1, 43, -28), "interior")
     # os lados da cabine: a quina da frente, o degrau (à frente da roda), a faixa de cima (cor 2)
     parede(m, "quina_baixo", -L + 1, -61, 8, 17, zona="frente")

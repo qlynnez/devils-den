@@ -16,7 +16,8 @@ num .bbmodel que o dono pode abrir no Blockbench; o jogo le o mesmo arquivo (Mod
   esquerda (-X, oeste) em (u+d+w, v+d) e a de tras (+Z) em (u+2d+w, v+d). O alto de cada regiao e' o
   alto da face.
 - Os grupos: "carro" (a raiz), "porta_esquerda", "porta_direita", "porta_malas", "rodas" e "aros" (a
-  roda sem o pneu); o "origin" de cada grupo e' o pivo (a dobradica da porta).
+  roda sem o pneu); o "origin" de cada grupo e' o pivo (a dobradica da porta). A porta de duas folhas (o
+  onibus) tem as folhas "<porta>_f0" e "<porta>_f1", filhas dela (lab/veiculos/onibus.py, portas).
 - As texturas, por tipo (256 de largura; a altura, a que couber): <tipo>_pintura.png (cinza claro, o jogo tinge com a cor do carro;
   transparente onde nao e' pintura), <tipo>_detalhes_<vidro>.png (vidro, pneu, farol, interior...;
   transparente onde e' so' pintura) com os vidros inteiro, trincado e sem, e
@@ -467,8 +468,9 @@ FERRUGEM_CLARA = np.array([156, 84, 36], float)
 FERRUGEM_ESCURA = np.array([78, 40, 22], float)
 
 
-def propensao(face, h, w, rng):
-    """Onde a lataria enferruja primeiro (0..1): embaixo das laterais, nas bordas, e em placas no capô e no teto."""
+def propensao(face, h, w, rng, bordas=True):
+    """Onde a lataria enferruja primeiro (0..1): embaixo das laterais, nas bordas, e em placas no capô e no teto.
+    'bordas' False: a face fina (2 px ou menos) fica sem o a mais das bordas (a moto e a bicicleta: FERRUGEM_FINA)."""
     grossa = ruido(int(rng.integers(1 << 30)), (h, w), escala=7)
     fina = ruido(int(rng.integers(1 << 30)), (h, w), escala=2)
     p = 0.62 * grossa + 0.38 * fina
@@ -479,9 +481,37 @@ def propensao(face, h, w, rng):
     elif face == "c":
         # o teto e o capô: o sol e a chuva descascam a pintura (de cima, o carro tem de parecer enferrujado)
         p = p + 0.06
-    borda = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
-    p = p + 0.12 * (borda < 1) + 0.05 * (borda < 2)
+    if bordas or (w > 2 and h > 2):
+        borda = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy))
+        p = p + 0.12 * (borda < 1) + 0.05 * (borda < 2)
     return p
+
+
+# ⛑ 07/10/2026 — a ferrugem FINA, da moto e da bicicleta (o dono: "garanta que a lógica do efeito de ferrugem também
+# esteja presente nesses dois tipos"): os tubos de 1 px eram borda inteira (o a mais das bordas em toda a face), e a
+# bicicleta já saía muito enferrujada no grau 1, com o 2 e o 3 quase iguais; o aço tinha a ferrugem fixa, nos
+# detalhes, igual nos três graus. Com a fina, a face fina fica sem o a mais das bordas e sem os escorridos, e as
+# manchas do aço e do aro vão nas camadas da ferrugem (crescem com o grau). O modelo pede com m.ferrugem_fina; os
+# outros veículos não mudam. texturas() e amassados.pintar trocam a cada modelo
+FERRUGEM_FINA = [False]
+# o limiar da mancha do aço e do aro em cada grau (o ruído de 0 a 1: menor, mais mancha)
+LIMIAR_ACO = (0.74, 0.64, 0.54)
+
+
+def _ferrugem_do_aco(ferr, reg, rng, alfa=None):
+    """As manchas de ferrugem do aço e do aro da ferrugem fina, uma camada por grau (cada uma com as do grau de baixo)."""
+    if not ferr:
+        return
+    u0, v0, u1, v1 = reg
+    h, w = v1 - v0, u1 - u0
+    mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=3)
+    cor = (np.array((112, 60, 30)) + (rng.random((h, w, 3)) - 0.5) * 16).clip(0, 255).astype(np.uint8)
+    for k, limiar in enumerate(LIMIAR_ACO):
+        alvo = mancha > limiar
+        if alfa is not None:
+            alvo &= alfa > 0
+        ferr[k][v0:v1, u0:u1, :3][alvo] = cor[alvo]
+        ferr[k][v0:v1, u0:u1, 3][alvo] = 255
 
 
 def cor_hex(texto):
@@ -491,8 +521,9 @@ def cor_hex(texto):
 def decalque(det, reg, pedido, rng):
     """Os decalques por cima da pintura, na camada dos detalhes (não tingem com a cor do carro): as faixas
     e os símbolos das viaturas e do ônibus. 'pedido' é "faixa:RRGGBB:de:ate" (as linhas da face, de cima),
-    "coluna:RRGGBB:de:ate" (as colunas, da esquerda), "xadrez:RRGGBB:RRGGBB:de:ate", "cruz:RRGGBB",
-    "estrela:RRGGBB" (o brasão) ou "listras:RRGGBB" (as diagonais de alerta)."""
+    "coluna:RRGGBB:de:ate" (as colunas, da esquerda), "xadrez:RRGGBB:RRGGBB:de:ate", "cruz:RRGGBB" (ou
+    "cruz:RRGGBB:lado" e "cruz:RRGGBB:lado:u:v": a cruz de 'lado' px, os braços de um terço, com o meio em (u, v)
+    da face; sem, no meio), "estrela:RRGGBB" (o brasão) ou "listras:RRGGBB" (as diagonais de alerta)."""
     u0, v0, u1, v1 = reg
     w, h = u1 - u0, v1 - v0
     partes = pedido.split(":")
@@ -516,6 +547,17 @@ def decalque(det, reg, pedido, rng):
         det[v0:v1, u0:u1, :3][dois] = np.clip(cor2 + (rng.random((int(dois.sum()), 3)) - 0.5) * 10, 0, 255).astype(np.uint8)
         det[v0:v1, u0:u1, 3][dois] = 255
         alvo = um
+    elif tipo == "cruz" and len(partes) > 2:
+        # a cruz grega de 'lado' px, os braços de um terço (a da ambulância, o pedido do dono de 07/10/2026); o meio
+        # (u, v) em bordas de pixel: lado e braço da mesma paridade ficam centrados
+        lado = int(partes[2])
+        braco = max(1, round(lado / 3))
+        if braco % 2 != lado % 2:
+            braco += 1
+        cx = float(partes[3]) if len(partes) > 4 else w / 2
+        cy = float(partes[4]) if len(partes) > 4 else h / 2
+        px, py = xx + 0.5, yy + 0.5
+        alvo = ((abs(py - cy) < braco / 2) & (abs(px - cx) < lado / 2)) | ((abs(px - cx) < braco / 2) & (abs(py - cy) < lado / 2))
     elif tipo == "cruz":
         cy, cx = h / 2 - 0.5, w / 2 - 0.5
         r = max(1.5, min(w, h) * 0.32)
@@ -529,17 +571,8 @@ def decalque(det, reg, pedido, rng):
         alvo = dist <= r * (0.55 + 0.45 * np.cos(5 * (ang + np.pi / 2)) ** 2)
     elif tipo == "listras":
         alvo = ((xx + yy) // 3) % 2 == 0
-    elif tipo == "batimento":
-        # a linha do batimento (o símbolo da ambulância: a cruz vermelha em fundo branco é emblema protegido)
-        meio = h // 2
-        linha = np.full(w, meio)
-        if w >= 8:
-            q = w // 8
-            linha[3 * q:3 * q + q // 2 + 1] = max(0, meio - h // 3)
-            linha[4 * q:4 * q + q // 2 + 1] = min(h - 1, meio + h // 4)
-        alvo = np.zeros((h, w), bool)
-        for x in range(w):
-            alvo[min(linha[x], linha[x - 1] if x else linha[x]):max(linha[x], linha[x - 1] if x else linha[x]) + 1, x] = True
+    # (o "batimento", a linha do batimento que a ambulância usava no lugar da cruz, saiu em 07/10/2026: o dono, "basta
+    # colocar a cruz vermelha"; a ambulância usa "cruz:RRGGBB:lado")
     det[v0:v1, u0:u1, :3][alvo] = np.clip(cor + (rng.random((int(alvo.sum()), 3)) - 0.5) * 12, 0, 255).astype(np.uint8)
     det[v0:v1, u0:u1, 3][alvo] = 255
 
@@ -629,6 +662,38 @@ def _motor(det, reg, rng, face):
         det[y, u0:u1, :3] = (det[y, u0:u1, :3] * 0.7).astype(np.uint8)
 
 
+def _radiador(det, reg, rng, face):
+    # o radiador atrás da grade (os caminhões, o bombeiro; aparece quando a batida arranca a grade): a colmeia de
+    # aletas em pé, escura, o quadro de aço em volta e umas aletas amassadas e enferrujadas
+    h, w = _bloco(det, reg, (52, 50, 46), 8, rng)
+    u0, v0, u1, v1 = reg
+    if face != "n":
+        return
+    for x in range(u0 + 1, u1 - 1, 2):
+        det[v0:v1, x, :3] = (det[v0:v1, x, :3] * 0.62).astype(np.uint8)
+    det[v0, u0:u1, :3] = (82, 80, 74)
+    det[v1 - 1, u0:u1, :3] = (82, 80, 74)
+    det[v0:v1, u0, :3] = (74, 72, 66)
+    det[v0:v1, u1 - 1, :3] = (74, 72, 66)
+    mancha = (ruido(int(rng.integers(1 << 30)), (h, w), escala=2) > 0.68) & (rng.random((h, w)) < 0.7)
+    det[v0:v1, u0:u1, :3][mancha] = (np.array((104, 58, 30)) + (rng.random((int(mancha.sum()), 3)) - 0.5) * 18).clip(0, 255).astype(np.uint8)
+
+
+def _estrutura(det, reg, rng, face):
+    # a estrutura atrás da chapa da frente do ônibus (aparece quando a batida rasga a chapa): o fundo escuro, as
+    # travessas de aço claro em pé a cada 6 px e a deitada no meio, com a ferrugem em manchas (mais claras que a grade
+    # desenhada na chapa, para o rasgo não se confundir com ela)
+    h, w = _bloco(det, reg, (22, 20, 18), 6, rng)
+    u0, v0, u1, v1 = reg
+    aco = np.zeros((h, w), bool)
+    aco[:, ::6] = True
+    aco[:, 1::6] = True
+    aco[h // 2, :] = True
+    mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=2) > 0.52
+    cor = np.where(mancha[..., None], np.array((126, 66, 32), float), np.array((124, 120, 110), float)) + (rng.random((h, w, 1)) - 0.5) * 14
+    det[v0:v1, u0:u1, :3][aco] = cor.clip(0, 255).astype(np.uint8)[aco]
+
+
 def _tampo_tanque(det, reg, rng, face):
     # o tampo de trás do tanque: o inox, o losango de risco e o painel laranja lisos (sem números)
     _aco(det, reg, rng, face, (172, 174, 172))
@@ -663,6 +728,8 @@ MATERIAIS_FIXOS = {
     "caixote": lambda det, reg, rng, face: _bloco(det, reg, (124, 96, 62), 22, rng),
     "tambor": lambda det, reg, rng, face: _aco(det, reg, rng, face, (52, 82, 120)),
     "tampo_tanque": _tampo_tanque,
+    "radiador": _radiador,
+    "estrutura": _estrutura,
 }
 
 
@@ -708,6 +775,11 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
             det[y, u1 - 2:u1, :3] = (60, 58, 54)
             det[y, u1 - 2:u1, 3] = 255
         return
+    if FERRUGEM_FINA[0] and material in ("aco", "aco_escuro"):
+        # o aço da moto e da bicicleta: sem a ferrugem fixa; as manchas crescem com o grau (FERRUGEM_FINA)
+        _bloco(det, reg, (104, 104, 100) if material == "aco" else (54, 54, 52), 18, rng)
+        _ferrugem_do_aco(ferr, reg, rng)
+        return
     if material in MATERIAIS_FIXOS:
         MATERIAIS_FIXOS[material](det, reg, rng, face)
         return
@@ -750,9 +822,9 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
         if w > 2 and h > 2:
             base[v0:v1, u0, :3] = (base[v0:v1, u0, :3] * 0.8).astype(np.uint8)
             base[v0, u0:u1, :3] = (base[v0, u0:u1, :3] * 0.85).astype(np.uint8)
-        p = propensao(face, h, w, rng)
+        p = propensao(face, h, w, rng, bordas=not FERRUGEM_FINA[0])
         escorridos = []
-        if face in ("l", "n", "o", "s") and h >= 5:
+        if face in ("l", "n", "o", "s") and h >= 5 and (w > 2 or not FERRUGEM_FINA[0]):
             # os escorridos: a ferrugem que a chuva levou para baixo, a partir de um ponto enferrujado
             for _ in range(max(1, w // 9)):
                 escorridos.append((int(rng.integers(w)), int(rng.integers(max(1, h // 2))), int(rng.integers(3, max(4, h - 1)))))
@@ -821,8 +893,9 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
     if material in ("aro", "aro_lado"):
         # o aro sem o pneu: aço enferrujado; de lado, o disco com o cubo escuro no meio (os cantos vazados)
         aco = np.clip(np.array((96, 84, 72), float) + (rng.random((h, w, 1)) - 0.5) * 22, 0, 255)
-        mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=2) > 0.6
-        aco[mancha] = np.array((112, 60, 30), float) + (rng.random((int(mancha.sum()), 3)) - 0.5) * 16
+        if not FERRUGEM_FINA[0]:
+            mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=2) > 0.6
+            aco[mancha] = np.array((112, 60, 30), float) + (rng.random((int(mancha.sum()), 3)) - 0.5) * 16
         alfa = np.full((h, w), 255, np.uint8)
         if material == "aro_lado":
             cy, cx = h / 2 - 0.5, w / 2 - 0.5
@@ -832,6 +905,9 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
             aco[d2 <= (min(w, h) * 0.18) ** 2 + 0.3] = (44, 40, 36)
         det[v0:v1, u0:u1, :3] = np.clip(aco, 0, 255).astype(np.uint8)
         det[v0:v1, u0:u1, 3] = alfa
+        if FERRUGEM_FINA[0]:
+            # o aro da moto e da bicicleta (o disco de freio, a coroa): a ferrugem pelo grau (FERRUGEM_FINA)
+            _ferrugem_do_aco(ferr, reg, rng, alfa)
         return
     cor = np.array(cores.get(material, (90, 90, 90)), float)
     bloco = np.clip(cor + (rng.random((h, w, 1)) - 0.5) * 14, 0, 255).astype(np.uint8)
@@ -850,6 +926,7 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
 def texturas(m):
     """A pintura, os detalhes (um por vidro) e a ferrugem (3 graus) do modelo."""
     rng = np.random.default_rng(zlib.crc32(m.nome.encode("utf-8")))
+    FERRUGEM_FINA[0] = bool(getattr(m, "ferrugem_fina", False))
     forma = (m.altura_textura, m.lado, 4)
     base = np.zeros(forma, np.uint8)
     base2 = np.zeros(forma, np.uint8)

@@ -30,8 +30,8 @@ import net.minecraft.resources.ResourceLocation;
  * sinal (o desenhista, CarroRenderer, desvira com a escala (-1, -1, 1), como o jogo faz com os mobs).
  * O cubo girado (a chapa dobrada do amassado, ou um que o dono girar no Blockbench) vira uma sub-parte com o
  * pivô no "origin" dele, como o exportador do Blockbench faz (o osso "<cubo>_r1").
- * As partes que se mexem: as duas portas da frente, o porta-malas, as rodas e os aros (a roda sem o pneu);
- * e as formas de cada zona ("<pai>__<zona>_<forma>"): uma aparece, as outras somem (amassar).
+ * As partes que se mexem: as duas portas da frente (no ônibus, as folhas delas), o porta-malas, as rodas e os aros
+ * (a roda sem o pneu); e as formas de cada zona ("<pai>__<zona>_<forma>"): uma aparece, as outras somem (amassar).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -40,6 +40,11 @@ public final class ModeloDoCarro {
 	public final ModelPart portaMalas;
 	public final ModelPart rodas;
 	public final ModelPart aros;
+	/**
+	 * As folhas das portas dobráveis (o ônibus: TipoDeCarro.portasDobraveis): [a porta, 0 a do grupo porta_esquerda e
+	 * 1 a da porta_direita][a folha, 0 a presa na frente do vão e 1 a de trás]; null nos outros tipos.
+	 */
+	public final ModelPart[][] folhas;
 	/** Todas as partes pelo nome do grupo (para mostrar a versão amassada de uma zona, por exemplo). */
 	public final Map<String, ModelPart> partes = new HashMap<>();
 	public final ResourceLocation pintura;
@@ -79,6 +84,7 @@ public final class ModeloDoCarro {
 		this.portaMalas = carro.getChild("porta_malas");
 		this.rodas = carro.getChild("rodas");
 		this.aros = carro.getChild("aros");
+		this.folhas = tipo.portasDobraveis ? folhas(this.partes) : null;
 		String n = tipo.nome();
 		this.pintura = DevilsDenCarros.id("textures/carro/" + n + "_pintura.png");
 		this.pintura2 = temPintura2 ? DevilsDenCarros.id("textures/carro/" + n + "_pintura2.png") : null;
@@ -91,6 +97,20 @@ public final class ModeloDoCarro {
 			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[i] + ".png");
 			this.ferrugem[i] = DevilsDenCarros.id("textures/carro/" + n + "_ferrugem_" + (i + 1) + ".png");
 		}
+	}
+
+	/** As quatro folhas das portas dobráveis ("porta_esquerda_f0"...), ou null se o modelo não tem alguma. */
+	private static ModelPart[][] folhas(Map<String, ModelPart> partes) {
+		ModelPart[][] f = new ModelPart[2][2];
+		for (int porta = 0; porta < 2; porta++) {
+			for (int folha = 0; folha < 2; folha++) {
+				f[porta][folha] = partes.get((porta == 0 ? "porta_esquerda" : "porta_direita") + "_f" + folha);
+				if (f[porta][folha] == null) {
+					return null;
+				}
+			}
+		}
+		return f;
 	}
 
 	/** Mostra a forma de cada zona (a que o modelo não tiver vira a normal; a zona sem formas fica como está). */

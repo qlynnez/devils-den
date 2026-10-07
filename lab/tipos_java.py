@@ -6,7 +6,8 @@ O que sai do modelo (e não do META, para não errar à mão):
 - o comprimento, a largura e o perfil da geometria normal (a forma 0 de cada zona, sem os acessórios);
 - o perfil de cada acessório (o grupo extra_*) que sobe acima do veículo: {de, até, altura, bit};
 - quais acessórios ficam no teto (o veículo virado de teto para baixo não os tem: arrancados);
-- o quanto o teto afundado desce e as formas que cada zona tem.
+- o quanto o teto afundado desce e as formas que cada zona tem;
+- na frente reta, o avanço de cada forma da frente (o que a batida soltou passa da ponta: amassados.avanco_da_frente).
 
     python lab/tipos_java.py            todas as fichas
     python lab/tipos_java.py onibus     só as pedidas
@@ -130,8 +131,9 @@ def ficha(nome):
             if f"__{zona}_" in gr:
                 mascara |= 1 << int(gr.rsplit("_", 1)[1])
         formas.append(mascara or 1)
+    avanco = amassados.avanco_da_frente(m) if nome in amassados.FRENTE_RETA else None
     return dict(nome=nome, meta=meta, m=m, largura=largura, comprimento=comprimento, perfil=p, entradas=entradas, nomes=nomes,
-                chances=chances, no_teto=no_teto, afunda=afunda, formas=formas)
+                chances=chances, no_teto=no_teto, afunda=afunda, formas=formas, avanco=avanco)
 
 
 def java(f):
@@ -145,10 +147,14 @@ def java(f):
         linhas.append(f".portas({meta['portas']})")
     if f["nome"] == "onibus":
         linhas.append(".portasADireita()")
+    if meta.get("portasDobraveis"):
+        linhas.append(".portasDobraveis()")
     if meta.get("fundoSemRodas", 3) != 3:
         linhas.append(f".semRodas({meta['fundoSemRodas']})")
     if f["afunda"] != 3:
         linhas.append(f".afunda({f['afunda']})")
+    if f["avanco"] is not None:
+        linhas.append(".frenteReta(new int[][] {" + ", ".join(f"{{{a}, {b}}}" for a, b in f["avanco"]) + "})")
     if any(x != (1 << amassados_formas(z)) - 1 for z, x in zip(amassados.ZONAS, f["formas"])):
         linhas.append(".formas(" + ", ".join(f"0b{x:b}" for x in f["formas"]) + ")")
     if f["nomes"]:

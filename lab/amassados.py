@@ -19,12 +19,17 @@ Como as formas nascem, automaticamente, dos cubos da zona normal:
    ADESIVOS, planos a 0,1 pixel da face;
 4. cada forma vira um grupo "<pai>__<zona>_<forma>", filho do grupo da peça (a porta amassada continua
    abrindo com a porta); as formas amassadas nascem escondidas.
+A FRENTE RETA (o ônibus, os caminhões, o bombeiro: FRENTE_RETA; o dono, 07/10/2026) tem as mesmas oito formas da
+frente, mas sem recuo: frente_reta() quebra o que se vê (o para-choque pendurado, caído ou dobrado, os faróis, o
+para-brisa, a grade arrancada com o radiador à mostra, a chapa rasgada do ônibus); o que ela solta para fora da
+ponta vai para a caixa da colisão do jogo (avanco_da_frente, pelo lab/tipos_java.py).
 A rotação de um cubo (as chapas dobradas) vai no .bbmodel como o Blockbench guarda ("rotation" e "origin",
 graus, ordem ZYX); o jogo faz do cubo girado uma sub-parte (ModeloDoCarro). O desenho veio do estudo de
 06/10/2026 (os protótipos testaram as contas). Os números são proposta do agente.
 """
 import copy
 import math
+import zlib
 
 import numpy as np
 
@@ -40,11 +45,14 @@ FORMAS = {
 # as formas "_b": a segunda tomada das mais comuns (a mesma receita, outros sorteios e outros números), para
 # dois carros com a "frente leve" não ficarem iguais ([[nada-com-cara-de-padrao]]; a revisão de 06/10/2026)
 # o recuo (pixels) da ponta batida: (o canto esquerdo, o meio, o canto direito); o Amassado.RECUO do Java
-# os veiculos compridos (o onibus, os caminhoes, o bombeiro): na frente reta e no bau alto a batida da ponta quase
-# nao aparece, e cada forma custa textura (o onibus ja pede 512x1024). So os lados amassam, e o teto fica leve
-# (proposta do agente, a revisao de 06/10/2026; o dono decide). O TipoDeCarro.formas do jogo diz o mesmo.
-SO_LADOS = {"frente": ("normal",), "traseira": ("normal",), "teto": ("normal", "leve", "leve_b")}
-PERMITIDAS = {n: SO_LADOS for n in ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro")}
+# os veiculos compridos (o onibus, os caminhoes, o bombeiro): no bau alto a batida da traseira quase nao aparece, e
+# cada forma custa textura. A traseira nao amassa e o teto fica leve (proposta do agente, a revisao de 06/10/2026).
+# ⛑ 07/10/2026 — a FRENTE deles tambem nao amassava (na frente chata, a linha da batida quase nao aparece); o dono:
+# "seria interessante acrescentar detalhes como o para-choque caido, o vidro estourado ou o motor/radiador expostos".
+# Agora a frente tem as oito formas, sem recuo (FRENTE_RETA, frente_reta). O TipoDeCarro.formas do jogo diz o mesmo.
+FRENTE_RETA = ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro")
+SO_LADOS = {"traseira": ("normal",), "teto": ("normal", "leve", "leve_b")}
+PERMITIDAS = {n: SO_LADOS for n in FRENTE_RETA}
 RECUO = {"leve": (1, 1, 1), "parede": (4, 4, 4), "quina_e": (6, 3, 1), "quina_d": (1, 3, 6), "poste": (2, 7, 2),
          "leve_b": (1, 1, 1), "parede_b": (3, 5, 4)}
 # o adesivo fica a 0,3 pixel da face: a 0,1, a profundidade briga com a face a partir de uns 72 blocos (a revisão
@@ -542,6 +550,293 @@ def ponta(pecas, forma, p, meio, rng):
     return out
 
 
+# ------------------------------------------------------------------------------- a frente reta
+
+
+def _ang_ate(dx, dy, alvo):
+    """A menor rotação (graus) em volta do pivô que leva o ponto (dx, dy), relativo a ele, à altura 'alvo' (relativa):
+    a conta da rotação em Z, y' = dx·sen + dy·cos."""
+    r = math.hypot(dx, dy)
+    fi = math.atan2(dy, dx)
+    a = math.asin(max(-1.0, min(1.0, alvo / r)))
+    return math.degrees(min(((t + math.pi) % (2 * math.pi) - math.pi for t in (a - fi, math.pi - a - fi)), key=abs))
+
+
+# A altura (pixels, acima do fundo do modelo) até onde a ponta do para-choque pendurado desce: o veículo só com os
+# aros fica 1,5 px mais baixo (TipoDeCarro.fundo), e a ponta encosta 0,2 acima do asfalto dele; com os pneus, ela fica
+# pendurada 1,7 acima. ⛑ 07/10/2026 (a revisão) — a ponta descia até 0,2 e, sem os pneus, entrava 1,3 px no asfalto (e
+# 4,8 sem as rodas: o veículo sem rodas e o virado não soltam o para-choque, Amassado.coerente).
+CHAO_DA_PONTA = 1.7
+
+
+def pendurar(c, lado, cair=1.0, avanco=2.0):
+    """O para-choque solto de um lado: preso na quina de cima da ponta do outro lado, a ponta 'lado' (-1 a esquerda,
+    +1 a direita) cai 'cair' do caminho até o chão (1: até CHAO_DA_PONTA) e vem 'avanco' px para a frente. Devolve a
+    rotação e o pivô (as tampas da ponta vão juntas)."""
+    de, ate = c["de"], c["ate"]
+    dx = lado * (ate[0] - de[0])
+    h = ate[1] - de[1]
+    pivo = (de[0] if lado > 0 else ate[0], ate[1], de[2])
+    alvo = -h + cair * (h - (ate[1] - CHAO_DA_PONTA))
+    rz = _ang_ate(dx, -h, alvo)
+    ry = ang_y_empurra_z(dx, -avanco)
+    girar(c, pivo, ry=ry, rz=rz)
+    return pivo, ry, rz
+
+
+def derrubar(c, lado, giro, deitar=84.0, adiante=0.5, junto=()):
+    """O para-choque arrancado, no chão na frente: desce até o chão (0,15 acima, sem brigar com o asfalto), tomba
+    para a frente 'deitar' graus em volta da quina de baixo da frente e gira 'giro' graus (de cima) em volta da ponta
+    'lado' (a outra ponta vem para a frente com o giro positivo na ponta esquerda); 'adiante' o leva mais para a
+    frente. Tombado para a frente (até 90 graus), nenhum ponto desce abaixo da quina (y' = y·cos + z·sen, com y e z >= 0). As
+    peças de 'junto' (as tampas das pontas, presas nele) vão com ele, do mesmo jeito.
+    ⛑ 07/10/2026 (a revisão) — com o giro de até 26 graus, a outra ponta ia a 21 px da frente do ônibus, fora da caixa
+    da colisão; agora o giro é pequeno e o que passa da ponta entra na caixa (avanco_da_frente, TipoDeCarro.avanco);
+    e as tampas das pontas ficavam no ar sem o para-choque."""
+    desce, px = 0.15 - c["de"][1], c["de"][0] if lado < 0 else c["ate"][0]
+    pivo = (px, c["de"][1] + desce, c["de"][2] - adiante)
+    for q in (c, *[j for j in junto if j is not None]):
+        mover(q, 1, desce)
+        mover(q, 2, -adiante)
+        girar(q, pivo, rx=-deitar, ry=giro)
+
+
+def dobrar_v(c, fundo, x_meio=0.0):
+    """A chapa dobrada em V (o poste no meio): cortada em x_meio, as duas metades giram nas pontas de fora e o meio
+    entra 'fundo' px (o tamanho de cada metade fica o mesmo; a ponta de fora, no lugar). Devolve as metades."""
+    if not (c["de"][0] + 0.5 < x_meio < c["ate"][0] - 0.5):
+        return [c]
+    a, b = cortar(c, 0, x_meio)
+    girar(a, (a["de"][0], a["de"][1], a["de"][2]), ry=ang_y_empurra_z(a["ate"][0] - a["de"][0], fundo))
+    girar(b, (b["ate"][0], b["de"][1], b["de"][2]), ry=ang_y_empurra_z(-(b["ate"][0] - b["de"][0]), fundo))
+    return [a, b]
+
+
+def recortar(c, x0, x1, y0, y1):
+    """Corta a peça nos planos x0, x1, y0 e y1: (os pedaços de fora do retângulo, os de dentro)."""
+    pedacos = [c]
+    for eixo, v in ((0, x0), (0, x1), (1, y0), (1, y1)):
+        pedacos = [q for pp in pedacos for q in cortar(pp, eixo, v)]
+    dentro = [q for q in pedacos if x0 <= (q["de"][0] + q["ate"][0]) / 2 <= x1 and y0 <= (q["de"][1] + q["ate"][1]) / 2 <= y1]
+    return [q for q in pedacos if all(q is not d for d in dentro)], dentro
+
+
+def frente_reta(pecas, forma, m, meio):
+    """A frente batida dos veículos de frente reta (FRENTE_RETA: o ônibus, os caminhões, o bombeiro). Nada recua (a
+    ponta fica onde estava: a frente chata não mostra a linha da batida); quebra o que se vê de longe:
+    - leve: o para-choque solto de um lado, pendurado com a ponta no chão, um farol quebrado e uma mossa;
+    - leve "b": o para-choque meio caído, os dois faróis quebrados e o para-brisa trincado;
+    - parede: o para-choque arrancado, no chão na frente; a grade arrancada (o radiador à mostra; no ônibus, a chapa
+      de baixo rasgada, a estrutura à mostra e uma aba dobrada para fora); o para-brisa estourado, os faróis;
+    - parede torta ("b"): o para-choque no chão, de outro jeito; a grade pendurada pela beira de cima (no ônibus, a
+      chapa rasgada do outro lado, a aba pendurada); o para-brisa estourado, um farol;
+    - quina: o para-choque pendurado do lado da quina, o farol dela, o canto do para-brisa estourado e a mossa no
+      canto;
+    - poste: o para-choque e a grade dobrados em V no meio (sem recuar a ponta), o para-brisa trincado embaixo.
+    O sorteio é o desta forma (crc32 de "frente_reta/<tipo>/<forma>") e as marcas pintam com o sorteio de cada peça
+    (dano "proprio"): a cara das outras zonas não muda. O lado do para-choque sai uma vez por tipo (crc32 de
+    "frente_reta/<tipo>/lado"), e a tomada "b" usa o outro: ⛑ 07/10/2026 (a revisão) — sorteado em cada forma, ele caía
+    do mesmo lado na leve e na leve "b" do baú, do basculante e do bombeiro ([[nada-com-cara-de-padrao]]). O para-choque
+    pendurado ou no chão depende do chão do modelo: o jogo só mostra essas formas no veículo de rodas no chão, com os
+    pneus ou os aros (Amassado.coerente). Os números são proposta do agente."""
+    out = []
+    for c0 in pecas:
+        c = copy.deepcopy(c0)
+        c["origem"] = c0["nome"]
+        out.append(c)
+    if forma == "normal":
+        return out
+    rng = np.random.default_rng(zlib.crc32(f"frente_reta/{m.nome}/{forma}".encode("utf-8")))
+    lado_do_tipo = -1 if np.random.default_rng(zlib.crc32(f"frente_reta/{m.nome}/lado".encode("utf-8"))).random() < 0.5 else 1
+    tomada_b = forma.endswith("_b")
+    forma = base(forma)
+    dano = {"zona": "ponta", "forma": forma, "proprio": True}
+    onibus = m.nome == "onibus"
+    bombeiro = m.nome == "bombeiro"
+
+    def peca(nome):
+        return next((c for c in out if c["nome"] == nome), None)
+
+    def lado_ao_acaso():
+        return -1 if rng.random() < 0.5 else 1
+
+    para_choque = peca("para_choque_f")
+    pontas = {s: peca("para_choque_ponta_" + ("e" if s < 0 else "d")) for s in (-1, 1)}
+    vidros = [c for c in out if classe(c) == "vidro"]
+    painel = peca("frente")
+    # os faróis: o cubo do farol (na zona, nos caminhões; fora dela, no ônibus) ou o desenhado na frente (o bombeiro)
+    fora = {c["nome"]: c for c in m.cubos if not c.get("zona")}
+
+    def quebrar_farol(s):
+        nome = "farol_e" if s < 0 else "farol_d"
+        alvo = peca(nome) or fora.get(nome)
+        if alvo is not None:
+            out.append(adesivo(f"{nome}_quebrado", alvo, "n", alvo["de"][0], alvo["ate"][0], alvo["de"][1], alvo["ate"][1],
+                               dict(dano, farol="quebrado")))
+            return
+        for c in [c for c in out if c["faces"].get("n", "").split("+")[0] == "frente"]:
+            out.extend(a for a in farois_quebrados(c, dano) if (a["de"][0] + a["ate"][0]) / 2 * s > 0)
+
+    def vidro(tipo, impacto=None):
+        for c in vidros:
+            c["dano"] = dict(dano, vidro=tipo)
+            if impacto is not None:
+                c["dano"]["impacto"] = impacto
+            c["origem"] = None
+
+    def marcar(c, nome, x0, x1, y0, y1, **marca):
+        x0, x1 = max(x0, c["de"][0]), min(x1, c["ate"][0])
+        y0, y1 = max(y0, c["de"][1]), min(y1, c["ate"][1])
+        if x1 - x0 >= 2 and y1 - y0 >= 2:
+            out.append(adesivo(f"{c['nome']}_{nome}", c, "n", x0, x1, y0, y1, dict(dano, **marca), rot_de=c))
+
+    def trocar(c, novos):
+        i = next(k for k, q in enumerate(out) if q is c)
+        out[i:i + 1] = novos
+
+    # a altura do para-brisa (o canto do impacto)
+    yv0 = min((c["de"][1] for c in vidros), default=0)
+    if forma == "leve" and not tomada_b:
+        s = lado_do_tipo
+        piv, ry, rz = pendurar(para_choque, s)
+        if pontas[s] is not None:
+            girar(pontas[s], piv, ry=ry, rz=rz)
+        quebrar_farol(lado_ao_acaso())
+        # a mossa: na chapa da frente (o ônibus, o bombeiro) ou na de um lado da grade (os caminhões)
+        alvo = painel or peca("frente_lado_" + ("e" if rng.random() < 0.5 else "d"))
+        if alvo is not None:
+            u = alvo["de"][0] + 1 + rng.random() * max(0.1, alvo["ate"][0] - alvo["de"][0] - 7)
+            marcar(alvo, "mossa", u, u + 5, alvo["de"][1] + 1, alvo["de"][1] + 6, mossa=True)
+    elif forma == "leve":
+        s = -lado_do_tipo
+        piv, ry, rz = pendurar(para_choque, s, cair=0.45, avanco=1.0)
+        if pontas[s] is not None:
+            girar(pontas[s], piv, ry=ry, rz=rz)
+        quebrar_farol(-1)
+        quebrar_farol(1)
+        vidro("rachado", ((rng.random() - 0.5) * meio, yv0 + 3 + rng.random() * 8))
+    elif forma == "parede":
+        # o para-choque deitado no chão, um pouco atravessado (cada tomada traz uma ponta para a frente), com as
+        # tampas das pontas; o giro pequeno o deixa a uns 10 px da frente (a caixa da colisão o conta)
+        s = lado_do_tipo
+        tampas = (pontas[-1], pontas[1])
+        if tomada_b:
+            derrubar(para_choque, -s, s * (4 + rng.random() * 3), deitar=86.0, adiante=0.8, junto=tampas)
+        else:
+            derrubar(para_choque, s, -s * (2 + rng.random() * 3), deitar=88.0, adiante=0.3, junto=tampas)
+        vidro("estourado", ((rng.random() - 0.5) * meio * 0.8, yv0 + 4 + rng.random() * 8))
+        if tomada_b:
+            quebrar_farol(lado_ao_acaso())
+        else:
+            quebrar_farol(-1)
+            quebrar_farol(1)
+        if onibus:
+            # a chapa de baixo rasgada (a estrutura à mostra, estrutura_frente) e a aba da chapa dobrada para fora: de
+            # baixo, tombada para a frente; na "b", do outro lado, pendurada pela beira de cima
+            x0 = -12 if not tomada_b else -2
+            resto, dentro = recortar(painel, x0, x0 + 14, 5, 11)
+            aba = []
+            for q in dentro:
+                for r in cortar(q, 1, 8):
+                    if tomada_b and r["de"][1] >= 8 - 0.01:
+                        # a aba de cima, à direita, pendurada pela beira de cima (a ponta de baixo sai para a frente)
+                        for r2 in cortar(r, 0, x0 + 4):
+                            if r2["de"][0] >= x0 + 4 - 0.01:
+                                girar(r2, (r2["de"][0], r2["ate"][1], r2["de"][2]), rx=40)
+                                aba.append(r2)
+                    elif not tomada_b and r["ate"][1] <= 8 + 0.01:
+                        # a aba de baixo, à esquerda, tombada para a frente pela beira de baixo
+                        for r2 in cortar(r, 0, x0 + 7):
+                            if r2["ate"][0] <= x0 + 7 + 0.01:
+                                girar(r2, (r2["de"][0], r2["de"][1], r2["de"][2]), rx=-50)
+                                aba.append(r2)
+            trocar(painel, resto + aba)
+        elif bombeiro:
+            resto, dentro = recortar(painel, -7, 7, 10, 22)
+            if tomada_b:
+                for q in dentro:
+                    girar(q, (0, q["ate"][1], q["de"][2]), rx=35)
+                trocar(painel, resto + dentro)
+            else:
+                trocar(painel, resto)
+        else:
+            grade = peca("grade")
+            if tomada_b:
+                girar(grade, (0, grade["ate"][1], grade["de"][2]), rx=38)
+            else:
+                out.remove(grade)
+    elif forma in ("quina_e", "quina_d"):
+        s = -1 if forma == "quina_e" else 1
+        piv, ry, rz = pendurar(para_choque, s, avanco=2.5)
+        if pontas[s] is not None:
+            girar(pontas[s], piv, ry=ry, rz=rz)
+        quebrar_farol(s)
+        vidro("estourado", (s * (meio - 5), yv0 + 3))
+        # a mossa e o vinco no canto batido
+        alvo = painel or peca("frente_lado_" + ("e" if s < 0 else "d"))
+        if alvo is not None:
+            xs = sorted((s * (meio - 7), s * meio))
+            marcar(alvo, "quina", xs[0], xs[1], alvo["de"][1], alvo["ate"][1], mossa=True, vinco=True)
+        for c in out:
+            if classe(c) == "lateral" and c["nome"].startswith(("canto_baixo_", "quina_baixo_", "coluna_a_")) and \
+                    (c["de"][0] < 0) == (s < 0) and c["ate"][2] - c["de"][2] >= 2:
+                c["dano"] = dict(dano, vinco=True)
+                c["origem"] = None
+    elif forma == "poste":
+        trocar(para_choque, dobrar_v(para_choque, 1.0 if onibus else 2.0, (rng.random() - 0.5) * 6))
+        if onibus or bombeiro:
+            # a chapa do meio (o ônibus: a grade desenhada; o bombeiro: a grade, até o alto da chapa) em V
+            y0, y1 = (painel["de"][1], painel["ate"][1]) if onibus else (painel["de"][1], 22)
+            resto, dentro = recortar(painel, -7, 7, y0, y1)
+            vs = [v for q in dentro for v in dobrar_v(q, 0.8 if onibus else 1.0)]
+            trocar(painel, resto + vs)
+        else:
+            vs = dobrar_v(peca("grade"), 1.0)
+            trocar(peca("grade"), vs)
+        for k, v in enumerate(vs):
+            if v["ate"][1] - v["de"][1] >= 4:
+                marcar(v, f"vinco{k}", v["de"][0], v["ate"][0], v["de"][1], v["ate"][1], vinco=True)
+        vidro("rachado", ((rng.random() - 0.5) * 6, yv0 + 1.5))
+    return out
+
+
+def cantos(c):
+    """Os oito cantos do cubo no espaço do gerador, girados como o Blockbench e o jogo giram: em volta do pivô,
+    Rz·Ry·Rx (graus, mão direita)."""
+    pts = np.array([[(c["de"], c["ate"])[i >> k & 1][k] for k in range(3)] for i in range(8)], float)
+    if "rot" not in c:
+        return pts
+    ax, ay, az = (math.radians(a) for a in c["rot"])
+    rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+    ry = np.array([[math.cos(ay), 0, math.sin(ay)], [0, 1, 0], [-math.sin(ay), 0, math.cos(ay)]])
+    rz = np.array([[math.cos(az), -math.sin(az), 0], [math.sin(az), math.cos(az), 0], [0, 0, 1]])
+    pivo = np.array(c["pivo"], float)
+    return (pts - pivo) @ (rz @ ry @ rx).T + pivo
+
+
+def avanco_da_frente(m):
+    """O AVANÇO da frente reta batida, por forma da frente (a normal inclusive): [o quanto o que ela soltou passa da
+    ponta da frente normal, o alto dele] (pixels, arredondados para cima; 0 e 0 se nada passa). É a caixa da colisão
+    que o jogo põe na frente (TipoDeCarro.avanco: a Pegada, a fila, o mobiliário). Contam as peças de volume do
+    grupo da forma (os adesivos e os vidros, planos, não), giradas; o alto é o do canto mais alto de uma peça que
+    passa. ⛑ 07/10/2026 (a revisão) — o para-choque no chão passava até 21 px da frente, fora da caixa."""
+    def da_forma(f):
+        return [c for c in m.cubos if c["grupo"].endswith(f"__frente_{f}") and all(c["ate"][k] - c["de"][k] > 1e-6 for k in range(3))]
+
+    z0 = min(c["de"][2] for c in da_forma(0))
+    saida = []
+    for f in range(len(FORMAS["frente"])):
+        avanco, alto = 0.0, 0.0
+        for c in da_forma(f):
+            pts = cantos(c)
+            a = z0 - pts[:, 2].min()
+            if a > 0.05:
+                avanco = max(avanco, a)
+                alto = max(alto, pts[:, 1].max())
+        saida.append([math.ceil(avanco - 1e-6), math.ceil(alto - 1e-6)] if avanco > 0.05 else [0, 0])
+    return saida
+
+
 def teto(pecas, forma, p, meio, y1):
     """O teto amassado: o leve (o meio desce 1), o afundado (o teto desce até 3 px, os vidros da faixa
     estouram) e o torto para um lado (as colunas tortas: 'teto_e', 'teto_d')."""
@@ -693,7 +988,9 @@ def variantes(m, p, meio, rng):
         for i, forma in enumerate(FORMAS[zona]):
             if forma not in permitidas:
                 continue
-            if zona == "frente":
+            if zona == "frente" and m.nome in FRENTE_RETA:
+                novas = frente_reta(pecas, forma, m, meio)
+            elif zona == "frente":
                 novas = ponta(pecas, forma, p, meio, rng)
             elif zona == "traseira":
                 novas = [espelhar(c, 2) for c in ponta([espelhar(c, 2) for c in pecas], forma, dict(p, zF=-p["zR"]), meio, rng)]
@@ -897,27 +1194,40 @@ def marcar_dano(base, det, ferr, reg, dano, rng, ferrugem_k=(0.15, 0.40, 0.70), 
         fe[k][menor] = fe[k - 1][menor]
 
 
-def vidro_estourado(det, reg, rng):
+def vidro_estourado(det, reg, rng, impacto=None, rachado=False):
     """O vidro de uma zona amassada: no "inteiro" e no "trincado", uma teia grande a partir de um impacto, com
-    buracos perto dele; no "sem", nada."""
+    buracos perto dele; no "sem", nada. 'impacto': (u, v) na face (sem, ao acaso). 'rachado': a teia menor, de 6
+    linhas que não chegam todas à borda, sem buracos (a frente reta: a batida leve e o poste)."""
     u0, v0, u1, v1 = reg
     w, h = u1 - u0, v1 - v0
     if w <= 0 or h <= 0:
         return
-    cy, cx = rng.random() * h, rng.random() * w
+    cy, cx = (rng.random() * h, rng.random() * w) if impacto is None else (min(h - 0.5, max(0.5, impacto[1])), min(w - 0.5, max(0.5, impacto[0])))
     for dv in det[:2]:
         vid = dv[v0:v1, u0:u1]
-        for k in range(9):
-            ang = k * 0.698 + rng.random() * 0.4
-            for t in range(1, max(w, h)):
+        for k in range(6 if rachado else 9):
+            ang = k * (1.047 if rachado else 0.698) + rng.random() * 0.4
+            alcance = max(2, int(max(w, h) * (0.3 + 0.5 * rng.random()))) if rachado else max(w, h)
+            for t in range(1, alcance):
                 x, y = int(round(cx + np.cos(ang) * t)), int(round(cy + np.sin(ang) * t))
                 if not (0 <= x < w and 0 <= y < h):
                     break
                 vid[y, x, :3] = (124, 134, 138)
+        if rachado:
+            continue
         yy, xx = np.mgrid[0:h, 0:w]
         buraco = ((yy - cy) ** 2 + (xx - cx) ** 2 < 2.2 ** 2) & (rng.random((h, w)) < 0.7)
         vid[buraco, 3] = 0
     det[2][v0:v1, u0:u1, 3] = 0
+
+
+def no_rosto(c, face, x, y):
+    """O ponto (x, y) do mundo na face 'n' ou 's' do plano em pé c: (u, v) em pixels da face (EIXOS_UV)."""
+    eu, su, ev, sv = EIXOS_UV[face]
+    pt = (x, y)
+    u = pt[eu] - c["de"][eu] if su > 0 else c["ate"][eu] - pt[eu]
+    v = pt[ev] - c["de"][ev] if sv > 0 else c["ate"][ev] - pt[ev]
+    return u, v
 
 
 # ------------------------------------------------------------------------------- a pintura dos pedaços
@@ -958,6 +1268,8 @@ def empacotar(m):
     for c in m.cubos:
         if "uv_de" in c:
             c["uv"] = list(c["uv_de"]["uv"])
+    # as linhas que as caixas ocupam (passar da potência de 2 dobra a memória do tipo: conferir depois de mexer)
+    m.linhas_usadas = usado
     m.altura_textura = 16
     while m.altura_textura < usado:
         m.altura_textura *= 2
@@ -970,6 +1282,8 @@ def pintar(m, g):
     'g' é o módulo gera_carros (pintar_face, regioes, VIDROS, PINTURA2)."""
     import zlib
     forma = (m.altura_textura, m.lado, 4)
+    # a ferrugem fina (a moto e a bicicleta: gera_carros.FERRUGEM_FINA)
+    g.FERRUGEM_FINA[0] = bool(getattr(m, "ferrugem_fina", False))
     base = np.zeros(forma, np.uint8)
     base2 = np.zeros(forma, np.uint8)
     ferr = [np.zeros(forma, np.uint8) for _ in range(3)]
@@ -998,11 +1312,15 @@ def pintar(m, g):
             telas[chave] = (t_base, t_base2, t_det, t_ferr)
         return telas[chave]
 
-    rng = np.random.default_rng(zlib.crc32(("marcas/" + m.nome).encode("utf-8")))
+    sorteio_das_marcas = np.random.default_rng(zlib.crc32(("marcas/" + m.nome).encode("utf-8")))
     for c in m.cubos:
         if "uv_de" in c:
             continue
         reg = g.regioes(c)
+        # as marcas da frente reta (dano "proprio") têm o sorteio de cada peça: as das outras zonas, que vêm depois na
+        # sequência, não mudam
+        proprio = (c.get("dano") or {}).get("proprio")
+        rng = np.random.default_rng(zlib.crc32(f"marcas/{m.nome}/{c['nome']}".encode("utf-8"))) if proprio else sorteio_das_marcas
         if c.get("classe") == "adesivo":
             face = c["dano"]["adesivo"]
             alvo, fixa = camada_da_pintura(c.get("sobre_material", "pintura"), base, base2)
@@ -1026,10 +1344,12 @@ def pintar(m, g):
         dano = c.get("dano")
         if not dano:
             continue
-        if dano.get("vidro") == "estourado":
+        if dano.get("vidro") in ("estourado", "rachado"):
             for face, material in c["faces"].items():
                 if material == "vidro":
-                    vidro_estourado(lista_det, reg[face], rng)
+                    # o ponto do impacto (a quina batida), no mundo, vira o da face (a de fora e a de dentro)
+                    imp = no_rosto(c, face, *dano["impacto"]) if dano.get("impacto") and face in ("n", "s") else None
+                    vidro_estourado(lista_det, reg[face], rng, impacto=imp, rachado=dano["vidro"] == "rachado")
         if dano.get("vinco") and classe(c) == "lateral":
             face = "o" if c["de"][0] < 0 else "l"
             alvo, fixa = camada_da_pintura(c["faces"][face], base, base2)

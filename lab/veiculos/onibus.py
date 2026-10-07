@@ -6,10 +6,9 @@ O desenho (scratchpad desenho_veiculos.md, 2.3), com os retoques vistos na prév
   embaixo das janelas, as colunas, a testeira (a faixa de cima, y 40..46) e as colunas da frente e de trás
   na cor 2 (pintura2). O ESCOLAR é uma pintura deste modelo (amarelo e preto), não outro modelo: com a cor 2
   preta, a faixa das janelas e a testeira ficam pretas e o teto continua amarelo (por isso o teto é cor 1).
-- AS PORTAS no lado DIREITO (+X, o da calçada): a da frente (porta_direita, dobradiça na frente) e a do meio
-  (porta_esquerda, dobradiça ATRÁS). A conta (lição o-modelo-invertido-inverte-a-rotacao): no modelo (X
-  invertido) a ponta da porta do meio fica 16 px à frente da dobradiça; com o yRot +1,1 que o renderer dá à
-  porta_esquerda, ela anda 14,3 px para -X no modelo (x = -34,3), +34,3 no gerador: para fora do lado direito.
+- AS PORTAS no lado DIREITO (+X, o da calçada): a da frente (porta_direita) e a do meio (porta_esquerda), cada
+  uma de DUAS FOLHAS que dobram para dentro do ônibus (o dono, 07/10/2026; antes abriam para fora, como a de um
+  carro): portas() e o TipoDeCarro.portasDobraveis.
 - O LETREIRO de itinerário apagado (sem texto) na frente, no lado da porta e atrás.
 - O MOTOR atrás: a tampa (porta_malas) presa no alto, sobe (xRot +1,3, o mesmo sinal da van e do hatch).
 - Os acessórios (grupos extra_*): o ar-condicionado no teto, os espelhos "orelha de coelho" (um de cada
@@ -72,7 +71,11 @@ def frente(m):
     # o painel da frente: a grade e os faróis (o material "frente" desenha) acima do para-choque
     m.cubo("frente", (-MEIO, 3, z + 1), (MEIO, 14, z + 2), faces={"n": "frente", "s": "interior"}, zona="frente")
     # o para-brisa de duas folhas, a coluna do meio
-    m.cubo("para_brisa", (-MEIO + 1, 14, z + 1.5), (MEIO - 1, 38, z + 1.5), "vidro")
+    # o para-brisa é da zona da frente: a frente batida trinca ou estoura o dela (lab/amassados.py, frente_reta)
+    m.cubo("para_brisa", (-MEIO + 1, 14, z + 1.5), (MEIO - 1, 38, z + 1.5), "vidro", zona="frente")
+    # a ESTRUTURA atrás da chapa da frente, embaixo do painel (fora das zonas): a batida de parede rasga a chapa e
+    # ela aparece (o motor do ônibus fica atrás; o dono, 07/10/2026: "o motor/radiador expostos")
+    m.cubo("estrutura_frente", (-MEIO + 1, 6, z + 2), (MEIO - 1, 11, z + 3), "chassi", faces={"n": "estrutura"})
     m.cubo("para_brisa_meio", (-0.5, 14, z + 1), (0.5, 38, z + 2), "plastico")
     m.cubo("letreiro", (-MEIO + 1, 38, z + 1), (MEIO - 1, 44, z + 2), "letreiro", faces={"s": "interior"})
     m.cubo("tampa_frente", (-MEIO + 1, 44, z + 1), (MEIO - 1, 46, z + 2), "pintura2", faces={"s": "interior"}, zona="teto")
@@ -114,18 +117,26 @@ def lados(m):
 
 
 def portas(m):
-    """As duas portas do lado direito: o painel de baixo na cor 1, as duas folhas de vidro com o caixilho
-    escuro, o alto na cor 2; dentro, o degrau e o balaústre."""
-    for nome, (a, b), grupo, pivo in (("porta_frente", PORTA_FRENTE, "porta_direita", PORTA_FRENTE[0]),
-                                      ("porta_meio", PORTA_MEIO, "porta_esquerda", PORTA_MEIO[1])):
-        m.grupo(grupo, (MEIO, 22, pivo))
-        x = MEIO - 1
-        mz = (a + b) / 2
-        m.cubo(f"{nome}_baixo", (x, 4, a), (MEIO, 12, b), faces={"o": "interior"}, grupo=grupo, zona="lado_d")
-        m.cubo(f"{nome}_alto", (x, 38, a), (MEIO, 40, b), "pintura2", {"o": "interior"}, grupo=grupo, zona="lado_d")
-        for i, (za, zb) in enumerate(((a, a + 1), (mz - 0.5, mz + 0.5), (b - 1, b))):
-            m.cubo(f"{nome}_caixilho{i}", (x, 12, za), (MEIO, 38, zb), "plastico", grupo=grupo)
-        m.cubo(f"{nome}_vidro", (MEIO - 0.5, 12, a + 1), (MEIO - 0.5, 38, b - 1), "vidro", grupo=grupo)
+    """As duas portas do lado direito, cada uma de DUAS FOLHAS que dobram PARA DENTRO (o dono, 07/10/2026: "um
+    ônibus normalmente abre para dentro, em duas partes"; antes, a porta abria para fora, como a de um carro). O
+    grupo da porta (porta_direita, porta_esquerda) não gira: guarda as folhas, cada uma num grupo filho com a
+    dobradiça na beira do vão (_f0 a da frente, presa em a; _f1 a de trás, presa em b), na face de dentro (x 19:
+    dobrada, a folha fica dentro do vão, em z a..a+1 e b-1..b, sem entrar no batente). O jogo gira as folhas
+    (TipoDeCarro.giroDaFolha, o sinal num lugar só); a prévia também. Cada folha: o painel de baixo na cor 1 (de y 5:
+    dobrada, não corta o degrau, que vai até 5), o vidro com o caixilho escuro nas duas beiras, o alto na cor 2.
+    Dentro, o degrau e o balaústre (no meio do vão: a 8,7 px das dobradiças, fora do giro das folhas de 8)."""
+    x = MEIO - 1
+    for nome, (a, b), grupo in (("porta_frente", PORTA_FRENTE, "porta_direita"), ("porta_meio", PORTA_MEIO, "porta_esquerda")):
+        mz = (a + b) // 2
+        m.grupo(grupo, (MEIO, 22, a))
+        for k, (za, zb) in enumerate(((a, mz), (mz, b))):
+            folha = f"{grupo}_f{k}"
+            m.grupo(folha, (x, 22, a if k == 0 else b), pai=grupo)
+            m.cubo(f"{nome}_f{k}_baixo", (x, 5, za), (MEIO, 12, zb), faces={"o": "interior"}, grupo=folha, zona="lado_d")
+            m.cubo(f"{nome}_f{k}_alto", (x, 38, za), (MEIO, 40, zb), "pintura2", {"o": "interior"}, grupo=folha, zona="lado_d")
+            for i, z in enumerate((za, zb - 1)):
+                m.cubo(f"{nome}_f{k}_caixilho{i}", (x, 12, z), (MEIO, 38, z + 1), "plastico", grupo=folha)
+            m.cubo(f"{nome}_f{k}_vidro", (MEIO - 0.5, 12, za + 1), (MEIO - 0.5, 38, zb - 1), "vidro", grupo=folha)
         m.cubo(f"{nome}_degrau", (MEIO - 6, 3, a), (MEIO - 1, 5, b), "chassi")
         m.cubo(f"{nome}_balaustre", (MEIO - 4, 6, mz - 0.5), (MEIO - 3, 45, mz + 0.5), "aco")
 
@@ -260,6 +271,8 @@ META = {
     "tampaDeLado": False,
     "portas": 7,
     "massa": 11.0,
+    # as portas de duas folhas que dobram para dentro (portas(); o TipoDeCarro.portasDobraveis do jogo)
+    "portasDobraveis": True,
     "amassa": True,
     "fundoSemRodas": 3,
     "extras": {"ar": 0.6, "espelho_e": 0.75, "espelho_d": 0.7, "braco_parada": 0.0},
@@ -273,13 +286,14 @@ META = {
         "rodoviario": {"cor": [["D8D6CE", 1], ["A9ABAD", 1]], "cor2": "uma cor viva de CIDADE"},
     },
     "notas": (
-        "PORTAS: as duas ficam no lado DIREITO. porta_direita = a da frente (dobradiça na frente, o yRot -1,1 de hoje "
-        "abre para fora); porta_esquerda = a do MEIO, no lado direito, dobradiça atrás: o yRot +1,1 de hoje também abre "
-        "para fora (conferido de cima e em 3/4 na prévia). O que o renderer de hoje NÃO dá conta: deitado, ele trava a "
-        "porta_esquerda com o esquerdaEmbaixo; no ônibus, as duas portas estão do lado direito, então as duas têm de "
-        "travar com o direitaEmbaixo (o sinal do giro e o abreDeLado 1,9 continuam os mesmos). Sugestão: um campo no "
-        "TipoDeCarro (ex.: boolean portasADireita) que troca só essa checagem. portaAberta 1 = a porta da frente (a do "
-        "ponto de ônibus), 0 = a do meio, 2 = a tampa do motor. portaFaltando 0 some com a do meio. "
+        "PORTAS: as duas ficam no lado DIREITO (TipoDeCarro.portasADireita: deitado, as duas travam com o lado direito "
+        "embaixo, e a do lado amassado emperra pelo lado direito). porta_direita = a da frente, porta_esquerda = a do "
+        "MEIO. Cada uma tem DUAS FOLHAS que dobram para dentro (o dono, 07/10/2026): os grupos porta_direita_f0/_f1 e "
+        "porta_esquerda_f0/_f1, filhos da porta, com a dobradiça na beira do vão, na face de dentro (x 19); a _f0 presa "
+        "na frente do vão gira +1,45 em Y no modelo, a _f1 presa atrás gira -1,45 (TipoDeCarro.giroDaFolha; a conta: no "
+        "modelo, o ponto a dz da dobradiça vai para x = -dz·sen(yRot) no gerador, as duas pontas vão para -X, para "
+        "dentro). O grupo da porta não gira. portaAberta 1 = a porta da frente (a do ponto de ônibus), 0 = a do meio, "
+        "2 = a tampa do motor. portaFaltando 0 some com a do meio (as duas folhas). "
         "TAMPA DO MOTOR: porta_malas presa no alto (pivô 0, 22, 87), xRot +1,3, o mesmo sinal da van; tampaDeLado false. "
         "ZONAS: as peças das duas portas são lado_d (as duas portas estão à direita, mesmo a do grupo porta_esquerda); "
         "testeira, teto, tampa de cima da frente e de trás = teto; para-choque, painel da frente e colunas da frente = "
@@ -293,7 +307,8 @@ META = {
         "de trás. Diverge do desenho (que punha o teto na cor 2): com a cor 2 preta do escolar o teto ficaria preto; na "
         "cor 1 o escolar fica amarelo em cima e o da cidade mostra a cor da cidade de cima. O ar-condicionado é cor fixa "
         "(cor:B4B2AA). O ESCOLAR é a pintura: cor amarela, cor 2 preta (2E2C2A), braco_parada 0,5, ar 0,15. "
-        "TEXTURA: Modelo(lado=512), 512x512 (415 linhas usadas), 255 cubos. A prévia escreve 'textura 256x512' no "
+        "TEXTURA: Modelo(lado=512), 512x512 (485 linhas usadas com as formas da frente reta, 07/10/2026; passar de 512 "
+        "dobra a memória do tipo: conferir m.linhas_usadas). A prévia escreve 'textura 256x512' no "
         "título porque imprime gc.LADO, não m.lado (só o rótulo). Duas coisas da lab/previa_carros.py que achei: com "
         "--rodas 1 ela esconde também os aros (o ocultos_padrao tem 'aros'), e ela não tem a vista do lado direito; "
         "conferi os aros, o lado direito e as portas com um script meu no scratchpad (previa_onibus_extra.py). "

@@ -1,6 +1,6 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho)
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
 ---
 
@@ -91,7 +91,7 @@ os amassados saem de sorteios à parte, pela semente do veículo:
 
 | o quê | como |
 |---|---|
-| a ferrugem | sempre: pouca 35%, média 40%, muita 25% (o pedido é de carros enferrujados) |
+| a ferrugem | sempre: pouca 35%, média 40%, muita 25% (o pedido é de carros enferrujados); na moto e na bicicleta também, com os três graus bem diferentes (a ferrugem fina, 07/10/2026) |
 | os vidros | inteiros 35%, trincados 40%, sem 25% |
 | as rodas | com pneu 70%, só o aro 15% (desce 1,5 pixel), sem roda 15% (o carro desce 3 pixels, o caminhão 5, até o cubo do eixo); a moto nunca sem roda, a bicicleta sempre com |
 | as portas | 4% a da esquerda aberta, 4% a da direita, 4% o porta-malas; 4% sem a da esquerda, 4% sem a da direita; só o que o tipo tem (a moto só abre o banco, a bicicleta nada) |
@@ -123,7 +123,8 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
   As "b" são a segunda tomada das mais comuns (outros sorteios, outros números): dois carros com a
   frente leve não ficam iguais.
 - **A ficha:** um int, 3 bits por zona e o bit do encostado (o carro da fila que bateu no da frente).
-  Vai no NBT ("amassado") e entra na Pegada: a ponta batida recua a caixa, o teto afundado a abaixa.
+  Vai no NBT ("amassado") e entra na Pegada: a ponta batida recua a caixa, o teto afundado a abaixa, e a
+  frente reta batida ganha a caixa do que soltou (TipoDeCarro.avanco).
 - **No modelo:** cada forma é um grupo `<pai>__<zona>_<forma>` (filho do grupo da peça: a porta amassada
   continua abrindo), escondido menos a normal; o jogo mostra uma forma por zona (ModeloDoCarro.amassar).
   As formas nascem sozinhas das peças da forma normal: o capô em tenda (a chapa de trás levanta na
@@ -132,8 +133,34 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
   As marcas (o vinco, a mossa, o farol quebrado, o vidro estourado, o risco) vêm em adesivos, planos a
   0,3 pixel da face. A chapa dobrada é um cubo girado ([[../aprendizados/o-modelo-invertido-inverte-a-rotacao]]).
 - **Quem amassa:** os carros, a picape dupla, a polícia e a ambulância, todas as formas; o ônibus, os
-  caminhões e o bombeiro, só os lados e o teto leve (a frente reta não mostra a batida, e cada forma
-  custa textura; proposta, para o dono decidir); a moto e a bicicleta, nada (TipoDeCarro.formas).
+  caminhões e o bombeiro, a frente, os lados e o teto leve (a traseira não: no baú alto a batida não
+  aparece, e cada forma custa textura); a moto e a bicicleta, nada (TipoDeCarro.formas).
+- **A frente reta** (o ônibus, os caminhões e o bombeiro; o dono, 07/10/2026: "seria interessante
+  acrescentar detalhes como o para-choque caído, o vidro estourado ou o motor/radiador expostos"): na frente
+  chata, a linha da batida quase não aparece, então a ponta não recua (TipoDeCarro.recuo é 0) e as oito
+  formas quebram o que se vê de longe (lab/amassados.py, frente_reta; os números são proposta do agente):
+  - leve: o para-choque solto de um lado, pendurado com a ponta perto do chão (1,7 pixel acima: só com os
+    aros, o veículo desce 1,5 e ela encosta), um farol quebrado e uma mossa; leve "b": o para-choque meio
+    caído do outro lado, os dois faróis quebrados, o para-brisa trincado;
+  - parede: o para-choque arrancado, deitado no chão na frente, um pouco atravessado, com as tampas das
+    pontas; a grade arrancada e o radiador à mostra (no ônibus, que tem o motor atrás, a chapa de baixo
+    rasgada, a estrutura à mostra e uma aba dobrada para fora); o para-brisa estourado; parede torta: o
+    para-choque no chão com a outra ponta para a frente, a grade pendurada pela beira de cima (no ônibus,
+    a chapa rasgada do outro lado);
+  - quina: o para-choque pendurado do lado batido, o farol e o canto do para-brisa daquele lado;
+  - poste: o para-choque e a grade dobrados em V no meio, o para-brisa trincado embaixo.
+  O radiador (dos caminhões e do bombeiro) e a estrutura do ônibus ficam sempre atrás da grade e da chapa;
+  o para-brisa desses seis é da zona da frente. O sorteio e as marcas da frente reta são só dela: a cara
+  das outras zonas não mudou. O lado do para-choque sai uma vez por tipo, e a tomada "b" usa o outro.
+  - **O chão.** O para-choque pendurado ou deitado depende do chão do modelo: só aparece no veículo de
+    rodas no chão (com os pneus ou os aros). No virado e no sem rodas (que desce até o fundo do
+    para-choque), a frente batida fica com a do poste, que não depende do chão (Amassado.frenteSemChao).
+    Só com os aros, o para-choque deitado fica meio enterrado (1,5 pixel).
+  - **A caixa.** O que se soltou para fora da ponta (o para-choque deitado, a até 11 pixels; o pendurado, a
+    até 3; a grade pendurada) ganha uma caixa na frente, do fundo ao alto da peça (TipoDeCarro.avanco, tirado
+    do modelo pelo lab/tipos_java.py e conferido pelo CarrosTest no .bbmodel): a Pegada, a fila e o
+    mobiliário o enxergam. (⛑ 07/10/2026, a revisão: o para-choque deitado passava 21 pixels da frente do
+    ônibus, fora da caixa; no capotado, a ponta pendurada apontava para o céu.)
 - **A física** (proposta do agente; os números se ajustam pelas fotos):
   - parado: 82% inteiro, 13% uma zona leve, 3% duas, 2% uma pesada antiga; na vaga, 90,5% inteiro;
   - batido na beira: de frente para fora (20 a 60 graus), a quina do lado da beira, a parede ou o lado;
@@ -142,8 +169,9 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
     baixo raspado ou pesado; na diagonal: o lado que encosta;
   - o engavetamento: na fila, cada par bate em 8% (35% depois de uma batida), a frente do de trás na
     traseira do da frente, e os dois ficam encostados (os volumes a 0,03 bloco);
-  - as coerências: o lado pesado emperra a porta aberta (às vezes arrancada), a traseira pesada fecha o
-    porta-malas, o teto amassado e a ponta pesada trincam o vidro.
+  - as coerências: o lado pesado emperra a porta aberta daquele lado (às vezes arrancada; no ônibus, as
+    duas portas são do lado direito: TipoDeCarro.ladoDaPorta), a traseira pesada fecha o porta-malas, o
+    teto amassado e a ponta pesada trincam o vidro.
 
 ### Os carros dos lotes (Vagas)
 - **Nas vagas** (as faixas pintadas, Peca.VAGA, de 3 em 3): o estacionamento da metrópole e o da
@@ -177,8 +205,14 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
   acessório aparece pelo bit dele. A porta aberta gira na dobradiça para fora; o porta-malas sobe,
-  levanta ou desce (em X), e o da ambulância e o do baú abrem de lado (em Y); as duas portas do ônibus
-  ficam do lado direito. Deitado, a porta de baixo não abre e a de cima abre para o céu.
+  levanta ou desce (em X), e o da ambulância e o do baú abrem de lado (em Y). Deitado, a porta de baixo
+  não abre e a de cima abre para o céu.
+- **As portas do ônibus** (o escolar e o rodoviário são pinturas do mesmo modelo): as duas ficam do lado
+  direito e cada uma tem duas folhas que dobram PARA DENTRO (o dono, 07/10/2026: "um ônibus normalmente
+  abre para dentro, em duas partes"; antes, abriam como a de um carro). A porta não gira; as folhas, presas
+  nas beiras do vão, giram 1,45 radiano cada uma para um lado (TipoDeCarro.portasDobraveis e giroDaFolha: o
+  sinal mora ali, [[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]) e ficam de lado na beira do
+  vão, dentro do ônibus. Deitado sobre o lado direito, as duas travam.
 - É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos.
 
 ### Os modelos e as texturas (lab/)
@@ -189,6 +223,16 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 - `lab/amassados.py` faz as formas dos amassados, o empacotador das caixas de UV (um mapa de ocupação
   que usa os cantos vazios da caixa) e a pintura: cada pedaço recorta a pintura da peça inteira (a grade
   e os faróis continuam um desenho só; o cubo comprido cortado em pedaços não tem emenda).
+- **A ambulância** tem a cruz vermelha desbotada (o dono, 07/10/2026: "basta colocar a cruz vermelha"; antes,
+  a linha do batimento): 12 pixels, os braços de 4, no painel de cada lado do baú, e 14 pixels no teto,
+  atrás da caixa do ar; a ferrugem passa por cima.
+- **A ferrugem fina** (a moto e a bicicleta, 07/10/2026; o dono pediu a ferrugem também nelas): os tubos
+  de 1 pixel eram borda inteira (a borda enferruja antes) e a bicicleta já saía muito enferrujada no grau 1,
+  com o 2 e o 3 quase iguais; o aço tinha a ferrugem fixa, igual nos três graus. Agora a face fina não tem
+  o a mais da borda nem os escorridos, e as manchas do aço e do aro vão nas camadas da ferrugem, crescendo
+  com o grau. A parte da pintura enferrujada nos graus 1, 2 e 3: a bicicleta 17%, 33% e 56% (antes 42%, 83%
+  e 91%), a moto 14%, 34% e 57%; o aço da moto, 10%, 18% e 28% (antes 17% nos três). Os outros veículos não
+  mudaram.
 - `lab/tipos_java.py` tira do modelo as fichas do TipoDeCarro (o perfil com os acessórios, os do teto, o
   teto afundado, as formas); `lab/previa_carros.py TIPO` desenha o veículo de cinco lados, com a cor, as
   rodas, a porta aberta, os acessórios e os amassados pedidos (--amassado frente=2).
@@ -209,7 +253,11 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 - **Lotes:** em 240 lotes com vagas, 2.268 vagas e 478 veículos (21%); em 80 postos, 317 bombas e 111.
 - **Amassados:** 22% dos veículos de estrada, 10% pesados; 8% nos lotes; nenhuma forma passa de 30%
   dos amassados, todo capotado tem o teto amassado. 49 pares engavetados em 80 rodovias, nenhum
-  sobreposto.
+  sobreposto. Com a frente reta (07/10/2026, 18 testes): 760 de 2.999 veículos de estrada amassados (25%),
+  341 pesados (11%); dos 656 compridos da conta, 105 com a frente batida, 25 delas a do poste (os virados e
+  os sem rodas). O lugar dos veículos é o da medida de 07/10/2026 de antes da frente reta: 1.125 nas
+  rodovias (8,3 por km) e 54 pares encostados (os 1.150 e 49 de cima são de 06/10/2026; a diferença veio
+  antes da frente reta).
 - **Na subida:** os quatro cantos de baixo do batido de lado para a rua ficam a menos de 0,05 bloco do
   plano dela.
 - **A metrópole de raio 460:** 394 veículos nas ruas, 86 pontos de ônibus, 11 ônibus parados no ponto;
@@ -249,6 +297,9 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   pixel abaixo); a mossa do lado nos painéis do baú levava a textura dele a 512 x 1024 (o baú não amassa dos
   lados, só a cabine); frestas de 1 pixel e peças de 0,25 pixel (a caixa de UV é calculada com a medida
   exata: a peça fina sai com uma lasca transparente).
+- **O que o dono viu nas pranchas do ajuste** (07/10/2026): a porta do ônibus abria como a de um carro (agora
+  dobra para dentro, em duas folhas); a frente dos compridos não mostrava a batida (agora quebra); a cruz
+  vermelha no lugar do batimento; e a ferrugem da moto e da bicicleta, com os três graus.
 - **Na rodada de fotos:** o filtro "frente=2" do `/dd ir_carro` não passava (o argumento é uma palavra: virou
   "frente.2"); os filtros de pose pegavam a bicicleta deitada (agora só os de quatro rodas); a viatura da
   delegacia nunca cabia na frente dela por causa do ponto de ônibus (agora tenta mais adiante).
@@ -265,7 +316,13 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   enterrado é de propósito.
 - **Uma roda no ar no batido da subida:** o sinal da rolagem (Frota.carroCom; o teste da subida pega).
 - **A forma amassada não aparece:** a ficha pede uma forma que o modelo não tem (o TipoDeCarro.formas e o
-  amassados.PERMITIDAS andam juntos) ou o gerador não rodou. O CarrosTest confere as formas e os recuos.
+  amassados.PERMITIDAS andam juntos) ou o gerador não rodou. O CarrosTest confere as formas e os recuos (e,
+  na frente reta, que toda forma tira o para-choque do lugar e que a caixa da frente chega até ele).
+- **O para-choque solto atravessa o veículo da frente ou o mobiliário:** o TipoDeCarro.avanco não é o do
+  modelo (rode `python lab/tipos_java.py TIPO`; o CarrosTest confere pelo .bbmodel). Apontando para o céu
+  ou enterrado: o Amassado.frenteSemChao (o virado e o sem rodas ficam com a frente do poste).
+- **A folha da porta do ônibus abre para fora ou some no batente:** o sinal do TipoDeCarro.giroDaFolha ou a
+  dobradiça da folha no modelo (o CarrosTest confere com a conta do jogo).
 - **A faixa (o baú) sumiu e aparece o buraco:** falta a 4ª passada ou a `<tipo>_pintura2.png`.
 - **Textura trocada no veículo (o vidro no capô):** o gerador mudou a caixa de UV e o jogo leu o
   `.bbmodel` antigo, ou o contrário. Rode o script de novo e reabra o jogo.
@@ -278,7 +335,9 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 - **As medidas de um tipo:** o modelo (lab/veiculos/ ou o gera_carros.py) e o TipoDeCarro andam juntos:
   rode `python lab/tipos_java.py TIPO` e o CarrosTest.
 - **Uma forma de amassado:** o FORMAS do amassados.py e o Amassado.java (os índices e o RECUO) andam
-  juntos.
+  juntos; a frente reta, o FRENTE_RETA do amassados.py e o TipoDeCarro.frenteReta (com o avanço de cada
+  forma, que o lab/tipos_java.py imprime). Cada forma nova custa
+  textura: o ônibus usa 485 das 512 linhas (07/10/2026), e passar de 512 dobra a memória dele.
 - **O que abre:** a dobradiça é o "origin" do grupo; o quanto abre, o TipoDeCarro.abertura e o
   tampaDeLado.
 - **O M4b (abrir e procurar o loot) e o M4c (a sucata)** entram no bloco do meio (o clique e o
