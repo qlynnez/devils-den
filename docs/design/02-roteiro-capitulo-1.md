@@ -488,7 +488,7 @@ cada um com fotos:
   do M4b. As cinco decisões do dono (07/10/2026; o plano em `estudos/m4a1/plano-m4a1a.md`): o trilho de 3
   blocos de largura num bloco próprio; a linha termina num pátio fora da cidade, em ~3 de cada 10
   metrópoles; o metrô só nas maiores; os galpões só no pátio da borda da metrópole; a lança da cancela
-  desenhada em qualquer ângulo. **Situação (07/10/2026): o M4A1a feito e visto no jogo** (as fotos em
+  desenhada em qualquer ângulo. **Situação (07/10/2026): o M4A1 inteiro feito e visto no jogo, esperando o dono; o M4A1a feito e visto no jogo** (as fotos em
   `fotos/m4a1a/`; como funciona em [[../arquitetura/10-a-ferrovia]]): a malha com um pátio por metrópole com trem
   (~3 a cada 10), as linhas e os ramais, o trilho de 3 blocos sobre o lastro, as obras (aterro, corte, viaduto,
   treliça, túnel, pontilhão), o estrago (trilho arrancado, vão caído, boca entulhada) e as passagens de nível com a
@@ -511,8 +511,12 @@ cada um com fotos:
     terminal de carga no pátio de cada metrópole cardinal, as estações de testa e as paradas nas vilas, a proporção por
     lugar; [[../arquitetura/10-a-ferrovia]]); **a parte 2 feita na conta em 07/10/2026, sem fotos** (os trens e as
     máquinas no lugar, no mod Carros: parados no pátio, descarrilados na garganta, em sanfona ou parados na linha, a
-    empilhadeira, o reach stacker e o auto de linha, na conta exata de cada lugar; [[../arquitetura/09-os-carros]]); faltam as
-    fotos (`/dd ferrovia ir` com os tipos dos trens). O pátio diagonal (~20%) fica sem galpão: decisão para o dono;
+    empilhadeira, o reach stacker e o auto de linha, na conta exata de cada lugar; [[../arquitetura/09-os-carros]]).
+    **Visto no jogo em 07/10/2026** (as fotos em `fotos/m4a1b/`, mundos teste_m4j e teste_m4k). A primeira contagem no
+    jogo desmentiu a dos testes: 12 de 19 terminais sem galpão (o chão de verdade é mais acidentado que o de mentira).
+    Veio a terraplenagem do terminal (o chão aplainado, com o talude), e a contagem no jogo, dos mesmos 7 pontos, deu 2 de 19
+    sem galpão, 70 galpões, 13 trens e 15 máquinas (`fotos/m4a1b/contagem/`). O pátio diagonal (~20%) fica sem galpão:
+    decisão para o dono;
   - **M4A1c — O metrô:** só nas maiores metrópoles, as linhas subterrâneas sob as avenidas, as
     estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados.
     **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1c/`, mundo teste_m4i;
@@ -521,8 +525,8 @@ cada um com fotos:
     avenida tem só 2 blocos), não na calçada. O afundamento da pista é raro e não apareceu a até 20 km do mundo das
     fotos. **Os trens parados: feitos na conta em 07/10/2026, sem fotos** (o vagão do metrô no mod Carros, com as portas,
     a cabine nas pontas, a faixa da cor da linha, a ferrugem e o vidro quebrado; os trens parados na estação, no túnel,
-    descarrilados e contra o entulho de um desabamento; [[../arquitetura/11-o-metro]], "Os trens parados"); faltam as
-    fotos (`/dd metro ir` com os tipos dos vagões);
+    descarrilados e contra o entulho de um desabamento; [[../arquitetura/11-o-metro]], "Os trens parados"), **vistos no
+    jogo em 07/10/2026** (`fotos/m4a1c/prancha-m4a1c-trens-do-metro.png`, mundo teste_m4k);
   - **M4A1d — Os aeroportos:** em ~20% das metrópoles (as maiores primeiro), fora da cidade e ligados
     a ela por uma estrada: a pista, o pátio, o terminal, a torre de controle e os hangares, sem
     aviões. **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1d/`, mundo teste_m4i;

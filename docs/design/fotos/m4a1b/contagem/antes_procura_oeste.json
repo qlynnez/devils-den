@@ -1,0 +1,222 @@
+{
+  "centro": {
+    "x": -32000,
+    "z": -4573
+  },
+  "raio": 16384,
+  "totais": {
+    "terminais": 5,
+    "galpoes": 3,
+    "trens": 1,
+    "maquinarios": 1,
+    "porticos": 0,
+    "trens_por_galpao": 0.333,
+    "maquinarios_por_galpao": 0.333,
+    "estacoes": {
+      "testa": 3
+    },
+    "trens_postos": 1,
+    "maquinas_postas": 1,
+    "veiculos_da_ferrovia": 7,
+    "cenas": {
+      "auto_de_linha": 1,
+      "vagoes_soltos": 1
+    },
+    "postos_conferem_com_a_planta": true
+  },
+  "terminais": [
+    {
+      "metropole": [
+        -20172,
+        -4644
+      ],
+      "rumo_do_patio": 0,
+      "lados": 1,
+      "cota": 1,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 6,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 70,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        -29243,
+        2416
+      ],
+      "rumo_do_patio": 6,
+      "lados": 2,
+      "cota": 7,
+      "galpoes": 3,
+      "trens": 1,
+      "maquinarios": 1,
+      "portico": false,
+      "maquinarios_soltos": 1,
+      "lotes": {
+        "armazem": 3,
+        "patio_de_carga": 3
+      },
+      "pilhas": 3,
+      "conteineres": 5,
+      "docas": 3,
+      "vias_livres": 6,
+      "ruas": 2,
+      "rua_da_cidade": true,
+      "altura": 63,
+      "postos": {
+        "trens": 1,
+        "maquinas": 1,
+        "veiculos": 7,
+        "conferem": true,
+        "cenas": {
+          "auto_de_linha": 1,
+          "vagoes_soltos": 1
+        }
+      }
+    },
+    {
+      "metropole": [
+        -15553,
+        -7267
+      ],
+      "rumo_do_patio": 4,
+      "lados": 1,
+      "cota": 3,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 5,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 70,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        -44554,
+        2425
+      ],
+      "rumo_do_patio": 0,
+      "lados": 1,
+      "cota": 4,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 5,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 72,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        -28498,
+        -17233
+      ],
+      "rumo_do_patio": 6,
+      "lados": 1,
+      "cota": 3,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 3,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 74,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    }
+  ],
+  "estacoes": [
+    {
+      "vila": [
+        -20250,
+        -6835
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "estacao": 1
+      },
+      "ruas": 1,
+      "altura": 76.0
+    },
+    {
+      "vila": [
+        -46388,
+        1019
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "estacao": 1,
+        "plataforma": 1
+      },
+      "ruas": 1,
+      "altura": 72.0
+    },
+    {
+      "vila": [
+        -31029,
+        -1227
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "plataforma": 1
+      },
+      "ruas": 1,
+      "altura": 66.0
+    }
+  ],
+  "custo_antes": "1922 medidas do chão em 4055 ms (2.110 ms cada)",
+  "custo_depois": "7163 medidas do chão em 14352 ms (2.004 ms cada)",
+  "tempo_ms": 10486
+}

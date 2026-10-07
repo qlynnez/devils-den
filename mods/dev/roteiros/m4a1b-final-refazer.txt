@@ -1,0 +1,56 @@
+# M4A1b e M4A1c, as fotos finais refeitas (proposta do agente, 07/10/2026): nos trens do metrô a câmera ficou em cima do
+# teto dos vagões (o alvo é o meio do trem); aqui ela fica na altura da plataforma, de frente para a cabine ou de lado. A
+# empilhadeira caiu com a câmera dentro de um bloco; o descarrilado visto mais de perto, de lado. Mesmo mundo (teste_m4k).
+mundo teste_m4k 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -16907 -51358 160 0 90
+sincronizar 5000
+comando dd ferrovia ir descarrilado 0 lado 14 4
+sincronizar 6000
+esperar 500
+foto m4a1b_f_descarrilado_lado
+comando dd ferrovia ir descarrilado 0 outro_lado 14 4
+sincronizar 3000
+esperar 300
+foto m4a1b_f_descarrilado_outro_lado
+comando dd ir -29243 2416 160 0 90
+sincronizar 5000
+comando dd ferrovia ir empilhadeira 0 lado 9 4
+sincronizar 6000
+esperar 500
+foto m4a1b_f_empilhadeira
+comando dd ir -2720 -4573 120 0 90
+sincronizar 5000
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd metro ir trem_na_estacao 0 contra 34 1
+sincronizar 5000
+esperar 400
+foto m4a1c_f_trem_na_estacao
+comando dd metro ir vagao 0 diagonal 6 1
+sincronizar 3000
+esperar 300
+foto m4a1c_f_vagao_diagonal
+comando dd metro ir vagao 0 lado 3 0
+sincronizar 3000
+esperar 300
+foto m4a1c_f_vagao_lado
+comando dd metro ir trem_no_tunel 0 contra 30 1
+sincronizar 8000
+esperar 600
+foto m4a1c_f_trem_no_tunel
+comando dd metro ir trem_no_desabamento 0 ao_longo 30 1
+sincronizar 8000
+esperar 600
+foto m4a1c_f_trem_no_desabamento
+comando dd metro ir vagao_tombado 0 ao_longo 8 1
+sincronizar 8000
+esperar 600
+foto m4a1c_f_vagao_tombado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

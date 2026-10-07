@@ -1,0 +1,143 @@
+# M4A1b e M4A1c, as fotos finais (proposta do agente, 07/10/2026), no mundo teste_m4k depois da terraplenagem do terminal:
+# a rodada m4a1b-final-contagem achou onde está cada cena (os lugares abaixo); a câmera vai até a metrópole do terminal e o
+# ir procura a cena a até 6.000 blocos. No fim, os trens parados do metrô (o ir procura a até 20 km). Debaixo da terra, o
+# modo espectador e a visão noturna são só para a câmera (lá não há luz).
+mundo teste_m4k 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+# o terminal grande (8 galpões) da metrópole de -2385,-8151: a terraplenagem, os armazéns, os contêineres, o trem parado
+comando dd ir -2385 -8151 160 0 90
+sincronizar 5000
+comando dd ferrovia ir terminal 0 cima 0 80
+sincronizar 8000
+esperar 600
+foto m4a1b_f_terminal_de_cima
+comando dd ferrovia ir terminal 0 diagonal 70 35
+sincronizar 5000
+esperar 400
+foto m4a1b_f_terminal
+comando dd ferrovia ir galpao 3 diagonal 26 10
+sincronizar 4000
+esperar 300
+foto m4a1b_f_galpao
+comando dd ferrovia ir conteineres 0 diagonal 20 9
+sincronizar 4000
+esperar 300
+foto m4a1b_f_conteineres
+comando dd ferrovia ir parado 0 diagonal 26 9
+sincronizar 4000
+esperar 300
+foto m4a1b_f_parado
+comando dd ferrovia ir auto_de_linha 0 lado 12 6
+sincronizar 4000
+esperar 300
+foto m4a1b_f_auto_de_linha
+# a sanfona da metrópole de -15553,-7267
+comando dd ir -15553 -7267 160 0 90
+sincronizar 5000
+comando dd ferrovia ir sanfona 0 diagonal 34 16
+sincronizar 6000
+esperar 500
+foto m4a1b_f_sanfona
+comando dd ferrovia ir sanfona 0 cima 0 45
+sincronizar 3000
+esperar 300
+foto m4a1b_f_sanfona_de_cima
+comando dd ferrovia ir sanfona 0 lado 22 6
+sincronizar 3000
+esperar 300
+foto m4a1b_f_sanfona_lado
+comando dd ferrovia ir terminal 0 diagonal 60 30
+sincronizar 5000
+esperar 400
+foto m4a1b_f_terminal_sem_frente
+# o pórtico da metrópole de 14485,-20578
+comando dd ir 14485 -20578 160 0 90
+sincronizar 5000
+comando dd ferrovia ir portico 0 diagonal 40 20
+sincronizar 6000
+esperar 500
+foto m4a1b_f_portico
+comando dd ferrovia ir terminal 0 cima 0 70
+sincronizar 4000
+esperar 400
+foto m4a1b_f_portico_de_cima
+# o descarrilado na garganta da metrópole de -16907,-51358
+comando dd ir -16907 -51358 160 0 90
+sincronizar 5000
+comando dd ferrovia ir descarrilado 0 diagonal 28 12
+sincronizar 6000
+esperar 500
+foto m4a1b_f_descarrilado
+comando dd ferrovia ir descarrilado 0 cima 0 36
+sincronizar 3000
+esperar 300
+foto m4a1b_f_descarrilado_de_cima
+# os vagões soltos e o trem parado na linha da metrópole de -29243,2416
+comando dd ir -29243 2416 160 0 90
+sincronizar 5000
+comando dd ferrovia ir vagao_solto 0 diagonal 20 7
+sincronizar 6000
+esperar 500
+foto m4a1b_f_vagao_solto
+comando dd ferrovia ir na_linha 0 diagonal 26 9
+sincronizar 6000
+esperar 500
+foto m4a1b_f_na_linha
+comando dd ferrovia ir empilhadeira 0 diagonal 9 4
+sincronizar 4000
+esperar 300
+foto m4a1b_f_empilhadeira
+# o outro descarrilado, na metrópole de 25679,28204
+comando dd ir 25679 28204 160 0 90
+sincronizar 5000
+comando dd ferrovia ir descarrilado 0 diagonal 28 12
+sincronizar 6000
+esperar 500
+foto m4a1b_f_descarrilado_b
+# a reach stacker e a outra sanfona, na metrópole de 32211,-1055
+comando dd ir 32211 -1055 160 0 90
+sincronizar 5000
+comando dd ferrovia ir reach_stacker 0 diagonal 16 7
+sincronizar 6000
+esperar 500
+foto m4a1b_f_reach_stacker
+comando dd ferrovia ir sanfona 0 diagonal 34 16
+sincronizar 6000
+esperar 500
+foto m4a1b_f_sanfona_b
+# os trens parados do metrô (M4A1c)
+comando dd ir -2720 -4573 120 0 90
+sincronizar 5000
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd metro ir trem_na_estacao 0 ao_longo 14 2
+sincronizar 5000
+esperar 400
+foto m4a1c_f_trem_na_estacao
+comando dd metro ir vagao 0 lado 3 2
+sincronizar 3000
+esperar 300
+foto m4a1c_f_vagao
+comando dd metro ir trem_no_tunel 0 ao_longo 12 2
+sincronizar 6000
+esperar 500
+foto m4a1c_f_trem_no_tunel
+comando dd metro ir trem_no_desabamento 0 ao_longo 10 2
+sincronizar 6000
+esperar 500
+foto m4a1c_f_trem_no_desabamento
+comando dd metro ir vagao_tombado 0 ao_longo 10 2
+sincronizar 6000
+esperar 500
+foto m4a1c_f_vagao_tombado
+comando dd metro ir trem_descarrilado 0 ao_longo 12 2
+sincronizar 6000
+esperar 500
+foto m4a1c_f_trem_descarrilado
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

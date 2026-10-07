@@ -1,0 +1,136 @@
+{
+  "centro": {
+    "x": -2720,
+    "z": -4573
+  },
+  "raio": 6000,
+  "metropoles": 2,
+  "metropoles_com_raio_do_metro": 1,
+  "metropoles_com_metro": 1,
+  "total": {
+    "acessos": 13,
+    "degraus": 145,
+    "estacoes_com_ponta_caida": 1,
+    "estacoes_funda": 2,
+    "estacoes_funda_baldeacao": 1,
+    "estacoes_rasa": 3,
+    "estacoes_rasa_baldeacao": 1,
+    "estacoes_rasa_praca": 1,
+    "km_funda": 0.35,
+    "km_rasa": 0.55,
+    "linhas": 2,
+    "portas_aberta": 4,
+    "portas_caida": 1,
+    "portas_fechada": 13,
+    "portas_meia": 6,
+    "trens_do_metro": 1,
+    "trens_na_estacao": 1,
+    "vagoes_do_metro": 4
+  },
+  "plano": {
+    "chunks": 136,
+    "blocos_por_material": {
+      "aduela": 32100,
+      "ar": 71656,
+      "azulejo": 4136,
+      "borda": 752,
+      "calcada": 1523,
+      "chapa": 161,
+      "cobertura": 53,
+      "concreto": 135107,
+      "concreto_rachado": 2236,
+      "entulho": 900,
+      "escada": 2919,
+      "grade": 229,
+      "laje_de_calcada": 1971,
+      "laje_de_concreto": 998,
+      "laje_de_entulho": 13,
+      "lastro": 7951,
+      "limpar_acima": 263,
+      "luminaria": 15,
+      "luminaria_de_teto": 124,
+      "painel": 648,
+      "para_choque": 8,
+      "placa": 77,
+      "poste": 785,
+      "trilho": 1772,
+      "vergalhao": 6,
+      "viga": 125
+    },
+    "ms_por_chunk": 0.2
+  },
+  "vagoes_ms_por_cidade": 8.1,
+  "cidades": [
+    {
+      "centro": [
+        -2720,
+        -4573
+      ],
+      "raio": 485,
+      "estado": 0.39,
+      "azulejo": 2,
+      "cobertura_de_metal": true,
+      "linhas": [
+        {
+          "numero": 0,
+          "eixo": "norte-sul k=0",
+          "classe": "rasa",
+          "cor": 1,
+          "comprimento": 545,
+          "abaixo_do_asfalto": [
+            9,
+            13
+          ],
+          "estacoes": 5
+        },
+        {
+          "numero": 1,
+          "eixo": "leste-oeste k=3",
+          "classe": "funda",
+          "cor": 2,
+          "comprimento": 353,
+          "abaixo_do_asfalto": [
+            18,
+            24
+          ],
+          "estacoes": 3
+        }
+      ],
+      "estacoes": {
+        "funda": 2,
+        "funda_baldeacao": 1,
+        "rasa": 3,
+        "rasa_baldeacao": 1,
+        "rasa_praca": 1
+      },
+      "acessos": {
+        "avenida": 10,
+        "cobertura_caida": 3,
+        "cobertura_inteira": 5,
+        "cobertura_sem_teto": 3,
+        "cobertura_sumida": 2,
+        "entulhado": 4,
+        "praca": 3,
+        "totem_caido": 2,
+        "totem_de_pe": 9,
+        "totem_sem": 2
+      },
+      "estrago": {
+        "arrancados": 2
+      },
+      "trens_parados": {
+        "encurtados": 0,
+        "na_estacao": 1,
+        "pedidos": 1,
+        "sem_lugar": 0,
+        "trens": 1,
+        "trocaram_de_cena": 0,
+        "vagoes": 4
+      }
+    }
+  ],
+  "custo_antes": "4440 medidas do chão em 8695 ms (1.958 ms cada)",
+  "custo_depois": "4440 medidas do chão em 8695 ms (1.958 ms cada)",
+  "tempo_das_plantas_ms": 0,
+  "tempo_ms": 43
+}

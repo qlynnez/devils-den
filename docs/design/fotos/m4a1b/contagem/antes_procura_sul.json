@@ -1,0 +1,137 @@
+{
+  "centro": {
+    "x": -2720,
+    "z": 27000
+  },
+  "raio": 16384,
+  "totais": {
+    "terminais": 2,
+    "galpoes": 1,
+    "trens": 1,
+    "maquinarios": 1,
+    "porticos": 0,
+    "trens_por_galpao": 1.0,
+    "maquinarios_por_galpao": 1.0,
+    "estacoes": {
+      "parada": 1,
+      "testa": 2
+    },
+    "trens_postos": 1,
+    "maquinas_postas": 1,
+    "veiculos_da_ferrovia": 7,
+    "cenas": {
+      "descarrilado": 1,
+      "empilhadeira": 1
+    },
+    "postos_conferem_com_a_planta": true
+  },
+  "terminais": [
+    {
+      "metropole": [
+        -7336,
+        31903
+      ],
+      "rumo_do_patio": 0,
+      "lados": 1,
+      "cota": 2,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 6,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 68,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        2006,
+        26392
+      ],
+      "rumo_do_patio": 4,
+      "lados": 2,
+      "cota": 5,
+      "galpoes": 1,
+      "trens": 1,
+      "maquinarios": 1,
+      "portico": false,
+      "maquinarios_soltos": 1,
+      "lotes": {
+        "armazem": 1,
+        "estacionamento": 1,
+        "patio_de_carga": 2
+      },
+      "pilhas": 7,
+      "conteineres": 18,
+      "docas": 1,
+      "vias_livres": 5,
+      "ruas": 4,
+      "rua_da_cidade": true,
+      "altura": 64,
+      "postos": {
+        "trens": 1,
+        "maquinas": 1,
+        "veiculos": 7,
+        "conferem": true,
+        "cenas": {
+          "descarrilado": 1,
+          "empilhadeira": 1
+        }
+      }
+    }
+  ],
+  "estacoes": [
+    {
+      "vila": [
+        -8611,
+        41482
+      ],
+      "tipo": "parada",
+      "lotes": {
+        "estacao": 1,
+        "plataforma": 1
+      },
+      "ruas": 5,
+      "altura": 69.0
+    },
+    {
+      "vila": [
+        -10813,
+        39327
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "plataforma": 1
+      },
+      "ruas": 1,
+      "altura": 71.0
+    },
+    {
+      "vila": [
+        874,
+        28936
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "estacao": 1
+      },
+      "ruas": 1,
+      "altura": 73.0
+    }
+  ],
+  "custo_antes": "8110 medidas do chão em 16208 ms (1.999 ms cada)",
+  "custo_depois": "10406 medidas do chão em 20682 ms (1.988 ms cada)",
+  "tempo_ms": 4721
+}

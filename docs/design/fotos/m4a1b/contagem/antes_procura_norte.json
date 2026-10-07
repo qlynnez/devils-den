@@ -1,0 +1,222 @@
+{
+  "centro": {
+    "x": -2720,
+    "z": -36000
+  },
+  "raio": 16384,
+  "totais": {
+    "terminais": 4,
+    "galpoes": 4,
+    "trens": 1,
+    "maquinarios": 1,
+    "porticos": 0,
+    "trens_por_galpao": 0.25,
+    "maquinarios_por_galpao": 0.25,
+    "estacoes": {
+      "parada": 1,
+      "testa": 4
+    },
+    "trens_postos": 1,
+    "maquinas_postas": 1,
+    "veiculos_da_ferrovia": 12,
+    "cenas": {
+      "auto_de_linha": 1,
+      "vagoes_soltos": 1
+    },
+    "postos_conferem_com_a_planta": true
+  },
+  "terminais": [
+    {
+      "metropole": [
+        -2161,
+        -34351
+      ],
+      "rumo_do_patio": 4,
+      "lados": 1,
+      "cota": 3,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 4,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 87,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        -16907,
+        -51358
+      ],
+      "rumo_do_patio": 0,
+      "lados": 1,
+      "cota": 3,
+      "galpoes": 0,
+      "trens": 0,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {},
+      "pilhas": 0,
+      "conteineres": 0,
+      "docas": 0,
+      "vias_livres": 6,
+      "ruas": 0,
+      "rua_da_cidade": false,
+      "altura": 75,
+      "postos": {
+        "trens": 0,
+        "maquinas": 0,
+        "veiculos": 0,
+        "conferem": true,
+        "cenas": {}
+      }
+    },
+    {
+      "metropole": [
+        -2924,
+        -41736
+      ],
+      "rumo_do_patio": 0,
+      "lados": 2,
+      "cota": 4,
+      "galpoes": 2,
+      "trens": 0,
+      "maquinarios": 1,
+      "portico": false,
+      "maquinarios_soltos": 1,
+      "lotes": {
+        "armazem": 2,
+        "patio_de_carga": 1
+      },
+      "pilhas": 2,
+      "conteineres": 4,
+      "docas": 2,
+      "vias_livres": 7,
+      "ruas": 2,
+      "rua_da_cidade": true,
+      "altura": 63,
+      "postos": {
+        "trens": 0,
+        "maquinas": 1,
+        "veiculos": 1,
+        "conferem": true,
+        "cenas": {
+          "auto_de_linha": 1
+        }
+      }
+    },
+    {
+      "metropole": [
+        -7026,
+        -50302
+      ],
+      "rumo_do_patio": 2,
+      "lados": 2,
+      "cota": 4,
+      "galpoes": 2,
+      "trens": 1,
+      "maquinarios": 0,
+      "portico": false,
+      "maquinarios_soltos": 0,
+      "lotes": {
+        "armazem": 2,
+        "patio_de_carga": 4
+      },
+      "pilhas": 11,
+      "conteineres": 21,
+      "docas": 2,
+      "vias_livres": 5,
+      "ruas": 4,
+      "rua_da_cidade": true,
+      "altura": 61,
+      "postos": {
+        "trens": 1,
+        "maquinas": 0,
+        "veiculos": 11,
+        "conferem": true,
+        "cenas": {
+          "vagoes_soltos": 1
+        }
+      }
+    }
+  ],
+  "estacoes": [
+    {
+      "vila": [
+        -4596,
+        -43482
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "estacao": 1
+      },
+      "ruas": 1,
+      "altura": 71.0
+    },
+    {
+      "vila": [
+        -10685,
+        -48696
+      ],
+      "tipo": "parada",
+      "lotes": {
+        "estacao": 1,
+        "plataforma": 1
+      },
+      "ruas": 8,
+      "altura": 70.0
+    },
+    {
+      "vila": [
+        -13725,
+        -49618
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "praca": 1
+      },
+      "ruas": 1,
+      "altura": 71.0
+    },
+    {
+      "vila": [
+        3740,
+        -44120
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "plataforma": 1
+      },
+      "ruas": 0,
+      "altura": 61.0
+    },
+    {
+      "vila": [
+        -1525,
+        -44648
+      ],
+      "tipo": "testa",
+      "lotes": {
+        "plataforma": 2
+      },
+      "ruas": 1,
+      "altura": 71.0
+    }
+  ],
+  "custo_antes": "10764 medidas do chão em 21370 ms (1.985 ms cada)",
+  "custo_depois": "14436 medidas do chão em 28466 ms (1.972 ms cada)",
+  "tempo_ms": 7437
+}
