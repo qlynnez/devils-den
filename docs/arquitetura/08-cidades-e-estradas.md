@@ -262,7 +262,7 @@ agente.
 | farmácia | a mesma loja, com a faixa verde ou branca, a cruz verde na faixa e outra para fora, na quina; às vezes a cruz verde grande na fachada de cima |
 | loja de conveniência | a frente toda de vidro, a faixa e o letreiro |
 | posto | o pátio de asfalto; a cobertura (a laje fina sobre os pilares, com a faixa funda nas duas cores da bandeira e o letreiro da bomba); as ilhas de concreto, cada uma com o pilar e as bombas nas pontas (algumas levaram); a loja de conveniência no fundo; às vezes a oficina aberta, com os pneus; o totem com o letreiro na beira da estrada |
-| mercado | a caixa grande de 5 ou 6 de pé-direito, com colunas por dentro; a frente de vidro, a entrada larga, a faixa da bandeira até a mureta com os letreiros do carrinho; a marquise; a doca de carga com a porta de aço; o estoque; o estacionamento com as vagas e os postes |
+| mercado | a caixa grande de 5 ou 6 de pé-direito, com colunas por dentro; a frente de vidro, a entrada larga, a faixa da bandeira até a mureta com os letreiros do carrinho; a marquise; a doca de carga com a porta de aço; o estoque; o estacionamento com as vagas e os postes; desde o ajuste do M4A1 (07/10/2026), os pallets (ver abaixo) |
 | hospital | 3 a 5 andares de estrutura aparente, janelas em fita (vidro sujo ou fumê); a marquise das ambulâncias com o letreiro; a cruz vermelha num quadrado branco na fachada; o corredor de ponta a ponta com os quartos; a escada até a laje; o heliponto pintado |
 | delegacia | a faixa azul e a mureta branca, a porta com a marquise e a estrela; grades nas janelas do térreo; as celas no fundo; o mastro com a bandeira; o pátio murado com alambrado em cima e o portão de aço |
 | escola | as salas em fila, com as janelas grandes e a faixa colorida em cada andar; a galeria aberta no fundo (pilares e guarda-corpo); o letreiro do livro; a grade da frente e o mastro; atrás, a quadra com as faixas, as traves e o alambrado, às vezes coberta |
@@ -282,6 +282,16 @@ agente.
 - **As peças com direção** (o letreiro, o toldo, a bomba, a bandeira, a porta de aço, o alambrado, o
   vidro fumê, as faixas e o cano) guardam a direção no rumo da célula do Volume, que gira junto com
   o prédio.
+- **Os pallets do mercado** (o ajuste do M4A1, 07/10/2026; o dono: "nas áreas de terminais de trem – e, em menor escala, nos
+  mercados das cidades – as paleteiras e os blocos de pallet"): no fim do desenho, com o sorteio próprio (Logistica, pela
+  semente do prédio: o resto do desenho não muda), de 0 a 2 grupos pequenos no estoque do fundo (longe da porta de carga e da
+  porta do estoque, que ficam livres), às vezes um no pátio de concreto do lado de fora da porta de carga (40%, nas pontas) e no
+  canto do estacionamento junto da fachada (20%). O bloco, as formas e os do terminal de carga estão em [[10-a-ferrovia]] ("Os
+  pallets e as paleteiras"); a paleteira (o veículo do mod Carros) fica em 45% dos mercados, quase sempre ao lado de um pallet
+  ([[09-os-carros]], "As paleteiras no mundo"). Os carros das vagas e a paleteira leem o desenho e fogem dos pallets. A decoração
+  de dentro, mais a fundo, fica para a atualização dos props. Medido (LogisticaTest, 07/10/2026): em 300 mercados sorteados, 2,1
+  pallets por mercado (244 com algum; no armazém do terminal, 17,4), nenhum na frente da porta de carga nem numa vaga; a paleteira
+  em 26 de 60 mercados das metrópoles do PaleteirasTest.
 
 ### Onde ficam os estabelecimentos (M3c2)
 - **Na vila (PlantaDaVila):** os grandes ocupam um quarteirão inteiro, o miolo entre as quatro ruas

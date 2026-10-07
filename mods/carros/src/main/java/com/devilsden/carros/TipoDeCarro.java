@@ -24,6 +24,13 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
  * raso: docs/arquitetura/11-o-metro.md). As portas e as pontas são acessórios (a folha fechada, meio aberta ou caída de cada
  * uma das seis portas; a cabine ou a passagem na ponta da frente): quem sorteia é o lugar (VagoesDoMetro), não a chance da
  * ficha (a da ficha é a da prévia: as portas fechadas e a passagem).
+ * <p>
+ * OS VEÍCULOS DE SERVIÇO (o ajuste do M4A1 de 07/10/2026, antes do M4A2; o dono: "a escada do carrinho parece ridiculamente
+ * pequena", e "as paleteiras [...] a paleteira pode ser considerada um veículo"), depois do vagão do metrô (MAQUINA, fora da
+ * rua): o caminhão da ESCADA_DE_EMBARQUE (7,5 x 2,5 m; a escada e a plataforma são a "lanca" e o "spreader" do Mecanismo, só
+ * desenho: a plataforma de 2,5 a 3,8 m, NoAeroporto), o TRATOR_DE_BAGAGEM (2,75 x 1,4 m), a CARRETA_DE_BAGAGEM (3,4 x 1,6 m com a
+ * barra) e a PALETEIRA (1,6 x 0,56 m; o pallet e a carga são acessórios). Quem sorteia os acessórios é o lugar (NoAeroporto,
+ * Paleteiras); a chance da ficha é a da prévia.
  */
 public enum TipoDeCarro {
 	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
@@ -130,7 +137,27 @@ public enum TipoDeCarro {
 			.extras(new String[] {"cabine", "caida_d0", "caida_d1", "caida_d2", "caida_e0", "caida_e1", "caida_e2", "meia_d0", "meia_d1", "meia_d2",
 				"meia_e0", "meia_e1", "meia_e2", "porta_d0", "porta_d1", "porta_d2", "porta_e0", "porta_e1", "porta_e2", "testa"},
 					new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1})
-			.perfil(new int[][] {{-104, 104, 60}}));
+			.perfil(new int[][] {{-104, 104, 60}})),
+	// --- o ajuste do M4A1 (07/10/2026): o pátio do aeroporto em escala real e a logística (lab/veiculos/; as fichas, do
+	// lab/tipos_java.py). A escada e a plataforma do caminhão da escada são só desenho (a "lanca": NoAeroporto) ---
+	ESCADA_DE_EMBARQUE(new Ficha(Categoria.MAQUINA, 120, 40).abertura(0.0F).eixos(-46, 40).massa(6.0F).portas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b11111, 0b11111)
+			.extras(new String[] {"giroflex"}, new double[] {0.6}, 0)
+			.perfil(new int[][] {{-60, -59, 6}, {-59, -34, 30}, {-34, -22, 9}, {-22, -17, 24}, {-17, 31, 9}, {31, 49, 16}, {49, 52, 9}, {52, 59, 15},
+				{59, 60, 9}, {-48, -44, 33, 0}})),
+	TRATOR_DE_BAGAGEM(new Ficha(Categoria.MAQUINA, 44, 22).abertura(0.0F).eixos(-13, 13).massa(2.2F).portas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b11111, 0b11111)
+			.extras(new String[] {"cabine"}, new double[] {0})
+			.perfil(new int[][] {{-22, -21, 14}, {-21, -8, 15}, {-8, -4, 20}, {-4, 2, 10}, {2, 7, 13}, {7, 9, 20}, {9, 21, 15}, {21, 22, 13},
+				{-11, 12, 34, 0}})),
+	CARRETA_DE_BAGAGEM(new Ficha(Categoria.MAQUINA, 54, 26).abertura(0.0F).eixos(-9, 17).massa(0.4F).portas(0).semRodas(4).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cortina_d", "cortina_e", "lona", "malas"}, new double[] {0, 0, 0, 0}, 2)
+			.perfil(new int[][] {{-30, -16, 6}, {-16, 24, 31}})),
+	PALETEIRA(new Ficha(Categoria.MAQUINA, 26, 9).abertura(0.0F).eixos(-12, 10).massa(0.08F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"caixas", "pallet", "sacos"}, new double[] {0, 0, 0})
+			.perfil(new int[][] {{-14, 4, 2}, {4, 6, 3}, {6, 12, 19}, {-14, 5, 12, 0}, {-14, 5, 10, 2}}));
 
 	/**
 	 * O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). Os do M4A1b, no fim: TREM (a

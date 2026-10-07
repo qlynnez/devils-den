@@ -18,7 +18,8 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
  * - POSTO: a cobertura com a faixa da bandeira, as ilhas com as bombas, a loja de conveniência no
  *   fundo, o totem na beira da estrada e, às vezes, a oficina com os pneus;
  * - MERCADO: a caixa grande de pé-direito alto, a frente de vidro com a faixa e os letreiros, a
- *   marquise da entrada, o estacionamento, a doca de carga e o estoque;
+ *   marquise da entrada, o estacionamento, a doca de carga e o estoque (desde o ajuste do M4A1, 07/10/2026, com os pallets:
+ *   Logistica);
  * - HOSPITAL: 3 a 5 andares, janelas em fita, a marquise das ambulâncias, a cruz vermelha na
  *   fachada, o corredor com os quartos e o heliponto na laje;
  * - DELEGACIA: a faixa azul, a estrela, as grades no térreo, as celas, o pátio murado e o mastro;
@@ -46,11 +47,11 @@ final class Estabelecimentos {
 	private Estabelecimentos() {
 	}
 
-	static Desenho desenhar(Tipo tipo, int w, int d, int andares, double estado, SplittableRandom r) {
+	static Desenho desenhar(Tipo tipo, int w, int d, int andares, double estado, long semente, SplittableRandom r) {
 		return switch (tipo) {
 			case LOJA, FARMACIA, CONVENIENCIA -> lojinha(tipo, w, d, andares, estado, r);
 			case POSTO -> posto(w, d, estado, r);
-			case MERCADO -> mercado(w, d, estado, r);
+			case MERCADO -> mercado(w, d, estado, semente, r);
 			case HOSPITAL -> hospital(w, d, andares, estado, r);
 			case DELEGACIA -> delegacia(w, d, andares, estado, r);
 			case ESCOLA -> escola(w, d, andares, estado, r);
@@ -390,7 +391,7 @@ final class Estabelecimentos {
 	 * estacionamento na frente, a marquise. Num lado, a doca de carga com a porta de aço; no fundo, o
 	 * estoque; no telhado, os aparelhos de ar.
 	 */
-	private static Desenho mercado(int w, int d, double estado, SplittableRandom r) {
+	private static Desenho mercado(int w, int d, double estado, long semente, SplittableRandom r) {
 		Peca cor = corDePainel(r);
 		int pk = d >= 24 ? 7 + r.nextInt(3) : d >= 19 ? 5 : 0;
 		int bx0 = 1;
@@ -480,6 +481,9 @@ final class Estabelecimentos {
 		if (pk >= 5) {
 			estacionamento(v, 0, 0, w - 1, pk - 1, ent0 - 2, ent1 + 2, r);
 		}
+		// os pallets (o ajuste do M4A1, 07/10/2026): no estoque, no pátio da porta de carga e no canto do estacionamento (o
+		// sorteio próprio, pela semente do prédio: a sequência do desenho não muda)
+		Logistica.noMercado(v, w, d, bx0, bx1, bz0, bz1, bz1 - bz0 >= 12 ? bz1 - 4 : -1, doca, fora, pk, semente);
 		return new Desenho(v, true);
 	}
 

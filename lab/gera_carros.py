@@ -732,7 +732,56 @@ MATERIAIS_FIXOS = {
     "estrutura": _estrutura,
     # a carga da gôndola (M4A1b): o minério de ferro, do vermelho-ferrugem ao quase preto, em grãos
     "minerio": lambda det, reg, rng, face: _minerio(det, reg, rng),
+    # a logística (o ajuste do M4A1, 07/10/2026: a paleteira): a madeira do pallet, o papelão das caixas e o saco de ráfia
+    "madeira_de_pallet": lambda det, reg, rng, face: _madeira_de_pallet(det, reg, rng),
+    "papelao": lambda det, reg, rng, face: _papelao(det, reg, rng, face),
+    "saco": lambda det, reg, rng, face: _saco(det, reg, rng),
+    "lona_rasgada": lambda det, reg, rng, face: _lona_rasgada(det, reg, rng),
 }
+
+
+def _lona_rasgada(det, reg, rng):
+    """A lona da carreta de bagagem, desbotada e rasgada: os furos e a beira comida (transparentes)."""
+    h, w = _bloco(det, reg, (84, 90, 86), 16, rng)
+    u0, v0, u1, v1 = reg
+    furo = ruido(int(rng.integers(1 << 30)), (h, w), escala=3) > 0.74
+    if h >= 4:
+        for x in range(w):
+            furo[h - 1 - int(rng.integers(0, max(1, h // 5))):, x] = True
+    det[v0:v1, u0:u1, 3][furo] = 0
+
+
+def _madeira_de_pallet(det, reg, rng):
+    """O pinho do pallet, cinza do tempo, com os veios escuros e um prego aqui e ali."""
+    h, w = _bloco(det, reg, (148, 128, 98), 18, rng)
+    u0, v0, u1, v1 = reg
+    for y in range(v0 + 1, v1, 2):
+        det[y, u0:u1, :3] = (det[y, u0:u1, :3] * 0.86).astype(np.uint8)
+    pregos = rng.random((h, w)) < 0.03
+    det[v0:v1, u0:u1, :3][pregos] = (70, 64, 58)
+
+
+def _papelao(det, reg, rng, face):
+    """O papelão desbotado; em cima, a fita (sem nada escrito) atravessando a tampa."""
+    h, w = _bloco(det, reg, (150, 116, 76), 14, rng)
+    u0, v0, u1, v1 = reg
+    if face == "c" and h >= 3:
+        meio = v0 + h // 2
+        det[meio:meio + 1, u0:u1, :3] = (178, 158, 116)
+    manchas = ruido(int(rng.integers(1 << 30)), (h, w), escala=3) > 0.7
+    det[v0:v1, u0:u1, :3][manchas] = (det[v0:v1, u0:u1, :3][manchas] * 0.8).astype(np.uint8)
+
+
+def _saco(det, reg, rng):
+    """O saco de ráfia claro, a trama em xadrez fino e a costura escura nas bordas."""
+    h, w = _bloco(det, reg, (176, 166, 136), 12, rng)
+    u0, v0, u1, v1 = reg
+    yy, xx = np.mgrid[0:h, 0:w]
+    trama = (yy + xx) % 2 == 0
+    det[v0:v1, u0:u1, :3][trama] = (det[v0:v1, u0:u1, :3][trama] * 0.93).astype(np.uint8)
+    if h >= 3 and w >= 3:
+        det[v0, u0:u1, :3] = (122, 112, 90)
+        det[v1 - 1, u0:u1, :3] = (122, 112, 90)
 
 
 def _minerio(det, reg, rng):

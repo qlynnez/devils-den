@@ -32,11 +32,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * ObrasDoMetro acabou de fazer neste chunk (o metrô vem antes dos ganchos DEPOIS, no Estrada.place); o mesmo jeito dos trens
  * da ferrovia (o bloco do meio na célula mais baixa livre da coluna do meio: nunca no trilho, na plataforma nem no concreto).
  * Os carros da rua nunca descem ao metrô (a Frota só conhece as ruas), e os vagões do metrô só existem nele.
+ * Desde o ajuste do M4A1 (07/10/2026), também OS VEÍCULOS DO PÁTIO DO AEROPORTO (NoAeroporto: o caminhão da escada, com a escada
+ * no Mecanismo, o trator e as carretas de bagagem) e AS PALETEIRAS dos terminais de carga e dos mercados (Paleteiras), do mesmo
+ * jeito que os trens: o bloco do meio na célula mais baixa livre da coluna do meio, os pedaços só onde está livre.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
 	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		List<Carro> carros = new ArrayList<>(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// as paleteiras (o ajuste do M4A1): as dos terminais de carga e, no laço dos prédios, as dos mercados
+		List<Paleteiras.Paleteira> paleteiras = new ArrayList<>(Paleteiras.dosTerminaisPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os dos estacionamentos e dos postos que encostam no chunk (o carro não passa da cerca do lote)
 		for (Planta planta : rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15)) {
 			for (Predio p : planta.predios()) {
@@ -47,13 +52,18 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
 					carros.addAll(NaFrente.doPredio(rodovias, p));
 				}
+				if (p.tipo() == Predio.Tipo.MERCADO && p.encosta(x0, z0, x0 + 15, z0 + 15, 4)) {
+					paleteiras.addAll(Paleteiras.doMercadoPerto(p, () -> rodovias.volume(p, planta.explosoes()), x0, z0, x0 + 15, z0 + 15));
+				}
 			}
 		}
 		// os trens e as máquinas (M4A1b): depois dos carros, com o bloco do meio fora do trilho e do cais (Composicoes)
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
-		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty()) {
+		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
+		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -85,6 +95,12 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		}
 		for (VagoesDoMetro.NoMetro v : doMetro) {
 			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
+		}
+		for (NoAeroporto.NoPatio v : doAeroporto) {
+			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
+		}
+		for (Paleteiras.Paleteira v : paleteiras) {
+			fez |= colocar(level, v.carro(), Mecanismo.REPOUSO, x0, z0, pos);
 		}
 		return fez;
 	}

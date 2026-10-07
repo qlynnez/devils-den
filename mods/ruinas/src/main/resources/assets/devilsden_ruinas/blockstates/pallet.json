@@ -1,0 +1,334 @@
+{
+  "variants": {
+    "facing=north,forma=vazio,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_vazio"
+    },
+    "facing=east,forma=vazio,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_vazio",
+      "y": 90
+    },
+    "facing=south,forma=vazio,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_vazio",
+      "y": 180
+    },
+    "facing=west,forma=vazio,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_vazio",
+      "y": 270
+    },
+    "facing=north,forma=quebrado,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_quebrado"
+    },
+    "facing=east,forma=quebrado,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_quebrado",
+      "y": 90
+    },
+    "facing=south,forma=quebrado,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_quebrado",
+      "y": 180
+    },
+    "facing=west,forma=quebrado,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_quebrado",
+      "y": 270
+    },
+    "facing=north,forma=pilha_2,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2"
+    },
+    "facing=east,forma=pilha_2,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2",
+      "y": 90
+    },
+    "facing=south,forma=pilha_2,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2",
+      "y": 180
+    },
+    "facing=west,forma=pilha_2,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2",
+      "y": 270
+    },
+    "facing=north,forma=pilha_3,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3"
+    },
+    "facing=east,forma=pilha_3,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3",
+      "y": 90
+    },
+    "facing=south,forma=pilha_3,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3",
+      "y": 180
+    },
+    "facing=west,forma=pilha_3,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3",
+      "y": 270
+    },
+    "facing=north,forma=pilha_4,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4"
+    },
+    "facing=east,forma=pilha_4,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4",
+      "y": 90
+    },
+    "facing=south,forma=pilha_4,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4",
+      "y": 180
+    },
+    "facing=west,forma=pilha_4,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4",
+      "y": 270
+    },
+    "facing=north,forma=pilha_5,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5"
+    },
+    "facing=east,forma=pilha_5,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5",
+      "y": 90
+    },
+    "facing=south,forma=pilha_5,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5",
+      "y": 180
+    },
+    "facing=west,forma=pilha_5,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5",
+      "y": 270
+    },
+    "facing=north,forma=pilha_6,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6"
+    },
+    "facing=east,forma=pilha_6,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6",
+      "y": 90
+    },
+    "facing=south,forma=pilha_6,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6",
+      "y": 180
+    },
+    "facing=west,forma=pilha_6,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6",
+      "y": 270
+    },
+    "facing=north,forma=caixas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas"
+    },
+    "facing=east,forma=caixas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas",
+      "y": 90
+    },
+    "facing=south,forma=caixas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas",
+      "y": 180
+    },
+    "facing=west,forma=caixas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas",
+      "y": 270
+    },
+    "facing=north,forma=sacos,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_sacos"
+    },
+    "facing=east,forma=sacos,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_sacos",
+      "y": 90
+    },
+    "facing=south,forma=sacos,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_sacos",
+      "y": 180
+    },
+    "facing=west,forma=sacos,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_sacos",
+      "y": 270
+    },
+    "facing=north,forma=fardo,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_fardo"
+    },
+    "facing=east,forma=fardo,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_fardo",
+      "y": 90
+    },
+    "facing=south,forma=fardo,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_fardo",
+      "y": 180
+    },
+    "facing=west,forma=fardo,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_fardo",
+      "y": 270
+    },
+    "facing=north,forma=caixas_caidas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas"
+    },
+    "facing=east,forma=caixas_caidas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas",
+      "y": 90
+    },
+    "facing=south,forma=caixas_caidas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas",
+      "y": 180
+    },
+    "facing=west,forma=caixas_caidas,laje=false": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas",
+      "y": 270
+    },
+    "facing=north,forma=vazio,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_vazio_na_laje"
+    },
+    "facing=east,forma=vazio,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_vazio_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=vazio,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_vazio_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=vazio,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_vazio_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=quebrado,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_quebrado_na_laje"
+    },
+    "facing=east,forma=quebrado,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_quebrado_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=quebrado,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_quebrado_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=quebrado,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_quebrado_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=pilha_2,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2_na_laje"
+    },
+    "facing=east,forma=pilha_2,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=pilha_2,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=pilha_2,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_2_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=pilha_3,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3_na_laje"
+    },
+    "facing=east,forma=pilha_3,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=pilha_3,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=pilha_3,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_3_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=pilha_4,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4_na_laje"
+    },
+    "facing=east,forma=pilha_4,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=pilha_4,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=pilha_4,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_4_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=pilha_5,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5_na_laje"
+    },
+    "facing=east,forma=pilha_5,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=pilha_5,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=pilha_5,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_5_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=pilha_6,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6_na_laje"
+    },
+    "facing=east,forma=pilha_6,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=pilha_6,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=pilha_6,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_pilha_6_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=caixas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_na_laje"
+    },
+    "facing=east,forma=caixas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=caixas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=caixas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=sacos,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_sacos_na_laje"
+    },
+    "facing=east,forma=sacos,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_sacos_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=sacos,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_sacos_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=sacos,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_sacos_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=fardo,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_fardo_na_laje"
+    },
+    "facing=east,forma=fardo,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_fardo_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=fardo,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_fardo_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=fardo,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_fardo_na_laje",
+      "y": 270
+    },
+    "facing=north,forma=caixas_caidas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas_na_laje"
+    },
+    "facing=east,forma=caixas_caidas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas_na_laje",
+      "y": 90
+    },
+    "facing=south,forma=caixas_caidas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas_na_laje",
+      "y": 180
+    },
+    "facing=west,forma=caixas_caidas,laje=true": {
+      "model": "devilsden_ruinas:block/pallet_caixas_caidas_na_laje",
+      "y": 270
+    }
+  }
+}

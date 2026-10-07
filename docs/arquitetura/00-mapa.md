@@ -14,7 +14,8 @@ Comece aqui:
 - "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
 - "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
-- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
+- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]] (e os veículos de serviço do ajuste do M4A1: o
+  caminhão da escada, o trator e a carreta de bagagem do aeroporto, a paleteira; os pallets estão em [[10-a-ferrovia]]);
 - "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, como é o trilho em blocos, e a passagem de nível com a cancela?" → [[10-a-ferrovia]];
 - "que metrópoles têm metrô, por onde passam as linhas, como são as estações, os acessos e o estrago?" → [[11-o-metro]].
 - "que metrópole tem aeroporto, onde ele fica, como são a pista, os prédios e o estrago?" → [[12-os-aeroportos]].

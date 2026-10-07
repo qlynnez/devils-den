@@ -12,6 +12,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.devilsden.carros.Carro;
+import com.devilsden.carros.NoAeroporto;
+import com.devilsden.carros.NoAeroporto.NoPatio;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto.Coisa;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto.Cratera;
@@ -49,7 +52,10 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * TIPO: pista (o meio da pista), cabeceira (os números), saida (a marca de espera), taxiway, patio, terminal, torre, hangar,
  * carga, bombeiros, tanques, estacionamento, portao, acesso (80 blocos fora da porta), cerca (o meio do fundo), cratera,
- * biruta, aproximacao (as luzes de aproximação), luz (de borda) e equipamento (carreta e escada de embarque).
+ * biruta, aproximacao (as luzes de aproximação), luz (de borda) e, desde o ajuste do M4A1 (07/10/2026), os veículos do pátio
+ * (NoAeroporto, do mod Carros): equipamento (o primeiro veículo de cada grupo: a escada ou a fila), escada (o caminhão da
+ * escada), escada_na_porta (a de frente para o eixo, com a plataforma na porta), fila (o primeiro da fila de bagagem), trator
+ * e carreta. A contagem diz quantos veículos, por tipo e por cena.
  * VISTA, em volta do lugar, pela pista: ao_longo (de trás, ao longo da pista), contra (de frente), lado (do lado da cidade),
  * outro_lado, diagonal e cima. Procura nos aeroportos a até 4.000 blocos e, se não acha, a até 16.000. Como o ir da
  * ferrovia: o voo e o teleporte do jogador.
@@ -60,7 +66,8 @@ final class IrNoAeroporto {
 	}
 
 	private static final List<String> TIPOS = List.of("pista", "cabeceira", "saida", "taxiway", "patio", "terminal", "torre", "hangar", "carga",
-			"bombeiros", "tanques", "estacionamento", "portao", "acesso", "cerca", "cratera", "biruta", "aproximacao", "luz", "equipamento");
+			"bombeiros", "tanques", "estacionamento", "portao", "acesso", "cerca", "cratera", "biruta", "aproximacao", "luz", "equipamento", "escada",
+			"escada_na_porta", "fila", "trator", "carreta");
 
 	private IrNoAeroporto() {
 	}
@@ -128,13 +135,30 @@ final class IrNoAeroporto {
 						}
 					}
 				}
+				case "equipamento", "escada", "escada_na_porta", "fila", "trator", "carreta" -> {
+					// os veículos do pátio (o ajuste do M4A1): o meio de cada um, na altura do chão dele
+					java.util.Set<Integer> grupos = new java.util.HashSet<>();
+					for (NoPatio v : NoAeroporto.doAeroporto(p)) {
+						Carro c = v.carro();
+						boolean serve = switch (tipo) {
+							case "escada" -> c.tipo() == com.devilsden.carros.TipoDeCarro.ESCADA_DE_EMBARQUE;
+							case "escada_na_porta" -> v.cena() == NoAeroporto.Cena.ESCADA_NA_PORTA;
+							case "fila" -> v.cena() == NoAeroporto.Cena.FILA_DE_BAGAGEM && grupos.add(v.grupo());
+							case "trator" -> c.tipo() == com.devilsden.carros.TipoDeCarro.TRATOR_DE_BAGAGEM;
+							case "carreta" -> c.tipo() == com.devilsden.carros.TipoDeCarro.CARRETA_DE_BAGAGEM;
+							default -> grupos.add(v.grupo());
+						};
+						if (serve) {
+							pontos.add(new double[] {c.x(), c.z(), c.chao() - 1});
+						}
+					}
+				}
 				default -> {
 					for (Objeto o : p.objetos()) {
 						boolean serve = switch (tipo) {
 							case "biruta" -> o.coisa() == Coisa.BIRUTA;
 							case "aproximacao" -> o.coisa() == Coisa.APROXIMACAO;
-							case "luz" -> o.coisa() == Coisa.LUZ;
-							default -> o.coisa() == Coisa.CARRETA || o.coisa() == Coisa.ESCADA;
+							default -> o.coisa() == Coisa.LUZ;
 						};
 						if (serve) {
 							double y = o.fora() ? rodovias.greide().chaoEm(o.x(), o.z()) : h;
@@ -227,6 +251,7 @@ final class IrNoAeroporto {
 		List<Map<String, Object>> lista = new ArrayList<>();
 		Map<String, Integer> predios = new TreeMap<>();
 		Map<String, Integer> objetos = new TreeMap<>();
+		Map<String, Integer> doPatio = new TreeMap<>();
 		int crateras = 0;
 		for (PlantaDoAeroporto p : rodovias.aeroportos().perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Sitio s = p.sitio();
@@ -268,6 +293,15 @@ final class IrNoAeroporto {
 				objetos.merge(chave, 1, Integer::sum);
 			}
 			a.put("mobilia", mobilia);
+			// os veículos do pátio (o ajuste do M4A1: NoAeroporto), por tipo e por cena
+			Map<String, Integer> veiculos = new TreeMap<>();
+			for (NoPatio v : NoAeroporto.doAeroporto(p)) {
+				veiculos.merge(v.carro().tipo().nome(), 1, Integer::sum);
+				veiculos.merge("cena_" + v.cena().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+				veiculos.merge(v.carro().deRodas() ? "de_rodas" : "tombados", 1, Integer::sum);
+				doPatio.merge(v.carro().tipo().nome(), 1, Integer::sum);
+			}
+			a.put("veiculos_do_patio", veiculos);
 			a.put("lugares_de_aviao", p.lugaresDeAviao().size());
 			// a superfície de cada coluna de dentro da cerca, pela conta
 			Map<String, Integer> superficie = new TreeMap<>();
@@ -300,6 +334,7 @@ final class IrNoAeroporto {
 		json.put("predios", predios);
 		json.put("crateras", crateras);
 		json.put("mobilia", objetos);
+		json.put("veiculos_do_patio", doPatio);
 		json.put("lista", lista);
 		json.put("motivos_dos_candidatos", Aeroportos.motivos());
 		json.put("custo_antes", custoAntes);
@@ -314,8 +349,8 @@ final class IrNoAeroporto {
 			fonte.sendFailure(Component.literal("[dd] não deu para gravar: " + e));
 			return 0;
 		}
-		String texto = String.format(Locale.ROOT, "[dd] aeroporto contar '%s' (raio %d): %d aeroportos; prédios %s; %d crateras; %.1f s", nome, raio,
-				lista.size(), predios, crateras, (System.nanoTime() - inicio) / 1e9);
+		String texto = String.format(Locale.ROOT, "[dd] aeroporto contar '%s' (raio %d): %d aeroportos; prédios %s; %d crateras; veículos do pátio %s; %.1f s",
+				nome, raio, lista.size(), predios, crateras, doPatio, (System.nanoTime() - inicio) / 1e9);
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return 1;

@@ -20,6 +20,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * - PATIO_DE_CARGA: o asfalto rachado com as faixas de concreto, os montes de sucata, os tambores e os pneus, às vezes as
  *   pilhas de contêineres (blocos: PlantaDoTerminal.Pilha, escritos pela Construcao), a guarita, o poste, as vagas de
  *   caminhão e o cais ou a rampa no fundo;
+ * - desde o ajuste do M4A1 (07/10/2026), os PALLETS do armazém e do pátio de carga (Logistica: o cais, as portas, o estoque,
+ *   a beira dos corredores), com o sorteio próprio;
  * - PORTICO: o pátio de contêineres grande com o pórtico de vigas por cima (as pernas, as vigas de 12 a 16 de altura, o
  *   carrinho de chapa e a corrente pendurada; às vezes uma perna caída). Conta como um maquinário (PlantaDoTerminal);
  * - ESTACAO: o largo na frente (a calçada, os bancos, o poste), o prédio de tijolo, reboco ou madeira, de 1 andar (ou 2, a
@@ -362,6 +364,8 @@ final class PrediosDaFerrovia {
 		}
 		espalhar(v, Peca.TAMBOR, 3 + r.nextInt(6), bx0 + 1, bz0 + 1, bx1 - 1, bz1 - 1, 2, r);
 		espalhar(v, Peca.PNEUS, 1 + r.nextInt(3), 0, 0, w - 1, 1, 2, r);
+		// os pallets (o ajuste do M4A1, 07/10/2026): no cais, junto das portas, no estoque e no pátio de manobra (sorteio próprio)
+		Logistica.noArmazem(v, w, d, bx0, bx1, bz0, bz1, pl.portasNaFrente(), pl.portasNoCais(), semente);
 		return new Desenho(v, true);
 	}
 
@@ -537,6 +541,8 @@ final class PrediosDaFerrovia {
 				v.porSeVazio(x, 4, z - 1, Peca.LUMINARIA);
 			}
 		}
+		// os pallets (o ajuste do M4A1, 07/10/2026): na beira dos corredores, fora das pilhas e das vagas, e no cais
+		Logistica.noPatioDeCarga(v, w, d, cais, ocupado, corredores, temVagas(tipo, semente), semente);
 		return new Desenho(v, true);
 	}
 

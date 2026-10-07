@@ -1,0 +1,72 @@
+# O ajuste do M4A1, a logística (proposta do agente, 07/10/2026; o pedido do dono do mesmo dia): os veículos do pátio do
+# aeroporto em escala real (o caminhão da escada, na porta e parado; a fila de bagagem; o trator e a carreta) e a logística (as
+# paleteiras e os pallets no terminal de carga e no mercado). Mundo NOVO: os veículos e os pallets só nascem em chunk novo. Parte
+# da metrópole das rodadas m4a; o aeroporto ir procura a até 16.000 blocos, o ferrovia ir a até 6.000. A contagem do aeroporto
+# diz os veículos do pátio (veiculos_do_patio). O integrador junta este roteiro com os das outras partes, se quiser.
+mundo teste_ajuste_logistica 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aeroporto contar 16000 ajuste_logistica_aeroporto
+comando dd aeroporto ir escada_na_porta 0 lado 14 4
+sincronizar 5000
+esperar 400
+foto ajuste_escada_na_porta
+comando dd aeroporto ir escada 0 diagonal 12 3
+sincronizar 4000
+esperar 300
+foto ajuste_escada_de_perto
+comando dd aeroporto ir escada 0 lado 40 8
+sincronizar 4000
+esperar 300
+foto ajuste_escada_e_o_patio
+comando dd aeroporto ir fila 0 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto ajuste_fila_de_bagagem
+comando dd aeroporto ir trator 0 diagonal 7 2
+sincronizar 4000
+esperar 300
+foto ajuste_trator
+comando dd aeroporto ir carreta 0 diagonal 7 2
+sincronizar 4000
+esperar 300
+foto ajuste_carreta
+comando dd aeroporto ir equipamento 0 cima 0 40
+sincronizar 4000
+esperar 300
+foto ajuste_patio_de_cima
+comando dd ferrovia carga 16000 ajuste_logistica_carga
+comando dd ferrovia ir paleteira 0 diagonal 5 2
+sincronizar 4000
+esperar 300
+foto ajuste_paleteira
+comando dd ferrovia ir paleteira 1 lado 5 2
+sincronizar 4000
+esperar 300
+foto ajuste_paleteira_b
+comando dd ferrovia ir pallet 0 diagonal 6 3
+sincronizar 4000
+esperar 300
+foto ajuste_pallet
+comando dd ferrovia ir pallet 3 diagonal 8 3
+sincronizar 4000
+esperar 300
+foto ajuste_pallet_b
+comando dd ferrovia ir galpao 0 diagonal 30 14
+sincronizar 4000
+esperar 300
+foto ajuste_armazem_com_pallets
+comando dd ferrovia ir mercado_pallet 0 diagonal 7 3
+sincronizar 4000
+esperar 300
+foto ajuste_mercado_pallet
+comando dd ferrovia ir mercado_paleteira 0 diagonal 5 2
+sincronizar 4000
+esperar 300
+foto ajuste_mercado_paleteira
+sair

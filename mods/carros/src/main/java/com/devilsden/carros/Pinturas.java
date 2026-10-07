@@ -90,6 +90,15 @@ public final class Pinturas {
 	static final int[] LINHAS_DO_METRO = {0xA7493F, 0x476891, 0x498157, 0xD4AB46};
 	/** O preto enferrujado do truque solto (ele não tem pintura: a cor não aparece). */
 	private static final int TRUQUE = 0x3A3430;
+	/**
+	 * Os veículos de serviço (o ajuste do M4A1, 07/10/2026; proposta do agente): a cabine do caminhão da escada e o trator de
+	 * bagagem (o branco e o amarelo do pátio, o laranja, o azul, o verde), a escada (o alumínio, o branco ou a cor da cabine), a
+	 * carreta (o cinza-azulado, o azul, o verde, o amarelo, o vermelho) e a paleteira (o vermelho, o amarelo, o laranja, o azul).
+	 */
+	private static final int[] PATIO_DO_AEROPORTO = {0xD8D6CE, 30, 0xC8A23A, 25, 0xC0702C, 15, 0x3F5C80, 15, 0x4C7A4A, 8, 0x9A3A2E, 7};
+	private static final int[] ESCADA = {0xB4B6B4, 50, 0xD8D6CE, 30};
+	private static final int[] CARRETA = {0x46525A, 30, 0x3F5C80, 20, 0x4C7A4A, 15, 0xC8A23A, 15, 0x9A3A2E, 10, 0x6B6E72, 10};
+	private static final int[] PALETEIRA = {0xA8382A, 35, 0xC8A23A, 25, 0xC0702C, 20, 0x3F5C80, 15, 0x2E2F31, 5};
 
 	/** A pintura de um veículo: a cor, a cor 2 (-1: não tem) e os acessórios. */
 	public record Pintura(int cor, int cor2, int extras) {
@@ -217,6 +226,33 @@ public final class Pinturas {
 			}
 		}
 		return new Pintura(cor, cor2, extras);
+	}
+
+	/**
+	 * A pintura de um veículo de serviço (o ajuste do M4A1, 07/10/2026: o caminhão da escada, o trator e a carreta de bagagem, a
+	 * paleteira), pelo sorteio dele. A escada tem a cor 2 (o alumínio, o branco, ou a cor da cabine em 20%: ESCADA soma 80). Os
+	 * acessórios são do lugar (NoAeroporto, Paleteiras): aqui, nenhum.
+	 */
+	public static Pintura daLogistica(TipoDeCarro t, SplittableRandom q) {
+		return switch (t) {
+			case ESCADA_DE_EMBARQUE -> {
+				int cor = tom(pesado(PATIO_DO_AEROPORTO, q.nextDouble()), q);
+				int cor2 = q.nextDouble() < 0.2 ? cor : tom(pesado(ESCADA, q.nextDouble()), q);
+				yield new Pintura(cor, cor2, 0);
+			}
+			case CARRETA_DE_BAGAGEM -> new Pintura(tom(pesado(CARRETA, q.nextDouble()), q), -1, 0);
+			case PALETEIRA -> new Pintura(tom(pesado(PALETEIRA, q.nextDouble()), q), -1, 0);
+			default -> new Pintura(tom(pesado(PATIO_DO_AEROPORTO, q.nextDouble()), q), -1, 0);
+		};
+	}
+
+	/**
+	 * A ferrugem de um veículo de serviço (o ajuste do M4A1; o dono: "da mesma forma que temos nos veículos"): largado ao tempo
+	 * como os carros, um pouco mais (proposta do agente): pouca 25%, média 40%, muita 35%.
+	 */
+	public static int ferrugemDeServico(SplittableRandom q) {
+		double u = q.nextDouble();
+		return u < 0.25 ? 1 : u < 0.65 ? 2 : 3;
 	}
 
 	/** A companhia (o esquema de duas cores) das locomotivas da linha: de 0 a 5, pela semente da linha. */

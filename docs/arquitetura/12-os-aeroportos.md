@@ -1,7 +1,7 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta, Equipamento; o client CamadasDoAeroporto), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -36,7 +36,9 @@ Num aeroporto:
 - as **ruas** de dentro (a entrada, o meio-fio, a rua de serviço) e o **acesso**, a rodovia da porta da cerca até a
   primeira rua da cidade;
 - a **cerca** de alambrado com os rombos, os **mastros** de luz do pátio, as **luzes** de borda, as **birutas**, as luzes
-  de **aproximação** e os **equipamentos** de solo (as carretas de bagagem e as escadas de embarque);
+  de **aproximação** e os **tambores** do pátio;
+- os **veículos do pátio** (desde o ajuste do M4A1, 07/10/2026, no mod Carros, em escala real): o caminhão da **escada de
+  embarque**, o **trator de bagagem** e as **carretas de bagagem** em fila (a seção "Os veículos do pátio");
 - o **estrago**: a fileira de crateras do bombardeio na pista, as crateras avulsas e a grande, o pavimento rachado, a tinta
   apagada, os buracos, as dunas de areia atravessando a pista, o hangar desabado, a torre partida, a cabine estourada, o
   terminal bombardeado e queimado, as pontes de embarque caídas.
@@ -219,8 +221,9 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
 - **As luzes de aproximação** em 0, 1 ou 2 cabeceiras (25/45/30%): os mastros no prolongamento do eixo a cada 30 (até 150 ou
   300 além da ponta) e a barra de 5 a 150; fora da cerca, no chão natural, o topo em max(chão + 3, H + 3); o mastro que cairia
   a menos de 16 de uma rodovia, de um trilho ou do acesso, ou numa vila ou metrópole (+16), não nasce.
-- **Os equipamentos de solo** no pátio, em 60% das posições: de 0 a 3 carretas de bagagem em fila, a escada de embarque
-  (50%), um tambor (50%); 15% virados.
+- **Os tambores** no pátio, em metade das posições sorteadas (60%), perto do meio delas; 15% virados. Até o ajuste do M4A1
+  (07/10/2026) também a carreta de bagagem e a escada de embarque eram blocos daqui (de 1 m: "ridiculamente pequena"); agora são
+  veículos do mod Carros (a seção seguinte).
 - Cada peça só nasce em cima de chão firme e no lugar livre, e só nas colunas do chunk. O passo da mobília vem depois das
   ruas, dos trilhos e dos postes, e antes dos prédios.
 - **O caído** (o mastro de luz e o poste da biruta) deita o comprimento que a planta decidiu (`deitar()`, o campo `deitado`
@@ -243,6 +246,49 @@ A cratera que encosta num lote (+3), numa rua (+6) ou na cerca (+8) não nasce. 
 laje de entulho; de r a r + 2, o pavimento rachado e a laje de entulho em 40%; até 2,5 r, um bloco de concreto rachado
 arremessado em 6%.
 
+### Os veículos do pátio (o ajuste do M4A1, 07/10/2026; NoAeroporto, do mod Carros)
+O dono, 07/10/2026: "a escada do carrinho parece ridiculamente pequena em relação ao restante da imagem; na foto ela parece
+minúscula. Gostaria de entender melhor para ajustar isso". **Por que parecia minúscula:** a escada de embarque e a carreta de
+bagagem eram blocos de 1 bloco (1 m) com o modelo em JSON (a escada subia até 1,75 m), ao lado de uma pista de 31 ou 45 m de
+largura e de um terminal de 2 a 3 andares; no jogo, 1 bloco é 1 metro, e o caminhão da escada de verdade tem 7 a 8 m. Agora os
+equipamentos de solo são veículos do mod Carros (as fichas e os modelos em [[09-os-carros]], "Os veículos de serviço"), na
+escala de 1 bloco = 1 m:
+
+| veículo | medidas | o que tem |
+|---|---|---|
+| ESCADA_DE_EMBARQUE (o caminhão da escada) | 7,5 x 2,5 m; a cabine baixa de 1,9 m | a escada inclinada sobre o chassi, presa atrás, com os corrimãos; a plataforma de cima de nível, de 2,5 m (abaixada) a 3,8 m (o máximo do lugar); a 3,4 m, a soleira da porta de um avião de corredor único |
+| TRATOR_DE_BAGAGEM | 2,75 x 1,4 m | aberto, ou com a cabine (os montantes, o teto e os vidros) |
+| CARRETA_DE_BAGAGEM | 3,4 x 1,6 m com a barra (o estrado de 2,5 m a 0,6 m do chão) | a armação do toldo a 1,9 m, a lona e as cortinas rasgadas, as malas largadas |
+
+**Onde (NoAeroporto, proposta do agente):** em cada posição de avião do pátio (os `lugaresDeAviao()` da posição: o meio, o
+rumo do nariz e a largura), em 65% delas (nem toda posição: [[nada-com-cara-de-padrao]]):
+- a **escada** (55%): **na porta** (55% delas: de frente para o eixo, do lado esquerdo do avião, a frente da plataforma a 2,1 m
+  do eixo, na porta da frente de um avião de corredor único parado na barra de parada; onde o lote do terminal avança sobre o
+  pátio, a faixa das pontes de embarque, o nariz para 4 blocos antes dela, a posição remota; a escada erguida até 3,4 m em
+  70%) ou **parada** na beira da posição, ao longo do eixo, quase sempre abaixada; tombada de lado em 6%;
+- a **fila de bagagem** (60%): o trator na frente (sem ele em 30%) e de 2 a 4 carretas, cada olhal a 0,45 bloco do engate da
+  da frente, ao longo do eixo do lado direito do avião (os porões) ou de través na faixa de serviço junto do terminal; a fila
+  que não cabe encurta; carreta tombada em 10%, trator em 5%;
+- sem nenhuma das duas, às vezes (45%) uma carreta ou um trator **solto**, torto.
+
+Nada se encosta: o retângulo de cada um (o do caminhão da escada alargado até a frente da plataforma, que é só desenho) a 0,3
+dos outros, e todas as colunas debaixo dele no pátio e no chão livre (`patio` e `chaoLivre` da PlantaDoAeroporto: fora dos
+lotes, das ruas, das crateras, dos buracos, das dunas e da mobília, os mastros de pé e deitados e os tambores, `objetoNa`). O
+estado de cada um: a pintura (o branco e o amarelo do pátio, o laranja, o azul...), a ferrugem (sempre), o vidro, o pneu furado
+(só os aros) ou sem as rodas, os amassados de parado e os acessórios. Os sorteios: os sais 0xCA77_0010 e 0xCA77_0011, pela
+semente do aeroporto; tudo guardado por ela. O Estacionar põe os veículos no gancho DEPOIS, como os trens ([[09-os-carros]],
+"Como entram no mundo").
+
+**Para o M4A2:** `NoAeroporto.ALTURA_DA_PLATAFORMA` (3,4 m), `alturaDaPlataforma(lanca)`, `lancaPara(altura)` e
+`frenteDaPlataforma(lanca)` dizem onde a plataforma fica para cada altura de porta (a escada é a "lanca" do Mecanismo); quando os
+aviões vierem, eles entram primeiro na posição e as cenas daqui passam a ler a porta de verdade.
+
+**Os blocos de 1 m saíram** do registro (a classe Equipamento, os JSON, as texturas 9916 a 9920, os nomes, a tag): nada foi
+publicado ([[nada-publicado-ainda]]), e um mundo de teste antigo só perde os blocos (o jogo troca o bloco que não existe mais
+por ar). Manter o registro deixaria na aba de construção o brinquedo de 1 m que o dono reprovou. As fotos (para o integrador): `/dd aeroporto ir`
+com os tipos escada, escada_na_porta, fila, trator e carreta ([[05-ferramentas-de-teste]]); o roteiro proposto,
+`mods/dev/roteiros/ajuste-m4a1-logistica.txt`.
+
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um
 fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 só lê a lista.
@@ -256,12 +302,12 @@ fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 s
 | `concreto_queimado` | o concreto preto de fuligem | — | ele mesmo |
 | `luz_de_pista` | a luz de borda (e a de aproximação, no mastro), apagada | estado (inteira, quebrada) | ela mesma |
 | `biruta` | o pino, o aro e a manga listrada (20 px, ~1,25 bloco: sai 1 bloco inteiro do dela, o máximo do modelo), sem colisão | facing × estado (inteira, rasgada, sem_pano) | ela mesma |
-| `carreta_de_bagagem`, `escada_de_embarque` | os equipamentos de solo (a escada passa 8 px do bloco para a frente e sobe até 28 px) | facing × estado (inteira, virada) | de pé, ele mesmo; virado, 1 a 3 pepitas de ferro |
 
-- As texturas, sementes 9901 a 9920 ("o aeroporto" do `lab/gera_texturas.py`): a placa e as três juntas, as duas pinturas, a
+- As texturas, sementes 9901 a 9915 ("o aeroporto" do `lab/gera_texturas.py`; as 9916 a 9920 eram dos equipamentos de 1 m e
+  ficam sem uso): a placa e as três juntas, as duas pinturas, a
   faixa amarela, o concreto queimado, o corpo e as duas lentes da luz, os panos da biruta (o laranja, o branco e os dois
-  rasgados, com os furos), a carreta e o estrado, a escada e o degrau, a roda. Nenhuma letra: os números são desenhados
-  bloco a bloco pela planta. A biruta, a luz, a carreta e a escada são recortadas (cutout).
+  rasgados, com os furos). Nenhuma letra: os números são desenhados bloco a bloco pela planta. A biruta e a luz são
+  recortadas (cutout).
 - Os JSON saem do `python lab/gera_aeroporto.py` (com a conferência no fim).
 - Os ids em português, sem acento ([[ids-em-portugues]]); os nomes nas duas línguas e a tag da picareta.
 
@@ -287,7 +333,7 @@ povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, 
 ### Na conta (PlantaDoAeroportoTest e PrediosDoAeroportoTest, 07/10/2026; o chão é de mentira, ondulado)
 | o quê | medida |
 |---|---|
-| 14 aeroportos do mundo 11 | 6 a 15 prédios, 1 a 9 crateras e 59 a 112 objetos cada; 121 lotes, nenhum fora da cerca, colado em outro, na rua, na pista ou na taxiway |
+| 14 aeroportos do mundo 11 | 6 a 15 prédios, 1 a 9 crateras e 54 a 101 objetos cada (59 a 112 antes do ajuste do M4A1, com a carreta e a escada de 1 bloco); 121 lotes, nenhum fora da cerca, colado em outro, na rua, na pista ou na taxiway |
 | os números | as duas pontas diferem 18 e se leem do pouso (o teste relê os dígitos no mundo pelo lado do piloto) em todos; o piano com 8 faixas (regional) e 12 (internacional) |
 | o acesso | chega na porta em H exato; nos 14, a rua do encontro na cidade ficou presa na altura dele, nenhuma já presa por uma rodovia da rede; o perfil é o mesmo pedido em outra ordem (outra instância, a planta da metrópole antes) |
 | o acesso pedido primeiro pelo Rodovias | numa instância nova, o `trechosPerto` do chunk da porta antes de tudo: o asfalto na porta em H nos 4 primeiros aeroportos; o controle (o perfil do acesso do sítio pedido antes da planta) sai fora de H nos 4 |
@@ -296,6 +342,15 @@ povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, 
 | a ordem dos chunks | 385 e 396 chunks embaralhados, numa instância nova: 98.560 e 101.376 colunas iguais (a superfície, a cerca, o alvo, a duna, a cratera, os objetos) |
 | 400 aeroportos sintéticos | a fileira de crateras em 66% (a chance: 70%), a grande em 18% (20%), 4,8 crateras por aeroporto; 296 de 930 hangares grandes desabados (32%; 30%), 42 de 350 torres partidas (12%; 12%); dunas em 30% das faixas fora do deserto e 65% no deserto (a faixa vizinha também conta) |
 | os prédios (240 sorteados, com e sem explosão) | nenhuma peça solta (o pátio debaixo das células vazias segura o entulho da ponte caída); a escada da torre chega na cabine em 80 de 80; 100 terminais, hangares e torres do mesmo tamanho: 100 desenhos diferentes de cada (os tanques, 99); 60 terminais internacionais: 43 com uma ponte de pé, 25 com partes queimadas |
+
+### Na conta (NoAeroportoTest, 07/10/2026: os veículos do pátio, nos mundos do ComposicoesTest)
+| o quê | medida |
+|---|---|
+| os modelos (1 bloco = 1 m) | o caminhão da escada 7,50 x 2,50 m, a cabine 1,88 m; o trator 2,75 x 1,38 m; a carreta 3,38 x 1,63 m, o estrado a 0,59 m |
+| a escada (a conta do jogo pelo .bbmodel) | a plataforma a 2,51 m abaixada, 3,40 m com a lança a 8,26 graus (a porta), 3,79 m no máximo do lugar (12 graus); a frente dela a 3,95 m do meio do caminhão, erguida; o piso de nível em todas |
+| 24 aeroportos (2,4 s) | 129 posições, 59 com veículos (46%; sorteadas 65%: o resto não coube); 135 veículos: 81 carretas, 35 caminhões da escada, 19 tratores; as cenas: a escada na porta 16 (13 erguidas a 3,4 m), parada 19, 29 filas (92 veículos, 50 engates conferidos), 8 soltos; 12 tombados, 45 com o pneu furado, 17 sem as rodas |
+| nada se encosta | 515 pares conferidos, nenhum a menos de 0,3; nenhum pedaço fora do pátio, num lote, na mobília ou abaixo do pavimento |
+| a ordem dos chunks | outro mundo, o pátio pedido chunk a chunk numa ordem embaralhada: os mesmos veículos |
 
 ### O custo da primeira visita (na conta, contando as medidas do chão cru; ~2,1 ms cada no jogo)
 | o quê | medida |
@@ -345,8 +400,8 @@ E as diferenças do desenho, do implementador:
   ficam as pontes de embarque.
 - **A cancela no portão** do estudo não entrou: o portão tem os dois postes e o vão (a cancela com a ficha da lança fica
   para a rodada de integração, se o dono quiser).
-- **As crateras e as dunas** são do passo do chão (o `aplainar`), e o equipamento de solo é de blocos com o modelo em JSON
-  (a carreta e a escada), virados em 15%.
+- **As crateras e as dunas** são do passo do chão (o `aplainar`). O equipamento de solo era de blocos com o modelo em JSON (a
+  carreta e a escada, de 1 m); desde o ajuste do M4A1 (07/10/2026), são veículos em escala real (a seção "Os veículos do pátio").
 - **O concreto queimado** é um bloco novo (o terminal e a torre "queimados" pedem a fuligem; o estudo não tinha o bloco).
 
 ## Onde quebra, e como se percebe
@@ -378,7 +433,7 @@ E as diferenças do desenho, do implementador:
   acesso.
 - **Uma ruína dentro da cerca:** o `plantasPerto(...)` deixou de pular a ruína que encosta na cerca + 48.
 - **Um posto de gasolina no acesso:** o `PlantaDaRodovia` deixou de olhar a ponta CRUZAMENTO.
-- **A biruta, a luz, a carreta ou a escada roxas e pretas:** o modelo cita uma textura que não existe (o
+- **A biruta ou a luz roxas e pretas:** o modelo cita uma textura que não existe (o
   `lab/gera_aeroporto.py` reprova na conferência).
 
 ## O que conferir antes de mexer
@@ -399,10 +454,14 @@ E as diferenças do desenho, do implementador:
   ruas (o limparAcima delas não a apaga); o chão antes (a Estrada vê o chão já em H).
 - **O enum `Predio.Tipo`:** os tipos novos ficam no fim (contam como estabelecimento); os `switch` do Arquiteto (o desenho, o
   loot, os guardados) param de compilar se faltar um caso.
-- **As texturas e os JSON:** a seção "o aeroporto" do `lab/gera_texturas.py` (sementes 9901 a 9920) e o
+- **As texturas e os JSON:** a seção "o aeroporto" do `lab/gera_texturas.py` (sementes 9901 a 9915) e o
   `lab/gera_aeroporto.py`; a junta X da textura é a linha 0 (a borda norte do topo) e a Z a coluna 0 (a oeste): a
   `superficie(...)` da PlantaDoAeroporto traduz as juntas da planta para esses eixos.
-- **Para o M4A2:** os lugares de avião (`lugaresDeAviao()`) e a taxa (`RAIO_MINIMO`); os aviões são veículos do mod dos
-  carros (o `TipoDeCarro` não foi mexido nesta rodada).
+- **Para o M4A2:** os lugares de avião (`lugaresDeAviao()`), a taxa (`RAIO_MINIMO`) e a plataforma da escada
+  (`NoAeroporto.ALTURA_DA_PLATAFORMA`, `lancaPara`, `frenteDaPlataforma`); os aviões são veículos do mod dos carros, e entram na
+  posição antes das cenas do pátio (NoAeroporto).
+- **Os veículos do pátio** (NoAeroporto): as chances e as distâncias são as constantes do topo dela (proposta do agente); a conta
+  da escada (o pivô, o comprimento, o repouso) anda junto com o `lab/veiculos/escada_de_embarque.py`, e o NoAeroportoTest confere
+  pelo .bbmodel (a conta do jogo). Uma mobília nova no pátio entra no `objetoNa` (os veículos fogem dela).
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[respostas-do-ajuste-m4a]]

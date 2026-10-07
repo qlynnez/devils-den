@@ -2,11 +2,13 @@ package com.devilsden.ruinas.cidade;
 
 import java.util.List;
 
+import com.devilsden.ruinas.BlocosDaLogistica;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Bomba;
 import com.devilsden.ruinas.bloco.Conteiner;
+import com.devilsden.ruinas.bloco.Pallet;
 import com.devilsden.ruinas.bloco.Relogio;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.estrada.Desgaste;
@@ -50,7 +52,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * e os soltos no meio do nada (PlantaDaRuina). O asfalto do estacionamento e do posto é o do bioma.
  * Desde o M3c3, o monte de entulho do prédio que desabou de um lado sai do lote e entra na calçada e
  * na rua (monteNaRua). Desde o M3d, os baús e os barris recebem a tabela de loot do tipo do prédio
- * (encher); uns 15% ficam vazios, já saqueados.
+ * (encher); uns 15% ficam vazios, já saqueados. Desde o ajuste do M4A1 (07/10/2026), os pallets (a forma de cada um pela
+ * posição: Logistica.forma).
  */
 public final class Construcao {
 	/** A fração dos guardados que já foram saqueados (vazios). Proposta do agente. */
@@ -215,6 +218,11 @@ public final class Construcao {
 				// o relógio parado: a hora pela semente do prédio (M4A1b)
 				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
 			}
+			if (Logistica.pallet(peca)) {
+				// o pallet (o ajuste do M4A1): a forma pela posição e pela semente do prédio; o do cais, em cima da laje
+				Logistica.Forma f = Logistica.forma(peca, p.semente(), x, piso + ly, z);
+				estado = estado.setValue(Pallet.FORMA, Pallet.Forma.values()[f.ordinal()]).setValue(Pallet.LAJE, peca == Peca.PALLET_NA_LAJE);
+			}
 			level.setBlock(pos.set(x, piso + ly, z), estado, 2);
 			if (peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO) {
 				encher(level, pos, p);
@@ -330,6 +338,7 @@ public final class Construcao {
 			case CORRENTE -> Blocks.CHAIN.defaultBlockState();
 			case LETREIRO_ESTACAO -> virado(BlocosRuinas.LETREIRO_ESTACAO, rumo);
 			case RELOGIO -> virado(BlocosRuinas.RELOGIO, rumo);
+			case PALLET_VAZIO, PALLET_PILHA, PALLET_CARGA, PALLET_NA_LAJE -> virado(BlocosDaLogistica.PALLET, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

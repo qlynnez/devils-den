@@ -64,7 +64,14 @@ public enum Peca {
 	 * A laje de concreto (o deque do cais: o topo a 1,5 do piso, a altura do piso do vagão), a corrente do pórtico (a do jogo),
 	 * o letreiro da estação (a locomotiva, sem palavra; rumo: para onde olha) e o relógio parado (rumo: para onde olha).
 	 */
-	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO;
+	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO,
+	// ----------------------------------------------------------------- a logística (o ajuste do M4A1, 07/10/2026)
+	/**
+	 * O PALLET de madeira (rumo: para onde ele aponta): o vazio (inteiro ou quebrado), a pilha de pallets vazios (de 2 a 6), o
+	 * carregado (as caixas, os sacos, o fardo ou as caixas caídas) e o de cima do cais (no lugar da laje de concreto: o bloco
+	 * desenha a laje e o pallet em cima dela, de qualquer forma). A forma de cada um sai da posição (Logistica.forma).
+	 */
+	PALLET_VAZIO, PALLET_PILHA, PALLET_CARGA, PALLET_NA_LAJE;
 
 	public boolean solida() {
 		return this != NADA && this != AR;
