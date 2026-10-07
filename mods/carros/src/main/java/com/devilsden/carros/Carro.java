@@ -55,6 +55,12 @@ public record Carro(TipoDeCarro tipo, double x, double z, double chao, float rum
 				this.vidro, this.rodas, this.portaAberta, this.portaFaltando, this.amassado, this.extras, this.fila, this.semente);
 	}
 
+	/** O mesmo carro com outra pintura e outros acessórios (o escolar da frente da escola). */
+	public Carro comPintura(int novaCor, int novaCor2, int novosExtras) {
+		return new Carro(this.tipo, this.x, this.z, this.chao, this.rumo, this.inclinacao, this.rolagem, this.apoio, novaCor, novaCor2, this.ferrugem,
+				this.vidro, this.rodas, this.portaAberta, this.portaFaltando, this.amassado, novosExtras, this.fila, this.semente);
+	}
+
 	/** O mesmo carro com outros amassados. */
 	public Carro comAmassado(int novo) {
 		return this.comEstado(this.vidro, this.portaAberta, this.portaFaltando, novo);

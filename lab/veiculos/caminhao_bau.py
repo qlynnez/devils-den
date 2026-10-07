@@ -67,7 +67,10 @@ def modelo():
     # --- o baú: o friso de baixo e o de cima, os montantes (alumínio, por fora), os painéis (1 px para dentro).
     # Os painéis, o teto e o piso vão em pedaços de 12 px cortados nos montantes (a junta fica atrás do
     # montante, e a caixa de UV de um pedaço curto gasta bem menos da textura)
-    for lado, sx, x, interno, zona in cam.lados():
+    for lado, sx, x, interno, _zona in cam.lados():
+        # o baú não amassa dos lados (só a cabine): as formas dos painéis altos levavam a textura a 512 x 1024
+        # (a revisão de 06/10/2026)
+        zona = None
         xi = x - sx                     # o painel, 1 px para dentro
         gc.seg(m, f"friso_baixo_{lado}", (x, YB0, ZB0), (x + 1, YB0 + 2, ZB1), ALUMINIO, {interno: "chassi"}, zona=zona, passo=16)
         gc.seg(m, f"friso_alto_{lado}", (x, YB1 - 3, ZB0), (x + 1, YB1, ZB1), ALUMINIO, {interno: "interior"}, zona=zona, passo=16)

@@ -78,11 +78,16 @@ def frente(m):
     m.cubo("tampa_frente", (-MEIO + 1, 44, z + 1), (MEIO - 1, 46, z + 2), "pintura2", faces={"s": "interior"}, zona="teto")
     for lado, x, s in (("e", -MEIO, -1), ("d", MEIO - 1, 1)):
         m.cubo(f"coluna_a_{lado}", (x, 14, z + 1), (x + 1, 46, z + 3), "pintura2", zona="frente")
-        # os faróis nos cantos de baixo, a seta âmbar do lado de fora
+        # o canto de baixo, entre o painel da frente e a saia (sem ele ficava uma fresta de 1 px, de y 3 a 14,
+        # que deixava ver através do ônibus: a revisão de 06/10/2026)
+        m.cubo(f"canto_frente_{lado}", (x, 3, z + 2), (x + 1, 14, z + 3), faces={"l" if lado == "e" else "o": "interior"},
+               zona="frente")
+        # os faróis nos cantos de baixo, a seta âmbar do lado de fora (1 px saltados do painel, na frente do
+        # para-choque; a medida inteira: o jogo calcula a caixa de UV com o tamanho exato)
         xa, xb = sorted((s * 12, s * 17))
-        m.cubo(f"farol_{lado}", (xa, 7, z + 0.75), (xb, 10, z + 1), "farol")
+        m.cubo(f"farol_{lado}", (xa, 7, z), (xb, 10, z + 1), "farol")
         xa, xb = sorted((s * 17, s * 19))
-        m.cubo(f"seta_frente_{lado}", (xa, 7, z + 0.75), (xb, 10, z + 1), "luz:C07A26")
+        m.cubo(f"seta_frente_{lado}", (xa, 7, z), (xb, 10, z + 1), "luz:C07A26")
 
 
 def lados(m):
@@ -131,22 +136,23 @@ def traseira(m):
     m.cubo("traseira_baixo", (-MEIO, 3, z), (MEIO, 6, z + 1), "chassi", zona="traseira")
     for lado, x0, x1, s in (("e", -MEIO, -17, -1), ("d", 17, MEIO, 1)):
         m.cubo(f"traseira_canto_{lado}", (x0, 6, z), (x1, 22, z + 1), faces={"n": "interior"}, zona="traseira")
-        # as lanternas de pé nos cantos: a seta âmbar embaixo, a vermelha em cima
+        # as lanternas de pé nos cantos: a seta âmbar embaixo, a vermelha em cima (1 px saltadas da chapa; as
+        # medidas inteiras, como as de todas as peças)
         xa, xb = sorted((s * 17.5, s * 19.5))
-        m.cubo(f"seta_{lado}", (xa, 9, z + 1), (xb, 12, z + 1.25), "luz:C07A26")
-        m.cubo(f"lanterna_{lado}", (xa, 12, z + 1), (xb, 21, z + 1.25), "lanterna")
-    # a tampa do motor, presa no alto: a grelha de ventilação e a placa lisa
+        m.cubo(f"seta_{lado}", (xa, 9, z + 1), (xb, 12, z + 2), "luz:C07A26")
+        m.cubo(f"lanterna_{lado}", (xa, 12, z + 1), (xb, 21, z + 2), "lanterna")
+    # a tampa do motor, presa no alto: a grelha de ventilação e a placa lisa (1 px saltadas da tampa)
     m.grupo("porta_malas", (0, 22, z + 1))
     m.cubo("tampa_motor", (-17, 6, z), (17, 22, z + 1), faces={"n": "interior"}, grupo="porta_malas", zona="traseira")
-    m.cubo("tampa_grelha", (-12, 14, z + 1), (12, 20, z + 1.25), "motor", grupo="porta_malas")
-    m.cubo("placa", (-4, 8, z + 1), (4, 11, z + 1.25), "cor:CFCBBA", grupo="porta_malas")
+    m.cubo("tampa_grelha", (-12, 14, z + 1), (12, 20, z + 2), "motor", grupo="porta_malas")
+    m.cubo("placa", (-4, 8, z + 1), (4, 11, z + 2), "cor:CFCBBA", grupo="porta_malas")
     m.cubo("motor", (-14, 6, z - 8), (14, 21, z), "motor")
     m.cubo("traseira_meio", (-MEIO, 22, z), (MEIO, 26, z + 1), faces={"n": "interior"}, zona="traseira")
     m.cubo("vidro_traseiro", (-MEIO + 1, 26, z + 0.5), (MEIO - 1, 40, z + 0.5), "vidro")
     for lado, x in (("e", -MEIO), ("d", MEIO - 1)):
         m.cubo(f"coluna_t_{lado}", (x, 26, z), (x + 1, 40, z + 1), "pintura2", zona="traseira")
     m.cubo("traseira_alto", (-MEIO, 40, z), (MEIO, 46, z + 1), "pintura2", faces={"n": "interior"}, zona="teto")
-    m.cubo("letreiro_tras", (-6, 41, z + 1), (6, 45, z + 1.25), "letreiro")
+    m.cubo("letreiro_tras", (-6, 41, z + 1), (6, 45, z + 2), "letreiro")
 
 
 def teto(m):

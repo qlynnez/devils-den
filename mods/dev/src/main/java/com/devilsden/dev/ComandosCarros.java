@@ -16,6 +16,7 @@ import java.util.TreeMap;
 import com.devilsden.carros.Amassado;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
+import com.devilsden.carros.NaFrente;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.Vagas;
@@ -44,10 +45,14 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), o tipo (hatch,
  * seda, picape, van, picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto,
- * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, capotado, fila (no engarrafamento), batido (torto na pista), aro (sem os pneus), sem_rodas,
- * porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro, inclinado, laje (no meio bloco);
+ * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, na_frente (o veículo
+ * na frente do prédio dele: a viatura na delegacia...); as poses dos de quatro rodas (capotado, de_lado,
+ * na_diagonal, virado, no_talude, no_corte, na_areia); fila (no engarrafamento), batido (torto na pista), aro
+ * (sem os pneus), sem_rodas, porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro,
+ * inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco);
  * os amassados: amassado (qualquer zona), frente_pesada, traseira_pesada, engavetado (o da fila que bateu),
- * teto_amassado, lado_amassado, raspado, e "zona=forma" (frente=2: a frente na forma 2; Amassado).
+ * teto_amassado, lado_amassado, raspado, e "zona.forma" (frente.2: a frente na forma 2; Amassado; o argumento é
+ * uma palavra, o "=" não passa).
  * VISTA, em volta do carro: frente, tras, esquerda, direita, diagonal (frente e esquerda), diagonal_direita,
  * diagonal_tras (trás e direita), cima (de cima, olhando para baixo) e aberta (do lado da porta aberta, ou
  * por trás, se é o porta-malas).
@@ -55,7 +60,7 @@ import net.minecraft.server.level.ServerPlayer;
  */
 final class ComandosCarros {
 	/** Um carro e a estrada dele (ou o prédio, se está num estacionamento ou num posto). */
-	private record Achado(Carro carro, Trecho trecho, Predio predio, double distancia) {
+	private record Achado(Carro carro, Trecho trecho, Predio predio, double distancia, boolean naFrente) {
 		String lugar() {
 			return (this.trecho != null ? this.trecho.via().name() : this.predio.tipo().name()).toLowerCase(Locale.ROOT);
 		}
@@ -83,7 +88,7 @@ final class ComandosCarros {
 						continue;
 					}
 				}
-				achados.add(new Achado(c, t, null, d));
+				achados.add(new Achado(c, t, null, d, false));
 			}
 		}
 		achados.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
@@ -96,13 +101,22 @@ final class ComandosCarros {
 		Set<Long> vistos = new HashSet<>();
 		for (Planta planta : rodovias.plantasPerto(px - raio, pz - raio, px + raio, pz + raio)) {
 			for (Predio p : planta.predios()) {
-				if (!Vagas.temCarros(p.tipo()) || !vistos.add(p.semente())) {
+				if (!vistos.add(p.semente())) {
 					continue;
 				}
-				for (Carro c : Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes()))) {
+				if (Vagas.temCarros(p.tipo())) {
+					for (Carro c : Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes()))) {
+						double d = Math.hypot(c.x() - px, c.z() - pz);
+						if (d <= raio) {
+							achados.add(new Achado(c, null, p, d, false));
+						}
+					}
+				}
+				// o veículo na frente do prédio (a viatura na delegacia...): o lugar é o prédio
+				for (Carro c : NaFrente.doPredio(rodovias, p)) {
 					double d = Math.hypot(c.x() - px, c.z() - pz);
 					if (d <= raio) {
-						achados.add(new Achado(c, null, p, d));
+						achados.add(new Achado(c, null, p, d, true));
 					}
 				}
 			}
@@ -129,12 +143,14 @@ final class ComandosCarros {
 			case "rodovia" -> a.trecho() != null && a.trecho().via() == Povoados.Via.RODOVIA;
 			case "rua" -> a.trecho() != null && a.trecho().via() == Povoados.Via.RUA;
 			case "avenida" -> a.trecho() != null && a.trecho().via() == Povoados.Via.AVENIDA;
-			case "estacionamento" -> a.predio() != null && a.predio().tipo() != Predio.Tipo.POSTO;
-			case "posto" -> a.predio() != null && a.predio().tipo() == Predio.Tipo.POSTO;
-			case "capotado" -> c.capotado();
-			case "de_lado" -> c.postura() == Postura.Jeito.DE_LADO || c.postura() == Postura.Jeito.TOMBADO;
-			case "na_diagonal" -> c.postura() == Postura.Jeito.NA_DIAGONAL;
-			case "virado" -> !c.deRodas();
+			case "estacionamento" -> a.predio() != null && !a.naFrente() && a.predio().tipo() != Predio.Tipo.POSTO;
+			case "na_frente" -> a.naFrente();
+			case "posto" -> a.predio() != null && !a.naFrente() && a.predio().tipo() == Predio.Tipo.POSTO;
+			// as poses de quem virou: só os de quatro rodas (a moto e a bicicleta ficam sempre deitadas ou no descanso)
+			case "capotado" -> c.capotado() && !c.tipo().categoria.duasRodas();
+			case "de_lado" -> (c.postura() == Postura.Jeito.DE_LADO || c.postura() == Postura.Jeito.TOMBADO) && !c.tipo().categoria.duasRodas();
+			case "na_diagonal" -> c.postura() == Postura.Jeito.NA_DIAGONAL && !c.tipo().categoria.duasRodas();
+			case "virado" -> !c.deRodas() && !c.tipo().categoria.duasRodas();
 			case "no_talude" -> c.apoio() == Postura.Apoio.TALUDE;
 			case "no_corte" -> c.apoio() == Postura.Apoio.CORTE;
 			case "na_areia" -> c.apoio() == Postura.Apoio.AREIA;
@@ -147,6 +163,8 @@ final class ComandosCarros {
 			case "sem_porta" -> c.portaFaltando() >= 0 && c.deRodas();
 			case "sem_vidro" -> c.vidro() == 2 && c.deRodas();
 			case "inclinado" -> Math.abs(c.inclinacao()) > 3;
+			// o batido torto na subida (a rolagem da rua: as quatro rodas no asfalto inclinado)
+			case "torto_na_subida" -> c.deRodas() && torto(a) && Math.abs(c.rolagem()) > 1.5;
 			case "laje" -> c.chao() != Math.floor(c.chao());
 			case "amassado" -> Amassado.algum(c.amassado());
 			case "escolar" -> c.tipo() == TipoDeCarro.ONIBUS && c.cor2() == 0x2E2C2A;
@@ -158,7 +176,7 @@ final class ComandosCarros {
 			case "teto_amassado" -> c.amassado(Amassado.Zona.TETO) != 0;
 			case "lado_amassado" -> Amassado.pesado(c.amassado(), Amassado.Zona.LADO_E) || Amassado.pesado(c.amassado(), Amassado.Zona.LADO_D);
 			case "raspado" -> raspado(c, Amassado.Zona.LADO_E) || raspado(c, Amassado.Zona.LADO_D);
-			default -> filtro.contains("=") ? naForma(c, filtro) : c.tipo().nome().equals(filtro);
+			default -> filtro.contains(".") ? naForma(c, filtro) : c.tipo().nome().equals(filtro);
 		};
 	}
 
@@ -166,9 +184,12 @@ final class ComandosCarros {
 		return Amassado.base(z, c.amassado(z)) == Amassado.RASPADA;
 	}
 
-	/** "zona=forma": a zona (frente, traseira, teto, lado_e, lado_d) na forma pedida. */
+	/**
+	 * "zona.forma": a zona (frente, traseira, teto, lado_e, lado_d) na forma pedida (o argumento do comando é uma
+	 * palavra: o "=" não passa).
+	 */
 	private static boolean naForma(Carro c, String filtro) {
-		String[] p = filtro.split("=");
+		String[] p = filtro.split("\\.");
 		try {
 			return c.amassado(Amassado.Zona.valueOf(p[0].toUpperCase(Locale.ROOT))) == Integer.parseInt(p[1]);
 		} catch (IllegalArgumentException e) {

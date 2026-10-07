@@ -63,7 +63,8 @@ META = {
         "na parede, no poste: Postura.Apoio) ou um descanso novo (proposta: um extra_descanso como o da moto). "
         "EXTRAS: extra_cesta (20%; a cesta de arame na frente do guidão, aberta em cima, 5 x 4 x 4) e extra_garupa "
         "(35%; o bagageiro em cima da roda de trás com as duas hastes até o eixo); os dois ficam dentro da caixa. "
-        "Sem cor 2 (sem pintura2). Textura 64 x 128 (68 cubos)."
+        "Sem cor 2 (sem pintura2). Textura 64 x 64 no gerador (69 cubos; o empacotador da prévia, mais simples, "
+        "pede 64 x 128). A cesta tem o suporte até a mesa do guidão (cesta_suporte)."
     ),
 }
 
@@ -122,6 +123,9 @@ def modelo():
     # a cesta, presa na frente do guidão, em cima da roda (aberta em cima)
     m.grupo("extra_cesta", (0, 0, 0))
     m.cubo("cesta", (-2.5, 11, -11.5), (2.5, 15, -7.5), "cesta", faces={"c": "nada"}, grupo="extra_cesta")
+    # o suporte da cesta até a mesa do guidão (sem ele a cesta flutuava 2 px na frente do guidão: a revisão de
+    # 06/10/2026)
+    m.cubo("cesta_suporte", (-0.5, 14, -7.5), (0.5, 15, -5.5), "aco_escuro", grupo="extra_cesta")
     # o bagageiro em cima da roda de trás, com as duas hastes até o eixo
     m.grupo("extra_garupa", (0, 0, 0))
     m.cubo("garupa", (-1.5, 11, 5), (1.5, 12, 13), "aco_escuro", faces={"c": "grade_aco", "b": "grade_aco"}, grupo="extra_garupa")

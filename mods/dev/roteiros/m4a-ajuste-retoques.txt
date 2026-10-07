@@ -1,0 +1,122 @@
+# Ajuste do M4a, retoques das fotos (proposta do agente, 06/10/2026): o que a rodada m4a-ajuste deixou mal
+# enquadrado. O cruzamento de lado (a câmera caiu no entulho), a PARE com a palavra ao lado da sem (estava
+# atrás dela, escondida: o comparar_pare agora põe ao lado), o segundo abrigo, a PARE do fim da rodovia e a
+# placa do ônibus da vila (uma parede tapava metade); e os carros: a subida, o bombeiro, as formas dos amassados
+# (o filtro "frente=2" não passava no comando: agora "frente.2"), de lado e na diagonal só os de quatro rodas e
+# o veículo na frente do prédio dele (novo). Mundo NOVO (teste_m4e): o veículo da frente do prédio e as
+# correções do revisor só nascem em chunk novo.
+mundo teste_m4e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd ir_rua cruzamento 1 diagonal 14 10
+sincronizar 3000
+esperar 300
+foto m4a_ruas_cruzamento
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd comparar_pare 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_com_e_sem_palavra
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua ponto_metropole 2 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_abrigo_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pare_rodovia 0 frente 4 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_rodovia
+comando dd ir -1625 -5331 90 0 90
+sincronizar 3000
+comando dd ir_rua ponto_vila 1 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_ponto_vila
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro torto_na_subida 1 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_subida_batido
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro inclinado 1 esquerda 7 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_subida_de_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro bombeiro 0 diagonal_direita 12 6
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_bombeiro
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente.2 0 frente 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_parede
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente.3 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_quina
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente.7 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_parede_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro lado_e.2 0 esquerda 5 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro de_lado 0 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_de_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_diagonal 0 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_na_diagonal
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_frente 0 diagonal 8 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_na_frente
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_frente 1 diagonal 8 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_na_frente_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_frente 2 diagonal 8 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_na_frente_c
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro policia 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_policia
+sair

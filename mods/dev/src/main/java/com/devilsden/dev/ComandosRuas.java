@@ -196,10 +196,16 @@ final class ComandosRuas {
 		}
 		Objeto o = inteiras.get(indice);
 		int[] f = Sinalizacao.passo(o.rumo());
-		// a escrita fica 2 blocos mais perto do cruzamento (para trás da frente), na mesma calçada
-		int x = o.x() - 2 * f[0];
-		int z = o.z() - 2 * f[1];
+		// a escrita fica AO LADO (1 bloco na perpendicular da frente: as duas olham para o mesmo lado e a câmera vê
+		// as duas; ⛑ 06/10/2026, 2 blocos atrás da frente, uma escondia a outra), do lado mais alto (a calçada fica
+		// acima do asfalto)
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int x = o.x() - f[1];
+		int z = o.z() + f[0];
+		if (level.getHeight(Heightmap.Types.WORLD_SURFACE, o.x() + f[1], o.z() - f[0]) > level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z)) {
+			x = o.x() + f[1];
+			z = o.z() - f[0];
+		}
 		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
 		while (topo > o.y() - 3 && !level.getBlockState(pos.set(x, topo, z)).isFaceSturdy(level, pos, Direction.UP)
 				&& !level.getBlockState(pos).is(BlocosRuinas.LAJE_DE_CALCADA)) {

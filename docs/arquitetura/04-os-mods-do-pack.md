@@ -21,7 +21,7 @@ Estado em 06/10/2026 (M4a):
 | `mods/terra` | devilsden_terra | o chão do mundo: tipo de mundo, terreno sem água nem minério, os 5 biomas, blocos, líquidos, árvores mortas, o vulcão e o Nether desligado ([[06-o-chao-do-mundo]]) | núcleo |
 | `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
 | `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]) | núcleo, terra |
-| `mods/carros` | devilsden_carros | os carros abandonados (M4a): nas rodovias, nas ruas, nas avenidas, nos estacionamentos e nos postos, com colisão, desenhados a partir dos modelos do Blockbench ([[09-os-carros]]) | núcleo, terra, ruínas |
+| `mods/carros` | devilsden_carros | os veículos abandonados (M4a): quinze tipos nas rodovias, nas ruas, nas avenidas, nos estacionamentos, nos postos e nos pontos de ônibus, com a pose, os amassados e a colisão, desenhados a partir dos modelos do Blockbench ([[09-os-carros]]) | núcleo, terra, ruínas |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 
 - **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e
@@ -79,6 +79,7 @@ A pasta `mods/.gradle` ainda é criada, mas fica vazia.
 - Em 06/10/2026, com o ajuste do estrago das torres (M3c3): 77 testes, todos passando (terra 6, atmosfera 11, ruínas 46, dev 14).
 - Em 06/10/2026, com o loot (M3d): 80 testes, todos passando (terra 6, atmosfera 11, ruínas 49, dev 14).
 - Em 06/10/2026, com os carros (M4a): 87 testes, todos passando (terra 6, atmosfera 11, ruínas 49, carros 7, dev 14).
+- Em 06/10/2026, com o ajuste do M4a (o mobiliário das ruas, os veículos novos e os amassados): 113 testes, todos passando (terra 6, atmosfera 11, ruínas 66, carros 16, dev 14).
 
 ## Onde quebra, e como se percebe
 

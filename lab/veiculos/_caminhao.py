@@ -158,12 +158,17 @@ def tanque_diesel(m, z0, z1):
     m.cubo("tanque_diesel", (-MEIO + 1, 6, z0), (-MEIO + 7, 14, z1), "aco")
     for k, z in enumerate((z0 + 2, z1 - 3)):
         m.cubo(f"cinta_diesel_{k}", (-MEIO, 6, z), (-MEIO + 1, 14, z + 1), "aco_escuro")
+        # a cinta passa por cima do tanque e vai até a longarina (x -8): sem ela o tanque ficava solto, 5 px
+        # longe do chassi (a revisão de 06/10/2026)
+        m.cubo(f"cinta_diesel_alto_{k}", (-MEIO, 14, z), (-8, 15, z + 1), "aco_escuro")
 
 
 def baterias(m, z0, z1):
-    """A caixa das baterias no lado direito, com a tampa."""
+    """A caixa das baterias no lado direito, com a tampa e os dois braços até a longarina."""
     m.cubo("caixa_baterias", (MEIO - 6, 7, z0), (MEIO - 1, 13, z1), "chassi")
     m.cubo("tampa_baterias", (MEIO - 1, 7, z0), (MEIO, 13, z1), "aco_escuro")
+    for k, z in enumerate((z0 + 1, z1 - 2)):
+        m.cubo(f"braco_baterias_{k}", (8, 11, z), (MEIO - 6, 12, z + 1), "aco_escuro")
 
 
 def para_barros(m, z):

@@ -187,7 +187,7 @@ META["notas"] = (
     "EXTRAS: extra_bau (25%; o baú de entrega na cor 2, com a linha da tampa; sobe a altura para 19 em "
     "z 8..15, 7 de largura) e extra_carenagem (15%; a carenagem do farol na cor e o para-brisa fumê; fica dentro "
     "da caixa). A cor 2 (pintura2) só existe no baú: moto_pintura2.png. Piscas âmbar e placa lisa são cor fixa "
-    "(cor:). Textura 128 x 128 (95 cubos). PRÉVIA: lab/previa_carros.py --rodas 1 esconde também os aros (ela "
+    "(cor:). Textura 128 x 64 no gerador (95 cubos; o empacotador da prévia, mais simples, pede 128 x 128). PRÉVIA: lab/previa_carros.py --rodas 1 esconde também os aros (ela "
     "junta todos os ocultos_padrao, e 'aros' é um deles); os aros foram conferidos com uma prévia à parte."
 )
 

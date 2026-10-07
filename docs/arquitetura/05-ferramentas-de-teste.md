@@ -87,6 +87,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
 | m3d-loot.txt | o M3d: o sorteio de todas as tabelas (2.000 vezes cada) e a contagem dos guardados em volta da vila e da metrópole; em cada tipo de prédio, o guardado mais baixo visto de perto e aberto (a tela do baú com o loot), com a visão noturna |
 | m4a-carros.txt | o M4a, no mundo teste_m4b (a vila e a metrópole por coordenada): a contagem dos carros em volta da vila e da metrópole e cada carro de perto: o engarrafamento, os quatro tipos, o capotado, a porta e o porta-malas abertos, os aros, o sem rodas, o batido, o da subida, a rua, o posto, a avenida, a rua da metrópole e o estacionamento |
+| m4a-ajuste.txt | o ajuste do M4a inteiro, num mundo NOVO (teste_m4d): as fotos do m4a-ruas (o mobiliário) e as dos veículos: o batido torto na subida e o de lado, os tipos novos (o ônibus, o escolar, a polícia, a ambulância, o bombeiro, a picape dupla, os quatro caminhões, a moto e a bicicleta), os amassados (a frente na parede, na quina e na parede torta, a traseira, o engavetado, o teto, o lado, o raspado), as poses (capotado, de lado, na diagonal) e uma rua de cima; antes, as contagens em `saida/m4a_ajuste_carros_*` |
+| m4a-ajuste-retoques.txt | os retoques do m4a-ajuste, num mundo NOVO (teste_m4e): o cruzamento, a PARE com e sem a palavra lado a lado, o segundo abrigo, a PARE do fim da rodovia, a placa da vila, a subida, as formas dos amassados, de lado e na diagonal, o veículo na frente do prédio e a viatura |
 | m4a-ruas.txt | o ajuste do M4a, as ruas, num mundo NOVO (teste_m4c: o mobiliário só nasce no chunk gerado depois do mod; a vila e a metrópole do m4a-carros, por coordenada): a contagem do mobiliário em volta da metrópole e da vila; um cruzamento com semáforo de cima e de lado; o semáforo com braço, o torto, o amassado, o caído e o só estrutura; a faixa de pedestre; a PARE, e a PARE com a palavra ao lado (`/dd comparar_pare`); a de pedestres; dois abrigos de ônibus; a PARE onde a rodovia acaba na metrópole; a placa de ônibus da vila e a de atenção na rodovia |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
@@ -201,12 +203,18 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - Os comandos dos carros (desde o M4a, em ComandosCarros; ver [[09-os-carros]]):
   - `/dd carros RAIO NOME`: os carros a até RAIO blocos, pela conta (sem gerar terreno), em
     `saida/NOME/carros.json`: por lugar (rodovia, rua, avenida, estacionamento, mercado, shopping,
-    posto), por tipo e como estão (capotados, batidos, em engarrafamento, sem pneus, sem rodas, portas,
-    vidros, ferrugem, na laje);
+    posto), por tipo e como estão (capotados, de lado, na diagonal, batidos, em engarrafamento, sem pneus,
+    sem rodas, portas, vidros, ferrugem, na laje, amassados, amassados pesados, engavetados);
   - `/dd ir_carro FILTRO INDICE VISTA DIST ALT`: a câmera a DIST blocos do carro de número INDICE (do
     mais perto ao mais longe) que passa no FILTRO, ALT blocos acima do chão dele, olhando para o meio
-    dele. FILTRO: qualquer, rodovia, rua, avenida, estacionamento, posto, hatch, seda, picape, van,
-    capotado, fila, batido, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro, inclinado, laje.
+    dele. FILTRO: qualquer, rodovia, rua, avenida, estacionamento, posto; o tipo (hatch, seda, picape, van,
+    picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto, basculante,
+    bombeiro, moto, bicicleta), escolar, giroflex, duas_rodas, na_frente (o veículo na frente do prédio
+    dele); a pose dos de quatro rodas (capotado, de_lado, na_diagonal, virado, no_talude, no_corte,
+    na_areia); fila, batido, torto_na_subida, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro,
+    inclinado, laje; os amassados (amassado, frente_pesada, traseira_pesada, engavetado, teto_amassado,
+    lado_amassado, raspado, e "zona.forma", como frente.2: o argumento é uma palavra, o "=" não passa).
+    A mensagem diz também a pose e os amassados do carro.
     VISTA: frente, tras, esquerda, direita, diagonal, diagonal_direita, diagonal_tras, cima e aberta (do
     lado da porta aberta; por trás, se é o porta-malas). Procura a até 400 blocos; das rodovias, a até 6 km.
 - Os comandos do mobiliário das ruas (desde o ajuste do M4a, em ComandosRuas; ver [[08-cidades-e-estradas]]):

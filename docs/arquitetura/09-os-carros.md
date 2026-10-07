@@ -1,189 +1,287 @@
 ---
-title: Os carros abandonados — o mod Carros (onde ficam, os blocos que ocupam, o desenho)
+title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho)
 atualizado: 06/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Vagas, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas em lab/gera_carros.py, o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
 ---
 
 # Os carros abandonados (mod Carros)
 
 ## O que é
 
-O mod `devilsden_carros` é o M4 do capítulo 1, os carros abandonados. O pedido do dono, de
+O mod `devilsden_carros` é o M4 do capítulo 1, os veículos abandonados. O pedido do dono, de
 03/10/2026 ([[../design/01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros enferrujados e
 abandonados no meio da estrada; o botão direito abre o porta-malas ou as portas, com animação, para
 procurar o loot; minerar o carro solta ferro, sucata de metal e outros itens. Por enquanto, decoração;
 veículos que andam, no futuro. O plano em três passos é proposta do agente
-([[../design/02-roteiro-capitulo-1]], "M4"). Hoje o mod tem o **M4a, os carros no mundo**:
-- **quatro tipos** (hatch, sedã, picape e van), com modelos no formato do Blockbench (o `.bbmodel`,
-  que o dono pode abrir e mexer) e as portas, o porta-malas e as rodas já separados;
+([[../design/02-roteiro-capitulo-1]], "M4"). Hoje o mod tem o **M4a, os veículos no mundo**, com o ajuste
+que o dono pediu em 06/10/2026 ([[veiculos-do-dono]]):
+- **quinze tipos**, com modelos no formato do Blockbench (o `.bbmodel`, que o dono pode abrir e mexer):
+  hatch, sedã, picape, van, picape cabine dupla, viatura de polícia, ambulância, ônibus, caminhões (baú,
+  tanque, aberto e basculante), caminhão de bombeiro, moto e bicicleta;
 - **onde ficam:** nas rodovias (sozinhos, na faixa ou meio no acostamento, e em engarrafamentos de 3 a
   8), nas ruas das vilas e das metrópoles (junto ao meio-fio), nas avenidas, nas vagas dos
-  estacionamentos e junto das bombas dos postos;
-- **nada com cara de padrão** ([[nada-com-cara-de-padrao]]): a cor desbotada, a ferrugem (sempre, de
-  pouca a muita), os vidros (inteiros, trincados ou sem), as rodas (com pneu, só o aro ou sem roda),
-  uma porta ou o porta-malas aberto, uma porta faltando, o batido torto na pista e o capotado;
-- **o carro ocupa os blocos dele:** dá para subir em cima, não dá para atravessar; quebrar um pedaço
-  quebra o carro todo (por enquanto não solta nada: a sucata é o M4c).
+  estacionamentos, junto das bombas dos postos, na frente do prédio de cada um (a viatura na delegacia, a
+  ambulância no hospital) e, o ônibus, parado em parte dos pontos;
+- **a pose:** de rodas, capotado, de lado ou na diagonal (no barranco, na areia), a moto no descanso ou
+  deitada, a bicicleta deitada; na subida, o carro segue a rua;
+- **os amassados:** cinco zonas (a frente, a traseira, o teto e os dois lados), cada uma numa forma, pela
+  física da batida (o batido na beira, o atravessado, o engavetado da fila, o capotado);
+- **nada com cara de padrão** ([[nada-com-cara-de-padrao]]): a cor em tons, a ferrugem (sempre, de
+  pouca a muita), os vidros, as rodas (com pneu, só o aro ou sem roda), uma porta aberta ou faltando, os
+  acessórios (o giroflex, a escada, o baú da moto) e duas tomadas das formas de amassado mais comuns;
+- **o veículo ocupa os blocos dele:** dá para subir em cima, não dá para atravessar; quebrar um pedaço
+  quebra o veículo todo (por enquanto não solta nada: a sucata é o M4c).
 
-Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas e os lotes pelas
-Ruínas, como as Ruínas sabem dos biomas pela Terra.
+Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas, os lotes e o
+mobiliário das ruas pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
 
 ## Como funciona
 
 ### Onde ficam os carros da estrada (Frota)
 Cada trecho (rodovia, rua ou avenida) sorteia os carros dele uma vez, pela semente do trecho, e
 guarda. Os números são proposta do agente:
-- **rodovia:** um carro a cada ~150 blocos, na faixa da direita do sentido dele (anda-se pela
-  direita) ou, em 25%, meio no acostamento; em 10% dos lugares, um **engarrafamento** de 3 a 8 carros
-  em fila, na mesma faixa;
-- **rua:** um a cada ~75, estacionado junto ao meio-fio (15% no meio da rua);
+- **rodovia:** um veículo a cada ~150 blocos, na faixa da direita do sentido dele (anda-se pela
+  direita) ou, em 25%, meio no acostamento; em 10% dos lugares, um **engarrafamento** de 3 a 8 em fila,
+  na mesma faixa, de 1,2 a 3,7 blocos do fim de um ao começo do outro;
+- **rua:** um a cada ~75, junto ao meio-fio (15% no meio da rua);
 - **avenida:** um a cada ~60, numa das duas faixas de cada lado do canteiro;
-- **10% batidos** (tortos, em qualquer lugar da pista) e alguns **capotados** (3% na rodovia, 1,5% na
-  rua, 15% dos batidos);
-- nunca nos trechos destruídos (Desgaste), nas pontas (os cruzamentos), na praça do centro (a rua que
-  chega no meio da vila ou da metrópole para antes dela) nem onde a estrada sobe mais de 0,75 bloco ao
-  longo do carro. Da rodovia que termina numa metrópole, só no pedaço de pé (Rodovias.faixaConstruida).
+- a moto e a bicicleta ocupam meia vaga (o número de veículos de quatro rodas não cai);
+- o veículo largo (o ônibus, o caminhão) fica mais para dentro: não passa do acostamento, não sobe na
+  calçada, não entra no canteiro;
+- nunca nos trechos destruídos (Desgaste), nas pontas (os cruzamentos), na praça do centro, em cima do
+  mobiliário das ruas (as reservas da Sinalizacao, [[08-cidades-e-estradas]]) nem onde a estrada sobe mais
+  que uns 11,7 graus ao longo do veículo. Da rodovia que termina numa metrópole, só no pedaço de pé.
+- **o ônibus no ponto:** 15% dos abrigos da metrópole e 5% das placas da vila têm um ônibus parado, na
+  faixa do meio-fio do lado do ponto, com a porta da frente aberta em 40%; os carros do mesmo lado a
+  menos de 8 blocos dele saem.
 
-O chão do carro é o topo do asfalto, pela mesma regra da Estrada: o greide com fração de meio bloco
-ou mais vira laje, e o carro fica 0,5 mais alto. Na subida, o carro inclina com a estrada.
+### Na frente do prédio (NaFrente)
+No meio-fio da rua da fachada, com uma chance por prédio (proposta do agente): a viatura na delegacia (25%,
+a porta aberta em 40%), a ambulância no hospital (30%, a porta de trás aberta em 35%), o caminhão de
+bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e no galpão (20%) e a
+moto na loja, na farmácia e na conveniência (12%). O lugar é o meio da fachada ou, se ali encosta num carro
+da rua ou no mobiliário (o ponto de ônibus), 6 ou 12 blocos adiante; se nada serve, fica sem.
 
-### O estado de cada carro (Frota.sorteio)
-Sorteado antes do lugar (se o carro não couber, a sequência dos outros não muda):
+### Que veículo, e de que cor (Mistura, Pinturas)
+- **Mistura** (pesos em mil por lugar, proposta do agente): na rodovia, carros (o hatch e o sedã, 40%),
+  picapes, caminhões (20%) e o ônibus rodoviário; no engarrafamento, mais caminhões; nas ruas e nas
+  avenidas, mais motos (12 a 15%), bicicletas e o ônibus da cidade; nas vagas, carros e motos; na bomba
+  do posto, carros e caminhões. A polícia, a ambulância e o bombeiro são raros (1,2%, 0,6%, 0,2%).
+- **Pinturas:** a regra do dono (06/10/2026: branco, preto, prata e cinza quase sempre; vermelho e azul
+  raros; verde, laranja, roxo e rosa "infinitamente menos frequentes") vale para toda pintura comum: o
+  carro, a picape, a cabine do caminhão, a moto (vermelho e azul 2,5 vezes mais, ainda raros) e a
+  bicicleta. Cada grupo tem 2 ou 3 tons desbotados, mais ±4 por canal e um pouco de poeira. A picape, a
+  van e a cabine do caminhão são brancas 1,5 vez mais (de trabalho).
+- **A segunda cor** (a 4ª passada do desenho): o baú do caminhão (alumínio, branco), o tanque (inox), a
+  madeira do aberto, a caçamba (amarela, laranja), o baú da moto, a faixa da polícia, da ambulância e do
+  bombeiro, e as colunas e o friso do ônibus.
+- **Por cidade** (a cidade da rua é a planta que tem a rua: Frota.cidade): o ônibus tem a cor da cidade
+  (uma de 10; 12% da "outra empresa", 8% de fretamento); nas ruas, 12% são o escolar (amarelo e preto,
+  às vezes com o braço de parada, um octógono sem palavra); na rodovia, o rodoviário (branco ou prata
+  com uma faixa viva). A polícia tem a farda da cidade (o par: branco e marinho, preto e branco, prata e
+  marinho, marinho e branco; na vila, só o branco e marinho, 70%, e o prata e marinho, 30%); a ambulância, a
+  faixa da cidade; o bombeiro, o vermelho (ou o verde-limão) da cidade.
+- **Os acessórios**, cada um com a sua chance (o giroflex 80 a 85%, a escada do bombeiro 75%, o
+  santo-antônio da picape 45%, o baú da moto 25%, a carga do caminhão...). O veículo de teto para baixo
+  perdeu os do teto (o giroflex, o ar).
+
+### O estado de cada veículo (Frota.sorteio, Sorteio.doTipo)
+Sorteado antes do lugar (se o veículo não couber, a sequência dos outros não muda); a pintura, a pose e
+os amassados saem de sorteios à parte, pela semente do veículo:
 
 | o quê | como |
 |---|---|
-| a cor | uma de 10, desbotadas: branco, prata, preto, vermelho, azul, verde, bege, amarelo, laranja, cinza-azulado |
 | a ferrugem | sempre: pouca 35%, média 40%, muita 25% (o pedido é de carros enferrujados) |
 | os vidros | inteiros 35%, trincados 40%, sem 25% |
-| as rodas | com pneu 70%, só o aro 15% (o carro desce 1,5 pixel), sem roda 15% (a lataria no chão, 3 pixels) |
-| as portas | 4% a da esquerda aberta, 4% a da direita, 4% o porta-malas; 4% sem a da esquerda, 4% sem a da direita |
-| o giro | ±5 graus; o batido, qualquer |
+| as rodas | com pneu 70%, só o aro 15% (desce 1,5 pixel), sem roda 15% (o carro desce 3 pixels, o caminhão 5, até o cubo do eixo); a moto nunca sem roda, a bicicleta sempre com |
+| as portas | 4% a da esquerda aberta, 4% a da direita, 4% o porta-malas; 4% sem a da esquerda, 4% sem a da direita; só o que o tipo tem (a moto só abre o banco, a bicicleta nada) |
+| o giro | ±5 graus; o batido, qualquer (o comprido, só ±25, ±35 na rodovia) |
+| virou | o batido 25%; na rodovia, o sozinho 5% e o da fila 3%; na rua, 2%; o comprido vira 0,4 vez isso |
+
+### A pose (Postura)
+Uma conta só, que o desenho e a colisão fazem igual: o rumo, a inclinação da rua (positiva levanta a
+frente), o assento (o ponto mais baixo da seção girada encosta no chão) e a **rolagem** (positiva desce o
+lado direito: [[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]). Pelo valor da rolagem: de
+rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capotado.
+- **Quem virou:** o baixo (o hatch, o sedã) capota em 45%, deita de lado em 35% e fica na diagonal em
+  20%; o alto (a van, o ônibus, o caminhão) capota em 20%, deita em 55% e fica na diagonal em 25%. A
+  diagonal precisa de um apoio: a areia que cobre a pista (meio enterrado, "o sandstorm que o engoliu")
+  ou o barranco da rodovia (deitado no aterro ou com as rodas no corte); sem apoio, fica de lado.
+- **A moto e a bicicleta**, que ninguém segura em pé: a moto no descanso (-12 graus) em 60%, deitada em
+  40%; a bicicleta sempre deitada. Os ângulos são os que o modelo mede parado sozinho (a moto deitada
+  -88 ou +85; a bicicleta -87 ou +88). A seção delas é o contorno medido, não o retângulo.
+- **Na subida:** a inclinação é a da rua ao longo do veículo, e o torto (o batido) rola o tanto da
+  subida que fica de lado para ele; o **assentar** (Frota.assentar) sobe ou desce o veículo até a base
+  encostar no asfalto de verdade (os degraus de meio bloco), no acostamento ou nos degraus do talude.
+
+### Os amassados (Amassado, lab/amassados.py)
+- **As zonas e as formas** (o índice é o do gerador e o do jogo; o CarrosTest trava os dois):
+  - frente: leve, parede, quina esquerda, quina direita, poste, leve "b", parede torta;
+  - traseira: leve, parede, as duas quinas, leve "b", parede torta;
+  - teto: leve, afundado, torto para a esquerda, torto para a direita, leve "b";
+  - lados: leve, pesado na frente, pesado atrás, raspado, leve "b", raspado "b".
+  As "b" são a segunda tomada das mais comuns (outros sorteios, outros números): dois carros com a
+  frente leve não ficam iguais.
+- **A ficha:** um int, 3 bits por zona e o bit do encostado (o carro da fila que bateu no da frente).
+  Vai no NBT ("amassado") e entra na Pegada: a ponta batida recua a caixa, o teto afundado a abaixa.
+- **No modelo:** cada forma é um grupo `<pai>__<zona>_<forma>` (filho do grupo da peça: a porta amassada
+  continua abrindo), escondido menos a normal; o jogo mostra uma forma por zona (ModeloDoCarro.amassar).
+  As formas nascem sozinhas das peças da forma normal: o capô em tenda (a chapa de trás levanta na
+  dobradiça, a da ponta recua e sobe até a crista), a ponta que recua 1 a 7 pixels por canto, o teto que
+  desce ou entorta as colunas, a mossa do lado (a chapa afunda e as bordas entortam) e a tinta raspada.
+  As marcas (o vinco, a mossa, o farol quebrado, o vidro estourado, o risco) vêm em adesivos, planos a
+  0,3 pixel da face. A chapa dobrada é um cubo girado ([[../aprendizados/o-modelo-invertido-inverte-a-rotacao]]).
+- **Quem amassa:** os carros, a picape dupla, a polícia e a ambulância, todas as formas; o ônibus, os
+  caminhões e o bombeiro, só os lados e o teto leve (a frente reta não mostra a batida, e cada forma
+  custa textura; proposta, para o dono decidir); a moto e a bicicleta, nada (TipoDeCarro.formas).
+- **A física** (proposta do agente; os números se ajustam pelas fotos):
+  - parado: 82% inteiro, 13% uma zona leve, 3% duas, 2% uma pesada antiga; na vaga, 90,5% inteiro;
+  - batido na beira: de frente para fora (20 a 60 graus), a quina do lado da beira, a parede ou o lado;
+  - batido atravessado: o lado virado para quem vinha; de frente ou de ré: a frente ou a traseira;
+  - capotado: o teto (leve, afundado ou torto), um lado raspado, às vezes a frente; de lado: o lado de
+    baixo raspado ou pesado; na diagonal: o lado que encosta;
+  - o engavetamento: na fila, cada par bate em 8% (35% depois de uma batida), a frente do de trás na
+    traseira do da frente, e os dois ficam encostados (os volumes a 0,03 bloco);
+  - as coerências: o lado pesado emperra a porta aberta (às vezes arrancada), a traseira pesada fecha o
+    porta-malas, o teto amassado e a ponta pesada trincam o vidro.
 
 ### Os carros dos lotes (Vagas)
 - **Nas vagas** (as faixas pintadas, Peca.VAGA, de 3 em 3): o estacionamento da metrópole e o da
   frente do mercado e do shopping. Cada lote tem a sua lotação, de 10% a 45% das vagas, pela semente
-  do prédio (um quase vazio, outro cheio). O carro fica no meio da vaga, ao comprido dela, de frente
-  para um lado ou para o outro.
-- **Nos postos:** 35% das bombas têm um carro do lado, na pista entre as ilhas.
-- O carro só fica onde não há nada de pé no caminho (o poste, a pilha de pneus, a guarita, a ilha), sobre
-  o chão inteiro do lote (a explosão abre buraco) e sem passar da cerca. 1% de capotados.
-- As vagas saem do desenho do prédio (o Volume, já virado para a rua): a faixa corre para o rumo dela,
-  e uma célula apagada no meio não a corta.
+  do prédio (um quase vazio, outro cheio). O veículo fica no meio da vaga, ao comprido dela.
+- **Nos postos:** 35% das bombas têm um veículo do lado, na pista entre as ilhas.
+- O veículo só fica onde não há nada de pé no caminho, sobre o chão inteiro do lote e sem passar da
+  cerca. 1% de virados; a moto no descanso ou deitada.
 
-### Os blocos que o carro ocupa (Pegada, BlocoCarro, ParteDoCarro)
-- O carro é um retângulo de comprimento por largura, virado para o rumo. Cada coluna que ele cobre
-  (pelo menos 3 de 16 pontos) vira uma célula, com a altura do carro ali: o **perfil** do tipo (o capô,
-  a cabine, o porta-malas; TipoDeCarro). Da primeira camada acima do chão até o teto, uma célula por
-  bloco, com a altura em oitavos (`altura` 1 a 8 no estado do bloco).
-- **O bloco do meio** (BlocoCarro, `devilsden_carros:carro`) guarda a ficha (CarroBlockEntity: o
-  tipo, onde fica o meio do carro, o rumo, a inclinação e o estado) e é por ele que o cliente desenha
-  o carro inteiro. **Os pedaços** (ParteDoCarro, `devilsden_carros:parte_do_carro`) são invisíveis, só
-  a colisão.
-- Quebrar qualquer pedaço quebra o carro todo, sem soltar nada. Duro como metal, pede picareta.
-- O capotado tem a altura quase toda (as rodas para cima); o sem pneus e o sem rodas ficam mais baixos.
+### Os blocos que o veículo ocupa (Pegada, BlocoCarro, ParteDoCarro)
+- O volume são as caixas do **perfil** do tipo (o capô, a cabine, o porta-malas; o trecho de cada
+  acessório entra se o veículo o tem), postas na pose. Em cada coluna de bloco, 16 retas verticais cortam
+  o volume; a coluna entra com 3 ou mais acertos, uma célula por bloco, com a altura em oitavos.
+- **O bloco do meio** (BlocoCarro) guarda a ficha (CarroBlockEntity: o tipo, onde fica o meio, a pose,
+  o estado, os amassados, a cor 2 e os acessórios) e é por ele que o cliente desenha o veículo inteiro.
+  **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio a até 7
+  blocos (o ônibus) e 4 camadas.
+- Quebrar qualquer pedaço quebra o veículo todo, sem soltar nada.
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
-As Ruínas chamam, no fim da construção de cada chunk (depois das estradas e dos prédios), os ganchos
-de `Estrada.DEPOIS`; o Carros põe o dele (Estacionar) ao carregar. Cada chunk põe só as células dele:
-o bloco do meio (com a ficha) e os pedaços. Assim o carro sai inteiro, gere-se primeiro o chunk que
-for. Um pedaço só entra onde há ar, planta ou entulho (não derruba poste nem muro); o do meio entra
-sempre. **Só nasce carro em chunk novo:** o mundo gerado antes do mod não ganha carros.
+As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
+mobiliário), os ganchos de `Estrada.DEPOIS`; o Carros põe o dele (Estacionar). Cada chunk põe só as
+células dele. Assim o veículo sai inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há
+ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk novo.**
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
-- O jogo lê os `.bbmodel` em `assets/devilsden_carros/models/carro/` toda vez que carrega os recursos
-  (F3+T relê): cada grupo do Blockbench vira uma parte (o pivô é o "origin" do grupo), cada cubo uma
-  caixa com a caixa de UV de entidade (`uv_offset`), como os mobs do jogo (X e Y trocados de sinal, e o
-  desenho desvira com a escala (-1, -1, 1)). O log diz "4 modelos de carro lidos".
-- Três passadas com a mesma geometria: a **pintura** (cinza, tingida com a cor do carro), os
-  **detalhes** do vidro do carro (vidro, pneu, aro, farol, grade, interior) e a **ferrugem** do grau
-  dele, por cima.
-- O carro gira para o rumo, inclina com a estrada, desce sem os pneus ou sem as rodas e vira se
-  capotou. A porta aberta gira na dobradiça para fora; o porta-malas, o quanto o tipo pede
-  (TipoDeCarro.abertura: a tampa do hatch e a porta da van sobem, a do sedã levanta, a da caçamba da
-  picape desce). A porta que falta some.
-- É desenhado mesmo com o bloco do meio fora da tela (o carro passa dos limites do bloco) e até 128
-  blocos.
+- O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
+  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "15 modelos
+  de carro lidos".
+- Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
+  com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
+- O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
+  acessório aparece pelo bit dele. A porta aberta gira na dobradiça para fora; o porta-malas sobe,
+  levanta ou desce (em X), e o da ambulância e o do baú abrem de lado (em Y); as duas portas do ônibus
+  ficam do lado direito. Deitado, a porta de baixo não abre e a de cima abre para o céu.
+- É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos.
 
-### Os modelos e as texturas (lab/gera_carros.py)
-- `python lab/gera_carros.py` escreve os quatro `.bbmodel` e as texturas, por código, com arte nossa
-  ([[arte-texturas-e-modelos]]). As convenções (a frente em -Z, a caixa de UV, os grupos) estão no
-  começo do script; o jogo depende delas.
-- Os grupos: `carro` (a raiz), `porta_esquerda`, `porta_direita`, `porta_malas` (o pivô é a
-  dobradiça), `rodas` e `aros` (a roda sem o pneu, escondida no Blockbench, dentro do pneu).
-- Os **arcos das rodas**: cada painel do lado (o para-lama, a porta, a traseira) que passa por cima
-  de uma roda é cortado em volta dela, até 1 pixel acima do pneu; dentro do arco fica a caixa de roda
-  escura. Assim a roda aparece, e o carro sem ela mostra o buraco.
-- As texturas, por tipo (256 de largura; a van pede 512 de altura): `<tipo>_pintura.png`,
-  `<tipo>_detalhes_<inteiro|trincado|sem>.png` e `<tipo>_ferrugem_<1|2|3>.png`. A ferrugem começa
-  embaixo das laterais e nas bordas da lataria, escorre com a chuva e, no grau 3, come quase tudo; a
-  pintura desbota em manchas e suja embaixo.
-- O dono pode abrir o `.bbmodel` no Blockbench. **Se mexer nas medidas**, o TipoDeCarro tem de mudar
-  junto (o comprimento, a largura e o perfil): o CarrosTest confere.
+### Os modelos e as texturas (lab/)
+- `python lab/gera_carros.py` escreve os quinze `.bbmodel` e as texturas, por código, com arte nossa
+  ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
+  `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
+  frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
+- `lab/amassados.py` faz as formas dos amassados, o empacotador das caixas de UV (um mapa de ocupação
+  que usa os cantos vazios da caixa) e a pintura: cada pedaço recorta a pintura da peça inteira (a grade
+  e os faróis continuam um desenho só; o cubo comprido cortado em pedaços não tem emenda).
+- `lab/tipos_java.py` tira do modelo as fichas do TipoDeCarro (o perfil com os acessórios, os do teto, o
+  teto afundado, as formas); `lab/previa_carros.py TIPO` desenha o veículo de cinco lados, com a cor, as
+  rodas, a porta aberta, os acessórios e os amassados pedidos (--amassado frente=2).
+- As texturas, por tipo (256 ou 512 de largura, a altura que couber): `<tipo>_pintura.png`,
+  `<tipo>_pintura2.png` (os de duas cores), `<tipo>_detalhes_<inteiro|trincado|sem>.png` e
+  `<tipo>_ferrugem_<1|2|3>.png`. Somam 86 MB na placa de vídeo (06/10/2026; antes dos amassados e dos
+  tipos novos, 7 MB).
+- **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a
+  ficha; o CarrosTest confere).
 
 ## Medido
 
-### Na conta (CarrosTest, 06/10/2026)
-- **Rodovias:** em 135 km, 1.139 carros (8,4 por km), 394 em engarrafamentos e 51 capotados. Tipos:
-  hatch 399, sedã 345, picape 243, van 152.
-- **Ruas:** em 24 km, 326 carros, 252 junto ao meio-fio.
-- **Lotes:** em 240 lotes com vagas, 2.268 vagas e 473 carros (21%); em 80 postos, 317 bombas e 112
-  carros.
-- Nenhum carro na praça do centro (80 ruas e avenidas que chegam nela).
+### Na conta (CarrosTest, 16 testes, 06/10/2026)
+- **Rodovias:** em 135 km, 1.150 veículos (8,5 por km), 393 em engarrafamentos e 23 capotados. Tipos:
+  hatch 216, sedã 238, picape 114, van 78, picape dupla 122, polícia 13, ambulância 9, ônibus 46,
+  caminhões 246 (baú 125, tanque 33, aberto 70, basculante 18), bombeiro 2, moto 59, bicicleta 7.
+- **Ruas:** em 24 km, 368 veículos, 260 junto ao meio-fio.
+- **Lotes:** em 240 lotes com vagas, 2.268 vagas e 478 veículos (21%); em 80 postos, 317 bombas e 111.
+- **Amassados:** 22% dos veículos de estrada, 10% pesados; 8% nos lotes; nenhuma forma passa de 30%
+  dos amassados, todo capotado tem o teto amassado. 49 pares engavetados em 80 rodovias, nenhum
+  sobreposto.
+- **Na subida:** os quatro cantos de baixo do batido de lado para a rua ficam a menos de 0,05 bloco do
+  plano dela.
+- **A metrópole de raio 460:** 394 veículos nas ruas, 86 pontos de ônibus, 11 ônibus parados no ponto;
+  nenhum veículo em cima do mobiliário.
+- **As cores:** em 100 mil, neutras 92,0%, vermelho e azul 6,4%, as outras 1,6%.
 
-### No jogo (rodada m4a-carros, em quatro passadas, mundos teste_m4a e teste_m4b, semente 20261003, 06/10/2026)
-- Em volta da vila de (-1625, -5331), a até 1.500 blocos (a metrópole entra no raio): 351 carros (196
-  nas ruas, 122 nas avenidas, 22 na rodovia, 8 nos estacionamentos e 3 nos postos). Em volta da 1ª
-  vila do mundo, longe das cidades grandes, só 37 (25 na rodovia e 12 nas ruas).
-- Em volta da metrópole de (-2720, -4573), a até 600 blocos: 434 carros. Por lugar: 250 nas ruas,
-  171 nas avenidas, 3 na rodovia, 8 nos estacionamentos (5 no da metrópole, 2 no do mercado, 1 no do
-  shopping) e 2 nos postos. Como estão: 16 capotados, 35 batidos, 70 só com os aros, 69 sem rodas, 39
-  com uma porta ou o porta-malas aberto, 34 sem uma porta; a ferrugem pouca em 137, média em 173 e
-  muita em 124.
-- As fotos estão em `docs/design/fotos/m4a/`.
+### No jogo (rodada m4a-carros, mundos teste_m4a e teste_m4b, semente 20261003, 06/10/2026, antes do ajuste)
+- Em volta da metrópole de (-2720, -4573), a até 600 blocos: 434 carros (250 nas ruas, 171 nas
+  avenidas). As fotos estão em `docs/design/fotos/m4a/`.
+
+### No jogo (rodada m4a-ajuste, mundo teste_m4d, e os retoques no teste_m4e, semente 20261003, 06/10/2026)
+- Em volta da metrópole, a até 700 blocos: 455 veículos (258 nas ruas, 182 nas avenidas): hatch 126, sedã
+  112, van 32, picape dupla 30, ônibus 29, picape 22, caminhões 20, moto 60, bicicleta 14, polícia 4,
+  ambulância 4, bombeiro 2. Amassados 97 (21%), 35 pesados; 4 capotados; 2 engavetados.
+- Em volta da vila de (-1625, -5331), a até 1.500 blocos: 365 veículos; 75 amassados (21%).
+- As fotos estão em `docs/design/fotos/m4a-ajuste/`.
 
 ### O que as rodadas ensinaram
 - **As portas abriam para dentro da cabine e sumiam:** no modelo, o X é invertido, e o sinal da
-  rotação também. Agora a da esquerda gira para +Y e a da direita para -Y
-  ([[../aprendizados/o-modelo-invertido-inverte-a-rotacao]]).
+  rotação também ([[../aprendizados/o-modelo-invertido-inverte-a-rotacao]]).
 - **Um carro da avenida ficou na praça do centro da metrópole:** a ponta da rua que chega no centro
   ganhou a margem da praça.
 - **A ferrugem em manchas iguais pela lataria toda parecia pele de onça:** passou a começar embaixo e
-  nas bordas, com escorridos, e um pouco no teto e no capô (de cima, o carro tem de parecer
-  enferrujado).
-- **O vidro trincado parecia camuflagem:** muitos pontos de impacto e as linhas claras. Ficaram 1 ou 2
-  por vidro, com as linhas finas e acinzentadas.
-- **A câmera de foto bate em tudo:** o totem do posto, o entulho de um prédio, o poste e o meio-fio
-  taparam fotos. O posto visto de cima não mostra nada (a cobertura esconde os carros). A vista
-  "aberta" do `/dd ir_carro` vai para o lado da porta aberta.
-- **A lateral cobria a roda inteira:** só os 3 pixels de baixo do pneu apareciam, e o aro nem isso
-  (a face da roda e a da lateral ficavam no mesmo plano). Entraram os arcos das rodas.
+  nas bordas, com escorridos.
+- **O vidro trincado parecia camuflagem:** ficaram 1 ou 2 impactos por vidro.
+- **A lateral cobria a roda inteira:** entraram os arcos das rodas.
+- **Na subida, o carro parecia "invertido, levitando"** (o dono, 06/10/2026): a inclinação estava com o
+  sinal trocado, e o assentar passou a encostar o carro no asfalto de verdade. Depois, a revisão achou o
+  sinal da rolagem do torto também trocado (uma roda no ar), que veio de uma fórmula de outra convenção
+  ([[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]).
+- **A revisão da conta** (06/10/2026) achou ainda: um terço dos batidos da avenida com o meio no
+  canteiro; na fila, o veículo comprido depois do curto se sobrepunha (a folga não contava o comprimento
+  do próximo). Os três estão corrigidos e testados.
+- **Os testes dos amassados pegaram:** a chapa da ponta do capô que não recuava na batida leve; o
+  para-choque da picape dupla (com a ponta de aço) e a placa, que viravam a ponta do carro.
+- **A revisão dos modelos** (06/10/2026): o encosto do banco no plano do teto manchava o teto (agora acaba 1
+  pixel abaixo); a mossa do lado nos painéis do baú levava a textura dele a 512 x 1024 (o baú não amassa dos
+  lados, só a cabine); frestas de 1 pixel e peças de 0,25 pixel (a caixa de UV é calculada com a medida
+  exata: a peça fina sai com uma lasca transparente).
+- **Na rodada de fotos:** o filtro "frente=2" do `/dd ir_carro` não passava (o argumento é uma palavra: virou
+  "frente.2"); os filtros de pose pegavam a bicicleta deitada (agora só os de quatro rodas); a viatura da
+  delegacia nunca cabia na frente dela por causa do ponto de ônibus (agora tenta mais adiante).
 
 ## Onde quebra, e como se percebe
 
-- **Nenhum carro:** o mundo já existia antes do mod (só nasce carro em chunk novo), ou o gancho
-  Estrada.DEPOIS não foi registrado (o log diz "[devilsden_carros] carregado").
-- **Carro invisível, mas com colisão:** o modelo não carregou. O log diz quantos modelos de carro
-  foram lidos (são 4) e o erro do que não abriu.
-- **Carro cortado na divisa de dois chunks:** algo na Pegada ou na Frota passou a depender da ordem em
+- **Nenhum veículo:** o mundo já existia antes do mod (só nasce veículo em chunk novo).
+- **Veículo invisível, mas com colisão:** o modelo não carregou. O log diz quantos foram lidos (15) e
+  o erro do que não abriu.
+- **Veículo cortado na divisa de dois chunks:** algo na Pegada ou na Frota passou a depender da ordem em
   que os chunks nascem. Só a conta pode decidir.
-- **Carro flutuando ou enterrado no asfalto:** o chão do carro deixou de seguir a regra do meio bloco
-  da Estrada. Na pista coberta de areia ou de cascalho (o Desgaste), o carro fica no asfalto e a
-  cobertura o enterra até a metade: é de propósito (a areia juntou em volta).
-- **Porta que não aparece aberta:** o sinal da rotação da porta (CarroRenderer).
-- **Carro dentro de um poste ou da ilha do posto:** o Vagas.cabe deixou passar; o CarrosTest confere
-  320 lotes.
-- **Textura trocada no carro (o vidro no capô):** o gera_carros.py mudou a caixa de UV e o jogo leu o
+- **Veículo flutuando ou enterrado:** o chão deixou de seguir a regra do meio bloco da Estrada, ou a
+  seção do tipo (a moto, o teto afundado) não bate com o modelo. Na pista coberta de areia, o carro meio
+  enterrado é de propósito.
+- **Uma roda no ar no batido da subida:** o sinal da rolagem (Frota.carroCom; o teste da subida pega).
+- **A forma amassada não aparece:** a ficha pede uma forma que o modelo não tem (o TipoDeCarro.formas e o
+  amassados.PERMITIDAS andam juntos) ou o gerador não rodou. O CarrosTest confere as formas e os recuos.
+- **A faixa (o baú) sumiu e aparece o buraco:** falta a 4ª passada ou a `<tipo>_pintura2.png`.
+- **Textura trocada no veículo (o vidro no capô):** o gerador mudou a caixa de UV e o jogo leu o
   `.bbmodel` antigo, ou o contrário. Rode o script de novo e reabra o jogo.
 
 ## O que conferir antes de mexer
 
-- **Quantos carros e onde:** as constantes de Frota (o espaço por via, as chances, a margem da praça)
-  e de Vagas (a lotação, a chance nos postos). Confira pelo `/dd carros` (a contagem) e pelas fotos
-  (`/dd ir_carro`).
-- **As medidas de um tipo:** o gera_carros.py e o TipoDeCarro andam juntos (o CarrosTest confere).
-- **O que abre:** a dobradiça é o "origin" do grupo no gera_carros.py; o quanto abre, o
-  TipoDeCarro.abertura e as portas no CarroRenderer.
+- **Quantos e onde:** as constantes de Frota (o espaço por via, as chances, a margem da praça), a
+  Mistura (os pesos por lugar) e Vagas (a lotação). Confira pelo `/dd carros` e pelas fotos
+  (`/dd ir_carro`, com os filtros por tipo, pose e amassado).
+- **As medidas de um tipo:** o modelo (lab/veiculos/ ou o gera_carros.py) e o TipoDeCarro andam juntos:
+  rode `python lab/tipos_java.py TIPO` e o CarrosTest.
+- **Uma forma de amassado:** o FORMAS do amassados.py e o Amassado.java (os índices e o RECUO) andam
+  juntos.
+- **O que abre:** a dobradiça é o "origin" do grupo; o quanto abre, o TipoDeCarro.abertura e o
+  tampaDeLado.
 - **O M4b (abrir e procurar o loot) e o M4c (a sucata)** entram no bloco do meio (o clique e o
   quebrar) e na ficha (o que já foi aberto).
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

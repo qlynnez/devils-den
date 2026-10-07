@@ -434,7 +434,7 @@ cada um com fotos:
     dono quiser. A mais do plano: a porta ou o porta-malas às vezes já abertos (o mesmo desenho que o
     M4b vai animar), e a sujeira embaixo da lataria. Na pista coberta de areia ou de cascalho, o carro
     fica enterrado até a metade (a areia juntou em volta).
-- **Ajuste do M4a (em andamento desde 06/10/2026).** O dono viu as fotos e pediu mais
+- **Ajuste do M4a (feito em 06/10/2026, esperando o dono).** O dono viu as fotos e pediu mais
   ([[01-capitulo-1-ambientacao]], "O M4a visto pelo dono"; [[veiculos-do-dono]]). Ficam como estão a
   quantidade de carros, a ferrugem e o carro enterrado na areia. O plano do agente (**proposta**),
   com os números a acertar nas fotos:
@@ -454,6 +454,19 @@ cada um com fotos:
   - **o mobiliário das ruas** (no mod Ruínas): pontos de ônibus (o abrigo na metrópole, só a placa
     na vila), semáforos apagados e estragados (inteiros, tortos, caídos ou só a estrutura), faixas de
     pedestre e placas (pare, pedestres, atenção), cada coisa só numa parte das ruas.
+  - **Situação (06/10/2026): feito, esperando o dono** (as fotos em `fotos/m4a-ajuste/`; como funciona em
+    [[../arquitetura/09-os-carros]] e, o mobiliário, em [[../arquitetura/08-cidades-e-estradas]]). Entrou tudo
+    do plano, com estas diferenças:
+    - os veículos compridos (o ônibus, os caminhões, o bombeiro) só amassam os lados e o teto leve: a frente
+      reta não mostra a batida, e cada forma custa textura (proposta, para o dono decidir);
+    - a mais do plano: o ônibus parado em parte dos pontos, o escolar, a farda da polícia e a cor do ônibus
+      por cidade, a segunda tomada ("b") das formas de amassado mais comuns;
+    - ficou de fora: a moto na calçada, as motos em grupo nas vagas e o batido no poste (o desenho existe);
+    - a revisão da conta achou e corrigiu o sinal da rolagem do carro torto na subida (uma roda no ar), o
+      batido no canteiro da avenida e a fila que sobrepunha o veículo comprido.
+    - Perguntas ao dono: a PARE com ou sem a palavra; a cruz vermelha do hospital (emblema protegido); os
+      compridos só amassarem os lados; as cores da moto e da bicicleta; o braço de parada do escolar; a
+      memória de textura (86 MB).
 - **M4A1 — Os outros meios de transporte (pedido do dono, 06/10/2026; [[transportes-m4a1]]).** Antes
   do M4b. O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
   - **onde mora cada coisa:** a ferrovia, o metrô, o aeroporto e o mobiliário das ruas entram no mapa

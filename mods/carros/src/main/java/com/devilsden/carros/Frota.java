@@ -13,6 +13,7 @@ import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.povoado.Povoados.Via;
@@ -30,6 +31,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   e alguns que VIRARAM (capotados, de lado, na diagonal: Postura); na fila, às vezes um bate no da frente
  *   e os dois ficam encostados (o engavetamento);
  * - os AMASSADOS de cada um pela situação (Amassado: a física das batidas, ajuste do M4a);
+ * - nenhum em cima do mobiliário das ruas (o semáforo, a placa, o abrigo: as reservas da Sinalizacao), e um
+ *   ÔNIBUS parado em parte dos pontos (15% dos abrigos da metrópole, 5% das placas da vila), com a porta da
+ *   frente aberta em 40%;
  * - cada um com a sua cor desbotada, a ferrugem (sempre: pouca, média ou muita; o pedido é de carros
  *   enferrujados), os vidros (inteiros, trincados ou sem), as rodas (com pneu, só o aro ou sem roda),
  *   às vezes com uma porta aberta ou faltando ([[nada-com-cara-de-padrao]]);
@@ -72,7 +76,11 @@ public final class Frota {
 		if (GUARDADAS.size() > 8192) {
 			GUARDADAS.clear();
 		}
-		return GUARDADAS.computeIfAbsent(t.semente(), k -> sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t)));
+		return GUARDADAS.computeIfAbsent(t.semente(), k -> {
+			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
+			return sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), sinal != null ? sinal.reservas(t) : List.of(),
+					sinal != null ? sinal.pontosDeOnibus(t) : List.of());
+		});
 	}
 
 	/**
@@ -132,6 +140,93 @@ public final class Frota {
 	}
 
 	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade) {
+		return sortear(t, greide, desgaste, cidade, List.of(), List.of());
+	}
+
+	/**
+	 * Os carros do trecho: os sorteados ao longo dele, menos os que encostariam no mobiliário ('reservas': {estação
+	 * de, até, lado de, até}), mais o ônibus de parte dos pontos ('pontos').
+	 */
+	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade, List<double[]> reservas, List<Sinalizacao.Ponto> pontos) {
+		List<Carro> carros = sortearNoTrecho(t, greide, desgaste, cidade);
+		if (!reservas.isEmpty()) {
+			carros.removeIf(c -> encosta(c, t, reservas));
+		}
+		for (Sinalizacao.Ponto ponto : pontos) {
+			Carro onibus = noPonto(t, greide, desgaste, cidade, ponto);
+			// o abrigo e a placa do próprio ponto ficam ao lado do ônibus, de propósito: só as outras reservas contam
+			List<double[]> outras = new ArrayList<>();
+			for (double[] r : reservas) {
+				if (r[1] < ponto.estacao() - 1 || r[0] > ponto.estacao() + ponto.comprimento() + 1 || Math.signum(r[2] + r[3]) != ponto.lado()) {
+					outras.add(r);
+				}
+			}
+			if (onibus == null || encosta(onibus, t, outras)) {
+				continue;
+			}
+			// os carros do mesmo lado perto do ônibus saem (o ônibus parou no ponto, ninguém em cima dele)
+			Povoados.Posicao p = Povoados.posicao(t, onibus.x(), onibus.z());
+			carros.removeIf(c -> {
+				Povoados.Posicao q = Povoados.posicao(t, c.x(), c.z());
+				return Math.signum(q.lado()) == Math.signum(p.lado()) && Math.abs(q.estacao() - p.estacao()) < 8;
+			});
+			carros.add(onibus);
+		}
+		return carros;
+	}
+
+	/**
+	 * O ônibus parado no ponto (num sorteio à parte, pela semente do trecho e pela estação do ponto): no meio do
+	 * ponto, na faixa do meio-fio do lado dele, no sentido do trânsito daquele lado; a porta da frente aberta em
+	 * 40%. Null se este ponto não tem ônibus ou se ali não serve.
+	 */
+	private static Carro noPonto(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade, Sinalizacao.Ponto ponto) {
+		SplittableRandom rb = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_0007L ^ Double.doubleToLongBits(ponto.estacao())));
+		if (rb.nextDouble() >= (ponto.abrigo() ? 0.15 : 0.05)) {
+			return null;
+		}
+		boolean abertaNaFrente = rb.nextDouble() < 0.4;
+		Sorteio so = sorteio(rb, 0, false);
+		so = new Sorteio(so.cor(), so.cor2(), so.ferrugem(), so.vidro(), so.rodas(), abertaNaFrente ? 1 : -1, -1, so.extras(), false, so.giro(),
+				so.semente());
+		TipoDeCarro onibus = TipoDeCarro.ONIBUS;
+		Via via = t.via();
+		double lado = ponto.lado() * Math.min(via.meiaPista - 1, via.meiaPista - onibus.largura / 32.0 - 0.05);
+		double s = ponto.estacao() + ponto.comprimento() / 2.0;
+		Mistura.Lugar lugar = via == Via.AVENIDA ? Mistura.Lugar.AVENIDA
+				: cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+		return carroCom(t, greide, desgaste, so, onibus, s, lado, ponto.lado(), false, 0, lugar, cidade, 0);
+	}
+
+	/** O carro encosta (com 0,3 de folga) num retângulo reservado do trecho ({estação de, até, lado de, até})? */
+	static boolean encosta(Carro c, Trecho t, List<double[]> reservas) {
+		if (reservas.isEmpty()) {
+			return false;
+		}
+		Postura.Matriz m = Postura.matriz(c);
+		double s0 = Double.MAX_VALUE;
+		double s1 = -Double.MAX_VALUE;
+		double l0 = Double.MAX_VALUE;
+		double l1 = -Double.MAX_VALUE;
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			for (int i = 0; i < 4; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[1], k[(i & 2) == 0 ? 2 : 5]);
+				Povoados.Posicao p = Povoados.posicao(t, c.x() + w[0], c.z() + w[2]);
+				s0 = Math.min(s0, p.estacao());
+				s1 = Math.max(s1, p.estacao());
+				l0 = Math.min(l0, p.lado());
+				l1 = Math.max(l1, p.lado());
+			}
+		}
+		for (double[] r : reservas) {
+			if (s0 < r[1] + 0.3 && s1 > r[0] - 0.3 && l0 < r[3] + 0.3 && l1 > r[2] - 0.3) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static List<Carro> sortearNoTrecho(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade) {
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_0001L));
 		Via via = t.via();
 		Mistura.Lugar lugar = switch (via) {
@@ -317,6 +412,15 @@ public final class Frota {
 			int r = t.categoria == TipoDeCarro.Categoria.BICICLETA ? 0 : t.categoria == TipoDeCarro.Categoria.MOTO ? Math.min(1, this.rodas) : this.rodas;
 			return new Sorteio(p.cor(), p.cor2(), this.ferrugem, this.vidro, r, aberta, faltando, p.extras(), this.virou, this.giro, this.semente);
 		}
+	}
+
+	/**
+	 * Um veículo já sorteado parado na pista (o da frente do prédio: NaFrente), sem batida: a pose, os amassados de
+	 * parado e o assento, como os da Frota.
+	 */
+	static Carro naPista(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
+			Mistura.Lugar lugar, Cidade cidade) {
+		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, false, 0, lugar, cidade, 0);
 	}
 
 	/** O veículo comprido (o ônibus, o caminhão) vira menos: o centro de massa baixo e o peso. */

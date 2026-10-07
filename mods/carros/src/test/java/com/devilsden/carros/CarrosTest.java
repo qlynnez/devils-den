@@ -26,6 +26,7 @@ import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -627,6 +628,80 @@ class CarrosTest {
 		}
 		System.out.printf("[medida] pares encostados nas filas de 80 rodovias: %d%n", pares);
 		assertTrue(pares > 3, "nenhum engavetamento: " + pares);
+	}
+
+	@Test
+	void naMetropoleOOnibusParaNoPontoENenhumCarroFicaNoMobiliario() {
+		// a metrópole do SinalizacaoTest (raio 460, sal 91): os carros das ruas com as reservas e os pontos de ônibus
+		Povoados sal = new Povoados(91, (x, z) -> false);
+		Povoado metro = new Povoado(Povoados.Tipo.METROPOLE, 5000, -3000, 460, 777);
+		Trecho rodovia = sal.trecho(new Povoado(Povoados.Tipo.VILA, 8000, -6000, 120, 3), metro);
+		Greide g = new Greide((x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+		Desgaste d = new Desgaste(sal);
+		PlantaDaMetropole planta = PlantaDaMetropole.de(metro, sal, g, List.of(rodovia), new double[] {25, 25, 25, 25});
+		Sinalizacao sinais = Sinalizacao.daMetropole(planta, sal, g, d, List.of(rodovia));
+		Frota.Cidade cidade = new Frota.Cidade(metro.semente(), true);
+		int carros = 0;
+		int pontos = 0;
+		int onibusNoPonto = 0;
+		int tirados = 0;
+		Set<Integer> coresDosOnibus = new HashSet<>();
+		for (Trecho rua : planta.ruas()) {
+			List<double[]> reservas = sinais.reservas(rua);
+			List<Sinalizacao.Ponto> ponto = sinais.pontosDeOnibus(rua);
+			pontos += ponto.size();
+			List<Carro> sem = Frota.sortear(rua, g, d, cidade);
+			List<Carro> com = Frota.sortear(rua, g, d, cidade, reservas, ponto);
+			tirados += Math.max(0, sem.size() - com.size());
+			for (Carro c : com) {
+				carros++;
+				boolean noPonto = false;
+				if (c.tipo() == TipoDeCarro.ONIBUS) {
+					coresDosOnibus.add(c.cor() & 0xF0F0F0);
+					Povoados.Posicao p = Povoados.posicao(rua, c.x(), c.z());
+					for (Sinalizacao.Ponto pt : ponto) {
+						if (Math.abs(p.estacao() - pt.estacao() - pt.comprimento() / 2.0) < 0.6 && Math.signum(p.lado()) == pt.lado()) {
+							onibusNoPonto++;
+							noPonto = true;
+						}
+					}
+				}
+				// o ônibus do ponto fica ao lado do abrigo de propósito
+				assertTrue(noPonto || !Frota.encosta(c, rua, reservas), "carro em cima do mobiliário: " + c);
+			}
+		}
+		System.out.printf("[medida] metrópole de raio 460: %d carros nas ruas, %d pontos de ônibus, %d ônibus parados no ponto, %d carros a menos (o mobiliário e o ônibus)%n",
+				carros, pontos, onibusNoPonto, tirados);
+		// o veículo na frente do prédio dele: o tipo certo, no meio-fio da rua da fachada, sem encostar em ninguém
+		Map<String, Integer> naFrente = new TreeMap<>();
+		Map<String, Integer> predios = new TreeMap<>();
+		// (cada prédio da metrópole em 40 sorteios: a semente muda, o lugar fica)
+		Map<String, List<Carro>> daRua = new java.util.HashMap<>();
+		for (Predio p0 : planta.predios()) {
+			if (!NaFrente.temCarros(p0.tipo())) {
+				continue;
+			}
+			for (int k = 0; k < 40; k++) {
+				Predio p = new Predio(p0.tipo(), p0.x0(), p0.z0(), p0.x1(), p0.z1(), p0.andares(), p0.piso(), p0.estilo(), p0.frente(), p0.estado(),
+						p0.semente() ^ (k * 0x9E37_79B9_7F4A_7C15L));
+				predios.merge(p.tipo().name(), 1, Integer::sum);
+				for (Carro c : NaFrente.sortear(p, planta.ruas(), g, d, t -> cidade,
+						t -> daRua.computeIfAbsent(Long.toString(t.semente()), x -> Frota.sortear(t, g, d, cidade, sinais.reservas(t), sinais.pontosDeOnibus(t))),
+						sinais::reservas)) {
+					naFrente.merge(p.tipo().name() + ":" + c.tipo().nome(), 1, Integer::sum);
+					int[] m = NaFrente.fachada(p);
+					assertTrue(Math.hypot(c.x() - m[0], c.z() - m[1]) < 14, "longe da fachada: " + c + " de " + p);
+					assertFalse(p.contem((int) Math.floor(c.x()), (int) Math.floor(c.z())), "dentro do lote: " + c);
+				}
+			}
+		}
+		System.out.printf("[medida] na frente dos prédios da metrópole (40 sorteios de cada): %s, de %s%n", naFrente, predios);
+		assertTrue(naFrente.getOrDefault("DELEGACIA:policia", 0) > predios.getOrDefault("DELEGACIA", 0) * 0.08, "viaturas nas delegacias: " + naFrente);
+		assertTrue(naFrente.getOrDefault("HOSPITAL:ambulancia", 0) > predios.getOrDefault("HOSPITAL", 0) * 0.08, "ambulâncias nos hospitais: " + naFrente);
+		assertTrue(naFrente.getOrDefault("ESCOLA:onibus", 0) > predios.getOrDefault("ESCOLA", 0) * 0.05, "escolares nas escolas: " + naFrente);
+		assertTrue(pontos > 20, "pontos de ônibus: " + pontos);
+		assertTrue(onibusNoPonto > 0 && onibusNoPonto < pontos * 0.35, "ônibus no ponto: " + onibusNoPonto + " de " + pontos);
+		assertTrue(carros > 200, "carros nas ruas da metrópole: " + carros);
 	}
 
 	@Test

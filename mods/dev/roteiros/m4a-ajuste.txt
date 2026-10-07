@@ -1,0 +1,289 @@
+# Ajuste do M4a (pedido do dono de 06/10/2026; proposta do agente): as ruas (o mobiliário: os semáforos,
+# as faixas, as placas e os pontos de ônibus, as fotos do roteiro m4a-ruas) e os carros: os veículos novos
+# (o ônibus da cidade e o escolar, a polícia, a ambulância, o bombeiro, a picape dupla, os caminhões, a
+# moto e a bicicleta), o carro na subida (o batido torto e o de lado), os amassados (a frente na parede,
+# na quina e na parede torta, a traseira, o engavetado, o teto, o lado, o raspado) e as poses (capotado,
+# de lado, na diagonal). Antes, as contagens em saida/m4a_ruas_* e saida/m4a_ajuste_carros_*.
+# Mundo NOVO (teste_m4d): o mobiliário e os carros só nascem no chunk gerado depois do mod. A vila e a
+# metrópole são as do m4a-carros (mesma semente), por coordenada. Cada ir_* parte do mesmo ponto (o
+# "dd ir" antes dele): o índice conta do mais perto de lá.
+mundo teste_m4d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd mobiliario 700 m4a_ruas_metropole
+comando dd ir_rua cruzamento 0 cima 0 26
+sincronizar 3000
+esperar 300
+foto m4a_ruas_cruzamento_de_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua cruzamento 0 diagonal 16 7
+sincronizar 3000
+esperar 300
+foto m4a_ruas_cruzamento
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_braco 0 diagonal 9 3
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_braco
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_torto 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_torto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_amassado 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_amassado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_caido 0 diagonal 8 4
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_caido
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_estrutura 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_estrutura
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua faixa 0 frente 9 4
+sincronizar 3000
+esperar 300
+foto m4a_ruas_faixa
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pare 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd comparar_pare 0
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_com_e_sem_palavra
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pedestre 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pedestres
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua ponto_metropole 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_abrigo
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua ponto_metropole 1 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_abrigo_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pare_rodovia 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_rodovia
+comando dd ir -1625 -5331 90 0 90
+sincronizar 3000
+esperar 100
+comando dd mobiliario 400 m4a_ruas_vila
+comando dd ir_rua ponto_vila 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_ponto_vila
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_rua atencao_rodovia 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_atencao_rodovia
+comando dd ir -1625 -5331 90 0 90
+sincronizar 3000
+comando dd carros 1500 m4a_ajuste_carros_vila
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd carros 700 m4a_ajuste_carros_metropole
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro torto_na_subida 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_subida_batido
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro inclinado 0 esquerda 8 1
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_subida_de_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus 0 diagonal 13 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_onibus
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus 1 diagonal_direita 13 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_onibus_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro escolar 0 diagonal 13 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_escolar
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro policia 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_policia
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro ambulancia 0 diagonal 8 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_ambulancia
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro bombeiro 0 diagonal 12 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_bombeiro
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro picape_dupla 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_picape_dupla
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_bau 0 diagonal 13 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_caminhao_bau
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_tanque 0 diagonal 13 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_caminhao_tanque
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_aberto 0 diagonal 12 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_caminhao_aberto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro basculante 0 diagonal 12 4
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_basculante
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro moto 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_moto
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro moto 1 diagonal_direita 4 1
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_moto_b
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_carro bicicleta 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_bicicleta
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente=2 0 frente 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_parede
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente=3 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_quina
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro frente=7 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_frente_parede_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro traseira_pesada 0 diagonal_tras 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_traseira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro engavetado 0 diagonal 10 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_engavetado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro teto_amassado 0 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_teto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro lado_e=2 0 esquerda 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro raspado 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_amassado_raspado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro capotado 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_capotado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro de_lado 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_de_lado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro na_diagonal 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_na_diagonal
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro rua 0 cima 0 28
+sincronizar 3000
+esperar 300
+foto m4a_ajuste_rua_de_cima
+sair

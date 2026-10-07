@@ -66,7 +66,7 @@ META = {
 
 def parede(m, nome, z0, z1, y0, y1, material="pintura", zona=True, lados="ed", grupo="carro", passo=16):
     """Um painel do lado (1 px), em pedaços de até 'passo' px (16: a caixa de UV de um painel fino e comprido
-    gasta o quadrado do comprimento, e o baú não caberia em 256 x 512), nos lados pedidos; zona True vira o
+    gasta o quadrado do comprimento, e o baú não caberia na textura), nos lados pedidos; zona True vira o
     lado. As juntas dos pedaços aparecem como as emendas das chapas."""
     for ld, x, interno in (("e", -MEIO, "l"), ("d", MEIO - 1, "o")):
         if ld not in lados:
@@ -77,7 +77,9 @@ def parede(m, nome, z0, z1, y0, y1, material="pintura", zona=True, lados="ed", g
 
 
 def modelo():
-    m = gc.Modelo("ambulancia", lado=256)
+    # 512 de largura: com as formas amassadas (lab/amassados.py) a textura de 256 pedia 1024 de altura; com 512,
+    # fica 512 x 512 (a revisão de 06/10/2026)
+    m = gc.Modelo("ambulancia", lado=512)
     m.abertura = META["abertura"]
     meio = MEIO
     # ---- a lataria de baixo (y 3..13): a frente (com a grade e os faróis), o miolo e a traseira
@@ -85,7 +87,10 @@ def modelo():
     m.cubo("lataria_frente", (-meio + 1, 3, -L + 1), (meio - 1, 13, -34), faces={"n": "frente", "b": "chassi", "c": "interior"},
            zona="frente")
     m.cubo("capo", (-meio + 1, 13, -L + 1), (meio - 1, 16, -38), faces={"b": "interior", "s": "interior"}, zona="frente")
-    gc.seg(m, "lataria_miolo", (-meio + 1, 3, -34), (meio - 1, 13, 30), "chassi", {"c": "interior"}, passo=16)
+    # os lados do miolo na cor: a porta e o baú amassados afundam 2 px para dentro dele, e com o chassi ali a
+    # mossa virava um buraco preto (a revisão de 06/10/2026)
+    gc.seg(m, "lataria_miolo", (-meio + 1, 3, -34), (meio - 1, 13, 30), "chassi", {"c": "interior", "l": "pintura", "o": "pintura"},
+           passo=16)
     m.cubo("lataria_tras", (-meio + 1, 3, 30), (meio - 1, 13, L - 1), "chassi", faces={"c": "interior"}, zona="traseira")
     m.cubo("para_choque_t", (-meio, 3, L - 1), (meio, 6, L), "plastico", zona="traseira")
     # ---- a frente de cima: as colunas do para-brisa, o vidro e a testa do teto alto

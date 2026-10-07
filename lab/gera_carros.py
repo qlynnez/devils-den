@@ -252,10 +252,11 @@ def cabine(m, z0, z1, x_meio, y0, y1, colunas, vidro_tras=True, vidro_frente=Tru
 
 
 def bancos(m, y, z_frente, z_tras, x_meio):
+    # o encosto acaba 1 px abaixo do teto (⛑ 06/10/2026, a revisão: no plano do teto, ele manchava o teto)
     m.cubo("banco_e", (-x_meio + 3, y, z_frente), (-2, y + 5, z_frente + 5), "interior")
-    m.cubo("encosto_e", (-x_meio + 3, y + 5, z_frente + 4), (-2, y + 10, z_frente + 6), "interior")
+    m.cubo("encosto_e", (-x_meio + 3, y + 5, z_frente + 4), (-2, y + 9, z_frente + 6), "interior")
     m.cubo("banco_d", (2, y, z_frente), (x_meio - 3, y + 5, z_frente + 5), "interior")
-    m.cubo("encosto_d", (2, y + 5, z_frente + 4), (x_meio - 3, y + 10, z_frente + 6), "interior")
+    m.cubo("encosto_d", (2, y + 5, z_frente + 4), (x_meio - 3, y + 9, z_frente + 6), "interior")
     m.cubo("painel", (-x_meio + 2, y + 3, z_frente - 6), (x_meio - 2, y + 6, z_frente - 3), "interior")
     if z_tras is not None:
         m.cubo("banco_tras", (-x_meio + 3, y, z_tras), (x_meio - 3, y + 4, z_tras + 5), "interior")

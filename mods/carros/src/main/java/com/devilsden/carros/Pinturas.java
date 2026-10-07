@@ -151,6 +151,21 @@ public final class Pinturas {
 		return new Pintura(cor, cor2, extras);
 	}
 
+	/** O escolar (o ônibus da frente da escola): amarelo e preto, às vezes com o braço de parada e o ar. */
+	public static Pintura escolar(TipoDeCarro t, SplittableRandom q) {
+		int extras = 0;
+		if (q.nextDouble() < 0.5) {
+			extras |= t.bit("braco_parada");
+		}
+		if (q.nextDouble() < 0.15) {
+			extras |= t.bit("ar");
+		}
+		if (q.nextDouble() < t.chance(Integer.numberOfTrailingZeros(Math.max(1, t.bit("espelho_e"))))) {
+			extras |= t.bit("espelho_e") | t.bit("espelho_d");
+		}
+		return new Pintura(tom(pesado(ESCOLAR, q.nextDouble()), q), PRETO_DO_ESCOLAR, extras);
+	}
+
 	/**
 	 * Uma cor comum, num tom: os pesos da Frota.PALETA, com o branco multiplicado por 'branco' (os veículos de
 	 * trabalho) e o vermelho e o azul por 'vivos' (a moto).

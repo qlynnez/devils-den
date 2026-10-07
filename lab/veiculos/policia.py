@@ -78,7 +78,9 @@ def modelo():
     meio = MEIO
     # a lataria em três blocos (a frente com o capô, o miolo debaixo da cabine, a traseira debaixo da tampa)
     m.cubo("lataria_frente", (-meio + 1, 3, -33), (meio - 1, 13, -11), faces={"n": "frente", "b": "chassi"}, zona="frente")
-    m.cubo("lataria_miolo", (-meio + 1, 3, -11), (meio - 1, 13, 18), "chassi", faces={"c": "interior"})
+    # os lados do miolo na cor (como a lataria do sedã): a porta amassada afunda 2 px para dentro dele, e com o
+    # chassi ali a mossa virava um buraco preto (a revisão de 06/10/2026)
+    m.cubo("lataria_miolo", (-meio + 1, 3, -11), (meio - 1, 13, 18), "chassi", faces={"c": "interior", "l": "pintura", "o": "pintura"})
     m.cubo("lataria_tras", (-meio + 1, 3, 18), (meio - 1, 13, 33), faces={"s": "traseira", "b": "chassi", "c": "interior"}, zona="traseira")
     m.cubo("para_choque_f", (-meio, 3, -34), (meio, 6, -33), "plastico", zona="frente")
     m.cubo("para_choque_t", (-meio, 3, 33), (meio, 6, 34), "plastico", zona="traseira")
@@ -102,6 +104,11 @@ def modelo():
     m.cubo("vidro_tras_d", (meio - 0.5, 13, 6), (meio - 0.5, 22, 17), "vidro")
     # dentro: os bancos e a grade de divisão (o preso vai atrás)
     gc.bancos(m, 13, -3, 9, meio)
+    # os encostos da frente iam até y 23, a face de cima no mesmo plano da do teto (22..23): no jogo as duas
+    # brigam e o encosto aparece no teto. Acabam embaixo do teto (a revisão de 06/10/2026)
+    for c in m.cubos:
+        if c["nome"].startswith("encosto_") and c["ate"][1] > 22:
+            c["ate"][1] = 22
     m.cubo("grade_divisoria", (-meio + 1, 13, 4), (meio - 1, 22, 5), "grade")
     # a estrela nas portas da frente: o adesivo plano, rente à lataria, 0,2 px para fora da porta (que está
     # recuada 0,2 px); abre com a porta

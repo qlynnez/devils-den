@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Põe os carros no mundo (M4a), chunk a chunk, depois das estradas e dos prédios (o gancho
- * Estrada.DEPOIS das Ruínas): os das estradas (Frota) e os dos estacionamentos e dos postos (Vagas).
+ * Estrada.DEPOIS das Ruínas): os das estradas (Frota), os dos estacionamentos e dos postos (Vagas) e o da
+ * frente dos prédios (NaFrente).
  * Cada chunk põe só os blocos dele: o do meio do carro (com a ficha) e os pedaços; assim o carro sai
  * inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há ar, planta ou entulho (não
  * derruba poste nem muro); o do meio entra sempre.
@@ -31,6 +32,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			for (Predio p : planta.predios()) {
 				if (Vagas.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
 					carros.addAll(Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes())));
+				}
+				// o veículo na frente do prédio (a viatura na delegacia...): no meio-fio, a até 12 blocos da fachada
+				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE)) {
+					carros.addAll(NaFrente.doPredio(rodovias, p));
 				}
 			}
 		}

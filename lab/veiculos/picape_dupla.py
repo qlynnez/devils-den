@@ -94,7 +94,9 @@ def modelo():
 
     # ---------------------------------------------------------------- a lataria: frente, miolo, traseira
     m.cubo("lataria_frente", (-meio + 1, 3, -39), (meio - 1, 13, -18), faces={"n": "frente", "s": "chassi", "b": "chassi"}, zona="frente")
-    m.cubo("lataria_miolo", (-meio + 1, 3, -18), (meio - 1, 13, 13), "chassi", faces={"c": "interior"})
+    # os lados do miolo na cor (como a lataria da picape): a porta amassada afunda 2 px para dentro dele, e com
+    # o chassi ali a mossa virava um buraco preto (a revisão de 06/10/2026)
+    m.cubo("lataria_miolo", (-meio + 1, 3, -18), (meio - 1, 13, 13), "chassi", faces={"c": "interior", "l": "pintura", "o": "pintura"})
     m.cubo("lataria_tras", (-meio + 1, 3, 13), (meio - 1, 10, 38), faces={"n": "chassi", "b": "chassi", "c": PISO}, zona="traseira")
     m.cubo("para_choque_f", (-meio, 3, -40), (meio, 6, -39), "plastico", zona="frente")
 

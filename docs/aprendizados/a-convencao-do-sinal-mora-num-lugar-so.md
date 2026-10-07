@@ -1,0 +1,42 @@
+---
+title: A convenção do sinal mora num lugar só; a fórmula de fora é convertida para ela e conferida nos cantos
+atualizado: 06/10/2026
+forca: FORTE
+tema: jogo
+responde: "a fórmula do desenho diz +, o código diz -" · "o carro ficou com uma roda no ar" · "o teste passa e a foto mostra o carro torto" · "vamos inclinar (girar) mais uma coisa"
+---
+
+## A regra
+- Cada pose tem UMA convenção de sinal, escrita num lugar só. No mod Carros é a Postura: a rolagem
+  positiva DESCE o lado direito do veículo (girarZ(-rolagem)); a inclinação positiva levanta a frente.
+- A fórmula que vem de fora (um desenho, outro agente, um tutorial) foi escrita na convenção de quem a
+  escreveu. Antes de usar, converta para a convenção da casa, e diga no comentário de qual veio.
+- Confira pela geometria, não pelo sinal: ponha a pose num caso torto (o carro girado na subida, não
+  o reto) e meça os quatro cantos de baixo contra o chão. O teste que só olha o caso fácil (o carro
+  alinhado com a rua) não vê o sinal trocado, porque ali o termo errado vale zero.
+
+## O que foi medido
+06/10/2026, o ajuste do M4a (a subida que o dono viu "invertida, levitando"):
+- **Antes:** o Frota calculava a rolagem do carro torto na subida com o sinal da fórmula do desenho da
+  inclinação, que supunha que a rolagem positiva LEVANTA a direita. A Postura faz o contrário. Num sedã
+  numa subida de 6 graus, em 4 direções de estrada e com o giro de 0 a 360, os quatro cantos de baixo
+  ficavam até **0,366 bloco** fora do plano da rua: uma roda no ar e a outra no asfalto. O teste da
+  subida passava, porque só olhava os carros com |cos rumo| >= 0,95 (os alinhados).
+- **Depois:** com o sinal convertido (atan(+sobe·sen giro)), os cantos ficam a 0,0 do plano. O teste
+  novo (CarrosTest.oBatidoNaSubidaApoiaAsQuatroRodas) mede os quatro cantos dos batidos de lado para a
+  subida (|sen rumo| > 0,5) e exige que caibam em 0,05 bloco.
+
+## Como usar
+- Ao escrever uma pose nova (a moto no descanso, o veículo no barranco, um braço que gira), parta da
+  Postura e do comentário dela; uma fórmula copiada de um desenho é convertida antes.
+- O teste de uma pose sempre inclui o caso torto e mede os cantos (ou o ponto que encosta), não o
+  ângulo.
+
+## Os limites
+- A conferência pelos cantos vale para o que se apoia num plano. No degrau de meio bloco (a laje), os
+  cantos não encostam todos ao mesmo tempo: compare com o plano liso da subida, não com os degraus.
+
+## De onde veio
+`mods/carros/src/main/java/com/devilsden/carros/Frota.java` (carroCom) ·
+`mods/carros/src/main/java/com/devilsden/carros/Postura.java` · [[../arquitetura/09-os-carros]] ·
+[[o-modelo-invertido-inverte-a-rotacao]]
