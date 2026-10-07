@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -14,7 +14,8 @@ Comece aqui:
 - "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
 - "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
-- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]].
+- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
+- "como é a ferrovia, e a passagem de nível com a cancela?" → [[10-a-ferrovia]].
 
 | documento | responde |
 |---|---|
@@ -27,6 +28,7 @@ Comece aqui:
 | [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
+| [[10-a-ferrovia]] | a ferrovia do M4A1 no mod Ruínas: por enquanto, a sinalização da passagem de nível (o mastro com a cancela, o sinal e a cruz, a lança desenhada em qualquer ângulo, a placa de aviso, as reservas e a vitrine) |
 
 ## Estado em 06/10/2026
 
@@ -46,6 +48,9 @@ Comece aqui:
 - **M4 (carros abandonados) em andamento:** o M4a (os carros no mundo: nas rodovias, nas ruas, nas
   avenidas, nos estacionamentos e nos postos) feito em 06/10/2026, esperando o dono. Ver
   [[09-os-carros]].
+- **M4A1a (a ferrovia) em andamento**, com as decisões do dono de 07/10/2026: a rodada 1 da sinalização da passagem
+  de nível (os blocos, a arte, o desenho da lança em qualquer ângulo e a conta) feita em 07/10/2026, sem foto ainda.
+  Ver [[10-a-ferrovia]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

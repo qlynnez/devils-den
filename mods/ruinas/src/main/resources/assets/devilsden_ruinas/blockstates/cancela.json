@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "estado=inteira": {
+      "model": "devilsden_ruinas:block/cancela_inteira"
+    },
+    "estado=toco": {
+      "model": "devilsden_ruinas:block/cancela_toco"
+    }
+  }
+}

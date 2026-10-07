@@ -1384,6 +1384,21 @@ def placa_onibus():
     return _envelhecer(img, rng, 0.04, 0.15)
 
 
+# a cancela vista de lado: o poste (2 de largura) com a base, e a lanca listrada (a borda preta em cima e embaixo,
+# as listras no meio) saindo para a direita. ⛑ 07/10/2026 — com a lanca de 3 linhas cheias e o poste no meio, a previa
+# ampliada lia "uma cruz"; colada na borda preta do losango, virava uma faixa. Com o poste mais para dentro, a lanca
+# curta (um pixel amarelo antes da borda) e o vao amarelo dentro dela, le "|=" (a cancela)
+PASSAGEM = ["##.....", "##.....", "#######", "##.##.#", "#######", "##.....", "##.....", "####..."]
+
+
+def placa_passagem():
+    """A placa de aviso da passagem de nivel (o M4A1a): o losango amarelo de borda preta com a silhueta da cancela
+    (o poste e a lanca listrada), sem palavra nenhuma. Semente 9601 (a furada, 9602; o verso, 9603)."""
+    img, borda, rng = _chapa_da_placa(9601, "losango", ["#A8862C", "#B49034", "#BE9A3C"], ["#232120", "#2A2826"])
+    _pintar(img, PASSAGEM, 5, 4, "#1E1C1A", rng)
+    return _envelhecer(img, rng, 0.04, 0.15)
+
+
 def _furada(frente, semente, furos=5):
     """Ferrugem por cima da pintura e furos de bala: o pixel do furo fica transparente; em volta, o
     metal cru e a ferrugem (a tinta saltou)."""
@@ -1430,6 +1445,7 @@ PLACAS = {  # tipo -> (gerador da frente, semente da furada, semente do verso)
     "pedestre": (placa_pedestre, 9426, 9436),
     "atencao": (placa_atencao, 9427, 9437),
     "onibus": (placa_onibus, 9428, 9438),
+    "passagem": (placa_passagem, 9602, 9603),
 }
 
 
@@ -1493,6 +1509,155 @@ def geradores_do_mobiliario():
               (m, "banco_do_ponto", banco_do_ponto)]
     lista += [(m, nome, (lambda img=img: img)) for nome, img in _texturas_das_placas()]
     return lista
+
+
+# A passagem de nivel (o M4A1a): a lanca listrada da cancela (e a desbotada), a caixa do mecanismo, o sinal das duas
+# luzes apagadas e a cruz da ferrovia (RGBA: o X recortado, desenho nosso, sem palavra). Sementes 9604 a 9614 (a placa
+# de aviso, 9601 a 9603).
+def _lanca(semente, vermelhos, brancos):
+    """A lanca: listras ao longo de u, o vermelho no meio (colunas 4 a 11) e o branco nas pontas (0-3 e 12-15). Assim a
+    listra branca de 8 continua de um gomo (um bloco) para o outro e o desenho nao muda com a face espelhada. A
+    tinta lascada mostra o metal cru e a ferrugem."""
+    rng = np.random.default_rng(semente)
+    v = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), vermelhos)
+    b = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), brancos)
+    meio = (np.arange(N) >= 4) & (np.arange(N) <= 11)
+    img = np.where(meio[None, :, None], v, b)
+    s = rng.random((N, N))
+    img[s < 0.05] = hexa("#6E452C")
+    img[(s >= 0.05) & (s < 0.075)] = hexa("#8A8580")
+    return _envelhecer(img, rng, 0.04, 0.1)
+
+
+def lanca():
+    """A lanca nova (ainda vermelha e branca, suja)."""
+    return _lanca(9604, ["#9A2E26", "#A8352B"], ["#CFC8B8", "#BDB6A6"])
+
+
+def lanca_desbotada():
+    """A lanca desbotada: o vermelho virou rosado e o branco encardiu."""
+    return _lanca(9605, ["#9C6A5E", "#A87A6C"], ["#B0A898", "#A39B8B"])
+
+
+def caixa_da_cancela():
+    """A caixa do mecanismo da cancela: a chapa ocre apagada, a ferrugem escorrendo e os parafusos dos cantos."""
+    rng = np.random.default_rng(9606)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#8E7A3A", "#988240", "#A08A45"])
+    img = _ferrugem(_escorrido(img, rng, 3), rng, 0.68)
+    img[0, :] = img[0, :] * 0.8
+    img[N - 1, :] = img[N - 1, :] * 0.7
+    for y, x in ((1, 1), (1, 14), (14, 1), (14, 14)):
+        img[y, x] = hexa("#3E3832")
+        img[y - 1 if y > 1 else y + 1, x] = hexa("#B0A070")
+    return _envelhecer(img, rng, 0.05, 0.12)
+
+
+def sinal_fundo():
+    """O preto fosco do sinal (a travessa, as caixas das luzes, as viseiras e o fundo), com riscos e um pouco de ferrugem."""
+    rng = np.random.default_rng(9607)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#1E1E1F", "#242426", "#2A2A2C"])
+    for _ in range(3):
+        x, y = int(rng.integers(0, N)), int(rng.integers(0, N))
+        for k in range(int(rng.integers(3, 7))):
+            img[(y + k) % N, (x + k // 2) % N] = hexa("#4A4A4C")
+    return _ferrugem(img, rng, 0.8, ("#3E2A1E", "#4A3222", "#5A3C26"))
+
+
+def _lente_base(rng):
+    """O fundo da face da caixa de luz (o preto) e a mascara do circulo da lente (raio 6,5)."""
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#1A1A1B", "#222224"])
+    yy, xx = np.mgrid[0:N, 0:N]
+    d = np.sqrt((xx + 0.5 - 8) ** 2 + (yy + 0.5 - 8) ** 2)
+    return img, d, xx, yy
+
+
+def sinal_lente():
+    """A lente vermelha apagada (sem energia): o vermelho escuro, o reflexo no alto a esquerda e o aro."""
+    rng = np.random.default_rng(9608)
+    img, d, xx, yy = _lente_base(rng)
+    lente = d <= 6.5
+    img[lente] = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), ["#4A1512", "#521714", "#5A1A16"])[lente]
+    img[(d > 5.6) & lente] = hexa("#3A100E")
+    reflexo = (np.sqrt((xx + 0.5 - 5.5) ** 2 + (yy + 0.5 - 5.5) ** 2) <= 1.6) & lente
+    img[reflexo] = hexa("#7A2620")
+    img[(d > 6.5) & (d <= 7.3)] = hexa("#2E2E30")
+    return _envelhecer(img, rng, 0.06, 0.08)
+
+
+def sinal_lente_quebrada():
+    """A lente partida: o buraco escuro, os cacos vermelhos presos no aro e as trincas claras."""
+    rng = np.random.default_rng(9609)
+    img, d, xx, yy = _lente_base(rng)
+    lente = d <= 6.5
+    img[lente] = hexa("#2A0E0C")
+    angulo = np.arctan2(yy + 0.5 - 8, xx + 0.5 - 8)
+    cacos = lente & (d > 3.5 + 2.2 * np.sin(3 * angulo + 1.3) ** 2)
+    img[cacos] = paleta(normalizar(rng.random((N, N))), ["#4A1512", "#5A1A16", "#6A2018"])[cacos]
+    for a in (0.4, 2.2, 4.1):
+        for k in range(2, 7):
+            x, y = int(8 + k * np.cos(a)), int(8 + k * np.sin(a))
+            if 0 <= x < N and 0 <= y < N and lente[y, x]:
+                img[y, x] = hexa("#9A7A70")
+    img[(d > 6.5) & (d <= 7.3)] = hexa("#2E2E30")
+    return _envelhecer(img, rng, 0.08, 0.08)
+
+
+def _cruz(semente, borda_cores, miolo_cores, so_um_braco=False, manchas=0.06):
+    """O X da cruz da ferrovia (RGBA): dois bracos de ~4 pixels na diagonal; a borda vermelha e o miolo branco sujo;
+    fora do X, transparente. Um pixel e' braco se a distancia ate a diagonal for ate 2,2, e borda se passar de 1,2.
+    'so_um_braco': a meia (sobra o braco "\\" e um toco do outro, junto do parafuso)."""
+    rng = np.random.default_rng(semente)
+    yy, xx = np.mgrid[0:N, 0:N]
+    cx, cy = xx + 0.5, yy + 0.5
+    d1 = np.abs(cx - cy) / np.sqrt(2)
+    d2 = np.abs(cx + cy - N) / np.sqrt(2)
+    if so_um_braco:
+        # o toco do braco "/" que quebrou: so' perto do meio, com a ponta irregular
+        perto = np.abs(cx - 8) + np.abs(cy - 8) <= 5.2 + rng.random((N, N)) * 1.2
+        d2 = np.where(perto, d2, 99.0)
+    d = np.minimum(d1, d2)
+    braco = d <= 2.2
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), miolo_cores)
+    borda = braco & (d > 1.2)
+    img[borda, :3] = paleta(normalizar(rng.random((N, N))), borda_cores)[borda]
+    img[..., 3] = np.where(braco, 255, 0)
+    img[7:9, 7:9, :3] = hexa("#4E4C4A")
+    img[7, 7, :3] = hexa("#7A7874")
+    img = _envelhecer(img, rng, manchas, 0.12)
+    img[..., 3] = np.where(braco, 255, 0)
+    return img
+
+
+def cruz_da_ferrovia():
+    return _cruz(9610, ["#8A2E27", "#963229"], ["#D2CBBB", "#C8C1B1"])
+
+
+def cruz_desbotada():
+    return _cruz(9611, ["#9C6A5E", "#A87A6C"], ["#B8B0A0", "#ACA494"], manchas=0.12)
+
+
+def cruz_meia():
+    return _cruz(9612, ["#8A2E27", "#963229"], ["#D2CBBB", "#C8C1B1"], so_um_braco=True)
+
+
+def _verso_da_cruz(frente, semente):
+    """O verso da cruz: a chapa cinza com ferrugem, o mesmo recorte espelhado (a face sul ve a textura ao contrario)."""
+    rng = np.random.default_rng(semente)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = _ferrugem(paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#6E7074", "#787A7E", "#828488"]), rng, 0.66)
+    img[..., 3] = np.fliplr(frente[..., 3])
+    return img
+
+
+def geradores_da_cancela():
+    """As entradas (mod, nome, gerador) da passagem de nivel para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    return [(m, "lanca", lanca), (m, "lanca_desbotada", lanca_desbotada), (m, "caixa_da_cancela", caixa_da_cancela),
+            (m, "sinal_fundo", sinal_fundo), (m, "sinal_lente", sinal_lente), (m, "sinal_lente_quebrada", sinal_lente_quebrada),
+            (m, "cruz_da_ferrovia", cruz_da_ferrovia), (m, "cruz_desbotada", cruz_desbotada), (m, "cruz_meia", cruz_meia),
+            (m, "cruz_verso", lambda: _verso_da_cruz(cruz_da_ferrovia(), 9613)),
+            (m, "cruz_meia_verso", lambda: _verso_da_cruz(cruz_meia(), 9614))]
 
 
 GERADORES = [
@@ -1566,6 +1731,7 @@ GERADORES = [
     ("devilsden_ruinas", "tambor_topo", tambor_topo),
 ]
 GERADORES += geradores_do_mobiliario()
+GERADORES += geradores_da_cancela()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

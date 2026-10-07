@@ -241,8 +241,9 @@ def postes():
 
 # ======================================================================================= as placas
 # a PARE sem palavra (placa_pare) e a escrita (placa_pare_escrita): o dono decide qual vai para o mundo
-# (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco
-TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus")
+# (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco. A de passagem de nivel (o losango
+# amarelo com a cancela, M4A1a) e' da SinalizacaoDaPassagem
+TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus", "passagem")
 
 
 def _haste(de_y, ate_y):

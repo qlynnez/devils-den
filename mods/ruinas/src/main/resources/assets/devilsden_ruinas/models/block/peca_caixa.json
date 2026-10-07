@@ -1,0 +1,215 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/caixa_da_cancela",
+    "caixa": "devilsden_ruinas:block/caixa_da_cancela",
+    "metal": "devilsden_ruinas:block/luminaria"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        10,
+        4
+      ],
+      "to": [
+        13,
+        18,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0.0,
+            13,
+            6
+          ],
+          "texture": "#caixa"
+        },
+        "south": {
+          "uv": [
+            3,
+            0.0,
+            13,
+            6
+          ],
+          "texture": "#caixa"
+        },
+        "west": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            6
+          ],
+          "texture": "#caixa"
+        },
+        "east": {
+          "uv": [
+            4,
+            0.0,
+            12,
+            6
+          ],
+          "texture": "#caixa"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#caixa"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        18,
+        3.5
+      ],
+      "to": [
+        13.5,
+        19,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            1.0
+          ],
+          "texture": "#caixa"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            0.0,
+            13.5,
+            1.0
+          ],
+          "texture": "#caixa"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            0.0,
+            12.5,
+            1.0
+          ],
+          "texture": "#caixa"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            0.0,
+            12.5,
+            1.0
+          ],
+          "texture": "#caixa"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            3.5,
+            13.5,
+            12.5
+          ],
+          "texture": "#caixa"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            3.5,
+            13.5,
+            12.5
+          ],
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        13.5,
+        1.5
+      ],
+      "to": [
+        9,
+        15.5,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            0.5,
+            9,
+            2.5
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            7,
+            0.5,
+            9,
+            2.5
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0.5,
+            4,
+            2.5
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            12,
+            0.5,
+            14.5,
+            2.5
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            7,
+            1.5,
+            9,
+            4
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            7,
+            12,
+            9,
+            14.5
+          ],
+          "texture": "#metal"
+        }
+      }
+    }
+  ]
+}

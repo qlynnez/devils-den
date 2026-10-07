@@ -6,16 +6,21 @@ import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
 import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.Cancela;
+import com.devilsden.ruinas.bloco.CancelaBlockEntity;
 import com.devilsden.ruinas.bloco.Cobertura;
+import com.devilsden.ruinas.bloco.CruzDaFerrovia;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
 import com.devilsden.ruinas.bloco.Forma;
 import com.devilsden.ruinas.bloco.Letreiro;
 import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.PecaDaCancela;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.Poste;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.bloco.Semaforo;
+import com.devilsden.ruinas.bloco.SinalDaFerrovia;
 import com.devilsden.ruinas.bloco.Toldo;
 import com.devilsden.ruinas.bloco.Vergalhao;
 import com.devilsden.ruinas.bloco.Viga;
@@ -33,6 +38,7 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -149,6 +155,19 @@ public final class BlocosRuinas {
 	public static final Block LUMINARIA = registrar("luminaria", new Luminaria(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.LANTERN).noOcclusion()));
 
+	// a sinalização da passagem de nível (o M4A1a): o pé da cancela (com a ficha da lança, desenhada em qualquer ângulo),
+	// o sinal das duas luzes, a cruz da ferrovia, a placa de aviso e as peças que só o desenho da cancela usa (sem item)
+	public static final Block CANCELA = registrar("cancela", new Cancela(propriedadesDoPoste()));
+	public static final Block SINAL_DA_FERROVIA = registrar("sinal_da_ferrovia", new SinalDaFerrovia(metal().mapColor(MapColor.COLOR_BLACK)
+			.strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block CRUZ_DA_FERROVIA = registrar("cruz_da_ferrovia", new CruzDaFerrovia(metal().mapColor(MapColor.QUARTZ)
+			.strength(1.5F, 6.0F).noOcclusion()));
+	public static final Block PLACA_PASSAGEM = registrar("placa_passagem", placa(MapColor.COLOR_YELLOW));
+	public static final Block PECA_DA_CANCELA = Registry.register(BuiltInRegistries.BLOCK, DevilsDenRuinas.id("peca_da_cancela"),
+			new PecaDaCancela(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(1.0F).noCollission().noOcclusion()));
+	public static final BlockEntityType<CancelaBlockEntity> TIPO_CANCELA = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
+			DevilsDenRuinas.id("cancela"), BlockEntityType.Builder.of(CancelaBlockEntity::new, CANCELA).build(null));
+
 	public static final Block FAIXA_DE_PEDESTRE = registrar("faixa_de_pedestre", new FaixaDePedestre(propriedadesDoAsfalto()));
 	public static final Block SEMAFORO = registrar("semaforo", new Semaforo(metal().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block POSTE_TORTO = registrar("poste_torto", new PosteTorto(propriedadesDoPoste()));
@@ -243,6 +262,9 @@ public final class BlocosRuinas {
 
 	/** Chamado no início do mod: carrega a classe (registrando os blocos) e põe os blocos na aba de construção. */
 	public static void iniciar() {
+		// a passagem de nível (M4A1a): a peça da cancela não tem item
+		List<Block> daPassagem = List.of(CANCELA, SINAL_DA_FERROVIA, CRUZ_DA_FERROVIA, PLACA_PASSAGEM);
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daPassagem.forEach(aba::accept));
 		List<Block> todos = List.of(ASFALTO, ASFALTO_RACHADO, ASFALTO_ARENOSO, ASFALTO_EMPOEIRADO, ASFALTO_COM_FAIXA,
 				LAJE_DE_ASFALTO, LAJE_DE_ASFALTO_RACHADO, LAJE_DE_ASFALTO_ARENOSO, LAJE_DE_ASFALTO_EMPOEIRADO,
 				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO,
