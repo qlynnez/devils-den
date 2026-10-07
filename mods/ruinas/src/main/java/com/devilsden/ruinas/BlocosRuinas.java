@@ -6,17 +6,24 @@ import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
 import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.Cobertura;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
 import com.devilsden.ruinas.bloco.Forma;
 import com.devilsden.ruinas.bloco.Letreiro;
 import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.Poste;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.bloco.Semaforo;
 import com.devilsden.ruinas.bloco.Toldo;
+import com.devilsden.ruinas.bloco.Trelica;
+import com.devilsden.ruinas.bloco.Trilho;
+import com.devilsden.ruinas.bloco.TrilhoNaCurva;
+import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
+import com.devilsden.ruinas.bloco.TrilhoSolto;
 import com.devilsden.ruinas.bloco.Vergalhao;
 import com.devilsden.ruinas.bloco.Viga;
 import com.devilsden.terra.BlocosTerra;
@@ -162,6 +169,20 @@ public final class BlocosRuinas {
 	public static final Block COBERTURA_DO_PONTO = registrar("cobertura_do_ponto", new Cobertura(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block BANCO_DO_PONTO = registrar("banco_do_ponto", new Banco(metal().strength(2.0F, 6.0F).noOcclusion()));
 
+	// A ferrovia (M4A1a; a bitola larga e o bloco único que o dono pediu em 07/10/2026): o LASTRO e o CASCALHO em camadas de
+	// 2 px, o TRILHO (o bloco dono das retas, que desenha a via inteira), o da curva e o da passagem de nível (sem item), o
+	// painel da PASSAGEM e a laje dele, o PARA-CHOQUE, o TRILHO SOLTO e o painel da TRELIÇA da ponte de aço.
+	public static final Block LASTRO = registrar("lastro", new Camadas(Camadas.propriedades(MapColor.COLOR_GRAY)));
+	public static final Block CASCALHO = registrar("cascalho", new Camadas(Camadas.propriedades(MapColor.DIRT)));
+	public static final Block TRILHO = registrar("trilho", new Trilho(Trilho.propriedades()));
+	public static final Block TRILHO_NA_CURVA = registrarSemItem("trilho_na_curva", new TrilhoNaCurva(Trilho.propriedades()));
+	public static final Block TRILHO_NA_PASSAGEM = registrarSemItem("trilho_na_passagem", new TrilhoNaPassagem(propriedadesDoAsfalto().noLootTable()));
+	public static final Block PASSAGEM = registrar("passagem", new Block(propriedadesDoConcreto(MapColor.COLOR_GRAY)));
+	public static final Block LAJE_DE_PASSAGEM = registrar("laje_de_passagem", new SlabBlock(propriedadesDoConcreto(MapColor.COLOR_GRAY)));
+	public static final Block PARA_CHOQUE = registrar("para_choque", new ParaChoque(Trilho.propriedades()));
+	public static final Block TRILHO_SOLTO = registrar("trilho_solto", new TrilhoSolto(metal().strength(2.0F, 6.0F).noLootTable().noOcclusion()));
+	public static final Block TRELICA = registrar("trelica", new Trelica(metal().strength(3.0F, 6.0F).noOcclusion()));
+
 	private BlocosRuinas() {
 	}
 
@@ -241,6 +262,12 @@ public final class BlocosRuinas {
 		return bloco;
 	}
 
+	/** O bloco que só a geração põe (as formas de curva e de passagem do trilho): sem item. */
+	private static Block registrarSemItem(String nome, Block bloco) {
+		Registry.register(BuiltInRegistries.BLOCK, DevilsDenRuinas.id(nome), bloco);
+		return bloco;
+	}
+
 	/** Chamado no início do mod: carrega a classe (registrando os blocos) e põe os blocos na aba de construção. */
 	public static void iniciar() {
 		List<Block> todos = List.of(ASFALTO, ASFALTO_RACHADO, ASFALTO_ARENOSO, ASFALTO_EMPOEIRADO, ASFALTO_COM_FAIXA,
@@ -254,6 +281,8 @@ public final class BlocosRuinas {
 				FAIXA_DE_PEDESTRE, SEMAFORO, POSTE_TORTO, POSTE_CAIDO, PLACA_PARE, PLACA_PARE_ESCRITA, PLACA_PEDESTRE, PLACA_ATENCAO,
 				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
+		List<Block> daFerrovia = List.of(LASTRO, CASCALHO, TRILHO, PASSAGEM, LAJE_DE_PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO, TRELICA);
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daFerrovia.forEach(aba::accept));
 	}
 
 	/** A laje feita do mesmo asfalto (ou null, se o bloco não tiver laje). */

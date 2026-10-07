@@ -59,6 +59,14 @@
     "devilsden_ruinas:placa_atencao",
     "devilsden_ruinas:placa_onibus",
     "devilsden_ruinas:cobertura_do_ponto",
-    "devilsden_ruinas:banco_do_ponto"
+    "devilsden_ruinas:banco_do_ponto",
+    "devilsden_ruinas:trilho",
+    "devilsden_ruinas:trilho_na_curva",
+    "devilsden_ruinas:trilho_na_passagem",
+    "devilsden_ruinas:passagem",
+    "devilsden_ruinas:laje_de_passagem",
+    "devilsden_ruinas:para_choque",
+    "devilsden_ruinas:trilho_solto",
+    "devilsden_ruinas:trelica"
   ]
 }

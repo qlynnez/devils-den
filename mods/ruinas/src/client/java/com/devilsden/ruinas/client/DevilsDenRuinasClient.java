@@ -4,6 +4,7 @@ import com.devilsden.ruinas.BlocosRuinas;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.renderer.RenderType;
 
 /**
@@ -18,5 +19,9 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.GRADE_ENFERRUJADA, BlocosRuinas.ALAMBRADO, BlocosRuinas.TOLDO_VERMELHO,
 				BlocosRuinas.TOLDO_VERDE, BlocosRuinas.TOLDO_AZUL, BlocosRuinas.BANDEIRA, BlocosRuinas.PLACA_PARE, BlocosRuinas.PLACA_PARE_ESCRITA,
 				BlocosRuinas.PLACA_PEDESTRE, BlocosRuinas.PLACA_ATENCAO, BlocosRuinas.PLACA_ONIBUS, BlocosRuinas.COBERTURA_DO_PONTO);
+		// A ferrovia (M4A1a): a treliça é recorte; o trilho, a curva, a passagem, o para-choque e o trilho solto têm os
+		// modelos feitos em código (ModelosDosTrilhos).
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.TRELICA);
+		ModelLoadingPlugin.register(new ModelosDosTrilhos());
 	}
 }

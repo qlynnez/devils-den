@@ -1,0 +1,123 @@
+package com.devilsden.ruinas.estrada;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.ruinas.estrada.FormasDoTrilho.Forma;
+import com.devilsden.ruinas.estrada.FormasDoTrilho.Tipo;
+
+/**
+ * As formas do bloco dono do trilho (M4A1a). ⚑ A lista de referência é o CONTRATO salvo nos chunks: o número da forma
+ * é a propriedade FORMA do TRILHO_NA_CURVA (global − 4) e do TRILHO_NA_PASSAGEM. Mudar a ordem troca o desenho de todo
+ * trilho já gerado. Só se acrescenta no fim (e aqui também).
+ */
+class FormasDoTrilhoTest {
+	private static final List<String> REFERENCIA = List.of(
+			"reta 0", "reta 4", "reta 8", "reta 12", "corda 1 -8", "corda 1 -4", "corda 1 0", "corda 1 4", "corda 2 -8",
+			"corda 2 0", "corda 3 -8", "corda 3 -4", "corda 3 0", "corda 3 4", "corda 5 -8", "corda 5 -4", "corda 5 0",
+			"corda 5 4", "corda 6 -8", "corda 6 0", "corda 7 -8", "corda 7 -4", "corda 7 0", "corda 7 4", "corda 9 -8",
+			"corda 9 -4", "corda 9 0", "corda 9 4", "corda 10 -8", "corda 10 0", "corda 11 -8", "corda 11 -4", "corda 11 0",
+			"corda 11 4", "corda 13 -8", "corda 13 -4", "corda 13 0", "corda 13 4", "corda 14 -8", "corda 14 0", "corda 15 -8",
+			"corda 15 -4", "corda 15 0", "corda 15 4", "dobra 0 0", "dobra 0 1", "dobra 1 0", "dobra 1 1", "dobra 2 0",
+			"dobra 2 1", "dobra 3 0", "dobra 3 1", "dobra 4 0", "dobra 4 1", "dobra 5 0", "dobra 5 1", "dobra 6 0", "dobra 6 1",
+			"dobra 7 0", "dobra 7 1", "dobra 8 0", "dobra 8 1", "dobra 9 0", "dobra 9 1", "dobra 10 0", "dobra 10 1", "dobra 11 0",
+			"dobra 11 1", "dobra 12 0", "dobra 12 1", "dobra 13 0", "dobra 13 1", "dobra 14 0", "dobra 14 1", "dobra 15 0",
+			"dobra 15 1");
+
+	@Test
+	void aOrdemDaTabelaEOContrato() {
+		List<Forma> todas = FormasDoTrilho.todas();
+		assertEquals(REFERENCIA.size(), todas.size());
+		for (int i = 0; i < todas.size(); i++) {
+			assertEquals(REFERENCIA.get(i), todas.get(i).nome(), "forma " + i);
+			assertEquals(i, todas.get(i).indice());
+		}
+	}
+
+	@Test
+	void asContas() {
+		assertEquals(4, FormasDoTrilho.RETAS);
+		assertEquals(40, FormasDoTrilho.CORDAS);
+		assertEquals(32, FormasDoTrilho.DOBRAS);
+		assertEquals(72, FormasDoTrilho.NA_CURVA);
+		assertEquals(76, FormasDoTrilho.TODAS);
+		assertEquals(4, FormasDoTrilho.todas().stream().filter(f -> f.tipo() == Tipo.RETA).count());
+		assertEquals(40, FormasDoTrilho.todas().stream().filter(f -> f.tipo() == Tipo.CORDA).count());
+		assertEquals(32, FormasDoTrilho.todas().stream().filter(f -> f.tipo() == Tipo.DOBRA).count());
+		for (int i = FormasDoTrilho.RETAS; i < FormasDoTrilho.TODAS; i++) {
+			assertEquals(i, FormasDoTrilho.global(FormasDoTrilho.naCurva(i)));
+		}
+	}
+
+	/** A junção com o Dono do Desenho: (direção, desvio, dobra, lado) devolve a forma, nas duas ordens do par da dobra. */
+	@Test
+	void aJuncaoDevolveAMesmaForma() {
+		for (Forma f : FormasDoTrilho.todas()) {
+			if (f.tipo() == Tipo.DOBRA) {
+				int outra = (f.direcao() + 1) % FormasDoTrilho.DIRECOES;
+				assertEquals(f.indice(), FormasDoTrilho.indice(f.direcao(), 0, outra, f.lado()));
+				assertEquals(f.indice(), FormasDoTrilho.indice(outra, 0, f.direcao(), f.lado()));
+			} else {
+				assertEquals(f.indice(), FormasDoTrilho.indice(f.direcao(), f.desvio(), -1, 0));
+			}
+		}
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.indice(0, 4, -1, 0));
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.indice(1, 2, -1, 0));
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.indice(2, 0, 4, 0));
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.indice(2, -8, 3, 0));
+	}
+
+	/** Todo desvio que a conta inteira do desenho dá, nas 16 direções e nos dois sentidos, tem forma. */
+	@Test
+	void todoDesvioDoDesenhoTemForma() {
+		for (int d = 0; d < FormasDoTrilho.DIRECOES; d++) {
+			for (int sentido = -1; sentido <= 1; sentido += 2) {
+				int dx = sentido * FormasDoTrilho.PASSO[d][0], dz = sentido * FormasDoTrilho.PASSO[d][1];
+				boolean emX = Math.abs(dx) >= Math.abs(dz);
+				int q = Math.max(Math.abs(dx), Math.abs(dz)), b = emX ? dz : dx;
+				assertEquals(d, FormasDoTrilho.direcao(dx, dz));
+				for (int t = 0; t <= 8 * q; t++) {
+					long num = (long) b * t;
+					long v = Math.floorDiv(2 * num + q, 2L * q);
+					int desvio = (int) (16 * (num - q * v) / q);
+					assertTrue(desvio >= -8 && desvio < 8);
+					int forma = FormasDoTrilho.indice(d, desvio, -1, 0);
+					assertEquals(desvio, FormasDoTrilho.forma(forma).desvio());
+				}
+			}
+		}
+	}
+
+	/** A dobra é da forma, não de quem anda: de A para B e de −B para −A dá a mesma; as viradas conferidas à mão. */
+	@Test
+	void aDobraNaoDependeDoSentido() {
+		for (int d = 0; d < FormasDoTrilho.DIRECOES; d++) {
+			for (int vizinha : new int[] {d + 1, d - 1}) {
+				int e = Math.floorMod(vizinha, FormasDoTrilho.DIRECOES);
+				for (int sentido = -1; sentido <= 1; sentido += 2) {
+					int ax = sentido * FormasDoTrilho.PASSO[d][0], az = sentido * FormasDoTrilho.PASSO[d][1];
+					int bx = FormasDoTrilho.PASSO[e][0], bz = FormasDoTrilho.PASSO[e][1];
+					if ((long) ax * bx + (long) az * bz < 0) {
+						bx = -bx;
+						bz = -bz;
+					}
+					int ida = FormasDoTrilho.dobra(ax, az, bx, bz), volta = FormasDoTrilho.dobra(-bx, -bz, -ax, -az);
+					assertEquals(ida, volta, "direções " + d + " e " + e);
+					assertEquals(Tipo.DOBRA, FormasDoTrilho.forma(ida).tipo());
+				}
+			}
+		}
+		// andando para o leste: virar para o sul (+z) é o par 0, lado 0; virar para o norte é o par 15, lado 0 (os
+		// braços em −u(15) = (4, −1) e em +u(16) = (−1, 0)); vindo do leste, as mesmas curvas pelo outro lado
+		assertEquals(FormasDoTrilho.dobra(0, 0), FormasDoTrilho.dobra(1, 0, 4, 1));
+		assertEquals(FormasDoTrilho.dobra(15, 0), FormasDoTrilho.dobra(1, 0, 4, -1));
+		assertEquals(FormasDoTrilho.dobra(0, 1), FormasDoTrilho.dobra(-1, 0, -4, -1));
+		assertEquals(FormasDoTrilho.dobra(15, 1), FormasDoTrilho.dobra(-1, 0, -4, 1));
+		assertEquals(FormasDoTrilho.dobra(3, 0), FormasDoTrilho.dobra(4, 3, 1, 1));
+	}
+}

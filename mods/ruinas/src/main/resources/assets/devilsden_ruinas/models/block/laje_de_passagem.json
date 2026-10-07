@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "devilsden_ruinas:block/passagem",
+    "top": "devilsden_ruinas:block/passagem",
+    "side": "devilsden_ruinas:block/passagem"
+  }
+}

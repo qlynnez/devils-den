@@ -66,5 +66,15 @@
   "block.devilsden_ruinas.placa_atencao": "Warning Sign",
   "block.devilsden_ruinas.placa_onibus": "Bus Stop Sign",
   "block.devilsden_ruinas.cobertura_do_ponto": "Bus Shelter Roof",
-  "block.devilsden_ruinas.banco_do_ponto": "Bus Shelter Bench"
+  "block.devilsden_ruinas.banco_do_ponto": "Bus Shelter Bench",
+  "block.devilsden_ruinas.lastro": "Track Ballast",
+  "block.devilsden_ruinas.cascalho": "Gravel Shoulder",
+  "block.devilsden_ruinas.trilho": "Railway Track",
+  "block.devilsden_ruinas.trilho_na_curva": "Curved Railway Track",
+  "block.devilsden_ruinas.trilho_na_passagem": "Level Crossing Track",
+  "block.devilsden_ruinas.passagem": "Level Crossing Panel",
+  "block.devilsden_ruinas.laje_de_passagem": "Level Crossing Panel Slab",
+  "block.devilsden_ruinas.para_choque": "Buffer Stop",
+  "block.devilsden_ruinas.trilho_solto": "Loose Rail",
+  "block.devilsden_ruinas.trelica": "Steel Truss Panel"
 }

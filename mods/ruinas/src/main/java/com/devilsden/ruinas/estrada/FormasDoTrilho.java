@@ -1,0 +1,250 @@
+package com.devilsden.ruinas.estrada;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * As FORMAS do bloco dono do trilho (M4A1a, a bitola larga que o dono escolheu em 07/10/2026: "Deixe o trilho com 3 blocos
+ * de largura, criando um bloco único para ele"). Conta pura, sem nada do Minecraft.
+ *
+ * Em cada passo do eixo da linha, UMA coluna (o dono) recebe o bloco do trilho, e o modelo dele desenha a via inteira
+ * (os dois trilhos, os dormentes e o lastro de cima) sobre 3 colunas (5 na diagonal). O que o modelo desenha depende só
+ * da forma do eixo dentro do dono:
+ * <ul>
+ * <li><b>a reta</b> (4): o eixo a 0°, 45°, 90° ou 135°, passando pelo meio do bloco. Vão no bloco TRILHO (o rumo);</li>
+ * <li><b>a corda</b> (40): o eixo numa das 12 direções inclinadas da família das cordas (1/4, 1/2 e 3/4 e as giradas),
+ * cruzando a linha do meio do bloco com um desvio de 0, ±4 ou −8 px no eixo menor;</li>
+ * <li><b>a dobra</b> (32): o vértice entre duas direções vizinhas, no meio do bloco: meio passo numa, meio na outra, com
+ * os trilhos em meia-esquadria (16 pares de vizinhas × 2 lados).</li>
+ * </ul>
+ * As 72 de corda e de dobra vão no bloco TRILHO_NA_CURVA (forma 0-71 = a forma global − 4); as 76 vão no
+ * TRILHO_NA_PASSAGEM (forma global).
+ *
+ * <b>⚑ A ORDEM DESTA TABELA É CONTRATO:</b> o número da forma fica salvo nos chunks. Só se acrescenta no fim; o
+ * FormasDoTrilhoTest prende a lista de referência.
+ *
+ * <b>As direções</b> (0 a 15, módulo 180°, em ordem de ângulo a partir de +x, girando para +z, ou seja, do leste para o
+ * sul): o passo primitivo {@link #PASSO}. As retas são 0 (ao longo de x), 4 ((1, 1): a linha noroeste-sudeste), 8 (ao
+ * longo de z) e 12 ((−1, 1): a linha nordeste-sudoeste).
+ *
+ * <b>O desvio</b> (px) é o do dono pela conta inteira do desenho: no passo t de uma perna de passo primitivo (q no eixo
+ * dominante, b no menor), a coluna é v = floorDiv(2·b·t + q, 2·q) (o meio arredonda para cima) e o desvio é
+ * 16·(b·t − q·v)/q, no eixo MENOR do mundo (z se a direção anda mais em x; x se anda mais em z). Dá {−8, −4, 0, 4}
+ * quando q = 4 e {−8, 0} quando q = 2, nos dois sentidos da perna.
+ *
+ * <b>O lado da dobra</b>: com u = o vetor da direção 'par' (o ângulo de 0° a 180°, a menor do par; o par 15 vai até
+ * 180°, (−1, 0)), o lado 0 é a dobra com o lado de dentro da curva (o centro dela) em +giro90(u) = (−u.z, u.x), e os
+ * braços em −u(par) e +u(par + 1); o lado 1 é o espelho, com os braços em +u(par) e −u(par + 1). Para quem anda em +x e
+ * vira para +z (para o sul), é o par 0, lado 0.
+ */
+public final class FormasDoTrilho {
+	/** Os passos primitivos das 16 direções, (dx, dz), na ordem dos índices. */
+	public static final int[][] PASSO = {{1, 0}, {4, 1}, {2, 1}, {4, 3}, {1, 1}, {3, 4}, {1, 2}, {1, 4}, {0, 1}, {-1, 4}, {-1, 2},
+			{-3, 4}, {-1, 1}, {-4, 3}, {-2, 1}, {-4, 1}};
+	public static final int DIRECOES = 16;
+	public static final int RETAS = 4;
+	public static final int CORDAS = 40;
+	public static final int DOBRAS = 32;
+	/** As formas do TRILHO_NA_CURVA (cordas e dobras). */
+	public static final int NA_CURVA = CORDAS + DOBRAS;
+	/** As formas do TRILHO_NA_PASSAGEM (todas). */
+	public static final int TODAS = RETAS + NA_CURVA;
+	/** O primeiro índice global das cordas e o das dobras. */
+	public static final int PRIMEIRA_CORDA = RETAS;
+	public static final int PRIMEIRA_DOBRA = RETAS + CORDAS;
+
+	public enum Tipo { RETA, CORDA, DOBRA }
+
+	/**
+	 * Uma forma: o índice global, o tipo, a direção (na dobra, a do 'par', a menor das duas), o desvio (px; 0 na reta e
+	 * na dobra) e o lado da dobra (0 nas outras).
+	 */
+	public record Forma(int indice, Tipo tipo, int direcao, int desvio, int lado) {
+		/** O nome curto, o mesmo da lista de referência do teste: "reta 4", "corda 1 -8", "dobra 15 1". */
+		public String nome() {
+			return switch (this.tipo) {
+				case RETA -> "reta " + this.direcao;
+				case CORDA -> "corda " + this.direcao + " " + this.desvio;
+				case DOBRA -> "dobra " + this.direcao + " " + this.lado;
+			};
+		}
+	}
+
+	private static final List<Forma> LISTA = montar();
+
+	private FormasDoTrilho() {
+	}
+
+	private static List<Forma> montar() {
+		List<Forma> l = new ArrayList<>();
+		for (int d = 0; d < DIRECOES; d += 4) {
+			l.add(new Forma(l.size(), Tipo.RETA, d, 0, 0));
+		}
+		for (int d = 0; d < DIRECOES; d++) {
+			if (d % 4 != 0) {
+				for (int desvio : desvios(d)) {
+					l.add(new Forma(l.size(), Tipo.CORDA, d, desvio, 0));
+				}
+			}
+		}
+		for (int par = 0; par < DIRECOES; par++) {
+			for (int lado = 0; lado < 2; lado++) {
+				l.add(new Forma(l.size(), Tipo.DOBRA, par, 0, lado));
+			}
+		}
+		return Collections.unmodifiableList(l);
+	}
+
+	/** Todas as formas, na ordem do contrato. */
+	public static List<Forma> todas() {
+		return LISTA;
+	}
+
+	public static Forma forma(int indice) {
+		return LISTA.get(indice);
+	}
+
+	/** O período q da direção: 1 nas retas, 2 nas de inclinação 1/2 (e giradas), 4 nas de 1/4 e 3/4. */
+	public static int periodo(int direcao) {
+		int[] p = PASSO[direcao];
+		return Math.max(Math.abs(p[0]), Math.abs(p[1]));
+	}
+
+	/** Os desvios possíveis do dono na direção, em ordem crescente (px). */
+	public static int[] desvios(int direcao) {
+		return switch (periodo(direcao)) {
+			case 1 -> new int[] {0};
+			case 2 -> new int[] {-8, 0};
+			default -> new int[] {-8, -4, 0, 4};
+		};
+	}
+
+	/** A direção (0-15) de um passo (dx, dz) qualquer da família (um múltiplo de um passo primitivo, em qualquer sentido), ou −1. */
+	public static int direcao(int dx, int dz) {
+		if (dx == 0 && dz == 0) {
+			return -1;
+		}
+		for (int d = 0; d < DIRECOES; d++) {
+			int px = PASSO[d][0], pz = PASSO[d][1];
+			if ((long) dx * pz == (long) dz * px) {
+				return d;
+			}
+		}
+		return -1;
+	}
+
+	/** O vetor unitário (x, z) da direção, com o ângulo de 0° a 180° ({@code direcao} 16 vale (−1, 0), o fim do par 15). */
+	public static double[] unitario(int direcao) {
+		int[] p = direcao == DIRECOES ? new int[] {-1, 0} : PASSO[direcao];
+		double l = Math.hypot(p[0], p[1]);
+		return new double[] {p[0] / l, p[1] / l};
+	}
+
+	public static boolean eReta(int forma) {
+		return forma >= 0 && forma < RETAS;
+	}
+
+	/** O índice no TRILHO_NA_CURVA (0-71) de uma forma global de corda ou dobra. */
+	public static int naCurva(int forma) {
+		if (forma < RETAS || forma >= TODAS) {
+			throw new IllegalArgumentException("a forma " + forma + " não é de curva");
+		}
+		return forma - RETAS;
+	}
+
+	/** A forma global de um índice do TRILHO_NA_CURVA. */
+	public static int global(int naCurva) {
+		return naCurva + RETAS;
+	}
+
+	/** A reta da direção 0, 4, 8 ou 12 (o índice global, que é também o rumo do bloco TRILHO: x, noroeste, z, nordeste). */
+	public static int reta(int direcao) {
+		if (direcao < 0 || direcao >= DIRECOES || direcao % 4 != 0) {
+			throw new IllegalArgumentException("a direção " + direcao + " não é reta");
+		}
+		return direcao / 4;
+	}
+
+	/** A corda da direção (inclinada) com o desvio dado (px). */
+	public static int corda(int direcao, int desvio) {
+		if (direcao <= 0 || direcao >= DIRECOES || direcao % 4 == 0) {
+			throw new IllegalArgumentException("a direção " + direcao + " não é de corda");
+		}
+		int i = PRIMEIRA_CORDA;
+		for (int d = 1; d < direcao; d++) {
+			if (d % 4 != 0) {
+				i += desvios(d).length;
+			}
+		}
+		int[] ds = desvios(direcao);
+		for (int k = 0; k < ds.length; k++) {
+			if (ds[k] == desvio) {
+				return i + k;
+			}
+		}
+		throw new IllegalArgumentException("o desvio " + desvio + " não existe na direção " + direcao);
+	}
+
+	/** A dobra do par (par, par + 1) com o lado dado. */
+	public static int dobra(int par, int lado) {
+		if (par < 0 || par >= DIRECOES || (lado != 0 && lado != 1)) {
+			throw new IllegalArgumentException("dobra inválida: par " + par + ", lado " + lado);
+		}
+		return PRIMEIRA_DOBRA + 2 * par + lado;
+	}
+
+	/**
+	 * ⚑ A JUNÇÃO com o desenho da rede (o Dono do Desenho: direcao, desvio, dobra, ladoDaDobra): a forma global.
+	 * Sem dobra ('dobra' < 0), é a reta (direção 0, 4, 8 ou 12, desvio 0) ou a corda (direção, desvio). Com dobra, a
+	 * 'dobra' é a outra direção do vértice (vizinha da 'direcao', ±1 módulo 16), o desvio é 0 e o lado segue a regra da
+	 * classe (o lado do centro da curva, contra o vetor da menor direção do par).
+	 */
+	public static int indice(int direcao, int desvio, int dobra, int ladoDaDobra) {
+		if (dobra < 0) {
+			if (direcao % 4 == 0) {
+				if (desvio != 0) {
+					throw new IllegalArgumentException("a reta " + direcao + " não tem desvio " + desvio);
+				}
+				return reta(direcao);
+			}
+			return corda(direcao, desvio);
+		}
+		if (desvio != 0) {
+			throw new IllegalArgumentException("o vértice da dobra fica no meio do bloco: desvio " + desvio);
+		}
+		int par;
+		if (dobra == (direcao + 1) % DIRECOES) {
+			par = direcao;
+		} else if (direcao == (dobra + 1) % DIRECOES) {
+			par = dobra;
+		} else {
+			throw new IllegalArgumentException("as direções " + direcao + " e " + dobra + " não são vizinhas");
+		}
+		return dobra(par, ladoDaDobra);
+	}
+
+	/**
+	 * A dobra de quem chega andando no passo (dx1, dz1) e sai no passo (dx2, dz2) (passos da família, em qualquer
+	 * sentido, de direções vizinhas). O lado sai da virada: para a direita de quem anda (o produto vetorial > 0, x para
+	 * leste e z para o sul) ou para a esquerda.
+	 */
+	public static int dobra(int dx1, int dz1, int dx2, int dz2) {
+		int d1 = direcao(dx1, dz1), d2 = direcao(dx2, dz2);
+		if (d1 < 0 || d2 < 0) {
+			throw new IllegalArgumentException("passo fora da família");
+		}
+		int par;
+		if (d2 == (d1 + 1) % DIRECOES) {
+			par = d1;
+		} else if (d1 == (d2 + 1) % DIRECOES) {
+			par = d2;
+		} else {
+			throw new IllegalArgumentException("as direções " + d1 + " e " + d2 + " não são vizinhas");
+		}
+		long giro = (long) dx1 * dz2 - (long) dz1 * dx2;
+		double[] u = unitario(par);
+		double ao = dx1 * u[0] + dz1 * u[1];
+		return dobra(par, Math.signum(giro) * ao > 0 ? 0 : 1);
+	}
+}

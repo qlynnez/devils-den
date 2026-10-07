@@ -1,0 +1,209 @@
+package com.devilsden.ruinas.estrada;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Caixa;
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Peca;
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Variante;
+
+/**
+ * Os modelos da ferrovia feitos em código (M4A1a): a CHAVE de cada modelo (o que ele desenha), o nome do modelo
+ * ("devilsden_ruinas:block/ferrovia/..." — não há arquivo: quem responde é o ModelosDosTrilhos do cliente), as
+ * texturas, as variantes com peso do TRILHO e a lista de todos os modelos que o jogo assa. Conta pura: o cliente só
+ * transforma as caixas em elementos, e o teste conta os modelos e os quads (a memória).
+ */
+public final class ModelosDoTrilho {
+	/** A pasta (sem arquivo) dos modelos feitos em código. */
+	public static final String PASTA = "block/ferrovia/";
+	/** O piso da passagem de nível: o asfalto lido na coluna (os quatro do bioma) ou o painel de concreto e borracha. */
+	public static final List<String> PISOS = List.of("asfalto", "rachado", "arenoso", "empoeirado", "painel");
+	private static final List<String> TEXTURA_DO_PISO = List.of("asfalto", "asfalto_rachado", "asfalto_arenoso", "asfalto_empoeirado", "passagem");
+
+	public enum Tipo { TRILHO, PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO }
+
+	/**
+	 * O que um modelo desenha. TRILHO (também o da curva): a forma global, o nível, com ou sem os trilhos, o dormente
+	 * (madeira ou concreto) e a variante. PASSAGEM: a forma, a laje (metade) e o piso. PARA_CHOQUE: o rumo (0-7), o nível
+	 * e o dormente. TRILHO_SOLTO: deitado ou erguido (o rumo vai no giro do modelo).
+	 */
+	public record Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso,
+			int rumo, boolean erguido) {
+		public static Chave trilho(int forma, int nivel, boolean trilhos, boolean madeira, Variante variante) {
+			return new Chave(Tipo.TRILHO, forma, nivel, trilhos, madeira, variante, false, 0, 0, false);
+		}
+
+		public static Chave passagem(int forma, boolean metade, int piso) {
+			return new Chave(Tipo.PASSAGEM, forma, 0, true, false, Variante.NORMAL, metade, piso, 0, false);
+		}
+
+		public static Chave paraChoque(int rumo, int nivel, boolean madeira) {
+			return new Chave(Tipo.PARA_CHOQUE, 0, nivel, true, madeira, Variante.NORMAL, false, 0, rumo, false);
+		}
+
+		public static Chave trilhoSolto(boolean erguido) {
+			return new Chave(Tipo.TRILHO_SOLTO, 0, 0, true, false, Variante.NORMAL, false, 0, 0, erguido);
+		}
+
+		/** O caminho do modelo dentro de {@link #PASTA}. */
+		public String caminho() {
+			String dormente = this.madeira ? "madeira" : "concreto";
+			return switch (this.tipo) {
+				case TRILHO -> String.format(Locale.ROOT, "trilho_f%d_n%d_%s_%s_%s", this.forma, this.nivel, this.trilhos ? "inteiro" : "dormentes",
+						dormente, this.variante.name().toLowerCase(Locale.ROOT));
+				case PASSAGEM -> String.format(Locale.ROOT, "passagem_f%d_%s_%s", this.forma, this.metade ? "meia" : "cheia", PISOS.get(this.piso));
+				case PARA_CHOQUE -> String.format(Locale.ROOT, "para_choque_r%d_n%d_%s", this.rumo, this.nivel, dormente);
+				case TRILHO_SOLTO -> "trilho_solto_" + (this.erguido ? "erguido" : "deitado");
+			};
+		}
+
+		/** As caixas que o modelo desenha (px no bloco). */
+		public List<Caixa> caixas() {
+			return switch (this.tipo) {
+				case TRILHO -> GeometriaDoTrilho.doDono(this.forma, this.nivel, this.trilhos, this.variante);
+				case PASSAGEM -> GeometriaDoTrilho.daPassagem(this.forma, this.metade);
+				case PARA_CHOQUE -> GeometriaDoTrilho.doParaChoque(this.rumo, this.nivel);
+				case TRILHO_SOLTO -> GeometriaDoTrilho.doTrilhoSolto(this.erguido);
+			};
+		}
+
+		/** As texturas (o nome em textures/block/ do mod) de cada chave de peça, e a da partícula. */
+		public Map<String, String> texturas() {
+			Map<String, String> t = new LinkedHashMap<>();
+			t.put("lastro", "lastro");
+			t.put("dormente", this.madeira ? "dormente_madeira" : "dormente_concreto");
+			t.put("trilho", "trilho");
+			t.put("piso", TEXTURA_DO_PISO.get(this.piso));
+			t.put("para_choque", "para_choque");
+			t.put("particle", switch (this.tipo) {
+				case TRILHO -> "lastro";
+				case PASSAGEM -> TEXTURA_DO_PISO.get(this.piso);
+				case PARA_CHOQUE -> "para_choque";
+				case TRILHO_SOLTO -> "trilho";
+			});
+			return t;
+		}
+	}
+
+	/** Uma variante sorteada pelo jogo (pela posição do bloco) e o peso dela. */
+	public record Peso(Chave chave, int peso) {
+	}
+
+	private static final Pattern TRILHO = Pattern.compile("trilho_f(\\d+)_n(\\d)_(inteiro|dormentes)_(madeira|concreto)_([a-z]+)");
+	private static final Pattern PASSAGEM = Pattern.compile("passagem_f(\\d+)_(cheia|meia)_([a-z]+)");
+	private static final Pattern PARA_CHOQUE = Pattern.compile("para_choque_r(\\d)_n(\\d)_(madeira|concreto)");
+	private static final Pattern TRILHO_SOLTO = Pattern.compile("trilho_solto_(deitado|erguido)");
+
+	private ModelosDoTrilho() {
+	}
+
+	/** A chave de um caminho (dentro de {@link #PASTA}), ou null se não for um modelo da ferrovia. */
+	public static Chave ler(String caminho) {
+		Matcher m = TRILHO.matcher(caminho);
+		if (m.matches()) {
+			int forma = Integer.parseInt(m.group(1));
+			Variante v = variante(m.group(5));
+			if (forma >= FormasDoTrilho.TODAS || v == null) {
+				return null;
+			}
+			return Chave.trilho(forma, Integer.parseInt(m.group(2)), m.group(3).equals("inteiro"), m.group(4).equals("madeira"), v);
+		}
+		m = PASSAGEM.matcher(caminho);
+		if (m.matches()) {
+			int forma = Integer.parseInt(m.group(1)), piso = PISOS.indexOf(m.group(3));
+			return forma >= FormasDoTrilho.TODAS || piso < 0 ? null : Chave.passagem(forma, m.group(2).equals("meia"), piso);
+		}
+		m = PARA_CHOQUE.matcher(caminho);
+		if (m.matches()) {
+			return Chave.paraChoque(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), m.group(3).equals("madeira"));
+		}
+		m = TRILHO_SOLTO.matcher(caminho);
+		if (m.matches()) {
+			return Chave.trilhoSolto(m.group(1).equals("erguido"));
+		}
+		return null;
+	}
+
+	private static Variante variante(String nome) {
+		for (Variante v : Variante.values()) {
+			if (v.name().toLowerCase(Locale.ROOT).equals(nome)) {
+				return v;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * As variantes do bloco dono, com peso (o jogo sorteia uma pela posição: o mesmo bloco não fica igual ao vizinho).
+	 * Só a reta tem o dormente podre (no concreto, trincado), o dormente que falta, a junta e o trilho flambado (proposta
+	 * do agente, trilho.md 10): madeira 62/18/10/7/3, concreto 80/8/5/5/2; sem os trilhos, só as três primeiras. A curva
+	 * fica com a normal.
+	 */
+	public static List<Peso> variantes(int forma, int nivel, boolean trilhos, boolean madeira) {
+		List<Peso> l = new ArrayList<>();
+		if (!FormasDoTrilho.eReta(forma)) {
+			l.add(new Peso(Chave.trilho(forma, nivel, trilhos, madeira, Variante.NORMAL), 1));
+			return l;
+		}
+		int[] pesos = madeira ? new int[] {62, 18, 10, 7, 3} : new int[] {80, 8, 5, 5, 2};
+		for (Variante v : Variante.values()) {
+			if (!trilhos && (v == Variante.JUNTA || v == Variante.FLAMBADO)) {
+				continue;
+			}
+			l.add(new Peso(Chave.trilho(forma, nivel, trilhos, madeira, v), pesos[v.ordinal()]));
+		}
+		return l;
+	}
+
+	/** A chave da textura de cada peça (o "#nome" das faces). */
+	public static String texturaDa(Peca peca) {
+		return switch (peca) {
+			case LASTRO -> "lastro";
+			case DORMENTE, DORMENTE_PODRE -> "dormente";
+			case TRILHO, TALA, TRILHO_EMBUTIDO, SULCO -> "trilho";
+			case PISO -> "piso";
+			case POSTE, VIGA -> "para_choque";
+		};
+	}
+
+	/**
+	 * Todos os modelos que o jogo carrega dos blocos da ferrovia feitos em código: as retas com as variantes, as 72
+	 * formas de curva, as 760 de passagem, os 128 para-choques e os 2 trilhos soltos (que o jogo assa uma vez por rumo).
+	 */
+	public static List<Chave> todas() {
+		List<Chave> l = new ArrayList<>();
+		for (int nivel = 0; nivel < GeometriaDoTrilho.NIVEIS; nivel++) {
+			for (int forma = 0; forma < FormasDoTrilho.TODAS; forma++) {
+				for (boolean madeira : new boolean[] {true, false}) {
+					for (boolean trilhos : FormasDoTrilho.eReta(forma) ? new boolean[] {true, false} : new boolean[] {true}) {
+						for (Peso p : variantes(forma, nivel, trilhos, madeira)) {
+							l.add(p.chave());
+						}
+					}
+				}
+			}
+		}
+		for (int forma = 0; forma < FormasDoTrilho.TODAS; forma++) {
+			for (boolean metade : new boolean[] {false, true}) {
+				for (int piso = 0; piso < PISOS.size(); piso++) {
+					l.add(Chave.passagem(forma, metade, piso));
+				}
+			}
+		}
+		for (int rumo = 0; rumo < 8; rumo++) {
+			for (int nivel = 0; nivel < GeometriaDoTrilho.NIVEIS; nivel++) {
+				for (boolean madeira : new boolean[] {true, false}) {
+					l.add(Chave.paraChoque(rumo, nivel, madeira));
+				}
+			}
+		}
+		l.add(Chave.trilhoSolto(false));
+		l.add(Chave.trilhoSolto(true));
+		return l;
+	}
+}

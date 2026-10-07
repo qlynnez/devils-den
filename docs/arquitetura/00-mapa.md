@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -14,7 +14,8 @@ Comece aqui:
 - "como o mundo do Devils Den é gerado?" → [[06-o-chao-do-mundo]];
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
 - "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
-- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]].
+- "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
+- "como é o trilho em blocos, e como a ferrovia é desenhada?" → [[10-a-ferrovia]].
 
 | documento | responde |
 |---|---|
@@ -27,6 +28,7 @@ Comece aqui:
 | [[07-a-atmosfera]] | o mod Atmosfera: a neblina da manhã, as cinzas e os sons, a chuva ácida, os eventos (tempestades, raios secos, terremoto, grande erupção) e o comando /clima |
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
+| [[10-a-ferrovia]] | a ferrovia (M4A1a, no mod Ruínas): o trilho de bitola larga em blocos (o bloco dono que desenha a via inteira, as 76 formas de reta, corda e dobra, a altura de 2 em 2 px), os modelos feitos em código, as texturas, a passagem de nível, o para-choque, a treliça e a vitrine |
 
 ## Estado em 06/10/2026
 
