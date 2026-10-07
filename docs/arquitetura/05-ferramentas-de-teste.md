@@ -334,7 +334,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     trens e os maquinários (a regra do dono), o pórtico, os lotes por tipo, as pilhas e os contêineres, as docas, as vias
     livres, as ruas e se a rua da cidade chega; para cada estação, o tipo, os lotes, as ruas e a altura; os totais (trens
     e maquinários por galpão, estações por tipo) e o custo. Desde a parte 2 do M4A1b, também o que o mod Carros pôs em cada
-    lugar ("postos": os trens e as máquinas, os veículos, as cenas e se conferem com a planta) e os totais dos postos.
+    lugar ("postos": os trens e as máquinas, os veículos, as cenas e se conferem com a planta) e os totais dos postos. Desde a
+    terraplenagem do terminal (07/10/2026), também por que cada fila parou (`fins_das_filas`: cota, reta, desnivel ou
+    nao_aberto), o nível do núcleo (`nivel_da_terraplenagem`, H − 1) e as medidas do chão cru da planta (`medidas_do_chao`), e
+    nos totais os terminais sem galpão e os fins das filas. É a contagem de referência: os testes rodam num chão de mentira.
 - Os trens e as máquinas no lugar (desde o M4A1b, parte 2, em TrensNaFerrovia; ver [[09-os-carros]] e [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs trem (qualquer composição), parado (no pátio, com locomotiva),
     vagao_solto (no pátio, sem locomotiva), descarrilado (na garganta do pátio), sanfona, na_linha (parado nos trilhos da linha),

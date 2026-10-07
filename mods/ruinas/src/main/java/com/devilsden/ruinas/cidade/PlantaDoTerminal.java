@@ -2,7 +2,9 @@ package com.devilsden.ruinas.cidade;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
@@ -26,9 +28,16 @@ import com.devilsden.ruinas.povoado.Terminais.Terminal;
  * - A FILA de cada lado de carga, de s = −18 até no máximo o fim da reta da via de carga, CONTÍNUA (o lote seguinte começa
  *   onde o anterior acaba): ARMAZEM (28 a 60 ao longo) e PATIO_DE_CARGA (8 a 20; em 25%, o grande, de 24 a 36), o primeiro
  *   sorteado (55% o armazém), às vezes dois armazéns seguidos (25%), nunca dois pátios. A fila para na cota (o porte da
- *   metrópole, Terminais.cota; os lados na ordem do nível 1), no fim da reta, ou no PRIMEIRO lote cujo chão cru (os quatro
- *   cantos e o meio) passa de DESNIVEL do piso: ali acaba a rua de carga também. O último lote nunca é um pátio de carga
- *   curto; depois da cota, 50% mais um pátio (a fila nem sempre acaba num armazém).
+ *   metrópole, Terminais.cota; os lados na ordem do nível 1), no fim da reta, ou no PRIMEIRO lote cujo chão cru passa de
+ *   DESNIVEL_MAXIMO do chão do terminal (H − 1) em alguma das medidas que o cercam: ali acaba a rua de carga também. O
+ *   último lote nunca é um pátio de carga curto; depois da cota, 50% mais um pátio (a fila nem sempre acaba num armazém).
+ *   O porquê de cada fila parar fica em fim(i) (Fim).
+ * - A TERRAPLENAGEM (07/10/2026: no jogo, a regra antiga, o chão cru a ±4 do piso, deixava 12 de 19 terminais sem galpão): o
+ *   NÚCLEO (os lotes, a rua de carga, a testa, a rua J→K, até a via de carga) fica num nível só, nivel() = H − 1 (o topo do
+ *   chão no topo do lastro, debaixo do piso dos lotes e no nível do asfalto das ruas), e fora dele o talude volta ao chão
+ *   cru (estrada/TerraplenagemDoTerminal, a conta; estrada/ChaoDoTerminal, o mundo). Aqui só a geometria: nucleo(),
+ *   distanciaAoNucleo e podeTalude (o pátio e o lado sem carga ficam com a obra do trilho). As medidas do chão cru são
+ *   guardadas (medidasDoChao(): o custo da primeira visita).
  * - Os lotes têm o piso em H (o topo do lastro do pátio: o piso do armazém no H + 1, o cais em H + 1,5, a altura do piso do
  *   vagão), a frente para a rua de carga e o fundo no cais (a 2 colunas do eixo da via de carga: o vagão de meia largura até
  *   1,5 passa). O estado de 0,3 a 0,9 (10% quase inteiros); o armazém de concreto (70%) ou de tijolo.
@@ -59,8 +68,26 @@ public final class PlantaDoTerminal implements Planta {
 	static final double FIM_COM_PATIO = 0.5;
 	/** O pátio de carga mais curto que isto não fica no fim da fila (a sobra). */
 	static final int CURTO = 12;
-	/** O chão cru dos cantos e do meio do lote fica a até isto do bloco debaixo do piso (o critério do posto). */
+	/**
+	 * O chão cru dos cantos e do meio do lote fica a até isto do bloco debaixo do piso (o critério do posto). É a regra da estação
+	 * (PlantaDaEstacao) e era a do terminal até 07/10/2026 (Regra.CHAO_CRU, que só a medida usa).
+	 */
 	public static final int DESNIVEL = 4;
+	/**
+	 * A TERRAPLENAGEM aceita o lote se o chão cru, em cada medida que o cerca, fica a até isto do chão do terminal (H − 1): mais,
+	 * e a fila acaba ali (o desnível de verdade, um morro ou um vale que a obra não cobre). Proposta do agente (07/10/2026),
+	 * medida no PlantaDoTerminalTest com o chão de relevo calibrado pelo jogo: com 24, 9 de 145 terminais (6%) ficam sem galpão,
+	 * todos no desnível; na calibração (3 mundos), 16 deixava 18%, 20 deixava 13% e 28, 4%.
+	 */
+	public static final int DESNIVEL_MAXIMO = 24;
+	/** As medidas do chão cru de cada lado: uma linha a cada PASSO_DA_MEDIDA de s, a partir da rua da testa (s = −24). */
+	static final int PASSO_DA_MEDIDA = 16;
+	/** O núcleo da terraplenagem começa em s = NUCLEO_DE (a borda de fora da rua J→K, de meia largura 4,5). */
+	public static final int NUCLEO_DE = Terminais.RUA_DA_TESTA - 5;
+	/** E vai até NUCLEO_ALEM depois do eixo da rua de carga (a borda dela, 4,5) e do fim dela (o L, 2 depois do último lote). */
+	static final int NUCLEO_ALEM = 5;
+	/** Na frente, o núcleo cobre de t = −MEIO_DA_FRENTE a +MEIO_DA_FRENTE pelo menos (a ponta da rua J→K em J). */
+	static final int MEIO_DA_FRENTE = 5;
 	static final double CHANCE_PORTICO = 0.6;
 	/** A testa: o escritório (40%, de 12 a 16 ao longo de t), o estacionamento (60%) ou o pátio de carga. */
 	static final double CHANCE_ESCRITORIO = 0.4;
@@ -86,6 +113,24 @@ public final class PlantaDoTerminal implements Planta {
 	public static final long[][] CANAIS = {{SAL_LOTES, C_PRIMEIRO}, {SAL_LOTES, C_SEGUINTE}, {SAL_LOTES, C_COMPRIMENTO}, {SAL_LOTES, C_GRANDE},
 			{SAL_LOTES, C_ESTILO}, {SAL_LOTES, C_ESTADO}, {SAL_LOTES, C_TESTA}, {SAL_LOTES, C_EXPLOSAO}, {SAL_LOTES, C_PORTICO}, {SAL_LOTES, C_FIM},
 			{SAL_PROPORCAO, C_TRENS}, {SAL_PROPORCAO, C_MAQUINAS}};
+
+	/** Por que a fila de um lado parou. */
+	public enum Fim {
+		/** A cota cheia (o porte da metrópole). */
+		COTA,
+		/** O fim da reta da via de carga (sFim): o próximo lote não cabe. */
+		RETA,
+		/** O desnível de verdade: o chão cru do próximo lote passa de DESNIVEL_MAXIMO (ou de DESNIVEL, na regra antiga). */
+		DESNIVEL,
+		/** O lado nem começou: a cota já estava cheia pelos lados de antes. */
+		NAO_ABERTO
+	}
+
+	/** Como a planta decide se um lote cabe: a terraplenagem (o jogo) ou o chão cru a ±DESNIVEL (a regra antiga; só a medida). */
+	enum Regra {
+		TERRAPLENAGEM,
+		CHAO_CRU
+	}
 
 	/**
 	 * A DOCA de um armazém: o lado de carga, o deque do cais ({x0, z0, x1, z1} do mundo, o topo em 'topoDoDeque', H + 1,5) e o
@@ -126,14 +171,22 @@ public final class PlantaDoTerminal implements Planta {
 	private final List<ViaLivre> vias = new ArrayList<>();
 	/** Os lotes da fila de cada lado de carga, na ordem (o índice é o da lista de lados do terminal). */
 	private final List<List<Predio>> filas = new ArrayList<>();
+	/** Por que cada fila parou (o índice é o da lista de lados). */
+	private final List<Fim> fins = new ArrayList<>();
+	/** O núcleo da terraplenagem: retângulos do mundo {x0, z0, x1, z1} (o terminal é cardinal: o retângulo de (s, t) é do mundo). */
+	private final List<int[]> nucleo = new ArrayList<>();
+	/** As medidas do chão cru, guardadas pela coluna (a planta é feita numa thread só). */
+	private final Map<Long, Integer> chaoCru = new HashMap<>();
+	private final Regra regra;
 	private Povoado noJ;
 	private int galpoes;
 	private int trens;
 	private int maquinas;
 	private Predio portico;
 
-	private PlantaDoTerminal(Terminal terminal) {
+	private PlantaDoTerminal(Terminal terminal, Regra regra) {
 		this.terminal = terminal;
+		this.regra = regra;
 	}
 
 	public Terminal terminal() {
@@ -211,9 +264,65 @@ public final class PlantaDoTerminal implements Planta {
 		return this.terminal.altura();
 	}
 
-	/** A planta do terminal (o do pátio final: Ferrovias.terminal). */
+	/** Por que a fila do lado de índice i parou. */
+	public Fim fim(int i) {
+		return this.fins.get(i);
+	}
+
+	/** O nível da terraplenagem: o y do bloco do topo do chão no núcleo (H − 1: debaixo do piso dos lotes, no nível das ruas). */
+	public int nivel() {
+		return this.terminal.altura() - 1;
+	}
+
+	/** O núcleo da terraplenagem: retângulos do mundo {x0, z0, x1, z1}, inclusivos (vazio se nenhuma fila tem lote). */
+	public List<int[]> nucleo() {
+		List<int[]> saida = new ArrayList<>();
+		this.nucleo.forEach(r -> saida.add(r.clone()));
+		return saida;
+	}
+
+	/** Quantas vezes a planta mediu o chão cru (o custo da primeira visita; cada medida, ~2 ms no jogo). */
+	public int medidasDoChao() {
+		return this.chaoCru.size();
+	}
+
+	/** A distância (blocos) da coluna (x, z) ao núcleo da terraplenagem: 0 dentro dele; infinita sem núcleo. */
+	public double distanciaAoNucleo(int x, int z) {
+		double menor = Double.POSITIVE_INFINITY;
+		for (int[] r : this.nucleo) {
+			int dx = Math.max(0, Math.max(r[0] - x, x - r[2]));
+			int dz = Math.max(0, Math.max(r[1] - z, z - r[3]));
+			menor = Math.min(menor, Math.hypot(dx, dz));
+		}
+		return menor;
+	}
+
+	/**
+	 * A coluna (x, z) pode receber o talude da terraplenagem? Na frente dos para-choques (s < 0), sim; do lado do pátio (s ≥ 0),
+	 * só num lado de carga com fila, do cais para fora: o corpo do pátio e o lado sem carga ficam com a obra do trilho.
+	 */
+	public boolean podeTalude(int x, int z) {
+		int[] st = this.terminal.local(x, z);
+		if (st[0] < 0) {
+			return true;
+		}
+		for (int i = 0; i < this.filas.size(); i++) {
+			Lado l = this.terminal.lados().get(i);
+			if (!this.filas.get(i).isEmpty() && l.sigma() * st[1] >= l.tCais()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** A planta do terminal (o do pátio final: Ferrovias.terminal), com a terraplenagem. */
 	public static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g) {
-		PlantaDoTerminal planta = new PlantaDoTerminal(t);
+		return de(t, pv, g, Regra.TERRAPLENAGEM);
+	}
+
+	/** A planta com a regra dada (a CHAO_CRU é a de antes de 07/10/2026: só o PlantaDoTerminalTest a pede, para comparar). */
+	static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g, Regra regra) {
+		PlantaDoTerminal planta = new PlantaDoTerminal(t, regra);
 		long sl = Povoados.mistura(t.semente() ^ SAL_LOTES);
 		int h = t.altura();
 		// 1. as filas, lado a lado, até a cota
@@ -222,16 +331,19 @@ public final class PlantaDoTerminal implements Planta {
 			List<Predio> fila = new ArrayList<>();
 			if (planta.galpoes < t.cota()) {
 				planta.galpoes += planta.encher(t, l, i, fila, t.cota() - planta.galpoes, pv, g, sl);
+			} else {
+				planta.fins.add(Fim.NAO_ABERTO);
 			}
 			planta.filas.add(fila);
 		}
-		// 2. as ruas e a testa (só se alguma fila tem lote)
+		// 2. as ruas e a testa (só se alguma fila tem lote), e o núcleo da terraplenagem
 		boolean temFila = false;
 		for (List<Predio> f : planta.filas) {
 			temFila |= !f.isEmpty();
 		}
 		if (temFila) {
 			planta.ruasETesta(t, pv, g, sl);
+			planta.nucleo(t);
 		}
 		// 3. a proporção do dono (por lugar) e o pórtico (depois de G: o pátio que vira pórtico não muda G)
 		long sp = Povoados.mistura(t.semente() ^ SAL_PROPORCAO);
@@ -270,6 +382,7 @@ public final class PlantaDoTerminal implements Planta {
 		int feitos = 0;
 		boolean armazem = pv.dado(sl, l.sigma(), C_PRIMEIRO) < PRIMEIRO_ARMAZEM;
 		boolean depoisDaCota = false;
+		Fim fim = Fim.RETA;
 		for (int k = 0; k < 64; k++) {
 			long sk = Povoados.mistura(sl ^ (l.sigma() * 7919L + k * 104729L));
 			int comprimento = armazem ? ARMAZEM_DE + (int) (pv.dado(sk, 0, C_COMPRIMENTO) * ARMAZEM_SORTEIO)
@@ -281,11 +394,13 @@ public final class PlantaDoTerminal implements Planta {
 				if (armazem && l.sFim() - s + 1 >= ARMAZEM_DE) {
 					s1 = l.sFim();
 				} else {
+					fim = Fim.RETA;
 					break;
 				}
 			}
 			int[] r = t.retangulo(s, s1, l.t(l.tCais()), l.t(l.tCais() + l.fundura() - 1));
-			if (!plano(g, r, h)) {
+			if (!this.cabe(t, l, s, s1, r, g)) {
+				fim = Fim.DESNIVEL;
 				break;
 			}
 			double estado = pv.dado(sk, 0, C_ESTADO) < 0.1 ? 0.9 + 0.07 * pv.dado(sk, 1, C_ESTADO) : 0.3 + 0.6 * pv.dado(sk, 2, C_ESTADO);
@@ -310,6 +425,8 @@ public final class PlantaDoTerminal implements Planta {
 			}
 			armazem = !armazem || pv.dado(sk, 0, C_SEGUINTE) < DOIS_ARMAZENS;
 		}
+		// a cota cheia vale mesmo que o pátio de depois dela não caiba
+		this.fins.add(feitos >= falta ? Fim.COTA : fim);
 		// o último lote nunca é um pátio de carga curto (a sobra de fila)
 		while (!fila.isEmpty()) {
 			Predio ultimo = fila.get(fila.size() - 1);
@@ -329,7 +446,66 @@ public final class PlantaDoTerminal implements Planta {
 		return Math.abs(b[0] - a[0]) + 1;
 	}
 
-	/** O lote cabe no chão cru: os quatro cantos e o meio a até DESNIVEL do bloco debaixo do piso. */
+	/**
+	 * O lote [s0, s1] do lado l (o retângulo r no mundo) cabe? Na TERRAPLENAGEM, o chão cru fica a até DESNIVEL_MAXIMO do chão do
+	 * terminal (H − 1) nas medidas que cercam o lote: as linhas de s da grade de PASSO_DA_MEDIDA (a partir da rua da testa) de
+	 * antes do começo até depois do fim, cada uma em três t (o cais, o meio do lote e o eixo da rua de carga). A grade é a mesma
+	 * para os lotes vizinhos (as medidas são guardadas: um lado de 300 blocos custa ~60). Na regra antiga (CHAO_CRU), os quatro
+	 * cantos e o meio a até DESNIVEL (plano).
+	 */
+	private boolean cabe(Terminal t, Lado l, int s0, int s1, int[] r, Greide g) {
+		int nivel = t.altura() - 1;
+		if (this.regra == Regra.CHAO_CRU) {
+			return this.ate(g, cincoPontos(r), nivel, DESNIVEL);
+		}
+		int k0 = Math.floorDiv(s0 - Terminais.RUA_DA_TESTA, PASSO_DA_MEDIDA);
+		int k1 = -Math.floorDiv(-(s1 - Terminais.RUA_DA_TESTA), PASSO_DA_MEDIDA);
+		int[] ts = {l.tCais(), l.tCais() + l.fundura() / 2, l.tRua()};
+		for (int k = k0; k <= k1; k++) {
+			int s = Terminais.RUA_DA_TESTA + k * PASSO_DA_MEDIDA;
+			for (int tt : ts) {
+				int[] b = t.bloco(s, l.t(tt));
+				if (Math.abs(this.chao(g, b[0], b[1]) - nivel) > DESNIVEL_MAXIMO) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** O lote da testa (o retângulo r) cabe: os quatro cantos e o meio a até o desnível da regra (DESNIVEL_MAXIMO ou DESNIVEL). */
+	private boolean cabeNaTesta(int[] r, int piso, Greide g) {
+		return this.ate(g, cincoPontos(r), piso - 1, this.regra == Regra.CHAO_CRU ? DESNIVEL : DESNIVEL_MAXIMO);
+	}
+
+	/** O meio e os quatro cantos do retângulo {x0, z0, x1, z1}. */
+	private static int[][] cincoPontos(int[] r) {
+		return new int[][] {{(r[0] + r[2]) / 2, (r[1] + r[3]) / 2}, {r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}};
+	}
+
+	/** Todos os pontos com o chão cru a até 'desnivel' de 'nivel'? (as medidas guardadas) */
+	private boolean ate(Greide g, int[][] pontos, int nivel, int desnivel) {
+		for (int[] c : pontos) {
+			if (Math.abs(this.chao(g, c[0], c[1]) - nivel) > desnivel) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** O chão cru em (x, z), medido uma vez por planta. */
+	private int chao(Greide g, int x, int z) {
+		long chave = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+		Integer guardado = this.chaoCru.get(chave);
+		if (guardado != null) {
+			return guardado;
+		}
+		int y = g.chaoEm(x, z);
+		this.chaoCru.put(chave, y);
+		return y;
+	}
+
+	/** O lote cabe no chão cru: os quatro cantos e o meio a até DESNIVEL do bloco debaixo do piso (a regra da estação). */
 	static boolean plano(Greide g, int[] r, int piso) {
 		for (int[] c : new int[][] {{(r[0] + r[2]) / 2, (r[1] + r[3]) / 2}, {r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
 			if (Math.abs(g.chaoEm(c[0], c[1]) - (piso - 1)) > DESNIVEL) {
@@ -388,7 +564,7 @@ public final class PlantaDoTerminal implements Planta {
 			int e1 = noComeco ? ta + largura - 1 : tb;
 			int[] r = t.retangulo(Terminais.TESTA_DE, Terminais.TESTA_ATE, e0, e1);
 			long se = Povoados.mistura(sl ^ 0x5C2170L);
-			if (plano(g, r, h)) {
+			if (this.cabeNaTesta(r, h, g)) {
 				this.predios.add(new Predio(Tipo.SOBRADO, r[0], r[1], r[2], r[3], 2 + (int) (pv.dado(se, 0, C_TESTA) * 2), h,
 						pv.dado(se, 1, C_TESTA) < 0.5 ? Estilo.REBOCO : Estilo.TIJOLO, frente, 0.3 + 0.5 * pv.dado(se, 2, C_TESTA), se));
 			}
@@ -401,11 +577,33 @@ public final class PlantaDoTerminal implements Planta {
 		if (tb - ta + 1 >= 12) {
 			int[] r = t.retangulo(Terminais.TESTA_DE, Terminais.TESTA_ATE, ta, tb);
 			long st = Povoados.mistura(sl ^ 0x7E57AL);
-			if (plano(g, r, h)) {
+			if (this.cabeNaTesta(r, h, g)) {
 				boolean estacionamento = pv.dado(st, 0, C_TESTA) < CHANCE_ESTACIONAMENTO;
 				this.predios.add(new Predio(estacionamento ? Tipo.ESTACIONAMENTO : Tipo.PATIO_DE_CARGA, r[0], r[1], r[2], r[3], 0, h, Estilo.CONCRETO,
 						frente, 0.3 + 0.6 * pv.dado(st, 1, C_TESTA), st));
 			}
+		}
+	}
+
+	/**
+	 * O NÚCLEO da terraplenagem (depois das filas e das ruas): a frente (de s = NUCLEO_DE até antes dos para-choques, de um lado
+	 * do pátio ao outro: a testa, a rua J→K e a ponta dela em J) e, em cada lado com fila, do cais até NUCLEO_ALEM além do eixo
+	 * da rua de carga, de s = NUCLEO_DE até NUCLEO_ALEM depois do fim dela (L). As colunas do trilho (o cais e a seguinte são o
+	 * ombro e a berma da via de carga) ficam com o trilho: quem as pula é a TerraplenagemDoTerminal.
+	 */
+	private void nucleo(Terminal t) {
+		this.nucleo.add(t.retangulo(NUCLEO_DE, -1, Math.min(t.testaDe(), -MEIO_DA_FRENTE), Math.max(t.testaAte(), MEIO_DA_FRENTE)));
+		for (int i = 0; i < t.lados().size(); i++) {
+			List<Predio> fila = this.filas.get(i);
+			if (fila.isEmpty()) {
+				continue;
+			}
+			Lado l = t.lados().get(i);
+			int sFila = Terminais.TESTA_DE;
+			for (Predio p : fila) {
+				sFila = Math.max(sFila, Math.max(t.local(p.x0(), p.z0())[0], t.local(p.x1(), p.z1())[0]));
+			}
+			this.nucleo.add(t.retangulo(NUCLEO_DE, sFila + 2 + NUCLEO_ALEM, l.t(l.tCais()), l.t(l.tRua() + NUCLEO_ALEM)));
 		}
 	}
 

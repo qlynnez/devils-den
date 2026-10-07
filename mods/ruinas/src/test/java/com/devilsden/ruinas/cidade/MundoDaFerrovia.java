@@ -6,6 +6,7 @@ import java.util.function.IntBinaryOperator;
 
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho;
+import com.devilsden.ruinas.estrada.RelevoDeMentira;
 import com.devilsden.ruinas.povoado.Estacoes;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -71,6 +72,15 @@ final class MundoDaFerrovia {
 		return chao(x, z) + (int) Math.round(40 * Math.sin(x / 400.0 + 1.3));
 	}
 
+	/**
+	 * O chão de RELEVO (07/10/2026, a terraplenagem do terminal): as oitavas, a rugosidade e os picos do RelevoDeMentira,
+	 * calibrados pelo desvio do chão cru nos aeroportos do jogo e pelos terminais do jogo com a regra antiga. É o chão das medidas
+	 * do terminal (o PlantaDoTerminalTest); o ondulado (chao) enganava: quase todo lote cabia no chão cru.
+	 */
+	static int relevo(int x, int z) {
+		return RelevoDeMentira.chao(x, z);
+	}
+
 	/** As metrópoles dos quadrados de 0 a 'celulas' − 1. */
 	List<Povoado> metropoles(int celulas) {
 		List<Povoado> saida = new ArrayList<>();
@@ -103,6 +113,12 @@ final class MundoDaFerrovia {
 	PlantaDoTerminal terminal(Povoado m) {
 		Terminais.Terminal t = this.ferrovias.terminal(m);
 		return t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide);
+	}
+
+	/** A planta do terminal de m com a regra dada (a CHAO_CRU é a de antes da terraplenagem), ou null. */
+	PlantaDoTerminal terminal(Povoado m, PlantaDoTerminal.Regra regra) {
+		Terminais.Terminal t = this.ferrovias.terminal(m);
+		return t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide, regra);
 	}
 
 	/** A planta da vila (como o Rodovias.planta). */

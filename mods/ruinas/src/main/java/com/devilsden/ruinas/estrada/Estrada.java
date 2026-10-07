@@ -58,7 +58,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * uma árvore morta a cada 12), 4 de asfalto de cada lado e 2 de calçada; postes a cada 24. As
  * larguras de cada via estão em Povoados.Via.
  * Antes das estradas, na metrópole, o chão aplainado (Terraplenagem, M3c3); a rodovia que chega nela
- * termina na primeira rua (Rodovias.faixaConstruida). Depois das estradas, o mesmo chunk recebe os
+ * termina na primeira rua (Rodovias.faixaConstruida). Depois dele, o chão do aeroporto (ChaoDoAeroporto, M4A1d) e o do
+ * terminal de carga (ChaoDoTerminal, 07/10/2026: o núcleo em H − 1 e o talude). Depois das estradas, o mesmo chunk recebe os
  * trilhos (Trilhos, M4A1a: a via, as obras e a passagem de nível; antes dos postes, que pulam o trilho), os
  * prédios das vilas e das ruínas (Construcao), o mobiliário das ruas (Sinalizacao, Mobiliario: os
  * semáforos, as faixas de pedestre, as placas e os pontos de ônibus) e o metrô (ObrasDoMetro, M4A1c).
@@ -114,11 +115,14 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		int x0 = chunk.getMinBlockX();
 		int z0 = chunk.getMinBlockZ();
 		Rodovias rodovias = Rodovias.de(level.getLevel());
-		// na metrópole, antes de tudo, o chão aplainado (M3c3); no aeroporto (M4A1d), o chão em H, o pavimento e as crateras
-		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
-		fez = ChaoDoAeroporto.aplainar(level, x0, z0, rodovias) || fez;
+		// as colunas das rodovias e das ruas (conta pura, antes de qualquer bloco: o chão do terminal desvia delas)
 		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
 		Coluna[] colunas = trechos.isEmpty() ? null : colunas(rodovias, trechos, x0, z0);
+		// na metrópole, antes de tudo, o chão aplainado (M3c3); no aeroporto (M4A1d), o chão em H, o pavimento e as crateras; no
+		// terminal de carga (M4A1b, 07/10/2026), o núcleo em H − 1 e o talude de volta ao chão cru
+		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
+		fez = ChaoDoAeroporto.aplainar(level, x0, z0, rodovias) || fez;
+		fez = ChaoDoTerminal.aplainar(level, x0, z0, rodovias, colunas) || fez;
 		if (colunas != null) {
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
