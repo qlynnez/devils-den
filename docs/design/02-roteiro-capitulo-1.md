@@ -488,8 +488,12 @@ cada um com fotos:
   do M4b. As cinco decisões do dono (07/10/2026; o plano em `estudos/m4a1/plano-m4a1a.md`): o trilho de 3
   blocos de largura num bloco próprio; a linha termina num pátio fora da cidade, em ~3 de cada 10
   metrópoles; o metrô só nas maiores; os galpões só no pátio da borda da metrópole; a lança da cancela
-  desenhada em qualquer ângulo. **Situação (07/10/2026): o M4A1a em andamento** (a conta da malha e do
-  perfil, os blocos do trilho e a cancela). O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
+  desenhada em qualquer ângulo. **Situação (07/10/2026): o M4A1a feito e visto no jogo** (as fotos em
+  `fotos/m4a1a/`; como funciona em [[../arquitetura/10-a-ferrovia]]): a malha com um pátio por metrópole com trem
+  (~3 a cada 10), as linhas e os ramais, o trilho de 3 blocos sobre o lastro, as obras (aterro, corte, viaduto,
+  treliça, túnel, pontilhão), o estrago (trilho arrancado, vão caído, boca entulhada) e as passagens de nível com a
+  cancela. Os números são proposta do agente. Em seguida: o M4A1b (os galpões no pátio, as estações nas vilas, os
+  trens e o maquinário), o M4A1c (o metrô) e o M4A1d (os aeroportos). O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
   - **onde mora cada coisa:** a ferrovia, o metrô, o aeroporto e o mobiliário das ruas entram no mapa
     do mod Ruínas, como a rodovia, porque a planta das vilas, dos postos e das ruínas soltas precisa
     saber por onde passa a linha (os lotes não podem cair nos trilhos); os trens (e, no M4A2, os

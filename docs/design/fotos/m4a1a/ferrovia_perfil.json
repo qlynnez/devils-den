@@ -1,0 +1,58 @@
+{
+  "centro": {
+    "x": -2720,
+    "z": -4573
+  },
+  "raio": 6000,
+  "km": {
+    "patio": 1.1,
+    "linha": 14.7,
+    "ramal": 0.0
+  },
+  "obras_porcento": {
+    "leito": 95.9,
+    "tunel": 1.2,
+    "viaduto": 2.8
+  },
+  "tuneis": 1,
+  "tuneis_por_km": 0.07,
+  "viadutos": 4,
+  "passagens": {
+    "nivel": 4,
+    "por_cima": 0,
+    "por_baixo": 0,
+    "cortada": 0
+  },
+  "subida_maxima": 0.025,
+  "custo_antes": "3841 medidas do chão em 8230 ms (2.143 ms cada)",
+  "custo_depois": "3841 medidas do chão em 8230 ms (2.143 ms cada)",
+  "tempo_ms": 0,
+  "trilhos": [
+    {
+      "papel": "linha",
+      "semente": -2798972477842078432,
+      "de": [
+        -16469,
+        -7267
+      ],
+      "ate": [
+        -3215,
+        -8151
+      ],
+      "km": 14.73,
+      "altura": [
+        55.5,
+        83.2
+      ],
+      "obras_km": {
+        "leito": 14.129000000000001,
+        "viaduto": 0.41500000000000004,
+        "tunel": 0.182
+      },
+      "tuneis": 1,
+      "passagens": {
+        "nivel": 4
+      }
+    }
+  ]
+}

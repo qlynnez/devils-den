@@ -1,0 +1,52 @@
+# M4A1a, as fotos que a rodada m4a1a-ferrovia deixou mal enquadradas (proposta do agente, 07/10/2026): a boca do túnel
+# vista de fora (a câmera caiu no morro, em cima dela), a passagem de nível de perto (a lança e o mastro), uma treliça de
+# pé (a primeira tinha caído inteira), o pátio rente ao chão e o para-choque de lado. Mesmo mundo (teste_m4h).
+mundo teste_m4h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd ferrovia ir tunel 0 ao_longo 18 3
+sincronizar 4000
+esperar 300
+foto m4a1a_tunel_b
+comando dd ferrovia ir tunel 0 lado 14 5
+sincronizar 3000
+esperar 300
+foto m4a1a_tunel_c
+comando dd ferrovia ir passagem 0 diagonal 8 2
+sincronizar 4000
+esperar 300
+foto m4a1a_passagem_perto
+comando dd ferrovia ir passagem 2 diagonal 12 4
+sincronizar 4000
+esperar 300
+foto m4a1a_passagem_c
+comando dd ferrovia ir passagem 3 diagonal 12 4
+sincronizar 4000
+esperar 300
+foto m4a1a_passagem_d
+comando dd ferrovia ir trelica 1 lado 26 6
+sincronizar 5000
+esperar 300
+foto m4a1a_trelica_b
+comando dd ferrovia ir viaduto 1 lado 30 6
+sincronizar 4000
+esperar 300
+foto m4a1a_viaduto_b
+comando dd ferrovia ir patio 0 lado 18 3
+sincronizar 4000
+esperar 300
+foto m4a1a_patio_rente
+comando dd ferrovia ir para_choque 0 lado 7 2
+sincronizar 3000
+esperar 300
+foto m4a1a_para_choque_b
+comando dd ferrovia ir curva 0 ao_longo 16 4
+sincronizar 4000
+esperar 300
+foto m4a1a_curva_b
+sair
