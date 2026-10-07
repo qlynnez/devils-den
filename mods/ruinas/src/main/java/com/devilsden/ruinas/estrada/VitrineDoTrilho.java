@@ -125,7 +125,7 @@ public final class VitrineDoTrilho {
 	 * - as FORMAS: as 76 (a forma i na coluna i % 10 e na linha i / 10 do painel), num painel por nível (0, 3 e 7, de oeste
 	 *   para leste) e por dormente (madeira ao norte, concreto ao sul), a cada {@link #PASSO} blocos;
 	 * - os EXTRAS (z ≥ 88): as 76 formas da passagem (o piso i % 5, a laje nas dezenas ímpares de 5), os para-choques nos 8
-	 *   rumos (nível 0 de madeira e 3 de concreto), os trilhos soltos nos 8 rumos (deitados e erguidos), duas paredes de
+	 *   rumos (nível 0 de madeira e 3 de concreto), os trilhos soltos nos 16 rumos (deitados e erguidos), duas paredes de
 	 *   treliça (a Warren de 10 × 5, em x e em z) e as três peças dela soltas, nos dois eixos;
 	 * - os TRECHOS (x ≥ 160): a reta em x e em z, as duas diagonais, a virada de R = 48, a agulha e a rampa de 2 em 2 px.
 	 */
@@ -145,6 +145,8 @@ public final class VitrineDoTrilho {
 		for (int r = 0; r < 8; r++) {
 			l.add(new Lugar(48 + r * PASSO, 0, 88, Tipo.PARA_CHOQUE, 0, 0, true, true, 0, false, r, false, false, 0));
 			l.add(new Lugar(48 + r * PASSO, 0, 92, Tipo.PARA_CHOQUE, 0, 3, true, false, 0, false, r, false, false, 0));
+		}
+		for (int r = 0; r < GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO; r++) {
 			l.add(new Lugar(48 + r * PASSO, 0, 100, Tipo.TRILHO_SOLTO, 0, 0, true, false, 0, false, r, false, false, 0));
 			l.add(new Lugar(48 + r * PASSO, 0, 104, Tipo.TRILHO_SOLTO, 0, 0, true, false, 0, false, r, true, false, 0));
 		}

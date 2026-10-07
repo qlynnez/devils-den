@@ -36,7 +36,11 @@ import java.util.List;
  * <b>O lado da dobra</b>: com u = o vetor da direção 'par' (o ângulo de 0° a 180°, a menor do par; o par 15 vai até
  * 180°, (−1, 0)), o lado 0 é a dobra com o lado de dentro da curva (o centro dela) em +giro90(u) = (−u.z, u.x), e os
  * braços em −u(par) e +u(par + 1); o lado 1 é o espelho, com os braços em +u(par) e −u(par + 1). Para quem anda em +x e
- * vira para +z (para o sul), é o par 0, lado 0.
+ * vira para +z (para o sul), é o par 0, lado 0. ⚠ O lado é da FORMA, não de quem anda: NÃO é a direita (0) e a
+ * esquerda (1) de quem vira. A mesma curva andada nos dois sentidos vira para a direita num e para a esquerda no outro
+ * e tem um lado só ((1, 0) → (4, 1) vira à direita, (−4, −1) → (−1, 0) vira à esquerda: as duas são o par 0, lado 0).
+ * Quem tem os passos usa {@link #ladoDaDobra} ou {@link #dobra(int, int, int, int)} (⛑ 07/10/2026, a revisão da rodada
+ * 1b: o Desenho da rede, feito em outro worktree, mandaria o lado natural e metade das dobras sairia espelhada).
  */
 public final class FormasDoTrilho {
 	/** Os passos primitivos das 16 direções, (dx, dz), na ordem dos índices. */
@@ -197,8 +201,9 @@ public final class FormasDoTrilho {
 	/**
 	 * ⚑ A JUNÇÃO com o desenho da rede (o Dono do Desenho: direcao, desvio, dobra, ladoDaDobra): a forma global.
 	 * Sem dobra ('dobra' < 0), é a reta (direção 0, 4, 8 ou 12, desvio 0) ou a corda (direção, desvio). Com dobra, a
-	 * 'dobra' é a outra direção do vértice (vizinha da 'direcao', ±1 módulo 16), o desvio é 0 e o lado segue a regra da
-	 * classe (o lado do centro da curva, contra o vetor da menor direção do par).
+	 * 'dobra' é a outra direção do vértice (vizinha da 'direcao', ±1 módulo 16), o desvio é 0 e o 'ladoDaDobra' é o de
+	 * {@link #ladoDaDobra}(passo de quem chega, passo de quem sai). ⚠ NÃO é a direita ou a esquerda de quem anda (ver a
+	 * classe): o 0 e o 1 trocados espelham a dobra, e os trilhos não emendam.
 	 */
 	public static int indice(int direcao, int desvio, int dobra, int ladoDaDobra) {
 		if (dobra < 0) {
@@ -213,38 +218,48 @@ public final class FormasDoTrilho {
 		if (desvio != 0) {
 			throw new IllegalArgumentException("o vértice da dobra fica no meio do bloco: desvio " + desvio);
 		}
-		int par;
-		if (dobra == (direcao + 1) % DIRECOES) {
-			par = direcao;
-		} else if (direcao == (dobra + 1) % DIRECOES) {
-			par = dobra;
-		} else {
-			throw new IllegalArgumentException("as direções " + direcao + " e " + dobra + " não são vizinhas");
+		return dobra(par(direcao, dobra), ladoDaDobra);
+	}
+
+	/** O 'par' (a menor, em ângulo, das duas direções vizinhas d1 e d2; o par 15 é o de 15 com 0). */
+	private static int par(int d1, int d2) {
+		if (d1 >= 0 && d2 == (d1 + 1) % DIRECOES) {
+			return d1;
 		}
-		return dobra(par, ladoDaDobra);
+		if (d2 >= 0 && d1 == (d2 + 1) % DIRECOES) {
+			return d2;
+		}
+		throw new IllegalArgumentException("as direções " + d1 + " e " + d2 + " não são vizinhas");
+	}
+
+	/**
+	 * ⚑ O LADO DA DOBRA (0 ou 1) de quem chega andando no passo (dx1, dz1) e sai no passo (dx2, dz2) (passos da família,
+	 * em qualquer sentido, de direções vizinhas, virando 22,5°): o que o Desenho da rede põe no 'ladoDaDobra' do Dono.
+	 * ⚠ NÃO é a direita ou a esquerda de quem anda: é o lado do centro da curva contra o vetor u da menor direção do par
+	 * (o 0 com o centro em +giro90(u), a regra da classe). Andar a mesma curva ao contrário dá o mesmo lado.
+	 */
+	public static int ladoDaDobra(int dx1, int dz1, int dx2, int dz2) {
+		int d1 = direcao(dx1, dz1), d2 = direcao(dx2, dz2);
+		if (d1 < 0 || d2 < 0) {
+			throw new IllegalArgumentException("passo fora da família: (" + dx1 + ", " + dz1 + ") ou (" + dx2 + ", " + dz2 + ")");
+		}
+		if ((long) dx1 * dx2 + (long) dz1 * dz2 <= 0) {
+			throw new IllegalArgumentException("de (" + dx1 + ", " + dz1 + ") para (" + dx2 + ", " + dz2 + ") não é uma virada de 22,5°");
+		}
+		int par = par(d1, d2);
+		// o giro de quem anda (> 0: para a direita, com x para o leste e z para o sul) vezes o sentido dele contra u(par)
+		long giro = (long) dx1 * dz2 - (long) dz1 * dx2;
+		double[] u = unitario(par);
+		double ao = dx1 * u[0] + dz1 * u[1];
+		return Math.signum(giro) * ao > 0 ? 0 : 1;
 	}
 
 	/**
 	 * A dobra de quem chega andando no passo (dx1, dz1) e sai no passo (dx2, dz2) (passos da família, em qualquer
-	 * sentido, de direções vizinhas). O lado sai da virada: para a direita de quem anda (o produto vetorial > 0, x para
-	 * leste e z para o sul) ou para a esquerda.
+	 * sentido, de direções vizinhas): o par das duas direções e o {@link #ladoDaDobra}.
 	 */
 	public static int dobra(int dx1, int dz1, int dx2, int dz2) {
-		int d1 = direcao(dx1, dz1), d2 = direcao(dx2, dz2);
-		if (d1 < 0 || d2 < 0) {
-			throw new IllegalArgumentException("passo fora da família");
-		}
-		int par;
-		if (d2 == (d1 + 1) % DIRECOES) {
-			par = d1;
-		} else if (d1 == (d2 + 1) % DIRECOES) {
-			par = d2;
-		} else {
-			throw new IllegalArgumentException("as direções " + d1 + " e " + d2 + " não são vizinhas");
-		}
-		long giro = (long) dx1 * dz2 - (long) dz1 * dx2;
-		double[] u = unitario(par);
-		double ao = dx1 * u[0] + dz1 * u[1];
-		return dobra(par, Math.signum(giro) * ao > 0 ? 0 : 1);
+		int lado = ladoDaDobra(dx1, dz1, dx2, dz2);
+		return dobra(par(direcao(dx1, dz1), direcao(dx2, dz2)), lado);
 	}
 }

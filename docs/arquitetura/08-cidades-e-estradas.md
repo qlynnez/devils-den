@@ -712,4 +712,4 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram
   fora) e pelas fotos (`/dd ir_predio TIPO 0 quina ...`).
 
-Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[06-o-chao-do-mundo]] · [[07-a-atmosfera]] · [[09-os-carros]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

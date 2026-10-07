@@ -55,6 +55,12 @@ public final class GeometriaDoTrilho {
 	public static final double TRILHO_SOLTO = 28;
 	public static final double INCLINACAO_DO_ERGUIDO = 22.5;
 	/**
+	 * Os rumos do trilho solto: 16, de 22,5 em 22,5° na volta inteira. O erguido não é simétrico (a ponta levantada vai
+	 * para o rumo): com 8 em meia volta, todo trilho encostado do mundo apontaria para o mesmo lado da bússola (⛑ 07/10/2026,
+	 * a revisão da rodada 1b; nada-com-cara-de-padrao).
+	 */
+	public static final int RUMOS_DO_TRILHO_SOLTO = 16;
+	/**
 	 * Acima deste vão (px) entre os dormentes dos dois lados do vértice da dobra, entra um dormente no meio dele (proposta
 	 * do agente: o passo normal vai de 7,5 a 10 px; só as dobras com a diagonal passam disto, com 12,5).
 	 */
@@ -365,7 +371,7 @@ public final class GeometriaDoTrilho {
 
 	/**
 	 * As caixas do PARA_CHOQUE de rumo r: a via chega de −u e acaba no bloco. Os dormentes e os trilhos do passo (os
-	 * trilhos até atrás dos postes), os dois postes sobre os trilhos e a viga atravessada na frente deles, na altura do
+	 * trilhos até o meio dos postes), os dois postes sobre os trilhos e a viga atravessada na frente deles, na altura do
 	 * engate (acima do boleto). 'u' aponta para onde o trem pararia.
 	 */
 	public static List<Caixa> doParaChoque(int rumo, int nivel) {
@@ -380,12 +386,14 @@ public final class GeometriaDoTrilho {
 		Pedaco p = new Pedaco(8 - h * u[0], 8 - h * u[1], 8 + h * u[0], 8 + h * u[1], 2 * h, dormentesPorPasso(direcao), 0, 1);
 		dormentes(s, List.of(p), base, Variante.NORMAL);
 		double topo = base + DORMENTE_ALTO;
-		double fim = POSTE_LADO / 2 + POSTE_LADO;
+		// o poste vai de 2 a 6 px ao longo de u (o meio em c, logo atrás da viga); o trilho acaba no MEIO dele: a ponta do
+		// trilho no fundo do poste (u = 6) brigava com a face de trás dele (⛑ 07/10/2026, a revisão da rodada 1b)
+		double c = POSTE_LADO / 2 + POSTE_LADO / 2;
+		double fim = c;
 		for (int lado = -1; lado <= 1; lado += 2) {
 			double o = lado * MEIA_BITOLA;
 			double[] a = {8 - h * u[0] + o * nx, 8 - h * u[1] + o * nz}, b = {8 + fim * u[0] + o * nx, 8 + fim * u[1] + o * nz};
 			s.add(entre(a, b, topo, TRILHO_LARGO, TRILHO_ALTO, Peca.TRILHO));
-			double c = POSTE_LADO / 2 + POSTE_LADO / 2;
 			s.add(new Caixa(8 + c * u[0] + o * nx, topo, 8 + c * u[1] + o * nz, u[0], u[1], POSTE_LADO, POSTE_LADO, POSTE_ALTO, Peca.POSTE));
 		}
 		s.add(new Caixa(8, topo + POSTE_ALTO - VIGA_ALTA, 8, nx, nz, 2 * MEIO_DORMENTE, POSTE_LADO, VIGA_ALTA, Peca.VIGA));
@@ -406,7 +414,10 @@ public final class GeometriaDoTrilho {
 		return List.of(new Caixa(inicio + TRILHO_SOLTO / 2, 0, 8, 1, 0, TRILHO_SOLTO, TRILHO_LARGO, TRILHO_ALTO, Peca.TRILHO, INCLINACAO_DO_ERGUIDO));
 	}
 
-	/** O giro (graus, a convenção de {@link #anguloDoJogo}) do trilho solto de rumo k: k·22,5° a partir de +x, girando para +z. */
+	/**
+	 * O giro (graus, a convenção de {@link #anguloDoJogo}) do trilho solto de rumo k (0 a 15): k·22,5° a partir de +x,
+	 * girando para +z, na volta inteira. O +x do modelo (a ponta levantada do erguido) vai para (cos, sen) desse ângulo.
+	 */
 	public static float rumoDoTrilhoSolto(int rumo) {
 		double a = Math.toRadians(22.5 * rumo);
 		return anguloDoJogo(Math.cos(a), Math.sin(a));

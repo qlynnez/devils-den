@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -165,7 +167,7 @@ class GeometriaDoTrilhoTest {
 		assertTrue(conferidas > 10000);
 	}
 
-	/** O desenho passa no máximo 1,4 bloco para fora do bloco dono, em todo modelo (o trilho solto, nos 8 giros). */
+	/** O desenho passa no máximo 1,4 bloco para fora do bloco dono, em todo modelo (o trilho solto, nos 16 giros). */
 	@Test
 	void oAlcanceDoDesenho() {
 		double pior = 0;
@@ -196,13 +198,71 @@ class GeometriaDoTrilhoTest {
 			for (double y : new double[] {c.y0(), c.y0() + c.altura()}) {
 				for (double z : new double[] {c.cz() - c.largura() / 2, c.cz() + c.largura() / 2}) {
 					double xi = x0 + (x - x0) * Math.cos(i) - (y - c.y0()) * Math.sin(i);
-					for (int rumo = 0; rumo < 8; rumo++) {
+					for (int rumo = 0; rumo < GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO; rumo++) {
 						l.add(GeometriaDoTrilho.girarComoOJogo(xi, z, 8, 8, GeometriaDoTrilho.rumoDoTrilhoSolto(rumo)));
 					}
 				}
 			}
 		}
 		return l;
+	}
+
+	/**
+	 * O trilho solto aponta para a bússola toda (⛑ 07/10/2026, a revisão da rodada 1b): a ponta levantada do erguido (o +x
+	 * do modelo, girado pela conta do jogo) vai para k·22,5° nos 16 rumos, e a do rumo k + 8 é a oposta da do k. Com 8
+	 * rumos em meia volta, todo trilho encostado apontava para o sul.
+	 */
+	@Test
+	void oTrilhoSoltoApontaParaTodosOsLados() {
+		int n = GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO, norte = 0, sul = 0;
+		assertEquals(16, n);
+		for (int rumo = 0; rumo < n; rumo++) {
+			double[] ponta = GeometriaDoTrilho.girarComoOJogo(1, 0, 0, 0, GeometriaDoTrilho.rumoDoTrilhoSolto(rumo));
+			double a = Math.toRadians(22.5 * rumo);
+			assertEquals(Math.cos(a), ponta[0], 1e-6, "rumo " + rumo);
+			assertEquals(Math.sin(a), ponta[1], 1e-6, "rumo " + rumo);
+			double[] oposta = GeometriaDoTrilho.girarComoOJogo(1, 0, 0, 0, GeometriaDoTrilho.rumoDoTrilhoSolto((rumo + n / 2) % n));
+			assertEquals(-ponta[0], oposta[0], 1e-6, "rumo " + rumo);
+			assertEquals(-ponta[1], oposta[1], 1e-6, "rumo " + rumo);
+			norte += ponta[1] < -1e-6 ? 1 : 0;
+			sul += ponta[1] > 1e-6 ? 1 : 0;
+		}
+		assertEquals(7, norte);
+		assertEquals(7, sul);
+	}
+
+	/**
+	 * No para-choque, a ponta de cada trilho fica dentro de um poste (⛑ 07/10/2026, a revisão da rodada 1b: com a ponta no
+	 * fundo do poste, a face dela e a de trás do poste ficavam no mesmo plano e brigavam), nos 8 rumos.
+	 */
+	@Test
+	void oTrilhoDoParaChoqueAcabaDentroDoPoste() {
+		for (int rumo = 0; rumo < 8; rumo++) {
+			List<Caixa> caixas = GeometriaDoTrilho.doParaChoque(rumo, 0);
+			List<Caixa> postes = caixas.stream().filter(c -> c.peca() == Peca.POSTE).toList();
+			List<Caixa> trilhos = caixas.stream().filter(c -> c.peca() == Peca.TRILHO).toList();
+			assertEquals(2, trilhos.size());
+			for (Caixa t : trilhos) {
+				double[] p = t.pontas()[1];
+				boolean dentro = false;
+				for (Caixa q : postes) {
+					double dx = p[0] - q.cx(), dz = p[1] - q.cz();
+					double ao = dx * q.ux() + dz * q.uz(), atraves = -dx * q.uz() + dz * q.ux();
+					dentro |= Math.abs(ao) < q.comprimento() / 2 - 0.5 && Math.abs(atraves) + t.largura() / 2 < q.largura() / 2 - 1e-9
+							&& t.y0() + t.altura() < q.y0() + q.altura();
+				}
+				assertTrue(dentro, "rumo " + rumo);
+			}
+		}
+	}
+
+	/** A vitrine não põe duas peças no mesmo bloco. */
+	@Test
+	void aVitrineNaoEmpilha() {
+		Set<String> ocupados = new HashSet<>();
+		for (VitrineDoTrilho.Lugar l : VitrineDoTrilho.lugares()) {
+			assertTrue(ocupados.add(l.x() + " " + l.dy() + " " + l.z()), "duas peças em " + l);
+		}
 	}
 
 	/** O passo dos dormentes ao longo da via: o vizinho mais perto de cada um fica entre 6 e 10,5 px, em todo trecho de prova. */
@@ -284,7 +344,7 @@ class GeometriaDoTrilhoTest {
 		long quads = 0, assados = 0;
 		int[] porTipo = new int[ModelosDoTrilho.Tipo.values().length];
 		for (Chave k : todas) {
-			int vezes = k.tipo() == ModelosDoTrilho.Tipo.TRILHO_SOLTO ? 8 : 1;
+			int vezes = k.tipo() == ModelosDoTrilho.Tipo.TRILHO_SOLTO ? GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO : 1;
 			assados += vezes;
 			porTipo[k.tipo().ordinal()] += vezes;
 			for (Caixa c : k.caixas()) {
@@ -292,7 +352,7 @@ class GeometriaDoTrilhoTest {
 			}
 		}
 		assertEquals(512 + 1152 + 760 + 128 + 2, todas.size());
-		assertEquals(2568, assados);
+		assertEquals(2584, assados);
 		double mb = (quads * 176.0 + assados * 400.0) / (1024 * 1024);
 		System.out.printf("[medida] modelos assados da ferrovia: %d (trilho e curva %d, passagem %d, para-choque %d, trilho solto %d); %d quads"
 				+ " (%.1f por modelo); memória estimada %.1f MB%n", assados, porTipo[0], porTipo[1], porTipo[2], porTipo[3], quads,

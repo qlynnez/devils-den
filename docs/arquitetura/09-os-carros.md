@@ -284,4 +284,4 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 - **O M4b (abrir e procurar o loot) e o M4c (a sucata)** entram no bloco do meio (o clique e o
   quebrar) e na ficha (o que já foi aberto).
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

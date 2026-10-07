@@ -241,6 +241,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   asfalto). O log diz quantos pontos fora dos lotes e das ruas ficaram com o chão diferente do
   aplainado. ⛑ 06/10/2026: mostrou que os degraus de terra ao lado de uma avenida eram a subida do
   morro, e não erro do aplainamento.
+- Os comandos da ferrovia (desde o M4A1a, em ComandosFerrovia; ver [[10-a-ferrovia]]):
+  - `/dd ferrovia vitrine`: põe todos os blocos da ferrovia numa grade a leste e ao sul de quem chamou,
+    sobre um chão de cascalho, para a foto: as 76 formas do bloco dono nos níveis 0, 3 e 7, de madeira e
+    de concreto; a passagem de nível; os para-choques; os trilhos soltos; a treliça; e os trechos (as
+    retas, as diagonais, a virada, a agulha e a rampa). ⚠ Escreve no mundo de teste (limpa o ar acima).
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
@@ -286,4 +291,4 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   roteiro ou as cores? Ajuste o teste junto.
 - **Mapa de raio grande demora:** raio 512 dá 4.096 chunks, cerca de 1 min no mundo comum.
 
-Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[04-os-mods-do-pack]] · [[10-a-ferrovia]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]]

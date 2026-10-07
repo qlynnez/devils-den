@@ -20,8 +20,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A TRELICA (M4A1a): o painel de aço da parede da ponte treliçada (a Warren), 2 px de espessura no meio do bloco, com a
  * barra diagonal de canto a canto (a textura de recorte: o resto é vão). "axis" é o eixo da parede; PECA é a barra que
- * SOBE (de baixo à esquerda para cima à direita, olhando de +z ou de +x), a que DESCE e a CRUZ (as duas). Em fila, as
- * diagonais emendam de bloco a bloco.
+ * SOBE, a que DESCE e a CRUZ (as duas). A convenção vale pelo MUNDO: a SOBE sobe para +x no eixo x e para +z no eixo z
+ * (o blockstate gira o modelo y = 90, que leva +x para +z); a DESCE, o contrário. Quem olha a parede do eixo x de +z, ou
+ * a do eixo z de −x, vê a SOBE subir para a direita (⛑ 07/10/2026, a revisão da rodada 1b: "olhando de +x" estava
+ * errado, de +x ela sobe para a esquerda). Em fila, as diagonais emendam de bloco a bloco: a Warren põe a SOBE onde a
+ * altura cresce com a coordenada da parede.
  */
 public class Trelica extends Block {
 	public enum PecaDaTrelica implements StringRepresentable {

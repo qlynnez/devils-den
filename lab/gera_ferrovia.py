@@ -9,7 +9,9 @@ As texturas saem de lab/gera_texturas.py ("a ferrovia"); a geometria do trilho, 
 - O lastro e o cascalho sao como a neve (o snow_height do jogo, mas firmes): "camadas" de 1 a 8, cada uma 2 px; a 8 e' o
   bloco cheio. O item mostra o bloco cheio.
 - A trelica e' um painel de 1 px no meio do bloco, ao longo de x; o eixo z gira o modelo 90 graus. A face de tras le a
-  textura espelhada, para a barra subir para o mesmo lado do mundo nas duas faces.
+  textura espelhada, para a barra subir para o mesmo lado do mundo nas duas faces. A convencao e' pelo MUNDO: a "sobe"
+  sobe para +x no eixo x e para +z no eixo z (o y = 90 leva +x para +z); vista de +z (eixo x) ou de -x (eixo z), sobe
+  para a direita.
 - O trilho, a curva, a passagem de nivel, o para-choque e o trilho solto nao tem blockstate em JSON: quem resolve e' o
   BlockStateResolver do ModelosDosTrilhos. O trilho e o para-choque nao soltam nada (a sucata e' o M4c): sem loot.
 - A conferencia do fim reprova o estado sem chave, o modelo citado que nao existe e a textura que nao existe.

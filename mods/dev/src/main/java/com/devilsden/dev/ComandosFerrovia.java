@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * </pre>
  * A vitrine (VitrineDoTrilho.lugares, a conta de onde vai cada um): as 76 formas do bloco dono nos níveis 0, 3 e 7, de
  * madeira e de concreto (seis painéis de 10 × 8, a forma i na coluna i % 10 e na linha i / 10); a passagem de nível nas 76
- * formas e nos 5 pisos; os para-choques e os trilhos soltos nos 8 rumos; as paredes de treliça; e os trechos (a reta, as
+ * formas e nos 5 pisos; os para-choques nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; e os trechos (a reta, as
  * diagonais, a virada de R = 48, a agulha e a rampa de 2 em 2 px). O chão vira cascalho e o ar acima é limpo; cada dono
  * ganha o lastro nas 8 vizinhas (no mesmo nível) e o bloco cheio embaixo. Não gera terreno: é só para olhar.
  */

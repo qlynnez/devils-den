@@ -108,14 +108,20 @@ public class Trilho extends Block {
 	}
 
 	/**
-	 * O estado do bloco dono de uma forma global (FormasDoTrilho): a reta no TRILHO, a corda e a dobra no TRILHO_NA_CURVA
-	 * (onde o trilho arrancado não fica: na curva sobra só o lastro, quem chama decide).
+	 * O estado do bloco dono de uma forma global (FormasDoTrilho): a reta no TRILHO, a corda e a dobra no TRILHO_NA_CURVA.
+	 * ⚠ O trilho arrancado ('trilhos' falso) só existe na reta: na curva sobra só o lastro (trilho.md 10), e o
+	 * TRILHO_NA_CURVA não tem estado sem trilhos. Pedir a curva sem trilhos lança IllegalArgumentException: quem chama põe
+	 * o LASTRO no nível em vez do dono (Camadas; no nível 0, nada: basta o bloco cheio de baixo) (⛑ 07/10/2026, a revisão
+	 * da rodada 1b: antes, a curva arrancada saía com os trilhos, sem aviso).
 	 */
 	public static BlockState estado(int forma, int nivel, boolean trilhos, boolean madeira) {
 		Dormente d = madeira ? Dormente.MADEIRA : Dormente.CONCRETO;
 		if (FormasDoTrilho.eReta(forma)) {
 			return BlocosRuinas.TRILHO.defaultBlockState().setValue(RUMO, Rumo.values()[forma]).setValue(NIVEL, nivel)
 					.setValue(ESTADO, trilhos ? Estado.INTEIRO : Estado.SO_DORMENTES).setValue(DORMENTE, d);
+		}
+		if (!trilhos) {
+			throw new IllegalArgumentException("a forma " + forma + " é de curva: arrancada, sobra só o lastro (não há TRILHO_NA_CURVA sem trilhos)");
 		}
 		return BlocosRuinas.TRILHO_NA_CURVA.defaultBlockState().setValue(TrilhoNaCurva.FORMA, FormasDoTrilho.naCurva(forma))
 				.setValue(NIVEL, nivel).setValue(DORMENTE, d);

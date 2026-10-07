@@ -31,7 +31,7 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 | quais são os blocos, os estados, a colisão? | a tabela "Os blocos" |
 | de onde vêm as texturas e os JSON? | `lab/gera_texturas.py` ("a ferrovia") e `lab/gera_ferrovia.py` |
 | como ver tudo sem gerar mundo? | o /dd ferrovia vitrine (no jogo) e o PreviaDoTrilhoTest (a vista de cima, sem jogo) |
-| como a rede escolhe a forma de cada dono? | a junção: `FormasDoTrilho.indice(...)`, na seção "As formas" |
+| como a rede escolhe a forma de cada dono? | a junção: `FormasDoTrilho.indice(...)` com o lado de `FormasDoTrilho.ladoDaDobra(...)`, na seção "As formas" |
 
 ## Como funciona
 
@@ -75,10 +75,17 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 - **O lado da dobra:** com u = o vetor da menor direção do par (de 0° a 180°; o par 15 vai até 180°), o lado 0 tem o
   centro da curva em +giro90(u) = (−u.z, u.x); o lado 1 é o espelho. Para quem anda para o leste e vira para o sul, é o
   par 0, lado 0. A dobra não depende do sentido de quem anda (o teste confere as 64 viradas nos dois sentidos).
+- **⚠ O lado da dobra NÃO é a direita ou a esquerda de quem anda.** A mesma curva andada nos dois sentidos vira para a
+  direita num e para a esquerda no outro, e tem um lado só: (1, 0) → (4, 1) vira à direita, (−4, −1) → (−1, 0) vira à
+  esquerda, e as duas são o par 0, lado 0. Das 32 viradas para a direita, só 16 caem no lado 0: mandar o lado
+  "natural" espelharia metade das dobras (os braços para o lado errado, os trilhos sem emendar). O lado sai de
+  `FormasDoTrilho.ladoDaDobra(...)`, com o passo de quem chega e o de quem sai; o FormasDoTrilhoTest confere as 64 viradas pela
+  geometria (os braços da forma apontam para de onde se vem e para onde se vai). (⛑ 07/10/2026, a revisão da rodada 1b.)
 - **⚑ A junção com a rede** (rodada 2): o Dono do desenho da rede dá a direção, o desvio, a dobra (a outra direção do
-  vértice, ou −1) e o lado; `FormasDoTrilho.indice(...)` devolve a forma, e `Trilho.estado(...)` o bloco (a reta no
-  TRILHO, o resto no TRILHO_NA_CURVA). Quem tem os passos de quem chega e de quem sai usa `FormasDoTrilho.dobra(...)`,
-  que acha o par e o lado sozinho.
+  vértice, ou −1) e o lado, **calculado por `FormasDoTrilho.ladoDaDobra(...)`**; `FormasDoTrilho.indice(...)` devolve a
+  forma, e `Trilho.estado(...)` o bloco (a reta no TRILHO, o resto no TRILHO_NA_CURVA). Quem tem os passos de quem
+  chega e de quem sai pode chamar direto `FormasDoTrilho.dobra(...)`, que acha o par e o lado sozinho. Na curva não há
+  trilho arrancado: `Trilho.estado(...)` de uma curva sem trilhos lança erro, e quem chama põe só o lastro.
 
 ### Os dormentes e os trilhos no dono
 - **Os dormentes:** o padrão de cada passo inteiro, (j + 0,5)/n do passo, contínuo de dono a dono: 2 por passo (a cada
@@ -103,10 +110,16 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 | `trilho` | Trilho | rumo (x, noroeste, z, nordeste) × nivel 0-7 × estado (inteiro, so_dormentes) × dormente (madeira, concreto): 128 | a caixa do lastro (nenhuma no nível 0); o contorno até o topo do trilho | sim, picareta (o rumo pelo olhar); nada |
 | `trilho_na_curva` | TrilhoNaCurva | forma 0-71 × nivel × dormente: 1.152 | como o trilho | sem item; nada |
 | `trilho_na_passagem` | TrilhoNaPassagem | forma 0-75 × metade × piso (asfalto, rachado, arenoso, empoeirado, painel): 760 | o bloco cheio, ou a laje | sem item; nada |
-| `passagem`, `laje_de_passagem` | Block, SlabBlock | 1 e 3 | cheio, laje | sim, picareta; ele mesmo |
+| `passagem`, `laje_de_passagem` | Block, SlabBlock | 1 e 6 (a laje: type × waterlogged) | cheio, laje | sim, picareta; ele mesmo |
 | `para_choque` | ParaChoque | rumo 0-7 (de 45 em 45° a partir de +x; para onde o trem pararia) × nivel × dormente: 128 | o lastro, os postes e a viga (passam para as colunas dos lados, os postes até 6 px e a viga até 12, como a cerca passa para cima; na diagonal, a viga é uma caixa no meio) | sim, picareta; nada |
-| `trilho_solto` | TrilhoSolto | rumo 0-7 (de 22,5 em 22,5°) × pose (deitado, erguido): 16 | 2 px deitado, 10 erguido | sim, picareta; nada |
+| `trilho_solto` | TrilhoSolto | rumo 0-15 (de 22,5 em 22,5° na volta inteira: o erguido levanta a ponta para o rumo) × pose (deitado, erguido): 32 | 2 px deitado, 10 erguido | sim, picareta; nada |
 | `trelica` | Trelica | axis (x, z) × peca (sobe, desce, cruz): 6 | o painel de 2 px | sim, picareta; ela mesma |
+
+- **A treliça, pelo mundo:** a SOBE sobe para +x no eixo x e para +z no eixo z (o blockstate gira y = 90, que leva +x
+  para +z); vista de +z (eixo x) ou de −x (eixo z), sobe para a direita. A Warren põe a SOBE onde a altura cresce com a
+  coordenada da parede.
+- **O trilho solto** tinha 8 rumos em meia volta: o erguido não é simétrico, e todo trilho encostado apontava para o sul
+  (⛑ 07/10/2026, a revisão da rodada 1b; [[nada-com-cara-de-padrao]]). Agora são 16 (`RUMOS_DO_TRILHO_SOLTO`).
 
 - O trilho, a curva, a passagem, o para-choque e o trilho solto **não soltam nada por enquanto**: a sucata é o M4c, como a
   do carro. A oclusão do trilho e do para-choque é só a caixa do lastro (no nível 0, o bloco de baixo continua visível).
@@ -148,7 +161,7 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 - **No jogo:** o /dd ferrovia vitrine (ComandosFerrovia, devilsden_dev) põe tudo numa grade a leste e ao sul de quem
   chamou, sobre um chão de cascalho: as 76 formas nos níveis 0, 3 e 7, de madeira e de concreto (seis painéis de 10 × 8;
   a forma i na coluna i % 10 e na linha i / 10, a cada 4 blocos); a passagem nas 76 formas e nos 5 pisos; os para-choques
-  e os trilhos soltos nos 8 rumos; as paredes de treliça; e, a partir de x + 160, os trechos (as retas, as diagonais, a
+  nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; e, a partir de x + 160, os trechos (as retas, as diagonais, a
   virada de R = 48, a agulha e a rampa de 2 em 2 px). A conta de onde vai cada peça é a `VitrineDoTrilho.lugares()`.
 - **Sem jogo:** o PreviaDoTrilhoTest desenha a vista de cima com as texturas de verdade (a face de cima de cada caixa)
   e salva os PNG na pasta da variável DEVILSDEN_PREVIAS (ou no temporário do Java): as retas e as diagonais com o
@@ -159,9 +172,9 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 
 ## Medido
 
-### Na conta (07/10/2026: CamadasTest 3, FormasDoTrilhoTest 5, GeometriaDoTrilhoTest 8, PreviaDoTrilhoTest 1)
-- **Os modelos assados:** 2.568 (o trilho e a curva 1.664, a passagem 760, o para-choque 128, o trilho solto 16, um por
-  rumo), 62.984 quads (24,5 por modelo). **Memória estimada: 11,6 MB** (176 bytes por quad, 400 por modelo). É
+### Na conta (07/10/2026: CamadasTest 3, FormasDoTrilhoTest 6, GeometriaDoTrilhoTest 11, PreviaDoTrilhoTest 1)
+- **Os modelos assados:** 2.584 (o trilho e a curva 1.664, a passagem 760, o para-choque 128, o trilho solto 32, um por
+  rumo e pose), 63.072 quads (24,4 por modelo). **Memória estimada: 11,6 MB** (176 bytes por quad, 400 por modelo). É
   estimativa: a medida no jogo (o F3 antes e depois) fica para a rodada de fotos. Se pesar, o dormente vira tingimento
   (a mesma geometria assada uma vez) e cai perto da metade.
 - **O alcance:** 1,31 bloco; **a meia-esquadria:** até 1,48 px; **o passo dos dormentes** nos trechos de prova: de 6,26 a
@@ -184,6 +197,10 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 - **Com o Sodium** (o pack ainda não tem): não verificado. Ele desenha o modelo de bloco comum, mas conferir o desenho
   fora do bloco quando ele entrar ([[../modpack/00-catalogo]]).
 - **Um dormente dobrado ou um vão na curva:** a regra do vértice (`VAO_NO_VERTICE`); o teste do passo dos dormentes pega.
+- **Metade das dobras sai espelhada (os braços para o lado errado):** o lado da dobra foi mandado como a direita ou a
+  esquerda de quem anda; tem de sair de `FormasDoTrilho.ladoDaDobra(...)`.
+- **Uma piscada (briga de faces) atrás do para-choque:** a ponta do trilho no mesmo plano da face de trás do poste; o
+  trilho acaba no meio do poste, e o GeometriaDoTrilhoTest confere.
 
 ## O que conferir antes de mexer
 
@@ -193,8 +210,8 @@ para os implementadores, está em `docs/design/estudos/m4a1/plano-m4a1a.md`; o e
 - **A textura e a UV andam juntas:** a faixa de cada peça (GeometriaDoTrilho.uv) e o desenho em `lab/gera_texturas.py`.
 - **Os JSON** do lastro, do cascalho, da passagem, da treliça e dos itens saem do `python lab/gera_ferrovia.py` (com a
   conferência no fim); o trilho e os outros feitos em código não têm blockstate em JSON.
-- **A rodada 2** usa: `FormasDoTrilho.indice(...)` (o Dono da rede), `Trilho.estado(...)` (o bloco do dono),
+- **A rodada 2** usa: `FormasDoTrilho.indice(...)` (o Dono da rede, com o lado de `ladoDaDobra(...)`), `Trilho.estado(...)` (o bloco do dono; a curva arrancada é só lastro),
   `GeometriaDoTrilho.blocoDoTopo(...)` e `nivelDoTopo(...)` (o Y e o nível de cada coluna), `Camadas.CAMADAS` (as
   vizinhas) e o PisoDaPassagem.de (a passagem de nível).
 
-Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]]
+Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[transportes-m4a1]] · [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]]

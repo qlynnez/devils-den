@@ -119,5 +119,60 @@ class FormasDoTrilhoTest {
 		assertEquals(FormasDoTrilho.dobra(0, 1), FormasDoTrilho.dobra(-1, 0, -4, -1));
 		assertEquals(FormasDoTrilho.dobra(15, 1), FormasDoTrilho.dobra(-1, 0, -4, 1));
 		assertEquals(FormasDoTrilho.dobra(3, 0), FormasDoTrilho.dobra(4, 3, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.dobra(1, 0, -4, -1));
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.ladoDaDobra(1, 0, -4, -1));
+	}
+
+	/**
+	 * ⚑ O lado da dobra vem dos PASSOS, não da direita ou da esquerda de quem anda (⛑ 07/10/2026, a revisão da rodada
+	 * 1b): nas 64 viradas (16 pares × as 2 ordens × os 2 sentidos), a junção com o lado de ladoDaDobra dá a mesma forma
+	 * que dobra(passos), e os braços da forma desenhada (GeometriaDoTrilho) apontam para de onde quem anda vem (−passo de
+	 * chegada) e para onde vai (+passo de saída). Das 32 viradas para a direita, só 16 caem no lado 0: o lado "natural"
+	 * espelharia metade das dobras.
+	 */
+	@Test
+	void oLadoDaDobraVemDosPassos() {
+		int viradas = 0, direitaNoLado0 = 0;
+		for (int par = 0; par < FormasDoTrilho.DIRECOES; par++) {
+			int[] a = FormasDoTrilho.PASSO[par], b = FormasDoTrilho.PASSO[(par + 1) % FormasDoTrilho.DIRECOES];
+			for (int ordem = 0; ordem < 2; ordem++) {
+				for (int sentido = -1; sentido <= 1; sentido += 2) {
+					int[] p1 = ordem == 0 ? a : b, p2 = ordem == 0 ? b : a;
+					int dx1 = sentido * p1[0], dz1 = sentido * p1[1], dx2 = p2[0], dz2 = p2[1];
+					if ((long) dx1 * dx2 + (long) dz1 * dz2 < 0) {
+						dx2 = -dx2;
+						dz2 = -dz2;
+					}
+					String nome = "(" + dx1 + ", " + dz1 + ") -> (" + dx2 + ", " + dz2 + ")";
+					int lado = FormasDoTrilho.ladoDaDobra(dx1, dz1, dx2, dz2), forma = FormasDoTrilho.dobra(dx1, dz1, dx2, dz2);
+					assertEquals(forma, FormasDoTrilho.indice(FormasDoTrilho.direcao(dx1, dz1), 0, FormasDoTrilho.direcao(dx2, dz2), lado), nome);
+					assertEquals(lado, FormasDoTrilho.forma(forma).lado(), nome);
+					// os braços: o meio das pontas de fora dos dois trilhos, visto do vértice (8, 8)
+					List<GeometriaDoTrilho.Caixa> t = GeometriaDoTrilho.doDono(forma, 0, true, GeometriaDoTrilho.Variante.NORMAL).stream()
+							.filter(c -> c.peca() == GeometriaDoTrilho.Peca.TRILHO).toList();
+					double[] inicio = braco(t.get(0).pontas()[0], t.get(2).pontas()[0]), fim = braco(t.get(1).pontas()[1], t.get(3).pontas()[1]);
+					double l1 = Math.hypot(dx1, dz1), l2 = Math.hypot(dx2, dz2);
+					double[] vem = {-dx1 / l1, -dz1 / l1}, vai = {dx2 / l2, dz2 / l2};
+					boolean ida = perto(inicio, vem) && perto(fim, vai), volta = perto(inicio, vai) && perto(fim, vem);
+					assertTrue(ida || volta, nome + ": os braços da forma " + FormasDoTrilho.forma(forma).nome());
+					if ((long) dx1 * dz2 - (long) dz1 * dx2 > 0 && lado == 0) {
+						direitaNoLado0++;
+					}
+					viradas++;
+				}
+			}
+		}
+		assertEquals(64, viradas);
+		assertEquals(16, direitaNoLado0);
+	}
+
+	/** O vetor unitário do vértice (8, 8) até o meio de duas pontas. */
+	private static double[] braco(double[] p, double[] q) {
+		double x = (p[0] + q[0]) / 2 - 8, z = (p[1] + q[1]) / 2 - 8, l = Math.hypot(x, z);
+		return new double[] {x / l, z / l};
+	}
+
+	private static boolean perto(double[] a, double[] b) {
+		return Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6;
 	}
 }
