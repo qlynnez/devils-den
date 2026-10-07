@@ -116,7 +116,7 @@ asfalto ali:
   chunk, sempre nesta ordem (desde o M4a, os carros abandonados: [[09-os-carros]]).
 - **A ordem no chunk** (desde o M4A1a, plano §3.5): Terraplenagem → as rodovias → os TRILHOS (`Trilhos`: a via, as
   obras e a passagem de nível com o mastro da cancela; [[10-a-ferrovia]]) → os postes (pulam o trilho e a cancela) →
-  Construcao → Mobiliario → DEPOIS (os carros). O trilho nunca mexe na faixa de uma rodovia, a não ser na passagem dela;
+  Construcao → Mobiliario → o METRÔ (desde o M4A1c: `ObrasDoMetro`, [[11-o-metro]]) → DEPOIS (os carros). O trilho nunca mexe na faixa de uma rodovia, a não ser na passagem dela;
   o mastro da cancela (a cancela, o sinal e a cruz) conta no `daEstrada`: o chão e o corte não o tratam como chão.
 
 ### O asfalto de cada bioma (Piso, tags piso_*)
@@ -330,6 +330,9 @@ maior (conta pura, feita uma vez por metrópole e guardada):
 - **Os lotes** dos dois lados das ruas, de 12 a 22 de frente. O fundo vai até o meio do quarteirão
   (até 20); na metade de dentro da cidade, o lote usa o fundo todo. O lote fica a 6 blocos do meio da
   rua e a 9 do meio da avenida.
+- **O metrô** (desde o M4A1c, 07/10/2026; [[11-o-metro]]): na metrópole de raio 465 ou mais, a planta faz o metrô
+  depois dos quarteirões inteiros e antes dos lotes; os lotes das escadas dos acessos ficam reservados, e nenhum lote
+  encosta neles. O metrô fica debaixo das avenidas e da praça: nenhum prédio é cavado.
 - **As zonas**, pela distância ao centro (de 0 a 1):
 
 | zona | os prédios |

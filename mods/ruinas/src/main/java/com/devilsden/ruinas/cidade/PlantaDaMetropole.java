@@ -81,6 +81,12 @@ public final class PlantaDaMetropole implements Planta {
 	private double[][][] alturasLO;
 	/** O pedaço de pé de cada rodovia que termina aqui ({de, até}, em estações; a chave é a semente dela). */
 	private final Map<Long, double[]> construidas = new HashMap<>();
+	/** Até onde vai cada linha da grade, a partir do centro (como alturasNS e alturasLO, [i + linhas]). */
+	private int[] meiaNS;
+	private int[] meiaLO;
+	/** O metrô (M4A1c, PlantaDoMetro; null na metrópole pequena) e os lotes reservados para os acessos dele ({x0, z0, x1, z1}). */
+	private PlantaDoMetro metro;
+	private final List<int[]> reservas = new ArrayList<>();
 
 	private PlantaDaMetropole(Povoado metropole) {
 		this.metropole = metropole;
@@ -124,6 +130,8 @@ public final class PlantaDaMetropole implements Planta {
 			meiaNS[i + linhas] = i == 0 ? raio : (int) (corda * (0.85 + 0.15 * povoados.dado(sm, 2, i)));
 			meiaLO[i + linhas] = i == 0 ? raio : (int) (corda * (0.85 + 0.15 * povoados.dado(sm, 3, i)));
 		}
+		planta.meiaNS = meiaNS;
+		planta.meiaLO = meiaLO;
 
 		// 2. as esquinas e as ruas (cada terceira linha, e a do centro, é avenida)
 		Map<Long, Povoado> nos = new LinkedHashMap<>();
@@ -223,6 +231,12 @@ public final class PlantaDaMetropole implements Planta {
 			}
 		}
 		planta.quarteiroes(povoados, q, linhas, altura, rodovias, perto, estadoDaCidade, pesos);
+		// o metrô (M4A1c): as linhas, as estações e os lotes dos acessos, depois dos quarteirões e antes dos lotes (que
+		// desviam das reservas: cabe)
+		planta.metro = PlantaDoMetro.de(planta, povoados, r -> planta.cabe(r, rodovias, perto));
+		if (planta.metro != null) {
+			planta.reservas.addAll(planta.metro.reservas());
+		}
 		for (int k = 0; k < planta.ruas.size(); k++) {
 			planta.lotes(povoados, planta.ruas.get(k), q, altura, rodovias, perto, estadoDaCidade, pesos);
 		}
@@ -241,6 +255,43 @@ public final class PlantaDaMetropole implements Planta {
 	/** A linha de número i (contando do centro) é avenida? */
 	static boolean avenida(int i) {
 		return Math.floorMod(i, CADA_AVENIDA) == 0;
+	}
+
+	/** O lado do quarteirão (a distância entre duas linhas da grade). */
+	public int q() {
+		return this.q;
+	}
+
+	/** O metrô da metrópole (M4A1c), ou null: só as metrópoles grandes têm (PlantaDoMetro.RAIO_MINIMO). */
+	public PlantaDoMetro metro() {
+		return this.metro;
+	}
+
+	/** Os lotes reservados para os acessos do metrô ({x0, z0, x1, z1}): nenhum prédio encosta neles. */
+	public List<int[]> reservas() {
+		return Collections.unmodifiableList(this.reservas);
+	}
+
+	/**
+	 * A altura do asfalto na linha k da grade (norteSul: a linha em x = cx + k·q), no ponto 'onde' dela (z ou x, no meio do
+	 * bloco; depois da ponta, a da ponta); NaN se a linha não existe. É a mesma do Greide na rua dali (as esquinas em linha reta).
+	 */
+	public double alturaNaLinha(boolean norteSul, int k, double onde) {
+		double[] h = naLinha(norteSul ? this.alturasNS : this.alturasLO, k + this.linhas, onde);
+		return h == null ? Double.NaN : h[0];
+	}
+
+	/** Até onde vai a linha k da grade, a partir do centro (0 se ela não existe). */
+	public int meiaDaLinha(boolean norteSul, int k) {
+		int[] meias = norteSul ? this.meiaNS : this.meiaLO;
+		double[][][] alturas = norteSul ? this.alturasNS : this.alturasLO;
+		int i = k + this.linhas;
+		return meias == null || i < 0 || i >= meias.length || alturas == null || alturas[i] == null ? 0 : meias[i];
+	}
+
+	/** O topo do chão aplainado em (x, z) dentro do círculo (até a borda menos BORDA_DO_CHAO): pela planta, sem o chão natural. */
+	public int chaoDaPlanta(int x, int z) {
+		return (int) Math.floor(this.asfaltoEm(x + 0.5, z + 0.5)) + 1;
 	}
 
 	/** O pedaço de pé da rodovia que termina nesta metrópole, em estações ({de, até}); null se ela não termina aqui. */
@@ -665,6 +716,12 @@ public final class PlantaDaMetropole implements Planta {
 		}
 		for (Predio outro : this.predios) {
 			if (outro.encosta(r[0], r[1], r[2], r[3], 1)) {
+				return false;
+			}
+		}
+		// os lotes dos acessos do metrô (M4A1c): nenhum prédio encosta neles
+		for (int[] q : this.reservas) {
+			if (r[2] + 1 >= q[0] && r[0] - 1 <= q[2] && r[3] + 1 >= q[1] && r[1] - 1 <= q[3]) {
 				return false;
 			}
 		}

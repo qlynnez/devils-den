@@ -1,0 +1,87 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/luminaria_de_teto",
+    "t": "devilsden_ruinas:block/luminaria_de_teto"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        13,
+        5
+      ],
+      "to": [
+        15,
+        16,
+        11
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1,
+            0,
+            15,
+            6
+          ],
+          "texture": "#t"
+        },
+        "up": {
+          "uv": [
+            1,
+            6,
+            15,
+            12
+          ],
+          "texture": "#t"
+        },
+        "north": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": "#t"
+        },
+        "south": {
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ],
+          "texture": "#t"
+        },
+        "east": {
+          "uv": [
+            5,
+            12,
+            11,
+            15
+          ],
+          "texture": "#t"
+        },
+        "west": {
+          "uv": [
+            5,
+            12,
+            11,
+            15
+          ],
+          "texture": "#t"
+        }
+      },
+      "rotation": {
+        "origin": [
+          15,
+          16,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    }
+  ]
+}

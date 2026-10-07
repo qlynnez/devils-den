@@ -355,8 +355,26 @@ public final class Sinalizacao {
 
 	/** O mobiliário da metrópole: das rodovias que terminam nela, só conta o pedaço de pé. */
 	public static Sinalizacao daMetropole(PlantaDaMetropole planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias) {
-		return new Plano(povoados, greide, desgaste).cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(), planta.predios(),
-				planta.explosoes(), rodovias, planta::rodoviaConstruida);
+		Sinalizacao s = new Plano(povoados, greide, desgaste).cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(),
+				planta.predios(), planta.explosoes(), rodovias, planta::rodoviaConstruida);
+		// o afundamento do metrô (M4A1c) abre a pista da avenida: entra nas reservas dela, e os carros desviam
+		if (planta.metro() != null) {
+			for (int[] b : planta.metro().afundamentos()) {
+				for (Trecho rua : planta.ruas()) {
+					Posicao meio = Povoados.posicao(rua, (b[0] + b[2]) / 2.0 + 0.5, (b[1] + b[3]) / 2.0 + 0.5);
+					if (rua.via() != Via.AVENIDA || meio == null || Math.abs(meio.lado()) > Via.AVENIDA.meiaPista || meio.estacao() <= 0
+							|| meio.estacao() >= rua.comprimento()) {
+						continue;
+					}
+					Posicao a = Povoados.posicao(rua, b[0] + 0.5, b[1] + 0.5);
+					Posicao c = Povoados.posicao(rua, b[2] + 0.5, b[3] + 0.5);
+					s.extras.computeIfAbsent(rua.semente(), k -> new ArrayList<>()).add(new double[] {Math.min(a.estacao(), c.estacao()) - 0.5,
+							Math.max(a.estacao(), c.estacao()) + 0.5, Math.min(a.lado(), c.lado()) - 0.5, Math.max(a.lado(), c.lado()) + 0.5});
+					break;
+				}
+			}
+		}
+		return s;
 	}
 
 	/**

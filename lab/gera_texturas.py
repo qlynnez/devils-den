@@ -503,6 +503,171 @@ def geradores_da_ferrovia():
             (m, "trelica", trelica), (m, "trelica_cruz", trelica_cruz), (m, "para_choque", para_choque)]
 
 
+# --------------------------------------------------------------------------- o metro (M4A1c)
+# O metro das metropoles grandes: a via e' a da ferrovia (o trilho, o lastro, o para-choque); aqui so' o que o metro pede de
+# novo. Sementes 9701 a 9712. A luminaria de teto usa faixas de UV (lab/gera_metro.py). A placa do metro e' so' o simbolo
+# (a frente de um trem), sem letra nenhuma: o estilo "sem pais".
+CORES_DO_AZULEJO = {"branco": ["#B7B4AB", "#C1BEB5", "#CAC7BE", "#D2CFC6"],
+                    "creme": ["#B6A988", "#C0B391", "#C9BC9A", "#D1C4A2"],
+                    "cinza": ["#878A89", "#919493", "#9B9E9D", "#A4A7A6"]}
+
+
+def _azulejo(semente, cor, rachado):
+    """O azulejo de metro: ladrilhos de 7 x 3 px em fiada corrida (a de baixo deslocada meio ladrilho), o rejunte escuro de
+    1 px, o brilho do esmalte no canto de cima de cada peca, a sujeira em manchas e escorrida. Rachado: uma peca caida
+    (aparece o reboco de baixo, pardo) e as trincas finas."""
+    # ⛑ 07/10/2026 — com duas pecas caidas em fiadas vizinhas, a previa 3x3 mostrava uma "barra" diagonal repetida.
+    rng = np.random.default_rng(semente)
+    img = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), CORES_DO_AZULEJO[cor])
+    rejunte = hexa("#57534C")
+    for y in range(N):
+        fila = y // 4
+        for x in range(N):
+            if y % 4 == 3 or (x + 4 * (fila % 2)) % 8 == 7:
+                img[y, x] = rejunte + rng.uniform(-6, 6)
+    for fila in range(4):
+        for k in range(2):
+            x0 = (8 * k + 4 * (fila % 2)) % N
+            img[4 * fila, x0] = np.minimum(img[4 * fila, x0] + 24, 255)
+            img[4 * fila, (x0 + 1) % N] = np.minimum(img[4 * fila, (x0 + 1) % N] + 12, 255)
+    sujo = ruido(rng, 4)
+    img[sujo < 0.3] *= 0.88
+    img = _escorrido(img, rng, 3, 0.9)
+    if rachado:
+        pecas = [(f, k) for f in range(4) for k in range(2)]
+        reboco = paleta(normalizar(rng.random((N, N))), ["#5E554A", "#6A6054", "#766B5E"])
+        for i in rng.choice(len(pecas), 1, replace=False):
+            f, k = pecas[i]
+            x0 = (8 * k + 4 * (f % 2)) % N
+            for y in range(4 * f, 4 * f + 3):
+                for dx in range(7):
+                    img[y, (x0 + dx) % N] = reboco[y, (x0 + dx) % N]
+        img = _rachaduras(img, rng, 2, "#4A463F")
+    return img
+
+
+def _aduela(semente, rachada):
+    """A aduela do tubo: o concreto pre-moldado (mais liso e escuro que o da ponte), a junta do anel na esquerda (a cada
+    bloco) e a junta entre as aduelas no meio, os nichos dos parafusos com a ferrugem escorrida, e a infiltracao (as manchas
+    escuras e o branco do salitre). Rachada: as trincas e o canto lascado."""
+    rng = np.random.default_rng(semente)
+    v = normalizar(0.45 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
+    img = paleta(v, ["#75736C", "#7F7D76", "#89877F", "#929088"])
+    junta = hexa("#3C3A36")
+    # ⛑ 07/10/2026 — com a junta das aduelas inteira no meio, a previa 3x3 era um quadriculado de ladrilho: desencontrada
+    img[:, 0] = junta
+    img[7, 0:9] = junta
+    img[15, 8:16] = junta
+    for y, x in ((3, 2), (11, 2), (5, 9), (9, 13)):
+        img[y:y + 2, x:x + 2] = hexa("#2B2A27")
+        for k in range(2, int(rng.integers(3, 6))):
+            if y + k < N:
+                img[y + k, x] = img[y + k, x] * 0.7 + hexa("#6E452C") * 0.3
+    mancha = ruido(rng, 4)
+    img[mancha < 0.25] *= 0.86
+    sal = (mancha > 0.8) & (rng.random((N, N)) < 0.5)
+    img[sal] = img[sal] * 0.6 + hexa("#C8C6BC") * 0.4
+    if rachada:
+        img = _rachaduras(img, rng, 2, "#3E3C37")
+        for y in range(10, 16):
+            for x in range(12 + (15 - y) // 2, N):
+                img[y, x] = img[y, x] * 0.78
+    return img
+
+
+def borda_da_plataforma():
+    """O topo da borda da plataforma: o piso tatil de alerta, amarelo desbotado, com os botoes (2 x 2 px, o brilho em cima
+    e a sombra embaixo) em grade de 4; alguns arrancados, a sujeira dos passos."""
+    rng = np.random.default_rng(9707)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#9C8638", "#A88F3E", "#B39944", "#BDA24B"])
+    for by in range(4):
+        for bx in range(4):
+            if rng.random() < 0.12:
+                continue
+            # ⛑ 07/10/2026 — os botoes quase sumiam na previa: o brilho mais claro e a sombra mais escura
+            y, x = 4 * by + 1, 4 * bx + 1
+            img[y, x] = hexa("#E2CE78")
+            img[y, x + 1] = hexa("#D4BE64")
+            img[y + 1, x] = hexa("#9A8434")
+            img[y + 1, x + 1] = hexa("#6A5A24")
+            img[y + 2, x + 1] = img[y + 2, x + 1] * 0.85
+    sujo = ruido(rng, 4)
+    img[sujo < 0.35] = img[sujo < 0.35] * 0.8 + hexa("#5E574A") * 0.2
+    return _envelhecer(img, rng, 0.04, 0.12)
+
+
+def luminaria_de_teto():
+    """A calha da luminaria de teto (faixas de UV, as de lab/gera_metro.py): linhas 0-5 o difusor visto de baixo (o plastico
+    amarelado, as sombras das duas lampadas, a trinca e o buraco), 6-11 a chapa da calha (cinza, os parafusos, a ferrugem) e
+    12-15 as pontas, mais escuras."""
+    rng = np.random.default_rng(9708)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#55585B", "#5F6265", "#696C6F", "#73767A"])
+    img = _ferrugem(img, rng, 0.75)
+    difusor = paleta(normalizar(0.7 * rng.random((N, N)) + 0.3 * ruido(rng, 4)), ["#A9A596", "#B4B0A1", "#BEBAAB"])
+    img[0:6] = difusor[0:6]
+    img[0, :] = img[5, :] = hexa("#4C4F52")
+    img[2, 1:15] *= 0.82
+    img[3, 1:15] *= 0.82
+    x = int(rng.integers(3, 9))
+    for y in range(1, 5):
+        img[y, x] = hexa("#6E6A5E")
+        x += int(rng.integers(0, 2))
+    img[1:4, 11:14] = hexa("#202224")
+    img[8, ::5] = hexa("#3A3C3E")
+    img[12:16] *= 0.78
+    return img
+
+
+# O simbolo da placa do metro (12 x 12, no meio do bloco): a frente de um trem. ' ' e' o fundo; '#' o contorno claro,
+# 'b' a chapa da frente, 'w' a janela larga, 'o' os farois. Sem letra (o estilo "sem pais").
+FRENTE_DO_TREM = [
+    "   ######   ",
+    "  #bbbbbb#  ",
+    " #bbbbbbbb# ",
+    "#bwwwwwwwwb#",
+    "#bwwwwwwwwb#",
+    "#bwwwwwwwwb#",
+    "#bbbbbbbbbb#",
+    "#bbbbbbbbbb#",
+    "#boobbbboob#",
+    "#boobbbboob#",
+    " #bbbbbbbb# ",
+    "  ##    ##  ",
+]
+
+
+def placa_do_metro():
+    """A placa do metro: a moldura de metal escuro com ferrugem (a do letreiro), o fundo azul-escuro e a frente do trem no
+    meio, tudo desbotado e sujo."""
+    rng = np.random.default_rng(9709)
+    img = paleta(normalizar(0.7 * rng.random((N, N)) + 0.3 * ruido(rng, 4)), ["#1F3048", "#243651", "#2A3D59"])
+    cores = {"#": "#D3CFC3", "b": "#5B6A7E", "w": "#151B24", "o": "#E0CF86"}
+    for y, linha in enumerate(FRENTE_DO_TREM):
+        for x, ch in enumerate(linha):
+            if ch != " ":
+                img[2 + y, 2 + x] = hexa(cores[ch]) + rng.uniform(-8, 8)
+    moldura = paleta(normalizar(rng.random((N, N))), ["#34312E", "#3E3A36", "#48433E"])
+    borda = np.zeros((N, N), dtype=bool)
+    borda[0, :] = borda[N - 1, :] = borda[:, 0] = borda[:, N - 1] = True
+    img[borda] = moldura[borda]
+    img[borda & (rng.random((N, N)) < 0.25)] = hexa("#6E452C")
+    img = _escorrido(img, rng, 2, 0.86)
+    return _envelhecer(img, rng, 0.05, 0.12)
+
+
+def geradores_do_metro():
+    """As entradas (mod, nome, gerador) do metro para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    lista = []
+    for i, cor in enumerate(("branco", "creme", "cinza")):
+        lista.append((m, f"azulejo_{cor}", lambda c=cor, i=i: _azulejo(9701 + i, c, False)))
+        lista.append((m, f"azulejo_{cor}_rachado", lambda c=cor, i=i: _azulejo(9701 + i, c, True)))
+    lista += [(m, "aduela", lambda: _aduela(9704, False)), (m, "aduela_rachada", lambda: _aduela(9704, True)),
+              (m, "borda_da_plataforma", borda_da_plataforma), (m, "luminaria_de_teto", luminaria_de_teto),
+              (m, "placa_do_metro", placa_do_metro)]
+    return lista
+
+
 # ------------------------------------------------------------------------- as rodovias (M3a)
 def _rachaduras(img, rng, quantas, cor):
     """Rachaduras finas e tortas: caminhadas que mudam de rumo aos poucos e dao a volta no bloco
@@ -2062,6 +2227,7 @@ GERADORES = [
 GERADORES += geradores_do_mobiliario()
 GERADORES += geradores_da_ferrovia()
 GERADORES += geradores_da_cancela()
+GERADORES += geradores_do_metro()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

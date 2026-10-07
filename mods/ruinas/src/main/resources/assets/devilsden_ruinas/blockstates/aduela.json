@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rachada=false": {
+      "model": "devilsden_ruinas:block/aduela"
+    },
+    "rachada=true": {
+      "model": "devilsden_ruinas:block/aduela_rachada"
+    }
+  }
+}
