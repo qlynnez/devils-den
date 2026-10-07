@@ -97,5 +97,8 @@
   "block.devilsden_ruinas.laje_de_concreto": "Concrete Slab",
   "block.devilsden_ruinas.borda_da_plataforma": "Platform Edge",
   "block.devilsden_ruinas.luminaria_de_teto": "Ceiling Light",
-  "block.devilsden_ruinas.placa_do_metro": "Subway Sign"
+  "block.devilsden_ruinas.placa_do_metro": "Subway Sign",
+  "block.devilsden_ruinas.conteiner": "Shipping Container",
+  "block.devilsden_ruinas.letreiro_estacao": "Station Sign",
+  "block.devilsden_ruinas.relogio": "Stopped Clock"
 }

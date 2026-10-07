@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """GERA os JSON dos blocos do METRO (M4A1c, o metro das metropoles grandes; pedido do dono de 06/10/2026 e decisao D3 de
-07/10/2026): os blockstates, os modelos de bloco e de item e as tabelas de loot do azulejo, da aduela, da laje de concreto,
-da borda da plataforma, da luminaria de teto e da placa do metro (mods/ruinas, BlocosDoMetro). As texturas saem de
+07/10/2026): os blockstates, os modelos de bloco e de item e as tabelas de loot do azulejo, da aduela,
+da borda da plataforma, da luminaria de teto e da placa do metro (mods/ruinas, BlocosDoMetro; a laje de concreto e' a do
+terminal, do lab/gera_galpoes.py). As texturas saem de
 lab/gera_texturas.py ("o metro"); quem poe os blocos no mundo e' o ObrasDoMetro. A via e' a da ferrovia (o trilho, o
 lastro, o para-choque): nada dela aqui.
 
@@ -117,8 +118,8 @@ def laje(nome, topo, lado, cheio):
 
 
 def lajes():
-    # a laje de concreto: o piso da passarela do tunel, o teto da cobertura de concreto dos acessos
-    laje("laje_de_concreto", "concreto", "concreto", "concreto")
+    # a laje de concreto (o piso da passarela do tunel, o teto da cobertura de concreto dos acessos) e' a do terminal de carga
+    # (M4A1b): registrada nos BlocosRuinas e escrita pelo lab/gera_galpoes.py, nao aqui
     # a borda da plataforma: o piso tatil amarelo em cima, o concreto dos lados; a dupla, o bloco cheio
     modelo("borda_da_plataforma_dupla", {"parent": "minecraft:block/cube_bottom_top",
                                          "textures": {"top": tex("borda_da_plataforma"), "bottom": tex("concreto"), "side": tex("concreto")}})
@@ -177,7 +178,6 @@ def placa_do_metro():
 PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockstate cobre cada estado uma vez so')
     "azulejo": {"cor": list(CORES), "rachado": ["false", "true"]},
     "aduela": {"rachada": ["false", "true"]},
-    "laje_de_concreto": {"type": ["bottom", "top", "double"], "waterlogged": ["false", "true"]},
     "borda_da_plataforma": {"type": ["bottom", "top", "double"], "waterlogged": ["false", "true"]},
     "luminaria_de_teto": {"axis": ["x", "z"], "estado": ["inteira", "pendurada", "caida"]},
     "placa_do_metro": {"facing": list(GIRO)},

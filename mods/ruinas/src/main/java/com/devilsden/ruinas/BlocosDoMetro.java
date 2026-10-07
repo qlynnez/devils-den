@@ -37,8 +37,11 @@ public final class BlocosDoMetro {
 			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F)));
 	public static final Block ADUELA = registrar("aduela", new Aduela(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY)
 			.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F)));
-	public static final Block LAJE_DE_CONCRETO = registrar("laje_de_concreto", new SlabBlock(BlockBehaviour.Properties.of()
-			.mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F)));
+	/**
+	 * A laje de concreto é a mesma do cais do terminal de carga (M4A1b): registrada uma vez só, nos BlocosRuinas (o mesmo id
+	 * registrado duas vezes derruba o jogo na abertura, e nenhum teste pega). Os JSON saem do lab/gera_galpoes.py.
+	 */
+	public static final Block LAJE_DE_CONCRETO = BlocosRuinas.LAJE_DE_CONCRETO;
 	public static final Block BORDA_DA_PLATAFORMA = registrar("borda_da_plataforma", new SlabBlock(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F)));
 	public static final Block LUMINARIA_DE_TETO = registrar("luminaria_de_teto", new LuminariaDeTeto(BlockBehaviour.Properties.of()
@@ -58,7 +61,7 @@ public final class BlocosDoMetro {
 
 	/** Chamado no início do mod (depois dos BlocosRuinas): carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
-		List<Block> todos = List.of(AZULEJO, ADUELA, LAJE_DE_CONCRETO, BORDA_DA_PLATAFORMA, LUMINARIA_DE_TETO, PLACA_DO_METRO);
+		List<Block> todos = List.of(AZULEJO, ADUELA, BORDA_DA_PLATAFORMA, LUMINARIA_DE_TETO, PLACA_DO_METRO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }

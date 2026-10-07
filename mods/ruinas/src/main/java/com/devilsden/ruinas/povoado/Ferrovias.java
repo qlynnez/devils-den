@@ -307,18 +307,21 @@ public final class Ferrovias {
 	 * da principal e a altura plana H (o topo do lastro). Mais: a metrópole, o rumo (de 0 a 7, para fora) e o TRONCO (a
 	 * continuação reta da principal para fora da garganta, papel PATIO, ordem 0, plano em H, de onde as linhas saem pelas
 	 * chaves; null com uma linha só, que sai da garganta).
+	 * Desde o M4A1b, as VIAS DE CARGA do terminal (Terminais: 0 a 2, uma por lado de carga; cada uma mais uma via do pátio,
+	 * em escada depois das laterais do lado dela, com o para-choque), que não entram nas meias larguras (a rota não as lê).
 	 */
 	public record Patio(Trilho principal, List<Trilho> vias, double meiaEsquerda, double meiaDireita, double H, Povoado metropole, int rumo,
-			Trilho tronco) {
+			Trilho tronco, List<Trilho> cargas) {
 		public long semente() {
 			return this.principal.semente();
 		}
 
-		/** A principal, as laterais e o tronco. */
+		/** A principal, as laterais, as vias de carga e o tronco. */
 		public List<Trilho> trilhos() {
 			List<Trilho> todos = new ArrayList<>();
 			todos.add(this.principal);
 			todos.addAll(this.vias);
+			todos.addAll(this.cargas);
 			if (this.tronco != null) {
 				todos.add(this.tronco);
 			}
@@ -384,6 +387,11 @@ public final class Ferrovias {
 	private final Guardados<Long, Optional<Trilho>> ramais = new Guardados<>(4096);
 	private final Guardados<Long, List<Trilho>> linhasPorRegiao = new Guardados<>(4096);
 	private final Guardados<Long, List<Trilho>> trilhosPorRegiao = new Guardados<>(4096);
+	/** O terminal de carga (M4A1b): o do pátio planejado (as reservas) e o do pátio final, pela semente da metrópole. */
+	private final Guardados<Long, Optional<Terminais.Terminal>> terminaisPlanejados = new Guardados<>(1024);
+	private final Guardados<Long, Optional<Terminais.Terminal>> terminais = new Guardados<>(1024);
+	/** As estações das vilas (M4A1b, nível 1). */
+	private final Estacoes estacoes = new Estacoes(this);
 
 	/**
 	 * 'chao': a altura do bloco do topo do chão cru em (x, z) (o mesmo do Greide; mede a altura plana dos pátios e das
@@ -542,7 +550,9 @@ public final class Ferrovias {
 		if (melhorK >= 0) {
 			Map<Long, Chave> chaves = new LinkedHashMap<>();
 			int tronco = chaves(m, melhorK, lig, chaves);
-			achado = new Plano(this.patio(m, melhorK, sp, vias, direita, tronco), Collections.unmodifiableMap(chaves));
+			// os lados de carga do terminal (M4A1b, Terminais: só geometria; a rota não os lê)
+			int[] cargas = Terminais.lados(this.povoados, m, melhorK, vias, direita, rodovias, nos, vulcoes);
+			achado = new Plano(this.patio(m, melhorK, sp, vias, direita, tronco, cargas), Collections.unmodifiableMap(chaves));
 		}
 		return this.planos.guardar(m.semente(), Optional.ofNullable(achado)).orElse(null);
 	}
@@ -780,8 +790,12 @@ public final class Ferrovias {
 		return true;
 	}
 
-	/** O pátio de m no rumo k: a principal, as laterais em escada, as meias larguras, H e o tronco de 'tronco' passos. */
-	private Patio patio(Povoado m, int k, long sp, int vias, int direita, int tronco) {
+	/**
+	 * O pátio de m no rumo k: a principal, as laterais em escada, as meias larguras, H, o tronco de 'tronco' passos e as vias
+	 * de carga dos 'cargas' (os lados +1 ou −1, na ordem do Terminais.lados): cada uma é a próxima lateral do lado dela, com a
+	 * ordem depois de todas as laterais (as sementes das laterais não mudam).
+	 */
+	private Patio patio(Povoado m, int k, long sp, int vias, int direita, int tronco, int[] cargas) {
 		int[] p = porta(m, k, m.raio() + PORTA);
 		int[] u = Roteador.RUMO[k];
 		int ke = (k + 4) & 7;
@@ -805,6 +819,10 @@ public final class Ferrovias {
 		int cordas = eixoReto ? 4 : 6;
 		int aoLongo = eixoReto ? 16 : 21;
 		int ordem = 2;
+		// onde a próxima via de cada lado sairia (a via de carga): {x, z, ao}, a mãe e a estação da agulha nela
+		int[][] proxima = new int[2][];
+		Trilho[] maeDaProxima = new Trilho[2];
+		double[] agulhaDaProxima = new double[2];
 		for (int lado : new int[] {1, -1}) {
 			int quantas = lado > 0 ? direita : vias - direita;
 			int c32 = Math.floorMod(4 * ke + lado, 32);
@@ -833,10 +851,34 @@ public final class Ferrovias {
 				x = bx + e[0] * ENTRE_AGULHAS;
 				z = bz + e[1] * ENTRE_AGULHAS;
 			}
+			int i = lado > 0 ? 0 : 1;
+			proxima[i] = new int[] {x, z, ao};
+			maeDaProxima[i] = mae;
+			agulhaDaProxima[i] = agulha;
+		}
+		// as vias de carga (M4A1b, Terminais): a próxima lateral de cada lado de carga, com a ordem depois de todas as laterais
+		List<Trilho> deCarga = new ArrayList<>();
+		for (int lado : cargas) {
+			int i = lado > 0 ? 0 : 1;
+			int x = proxima[i][0];
+			int z = proxima[i][1];
+			int resto = n - proxima[i][2] - aoLongo;
+			long sv = Povoados.mistura(sp ^ (0x51DEL * ordem));
+			int c32 = Math.floorMod(4 * ke + lado, 32);
+			int[] c = Roteador.vetor(c32);
+			int bx = x + c[0] * cordas;
+			int bz = z + c[1] * cordas;
+			List<Perna> pv = new ArrayList<>();
+			Perna s = new Perna(x, z, c32, cordas, 0);
+			pv.add(s);
+			pv.add(new Perna(bx, bz, 4 * ke, resto, s.comprimento()));
+			Trecho tv = Roteador.trecho(no(x, z, sv ^ 1), no(bx + e[0] * resto, bz + e[1] * resto, sv ^ 2), sv, pv);
+			deCarga.add(new Trilho(tv, Papel.PATIO, ordem++, List.copyOf(pv), MEIA_LARGURA, MEIA_LARGURA, maeDaProxima[i], agulhaDaProxima[i], 1, h, h));
 		}
 		double meiaDireita = MEIA_LARGURA + direita * espaco(k);
 		double meiaEsquerda = MEIA_LARGURA + (vias - direita) * espaco(k);
-		return new Patio(principal, List.copyOf(laterais), meiaEsquerda, meiaDireita, h, m, k, tronco > 0 ? tronco(gx, gz, k, tronco, sp, h) : null);
+		return new Patio(principal, List.copyOf(laterais), meiaEsquerda, meiaDireita, h, m, k, tronco > 0 ? tronco(gx, gz, k, tronco, sp, h) : null,
+				List.copyOf(deCarga));
 	}
 
 	/**
@@ -893,13 +935,143 @@ public final class Ferrovias {
 		}
 		int[] g = p.garganta();
 		Trilho tronco = ate > 0 ? tronco(g[0], g[1], p.rumo(), ate, p.semente(), p.H()) : null;
-		return new Patio(p.principal(), p.vias(), p.meiaEsquerda(), p.meiaDireita(), p.H(), m, p.rumo(), tronco);
+		return new Patio(p.principal(), p.vias(), p.meiaEsquerda(), p.meiaDireita(), p.H(), m, p.rumo(), tronco, p.cargas());
 	}
 
 	/** O pátio de m numa lista (vazia sem pátio; nunca mais de um). */
 	public List<Patio> patios(Povoado m) {
 		Patio p = this.patio(m);
 		return p == null ? List.of() : List.of(p);
+	}
+
+	// ============================================================ o terminal de carga e as estações (M4A1b, nível 1)
+	/**
+	 * O TERMINAL DE CARGA de m (Terminais), pelo pátio PLANEJADO: o que as reservas leem, sem pedir as linhas (sem ciclo); null
+	 * sem pátio planejado, no pátio diagonal ou sem lado de carga livre.
+	 */
+	public Terminais.Terminal terminalPlanejado(Povoado m) {
+		if (!this.comTrem(m)) {
+			return null;
+		}
+		Optional<Terminais.Terminal> guardado = this.terminaisPlanejados.get(m.semente());
+		if (guardado != null) {
+			return guardado.orElse(null);
+		}
+		Plano plano = this.plano(m);
+		Terminais.Terminal t = plano == null ? null : Terminais.de(this.povoados, plano.patio());
+		return this.terminaisPlanejados.guardar(m.semente(), Optional.ofNullable(t)).orElse(null);
+	}
+
+	/**
+	 * O TERMINAL DE CARGA de m de verdade: o do pátio final (com o tronco aparado), só se o pátio existe (alguma linha saiu);
+	 * os lados, a testa e as reservas são os mesmos do planejado. É o que a PlantaDoTerminal (nível 2) e os trens leem.
+	 */
+	public Terminais.Terminal terminal(Povoado m) {
+		Patio p = this.patio(m);
+		if (p == null || this.terminalPlanejado(m) == null) {
+			return null;
+		}
+		Optional<Terminais.Terminal> guardado = this.terminais.get(m.semente());
+		if (guardado != null) {
+			return guardado.orElse(null);
+		}
+		return this.terminais.guardar(m.semente(), Optional.ofNullable(Terminais.de(this.povoados, p))).orElse(null);
+	}
+
+	/** As metrópoles com trem cujo terminal pode chegar a até 'folga' do retângulo (o centro a até raio + PORTA + PATIO + 80). */
+	private List<Povoado> comTremPerto(int x0, int z0, int x1, int z1, double folga) {
+		double alcance = 520 + PORTA + PATIO + 80 + folga;
+		int cel = Povoados.CELULA_METROPOLE;
+		List<Povoado> saida = new ArrayList<>();
+		for (int cx = (int) Math.floor((x0 - alcance) / cel); cx <= (int) Math.floor((x1 + alcance) / cel); cx++) {
+			for (int cz = (int) Math.floor((z0 - alcance) / cel); cz <= (int) Math.floor((z1 + alcance) / cel); cz++) {
+				Povoado m = this.povoados.metropoleDaCelula(cx, cz);
+				if (m == null || !this.comTrem(m)) {
+					continue;
+				}
+				double dx = Math.max(0, Math.max(x0 - m.x(), m.x() - x1));
+				double dz = Math.max(0, Math.max(z0 - m.z(), m.z() - z1));
+				if (Math.hypot(dx, dz) <= m.raio() + PORTA + PATIO + 80 + folga) {
+					saida.add(m);
+				}
+			}
+		}
+		saida.sort(Comparator.comparingLong(Povoado::semente));
+		return saida;
+	}
+
+	/** Os terminais de verdade (o pátio existe) com alguma reserva a até 'folga' do retângulo, pela semente da metrópole. */
+	public List<Terminais.Terminal> terminaisPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<Terminais.Terminal> saida = new ArrayList<>();
+		for (Povoado m : this.comTremPerto(x0, z0, x1, z1, folga)) {
+			Terminais.Terminal planejado = this.terminalPlanejado(m);
+			if (planejado == null || !encosta(planejado.reservas(), x0, z0, x1, z1, folga)) {
+				continue;
+			}
+			Terminais.Terminal t = this.terminal(m);
+			if (t != null) {
+				saida.add(t);
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * As RESERVAS DOS TERMINAIS (nível 1) a até 'folga' do retângulo: saem do pátio PLANEJADO (Ferrovias.plano), sem pedir a
+	 * rota das linhas nem o chão. É a única conta de reservas que pode ser lida de dentro da rota (um desvio das linhas, um
+	 * obstáculo do roteador): as das estações pedem a rota (reservasPerto).
+	 */
+	public List<Terminais.Reserva> reservasDosTerminais(int x0, int z0, int x1, int z1, double folga) {
+		List<Terminais.Reserva> saida = new ArrayList<>();
+		for (Povoado m : this.comTremPerto(x0, z0, x1, z1, folga)) {
+			Terminais.Terminal t = this.terminalPlanejado(m);
+			if (t == null) {
+				continue;
+			}
+			for (Terminais.Reserva r : t.reservas()) {
+				if (r.encosta(x0, z0, x1, z1, folga)) {
+					saida.add(r);
+				}
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * Todas as RESERVAS (nível 1) a até 'folga' do retângulo: as dos terminais (reservasDosTerminais, sem rota) e as das estações
+	 * candidatas (Estacoes.candidatasPerto). As das estações PEDEM A ROTA: a candidata de cada vila perto pede o ramal dela
+	 * (Ferrovias.ramal: a rota do ramal e as linhas perto) ou, sem ramal, as linhas perto (a parada). Quem lê: as ruínas e os
+	 * postos (CorredorDoTrilho), o aeroporto, o mobiliário; nada que a rota das linhas leia (seria um ciclo).
+	 */
+	public List<Terminais.Reserva> reservasPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<Terminais.Reserva> saida = this.reservasDosTerminais(x0, z0, x1, z1, folga);
+		for (Estacoes.Estacao e : this.estacoes.candidatasPerto(x0, z0, x1, z1, folga)) {
+			for (Terminais.Reserva r : e.reservas()) {
+				if (r.encosta(x0, z0, x1, z1, folga)) {
+					saida.add(r);
+				}
+			}
+		}
+		return saida;
+	}
+
+	/** Alguma reserva (terminal ou estação) a até 'folga' do retângulo? */
+	public boolean reservado(int x0, int z0, int x1, int z1, double folga) {
+		return !this.reservasPerto(x0, z0, x1, z1, folga).isEmpty();
+	}
+
+	private static boolean encosta(List<Terminais.Reserva> reservas, int x0, int z0, int x1, int z1, double folga) {
+		for (Terminais.Reserva r : reservas) {
+			if (r.encosta(x0, z0, x1, z1, folga)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** As estações (nível 1: a geometria das de testa e das paradas candidatas). */
+	public Estacoes estacoes() {
+		return this.estacoes;
 	}
 
 	/** Os pátios PLANEJADOS (com o tronco inteiro) das metrópoles com trem de 'nos': o que a rota e as travas leem (sem ciclo). */

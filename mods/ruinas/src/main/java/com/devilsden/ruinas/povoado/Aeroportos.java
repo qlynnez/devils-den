@@ -66,6 +66,11 @@ public final class Aeroportos {
 	static final double LONGE_DA_RODOVIA = 112;
 	/** Nenhum ponto de trilho a menos disto (mais a meia largura dele) da cerca. */
 	static final double LONGE_DO_TRILHO = 80;
+	/**
+	 * Nenhuma reserva do terminal de carga nem das estações (M4A1b, Ferrovias.reservasPerto: os lotes, as ruas e o acesso
+	 * deles) a menos disto da cerca: a MISTURA do chão e 16 de folga (proposta do agente, 07/10/2026).
+	 */
+	static final double LONGE_DA_RESERVA = MISTURA + 16;
 	/** O acesso: longe das rodovias da rede fora da cidade, a 20° delas na borda da cidade, longe das vilas e dos trilhos. */
 	static final double ACESSO_LONGE_DA_RODOVIA = 64;
 	static final double ACESSO_ANGULO = 20;
@@ -291,7 +296,8 @@ public final class Aeroportos {
 	}
 
 	/** O que o sítio de uma metrópole evita, lido uma vez: as outras metrópoles, as vilas, as rodovias, os trilhos e os vulcões. */
-	private record Obstaculos(List<Povoado> metropoles, List<Povoado> vilas, List<Trecho> rodovias, List<Trilho> trilhos, List<double[]> vulcoes) {
+	private record Obstaculos(List<Povoado> metropoles, List<Povoado> vilas, List<Trecho> rodovias, List<Trilho> trilhos,
+			List<Terminais.Reserva> reservas, List<double[]> vulcoes) {
 	}
 
 	private final Povoados povoados;
@@ -421,9 +427,11 @@ public final class Aeroportos {
 		}
 		List<Trecho> rodovias = this.povoados.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0);
 		List<Trilho> trilhos = this.ferrovias.trilhosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0);
+		// as reservas do terminal de carga e das estações (M4A1b): também nível 1 (a rota das linhas não lê o aeroporto)
+		List<Terminais.Reserva> reservas = this.ferrovias.reservasPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0);
 		List<double[]> vulcoes = this.vulcoes.centros(m.x() - r - LONGE_DO_VULCAO, m.z() - r - LONGE_DO_VULCAO, m.x() + r + LONGE_DO_VULCAO,
 				m.z() + r + LONGE_DO_VULCAO);
-		return new Obstaculos(metropoles, vilas, rodovias, trilhos, vulcoes);
+		return new Obstaculos(metropoles, vilas, rodovias, trilhos, reservas, vulcoes);
 	}
 
 	/** A busca em ordem fixa: as folgas a partir da preferida, os 16 rumos a partir do giro, as orientações. */
@@ -586,6 +594,11 @@ public final class Aeroportos {
 				return M_TRILHO;
 			}
 		}
+		for (Terminais.Reserva q : ob.reservas()) {
+			if (q.encosta(cerca[0], cerca[1], cerca[2], cerca[3], LONGE_DA_RESERVA)) {
+				return M_TRILHO;
+			}
+		}
 		return this.motivoDoAcesso(cand, ob);
 	}
 
@@ -624,6 +637,17 @@ public final class Aeroportos {
 			int[] perto = Povoados.indicesPerto(t.trecho(), caixa[0], caixa[1], caixa[2], caixa[3], folga);
 			if (perto != null && (cruza(a, 0, n - 1, t.trecho(), perto[0], perto[1]) || pertoDe(a, 0, n - 1, t.trecho(), perto[0], perto[1], folga))) {
 				return M_ACESSO_TRILHO;
+			}
+		}
+		for (Terminais.Reserva q : ob.reservas()) {
+			if (!q.encosta((int) Math.floor(caixa[0]), (int) Math.floor(caixa[1]), (int) Math.ceil(caixa[2]), (int) Math.ceil(caixa[3]),
+					ACESSO_LONGE_DO_TRILHO)) {
+				continue;
+			}
+			for (int i = 0; i < n; i++) {
+				if (q.distancia(xs[i], zs[i]) < ACESSO_LONGE_DO_TRILHO) {
+					return M_ACESSO_TRILHO;
+				}
 			}
 		}
 		// fora do círculo da cidade (raio + 8): nem cruza rodovia da rede, nem passa a menos de 64 dela

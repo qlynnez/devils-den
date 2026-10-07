@@ -22,6 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * Cada chunk põe só os blocos dele: o do meio do carro (com a ficha) e os pedaços; assim o carro sai
  * inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há ar, planta ou entulho (não
  * derruba poste nem muro); o do meio entra sempre.
+ * Desde o M4A1b, depois dos carros, os TRENS E AS MÁQUINAS (Composicoes: a ficha e o Mecanismo). O trem é a exceção que
+ * fica EM CIMA da via (o NoTrilho é dos carros): o chão dele é o topo do trilho, e a célula mais baixa da coluna do meio cai
+ * no bloco do trilho (o trilho do pátio fica no nível 0, com o topo 3 px acima do bloco de baixo). O bloco do meio dele vai
+ * na célula MAIS BAIXA LIVRE da coluna do meio (ar, planta, entulho ou um pedaço de outro veículo), ou, sem nenhuma livre (o
+ * veículo baixo deitado), na camada do lastro ou do cascalho debaixo dele: nunca apaga o trilho, o cais nem o carro que já
+ * estava ali. A ficha guarda o meio em relação ao bloco: o desenho não muda.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
@@ -39,7 +45,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 			}
 		}
-		if (carros.isEmpty()) {
+		// os trens e as máquinas (M4A1b): depois dos carros, com o bloco do meio fora do trilho e do cais (Composicoes)
+		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		if (carros.isEmpty() && daFerrovia.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -65,6 +73,66 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 				fez = true;
 			}
+		}
+		for (NaFerrovia v : daFerrovia) {
+			fez |= colocar(level, v, x0, z0, pos);
+		}
+		return fez;
+	}
+
+	/**
+	 * Um veículo da ferrovia no chunk: os pedaços onde está livre e o bloco do meio na célula mais baixa livre da coluna do meio
+	 * (ou num pedaço de outro veículo: o contêiner em cima da plataforma), com a ficha e o Mecanismo. A coluna do meio é de um
+	 * chunk só, e o que já está nela (o trilho, o lastro, o cais, os carros) foi posto antes, neste chunk: a conta não depende
+	 * da ordem dos chunks.
+	 */
+	private static boolean colocar(WorldGenLevel level, NaFerrovia v, int x0, int z0, BlockPos.MutableBlockPos pos) {
+		Carro c = v.carro();
+		List<Pegada.Celula> celulas = Pegada.celulas(c);
+		int mx = c.mestreX();
+		int mz = c.mestreZ();
+		boolean noChunk = mx >= x0 && mx <= x0 + 15 && mz >= z0 && mz <= z0 + 15;
+		Pegada.Celula mestre = null;
+		if (noChunk) {
+			List<Pegada.Celula> daColuna = new ArrayList<>();
+			for (Pegada.Celula cel : celulas) {
+				if (cel.x() == mx && cel.z() == mz) {
+					daColuna.add(cel);
+				}
+			}
+			daColuna.sort((a, b) -> Integer.compare(a.y(), b.y()));
+			for (Pegada.Celula cel : daColuna) {
+				BlockState aqui = level.getBlockState(pos.set(cel.x(), cel.y(), cel.z()));
+				if (livre(aqui) || aqui.is(BlocosCarros.PARTE)) {
+					mestre = cel;
+					break;
+				}
+			}
+			// nenhuma livre (o veículo baixo deitado no lastro): a camada do lastro ou do cascalho debaixo dele; nunca o trilho
+			for (int i = 0; i < daColuna.size() && mestre == null; i++) {
+				Pegada.Celula cel = daColuna.get(i);
+				BlockState aqui = level.getBlockState(pos.set(cel.x(), cel.y(), cel.z()));
+				if (aqui.is(BlocosRuinas.LASTRO) || aqui.is(BlocosRuinas.CASCALHO)) {
+					mestre = cel;
+				}
+			}
+		}
+		boolean fez = false;
+		for (Pegada.Celula cel : celulas) {
+			if (cel.x() < x0 || cel.x() > x0 + 15 || cel.z() < z0 || cel.z() > z0 + 15) {
+				continue;
+			}
+			boolean eMestre = cel.equals(mestre);
+			pos.set(cel.x(), cel.y(), cel.z());
+			if (!eMestre && !livre(level.getBlockState(pos))) {
+				continue;
+			}
+			BlockState estado = (eMestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
+			level.setBlock(pos, estado, 2);
+			if (eMestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
+				be.guardar(c, v.mecanismo());
+			}
+			fez = true;
 		}
 		return fez;
 	}

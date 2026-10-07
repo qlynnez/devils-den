@@ -1,0 +1,104 @@
+# M4A1b, os galpões, as estações, os trens e o maquinário no jogo pela primeira vez (proposta do agente, 07/10/2026): a
+# contagem por lugar pela conta (os galpões, os trens e as máquinas de cada metrópole com pátio, e se o que o mod Carros pôs
+# confere com a planta) e as fotos: o terminal de cima e de lado, os armazéns com o cais, as pilhas de contêineres, o
+# pórtico, a estação de testa e a parada ao lado da linha, e os trens (parado no pátio, os vagões soltos, descarrilado na
+# garganta, a sanfona fora do trilho, parado na linha) e as máquinas (a empilhadeira, a reach stacker, o auto de linha).
+# Mundo NOVO (teste_m4j): o terminal e os trens só nascem em chunk novo. O ir procura a até 6.000 blocos.
+mundo teste_m4j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd ferrovia carga 16000 m4a1b_carga
+comando dd ferrovia ir terminal 0 cima 0 70
+sincronizar 8000
+esperar 600
+foto m4a1b_terminal_de_cima
+comando dd ferrovia ir terminal 0 diagonal 60 30
+sincronizar 5000
+esperar 400
+foto m4a1b_terminal
+comando dd ferrovia ir galpao 0 ao_longo 22 6
+sincronizar 4000
+esperar 300
+foto m4a1b_galpao
+comando dd ferrovia ir galpao 1 diagonal 26 10
+sincronizar 4000
+esperar 300
+foto m4a1b_galpao_b
+comando dd ferrovia ir galpao 2 lado 24 8
+sincronizar 4000
+esperar 300
+foto m4a1b_galpao_c
+comando dd ferrovia ir conteineres 0 diagonal 18 8
+sincronizar 4000
+esperar 300
+foto m4a1b_conteineres
+comando dd ferrovia ir conteineres 1 lado 14 5
+sincronizar 4000
+esperar 300
+foto m4a1b_conteineres_b
+comando dd ferrovia ir portico 0 diagonal 36 18
+sincronizar 4000
+esperar 300
+foto m4a1b_portico
+comando dd ferrovia ir parado 0 diagonal 24 8
+sincronizar 4000
+esperar 300
+foto m4a1b_parado
+comando dd ferrovia ir vagao_solto 0 diagonal 18 6
+sincronizar 4000
+esperar 300
+foto m4a1b_vagao_solto
+comando dd ferrovia ir descarrilado 0 diagonal 26 12
+sincronizar 4000
+esperar 300
+foto m4a1b_descarrilado
+comando dd ferrovia ir descarrilado 0 cima 0 32
+sincronizar 3000
+esperar 300
+foto m4a1b_descarrilado_de_cima
+comando dd ferrovia ir empilhadeira 0 diagonal 8 3
+sincronizar 4000
+esperar 300
+foto m4a1b_empilhadeira
+comando dd ferrovia ir reach_stacker 0 diagonal 14 6
+sincronizar 4000
+esperar 300
+foto m4a1b_reach_stacker
+comando dd ferrovia ir auto_de_linha 0 diagonal 10 4
+sincronizar 4000
+esperar 300
+foto m4a1b_auto_de_linha
+comando dd ferrovia ir sanfona 0 diagonal 32 16
+sincronizar 5000
+esperar 400
+foto m4a1b_sanfona
+comando dd ferrovia ir sanfona 0 cima 0 42
+sincronizar 3000
+esperar 300
+foto m4a1b_sanfona_de_cima
+comando dd ferrovia ir sanfona 1 lado 26 8
+sincronizar 5000
+esperar 400
+foto m4a1b_sanfona_b
+comando dd ferrovia ir na_linha 0 diagonal 24 8
+sincronizar 5000
+esperar 400
+foto m4a1b_na_linha
+comando dd ferrovia ir estacao 0 ao_longo 22 6
+sincronizar 5000
+esperar 400
+foto m4a1b_estacao
+comando dd ferrovia ir estacao 1 diagonal 26 10
+sincronizar 5000
+esperar 400
+foto m4a1b_estacao_b
+comando dd ferrovia ir parada 0 diagonal 22 8
+sincronizar 5000
+esperar 400
+foto m4a1b_parada
+sair

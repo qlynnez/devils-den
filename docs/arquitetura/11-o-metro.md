@@ -196,7 +196,7 @@ coluna. A tabela `CANAIS` e o teste conferem que nenhum se repete nem sai da fai
 |---|---|---|---|
 | `azulejo` | Azulejo | cor (branco, creme, cinza) × rachado | o ladrilho de metrô (7 × 3 px em fiada corrida), o rejunte, o brilho do esmalte, a sujeira; rachado: a peça caída mostra o reboco |
 | `aduela` | Aduela | rachada | o segmento pré-moldado do tubo: as juntas desencontradas, os nichos dos parafusos, a infiltração |
-| `laje_de_concreto` | SlabBlock | a laje (a dupla é o concreto) | a passarela, o teto de concreto da cobertura |
+| `laje_de_concreto` | SlabBlock | a laje (a dupla é o concreto); a mesma do cais do terminal (M4A1b): registrada uma vez só, nos `BlocosRuinas` (o `BlocosDoMetro.LAJE_DE_CONCRETO` aponta para ela), e escrita pelo `lab/gera_galpoes.py` | a passarela, o teto de concreto da cobertura |
 | `borda_da_plataforma` | SlabBlock | a laje (a dupla, o bloco cheio) | o piso tátil amarelo de alerta, os botões (sem palavra) |
 | `luminaria_de_teto` | LuminariaDeTeto | eixo (x, z) × estado (inteira, pendurada, caída) | a calha fluorescente apagada; sem colisão |
 | `placa_do_metro` | Letreiro | facing | o símbolo nas duas faces: a frente de um trem (o contorno claro, a janela larga escura, os dois faróis) em fundo azul, sem letra |
@@ -287,7 +287,7 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
   na primeira medida).
 - **A escada da praça** não tem patamar no meio e tem só uma fileira em cima (a praça tem 15 blocos de cada lado); a da
   avenida tem o patamar a cada 6. A estação da praça cuja escada não cabe (funda demais) tenta a da avenida.
-- **Os blocos novos** são 6: o azulejo, a aduela, a laje de concreto, a borda da plataforma, a luminária de teto e a placa;
+- **Os blocos novos** são 6: o azulejo, a aduela, a laje de concreto (desde a integração com o M4A1b, a mesma do terminal), a borda da plataforma, a luminária de teto e a placa;
   o estudo pedia também o TRILHO_DE_METRO (vale o da ferrovia) e o próprio para-choque (vale o da ferrovia).
 - **O D3** fica como no plano: o corte em raio 465 (as maiores). A crítica recomendava metrô em toda metrópole; o dono
   decidiu "Apenas as maiores metrópoles". **Aprovado pelo dono em 07/10/2026**, junto com o tamanho da rede (1 a 3

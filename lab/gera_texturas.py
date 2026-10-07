@@ -2348,6 +2348,171 @@ def geradores_do_aeroporto():
             (m, "biruta_branca_rasgada", lambda: _pano(9915, BIRUTA_BRANCA, True)),
             (m, "carreta_de_bagagem", carreta_de_bagagem), (m, "carreta_estrado", carreta_estrado),
             (m, "escada_de_embarque", escada_de_embarque), (m, "escada_degrau", escada_degrau), (m, "roda", roda)]
+# ------------------------------------------------- o terminal de carga e a estacao (M4A1b)
+# Sementes 9801 a 9835 (a faixa 9801-9849 e' do M4A1b; 9901-9920 sao do aeroporto, M4A1d). O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
+# com a onda atravessada; a folha da porta com as duas barras da tranca, simetrica: as duas folhas da ponta usam a mesma; a
+# porta aberta, o escuro de dentro), o letreiro da estacao (a locomotiva de frente, sem palavra) e o relogio parado (o
+# mostrador com os tracos das horas, sem numero, e os ponteiros em quatro horas).
+CORES_DO_CONTEINER = {
+    "azul": ["#2E4A66", "#36557A", "#3E5F86", "#486A90"],
+    "vermelho": ["#6E2E26", "#7E372D", "#8C4035", "#98493D"],
+    "verde": ["#33503A", "#3B5C43", "#44684C", "#4E7355"],
+    "laranja": ["#8A4A22", "#9A5528", "#A86030", "#B46B38"],
+    "cinza": ["#6A6C6C", "#767878", "#828484", "#8E9090"],
+    "marrom": ["#4E3424", "#5A3C2A", "#664530", "#724E37"],
+}
+SEMENTES_DO_CONTEINER = {"azul": 9801, "vermelho": 9805, "verde": 9809, "laranja": 9813, "cinza": 9817, "marrom": 9821}
+
+
+def _onda_do_conteiner(rng, cores, vertical=True):
+    """A chapa ondulada: a onda a cada 4 pixels (a crista clara, o vale escuro), na cor desbotada, com ruido."""
+    claro, medio, escuro = hexa(cores[3]), hexa(cores[1]), hexa(cores[0])
+    img = np.zeros((N, N, 3))
+    perfil = [claro, medio, escuro, medio]
+    for i in range(N):
+        cor = perfil[i % 4]
+        if vertical:
+            img[:, i] = cor
+        else:
+            img[i, :] = cor
+    img += (rng.random((N, N, 1)) - 0.5) * 9
+    return img
+
+
+def _conteiner_lado(nome):
+    rng = np.random.default_rng(SEMENTES_DO_CONTEINER[nome])
+    img = _onda_do_conteiner(rng, CORES_DO_CONTEINER[nome])
+    # a ferrugem: poucas manchas pequenas (o bloco se repete na pilha: a mancha grande vira padrao) e o escorrido das cristas
+    img = _ferrugem(img, rng, 0.84, ("#5A3622", "#6E4228", "#80502E"))
+    for _ in range(5):
+        x = int(rng.integers(0, N // 4)) * 4 + int(rng.integers(0, 2))
+        y0 = int(rng.integers(0, 6))
+        for y in range(y0, min(N, y0 + int(rng.integers(5, 13)))):
+            img[y, x] = img[y, x] * 0.55 + hexa("#7A4A2C") * 0.45
+    return _envelhecer(img, rng, 0.04, 0.1)
+
+
+def _conteiner_teto(nome):
+    rng = np.random.default_rng(SEMENTES_DO_CONTEINER[nome] + 1)
+    img = _onda_do_conteiner(rng, CORES_DO_CONTEINER[nome], vertical=False)
+    img = _ferrugem(img, rng, 0.55, ("#5A3622", "#6E4228", "#80502E"))
+    poeira = ruido(rng, 4) > 0.65
+    img[poeira] = img[poeira] * 0.7 + hexa("#8A7E6A") * 0.3
+    return _envelhecer(img, rng, 0.05, 0.14)
+
+
+def _conteiner_porta(nome):
+    """A folha da porta (simetrica): a chapa lisa com os frisos, as duas barras da tranca de cima a baixo (com a alavanca no
+    meio), as dobradicas nas bordas e a ferrugem nas barras."""
+    rng = np.random.default_rng(SEMENTES_DO_CONTEINER[nome] + 2)
+    cores = CORES_DO_CONTEINER[nome]
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), cores[1:])
+    for y in (3, 8, 13):
+        img[y, :] = img[y, :] * 0.78
+    barra = paleta(normalizar(rng.random((N, N))), ["#3A3632", "#46413C", "#524B45"])
+    for x in (4, 11):
+        img[:, x] = barra[:, x]
+        img[:, x + 1] = barra[:, x + 1] * 0.8
+        img[7, x - 1:x + 3] = hexa("#5A524A")
+        img[8, x - 1] = hexa("#2E2A26")
+    for y in (2, 6, 10, 14):
+        img[y, 0] = img[y, N - 1] = hexa("#2E2A26")
+    img[:, 0] = img[:, 0] * 0.7
+    img[:, N - 1] = img[:, N - 1] * 0.7
+    img = _ferrugem(img, rng, 0.78, ("#5A3622", "#6E4228", "#80502E"))
+    return _envelhecer(img, rng, 0.04, 0.1)
+
+
+def _conteiner_aberta(nome):
+    """A porta aberta: o escuro de dentro (a chapa de dentro mal se ve) e o batente da cor do conteiner nas bordas."""
+    rng = np.random.default_rng(SEMENTES_DO_CONTEINER[nome] + 3)
+    img = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), ["#141210", "#1C1916", "#24201C"])
+    cor = hexa(CORES_DO_CONTEINER[nome][1])
+    img[:, 0] = cor * 0.8
+    img[:, N - 1] = cor * 0.8
+    return img
+
+
+def conteiner_fundo():
+    rng = np.random.default_rng(9830)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#2A2622", "#332E29", "#3C3630"])
+    for x in (3, 12):
+        img[:, x] = hexa("#221E1B")
+    return _ferrugem(img, rng, 0.6)
+
+
+DESENHOS["locomotiva"] = [
+    "..########..",
+    ".##########.",
+    ".#ww#ww#ww#.",
+    ".#ww#ww#ww#.",
+    ".##########.",
+    ".##########.",
+    ".#o######o#.",
+    ".##########.",
+    "############",
+    "#..#....#..#",
+    "..##....##..",
+    "............",
+]
+
+
+def letreiro_estacao():
+    """O letreiro da estacao: a locomotiva de frente (as janelas da cabine, os farois, a viga do para-choque), sem palavra,
+    no fundo azul desbotado."""
+    return _letreiro(9831, ["#2A4664", "#304E6E", "#365678"], "locomotiva", {"#": "#D8D2C6", "w": "#3E4A56", "o": "#E8C04A"})
+
+
+def _relogio(hora):
+    """O relogio parado: o mostrador branco sujo e redondo na caixa de metal, os 12 tracos das horas (sem numero), os dois
+    ponteiros parados (a hora 0 a 3) e o vidro trincado."""
+    import math
+    rng = np.random.default_rng(9832 + hora)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#3A3734", "#433F3B", "#4C4843"])
+    meio = 7.5
+    branco = paleta(normalizar(rng.random((N, N))), ["#B8B2A4", "#C2BCAE", "#CCC6B8"])
+    for y in range(N):
+        for x in range(N):
+            r = math.hypot(x - meio, y - meio)
+            if r <= 6.6:
+                img[y, x] = branco[y, x]
+            elif r <= 7.4:
+                img[y, x] = hexa("#24211E")
+    for k in range(12):
+        a = k * math.pi / 6
+        x = int(round(meio + 5.6 * math.sin(a)))
+        y = int(round(meio - 5.6 * math.cos(a)))
+        img[y, x] = hexa("#2A2724")
+    # os ponteiros parados: (hora, minuto) de cada estado
+    horas = [(10, 10), (4, 42), (7, 25), (1, 55)][hora]
+    for comprimento, angulo in ((3.6, (horas[0] % 12 + horas[1] / 60) * math.pi / 6), (5.4, horas[1] * math.pi / 30)):
+        for t in np.linspace(0, comprimento, 12):
+            x = int(round(meio + t * math.sin(angulo)))
+            y = int(round(meio - t * math.cos(angulo)))
+            img[y, x] = hexa("#1E1B19")
+    img[7:9, 7:9] = hexa("#5A3A24")
+    # o vidro trincado: uma rachadura clara
+    x, y = int(rng.integers(3, 6)), int(rng.integers(3, 6))
+    for k in range(int(rng.integers(4, 8))):
+        if 0 <= y + k < N and 0 <= x + k // 2 < N:
+            img[y + k, x + k // 2] = img[y + k, x + k // 2] * 0.6 + hexa("#E8E4DA") * 0.4
+    return _envelhecer(img, rng, 0.04, 0.1)
+
+
+def geradores_do_terminal():
+    """As entradas (mod, nome, gerador) do terminal de carga e da estacao para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    saida = []
+    for nome in CORES_DO_CONTEINER:
+        saida.append((m, "conteiner_" + nome, lambda n=nome: _conteiner_lado(n)))
+        saida.append((m, "conteiner_" + nome + "_teto", lambda n=nome: _conteiner_teto(n)))
+        saida.append((m, "conteiner_" + nome + "_porta", lambda n=nome: _conteiner_porta(n)))
+        saida.append((m, "conteiner_" + nome + "_aberta", lambda n=nome: _conteiner_aberta(n)))
+    saida.append((m, "conteiner_fundo", conteiner_fundo))
+    saida.append((m, "letreiro_estacao", letreiro_estacao))
+    for h in range(4):
+        saida.append((m, "relogio_%d" % h, lambda h=h: _relogio(h)))
+    return saida
 
 
 GERADORES = [
@@ -2425,6 +2590,7 @@ GERADORES += geradores_da_ferrovia()
 GERADORES += geradores_da_cancela()
 GERADORES += geradores_do_metro()
 GERADORES += geradores_do_aeroporto()
+GERADORES += geradores_do_terminal()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

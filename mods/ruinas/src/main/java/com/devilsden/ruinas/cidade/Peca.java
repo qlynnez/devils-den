@@ -58,7 +58,13 @@ public enum Peca {
 	BAU, BARRIL, BARRIL_DEITADO,
 	// ------------------------------------------------------------------------------- o aeroporto (M4A1d)
 	/** O concreto queimado, preto de fuligem: as partes do terminal e da torre que pegaram fogo (o resto ficou de pé). */
-	QUEIMADO;
+	QUEIMADO,
+	// --------------------------------------------------------------------- a ferrovia (M4A1b)
+	/**
+	 * A laje de concreto (o deque do cais: o topo a 1,5 do piso, a altura do piso do vagão), a corrente do pórtico (a do jogo),
+	 * o letreiro da estação (a locomotiva, sem palavra; rumo: para onde olha) e o relógio parado (rumo: para onde olha).
+	 */
+	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

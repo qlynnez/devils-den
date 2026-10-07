@@ -59,6 +59,8 @@ public final class Arquiteto {
 			case ESTACIONAMENTO -> PrediosDaMetropole.estacionamento(w, d, p.estado(), r);
 			case PARQUE -> PrediosDaMetropole.parque(w, d, r);
 			case TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES -> PrediosDoAeroporto.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
+			case ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA -> PrediosDaFerrovia.desenhar(p.tipo(), w, d, p.andares(), p.estado(),
+					p.semente(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 		};
 		Volume v = desenho.volume().girado(p.frente());
@@ -1130,7 +1132,10 @@ public final class Arquiteto {
 			case TERMINAL -> "shopping";
 			case HANGAR -> "galpao";
 			case TORRE_DE_CONTROLE -> "escritorio";
-			case PRACA, PARQUE, TANQUES -> null;
+			// a ferrovia (M4A1b)
+			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
+			case ESTACAO -> "escritorio";
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA -> null;
 		};
 	}
 
@@ -1160,7 +1165,10 @@ public final class Arquiteto {
 			case TERMINAL -> 4 + (int) (u * 9);
 			case HANGAR -> 2 + (int) (u * 5);
 			case TORRE_DE_CONTROLE -> 1 + (int) (u * 3);
-			case PRACA, PARQUE, TANQUES -> 0;
+			case ARMAZEM -> 3 + (int) (u * 5);
+			case PATIO_DE_CARGA -> u < 0.3 ? 1 : 0;
+			case ESTACAO -> 1 + (int) (u * 3);
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA -> 0;
 		};
 		return Math.min(12, n);
 	}
@@ -1168,7 +1176,7 @@ public final class Arquiteto {
 	/** O mercado, a conveniência, o posto, o galpão, o estacionamento e os bombeiros guardam também em barris. */
 	static boolean usaBarril(Tipo tipo) {
 		return switch (tipo) {
-			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR -> true;
+			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR, ARMAZEM, PATIO_DE_CARGA -> true;
 			default -> false;
 		};
 	}

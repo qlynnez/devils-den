@@ -124,7 +124,7 @@ public final class MapaPlanta {
 				}
 			}
 			for (Predio p : predios) {
-				g.setColor(new Color(CORES.get(p.tipo())));
+				g.setColor(new Color(CORES.getOrDefault(p.tipo(), 0x8E7A5A)));
 				g.fillRect((p.x0() - x0) * ESCALA, (p.z0() - z0) * ESCALA, (p.x1() - p.x0() + 1) * ESCALA, (p.z1() - p.z0() + 1) * ESCALA);
 				g.setColor(new Color(0x1A1A1A));
 				g.setStroke(new BasicStroke(1));

@@ -20,6 +20,7 @@ import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.povoado.Terminais;
 
 /**
  * A PLANTA DO AEROPORTO (M4A1d; o desenho do estudo de 06/10/2026, proposta do agente; o pedido do dono em
@@ -1059,13 +1060,14 @@ public final class PlantaDoAeroporto implements Planta {
 		int primeira = this.dado(1, Aeroportos.C_APROXIMACAO) < 0.5 ? -1 : 1;
 		List<Trecho> rodovias = this.povoados.trechosPerto(st.alcance()[0], st.alcance()[1], st.alcance()[2], st.alcance()[3], 16);
 		List<Ferrovias.Trilho> trilhos = ferrovias.trilhosPerto(st.alcance()[0], st.alcance()[1], st.alcance()[2], st.alcance()[3], 0);
+		List<Terminais.Reserva> reservas = ferrovias.reservasPerto(st.alcance()[0], st.alcance()[1], st.alcance()[2], st.alcance()[3], 0);
 		for (int c = 0; c < cabeceiras; c++) {
 			int sinal = c == 0 ? primeira : -primeira;
 			for (int dist = 30; dist <= m.aproximacao(); dist += 30) {
 				int u = sinal * (meioLp + dist);
 				int[] vs = dist == 150 ? new int[] {-8, -4, 0, 4, 8} : new int[] {0};
 				for (int v : vs) {
-					if (Math.abs(u) == m.meiaU() || this.mastroDeAproximacaoBloqueado(u, v, rodovias, trilhos)) {
+					if (Math.abs(u) == m.meiaU() || this.mastroDeAproximacaoBloqueado(u, v, rodovias, trilhos, reservas)) {
 						continue;
 					}
 					double s = this.dado(k, Aeroportos.C_MASTRO);
@@ -1221,7 +1223,8 @@ public final class PlantaDoAeroporto implements Planta {
 	 * O mastro de aproximação não nasce a menos de 16 de uma rodovia, de um trilho ou do acesso, nem dentro de uma vila ou
 	 * metrópole (mais 16), nem numa cratera ou num lote.
 	 */
-	private boolean mastroDeAproximacaoBloqueado(int u, int v, List<Trecho> rodovias, List<Ferrovias.Trilho> trilhos) {
+	private boolean mastroDeAproximacaoBloqueado(int u, int v, List<Trecho> rodovias, List<Ferrovias.Trilho> trilhos,
+			List<Terminais.Reserva> reservas) {
 		int x = this.sitio.x(u, v);
 		int z = this.sitio.z(u, v);
 		List<Trecho> todos = new ArrayList<>(rodovias);
@@ -1236,6 +1239,11 @@ public final class PlantaDoAeroporto implements Planta {
 		}
 		for (Ferrovias.Trilho t : trilhos) {
 			if (Povoados.indicesPerto(t.trecho(), x, z, x, z, 16 + t.folga()) != null) {
+				return true;
+			}
+		}
+		for (Terminais.Reserva q : reservas) {
+			if (q.distancia(x + 0.5, z + 0.5) < 16) {
 				return true;
 			}
 		}

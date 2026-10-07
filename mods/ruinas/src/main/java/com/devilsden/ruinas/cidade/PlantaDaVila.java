@@ -64,6 +64,18 @@ public final class PlantaDaVila implements Planta {
 		return Collections.unmodifiableList(this.ruas);
 	}
 
+	/** O nó (a esquina ou a ponta de rua) da planta no bloco (x, z), ou null: a ponta da cruz, para a rua da estação (M4A1b). */
+	public Povoado esquina(int x, int z) {
+		for (Trecho rua : this.ruas) {
+			for (Povoado no : new Povoado[] {rua.a(), rua.b()}) {
+				if (no.x() == x && no.z() == z) {
+					return no;
+				}
+			}
+		}
+		return null;
+	}
+
 	@Override
 	public List<Predio> predios() {
 		return Collections.unmodifiableList(this.predios);

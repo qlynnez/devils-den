@@ -192,9 +192,18 @@ class AeroportosTest {
 								+ Math.max(t.meiaEsquerda(), t.meiaDireita()), "trilho perto de " + s);
 					}
 				}
+				// as reservas do terminal de carga e das estações (M4A1b): longe da cerca e da mistura do chão
+				for (Terminais.Reserva q : w.ferrovias().reservasPerto(cerca[0] - 600, cerca[1] - 600, cerca[2] + 600, cerca[3] + 600, 0)) {
+					assertFalse(q.encosta(cerca[0], cerca[1], cerca[2], cerca[3], Aeroportos.LONGE_DA_RESERVA), "reserva do terminal perto de " + s);
+					RESERVAS_PERTO[0]++;
+				}
 			}
 		}
+		System.out.printf(Locale.ROOT, "[aeroportos] reservas do M4A1b a até 600 da cerca: %d (nenhuma a menos de %.0f)%n", RESERVAS_PERTO[0],
+				Aeroportos.LONGE_DA_RESERVA);
 	}
+
+	private static final int[] RESERVAS_PERTO = new int[1];
 
 	@Test
 	void oAcessoSaiLimpoDaCidade() {
@@ -231,6 +240,12 @@ class AeroportosTest {
 				}
 				for (Trilho t : w.ferrovias().trilhosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0)) {
 					assertFalse(Aeroportos.cruza(a, 0, a.xs().length - 1, t.trecho(), 0, t.trecho().xs().length - 1), "acesso cruza trilho em " + s);
+				}
+				// o acesso também passa longe das reservas do terminal de carga e das estações (M4A1b)
+				for (Terminais.Reserva q : w.ferrovias().reservasPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0)) {
+					for (int i = 0; i < a.xs().length; i++) {
+						assertTrue(q.distancia(a.xs()[i], a.zs()[i]) >= Aeroportos.ACESSO_LONGE_DO_TRILHO, "acesso numa reserva do terminal em " + s);
+					}
 				}
 				for (Povoado v : w.povoados().nosPerto(m.x(), m.z(), 2)) {
 					if (v.tipo() != Tipo.VILA) {

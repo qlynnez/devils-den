@@ -97,5 +97,8 @@
   "block.devilsden_ruinas.laje_de_concreto": "Laje de Concreto",
   "block.devilsden_ruinas.borda_da_plataforma": "Borda da Plataforma",
   "block.devilsden_ruinas.luminaria_de_teto": "Luminária de Teto",
-  "block.devilsden_ruinas.placa_do_metro": "Placa do Metrô"
+  "block.devilsden_ruinas.placa_do_metro": "Placa do Metrô",
+  "block.devilsden_ruinas.conteiner": "Contêiner",
+  "block.devilsden_ruinas.letreiro_estacao": "Letreiro de Estação",
+  "block.devilsden_ruinas.relogio": "Relógio Parado"
 }

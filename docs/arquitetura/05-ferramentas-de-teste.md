@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -324,6 +324,23 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     tinta, o rachado e o buraco), os lugares de avião, os motivos dos candidatos recusados no jogo todo e o custo (as
     medidas do chão antes e depois, e o tempo). Rodado logo depois de criar o mundo perto de uma metrópole com aeroporto,
     mede a primeira visita.
+- O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
+  - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
+    dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a
+    plataforma da parada ao lado). A VISTA é em volta da frente do lote: ao_longo (a câmera na frente dele, olhando a
+    fachada), contra, lado, outro_lado, diagonal e cima;
+  - `/dd ferrovia carga RAIO NOME`: a contagem por lugar a até RAIO blocos (até 16.384), pela conta (sem gerar terreno), em
+    `saida/NOME/ferrovia_carga.json`: para cada metrópole com terminal, o rumo do pátio, os lados, a cota, os galpões, os
+    trens e os maquinários (a regra do dono), o pórtico, os lotes por tipo, as pilhas e os contêineres, as docas, as vias
+    livres, as ruas e se a rua da cidade chega; para cada estação, o tipo, os lotes, as ruas e a altura; os totais (trens
+    e maquinários por galpão, estações por tipo) e o custo. Desde a parte 2 do M4A1b, também o que o mod Carros pôs em cada
+    lugar ("postos": os trens e as máquinas, os veículos, as cenas e se conferem com a planta) e os totais dos postos.
+- Os trens e as máquinas no lugar (desde o M4A1b, parte 2, em TrensNaFerrovia; ver [[09-os-carros]] e [[10-a-ferrovia]]):
+  - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs trem (qualquer composição), parado (no pátio, com locomotiva),
+    vagao_solto (no pátio, sem locomotiva), descarrilado (na garganta do pátio), sanfona, na_linha (parado nos trilhos da linha),
+    empilhadeira, reach_stacker e auto_de_linha: a câmera em volta do primeiro veículo do grupo (a cabeça da composição, ou a
+    máquina), com a VISTA em volta da frente dele (ao_longo: na frente do nariz, olhando para ele; contra, lado, outro_lado,
+    diagonal e cima). Procura nos lugares a até 1.500 blocos e, se não acha, a até 6.000; diz o tipo, o rumo e a rolagem.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

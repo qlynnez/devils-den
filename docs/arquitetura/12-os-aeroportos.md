@@ -89,7 +89,10 @@ Num aeroporto:
   mundos medidos, nunca aconteceu).
 - **A ordem de leitura** (plano §3.4, crítica 2.6): `Povoados` → `Ferrovias` (o nível 1: as linhas, os pátios e os ramais)
   → o sítio → as plantas. O sítio lê os povoados, as rodovias da rede (`Povoados.trechosPerto`) e os trilhos
-  (`Ferrovias.trilhosPerto`); a ferrovia não sabe do aeroporto, e por isso o acesso nunca cruza um trilho (o teste). O
+  (`Ferrovias.trilhosPerto`) e, desde a integração do M4A1b (07/10/2026), as reservas do terminal de carga e das estações
+  (`Ferrovias.reservasPerto`: a cerca fica a `LONGE_DA_RESERVA` = MISTURA + 16 delas, o acesso a 30, e as luzes de
+  aproximação a 16; o `asFolgasNuncaSaoVioladas` e o `oAcessoSaiLimpoDaCidade` conferem, com 11 reservas a até 600 de
+  uma cerca nos mundos de teste); a ferrovia não sabe do aeroporto, e por isso o acesso nunca cruza um trilho (o teste). O
   metrô (M4A1c, em paralelo) é subterrâneo e fica dentro da cidade: a cerca fica a raio + 160 ou mais; se um dia o metrô
   tiver superfície fora da cidade, ela entra no sítio antes do aeroporto (o gancho da integração).
 - **O guardado:** um LRU de 256 sítios (guardando o "sem lugar"), "get, calcular fora, putIfAbsent". O sítio é só
@@ -385,7 +388,8 @@ E as diferenças do desenho, do implementador:
   luzes de aproximação e a mistura; mudou uma medida, refaça a conta do comentário dele. O `asFolgasNuncaSaoVioladas` e o
   `oAcessoSaiLimpoDaCidade` conferem as regras de outro jeito (a distância de verdade, e não a caixa).
 - **A ordem de leitura:** o sítio só lê os povoados e a ferrovia; um subsistema novo que o aeroporto precise evitar (a
-  superfície do metrô, as reservas dos pátios do M4A1b) entra no sítio, e o aeroporto continua sem ser lido por eles.
+  superfície do metrô) entra no sítio, e o aeroporto continua sem ser lido por eles. As reservas do M4A1b já entram (as das
+  estações pedem a rota das linhas: se a rota um dia ler o aeroporto, o sítio passa a ler só as `reservasDosTerminais`).
 - **Um canal novo:** dentro de 1300-1399, na tabela `CANAIS`; o `osCanaisNaoSeRepetem` reprova o par repetido ou o canal da
   ferrovia.
 - **As medidas** (`Aeroportos.Medidas`): a planta (as faixas, os lotes, as ruas) e o desenho do terminal (o fundo do corpo,

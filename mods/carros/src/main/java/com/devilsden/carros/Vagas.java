@@ -9,6 +9,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 import com.devilsden.ruinas.cidade.Peca;
+import com.devilsden.ruinas.cidade.PlantaDoTerminal;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -32,10 +33,13 @@ public final class Vagas {
 	private Vagas() {
 	}
 
-	/** Os tipos de prédio que podem ter carros: os que têm vagas pintadas e o posto (as bombas). */
+	/**
+	 * Os tipos de prédio que podem ter carros: os que têm vagas pintadas e o posto (as bombas). Desde o M4A1b, o armazém e o
+	 * pátio de carga do terminal (as vagas dos caminhões, na DOCA da Mistura: caminhões ~70% e picapes).
+	 */
 	public static boolean temCarros(Predio.Tipo tipo) {
 		return switch (tipo) {
-			case ESTACIONAMENTO, MERCADO, SHOPPING, POSTO -> true;
+			case ESTACIONAMENTO, MERCADO, SHOPPING, POSTO, ARMAZEM, PATIO_DE_CARGA -> true;
 			default -> false;
 		};
 	}
@@ -60,10 +64,13 @@ public final class Vagas {
 		List<Carro> carros = new ArrayList<>();
 		boolean posto = p.tipo() == Predio.Tipo.POSTO;
 		double lotacao = posto ? 0.35 : 0.10 + 0.35 * r.nextDouble();
+		// as pilhas de contêineres do pátio de carga (M4A1b): blocos da Construcao, fora do Volume do desenho
+		List<PlantaDoTerminal.Pilha> pilhas = PlantaDoTerminal.pilhasDoLote(p, null);
 		for (Lugar lugar : posto ? bombas(v, r) : vagas(v)) {
 			// os sorteios antes de conferir o lugar: a sequência não muda se este carro não couber
 			boolean ocupada = r.nextDouble() < lotacao;
-			Mistura.Lugar ondeFica = posto ? Mistura.Lugar.BOMBA : Mistura.Lugar.VAGA;
+			boolean doca = p.tipo() == Predio.Tipo.ARMAZEM || p.tipo() == Predio.Tipo.PATIO_DE_CARGA;
+			Mistura.Lugar ondeFica = posto ? Mistura.Lugar.BOMBA : doca ? Mistura.Lugar.DOCA : Mistura.Lugar.VAGA;
 			TipoDeCarro tipo = Mistura.sortear(ondeFica, r.nextDouble());
 			boolean deFrente = r.nextBoolean();
 			double folga = (r.nextDouble() - 0.5) * 0.4;
@@ -93,7 +100,7 @@ public final class Vagas {
 			SplittableRandom q = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xA3A5_5AD0L));
 			int amassado = Amassado.daPostura(Amassado.sortear(Amassado.Situacao.VAGA, q, false), rolagem, apoio, q);
 			Carro c = Amassado.coerente(sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, apoio, amassado, 0), q);
-			if (cabe(c, p, v)) {
+			if (cabe(c, p, v, pilhas)) {
 				carros.add(c);
 			}
 		}
@@ -185,8 +192,11 @@ public final class Vagas {
 		return lugares;
 	}
 
-	/** O carro cabe ali? Dentro do lote, sobre o chão inteiro, sem nada de pé nos blocos que ele ocupa. */
-	static boolean cabe(Carro c, Predio p, Volume v) {
+	/**
+	 * O carro cabe ali? Dentro do lote, sobre o chão inteiro, sem nada de pé nos blocos que ele ocupa: nem no Volume, nem nas
+	 * pilhas de contêineres do lote (PlantaDoTerminal.pilhasDoLote).
+	 */
+	static boolean cabe(Carro c, Predio p, Volume v, List<PlantaDoTerminal.Pilha> pilhas) {
 		for (Pegada.Celula cel : Pegada.celulas(c)) {
 			int x = cel.x() - p.x0();
 			int y = cel.y() - p.piso();
@@ -196,6 +206,12 @@ public final class Vagas {
 			}
 			if (v.em(x, y, z).solida() || !v.em(x, 0, z).solida()) {
 				return false;
+			}
+			for (PlantaDoTerminal.Pilha ph : pilhas) {
+				if (cel.x() >= ph.x0() && cel.x() <= ph.x1() && cel.z() >= ph.z0() && cel.z() <= ph.z1() && cel.y() >= ph.base()
+						&& cel.y() < ph.base() + ph.altura()) {
+					return false;
+				}
 			}
 		}
 		return true;

@@ -44,7 +44,13 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * de embarque), o HANGAR (a estrutura de aço, a chapa, o teto em arco ou plano, o portão), a TORRE de controle (a base,
 		 * o fuste com a escada, a cabine de vidro) e os TANQUES de combustível. No fim do enum: contam como estabelecimento.
 		 */
-		TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES;
+		TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES,
+		/**
+		 * A ferrovia (M4A1b, PrediosDaFerrovia): o ARMAZEM do terminal de carga (o galpão com o cais no trilho), o PATIO_DE_CARGA
+		 * (o asfalto, a sucata, às vezes as pilhas de contêineres), o PORTICO (o pátio de contêineres com o pórtico de vigas; conta
+		 * como um maquinário), a ESTACAO de passageiros e a PLATAFORMA dela. ⚑ Sempre no fim do enum.
+		 */
+		ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

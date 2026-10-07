@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "devilsden_ruinas:block/conteiner_azul",
+    "north": "devilsden_ruinas:block/conteiner_azul",
+    "south": "devilsden_ruinas:block/conteiner_azul",
+    "east": "devilsden_ruinas:block/conteiner_azul",
+    "west": "devilsden_ruinas:block/conteiner_azul",
+    "up": "devilsden_ruinas:block/conteiner_azul_teto",
+    "down": "devilsden_ruinas:block/conteiner_fundo"
+  }
+}

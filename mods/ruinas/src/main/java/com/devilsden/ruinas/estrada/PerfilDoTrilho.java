@@ -10,6 +10,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 
 import com.devilsden.ruinas.povoado.Desenho;
+import com.devilsden.ruinas.povoado.Estacoes;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Ferrovias.Papel;
 import com.devilsden.ruinas.povoado.Ferrovias.Trilho;
@@ -107,11 +108,25 @@ public final class PerfilDoTrilho {
 	public record TrechoDeObra(double s0, double s1, Obra obra) {
 	}
 
-	/** O perfil de um trilho: as estações, a altura (o topo do lastro), o natural, as obras e as passagens. */
-	public record Perfil(long semente, double[] s, double[] h, double[] natural, List<TrechoDeObra> obras, List<Passagem> passagens) {
+	/**
+	 * O perfil de um trilho: as estações, a altura (o topo do lastro), o natural, as obras e as passagens. Desde o M4A1b, as
+	 * PARADAS aceitas ({a estação C, a altura plana}: o trecho plano da plataforma da parada ao lado, Estacoes).
+	 */
+	public record Perfil(long semente, double[] s, double[] h, double[] natural, List<TrechoDeObra> obras, List<Passagem> passagens,
+			List<double[]> paradas) {
 		/** A altura do topo do lastro na estação (interpolada; presa nas pontas). */
 		public double altura(double estacao) {
 			return interpolar(this.s, this.h, estacao);
+		}
+
+		/** A altura plana da parada aceita na estação C (a menos de 1 bloco), ou NaN se ela não coube. */
+		public double parada(double estacao) {
+			for (double[] p : this.paradas) {
+				if (Math.abs(p[0] - estacao) < 1) {
+					return p[1];
+				}
+			}
+			return Double.NaN;
 		}
 
 		public double natural(double estacao) {
@@ -139,11 +154,29 @@ public final class PerfilDoTrilho {
 	@FunctionalInterface
 	public interface FonteDeTrilhos {
 		List<Trilho> perto(int x0, int z0, int x1, int z1, double folga);
+
+		/**
+		 * Alguma reserva do M4A1b (o terminal de carga, a estação: Ferrovias.reservasPerto) a até 'folga' do retângulo? As
+		 * plantas de fora das cidades (CorredorDoTrilho) recusam o lote que encosta numa. Sem a ferrovia, nenhuma.
+		 */
+		default boolean reservado(int x0, int z0, int x1, int z1, double folga) {
+			return false;
+		}
 	}
+
+	/** As paradas candidatas da linha (Estacoes.paradasDaLinha): {a estação C, a meia extensão do trecho plano}. */
+	@FunctionalInterface
+	public interface FonteDeParadas {
+		List<double[]> daLinha(Trilho linha);
+	}
+
+	/** Sem paradas (os testes do perfil num chão de mentira). */
+	public static final FonteDeParadas SEM_PARADAS = linha -> List.of();
 
 	private final Greide greide;
 	private final FonteDeRodovias rodovias;
 	private final FonteDeTrilhos trilhos;
+	private final FonteDeParadas paradas;
 	private final Map<Long, Perfil> perfis = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, Perfil> mais) {
@@ -151,14 +184,26 @@ public final class PerfilDoTrilho {
 		}
 	};
 
+	/** O do mundo: as rodovias, os trilhos e as paradas candidatas (Estacoes) da malha. */
 	public PerfilDoTrilho(Greide greide, Povoados povoados, Ferrovias ferrovias) {
-		this(greide, povoados::trechosPerto, ferrovias::trilhosPerto);
+		this(greide, povoados::trechosPerto, ferrovias::trilhosPerto, linha -> {
+			List<double[]> saida = new ArrayList<>();
+			for (Estacoes.Estacao e : ferrovias.estacoes().paradasDaLinha(linha)) {
+				saida.add(new double[] {e.estacao(), e.comprimento() / 2.0 + Estacoes.PLANO_ALEM});
+			}
+			return saida;
+		});
 	}
 
 	public PerfilDoTrilho(Greide greide, FonteDeRodovias rodovias, FonteDeTrilhos trilhos) {
+		this(greide, rodovias, trilhos, SEM_PARADAS);
+	}
+
+	public PerfilDoTrilho(Greide greide, FonteDeRodovias rodovias, FonteDeTrilhos trilhos, FonteDeParadas paradas) {
 		this.greide = greide;
 		this.rodovias = rodovias;
 		this.trilhos = trilhos;
+		this.paradas = paradas;
 	}
 
 	// ============================================================================= o que os outros leem
@@ -217,7 +262,7 @@ public final class PerfilDoTrilho {
 		if (t.papel() == Papel.PATIO) {
 			double h = t.alturaA();
 			return new Perfil(t.semente(), new double[] {0, comprimento}, new double[] {h, h}, new double[] {h, h},
-					List.of(new TrechoDeObra(0, comprimento, Obra.PATIO)), List.of());
+					List.of(new TrechoDeObra(0, comprimento, Obra.PATIO)), List.of(), List.of());
 		}
 		boolean ramal = t.papel() == Papel.RAMAL;
 		double sub = ramal ? Ferrovias.SUBIDA_RAMAL : Ferrovias.SUBIDA_LINHA;
@@ -298,6 +343,27 @@ public final class PerfilDoTrilho {
 		}
 		passagens.sort(Comparator.comparingDouble(p -> p.cruzamento().sTrilho()));
 
+		// 3b. as paradas ao lado (M4A1b, Estacoes): o trecho plano da plataforma na altura do natural arredondada, depois das
+		// passagens; longe de qualquer cruzamento e das pontas. A que não couber com as já aceitas fica sem parada.
+		List<double[]> paradas = new ArrayList<>();
+		if (!ramal) {
+			for (double[] pa : this.paradas.daLinha(t)) {
+				double sc = pa[0];
+				double hp = Math.round(interpolar(sReg, natReg, sc));
+				Restricao r = new Restricao(sc - pa[1], sc + pa[1], hp, hp);
+				boolean longe = r.s0() > ponta && r.s1() < comprimento - ponta;
+				for (Passagem p : passagens) {
+					longe &= p.cruzamento().sTrilho() + p.zona() + 20 < r.s0() || p.cruzamento().sTrilho() - p.zona() - 20 > r.s1();
+				}
+				if (!longe || !compativel(r, aceitas, sub)) {
+					continue;
+				}
+				aceitas.add(r);
+				somas.add(new double[] {r.s0(), r.s1(), hp, Math.max(64, 1.5 * Math.abs(hp - interpolar(sReg, natReg, sc)) / sub)});
+				paradas.add(new double[] {sc, hp});
+			}
+		}
+
 		// 4. as estações finais (as regulares e as pontas das restrições), a soma da diferença e o envelope
 		TreeSet<Double> conjunto = new TreeSet<>();
 		for (double s : sReg) {
@@ -330,7 +396,7 @@ public final class PerfilDoTrilho {
 
 		// 5. as obras
 		List<TrechoDeObra> obras = obras(s, h, sReg, cru, comprimento, zonasDeCima, zonasDeNivel);
-		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens));
+		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens), List.copyOf(paradas));
 	}
 
 	/** O valor desejado na ponta B, trazido para dentro do que a subida alcança a partir das restrições aceitas. */

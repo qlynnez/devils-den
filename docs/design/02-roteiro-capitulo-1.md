@@ -507,7 +507,12 @@ cada um com fotos:
   - **M4A1b — Os pátios, as estações e os trens:** os galpões de carga junto da linha (o destino da
     mercadoria), as estações de passageiros raras nas vilas da linha (nas metrópoles, não), e os
     trens (locomotiva e vagões) e o maquinário, descarrilados e enferrujados, na proporção do dono:
-    a cada 10 galpões, 2 trens e 2 maquinários;
+    a cada 10 galpões, 2 trens e 2 maquinários. **Situação (07/10/2026): a parte 1 feita na conta, sem fotos** (o
+    terminal de carga no pátio de cada metrópole cardinal, as estações de testa e as paradas nas vilas, a proporção por
+    lugar; [[../arquitetura/10-a-ferrovia]]); **a parte 2 feita na conta em 07/10/2026, sem fotos** (os trens e as
+    máquinas no lugar, no mod Carros: parados no pátio, descarrilados na garganta, em sanfona ou parados na linha, a
+    empilhadeira, o reach stacker e o auto de linha, na conta exata de cada lugar; [[../arquitetura/09-os-carros]]); faltam as
+    fotos (`/dd ferrovia ir` com os tipos dos trens). O pátio diagonal (~20%) fica sem galpão: decisão para o dono;
   - **M4A1c — O metrô:** só nas maiores metrópoles, as linhas subterrâneas sob as avenidas, as
     estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados.
     **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1c/`, mundo teste_m4i;

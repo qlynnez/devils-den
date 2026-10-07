@@ -86,6 +86,9 @@
     "devilsden_ruinas:laje_de_concreto",
     "devilsden_ruinas:borda_da_plataforma",
     "devilsden_ruinas:luminaria_de_teto",
-    "devilsden_ruinas:placa_do_metro"
+    "devilsden_ruinas:placa_do_metro",
+    "devilsden_ruinas:conteiner",
+    "devilsden_ruinas:letreiro_estacao",
+    "devilsden_ruinas:relogio"
   ]
 }

@@ -11,6 +11,7 @@ import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.Cancela;
 import com.devilsden.ruinas.bloco.CancelaBlockEntity;
 import com.devilsden.ruinas.bloco.Cobertura;
+import com.devilsden.ruinas.bloco.Conteiner;
 import com.devilsden.ruinas.bloco.CruzDaFerrovia;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
 import com.devilsden.ruinas.bloco.Forma;
@@ -22,6 +23,7 @@ import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.Poste;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
+import com.devilsden.ruinas.bloco.Relogio;
 import com.devilsden.ruinas.bloco.Semaforo;
 import com.devilsden.ruinas.bloco.SinalDaFerrovia;
 import com.devilsden.ruinas.bloco.Toldo;
@@ -207,6 +209,15 @@ public final class BlocosRuinas {
 	public static final Block TRILHO_SOLTO = registrar("trilho_solto", new TrilhoSolto(metal().strength(2.0F, 6.0F).noLootTable().noOcclusion()));
 	public static final Block TRELICA = registrar("trelica", new Trelica(metal().strength(3.0F, 6.0F).noOcclusion()));
 
+	// O terminal de carga e a estação (M4A1b): a LAJE DE CONCRETO (o deque do cais, o topo na altura do piso do vagão), o
+	// CONTÊINER das pilhas (seis cores, o lado e a ponta da porta, fechada ou aberta), o LETREIRO DA ESTAÇÃO (a locomotiva de
+	// frente, sem palavra) e o RELÓGIO parado.
+	public static final Block LAJE_DE_CONCRETO = registrar("laje_de_concreto", new SlabBlock(propriedadesDoConcreto(MapColor.COLOR_LIGHT_GRAY)));
+	public static final Block CONTEINER = registrar("conteiner", new Conteiner(metal().strength(3.0F, 6.0F)));
+	public static final Block LETREIRO_ESTACAO = registrar("letreiro_estacao", letreiro(MapColor.COLOR_BLUE));
+	public static final Block RELOGIO = registrar("relogio", new Relogio(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
+			.requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.METAL)));
+
 	private BlocosRuinas() {
 	}
 
@@ -310,6 +321,8 @@ public final class BlocosRuinas {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 		List<Block> daFerrovia = List.of(LASTRO, CASCALHO, TRILHO, PASSAGEM, LAJE_DE_PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO, TRELICA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daFerrovia.forEach(aba::accept));
+		List<Block> doTerminal = List.of(LAJE_DE_CONCRETO, CONTEINER, LETREIRO_ESTACAO, RELOGIO);
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> doTerminal.forEach(aba::accept));
 	}
 
 	/** A laje feita do mesmo asfalto (ou null, se o bloco não tiver laje). */
