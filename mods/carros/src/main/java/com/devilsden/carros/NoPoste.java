@@ -53,9 +53,12 @@ public final class NoPoste {
 	private NoPoste() {
 	}
 
-	/** O veículo é o que bateu num poste? (a frente na forma do poste só sai daqui) */
+	/**
+	 * O veículo é o que bateu num poste? Nos carros, a frente na forma do poste só sai daqui; o comprido (a frente reta)
+	 * também a tem quando está virado ou sem rodas (Amassado.frenteSemChao), e nunca bate no poste.
+	 */
 	public static boolean batidoNoPoste(Carro c) {
-		return !c.tipo().categoria.duasRodas() && c.amassado(Amassado.Zona.FRENTE) == Amassado.POSTE;
+		return !c.tipo().categoria.duasRodas() && !c.tipo().frenteReta && c.amassado(Amassado.Zona.FRENTE) == Amassado.POSTE;
 	}
 
 	/**

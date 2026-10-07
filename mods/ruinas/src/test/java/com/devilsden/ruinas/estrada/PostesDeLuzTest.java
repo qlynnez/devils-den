@@ -150,12 +150,13 @@ class PostesDeLuzTest {
 	}
 
 	/**
-	 * ⚑ A PERGUNTA PARA O DONO (07/10/2026), medida e não mexida: na rua e na avenida, a coluna do poste de luz só é firme
-	 * no meio bloco (a calçada inteira) ou onde a placa de cima da calçada falta; a laje de baixo não é firme por cima, e
-	 * a Estrada só põe o poste em chão firme. Mede a parte dos postes desenhados que nasce.
+	 * Os postes das ruas e das avenidas (⛑ 07/10/2026): a coluna do poste de luz só é firme no meio bloco (a calçada
+	 * inteira) ou onde a placa de cima da calçada falta; a laje de baixo não é firme por cima, e ~40% dos postes desenhados
+	 * não nasciam. O dono mandou consertar ("Pode consertar os postes"): a Estrada troca a laje pela sapata. Mede quantos
+	 * ficam na sapata e confere que todo poste que não sumiu nasce (no chão firme ou na laje).
 	 */
 	@Test
-	void osPostesDasRuasQueALajeRecusa() {
+	void osPostesDasRuasNascemTodos() {
 		List<String> linhas = new ArrayList<>();
 		int desenhadosTodos = 0;
 		int firmesTodos = 0;
@@ -183,6 +184,7 @@ class PostesDeLuzTest {
 			int nascem = 0;
 			int batidos = 0;
 			int batidosFirmes = 0;
+			int naSapata = 0;
 			for (Trecho t : ruas) {
 				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, d)) {
 					desenhados++;
@@ -193,10 +195,14 @@ class PostesDeLuzTest {
 					naCalcada++;
 					boolean firme = PostesDeLuz.firme(p, t, d, g);
 					firmes += firme ? 1 : 0;
-					// nasce em chão firme; o batido, também na laje (a sapata, conferida abaixo)
+					// nasce em chão firme ou na laje (a sapata): os outros chãos não firmes não existem na calçada da rua
 					if (p.estado() != PostesDeLuz.Estado.SUMIDO) {
 						visiveis++;
-						nascem += firme || p.estado() == PostesDeLuz.Estado.BATIDO ? 1 : 0;
+						double hp = g.altura(t, Math.max(0, Math.min(t.comprimento(), Povoados.posicao(t, p.x() + 0.5, p.z() + 0.5).estacao())));
+						boolean naLaje = Leito.topoDaCalcada(d, p.x(), p.z(), hp) == Math.floor(hp) + 1.5;
+						assertTrue(firme || naLaje, "um poste sem chão firme e fora da laje: " + p);
+						nascem++;
+						naSapata += firme ? 0 : 1;
 					}
 					if (p.estado() == PostesDeLuz.Estado.BATIDO) {
 						batidos++;
@@ -210,11 +216,11 @@ class PostesDeLuzTest {
 			}
 			desenhadosTodos += naCalcada;
 			firmesTodos += firmes;
-			linhas.add(String.format("%s: %d desenhados, %d na calçada da própria rua, %d firmes (%.0f%%); dos que não sumiram, %d de %d nascem; %d batidos, %d em "
-					+ "chão firme e %d na laje (a sapata)", cidade[0], desenhados, naCalcada, firmes, 100.0 * firmes / Math.max(1, naCalcada), nascem, visiveis,
-					batidos, batidosFirmes, batidos - batidosFirmes));
+			linhas.add(String.format("%s: %d desenhados, %d na calçada da própria rua, %d firmes (%.0f%%); dos que não sumiram, %d de %d nascem, %d na "
+					+ "sapata; %d batidos, %d em chão firme e %d na laje", cidade[0], desenhados, naCalcada, firmes, 100.0 * firmes / Math.max(1, naCalcada), nascem,
+					visiveis, naSapata, batidos, batidosFirmes, batidos - batidosFirmes));
 		}
-		System.out.printf("[medida] os postes de luz das ruas e avenidas que a laje da calçada recusa (a Estrada só põe o poste em chão firme): %s%n",
+		System.out.printf("[medida] os postes de luz das ruas e avenidas (a laje da calçada vira a sapata): %s%n",
 				String.join("; ", linhas));
 		assertTrue(desenhadosTodos > 100, "postes nas calçadas: " + desenhadosTodos);
 		assertTrue(firmesTodos < desenhadosTodos, "nenhum recusado");

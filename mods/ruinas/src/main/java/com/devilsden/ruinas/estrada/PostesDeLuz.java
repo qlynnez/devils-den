@@ -158,8 +158,8 @@ public final class PostesDeLuz {
 	 * calçada com a laje (a placa de cima) só é firme no meio bloco, quando ela é a calçada inteira; sem a laje (o ruído
 	 * 14 abaixo de Leito.SEM_LAJE), o bloco de baixo ou o chão são firmes. A laje de baixo nunca é firme por cima (o
 	 * SupportType.FULL do 1.20.1), e a Estrada só põe o poste em chão firme: onde a coluna não é firme, o poste não
-	 * nasce (o batido força a base, a sapata). ⚑ 07/10/2026: medido no PostesDeLuzTest, ~40% dos postes das ruas e das
-	 * avenidas não nascem; é pergunta para o dono. Na rodovia (o acostamento), sempre firme.
+	 * nasceria (⛑ 07/10/2026: ~40% dos postes das ruas e das avenidas não nasciam; o dono mandou consertar, e a Estrada
+	 * troca a laje pela sapata de concreto em todo poste que não sumiu). Na rodovia (o acostamento), sempre firme.
 	 */
 	public static boolean firme(Poste p, Trecho t, Desgaste d, Greide g) {
 		if (!t.rua()) {

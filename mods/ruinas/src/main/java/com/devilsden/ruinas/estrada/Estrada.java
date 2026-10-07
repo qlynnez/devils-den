@@ -394,8 +394,10 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				}
 				BlockState embaixo = level.getBlockState(pos.set(bx, topo, bz));
 				if (!embaixo.isFaceSturdy(level, pos, Direction.UP)) {
-					// a laje da calçada não é firme por cima: só o batido a troca pela sapata (os outros ficam sem poste ali)
-					if (p.estado() != PostesDeLuz.Estado.BATIDO || !embaixo.is(BlocosRuinas.LAJE_DE_CALCADA)) {
+					// a laje da calçada não é firme por cima: a sapata de concreto no lugar dela, como a do semáforo (⛑ 07/10/2026:
+					// sem ela, ~40% dos postes desenhados das ruas não nasciam; o dono mandou consertar). O poste que sumiu não deixa
+					// sapata
+					if (p.estado() == PostesDeLuz.Estado.SUMIDO || !embaixo.is(BlocosRuinas.LAJE_DE_CALCADA)) {
 						continue;
 					}
 					level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 2);

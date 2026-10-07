@@ -97,9 +97,10 @@ carro que bateu nele, sorteado à parte (sal 0xCA77_000A) e posto pela Frota.sor
 "Inclua motos e bicicletas nas calçadas também", o que tinha ficado para depois. Nas ruas e avenidas das
 vilas e das metrópoles, sorteadas à parte (sal 0xCA77_000B) e postas pelo Frota.daEstrada (precisa da planta
 da cidade: o bairro). Proposta do agente:
-- um lugar a cada ~90 blocos de rua, de cada lado (quantos, pelo comprimento da rua inteira), espalhados
-  pela calçada entre as margens das esquinas; como parte não serve, fica uma a cada ~120 blocos de calçada,
-  contada inteira (as duas calçadas: o comprimento das ruas duas vezes);
+- um lugar a cada ~300 blocos de rua na metrópole e ~420 na vila, de cada lado (quantos, pelo comprimento da
+  rua inteira), espalhados pela calçada entre as margens das esquinas; como parte não serve, ficam cerca de um
+  terço dos veículos da rua (⛑ 07/10/2026: com 90, eram mais que os veículos da rua, 443 e 406 na metrópole,
+  486 e 289 nas vilas, e o dono acha a quantidade de carros "ótima");
 - mais motos na metrópole (65%), mais bicicletas na vila (65%); a moto no descanso ou deitada, a bicicleta
   deitada (Frota.duasRodas); a cor, a ferrugem (sempre), as rodas e o baú, como as da rua;
 - paralela à rua (giro de até 15 graus), no meio da calçada, em cima dela (Leito.topoDaCalcada): todas as
@@ -333,9 +334,8 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   calçada entre as ruas que cruzam), 41% e 49% (espalhadas por igual na quadra inteira, seriam 30%: as
   pontas junto da rua que cruza ficam de fora). Nenhuma no piso do mobiliário (sem essa conta, uma moto da
   metrópole caía no piso de um abrigo). Poses: moto no descanso 300, deitada 167; bicicleta deitada 462.
-  ⚑ Para o dono: ficam mais motos e bicicletas nas calçadas que veículos nas ruas (443 e 406 na metrópole,
-  486 e 289 nas vilas). O número é proposta do agente (NaCalcada.ESPACO); a foto diz se é "de vez em
-  quando". ⛑ Antes da revisão (07/10/2026), o teste dividia só pela calçada entre as margens e dava uma a
+  (Essas medidas são da revisão, com um lugar a cada 90 blocos; o número de agora está no NaCalcadaTest, e a
+  foto diz se é "de vez em quando".) ⛑ Antes da revisão (07/10/2026), o teste dividia só pela calçada entre as margens e dava uma a
   cada 105 e 144 blocos; contadas na calçada inteira, eram uma a cada ~390 e ~1.360 (132 e 43).
 - No CarrosTest, 793 dos 3.124 veículos de estrada estão amassados (25%); 129 deles são os batidos no
   poste (a frente na forma do poste). Sem eles, 664 de 2.995 (22%).

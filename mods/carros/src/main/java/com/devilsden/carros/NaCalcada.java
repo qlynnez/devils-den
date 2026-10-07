@@ -31,10 +31,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 /**
  * AS MOTOS E AS BICICLETAS NA CALÇADA (pedido do dono, 07/10/2026: "Inclua motos e bicicletas nas calçadas também",
  * o que tinha ficado para depois). Nas ruas e nas avenidas das vilas e das metrópoles, de vez em quando:
- * - um lugar a cada ESPACO blocos de rua, em média, de cada lado (de 0,6 a 1,4 ESPACO entre um e o outro), espalhados
- *   pela calçada que fica entre as margens das esquinas; como parte deles não serve (o poste, a laje que falta, o
- *   mobiliário), fica uma a cada ~120 blocos de calçada, contada inteira (as duas: o comprimento da rua duas vezes;
- *   NaCalcadaTest);
+ * - um lugar a cada ESPACO_METROPOLE (ou ESPACO_VILA) blocos de rua, em média, de cada lado (de 0,6 a 1,4 vezes isso
+ *   entre um e o outro), espalhados pela calçada que fica entre as margens das esquinas; como parte deles não serve (o
+ *   poste, a laje que falta, o mobiliário), ficam cerca de um terço dos veículos da rua (NaCalcadaTest);
  * - mais motos na metrópole (65%), mais bicicletas na vila (65%);
  * - paralela à rua (um giro de até 15 graus), no meio da calçada, virada para um lado ou o outro;
  * - a moto no descanso ou deitada, a bicicleta deitada (Frota.duasRodas); em cima da calçada (Leito.topoDaCalcada), toda
@@ -50,8 +49,14 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * da rua não mudam. ⚑ Os números são proposta do agente. Conta pura (NaCalcadaTest).
  */
 public final class NaCalcada {
-	/** Um lugar sorteado a cada ESPACO blocos de rua, em média, de cada lado. */
-	static final double ESPACO = 90;
+	/**
+	 * Um lugar sorteado a cada ESPACO_METROPOLE (na vila, ESPACO_VILA) blocos de rua, em média, de cada lado. ⛑ 07/10/2026:
+	 * com 90, ficavam mais motos e bicicletas nas calçadas que veículos nas ruas (443 e 406 na metrópole, 486 e 289 nas
+	 * vilas), e o dono acha a quantidade de carros "ótima": as duas rodas da calçada ficam em cerca de um terço dos
+	 * veículos da rua (proposta do agente).
+	 */
+	static final double ESPACO_METROPOLE = 300;
+	static final double ESPACO_VILA = 420;
 	/**
 	 * Na esquina (e na boca da rua que chega no meio desta), o volume fica a pelo menos isto além da beira da outra rua
 	 * (blocos; o mobiliário da esquina está nas reservas). ⛑ 07/10/2026, a revisão: com a margem da Sinalizacao (a outra
@@ -284,10 +289,11 @@ public final class NaCalcada {
 		List<PostesDeLuz.Poste> postes = PostesDeLuz.doTrecho(t, desgaste);
 		List<Trecho> vizinhas = b.vizinhas(t);
 		Mistura.Lugar lugar = NoPoste.lugar(t, cidade);
+		double espaco = b.metropole() ? ESPACO_METROPOLE : ESPACO_VILA;
 		for (int lado = -1; lado <= 1; lado += 2) {
 			SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_000BL ^ (lado > 0 ? 0x5EED_0001L : 0x5EED_0002L)));
 			// os lugares saem ao longo da rua inteira (quantos, pelo comprimento dela) e vão para a calçada entre as margens
-			double u = r.nextDouble() * ESPACO;
+			double u = r.nextDouble() * espaco;
 			while (u < t.comprimento()) {
 				double s = de + u / t.comprimento() * (ate - de);
 				// todos os sorteios antes de conferir o lugar: a sequência não muda se este não couber
@@ -305,7 +311,7 @@ public final class NaCalcada {
 						break;
 					}
 				}
-				u += ESPACO * (0.6 + 0.8 * r.nextDouble());
+				u += espaco * (0.6 + 0.8 * r.nextDouble());
 			}
 		}
 	}

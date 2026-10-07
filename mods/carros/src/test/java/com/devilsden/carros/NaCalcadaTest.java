@@ -172,7 +172,9 @@ class NaCalcadaTest {
 		for (String nome : List.of("metrópole", "vilas")) {
 			int[] n = porCidade.get(nome);
 			double cada = metros.get(nome) / (n[0] + n[1]);
-			assertTrue(cada > 70 && cada < 200, "uma a cada " + cada + " blocos de calçada inteira na " + nome);
+			assertTrue(cada > 250 && cada < 900, "uma a cada " + cada + " blocos de calçada inteira na " + nome);
+			// cerca de um terço dos veículos da rua (o dono acha a quantidade de carros "ótima")
+			assertTrue(n[0] + n[1] > n[2] * 0.15 && n[0] + n[1] < n[2] * 0.5, "na calçada " + (n[0] + n[1]) + " para " + n[2] + " na rua, na " + nome);
 			// espalhadas pela quadra, e não sempre no meio dela ([[nada-com-cara-de-padrao]])
 			double meio = (double) noMeio.get(nome) / (n[0] + n[1]);
 			assertTrue(meio < 0.6, "no meio da quadra, " + meio + " na " + nome);

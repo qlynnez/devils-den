@@ -636,14 +636,12 @@ Ainda sem rodada no jogo: o roteiro é o m4a-ruas e, para a PARE com STOP e a fe
 | a metrópole de raio 460 do SinalizacaoTest | 1.066 postes desenhados nas ruas e avenidas, 1.064 na calçada da própria rua; a coluna é firme em 596 (56%); dos que não sumiram, nascem 490 de 829 (59%: os firmes e os batidos); 43 batidos, 24 em chão firme e 19 na laje (a sapata; o teste confere que o batido sem chão firme está sempre na laje) |
 | as 13 vilas do SinalizacaoTest | 1.152 desenhados, 1.121 na calçada da própria rua; firmes 674 (60%); dos que não sumiram, nascem 566 de 905 (63%); 43 batidos, 24 em chão firme e 19 na laje |
 
-⚑ **Pergunta aberta para o dono (07/10/2026):** em cerca de 4 de cada 10 colunas de poste das ruas e
-das avenidas, o poste não nasce. A Estrada só põe o poste em chão firme, e a laje da calçada (o meio
-bloco de cima, onde o greide não está no meio bloco) não é firme por cima (conferido no código do
-1.20.1: SupportType.FULL). A coluna é firme no meio bloco (a calçada inteira) ou onde a placa de cima
-falta. A conta mediu, sem mudar nada: pode ser que o dono goste da rua com menos postes, ou que queira
-todos (a sapata em todos, como no semáforo e no batido). A leitura do código de 07/10/2026 de manhã, sem
-medida, estimava 80%; medido na conta, são ~40% (o meio bloco, cerca de metade das colunas, também é firme).
-Ainda não conferido no jogo.
+⛑ **Os postes das ruas (07/10/2026):** em cerca de 4 de cada 10 colunas de poste das ruas e das avenidas,
+o poste não nascia. A Estrada só põe o poste em chão firme, e a laje da calçada (o meio bloco de cima, onde
+o greide não está no meio bloco) não é firme por cima (conferido no código do 1.20.1: SupportType.FULL). O
+dono mandou consertar ("Pode consertar os postes"): a Estrada troca a laje pela sapata de concreto em todo
+poste que não sumiu, como no semáforo. A leitura do código de 07/10/2026 de manhã, sem medida, estimava
+80%; medido na conta, eram ~40% (o meio bloco, cerca de metade das colunas, também é firme).
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -711,8 +709,8 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   LeitoTest confere o mapa do cruzamento e o SinalizacaoTest, cada bloco.
 - **Placa ou poste faltando no jogo (a conta diz que está lá):** o escritor não troca o que é firme
   (o monte de um prédio, o poste de luz). O `/dd mobiliario` conta pela conta; a foto mostra o mundo.
-- **Poste de luz faltando na calçada da rua:** a laje da calçada não é firme, e só o batido força a
-  base (a pergunta aberta das medidas, 07/10/2026). Carro batido sem o poste: a regra do PostesDeLuz
+- **Poste de luz faltando na calçada da rua:** a laje da calçada não é firme; a Estrada põe a sapata
+  no lugar dela (07/10/2026). Se faltar de novo, conferir esse caminho. Carro batido sem o poste: a regra do PostesDeLuz
   mudou de um lado só (a Estrada e os carros perguntam a ela; o NoPosteTest confere).
 - **A faixa de pedestre some na rua:** ela só pinta um dos quatro asfaltos; o coberto de areia, o
   buraco e a borda esfarelada ficam sem tinta, e a faixa amarela da parada some na rua de meio bloco.
