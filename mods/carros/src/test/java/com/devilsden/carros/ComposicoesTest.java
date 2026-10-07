@@ -25,8 +25,11 @@ import org.junit.jupiter.api.Test;
 
 import com.devilsden.carros.NaFerrovia.Cena;
 import com.devilsden.carros.Trens.Caixa;
+import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.Peca;
 import com.devilsden.ruinas.cidade.PlantaDoTerminal;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.FerroviaNoChao;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
@@ -351,11 +354,72 @@ class ComposicoesTest {
 						for (int i = 0; i < vs.size(); i++) {
 							assertFalse(cc.cruza(caixas.get(i), 0), "o caminhão da doca encosta em " + vs.get(i).cena() + " " + vs.get(i).carro().tipo());
 						}
+						// nem nas pilhas de contêineres da planta (blocos da Construcao, fora do Volume do lote)
+						assertFalse(naPilha(cm, v.planta().pilhas()), "o carro da doca dentro de uma pilha: " + cm.tipo() + " em " + p.tipo());
 					}
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d pares de veículos da ferrovia conferidos, nenhum encosta; %d carros das docas, nenhum neles%n", pares, vagas);
+		System.out.printf(Locale.ROOT, "[medida] %d pares de veículos da ferrovia conferidos, nenhum encosta; %d carros das docas, nenhum neles nem "
+				+ "nas pilhas%n", pares, vagas);
+	}
+
+	/** Algum bloco do veículo fica dentro de uma pilha de contêineres? */
+	private static boolean naPilha(Carro c, List<PlantaDoTerminal.Pilha> pilhas) {
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			for (PlantaDoTerminal.Pilha ph : pilhas) {
+				if (cel.x() >= ph.x0() && cel.x() <= ph.x1() && cel.z() >= ph.z0() && cel.z() <= ph.z1() && cel.y() >= ph.base()
+						&& cel.y() < ph.base() + ph.altura()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Os carros das docas (Vagas, a Mistura.DOCA: caminhões ~70%) nos lotes do terminal, em muitos lotes sorteados (o armazém e o
+	 * pátio de carga, os da fila e os da testa, nas quatro frentes): a maioria é caminhão nos dois tipos de lote, e nenhum entra
+	 * numa pilha de contêineres. ⛑ 07/10/2026, a revisão: com as vagas do pátio de carga de 5 de fundo e as pilhas logo atrás, 5
+	 * caminhões em 355 veículos (1,4%) e 4,9% dos veículos dentro de uma pilha.
+	 */
+	@Test
+	void osCarrosDasDocasSaoCaminhoesEFicamForaDasPilhas() {
+		SplittableRandom r = new SplittableRandom(17);
+		Map<Predio.Tipo, int[]> contas = new TreeMap<>();
+		int comVagasEPilhas = 0;
+		for (int i = 0; i < 2000; i++) {
+			Predio.Tipo tipo = i % 2 == 0 ? Predio.Tipo.ARMAZEM : Predio.Tipo.PATIO_DE_CARGA;
+			int largura = tipo == Predio.Tipo.ARMAZEM ? 28 + r.nextInt(33) : r.nextBoolean() ? 8 + r.nextInt(13) : 24 + r.nextInt(13);
+			// o pátio de carga da testa tem 17 de fundo (de s = −18 a −2); os da fila, de 24 a 32
+			int fundo = tipo == Predio.Tipo.PATIO_DE_CARGA && r.nextInt(5) == 0 ? 17 : 24 + 2 * r.nextInt(5);
+			Predio.Frente frente = Predio.Frente.values()[r.nextInt(4)];
+			boolean troca = frente == Predio.Frente.LESTE || frente == Predio.Frente.OESTE;
+			Predio p = new Predio(tipo, 100, 200, 100 + (troca ? fundo : largura) - 1, 200 + (troca ? largura : fundo) - 1,
+					tipo == Predio.Tipo.ARMAZEM ? 1 : 0, 70, Predio.Estilo.CONCRETO, frente, 0.3 + 0.6 * r.nextDouble(), r.nextLong());
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<PlantaDoTerminal.Pilha> pilhas = PlantaDoTerminal.pilhasDoLote(p, null);
+			comVagasEPilhas += !pilhas.isEmpty() && v.contar(Peca.VAGA) > 0 ? 1 : 0;
+			int[] c = contas.computeIfAbsent(tipo, k -> new int[2]);
+			for (Carro cm : Vagas.sortear(p, v)) {
+				c[0]++;
+				c[1] += cm.tipo().categoria == TipoDeCarro.Categoria.CAMINHAO ? 1 : 0;
+				assertFalse(naPilha(cm, pilhas), "o carro da doca dentro de uma pilha: " + cm.tipo() + " em " + p);
+			}
+		}
+		StringBuilder linha = new StringBuilder();
+		for (Map.Entry<Predio.Tipo, int[]> e : contas.entrySet()) {
+			int[] c = e.getValue();
+			linha.append(String.format(Locale.ROOT, "%s %d veículos, %.0f%% caminhões; ", e.getKey(), c[0], 100.0 * c[1] / Math.max(1, c[0])));
+		}
+		System.out.printf(Locale.ROOT, "[medida] os carros das docas em 2.000 lotes: %s%d pátios de carga com vagas e pilhas, nenhum carro nelas%n", linha,
+				comVagasEPilhas);
+		assertTrue(comVagasEPilhas > 20, "poucos pátios com vagas e pilhas: " + comVagasEPilhas);
+		for (Map.Entry<Predio.Tipo, int[]> e : contas.entrySet()) {
+			int[] c = e.getValue();
+			assertTrue(c[0] > 200, "poucos carros no " + e.getKey() + ": " + c[0]);
+			assertTrue(c[1] >= 0.5 * c[0], "no " + e.getKey() + ", só " + c[1] + " caminhões em " + c[0] + " veículos (a DOCA tem ~70%)");
+		}
 	}
 
 	/** O trilho de linha mais perto de (x, z), ou null. */

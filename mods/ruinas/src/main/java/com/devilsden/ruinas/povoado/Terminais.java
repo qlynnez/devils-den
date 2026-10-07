@@ -36,8 +36,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * rodovias, das vilas, das outras metrópoles, dos vulcões e do proibido.
  *
  * Nada aqui lê o chão (o nível 2, PlantaDoTerminal, mede os lotes) nem as linhas: o lado de carga sai do pátio PLANEJADO
- * (Ferrovias.plano), e as RESERVAS (os retângulos do mundo que o terminal pode ocupar) também. Assim as ruínas, os postos e
- * o aeroporto leem as reservas sem disparar a rota das linhas (sem ciclo: nível 1 → plantas → carros).
+ * (Ferrovias.plano), e as RESERVAS (os retângulos do mundo que o terminal pode ocupar) também. Assim as reservas DO TERMINAL
+ * (Ferrovias.reservasDosTerminais) saem sem disparar a rota das linhas (sem ciclo: nível 1 → plantas → carros); as das
+ * estações (na Ferrovias.reservasPerto, junto com estas) pedem o ramal e as linhas perto.
  *
  * OS SORTEIOS: a semente da metrópole com o SAL_TERMINAL, nos canais 1150 a 1159 (a faixa 1150-1199 do M4A1b; o nível 2 usa
  * 1160 a 1179, as estações 1180 a 1199). A tabela CANAIS e o teste conferem os pares.

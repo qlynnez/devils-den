@@ -428,6 +428,38 @@ public final class PlantaDoTerminal implements Planta {
 		}
 	}
 
+	/**
+	 * As PILHAS de contêineres de um lote, no mundo (só o PATIO_DE_CARGA e o PORTICO têm; nos outros, nenhuma): conta pura do
+	 * lote (o tipo, o tamanho, a frente, o piso e a semente; o sorteio próprio de PrediosDaFerrovia.pilhas). Os corredores do
+	 * lote, no mundo, vão para 'corredores' (se não for null). As pilhas são blocos que a Construcao escreve fora do Volume do
+	 * desenho: quem põe algo no lote (as vagas dos carros, as máquinas) as lê daqui.
+	 */
+	public static List<Pilha> pilhasDoLote(Predio p, List<Corredor> corredores) {
+		if (p.tipo() != Tipo.PATIO_DE_CARGA && p.tipo() != Tipo.PORTICO) {
+			return List.of();
+		}
+		int[] wd = PrediosDaFerrovia.tamanho(p);
+		int w = wd[0];
+		int d = wd[1];
+		int voltas = PrediosDaFerrovia.voltas(p);
+		List<int[]> corr = new ArrayList<>();
+		List<Pilha> saida = new ArrayList<>();
+		for (PrediosDaFerrovia.PilhaNoDesenho pd : PrediosDaFerrovia.pilhas(p.tipo(), w, d, p.semente(), corr)) {
+			int[] r = PrediosDaFerrovia.noMundo(p, w, d, new int[] {pd.x0(), pd.z0(), pd.x1(), pd.z1()});
+			boolean emXNoDesenho = pd.x1() - pd.x0() > pd.z1() - pd.z0();
+			boolean emX = emXNoDesenho != ((voltas & 1) == 1);
+			saida.add(new Pilha(r[0], r[1], r[2], r[3], p.piso() + 1, emX, (pd.portas() + voltas) & 3, pd.cores().clone(), pd.abertas().clone(),
+					pd.caido(), p));
+		}
+		if (corredores != null) {
+			for (int[] c : corr) {
+				int[] r = PrediosDaFerrovia.noMundo(p, w, d, c);
+				corredores.add(new Corredor(r[0], r[1], r[2], r[3], p.piso() + 1, p));
+			}
+		}
+		return saida;
+	}
+
 	/** O que os trens e as máquinas leem: as docas, as pilhas, os corredores e as vias livres do pátio. */
 	private void publicar() {
 		Terminal t = this.terminal;
@@ -447,25 +479,7 @@ public final class PlantaDoTerminal implements Planta {
 			}
 		}
 		for (Predio p : this.predios) {
-			if (p.tipo() != Tipo.PATIO_DE_CARGA && p.tipo() != Tipo.PORTICO) {
-				continue;
-			}
-			int[] wd = PrediosDaFerrovia.tamanho(p);
-			int w = wd[0];
-			int d = wd[1];
-			int voltas = PrediosDaFerrovia.voltas(p);
-			List<int[]> corr = new ArrayList<>();
-			for (PrediosDaFerrovia.PilhaNoDesenho pd : PrediosDaFerrovia.pilhas(p.tipo(), w, d, p.semente(), corr)) {
-				int[] r = PrediosDaFerrovia.noMundo(p, w, d, new int[] {pd.x0(), pd.z0(), pd.x1(), pd.z1()});
-				boolean emXNoDesenho = pd.x1() - pd.x0() > pd.z1() - pd.z0();
-				boolean emX = emXNoDesenho != ((voltas & 1) == 1);
-				this.pilhas.add(new Pilha(r[0], r[1], r[2], r[3], p.piso() + 1, emX, (pd.portas() + voltas) & 3, pd.cores().clone(), pd.abertas().clone(),
-						pd.caido(), p));
-			}
-			for (int[] c : corr) {
-				int[] r = PrediosDaFerrovia.noMundo(p, w, d, c);
-				this.corredores.add(new Corredor(r[0], r[1], r[2], r[3], p.piso() + 1, p));
-			}
+			this.pilhas.addAll(pilhasDoLote(p, this.corredores));
 		}
 		// as vias livres do pátio: a reta de cada uma (a principal depois da primeira agulha), até 2 antes do para-choque
 		Patio pt = t.patio();

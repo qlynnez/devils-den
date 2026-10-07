@@ -42,6 +42,17 @@ final class PrediosDaFerrovia {
 	/** Os sais dos sorteios de fora do desenho (o plano do armazém, as pilhas): o desenho e a planta leem os mesmos. */
 	static final long SAL_ARMAZEM = 0xA2AA_2E30_1170L;
 	static final long SAL_PILHAS = 0xC0_7E1_2E50_1171L;
+	static final long SAL_VAGAS = 0x7A6A_5CA2_1172L;
+	/**
+	 * As vagas de caminhão do pátio de carga (40%, temVagas): as faixas de z = 2 a VAGAS_ATE, como no pátio de manobra do armazém
+	 * de 12 (o caminhão de 9,5 da Mistura.DOCA cabe, de z = 1 a 11); as pilhas, nesse lote, só de FRENTE_COM_VAGAS em diante.
+	 * ⛑ 07/10/2026, a revisão: com as faixas de 1 a 5 e as pilhas em z = 6, 5 caminhões em 355 veículos (1,4%), e 4,9% dos
+	 * veículos dentro de uma pilha (a pilha é bloco da Construcao, fora do Volume que o Vagas olha).
+	 */
+	static final int VAGAS_ATE = 10;
+	static final int FRENTE_COM_VAGAS = 13;
+	/** A frente do pátio de carga sem vagas (o corredor da frente, onde a máquina anda): as pilhas começam aqui. */
+	static final int FRENTE_SEM_VAGAS = 6;
 	/** As cores dos contêineres (Conteiner.Cor, na mesma ordem): azul, vermelho, verde, laranja, cinza, marrom. */
 	static final double[] PESOS_DAS_CORES = {22, 18, 14, 14, 18, 14};
 
@@ -78,6 +89,11 @@ final class PrediosDaFerrovia {
 		return new PlanoDoArmazem(patio, telheiro, beiral, mezanino, telhado, altura, frente, cais, chapa, d0, d1);
 	}
 
+	/** O pátio de carga tem as vagas de caminhão na frente (40%; o pórtico, nunca)? Sorteio próprio: o desenho e as pilhas leem o mesmo. */
+	static boolean temVagas(Predio.Tipo tipo, long semente) {
+		return tipo == Predio.Tipo.PATIO_DE_CARGA && new SplittableRandom(Povoados.mistura(semente ^ SAL_VAGAS)).nextDouble() < 0.4;
+	}
+
 	/** Um contêiner em pé (no desenho): o retângulo da pilha, o rumo da porta, a cor e a porta aberta de cada um, de baixo para cima. */
 	record PilhaNoDesenho(int x0, int z0, int x1, int z1, int portas, int[] cores, boolean[] abertas, boolean caido) {
 	}
@@ -95,8 +111,10 @@ final class PrediosDaFerrovia {
 		if (!tem || w < 8) {
 			return saida;
 		}
-		// a faixa das pilhas: depois da frente (as vagas, 6) e antes do fundo (o cais, CAIS + 1)
-		int z0 = 6;
+		// a faixa das pilhas: depois da frente (o corredor da frente, 6; com as vagas de caminhão, FRENTE_COM_VAGAS: o caminhão
+		// cabe na vaga sem encostar na pilha) e antes do fundo (o cais, CAIS + 1)
+		boolean vagas = temVagas(tipo, semente);
+		int z0 = vagas ? FRENTE_COM_VAGAS : FRENTE_SEM_VAGAS;
 		int z1 = d - CAIS - 2;
 		int z = z0;
 		boolean primeiro = true;
@@ -134,9 +152,11 @@ final class PrediosDaFerrovia {
 			corredores.add(new int[] {1, Math.max(z0, z - 6), w - 2, Math.min(d - CAIS - 2, z - 1)});
 		}
 		corredores.add(new int[] {1, 1, w - 2, z0 - 1});
-		// o caído: atravessado num corredor, de 6, deitado no chão (de pé não cabe)
-		if (!corredores.isEmpty() && q.nextDouble() < 0.3) {
-			int[] c = corredores.get(q.nextInt(corredores.size()));
+		// o caído: atravessado num corredor, de 6, deitado no chão (de pé não cabe); nunca no da frente quando ali são as vagas (o
+		// último da lista)
+		int escolhas = corredores.size() - (vagas ? 1 : 0);
+		if (escolhas > 0 && q.nextDouble() < 0.3) {
+			int[] c = corredores.get(q.nextInt(escolhas));
 			if (c[3] - c[1] + 1 >= 6 && c[2] - c[0] + 1 >= 8) {
 				int x = c[0] + 1 + q.nextInt(c[2] - c[0] - 3);
 				saida.add(new PilhaNoDesenho(x, c[1], x + 1, c[1] + 5, q.nextBoolean() ? N : S, new int[] {cor(q)}, new boolean[] {q.nextDouble() < 0.5},
@@ -448,13 +468,20 @@ final class PrediosDaFerrovia {
 				}
 			}
 		}
-		// as vagas de caminhão na frente (40%), as faixas em z de 3 em 3
-		if (!portico && r.nextDouble() < 0.4) {
+		// as vagas de caminhão na frente (40%, temVagas: o sorteio que as pilhas também leem), as faixas em z de 3 em 3, de 2 a
+		// VAGAS_ATE (o caminhão de 9,5 cabe; as pilhas desse lote começam em FRENTE_COM_VAGAS)
+		if (temVagas(tipo, semente)) {
 			for (int x = 3; x + 3 <= w - 3; x += 3) {
-				for (int z = 1; z <= 5; z++) {
+				for (int z = 2; z <= VAGAS_ATE; z++) {
 					if (v.em(x, 0, z) == Peca.ASFALTO) {
 						v.por(x, 0, z, Peca.VAGA, N);
 					}
+				}
+			}
+			// a sucata, os tambores e os pneus ficam fora das vagas (o pátio de manobra, como no armazém)
+			for (int x = 1; x < w - 1; x++) {
+				for (int z = 1; z <= VAGAS_ATE + 1; z++) {
+					ocupado[x][z] = true;
 				}
 			}
 		}

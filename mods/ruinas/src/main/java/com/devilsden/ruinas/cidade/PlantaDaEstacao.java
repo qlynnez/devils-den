@@ -18,14 +18,16 @@ import com.devilsden.ruinas.povoado.Terminais.Terminal;
 
 /**
  * A PLANTA DA ESTAÇÃO de passageiros (M4A1b, nível 2: lê o nível 1, Estacoes, o chão cru, a altura da ponta da cruz da vila
- * e, na parada, o perfil da linha). O pedido do dono (06/10/2026): "estações de passageiros na superfície, raras, só nas
- * cidades menores"; sem armazém (D4). Proposta do agente (patios.md §4):
+ * e o perfil do trilho: o do ramal na testa, o da linha na parada). O pedido do dono (06/10/2026): "estações de passageiros
+ * na superfície, raras, só nas cidades menores"; sem armazém (D4). Proposta do agente (patios.md §4):
  *
  * - NA TESTA do ramal: a PLATAFORMA (ou duas) ao lado do trilho, do para-choque para fora, o lote da ESTACAO na frente do
  *   para-choque (o APEADEIRO, em 20%: só o largo, a PRACA) e a rua de acesso, que continua a rua da cruz da vila (E) até a
  *   frente do lote (F; mais um pedaço de lado até G, se a porta do ramal deslizou). A rua tem de 12 a 29 de comprimento, o
  *   bastante para não subir mais que 1 em 3 (a regra das ruas da vila); se nem 29 bastam, a estação fica sem rua (o barranco).
- *   O piso dos lotes é H_r, a altura plana do fim do ramal (o topo do lastro): a plataforma fica 1 acima dele;
+ *   O piso dos lotes é H_r, a altura do PERFIL no fim do ramal (o topo do lastro): a plataforma fica 1 acima dele. Não é o
+ *   alturaB do ramal (o desejado): o PerfilDoTrilho traz a ponta B para dentro do que a subida de 1 em 30 alcança, e no morro
+ *   o trilho de verdade fica blocos abaixo ou acima dele. Se o perfil ali não é um bloco inteiro, não há estação;
  * - NA PARADA ao lado da linha: só se o perfil da linha aceitou o trecho plano (PerfilDoTrilho.Perfil.parada) e ali é LEITO;
  *   a plataforma do lado da vila, o lote da estação atrás dela, de frente para a vila, e a rua de acesso pelo braço da cruz, em
  *   nós a cada no máximo 32 com a altura do chão combinada (subida de até 1 em 3, E e F presos); se não fechar, não há parada.
@@ -90,12 +92,12 @@ public final class PlantaDaEstacao implements Planta {
 
 	/**
 	 * A planta da estação. 'noE': o nó da ponta da cruz da vila (da planta da vila, com a altura já fixada), ou null; 'perfil':
-	 * o perfil dos trilhos (a parada lê o da linha).
+	 * o perfil dos trilhos (a testa lê o do ramal; a parada, o da linha).
 	 */
 	public static PlantaDaEstacao de(Estacao e, Povoados pv, Greide g, PerfilDoTrilho perfil, Povoado noE) {
 		PlantaDaEstacao planta = new PlantaDaEstacao(e);
 		if (e.tipo() == Estacoes.Tipo.TESTA) {
-			planta.testa(e, pv, g, noE);
+			planta.testa(e, pv, g, perfil, noE);
 		} else {
 			planta.parada(e, pv, g, perfil, noE);
 		}
@@ -114,9 +116,16 @@ public final class PlantaDaEstacao implements Planta {
 	}
 
 	// ======================================================================================= a testa
-	private void testa(Estacao e, Povoados pv, Greide g, Povoado noE) {
+	private void testa(Estacao e, Povoados pv, Greide g, PerfilDoTrilho perfil, Povoado noE) {
 		long se = Povoados.mistura(e.semente() ^ SAL_PLANTA);
-		int h = (int) Math.round(e.trilho().alturaB());
+		// o piso: o topo do lastro de verdade no para-choque (o perfil é plano nos últimos Ferrovias.PLATAFORMA blocos do ramal),
+		// nunca o alturaB desejado (⛑ 07/10/2026, a revisão: num chão de ±40, 3 de 21 estações de testa ficavam de 3 a 14 blocos
+		// fora do trilho). Fora do bloco inteiro, a plataforma não casa com o lastro: sem estação
+		double hp = perfil.perfil(e.trilho()).altura(e.trilho().trecho().comprimento());
+		if (Math.abs(hp - Math.rint(hp)) > 1e-6) {
+			return;
+		}
+		int h = (int) Math.rint(hp);
 		this.altura = h;
 		// a rua de acesso: de 12 a 29, o bastante para a subida
 		int acesso = ACESSO_DE;

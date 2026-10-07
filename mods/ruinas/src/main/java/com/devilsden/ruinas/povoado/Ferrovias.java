@@ -1017,10 +1017,11 @@ public final class Ferrovias {
 	}
 
 	/**
-	 * As RESERVAS (nível 1) a até 'folga' do retângulo: as dos terminais planejados (sem pedir as linhas) e as das estações
-	 * (Estacoes). Quem lê: as ruínas e os postos (CorredorDoTrilho), o aeroporto, o mobiliário. Ninguém do nível 1 as lê.
+	 * As RESERVAS DOS TERMINAIS (nível 1) a até 'folga' do retângulo: saem do pátio PLANEJADO (Ferrovias.plano), sem pedir a
+	 * rota das linhas nem o chão. É a única conta de reservas que pode ser lida de dentro da rota (um desvio das linhas, um
+	 * obstáculo do roteador): as das estações pedem a rota (reservasPerto).
 	 */
-	public List<Terminais.Reserva> reservasPerto(int x0, int z0, int x1, int z1, double folga) {
+	public List<Terminais.Reserva> reservasDosTerminais(int x0, int z0, int x1, int z1, double folga) {
 		List<Terminais.Reserva> saida = new ArrayList<>();
 		for (Povoado m : this.comTremPerto(x0, z0, x1, z1, folga)) {
 			Terminais.Terminal t = this.terminalPlanejado(m);
@@ -1033,6 +1034,17 @@ public final class Ferrovias {
 				}
 			}
 		}
+		return saida;
+	}
+
+	/**
+	 * Todas as RESERVAS (nível 1) a até 'folga' do retângulo: as dos terminais (reservasDosTerminais, sem rota) e as das estações
+	 * candidatas (Estacoes.candidatasPerto). As das estações PEDEM A ROTA: a candidata de cada vila perto pede o ramal dela
+	 * (Ferrovias.ramal: a rota do ramal e as linhas perto) ou, sem ramal, as linhas perto (a parada). Quem lê: as ruínas e os
+	 * postos (CorredorDoTrilho), o aeroporto, o mobiliário; nada que a rota das linhas leia (seria um ciclo).
+	 */
+	public List<Terminais.Reserva> reservasPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<Terminais.Reserva> saida = this.reservasDosTerminais(x0, z0, x1, z1, folga);
 		for (Estacoes.Estacao e : this.estacoes.candidatasPerto(x0, z0, x1, z1, folga)) {
 			for (Terminais.Reserva r : e.reservas()) {
 				if (r.encosta(x0, z0, x1, z1, folga)) {

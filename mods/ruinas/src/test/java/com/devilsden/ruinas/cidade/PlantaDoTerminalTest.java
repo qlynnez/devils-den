@@ -1,6 +1,7 @@
 package com.devilsden.ruinas.cidade;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -276,26 +277,36 @@ class PlantaDoTerminalTest {
 			}
 		}
 		assertTrue(ruas > 50, "só " + ruas + " ruas");
-		// pedir a altura antes da planta (o nó com a mesma semente, num greide novo) e depois dá o mesmo valor (critica 3.2)
+		// a altura pedida ANTES da planta não vaza para a rua (critica 3.2): num greide novo, pedir a altura dos nós das ruas (o
+		// Greide guarda o valor cru, a mediana do chão); depois da planta, a rua tem de estar em H − 1, e não no valor cru. Sem o
+		// fixarAltura por cima do guardado (um putIfAbsent, ou a rua entregue antes de fixar), a rua ficaria no cru e isto falha
 		MundoDaFerrovia w = new MundoDaFerrovia(SAIS[0]);
 		int conferidas = 0;
+		int nos = 0;
+		int crusDiferentes = 0;
 		for (PlantaDoTerminal p : PLANTAS.get(0)) {
+			double h = p.terminal().altura() - 1;
 			for (Trecho r : p.ruas()) {
-				w.greide.altura(r, r.comprimento() / 2);
+				for (Povoado no : List.of(r.a(), r.b())) {
+					nos++;
+					crusDiferentes += Math.abs(w.greide.alturaDoNo(no) - h) > 1e-9 ? 1 : 0;
+				}
 			}
 		}
 		for (PlantaDoTerminal antes : PLANTAS.get(0)) {
 			PlantaDoTerminal depois = w.terminal(antes.terminal().metropole());
 			assertEquals(antes.ruas().size(), depois.ruas().size());
-			for (int k = 0; k < antes.ruas().size(); k++) {
-				Trecho r = depois.ruas().get(k);
+			double h = depois.terminal().altura() - 1;
+			for (Trecho r : depois.ruas()) {
 				for (double s = 0; s <= r.comprimento(); s += 8) {
-					assertEquals(MUNDOS.get(0).greide.altura(antes.ruas().get(k), s), w.greide.altura(r, s), 1e-9, "a altura da rua mudou com a ordem");
+					assertEquals(h, w.greide.altura(r, s), 1e-9, "a altura pedida antes da planta vazou para a rua do terminal");
 					conferidas++;
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d ruas do terminal; %d alturas conferidas pedindo antes e depois da planta%n", ruas, conferidas);
+		System.out.printf(Locale.ROOT, "[medida] %d ruas do terminal; pedindo a altura dos %d nós antes da planta, %d deles com o chão cru fora de "
+				+ "H − 1; %d alturas da rua conferidas em H − 1 depois dela%n", ruas, nos, crusDiferentes, conferidas);
+		assertTrue(crusDiferentes > 0, "o chão cru é H − 1 em todos os nós: a conferência não pegaria o vazamento");
 	}
 
 	@Test
@@ -566,6 +577,7 @@ class PlantaDoTerminalTest {
 		int telhados = 0;
 		int relogios = 0;
 		int letreiros = 0;
+		int comVagasEPilhas = 0;
 		for (int i = 0; i < 1000; i++) {
 			Tipo tipo = tipos[i % tipos.length];
 			int largura;
@@ -620,7 +632,12 @@ class PlantaDoTerminalTest {
 			// as pilhas do desenho ficam livres (só o chão): a Construcao escreve os contêineres em cima
 			if (tipo == Tipo.PATIO_DE_CARGA || tipo == Tipo.PORTICO) {
 				int[] wd = PrediosDaFerrovia.tamanho(p);
-				for (PrediosDaFerrovia.PilhaNoDesenho pd : PrediosDaFerrovia.pilhas(tipo, wd[0], wd[1], p.semente(), new ArrayList<>())) {
+				boolean vagas = PrediosDaFerrovia.temVagas(tipo, p.semente());
+				List<PrediosDaFerrovia.PilhaNoDesenho> pds = PrediosDaFerrovia.pilhas(tipo, wd[0], wd[1], p.semente(), new ArrayList<>());
+				comVagasEPilhas += vagas && !pds.isEmpty() ? 1 : 0;
+				for (PrediosDaFerrovia.PilhaNoDesenho pd : pds) {
+					// as vagas de caminhão (de 2 a VAGAS_ATE, o caminhão de 1 a VAGAS_ATE + 1) ficam livres das pilhas e do caído
+					assertTrue(!vagas || pd.z0() > PrediosDaFerrovia.VAGAS_ATE + 1, "a pilha nas vagas de caminhão em " + p);
 					for (int x = pd.x0(); x <= pd.x1(); x++) {
 						for (int z = pd.z0(); z <= pd.z1(); z++) {
 							int[] m = PrediosDaFerrovia.noMundo(p, wd[0], wd[1], x, z);
@@ -634,8 +651,9 @@ class PlantaDoTerminalTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] desenhos: %d armazéns com telhado; estações com relógio %d, com letreiro %d (de 200)%n", telhados,
-				relogios, letreiros);
+		System.out.printf(Locale.ROOT, "[medida] desenhos: %d armazéns com telhado; estações com relógio %d, com letreiro %d (de 200); %d pátios de "
+				+ "carga com as vagas de caminhão e as pilhas%n", telhados, relogios, letreiros, comVagasEPilhas);
+		assertTrue(comVagasEPilhas > 0, "nenhum pátio de carga com vagas e pilhas: a conferência não pega nada");
 		assertTrue(relogios > 40 && relogios < 200, "o relógio em todas ou em nenhuma");
 		assertTrue(letreiros > 40 && letreiros < 200, "o letreiro em todas ou em nenhuma");
 	}
@@ -701,6 +719,9 @@ class PlantaDoTerminalTest {
 		Desgaste desgaste = new Desgaste(w.povoados);
 		Set<Long> rodovias = new HashSet<>();
 		Set<Long> ruinas = new HashSet<>();
+		List<Trecho> vistas = new ArrayList<>();
+		List<Povoado> ruinasVistas = new ArrayList<>();
+		List<List<Trecho>> pertos = new ArrayList<>();
 		int postos = 0;
 		int predios = 0;
 		int tirados = 0;
@@ -710,6 +731,7 @@ class PlantaDoTerminalTest {
 					if (!rodovias.add(t.semente())) {
 						continue;
 					}
+					vistas.add(t);
 					for (Predio x : PlantaDaRodovia.de(t, w.povoados, w.greide, desgaste, comReservas).predios()) {
 						postos++;
 						assertTrue(!w.ferrovias.reservado(x.x0(), x.z0(), x.x1(), x.z1(), CorredorDoTrilho.LONGE_DA_RESERVA - 1), "posto na reserva: " + x);
@@ -726,6 +748,8 @@ class PlantaDoTerminalTest {
 						}
 						int raio = ruina.raio() + 32;
 						List<Trecho> perto = w.povoados.trechosPerto(ruina.x() - raio, ruina.z() - raio, ruina.x() + raio, ruina.z() + raio, 0);
+						ruinasVistas.add(ruina);
+						pertos.add(perto);
 						for (Predio x : PlantaDaRuina.de(ruina, w.povoados, w.greide, perto, MundoDaFerrovia.PESOS, comReservas).predios()) {
 							predios++;
 							assertTrue(!w.ferrovias.reservado(x.x0(), x.z0(), x.x1(), x.z1(), CorredorDoTrilho.LONGE_DA_RESERVA - 1), "ruína na reserva: " + x);
@@ -739,6 +763,55 @@ class PlantaDoTerminalTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] perto dos terminais de um mundo: %d postos e %d prédios de ruína, nenhum nas reservas; sem as reservas, %d "
 				+ "entrariam nelas%n", postos, predios, tirados);
+		// a fiação, que os mundos não pegam (as faixas já ficam longe das rodovias: nenhum lote entraria nelas). O CorredorDoTrilho
+		// recusa o lote dentro de uma reserva de verdade (e aceita sem a reserva, sem trilho nenhum); e com uma fonte que reserva
+		// tudo, nenhum posto nem prédio de ruína nasce (as duas plantas passam a fonte ao corredor)
+		PerfilDoTrilho.FonteDeTrilhos soAsReservas = new PerfilDoTrilho.FonteDeTrilhos() {
+			@Override
+			public List<Trilho> perto(int x0, int z0, int x1, int z1, double folga) {
+				return List.of();
+			}
+
+			@Override
+			public boolean reservado(int x0, int z0, int x1, int z1, double folga) {
+				return w.ferrovias.reservado(x0, z0, x1, z1, folga);
+			}
+		};
+		PerfilDoTrilho.FonteDeTrilhos tudoReservado = new PerfilDoTrilho.FonteDeTrilhos() {
+			@Override
+			public List<Trilho> perto(int x0, int z0, int x1, int z1, double folga) {
+				return List.of();
+			}
+
+			@Override
+			public boolean reservado(int x0, int z0, int x1, int z1, double folga) {
+				return true;
+			}
+		};
+		PerfilDoTrilho.FonteDeTrilhos semNada = (x0, z0, x1, z1, folga) -> List.of();
+		int lotes = 0;
+		for (PlantaDoTerminal p : PLANTAS.get(0)) {
+			for (Reserva r : p.terminal().reservas()) {
+				int[] lote = {r.x0(), r.z0(), Math.min(r.x1(), r.x0() + 9), Math.min(r.z1(), r.z0() + 9)};
+				assertFalse(CorredorDoTrilho.longe(lote, soAsReservas), "o corredor aceitou um lote dentro da reserva " + r);
+				assertTrue(CorredorDoTrilho.longe(lote, semNada), "o corredor recusou o lote sem reserva nem trilho");
+				lotes++;
+			}
+		}
+		int livres = 0;
+		for (Trecho t : vistas) {
+			assertTrue(PlantaDaRodovia.de(t, w.povoados, w.greide, desgaste, tudoReservado).predios().isEmpty(), "um posto com tudo reservado");
+			livres += PlantaDaRodovia.de(t, w.povoados, w.greide, desgaste, semNada).predios().size();
+		}
+		for (int k = 0; k < ruinasVistas.size(); k++) {
+			Povoado ruina = ruinasVistas.get(k);
+			assertTrue(PlantaDaRuina.de(ruina, w.povoados, w.greide, pertos.get(k), MundoDaFerrovia.PESOS, tudoReservado).predios().isEmpty(),
+					"uma ruína com tudo reservado");
+			livres += PlantaDaRuina.de(ruina, w.povoados, w.greide, pertos.get(k), MundoDaFerrovia.PESOS, semNada).predios().size();
+		}
+		System.out.printf(Locale.ROOT, "[medida] a fiação das reservas: %d lotes dentro de reservas recusados pelo corredor; com tudo reservado, nenhum "
+				+ "dos %d postos e prédios de ruína (sem fonte) nasce%n", lotes, livres);
+		assertTrue(lotes > 0 && livres > 0, "a fiação não foi exercitada");
 	}
 
 	@Test

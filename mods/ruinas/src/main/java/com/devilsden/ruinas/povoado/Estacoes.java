@@ -33,7 +33,8 @@ import com.devilsden.ruinas.povoado.Terminais.Reserva;
  *
  * As duas ficam fora da estação se a envelope encosta numa rodovia, noutro trilho, noutra vila ou metrópole: as RESERVAS
  * (os retângulos do mundo da envelope) entram nas da Ferrovias.reservasPerto. Nada aqui lê o chão nem o perfil (o nível 2,
- * PlantaDaEstacao, mede os lotes e a subida da rua; a parada pede o perfil): sem ciclo.
+ * PlantaDaEstacao, mede os lotes e a subida da rua e pede o perfil: o do ramal na testa, o da linha na parada): sem ciclo. Mas
+ * a candidata pede o RAMAL da vila ou as linhas perto (a rota): quem está dentro da rota das linhas não lê estas reservas.
  *
  * OS SORTEIOS: a semente da vila com o SAL_ESTACAO, nos canais 1180 a 1199 (CANAIS).
  */

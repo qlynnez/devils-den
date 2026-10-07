@@ -44,6 +44,10 @@ class EstacoesTest {
 	private static final List<List<PlantaDaEstacao>> PLANTAS = new ArrayList<>();
 	private static final int[] VILAS = new int[SAIS.length];
 	private static final int[] CANDIDATAS = new int[SAIS.length];
+	/** O mundo com MORROS (MundoDaFerrovia.morros, ±40): a ponta do ramal que o perfil alcança foge da altura desejada. */
+	private static MundoDaFerrovia morros;
+	private static final List<Estacao> TESTAS_DOS_MORROS = new ArrayList<>();
+	private static final List<PlantaDaEstacao> PLANTAS_DOS_MORROS = new ArrayList<>();
 
 	@BeforeAll
 	static void medir() {
@@ -60,6 +64,17 @@ class EstacoesTest {
 			}
 			MUNDOS.add(w);
 			PLANTAS.add(plantas);
+		}
+		morros = new MundoDaFerrovia(66, MundoDaFerrovia::morros);
+		for (Povoado v : morros.vilas(CELULAS)) {
+			Estacao e = morros.ferrovias.estacoes().candidata(v);
+			if (e != null && e.tipo() == Estacoes.Tipo.TESTA) {
+				TESTAS_DOS_MORROS.add(e);
+			}
+			PlantaDaEstacao p = morros.estacao(v);
+			if (p != null) {
+				PLANTAS_DOS_MORROS.add(p);
+			}
 		}
 	}
 
@@ -168,6 +183,55 @@ class EstacoesTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] %d paradas com o trilho plano na plataforma%n", paradas);
+	}
+
+	/**
+	 * A estação de testa fica no topo do lastro de verdade: o piso é a altura do PERFIL no fim do ramal, e o trilho é plano nela
+	 * ao longo da plataforma. Nos morros, o perfil não alcança a altura desejada do ramal (alturaB) em parte das pontas: ali
+	 * a estação usa a do perfil ou não existe (⛑ 07/10/2026, a revisão: o piso no alturaB deixava a plataforma até 14 blocos
+	 * fora do trilho).
+	 */
+	@Test
+	void aEstacaoDeTestaFicaNoTopoDoTrilho() {
+		List<MundoDaFerrovia> mundos = new ArrayList<>(MUNDOS);
+		List<List<PlantaDaEstacao>> plantas = new ArrayList<>(PLANTAS);
+		mundos.add(morros);
+		plantas.add(PLANTAS_DOS_MORROS);
+		int testas = 0;
+		for (int i = 0; i < mundos.size(); i++) {
+			MundoDaFerrovia w = mundos.get(i);
+			for (PlantaDaEstacao p : plantas.get(i)) {
+				Estacao e = p.estacao();
+				if (e.tipo() != Estacoes.Tipo.TESTA) {
+					continue;
+				}
+				testas++;
+				PerfilDoTrilho.Perfil perfil = w.perfil.perfil(e.trilho());
+				double fim = e.trilho().trecho().comprimento();
+				assertEquals(perfil.altura(fim), p.altura(), 1e-9, "a estação de testa fora do trilho: alturaB " + e.trilho().alturaB());
+				for (double s = fim - e.comprimento() - 2; s <= fim; s += 2) {
+					assertEquals(p.altura(), perfil.altura(s), 1e-6, "o trilho não fica plano na plataforma da testa");
+				}
+				for (Predio pr : p.predios()) {
+					assertEquals(p.altura(), pr.piso(), 1e-9, "o lote da testa fora do piso: " + pr);
+				}
+			}
+		}
+		// nos morros, o caso que quebrava existe: a ponta do ramal longe da altura desejada
+		int longe = 0;
+		int longeComEstacao = 0;
+		for (Estacao e : TESTAS_DOS_MORROS) {
+			double hp = morros.perfil.perfil(e.trilho()).altura(e.trilho().trecho().comprimento());
+			if (Math.abs(hp - e.trilho().alturaB()) > 0.5) {
+				longe++;
+				for (PlantaDaEstacao p : PLANTAS_DOS_MORROS) {
+					longeComEstacao += p.estacao().vila().semente() == e.vila().semente() ? 1 : 0;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d estações de testa no topo do trilho; nos morros, %d candidatas de testa, %d com a ponta do "
+				+ "ramal longe da altura desejada (%d delas com estação, na altura do perfil)%n", testas, TESTAS_DOS_MORROS.size(), longe, longeComEstacao);
+		assertTrue(longe > 0, "os morros não pegam o caso da ponta longe da altura desejada");
 	}
 
 	@Test

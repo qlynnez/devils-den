@@ -1990,7 +1990,7 @@ def geradores_da_cancela():
 
 
 # ------------------------------------------------- o terminal de carga e a estacao (M4A1b)
-# Sementes 9901 a 9949. O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
+# Sementes 9801 a 9835 (a faixa 9801-9849 e' do M4A1b; 9901-9920 sao do aeroporto, M4A1d). O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
 # com a onda atravessada; a folha da porta com as duas barras da tranca, simetrica: as duas folhas da ponta usam a mesma; a
 # porta aberta, o escuro de dentro), o letreiro da estacao (a locomotiva de frente, sem palavra) e o relogio parado (o
 # mostrador com os tracos das horas, sem numero, e os ponteiros em quatro horas).
@@ -2002,7 +2002,7 @@ CORES_DO_CONTEINER = {
     "cinza": ["#6A6C6C", "#767878", "#828484", "#8E9090"],
     "marrom": ["#4E3424", "#5A3C2A", "#664530", "#724E37"],
 }
-SEMENTES_DO_CONTEINER = {"azul": 9901, "vermelho": 9905, "verde": 9909, "laranja": 9913, "cinza": 9917, "marrom": 9921}
+SEMENTES_DO_CONTEINER = {"azul": 9801, "vermelho": 9805, "verde": 9809, "laranja": 9813, "cinza": 9817, "marrom": 9821}
 
 
 def _onda_do_conteiner(rng, cores, vertical=True):
@@ -2075,7 +2075,7 @@ def _conteiner_aberta(nome):
 
 
 def conteiner_fundo():
-    rng = np.random.default_rng(9930)
+    rng = np.random.default_rng(9830)
     img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#2A2622", "#332E29", "#3C3630"])
     for x in (3, 12):
         img[:, x] = hexa("#221E1B")
@@ -2101,14 +2101,14 @@ DESENHOS["locomotiva"] = [
 def letreiro_estacao():
     """O letreiro da estacao: a locomotiva de frente (as janelas da cabine, os farois, a viga do para-choque), sem palavra,
     no fundo azul desbotado."""
-    return _letreiro(9931, ["#2A4664", "#304E6E", "#365678"], "locomotiva", {"#": "#D8D2C6", "w": "#3E4A56", "o": "#E8C04A"})
+    return _letreiro(9831, ["#2A4664", "#304E6E", "#365678"], "locomotiva", {"#": "#D8D2C6", "w": "#3E4A56", "o": "#E8C04A"})
 
 
 def _relogio(hora):
     """O relogio parado: o mostrador branco sujo e redondo na caixa de metal, os 12 tracos das horas (sem numero), os dois
     ponteiros parados (a hora 0 a 3) e o vidro trincado."""
     import math
-    rng = np.random.default_rng(9932 + hora)
+    rng = np.random.default_rng(9832 + hora)
     img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#3A3734", "#433F3B", "#4C4843"])
     meio = 7.5
     branco = paleta(normalizar(rng.random((N, N))), ["#B8B2A4", "#C2BCAE", "#CCC6B8"])

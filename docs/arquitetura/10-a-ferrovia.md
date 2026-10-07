@@ -651,12 +651,15 @@ lugar são a parte 2 (o mod Carros), que lê os dados daqui (feita em 07/10/2026
 | nível | o quê | lê | quem lê |
 |---|---|---|---|
 | 1, `Terminais` e `Estacoes` (povoado) | o lado de carga do pátio e a via de carga, a cota, as reservas; as estações candidatas | o pátio PLANEJADO, as rodovias, os povoados, os vulcões, as linhas (só a geometria) | o PerfilDoTrilho (as paradas), as plantas, o corredor das ruínas e dos postos, o aeroporto |
-| 1,5, `PerfilDoTrilho` | o trecho plano da parada ao lado (depois das passagens de nível) | o nível 1 | a planta da estação |
+| 1,5, `PerfilDoTrilho` | o trecho plano da parada ao lado (depois das passagens de nível); a altura do fim do ramal (a ponta B que a subida alcança) | o nível 1 | a planta da estação (a parada e a testa) |
 | 2, `PlantaDoTerminal` e `PlantaDaEstacao` (cidade) | os lotes, as ruas (os nós fixados), G, os trens e os maquinários, as docas, as pilhas | o nível 1, o chão cru, a ponta da cruz da cidade | `Construcao`, `Rodovias.trechosPerto` e `plantasPerto`, o mod Carros |
 | 3, o mod Carros (a parte 2: `Composicoes`) | as composições e as máquinas, o lugar e a pose | o nível 2, o perfil e as obras dos trilhos | o `Estacionar` (Estrada.DEPOIS) |
 
-O lado de carga sai do `Ferrovias.plano` (o pátio planejado, que não lê as linhas), e as reservas também: quem pede as
-reservas não dispara a rota das linhas. As linhas nunca leem o terminal nem as estações.
+O lado de carga sai do `Ferrovias.plano` (o pátio planejado, que não lê as linhas), e as reservas DO TERMINAL também: quem
+pede só elas (`Ferrovias.reservasDosTerminais`) não dispara a rota das linhas. As das estações, não: a estação candidata de
+cada vila perto pede o ramal dela (a rota do ramal e as linhas perto) ou, sem ramal, as linhas perto (a parada); a
+`Ferrovias.reservasPerto` (e a `reservado`) junta as duas e PEDE A ROTA. As linhas nunca leem o terminal nem as estações; o que
+a rota das linhas lê (um desvio, um obstáculo do roteador) só pode pedir as `reservasDosTerminais`.
 
 ### O terminal de carga (Terminais, nível 1)
 - **Só no pátio cardinal.** O prédio é um retângulo do mundo e só gira de 90 em 90 graus: ao lado de um pátio diagonal a fila
@@ -679,8 +682,8 @@ reservas não dispara a rota das linhas. As linhas nunca leem o terminal nem as 
   cota, e só se a faixa do lado (da via de carga até a rua, de s = −30 até sFim + 2) fica a 14 ou mais das rodovias, a raio + 24
   das vilas, a raio + 40 das outras metrópoles, longe dos vulcões e fora do proibido.
 - **As reservas** (`Terminais.Reserva`, retângulos do mundo): a faixa de cada lado, a frente do pátio (a testa e a rua J→K) e
-  o corredor da rua da cidade. `Ferrovias.reservasPerto(x0, z0, x1, z1, folga)` e `reservado(...)` dão as dos terminais
-  PLANEJADOS e as das estações candidatas.
+  o corredor da rua da cidade. `Ferrovias.reservasDosTerminais(x0, z0, x1, z1, folga)` dá as dos terminais PLANEJADOS (sem
+  rota); `Ferrovias.reservasPerto(...)` e `reservado(...)` dão essas e as das estações candidatas (com a rota: acima).
 
 ### A planta do terminal (PlantaDoTerminal, nível 2)
 - **A fila** de cada lado, CONTÍNUA (o lote seguinte começa onde o anterior acaba): ARMAZEM de 28 a 60 ao longo e
@@ -714,8 +717,11 @@ cidades não).
   do lastro, de 4 a 7 de largura, de 40 a 100 de comprimento) ao lado do trilho, do para-choque para fora; em 30%, outra do
   outro lado. Na frente do para-choque, o lote da ESTACAO (de 20 a 30 de largura), ou o largo do APEADEIRO (a PRACA, 20%). A
   rua de acesso continua a rua da cruz da vila (E, a ponta dela) até a frente do lote, de 12 a 29 blocos, o bastante para não
-  subir mais que 1 em 3; se a porta do ramal deslizou (até 32), um pedaço de lado (F→G). O piso é a altura plana do fim do
-  ramal (`alturaB`).
+  subir mais que 1 em 3; se a porta do ramal deslizou (até 32), um pedaço de lado (F→G). O piso é a altura do PERFIL no fim
+  do ramal (`perfil.perfil(ramal).altura(comprimento)`: o topo do lastro de verdade, plano nos últimos 160 blocos), e não o
+  `alturaB` do ramal (a altura desejada: o perfil a traz para dentro do que a subida de 1 em 30 alcança da agulha, e no morro o
+  trilho fica blocos acima ou abaixo dela). Se o perfil ali não é um bloco inteiro, não há estação (⛑ 07/10/2026, a revisão:
+  com o `alturaB`, 3 de 21 estações de testa num chão de ±40 ficavam de 3 a 14 blocos fora do trilho).
 - **A PARADA ao lado da linha:** numa perna reta e cardeal de uma linha que cruza o prolongamento de um braço da cruz de uma
   vila "ao lado", a d − raio de 48 a 400 do centro, a 150 + Lp/2 + 30 ou mais das pontas da perna e a 600 das pontas da linha,
   com 60%. O `PerfilDoTrilho` recebe o trecho plano (Lp/2 + 30 de cada lado do ponto C, na altura do natural arredondada),
@@ -729,7 +735,8 @@ cidades não).
 ### Os prédios e os blocos novos
 Os tipos no fim do `Predio.Tipo`: ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO e PLATAFORMA; os desenhos no `PrediosDaFerrovia`
 ([[08-cidades-e-estradas]], "Os prédios da ferrovia"), girados e estragados pelo Arquiteto. Os blocos (BlocosRuinas, "o
-terminal e a estação"; os JSON do `lab/gera_galpoes.py`, as texturas do `lab/gera_texturas.py`, sementes 9901 a 9949):
+terminal e a estação"; os JSON do `lab/gera_galpoes.py`, as texturas do `lab/gera_texturas.py`, sementes 9801 a 9835, na
+faixa 9801-9849 do M4A1b; a 9901-9920 é do aeroporto, M4A1d):
 
 | id | o que é | estados |
 |---|---|---|
@@ -741,7 +748,11 @@ terminal e a estação"; os JSON do `lab/gera_galpoes.py`, as texturas do `lab/g
 As **pilhas de contêineres** são blocos (a crítica 2.7: o contêiner é veículo só no vagão e na garra), escritas pela
 `Construcao` a partir da `PlantaDoTerminal.Pilha` (cada contêiner de 6 ou 12 por 2 por 2, de 1 a 4 de altura, as cores de
 cada um, a porta aberta em 18%, 2% caídos no corredor), em cima do piso do pátio de carga (45% deles) e do pórtico (sempre).
-O desenho do lote deixa o lugar delas livre (o mesmo sorteio próprio, `PrediosDaFerrovia.pilhas`).
+O desenho do lote deixa o lugar delas livre (o mesmo sorteio próprio, `PrediosDaFerrovia.pilhas`). No pátio de carga com as
+vagas de caminhão (40%, `PrediosDaFerrovia.temVagas`, outro sorteio próprio que o desenho e as pilhas leem), as faixas vão de
+z = 2 a 10 (o pátio de manobra do armazém de 12: o caminhão de 9,5 cabe) e as pilhas só começam em z = 13, sem o caído no
+corredor da frente; a sucata e os tambores ficam fora das vagas. Quem põe algo no lote lê as pilhas pela
+`PlantaDoTerminal.pilhasDoLote(lote, corredores)` (o Vagas e as máquinas): elas são blocos da Construcao, fora do Volume.
 
 ### Como entra no mundo
 - `Rodovias.trechosPerto` devolve as ruas do terminal e das estações (só das plantas, com os nós fixados) e a rua da cidade
@@ -752,7 +763,7 @@ O desenho do lote deixa o lugar delas livre (o mesmo sorteio próprio, `PrediosD
 - As ruínas e os postos (`CorredorDoTrilho.longe`) recusam o lote a menos de 8 de uma reserva (`FonteDeTrilhos.reservado`, que a
   fonte do Rodovias responde pela `Ferrovias.reservado`).
 - O mod Carros: a `Mistura.Lugar.DOCA` (caminhões ~70%, picapes) nas vagas pintadas do pátio de manobra do armazém e do pátio de
-  carga (`Vagas.temCarros`), [[09-os-carros]].
+  carga (`Vagas.temCarros`), fora das pilhas de contêineres (`PlantaDoTerminal.pilhasDoLote`), [[09-os-carros]].
 
 ### O que os trens leem (a parte 2, o mod Carros)
 Tudo conta pura, pelo `Rodovias` do mundo:
@@ -787,8 +798,10 @@ O como está em [[09-os-carros]] ("Os trens e o maquinário no mundo"); aqui, o 
 
 ### O que o aeroporto lê (a reserva do nível 1)
 `ferrovias.reservasPerto(x0, z0, x1, z1, folga)` (List<Terminais.Reserva>, com o `dono`) ou `ferrovias.reservado(...)`: as
-faixas dos terminais planejados e as envelopes das estações candidatas. Não pedem a rota das linhas nem o chão. O sítio do
-aeroporto (e a rua dele) fica a uma folga delas. Os trens e as máquinas da parte 2 não pedem reserva nova: ficam dentro das
+faixas dos terminais planejados e as envelopes das estações candidatas. Nenhuma pede o chão; as das estações PEDEM A ROTA (o
+ramal de cada vila perto, as linhas perto). O sítio do aeroporto (e a rua dele) fica a uma folga delas, e o aeroporto fica
+assim no nível 1,5 ou acima: se a rota das linhas um dia desviar do aeroporto, o sítio dele só pode ler as
+`ferrovias.reservasDosTerminais(...)` (sem rota), senão vira ciclo. Os trens e as máquinas da parte 2 não pedem reserva nova: ficam dentro das
 reservas do terminal (as máquinas), nas vias do pátio e na garganta, e a até 16 blocos do eixo das linhas (a sanfona), dentro do
 corredor de que o aeroporto já fica longe (os trilhos, a 30 ou mais).
 
@@ -808,11 +821,13 @@ desenho e a planta leem os mesmos sorteios de fora do desenho (`PrediosDaFerrovi
 | galpões | 677: **1,40 por 100 km²**, 4,67 por terminal |
 | a proporção | **0,201 trem e 0,196 maquinário por galpão** (136 e 133); a regra pura, 0,1999 em 200.000 lugares; nenhum lugar erra por 1 |
 | pórticos | 47 |
-| lotes | 1.336 (93 de testa, 15 escritórios); 677 docas; 1.812 pilhas com 3.788 contêineres (18% com a porta aberta, 32 caídos) |
+| lotes | 1.336 (93 de testa, 15 escritórios); 677 docas; 1.591 pilhas com 3.342 contêineres (18% com a porta aberta, 28 caídos; as pilhas atrás das vagas de caminhão desde a revisão de 07/10/2026) |
 | a fila | começa no armazém em 54%, acaba no pátio de carga em 34%; 134 pares de armazéns seguidos; 32% de tijolo; 33 comprimentos |
 | estações | 181 em 7.206 vilas (**2,51% das vilas, 0,37 por 100 km²**): 168 de testa (40 apeadeiros), 13 paradas (de 15 candidatas: o perfil recusou o trecho plano de 1, e 1 não coube na planta: o chão, a obra ou a rua); 241 plataformas (60 estações com duas); todas com a rua de acesso |
 | reservas | 515 de terminal: a linha ou o ramal mais perto, a 38 blocos; 422 de estação: nenhum outro trilho a menos de 64 |
-| perto dos terminais (um mundo) | 3 postos e 38 prédios de ruína, nenhum nas reservas (sem as reservas, nenhum entraria nelas: as faixas já ficam longe das rodovias) |
+| perto dos terminais (um mundo) | 3 postos e 38 prédios de ruína, nenhum nas reservas (sem as reservas, nenhum entraria nelas: as faixas já ficam longe das rodovias); a fiação: 80 lotes dentro de reservas recusados pelo corredor, e com tudo reservado nenhum dos 41 postos e prédios de ruína nasce |
+| a estação de testa | 185 no topo do lastro do perfil (os 5 mundos e o das serras); nas serras, 26 candidatas de testa, 4 com a ponta do ramal a 4 a 28 blocos da altura desejada: nenhuma delas com estação (o lote não fica plano na altura do perfil) |
+| os carros das docas (ComposicoesTest, 2.000 lotes sorteados) | armazém 3.933 veículos, 69% caminhões; pátio de carga 341, 69% caminhões (antes da revisão, 1,4%); 122 pátios com vagas e pilhas, nenhum carro nelas |
 | custo | não medido no jogo. A planta mede o chão cru 5 vezes por lote (no jogo, ~2 ms cada medida, a conta do Greide): um terminal de 20 lotes, ~0,2 s, uma vez; a estação, uns 3 lotes e a rua |
 
 Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` num mundo novo (a rodada de fotos).
@@ -837,18 +852,26 @@ Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` nu
 - **Um vão na fila, ou o cais longe do trilho:** o `aFilaEContinuaComOCaisNoTrilho` (o cais a 2 colunas do eixo da via de
   carga).
 - **A rua de carga num degrau de um chunk para o outro:** os nós fixados fora da planta; o `asRuasLigamEAsAlturasFicamNaPlanta`
-  pede a altura antes e depois da planta.
+  pede a altura dos nós num greide novo ANTES da planta (o Greide guarda o chão cru, fora de H − 1 em 98 de 124 nós) e confere
+  que, depois dela, a rua está em H − 1 (falha se o `fixarAltura` não sobrescreve o guardado).
 - **A proporção errada:** o `aProporcaoDoDono` (a regra pura e os mundos).
 - **Uma linha que passou a cortar o terminal** (a rota mudou): o `asReservasFicamLongeDasOutrasViasEAchamOTerminal`.
 - **A pilha flutuando ou cortada:** o desenho pôs algo no lugar dela (o `osDesenhosDaFerroviaNaoTemPecaSoltaETemACaraDoQueEram`
   confere que o lugar fica livre); no jogo, a Construcao para no primeiro bloco que não cabe (o entulho do desabar ela troca).
 - **Uma estação em cima de outro trilho:** o `nenhumLoteNumTrilho` do EstacoesTest.
+- **A estação de testa fora do trilho** (o piso numa altura que o perfil não alcançou): o `aEstacaoDeTestaFicaNoTopoDoTrilho`,
+  com o mundo das serras (`MundoDaFerrovia.morros`, ±40: 4 das 26 pontas de ramal longe da altura desejada).
+- **Uma ruína ou um posto numa reserva:** o `osPostosEAsRuinasFicamLongeDasReservas` (nos mundos, nenhum lote chega perto; a
+  fiação, o `CorredorDoTrilho.longe` com uma reserva de verdade e as duas plantas com uma fonte que reserva tudo).
+- **O caminhão que não cabe na vaga, ou o carro dentro de uma pilha:** o `osCarrosDasDocasSaoCaminhoesEFicamForaDasPilhas` do
+  ComposicoesTest (a fração de caminhões por tipo de lote) e o `osDesenhosDaFerroviaNaoTemPecaSoltaETemACaraDoQueEram`.
 - **A plataforma da parada num degrau do trilho:** o perfil aceitou o trecho e outra restrição o mexeu; o
   `aParadaFicaNumaRetaCardinalComOTrilhoPlano` pega.
 
 ### O que conferir antes de mexer
-- **A ordem dos níveis:** as linhas nunca leem o terminal nem as estações; o terminal lê o pátio PLANEJADO; as reservas não
-  pedem a rota. Um consumidor novo das reservas (o aeroporto) fica no nível 1,5 ou acima.
+- **A ordem dos níveis:** as linhas nunca leem o terminal nem as estações; o terminal lê o pátio PLANEJADO; as reservas dos
+  terminais (`reservasDosTerminais`) não pedem a rota, as das estações pedem (`reservasPerto`). Um consumidor novo das reservas
+  (o aeroporto) fica no nível 1,5 ou acima; o que a rota lê só pede as dos terminais.
 - **As constantes do pátio** (`PRIMEIRA_AGULHA`, `ENTRE_AGULHAS`, `ESQUERDA_DEPOIS`) fazem o fim da reta da via de carga
   (`Terminais.esboco`) e a via de verdade (`Ferrovias.patio`): as duas contas andam juntas.
 - **Os tipos novos do `Predio.Tipo`** ficam no fim do enum (o metrô e o aeroporto também acrescentam); os `switch` exaustivos
