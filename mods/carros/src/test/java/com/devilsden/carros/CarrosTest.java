@@ -89,6 +89,8 @@ class CarrosTest {
 		int carros = 0;
 		int emFila = 0;
 		int capotados = 0;
+		int suspensos = 0;
+		int noAr = 0;
 		double km = 0;
 		Map<TipoDeCarro, Integer> tipos = new TreeMap<>();
 		for (int i = 0; i < 40; i++) {
@@ -106,11 +108,14 @@ class CarrosTest {
 				tipos.merge(c.tipo(), 1, Integer::sum);
 				Povoados.Posicao pos = Povoados.posicao(t, c.x(), c.z());
 				assertTrue(Math.abs(pos.lado()) <= Povoados.Via.RODOVIA.borda + 0.3, "carro fora da pista: " + pos.lado());
-				// o topo do asfalto no chão plano de 68: o bloco inteiro (69) ou a laje (68,5), conforme o
-				// greide caia em 68 ou em 67,999... (a Estrada usa a mesma regra do meio bloco); o virado se
-				// apoia na lateral, no teto ou no barranco, e o chão de referência é outro
-				if (c.deRodas() && c.apoio() == Postura.Apoio.CHAO) {
-					assertTrue(Math.abs(c.chao() - 69) < 1e-9 || Math.abs(c.chao() - 68.5) < 1e-9, "o chão do carro é o topo do asfalto: " + c.chao());
+				// no chão plano de 68, o topo do asfalto é o bloco inteiro (69) ou a laje (68,5), conforme o greide caia em
+				// 68 ou em 67,999... (a Estrada usa a mesma regra do meio bloco), e o acostamento é o bloco inteiro: as rodas
+				// encostam nele (Frota.apoiarNasRodas); o virado se apoia na lateral, no teto ou no barranco
+				// (o carro sem rodas deita a lataria na quina do degrau: os cantos podem ficar no ar)
+				if (Frota.temSuspensao(c) && !Frota.naLataria(c)) {
+					assertTrue(Frota.folgaDasRodas(c, t, g, d) < 0.35, "uma roda no ar: " + c);
+					suspensos++;
+					noAr += Frota.folgaDasRodas(c, t, g, d) > Frota.FOLGA_MAXIMA ? 1 : 0;
 				}
 				for (int j = k + 1; j < lista.size(); j++) {
 					Carro o = lista.get(j);
@@ -128,6 +133,9 @@ class CarrosTest {
 		assertTrue(carros / km > 4 && carros / km < 14, "carros por km: " + carros / km);
 		assertTrue(emFila > carros * 0.15, "engarrafamentos: " + emFila);
 		assertTrue(capotados > 0, "nenhum capotado");
+		System.out.printf("[medida] na rodovia, %d de %d veículos de rodas com uma roda a mais de %.2f bloco do asfalto%n", noAr, suspensos,
+				Frota.FOLGA_MAXIMA);
+		assertTrue(noAr < suspensos * 0.05, "rodas no ar na rodovia: " + noAr + " de " + suspensos);
 	}
 
 	@Test
@@ -270,6 +278,8 @@ class CarrosTest {
 		int subindo = 0;
 		int descendo = 0;
 		double rampa = Math.toDegrees(Math.atan(10.0 / 120));
+		double somaDaInclinacao = 0;
+		int inclinados = 0;
 		for (int i = 0; i < 80; i++) {
 			Povoado a = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 0, 0, 500 + i);
 			Povoado b = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 120, 0, 600 + i);
@@ -278,7 +288,7 @@ class CarrosTest {
 			Trecho rua = Povoados.rua(a, b);
 			for (Carro c : Frota.sortear(rua, g, d)) {
 				// encosta no asfalto de verdade e não afunda: assentar de novo não mexe no carro
-				assertEquals(c.chao(), Frota.assentar(c, rua, g, false).chao(), 1e-6, "o carro assentado: " + c);
+				assertEquals(c.chao(), Frota.assentarNaPista(c, rua, g, d).chao(), 1e-6, "o carro assentado: " + c);
 				if (!c.deRodas()) {
 					continue;
 				}
@@ -287,21 +297,30 @@ class CarrosTest {
 				if (Math.abs(paraFrente) < 0.95) {
 					continue;
 				}
-				// a frente (z = -L/2 do modelo) fica mais alta que a traseira quando o carro olha a subida
+				// a rua sobe em degraus de meio bloco e o veículo se apoia nas rodas (⛑ 07/10/2026): num degrau só, fica
+				// plano; com as rodas em dois degraus, inclinado do tanto deles. A frente (z = -L/2 do modelo) nunca fica
+				// mais baixa que a traseira quando ele olha a subida, e a inclinação média dos veículos é a da rua
 				Postura.Matriz m = Postura.matriz(c);
 				double frente = m.noMundo(0, 0, -c.tipo().comprimento / 32.0)[1];
 				double tras = m.noMundo(0, 0, c.tipo().comprimento / 32.0)[1];
-				assertEquals(rampa * Math.signum(paraFrente), c.inclinacao(), 1.0, "a inclinação é a da rua: " + c);
+				if (Frota.temSuspensao(c) && !Frota.naLataria(c)) {
+					assertTrue(Frota.folgaDasRodas(c, rua, g, d) <= 0.35, "uma roda no ar: " + c);
+					somaDaInclinacao += c.inclinacao() * Math.signum(paraFrente);
+					inclinados++;
+				}
 				if (paraFrente > 0) {
-					assertTrue(frente > tras, "de frente para a subida, a frente mais alta: " + c);
+					assertTrue(frente >= tras - 1e-6, "de frente para a subida, a frente não fica mais baixa: " + c);
 					subindo++;
 				} else {
-					assertTrue(frente < tras, "de costas para a subida, a frente mais baixa: " + c);
+					assertTrue(frente <= tras + 1e-6, "de costas para a subida, a frente não fica mais alta: " + c);
 					descendo++;
 				}
 			}
 		}
 		assertTrue(subindo > 10 && descendo > 10, "carros nos dois sentidos: " + subindo + " e " + descendo);
+		System.out.printf("[medida] na rua de rampa %.1f graus, a inclinação média dos veículos de rodas: %.1f graus (%d)%n", rampa,
+				somaDaInclinacao / inclinados, inclinados);
+		assertEquals(rampa, somaDaInclinacao / inclinados, 1.5, "a inclinação média é a da rua");
 	}
 
 	/** Os elementos (pelo uuid) e o nome do grupo de cada um, percorrendo o "outliner" do .bbmodel. */
@@ -660,7 +679,7 @@ class CarrosTest {
 					coresDosOnibus.add(c.cor() & 0xF0F0F0);
 					Povoados.Posicao p = Povoados.posicao(rua, c.x(), c.z());
 					for (Sinalizacao.Ponto pt : ponto) {
-						if (Math.abs(p.estacao() - pt.estacao() - pt.comprimento() / 2.0) < 0.6 && Math.signum(p.lado()) == pt.lado()) {
+						if (Math.abs(p.estacao() - pt.estacao() - pt.comprimento() / 2.0) < 1.1 && Math.signum(p.lado()) == pt.lado()) {
 							onibusNoPonto++;
 							noPonto = true;
 						}
@@ -704,6 +723,72 @@ class CarrosTest {
 		assertTrue(carros > 200, "carros nas ruas da metrópole: " + carros);
 	}
 
+	/**
+	 * O quanto os pontos de contato (as rodas, ou os cantos da lataria) ficam acima do asfalto debaixo deles (blocos;
+	 * negativo: enterrados): {o mais alto, o mais baixo}, ou {-MAX, MAX} se o veículo não se apoia neles.
+	 */
+	private static double[] folgaDasRodas(Carro c, Trecho t, Greide g, Desgaste d) {
+		double maior = -Double.MAX_VALUE;
+		double menor = Double.MAX_VALUE;
+		double[] f = Frota.folgas(c, t, g, d);
+		if (f != null) {
+			for (double v : f) {
+				if (!Double.isNaN(v)) {
+					maior = Math.max(maior, v);
+					menor = Math.min(menor, v);
+				}
+			}
+		}
+		return new double[] {maior, menor};
+	}
+
+	@Test
+	void asRodasEncostamNoAsfalto() {
+		// ⛑ 07/10/2026 — o dono: o ônibus da avenida "parece estar levitando", a roda traseira fora do asfalto. O asfalto
+		// sobe em degraus de meio bloco; o veículo comprido apoiado no degrau mais alto ficava com a outra ponta no ar
+		Povoados sal = new Povoados(91, (x, z) -> false);
+		Povoado metro = new Povoado(Povoados.Tipo.METROPOLE, 5000, -3000, 460, 777);
+		Trecho rodovia = sal.trecho(new Povoado(Povoados.Tipo.VILA, 8000, -6000, 120, 3), metro);
+		Greide g = new Greide((x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
+		Desgaste d = new Desgaste(sal);
+		PlantaDaMetropole planta = PlantaDaMetropole.de(metro, sal, g, List.of(rodovia), new double[] {25, 25, 25, 25});
+		Frota.Cidade cidade = new Frota.Cidade(metro.semente(), true);
+		Map<String, int[]> porTipo = new TreeMap<>();
+		int total = 0;
+		int noAr = 0;
+		double pior = 0;
+		Carro oPior = null;
+		for (Trecho rua : planta.ruas()) {
+			for (Carro c : Frota.sortear(rua, g, d, cidade)) {
+				if (!Frota.temSuspensao(c) || Frota.naLataria(c)) {
+					continue;
+				}
+				double[] f = folgaDasRodas(c, rua, g, d);
+				if (f[0] == -Double.MAX_VALUE) {
+					continue;
+				}
+				int[] n = porTipo.computeIfAbsent(c.tipo().nome(), k -> new int[2]);
+				n[0]++;
+				if (f[0] > Frota.FOLGA_MAXIMA) {
+					n[1]++;
+				}
+				assertTrue(f[1] > -0.02, "uma roda dentro do asfalto: " + c);
+				total++;
+				noAr += f[0] > Frota.FOLGA_MAXIMA ? 1 : 0;
+				if (f[0] > pior) {
+					pior = f[0];
+					oPior = c;
+				}
+			}
+		}
+		StringBuilder s = new StringBuilder();
+		porTipo.forEach((k, v) -> s.append(k).append(' ').append(v[1]).append('/').append(v[0]).append(", "));
+		System.out.printf("[medida] na metrópole, veículos com uma roda a mais de %.2f bloco do asfalto, por tipo (no ar/de rodas): %s a pior %.2f bloco: %s%n",
+				Frota.FOLGA_MAXIMA, s, pior, oPior);
+		assertTrue(noAr < total * 0.05, "veículos com uma roda no ar: " + noAr + " de " + total);
+		assertTrue(pior < 0.35, "a roda mais no ar: " + pior);
+	}
+
 	@Test
 	void oBatidoNaSubidaApoiaAsQuatroRodas() {
 		// ⛑ 06/10/2026, a revisão: com o sinal da rolagem trocado, o batido de lado para a subida ficava com uma roda
@@ -711,6 +796,7 @@ class CarrosTest {
 		Greide g = new Greide((x, z) -> 68);
 		Desgaste d = new Desgaste(POVOADOS);
 		int conferidos = 0;
+		int noAr = 0;
 		for (int i = 0; i < 400; i++) {
 			Povoado a = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 0, 0, 500 + i);
 			Povoado b = new Povoado(Povoados.Tipo.CRUZAMENTO, i * 100, 120, 0, 600 + i);
@@ -719,26 +805,19 @@ class CarrosTest {
 			Trecho rua = Povoados.rua(a, b);
 			for (Carro c : Frota.sortear(rua, g, d)) {
 				// a moto e a bicicleta ficam inclinadas no descanso, de propósito
-				if (!c.deRodas() || c.tipo().categoria.duasRodas() || Math.abs(Math.sin(Math.toRadians(c.rumo()))) < 0.5) {
+				if (!Frota.temSuspensao(c) || Frota.naLataria(c) || Math.abs(Math.sin(Math.toRadians(c.rumo()))) < 0.5) {
 					continue;
 				}
-				Postura.Matriz m = Postura.matriz(c);
-				double w = c.tipo().largura / 32.0;
-				double l = c.tipo().comprimento / 32.0;
-				double b0 = c.tipo().fundo(c.rodas()) / 16.0;
-				double menor = Double.MAX_VALUE;
-				double maior = -Double.MAX_VALUE;
-				for (double[] canto : new double[][] {{-w, -l}, {w, -l}, {-w, l}, {w, l}}) {
-					double[] p = m.noMundo(canto[0], b0, canto[1]);
-					double rua0 = 68 + 10 * (c.z() + p[2]) / 120;
-					double fora = c.chao() + p[1] - rua0;
-					menor = Math.min(menor, fora);
-					maior = Math.max(maior, fora);
-				}
-				assertTrue(maior - menor < 0.05, "um canto fora do plano da rua (" + (maior - menor) + "): " + c);
+				// ⛑ 07/10/2026: a rua sobe em degraus de meio bloco, e o batido torto se apoia nas rodas, de um degrau ou de
+				// dois: nenhuma roda entra no asfalto, e quase todas encostam
+				double[] f = folgaDasRodas(c, rua, g, d);
+				assertTrue(f[1] > -0.02, "uma roda dentro do asfalto (" + f[1] + "): " + c);
+				assertTrue(f[0] <= 0.35, "uma roda no ar (" + f[0] + "): " + c);
+				noAr += f[0] > Frota.FOLGA_MAXIMA ? 1 : 0;
 				conferidos++;
 			}
 		}
 		assertTrue(conferidos > 5, "batidos de lado na subida: " + conferidos);
+		assertTrue(noAr <= conferidos * 0.1, "batidos com uma roda no ar: " + noAr + " de " + conferidos);
 	}
 }

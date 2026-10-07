@@ -55,6 +55,12 @@ public record Carro(TipoDeCarro tipo, double x, double z, double chao, float rum
 				this.vidro, this.rodas, this.portaAberta, this.portaFaltando, this.amassado, this.extras, this.fila, this.semente);
 	}
 
+	/** O mesmo carro com outra inclinação e outra rolagem (a suspensão: Frota.apoiarNasRodas). */
+	public Carro comAngulos(float novaInclinacao, float novaRolagem) {
+		return new Carro(this.tipo, this.x, this.z, this.chao, this.rumo, novaInclinacao, novaRolagem, this.apoio, this.cor, this.cor2, this.ferrugem,
+				this.vidro, this.rodas, this.portaAberta, this.portaFaltando, this.amassado, this.extras, this.fila, this.semente);
+	}
+
 	/** O mesmo carro com outra pintura e outros acessórios (o escolar da frente da escola). */
 	public Carro comPintura(int novaCor, int novaCor2, int novosExtras) {
 		return new Carro(this.tipo, this.x, this.z, this.chao, this.rumo, this.inclinacao, this.rolagem, this.apoio, novaCor, novaCor2, this.ferrugem,

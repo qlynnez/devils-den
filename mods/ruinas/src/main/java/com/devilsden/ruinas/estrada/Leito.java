@@ -20,6 +20,30 @@ public record Leito(Trecho rua, double estacao, double lado, Faixa faixa) {
 	/** A parte da via: o canteiro central (só a avenida), a pista, a calçada (o acostamento, na rodovia) ou fora dela (o talude). */
 	public enum Faixa { CANTEIRO, PISTA, CALCADA, FORA }
 
+	/** Abaixo disto (o ruído 14 da coluna), a calçada da rua perdeu a placa de cima: fica o chão (SEM_CALCADA) ou a base. */
+	public static final double SEM_LAJE = 0.2;
+	/** Abaixo disto, a calçada sumiu: fica a cobertura do bioma. */
+	public static final double SEM_CALCADA = 0.12;
+
+	/**
+	 * O topo da calçada da rua na coluna (x, z), onde o greide é 'altura' (a mesma regra da Estrada.calcada): com a
+	 * placa de cima, meio bloco acima da pista (a laje; no meio bloco, a calçada inteira); sem ela, o bloco de baixo.
+	 * Os carros encostam a roda no meio-fio, e a moto da calçada se apoia nela.
+	 */
+	public static double topoDaCalcada(Desgaste d, int x, int z, double altura) {
+		int h = (int) Math.floor(altura);
+		if (d.ruido(x, z, 2.0, 14) < SEM_LAJE) {
+			return h + 1;
+		}
+		return altura - h >= 0.5 ? h + 2 : h + 1.5;
+	}
+
+	/** O topo do canteiro da avenida (a mesma regra da Estrada.canteiro, sem as árvores). */
+	public static double topoDoCanteiro(double altura) {
+		int h = (int) Math.floor(altura);
+		return altura - h >= 0.5 ? h + 2 : h + 1.5;
+	}
+
 	/** A faixa da via a 'a' blocos do meio dela (a = |lado|). A mesma regra da Estrada.construir. */
 	public static Faixa faixa(Via via, double a) {
 		if (a >= via.borda) {

@@ -363,6 +363,40 @@ metrôs. "Seria algo complexo, por isso proponho uma nova fase. Vamos por partes
 "Quando tudo isso estiver pronto, será uma grande atualização. Então, poderemos seguir para a fase
 M4B."
 
+## O ajuste do M4a visto pelo dono, e as decisões do M4A1 (07/10/2026)
+
+As respostas às perguntas do ajuste:
+1. **A placa de pare:** "Você pode escrever a palavra 'stop'; isso é válido. Use o termo em inglês e
+   aplique a mesma lógica do efeito de ferrugem em todas as placas, da mesma forma que temos nos
+   veículos."
+2. **A cruz vermelha:** "estamos tratando de um jogo quadrado para crianças. Não é necessário usar o
+   batimento cardíaco na ambulância; basta colocar a cruz vermelha."
+3. **A frente dos veículos compridos:** a linha da batida quase não aparece, "mas seria interessante
+   acrescentar detalhes como o para-choque caído, o vidro estourado ou o motor/radiador expostos".
+4. **As cores da moto e da bicicleta:** "pode ficar assim".
+5. **O braço de parada do escolar:** "pode deixar exatamente desse jeito".
+6. **A memória de textura (86 MB):** "pode deixar exatamente como está".
+7. **O ônibus (adendo do dono):** a porta abre como a de um carro, "enquanto um ônibus normalmente
+   abre para dentro, em duas partes". Na prancha dos veículos, o ônibus da avenida "parece estar
+   levitando", com a roda traseira fora do asfalto; pediu "um check-up para garantir que o ônibus
+   esteja correto".
+
+As decisões do M4A1 (as cinco do estudo, `estudos/m4a1/critica.md`):
+1. **A bitola:** "Deixe o trilho com 3 blocos de largura, criando um bloco único para ele."
+2. **O trem nas metrópoles:** "A linha deve terminar em um pátio fora da cidade. Não é preciso que
+   entre mais nas cidades; mantenha cerca de 3 pátios a cada 10 metrópoles."
+3. **O metrô:** "Apenas as maiores metrópoles terão metrô e estação; as menores ficarão sem."
+4. **Os galpões:** "Coloque o pátio na borda das metrópoles, próximo ao trem, não ao longo da linha."
+5. **A cancela:** "A lança pode ser desenhada em qualquer ângulo, pois fica mais bonita assim."
+
+Outros pedidos:
+- motos e bicicletas também nas calçadas, e a ferrugem também nesses dois tipos;
+- bicicletários ("estruturas de ferro") nas cidades menores;
+- veículos batidos nos postes;
+- uma foto do caminhão de bombeiros e do prédio do Corpo de Bombeiros.
+
+"Com essas respostas, podemos avançar."
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

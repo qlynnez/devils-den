@@ -236,19 +236,21 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/**
 	 * A calçada da rua de vila: meio bloco acima da rua (o meio-fio). Na rua com laje (meio bloco), a
 	 * calçada é um bloco inteiro a mais. Algumas placas sumiram (fica o chão) ou quebraram (fica a base).
+	 * A altura de cima, sem ler o mundo: Leito.topoDaCalcada.
 	 */
 	private static void calcada(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, Piso piso,
 			Desgaste d) {
 		double r = d.ruido(x, z, 2.0, 14);
-		if (r < 0.12) {
+		if (r < Leito.SEM_CALCADA) {
 			colocar(level, pos.set(x, h, z), piso.cobertura);
 			return;
 		}
 		colocar(level, pos.set(x, h, z), BlocosRuinas.CALCADA);
-		if (r >= 0.2) {
+		if (r >= Leito.SEM_LAJE) {
 			colocar(level, pos.set(x, h + 1, z), meioBloco ? BlocosRuinas.CALCADA : BlocosRuinas.LAJE_DE_CALCADA);
 		}
 	}
+
 
 	/**
 	 * O canteiro central da avenida (M3c3): a calçada levantada como a do lado, com uma árvore morta a

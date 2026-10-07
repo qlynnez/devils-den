@@ -22,7 +22,9 @@ public final class Postura {
 
 		public static Jeito de(float rolagem) {
 			float a = Math.abs(rolagem);
-			if (a < 15) {
+			// até 20 graus, de rodas: a suspensão rola o carro meio na pista e meio no acostamento ~18 graus
+			// (Frota.apoiarNasRodas); a diagonal começa em 20 (meio enterrado na areia)
+			if (a < 20) {
 				return RODAS;
 			}
 			if (a < 75) {

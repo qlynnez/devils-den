@@ -423,7 +423,7 @@ public final class Sinalizacao {
 			if (l.rua().via() == Via.RODOVIA) {
 				return new Base(y + 1, false, y, meio);
 			}
-			if (l.faixa() != Leito.Faixa.CANTEIRO && this.desgaste.ruido(x, z, 2.0, 14) < 0.2) {
+			if (l.faixa() != Leito.Faixa.CANTEIRO && this.desgaste.ruido(x, z, 2.0, 14) < Leito.SEM_LAJE) {
 				// sem a laje: a cobertura do bioma, ou a calçada sem a placa de cima
 				return new Base(y + 1, false, y, meio);
 			}

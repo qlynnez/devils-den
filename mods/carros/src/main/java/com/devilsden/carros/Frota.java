@@ -12,6 +12,7 @@ import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -195,7 +196,8 @@ public final class Frota {
 		double s = ponto.estacao() + ponto.comprimento() / 2.0;
 		Mistura.Lugar lugar = via == Via.AVENIDA ? Mistura.Lugar.AVENIDA
 				: cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
-		return carroCom(t, greide, desgaste, so, onibus, s, lado, ponto.lado(), false, 0, lugar, cidade, 0);
+		// o ônibus fica no ponto: anda no máximo 1 bloco procurando onde assentar
+		return carroCom(t, greide, desgaste, so, onibus, s, lado, ponto.lado(), false, 0, lugar, cidade, 0, 1);
 	}
 
 	/** O carro encosta (com 0,3 de folga) num retângulo reservado do trecho ({estação de, até, lado de, até})? */
@@ -314,16 +316,17 @@ public final class Frota {
 			}
 			Carro c;
 			if (batida == null) {
-				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, 0);
+				// na fila, anda no máximo 1 bloco (o vão até o vizinho é de 1,2 ou mais)
+				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, 0, 1);
 			} else {
 				int frente = Amassado.com(0, Amassado.Zona.FRENTE, batida[0]) | Amassado.ENCOSTADO;
 				int traseira = Amassado.com(0, Amassado.Zona.TRASEIRA, batida[1]) | Amassado.ENCOSTADO;
-				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, sentido > 0 ? traseira : frente);
+				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, sentido > 0 ? traseira : frente, 0);
 				if (c != null) {
 					Carro a = anterior.comAmassado(juntar(anterior.amassado(), sentido > 0 ? frente : traseira));
-					a = assentar(Amassado.coerente(a, new SplittableRandom(Povoados.mistura(a.semente() ^ 0xA3A5_5AD1L))), t, greide, false);
+					a = assentarNaPista(Amassado.coerente(a, new SplittableRandom(Povoados.mistura(a.semente() ^ 0xA3A5_5AD1L))), t, greide, desgaste);
 					carros.set(iAnterior, a);
-					c = encostar(c, a, t, greide);
+					c = encostar(c, a, t, greide, desgaste);
 				}
 			}
 			if (c != null) {
@@ -331,6 +334,8 @@ public final class Frota {
 				anterior = c;
 				iAnterior = carros.size() - 1;
 				bateuAntes = batida != null;
+				// o carro pode ter andado até 1 bloco procurando onde assentar: a fila continua de onde ele ficou
+				si = Math.max(si, Povoados.posicao(t, c.x(), c.z()).estacao());
 			} else {
 				anterior = null;
 				bateuAntes = false;
@@ -344,11 +349,11 @@ public final class Frota {
 	 * Encosta o carro 'c' no 'anterior' (a estação menor), ao longo da estrada: o que os volumes (já com o
 	 * recuo dos amassados e o giro de cada um) deixam entre eles fica em 0,03 bloco.
 	 */
-	private static Carro encostar(Carro c, Carro anterior, Trecho t, Greide greide) {
+	private static Carro encostar(Carro c, Carro anterior, Trecho t, Greide greide, Desgaste desgaste) {
 		double[] dir = Povoados.direcaoNaEstacao(t, Povoados.posicao(t, c.x(), c.z()).estacao());
 		double vao = alcance(c, dir)[0] - alcance(anterior, dir)[1];
 		double anda = 0.03 - vao;
-		return assentar(c.comLugar(c.x() + dir[0] * anda, c.z() + dir[1] * anda, c.chao()), t, greide, false);
+		return assentarNaPista(c.comLugar(c.x() + dir[0] * anda, c.z() + dir[1] * anda, c.chao()), t, greide, desgaste);
 	}
 
 	/** O menor e o maior alcance do volume do carro na direção (x, z) do mundo. */
@@ -420,7 +425,7 @@ public final class Frota {
 	 */
 	static Carro naPista(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
 			Mistura.Lugar lugar, Cidade cidade) {
-		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, false, 0, lugar, cidade, 0);
+		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, false, 0, lugar, cidade, 0, 1.5);
 	}
 
 	/** O veículo comprido (o ônibus, o caminhão) vira menos: o centro de massa baixo e o peso. */
@@ -478,8 +483,67 @@ public final class Frota {
 	 */
 	private static Carro carroCom(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
 			boolean batido, int fila, Mistura.Lugar lugar, Cidade cidade, int amassadoDado) {
+		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, batido, fila, lugar, cidade, amassadoDado, DESLIZE);
+	}
+
+	/** Até onde (blocos, para a frente e para trás ao longo da rua) o veículo anda procurando um lugar onde assente nas rodas. */
+	static final double DESLIZE = 3;
+	/** A roda que fica mais do que isto (blocos) acima do asfalto, depois de assentado, pede outro lugar. */
+	static final double FOLGA_MAXIMA = 0.1;
+	/** Sem um lugar com a folga até FOLGA_MAXIMA, o de menor folga serve se ela for até isto (3 px); senão, nenhum. */
+	static final double FOLGA_TOLERAVEL = 0.2;
+
+	/**
+	 * O carro, num lugar onde ele assenta nas rodas (⛑ 07/10/2026, o ônibus que "parece estar levitando"): na estação s
+	 * ou, se ali alguma roda fica no ar (o degrau debaixo da ponta, o degrau entre as rodas de um lado e do outro), andando
+	 * de meio em meio bloco até 'deslize' para a frente ou para trás, sem sair das margens do trecho. Se nenhum serve, o
+	 * de menor folga, se ela for até FOLGA_TOLERAVEL; senão, ali não fica veículo (com 'deslize' 0, o da batida da fila,
+	 * fica o de menor folga). A ordem da busca é fixa: o mesmo trecho dá os mesmos carros.
+	 */
+	private static Carro carroCom(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
+			boolean batido, int fila, Mistura.Lugar lugar, Cidade cidade, int amassadoDado, double deslize) {
+		Carro melhor = null;
+		double menor = Double.MAX_VALUE;
+		double de = margem(t.a(), t.via());
+		double ate = t.comprimento() - margem(t.b(), t.via());
+		for (int k = 0; k <= 2 * (int) Math.round(deslize * 2); k++) {
+			double d = (k + 1) / 2 * 0.5 * (k % 2 == 0 ? 1 : -1);
+			if (k == 0) {
+				d = 0;
+			}
+			double si = s + d;
+			if (k > 0 && (si < de || si > ate)) {
+				continue;
+			}
+			Carro c = carroEm(t, greide, desgaste, sorteio, tipo, si, lado, sentido, batido, fila, lugar, cidade, amassadoDado);
+			if (c == null) {
+				if (k == 0) {
+					return null;
+				}
+				continue;
+			}
+			double folga = folgaDasRodas(c, t, greide, desgaste);
+			if (folga <= FOLGA_MAXIMA) {
+				return c;
+			}
+			if (folga < menor) {
+				menor = folga;
+				melhor = c;
+			}
+		}
+		return deslize > 0 && menor > FOLGA_TOLERAVEL ? null : melhor;
+	}
+
+	/** O carro na estação s (carroCom sem a busca), ou null se ali não serve. */
+	private static Carro carroEm(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
+			boolean batido, int fila, Mistura.Lugar lugar, Cidade cidade, int amassadoDado) {
 		sorteio = sorteio.doTipo(tipo, lugar, cidade, t.semente());
 		double giro = sorteio.giro();
+		if (!batido && tipo.comprido()) {
+			// o comprido parado fica quase paralelo à rua (±1,5 grau): torto como o carro (±5), as rodas de trás do ônibus
+			// subiam no meio-fio (⛑ 07/10/2026, o check-up do ônibus)
+			giro *= 0.3;
+		}
 		if (batido && tipo.comprido()) {
 			// o comprido batido gira pouco (atravessado numa rua, o ônibus entraria nas casas): ±25 graus, ±35 na rodovia
 			giro = ((((giro % 360) + 360) % 360) / 180 - 1) * (t.via() == Via.RODOVIA ? 35 : 25);
@@ -548,7 +612,230 @@ public final class Frota {
 		amassado = juntar(amassado, amassadoDado);
 		double nominal = degrau(greide.altura(t, s));
 		Carro c = Amassado.coerente(sorteio.em(tipo, x, z, nominal, rumo, inclinacao, rolagem, pose.apoio, amassado, fila), q);
-		return assentar(c, t, greide, pose.apoio == Postura.Apoio.TALUDE || pose.apoio == Postura.Apoio.CORTE);
+		return assentarNaPista(c, t, greide, desgaste);
+	}
+
+	/** O assento na pista: de rodas, nas quatro rodas (apoiarNasRodas); virado, pelo volume (o barranco, se for o caso). */
+	static Carro assentarNaPista(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		if (temSuspensao(c)) {
+			return apoiarNasRodas(c, t, greide, desgaste);
+		}
+		return assentar(c, t, greide, c.apoio() == Postura.Apoio.TALUDE || c.apoio() == Postura.Apoio.CORTE);
+	}
+
+	/**
+	 * O veículo de quatro rodas (ou mais) de rodas no chão: apoia nas rodas, ou, sem elas, nos cantos da lataria
+	 * (apoiarNasRodas). A moto e a bicicleta, não (o descanso, a manopla).
+	 */
+	static boolean temSuspensao(Carro c) {
+		return c.deRodas() && c.apoio() == Postura.Apoio.CHAO && !c.tipo().categoria.duasRodas();
+	}
+
+	/** O ponto de apoio da roda fica um pouco para dentro da lateral (o meio do pneu), em blocos. */
+	static final double RODA_PARA_DENTRO = 0.12;
+	/** O canto da lataria do veículo sem rodas fica um pouco para dentro das pontas (blocos). */
+	private static final double CANTO_PARA_DENTRO = 0.15;
+	/**
+	 * A rolagem da suspensão não passa disto (graus): o carro de rodas continua de rodas (Postura.Jeito). Meio na pista
+	 * de laje e meio no acostamento de bloco inteiro, ele rola ~18 graus.
+	 */
+	private static final double ROLAGEM_MAXIMA = 19;
+
+	/** O veículo sem rodas que fica na lataria (o carro; o caminhão fica nos cubos dos eixos: TipoDeCarro.semRodas). */
+	static boolean naLataria(Carro c) {
+		return c.rodas() == 2 && c.tipo().semRodas < 4;
+	}
+
+	/** O passo (blocos) dos pontos de baixo da lataria do veículo sem rodas, ao longo de cada lado. */
+	private static final double PASSO_DA_LATARIA = 0.5;
+	/**
+	 * A lataria pode entrar até isto (blocos) no degrau debaixo dela antes de o veículo subir: 3 px, embaixo do carro (a
+	 * quina da laje da pista entre as rodas do carro meio no acostamento), não se vê.
+	 */
+	private static final double LATARIA_ENTRA = 3 / 16.0;
+
+	/**
+	 * Os pontos onde o veículo encosta no chão, no modelo (blocos; {x, y, z}): as quatro rodas (o meio do pneu, embaixo,
+	 * nos eixos; o caminhão sem rodas, os cubos dos eixos) ou, o carro sem rodas, os quatro cantos de baixo da lataria (os
+	 * primeiros) e pontos ao longo de cada lado, a cada PASSO_DA_LATARIA (a lataria no chão encosta na quina do degrau).
+	 */
+	private static double[][] contatos(Carro c) {
+		TipoDeCarro tipo = c.tipo();
+		double b0 = tipo.fundo(c.rodas()) / 16.0;
+		if (naLataria(c)) {
+			double w = tipo.largura / 32.0 - CANTO_PARA_DENTRO;
+			double frente = Double.MAX_VALUE;
+			double tras = -Double.MAX_VALUE;
+			for (double[] k : tipo.caixas(c.rodas(), c.amassado(), c.extras())) {
+				frente = Math.min(frente, k[2]);
+				tras = Math.max(tras, k[5]);
+			}
+			frente += CANTO_PARA_DENTRO;
+			tras -= CANTO_PARA_DENTRO;
+			int n = (int) Math.ceil((tras - frente) / PASSO_DA_LATARIA);
+			List<double[]> pontos = new ArrayList<>(List.of(new double[] {-w, b0, frente}, new double[] {w, b0, frente}, new double[] {-w, b0, tras},
+					new double[] {w, b0, tras}));
+			for (int i = 1; i < n; i++) {
+				double z = frente + (tras - frente) * i / n;
+				pontos.add(new double[] {-w, b0, z});
+				pontos.add(new double[] {w, b0, z});
+			}
+			return pontos.toArray(new double[0][]);
+		}
+		double w = tipo.largura / 32.0 - RODA_PARA_DENTRO;
+		double zf = tipo.eixoFrente / 16.0;
+		double zt = tipo.eixoTras / 16.0;
+		return new double[][] {{-w, b0, zf}, {w, b0, zf}, {-w, b0, zt}, {w, b0, zt}};
+	}
+
+	/**
+	 * O topo do que fica debaixo de cada ponto de contato. A coluna sai da posição do veículo sem a inclinação nem a
+	 * rolagem (só o rumo): assentar de novo dá o mesmo resultado. NaN onde não há nada da estrada.
+	 */
+	private static double[] apoiosDosContatos(Carro c, double[][] contatos, Trecho t, Greide greide, Desgaste desgaste) {
+		Postura.Matriz plano = Postura.matriz(c.comAngulos(0, 0));
+		double[] topo = new double[contatos.length];
+		for (int i = 0; i < contatos.length; i++) {
+			double[] p = plano.noMundo(contatos[i][0], contatos[i][1], contatos[i][2]);
+			topo[i] = apoioDaRoda(t, greide, desgaste, c.x() + p[0], c.z() + p[2]);
+		}
+		return topo;
+	}
+
+	/**
+	 * A SUSPENSÃO (⛑ 07/10/2026, o dono: o ônibus da avenida "parece estar levitando", a roda traseira fora do asfalto).
+	 * O asfalto sobe em degraus de meio bloco, e o veículo inclinado pela subida média da rua apoiava a caixa no degrau
+	 * mais alto, com a outra ponta no ar (medido: 6 de 8 ônibus e ~30% dos carros com uma roda a mais de 2,5 px do
+	 * asfalto, a pior a meio bloco). Agora ele se apoia nos pontos de contato (as rodas, ou a lataria do sem rodas), como
+	 * um corpo rígido nos degraus:
+	 * 1. o topo do que fica debaixo de cada ponto (o asfalto, o meio-fio, a calçada; o degrau é mais alto que o raio do
+	 *    pneu: a roda fica no de baixo, encostada na parede do de cima);
+	 * 2. de todos os planos por três pontos sem nenhum outro entrar no chão, o mais baixo no meio do veículo (o corpo
+	 *    rígido assenta na quina debaixo do centro), que dá a inclinação e a rolagem (a rolagem até ROLAGEM_MAXIMA);
+	 * 3. o chão sobe ou desce até o ponto que pede mais encostar;
+	 * 4. a lataria não entra mais que LATARIA_ENTRA no degrau que fica debaixo dela (entre os eixos, debaixo das pontas):
+	 *    se entrar, o veículo sobe (e as rodas ficam no ar: a Frota procura outro lugar, carroCom).
+	 * Os pontos sem nada debaixo (o quintal da rua, debaixo da ponte) ficam no ar; com menos de três, o assento pelo
+	 * volume (assentar).
+	 */
+	static Carro apoiarNasRodas(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		double[][] todos = contatos(c);
+		double[] topos = apoiosDosContatos(c, todos, t, greide, desgaste);
+		List<double[]> lista = new ArrayList<>();
+		List<Double> listaTopo = new ArrayList<>();
+		for (int i = 0; i < todos.length; i++) {
+			if (!Double.isNaN(topos[i])) {
+				lista.add(todos[i]);
+				listaTopo.add(topos[i]);
+			}
+		}
+		if (lista.size() < 3) {
+			return assentar(c, t, greide, false);
+		}
+		double[][] rodas = lista.toArray(new double[0][]);
+		int n = rodas.length;
+		double[] topo = new double[n];
+		for (int i = 0; i < n; i++) {
+			topo[i] = listaTopo.get(i);
+		}
+		// o plano y = h0 - z·p - x·q (no modelo: +inclinação levanta a frente, em -z; +rolagem desce a direita, em +x)
+		double melhorP = 0;
+		double melhorQ = 0;
+		double melhorH = Double.MAX_VALUE;
+		for (int i = 0; i < n; i++) {
+			for (int j = i + 1; j < n; j++) {
+				for (int k = j + 1; k < n; k++) {
+					double[] a0 = {1, -rodas[i][2], -rodas[i][0]};
+					double[] a1 = {1, -rodas[j][2], -rodas[j][0]};
+					double[] a2 = {1, -rodas[k][2], -rodas[k][0]};
+					double det = det3(a0, a1, a2);
+					if (Math.abs(det) < 1e-9) {
+						continue;
+					}
+					double h0 = det3(new double[] {topo[i], a0[1], a0[2]}, new double[] {topo[j], a1[1], a1[2]}, new double[] {topo[k], a2[1], a2[2]}) / det;
+					double p = det3(new double[] {1, topo[i], a0[2]}, new double[] {1, topo[j], a1[2]}, new double[] {1, topo[k], a2[2]}) / det;
+					double q = det3(new double[] {1, a0[1], topo[i]}, new double[] {1, a1[1], topo[j]}, new double[] {1, a2[1], topo[k]}) / det;
+					boolean entra = false;
+					for (int m = 0; m < n && !entra; m++) {
+						entra = h0 - rodas[m][2] * p - rodas[m][0] * q < topo[m] - 1e-6;
+					}
+					if (entra) {
+						continue;
+					}
+					if (h0 < melhorH - 1e-9 || Math.abs(h0 - melhorH) <= 1e-9 && p * p + q * q < melhorP * melhorP + melhorQ * melhorQ) {
+						melhorH = h0;
+						melhorP = p;
+						melhorQ = q;
+					}
+				}
+			}
+		}
+		float inclinacao = (float) Math.toDegrees(Math.atan(melhorP));
+		float rolagem = (float) Math.max(-ROLAGEM_MAXIMA, Math.min(ROLAGEM_MAXIMA, Math.toDegrees(Math.atan(melhorQ))));
+		Carro d = c.comAngulos(inclinacao, rolagem);
+		Postura.Matriz pose = Postura.matriz(d);
+		double chao = -Double.MAX_VALUE;
+		for (int i = 0; i < rodas.length; i++) {
+			chao = Math.max(chao, topo[i] - pose.noMundo(rodas[i][0], rodas[i][1], rodas[i][2])[1]);
+		}
+		d = d.comChao(chao);
+		double sobe = sobeParaAssentar(d, d.tipo().caixas(2, d.amassado(), d.extras()), t, greide, false);
+		return sobe > LATARIA_ENTRA ? d.comChao(d.chao() + sobe - LATARIA_ENTRA) : d;
+	}
+
+	private static double det3(double[] a, double[] b, double[] c) {
+		return a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+	}
+
+	/**
+	 * O topo do que fica debaixo do ponto (x, z) de uma roda, na coluna dele: o asfalto em degraus de meio bloco, o
+	 * meio-fio e a calçada da rua (Leito.topoDaCalcada: o batido com uma roda em cima dela), o canteiro da avenida, o
+	 * acostamento e o barranco da rodovia; NaN onde não há nada da estrada (o quintal da rua, debaixo da ponte).
+	 */
+	static double apoioDaRoda(Trecho t, Greide greide, Desgaste desgaste, double x, double z) {
+		int bx = (int) Math.floor(x);
+		int bz = (int) Math.floor(z);
+		Povoados.Posicao p = Povoados.posicao(t, bx + 0.5, bz + 0.5);
+		double h = greide.altura(t, Math.max(0, Math.min(t.comprimento(), p.estacao())));
+		Via v = t.via();
+		return switch (Leito.faixa(v, Math.abs(p.lado()))) {
+			case PISTA -> degrau(h);
+			case CANTEIRO -> Leito.topoDoCanteiro(h);
+			case CALCADA -> v == Via.RODOVIA ? Math.floor(h) + 1 : Leito.topoDaCalcada(desgaste, bx, bz, h);
+			case FORA -> v == Via.RODOVIA ? apoio(t, greide, bx, bz, true) : Double.NaN;
+		};
+	}
+
+	/**
+	 * O quanto cada roda (ou cada canto da lataria do sem rodas) fica acima do que está debaixo dela (blocos;
+	 * negativo: dentro dele; NaN: sem asfalto), ou null para quem não se apoia neles (o virado, a moto, a bicicleta).
+	 */
+	static double[] folgas(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		if (!temSuspensao(c)) {
+			return null;
+		}
+		double[][] contatos = java.util.Arrays.copyOf(contatos(c), 4);
+		double[] topo = apoiosDosContatos(c, contatos, t, greide, desgaste);
+		Postura.Matriz m = Postura.matriz(c);
+		double[] f = new double[contatos.length];
+		for (int i = 0; i < contatos.length; i++) {
+			f[i] = c.chao() + m.noMundo(contatos[i][0], contatos[i][1], contatos[i][2])[1] - topo[i];
+		}
+		return f;
+	}
+
+	/** O quanto o ponto de contato mais alto fica acima do asfalto (blocos); 0 para quem não se apoia neles. */
+	static double folgaDasRodas(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		double[] f = folgas(c, t, greide, desgaste);
+		double maior = 0;
+		if (f != null) {
+			for (double v : f) {
+				if (!Double.isNaN(v)) {
+					maior = Math.max(maior, v);
+				}
+			}
+		}
+		return maior;
 	}
 
 	/** Os amassados de duas fontes juntos: em cada zona, a forma mais forte; o bit do encostado de qualquer um. */
@@ -668,8 +955,16 @@ public final class Frota {
 	 * pista (a ponta pode passar por cima do meio-fio).
 	 */
 	static Carro assentar(Carro c, Trecho t, Greide greide, boolean barranco) {
+		double sobe = sobeParaAssentar(c, c.tipo().caixas(c.rodas(), c.amassado(), c.extras()), t, greide, barranco);
+		return sobe == -Double.MAX_VALUE ? c : c.comChao(c.chao() + sobe);
+	}
+
+	/**
+	 * O quanto o carro sobe (ou desce, negativo) até a base mais baixa destas caixas encostar no topo mais alto do que o
+	 * apoia; -Double.MAX_VALUE se nada debaixo dele apoia.
+	 */
+	private static double sobeParaAssentar(Carro c, double[][] caixas, Trecho t, Greide greide, boolean barranco) {
 		Postura.Matriz m = Postura.matriz(c);
-		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
 		double[] d = m.direcaoNoModelo(0, 1, 0);
 		double minX = Double.MAX_VALUE;
 		double maxX = -Double.MAX_VALUE;
@@ -707,7 +1002,7 @@ public final class Frota {
 				}
 			}
 		}
-		return sobe == -Double.MAX_VALUE ? c : c.comChao(c.chao() + sobe);
+		return sobe;
 	}
 
 	/** O topo do que apoia o carro na coluna (bx, bz), ou NaN se ali não apoia (a calçada, o canteiro, fora da estrada). */
