@@ -35,13 +35,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * - LEITO e PÁTIO: o aterro do bioma do chão até Y − 2, a cama cheia em Y − 1 (LASTRO na coroa e no ombro, CASCALHO na
  *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou as camadas; acima, limpo
  *   (a árvore cortada cai: Estrada.limparAcima). Num vão de verdade maior que ATERRO_MAXIMO (a cratera, a ravina), o
- *   pontilhão: o tabuleiro de concreto em Y − 1 e um pilar a cada 16 blocos; sem berma. O talude: a rampa da Estrada.
+ *   pontilhão: o tabuleiro de concreto em Y − 1 e um pilar a cada 16 blocos (nenhum debaixo da ponte da rodovia); sem
+ *   berma. O talude: a rampa da Estrada.
  * - VIADUTO: o tabuleiro de concreto em Y − 1, o lastro só na coroa, o guarda-corpo na berma, os pilares e o encontro
- *   (nunca na faixa da rodovia); o vão caído é só o entulho no chão de baixo.
+ *   (nunca na faixa da rodovia; o chão deles é lido ANTES do tabuleiro: o heightmap da geração anda a cada bloco); o
+ *   vão caído é só o entulho no chão de baixo. Debaixo da ponte da rodovia (POR_BAIXO), a coroa e o ombro, limpando só
+ *   até debaixo do tabuleiro dela.
  * - TRELICA: a chapa enferrujada em Y − 1, as paredes da Warren (o banzo de viga em Y − 1 e Y + 5, os painéis de Y a
  *   Y + 4) e o pórtico atravessado em Y + 5.
  * - TUNEL: o piso como o leito; o ar até Y + 5 (Y + 4 no ombro) e o teto de revestimento; a parede de revestimento na
- *   berma, com os nichos; a boca de concreto; o entulho e o buraco do desabamento. A rocha de fora não é tocada; o ar
+ *   berma, com os nichos; a boca de concreto; o entulho (na boca entulhada, até o teto) e o buraco do desabamento. A
+ *   rocha de fora não é tocada; o ar
  *   é limpo só entre o piso e o teto (limparEntre), nunca até o céu. Sem luz (não há energia).
  * - PISTA (a passagem de nível): o TRILHO_NA_PASSAGEM no bloco do topo da pista (a laje, se ali ela tem meio bloco),
  *   com o piso lido no próprio bloco (o asfalto e a laje de cada bioma, o painel); o buraco e a borda esfarelada viram o
@@ -126,15 +130,16 @@ public final class Trilhos {
 			chao = Estrada.chao(level, pos, x, z);
 		}
 		Block cama = c.faixa() == Faixa.BERMA ? BlocosRuinas.CASCALHO : BlocosRuinas.LASTRO;
-		if (!sobAPonte && y - 1 - chao > PlanoDaFerrovia.ATERRO_MAXIMO) {
-			// o vão de verdade (a cratera, a ravina): o pontilhão, sem berma
+		if (y - 1 - chao > PlanoDaFerrovia.ATERRO_MAXIMO) {
+			// o vão de verdade (a cratera, a ravina): o pontilhão, sem berma. Debaixo da ponte da rodovia, sem pilar (o chão
+			// ali só é procurado até 24 abaixo; ⛑ 07/10/2026, a revisão: antes, o aterro de 24 ficava pendurado no fosso fundo)
 			if (c.faixa() == Faixa.BERMA) {
 				return;
 			}
 			colocar(level, pos.set(x, y - 1, z), BlocosRuinas.CONCRETO.defaultBlockState());
 			double s = c.estacao();
 			double perto = Math.abs(s - PlanoDaFerrovia.PILAR_DO_PONTILHAO * Math.round(s / PlanoDaFerrovia.PILAR_DO_PONTILHAO));
-			if (perto <= 0.5 && Math.abs(c.lado()) <= PlanoDaFerrovia.PILAR) {
+			if (!sobAPonte && perto <= 0.5 && Math.abs(c.lado()) <= PlanoDaFerrovia.PILAR) {
 				for (int k = chao + 1; k <= y - 2; k++) {
 					colocar(level, pos.set(x, k, z), BlocosRuinas.CONCRETO.defaultBlockState());
 				}
@@ -243,9 +248,17 @@ public final class Trilhos {
 			return;
 		}
 		boolean partido = c.tem(PlanoDaFerrovia.PARTIDO);
+		// o chão ANTES do tabuleiro: na geração, o heightmap anda a cada bloco posto (ProtoChunk.setBlockState), e o
+		// Estrada.chao lido depois achava o próprio tabuleiro (⛑ 07/10/2026, a revisão: o viaduto saía sem pilar nenhum)
+		int chao = chaoDosApoios(level, pos, c);
 		colocar(level, pos.set(x, y - 1, z), (partido ? BlocosRuinas.CONCRETO_RACHADO : BlocosRuinas.CONCRETO).defaultBlockState());
-		apoios(level, pos, c, y, partido);
-		Estrada.limparAcima(level, pos, x, y, z);
+		apoios(level, pos, c, y, chao, partido);
+		if (c.cruza() == Cruza.SOB_A_PONTE) {
+			// debaixo da ponte da rodovia (POR_BAIXO): limpa só até debaixo do tabuleiro dela
+			limparEntre(level, pos, x, y, c.extra(), z);
+		} else {
+			Estrada.limparAcima(level, pos, x, y, z);
+		}
 		if (partido) {
 			// a borda do vão que caiu: o vergalhão para cima, sem via
 			colocar(level, pos.set(x, y, z), BlocosRuinas.VERGALHAO.defaultBlockState());
@@ -271,15 +284,30 @@ public final class Trilhos {
 		}
 	}
 
-	/** O pilar, o capitel e o encontro da coluna (nunca na faixa da rodovia: SEM_PILAR), do chão até debaixo do tabuleiro. */
-	private static void apoios(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, boolean partido) {
+	/** A coluna leva o fuste do pilar ou o encontro (do chão até debaixo do tabuleiro)? */
+	private static boolean apoiaNoChao(Coluna c) {
+		return !c.tem(PlanoDaFerrovia.SEM_PILAR) && (c.tem(PlanoDaFerrovia.PILAR_M) || c.tem(PlanoDaFerrovia.ENCONTRO));
+	}
+
+	/**
+	 * O chão da coluna para o pilar e o encontro (Integer.MIN_VALUE se ela não leva nenhum), lido ANTES de qualquer bloco
+	 * da obra na coluna: o Estrada.chao desce do heightmap WORLD_SURFACE, que a geração atualiza a cada bloco posto.
+	 */
+	private static int chaoDosApoios(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c) {
+		return apoiaNoChao(c) ? Estrada.chao(level, pos, c.x(), c.z()) : Integer.MIN_VALUE;
+	}
+
+	/**
+	 * O pilar, o capitel e o encontro da coluna (nunca na faixa da rodovia: SEM_PILAR), do chão até debaixo do tabuleiro;
+	 * 'chao' é o de chaoDosApoios, lido antes do tabuleiro.
+	 */
+	private static void apoios(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, int chao, boolean partido) {
 		if (c.tem(PlanoDaFerrovia.SEM_PILAR)) {
 			return;
 		}
 		int x = c.x();
 		int z = c.z();
-		if (c.tem(PlanoDaFerrovia.PILAR_M) || c.tem(PlanoDaFerrovia.ENCONTRO)) {
-			int chao = Estrada.chao(level, pos, x, z);
+		if (apoiaNoChao(c)) {
 			for (int k = chao + 1; k <= y - 2; k++) {
 				boolean topo = k == y - 2 && partido;
 				colocar(level, pos.set(x, k, z), (topo ? BlocosRuinas.CONCRETO_RACHADO : BlocosRuinas.CONCRETO).defaultBlockState());
@@ -327,7 +355,7 @@ public final class Trilhos {
 			entulhoDoVao(level, pos, c, g, true);
 			return;
 		}
-		apoios(level, pos, c, y, false);
+		apoios(level, pos, c, y, chaoDosApoios(level, pos, c), false);
 		Estrada.limparAcima(level, pos, x, y, z);
 		if (c.faixa() == Faixa.BERMA) {
 			// a parede: o banzo de baixo e o de cima ao longo da ponte, e os painéis da Warren entre eles
@@ -385,8 +413,7 @@ public final class Trilhos {
 		}
 		int y = Math.floorDiv(c.topo(), 16);
 		int n = Math.floorMod(c.topo(), 16) / 2;
-		boolean coroa = c.faixa() == Faixa.COROA;
-		int teto = yv + (coroa ? PlanoDaFerrovia.AR_DO_TUNEL + 1 : PlanoDaFerrovia.AR_DO_TUNEL);
+		int teto = PlanoDaFerrovia.tetoDoTunel(c.faixa(), c.topoDaVia());
 		// o piso: a cama em Y − 1 e, onde a ravina passa por baixo, o aterro (até 10) ou o tabuleiro
 		int firme = firmeAbaixo(level, pos, x, y - 2, z, PlanoDaFerrovia.ATERRO_MAXIMO + 1);
 		if (firme < y - 2 - PlanoDaFerrovia.ATERRO_MAXIMO) {
@@ -406,9 +433,10 @@ public final class Trilhos {
 			}
 		}
 		if (c.tem(PlanoDaFerrovia.ENTULHO)) {
-			// o monte de entulho apoiado no piso (cobre a via); o de cima, às vezes a laje
+			// o monte de entulho apoiado no piso (cobre a via), contado em blocos a partir de Y (o plano o limita a debaixo do
+			// teto: na boca entulhada, cheio até ele); o de cima, às vezes a laje, mas nunca encostada no teto (sobraria a fresta)
 			for (int k = 0; k < c.extra() && y + k < teto; k++) {
-				boolean laje = k == c.extra() - 1 && g.dado(x, z, ObrasDoTrilho.R_ENTULHO) < 0.5;
+				boolean laje = k == c.extra() - 1 && y + k < teto - 1 && g.dado(x, z, ObrasDoTrilho.R_ENTULHO) < 0.5;
 				colocar(level, pos.set(x, y + k, z), (laje ? BlocosRuinas.LAJE_DE_ENTULHO : BlocosRuinas.ENTULHO).defaultBlockState());
 			}
 		}

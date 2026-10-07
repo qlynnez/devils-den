@@ -175,6 +175,27 @@ class ObrasDoTrilhoTest {
 				}
 			}
 		}
+		// debaixo da ponte da rodovia (POR_BAIXO, a ravina que as duas atravessam), também não (⛑ 07/10/2026, a revisão)
+		Greide fosso = new Greide((x, z) -> Math.abs(x - 3000) < 60 && Math.abs(z) < 12 ? 44 : 64);
+		int debaixo = 0;
+		for (int i = 0; i < 60; i++) {
+			ObrasDoTrilho o = obras(23_500 + i, fosso, List.of(PerfilDoTrilhoTest.rodovia(36, 3000, -2000, 3000, 2000)));
+			for (Ponte p : o.pontes()) {
+				boolean toca = false;
+				for (Zona z : o.zonas()) {
+					toca |= z.tipo() == Tipo.POR_BAIXO && z.sTrilho() + z.zona() >= p.s0() && z.sTrilho() - z.zona() <= p.s1();
+				}
+				if (!toca) {
+					continue;
+				}
+				debaixo++;
+				assertFalse(p.trelica(), "treliça debaixo da ponte da rodovia");
+				for (boolean c : p.caidos()) {
+					assertFalse(c, "vão caído debaixo da ponte da rodovia");
+				}
+			}
+		}
+		assertEquals(60, debaixo, "o viaduto debaixo da ponte da rodovia");
 	}
 
 	@Test
@@ -251,5 +272,75 @@ class ObrasDoTrilhoTest {
 		assertEquals(200, tuneis);
 		assertEquals(ObrasDoTrilho.CHANCE_BOCA_ENTULHADA, (double) entulhadas / bocas, 0.05);
 		assertEquals(ObrasDoTrilho.CHANCE_DESABAMENTO, porCelula, 0.06);
+
+		// o morro na ponta da linha: o túnel começa a menos de 80 blocos dela, e a via fica inteira ali (nem a boca
+		// entulhada nem o desabamento; ⛑ 07/10/2026, a revisão)
+		Greide naPonta = new Greide((x, z) -> x >= 20 && x < 1400 ? 104 : 64);
+		int pertoDaPonta = 0;
+		int fora = 0;
+		for (int i = 0; i < 300; i++) {
+			ObrasDoTrilho o = obras(26_000 + i, naPonta, List.of());
+			double comprimento = o.trilho().trecho().comprimento();
+			for (Tunel tu : o.tuneis()) {
+				if (tu.s0() < ObrasDoTrilho.INTEIRO_NAS_PONTAS) {
+					pertoDaPonta++;
+					assertEquals(0, tu.entulhoA(), "a boca entulhada na ponta da linha");
+				}
+				for (double[] d : tu.desabamentos()) {
+					assertTrue(d[0] > ObrasDoTrilho.INTEIRO_NAS_PONTAS && d[1] < comprimento - ObrasDoTrilho.INTEIRO_NAS_PONTAS,
+							"o desabamento de " + d[0] + " a " + d[1] + " na ponta da linha");
+					fora += d[0] < 200 ? 1 : 0;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d túneis começando a menos de %.0f da ponta; %d desabamentos na primeira célula, todos depois dela%n",
+				pertoDaPonta, ObrasDoTrilho.INTEIRO_NAS_PONTAS, fora);
+		assertTrue(pertoDaPonta > 100, "poucos túneis perto da ponta: " + pertoDaPonta);
+	}
+
+	/**
+	 * A boca entulhada fecha até o teto, na coroa e no ombro, em toda altura do lastro (no ombro, Y cai um bloco quando
+	 * T mod 16 < 4): o monte do plano vai de Y até debaixo do teto da faixa (⛑ 07/10/2026, a revisão: sobravam 1 ou 2
+	 * blocos de ar, e o jogador passava pelo ombro).
+	 */
+	@Test
+	void aBocaEntulhadaFechaAteOTeto() {
+		Greide morro = new Greide((x, z) -> x >= 1000 && x < 5000 ? 104 : 64);
+		int bocas = 0;
+		int colunas = 0;
+		int ombroCaido = 0;
+		for (int i = 0; i < 400 && bocas < 40; i++) {
+			Trilho t = PerfilDoTrilhoTest.trilho(27_000 + i, Papel.LINHA, null, 0, 65, 65, null, 0, 0, 6000, 0);
+			FerroviaNoChao f = PlanoDaFerroviaTest.noChao(morro, List.of(t), List.of());
+			for (Tunel tu : f.obras(t).tuneis()) {
+				for (int lado = 0; lado < 2; lado++) {
+					double fundo = lado == 0 ? tu.entulhoA() : tu.entulhoB();
+					if (fundo <= 0) {
+						continue;
+					}
+					bocas++;
+					// cheio na boca: até 'fundo' − 6 blocos para dentro (depois, o monte desce a 45°)
+					double de = lado == 0 ? tu.s0() : tu.s1() - fundo + 6;
+					double ate = lado == 0 ? tu.s0() + fundo - 6 : tu.s1();
+					for (long[] ch : PlanoDaFerroviaTest.chunks(t, de - 2, ate + 2, 8)) {
+						for (Coluna c : PlanoDaFerrovia.doChunk(f, (int) ch[0] * 16, (int) ch[1] * 16, null).colunas()) {
+							if (c.obra() != Obra.TUNEL || c.estacao() < de || c.estacao() > ate || c.tem(PlanoDaFerrovia.BOCA_M)
+									|| c.faixa() != PlanoDaFerrovia.Faixa.COROA && c.faixa() != PlanoDaFerrovia.Faixa.OMBRO) {
+								continue;
+							}
+							assertTrue(c.tem(PlanoDaFerrovia.ENTULHO), "a boca sem entulho em " + c.x() + ", " + c.z());
+							int y = Math.floorDiv(c.topo(), 16);
+							assertEquals(PlanoDaFerrovia.tetoDoTunel(c.faixa(), c.topoDaVia()), y + c.extra(),
+									"o entulho não chega no teto em " + c.x() + ", " + c.z() + " (" + c.faixa() + ", T = " + c.topoDaVia() + ")");
+							colunas++;
+							ombroCaido += c.faixa() == PlanoDaFerrovia.Faixa.OMBRO && y < Math.floorDiv(c.topoDaVia(), 16) ? 1 : 0;
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a boca entulhada: %d bocas, %d colunas cheias até o teto (%d do ombro com Y um bloco abaixo)%n", bocas,
+				colunas, ombroCaido);
+		assertTrue(bocas >= 20 && colunas > 100, "poucas bocas entulhadas: " + bocas + ", " + colunas);
 	}
 }

@@ -1,10 +1,12 @@
 package com.devilsden.ruinas.estrada;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -161,8 +163,11 @@ class PlanoDaFerroviaTest {
 		nenhumDormenteVoando(noChao(g, List.of(curva), List.of()), curva, 1700, 2600, "a curva");
 	}
 
-	/** Os cenários de passagem: o tipo esperado, o chão, a rodovia e o trilho. */
-	private record Cenario(String nome, Tipo tipo, Greide g, Trecho rodovia, Trilho trilho) {
+	/** Os cenários de passagem: o tipo esperado, o chão, a rodovia, o trilho e a obra esperada na faixa da rodovia (null: o leito). */
+	private record Cenario(String nome, Tipo tipo, Greide g, Trecho rodovia, Trilho trilho, Obra obra) {
+		Cenario(String nome, Tipo tipo, Greide g, Trecho rodovia, Trilho trilho) {
+			this(nome, tipo, g, rodovia, trilho, null);
+		}
 	}
 
 	private static List<Cenario> cenarios() {
@@ -176,6 +181,10 @@ class PlanoDaFerroviaTest {
 				PerfilDoTrilhoTest.rodovia(31, 3000, -2000, 3000, 2000), PerfilDoTrilhoTest.reta(65, 65)));
 		c.add(new Cenario("por baixo", Tipo.POR_BAIXO, new Greide((x, z) -> Math.abs(z) < 15 ? 58 : 64),
 				PerfilDoTrilhoTest.rodovia(32, 3000, -2000, 3000, 2000), PerfilDoTrilhoTest.reta(59, 59)));
+		// ⛑ 07/10/2026, a revisão: a ravina que as duas atravessam (um fosso no fundo 44, de 120 ao longo do trilho e 24 ao
+		// longo da rodovia, debaixo das duas pontes): o trilho passa debaixo da ponte da rodovia em VIADUTO, sem buraco ali
+		c.add(new Cenario("por baixo, em viaduto", Tipo.POR_BAIXO, new Greide((x, z) -> Math.abs(x - 3000) < 60 && Math.abs(z) < 12 ? 44 : 64),
+				PerfilDoTrilhoTest.rodovia(36, 3000, -2000, 3000, 2000), PerfilDoTrilhoTest.reta(65, 65), Obra.VIADUTO));
 		double ang = Math.toRadians(12);
 		c.add(new Cenario("cortada a 12°", Tipo.CORTADA, plano,
 				PerfilDoTrilhoTest.rodovia(51, 3000 - 2000 * Math.cos(ang), -2000 * Math.sin(ang), 3000 + 2000 * Math.cos(ang), 2000 * Math.sin(ang)),
@@ -198,6 +207,7 @@ class PlanoDaFerroviaTest {
 			int sob = 0;
 			int tocadas = 0;
 			int sinais = 0;
+			int conferidasSob = 0;
 			for (long[] ch : chunks(k.trilho(), z.sTrilho() - z.zona() - 40, z.sTrilho() + z.zona() + 40, 24)) {
 				int x0 = (int) ch[0] * 16;
 				int z0 = (int) ch[1] * 16;
@@ -240,9 +250,33 @@ class PlanoDaFerroviaTest {
 							assertTrue(Math.abs(c.lado()) <= PlanoDaFerrovia.OMBRO, k.nome() + ": a berma debaixo da ponte");
 							assertEquals((int) Math.floor(r.altura()) - 2, c.extra(), k.nome() + ": o teto da limpeza");
 							assertTrue(c.topoDaVia() + 16 * 5 <= 16 * ((int) Math.floor(r.altura()) - 1), k.nome() + ": sem os 5 de vão");
+							assertEquals(k.obra() == null ? Obra.LEITO : k.obra(), c.obra(), k.nome() + ": a obra debaixo da ponte");
+							assertFalse(c.tem(PlanoDaFerrovia.CAIDO) || c.tem(PlanoDaFerrovia.PARTIDO), k.nome() + ": vão caído debaixo da ponte");
+							if (c.obra() == Obra.VIADUTO) {
+								assertTrue(c.tem(PlanoDaFerrovia.SEM_PILAR), k.nome() + ": pilar na pista");
+							}
 							sob++;
 						}
 						default -> {
+						}
+					}
+				}
+				if (k.tipo() == Tipo.POR_BAIXO) {
+					// sem buraco: toda coluna da coroa e do ombro do trilho na faixa da rodovia (mais 1) sai no plano
+					Set<Long> noPlano = new HashSet<>();
+					for (Coluna c : p.colunas()) {
+						noPlano.add(Desenho.chave(c.x(), c.z()));
+					}
+					for (int lz = 0; lz < 16; lz++) {
+						for (int lx = 0; lx < 16; lx++) {
+							Rodovia r = rs == null ? null : rs[lz * 16 + lx];
+							Posicao q = Povoados.posicao(k.trilho().trecho(), x0 + lx + 0.5, z0 + lz + 0.5);
+							if (r == null || Math.abs(r.lado()) >= r.borda() + 1 || q == null || Math.abs(q.lado()) > PlanoDaFerrovia.OMBRO) {
+								continue;
+							}
+							assertTrue(noPlano.contains(Desenho.chave(x0 + lx, z0 + lz)),
+									k.nome() + ": um buraco na via debaixo da ponte, em " + (x0 + lx) + ", " + (z0 + lz));
+							conferidasSob++;
 						}
 					}
 				}
@@ -250,7 +284,10 @@ class PlanoDaFerroviaTest {
 			switch (k.tipo()) {
 				case NIVEL -> assertTrue(naPista >= 7, k.nome() + ": só " + naPista + " donos na pista");
 				case POR_CIMA -> assertTrue(sobre > 20, k.nome());
-				case POR_BAIXO -> assertTrue(sob > 10, k.nome());
+				case POR_BAIXO -> {
+					assertTrue(sob > 10, k.nome());
+					assertEquals(conferidasSob, sob, k.nome() + ": as colunas debaixo da ponte");
+				}
 				default -> assertEquals(0, tocadas);
 			}
 			if (k.tipo() == Tipo.NIVEL) {

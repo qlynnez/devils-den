@@ -46,7 +46,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   da faixa, a rampa: a diferença até o topo do acostamento some no talude da rodovia (cancela.md 4);
  * - POR_CIMA: o tabuleiro passa por cima, sem pilar nem encontro a menos de borda + 1 (SEM_PILAR);
  * - POR_BAIXO (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro, limpando só até o bloco
- *   debaixo do tabuleiro da rodovia (SOB_A_PONTE: 'extra' é o último y limpo);
+ *   debaixo do tabuleiro da rodovia (SOB_A_PONTE: 'extra' é o último y limpo): o leito, o viaduto (sem pilar) e o túnel,
+ *   que ali se abre e vira leito; nunca a treliça (ObrasDoTrilho);
  * - CORTADA: nada na faixa nem no talude da rodovia, e o trilho para antes (CORTADA_SO_LASTRO e CORTADA_DORMENTES).
  * A sinalização da passagem de NÍVEL (SinalizacaoDaPassagem, o plano pelas PassagensDaRodovia) entra no chunk onde
  * ficam as peças dela.
@@ -183,6 +184,11 @@ public final class PlanoDaFerrovia {
 			case OMBRO -> tVia - OMBRO_ABAIXO;
 			default -> tVia - BERMA_ABAIXO;
 		};
+	}
+
+	/** O y do teto do túnel na faixa (a coroa ou o ombro) com o topo do lastro T: ⌊T/16⌋ + 6 na coroa, + 5 no ombro. */
+	public static int tetoDoTunel(Faixa f, int tVia) {
+		return Math.floorDiv(tVia, 16) + (f == Faixa.COROA ? AR_DO_TUNEL + 1 : AR_DO_TUNEL);
 	}
 
 	/**
@@ -409,8 +415,15 @@ public final class PlanoDaFerrovia {
 						cruza = Cruza.SOBRE;
 					}
 					case POR_BAIXO -> {
-						if (a > OMBRO || obra == Obra.TUNEL || ponte) {
+						// ⛑ 07/10/2026, a revisão: o viaduto e o túnel davam null aqui, e a via ficava com um buraco debaixo da
+						// ponte da rodovia (a ravina que as duas atravessam). O viaduto segue (o tabuleiro, sem pilar:
+						// SEM_PILAR); o túnel se abre (o tabuleiro da rodovia é o teto: vira o leito); a treliça não chega aqui
+						// (ObrasDoTrilho: o banzo de cima, em Y + 5, bateria no tabuleiro da rodovia)
+						if (a > OMBRO || obra == Obra.TRELICA) {
 							return null;
+						}
+						if (obra == Obra.TUNEL) {
+							obra = Obra.LEITO;
 						}
 						cruza = Cruza.SOB_A_PONTE;
 						extra = (int) Math.floor(r.altura()) - 2;
@@ -463,7 +476,9 @@ public final class PlanoDaFerrovia {
 					if (s - tu.s0() <= 1 || tu.s1() - s <= 1) {
 						marcas |= VERGA_M;
 					}
-					double[] monte = monte(tu, s, faixa == Faixa.COROA ? AR_DO_TUNEL : AR_DO_TUNEL - 1);
+					// o monte em blocos a partir de Y (o bloco do topo desta faixa) até debaixo do teto dela: no ombro, Y cai um
+					// bloco quando T mod 16 < 4 (⛑ 07/10/2026, a revisão: com AR_DO_TUNEL fixo sobravam 1 ou 2 blocos de ar na boca)
+					double[] monte = monte(tu, s, tetoDoTunel(faixa, tVia) - Math.floorDiv(topo, 16));
 					if (monte[0] >= 1) {
 						marcas |= ENTULHO;
 						extra = (int) monte[0];
@@ -679,9 +694,9 @@ public final class PlanoDaFerrovia {
 	}
 
 	/**
-	 * O monte de entulho do túnel na estação: {altura (blocos, até 'teto'), 1 se é o meio do desabamento (o buraco no
-	 * teto)}. A boca entulhada: um monte a 45° apoiado no piso, cheio até o teto na boca; o desabamento: um monte em
-	 * triângulo, de 2 a 4 de altura no meio.
+	 * O monte de entulho do túnel na estação: {altura (blocos a partir de Y, até 'teto': os blocos de Y até debaixo do teto
+	 * da faixa), 1 se é o meio do desabamento (o buraco no teto)}. A boca entulhada: um monte a 45° apoiado no piso, cheio
+	 * até o teto na boca; o desabamento: um monte em triângulo, de 2 a 4 de altura no meio.
 	 */
 	static double[] monte(Tunel tu, double s, int teto) {
 		double h = 0;

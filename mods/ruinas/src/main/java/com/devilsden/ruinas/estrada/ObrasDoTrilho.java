@@ -23,16 +23,18 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * repete com os da Ferrovias). Tudo é proposta do agente, do estudo (trilho.md), para o dono julgar pelas fotos:
  *
  * AS PONTES (cada trecho VIADUTO do perfil):
- * - de aço treliçada (TRELICA) em 40% das que ficam inteiras numa perna reta de 0° ou 90°, com até 96 blocos e fora da
- *   zona POR_CIMA (na diagonal as paredes virariam escada; sobre a rodovia fica o concreto); a Warren conta a partir da
+ * - de aço treliçada (TRELICA) em 40% das que ficam inteiras numa perna reta de 0° ou 90°, com até 96 blocos e fora das
+ *   zonas POR_CIMA e POR_BAIXO (na diagonal as paredes virariam escada; sobre a rodovia fica o concreto, e debaixo da
+ *   ponte dela o banzo de cima bateria no tabuleiro); a Warren conta a partir da
  *   coordenada do mundo (a SOBE sobe para +x no eixo x e para +z no eixo z: o bloco Trelica);
  * - as de concreto com um pilar a cada VAO_DE a VAO_ATE blocos (sorteado por ponte), 60% em martelo e o resto duplo;
  *   o guarda-corpo de concreto (com falhas, pelo ruído) ou, em 35%, de grade em cima do meio-fio;
- * - o VÃO CAÍDO: 20% de cada vão entre dois apoios (fora da zona POR_CIMA e das pontas inteiras); o vão vizinho fica
- *   nos seus dois apoios, e nada fica solto ([[o-que-ficou-solto-desaba]]).
+ * - o VÃO CAÍDO: 20% de cada vão entre dois apoios (fora das pontes que tocam as zonas POR_CIMA e POR_BAIXO e das pontas
+ *   inteiras); o vão vizinho fica nos seus dois apoios, e nada fica solto ([[o-que-ficou-solto-desaba]]).
  * OS TÚNEIS (cada trecho TUNEL): de tijolo em 50% dos das linhas de dormente de madeira; um nicho a cada 24 a 30 blocos,
  * alternando o lado; cada boca entulhada em 15% (de 6 a 12 blocos para dentro); a cada 200 blocos, 20% de um
- * desabamento de 6 a 14 blocos (o monte de 2 a 4 e o buraco no teto).
+ * desabamento de 6 a 14 blocos (o monte de 2 a 4 e o buraco no teto). Nem boca entulhada nem desabamento nas pontas
+ * inteiras.
  * AS ZONAS DE PASSAGEM (as passagens do perfil): NIVEL (com a diferença até o acostamento de cada lado, para a rampa),
  * POR_CIMA, POR_BAIXO e CORTADA (a da rodovia e a do outro trilho).
  * O ESTRAGO DA VIA: a cada 120 blocos, 25% (vezes o multiplicador da linha, de 0,5 a 1,5) de um pedaço arrancado de 8 a 40
@@ -359,13 +361,18 @@ public final class ObrasDoTrilho {
 			double s0 = o.s0();
 			double s1 = o.s1();
 			boolean sobre = false;
+			boolean sob = false;
 			for (Zona z : this.zonas) {
-				if (z.tipo() == Tipo.POR_CIMA && z.sTrilho() + z.zona() >= s0 && z.sTrilho() - z.zona() <= s1) {
-					sobre = true;
-				}
+				boolean toca = z.sTrilho() + z.zona() >= s0 && z.sTrilho() - z.zona() <= s1;
+				sobre |= toca && z.tipo() == Tipo.POR_CIMA;
+				sob |= toca && z.tipo() == Tipo.POR_BAIXO;
 			}
+			// debaixo da ponte da rodovia (POR_BAIXO), nem treliça (o banzo de cima, em Y + 5, bateria no tabuleiro dela) nem
+			// vão caído (o entulho cairia na pista dela, e a borda partida ficaria sem o pilar que a faixa dela não deixa pôr)
+			// (⛑ 07/10/2026, a revisão)
+			boolean fica = sobre || sob;
 			int[] eixo = this.eixoReto(s0, s1);
-			boolean trelica = !sobre && eixo != null && s1 - s0 <= TRELICA_ATE && this.dadoObra(k, C_TRELICA) < CHANCE_TRELICA;
+			boolean trelica = !fica && eixo != null && s1 - s0 <= TRELICA_ATE && this.dadoObra(k, C_TRELICA) < CHANCE_TRELICA;
 			List<Double> apoios = new ArrayList<>();
 			apoios.add(s0);
 			if (trelica) {
@@ -388,7 +395,7 @@ public final class ObrasDoTrilho {
 			double comprimento = this.trilho.trecho().comprimento();
 			for (int j = 0; j < caidos.length; j++) {
 				boolean longeDasPontas = a[j] > INTEIRO_NAS_PONTAS && a[j + 1] < comprimento - INTEIRO_NAS_PONTAS;
-				caidos[j] = !sobre && longeDasPontas && this.povoados.dado(this.sementeDasObras, k * 64 + j, C_VAO_CAIDO) < CHANCE_VAO_CAIDO;
+				caidos[j] = !fica && longeDasPontas && this.povoados.dado(this.sementeDasObras, k * 64 + j, C_VAO_CAIDO) < CHANCE_VAO_CAIDO;
 			}
 			saida.add(new Ponte(s0, s1, trelica, sobre, this.dadoObra(k, C_MARTELO) < CHANCE_MARTELO, this.dadoObra(k, C_GRADE) < CHANCE_GRADE, a,
 					caidos, eixo == null ? -1 : eixo[0], eixo == null ? 0 : eixo[1]));
@@ -442,6 +449,10 @@ public final class ObrasDoTrilho {
 				double tamanho = 6 + this.dadoObra(chave, C_DESABA_TAMANHO) * 8;
 				double centro = s0 + c * CADA_DESABAMENTO + tamanho / 2 + this.dadoObra(chave, C_DESABA_ONDE) * (CADA_DESABAMENTO - tamanho);
 				if (centro + tamanho / 2 >= s1 - 2 || centro - tamanho / 2 <= s0 + 2) {
+					continue;
+				}
+				// a via inteira nas pontas do trilho (⛑ 07/10/2026, a revisão: o túnel perto da garganta ou da agulha)
+				if (centro - tamanho / 2 <= INTEIRO_NAS_PONTAS || centro + tamanho / 2 >= comprimento - INTEIRO_NAS_PONTAS) {
 					continue;
 				}
 				desabamentos.add(new double[] {centro - tamanho / 2, centro + tamanho / 2, 2 + Math.floor(this.dadoObra(chave, C_DESABA_ALTURA) * 3)});

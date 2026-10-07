@@ -501,7 +501,8 @@ as crateras e as ravinas), o bioma e o bloco da pista na passagem de nível.
 - **VIADUTO** (cada trecho VIADUTO do perfil): o tabuleiro de concreto em Y − 1 até 3,5 do eixo, o lastro só na coroa,
   o guarda-corpo na berma (o concreto com falhas pelo ruído 1060, ou a grade em 35% das pontes); um pilar a cada 16 a 24
   blocos (sorteado por ponte), 60% em martelo (o fuste até 1,6 e o capitel até 2,6 nos 2 blocos de cima) e o resto
-  duplo (a ±1,5); o encontro (a parede de concreto do chão ao tabuleiro) na primeira e na última fileira.
+  duplo (a ±1,5); o encontro (a parede de concreto do chão ao tabuleiro) na primeira e na última fileira. O chão do
+  pilar e do encontro é lido **antes** de pôr o tabuleiro na coluna (na geração, o heightmap anda a cada bloco posto).
 - **TRELIÇA:** em 40% das pontes de até 96 blocos numa perna reta de 0° ou 90° e fora da rodovia: a chapa enferrujada
   em Y − 1, as paredes na berma (a viga em Y − 1 e em Y + 5, os painéis da Warren de Y a Y + 4: a SOBE onde
   u = v, a DESCE onde u = 9 − v, com u contado na coordenada do mundo a partir do começo da ponte), o pórtico
@@ -525,7 +526,11 @@ exceções são as da passagem daquela rodovia, na zona dela (em estações do t
 - **POR_CIMA:** o tabuleiro do viaduto passa por cima, sem pilar nem encontro a menos de borda + 1 da rodovia
   (SEM_PILAR), sem limpar embaixo.
 - **POR_BAIXO** (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro (|lado| ≤ 2,5),
-  limpando só até ⌊asfalto⌋ − 2 (o tabuleiro da rodovia fica; o pilar dela que cai na via sai).
+  limpando só até ⌊asfalto⌋ − 2 (o tabuleiro da rodovia fica; o pilar dela que cai na via sai). Vale para o leito
+  (num vão de verdade maior que 10, o pontilhão sem pilar), para o viaduto (o tabuleiro sem pilar: a ravina que as
+  duas atravessam) e para o túnel, que ali se abre e vira o leito (o tabuleiro da rodovia é o teto). A ponte do
+  trilho que toca a zona POR_BAIXO nunca é treliça (o banzo de cima, em Y + 5, bateria no tabuleiro da rodovia) nem
+  tem vão caído.
 - **CORTADA:** nada na faixa nem no talude da rodovia; o trilho para antes: só o lastro até 4 blocos além da zona, só os
   dormentes até 8 (na reta). O cruzamento com outro trilho de mais prioridade: só o lastro na zona.
 
@@ -544,9 +549,9 @@ perfil no mesmo ponto.
 | 1044 | o que sobra | 60% os dormentes (o TRILHO sem os trilhos, só na reta); senão, e sempre na curva, só o lastro |
 | 1045 a 1048 | os trilhos soltos | em 30% dos pedaços, 2 a 6 TRILHO_SOLTO em fila na berma, em chão firme (25% erguidos) |
 | 1050 a 1052 | coberto | a cada 64 blocos, 25% (vezes 1,6 no arenoso e 0,6 no de terra) de areia ou poeira: a cobertura do bioma no lugar do topo, o monte onde é grossa |
-| 1025 (obras) | o vão caído | 20% de cada vão entre dois apoios (fora da rodovia): sai o tabuleiro, o lastro e o trilho; embaixo, em chão firme, entulho, concreto rachado e trilho solto (na treliça, a viga e a chapa); a fileira do pilar do lado do vão caído fica com o concreto rachado e o vergalhão para cima. O vão vizinho fica nos seus apoios |
-| 1028, 1029 | a boca entulhada | 15% de cada boca: entulho de 6 a 12 blocos para dentro, cheio até o teto na boca e a 45° depois |
-| 1030 a 1033 | o desabamento | a cada 200 blocos de túnel, 20% de um monte de 6 a 14 blocos (2 a 4 de altura) e o buraco no teto no meio |
+| 1025 (obras) | o vão caído | 20% de cada vão entre dois apoios (fora das pontes sobre a rodovia e debaixo da ponte dela): sai o tabuleiro, o lastro e o trilho; embaixo, em chão firme, entulho, concreto rachado e trilho solto (na treliça, a viga e a chapa); a fileira do pilar do lado do vão caído fica com o concreto rachado e o vergalhão para cima. O vão vizinho fica nos seus apoios |
+| 1028, 1029 | a boca entulhada | 15% de cada boca: entulho de 6 a 12 blocos para dentro, cheio até o teto na boca (na coroa e no ombro, contado a partir do bloco do topo de cada faixa) e a 45° depois |
+| 1030 a 1033 | o desabamento | a cada 200 blocos de túnel, 20% de um monte de 6 a 14 blocos (2 a 4 de altura) e o buraco no teto no meio; nenhum nos 80 blocos das pontas |
 | 1020 | os dormentes | de madeira em 60% dos trilhos (cada via do pátio é um trilho) |
 
 Fica **inteiro** nos 80 blocos das pontas de cada trilho e nas zonas de NÍVEL. Os ruídos de coluna (o dado nas
@@ -653,7 +658,7 @@ abas do mastro deitado):
 Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pelo integrador.
 
 ### A construção no chunk (rodada 2, na conta, 07/10/2026)
-FormaDoDonoTest 3, PlanoDaFerroviaTest 4, ObrasDoTrilhoTest 6, FerroviaNoMundoTest 4 (mod Ruínas) e NoTrilhoTest 1 (mod
+FormaDoDonoTest 3, PlanoDaFerroviaTest 4, ObrasDoTrilhoTest 7, FerroviaNoMundoTest 4 (mod Ruínas) e NoTrilhoTest 1 (mod
 dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferrovia contar` no mundo novo, na rodada 3.
 - **A junção:** as 64 viradas, nos dois sentidos (128), dão a dobra com os braços para de onde se vem e para onde se vai;
   em toda reta e corda das 32 direções, o eixo passa no desvio que a forma desenha.
@@ -661,15 +666,21 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   reta (2.160 colunas, nenhum empate), na diagonal (2.228, 1.272 com dois donos encostando) e na curva (4.678, 2.358).
 - **A rodovia:** o trilho só mexe na faixa dela na zona da passagem: no NÍVEL, só os donos (8 na pista a 90°, 13 a 45°,
   18 a 30°); no POR_CIMA, o tabuleiro sem pilar (56 colunas); no POR_BAIXO, a coroa e o ombro limpando até debaixo do
-  tabuleiro (50); na CORTADA, nada (e o dono a até 4 da zona só com o lastro). A sinalização só sai no NÍVEL. O maior
+  tabuleiro (50), também em viaduto sobre a ravina das duas (o fosso de 120 × 24 no fundo 44: 50 colunas, sem buraco,
+  sem pilar; antes da revisão de 07/10/2026 essas 50 não saíam); na CORTADA, nada (e o dono a até 4 da zona só com o
+  lastro). A sinalização só sai no NÍVEL. O maior
   degrau entre donos vizinhos ao longo da rampa é de 8 px: é a laje da própria pista contra o acostamento de bloco inteiro.
 - **O estrago** (400 linhas de 6 km): 25,5% das células de 120 com pedaço arrancado (59,7% com os dormentes, 29,7% com
   trilhos soltos), 24,8% das células de 64 cobertas (antes do bioma), 59,8% das linhas de madeira; nada nas pontas nem
   nas zonas de NÍVEL (60 passagens).
 - **As pontes** (um vale de 80 blocos, 300 linhas): 112 de 300 de treliça (37%; a chance é 40%); 154 de 829 vãos caídos
-  (19%); sobre a rodovia, nenhuma treliça nem vão caído; o vão caído nunca deixa tabuleiro nem trilho dentro dele, e a
-  borda partida só no pilar ao lado dele. **Os túneis** (200, 163 km): 18% das bocas entulhadas, 0,21 desabamento a cada
-  200 blocos.
+  (19%); sobre a rodovia e debaixo da ponte dela (60 pontes no fosso), nenhuma treliça nem vão caído; o vão caído nunca
+  deixa tabuleiro nem trilho dentro dele, e a borda partida só no pilar ao lado dele. **Os túneis** (200, 163 km): 18%
+  das bocas entulhadas, 0,21 desabamento a cada 200 blocos; com o morro na ponta da linha (300 túneis começando a menos
+  de 80 dela), nenhuma boca entulhada nem desabamento nos 80 blocos da ponta (29 desabamentos na primeira célula, todos
+  depois deles; antes da revisão, caíam também dentro). **A boca entulhada** fecha até o teto: 635 colunas da coroa e
+  do ombro em 40 bocas, 76 delas do ombro com o bloco do topo um abaixo (T mod 16 < 4), onde antes sobravam 2 blocos de
+  ar.
 - **A ordem dos chunks:** 300 chunks (2 linhas, as vias dos pátios e os ramais de um mundo de 40 × 40 km, sal 11)
   embaralhados numa instância nova dão o mesmo plano: 76.609 colunas iguais, os mesmos soltos e as mesmas sinalizações.
 - **Os vizinhos** (o mesmo mundo): 12 cruzamentos; 8 de 630 postes pulados (o trilho e a cancela) e nenhum a menos de 6
@@ -729,6 +740,10 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **O carro na passagem de nível** fica se for de rodas no asfalto e a célula do meio dele ficar acima do bloco do trilho
   embutido (o da laje, onde a pista tem meio bloco); o Estacionar ainda se recusa a pôr a célula do meio num bloco da
   via (a trava; o NoTrilho já tirou esse carro).
+- **Debaixo da ponte da rodovia** (a revisão de 07/10/2026): o túnel do perfil que passa ali se abre e vira o leito (o
+  tabuleiro da rodovia é o teto); a ponte do trilho que toca a zona POR_BAIXO fica de concreto e inteira (sem treliça e
+  sem vão caído); no fosso fundo, o leito vira o pontilhão sem pilar. A cancela.md e o estudo não tratavam o POR_BAIXO
+  fora do leito.
 
 ## Onde quebra, e como se percebe
 
@@ -790,6 +805,15 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **Um posto ou uma ruína no trilho:** a planta foi feita sem a fonte de trilhos (o `de(...)` sem o último argumento);
   o `nenhumLoteNoCorredorDoTrilho` pega.
 - **O túnel aberto até o céu:** alguém trocou o `limparEntre` por `limparAcima` no túnel ou debaixo da ponte.
+- **O viaduto sem pilar (a laje flutuando sobre o vale, só o capitel pendurado):** o chão do pilar foi lido DEPOIS de
+  pôr o tabuleiro na coluna. Na geração, o heightmap WORLD_SURFACE anda a cada bloco posto (o ProtoChunk em CARVERS
+  atualiza os POST_FEATURES), e o `Estrada.chao` acha o próprio tabuleiro. O `Trilhos.chaoDosApoios` lê antes; toda
+  leitura nova do chão no `Trilhos` vai antes do primeiro bloco da coluna. Nenhum teste pega (é o mundo): a foto do
+  `/dd ferrovia ir viaduto` e a do vão caído.
+- **Um buraco na via debaixo da ponte da rodovia:** a regra do POR_BAIXO no PlanoDaFerrovia deixou uma obra de fora (o
+  viaduto, o túnel); o cenário "por baixo, em viaduto" do `aPassagemSoMexeNaPistaDentroDaZona` confere coluna a coluna.
+- **A boca entulhada com fresta em cima** (o jogador passa pelo ombro): o monte do plano não foi contado do bloco do topo
+  de cada faixa até o teto dela (`PlanoDaFerrovia.tetoDoTunel`); o `aBocaEntulhadaFechaAteOTeto` pega.
 - **A treliça com as diagonais desencontradas:** a Warren contada na estação (que anda ao contrário numa perna para −x)
   em vez da coordenada do mundo.
 - **A primeira visita perto da linha demora:** o perfil da linha e o greide de cada rodovia que ela cruza (o
@@ -816,8 +840,10 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   de nível).
 - **O plano do chunk é conta pura** (PlanoDaFerrovia): tudo o que decide o que vai em cada coluna fica lá, testável; o
   Trilhos só lê o mundo na própria coluna. Uma regra nova de coluna entra no plano, com o teste, e não no Trilhos.
+- **O chão de uma coluna** (`Estrada.chao`, pelo heightmap) se lê no `Trilhos` antes do primeiro bloco posto nela: o
+  heightmap da geração anda a cada bloco.
 - **O trilho nunca mexe na faixa de uma rodovia** fora da zona da passagem dela: o `aPassagemSoMexeNaPistaDentroDaZona`
-  confere os seis cenários (nível a 90°, 45° e 30°, por cima, por baixo, cortada).
+  confere os sete cenários (nível a 90°, 45° e 30°, por cima, por baixo, por baixo em viaduto, cortada).
 - **As reservas e os postes só por geometria** (PassagensDaRodovia): nunca pedir o perfil do trilho da Frota, dos postes
   ou da Sinalizacao (o custo da rodovia inteira, critica 3.8).
 - **Um canal novo da construção:** na tabela `ObrasDoTrilho.CANAIS` (1020 a 1059) ou um ruído de coluna (1060 a 1069); o
