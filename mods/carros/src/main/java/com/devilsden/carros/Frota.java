@@ -34,7 +34,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - os AMASSADOS de cada um pela situação (Amassado: a física das batidas, ajuste do M4a);
  * - nenhum em cima do mobiliário das ruas (o semáforo, a placa, o abrigo: as reservas da Sinalizacao), e um
  *   ÔNIBUS parado em parte dos pontos (15% dos abrigos da metrópole, 5% das placas da vila), com a porta da
- *   frente aberta em 40%;
+ *   frente aberta em 40%; e, em parte dos bicicletários das vilas, a bicicleta presa (Bicicletarios);
  * - cada um com a sua cor desbotada, a ferrugem (sempre: pouca, média ou muita; o pedido é de carros
  *   enferrujados), os vidros (inteiros, trincados ou sem), as rodas (com pneu, só o aro ou sem roda),
  *   às vezes com uma porta aberta ou faltando ([[nada-com-cara-de-padrao]]);
@@ -80,7 +80,7 @@ public final class Frota {
 		return GUARDADAS.computeIfAbsent(t.semente(), k -> {
 			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 			return sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), sinal != null ? sinal.reservas(t) : List.of(),
-					sinal != null ? sinal.pontosDeOnibus(t) : List.of());
+					sinal != null ? sinal.pontosDeOnibus(t) : List.of(), sinal != null ? sinal.bicicletarios(t) : List.of());
 		});
 	}
 
@@ -172,6 +172,19 @@ public final class Frota {
 				return Math.signum(q.lado()) == Math.signum(p.lado()) && Math.abs(q.estacao() - p.estacao()) < 8;
 			});
 			carros.add(onibus);
+		}
+		return carros;
+	}
+
+	/**
+	 * Os carros do trecho com as bicicletas presas nos bicicletários dele (Bicicletarios: cada uma ignora a reserva do
+	 * próprio bicicletário; os outros veículos já desviaram dele, pelas reservas).
+	 */
+	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade, List<double[]> reservas, List<Sinalizacao.Ponto> pontos,
+			List<Sinalizacao.Bicicletario> bicicletarios) {
+		List<Carro> carros = sortear(t, greide, desgaste, cidade, reservas, pontos);
+		if (!bicicletarios.isEmpty()) {
+			carros.addAll(Bicicletarios.doTrecho(t, greide, desgaste, cidade, bicicletarios, reservas, carros));
 		}
 		return carros;
 	}

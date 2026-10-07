@@ -48,7 +48,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * TIPO: semaforo (um poste), semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado),
  * semaforo_amassado, semaforo_estrutura (só a estrutura de ferro), semaforo_braco (com o braço sobre a rua),
  * cruzamento (o meio de um cruzamento com semáforo), faixa (a de pedestre), pare, pedestre, atencao,
- * atencao_rodovia, pare_rodovia, ponto_metropole (o abrigo) e ponto_vila (a placa).
+ * atencao_rodovia, pare_rodovia, ponto_metropole (o abrigo), ponto_vila (a placa), bicicletario (o das vilas) e
+ * bicicletario_torto (algum arco torto ou caído).
  * VISTA, em volta da peça: frente (na frente dela, olhando para ela: a placa e o semáforo olham para quem
  * chega; o abrigo, para a rua; a faixa, para fora do cruzamento), tras, esquerda, direita, diagonal (frente
  * e direita), diagonal_esquerda e cima (de cima, olhando para baixo).
@@ -100,6 +101,8 @@ final class ComandosRuas {
 			case "pare_rodovia" -> o.tipo() == Tipo.PARE && e.contains("rodovia");
 			case "ponto_metropole" -> o.tipo() == Tipo.PONTO_METROPOLE;
 			case "ponto_vila" -> o.tipo() == Tipo.PONTO_VILA;
+			case "bicicletario" -> o.tipo() == Tipo.BICICLETARIO;
+			case "bicicletario_torto" -> o.tipo() == Tipo.BICICLETARIO && !e.startsWith("inteiro");
 			default -> false;
 		};
 	}
@@ -154,6 +157,7 @@ final class ComandosRuas {
 			case SEMAFORO -> 3.0;
 			case FAIXA, CRUZAMENTO -> 0.0;
 			case PONTO_METROPOLE -> 1.5;
+			case BICICLETARIO -> 0.5;
 			default -> 2.0;
 		};
 		double camX = alvoX + para[0] * distancia;

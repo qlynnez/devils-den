@@ -1480,6 +1480,42 @@ def banco_do_ponto():
     return _ferrugem(img, rng, 0.7, ("#5E3A24", "#74462A", "#8A5530"))
 
 
+# O bicicletario das vilas (pedido do dono de 07/10/2026: "bicicletarios (estruturas de ferro) nas cidades
+# menores"): o cano de ferro pintado de grafite, desbotado, e a FERRUGEM em 3 graus cumulativos, como a dos
+# veiculos (o grau 2 tem a do 1, o 3 a do 2; do 2 em diante, escorrida), em 2 desenhos (a, b) que o blockstate
+# sorteia pela posicao. O modelo projeta a UV da posicao: a linha de baixo da textura e' o pe' do arco, onde a
+# agua para e a ferrugem e' mais forte.
+FERRUGEM_DO_BICICLETARIO = (0.18, 0.42, 0.68)       # a parte do cano tomada, em cada grau (a moto: 18, 41 e 66%)
+TINTA_DO_BICICLETARIO = ["#3A3D40", "#43464A", "#4C5054", "#565A5E"]
+
+
+def bicicletario_ferrugem(grau, desenho):
+    rng = np.random.default_rng(9450)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), TINTA_DO_BICICLETARIO)
+    # a tinta velha: desbotada e com pontos de sujeira
+    img = _envelhecer(img, rng, 0.03, 0.15)
+    # o desenho da ferrugem: os mesmos sorteios para os tres graus (o grau maior so' baixa o limite: cumulativa)
+    r = np.random.default_rng(9451 + "ab".index(desenho))
+    mancha = normalizar(0.55 * ruido(r, 4) + 0.30 * ruido(r, 8) + 0.15 * r.random((N, N)))
+    mancha = mancha + np.linspace(0.0, 0.18, N)[:, None]          # mais embaixo, nos pes
+    tons = paleta(normalizar(r.random((N, N))), ["#5A3420", "#6E4028", "#844E2E", "#9A5C34"])
+    escuro = paleta(normalizar(r.random((N, N))), ["#3E2416", "#4A2C1A"])
+    escorridos = [(int(r.integers(0, N)), int(r.integers(0, 10)), int(r.integers(3, 7))) for _ in range(6)]
+    limite = np.quantile(mancha, 1 - FERRUGEM_DO_BICICLETARIO[grau - 1])
+    ferro = mancha > limite
+    img[ferro] = tons[ferro]
+    if grau >= 2:
+        # escorrida: a ferrugem desce pelo cano a partir de uma mancha
+        for x, y0, comprido in escorridos[:3 if grau == 2 else 6]:
+            for y in range(y0, min(N, y0 + comprido)):
+                img[y, x] = img[y, x] * 0.45 + tons[y, x] * 0.55
+    if grau == 3:
+        # a ferrugem funda (a crosta escura) no meio das manchas maiores
+        fundo = mancha > np.quantile(mancha, 0.85)
+        img[fundo] = escuro[fundo]
+    return img
+
+
 def geradores_do_mobiliario():
     """As entradas (mod, nome, gerador) para a lista GERADORES."""
     m = "devilsden_ruinas"
@@ -1491,6 +1527,7 @@ def geradores_do_mobiliario():
               (m, "haste_de_placa", haste_de_placa), (m, "cobertura_do_ponto", cobertura_do_ponto),
               (m, "cobertura_do_ponto_furada", cobertura_do_ponto_furada), (m, "cobertura_do_ponto_borda", cobertura_do_ponto_borda),
               (m, "banco_do_ponto", banco_do_ponto)]
+    lista += [(m, f"bicicletario_ferrugem_{g}{d}", (lambda g=g, d=d: bicicletario_ferrugem(g, d))) for g in (1, 2, 3) for d in "ab"]
     lista += [(m, nome, (lambda img=img: img)) for nome, img in _texturas_das_placas()]
     return lista
 

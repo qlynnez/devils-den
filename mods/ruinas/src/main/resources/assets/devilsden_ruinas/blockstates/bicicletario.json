@@ -1,0 +1,760 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1a",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1b",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1b",
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=north,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1b",
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=north,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1b",
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=north,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2a",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2b",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2b",
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=north,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2b",
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=north,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2b",
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=north,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3a",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3b",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3b",
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=north,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3b",
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=north,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3a",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3b",
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=east,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1a",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1b",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=east,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=east,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=east,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2a",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2b",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=east,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=east,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=east,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3a",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3b",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=east,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=east,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3a",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3b",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=south,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1a",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1b",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=south,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=south,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=south,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2a",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2b",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=south,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=south,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=south,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3a",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3b",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=south,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=south,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3a",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3b",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=west,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1a",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_1b",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_1b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=west,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_1b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_1b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=west,ferrugem=1": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_1b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_1b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=west,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2a",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_2b",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_2b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=west,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_2b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_2b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=west,ferrugem=2": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_2b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_2b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=west,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3a",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_inteiro_3b",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_sem_travessa_3b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=torto,facing=west,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_frente_3b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_torto_tras_3b",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=caido,facing=west,ferrugem=3": [
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_3b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3a",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/bicicletario_caido_girado_3b",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

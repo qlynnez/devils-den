@@ -210,7 +210,7 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     dele. FILTRO: qualquer, rodovia, rua, avenida, estacionamento, posto; o tipo (hatch, seda, picape, van,
     picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto, basculante,
     bombeiro, moto, bicicleta), escolar, giroflex, duas_rodas, na_frente (o veículo na frente do prédio
-    dele); a pose dos de quatro rodas (capotado, de_lado, na_diagonal, virado, no_talude, no_corte,
+    dele), bicicletario (a bicicleta presa num bicicletário da vila); a pose dos de quatro rodas (capotado, de_lado, na_diagonal, virado, no_talude, no_corte,
     na_areia); fila, batido, torto_na_subida, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro,
     inclinado, laje; os amassados (amassado, frente_pesada, traseira_pesada, engavetado, teto_amassado,
     lado_amassado, raspado, e "zona.forma", como frente.2: o argumento é uma palavra, o "=" não passa).
@@ -220,14 +220,15 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - Os comandos do mobiliário das ruas (desde o ajuste do M4a, em ComandosRuas; ver [[08-cidades-e-estradas]]):
   - `/dd mobiliario RAIO NOME`: o mobiliário a até RAIO blocos, pela conta (sem gerar terreno), em
     `saida/NOME/mobiliario.json`: quantas peças de cada tipo (semáforo, cruzamento, faixa, pare,
-    pedestre, atencao, ponto_metropole, ponto_vila), como está cada uma (por estado), quantos blocos
+    pedestre, atencao, ponto_metropole, ponto_vila, bicicletario), como está cada uma (por estado), quantos blocos
     planejados, quantas colunas pintadas e se a PARE vai com a palavra. A conta acha também o que ainda
     não foi construído (o mobiliário só nasce no chunk gerado depois do mod);
   - `/dd ir_rua TIPO INDICE VISTA DIST ALT`: a câmera a DIST blocos da peça de número INDICE (da mais
     perto à mais longe) do TIPO, ALT blocos acima do pé dela, olhando para ela. TIPO: semaforo,
     semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado), semaforo_amassado,
     semaforo_estrutura, semaforo_braco, cruzamento (o meio de um cruzamento com semáforo), faixa, pare,
-    pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole e ponto_vila. VISTA: frente (a
+    pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole, ponto_vila, bicicletario e
+    bicicletario_torto (algum arco torto ou caído). VISTA: frente (a
     placa e o semáforo olham para quem chega; o abrigo, para a rua; a faixa, para fora do cruzamento),
     tras, esquerda, direita, diagonal, diagonal_esquerda e cima. Procura a até 1.500 blocos e, se não
     achar o bastante, a até 4.000;

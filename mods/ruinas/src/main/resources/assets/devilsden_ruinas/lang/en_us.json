@@ -66,5 +66,6 @@
   "block.devilsden_ruinas.placa_atencao": "Warning Sign",
   "block.devilsden_ruinas.placa_onibus": "Bus Stop Sign",
   "block.devilsden_ruinas.cobertura_do_ponto": "Bus Shelter Roof",
-  "block.devilsden_ruinas.banco_do_ponto": "Bus Shelter Bench"
+  "block.devilsden_ruinas.banco_do_ponto": "Bus Shelter Bench",
+  "block.devilsden_ruinas.bicicletario": "Bike Rack"
 }

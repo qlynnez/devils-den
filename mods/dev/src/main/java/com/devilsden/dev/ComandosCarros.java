@@ -14,6 +14,7 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import com.devilsden.carros.Amassado;
+import com.devilsden.carros.Bicicletarios;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
 import com.devilsden.carros.NaFrente;
@@ -46,7 +47,8 @@ import net.minecraft.server.level.ServerPlayer;
  * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), o tipo (hatch,
  * seda, picape, van, picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto,
  * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, na_frente (o veículo
- * na frente do prédio dele: a viatura na delegacia...); as poses dos de quatro rodas (capotado, de_lado,
+ * na frente do prédio dele: a viatura na delegacia...), bicicletario (a bicicleta presa num bicicletário da vila,
+ * encostada no arco); as poses dos de quatro rodas (capotado, de_lado,
  * na_diagonal, virado, no_talude, no_corte, na_areia); fila (no engarrafamento), batido (torto na pista), aro
  * (sem os pneus), sem_rodas, porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro,
  * inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco);
@@ -145,6 +147,7 @@ final class ComandosCarros {
 			case "avenida" -> a.trecho() != null && a.trecho().via() == Povoados.Via.AVENIDA;
 			case "estacionamento" -> a.predio() != null && !a.naFrente() && a.predio().tipo() != Predio.Tipo.POSTO;
 			case "na_frente" -> a.naFrente();
+			case "bicicletario" -> Bicicletarios.presa(c);
 			case "posto" -> a.predio() != null && !a.naFrente() && a.predio().tipo() == Predio.Tipo.POSTO;
 			// as poses de quem virou: só os de quatro rodas (a moto e a bicicleta ficam sempre deitadas ou no descanso)
 			case "capotado" -> c.capotado() && !c.tipo().categoria.duasRodas();

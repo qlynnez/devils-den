@@ -5,6 +5,7 @@ import java.util.List;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
+import com.devilsden.ruinas.bloco.Bicicletario;
 import com.devilsden.ruinas.bloco.Bomba;
 import com.devilsden.ruinas.bloco.Cobertura;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
@@ -66,6 +67,9 @@ import net.minecraft.world.level.material.MapColor;
  * asfalto do bioma pintado), o SEMÁFORO apagado (a cabeça; o poste e o braço são o POSTE), o POSTE TORTO
  * e o POSTE CAÍDO (no chão), as PLACAS de PARE (sem palavra; a escrita fica à parte, para o dono
  * escolher), de PEDESTRES, de ATENÇÃO e de ÔNIBUS, e a COBERTURA e o BANCO do ponto de ônibus.
+ *
+ * O BICICLETÁRIO das vilas (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades
+ * menores"): o arco de ferro em U invertido, inteiro, torto ou caído, com a ferrugem de 1 a 3.
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -161,6 +165,7 @@ public final class BlocosRuinas {
 	public static final Block PLACA_ONIBUS = registrar("placa_onibus", placa(MapColor.COLOR_BLUE));
 	public static final Block COBERTURA_DO_PONTO = registrar("cobertura_do_ponto", new Cobertura(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block BANCO_DO_PONTO = registrar("banco_do_ponto", new Banco(metal().strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block BICICLETARIO = registrar("bicicletario", new Bicicletario(metal().strength(2.0F, 6.0F).noOcclusion()));
 
 	private BlocosRuinas() {
 	}
@@ -252,7 +257,7 @@ public final class BlocosRuinas {
 				LETREIRO_DELEGACIA, LETREIRO_ESCOLA, LETREIRO_BOMBEIROS, LETREIRO_LOJA, TOLDO_VERMELHO, TOLDO_VERDE, TOLDO_AZUL,
 				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA,
 				FAIXA_DE_PEDESTRE, SEMAFORO, POSTE_TORTO, POSTE_CAIDO, PLACA_PARE, PLACA_PARE_ESCRITA, PLACA_PEDESTRE, PLACA_ATENCAO,
-				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO);
+				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO, BICICLETARIO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 
