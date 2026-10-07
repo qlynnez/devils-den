@@ -52,7 +52,7 @@ import net.minecraft.server.level.ServerPlayer;
  * inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco);
  * os amassados: amassado (qualquer zona), frente_pesada, traseira_pesada, engavetado (o da fila que bateu),
  * teto_amassado, lado_amassado, raspado, e "zona.forma" (frente.2: a frente na forma 2; Amassado; o argumento é
- * uma palavra, o "=" não passa).
+ * uma palavra, o "=" não passa). Vários juntos com "+": onibus+porta (o ônibus de porta aberta).
  * VISTA, em volta do carro: frente, tras, esquerda, direita, diagonal (frente e esquerda), diagonal_direita,
  * diagonal_tras (trás e direita), cima (de cima, olhando para baixo) e aberta (do lado da porta aberta, ou
  * por trás, se é o porta-malas).
@@ -137,6 +137,15 @@ final class ComandosCarros {
 	}
 
 	private static boolean passa(Achado a, String filtro) {
+		// "onibus+porta": todos os filtros juntos (o argumento do comando é uma palavra)
+		if (filtro.contains("+")) {
+			for (String f : filtro.split("\\+")) {
+				if (!passa(a, f)) {
+					return false;
+				}
+			}
+			return true;
+		}
 		Carro c = a.carro();
 		return switch (filtro) {
 			case "qualquer" -> true;
