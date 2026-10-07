@@ -69,6 +69,8 @@ public final class Rodovias {
 	/** A malha ferroviária (M4A1a) e o perfil dos trilhos: leem os povoados, as rodovias e o greide; ninguém daqui os lê. */
 	private final Ferrovias ferrovias;
 	private final PerfilDoTrilho perfilDoTrilho;
+	/** A ferrovia do lado do chão (M4A1a, rodada 2): as obras e o estrago de cada trilho, as passagens de cada rodovia. */
+	private final FerroviaNoChao ferroviaNoChao;
 	/** O piso (o bioma) em (x, z), pela fonte de biomas: decide os estilos dos prédios. */
 	private final PisoEm pisoEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
@@ -122,6 +124,7 @@ public final class Rodovias {
 		this.desgaste = new Desgaste(povoados);
 		this.ferrovias = new Ferrovias(povoados, (x, z) -> this.greide.chaoEm(x, z), vulcoes);
 		this.perfilDoTrilho = new PerfilDoTrilho(this.greide, povoados, this.ferrovias);
+		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, this.ferrovias::trilhosPerto, this.perfilDoTrilho);
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -170,6 +173,11 @@ public final class Rodovias {
 	/** O perfil dos trilhos deste mundo (M4A1a): a altura do lastro, as obras e as passagens. */
 	public PerfilDoTrilho perfilDoTrilho() {
 		return this.perfilDoTrilho;
+	}
+
+	/** A ferrovia do lado do chão (M4A1a, rodada 2): o que o chunk constrói e o que os postes, as plantas e os carros desviam. */
+	public FerroviaNoChao ferroviaNoChao() {
+		return this.ferroviaNoChao;
 	}
 
 	public Greide greide() {
@@ -295,7 +303,8 @@ public final class Rodovias {
 		return this.ruinas.computeIfAbsent(ruina.semente(), chave -> {
 			int r = ruina.raio() + 32;
 			List<Trecho> rodovias = this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0);
-			return PlantaDaRuina.de(ruina, this.povoados, this.greide, rodovias, this.pisoEm.em(ruina.x(), ruina.z()).estilos);
+			return PlantaDaRuina.de(ruina, this.povoados, this.greide, rodovias, this.pisoEm.em(ruina.x(), ruina.z()).estilos,
+					this.ferroviaNoChao.fonteDeTrilhos());
 		});
 	}
 
@@ -321,8 +330,12 @@ public final class Rodovias {
 		if (this.sinaisDasRodovias.size() > SINAIS) {
 			this.sinaisDasRodovias.clear();
 		}
-		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(),
-				chave -> Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios()));
+		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(), chave -> {
+			// as placas longe das passagens, e as reservas da cancela junto das do mobiliário (M4A1a: só geometria)
+			PassagensDaRodovia p = this.ferroviaNoChao.passagens(rodovia);
+			return Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios(), p.evitar(),
+					p.reservas());
+		});
 	}
 
 	/**
@@ -371,7 +384,8 @@ public final class Rodovias {
 
 	/** A planta da rodovia (os postos da beira dela), feita uma vez e guardada. */
 	public PlantaDaRodovia plantaDaRodovia(Trecho rodovia) {
-		return this.postos.computeIfAbsent(rodovia.semente(), chave -> PlantaDaRodovia.de(rodovia, this.povoados, this.greide, this.desgaste));
+		return this.postos.computeIfAbsent(rodovia.semente(),
+				chave -> PlantaDaRodovia.de(rodovia, this.povoados, this.greide, this.desgaste, this.ferroviaNoChao.fonteDeTrilhos()));
 	}
 
 	/**

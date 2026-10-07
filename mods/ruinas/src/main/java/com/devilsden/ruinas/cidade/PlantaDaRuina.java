@@ -7,7 +7,9 @@ import java.util.List;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.CorredorDoTrilho;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.PerfilDoTrilho;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -15,7 +17,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 /**
  * Uma RUÍNA solta no meio do nada (M3b): 1 a 3 prédios bem destruídos (estado de 0,1 a 0,5) e 1 ou 2
  * explosões que espalham entulho em volta, "pedaços destruídos que o jogador nem reconhece" (pedido
- * do dono). Cada prédio fica na altura do chão do seu centro. Nenhum encosta numa rodovia.
+ * do dono). Cada prédio fica na altura do chão do seu centro. Nenhum encosta numa rodovia, nem (desde o M4A1a) no corredor
+ * de um trilho (CorredorDoTrilho).
  *
  * Desde o M3c2, 18% dos lugares de ruína têm, em vez disso, um ESTABELECIMENTO SOLTO (pedido do dono:
  * lojas de conveniência, postos, shoppings inteiros, hospitais, delegacias, mercados e escolas
@@ -31,6 +34,8 @@ public final class PlantaDaRuina implements Planta {
 	private final Povoado ruina;
 	private final List<Predio> predios = new ArrayList<>();
 	private final List<Explosao> explosoes = new ArrayList<>();
+	/** Os trilhos (o corredor deles: nenhum prédio nele); null sem a ferrovia. */
+	private PerfilDoTrilho.FonteDeTrilhos trilhos;
 
 	private PlantaDaRuina(Povoado ruina) {
 		this.ruina = ruina;
@@ -51,7 +56,14 @@ public final class PlantaDaRuina implements Planta {
 	}
 
 	public static PlantaDaRuina de(Povoado ruina, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos) {
+		return de(ruina, povoados, greide, rodovias, pesos, null);
+	}
+
+	/** Com a ferrovia (M4A1a): nenhum prédio encosta no corredor de um trilho (CorredorDoTrilho). */
+	public static PlantaDaRuina de(Povoado ruina, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos,
+			PerfilDoTrilho.FonteDeTrilhos trilhos) {
 		PlantaDaRuina planta = new PlantaDaRuina(ruina);
+		planta.trilhos = trilhos;
 		long sr = ruina.semente();
 		List<int[]> perto = PlantaDaVila.indicesPerto(rodovias, ruina.x(), ruina.z(), ruina.raio() + 40);
 		if (povoados.dado(sr, 9, 401) < SOLTO) {
@@ -117,7 +129,7 @@ public final class PlantaDaRuina implements Planta {
 		int x0 = this.ruina.x() - lx / 2;
 		int z0 = this.ruina.z() - lz / 2;
 		int[] r = {x0, z0, x0 + lx - 1, z0 + lz - 1};
-		if (!PlantaDaVila.longeDasRodovias(r, rodovias, perto, 7.5)) {
+		if (!PlantaDaVila.longeDasRodovias(r, rodovias, perto, 7.5) || !CorredorDoTrilho.longe(r, this.trilhos)) {
 			return null;
 		}
 		int piso = greide.chaoEm(this.ruina.x(), this.ruina.z());
@@ -137,6 +149,9 @@ public final class PlantaDaRuina implements Planta {
 			if (p.encosta(x0, z0, x1, z1, 2)) {
 				return false;
 			}
+		}
+		if (!CorredorDoTrilho.longe(new int[] {x0, z0, x1, z1}, this.trilhos)) {
+			return false;
 		}
 		double mx = (x0 + x1 + 1) / 2.0;
 		double mz = (z0 + z1 + 1) / 2.0;

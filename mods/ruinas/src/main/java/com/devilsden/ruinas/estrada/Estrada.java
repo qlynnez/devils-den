@@ -59,6 +59,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * larguras de cada via estão em Povoados.Via.
  * Antes das estradas, na metrópole, o chão aplainado (Terraplenagem, M3c3); a rodovia que chega nela
  * termina na primeira rua (Rodovias.faixaConstruida). Depois das estradas, o mesmo chunk recebe os
+ * trilhos (Trilhos, M4A1a: a via, as obras e a passagem de nível; antes dos postes, que pulam o trilho), os
  * prédios das vilas e das ruínas (Construcao) e o mobiliário das ruas (Sinalizacao, Mobiliario: os
  * semáforos, as faixas de pedestre, as placas e os pontos de ônibus).
  */
@@ -116,18 +117,22 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// na metrópole, antes de tudo, o chão aplainado (M3c3)
 		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
 		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
-		if (!trechos.isEmpty()) {
-			Coluna[] colunas = colunas(rodovias, trechos, x0, z0);
+		Coluna[] colunas = trechos.isEmpty() ? null : colunas(rodovias, trechos, x0, z0);
+		if (colunas != null) {
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
 					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i]);
 					fez = true;
 				}
 			}
-			if (fez) {
-				postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
-			}
 		}
+		// os trilhos (M4A1a, plano §3.5): depois das rodovias (a passagem de nível lê a pista e põe a cancela), antes dos postes
+		// (que pulam o trilho e as reservas da cancela), dos prédios, do mobiliário e dos carros
+		boolean trilhos = Trilhos.construir(level, x0, z0, rodovias, colunas);
+		if (colunas != null && fez) {
+			postes(level, rodovias, x0, z0, trechos, colunas);
+		}
+		fez |= trilhos;
 		// depois das estradas, os prédios das vilas e das ruínas, o mobiliário das ruas e o que os outros mods pediram (os carros)
 		fez = Construcao.construir(level, x0, z0, rodovias) || fez;
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
@@ -322,8 +327,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		}
 	}
 
-	/** O lado da estrada: rampa de 45° descendo do aterro, ou subindo do corte até o morro. */
-	private static void talude(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, int chao, boolean ponte,
+	/** O lado da estrada: rampa de 45° descendo do aterro, ou subindo do corte até o morro (o do trilho também: Trilhos). */
+	static void talude(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, int chao, boolean ponte,
 			int distancia, Piso piso) {
 		if (chao < h) {
 			// ao lado de uma ponte, sem rampa: viraria um morro de terra
@@ -362,9 +367,12 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * for firme e na altura da pista. O batido força a base (07/10/2026): a laje da calçada debaixo dele vira concreto
 	 * (a sapata, como a do semáforo), e ele existe até onde a laje recusaria o poste.
 	 */
-	private static void postes(WorldGenLevel level, Desgaste d, int x0, int z0, List<Trecho> trechos, Coluna[] colunas) {
+	private static void postes(WorldGenLevel level, Rodovias rodovias, int x0, int z0, List<Trecho> trechos, Coluna[] colunas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		Desgaste d = rodovias.desgaste();
 		for (Trecho t : trechos) {
+			// os postes pulam o trilho e a cancela (M4A1a: PassagensDaRodovia.apagaPoste; só geometria)
+			PassagensDaRodovia ferrovia = t.rua() ? null : rodovias.ferroviaNoChao().passagens(t);
 			double menor = Double.MAX_VALUE;
 			double maior = -Double.MAX_VALUE;
 			for (Coluna c : colunas) {
@@ -383,7 +391,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 					continue;
 				}
 				Coluna c = colunas[(bz - z0) * 16 + (bx - x0)];
-				if (c == null || c.trecho() != t) {
+				if (c == null || c.trecho() != t || ferrovia != null && ferrovia.apagaPoste(p)) {
 					continue;
 				}
 				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista
@@ -549,11 +557,15 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		return Piso.de(level.getBiome(pos)).aterro;
 	}
 
-	/** O que a estrada (e o mobiliário das ruas) pôs em pé: não é chão, e o corte não tira. */
+	/**
+	 * O que a estrada (e o mobiliário das ruas) pôs em pé: não é chão, e o corte não tira. Desde o M4A1a, também o mastro da
+	 * passagem de nível (a cancela, o sinal e a cruz; a placa de aviso é uma Placa).
+	 */
 	private static boolean daEstrada(BlockState s) {
 		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA) || s.is(BlocosRuinas.SEMAFORO) || s.is(BlocosRuinas.POSTE_TORTO)
 				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
-				|| s.is(BlocosRuinas.BANCO_DO_PONTO);
+				|| s.is(BlocosRuinas.BANCO_DO_PONTO) || s.is(BlocosRuinas.CANCELA) || s.is(BlocosRuinas.SINAL_DA_FERROVIA)
+				|| s.is(BlocosRuinas.CRUZ_DA_FERROVIA);
 	}
 
 	private static void colocar(WorldGenLevel level, BlockPos pos, Block bloco) {
