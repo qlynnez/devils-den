@@ -2,6 +2,7 @@ package com.devilsden.carros.bloco;
 
 import com.devilsden.carros.BlocosCarros;
 import com.devilsden.carros.Carro;
+import com.devilsden.carros.Mecanismo;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 
@@ -17,7 +18,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * A ficha do carro, guardada no bloco do meio dele (o BlocoCarro): o tipo, onde fica o meio do carro em
  * relação ao bloco, o rumo, a inclinação e como ele está (a cor, a ferrugem, os vidros, as rodas, as
  * portas, a pose, os amassados, os acessórios). O cliente recebe a ficha com o chunk e desenha o carro
- * (CarroRenderer). A ficha antiga, sem os campos novos, fica com o carro inteiro e de uma cor só.
+ * (CarroRenderer). A ficha antiga, sem os campos novos, fica com o carro inteiro e de uma cor só. Os trens e as máquinas
+ * (M4A1b) guardam também as peças que se mexem (Mecanismo: os truques, a porta que corre, o garfo, a lança), na tag
+ * "mecanismo"; sem ela, o repouso.
  */
 public class CarroBlockEntity extends BlockEntity {
 	private TipoDeCarro tipo = TipoDeCarro.HATCH;
@@ -37,13 +40,20 @@ public class CarroBlockEntity extends BlockEntity {
 	private int cor2 = -1;
 	private int amassado;
 	private int extras;
+	private Mecanismo mecanismo = Mecanismo.REPOUSO;
 
 	public CarroBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosCarros.TIPO_CARRO, pos, estado);
 	}
 
-	/** Copia a ficha do carro (na geração do mundo). */
+	/** Copia a ficha do carro (na geração do mundo), com as peças no repouso. */
 	public void guardar(Carro c) {
+		this.guardar(c, Mecanismo.REPOUSO);
+	}
+
+	/** Copia a ficha do veículo e as peças que se mexem (os trens e as máquinas: M4A1b). */
+	public void guardar(Carro c, Mecanismo m) {
+		this.mecanismo = m == null ? Mecanismo.REPOUSO : m;
 		this.tipo = c.tipo();
 		this.dx = (float) (c.x() - this.worldPosition.getX());
 		this.dy = (float) (c.chao() - this.worldPosition.getY());
@@ -84,6 +94,16 @@ public class CarroBlockEntity extends BlockEntity {
 		tag.putInt("cor2", this.cor2);
 		tag.putInt("amassado", this.amassado);
 		tag.putInt("extras", this.extras);
+		if (!this.mecanismo.repouso()) {
+			CompoundTag m = new CompoundTag();
+			m.putFloat("truque0", this.mecanismo.giroTruque0());
+			m.putFloat("truque1", this.mecanismo.giroTruque1());
+			m.putByte("soltos", (byte) this.mecanismo.soltos());
+			m.putFloat("corrida", this.mecanismo.corrida());
+			m.putFloat("garfo", this.mecanismo.garfo());
+			m.putFloat("lanca", this.mecanismo.lanca());
+			tag.put("mecanismo", m);
+		}
 	}
 
 	@Override
@@ -112,6 +132,13 @@ public class CarroBlockEntity extends BlockEntity {
 		this.cor2 = tag.contains("cor2") ? tag.getInt("cor2") : -1;
 		this.amassado = tag.getInt("amassado");
 		this.extras = tag.getInt("extras");
+		if (tag.contains("mecanismo")) {
+			CompoundTag m = tag.getCompound("mecanismo");
+			this.mecanismo = new Mecanismo(m.getFloat("truque0"), m.getFloat("truque1"), m.getByte("soltos"), m.contains("corrida") ? m.getFloat("corrida") : 1,
+					m.getFloat("garfo"), m.getFloat("lanca"));
+		} else {
+			this.mecanismo = Mecanismo.REPOUSO;
+		}
 	}
 
 	@Override
@@ -204,6 +231,11 @@ public class CarroBlockEntity extends BlockEntity {
 	/** Os acessórios (um bit por grupo extra_* do modelo). */
 	public int extras() {
 		return this.extras;
+	}
+
+	/** As peças que se mexem (os truques, a porta que corre, o garfo, a lança: M4A1b). */
+	public Mecanismo mecanismo() {
+		return this.mecanismo;
 	}
 
 	/** De rodas para cima (a rolagem perto de 180). */

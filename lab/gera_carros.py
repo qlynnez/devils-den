@@ -730,7 +730,66 @@ MATERIAIS_FIXOS = {
     "tampo_tanque": _tampo_tanque,
     "radiador": _radiador,
     "estrutura": _estrutura,
+    # a carga da gôndola (M4A1b): o minério de ferro, do vermelho-ferrugem ao quase preto, em grãos
+    "minerio": lambda det, reg, rng, face: _minerio(det, reg, rng),
 }
+
+
+def _minerio(det, reg, rng):
+    h, w = _bloco(det, reg, (92, 56, 42), 26, rng)
+    u0, v0, u1, v1 = reg
+    graos = rng.random((h, w)) < 0.22
+    det[v0:v1, u0:u1, :3][graos] = (np.array((52, 36, 30)) + (rng.random((int(graos.sum()), 3)) - 0.5) * 14).clip(0, 255).astype(np.uint8)
+
+
+def _chapa(base, det, ferr, reg, material, vidro, rng, face):
+    """As chapas dos trens e dos contêineres (M4A1b): a pintura comum (que tinge com a cor do veículo) e, por cima, o
+    desenho da chapa, sem palavra nem marca:
+    - "juntas:N": a junta das chapas a cada N px, ao longo do comprimento (nos lados e no teto) ou da largura (nas
+      testas): a linha escura e o fio claro do lado (as portas de inspeção do capô, as chapas do teto);
+    - "ondulado": a chapa ondulada do contêiner (a onda de 4 px em pé nos lados e nas testas, deitada no teto);
+    - "porta_conteiner": a folha da porta do contêiner, com as duas barras da tranca e as dobradiças (nos detalhes).
+    Os outros materiais não passam por aqui: a cara dos carros não muda."""
+    pintar_face(base, det, ferr, reg, "pintura", vidro, rng, face)
+    u0, v0, u1, v1 = reg
+    w, h = u1 - u0, v1 - v0
+    if w <= 0 or h <= 0:
+        return
+    alvo = base[v0:v1, u0:u1, :3]
+    em_pe = face in ("l", "o", "n", "s")
+    if material.startswith("juntas:"):
+        n = max(2, int(material.split(":")[1]))
+        # nos lados e nas testas a junta fica em pé (colunas); no teto e no fundo, atravessada (linhas)
+        if em_pe:
+            for x in range(n - 1, w - 1, n):
+                alvo[:, x] = (alvo[:, x] * 0.74).astype(np.uint8)
+                alvo[:, x + 1] = np.minimum(255, alvo[:, x + 1] * 1.06).astype(np.uint8)
+        else:
+            for y in range(n - 1, h - 1, n):
+                alvo[y, :] = (alvo[y, :] * 0.74).astype(np.uint8)
+                alvo[y + 1, :] = np.minimum(255, alvo[y + 1, :] * 1.06).astype(np.uint8)
+        return
+    if material == "ondulado":
+        onda = np.array([1.07, 1.0, 0.84, 0.93])
+        if em_pe:
+            fator = onda[np.arange(w) % 4][None, :]
+        else:
+            fator = onda[np.arange(h) % 4][:, None]
+        alvo[...] = np.clip(alvo * fator[..., None], 0, 255).astype(np.uint8)
+        return
+    if material == "porta_conteiner" and face in ("n", "s"):
+        # as duas barras da tranca (de cima a baixo) e as quatro dobradiças da beira de fora, no aço escuro
+        for x in (u0 + w // 3, u0 + (2 * w) // 3):
+            det[v0 + 1:v1 - 1, x, :3] = (74, 72, 68)
+            det[v0 + 1:v1 - 1, x, 3] = 255
+            # a manopla da tranca, na altura da mão
+            ym = v0 + (h * 3) // 5
+            det[ym:ym + 1, max(u0, x - 2):x + 1, :3] = (60, 58, 54)
+            det[ym:ym + 1, max(u0, x - 2):x + 1, 3] = 255
+        for y in (v0 + 3, v0 + h // 3, v0 + (2 * h) // 3, v1 - 4):
+            for x in (u0, u1 - 2):
+                det[y:y + 2, x:x + 2, :3] = (62, 60, 56)
+                det[y:y + 2, x:x + 2, 3] = 255
 
 
 def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
@@ -746,6 +805,10 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
         return
     w, h = u1 - u0, v1 - v0
     if material == "nada":
+        return
+    if material.startswith("juntas:") or material in ("ondulado", "porta_conteiner"):
+        # as chapas dos trens (M4A1b): a pintura com as juntas, a ondulação do contêiner ou as barras da porta dele
+        _chapa(base, det, ferr, reg, material, vidro, rng, face)
         return
     if material == "pintura2":
         # a segunda cor (o teto do ônibus, o baú do caminhão, a faixa): igual à pintura, mas na textura
@@ -1030,8 +1093,20 @@ def main():
             salvar(m.pintura2, caminho2)
         elif os.path.exists(caminho2):
             os.remove(caminho2)
-        for vid in VIDROS:
-            salvar(det[vid], os.path.join(TEXTURAS, f"{nome}_detalhes_{vid}.png"))
+        if getattr(m, "detalhe_unico", False):
+            # o tipo sem vidro (os vagões, o contêiner, a empilhadeira: M4A1b): os três detalhes são iguais, e o jogo usa o
+            # "inteiro" nos três (ModelosDosCarros: sem o _trincado, os três apontam para o mesmo PNG); 2 texturas a menos
+            # (as marcas dos amassados sorteiam o metal de cada camada à parte: o "inteiro" serve aos três)
+            if any(f.split("+")[0] == "vidro" for c in m.cubos for f in c["faces"].values()):
+                raise ValueError(f"{nome}: detalhe_unico, mas o modelo tem vidro")
+            salvar(det["inteiro"], os.path.join(TEXTURAS, f"{nome}_detalhes_inteiro.png"))
+            for vid in VIDROS[1:]:
+                velho = os.path.join(TEXTURAS, f"{nome}_detalhes_{vid}.png")
+                if os.path.exists(velho):
+                    os.remove(velho)
+        else:
+            for vid in VIDROS:
+                salvar(det[vid], os.path.join(TEXTURAS, f"{nome}_detalhes_{vid}.png"))
         for k in range(3):
             salvar(ferr[k], os.path.join(TEXTURAS, f"{nome}_ferrugem_{k + 1}.png"))
         # a previa do Blockbench: a pintura num vermelho desbotado, os detalhes e a ferrugem media

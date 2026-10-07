@@ -356,7 +356,9 @@ class CarrosTest {
 				gi |= Math.abs(v.getAsFloat()) > 1e-4;
 			}
 		}
-		boolean ac = acessorio || nome.startsWith("extra_");
+		// os engates dos trens (M4A1b) também ficam fora do comprimento: o passo, de engate a engate, é outra medida
+		// (TipoDeCarro.passo; o TrensTest confere)
+		boolean ac = acessorio || nome.startsWith("extra_") || nome.equals("engates");
 		if (gi) {
 			girados.add(nome);
 		}

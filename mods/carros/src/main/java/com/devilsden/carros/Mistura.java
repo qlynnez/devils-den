@@ -35,8 +35,15 @@ public final class Mistura {
 	private Mistura() {
 	}
 
-	/** O peso do tipo no lugar (em mil). */
+	/**
+	 * O peso do tipo no lugar (em mil). Os tipos dos trilhos e do pátio (M4A1b: Categoria.daRua) não aparecem na rua: peso 0
+	 * (⚑ e a tabela, que só tem as linhas dos de rua, não é lida com o ordinal deles: o tipo novo no fim do enum dava
+	 * ArrayIndexOutOfBounds; a crítica do M4A1, 2.8).
+	 */
 	public static int peso(TipoDeCarro t, Lugar l) {
+		if (!t.categoria.daRua()) {
+			return 0;
+		}
 		return PESOS[t.ordinal()][l.ordinal()];
 	}
 

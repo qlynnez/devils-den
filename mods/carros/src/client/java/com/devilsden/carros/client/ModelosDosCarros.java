@@ -43,7 +43,9 @@ public final class ModelosDosCarros implements SimpleSynchronousResourceReloadLi
 			try (Reader leitor = recurso.get().openAsReader()) {
 				// a pintura 2 só existe nos tipos de duas cores (o gerador não a escreve nos outros)
 				boolean temPintura2 = recursos.getResource(DevilsDenCarros.id("textures/carro/" + tipo.nome() + "_pintura2.png")).isPresent();
-				MODELOS.put(tipo, ModeloDoCarro.ler(JsonParser.parseReader(leitor).getAsJsonObject(), tipo, temPintura2));
+				// o tipo sem vidro (M4A1b) não tem os detalhes do vidro trincado nem do sem: os três usam o do inteiro
+				boolean detalheUnico = recursos.getResource(DevilsDenCarros.id("textures/carro/" + tipo.nome() + "_detalhes_trincado.png")).isEmpty();
+				MODELOS.put(tipo, ModeloDoCarro.ler(JsonParser.parseReader(leitor).getAsJsonObject(), tipo, temPintura2, detalheUnico));
 			} catch (Exception e) {
 				DevilsDenCarros.LOGGER.error("[{}] não deu para ler o modelo {}", DevilsDenCarros.MOD_ID, id, e);
 			}

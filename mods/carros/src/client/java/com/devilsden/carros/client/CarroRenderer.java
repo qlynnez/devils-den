@@ -1,11 +1,13 @@
 package com.devilsden.carros.client;
 
+import com.devilsden.carros.Mecanismo;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -24,6 +26,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
  * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu. A porta do
  * ônibus não gira: as duas folhas dela dobram para dentro (TipoDeCarro.portasDobraveis).
  * É desenhado mesmo fora da tela do bloco do meio (o veículo passa dos limites do bloco) e até 128 blocos.
+ * Os trens e as máquinas (M4A1b): as peças do Mecanismo da ficha, sempre a partir da pose do arquivo (as partes são do
+ * modelo, comuns a todos os veículos do tipo): os truques giram em volta do pivô e o que falta some (e os dois somem sem as
+ * rodas); a porta que corre (TipoDeCarro.corre) anda para trás em vez de girar; o garfo sobe; a lança sobe e a garra gira o
+ * contrário (fica de nível).
  */
 public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 	public CarroRenderer(BlockEntityRendererProvider.Context contexto) {
@@ -100,6 +106,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		float malas = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
 		m.portaMalas.xRot = be.tipo().tampaDeLado ? 0 : malas;
 		m.portaMalas.yRot = be.tipo().tampaDeLado ? malas : 0;
+		mecanismo(m, be, esquerdaTravada, direitaEmbaixo);
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
 		float g = ((cor >> 8) & 255) / 255.0F;
@@ -118,6 +125,49 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 					1, 1);
 		}
 		pose.popPose();
+	}
+
+	/**
+	 * As peças que se mexem dos trens e das máquinas (M4A1b). No modelo, o X e o Y são trocados: subir o garfo é o y do
+	 * modelo descer; a lança sobe com o xRot do modelo negativo (lição o-modelo-invertido-inverte-a-rotacao). Os sentidos de
+	 * cada número estão no Mecanismo (o giro positivo do truque leva a ponta da frente dele para a direita do veículo); o
+	 * TrensTest confere a conta.
+	 */
+	private static void mecanismo(ModeloDoCarro m, CarroBlockEntity be, boolean esquerdaTravada, boolean direitaEmbaixo) {
+		Mecanismo mec = be.mecanismo();
+		for (int k = 0; k < 2; k++) {
+			ModelPart t = m.truques[k];
+			if (t != null) {
+				t.resetPose();
+				t.visible = !mec.solto(k) && be.rodas() != 2;
+				t.yRot = (float) Math.toRadians(mec.giro(k));
+			}
+		}
+		int corre = be.tipo().corre;
+		if (corre > 0) {
+			// a porta do vagão fechado não gira: corre para trás (+z, que o modelo não troca), o tanto da corrida
+			m.portaEsquerda.resetPose();
+			m.portaDireita.resetPose();
+			if (be.portaAberta() == 0 && !esquerdaTravada) {
+				m.portaEsquerda.z += corre * mec.corrida();
+			}
+			if (be.portaAberta() == 1 && !direitaEmbaixo) {
+				m.portaDireita.z += corre * mec.corrida();
+			}
+		}
+		if (m.garfo != null) {
+			m.garfo.resetPose();
+			m.garfo.y -= mec.garfo();
+		}
+		if (m.lanca != null) {
+			float sobe = (float) Math.toRadians(mec.lanca());
+			m.lanca.resetPose();
+			m.lanca.xRot -= sobe;
+			if (m.spreader != null) {
+				m.spreader.resetPose();
+				m.spreader.xRot += sobe;
+			}
+		}
 	}
 
 	@Override

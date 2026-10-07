@@ -9,10 +9,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -66,22 +68,43 @@ public class ParteDoCarro extends Block {
 	}
 
 	/**
-	 * O bloco do meio do veículo a que este pedaço pertence (perto: até o alcance do maior, o ônibus, e 4 camadas
-	 * acima ou abaixo, o tombado no barranco), ou null.
+	 * O bloco do meio do veículo a que este pedaço pertence, ou null. Procura nos blocos com ficha (block entities) dos
+	 * chunks carregados até o ALCANCE do maior veículo (a locomotiva: 11 blocos), sem limite na altura (o vagão inclinado da
+	 * ponte caída, o tombado no barranco). ⛑ 07/10/2026 (M4A1b; a crítica do M4A1, 2.8) — antes, percorria o cubo de ±7 x ±4
+	 * x ±7 bloco a bloco: com o alcance da locomotiva seriam 23 x 9 x 23 = 4.761 leituras por pedaço quebrado (e o
+	 * getBlockEntity carrega o chunk que não está carregado). Agora: no máximo 4 chunks já carregados, e só os blocos com
+	 * ficha deles (getBlockEntitiesPos: os carregados e os que ainda esperam ser criados).
 	 */
 	static BlockPos acharMestre(Level level, BlockPos pos) {
 		int a = TipoDeCarro.ALCANCE;
-		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-a, -4, -a), pos.offset(a, 4, a))) {
-			if (level.getBlockEntity(p) instanceof CarroBlockEntity be) {
-				Carro c = be.carro();
-				for (Pegada.Celula cel : Pegada.celulas(c)) {
-					if (cel.x() == pos.getX() && cel.y() == pos.getY() && cel.z() == pos.getZ()) {
+		for (int cx = (pos.getX() - a) >> 4; cx <= (pos.getX() + a) >> 4; cx++) {
+			for (int cz = (pos.getZ() - a) >> 4; cz <= (pos.getZ() + a) >> 4; cz++) {
+				LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+				if (chunk == null) {
+					continue;
+				}
+				for (BlockPos p : chunk.getBlockEntitiesPos()) {
+					if (Math.abs(p.getX() - pos.getX()) > a || Math.abs(p.getZ() - pos.getZ()) > a) {
+						continue;
+					}
+					BlockEntity e = chunk.getBlockEntity(p);
+					if (e instanceof CarroBlockEntity be && ocupa(be.carro(), pos)) {
 						return p.immutable();
 					}
 				}
 			}
 		}
 		return null;
+	}
+
+	/** O veículo ocupa o bloco? (uma das células da Pegada dele) */
+	static boolean ocupa(Carro c, BlockPos pos) {
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (cel.x() == pos.getX() && cel.y() == pos.getY() && cel.z() == pos.getZ()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Tira os pedaços do carro (sem soltar nada). */

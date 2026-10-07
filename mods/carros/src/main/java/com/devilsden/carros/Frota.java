@@ -133,7 +133,7 @@ public final class Frota {
 		for (Trecho t : rodovias.trechosPerto(x0, z0, x1, z1)) {
 			double[] dePe = rodovias.faixaConstruida(t, x0, z0, x1, z1);
 			for (Carro c : daEstrada(rodovias, t)) {
-				int a = TipoDeCarro.ALCANCE;
+				int a = TipoDeCarro.ALCANCE_DA_RUA;
 				if (c.x() < x0 - a || c.x() > x1 + a + 1 || c.z() < z0 - a || c.z() > z1 + a + 1) {
 					continue;
 				}

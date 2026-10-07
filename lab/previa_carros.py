@@ -15,6 +15,15 @@ dobram as duas folhas da porta para dentro (pose_das_portas).
     python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
                                      [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
                                      [--amassado frente=2,teto=1] [--saida ARQ.png] [--escala N]
+                                     [--folha trem] [--trilho] [--hatch] [--truques G0,G1] [--soltos 0,1]
+                                     [--corrida F] [--garfo PX] [--lanca GRAUS]
+
+A FOLHA DOS TRENS (M4A1b, --folha trem): o lado, o 3/4 (de cima, pela frente e pela esquerda) e de cima. Com --trilho, os
+veículos de trilho (os que têm "truque_0" ou o META "passo") ficam em cima de um pedaço da via de 3 blocos (o lastro, os
+dormentes e os trilhos com as texturas de verdade das Ruínas, a MEIA_BITOLA do GeometriaDoTrilho); com --hatch, o hatch
+do lado, para a escala. As peças que se mexem (o que o CarroRenderer faz com o "mecanismo" da ficha): --truques (o giro de
+cada truque, graus), --soltos (os truques que faltam), --corrida (a porta que corre, de 0 a 1), --garfo (a altura do garfo
+da empilhadeira, px) e --lanca (o quanto a lança do reach stacker sobe, graus).
 """
 import math
 import os
@@ -106,6 +115,8 @@ def montar(m, pose):
     rotacoes = {g: (-math.radians(r[0]), -math.radians(r[1]), math.radians(r[2])) for g, r in getattr(m, "rotacoes", {}).items()}
     rotacoes.update(pose.get("rotacoes", {}))
     ocultos = set(pose.get("ocultos", ()))
+    # o deslocamento de um grupo (a porta que corre, o garfo), no espaço do gerador: no modelo, X e Y trocam de sinal
+    desloc = {g: np.array([-d[0], -d[1], d[2]], float) for g, d in pose.get("desloc", {}).items()}
 
     def matriz_do_grupo(nome):
         """A matriz e a translação do grupo até a raiz (o espaço do modelo, antes da escala -1,-1,1)."""
@@ -120,6 +131,8 @@ def montar(m, pose):
             o = m.grupos[g]
             p = m.grupos[pais.get(g, "carro")] if g != "carro" else (0, 0, 0)
             off = np.array([-(o[0] - p[0]), -(o[1] - p[1]), o[2] - p[2]], float)
+            if g in desloc:
+                off = off + desloc[g]
             T = T + R @ off
             rx, ry, rz = rotacoes.get(g, (0, 0, 0))
             R = R @ (rot_z(rz) @ rot_y(ry) @ rot_x(rx))
@@ -164,9 +177,25 @@ VISTAS = {
 }
 
 
+def vista_obliqua(azimute, elevacao):
+    """A vista de cima, pela frente e pela esquerda (graus: o azimute a partir do lado esquerdo, para a frente; a elevação
+    acima do horizonte). Ortográfica, como as outras."""
+    az, el = math.radians(azimute), math.radians(elevacao)
+    olhar = np.array([math.cos(el) * math.cos(az), -math.sin(el), math.cos(el) * math.sin(az)])
+    direita = np.cross(olhar, np.array([0, 1.0, 0]))
+    direita /= np.linalg.norm(direita)
+    cima = np.cross(direita, olhar)
+    return direita, cima, olhar
+
+
+VISTAS["3/4"] = vista_obliqua(32, 26)
+
+
 def desenhar(polis, textura, vista, escala):
+    """Cada polígono é (face, pontos, uvs) ou (face, pontos, uvs, textura própria, repete): a via e o hatch da folha dos
+    trens trazem a textura deles (a da via se repete a cada 16 px)."""
     direita, cima, olhar = VISTAS[vista]
-    todos = np.array([p for _, pts, _ in polis for p in pts])
+    todos = np.array([p for poli in polis for p in poli[1]])
     sx = todos @ direita
     sy = todos @ cima
     minx, maxx, miny, maxy = sx.min() - 2, sx.max() + 2, sy.min() - 2, sy.max() + 2
@@ -175,8 +204,11 @@ def desenhar(polis, textura, vista, escala):
     img = np.zeros((H, W, 3), float)
     img[:] = (226, 224, 218)
     zbuf = np.full((H, W), np.inf)
-    th, tw = textura.shape[:2]
-    for face, pts, uvs in polis:
+    for poli in polis:
+        face, pts, uvs = poli[:3]
+        tex = poli[3] if len(poli) > 3 else textura
+        repete = len(poli) > 4 and poli[4]
+        th, tw = tex.shape[:2]
         P = np.array([[(p @ direita - minx) * escala, (maxy - p @ cima) * escala, p @ olhar] for p in pts])
         UV = np.array(uvs, float)
         for tri in ((0, 1, 2), (0, 2, 3)):
@@ -202,17 +234,21 @@ def desenhar(polis, textura, vista, escala):
             z = l1 * a[2] + l2 * b[2] + l3 * c[2]
             u = l1 * ua[0] + l2 * ub[0] + l3 * uc[0]
             v = l1 * ua[1] + l2 * ub[1] + l3 * uc[1]
-            ui = np.clip(np.floor(u).astype(int), 0, tw - 1)
-            vi = np.clip(np.floor(v).astype(int), 0, th - 1)
-            tex = textura[vi, ui]
-            opaco = tex[..., 3] > 25
+            if repete:
+                ui = np.floor(u).astype(int) % tw
+                vi = np.floor(v).astype(int) % th
+            else:
+                ui = np.clip(np.floor(u).astype(int), 0, tw - 1)
+                vi = np.clip(np.floor(v).astype(int), 0, th - 1)
+            texel = tex[vi, ui]
+            opaco = texel[..., 3] > 25
             sub = zbuf[y0:y1 + 1, x0:x1 + 1]
             vence = dentro & opaco & (z < sub - 1e-6)
             if not vence.any():
                 continue
             sub[vence] = z[vence]
             alvo = img[y0:y1 + 1, x0:x1 + 1]
-            alvo[vence] = tex[..., :3][vence] * LUZ.get(face, 0.8)
+            alvo[vence] = texel[..., :3][vence] * LUZ.get(face, 0.8)
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
@@ -278,6 +314,109 @@ def pose_das_portas(m, meta, aberta):
     return rot
 
 
+def subpartes(m):
+    """O cubo girado vira uma sub-parte, com o pivô dele (como o ModeloDoCarro faz)."""
+    for c in m.cubos:
+        if "rot" in c:
+            sub = c["nome"] + "_r"
+            m.grupos[sub] = tuple(c["pivo"])
+            m.pais[sub] = c["grupo"]
+            m.rotacoes[sub] = tuple(c["rot"])
+            c["grupo"] = sub
+
+
+def esconder_formas(m, pose, formas, pedidos="todos"):
+    """Esconde as formas dos amassados que não são as pedidas (a normal nas outras zonas), os grupos escondidos de saída
+    (menos os aros, que a pose decide) e os acessórios que não foram pedidos."""
+    for g in m.grupos:
+        if "__" in g and not g.endswith("_r"):
+            zona, i = g.split("__")[1].rsplit("_", 1)
+            if int(i) != formas.get(zona, 0):
+                pose["ocultos"].append(g)
+        elif g in getattr(m, "ocultos_padrao", ()) and g != "aros":
+            pose["ocultos"].append(g)
+    for g in m.grupos:
+        if g.startswith("extra_"):
+            if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
+                pose["ocultos"].append(g)
+
+
+def mecanismo(m, meta, pose, aberta):
+    """As peças que se mexem (a conta do CarroRenderer com o "mecanismo" da ficha, M4A1b): o giro dos truques (graus, yRot no
+    modelo) e os que faltam, a porta que corre (corre px para trás, +z), o garfo da empilhadeira (px para cima) e a lança do
+    reach stacker (graus a mais na subida da ponta; a garra gira o contrário e fica de nível)."""
+    giros = [float(g) for g in arg("truques", "").split(",") if g]
+    for k, giro in enumerate(giros):
+        pose["rotacoes"][f"truque_{k}"] = (0, math.radians(giro), 0)
+    for k in filter(None, arg("soltos", "").split(",")):
+        pose["ocultos"].append(f"truque_{k}")
+    corre = meta.get("corre", 0)
+    porta = {"esquerda": "porta_esquerda", "direita": "porta_direita"}.get(aberta)
+    if corre and porta:
+        pose["rotacoes"].pop(porta, None)
+        pose.setdefault("desloc", {})[porta] = (0, 0, corre * float(arg("corrida", "1")))
+    if "garfo_de_carga" in m.grupos:
+        # o da empilhadeira (o "garfo" da moto e da bicicleta é o da roda da frente, que não se mexe)
+        pose.setdefault("desloc", {})["garfo_de_carga"] = (0, float(arg("garfo", "0")), 0)
+    if "lanca" in m.grupos:
+        d = math.radians(float(arg("lanca", "0")))
+        r = m.rotacoes.get("lanca", (0, 0, 0))
+        pose["rotacoes"]["lanca"] = (-math.radians(r[0]) - d, -math.radians(r[1]), math.radians(r[2]))
+        if "spreader" in m.grupos:
+            r = m.rotacoes.get("spreader", (0, 0, 0))
+            pose["rotacoes"]["spreader"] = (-math.radians(r[0]) + d, -math.radians(r[1]), math.radians(r[2]))
+
+
+def _textura_de(nome):
+    caminho = os.path.join(gc.RAIZ, "mods", "ruinas", "src", "main", "resources", "assets", "devilsden_ruinas", "textures", "block", nome)
+    return np.array(Image.open(caminho).convert("RGBA"), float)
+
+
+def caixa_repetida(de, ate, tex):
+    """Os polígonos de uma caixa do mundo (a via) com a textura repetida a cada 16 px: o u e o v são as coordenadas do
+    mundo (em cima: x e z; dos lados: z ou x e -y)."""
+    x0, y0, z0 = de
+    x1, y1, z1 = ate
+    faces = {
+        "c": ([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], lambda p: (p[0], p[2])),
+        "b": ([(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], lambda p: (p[0], p[2])),
+        "o": ([(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)], lambda p: (p[2], -p[1])),
+        "l": ([(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], lambda p: (p[2], -p[1])),
+        "n": ([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], lambda p: (p[0], -p[1])),
+        "s": ([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], lambda p: (p[0], -p[1])),
+    }
+    return [(face, [np.array(p, float) for p in pts], [uv(p) for p in pts], tex, True) for face, (pts, uv) in faces.items()]
+
+
+def via(z0, z1, y_topo=0.0):
+    """Um pedaço da via de 3 blocos (M4A1a, a bitola larga): o lastro de 48 px, os dormentes de 40 px (1 px acima do lastro)
+    e os dois trilhos a MEIA_BITOLA do eixo, com o topo em y_topo (o chão dos veículos de trilho)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos"))
+    import _trem as tr
+    lastro, dormente, trilho = _textura_de("lastro.png"), _textura_de("dormente_madeira.png"), _textura_de("trilho.png")
+    topo_lastro = y_topo - 3
+    polis = caixa_repetida((-24, topo_lastro - 12, z0), (24, topo_lastro, z1), lastro)
+    z = z0 + 2
+    while z + 4 <= z1:
+        polis += caixa_repetida((-20, topo_lastro, z), (20, topo_lastro + 1, z + 4), dormente)
+        z += 9
+    for s in (-1, 1):
+        polis += caixa_repetida((s * tr.MEIA_BITOLA - 1, topo_lastro + 1, z0), (s * tr.MEIA_BITOLA + 1, y_topo, z1), trilho)
+    return polis
+
+
+def hatch_do_lado(dx, dy, dz):
+    """O hatch (vermelho desbotado, de rodas) ao lado, para a escala: os polígonos dele com a textura dele."""
+    mh = gc.gerar("hatch")
+    subpartes(mh)
+    b, dt, fe = mh.texturas
+    pose = {"ocultos": ["aros"], "rotacoes": {}}
+    esconder_formas(mh, pose, {}, "nenhum")
+    tex = textura_composta(b, dt, fe, (142, 64, 52), "trincado", 2, getattr(mh, "pintura2", None))
+    desl = np.array([dx, dy, dz], float)
+    return [(f, [p + desl for p in pts], uvs, tex, False) for f, pts, uvs in montar(mh, pose)]
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1].startswith("--"):
         print(__doc__)
@@ -286,14 +425,7 @@ def main():
     m = gc.gerar(nome)
     base, det, ferr = m.texturas
     meta = gc.METAS.get(nome, {})
-    # o cubo girado vira uma sub-parte, com o pivô dele (como o ModeloDoCarro faz)
-    for c in m.cubos:
-        if "rot" in c:
-            sub = c["nome"] + "_r"
-            m.grupos[sub] = tuple(c["pivo"])
-            m.pais[sub] = c["grupo"]
-            m.rotacoes[sub] = tuple(c["rot"])
-            c["grupo"] = sub
+    subpartes(m)
     # as formas pedidas de cada zona (--amassado frente=2,teto=1); as outras zonas, a normal
     formas = {}
     for par in filter(None, arg("amassado", "").split(",")):
@@ -315,21 +447,18 @@ def main():
     if rodas == 2:
         pose["ocultos"] += ["rodas", "aros"]
     pose["rotacoes"].update(pose_das_portas(m, meta, aberta))
-    for g in m.grupos:
-        if "__" in g and not g.endswith("_r"):
-            # as formas dos amassados: só a pedida (ou a normal) de cada zona
-            zona, i = g.split("__")[1].rsplit("_", 1)
-            if int(i) != formas.get(zona, 0):
-                pose["ocultos"].append(g)
-        elif g in getattr(m, "ocultos_padrao", ()) and g != "aros":
-            pose["ocultos"].append(g)
-    for g in m.grupos:
-        if g.startswith("extra_"):
-            if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
-                pose["ocultos"].append(g)
+    esconder_formas(m, pose, formas, pedidos)
+    mecanismo(m, meta, pose, aberta)
     textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2)
     polis = montar(m, pose)
-    vistas = [desenhar(polis, textura, v, escala) for v in VISTAS]
+    titulo = (f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"
+              f"{', amassado ' + arg('amassado', '') if formas else ''}  ({len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura})")
+    destino = arg("saida", os.path.join(os.environ.get("TEMP", "."), f"previa_{nome}.png"))
+    if arg("folha", "") == "trem":
+        folha_do_trem(m, meta, polis, textura, escala, titulo, destino)
+        return
+    nomes = ("lado esquerdo", "lado direito", "frente", "cima", "trás")
+    vistas = [desenhar(polis, textura, v, escala) for v in nomes]
     margem = 10
     lado, direito, frente, cima, tras = vistas
     topo = 34
@@ -340,15 +469,40 @@ def main():
     altura = max(linha3 + max(frente.height, tras.height), topo + cima.height) + margem
     folha = Image.new("RGB", (largura, altura), (200, 198, 192))
     d = ImageDraw.Draw(folha)
-    d.text((margem, 4), f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"
-           f"{', amassado ' + arg('amassado', '') if formas else ''}  ({len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura})",
-           fill=(20, 20, 20))
+    d.text((margem, 4), titulo, fill=(20, 20, 20))
     posicoes = [(margem, topo), (margem, linha2), (margem, linha3), (margem + esquerda_larg + margem, topo),
                 (margem + frente.width + margem, linha3)]
-    for (px, py), img, nome_vista in zip(posicoes, vistas, VISTAS):
+    for (px, py), img, nome_vista in zip(posicoes, vistas, nomes):
         d.text((px, py - 14), nome_vista, fill=(20, 20, 20))
         folha.paste(img, (px, py))
-    destino = arg("saida", os.path.join(os.environ.get("TEMP", "."), f"previa_{nome}.png"))
+    folha.save(destino)
+    print("prévia:", destino, folha.size)
+
+
+def folha_do_trem(m, meta, polis, textura, escala, titulo, destino):
+    """A folha dos trens (M4A1b): o lado esquerdo, o 3/4 e de cima; com --trilho, na via (os de trilho: o chão do modelo é
+    o topo do trilho; os outros, no chão do lado dela); com --hatch, o hatch ao lado, para a escala (no topo do lastro)."""
+    zs = [p[2] for _, pts, _ in polis for p in pts]
+    xs = [p[0] for _, pts, _ in polis for p in pts]
+    de_trilho = "truque_0" in m.grupos or "passo" in meta
+    extras = []
+    if "--trilho" in sys.argv and de_trilho:
+        extras += via(min(zs) - 24, max(zs) + 24)
+    if "--hatch" in sys.argv:
+        extras += hatch_do_lado(min(xs) - 30, -3.0 if de_trilho else 0.0, min(zs) - 34)
+    todos = polis + extras
+    margem = 10
+    vistas = [(v, desenhar(todos, textura, v, escala)) for v in ("lado esquerdo", "3/4", "cima")]
+    largura = margem + max(img.width for _, img in vistas) + margem
+    altura = 34 + sum(img.height + 14 + margem for _, img in vistas)
+    folha = Image.new("RGB", (largura, altura), (200, 198, 192))
+    d = ImageDraw.Draw(folha)
+    d.text((margem, 4), titulo, fill=(20, 20, 20))
+    y = 34
+    for nome_vista, img in vistas:
+        d.text((margem, y - 14), nome_vista, fill=(20, 20, 20))
+        folha.paste(img, (margem, y))
+        y += img.height + 14 + margem
     folha.save(destino)
     print("prévia:", destino, folha.size)
 

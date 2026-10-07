@@ -1,7 +1,7 @@
 ---
-title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho)
+title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
 ---
 
 # Os carros abandonados (mod Carros)
@@ -32,6 +32,11 @@ que o dono pediu em 06/10/2026 ([[veiculos-do-dono]]):
   acessórios (o giroflex, a escada, o baú da moto) e duas tomadas das formas de amassado mais comuns;
 - **o veículo ocupa os blocos dele:** dá para subir em cima, não dá para atravessar; quebrar um pedaço
   quebra o veículo todo (por enquanto não solta nada: a sucata é o M4c).
+
+E tem a **arte do M4A1b, os trens e o maquinário** (07/10/2026; o dono, 06/10/2026: trens e maquinário "esparsos,
+muitas vezes descarrilados e enferrujados"): onze tipos novos, com modelo, textura, ficha e pintura, ainda sem lugar no
+mundo (o lugar é a rodada seguinte): a locomotiva, o vagão fechado, o vagão tanque, a gôndola, a plataforma, os dois
+contêineres, o truque solto, a empilhadeira, o reach stacker e o auto de linha (a seção "Os trens e o maquinário", abaixo).
 
 Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas, os lotes e o
 mobiliário das ruas pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
@@ -227,6 +232,104 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
     duas portas são do lado direito: TipoDeCarro.ladoDaPorta), a traseira pesada fecha o porta-malas, o
     teto amassado e a ponta pesada trincam o vidro.
 
+### Os trens e o maquinário (M4A1b, a arte; 07/10/2026)
+O desenho veio do estudo dos trens (06/10/2026, os protótipos no scratchpad) e da crítica do M4A1
+(`docs/design/estudos/m4a1/critica.md`, 2.7 e 2.8), ajustado à **bitola larga** que o dono escolheu em 07/10/2026 ("Deixe o
+trilho com 3 blocos de largura"): os trilhos a 12 px do eixo (`GeometriaDoTrilho.MEIA_BITOLA`, das Ruínas, a constante única
+da bitola; o `TipoDeCarro.MEIA_BITOLA` e o `lab/veiculos/_trem.py` leem dela). Tudo é proposta do agente; a palavra final é a
+foto no jogo.
+
+**O chão do modelo.** Nos de trilho (a locomotiva, os vagões, o auto de linha), y = 0 é o **topo do trilho** (que fica
+`GeometriaDoTrilho.TOPO_DO_TRILHO`, 3 px, acima do lastro): as rodas de aço encostam nele, com o meio na bitola e a largura
+do boleto (2 px). Os outros (os contêineres, o truque solto, a empilhadeira, o reach stacker) ficam no chão, como os carros.
+
+| tipo | categoria | corpo (px) | passo | truques e rodas | abre | amassa |
+|---|---|---|---|---|---|---|
+| LOCOMOTIVA (a de manobra e linha, cabine numa ponta, nariz curto, capô comprido; dois tons) | TREM | 304 x 46 x 68 (19,0 x 2,9 x 4,25 m) | 320 | C-C, pivôs em ±104, roda de 8 px | as duas portas da cabine | lados, teto leve, frente leve e batida |
+| VAGAO_FECHADO (a porta de correr no meio de cada lado) | TREM | 228 x 48 x 64 (os trilhos das portas e as trancas passam 1 px) | 244 | ±80, roda de 7 | as portas correm 36 px para trás | lados, teto leve |
+| VAGAO_TANQUE (o tanque de 2,6 m, a casca em degraus) | TREM | 200 x 46 x 67 | 216 | ±68 | a tampa do domo | lados |
+| GONDOLA (aberta; a carga: minério ou sucata, um ou outro) | TREM | 180 x 46 x 48 | 196 | ±58 | — | lados |
+| PLATAFORMA (o piso a 1,25 m, as 8 travas dos contêineres) | TREM | 230 x 46 x 21 | 246 | ±82 | — | não |
+| CONTEINER_20 e CONTEINER_40 (veículo só em cima da plataforma e na garra; a pilha do pátio é de blocos) | CARGA | 96 e 194 x 39 x 41 | — | — | uma folha da porta de trás | lados, teto leve |
+| TRUQUE (o truque do vagão, arrancado e jogado ao lado) | PECA | 42 x 35 x 16 | — | — | — | não |
+| EMPILHADEIRA (2,5 t; o garfo sobe) | MAQUINA | 64 x 22 x 36 | — | pneus maciços | — | não |
+| REACH_STACKER (a lança e a garra são só desenho: a colisão é a do chassi) | MAQUINA | 176 x 66 x 66 | — | pneus de 1,6 m | a porta da cabine | não |
+| AUTO_DE_LINHA (a draisina a motor da turma da via) | MAQUINA | 76 x 34 x 37 | 76 | dois rodeiros a ±20, roda de 5 | as duas portas | lados, teto leve |
+
+- **A ficha** (`TipoDeCarro`, no fim do enum: a ordem dos 15 de antes não muda): as `Categoria` novas (TREM, CARGA, MAQUINA,
+  PECA; `Categoria.daRua()` é falso nelas) e a `Ficha.trilho(passo, truque, raio)`: o passo de engate a engate (o corpo + 16:
+  as cabeças dos engates de dois vagões se tocam a 8 px de cada cabeceira), a meia distância entre os pivôs dos truques e o
+  raio da roda. Os engates ficam num grupo à parte ("engates"), fora do comprimento. A `Ficha.corre(px)`: a porta que corre.
+- **A Mistura** devolve peso 0 para os tipos que não são da rua (`Mistura.peso`): eles não aparecem nas rodovias, nas ruas
+  nem nos lotes, e a tabela dos pesos (uma linha por tipo da rua) não é lida pelo ordinal deles (o tipo novo no fim do enum
+  dava ArrayIndexOutOfBounds).
+- **As peças que se mexem** (`Mecanismo`, a tag "mecanismo" da ficha do bloco do meio; sem ela, o repouso): o giro de cada
+  truque (graus, em volta do pivô; até 40) e os que faltam (o truque solto vira um TRUQUE jogado ao lado; sem as rodas, os
+  dois somem), a corrida da porta que corre (de 0 a 1), a altura do garfo (até 24 px) e o quanto a lança sobe (até 45 graus;
+  a garra gira o contrário e fica de nível). O `CarroRenderer` acha as partes pelo nome do grupo ("truque_0", "truque_1",
+  "garfo_de_carga", "lanca", "spreader"; o "garfo" é o da roda da frente da moto e da bicicleta, que não se mexe) e parte
+  sempre da pose do arquivo (`resetPose`: a parte é a mesma para todos os veículos do tipo). `CarroBlockEntity.guardar(carro,
+  mecanismo)` é a entrada da rodada do lugar. **Os sentidos** moram num lugar só, o javadoc do `Mecanismo` (⛑ 07/10/2026, a
+  revisão; [[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]): o giro positivo do truque leva a ponta da frente dele
+  para a direita do veículo (+x, o horário visto de cima: numa curva para a direita, o da frente gira positivo e o de trás,
+  negativo); a lança positiva sobe a garra; o garfo positivo sobe. O `TrensTest` faz a conta do jogo (S·R·S) nos cantos: a
+  roda da frente do truque com o giro +20, a garra com a lança a 30 e a 45 graus (de nível), e cada eixo com uma roda em
+  cada trilho.
+- **As pinturas** (`Pinturas.daFerrovia`; o estudo, 2.3): a locomotiva tem dois tons, a "companhia" da linha (6 esquemas: ocre
+  e preto, laranja e grafite, azul e amarelo, óxido e cinza, verde-escuro e amarelo, gelo e azul; `Pinturas.companhia`, pela
+  semente da linha); os vagões, o marrom-óxido 35%, o cinza 20%, o preto 15%, o tijolo 10% e outras; o tanque, preto, branco,
+  cinza ou prata; o contêiner, nove cores; as máquinas, o amarelo e o laranja. Tudo desbotado (o tom dos carros). A ferrugem
+  dos trens (`Pinturas.ferrugemDaFerrovia`): pouca 15%, média 45%, muita 40%. O estrado, os truques e os engates são do aço
+  preto que enferruja com o grau (a "cor:" do gerador).
+- **Os amassados de trem** (o estudo, 3.3): só os lados (leve, pesada na frente, pesada atrás, raspada) e o teto leve; a frente
+  só na locomotiva, leve e batida (`lab/veiculos/_trem.py`, frente_da_locomotiva: o nariz amassado 1 ou 4 px, o RECUO dos
+  carros, a chapa do nariz em tenda, os faróis quebrados, o limpa-trilhos torto, o para-brisa trincado ou estourado).
+- **O alcance** (`TipoDeCarro.ALCANCE`): sai do enum, a meia diagonal do maior tipo mais 1; era 7 (o ônibus), é 11 (a
+  locomotiva): o da busca do bloco do meio (`ParteDoCarro.acharMestre`). A margem da `Frota.perto` e dos prédios com o
+  veículo na frente (`Estacionar`) é o `ALCANCE_DA_RUA`, a mesma conta só nos tipos da rua (7, o ônibus): com o 11, a janela
+  da Frota ia de 30 x 30 para 38 x 38 blocos à toa (⛑ 07/10/2026, a revisão; os trens vêm por outra lista).
+- **Sem palavra, sem logotipo, sem número**: as faixas de alerta, as juntas das chapas, a onda do contêiner e as barras da
+  tranca são desenho.
+
+**A textura** (o orçamento: os tipos novos com no máximo uns 50 MB a mais na placa de vídeo; o dono, sobre os ~82 MB de
+hoje: "pode deixar como está"). Medido nos PNG gerados em 07/10/2026, depois da revisão (RGBA, sem mipmap, em MB de 10^6
+bytes): os 15 de antes, **81,6 MB** (não mudaram); os 11 novos, **28,9 MB** (locomotiva 6,3; gôndola 4,8; contêiner de 40
+pés 3,9; vagão fechado 3,1; reach stacker 3,0; vagão tanque 2,3; contêiner de 20 pés 1,8; plataforma 1,6; auto de linha 1,5;
+empilhadeira 0,3; truque 0,25; antes da revisão, 29,5); **110,5 MB** no total. Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes saem byte a byte iguais):
+- a chapa fina é um **plano**, não um cubo de 1 px (`_trem.painel` e `_trem.chapa`): a caixa de UV da chapa comprida tinha a
+  faixa de cima quase vazia (comprimento x comprimento): a locomotiva usava 45% das 804 linhas; com os planos, 391. ⚠ O plano
+  tem UMA face pintada (a outra é "nada"): o jogo desenha as duas faces do plano no mesmo lugar (sem cortar as de trás) e, com
+  pinturas diferentes, a de cima é a da ordem do desenho, não a do lado de quem olha (⛑ 07/10/2026: a porta do vagão fechado
+  mostrava, de fora, a face de dentro);
+- a **altura da textura** é o múltiplo de 16 que couber, não a potência de 2 (`m.altura_livre`; o jogo aceita), e o
+  empacotador experimenta quatro ordens e fica com a menor (`amassados.empacotar`);
+- o tipo **sem vidro** tem um PNG de detalhes só (`m.detalhe_unico`; o `ModelosDosCarros` vê que não há o `_trincado` e usa o
+  do vidro inteiro nos três): os vagões, os contêineres, o truque, a empilhadeira;
+- as peças iguais **dividem a caixa de UV** (`uv_chave`, `amassados.compartilhar`): os dois truques, as rodas, os engates e os
+  painéis dos dois lados (o plano pinta só a face "o", ou a "c" na chapa, que aparece dos dois lados porque o jogo não corta
+  as faces de trás; os dois lados dividem a caixa de UV dessa face);
+- a mossa do lado só corta as peças **perto dela** (`m.corte_local`, `amassados.lado`): cortadas nas alturas da mossa, as
+  peças do lado inteiro pediam outra caixa a cada forma;
+- só a locomotiva tem a pintura 2 (os vagões têm uma cor; o estrado é preto);
+- as faces escondidas são "nada" (o pé do que fica num piso, o lado de dentro do montante na parede): não pedem caixa.
+
+**As faces que não se cobrem** (⛑ 07/10/2026, a revisão do M4A1b; [[../aprendizados/duas-faces-no-mesmo-plano-piscam]]): duas
+faces pintadas de peças diferentes no mesmo plano piscam no jogo (o z-fighting; a prévia, com o z estrito, não mostra). Eram 417
+pares nos 11 tipos novos (o pneu da empilhadeira no lado do contrapeso, as trancas no plano da porta do vagão fechado, os degraus
+no das longarinas, a parede do contêiner nos trilhos, os cantos das cabines, o pedestal do reach stacker dentro da casa do
+motor); são 0. A peça encostada fica a `_trem.FOLGA` (0,3 px, a do ADESIVO) ou a face escondida é "nada", e a peça anda sem
+mudar de tamanho (a caixa de UV do jogo segue o tamanho com a fração; o gerador arredonda). O
+`TrensTest.asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano` procura os pares nos .bbmodel e nas texturas. Os 15 de antes
+têm 277 pares pela mesma busca e ficaram como estão (não podiam mudar).
+
+**As prévias** (`python lab/previa_carros.py TIPO --folha trem --trilho --hatch`): o lado, o 3/4 e de cima, o de trilho em cima
+de um pedaço da via de 3 blocos (o lastro, os dormentes e os trilhos com as texturas das Ruínas) e o hatch do lado, para a
+escala; `--truques`, `--soltos`, `--corrida`, `--garfo` e `--lanca` mostram as peças do Mecanismo.
+
+**O que fica para a rodada do lugar** (o estudo dos trens, 5 a 9): onde ficam (a regra do dono, "a cada 10 galpões de
+estoque, 2 trens e 2 maquinários", com a contagem da PlantaDoPatio, a crítica 2.7), a pose no trilho (os truques nas
+estações), o comboio descarrilado, o contêiner na plataforma e na garra, e o desenho dobrado do 1.20.1 (o estudo, 6.1).
+
 ### Os carros dos lotes (Vagas)
 - **Nas vagas** (as faixas pintadas, Peca.VAGA, de 3 em 3): o estacionamento da metrópole e o da
   frente do mercado e do shopping. Cada lote tem a sua lotação, de 10% a 45% das vagas, pela semente
@@ -240,9 +343,10 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
   acessório entra se o veículo o tem), postas na pose. Em cada coluna de bloco, 16 retas verticais cortam
   o volume; a coluna entra com 3 ou mais acertos, uma célula por bloco, com a altura em oitavos.
 - **O bloco do meio** (BlocoCarro) guarda a ficha (CarroBlockEntity: o tipo, onde fica o meio, a pose,
-  o estado, os amassados, a cor 2 e os acessórios) e é por ele que o cliente desenha o veículo inteiro.
-  **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio a até 7
-  blocos (o ônibus) e 4 camadas.
+  o estado, os amassados, a cor 2, os acessórios e, nos trens e nas máquinas, o Mecanismo) e é por ele que o cliente desenha
+  o veículo inteiro. **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio entre os blocos
+  com ficha dos chunks carregados até o alcance (11 blocos, a locomotiva), sem limite na altura (⛑ 07/10/2026: antes, o cubo
+  de ±7 x ±4 x ±7 bloco a bloco; com o alcance da locomotiva seriam 4.761 leituras por pedaço quebrado).
 - Quebrar qualquer pedaço quebra o veículo todo, sem soltar nada.
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
@@ -267,12 +371,12 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
-  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "15 modelos
-  de carro lidos".
+  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "26 modelos
+  de carro lidos" (os 15 carros e os 11 do M4A1b).
 - Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
   com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
-  acessório aparece pelo bit dele. A porta aberta gira na dobradiça para fora; o porta-malas sobe,
+  acessório aparece pelo bit dele (as peças dos trens e das máquinas, pelo Mecanismo). A porta aberta gira na dobradiça para fora; o porta-malas sobe,
   levanta ou desce (em X), e o da ambulância e o do baú abrem de lado (em Y). Deitado, a porta de baixo
   não abre e a de cima abre para o céu.
 - **As portas do ônibus** (o escolar e o rodoviário são pinturas do mesmo modelo): as duas ficam do lado
@@ -284,7 +388,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos.
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os quinze `.bbmodel` e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 26 `.bbmodel` e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -306,8 +410,9 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   rodas, a porta aberta, os acessórios e os amassados pedidos (--amassado frente=2).
 - As texturas, por tipo (256 ou 512 de largura, a altura que couber): `<tipo>_pintura.png`,
   `<tipo>_pintura2.png` (os de duas cores), `<tipo>_detalhes_<inteiro|trincado|sem>.png` e
-  `<tipo>_ferrugem_<1|2|3>.png`. Somam 86 MB na placa de vídeo (06/10/2026; antes dos amassados e dos
-  tipos novos, 7 MB).
+  `<tipo>_ferrugem_<1|2|3>.png`. Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
+  amassados e dos tipos novos, 7 MB); os 11 do M4A1b, 29,5 MB (a seção dos trens: o tipo sem vidro só tem o
+  `_detalhes_inteiro.png`, e a altura da textura deles não é potência de 2).
 - **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a
   ficha; o CarrosTest confere).
 
@@ -336,6 +441,15 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com o bloco do meio fora dos arcos e sem encostar em nenhum veículo; 24 no chão do pé do arco e 46 meio
   bloco abaixo dele, nenhuma acima (antes da revisão, a sonda dela achou 10 de 119 acima); as 245 soltas,
   deitadas.
+
+### Na conta (TrensTest, 07/10/2026, M4A1b)
+- 8 testes: os 15 de antes no mesmo lugar do enum e os 11 novos depois; o alcance 11; os novos com peso 0 na Mistura (o
+  sorteio de cada lugar nunca os dá); em todo tipo de trilho, as rodas com o pé no topo do trilho, o meio na MEIA_BITOLA das
+  Ruínas, a largura do boleto e o raio da ficha, os truques nos pivôs da ficha, os engates no passo (o corpo + 16) e o fundo
+  sem os truques igual ao semRodas; as formas dos amassados de trem; o PNG de detalhes só nos sem vidro; todo pedaço de todo
+  tipo, em 24 rumos e 3 rolagens, dentro do alcance; as pinturas (a companhia da linha, a carga da gôndola: minério 40%, sucata
+  15%, nunca as duas; a ferrugem dos trens); os limites do Mecanismo. As medidas, as formas e o recuo da frente batida da
+  locomotiva, o CarrosTest confere com os outros (18 testes, todos os tipos).
 
 ### Na conta (NoPosteTest e NaCalcadaTest, 07/10/2026)
 - **O batido no poste:** nas 40 rodovias (135 km), 116 postes batidos e 44 com o carro (0,33 por km); na
@@ -424,6 +538,14 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - **A folha da porta do ônibus abre para fora ou some no batente:** o sinal do TipoDeCarro.giroDaFolha ou a
   dobradiça da folha no modelo (o CarrosTest confere com a conta do jogo).
 - **A faixa (o baú) sumiu e aparece o buraco:** falta a 4ª passada ou a `<tipo>_pintura2.png`.
+- **O trem flutua ou afunda na via:** o chão dele não é o topo do trilho (o lugar soma o `TOPO_DO_TRILHO` ao lastro) ou a
+  bitola mudou nas Ruínas sem gerar os modelos de novo (o TrensTest pega a roda fora do trilho).
+- **A chapa mostra, de fora, a pintura de dentro (ou as duas brigam):** um plano com as duas faces pintadas (o plano dos trens
+  pinta uma face só: `_trem.painel` e `_trem.chapa`).
+- **O truque torto ou a porta do vagão não volta:** a parte não partiu da pose do arquivo (`resetPose` no `CarroRenderer`); as
+  partes são as mesmas para todos os veículos do tipo.
+- **O vagão sem os detalhes (a textura rosa e preta):** o tipo sem vidro perdeu o `_detalhes_inteiro.png`, ou ganhou um
+  `_detalhes_trincado.png` velho (o jogo então procura os três).
 - **Textura trocada no veículo (o vidro no capô):** o gerador mudou a caixa de UV e o jogo leu o
   `.bbmodel` antigo, ou o contrário. Rode o script de novo e reabra o jogo.
 
@@ -435,7 +557,11 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   `/dd carros` e pelas fotos (`/dd ir_carro`, com os filtros por tipo, pose e amassado; no_poste e
   na_calcada).
 - **As medidas de um tipo:** o modelo (lab/veiculos/ ou o gera_carros.py) e o TipoDeCarro andam juntos:
-  rode `python lab/tipos_java.py TIPO` e o CarrosTest.
+  rode `python lab/tipos_java.py TIPO` e o CarrosTest (nos trens, também o TrensTest).
+- **A bitola:** mora no `GeometriaDoTrilho.MEIA_BITOLA` das Ruínas; mudou, gere os trens de novo (`lab/veiculos/_trem.py` lê
+  de lá) e rode o TrensTest.
+- **A textura dos trens:** cada peça nova custa linhas; meça (o tamanho dos PNG) antes de dar por terminado: o orçamento dos
+  tipos novos é de uns 50 MB.
 - **Uma forma de amassado:** o FORMAS do amassados.py e o Amassado.java (os índices e o RECUO) andam
   juntos; a frente reta, o FRENTE_RETA do amassados.py e o TipoDeCarro.frenteReta (com o avanço de cada
   forma, que o lab/tipos_java.py imprime). Cada forma nova custa
