@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -518,8 +518,11 @@ cada um com fotos:
     **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1c/`, mundo teste_m4i;
     [[../arquitetura/11-o-metro]]): as metrópoles de raio 465 ou mais (~38%), de 1 a 3 linhas rasas e fundas, as
     estações, as baldeações, os acessos e o estrago. A escada fica num lote reservado logo depois da calçada (a da
-    avenida tem só 2 blocos), não na calçada. Os trens parados ainda faltam (os vagões do mod Carros). O afundamento
-    da pista é raro e não apareceu a até 20 km do mundo das fotos;
+    avenida tem só 2 blocos), não na calçada. O afundamento da pista é raro e não apareceu a até 20 km do mundo das
+    fotos. **Os trens parados: feitos na conta em 07/10/2026, sem fotos** (o vagão do metrô no mod Carros, com as portas,
+    a cabine nas pontas, a faixa da cor da linha, a ferrugem e o vidro quebrado; os trens parados na estação, no túnel,
+    descarrilados e contra o entulho de um desabamento; [[../arquitetura/11-o-metro]], "Os trens parados"); faltam as
+    fotos (`/dd metro ir` com os tipos dos vagões);
   - **M4A1d — Os aeroportos:** em ~20% das metrópoles (as maiores primeiro), fora da cidade e ligados
     a ela por uma estrada: a pista, o pátio, o terminal, a torre de controle e os hangares, sem
     aviões. **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1d/`, mundo teste_m4i;

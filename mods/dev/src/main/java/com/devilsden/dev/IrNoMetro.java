@@ -11,6 +11,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.devilsden.carros.Carro;
+import com.devilsden.carros.VagoesDoMetro;
+import com.devilsden.carros.VagoesDoMetro.NoMetro;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Acesso;
@@ -48,13 +51,16 @@ import net.minecraft.server.level.ServerPlayer;
  * /dd metro contar RAIO NOME                a contagem do metrô das metrópoles a até RAIO blocos, pela conta (sem gerar
  *                                           terreno), em saida/NOME/metro_contagem.json: as cidades com e sem metrô, as linhas
  *                                           (classe, km), as estações (por tipo), os acessos (os estados), o estrago, os blocos
- *                                           que o plano põe (por material) e o custo
+ *                                           que o plano põe (por material), os trens parados (as cenas, os vagões, as portas) e
+ *                                           o custo
  * </pre>
  * TIPO: estacao (o meio de uma estação), plataforma (a plataforma da rasa), ilha (a ilha da funda), mezanino (o da funda),
  * baldeacao (a ilha da funda, olhando a escada que desce da rasa), tunel (a vala da rasa), tubo (o tubo da funda), acesso (a
  * boca na avenida, vista da rua), praca (a escada da praça), escada (de dentro, do patamar de baixo), desabamento (o
  * cortado), monte, afundamento (o buraco na pista, de fora), arrancado (o trilho arrancado), ponta_caida (a ponta da
- * estação que caiu) e fim (o para-choque no rabicho).
+ * estação que caiu) e fim (o para-choque no rabicho). Os trens parados (VagoesDoMetro, o mod Carros): vagao (um vagão, o meio
+ * dele, a referência é o piso), vagao_tombado (o tombado de lado no desabamento), trem_do_metro (o meio de um trem, qualquer
+ * cena), trem_na_estacao, trem_no_tunel, trem_descarrilado e trem_no_desabamento (o meio do trem da cena).
  * VISTA: ao_longo (de trás, ao longo da linha), contra (de frente), lado, outro_lado, diagonal e cima. Debaixo da terra, a
  * câmera fica dentro do vão (DIST pequeno: a estação tem 14 de largura). Procura nas metrópoles a até 3 km e, se não
  * acha, a até 9 km e a até 20 km (faz as plantas que faltam: segundos cada). Como o ir_carro: o voo e o teleporte do
@@ -66,7 +72,8 @@ final class IrNoMetro {
 	}
 
 	private static final List<String> TIPOS = List.of("estacao", "plataforma", "ilha", "mezanino", "baldeacao", "tunel", "tubo", "acesso", "praca",
-			"escada", "desabamento", "monte", "afundamento", "arrancado", "ponta_caida", "fim");
+			"escada", "desabamento", "monte", "afundamento", "arrancado", "ponta_caida", "fim", "vagao", "vagao_tombado", "trem_do_metro", "trem_na_estacao",
+			"trem_no_tunel", "trem_descarrilado", "trem_no_desabamento");
 
 	private IrNoMetro() {
 	}
@@ -178,6 +185,34 @@ final class IrNoMetro {
 								+ " blocos", 0));
 					}
 				}
+				case "vagao", "vagao_tombado" -> {
+					for (NoMetro v : VagoesDoMetro.daMetropole(m)) {
+						if (tipo.equals("vagao_tombado") && !v.tombado()) {
+							continue;
+						}
+						Linha l = m.linhas().get(v.linha());
+						Carro c = v.carro();
+						aqui.add(new Lugar(m, l, v.s(), ladoNaLinha(l, c), c.chao() + 1.25, String.format(Locale.ROOT, "vagão %d do trem %d (%s%s%s, %s)",
+								v.indice(), v.trem(), v.cena().name().toLowerCase(Locale.ROOT), v.cabine() ? ", cabine" : "", v.tombado() ? ", tombado"
+										: v.noTrilho() ? "" : ", fora do trilho", portas(c)), 0));
+					}
+				}
+				case "trem_do_metro", "trem_na_estacao", "trem_no_tunel", "trem_descarrilado", "trem_no_desabamento" -> {
+					Map<Integer, List<NoMetro>> trens = new TreeMap<>();
+					for (NoMetro v : VagoesDoMetro.daMetropole(m)) {
+						trens.computeIfAbsent(v.trem(), k -> new ArrayList<>()).add(v);
+					}
+					for (List<NoMetro> t : trens.values()) {
+						NoMetro cabeca = t.get(0);
+						if (!tipo.equals("trem_do_metro") && !tipo.equals("trem_" + cabeca.cena().name().toLowerCase(Locale.ROOT))) {
+							continue;
+						}
+						Linha l = m.linhas().get(cabeca.linha());
+						double s = (t.get(0).s() + t.get(t.size() - 1).s()) / 2;
+						aqui.add(new Lugar(m, l, s, cabeca.via(), cabeca.carro().chao() + 1.25, String.format(Locale.ROOT, "trem %d de %d vagões (%s)",
+								cabeca.trem(), t.size(), cabeca.cena().name().toLowerCase(Locale.ROOT)), 0));
+					}
+				}
 				case "arrancado" -> {
 					for (Arrancado a : m.arrancados()) {
 						Linha l = m.linhas().get(a.linha());
@@ -197,6 +232,24 @@ final class IrNoMetro {
 		}
 		saida.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
 		return saida;
+	}
+
+	/** O lado do meio do vagão a partir do eixo da avenida (o eixo passa no meio do bloco). */
+	private static double ladoNaLinha(Linha l, Carro c) {
+		return l.norteSul() ? c.x() - l.eixo() - 0.5 : c.z() - l.eixo() - 0.5;
+	}
+
+	/** As portas do vagão, lado a lado: F fechada, M meio aberta, C caída, A aberta (a esquerda e a direita do vagão). */
+	private static String portas(Carro c) {
+		StringBuilder b = new StringBuilder();
+		for (char lado : new char[] {'e', 'd'}) {
+			b.append(lado).append(':');
+			for (int i = 0; i < 3; i++) {
+				b.append(VagoesDoMetro.porta(c, lado, i).name().charAt(0));
+			}
+			b.append(lado == 'e' ? " " : "");
+		}
+		return b.toString();
 	}
 
 	/** O ponto do mundo (x, z) da fileira s e do lado (o meio do bloco). */
@@ -298,6 +351,7 @@ final class IrNoMetro {
 		List<Map<String, Object>> lista = new ArrayList<>();
 		Map<String, Long> materiais = new TreeMap<>();
 		long nanosDoPlano = 0;
+		long nanosDosVagoes = 0;
 		int chunks = 0;
 		for (PlantaDaMetropole p : cidades) {
 			PlantaDoMetro m = p.metro();
@@ -356,6 +410,38 @@ final class IrNoMetro {
 			}
 			estrago.put("arrancados", m.arrancados().size());
 			c.put("estrago", estrago);
+			// os trens parados (o mod Carros: VagoesDoMetro), a conta da cidade
+			long tv = System.nanoTime();
+			VagoesDoMetro.Conta vc = VagoesDoMetro.conta(m);
+			nanosDosVagoes += System.nanoTime() - tv;
+			Map<String, Object> trens = new TreeMap<>();
+			trens.put("pedidos", vc.pedidos);
+			trens.put("sem_lugar", vc.semLugar);
+			trens.put("trocaram_de_cena", vc.trocas);
+			trens.put("encurtados", vc.encurtados);
+			Map<Integer, NoMetro> cabecas = new TreeMap<>();
+			for (NoMetro v : vc.vagoes) {
+				cabecas.putIfAbsent(v.trem(), v);
+				somar(total, "vagoes_do_metro", 1);
+				if (v.tombado()) {
+					somar(total, "vagoes_tombados", 1);
+				} else if (!v.noTrilho()) {
+					somar(total, "vagoes_fora_do_trilho", 1);
+				}
+				for (char lado : new char[] {'e', 'd'}) {
+					for (int i = 0; i < 3; i++) {
+						somar(total, "portas_" + VagoesDoMetro.porta(v.carro(), lado, i).name().toLowerCase(Locale.ROOT), 1);
+					}
+				}
+			}
+			for (NoMetro v : cabecas.values()) {
+				trens.merge(v.cena().name().toLowerCase(Locale.ROOT), 1, (a, b) -> (Integer) a + (Integer) b);
+				somar(total, "trens_" + v.cena().name().toLowerCase(Locale.ROOT), 1);
+			}
+			trens.put("trens", cabecas.size());
+			trens.put("vagoes", vc.vagoes.size());
+			c.put("trens_parados", trens);
+			somar(total, "trens_do_metro", cabecas.size());
 			// o plano: os blocos que o chunk põe, por material
 			Povoado cm = p.metropole();
 			long t0 = System.nanoTime();
@@ -378,6 +464,7 @@ final class IrNoMetro {
 		json.put("total", total);
 		json.put("plano", Map.of("chunks", chunks, "blocos_por_material", materiais, "ms_por_chunk",
 				chunks == 0 ? 0 : Math.round(nanosDoPlano / 1e5 / chunks) / 10.0));
+		json.put("vagoes_ms_por_cidade", cidades.isEmpty() ? 0 : Math.round(nanosDosVagoes / 1e5 / cidades.size()) / 10.0);
 		json.put("cidades", lista);
 		json.put("custo_antes", custoAntes);
 		json.put("custo_depois", rodovias.custo());
