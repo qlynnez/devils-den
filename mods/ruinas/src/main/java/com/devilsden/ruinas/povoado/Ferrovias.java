@@ -29,15 +29,25 @@ import com.devilsden.ruinas.povoado.Roteador.Obstaculo;
  * 2. QUEM LIGA COM QUEM (entre as com trem): o par (m, o) é uma linha se d(m, o) ≤ LIGACAO_MAXIMA, se nenhuma outra
  *    metrópole com trem fica mais perto das duas que elas entre si (o grafo de vizinhança relativa, RNG), e se o é a
  *    vizinha com trem mais perto de m (ou m a de o), ou com 50% (o dado do par). A conta é simétrica.
- * 3. O PÁTIO (só terminal, D2): para cada ligação, um pátio reto e radial fora do círculo, de raio + PORTA até raio +
- *    PORTA + PATIO, no rumo octilinear mais perto da outra metrópole que passa nos testes (rumo livre, longe de vulcão,
- *    vila, metrópole e rodovia, a 15° das saídas das rodovias). A via principal vai da garganta G (a ponta de fora) até
- *    o para-choque, e 1 a 4 vias laterais saem dela em escada. A altura H é plana: a mediana do chão cru em 9 pontos
- *    do eixo, mais 1 (o topo do lastro fica no topo do chão).
- * 4. A LINHA: da garganta de uma ponta até a da outra, pelo Roteador (A* octilinear na grade de 128, desviando de vilas,
+ * 3. O PÁTIO (só terminal, D2), UM SÓ POR METRÓPOLE (rodada 2, 07/10/2026: "mantenha cerca de 3 pátios a cada 10
+ *    metrópoles"): reto e radial fora do círculo, de raio + PORTA até raio + PORTA + PATIO, no rumo octilinear que
+ *    menos entorta as ligações (a soma dos quadrados dos ângulos até cada outra metrópole, mais PENALIDADE_DIAGONAL na
+ *    diagonal) entre os que passam nos testes (longe de vulcão, vila, metrópole e rodovia, a 15° das saídas das
+ *    rodovias). A via principal vai da garganta G (a ponta de fora) até o para-choque, e 1 a 4 vias laterais saem dela
+ *    em escada. A altura H é plana: a mediana do chão cru em 9 pontos do eixo, mais 1 (o topo do lastro fica no topo do
+ *    chão).
+ * 3a. O TRONCO e as CHAVES: com 2 ligações ou mais, a principal continua reta para fora da garganta (o tronco, papel
+ *    PATIO, plano em H), e cada linha sai dele pela sua chave: a ligação mais de frente (até ANGULO_DA_RETA) segue reta
+ *    pela ponta do tronco; as outras saem pelo lado delas, numa curva de 45° (raio RAIO_DA_CHAVE), as mais de trás mais
+ *    perto da garganta, a ENTRE_CHAVES uma da outra (as do mesmo lado correm paralelas a 90 blocos). A linha não divide
+ *    trilho com outra: começa um passo antes da chave, em cima do tronco (o passo reto dá a dobra na coluna da chave), e
+ *    na coluna disputada ganha do tronco (LINHA > PATIO): quem perde as colunas da agulha é o tronco que segue. A altura
+ *    na chave é H dos dois lados. Com uma ligação só, não há tronco: a linha sai reta da garganta.
+ * 4. A LINHA: da chave de uma ponta até a da outra, pelo Roteador (A* octilinear na grade de 128, desviando de vilas,
  *    metrópoles, pátios e vulcões, com custo perto das rodovias) e o arco em cordas. Não existe se o pátio de uma ponta
- *    não coube, se a rota não sai, ou se algum ponto passa a mais de DESVIO_MAXIMO do segmento entre as gargantas. A
- *    metrópole com trem cujas linhas todas falharam fica sem pátio.
+ *    não coube, se a ligação ficou sem chave (mais de CHAVES_POR_LADO de um lado), se a rota não sai, ou se algum ponto
+ *    passa a mais de DESVIO_MAXIMO do segmento entre as pontas. A metrópole com trem cujas linhas todas falharam fica sem
+ *    pátio; o tronco acaba na chave mais longe que tem linha.
  * 5. O RAMAL ("quando houver um desvio, ele levará a uma cidade menor"): 30% das vilas cuja linha mais perto passa
  *    entre raio + 700 e 2.500 do centro ganham um ramal, que sai da linha pela corda de 1/4 (a agulha) e termina numa
  *    porta cardeal a raio + 48 da vila (deslizada até 32 de lado), com 160 blocos retos e planos (a plataforma da
@@ -51,11 +61,13 @@ import com.devilsden.ruinas.povoado.Roteador.Obstaculo;
  *   (Povoados.sortear), então duas metrópoles a mais de N quadrados uma da outra ficam a mais de N·6.144 + 2·764. Com
  *   BUSCA = 3: 3·6.144 + 1.528 = 19.960 > 16.384. As testemunhas do RNG ficam a menos de d de m, e a vizinha mais perto
  *   de o importa só se m for mais perto que ela: a busca de ±3 quadrados (49 sorteios) em volta de m e de o é exata;
- * - todo ponto da linha fica a até DESVIO_MAXIMO do segmento entre as gargantas, que ficam a até 520 + 48 + 320 dos
- *   centros, e o pátio fica a até ~910 do centro: tudo de um par fica a até ALCANCE_DO_PAR = 2.920 do segmento entre os
- *   centros. Um ponto do retângulo perto dessa linha fica a até LIGACAO_MAXIMA/2 + ALCANCE_DO_PAR = 11.112 de uma das
- *   pontas: varrer os quadrados de metrópole do retângulo alargado disso acha toda linha (na região de 256 com a folga
- *   de 64, são 4 a 5 quadrados de cada lado, ±2 em volta do da região);
+ * - todo ponto da linha fica a até DESVIO_MAXIMO do segmento entre as pontas dela, que ficam no tronco, a até 520 + 48
+ *   + 320 + TRONCO_MAXIMO dos centros, e o pátio com o tronco fica a até isso do centro: tudo de um par (a linha e os
+ *   dois pátios) fica a até ALCANCE_DO_PAR = 3.368 do segmento entre os centros. Um ponto do retângulo perto dessa
+ *   linha fica a até LIGACAO_MAXIMA/2 + ALCANCE_DO_PAR = 11.560 de uma das pontas: varrer os quadrados de metrópole do
+ *   retângulo alargado disso acha toda linha (na região de 256 com a folga de 64, ±2 quadrados em volta do da região);
+ * - o pátio de m (o tronco aparado na última chave com linha) depende das linhas de m, e as linhas só leem os pátios
+ *   PLANEJADOS (o rumo, o tronco inteiro e as chaves, que saem de ligadas(m), das rodovias e do chão): sem ciclo;
  * - o ramal fica inteiro a até RAMAL_ALCANCE da vila dele (a trava): as vilas dos quadrados do retângulo alargado
  *   disso bastam. O ramal lê as linhas, e os ramais de semente menor a até 2·RAMAL_ALCANCE (a dependência só desce na
  *   semente: não há ciclo, e o valor não depende de quem pede primeiro); as linhas nunca leem os ramais.
@@ -70,8 +82,9 @@ public final class Ferrovias {
 	/**
 	 * A fração das metrópoles com trem (proposta do agente, 07/10/2026; a constante para mudar se a leitura de "3 pátios
 	 * a cada 10 metrópoles" estiver errada). Medido (FerroviasTest, 07/10/2026, 5 mundos de 98 × 98 km com os vulcões,
-	 * 609 metrópoles): com 0,31 e LIGACAO_MAXIMA 16.384, 30,7% das metrópoles têm trem e 29,6% ficam com pátio (1,55
-	 * pátios cada; 0,46 pátio por metrópole); 3,5% das ligações ficam sem linha (rota, pátio ou altura). A simulação
+	 * 609 metrópoles): com 0,31 e LIGACAO_MAXIMA 16.384, 30,7% das metrópoles têm trem e 29,7% ficam com pátio, um só
+	 * cada (0,30 pátio por metrópole; na rodada 1, com um pátio por linha, eram 1,55 cada e 0,46 por metrópole); 3,5% das
+	 * ligações ficam sem linha (rota, pátio ou altura). A simulação
 	 * só da topologia (scratchpad/ferro_m4a1a/topo_trem.py, 5 sais, 1.130 metrópoles) dava, com linha antes das
 	 * falhas: 0,30 → 27,1 / 31,0 / 31,6% e 0,35 → 32,7 / 36,6 / 37,3% com 12.288 / 16.384 / 20.480 de ligação máxima;
 	 * com 0,34 no Java, 33,3% com pátio.
@@ -114,6 +127,32 @@ public final class Ferrovias {
 	static final int ESQUERDA_DEPOIS = 8;
 	/** A meia largura de uma via (o lastro e a berma: Via.FERROVIA). */
 	public static final double MEIA_LARGURA = Povoados.Via.FERROVIA.borda;
+
+	// ------------------------------------------------------------------ o tronco e as chaves (um pátio por metrópole)
+	/**
+	 * As chaves do tronco (blocos ao longo dele, desde a garganta; proposta do agente, 07/10/2026): a primeira de um lado
+	 * a PRIMEIRA_CHAVE, as do outro lado ENTRE_CHAVES/2 depois (duas agulhas na mesma coluna ficariam confusas), e as do
+	 * mesmo lado a ENTRE_CHAVES uma da outra: as linhas saem a 45° e correm paralelas a ENTRE_CHAVES·sen 45° = 90 blocos
+	 * (nunca a 4 ou 8, que leria como erro). A linha que segue reta começa DEPOIS_DA_ULTIMA depois da última chave de lado.
+	 */
+	static final int PRIMEIRA_CHAVE = 64;
+	static final int ENTRE_CHAVES = 128;
+	static final int DEPOIS_DA_ULTIMA = 64;
+	/** Mais ligações que isto de um lado do pátio ficam sem chave (e sem linha). */
+	static final int CHAVES_POR_LADO = 3;
+	/** O tronco mais comprido (blocos): a última chave do lado que começa depois, mais DEPOIS_DA_ULTIMA. */
+	public static final int TRONCO_MAXIMO = PRIMEIRA_CHAVE + ENTRE_CHAVES / 2 + (CHAVES_POR_LADO - 1) * ENTRE_CHAVES + DEPOIS_DA_ULTIMA;
+	/** O raio da curva de 45° de cada chave de lado (fixo: a curva começa na chave). */
+	static final double RAIO_DA_CHAVE = 300;
+	/** A ligação mais de frente do pátio sai reta pela ponta do tronco se o ângulo dela (visto da garganta) for até isto. */
+	static final double ANGULO_DA_RETA = 67.5;
+	/**
+	 * A trava do próprio pátio: nos primeiros e nos últimos LIVRE_DO_CORPO blocos a linha pode encostar no corpo do pátio
+	 * (ela sai da garganta), e nos primeiros e nos últimos LIVRE_DO_TRONCO, no tronco (a curva da chave só se afasta 29
+	 * blocos em 128). Depois disso, nada de passar por cima do próprio pátio.
+	 */
+	static final double LIVRE_DO_CORPO = 48;
+	static final double LIVRE_DO_TRONCO = 240;
 
 	// ------------------------------------------------------------------ a linha
 	/** Os discos que a rota não atravessa: vila, metrópole de fora, as metrópoles das pontas, os pátios dos outros, vulcão. */
@@ -179,8 +218,8 @@ public final class Ferrovias {
 	// ------------------------------------------------------------------ as regiões
 	static final int REGIAO = 256;
 	static final double FOLGA_REGIAO = 64;
-	/** Tudo de um par (a linha e os dois pátios) fica a até isto do segmento entre os centros. */
-	static final double ALCANCE_DO_PAR = DESVIO_MAXIMO + 520 + PORTA + PATIO + 32;
+	/** Tudo de um par (a linha e os dois pátios, com o tronco) fica a até isto do segmento entre os centros. */
+	static final double ALCANCE_DO_PAR = DESVIO_MAXIMO + 520 + PORTA + PATIO + TRONCO_MAXIMO + 32;
 	/** Um ponto perto de uma linha fica a até isto de uma das pontas. */
 	static final double ALCANCE_DA_LINHA = LIGACAO_MAXIMA / 2 + ALCANCE_DO_PAR;
 
@@ -188,6 +227,8 @@ public final class Ferrovias {
 	static final long SAL_TREM = 0x7E3AF3C0D1A50001L;
 	static final long SAL_LINHA = 0xF32207A11L;
 	static final long SAL_PATIO = 0xBA7109A71L;
+	/** Só para a semente do tronco (não é sorteio: nenhum dado usa este sal). */
+	static final long SAL_TRONCO = 0x7E0C0C4A7EL;
 	static final long SAL_RAMAL = 0x7A3A1D35AL;
 	static final long C_COM_TREM = 1000;
 	static final long C_LINHA = 1001;
@@ -219,9 +260,11 @@ public final class Ferrovias {
 	/**
 	 * O que o chunk, o perfil e as plantas recebem de um trilho: o eixo (o Trecho, Via.FERROVIA), as pernas (o Desenho),
 	 * quanto ele ocupa de cada lado do eixo (esquerda: lado < 0 do Povoados.posicao; direita: lado > 0), e:
-	 * - 'ordem': 0 na linha e no ramal; no pátio, 1 a via principal e 2, 3... as laterais (a principal ganha a coluna);
+	 * - 'ordem': 0 na linha e no ramal; no pátio, 0 o tronco, 1 a via principal e 2, 3... as laterais (a principal ganha a
+	 *   coluna das laterais);
 	 * - 'mae', 'agulha' e 'sentido': o trilho de onde este sai, a estação dele onde sai, e se sai andando para as estações
-	 *   maiores (+1) ou menores (-1) da mãe; null, 0 e 0 na linha e na via principal;
+	 *   maiores (+1) ou menores (-1) da mãe; null, 0 e 0 na linha, no tronco e na via principal (a linha que sai do tronco
+	 *   é achada pelo Patio: ela começa e termina em cima do tronco, ou na garganta);
 	 * - 'alturaA' e 'alturaB': o topo do lastro preso nas pontas (o H dos pátios; no ramal, o da plataforma na ponta B, e
 	 *   NaN na A, que sai do perfil da mãe).
 	 */
@@ -238,21 +281,26 @@ public final class Ferrovias {
 	}
 
 	/**
-	 * O PÁTIO terminal de uma linha (plano §3.3): a via principal (da garganta G, a ponta de fora, até o para-choque), as
-	 * vias laterais (cada uma um Trilho de papel PATIO), a meia largura do conjunto de cada lado do eixo da principal e
-	 * a altura plana H (o topo do lastro). Mais: a metrópole dele, a outra ponta da linha e o rumo (de 0 a 7, para fora).
+	 * O PÁTIO terminal da metrópole, um só (plano §3.3; rodada 2): a via principal (da garganta G, a ponta de fora, até o
+	 * para-choque), as vias laterais (cada uma um Trilho de papel PATIO), a meia largura do conjunto de cada lado do eixo
+	 * da principal e a altura plana H (o topo do lastro). Mais: a metrópole, o rumo (de 0 a 7, para fora) e o TRONCO (a
+	 * continuação reta da principal para fora da garganta, papel PATIO, ordem 0, plano em H, de onde as linhas saem pelas
+	 * chaves; null com uma linha só, que sai da garganta).
 	 */
-	public record Patio(Trilho principal, List<Trilho> vias, double meiaEsquerda, double meiaDireita, double H, Povoado metropole, Povoado para,
-			int rumo) {
+	public record Patio(Trilho principal, List<Trilho> vias, double meiaEsquerda, double meiaDireita, double H, Povoado metropole, int rumo,
+			Trilho tronco) {
 		public long semente() {
 			return this.principal.semente();
 		}
 
-		/** A principal e as laterais. */
+		/** A principal, as laterais e o tronco. */
 		public List<Trilho> trilhos() {
 			List<Trilho> todos = new ArrayList<>();
 			todos.add(this.principal);
 			todos.addAll(this.vias);
+			if (this.tronco != null) {
+				todos.add(this.tronco);
+			}
 			return todos;
 		}
 
@@ -261,18 +309,47 @@ public final class Ferrovias {
 			Trecho t = this.principal.trecho();
 			return Povoados.pontoNaEstacao(t, t.comprimento() / 2);
 		}
+
+		/** O bloco da garganta (a ponta de fora da principal, onde o tronco começa). */
+		public int[] garganta() {
+			Perna p = this.principal.pernas().get(0);
+			return new int[] {p.x0(), p.z0()};
+		}
+
+		/** O bloco da ponta de fora do tronco (a garganta, sem tronco). */
+		public int[] pontaDoTronco() {
+			if (this.tronco == null) {
+				return this.garganta();
+			}
+			Perna p = this.tronco.pernas().get(0);
+			return new int[] {p.x1(), p.z1()};
+		}
 	}
 
-	/** Uma linha entre duas metrópoles: 'de' é a "menor" das duas (Povoados.menor), e o trilho vai da garganta dela até a da outra. */
-	public record Linha(long semente, Povoado de, Povoado ate, Trilho trilho, Patio patioDe, Patio patioAte) {
+	/** Uma linha entre duas metrópoles: 'de' é a "menor" das duas (Povoados.menor), e o trilho vai da chave dela até a da outra. */
+	public record Linha(long semente, Povoado de, Povoado ate, Trilho trilho) {
 	}
 
 	/** A vila "ao lado" de uma linha: a linha, a estação dela mais perto do centro da vila e a distância. */
 	public record AoLado(Trilho linha, double estacao, double distancia) {
 	}
 
-	/** A porta de uma ligação: para quem, o rumo (para fora) e o pátio. */
-	private record Porta(Povoado para, int rumo, Patio patio) {
+	/**
+	 * A CHAVE de uma ligação no tronco do pátio: para quem; o lado (0: segue reta pela ponta do tronco, ou sai da garganta
+	 * sem tronco; +1 ou -1: sai para o rumo k + lado); a estação dela no tronco (passos desde a garganta: a agulha, ou a
+	 * ponta do tronco na reta); a ponta da linha (um passo antes da agulha, em cima do tronco; na reta, a ponta do tronco);
+	 * o rumo em que a linha sai (k + lado); o vértice da curva de 45° (no eixo do tronco; null na reta); e onde o A*
+	 * começa (depois da curva inteira, para a primeira perna dele caber o arco da chave; na reta, a ponta).
+	 */
+	private record Chave(Povoado para, int lado, int passos, int[] ponta, int rumoFora, int[] vertice, int[] inicio) {
+		/** Onde a rota que CHEGA por esta chave termina: o vértice da curva (de lado) ou a ponta (na reta). */
+		int[] alvo() {
+			return this.lado != 0 ? this.vertice : this.ponta;
+		}
+	}
+
+	/** O pátio PLANEJADO de uma metrópole: o pátio com o tronco inteiro e as chaves das ligações (pela semente da outra). */
+	private record Plano(Patio patio, Map<Long, Chave> chaves) {
 	}
 
 	private final Povoados povoados;
@@ -280,7 +357,8 @@ public final class Ferrovias {
 	private final Vulcoes vulcoes;
 	private final Guardados<Long, Optional<Povoado>> vizinhas = new Guardados<>(8192);
 	private final Guardados<Long, List<Povoado>> ligadas = new Guardados<>(4096);
-	private final Guardados<Long, Map<Long, Porta>> portas = new Guardados<>(1024);
+	private final Guardados<Long, Optional<Plano>> planos = new Guardados<>(1024);
+	private final Guardados<Long, Optional<Patio>> patiosFeitos = new Guardados<>(1024);
 	private final Guardados<Long, Optional<Linha>> linhas = new Guardados<>(512);
 	private final Guardados<Long, Optional<Trilho>> ramais = new Guardados<>(4096);
 	private final Guardados<Long, List<Trilho>> linhasPorRegiao = new Guardados<>(4096);
@@ -391,17 +469,22 @@ public final class Ferrovias {
 	}
 
 	// ======================================================================================= o pátio
-	/** As portas de m: para cada metrópole ligada (pela semente dela), o rumo e o pátio que couberam. */
-	private Map<Long, Porta> portas(Povoado m) {
+	/**
+	 * O pátio PLANEJADO de m (um só por metrópole): o rumo, o pátio com o tronco inteiro e as chaves de todas as ligações.
+	 * Sai só de ligadas(m), das rodovias, dos povoados, dos vulcões e do chão (para H): as linhas leem só isto, nunca o
+	 * pátio final (que depende delas). Null se m não tem ligação ou se nenhum rumo coube.
+	 */
+	private Plano plano(Povoado m) {
 		List<Povoado> lig = this.ligadas(m);
 		if (lig.isEmpty()) {
-			return Map.of();
+			return null;
 		}
-		Map<Long, Porta> guardada = this.portas.get(m.semente());
-		if (guardada != null) {
-			return guardada;
+		Optional<Plano> guardado = this.planos.get(m.semente());
+		if (guardado != null) {
+			return guardado.orElse(null);
 		}
-		double alcance = m.raio() + PORTA + PATIO + DEPOIS_DO_PATIO + 200;
+		// o pátio, o tronco e o caminho obrigado das chaves (até ~940 blocos da garganta) ficam dentro disto
+		double alcance = m.raio() + PORTA + PATIO + TRONCO_MAXIMO + 1100;
 		int x0 = (int) Math.floor(m.x() - alcance);
 		int z0 = (int) Math.floor(m.z() - alcance);
 		int x1 = (int) Math.ceil(m.x() + alcance);
@@ -410,32 +493,164 @@ public final class Ferrovias {
 		List<Double> saidas = saidas(m, rodovias);
 		List<Povoado> nos = this.nosEm(x0, z0, x1, z1);
 		List<double[]> vulcoes = this.vulcoes.centros(x0 - FOLGA_VULCAO, z0 - FOLGA_VULCAO, x1 + FOLGA_VULCAO, z1 + FOLGA_VULCAO);
-		boolean[] usados = new boolean[8];
-		Map<Long, Porta> saida = new LinkedHashMap<>();
-		for (Povoado o : lig) {
-			long sp = Povoados.mistura(m.semente() ^ Povoados.mistura(o.semente()) ^ SAL_PATIO);
-			int vias = Math.min(VIAS_ATE, 1 + (int) (this.povoados.dado(sp, 0, C_VIAS) * VIAS_ATE));
-			int direita = Math.min(vias, (int) (this.povoados.dado(sp, 1, C_LADO_DAS_VIAS) * (vias + 1)));
-			for (int k : candidatos(Math.atan2(o.z() - m.z(), o.x() - m.x()))) {
-				if (usados[k] || !this.cabe(m, k, vias, direita, rodovias, saidas, nos, vulcoes)) {
-					continue;
+		long sp = Povoados.mistura(m.semente() ^ SAL_PATIO);
+		int vias = Math.min(VIAS_ATE, 1 + (int) (this.povoados.dado(sp, 0, C_VIAS) * VIAS_ATE));
+		int direita = Math.min(vias, (int) (this.povoados.dado(sp, 1, C_LADO_DAS_VIAS) * (vias + 1)));
+		// o primeiro rumo (na ordem do custo) em que o pátio cabe e nenhuma chave tem o caminho fechado; senão, o que fecha menos
+		int melhorK = -1;
+		int menosFechadas = Integer.MAX_VALUE;
+		for (int k : rumos(m, lig)) {
+			Map<Long, Chave> chaves = new LinkedHashMap<>();
+			int tronco = chaves(m, k, lig, chaves);
+			if (!this.cabe(m, k, vias, direita, tronco, rodovias, saidas, nos, vulcoes)) {
+				continue;
+			}
+			int fechadas = 0;
+			for (Chave c : chaves.values()) {
+				fechadas += this.livre(m, c, nos, vulcoes) ? 0 : 1;
+			}
+			if (fechadas < menosFechadas) {
+				menosFechadas = fechadas;
+				melhorK = k;
+				if (fechadas == 0) {
+					break;
 				}
-				usados[k] = true;
-				saida.put(o.semente(), new Porta(o, k, this.patio(m, o, k, sp, vias, direita)));
-				break;
 			}
 		}
-		return this.portas.guardar(m.semente(), Collections.unmodifiableMap(saida));
+		Plano achado = null;
+		if (melhorK >= 0) {
+			Map<Long, Chave> chaves = new LinkedHashMap<>();
+			int tronco = chaves(m, melhorK, lig, chaves);
+			achado = new Plano(this.patio(m, melhorK, sp, vias, direita, tronco), Collections.unmodifiableMap(chaves));
+		}
+		return this.planos.guardar(m.semente(), Optional.ofNullable(achado)).orElse(null);
 	}
 
-	/** Os 5 rumos mais perto do ângulo 'alvo', na ordem da diferença (mais PENALIDADE_DIAGONAL nas diagonais). */
-	static List<Integer> candidatos(double alvo) {
-		Integer[] k = {0, 1, 2, 3, 4, 5, 6, 7};
-		Arrays.sort(k, Comparator.comparingDouble((Integer r) -> diferenca(r * 45.0, Math.toDegrees(alvo))).thenComparingInt(r -> r));
-		Integer[] cinco = Arrays.copyOf(k, 5);
-		Arrays.sort(cinco, Comparator.comparingDouble((Integer r) -> diferenca(r * 45.0, Math.toDegrees(alvo)) + (r % 2 == 1 ? PENALIDADE_DIAGONAL : 0))
-				.thenComparingInt(r -> r));
-		return List.of(cinco);
+	/**
+	 * O caminho que a linha da chave c é obrigada a fazer está livre? É o que o A* não escolhe: na chave de lado, o eixo
+	 * da agulha até o vértice e a diagonal dele até 2 nós da grade depois da curva (antes disso o A* não vira) ou a reta
+	 * final de quem chega (RETA_FINAL); na reta, o mesmo a partir da ponta. Livre: longe de vulcão, de vila e de outra
+	 * metrópole (o disco da rota mais a folga do nó, 0,75 da grade) e fora do proibido. ⛑ 07/10/2026, a primeira medida
+	 * do pátio único (FerroviasTest): sem isto, 10,4% das ligações ficavam sem linha, e em 14 das 21 rotas que não saíam
+	 * havia um vulcão (13) ou uma vila (1) nesse caminho; com isto, 3,5%, como no pátio por linha.
+	 */
+	private boolean livre(Povoado m, Chave c, List<Povoado> nos, List<double[]> vulcoes) {
+		double folgaDoNo = 0.75 * Roteador.GRADE_LINHA;
+		List<int[]> pontos = new ArrayList<>();
+		pontos.add(c.ponta());
+		int kf = c.rumoFora();
+		int[] f = Roteador.RUMO[kf];
+		int[] de = c.lado() != 0 ? c.vertice() : c.ponta();
+		if (c.lado() != 0) {
+			pontos.add(de);
+		}
+		int depois = c.lado() != 0 ? Roteador.corte(kf, RAIO_DA_CHAVE) + 1 : 0;
+		int n = Math.max(depois + 2 * Roteador.GRADE_LINHA, passosDe(kf, RETA_FINAL));
+		pontos.add(new int[] {de[0] + f[0] * n, de[1] + f[1] * n});
+		for (int i = 0; i + 1 < pontos.size(); i++) {
+			double ax = pontos.get(i)[0] + 0.5;
+			double az = pontos.get(i)[1] + 0.5;
+			double bx = pontos.get(i + 1)[0] + 0.5;
+			double bz = pontos.get(i + 1)[1] + 0.5;
+			for (double[] v : vulcoes) {
+				if (Roteador.distanciaAoSegmento(v[0], v[1], ax, az, bx, bz) < FOLGA_VULCAO + folgaDoNo) {
+					return false;
+				}
+			}
+			for (Povoado no : nos) {
+				if (no.equals(m)) {
+					continue;
+				}
+				double folga = no.raio() + (no.tipo() == Tipo.VILA ? FOLGA_VILA : FOLGA_METROPOLE) + folgaDoNo;
+				if (Roteador.distanciaAoSegmento(no.x() + 0.5, no.z() + 0.5, ax, az, bx, bz) < folga) {
+					return false;
+				}
+			}
+			double l = Math.hypot(bx - ax, bz - az);
+			for (double t = 0; t <= l; t += 8) {
+				if (this.povoados.proibido((int) Math.floor(ax + (bx - ax) * t / l), (int) Math.floor(az + (bz - az) * t / l))) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Os 8 rumos do pátio, na ordem do custo: a soma, pelas ligações, do quadrado do ângulo entre o rumo e a direção da
+	 * outra metrópole (mais PENALIDADE_DIAGONAL na diagonal: as pontas da cruz de avenidas são N, L, S e O). O quadrado
+	 * puxa para a direção média das ligações, e com duas ligações opostas escolhe o rumo de través (as duas viram 90°)
+	 * em vez de uma de frente e a outra dando a volta na cidade. Com uma ligação só, é o rumo mais perto dela.
+	 */
+	static List<Integer> rumos(Povoado m, List<Povoado> lig) {
+		double[] custo = new double[8];
+		for (int k = 0; k < 8; k++) {
+			for (Povoado o : lig) {
+				double d = diferenca(k * 45.0, Math.toDegrees(Math.atan2(o.z() - m.z(), o.x() - m.x()))) + ((k & 1) == 1 ? PENALIDADE_DIAGONAL : 0);
+				custo[k] += d * d;
+			}
+		}
+		Integer[] ordem = {0, 1, 2, 3, 4, 5, 6, 7};
+		Arrays.sort(ordem, Comparator.comparingDouble((Integer k) -> custo[k]).thenComparingInt(k -> k));
+		return List.of(ordem);
+	}
+
+	/**
+	 * As chaves das ligações de m com o pátio no rumo k (em 'saida', pela semente da outra metrópole); devolve o
+	 * comprimento do tronco em passos (0: sem tronco). Com uma ligação só, ela sai reta da garganta. Com mais: a ligação
+	 * mais de frente (o menor ângulo visto da garganta, até ANGULO_DA_RETA) segue reta pela ponta do tronco; as outras
+	 * saem pelo lado do ângulo delas (positivo: o rumo k + 1), as mais de trás mais perto da garganta (assim as linhas do
+	 * mesmo lado não se cruzam ao sair); mais de CHAVES_POR_LADO num lado ficam sem chave.
+	 */
+	static int chaves(Povoado m, int k, List<Povoado> lig, Map<Long, Chave> saida) {
+		int[] g = garganta(m, k);
+		int[] u = Roteador.RUMO[k];
+		int n = lig.size();
+		if (n == 1) {
+			saida.put(lig.get(0).semente(), new Chave(lig.get(0), 0, 0, g, k, null, g));
+			return 0;
+		}
+		double[] fi = new double[n];
+		int reta = -1;
+		for (int i = 0; i < n; i++) {
+			Povoado o = lig.get(i);
+			double dx = o.x() - g[0];
+			double dz = o.z() - g[1];
+			fi[i] = Math.toDegrees(Math.atan2(u[0] * dz - u[1] * dx, u[0] * dx + u[1] * dz));
+			if (Math.abs(fi[i]) <= ANGULO_DA_RETA && (reta < 0 || Math.abs(fi[i]) < Math.abs(fi[reta]))) {
+				reta = i;
+			}
+		}
+		int ultima = 0;
+		int corte = Roteador.corte(k, RAIO_DA_CHAVE);
+		for (int lado : new int[] {1, -1}) {
+			List<Integer> deste = new ArrayList<>();
+			for (int i = 0; i < n; i++) {
+				if (i != reta && (fi[i] >= 0 ? 1 : -1) == lado) {
+					deste.add(i);
+				}
+			}
+			deste.sort(Comparator.comparingDouble((Integer i) -> -Math.abs(fi[i])).thenComparingInt(i -> i));
+			int kf = (k + lado) & 7;
+			int[] f = Roteador.RUMO[kf];
+			int depois = Roteador.corte(kf, RAIO_DA_CHAVE) + 1;
+			for (int j = 0; j < deste.size() && j < CHAVES_POR_LADO; j++) {
+				Povoado o = lig.get(deste.get(j));
+				int e = passosDe(k, PRIMEIRA_CHAVE + (lado < 0 ? ENTRE_CHAVES / 2 : 0) + j * ENTRE_CHAVES);
+				int[] ponta = {g[0] + u[0] * (e - 1), g[1] + u[1] * (e - 1)};
+				int[] v = {g[0] + u[0] * (e + corte), g[1] + u[1] * (e + corte)};
+				int[] w = {v[0] + f[0] * depois, v[1] + f[1] * depois};
+				saida.put(o.semente(), new Chave(o, lado, e, ponta, kf, v, w));
+				ultima = Math.max(ultima, e);
+			}
+		}
+		if (reta < 0) {
+			return ultima;
+		}
+		int fim = ultima + passosDe(k, DEPOIS_DA_ULTIMA);
+		int[] t = {g[0] + u[0] * fim, g[1] + u[1] * fim};
+		saida.put(lig.get(reta).semente(), new Chave(lig.get(reta), 0, fim, t, k, null, t));
+		return fim;
 	}
 
 	/** A diferença entre dois ângulos (graus), de 0 a 180. */
@@ -471,6 +686,14 @@ public final class Ferrovias {
 		return new int[] {(int) Math.floor(m.x() + 0.5 + distancia * u[0] / l), (int) Math.floor(m.z() + 0.5 + distancia * u[1] / l)};
 	}
 
+	/** O bloco da garganta do pátio de m no rumo k: a porta mais PATIO blocos para fora. */
+	static int[] garganta(Povoado m, int k) {
+		int[] p = porta(m, k, m.raio() + PORTA);
+		int[] u = Roteador.RUMO[k];
+		int n = passosDe(k, PATIO);
+		return new int[] {p[0] + u[0] * n, p[1] + u[1] * n};
+	}
+
 	/** Quantos passos do rumo k dão 'blocos' blocos (o eixo, 1 bloco por passo; a diagonal, √2). */
 	static int passosDe(int k, double blocos) {
 		return (int) Math.round((k & 1) == 0 ? blocos : blocos / Math.sqrt(2));
@@ -481,8 +704,12 @@ public final class Ferrovias {
 		return (k & 1) == 0 ? 4 : 3 * Math.sqrt(2);
 	}
 
-	/** O pátio de m no rumo k (mais DEPOIS_DO_PATIO de linha) passa nos testes? */
-	private boolean cabe(Povoado m, int k, int vias, int direita, List<Trecho> rodovias, List<Double> saidas, List<Povoado> nos,
+	/**
+	 * O pátio de m no rumo k, com o tronco de 'tronco' passos, passa nos testes? O corpo, o tronco e mais linha reta
+	 * depois dele (DEPOIS_DO_PATIO, ou metade disso depois do tronco comprido) ficam longe de vulcão, vila, metrópole e
+	 * rodovia, fora do proibido, e o rumo a 15° ou mais das saídas das rodovias de m.
+	 */
+	private boolean cabe(Povoado m, int k, int vias, int direita, int tronco, List<Trecho> rodovias, List<Double> saidas, List<Povoado> nos,
 			List<double[]> vulcoes) {
 		for (double s : saidas) {
 			if (diferenca(k * 45.0, s) < ANGULO_DAS_SAIDAS) {
@@ -491,7 +718,7 @@ public final class Ferrovias {
 		}
 		int[] p = porta(m, k, m.raio() + PORTA);
 		int[] u = Roteador.RUMO[k];
-		int n = passosDe(k, PATIO + DEPOIS_DO_PATIO);
+		int n = passosDe(k, PATIO + Math.max(DEPOIS_DO_PATIO, tronco * Math.hypot(u[0], u[1]) + DEPOIS_DO_PATIO / 2.0));
 		double ax = p[0] + 0.5;
 		double az = p[1] + 0.5;
 		double bx = ax + u[0] * n;
@@ -532,8 +759,8 @@ public final class Ferrovias {
 		return true;
 	}
 
-	/** O pátio de m (a ligação com o) no rumo k: a principal, as laterais em escada, as meias larguras e H. */
-	private Patio patio(Povoado m, Povoado o, int k, long sp, int vias, int direita) {
+	/** O pátio de m no rumo k: a principal, as laterais em escada, as meias larguras, H e o tronco de 'tronco' passos. */
+	private Patio patio(Povoado m, int k, long sp, int vias, int direita, int tronco) {
 		int[] p = porta(m, k, m.raio() + PORTA);
 		int[] u = Roteador.RUMO[k];
 		int ke = (k + 4) & 7;
@@ -588,7 +815,19 @@ public final class Ferrovias {
 		}
 		double meiaDireita = MEIA_LARGURA + direita * espaco(k);
 		double meiaEsquerda = MEIA_LARGURA + (vias - direita) * espaco(k);
-		return new Patio(principal, List.copyOf(laterais), meiaEsquerda, meiaDireita, h, m, o, k);
+		return new Patio(principal, List.copyOf(laterais), meiaEsquerda, meiaDireita, h, m, k, tronco > 0 ? tronco(gx, gz, k, tronco, sp, h) : null);
+	}
+
+	/**
+	 * O tronco: a principal continuada reta para fora da garganta (gx, gz), 'passos' passos no rumo k, plano em h. A
+	 * semente leva o comprimento: o tronco aparado (pátio) e o inteiro (plano) nunca têm a mesma.
+	 */
+	private static Trilho tronco(int gx, int gz, int k, int passos, long sp, double h) {
+		int[] u = Roteador.RUMO[k];
+		long st = Povoados.mistura(Povoados.mistura(sp ^ SAL_TRONCO) + passos);
+		List<Perna> pernas = List.of(new Perna(gx, gz, 4 * k, passos, 0));
+		Trecho t = Roteador.trecho(no(gx, gz, st ^ 1), no(gx + u[0] * passos, gz + u[1] * passos, st ^ 2), st, pernas);
+		return new Trilho(t, Papel.PATIO, 0, pernas, MEIA_LARGURA, MEIA_LARGURA, null, 0, 0, h, h);
 	}
 
 	/** Um nó sintético (a ponta de um trilho): não é povoado, só o lugar e uma semente. */
@@ -596,16 +835,84 @@ public final class Ferrovias {
 		return new Povoado(Tipo.CRUZAMENTO, x, z, 0, semente);
 	}
 
-	/** Os pátios de m que existem (os das linhas que saíram), na ordem das ligações. */
-	public List<Patio> patios(Povoado m) {
-		List<Patio> saida = new ArrayList<>();
+	/**
+	 * O PÁTIO de m (um só), ou null: o planejado, com o tronco aparado na chave mais longe que tem linha (sem toco de
+	 * trilho morto depois dela). Sem nenhuma linha que saiu, m fica sem pátio.
+	 */
+	public Patio patio(Povoado m) {
+		if (!this.comTrem(m)) {
+			return null;
+		}
+		Optional<Patio> guardado = this.patiosFeitos.get(m.semente());
+		if (guardado != null) {
+			return guardado.orElse(null);
+		}
+		Patio p = this.calcularPatio(m);
+		return this.patiosFeitos.guardar(m.semente(), Optional.ofNullable(p)).orElse(null);
+	}
+
+	private Patio calcularPatio(Povoado m) {
+		Plano plano = this.plano(m);
+		if (plano == null) {
+			return null;
+		}
+		int ate = -1;
 		for (Povoado o : this.ligadas(m)) {
-			Linha l = this.linha(m, o);
-			if (l != null) {
-				saida.add(l.de().equals(m) ? l.patioDe() : l.patioAte());
+			Chave c = plano.chaves().get(o.semente());
+			if (c != null && this.linha(m, o) != null) {
+				ate = Math.max(ate, c.passos());
+			}
+		}
+		if (ate < 0) {
+			return null;
+		}
+		Patio p = plano.patio();
+		if (p.tronco() == null || ate == p.tronco().pernas().get(0).passos()) {
+			return p;
+		}
+		int[] g = p.garganta();
+		Trilho tronco = ate > 0 ? tronco(g[0], g[1], p.rumo(), ate, p.semente(), p.H()) : null;
+		return new Patio(p.principal(), p.vias(), p.meiaEsquerda(), p.meiaDireita(), p.H(), m, p.rumo(), tronco);
+	}
+
+	/** O pátio de m numa lista (vazia sem pátio; nunca mais de um). */
+	public List<Patio> patios(Povoado m) {
+		Patio p = this.patio(m);
+		return p == null ? List.of() : List.of(p);
+	}
+
+	/** Os pátios PLANEJADOS (com o tronco inteiro) das metrópoles com trem de 'nos': o que a rota e as travas leem (sem ciclo). */
+	private List<Patio> patiosPlanejados(List<Povoado> nos) {
+		List<Patio> saida = new ArrayList<>();
+		for (Povoado no : nos) {
+			if (no.tipo() != Tipo.METROPOLE || !this.comTrem(no)) {
+				continue;
+			}
+			Plano plano = this.plano(no);
+			if (plano != null) {
+				saida.add(plano.patio());
 			}
 		}
 		return saida;
+	}
+
+	/**
+	 * O disco que a rota não atravessa: o pátio e o tronco inteiros, mais FOLGA_PATIO. O da própria ponta é só o corpo
+	 * do pátio, 8 blocos menor que ele: a linha sai da garganta (ou do tronco), e o A* precisa sair dali. A trava confere o
+	 * resto pelo eixo.
+	 */
+	private static Obstaculo obstaculo(Patio o, boolean proprio) {
+		if (proprio) {
+			double[] meio = o.meio();
+			return new Obstaculo(meio[0], meio[1], o.principal().trecho().comprimento() / 2 - 8);
+		}
+		Perna corpo = o.principal().pernas().get(0);
+		int[] ponta = o.pontaDoTronco();
+		double ax = corpo.x1() + 0.5;
+		double az = corpo.z1() + 0.5;
+		double bx = ponta[0] + 0.5;
+		double bz = ponta[1] + 0.5;
+		return new Obstaculo((ax + bx) / 2, (az + bz) / 2, Math.hypot(bx - ax, bz - az) / 2 + FOLGA_PATIO);
 	}
 
 	// ====================================================================================== a linha
@@ -626,90 +933,103 @@ public final class Ferrovias {
 		if (!this.ligadas(p).contains(q)) {
 			return null;
 		}
-		Porta pp = this.portas(p).get(q.semente());
-		Porta pq = this.portas(q).get(p.semente());
-		if (pp == null || pq == null) {
+		Plano pp = this.plano(p);
+		Plano pq = this.plano(q);
+		Chave cp = pp == null ? null : pp.chaves().get(q.semente());
+		Chave cq = pq == null ? null : pq.chaves().get(p.semente());
+		if (cp == null || cq == null) {
 			return null;
 		}
-		Perna gp = pp.patio().principal().pernas().get(0);
-		Perna gq = pq.patio().principal().pernas().get(0);
-		double distancia = Math.hypot(gq.x0() - gp.x0(), gq.z0() - gp.z0());
+		// as pontas da linha: um passo antes da agulha, em cima do tronco (ou a ponta do tronco, ou a garganta)
+		int[] a = cp.ponta();
+		int[] b = cq.ponta();
+		double distancia = Math.hypot(b[0] - a[0], b[1] - a[1]);
 		if (Math.abs(pp.patio().H() - pq.patio().H()) > 0.9 * SUBIDA_LINHA * distancia) {
 			return null;
 		}
 		double margem = DESVIO_MAXIMO + 700;
-		int x0 = (int) Math.floor(Math.min(gp.x0(), gq.x0()) - margem);
-		int z0 = (int) Math.floor(Math.min(gp.z0(), gq.z0()) - margem);
-		int x1 = (int) Math.ceil(Math.max(gp.x0(), gq.x0()) + margem);
-		int z1 = (int) Math.ceil(Math.max(gp.z0(), gq.z0()) + margem);
+		int x0 = (int) Math.floor(Math.min(a[0], b[0]) - margem);
+		int z0 = (int) Math.floor(Math.min(a[1], b[1]) - margem);
+		int x1 = (int) Math.ceil(Math.max(a[0], b[0]) + margem);
+		int z1 = (int) Math.ceil(Math.max(a[1], b[1]) + margem);
 		List<Povoado> nos = this.nosEm(x0, z0, x1, z1);
-		List<Patio> outros = this.outrosPatios(nos, pp.patio(), pq.patio());
+		List<Patio> patios = this.patiosPlanejados(nos);
 		List<Obstaculo> obstaculos = new ArrayList<>();
 		for (Povoado no : nos) {
 			boolean ponta = no.equals(p) || no.equals(q);
 			double folga = ponta ? FOLGA_PONTA : no.tipo() == Tipo.VILA ? FOLGA_VILA : FOLGA_METROPOLE;
 			obstaculos.add(new Obstaculo(no.x() + 0.5, no.z() + 0.5, no.raio() + folga));
 		}
-		for (Patio o : outros) {
-			double[] meio = o.meio();
-			obstaculos.add(new Obstaculo(meio[0], meio[1], o.principal().trecho().comprimento() / 2 + FOLGA_PATIO));
+		for (Patio o : patios) {
+			obstaculos.add(obstaculo(o, o.metropole().equals(p) || o.metropole().equals(q)));
 		}
 		for (double[] v : this.vulcoes.centros(x0, z0, x1, z1)) {
 			obstaculos.add(new Obstaculo(v[0], v[1], FOLGA_VULCAO));
 		}
 		List<Trecho> rodovias = this.povoados.trechosPerto(x0, z0, x1, z1, PERTO_DA_RODOVIA);
-		int chega = (pq.rumo() + 4) & 7;
-		Roteador.Pedido pedido = new Roteador.Pedido(gp.x0(), gp.z0(), pp.rumo(), gq.x0(), gq.z0(), chega, passosDe(chega, RETA_FINAL),
-				Roteador.GRADE_LINHA, gp.x0() + 0.5, gp.z0() + 0.5, gq.x0() + 0.5, gq.z0() + 0.5, DESVIO_MAXIMO, obstaculos,
-				penalidade(rodovias), Roteador.CURVA * (0.9 + 0.2 * this.povoados.dado(s, 0, C_CURVA)), 0);
-		List<int[]> vertices = Roteador.rota(pedido);
-		if (vertices == null) {
+		// o A* sai depois da curva da chave de p e chega no vértice da curva da chave de q (ou nas pontas, na reta)
+		int chega = (cq.rumoFora() + 4) & 7;
+		int[] inicio = cp.inicio();
+		int[] alvo = cq.alvo();
+		Roteador.Pedido pedido = new Roteador.Pedido(inicio[0], inicio[1], cp.rumoFora(), alvo[0], alvo[1], chega, passosDe(chega, RETA_FINAL),
+				Roteador.GRADE_LINHA, a[0] + 0.5, a[1] + 0.5, b[0] + 0.5, b[1] + 0.5, DESVIO_MAXIMO, obstaculos, penalidade(rodovias),
+				Roteador.CURVA * (0.9 + 0.2 * this.povoados.dado(s, 0, C_CURVA)), 0);
+		List<int[]> rota = Roteador.rota(pedido);
+		if (rota == null) {
 			return null;
 		}
-		List<Perna> pernas = Roteador.desenhar(vertices, null, Roteador.RAIO_DE, Roteador.RAIO_ATE, s, C_RAIO, this.povoados);
+		// as chaves de lado: o passo reto em cima do tronco e a curva de 45° de raio fixo, que começa (ou acaba) na agulha
+		List<int[]> vertices = new ArrayList<>();
+		if (cp.lado() != 0) {
+			vertices.add(cp.ponta());
+			vertices.add(cp.vertice());
+		}
+		vertices.addAll(rota);
+		if (cq.lado() != 0) {
+			vertices.add(cq.ponta());
+		}
+		vertices = Roteador.limpar(vertices);
+		double[] fixo = new double[vertices.size()];
+		Arrays.fill(fixo, Double.NaN);
+		if (cp.lado() != 0) {
+			fixo[1] = RAIO_DA_CHAVE;
+		}
+		if (cq.lado() != 0) {
+			fixo[fixo.length - 2] = RAIO_DA_CHAVE;
+		}
+		List<Perna> pernas = Roteador.desenhar(vertices, fixo, Roteador.RAIO_DE, Roteador.RAIO_ATE, s, C_RAIO, this.povoados);
 		if (pernas == null) {
 			return null;
 		}
-		Trecho t = Roteador.trecho(no(gp.x0(), gp.z0(), s ^ 1), no(gq.x0(), gq.z0(), s ^ 2), s, pernas);
+		Perna primeira = pernas.get(0);
+		Perna ultima = pernas.get(pernas.size() - 1);
+		if (primeira.x0() != a[0] || primeira.z0() != a[1] || ultima.x1() != b[0] || ultima.z1() != b[1]) {
+			return null;
+		}
+		Trecho t = Roteador.trecho(no(a[0], a[1], s ^ 1), no(b[0], b[1], s ^ 2), s, pernas);
 		if (t.comprimento() > SINUOSIDADE_MAXIMA * distancia) {
 			return null;
 		}
-		if (!this.trava(t, nos, List.of(p, q), outros) || longeDemais(t, gp.x0() + 0.5, gp.z0() + 0.5, gq.x0() + 0.5, gq.z0() + 0.5)) {
+		if (!this.trava(t, nos, List.of(p, q), patios) || longeDemais(t, a[0] + 0.5, a[1] + 0.5, b[0] + 0.5, b[1] + 0.5)) {
 			return null;
 		}
 		Trilho trilho = new Trilho(t, Papel.LINHA, 0, List.copyOf(pernas), MEIA_LARGURA, MEIA_LARGURA, null, 0, 0, pp.patio().H(),
 				pq.patio().H());
-		return new Linha(s, p, q, trilho, pp.patio(), pq.patio());
-	}
-
-	/** Os pátios (pelas portas, antes das linhas: sem ciclo) das metrópoles com trem de 'nos', menos os dados. */
-	private List<Patio> outrosPatios(List<Povoado> nos, Patio... menos) {
-		List<Patio> saida = new ArrayList<>();
-		for (Povoado no : nos) {
-			if (no.tipo() != Tipo.METROPOLE || !this.comTrem(no)) {
-				continue;
-			}
-			for (Porta porta : this.portas(no).values()) {
-				boolean fora = true;
-				for (Patio m : menos) {
-					fora &= m.semente() != porta.patio().semente();
-				}
-				if (fora) {
-					saida.add(porta.patio());
-				}
-			}
-		}
-		return saida;
+		return new Linha(s, p, q, trilho);
 	}
 
 	/**
 	 * A trava depois do desenho: nenhum ponto no proibido, nem a menos de raio + FINAL_VILA de uma vila, raio +
-	 * FINAL_METROPOLE de uma metrópole ou raio + FOLGA_PONTA das 'pontas', nem em cima de um dos outros pátios.
+	 * FINAL_METROPOLE de uma metrópole ou raio + FOLGA_PONTA das 'pontas', nem em cima de um pátio (o corpo e o tronco,
+	 * pelo eixo). O pátio das 'pontas' é o de onde a linha sai: ela encosta no corpo só nos LIVRE_DO_CORPO das pontas, e
+	 * no tronco só nos LIVRE_DO_TRONCO (a curva da chave).
 	 */
-	private boolean trava(Trecho t, List<Povoado> nos, List<Povoado> pontas, List<Patio> outros) {
+	private boolean trava(Trecho t, List<Povoado> nos, List<Povoado> pontas, List<Patio> patios) {
+		double comprimento = t.comprimento();
 		for (int i = 0; i < t.xs().length; i++) {
 			double x = t.xs()[i];
 			double z = t.zs()[i];
+			double s = t.s()[i];
 			if (this.povoados.proibido((int) Math.floor(x), (int) Math.floor(z))) {
 				return false;
 			}
@@ -722,11 +1042,20 @@ public final class Ferrovias {
 					return false;
 				}
 			}
-			for (Patio o : outros) {
+			for (Patio o : patios) {
+				boolean proprio = pontas.contains(o.metropole());
 				Perna e = o.principal().pernas().get(0);
 				double longe = Math.max(o.meiaEsquerda(), o.meiaDireita()) + MEIA_LARGURA + 4;
-				if (Roteador.distanciaAoSegmento(x, z, e.x0() + 0.5, e.z0() + 0.5, e.x1() + 0.5, e.z1() + 0.5) < longe) {
+				boolean livre = proprio && (s < LIVRE_DO_CORPO || s > comprimento - LIVRE_DO_CORPO);
+				if (!livre && Roteador.distanciaAoSegmento(x, z, e.x0() + 0.5, e.z0() + 0.5, e.x1() + 0.5, e.z1() + 0.5) < longe) {
 					return false;
+				}
+				if (o.tronco() != null) {
+					Perna tr = o.tronco().pernas().get(0);
+					boolean naChave = proprio && (s < LIVRE_DO_TRONCO || s > comprimento - LIVRE_DO_TRONCO);
+					if (!naChave && Roteador.distanciaAoSegmento(x, z, tr.x0() + 0.5, tr.z0() + 0.5, tr.x1() + 0.5, tr.z1() + 0.5) < 2 * MEIA_LARGURA + 4) {
+						return false;
+					}
 				}
 			}
 		}
@@ -933,15 +1262,14 @@ public final class Ferrovias {
 		int x1 = (int) Math.ceil(Math.max(ax, pv[0]) + margem);
 		int z1 = (int) Math.ceil(Math.max(az, pv[1]) + margem);
 		List<Povoado> nos = this.nosEm(x0, z0, x1, z1);
-		List<Patio> patios = this.outrosPatios(nos);
+		List<Patio> patios = this.patiosPlanejados(nos);
 		List<Obstaculo> obstaculos = new ArrayList<>();
 		for (Povoado no : nos) {
 			double folga = no.equals(v) ? FOLGA_PONTA : no.tipo() == Tipo.VILA ? FOLGA_VILA : FOLGA_METROPOLE;
 			obstaculos.add(new Obstaculo(no.x() + 0.5, no.z() + 0.5, no.raio() + folga));
 		}
 		for (Patio o : patios) {
-			double[] meio = o.meio();
-			obstaculos.add(new Obstaculo(meio[0], meio[1], o.principal().trecho().comprimento() / 2 + FOLGA_PATIO));
+			obstaculos.add(obstaculo(o, false));
 		}
 		for (double[] vc : this.vulcoes.centros(x0, z0, x1, z1)) {
 			obstaculos.add(new Obstaculo(vc[0], vc[1], FOLGA_VULCAO));
@@ -1145,11 +1473,14 @@ public final class Ferrovias {
 					}
 					achados.putIfAbsent(l.trilho().semente(), l.trilho());
 					if (todos) {
-						for (Trilho t : l.patioDe().trilhos()) {
-							achados.putIfAbsent(t.semente(), t);
-						}
-						for (Trilho t : l.patioAte().trilhos()) {
-							achados.putIfAbsent(t.semente(), t);
+						// o pátio de cada ponta (um por metrópole), com o tronco aparado: fica a até ALCANCE_DO_PAR deste par
+						for (Povoado ponta : new Povoado[] {m, o}) {
+							Patio pt = this.patio(ponta);
+							if (pt != null) {
+								for (Trilho t : pt.trilhos()) {
+									achados.putIfAbsent(t.semente(), t);
+								}
+							}
 						}
 					}
 				}

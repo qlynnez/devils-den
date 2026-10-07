@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -33,9 +34,10 @@ import com.devilsden.terra.vulcao.Vulcoes;
 
 /**
  * A malha ferroviária (M4A1a) confere com o pedido do dono de 07/10/2026 ("cerca de 3 pátios a cada 10 metrópoles", só
- * pátios terminais fora da cidade) e com o contrato técnico do plano: a mesma semente dá a mesma malha, a conta local
- * bate com a global, a ordem dos chunks não muda nada, as folgas, o desvio, as pernas octilineares e as cordas, os
- * pátios longe das rodovias, a densidade. Os mundos de teste têm os vulcões como no jogo (SalDosPovoados): o
+ * pátios terminais fora da cidade; na rodada 2, um pátio só por metrópole, com as linhas saindo pelas chaves do
+ * tronco) e com o contrato técnico do plano: a mesma semente dá a mesma malha, a conta local bate com a global, a ordem
+ * dos chunks não muda nada, as folgas, o desvio, as pernas octilineares e as cordas, os pátios longe das rodovias, a
+ * chave com cara de agulha, nenhuma via colada em outra, a densidade. Os mundos de teste têm os vulcões como no jogo (SalDosPovoados): o
  * 'proibido' é a região vulcânica e a rota contorna os centros. Os números medidos ficam em docs/arquitetura/10-a-ferrovia.md.
  */
 class FerroviasTest {
@@ -347,11 +349,11 @@ class FerroviasTest {
 		assertTrue(pontos > 10000, "só " + pontos + " pontos");
 	}
 
-	/** A metrópole da ponta a (ou b) da linha: a dona do pátio cuja garganta é a ponta. */
+	/** A metrópole da ponta a (ou b) da linha: a dona do pátio em cujo tronco (ou garganta) a ponta fica. */
 	private static Povoado achaPonta(Mundo w, Trilho linha, boolean a) {
 		Povoado no = a ? linha.trecho().a() : linha.trecho().b();
 		for (Povoado m : w.povoados().nosPerto(no.x(), no.z(), 1)) {
-			if (m.tipo() == Tipo.METROPOLE && m.distancia(no.x(), no.z()) < m.raio() + Ferrovias.PORTA + Ferrovias.PATIO + 4) {
+			if (m.tipo() == Tipo.METROPOLE && m.distancia(no.x(), no.z()) < m.raio() + Ferrovias.PORTA + Ferrovias.PATIO + Ferrovias.TRONCO_MAXIMO + 4) {
 				return m;
 			}
 		}
@@ -442,16 +444,18 @@ class FerroviasTest {
 	@Test
 	void osPatiosFicamForaDaCidadeLongeDasRodoviasEDasSaidas() {
 		int patios = 0;
+		int troncos = 0;
 		for (Mundo w : MUNDOS) {
 			Povoados p = w.povoados();
 			for (Povoado m : w.metropoles()) {
+				// um pátio só por metrópole (a rodada 2: "mantenha cerca de 3 pátios a cada 10 metrópoles")
 				List<Patio> dela = w.ferrovias().patios(m);
-				Set<Integer> rumos = new HashSet<>();
-				int r = m.raio() + 1000;
+				assertTrue(dela.size() <= 1, dela.size() + " pátios em " + m);
+				int r = m.raio() + 1500;
 				List<Trecho> rodovias = p.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0);
 				for (Patio pt : dela) {
 					patios++;
-					assertTrue(rumos.add(pt.rumo()), "dois pátios no mesmo rumo em " + m);
+					assertEquals(m, pt.metropole());
 					assertTrue(pt.vias().size() >= 1 && pt.vias().size() <= Ferrovias.VIAS_ATE, "vias: " + pt.vias().size());
 					Perna eixo = pt.principal().pernas().get(0);
 					double ax = eixo.x0() + 0.5;
@@ -460,10 +464,24 @@ class FerroviasTest {
 					double bz = eixo.z1() + 0.5;
 					assertTrue(m.distancia(bx - 0.5, bz - 0.5) >= m.raio() + Ferrovias.PORTA - 2, "o para-choque dentro da cidade");
 					double meia = Math.max(pt.meiaEsquerda(), pt.meiaDireita());
+					// o tronco: a principal continuada reta para fora da garganta, plano em H, papel PATIO, ordem 0
+					int[] ponta = pt.pontaDoTronco();
+					if (pt.tronco() != null) {
+						troncos++;
+						Trilho tr = pt.tronco();
+						Perna pe = tr.pernas().get(0);
+						assertEquals(1, tr.pernas().size());
+						assertArrayEquals(pt.garganta(), new int[] {pe.x0(), pe.z0()}, "o tronco não começa na garganta");
+						assertEquals(4 * pt.rumo(), pe.rumo(), "o tronco não segue o rumo do pátio");
+						assertTrue(tr.papel() == Papel.PATIO && tr.ordem() == 0 && tr.alturaA() == pt.H() && tr.alturaB() == pt.H());
+						assertTrue(pe.comprimento() <= Ferrovias.TRONCO_MAXIMO + 1, "tronco de " + pe.comprimento());
+					}
 					for (Trecho t : rodovias) {
 						for (int i = 0; i < t.xs().length; i++) {
 							double d = Roteador.distanciaAoSegmento(t.xs()[i], t.zs()[i], ax, az, bx, bz);
 							assertTrue(d >= Ferrovias.LONGE_DA_RODOVIA + meia - 1e-6, "rodovia a " + d + " do pátio de " + m);
+							double dt = Roteador.distanciaAoSegmento(t.xs()[i], t.zs()[i], ax, az, ponta[0] + 0.5, ponta[1] + 0.5);
+							assertTrue(dt >= Ferrovias.LONGE_DA_RODOVIA + Ferrovias.MEIA_LARGURA - 1e-6, "rodovia a " + dt + " do tronco de " + m);
 						}
 						if (t.a().equals(m) || t.b().equals(m)) {
 							// a saída da rodovia, medida em raio + PORTA
@@ -494,6 +512,178 @@ class FerroviasTest {
 			}
 		}
 		assertTrue(patios > 60, "só " + patios + " pátios");
+		assertTrue(troncos > 20, "só " + troncos + " troncos");
+	}
+
+	/**
+	 * Todas as linhas de uma metrópole saem do pátio dela: cada ponta da linha fica em cima do tronco (ou na garganta,
+	 * sem tronco) do pátio da sua metrópole, e o tronco acaba na chave mais longe que tem linha (sem toco de trilho morto).
+	 */
+	@Test
+	void cadaLinhaSaiDoTroncoDoPatioDaPonta() {
+		int pontas = 0;
+		int deLado = 0;
+		int retas = 0;
+		Map<Long, Double> maisLonge = new HashMap<>();
+		Map<Long, Patio> patios = new HashMap<>();
+		for (Mundo w : MUNDOS) {
+			// só as metrópoles da área têm todas as linhas na lista (o tronco sem toco é conferido nelas)
+			Set<Povoado> daArea = new HashSet<>(w.metropoles());
+			for (Linha l : linhas(w)) {
+				for (boolean a : new boolean[] {true, false}) {
+					Povoado m = a ? l.de() : l.ate();
+					Patio pt = w.ferrovias().patio(m);
+					assertNotNull(pt, "a linha sai de " + m + ", que ficou sem pátio");
+					List<Perna> pernas = l.trilho().pernas();
+					Perna ponta = a ? pernas.get(0) : pernas.get(pernas.size() - 1);
+					int px = a ? ponta.x0() : ponta.x1();
+					int pz = a ? ponta.z0() : ponta.z1();
+					int[] g = pt.garganta();
+					int[] u = Roteador.RUMO[pt.rumo()];
+					// em cima do eixo do tronco: (ponta − garganta) = j·u, com 0 ≤ j ≤ o comprimento do tronco
+					int j = u[0] != 0 ? (px - g[0]) / u[0] : (pz - g[1]) / u[1];
+					assertTrue(px == g[0] + u[0] * j && pz == g[1] + u[1] * j, "a ponta da linha fora do eixo do tronco de " + m);
+					int fim = pt.tronco() == null ? 0 : pt.tronco().pernas().get(0).passos();
+					assertTrue(j >= 0 && j <= fim, "a ponta da linha fora do tronco de " + m + ": " + j + " de " + fim);
+					// a chave de lado: um passo reto em cima do tronco e a corda; a agulha fica um passo depois da ponta
+					Perna depois = pernas.size() < 2 ? null : a ? pernas.get(1) : pernas.get(pernas.size() - 2);
+					boolean lado = ponta.octilinear() && ponta.passos() == 1 && depois != null && !depois.octilinear();
+					int agulha = lado ? j + 1 : j;
+					if (lado) {
+						deLado++;
+						assertEquals(a ? 4 * pt.rumo() : 4 * ((pt.rumo() + 4) & 7), ponta.rumo(), "o passo reto não segue o tronco");
+					} else {
+						retas++;
+						assertTrue(j == fim, "a linha reta não começa na ponta do tronco de " + m);
+					}
+					if (daArea.contains(m)) {
+						maisLonge.merge(pt.semente(), (double) agulha, Math::max);
+						patios.put(pt.semente(), pt);
+					}
+					pontas++;
+				}
+			}
+		}
+		for (Patio pt : patios.values()) {
+			int fim = pt.tronco() == null ? 0 : pt.tronco().pernas().get(0).passos();
+			assertEquals(fim, maisLonge.get(pt.semente()), 1e-9, "o tronco de " + pt.metropole() + " passa da última chave");
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d pontas de linha: %d por chave de lado, %d retas (pela ponta do tronco ou pela garganta)%n", pontas,
+				deLado, retas);
+		assertTrue(deLado > 20, "só " + deLado + " chaves de lado");
+	}
+
+	/**
+	 * A chave de lado parece uma agulha (trilho.md, "A agulha"): na coluna da agulha, a dona é a linha, com a dobra (o
+	 * passo reto antes da corda); o tronco perde as primeiras colunas depois dela (LINHA > PATIO) e volta a ser dono logo
+	 * depois, se ele continua.
+	 */
+	@Test
+	void aChaveDeLadoEUmaAgulha() {
+		int chaves = 0;
+		for (Mundo w : MUNDOS) {
+			for (Linha l : linhas(w)) {
+				List<Perna> pernas = l.trilho().pernas();
+				for (boolean a : new boolean[] {true, false}) {
+					Patio pt = w.ferrovias().patio(a ? l.de() : l.ate());
+					Perna ponta = a ? pernas.get(0) : pernas.get(pernas.size() - 1);
+					Perna corda = a ? pernas.get(1) : pernas.get(pernas.size() - 2);
+					if (!(ponta.octilinear() && ponta.passos() == 1 && !corda.octilinear())) {
+						continue;
+					}
+					chaves++;
+					int d = Math.floorMod(corda.rumo() - ponta.rumo(), 32);
+					assertTrue(d == 1 || d == 31, "a corda da chave não é a vizinha do rumo do tronco");
+					int ax = a ? ponta.x1() : ponta.x0();
+					int az = a ? ponta.z1() : ponta.z0();
+					Map<Long, Desenho.Dono> donos = Desenho.donos(List.of(pt.tronco(), l.trilho()), ax - 12, az - 12, ax + 12, az + 12);
+					Desenho.Dono naAgulha = donos.get(Desenho.chave(ax, az));
+					assertNotNull(naAgulha);
+					assertEquals(l.trilho().semente(), naAgulha.trilho(), "a coluna da agulha não é da linha");
+					assertTrue(naAgulha.dobra() >= 0, "a coluna da agulha sem a dobra");
+					// o tronco que segue, para fora: perde 2 ou 3 colunas e volta a ser dono antes da 5ª
+					int[] u = Roteador.RUMO[pt.rumo()];
+					int fim = pt.tronco().pernas().get(0).passos();
+					int[] g = pt.garganta();
+					int j = u[0] != 0 ? (ax - g[0]) / u[0] : (az - g[1]) / u[1];
+					if (j + 5 <= fim) {
+						Desenho.Dono quinta = donos.get(Desenho.chave(ax + 5 * u[0], az + 5 * u[1]));
+						assertEquals(pt.tronco().semente(), quinta.trilho(), "o tronco não volta depois da agulha");
+						Desenho.Dono primeira = donos.get(Desenho.chave(ax + u[0], az + u[1]));
+						assertEquals(l.trilho().semente(), primeira.trilho(), "a agulha não comeu a coluna seguinte do tronco");
+					}
+				}
+			}
+		}
+		assertTrue(chaves > 20, "só " + chaves + " chaves");
+	}
+
+	/**
+	 * Duas vias nunca correm lado a lado a 3-12 blocos por muito tempo (leria como erro): para cada par de trilhos (as
+	 * linhas, os ramais e os troncos), o trecho mais comprido em que um corre a 3-12 blocos do outro, paralelo a menos de
+	 * 10°, tem no máximo 48 blocos (perto da agulha de uma chave a curva corre colada uns 10 a 30).
+	 */
+	@Test
+	void duasViasNuncaCorremColadas() {
+		double maior = 0;
+		int pares = 0;
+		for (Mundo w : MUNDOS) {
+			List<Trilho> vias = w.trilhos().stream().filter(t -> t.papel() != Papel.PATIO || t.ordem() == 0).toList();
+			List<double[]> caixas = new ArrayList<>();
+			for (Trilho t : vias) {
+				caixas.add(caixa(t.trecho()));
+			}
+			for (int i = 0; i < vias.size(); i++) {
+				for (int j = 0; j < vias.size(); j++) {
+					double[] cb = caixas.get(j);
+					double[] ca = caixas.get(i);
+					if (i == j || ca[2] < cb[0] - 13 || ca[0] > cb[2] + 13 || ca[3] < cb[1] - 13 || ca[1] > cb[3] + 13) {
+						continue;
+					}
+					Trecho ta = vias.get(i).trecho();
+					Trecho tb = vias.get(j).trecho();
+					double comeco = -1;
+					double aqui = 0;
+					for (int k = 0; k < ta.xs().length; k++) {
+						double x = ta.xs()[k];
+						double z = ta.zs()[k];
+						boolean colado = false;
+						if (x > cb[0] - 13 && x < cb[2] + 13 && z > cb[1] - 13 && z < cb[3] + 13) {
+							Povoados.Posicao pos = Povoados.posicao(tb, x, z);
+							double[] dir = Povoados.direcaoNaEstacao(ta, ta.s()[k]);
+							double cos = Math.abs(dir[0] * pos.dirX() + dir[1] * pos.dirZ());
+							colado = Math.abs(pos.lado()) >= 3 && Math.abs(pos.lado()) <= 12 && cos > Math.cos(Math.toRadians(10));
+						}
+						if (colado) {
+							comeco = comeco < 0 ? ta.s()[k] : comeco;
+							aqui = Math.max(aqui, ta.s()[k] - comeco);
+						} else {
+							comeco = -1;
+						}
+					}
+					if (aqui > 0) {
+						pares++;
+						maior = Math.max(maior, aqui);
+					}
+					assertTrue(aqui <= 48, vias.get(i).papel() + " corre colado a " + vias.get(j).papel() + " por " + aqui + " blocos, perto de "
+							+ ta.xs()[0] + "," + ta.zs()[0]);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] vias lado a lado (3 a 12 blocos, paralelas): %d pares encostam, o maior trecho %.0f blocos%n", pares,
+				maior);
+	}
+
+	/** A caixa {x0, z0, x1, z1} dos pontos do trecho. */
+	private static double[] caixa(Trecho t) {
+		double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+		for (int i = 0; i < t.xs().length; i++) {
+			c[0] = Math.min(c[0], t.xs()[i]);
+			c[1] = Math.min(c[1], t.zs()[i]);
+			c[2] = Math.max(c[2], t.xs()[i]);
+			c[3] = Math.max(c[3], t.zs()[i]);
+		}
+		return c;
 	}
 
 	// ---------------------------------------------------------------------------------------- a densidade
@@ -512,20 +702,49 @@ class FerroviasTest {
 		int linhas = 0;
 		int ligacoes = 0;
 		int saiu = 0;
+		int pontasDeLinha = 0;
+		int componentes = 0;
+		int componentesPlanejados = 0;
+		Map<Integer, Integer> porPatio = new java.util.TreeMap<>();
 		double area = 0;
 		for (Mundo w : MUNDOS) {
 			area += (double) LADO * LADO / 1e6;
+			Map<Long, Long> uniao = new HashMap<>();
+			Map<Long, Long> uniaoPlanejada = new HashMap<>();
 			for (Povoado m : w.metropoles()) {
 				metropoles++;
 				comTrem += w.ferrovias().comTrem(m) ? 1 : 0;
+				int dela = 0;
 				for (Povoado o : w.ferrovias().ligadas(m)) {
 					ligacoes++;
-					saiu += w.ferrovias().linha(m, o) != null ? 1 : 0;
+					unir(uniaoPlanejada, m.semente(), o.semente());
+					if (w.ferrovias().linha(m, o) != null) {
+						saiu++;
+						dela++;
+						unir(uniao, m.semente(), o.semente());
+					}
 				}
 				int n = w.ferrovias().patios(m).size();
 				patios += n;
 				comPatio += n > 0 ? 1 : 0;
+				pontasDeLinha += n > 0 ? dela : 0;
+				if (n > 0) {
+					porPatio.merge(dela, 1, Integer::sum);
+				}
 			}
+			// as componentes da malha (contadas pelas metrópoles da área), com todas as ligações e só com as linhas que saíram
+			Set<Long> raizes = new HashSet<>();
+			Set<Long> raizesPlanejadas = new HashSet<>();
+			for (Povoado m : w.metropoles()) {
+				if (!w.ferrovias().ligadas(m).isEmpty()) {
+					raizesPlanejadas.add(achar(uniaoPlanejada, m.semente()));
+				}
+				if (w.ferrovias().patio(m) != null) {
+					raizes.add(achar(uniao, m.semente()));
+				}
+			}
+			componentes += raizes.size();
+			componentesPlanejados += raizesPlanejadas.size();
 			for (Povoado v : w.vilas()) {
 				vilas++;
 				ramais += w.ferrovias().ramal(v) != null ? 1 : 0;
@@ -544,17 +763,40 @@ class FerroviasTest {
 			}
 		}
 		double fracao = (double) comPatio / metropoles;
+		double porMetropole = (double) patios / metropoles;
 		System.out.printf(Locale.ROOT,
 				"[medida] %d mundos de %.0f km²: %d metrópoles, %.1f%% com trem, %.1f%% com pátio (%.2f pátios por metrópole com pátio, %.2f por "
-						+ "metrópole); %d ligações (das duas pontas), %.1f%% sem linha; %d linhas; %.2f km de linha, %.2f de pátio e %.2f de ramal por "
-						+ "100 km²; %d vilas, %.1f%% com ramal, %.1f%% ao lado%n",
+						+ "metrópole); %d ligações (das duas pontas), %.1f%% sem linha; %d linhas; %.2f linhas por metrópole com pátio; %.2f km de "
+						+ "linha, %.2f de pátio e %.2f de ramal por 100 km²; %d vilas, %.1f%% com ramal, %.1f%% ao lado%n",
 				MUNDOS.size(), area / MUNDOS.size(), metropoles, 100.0 * comTrem / metropoles, 100 * fracao, (double) patios / Math.max(1, comPatio),
-				(double) patios / metropoles, ligacoes, 100.0 * (ligacoes - saiu) / Math.max(1, ligacoes), linhas, 100 * km / area, 100 * kmPatio / area, 100 * kmRamal / area, vilas, 100.0 * ramais / vilas, 100.0 * aoLado / vilas);
-		// o pedido do dono (D2, 07/10/2026): cerca de 3 pátios a cada 10 metrópoles
+				porMetropole, ligacoes, 100.0 * (ligacoes - saiu) / Math.max(1, ligacoes), linhas, (double) pontasDeLinha / Math.max(1, comPatio),
+				100 * km / area, 100 * kmPatio / area, 100 * kmRamal / area, vilas, 100.0 * ramais / vilas, 100.0 * aoLado / vilas);
+		System.out.printf(Locale.ROOT, "[medida] metrópoles com pátio pelo número de linhas: %s; pedaços da malha: %d com todas as ligações, %d com as "
+				+ "linhas que saíram%n", porPatio, componentesPlanejados, componentes);
+		// o pedido do dono (D2 e a rodada 2, 07/10/2026): cerca de 3 pátios a cada 10 metrópoles, um pátio por metrópole
 		assertTrue(fracao >= 0.25 && fracao <= 0.35, "metrópoles com pátio: " + fracao);
+		assertEquals(fracao, porMetropole, 1e-12, "mais de um pátio numa metrópole");
+		assertTrue(porMetropole <= 0.35, "pátios por metrópole: " + porMetropole);
 		double kmPor100 = 100 * (km + kmPatio + kmRamal) / area;
 		assertTrue(kmPor100 >= 2 && kmPor100 <= 6, "km de trilho por 100 km²: " + kmPor100);
 		assertTrue(ramais > 0 && 100.0 * ramais / vilas <= 8, "vilas com ramal: " + ramais);
+		assertTrue(ligacoes - saiu <= 0.06 * ligacoes, "ligações sem linha: " + (ligacoes - saiu) + " de " + ligacoes);
+	}
+
+	private static long achar(Map<Long, Long> uniao, long a) {
+		long r = a;
+		while (uniao.containsKey(r) && uniao.get(r) != r) {
+			r = uniao.get(r);
+		}
+		return r;
+	}
+
+	private static void unir(Map<Long, Long> uniao, long a, long b) {
+		long ra = achar(uniao, a);
+		long rb = achar(uniao, b);
+		if (ra != rb) {
+			uniao.put(ra, rb);
+		}
 	}
 
 	/** Os metros do trecho dentro da área medida (pelo meio de cada segmento). */

@@ -14,13 +14,18 @@ menores. As decisões dele de 07/10/2026 ([[respostas-do-ajuste-m4a]]; o plano e
 - **D1, a bitola:** "Deixe o trilho com 3 blocos de largura, criando um bloco único para ele." É a via larga do
   estudo (o "bloco dono" desenha a via inteira). Aqui entra só a conta das colunas donas (Desenho); o bloco e o
   modelo são da rodada 1b;
-- **D2, o trem nas metrópoles:** "A linha deve terminar em um pátio fora da cidade [...]; mantenha cerca de 3 pátios
-  a cada 10 metrópoles." Só pátios terminais, fora do círculo, e ~30% das metrópoles com pátio (leitura do agente: só
-  essas entram na malha).
+- **D2, o trem nas metrópoles:** "A linha deve terminar em um pátio fora da cidade. Não é preciso que entre mais nas
+  cidades; mantenha cerca de 3 pátios a cada 10 metrópoles." Só pátios terminais, fora do círculo, e ~30% das
+  metrópoles com pátio (leitura do agente: só essas entram na malha). **Na rodada 2 (07/10/2026), um pátio só por
+  metrópole:** na rodada 1 cada linha tinha o seu pátio em cada ponta, e a metrópole com trem ficava com 1,55 pátios
+  (29,6% das metrópoles com pátio, mas 4,6 pátios a cada 10). Agora todas as linhas da metrópole saem do mesmo pátio,
+  e as duas leituras do pedido dão o mesmo número: ~3 pátios a cada 10 metrópoles e ~30% delas com pátio.
 
 **O que existe hoje (rodada 1, 07/10/2026): só a conta pura.** A rede, o traçado, os donos das colunas, o perfil e
 os tipos das passagens são calculados e testados, mas nada é construído no mundo ainda: os blocos (lastro, trilho,
 cancela) são da rodada 1b, e a construção no chunk (`Trilhos`, a ordem no `Estrada.place`, os postes) é da rodada 2.
+Na rodada 2 (07/10/2026), a rede passou a ter **um pátio só por metrópole**, com o tronco e as chaves de onde as linhas
+saem (abaixo).
 Para ver a malha hoje: o mapa do `/dd povoados` e o `/dd ferrovia perfil` ([[05-ferramentas-de-teste]]).
 
 Tudo é proposta do agente, com os números medidos abaixo, para o dono julgar pelo mapa e pelas fotos.
@@ -83,13 +88,40 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 - **A metrópole com trem cujas linhas todas falharam** (o pátio não coube, a rota não saiu, as alturas das pontas não
   cabem na subida) fica sem pátio.
 
-### O pátio (só terminal)
-- Um por linha, em cada ponta: reto e radial, de raio + 48 (a porta, com o para-choque) até raio + 368 (a garganta,
-  onde a linha começa); na diagonal, 226 passos.
-- **O rumo:** dos 5 rumos octilineares mais perto da direção da outra metrópole, o primeiro que passa nos testes, com
-  30° de penalidade na diagonal (as pontas da cruz de avenidas são N, L, S e O). Os testes: o rumo ainda livre na
-  metrópole; o pátio mais 256 blocos de linha longe de vulcão (640), de vila (raio + 64) e de outra metrópole (raio +
-  100); nenhum ponto de rodovia a menos de 24 mais a meia largura; a 15° ou mais das saídas das rodovias da metrópole.
+### O pátio (só terminal, um por metrópole)
+- **Um só por metrópole** (rodada 2): reto e radial, de raio + 48 (a porta, com o para-choque) até raio + 368 (a
+  garganta); na diagonal, 226 passos. Todas as linhas da metrópole saem dele.
+- **O rumo**, decidido uma vez para a metrópole: os 8 rumos na ordem do custo, a soma (pelas ligações) do quadrado do
+  ângulo entre o rumo e a direção da outra metrópole, mais 30° de penalidade na diagonal (as pontas da cruz de avenidas
+  são N, L, S e O). O quadrado puxa para a direção média das ligações; com duas ligações opostas, escolhe o rumo de
+  través (as duas viram 90°) em vez de uma de frente e a outra dando a volta na cidade. Com uma ligação só, é o rumo
+  mais perto dela, como na rodada 1. Vale o primeiro rumo que passa nos testes e em que nenhuma chave tem o caminho
+  fechado (abaixo); sem nenhum assim, o que fecha menos chaves.
+- **Os testes:** o pátio, o tronco e mais linha reta depois (256 blocos, ou 128 depois do tronco comprido) longe de
+  vulcão (640), de vila (raio + 64) e de outra metrópole (raio + 100); nenhum ponto de rodovia a menos de 24 mais a meia
+  largura; a 15° ou mais das saídas das rodovias da metrópole.
+- **O caminho obrigado de cada chave** (`livre`): o que o A* não escolhe, da agulha até 2 nós da grade depois da curva
+  (antes disso ele não vira) ou até os 400 blocos da reta final de quem chega, longe de vulcão, vila e metrópole (mais
+  0,75 da grade) e fora do proibido. Sem esta conta, 10,4% das ligações ficavam sem linha (em 14 das 21 rotas que não
+  saíam havia um vulcão ou uma vila nesse caminho).
+
+### O tronco e as chaves (de onde as linhas saem)
+- **O tronco:** com 2 ligações ou mais, a principal continua reta para fora da garganta (`Patio.tronco`, um `Trilho`
+  de papel PATIO, ordem 0, plano em H). Com uma ligação só, não há tronco: a linha sai reta da garganta.
+- **As chaves** (`Chave`, uma por ligação, proposta do agente): a ligação mais de frente (até 67,5° do rumo, vista da
+  garganta) segue **reta** pela ponta do tronco; as outras saem **pelo lado** do ângulo delas, numa curva de 45° de raio
+  300, as mais de trás mais perto da garganta (assim as do mesmo lado não se cruzam ao sair). As de um lado ficam a 64,
+  192 e 320 blocos da garganta, as do outro a 128, 256 e 384 (duas agulhas na mesma coluna ficariam confusas); a reta
+  começa 64 depois da última. As do mesmo lado correm paralelas a 128·sen 45° = 90 blocos, nunca a 4 ou 8. Mais de 3
+  num lado ficam sem chave (e sem linha): nos mundos medidos, nenhuma metrópole passou de 4 ligações.
+- **A linha não divide trilho com outra.** Ela começa um passo antes da agulha, em cima do tronco: o passo reto e a
+  corda dão a dobra na coluna da agulha. Na coluna disputada a linha ganha do tronco (LINHA > PATIO), e quem perde as
+  primeiras colunas depois da agulha (2 na reta, 3 na diagonal) é o tronco que segue: é a regra da agulha do trilho.md,
+  com a linha passando inteira. A altura na chave é H dos dois lados (o tronco é plano e a linha fica presa em H na
+  ponta), e por isso as linhas não dependem do perfil umas das outras.
+- **O tronco aparado:** o pátio de verdade (`patio(m)`) tem o tronco até a chave mais longe que tem linha, sem toco de
+  trilho morto depois dela. As rotas e as travas leem o pátio **planejado** (o tronco inteiro), que não depende das
+  linhas: sem ciclo. A semente do tronco leva o comprimento (o aparado e o inteiro nunca têm a mesma).
 - **As vias:** a principal, da garganta ao para-choque, e de 1 a 4 laterais (o dado do pátio), em escada: cada uma
   sai da anterior por uma corda (4 × (4, 1) no eixo, 6 × (4, 3) na diagonal), seguida da reta paralela, a 4 blocos
   (ou 4,24 na diagonal), até a linha do para-choque; entre as pernas dela, a única dobra é a de 14°, no fim da corda. A primeira sai a
@@ -98,28 +130,36 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 - **A altura H:** plana no pátio inteiro, a mediana do chão cru em 9 pontos do eixo, mais 1: o topo do lastro fica no
   topo do chão.
 - O registro é o do plano: `Patio` com a principal, as vias (cada uma um `Trilho` de papel PATIO), as meias larguras
-  de cada lado do eixo e H, mais a metrópole, a outra ponta e o rumo.
+  de cada lado do eixo e H, mais a metrópole, o rumo e o tronco (ou null). `Ferrovias.patio(m)` dá o pátio (ou null);
+  `patios(m)`, a lista de 0 ou 1. A `Linha` ficou só com a semente, as pontas e o trilho (os pátios saem do `patio(m)`).
 
 ### O traçado (Roteador)
 - **A rota:** um A* numa grade de 128 blocos (64 no ramal), ancorada no meio de um bloco. O estado é o nó, o rumo
   (de 0 a 7) e os passos retos desde a última curva; entre duas curvas há pelo menos 2 passos (3 no ramal), e os rumos
   a mais de 90° da direção geral ficam proibidos (sem laço). O custo é o comprimento, mais 250 por curva (× 0,9 a 1,1
   por linha), mais a penalidade perto das rodovias.
+- **As pontas** (rodada 2): o A* sai depois da curva da chave de uma ponta (ou da ponta do tronco, ou da garganta, na
+  reta) e chega no vértice da curva da chave da outra, com a reta final de 400 blocos na diagonal da chave (ou no eixo
+  do tronco, na reta). O desenho põe o passo reto em cima do tronco e as curvas de raio 300 das chaves (o raio fixo do
+  `desenhar`), e a linha vai de um passo antes de uma agulha até um passo depois da outra.
 - **Os obstáculos:** discos em volta das vilas (raio + 64), das metrópoles de fora (raio + 100), das duas pontas
-  (raio + 30), dos pátios das outras ligações (meio comprimento + 40) e dos vulcões (640). Um nó a menos do disco mais
-  0,75 da grade fica fechado.
+  (raio + 30), dos pátios planejados das outras metrópoles (o corpo e o tronco: meio comprimento + 40), do corpo do
+  pátio das pontas (meio comprimento − 8: a linha sai dali) e dos vulcões (640). Um nó a menos do disco mais 0,75 da
+  grade fica fechado.
 - **Perto da rodovia** (plano §3.9): a cada 16 blocos do caminho, se uma rodovia passa a menos de 48 e o ângulo entre
   as duas é menor que 45°, a rota paga 4 por bloco. Cruzar a 45° ou mais não paga.
 - **O fechamento:** a menos de 4.000 (octil) do começo da reta final, a busca tenta fechar com 1 a 3 pernas
   octilineares, só com curvas de 45°, cada perna com espaço para os arcos de raio mínimo, sem obstáculo. A linha
-  chega reta na garganta (400 blocos). O ramal pode deslizar a porta até 32 de lado, para chegar reto sem um "S".
+  chega reta na chave (400 blocos). O ramal pode deslizar a porta até 32 de lado, para chegar reto sem um "S".
 - **O arco em cordas** (trilho.md seção 4): cada vértice de 45° vira retas de inclinação 1/4, 1/2 e 3/4, com os
   vértices nos meios dos blocos; a dobra é de no máximo 14°, e o fim do arco cai num meio de bloco da perna seguinte.
   O raio é sorteado entre 224 e 384 (192 a 300 no ramal) e encolhe de 8 em 8 até 160 se a perna for curta; entre dois
   arcos sobra pelo menos um passo reto.
-- **As travas:** a linha não existe se algum ponto passar a mais de 2.000 do segmento entre as gargantas (é o que
+- **As travas:** a linha não existe se algum ponto passar a mais de 2.000 do segmento entre as pontas dela (é o que
   segura a localidade), se passar a menos de raio + 48 de uma vila ou raio + 40 de uma metrópole que não é ponta, se
-  cair na região vulcânica, se passar em cima de outro pátio, ou se for mais de 1,5 vez a reta entre as gargantas.
+  cair na região vulcânica, se passar em cima de um pátio (o corpo e o tronco, pelo eixo; nos do próprio pátio, a
+  linha encosta no corpo só nos 48 blocos das pontas e no tronco só nos 240, a curva da chave), ou se for mais de 1,5
+  vez a reta entre as pontas.
 - O resultado é a lista de pernas (`Perna`: passos iguais de uma das 32 direções, saindo do meio de um bloco) e o
   `Trecho` com `Via.FERROVIA` (os vértices e um ponto a cada 4 blocos).
 
@@ -146,9 +186,11 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 - O `Dono` diz a coluna, a direção (de 0 a 15, as 16 direções mod 180°), o desvio, a dobra (no vértice: a direção que
   sai e o lado da meia via que sai, para a forma do vértice não ficar ambígua), a estação, o papel e a semente do
   trilho. Que bloco e que estado isso vira é da rodada 2 (a tabela de formas é da rodada 1b).
-- **A coluna disputada:** LINHA antes de PATIO antes de RAMAL, depois a via principal antes das laterais, depois a
-  semente menor (`Desenho.PRIORIDADE`). A via que sai de outra perde as 2 primeiras colunas na reta e as 3 primeiras na
-  diagonal: "a agulha foi arrancada".
+- **A coluna disputada:** LINHA antes de PATIO antes de RAMAL, depois o tronco (ordem 0) antes da via principal e a
+  principal antes das laterais, depois a semente menor (`Desenho.PRIORIDADE`). A via que sai de outra perde as 2
+  primeiras colunas na reta e as 3 primeiras na diagonal: "a agulha foi arrancada". Na chave do tronco é ao contrário:
+  a linha que sai é LINHA e ganha, e quem perde as colunas é o tronco que segue (o FerroviasTest confere a dobra na
+  coluna da agulha e o tronco de volta antes da 5ª coluna).
 - A conta é pedida por retângulo (o chunk mais a folga): os donos de um chunk são os mesmos da linha inteira recortada.
 
 ### O perfil (PerfilDoTrilho)
@@ -190,10 +232,14 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 - **A rede:** o centro de uma metrópole fica a 764 ou mais da borda do quadrado dela, então ±3 quadrados de
   metrópole (49 sorteios) em volta de m e de o acham tudo o que a regra precisa: 3 × 6.144 + 1.528 = 19.960 >
   16.384.
-- **Os trilhos de um retângulo:** tudo de um par fica a até 2.920 do segmento entre os centros (o desvio de 2.000,
-  mais a garganta a até 888 do centro), então basta varrer os quadrados de metrópole do retângulo alargado de
-  16.384/2 + 2.920 = 11.112 (na região de 256, ±2 quadrados), e as vilas do retângulo alargado de 4.000 (o alcance do
-  ramal). O ramal lê as linhas, e os ramais de semente menor a até 8.000; as linhas nunca leem os ramais.
+- **Os trilhos de um retângulo:** tudo de um par fica a até 3.368 do segmento entre os centros (o desvio de 2.000,
+  mais a ponta da linha no tronco a até 520 + 48 + 320 + 448 do centro), então basta varrer os quadrados de metrópole
+  do retângulo alargado de 16.384/2 + 3.368 = 11.560 (na região de 256, ±2 quadrados), e as vilas do retângulo alargado
+  de 4.000 (o alcance do ramal). O ramal lê as linhas, e os ramais de semente menor a até 8.000; as linhas nunca leem
+  os ramais.
+- **O pátio e as linhas:** o pátio de m (com o tronco aparado) depende das linhas de m; as linhas leem só os pátios
+  planejados (o rumo, o tronco inteiro e as chaves, que saem de `ligadas`, das rodovias, dos povoados, dos vulcões e do
+  chão). Ninguém lê quem vem depois.
 - **As regiões de 256** guardam os trilhos que passam a até 64 delas (as linhas sozinhas num mapa, todos noutro); o
   retângulo pequeno junta as regiões e o grande faz a conta direto, e os dois dão a mesma lista.
 - Os caches seguem "get, calcular fora, putIfAbsent" (o perfil do ramal pede o da mãe no mesmo mapa), e os pares
@@ -203,12 +249,14 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 Todo dado usa uma semente com sal próprio, nunca a semente crua do povoado (plano §3.1), nos canais 1000 a 1099:
 1000 quem tem trem; 1001 a ligação; 1002 o custo da curva; 1003 o raio dos arcos; 1004 as vias do pátio; 1005 o lado
 delas; 1006 o ramal; 1007 o sentido da agulha; 1008 e 1009 o raio e a curva do ramal. A tabela `CANAIS` e o teste
-conferem os pares (sal, canal).
+conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sorteadas pela metrópole (a semente dela com o
+`SAL_PATIO`), e não mais pela ligação; o `SAL_TRONCO` só faz a semente do tronco (nenhum dado o usa).
 
 ### As ferramentas
 - `/dd povoados RAIO PASSO NOME` desenha também a malha (as linhas em vinho, os ramais em ocre tracejado, os pátios
-  em lilás) e põe a contagem no JSON (km de linha, de ramal e de pátio; pátios; metrópoles com pátio; vilas com
-  ramal e ao lado).
+  com o tronco em lilás) e põe a contagem no JSON (km de linha, de ramal e de pátio; pátios, contados pela via
+  principal, e agora iguais às metrópoles com pátio; vilas com ramal e ao lado). O desenho não mudou na rodada 2: o
+  tronco é mais um trilho de papel PATIO.
 - `/dd ferrovia perfil RAIO NOME`: o perfil das linhas e dos ramais perto, pela conta, com a parte de cada obra, os
   túneis por km, as passagens por tipo e o custo ([[05-ferramentas-de-teste]]).
 
@@ -452,24 +500,34 @@ os postes de luz, o mobiliário e a Frota somam as reservas.
 
 ## Medido
 
-### Na conta (FerroviasTest, 5 mundos de 98 × 98 km com os vulcões, 07/10/2026)
-| o quê | medida |
-|---|---|
-| metrópoles | 609; 30,7% com trem; **29,6% com pátio** (o pedido: ~3 a cada 10) |
-| pátios | 1,55 por metrópole com pátio (0,46 por metrópole) |
-| ligações sem linha | 3,5% (rota, pátio ou altura das pontas) |
-| linhas | 157; 2,55 km de linha, 0,55 de pátio e 0,72 de ramal por 100 km² (3,8 no total) |
-| vilas | 7.206; 2,4% com ramal, 1,8% "ao lado" |
-| traçado | 9,3% do comprimento em corda; o maior afastamento da reta, 1.891 blocos |
-| sinuosidade | linha: média 1,08, p95 1,16; ramal: média 1,12, p95 1,36 |
-| perto da rodovia | 0,00% do trilho a menos de 30 de uma rodovia, fora dos cruzamentos |
-| trilho contra trilho | 0 cruzamentos em 1.581 km de linha e ramal |
-| custo | ~1,5 s por mundo de 98 × 98 km (a rede, sem o perfil) |
+### Na conta (FerroviasTest, 5 mundos de 98 × 98 km com os vulcões, 07/10/2026, rodada 2: um pátio por metrópole)
+| o quê | medida (rodada 2) | rodada 1 (um pátio por linha) |
+|---|---|---|
+| metrópoles | 609; 30,7% com trem; **29,7% com pátio** (o pedido: ~3 a cada 10) | 29,6% com pátio |
+| pátios | **1 por metrópole com pátio (0,30 por metrópole)** | 1,55 (0,46 por metrópole) |
+| ligações sem linha | 3,5% (rota, pátio ou altura das pontas) | 3,5% |
+| linhas | 157; 1,54 por metrópole com pátio (com 1 linha: 100 metrópoles; 2: 65; 3: 15; 4: 1) | 157 |
+| a malha em pedaços | 54 pedaços com todas as ligações, 56 com as linhas que saíram (as metrópoles da área) | — |
+| pontas de linha | 310: 130 saem por chave de lado, 180 retas (pela ponta do tronco ou pela garganta) | — |
+| km por 100 km² | 2,83 de linha, 0,39 de pátio (com o tronco) e 0,72 de ramal (3,9 no total) | 2,55, 0,55 e 0,72 (3,8) |
+| vilas | 7.206; 2,3% com ramal, 2,1% "ao lado" | 2,4% e 1,8% |
+| traçado | 10,5% do comprimento em corda; o maior afastamento da reta, 1.934 blocos | 9,3%; 1.891 |
+| sinuosidade | linha: média 1,12, p95 1,26, a maior 1,49; ramal: média 1,13, p95 1,39 | linha 1,08 e 1,16 |
+| vias lado a lado | nenhuma corre a 3-12 blocos de outra, paralela, por mais de 28 blocos (a trava do teste: 48) | — |
+| perto da rodovia | 0,01% do trilho a menos de 30 de uma rodovia, fora dos cruzamentos | 0,00% |
+| trilho contra trilho | 0 cruzamentos em 1.714 km de linha e ramal | 0 em 1.581 |
+| custo | ~1,4 a 1,9 s por mundo de 98 × 98 km (a rede, sem o perfil) | ~1,5 s |
+
+A linha fica mais sinuosa (1,08 → 1,12): com um pátio só, a ligação que fica do lado de trás do pátio dá a volta na
+cidade. As linhas que não saem (medidas uma vez, com uma sonda fora do código, nos 5 mundos: 6 rotas e 1 trava de
+sinuosidade) são ligações em que o pátio de uma ponta aponta para longe da outra metrópole (de 57° a 180°), e a curva
+ou a volta na cidade não cabe no corredor de 2.000 blocos com os outros obstáculos (com o corredor de 4.000, 2 das 6
+sairiam; sem obstáculo nenhum, todas).
 
 ### O perfil num chão de mentira (PerfilDoTrilhoTest, 07/10/2026)
-- Num chão suave (ondas de ±12, ±8, ±4 e ±2; `osTiposNaMalhaDeTeste`), 614 km de trilho: 0,17 cruzamento por km,
-  NIVEL 93%, POR_CIMA 3%, CORTADA 5%, sem POR_BAIXO; quase tudo leito (de novo depois da conta da ponte da Estrada,
-  na revisão de 07/10/2026: 99 NIVEL, 3 POR_CIMA e 5 CORTADA em 107).
+- Num chão suave (ondas de ±12, ±8, ±4 e ±2; `osTiposNaMalhaDeTeste`), com o pátio único: 654 km de trilho, 0,21
+  cruzamento por km, NIVEL 96%, POR_CIMA 3%, CORTADA 1%, sem POR_BAIXO; leito 99,8%, viaduto 0,2% (na rodada 1, 614 km
+  e 0,17 por km: 99 NIVEL, 3 POR_CIMA e 5 CORTADA em 107).
 - Numa rodada só (07/10/2026, antes das travas do ramal), num chão acidentado de propósito (ondas de ±25 e ±12 em 200
   e 50 blocos, mais íngreme que o do jogo): NIVEL 56%, POR_CIMA 23%, CORTADA 22%; túnel 17,5% e viaduto 27,6% do
   comprimento. Mostra o risco de ficar sem o caixão (abaixo).
@@ -487,7 +545,7 @@ A simulação do juiz, adaptada (fora do projeto, no scratchpad da sessão de 07
 | 0,40 | 38,3% | 41,4% | 41,8% | 41,8% |
 
 A ligação de 16.384 é o joelho (de 12.288 para 16.384 a fração sobe 4 pontos; dali para 20.480, 0,6). No Java, com
-0,34, saíram 33,3% com pátio; com 0,31, 29,6%.
+0,34, saíram 33,3% com pátio; com 0,31, 29,6% (29,7% com o pátio único da rodada 2).
 
 ### Na conta (07/10/2026: CamadasTest 3, FormasDoTrilhoTest 6, GeometriaDoTrilhoTest 11, PreviaDoTrilhoTest 1)
 - **Os modelos assados:** 2.584 (o trilho e a curva 1.664, a passagem 760, o para-choque 128, o trilho solto 32, um por
@@ -557,9 +615,23 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
   até 32 de lado.
 - **As travas de sinuosidade** (1,5 na linha, 2 no ramal) são novas: no mapa de teste, duas metrópoles a 1,1 km uma da
   outra davam uma linha em "S" com 2,5 vezes a reta, e um ramal dava uma volta inteira.
-- O `Patio` tem, além dos 5 campos do plano, a metrópole, a outra ponta e o rumo.
-- A leitura de "3 pátios a cada 10 metrópoles" é a do plano (30% das metrópoles com pátio). Se o dono quis dizer o
-  número de pátios, hoje são 4,6 a cada 10: a `FRACAO_COM_TREM` muda isso.
+- O `Patio` tem, além dos 5 campos do plano, a metrópole, o rumo e o tronco.
+- **Um pátio por metrópole (rodada 2, 07/10/2026).** O dono: "A linha deve terminar em um pátio fora da cidade. Não é
+  preciso que entre mais nas cidades; mantenha cerca de 3 pátios a cada 10 metrópoles." Na rodada 1 eram 4,6 pátios a
+  cada 10 metrópoles (um por linha, em cada ponta); agora são 3,0, e 29,7% das metrópoles têm pátio: as duas leituras
+  do pedido batem. A `FRACAO_COM_TREM` ficou em 0,31.
+- **O tronco e as chaves** são proposta do agente. A tarefa sugeria as linhas dividindo a primeira perna reta e se
+  separando depois, com a prioridade das colunas resolvendo a coluna dividida. Não foi assim por dois motivos: (1) duas
+  linhas no mesmo trilho teriam dois perfis nas mesmas colunas, e na separação a altura de uma não bateria com a da
+  outra (o perfil de cada linha é calculado sozinho, preso só nas pontas); (2) com o A* ancorado na ponta de onde a
+  linha sai, a que chega viraria em qualquer ponto do eixo, e duas linhas do mesmo lado correriam paralelas a 10 ou 20
+  blocos (e, virando no mesmo vértice com raios diferentes, se separariam e se juntariam de novo). Com o tronco, a
+  linha nunca divide trilho, a altura na chave é sempre H, e as do mesmo lado ficam a 90 blocos.
+- **Na chave, quem perde as colunas é o tronco** (LINHA > PATIO), e não a linha que sai, como manda a regra da agulha:
+  a forma é a mesma (a dobra inteira de um lado, a via que segue começando 2 ou 3 colunas depois, do outro), e a ordem
+  da prioridade (`Desenho.PRIORIDADE`) não mudou.
+- O caminho obrigado das chaves (a curva e os 2 nós da grade, ou a reta final de quem chega) entra na escolha do rumo:
+  sem ele, 10,4% das ligações ficavam sem linha.
 
 ## Onde quebra, e como se percebe
 
@@ -575,6 +647,14 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
   `aPonteEAMesmaDaEstrada` põe o asfalto em x,75 a 5,75 do chão cru, onde só a conta com a fração via ponte.
 - **A conta das colunas fora do chunk:** o `osChunksRecortadosDaoODaLinhaInteira` compara a linha inteira com os
   chunks de 16 mais 2 de folga.
+- **Dois pátios numa metrópole, ou uma linha que não sai do pátio da ponta:** o `osPatiosFicamForaDaCidade...` (um
+  pátio só, o tronco na garganta, no rumo, plano em H) e o `cadaLinhaSaiDoTroncoDoPatioDaPonta` (cada ponta de linha
+  em cima do tronco, e o tronco sem toco depois da última chave).
+- **A chave sem a dobra, ou o tronco sem voltar depois da agulha:** o `aChaveDeLadoEUmaAgulha`.
+- **Duas vias correndo lado a lado a 3-12 blocos** (leria como erro): o `duasViasNuncaCorremColadas` (no máximo 48
+  blocos seguidos, perto das chaves).
+- **Muitas ligações sem linha de repente** (o `aDensidadeDaMalha` reprova acima de 6%): o caminho obrigado das chaves
+  (`livre`) deixou de ser conferido na escolha do rumo, ou uma constante das chaves mudou.
 
 - **O bloco do trilho aparece roxo e preto:** o nome do modelo não bate com o que o ModelResolver lê (o
   `ModelosDoTrilho.ler(...)`), ou a textura não existe. O GeometriaDoTrilhoTest confere que todo nome volta à chave.
@@ -615,6 +695,12 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
   1149, os pátios e as estações do M4A1b com 1150 a 1199).
 - Os números (a fração, a ligação, as folgas, as travas) são proposta do agente: mudar um pede rodar o
   `FerroviasTest` e trocar a tabela de cima.
+- **As constantes das chaves** (`PRIMEIRA_CHAVE`, `ENTRE_CHAVES`, `DEPOIS_DA_ULTIMA`, `CHAVES_POR_LADO`) fazem o
+  `TRONCO_MAXIMO`, que entra no `ALCANCE_DO_PAR` (a prova da localidade): mudou uma, o alcance anda junto sozinho.
+- **A rodada 2 (a construção)** acha o dono de cada coluna pelo `trilhosPerto` (o tronco vem junto com o pátio) e a
+  altura pelo perfil: o tronco é PATIO e plano em H, e a linha fica presa em H na ponta, em cima do tronco. A linha não
+  tem `mae`: a chave é o lugar em que a ponta dela cai no tronco (um passo antes da agulha). Nada de para-choque na
+  ponta do tronco: ali sempre começa uma linha.
 
 - **⚑ A ordem das formas** (FormasDoTrilho) é contrato salvo no chunk: só acrescentar no fim, e no teste também.
 - **A bitola** é a `MEIA_BITOLA`, uma só; quem desenhar a passagem, o para-choque, a cancela e os trens lê daqui.
