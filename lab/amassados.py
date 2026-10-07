@@ -21,7 +21,8 @@ Como as formas nascem, automaticamente, dos cubos da zona normal:
    abrindo com a porta); as formas amassadas nascem escondidas.
 A FRENTE RETA (o ônibus, os caminhões, o bombeiro: FRENTE_RETA; o dono, 07/10/2026) tem as mesmas oito formas da
 frente, mas sem recuo: frente_reta() quebra o que se vê (o para-choque pendurado, caído ou dobrado, os faróis, o
-para-brisa, a grade arrancada com o radiador à mostra, a chapa rasgada do ônibus).
+para-brisa, a grade arrancada com o radiador à mostra, a chapa rasgada do ônibus); o que ela solta para fora da
+ponta vai para a caixa da colisão do jogo (avanco_da_frente, pelo lab/tipos_java.py).
 A rotação de um cubo (as chapas dobradas) vai no .bbmodel como o Blockbench guarda ("rotation" e "origin",
 graus, ordem ZYX); o jogo faz do cubo girado uma sub-parte (ModeloDoCarro). O desenho veio do estudo de
 06/10/2026 (os protótipos testaram as contas). Os números são proposta do agente.
@@ -561,30 +562,43 @@ def _ang_ate(dx, dy, alvo):
     return math.degrees(min(((t + math.pi) % (2 * math.pi) - math.pi for t in (a - fi, math.pi - a - fi)), key=abs))
 
 
+# A altura (pixels, acima do fundo do modelo) até onde a ponta do para-choque pendurado desce: o veículo só com os
+# aros fica 1,5 px mais baixo (TipoDeCarro.fundo), e a ponta encosta 0,2 acima do asfalto dele; com os pneus, ela fica
+# pendurada 1,7 acima. ⛑ 07/10/2026 (a revisão) — a ponta descia até 0,2 e, sem os pneus, entrava 1,3 px no asfalto (e
+# 4,8 sem as rodas: o veículo sem rodas e o virado não soltam o para-choque, Amassado.coerente).
+CHAO_DA_PONTA = 1.7
+
+
 def pendurar(c, lado, cair=1.0, avanco=2.0):
     """O para-choque solto de um lado: preso na quina de cima da ponta do outro lado, a ponta 'lado' (-1 a esquerda,
-    +1 a direita) cai 'cair' do caminho até o chão (1: encosta) e vem 'avanco' px para a frente. Devolve a rotação e o
-    pivô (as tampas da ponta vão juntas)."""
+    +1 a direita) cai 'cair' do caminho até o chão (1: até CHAO_DA_PONTA) e vem 'avanco' px para a frente. Devolve a
+    rotação e o pivô (as tampas da ponta vão juntas)."""
     de, ate = c["de"], c["ate"]
     dx = lado * (ate[0] - de[0])
     h = ate[1] - de[1]
     pivo = (de[0] if lado > 0 else ate[0], ate[1], de[2])
-    alvo = -h + cair * (h - (ate[1] - 0.2))
+    alvo = -h + cair * (h - (ate[1] - CHAO_DA_PONTA))
     rz = _ang_ate(dx, -h, alvo)
     ry = ang_y_empurra_z(dx, -avanco)
     girar(c, pivo, ry=ry, rz=rz)
     return pivo, ry, rz
 
 
-def derrubar(c, lado, giro, deitar=84.0, adiante=0.5):
+def derrubar(c, lado, giro, deitar=84.0, adiante=0.5, junto=()):
     """O para-choque arrancado, no chão na frente: desce até o chão (0,15 acima, sem brigar com o asfalto), tomba
     para a frente 'deitar' graus em volta da quina de baixo da frente e gira 'giro' graus (de cima) em volta da ponta
     'lado' (a outra ponta vem para a frente com o giro positivo na ponta esquerda); 'adiante' o leva mais para a
-    frente. Tombado para a frente, nenhum ponto desce abaixo da quina (y' = 0,10·y + 0,99·z, com y e z >= 0)."""
-    mover(c, 1, 0.15 - c["de"][1])
-    mover(c, 2, -adiante)
-    px = c["de"][0] if lado < 0 else c["ate"][0]
-    girar(c, (px, c["de"][1], c["de"][2]), rx=-deitar, ry=giro)
+    frente. Tombado para a frente (até 90 graus), nenhum ponto desce abaixo da quina (y' = y·cos + z·sen, com y e z >= 0). As
+    peças de 'junto' (as tampas das pontas, presas nele) vão com ele, do mesmo jeito.
+    ⛑ 07/10/2026 (a revisão) — com o giro de até 26 graus, a outra ponta ia a 21 px da frente do ônibus, fora da caixa
+    da colisão; agora o giro é pequeno e o que passa da ponta entra na caixa (avanco_da_frente, TipoDeCarro.avanco);
+    e as tampas das pontas ficavam no ar sem o para-choque."""
+    desce, px = 0.15 - c["de"][1], c["de"][0] if lado < 0 else c["ate"][0]
+    pivo = (px, c["de"][1] + desce, c["de"][2] - adiante)
+    for q in (c, *[j for j in junto if j is not None]):
+        mover(q, 1, desce)
+        mover(q, 2, -adiante)
+        girar(q, pivo, rx=-deitar, ry=giro)
 
 
 def dobrar_v(c, fundo, x_meio=0.0):
@@ -620,7 +634,11 @@ def frente_reta(pecas, forma, m, meio):
       canto;
     - poste: o para-choque e a grade dobrados em V no meio (sem recuar a ponta), o para-brisa trincado embaixo.
     O sorteio é o desta forma (crc32 de "frente_reta/<tipo>/<forma>") e as marcas pintam com o sorteio de cada peça
-    (dano "proprio"): a cara das outras zonas não muda. Os números são proposta do agente."""
+    (dano "proprio"): a cara das outras zonas não muda. O lado do para-choque sai uma vez por tipo (crc32 de
+    "frente_reta/<tipo>/lado"), e a tomada "b" usa o outro: ⛑ 07/10/2026 (a revisão) — sorteado em cada forma, ele caía
+    do mesmo lado na leve e na leve "b" do baú, do basculante e do bombeiro ([[nada-com-cara-de-padrao]]). O para-choque
+    pendurado ou no chão depende do chão do modelo: o jogo só mostra essas formas no veículo de rodas no chão, com os
+    pneus ou os aros (Amassado.coerente). Os números são proposta do agente."""
     out = []
     for c0 in pecas:
         c = copy.deepcopy(c0)
@@ -629,6 +647,7 @@ def frente_reta(pecas, forma, m, meio):
     if forma == "normal":
         return out
     rng = np.random.default_rng(zlib.crc32(f"frente_reta/{m.nome}/{forma}".encode("utf-8")))
+    lado_do_tipo = -1 if np.random.default_rng(zlib.crc32(f"frente_reta/{m.nome}/lado".encode("utf-8"))).random() < 0.5 else 1
     tomada_b = forma.endswith("_b")
     forma = base(forma)
     dano = {"zona": "ponta", "forma": forma, "proprio": True}
@@ -678,7 +697,7 @@ def frente_reta(pecas, forma, m, meio):
     # a altura do para-brisa (o canto do impacto)
     yv0 = min((c["de"][1] for c in vidros), default=0)
     if forma == "leve" and not tomada_b:
-        s = lado_ao_acaso()
+        s = lado_do_tipo
         piv, ry, rz = pendurar(para_choque, s)
         if pontas[s] is not None:
             girar(pontas[s], piv, ry=ry, rz=rz)
@@ -689,7 +708,7 @@ def frente_reta(pecas, forma, m, meio):
             u = alvo["de"][0] + 1 + rng.random() * max(0.1, alvo["ate"][0] - alvo["de"][0] - 7)
             marcar(alvo, "mossa", u, u + 5, alvo["de"][1] + 1, alvo["de"][1] + 6, mossa=True)
     elif forma == "leve":
-        s = lado_ao_acaso()
+        s = -lado_do_tipo
         piv, ry, rz = pendurar(para_choque, s, cair=0.45, avanco=1.0)
         if pontas[s] is not None:
             girar(pontas[s], piv, ry=ry, rz=rz)
@@ -697,11 +716,14 @@ def frente_reta(pecas, forma, m, meio):
         quebrar_farol(1)
         vidro("rachado", ((rng.random() - 0.5) * meio, yv0 + 3 + rng.random() * 8))
     elif forma == "parede":
-        s = lado_ao_acaso()
+        # o para-choque deitado no chão, um pouco atravessado (cada tomada traz uma ponta para a frente), com as
+        # tampas das pontas; o giro pequeno o deixa a uns 10 px da frente (a caixa da colisão o conta)
+        s = lado_do_tipo
+        tampas = (pontas[-1], pontas[1])
         if tomada_b:
-            derrubar(para_choque, -s, s * (16 + rng.random() * 10), deitar=78.0, adiante=1.5)
+            derrubar(para_choque, -s, s * (4 + rng.random() * 3), deitar=86.0, adiante=0.8, junto=tampas)
         else:
-            derrubar(para_choque, s, -s * (5 + rng.random() * 6))
+            derrubar(para_choque, s, -s * (2 + rng.random() * 3), deitar=88.0, adiante=0.3, junto=tampas)
         vidro("estourado", ((rng.random() - 0.5) * meio * 0.8, yv0 + 4 + rng.random() * 8))
         if tomada_b:
             quebrar_farol(lado_ao_acaso())
@@ -776,6 +798,43 @@ def frente_reta(pecas, forma, m, meio):
                 marcar(v, f"vinco{k}", v["de"][0], v["ate"][0], v["de"][1], v["ate"][1], vinco=True)
         vidro("rachado", ((rng.random() - 0.5) * 6, yv0 + 1.5))
     return out
+
+
+def cantos(c):
+    """Os oito cantos do cubo no espaço do gerador, girados como o Blockbench e o jogo giram: em volta do pivô,
+    Rz·Ry·Rx (graus, mão direita)."""
+    pts = np.array([[(c["de"], c["ate"])[i >> k & 1][k] for k in range(3)] for i in range(8)], float)
+    if "rot" not in c:
+        return pts
+    ax, ay, az = (math.radians(a) for a in c["rot"])
+    rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+    ry = np.array([[math.cos(ay), 0, math.sin(ay)], [0, 1, 0], [-math.sin(ay), 0, math.cos(ay)]])
+    rz = np.array([[math.cos(az), -math.sin(az), 0], [math.sin(az), math.cos(az), 0], [0, 0, 1]])
+    pivo = np.array(c["pivo"], float)
+    return (pts - pivo) @ (rz @ ry @ rx).T + pivo
+
+
+def avanco_da_frente(m):
+    """O AVANÇO da frente reta batida, por forma da frente (a normal inclusive): [o quanto o que ela soltou passa da
+    ponta da frente normal, o alto dele] (pixels, arredondados para cima; 0 e 0 se nada passa). É a caixa da colisão
+    que o jogo põe na frente (TipoDeCarro.avanco: a Pegada, a fila, o mobiliário). Contam as peças de volume do
+    grupo da forma (os adesivos e os vidros, planos, não), giradas; o alto é o do canto mais alto de uma peça que
+    passa. ⛑ 07/10/2026 (a revisão) — o para-choque no chão passava até 21 px da frente, fora da caixa."""
+    def da_forma(f):
+        return [c for c in m.cubos if c["grupo"].endswith(f"__frente_{f}") and all(c["ate"][k] - c["de"][k] > 1e-6 for k in range(3))]
+
+    z0 = min(c["de"][2] for c in da_forma(0))
+    saida = []
+    for f in range(len(FORMAS["frente"])):
+        avanco, alto = 0.0, 0.0
+        for c in da_forma(f):
+            pts = cantos(c)
+            a = z0 - pts[:, 2].min()
+            if a > 0.05:
+                avanco = max(avanco, a)
+                alto = max(alto, pts[:, 1].max())
+        saida.append([math.ceil(avanco - 1e-6), math.ceil(alto - 1e-6)] if avanco > 0.05 else [0, 0])
+    return saida
 
 
 def teto(pecas, forma, p, meio, y1):

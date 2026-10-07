@@ -30,26 +30,32 @@ public enum TipoDeCarro {
 			.extras(new String[] {"ar", "giroflex"}, new double[] {0.45, 0.8}, 0, 1)
 			.perfil(new int[][] {{-44, -38, 16}, {-38, 44, 40}, {4, 18, 42, 0}, {-37, 43, 42, 1}})),
 	ONIBUS(new Ficha(Categoria.ONIBUS, 176, 40).abertura(1.3F).eixos(-50, 46).massa(11.0F).portasADireita().portasDobraveis().afunda(0)
-			.frenteReta().formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.frenteReta(new int[][] {{0, 0}, {3, 6}, {6, 8}, {3, 6}, {3, 6}, {0, 0}, {1, 6}, {9, 11}})
+			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"ar", "braco_parada", "espelho_d", "espelho_e"}, new double[] {0.6, 0, 0.7, 0.75}, 0)
 			.perfil(new int[][] {{-88, 88, 46}, {-30, 14, 50, 0}})),
-	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0).frenteReta()
+	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {10, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35})
 			.perfil(new int[][] {{-76, -48, 46}, {-48, 76, 58}, {-70, -50, 57, 1}})),
-	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(1.4F).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0).frenteReta()
+	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(1.4F).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {11, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"espelhos", "quebra_sol"}, new double[] {0.8, 0.3})
 			.perfil(new int[][] {{-76, -48, 46}, {-48, 72, 49}, {72, 76, 46}})),
-	CAMINHAO_ABERTO(new Ficha(Categoria.CAMINHAO, 128, 40).abertura(-1.5F).eixos(-50, 34).massa(8.0F).semRodas(5).afunda(0).frenteReta()
+	CAMINHAO_ABERTO(new Ficha(Categoria.CAMINHAO, 128, 40).abertura(-1.5F).eixos(-50, 34).massa(8.0F).semRodas(5).afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {11, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"caixotes", "espelhos", "lona", "quebra_sol", "tambores"}, new double[] {0.25, 0.8, 0.15, 0.45, 0.2})
 			.perfil(new int[][] {{-64, -36, 46}, {-36, -33, 46}, {-33, 64, 32}, {-32, 49, 37, 0}, {-32, 59, 40, 2}, {-32, 26, 34, 4}})),
-	BASCULANTE(new Ficha(Categoria.CAMINHAO, 136, 40).abertura(0.9F).eixos(-54, 40).massa(11.0F).semRodas(5).afunda(0).frenteReta()
+	BASCULANTE(new Ficha(Categoria.CAMINHAO, 136, 40).abertura(0.9F).eixos(-54, 40).massa(11.0F).semRodas(5).afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {10, 25}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"carga", "espelhos", "quebra_sol"}, new double[] {0.35, 0.75, 0.3})
 			.perfil(new int[][] {{-68, -46, 46}, {-46, -36, 48}, {-36, 68, 44}})),
-	BOMBEIRO(new Ficha(Categoria.SERVICO, 128, 40).abertura(1.4F).eixos(-46, 34).massa(12.0F).semRodas(5).afunda(0).frenteReta()
+	BOMBEIRO(new Ficha(Categoria.SERVICO, 128, 40).abertura(1.4F).eixos(-46, 34).massa(12.0F).semRodas(5).afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 10}, {8, 2}, {3, 10}, {3, 10}, {0, 0}, {1, 10}, {10, 22}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"canhao", "escada", "giroflex"}, new double[] {0.4, 0.75, 0.8}, 0, 1, 2)
 			.perfil(new int[][] {{-64, 64, 44}, {43, 56, 46, 0}, {-44, 50, 46, 1}, {-61, 63, 46, 2}})),
@@ -104,9 +110,11 @@ public enum TipoDeCarro {
 	 * A FRENTE RETA (o ônibus, os caminhões, o bombeiro; o dono, 07/10/2026: "seria interessante acrescentar detalhes como
 	 * o para-choque caído, o vidro estourado ou o motor/radiador expostos"): a frente batida não recua (na frente chata a
 	 * linha da batida quase não aparece); o para-choque pende, cai ou dobra, os faróis e o para-brisa quebram, a grade sai
-	 * (lab/amassados.py, frente_reta). O recuo dela é 0 (recuo).
+	 * (lab/amassados.py, frente_reta). O recuo dela é 0 (recuo); o que ela solta passa da ponta (avanco).
 	 */
 	public final boolean frenteReta;
+	/** O avanço da frente reta batida, por forma da frente: {o quanto passa da ponta, o alto} (pixels), ou null. */
+	private final int[][] avancoDaFrente;
 	/** O que abre: PORTA_ESQUERDA, PORTA_DIREITA e TAMPA somados. */
 	public final int portas;
 	/** Os eixos (pixels do meio do veículo, a frente em -z). */
@@ -137,7 +145,8 @@ public enum TipoDeCarro {
 		this.tampaDeLado = f.tampaDeLado;
 		this.portasADireita = f.portasADireita;
 		this.portasDobraveis = f.portasDobraveis;
-		this.frenteReta = f.frenteReta;
+		this.frenteReta = f.avancoDaFrente != null;
+		this.avancoDaFrente = f.avancoDaFrente;
 		this.portas = f.portas;
 		this.eixoFrente = f.eixoFrente;
 		this.eixoTras = f.eixoTras;
@@ -217,6 +226,22 @@ public enum TipoDeCarro {
 	/** O menor recuo da ponta (o canto que mais avança: o que encosta no outro carro). */
 	public int recuoMinimo(Amassado.Zona z, int f) {
 		return Math.min(this.recuo(z, f, 0), Math.min(this.recuo(z, f, 1), this.recuo(z, f, 2)));
+	}
+
+	/**
+	 * O quanto o que a frente reta batida soltou (o para-choque pendurado ou no chão, a grade pendurada, a aba da chapa)
+	 * passa da ponta da frente, na forma f da frente (pixels; 0 nos outros tipos e na forma sem nada solto). Vem do
+	 * modelo (lab/amassados.py, avanco_da_frente); o CarrosTest confere pelo .bbmodel. ⛑ 07/10/2026 (a revisão) — o
+	 * para-choque no chão passava até 21 px da frente do ônibus e a caixa da colisão não o via: a Pegada, a fila
+	 * (Frota.encostar) e o mobiliário o atravessavam. Agora ele entra na caixa (caixas).
+	 */
+	public int avanco(int f) {
+		return this.avancoDaFrente == null || f < 0 || f >= this.avancoDaFrente.length ? 0 : this.avancoDaFrente[f][0];
+	}
+
+	/** O alto (pixels, do fundo do modelo) do que a frente reta batida soltou para fora da ponta (avanco). */
+	public int altoDoAvanco(int f) {
+		return this.avanco(f) == 0 ? 0 : this.avancoDaFrente[f][1];
 	}
 
 	/** O modelo tem a forma f na zona? */
@@ -310,7 +335,10 @@ public enum TipoDeCarro {
 
 	/**
 	 * As caixas do volume (uma por trecho do perfil que vale), em blocos: {x0, y0, z0, x1, y1, z1}, para a colisão.
-	 * A ponta batida recua (o canto que menos recuou: a caixa não fica menor que o desenho) e o teto amassado desce.
+	 * A ponta batida recua (o canto que menos recuou: a caixa não fica menor que o desenho) e o teto amassado desce. A
+	 * frente reta batida ganha mais uma, na frente da ponta: o que ela soltou (avanco), da largura do veículo, do fundo
+	 * ao alto da peça. Sem as rodas, nada fica solto (Amassado.coerente; e a conta da lataria, Frota.apoiarNasRodas,
+	 * pede as caixas sem as rodas: o para-choque no chão não é lataria).
 	 */
 	public double[][] caixas(int rodas, int amassado, int extras) {
 		double w = this.largura / 32.0;
@@ -331,7 +359,9 @@ public enum TipoDeCarro {
 		}
 		double recuoFrente = this.recuoMinimo(Amassado.Zona.FRENTE, Amassado.forma(amassado, Amassado.Zona.FRENTE)) / 16.0;
 		double recuoTras = this.recuoMinimo(Amassado.Zona.TRASEIRA, Amassado.forma(amassado, Amassado.Zona.TRASEIRA)) / 16.0;
-		double[][] c = new double[n][];
+		int formaDaFrente = Amassado.forma(amassado, Amassado.Zona.FRENTE);
+		int avanco = rodas == 2 ? 0 : this.avanco(formaDaFrente);
+		double[][] c = new double[avanco > 0 ? n + 1 : n][];
 		int i = 0;
 		for (int[] p : this.perfil) {
 			if (!vale(p, extras)) {
@@ -347,6 +377,9 @@ public enum TipoDeCarro {
 			}
 			int topo = p.length < 4 && p[2] == alta ? p[2] - afunda : p[2];
 			c[i++] = new double[] {-w, b, z0, w, Math.max(b + 1 / 16.0, topo / 16.0), z1};
+		}
+		if (avanco > 0) {
+			c[i] = new double[] {-w, b, (frente - avanco) / 16.0, w, Math.max(b + 1 / 16.0, this.altoDoAvanco(formaDaFrente) / 16.0), frente / 16.0};
 		}
 		return c;
 	}
@@ -371,7 +404,7 @@ public enum TipoDeCarro {
 		boolean tampaDeLado;
 		boolean portasADireita;
 		boolean portasDobraveis;
-		boolean frenteReta;
+		int[][] avancoDaFrente;
 		int portas = PORTA_ESQUERDA | PORTA_DIREITA | TAMPA;
 		int eixoFrente;
 		int eixoTras;
@@ -438,8 +471,9 @@ public enum TipoDeCarro {
 			return this;
 		}
 
-		Ficha frenteReta() {
-			this.frenteReta = true;
+		/** A frente reta e o avanço de cada forma da frente ({o quanto passa da ponta, o alto}; lab/tipos_java.py). */
+		Ficha frenteReta(int[][] avanco) {
+			this.avancoDaFrente = avanco;
 			return this;
 		}
 

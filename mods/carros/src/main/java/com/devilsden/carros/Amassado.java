@@ -296,7 +296,7 @@ public final class Amassado {
 	 * Os amassados de quem virou, por cima dos da situação (a rolagem positiva desce o lado direito: o lado de
 	 * baixo é o direito):
 	 * - CAPOTADO: o teto leve 25%, afundado 45%, torto para um lado 30%; um lado raspado em 60% (o do tombo, se o
-	 *   teto entortou); a frente leve em 30%;
+	 *   teto entortou); a frente leve em 30% (a frente reta virada fica com a do poste: frenteSemChao);
 	 * - DE LADO ou TOMBADO: o lado de baixo raspado 70% ou pesado 30%; o teto torto para baixo 35%, leve 30%;
 	 * - NA DIAGONAL: encostado num poste ou numa parede, o lado que encosta pesado 60% ou leve 40%; no barranco,
 	 *   na areia, na calçada, o lado de baixo leve 40%, raspado 30%.
@@ -386,11 +386,12 @@ public final class Amassado {
 	/**
 	 * O carro coerente com os amassados: o lado pesado emperra a porta aberta daquele lado (em 25%, arrancada);
 	 * a traseira pesada fecha o porta-malas; o teto amassado (afundado ou torto) e a ponta pesada trincam o vidro
-	 * inteiro; o teto afundado estoura os vidros em metade das vezes.
+	 * inteiro; o teto afundado estoura os vidros em metade das vezes; a frente reta do virado e do sem rodas não
+	 * solta o para-choque (frenteSemChao).
 	 */
 	public static Carro coerente(Carro c, SplittableRandom q) {
 		// só as formas que o modelo do tipo tem (o ônibus não amassa a traseira; a moto não amassa)
-		int a = c.tipo().filtrar(c.amassado());
+		int a = frenteSemChao(c, c.tipo().filtrar(c.amassado()));
 		int aberta = c.portaAberta();
 		int faltando = c.portaFaltando();
 		int vidro = c.vidro();
@@ -415,5 +416,19 @@ public final class Amassado {
 			vidro = 2;
 		}
 		return c.comEstado(vidro, aberta, faltando, a);
+	}
+
+	/**
+	 * A frente reta (TipoDeCarro.frenteReta) solta o para-choque pelo chão do modelo: pendurado com a ponta perto do
+	 * asfalto, ou deitado nele (lab/amassados.py, frente_reta). Isso só vale de rodas no chão, com os pneus ou os aros: no
+	 * virado e no sem rodas, a forma que solta o para-choque vira a do poste (dobrado em V no lugar, sem depender do
+	 * chão). ⛑ 07/10/2026 (a revisão) — no capotado, a ponta pendurada apontava para o céu; no deitado, o para-choque
+	 * "no chão" ficava em pé, solto no ar; sem as rodas (o veículo desce até o fundo do para-choque), a ponta entrava
+	 * 4,8 px no asfalto.
+	 */
+	public static int frenteSemChao(Carro c, int a) {
+		int f = forma(a, Zona.FRENTE);
+		boolean solta = f != NADA && f != POSTE;
+		return c.tipo().frenteReta && solta && (!c.deRodas() || c.rodas() == 2) ? com(a, Zona.FRENTE, POSTE) : a;
 	}
 }

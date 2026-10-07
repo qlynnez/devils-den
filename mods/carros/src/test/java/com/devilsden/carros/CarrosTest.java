@@ -489,6 +489,11 @@ class CarrosTest {
 				for (int f = 1; f < fora.length; f++) {
 					assertTrue(fora[f], tipo + ": a frente reta na forma " + f + " sem o para-choque fora do lugar");
 				}
+				conferirOAvanco(tipo, json, grupos);
+			} else {
+				for (int f = 0; f < Amassado.formas(Amassado.Zona.FRENTE); f++) {
+					assertEquals(0, tipo.avanco(f), tipo + ": o avanço fora da frente reta");
+				}
 			}
 			// o teto: o alto do teto afundado e do torto
 			double[] alto = new double[Amassado.formas(Amassado.Zona.TETO)];
@@ -593,6 +598,95 @@ class CarrosTest {
 				assertTrue(aberta[0][1] < aberta[1][0], tipo + " " + porta + ": as duas folhas abertas se cruzam");
 			}
 		}
+	}
+
+	/**
+	 * ⛑ 07/10/2026 (a revisão) — o que a frente reta batida solta (o para-choque no chão ou pendurado, a grade pendurada,
+	 * a aba da chapa) passa da ponta, e a caixa da colisão tem de contar (o para-choque no chão passava 21 px da frente
+	 * do ônibus, e a fila, a Pegada e o mobiliário não o viam). Os cantos de cada cubo de volume da forma, girados como o
+	 * Blockbench e o jogo giram: o TipoDeCarro.avanco diz quanto passa e até que altura (arredondados para cima), e a
+	 * caixa da frente chega lá.
+	 */
+	private static void conferirOAvanco(TipoDeCarro tipo, JsonObject json, Map<String, String> grupos) {
+		int formas = Amassado.formas(Amassado.Zona.FRENTE);
+		double z0 = Double.MAX_VALUE;
+		double[] avanco = new double[formas];
+		double[] alto = new double[formas];
+		List<Object[]> daFrente = new ArrayList<>();
+		for (JsonElement e : json.getAsJsonArray("elements")) {
+			JsonObject el = e.getAsJsonObject();
+			int f = formaDoGrupo(grupos.getOrDefault(el.get("uuid").getAsString(), ""), "frente");
+			float[] de = numeros(el, "from");
+			float[] ate = numeros(el, "to");
+			// os adesivos e os vidros (planos) não contam
+			if (f < 0 || de[0] == ate[0] || de[1] == ate[1] || de[2] == ate[2]) {
+				continue;
+			}
+			double[][] cantos = cantosGirados(el);
+			if (f == 0) {
+				for (double[] p : cantos) {
+					z0 = Math.min(z0, p[2]);
+				}
+			} else {
+				daFrente.add(new Object[] {f, cantos});
+			}
+		}
+		for (Object[] par : daFrente) {
+			int f = (Integer) par[0];
+			double[][] cantos = (double[][]) par[1];
+			double menor = Double.MAX_VALUE;
+			double maior = -Double.MAX_VALUE;
+			for (double[] p : cantos) {
+				menor = Math.min(menor, p[2]);
+				maior = Math.max(maior, p[1]);
+			}
+			if (z0 - menor > 0.05) {
+				avanco[f] = Math.max(avanco[f], z0 - menor);
+				alto[f] = Math.max(alto[f], maior);
+			}
+		}
+		for (int f = 1; f < formas; f++) {
+			String onde = tipo + " frente forma " + f + ": o avanço " + avanco[f] + " até " + alto[f] + ", a ficha " + tipo.avanco(f) + " até "
+					+ tipo.altoDoAvanco(f);
+			if (avanco[f] <= 0.05) {
+				assertEquals(0, tipo.avanco(f), onde);
+				continue;
+			}
+			assertTrue(tipo.avanco(f) >= avanco[f] - 0.05 && tipo.avanco(f) <= avanco[f] + 1, onde);
+			assertTrue(tipo.altoDoAvanco(f) >= alto[f] - 0.05 && tipo.altoDoAvanco(f) <= alto[f] + 1, onde);
+			// a caixa da frente chega até a ponta da peça solta (de rodas, com os pneus)
+			double frente = Double.MAX_VALUE;
+			for (double[] k : tipo.caixas(0, Amassado.com(0, Amassado.Zona.FRENTE, f), 0)) {
+				frente = Math.min(frente, k[2]);
+			}
+			assertTrue(frente <= (z0 - avanco[f]) / 16.0 + 1e-6, onde + "; a caixa vai até " + frente * 16);
+		}
+	}
+
+	/** Os oito cantos do elemento do .bbmodel, girados em volta do "origin" como o Blockbench guarda: Rz·Ry·Rx, em graus. */
+	private static double[][] cantosGirados(JsonObject el) {
+		float[] de = numeros(el, "from");
+		float[] ate = numeros(el, "to");
+		double[] r = el.has("rotation") ? new double[] {Math.toRadians(numeros(el, "rotation")[0]), Math.toRadians(numeros(el, "rotation")[1]),
+				Math.toRadians(numeros(el, "rotation")[2])} : new double[3];
+		float[] o = el.has("rotation") ? numeros(el, "origin") : new float[3];
+		double[][] cantos = new double[8][];
+		for (int i = 0; i < 8; i++) {
+			double x = ((i & 1) == 0 ? de[0] : ate[0]) - o[0];
+			double y = ((i & 2) == 0 ? de[1] : ate[1]) - o[1];
+			double z = ((i & 4) == 0 ? de[2] : ate[2]) - o[2];
+			// Rx
+			double y1 = y * Math.cos(r[0]) - z * Math.sin(r[0]);
+			double z1 = y * Math.sin(r[0]) + z * Math.cos(r[0]);
+			// Ry
+			double x2 = x * Math.cos(r[1]) + z1 * Math.sin(r[1]);
+			double z2 = -x * Math.sin(r[1]) + z1 * Math.cos(r[1]);
+			// Rz
+			double x3 = x2 * Math.cos(r[2]) - y1 * Math.sin(r[2]);
+			double y3 = x2 * Math.sin(r[2]) + y1 * Math.cos(r[2]);
+			cantos[i] = new double[] {x3 + o[0], y3 + o[1], z2 + o[2]};
+		}
+		return cantos;
 	}
 
 	private static float[] numeros(JsonObject el, String chave) {
@@ -711,14 +805,27 @@ class CarrosTest {
 	@Test
 	void asCoerenciasDoAmassado() {
 		List<Carro> todos = muitosCarros(new ArrayList<>(), new ArrayList<>());
+		// a frente dos compridos: de rodas com os pneus, só com os aros, sem as rodas e virados; a batida e a do poste
+		Map<String, Integer> frentes = new TreeMap<>();
 		for (Carro c : todos) {
 			int a = c.amassado();
+			if (c.tipo().frenteReta) {
+				String jeito = !c.deRodas() ? "virado" : c.rodas() == 0 ? "pneus" : c.rodas() == 1 ? "aros" : "sem_rodas";
+				int f = c.amassado(Amassado.Zona.FRENTE);
+				frentes.merge(jeito + (f == Amassado.NADA ? "" : f == Amassado.POSTE ? "_poste" : "_batida"), 1, Integer::sum);
+			}
 			// (no ônibus as duas portas ficam à direita: TipoDeCarro.ladoDaPorta)
 			assertFalse(c.portaAberta() == 0 && Amassado.pesado(a, c.tipo().ladoDaPorta(0)), "a porta esquerda aberta no lado amassado: " + c);
 			assertFalse(c.portaAberta() == 1 && Amassado.pesado(a, c.tipo().ladoDaPorta(1)), "a porta direita aberta no lado amassado: " + c);
 			assertFalse(c.portaAberta() == 2 && Amassado.pesado(a, Amassado.Zona.TRASEIRA), "o porta-malas aberto na traseira amassada: " + c);
 			assertFalse(c.vidro() == 0 && c.amassado(Amassado.Zona.TETO) == Amassado.AFUNDADO, "o vidro inteiro no teto afundado: " + c);
+			// ⛑ 07/10/2026 (a revisão) — o para-choque solto da frente reta (pendurado ou no chão) só no veículo de rodas no
+			// chão, com os pneus ou os aros: o virado e o sem rodas ficam com a frente do poste (Amassado.frenteSemChao)
+			int frente = c.amassado(Amassado.Zona.FRENTE);
+			assertFalse(c.tipo().frenteReta && (!c.deRodas() || c.rodas() == 2) && frente != Amassado.NADA && frente != Amassado.POSTE,
+					"a frente reta virada ou sem rodas com o para-choque solto: " + c);
 		}
+		System.out.printf("[medida] a frente dos compridos (%d veículos): %s%n", frentes.values().stream().mapToInt(Integer::intValue).sum(), frentes);
 	}
 
 	@Test

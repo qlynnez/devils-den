@@ -571,17 +571,8 @@ def decalque(det, reg, pedido, rng):
         alvo = dist <= r * (0.55 + 0.45 * np.cos(5 * (ang + np.pi / 2)) ** 2)
     elif tipo == "listras":
         alvo = ((xx + yy) // 3) % 2 == 0
-    elif tipo == "batimento":
-        # a linha do batimento (o símbolo da ambulância: a cruz vermelha em fundo branco é emblema protegido)
-        meio = h // 2
-        linha = np.full(w, meio)
-        if w >= 8:
-            q = w // 8
-            linha[3 * q:3 * q + q // 2 + 1] = max(0, meio - h // 3)
-            linha[4 * q:4 * q + q // 2 + 1] = min(h - 1, meio + h // 4)
-        alvo = np.zeros((h, w), bool)
-        for x in range(w):
-            alvo[min(linha[x], linha[x - 1] if x else linha[x]):max(linha[x], linha[x - 1] if x else linha[x]) + 1, x] = True
+    # (o "batimento", a linha do batimento que a ambulância usava no lugar da cruz, saiu em 07/10/2026: o dono, "basta
+    # colocar a cruz vermelha"; a ambulância usa "cruz:RRGGBB:lado")
     det[v0:v1, u0:u1, :3][alvo] = np.clip(cor + (rng.random((int(alvo.sum()), 3)) - 0.5) * 12, 0, 255).astype(np.uint8)
     det[v0:v1, u0:u1, 3][alvo] = 255
 
