@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -240,13 +240,25 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado), semaforo_amassado,
     semaforo_estrutura, semaforo_braco, cruzamento (o meio de um cruzamento com semáforo), faixa, pare,
     pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole, ponto_vila, bicicletario e
-    bicicletario_torto (algum arco torto ou caído). VISTA: frente (a
+    bicicletario_torto (algum arco torto ou caído); desde as juntas do poste (07/10/2026), semaforo_partida (a
+    ponta do braço partida), semaforo_caido_toco (o caído com o pé encostado no toco), ponto_estrutura (o abrigo só com
+    os pilares e a viga) e os postes de luz das rodovias, das ruas e das avenidas pelo estado: poste_inteiro (o
+    cotovelo, o braço e a luminária pendurada; a frente é o lado da pista e o alvo fica 4 acima do pé), poste_caido,
+    poste_toco e poste_batido. VISTA: frente (a
     placa e o semáforo olham para quem chega; o abrigo, para a rua; a faixa, para fora do cruzamento),
     tras, esquerda, direita, diagonal, diagonal_esquerda e cima. Procura a até 1.500 blocos e, se não
     achar o bastante, a até 4.000;
   - `/dd comparar_pare INDICE`: ao lado da PARE inteira de número INDICE, põe a outra PARE (desde
     07/10/2026 a do mundo é a escrita, com STOP; a outra é a sem palavra), com a mesma ferrugem e a mesma
     furada, e leva a câmera para a frente das duas. ⚠ Escreve no mundo de teste;
+  - `/dd postes N` (desde 07/10/2026, em VitrineDosPostes; ver [[08-cidades-e-estradas]], "As juntas do poste"): a
+    vitrine das juntas do poste, 15 peças numa fileira 10 blocos à frente de quem chamou, a cada 6 blocos, numa faixa
+    de calçada com o ar limpo em cima: 0 o poste de luz inteiro, 1 caído (no toco), 2 o toco, 3 e 4 o batido meio e
+    forte (as peças do PostesDeLuz); 5 o semáforo com o braço da avenida (a segunda cabeça na abraçadeira), 6 o torto
+    com a ponta partida (a cabeça no chão), 7 só a estrutura (a abraçadeira vazia), 8 o caído partido no toco, 9 o
+    caído arrancado, 10 o sumido (o toco); 11 o abrigo só com a estrutura; 12 a luminária da praça no poste, 13 a cruz
+    da igreja, 14 o poste do estacionamento. A câmera fica de 3/4 (da frente e da esquerda) na peça N. Os desenhos que
+    o blockstate sorteia pela posição variam de peça para peça. ⚠ Escreve no mundo de teste;
   - `/dd placas TIPO` (desde 07/10/2026): o mostruário da ferrugem das placas. Seis placas do TIPO (pare,
     pare_escrita, pedestre, atencao, onibus), 8 blocos à frente, na altura de quem chamou, numa faixa de
     calçada: da esquerda para a direita, a ferrugem 1, 2 e 3 e as mesmas furadas; a câmera fica de frente.

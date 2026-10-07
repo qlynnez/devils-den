@@ -1,7 +1,9 @@
 package com.devilsden.ruinas.estrada;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
@@ -23,6 +25,11 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   dados 32 e 33), sem a luminária. O carro dele é do mod dos carros (NoPoste).
  * O que depende do mundo (a coluna é do próprio chunk e do próprio trecho, o chão é firme e está na altura da pista)
  * fica na Estrada. A conta igual dá o mesmo poste nos dois chunks e nos dois mods.
+ *
+ * AS PEÇAS (pecas, desde 07/10/2026, o pedido do dono "O bloco de poste horizontal não se liga ao vertical"): o que vai em
+ * cada bloco, a partir do pé, com as juntas da regra única (JuntasDoPoste): o alto do poste inteiro dobra no COTOVELO
+ * para o braço, a ponta do braço leva a abraçadeira onde a luminária pende (pelo pescoço, presa no braço), o toco tem as
+ * lascas, e o caído fica no chão (antes, o POSTE deitado ficava na meia altura, 6 px no ar), com o pé encostado no toco.
  */
 public final class PostesDeLuz {
 	/** Como ficou o poste (o dado 31; o BATIDO sai do começo do INTEIRO). */
@@ -32,6 +39,30 @@ public final class PostesDeLuz {
 	public static final double CHANCE_BATIDO = 0.035;
 	/** O comprimento do poste caído ao longo da estrada, depois do toco (Estrada.poste): o mobiliário e as motos desviam dele. */
 	public static final int CAIDO = 4;
+	/** O comprimento do braço do poste inteiro (a luminária pende da ponta). */
+	public static final int BRACO = 2;
+
+	/** O que é uma peça do poste de luz. */
+	public enum Parte {
+		/** o cano em pé (com a forma: reto, cotovelo, toco) */
+		POSTE,
+		/** o braço deitado na meia altura (reto ou a ponta) */
+		BRACO,
+		/** a luminária apagada (presa: no braço) */
+		LUMINARIA,
+		/** o poste dobrado pelo carro que bateu (PosteTorto; o rumo é para fora da pista) */
+		TORTO,
+		/** o poste caído no chão (o pé dele, encostado no toco, e o resto) */
+		DEITADO
+	}
+
+	/**
+	 * Uma peça do poste, a partir do pé (dx, dy, dz): o que é, a forma (JuntasDoPoste; a RETO é o bloco simples) e o rumo
+	 * (0 norte, 1 leste, 2 sul, 3 oeste: o da forma; no braço reto e no deitado, o eixo). Na luminária, 'presaNoBraco'
+	 * diz que ela pende de um braço.
+	 */
+	public record Peca(int dx, int dy, int dz, Parte parte, JuntasDoPoste.Forma forma, int rumo, boolean presaNoBraco) {
+	}
 
 	/**
 	 * Um poste: a estação k, a estação (do meio dele, ao longo do trecho), o lado (+1 ou -1, o da normal), a coluna
@@ -51,6 +82,76 @@ public final class PostesDeLuz {
 	}
 
 	private PostesDeLuz() {
+	}
+
+	/**
+	 * As peças do poste, de baixo para cima e do pé para a ponta (a ordem em que a Estrada escreve: ela para no primeiro
+	 * bloco do poste em pé que não cabe, e o braço e o caído vão até onde couberem):
+	 * - INTEIRO: 6 de POSTE, o alto no COTOVELO para a pista, o braço de 2 (a ponta com a abraçadeira) e a luminária
+	 *   pendurada debaixo da ponta;
+	 * - BATIDO: o toco e o PosteTorto em cima dele, dobrado para fora da pista;
+	 * - TOCO: de 1 a 3 de POSTE, o de cima com as lascas (o TOCO);
+	 * - CAIDO: o TOCO no pé e 4 deitados no chão ao longo da estrada, o primeiro encostado no toco (CAIDO_PARTIDO);
+	 * - SUMIDO: nada.
+	 */
+	public static List<Peca> pecas(Poste p) {
+		List<Peca> pecas = new ArrayList<>();
+		int fora = Sinalizacao.rumo(p.foraX(), p.foraZ());
+		switch (p.estado()) {
+			case INTEIRO -> {
+				int braco = (fora + 2) & 3;
+				int[] d = JuntasDoPoste.passo(braco);
+				int alto = p.toco() - 1;
+				Map<Long, JuntasDoPoste.Tipo> tipos = new HashMap<>();
+				for (int y = 0; y <= alto; y++) {
+					tipos.put(chave(0, y, 0), JuntasDoPoste.Tipo.POSTE);
+				}
+				for (int i = 1; i <= BRACO; i++) {
+					tipos.put(chave(d[0] * i, alto, d[1] * i), d[0] != 0 ? JuntasDoPoste.Tipo.BRACO_X : JuntasDoPoste.Tipo.BRACO_Z);
+				}
+				tipos.put(chave(d[0] * BRACO, alto - 1, d[1] * BRACO), JuntasDoPoste.Tipo.PENDURADO);
+				JuntasDoPoste.Grade g = (x, y, z) -> tipos.getOrDefault(chave(x, y, z), JuntasDoPoste.Tipo.NADA);
+				for (int y = 0; y <= alto; y++) {
+					JuntasDoPoste.Junta j = JuntasDoPoste.junta(g, 0, y, 0);
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, j.forma(), j.rumo(), false));
+				}
+				for (int i = 1; i <= BRACO; i++) {
+					JuntasDoPoste.Junta j = JuntasDoPoste.junta(g, d[0] * i, alto, d[1] * i);
+					pecas.add(new Peca(d[0] * i, alto, d[1] * i, Parte.BRACO, j.forma(), j.forma() == JuntasDoPoste.Forma.RETO ? braco : j.rumo(), false));
+				}
+				pecas.add(new Peca(d[0] * BRACO, alto - 1, d[1] * BRACO, Parte.LUMINARIA, JuntasDoPoste.Forma.RETO, braco,
+						JuntasDoPoste.debaixoDoBraco(g, d[0] * BRACO, alto - 1, d[1] * BRACO)));
+			}
+			case BATIDO -> {
+				for (int y = 0; y < p.toco(); y++) {
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
+				}
+				pecas.add(new Peca(0, p.toco(), 0, Parte.TORTO, JuntasDoPoste.Forma.RETO, fora, false));
+			}
+			case TOCO -> {
+				for (int y = 0; y < p.toco(); y++) {
+					JuntasDoPoste.Forma f = y == p.toco() - 1 ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO;
+					pecas.add(new Peca(0, y, 0, Parte.POSTE, f, fora, false));
+				}
+			}
+			case CAIDO -> {
+				int ao = Sinalizacao.rumo(p.dirX(), p.dirZ());
+				int[] d = JuntasDoPoste.passo(ao);
+				pecas.add(new Peca(0, 0, 0, Parte.POSTE, JuntasDoPoste.Forma.TOCO, ao, false));
+				for (int i = 1; i <= CAIDO; i++) {
+					pecas.add(new Peca(d[0] * i, 0, d[1] * i, Parte.DEITADO, i == 1 ? JuntasDoPoste.Forma.CAIDO_PARTIDO : JuntasDoPoste.Forma.RETO, ao,
+							false));
+				}
+			}
+			case SUMIDO -> {
+				// o poste sumiu (levaram o metal)
+			}
+		}
+		return pecas;
+	}
+
+	private static long chave(int x, int y, int z) {
+		return ((long) (x & 0xFFFFF) << 40) | ((long) (y & 0xFFFFF) << 20) | (z & 0xFFFFF);
 	}
 
 	/** O espaço entre os postes do trecho: 24 na avenida, 20 na rua, 36 na rodovia. */

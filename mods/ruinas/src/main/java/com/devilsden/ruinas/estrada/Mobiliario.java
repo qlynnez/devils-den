@@ -9,6 +9,7 @@ import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bicicletario;
 import com.devilsden.ruinas.bloco.Cobertura;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
@@ -211,9 +212,17 @@ public final class Mobiliario {
 		return (rumo & 1) == 1 ? Direction.Axis.X : Direction.Axis.Z;
 	}
 
-	/** O bloco do jogo de cada peça. */
-	static BlockState estado(Bloco b) {
+	/**
+	 * O bloco do jogo de cada peça (público para a vitrine dos postes do devilsden_dev). O POSTE, o BRACO e o POSTE_CAIDO
+	 * com o estado acima de 0 são as peças que unem o cano (JuntasDoPoste.Forma, na ordem do PecaDoPoste.Forma), viradas
+	 * para o rumo.
+	 */
+	public static BlockState estado(Bloco b) {
 		Direction frente = lado(b.rumo());
+		if ((b.coisa() == Coisa.POSTE || b.coisa() == Coisa.BRACO || b.coisa() == Coisa.POSTE_CAIDO) && b.estado() > 0) {
+			return BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[b.estado()]);
+		}
 		return switch (b.coisa()) {
 			case BRACO -> BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, eixo(b.rumo()));
 			case SEMAFORO -> BlocosRuinas.SEMAFORO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)

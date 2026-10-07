@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 07/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare e placas do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas e postes (VitrineDosPostes) do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -29,7 +29,10 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **o mobiliário das ruas (o ajuste do M4a):** os semáforos apagados (em parte dos cruzamentos, cada
   um num estado), as faixas de pedestre, as placas (PARE, pedestres, atenção) e os pontos de ônibus
   (o abrigo nas metrópoles, a placa nas vilas); na rodovia, a placa de atenção e a PARE da chegada na
-  metrópole; nas vilas, os bicicletários de ferro (07/10/2026).
+  metrópole; nas vilas, os bicicletários de ferro (07/10/2026);
+- **as juntas do poste (07/10/2026, o pedido do dono antes do M4A2):** o braço sai do alto do poste num
+  cotovelo, a cabeça do semáforo e a luminária pendem de uma abraçadeira no braço, e o poste quebrado
+  (o toco, o caído, a ponta do braço arrancada) mostra a quebra. Ver "As juntas do poste".
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -100,8 +103,10 @@ asfalto ali:
 - **Trecho destruído:** a pista some e sobra o aterro com entulho. Na ponte, sobra o vão e os
   pilares, mais baixos.
 - **Os postes:** um a cada 36 blocos, alternando o lado, no acostamento, longe dos povoados. 35%
-  inteiros (6 blocos, braço de 2 e a luminária apagada), 25% um toco de 1 a 3, 20% caídos ao longo
-  da estrada (só em chão firme) e 20% sumidos. Desde 07/10/2026, 1 em cada 10 inteiros é **batido**
+  inteiros (6 blocos, o alto dobrando no cotovelo para o braço de 2, e a luminária apagada pendurada
+  na ponta dele), 25% um toco de 1 a 3 (o de cima com as lascas), 20% caídos ao longo da estrada (no
+  chão, só em chão firme, com o pé encostado no toco) e 20% sumidos. As peças de cada um saem da conta
+  (`PostesDeLuz.pecas`, com as juntas do poste; a Estrada só escreve). Desde 07/10/2026, 1 em cada 10 inteiros é **batido**
   (3,5% dos postes; ~0,9 por km de rodovia; proposta do agente, para o pedido do dono "veículos batidos
   nos postes"): o toco de 1 ou 2 e o poste dobrado para fora da pista (o poste torto, meia ou forte), sem
   a luminária; o carro que bateu é do mod dos carros ([[09-os-carros]], NoPoste).
@@ -155,8 +160,10 @@ Todos são duros como pedra e pedem picareta:
 - **asfalto com faixa**: gira para seguir a estrada (eixo X ou Z);
 - **as quatro lajes de asfalto**: cada laje dupla vira duas ao quebrar;
 - **concreto e concreto rachado**: as pontes;
-- **poste**: um cano de 4 pixels, em pé ou deitado;
-- **luminária apagada**: sem energia no ermo.
+- **poste**: um cano de 4 pixels, em pé ou deitado; as **peças do poste** (07/10/2026: o cotovelo, a ponta e a
+  abraçadeira do braço, a ponta partida, o toco, o pé do caído e a cruz) unem o cano, ver "As juntas do poste";
+- **luminária apagada**: sem energia no ermo; presa no teto (a de sempre), pendurada no braço (com o
+  pescoço até a abraçadeira) ou sentada no alto do poste (a da praça).
 
 ### As vilas (PlantaDaVila, M3b)
 A planta de cada vila é feita uma vez e guardada (Rodovias.planta):
@@ -508,13 +515,13 @@ lê o chão da própria coluna (o buraco, a areia).
 | o quê | onde e quanto (⚑) |
 |---|---|
 | semáforo | em parte dos cruzamentos de 3 ou 4 ruas, longe das rodovias (30 blocos) e fora do centro: na metrópole, 80% dos de avenida com avenida, 40% dos de avenida com rua, 7% dos de rua com rua (no T, menos; da 0,8 do raio para fora, metade); na vila, 20% dos da cruz principal até 0,55 do raio. De 2 a 4 postes (o primeiro par na diagonal, servindo os 4 sentidos), cada um na esquina à direita de quem chega, depois do cruzamento, numa coluna sorteada do quadrado 2x2 da esquina |
-| o poste | a coluna simples (a cabeça no alto, às vezes outra embaixo dela) ou, só na metrópole, com o braço sobre a rua que cruza e a cabeça pendurada no meio da faixa (70% sobre a avenida; na avenida, às vezes outra cabeça); a altura varia 1 bloco. O estado: apagado (30%; as lentes quebradas sorteadas pela posição), torto (20%: a cabeça balançando ou tombada, a outra virada; às vezes a ponta do braço caiu com a cabeça), amassado (12%: o toco e o poste dobrado para fora, a cabeça no chão), caído (14%: o poste deitado no chão para dentro do cruzamento, a cabeça na ponta), só a estrutura (17%: sem as cabeças ou só a carcaça) e sumido (7%: o toco). Perto de uma explosão, e em 15% dos cruzamentos ("arrasados"), só caído, sumido ou estrutura |
+| o poste | a coluna simples (a cabeça no alto, às vezes outra embaixo dela) ou, só na metrópole, com o braço sobre a rua que cruza e a cabeça pendurada no meio da faixa (70% sobre a avenida; na avenida, às vezes outra cabeça); a altura varia 1 bloco. O estado: apagado (30%; as lentes quebradas sorteadas pela posição), torto (20%: a cabeça balançando ou tombada, a outra virada; às vezes a ponta do braço caiu com a cabeça), amassado (12%: o toco e o poste dobrado para fora, a cabeça no chão), caído (14%: o poste deitado no chão para dentro do cruzamento, a cabeça na ponta), só a estrutura (17%: sem as cabeças ou só a carcaça) e sumido (7%: o toco). Perto de uma explosão, e em 15% dos cruzamentos ("arrasados"), só caído, sumido ou estrutura. As juntas (07/10/2026): o alto do poste com braço é o cotovelo; a ponta do braço, a ponta com a abraçadeira (vazia, sem as cabeças); a cabeça do meio da avenida pende de uma abraçadeira; a ponta que caiu deixa a ponta partida; o caído deita com o pé encostado no toco partido (60%) ou arrancado com a chapa da base (40%); o sumido é o toco com as lascas |
 | faixa de pedestre | o asfalto do bioma pintado (o bloco faixa_de_pedestre, com a laje na rua de meio bloco), na primeira janela de linhas junto do cruzamento em que a pista é toda da rua (2 linhas na rua, 3 na avenida). Nos cruzamentos com semáforo, cada rua com 55%; nos outros, 30% (avenida com avenida), 25% (avenida com rua) e 10% (rua com rua) dos cruzamentos da metrópole, numa ou duas ruas; na vila, 15% (cruz principal) e 4%, numa rua. A tinta gasta de 15% a 60% em cada faixa |
 | PARE | sem semáforo: a perna do T (30%); a rua que chega na avenida (metade dos cruzamentos, 70% de cada rua); a rua que chega na cruz principal da vila (25%); nos cruzamentos de rua com rua, 10% (8% na vila), na rua que não é a preferencial. Na calçada, à direita de quem chega, antes da faixa, olhando para quem chega. Com a palavra STOP, em inglês: o dono, 07/10/2026, "Você pode escrever a palavra 'stop'; isso é válido" (Sinalizacao.PARE_COM_PALAVRA, a placa_pare_escrita; a placa_pare, sem palavra, segue registrada para o `/dd comparar_pare`) |
 | pedestres e atenção | a de pedestres antes de uma faixa sem semáforo (35%), nunca com a PARE; a de atenção em 3% dos cruzamentos sem semáforo |
 | a placa | inteira (45%), torta (22%), caída de costas atrás do pé (15%), só o toco (12%) ou sumida (6%); 30% furadas de bala (só os furos, longe do desenho e do contorno, sem um encostar no outro) |
 | a ferrugem da placa | o dono, 07/10/2026: "aplique a mesma lógica do efeito de ferrugem em todas as placas, da mesma forma que temos nos veículos". Toda placa tem: pouca (35%), média (40%) ou muita (25%), as chances dos veículos (Sinalizacao.grauDaFerrugem, pela coluna do pé, canal 864); o toco e a caída levam a da placa. Os graus são cumulativos (o 2 contém o 1), começam pelo contorno e por baixo, com a tinta descascando em volta, e escorrem do 2 para cima; o desenho (a palavra, o símbolo) enferruja pouco, e STOP se lê no 3. Dois desenhos de mancha por grau, sorteados pela posição ([[nada-com-cara-de-padrao]]) |
-| ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos |
+| ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos. Só a estrutura: os pilares das pontas dobram no alto (o cotovelo) para a viga de cano (07/10/2026) |
 | ponto de ônibus da vila | só a placa na calçada: na cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e no resto (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa |
 | bicicletário (só nas vilas; pedido do dono de 07/10/2026) | na calçada da frente da escola (60%), do mercado (40%), da igreja (15%) e das lojas, farmácias e conveniências da cruz principal (8%), e na cruz principal logo depois da praça (35% das vilas); no máximo 4 por vila, nenhum na metrópole. De 2 ou 3 arcos em fila, paralelo à rua, na coluna de dentro da calçada (a do quintal; a do meio-fio fica para a bicicleta presa), com a frente para a rua; longe das esquinas (a borda da outra rua e 8 blocos, pelo menos 12), dos postes de luz (do pé e, a 1 bloco, do poste caído da Estrada, que deita na mesma coluna do arco nas 4 estações depois do pé; ⛑ 07/10/2026, a revisão: 3,8% dos bicicletários caíam em cima de um), das rodovias, do ponto de ônibus (9 blocos) e de qualquer peça a menos de 1 bloco. Cada arco inteiro (88%), torto (9%) ou caído (3%; perto de uma explosão, 15/35/50%); a ferrugem, uma por bicicletário, a dos veículos (pouca 35%, média 40%, muita 25%). Na laje, o arco fica na sapata de concreto |
 | na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte; desde o M4A1a, nunca a menos de 16 de uma passagem da ferrovia nem das reservas da cancela (PassagensDaRodovia.evitar, [[10-a-ferrovia]]) |
@@ -530,7 +537,53 @@ banco do ponto e o bicicletário (o arco de ferro em U
 invertido, de cano de 2 pixels: inteiro, com ou sem a travessa, torto 22,5° para a rua ou para trás, ou caído,
 arrancado do pé; a ferrugem de 1 a 3 é a propriedade "ferrugem", cumulativa como a dos veículos, em 2 desenhos
 sorteados pela posição; o caído dá 1 a 3 pepitas de ferro, os outros saem inteiros). O poste e o braço do semáforo e os
-pilares do abrigo são o POSTE da iluminação; o vidro do abrigo, o vidro sujo e o quebrado.
+pilares do abrigo são o POSTE da iluminação, com as peças do poste nas juntas (07/10/2026, abaixo); o vidro do abrigo,
+o vidro sujo e o quebrado.
+
+### As juntas do poste (JuntasDoPoste, PecaDoPoste; o pedido do dono de 07/10/2026)
+O dono, ao aprovar o M4A1 ([[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do
+M4A2"): "O bloco de poste horizontal não se liga ao vertical, assim como o bloco do semáforo não se conecta ao poste
+horizontal. Embora sejam objetos diferentes, eles deveriam se unir de forma semelhante aos trilhos, o que é crucial".
+
+**O defeito.** O poste é um cano de 4 px no meio do bloco (6 a 10) e vai até o alto dele; o braço (o POSTE deitado) é o
+mesmo cano na MEIA ALTURA do bloco vizinho (y 6 a 10), de face a face. No cotovelo sobravam 6 px de vão entre a face do
+poste e o começo do braço, e o poste passava 6 px acima dele; a luminária (11 a 16 do bloco de baixo) ficava 6 px abaixo
+do braço; o poste caído da rodovia era o POSTE deitado, 6 px no ar. O JuntasDoPosteTest mede os dois (o controle: 6 px
+e 6 px).
+
+**O conserto, como as cercas e o trilho.** A peça de cada lugar sai da vizinhança no PLANO (nunca no mundo, e por isso
+sai igual seja qual for o chunk gerado primeiro), pela regra única `JuntasDoPoste.junta`; a Sinalizacao (o
+`Sinalizacao.ligar`, em cada semáforo e em cada abrigo), os postes de luz (`PostesDeLuz.pecas`) e os postes dos lotes (o
+Construcao, pelo desenho do prédio: `JuntasDoPoste.doVolume`) perguntam a ela:
+
+| peça | onde | como encosta |
+|---|---|---|
+| cotovelo | o alto do poste sem poste em cima, com um braço ao lado na mesma altura (e o fim da barra em cima de um poste, a trave do gol) | o cano sobe até 10 (o alto do braço) e o toco sai até a face do bloco na seção 6 a 10: o braço do vizinho começa ali, 0 px de vão; nada passa do braço mais que a luva (0,5 px). Três desenhos sorteados pela posição: a luva na dobra (2), a mão-francesa, a escora de 2 px a 45° do poste ao braço (2), e o liso (1) |
+| ponta | o fim do braço onde pende a cabeça ou a luminária (no semáforo, sempre: a abraçadeira fica vazia sem a cabeça) | o cano vem da face do lado do poste e acaba 2 px depois do meio, com a tampa (3) ou aberta (1); a abraçadeira no meio (5,5 a 10,5, z 7 a 9) recebe o gancho da cabeça (y 16 a 22 do bloco de baixo) e o pescoço da luminária: encostam (0 px) e cabem nela |
+| abraçadeira | o meio do braço com uma cabeça embaixo (a segunda da avenida) | o braço inteiro com a abraçadeira |
+| partida | a ponta do braço do semáforo torto que caiu com a cabeça | o cano rasgado: pendendo 22,5° com as lascas, ou reto com as lascas em alturas diferentes |
+| toco | o toco do poste de luz (o de cima), o do semáforo caído e o do sumido | o cano de 8 a 12 px com as lascas para cima (dois desenhos) |
+| caído partido / arrancado | o primeiro pedaço do poste caído (o de luz e o do semáforo) | no chão (y 0 a 4); o partido volta 6 px para o bloco do toco e encosta na face dele (0 px), com o cano rasgado; o arrancado (o semáforo sem toco, 40%) leva a chapa da base em pé na raiz |
+| cruz | o poste com dois braços opostos (a cruz da igreja) | o cano inteiro com os dois tocos até as faces |
+
+- A **luminária** tem a propriedade `presa`: teto (a de sempre: o túnel do metrô, a laje, o aeroporto), braco (o pescoço de
+  2 px de y 16 a 22 sobe até o braço e entra na abraçadeira da ponta) e poste (sentada no alto do poste: o soquete na
+  seção do cano, o globo e o chapéu; a da praça das vilas, que antes ficava 11 px acima do poste). A Estrada e o
+  Construcao escolhem pela vizinhança; posta à mão, ela olha o bloco de cima e o de baixo.
+- O **poste torto** (o amassado do semáforo e o batido do carro) ganhou o colar amassado na dobra: o giro de 22,5° ou 45°
+  em volta do pé abria uma cunha de até 1,4 px em cima do toco.
+- As **cabeças do semáforo** já tinham o gancho até o fundo do braço (y 22) e as tortas balançam com o pivô ali (y 22):
+  agora o gancho entra na abraçadeira.
+- O bloco `peca_do_poste` não tem item (só a geração põe) e, quebrado, solta o POSTE. A ferrugem é a da textura do poste.
+- Os modelos saem do lab/gera_mobiliario.py ("as juntas do poste" e "a luminária presa"; a conferência dele reprova a UV
+  fora de 0 a 16, porque o pedaço que passa do bloco pegaria o sprite vizinho do atlas). A prévia sem o jogo: `python
+  lab/previa_blocos.py rua|semaforo|quebrados|abrigo|lotes|antes` ([[01-ambiente]]); no jogo, `/dd postes N` e os tipos
+  novos do `/dd ir_rua` ([[05-ferramentas-de-teste]]).
+- O mastro da passagem de nível ([[10-a-ferrovia]]) não tem braço: o sinal e a cruz trazem o próprio pedaço do mastro,
+  alinhado com o POSTE de cima e de baixo. Não mudou. A placa de rua (a haste de 2 px atrás da chapa) e os pilares do
+  abrigo com a cobertura já encostavam; o abrigo só com a estrutura (a viga) é que ganhou o cotovelo.
+- Ficaram de fora (outras áreas): o mastro de luz do aeroporto (ChaoDoAeroporto escreve o POSTE e a luminária direto) e
+  a luminária do metrô; usam a luminária no teto, como antes.
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
 nela, pontosDeOnibus(trecho) dá cada ponto ({estação, comprimento, lado, abrigo}) para o ônibus parado,
@@ -696,6 +749,17 @@ dono mandou consertar ("Pode consertar os postes"): a Estrada troca a laje pela 
 poste que não sumiu, como no semáforo. A leitura do código de 07/10/2026 de manhã, sem medida, estimava
 80%; medido na conta, eram ~40% (o meio bloco, cerca de metade das colunas, também é firme).
 
+### As juntas do poste (07/10/2026, na conta: JuntasDoPosteTest; sem rodada no jogo)
+| o quê | medida |
+|---|---|
+| os modelos lidos dos JSON (com o giro do blockstate) | o cotovelo (os 3 desenhos, nos 4 rumos): 0 px de vão até o braço e no máximo 0,5 px acima dele (a luva); antes, o poste reto: 6 px de vão e 6 px acima. 17 ganchos e pescoços (as cabeças inteiras e as carcaças nos 4 rumos e a luminária) encostam (0 px) e cabem na abraçadeira da ponta e do meio; o pé do caído encosta no toco (0 px); a luminária da praça senta na seção do poste |
+| os semáforos e os abrigos de 4 metrópoles e 13 vilas | 702 blocos de braço, todos chegando num cotovelo virado para eles; 209 cotovelos de semáforo e 80 de abrigo (só a estrutura); 202 cabeças penduradas, todas com a ponta ou a abraçadeira em cima; 197 pontas e 12 partidas, nenhuma no meio do braço; 41 abraçadeiras no meio; 142 tocos; 75 caídos partidos (56 na calçada, no toco; 19 na pista, abaixo dele) e 46 arrancados |
+| os postes de luz de 40 rodovias e 40 ruas e avenidas | inteiro 1.300 (o cotovelo virado para a pista, o braço, a ponta e a luminária pendurada debaixo dela), toco 960, caído 873 (o toco e o pé encostado nele, no chão), sumido 861, batido 138 |
+| 360 lotes (estacionamento, praça, igreja, mercado, escola, parque, estação, plataforma, pátio de carga) | cotovelos: 106 no estacionamento, 66 no parque, 49 na plataforma, 31 na estação, 31 no mercado, 23 no pátio de carga; 160 cruzes nas igrejas; 301 luminárias no braço (todas com a ponta ou a abraçadeira) e 76 no alto do poste; nenhuma solta |
+
+O teste falha de verdade (provado em 07/10/2026): sem a regra na Sinalizacao, "braço solto, sem o cotovelo do poste";
+com o toco do cotovelo 1 px antes da face, o vão do cotovelo.
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -765,6 +829,12 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Poste de luz faltando na calçada da rua:** a laje da calçada não é firme; a Estrada põe a sapata
   no lugar dela (07/10/2026). Se faltar de novo, conferir esse caminho. Carro batido sem o poste: a regra do PostesDeLuz
   mudou de um lado só (a Estrada e os carros perguntam a ela; o NoPosteTest confere).
+- **O braço solto do poste, ou a cabeça (a luminária) sem tocar no braço:** a peça saiu reta onde devia ser a junta.
+  A regra é uma só (`JuntasDoPoste.junta`); quem a chama é a Sinalizacao (`Sinalizacao.ligar`), o
+  `PostesDeLuz.pecas` e o Construcao. Peça nova com braço que não passa por um deles fica sem junta. Modelo
+  mexido: o JuntasDoPosteTest mede o vão (rode o lab/gera_mobiliario.py antes).
+- **Mancha de outra textura numa peça do poste:** a UV saiu de 0 a 16 (o pedaço que passa do bloco); o
+  lab/gera_mobiliario.py reprova, e o cano() volta a UV para dentro.
 - **A faixa de pedestre some na rua:** ela só pinta um dos quatro asfaltos; o coberto de areia, o
   buraco e a borda esfarelada ficam sem tinta, e a faixa amarela da parada some na rua de meio bloco.
 
@@ -800,6 +870,10 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   texturas, na seção do mobiliário do lab/gera_texturas.py (a ferrugem das placas em _enferrujar: a
   cobertura de cada grau e o número de escorridos). Confira pelo `/dd mobiliario`, pelo `/dd placas` e
   pelas fotos (roteiros m4a-ruas e m4a-placas), num mundo novo.
+- **As juntas do poste:** a regra, em JuntasDoPoste (a ordem da Forma é a do PecaDoPoste.Forma: acrescente no
+  fim); as peças quebradas, na Sinalizacao (o poste do semáforo) e no PostesDeLuz.pecas; os modelos, no
+  lab/gera_mobiliario.py (as medidas que o JuntasDoPosteTest confere estão no comentário de lá). Confira pela
+  prévia (lab/previa_blocos.py), pelo teste e pela vitrine (`/dd postes N`).
 - **Os estabelecimentos:** os desenhos, o estilo, os andares, os lotes e o sorteio dos soltos ficam em
   Estabelecimentos; o lugar, em PlantaDaVila.estabelecimentos, PlantaDaRodovia e PlantaDaRuina.SOLTO.
   Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram

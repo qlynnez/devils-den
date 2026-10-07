@@ -72,11 +72,12 @@ public class Semaforo extends Letreiro {
 		return (estado.getValue(PENDURADO) ? NO_GANCHO : NO_POSTE).get(lado);
 	}
 
-	/** Posta à mão debaixo de um braço (o POSTE deitado), fica pendurada nele. */
+	/** Posta à mão debaixo de um braço (o POSTE deitado, ou a ponta e a abraçadeira dele: PecaDoPoste), fica pendurada nele. */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext contexto) {
 		BlockState acima = contexto.getLevel().getBlockState(contexto.getClickedPos().above());
-		boolean braco = acima.getBlock() instanceof Poste && acima.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y;
+		boolean braco = acima.getBlock() instanceof Poste && acima.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y
+				|| acima.getBlock() instanceof PecaDoPoste;
 		return super.getStateForPlacement(contexto).setValue(PENDURADO, braco);
 	}
 

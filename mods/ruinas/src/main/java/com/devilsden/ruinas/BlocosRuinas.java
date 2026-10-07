@@ -19,6 +19,7 @@ import com.devilsden.ruinas.bloco.Letreiro;
 import com.devilsden.ruinas.bloco.Luminaria;
 import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.PecaDaCancela;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.Poste;
 import com.devilsden.ruinas.bloco.PosteCaido;
@@ -80,7 +81,7 @@ import net.minecraft.world.level.material.MapColor;
  *
  * Os do mobiliário das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): a FAIXA DE PEDESTRE (o
  * asfalto do bioma pintado), o SEMÁFORO apagado (a cabeça; o poste e o braço são o POSTE), o POSTE TORTO
- * e o POSTE CAÍDO (no chão), as PLACAS de PARE (a escrita, com STOP, vai para o mundo; a sem palavra
+ * e o POSTE CAÍDO (no chão), as PEÇAS DO POSTE (o cotovelo, a ponta com a abraçadeira, o toco...: 07/10/2026), as PLACAS de PARE (a escrita, com STOP, vai para o mundo; a sem palavra
  * fica para comparar), de PEDESTRES, de ATENÇÃO e de ÔNIBUS, e a COBERTURA e o BANCO do ponto de ônibus.
  *
  * O BICICLETÁRIO das vilas (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades
@@ -185,6 +186,12 @@ public final class BlocosRuinas {
 	public static final Block SEMAFORO = registrar("semaforo", new Semaforo(metal().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block POSTE_TORTO = registrar("poste_torto", new PosteTorto(propriedadesDoPoste()));
 	public static final Block POSTE_CAIDO = registrar("poste_caido", new PosteCaido(propriedadesDoPoste()));
+	/**
+	 * As peças que unem o cano do poste (o pedido do dono de 07/10/2026: o braço se liga ao poste e a cabeça ao braço): o
+	 * cotovelo, a ponta e a abraçadeira do braço, a ponta partida, o toco, o pé do caído e a cruz. Só a geração põe (sem
+	 * item); quebrada, solta o POSTE.
+	 */
+	public static final Block PECA_DO_POSTE = registrarSemItem("peca_do_poste", new PecaDoPoste(propriedadesDoPoste()));
 	public static final Block PLACA_PARE = registrar("placa_pare", placa(MapColor.COLOR_RED));
 	/** A PARE com a palavra escrita (STOP): a que vai para o mundo desde 07/10/2026 (Sinalizacao.PARE_COM_PALAVRA). */
 	public static final Block PLACA_PARE_ESCRITA = registrar("placa_pare_escrita", placa(MapColor.COLOR_RED));

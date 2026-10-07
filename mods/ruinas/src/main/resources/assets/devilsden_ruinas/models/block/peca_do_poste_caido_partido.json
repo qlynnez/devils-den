@@ -1,0 +1,282 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/poste",
+    "poste": "devilsden_ruinas:block/poste"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        4,
+        22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "south": {
+          "uv": [
+            6,
+            12,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "up": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        19
+      ],
+      "to": [
+        7,
+        6,
+        21
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            10,
+            7,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "south": {
+          "uv": [
+            6,
+            10,
+            7,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "east": {
+          "uv": [
+            3,
+            10,
+            5,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "west": {
+          "uv": [
+            3,
+            10,
+            5,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "up": {
+          "uv": [
+            6,
+            3,
+            7,
+            5
+          ],
+          "texture": "#poste"
+        },
+        "down": {
+          "uv": [
+            6,
+            3,
+            7,
+            5
+          ],
+          "texture": "#poste"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        4,
+        20
+      ],
+      "to": [
+        10,
+        5.5,
+        22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            10.5,
+            10,
+            12.0
+          ],
+          "texture": "#poste"
+        },
+        "south": {
+          "uv": [
+            9,
+            10.5,
+            10,
+            12.0
+          ],
+          "texture": "#poste"
+        },
+        "east": {
+          "uv": [
+            4,
+            10.5,
+            6,
+            12.0
+          ],
+          "texture": "#poste"
+        },
+        "west": {
+          "uv": [
+            4,
+            10.5,
+            6,
+            12.0
+          ],
+          "texture": "#poste"
+        },
+        "up": {
+          "uv": [
+            9,
+            4,
+            10,
+            6
+          ],
+          "texture": "#poste"
+        },
+        "down": {
+          "uv": [
+            9,
+            4,
+            10,
+            6
+          ],
+          "texture": "#poste"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        4,
+        21
+      ],
+      "to": [
+        9,
+        5,
+        22
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            11,
+            9,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "south": {
+          "uv": [
+            7,
+            11,
+            9,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "east": {
+          "uv": [
+            5,
+            11,
+            6,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "west": {
+          "uv": [
+            5,
+            11,
+            6,
+            12
+          ],
+          "texture": "#poste"
+        },
+        "up": {
+          "uv": [
+            7,
+            5,
+            9,
+            6
+          ],
+          "texture": "#poste"
+        },
+        "down": {
+          "uv": [
+            7,
+            5,
+            9,
+            6
+          ],
+          "texture": "#poste"
+        }
+      }
+    }
+  ]
+}
