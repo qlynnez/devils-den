@@ -279,7 +279,12 @@ class SinalizacaoTest {
 					if (b.y() == Sinalizacao.NO_CHAO) {
 						continue;
 					}
-					Leito l = Leito.em(c.ruas(), b.x(), b.z());
+					List<Trecho> ruas = new ArrayList<>();
+					if (o.estado().contains("fim da rodovia")) {
+						ruas.add(RODOVIA_DA_METRO);
+					}
+					ruas.addAll(c.ruas());
+					Leito l = Leito.em(ruas, b.x(), b.z());
 					assertNotNull(l, "peça fora das ruas: " + o.tipo() + " " + b);
 					assertTrue(l.faixa() != Leito.Faixa.FORA, "peça fora da via: " + o.tipo() + " " + o.estado() + " " + b + " " + l.faixa());
 					boolean emPe = b.coisa() == Coisa.POSTE || b.coisa() == Coisa.SAPATA || b.coisa().placa() && b.estado() != Sinalizacao.PLACA_CAIDA
@@ -359,6 +364,9 @@ class SinalizacaoTest {
 			int pares = 0;
 			for (Tipo tipo : new Tipo[] {Tipo.PARE, Tipo.PEDESTRE, Tipo.ATENCAO}) {
 				for (Objeto o : doTipo(c.sinais(), tipo)) {
+					if (o.estado().contains("rodovia")) {
+						continue;
+					}
 					long no = noMaisPerto(inc, o.x(), o.z());
 					int dx = o.x() - (int) (no >> 32);
 					int dz = o.z() - (int) no;
@@ -374,7 +382,7 @@ class SinalizacaoTest {
 					}
 				}
 			}
-			System.out.printf("[medida] %s: %d placas de PARE, %d de pedestres, %d de atenção%n", c.centro().tipo(), pares,
+			System.out.printf("[medida] %s: %d placas de PARE nos cruzamentos, %d de pedestres, %d de atenção%n", c.centro().tipo(), pares,
 					doTipo(c.sinais(), Tipo.PEDESTRE).size(), doTipo(c.sinais(), Tipo.ATENCAO).size());
 			assertTrue(c.centro().tipo() != Povoados.Tipo.METROPOLE || pares >= 25, "PARE na metrópole: " + pares);
 		}
@@ -451,6 +459,20 @@ class SinalizacaoTest {
 	}
 
 	@Test
+	void aPareDoFimDaRodoviaNaMetropole() {
+		Cidade c = metropole();
+		List<Objeto> fim = c.sinais().objetos().stream().filter(o -> o.tipo() == Tipo.PARE && o.estado().contains("fim da rodovia")).toList();
+		PlantaDaMetropole p = PlantaDaMetropole.de(METRO, METRO_SAL, terrenoDaMetropole(), List.of(RODOVIA_DA_METRO), PESOS);
+		double[] pe = p.rodoviaConstruida(RODOVIA_DA_METRO);
+		for (Objeto o : fim) {
+			Povoados.Posicao pos = Povoados.posicao(RODOVIA_DA_METRO, o.x() + 0.5, o.z() + 0.5);
+			assertTrue(pos.lado() >= 3.5 && pos.lado() < 4.5, "a PARE fora do acostamento, à direita de quem chega: " + o);
+			assertTrue(pe[1] - pos.estacao() >= 7 && pe[1] - pos.estacao() <= 21, "a PARE longe do fim da rodovia: " + o);
+		}
+		System.out.printf("[medida] metrópole: %d PARE no fim da rodovia que chega (o fim em %.0f)%n", fim.size(), pe[1]);
+	}
+
+	@Test
 	void asPlacasDaRodovia() {
 		Povoados povoados = new Povoados(123, (x, z) -> false);
 		Greide plano = new Greide((x, z) -> 70);
@@ -465,7 +487,7 @@ class SinalizacaoTest {
 			Trecho t = povoados.trecho(a, b);
 			km += t.comprimento() / 1000;
 			List<Predio> postos = PlantaDaRodovia.de(t, povoados, plano, desgaste).predios();
-			Sinalizacao s = Sinalizacao.daRodovia(t, povoados, plano, desgaste, postos, null);
+			Sinalizacao s = Sinalizacao.daRodovia(t, povoados, plano, desgaste, postos);
 			Map<Integer, List<Double>> porLado = new HashMap<>();
 			for (Objeto o : s.objetos()) {
 				placas++;

@@ -39,7 +39,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - "placas de vez em quando: Pare aqui, pedestres, avisos de atenção": a PARE nos cruzamentos sem
  *   semáforo (a rua que chega na avenida, a perna do T), a de pedestres antes de uma faixa, a de
  *   atenção, rara, num cruzamento; na rodovia, a de atenção na entrada das cidades, antes de um trecho
- *   destruído e antes de uma descida forte, e a PARE onde a rodovia acaba na metrópole;
+ *   destruído e antes de uma descida forte; a PARE onde a rodovia acaba na metrópole (esta, da metrópole);
  * - "pontos de ônibus pelas metrópoles; nas vilas, apenas um símbolo ou placa na rua": na metrópole, o
  *   abrigo (pilares, vidro, banco, cobertura e a placa), nas avenidas e em algumas ruas (as linhas de
  *   ônibus); na vila, só a placa na calçada, às vezes com a faixa amarela da parada no meio-fio.
@@ -281,12 +281,13 @@ public final class Sinalizacao {
 	}
 
 	/**
-	 * As placas da rodovia: 'postos' são os prédios da beira dela (PlantaDaRodovia); 'dePe', o pedaço de
-	 * pé ({de, até}; null: inteira). As das pontas que chegam numa metrópole: a 'construida' de cada uma.
+	 * As placas da rodovia: 'postos' são os prédios da beira dela (PlantaDaRodovia). Não pergunta a planta
+	 * de nenhuma metrópole (a primeira vez dela para o servidor por segundos): a PARE de onde a rodovia
+	 * acaba na metrópole é da sinalização da metrópole.
 	 */
-	public static Sinalizacao daRodovia(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, List<Predio> postos, double[] dePe) {
+	public static Sinalizacao daRodovia(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, List<Predio> postos) {
 		Plano p = new Plano(povoados, greide, desgaste);
-		p.rodovia(t, postos, dePe);
+		p.rodovia(t, postos);
 		return p.fim();
 	}
 
@@ -363,6 +364,7 @@ public final class Sinalizacao {
 			}
 			if (metropole) {
 				this.pontosDaMetropole(lista);
+				this.chegadas(lista);
 			} else {
 				this.pontosDaVila(lista);
 			}
@@ -1244,16 +1246,13 @@ public final class Sinalizacao {
 
 		/**
 		 * As placas da rodovia, no acostamento, à direita de quem vai na direção do perigo: a ATENÇÃO na entrada
-		 * das cidades (45%), antes de um trecho destruído (6%) e antes de uma descida forte (25%); a PARE onde
-		 * a rodovia acaba na metrópole (50%). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a
-		 * menos de 40 de um posto, perto de um poste de luz, no trecho destruído nem na ponte.
+		 * das cidades (45%), antes de um trecho destruído (6%) e antes de uma descida forte (25%). No máximo
+		 * uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, perto de um poste de
+		 * luz, no trecho destruído, na ponte nem perto das pontas (a 20 blocos do círculo da cidade).
 		 */
-		void rodovia(Trecho t, List<Predio> postos, double[] dePe) {
+		void rodovia(Trecho t, List<Predio> postos) {
 			long ts = t.semente();
 			double comprimento = t.comprimento();
-			double de = dePe == null ? 0 : dePe[0];
-			double ate = dePe == null ? comprimento : dePe[1];
-			this.ruas.put(ts, t);
 			List<Candidata> candidatas = new ArrayList<>();
 			for (int ponta = 0; ponta < 2; ponta++) {
 				Povoado p = ponta == 0 ? t.a() : t.b();
@@ -1265,10 +1264,6 @@ public final class Sinalizacao {
 				double d = p.raio() + 25 + 30 * this.dado(ts, ponta, 830);
 				if (this.dado(ts, ponta, 831) < 0.45) {
 					candidatas.add(new Candidata(ponta == 0 ? d : comprimento - d, lado, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 1));
-				}
-				if (p.tipo() == Povoados.Tipo.METROPOLE && dePe != null && this.dado(ts, ponta, 832) < 0.5) {
-					double folga = 8 + 4 * this.dado(ts, ponta, 833);
-					candidatas.add(new Candidata(ponta == 0 ? de + folga : ate - folga, lado, Coisa.PLACA_PARE, Tipo.PARE, 0));
 				}
 			}
 			for (long k = 0; k * Desgaste.CADA_DESTRUIDO < comprimento; k++) {
@@ -1292,16 +1287,60 @@ public final class Sinalizacao {
 					candidatas.add(new Candidata(s, -1, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 3));
 				}
 			}
-			candidatas.sort(Comparator.comparingInt(Candidata::prioridade).thenComparingDouble(Candidata::s));
 			double[] dosPostos = new double[postos.size()];
 			for (int i = 0; i < postos.size(); i++) {
 				Predio p = postos.get(i);
 				dosPostos[i] = Povoados.posicao(t, (p.x0() + p.x1() + 1) / 2.0, (p.z0() + p.z1() + 1) / 2.0).estacao();
 			}
+			this.naRodovia(t, candidatas, 0, comprimento, dosPostos, true, List.of(t));
+		}
+
+		/**
+		 * A PARE onde cada rodovia acaba na metrópole (50%): no acostamento, à direita de quem chega, 8 a 16
+		 * blocos antes da primeira rua (o fim do pedaço de pé), onde a coluna for mesmo do acostamento (a rua
+		 * que a rodovia encontra pode passar por cima dele). Da metrópole, e não da rodovia: só ela tem a planta.
+		 */
+		private void chegadas(List<Trecho> lista) {
+			for (Trecho r : this.rodovias) {
+				double[] pe = this.dePe.apply(r);
+				boolean chegaEmB = r.b().equals(this.centro);
+				if (pe == null || !chegaEmB && !r.a().equals(this.centro)) {
+					continue;
+				}
+				long ts = r.semente();
+				int ponta = chegaEmB ? 1 : 0;
+				if (this.dado(ts, ponta, 832) >= 0.5) {
+					continue;
+				}
+				double folga = 8 + 4 * this.dado(ts, ponta, 833);
+				// a rodovia antes das ruas, como na Estrada (no empate, fica com ela)
+				List<Trecho> vizinhas = new ArrayList<>();
+				vizinhas.add(r);
+				vizinhas.addAll(lista);
+				List<Candidata> candidatas = new ArrayList<>();
+				for (int mais = 0; mais <= 8; mais += 2) {
+					double s = chegaEmB ? pe[1] - folga - mais : pe[0] + folga + mais;
+					// a mais perto do fim vai primeiro (a prioridade, negativa, vem antes da das outras placas)
+					candidatas.add(new Candidata(s, chegaEmB ? 1 : -1, Coisa.PLACA_PARE, Tipo.PARE, mais - 10));
+				}
+				this.naRodovia(r, candidatas, pe[0], pe[1], new double[0], false, vizinhas);
+			}
+		}
+
+		/**
+		 * Põe as placas candidatas que cabem na rodovia (na ordem da prioridade), no acostamento: a coluna tem
+		 * de ser acostamento dela entre as 'vizinhas' (ela e as ruas em volta, nessa ordem).
+		 */
+		private void naRodovia(Trecho t, List<Candidata> lista, double de, double ate, double[] dosPostos, boolean longeDasPontas,
+				List<Trecho> vizinhas) {
+			long ts = t.semente();
+			this.ruas.put(ts, t);
+			List<Candidata> candidatas = new ArrayList<>(lista);
+			candidatas.sort(Comparator.comparingInt(Candidata::prioridade).thenComparingDouble(Candidata::s));
 			List<Candidata> aceitas = new ArrayList<>();
 			int n = 0;
 			for (Candidata c : candidatas) {
-				if (!this.cabeNaRodovia(t, c, de, ate, dosPostos, aceitas)) {
+				if (!this.cabeNaRodovia(t, c, de, ate, dosPostos, aceitas, longeDasPontas)) {
 					continue;
 				}
 				double[] p = Povoados.pontoNaEstacao(t, c.s());
@@ -1310,8 +1349,8 @@ public final class Sinalizacao {
 				int x = (int) Math.floor(p[0] - dir[1] * c.lado() * (t.via().borda - 0.5));
 				int z = (int) Math.floor(p[1] + dir[0] * c.lado() * (t.via().borda - 0.5));
 				List<Trecho> soEle = List.of(t);
-				Leito l = Leito.em(soEle, x, z);
-				if (l == null || l.faixa() != Leito.Faixa.CALCADA || Math.signum(l.lado()) != c.lado()) {
+				Leito l = Leito.em(vizinhas, x, z);
+				if (l == null || l.rua() != t || l.faixa() != Leito.Faixa.CALCADA || Math.signum(l.lado()) != c.lado()) {
 					continue;
 				}
 				// na ponte, o acostamento é a mureta: sem placa
@@ -1324,19 +1363,20 @@ public final class Sinalizacao {
 				Base b = this.base(l, x, z);
 				EstadoDaPlaca estado = this.blocosDaPlaca(bl, soEle, l, b, x, z, c.coisa(), facing, this.dado(ts, n, 837), this.dado(ts, n, 838), true);
 				this.objetos.add(new Objeto(c.tipo(), estado.name().toLowerCase(Locale.ROOT) + (c.prioridade() == 2 ? ", antes do trecho destruído"
-						: c.prioridade() == 3 ? ", antes da descida" : ", na entrada da cidade"), x, b.y(), z, facing, bl, List.of(ts)));
+						: c.prioridade() == 3 ? ", antes da descida" : c.tipo() == Tipo.PARE ? ", no fim da rodovia" : ", na entrada da cidade"), x, b.y(), z,
+						facing, bl, List.of(ts)));
 				n++;
 			}
 		}
 
-		private boolean cabeNaRodovia(Trecho t, Candidata c, double de, double ate, double[] dosPostos, List<Candidata> aceitas) {
+		private boolean cabeNaRodovia(Trecho t, Candidata c, double de, double ate, double[] dosPostos, List<Candidata> aceitas, boolean longeDasPontas) {
 			double s = c.s();
 			if (s < Math.max(10, de + 5) || s > Math.min(t.comprimento() - 10, ate - 5)) {
 				return false;
 			}
 			double[] p = Povoados.pontoNaEstacao(t, s);
 			for (Povoado ponta : new Povoado[] {t.a(), t.b()}) {
-				if (ponta.distancia(p[0], p[1]) < ponta.raio() + 20) {
+				if (longeDasPontas && ponta.distancia(p[0], p[1]) < ponta.raio() + 20) {
 					return false;
 				}
 			}
@@ -1354,7 +1394,7 @@ public final class Sinalizacao {
 				return false;
 			}
 			for (Candidata a : aceitas) {
-				if (a.lado() == c.lado() && Math.abs(a.s() - s) < (a.tipo() == Tipo.ATENCAO && c.tipo() == Tipo.ATENCAO ? 150 : 20)) {
+				if (a.lado() == c.lado() && Math.abs(a.s() - s) < (a.tipo() == Tipo.ATENCAO && c.tipo() == Tipo.ATENCAO ? 150 : a.tipo() == c.tipo() ? 30 : 20)) {
 					return false;
 				}
 			}

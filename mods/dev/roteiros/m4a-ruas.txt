@@ -1,0 +1,115 @@
+# Ajuste do M4a, as ruas (pedido do dono de 06/10/2026, "As ruas"; proposta do agente): o mobiliário
+# das ruas. Na metrópole, um cruzamento com semáforo visto de cima e os semáforos de perto (o apagado
+# com o braço sobre a rua, o torto, o amassado, o caído e o que sobrou só a estrutura de ferro), a faixa
+# de pedestre, a PARE (e a PARE com a palavra ao lado, para o dono escolher), a placa de pedestres e o
+# abrigo do ônibus (de frente e de lado). Na vila, a placa do ônibus. Na rodovia, a placa de atenção e
+# a PARE onde ela acaba na metrópole. Antes, a contagem em saida/m4a_ruas_*.
+# O mobiliário só nasce no chunk gerado depois do mod: mundo NOVO (teste_m4c). A vila e a metrópole são
+# as do m4a-carros (mesma semente), por coordenada. Cada ir_rua parte do mesmo ponto (o "dd ir" antes
+# dele): o índice conta do mais perto de lá.
+mundo teste_m4c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd mobiliario 700 m4a_ruas_metropole
+comando dd ir_rua cruzamento 0 cima 0 26
+sincronizar 3000
+esperar 300
+foto m4a_ruas_cruzamento_de_cima
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua cruzamento 0 diagonal 16 7
+sincronizar 3000
+esperar 300
+foto m4a_ruas_cruzamento
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_braco 0 diagonal 9 3
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_braco
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_torto 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_torto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_amassado 0 diagonal 6 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_amassado
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_caido 0 diagonal 8 4
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_caido
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua semaforo_estrutura 0 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_semaforo_estrutura
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua faixa 0 frente 9 4
+sincronizar 3000
+esperar 300
+foto m4a_ruas_faixa
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pare 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd comparar_pare 0
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_com_e_sem_palavra
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pedestre 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pedestres
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua ponto_metropole 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_abrigo
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua ponto_metropole 1 diagonal 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_abrigo_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pare_rodovia 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_pare_rodovia
+comando dd ir -1625 -5331 90 0 90
+sincronizar 3000
+esperar 100
+comando dd mobiliario 400 m4a_ruas_vila
+comando dd ir_rua ponto_vila 0 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_ruas_ponto_vila
+comando dd ir -1625 -5331 90 0 90
+sincronizar 1000
+comando dd ir_rua atencao_rodovia 0 frente 7 2
+sincronizar 3000
+esperar 300
+foto m4a_ruas_atencao_rodovia
+sair

@@ -72,9 +72,9 @@ public final class Rodovias {
 	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
 	private static final int VOLUMES = 4000;
 	/**
-	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois mapas: o
-	 * planejamento da rodovia pergunta a planta da metrópole, e um computeIfAbsent não pode chamar outro no
-	 * mesmo mapa (o ConcurrentHashMap lança "Recursive update").
+	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois mapas, e o
+	 * de um nunca é pedido dentro do outro: um computeIfAbsent não pode chamar outro no mesmo mapa (o
+	 * ConcurrentHashMap lança "Recursive update").
 	 */
 	private final Map<Long, Sinalizacao> sinaisDasCidades = new ConcurrentHashMap<>();
 	private final Map<Long, Sinalizacao> sinaisDasRodovias = new ConcurrentHashMap<>();
@@ -274,21 +274,16 @@ public final class Rodovias {
 		});
 	}
 
-	/** As placas da rodovia (Sinalizacao.daRodovia), feitas uma vez e guardadas. Da que termina numa metrópole, só no pedaço de pé. */
+	/**
+	 * As placas da rodovia (Sinalizacao.daRodovia), feitas uma vez e guardadas. Não pede a planta da
+	 * metrópole da ponta (seria calculada longe dela, a até 4 km): a PARE do fim da rodovia é da metrópole.
+	 */
 	public Sinalizacao sinalizacaoDaRodovia(Trecho rodovia) {
 		if (this.sinaisDasRodovias.size() > SINAIS) {
 			this.sinaisDasRodovias.clear();
 		}
-		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(), chave -> {
-			double[] dePe = null;
-			for (Povoado ponta : new Povoado[] {rodovia.a(), rodovia.b()}) {
-				double[] daqui = ponta.tipo() == Povoados.Tipo.METROPOLE ? this.plantaDaMetropole(ponta).rodoviaConstruida(rodovia) : null;
-				if (daqui != null) {
-					dePe = dePe == null ? daqui : new double[] {Math.max(dePe[0], daqui[0]), Math.min(dePe[1], daqui[1])};
-				}
-			}
-			return Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios(), dePe);
-		});
+		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(),
+				chave -> Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios()));
 	}
 
 	/**

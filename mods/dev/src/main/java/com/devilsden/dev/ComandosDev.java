@@ -69,7 +69,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * </pre>
  * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
  * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md. Os do loot (M3d: loot,
- * baus, ir_bau, abrir_bau, fechar), em ComandosLoot. Os dos carros (M4a: carros, ir_carro), em ComandosCarros.
+ * baus, ir_bau, abrir_bau, fechar), em ComandosLoot. Os dos carros (M4a: carros, ir_carro), em ComandosCarros. Os do
+ * mobiliário das ruas (o ajuste do M4a: mobiliario, ir_rua, comparar_pare), em ComandosRuas.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -184,6 +185,20 @@ public final class ComandosDev {
 												.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 200))
 														.then(Commands.argument("altura", IntegerArgumentType.integer(0, 200))
 																.executes(ComandosCarros::irCarro)))))))
+				.then(Commands.literal("mobiliario")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(16, 4000))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(ComandosRuas::mobiliario))))
+				.then(Commands.literal("ir_rua")
+						.then(Commands.argument("tipo", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 500))
+										.then(Commands.argument("vista", StringArgumentType.word())
+												.then(Commands.argument("distancia", IntegerArgumentType.integer(0, 200))
+														.then(Commands.argument("altura", IntegerArgumentType.integer(0, 200))
+																.executes(ComandosRuas::irRua)))))))
+				.then(Commands.literal("comparar_pare")
+						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+								.executes(ComandosRuas::compararPare)))
 				.then(Commands.literal("perfil")
 						.then(Commands.argument("x", IntegerArgumentType.integer())
 								.then(Commands.argument("z", IntegerArgumentType.integer())
