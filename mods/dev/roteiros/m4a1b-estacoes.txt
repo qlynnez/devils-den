@@ -1,0 +1,67 @@
+# M4A1b, as estações de passageiros (proposta do agente, 07/10/2026): perto do começo do mundo teste_m4j não há nenhuma;
+# a rodada m4a1b-procura achou 15 a até 16 km de seis pontos longe. Esta vai até elas: a estação de testa (no fim do ramal,
+# na vila), a parada ao lado da linha e o apeadeiro (só a plataforma). As fotos dos trens e dos galpões ficam para depois
+# da terraplenagem do terminal (o número de galpões, e com ele o de trens, vai mudar).
+mundo teste_m4j 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -20250 -6835 120 0 90
+sincronizar 6000
+comando dd ferrovia ir estacao 0 ao_longo 22 6
+sincronizar 5000
+esperar 400
+foto m4a1b_estacao
+comando dd ferrovia ir estacao 0 diagonal 30 12
+sincronizar 3000
+esperar 300
+foto m4a1b_estacao_diagonal
+comando dd ferrovia ir estacao 0 cima 0 40
+sincronizar 3000
+esperar 300
+foto m4a1b_estacao_de_cima
+comando dd ir 874 28936 120 0 90
+sincronizar 6000
+comando dd ferrovia ir estacao 0 ao_longo 22 6
+sincronizar 5000
+esperar 400
+foto m4a1b_estacao_b
+comando dd ferrovia ir estacao 0 diagonal 28 10
+sincronizar 3000
+esperar 300
+foto m4a1b_estacao_b_diagonal
+comando dd ir -46388 1019 120 0 90
+sincronizar 6000
+comando dd ferrovia ir estacao 0 diagonal 28 10
+sincronizar 5000
+esperar 400
+foto m4a1b_estacao_c
+comando dd ir -8611 41482 120 0 90
+sincronizar 6000
+comando dd ferrovia ir parada 0 diagonal 22 8
+sincronizar 5000
+esperar 400
+foto m4a1b_parada
+comando dd ferrovia ir parada 0 lado 18 5
+sincronizar 3000
+esperar 300
+foto m4a1b_parada_lado
+comando dd ferrovia ir parada 0 cima 0 35
+sincronizar 3000
+esperar 300
+foto m4a1b_parada_de_cima
+comando dd ir -10685 -48696 120 0 90
+sincronizar 6000
+comando dd ferrovia ir parada 0 diagonal 22 8
+sincronizar 5000
+esperar 400
+foto m4a1b_parada_b
+comando dd ir -31029 -1227 120 0 90
+sincronizar 6000
+comando dd ferrovia ir estacao 0 diagonal 22 8
+sincronizar 5000
+esperar 400
+foto m4a1b_apeadeiro
+sair

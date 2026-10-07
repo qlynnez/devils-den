@@ -1,0 +1,31 @@
+# M4A1b, a contagem depois da terraplenagem do terminal (proposta do agente, 07/10/2026): num mundo NOVO (teste_m4k, a
+# mesma semente do teste_m4j), a contagem por lugar a partir dos mesmos 7 pontos da rodada m4a1b-procura, para comparar os
+# terminais sem galpão no jogo (antes: 12 de 19, 1,0 galpão por terminal) e achar onde estão os trens e as máquinas de cada
+# cena; e a contagem do metrô com os trens parados.
+mundo teste_m4k 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando dd ir -2720 -4573 200 0 90
+sincronizar 3000
+comando dd ferrovia carga 16384 m4a1b_final_centro
+comando dd metro contar 6000 m4a1c_final_metro
+comando dd ir 26000 -4573 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_leste
+comando dd ir -32000 -4573 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_oeste
+comando dd ir -2720 27000 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_sul
+comando dd ir -2720 -36000 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_norte
+comando dd ir 26000 27000 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_sudeste
+comando dd ir -32000 -36000 200 0 90
+sincronizar 2000
+comando dd ferrovia carga 16384 m4a1b_final_noroeste
+sair
