@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos e a passagem de nível
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -18,10 +18,12 @@ menores. As decisões dele de 07/10/2026 ([[respostas-do-ajuste-m4a]]; o plano e
   a cada 10 metrópoles." Só pátios terminais, fora do círculo, e ~30% das metrópoles com pátio (leitura do agente: só
   essas entram na malha).
 
-**O que existe hoje (rodada 1, 07/10/2026): só a conta pura.** A rede, o traçado, os donos das colunas, o perfil e
-os tipos das passagens são calculados e testados, mas nada é construído no mundo ainda: os blocos (lastro, trilho,
-cancela) são da rodada 1b, e a construção no chunk (`Trilhos`, a ordem no `Estrada.place`, os postes) é da rodada 2.
-Para ver a malha hoje: o mapa do `/dd povoados` e o `/dd ferrovia perfil` ([[05-ferramentas-de-teste]]).
+**O que existe hoje (rodada 2, 07/10/2026): a ferrovia é construída no mundo.** A rodada 1 fez a conta (a rede, o
+traçado, os donos das colunas, o perfil, os tipos das passagens) e os blocos com a arte; a rodada 2 junta as duas no
+chunk: o `Trilhos` põe a via, as obras, o estrago e a passagem de nível com a cancela, no passo dos trilhos do
+`Estrada.place`, e os vizinhos (os postes, os postos e as ruínas, as placas da rodovia, os carros) desviam do trilho. A
+seção "A construção no chunk (rodada 2)" diz como. Ainda não foi visto no jogo: as fotos são da rodada 3, pelo
+integrador (`/dd ferrovia ir` e `/dd ferrovia contar`, [[05-ferramentas-de-teste]]).
 
 Tudo é proposta do agente, com os números medidos abaixo, para o dono julgar pelo mapa e pelas fotos.
 
@@ -29,8 +31,8 @@ O M4A1a do capítulo 1, a malha ferroviária ([[../design/01-capitulo-1-ambienta
 transporte", pedido de 06/10/2026; [[transportes-m4a1]]). Este documento cobre, por enquanto, **os blocos e a arte**
 (a rodada 1b do plano do M4A1a): o trilho, as curvas, a passagem de nível, o para-choque, o trilho solto, a treliça,
 o lastro e o cascalho, os modelos feitos em código e as texturas. A rede (as linhas entre as metrópoles, o roteador,
-o perfil, o desenho dos donos) é a rodada 1a; a construção no chunk junta as duas na rodada 2. Ainda **não há trilho
-no mundo gerado**: só a vitrine do devilsden_dev põe estes blocos.
+o perfil, o desenho dos donos) é a rodada 1a; a construção no chunk junta as duas na rodada 2 (a seção "A construção no
+chunk"): desde ela, os blocos entram no mundo gerado.
 
 A decisão do dono que manda aqui (D1, 07/10/2026): "Deixe o trilho com 3 blocos de largura, criando um bloco único
 para ele." Vale a **bitola larga** (24 px entre os eixos dos trilhos, 1,5 m) e o **bloco dono**: em cada passo do eixo,
@@ -69,7 +71,11 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | quais são os blocos, os estados, a colisão? | a tabela "Os blocos" |
 | de onde vêm as texturas e os JSON? | `lab/gera_texturas.py` ("a ferrovia") e `lab/gera_ferrovia.py` |
 | como ver tudo sem gerar mundo? | o /dd ferrovia vitrine (no jogo) e o PreviaDoTrilhoTest (a vista de cima, sem jogo) |
-| como a rede escolhe a forma de cada dono? | a junção: `FormasDoTrilho.indice(...)` com o lado de `FormasDoTrilho.ladoDaDobra(...)`, na seção "As formas" |
+| como a rede escolhe a forma de cada dono? | a junção: `FormaDoDono.forma(...)` (o lado de `FormasDoTrilho.dobra(...)` pelos passos), na seção "As formas" |
+| o que vai em cada coluna do chunk? (a seção, a altura, a obra, a rodovia) | PlanoDaFerrovia (a conta) e Trilhos (o mundo), na seção "A construção no chunk" |
+| onde ficam as pontes, os túneis, o estrago? | ObrasDoTrilho |
+| o que a rodovia sabe do trilho? (os postes, as placas, os carros, a cancela) | PassagensDaRodovia |
+| como fotografar e contar a ferrovia construída? | `/dd ferrovia ir` e `/dd ferrovia contar` ([[05-ferramentas-de-teste]]) |
 
 ## Como funciona
 
@@ -263,6 +269,10 @@ conferem os pares (sal, canal).
   forma, e `Trilho.estado(...)` o bloco (a reta no TRILHO, o resto no TRILHO_NA_CURVA). Quem tem os passos de quem
   chega e de quem sai pode chamar direto `FormasDoTrilho.dobra(...)`, que acha o par e o lado sozinho. Na curva não há
   trilho arrancado: `Trilho.estado(...)` de uma curva sem trilhos lança erro, e quem chama põe só o lastro.
+- **Na rodada 2**, a junção é o `FormaDoDono.forma(...)`: na dobra, os passos de quem chega e de quem sai
+  (`Dono.rumoQueChega` e `rumoQueSai`, o rumo32) vão para `FormasDoTrilho.dobra(...)`. O `ladoDaDobra` do Dono (+1 ou −1)
+  é outra coisa: diz só qual sentido da direção 'dobra' sai do vértice. O FormaDoDonoTest confere as 64 viradas, nos dois
+  sentidos, pelos braços da forma.
 
 ### Os dormentes e os trilhos no dono
 - **Os dormentes:** o padrão de cada passo inteiro, (j + 0,5)/n do passo, contínuo de dono a dono: 2 por passo (a cada
@@ -443,12 +453,117 @@ só se a caixa do desenho estiver no campo de visão, pelos eventos START e AFTE
   recorte), e a placa de aviso (`placa_passagem`, a furada e os versos). A silhueta da placa foi ajustada pela prévia
   ampliada ([[../aprendizados/o-icone-pequeno-engana]]): colada na borda preta do losango, lia como uma faixa.
 
-### Como entra no mundo (EscritorDaPassagem) e o que falta (rodada 2)
+### Como entra no mundo (EscritorDaPassagem)
 O escritor põe o que cai no chunk: de baixo para cima em cada coluna, parando no primeiro bloco que não cabe (cabe:
-ar, planta sem água, entulho); o pé recebe a ficha. Hoje só a vitrine o usa (`/dd cancela vitrine`,
-[[05-ferramentas-de-teste]]). Na rodada 2 (plano, seção 4): a malha chama o planejar para cada cruzamento de NÍVEL e o
-Trilhos escreve com o escritor, no passo dos trilhos; o daEstrada da Estrada passa a contar a cancela, o sinal e a cruz;
-os postes de luz, o mobiliário e a Frota somam as reservas.
+ar, planta sem água, entulho); o pé recebe a ficha. Desde a rodada 2, o Trilhos escreve com ele, no passo dos trilhos
+(a seção "A construção no chunk"): o plano de cada cruzamento sai das PassagensDaRodovia, e só os de NÍVEL de verdade
+(o perfil) são escritos. O daEstrada da Estrada conta a cancela, o sinal e a cruz (o chão e o corte não os tratam como
+chão); os postes de luz, as placas da rodovia e a Frota leem as reservas. A vitrine (`/dd cancela vitrine`,
+[[05-ferramentas-de-teste]]) também usa o escritor.
+
+## A construção no chunk (rodada 2)
+
+### A ordem no chunk (Estrada.place, plano §3.5)
+Terraplenagem → as rodovias (as colunas da Estrada) → **os trilhos** (`Trilhos.construir`: a via, as obras, o estrago, a
+passagem de nível e o mastro da cancela) → os postes de luz (pulam o trilho e a cancela) → Construcao → Mobiliario →
+DEPOIS (os carros). O trilho vem depois das rodovias porque a passagem de nível lê o bloco da pista e embute o trilho
+nele; os postes vêm depois do trilho para não sobrar braço solto em cima da via.
+
+### O plano e o mundo (PlanoDaFerrovia, Trilhos)
+O plano do chunk é conta pura (`PlanoDaFerrovia.doChunk`): os trilhos perto (`Ferrovias.trilhosPerto`, folga de 21,5),
+os donos das colunas com 3 de margem (`Desenho.donos`; os de fora do chunk só entram na altura), as obras de cada trilho
+(`ObrasDoTrilho`, guardadas pela semente em `FerroviaNoChao`, que o Rodovias tem uma por mundo) e as colunas das rodovias
+que a Estrada já construiu no chunk. O `Trilhos` lê o mundo só na própria coluna: o chão de verdade (`Estrada.chao`, com
+as crateras e as ravinas), o bioma e o bloco da pista na passagem de nível.
+
+### A seção (trilho.md 1 e 2)
+| faixa | \|lado\| | topo (px) | o que vai |
+|---|---|---|---|
+| coroa | até 1,5 | T | o bloco dono no nível de T (o TRILHO, o TRILHO_NA_CURVA, o PARA_CHOQUE) ou o LASTRO em camadas; o LASTRO cheio embaixo |
+| ombro | até 2,5 | T − 4 | o LASTRO em camadas |
+| berma | até 3,5 | T − 8 | o CASCALHO em camadas |
+| talude | até 3,5 + 16 | a rampa de 45° a partir da berma | `Estrada.talude` (o aterro e o talude do bioma, os mesmos da rodovia) |
+
+- **T** (o topo do lastro, px de 2 em 2) é o do perfil na estação do dono (`PerfilDoTrilho.topo`). Nas vizinhas da coroa
+  e do ombro, é o MAIOR entre os donos cujo passo encosta nelas (|s_dono − s_coluna| < passo/2 + 0,5·(|ux| + |uz|)): na
+  reta dá o T do dono da mesma estação; na diagonal e nas cordas, o empate fica com o maior (um dormente enterrado 2 px
+  é natural, um voando não).
+- **A coluna disputada** fica com o dono dela; as outras, com o trilho de menor |lado| (no empate, o de mais prioridade).
+- **O dono e o bloco:** `FormaDoDono.forma(...)` dá a forma global (a reta, a corda, a dobra pelos passos de quem chega
+  e de quem sai) e `Trilho.estado(...)` o bloco. A última coluna das vias do pátio e do ramal (a ponta B) é o
+  PARA_CHOQUE, virado para onde a via anda.
+
+### As obras (ObrasDoTrilho, trilho.md 7)
+- **LEITO e PÁTIO:** o aterro do bioma do chão até Y − 2 (até 10), o corte (até 16, o perfil já tirou o resto), a cama
+  em Y − 1 e o topo em Y; acima, `Estrada.limparAcima` (a árvore cortada cai). Num vão de verdade maior que 10 (a
+  cratera, a ravina: o chão real, que o perfil não vê), o **pontilhão**: o tabuleiro de concreto em Y − 1 e um pilar a
+  cada 16 blocos (|lado| ≤ 1,6), sem berma. O pátio é plano em H.
+- **VIADUTO** (cada trecho VIADUTO do perfil): o tabuleiro de concreto em Y − 1 até 3,5 do eixo, o lastro só na coroa,
+  o guarda-corpo na berma (o concreto com falhas pelo ruído 1060, ou a grade em 35% das pontes); um pilar a cada 16 a 24
+  blocos (sorteado por ponte), 60% em martelo (o fuste até 1,6 e o capitel até 2,6 nos 2 blocos de cima) e o resto
+  duplo (a ±1,5); o encontro (a parede de concreto do chão ao tabuleiro) na primeira e na última fileira.
+- **TRELIÇA:** em 40% das pontes de até 96 blocos numa perna reta de 0° ou 90° e fora da rodovia: a chapa enferrujada
+  em Y − 1, as paredes na berma (a viga em Y − 1 e em Y + 5, os painéis da Warren de Y a Y + 4: a SOBE onde
+  u = v, a DESCE onde u = 9 − v, com u contado na coordenada do mundo a partir do começo da ponte), o pórtico
+  atravessado em Y + 5 nas pontas e a cada 8 blocos; sem pilar até 48 blocos, e um no meio se for mais comprida.
+- **TÚNEL:** o piso como o leito (onde a ravina passa por baixo, o aterro até 10 ou o tabuleiro); o ar até Y + 5 na coroa
+  e Y + 4 no ombro, limpo só entre o piso e o teto (`Trilhos.limparEntre`, nunca até o céu); o teto e a parede (na
+  berma) de revestimento: concreto com manchas de concreto rachado (o ruído 1061), ou tijolo queimado em 50% dos túneis
+  das linhas de dormente de madeira; um nicho de 1 × 2 na parede a cada 24 a 30 blocos, alternando o lado; a boca de
+  concreto de 2,5 a 6,5 do eixo, do piso até Y + 8 (ou até o chão, onde ele é mais baixo), e a verga em cima da
+  abertura. Sem luz (não há energia). A rocha de fora não é tocada.
+
+### A rodovia (cancela.md 3 a 5)
+O trilho **nunca** mexe na faixa de uma rodovia (|lado da rodovia| < borda), nem põe o talude dele no talude dela. As
+exceções são as da passagem daquela rodovia, na zona dela (em estações do trilho, a do perfil):
+- **NÍVEL:** só o dono, embutido no bloco do topo da pista (o TRILHO_NA_PASSAGEM: no bloco do asfalto, ou no da laje,
+  com METADE, onde a pista tem meio bloco), com o piso lido no próprio bloco; o buraco, a borda e o acostamento (o chão
+  do bioma, sem laje) viram o asfalto do bioma; debaixo da areia que cobre a pista, nada (o trilho fica enterrado). Fora
+  da faixa, no talude da rodovia, a **rampa**:
+  T = o perfil mais a diferença até o topo do acostamento, sumindo (Greide.suave) nos 8 blocos do talude. O perfil já
+  prende o trilho no topo do asfalto no cruzamento.
+- **POR_CIMA:** o tabuleiro do viaduto passa por cima, sem pilar nem encontro a menos de borda + 1 da rodovia
+  (SEM_PILAR), sem limpar embaixo.
+- **POR_BAIXO** (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro (|lado| ≤ 2,5),
+  limpando só até ⌊asfalto⌋ − 2 (o tabuleiro da rodovia fica; o pilar dela que cai na via sai).
+- **CORTADA:** nada na faixa nem no talude da rodovia; o trilho para antes: só o lastro até 4 blocos além da zona, só os
+  dormentes até 8 (na reta). O cruzamento com outro trilho de mais prioridade: só o lastro na zona.
+
+### A sinalização da passagem de nível no chunk
+`PassagensDaRodovia` (uma por rodovia, guardada) acha os trilhos a até 16 da rodovia (pedaço a pedaço de 1.024, pelas
+regiões guardadas da Ferrovias), os cortes com ela (`Ferrovias.cortes`, a mesma conta do perfil) e, em todo cruzamento
+de θ ≥ 25°, o plano da sinalização (`SinalizacaoDaPassagem.planejar`). ⚑ **Só geometria** (plano §3.11): sem o perfil do
+trilho, todo cruzamento de θ ≥ 25° conta como se fosse de NÍVEL nas reservas (o que o perfil fez POR_CIMA perde um poste ou
+um carro à toa). O plano do chunk escreve (EscritorDaPassagem.noChunk) só os de NÍVEL de verdade: os da zona de NÍVEL do
+perfil no mesmo ponto.
+
+### O estrago (ObrasDoTrilho, trilho.md 10; proposta do agente)
+| canal (sal) | estrago | regra |
+|---|---|---|
+| 1040, 1041 a 1043 (estrago) | o pedaço arrancado | a cada 120 blocos, 25% vezes o multiplicador da linha (0,5 a 1,5) de um pedaço de 8 a 40 |
+| 1044 | o que sobra | 60% os dormentes (o TRILHO sem os trilhos, só na reta); senão, e sempre na curva, só o lastro |
+| 1045 a 1048 | os trilhos soltos | em 30% dos pedaços, 2 a 6 TRILHO_SOLTO em fila na berma, em chão firme (25% erguidos) |
+| 1050 a 1052 | coberto | a cada 64 blocos, 25% (vezes 1,6 no arenoso e 0,6 no de terra) de areia ou poeira: a cobertura do bioma no lugar do topo, o monte onde é grossa |
+| 1025 (obras) | o vão caído | 20% de cada vão entre dois apoios (fora da rodovia): sai o tabuleiro, o lastro e o trilho; embaixo, em chão firme, entulho, concreto rachado e trilho solto (na treliça, a viga e a chapa); a fileira do pilar do lado do vão caído fica com o concreto rachado e o vergalhão para cima. O vão vizinho fica nos seus apoios |
+| 1028, 1029 | a boca entulhada | 15% de cada boca: entulho de 6 a 12 blocos para dentro, cheio até o teto na boca e a 45° depois |
+| 1030 a 1033 | o desabamento | a cada 200 blocos de túnel, 20% de um monte de 6 a 14 blocos (2 a 4 de altura) e o buraco no teto no meio |
+| 1020 | os dormentes | de madeira em 60% dos trilhos (cada via do pátio é um trilho) |
+
+Fica **inteiro** nos 80 blocos das pontas de cada trilho e nas zonas de NÍVEL. Os ruídos de coluna (o dado nas
+coordenadas, como os da Estrada) usam os canais 1060 a 1064. A tabela `ObrasDoTrilho.CANAIS` e o teste conferem os
+pares (sal, canal), também contra os da Ferrovias.
+
+### Os vizinhos do trilho
+- **Os postes de luz** (`Estrada.postes`): o poste a menos de meia largura + 2,5 (6) do eixo de um trilho, ou em cima de
+  uma reserva da cancela, não nasce (`PassagensDaRodovia.apagaPoste`; no caído, todas as colunas dele deitado).
+- **Os postos e as ruínas** (`PlantaDaRodovia`, `PlantaDaRuina`): o lote que encosta no corredor de um trilho (até
+  `Trilho.folga()`, 22 na linha: `CorredorDoTrilho`) fica fora. As vilas e as metrópoles não mudam: o pátio fica fora da
+  cidade (D2).
+- **As placas da rodovia** (`Sinalizacao.daRodovia`): nenhuma a menos de 16 de uma passagem (a faixa do trilho na rodovia)
+  nem das reservas da cancela; as reservas da cancela entram nas reservas da rodovia.
+- **Os carros** (`Frota`, mod dos carros): as reservas da cancela vêm nas da rodovia; o `NoTrilho` tira o carro que fica
+  em cima da via (a menos de 4 do eixo), a não ser o de rodas no asfalto, com a célula do meio acima do bloco do trilho
+  embutido; e o batido num poste que não nasce ([[09-os-carros]]).
 
 ## Medido
 
@@ -537,6 +652,37 @@ abas do mastro deitado):
 ### No jogo
 Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pelo integrador.
 
+### A construção no chunk (rodada 2, na conta, 07/10/2026)
+FormaDoDonoTest 3, PlanoDaFerroviaTest 4, ObrasDoTrilhoTest 6, FerroviaNoMundoTest 4 (mod Ruínas) e NoTrilhoTest 1 (mod
+dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferrovia contar` no mundo novo, na rodada 3.
+- **A junção:** as 64 viradas, nos dois sentidos (128), dão a dobra com os braços para de onde se vem e para onde se vai;
+  em toda reta e corda das 32 direções, o eixo passa no desvio que a forma desenha.
+- **A regra do maior T:** nenhuma coluna da coroa ou do ombro abaixo de um dono que encosta nela (o dormente voando), na
+  reta (2.160 colunas, nenhum empate), na diagonal (2.228, 1.272 com dois donos encostando) e na curva (4.678, 2.358).
+- **A rodovia:** o trilho só mexe na faixa dela na zona da passagem: no NÍVEL, só os donos (8 na pista a 90°, 13 a 45°,
+  18 a 30°); no POR_CIMA, o tabuleiro sem pilar (56 colunas); no POR_BAIXO, a coroa e o ombro limpando até debaixo do
+  tabuleiro (50); na CORTADA, nada (e o dono a até 4 da zona só com o lastro). A sinalização só sai no NÍVEL. O maior
+  degrau entre donos vizinhos ao longo da rampa é de 8 px: é a laje da própria pista contra o acostamento de bloco inteiro.
+- **O estrago** (400 linhas de 6 km): 25,5% das células de 120 com pedaço arrancado (59,7% com os dormentes, 29,7% com
+  trilhos soltos), 24,8% das células de 64 cobertas (antes do bioma), 59,8% das linhas de madeira; nada nas pontas nem
+  nas zonas de NÍVEL (60 passagens).
+- **As pontes** (um vale de 80 blocos, 300 linhas): 112 de 300 de treliça (37%; a chance é 40%); 154 de 829 vãos caídos
+  (19%); sobre a rodovia, nenhuma treliça nem vão caído; o vão caído nunca deixa tabuleiro nem trilho dentro dele, e a
+  borda partida só no pilar ao lado dele. **Os túneis** (200, 163 km): 18% das bocas entulhadas, 0,21 desabamento a cada
+  200 blocos.
+- **A ordem dos chunks:** 300 chunks (2 linhas, as vias dos pátios e os ramais de um mundo de 40 × 40 km, sal 11)
+  embaralhados numa instância nova dão o mesmo plano: 76.609 colunas iguais, os mesmos soltos e as mesmas sinalizações.
+- **Os vizinhos** (o mesmo mundo): 12 cruzamentos; 8 de 630 postes pulados (o trilho e a cancela) e nenhum a menos de 6
+  do eixo; 21 placas da rodovia, nenhuma a menos de 16 das passagens; 8 postos nas rodovias perto dos trilhos (11 sem o
+  corredor) e 6 prédios de 4 ruínas, nenhum no corredor.
+- **Os carros** (400 rodovias cruzando uma linha, de 25 a 90°, no chão com a laje): 42 carros na via, 35 ficaram (de rodas
+  no asfalto, com a célula do meio acima do trilho embutido) e 7 saíram (virados, enterrados, de barranco ou baixos
+  demais).
+- **O custo da primeira visita** (um mundo novo, 12 × 12 chunks): em volta da porta do pátio, 81 medidas do chão cru
+  (~0,2 s no jogo, a ~2 ms cada) e 129 ms de conta; em volta da garganta, onde a linha chega (o perfil dela e o greide das
+  rodovias que ela cruza), 761 medidas (~1,5 s no jogo) e 169 ms. Fora isso, a planta da metrópole (5,4 s, a do M3c3), que
+  não depende da ferrovia.
+
 ## O que esta rodada decidiu e difere do estudo (proposta do agente; a trava de coerência)
 
 - **POR_BAIXO só sob a ponte que já existe**, como pedia a tarefa: o caixão debaixo da rodovia (a cancela, seção 2)
@@ -560,6 +706,29 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
 - O `Patio` tem, além dos 5 campos do plano, a metrópole, a outra ponta e o rumo.
 - A leitura de "3 pátios a cada 10 metrópoles" é a do plano (30% das metrópoles com pátio). Se o dono quis dizer o
   número de pátios, hoje são 4,6 a cada 10: a `FRACAO_COM_TREM` muda isso.
+
+**Da rodada 2 (a construção no chunk, 07/10/2026):**
+- **Os canais do estrago e das obras** são 1020 a 1052 (com os sais próprios das obras e do estrago) e 1060 a 1064 (os
+  ruídos de coluna), e não os 921 a 945 do estudo (trilho.md 10): a faixa da ferrovia é 1000-1099 (plano §3.1).
+- **O pontilhão** é decidido no Trilhos, pelo chão de verdade (a cratera e a ravina que o perfil não vê), coluna a
+  coluna. O vale mais estreito que duas estações do perfil (64 blocos) não vira viaduto: vira o pontilhão.
+- **O para-choque** fica no último dono da via (a ponta B), e não no passo seguinte: assim nenhum bloco sai da linha dos
+  donos.
+- **As reservas da cancela** valem para todo cruzamento de θ ≥ 25°, de NÍVEL ou não (só geometria, plano §3.11): o
+  POR_CIMA perde à toa um poste ou um carro perto dele.
+- **A rampa do NÍVEL** é a diferença até o topo do ACOSTAMENTO (o bloco inteiro: a Estrada não põe laje nele), somada ao
+  perfil e sumindo nos 8 blocos do talude da rodovia; dentro da faixa, o dono embutido segue o bloco de cada coluna.
+- **Na areia que cobre a pista**, o dono da passagem não é posto (o trilho enterrado); no buraco, na borda esfarelada e
+  no acostamento (no deserto, o chão dele é a mesma areia: o plano diz qual coluna é acostamento), o piso é o asfalto do
+  bioma.
+- **No viaduto, o lastro só na coroa;** no ombro, o tabuleiro nu. A treliça conta a Warren na coordenada do mundo (a
+  SOBE sobe para +x e +z, a convenção do bloco), e não na estação da linha.
+- **A cobertura** sorteia a célula na conta e multiplica pela chance do bioma no Trilhos (o bioma é do mundo).
+- **A CORTADA** deixa só o lastro até 4 blocos além da zona e só os dormentes até 8 (cancela.md 5), e não mexe no talude
+  da rodovia.
+- **O carro na passagem de nível** fica se for de rodas no asfalto e a célula do meio dele ficar acima do bloco do trilho
+  embutido (o da laje, onde a pista tem meio bloco); o Estacionar ainda se recusa a pôr a célula do meio num bloco da
+  via (a trava; o NoTrilho já tirou esse carro).
 
 ## Onde quebra, e como se percebe
 
@@ -607,6 +776,25 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
 - **O mastro saiu cortado:** o escritor parou num bloco que não cabe (o pé numa mureta, numa árvore): é de propósito,
   nada fica voando.
 
+- **Um degrau no trilho na divisa de dois chunks:** a altura saiu de algo que depende do chunk (um dono fora da margem
+  de 3, uma leitura do mundo fora da coluna). O `aOrdemDosChunksNaoMudaNada` e o `nenhumDormenteVoaNaRetaNaDiagonalENaCurva`
+  pegam pela conta; no jogo, a foto da reta (`/dd ferrovia ir reta`).
+- **O trilho apagou a pista da rodovia, ou o talude dela:** uma regra da faixa da rodovia no PlanoDaFerrovia; o
+  `aPassagemSoMexeNaPistaDentroDaZona` pega.
+- **O trilho embutido some na pista:** a areia da cobertura da rodovia (de propósito) ou o piso lido não é asfalto nem a
+  laje dele (o PisoDaPassagem.de devolve null e entra o do bioma).
+- **Um carro em cima do trilho fora da passagem, ou apagando o trilho embutido:** o NoTrilho não viu o trilho (ele só
+  olha os da PassagensDaRodovia, a até 16 da rodovia) ou a célula do meio desceu (a Pegada); o NoTrilhoTest pega.
+- **Um poste de luz em cima da via ou da cancela:** a Estrada.postes não pergunta à PassagensDaRodovia; o
+  `nenhumPosteNoTrilhoNemNaCancela` confere a conta.
+- **Um posto ou uma ruína no trilho:** a planta foi feita sem a fonte de trilhos (o `de(...)` sem o último argumento);
+  o `nenhumLoteNoCorredorDoTrilho` pega.
+- **O túnel aberto até o céu:** alguém trocou o `limparEntre` por `limparAcima` no túnel ou debaixo da ponte.
+- **A treliça com as diagonais desencontradas:** a Warren contada na estação (que anda ao contrário numa perna para −x)
+  em vez da coordenada do mundo.
+- **A primeira visita perto da linha demora:** o perfil da linha e o greide de cada rodovia que ela cruza (o
+  `aPrimeiraVisitaPertoDeUmPatio` mede as medidas do chão); as PassagensDaRodovia não pedem o perfil.
+
 ## O que conferir antes de mexer
 
 - A rede e o pátio leem o chão só para H; a rota nunca lê o perfil, e o perfil nunca escreve no greide da rodovia.
@@ -622,9 +810,18 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
 - **A textura e a UV andam juntas:** a faixa de cada peça (GeometriaDoTrilho.uv) e o desenho em `lab/gera_texturas.py`.
 - **Os JSON** do lastro, do cascalho, da passagem, da treliça e dos itens saem do `python lab/gera_ferrovia.py` (com a
   conferência no fim); o trilho e os outros feitos em código não têm blockstate em JSON.
-- **A rodada 2** usa: `FormasDoTrilho.indice(...)` (o Dono da rede, com o lado de `ladoDaDobra(...)`), `Trilho.estado(...)` (o bloco do dono; a curva arrancada é só lastro),
-  `GeometriaDoTrilho.blocoDoTopo(...)` e `nivelDoTopo(...)` (o Y e o nível de cada coluna), `Camadas.CAMADAS` (as
-  vizinhas) e o PisoDaPassagem.de (a passagem de nível).
+- **A rodada 2** usa: `FormaDoDono.forma(...)` (o Dono da rede, o lado pelos passos), `Trilho.estado(...)` (o bloco do
+  dono; a curva arrancada é só lastro), o Y = ⌊T/16⌋ e o nível (T mod 16)/2 de cada coluna (a regra de
+  `GeometriaDoTrilho.blocoDoTopo` e `nivelDoTopo`), `Camadas.CAMADAS` (as vizinhas) e o PisoDaPassagem.de (a passagem
+  de nível).
+- **O plano do chunk é conta pura** (PlanoDaFerrovia): tudo o que decide o que vai em cada coluna fica lá, testável; o
+  Trilhos só lê o mundo na própria coluna. Uma regra nova de coluna entra no plano, com o teste, e não no Trilhos.
+- **O trilho nunca mexe na faixa de uma rodovia** fora da zona da passagem dela: o `aPassagemSoMexeNaPistaDentroDaZona`
+  confere os seis cenários (nível a 90°, 45° e 30°, por cima, por baixo, cortada).
+- **As reservas e os postes só por geometria** (PassagensDaRodovia): nunca pedir o perfil do trilho da Frota, dos postes
+  ou da Sinalizacao (o custo da rodovia inteira, critica 3.8).
+- **Um canal novo da construção:** na tabela `ObrasDoTrilho.CANAIS` (1020 a 1059) ou um ruído de coluna (1060 a 1069); o
+  ObrasDoTrilhoTest reprova o par repetido.
 
 - **As chances e os números:** as constantes do topo da SinalizacaoDaPassagem (proposta do agente); o teste imprime as
   medidas.

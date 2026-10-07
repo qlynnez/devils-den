@@ -110,8 +110,14 @@ asfalto ali:
     postes) e os carros perguntam a ela.
   - O poste só nasce em chão firme, e a laje da calçada não é firme por cima. Só o batido força a base:
     a laje debaixo dele vira concreto (a sapata, como a do semáforo).
+  - Desde o M4A1a (07/10/2026), o poste a menos de meia largura + 2,5 (6) do eixo de um trilho, ou em cima da cancela
+    da passagem de nível, não nasce (`PassagensDaRodovia.apagaPoste`, só geometria: [[10-a-ferrovia]]).
 - **Depois das estradas e dos prédios,** os ganchos de `Estrada.DEPOIS`: outro mod constrói no mesmo
   chunk, sempre nesta ordem (desde o M4a, os carros abandonados: [[09-os-carros]]).
+- **A ordem no chunk** (desde o M4A1a, plano §3.5): Terraplenagem → as rodovias → os TRILHOS (`Trilhos`: a via, as
+  obras e a passagem de nível com o mastro da cancela; [[10-a-ferrovia]]) → os postes (pulam o trilho e a cancela) →
+  Construcao → Mobiliario → DEPOIS (os carros). O trilho nunca mexe na faixa de uma rodovia, a não ser na passagem dela;
+  o mastro da cancela (a cancela, o sinal e a cruz) conta no `daEstrada`: o chão e o corte não o tratam como chão.
 
 ### O asfalto de cada bioma (Piso, tags piso_*)
 | bioma | asfalto | acostamento e talude | aterro | coberto por |
@@ -285,7 +291,9 @@ agente.
   borda); no caminho, um terço de chance a cada 1.600 blocos. De frente para a pista, com o pátio a 5
   blocos do meio dela, na altura do asfalto. Fica fora onde a pista sobe (mais de 2 blocos em 24),
   onde o chão foge mais de 3 blocos do asfalto, onde a estrada sumiu ali perto, perto de outra
-  rodovia, de vila, de ruína ou de vulcão.
+  rodovia, de vila, de ruína ou de vulcão. Desde o M4A1a (07/10/2026), também no corredor de um trilho (até
+  `Trilho.folga()`, 22 na linha: `CorredorDoTrilho`, [[10-a-ferrovia]]); os prédios das ruínas soltas, idem. As vilas e
+  as metrópoles não mudam: o pátio do trem fica fora da cidade.
 - **Soltos no meio do nada (PlantaDaRuina):** 18% dos lugares de ruína têm um estabelecimento
   sozinho, mais inteiro (estado de 0,45 a 0,95), "como se realmente tudo em volta fosse completamente
   evaporado e só sobrassem elas" (o dono). O sorteio: conveniência 14, posto 12, mercado 12, hospital
@@ -469,7 +477,7 @@ lê o chão da própria coluna (o buraco, a areia).
 | ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos |
 | ponto de ônibus da vila | só a placa na calçada: na cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e no resto (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa |
 | bicicletário (só nas vilas; pedido do dono de 07/10/2026) | na calçada da frente da escola (60%), do mercado (40%), da igreja (15%) e das lojas, farmácias e conveniências da cruz principal (8%), e na cruz principal logo depois da praça (35% das vilas); no máximo 4 por vila, nenhum na metrópole. De 2 ou 3 arcos em fila, paralelo à rua, na coluna de dentro da calçada (a do quintal; a do meio-fio fica para a bicicleta presa), com a frente para a rua; longe das esquinas (a borda da outra rua e 8 blocos, pelo menos 12), dos postes de luz (do pé e, a 1 bloco, do poste caído da Estrada, que deita na mesma coluna do arco nas 4 estações depois do pé; ⛑ 07/10/2026, a revisão: 3,8% dos bicicletários caíam em cima de um), das rodovias, do ponto de ônibus (9 blocos) e de qualquer peça a menos de 1 bloco. Cada arco inteiro (88%), torto (9%) ou caído (3%; perto de uma explosão, 15/35/50%); a ferrugem, uma por bicicletário, a dos veículos (pouca 35%, média 40%, muita 25%). Na laje, o arco fica na sapata de concreto |
-| na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte |
+| na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte; desde o M4A1a, nunca a menos de 16 de uma passagem da ferrovia nem das reservas da cancela (PassagensDaRodovia.evitar, [[10-a-ferrovia]]) |
 
 **Os blocos** (12, todos com a arte nossa, por código; os JSON saem do lab/gera_mobiliario.py): a
 faixa de pedestre (o piso de cada bioma, a laje e 3 desgastes sorteados pela posição), o semáforo (a
@@ -486,7 +494,8 @@ pilares do abrigo são o POSTE da iluminação; o vidro do abrigo, o vidro sujo 
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
 nela, pontosDeOnibus(trecho) dá cada ponto ({estação, comprimento, lado, abrigo}) para o ônibus parado,
-e reservas(trecho) os retângulos ({estação de, até, lado de, até}) onde há peça do mobiliário;
+e reservas(trecho) os retângulos ({estação de, até, lado de, até}) onde há peça do mobiliário (na rodovia, desde o
+M4A1a, também as da cancela da passagem de nível);
 bicicletarios(trecho) dá cada bicicletário ({estação do primeiro arco, arcos, lado, coluna, os inteiros}) para a
 bicicleta presa ([[09-os-carros]]).
 

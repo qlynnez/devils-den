@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, ComandosCancela), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -276,6 +276,19 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     sobre um chão de cascalho, para a foto: as 76 formas do bloco dono nos níveis 0, 3 e 7, de madeira e
     de concreto; a passagem de nível; os para-choques; os trilhos soltos; a treliça; e os trechos (as
     retas, as diagonais, a virada, a agulha e a rampa). ⚠ Escreve no mundo de teste (limpa o ar acima).
+- Os comandos da ferrovia construída (desde a rodada 2 do M4A1a, em IrNaFerrovia; ver [[10-a-ferrovia]]):
+  - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT`: como o `/dd ir_carro`, voa até o INDICE-ésimo lugar mais perto do
+    TIPO (nos trilhos a até 1.500 blocos e, se não acha, a até 6.000) e põe a câmera a DIST blocos dele, ALT acima do
+    topo do lastro, olhando para ele. TIPO: patio (o meio da via principal), passagem (ou nivel: o cruzamento de nível),
+    por_cima, por_baixo, cortada, tunel (a boca), viaduto, trelica, vao_caido, boca_entulhada, ramal (a agulha),
+    para_choque, reta (o meio de uma perna em x ou z), diagonal, curva (o meio de uma corda) e arrancado. VISTA:
+    ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz o trilho, a estação e a altura;
+  - `/dd ferrovia contar RAIO NOME`: a ferrovia a até RAIO blocos (até 4.096), pela conta (sem gerar terreno), em
+    `saida/NOME/ferrovia_contagem.json`: os km por papel e por obra (com as pontes de concreto, as sobre a rodovia e as
+    treliças), as passagens por tipo, os vãos caídos, os túneis (as bocas entulhadas e os desabamentos), os pedaços
+    arrancados e, pelo plano de cada chunk do quadrado (PlanoDaFerrovia), as colunas que a construção põe (por obra,
+    por faixa, os donos por estado, as colunas na rodovia), os trilhos soltos e as sinalizações; e o custo (as medidas
+    do chão antes e depois, e o tempo). Os números da rodada 3 saem daqui.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

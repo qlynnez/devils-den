@@ -89,6 +89,11 @@ public final class Frota {
 			NaCalcada.Bairro bairro = NaCalcada.bairro(rodovias, t);
 			NoPoste.conferir(t, bairro, carros);
 			NaCalcada.estacionar(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), bairro, reservas, carros);
+			// a ferrovia (M4A1a): as reservas da cancela já vêm nas da rodovia; aqui sai quem ficaria em cima da via (menos o de
+			// rodas no asfalto, na passagem de nível) e o batido no poste que não nasce (NoTrilho)
+			if (!t.rua()) {
+				NoTrilho.conferir(t, rodovias.greide(), rodovias.ferroviaNoChao().passagens(t), carros);
+			}
 			return carros;
 		});
 	}

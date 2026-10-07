@@ -54,6 +54,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (!mestre && !livre(level.getBlockState(pos))) {
 					continue;
 				}
+				// a célula do meio entra sempre, menos em cima da via (M4A1a): o NoTrilho já tira esse carro da Frota; isto é a trava
+				if (mestre && doTrilho(level.getBlockState(pos))) {
+					continue;
+				}
 				BlockState estado = (mestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
 				level.setBlock(pos, estado, 2);
 				if (mestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
@@ -63,6 +67,12 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			}
 		}
 		return fez;
+	}
+
+	/** É um bloco da via (o trilho, o da curva, o embutido na pista, o para-choque)? A célula do meio do carro não o apaga. */
+	private static boolean doTrilho(BlockState estado) {
+		return estado.is(BlocosRuinas.TRILHO) || estado.is(BlocosRuinas.TRILHO_NA_CURVA) || estado.is(BlocosRuinas.TRILHO_NA_PASSAGEM)
+				|| estado.is(BlocosRuinas.PARA_CHOQUE);
 	}
 
 	/** Dá para pôr um pedaço do carro aqui? (ar, planta, entulho ou a laje de entulho) */

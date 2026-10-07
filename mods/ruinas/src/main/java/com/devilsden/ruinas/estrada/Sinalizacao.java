@@ -201,6 +201,8 @@ public final class Sinalizacao {
 	private final Map<Long, List<Bicicletario>> bicicletarios;
 	private final Map<Long, Trecho> ruas;
 	private volatile Map<Long, List<double[]>> reservas;
+	/** As reservas de fora do mobiliário, pela semente do trecho: as da cancela da passagem de nível (M4A1a). */
+	private final Map<Long, List<double[]>> extras = new HashMap<>();
 
 	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, List<Bicicletario>> bicicletarios,
 			Map<Long, Trecho> ruas) {
@@ -317,6 +319,9 @@ public final class Sinalizacao {
 					}
 				}
 			}
+			for (Map.Entry<Long, List<double[]>> e : this.extras.entrySet()) {
+				r.computeIfAbsent(e.getKey(), k -> new ArrayList<>()).addAll(e.getValue());
+			}
 			this.reservas = r;
 		}
 		return r.getOrDefault(t.semente(), List.of());
@@ -360,9 +365,23 @@ public final class Sinalizacao {
 	 * acaba na metrópole é da sinalização da metrópole.
 	 */
 	public static Sinalizacao daRodovia(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, List<Predio> postos) {
+		return daRodovia(t, povoados, greide, desgaste, postos, List.of(), List.of());
+	}
+
+	/**
+	 * As placas da rodovia com a ferrovia (M4A1a, PassagensDaRodovia): nenhuma nos pedaços 'evitar' ({estação de, até}:
+	 * as passagens e a cancela, com folga), e as 'reservas' da cancela entram nas reservas da rodovia (os carros desviam).
+	 */
+	public static Sinalizacao daRodovia(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, List<Predio> postos, List<double[]> evitar,
+			List<double[]> reservas) {
 		Plano p = new Plano(povoados, greide, desgaste);
+		p.evitar = evitar;
 		p.rodovia(t, postos);
-		return p.fim();
+		Sinalizacao s = p.fim();
+		if (!reservas.isEmpty()) {
+			s.extras.put(t.semente(), List.copyOf(reservas));
+		}
+		return s;
 	}
 
 	// ------------------------------------------------------------------------------ o planejamento
@@ -392,6 +411,8 @@ public final class Sinalizacao {
 		private List<Explosao> explosoes = List.of();
 		private final List<Arquiteto.Desabamento> desabamentos = new ArrayList<>();
 		private final Map<Long, List<Trecho>> incidentes = new LinkedHashMap<>();
+		/** Os pedaços da rodovia ({estação de, até}) sem placa: as passagens da ferrovia e a cancela (M4A1a). */
+		private List<double[]> evitar = List.of();
 
 		Plano(Povoados povoados, Greide greide, Desgaste desgaste) {
 			this.povoados = povoados;
@@ -1715,6 +1736,11 @@ public final class Sinalizacao {
 			}
 			for (double sp : dosPostos) {
 				if (Math.abs(sp - s) < 40) {
+					return false;
+				}
+			}
+			for (double[] e : this.evitar) {
+				if (s > e[0] && s < e[1]) {
 					return false;
 				}
 			}

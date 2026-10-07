@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
 ---
 
 # Os carros abandonados (mod Carros)
@@ -249,7 +249,21 @@ rodas (< 15 graus), na diagonal (< 75), de lado (< 105), tombado (< 165) e capot
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
 mobiliário), os ganchos de `Estrada.DEPOIS`; o Carros põe o dele (Estacionar). Cada chunk põe só as
 células dele. Assim o veículo sai inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há
-ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk novo.**
+ar, planta ou entulho; o do meio entra sempre, menos num bloco da via do trem (o trilho, o da curva, o embutido
+na pista, o para-choque: a trava do M4A1a; o NoTrilho já tirou esse carro antes). **Só nasce veículo em chunk novo.**
+
+### O trilho e a passagem de nível (NoTrilho; o M4A1a, 07/10/2026)
+A ferrovia ([[10-a-ferrovia]]) cruza a rodovia na passagem de nível, com o trilho embutido no bloco do topo da pista
+(o TRILHO_NA_PASSAGEM: no do asfalto, ou no da laje onde a pista tem meio bloco). Na rodovia (o `Frota.daEstrada`):
+- **as reservas da cancela** (o mastro, a lança e as peças deitadas de cada mão, e a placa de aviso) vêm nas reservas da
+  rodovia (a Sinalizacao: `PassagensDaRodovia.reservas`, só geometria), e os carros desviam delas como do mobiliário;
+- **nenhum veículo em cima da via** (alguma coluna da Pegada a menos de 4 do eixo do trilho; os trilhos são os de
+  `PassagensDaRodovia.trilhos`, a até 16 da rodovia), a não ser o de rodas no asfalto (de rodas, apoiado no chão, de
+  quatro rodas) com a célula do meio acima do bloco do trilho embutido: a cena do carro parado entre as cancelas (plano
+  §3.12). O enterrado na areia, o do barranco, o virado e a moto deitada saem: a célula do meio deles entra sempre e
+  apagaria o trilho;
+- **o batido num poste que não nasce** sai (o poste a menos de 6 do trilho ou em cima da cancela não nasce: Estrada.postes).
+Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora delas).
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
@@ -380,7 +394,17 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   "frente.2"); os filtros de pose pegavam a bicicleta deitada (agora só os de quatro rodas); a viatura da
   delegacia nunca cabia na frente dela por causa do ponto de ônibus (agora tenta mais adiante).
 
+### Na conta (NoTrilhoTest, 07/10/2026, o M4A1a)
+- **O trilho:** em 400 rodovias de mentira cruzando uma linha reta (de 25 a 90°, num chão que sobe devagar, com a laje),
+  42 veículos ficariam na via: 35 ficaram (de rodas no asfalto, com a célula do meio acima do trilho embutido) e 7
+  saíram (virados, enterrados, de barranco ou baixos demais). Nenhum batido num poste que não nasce; as reservas da
+  cancela entram nas da rodovia (mais de 400).
+
 ## Onde quebra, e como se percebe
+
+- **Um carro em cima do trilho fora da passagem de nível, ou apagando o trilho embutido:** o NoTrilho não viu o trilho
+  (ele olha os de PassagensDaRodovia, a até 16 da rodovia) ou a célula do meio desceu (a Pegada). O NoTrilhoTest pega; o
+  Estacionar não põe a célula do meio num bloco da via (a trava: o carro fica sem o bloco do meio, invisível).
 
 - **Nenhum veículo:** o mundo já existia antes do mod (só nasce veículo em chunk novo).
 - **Veículo invisível, mas com colisão:** o modelo não carregou. O log diz quantos foram lidos (15) e
@@ -420,5 +444,8 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   tampaDeLado.
 - **O M4b (abrir e procurar o loot) e o M4c (a sucata)** entram no bloco do meio (o clique e o
   quebrar) e na ficha (o que já foi aberto).
+- **O trilho (M4A1a):** o NoTrilho e a PassagensDaRodovia são só geometria e o greide da rodovia (plano §3.11): nunca
+  pedir o perfil do trilho daqui (o custo da rodovia inteira). Os trens do M4A1b, quando entrarem, ficam fora do
+  NoTrilho (são da via).
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

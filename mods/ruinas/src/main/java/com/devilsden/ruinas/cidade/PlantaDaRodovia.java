@@ -8,8 +8,10 @@ import java.util.concurrent.atomic.AtomicLongArray;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.CorredorDoTrilho;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.PerfilDoTrilho;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -23,7 +25,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * O posto fica de um lado, com a fachada para a pista, e o pátio começa a RECUO blocos do meio dela
  * (logo depois do acostamento), na altura do asfalto. Fica fora onde a pista sobe mais de 3 blocos em
  * 24, onde o chão foge mais de 4 blocos do asfalto (aterro, corte, ponte), onde a estrada sumiu ali
- * perto (Desgaste), perto de outra rodovia, de uma vila, de uma ruína ou numa região vulcânica.
+ * perto (Desgaste), perto de outra rodovia, de uma vila, de uma ruína, numa região vulcânica ou no corredor de um trilho (o
+ * M4A1a: CorredorDoTrilho, até Trilho.folga() do eixo).
  * ⛑ 06/10/2026 — com 50%, 1/3, 2 e 3, a 1a rodada no Leito Seco aceitou 6 de 18 candidatos (o chão
  * torto tirou 6, a pista inclinada 3): só 1 posto a 4 km da vila de teste.
  * Conta pura, feita uma vez por rodovia e guardada (Rodovias).
@@ -42,6 +45,8 @@ public final class PlantaDaRodovia implements Planta {
 
 	private final Trecho rodovia;
 	private final List<Predio> predios = new ArrayList<>();
+	/** Os trilhos (o corredor deles: nenhum lote nele); null sem a ferrovia. */
+	private PerfilDoTrilho.FonteDeTrilhos trilhos;
 
 	private PlantaDaRodovia(Trecho rodovia) {
 		this.rodovia = rodovia;
@@ -62,7 +67,13 @@ public final class PlantaDaRodovia implements Planta {
 	}
 
 	public static PlantaDaRodovia de(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste) {
+		return de(t, povoados, greide, desgaste, null);
+	}
+
+	/** Com a ferrovia (M4A1a): o lote que encosta no corredor de um trilho (CorredorDoTrilho) fica fora ("perto de outra coisa"). */
+	public static PlantaDaRodovia de(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, PerfilDoTrilho.FonteDeTrilhos trilhos) {
 		PlantaDaRodovia planta = new PlantaDaRodovia(t);
+		planta.trilhos = trilhos;
 		if (t.rua()) {
 			return planta;
 		}
@@ -144,7 +155,7 @@ public final class PlantaDaRodovia implements Planta {
 				return;
 			}
 		}
-		if (!this.longeDeTudo(povoados, r)) {
+		if (!this.longeDeTudo(povoados, r) || !CorredorDoTrilho.longe(r, this.trilhos)) {
 			CONTAGEM.incrementAndGet(5);
 			return;
 		}
