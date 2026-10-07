@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua e comparar_pare do devilsden_dev
 ---
 
@@ -350,6 +350,10 @@ Cada trecho tem a sua via, com as larguras a partir do meio dela:
 
 Na avenida, os postes ficam a cada 24 blocos, na beira da calçada. A estrada mexe no mundo até 16,5
 blocos do meio da via (a avenida com o talude).
+
+Desde o M4A1a há uma quarta via, a FERROVIA (o lastro até 2,5 do meio e a berma até 3,5), que a Estrada não
+constrói: é o trilho, com a malha e o perfil próprios ([[10-a-ferrovia]]). O `Trecho` diz `rua()` só para a rua e a
+avenida, e `ferrovia()` para o trilho; a rodovia não é nenhum dos dois.
 
 ### A construção dos prédios (Construcao)
 Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:

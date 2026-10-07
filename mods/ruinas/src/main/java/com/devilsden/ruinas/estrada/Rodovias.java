@@ -20,10 +20,13 @@ import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.povoado.SalDosPovoados;
+import com.devilsden.terra.vulcao.SalDosVulcoes;
+import com.devilsden.terra.vulcao.Vulcoes;
 
 import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +49,8 @@ import net.minecraft.world.level.levelgen.RandomState;
  * uma vez e guardadas. O estilo dos prédios sai do bioma no centro de cada uma (Piso.estilos).
  * Desde o M3c2, também as das rodovias (os postos da beira da estrada); desde o M3c3, as das
  * metrópoles (as ruas, as avenidas e os prédios altos), que também dizem onde a rodovia que chega
- * nelas termina (faixaConstruida) e o chão aplainado (Terraplenagem).
+ * nelas termina (faixaConstruida) e o chão aplainado (Terraplenagem). Desde o M4A1a, também a malha ferroviária
+ * (Ferrovias: as linhas, os pátios e os ramais) e o perfil dos trilhos (PerfilDoTrilho), contas puras guardadas aqui.
  */
 public final class Rodovias {
 	/** Até quantos blocos do meio da via a estrada mexe no mundo (pista, calçada e taludes), na via mais larga (a avenida). */
@@ -62,6 +66,9 @@ public final class Rodovias {
 	private final AtomicLong medidas = new AtomicLong();
 	private final AtomicLong nanos = new AtomicLong();
 	private final Desgaste desgaste;
+	/** A malha ferroviária (M4A1a) e o perfil dos trilhos: leem os povoados, as rodovias e o greide; ninguém daqui os lê. */
+	private final Ferrovias ferrovias;
+	private final PerfilDoTrilho perfilDoTrilho;
 	/** O piso (o bioma) em (x, z), pela fonte de biomas: decide os estilos dos prédios. */
 	private final PisoEm pisoEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
@@ -96,7 +103,13 @@ public final class Rodovias {
 		this(povoados, chao, (x, z) -> Piso.COMUM);
 	}
 
+	/** Sem vulcões (os testes): a malha ferroviária não desvia de nada além dos povoados. */
 	public Rodovias(Povoados povoados, Greide.Chao chao, PisoEm pisoEm) {
+		this(povoados, chao, pisoEm, Ferrovias.SEM_VULCOES);
+	}
+
+	/** 'vulcoes': os centros dos vulcões, para a ferrovia contornar (Ferrovias.FOLGA_VULCAO). */
+	public Rodovias(Povoados povoados, Greide.Chao chao, PisoEm pisoEm, Ferrovias.Vulcoes vulcoes) {
 		this.povoados = povoados;
 		this.pisoEm = pisoEm;
 		this.greide = new Greide((x, z) -> {
@@ -107,6 +120,8 @@ public final class Rodovias {
 			return y;
 		});
 		this.desgaste = new Desgaste(povoados);
+		this.ferrovias = new Ferrovias(povoados, (x, z) -> this.greide.chaoEm(x, z), vulcoes);
+		this.perfilDoTrilho = new PerfilDoTrilho(this.greide, povoados, this.ferrovias);
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -122,15 +137,39 @@ public final class Rodovias {
 			RandomState estado = mundo.getChunkSource().randomState();
 			BiomeSource biomas = gerador.getBiomeSource();
 			Climate.Sampler amostrador = estado.sampler();
+			long salDosVulcoes = SalDosVulcoes.de(mundo);
 			// getBaseHeight devolve o primeiro ar acima do chão; o topo do chão é um abaixo
 			return new Rodovias(SalDosPovoados.de(mundo),
 					(x, z) -> gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, mundo, estado) - 1,
-					(x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z), amostrador)));
+					(x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z), amostrador)),
+					(x0, z0, x1, z1) -> centrosDosVulcoes(salDosVulcoes, x0, z0, x1, z1));
 		});
+	}
+
+	/** Os centros dos vulcões (um por quadrado de Vulcoes.CELULA, sempre) cujo quadrado encosta no retângulo: {x, z}. */
+	static List<double[]> centrosDosVulcoes(long sal, double x0, double z0, double x1, double z1) {
+		List<double[]> centros = new ArrayList<>();
+		for (int cx = (int) Math.floor(x0 / Vulcoes.CELULA); cx <= (int) Math.floor(x1 / Vulcoes.CELULA); cx++) {
+			for (int cz = (int) Math.floor(z0 / Vulcoes.CELULA); cz <= (int) Math.floor(z1 / Vulcoes.CELULA); cz++) {
+				Vulcoes.Centro c = Vulcoes.centroDaCelula(sal, cx, cz);
+				centros.add(new double[] {c.x() + 0.5, c.z() + 0.5});
+			}
+		}
+		return centros;
 	}
 
 	public Povoados povoados() {
 		return this.povoados;
+	}
+
+	/** A malha ferroviária deste mundo (M4A1a). */
+	public Ferrovias ferrovias() {
+		return this.ferrovias;
+	}
+
+	/** O perfil dos trilhos deste mundo (M4A1a): a altura do lastro, as obras e as passagens. */
+	public PerfilDoTrilho perfilDoTrilho() {
+		return this.perfilDoTrilho;
 	}
 
 	public Greide greide() {

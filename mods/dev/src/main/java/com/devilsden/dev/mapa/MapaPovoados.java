@@ -21,6 +21,7 @@ import java.util.Map;
 import javax.imageio.ImageIO;
 
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Tipo;
@@ -41,9 +42,10 @@ import net.minecraft.world.level.biome.Climate;
  * {@code saida/<nome>/}:
  * <ul>
  * <li>{@code povoados.png}: os biomas apagados, as rodovias em preto, as metrópoles em vermelho, as
- * vilas em laranja e as ruínas em branco, com a legenda;</li>
+ * vilas em laranja e as ruínas em branco, com a legenda; desde o M4A1a, também a malha ferroviária
+ * (MalhaFerroviaria: as linhas, os ramais e os pátios);</li>
  * <li>{@code povoados.json}: quantos de cada, os km de rodovia e a distância de cada ponto até a
- * coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio.</li>
+ * coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio; e a contagem da ferrovia.</li>
  * </ul>
  */
 public final class MapaPovoados {
@@ -95,6 +97,11 @@ public final class MapaPovoados {
 			}
 		}
 
+		// a malha ferroviária (M4A1a)
+		Ferrovias ferrovias = Rodovias.de(level).ferrovias();
+		List<Ferrovias.Trilho> trilhos = ferrovias.trilhosPerto(x0, z0, x1, z1, 0);
+		Map<String, Object> malha;
+
 		// o fundo: os biomas, apagados
 		BiomeSource biomas = level.getChunkSource().getGenerator().getBiomeSource();
 		Climate.Sampler amostrador = level.getChunkSource().randomState().sampler();
@@ -135,6 +142,8 @@ public final class MapaPovoados {
 				}
 				g.draw(linha);
 			}
+			// os trilhos por cima das rodovias e debaixo dos povoados
+			malha = MalhaFerroviaria.desenhar(g, ferrovias, trilhos, nos, x0, z0, x1, z1, passo);
 			for (Povoado r : ruinas) {
 				circulo(g, r, x0, z0, passo, RUINA, 1.5);
 				marcar(ocupado, lado, (r.x() - x0) / (double) passo, (r.z() - z0) / (double) passo, r.raio() / (double) passo);
@@ -168,7 +177,10 @@ public final class MapaPovoados {
 				String.format("até a coisa mais perto:"),
 				String.format("  média %.0f blocos", media),
 				String.format("  95%% dos pontos: até %.0f", p95),
-				String.format("  maior vazio: %.0f", maior));
+				String.format("  maior vazio: %.0f", maior),
+				String.format("ferrovia: %.1f km de linha, %.1f de ramal", (Double) malha.get("linha_km"), (Double) malha.get("ramal_km")),
+				String.format("pátios: %d (%d de %d metrópoles)", (Integer) malha.get("patios"), (Integer) malha.get("metropoles_com_patio"),
+						(Integer) malha.get("metropoles")));
 		desenharLegenda(img, lado, legenda);
 
 		Map<String, Object> json = new LinkedHashMap<>();
@@ -181,6 +193,7 @@ public final class MapaPovoados {
 		json.put("por_100_km2", Map.of("metropoles", Math.round(100 * metropoles / km2 * 10) / 10.0, "vilas",
 				Math.round(100 * vilas / km2 * 10) / 10.0, "ruinas", Math.round(100 * ruinas.size() / km2 * 10) / 10.0));
 		json.put("rodovias_km", Math.round(metrosDeEstrada / 100) / 10.0);
+		json.put("ferrovia", malha);
 		json.put("distancia_ate_algo_blocos", Map.of("media", Math.round(media), "p95", Math.round(p95), "maior", Math.round(maior)));
 		List<Map<String, Object>> lista = new ArrayList<>();
 		for (Povoado n : nos) {
@@ -194,8 +207,9 @@ public final class MapaPovoados {
 		ImageIO.write(img, "png", pasta.resolve("povoados.png").toFile());
 		Files.writeString(pasta.resolve("povoados.json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(json),
 				StandardCharsets.UTF_8);
-		return String.format("[dd] povoados '%s': %d metrópoles, %d vilas, %d ruínas, %.1f km de rodovia, maior vazio %.0f blocos, %.1f s",
-				nome, metropoles, vilas, ruinas.size(), metrosDeEstrada / 1000, maior, (System.currentTimeMillis() - inicio) / 1000.0);
+		return String.format("[dd] povoados '%s': %d metrópoles, %d vilas, %d ruínas, %.1f km de rodovia, %.1f km de linha férrea, maior vazio %.0f blocos, %.1f s",
+				nome, metropoles, vilas, ruinas.size(), metrosDeEstrada / 1000, (Double) malha.get("linha_km"), maior,
+				(System.currentTimeMillis() - inicio) / 1000.0);
 	}
 
 	private static boolean dentro(double x, double z, int x0, int z0, int x1, int z1) {
@@ -284,7 +298,7 @@ public final class MapaPovoados {
 			g.setColor(new Color(0x202020));
 			g.fillRect(lado, 0, img.getWidth() - lado, img.getHeight());
 			g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-			int[][] amostras = {{METROPOLE, 1}, {VILA, 2}, {RUINA, 3}, {ESTRADA, 4}};
+			int[][] amostras = {{METROPOLE, 1}, {VILA, 2}, {RUINA, 3}, {ESTRADA, 4}, {MalhaFerroviaria.LINHA, 9}, {MalhaFerroviaria.PATIO, 10}};
 			for (int[] a : amostras) {
 				g.setColor(new Color(a[0] == ESTRADA ? 0x5A5A5A : a[0]));
 				g.fillRect(lado + 10, 12 + 20 * a[1] - 11, 12, 12);

@@ -1,0 +1,690 @@
+package com.devilsden.ruinas.estrada;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
+
+import com.devilsden.ruinas.povoado.Desenho;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Ferrovias.Papel;
+import com.devilsden.ruinas.povoado.Ferrovias.Trilho;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+
+/**
+ * O PERFIL DO TRILHO (M4A1a, juiz.md seção 7 e cancela.md seções 1 a 3, com as correções da critica.md): a altura do
+ * topo do lastro ao longo de cada linha e ramal, os cruzamentos com as rodovias e o tipo de cada passagem. O Greide das
+ * rodovias não muda: o trilho só LÊ a altura do asfalto (greide.altura) e o chão debaixo dele, nunca escreve.
+ *
+ * A altura ("altura", em blocos com fração) é o TOPO DO LASTRO, a superfície onde os dormentes apoiam: o chão cru em
+ * (x, z) é o bloco y, e a superfície dele é y + 1. Em px, topoDoTrilho = 2·round(8·altura): o lastro sobe em camadas de
+ * 2 px (trilho.md seção 2). É A função da altura do trilho (plano §3.2): os trens do M4A1b a usam no lugar do Frota.degrau.
+ *
+ * O CÁLCULO (proposta do agente):
+ * 1. o NATURAL: o chão cru (mais 1) a cada PASSO = 32 blocos, com o espelho nas pontas (como o Greide), a mediana das
+ *    7 em volta (±96) e a média com peso no meio em ±4 estações (±128);
+ * 2. as PONTAS: a linha fica presa no H do pátio de cada ponta; o ramal, na altura da linha mãe na agulha e 16 blocos
+ *    depois (ele segue a mãe enquanto os dormentes se tocam), e plano na plataforma (o H dela, a mediana de 9 medidas);
+ * 3. os CRUZAMENTOS com as rodovias (só geometria: as polilinhas, em caixas de 32 pontos), e o tipo de cada um, pela
+ *    regra da cancela (critica 2.4), com Δ = natural − topo do asfalto:
+ *    - POR_BAIXO, só debaixo de uma ponte que a rodovia já tem (nos 3 pontos que o lastro cobre): o topo do lastro em
+ *      ⌊asfalto mínimo⌋ − 6 ou menos (o vão de 5 blocos debaixo do tabuleiro);
+ *    - NIVEL, sem ponte, com θ ≥ 25°, a rampa R ≤ 1 bloco (quanto o trilho subiria atravessando a pista seguindo o
+ *      asfalto) e −10 ≤ Δ ≤ 8: o topo do lastro PRESO no topo do asfalto (a regra da laje da Estrada), numa estação
+ *      inserida no ponto exato;
+ *    - POR_CIMA, com θ ≥ 15° e até 10 de ajuste: o topo do lastro em topo do asfalto máximo + 6 na zona do tabuleiro;
+ *    - CORTADA: o resto, e toda restrição que não cabe com as já aceitas (o teste aos pares, exato). O trilho com
+ *      menos prioridade (Desenho.PRIORIDADE) que cruza outro trilho também fica CORTADA ali;
+ * 4. a SOMA DA DIFERENÇA ([[emendar-somando-a-diferenca]]) em cada pino, sumindo em max(64, 1,5·|dif|/subida), e o
+ *    ENVELOPE: as restrições viram bordas [lo*, hi*] que respeitam a subida, e uma ida e uma volta de "no máximo a
+ *    subida do vizinho" acertam o perfil (a subida máxima, 1 em 40 na linha e 1 em 30 no ramal, vale entre toda
+ *    estação, com os espaços irregulares das inseridas);
+ * 5. as OBRAS pelo chão cru de cada estação regular: TÚNEL onde o corte passa de 16 em 2 estações seguidas ou mais
+ *    (as bocas onde o corte vale 16), VIADUTO onde o aterro passa de 10 (mais uma estação de cada lado se ali passar de
+ *    6), e na zona de POR_CIMA; LEITO no resto (e sempre na zona de NIVEL). O pátio é todo PATIO, plano em H.
+ *
+ * Os perfis ficam guardados pela semente do trilho ("get, calcular fora, putIfAbsent": o do ramal pede o da mãe no
+ * mesmo mapa). Conta pura: o chão e as rodovias vêm do Greide e das fontes dadas.
+ */
+public final class PerfilDoTrilho {
+	/** As estações regulares (blocos). */
+	public static final int PASSO = 32;
+	static final int MEIA_MEDIANA = 3;
+	static final int JANELA = 4;
+	/** A diferença até a altura das pontas some em tantos blocos (a linha e o ramal). */
+	static final double PONTA_LINHA = 160;
+	static final double PONTA_RAMAL = 96;
+	/** O ramal segue a altura da mãe nestes primeiros blocos (a 14°, os dormentes só se separam com ~11). */
+	public static final double SEGUE_A_MAE = 16;
+	/** As obras (proposta do agente): mais que ATERRO_MAXIMO de aterro vira viaduto; mais que CORTE_MAXIMO de corte, túnel. */
+	public static final double ATERRO_MAXIMO = 10;
+	public static final double CORTE_MAXIMO = 16;
+	static final double ATERRO_DA_BORDA = 6;
+	/** A passagem de nível (cancela.md seção 2): Δ de DELTA_DE a DELTA_ATE, θ ≥ ANGULO_NIVEL, rampa até RAMPA_MAXIMA. */
+	static final double DELTA_DE = -10;
+	static final double DELTA_ATE = 8;
+	static final double ANGULO_NIVEL = 25;
+	static final double RAMPA_MAXIMA = 1;
+	/** Por cima: θ ≥ ANGULO_CIMA e o topo do lastro em topo do asfalto + VAO_POR_CIMA (4 blocos livres sob um tabuleiro de 1 e o lastro). */
+	static final double ANGULO_CIMA = 15;
+	public static final double VAO_POR_CIMA = 6;
+	/** Por baixo (só sob a ponte que existe): o topo do lastro em ⌊asfalto mínimo⌋ − VAO_POR_BAIXO (5 blocos até o tabuleiro). */
+	public static final double VAO_POR_BAIXO = 6;
+	/** Nenhum pino entorta o natural mais que isto (blocos). */
+	static final double AJUSTE_MAXIMO = 10;
+	/** Mais perfis guardados que isto, e o mais velho sai. */
+	private static final int GUARDADOS = 4096;
+
+	public enum Obra { LEITO, TUNEL, VIADUTO, PATIO }
+
+	public enum Tipo { NIVEL, POR_CIMA, POR_BAIXO, CORTADA }
+
+	/**
+	 * Onde o trilho cruza outra via: a outra (a rodovia, ou o Trecho do outro trilho, com 'trilho' true), a estação no
+	 * trilho e na outra, o ponto e o ângulo θ entre as duas (de 0 a 90°).
+	 */
+	public record Cruzamento(Trecho outro, boolean trilho, double sTrilho, double sOutro, double x, double z, double teta) {
+	}
+
+	/**
+	 * A passagem: o cruzamento, o tipo, o topo do asfalto onde o trilho cruza (o pino do NIVEL; NaN no cruzamento com
+	 * trilho) e a meia largura da zona em estações do trilho (a rampa do NIVEL, o tabuleiro do POR_CIMA, o vão do POR_BAIXO).
+	 */
+	public record Passagem(Cruzamento cruzamento, Tipo tipo, double asfalto, double zona) {
+	}
+
+	/** Uma restrição da altura: no intervalo de estações [s0, s1], de lo a hi. */
+	record Restricao(double s0, double s1, double lo, double hi) {
+	}
+
+	/** Um trecho de obra: de s0 a s1. */
+	public record TrechoDeObra(double s0, double s1, Obra obra) {
+	}
+
+	/** O perfil de um trilho: as estações, a altura (o topo do lastro), o natural, as obras e as passagens. */
+	public record Perfil(long semente, double[] s, double[] h, double[] natural, List<TrechoDeObra> obras, List<Passagem> passagens) {
+		/** A altura do topo do lastro na estação (interpolada; presa nas pontas). */
+		public double altura(double estacao) {
+			return interpolar(this.s, this.h, estacao);
+		}
+
+		public double natural(double estacao) {
+			return interpolar(this.s, this.natural, estacao);
+		}
+
+		/** A obra na estação. */
+		public Obra obra(double estacao) {
+			for (TrechoDeObra o : this.obras) {
+				if (estacao >= o.s0() && estacao <= o.s1()) {
+					return o.obra();
+				}
+			}
+			return this.obras.isEmpty() ? Obra.LEITO : this.obras.get(this.obras.size() - 1).obra();
+		}
+	}
+
+	/** As rodovias perto do retângulo (Povoados.trechosPerto). */
+	@FunctionalInterface
+	public interface FonteDeRodovias {
+		List<Trecho> perto(int x0, int z0, int x1, int z1, double folga);
+	}
+
+	/** Os outros trilhos perto do retângulo (Ferrovias.trilhosPerto). */
+	@FunctionalInterface
+	public interface FonteDeTrilhos {
+		List<Trilho> perto(int x0, int z0, int x1, int z1, double folga);
+	}
+
+	private final Greide greide;
+	private final FonteDeRodovias rodovias;
+	private final FonteDeTrilhos trilhos;
+	private final Map<Long, Perfil> perfis = new LinkedHashMap<>(256, 0.75F, true) {
+		@Override
+		protected boolean removeEldestEntry(Map.Entry<Long, Perfil> mais) {
+			return this.size() > GUARDADOS;
+		}
+	};
+
+	public PerfilDoTrilho(Greide greide, Povoados povoados, Ferrovias ferrovias) {
+		this(greide, povoados::trechosPerto, ferrovias::trilhosPerto);
+	}
+
+	public PerfilDoTrilho(Greide greide, FonteDeRodovias rodovias, FonteDeTrilhos trilhos) {
+		this.greide = greide;
+		this.rodovias = rodovias;
+		this.trilhos = trilhos;
+	}
+
+	// ============================================================================= o que os outros leem
+	/** O perfil do trilho, calculado uma vez e guardado. */
+	public Perfil perfil(Trilho t) {
+		synchronized (this.perfis) {
+			Perfil guardado = this.perfis.get(t.semente());
+			if (guardado != null) {
+				return guardado;
+			}
+		}
+		Perfil p = this.calcular(t);
+		synchronized (this.perfis) {
+			Perfil antes = this.perfis.putIfAbsent(t.semente(), p);
+			return antes != null ? antes : p;
+		}
+	}
+
+	/** O topo do lastro (blocos, com fração) na estação s do trilho. */
+	public double altura(Trilho t, double s) {
+		return this.perfil(t).altura(s);
+	}
+
+	/** O topo do lastro em px (16 por bloco), de 2 em 2: a altura do trilho, para o chunk e para os trens. */
+	public int topoDoTrilho(Trilho t, double s) {
+		return topo(this.altura(t, s));
+	}
+
+	/** A altura (blocos) em px, de 2 em 2 (trilho.md seção 2: T_px = 2·round(8·altura)). */
+	public static int topo(double altura) {
+		return 2 * (int) Math.round(8 * altura);
+	}
+
+	public List<Passagem> passagens(Trilho t) {
+		return this.perfil(t).passagens();
+	}
+
+	public Obra obra(Trilho t, double s) {
+		return this.perfil(t).obra(s);
+	}
+
+	/** O topo do asfalto onde o greide é h: o bloco inteiro, ou a laje se a fração passa de meio (a regra da Estrada; Frota.degrau). */
+	public static double degrau(double h) {
+		return Math.floor(h) + 1 + (h - Math.floor(h) >= 0.5 ? 0.5 : 0);
+	}
+
+	// ======================================================================================= a conta
+	private Perfil calcular(Trilho t) {
+		Trecho tr = t.trecho();
+		double comprimento = tr.comprimento();
+		if (t.papel() == Papel.PATIO) {
+			double h = t.alturaA();
+			return new Perfil(t.semente(), new double[] {0, comprimento}, new double[] {h, h}, new double[] {h, h},
+					List.of(new TrechoDeObra(0, comprimento, Obra.PATIO)), List.of());
+		}
+		boolean ramal = t.papel() == Papel.RAMAL;
+		double sub = ramal ? Ferrovias.SUBIDA_RAMAL : Ferrovias.SUBIDA_LINHA;
+		double ponta = ramal ? PONTA_RAMAL : PONTA_LINHA;
+
+		// 1. o natural, nas estações regulares
+		int n = Math.max(1, (int) Math.ceil(comprimento / PASSO));
+		double passo = comprimento / n;
+		double[] sReg = new double[n + 1];
+		double[] cru = new double[n + 1];
+		for (int i = 0; i <= n; i++) {
+			sReg[i] = i == n ? comprimento : i * passo;
+			double[] p = Povoados.pontoNaEstacao(tr, sReg[i]);
+			cru[i] = this.greide.chaoEm((int) Math.floor(p[0]), (int) Math.floor(p[1])) + 1;
+		}
+		double[] natReg = natural(cru);
+
+		// 2. as pontas
+		List<Restricao> aceitas = new ArrayList<>();
+		List<double[]> somas = new ArrayList<>();   // {centro s0, s1, valor, alcance}
+		double hA;
+		if (ramal) {
+			Perfil mae = this.perfil(t.mae());
+			hA = mae.altura(t.agulha());
+			double hA16 = mae.altura(t.agulha() + t.sentido() * SEGUE_A_MAE);
+			aceitas.add(new Restricao(0, 0, hA, hA));
+			somas.add(new double[] {0, 0, hA, ponta});
+			Restricao segue = new Restricao(SEGUE_A_MAE, SEGUE_A_MAE, hA16, hA16);
+			if (compativel(segue, aceitas, sub)) {
+				aceitas.add(segue);
+				somas.add(new double[] {SEGUE_A_MAE, SEGUE_A_MAE, hA16, 64});
+			}
+		} else {
+			hA = t.alturaA();
+			aceitas.add(new Restricao(0, 0, hA, hA));
+			somas.add(new double[] {0, 0, hA, ponta});
+		}
+		double fimB = ramal ? Math.max(SEGUE_A_MAE + 1, comprimento - Ferrovias.PLATAFORMA) : comprimento;
+		double hB = alcancavel(t.alturaB(), fimB, comprimento, aceitas, sub);
+		aceitas.add(new Restricao(fimB, comprimento, hB, hB));
+		somas.add(new double[] {fimB, comprimento, hB, ponta});
+
+		// 3. os cruzamentos e as passagens
+		List<Passagem> passagens = new ArrayList<>();
+		List<double[]> zonasDeCima = new ArrayList<>();
+		List<double[]> zonasDeNivel = new ArrayList<>();
+		List<Opcoes> fila = new ArrayList<>();
+		for (Cruzamento c : this.cruzamentos(t)) {
+			if (c.trilho()) {
+				passagens.add(new Passagem(c, Tipo.CORTADA, Double.NaN, zonaDaCortada(c)));
+				continue;
+			}
+			fila.add(this.opcoes(c, sReg, natReg, comprimento));
+		}
+		fila.sort(Comparator.comparingDouble(Opcoes::ajuste).thenComparingDouble(o -> o.cruzamento().sTrilho()));
+		for (Opcoes o : fila) {
+			Passagem feita = null;
+			for (int k = 0; k < o.tipos().size() && feita == null; k++) {
+				Restricao r = o.restricoes().get(k);
+				if (!compativel(r, aceitas, sub)) {
+					continue;
+				}
+				aceitas.add(r);
+				Tipo tipo = o.tipos().get(k);
+				double meio = (r.s0() + r.s1()) / 2;
+				double nat = interpolar(sReg, natReg, meio);
+				double alvo = tipo == Tipo.NIVEL ? r.lo() : tipo == Tipo.POR_CIMA ? Math.max(nat, r.lo()) : Math.min(nat, r.hi());
+				somas.add(new double[] {r.s0(), r.s1(), alvo, Math.max(64, 1.5 * Math.abs(alvo - nat) / sub)});
+				feita = new Passagem(o.cruzamento(), tipo, o.asfalto(), o.zonas()[k]);
+				if (tipo == Tipo.POR_CIMA) {
+					zonasDeCima.add(new double[] {r.s0(), r.s1()});
+				} else if (tipo == Tipo.NIVEL) {
+					zonasDeNivel.add(new double[] {o.cruzamento().sTrilho() - o.zonas()[k], o.cruzamento().sTrilho() + o.zonas()[k]});
+				}
+			}
+			passagens.add(feita != null ? feita : new Passagem(o.cruzamento(), Tipo.CORTADA, o.asfalto(), o.zonaDaCortada()));
+		}
+		passagens.sort(Comparator.comparingDouble(p -> p.cruzamento().sTrilho()));
+
+		// 4. as estações finais (as regulares e as pontas das restrições), a soma da diferença e o envelope
+		TreeSet<Double> conjunto = new TreeSet<>();
+		for (double s : sReg) {
+			conjunto.add(s);
+		}
+		for (Restricao r : aceitas) {
+			conjunto.add(Math.max(0, Math.min(comprimento, r.s0())));
+			conjunto.add(Math.max(0, Math.min(comprimento, r.s1())));
+		}
+		double[] s = new double[conjunto.size()];
+		int k = 0;
+		for (double v : conjunto) {
+			s[k++] = v;
+		}
+		double[] nat = new double[s.length];
+		double[] h = new double[s.length];
+		for (int i = 0; i < s.length; i++) {
+			nat[i] = interpolar(sReg, natReg, s[i]);
+			h[i] = nat[i];
+		}
+		for (double[] soma : somas) {
+			double centro = interpolar(s, h, (soma[0] + soma[1]) / 2);
+			double dif = soma[2] - centro;
+			for (int i = 0; i < s.length; i++) {
+				double fora = Math.max(0, Math.max(soma[0] - s[i], s[i] - soma[1]));
+				h[i] += dif * (1 - Greide.suave(fora / soma[3]));
+			}
+		}
+		limitar(s, h, sub, aceitas);
+
+		// 5. as obras
+		List<TrechoDeObra> obras = obras(s, h, sReg, cru, comprimento, zonasDeCima, zonasDeNivel);
+		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens));
+	}
+
+	/** O valor desejado na ponta B, trazido para dentro do que a subida alcança a partir das restrições aceitas. */
+	private static double alcancavel(double desejado, double s0, double s1, List<Restricao> aceitas, double sub) {
+		double lo = Double.NEGATIVE_INFINITY;
+		double hi = Double.POSITIVE_INFINITY;
+		Restricao aqui = new Restricao(s0, s1, 0, 0);
+		for (Restricao r : aceitas) {
+			double d = dist(aqui, r);
+			lo = Math.max(lo, r.lo() - sub * d);
+			hi = Math.min(hi, r.hi() + sub * d);
+		}
+		return Math.max(lo, Math.min(hi, desejado));
+	}
+
+	/** O natural: a mediana das 7 em volta e a média com peso no meio em ±JANELA, com o espelho nas pontas. */
+	static double[] natural(double[] cru) {
+		int n = cru.length - 1;
+		int borda = MEIA_MEDIANA + JANELA;
+		double[] estendido = new double[n + 1 + 2 * borda];
+		System.arraycopy(cru, 0, estendido, borda, n + 1);
+		for (int j = 1; j <= borda; j++) {
+			estendido[borda - j] = 2 * cru[0] - cru[Math.min(n, j)];
+			estendido[borda + n + j] = 2 * cru[n] - cru[n - Math.min(n, j)];
+		}
+		double[] mediana = new double[n + 1 + 2 * JANELA];
+		double[] janela = new double[2 * MEIA_MEDIANA + 1];
+		for (int i = -JANELA; i <= n + JANELA; i++) {
+			for (int j = -MEIA_MEDIANA; j <= MEIA_MEDIANA; j++) {
+				janela[j + MEIA_MEDIANA] = estendido[i + j + borda];
+			}
+			Arrays.sort(janela);
+			mediana[i + JANELA] = janela[MEIA_MEDIANA];
+		}
+		double[] h = new double[n + 1];
+		for (int i = 0; i <= n; i++) {
+			double soma = 0;
+			double pesos = 0;
+			for (int j = -JANELA; j <= JANELA; j++) {
+				double peso = 1 - Math.abs(j) / (JANELA + 1.0);
+				soma += peso * mediana[i + j + JANELA];
+				pesos += peso;
+			}
+			h[i] = soma / pesos;
+		}
+		return h;
+	}
+
+	/** As opções de um cruzamento com rodovia, na ordem de tentar, e o que precisa para cada uma. */
+	private record Opcoes(Cruzamento cruzamento, List<Tipo> tipos, List<Restricao> restricoes, double[] zonas, double ajuste, double asfalto,
+			double zonaDaCortada) {
+	}
+
+	/** O tipo pela regra da cancela (critica 2.4): os números de Δ, θ, a rampa e a ponte. */
+	private Opcoes opcoes(Cruzamento c, double[] sReg, double[] natReg, double comprimento) {
+		Trecho r = c.outro();
+		double sR = c.sOutro();
+		double a = this.greide.altura(r, sR);
+		double topo = degrau(a);
+		double nat = interpolar(sReg, natReg, c.sTrilho());
+		double delta = nat - topo;
+		double teta = Math.max(1e-3, c.teta());
+		double sen = StrictMath.sin(StrictMath.toRadians(teta));
+		double cot = StrictMath.cos(StrictMath.toRadians(teta)) / sen;
+		double borda = r.via().borda;
+		double rampa = Math.abs(this.alturaNaRodovia(r, sR + borda * cot) - this.alturaNaRodovia(r, sR - borda * cot));
+		boolean ponteAqui = this.ponte(r, sR);
+		boolean pontes = ponteAqui && this.ponte(r, sR + Ferrovias.MEIA_LARGURA / sen) && this.ponte(r, sR - Ferrovias.MEIA_LARGURA / sen);
+		double largura = Ferrovias.MEIA_LARGURA / sen + (borda + 1) * Math.abs(cot);
+		double maximo = Double.NEGATIVE_INFINITY;
+		double minimo = Double.POSITIVE_INFINITY;
+		for (double u = -largura; u <= largura + 1e-9; u += 2) {
+			double au = this.alturaNaRodovia(r, sR + u);
+			maximo = Math.max(maximo, degrau(au));
+			minimo = Math.min(minimo, au);
+		}
+		double sT = c.sTrilho();
+		double absCot = Math.abs(cot);
+		List<Tipo> tipos = new ArrayList<>();
+		List<Restricao> restricoes = new ArrayList<>();
+		List<Double> zonas = new ArrayList<>();
+		List<Double> ajustes = new ArrayList<>();
+		if (pontes) {
+			double hi = Math.floor(minimo) - VAO_POR_BAIXO;
+			double ajuste = Math.max(0, nat - hi);
+			double zona = (borda + 2) / sen + Ferrovias.MEIA_LARGURA * absCot;
+			if (ajuste <= AJUSTE_MAXIMO) {
+				tipos.add(Tipo.POR_BAIXO);
+				restricoes.add(new Restricao(Math.max(0, sT - zona), Math.min(comprimento, sT + zona), Double.NEGATIVE_INFINITY, hi));
+				zonas.add(zona);
+				ajustes.add(ajuste);
+			}
+		}
+		if (!ponteAqui && teta >= ANGULO_NIVEL && rampa <= RAMPA_MAXIMA && delta >= DELTA_DE && delta <= DELTA_ATE) {
+			tipos.add(Tipo.NIVEL);
+			restricoes.add(new Restricao(sT, sT, topo, topo));
+			zonas.add((borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot + 2);
+			ajustes.add(Math.abs(delta));
+		}
+		double lo = maximo + VAO_POR_CIMA;
+		double ajusteCima = Math.max(0, lo - nat);
+		if (teta >= ANGULO_CIMA && ajusteCima <= AJUSTE_MAXIMO) {
+			double zona = (borda + 1) / sen + Ferrovias.MEIA_LARGURA * absCot;
+			tipos.add(Tipo.POR_CIMA);
+			restricoes.add(new Restricao(Math.max(0, sT - zona), Math.min(comprimento, sT + zona), lo, Double.POSITIVE_INFINITY));
+			zonas.add(zona);
+			ajustes.add(ajusteCima);
+		}
+		double[] z = new double[zonas.size()];
+		for (int i = 0; i < z.length; i++) {
+			z[i] = zonas.get(i);
+		}
+		double ajuste = ajustes.isEmpty() ? Double.MAX_VALUE : ajustes.get(0);
+		return new Opcoes(c, tipos, restricoes, z, ajuste, topo, (borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot);
+	}
+
+	/** A zona da passagem cortada por outro trilho: a largura dele mais a berma, de cada lado. */
+	private static double zonaDaCortada(Cruzamento c) {
+		double sen = Math.max(0.05, StrictMath.sin(StrictMath.toRadians(c.teta())));
+		return (Ferrovias.MEIA_LARGURA + 8) / sen;
+	}
+
+	/** O asfalto (o greide) na estação da rodovia, presa entre as pontas. */
+	private double alturaNaRodovia(Trecho r, double s) {
+		return this.greide.altura(r, Math.max(0, Math.min(r.comprimento(), s)));
+	}
+
+	/** A rodovia está em ponte na estação (o vão entre o chão cru e o asfalto passa do VAO_DA_PONTE da Estrada)? */
+	private boolean ponte(Trecho r, double s) {
+		double e = Math.max(0, Math.min(r.comprimento(), s));
+		return this.greide.altura(r, e) - this.greide.chaoNoMeio(r, e) - 1 > Estrada.VAO_DA_PONTE;
+	}
+
+	/**
+	 * Os cruzamentos do trilho com as rodovias e com os outros trilhos (só os de prioridade maior: o de menor prioridade
+	 * fica CORTADA; a mãe e o filho na agulha não contam), pela estação no trilho. Só geometria: o trilho em pedaços de
+	 * 1.024 blocos, as rodovias perto de cada pedaço (pela semente, sem repetir) e Ferrovias.cortes.
+	 */
+	public List<Cruzamento> cruzamentos(Trilho t) {
+		Trecho tr = t.trecho();
+		Map<Long, Trecho> rodovias = new TreeMap<>();
+		Map<Long, Trilho> outros = new TreeMap<>();
+		double comprimento = tr.comprimento();
+		for (double s0 = 0; s0 < comprimento; s0 += 1024) {
+			double[] cx = caixa(tr, s0, Math.min(comprimento, s0 + 1024));
+			int x0 = (int) Math.floor(cx[0]);
+			int z0 = (int) Math.floor(cx[1]);
+			int x1 = (int) Math.ceil(cx[2]);
+			int z1 = (int) Math.ceil(cx[3]);
+			for (Trecho r : this.rodovias.perto(x0, z0, x1, z1, 8)) {
+				if (!r.rua() && !r.ferrovia()) {
+					rodovias.putIfAbsent(r.semente(), r);
+				}
+			}
+			for (Trilho o : this.trilhos.perto(x0, z0, x1, z1, 8)) {
+				if (o.semente() != t.semente() && o.papel() != Papel.PATIO && Desenho.PRIORIDADE.compare(o, t) < 0) {
+					outros.putIfAbsent(o.semente(), o);
+				}
+			}
+		}
+		List<Cruzamento> saida = new ArrayList<>();
+		for (Trecho r : rodovias.values()) {
+			for (double[] c : Ferrovias.cortes(tr, r)) {
+				saida.add(new Cruzamento(r, false, c[0], c[1], c[2], c[3], c[4]));
+			}
+		}
+		for (Trilho o : outros.values()) {
+			for (double[] c : Ferrovias.cortes(tr, o.trecho())) {
+				boolean naAgulha = t.mae() != null && t.mae().semente() == o.semente() && c[0] < SEGUE_A_MAE + 64;
+				if (!naAgulha) {
+					saida.add(new Cruzamento(o.trecho(), true, c[0], c[1], c[2], c[3], c[4]));
+				}
+			}
+		}
+		saida.sort(Comparator.comparingDouble(Cruzamento::sTrilho));
+		return saida;
+	}
+
+	/** A caixa {x0, z0, x1, z1} dos pontos do trecho entre as estações s0 e s1. */
+	private static double[] caixa(Trecho t, double s0, double s1) {
+		double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+		for (int i = 0; i < t.xs().length; i++) {
+			boolean dentro = t.s()[i] >= s0 && t.s()[i] <= s1 || i + 1 < t.xs().length && t.s()[i] < s0 && t.s()[i + 1] > s0;
+			if (dentro) {
+				c[0] = Math.min(c[0], t.xs()[i]);
+				c[1] = Math.min(c[1], t.zs()[i]);
+				c[2] = Math.max(c[2], t.xs()[i]);
+				c[3] = Math.max(c[3], t.zs()[i]);
+			}
+		}
+		double[] p = Povoados.pontoNaEstacao(t, s1);
+		c[0] = Math.min(c[0], p[0]);
+		c[1] = Math.min(c[1], p[1]);
+		c[2] = Math.max(c[2], p[0]);
+		c[3] = Math.max(c[3], p[1]);
+		return c;
+	}
+
+	// =================================================================================== as restrições
+	/** A distância entre os intervalos de estação de a e b (0 se se tocam). */
+	static double dist(Restricao a, Restricao b) {
+		return Math.max(0, Math.max(a.s0() - b.s1(), b.s0() - a.s1()));
+	}
+
+	/**
+	 * A restrição c cabe com todas as aceitas? O teste aos pares é exato: uma restrição de subida com faixas por
+	 * intervalo tem solução se e só se cada par tem (juiz.md seção 7).
+	 */
+	static boolean compativel(Restricao c, List<Restricao> aceitas, double sub) {
+		if (c.lo() > c.hi()) {
+			return false;
+		}
+		for (Restricao j : aceitas) {
+			double d = dist(c, j);
+			if (c.lo() - sub * d > j.hi() + 1e-9 || j.lo() - sub * d > c.hi() + 1e-9) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * O envelope: as bordas lo* e hi* de cada estação (as restrições espalhadas pela subida), e uma ida e uma volta de
+	 * "no máximo a subida desde o vizinho", com o espaço de cada intervalo. As bordas já respeitam a subida, então a ida
+	 * deixa cada passo certo para trás e a volta fecha cada par vizinho sem sair das bordas.
+	 */
+	static void limitar(double[] s, double[] h, double sub, List<Restricao> aceitas) {
+		int n = h.length;
+		double[] lo = new double[n];
+		double[] hi = new double[n];
+		for (int i = 0; i < n; i++) {
+			lo[i] = Double.NEGATIVE_INFINITY;
+			hi[i] = Double.POSITIVE_INFINITY;
+			Restricao aqui = new Restricao(s[i], s[i], 0, 0);
+			for (Restricao r : aceitas) {
+				double d = dist(aqui, r);
+				lo[i] = Math.max(lo[i], r.lo() - sub * d);
+				hi[i] = Math.min(hi[i], r.hi() + sub * d);
+			}
+		}
+		for (int i = 0; i < n; i++) {
+			if (i > 0) {
+				double degrau = sub * (s[i] - s[i - 1]);
+				h[i] = Math.max(h[i - 1] - degrau, Math.min(h[i - 1] + degrau, h[i]));
+			}
+			h[i] = Math.max(lo[i], Math.min(hi[i], h[i]));
+		}
+		for (int i = n - 2; i >= 0; i--) {
+			double degrau = sub * (s[i + 1] - s[i]);
+			h[i] = Math.max(h[i + 1] - degrau, Math.min(h[i + 1] + degrau, h[i]));
+			h[i] = Math.max(lo[i], Math.min(hi[i], h[i]));
+		}
+	}
+
+	// ========================================================================================= as obras
+	/**
+	 * As obras ao longo do trilho, pelo chão cru das estações regulares: TÚNEL, VIADUTO e LEITO (seção 5 do comentário
+	 * da classe), cobrindo de 0 ao comprimento sem buraco.
+	 */
+	private static List<TrechoDeObra> obras(double[] s, double[] h, double[] sReg, double[] cru, double comprimento, List<double[]> zonasDeCima,
+			List<double[]> zonasDeNivel) {
+		int n = sReg.length - 1;
+		double[] corte = new double[n + 1];
+		double[] aterro = new double[n + 1];
+		for (int i = 0; i <= n; i++) {
+			double hi = interpolar(s, h, sReg[i]);
+			corte[i] = cru[i] - hi;
+			aterro[i] = hi - cru[i];
+		}
+		List<double[]> tuneis = new ArrayList<>();
+		for (int i = 0; i <= n; i++) {
+			if (corte[i] <= CORTE_MAXIMO) {
+				continue;
+			}
+			int j = i;
+			while (j + 1 <= n && corte[j + 1] > CORTE_MAXIMO) {
+				j++;
+			}
+			if (j > i) {
+				double de = i > 0 ? boca(sReg[i - 1], corte[i - 1], sReg[i], corte[i]) : sReg[i];
+				double ate = j < n ? boca(sReg[j], corte[j], sReg[j + 1], corte[j + 1]) : sReg[j];
+				tuneis.add(new double[] {de, ate});
+			}
+			i = j;
+		}
+		List<double[]> viadutos = new ArrayList<>(zonasDeCima);
+		for (int i = 0; i <= n; i++) {
+			if (aterro[i] <= ATERRO_MAXIMO) {
+				continue;
+			}
+			int j = i;
+			while (j + 1 <= n && aterro[j + 1] > ATERRO_MAXIMO) {
+				j++;
+			}
+			int de = i > 0 && aterro[i - 1] > ATERRO_DA_BORDA ? i - 1 : i;
+			int ate = j < n && aterro[j + 1] > ATERRO_DA_BORDA ? j + 1 : j;
+			viadutos.add(new double[] {sReg[de], sReg[ate]});
+			i = j;
+		}
+		// as fronteiras, e cada pedaço entre duas com a obra de maior prioridade: NIVEL (leito) > POR_CIMA > TÚNEL > VIADUTO > LEITO
+		TreeSet<Double> cortes = new TreeSet<>();
+		cortes.add(0.0);
+		cortes.add(comprimento);
+		for (List<double[]> lista : List.of(tuneis, viadutos, zonasDeNivel)) {
+			for (double[] z : lista) {
+				cortes.add(Math.max(0, Math.min(comprimento, z[0])));
+				cortes.add(Math.max(0, Math.min(comprimento, z[1])));
+			}
+		}
+		List<TrechoDeObra> saida = new ArrayList<>();
+		Double antes = null;
+		for (double c : cortes) {
+			if (antes != null && c > antes) {
+				double meio = (antes + c) / 2;
+				Obra o = dentro(zonasDeNivel, meio) ? Obra.LEITO
+						: dentro(zonasDeCima, meio) ? Obra.VIADUTO : dentro(tuneis, meio) ? Obra.TUNEL : dentro(viadutos, meio) ? Obra.VIADUTO : Obra.LEITO;
+				if (!saida.isEmpty() && saida.get(saida.size() - 1).obra() == o) {
+					TrechoDeObra ultimo = saida.remove(saida.size() - 1);
+					saida.add(new TrechoDeObra(ultimo.s0(), c, o));
+				} else {
+					saida.add(new TrechoDeObra(antes, c, o));
+				}
+			}
+			antes = c;
+		}
+		return saida;
+	}
+
+	/** Onde o corte vale CORTE_MAXIMO entre duas estações (a boca do túnel). */
+	private static double boca(double s0, double c0, double s1, double c1) {
+		if (Math.abs(c1 - c0) < 1e-9) {
+			return (s0 + s1) / 2;
+		}
+		double u = (CORTE_MAXIMO - c0) / (c1 - c0);
+		return s0 + (s1 - s0) * Math.max(0, Math.min(1, u));
+	}
+
+	private static boolean dentro(List<double[]> zonas, double s) {
+		for (double[] z : zonas) {
+			if (s >= z[0] && s <= z[1]) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O valor em 'estacao' pela tabela (s, v), em linha reta entre as estações; preso nas pontas. */
+	static double interpolar(double[] s, double[] v, double estacao) {
+		int n = s.length;
+		if (estacao <= s[0]) {
+			return v[0];
+		}
+		if (estacao >= s[n - 1]) {
+			return v[n - 1];
+		}
+		int i = Arrays.binarySearch(s, estacao);
+		if (i >= 0) {
+			return v[i];
+		}
+		i = -i - 2;
+		double u = (estacao - s[i]) / (s[i + 1] - s[i]);
+		return v[i] + (v[i + 1] - v[i]) * u;
+	}
+}
