@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 06/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -87,6 +87,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m3c2-retoques.txt | quatro fotos do M3c2 refeitas num mundo novo: a quadra coberta na altura dos olhos, uma conveniência (indo antes para perto dela com `/dd ir`), o galpão de frente e o shopping por dentro |
 | m3d-loot.txt | o M3d: o sorteio de todas as tabelas (2.000 vezes cada) e a contagem dos guardados em volta da vila e da metrópole; em cada tipo de prédio, o guardado mais baixo visto de perto e aberto (a tela do baú com o loot), com a visão noturna |
 | m4a-carros.txt | o M4a, no mundo teste_m4b (a vila e a metrópole por coordenada): a contagem dos carros em volta da vila e da metrópole e cada carro de perto: o engarrafamento, os quatro tipos, o capotado, a porta e o porta-malas abertos, os aros, o sem rodas, o batido, o da subida, a rua, o posto, a avenida, a rua da metrópole e o estacionamento |
+| m4a-ruas.txt | o ajuste do M4a, as ruas, num mundo NOVO (teste_m4c: o mobiliário só nasce no chunk gerado depois do mod; a vila e a metrópole do m4a-carros, por coordenada): a contagem do mobiliário em volta da metrópole e da vila; um cruzamento com semáforo de cima e de lado; o semáforo com braço, o torto, o amassado, o caído e o só estrutura; a faixa de pedestre; a PARE, e a PARE com a palavra ao lado (`/dd comparar_pare`); a de pedestres; dois abrigos de ônibus; a PARE onde a rodovia acaba na metrópole; a placa de ônibus da vila e a de atenção na rodovia |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -208,6 +209,23 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     capotado, fila, batido, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro, inclinado, laje.
     VISTA: frente, tras, esquerda, direita, diagonal, diagonal_direita, diagonal_tras, cima e aberta (do
     lado da porta aberta; por trás, se é o porta-malas). Procura a até 400 blocos; das rodovias, a até 6 km.
+- Os comandos do mobiliário das ruas (desde o ajuste do M4a, em ComandosRuas; ver [[08-cidades-e-estradas]]):
+  - `/dd mobiliario RAIO NOME`: o mobiliário a até RAIO blocos, pela conta (sem gerar terreno), em
+    `saida/NOME/mobiliario.json`: quantas peças de cada tipo (semáforo, cruzamento, faixa, pare,
+    pedestre, atencao, ponto_metropole, ponto_vila), como está cada uma (por estado), quantos blocos
+    planejados, quantas colunas pintadas e se a PARE vai com a palavra. A conta acha também o que ainda
+    não foi construído (o mobiliário só nasce no chunk gerado depois do mod);
+  - `/dd ir_rua TIPO INDICE VISTA DIST ALT`: a câmera a DIST blocos da peça de número INDICE (da mais
+    perto à mais longe) do TIPO, ALT blocos acima do pé dela, olhando para ela. TIPO: semaforo,
+    semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado), semaforo_amassado,
+    semaforo_estrutura, semaforo_braco, cruzamento (o meio de um cruzamento com semáforo), faixa, pare,
+    pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole e ponto_vila. VISTA: frente (a
+    placa e o semáforo olham para quem chega; o abrigo, para a rua; a faixa, para fora do cruzamento),
+    tras, esquerda, direita, diagonal, diagonal_esquerda e cima. Procura a até 1.500 blocos e, se não
+    achar o bastante, a até 4.000;
+  - `/dd comparar_pare INDICE`: ao lado da PARE inteira de número INDICE, 2 blocos mais perto do
+    cruzamento, põe a PARE com a palavra (placa_pare_escrita) e leva a câmera para a frente das duas: a
+    foto para o dono escolher. ⚠ Escreve no mundo de teste.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a
