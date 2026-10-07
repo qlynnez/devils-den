@@ -125,7 +125,7 @@ Ao fim de cada marco: os documentos de arquitetura do que foi feito, a memória 
     comum: ver a correção do dono no M1d.)
   - **Deserto Queimado:** areia queimada, dunas baixas.
   - **Terras Vulcânicas:** basalto, pedra-negra, magma e lava.
-  - **Leito Seco:** antigo fundo de mar, com cascalho e argila; são as "praias de cascalho".
+  - **Leito Seco:** antigo fundo de mar, com cascalho (a argila saiu em 07/10/2026, a pedido do dono); são as "praias de cascalho".
   - **Floresta Morta:** as árvores mortas.
   - Cada um com a própria cor de neblina e de céu.
 - **Blocos:**

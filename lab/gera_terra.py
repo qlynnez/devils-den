@@ -176,10 +176,10 @@ def regra_de_superficie(vanilla):
             se(CAMADA, bloco("minecraft:basalt", {"axis": "y"})),
             se(FUNDO, bloco("minecraft:blackstone")))),
         # ⛑ 03/10/2026 — de cascalho, o leito seco nao se distinguia do ermo (tudo cinza). Fundo de
-        # mar que secou e' lama ressecada (packed_mud), com manchas de cascalho, argila e areia.
+        # mar que secou e' lama ressecada (packed_mud), com manchas de cascalho e areia.
+        # ⚑ 07/10/2026 (pedido do dono) — sem argila: as manchas cinza-azuladas "quebram a paleta de cores".
         se(bioma("leito_seco"), seq(
             se(TOPO, seq(
-                se(ruido("minecraft:patch", 0.4), bloco("minecraft:clay")),
                 se(ruido("minecraft:surface", 0.35), bloco("minecraft:gravel")),
                 se(ruido("minecraft:surface", -INF, -0.5), bloco("minecraft:sand")),
                 bloco("minecraft:packed_mud"))),

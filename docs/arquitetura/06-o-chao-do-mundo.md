@@ -66,7 +66,7 @@ de obsidiana com fogo dentro deu 0 blocos de portal. O pedido do dono está em
 
 | bioma | o chão (topo) | céu / neblina | extra | área (33×33 km, M1h) | pedido do dono |
 |---|---|---|---|---|---|
-| Leito Seco | lama seca 66%, cascalho 19%, argila 6%, areia 4% | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis sem minério | 41,6% | 40% |
+| Leito Seco | lama seca, cascalho e areia (medido no M1h, com a argila: lama seca 66%, cascalho 19%, argila 6%, areia 4%). ⚑ Sem argila desde 07/10/2026, a pedido do dono ("quebram a paleta de cores"): as manchas dela viraram lama seca, cascalho ou areia, pelo ruído; as porcentagens novas, a medir | bege | ravinas (5× as do jogo), crateras 1/18, espinhos de rocha 1/14, fósseis sem minério | 41,6% | 40% |
 | Deserto Queimado | areia queimada sobre arenito | alaranjado | arbustos mortos | 20,2% | 20% |
 | Ermo de Pedra | pedra 47%, rocha destruída 32%, cascalho 12%, pedregulho 7% (M1g) | cinza pálido | árvores mortas raras, lagos de lava 1/200 chunks, magma radioativo 1/700 | 18,8% | 20% |
 | Floresta Morta | terra grossa, terra com raízes, cascalho | cinza-esverdeado | árvores mortas (2 a 6 por chunk); poças de água contaminada 1/100 e radioativa 1/200 | 14,3% | 15% |
