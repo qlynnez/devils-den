@@ -1,0 +1,99 @@
+# M4A1a, a ferrovia no jogo pela primeira vez (proposta do agente, 07/10/2026): o mapa da malha (com os pátios), a
+# contagem e o perfil pela conta, e as fotos de cada caso (o pátio, a reta, a diagonal, a curva, as passagens de nível
+# com a cancela, por cima, por baixo, cortada, o túnel, o viaduto, a treliça, o vão caído, a boca entulhada, o ramal, o
+# para-choque e o pedaço arrancado) e a vitrine da cancela (a lança em vários ângulos). Mundo NOVO (teste_m4h): o
+# trilho só nasce em chunk novo. Parte da metrópole das rodadas m4a; o ir procura a até 6.000 blocos.
+mundo teste_m4h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd povoados 16000 32 m4a1a_malha
+comando dd ferrovia contar 4096 m4a1a_contagem
+comando dd ferrovia perfil 6000 m4a1a_perfil
+comando dd ferrovia ir patio 0 diagonal 50 30
+sincronizar 5000
+esperar 400
+foto m4a1a_patio
+comando dd ferrovia ir patio 0 ao_longo 30 12
+sincronizar 3000
+esperar 300
+foto m4a1a_patio_garganta
+comando dd ferrovia ir reta 0 ao_longo 14 4
+sincronizar 4000
+esperar 300
+foto m4a1a_reta
+comando dd ferrovia ir diagonal 0 ao_longo 14 4
+sincronizar 4000
+esperar 300
+foto m4a1a_diagonal
+comando dd ferrovia ir curva 0 cima 0 35
+sincronizar 4000
+esperar 300
+foto m4a1a_curva
+comando dd ferrovia ir passagem 0 diagonal 16 7
+sincronizar 4000
+esperar 400
+foto m4a1a_passagem
+comando dd ferrovia ir passagem 0 lado 10 3
+sincronizar 2000
+esperar 300
+foto m4a1a_passagem_cancela
+comando dd ferrovia ir passagem 1 diagonal 16 7
+sincronizar 4000
+esperar 300
+foto m4a1a_passagem_b
+comando dd ferrovia ir por_cima 0 lado 26 6
+sincronizar 4000
+esperar 300
+foto m4a1a_por_cima
+comando dd ferrovia ir por_baixo 0 lado 18 4
+sincronizar 4000
+esperar 300
+foto m4a1a_por_baixo
+comando dd ferrovia ir cortada 0 diagonal 16 7
+sincronizar 4000
+esperar 300
+foto m4a1a_cortada
+comando dd ferrovia ir tunel 0 contra 16 4
+sincronizar 4000
+esperar 300
+foto m4a1a_tunel
+comando dd ferrovia ir viaduto 0 lado 34 8
+sincronizar 4000
+esperar 300
+foto m4a1a_viaduto
+comando dd ferrovia ir trelica 0 lado 26 6
+sincronizar 4000
+esperar 300
+foto m4a1a_trelica
+comando dd ferrovia ir vao_caido 0 lado 28 8
+sincronizar 4000
+esperar 300
+foto m4a1a_vao_caido
+comando dd ferrovia ir boca_entulhada 0 contra 10 3
+sincronizar 4000
+esperar 300
+foto m4a1a_boca_entulhada
+comando dd ferrovia ir ramal 0 cima 0 45
+sincronizar 4000
+esperar 300
+foto m4a1a_ramal
+comando dd ferrovia ir para_choque 0 contra 8 3
+sincronizar 4000
+esperar 300
+foto m4a1a_para_choque
+comando dd ferrovia ir arrancado 0 ao_longo 12 3
+sincronizar 4000
+esperar 300
+foto m4a1a_arrancado
+comando dd ir 2000 2000 140 0 0
+sincronizar 3000
+comando dd cancela vitrine
+sincronizar 2000
+esperar 300
+foto m4a1a_cancela_vitrine
+sair
