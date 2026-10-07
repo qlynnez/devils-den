@@ -101,6 +101,7 @@ public final class MapaPovoados {
 		Ferrovias ferrovias = Rodovias.de(level).ferrovias();
 		List<Ferrovias.Trilho> trilhos = ferrovias.trilhosPerto(x0, z0, x1, z1, 0);
 		Map<String, Object> malha;
+		Map<String, Object> aeroportos;
 
 		// o fundo: os biomas, apagados
 		BiomeSource biomas = level.getChunkSource().getGenerator().getBiomeSource();
@@ -144,6 +145,8 @@ public final class MapaPovoados {
 			}
 			// os trilhos por cima das rodovias e debaixo dos povoados
 			malha = MalhaFerroviaria.desenhar(g, ferrovias, trilhos, nos, x0, z0, x1, z1, passo);
+			// os aeroportos (M4A1d), só pelo sítio: a cerca, a pista e o acesso
+			aeroportos = AeroportosNoMapa.desenhar(g, Rodovias.de(level).aeroportos().aeroportos(), nos, x0, z0, x1, z1, passo);
 			for (Povoado r : ruinas) {
 				circulo(g, r, x0, z0, passo, RUINA, 1.5);
 				marcar(ocupado, lado, (r.x() - x0) / (double) passo, (r.z() - z0) / (double) passo, r.raio() / (double) passo);
@@ -180,7 +183,9 @@ public final class MapaPovoados {
 				String.format("  maior vazio: %.0f", maior),
 				String.format("ferrovia: %.1f km de linha, %.1f de ramal", (Double) malha.get("linha_km"), (Double) malha.get("ramal_km")),
 				String.format("pátios: %d (%d de %d metrópoles)", (Integer) malha.get("patios"), (Integer) malha.get("metropoles_com_patio"),
-						(Integer) malha.get("metropoles")));
+						(Integer) malha.get("metropoles")),
+				String.format("aeroportos: %d (%d metrópoles grandes)", (Integer) aeroportos.get("aeroportos"),
+						(Integer) aeroportos.get("metropoles_grandes")));
 		desenharLegenda(img, lado, legenda);
 
 		Map<String, Object> json = new LinkedHashMap<>();
@@ -194,6 +199,7 @@ public final class MapaPovoados {
 				Math.round(100 * vilas / km2 * 10) / 10.0, "ruinas", Math.round(100 * ruinas.size() / km2 * 10) / 10.0));
 		json.put("rodovias_km", Math.round(metrosDeEstrada / 100) / 10.0);
 		json.put("ferrovia", malha);
+		json.put("aeroportos", aeroportos);
 		json.put("distancia_ate_algo_blocos", Map.of("media", Math.round(media), "p95", Math.round(p95), "maior", Math.round(maior)));
 		List<Map<String, Object>> lista = new ArrayList<>();
 		for (Povoado n : nos) {

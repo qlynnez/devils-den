@@ -114,8 +114,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		int x0 = chunk.getMinBlockX();
 		int z0 = chunk.getMinBlockZ();
 		Rodovias rodovias = Rodovias.de(level.getLevel());
-		// na metrópole, antes de tudo, o chão aplainado (M3c3)
+		// na metrópole, antes de tudo, o chão aplainado (M3c3); no aeroporto (M4A1d), o chão em H, o pavimento e as crateras
 		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
+		fez = ChaoDoAeroporto.aplainar(level, x0, z0, rodovias) || fez;
 		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
 		Coluna[] colunas = trechos.isEmpty() ? null : colunas(rodovias, trechos, x0, z0);
 		if (colunas != null) {
@@ -133,6 +134,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			postes(level, rodovias, x0, z0, trechos, colunas);
 		}
 		fez |= trilhos;
+		// a cerca e a mobília do aeroporto (M4A1d): depois das ruas (o limparAcima delas não as apaga), antes dos prédios
+		fez = ChaoDoAeroporto.mobiliar(level, x0, z0, rodovias) || fez;
 		// depois das estradas, os prédios das vilas e das ruínas, o mobiliário das ruas e o que os outros mods pediram (os carros)
 		fez = Construcao.construir(level, x0, z0, rodovias) || fez;
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).

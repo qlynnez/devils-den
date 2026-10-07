@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela, IrNoMetro), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -139,11 +139,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   - `povoados.png`: os biomas apagados, as rodovias em preto, as metrópoles em vermelho, as vilas
     em laranja e as ruínas em branco, com a legenda; desde o M4A1a, também a malha ferroviária
     (MalhaFerroviaria): as linhas em vinho, os ramais em ocre tracejado, os pátios (um por metrópole com trem,
-    com o tronco de onde as linhas saem) em lilás;
+    com o tronco de onde as linhas saem) em lilás; desde o M4A1d, os aeroportos (AeroportosNoMapa, só pelo sítio, sem
+    medir o chão): a cerca em azul-claro, a pista em branco e o acesso tracejado até a cidade;
   - `povoados.json`: quantos de cada (e por 100 km²), os km de rodovia e a distância de cada ponto
     até a coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio; e, em
     `ferrovia`, os km de linha, de ramal e de pátio, os pátios, as metrópoles com pátio e as vilas com
-    ramal e "ao lado" ([[10-a-ferrovia]]).
+    ramal e "ao lado" ([[10-a-ferrovia]]); em `aeroportos`, quantos (regionais e internacionais), as metrópoles grandes e
+    os motivos dos candidatos a sítio recusados ([[12-os-aeroportos]]).
 - `/dd ir_estrada ALVO VISTA DISTANCIA ALTURA PITCH`: põe a câmera na rodovia mais perto que sirva
   ao ALVO:
   - `qualquer`, `ponte`, `corte`, `aterro`, `destruida`, `coberta`, ou o nome de um bioma
@@ -307,6 +309,21 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     asfalto, as estações), as estações por tipo, os acessos (avenida ou praça, a cobertura, o totem, os entulhados) e o
     estrago; o total; os blocos que o plano põe, por material (PlanoDoMetro, chunk a chunk), e o custo (o tempo das
     plantas, as medidas do chão antes e depois, o tempo do plano por chunk).
+- Os comandos dos aeroportos (desde o M4A1d, em IrNoAeroporto; ver [[12-os-aeroportos]]):
+  - `/dd aeroporto ir TIPO INDICE VISTA DIST ALT`: voa até o INDICE-ésimo lugar mais perto do TIPO (nos aeroportos a até
+    4.000 blocos e, se não acha, a até 16.000) e põe a câmera a DIST blocos dele, ALT acima de H (o pavimento), olhando
+    para ele. TIPO: pista (o meio), cabeceira (os números; as duas pontas), saida (a marca de espera), taxiway, patio,
+    terminal, torre, hangar, carga, bombeiros, tanques, estacionamento, portao, acesso (80 blocos fora da porta), cerca (o
+    meio do fundo), cratera, biruta, aproximacao (as luzes de aproximação), luz (de borda) e equipamento (a carreta e a
+    escada de embarque). VISTA, pela pista: ao_longo (de trás, ao longo dela), contra, lado (do lado da cidade),
+    outro_lado, diagonal e cima. Diz a classe, o centro, H, o comprimento da pista e os números;
+  - `/dd aeroporto contar RAIO NOME`: os aeroportos a até RAIO blocos (até 16.000), pela conta (sem gerar terreno), em
+    `saida/NOME/aeroporto_contagem.json`: o sítio (a folga até a cidade, o rumo, os candidatos recusados), H e o desvio do
+    chão cru do gerador até ele (numa grade de 32: a média, o p90, o p99 e o maior), a pista e os números, a taxiway, os
+    prédios, as explosões, as crateras por tipo, a mobília por estado, a superfície de cada coluna da cerca (o material, a
+    tinta, o rachado e o buraco), os lugares de avião, os motivos dos candidatos recusados no jogo todo e o custo (as
+    medidas do chão antes e depois, e o tempo). Rodado logo depois de criar o mundo perto de uma metrópole com aeroporto,
+    mede a primeira visita.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

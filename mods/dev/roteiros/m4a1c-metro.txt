@@ -1,0 +1,84 @@
+# M4A1c, o metrô no jogo pela primeira vez (proposta do agente, 07/10/2026): a contagem pela conta (com o custo da primeira
+# visita) e as fotos de cada caso (o acesso na avenida e na praça, a escada de dentro, a plataforma da rasa, o mezanino, a
+# ilha da funda, a baldeação, a vala, o tubo, o desabamento, o monte, o afundamento na pista, o trilho arrancado, a ponta
+# caída e o para-choque do fim). Mundo NOVO (teste_m4i, o mesmo da rodada dos aeroportos): o metrô só nasce em chunk novo.
+# Debaixo da terra não há luz (não há energia): a visão noturna é só para a câmera ver; o modo espectador deixa a câmera
+# dentro do vão sem cair. O ir procura nas metrópoles com metrô a até 3.000 blocos (depois 9.000 e 20.000).
+mundo teste_m4i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd metro contar 6000 m4a1c_contagem
+comando dd metro ir acesso 0 diagonal 14 6
+sincronizar 5000
+esperar 400
+foto m4a1c_acesso
+comando dd metro ir praca 0 diagonal 14 8
+sincronizar 4000
+esperar 300
+foto m4a1c_praca
+comando dd metro ir afundamento 0 diagonal 12 10
+sincronizar 5000
+esperar 400
+foto m4a1c_afundamento
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd metro ir escada 0 contra 1 1
+sincronizar 4000
+esperar 300
+foto m4a1c_escada
+comando dd metro ir plataforma 0 ao_longo 12 2
+sincronizar 4000
+esperar 300
+foto m4a1c_plataforma
+comando dd metro ir plataforma 1 diagonal 8 2
+sincronizar 4000
+esperar 300
+foto m4a1c_plataforma_b
+comando dd metro ir mezanino 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_mezanino
+comando dd metro ir ilha 0 ao_longo 12 2
+sincronizar 4000
+esperar 300
+foto m4a1c_ilha
+comando dd metro ir baldeacao 0 contra 6 2
+sincronizar 4000
+esperar 300
+foto m4a1c_baldeacao
+comando dd metro ir tunel 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_tunel
+comando dd metro ir tubo 0 ao_longo 10 1
+sincronizar 4000
+esperar 300
+foto m4a1c_tubo
+comando dd metro ir desabamento 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_desabamento
+comando dd metro ir monte 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_monte
+comando dd metro ir arrancado 0 ao_longo 8 2
+sincronizar 4000
+esperar 300
+foto m4a1c_arrancado
+comando dd metro ir ponta_caida 0 contra 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_ponta_caida
+comando dd metro ir fim 0 contra 8 2
+sincronizar 4000
+esperar 300
+foto m4a1c_fim
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

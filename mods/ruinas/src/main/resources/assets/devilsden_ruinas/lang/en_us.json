@@ -1,4 +1,13 @@
 {
+  "block.devilsden_ruinas.placa_de_concreto": "Concrete Slab",
+  "block.devilsden_ruinas.pintura_branca": "White Runway Paint",
+  "block.devilsden_ruinas.pintura_amarela": "Yellow Runway Paint",
+  "block.devilsden_ruinas.faixa_amarela": "Concrete with Yellow Line",
+  "block.devilsden_ruinas.concreto_queimado": "Burnt Concrete",
+  "block.devilsden_ruinas.luz_de_pista": "Runway Light",
+  "block.devilsden_ruinas.biruta": "Windsock",
+  "block.devilsden_ruinas.carreta_de_bagagem": "Baggage Cart",
+  "block.devilsden_ruinas.escada_de_embarque": "Boarding Stairs",
   "block.devilsden_ruinas.asfalto": "Asphalt",
   "block.devilsden_ruinas.asfalto_rachado": "Cracked Asphalt",
   "block.devilsden_ruinas.asfalto_arenoso": "Sandy Asphalt",

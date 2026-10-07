@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "estado=inteira": {
+      "model": "devilsden_ruinas:block/luz_de_pista"
+    },
+    "estado=quebrada": {
+      "model": "devilsden_ruinas:block/luz_de_pista_quebrada"
+    }
+  }
+}

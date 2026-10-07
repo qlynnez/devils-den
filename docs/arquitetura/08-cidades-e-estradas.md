@@ -118,6 +118,9 @@ asfalto ali:
   obras e a passagem de nível com o mastro da cancela; [[10-a-ferrovia]]) → os postes (pulam o trilho e a cancela) →
   Construcao → Mobiliario → o METRÔ (desde o M4A1c: `ObrasDoMetro`, [[11-o-metro]]) → DEPOIS (os carros). O trilho nunca mexe na faixa de uma rodovia, a não ser na passagem dela;
   o mastro da cancela (a cancela, o sinal e a cruz) conta no `daEstrada`: o chão e o corte não o tratam como chão.
+  Desde o M4A1d (07/10/2026, [[12-os-aeroportos]]): o chão do aeroporto logo depois da Terraplenagem (o chão em H, o
+  pavimento, as pinturas, as dunas e as crateras) e a mobília dele (a cerca, os mastros, as luzes, as birutas, os
+  equipamentos) depois dos postes e antes da Construcao.
 
 ### O asfalto de cada bioma (Piso, tags piso_*)
 | bioma | asfalto | acostamento e talude | aterro | coberto por |
@@ -313,7 +316,9 @@ maior (conta pura, feita uma vez por metrópole e guardada):
   delas, até o centro, não é construído (Rodovias.faixaConstruida, que a Estrada e o mapa da planta
   consultam). As duas esquinas da rua do encontro ficam presas na altura da rodovia ali, e as
   outras se combinam com elas; o perfil da rodovia não depende da planta, e por isso o encontro não
-  tem degrau, gere-se primeiro o chunk que for.
+  tem degrau, gere-se primeiro o chunk que for. Desde o M4A1d, a metrópole com aeroporto recebe mais uma, o acesso do
+  aeroporto (a última da lista, `Rodovias.rodoviasDaCidade`, a mesma para a planta, a sinalização e as duas rodas da
+  calçada: [[12-os-aeroportos]]); as ruínas que cairiam no aeroporto não nascem.
 - **O chão aplainado** (Terraplenagem, em cada chunk antes das ruas e dos prédios): cada coluna vai
   para um bloco acima do asfalto combinado das quatro linhas da grade em volta (a altura de cada uma
   no ponto dela mais perto, com peso 1/d²), a altura do quintal dos lotes; corta o morro ou aterra o

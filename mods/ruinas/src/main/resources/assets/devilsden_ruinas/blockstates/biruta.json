@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "estado=inteira,facing=north": {
+      "model": "devilsden_ruinas:block/biruta_inteira"
+    },
+    "estado=rasgada,facing=north": {
+      "model": "devilsden_ruinas:block/biruta_rasgada"
+    },
+    "estado=sem_pano,facing=north": {
+      "model": "devilsden_ruinas:block/biruta_sem_pano"
+    },
+    "estado=inteira,facing=east": {
+      "model": "devilsden_ruinas:block/biruta_inteira",
+      "y": 90
+    },
+    "estado=rasgada,facing=east": {
+      "model": "devilsden_ruinas:block/biruta_rasgada",
+      "y": 90
+    },
+    "estado=sem_pano,facing=east": {
+      "model": "devilsden_ruinas:block/biruta_sem_pano",
+      "y": 90
+    },
+    "estado=inteira,facing=south": {
+      "model": "devilsden_ruinas:block/biruta_inteira",
+      "y": 180
+    },
+    "estado=rasgada,facing=south": {
+      "model": "devilsden_ruinas:block/biruta_rasgada",
+      "y": 180
+    },
+    "estado=sem_pano,facing=south": {
+      "model": "devilsden_ruinas:block/biruta_sem_pano",
+      "y": 180
+    },
+    "estado=inteira,facing=west": {
+      "model": "devilsden_ruinas:block/biruta_inteira",
+      "y": 270
+    },
+    "estado=rasgada,facing=west": {
+      "model": "devilsden_ruinas:block/biruta_rasgada",
+      "y": 270
+    },
+    "estado=sem_pano,facing=west": {
+      "model": "devilsden_ruinas:block/biruta_sem_pano",
+      "y": 270
+    }
+  }
+}

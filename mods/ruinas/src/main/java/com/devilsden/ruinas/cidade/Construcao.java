@@ -304,6 +304,7 @@ public final class Construcao {
 			case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
 			case BAU -> virado(Blocks.CHEST, rumo);
 			case BARRIL -> Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, Direction.UP);
+			case QUEIMADO -> com.devilsden.ruinas.BlocosDoAeroporto.CONCRETO_QUEIMADO.defaultBlockState();
 			case BARRIL_DEITADO -> Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, switch (rumo & 3) {
 				case 1 -> Direction.EAST;
 				case 2 -> Direction.SOUTH;

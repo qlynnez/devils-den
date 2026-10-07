@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
+    "devilsden_ruinas:placa_de_concreto",
+    "devilsden_ruinas:pintura_branca",
+    "devilsden_ruinas:pintura_amarela",
+    "devilsden_ruinas:faixa_amarela",
+    "devilsden_ruinas:concreto_queimado",
+    "devilsden_ruinas:luz_de_pista",
+    "devilsden_ruinas:carreta_de_bagagem",
+    "devilsden_ruinas:escada_de_embarque",
     "devilsden_ruinas:asfalto",
     "devilsden_ruinas:asfalto_rachado",
     "devilsden_ruinas:asfalto_arenoso",

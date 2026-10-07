@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "estado=inteira,facing=north": {
+      "model": "devilsden_ruinas:block/escada_de_embarque"
+    },
+    "estado=virada,facing=north": {
+      "model": "devilsden_ruinas:block/escada_de_embarque_virada"
+    },
+    "estado=inteira,facing=east": {
+      "model": "devilsden_ruinas:block/escada_de_embarque",
+      "y": 90
+    },
+    "estado=virada,facing=east": {
+      "model": "devilsden_ruinas:block/escada_de_embarque_virada",
+      "y": 90
+    },
+    "estado=inteira,facing=south": {
+      "model": "devilsden_ruinas:block/escada_de_embarque",
+      "y": 180
+    },
+    "estado=virada,facing=south": {
+      "model": "devilsden_ruinas:block/escada_de_embarque_virada",
+      "y": 180
+    },
+    "estado=inteira,facing=west": {
+      "model": "devilsden_ruinas:block/escada_de_embarque",
+      "y": 270
+    },
+    "estado=virada,facing=west": {
+      "model": "devilsden_ruinas:block/escada_de_embarque_virada",
+      "y": 270
+    }
+  }
+}

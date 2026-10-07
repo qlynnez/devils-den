@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "devilsden_ruinas:block/placa_de_concreto_x",
+    "bottom": "devilsden_ruinas:block/placa_de_concreto",
+    "side": "devilsden_ruinas:block/placa_de_concreto"
+  }
+}

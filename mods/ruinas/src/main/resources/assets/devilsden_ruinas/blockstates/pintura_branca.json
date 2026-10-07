@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/pintura_branca"
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_branca",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_branca",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_branca",
+        "y": 270
+      }
+    ]
+  }
+}

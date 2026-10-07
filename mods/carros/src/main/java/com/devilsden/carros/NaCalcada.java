@@ -234,7 +234,8 @@ public final class NaCalcada {
 
 	/**
 	 * O bairro da rua (a vila ou a metrópole cuja planta tem a rua), feito uma vez por cidade e guardado; null na rodovia
-	 * ou na rua que não é de nenhuma cidade. As rodovias perto e o mobiliário são os da Rodovias.sinalizacao.
+	 * ou na rua que não é de nenhuma cidade. As rodovias perto são as da planta e da Rodovias.sinalizacao (o
+	 * Rodovias.rodoviasDaCidade: na metrópole com aeroporto, também o acesso, M4A1d); o mobiliário, o da sinalizacao.
 	 */
 	static Bairro bairro(Rodovias rodovias, Trecho t) {
 		Frota.Cidade cidade = Frota.cidade(rodovias, t);
@@ -253,19 +254,14 @@ public final class NaCalcada {
 		for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
 			if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
 				Sinalizacao sinais = rodovias.sinalizacao(m.metropole());
-				return BAIRROS.computeIfAbsent(m.metropole().semente(), k -> daMetropole(m, rodoviasPerto(rodovias, m.metropole()), sinais));
+				return BAIRROS.computeIfAbsent(m.metropole().semente(), k -> daMetropole(m, rodovias.rodoviasDaCidade(m.metropole()), sinais));
 			}
 			if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
 				Sinalizacao sinais = rodovias.sinalizacao(v.vila());
-				return BAIRROS.computeIfAbsent(v.vila().semente(), k -> daVila(v, rodoviasPerto(rodovias, v.vila()), sinais));
+				return BAIRROS.computeIfAbsent(v.vila().semente(), k -> daVila(v, rodovias.rodoviasDaCidade(v.vila()), sinais));
 			}
 		}
 		return null;
-	}
-
-	private static List<Trecho> rodoviasPerto(Rodovias rodovias, Povoado cidade) {
-		int r = cidade.raio() + 32;
-		return rodovias.povoados().trechosPerto(cidade.x() - r, cidade.z() - r, cidade.x() + r, cidade.z() + r, 0);
 	}
 
 	/** O veículo é uma moto ou uma bicicleta na calçada da rua 't'? */
