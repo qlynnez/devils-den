@@ -100,7 +100,8 @@ public final class EscritorDaPassagem {
 			case CRUZ -> BlocosRuinas.CRUZ_DA_FERROVIA.defaultBlockState().setValue(NoMastro.ROTACAO, Math.floorMod(b.giro(), 16))
 					.setValue(CruzDaFerrovia.ESTADO, CruzDaFerrovia.Estado.values()[b.estado()]);
 			case PLACA_PASSAGEM -> BlocosRuinas.PLACA_PASSAGEM.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, lado(b.giro()))
-					.setValue(Placa.ESTADO, Placa.Estado.values()[b.estado()]).setValue(Placa.FURADA, b.marca());
+					.setValue(Placa.ESTADO, Placa.Estado.values()[b.estado()]).setValue(Placa.FURADA, b.marca())
+					.setValue(Placa.FERRUGEM, Math.max(1, Math.min(3, b.ferrugem())));
 			case LIVRE -> Blocks.AIR.defaultBlockState();
 			default -> BlocosRuinas.POSTE.defaultBlockState();
 		};

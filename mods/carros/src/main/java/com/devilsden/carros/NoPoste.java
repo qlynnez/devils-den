@@ -128,6 +128,7 @@ public final class NoPoste {
 			case RODOVIA -> Mistura.Lugar.RODOVIA;
 			case AVENIDA -> Mistura.Lugar.AVENIDA;
 			case RUA -> cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+			case FERROVIA -> throw new IllegalArgumentException("trilho não tem carro");
 		};
 	}
 

@@ -60,6 +60,8 @@ public final class SinalizacaoDaPassagem {
 	static final long C_AVISO_LONGE = 1117;
 	static final long C_AVISO_ESTADO = 1118;
 	static final long C_AVISO_FURO = 1119;
+	/** A ferrugem da placa de aviso (o dono, 07/10/2026: a dos veículos em todas as placas; Sinalizacao.grauDaFerrugem). */
+	static final long C_AVISO_FERRUGEM = 1120;
 
 	/** A chance de cada cena, na ordem de Cena: fechada, aberta, abandonada, arrasada, sem cancela. */
 	static final double[] PESOS_DA_CENA = {30, 20, 33, 10, 7};
@@ -118,7 +120,12 @@ public final class SinalizacaoDaPassagem {
 	}
 
 	/** Um bloco planejado. */
-	public record Bloco(int x, int y, int z, Coisa coisa, int estado, int giro, boolean marca) {
+	public record Bloco(int x, int y, int z, Coisa coisa, int estado, int giro, boolean marca, int ferrugem) {
+		/** A peça sem ferrugem (só a placa de aviso a tem: 1 a 3). */
+		public Bloco(int x, int y, int z, Coisa coisa, int estado, int giro, boolean marca) {
+			this(x, y, z, coisa, estado, giro, marca, 0);
+		}
+
 	}
 
 	/**
@@ -819,6 +826,7 @@ public final class SinalizacaoDaPassagem {
 			int y = (int) Math.floor(this.greide.altura(this.r, l.estacao())) + 1;
 			double sorteio = this.dado(sigma, C_AVISO_ESTADO);
 			boolean furada = this.dado(sigma, C_AVISO_FURO) < 0.3;
+			int ferrugem = Sinalizacao.grauDaFerrugem(this.dado(sigma, C_AVISO_FERRUGEM));
 			List<Bloco> bl = new ArrayList<>();
 			List<double[]> pontos = new ArrayList<>();
 			pontos.add(new double[] {l.x() - 0.5, l.z() - 0.5});
@@ -827,7 +835,7 @@ public final class SinalizacaoDaPassagem {
 			if (sorteio < 0.67) {
 				estado = sorteio < 0.45 ? "inteira" : "torta";
 				bl.add(new Bloco(l.x(), y, l.z(), Coisa.LIVRE, 0, 0, false));
-				bl.add(new Bloco(l.x(), y + 1, l.z(), Coisa.PLACA_PASSAGEM, sorteio < 0.45 ? 0 : 1, facing, furada));
+				bl.add(new Bloco(l.x(), y + 1, l.z(), Coisa.PLACA_PASSAGEM, sorteio < 0.45 ? 0 : 1, facing, furada, ferrugem));
 			} else if (sorteio < 0.82) {
 				// caída de costas, um bloco atrás do pé (para o lado do cruzamento), se o chão de lá for o mesmo
 				int[] frente = Sinalizacao.passo(facing);
@@ -836,17 +844,17 @@ public final class SinalizacaoDaPassagem {
 				double t = this.topo(cx, cz);
 				if (!Double.isNaN(t) && t == Math.floor(t)) {
 					estado = "caida";
-					bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false));
-					bl.add(new Bloco(cx, (int) t, cz, Coisa.PLACA_PASSAGEM, 2, facing, furada));
+					bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false, ferrugem));
+					bl.add(new Bloco(cx, (int) t, cz, Coisa.PLACA_PASSAGEM, 2, facing, furada, ferrugem));
 					pontos.add(new double[] {cx - 0.5, cz - 0.5});
 					pontos.add(new double[] {cx + 1.5, cz + 1.5});
 				} else {
 					estado = "toco";
-					bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false));
+					bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false, ferrugem));
 				}
 			} else if (sorteio < 0.94) {
 				estado = "toco";
-				bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false));
+				bl.add(new Bloco(l.x(), y, l.z(), Coisa.PLACA_PASSAGEM, 3, facing, false, ferrugem));
 			} else {
 				return null;
 			}
