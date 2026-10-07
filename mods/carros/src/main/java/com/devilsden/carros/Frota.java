@@ -35,6 +35,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - nenhum em cima do mobiliário das ruas (o semáforo, a placa, o abrigo: as reservas da Sinalizacao), e um
  *   ÔNIBUS parado em parte dos pontos (15% dos abrigos da metrópole, 5% das placas da vila), com a porta da
  *   frente aberta em 40%;
+ * - o carro batido em cada poste de luz batido (NoPoste) e, nas cidades, as motos e as bicicletas nas calçadas
+ *   (NaCalcada, pelo daEstrada: precisa da planta da cidade) (pedidos do dono, 07/10/2026);
  * - cada um com a sua cor desbotada, a ferrugem (sempre: pouca, média ou muita; o pedido é de carros
  *   enferrujados), os vidros (inteiros, trincados ou sem), as rodas (com pneu, só o aro ou sem roda),
  *   às vezes com uma porta aberta ou faltando ([[nada-com-cara-de-padrao]]);
@@ -79,8 +81,15 @@ public final class Frota {
 		}
 		return GUARDADAS.computeIfAbsent(t.semente(), k -> {
 			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
-			return sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), sinal != null ? sinal.reservas(t) : List.of(),
+			List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
+			List<Carro> carros = sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), reservas,
 					sinal != null ? sinal.pontosDeOnibus(t) : List.of());
+			// na cidade (07/10/2026): o batido no poste só onde o poste é da rua (NoPoste.conferir) e as motos e as bicicletas
+			// nas calçadas (NaCalcada); os dois precisam das outras ruas (o bairro)
+			NaCalcada.Bairro bairro = NaCalcada.bairro(rodovias, t);
+			NoPoste.conferir(t, bairro, carros);
+			NaCalcada.estacionar(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), bairro, reservas, carros);
+			return carros;
 		});
 	}
 
@@ -173,6 +182,8 @@ public final class Frota {
 			});
 			carros.add(onibus);
 		}
+		// o carro batido em cada poste de luz batido (07/10/2026): NoPoste
+		NoPoste.bater(t, greide, desgaste, cidade, reservas, carros);
 		return carros;
 	}
 

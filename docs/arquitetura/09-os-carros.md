@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
 ---
 
 # Os carros abandonados (mod Carros)
@@ -21,7 +21,8 @@ que o dono pediu em 06/10/2026 ([[veiculos-do-dono]]):
 - **onde ficam:** nas rodovias (sozinhos, na faixa ou meio no acostamento, e em engarrafamentos de 3 a
   8), nas ruas das vilas e das metrópoles (junto ao meio-fio), nas avenidas, nas vagas dos
   estacionamentos, junto das bombas dos postos, na frente do prédio de cada um (a viatura na delegacia, a
-  ambulância no hospital) e, o ônibus, parado em parte dos pontos;
+  ambulância no hospital), o ônibus parado em parte dos pontos, o carro batido no poste de luz e, nas
+  cidades, motos e bicicletas nas calçadas (07/10/2026);
 - **a pose:** de rodas, capotado, de lado ou na diagonal (no barranco, na areia), a moto no descanso ou
   deitada, a bicicleta deitada; na subida, o carro segue a rua;
 - **os amassados:** cinco zonas (a frente, a traseira, o teto e os dois lados), cada uma numa forma, pela
@@ -61,6 +62,46 @@ a porta aberta em 40%), a ambulância no hospital (30%, a porta de trás aberta 
 bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e no galpão (20%) e a
 moto na loja, na farmácia e na conveniência (12%). O lugar é o meio da fachada ou, se ali encosta num carro
 da rua ou no mobiliário (o ponto de ônibus), 6 ou 12 blocos adiante; se nada serve, fica sem.
+
+### O batido no poste (NoPoste; o pedido do dono de 07/10/2026)
+"Insira veículos batidos nos postes como detalhe adicional." Cada poste de luz batido (o estado novo do
+PostesDeLuz das Ruínas: 1 em cada 10 inteiros, ~0,9 por km de rodovia, [[08-cidades-e-estradas]]) tem o
+carro que bateu nele, sorteado à parte (sal 0xCA77_000A) e posto pela Frota.sortear. Proposta do agente:
+- um de quatro rodas, sem os compridos: hatch, sedã, picape, van, picape dupla e, raras, a viatura e a
+  ambulância (os pesos da Mistura do lugar);
+- o meio da frente amassada na forma do poste (Amassado.POSTE, que até aqui ninguém sorteava) encosta no
+  poste; o vidro trinca e a porta do lado pesado emperra (Amassado.coerente); às vezes, mais um amassado leve;
+- torto, de 45 a 70 graus da rua, o nariz para o lado do poste; veio da faixa daquele lado (75%) ou
+  atravessou a rua. ⛑ O pedido do plano era de 20 a 50 graus; medido no NoPosteTest, abaixo de ~45 a roda
+  da frente de fora sai da calçada (o poste fica na beira dela) e fica por cima do quintal: quase nenhum
+  carro cabia;
+- de rodas: as da frente na calçada (ou no acostamento), as de trás na pista, as quatro dentro da via e
+  encostadas (Frota.FOLGA_MAXIMA). Se o ângulo sorteado não serve, outros de 5 em 5 graus, e o outro sentido;
+- os carros comuns que encostariam nele saem; se ele encostaria num da fila, num ônibus, no mobiliário ou
+  noutro batido, se sai das margens (a praça, a rua que cruza), ou na ponte, fica só o poste dobrado;
+- na cidade, o daEstrada ainda confere (NoPoste.conferir, com a planta da cidade) que a coluna do poste é
+  da calçada da rua: perto de uma rodovia, ou na boca de uma rua que chega no meio desta, o poste não nasce.
+
+### Na calçada (NaCalcada; o pedido do dono de 07/10/2026)
+"Inclua motos e bicicletas nas calçadas também", o que tinha ficado para depois. Nas ruas e avenidas das
+vilas e das metrópoles, sorteadas à parte (sal 0xCA77_000B) e postas pelo Frota.daEstrada (precisa da planta
+da cidade: o bairro). Proposta do agente:
+- um lugar a cada ~90 blocos de rua, de cada lado (quantos, pelo comprimento da rua inteira), espalhados
+  pela calçada entre as margens das esquinas; como parte não serve, fica uma a cada ~120 blocos de calçada,
+  contada inteira (as duas calçadas: o comprimento das ruas duas vezes);
+- mais motos na metrópole (65%), mais bicicletas na vila (65%); a moto no descanso ou deitada, a bicicleta
+  deitada (Frota.duasRodas); a cor, a ferrugem (sempre), as rodas e o baú, como as da rua;
+- paralela à rua (giro de até 15 graus), no meio da calçada, em cima dela (Leito.topoDaCalcada): todas as
+  colunas da calçada da própria rua, com a placa de cima e na mesma altura; o bloco do meio (que o
+  Estacionar põe sempre) fica acima da laje (a moto no descanso sobe 1 pixel, se precisar);
+- nunca a menos de 1,5 bloco de um poste de luz do mesmo lado (nem do caído, deitado ao longo da rua), em
+  cima do mobiliário (as reservas: as placas, os abrigos, os semáforos e os bicicletários) nem do piso dele
+  (o do abrigo e a sapata, mais altos que a laje: o abrigo sumido deixa só o piso), na praça (a margem da
+  Sinalizacao), a menos de 3 blocos da beira da rua que cruza ou que chega no meio desta, no monte de um
+  prédio desabado, perto de uma explosão, na ponte, a menos de 20 blocos de uma rodovia, nem encostada em
+  outro veículo; se o lugar não serve, 2 blocos para um lado ou o outro; senão, fica sem. ⛑ 07/10/2026, a
+  revisão: com as margens da Sinalizacao nas esquinas (a outra rua e 12), só 27% da calçada da metrópole e
+  11% da das vilas serviam, e as motos ficavam sempre no meio da quadra.
 
 ### Que veículo, e de que cor (Mistura, Pinturas)
 - **Mistura** (pesos em mil por lugar, proposta do agente): na rodovia, carros (o hatch e o sedã, 40%),
@@ -264,6 +305,24 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
   nenhum veículo em cima do mobiliário.
 - **As cores:** em 100 mil, neutras 92,0%, vermelho e azul 6,4%, as outras 1,6%.
 
+### Na conta (NoPosteTest e NaCalcadaTest, 07/10/2026)
+- **O batido no poste:** nas 40 rodovias (135 km), 116 postes batidos e 44 com o carro (0,33 por km); na
+  metrópole de raio 460 (26 km de rua), 43 e 22; nas 13 vilas (29 km), 43 e 17. Os outros ficam só com o
+  poste dobrado. Ângulo médio 61 graus; hatch 32, sedã 19, picape dupla 14, picape 8, van 8, viatura 1,
+  ambulância 1. Todos encostam no poste, com as rodas no chão, sem encostar em nada.
+- **Na calçada:** na metrópole de raio 460 (51,3 km de calçada inteira), 305 motos e 138 bicicletas, uma a
+  cada 116 blocos; nas 13 vilas (58,4 km), 162 motos e 324 bicicletas, uma a cada 120. Entre as margens das
+  esquinas ficam 63% da calçada da metrópole e 58% da das vilas. No meio da quadra (os 30% do meio da
+  calçada entre as ruas que cruzam), 41% e 49% (espalhadas por igual na quadra inteira, seriam 30%: as
+  pontas junto da rua que cruza ficam de fora). Nenhuma no piso do mobiliário (sem essa conta, uma moto da
+  metrópole caía no piso de um abrigo). Poses: moto no descanso 300, deitada 167; bicicleta deitada 462.
+  ⚑ Para o dono: ficam mais motos e bicicletas nas calçadas que veículos nas ruas (443 e 406 na metrópole,
+  486 e 289 nas vilas). O número é proposta do agente (NaCalcada.ESPACO); a foto diz se é "de vez em
+  quando". ⛑ Antes da revisão (07/10/2026), o teste dividia só pela calçada entre as margens e dava uma a
+  cada 105 e 144 blocos; contadas na calçada inteira, eram uma a cada ~390 e ~1.360 (132 e 43).
+- No CarrosTest, 793 dos 3.124 veículos de estrada estão amassados (25%); 129 deles são os batidos no
+  poste (a frente na forma do poste). Sem eles, 664 de 2.995 (22%).
+
 ### No jogo (rodada m4a-carros, mundos teste_m4a e teste_m4b, semente 20261003, 06/10/2026, antes do ajuste)
 - Em volta da metrópole de (-2720, -4573), a até 600 blocos: 434 carros (250 nas ruas, 171 nas
   avenidas). As fotos estão em `docs/design/fotos/m4a/`.
@@ -330,8 +389,10 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 ## O que conferir antes de mexer
 
 - **Quantos e onde:** as constantes de Frota (o espaço por via, as chances, a margem da praça), a
-  Mistura (os pesos por lugar) e Vagas (a lotação). Confira pelo `/dd carros` e pelas fotos
-  (`/dd ir_carro`, com os filtros por tipo, pose e amassado).
+  Mistura (os pesos por lugar), Vagas (a lotação), NoPoste (os ângulos; a chance do poste batido é do
+  PostesDeLuz das Ruínas) e NaCalcada (o espaço, a margem da esquina, a moto ou a bicicleta). Confira pelo
+  `/dd carros` e pelas fotos (`/dd ir_carro`, com os filtros por tipo, pose e amassado; no_poste e
+  na_calcada).
 - **As medidas de um tipo:** o modelo (lab/veiculos/ ou o gera_carros.py) e o TipoDeCarro andam juntos:
   rode `python lab/tipos_java.py TIPO` e o CarrosTest.
 - **Uma forma de amassado:** o FORMAS do amassados.py e o Amassado.java (os índices e o RECUO) andam

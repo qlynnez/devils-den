@@ -10,6 +10,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Placa;
+import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.cidade.Construcao;
 import com.devilsden.ruinas.cidade.Terraplenagem;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -47,7 +49,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * - por cima: o que estiver acima do asfalto sai (o CORTE no morro, as árvores, os arbustos);
  * - dos lados, até TALUDE blocos: rampas de 45°, descendo do aterro ou subindo para o morro.
  * Nos trechos destruídos, a pista some e sobra entulho; na ponte, sobra o vão e os pilares.
- * Os postes ficam no acostamento, a cada ESPACO_POSTE blocos, alternando o lado.
+ * Os postes ficam no acostamento, a cada ESPACO_POSTE blocos, alternando o lado (a regra é a do PostesDeLuz).
  * Nada fica "voando": todo bloco solto (entulho, poste caído) é posto em cima de chão firme.
  *
  * A RUA de vila (M3b) usa o mesmo caminho, mais estreita: 5 blocos de asfalto, sem faixa, e no lugar
@@ -352,9 +354,13 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 
 	// --------------------------------------------------------------------------------- postes
 	/**
-	 * Os postes deste chunk: um a cada ESPACO_POSTE blocos, alternando o lado, no acostamento. Longe
-	 * dos povoados (eles terão os seus) e fora dos trechos destruídos. Sorteio: 35% inteiros (com
-	 * braço e luminária), 25% quebrados (um toco), 20% caídos ao longo da estrada, 20% sumidos.
+	 * Os postes deste chunk: a estação, o lado, a coluna e o estado saem da conta (PostesDeLuz: um a cada
+	 * ESPACO_POSTE blocos, alternando o lado, no acostamento ou na beira da calçada; longe dos povoados e fora dos
+	 * trechos destruídos; 35% inteiros, com braço e luminária, 1 em cada 10 deles batido por um carro; 25% quebrados,
+	 * um toco; 20% caídos ao longo da estrada; 20% sumidos). Aqui, o que depende do mundo: a coluna é do próprio chunk
+	 * e do próprio trecho, e o poste fica em cima do que estiver ali (o acostamento, a calçada, a mureta da ponte) se
+	 * for firme e na altura da pista. O batido força a base (07/10/2026): a laje da calçada debaixo dele vira concreto
+	 * (a sapata, como a do semáforo), e ele existe até onde a laje recusaria o poste.
 	 */
 	private static void postes(WorldGenLevel level, Desgaste d, int x0, int z0, List<Trecho> trechos, Coluna[] colunas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -370,21 +376,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			if (menor > maior) {
 				continue;
 			}
-			double espaco = t.via() == Via.AVENIDA ? ESPACO_POSTE_AVENIDA : t.rua() ? ESPACO_POSTE_RUA : ESPACO_POSTE;
-			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
-			for (long k = (long) Math.floor(menor / espaco) - 1; k <= (long) Math.ceil(maior / espaco); k++) {
-				double s = k * espaco + espaco / 2;
-				if (s < pontas || s > t.comprimento() - pontas || d.destruido(t, s)) {
-					continue;
-				}
-				int lado = (k & 1) == 0 ? 1 : -1;
-				double[] p = Povoados.pontoNaEstacao(t, s);
-				double[] dir = Povoados.direcaoNaEstacao(t, s);
-				double nx = -dir[1];
-				double nz = dir[0];
-				// na beira de fora do acostamento (ou da calçada)
-				int bx = (int) Math.floor(p[0] + nx * lado * (t.via().borda - 0.5));
-				int bz = (int) Math.floor(p[1] + nz * lado * (t.via().borda - 0.5));
+			for (PostesDeLuz.Poste p : PostesDeLuz.entre(t, d, menor, maior)) {
+				int bx = p.x();
+				int bz = p.z();
 				if (bx < x0 || bx > x0 + 15 || bz < z0 || bz > z0 + 15) {
 					continue;
 				}
@@ -395,52 +389,77 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista
 				int h = (int) Math.floor(c.altura());
 				int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, bx, bz) - 1;
-				if (topo < h - 1 || topo > h + 1 || !level.getBlockState(pos.set(bx, topo, bz)).isFaceSturdy(level, pos, Direction.UP)) {
+				if (topo < h - 1 || topo > h + 1) {
 					continue;
 				}
-				poste(level, pos, bx, topo + 1, bz, -lado * nx, -lado * nz, dir, d.dado(t.semente(), k, 31));
+				BlockState embaixo = level.getBlockState(pos.set(bx, topo, bz));
+				if (!embaixo.isFaceSturdy(level, pos, Direction.UP)) {
+					// a laje da calçada não é firme por cima: só o batido a troca pela sapata (os outros ficam sem poste ali)
+					if (p.estado() != PostesDeLuz.Estado.BATIDO || !embaixo.is(BlocosRuinas.LAJE_DE_CALCADA)) {
+						continue;
+					}
+					level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 2);
+				}
+				poste(level, pos, bx, topo + 1, bz, p);
 			}
 		}
 	}
 
-	private static void poste(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, double bracoX, double bracoZ,
-			double[] dir, double sorte) {
+	private static void poste(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, PostesDeLuz.Poste p) {
 		BlockState emPe = BlocosRuinas.POSTE.defaultBlockState();
-		if (sorte < 0.35) {
-			for (int i = 0; i < ALTURA_POSTE; i++) {
-				if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
-					return;
+		switch (p.estado()) {
+			case INTEIRO -> {
+				for (int i = 0; i < ALTURA_POSTE; i++) {
+					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+						return;
+					}
+				}
+				// o braço vira para a pista
+				Direction braco = Direction.getNearest(-p.foraX(), 0, -p.foraZ());
+				BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, braco.getAxis());
+				int alto = y + ALTURA_POSTE - 1;
+				colocarSeLivre(level, pos.set(x + braco.getStepX(), alto, z + braco.getStepZ()), deitado);
+				if (colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto, z + 2 * braco.getStepZ()), deitado)) {
+					colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto - 1, z + 2 * braco.getStepZ()), BlocosRuinas.LUMINARIA.defaultBlockState());
 				}
 			}
-			Direction braco = Direction.getNearest(bracoX, 0, bracoZ);
-			BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, braco.getAxis());
-			int alto = y + ALTURA_POSTE - 1;
-			colocarSeLivre(level, pos.set(x + braco.getStepX(), alto, z + braco.getStepZ()), deitado);
-			if (colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto, z + 2 * braco.getStepZ()), deitado)) {
-				colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto - 1, z + 2 * braco.getStepZ()), BlocosRuinas.LUMINARIA.defaultBlockState());
+			case BATIDO -> {
+				// um carro bateu (o carro é do mod dos carros: NoPoste): o toco e o poste dobrado para fora da pista, sem a luminária
+				for (int i = 0; i < p.toco(); i++) {
+					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+						return;
+					}
+				}
+				Direction fora = Direction.getNearest(p.foraX(), 0, p.foraZ());
+				colocarSeLivre(level, pos.set(x, y + p.toco(), z), BlocosRuinas.POSTE_TORTO.defaultBlockState()
+						.setValue(HorizontalDirectionalBlock.FACING, fora)
+						.setValue(PosteTorto.INCLINACAO, p.forte() ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA));
 			}
-		} else if (sorte < 0.6) {
-			int toco = 1 + (int) ((sorte - 0.35) / 0.25 * 3);
-			for (int i = 0; i < toco; i++) {
-				if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
-					return;
+			case TOCO -> {
+				for (int i = 0; i < p.toco(); i++) {
+					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+						return;
+					}
 				}
 			}
-		} else if (sorte < 0.8) {
-			// caído ao longo da estrada: o toco em pé e o resto deitado no chão, só onde há chão firme embaixo
-			colocarSeLivre(level, pos.set(x, y, z), emPe);
-			Direction ao = Direction.getNearest(dir[0], 0, dir[1]);
-			BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ao.getAxis());
-			for (int i = 1; i <= 4; i++) {
-				int px = x + ao.getStepX() * i;
-				int pz = z + ao.getStepZ() * i;
-				if (!level.getBlockState(pos.set(px, y - 1, pz)).isFaceSturdy(level, pos, Direction.UP)
-						|| !colocarSeLivre(level, pos.set(px, y, pz), deitado)) {
-					break;
+			case CAIDO -> {
+				// caído ao longo da estrada: o toco em pé e o resto deitado no chão, só onde há chão firme embaixo
+				colocarSeLivre(level, pos.set(x, y, z), emPe);
+				Direction ao = Direction.getNearest(p.dirX(), 0, p.dirZ());
+				BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ao.getAxis());
+				for (int i = 1; i <= PostesDeLuz.CAIDO; i++) {
+					int px = x + ao.getStepX() * i;
+					int pz = z + ao.getStepZ() * i;
+					if (!level.getBlockState(pos.set(px, y - 1, pz)).isFaceSturdy(level, pos, Direction.UP)
+							|| !colocarSeLivre(level, pos.set(px, y, pz), deitado)) {
+						break;
+					}
 				}
+			}
+			case SUMIDO -> {
+				// o poste sumiu (levaram o metal)
 			}
 		}
-		// senão, o poste sumiu (levaram o metal)
 	}
 
 	// ------------------------------------------------------------------------------- ajudantes

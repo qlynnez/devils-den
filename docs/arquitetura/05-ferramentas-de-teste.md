@@ -205,16 +205,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   - `/dd carros RAIO NOME`: os carros a até RAIO blocos, pela conta (sem gerar terreno), em
     `saida/NOME/carros.json`: por lugar (rodovia, rua, avenida, estacionamento, mercado, shopping,
     posto), por tipo e como estão (capotados, de lado, na diagonal, batidos, em engarrafamento, sem pneus,
-    sem rodas, portas, vidros, ferrugem, na laje, amassados, amassados pesados, engavetados);
+    sem rodas, portas, vidros, ferrugem, na laje, amassados, amassados pesados, engavetados, no poste, na
+    calçada; os batidos não contam o do poste, e a laje não conta a moto da calçada: as contagens ficam
+    comparáveis com as rodadas de antes de 07/10/2026);
   - `/dd ir_carro FILTRO INDICE VISTA DIST ALT`: a câmera a DIST blocos do carro de número INDICE (do
     mais perto ao mais longe) que passa no FILTRO, ALT blocos acima do chão dele, olhando para o meio
     dele. FILTRO: qualquer, rodovia, rua, avenida, estacionamento, posto; o tipo (hatch, seda, picape, van,
     picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto, basculante,
     bombeiro, moto, bicicleta), escolar, giroflex, duas_rodas, na_frente (o veículo na frente do prédio
-    dele); a pose dos de quatro rodas (capotado, de_lado, na_diagonal, virado, no_talude, no_corte,
-    na_areia); fila, batido, torto_na_subida, aro, sem_rodas, porta, porta_malas, sem_porta, sem_vidro,
-    inclinado, laje; os amassados (amassado, frente_pesada, traseira_pesada, engavetado, teto_amassado,
-    lado_amassado, raspado, e "zona.forma", como frente.2: o argumento é uma palavra, o "=" não passa).
+    dele), no_poste (o carro batido no poste de luz), na_calcada (a moto ou a bicicleta na calçada); a pose
+    dos de quatro rodas (capotado, de_lado, na_diagonal, virado, no_talude, no_corte,
+    na_areia); fila, batido (sem o do poste), torto_na_subida, aro, sem_rodas, porta, porta_malas, sem_porta,
+    sem_vidro, inclinado, laje (sem a moto da calçada); os amassados (amassado, frente_pesada,
+    traseira_pesada, engavetado, teto_amassado, lado_amassado, raspado, e "zona.forma", como frente.2: o
+    argumento é uma palavra, o "=" não passa).
     A mensagem diz também a pose e os amassados do carro.
     VISTA: frente, tras, esquerda, direita, diagonal, diagonal_direita, diagonal_tras, cima e aberta (do
     lado da porta aberta; por trás, se é o porta-malas). Procura a até 400 blocos; das rodovias, a até 6 km.
