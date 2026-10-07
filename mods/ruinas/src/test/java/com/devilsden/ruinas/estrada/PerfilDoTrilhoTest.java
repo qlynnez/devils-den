@@ -19,6 +19,7 @@ import com.devilsden.ruinas.estrada.PerfilDoTrilho.Obra;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Passagem;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Perfil;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Tipo;
+import com.devilsden.ruinas.povoado.Desenho;
 import com.devilsden.ruinas.povoado.Desenho.Perna;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Ferrovias.Papel;
@@ -31,8 +32,9 @@ import com.devilsden.ruinas.povoado.Roteador;
 
 /**
  * O perfil do trilho (M4A1a), com chão de mentira e rodovias retas: a subida nunca passa do limite, o NÍVEL fica
- * exatamente no topo do asfalto, POR CIMA e POR BAIXO com o vão, o pino que não cabe vira CORTADA, o morro vira túnel e o
- * vale viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão, e a rodovia não muda.
+ * exatamente no topo do asfalto, POR CIMA e POR BAIXO com o vão, a ponte é a mesma da Estrada, o trilho de menos
+ * prioridade fica CORTADA no outro (e a agulha não conta), o pino que não cabe vira CORTADA, o morro vira túnel e o vale
+ * viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão, e a rodovia não muda.
  */
 class PerfilDoTrilhoTest {
 	private static final Povoados POVOADOS = new Povoados(42, (x, z) -> false);
@@ -166,10 +168,101 @@ class PerfilDoTrilhoTest {
 		Passagem baixo = p2.passagens().get(0);
 		assertEquals(Tipo.POR_BAIXO, baixo.tipo());
 		double asfalto = vala.altura(r2, baixo.cruzamento().sOutro());
-		assertTrue(asfalto - vala.chaoNoMeio(r2, baixo.cruzamento().sOutro()) - 1 > Estrada.VAO_DA_PONTE, "a rodovia não ficou em ponte");
+		assertTrue(Math.floor(asfalto) - vala.chaoNoMeio(r2, baixo.cruzamento().sOutro()) - 1 > Estrada.VAO_DA_PONTE, "a rodovia não ficou em ponte");
 		for (double s = baixo.cruzamento().sTrilho() - baixo.zona(); s <= baixo.cruzamento().sTrilho() + baixo.zona(); s += 0.5) {
 			assertTrue(p2.altura(s) <= Math.floor(asfalto) - PerfilDoTrilho.VAO_POR_BAIXO + 1e-9, "o trilho alto demais debaixo da ponte em " + s);
 		}
+	}
+
+	@Test
+	void aPonteEAMesmaDaEstrada() {
+		// ⛑ 07/10/2026, a revisão: a ponte é a conta da Estrada.construir, com o asfalto arredondado para baixo. A rodovia
+		// sobe devagar (o asfalto fica com fração) e cruza um vale estreito ao longo do trilho (que a mediana do greide
+		// apaga): o asfalto em x,5 ou mais, com ⌊asfalto⌋ a 5 blocos do chão cru. Pela fração seria ponte (4,5 > 4); a
+		// Estrada faz aterro (4), então o trilho tem de passar no NIVEL, e nunca POR_BAIXO numa vala debaixo do aterro.
+		Trecho r = rodovia(81, 3000, -2000, 3000, 2000);
+		double sR = Ferrovias.cortes(reta(65, 65).trecho(), r).get(0)[1];
+		Greide g = null;
+		double a = Double.NaN;
+		int chao = 0;
+		// a subida de 1 em k (de 8 a 60, com o degrau deslocado de o) e o fundo d do vale: o primeiro que dá o caso
+		procura:
+		for (int k = 8; k <= 60; k++) {
+			for (int o = 0; o < k; o += 3) {
+				for (int d = 2; d <= 12; d++) {
+					int subida = k;
+					int desloca = o;
+					int fundo = d;
+					Greide tentativa = new Greide((x, z) -> 64 + Math.floorDiv(z + desloca, subida) - (Math.abs(z) < 15 ? fundo : 0));
+					double asfalto = tentativa.altura(r, sR);
+					int c = tentativa.chaoNoMeio(r, sR);
+					if (Math.floor(asfalto) - c - 1 == Estrada.VAO_DA_PONTE && asfalto - Math.floor(asfalto) >= 0.5) {
+						g = tentativa;
+						a = asfalto;
+						chao = c;
+						break procura;
+					}
+				}
+			}
+		}
+		assertNotNull(g, "nenhum chão de teste com o asfalto em x,5 ou mais e ⌊asfalto⌋ a 5 do chão");
+		assertTrue(a - chao - 1 > Estrada.VAO_DA_PONTE, "o caso não separa as duas contas");
+		Perfil p = perfil(g, r).perfil(reta(chao + 1, chao + 1));
+		assertEquals(1, p.passagens().size());
+		Passagem pa = p.passagens().get(0);
+		assertEquals(Tipo.NIVEL, pa.tipo(), "o aterro da Estrada (asfalto " + a + ", chão " + chao + ") virou " + pa.tipo());
+		assertEquals(PerfilDoTrilho.degrau(a), p.altura(pa.cruzamento().sTrilho()), 1e-9, "o trilho fora do asfalto");
+		System.out.printf(Locale.ROOT, "[medida] a ponte da Estrada: asfalto %.3f sobre o chão %d, %s%n", a, chao, pa.tipo());
+	}
+
+	@Test
+	void oTrilhoContraTrilhoFicaCortadoSoNoDeMenosPrioridade() {
+		// duas linhas que se cruzam perto de (3000, 0): a de menos prioridade (a semente maior) fica CORTADA ali, e a outra
+		// não ganha passagem nenhuma
+		Greide g = new Greide((x, z) -> 64);
+		Trilho alta = reta(65, 65);
+		Trilho baixa = trilho(950, Papel.LINHA, null, 0, 65, 65, null, 3000, -3000, 3000, 3000);
+		assertTrue(Desenho.PRIORIDADE.compare(alta, baixa) < 0, "a de semente menor tem de ter mais prioridade");
+		PerfilDoTrilho pt = trilhos(g, alta, baixa);
+		assertTrue(pt.passagens(alta).isEmpty(), "a linha de mais prioridade ganhou passagem: " + pt.passagens(alta));
+		List<double[]> cortes = Ferrovias.cortes(baixa.trecho(), alta.trecho());
+		assertEquals(1, cortes.size());
+		List<Passagem> passagens = pt.passagens(baixa);
+		assertEquals(1, passagens.size());
+		Passagem pa = passagens.get(0);
+		assertEquals(Tipo.CORTADA, pa.tipo());
+		assertTrue(pa.cruzamento().trilho());
+		assertEquals(alta.semente(), pa.cruzamento().outro().semente());
+		assertEquals(cortes.get(0)[0], pa.cruzamento().sTrilho(), 1e-9);
+		assertEquals(3000, pa.cruzamento().sTrilho(), 2);
+		assertTrue(Double.isNaN(pa.asfalto()) && pa.zona() > 0);
+
+		// o ramal que cruza a própria mãe a menos de SEGUE_A_MAE + 64 = 80 blocos do começo não conta (a agulha)...
+		Trilho perto = trilho(960, Papel.RAMAL, alta, 3000, Double.NaN, 65, null, 2996, -4, 3796, 796, 3796, 2196);
+		List<double[]> naAgulha = Ferrovias.cortes(perto.trecho(), alta.trecho());
+		assertEquals(1, naAgulha.size());
+		assertTrue(naAgulha.get(0)[0] < PerfilDoTrilho.SEGUE_A_MAE + 64, "o ramal de teste cruza a mãe em " + naAgulha.get(0)[0]);
+		PerfilDoTrilho ptPerto = trilhos(g, alta, perto);
+		assertTrue(ptPerto.passagens(perto).isEmpty(), "a agulha virou passagem: " + ptPerto.passagens(perto));
+		assertTrue(ptPerto.passagens(alta).isEmpty(), "a mãe ganhou passagem do filho");
+		// ... e o que cruza mais longe conta, e fica CORTADA (o ramal tem menos prioridade que a linha)
+		Trilho longe = trilho(961, Papel.RAMAL, alta, 3000, Double.NaN, 65, null, 3000, -200, 3800, 600, 3800, 2000);
+		List<double[]> depois = Ferrovias.cortes(longe.trecho(), alta.trecho());
+		assertEquals(1, depois.size());
+		assertTrue(depois.get(0)[0] >= PerfilDoTrilho.SEGUE_A_MAE + 64, "o ramal de teste cruza a mãe em " + depois.get(0)[0]);
+		PerfilDoTrilho ptLonge = trilhos(g, alta, longe);
+		List<Passagem> doRamal = ptLonge.passagens(longe);
+		assertEquals(1, doRamal.size());
+		assertEquals(Tipo.CORTADA, doRamal.get(0).tipo());
+		assertEquals(alta.semente(), doRamal.get(0).cruzamento().outro().semente());
+		assertEquals(depois.get(0)[0], doRamal.get(0).cruzamento().sTrilho(), 1e-9);
+		assertTrue(ptLonge.passagens(alta).isEmpty(), "a linha ganhou passagem do ramal");
+	}
+
+	/** O perfil sem rodovias, com só estes trilhos por perto. */
+	static PerfilDoTrilho trilhos(Greide g, Trilho... trilhos) {
+		List<Trilho> lista = List.of(trilhos);
+		return new PerfilDoTrilho(g, (x0, z0, x1, z1, folga) -> List.of(), (x0, z0, x1, z1, folga) -> lista);
 	}
 
 	@Test

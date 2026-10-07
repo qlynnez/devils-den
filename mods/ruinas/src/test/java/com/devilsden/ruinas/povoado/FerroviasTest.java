@@ -656,7 +656,9 @@ class FerroviasTest {
 
 	@Test
 	void trilhoContraTrilhoERaroEFicaCortado() {
-		// o trilho de menos prioridade (Desenho.PRIORIDADE) fica CORTADA onde cruza outro; a mãe e o ramal na agulha não contam
+		// o trilho de menos prioridade (Desenho.PRIORIDADE) fica CORTADA onde cruza outro; a mãe e o ramal na agulha não contam.
+		// Na malha medida não há nenhum, e o laço não confere nada: o caminho da CORTADA é conferido com trilhos de mentira no
+		// PerfilDoTrilhoTest.oTrilhoContraTrilhoFicaCortadoSoNoDeMenosPrioridade
 		int cruzamentos = 0;
 		double km = 0;
 		for (Mundo w : MUNDOS) {

@@ -181,12 +181,17 @@ public final class PerfilDoTrilho {
 		return this.perfil(t).altura(s);
 	}
 
-	/** O topo do lastro em px (16 por bloco), de 2 em 2: a altura do trilho, para o chunk e para os trens. */
+	/**
+	 * O topo do lastro em px (16 por bloco), de 2 em 2: a altura do trilho, para o chunk e para os trens. É a
+	 * "Trilhos.topoDoTrilho(Trilho, s)" do plano-m4a1a.md §3.2, que mora aqui (o Trilhos tem blocos no registro, e o teste
+	 * que tocasse nele morreria sem o Minecraft): "uma função só". Quem precisar dela em outra classe só repassa para esta,
+	 * sem refazer a conta.
+	 */
 	public int topoDoTrilho(Trilho t, double s) {
 		return topo(this.altura(t, s));
 	}
 
-	/** A altura (blocos) em px, de 2 em 2 (trilho.md seção 2: T_px = 2·round(8·altura)). */
+	/** A altura (blocos) em px, de 2 em 2 (trilho.md seção 2: T_px = 2·round(8·altura)): a regra dos px, a única. */
 	public static int topo(double altura) {
 		return 2 * (int) Math.round(8 * altura);
 	}
@@ -451,10 +456,15 @@ public final class PerfilDoTrilho {
 		return this.greide.altura(r, Math.max(0, Math.min(r.comprimento(), s)));
 	}
 
-	/** A rodovia está em ponte na estação (o vão entre o chão cru e o asfalto passa do VAO_DA_PONTE da Estrada)? */
+	/**
+	 * A rodovia está em ponte na estação? A conta da Estrada.construir: o asfalto arredondado para baixo (o bloco dele),
+	 * e o vão até o chão cru passa do VAO_DA_PONTE. ⛑ 07/10/2026, a revisão: a cancela.md (seção 2) dava a conta com a
+	 * fração (a − chão − 1 > 4); com o asfalto em 70,6 sobre o chão 65, o perfil via ponte (4,6) onde a Estrada faz aterro
+	 * (70 − 65 − 1 = 4), recusava o NIVEL e podia pôr o POR_BAIXO numa vala debaixo do aterro maciço.
+	 */
 	private boolean ponte(Trecho r, double s) {
 		double e = Math.max(0, Math.min(r.comprimento(), s));
-		return this.greide.altura(r, e) - this.greide.chaoNoMeio(r, e) - 1 > Estrada.VAO_DA_PONTE;
+		return Math.floor(this.greide.altura(r, e)) - this.greide.chaoNoMeio(r, e) - 1 > Estrada.VAO_DA_PONTE;
 	}
 
 	/**

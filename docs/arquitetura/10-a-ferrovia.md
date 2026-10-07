@@ -46,9 +46,10 @@ Tudo é proposta do agente, com os números medidos abaixo, para o dono julgar p
   metrópole; o pátio mais 256 blocos de linha longe de vulcão (640), de vila (raio + 64) e de outra metrópole (raio +
   100); nenhum ponto de rodovia a menos de 24 mais a meia largura; a 15° ou mais das saídas das rodovias da metrópole.
 - **As vias:** a principal, da garganta ao para-choque, e de 1 a 4 laterais (o dado do pátio), em escada: cada uma
-  sai da anterior por um "S" de cordas (4 de 1/4 no eixo, 6 de 3/4 na diagonal), fica a 4 blocos (ou 4,24 na
-  diagonal) e vai paralela até a linha do para-choque. As agulhas ficam a 16 passos uma da outra; as do lado esquerdo
-  começam 8 depois.
+  sai da anterior por uma corda (4 × (4, 1) no eixo, 6 × (4, 3) na diagonal), seguida da reta paralela, a 4 blocos
+  (ou 4,24 na diagonal), até a linha do para-choque; entre as pernas dela, a única dobra é a de 14°, no fim da corda. A primeira sai a
+  24 passos da garganta, e cada via seguinte sai da anterior 16 passos depois do fim da corda dela (as agulhas do
+  mesmo lado ficam a 32 passos no eixo, 37 na diagonal); as do lado esquerdo começam 8 depois.
 - **A altura H:** plana no pátio inteiro, a mediana do chão cru em 9 pontos do eixo, mais 1: o topo do lastro fica no
   topo do chão.
 - O registro é o do plano: `Patio` com a principal, as vias (cada uma um `Trilho` de papel PATIO), as meias larguras
@@ -135,7 +136,9 @@ Tudo é proposta do agente, com os números medidos abaixo, para o dono julgar p
     ponto exato;
   - POR_CIMA, com θ ≥ 15° e até 10 de ajuste: o topo do lastro no topo do asfalto máximo + 6 na zona do tabuleiro;
   - CORTADA: o resto, e toda restrição que não cabe (as passagens vão em ordem de ajuste crescente).
-- **Trilho contra trilho:** o de menos prioridade fica CORTADA ali. Na malha medida não houve nenhum.
+- **Trilho contra trilho:** o de menos prioridade fica CORTADA ali, e o outro não ganha passagem nenhuma; o ramal
+  que cruza a própria mãe a menos de 80 blocos da agulha não conta. Na malha medida não houve nenhum: o caminho é
+  conferido com duas linhas de mentira (`oTrilhoContraTrilhoFicaCortadoSoNoDeMenosPrioridade`).
 - O trilho só lê o greide da rodovia: o perfil dela é o mesmo antes e depois de o trilho perguntar.
 
 ### A localidade e os caches
@@ -182,7 +185,8 @@ conferem os pares (sal, canal).
 
 ### O perfil num chão de mentira (PerfilDoTrilhoTest, 07/10/2026)
 - Num chão suave (ondas de ±12, ±8, ±4 e ±2; `osTiposNaMalhaDeTeste`), 614 km de trilho: 0,17 cruzamento por km,
-  NIVEL 93%, POR_CIMA 3%, CORTADA 5%, sem POR_BAIXO; quase tudo leito.
+  NIVEL 93%, POR_CIMA 3%, CORTADA 5%, sem POR_BAIXO; quase tudo leito (de novo depois da conta da ponte da Estrada,
+  na revisão de 07/10/2026: 99 NIVEL, 3 POR_CIMA e 5 CORTADA em 107).
 - Numa rodada só (07/10/2026, antes das travas do ramal), num chão acidentado de propósito (ondas de ±25 e ±12 em 200
   e 50 blocos, mais íngreme que o do jogo): NIVEL 56%, POR_CIMA 23%, CORTADA 22%; túnel 17,5% e viaduto 27,6% do
   comprimento. Mostra o risco de ficar sem o caixão (abaixo).
@@ -206,9 +210,15 @@ A ligação de 16.384 é o joelho (de 12.288 para 16.384 a fração sobe 4 ponto
 - **POR_BAIXO só sob a ponte que já existe**, como pedia a tarefa: o caixão debaixo da rodovia (a cancela, seção 2)
   não entrou. Sem ele, o que não é NIVEL nem POR_CIMA vira CORTADA (5% no chão suave, 22% no acidentado; a cancela
   mediu 0,4% com o caixão). Medir no chão de verdade antes de decidir.
-- **A função da altura** (plano §3.2, `Trilhos.topoDoTrilho`) mora no `PerfilDoTrilho` (`topoDoTrilho(...)` e
-  `topo(...)`): o `Trilhos` da rodada 2 vai ter blocos no registro, e o teste que tocasse nele morreria sem o
-  Minecraft. A rodada 2 só chama esta.
+- **A ponte da rodovia** é a conta da `Estrada.construir`: ⌊asfalto⌋ − chão cru − 1 > 4. A cancela.md (seção 2) dava
+  a conta sem o ⌊ ⌋ (asfalto − chão − 1 > 4): com o asfalto em 70,6 sobre o chão 65, o perfil via ponte (4,6) onde a
+  Estrada faz aterro (70 − 65 − 1 = 4), recusava o NIVEL e podia pôr o POR_BAIXO numa vala debaixo do aterro maciço
+  (corrigido na revisão de 07/10/2026; o `aPonteEAMesmaDaEstrada` confere).
+- **A função da altura** (plano §3.2, `Trilhos.topoDoTrilho`) mora no `PerfilDoTrilho`:
+  `PerfilDoTrilho.topoDoTrilho(Trilho, s)`, e `PerfilDoTrilho.topo(altura)` como a regra dos px. O `Trilhos` da
+  rodada 2 vai ter blocos no registro, e o teste que tocasse nele morreria sem o Minecraft. A rodada 2 e o M4A1b só
+  chamam esta (ou repassam para ela), sem refazer a conta. **Na integração:** corrigir o §3.2 do plano-m4a1a.md
+  para esse nome, para que os agentes que seguem o plano não criem um segundo `Trilhos.topoDoTrilho`.
 - **H** é a mediana do chão cru mais 1 (o topo do lastro no topo do chão), e não a mediana crua.
 - **O ramal** começa em raio + 700 (e não raio + 400, o juiz): entre os dois a vila não fica "ao lado" nem ganha
   ramal. O ramal que cruzaria outro de semente menor não existe (o juiz o deixava CORTADA). A porta da vila desliza
@@ -228,6 +238,8 @@ A ligação de 16.384 é o joelho (de 12.288 para 16.384 a fração sobe 4 ponto
   `trilhosPerto(...)`.
 - **Um degrau no trilho:** o `PerfilDoTrilhoTest` confere a subida estação a estação e bloco a bloco, e o pino do
   NIVEL até 1e-9.
+- **Uma ponte que o perfil vê e a Estrada não constrói** (o POR_BAIXO numa vala debaixo de um aterro): o
+  `aPonteEAMesmaDaEstrada` põe o asfalto em x,75 a 5,75 do chão cru, onde só a conta com a fração via ponte.
 - **A conta das colunas fora do chunk:** o `osChunksRecortadosDaoODaLinhaInteira` compara a linha inteira com os
   chunks de 16 mais 2 de folga.
 

@@ -102,7 +102,11 @@ public final class Ferrovias {
 	static final double ANGULO_DAS_SAIDAS = 15;
 	/** Nenhum ponto de rodovia a menos disto (mais a meia largura) do pátio. */
 	static final double LONGE_DA_RODOVIA = 24;
-	/** As vias laterais: de 1 a VIAS_ATE; a primeira agulha a PRIMEIRA_AGULHA passos da garganta, as outras ENTRE_AGULHAS depois. */
+	/**
+	 * As vias laterais: de 1 a VIAS_ATE; a primeira agulha a PRIMEIRA_AGULHA passos da garganta, e cada via seguinte sai da
+	 * anterior ENTRE_AGULHAS passos depois do FIM da corda dela (as agulhas do mesmo lado ficam a 16 + 16 = 32 passos no
+	 * eixo, 21 + 16 = 37 na diagonal).
+	 */
 	static final int VIAS_ATE = 4;
 	static final int PRIMEIRA_AGULHA = 24;
 	static final int ENTRE_AGULHAS = 16;
@@ -149,7 +153,10 @@ public final class Ferrovias {
 	public static final double AO_LADO = 400;
 	static final double RAMAL_MINIMO = 700;
 	static final double RAMAL_MAXIMO = 2500;
-	/** O ramal mais longo que isto vezes a reta da agulha à porta não existe (medido: média 1,3; p95 1,6). */
+	/**
+	 * O ramal mais longo que isto vezes a reta da agulha à porta não existe (medido em 07/10/2026 no FerroviasTest, com as
+	 * travas do ramal: média 1,12; p95 1,36; o maior 1,79).
+	 */
 	static final double SINUOSIDADE_DO_RAMAL = 2;
 	/** A agulha fica recuada da projeção da vila: min(RECUO_AGULHA, 0,7·(d − raio − PORTA)); a LONGE_DA_PONTA das pontas da linha. */
 	static final double RECUO_AGULHA = 1200;
@@ -571,7 +578,7 @@ public final class Ferrovias {
 				Trecho tv = Roteador.trecho(no(x, z, sv ^ 1), no(bx + e[0] * resto, bz + e[1] * resto, sv ^ 2), sv, pv);
 				Trilho via = new Trilho(tv, Papel.PATIO, ordem++, List.copyOf(pv), MEIA_LARGURA, MEIA_LARGURA, mae, agulha, 1, h, h);
 				laterais.add(via);
-				// a próxima sai desta, ENTRE_AGULHAS depois do fim do S
+				// a próxima sai desta, ENTRE_AGULHAS depois do fim da corda
 				mae = via;
 				agulha = s.comprimento() + ENTRE_AGULHAS * Math.hypot(e[0], e[1]);
 				ao += aoLongo + ENTRE_AGULHAS;
