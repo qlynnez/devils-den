@@ -30,7 +30,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * carros e os postes desviarem. Tudo sai da geometria, do greide da rodovia e do dado (sobre a semente da passagem
  * com o sal próprio, canais 1100 a 1149, plano do M4A1a 3.1): não depende da ordem dos chunks. Não lê o perfil do
  * trilho. As peças deitadas (o pedaço da lança, o mastro caído) são desenho, não bloco: só entram onde o chão da
- * estrada é plano debaixo delas (a mesma regra da Estrada: a laje, o buraco, a areia, a borda esfarelada).
+ * estrada é plano debaixo delas (a mesma regra da Estrada: a laje, o buraco, a areia, a borda esfarelada), e as abas
+ * do mastro deitado (o sinal e a cruz) nunca sobre chão mais alto nem fora da faixa. A lança presa (a abaixada e o
+ * toco) passa por cima do chão mais alto debaixo dela (a laje, no máximo).
  * ⚑ Todos os números são proposta do agente (o estudo cancela.md, seção 6), para o dono ajustar pelas fotos.
  */
 public final class SinalizacaoDaPassagem {
@@ -83,6 +85,15 @@ public final class SinalizacaoDaPassagem {
 	static final double FOLGA_DO_MEIO = 0.3;
 	/** A folga das reservas em volta de cada peça (blocos). */
 	static final double FOLGA_DA_RESERVA = 0.6;
+	/**
+	 * As meias larguras das peças, com folga, para achar as colunas debaixo delas: a lança (0,05; o refletor da ponta,
+	 * 0,08), o cano do mastro (0,125) e as abas do mastro deitado, o sinal e a cruz (até 0,69 do eixo, de 11 px).
+	 */
+	static final double LARGURA_DA_LANCA = 0.1;
+	static final double LARGURA_DO_CANO = 0.15;
+	static final double LARGURA_DAS_ABAS = 0.7;
+	/** O chão debaixo da lança abaixada fica no máximo isto acima do pé (a laje da pista): a lança passa a 0,9 do pé. */
+	static final double CHAO_DEBAIXO_DA_LANCA = 0.5;
 
 	private SinalizacaoDaPassagem() {
 	}
@@ -204,6 +215,87 @@ public final class SinalizacaoDaPassagem {
 		return Math.hypot(px - ax - vx * u, pz - az - vz * u);
 	}
 
+	/**
+	 * As colunas (x, z) cujo quadrado fica a menos de 'w' do segmento de (ax, az) a (bx, bz), no plano: as que uma peça
+	 * de meia largura 'w' ao longo dele cobre (deitada ou suspensa). Conta exata: a distância do segmento a cada lado do
+	 * quadrado, e não pontos de tanto em tanto (o canto de uma coluna escapava entre dois pontos).
+	 */
+	static List<int[]> colunasDebaixo(double ax, double az, double bx, double bz, double w) {
+		List<int[]> colunas = new ArrayList<>();
+		int x0 = (int) Math.floor(Math.min(ax, bx) - w);
+		int x1 = (int) Math.floor(Math.max(ax, bx) + w);
+		int z0 = (int) Math.floor(Math.min(az, bz) - w);
+		int z1 = (int) Math.floor(Math.max(az, bz) + w);
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				boolean dentro = ax >= x && ax <= x + 1 && az >= z && az <= z + 1;
+				if (dentro || Math.min(Math.min(distancia(ax, az, bx, bz, x, z, x + 1, z), distancia(ax, az, bx, bz, x + 1, z, x + 1, z + 1)),
+						Math.min(distancia(ax, az, bx, bz, x + 1, z + 1, x, z + 1), distancia(ax, az, bx, bz, x, z + 1, x, z))) < w) {
+					colunas.add(new int[] {x, z});
+				}
+			}
+		}
+		return colunas;
+	}
+
+	/**
+	 * O mais alto que o chão da coluna (x, z) da rodovia r pode ficar (o y absoluto), para o que fica suspenso por
+	 * cima dele (a lança abaixada, o toco): o acostamento no bloco inteiro; a pista na laje, se o greide pedir, ou no
+	 * monte de areia da pista coberta; o entulho do trecho destruído (a regra da Estrada.pista: o buraco, a areia rasa e
+	 * a borda esfarelada só abaixam). NaN fora da faixa (o talude: no corte, sobe).
+	 */
+	static double teto(Trecho r, Posicao p, Greide greide, Desgaste desgaste, int x, int z) {
+		if (p == null) {
+			return Double.NaN;
+		}
+		double a = Math.abs(p.lado());
+		if (a >= r.via().borda) {
+			return Double.NaN;
+		}
+		double h = greide.altura(r, p.estacao());
+		int y = (int) Math.floor(h);
+		if (desgaste.destruido(r, p.estacao())) {
+			return y + 2;
+		}
+		if (a >= r.via().meiaPista) {
+			return y + 1;
+		}
+		double cobre = desgaste.cobertura(r, p.estacao());
+		if (cobre > 0.5 && desgaste.ruido(x, z, 2.0, 7) < cobre && desgaste.ruido(x, z, 3.0, 8) < cobre - 0.35) {
+			return y + 2;
+		}
+		return h - y >= 0.5 ? y + 1.5 : y + 1;
+	}
+
+	/**
+	 * O topo do que a Estrada pôs na coluna (x, z) da rodovia r, onde 'p' é a posição do meio da coluna nela (o y
+	 * absoluto do chão em cima dela): a pista com a laje no meio bloco, o acostamento em bloco inteiro. NaN onde o chão
+	 * não é previsível pela conta: fora da faixa (o talude, que no corte fica acima), no trecho destruído, no buraco e na
+	 * pista coberta de areia (Estrada.pista). Para o que fica deitado no chão.
+	 */
+	static double topo(Trecho r, Posicao p, Greide greide, Desgaste desgaste, int x, int z) {
+		if (p == null) {
+			return Double.NaN;
+		}
+		double a = Math.abs(p.lado());
+		if (a >= r.via().borda || desgaste.destruido(r, p.estacao())) {
+			return Double.NaN;
+		}
+		double h = greide.altura(r, p.estacao());
+		int y = (int) Math.floor(h);
+		if (a >= r.via().meiaPista) {
+			return y + 1;
+		}
+		double cobre = desgaste.cobertura(r, p.estacao());
+		if (cobre > 0 && desgaste.ruido(x, z, 2.0, 7) < cobre || desgaste.buraco(x, z)) {
+			return Double.NaN;
+		}
+		if (a > r.via().meiaPista - 0.9 && desgaste.ruido(x, z, 3.0, 9) < 0.3) {
+			return y + 1;
+		}
+		return h - y >= 0.5 ? y + 1.5 : y + 1;
+	}
+
 	// ------------------------------------------------------------------------------------- o planejador
 	/** Um lugar no acostamento: a coluna, a estação e o lado dela na rodovia. */
 	private record Lugar(int x, int z, double estacao, double lado) {
@@ -320,10 +412,49 @@ public final class SinalizacaoDaPassagem {
 			return h - this.greide.chaoEm(l.x(), l.z()) - 1 <= Estrada.VAO_DA_PONTE;
 		}
 
+		/** A lança presa de uma mão, planejada: o rumo, o pivô (relativo ao canto do pé) e o comprimento abaixada. */
+		private record Braco(float rumo, double[] pivo, double total) {
+		}
+
+		/**
+		 * A lança presa da mão sigma no lugar l: o rumo da normal da rodovia (do acostamento para o meio da pista),
+		 * ±4°; o pivô (PoseDaCancela, atrás do mastro); o comprimento, do pivô até FOLGA_DO_MEIO antes do meio da
+		 * pista (de 2 a 5). Null se o pivô cair fora da rodovia.
+		 */
+		private Braco braco(Lugar l, int sigma) {
+			double[] d = Povoados.direcaoNaEstacao(this.r, l.estacao());
+			double rumoNormal = PoseDaCancela.rumoDoVetor(sigma * d[1], -sigma * d[0]);
+			float rumo = (float) (rumoNormal + this.dado(sigma, C_RUMO) * 8 - 4);
+			double[] pv = PoseDaCancela.pivo(FichaDaCancela.abaixada(rumo, 1));
+			Posicao ondePivo = this.naRodovia(l.x() + pv[0], l.z() + pv[2]);
+			if (ondePivo == null) {
+				return null;
+			}
+			return new Braco(rumo, pv, Math.max(2.0, Math.min(5.0, Math.abs(ondePivo.lado()) - FOLGA_DO_MEIO)));
+		}
+
+		/** O chão mais alto (relativo ao pé, y0) debaixo da lança presa até 'comprimento' do pivô, na horizontal; NaN fora da faixa. */
+		private double chaoDebaixo(Lugar l, Braco b, double comprimento, int y0) {
+			double[] v = PoseDaCancela.vetorDoRumo(b.rumo());
+			double ax = l.x() + b.pivo()[0];
+			double az = l.z() + b.pivo()[2];
+			double maior = Double.NEGATIVE_INFINITY;
+			for (int[] c : colunasDebaixo(ax, az, ax + v[0] * comprimento, az + v[1] * comprimento, LARGURA_DA_LANCA)) {
+				double t = teto(this.r, this.naRodovia(c[0] + 0.5, c[1] + 0.5), this.greide, this.desgaste, c[0], c[1]);
+				if (Double.isNaN(t)) {
+					return Double.NaN;
+				}
+				maior = Math.max(maior, t - y0);
+			}
+			return maior;
+		}
+
 		/**
 		 * O lugar do mastro da mão sigma: o primeiro acostamento antes do cruzamento (de 2 a RECUO_MAXIMO blocos)
-		 * do lado do trilho de onde vem quem chega, a LONGE_DO_TRILHO do eixo, com a ponta da lança abaixada a
-		 * PONTA_LONGE_DO_TRILHO (cancela.md, 6.1).
+		 * do lado do trilho de onde vem quem chega, a LONGE_DO_TRILHO do eixo, com a ponta da lança abaixada (a
+		 * de verdade: o rumo com o desvio, o pivô atrás do mastro) a PONTA_LONGE_DO_TRILHO (cancela.md, 6.1), e o
+		 * chão debaixo dela no máximo na laje (⛑ 07/10/2026, a revisão: no degrau do greide, a pista do lado fica um
+		 * bloco acima e enterrava a ponta da lança; no monte de areia, também).
 		 */
 		private Lugar lugarDoMastro(int sigma) {
 			double[] longe = Povoados.pontoNaEstacao(this.r, this.c.sRodovia() - sigma * 60.0);
@@ -341,10 +472,17 @@ public final class SinalizacaoDaPassagem {
 				if (Math.signum(lm) != ref || Math.abs(lm) < LONGE_DO_TRILHO) {
 					continue;
 				}
-				double[] p = Povoados.pontoNaEstacao(this.r, l.estacao());
-				double[] d = Povoados.direcaoNaEstacao(this.r, l.estacao());
-				double lp = this.ladoNoTrilho(p[0] - d[1] * sigma * FOLGA_DO_MEIO, p[1] + d[0] * sigma * FOLGA_DO_MEIO);
+				Braco b = this.braco(l, sigma);
+				if (b == null) {
+					continue;
+				}
+				double[] v = PoseDaCancela.vetorDoRumo(b.rumo());
+				double lp = this.ladoNoTrilho(l.x() + b.pivo()[0] + v[0] * b.total(), l.z() + b.pivo()[2] + v[1] * b.total());
 				if (Math.signum(lp) != ref || Math.abs(lp) < PONTA_LONGE_DO_TRILHO) {
+					continue;
+				}
+				int y0 = (int) Math.floor(this.greide.altura(this.r, l.estacao())) + 1;
+				if (!(this.chaoDebaixo(l, b, b.total(), y0) <= CHAO_DEBAIXO_DA_LANCA)) {
 					continue;
 				}
 				if (this.daOutraRodovia(l.x(), l.z(), l.lado()) || !this.firme(l, 2)) {
@@ -356,56 +494,43 @@ public final class SinalizacaoDaPassagem {
 		}
 
 		// ----------------------------------------------------------------------------- o chão das peças deitadas
-		/**
-		 * O topo do que a Estrada pôs na coluna (x, z) (o y absoluto do chão em cima dela): a pista com a laje no
-		 * meio bloco, o acostamento em bloco inteiro. NaN onde o chão não é previsível pela conta: fora da faixa, no
-		 * trecho destruído, no buraco e na pista coberta de areia (Estrada.pista).
-		 */
 		private double topo(int x, int z) {
-			Posicao p = this.naRodovia(x + 0.5, z + 0.5);
-			if (p == null) {
-				return Double.NaN;
-			}
-			double a = Math.abs(p.lado());
-			if (a >= this.r.via().borda || this.desgaste.destruido(this.r, p.estacao())) {
-				return Double.NaN;
-			}
-			double h = this.greide.altura(this.r, p.estacao());
-			int y = (int) Math.floor(h);
-			if (a >= this.r.via().meiaPista) {
-				return y + 1;
-			}
-			double cobre = this.desgaste.cobertura(this.r, p.estacao());
-			if (cobre > 0 && this.desgaste.ruido(x, z, 2.0, 7) < cobre || this.desgaste.buraco(x, z)) {
-				return Double.NaN;
-			}
-			if (a > this.r.via().meiaPista - 0.9 && this.desgaste.ruido(x, z, 3.0, 9) < 0.3) {
-				return y + 1;
-			}
-			return h - y >= 0.5 ? y + 1.5 : y + 1;
+			return SinalizacaoDaPassagem.topo(this.r, this.naRodovia(x + 0.5, z + 0.5), this.greide, this.desgaste, x, z);
 		}
 
 		/**
-		 * Cabe uma peça deitada de 'comprimento' blocos, de (ax, az) no rumo dado? O chão debaixo dela tem de ser
-		 * plano (o mesmo topo em todas as colunas), longe do trilho (do lado de quem chega) e longe das outras peças
-		 * desta mão. Devolve o chão relativo ao pé (y0), ou NaN.
+		 * Cabe uma peça deitada de 'comprimento' blocos, de (ax, az) no rumo dado? O chão debaixo do corpo dela (as
+		 * colunas a até 'corpo' do eixo: o gomo da lança, o cano do mastro) tem de ser plano, o mesmo topo em todas;
+		 * as abas (as colunas a até 'aba' do eixo, de 'desde' blocos até o fim: o sinal e a cruz do mastro deitado, de
+		 * frente para cima, de 0,25 a 0,56 acima do chão) não podem cair em chão mais alto nem fora da faixa, onde o
+		 * talude do corte fica um bloco acima (⛑ 07/10/2026, a revisão: só o eixo era conferido, de 0,5 em 0,5, e a aba
+		 * entrava na laje da pista ou no talude). E longe do trilho (do lado de quem chega) e das outras peças desta mão.
+		 * Devolve o chão relativo ao pé (y0), ou NaN.
 		 */
-		private double deitar(double ax, double az, double rumo, double comprimento, int y0, double ref) {
+		private double deitar(double ax, double az, double rumo, double comprimento, double corpo, double desde, double aba, int y0, double ref) {
 			double[] v = PoseDaCancela.vetorDoRumo(rumo);
 			double bx = ax + v[0] * comprimento;
 			double bz = az + v[1] * comprimento;
 			double topo = Double.NaN;
-			int n = (int) Math.ceil(comprimento / 0.5);
-			for (int i = 0; i <= n; i++) {
-				double u = Math.min(comprimento, i * 0.5);
-				double x = ax + v[0] * u;
-				double z = az + v[1] * u;
-				double t = this.topo((int) Math.floor(x), (int) Math.floor(z));
+			for (int[] k : colunasDebaixo(ax, az, bx, bz, corpo)) {
+				double t = this.topo(k[0], k[1]);
 				if (Double.isNaN(t) || !Double.isNaN(topo) && t != topo) {
 					return Double.NaN;
 				}
 				topo = t;
-				double lt = this.ladoNoTrilho(x, z);
+			}
+			if (aba > corpo) {
+				for (int[] k : colunasDebaixo(ax + v[0] * desde, az + v[1] * desde, bx, bz, aba)) {
+					double t = this.topo(k[0], k[1]);
+					if (Double.isNaN(t) || t > topo) {
+						return Double.NaN;
+					}
+				}
+			}
+			int n = (int) Math.ceil(comprimento / 0.5);
+			for (int i = 0; i <= n; i++) {
+				double u = Math.min(comprimento, i * 0.5);
+				double lt = this.ladoNoTrilho(ax + v[0] * u, az + v[1] * u);
 				if (Math.signum(lt) != ref || Math.abs(lt) < DEITADO_LONGE_DO_TRILHO) {
 					return Double.NaN;
 				}
@@ -430,10 +555,12 @@ public final class SinalizacaoDaPassagem {
 		/**
 		 * Procura onde deitar uma peça de 'comprimento' blocos perto do pé: primeiro no acostamento, para longe do
 		 * trilho (começando 'recuo' blocos depois do meio da coluna), girada de 0 a ±10°; depois atravessada na pista
-		 * da mão, saindo do pé, a ±20 a ±50° da normal; por último, no acostamento para o lado do trilho. Null se não
-		 * couber em nenhum (o chão debaixo dela tem de ser plano: no morro, com o degrau no meio, não cabe).
+		 * da mão, saindo do pé, a ±20 a ±50° da normal; depois no acostamento para o lado do trilho; por fim,
+		 * atravessada na pista começando já no asfalto (1,5 depois do meio do pé). Null se não couber em nenhum (o chão
+		 * debaixo dela tem de ser plano: no morro, com o degrau no meio, não cabe). O mastro deitado, com as abas de
+		 * 0,7, não cabe no acostamento de 1 bloco (a aba de fora cai no talude): fica atravessado na pista.
 		 */
-		private Deitada procurar(Lugar l, int sigma, double comprimento, double recuo, int y0, double ref) {
+		private Deitada procurar(Lugar l, int sigma, double comprimento, double recuo, double corpo, double desde, double aba, int y0, double ref) {
 			double[] d = Povoados.direcaoNaEstacao(this.r, l.estacao());
 			double cx = l.x() + 0.5;
 			double cz = l.z() + 0.5;
@@ -444,7 +571,7 @@ public final class SinalizacaoDaPassagem {
 			for (double giro : new double[] {0, 5, -5, 10, -10}) {
 				double ax = cx + ux * recuo;
 				double az = cz + uz * recuo;
-				double y = this.deitar(ax, az, rumoLonge + giro, comprimento, y0, ref);
+				double y = this.deitar(ax, az, rumoLonge + giro, comprimento, corpo, desde, aba, y0, ref);
 				if (!Double.isNaN(y)) {
 					return new Deitada(ax, az, rumoLonge + giro, y);
 				}
@@ -454,7 +581,7 @@ public final class SinalizacaoDaPassagem {
 			for (double giro : new double[] {35, -35, 50, -50, 20, -20}) {
 				double ax = cx + v[0] * 0.6;
 				double az = cz + v[1] * 0.6;
-				double y = this.deitar(ax, az, rumoPista + giro, comprimento, y0, ref);
+				double y = this.deitar(ax, az, rumoPista + giro, comprimento, corpo, desde, aba, y0, ref);
 				if (!Double.isNaN(y)) {
 					return new Deitada(ax, az, rumoPista + giro, y);
 				}
@@ -463,9 +590,20 @@ public final class SinalizacaoDaPassagem {
 			for (double giro : new double[] {0, 5, -5, 10, -10}) {
 				double ax = cx - ux * recuo;
 				double az = cz - uz * recuo;
-				double y = this.deitar(ax, az, rumoLonge + 180 + giro, comprimento, y0, ref);
+				double y = this.deitar(ax, az, rumoLonge + 180 + giro, comprimento, corpo, desde, aba, y0, ref);
 				if (!Double.isNaN(y)) {
 					return new Deitada(ax, az, rumoLonge + 180 + giro, y);
+				}
+			}
+			// atravessada na pista, já no asfalto: no trecho com a laje (o asfalto meio bloco acima do acostamento), a
+			// peça que sai do pé fica com o degrau no meio (⛑ 07/10/2026: com as abas conferidas, o mastro deitado só
+			// cabia na pista sem laje, e 60% dos mastros caídos viravam "ausente")
+			for (double giro : new double[] {35, -35, 50, -50, 20, -20}) {
+				double ax = cx + v[0] * 1.5;
+				double az = cz + v[1] * 1.5;
+				double y = this.deitar(ax, az, rumoPista + giro, comprimento, corpo, desde, aba, y0, ref);
+				if (!Double.isNaN(y)) {
+					return new Deitada(ax, az, rumoPista + giro, y);
 				}
 			}
 			return null;
@@ -499,14 +637,10 @@ public final class SinalizacaoDaPassagem {
 			int postes = this.dado(sigma, C_POSTES) < 0.4 ? 2 : 1;
 			boolean desbotada = this.dado(sigma, C_DESBOTADA) < 0.35;
 
-			// a lança: no rumo da normal (do acostamento para o meio da pista), ±4°
-			double rumoNormal = PoseDaCancela.rumoDoVetor(sigma * d[1], -sigma * d[0]);
-			float rumo = (float) (rumoNormal + this.dado(sigma, C_RUMO) * 8 - 4);
-			FichaDaCancela semLanca = new FichaDaCancela(Lanca.SEM_LANCA, rumo, 0, 0, desbotada, 0, 0, 0, 0, 0, 0, mastro, 0, 0, 0, 0, 0, 0,
-					sinal, cruz);
-			double[] pv = PoseDaCancela.pivo(semLanca);
-			Posicao ondePivo = this.naRodovia(l.x() + pv[0], l.z() + pv[2]);
-			double total = Math.max(2.0, Math.min(5.0, Math.abs(ondePivo.lado()) - FOLGA_DO_MEIO));
+			// a lança: no rumo da normal (do acostamento para o meio da pista), ±4° (a mesma conta do lugarDoMastro)
+			Braco braco = this.braco(l, sigma);
+			float rumo = braco.rumo();
+			double total = braco.total();
 			float erguida = 0;
 			float comprimento = 0;
 			Deitada pedaco = null;
@@ -523,6 +657,11 @@ public final class SinalizacaoDaPassagem {
 				case QUEBRADA -> {
 					erguida = (float) -(5 + this.dado(sigma, C_PENDE) * 20);
 					comprimento = (float) Math.min(total - 0.8, 0.6 + this.dado(sigma, C_TOCO) * 1.2);
+					// o toco pende só até a ponta (o ponto mais baixo dele) encostar no chão mais alto debaixo dele: a laje da
+					// pista fica meio bloco acima do pé (⛑ 07/10/2026, a revisão: 1,8 bloco pendendo 25° descia a ponta a 0,15
+					// do pé, e 142 de 699 tocos entravam no asfalto). O lugarDoMastro garante o chão na laje, no máximo.
+					double folga = PoseDaCancela.PIVO_Y - PoseDaCancela.MEIA_ALTURA_DA_LANCA - this.chaoDebaixo(l, braco, comprimento, y0);
+					erguida = (float) -Math.min(-erguida, Math.toDegrees(Math.asin(Math.max(0, Math.min(1, folga / comprimento)))));
 					pedacoComprimento = total - comprimento - this.dado(sigma, C_SOBRA) * 0.2;
 					FichaDaCancela toco = new FichaDaCancela(Lanca.QUEBRADA, rumo, erguida, comprimento, desbotada, 0, 0, 0, 0, 0, 0, mastro, 0, 0, 0,
 							0, 0, 0, sinal, cruz);
@@ -531,7 +670,7 @@ public final class SinalizacaoDaPassagem {
 					double az = l.z() + quebra[2];
 					double g0 = (this.dado(sigma, C_GIRO_PEDACO) * 2 - 1) * 35;
 					for (double giro : new double[] {g0, -g0, g0 / 2, -g0 / 2, 0}) {
-						double y = this.deitar(ax, az, rumo + giro, pedacoComprimento, y0, ref);
+						double y = this.deitar(ax, az, rumo + giro, pedacoComprimento, LARGURA_DA_LANCA, 0, 0, y0, ref);
 						if (!Double.isNaN(y)) {
 							pedaco = new Deitada(ax, az, rumo + giro, y);
 							this.ocupar(ax, az, rumo + giro, pedacoComprimento);
@@ -549,7 +688,7 @@ public final class SinalizacaoDaPassagem {
 			if (mastro == Mastro.SEM_TOPO || mastro == Mastro.DERRUBADO) {
 				postesDeitados = mastro == Mastro.DERRUBADO ? postes + 1 : 0;
 				double comp = postesDeitados + 2.25;
-				deitado = this.procurar(l, sigma, comp, mastro == Mastro.DERRUBADO ? 0.3 : 1.0, y0, ref);
+				deitado = this.procurar(l, sigma, comp, mastro == Mastro.DERRUBADO ? 0.3 : 1.0, LARGURA_DO_CANO, postesDeitados, LARGURA_DAS_ABAS, y0, ref);
 				if (deitado != null) {
 					this.ocupar(deitado.x(), deitado.z(), deitado.rumo(), comp);
 				}
@@ -557,7 +696,7 @@ public final class SinalizacaoDaPassagem {
 			// a lança inteira no chão
 			if (lanca == Lanca.NO_CHAO) {
 				pedacoComprimento = total;
-				pedaco = this.procurar(l, sigma, total, 0.6, y0, ref);
+				pedaco = this.procurar(l, sigma, total, 0.6, LARGURA_DA_LANCA, 0, 0, y0, ref);
 				if (pedaco != null) {
 					this.ocupar(pedaco.x(), pedaco.z(), pedaco.rumo(), total);
 				} else {

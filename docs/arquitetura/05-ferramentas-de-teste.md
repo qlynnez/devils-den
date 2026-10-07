@@ -241,7 +241,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   falta uma luz, a cruz desbotada, a meia e a torta, o mastro de 2 postes e a passagem sem cancela; a placa de aviso
   inteira, torta, caída, toco e furada. Mais duas passagens planejadas pela conta (a FECHADA, com o trilho a 60°, e a
   ABANDONADA, a 40°) numa rodovia reta de teste, com as placas de aviso nas duas mãos (o trilho é um risco de
-  cascalho). Leva a câmera para a frente da primeira fileira e diz onde ficam as outras. ⚠ Escreve no mundo de teste.
+  cascalho). Em todos os mastros, o sinal e a cruz olham para a frente da caixa de cada lança, como na passagem
+  planejada (⛑ 07/10/2026: olhando todos para o norte, a vitrine escondia a lança levantada atravessando a luz). Leva a
+  câmera para a frente da primeira fileira e diz onde ficam as outras. ⚠ Escreve no mundo de teste.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

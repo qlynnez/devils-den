@@ -15,6 +15,7 @@ import com.devilsden.ruinas.estrada.FichaDaCancela.Mastro;
  * giros da cancela ([[a-convencao-do-sinal-mora-num-lugar-so]]):
  * - girarParaORumo: o +X da peça vira o rumo, na convenção do Carro.rumo (0 sul, 90 oeste; vetor (-sen, cos));
  *   é o girarY(-rumo - 90) do PoseStack (o Axis.YP do jogo gira pela mão direita: +X vai para (cos a, -sen a));
+ *   com ele, o -Z da caixa (a frente, frenteDaCaixa) olha para o rumo - 90 e o pivô fica no +Z, atrás do mastro;
  * - erguer: o +X sobe acima da horizontal (girarZ(+graus));
  * - deitar (o mastro): o alto do poste (+Y) vira o rumo e a frente do sinal e da cruz (-Z) fica para cima.
  * As peças são modelos de bloco (o espaço de 0 a 1), desenhados com o renderSingleBlock: não são ModelPart, então
@@ -24,10 +25,15 @@ import com.devilsden.ruinas.estrada.FichaDaCancela.Mastro;
  * Conta pura (PoseDaCancelaTest).
  */
 public final class PoseDaCancela {
-	/** O pivô da lança no quadro da caixa (antes do giro pelo rumo, que é em volta do meio da coluna): 14,5 px de altura, ao lado do mastro. */
+	/**
+	 * O pivô da lança no quadro da caixa (antes do giro pelo rumo, que é em volta do meio da coluna): 14,5 px de altura,
+	 * ATRÁS do mastro (o +Z do modelo, do lado do trilho), onde o sinal e a cruz não têm nada. ⛑ 07/10/2026 (a revisão):
+	 * na frente (z 2,25), do lado das luzes, a lança levantada atravessava a caixa de luz do lado da pista em 1.014 de
+	 * 1.315 levantadas nos mastros inteiros (SinalizacaoDaPassagemTest.aLancaNaoAtravessaOSinalNemACruz).
+	 */
 	public static final double PIVO_X = 0.5;
 	public static final double PIVO_Y = 14.5 / 16;
-	public static final double PIVO_Z = 2.25 / 16;
+	public static final double PIVO_Z = 13.75 / 16;
 	/** Meia altura da lança (2 px): o eixo do pedaço deitado fica isto acima do chão. */
 	public static final double MEIA_ALTURA_DA_LANCA = 1.0 / 16;
 	/** O raio do poste (4 px de grossura): o eixo do mastro deitado fica isto acima do chão. */
@@ -82,6 +88,15 @@ public final class PoseDaCancela {
 	/** O +X do modelo sobe 'graus' acima da horizontal (negativo: desce). */
 	public static void erguer(Destino d, double graus) {
 		d.girarZ(graus);
+	}
+
+	/**
+	 * Para onde olha a frente da caixa da lança de rumo dado (o -Z do modelo da caixa: o rumo - 90, de 0 a 360): o lado
+	 * de quem chega, para onde o sinal e a cruz do mastro olham. O pivô fica do outro lado (PIVO_Z).
+	 */
+	public static double frenteDaCaixa(double rumo) {
+		double f = (rumo - 90) % 360;
+		return f < 0 ? f + 360 : f;
 	}
 
 	/** O rumo (graus, de 0 a 360) do vetor horizontal (vx, vz): o inverso de (-sen r, cos r). */

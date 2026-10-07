@@ -43,7 +43,9 @@ cancela de cada pé, as placas de aviso e as **reservas** na rodovia. Quem escre
 - **A semente:** a do trilho, a da rodovia e a do ponto, misturadas com o sal próprio (`SAL_PASSAGEM`); os sorteios
   são o dado do Povoados sobre ela, nos canais de 1100 a 1119 (a faixa 1100-1149 da passagem, plano 3.1; `C_CENA = 1100`).
 - **O lugar do mastro:** o primeiro acostamento antes do cruzamento (de 2 a 40 blocos), do lado do trilho de onde vem
-  quem chega, a 4,5 ou mais do eixo do trilho, com a ponta da lança abaixada a 3 ou mais dele (o vagão passa); fora de
+  quem chega, a 4,5 ou mais do eixo do trilho, com a ponta da lança abaixada (a de verdade: o pivô atrás do mastro e o
+  desvio de ±4°) a 3 ou mais dele (o vagão passa); com o chão debaixo da lança abaixada no máximo na laje, meio bloco
+  acima do pé (no degrau do greide a pista do lado sobe um bloco, e no monte de areia também: procura adiante); fora de
   outra rodovia, do trecho destruído e da ponte. O pé fica em cima do acostamento (o greide da coluna + 1).
 - **A cena** (por passagem) e **os estados** (por mão), proposta do agente tirada do estudo (cancela.md, 6.3):
 
@@ -59,13 +61,17 @@ cancela de cada pé, as placas de aviso e as **reservas** na rodovia. Quem escre
   só o pé). O sinal: apagado 55, quebrado 30, falta uma luz 15. A cruz: inteira 45, desbotada 35, meia 20, e torta
   (girada um passo de 22,5°) em 20%. Dois postes em 40%; a lança desbotada em 35%.
 - **A lança:** abaixada, erguida de 0 a 3°; levantada, de 72 a 88°; quebrada, o toco de 0,6 a 1,8 bloco pende de 5 a
-  25° e o resto fica no asfalto debaixo da quebra, girado até ±35°. O comprimento é a distância do pivô ao meio da
-  pista menos 0,3.
+  25°, só até a ponta encostar no chão mais alto debaixo dele (a laje da pista), e o resto fica no asfalto debaixo da
+  quebra, girado até ±35°. O comprimento é a distância do pivô ao meio da pista menos 0,3.
 - **As peças deitadas** (o pedaço da lança, a lança inteira no chão, o mastro caído) são desenho, não bloco: só entram
-  onde o chão debaixo delas é plano pela conta (a mesma regra da Estrada: a laje no meio bloco, o buraco, a areia, a
-  borda esfarelada, o trecho destruído), longe do trilho e sem encostar uma na outra. Procuram primeiro o acostamento,
-  para longe do trilho; depois atravessadas na pista; por último o acostamento para o lado do trilho. Sem lugar, a
-  lança no chão vira "sem lança" e o mastro caído vira "ausente".
+  onde o chão debaixo do corpo delas (todas as colunas a até 0,1 do eixo da lança e a até 0,15 do cano do mastro) é
+  plano pela conta (a mesma regra da Estrada: a laje no meio bloco, o buraco, a areia, a borda esfarelada, o trecho
+  destruído), longe do trilho e sem encostar uma na outra. As abas do mastro deitado (o sinal e a cruz, de frente para
+  cima, até 0,69 do eixo) não caem em chão mais alto nem fora da faixa: no corte, o talude fica um bloco acima. Por
+  isso o mastro deitado quase nunca cabe no acostamento de 1 bloco e fica atravessado na pista. Procuram primeiro o
+  acostamento, para longe do trilho; depois atravessadas na pista, saindo do pé; depois o acostamento para o lado do
+  trilho; por fim atravessadas na pista já no asfalto (no trecho com a laje). Sem lugar, a lança no chão vira "sem
+  lança" e o mastro caído vira "ausente".
 - **As reservas:** um retângulo {estação de, estação até, lado de, lado até} por mão (o pé, a caixa, a lança e as peças
   deitadas, com 0,6 de folga) e por placa, o mesmo formato das reservas da Sinalizacao, para os carros e os postes
   desviarem. Só geometria e o greide da rodovia: não lê o perfil do trilho.
@@ -84,6 +90,11 @@ cancela de cada pé, as placas de aviso e as **reservas** na rodovia. Quem escre
   (-sen, cos)); o +X da peça vira o rumo com `girarY(-rumo - 90)`; a erguida é o giro em Z. As peças são modelos de
   bloco (não ModelPart): os giros não invertem ([[../aprendizados/o-modelo-invertido-inverte-a-rotacao]] vale só para
   o modelo de entidade).
+- **O pivô fica atrás do mastro** (o +Z da caixa, do lado do trilho; `PIVO_Z` = 13,75 px), e a frente da caixa (o -Z,
+  `frenteDaCaixa` = o rumo da lança - 90) é o lado de quem chega, para onde o sinal e a cruz olham. ⛑ 07/10/2026 (a
+  revisão): com o pivô na frente, do lado das luzes, a lança levantada se inclina para a pista e atravessava a caixa
+  de luz do lado da pista em 1.014 de 1.315 levantadas nos mastros inteiros; atrás, onde o sinal e a cruz não têm
+  nada, nenhuma. A vitrine escondia: punha todos os sinais olhando para o norte e as lanças em rumos soltos.
 - **As peças** são os estados do bloco `peca_da_cancela` (sem item, nunca posto no mundo): a caixa, o contrapeso e os
   gomos da lança (a listrada, a ponta com o refletor e a ponta partida, e as desbotadas). A lança é feita de gomos de
   1 bloco (a listra branca de 8 px emenda de um para o outro) e o último esticado de 0,5 a 1,5. O mastro deitado usa
@@ -125,25 +136,37 @@ os postes de luz, o mobiliário e a Frota somam as reservas.
 
 ## Medido
 
-### Na conta (SinalizacaoDaPassagemTest, PoseDaCancelaTest e EtiquetasDaCancelaTest, 22 testes, 07/10/2026)
+### Na conta (SinalizacaoDaPassagemTest, PoseDaCancelaTest e EtiquetasDaCancelaTest, 25 testes, 07/10/2026)
 3.000 cruzamentos sintéticos (uma rodovia reta e um trilho reto, de 25 a 90 graus, em todos os rumos, num chão
-ondulado de ±9 blocos):
-- **toda mão achou lugar** (6.000 de 6.000); o maior recuo antes do cruzamento foi de 33,6 blocos;
+ondulado de ±9 blocos), depois das correções da revisão (o pivô atrás do mastro, o toco e o chão debaixo da lança, as
+abas do mastro deitado):
+- **toda mão achou lugar** (6.000 de 6.000); o maior recuo antes do cruzamento foi de 35,9 blocos (33,6 antes de
+  conferir o chão debaixo da lança);
 - **as cenas:** fechada 29,4%, aberta 21,5%, abandonada 32,8%, arrasada 9,4%, sem cancela 6,8%;
-- **as lanças** (6.000 mãos): abaixada 1.931, levantada 1.550, quebrada 699, no chão 480, sem lança 1.340. A lança
-  abaixada saiu com 3,19 a 4,22 blocos. A lança no chão que as cenas pedem (pela chance, ~680) coube em ~70%; no
+- **as lanças** (6.000 mãos): abaixada 1.931, levantada 1.550, quebrada 699, no chão 492, sem lança 1.328. A lança
+  abaixada saiu com 3,18 a 4,22 blocos. A lança no chão que as cenas pedem (pela chance, ~680) coube em ~72%; no
   resto, o chão debaixo não era plano (o degrau do morro) e ela virou "sem lança";
-- **os mastros:** inteiro 4.652, sem o topo 682, derrubado 275, ausente 391; de pé, o sinal apagado 54%, quebrado 31%,
-  falta uma 15%; a cruz inteira 45%, desbotada 36%, meia 19%, torta 19,5%; dois postes 41,8%;
+- **os mastros:** inteiro 4.652, sem o topo 503, derrubado 234, ausente 611 (com as abas conferidas, o mastro caído
+  que as cenas pedem, ~1.100, coube em 737; antes, sem conferir as abas, 957 cabiam, alguns com a aba enterrada; o
+  resto vira "ausente"); de pé, o sinal apagado 54%,
+  quebrado 31%, falta uma 15%; a cruz inteira 45%, desbotada 36%, meia 19%, torta 19,5%; dois postes 41,8%;
+- **a lança presa e o mastro:** nenhuma das 3.522 lanças presas em mastros inteiros (1.315 levantadas) atravessa o
+  sinal, a cruz ou o cano, no giro que o plano deu a eles (antes, com o pivô na frente: 1.014 levantadas);
+- **acima do asfalto:** a face de baixo da lança abaixada e do toco fica acima do chão mais alto de cada coluna
+  debaixo dela em todos os 789.921 pontos (a menor folga, 0,001: o toco encostado); antes, 142 dos 699 tocos e 79
+  lanças abaixadas (no degrau do greide) entravam no asfalto;
+- **as peças deitadas:** 1.011 pedaços de lança e 737 mastros deitados, o corpo no chão plano e as abas (50.862
+  pontos) nunca fora da faixa nem em chão mais alto;
 - **as placas de aviso:** 41,8% das mãos (a chance é 45%; o resto não achou lugar); forçadas nas duas mãos, 184 de 200;
-- **as reservas** cobriram todos os 31.730 pontos das peças (o pé, a raiz e a ponta da lança, os pedaços e os mastros
+- **as reservas** cobriram todos os 30.510 pontos das peças (o pé, a raiz e a ponta da lança, os pedaços e os mastros
   deitados) e todas as placas;
 - **a convenção:** a ponta da lança aponta para o rumo da ficha em todos os rumos e erguidas testados (também pendendo);
-  o mastro deitado fica com a frente para cima em todos os 16 rumos; o fim do último gomo desenhado é a ponta da conta;
+  a frente da caixa é o frenteDaCaixa e o pivô fica do outro lado, em todos os rumos; o mastro deitado fica com a
+  frente para cima em todos os 16 rumos; o fim do último gomo desenhado é a ponta da conta;
 - **a ordem dos chunks:** o mesmo cruzamento, com o Trecho recriado (arrays novos), o greide e o povoados novos, dá o
   mesmo plano (300 cruzamentos);
-- **o custo:** os 3.000 planos, com o greide de mentira, em ~0,65 s (~0,2 ms cada); no jogo, cada mão mede o chão cru
-  uma ou duas vezes (a ponte), ~2 ms cada.
+- **o custo:** os 3.000 planos, com o greide de mentira, em ~0,7 s (~0,25 ms cada); no jogo, cada mão mede o chão cru
+  uma ou duas vezes (a ponte), ~2 ms cada (as correções não mediram o chão cru de novo: o talude fica de fora).
 
 ### No jogo
 Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pelo integrador.
@@ -154,6 +177,9 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
   de atualização do BE). Posta com a mão, a lança aparece abaixada à direita de quem pôs.
 - **A lança aponta para o lado errado (ou espelhada):** alguém mexeu na convenção fora da PoseDaCancela. O
   PoseDaCancelaTest pega pela ponta, em rumos quebrados.
+- **A lança levantada atravessa a luz do sinal:** o pivô voltou para a frente do mastro (o lado do sinal), ou o sinal
+  deixou de olhar para a frente da caixa. O SinalizacaoDaPassagemTest pega no giro planejado; a vitrine mostra (os
+  sinais dela olham para a frente da caixa de cada lança).
 - **A cruz ou o sinal olham para o lado errado num giro quebrado:** o sinal do giro do elemento no
   `lab/gera_cancela.py` (a conferência do fim reprova).
 - **A cancela pisca ou some atrás da câmera de perto:** a guarda do quadro não foi iniciada, ou a caixa do desenho
@@ -169,7 +195,8 @@ Ainda não: as fotos (a vitrine e as passagens de verdade) vêm na rodada 3, pel
   medidas.
 - **Um canal novo:** dentro de 1100-1149; o teste dos canais reprova o que sair da faixa ou repetir.
 - **A geometria da caixa e da lança:** o pivô (PoseDaCancela) e os modelos das peças (`lab/gera_cancela.py`) andam
-  juntos.
+  juntos; as caixas do sinal e a chapa da cruz estão copiadas no SinalizacaoDaPassagemTest (a lança não atravessa o
+  mastro): mexeu no modelo do sinal ou da cruz, mexa lá também.
 - **Um estado novo do sinal ou da cruz:** o enum da ficha e o do bloco têm os mesmos nomes (o teste confere).
 - **A ferrugem das placas:** a placa de aviso é uma Placa: quando as placas ganharem a ferrugem, ela entra junto (a
   textura e o modelo de cada grau).

@@ -23,6 +23,9 @@ import com.devilsden.ruinas.estrada.FichaDaCancela.Cruz;
 import com.devilsden.ruinas.estrada.FichaDaCancela.Lanca;
 import com.devilsden.ruinas.estrada.FichaDaCancela.Mastro;
 import com.devilsden.ruinas.estrada.FichaDaCancela.Sinal;
+import com.devilsden.ruinas.estrada.PoseDaCancela.Desenho;
+import com.devilsden.ruinas.estrada.PoseDaCancela.Matriz;
+import com.devilsden.ruinas.estrada.PoseDaCancela.Peca;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Aviso;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Bloco;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Cena;
@@ -295,6 +298,178 @@ class SinalizacaoDaPassagemTest {
 		System.out.printf(Locale.ROOT, "[medida] %d lanças abaixadas, de %.2f a %.2f blocos%n", n, menor, maior);
 	}
 
+	/**
+	 * As caixas do sinal das duas luzes (a travessa, os fundos, as caixas de luz e as viseiras) e a chapa da cruz, em
+	 * pixels, no modelo virado para o norte ({x0, y0, z0, x1, y1, z1}, os do lab/gera_cancela.py): ficam todas na frente
+	 * do mastro (z menor que 6).
+	 */
+	private static final double[][] CAIXAS_DO_SINAL = {{-2, 8.5, 5, 18, 10, 6}, {-3, 2, 4.5, 4, 9, 5}, {12, 2, 4.5, 19, 9, 5}, {-2, 3, 2, 3, 8, 4.5},
+			{13, 3, 2, 18, 8, 4.5}, {-2.5, 8, 1, 3.5, 8.5, 4.5}, {12.5, 8, 1, 18.5, 8.5, 4.5}};
+	private static final double[][] CAIXAS_DA_CRUZ = {{-2, 0, 5.25, 18, 20, 5.75}};
+	private static final Set<Peca> GOMOS = Set.of(Peca.LANCA, Peca.LANCA_DESBOTADA, Peca.PONTA, Peca.PONTA_DESBOTADA, Peca.PARTIDA,
+			Peca.PARTIDA_DESBOTADA);
+
+	/** A ficha só com a lança presa (sem o pedaço no chão e sem o mastro deitado). */
+	private static FichaDaCancela soAPresa(FichaDaCancela f) {
+		return new FichaDaCancela(f.lanca(), f.rumo(), f.erguida(), f.comprimento(), f.desbotada(), 0, 0, 0, 0, 0, 0, Mastro.INTEIRO, 0, 0, 0, 0, 0, 0,
+				f.sinal(), f.cruz());
+	}
+
+	/**
+	 * Os pontos da casca da lança presa (os gomos, com a folga do refletor da ponta: de 6,5 a 9,5 px de altura e de
+	 * 6,75 a 9,25 px de largura), relativos ao canto do pé, a cada 1/32 do gomo. 'deBaixo': só a face de baixo (a do
+	 * gomo em 7 px; a do refletor, no fim da ponta, em 6,5).
+	 */
+	private static List<double[]> pontosDaLanca(FichaDaCancela f, boolean deBaixo) {
+		Matriz m = new Matriz();
+		PoseDaCancela.desenhar(soAPresa(f), true, m);
+		List<double[]> pontos = new ArrayList<>();
+		for (Desenho d : m.desenhos()) {
+			if (!GOMOS.contains(d.peca())) {
+				continue;
+			}
+			boolean ponta = d.peca() == Peca.PONTA || d.peca() == Peca.PONTA_DESBOTADA;
+			for (double x = 0; x <= 1.0001; x += 1.0 / 32) {
+				double[] alturas = !deBaixo ? new double[] {6.5 / 16, 0.5, 9.5 / 16} : new double[] {ponta && x >= 14.5 / 16 ? 6.5 / 16 : 7.0 / 16};
+				for (double y : alturas) {
+					for (double z : new double[] {6.75 / 16, 0.5, 9.25 / 16}) {
+						pontos.add(d.ponto(x, y, z));
+					}
+				}
+			}
+		}
+		return pontos;
+	}
+
+	/**
+	 * O ponto p (relativo ao canto do pé) cai dentro de uma das caixas do bloco que fica 'acima' blocos acima do pé,
+	 * com a frente no ROTATION_16 'giro'? O modelo virado para o norte gira para o rumo r × 22,5 pelo girarY(180 - r × 22,5)
+	 * (o giro do Axis do jogo; a conferência do lab/gera_cancela.py garante a frente de cada giro).
+	 */
+	private static boolean dentro(double[] p, int acima, int giro, double[][] caixas) {
+		double g = Math.toRadians(PoseDaCancela.rumoDaRotacao16(giro) - 180);
+		double wx = (p[0] - 0.5) * 16;
+		double wz = (p[2] - 0.5) * 16;
+		double mx = 8 + wx * Math.cos(g) + wz * Math.sin(g);
+		double mz = 8 - wx * Math.sin(g) + wz * Math.cos(g);
+		double my = (p[1] - acima) * 16;
+		for (double[] c : caixas) {
+			if (mx > c[0] + 0.01 && mx < c[3] - 0.01 && my > c[1] + 0.01 && my < c[4] - 0.01 && mz > c[2] + 0.01 && mz < c[5] - 0.01) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A lança presa (a abaixada, a levantada e o toco) não atravessa o sinal, a cruz nem o cano do mastro inteiro, no
+	 * giro que o plano deu a eles (⛑ 07/10/2026, a revisão: com o pivô na frente do mastro, do lado das luzes, a
+	 * levantada atravessava a caixa de luz do lado da pista; a vitrine, com os sinais olhando todos para o norte, escondia).
+	 */
+	@Test
+	void aLancaNaoAtravessaOSinalNemACruz() {
+		int maos = 0;
+		int levantadas = 0;
+		int batidas = 0;
+		Map<Lanca, Integer> porLanca = new EnumMap<>(Lanca.class);
+		for (Caso k : casos()) {
+			for (Mao m : k.p().maos()) {
+				FichaDaCancela f = m.ficha();
+				if (f == null || !f.lancaNaCaixa() || f.mastro() != Mastro.INTEIRO) {
+					continue;
+				}
+				Bloco sinal = null;
+				Bloco cruz = null;
+				for (Bloco b : m.blocos()) {
+					sinal = b.coisa() == Coisa.SINAL ? b : sinal;
+					cruz = b.coisa() == Coisa.CRUZ ? b : cruz;
+				}
+				assertNotNull(sinal);
+				boolean bateu = false;
+				for (double[] p : pontosDaLanca(f, false)) {
+					boolean noCano = p[1] > 0 && Math.abs(p[0] - 0.5) < 0.125 && Math.abs(p[2] - 0.5) < 0.125;
+					bateu |= noCano || dentro(p, sinal.y() - m.y(), sinal.giro(), CAIXAS_DO_SINAL) || dentro(p, cruz.y() - m.y(), cruz.giro(), CAIXAS_DA_CRUZ);
+				}
+				maos++;
+				levantadas += f.lanca() == Lanca.LEVANTADA ? 1 : 0;
+				if (bateu) {
+					batidas++;
+					porLanca.merge(f.lanca(), 1, Integer::sum);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d lanças presas em mastros inteiros (%d levantadas): %d atravessam o sinal, a cruz ou o cano %s%n", maos,
+				levantadas, batidas, porLanca);
+		assertTrue(levantadas > 500);
+		assertEquals(0, batidas, "lanças que atravessam o mastro: " + porLanca);
+	}
+
+	/**
+	 * O chão mais alto que a Estrada pode pôr na coluna (x, z) (a regra da Estrada.pista, sem ler a conta da
+	 * sinalização): o acostamento no bloco inteiro; a pista na laje, se o greide pedir, ou no monte de areia; o
+	 * entulho do trecho destruído. NaN fora da faixa.
+	 */
+	private static double chaoMaisAlto(Caso k, Desgaste d, int x, int z) {
+		Trecho r = k.c().rodovia();
+		Posicao p = Povoados.posicao(r, x + 0.5, z + 0.5);
+		double a = Math.abs(p.lado());
+		if (a >= BORDA) {
+			return Double.NaN;
+		}
+		double h = k.g().altura(r, p.estacao());
+		int y = (int) Math.floor(h);
+		if (d.destruido(r, p.estacao())) {
+			return y + 2;
+		}
+		if (a >= MEIA_PISTA) {
+			return y + 1;
+		}
+		double cobre = d.cobertura(r, p.estacao());
+		if (cobre > 0.5 && d.ruido(x, z, 2.0, 7) < cobre && d.ruido(x, z, 3.0, 8) < cobre - 0.35) {
+			return y + 2;
+		}
+		return h - y >= 0.5 ? y + 1.5 : y + 1;
+	}
+
+	/**
+	 * A lança abaixada e o toco da quebrada ficam acima do asfalto em todo o comprimento: a face de baixo, ponto a
+	 * ponto, acima do chão mais alto da coluna debaixo dela (⛑ 07/10/2026, a revisão: o toco de 1,8 bloco pendendo 25°
+	 * entrava na laje da pista).
+	 */
+	@Test
+	void aLancaPresaFicaAcimaDoAsfalto() {
+		Desgaste d = new Desgaste(SAL);
+		int pontos = 0;
+		int tocos = 0;
+		double menorFolga = 99;
+		Map<Lanca, Integer> enterradas = new EnumMap<>(Lanca.class);
+		for (Caso k : casos()) {
+			for (Mao m : k.p().maos()) {
+				FichaDaCancela f = m.ficha();
+				if (f == null || f.lanca() != Lanca.ABAIXADA && f.lanca() != Lanca.QUEBRADA) {
+					continue;
+				}
+				tocos += f.lanca() == Lanca.QUEBRADA ? 1 : 0;
+				boolean enterrada = false;
+				for (double[] p : pontosDaLanca(f, true)) {
+					double chao = chaoMaisAlto(k, d, (int) Math.floor(m.x() + p[0]), (int) Math.floor(m.z() + p[2]));
+					assertFalse(Double.isNaN(chao), "a lança fora da faixa");
+					double folga = m.y() + p[1] - chao;
+					menorFolga = Math.min(menorFolga, folga);
+					enterrada |= folga < -1e-6;
+					pontos++;
+				}
+				if (enterrada) {
+					enterradas.merge(f.lanca(), 1, Integer::sum);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d pontos de baixo das lanças abaixadas e dos tocos (%d tocos); a menor folga ao chão: %.3f; enterradas %s%n",
+				pontos, tocos, menorFolga, enterradas);
+		assertTrue(tocos > 300);
+		assertTrue(enterradas.isEmpty(), "lanças enterradas no asfalto: " + enterradas);
+	}
+
 	/** As reservas: o pé, a caixa, a raiz e a ponta da lança, o pedaço no chão e o mastro deitado ficam dentro de uma. */
 	@Test
 	void asReservasCobremTudo() {
@@ -350,11 +525,24 @@ class SinalizacaoDaPassagemTest {
 		System.out.printf(Locale.ROOT, "[medida] %d pontos das peças, todos nas reservas%n", pontos);
 	}
 
-	/** As peças deitadas ficam na faixa da rodovia, no chão dela (o topo do asfalto ou do acostamento), longe do trilho. */
+	/** O topo da conta (o que a Estrada põe) na coluna (x, z) da rodovia do caso. */
+	private static double topo(Caso k, Desgaste d, int x, int z) {
+		Trecho r = k.c().rodovia();
+		return SinalizacaoDaPassagem.topo(r, Povoados.posicao(r, x + 0.5, z + 0.5), k.g(), d, x, z);
+	}
+
+	/**
+	 * As peças deitadas ficam na faixa da rodovia, longe do trilho, deitadas no chão dela: o corpo (o gomo da lança, o
+	 * cano do mastro) inteiro no chão plano do topo da conta; as abas do mastro deitado (o sinal e a cruz, até 11 px
+	 * do eixo, de frente para cima) nunca sobre chão mais alto nem fora da faixa (⛑ 07/10/2026, a revisão: o teste só
+	 * conferia o eixo, e a aba de dentro entrava na laje da pista e a de fora no talude do corte).
+	 */
 	@Test
 	void asPecasDeitadasFicamNoChaoDaRodovia() {
+		Desgaste d = new Desgaste(SAL);
 		int pedacos = 0;
 		int deitados = 0;
+		int abas = 0;
 		for (Caso k : casos()) {
 			Trecho r = k.c().rodovia();
 			for (Mao m : k.p().maos()) {
@@ -362,28 +550,47 @@ class SinalizacaoDaPassagemTest {
 				if (f == null) {
 					continue;
 				}
-				List<double[]> eixos = new ArrayList<>();
+				// {o eixo, o chão (y absoluto), a meia largura do corpo, de onde começam as abas (fração do eixo), a meia largura delas}
+				List<double[][]> pecas = new ArrayList<>();
 				if (f.temPedaco()) {
-					eixos.add(PoseDaCancela.eixoDoPedaco(f));
 					assertTrue(f.pedacoY() * 2 == Math.rint(f.pedacoY() * 2) && Math.abs(f.pedacoY()) <= 1.5, "o chão do pedaço: " + f.pedacoY());
+					pecas.add(new double[][] {PoseDaCancela.eixoDoPedaco(f), {m.y() + f.pedacoY(), 0.75 / 16, 1, 0}});
 					pedacos++;
 				}
 				if (f.mastroDeitado()) {
-					eixos.add(PoseDaCancela.eixoDoMastro(f));
+					double comp = f.comprimentoDoMastroDeitado();
+					pecas.add(new double[][] {PoseDaCancela.eixoDoMastro(f), {m.y() + f.mastroY(), 2.0 / 16, f.postesDeitados() / comp, 11.0 / 16}});
 					deitados++;
 				}
-				for (double[] e : eixos) {
-					for (double u = 0; u <= 1; u += 0.1) {
+				for (double[][] p : pecas) {
+					double[] e = p[0];
+					double chao = p[1][0];
+					double len = Math.hypot(e[3] - e[0], e[5] - e[2]);
+					double nx = -(e[5] - e[2]) / len;
+					double nz = (e[3] - e[0]) / len;
+					for (double u = 0; u <= 1.0001; u += 0.025) {
 						double x = m.x() + e[0] + (e[3] - e[0]) * u;
 						double z = m.z() + e[2] + (e[5] - e[2]) * u;
 						assertTrue(Math.abs(Povoados.posicao(r, x, z).lado()) < BORDA + 0.75, "na faixa da rodovia");
 						assertTrue(Math.abs(ladoNoTrilho(k.c().trilho(), x, z)) >= SinalizacaoDaPassagem.DEITADO_LONGE_DO_TRILHO - 0.75,
 								"longe do trilho");
+						for (double w : new double[] {-p[1][1], 0, p[1][1]}) {
+							double t = topo(k, d, (int) Math.floor(x + nx * w), (int) Math.floor(z + nz * w));
+							assertEquals(chao, t, 1e-6, "o corpo deitado no chão plano");
+						}
+						if (u >= p[1][2] - 1e-9 && p[1][3] > 0) {
+							for (double w : new double[] {-p[1][3], p[1][3]}) {
+								double t = topo(k, d, (int) Math.floor(x + nx * w), (int) Math.floor(z + nz * w));
+								assertFalse(Double.isNaN(t), "a aba fora da faixa (no talude) ou num chão que a conta não conhece");
+								assertTrue(t <= chao + 1e-6, "a aba enterrada num chão mais alto: " + (t - chao));
+								abas++;
+							}
+						}
 					}
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d pedaços de lança no chão, %d mastros deitados%n", pedacos, deitados);
+		System.out.printf(Locale.ROOT, "[medida] %d pedaços de lança no chão, %d mastros deitados (%d pontos das abas)%n", pedacos, deitados, abas);
 		assertTrue(pedacos > 100 && deitados > 100);
 	}
 

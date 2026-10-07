@@ -51,8 +51,10 @@ import net.minecraft.world.level.block.state.BlockState;
  *                         e duas passagens planejadas pela SinalizacaoDaPassagem numa rodovia reta de teste (a FECHADA,
  *                         com o trilho a 60°, e a ABANDONADA, a 40°), com as placas de aviso nas duas mãos.
  * </pre>
- * O trilho das passagens planejadas é só um risco de cascalho (o trilho é outra parte do M4A1a). No fim, a câmera vai
- * para a frente da fileira 1 e o comando diz onde ficam as outras.
+ * Em todos os mastros, o sinal e a cruz olham para a frente da caixa (o rumo da lança - 90), como na passagem
+ * planejada (⛑ 07/10/2026, a revisão: com todos olhando para o norte e as lanças em rumos soltos, a vitrine escondia a
+ * lança levantada atravessando a caixa de luz). O trilho das passagens planejadas é só um risco de cascalho (o trilho é
+ * outra parte do M4A1a). No fim, a câmera vai para a frente da fileira 1 e o comando diz onde ficam as outras.
  */
 final class ComandosCancela {
 	private static final int ESPACO = 6;
@@ -74,36 +76,36 @@ final class ComandosCancela {
 		chao(level, x0 - 3, z0 - 4, x0 + 10 * ESPACO + 3, z0 + 31, y, BlocosRuinas.ASFALTO.defaultBlockState());
 		List<Mao> maos = new ArrayList<>();
 
-		// fileira 1: qualquer ângulo
+		// fileira 1: qualquer ângulo (o sinal e a cruz olham para a frente da caixa, como na passagem planejada)
 		int i = 0;
 		for (float rumo : new float[] {0, 17, 33, 45, 70, 135, 200}) {
-			maos.add(mao(x0 + ESPACO * i++, y, z0, FichaDaCancela.abaixada(rumo, 3.5F), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
+			maos.add(mao(x0 + ESPACO * i++, y, z0, FichaDaCancela.abaixada(rumo, 3.5F), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
 		}
-		// fileira 2: os estados da lança
+		// fileira 2: os estados da lança (a levantada de lado para a câmera: a lança sobe atrás do mastro, longe das luzes)
 		int z2 = z0 + 9;
 		i = 0;
-		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.LEVANTADA, 0, 80, 3.5F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, quebrada(10, -15, 1.2F, 25, 2.1F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, noChao(270, 3.5F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.SEM_LANCA, 0, 0, 0, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.ABAIXADA, 20, 2, 3.7F, true), 1, Sinal.APAGADO, Cruz.DESBOTADA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.LEVANTADA, 340, 74, 3.5F, true), 1, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z2, quebrada(350, -22, 0.8F, -30, 2.6F, true), 1, Sinal.QUEBRADO, Cruz.INTEIRA, 8, false));
-		// fileira 3: o mastro, o sinal e a cruz
+		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.LEVANTADA, 0, 80, 3.5F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, quebrada(10, -15, 1.2F, 25, 2.1F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, noChao(270, 3.5F, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.SEM_LANCA, 0, 0, 0, false), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.ABAIXADA, 20, 2, 3.7F, true), 1, Sinal.APAGADO, Cruz.DESBOTADA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, ficha(Lanca.LEVANTADA, 340, 74, 3.5F, true), 1, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z2, quebrada(350, -22, 0.8F, -30, 2.6F, true), 1, Sinal.QUEBRADO, Cruz.INTEIRA, 0, false));
+		// fileira 3: o mastro, o sinal e a cruz (a lança para o leste: a frente da caixa, o sinal e a cruz olham para a câmera)
 		int z3 = z0 + 18;
 		i = 0;
 		maos.add(mao(x0 + ESPACO * i++, y, z3, mastroDeitado(FichaDaCancela.abaixada(10, 3.5F), Mastro.SEM_TOPO, 1.2F, 270, 0), 1, Sinal.APAGADO,
-				Cruz.INTEIRA, 8, false));
+				Cruz.INTEIRA, 0, false));
 		maos.add(mao(x0 + ESPACO * i++, y, z3, mastroDeitado(ficha(Lanca.SEM_LANCA, 0, 0, 0, false), Mastro.DERRUBADO, 0.3F, 270, 2), 1,
-				Sinal.QUEBRADO, Cruz.MEIA, 8, false));
+				Sinal.QUEBRADO, Cruz.MEIA, 0, false));
 		maos.add(mao(x0 + ESPACO * i++, y, z3, mastroDeitado(FichaDaCancela.abaixada(0, 3.5F), Mastro.AUSENTE, 0, 0, 0), 1, Sinal.APAGADO,
-				Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(0, 3.5F), 1, Sinal.QUEBRADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(0, 3.5F), 1, Sinal.FALTA_UMA, Cruz.DESBOTADA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(0, 3.5F), 1, Sinal.APAGADO, Cruz.MEIA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(0, 3.5F), 1, Sinal.APAGADO, Cruz.INTEIRA, 9, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(0, 3.5F), 2, Sinal.APAGADO, Cruz.INTEIRA, 8, false));
-		maos.add(mao(x0 + ESPACO * i++, y, z3, null, 1, Sinal.APAGADO, Cruz.INTEIRA, 8, true));
+				Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(270, 3.5F), 1, Sinal.QUEBRADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(270, 3.5F), 1, Sinal.FALTA_UMA, Cruz.DESBOTADA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(270, 3.5F), 1, Sinal.APAGADO, Cruz.MEIA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(270, 3.5F), 1, Sinal.APAGADO, Cruz.INTEIRA, 1, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, FichaDaCancela.abaixada(270, 3.5F), 2, Sinal.APAGADO, Cruz.INTEIRA, 0, false));
+		maos.add(mao(x0 + ESPACO * i++, y, z3, null, 1, Sinal.APAGADO, Cruz.INTEIRA, 0, true));
 		EscritorDaPassagem.tudo(level, new Plano(null, 0, Cena.ABANDONADA, maos, List.of(), List.of()), 3);
 		// fileira 4: a placa de aviso (virada para o norte, rumo 0)
 		int z4 = z0 + 27;
@@ -170,11 +172,16 @@ final class ComandosCancela {
 				rumo, 0, postes, Sinal.QUEBRADO, Cruz.MEIA);
 	}
 
-	/** Um mastro: o pé (a cancela com a ficha, ou um poste), os postes, o sinal e a cruz, como a SinalizacaoDaPassagem planeja. */
-	private static Mao mao(int x, int y, int z, FichaDaCancela f, int postes, Sinal sinal, Cruz cruz, int giro, boolean semCancela) {
+	/**
+	 * Um mastro: o pé (a cancela com a ficha, ou um poste), os postes, o sinal e a cruz, como a SinalizacaoDaPassagem
+	 * planeja: o sinal e a cruz olham para a frente da caixa (PoseDaCancela.frenteDaCaixa do rumo da ficha; sem ficha,
+	 * para o norte), e o pivô da lança fica atrás do mastro. 'torta': a cruz girada de mais tantos passos de 22,5°.
+	 */
+	private static Mao mao(int x, int y, int z, FichaDaCancela f, int postes, Sinal sinal, Cruz cruz, int torta, boolean semCancela) {
 		List<Bloco> b = new ArrayList<>();
 		int yy = y;
 		Mastro mastro = f == null ? Mastro.INTEIRO : f.mastro();
+		int giro = f == null ? 8 : PoseDaCancela.rotacao16(PoseDaCancela.frenteDaCaixa(f.rumo()));
 		b.add(new Bloco(x, yy++, z, semCancela ? Coisa.POSTE : Coisa.CANCELA, mastro == Mastro.DERRUBADO ? 1 : 0, 0, false));
 		if (mastro == Mastro.INTEIRO || mastro == Mastro.SEM_TOPO) {
 			for (int k = 0; k < postes; k++) {
@@ -182,8 +189,8 @@ final class ComandosCancela {
 			}
 		}
 		if (mastro == Mastro.INTEIRO) {
-			b.add(new Bloco(x, yy++, z, Coisa.SINAL, sinal.ordinal(), 8, false));
-			b.add(new Bloco(x, yy, z, Coisa.CRUZ, cruz.ordinal(), giro, false));
+			b.add(new Bloco(x, yy++, z, Coisa.SINAL, sinal.ordinal(), giro, false));
+			b.add(new Bloco(x, yy, z, Coisa.CRUZ, cruz.ordinal(), Math.floorMod(giro + torta, 16), false));
 		}
 		return new Mao(1, 0, 0, x, y, z, semCancela ? null : f, b);
 	}

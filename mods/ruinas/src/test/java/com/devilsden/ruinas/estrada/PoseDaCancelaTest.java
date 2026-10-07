@@ -79,17 +79,35 @@ class PoseDaCancelaTest {
 		}
 	}
 
-	/** O pivô fica na altura dele e ao lado do mastro (no plano da lança, fora do cano), girando com o rumo. */
+	/**
+	 * O pivô fica na altura dele, ao lado do mastro (no plano da lança, fora do cano) e ATRÁS dele: do lado oposto à
+	 * frente da caixa, para onde o sinal e a cruz olham (⛑ 07/10/2026, a revisão: na frente, a lança levantada
+	 * atravessava a caixa de luz). A frente da caixa (o -Z do modelo girado) é o frenteDaCaixa do rumo.
+	 */
 	@Test
-	void oPivoFicaAoLadoDoMastro() {
-		for (double rumo = 0; rumo < 360; rumo += 30) {
-			double[] pv = PoseDaCancela.pivo(ficha(Lanca.ABAIXADA, rumo, 0, 3));
+	void oPivoFicaAtrasDoMastro() {
+		for (double rumo = 0; rumo < 360; rumo += 17.5) {
+			FichaDaCancela f = ficha(Lanca.ABAIXADA, rumo, 0, 3);
+			double[] pv = PoseDaCancela.pivo(f);
 			assertEquals(PoseDaCancela.PIVO_Y, pv[1], EPS);
-			assertEquals(0.5 - PoseDaCancela.PIVO_Z, Math.hypot(pv[0] - 0.5, pv[2] - 0.5), 1e-9);
+			assertEquals(Math.abs(0.5 - PoseDaCancela.PIVO_Z), Math.hypot(pv[0] - 0.5, pv[2] - 0.5), 1e-9);
+			assertTrue(Math.hypot(pv[0] - 0.5, pv[2] - 0.5) > 0.125 + 1.5 / 16, "a lança fora do cano");
 			// o desvio do pivô é de lado (perpendicular à lança)
 			double[] v = PoseDaCancela.vetorDoRumo(rumo);
 			assertEquals(0, (pv[0] - 0.5) * v[0] + (pv[2] - 0.5) * v[1], 1e-9);
+			// a frente da caixa: o -Z do modelo da CAIXA desenhado; o pivô fica do outro lado
+			Matriz m = new Matriz();
+			PoseDaCancela.desenhar(f, true, m);
+			Desenho caixa = m.desenhos().get(0);
+			assertEquals(Peca.CAIXA, caixa.peca());
+			double[] frente = PoseDaCancela.vetorDoRumo(PoseDaCancela.frenteDaCaixa(rumo));
+			assertEquals(frente[0], -caixa.eixoZ()[0], 1e-9, "a frente da caixa no rumo " + rumo);
+			assertEquals(frente[1], -caixa.eixoZ()[2], 1e-9, "a frente da caixa no rumo " + rumo);
+			assertTrue((pv[0] - 0.5) * frente[0] + (pv[2] - 0.5) * frente[1] < -0.3, "o pivô atrás do mastro, no rumo " + rumo);
 		}
+		assertEquals(270, PoseDaCancela.frenteDaCaixa(0), EPS);
+		assertEquals(0, PoseDaCancela.frenteDaCaixa(90), EPS);
+		assertEquals(180, PoseDaCancela.frenteDaCaixa(270), EPS);
 	}
 
 	/** O desenho e a conta da ponta concordam: o fim do último gomo é a ponta da lança; a caixa gira com a lança. */

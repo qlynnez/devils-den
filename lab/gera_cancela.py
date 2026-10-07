@@ -151,10 +151,10 @@ def pe():
     lascas = [cubo([7, 5, 6], [10, 6.5, 8], "#poste"), cubo([6, 5, 7.5], [8, 7, 10], "#poste")]
     modelo("cancela_toco", {"parent": "minecraft:block/block", "textures": texturas, "elements": [mastro(5), BASE] + lascas})
     estados("cancela", {"variants": {"estado=inteira": var("cancela_inteira"), "estado=toco": var("cancela_toco")}})
-    # o item: o pe' com a caixa e um pedaco da lanca (meio bloco, para caber no quadro do inventario)
+    # o item: o pe' com a caixa e um pedaco da lanca (meio bloco, para caber no quadro do inventario), no cubo do eixo
     modelo("cancela_item", {"parent": "minecraft:block/block",
                             "textures": dict(texturas, caixa=tex("caixa_da_cancela"), metal=tex("luminaria"), lanca=tex("lanca")),
-                            "elements": [mastro(), BASE] + CAIXA + [lanca_elemento(8, 16, 13.5, 1.5)]})
+                            "elements": [mastro(), BASE] + CAIXA + [lanca_elemento(8, 16, 13.5, 13)]})
     item("cancela", {"parent": NS + "block/cancela_item"})
     # quebrado, o pe' inteiro volta como cancela; o toco, como poste
     loot("cancela", [{"type": "minecraft:alternatives", "children": [
@@ -165,9 +165,11 @@ def pe():
 
 # ======================================================================================= as pecas do desenho
 # a caixa do mecanismo, no quadro do pe' (antes do giro): o corpo em volta do mastro, a tampa e o cubo do eixo, de
-# onde a lanca sai (o pivo em x 8, y 14,5, z 2,25: PoseDaCancela.PIVO)
+# onde a lanca sai (o pivo em x 8, y 14,5, z 13,75: PoseDaCancela.PIVO). O cubo fica ATRAS do mastro (+Z, o lado do
+# trilho): a frente (-Z) e' a do sinal e da cruz (o rumo - 90). (07/10/2026, a revisao: na frente, a lanca levantada
+# atravessava a caixa de luz do sinal.)
 CAIXA = [cubo([3, 10, 4], [13, 18, 12], "#caixa"), cubo([2.5, 18, 3.5], [13.5, 19, 12.5], "#caixa"),
-         cubo([7, 13.5, 1.5], [9, 15.5, 4], "#metal")]
+         cubo([7, 13.5, 12], [9, 15.5, 14.5], "#metal")]
 
 
 def lanca_elemento(x0, x1, y0=7, z0=7.25):
