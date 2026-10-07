@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, ComandosCancela, IrNoMetro), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -290,6 +290,23 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     arrancados e, pelo plano de cada chunk do quadrado (PlanoDaFerrovia), as colunas que a construção põe (por obra,
     por faixa, os donos por estado, as colunas na rodovia), os trilhos soltos e as sinalizações; e o custo (as medidas
     do chão antes e depois, e o tempo). Os números da rodada 3 saem daqui.
+- Os comandos do metrô (desde o M4A1c, em IrNoMetro; ver [[11-o-metro]]):
+  - `/dd metro ir TIPO INDICE VISTA DIST ALT`: como o `/dd ferrovia ir`, voa até o INDICE-ésimo lugar mais perto do
+    TIPO (nas metrópoles com metrô a até 3.000 blocos; se não acha, a até 9.000 e depois a até 20.000, para o afundamento
+    raro) e põe a câmera a DIST blocos dele,
+    ALT acima da referência (o topo do lastro; o piso da plataforma, da ilha ou do mezanino; o chão do topo do acesso;
+    o asfalto do afundamento), olhando para ele. TIPO: estacao, plataforma (a da rasa), ilha (a da funda), mezanino,
+    baldeacao (a ilha da funda, onde a escada da rasa chega), tunel (a vala da rasa), tubo (o da funda), acesso (a boca
+    na avenida), praca (a escada da praça), escada (de dentro, no patamar de baixo), desabamento (o cortado), monte,
+    afundamento, arrancado, ponta_caida e fim (o para-choque do rabicho). VISTA: ao_longo (de trás, ao longo da linha),
+    contra, lado, outro_lado, diagonal e cima. Debaixo da terra, DIST pequeno (a estação tem 14 de largura por dentro) e
+    o modo espectador (a câmera atravessa a terra até o vão). Diz a linha, a classe, a cor e a fileira;
+  - `/dd metro contar RAIO NOME`: o metrô das metrópoles a até RAIO blocos (até 12.000), pela conta (sem gerar
+    terreno; faz as plantas que faltam), em `saida/NOME/metro_contagem.json`: as metrópoles da área, as do raio do
+    metrô e as com metrô; por cidade, as linhas (o eixo, a classe, a cor, o comprimento, de quanto a quanto abaixo do
+    asfalto, as estações), as estações por tipo, os acessos (avenida ou praça, a cobertura, o totem, os entulhados) e o
+    estrago; o total; os blocos que o plano põe, por material (PlanoDoMetro, chunk a chunk), e o custo (o tempo das
+    plantas, as medidas do chão antes e depois, o tempo do plano por chunk).
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

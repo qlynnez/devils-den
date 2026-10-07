@@ -82,5 +82,11 @@
   "block.devilsden_ruinas.laje_de_passagem": "Laje de Passagem de Nível",
   "block.devilsden_ruinas.para_choque": "Para-choque de Via",
   "block.devilsden_ruinas.trilho_solto": "Trilho Solto",
-  "block.devilsden_ruinas.trelica": "Treliça de Aço"
+  "block.devilsden_ruinas.trelica": "Treliça de Aço",
+  "block.devilsden_ruinas.azulejo": "Azulejo",
+  "block.devilsden_ruinas.aduela": "Aduela de Túnel",
+  "block.devilsden_ruinas.laje_de_concreto": "Laje de Concreto",
+  "block.devilsden_ruinas.borda_da_plataforma": "Borda da Plataforma",
+  "block.devilsden_ruinas.luminaria_de_teto": "Luminária de Teto",
+  "block.devilsden_ruinas.placa_do_metro": "Placa do Metrô"
 }

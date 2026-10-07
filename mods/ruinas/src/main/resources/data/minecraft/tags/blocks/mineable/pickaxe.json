@@ -72,6 +72,12 @@
     "devilsden_ruinas:laje_de_passagem",
     "devilsden_ruinas:para_choque",
     "devilsden_ruinas:trilho_solto",
-    "devilsden_ruinas:trelica"
+    "devilsden_ruinas:trelica",
+    "devilsden_ruinas:azulejo",
+    "devilsden_ruinas:aduela",
+    "devilsden_ruinas:laje_de_concreto",
+    "devilsden_ruinas:borda_da_plataforma",
+    "devilsden_ruinas:luminaria_de_teto",
+    "devilsden_ruinas:placa_do_metro"
   ]
 }

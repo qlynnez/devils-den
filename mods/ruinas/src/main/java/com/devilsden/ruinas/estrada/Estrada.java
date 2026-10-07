@@ -60,8 +60,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * Antes das estradas, na metrópole, o chão aplainado (Terraplenagem, M3c3); a rodovia que chega nela
  * termina na primeira rua (Rodovias.faixaConstruida). Depois das estradas, o mesmo chunk recebe os
  * trilhos (Trilhos, M4A1a: a via, as obras e a passagem de nível; antes dos postes, que pulam o trilho), os
- * prédios das vilas e das ruínas (Construcao) e o mobiliário das ruas (Sinalizacao, Mobiliario: os
- * semáforos, as faixas de pedestre, as placas e os pontos de ônibus).
+ * prédios das vilas e das ruínas (Construcao), o mobiliário das ruas (Sinalizacao, Mobiliario: os
+ * semáforos, as faixas de pedestre, as placas e os pontos de ônibus) e o metrô (ObrasDoMetro, M4A1c).
  */
 public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/** Meia largura da pista da rodovia: 7 blocos de asfalto (as larguras de cada via estão em Povoados.Via). */
@@ -138,6 +138,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
 		// Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods.
 		fez = Mobiliario.construir(level, x0, z0, rodovias, trechos) || fez;
+		// o metrô (M4A1c): depois do mobiliário (o afundamento abre a pista pronta), antes dos carros e dos trens (que desviam
+		// dele pelas reservas da Sinalizacao). Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods
+		fez = ObrasDoMetro.construir(level, x0, z0, rodovias) || fez;
 		for (DepoisDasRuinas depois : DEPOIS) {
 			fez = depois.construir(level, x0, z0, rodovias) || fez;
 		}

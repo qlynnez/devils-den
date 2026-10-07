@@ -508,7 +508,11 @@ cada um com fotos:
     trens (locomotiva e vagões) e o maquinário, descarrilados e enferrujados, na proporção do dono:
     a cada 10 galpões, 2 trens e 2 maquinários;
   - **M4A1c — O metrô:** só nas maiores metrópoles, as linhas subterrâneas sob as avenidas, as
-    estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados;
+    estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados.
+    **Situação (07/10/2026): feito na conta, nos blocos e na construção do chunk, sem foto ainda**
+    ([[../arquitetura/11-o-metro]]): as metrópoles de raio 465 ou mais (~38%), de 1 a 3 linhas rasas e fundas, as
+    estações, as baldeações, os acessos e o estrago. A escada fica num lote reservado logo depois da calçada (a da
+    avenida tem só 2 blocos), não na calçada. Os trens parados entram na integração, com os vagões do mod Carros;
   - **M4A1d — Os aeroportos:** em ~20% das metrópoles (as maiores primeiro), fora da cidade e ligados
     a ela por uma estrada: a pista, o pátio, o terminal, a torre de controle e os hangares, sem
     aviões.

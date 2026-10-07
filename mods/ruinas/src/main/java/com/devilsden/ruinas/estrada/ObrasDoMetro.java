@@ -1,0 +1,176 @@
+package com.devilsden.ruinas.estrada;
+
+import com.devilsden.ruinas.BlocosDoMetro;
+import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.Aduela;
+import com.devilsden.ruinas.bloco.Azulejo;
+import com.devilsden.ruinas.bloco.Camadas;
+import com.devilsden.ruinas.bloco.LuminariaDeTeto;
+import com.devilsden.ruinas.bloco.ParaChoque;
+import com.devilsden.ruinas.bloco.Trilho;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDoMetro;
+import com.devilsden.ruinas.estrada.PlanoDoMetro.Coluna;
+import com.devilsden.ruinas.estrada.PlanoDoMetro.Faixa;
+import com.devilsden.ruinas.estrada.PlanoDoMetro.Plano;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+
+/**
+ * AS OBRAS DO METRÔ no chunk (M4A1c): escreve o plano do chunk (PlanoDoMetro, a conta pura) no mundo, no passo do metrô do
+ * Estrada.place, depois do mobiliário das ruas e antes dos ganchos DEPOIS (os carros e os trens): o afundamento abre a
+ * pista que a Estrada fez, e os carros desviam dele (as reservas da Sinalizacao). Só mexe nas colunas do próprio chunk.
+ *
+ * O mundo só é lido na própria coluna: o bioma (o aterro da caverna, a areia nos degraus) e o ar debaixo da laje de fundo
+ * (uma caverna do gerador: enche com o aterro do bioma até FUNDO_DA_CAVERNA blocos, para nada ficar no ar). Não há água
+ * nem lava debaixo da terra no Devils Den (os aquíferos estão desligados). Sem luz: não há energia.
+ */
+public final class ObrasDoMetro {
+	/** Debaixo da laje de fundo, o ar de uma caverna é aterrado até esta profundidade. */
+	static final int FUNDO_DA_CAVERNA = 12;
+
+	private ObrasDoMetro() {
+	}
+
+	/** O metrô das metrópoles que encostam no chunk de canto (x0, z0); diz se pôs algo. */
+	public static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		boolean fez = false;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (PlantaDaMetropole planta : rodovias.metropolesPerto(x0, z0, x0 + 15, z0 + 15, 0)) {
+			PlantaDoMetro metro = planta.metro();
+			if (metro == null) {
+				continue;
+			}
+			Plano plano = PlanoDoMetro.doChunk(metro, x0, z0);
+			for (Coluna c : plano.colunas()) {
+				coluna(level, pos, c);
+				fez = true;
+			}
+		}
+		return fez;
+	}
+
+	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c) {
+		int x = c.x();
+		int z = c.z();
+		Piso piso = null;
+		if (c.fundo() != Integer.MAX_VALUE) {
+			// a caverna debaixo da laje de fundo: o aterro do bioma, para a obra não ficar pendurada
+			for (int y = c.fundo() - 1; y >= c.fundo() - FUNDO_DA_CAVERNA; y--) {
+				if (!level.getBlockState(pos.set(x, y, z)).isAir()) {
+					break;
+				}
+				if (piso == null) {
+					piso = Piso.de(level.getBiome(pos));
+				}
+				level.setBlock(pos, piso.aterro.defaultBlockState(), 2);
+			}
+		}
+		for (Faixa f : c.faixas()) {
+			if (f.material() == PlanoDoMetro.Material.LIMPAR_ACIMA) {
+				Estrada.limparAcima(level, pos, x, f.y0(), z);
+				continue;
+			}
+			if (f.material() == PlanoDoMetro.Material.ATERRO || f.material() == PlanoDoMetro.Material.COBERTURA) {
+				if (piso == null) {
+					piso = Piso.de(level.getBiome(pos.set(x, f.y0(), z)));
+				}
+				BlockState b = f.material() == PlanoDoMetro.Material.ATERRO ? piso.aterro.defaultBlockState() : cobertura(piso);
+				if (b != null) {
+					for (int y = f.y0(); y <= f.y1(); y++) {
+						level.setBlock(pos.set(x, y, z), b, 2);
+					}
+				}
+				continue;
+			}
+			BlockState b = bloco(f);
+			for (int y = f.y0(); y <= f.y1(); y++) {
+				level.setBlock(pos.set(x, y, z), b, 2);
+			}
+		}
+	}
+
+	/** A areia ou o cascalho do bioma nos degraus de cima; nos outros pisos, nada. */
+	private static BlockState cobertura(Piso piso) {
+		return piso == Piso.ARENOSO || piso == Piso.EMPOEIRADO ? piso.cobertura.defaultBlockState() : null;
+	}
+
+	/** O bloco do jogo de cada faixa (a variante diz o estado: PlanoDoMetro.Material). */
+	static BlockState bloco(Faixa f) {
+		int v = f.v();
+		return switch (f.material()) {
+			case AR, LIMPAR_ACIMA, ATERRO, COBERTURA -> Blocks.AIR.defaultBlockState();
+			case CONCRETO -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case CONCRETO_RACHADO -> BlocosRuinas.CONCRETO_RACHADO.defaultBlockState();
+			case ADUELA -> BlocosDoMetro.ADUELA.defaultBlockState().setValue(Aduela.RACHADA, v == 1);
+			case AZULEJO -> BlocosDoMetro.AZULEJO.defaultBlockState().setValue(Azulejo.COR, Azulejo.Cor.values()[v % 3]).setValue(Azulejo.RACHADO, v >= 3);
+			case LASTRO -> BlocosRuinas.LASTRO.defaultBlockState().setValue(Camadas.CAMADAS, Math.max(1, Math.min(8, v)));
+			case TRILHO -> Trilho.estado((v >> 5 & 1) == 1 ? Trilho.Rumo.Z.forma() : Trilho.Rumo.X.forma(), v & 7, (v >> 3 & 1) == 0, (v >> 4 & 1) == 1);
+			case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, v & 7).setValue(Trilho.NIVEL, v >> 3 & 7)
+					.setValue(Trilho.DORMENTE, (v >> 6 & 1) == 1 ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
+			case CALCADA -> BlocosRuinas.CALCADA.defaultBlockState();
+			case LAJE_DE_CALCADA -> laje(BlocosRuinas.LAJE_DE_CALCADA, v);
+			case BORDA -> laje(BlocosDoMetro.BORDA_DA_PLATAFORMA, v);
+			case LAJE_DE_CONCRETO -> laje(BlocosDoMetro.LAJE_DE_CONCRETO, v);
+			case LAJE_DE_ENTULHO -> laje(BlocosRuinas.LAJE_DE_ENTULHO, v);
+			case ESCADA -> BlocosRuinas.ESCADA_DE_CONCRETO.defaultBlockState().setValue(StairBlock.FACING, direcao(v & 3))
+					.setValue(StairBlock.HALF, (v & 4) != 0 ? Half.TOP : Half.BOTTOM);
+			case POSTE -> eixo(BlocosRuinas.POSTE, v);
+			case VIGA -> eixo(BlocosRuinas.VIGA_DE_METAL, v);
+			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState();
+			case LUMINARIA_DE_TETO -> BlocosDoMetro.LUMINARIA_DE_TETO.defaultBlockState()
+					.setValue(LuminariaDeTeto.EIXO, (v & 1) == 1 ? Direction.Axis.Z : Direction.Axis.X)
+					.setValue(LuminariaDeTeto.ESTADO, LuminariaDeTeto.Estado.values()[Math.min(2, v >> 1)]);
+			case PAINEL -> switch (v & 3) {
+				case 1 -> BlocosRuinas.PAINEL_AZUL.defaultBlockState();
+				case 2 -> BlocosRuinas.PAINEL_VERDE.defaultBlockState();
+				case 3 -> BlocosRuinas.PAINEL_AMARELO.defaultBlockState();
+				default -> BlocosRuinas.PAINEL_VERMELHO.defaultBlockState();
+			};
+			case PLACA -> BlocosDoMetro.PLACA_DO_METRO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3));
+			case GRADE -> painel(BlocosRuinas.GRADE_ENFERRUJADA, v);
+			case VIDRO_SUJO -> painel(BlocosRuinas.VIDRO_SUJO, v);
+			case VIDRO_QUEBRADO -> painel(BlocosRuinas.VIDRO_QUEBRADO, v);
+			case ENTULHO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case VERGALHAO -> eixo(BlocosRuinas.VERGALHAO, v);
+			case CHAPA -> BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState();
+		};
+	}
+
+	private static BlockState laje(Block bloco, int v) {
+		return bloco.defaultBlockState().setValue(SlabBlock.TYPE, v == 1 ? SlabType.TOP : v == 2 ? SlabType.DOUBLE : SlabType.BOTTOM);
+	}
+
+	private static BlockState eixo(Block bloco, int v) {
+		return bloco.defaultBlockState().setValue(RotatedPillarBlock.AXIS, v == 0 ? Direction.Axis.X : v == 2 ? Direction.Axis.Z : Direction.Axis.Y);
+	}
+
+	/** O painel (a grade, o vidro) ligado ao longo de x (v = 0) ou de z (v = 1). */
+	private static BlockState painel(Block bloco, int v) {
+		BlockState b = bloco.defaultBlockState();
+		return v == 0 ? b.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true)
+				: b.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+	}
+
+	/** 0 norte, 1 leste, 2 sul, 3 oeste. */
+	private static Direction direcao(int frente) {
+		return switch (frente & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+	}
+}

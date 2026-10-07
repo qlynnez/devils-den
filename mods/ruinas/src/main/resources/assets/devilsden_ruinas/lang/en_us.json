@@ -82,5 +82,11 @@
   "block.devilsden_ruinas.laje_de_passagem": "Level Crossing Panel Slab",
   "block.devilsden_ruinas.para_choque": "Buffer Stop",
   "block.devilsden_ruinas.trilho_solto": "Loose Rail",
-  "block.devilsden_ruinas.trelica": "Steel Truss Panel"
+  "block.devilsden_ruinas.trelica": "Steel Truss Panel",
+  "block.devilsden_ruinas.azulejo": "Subway Tile",
+  "block.devilsden_ruinas.aduela": "Tunnel Lining Segment",
+  "block.devilsden_ruinas.laje_de_concreto": "Concrete Slab",
+  "block.devilsden_ruinas.borda_da_plataforma": "Platform Edge",
+  "block.devilsden_ruinas.luminaria_de_teto": "Ceiling Light",
+  "block.devilsden_ruinas.placa_do_metro": "Subway Sign"
 }

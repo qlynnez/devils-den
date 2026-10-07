@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "devilsden_ruinas:block/concreto",
+    "top": "devilsden_ruinas:block/concreto",
+    "side": "devilsden_ruinas:block/concreto"
+  }
+}

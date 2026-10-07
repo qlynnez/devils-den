@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,estado=inteira": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto"
+    },
+    "axis=x,estado=pendurada": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto_pendurada"
+    },
+    "axis=x,estado=caida": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto_caida"
+    },
+    "axis=z,estado=inteira": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto",
+      "y": 90
+    },
+    "axis=z,estado=pendurada": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto_pendurada",
+      "y": 90
+    },
+    "axis=z,estado=caida": {
+      "model": "devilsden_ruinas:block/luminaria_de_teto_caida",
+      "y": 90
+    }
+  }
+}

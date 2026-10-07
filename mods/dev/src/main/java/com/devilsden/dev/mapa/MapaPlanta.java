@@ -20,6 +20,7 @@ import javax.imageio.ImageIO;
 import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -35,7 +36,8 @@ import net.minecraft.server.level.ServerLevel;
 /**
  * A planta da vila (ou, desde o M3c3, da metrópole) mais perto de quem chamou, SEM gerar terreno (M3b): as ruas, a praça, os lotes
  * coloridos pelo tipo de prédio (cada estabelecimento do M3c2 com a sua cor), as explosões e as
- * rodovias que chegam. Serve para acertar o traçado
+ * rodovias que chegam; desde o M4A1c, o metrô da metrópole por cima (as linhas, as estações, os acessos e os
+ * desabamentos). Serve para acertar o traçado
  * em segundos. Salva em {@code saida/<nome>/}: {@code planta.png} (2 pixels por bloco) e
  * {@code planta.json} (quantos de cada tipo, de cada estilo, e onde fica a vila).
  */
@@ -138,6 +140,9 @@ public final class MapaPlanta {
 				g.draw(new Ellipse2D.Double((e.x() - e.raio() - x0) * ESCALA, (e.z() - e.raio() - z0) * ESCALA, 2 * e.raio() * ESCALA,
 						2 * e.raio() * ESCALA));
 			}
+			if (vila.tipo() == Povoados.Tipo.METROPOLE) {
+				metro(g, rodovias.plantaDaMetropole(vila).metro(), x0, z0);
+			}
 		} finally {
 			g.dispose();
 		}
@@ -154,6 +159,51 @@ public final class MapaPlanta {
 		Files.writeString(pasta.resolve("planta.json"), new GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
 		return String.format("[dd] planta '%s': %s em (%d, %d), raio %d, %d ruas, prédios %s, estilos %s", nome,
 				vila.tipo().name().toLowerCase(java.util.Locale.ROOT), vila.x(), vila.z(), vila.raio(), ruas.size(), tipos, estilos);
+	}
+
+	/**
+	 * O metrô por cima da planta (M4A1c): cada linha na cor dela (cheia na rasa, tracejada na funda), as caixas das estações
+	 * (com a borda branca na baldeação), os lotes dos acessos em branco e os desabamentos (o afundamento, um círculo).
+	 */
+	private static void metro(Graphics2D g, PlantaDoMetro m, int x0, int z0) {
+		if (m == null) {
+			return;
+		}
+		int[] cores = {0xD23C32, 0x3C78DC, 0x46B45A, 0xF0C83C};
+		for (PlantaDoMetro.Linha l : m.linhas()) {
+			g.setColor(new Color(cores[l.cor() & 3]));
+			g.setStroke(l.classe() == PlantaDoMetro.Classe.RASA ? new BasicStroke(3 * ESCALA)
+					: new BasicStroke(3 * ESCALA, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] {6 * ESCALA, 3 * ESCALA}, 0));
+			g.drawLine((l.x(l.de(), 0) - x0) * ESCALA, (l.z(l.de(), 0) - z0) * ESCALA, (l.x(l.ate(), 0) - x0) * ESCALA, (l.z(l.ate(), 0) - z0) * ESCALA);
+		}
+		g.setStroke(new BasicStroke(2));
+		for (PlantaDoMetro.Estacao e : m.estacoes()) {
+			PlantaDoMetro.Linha l = m.linhas().get(e.linha());
+			int xa = Math.min(l.x(e.s() - PlantaDoMetro.MEIA_CAIXA, -8), l.x(e.s() + PlantaDoMetro.MEIA_CAIXA, 8));
+			int za = Math.min(l.z(e.s() - PlantaDoMetro.MEIA_CAIXA, -8), l.z(e.s() + PlantaDoMetro.MEIA_CAIXA, 8));
+			int xb = Math.max(l.x(e.s() - PlantaDoMetro.MEIA_CAIXA, -8), l.x(e.s() + PlantaDoMetro.MEIA_CAIXA, 8));
+			int zb = Math.max(l.z(e.s() - PlantaDoMetro.MEIA_CAIXA, -8), l.z(e.s() + PlantaDoMetro.MEIA_CAIXA, 8));
+			g.setColor(new Color(cores[l.cor() & 3]));
+			g.fillRect((xa - x0) * ESCALA, (za - z0) * ESCALA, (xb - xa + 1) * ESCALA, (zb - za + 1) * ESCALA);
+			g.setColor(e.baldeacao() ? Color.WHITE : new Color(0x1A1A1A));
+			g.drawRect((xa - x0) * ESCALA, (za - z0) * ESCALA, (xb - xa + 1) * ESCALA, (zb - za + 1) * ESCALA);
+		}
+		g.setColor(Color.WHITE);
+		for (int[] r : m.reservas()) {
+			g.fillRect((r[0] - x0) * ESCALA, (r[1] - z0) * ESCALA, (r[2] - r[0] + 1) * ESCALA, (r[3] - r[1] + 1) * ESCALA);
+		}
+		g.setColor(new Color(0xFF8C00));
+		for (PlantaDoMetro.Desabamento d : m.desabamentos()) {
+			PlantaDoMetro.Linha l = m.linhas().get(d.linha());
+			int x = l.x(d.meio(), 0) - x0;
+			int z = l.z(d.meio(), 0) - z0;
+			if (d.tipo() == PlantaDoMetro.TipoDeDesabamento.AFUNDAMENTO) {
+				g.draw(new Ellipse2D.Double((x - 6) * ESCALA, (z - 6) * ESCALA, 12 * ESCALA, 12 * ESCALA));
+			} else {
+				g.drawLine((x - 5) * ESCALA, (z - 5) * ESCALA, (x + 5) * ESCALA, (z + 5) * ESCALA);
+				g.drawLine((x - 5) * ESCALA, (z + 5) * ESCALA, (x + 5) * ESCALA, (z - 5) * ESCALA);
+			}
+		}
 	}
 
 	/** Só o pedaço do trecho entre as estações 'de' e 'ate'. */

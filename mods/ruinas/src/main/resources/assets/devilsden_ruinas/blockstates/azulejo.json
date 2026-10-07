@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "cor=branco,rachado=false": {
+      "model": "devilsden_ruinas:block/azulejo_branco"
+    },
+    "cor=branco,rachado=true": {
+      "model": "devilsden_ruinas:block/azulejo_branco_rachado"
+    },
+    "cor=creme,rachado=false": {
+      "model": "devilsden_ruinas:block/azulejo_creme"
+    },
+    "cor=creme,rachado=true": {
+      "model": "devilsden_ruinas:block/azulejo_creme_rachado"
+    },
+    "cor=cinza,rachado=false": {
+      "model": "devilsden_ruinas:block/azulejo_cinza"
+    },
+    "cor=cinza,rachado=true": {
+      "model": "devilsden_ruinas:block/azulejo_cinza_rachado"
+    }
+  }
+}
