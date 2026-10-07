@@ -28,7 +28,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 /**
  * Os BICICLETÁRIOS (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades menores"): só nas
  * vilas, nunca na metrópole; em parte das vilas, não em todas, no máximo 4 por vila; cada arco na coluna de dentro da
- * calçada da própria rua, longe dos postes de luz; a ferrugem nos três graus; as reservas dos carros cobrem os arcos.
+ * calçada da própria rua, longe dos postes de luz (em pé e caídos); a ferrugem nos três graus; as reservas dos carros
+ * cobrem os arcos.
  * As cidades são as do SinalizacaoTest (as 13 vilas e a metrópole de raio 460).
  */
 class BicicletarioTest {
@@ -161,6 +162,54 @@ class BicicletarioTest {
 		System.out.printf("[medida] 13 vilas: %d arcos, por forma %s; bicicletários com ferrugem 1/2/3: %d/%d/%d%n", arcos, porForma, porFerrugem[1],
 				porFerrugem[2], porFerrugem[3]);
 		assertTrue(porForma.getOrDefault("inteiro", 0) > arcos / 2, "arcos inteiros: " + porForma);
+	}
+
+	/**
+	 * Longe do poste de luz CAÍDO (⛑ 07/10/2026, a revisão): ele deita na mesma coluna do arco, nas 4 estações depois
+	 * do pé (Estrada.poste: a sorte do canal 31 entre 0,6 e 0,8). Nenhum arco nelas, nem a um bloco delas. São muitas
+	 * vilas: o conflito era de 3,8% dos bicicletários.
+	 */
+	@Test
+	void longeDoPosteCaido() {
+		List<Cidade> cidades = new ArrayList<>(vilas());
+		for (int i = 0; i < 150; i++) {
+			cidades.add(vila(new Povoado(Povoados.Tipo.VILA, -30000 + i * 4096, -9000 - (i % 7) * 4096, 100 + (i % 12) * 4, 7100 + i), List.of()));
+		}
+		int bicicletarios = 0;
+		int arcos = 0;
+		int vizinhos = 0;
+		for (Cidade c : cidades) {
+			for (Objeto o : bicicletarios(c.sinais())) {
+				bicicletarios++;
+				Trecho t = null;
+				for (Trecho r : c.ruas()) {
+					t = r.semente() == o.ruas().get(0) ? r : t;
+				}
+				boolean perto = false;
+				for (Bloco b : o.blocos()) {
+					if (b.coisa() != Coisa.BICICLETARIO) {
+						continue;
+					}
+					arcos++;
+					Posicao p = Povoados.posicao(t, b.x() + 0.5, b.z() + 0.5);
+					double s = Math.round(p.estacao());
+					for (long k = 0; k * Estrada.ESPACO_POSTE_RUA < t.comprimento(); k++) {
+						double sk = k * Estrada.ESPACO_POSTE_RUA + Estrada.ESPACO_POSTE_RUA / 2;
+						int ladoK = (k & 1) == 0 ? 1 : -1;
+						double sorte = c.desgaste().dado(t.semente(), k, 31);
+						if (ladoK != Math.signum(p.lado()) || sk < 6 || sk > t.comprimento() - 6 || sorte < 0.6 || sorte >= 0.8) {
+							continue;
+						}
+						assertFalse(s >= sk && s <= sk + 5, "o arco em cima do poste caído (ou a um bloco dele): " + b + " (poste na estação " + sk + ")");
+						perto |= s >= sk - 8 && s <= sk + 13;
+					}
+				}
+				vizinhos += perto ? 1 : 0;
+			}
+		}
+		System.out.printf("[medida] %d vilas: %d bicicletários, %d arcos, nenhum em cima de um poste caído; %d bicicletários a menos de 8 blocos de um%n",
+				cidades.size(), bicicletarios, arcos, vizinhos);
+		assertTrue(bicicletarios >= 100, "bicicletários: " + bicicletarios);
 	}
 
 	@Test

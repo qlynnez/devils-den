@@ -17,8 +17,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * bicicleta parada, ou duas no de 3 arcos (40% deles): quase em pé, ao longo da rua, na coluna do meio-fio ao lado do arco,
  * inclinada de 6 a 10 graus para ele, com o guidão encostado no cano (Postura.Apoio.BICICLETARIO). A bicicleta solta
  * (Frota.duasRodas) continua deitada: ninguém a segura em pé.
- * - Só encosta em arco inteiro (o torto e o caído não seguram); a do meio-fio de laje mais baixa que a sapata do arco
- *   mais de meio bloco, ou com uma roda num degrau, fica sem.
+ * - Só encosta em arco inteiro (o torto e o caído não seguram), e só na altura dele: o chão dela no pé do arco ou meio
+ *   bloco abaixo (o guidão encosta no cano). Mais baixa que isso, mais alta que o pé do arco (o guidão por cima dele),
+ *   ou com uma roda num degrau, fica sem.
  * - O bloco do meio dela (o que o Estacionar sempre escreve) fica na coluna dela, nunca no arco.
  * - Num sorteio à parte, pela semente do trecho e pela estação do bicicletário: o mesmo trecho dá as mesmas bicicletas.
  * Conta pura (BicicletariosTest).
@@ -150,8 +151,8 @@ public final class Bicicletarios {
 		if (Math.abs(Math.abs(mestre.lado()) - (b.coluna() - 1)) > 1e-6 || alcanceParaDentro(c, t, b.lado()) < t.via().meiaPista + 0.05) {
 			return null;
 		}
-		// o chão: a calçada debaixo das duas rodas e do meio (o bloco do meio não entra na laje), na mesma altura, e não
-		// mais que meio bloco abaixo do pé do arco
+		// o chão: a calçada debaixo das duas rodas e do meio (o bloco do meio não entra na laje), na mesma altura, e na do
+		// pé do arco ou meio bloco abaixo dele
 		double chao = Double.NaN;
 		for (double eixo : new double[] {tipo.eixoFrente / 16.0, 0, tipo.eixoTras / 16.0}) {
 			double[] w = Postura.matriz(c).noMundo(0, 0, eixo);
@@ -173,7 +174,10 @@ public final class Bicicletarios {
 		int ax = (int) Math.floor(pa[0] - dir[1] * b.lado() * b.coluna());
 		int az = (int) Math.floor(pa[1] + dir[0] * b.lado() * b.coluna());
 		double peDoArco = Math.ceil(Leito.topoDaCalcada(desgaste, ax, az, greide.altura(t, b.estacao() + i)) - 1e-9);
-		if (chao < peDoArco - 0.5 - 1e-9) {
+		// mais baixa, o guidão passa por baixo do cano; mais alta (a calçada com a laje e o arco sem ela), ele passa por
+		// cima do arco de 13 pixels e ela encosta no ar (⛑ 07/10/2026, a revisão: 10 de 119 bicicletas presas, meio
+		// bloco ou um bloco acima do pé do arco)
+		if (chao < peDoArco - 0.5 - 1e-9 || chao > peDoArco + 1e-9) {
 			return null;
 		}
 		return c.comChao(chao);

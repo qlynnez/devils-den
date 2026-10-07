@@ -24,15 +24,17 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
  * As bicicletas presas nos bicicletários das vilas (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro)
- * nas cidades menores"): ficam ao lado do arco, quase em pé, inclinadas para ele e encostadas no cano, sem entrar nele;
- * o bloco do meio nunca cai num arco; nada se sobrepõe; a bicicleta solta continua deitada. As vilas são as do
- * SinalizacaoTest (sal 77, as 13).
+ * nas cidades menores"): ficam ao lado do arco, quase em pé, inclinadas para ele e encostadas no cano, sem entrar nele,
+ * na altura dele (nunca acima do pé do arco); o bloco do meio nunca cai num arco; nada se sobrepõe; a bicicleta solta
+ * continua deitada. As vilas são as do SinalizacaoTest (sal 77, as 13), e mais OUTRAS para a medida.
  */
 class BicicletariosTest {
 	private static final Povoados VILA_SAL = new Povoados(77, (x, z) -> false);
 	private static final Povoado VILA = new Povoado(Povoados.Tipo.VILA, 1000, 2000, 130, 4242);
 	private static final Trecho RODOVIA_DA_VILA = VILA_SAL.trecho(new Povoado(Povoados.Tipo.VILA, -1500, 300, 100, 1), VILA);
 	private static final double[] PESOS = {25, 25, 25, 25};
+	/** As vilas a mais da medida da bicicleta presa (as 13 dão menos de 10 bicicletas presas). */
+	private static final int OUTRAS = 150;
 
 	/** Os veículos de uma rua da vila, com os bicicletários dela. */
 	private record Rua(Trecho t, List<Carro> carros, List<Sinalizacao.Bicicletario> bicicletarios, Set<Long> arcos, Greide greide, Desgaste desgaste) {
@@ -44,10 +46,18 @@ class BicicletariosTest {
 
 	/** As ruas das 13 vilas, cada uma com os veículos sorteados (com as reservas, os pontos e os bicicletários). */
 	private static List<Rua> ruas() {
+		return ruas(0);
+	}
+
+	/** As ruas das 13 vilas e de mais 'outras' (em outros lugares: as 13 dão poucas bicicletas presas para medir). */
+	private static List<Rua> ruas(int outras) {
 		List<Rua> ruas = new ArrayList<>();
 		List<Povoado> vilas = new ArrayList<>(List.of(VILA));
 		for (int i = 0; i < 12; i++) {
 			vilas.add(new Povoado(Povoados.Tipo.VILA, 1000 + i * 4096, 2000, 100 + i * 4, 4242 + i));
+		}
+		for (int i = 0; i < outras; i++) {
+			vilas.add(new Povoado(Povoados.Tipo.VILA, -30000 + i * 4096, -9000 - (i % 7) * 4096, 100 + (i % 12) * 4, 7100 + i));
 		}
 		for (Povoado v : vilas) {
 			List<Trecho> rodovias = v.equals(VILA) ? List.of(RODOVIA_DA_VILA) : List.of();
@@ -92,7 +102,10 @@ class BicicletariosTest {
 		int soltas = 0;
 		double menor = Double.MAX_VALUE;
 		double maior = -Double.MAX_VALUE;
-		for (Rua r : ruas()) {
+		int noPe = 0;
+		int meioAbaixo = 0;
+		List<Rua> todas = ruas(OUTRAS);
+		for (Rua r : todas) {
 			bicicletarios += r.bicicletarios().size();
 			List<Carro> daRua = new ArrayList<>();
 			for (Carro c : r.carros()) {
@@ -148,6 +161,18 @@ class BicicletariosTest {
 				// em pé na calçada (o topo dela, com a laje ou sem), só ao lado de arco inteiro
 				assertEquals(Leito.topoDaCalcada(r.desgaste(), c.mestreX(), c.mestreZ(), r.greide().altura(t, mestre.estacao())), c.chao(), 1e-9);
 				assertTrue(Bicicletarios.emArcosInteiros(b, Povoados.posicao(t, c.x(), c.z()).estacao()), "presa num arco torto ou caído: " + c);
+				// na altura do arco mais perto (⛑ 07/10/2026, a revisão: a de meio bloco ou um bloco ACIMA do pé dele encostava
+				// no ar, o guidão por cima do cano): o pé dele (a sapata, ou a calçada sem a laje) no chão dela ou meio bloco acima
+				double s = Povoados.posicao(t, c.x(), c.z()).estacao();
+				int i = (int) Math.max(0, Math.min(b.comprimento() - 1, Math.round(s - b.estacao())));
+				double[] pa = Povoados.pontoNaEstacao(t, b.estacao() + i);
+				int ax = (int) Math.floor(pa[0] - dir[1] * b.lado() * b.coluna());
+				int az = (int) Math.floor(pa[1] + dir[0] * b.lado() * b.coluna());
+				assertTrue(r.arcos().contains(chave(ax, az)), "o arco mais perto fora do bicicletário: " + ax + ", " + az);
+				double pe = Math.ceil(Leito.topoDaCalcada(r.desgaste(), ax, az, r.greide().altura(t, b.estacao() + i)) - 1e-9);
+				assertTrue(pe >= c.chao() - 1e-9 && pe <= c.chao() + 0.5 + 1e-9, "a bicicleta fora da altura do arco: chão " + c.chao() + ", pé do arco " + pe);
+				noPe += Math.abs(pe - c.chao()) < 1e-9 ? 1 : 0;
+				meioAbaixo += Math.abs(pe - c.chao() - 0.5) < 1e-9 ? 1 : 0;
 				// nada se sobrepõe: nenhum veículo da rua nos blocos dela; a outra do mesmo bicicletário, ao longo da rua, sem encostar
 				assertFalse(NaFrente.encostaEmAlgum(c, daRua), "a bicicleta presa em cima de um veículo: " + c);
 				for (Carro o : r.carros()) {
@@ -159,9 +184,9 @@ class BicicletariosTest {
 				}
 			}
 		}
-		System.out.printf("[medida] 13 vilas: %d bicicletários (%d sem bicicleta, %d com duas), %d bicicletas presas, %d soltas (deitadas); do cano ao volume dela: %.3f a %.3f bloco%n",
-				bicicletarios, semBicicleta, comDuas, presas, soltas, menor, maior);
-		assertTrue(presas >= 3, "bicicletas presas: " + presas);
+		System.out.printf("[medida] %d vilas: %d bicicletários (%d sem bicicleta, %d com duas), %d bicicletas presas (%d no chão do pé do arco, %d meio bloco abaixo), %d soltas (deitadas); do cano ao volume dela: %.3f a %.3f bloco%n",
+				13 + OUTRAS, bicicletarios, semBicicleta, comDuas, presas, noPe, meioAbaixo, soltas, menor, maior);
+		assertTrue(presas >= 30, "bicicletas presas: " + presas);
 		assertTrue(semBicicleta > 0, "bicicleta em todo bicicletário (nada com cara de padrão)");
 	}
 

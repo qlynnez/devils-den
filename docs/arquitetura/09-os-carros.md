@@ -59,8 +59,10 @@ guarda. Os números são proposta do agente:
   deles); proposta do agente. Quase em pé, ao longo da rua, na coluna do meio-fio ao lado do arco,
   inclinada de 6 a 10 graus para ele, o volume encostado no cano (a 0,02 bloco), em cima da calçada
   (Leito.topoDaCalcada); só ao lado de arco inteiro, e nunca com o bloco do meio num arco (o Estacionar
-  sempre escreve o bloco do meio). Fica sem se uma roda cai num degrau da laje, se a calçada dela fica
-  mais de meio bloco abaixo do pé do arco ou se encostaria noutra peça ou num veículo. A reserva do
+  sempre escreve o bloco do meio). Fica só na altura do arco: a calçada dela no pé dele ou meio bloco
+  abaixo (o guidão encosta no cano). Fica sem se uma roda cai num degrau da laje, se a calçada dela fica
+  mais de meio bloco abaixo do pé do arco, ou acima dele (o guidão passaria por cima do arco e ela
+  encostaria no ar; ⛑ 07/10/2026, a revisão), ou se encostaria noutra peça ou num veículo. A reserva do
   próprio bicicletário não conta para ela; os outros veículos desviam dele pelas reservas. Num sorteio
   à parte (o sal 0xCA77_0009, pela estação do bicicletário).
 
@@ -225,9 +227,11 @@ ar, planta ou entulho; o do meio entra sempre. **Só nasce veículo em chunk nov
 - **A metrópole de raio 460:** 394 veículos nas ruas, 86 pontos de ônibus, 11 ônibus parados no ponto;
   nenhum veículo em cima do mobiliário.
 - **As cores:** em 100 mil, neutras 92,0%, vermelho e azul 6,4%, as outras 1,6%.
-- **As bicicletas presas (BicicletariosTest, 07/10/2026):** nas 13 vilas do SinalizacaoTest, 17
-  bicicletários, 10 sem bicicleta e 2 com duas: 9 bicicletas presas, todas a 0,02 bloco do cano, com o bloco
-  do meio fora dos arcos e sem encostar em nenhum veículo; as 20 soltas, deitadas.
+- **As bicicletas presas (BicicletariosTest, 07/10/2026):** nas 13 vilas do SinalizacaoTest e em mais
+  150, 254 bicicletários, 197 sem bicicleta e 13 com duas: 70 bicicletas presas, todas a 0,02 bloco do cano,
+  com o bloco do meio fora dos arcos e sem encostar em nenhum veículo; 24 no chão do pé do arco e 46 meio
+  bloco abaixo dele, nenhuma acima (antes da revisão, a sonda dela achou 10 de 119 acima); as 245 soltas,
+  deitadas.
 
 ### No jogo (rodada m4a-carros, mundos teste_m4a e teste_m4b, semente 20261003, 06/10/2026, antes do ajuste)
 - Em volta da metrópole de (-2720, -4573), a até 600 blocos: 434 carros (250 nas ruas, 171 nas

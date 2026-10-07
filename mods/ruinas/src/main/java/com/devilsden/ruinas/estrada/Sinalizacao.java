@@ -529,6 +529,29 @@ public final class Sinalizacao {
 			return false;
 		}
 
+		/**
+		 * Algum poste de luz do lado 'lado' do trecho cai (Estrada.poste: a sorte do canal 31 entre 0,6 e 0,8) e fica
+		 * deitado ao longo da rua, na coluna dele (a de dentro da calçada), sobre alguma estação de 'de' a 'ate'? O
+		 * deitado ocupa as 4 estações depois do pé, no sentido do trecho. Pela conta: o chão que o deixa deitar (ou
+		 * não) é o do mundo, então conta todo poste que cai.
+		 */
+		private boolean posteCaido(Trecho t, int de, int ate, int lado) {
+			double espaco = espacoDosPostes(t);
+			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
+			for (long k = (long) Math.floor((de - 4) / espaco) - 1; k <= (long) Math.ceil(ate / espaco); k++) {
+				double sk = k * espaco + espaco / 2;
+				int ladoK = (k & 1) == 0 ? 1 : -1;
+				if (ladoK != lado || sk + 4 < de || sk + 1 > ate || sk < pontas || sk > t.comprimento() - pontas || this.desgaste.destruido(t, sk)) {
+					continue;
+				}
+				double sorte = this.desgaste.dado(t.semente(), k, 31);
+				if (sorte >= 0.6 && sorte < 0.8) {
+					return true;
+				}
+			}
+			return false;
+		}
+
 		// ------------------------------------------------------------------------- um cruzamento
 		private List<Aprox> aproximacoes(Povoado no, List<Trecho> lista) {
 			List<Aprox> ap = new ArrayList<>();
@@ -1407,11 +1430,13 @@ public final class Sinalizacao {
 		/**
 		 * Um bicicletário de 'n' arcos no lado 'lado' do trecho, com o primeiro arco na estação 'alvo' (ou na mais perto
 		 * dela que sirva): na coluna de dentro da calçada, a do quintal (a do meio-fio fica para a bicicleta presa),
-		 * paralelo à rua, com a frente para ela; longe das esquinas, dos postes de luz, das rodovias, do ponto de ônibus
-		 * (o ônibus parado abre a porta para a calçada) e de qualquer peça que já esteja ali; nunca no monte de um
-		 * prédio desabado. Cada arco sai inteiro (88%), torto (9%) ou caído (3%); perto de uma explosão, inteiro (15%),
-		 * torto (35%) ou caído (50%). A ferrugem é uma só por bicicletário, a dos veículos: pouca 35%, média 40%, muita
-		 * 25%. Na laje da calçada, o arco fica na sapata de concreto. Diz se coube.
+		 * paralelo à rua, com a frente para ela; longe das esquinas, dos postes de luz (do pé, e do poste caído, que
+		 * deita na mesma coluna do arco: ⛑ 07/10/2026, a revisão achou 3,8% dos bicicletários planejados em cima de
+		 * um, e o arco que o Mobiliario recusa ou o poste cortado dependiam da ordem dos chunks), das rodovias, do
+		 * ponto de ônibus (o ônibus parado abre a porta para a calçada) e de qualquer peça que já esteja ali; nunca no
+		 * monte de um prédio desabado. Cada arco sai inteiro (88%), torto (9%) ou caído (3%); perto de uma explosão,
+		 * inteiro (15%), torto (35%) ou caído (50%). A ferrugem é uma só por bicicletário, a dos veículos: pouca 35%,
+		 * média 40%, muita 25%. Na laje da calçada, o arco fica na sapata de concreto. Diz se coube.
 		 */
 		private boolean bicicletario(List<Trecho> lista, Trecho t, int lado, int alvo, int n, String onde) {
 			long ts = t.semente();
@@ -1424,7 +1449,15 @@ public final class Sinalizacao {
 			if (ate < de) {
 				return false;
 			}
-			int s0 = this.longeDosPostes(t, lado, Math.max(de, Math.min(ate, alvo)), n, de, ate);
+			// como o longeDosPostes, e também longe do poste caído (nada dele a menos de um bloco dos arcos, como as peças)
+			int s0 = -1;
+			for (int desvio : new int[] {0, 5, -5}) {
+				int s = Math.max(de, Math.min(ate, alvo)) + desvio;
+				if (s >= de && s <= ate && !this.posteDeLuz(t, s + (n - 1) / 2.0, lado, n / 2.0 + 2) && !this.posteCaido(t, s - 1, s + n, lado)) {
+					s0 = s;
+					break;
+				}
+			}
 			if (s0 < 0) {
 				return false;
 			}
