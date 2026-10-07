@@ -1,0 +1,65 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto_sem_encosto",
+        "weight": 1
+      }
+    ],
+    "estado=quebrado,facing=north": {
+      "model": "devilsden_ruinas:block/banco_do_ponto_quebrado"
+    },
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto_sem_encosto",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=quebrado,facing=east": {
+      "model": "devilsden_ruinas:block/banco_do_ponto_quebrado",
+      "y": 90
+    },
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto_sem_encosto",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=quebrado,facing=south": {
+      "model": "devilsden_ruinas:block/banco_do_ponto_quebrado",
+      "y": 180
+    },
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/banco_do_ponto_sem_encosto",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=quebrado,facing=west": {
+      "model": "devilsden_ruinas:block/banco_do_ponto_quebrado",
+      "y": 270
+    }
+  }
+}

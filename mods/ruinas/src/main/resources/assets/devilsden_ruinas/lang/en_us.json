@@ -55,5 +55,16 @@
   "block.devilsden_ruinas.bandeira": "Torn Flag",
   "block.devilsden_ruinas.bomba_de_combustivel": "Fuel Pump",
   "block.devilsden_ruinas.pneus": "Tire Stack",
-  "block.devilsden_ruinas.tambor": "Oil Drum"
+  "block.devilsden_ruinas.tambor": "Oil Drum",
+  "block.devilsden_ruinas.faixa_de_pedestre": "Crosswalk",
+  "block.devilsden_ruinas.semaforo": "Dead Traffic Light",
+  "block.devilsden_ruinas.poste_torto": "Bent Post",
+  "block.devilsden_ruinas.poste_caido": "Fallen Post",
+  "block.devilsden_ruinas.placa_pare": "Stop Sign",
+  "block.devilsden_ruinas.placa_pare_escrita": "Stop Sign (Lettered)",
+  "block.devilsden_ruinas.placa_pedestre": "Pedestrian Crossing Sign",
+  "block.devilsden_ruinas.placa_atencao": "Warning Sign",
+  "block.devilsden_ruinas.placa_onibus": "Bus Stop Sign",
+  "block.devilsden_ruinas.cobertura_do_ponto": "Bus Shelter Roof",
+  "block.devilsden_ruinas.banco_do_ponto": "Bus Shelter Bench"
 }

@@ -3,12 +3,19 @@ package com.devilsden.ruinas;
 import java.util.List;
 
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
 import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.Cobertura;
+import com.devilsden.ruinas.bloco.FaixaDePedestre;
 import com.devilsden.ruinas.bloco.Forma;
 import com.devilsden.ruinas.bloco.Letreiro;
 import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.Poste;
+import com.devilsden.ruinas.bloco.PosteCaido;
+import com.devilsden.ruinas.bloco.PosteTorto;
+import com.devilsden.ruinas.bloco.Semaforo;
 import com.devilsden.ruinas.bloco.Toldo;
 import com.devilsden.ruinas.bloco.Vergalhao;
 import com.devilsden.ruinas.bloco.Viga;
@@ -54,6 +61,11 @@ import net.minecraft.world.level.material.MapColor;
  * nenhuma, só o desenho: o estilo é "sem país"), o TOLDO listrado, a BOMBA de combustível, a PORTA DE
  * AÇO de enrolar, o ALAMBRADO, o VIDRO FUMÊ, o piso da QUADRA (e a faixa dela), a BANDEIRA rasgada, os
  * PNEUS empilhados e o TAMBOR de óleo.
+ *
+ * Os do mobiliário das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): a FAIXA DE PEDESTRE (o
+ * asfalto do bioma pintado), o SEMÁFORO apagado (a cabeça; o poste e o braço são o POSTE), o POSTE TORTO
+ * e o POSTE CAÍDO (no chão), as PLACAS de PARE (sem palavra; a escrita fica à parte, para o dono
+ * escolher), de PEDESTRES, de ATENÇÃO e de ÔNIBUS, e a COBERTURA e o BANCO do ponto de ônibus.
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -133,10 +145,22 @@ public final class BlocosRuinas {
 	public static final Block TAMBOR = registrar("tambor", new Forma(metal().strength(2.5F, 6.0F).noOcclusion(),
 			Block.box(2.5, 0.0, 2.5, 13.5, 15.0, 13.5)));
 
-	public static final Block POSTE = registrar("poste", new Poste(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-			.requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+	public static final Block POSTE = registrar("poste", new Poste(propriedadesDoPoste()));
 	public static final Block LUMINARIA = registrar("luminaria", new Luminaria(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(1.5F, 3.0F).sound(SoundType.LANTERN).noOcclusion()));
+
+	public static final Block FAIXA_DE_PEDESTRE = registrar("faixa_de_pedestre", new FaixaDePedestre(propriedadesDoAsfalto()));
+	public static final Block SEMAFORO = registrar("semaforo", new Semaforo(metal().mapColor(MapColor.COLOR_BLACK).strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block POSTE_TORTO = registrar("poste_torto", new PosteTorto(propriedadesDoPoste()));
+	public static final Block POSTE_CAIDO = registrar("poste_caido", new PosteCaido(propriedadesDoPoste()));
+	public static final Block PLACA_PARE = registrar("placa_pare", placa(MapColor.COLOR_RED));
+	/** A PARE com a palavra escrita: fora do mundo até o dono decidir (Sinalizacao.PARE_COM_PALAVRA). */
+	public static final Block PLACA_PARE_ESCRITA = registrar("placa_pare_escrita", placa(MapColor.COLOR_RED));
+	public static final Block PLACA_PEDESTRE = registrar("placa_pedestre", placa(MapColor.COLOR_YELLOW));
+	public static final Block PLACA_ATENCAO = registrar("placa_atencao", placa(MapColor.QUARTZ));
+	public static final Block PLACA_ONIBUS = registrar("placa_onibus", placa(MapColor.COLOR_BLUE));
+	public static final Block COBERTURA_DO_PONTO = registrar("cobertura_do_ponto", new Cobertura(metal().strength(2.0F, 6.0F).noOcclusion()));
+	public static final Block BANCO_DO_PONTO = registrar("banco_do_ponto", new Banco(metal().strength(2.0F, 6.0F).noOcclusion()));
 
 	private BlocosRuinas() {
 	}
@@ -172,6 +196,18 @@ public final class BlocosRuinas {
 	private static Block painel(MapColor cor) {
 		return new Block(BlockBehaviour.Properties.of().mapColor(cor).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
 				.strength(2.0F, 6.0F).sound(SoundType.METAL));
+	}
+
+	/** O cano de metal do poste (e dos pedaços dele, o torto e o caído). */
+	private static BlockBehaviour.Properties propriedadesDoPoste() {
+		return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL)
+				.noOcclusion();
+	}
+
+	/** A chapa da placa de rua, da cor dela. */
+	private static Block placa(MapColor cor) {
+		return new Placa(BlockBehaviour.Properties.of().mapColor(cor).requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.METAL)
+				.noOcclusion());
 	}
 
 	private static Block letreiro(MapColor cor) {
@@ -214,7 +250,9 @@ public final class BlocosRuinas {
 				ESCADA_DE_TELHA, LAJE_DE_TELHA, ESCADA_DE_CONCRETO, ESCADA_DE_TABUAS_MORTAS, AR_CONDICIONADO, PAINEL_VERMELHO, PAINEL_AZUL,
 				PAINEL_VERDE, PAINEL_AMARELO, PAINEL_BRANCO, LETREIRO_HOSPITAL, LETREIRO_FARMACIA, LETREIRO_POSTO, LETREIRO_MERCADO,
 				LETREIRO_DELEGACIA, LETREIRO_ESCOLA, LETREIRO_BOMBEIROS, LETREIRO_LOJA, TOLDO_VERMELHO, TOLDO_VERDE, TOLDO_AZUL,
-				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA);
+				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA,
+				FAIXA_DE_PEDESTRE, SEMAFORO, POSTE_TORTO, POSTE_CAIDO, PLACA_PARE, PLACA_PARE_ESCRITA, PLACA_PEDESTRE, PLACA_ATENCAO,
+				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 

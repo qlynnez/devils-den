@@ -1,0 +1,188 @@
+{
+  "variants": {
+    "estado=inteira,facing=north,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_furada",
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=north,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta_furada",
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=north,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_furada",
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=north,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta_furada",
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=east,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_furada",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=east,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta_furada",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=east,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_furada",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=east,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta_furada",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=south,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_furada",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=south,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta_furada",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=south,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_furada",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=south,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta_furada",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=west,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_furada",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=west,frente=true": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_torta_furada",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=west,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_furada",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "estado=torta,facing=west,frente=false": [
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente_torta_furada",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

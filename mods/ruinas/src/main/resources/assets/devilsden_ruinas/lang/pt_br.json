@@ -55,5 +55,16 @@
   "block.devilsden_ruinas.bandeira": "Bandeira Rasgada",
   "block.devilsden_ruinas.bomba_de_combustivel": "Bomba de Combustível",
   "block.devilsden_ruinas.pneus": "Pilha de Pneus",
-  "block.devilsden_ruinas.tambor": "Tambor de Óleo"
+  "block.devilsden_ruinas.tambor": "Tambor de Óleo",
+  "block.devilsden_ruinas.faixa_de_pedestre": "Faixa de Pedestre",
+  "block.devilsden_ruinas.semaforo": "Semáforo Apagado",
+  "block.devilsden_ruinas.poste_torto": "Poste Torto",
+  "block.devilsden_ruinas.poste_caido": "Poste Caído",
+  "block.devilsden_ruinas.placa_pare": "Placa de Pare",
+  "block.devilsden_ruinas.placa_pare_escrita": "Placa de Pare (Escrita)",
+  "block.devilsden_ruinas.placa_pedestre": "Placa de Pedestres",
+  "block.devilsden_ruinas.placa_atencao": "Placa de Atenção",
+  "block.devilsden_ruinas.placa_onibus": "Placa de Ponto de Ônibus",
+  "block.devilsden_ruinas.cobertura_do_ponto": "Cobertura de Ponto de Ônibus",
+  "block.devilsden_ruinas.banco_do_ponto": "Banco de Ponto de Ônibus"
 }

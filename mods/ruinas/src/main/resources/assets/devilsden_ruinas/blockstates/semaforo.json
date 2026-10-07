@@ -1,0 +1,316 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo",
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=north,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_esquerda"
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_direita"
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_girado"
+      }
+    ],
+    "estado=carcaca,facing=north,pendurado=true": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca"
+    },
+    "estado=inteiro,facing=north,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste_b",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo_no_poste",
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=north,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_frente"
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_tras"
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_lado"
+      }
+    ],
+    "estado=carcaca,facing=north,pendurado=false": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca_no_poste"
+    },
+    "estado=caido,facing=north": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido_virado",
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=east,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=east,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_esquerda",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_direita",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_girado",
+        "y": 90
+      }
+    ],
+    "estado=carcaca,facing=east,pendurado=true": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca",
+      "y": 90
+    },
+    "estado=inteiro,facing=east,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste_b",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo_no_poste",
+        "y": 90,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=east,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_frente",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_tras",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_lado",
+        "y": 90
+      }
+    ],
+    "estado=carcaca,facing=east,pendurado=false": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca_no_poste",
+      "y": 90
+    },
+    "estado=caido,facing=east": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido_virado",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=south,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=south,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_esquerda",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_direita",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_girado",
+        "y": 180
+      }
+    ],
+    "estado=carcaca,facing=south,pendurado=true": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca",
+      "y": 180
+    },
+    "estado=inteiro,facing=south,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste_b",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo_no_poste",
+        "y": 180,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=south,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_frente",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_tras",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_lado",
+        "y": 180
+      }
+    ],
+    "estado=carcaca,facing=south,pendurado=false": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca_no_poste",
+      "y": 180
+    },
+    "estado=caido,facing=south": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido_virado",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteiro,facing=west,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=west,pendurado=true": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_esquerda",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_direita",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_girado",
+        "y": 270
+      }
+    ],
+    "estado=carcaca,facing=west,pendurado=true": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca",
+      "y": 270
+    },
+    "estado=inteiro,facing=west,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_inteiro_no_poste_b",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_anteparo_no_poste",
+        "y": 270,
+        "weight": 2
+      }
+    ],
+    "estado=torto,facing=west,pendurado=false": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_frente",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_tras",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_torto_no_poste_lado",
+        "y": 270
+      }
+    ],
+    "estado=carcaca,facing=west,pendurado=false": {
+      "model": "devilsden_ruinas:block/semaforo_carcaca_no_poste",
+      "y": 270
+    },
+    "estado=caido,facing=west": [
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/semaforo_caido_virado",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}
