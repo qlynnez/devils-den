@@ -317,7 +317,8 @@ maior (conta pura, feita uma vez por metrópole e guardada):
   consultam). As duas esquinas da rua do encontro ficam presas na altura da rodovia ali, e as
   outras se combinam com elas; o perfil da rodovia não depende da planta, e por isso o encontro não
   tem degrau, gere-se primeiro o chunk que for. Desde o M4A1d, a metrópole com aeroporto recebe mais uma, o acesso do
-  aeroporto (a última da lista: [[12-os-aeroportos]]); as ruínas que cairiam no aeroporto não nascem.
+  aeroporto (a última da lista, `Rodovias.rodoviasDaCidade`, a mesma para a planta, a sinalização e as duas rodas da
+  calçada: [[12-os-aeroportos]]); as ruínas que cairiam no aeroporto não nascem.
 - **O chão aplainado** (Terraplenagem, em cada chunk antes das ruas e dos prédios): cada coluna vai
   para um bloco acima do asfalto combinado das quatro linhas da grade em volta (a altura de cada uma
   no ponto dela mais perto, com peso 1/d²), a altura do quintal dos lotes; corta o morro ou aterra o

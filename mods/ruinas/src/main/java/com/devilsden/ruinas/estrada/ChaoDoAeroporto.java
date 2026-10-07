@@ -209,7 +209,7 @@ public final class ChaoDoAeroporto {
 		switch (o.coisa()) {
 			case MASTRO -> {
 				if (o.estado() == 2) {
-					return deitado(level, pos, o, h, x0, z0, o.altura() - 1, true);
+					return deitado(level, pos, o, h, x0, z0, true);
 				}
 				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {
 					return false;
@@ -263,7 +263,7 @@ public final class ChaoDoAeroporto {
 			}
 			case BIRUTA -> {
 				if (o.estado() == 3) {
-					return deitado(level, pos, o, h, x0, z0, o.altura() - 1, false);
+					return deitado(level, pos, o, h, x0, z0, false);
 				}
 				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {
 					return false;
@@ -300,28 +300,27 @@ public final class ChaoDoAeroporto {
 	}
 
 	/**
-	 * O mastro (ou o poste da biruta) caído: o toco de 1 em pé e o resto deitado no chão para o rumo, até onde o chão é firme
-	 * em H e o lugar está livre; no mastro, a luminária na ponta. Cada coluna só no próprio chunk.
+	 * O mastro (ou o poste da biruta) caído: o toco de 1 em pé e o resto deitado no chão para o rumo, nas o.deitado() colunas
+	 * que a planta decidiu (PlantaDoAeroporto.deitar: o chão firme e livre em H pela conta); no mastro deitado inteiro, a
+	 * luminária na ponta. Cada coluna só no próprio chunk. O comprimento não sai do mundo: um chunk não vê se o caminho
+	 * falhou antes, no vizinho (a ponta ficava solta, longe do toco). Aqui, a coluna que o mundo não deixa (o que a conta
+	 * não sabe) só fica sem a peça.
 	 */
-	private static boolean deitado(WorldGenLevel level, BlockPos.MutableBlockPos pos, Objeto o, int h, int x0, int z0, int comprimento,
-			boolean luminaria) {
+	private static boolean deitado(WorldGenLevel level, BlockPos.MutableBlockPos pos, Objeto o, int h, int x0, int z0, boolean luminaria) {
 		boolean fez = false;
 		if (o.x() >= x0 && o.x() <= x0 + 15 && o.z() >= z0 && o.z() <= z0 + 15 && firme(level, pos, o.x(), h, o.z())) {
 			fez = colocarSeLivre(level, pos.set(o.x(), h + 1, o.z()), BlocosRuinas.POSTE.defaultBlockState());
 		}
-		Direction para = Direction.from2DDataValue((o.rumo() + 2) & 3);
-		BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, para.getAxis());
-		// o caminho todo pela conta (o chão em H em cada coluna, pelo mundo da própria coluna): para onde a primeira falha
-		for (int i = 1; i <= comprimento + (luminaria ? 1 : 0); i++) {
-			int x = o.x() + para.getStepX() * i;
-			int z = o.z() + para.getStepZ() * i;
-			if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15) {
+		int[] passo = PlantaDoAeroporto.passo(o.rumo());
+		BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, passo[0] != 0 ? Direction.Axis.X : Direction.Axis.Z);
+		boolean comLuminaria = luminaria && o.deitado() == o.inteiro();
+		for (int i = 1; i <= o.deitado(); i++) {
+			int x = o.x() + passo[0] * i;
+			int z = o.z() + passo[1] * i;
+			if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15 || !firme(level, pos, x, h, z)) {
 				continue;
 			}
-			if (!firme(level, pos, x, h, z)) {
-				break;
-			}
-			BlockState peca = i > comprimento ? BlocosRuinas.LUMINARIA.defaultBlockState() : deitado;
+			BlockState peca = comLuminaria && i == o.deitado() ? BlocosRuinas.LUMINARIA.defaultBlockState() : deitado;
 			fez |= colocarSeLivre(level, pos.set(x, h + 1, z), peca);
 		}
 		return fez;

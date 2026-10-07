@@ -3,7 +3,9 @@ package com.devilsden.ruinas.cidade;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
@@ -69,10 +71,18 @@ public final class PlantaDoAeroporto implements Planta {
 	/**
 	 * Um objeto da mobília na coluna (x, z): a altura (do mastro), o estado (0 inteiro; o mastro 1 toco e 2 caído; a luz 1
 	 * quebrada; a biruta 1 rasgada, 2 sem o pano e 3 caída; o equipamento 1 virado), o rumo (0 norte, 1 leste, 2 sul, 3
-	 * oeste: para onde a biruta aponta, para onde o mastro caiu, a frente do equipamento) e se fica fora da cerca (no chão
-	 * natural).
+	 * oeste: para onde a biruta aponta, para onde o mastro caiu, a frente do equipamento), se fica fora da cerca (no chão
+	 * natural) e, no caído (o mastro e a biruta), quantas colunas ele ocupa deitado além do toco (contando a luminária na
+	 * ponta do mastro; 0 no resto): a planta decide (deitar), e não o chunk que constrói cada pedaço.
 	 */
-	public record Objeto(Coisa coisa, int x, int z, int altura, int estado, int rumo, boolean fora) {
+	public record Objeto(Coisa coisa, int x, int z, int altura, int estado, int rumo, boolean fora, int deitado) {
+		/** Quantas colunas o caído ocuparia deitado inteiro: o mastro, a altura (a última é a luminária); a biruta, o poste sem o toco. */
+		public int inteiro() {
+			if (this.coisa == Coisa.MASTRO && this.estado == 2) {
+				return this.altura;
+			}
+			return this.coisa == Coisa.BIRUTA && this.estado == 3 ? this.altura - 1 : 0;
+		}
 	}
 
 	/** Uma coluna da cerca: a altura do poste (0: nenhum), a do painel de alambrado (0: nenhum) e se o painel corre em X. */
@@ -239,6 +249,7 @@ public final class PlantaDoAeroporto implements Planta {
 		p.ruas(greide);
 		p.planejarCrateras();
 		p.mobilia(ferrovias);
+		p.deitar();
 		p.planejarLugares();
 		return p;
 	}
@@ -1127,7 +1138,83 @@ public final class PlantaDoAeroporto implements Planta {
 	}
 
 	private void objeto(Coisa coisa, int u, int v, int altura, int estado, int rumo, boolean fora) {
-		this.objetos.add(new Objeto(coisa, this.sitio.x(u, v), this.sitio.z(u, v), altura, estado, rumo, fora));
+		this.objetos.add(new Objeto(coisa, this.sitio.x(u, v), this.sitio.z(u, v), altura, estado, rumo, fora, 0));
+	}
+
+	/** O passo {dx, dz} no mundo para o rumo (0 norte, 1 leste, 2 sul, 3 oeste). */
+	public static int[] passo(int rumo) {
+		return new int[] {rumo == 1 ? 1 : rumo == 3 ? -1 : 0, rumo == 2 ? 1 : rumo == 0 ? -1 : 0};
+	}
+
+	/**
+	 * O comprimento de cada caído (o mastro de luz e o poste da biruta), decidido aqui, depois de toda a mobília. No mundo,
+	 * cada chunk põe só o pedaço dele, e não vê se o caminho falhou antes, no chunk vizinho: com a parada pelo mundo, 7,6%
+	 * dos mastros caídos ficavam com a ponta solta, longe do toco (a revisão de 07/10/2026). Anda as colunas a partir do toco
+	 * e para na primeira que não seria chão firme e livre em H (deitavel); as colunas do caminho ficam tomadas para os
+	 * caídos seguintes.
+	 */
+	private void deitar() {
+		Set<Long> tomadas = new HashSet<>();
+		for (Objeto o : this.objetos) {
+			tomadas.add(chave(o.x(), o.z()));
+		}
+		for (int i = 0; i < this.objetos.size(); i++) {
+			Objeto o = this.objetos.get(i);
+			int inteiro = o.inteiro();
+			if (inteiro == 0) {
+				continue;
+			}
+			int[] d = passo(o.rumo());
+			int n = 0;
+			while (n < inteiro) {
+				int x = o.x() + d[0] * (n + 1);
+				int z = o.z() + d[1] * (n + 1);
+				if (tomadas.contains(chave(x, z)) || !this.deitavel(x, z)) {
+					break;
+				}
+				n++;
+			}
+			for (int k = 1; k <= n; k++) {
+				tomadas.add(chave(o.x() + d[0] * k, o.z() + d[1] * k));
+			}
+			this.objetos.set(i, new Objeto(o.coisa(), o.x(), o.z(), o.altura(), o.estado(), o.rumo(), o.fora(), n));
+		}
+	}
+
+	/**
+	 * Na coluna (x, z), o caído fica no chão firme e livre em H? Não: fora da cerca (a mistura), na cerca, perto de uma rua
+	 * (o meio-fio, os postes) ou de um lote, na cratera (o miolo, a borda com a laje de entulho, o pedaço arremessado), no
+	 * buraco do asfalto (o ar, fora do deserto) e onde pode haver o monte da duna (em qualquer bioma: a planta não sabe o
+	 * bioma da coluna, e por isso erra para o lado de deitar menos).
+	 */
+	boolean deitavel(int x, int z) {
+		if (!this.sitio.dentro(x, z) || this.cerca(x, z) != null) {
+			return false;
+		}
+		int u = this.sitio.u(x, z);
+		int v = this.sitio.v(x, z);
+		if (this.pertoDeRua(u, v, 1) || this.pertoDeLote(u, v, 1)) {
+			return false;
+		}
+		int[] c = this.crateraEm(x, z);
+		if (c != null && (c[0] > 0 || c[1] == 2 || c[2] > 0)) {
+			return false;
+		}
+		Superficie s = this.superficie(x, z);
+		if (s.pavimento() && s.tinta() == Tinta.NENHUMA && s.buraco()) {
+			return false;
+		}
+		for (boolean arenoso : new boolean[] {false, true}) {
+			double duna = this.duna(x, z, arenoso);
+			if (duna > 0.5 && this.desgaste.ruido(x, z, 2.0, Aeroportos.R_DUNA) < duna && this.desgaste.ruido(x, z, 3.0, Aeroportos.R_MONTE) < duna - 0.35) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
 	/**
@@ -1161,12 +1248,12 @@ public final class PlantaDoAeroporto implements Planta {
 	}
 
 	/**
-	 * Os objetos cuja coluna (ou o comprimento deitado, no mastro caído) encosta no retângulo [x0, x1] × [z0, z1].
+	 * Os objetos cuja coluna (ou o comprimento deitado, no caído) encosta no retângulo [x0, x1] × [z0, z1].
 	 */
 	public List<Objeto> objetosEm(int x0, int z0, int x1, int z1) {
 		List<Objeto> perto = new ArrayList<>();
 		for (Objeto o : this.objetos) {
-			int alcance = o.estado() == 2 && (o.coisa() == Coisa.MASTRO) ? o.altura() : o.coisa() == Coisa.BIRUTA ? 5 : 0;
+			int alcance = Math.max(o.deitado(), o.coisa() == Coisa.BIRUTA ? 5 : 0);
 			if (o.x() + alcance >= x0 && o.x() - alcance <= x1 && o.z() + alcance >= z0 && o.z() - alcance <= z1) {
 				perto.add(o);
 			}

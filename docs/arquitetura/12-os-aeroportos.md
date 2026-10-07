@@ -1,7 +1,7 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da metrópole, na sinalização dela e na planta da ruína; as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta, Equipamento; o client CamadasDoAeroporto), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta, Equipamento; o client CamadasDoAeroporto), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -185,8 +185,8 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
   rodovias ([[../aprendizados/a-ligacao-termina-na-primeira-rua]]): entra **por último** na lista de rodovias da planta da
   metrópole, que acha o encontro e prende as duas esquinas da rua na altura do acesso ali.
 - **A altura da porta** (crítica 3.2): o nó da porta (o mesmo das ruas de dentro) fica preso em H pela planta do aeroporto
-  **antes** de o trecho sair dela; o acesso só existe dentro da planta, e por isso ninguém pede o perfil dele antes. O
-  greide prende a ponta da porta em H e a outra na altura da metrópole.
+  **antes** de o trecho sair dela; o acesso só sai da planta (o `acesso()` do Sitio é público, mas só a planta o chama), e
+  por isso ninguém pede o perfil dele antes. O greide prende a ponta da porta em H e a outra na altura da metrópole.
 - **Sem recursão** (crítica 3.3): a planta da metrópole (um computeIfAbsent) pede o acesso ao `AeroportosDoMundo`, que guarda
   as plantas num mapa próprio ("get, calcular fora, putIfAbsent"); a planta do aeroporto nunca pede uma planta de
   metrópole.
@@ -195,6 +195,11 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
   fim (a sinalização da metrópole). **Sem posto:** o `PlantaDaRodovia` não põe posto em trecho com ponta CRUZAMENTO.
 - **Na lista de trechos:** o `Rodovias` soma os acessos perto de cada região de 256 (com o alcance da Estrada) e, no
   `trechosPerto(...)`, as ruas de dentro dos aeroportos perto.
+- **Na lista de rodovias da cidade** (`Rodovias.rodoviasDaCidade(...)`: as da rede até raio + 32 do centro e, na metrópole
+  com aeroporto, o acesso por último): a mesma lista para a planta da metrópole, a sinalização dela e as duas rodas da
+  calçada (o `NaCalcada` dos carros; a moto e o batido no poste ficam a 20 e a 8 blocos do acesso, como de qualquer
+  rodovia). ⛑ 07/10/2026, a revisão: o `NaCalcada` montava a lista dele sem o acesso, e onde o acesso encontra a primeira
+  rua a moto ficava na altura da calçada, meio bloco acima do asfalto do acesso; as três listas agora saem do mesmo método.
 
 ### A cerca e a mobília (PlantaDoAeroporto, ChaoDoAeroporto.mobiliar)
 - **A cerca** no contorno: o poste a cada 4 (2 ou 3 de painel, por aeroporto, mais 1) e o alambrado ligado ao longo dela;
@@ -202,7 +207,7 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
   menos de 7 do meio dela, com os dois postes do portão.
 - **Os mastros de luz do pátio** (14 a 18 blocos, as luminárias apagadas em volta do alto): entre as posições, antes da faixa
   das pontes, e nas duas pontas do pátio a cada 24. Os estados do poste da Estrada: inteiro 35%, toco 25%, caído 20% (deitado
-  no pátio, com a luminária na ponta), sumido 20%.
+  no pátio, com a luminária na ponta quando cabe inteiro), sumido 20%.
 - **As luzes de borda** da pista, na beira do acostamento a cada 20 (25% sumidas, 30% quebradas; nenhuma na boca das
   saídas). **As birutas:** 1 ou 2, perto das cabeceiras, no lado de fora da pista, viradas para o "vento" (inteira 45%,
   rasgada 30%, sem o pano 15%, caída 10%).
@@ -211,8 +216,15 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
   a menos de 16 de uma rodovia, de um trilho ou do acesso, ou numa vila ou metrópole (+16), não nasce.
 - **Os equipamentos de solo** no pátio, em 60% das posições: de 0 a 3 carretas de bagagem em fila, a escada de embarque
   (50%), um tambor (50%); 15% virados.
-- Cada peça só nasce em cima de chão firme e no lugar livre, e só nas colunas do chunk (o mastro caído deita coluna a
-  coluna). O passo da mobília vem depois das ruas, dos trilhos e dos postes, e antes dos prédios.
+- Cada peça só nasce em cima de chão firme e no lugar livre, e só nas colunas do chunk. O passo da mobília vem depois das
+  ruas, dos trilhos e dos postes, e antes dos prédios.
+- **O caído** (o mastro de luz e o poste da biruta) deita o comprimento que a planta decidiu (`deitar()`, o campo `deitado`
+  do `Objeto`): ela anda as colunas a partir do toco e para na primeira que não seria chão firme e livre em H pela conta
+  (`deitavel(...)`: fora da cerca, na cerca, perto de rua ou de lote, a cratera com o miolo, a borda com a laje ou o pedaço
+  arremessado, o buraco do asfalto, o monte da duna em qualquer bioma, outro objeto ou o caminho de outro caído). No
+  mundo, a coluna que ainda assim não é firme só fica sem a peça. ⛑ 07/10/2026, a revisão: antes, o mundo decidia, e cada
+  chunk parava na primeira falha que via; o vizinho não sabia, e a ponta com a luminária ficava solta, longe do toco (16 de
+  210 mastros caídos, 7,6%, na medida da revisão em 131 aeroportos).
 
 ### As crateras (PlantaDoAeroporto)
 | tipo | chance | como é |
@@ -238,7 +250,7 @@ fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 s
 | `faixa_amarela` | a placa com a faixa fina do eixo da taxiway | axis (x, z) | a placa |
 | `concreto_queimado` | o concreto preto de fuligem | — | ele mesmo |
 | `luz_de_pista` | a luz de borda (e a de aproximação, no mastro), apagada | estado (inteira, quebrada) | ela mesma |
-| `biruta` | o pino, o aro e a manga listrada (passa do bloco: 2,5 blocos), sem colisão | facing × estado (inteira, rasgada, sem_pano) | ela mesma |
+| `biruta` | o pino, o aro e a manga listrada (20 px, ~1,25 bloco: sai 1 bloco inteiro do dela, o máximo do modelo), sem colisão | facing × estado (inteira, rasgada, sem_pano) | ela mesma |
 | `carreta_de_bagagem`, `escada_de_embarque` | os equipamentos de solo (a escada passa 8 px do bloco para a frente e sobe até 28 px) | facing × estado (inteira, virada) | de pé, ele mesmo; virado, 1 a 3 pepitas de ferro |
 
 - As texturas, sementes 9901 a 9920 ("o aeroporto" do `lab/gera_texturas.py`): a placa e as três juntas, as duas pinturas, a
@@ -273,6 +285,9 @@ povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, 
 | 14 aeroportos do mundo 11 | 6 a 15 prédios, 1 a 9 crateras e 59 a 112 objetos cada; 121 lotes, nenhum fora da cerca, colado em outro, na rua, na pista ou na taxiway |
 | os números | as duas pontas diferem 18 e se leem do pouso (o teste relê os dígitos no mundo pelo lado do piloto) em todos; o piano com 8 faixas (regional) e 12 (internacional) |
 | o acesso | chega na porta em H exato; nos 14, a rua do encontro na cidade ficou presa na altura dele, nenhuma já presa por uma rodovia da rede; o perfil é o mesmo pedido em outra ordem (outra instância, a planta da metrópole antes) |
+| o acesso pedido primeiro pelo Rodovias | numa instância nova, o `trechosPerto` do chunk da porta antes de tudo: o asfalto na porta em H nos 4 primeiros aeroportos; o controle (o perfil do acesso do sítio pedido antes da planta) sai fora de H nos 4 |
+| 8 threads na metrópole com aeroporto | a planta, a sinalização, a lista de rodovias, a planta do aeroporto e os trechos da porta e do centro, cada thread numa ordem: sem "Recursive update" nem trava, a mesma planta em todas, a porta em H, 0,5 s |
+| o caído | 33 em 14 aeroportos (os mastros e as birutas): 25 deitados inteiros, 8 cortados pela conta, 416 colunas deitadas, todas firmes e livres pela conta e nenhuma em cima de outro objeto |
 | a ordem dos chunks | 385 e 396 chunks embaralhados, numa instância nova: 98.560 e 101.376 colunas iguais (a superfície, a cerca, o alvo, a duna, a cratera, os objetos) |
 | 400 aeroportos sintéticos | a fileira de crateras em 66% (a chance: 70%), a grande em 18% (20%), 4,8 crateras por aeroporto; 296 de 930 hangares grandes desabados (32%; 30%), 42 de 350 torres partidas (12%; 12%); dunas em 30% das faixas fora do deserto e 65% no deserto (a faixa vizinha também conta) |
 | os prédios (240 sorteados, com e sem explosão) | nenhuma peça solta (o pátio debaixo das células vazias segura o entulho da ponte caída); a escada da torre chega na cabine em 80 de 80; 100 terminais, hangares e torres do mesmo tamanho: 100 desenhos diferentes de cada (os tanques, 99); 60 terminais internacionais: 43 com uma ponte de pé, 25 com partes queimadas |
@@ -333,9 +348,17 @@ E as diferenças do desenho, do implementador:
   quê). Nos mundos medidos, nunca; se aparecer, o motivo mais comum é a rodovia (a caixa de 112).
 - **Um degrau na porta da cerca:** a altura do nó da porta saiu do chão, e não de H: alguém pediu o perfil do acesso antes
   da planta do aeroporto, ou criou o acesso fora dela (o `acesso()` do Sitio, direto). O
-  `oAcessoChegaNaPortaEmHEPrendeARuaDoEncontro` e o `oPerfilDoAcessoNaoDependeDaOrdem` pegam.
+  `oAcessoPedidoPeloRodoviasAntesDaPlantaJaSaiEmH` pega pelo caminho do jogo (o `trechosPerto` do chunk da porta numa
+  instância nova do `Rodovias`, com o controle do perfil pedido antes da planta). O
+  `oAcessoChegaNaPortaEmHEPrendeARuaDoEncontro` e o `oPerfilDoAcessoNaoDependeDaOrdem` só conferem o acesso que saiu da
+  planta (nos dois, a planta vem antes de qualquer perfil): não pegam este caso.
 - **"Recursive update" ao gerar perto de uma metrópole:** a planta do aeroporto passou a pedir algo do `Rodovias` que pede a
-  planta da metrópole (o `trechosPerto`, o `faixaConstruida`). Ela só pode ler os povoados, a ferrovia e o greide.
+  planta da metrópole (o `trechosPerto`, o `faixaConstruida`). Ela só pode ler os povoados, a ferrovia e o greide. O
+  `oitoThreadsPedemAPlantaDaMetropoleComAeroporto` pega.
+- **Um mastro caído com a ponta solta, longe do toco:** o comprimento voltou a sair do mundo (o chunk parando na primeira
+  falha que vê); o `oCaidoTemOComprimentoDaPlantaENaoDoChunk` confere a conta.
+- **Uma moto ou uma bicicleta meio bloco acima do asfalto do acesso, onde ele encontra a primeira rua:** a lista de
+  rodovias do `NaCalcada` deixou de ser a `Rodovias.rodoviasDaCidade`.
 - **O acesso atravessando a rua errada, ou duas rodovias presas na mesma rua:** o teste do ângulo (20°) deixou de valer; o
   `oAcessoChegaNaPortaEmHEPrendeARuaDoEncontro` reprova.
 - **O número da cabeceira espelhado ou trocado:** o sinal da esquerda do piloto (`esquerdaDeMaisU()`) ou a numeração; o

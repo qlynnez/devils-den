@@ -110,7 +110,8 @@ da cidade: o bairro). Proposta do agente:
   cima do mobiliário (as reservas: as placas, os abrigos, os semáforos e os bicicletários) nem do piso dele
   (o do abrigo e a sapata, mais altos que a laje: o abrigo sumido deixa só o piso), na praça (a margem da
   Sinalizacao), a menos de 3 blocos da beira da rua que cruza ou que chega no meio desta, no monte de um
-  prédio desabado, perto de uma explosão, na ponte, a menos de 20 blocos de uma rodovia, nem encostada em
+  prédio desabado, perto de uma explosão, na ponte, a menos de 20 blocos de uma rodovia (as da planta e da
+  sinalização, Rodovias.rodoviasDaCidade: na metrópole com aeroporto, também o acesso, [[12-os-aeroportos]]), nem encostada em
   outro veículo; se o lugar não serve, 2 blocos para um lado ou o outro; senão, fica sem. ⛑ 07/10/2026, a
   revisão: com as margens da Sinalizacao nas esquinas (a outra rua e 12), só 27% da calçada da metrópole e
   11% da das vilas serviam, e as motos ficavam sempre no meio da quadra.

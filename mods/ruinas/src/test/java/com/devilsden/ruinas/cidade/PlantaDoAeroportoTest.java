@@ -7,9 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -23,6 +30,7 @@ import com.devilsden.ruinas.cidade.PlantaDoAeroporto.Tinta;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Classe;
 import com.devilsden.ruinas.povoado.Aeroportos.Medidas;
@@ -37,9 +45,10 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * A planta do aeroporto (M4A1d) confere com o desenho do estudo e com o contrato do plano: os números das cabeceiras se
  * leem do pouso e diferem 18, o piano tem 8 ou 12 faixas, os lotes ficam dentro da cerca sem encostar nas ruas nem nas
  * faixas da pista e da taxiway, as crateras e a mobília fogem dos lotes e das ruas, o chão é H dentro da cerca e volta ao
- * natural em 48, o acesso chega na porta em H e a rua do encontro na metrópole fica presa na altura dele, a ordem dos chunks
- * não muda nada, e o estrago (as crateras, o hangar desabado, a torre partida, as dunas) aparece na proporção do desenho.
- * O chão é de mentira (ondulado): os números do jogo saem do /dd aeroporto contar.
+ * natural em 48, o acesso chega na porta em H e a rua do encontro na metrópole fica presa na altura dele (também pedido
+ * primeiro pelo Rodovias, e com 8 threads pedindo a planta da metrópole), a ordem dos chunks não muda nada, o caído tem o
+ * comprimento da planta, e o estrago (as crateras, o hangar desabado, a torre partida, as dunas) aparece na proporção do
+ * desenho. O chão é de mentira (ondulado): os números do jogo saem do /dd aeroporto contar.
  */
 class PlantaDoAeroportoTest {
 	private static final long SAL = 11;
@@ -369,6 +378,102 @@ class PlantaDoAeroportoTest {
 		}
 	}
 
+	/** Uma instância nova do Rodovias com o chão de mentira (os estilos direto: o Piso lê os blocos, que pedem o Minecraft). */
+	static Rodovias rodovias() {
+		return new Rodovias(povoados(SAL), PlantaDoAeroportoTest::chao, vulcoes(SAL), (x, z) -> PESOS);
+	}
+
+	/**
+	 * A crítica 3.2 pelo caminho do jogo: numa instância nova do Rodovias, a primeira pergunta é a do chunk da porta (a da
+	 * Estrada e a da Frota: o trechosPerto, as regiões com os acessos), e o asfalto do acesso ali já sai em H. O controle:
+	 * noutra instância, o perfil do acesso do sítio pedido direto, antes da planta, sai do chão e não de H (é o que este
+	 * teste pega se o acesso voltar a sair de fora da planta).
+	 */
+	@Test
+	void oAcessoPedidoPeloRodoviasAntesDaPlantaJaSaiEmH() {
+		int n = Math.min(4, mundo.plantas().size());
+		int foraDeH = 0;
+		for (int i = 0; i < n; i++) {
+			PlantaDoAeroporto p = mundo.plantas().get(i);
+			Povoado metro = p.sitio().metropole();
+			Povoado porta = p.acesso().a();
+			int x0 = Math.floorDiv(porta.x(), 16) * 16;
+			int z0 = Math.floorDiv(porta.z(), 16) * 16;
+			Rodovias r = rodovias();
+			Trecho acesso = null;
+			for (Trecho t : r.trechosPerto(x0, z0, x0 + 15, z0 + 15)) {
+				if (t.semente() == p.acesso().semente()) {
+					acesso = t;
+				}
+			}
+			assertNotNull(acesso, "o acesso no chunk da porta de " + p);
+			assertEquals(p.altura(), r.greide().altura(acesso, 0), 1e-9, "o asfalto na porta, pedido primeiro pelo Rodovias, em " + p);
+			assertEquals(p.altura(), r.greide().alturaDoNo(acesso.a()), 1e-9);
+			assertEquals(p.altura(), r.aeroportos().planta(metro).altura());
+			// o controle: o acesso direto do sítio, antes da planta
+			Rodovias errado = rodovias();
+			Sitio s = errado.aeroportos().aeroportos().sitio(metro);
+			double antes = errado.greide().altura(s.acesso(), 0);
+			foraDeH += Math.abs(antes - p.altura()) > 0.5 ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o acesso pedido primeiro pelo Rodovias: %d de %d em H; o controle (o perfil antes da planta): %d fora de H%n",
+				n, n, foraDeH);
+		assertTrue(foraDeH > 0, "o controle: o perfil pedido antes da planta tem de sair fora de H em algum aeroporto");
+	}
+
+	/**
+	 * A crítica 3.3: 8 threads pedindo, cada uma numa ordem, a planta da metrópole com aeroporto, a sinalização dela, a
+	 * lista de rodovias dela, a planta do aeroporto e os trechos do chunk da porta e do centro. Nada de "Recursive update"
+	 * nem de trava, a mesma planta em todas, e a porta em H.
+	 */
+	@Test
+	void oitoThreadsPedemAPlantaDaMetropoleComAeroporto() throws Exception {
+		PlantaDoAeroporto p = mundo.plantas().get(0);
+		Povoado metro = p.sitio().metropole();
+		Povoado porta = p.acesso().a();
+		Rodovias r = rodovias();
+		int threads = 8;
+		ExecutorService pool = Executors.newFixedThreadPool(threads);
+		CountDownLatch largada = new CountDownLatch(1);
+		List<Future<PlantaDaMetropole>> fins = new ArrayList<>();
+		long inicio = System.nanoTime();
+		PlantaDaMetropole primeira;
+		try {
+			for (int k = 0; k < threads; k++) {
+				int ordem = k;
+				fins.add(pool.submit(() -> {
+					largada.await();
+					List<Runnable> pedidos = new ArrayList<>();
+					pedidos.add(() -> r.plantaDaMetropole(metro));
+					pedidos.add(() -> r.sinalizacao(metro));
+					pedidos.add(() -> r.trechosPerto(porta.x(), porta.z(), porta.x() + 15, porta.z() + 15));
+					pedidos.add(() -> r.trechosPerto(metro.x(), metro.z(), metro.x() + 15, metro.z() + 15));
+					pedidos.add(() -> r.aeroportos().planta(metro));
+					pedidos.add(() -> r.rodoviasDaCidade(metro));
+					Collections.rotate(pedidos, ordem);
+					if (ordem % 2 == 1) {
+						Collections.reverse(pedidos);
+					}
+					for (Runnable pedido : pedidos) {
+						pedido.run();
+					}
+					return r.plantaDaMetropole(metro);
+				}));
+			}
+			largada.countDown();
+			primeira = fins.get(0).get(5, TimeUnit.MINUTES);
+			for (Future<PlantaDaMetropole> f : fins) {
+				assertTrue(primeira == f.get(5, TimeUnit.MINUTES), "a mesma planta da metrópole em todas as threads");
+			}
+		} finally {
+			pool.shutdownNow();
+		}
+		Trecho acesso = r.aeroportos().acesso(metro);
+		assertNotNull(primeira.rodoviaConstruida(acesso), "o acesso na planta da metrópole");
+		assertEquals(p.altura(), r.greide().altura(acesso, 0), 1e-9, "a porta em H");
+		System.out.printf(Locale.ROOT, "[medida] 8 threads na metrópole com aeroporto: %.1f s, a mesma planta em todas%n", (System.nanoTime() - inicio) / 1e9);
+	}
+
 	// --------------------------------------------------------------------------------------- os lugares de avião
 	@Test
 	void osLugaresDeAviaoFicamNoPatioENosHangares() {
@@ -437,6 +542,48 @@ class PlantaDoAeroportoTest {
 			assertEquals(a.explosoes(), b.explosoes());
 			System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks: %d chunks embaralhados, %d colunas iguais%n", chunks.size(), colunas);
 		}
+	}
+
+	/**
+	 * O caído (o mastro de luz e o poste da biruta) tem o comprimento decidido na planta: cada coluna do caminho é chão firme
+	 * e livre em H pela conta (deitavel), nenhuma é de outro objeto nem de outro caído, e o comprimento não passa do inteiro.
+	 * No mundo, cada chunk põe só o pedaço dele, sem parar no que o chunk vizinho viu (a ponta solta, a revisão de 07/10/2026).
+	 */
+	@Test
+	void oCaidoTemOComprimentoDaPlantaENaoDoChunk() {
+		int caidos = 0;
+		int inteiros = 0;
+		int colunas = 0;
+		for (PlantaDoAeroporto p : mundo.plantas()) {
+			Set<Long> tomadas = new HashSet<>();
+			for (Objeto o : p.objetos()) {
+				tomadas.add(chave(o.x(), o.z()));
+			}
+			for (Objeto o : p.objetos()) {
+				if (o.inteiro() == 0) {
+					assertEquals(0, o.deitado(), o + " em pé com o comprimento deitado");
+					continue;
+				}
+				caidos++;
+				assertTrue(o.deitado() >= 0 && o.deitado() <= o.inteiro(), o + " em " + p);
+				inteiros += o.deitado() == o.inteiro() ? 1 : 0;
+				int[] d = PlantaDoAeroporto.passo(o.rumo());
+				for (int i = 1; i <= o.deitado(); i++) {
+					int x = o.x() + d[0] * i;
+					int z = o.z() + d[1] * i;
+					assertTrue(p.deitavel(x, z), o + " deitado numa coluna que não serve, em " + p);
+					assertTrue(tomadas.add(chave(x, z)), o + " deitado em cima de outro objeto, em " + p);
+					colunas++;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d caídos em %d aeroportos: %d deitados inteiros, %d cortados pela conta, %d colunas deitadas%n", caidos,
+				mundo.plantas().size(), inteiros, caidos - inteiros, colunas);
+		assertTrue(caidos > 0, "nenhum caído na amostra");
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
 	// ---------------------------------------------------------------------------------------------- o estrago

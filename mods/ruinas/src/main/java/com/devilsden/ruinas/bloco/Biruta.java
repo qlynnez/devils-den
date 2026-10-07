@@ -15,7 +15,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * A BIRUTA do aeroporto (M4A1d): o pino em cima do poste, o aro e a manga listrada de laranja e branco desbotados, que se
  * afina para o FACING (para onde o "vento" sopra). Rasgada, a ponta foi embora e há furos; sem o pano, só o aro. O desenho
- * passa do bloco (a manga tem 2,5 blocos); a forma é só o pino, e ninguém tropeça nela.
+ * passa do bloco (a manga tem 20 px, cerca de 1,25 bloco, e sai 1 bloco inteiro do dela: o modelo não passa de -16); a
+ * forma é só o pino, e ninguém tropeça nela.
  */
 public class Biruta extends Letreiro {
 	public enum Estado implements StringRepresentable {

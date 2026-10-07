@@ -38,7 +38,7 @@ public final class AeroportosDoMundo {
 	private final Ferrovias ferrovias;
 	private final Greide greide;
 	private final Desgaste desgaste;
-	private final Rodovias.PisoEm pisoEm;
+	private final Rodovias.EstilosEm estilosEm;
 	private final Map<Long, Optional<PlantaDoAeroporto>> plantas = new ConcurrentHashMap<>();
 	private final Map<Long, List<PlantaDoAeroporto>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
@@ -48,13 +48,13 @@ public final class AeroportosDoMundo {
 	};
 
 	AeroportosDoMundo(Povoados povoados, Ferrovias ferrovias, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste,
-			Rodovias.PisoEm pisoEm) {
+			Rodovias.EstilosEm estilosEm) {
 		this.aeroportos = new Aeroportos(povoados, ferrovias, vulcoes);
 		this.povoados = povoados;
 		this.ferrovias = ferrovias;
 		this.greide = greide;
 		this.desgaste = desgaste;
-		this.pisoEm = pisoEm;
+		this.estilosEm = estilosEm;
 	}
 
 	/** O sítio (a conta pura) de cada aeroporto deste mundo. */
@@ -77,8 +77,7 @@ public final class AeroportosDoMundo {
 		if (this.plantas.size() > PLANTAS) {
 			this.plantas.clear();
 		}
-		PlantaDoAeroporto p = PlantaDoAeroporto.de(s, this.povoados, this.ferrovias, this.greide, this.desgaste,
-				this.pisoEm.em(s.cx(), s.cz()).estilos);
+		PlantaDoAeroporto p = PlantaDoAeroporto.de(s, this.povoados, this.ferrovias, this.greide, this.desgaste, this.estilosEm.em(s.cx(), s.cz()));
 		Optional<PlantaDoAeroporto> antes = this.plantas.putIfAbsent(chave, Optional.of(p));
 		return antes != null ? antes.orElse(null) : p;
 	}
