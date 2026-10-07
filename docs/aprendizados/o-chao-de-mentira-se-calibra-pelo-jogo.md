@@ -41,4 +41,4 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 ## De onde veio
 `mods/ruinas/src/test/java/com/devilsden/ruinas/estrada/RelevoDeMentira.java` · o PlantaDoTerminalTest · os JSON do
 `/dd ferrovia carga` em `saida/m4a1b_carga/` e `saida/m4a1b_procura_*/` · [[../arquitetura/10-a-ferrovia]], "A terraplenagem do
-terminal"
+terminal" · o que o chão de relevo mostrou depois, nas divisas da obra: [[a-obra-nova-nao-acorda-o-limiar-pela-metade]]

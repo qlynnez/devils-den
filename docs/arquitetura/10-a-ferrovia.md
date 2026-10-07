@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga)
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -42,7 +42,9 @@ linha (a seção "Os trens e as máquinas no lugar"; o como, em [[09-os-carros]]
 **Desde a terraplenagem do terminal (07/10/2026):** a contagem no jogo (o `/dd ferrovia carga` do mundo teste_m4j) mostrou que a fila
 de galpões parava no primeiro lote que não cabia no chão cru (±4 do piso) e 12 de 19 terminais ficavam sem galpão, e sem galpão a
 proporção do dono não dava trem nem máquina. Agora o terminal corta e aterra o chão (o núcleo em H − 1 e o talude de 45° de volta ao
-chão cru), e a fila só para nos limites de verdade: a seção "A terraplenagem do terminal" diz como.
+chão cru), e a fila só para nos limites de verdade: a seção "A terraplenagem do terminal" diz como. Na revisão do mesmo dia, o
+talude passou a morrer nas divisas (antes, onde ele pulava uma coluna, sobrava um paredão de até 27 blocos), e a frente do terminal
+(a testa e a rua J→K) só existe com a rua da cidade e fora do pontilhão do pátio; sem ela, as filas recuam.
 
 O M4A1a do capítulo 1, a malha ferroviária ([[../design/01-capitulo-1-ambientacao]], "O M4A1: os outros meios de
 transporte", pedido de 06/10/2026; [[transportes-m4a1]]). Este documento cobre, por enquanto, **os blocos e a arte**
@@ -97,6 +99,7 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | o que os trens (o mod Carros) e o aeroporto leem do terminal? | "O que os trens leem" e "O que o aeroporto lê", na mesma seção |
 | onde ficam os trens e as máquinas, e como ficam no trilho? | "Os trens e as máquinas no lugar", na mesma seção, e [[09-os-carros]] |
 | por que a fila de galpões parou, e como o chão do terminal é aplainado? | "A terraplenagem do terminal", na mesma seção; os `fins_das_filas` do `/dd ferrovia carga` |
+| por que um terminal não tem a testa nem a rua da cidade, e a fila começa mais longe? | "A frente e o recuo", em "A terraplenagem do terminal"; a `frente` e os `inicios_das_filas` do `/dd ferrovia carga` |
 
 ## Como funciona
 
@@ -682,7 +685,8 @@ a rota das linhas lê (um desvio, um obstáculo do roteador) só pode pedir as `
   fundura + 5. A fila vai de s = −18 até no máximo o fim da reta da via de carga (sFim = 320 − a agulha dela − 16): todo
   armazém tem o cais no trilho.
 - **A testa** (s de −18 a −2, de um lado do pátio ao outro, na frente dos para-choques) e a **rua J→K** em s = −24 (J no eixo,
-  K no eixo da rua de carga de cada lado); a **rua da cidade E→J** vem da ponta da avenida da cruz (E, em s = −48: o raio).
+  K no eixo da rua de carga de cada lado); a **rua da cidade E→J** vem da ponta da avenida da cruz (E, em s = −48: o raio). A
+  planta só faz essa frente com a rua da cidade e fora do pontilhão ("A frente e o recuo", abaixo).
 - **A cota** (o porte, `Terminais.cota`, canal 1150): pequeno 20% (1 a 2 galpões), médio 50% (3 a 5), grande 30% (6 a 9). Os
   lados abrem na ordem (o primeiro pelo dado, 1151) enquanto a capacidade estimada ((sFim + 18)/62 galpões por lado) não cobre a
   cota, e só se a faixa do lado (da via de carga até a rua, de s = −30 até sFim + 2) fica a 14 ou mais das rodovias, a raio + 24
@@ -697,8 +701,9 @@ a rota das linhas lê (um desvio, um obstáculo do roteador) só pode pedir as `
   nunca dois pátios; para na cota (COTA), no fim da reta (RETA) ou no **primeiro lote cujo chão cru passa de 24 do chão do
   terminal** (H − 1) numa das medidas que o cercam (DESNIVEL; desde 07/10/2026, a terraplenagem: abaixo). O último lote nunca é
   um pátio de menos de 12; depois da cota, 50% mais um pátio. O porquê de cada fila parar fica na planta (o `Fim`, que o
-  `/dd ferrovia carga` imprime). Até 07/10/2026 a regra era a do posto (os quatro cantos e o meio a até 4 do bloco debaixo do
-  piso, `DESNIVEL`), que a estação ainda usa.
+  `/dd ferrovia carga` imprime; PONTILHAO, sem a frente, quando o cais não sai do pontilhão em toda a reta). Até 07/10/2026 a
+  regra era a do posto (os quatro cantos e o meio a até 4 do bloco debaixo do piso, `DESNIVEL`), que a estação ainda usa. Sem a
+  frente, a fila começa no recuo (`inicio(i)`), e não em s = −18.
 - **O piso** dos lotes é H (o topo do lastro do pátio): o chão do armazém em H + 1, o **deque do cais em H + 1,5** (o bloco de
   concreto e a laje: o piso do vagão fica 1,44 acima do topo do lastro, a crítica 2.2). A frente olha para a rua de carga; o
   fundo, para o trilho. O estado de 0,3 a 0,9 (10% de 0,9 a 0,97); o armazém de concreto (70%) ou de tijolo.
@@ -706,8 +711,10 @@ a rota das linhas lê (um desvio, um obstáculo do roteador) só pode pedir as `
   SOBRADO de 2 ou 3 andares) numa ponta.
 - **As ruas** J→K e K→L (até 2 depois do último lote) com os nós FIXADOS em H − 1 (o asfalto no topo do lastro) dentro da
   planta, antes de qualquer rua sair dela (critica 3.2). A rua da cidade (`Rodovias.acessoDoTerminal`) pede a planta da
-  metrópole (a altura de E) e só existe se a diferença cabe em 1 em 3 nos 24 blocos (8); senão o terminal fica atrás do
-  barranco, sem a rua.
+  metrópole (a altura de E) e só existe se a diferença cabe em 1 em 3 nos 24 blocos (8). Desde a revisão de 07/10/2026 a planta do
+  terminal lê o mesmo nó E (o `Rodovias.plantaDoTerminal` passa a esquina da planta da metrópole, como a estação lê a da vila; a
+  planta da metrópole não lê o terminal: não há ciclo) e, sem a rua da cidade, não faz a frente: só a rua de carga K→L de cada
+  lado, com K 6 antes do primeiro lote, e o terminal fica atrás do barranco sem uma rua J→K que não leva a nada.
 - **As explosões:** de 0 a 2, de raio 6 a 12, nos lotes.
 
 ### A terraplenagem do terminal (TerraplenagemDoTerminal, ChaoDoTerminal; 07/10/2026, proposta do agente)
@@ -723,11 +730,15 @@ jogo é a referência**; o chão dos testes do terminal foi recalibrado por ela 
 
 **Como** (a conta pura na `TerraplenagemDoTerminal`; o mundo no `ChaoDoTerminal`), como o chão aplainado da metrópole e o chão do
 aeroporto:
-- **O núcleo** (`PlantaDoTerminal.nucleo`, retângulos do mundo: o terminal é cardinal): a frente, de s = −29 (a borda de fora da rua
-  J→K) até −1, de um lado do pátio ao outro (a testa, a rua J→K, a ponta dela em J); e, em cada lado com fila, do cais até 5 além
-  do eixo da rua de carga, de s = −29 até 5 depois do fim dela (L, 2 depois do último lote). Fica **no nível H − 1** (o y do topo do
-  chão): o piso dos lotes, em H, fica em cima dele, e o asfalto das ruas do terminal, fixado em H − 1 na planta, no lugar dele. O
-  topo do núcleo é o chão do bioma (o do acostamento: o pátio de terra batida entre os lotes e as ruas).
+- **O núcleo** (`PlantaDoTerminal.nucleo`, retângulos do mundo: o terminal é cardinal): a frente, de s = −33 até −1, de um lado do
+  pátio ao outro (a testa, a rua J→K, a ponta dela em J); e, em cada lado com fila, os lotes (do cais ao fim do lote; com a frente,
+  desde s = −33: a rua J→K passa na frente do primeiro lote) e a faixa da rua de carga (do fim do lote até 9 além do eixo dela, de 9
+  antes de K até 9 depois de L, 2 depois do último lote). A borda de 9 além do eixo das ruas do terminal (`BORDA_DA_RUA`, 4,5 da
+  meia largura e 4 da rampa) cobre a faixa em que a rampa da Estrada não aterra o chão a mais de 5 abaixo do asfalto (a ponte): ali
+  a rampa nunca acorda num pedaço e dorme no vizinho. Depois do último lote (e antes do primeiro, no recuo), o núcleo é só a faixa
+  da rua de carga: a faixa da via de carga ali fica com o talude. Fica **no nível H − 1** (o y do topo do chão): o piso dos lotes, em
+  H, fica em cima dele, e o asfalto das ruas do terminal, fixado em H − 1 na planta, no lugar dele. O topo do núcleo é o chão do
+  bioma (o do acostamento: o pátio de terra batida entre os lotes e as ruas).
 - **O talude:** fora do núcleo, a coluna a uma distância d dele fica a até ⌊d⌋ do nível (45°, a rampa da rodovia e do trilho): o
   aterro do bioma por baixo e o talude do bioma no topo, o corte com o "derrubar" das árvores. Onde o chão já cabe nisso, nada muda.
   Vai até 48 blocos (`MISTURA`); o desnível de um lote vai até 24, e com 32 sobravam degraus de até 12 na borda.
@@ -735,19 +746,54 @@ aeroporto:
   de carga, as linhas; nunca se cava debaixo do lastro, e o cais e a coluna seguinte, o ombro e a berma da via de carga, ficam com o
   trilho e com o lote); no talude, **a faixa das rodovias e das ruas de fora** (a pista, a calçada; a rua da cidade E→J também), o
   **miolo dos povoados** (até raio + 8: a cidade e o chão aplainado dela), o **chão dos aeroportos** (a cerca e a mistura) e o **corpo
-  do pátio e o lado sem carga** (do lado do pátio, s ≥ 0, o talude só existe do cais para fora de um lado com fila: o pátio fica com
-  o talude do trilho). No talude de uma rua de fora o do terminal vem antes, e a rampa da rua se assenta em cima; o corte ali nunca
-  desce mais que 5 abaixo do asfalto dela (mais fundo, a Estrada veria um vão de ponte e não faria a rampa).
+  do pátio e o lado sem carga** (do lado do pátio, s ≥ 0, o talude só existe do cais para fora de um lado com fila).
+- **O talude morre nas divisas** (a revisão de 07/10/2026, abaixo: antes ele só olhava a distância ao núcleo, e onde ele pulava uma
+  coluna sobrava um paredão; a regra geral: [[../aprendizados/a-obra-nova-nao-acorda-o-limiar-pela-metade]]). Nenhuma divisa ganha
+  mais que 1 de degrau sobre o que o chão já tinha:
+  - a **divisa de chão cru** (o chão ali fica como está): o miolo dos povoados (o círculo raio + 8), o chão dos aeroportos e o lado
+    do pátio sem fila além do talude do trilho de fora (s ≥ 0 e a 17 ou mais além da berma da via de fora: até 16 é o talude do
+    trilho, que se assenta em cima do do terminal com a mesma rampa de 45° do mesmo nível). A coluna a uma distância e da divisa
+    fica a até ⌊e⌋ do próprio chão: na divisa, a obra encontra o chão que fica. Quando as duas rampas de 45° não se encontram (o
+    desnível passa de ⌊d⌋ + ⌊e⌋), a **reta** do nível, no núcleo, ao chão, na divisa: natural + (nível − natural)·e/(d + e), mais
+    íngreme que 45° e nunca mais que 2 por bloco (`DESNIVEL_DA_DIVISA`: a planta não faz a frente que pediria mais, perto da cidade);
+  - a **rodovia ou rua de fora**: a coluna a d_r da borda fica no cone de 45° do asfalto (a até d_r dele), ou onde já estava, se o
+    chão já passava disso (o barranco da rua fica como era); se o cone do núcleo e o dela não se encontram além da rampa da Estrada
+    (8 da borda), a reta do nível à beira da rampa. No talude dela o do terminal vem antes e a rampa se assenta em cima; o corte ali
+    nunca desce mais que 5 abaixo do asfalto (mais fundo, a Estrada veria um vão de ponte e não faria a rampa) e, onde o chão já está
+    a mais de 5 abaixo (a ponte: a Estrada não faz a rampa), o aterro não passa de 6 abaixo do asfalto até 4 da borda, subindo a 45°
+    depois (o aterro que acordasse a rampa numa coluna e não na vizinha deixaria um degrau de até 5);
+  - o **teto perto do pátio** (`tetoPertoDoPatio`, até 48 além da berma de uma via do pátio, fora da frente de um terminal com a
+    frente): o trilho só faz a rampa (e a berma) no chão a até 11 abaixo do nível (`Trilhos.leito`: o pontilhão), e então sobe a
+    coluna inteira até nível − d. O chão fundo fica fundo (até 12 abaixo do nível na faixa de 10 além da berma, e a até ⌊|lado| −
+    3,5⌋ do próprio chão: a berma do pontilhão fica aberta no chão fundo, e a vizinha encontra esse chão); o quase fundo sobe 2 por
+    bloco de chão acima do fundo (o degrau entre os dois fica em até 2); fora da faixa, o teto sobe a 45° até o nível.
+- **A frente e o recuo** (`frente()` da PlantaDoTerminal, a revisão de 07/10/2026): a frente (a testa, J e a rua J→K, que recebem a rua
+  da cidade) só existe se (1) **a rua da cidade chega**: a planta lê o nó E da planta da metrópole (a ponta da avenida da cruz, como
+  a estação lê o da vila) e a subida de E a J cabe em 1 em 3 nos 24 blocos (8), a mesma conta do `Rodovias.acessoDoTerminal`; (2) o
+  pátio **não está no pontilhão** nos para-choques (o chão cru a 12 ou mais abaixo do nível nas pontas das vias, s = −1 e −3, e, do
+  lado sem via de carga, nas pontas da frente: lá o trilho não aterra a berma, e a frente aterrada encostaria em buracos); (3) a rua
+  da cidade **não sai da frente numa ponte** (o chão cru a mais de 5 abaixo do nível, logo fora do núcleo, no eixo e a 6 dele); e (4)
+  o chão logo fora do miolo da cidade, em toda a largura do núcleo, fica a até 2 por bloco do nível na distância da borda da frente
+  ao miolo. Sem a frente, cada fila **recua**: começa no primeiro s (de 16 em 16 depois de −18) com o cais fora do pontilhão de 37
+  antes dele (`ANTES_DO_INICIO`: o começo do núcleo e a faixa do teto perto do pátio) até a linha de depois, com a rua de carga de K
+  (6 antes do primeiro lote) a L, sem testa, sem J e sem a rua da cidade (o terminal atrás do barranco); se não há esse s na reta, a
+  fila nem começa (`Fim.PONTILHAO`). Os lotes ao lado de um pontilhão da via de carga ficam: a fundação deles enche do chão ao piso
+  (o muro de arrimo da Construcao).
 - **A ordem no chunk:** Terraplenagem (a metrópole) → ChaoDoAeroporto → **ChaoDoTerminal** → as rodovias e as ruas → os trilhos → os
   postes → Construcao. As colunas das rodovias saem antes (conta pura). Cada coluna só lê o chão dela e a conta: a ordem dos chunks
   não muda nada, e nada é escrito fora do chunk (o "derrubar" das árvores, como na estrada, alcança os chunks vizinhos).
 - **A planta mede** o chão cru numa grade: uma linha de s a cada 16 a partir da rua da testa, em três t (o cais, o meio do lote, o
   eixo da rua de carga); cada lote confere as linhas que o cercam (de antes do começo a depois do fim), e as medidas são guardadas
   (os lotes vizinhos dividem as linhas). O lote não cabe se alguma passar de **24** do nível (`DESNIVEL_MAXIMO`: um morro ou um vale
-  que a obra não cobre); a testa confere os cantos e o meio com o mesmo limite. As alturas continuam só na planta (a crítica 3.2): a
-  terraplenagem não muda nenhuma rua.
-- **Os limites de verdade**, onde a fila para: a cota, o fim da reta da via de carga e o desnível. O vulcão, o proibido, as rodovias,
-  as vilas e as outras metrópoles já ficam fora da faixa de cada lado no nível 1 (o lado que encosta neles nem abre).
+  que a obra não cobre); a testa confere os cantos e o meio com o mesmo limite. A frente mede mais: as pontas das vias e do lado
+  sem via de carga, a saída da rua da cidade e a borda do miolo (de 8 em 8 em t); o recuo, o cais nas linhas da grade. As alturas
+  continuam só na planta (a crítica 3.2): a terraplenagem não muda nenhuma rua.
+- **Os limites de verdade**, onde a fila para: a cota, o fim da reta da via de carga e o desnível; sem a frente, o pontilhão do cais
+  em toda a reta. O vulcão, o proibido, as rodovias, as vilas e as outras metrópoles já ficam fora da faixa de cada lado no nível 1
+  (o lado que encosta neles nem abre).
+- **O que fica** (a medida: abaixo): o degrau das outras obras nas regras delas (o barranco de uma rua que já existia, o lado do
+  pontilhão), e as fundações dos lotes à mostra. O chão de verdade (as crateras e as ravinas, que o Greide da planta não vê) pode
+  ainda pôr um pontilhão onde a planta não o previu: a conferir nas fotos do jogo.
 
 ### A proporção do dono, por lugar
 "A cada 10 galpões de estoque, 2 trens e 2 maquinários" (`PlantaDoTerminal.quantos`): o lugar é a metrópole (G = os ARMAZEM
@@ -868,42 +914,54 @@ desenho e a planta leem os mesmos sorteios de fora do desenho (`PrediosDaFerrovi
 ### Medido (PlantaDoTerminalTest no chão de relevo e EstacoesTest no ondulado, 5 mundos de 98 × 98 km, 07/10/2026)
 Desde a terraplenagem (07/10/2026) os números do terminal são os do **chão de relevo** (`MundoDaFerrovia.relevo`, o
 RelevoDeMentira), calibrado pelo jogo; os de antes, no chão ondulado (±3), mediam 677 galpões, 4,67 por terminal e 2 de 145 sem
-galpão, e enganaram (no jogo, a mesma regra deu 12 de 19 sem galpão). As estações continuam no ondulado.
+galpão, e enganaram (no jogo, a mesma regra deu 12 de 19 sem galpão). As estações continuam no ondulado. Os números abaixo são os
+depois da revisão da terraplenagem (a frente e o recuo, o talude que morre nas divisas; a mesma data); os de antes dela, entre
+parênteses.
 
 | o quê | medida |
 |---|---|
 | a calibração do chão (o `oChaoDeRelevoEDoJogo`) | 400 cercas do tamanho das dos aeroportos (1.100 × 407): a média do desvio do chão cru até H, p10 3,5, p25 4,6, p50 7,2, p75 12,9, p90 18,3; o p90 7, 10, 15, 27, 37; o maior 12, 16, 26, 49, 64 (no jogo: médias 3,8 e 10,7, p90 8 e 23, maiores 17 e 67). A regra antiga (±4) nos mesmos mundos: **99 de 145 sem galpão (68%), 0,88 por terminal** (no jogo: 12 de 19, 1,0) |
 | metrópoles | 609; 181 com pátio, **36 diagonais (19,9%, sem terminal)**; 145 com terminal (80,1% das com pátio); 1,55 lados por terminal |
 | cotas | 1: 15, 2: 16, 3: 16, 4: 24, 5: 23, 6: 10, 7: 7, 8: 15, 9: 19 (a média, 4,87) |
-| galpões por terminal | 0: 9, 1: 13, 2: 16, 3: 15, 4: 27, 5: 21, 6: 9, 7: 11, 8: 14, 9: 10; **117 de 145 na cota inteira**; 28 abaixo dela (18 pelo desnível, 10 pela reta: os lados cheios até o fim) |
-| sem galpão | **9 de 145 (6,2%)**, todos parados no desnível (o morro de verdade, mais de 24 do nível) |
-| os fins das filas | cota 117, reta 74 (o lado cheio até o fim e o outro continua), desnível 24, o lado nem aberto 10 |
-| galpões | 636: **1,32 por 100 km²**, 4,39 por terminal (90% da cota) |
-| a proporção | **0,198 trem e 0,195 maquinário por galpão** (126 e 124); a regra pura, 0,1999 em 200.000 lugares; nenhum lugar erra por 1 |
-| pórticos | 45 |
-| lotes | 1.262 (86 de testa, 15 escritórios); 636 docas; 1.480 pilhas com 3.120 contêineres (18% com a porta aberta, 26 caídos; as pilhas atrás das vagas de caminhão desde a revisão de 07/10/2026) |
-| a fila | começa no armazém em 52%, acaba no pátio de carga em 35%; 127 pares de armazéns seguidos; 32% de tijolo; 33 comprimentos |
-| as ruas | 400; pedindo a altura dos nós antes da planta, 114 de 120 com o chão cru fora de H − 1; 971 alturas conferidas em H − 1 depois dela; a rua da cidade (E→J) em 7 dos 8 primeiros terminais com fila (1 atrás do barranco) |
+| galpões por terminal | 0: 4, 1: 14, 2: 19, 3: 20, 4: 22, 5: 23, 6: 9, 7: 11, 8: 13, 9: 10; **117 de 145 na cota inteira**; 28 abaixo dela (10 pelo desnível, 18 pela reta: os lados cheios até o fim) |
+| sem galpão | **4 de 145 (2,8%)**, todos parados no desnível (o morro de verdade, mais de 24 do nível) (antes da revisão, 9: o pontilhão da frente não recuava) |
+| a frente e o recuo | **67 de 145 terminais sem a frente** (63 deles com galpão): sem a rua da cidade, com o pátio no pontilhão nos para-choques, com a rua da cidade saindo numa ponte ou longe demais do chão da cidade; no primeiro mundo, 14 com a frente (todos com a rua da cidade), 5 sem ela por falta da rua e 3 com a subida cabendo |
+| os fins das filas | cota 117, reta 86 (o lado cheio até o fim e o outro continua), desnível 13, o lado nem aberto 9, pontilhão 0 |
+| galpões | 640: **1,32 por 100 km², 4,41 por terminal (91% da cota)** (antes da revisão, 636 e 4,39) |
+| a proporção | **0,198 trem e 0,194 maquinário por galpão** (127 e 124); a regra pura, 0,1999 em 200.000 lugares; nenhum lugar erra por 1 |
+| pórticos | 43 |
+| lotes | 1.199 (49 de testa, 8 escritórios: a testa só com a frente; antes, 86 e 15); 640 docas; 1.441 pilhas com 3.037 contêineres (18% com a porta aberta, 27 caídos; as pilhas atrás das vagas de caminhão desde a revisão de 07/10/2026) |
+| a fila | começa no armazém em 53%, acaba no pátio de carga em 35%; 129 pares de armazéns seguidos; 32% de tijolo; 33 comprimentos |
+| as ruas | 329; pedindo a altura dos nós antes da planta, 101 de 108 com o chão cru fora de H − 1; 952 alturas conferidas em H − 1 depois dela; a frente (J e a rua J→K) só com a rua da cidade (o `aFrenteSoExisteComARuaDaCidade`) |
 | estações | 181 em 7.206 vilas (**2,51% das vilas, 0,37 por 100 km²**): 168 de testa (40 apeadeiros), 13 paradas (de 15 candidatas: o perfil recusou o trecho plano de 1, e 1 não coube na planta: o chão, a obra ou a rua); 241 plataformas (60 estações com duas); todas com a rua de acesso |
 | reservas | 515 de terminal: a linha ou o ramal mais perto, a 38 blocos; 422 de estação: nenhum outro trilho a menos de 64 |
 | perto dos terminais (um mundo) | 2 postos e 38 prédios de ruína, nenhum nas reservas (sem as reservas, nenhum entraria nelas: as faixas já ficam longe das rodovias); a fiação: 80 lotes dentro de reservas recusados pelo corredor, e com tudo reservado nenhum dos 40 postos e prédios de ruína nasce |
 | a estação de testa | 185 no topo do lastro do perfil (os 5 mundos e o das serras); nas serras, 26 candidatas de testa, 4 com a ponta do ramal a 4 a 28 blocos da altura desejada: nenhuma delas com estação (o lote não fica plano na altura do perfil) |
 | os carros das docas (ComposicoesTest, 2.000 lotes sorteados) | armazém 3.933 veículos, 69% caminhões; pátio de carga 341, 69% caminhões (antes da revisão, 1,4%); 122 pátios com vagas e pilhas, nenhum carro nelas |
-| custo | não medido no jogo. Desde a terraplenagem, a planta mede o chão cru numa grade guardada (as linhas de 16 em s, três t): **59 medidas por terminal na mediana, 113 no maior** (no jogo, ~2 ms cada, a conta do Greide: ~0,1 a 0,2 s, uma vez; antes, 5 por lote, ~100 num terminal de 20 lotes); a estação, uns 3 lotes e a rua. O chão do terminal no chunk não mede nada (lê a própria coluna) |
+| custo | não medido no jogo. Desde a terraplenagem, a planta mede o chão cru numa grade guardada (as linhas de 16 em s, três t) e, desde a revisão, as pontas da frente, a saída da rua da cidade, a borda do miolo e o cais do recuo: **76 medidas por terminal na mediana, 142 no maior** (antes da revisão, 59 e 113; no jogo, ~2 ms cada, a conta do Greide: ~0,15 a 0,3 s, uma vez), e pede a planta da metrópole (o nó E; a cidade já a pede para o chão dela); a estação, uns 3 lotes e a rua. O chão do terminal no chunk não mede nada (lê a própria coluna); o plano do chunk agora acha as ruas de fora a até 56 da borda e as vias do pátio a até 48 da berma (a conta pura; os 2 mundos do TerraplenagemDoTerminalTest em ~10 s, como antes) |
 
 ### Medido: a terraplenagem (TerraplenagemDoTerminalTest, 2 mundos de 98 × 98 km, 53 terminais, chão de relevo, 07/10/2026)
 O "mundo" é o chão cru (o topo de cada coluna depois da obra é o alvo da conta); o chão final simula, na ordem do Estrada.place, a
-cidade, o terminal, a rodovia (a pista e a rampa de 8) e o trilho do pátio (a cama em H − 1, a rampa de 16, sem aterro num vão de
-mais de 10).
+cidade, o terminal, a rodovia (a pista e a rampa de 8, sem o aterro ao lado da ponte: o chão a mais de 5 abaixo do asfalto) e o
+trilho do pátio (a cama em H − 1; na berma, nada no pontilhão, o chão a mais de 11 abaixo do nível; a rampa de 16, sem aterro no
+chão a mais de 11 abaixo), **com e sem a obra**: o DEGRAU CRIADO é o degrau com a obra menos o de antes dela (contado como pelo menos
+1). Os números depois da revisão (07/10/2026); os de antes dela, no mesmo simulador, entre parênteses.
 
 | o quê | medida |
 |---|---|
-| os planos dos chunks | todos os chunks em volta dos 53 terminais (o núcleo e a MISTURA) em 8,7 s (a conta pura; no jogo, cada chunk perto de um terminal paga a dele) |
-| os lotes no nível | 380.925 colunas de lote em H − 1 (mais 26.957 na seção da via de carga: o cais e a coluna seguinte, com o trilho); **50% cortadas (até 25) e 40% aterradas (até 24)**; 170.094 colunas de rua do terminal no nível |
-| o talude | 1.221.324 colunas, 109.388 mexidas (a distância até o núcleo: 49% a até 4, 72% a até 8, 99,4% a até 32, 28 entre 44 e 48); corte até 23, aterro até 27; **nenhum degrau de mais de 1 entre colunas da obra onde o chão tinha até 1** (3,6 milhões de pares); na borda da MISTURA, 31.224 vizinhas e nenhum degrau de mais de 1 (com a MISTURA de 32, 130 de 28.491, até 12) |
-| fora das outras obras | nenhuma coluna na seção de um trilho; 140.271 no talude das ruas do próprio terminal, 6.731 no talude de uma rua de fora (320 pares com o corte preso pelo vão da ponte dela); nenhuma na faixa de uma rua de fora, no miolo de um povoado, no chão de um aeroporto ou no corpo do pátio |
-| o chão final, os degraus de mais de 1 em volta da obra | dentro da obra, 822 de 2,5 milhões de pares (0,03%; até 31: o barranco de uma rua de fora e o trilho do pátio sem aterro num vão de mais de 10); com o chão de fora, 1 de 29.956; com a rua (onde há a rua da cidade), 2 de 817; **com a rua onde a rua da cidade não existe (o barranco), 165 de 360, até 18**; com o miolo da cidade, 506 de 7.892 (6,4%, até 18); com o lado do pátio, 12 de 996; com o trilho do pátio e o talude dele, 231 de 8.379 (até 29: o pontilhão do pátio num vão fundo) |
-| a ordem dos chunks | 209.960 colunas da obra em 1.500 chunks, noutra instância e noutra ordem: as mesmas |
+| os planos dos chunks | todos os chunks em volta dos 53 terminais (o núcleo e a MISTURA) em 10,0 s (a conta pura; no jogo, cada chunk perto de um terminal paga a dele) |
+| os lotes no nível | 374.928 colunas de lote em H − 1 (mais 27.085 na seção da via de carga: o cais e a coluna seguinte, com o trilho); **52% cortadas (até 25) e 37% aterradas (até 22)**; 158.364 colunas de rua do terminal no nível |
+| o talude | 1.321.702 colunas, 106.046 mexidas (a distância até o núcleo: 54% a até 4, 78% a até 8, 99,9% a até 32); corte até 24, aterro até 26; **nenhum degrau de mais de 1 entre colunas da obra no talude de 45° onde o chão tinha até 1** (3,9 milhões de pares); 2.231 colunas na reta do nível ao chão de uma divisa (4.635 pares, até 2 além do degrau do chão); 1.949 pares com o alvo preso por uma rua de fora; na borda da MISTURA, 34.199 vizinhas, 22 com degrau de 2 |
+| contra a divisa de chão cru (antes das outras obras) | o miolo: 8.018 vizinhas, 12 com degrau criado, todos de 1; o pátio cru: 523 vizinhas, nenhum |
+| fora das outras obras | nenhuma coluna na seção de um trilho; 63.336 no talude das ruas do próprio terminal, 5.743 no talude de uma rua de fora (com o limite do corte); nenhuma na faixa de uma rua de fora, no miolo de um povoado, no chão de um aeroporto ou no corpo do pátio |
+| **o chão final, o degrau criado pela obra em cada divisa** | **dentro da obra, 464 de 2,82 milhões de pares (0,02%), até 2** (antes: 201, até 15); **com o miolo da cidade, 11 de 6.974, até 1** (antes: 459, até 17); **com o pátio, nenhum em 560** (antes: 12, até 14); com a rua onde há a rua da cidade, 1 de 636, de 1; **com a rua onde ela não existe, nenhum em 424** (antes: 158, até 17); **com o talude do trilho, 5 de 4.172, até 1** (antes: 98, até 28); **com o trilho (a cama, ou a berma aberta do pontilhão), nenhum em 5.447** (antes: 136, até 27); com o chão de fora, nenhum em 32.354. O degrau que fica (até 12) é o das outras obras: o lado do pontilhão, o barranco de uma rua |
+| a ordem dos chunks | 221.791 colunas da obra em 1.500 chunks, noutra instância e noutra ordem: as mesmas (o nível, o núcleo, as distâncias, o limite do corte, a divisa, o pátio e os cones das ruas) |
+
+O paredão da revisão, na conta do revisor (uma cópia do HEAD, 3 mundos, 77 terminais): na linha dos para-choques, 80 pares com
+degrau de 8 ou mais criado pela obra, em 7 terminais, até 27 (74 ao lado de um pátio em pontilhão); o exemplo, o terminal da
+metrópole (15143, 26895), nível 82, a coluna (14656, 26903) aterrada de 62 para 81 ao lado da (14655, 26903) em 62. Esse terminal
+agora fica sem a frente (o pátio no pontilhão nos para-choques: o chão cru 22 abaixo do nível) e recua: a fila começa em s = 62 e
+enche a cota (2 galpões).
 
 Os chãos são de mentira: **a contagem que vale é a do jogo**, o `/dd ferrovia carga` num mundo novo (a rodada de fotos; os
 `fins_das_filas` dizem por que cada fila parou), e as fotos dos cortes e dos aterros.
@@ -923,8 +981,11 @@ Os chãos são de mentira: **a contagem que vale é a do jogo**, o `/dd ferrovia
   (empilhadeira, reach stacker, auto de linha, e o pórtico contando como um).
 - **A terraplenagem** (07/10/2026): o estudo assentava os lotes no chão cru (o critério do posto, ±4), e no jogo isso deixou 12 de 19
   terminais sem galpão. Aqui o terminal corta e aterra até 24 do nível (H − 1) e faz o talude de 45° até 48 blocos; os números (o
-  24, o 48, a grade de 16) são proposta do agente, medidos no chão de relevo. **A conferir no jogo** (o integrador): o `/dd ferrovia
-  carga` de novo nos 7 centros (os `fins_das_filas` dizem por que cada fila parou) e as fotos dos cortes e dos aterros.
+  24, o 48, a grade de 16) são proposta do agente, medidos no chão de relevo. Na revisão (o mesmo dia), o talude morre nas divisas
+  e a frente (a testa, a rua J→K) só existe com a rua da cidade e fora do pontilhão; sem ela, a fila recua (no chão de relevo, 67 de
+  145 terminais sem a frente, 63 deles com galpão): o estudo punha a testa em todo terminal. **A conferir no jogo** (o integrador):
+  o `/dd ferrovia carga` de novo nos 7 centros (os `fins_das_filas`, a `frente` e os `inicios_das_filas`) e as fotos dos cortes, dos
+  aterros e das divisas (a borda da cidade, o pátio nos para-choques, a rua da cidade).
 
 ### Onde quebra, e como se percebe
 - **Um lote em cima do trilho ou dentro da cidade:** o `nenhumLoteNumTrilhoNemNaCidade` (a coroa de todo trilho perto, as
@@ -947,17 +1008,25 @@ Os chãos são de mentira: **a contagem que vale é a do jogo**, o `/dd ferrovia
   ComposicoesTest (a fração de caminhões por tipo de lote) e o `osDesenhosDaFerroviaNaoTemPecaSoltaETemACaraDoQueEram`.
 - **A plataforma da parada num degrau do trilho:** o perfil aceitou o trecho e outra restrição o mexeu; o
   `aParadaFicaNumaRetaCardinalComOTrilhoPlano` pega.
-- **De novo terminais sem galpão** (a terraplenagem desligada, o limite baixo demais, o chão dos testes suave de novo): o
-  `aMedidaDoTerminal` (no máximo 8% sem galpão, todos parados no desnível, e a fila em 85% ou mais da cota) e o
+- **De novo terminais sem galpão** (a terraplenagem desligada, o limite baixo demais, o chão dos testes suave de novo, o recuo
+  que não acha o começo): o `aMedidaDoTerminal` (no máximo 8% sem galpão, todos parados no desnível ou no pontilhão, e a fila em
+  85% ou mais da cota) e o
   `oChaoDeRelevoEDoJogo` (a regra antiga no chão de relevo tem de deixar 45% ou mais sem galpão, como no jogo; com o chão ondulado
   de antes ela deixava 2 de 145). No jogo, os `fins_das_filas` do `/dd ferrovia carga`: "desnivel" é o morro de verdade.
 - **Um lote no ar ou enterrado, a rua do terminal em ponte:** a coluna do lote ou da rua fora do núcleo (o núcleo menor que a
   fila, ou a rua J→K fora da frente); o `osLotesEAsRuasFicamNoNivel` confere toda coluna de lote e de rua do terminal no nível,
   menos a seção do trilho.
-- **Um paredão de terra:** o talude passou de 45° (o alvo sem prender pela distância) ou a MISTURA ficou curta para o desnível; o
-  `oTaludeNuncaPassaDe45GrausEOQueSobraNaBorda` (nenhum degrau de mais de 1 entre colunas da obra onde o chão tinha até 1; na
-  borda da MISTURA, no máximo 1% com degrau). Fica o **barranco** onde uma rua de fora passa perto noutra altura (a rua da cidade
-  que não existe porque a subida não cabe, a ponta da avenida da cruz): o `oChaoFinalEmVoltaDoTerminal` mede (abaixo).
+- **Um paredão de terra:** o talude passou de 45° (o alvo sem prender pela distância), a MISTURA ficou curta para o desnível, ou o
+  talude deixou de morrer numa divisa; o `oTaludeNuncaPassaDe45GrausEOQueSobraNaBorda` (nenhum degrau de mais de 1 entre colunas
+  da obra no talude de 45° onde o chão tinha até 1; na reta do nível ao chão, até 2 além do do chão; na borda da MISTURA, no
+  máximo 1% com degrau; contra a divisa de chão cru, o miolo e o pátio cru, até 1 de degrau criado) e o
+  `oChaoFinalEmVoltaDoTerminal` (o chão final com e sem a obra, na ordem do Estrada.place, com a ponte da rua e o pontilhão do
+  pátio: em cada divisa, a cidade, o pátio, o trilho, o talude dele, a rua com e sem a rua da cidade, o degrau criado até 1 e em
+  no máximo 0,5% dos pares; dentro da obra, até 2 e em 0,05%; e cada divisa com mais de 100 pares, para a conferência pegar algo).
+  Fica o degrau das outras obras (o lado do pontilhão, o barranco de uma rua): o degrau de antes é impresso.
+- **A frente onde não devia** (sem a rua da cidade, no pontilhão): o `aFrenteSoExisteComARuaDaCidade` (toda frente com a rua da
+  cidade, numa planta da metrópole nova) e o `asRuasLigamEAsAlturasFicamNaPlanta` (sem a frente, nem J nem a rua J→K, e K 6 antes
+  do primeiro lote).
 - **A terraplenagem cavando debaixo do trilho, da rua ou da cidade:** o `oTaludeFicaForaDosTrilhosDasRuasDosPovoadosEDoPatio`
   (nenhuma coluna na seção de um trilho; no talude, nenhuma na faixa de uma rua de fora, no miolo de um povoado, no chão de um
   aeroporto nem no corpo do pátio; o limite do corte no talude de uma rua de fora).
@@ -978,7 +1047,11 @@ Os chãos são de mentira: **a contagem que vale é a do jogo**, o `/dd ferrovia
   pátio: mudar um pede mudar os outros. O `DESNIVEL_MAXIMO` (24) e a `MISTURA` (48) andam juntos (o talude de 45° cobre o desnível
   na largura da mistura). O ChaoDoTerminal fica antes das ruas e dos trilhos no Estrada.place (eles se assentam no chão dele), e as
   colunas das rodovias saem antes dele. A folga do `terminaisPerto` cobre a MISTURA e o fim do núcleo além da reserva. O que sai da
-  seção do trilho ou da faixa de uma rua é escolha: lá a obra deles manda.
+  seção do trilho ou da faixa de uma rua é escolha: lá a obra deles manda. **As regras de limiar das outras obras** andam com a
+  terraplenagem: o teto perto do pátio lê o `ATERRO_MAXIMO` do trilho (a berma e a rampa só no chão a até 11 abaixo do nível, o
+  `Trilhos.leito`), e a rua de fora e a borda do núcleo (`BORDA_DA_RUA`) leem o `Estrada.VAO_DA_PONTE` (a rampa só no chão a até 5
+  abaixo do asfalto): mudar uma dessas regras pede mudar a conta. A planta do terminal lê o nó E da planta da metrópole: a planta
+  da metrópole nunca pode ler a do terminal (seria um ciclo).
 - **Os testes do terminal rodam no chão de relevo** (`MundoDaFerrovia.relevo`): ele foi calibrado pelo jogo (o desvio dos
   aeroportos e a regra antiga nos terminais). Trocar o chão pede conferir a calibração (o `oChaoDeRelevoEDoJogo`).
 

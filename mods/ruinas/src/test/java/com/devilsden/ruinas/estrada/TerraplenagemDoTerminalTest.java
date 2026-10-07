@@ -38,9 +38,15 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * chão cru dela. Confere:
  * - todo lote e toda rua do terminal no nível (H − 1), menos as colunas do trilho (o cais e a seguinte, o ombro e a berma da
  *   via de carga), e quanto foi cortado e aterrado;
- * - o talude nunca mais íngreme que 45° (ou que o chão cru), e o degrau que sobra na borda dele (a MISTURA);
+ * - o talude nunca mais íngreme que 45° (ou que o chão cru), menos na reta do nível ao chão de uma divisa (até
+ *   DESNIVEL_DA_DIVISA por bloco), o degrau que sobra na borda dele (a MISTURA) e o degrau que ele cria contra a divisa de chão
+ *   cru (o miolo, o aeroporto, o pátio cru: até 1);
  * - o talude fora da seção dos trilhos, das rodovias e ruas de fora, do miolo dos povoados, do chão dos aeroportos e do corpo
  *   do pátio (pela geometria, contada de novo aqui);
+ * - o CHÃO FINAL (a cidade, o terminal, as ruas e o trilho do pátio, na ordem do Estrada.place, com as pontes da rua e o
+ *   pontilhão do pátio), com e sem a obra: o degrau que a obra cria em cada divisa (a revisão de 07/10/2026: antes, paredões de
+ *   até 27 na divisa do pátio em pontilhão, 18 na da cidade e da rua de fora, 31 dentro da obra);
+ * - as regras puras (o alvo, a reta, a rua de fora e a ponte dela, o teto perto do pátio);
  * - nada fora do chunk; a ordem dos chunks não muda nada.
  * Os números (impressos como [medida]) ficam em docs/arquitetura/10-a-ferrovia.md.
  */
@@ -55,6 +61,9 @@ class TerraplenagemDoTerminalTest {
 	private static final List<Plano> PLANOS = new ArrayList<>();
 	private static final List<List<int[]>> CHUNKS = new ArrayList<>();
 	private static double segundos;
+	/** O maior degrau que a obra pode criar (além do degrau de antes, contado como pelo menos 1) numa divisa e dentro da obra. */
+	private static final int CRIADO_NA_DIVISA = 1;
+	private static final int CRIADO_NA_OBRA = 2;
 
 	static Povoados povoados(long sal) {
 		return new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
@@ -247,7 +256,10 @@ class TerraplenagemDoTerminalTest {
 		return c == null ? n : c.alvo(n);
 	}
 
-	/** O topo do chão de uma coluna da rodovia (ou da rua) depois da Estrada: a pista no greide; no talude, a rampa de 45°. */
+	/**
+	 * O topo do chão de uma coluna da rodovia (ou da rua) depois da Estrada: a pista no greide; no talude, a rampa de 45°, menos o
+	 * aterro ao lado de uma ponte (o chão a mais de Estrada.VAO_DA_PONTE + 1 abaixo do asfalto: a Estrada não faz a rampa ali).
+	 */
 	private static int depoisDaRodovia(Rodovia rd, int natural) {
 		int h = (int) Math.floor(rd.altura());
 		double a = Math.abs(rd.lado());
@@ -255,6 +267,9 @@ class TerraplenagemDoTerminalTest {
 			return h;
 		}
 		int d = (int) Math.ceil(a - rd.borda() + 1e-6);
+		if (h - natural - 1 > Estrada.VAO_DA_PONTE) {
+			return natural;
+		}
 		return natural < h ? Math.max(natural, h - d) : Math.min(natural, h + d);
 	}
 
@@ -352,14 +367,48 @@ class TerraplenagemDoTerminalTest {
 	}
 
 	// ------------------------------------------------------------------------------------------- o talude
-	/** O corte desta coluna ficou preso pelo vão da ponte de uma rua de fora (o alvo não é o do talude)? */
+	/** O alvo desta coluna ficou preso pelo cone de uma rua de fora ou pelo vão da ponte dela (não é o do talude com a divisa)? */
 	private static boolean limitada(Coluna c, int natural) {
-		return !c.nucleo() && c.alvo(natural) != TerraplenagemDoTerminal.alvo(c.nivel(), c.distancia(), natural);
+		return !c.nucleo() && c.alvo(natural) != TerraplenagemDoTerminal.alvo(c.nivel(), c.distancia(), c.divisa(), natural);
+	}
+
+	/** A coluna está na reta do nível ao chão (as rampas de 45° do núcleo e da divisa não se encontram)? */
+	private static boolean naReta(Coluna c, int natural) {
+		if (c.nucleo() || c.divisa() == Double.POSITIVE_INFINITY) {
+			return false;
+		}
+		int folga = (int) Math.floor(c.distancia() * TerraplenagemDoTerminal.INCLINACAO + 1e-9);
+		int folgaDaDivisa = (int) Math.floor(c.divisa() * TerraplenagemDoTerminal.INCLINACAO + 1e-9);
+		return Math.abs(c.nivel() - natural) > folga + folgaDaDivisa;
+	}
+
+	/** A divisa de chão cru em (x, z) (a vizinha de uma coluna da obra que a obra não toca): o miolo, o aeroporto, o pátio cru; ou null. */
+	private static String divisa(Rodovias r, PlantaDoTerminal p, int x, int z) {
+		List<Povoado> nos = new ArrayList<>(r.povoados().nosPerto(x, z, 1));
+		nos.add(p.terminal().metropole());
+		for (Povoado no : nos) {
+			if (no.distancia(x + 0.5, z + 0.5) < no.raio() + TerraplenagemDoTerminal.LONGE_DO_POVOADO) {
+				return "o miolo";
+			}
+		}
+		for (var a : r.aeroportos().perto(x, z, x, z, 0)) {
+			if (a.noChao(x, z)) {
+				return "o aeroporto";
+			}
+		}
+		if (TerraplenagemDoTerminal.ladoDoPatio(p, x, z) == 0) {
+			return "o pátio cru";
+		}
+		return null;
 	}
 
 	/**
 	 * O talude: entre duas colunas vizinhas da obra o degrau nunca passa de 1 (45°) nem do que o chão já tinha (falha se o alvo
-	 * deixar de prender o chão pela distância), e na borda de fora (o fim da MISTURA) o degrau até o chão que fica.
+	 * deixar de prender o chão pela distância), menos na reta do nível ao chão (as duas rampas de 45° não se encontram: o degrau
+	 * fica em até DESNIVEL_DA_DIVISA além do do chão); na borda de fora (o fim da MISTURA), o degrau até o chão que fica; contra a
+	 * vizinha de uma divisa de chão cru (o miolo, o aeroporto, o pátio cru), o degrau que a obra criou (até 1 além do que o chão
+	 * já tinha); contra a vizinha de outra obra (o trilho, a rua, o pátio no talude do trilho), o degrau antes dela (o chão final
+	 * ali é o que o oChaoFinalEmVoltaDoTerminal mede).
 	 */
 	@Test
 	void oTaludeNuncaPassaDe45GrausEOQueSobraNaBorda() {
@@ -373,9 +422,15 @@ class TerraplenagemDoTerminalTest {
 		int maiorAterro = 0;
 		int talude = 0;
 		int mexidas = 0;
-		int outrasObras = 0;
 		int limitadas = 0;
+		int maiorLimitada = 0;
+		int naRetaPares = 0;
+		int maiorNaReta = 0;
+		String piorDaReta = "";
+		int colunasNaReta = 0;
 		Map<Integer, Integer> larguras = new TreeMap<>();
+		// contra a vizinha de fora da obra: por divisa, os pares, os com degrau criado (mais de 1 além do de antes), o maior criado
+		Map<String, int[]> divisas = new TreeMap<>();
 		for (int w = 0; w < MUNDOS.size(); w++) {
 			Rodovias r = MUNDOS.get(w);
 			Plano plano = PLANOS.get(w);
@@ -387,6 +442,7 @@ class TerraplenagemDoTerminalTest {
 				int g = c.alvo(n);
 				if (!c.nucleo()) {
 					talude++;
+					colunasNaReta += naReta(c, n) ? 1 : 0;
 					if (g != n) {
 						mexidas++;
 						larguras.merge((int) Math.ceil(c.distancia() / 4) * 4, 1, Integer::sum);
@@ -403,14 +459,24 @@ class TerraplenagemDoTerminalTest {
 						if (v[0] + v[1] < 0) {
 							continue;
 						}
-						// as duas na obra: o degrau entre elas nunca passa de 1 (45°) nem do que o chão já tinha; a coluna com o corte
-						// preso pelo vão da ponte de uma rua de fora (naoAbaixoDe) fica de fora: o degrau dela é do barranco da rua
+						int degrau = Math.abs(g - cv.alvo(nv));
+						// a coluna com o alvo preso pelo cone ou pelo vão da ponte de uma rua de fora: o degrau dela é o da rampa da rua
 						if (limitada(c, n) || limitada(cv, nv)) {
 							limitadas++;
+							maiorLimitada = Math.max(maiorLimitada, degrau - Math.abs(n - nv));
+							continue;
+						}
+						// na reta do nível ao chão (as duas rampas de 45° não se encontram): mais íngreme, até DESNIVEL_DA_DIVISA
+						if (naReta(c, n) || naReta(cv, nv)) {
+							naRetaPares++;
+							if (degrau - Math.abs(n - nv) > maiorNaReta) {
+								maiorNaReta = degrau - Math.abs(n - nv);
+								piorDaReta = String.format(Locale.ROOT, "%d,%d (n %d, d %.1f, e %.1f, alvo %d) contra %d,%d (n %d, d %.1f, e %.1f, alvo %d), nível %d", x, z, n,
+										c.distancia(), c.divisa(), g, xv, zv, nv, cv.distancia(), cv.divisa(), cv.alvo(nv), c.nivel());
+							}
 							continue;
 						}
 						pares++;
-						int degrau = Math.abs(g - cv.alvo(nv));
 						if (degrau > Math.max(1, Math.abs(n - nv))) {
 							violacoes++;
 						}
@@ -427,103 +493,143 @@ class TerraplenagemDoTerminalTest {
 						maiorDegrau = Math.max(maiorDegrau, degrau);
 						continue;
 					}
-					// a vizinha de outra obra (o trilho, a rua, a cidade, o pátio): o chão final ali é o que o oChaoFinalEmVoltaDoTerminal mede
-					outrasObras++;
+					// a vizinha de fora da obra: numa divisa de chão cru, o chão dela fica; noutra obra, o chão antes da obra dela
+					String qual = divisa(r, c.planta(), xv, zv);
+					int[] conta = divisas.computeIfAbsent(qual == null ? "outra obra (antes dela)" : qual, k -> new int[3]);
+					int criado = Math.abs(g - nv) - Math.max(1, Math.abs(n - nv));
+					conta[0]++;
+					conta[1] += criado > 0 ? 1 : 0;
+					conta[2] = Math.max(conta[2], criado);
 				}
 			}
 		}
+		StringBuilder s = new StringBuilder();
+		divisas.forEach((k, v) -> s.append(String.format(Locale.ROOT, "%s: %d vizinhas, %d com degrau criado, o maior %d; ", k, v[0], v[1], v[2])));
 		System.out.printf(Locale.ROOT, "[medida] o talude: %d colunas (%d mexidas; a distância até o núcleo das mexidas, de 4 em 4: %s); corte até %d e aterro até %d; "
-				+ "%d pares vizinhos na obra, o maior degrau onde o chão tinha até 1: %d; %d violações de 45°; %d pares com o corte preso pela rua de fora; na "
-				+ "borda da MISTURA, %d vizinhas, %d com degrau de mais de 1 (o maior, %d); %d vizinhas de outra obra%n", talude, mexidas, larguras, maiorCorte,
-				maiorAterro, pares, maiorDoTalude, violacoes, limitadas, bordas, degraus, maiorDegrau, outrasObras);
+				+ "%d pares vizinhos no talude de 45°, o maior degrau onde o chão tinha até 1: %d; %d violações de 45°; %d colunas na reta do nível ao chão (%d pares, "
+				+ "o maior degrau além do do chão %d); %d pares com o alvo preso pela rua de fora (o maior além do do chão %d); na borda da MISTURA, %d vizinhas, %d "
+				+ "com degrau de mais de 1 (o maior, %d); contra a vizinha de fora da obra: %s%n", talude, mexidas, larguras, maiorCorte, maiorAterro, pares,
+				maiorDoTalude, violacoes, colunasNaReta, naRetaPares, maiorNaReta, limitadas, maiorLimitada, bordas, degraus, maiorDegrau, s);
 		assertEquals(0, violacoes, "o talude passou de 45° (ou do chão)");
 		assertTrue(maiorDoTalude <= 1, "o talude subiu " + maiorDoTalude + " num bloco");
+		assertTrue(maiorNaReta <= PlantaDoTerminal.DESNIVEL_DA_DIVISA, "a reta do nível ao chão subiu " + maiorNaReta + " além do chão num bloco: " + piorDaReta);
 		assertTrue(mexidas > 100, "o talude quase não mexeu: a conferência não pega nada");
 		assertTrue(degraus <= 0.01 * Math.max(1, bordas), degraus + " degraus de mais de 1 na borda do talude, em " + bordas);
+		for (Map.Entry<String, int[]> e : divisas.entrySet()) {
+			if (!e.getKey().startsWith("outra obra")) {
+				assertTrue(e.getValue()[2] <= 1, "um paredão na divisa de " + e.getKey() + ": " + e.getValue()[2] + " além do degrau do chão");
+			}
+		}
+		assertTrue(divisas.containsKey("o miolo") && divisas.containsKey("o pátio cru"), "nenhuma vizinha no miolo ou no pátio cru: a conferência não pega nada");
+	}
+
+	/** O chão final de cada coluna em volta de um terminal (o topo, pela chave) e o que fica nela (o tipo). */
+	private record ChaoFinal(Map<Long, Integer> chao, Map<Long, String> tipo) {
 	}
 
 	/**
-	 * O CHÃO FINAL em volta de cada terminal, na ordem do Estrada.place, coluna a coluna: o chão cru; o chão aplainado da cidade
-	 * (até raio + 16); a terraplenagem do terminal; a rodovia ou a rua (a pista no greide, a rampa de 45° até 8 da borda); o trilho
-	 * do pátio (a cama em H − 1 na seção, a rampa de 45° até 16 além da berma, fora do talude das rodovias e sem aterro num vão de
-	 * mais de 10). Mede os degraus de mais de 1 entre vizinhas, em volta da obra do terminal (uma das duas nela), pelo que fica do
-	 * outro lado: a obra (o núcleo e o talude), a rua, o trilho, o pátio (a coluna do lado sem carga), a cidade e o resto. Os lotes
-	 * (em H, um acima do núcleo) e a pista (o asfalto, a calçada) ficam fora da conta: o degrau deles é o do desenho.
+	 * O CHÃO FINAL em volta do terminal p, na ordem do Estrada.place, coluna a coluna: o chão cru; o chão aplainado da cidade
+	 * (até raio + 16); a terraplenagem do terminal (só com 'comObra': sem ela, o chão de antes desta obra); a rodovia ou a rua (a
+	 * pista no greide, a rampa de 45° até 8 da borda); o trilho do pátio, como o Trilhos.leito: na coroa e no ombro, a cama (ou o
+	 * tabuleiro do pontilhão) em H − 1; na berma, a cama, ou nada no pontilhão (o chão a mais de ATERRO_MAXIMO abaixo de H − 2); a
+	 * rampa de 45° até 16 além da berma, fora do talude das rodovias e sem aterro num vão de mais de 10. O tipo é o que fica do
+	 * outro lado de uma divisa: a obra (o núcleo e o talude), a pista, a rua, o trilho, o talude do trilho, o pátio (do lado do
+	 * pátio, s ≥ 0, fora do lado com fila), a cidade (o miolo), o lote e o resto (o chão).
 	 */
+	private static ChaoFinal chaoFinal(Rodovias r, Plano plano, PlantaDoTerminal p, boolean comObra) {
+		Povoado m = p.terminal().metropole();
+		List<Trilho> patio = r.ferrovias().patio(m).trilhos();
+		Map<Long, Integer> chao = new HashMap<>();
+		Map<Long, String> tipo = new HashMap<>();
+		Set<Long> lotes = new HashSet<>();
+		for (Predio pr : p.predios()) {
+			for (int x = pr.x0(); x <= pr.x1(); x++) {
+				for (int z = pr.z0(); z <= pr.z1(); z++) {
+					lotes.add(chave(x, z));
+				}
+			}
+		}
+		int nivel = p.nivel();
+		for (int[] ch : chunks(p)) {
+			Rodovia[] rods = colunasDaRodovia(r, ch[0], ch[1]);
+			int[][] janelas = new int[patio.size()][];
+			for (int k = 0; k < patio.size(); k++) {
+				janelas[k] = Povoados.indicesPerto(patio.get(k).trecho(), ch[0], ch[1], ch[0] + 15, ch[1] + 15, PlanoDaFerrovia.ALCANCE + Povoados.PASSO);
+			}
+			for (int i = 0; i < 256; i++) {
+				int x = ch[0] + (i & 15);
+				int z = ch[1] + (i >> 4);
+				Coluna c = plano.get(x, z);
+				int n = natural(r, m, x, z);
+				int g = comObra && c != null ? c.alvo(n) : n;
+				String t = c != null && c.planta() == p ? (c.nucleo() ? "nucleo" : "talude") : c != null ? "outro terminal" : "chao";
+				Rodovia rd = rods == null ? null : rods[i];
+				if (rd != null && Math.abs(rd.lado()) < rd.borda()) {
+					g = (int) Math.floor(rd.altura());
+					t = "pista";
+				} else if (rd != null) {
+					g = depoisDaRodovia(rd, g);
+					t = c != null ? t : "rua";
+				}
+				double a = Double.MAX_VALUE;
+				for (int k = 0; k < patio.size(); k++) {
+					if (janelas[k] != null) {
+						Posicao pos = Povoados.posicao(patio.get(k).trecho(), x + 0.5, z + 0.5, janelas[k][0], janelas[k][1]);
+						a = pos == null ? a : Math.min(a, Math.abs(pos.lado()));
+					}
+				}
+				if (a <= PlanoDaFerrovia.OMBRO) {
+					g = nivel;
+					t = "trilho";
+				} else if (a <= PlanoDaFerrovia.BERMA) {
+					g = nivel - 1 - g > PlanoDaFerrovia.ATERRO_MAXIMO ? g : nivel;
+					t = "trilho";
+				} else if (a <= PlanoDaFerrovia.ALCANCE && rd == null) {
+					int d = (int) Math.ceil(a - PlanoDaFerrovia.BERMA - 1e-6);
+					if (nivel - 1 - g <= PlanoDaFerrovia.ATERRO_MAXIMO) {
+						g = Math.max(nivel - d, Math.min(nivel + d, g));
+					}
+					t = c != null ? t : "talude do trilho";
+				}
+				if (t.equals("chao") && !p.podeTalude(x, z)) {
+					t = "patio";
+				}
+				if (t.equals("chao") && m.distancia(x + 0.5, z + 0.5) < m.raio() + TerraplenagemDoTerminal.LONGE_DO_POVOADO) {
+					t = "cidade";
+				}
+				if (lotes.contains(chave(x, z))) {
+					t = "lote";
+				}
+				chao.put(chave(x, z), g);
+				tipo.put(chave(x, z), t);
+			}
+		}
+		return new ChaoFinal(chao, tipo);
+	}
 
+	/**
+	 * O CHÃO FINAL em volta de cada terminal (chaoFinal), com e sem a obra: mede, entre vizinhas em volta da obra (uma das duas
+	 * nela), o degrau e o DEGRAU CRIADO pela obra (o degrau com ela menos o de antes dela, este contado como pelo menos 1), pelo
+	 * que fica do outro lado (a divisa): a obra, a rua, o trilho, o talude do trilho, o pátio, a cidade e o resto. Os lotes (em H,
+	 * um acima do núcleo: a fundação deles enche do chão ao piso) e a pista ficam fora da conta: o degrau deles é o do desenho.
+	 * Nenhuma divisa pode ganhar um paredão: o maior degrau criado fica em 1 e a fração de pares com degrau criado, em 0,5%. O
+	 * degrau de antes que fica (o barranco de uma rua, o lado do pontilhão) é impresso.
+	 */
 	@Test
 	void oChaoFinalEmVoltaDoTerminal() {
+		// por divisa: os pares, os com degrau de mais de 1, o maior degrau, os com degrau criado, o maior criado
 		Map<String, int[]> porLado = new TreeMap<>();
+		Map<String, String> piorPorLado = new TreeMap<>();
 		int colunas = 0;
 		for (int w = 0; w < MUNDOS.size(); w++) {
 			Rodovias r = MUNDOS.get(w);
 			Plano plano = PLANOS.get(w);
 			for (PlantaDoTerminal p : PLANTAS.get(w)) {
-				Povoado m = p.terminal().metropole();
-				boolean comAcesso = r.acessoDoTerminal(m) != null;
-				List<Trilho> patio = r.ferrovias().patio(m).trilhos();
-				Map<Long, Integer> chao = new HashMap<>();
-				Map<Long, String> tipo = new HashMap<>();
-				Set<Long> lotes = new HashSet<>();
-				for (Predio pr : p.predios()) {
-					for (int x = pr.x0(); x <= pr.x1(); x++) {
-						for (int z = pr.z0(); z <= pr.z1(); z++) {
-							lotes.add(chave(x, z));
-						}
-					}
-				}
-				for (int[] ch : chunks(p)) {
-					Rodovia[] rods = colunasDaRodovia(r, ch[0], ch[1]);
-					int[][] janelas = new int[patio.size()][];
-					for (int k = 0; k < patio.size(); k++) {
-						janelas[k] = Povoados.indicesPerto(patio.get(k).trecho(), ch[0], ch[1], ch[0] + 15, ch[1] + 15, PlanoDaFerrovia.ALCANCE + Povoados.PASSO);
-					}
-					for (int i = 0; i < 256; i++) {
-						int x = ch[0] + (i & 15);
-						int z = ch[1] + (i >> 4);
-						Coluna c = plano.get(x, z);
-						int g = depois(r, plano, m, x, z);
-						String t = c != null && c.planta() == p ? (c.nucleo() ? "nucleo" : "talude") : c != null ? "outro terminal" : "chao";
-						Rodovia rd = rods == null ? null : rods[i];
-						if (rd != null && Math.abs(rd.lado()) < rd.borda()) {
-							g = (int) Math.floor(rd.altura());
-							t = "pista";
-						} else if (rd != null) {
-							g = depoisDaRodovia(rd, g);
-							t = c != null ? t : "rua";
-						}
-						double a = Double.MAX_VALUE;
-						for (int k = 0; k < patio.size(); k++) {
-							if (janelas[k] != null) {
-								Posicao pos = Povoados.posicao(patio.get(k).trecho(), x + 0.5, z + 0.5, janelas[k][0], janelas[k][1]);
-								a = pos == null ? a : Math.min(a, Math.abs(pos.lado()));
-							}
-						}
-						if (a <= PlanoDaFerrovia.BERMA) {
-							g = p.nivel();
-							t = "trilho";
-						} else if (a <= PlanoDaFerrovia.ALCANCE && rd == null) {
-							int d = (int) Math.ceil(a - PlanoDaFerrovia.BERMA - 1e-6);
-							if (p.nivel() - 1 - g <= PlanoDaFerrovia.ATERRO_MAXIMO) {
-								g = Math.max(p.nivel() - d, Math.min(p.nivel() + d, g));
-							}
-							t = c != null ? t : "talude do trilho";
-						}
-						if (t.equals("chao") && !p.podeTalude(x, z)) {
-							t = "patio";
-						}
-						if (t.equals("chao") && m.distancia(x + 0.5, z + 0.5) < m.raio() + TerraplenagemDoTerminal.LONGE_DO_POVOADO) {
-							t = "cidade";
-						}
-						if (lotes.contains(chave(x, z))) {
-							t = "lote";
-						}
-						chao.put(chave(x, z), g);
-						tipo.put(chave(x, z), t);
-					}
-				}
-				for (Map.Entry<Long, Integer> e : chao.entrySet()) {
-					String ta = tipo.get(e.getKey());
+				boolean comAcesso = r.acessoDoTerminal(p.terminal().metropole()) != null;
+				ChaoFinal com = chaoFinal(r, plano, p, true);
+				ChaoFinal sem = chaoFinal(r, plano, p, false);
+				for (Map.Entry<Long, Integer> e : com.chao().entrySet()) {
+					String ta = com.tipo().get(e.getKey());
 					if (!ta.equals("nucleo") && !ta.equals("talude")) {
 						continue;
 					}
@@ -532,8 +638,8 @@ class TerraplenagemDoTerminalTest {
 					int z = (int) (long) e.getKey();
 					for (int[] v : new int[][] {{1, 0}, {0, 1}, {-1, 0}, {0, -1}}) {
 						Long kv = chave(x + v[0], z + v[1]);
-						Integer gv = chao.get(kv);
-						String tv = tipo.get(kv);
+						Integer gv = com.chao().get(kv);
+						String tv = com.tipo().get(kv);
 						if (gv == null || tv.equals("lote") || tv.equals("pista")) {
 							continue;
 						}
@@ -541,22 +647,42 @@ class TerraplenagemDoTerminalTest {
 						if (daObra && v[0] + v[1] < 0) {
 							continue;
 						}
-						String lado = daObra ? "a obra" : tv.equals("rua") ? (comAcesso ? "rua (com a rua da cidade)" : "rua (sem ela: o barranco)") : tv;
-						int[] conta = porLado.computeIfAbsent(lado, k -> new int[3]);
+						String lado = daObra ? "a obra" : tv.equals("rua") ? (comAcesso ? "rua (com a rua da cidade)" : "rua (sem ela)") : tv;
+						int[] conta = porLado.computeIfAbsent(lado, k -> new int[5]);
 						int degrau = Math.abs(e.getValue() - gv);
+						int antes = Math.abs(sem.chao().get(e.getKey()) - sem.chao().get(kv));
+						int criado = degrau - Math.max(1, antes);
 						conta[0]++;
 						conta[1] += degrau > 1 ? 1 : 0;
 						conta[2] = Math.max(conta[2], degrau);
+						conta[3] += criado > 0 ? 1 : 0;
+						if (criado > conta[4]) {
+							conta[4] = criado;
+							piorPorLado.put(lado, String.format(Locale.ROOT, "%d,%d (%s, nível %d) contra %d,%d: %d e %d (antes %d e %d)", x, z, ta, p.nivel(),
+									x + v[0], z + v[1], e.getValue(), gv, sem.chao().get(e.getKey()), sem.chao().get(kv)));
+						}
 					}
 				}
 			}
 		}
 		StringBuilder s = new StringBuilder();
-		porLado.forEach((k, v) -> s.append(String.format(Locale.ROOT, "%s: %d pares, %d com degrau de mais de 1 (%.1f%%), o maior %d; ", k, v[0], v[1], 100.0 * v[1] / v[0], v[2])));
+		porLado.forEach((k, v) -> s.append(String.format(Locale.ROOT, "%s: %d pares, %d com degrau de mais de 1 (%.1f%%), o maior %d; %d com degrau criado pela obra "
+				+ "(%.2f%%), o maior %d%s; ", k, v[0], v[1], 100.0 * v[1] / v[0], v[2], v[3], 100.0 * v[3] / v[0], v[4],
+				piorPorLado.containsKey(k) ? " [" + piorPorLado.get(k) + "]" : "")));
 		System.out.printf(Locale.ROOT, "[medida] o chão final em volta dos terminais (%d colunas da obra): %s%n", colunas, s);
-		int[] obra = porLado.get("a obra");
-		assertNotNull(obra);
-		assertTrue(obra[1] <= 0.005 * obra[0], "degraus dentro da obra depois das outras obras: " + obra[1] + " em " + obra[0]);
+		assertNotNull(porLado.get("a obra"));
+		for (String divisa : new String[] {"cidade", "patio", "trilho", "talude do trilho", "rua (com a rua da cidade)", "rua (sem ela)"}) {
+			assertTrue(porLado.containsKey(divisa) && porLado.get(divisa)[0] > 100, "poucos pares na divisa '" + divisa + "': a conferência não pega nada");
+		}
+		for (Map.Entry<String, int[]> e : porLado.entrySet()) {
+			int[] v = e.getValue();
+			// dentro da obra, a reta do nível ao chão e o teto perto do pátio sobem até 2 além do chão de antes; nas divisas, até 1
+			boolean daObra = e.getKey().equals("a obra");
+			int maximo = daObra ? CRIADO_NA_OBRA : CRIADO_NA_DIVISA;
+			assertTrue(v[4] <= maximo, "um paredão criado pela obra na divisa '" + e.getKey() + "': " + v[4] + " além do degrau de antes ["
+					+ piorPorLado.get(e.getKey()) + "]");
+			assertTrue(v[3] <= (daObra ? 0.0005 : 0.005) * v[0], "degraus criados pela obra na divisa '" + e.getKey() + "': " + v[3] + " em " + v[0]);
+		}
 	}
 
 	@Test
@@ -657,6 +783,9 @@ class TerraplenagemDoTerminalTest {
 					assertEquals(a.nucleo(), b.nucleo());
 					assertEquals(a.distancia(), b.distancia(), 1e-12);
 					assertEquals(a.naoAbaixoDe(), b.naoAbaixoDe());
+					assertEquals(a.divisa(), b.divisa(), 1e-12);
+					assertEquals(a.patio(), b.patio(), 1e-12);
+					assertTrue(java.util.Arrays.equals(a.ruas(), b.ruas()), "os cones das ruas de fora mudaram com a ordem em " + x + "," + z);
 					assertEquals(a.planta().terminal().metropole().semente(), b.planta().terminal().metropole().semente());
 					conferidas++;
 				}
@@ -678,10 +807,29 @@ class TerraplenagemDoTerminalTest {
 		assertEquals(75, TerraplenagemDoTerminal.alvo(70, 5.5, 80));
 		assertEquals(73, TerraplenagemDoTerminal.alvo(70, 20, 73));
 		// no talude de uma rua de fora, o corte não desce do limite (o vão da ponte dela); o aterro não muda
-		Coluna c = new Coluna(0, 0, null, 70, false, 2, 80);
+		Coluna c = new Coluna(0, 0, null, 70, false, 2, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, null, 80);
 		assertEquals(80, c.alvo(90));
 		assertEquals(79, c.alvo(79));
 		assertEquals(68, c.alvo(50));
-		assertEquals(70, new Coluna(0, 0, null, 70, true, 0, 80).alvo(90));
+		assertEquals(70, new Coluna(0, 0, null, 70, true, 0, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, null, 80).alvo(90));
+		// a divisa de chão cru: longe dela, o talude; perto, a até ⌊e⌋ do chão; sem lugar para as duas rampas, a reta
+		assertEquals(72, TerraplenagemDoTerminal.alvo(70, 2, 30, 90));
+		assertEquals(90, TerraplenagemDoTerminal.alvo(70, 2, 0, 90));
+		assertEquals(78, TerraplenagemDoTerminal.alvo(70, 2, 3, 90), "a reta: 90 + (70 − 90) · 3 / 5");
+		assertEquals(54, TerraplenagemDoTerminal.alvo(70, 4, 1, 50), "a reta no aterro: 50 + 20 · 1 / 5");
+		// a rua de fora: o cone de 45° do asfalto; além da rampa da Estrada, a reta do nível à beira dela; perto da ponte, o teto
+		assertEquals(64, TerraplenagemDoTerminal.rua(80, 60, 82, 2, 60, 4), "no talude da rua, o cone");
+		assertEquals(77, TerraplenagemDoTerminal.rua(80, 60, 82, 2, 60, 12), "a reta: 82 + (68 − 82) · 2 / 6");
+		assertEquals(66, TerraplenagemDoTerminal.rua(66, 60, 82, 8, 60, 12), "dentro do cone, nada");
+		assertEquals(64, TerraplenagemDoTerminal.rua(70, 60, 75, 3, 70, 2), "perto da ponte, o aterro não acorda a rampa");
+		assertEquals(66, TerraplenagemDoTerminal.rua(70, 60, 75, 3, 70, 6), "e o teto sobe a 45° depois");
+		// o teto perto do pátio: o chão fundo fica fundo (e encontra o da berma); o quase fundo sobe aos poucos; fora da faixa, a 45°
+		assertEquals(61, TerraplenagemDoTerminal.tetoPertoDoPatio(80, 60, 5.0));
+		assertEquals(75, TerraplenagemDoTerminal.tetoPertoDoPatio(80, 60, 20.5));
+		assertEquals(68, TerraplenagemDoTerminal.tetoPertoDoPatio(80, 68, 12.0));
+		assertEquals(70, TerraplenagemDoTerminal.tetoPertoDoPatio(80, 69, 12.0), "o quase fundo: 2 acima do fundo por bloco de chão");
+		Coluna perto = new Coluna(0, 0, null, 80, false, 1, Double.POSITIVE_INFINITY, 5.0, null, Integer.MIN_VALUE);
+		assertEquals(61, perto.alvo(60), "o chão fundo perto do pátio não acorda a rampa do trilho");
+		assertEquals(79, perto.alvo(75), "o chão raso perto do pátio: o talude");
 	}
 }

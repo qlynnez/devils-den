@@ -193,6 +193,7 @@ final class CargaNaFerrovia {
 		Map<String, Integer> cenas = new TreeMap<>();
 		Map<String, Integer> finsDasFilas = new TreeMap<>();
 		int semGalpao = 0;
+		int semFrente = 0;
 		for (PlantaDoTerminal t : rodovias.terminaisPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Map<String, Object> lugar = new LinkedHashMap<>();
 			lugar.put("metropole", List.of(t.terminal().metropole().x(), t.terminal().metropole().z()));
@@ -222,6 +223,15 @@ final class CargaNaFerrovia {
 				finsDasFilas.merge(fim, 1, Integer::sum);
 			}
 			lugar.put("fins_das_filas", fins);
+			// a revisão de 07/10/2026: a frente (a testa e a rua J→K) só com a rua da cidade e fora do pontilhão; sem ela, as filas
+			// recuam (o s do primeiro lote de cada lado; null se nenhum)
+			lugar.put("frente", t.frente());
+			List<Integer> inicios = new ArrayList<>();
+			for (int i = 0; i < t.terminal().lados().size(); i++) {
+				inicios.add(t.inicio(i) == Integer.MIN_VALUE ? null : t.inicio(i));
+			}
+			lugar.put("inicios_das_filas", inicios);
+			semFrente += t.frente() ? 0 : 1;
 			lugar.put("nivel_da_terraplenagem", t.nivel());
 			lugar.put("medidas_do_chao", t.medidasDoChao());
 			semGalpao += t.galpoes() == 0 ? 1 : 0;
@@ -259,6 +269,7 @@ final class CargaNaFerrovia {
 		Map<String, Object> totais = new LinkedHashMap<>();
 		totais.put("terminais", lugares.size());
 		totais.put("terminais_sem_galpao", semGalpao);
+		totais.put("terminais_sem_frente", semFrente);
 		totais.put("fins_das_filas", finsDasFilas);
 		totais.put("galpoes", g);
 		totais.put("trens", trens);

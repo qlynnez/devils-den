@@ -9,7 +9,11 @@ import java.util.Map;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
+import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.PlanoDaFerrovia;
+import com.devilsden.ruinas.estrada.TerraplenagemDoTerminal;
+import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Ferrovias.Patio;
 import com.devilsden.ruinas.povoado.Ferrovias.Trilho;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -20,13 +24,14 @@ import com.devilsden.ruinas.povoado.Terminais.Lado;
 import com.devilsden.ruinas.povoado.Terminais.Terminal;
 
 /**
- * A PLANTA DO TERMINAL DE CARGA (M4A1b, nível 2: lê o nível 1, Terminais, e o chão cru; nunca a planta da cidade nem as
+ * A PLANTA DO TERMINAL DE CARGA (M4A1b, nível 2: lê o nível 1, Terminais, o chão cru e o nó E da cidade; nunca as
  * linhas). Os pedidos do dono (06/10/2026): "Galpões junto às ferrovias, como destino final da mercadoria"; "a cada 10
  * galpões de estoque, 2 trens e 2 maquinários"; D4 (07/10/2026): o pátio dos galpões na borda da metrópole, perto do trem.
  * O resto é proposta do agente (patios.md §3 e §5; critica 1.6 e 2.7), com os números medidos no PlantaDoTerminalTest:
  *
- * - A FILA de cada lado de carga, de s = −18 até no máximo o fim da reta da via de carga, CONTÍNUA (o lote seguinte começa
- *   onde o anterior acaba): ARMAZEM (28 a 60 ao longo) e PATIO_DE_CARGA (8 a 20; em 25%, o grande, de 24 a 36), o primeiro
+ * - A FILA de cada lado de carga, de s = −18 (ou do recuo, sem a frente) até no máximo o fim da reta da via de carga,
+ *   CONTÍNUA (o lote seguinte começa onde o anterior acaba): ARMAZEM (28 a 60 ao longo) e PATIO_DE_CARGA (8 a 20; em 25%, o
+ *   grande, de 24 a 36), o primeiro
  *   sorteado (55% o armazém), às vezes dois armazéns seguidos (25%), nunca dois pátios. A fila para na cota (o porte da
  *   metrópole, Terminais.cota; os lados na ordem do nível 1), no fim da reta, ou no PRIMEIRO lote cujo chão cru passa de
  *   DESNIVEL_MAXIMO do chão do terminal (H − 1) em alguma das medidas que o cercam: ali acaba a rua de carga também. O
@@ -38,12 +43,23 @@ import com.devilsden.ruinas.povoado.Terminais.Terminal;
  *   cru (estrada/TerraplenagemDoTerminal, a conta; estrada/ChaoDoTerminal, o mundo). Aqui só a geometria: nucleo(),
  *   distanciaAoNucleo e podeTalude (o pátio e o lado sem carga ficam com a obra do trilho). As medidas do chão cru são
  *   guardadas (medidasDoChao(): o custo da primeira visita).
+ * - A FRENTE E O RECUO (a revisão de 07/10/2026: o núcleo aterrado encostado no que a terraplenagem não toca deixava paredões
+ *   de até 27 blocos, medidos no chão de relevo). A frente (a testa, J e a rua J→K, que recebem a rua da cidade) só existe se:
+ *   a rua da cidade chega (o nó E da planta da metrópole, a ponta da avenida da cruz, a até SUBIDA_DA_RUA_DA_CIDADE de H − 1,
+ *   a conta do Rodovias.acessoDoTerminal); o pátio não está no PONTILHÃO nos para-choques (o chão cru a mais de FUNDO abaixo
+ *   do nível: lá o trilho não aterra a berma nem faz a rampa; medidasDaFrente); a rua da cidade não sai da frente numa ponte
+ *   (ruaDaCidadeEmPonte: a Estrada não faz a rampa no chão a mais de VAO_DA_PONTE + 1 abaixo do asfalto); e o chão logo fora do
+ *   miolo da cidade fica a até DESNIVEL_DA_DIVISA por bloco do nível (frenteLongeDaCidade). Sem a frente, cada fila RECUA: começa
+ *   no primeiro s (de 16 em 16 depois de TESTA_DE) com o cais fora do pontilhão de ANTES_DO_INICIO antes dele (recuo), com a rua
+ *   de carga de K (6 antes do primeiro lote) a L, sem testa, sem J e sem a rua da cidade (o terminal atrás do barranco); se não
+ *   há esse s na reta, a fila nem começa (Fim.PONTILHAO). Os lotes ao lado de um pontilhão da via de carga ficam: a fundação
+ *   deles enche do chão ao piso (o muro de arrimo da Construcao).
  * - Os lotes têm o piso em H (o topo do lastro do pátio: o piso do armazém no H + 1, o cais em H + 1,5, a altura do piso do
  *   vagão), a frente para a rua de carga e o fundo no cais (a 2 colunas do eixo da via de carga: o vagão de meia largura até
  *   1,5 passa). O estado de 0,3 a 0,9 (10% quase inteiros); o armazém de concreto (70%) ou de tijolo.
  * - A TESTA (na frente dos para-choques): o ESTACIONAMENTO (60%) ou um PATIO_DE_CARGA, e em 40% o escritório (o SOBRADO de
  *   2 ou 3 andares) numa ponta.
- * - As RUAS (Via.RUA): J→K (na frente da testa, s = −24) e K→L (a rua de carga, até o fim da fila), com as alturas dos nós
+ * - As RUAS (Via.RUA): J→K (na frente da testa, s = −24; só com a frente) e K→L (a rua de carga, até o fim da fila), com as alturas dos nós
  *   FIXADAS em H − 1 aqui, antes de qualquer rua sair desta planta (critica 3.2): o asfalto fica no topo do lastro. A rua da
  *   cidade até J (E→J) é do Rodovias.acessoDoTerminal (pede a planta da metrópole, pela altura de E).
  * - A PROPORÇÃO DO DONO, por lugar (patios.md §5.1): G = os ARMAZEM; trens = ⌊0,2·G + u⌋ e maquinários = ⌊0,2·G + u'⌋, com u
@@ -80,12 +96,38 @@ public final class PlantaDoTerminal implements Planta {
 	 * todos no desnível; na calibração (3 mundos), 16 deixava 18%, 20 deixava 13% e 28, 4%.
 	 */
 	public static final int DESNIVEL_MAXIMO = 24;
+	/**
+	 * A reta do nível ao chão de uma divisa (TerraplenagemDoTerminal: onde as rampas de 45° do núcleo e da divisa não se encontram)
+	 * sobe até isto por bloco: a frente que pediria mais, perto da cidade, não é feita (frenteLongeDaCidade). Proposta do agente.
+	 */
+	public static final int DESNIVEL_DA_DIVISA = 2;
+	/** As medidas do chão logo fora do miolo da cidade, de tanto em tanto em t (frenteLongeDaCidade). */
+	static final int PASSO_DA_DIVISA = 8;
+	/** O chão cru a mais disto abaixo do nível (H − 1) é o do pontilhão do pátio: o trilho não aterra a berma nem faz a rampa. */
+	static final int FUNDO = PlanoDaFerrovia.ATERRO_MAXIMO + 1;
+	/**
+	 * Sem a frente, o cais fica fora do pontilhão até isto antes do primeiro lote: o começo do núcleo (TESTA_DE − NUCLEO_DE, K e a
+	 * borda da rua de carga) e a faixa do teto perto do pátio fundo (TerraplenagemDoTerminal.tetoPertoDoPatio: até 2·ATERRO_MAXIMO
+	 * + 2 além da berma).
+	 */
+	static final int ANTES_DO_INICIO = Terminais.TESTA_DE - (Terminais.RUA_DA_TESTA - 5 - Estrada.VAO_DA_PONTE) + 2 * PlanoDaFerrovia.ATERRO_MAXIMO + 2;
 	/** As medidas do chão cru de cada lado: uma linha a cada PASSO_DA_MEDIDA de s, a partir da rua da testa (s = −24). */
 	static final int PASSO_DA_MEDIDA = 16;
-	/** O núcleo da terraplenagem começa em s = NUCLEO_DE (a borda de fora da rua J→K, de meia largura 4,5). */
-	public static final int NUCLEO_DE = Terminais.RUA_DA_TESTA - 5;
-	/** E vai até NUCLEO_ALEM depois do eixo da rua de carga (a borda dela, 4,5) e do fim dela (o L, 2 depois do último lote). */
-	static final int NUCLEO_ALEM = 5;
+	/**
+	 * O núcleo vai até isto além do eixo das ruas do terminal: a meia largura delas (4,5) e a faixa da rampa da Estrada em que ela
+	 * não aterra o chão a mais de Estrada.VAO_DA_PONTE + 1 abaixo do asfalto (perto da ponte): no núcleo o chão fica no nível, e a
+	 * rampa nunca acorda num pedaço e dorme no vizinho (a revisão de 07/10/2026: o degrau de até 5 na frente).
+	 */
+	static final int BORDA_DA_RUA = 5 + Estrada.VAO_DA_PONTE;
+	/** O núcleo da terraplenagem começa em s = NUCLEO_DE (BORDA_DA_RUA antes do eixo da rua J→K). */
+	public static final int NUCLEO_DE = Terminais.RUA_DA_TESTA - BORDA_DA_RUA;
+	/** E vai até NUCLEO_ALEM depois do eixo da rua de carga e do fim dela (o L, 2 depois do último lote). */
+	static final int NUCLEO_ALEM = BORDA_DA_RUA;
+	/**
+	 * A rua da cidade (E→J, Rodovias.acessoDoTerminal) só existe se a altura de E fica a até isto da de J (H − 1): 1 em 3 nos 24
+	 * blocos de E (s = −PORTA) a J (s = RUA_DA_TESTA).
+	 */
+	public static final double SUBIDA_DA_RUA_DA_CIDADE = (Ferrovias.PORTA + Terminais.RUA_DA_TESTA) * Greide.INCLINACAO_MAXIMA;
 	/** Na frente, o núcleo cobre de t = −MEIO_DA_FRENTE a +MEIO_DA_FRENTE pelo menos (a ponta da rua J→K em J). */
 	static final int MEIO_DA_FRENTE = 5;
 	static final double CHANCE_PORTICO = 0.6;
@@ -123,7 +165,9 @@ public final class PlantaDoTerminal implements Planta {
 		/** O desnível de verdade: o chão cru do próximo lote passa de DESNIVEL_MAXIMO (ou de DESNIVEL, na regra antiga). */
 		DESNIVEL,
 		/** O lado nem começou: a cota já estava cheia pelos lados de antes. */
-		NAO_ABERTO
+		NAO_ABERTO,
+		/** O pontilhão do pátio: sem a frente, nenhum começo da fila na reta com o cais fora do pontilhão (recuo). */
+		PONTILHAO
 	}
 
 	/** Como a planta decide se um lote cabe: a terraplenagem (o jogo) ou o chão cru a ±DESNIVEL (a regra antiga; só a medida). */
@@ -178,6 +222,10 @@ public final class PlantaDoTerminal implements Planta {
 	/** As medidas do chão cru, guardadas pela coluna (a planta é feita numa thread só). */
 	private final Map<Long, Integer> chaoCru = new HashMap<>();
 	private final Regra regra;
+	/** O s do primeiro lote de cada lado (TESTA_DE com a frente; mais longe sem ela: recuo). */
+	private final List<Integer> inicios = new ArrayList<>();
+	/** O terminal tem a frente (a testa, a rua J→K e o nó J, onde chega a rua da cidade)? */
+	private boolean frente = true;
 	private Povoado noJ;
 	private int galpoes;
 	private int trens;
@@ -213,9 +261,25 @@ public final class PlantaDoTerminal implements Planta {
 		return this.noJ;
 	}
 
-	/** Os lotes da fila do lado de índice i (na ordem dos lados do terminal), de s = −18 para fora. */
+	/** Os lotes da fila do lado de índice i (na ordem dos lados do terminal), do início (inicio(i)) para fora. */
 	public List<Predio> fila(int i) {
 		return Collections.unmodifiableList(this.filas.get(i));
+	}
+
+	/**
+	 * O s do primeiro lote do lado de índice i: TESTA_DE (−18) com a frente; sem ela, onde o cais sai do pontilhão (recuo), ou
+	 * Integer.MIN_VALUE se em nenhum lugar.
+	 */
+	public int inicio(int i) {
+		return this.inicios.get(i);
+	}
+
+	/**
+	 * O terminal tem a FRENTE (a testa, a rua J→K, o nó J e o núcleo na frente dos para-choques)? Só com a rua da cidade, fora
+	 * do pontilhão do pátio, com a rua da cidade fora da ponte e perto do chão da cidade; sem ela, as filas recuam (recuo).
+	 */
+	public boolean frente() {
+		return this.frente;
 	}
 
 	/** G: os galpões de estoque (os ARMAZEM) do terminal. */
@@ -315,24 +379,37 @@ public final class PlantaDoTerminal implements Planta {
 		return false;
 	}
 
-	/** A planta do terminal (o do pátio final: Ferrovias.terminal), com a terraplenagem. */
-	public static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g) {
-		return de(t, pv, g, Regra.TERRAPLENAGEM);
+	/**
+	 * A planta do terminal (o do pátio final: Ferrovias.terminal), com a terraplenagem. 'noE' é o nó E da planta da metrópole (a
+	 * ponta da avenida da cruz no rumo do pátio: PlantaDaMetropole.esquina em Terminal.pontaDaCruz), ou null: a altura dele decide
+	 * se a rua da cidade (E→J) chega (a mesma conta do Rodovias.acessoDoTerminal), como a estação lê o nó E da vila.
+	 */
+	public static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g, Povoado noE) {
+		return de(t, pv, g, noE, Regra.TERRAPLENAGEM);
 	}
 
 	/** A planta com a regra dada (a CHAO_CRU é a de antes de 07/10/2026: só o PlantaDoTerminalTest a pede, para comparar). */
-	static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g, Regra regra) {
+	static PlantaDoTerminal de(Terminal t, Povoados pv, Greide g, Povoado noE, Regra regra) {
 		PlantaDoTerminal planta = new PlantaDoTerminal(t, regra);
 		long sl = Povoados.mistura(t.semente() ^ SAL_LOTES);
 		int h = t.altura();
-		// 1. as filas, lado a lado, até a cota
+		// 1. as filas, lado a lado, até a cota. A FRENTE (a testa e a rua J→K, que recebem a rua da cidade) só existe com a rua da
+		// cidade (a subida de E a J cabe), fora do pontilhão do pátio e perto do chão da cidade; sem ela, cada fila recua até o cais
+		// sair do pontilhão (recuo), e não há testa, nem J, nem rua J→K (o terminal atrás do barranco)
+		boolean comRuaDaCidade = noE != null && Math.abs(g.alturaDoNo(noE) - (h - 1)) <= SUBIDA_DA_RUA_DA_CIDADE;
+		planta.frente = regra != Regra.TERRAPLENAGEM
+				|| comRuaDaCidade && !planta.frenteNoPontilhao(t, g) && !planta.frenteLongeDaCidade(t, g) && !planta.ruaDaCidadeEmPonte(t, g);
 		for (int i = 0; i < t.lados().size(); i++) {
 			Lado l = t.lados().get(i);
 			List<Predio> fila = new ArrayList<>();
-			if (planta.galpoes < t.cota()) {
-				planta.galpoes += planta.encher(t, l, i, fila, t.cota() - planta.galpoes, pv, g, sl);
-			} else {
+			int inicio = planta.frente ? Terminais.TESTA_DE : planta.galpoes < t.cota() ? planta.recuo(t, l, g) : Integer.MIN_VALUE;
+			planta.inicios.add(inicio);
+			if (planta.galpoes >= t.cota()) {
 				planta.fins.add(Fim.NAO_ABERTO);
+			} else if (inicio == Integer.MIN_VALUE) {
+				planta.fins.add(Fim.PONTILHAO);
+			} else {
+				planta.galpoes += planta.encher(t, l, i, fila, t.cota() - planta.galpoes, pv, g, sl, inicio);
 			}
 			planta.filas.add(fila);
 		}
@@ -376,9 +453,9 @@ public final class PlantaDoTerminal implements Planta {
 	}
 
 	/** Enche a fila do lado l (índice i) até 'falta' armazéns; devolve quantos pôs. Contínua: cada lote começa onde o anterior acaba. */
-	private int encher(Terminal t, Lado l, int i, List<Predio> fila, int falta, Povoados pv, Greide g, long sl) {
+	private int encher(Terminal t, Lado l, int i, List<Predio> fila, int falta, Povoados pv, Greide g, long sl, int inicio) {
 		int h = t.altura();
-		int s = Terminais.TESTA_DE;
+		int s = inicio;
 		int feitos = 0;
 		boolean armazem = pv.dado(sl, l.sigma(), C_PRIMEIRO) < PRIMEIRO_ARMAZEM;
 		boolean depoisDaCota = false;
@@ -437,6 +514,126 @@ public final class PlantaDoTerminal implements Planta {
 			this.predios.remove(ultimo);
 		}
 		return feitos;
+	}
+
+	/**
+	 * A frente do terminal fica no pontilhão do pátio? O chão cru (medidasDaFrente) a mais de FUNDO abaixo do nível: nos
+	 * para-choques (s = −1, nas duas vias de fora e no eixo) e, do lado sem via de carga, nas pontas da frente, perto do talude
+	 * do trilho de fora (onde o talude do terminal, perto do pátio fundo, ficaria fundo, encostado no núcleo).
+	 */
+	private boolean frenteNoPontilhao(Terminal t, Greide g) {
+		int nivel = t.altura() - 1;
+		for (int[] st : medidasDaFrente(t)) {
+			int[] b = t.bloco(st[0], st[1]);
+			if (nivel - this.chao(g, b[0], b[1]) > FUNDO) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Os pontos (s, t) das medidas da frente (frenteNoPontilhao): na frente dos para-choques (s = −1 e −3), de 4 em 4 de um lado
+	 * do pátio ao outro (as pontas das vias: o pátio tem uma via a cada 4); e, do lado sem via de carga, as pontas da frente,
+	 * na faixa do talude do trilho de fora (até ATERRO_MAXIMO além da berma, a faixa em que a rampa dele acorda).
+	 */
+	static List<int[]> medidasDaFrente(Terminal t) {
+		List<int[]> saida = new ArrayList<>();
+		for (int tt = t.testaDe() + 3; tt <= t.testaAte() - 3; tt += 4) {
+			saida.add(new int[] {-1, tt});
+			saida.add(new int[] {-3, tt});
+		}
+		for (int sigma : new int[] {1, -1}) {
+			boolean comLado = false;
+			for (Lado l : t.lados()) {
+				comLado |= l.sigma() == sigma;
+			}
+			if (!comLado) {
+				int borda = sigma > 0 ? t.testaAte() : t.testaDe();
+				for (int[] st : new int[][] {{-2, 2}, {-2, 7}, {-2, 12}, {-8, 4}, {-8, 10}, {-14, 6}}) {
+					saida.add(new int[] {st[0], borda + sigma * st[1]});
+				}
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * O cais do lado l cai no pontilhão em algum lugar de s0 a s1? As linhas da grade de PASSO_DA_MEDIDA (as mesmas do cabe) nesse
+	 * trecho, no cais: o chão cru a mais de FUNDO abaixo do nível.
+	 */
+	private boolean fundoNoCais(Terminal t, Lado l, int s0, int s1, Greide g) {
+		int nivel = t.altura() - 1;
+		int k0 = -Math.floorDiv(-(s0 - Terminais.RUA_DA_TESTA), PASSO_DA_MEDIDA);
+		int k1 = Math.floorDiv(s1 - Terminais.RUA_DA_TESTA, PASSO_DA_MEDIDA);
+		for (int k = k0; k <= k1; k++) {
+			int[] b = t.bloco(Terminais.RUA_DA_TESTA + k * PASSO_DA_MEDIDA, l.t(l.tCais()));
+			if (nivel - this.chao(g, b[0], b[1]) > FUNDO) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Sem a frente, onde a fila do lado l começa: o primeiro s, de PASSO_DA_MEDIDA em PASSO_DA_MEDIDA depois de TESTA_DE, com o
+	 * cais fora do pontilhão de ANTES_DO_INICIO antes dele (o começo do núcleo, com a rua de carga, e a faixa do talude fundo
+	 * perto do pátio) até a linha de depois dele, e onde ainda cabe um armazém na reta; Integer.MIN_VALUE se nenhum.
+	 */
+	private int recuo(Terminal t, Lado l, Greide g) {
+		for (int s0 = Terminais.TESTA_DE + PASSO_DA_MEDIDA; s0 + ARMAZEM_DE - 1 <= l.sFim(); s0 += PASSO_DA_MEDIDA) {
+			if (!this.fundoNoCais(t, l, s0 - ANTES_DO_INICIO, s0 + PASSO_DA_MEDIDA, g)) {
+				return s0;
+			}
+		}
+		return Integer.MIN_VALUE;
+	}
+
+	/**
+	 * A rua da cidade sairia da frente numa ponte? O chão cru dela logo fora do núcleo (s de NUCLEO_DE − 3 a NUCLEO_DE − 7, no
+	 * eixo e a 6 dele: a pista e a rampa) a mais de Estrada.VAO_DA_PONTE + 1 abaixo do nível: a Estrada faria ali a ponte (sem a
+	 * rampa), e a frente aterrada ficaria encostada nela, com o degrau da rampa que dorme num lado e acorda no outro.
+	 */
+	private boolean ruaDaCidadeEmPonte(Terminal t, Greide g) {
+		int nivel = t.altura() - 1;
+		for (int s : new int[] {NUCLEO_DE - 3, NUCLEO_DE - 7}) {
+			for (int tt : new int[] {-6, 0, 6}) {
+				int[] b = t.bloco(s, tt);
+				if (nivel - this.chao(g, b[0], b[1]) - 1 > Estrada.VAO_DA_PONTE) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A frente ficaria longe demais do chão da cidade? Em toda a largura do núcleo com a frente (a frente e os lados de carga, de
+	 * 8 em 8 em t), o chão cru logo fora do miolo da cidade (a 1 do círculo raio + LONGE_DO_POVOADO, na reta da borda da frente,
+	 * s = NUCLEO_DE, ao centro) a mais de DESNIVEL_DA_DIVISA por bloco do nível, na distância dessa borda ao miolo: ali a reta do
+	 * nível ao chão da divisa (TerraplenagemDoTerminal) ficaria mais íngreme que isso.
+	 */
+	private boolean frenteLongeDaCidade(Terminal t, Greide g) {
+		int nivel = t.altura() - 1;
+		double centro = -(t.metropole().raio() + Ferrovias.PORTA);
+		double miolo = t.metropole().raio() + TerraplenagemDoTerminal.LONGE_DO_POVOADO;
+		int t0 = Math.min(t.testaDe(), -MEIO_DA_FRENTE);
+		int t1 = Math.max(t.testaAte(), MEIO_DA_FRENTE);
+		for (Lado l : t.lados()) {
+			t0 = Math.min(t0, l.t(l.tRua() + NUCLEO_ALEM));
+			t1 = Math.max(t1, l.t(l.tRua() + NUCLEO_ALEM));
+		}
+		for (int k = t0; k < t1 + PASSO_DA_DIVISA; k += PASSO_DA_DIVISA) {
+			int tt = Math.min(k, t1);
+			double ds = NUCLEO_DE - centro;
+			double distancia = Math.hypot(ds, tt);
+			double fator = (miolo + 1) / distancia;
+			int[] b = t.bloco((int) Math.round(centro + ds * fator), (int) Math.round(tt * fator));
+			if (Math.abs(this.chao(g, b[0], b[1]) - nivel) > DESNIVEL_DA_DIVISA * (distancia - miolo)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** O comprimento do lote ao longo da fila (em s). */
@@ -525,13 +722,18 @@ public final class PlantaDoTerminal implements Planta {
 		};
 	}
 
-	/** As ruas J→K e K→L (os nós fixados em H − 1) e a testa. */
+	/**
+	 * As ruas J→K e K→L (os nós fixados em H − 1) e a testa. Sem a frente, só a rua de carga K→L de cada lado, com K a 6 antes do
+	 * primeiro lote (como o K da frente, na rua da testa, fica 6 antes do TESTA_DE), sem J, sem testa e sem a rua da cidade.
+	 */
 	private void ruasETesta(Terminal t, Povoados pv, Greide g, long sl) {
 		int h = t.altura();
 		long sn = Povoados.mistura(t.semente() ^ 0x40_5DA_2E1AL);
-		int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
-		this.noJ = new Povoado(Povoados.Tipo.CRUZAMENTO, j[0], j[1], 0, Povoados.mistura(sn ^ 1));
-		g.fixarAltura(this.noJ, h - 1);
+		if (this.frente) {
+			int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
+			this.noJ = new Povoado(Povoados.Tipo.CRUZAMENTO, j[0], j[1], 0, Povoados.mistura(sn ^ 1));
+			g.fixarAltura(this.noJ, h - 1);
+		}
 		for (int i = 0; i < t.lados().size(); i++) {
 			List<Predio> fila = this.filas.get(i);
 			if (fila.isEmpty()) {
@@ -544,14 +746,19 @@ public final class PlantaDoTerminal implements Planta {
 				int[] b = t.local(p.x1(), p.z1());
 				sFim = Math.max(sFim, Math.max(a[0], b[0]));
 			}
-			int[] k = t.bloco(Terminais.RUA_DA_TESTA, l.t(l.tRua()));
+			int[] k = t.bloco(this.inicios.get(i) - (Terminais.TESTA_DE - Terminais.RUA_DA_TESTA), l.t(l.tRua()));
 			int[] fim = t.bloco(sFim + 2, l.t(l.tRua()));
 			Povoado noK = new Povoado(Povoados.Tipo.CRUZAMENTO, k[0], k[1], 0, Povoados.mistura(sn ^ (10L + l.sigma())));
 			Povoado noL = new Povoado(Povoados.Tipo.CRUZAMENTO, fim[0], fim[1], 0, Povoados.mistura(sn ^ (20L + l.sigma())));
 			g.fixarAltura(noK, h - 1);
 			g.fixarAltura(noL, h - 1);
-			this.ruas.add(Povoados.rua(this.noJ, noK));
+			if (this.frente) {
+				this.ruas.add(Povoados.rua(this.noJ, noK));
+			}
 			this.ruas.add(Povoados.rua(noK, noL));
+		}
+		if (!this.frente) {
+			return;
 		}
 		// a testa: de testaDe a testaAte em t, de TESTA_DE a TESTA_ATE em s, de frente para a rua J→K
 		Frente frente = frente(Terminal.cardeal(-t.ux(), -t.uz()));
@@ -587,12 +794,17 @@ public final class PlantaDoTerminal implements Planta {
 
 	/**
 	 * O NÚCLEO da terraplenagem (depois das filas e das ruas): a frente (de s = NUCLEO_DE até antes dos para-choques, de um lado
-	 * do pátio ao outro: a testa, a rua J→K e a ponta dela em J) e, em cada lado com fila, do cais até NUCLEO_ALEM além do eixo
-	 * da rua de carga, de s = NUCLEO_DE até NUCLEO_ALEM depois do fim dela (L). As colunas do trilho (o cais e a seguinte são o
-	 * ombro e a berma da via de carga) ficam com o trilho: quem as pula é a TerraplenagemDoTerminal.
+	 * do pátio ao outro: a testa, a rua J→K e a ponta dela em J) e, em cada lado com fila, os lotes (do cais ao fim do lote; com a
+	 * frente, desde NUCLEO_DE: a rua J→K passa na frente do primeiro lote) e a faixa da rua de carga (do fim do lote até
+	 * NUCLEO_ALEM além do eixo dela, de NUCLEO_ALEM antes de K até NUCLEO_ALEM depois de L). Depois do último lote (e antes do
+	 * primeiro, no recuo), o núcleo é só a faixa da rua: a faixa da via de carga ali fica com o talude (e o teto perto do pátio). As
+	 * colunas do trilho (o cais e a seguinte são o ombro e a berma da via de carga) ficam com o trilho: quem as pula é a
+	 * TerraplenagemDoTerminal.
 	 */
 	private void nucleo(Terminal t) {
-		this.nucleo.add(t.retangulo(NUCLEO_DE, -1, Math.min(t.testaDe(), -MEIO_DA_FRENTE), Math.max(t.testaAte(), MEIO_DA_FRENTE)));
+		if (this.frente) {
+			this.nucleo.add(t.retangulo(NUCLEO_DE, -1, Math.min(t.testaDe(), -MEIO_DA_FRENTE), Math.max(t.testaAte(), MEIO_DA_FRENTE)));
+		}
 		for (int i = 0; i < t.lados().size(); i++) {
 			List<Predio> fila = this.filas.get(i);
 			if (fila.isEmpty()) {
@@ -603,7 +815,12 @@ public final class PlantaDoTerminal implements Planta {
 			for (Predio p : fila) {
 				sFila = Math.max(sFila, Math.max(t.local(p.x0(), p.z0())[0], t.local(p.x1(), p.z1())[0]));
 			}
-			this.nucleo.add(t.retangulo(NUCLEO_DE, sFila + 2 + NUCLEO_ALEM, l.t(l.tCais()), l.t(l.tRua() + NUCLEO_ALEM)));
+			int inicio = this.inicios.get(i);
+			int rua = l.tCais() + l.fundura();
+			// os lotes (com a frente, desde a borda de fora da rua J→K: a rua passa na frente do primeiro lote) e a rua de carga, de
+			// antes de K a depois de L
+			this.nucleo.add(t.retangulo(this.frente ? NUCLEO_DE : inicio, sFila, l.t(l.tCais()), l.t(rua - 1)));
+			this.nucleo.add(t.retangulo(inicio - (Terminais.TESTA_DE - NUCLEO_DE), sFila + 2 + NUCLEO_ALEM, l.t(rua), l.t(l.tRua() + NUCLEO_ALEM)));
 		}
 	}
 

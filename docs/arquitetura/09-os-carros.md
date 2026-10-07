@@ -546,7 +546,9 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### Na conta (ComposicoesTest, 07/10/2026, M4A1b parte 2: os trens e o maquinário no mundo)
 Em 5 mundos de 98 × 98 km (os sais do PlantaDoTerminalTest; o Rodovias de verdade, com os vulcões, num chão ondulado de
-mentira; o último com valas de 5 de fundo a cada 640 blocos, para os aterros), 11 testes (os números depois da terraplenagem do
+mentira; o último com valas de 5 de fundo a cada 640 blocos, para os aterros; os pesos dos estilos direto, desde a revisão da
+terraplenagem de 07/10/2026: a planta do terminal lê o nó E da planta da metrópole, e esta lê os estilos; as contagens não
+mudaram), 11 testes (os números depois da terraplenagem do
 terminal, 07/10/2026: a fila de galpões só para nos limites de verdade, e o chão ondulado destes testes ganhou 62 galpões; antes,
 633 galpões, 128 trens e 80 máquinas soltas):
 - **as contagens:** 145 lugares, 695 galpões, **138 trens (0,199 por galpão) e 88 máquinas soltas, exatamente as da planta de

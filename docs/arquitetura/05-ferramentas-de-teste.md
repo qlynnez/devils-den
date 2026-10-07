@@ -337,7 +337,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     lugar ("postos": os trens e as máquinas, os veículos, as cenas e se conferem com a planta) e os totais dos postos. Desde a
     terraplenagem do terminal (07/10/2026), também por que cada fila parou (`fins_das_filas`: cota, reta, desnivel ou
     nao_aberto), o nível do núcleo (`nivel_da_terraplenagem`, H − 1) e as medidas do chão cru da planta (`medidas_do_chao`), e
-    nos totais os terminais sem galpão e os fins das filas. É a contagem de referência: os testes rodam num chão de mentira.
+    nos totais os terminais sem galpão e os fins das filas. Desde a revisão dela (07/10/2026), também se o terminal tem a frente
+    (`frente`: a testa e a rua J→K, só com a rua da cidade e fora do pontilhão do pátio), o s do primeiro lote de cada lado
+    (`inicios_das_filas`: −18 com a frente, mais longe no recuo, null se a fila nem começou) e, nos totais, os terminais sem a
+    frente (`terminais_sem_frente`); o fim `pontilhao` é a fila que não achou o cais fora do pontilhão. É a contagem de referência:
+    os testes rodam num chão de mentira.
 - Os trens e as máquinas no lugar (desde o M4A1b, parte 2, em TrensNaFerrovia; ver [[09-os-carros]] e [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs trem (qualquer composição), parado (no pátio, com locomotiva),
     vagao_solto (no pátio, sem locomotiva), descarrilado (na garganta do pátio), sanfona, na_linha (parado nos trilhos da linha),

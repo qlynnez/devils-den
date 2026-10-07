@@ -108,20 +108,15 @@ class ComposicoesTest {
 			}
 			return c;
 		};
-		return new Rodovias(pv, sal == SAIS[SAIS.length - 1] ? ComposicoesTest::comValas : ComposicoesTest::chao, PISO_COMUM, vulcoes);
+		return new Rodovias(pv, sal == SAIS[SAIS.length - 1] ? ComposicoesTest::comValas : ComposicoesTest::chao, vulcoes, (x, z) -> PESOS);
 	}
 
 	/**
-	 * O piso do bioma, que estes testes nunca pedem (ele só entra na planta da vila e da metrópole, e aqui nenhuma é feita): o
-	 * Piso é do pacote das Ruínas e carregá-lo pede o registro do Minecraft. Um Proxy da interface pública devolve null.
+	 * Os pesos dos estilos de prédio (os Piso.estilos do bioma, direto: o Piso é do pacote das Ruínas e carregá-lo pede o registro
+	 * do Minecraft). Desde a terraplenagem do terminal (07/10/2026, a revisão), a planta do terminal lê o nó E da planta da
+	 * metrópole (a rua da cidade decide a frente), e a planta da metrópole lê os estilos.
 	 */
-	private static final Rodovias.PisoEm PISO_COMUM = (Rodovias.PisoEm) java.lang.reflect.Proxy.newProxyInstance(
-			Rodovias.PisoEm.class.getClassLoader(), new Class<?>[] {Rodovias.PisoEm.class}, (proxy, metodo, args) -> switch (metodo.getName()) {
-				case "hashCode" -> System.identityHashCode(proxy);
-				case "equals" -> proxy == args[0];
-				case "toString" -> "sem piso";
-				default -> null;
-			});
+	private static final double[] PESOS = {0.35, 0.3, 0.2, 0.15};
 
 	@BeforeAll
 	static void medir() {

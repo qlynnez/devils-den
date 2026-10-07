@@ -116,6 +116,8 @@ class PlantaDoTerminalTest {
 		int testas = 0;
 		int escritorios = 0;
 		int vazios = 0;
+		int semFrente = 0;
+		int semFrenteComGalpao = 0;
 		int cotas = 0;
 		Map<PlantaDoTerminal.Fim, Integer> fins = new TreeMap<>();
 		Map<PlantaDoTerminal.Fim, Integer> finsDosVazios = new TreeMap<>();
@@ -141,22 +143,28 @@ class PlantaDoTerminalTest {
 				lados += p.terminal().lados().size();
 				filasCurtas += p.galpoes() < p.terminal().cota() ? 1 : 0;
 				vazios += p.galpoes() == 0 ? 1 : 0;
+				semFrente += p.frente() ? 0 : 1;
+				semFrenteComGalpao += !p.frente() && p.galpoes() > 0 ? 1 : 0;
 				cotas += p.terminal().cota();
 				fracao.merge(Math.min(10, 10 * p.galpoes() / p.terminal().cota()), 1, Integer::sum);
 				medidas.add(p.medidasDoChao());
 				boolean desnivel = false;
+				boolean pontilhao = false;
 				for (int k = 0; k < p.terminal().lados().size(); k++) {
 					desnivel |= p.fim(k) == PlantaDoTerminal.Fim.DESNIVEL;
+					pontilhao |= p.fim(k) == PlantaDoTerminal.Fim.PONTILHAO;
 				}
 				if (p.galpoes() < p.terminal().cota()) {
-					curtosPor.merge(desnivel ? "desnivel" : "reta", 1, Integer::sum);
+					curtosPor.merge(pontilhao ? "pontilhao" : desnivel ? "desnivel" : "reta", 1, Integer::sum);
 				}
 				for (int k = 0; k < p.terminal().lados().size(); k++) {
 					fins.merge(p.fim(k), 1, Integer::sum);
 					if (p.galpoes() == 0) {
 						finsDosVazios.merge(p.fim(k), 1, Integer::sum);
-						// o terminal sem galpão só por um limite de verdade: o desnível (o fim da reta sempre cabe um lote)
-						assertTrue(p.fim(k) == PlantaDoTerminal.Fim.DESNIVEL, "terminal sem galpão parado por " + p.fim(k));
+						// o terminal sem galpão só por um limite de verdade: o desnível ou o pontilhão do pátio (o fim da reta sempre
+						// cabe um lote)
+						assertTrue(p.fim(k) == PlantaDoTerminal.Fim.DESNIVEL || p.fim(k) == PlantaDoTerminal.Fim.PONTILHAO,
+								"terminal sem galpão parado por " + p.fim(k));
 					}
 				}
 				g += p.galpoes();
@@ -186,8 +194,8 @@ class PlantaDoTerminalTest {
 		Collections.sort(medidas);
 		System.out.printf(Locale.ROOT, "[medida] a terraplenagem: %d terminais sem galpão (%.1f%%), %.2f galpões por terminal contra a cota de %.2f (%.0f%%); "
 				+ "a fração da cota alcançada (décimos) %s; abaixo da cota %s; os fins das filas %s (nos sem galpão %s); medidas do chão cru por terminal: "
-				+ "mediana %d, maior %d%n", vazios, 100.0 * vazios / terminais, (double) g / terminais, (double) cotas / terminais, 100.0 * g / cotas, fracao,
-				curtosPor, fins, finsDosVazios, medidas.get(medidas.size() / 2), medidas.get(medidas.size() - 1));
+				+ "mediana %d, maior %d; %d terminais sem a frente (o recuo), %d deles com galpão%n", vazios, 100.0 * vazios / terminais, (double) g / terminais, (double) cotas / terminais, 100.0 * g / cotas, fracao,
+				curtosPor, fins, finsDosVazios, medidas.get(medidas.size() / 2), medidas.get(medidas.size() - 1), semFrente, semFrenteComGalpao);
 		assertTrue(terminais > 50, "só " + terminais + " terminais");
 		assertTrue(g > 200, "só " + g + " galpões");
 		// a terraplenagem: o terminal sem galpão é raro (só no desnível de verdade), e a fila chega perto da cota
@@ -325,7 +333,9 @@ class PlantaDoTerminalTest {
 					continue;
 				}
 				filas++;
-				int esperado = Terminais.TESTA_DE;
+				// a fila começa no início do lado (TESTA_DE com a frente; sem ela, onde o cais sai do pontilhão do pátio)
+				int esperado = p.inicio(i);
+				assertTrue(esperado == Terminais.TESTA_DE || !p.frente(), "a fila recuou num terminal com a frente");
 				for (Predio pr : fila) {
 					int[] a = t.local(pr.x0(), pr.z0());
 					int[] b = t.local(pr.x1(), pr.z1());
@@ -380,10 +390,15 @@ class PlantaDoTerminalTest {
 				if (p.ruas().isEmpty()) {
 					continue;
 				}
-				assertNotNull(p.noJ());
-				int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
-				assertEquals(j[0], p.noJ().x());
-				assertEquals(j[1], p.noJ().z());
+				// sem a frente (o recuo: a frente no pontilhão do pátio ou longe demais do chão da cidade), nem J nem a rua J→K
+				if (p.frente()) {
+					assertNotNull(p.noJ());
+					int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
+					assertEquals(j[0], p.noJ().x());
+					assertEquals(j[1], p.noJ().z());
+				} else {
+					assertEquals(null, p.noJ(), "J sem a frente");
+				}
 				for (Trecho r : p.ruas()) {
 					ruas++;
 					assertTrue(r.rua(), "a rua de carga não é rua");
@@ -392,12 +407,25 @@ class PlantaDoTerminalTest {
 						assertEquals(t.altura() - 1, w.greide.altura(r, s), 1e-9, "a rua fora de H − 1");
 					}
 				}
-				// J→K, K→L por lado: a rua de carga vai até depois do último lote
-				for (int k = 0; k < p.ruas().size(); k += 2) {
-					Trecho jk = p.ruas().get(k);
-					Trecho kl = p.ruas().get(k + 1);
-					assertEquals(p.noJ(), jk.a());
-					assertEquals(jk.b(), kl.a(), "a rua de carga não sai de K");
+				// J→K, K→L por lado (sem a frente, só K→L, com K a 6 antes do primeiro lote): a rua de carga vai até depois do último lote
+				if (p.frente()) {
+					for (int k = 0; k < p.ruas().size(); k += 2) {
+						Trecho jk = p.ruas().get(k);
+						Trecho kl = p.ruas().get(k + 1);
+						assertEquals(p.noJ(), jk.a());
+						assertEquals(jk.b(), kl.a(), "a rua de carga não sai de K");
+					}
+				} else {
+					int k = 0;
+					for (int lado = 0; lado < t.lados().size(); lado++) {
+						if (p.fila(lado).isEmpty()) {
+							continue;
+						}
+						int[] noK = t.local(p.ruas().get(k).a().x(), p.ruas().get(k).a().z());
+						assertEquals(p.inicio(lado) - (Terminais.TESTA_DE - Terminais.RUA_DA_TESTA), noK[0], "o K do recuo fora do lugar");
+						k++;
+					}
+					assertEquals(k, p.ruas().size(), "rua a mais no terminal sem a frente");
 				}
 			}
 		}
@@ -434,30 +462,39 @@ class PlantaDoTerminalTest {
 		assertTrue(crusDiferentes > 0, "o chão cru é H − 1 em todos os nós: a conferência não pegaria o vazamento");
 	}
 
+	/**
+	 * A FRENTE (a testa, J e a rua J→K) só existe onde a rua da cidade (E→J) chega: a subida de E (a ponta da avenida da cruz, na
+	 * planta da metrópole) a J cabe (1 em 3 nos 24 blocos). Sem ela, o terminal fica sem a frente (o recuo), e não sobra uma rua
+	 * J→K de frente para o barranco. Confere nos terminais do primeiro mundo, com uma planta da metrópole nova (a mesma conta).
+	 */
 	@Test
-	void aRuaDaCidadeChegaNoTerminalQuandoASubidaCabe() {
+	void aFrenteSoExisteComARuaDaCidade() {
 		MundoDaFerrovia w = MUNDOS.get(0);
-		int comAcesso = 0;
-		int semAcesso = 0;
-		// os primeiros 8 terminais com fila (o sem galpão não tem rua nem J: a rua da cidade não existe)
-		List<PlantaDoTerminal> comFila = PLANTAS.get(0).stream().filter(p -> p.noJ() != null).toList();
-		for (PlantaDoTerminal p : comFila.subList(0, Math.min(8, comFila.size()))) {
+		int comFrente = 0;
+		int semFrenteSemRua = 0;
+		int semFrenteComRua = 0;
+		for (PlantaDoTerminal p : PLANTAS.get(0)) {
 			Povoado m = p.terminal().metropole();
 			int r = m.raio() + 32;
 			PlantaDaMetropole cidade = PlantaDaMetropole.de(m, w.povoados, w.greide, w.povoados.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0),
 					MundoDaFerrovia.PESOS);
 			int[] e = p.terminal().pontaDaCruz();
 			Povoado noE = cidade.esquina(e[0], e[1]);
-			assertNotNull(noE, "a avenida da cruz não chega na borda no rumo do pátio");
-			double dif = Math.abs(w.greide.alturaDoNo(noE) - w.greide.alturaDoNo(p.noJ()));
-			if (dif <= (Ferrovias.PORTA + Terminais.RUA_DA_TESTA) * Greide.INCLINACAO_MAXIMA) {
-				comAcesso++;
+			boolean cabe = noE != null && Math.abs(w.greide.alturaDoNo(noE) - (p.terminal().altura() - 1)) <= (Ferrovias.PORTA + Terminais.RUA_DA_TESTA)
+					* Greide.INCLINACAO_MAXIMA;
+			if (p.frente()) {
+				comFrente++;
+				assertTrue(cabe, "a frente sem a rua da cidade em " + m.x() + "," + m.z());
+				assertNotNull(p.noJ());
 			} else {
-				semAcesso++;
+				assertEquals(null, p.noJ(), "J sem a frente");
+				semFrenteSemRua += cabe ? 0 : 1;
+				semFrenteComRua += cabe ? 1 : 0;
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] rua da cidade (E→J): %d com, %d sem (o barranco), nos primeiros terminais%n", comAcesso, semAcesso);
-		assertTrue(comAcesso > 0);
+		System.out.printf(Locale.ROOT, "[medida] a frente e a rua da cidade (E→J), no primeiro mundo: %d terminais com a frente (todos com a rua); sem a frente, %d "
+				+ "sem a rua (o barranco) e %d com a subida cabendo (o pontilhão do pátio ou o chão longe da cidade)%n", comFrente, semFrenteSemRua, semFrenteComRua);
+		assertTrue(comFrente > 0 && semFrenteSemRua > 0, "a conferência não pega nada");
 	}
 
 	// ------------------------------------------------------------------------------- a proporção do dono

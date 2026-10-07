@@ -30,6 +30,7 @@ final class MundoDaFerrovia {
 	final Ferrovias ferrovias;
 	final Greide greide;
 	final PerfilDoTrilho perfil;
+	private final java.util.Map<Long, PlantaDaMetropole> cidades = new java.util.HashMap<>();
 
 	MundoDaFerrovia(long sal) {
 		this(sal, MundoDaFerrovia::chao);
@@ -109,16 +110,27 @@ final class MundoDaFerrovia {
 		return saida;
 	}
 
-	/** A planta do terminal de m (como o Rodovias.plantaDoTerminal), ou null. */
+	/** A planta do terminal de m (como o Rodovias.plantaDoTerminal, com o nó E da planta da cidade), ou null. */
 	PlantaDoTerminal terminal(Povoado m) {
-		Terminais.Terminal t = this.ferrovias.terminal(m);
-		return t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide);
+		return this.terminal(m, PlantaDoTerminal.Regra.TERRAPLENAGEM);
 	}
 
 	/** A planta do terminal de m com a regra dada (a CHAO_CRU é a de antes da terraplenagem), ou null. */
 	PlantaDoTerminal terminal(Povoado m, PlantaDoTerminal.Regra regra) {
 		Terminais.Terminal t = this.ferrovias.terminal(m);
-		return t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide, regra);
+		if (t == null) {
+			return null;
+		}
+		int[] e = t.pontaDaCruz();
+		return PlantaDoTerminal.de(t, this.povoados, this.greide, this.cidade(m).esquina(e[0], e[1]), regra);
+	}
+
+	/** A planta da metrópole (como o Rodovias.plantaDaMetropole, sem o acesso do aeroporto: aqui não há aeroporto), guardada. */
+	PlantaDaMetropole cidade(Povoado m) {
+		return this.cidades.computeIfAbsent(m.semente(), chave -> {
+			int r = m.raio() + 32;
+			return PlantaDaMetropole.de(m, this.povoados, this.greide, this.povoados.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0), PESOS);
+		});
 	}
 
 	/** A planta da vila (como o Rodovias.planta). */
