@@ -180,8 +180,9 @@ class PostesDeLuzTest {
 			int naCalcada = 0;
 			int firmes = 0;
 			int visiveis = 0;
-			int visiveisFirmes = 0;
+			int nascem = 0;
 			int batidos = 0;
+			int batidosFirmes = 0;
 			for (Trecho t : ruas) {
 				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, d)) {
 					desenhados++;
@@ -192,17 +193,26 @@ class PostesDeLuzTest {
 					naCalcada++;
 					boolean firme = PostesDeLuz.firme(p, t, d, g);
 					firmes += firme ? 1 : 0;
+					// nasce em chão firme; o batido, também na laje (a sapata, conferida abaixo)
 					if (p.estado() != PostesDeLuz.Estado.SUMIDO) {
 						visiveis++;
-						visiveisFirmes += firme ? 1 : 0;
+						nascem += firme || p.estado() == PostesDeLuz.Estado.BATIDO ? 1 : 0;
 					}
-					batidos += p.estado() == PostesDeLuz.Estado.BATIDO ? 1 : 0;
+					if (p.estado() == PostesDeLuz.Estado.BATIDO) {
+						batidos++;
+						batidosFirmes += firme ? 1 : 0;
+						// o batido sem chão firme está em cima da laje (o topo meio bloco acima da pista): a Estrada só troca a
+						// laje pela sapata, e noutro chão sem firmeza ele não nasceria
+						double h = g.altura(t, Math.max(0, Math.min(t.comprimento(), Povoados.posicao(t, p.x() + 0.5, p.z() + 0.5).estacao())));
+						assertTrue(firme || Leito.topoDaCalcada(d, p.x(), p.z(), h) == Math.floor(h) + 1.5, "o batido fora da laje e sem chão firme");
+					}
 				}
 			}
 			desenhadosTodos += naCalcada;
 			firmesTodos += firmes;
-			linhas.add(String.format("%s: %d desenhados, %d na calçada da própria rua, %d firmes (%.0f%%); dos que não sumiram, %d de %d nascem; %d batidos (nascem todos: a sapata)",
-					cidade[0], desenhados, naCalcada, firmes, 100.0 * firmes / Math.max(1, naCalcada), visiveisFirmes, visiveis, batidos));
+			linhas.add(String.format("%s: %d desenhados, %d na calçada da própria rua, %d firmes (%.0f%%); dos que não sumiram, %d de %d nascem; %d batidos, %d em "
+					+ "chão firme e %d na laje (a sapata)", cidade[0], desenhados, naCalcada, firmes, 100.0 * firmes / Math.max(1, naCalcada), nascem, visiveis,
+					batidos, batidosFirmes, batidos - batidosFirmes));
 		}
 		System.out.printf("[medida] os postes de luz das ruas e avenidas que a laje da calçada recusa (a Estrada só põe o poste em chão firme): %s%n",
 				String.join("; ", linhas));

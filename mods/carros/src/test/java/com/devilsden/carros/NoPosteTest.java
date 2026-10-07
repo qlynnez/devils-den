@@ -25,8 +25,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
  * O carro batido no poste (NoPoste, o pedido do dono de 07/10/2026): cada um encosta o meio da frente amassada no poste
- * batido dele, torto de 20 a 50 graus, de rodas no chão, sem encostar em outro veículo nem no mobiliário das ruas, e a
- * mesma conta dá o mesmo carro. Nas rodovias do CarrosTest, na metrópole de raio 460 e nas vilas do SinalizacaoTest.
+ * batido dele, torto de 45 a 70 graus (NoPoste.MENOR a MAIOR), de rodas no chão, sem encostar em outro veículo nem no
+ * mobiliário das ruas, e a mesma conta dá o mesmo carro. Nas rodovias do CarrosTest, na metrópole de raio 460 e nas
+ * vilas do SinalizacaoTest.
  */
 class NoPosteTest {
 	private static final Povoados POVOADOS = new Povoados(4242, (x, z) -> false);
@@ -61,7 +62,7 @@ class NoPosteTest {
 		PlantaDaMetropole planta = PlantaDaMetropole.de(metro, sal, gm, List.of(rodovia), PESOS);
 		Sinalizacao sinais = Sinalizacao.daMetropole(planta, sal, gm, dm, List.of(rodovia));
 		Frota.Cidade cidade = new Frota.Cidade(metro.semente(), true);
-		NaCalcada.Bairro bairro = NaCalcada.daMetropole(planta, List.of(rodovia));
+		NaCalcada.Bairro bairro = NaCalcada.daMetropole(planta, List.of(rodovia), sinais);
 		for (Trecho t : planta.ruas()) {
 			casos.add(new Caso("metrópole", t, gm, dm, cidade, sinais.reservas(t), sinais.pontosDeOnibus(t), planta.ruas(), bairro));
 		}
@@ -74,7 +75,7 @@ class NoPosteTest {
 			List<Trecho> rodovias = i < 0 ? List.of(salDaVila.trecho(new Povoado(Povoados.Tipo.VILA, -1500, 300, 100, 1), vila)) : List.of();
 			PlantaDaVila pv = PlantaDaVila.de(vila, salDaVila, gv, rodovias, PESOS);
 			Sinalizacao sv = Sinalizacao.daVila(pv, salDaVila, gv, dv, rodovias);
-			NaCalcada.Bairro bv = NaCalcada.daVila(pv, rodovias);
+			NaCalcada.Bairro bv = NaCalcada.daVila(pv, rodovias, sv);
 			for (Trecho t : pv.ruas()) {
 				casos.add(new Caso("vilas", t, gv, dv, new Frota.Cidade(vila.semente(), false), sv.reservas(t), sv.pontosDeOnibus(t), pv.ruas(), bv));
 			}
@@ -125,7 +126,7 @@ class NoPosteTest {
 				}
 				assertNotNull(dele, "o batido longe de um poste batido: " + c);
 				assertEquals(2 / 16.0, Math.hypot(dele.x() + 0.5 - mx, dele.z() + 0.5 - mz), 0.01, "a frente não encosta no poste: " + c);
-				// torto de 20 a 50 graus com a rua, o nariz para o lado do poste
+				// torto de 45 a 70 graus com a rua (NoPoste.MENOR a MAIOR), o nariz para o lado do poste
 				double angulo = Math.toDegrees(Math.acos(Math.min(1, Math.abs(fx * dele.dirX() + fz * dele.dirZ()))));
 				assertTrue(angulo > NoPoste.MENOR - 0.5 && angulo < NoPoste.MAIOR + 0.5, "o ângulo com a rua: " + angulo);
 				assertTrue(fx * dele.foraX() + fz * dele.foraZ() > 0, "o nariz para o lado de dentro: " + c);

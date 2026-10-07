@@ -22,6 +22,7 @@ import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -30,24 +31,35 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 /**
  * AS MOTOS E AS BICICLETAS NA CALÇADA (pedido do dono, 07/10/2026: "Inclua motos e bicicletas nas calçadas também",
  * o que tinha ficado para depois). Nas ruas e nas avenidas das vilas e das metrópoles, de vez em quando:
- * - um lugar a cada ESPACO (80) blocos de calçada, em média, de cada lado (de 48 a 112 entre um e o outro); como parte
- *   deles não serve (o poste, a laje que falta, o mobiliário), fica uma a cada ~100 a 130 blocos (NaCalcadaTest);
+ * - um lugar a cada ESPACO blocos de rua, em média, de cada lado (de 0,6 a 1,4 ESPACO entre um e o outro), espalhados
+ *   pela calçada que fica entre as margens das esquinas; como parte deles não serve (o poste, a laje que falta, o
+ *   mobiliário), fica uma a cada ~120 blocos de calçada, contada inteira (as duas: o comprimento da rua duas vezes;
+ *   NaCalcadaTest);
  * - mais motos na metrópole (65%), mais bicicletas na vila (65%);
  * - paralela à rua (um giro de até 15 graus), no meio da calçada, virada para um lado ou o outro;
  * - a moto no descanso ou deitada, a bicicleta deitada (Frota.duasRodas); em cima da calçada (Leito.topoDaCalcada), toda
  *   na mesma altura e com a placa de cima (o entulho das explosões não fica na laje);
  * - a cor, a ferrugem (sempre: pouca, média ou muita), as rodas e o baú, como as da rua (Frota.sorteio, Pinturas).
  * Nunca perto de um poste de luz (nem do poste caído, deitado ao longo da rua: PostesDeLuz), em cima do mobiliário das
- * ruas (as reservas da Sinalizacao: as placas, os abrigos, os semáforos, os bicicletários), nas esquinas e na praça (as
- * margens da Sinalizacao), na boca de uma rua que chega no meio desta, no monte de um prédio que desabou, perto de uma
- * explosão, na ponte, perto de uma rodovia (20 blocos) nem encostada em outro veículo (o batido no poste, o ônibus no
- * ponto). O bairro (a planta da cidade) também serve ao batido no poste (NoPoste.conferir). Se o lugar sorteado não serve, 2
- * blocos para um lado ou o outro; senão, fica sem. Num sorteio à parte (o sal 0xCA77_000B, pela semente da rua e pelo
- * lado): os carros da rua não mudam. ⚑ Os números são proposta do agente. Conta pura (NaCalcadaTest).
+ * ruas (as reservas da Sinalizacao: as placas, os abrigos, os semáforos, os bicicletários) nem do piso dele (o do abrigo,
+ * a sapata: a calçada inteira, mais alta que a laje), na praça (a margem da Sinalizacao), a menos de ESQUINA blocos da
+ * beira da rua que cruza ou que chega no meio desta, no monte de um prédio que desabou, perto de uma explosão, na ponte,
+ * perto de uma rodovia (20 blocos) nem encostada em outro veículo (o batido no poste, o ônibus no ponto). O bairro (a
+ * planta da cidade) também serve ao batido no poste (NoPoste.conferir). Se o lugar sorteado não serve, 2 blocos para um
+ * lado ou o outro; senão, fica sem. Num sorteio à parte (o sal 0xCA77_000B, pela semente da rua e pelo lado): os carros
+ * da rua não mudam. ⚑ Os números são proposta do agente. Conta pura (NaCalcadaTest).
  */
 public final class NaCalcada {
-	/** Um lugar sorteado a cada ESPACO blocos de calçada, em média, de cada lado. */
-	static final double ESPACO = 80;
+	/** Um lugar sorteado a cada ESPACO blocos de rua, em média, de cada lado. */
+	static final double ESPACO = 90;
+	/**
+	 * Na esquina (e na boca da rua que chega no meio desta), o volume fica a pelo menos isto além da beira da outra rua
+	 * (blocos; o mobiliário da esquina está nas reservas). ⛑ 07/10/2026, a revisão: com a margem da Sinalizacao (a outra
+	 * rua e 12, pelo menos 14), as ruas da planta (cada uma vai de uma esquina à outra) ficavam com 27% da calçada na
+	 * metrópole e 11% nas vilas, as motos sempre no meio da quadra ([[nada-com-cara-de-padrao]]) e o NaCalcadaTest, que
+	 * dividia só pela calçada entre as margens, dava uma a cada ~105 a 145 blocos onde eram ~390 e ~1.360.
+	 */
+	static final double ESQUINA = 3;
 	/** A chance de ser moto (e não bicicleta). */
 	static final double MOTO_NA_METROPOLE = 0.65;
 	static final double MOTO_NA_VILA = 0.35;
@@ -67,11 +79,13 @@ public final class NaCalcada {
 	/**
 	 * O que a calçada precisa saber da cidade: o centro e a praça, as ruas que chegam em cada esquina, as ruas perto de cada
 	 * rua (a chave é a semente dela), os montes dos prédios que desabaram, as explosões, as rodovias que passam perto e o
-	 * pedaço de pé delas (a que termina na metrópole).
+	 * pedaço de pé delas (a que termina na metrópole), e as colunas do piso do mobiliário (a PLATAFORMA e a SAPATA da
+	 * Sinalizacao: a laje vira a calçada inteira ou o concreto, mais altos; as reservas não contam o piso, e o do abrigo
+	 * SUMIDO fica sozinho na calçada).
 	 */
 	public record Bairro(Povoado centro, int praca, boolean metropole, Map<Long, List<Trecho>> incidentes, Map<Long, List<Trecho>> perto,
-			List<Arquiteto.Desabamento> montes, List<Explosao> explosoes, List<Trecho> rodovias, Function<Trecho, double[]> dePe) {
-		/** Quanto deixar livre na ponta 'no' da rua 't': na praça, a diagonal dela e 4; nas esquinas, a outra rua e 12 (pelo menos 14). */
+			List<Arquiteto.Desabamento> montes, List<Explosao> explosoes, List<Trecho> rodovias, Function<Trecho, double[]> dePe, Set<Long> pisos) {
+		/** Quanto deixar livre na ponta 'no' da rua 't': na praça, a diagonal dela e 4 (a margem da Sinalizacao); nas esquinas, a beira da outra rua e ESQUINA. */
 		double margem(Povoado no, Trecho t) {
 			if (no.equals(this.centro)) {
 				return this.praca * Math.sqrt(2) + 4;
@@ -82,7 +96,12 @@ public final class NaCalcada {
 					borda = Math.max(borda, outra.via().borda);
 				}
 			}
-			return Math.max(14, borda + 12);
+			return borda + ESQUINA;
+		}
+
+		/** A coluna (x, z) é piso de uma peça do mobiliário? */
+		boolean noPiso(int x, int z) {
+			return this.pisos.contains(chave(x, z));
 		}
 
 		/**
@@ -93,14 +112,14 @@ public final class NaCalcada {
 			return this.perto.getOrDefault(t.semente(), List.of(t));
 		}
 
-		/** O meio do veículo fica longe (a borda dela e mais 6) de toda rua perto que não é a dele? (a boca da rua que chega no meio dela) */
+		/** O meio do veículo fica longe (a borda dela e mais ESQUINA) de toda rua perto que não é a dele? (a boca da rua que chega no meio dela) */
 		boolean longeDasOutras(Trecho t, double x, double z) {
 			for (Trecho o : this.vizinhas(t)) {
 				if (o.semente() == t.semente()) {
 					continue;
 				}
 				Povoados.Posicao p = Povoados.posicao(o, x, z);
-				if (p != null && Math.abs(p.lado()) < o.via().borda + 6) {
+				if (p != null && Math.abs(p.lado()) < o.via().borda + ESQUINA) {
 					return false;
 				}
 			}
@@ -148,19 +167,35 @@ public final class NaCalcada {
 		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
-	/** O bairro da vila: 'rodovias' são as que passam perto dela (as da planta). */
-	public static Bairro daVila(PlantaDaVila planta, List<Trecho> rodovias) {
-		return de(planta.vila(), PlantaDaVila.PRACA, false, planta.ruas(), planta.predios(), planta.explosoes(), rodovias, t -> null);
+	/** O bairro da vila: 'rodovias' são as que passam perto dela (as da planta); 'sinais', o mobiliário dela (o piso). */
+	public static Bairro daVila(PlantaDaVila planta, List<Trecho> rodovias, Sinalizacao sinais) {
+		return de(planta.vila(), PlantaDaVila.PRACA, false, planta.ruas(), planta.predios(), planta.explosoes(), rodovias, t -> null, sinais);
 	}
 
-	/** O bairro da metrópole: das rodovias que terminam nela, só conta o pedaço de pé. */
-	public static Bairro daMetropole(PlantaDaMetropole planta, List<Trecho> rodovias) {
+	/** O bairro da metrópole: das rodovias que terminam nela, só conta o pedaço de pé; 'sinais', o mobiliário dela (o piso). */
+	public static Bairro daMetropole(PlantaDaMetropole planta, List<Trecho> rodovias, Sinalizacao sinais) {
 		return de(planta.metropole(), PlantaDaMetropole.PRACA, true, planta.ruas(), planta.predios(), planta.explosoes(), rodovias,
-				planta::rodoviaConstruida);
+				planta::rodoviaConstruida, sinais);
+	}
+
+	/** As colunas em que o mobiliário troca a laje da calçada pelo piso (a PLATAFORMA e a SAPATA). */
+	static Set<Long> pisos(Sinalizacao sinais) {
+		Set<Long> pisos = new HashSet<>();
+		if (sinais == null) {
+			return pisos;
+		}
+		for (Sinalizacao.Objeto o : sinais.objetos()) {
+			for (Sinalizacao.Bloco bl : o.blocos()) {
+				if (bl.coisa() == Sinalizacao.Coisa.PLATAFORMA || bl.coisa() == Sinalizacao.Coisa.SAPATA) {
+					pisos.add(chave(bl.x(), bl.z()));
+				}
+			}
+		}
+		return pisos;
 	}
 
 	private static Bairro de(Povoado centro, int praca, boolean metropole, List<Trecho> ruas, List<Predio> predios, List<Explosao> explosoes,
-			List<Trecho> rodovias, Function<Trecho, double[]> dePe) {
+			List<Trecho> rodovias, Function<Trecho, double[]> dePe, Sinalizacao sinais) {
 		Map<Long, List<Trecho>> incidentes = new LinkedHashMap<>();
 		for (Trecho t : ruas) {
 			for (Povoado no : new Povoado[] {t.a(), t.b()}) {
@@ -189,12 +224,12 @@ public final class NaCalcada {
 				montes.add(d);
 			}
 		}
-		return new Bairro(centro, praca, metropole, incidentes, perto, montes, List.copyOf(explosoes), List.copyOf(rodovias), dePe);
+		return new Bairro(centro, praca, metropole, incidentes, perto, montes, List.copyOf(explosoes), List.copyOf(rodovias), dePe, pisos(sinais));
 	}
 
 	/**
 	 * O bairro da rua (a vila ou a metrópole cuja planta tem a rua), feito uma vez por cidade e guardado; null na rodovia
-	 * ou na rua que não é de nenhuma cidade. As rodovias perto são as do mobiliário (Rodovias.sinalizacao).
+	 * ou na rua que não é de nenhuma cidade. As rodovias perto e o mobiliário são os da Rodovias.sinalizacao.
 	 */
 	static Bairro bairro(Rodovias rodovias, Trecho t) {
 		Frota.Cidade cidade = Frota.cidade(rodovias, t);
@@ -212,10 +247,12 @@ public final class NaCalcada {
 		int z = t.a().z();
 		for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
 			if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
-				return BAIRROS.computeIfAbsent(m.metropole().semente(), k -> daMetropole(m, rodoviasPerto(rodovias, m.metropole())));
+				Sinalizacao sinais = rodovias.sinalizacao(m.metropole());
+				return BAIRROS.computeIfAbsent(m.metropole().semente(), k -> daMetropole(m, rodoviasPerto(rodovias, m.metropole()), sinais));
 			}
 			if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
-				return BAIRROS.computeIfAbsent(v.vila().semente(), k -> daVila(v, rodoviasPerto(rodovias, v.vila())));
+				Sinalizacao sinais = rodovias.sinalizacao(v.vila());
+				return BAIRROS.computeIfAbsent(v.vila().semente(), k -> daVila(v, rodoviasPerto(rodovias, v.vila()), sinais));
 			}
 		}
 		return null;
@@ -239,15 +276,20 @@ public final class NaCalcada {
 		if (b == null || !t.rua()) {
 			return;
 		}
-		List<PostesDeLuz.Poste> postes = PostesDeLuz.doTrecho(t, desgaste);
-		List<Trecho> vizinhas = b.vizinhas(t);
 		double de = b.margem(t.a(), t);
 		double ate = t.comprimento() - b.margem(t.b(), t);
+		if (ate <= de) {
+			return;
+		}
+		List<PostesDeLuz.Poste> postes = PostesDeLuz.doTrecho(t, desgaste);
+		List<Trecho> vizinhas = b.vizinhas(t);
 		Mistura.Lugar lugar = NoPoste.lugar(t, cidade);
 		for (int lado = -1; lado <= 1; lado += 2) {
 			SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_000BL ^ (lado > 0 ? 0x5EED_0001L : 0x5EED_0002L)));
-			double s = de + r.nextDouble() * ESPACO;
-			while (s < ate) {
+			// os lugares saem ao longo da rua inteira (quantos, pelo comprimento dela) e vão para a calçada entre as margens
+			double u = r.nextDouble() * ESPACO;
+			while (u < t.comprimento()) {
+				double s = de + u / t.comprimento() * (ate - de);
 				// todos os sorteios antes de conferir o lugar: a sequência não muda se este não couber
 				TipoDeCarro tipo = r.nextDouble() < (b.metropole() ? MOTO_NA_METROPOLE : MOTO_NA_VILA) ? TipoDeCarro.MOTO : TipoDeCarro.BICICLETA;
 				int sentido = r.nextBoolean() ? 1 : -1;
@@ -263,7 +305,7 @@ public final class NaCalcada {
 						break;
 					}
 				}
-				s += ESPACO * (0.6 + 0.8 * r.nextDouble());
+				u += ESPACO * (0.6 + 0.8 * r.nextDouble());
 			}
 		}
 	}
@@ -306,7 +348,7 @@ public final class NaCalcada {
 		if (Frota.encosta(c, t, reservas) || b.pertoDeRodovia(c.x(), c.z(), LONGE_DA_RODOVIA) || !b.longeDasOutras(t, c.x(), c.z())) {
 			return null;
 		}
-		// cada coluna: calçada da própria rua, com a placa de cima, sem o monte, todas na mesma altura
+		// cada coluna: calçada da própria rua, com a placa de cima, sem o monte nem o piso do mobiliário, todas na mesma altura
 		Set<Long> vistas = new HashSet<>();
 		List<int[]> colunas = new ArrayList<>();
 		colunas.add(new int[] {c.mestreX(), c.mestreZ()});
@@ -320,7 +362,7 @@ public final class NaCalcada {
 			}
 			Leito leito = Leito.em(vizinhas, col[0], col[1]);
 			if (leito == null || leito.rua().semente() != t.semente() || leito.faixa() != Leito.Faixa.CALCADA
-					|| desgaste.ruido(col[0], col[1], 2.0, 14) < Leito.SEM_LAJE || b.noMonte(col[0], col[1])) {
+					|| desgaste.ruido(col[0], col[1], 2.0, 14) < Leito.SEM_LAJE || b.noMonte(col[0], col[1]) || b.noPiso(col[0], col[1])) {
 				return null;
 			}
 			double aqui = Leito.topoDaCalcada(desgaste, col[0], col[1], greide.altura(t, Math.max(0, Math.min(t.comprimento(), leito.estacao()))));

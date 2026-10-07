@@ -50,9 +50,10 @@ import net.minecraft.server.level.ServerPlayer;
  * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, na_frente (o veículo
  * na frente do prédio dele: a viatura na delegacia...), no_poste (o carro batido no poste de luz), na_calcada (a moto
  * ou a bicicleta na calçada); as poses dos de quatro rodas (capotado, de_lado,
- * na_diagonal, virado, no_talude, no_corte, na_areia); fila (no engarrafamento), batido (torto na pista), aro
- * (sem os pneus), sem_rodas, porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro,
- * inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco);
+ * na_diagonal, virado, no_talude, no_corte, na_areia); fila (no engarrafamento), batido (torto na pista; não o do
+ * poste, que tem o no_poste), aro (sem os pneus), sem_rodas, porta (uma aberta), porta_malas (o porta-malas aberto),
+ * sem_porta, sem_vidro, inclinado, torto_na_subida (o batido de lado para a subida), laje (no meio bloco; não a moto
+ * da calçada, que tem o na_calcada);
  * os amassados: amassado (qualquer zona), frente_pesada, traseira_pesada, engavetado (o da fila que bateu),
  * teto_amassado, lado_amassado, raspado, e "zona.forma" (frente.2: a frente na forma 2; Amassado; o argumento é
  * uma palavra, o "=" não passa).
@@ -139,6 +140,24 @@ final class ComandosCarros {
 		return alinhado < Math.cos(Math.toRadians(20));
 	}
 
+	/**
+	 * Torto na pista, de rodas: o batido de antes (o carro batido no poste, de 07/10/2026, fica de fora: tem o filtro e
+	 * a contagem dele, e os do batido continuam comparáveis com as rodadas anteriores).
+	 */
+	private static boolean batido(Achado a) {
+		return a.carro().deRodas() && torto(a) && !NoPoste.batidoNoPoste(a.carro());
+	}
+
+	/** No meio bloco: o de antes (a moto e a bicicleta da calçada, de 07/10/2026, ficam de fora, como no batido). */
+	private static boolean naLaje(Achado a) {
+		return a.carro().chao() != Math.floor(a.carro().chao()) && !naCalcada(a);
+	}
+
+	/** A moto (ou a bicicleta) na calçada da rua dela. */
+	private static boolean naCalcada(Achado a) {
+		return a.trecho() != null && NaCalcada.naCalcada(a.carro(), a.trecho());
+	}
+
 	private static boolean passa(Achado a, String filtro) {
 		Carro c = a.carro();
 		return switch (filtro) {
@@ -158,7 +177,7 @@ final class ComandosCarros {
 			case "no_corte" -> c.apoio() == Postura.Apoio.CORTE;
 			case "na_areia" -> c.apoio() == Postura.Apoio.AREIA;
 			case "fila" -> c.fila() > 0;
-			case "batido" -> c.deRodas() && torto(a);
+			case "batido" -> batido(a);
 			case "aro" -> c.rodas() == 1 && c.deRodas();
 			case "sem_rodas" -> c.rodas() == 2 && c.deRodas();
 			case "porta" -> c.portaAberta() >= 0 && c.portaAberta() < 2 && c.deRodas();
@@ -167,15 +186,15 @@ final class ComandosCarros {
 			case "sem_vidro" -> c.vidro() == 2 && c.deRodas();
 			case "inclinado" -> Math.abs(c.inclinacao()) > 3;
 			// o batido torto na subida (a rolagem da rua: as quatro rodas no asfalto inclinado)
-			case "torto_na_subida" -> c.deRodas() && torto(a) && Math.abs(c.rolagem()) > 1.5;
-			case "laje" -> c.chao() != Math.floor(c.chao());
+			case "torto_na_subida" -> batido(a) && Math.abs(c.rolagem()) > 1.5;
+			case "laje" -> naLaje(a);
 			case "amassado" -> Amassado.algum(c.amassado());
 			case "escolar" -> c.tipo() == TipoDeCarro.ONIBUS && c.cor2() == 0x2E2C2A;
 			case "giroflex" -> (c.extras() & c.tipo().bit("giroflex")) != 0;
 			case "duas_rodas" -> c.tipo().categoria.duasRodas();
 			// os de 07/10/2026: o carro batido no poste de luz e a moto (ou a bicicleta) na calçada
 			case "no_poste" -> a.trecho() != null && NoPoste.batidoNoPoste(c);
-			case "na_calcada" -> a.trecho() != null && NaCalcada.naCalcada(c, a.trecho());
+			case "na_calcada" -> naCalcada(a);
 			case "frente_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.FRENTE);
 			case "traseira_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.TRASEIRA);
 			case "engavetado" -> Amassado.encostado(c.amassado());
@@ -320,7 +339,7 @@ final class ComandosCarros {
 			estado.merge("capotados", c.capotado() ? 1 : 0, Integer::sum);
 			estado.merge("de_lado", c.postura() == Postura.Jeito.DE_LADO || c.postura() == Postura.Jeito.TOMBADO ? 1 : 0, Integer::sum);
 			estado.merge("na_diagonal", c.postura() == Postura.Jeito.NA_DIAGONAL ? 1 : 0, Integer::sum);
-			estado.merge("batidos", c.deRodas() && torto(a) ? 1 : 0, Integer::sum);
+			estado.merge("batidos", batido(a) ? 1 : 0, Integer::sum);
 			estado.merge("em_engarrafamento", c.fila() > 0 ? 1 : 0, Integer::sum);
 			estado.merge("so_os_aros", c.rodas() == 1 ? 1 : 0, Integer::sum);
 			estado.merge("sem_rodas", c.rodas() == 2 ? 1 : 0, Integer::sum);
@@ -328,7 +347,7 @@ final class ComandosCarros {
 			estado.merge("porta_faltando", c.portaFaltando() >= 0 ? 1 : 0, Integer::sum);
 			estado.merge(c.vidro() == 0 ? "vidro_inteiro" : c.vidro() == 1 ? "vidro_trincado" : "sem_vidro", 1, Integer::sum);
 			estado.merge(c.ferrugem() == 0 ? "sem_ferrugem" : "ferrugem_" + c.ferrugem(), 1, Integer::sum);
-			estado.merge("na_laje", c.chao() != Math.floor(c.chao()) ? 1 : 0, Integer::sum);
+			estado.merge("na_laje", naLaje(a) ? 1 : 0, Integer::sum);
 			estado.merge("amassados", Amassado.algum(c.amassado()) ? 1 : 0, Integer::sum);
 			boolean pesado = false;
 			for (Amassado.Zona z : Amassado.Zona.values()) {

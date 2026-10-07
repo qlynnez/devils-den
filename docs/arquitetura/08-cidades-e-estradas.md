@@ -622,8 +622,8 @@ Ainda sem rodada no jogo: o roteiro é o m4a-ruas ([[05-ferramentas-de-teste]]).
 | o quê | medida |
 |---|---|
 | 40 rodovias, 40 ruas e avenidas retas e a metrópole de raio 460 | 5.198 postes, a mesma estação, lado, coluna e sorteio da regra antiga da Estrada (e a mesma resposta da cópia antiga da Sinalizacao): inteiro 1.628, batido 180, toco 1.246, caído 1.080, sumido 1.064; batidos na rodovia, 0,86 por km |
-| a metrópole de raio 460 do SinalizacaoTest | 1.066 postes desenhados nas ruas e avenidas, 1.064 na calçada da própria rua; a coluna é firme em 596 (56%); dos que não sumiram, nascem 471 de 829 (57%); os 43 batidos nascem todos (a sapata) |
-| as 13 vilas do SinalizacaoTest | 1.152 desenhados, 1.121 na calçada da própria rua; firmes 674 (60%); dos que não sumiram, nascem 547 de 905 (60%); os 43 batidos nascem todos |
+| a metrópole de raio 460 do SinalizacaoTest | 1.066 postes desenhados nas ruas e avenidas, 1.064 na calçada da própria rua; a coluna é firme em 596 (56%); dos que não sumiram, nascem 490 de 829 (59%: os firmes e os batidos); 43 batidos, 24 em chão firme e 19 na laje (a sapata; o teste confere que o batido sem chão firme está sempre na laje) |
+| as 13 vilas do SinalizacaoTest | 1.152 desenhados, 1.121 na calçada da própria rua; firmes 674 (60%); dos que não sumiram, nascem 566 de 905 (63%); 43 batidos, 24 em chão firme e 19 na laje |
 
 ⚑ **Pergunta aberta para o dono (07/10/2026):** em cerca de 4 de cada 10 colunas de poste das ruas e
 das avenidas, o poste não nasce. A Estrada só põe o poste em chão firme, e a laje da calçada (o meio
