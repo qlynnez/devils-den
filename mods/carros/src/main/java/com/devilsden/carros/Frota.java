@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.DoubleBinaryOperator;
 
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
@@ -726,13 +727,24 @@ public final class Frota {
 	 * rolagem (só o rumo): assentar de novo dá o mesmo resultado. NaN onde não há nada da estrada.
 	 */
 	private static double[] apoiosDosContatos(Carro c, double[][] contatos, Trecho t, Greide greide, Desgaste desgaste) {
+		return apoiosDosContatos(c, contatos, (x, z) -> apoioDaRoda(t, greide, desgaste, x, z));
+	}
+
+	/** O mesmo, numa superfície qualquer: 'roda' dá o topo do que fica debaixo do ponto (x, z) (NaN: nada). */
+	private static double[] apoiosDosContatos(Carro c, double[][] contatos, DoubleBinaryOperator roda) {
 		Postura.Matriz plano = Postura.matriz(c.comAngulos(0, 0));
 		double[] topo = new double[contatos.length];
 		for (int i = 0; i < contatos.length; i++) {
 			double[] p = plano.noMundo(contatos[i][0], contatos[i][1], contatos[i][2]);
-			topo[i] = apoioDaRoda(t, greide, desgaste, c.x() + p[0], c.z() + p[2]);
+			topo[i] = roda.applyAsDouble(c.x() + p[0], c.z() + p[2]);
 		}
 		return topo;
+	}
+
+	/** O topo do que apoia o carro na coluna (bx, bz), ou NaN se ali não apoia: a superfície de um assento (Frota.apoio). */
+	@FunctionalInterface
+	interface Apoio {
+		double em(int bx, int bz);
 	}
 
 	/**
@@ -752,8 +764,16 @@ public final class Frota {
 	 * volume (assentar).
 	 */
 	static Carro apoiarNasRodas(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		return apoiarNasRodas(c, (x, z) -> apoioDaRoda(t, greide, desgaste, x, z), (bx, bz) -> apoio(t, greide, bx, bz, false));
+	}
+
+	/**
+	 * A suspensão numa superfície qualquer (desde 07/10/2026, a rotatória do centro da metrópole: NaRotatoria): 'roda' dá o
+	 * topo debaixo de cada ponto de contato e 'coluna' o do que apoia o carro em cada coluna. A mesma conta de cima.
+	 */
+	static Carro apoiarNasRodas(Carro c, DoubleBinaryOperator roda, Apoio coluna) {
 		double[][] todos = contatos(c);
-		double[] topos = apoiosDosContatos(c, todos, t, greide, desgaste);
+		double[] topos = apoiosDosContatos(c, todos, roda);
 		List<double[]> lista = new ArrayList<>();
 		List<Double> listaTopo = new ArrayList<>();
 		for (int i = 0; i < todos.length; i++) {
@@ -763,7 +783,7 @@ public final class Frota {
 			}
 		}
 		if (lista.size() < 3) {
-			return assentar(c, t, greide, false);
+			return assentar(c, coluna);
 		}
 		double[][] rodas = lista.toArray(new double[0][]);
 		int n = rodas.length;
@@ -812,7 +832,7 @@ public final class Frota {
 			chao = Math.max(chao, topo[i] - pose.noMundo(rodas[i][0], rodas[i][1], rodas[i][2])[1]);
 		}
 		d = d.comChao(chao);
-		double sobe = sobeParaAssentar(d, d.tipo().caixas(2, d.amassado(), d.extras()), t, greide, false);
+		double sobe = sobeParaAssentar(d, d.tipo().caixas(2, d.amassado(), d.extras()), coluna);
 		return sobe > LATARIA_ENTRA ? d.comChao(d.chao() + sobe - LATARIA_ENTRA) : d;
 	}
 
@@ -844,11 +864,16 @@ public final class Frota {
 	 * negativo: dentro dele; NaN: sem asfalto), ou null para quem não se apoia neles (o virado, a moto, a bicicleta).
 	 */
 	static double[] folgas(Carro c, Trecho t, Greide greide, Desgaste desgaste) {
+		return folgas(c, (x, z) -> apoioDaRoda(t, greide, desgaste, x, z));
+	}
+
+	/** O mesmo, numa superfície qualquer ('roda': o topo debaixo de um ponto; a rotatória, NaRotatoria). */
+	static double[] folgas(Carro c, DoubleBinaryOperator roda) {
 		if (!temSuspensao(c)) {
 			return null;
 		}
 		double[][] contatos = java.util.Arrays.copyOf(contatos(c), 4);
-		double[] topo = apoiosDosContatos(c, contatos, t, greide, desgaste);
+		double[] topo = apoiosDosContatos(c, contatos, roda);
 		Postura.Matriz m = Postura.matriz(c);
 		double[] f = new double[contatos.length];
 		for (int i = 0; i < contatos.length; i++) {
@@ -988,7 +1013,12 @@ public final class Frota {
 	 * pista (a ponta pode passar por cima do meio-fio).
 	 */
 	static Carro assentar(Carro c, Trecho t, Greide greide, boolean barranco) {
-		double sobe = sobeParaAssentar(c, c.tipo().caixas(c.rodas(), c.amassado(), c.extras()), t, greide, barranco);
+		return assentar(c, (bx, bz) -> apoio(t, greide, bx, bz, barranco));
+	}
+
+	/** O assento pelo volume numa superfície qualquer ('coluna': o topo do que apoia o carro em cada coluna). */
+	static Carro assentar(Carro c, Apoio coluna) {
+		double sobe = sobeParaAssentar(c, c.tipo().caixas(c.rodas(), c.amassado(), c.extras()), coluna);
 		return sobe == -Double.MAX_VALUE ? c : c.comChao(c.chao() + sobe);
 	}
 
@@ -996,7 +1026,7 @@ public final class Frota {
 	 * O quanto o carro sobe (ou desce, negativo) até a base mais baixa destas caixas encostar no topo mais alto do que o
 	 * apoia; -Double.MAX_VALUE se nada debaixo dele apoia.
 	 */
-	private static double sobeParaAssentar(Carro c, double[][] caixas, Trecho t, Greide greide, boolean barranco) {
+	private static double sobeParaAssentar(Carro c, double[][] caixas, Apoio coluna) {
 		Postura.Matriz m = Postura.matriz(c);
 		double[] d = m.direcaoNoModelo(0, 1, 0);
 		double minX = Double.MAX_VALUE;
@@ -1024,7 +1054,7 @@ public final class Frota {
 							continue;
 						}
 						if (Double.isNaN(topo)) {
-							topo = apoio(t, greide, bx, bz, barranco);
+							topo = coluna.em(bx, bz);
 							if (Double.isNaN(topo)) {
 								semApoio = true;
 								continue;

@@ -22,6 +22,7 @@ import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Rotatoria;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -50,7 +51,7 @@ public final class MapaPlanta {
 			Map.entry(Predio.Tipo.HOSPITAL, 0xFFFFFF), Map.entry(Predio.Tipo.DELEGACIA, 0x3C64D2), Map.entry(Predio.Tipo.ESCOLA, 0xF0B428),
 			Map.entry(Predio.Tipo.SHOPPING, 0xB43CB4), Map.entry(Predio.Tipo.IGREJA, 0x8C5A3C), Map.entry(Predio.Tipo.BOMBEIROS, 0xC8281E),
 			Map.entry(Predio.Tipo.GALPAO, 0x6E7882), Map.entry(Predio.Tipo.TORRE, 0x5AA0E6), Map.entry(Predio.Tipo.EDIFICIO, 0xA0A0C8),
-			Map.entry(Predio.Tipo.ESTACIONAMENTO, 0x505050), Map.entry(Predio.Tipo.PARQUE, 0x6E8C4E));
+			Map.entry(Predio.Tipo.ESTACIONAMENTO, 0x505050), Map.entry(Predio.Tipo.PARQUE, 0x6E8C4E), Map.entry(Predio.Tipo.ROTATORIA, 0xE6E6E6));
 
 	private MapaPlanta() {
 	}
@@ -130,7 +131,7 @@ public final class MapaPlanta {
 				g.setStroke(new BasicStroke(1));
 				g.drawRect((p.x0() - x0) * ESCALA, (p.z0() - z0) * ESCALA, (p.x1() - p.x0() + 1) * ESCALA - 1, (p.z1() - p.z0() + 1) * ESCALA - 1);
 				tipos.merge(p.tipo().name(), 1, Integer::sum);
-				if (p.tipo() != Predio.Tipo.PRACA) {
+				if (p.tipo() != Predio.Tipo.PRACA && p.tipo() != Predio.Tipo.ROTATORIA) {
 					estilos.merge(p.estilo().name(), 1, Integer::sum);
 				}
 			}
@@ -141,6 +142,7 @@ public final class MapaPlanta {
 						2 * e.raio() * ESCALA));
 			}
 			if (vila.tipo() == Povoados.Tipo.METROPOLE) {
+				rotatoria(g, rodovias.plantaDaMetropole(vila).rotatoria(), x0, z0);
 				metro(g, rodovias.plantaDaMetropole(vila).metro(), x0, z0);
 			}
 		} finally {
@@ -159,6 +161,25 @@ public final class MapaPlanta {
 		Files.writeString(pasta.resolve("planta.json"), new GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
 		return String.format("[dd] planta '%s': %s em (%d, %d), raio %d, %d ruas, prédios %s, estilos %s", nome,
 				vila.tipo().name().toLowerCase(java.util.Locale.ROOT), vila.x(), vila.z(), vila.raio(), ruas.size(), tipos, estilos);
+	}
+
+	/** A rotatória do centro (07/10/2026): o anel de asfalto (cinza escuro), a ilha (o verde seco) e a calçada de fora. */
+	private static void rotatoria(Graphics2D g, Rotatoria r, int x0, int z0) {
+		if (r == null) {
+			return;
+		}
+		double cx = r.cx() + 0.5 - x0;
+		double cz = r.cz() + 0.5 - z0;
+		int[][] aneis = {{r.calcada(), 0xBEBEBE}, {r.pista(), 0x3A3A3C}, {r.ilha(), 0x8C8A5A}};
+		for (int[] a : aneis) {
+			double raio = a[0] + 0.5;
+			g.setColor(new Color(a[1]));
+			g.fill(new Ellipse2D.Double((cx - raio) * ESCALA, (cz - raio) * ESCALA, 2 * raio * ESCALA, 2 * raio * ESCALA));
+		}
+		Predio centro = r.centro();
+		g.setColor(new Color(0xE6E6E6));
+		g.fillRect((centro.x0() - x0) * ESCALA, (centro.z0() - z0) * ESCALA, (centro.x1() - centro.x0() + 1) * ESCALA,
+				(centro.z1() - centro.z0() + 1) * ESCALA);
 	}
 
 	/**

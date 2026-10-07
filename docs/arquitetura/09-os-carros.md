@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro)
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026; o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -126,6 +126,24 @@ da cidade: o bairro). Proposta do agente:
   outro veículo; se o lugar não serve, 2 blocos para um lado ou o outro; senão, fica sem. ⛑ 07/10/2026, a
   revisão: com as margens da Sinalizacao nas esquinas (a outra rua e 12), só 27% da calçada da metrópole e
   11% da das vilas serviam, e as motos ficavam sempre no meio da quadra.
+
+### Na rotatória do centro da metrópole (NaRotatoria; 07/10/2026)
+A praça de calçada do centro da metrópole virou a rotatória (o pedido do dono de 07/10/2026; [[08-cidades-e-estradas]], "A
+rotatória do centro"). Os carros das avenidas continuam longe dela (a margem do centro da Frota, PRACA·√2 + 4, com a praça
+maior); os do ANEL são deste sorteio à parte, proposta do agente, conta pura, por rotatória (guardado pela semente dela, "get,
+calcular fora, putIfAbsent"; o sal 0xCA77_0030):
+- de 0 a 4 por rotatória (nenhum 25%, um 30%, dois 25%, três 15%, quatro 5%), na faixa de dentro ou na de fora do anel, no
+  sentido dele (anti-horário visto de cima, a mão direita), com o giro de parado (±5°); 20% batidos (girados, com a batida de
+  frente ou de lado: os amassados da Amassado); nenhum virado (o anel é plano e curto); a mistura e a pintura da avenida;
+- em 30% das rotatórias, o que BATEU NA ILHA: saiu do anel de frente para o meio-fio, de 40 a 70 graus para dentro da
+  tangente, a frente amassada (a parede) e recuado de 0,05 em 0,05 bloco até nenhuma célula dele entrar no meio-fio (fica
+  quase encostado; o comprido e o de duas rodas não);
+- o assento é a suspensão da Frota (`Frota.apoiarNasRodas` numa superfície qualquer: o topo do plano de cada coluna da
+  rotatória, `Rotatoria.coluna`, com a meia laje, o buraco e a areia); a trava (NaRotatoria.cabe): as rodas no asfalto (nenhuma
+  no ar mais que a folga tolerável da Frota, 0,2), toda célula do carro (Pegada) no anel ou numa boca, numa coluna sem entulho
+  nem objeto, e nenhum carro a menos de 1 bloco de outro. O que não cabe anda pelo anel de meio em meio bloco (até 3 para cada
+  lado) e, sem lugar, sai. Nunca na ilha.
+- Entra no mundo pelo Estacionar, junto dos da Frota (`NaRotatoria.perto`).
 
 ### Que veículo, e de que cor (Mistura, Pinturas)
 - **Mistura** (pesos em mil por lugar, proposta do agente): na rodovia, carros (o hatch e o sedã, 40%),
@@ -485,7 +503,8 @@ As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, do
 mobiliário), os ganchos de `Estrada.DEPOIS`; o Carros põe o dele (Estacionar). Cada chunk põe só as
 células dele. Assim o veículo sai inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há
 ar, planta ou entulho; o do meio entra sempre, menos num bloco da via do trem (o trilho, o da curva, o embutido
-na pista, o para-choque: a trava do M4A1a; o NoTrilho já tirou esse carro antes). **Só nasce veículo em chunk novo.**
+na pista, o para-choque: a trava do M4A1a; o NoTrilho já tirou esse carro antes). **Só nasce veículo em chunk novo.** Desde
+07/10/2026, junto dos da Frota, os do anel da rotatória do centro da metrópole (`NaRotatoria.perto`).
 
 Desde o M4A1b, depois dos carros, **os trens e as máquinas** (`Composicoes.perto`). O trem é a exceção que fica em cima da via (o
 NoTrilho é dos carros): o chão dele é o topo do trilho, e a célula mais baixa da coluna do meio cai no bloco do trilho (no pátio,
@@ -694,6 +713,13 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   "frente.2"); os filtros de pose pegavam a bicicleta deitada (agora só os de quatro rodas); a viatura da
   delegacia nunca cabia na frente dela por causa do ponto de ônibus (agora tenta mais adiante).
 
+### Na conta (NaRotatoriaTest, 07/10/2026: a rotatória do centro da metrópole)
+| o quê | medida |
+|---|---|
+| 60 rotatórias (as metrópoles de raio 380 a 520 do teste; uma em quatro no relevo acidentado) | 89 carros no anel; rotatórias com 0, 1, 2, 3 e 4 carros: 13, 19, 16, 10 e 2; 8 bateram na ilha (a frente a até 0,85 bloco do meio-fio) |
+| as rodas | a mais alta a 0,19 bloco do asfalto do anel; nenhuma dentro dele |
+| a trava | nenhuma célula de carro na ilha, no meio-fio, na calçada ou em cima de entulho; nenhum par na mesma coluna; a mesma rotatória dá os mesmos carros |
+
 ### Na conta (NoTrilhoTest, 07/10/2026, o M4A1a)
 - **O trilho:** em 400 rodovias de mentira cruzando uma linha reta (de 25 a 90°, num chão que sobe devagar, com a laje),
   42 veículos ficariam na via: 35 ficaram (de rodas no asfalto, com a célula do meio acima do trilho embutido) e 7
@@ -702,6 +728,9 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 
 ## Onde quebra, e como se percebe
 
+- **Um carro na ilha da rotatória, no meio-fio, na calçada de fora ou com uma roda no ar no anel:** a regra das zonas da
+  Rotatoria mudou de um lado só (o plano das colunas e a trava do NaRotatoria leem a mesma `Rotatoria.coluna`) ou a suspensão
+  da Frota mudou. O NaRotatoriaTest pega (as células e as folgas das rodas de 60 rotatórias).
 - **Um carro em cima do trilho fora da passagem de nível, ou apagando o trilho embutido:** o NoTrilho não viu o trilho
   (ele olha os de PassagensDaRodovia, a até 16 da rodovia) ou a célula do meio desceu (a Pegada). O NoTrilhoTest pega; o
   Estacionar não põe a célula do meio num bloco da via (a trava: o carro fica sem o bloco do meio, invisível).

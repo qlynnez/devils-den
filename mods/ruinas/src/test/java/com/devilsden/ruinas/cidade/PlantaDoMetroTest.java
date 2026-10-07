@@ -215,6 +215,7 @@ class PlantaDoMetroTest {
 	void osAcessosFicamNosLotesReservadosENenhumPredioEncosta() {
 		int acessos = 0;
 		int naPraca = 0;
+		int curtas = 0;
 		for (PlantaDaMetropole p : cidades()) {
 			PlantaDoMetro m = p.metro();
 			Povoado c = p.metropole();
@@ -223,9 +224,6 @@ class PlantaDoMetroTest {
 			for (int i = 0; i < reservas.size(); i++) {
 				int[] r = reservas.get(i);
 				for (Predio pr : p.predios()) {
-					if (pr.tipo() == Predio.Tipo.PRACA && m.acessos().get(i).naPraca()) {
-						continue;
-					}
 					assertFalse(pr.encosta(r[0], r[1], r[2], r[3], 0), "prédio no acesso: " + pr);
 				}
 				for (int j = i + 1; j < reservas.size(); j++) {
@@ -244,23 +242,37 @@ class PlantaDoMetroTest {
 				}
 				double piso = l.classe() == Classe.RASA ? e.plataforma() : Math.floor(e.cota()) + 10;
 				assertEquals(piso, a.piso(), 1e-9);
+				// desde a rotatória (07/10/2026), o acesso da praça também fica nas colunas 9 a 13: passa coberto debaixo do anel e
+				// sobe fora do círculo (o patamar de cima e o totem), no canto da praça ou no lote logo depois dele
+				for (int[] canto : new int[][] {{a.x0(), a.z0()}, {a.x1(), a.z0()}, {a.x0(), a.z1()}, {a.x1(), a.z1()}}) {
+					assertTrue(c.distancia(canto[0] + 0.5, canto[1] + 0.5) <= c.raio() - PlantaDoMetro.LONGE_DA_BORDA, "acesso na borda");
+					int lado = l.lado(canto[0], canto[1]) * a.lado();
+					assertTrue(lado >= PlantaDoMetro.LADO_DO_ACESSO && lado <= PlantaDoMetro.LADO_DO_ACESSO + 4, "o lote fora das colunas 9 a 13");
+				}
+				int sTopo = a.s0() + a.sentido() * (a.comprimento() - 1);
+				for (int j = 0; j < PlantaDoMetro.LARGURA_DO_ACESSO; j++) {
+					int lj = a.lado() * (PlantaDoMetro.LADO_DO_ACESSO + j);
+					assertFalse(p.rotatoria().naRoda(l.x(sTopo, lj), l.z(sTopo, lj)), "o acesso sobe dentro do círculo da rotatória: " + a);
+				}
 				if (a.naPraca()) {
 					naPraca++;
-					assertTrue(Math.abs(a.x0() - c.x()) <= 15 && Math.abs(a.x1() - c.x()) <= 15 && Math.abs(a.z0() - c.z()) <= 15
-							&& Math.abs(a.z1() - c.z()) <= 15, "o acesso da praça sai dela");
-				} else {
-					for (int[] canto : new int[][] {{a.x0(), a.z0()}, {a.x1(), a.z0()}, {a.x0(), a.z1()}, {a.x1(), a.z1()}}) {
-						assertTrue(c.distancia(canto[0] + 0.5, canto[1] + 0.5) <= c.raio() - PlantaDoMetro.LONGE_DA_BORDA, "acesso na borda");
-						int lado = l.lado(canto[0], canto[1]) * a.lado();
-						assertTrue(lado >= PlantaDoMetro.LADO_DO_ACESSO && lado <= PlantaDoMetro.LADO_DO_ACESSO + 4, "o lote fora das colunas 9 a 13");
+					assertTrue(e.naPraca(), "o acesso da praça de outra estação");
+					// a escada curta cabe inteira no quadrado da praça (o canto); a comprida sobe no lote logo depois dele
+					boolean curta = a.comprimento() == a.degraus()[a.degraus().length - 1] + 2;
+					curtas += curta ? 1 : 0;
+					if (curta) {
+						int q = PlantaDaMetropole.PRACA;
+						assertTrue(a.x0() >= c.x() - q && a.x1() <= c.x() + q && a.z0() >= c.z() - q && a.z1() <= c.z() + q,
+								"a escada curta da praça sai do quadrado: " + a);
 					}
 				}
 				acessos++;
 			}
 		}
-		System.out.printf("[medida] acessos: %d em %d cidades (%.1f por cidade), %d na praça%n", acessos, cidades().size(),
-				(double) acessos / cidades().size(), naPraca);
+		System.out.printf("[medida] acessos: %d em %d cidades (%.1f por cidade), %d na praça (%d com a escada curta, inteira no canto)%n", acessos,
+				cidades().size(), (double) acessos / cidades().size(), naPraca, curtas);
 		assertTrue(acessos > cidades().size() * 6, "poucos acessos: " + acessos);
+		assertTrue(naPraca >= 10, "a estação da praça sem os acessos dos cantos: " + naPraca);
 	}
 
 	@Test

@@ -109,6 +109,8 @@ final class ComandosRuas {
 			case "ponto_vila" -> o.tipo() == Tipo.PONTO_VILA;
 			case "bicicletario" -> o.tipo() == Tipo.BICICLETARIO;
 			case "bicicletario_torto" -> o.tipo() == Tipo.BICICLETARIO && !e.startsWith("inteiro");
+			// a placa de dê a preferência das bocas da rotatória (07/10/2026)
+			case "preferencia" -> o.tipo() == Tipo.PREFERENCIA;
 			default -> false;
 		};
 	}

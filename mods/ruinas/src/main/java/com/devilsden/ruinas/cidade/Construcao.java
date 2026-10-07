@@ -330,6 +330,12 @@ public final class Construcao {
 			case CORRENTE -> Blocks.CHAIN.defaultBlockState();
 			case LETREIRO_ESTACAO -> virado(BlocosRuinas.LETREIRO_ESTACAO, rumo);
 			case RELOGIO -> virado(BlocosRuinas.RELOGIO, rumo);
+			// a pedra dos monumentos da rotatória (07/10/2026): os blocos de pedra do jogo, cinza como o concreto da cidade
+			case PEDRA -> Blocks.STONE_BRICKS.defaultBlockState();
+			case PEDRA_RACHADA -> Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+			case PEDRA_LISA -> Blocks.SMOOTH_STONE.defaultBlockState();
+			case PEDRA_LAJE -> Blocks.STONE_BRICK_SLAB.defaultBlockState();
+			case PEDRA_MURO -> Blocks.STONE_BRICK_WALL.defaultBlockState();
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

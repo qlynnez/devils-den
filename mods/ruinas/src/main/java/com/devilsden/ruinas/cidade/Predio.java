@@ -50,11 +50,16 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * (o asfalto, a sucata, às vezes as pilhas de contêineres), o PORTICO (o pátio de contêineres com o pórtico de vigas; conta
 		 * como um maquinário), a ESTACAO de passageiros e a PLATAFORMA dela. ⚑ Sempre no fim do enum.
 		 */
-		ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA;
+		ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA,
+		/**
+		 * O centro da rotatória da metrópole (07/10/2026, Rotatoria e Monumentos): a plataforma no meio da ilha com a fonte seca
+		 * ou o monumento. Os 'andares' guardam o tipo do centro (Rotatoria.Centro). Não é estabelecimento. ⚑ No fim do enum.
+		 */
+		ROTATORIA;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {
-			return this.ordinal() >= LOJA.ordinal();
+			return this.ordinal() >= LOJA.ordinal() && this != ROTATORIA;
 		}
 	}
 

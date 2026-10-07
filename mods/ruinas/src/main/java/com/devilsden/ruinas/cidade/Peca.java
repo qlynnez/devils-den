@@ -64,7 +64,13 @@ public enum Peca {
 	 * A laje de concreto (o deque do cais: o topo a 1,5 do piso, a altura do piso do vagão), a corrente do pórtico (a do jogo),
 	 * o letreiro da estação (a locomotiva, sem palavra; rumo: para onde olha) e o relógio parado (rumo: para onde olha).
 	 */
-	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO;
+	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO,
+	// --------------------------------------------------------------- o centro da rotatória (07/10/2026)
+	/**
+	 * A pedra dos monumentos (Monumentos): os tijolos de pedra, os rachados, a pedra lisa, a laje e o muro (o poste fino de
+	 * pedra: as pernas do cavalo, o braço da estátua, a ponta do obelisco).
+	 */
+	PEDRA, PEDRA_RACHADA, PEDRA_LISA, PEDRA_LAJE, PEDRA_MURO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

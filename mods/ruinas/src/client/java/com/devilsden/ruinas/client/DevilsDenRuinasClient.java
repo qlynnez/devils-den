@@ -25,6 +25,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.GRADE_ENFERRUJADA, BlocosRuinas.ALAMBRADO, BlocosRuinas.TOLDO_VERMELHO,
 				BlocosRuinas.TOLDO_VERDE, BlocosRuinas.TOLDO_AZUL, BlocosRuinas.BANDEIRA, BlocosRuinas.PLACA_PARE, BlocosRuinas.PLACA_PARE_ESCRITA,
 				BlocosRuinas.PLACA_PEDESTRE, BlocosRuinas.PLACA_ATENCAO, BlocosRuinas.PLACA_ONIBUS, BlocosRuinas.COBERTURA_DO_PONTO);
+		// a placa de dê a preferência das bocas da rotatória (07/10/2026)
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.PLACA_PREFERENCIA);
 		// A ferrovia (M4A1a): a treliça é recorte; o trilho, a curva, a passagem, o para-choque e o trilho solto têm os
 		// modelos feitos em código (ModelosDosTrilhos).
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.TRELICA);

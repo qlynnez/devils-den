@@ -243,8 +243,9 @@ def postes():
 # ======================================================================================= as placas
 # a PARE sem palavra (placa_pare) e a escrita (placa_pare_escrita, com STOP): a escrita vai para o mundo
 # desde 07/10/2026 (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco. A de passagem de
-# nivel (o losango amarelo com a cancela, M4A1a) e' da SinalizacaoDaPassagem
-TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus", "passagem")
+# nivel (o losango amarelo com a cancela, M4A1a) e' da SinalizacaoDaPassagem; a de de' a preferencia (o triangulo de ponta para
+# baixo, 07/10/2026) fica nas bocas da rotatoria do centro da metropole
+TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus", "passagem", "preferencia")
 # a ferrugem (o dono, 07/10/2026: a mesma dos veiculos em todas as placas): o grau e' a propriedade do bloco
 # (a conta decide); os 2 desenhos de mancha de cada grau, o blockstate sorteia pela posicao
 GRAUS_DE_FERRUGEM = (1, 2, 3)

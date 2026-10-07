@@ -221,7 +221,7 @@ public final class Mobiliario {
 			case POSTE_TORTO -> BlocosRuinas.POSTE_TORTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(PosteTorto.INCLINACAO, PosteTorto.Inclinacao.values()[b.estado()]);
 			case POSTE_CAIDO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, eixo(b.rumo()));
-			case PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS -> placa(b.coisa()).defaultBlockState()
+			case PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS, PLACA_PREFERENCIA -> placa(b.coisa()).defaultBlockState()
 					.setValue(HorizontalDirectionalBlock.FACING, frente).setValue(Placa.ESTADO, Placa.Estado.values()[b.estado()])
 					.setValue(Placa.FURADA, b.marca()).setValue(Placa.FERRUGEM, Mth.clamp(b.ferrugem(), 1, 3));
 			case COBERTURA -> BlocosRuinas.COBERTURA_DO_PONTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)

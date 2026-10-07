@@ -59,7 +59,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * larguras de cada via estão em Povoados.Via.
  * Antes das estradas, na metrópole, o chão aplainado (Terraplenagem, M3c3); a rodovia que chega nela
  * termina na primeira rua (Rodovias.faixaConstruida). Depois dele, o chão do aeroporto (ChaoDoAeroporto, M4A1d) e o do
- * terminal de carga (ChaoDoTerminal, 07/10/2026: o núcleo em H − 1 e o talude). Depois das estradas, o mesmo chunk recebe os
+ * terminal de carga (ChaoDoTerminal, 07/10/2026: o núcleo em H − 1 e o talude). No centro da metrópole, a rotatória
+ * (ObrasDaRotatoria, 07/10/2026) fica com as colunas dela, no lugar da avenida. Depois das estradas, o mesmo chunk recebe os
  * trilhos (Trilhos, M4A1a: a via, as obras e a passagem de nível; antes dos postes, que pulam o trilho), os
  * prédios das vilas e das ruínas (Construcao), o mobiliário das ruas (Sinalizacao, Mobiliario: os
  * semáforos, as faixas de pedestre, as placas e os pontos de ônibus) e o metrô (ObrasDoMetro, M4A1c).
@@ -123,6 +124,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
 		fez = ChaoDoAeroporto.aplainar(level, x0, z0, rodovias) || fez;
 		fez = ChaoDoTerminal.aplainar(level, x0, z0, rodovias, colunas) || fez;
+		// a rotatória do centro da metrópole (07/10/2026, ObrasDaRotatoria): as colunas dela saem da lista das ruas (e dos postes
+		// da avenida) e são feitas aqui, no lugar da avenida
+		fez = ObrasDaRotatoria.construir(level, x0, z0, rodovias, colunas) || fez;
 		if (colunas != null) {
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {

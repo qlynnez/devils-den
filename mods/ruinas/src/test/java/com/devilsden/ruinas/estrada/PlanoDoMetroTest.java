@@ -335,23 +335,31 @@ class PlanoDoMetroTest {
 						livre |= col.x() >= r[0] && col.x() <= r[2] && col.z() >= r[1] && col.z() <= r[3];
 					}
 					for (Predio pr : p.predios()) {
-						if (pr.tipo() != Predio.Tipo.PRACA && pr.contem(col.x(), col.z())) {
+						// o centro da rotatória (a plataforma da ilha) fica em cima do metrô da praça: a Construcao só enche do chão até o
+						// piso, nada é cavado
+						if (pr.tipo() != Predio.Tipo.ROTATORIA && pr.contem(col.x(), col.z())) {
 							fail("o metrô cava o prédio " + pr + " em " + col.x() + "," + col.z());
 						}
 					}
-					boolean praca = Math.abs(col.x() - p.metropole().x()) <= PlantaDaMetropole.PRACA
-							&& Math.abs(col.z() - p.metropole().z()) <= PlantaDaMetropole.PRACA;
+					// debaixo do círculo da rotatória (07/10/2026), a escada do acesso passa coberta: nem o céu se abre nem a casca chega
+					// no bloco do asfalto, mesmo dentro da reserva
+					boolean naRoda = p.rotatoria().naRoda(col.x(), col.z());
+					int asfaltoDaRoda = (int) Math.floor(p.rotatoria().altura(col.x(), col.z()));
 					for (Faixa f : col.faixas()) {
 						blocos += f.y1() - f.y0() + 1;
 						materiais.merge(f.material().name(), f.y1() - f.y0() + 1, Integer::sum);
 						if (f.material() == Material.LIMPAR_ACIMA || f.material() == Material.AR && f.y1() >= superficie) {
-							if (!livre) {
-								fail("o metrô abre o chão fora dos acessos e dos afundamentos em " + col.x() + "," + col.z() + " (" + f + ")");
+							if (!livre || naRoda) {
+								fail("o metrô abre o chão fora dos acessos e dos afundamentos (ou na rotatória) em " + col.x() + "," + col.z() + " (" + f
+										+ ")");
 							}
 							abertas++;
 						}
-						if (!livre && !praca && f.y1() >= superficie) {
+						if (!livre && f.y1() >= superficie) {
 							fail("o metrô sobe à superfície em " + col.x() + "," + col.z() + ": " + f + " (chão " + superficie + ")");
+						}
+						if (naRoda && f.y1() >= asfaltoDaRoda) {
+							fail("o metrô sobe no anel da rotatória em " + col.x() + "," + col.z() + ": " + f + " (asfalto " + asfaltoDaRoda + ")");
 						}
 					}
 				}

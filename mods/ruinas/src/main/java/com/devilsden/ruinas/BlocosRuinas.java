@@ -191,6 +191,8 @@ public final class BlocosRuinas {
 	public static final Block PLACA_PEDESTRE = registrar("placa_pedestre", placa(MapColor.COLOR_YELLOW));
 	public static final Block PLACA_ATENCAO = registrar("placa_atencao", placa(MapColor.QUARTZ));
 	public static final Block PLACA_ONIBUS = registrar("placa_onibus", placa(MapColor.COLOR_BLUE));
+	/** A placa de dê a preferência (07/10/2026, nas bocas da rotatória): o triângulo de ponta para baixo, sem palavra. */
+	public static final Block PLACA_PREFERENCIA = registrar("placa_preferencia", placa(MapColor.COLOR_RED));
 	public static final Block COBERTURA_DO_PONTO = registrar("cobertura_do_ponto", new Cobertura(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block BANCO_DO_PONTO = registrar("banco_do_ponto", new Banco(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block BICICLETARIO = registrar("bicicletario", new Bicicletario(metal().strength(2.0F, 6.0F).noOcclusion()));
@@ -319,6 +321,7 @@ public final class BlocosRuinas {
 				FAIXA_DE_PEDESTRE, SEMAFORO, POSTE_TORTO, POSTE_CAIDO, PLACA_PARE, PLACA_PARE_ESCRITA, PLACA_PEDESTRE, PLACA_ATENCAO,
 				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO, BICICLETARIO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> aba.accept(PLACA_PREFERENCIA));
 		List<Block> daFerrovia = List.of(LASTRO, CASCALHO, TRILHO, PASSAGEM, LAJE_DE_PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO, TRELICA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daFerrovia.forEach(aba::accept));
 		List<Block> doTerminal = List.of(LAJE_DE_CONCRETO, CONTEINER, LETREIRO_ESTACAO, RELOGIO);

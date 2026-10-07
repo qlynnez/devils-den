@@ -239,8 +239,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     perto à mais longe) do TIPO, ALT blocos acima do pé dela, olhando para ela. TIPO: semaforo,
     semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado), semaforo_amassado,
     semaforo_estrutura, semaforo_braco, cruzamento (o meio de um cruzamento com semáforo), faixa, pare,
-    pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole, ponto_vila, bicicletario e
-    bicicletario_torto (algum arco torto ou caído). VISTA: frente (a
+    pedestre, atencao, atencao_rodovia, pare_rodovia, ponto_metropole, ponto_vila, bicicletario,
+    bicicletario_torto (algum arco torto ou caído) e, desde 07/10/2026, preferencia (a placa de dê a preferência das bocas
+    da rotatória). VISTA: frente (a
     placa e o semáforo olham para quem chega; o abrigo, para a rua; a faixa, para fora do cruzamento),
     tras, esquerda, direita, diagonal, diagonal_esquerda e cima. Procura a até 1.500 blocos e, se não
     achar o bastante, a até 4.000;
@@ -248,7 +249,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     07/10/2026 a do mundo é a escrita, com STOP; a outra é a sem palavra), com a mesma ferrugem e a mesma
     furada, e leva a câmera para a frente das duas. ⚠ Escreve no mundo de teste;
   - `/dd placas TIPO` (desde 07/10/2026): o mostruário da ferrugem das placas. Seis placas do TIPO (pare,
-    pare_escrita, pedestre, atencao, onibus), 8 blocos à frente, na altura de quem chamou, numa faixa de
+    pare_escrita, pedestre, atencao, onibus, passagem e, desde a rotatória, preferencia), 8 blocos à frente, na altura de
+    quem chamou, numa faixa de
     calçada: da esquerda para a direita, a ferrugem 1, 2 e 3 e as mesmas furadas; a câmera fica de frente.
     Chamado do alto, o fundo é o céu. ⚠ Escreve no mundo de teste.
 - Os comandos da ferrovia (desde o M4A1a, em ComandosFerrovia; ver [[10-a-ferrovia]]):
@@ -299,7 +301,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     ALT acima da referência (o topo do lastro; o piso da plataforma, da ilha ou do mezanino; o chão do topo do acesso;
     o asfalto do afundamento), olhando para ele. TIPO: estacao, plataforma (a da rasa), ilha (a da funda), mezanino,
     baldeacao (a ilha da funda, onde a escada da rasa chega), tunel (a vala da rasa), tubo (o da funda), acesso (a boca
-    na avenida), praca (a escada da praça), escada (de dentro, no patamar de baixo), desabamento (o cortado), monte,
+    na avenida), praca (a escada da estação da praça: desde a rotatória, 07/10/2026, a que sobe no canto da praça),
+    escada (de dentro, no patamar de baixo), desabamento (o cortado), monte,
     afundamento, arrancado, ponta_caida e fim (o para-choque do rabicho). VISTA: ao_longo (de trás, ao longo da linha),
     contra, lado, outro_lado, diagonal e cima. Debaixo da terra, DIST pequeno (a estação tem 14 de largura por dentro) e
     o modo espectador (a câmera atravessa a terra até o vão). Diz a linha, a classe, a cor e a fileira. Desde os trens
@@ -330,6 +333,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     tinta, o rachado e o buraco), os lugares de avião, os motivos dos candidatos recusados no jogo todo e o custo (as
     medidas do chão antes e depois, e o tempo). Rodado logo depois de criar o mundo perto de uma metrópole com aeroporto,
     mede a primeira visita.
+- Os comandos da rotatória do centro da metrópole (desde 07/10/2026, em IrNaRotatoria; ver [[08-cidades-e-estradas]]):
+  - `/dd metropole ir TIPO INDICE VISTA DIST ALT`: voa até o INDICE-ésimo lugar mais perto do TIPO (nas metrópoles a até
+    9.000 blocos e, se não acha, a até 20.000; faz as plantas que faltam) e põe a câmera a DIST blocos dele, ALT acima do
+    chão dele, olhando para ele. TIPO: rotatoria (o centro da ilha, qualquer), fonte (só as fontes), monumento (qualquer
+    monumento), obelisco, coluna, equestre, relogio, escultura, boca (a entrada de uma avenida, na linha de dê a
+    preferência), placa (a de dê a preferência), faixa (a faixa de pedestre da boca), canto (o canteiro de um canto da
+    praça), poste (um poste da calçada de fora), arvore (uma da ilha), carro (um carro do anel), batido (o que bateu na
+    ilha) e acesso (o topo da escada do metrô da praça). VISTA, pelo raio da rotatória que passa no lugar: fora (de fora,
+    olhando para o centro), dentro (do lado do centro, olhando para fora), lado (ao longo do anel), diagonal e cima; no
+    centro, "fora" é o rumo de quem chamou. Diz o centro da metrópole, o raio da ilha e o tipo do centro;
+  - `/dd metropole contar RAIO NOME`: as rotatórias das metrópoles a até RAIO blocos, pela conta (sem gerar terreno), em
+    `saida/NOME/rotatoria_contagem.json`: por cidade, a ilha, o anel e a calçada, o centro (o tipo, o estrago, a frente, o
+    piso), os objetos por estado, as placas e as faixas das bocas, os carros do anel e os acessos do metrô da praça; e os
+    totais (os centros por tipo, as placas, as faixas, os carros, os acessos).
 - O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
     dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a

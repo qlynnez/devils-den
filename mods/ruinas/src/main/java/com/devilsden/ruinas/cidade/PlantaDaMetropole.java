@@ -26,7 +26,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   cruz do centro e cada terceira linha são AVENIDAS (15 blocos de uma calçada à outra, com o
  *   canteiro central); as outras, ruas como as da vila. A altura das esquinas é combinada como na
  *   vila, com a subida máxima mais suave (INCLINACAO), e o centro fica na altura da metrópole.
- * - **A praça** do centro, grande (33 por 33).
+ * - **A rotatória** do centro (07/10/2026, Rotatoria; era a praça de calçada de 33 por 33): o anel onde as duas avenidas da
+ *   cruz se encontram, a ilha com a fonte seca ou o monumento (Monumentos) e os cantos calçados do quadrado da praça (PRACA).
  * - **Os quarteirões inteiros**: perto da praça, as torres maiores (16 a 28 andares, com a praça seca
  *   em volta); depois, os estabelecimentos grandes (shopping, hospital, igreja, mercado, escola,
  *   delegacia, bombeiros), os parques secos e os estacionamentos; os galpões na borda.
@@ -53,8 +54,12 @@ public final class PlantaDaMetropole implements Planta {
 	/** O lote começa a este número de blocos do meio da rua, e da avenida. */
 	static final int RECUO = 6;
 	static final int RECUO_AVENIDA = 9;
-	/** Meio lado da praça do centro. */
-	public static final int PRACA = 16;
+	/**
+	 * Meio lado da praça do centro: o quadrado da ROTATÓRIA (07/10/2026, Rotatoria: o círculo de 43 a 47 blocos, até a calçada
+	 * de fora) com os cantos calçados. Era 16 (a praça de 33 por 33 de calçada, que o dono achou "um bloco de cimento sem
+	 * contexto"). Nenhum lote entra nele; os carros, o mobiliário e as rodas das calçadas ficam longe (a margem do centro).
+	 */
+	public static final int PRACA = 26;
 	/** A cada quantas linhas de rua vem uma avenida (a linha do centro é avenida). */
 	static final int CADA_AVENIDA = 3;
 	static final int LOTE_MINIMO = 12;
@@ -87,6 +92,8 @@ public final class PlantaDaMetropole implements Planta {
 	/** O metrô (M4A1c, PlantaDoMetro; null na metrópole pequena) e os lotes reservados para os acessos dele ({x0, z0, x1, z1}). */
 	private PlantaDoMetro metro;
 	private final List<int[]> reservas = new ArrayList<>();
+	/** A rotatória do centro (07/10/2026): no lugar da praça de calçada. */
+	private Rotatoria rotatoria;
 
 	private PlantaDaMetropole(Povoado metropole) {
 		this.metropole = metropole;
@@ -229,11 +236,12 @@ public final class PlantaDaMetropole implements Planta {
 		planta.alturasNS = alturasDasLinhas(planta.nosNS, altura, true);
 		planta.alturasLO = alturasDasLinhas(planta.nosLO, altura, false);
 
-		// 4. a praça, os quarteirões inteiros e os lotes
+		// 4. a rotatória do centro (07/10/2026: no lugar da praça de calçada; o centro dela é um Predio ROTATORIA), os quarteirões
+		// inteiros e os lotes
 		int alturaDoCentro = (int) Math.floor(greide.alturaDoNo(metro));
-		planta.predios.add(new Predio(Tipo.PRACA, cx - PRACA, cz - PRACA, cx + PRACA, cz + PRACA, 0, alturaDoCentro, Estilo.CONCRETO,
-				Frente.NORTE, 1, sm));
 		double estadoDaCidade = 0.25 + 0.4 * povoados.dado(sm, 4, 0);
+		planta.rotatoria = Rotatoria.de(planta, povoados, estadoDaCidade);
+		planta.predios.add(planta.rotatoria.centro());
 		List<int[]> perto = PlantaDaVila.indicesPerto(rodovias, cx, cz, raio);
 		// das rodovias que terminam na grade, os lotes só se afastam do pedaço de pé
 		for (int k = 0; k < rodovias.size(); k++) {
@@ -245,10 +253,12 @@ public final class PlantaDaMetropole implements Planta {
 		planta.quarteiroes(povoados, q, linhas, altura, rodovias, perto, estadoDaCidade, pesos);
 		// o metrô (M4A1c): as linhas, as estações e os lotes dos acessos, depois dos quarteirões e antes dos lotes (que
 		// desviam das reservas: cabe)
-		planta.metro = PlantaDoMetro.de(planta, povoados, r -> planta.cabe(r, rodovias, perto));
+		planta.metro = PlantaDoMetro.de(planta, povoados, r -> planta.cabeDoAcesso(r, rodovias, perto));
 		if (planta.metro != null) {
 			planta.reservas.addAll(planta.metro.reservas());
 		}
+		// o mobiliário dos cantos da rotatória, longe da escada do metrô que sobe neles
+		planta.rotatoria.mobiliar(povoados, planta.reservas);
 		for (int k = 0; k < planta.ruas.size(); k++) {
 			planta.lotes(povoados, planta.ruas.get(k), q, altura, rodovias, perto, estadoDaCidade, pesos);
 		}
@@ -282,6 +292,11 @@ public final class PlantaDaMetropole implements Planta {
 	/** Os lotes reservados para os acessos do metrô ({x0, z0, x1, z1}): nenhum prédio encosta neles. */
 	public List<int[]> reservas() {
 		return Collections.unmodifiableList(this.reservas);
+	}
+
+	/** A rotatória do centro (07/10/2026): o anel, a ilha com o centro, as bocas e os cantos da praça. */
+	public Rotatoria rotatoria() {
+		return this.rotatoria;
 	}
 
 	/**
@@ -711,6 +726,34 @@ public final class PlantaDaMetropole implements Planta {
 
 	private static int[] retangulo(int xa, int xb, int za, int zb) {
 		return new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb)};
+	}
+
+	/**
+	 * O lote do acesso do metrô cabe? A regra dos lotes (cabe) na parte dele fora do quadrado da praça; dentro dele (07/10/2026,
+	 * a rotatória), a escada passa debaixo do anel e da calçada (coberta: a PlantaDoMetro confere) e sobe nos cantos, onde a
+	 * rotatória desvia o mobiliário dela. O lote do acesso é uma tira ao longo da avenida (as colunas 9 a 13 do eixo).
+	 */
+	private boolean cabeDoAcesso(int[] r, List<Trecho> rodovias, List<int[]> perto) {
+		int cx = this.metropole.x();
+		int cz = this.metropole.z();
+		int p = PRACA + 1;
+		if (r[2] < cx - p || r[0] > cx + p || r[3] < cz - p || r[1] > cz + p) {
+			return this.cabe(r, rodovias, perto);
+		}
+		boolean dentroEmX = r[0] >= cx - p && r[2] <= cx + p;
+		boolean dentroEmZ = r[1] >= cz - p && r[3] <= cz + p;
+		if (dentroEmX && dentroEmZ) {
+			return true;
+		}
+		if (dentroEmX) {
+			int[] fora = r[1] < cz - p ? new int[] {r[0], r[1], r[2], cz - p - 1} : new int[] {r[0], cz + p + 1, r[2], r[3]};
+			return this.cabe(fora, rodovias, perto);
+		}
+		if (dentroEmZ) {
+			int[] fora = r[0] < cx - p ? new int[] {r[0], r[1], cx - p - 1, r[3]} : new int[] {cx + p + 1, r[1], r[2], r[3]};
+			return this.cabe(fora, rodovias, perto);
+		}
+		return false;
 	}
 
 	/** O lote cabe: dentro do círculo, longe da praça, das ruas (com a calçada de cada uma), das rodovias e dos outros lotes. */

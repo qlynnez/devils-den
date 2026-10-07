@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Põe os carros no mundo (M4a), chunk a chunk, depois das estradas e dos prédios (o gancho
- * Estrada.DEPOIS das Ruínas): os das estradas (Frota), os dos estacionamentos e dos postos (Vagas) e o da
- * frente dos prédios (NaFrente).
+ * Estrada.DEPOIS das Ruínas): os das estradas (Frota), os da rotatória do centro da metrópole (NaRotatoria, 07/10/2026), os
+ * dos estacionamentos e dos postos (Vagas) e o da frente dos prédios (NaFrente).
  * Cada chunk põe só os blocos dele: o do meio do carro (com a ficha) e os pedaços; assim o carro sai
  * inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há ar, planta ou entulho (não
  * derruba poste nem muro); o do meio entra sempre.
@@ -37,6 +37,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
 	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		List<Carro> carros = new ArrayList<>(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
+		carros.addAll(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os dos estacionamentos e dos postos que encostam no chunk (o carro não passa da cerca do lote)
 		for (Planta planta : rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15)) {
 			for (Predio p : planta.predios()) {
