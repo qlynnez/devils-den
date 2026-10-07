@@ -37,7 +37,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * pátios terminais fora da cidade; na rodada 2, um pátio só por metrópole, com as linhas saindo pelas chaves do
  * tronco) e com o contrato técnico do plano: a mesma semente dá a mesma malha, a conta local bate com a global, a ordem
  * dos chunks não muda nada, as folgas, o desvio, as pernas octilineares e as cordas, os pátios longe das rodovias, a
- * chave com cara de agulha, nenhuma via colada em outra, a densidade. Os mundos de teste têm os vulcões como no jogo (SalDosPovoados): o
+ * chave com cara de agulha, nenhuma via colada em outra nem em cima do pátio de outra metrópole, os pátios contados na
+ * saída da rede, a densidade. Os mundos de teste têm os vulcões como no jogo (SalDosPovoados): o
  * 'proibido' é a região vulcânica e a rota contorna os centros. Os números medidos ficam em docs/arquitetura/10-a-ferrovia.md.
  */
 class FerroviasTest {
@@ -447,10 +448,16 @@ class FerroviasTest {
 		int troncos = 0;
 		for (Mundo w : MUNDOS) {
 			Povoados p = w.povoados();
+			Map<Povoado, List<Trilho>> daRede = patiosDaRede(w);
 			for (Povoado m : w.metropoles()) {
-				// um pátio só por metrópole (a rodada 2: "mantenha cerca de 3 pátios a cada 10 metrópoles")
+				// um pátio só por metrópole (a rodada 2: "mantenha cerca de 3 pátios a cada 10 metrópoles"): o que a rede entrega
+				// para m (o trilhosPerto, que a construção e o mapa leem) são os trilhos do patio(m), e só eles
 				List<Patio> dela = w.ferrovias().patios(m);
-				assertTrue(dela.size() <= 1, dela.size() + " pátios em " + m);
+				Set<Long> esperados = new HashSet<>();
+				dela.forEach(pt -> pt.trilhos().forEach(t -> esperados.add(t.semente())));
+				Set<Long> naRede = new HashSet<>();
+				daRede.getOrDefault(m, List.of()).forEach(t -> naRede.add(t.semente()));
+				assertEquals(esperados, naRede, "os trilhos de pátio que a rede entrega para " + m);
 				int r = m.raio() + 1500;
 				List<Trecho> rodovias = p.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0);
 				for (Patio pt : dela) {
@@ -513,6 +520,99 @@ class FerroviasTest {
 		}
 		assertTrue(patios > 60, "só " + patios + " pátios");
 		assertTrue(troncos > 20, "só " + troncos + " troncos");
+	}
+
+	/**
+	 * Os trilhos de pátio que a REDE entrega (o trilhosPerto da área: o que a construção e o mapa recebem), por metrópole
+	 * da área. Cada um sobe pela mãe até a via principal (ordem 1), achada pela porta (a raio + PORTA do centro, num dos 8
+	 * rumos), ou até o tronco (ordem 0), achado pela garganta onde ele começa. Os das metrópoles de fora da área ficam de
+	 * fora (a porta de uma metrópole da área fica sempre dentro dela: o centro fica a 764 ou mais da borda).
+	 */
+	private static Map<Povoado, List<Trilho>> patiosDaRede(Mundo w) {
+		Map<Long, Povoado> porPorta = new HashMap<>();
+		Map<Long, Povoado> porGarganta = new HashMap<>();
+		for (Povoado m : w.metropoles()) {
+			for (int k = 0; k < 8; k++) {
+				int[] p = Ferrovias.porta(m, k, m.raio() + Ferrovias.PORTA);
+				int[] g = Ferrovias.garganta(m, k);
+				porPorta.put(Desenho.chave(p[0], p[1]), m);
+				porGarganta.put(Desenho.chave(g[0], g[1]), m);
+			}
+		}
+		Map<Povoado, List<Trilho>> saida = new HashMap<>();
+		for (Trilho t : w.trilhos()) {
+			if (t.papel() != Papel.PATIO) {
+				continue;
+			}
+			Trilho raiz = t;
+			while (raiz.mae() != null) {
+				raiz = raiz.mae();
+			}
+			Perna e = raiz.pernas().get(0);
+			Povoado m = raiz.ordem() == 1 ? porPorta.get(Desenho.chave(e.x1(), e.z1())) : porGarganta.get(Desenho.chave(e.x0(), e.z0()));
+			if (m != null) {
+				saida.computeIfAbsent(m, x -> new ArrayList<>()).add(t);
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * Nenhuma linha nem ramal passa em cima de um pátio que não é o seu (o corpo, as laterais e o tronco): a menos de
+	 * 2·MEIA_LARGURA + 4 do eixo de um trilho de pátio os lastros se tocam, e o cruzamento com o pátio não vira passagem
+	 * nenhuma (o PerfilDoTrilho ignora o PATIO). A linha só encosta no pátio das duas pontas dela; o ramal, em nenhum. É o
+	 * que a busca dos nós da rota (com o ALCANCE_DO_PATIO) e a trava seguram.
+	 */
+	@Test
+	void nenhumaViaPassaEmCimaDeOutroPatio() {
+		double longe = 2 * Ferrovias.MEIA_LARGURA + 4;
+		// a medida olha até 512 blocos da caixa do pátio
+		double perto = 512;
+		double menor = Double.MAX_VALUE;
+		int vias = 0;
+		for (Mundo w : MUNDOS) {
+			List<Trilho> doPatio = w.trilhos().stream().filter(t -> t.papel() == Papel.PATIO).toList();
+			List<double[]> caixas = new ArrayList<>();
+			for (Trilho o : doPatio) {
+				caixas.add(caixa(o.trecho()));
+			}
+			for (Trilho t : w.trilhos()) {
+				if (t.papel() == Papel.PATIO) {
+					continue;
+				}
+				vias++;
+				Set<Long> seus = new HashSet<>();
+				if (t.papel() == Papel.LINHA) {
+					for (boolean a : new boolean[] {true, false}) {
+						Patio pt = w.ferrovias().patio(achaPonta(w, t, a));
+						if (pt != null) {
+							pt.trilhos().forEach(o -> seus.add(o.semente()));
+						}
+					}
+				}
+				Trecho tr = t.trecho();
+				double[] ct = caixa(tr);
+				for (int i = 0; i < doPatio.size(); i++) {
+					double[] co = caixas.get(i);
+					if (seus.contains(doPatio.get(i).semente()) || ct[2] < co[0] - perto || ct[0] > co[2] + perto || ct[3] < co[1] - perto
+							|| ct[1] > co[3] + perto) {
+						continue;
+					}
+					for (int k = 0; k < tr.xs().length; k++) {
+						double x = tr.xs()[k];
+						double z = tr.zs()[k];
+						if (x < co[0] - perto || x > co[2] + perto || z < co[1] - perto || z > co[3] + perto) {
+							continue;
+						}
+						double d = Math.abs(Povoados.posicao(doPatio.get(i).trecho(), x, z).lado());
+						menor = Math.min(menor, d);
+						assertTrue(d >= longe - 1e-6, t.papel() + " a " + d + " de um trilho de pátio que não é o dela, em " + x + "," + z);
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d linhas e ramais; o ponto mais perto de um pátio que não é o seu: %.0f blocos (até 512)%n", vias,
+				menor);
 	}
 
 	/**
@@ -711,6 +811,7 @@ class FerroviasTest {
 			area += (double) LADO * LADO / 1e6;
 			Map<Long, Long> uniao = new HashMap<>();
 			Map<Long, Long> uniaoPlanejada = new HashMap<>();
+			Map<Povoado, List<Trilho>> daRede = patiosDaRede(w);
 			for (Povoado m : w.metropoles()) {
 				metropoles++;
 				comTrem += w.ferrovias().comTrem(m) ? 1 : 0;
@@ -724,11 +825,16 @@ class FerroviasTest {
 						unir(uniao, m.semente(), o.semente());
 					}
 				}
-				int n = w.ferrovias().patios(m).size();
+				// os pátios contados na saída da rede (a via principal, uma por pátio) e os troncos: no máximo um de cada
+				List<Trilho> naRede = daRede.getOrDefault(m, List.of());
+				int n = (int) naRede.stream().filter(t -> t.ordem() == 1).count();
+				int troncos = (int) naRede.stream().filter(t -> t.ordem() == 0).count();
+				assertTrue(n <= 1 && troncos <= n, "a rede entrega " + n + " pátios e " + troncos + " troncos em " + m);
 				patios += n;
-				comPatio += n > 0 ? 1 : 0;
-				pontasDeLinha += n > 0 ? dela : 0;
-				if (n > 0) {
+				boolean temPatio = w.ferrovias().patio(m) != null;
+				comPatio += temPatio ? 1 : 0;
+				pontasDeLinha += temPatio ? dela : 0;
+				if (temPatio) {
 					porPatio.merge(dela, 1, Integer::sum);
 				}
 			}
@@ -773,9 +879,10 @@ class FerroviasTest {
 				100 * km / area, 100 * kmPatio / area, 100 * kmRamal / area, vilas, 100.0 * ramais / vilas, 100.0 * aoLado / vilas);
 		System.out.printf(Locale.ROOT, "[medida] metrópoles com pátio pelo número de linhas: %s; pedaços da malha: %d com todas as ligações, %d com as "
 				+ "linhas que saíram%n", porPatio, componentesPlanejados, componentes);
-		// o pedido do dono (D2 e a rodada 2, 07/10/2026): cerca de 3 pátios a cada 10 metrópoles, um pátio por metrópole
+		// o pedido do dono (D2 e a rodada 2, 07/10/2026): cerca de 3 pátios a cada 10 metrópoles, um pátio por metrópole. Os
+		// pátios saem da rede (o trilhosPerto) e as metrópoles com pátio do patio(m): as duas contas têm de bater
 		assertTrue(fracao >= 0.25 && fracao <= 0.35, "metrópoles com pátio: " + fracao);
-		assertEquals(fracao, porMetropole, 1e-12, "mais de um pátio numa metrópole");
+		assertEquals(comPatio, patios, "os pátios que a rede entrega e as metrópoles com pátio");
 		assertTrue(porMetropole <= 0.35, "pátios por metrópole: " + porMetropole);
 		double kmPor100 = 100 * (km + kmPatio + kmRamal) / area;
 		assertTrue(kmPor100 >= 2 && kmPor100 <= 6, "km de trilho por 100 km²: " + kmPor100);

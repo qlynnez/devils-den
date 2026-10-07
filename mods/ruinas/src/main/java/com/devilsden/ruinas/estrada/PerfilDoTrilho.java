@@ -28,7 +28,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * O CÁLCULO (proposta do agente):
  * 1. o NATURAL: o chão cru (mais 1) a cada PASSO = 32 blocos, com o espelho nas pontas (como o Greide), a mediana das
  *    7 em volta (±96) e a média com peso no meio em ±4 estações (±128);
- * 2. as PONTAS: a linha fica presa no H do pátio de cada ponta; o ramal, na altura da linha mãe na agulha e 16 blocos
+ * 2. as PONTAS: a linha fica plana no H do pátio nos Ferrovias.PONTA_PLANA = 16 blocos de cada ponta (na chave, os
+ *    dormentes dela ainda tocam os do tronco); o ramal, na altura da linha mãe na agulha e 16 blocos
  *    depois (ele segue a mãe enquanto os dormentes se tocam), e plano na plataforma (o H dela, a mediana de 9 medidas);
  * 3. os CRUZAMENTOS com as rodovias (só geometria: as polilinhas, em caixas de 32 pontos), e o tipo de cada um, pela
  *    regra da cancela (critica 2.4), com Δ = natural − topo do asfalto:
@@ -250,11 +251,12 @@ public final class PerfilDoTrilho {
 				somas.add(new double[] {SEGUE_A_MAE, SEGUE_A_MAE, hA16, 64});
 			}
 		} else {
+			// a linha: plana em H nos primeiros PONTA_PLANA blocos (na chave, os dormentes dela ainda tocam os do tronco)
 			hA = t.alturaA();
-			aceitas.add(new Restricao(0, 0, hA, hA));
-			somas.add(new double[] {0, 0, hA, ponta});
+			aceitas.add(new Restricao(0, Ferrovias.PONTA_PLANA, hA, hA));
+			somas.add(new double[] {0, Ferrovias.PONTA_PLANA, hA, ponta});
 		}
-		double fimB = ramal ? Math.max(SEGUE_A_MAE + 1, comprimento - Ferrovias.PLATAFORMA) : comprimento;
+		double fimB = ramal ? Math.max(SEGUE_A_MAE + 1, comprimento - Ferrovias.PLATAFORMA) : comprimento - Ferrovias.PONTA_PLANA;
 		double hB = alcancavel(t.alturaB(), fimB, comprimento, aceitas, sub);
 		aceitas.add(new Restricao(fimB, comprimento, hB, hB));
 		somas.add(new double[] {fimB, comprimento, hB, ponta});

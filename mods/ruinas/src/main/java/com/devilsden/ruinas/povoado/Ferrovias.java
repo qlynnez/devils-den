@@ -42,7 +42,8 @@ import com.devilsden.ruinas.povoado.Roteador.Obstaculo;
  *    perto da garganta, a ENTRE_CHAVES uma da outra (as do mesmo lado correm paralelas a 90 blocos). A linha não divide
  *    trilho com outra: começa um passo antes da chave, em cima do tronco (o passo reto dá a dobra na coluna da chave), e
  *    na coluna disputada ganha do tronco (LINHA > PATIO): quem perde as colunas da agulha é o tronco que segue. A altura
- *    na chave é H dos dois lados. Com uma ligação só, não há tronco: a linha sai reta da garganta.
+ *    na chave é H dos dois lados: o tronco é plano, e a linha fica plana em H nos PONTA_PLANA blocos de cada ponta,
+ *    enquanto os dormentes dela tocam os dele. Com uma ligação só, não há tronco: a linha sai reta da garganta.
  * 4. A LINHA: da chave de uma ponta até a da outra, pelo Roteador (A* octilinear na grade de 128, desviando de vilas,
  *    metrópoles, pátios e vulcões, com custo perto das rodovias) e o arco em cordas. Não existe se o pátio de uma ponta
  *    não coube, se a ligação ficou sem chave (mais de CHAVES_POR_LADO de um lado), se a rota não sai, ou se algum ponto
@@ -54,7 +55,8 @@ import com.devilsden.ruinas.povoado.Roteador.Obstaculo;
  *    estação do M4A1b). O ramal que cruzaria outro de semente menor não existe. A vila mais perto que raio + 400 fica
  *    "ao lado" (aoLado, um dado para as estações do M4A1b).
  * 6. As TRAVAS do traçado: a linha mais de 1,5 vez a reta entre as gargantas (o ramal, 2 vezes a reta da agulha à
- *    porta) não existe.
+ *    porta) não existe. A busca dos nós (e dos pátios planejados) de cada rota cobre o desvio dela mais
+ *    ALCANCE_DO_PATIO: nenhum pátio que a rota alcança fica fora do obstáculo e da trava.
  *
  * LOCALIDADE (a ordem dos chunks não muda nada), refeita para LIGACAO_MAXIMA = 16.384:
  * - o centro de uma metrópole fica a pelo menos MARGEM_METROPOLE = 380 + 6.144/16 = 764 da borda do seu quadrado
@@ -180,6 +182,14 @@ public final class Ferrovias {
 	/** A subida máxima do trilho (o PerfilDoTrilho; a linha cujas pontas não cabem nela não existe). */
 	public static final double SUBIDA_LINHA = 1.0 / 40;
 	public static final double SUBIDA_RAMAL = 1.0 / 30;
+	/**
+	 * A linha fica plana em H nos primeiros e nos últimos PONTA_PLANA blocos (o PerfilDoTrilho; ⛑ 07/10/2026, a revisão):
+	 * na chave de lado ela sai do tronco pela corda de 14°, e os dormentes dela só se separam dos do tronco com ~11 blocos
+	 * (como os do ramal na agulha, PerfilDoTrilho.SEGUE_A_MAE). Presa em H só no ponto da ponta, ela já subia ou descia a
+	 * 1 em 40 em cima do tronco: na malha de teste do PerfilDoTrilhoTest, 35 de 84 pontas ficavam 2 ou 4 px fora de H, um
+	 * degrau na junção. Na saída reta (pela ponta do tronco ou pela garganta), é só o pátio seguindo plano mais 16 blocos.
+	 */
+	public static final double PONTA_PLANA = 16;
 
 	// ------------------------------------------------------------------ o ramal
 	static final double CHANCE_RAMAL = 0.3;
@@ -210,6 +220,8 @@ public final class Ferrovias {
 	static final double RAIO_RAMAL_ATE = 300;
 	/** Nenhum ponto do ramal a mais disto da vila dele (a trava que segura a localidade). */
 	static final double RAMAL_ALCANCE = 4000;
+	/** Nenhum nó da rota do ramal a mais disto do segmento entre o fim da curva da agulha e a porta da vila. */
+	static final double DESVIO_DO_RAMAL = 1500;
 	/** A plataforma fica a pelo menos isto (mais a meia largura) das rodovias; nos últimos FIM_DO_RAMAL, só cruzamento a 45° ou mais. */
 	static final double PLATAFORMA_LONGE_DA_RODOVIA = 16;
 	static final double FIM_DO_RAMAL = 400;
@@ -222,6 +234,15 @@ public final class Ferrovias {
 	static final double ALCANCE_DO_PAR = DESVIO_MAXIMO + 520 + PORTA + PATIO + TRONCO_MAXIMO + 32;
 	/** Um ponto perto de uma linha fica a até isto de uma das pontas. */
 	static final double ALCANCE_DA_LINHA = LIGACAO_MAXIMA / 2 + ALCANCE_DO_PAR;
+	/**
+	 * A busca dos nós de uma rota (e com eles os pátios planejados, que viram obstáculo e trava) cobre o desvio dela mais
+	 * isto (⛑ 07/10/2026, a revisão): o pátio planejado de uma metrópole fica a até 520 (o raio maior) + PORTA + PATIO +
+	 * TRONCO_MAXIMO do centro dela; a trava do tronco pega a 2·MEIA_LARGURA + 4 do eixo, e o obstáculo dele tem mais
+	 * FOLGA_PATIO e a folga do nó (0,75·GRADE_LINHA). Com a margem de antes (o desvio mais 700 na linha, só o desvio no
+	 * ramal, e os 600 do nosEm), o tronco de uma metrópole a até 47 blocos da borda da busca (747 no ramal) ficava fora da
+	 * trava, e a linha que o cruzasse não ganharia passagem (o PerfilDoTrilho ignora o PATIO).
+	 */
+	static final double ALCANCE_DO_PATIO = 520 + PORTA + PATIO + TRONCO_MAXIMO + 2 * MEIA_LARGURA + 4 + FOLGA_PATIO + 0.75 * Roteador.GRADE_LINHA;
 
 	// ------------------------------------------------------------------ os sorteios (plano §3.1)
 	static final long SAL_TREM = 0x7E3AF3C0D1A50001L;
@@ -944,7 +965,8 @@ public final class Ferrovias {
 		int[] a = cp.ponta();
 		int[] b = cq.ponta();
 		double distancia = Math.hypot(b[0] - a[0], b[1] - a[1]);
-		if (Math.abs(pp.patio().H() - pq.patio().H()) > 0.9 * SUBIDA_LINHA * distancia) {
+		// a diferença dos H cabe na subida, fora das duas pontas planas
+		if (Math.abs(pp.patio().H() - pq.patio().H()) > 0.9 * SUBIDA_LINHA * (distancia - 2 * PONTA_PLANA)) {
 			return null;
 		}
 		double margem = DESVIO_MAXIMO + 700;
@@ -952,7 +974,7 @@ public final class Ferrovias {
 		int z0 = (int) Math.floor(Math.min(a[1], b[1]) - margem);
 		int x1 = (int) Math.ceil(Math.max(a[0], b[0]) + margem);
 		int z1 = (int) Math.ceil(Math.max(a[1], b[1]) + margem);
-		List<Povoado> nos = this.nosEm(x0, z0, x1, z1);
+		List<Povoado> nos = this.nosEntre(a[0], a[1], b[0], b[1], DESVIO_MAXIMO + ALCANCE_DO_PATIO);
 		List<Patio> patios = this.patiosPlanejados(nos);
 		List<Obstaculo> obstaculos = new ArrayList<>();
 		for (Povoado no : nos) {
@@ -1084,6 +1106,12 @@ public final class Ferrovias {
 			}
 		}
 		return saida;
+	}
+
+	/** Os nós de nosEm no retângulo entre os blocos (ax, az) e (bx, bz), alargado de 'margem'. */
+	private List<Povoado> nosEntre(int ax, int az, int bx, int bz, double margem) {
+		return this.nosEm((int) Math.floor(Math.min(ax, bx) - margem), (int) Math.floor(Math.min(az, bz) - margem),
+				(int) Math.ceil(Math.max(ax, bx) + margem), (int) Math.ceil(Math.max(az, bz) + margem));
 	}
 
 	/**
@@ -1256,12 +1284,13 @@ public final class Ferrovias {
 		}
 		int[] pv = porta(v, c, v.raio() + PORTA);
 		int chega = (c + 4) & 7;
-		double margem = 1500;
+		double margem = DESVIO_DO_RAMAL;
 		int x0 = (int) Math.floor(Math.min(ax, pv[0]) - margem);
 		int z0 = (int) Math.floor(Math.min(az, pv[1]) - margem);
 		int x1 = (int) Math.ceil(Math.max(ax, pv[0]) + margem);
 		int z1 = (int) Math.ceil(Math.max(az, pv[1]) + margem);
-		List<Povoado> nos = this.nosEm(x0, z0, x1, z1);
+		// os nós: a rota sai do fim da curva da agulha (a menos de RAIO_AGULHA dela) e a porta desliza até 32
+		List<Povoado> nos = this.nosEntre(ax, az, pv[0], pv[1], DESVIO_DO_RAMAL + RAIO_AGULHA + ALCANCE_DO_PATIO);
 		List<Patio> patios = this.patiosPlanejados(nos);
 		List<Obstaculo> obstaculos = new ArrayList<>();
 		for (Povoado no : nos) {
@@ -1276,7 +1305,7 @@ public final class Ferrovias {
 		}
 		List<Trecho> rodovias = this.povoados.trechosPerto(x0, z0, x1, z1, PERTO_DA_RODOVIA);
 		Roteador.Pedido pedido = new Roteador.Pedido(v1x, v1z, kr, pv[0], pv[1], chega, PLATAFORMA + 2 * Roteador.GRADE_RAMAL, Roteador.GRADE_RAMAL,
-				v1x + 0.5, v1z + 0.5, pv[0] + 0.5, pv[1] + 0.5, 1500, obstaculos, penalidade(rodovias),
+				v1x + 0.5, v1z + 0.5, pv[0] + 0.5, pv[1] + 0.5, DESVIO_DO_RAMAL, obstaculos, penalidade(rodovias),
 				Roteador.CURVA * (0.9 + 0.2 * this.povoados.dado(sr, 0, C_CURVA_RAMAL)), DESLIZE_DA_PORTA);
 		List<int[]> rota = Roteador.rota(pedido);
 		if (rota == null) {
