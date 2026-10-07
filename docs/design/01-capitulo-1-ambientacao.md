@@ -397,6 +397,9 @@ Outros pedidos:
 
 "Com essas respostas, podemos avançar."
 
+Depois, no mesmo dia, o agente contou que a maioria dos postes de luz das ruas nunca aparecia (um defeito: o poste
+não nascia em cima da laje da calçada) e perguntou se consertava. O dono: "Pode consertar os postes".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
