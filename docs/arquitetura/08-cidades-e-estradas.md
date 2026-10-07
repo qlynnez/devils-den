@@ -380,7 +380,29 @@ Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
   quintal é o do bioma; o asfalto do estacionamento e do posto, o da pista do bioma;
 - **fora dos lotes**, em volta de cada explosão (até 1,7 raio), entulho espalhado no chão firme.
 As plantas de um chunk são as das vilas e das ruínas perto, desde o M3c2 as das rodovias que passam
-a até uns 50 blocos (os postos) e, desde o M3c3, as das metrópoles.
+a até uns 50 blocos (os postos) e, desde o M3c3, as das metrópoles. Desde o M4A1b, também as do terminal de carga e das
+estações (PlantaDoTerminal, PlantaDaEstacao, [[10-a-ferrovia]]); as pilhas de contêineres do terminal são escritas logo depois
+dos lotes, em cima do piso do pátio de carga, bloco a bloco (o bloco `conteiner`), parando no primeiro bloco que não cabe (o
+entulho do desabar ela troca). O relógio parado da estação ganha a hora pela semente do prédio.
+
+### Os prédios da ferrovia (PrediosDaFerrovia; M4A1b)
+Cinco tipos no fim do `Predio.Tipo` (desde 07/10/2026; o metrô e o aeroporto também acrescentam no fim), desenhados de frente
+para o norte (a rua de carga ou a vila; o fundo é o trilho) e estragados pelo Arquiteto como os outros (o alto, as explosões,
+os buracos, o desabar). Proposta do agente; os pedidos do dono e os números estão em [[10-a-ferrovia]]:
+
+| tipo | o que é | loot; guardados |
+|---|---|---|
+| ARMAZEM | o pátio de manobra na frente (o asfalto rachado, as vagas dos caminhões de 3 em 3, de 12 ou 13 de fundo), o corpo de tijolo ou de concreto (às vezes a chapa ondulada em cima, os pilares, as janelas altas), as treliças, o telhado de chapa reto, de duas águas (telha) ou em dente de serra, as portas de aço na frente e no fundo, o CAIS no fundo (o deque de concreto de 3 com a laje: o topo a 1,5 do piso), o beiral sobre o cais (70%), o mezanino (30%), o vão desabado com o entulho (35% dos de estado abaixo de 0,75) e o telheiro (15%: a cobertura sobre os pilares, sem paredes) | galpao; 3 a 7 |
+| PATIO_DE_CARGA | o asfalto rachado com as faixas de concreto, os montes de sucata (o entulho, a chapa, a viga), os tambores e os pneus, o cais (60%) ou a rampa no fundo, as vagas de caminhão (40%), a guarita (25%), o poste; em 45%, as pilhas de contêineres (blocos, a Construcao; o desenho deixa o lugar livre e os corredores de 6 entre os blocos de duas fileiras) | galpao; 0 ou 1 |
+| PORTICO | o pátio de contêineres grande (sempre com as pilhas, até 4 de altura) com o pórtico: dois quadros de vigas (as pernas na frente e no fundo, a viga atravessada de 12 a 16 de altura), as vigas ao longo, o carrinho de chapa e a corrente (a do jogo) pendurada acima das pilhas; às vezes uma perna caída (o alto preso nas vigas, o resto no chão) | nenhum |
+| ESTACAO | o largo de calçada na frente (os bancos, o poste), o prédio de tijolo, reboco ou madeira, de 1 andar (ou 2), o telhado de duas águas (60%) ou a laje com a mureta, a porta larga na frente e a do fundo, a bilheteria (a parede com a grade), os bancos da sala de espera, a marquise no fundo em pilares de viga (80%), o relógio parado (na fachada 50%, sob a marquise 30%), o letreiro com a locomotiva (60%) e a caixa d'água em pernas de viga (25%) | escritorio; 1 a 3 |
+| PLATAFORMA | o deque de concreto (as falhas mostram o chão), a borda amarela junto do trilho (70%), 1 ou 2 abrigos (os postes no fundo, o telhado de chapa ou de telha, os bancos; às vezes caído pela metade), os postes, o tambor de lixo e o letreiro da estação num poste da ponta (60%) | nenhum |
+
+As peças novas (`Peca`, no fim): LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO e RELOGIO. O que os carros e os trens leem do
+desenho (o cais, o pátio de manobra, as pilhas, os corredores) sai das contas do `PrediosDaFerrovia` com sorteios próprios
+(`planoDoArmazem`, `pilhas`), nunca da sequência do desenho; `noMundo` leva a coluna do desenho para o mundo, com o mesmo giro
+do `Volume.girado`. O PlantaDoTerminalTest confere 1.000 desenhos (nenhuma peça solta, o cais, as pernas, o relógio e o
+letreiro em parte das estações, o lugar das pilhas livre).
 
 ### O loot (Arquiteto.guardar, Construcao.encher, lab/gera_loot.py; M3d)
 O pedido do dono (04/10/2026): "baús com itens comuns do jogo por tipo de prédio, trocados pelos itens

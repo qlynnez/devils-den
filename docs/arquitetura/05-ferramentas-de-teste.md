@@ -290,6 +290,16 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     arrancados e, pelo plano de cada chunk do quadrado (PlanoDaFerrovia), as colunas que a construção põe (por obra,
     por faixa, os donos por estado, as colunas na rodovia), os trilhos soltos e as sinalizações; e o custo (as medidas
     do chão antes e depois, e o tempo). Os números da rodada 3 saem daqui.
+- O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
+  - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
+    dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a
+    plataforma da parada ao lado). A VISTA é em volta da frente do lote: ao_longo (a câmera na frente dele, olhando a
+    fachada), contra, lado, outro_lado, diagonal e cima;
+  - `/dd ferrovia carga RAIO NOME`: a contagem por lugar a até RAIO blocos (até 16.384), pela conta (sem gerar terreno), em
+    `saida/NOME/ferrovia_carga.json`: para cada metrópole com terminal, o rumo do pátio, os lados, a cota, os galpões, os
+    trens e os maquinários (a regra do dono), o pórtico, os lotes por tipo, as pilhas e os contêineres, as docas, as vias
+    livres, as ruas e se a rua da cidade chega; para cada estação, o tipo, os lotes, as ruas e a altura; os totais (trens
+    e maquinários por galpão, estações por tipo) e o custo.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

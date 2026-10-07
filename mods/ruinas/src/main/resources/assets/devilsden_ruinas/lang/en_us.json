@@ -82,5 +82,9 @@
   "block.devilsden_ruinas.laje_de_passagem": "Level Crossing Panel Slab",
   "block.devilsden_ruinas.para_choque": "Buffer Stop",
   "block.devilsden_ruinas.trilho_solto": "Loose Rail",
-  "block.devilsden_ruinas.trelica": "Steel Truss Panel"
+  "block.devilsden_ruinas.trelica": "Steel Truss Panel",
+  "block.devilsden_ruinas.laje_de_concreto": "Concrete Slab",
+  "block.devilsden_ruinas.conteiner": "Shipping Container",
+  "block.devilsden_ruinas.letreiro_estacao": "Station Sign",
+  "block.devilsden_ruinas.relogio": "Stopped Clock"
 }

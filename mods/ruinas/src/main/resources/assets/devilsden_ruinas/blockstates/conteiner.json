@@ -1,0 +1,274 @@
+{
+  "variants": {
+    "cor=azul,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_azul_lado"
+    },
+    "cor=azul,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_azul_lado",
+      "y": 90
+    },
+    "cor=azul,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_azul_lado",
+      "y": 180
+    },
+    "cor=azul,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_azul_lado",
+      "y": 270
+    },
+    "cor=azul,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_porta"
+    },
+    "cor=azul,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_porta",
+      "y": 90
+    },
+    "cor=azul,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_porta",
+      "y": 180
+    },
+    "cor=azul,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_porta",
+      "y": 270
+    },
+    "cor=azul,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_aberta"
+    },
+    "cor=azul,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_aberta",
+      "y": 90
+    },
+    "cor=azul,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_aberta",
+      "y": 180
+    },
+    "cor=azul,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_azul_aberta",
+      "y": 270
+    },
+    "cor=vermelho,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_lado"
+    },
+    "cor=vermelho,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_lado",
+      "y": 90
+    },
+    "cor=vermelho,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_lado",
+      "y": 180
+    },
+    "cor=vermelho,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_lado",
+      "y": 270
+    },
+    "cor=vermelho,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_porta"
+    },
+    "cor=vermelho,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_porta",
+      "y": 90
+    },
+    "cor=vermelho,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_porta",
+      "y": 180
+    },
+    "cor=vermelho,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_porta",
+      "y": 270
+    },
+    "cor=vermelho,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_aberta"
+    },
+    "cor=vermelho,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_aberta",
+      "y": 90
+    },
+    "cor=vermelho,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_aberta",
+      "y": 180
+    },
+    "cor=vermelho,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_vermelho_aberta",
+      "y": 270
+    },
+    "cor=verde,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_verde_lado"
+    },
+    "cor=verde,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_verde_lado",
+      "y": 90
+    },
+    "cor=verde,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_verde_lado",
+      "y": 180
+    },
+    "cor=verde,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_verde_lado",
+      "y": 270
+    },
+    "cor=verde,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_porta"
+    },
+    "cor=verde,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_porta",
+      "y": 90
+    },
+    "cor=verde,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_porta",
+      "y": 180
+    },
+    "cor=verde,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_porta",
+      "y": 270
+    },
+    "cor=verde,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_aberta"
+    },
+    "cor=verde,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_aberta",
+      "y": 90
+    },
+    "cor=verde,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_aberta",
+      "y": 180
+    },
+    "cor=verde,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_verde_aberta",
+      "y": 270
+    },
+    "cor=laranja,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_lado"
+    },
+    "cor=laranja,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_lado",
+      "y": 90
+    },
+    "cor=laranja,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_lado",
+      "y": 180
+    },
+    "cor=laranja,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_lado",
+      "y": 270
+    },
+    "cor=laranja,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_porta"
+    },
+    "cor=laranja,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_porta",
+      "y": 90
+    },
+    "cor=laranja,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_porta",
+      "y": 180
+    },
+    "cor=laranja,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_porta",
+      "y": 270
+    },
+    "cor=laranja,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_aberta"
+    },
+    "cor=laranja,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_aberta",
+      "y": 90
+    },
+    "cor=laranja,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_aberta",
+      "y": 180
+    },
+    "cor=laranja,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_laranja_aberta",
+      "y": 270
+    },
+    "cor=cinza,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_lado"
+    },
+    "cor=cinza,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_lado",
+      "y": 90
+    },
+    "cor=cinza,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_lado",
+      "y": 180
+    },
+    "cor=cinza,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_lado",
+      "y": 270
+    },
+    "cor=cinza,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_porta"
+    },
+    "cor=cinza,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_porta",
+      "y": 90
+    },
+    "cor=cinza,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_porta",
+      "y": 180
+    },
+    "cor=cinza,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_porta",
+      "y": 270
+    },
+    "cor=cinza,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_aberta"
+    },
+    "cor=cinza,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_aberta",
+      "y": 90
+    },
+    "cor=cinza,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_aberta",
+      "y": 180
+    },
+    "cor=cinza,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_cinza_aberta",
+      "y": 270
+    },
+    "cor=marrom,facing=north,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_lado"
+    },
+    "cor=marrom,facing=east,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_lado",
+      "y": 90
+    },
+    "cor=marrom,facing=south,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_lado",
+      "y": 180
+    },
+    "cor=marrom,facing=west,parte=lado": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_lado",
+      "y": 270
+    },
+    "cor=marrom,facing=north,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_porta"
+    },
+    "cor=marrom,facing=east,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_porta",
+      "y": 90
+    },
+    "cor=marrom,facing=south,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_porta",
+      "y": 180
+    },
+    "cor=marrom,facing=west,parte=porta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_porta",
+      "y": 270
+    },
+    "cor=marrom,facing=north,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_aberta"
+    },
+    "cor=marrom,facing=east,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_aberta",
+      "y": 90
+    },
+    "cor=marrom,facing=south,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_aberta",
+      "y": 180
+    },
+    "cor=marrom,facing=west,parte=aberta": {
+      "model": "devilsden_ruinas:block/conteiner_marrom_aberta",
+      "y": 270
+    }
+  }
+}

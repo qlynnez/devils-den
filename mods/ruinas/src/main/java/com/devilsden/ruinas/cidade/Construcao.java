@@ -6,6 +6,8 @@ import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.Conteiner;
+import com.devilsden.ruinas.bloco.Relogio;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
@@ -101,6 +103,14 @@ public final class Construcao {
 						coluna(level, pos, x, z, p, v, m);
 						fez = true;
 					}
+				}
+			}
+		}
+		// as pilhas de contêineres dos pátios de carga do terminal (M4A1b): blocos em cima do piso do lote
+		for (Planta planta : plantas) {
+			if (planta instanceof PlantaDoTerminal terminal) {
+				for (PlantaDoTerminal.Pilha pilha : terminal.pilhas()) {
+					fez |= conteineres(level, pos, x0, z0, pilha);
 				}
 			}
 		}
@@ -200,7 +210,12 @@ public final class Construcao {
 			if (peca == Peca.ASFALTO && asfalto == null) {
 				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 			}
-			level.setBlock(pos.set(x, piso + ly, z), bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto), 2);
+			BlockState estado = bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto);
+			if (peca == Peca.RELOGIO) {
+				// o relógio parado: a hora pela semente do prédio (M4A1b)
+				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
+			}
+			level.setBlock(pos.set(x, piso + ly, z), estado, 2);
 			if (peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO) {
 				encher(level, pos, p);
 			}
@@ -310,6 +325,10 @@ public final class Construcao {
 				case 3 -> Direction.WEST;
 				default -> Direction.NORTH;
 			});
+			case LAJE_DE_CONCRETO -> BlocosRuinas.LAJE_DE_CONCRETO.defaultBlockState();
+			case CORRENTE -> Blocks.CHAIN.defaultBlockState();
+			case LETREIRO_ESTACAO -> virado(BlocosRuinas.LETREIRO_ESTACAO, rumo);
+			case RELOGIO -> virado(BlocosRuinas.RELOGIO, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}
@@ -339,6 +358,49 @@ public final class Construcao {
 	/** A escada que sobe para o lado 'para' (o degrau alto fica desse lado). */
 	private static BlockState escada(Block bloco, Direction para) {
 		return bloco.defaultBlockState().setValue(StairBlock.FACING, para);
+	}
+
+	/**
+	 * Uma pilha de contêineres (M4A1b) nas colunas do chunk: cada contêiner de 2 de altura, de baixo para cima; a ponta da
+	 * porta (fechada ou aberta) do lado 'portas', o resto a chapa ondulada. Para no primeiro bloco que não cabe (nada voando).
+	 */
+	private static boolean conteineres(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, PlantaDoTerminal.Pilha pilha) {
+		if (pilha.x1() < x0 || pilha.x0() > x0 + 15 || pilha.z1() < z0 || pilha.z0() > z0 + 15) {
+			return false;
+		}
+		Direction porta = switch (pilha.portas() & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+		boolean fez = false;
+		for (int x = Math.max(x0, pilha.x0()); x <= Math.min(x0 + 15, pilha.x1()); x++) {
+			for (int z = Math.max(z0, pilha.z0()); z <= Math.min(z0 + 15, pilha.z1()); z++) {
+				boolean naPonta = switch (porta) {
+					case EAST -> x == pilha.x1();
+					case WEST -> x == pilha.x0();
+					case SOUTH -> z == pilha.z1();
+					default -> z == pilha.z0();
+				};
+				coluna:
+				for (int k = 0; k < pilha.cores().length; k++) {
+					Conteiner.Parte parte = !naPonta ? Conteiner.Parte.LADO : pilha.abertas()[k] ? Conteiner.Parte.ABERTA : Conteiner.Parte.PORTA;
+					BlockState estado = BlocosRuinas.CONTEINER.defaultBlockState().setValue(Conteiner.FACING, porta)
+							.setValue(Conteiner.COR, Conteiner.Cor.values()[pilha.cores()[k] % Conteiner.Cor.values().length]).setValue(Conteiner.PARTE, parte);
+					for (int dy = 0; dy < 2; dy++) {
+						pos.set(x, pilha.base() + 2 * k + dy, z);
+						BlockState atual = level.getBlockState(pos);
+						if (!atual.canBeReplaced() && !atual.is(BlocosRuinas.ENTULHO) && !atual.is(BlocosRuinas.LAJE_DE_ENTULHO)) {
+							break coluna;
+						}
+						level.setBlock(pos, estado, 2);
+						fez = true;
+					}
+				}
+			}
+		}
+		return fez;
 	}
 
 	/** O entulho que a explosão espalhou no chão em volta, fora dos lotes: mais perto, mais. */

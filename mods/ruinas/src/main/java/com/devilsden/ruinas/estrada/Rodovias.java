@@ -6,6 +6,7 @@ import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,17 +15,21 @@ import java.util.concurrent.atomic.AtomicLong;
 import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.PlantaDaEstacao;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDoTerminal;
 import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.povoado.Estacoes;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.povoado.SalDosPovoados;
+import com.devilsden.ruinas.povoado.Terminais;
 import com.devilsden.terra.vulcao.SalDosVulcoes;
 import com.devilsden.terra.vulcao.Vulcoes;
 
@@ -77,6 +82,13 @@ public final class Rodovias {
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaMetropole> metropoles = new ConcurrentHashMap<>();
+	/**
+	 * O terminal de carga e as estações (M4A1b, nível 2), pela semente da metrópole e da vila, e a rua da cidade até o terminal
+	 * (E→J). "get, calcular fora, putIfAbsent": a planta fixa as alturas dos nós antes de qualquer rua sair dela.
+	 */
+	private final Map<Long, Optional<PlantaDoTerminal>> terminais = new ConcurrentHashMap<>();
+	private final Map<Long, Optional<Trecho>> acessosDosTerminais = new ConcurrentHashMap<>();
+	private final Map<Long, Optional<PlantaDaEstacao>> estacoes = new ConcurrentHashMap<>();
 	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
 	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
 	private static final int VOLUMES = 4000;
@@ -124,7 +136,20 @@ public final class Rodovias {
 		this.desgaste = new Desgaste(povoados);
 		this.ferrovias = new Ferrovias(povoados, (x, z) -> this.greide.chaoEm(x, z), vulcoes);
 		this.perfilDoTrilho = new PerfilDoTrilho(this.greide, povoados, this.ferrovias);
-		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, this.ferrovias::trilhosPerto, this.perfilDoTrilho);
+		// a fonte dos trilhos das plantas de fora das cidades (o corredor) responde também pelas reservas do M4A1b (Terminais)
+		Ferrovias f = this.ferrovias;
+		PerfilDoTrilho.FonteDeTrilhos trilhos = new PerfilDoTrilho.FonteDeTrilhos() {
+			@Override
+			public List<Ferrovias.Trilho> perto(int x0, int z0, int x1, int z1, double folga) {
+				return f.trilhosPerto(x0, z0, x1, z1, folga);
+			}
+
+			@Override
+			public boolean reservado(int x0, int z0, int x1, int z1, double folga) {
+				return f.reservado(x0, z0, x1, z1, folga);
+			}
+		};
+		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, trilhos, this.perfilDoTrilho);
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -215,7 +240,109 @@ public final class Rodovias {
 				}
 			}
 		}
+		// as ruas do terminal de carga e das estações (M4A1b): só das plantas, com os nós já fixados
+		for (PlantaDoTerminal t : this.terminaisPerto(x0, z0, x1, z1, ALCANCE + 16)) {
+			for (Trecho rua : t.ruas()) {
+				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(rua);
+				}
+			}
+			int[] a = t.terminal().retangulo(-Ferrovias.PORTA, Terminais.RUA_DA_TESTA, -6, 6);
+			if (a[2] + ALCANCE >= x0 && a[0] - ALCANCE <= x1 && a[3] + ALCANCE >= z0 && a[1] - ALCANCE <= z1) {
+				Trecho acesso = this.acessoDoTerminal(t.terminal().metropole());
+				if (acesso != null && Povoados.indicesPerto(acesso, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(acesso);
+				}
+			}
+		}
+		for (PlantaDaEstacao e : this.estacoesPerto(x0, z0, x1, z1, ALCANCE + 16)) {
+			for (Trecho rua : e.ruas()) {
+				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(rua);
+				}
+			}
+		}
 		return perto;
+	}
+
+	// ================================================================ o terminal de carga e as estações (M4A1b)
+	/** A planta do terminal de carga de m (nível 2), feita uma vez e guardada; null sem terminal (Ferrovias.terminal). */
+	public PlantaDoTerminal plantaDoTerminal(Povoado m) {
+		Optional<PlantaDoTerminal> guardada = this.terminais.get(m.semente());
+		if (guardada != null) {
+			return guardada.orElse(null);
+		}
+		Terminais.Terminal t = this.ferrovias.terminal(m);
+		PlantaDoTerminal p = t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide);
+		Optional<PlantaDoTerminal> antes = this.terminais.putIfAbsent(m.semente(), Optional.ofNullable(p));
+		return antes != null ? antes.orElse(null) : p;
+	}
+
+	/**
+	 * A rua da cidade até o terminal (E→J): da ponta da avenida da cruz (E, na altura da planta da metrópole) até J (H − 1), se
+	 * a subida cabe (1 em 3 nos 24 blocos); senão, null (o terminal fica atrás do barranco). Pede a planta da metrópole.
+	 */
+	public Trecho acessoDoTerminal(Povoado m) {
+		Optional<Trecho> guardado = this.acessosDosTerminais.get(m.semente());
+		if (guardado != null) {
+			return guardado.orElse(null);
+		}
+		Trecho acesso = null;
+		PlantaDoTerminal t = this.plantaDoTerminal(m);
+		if (t != null && t.noJ() != null) {
+			int[] e = t.terminal().pontaDaCruz();
+			Povoado noE = this.plantaDaMetropole(m).esquina(e[0], e[1]);
+			double subida = (Ferrovias.PORTA + Terminais.RUA_DA_TESTA) * Greide.INCLINACAO_MAXIMA;
+			if (noE != null && Math.abs(this.greide.alturaDoNo(noE) - this.greide.alturaDoNo(t.noJ())) <= subida) {
+				acesso = Povoados.rua(noE, t.noJ());
+			}
+		}
+		Optional<Trecho> antes = this.acessosDosTerminais.putIfAbsent(m.semente(), Optional.ofNullable(acesso));
+		return antes != null ? antes.orElse(null) : acesso;
+	}
+
+	/** As plantas dos terminais com alguma reserva a até 'folga' do retângulo. */
+	public List<PlantaDoTerminal> terminaisPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<PlantaDoTerminal> saida = new ArrayList<>();
+		for (Terminais.Terminal t : this.ferrovias.terminaisPerto(x0, z0, x1, z1, folga)) {
+			PlantaDoTerminal p = this.plantaDoTerminal(t.metropole());
+			if (p != null) {
+				saida.add(p);
+			}
+		}
+		return saida;
+	}
+
+	/** A planta da estação da vila (nível 2), feita uma vez e guardada; null sem estação (ou se ela não coube no chão). */
+	public PlantaDaEstacao plantaDaEstacao(Povoado vila) {
+		Optional<PlantaDaEstacao> guardada = this.estacoes.get(vila.semente());
+		if (guardada != null) {
+			return guardada.orElse(null);
+		}
+		Estacoes.Estacao e = this.ferrovias.estacoes().candidata(vila);
+		PlantaDaEstacao p = null;
+		if (e != null) {
+			int[] ponta = e.bloco(e.sE(), e.tE());
+			Povoado noE = this.planta(vila).esquina(ponta[0], ponta[1]);
+			p = PlantaDaEstacao.de(e, this.povoados, this.greide, this.perfilDoTrilho, noE);
+			if (!p.existe()) {
+				p = null;
+			}
+		}
+		Optional<PlantaDaEstacao> antes = this.estacoes.putIfAbsent(vila.semente(), Optional.ofNullable(p));
+		return antes != null ? antes.orElse(null) : p;
+	}
+
+	/** As plantas das estações com alguma reserva a até 'folga' do retângulo. */
+	public List<PlantaDaEstacao> estacoesPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<PlantaDaEstacao> saida = new ArrayList<>();
+		for (Estacoes.Estacao e : this.ferrovias.estacoes().candidatasPerto(x0, z0, x1, z1, folga)) {
+			PlantaDaEstacao p = this.plantaDaEstacao(e.vila());
+			if (p != null) {
+				saida.add(p);
+			}
+		}
+		return saida;
 	}
 
 	/**
@@ -409,6 +536,9 @@ public final class Rodovias {
 		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, 40)) {
 			perto.add(this.plantaDaMetropole(metro));
 		}
+		// o terminal de carga e as estações (M4A1b)
+		perto.addAll(this.terminaisPerto(x0, z0, x1, z1, 40));
+		perto.addAll(this.estacoesPerto(x0, z0, x1, z1, 40));
 		int folga = 34 + 40;
 		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {
 			for (int cz = Math.floorDiv(z0 - folga, Povoados.CELULA_RUINA); cz <= Math.floorDiv(z1 + folga, Povoados.CELULA_RUINA); cz++) {

@@ -14,16 +14,24 @@ import com.devilsden.ruinas.povoado.Povoados.Posicao;
 public final class CorredorDoTrilho {
 	/** A folga da pergunta à Ferrovias: a maior Trilho.folga() (22) e um pouco. */
 	static final double PERGUNTA = 24;
+	/** O lote fica a mais disto de uma reserva do terminal ou da estação (M4A1b). */
+	public static final double LONGE_DA_RESERVA = 8;
 	/** De quanto em quanto se confere o contorno do lote (bem menos que a folga). */
 	private static final double PASSO = 2;
 
 	private CorredorDoTrilho() {
 	}
 
-	/** O lote {x0, z0, x1, z1} (blocos, inclusivos) fica todo fora do corredor de todos os trilhos? Sem fonte, sempre. */
+	/**
+	 * O lote {x0, z0, x1, z1} (blocos, inclusivos) fica todo fora do corredor de todos os trilhos, e a mais de LONGE_DA_RESERVA
+	 * das reservas do M4A1b (o terminal de carga, a estação: FonteDeTrilhos.reservado)? Sem fonte, sempre.
+	 */
 	public static boolean longe(int[] lote, PerfilDoTrilho.FonteDeTrilhos fonte) {
 		if (fonte == null) {
 			return true;
+		}
+		if (fonte.reservado(lote[0], lote[1], lote[2], lote[3], LONGE_DA_RESERVA)) {
+			return false;
 		}
 		for (Trilho t : fonte.perto(lote[0], lote[1], lote[2], lote[3], PERGUNTA)) {
 			if (encosta(lote, t)) {

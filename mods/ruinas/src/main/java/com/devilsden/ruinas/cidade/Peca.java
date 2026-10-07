@@ -55,7 +55,13 @@ public enum Peca {
 	 * Os guardados com o loot: o baú (rumo: para onde a tampa abre, longe da parede), o barril em pé e
 	 * o barril caído (rumo: para onde a tampa olha). A Construcao liga a tabela de loot do tipo do prédio.
 	 */
-	BAU, BARRIL, BARRIL_DEITADO;
+	BAU, BARRIL, BARRIL_DEITADO,
+	// --------------------------------------------------------------------- a ferrovia (M4A1b)
+	/**
+	 * A laje de concreto (o deque do cais: o topo a 1,5 do piso, a altura do piso do vagão), a corrente do pórtico (a do jogo),
+	 * o letreiro da estação (a locomotiva, sem palavra; rumo: para onde olha) e o relógio parado (rumo: para onde olha).
+	 */
+	LAJE_DE_CONCRETO, CORRENTE, LETREIRO_ESTACAO, RELOGIO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

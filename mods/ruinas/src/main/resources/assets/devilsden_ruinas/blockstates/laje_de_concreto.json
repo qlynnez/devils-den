@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "devilsden_ruinas:block/laje_de_concreto"
+    },
+    "type=double": {
+      "model": "devilsden_ruinas:block/concreto"
+    },
+    "type=top": {
+      "model": "devilsden_ruinas:block/laje_de_concreto_top"
+    }
+  }
+}

@@ -38,7 +38,13 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * Os estabelecimentos grandes (M3c2): num quarteirão inteiro da vila, à beira da rodovia (o
 		 * posto) ou soltos no meio do nada (Estabelecimentos).
 		 */
-		POSTO, MERCADO, HOSPITAL, DELEGACIA, ESCOLA, SHOPPING, IGREJA, BOMBEIROS, GALPAO;
+		POSTO, MERCADO, HOSPITAL, DELEGACIA, ESCOLA, SHOPPING, IGREJA, BOMBEIROS, GALPAO,
+		/**
+		 * A ferrovia (M4A1b, PrediosDaFerrovia): o ARMAZEM do terminal de carga (o galpão com o cais no trilho), o PATIO_DE_CARGA
+		 * (o asfalto, a sucata, às vezes as pilhas de contêineres), o PORTICO (o pátio de contêineres com o pórtico de vigas; conta
+		 * como um maquinário), a ESTACAO de passageiros e a PLATAFORMA dela. ⚑ Sempre no fim do enum.
+		 */
+		ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

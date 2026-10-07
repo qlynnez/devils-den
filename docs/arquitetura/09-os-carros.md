@@ -335,6 +335,9 @@ estações), o comboio descarrilado, o contêiner na plataforma e na garra, e o 
   frente do mercado e do shopping. Cada lote tem a sua lotação, de 10% a 45% das vagas, pela semente
   do prédio (um quase vazio, outro cheio). O veículo fica no meio da vaga, ao comprido dela.
 - **Nos postos:** 35% das bombas têm um veículo do lado, na pista entre as ilhas.
+- **Na doca do terminal de carga** (M4A1b, 07/10/2026; [[10-a-ferrovia]]): as vagas pintadas do pátio de manobra do armazém e
+  do pátio de carga (`Vagas.temCarros`, o lugar `Mistura.Lugar.DOCA`): caminhões ~70% (o baú 30%, o aberto 20%, o basculante
+  12%, o tanque 8%) e picapes, vans e um ou outro carro. A lotação, a mesma das vagas.
 - O veículo só fica onde não há nada de pé no caminho, sobre o chão inteiro do lote e sem passar da
   cerca. 1% de virados; a moto no descanso ou deitada.
 

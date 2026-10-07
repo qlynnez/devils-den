@@ -32,10 +32,13 @@ public final class Vagas {
 	private Vagas() {
 	}
 
-	/** Os tipos de prédio que podem ter carros: os que têm vagas pintadas e o posto (as bombas). */
+	/**
+	 * Os tipos de prédio que podem ter carros: os que têm vagas pintadas e o posto (as bombas). Desde o M4A1b, o armazém e o
+	 * pátio de carga do terminal (as vagas dos caminhões, na DOCA da Mistura: caminhões ~70% e picapes).
+	 */
 	public static boolean temCarros(Predio.Tipo tipo) {
 		return switch (tipo) {
-			case ESTACIONAMENTO, MERCADO, SHOPPING, POSTO -> true;
+			case ESTACIONAMENTO, MERCADO, SHOPPING, POSTO, ARMAZEM, PATIO_DE_CARGA -> true;
 			default -> false;
 		};
 	}
@@ -63,7 +66,8 @@ public final class Vagas {
 		for (Lugar lugar : posto ? bombas(v, r) : vagas(v)) {
 			// os sorteios antes de conferir o lugar: a sequência não muda se este carro não couber
 			boolean ocupada = r.nextDouble() < lotacao;
-			Mistura.Lugar ondeFica = posto ? Mistura.Lugar.BOMBA : Mistura.Lugar.VAGA;
+			boolean doca = p.tipo() == Predio.Tipo.ARMAZEM || p.tipo() == Predio.Tipo.PATIO_DE_CARGA;
+			Mistura.Lugar ondeFica = posto ? Mistura.Lugar.BOMBA : doca ? Mistura.Lugar.DOCA : Mistura.Lugar.VAGA;
 			TipoDeCarro tipo = Mistura.sortear(ondeFica, r.nextDouble());
 			boolean deFrente = r.nextBoolean();
 			double folga = (r.nextDouble() - 0.5) * 0.4;

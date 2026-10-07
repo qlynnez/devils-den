@@ -72,6 +72,10 @@
     "devilsden_ruinas:laje_de_passagem",
     "devilsden_ruinas:para_choque",
     "devilsden_ruinas:trilho_solto",
-    "devilsden_ruinas:trelica"
+    "devilsden_ruinas:trelica",
+    "devilsden_ruinas:laje_de_concreto",
+    "devilsden_ruinas:conteiner",
+    "devilsden_ruinas:letreiro_estacao",
+    "devilsden_ruinas:relogio"
   ]
 }

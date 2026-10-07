@@ -51,7 +51,8 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * TIPO: patio (o meio do pátio), passagem (ou nivel: o cruzamento de nível), por_cima, por_baixo, cortada, tunel (a boca),
  * viaduto, trelica, vao_caido, boca_entulhada, ramal (a agulha), para_choque, reta (o meio de uma perna reta em x ou z),
- * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado).
+ * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado). Desde o M4A1b, também os do terminal de
+ * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia.
  * VISTA, em volta do lugar: ao_longo (de trás, ao longo da via), contra (de frente), lado, outro_lado, diagonal e cima.
  * Procura nos trilhos a até 1.500 blocos e, se não acha, a até 6.000. Como o ir_carro: o voo e o teleporte do jogador.
  */
@@ -62,6 +63,8 @@ final class IrNaFerrovia {
 
 	private static final List<String> TIPOS = List.of("patio", "passagem", "nivel", "por_cima", "por_baixo", "cortada", "tunel", "viaduto", "trelica",
 			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado");
+	/** Os lugares do M4A1b (o terminal de carga e as estações), que não são estações de um trilho: CargaNaFerrovia. */
+	private static final List<String> DO_TERMINAL = CargaNaFerrovia.TIPOS;
 
 	private IrNaFerrovia() {
 	}
@@ -78,7 +81,11 @@ final class IrNaFerrovia {
 				.then(Commands.literal("contar")
 						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 4096))
 								.then(Commands.argument("nome", StringArgumentType.word())
-										.executes(IrNaFerrovia::contar))))));
+										.executes(IrNaFerrovia::contar))))
+				.then(Commands.literal("carga")
+						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 16384))
+								.then(Commands.argument("nome", StringArgumentType.word())
+										.executes(CargaNaFerrovia::carga))))));
 	}
 
 	/** Os lugares do TIPO nos trilhos a até 'raio' de (px, pz), do mais perto ao mais longe. */
@@ -192,8 +199,12 @@ final class IrNaFerrovia {
 		String tipo = StringArgumentType.getString(ctx, "tipo");
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
 		String vista = StringArgumentType.getString(ctx, "vista");
+		if (DO_TERMINAL.contains(tipo)) {
+			return CargaNaFerrovia.ir(ctx, jogador, rodovias, tipo, indice, vista);
+		}
 		if (!TIPOS.contains(tipo)) {
-			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + tipo + " (" + String.join(", ", TIPOS) + ")"));
+			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + tipo + " (" + String.join(", ", TIPOS) + ", "
+					+ String.join(", ", DO_TERMINAL) + ")"));
 			return 0;
 		}
 		int px = jogador.getBlockX();

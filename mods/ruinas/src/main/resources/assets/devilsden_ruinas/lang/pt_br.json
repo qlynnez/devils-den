@@ -82,5 +82,9 @@
   "block.devilsden_ruinas.laje_de_passagem": "Laje de Passagem de Nível",
   "block.devilsden_ruinas.para_choque": "Para-choque de Via",
   "block.devilsden_ruinas.trilho_solto": "Trilho Solto",
-  "block.devilsden_ruinas.trelica": "Treliça de Aço"
+  "block.devilsden_ruinas.trelica": "Treliça de Aço",
+  "block.devilsden_ruinas.laje_de_concreto": "Laje de Concreto",
+  "block.devilsden_ruinas.conteiner": "Contêiner",
+  "block.devilsden_ruinas.letreiro_estacao": "Letreiro de Estação",
+  "block.devilsden_ruinas.relogio": "Relógio Parado"
 }
