@@ -42,7 +42,9 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
 - **Sem palavras:** o estilo é "sem país" (o dono, 04/10/2026), e letras viram rabisco nesse tamanho.
   A única exceção é a PARE, que leva STOP, em inglês, por decisão do dono de 07/10/2026 ("Você pode
   escrever a palavra 'stop'; isso é válido. Use o termo em inglês"): 4 letras da fonte de 3×5 cabem
-  nos 15 pixels do octógono, com o anel branco aberto nas linhas do texto.
+  nos 15 pixels do octógono, com o anel branco aberto nas linhas do texto. Números também valem (o dono
+  aprovou em 07/10/2026 os dígitos pintados nas cabeceiras da pista e nas posições do pátio do aeroporto,
+  [[metro-e-aeroportos-aprovados]]); letras, não.
 - **Em cima do desenho, nada que mude a letra:** a ferrugem, o furo ou a sujeira na letra trocam a
   palavra (STOI, UTS). Proteja os pixels do desenho e confira o pior grau.
 

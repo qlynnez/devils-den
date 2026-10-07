@@ -15,10 +15,12 @@ inteiro, "todas as estruturas devem apresentar efeitos de decadência e destrui�
 O desenho é o do estudo de 06/10/2026 (o aeroporto.md do M4A1, no scratchpad da sessão; a crítica em
 `docs/design/estudos/m4a1/critica.md`, itens 2.6, 3.2, 3.3 e 3.8), com o contrato técnico do plano
 (`docs/design/estudos/m4a1/plano-m4a1a.md`, §3: o sal próprio, a faixa de canais 1300-1399, a ordem de leitura sem volta, a
-altura do nó presa só na planta que o dono, nada de computeIfAbsent recursivo). **Tudo é proposta do agente**, com os
+altura do nó presa só na planta que o dono, nada de computeIfAbsent recursivo). **Quase tudo é proposta do agente** (o dono aprovou o corte em
+raio 492, as duas classes e os números pintados em 07/10/2026, [[metro-e-aeroportos-aprovados]]), com os
 números medidos abaixo; as decisões que o estudo deixou para o dono estão em "O que esta rodada decidiu".
 
-**O que existe hoje (07/10/2026): o aeroporto inteiro, construído no chunk, ainda sem foto.** A conta (o sítio, a planta,
+**O que existe hoje (07/10/2026): o aeroporto inteiro, construído no chunk, visto no jogo** (as fotos em
+`docs/design/fotos/m4a1d/`, mundo teste_m4i). A conta (o sítio, a planta,
 o estrago) tem os testes; o mundo (o chão, a mobília, os prédios) é do `Estrada.place`. As fotos são da rodada de
 integração (`/dd aeroporto ir` e `/dd aeroporto contar`, [[05-ferramentas-de-teste]]).
 
@@ -313,11 +315,13 @@ pavimento, as pinturas, os lotes, as ruas, o acesso, as crateras e a mobília) n
 
 As decisões que o estudo deixou para o dono ficaram com o padrão recomendado (proposta do agente, para o dono julgar
 pelas fotos):
-1. **"Só as maiores":** o corte seco em raio 492 (20,4%), e não uma chance crescendo com o raio.
-2. **Duas classes** pelo tamanho da metrópole (regional e internacional).
+1. **"Só as maiores":** o corte seco em raio 492 (20,4%), e não uma chance crescendo com o raio. **Aprovado pelo dono
+   em 07/10/2026**; o M4A2 revê os 20% junto com os aviões.
+2. **Duas classes** pelo tamanho da metrópole (regional e internacional). **Aprovado pelo dono em 07/10/2026.**
 3. **O tamanho:** a pista de 576 a 704 e de 832 a 992, com 31 e 45 de largura (~1:3 no comprimento, 1:1 na largura).
 4. **A distância:** a cerca a 160 a 560 da borda da cidade, sorteada.
 5. **Os números pintados:** os dois dígitos na cabeceira e o número de cada posição do pátio (só números, nenhuma letra).
+   **Aprovado pelo dono em 07/10/2026**: número vale, letra não.
 6. **O chão da cerca inteiro num nível só** (a alternativa, só o pavimento aplainado, ficou de fora).
 7. **O bombardeio:** a fileira de crateras na pista em 70% dos aeroportos; dunas mais no deserto.
 8. **As ruínas** que cairiam no aeroporto (o círculo + 45 na cerca + 48) não nascem.

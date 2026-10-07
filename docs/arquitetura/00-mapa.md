@@ -52,12 +52,12 @@ Comece aqui:
 - **M4 (carros abandonados) em andamento:** o M4a (os carros no mundo: nas rodovias, nas ruas, nas
   avenidas, nos estacionamentos e nos postos) feito em 06/10/2026, esperando o dono. Ver
   [[09-os-carros]].
-- **M4A1a (a ferrovia) em andamento**, com as decisões do dono de 07/10/2026: a rodada 1 da sinalização da passagem
-  de nível (os blocos, a arte, o desenho da lança em qualquer ângulo e a conta) feita em 07/10/2026, sem foto ainda.
-  Ver [[10-a-ferrovia]].
-- **M4A1c (o metrô) feito na conta, nos blocos e na construção do chunk em 07/10/2026, sem foto ainda.** Ver
+- **M4A1a (a ferrovia) feito e visto no jogo em 07/10/2026**, com as decisões do dono do mesmo dia (fotos em
+  `docs/design/fotos/m4a1a/`). Os modelos dos trens e do maquinário (a arte do M4A1b) estão no mod Carros; os
+  galpões, as estações e os trens no mundo estão em andamento. Ver [[10-a-ferrovia]].
+- **M4A1c (o metrô) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1c/`). Ver
   [[11-o-metro]].
-- **M4A1d (os aeroportos) feito na conta e no chunk em 07/10/2026, sem foto ainda:** o sítio nas maiores metrópoles, o chão,
+- **M4A1d (os aeroportos) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1d/`): o sítio nas maiores metrópoles, o chão,
   a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).

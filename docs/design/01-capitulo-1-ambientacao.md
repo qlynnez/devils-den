@@ -400,6 +400,19 @@ Outros pedidos:
 Depois, no mesmo dia, o agente contou que a maioria dos postes de luz das ruas nunca aparecia (um defeito: o poste
 não nascia em cima da laje da calçada) e perguntou se consertava. O dono: "Pode consertar os postes".
 
+## O metrô e os aeroportos vistos pelo dono (07/10/2026)
+
+O agente mandou as pranchas do M4A1c (o metrô) e do M4A1d (os aeroportos) e perguntou quatro pontos, todos
+proposta dele:
+1. o metrô só nas maiores metrópoles: as de raio 465 ou mais (~38%), de 1 a 3 linhas, uma estação a cada 2 a 3
+   quarteirões, ~9 estações por cidade;
+2. os aeroportos nas maiores metrópoles (20%), em dois tamanhos, o regional e o internacional;
+3. os números pintados na pista (os das cabeceiras, como "10" e "28") e os das posições dos aviões no pátio, sem
+   nenhuma letra;
+4. a escada do metrô num lote logo depois da calçada da avenida (a calçada tem só 2 blocos).
+
+O dono: "Todos os 4 pontos estão bons e tem a minha aprovação".
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |

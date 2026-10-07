@@ -15,7 +15,9 @@ ficarão sem." Vale também a D1 (a bitola): "Deixe o trilho com 3 blocos de lar
 metrô usa a mesma via da ferrovia ([[10-a-ferrovia]]): o bloco dono TRILHO, o LASTRO em camadas e o PARA_CHOQUE, na
 mesma bitola larga.
 
-**O que existe hoje (07/10/2026, rodada 1): a conta, os blocos, a arte e a construção no chunk, sem foto.** A metrópole de
+**O que existe hoje (07/10/2026): a conta, os blocos, a arte e a construção no chunk, visto no jogo** (as fotos em
+`docs/design/fotos/m4a1c/`, mundo teste_m4i; o dono aprovou o corte em raio 465, o tamanho da rede e a escada atrás
+da calçada em 07/10/2026, [[metro-e-aeroportos-aprovados]]). A metrópole de
 raio 465 ou mais (38% delas) tem de 1 a 3 linhas debaixo das avenidas, com as estações, as baldeações, os acessos nos lotes
 reservados e o estrago. As fotos são da rodada de integração, pelo integrador (`/dd metro ir` e `/dd metro contar`,
 [[05-ferramentas-de-teste]]). Os vagões ficam para a integração (o mod Carros, outra parte do M4A1): aqui há só o gancho
@@ -25,7 +27,7 @@ foi feita: o dono não pediu.
 Todo o "decay" do pedido ("Todas as estruturas devem apresentar efeitos de decadência e destruição"): o túnel cortado
 pelo desabamento, o monte de entulho, o afundamento que abre a pista, o trilho arrancado, os cabos levados, as luminárias
 que faltam ou pendem, o azulejo rachado, a ponta da estação que caiu, a escada entulhada e a areia nos degraus, a
-cobertura do acesso sem teto, caída ou sumida, e o totem caído. Sem luz: não há energia. Tudo é proposta do agente, com
+cobertura do acesso sem teto, caída ou sumida, e o totem caído. Sem luz: não há energia. O resto é proposta do agente, com
 os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-padrao]]: cada detalhe com chance).
 
 ## A porta: a pergunta e onde está a resposta
@@ -288,7 +290,9 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
 - **Os blocos novos** são 6: o azulejo, a aduela, a laje de concreto, a borda da plataforma, a luminária de teto e a placa;
   o estudo pedia também o TRILHO_DE_METRO (vale o da ferrovia) e o próprio para-choque (vale o da ferrovia).
 - **O D3** fica como no plano: o corte em raio 465 (as maiores). A crítica recomendava metrô em toda metrópole; o dono
-  decidiu "Apenas as maiores metrópoles".
+  decidiu "Apenas as maiores metrópoles". **Aprovado pelo dono em 07/10/2026**, junto com o tamanho da rede (1 a 3
+  linhas, uma estação a cada 2 a 3 quarteirões) e a escada num lote logo depois da calçada
+  ([[metro-e-aeroportos-aprovados]]).
 
 ## Onde quebra, e como se percebe
 
