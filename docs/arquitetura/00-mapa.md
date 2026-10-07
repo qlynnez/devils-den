@@ -20,6 +20,7 @@ Comece aqui:
 - "que metrópole tem aeroporto, onde ele fica, como são a pista, os prédios e o estrago?" → [[12-os-aeroportos]].
 - "onde ficam os galpões de carga e as estações de passageiros, e quantos trens e maquinários cada lugar tem?" → [[10-a-ferrovia]].
 - "onde ficam os trens e as máquinas, e como ficam no trilho (ou descarrilados)?" → [[09-os-carros]] e [[10-a-ferrovia]].
+- "onde ficam os trens parados do metrô, e como cabem no túnel?" → [[11-o-metro]] (o vagão: [[09-os-carros]]).
 
 | documento | responde |
 |---|---|
@@ -33,7 +34,7 @@ Comece aqui:
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
 | [[10-a-ferrovia]] | a ferrovia (M4A1a, no mod Ruínas): quem tem trem e quem liga com quem, os pátios terminais fora das metrópoles, o traçado octilinear com o arco em cordas, os ramais para as vilas, os donos das colunas, o perfil do trilho e os tipos das passagens de nível; o trilho de bitola larga em blocos (o bloco dono que desenha a via inteira, as 76 formas de reta, corda e dobra, a altura de 2 em 2 px), os modelos feitos em código, as texturas, o para-choque, a treliça e a vitrine; a sinalização da passagem de nível (o mastro com a cancela, a lança desenhada em qualquer ângulo, o sinal, a cruz e a placa de aviso); desde o M4A1b, o terminal de carga de cada metrópole com pátio (os armazéns com o cais, os pátios de carga com os contêineres, o pórtico, a proporção do dono por lugar) e as estações das vilas (a de testa e a parada ao lado); os números medidos |
-| [[11-o-metro]] | o metrô (M4A1c, no mod Ruínas): só as metrópoles de raio 465 ou mais; as linhas rasas e fundas debaixo das avenidas, o perfil (a estação plana, o túnel até 1 em 8, a funda debaixo da rasa), as estações (as plataformas, a ilha e o mezanino, a baldeação), os acessos nos lotes reservados (a escada, a cobertura, o totem com o símbolo), o estrago (o desabamento, o afundamento da pista, o trilho arrancado), os blocos novos e a arte; o plano de cada chunk e os números medidos |
+| [[11-o-metro]] | o metrô (M4A1c, no mod Ruínas): só as metrópoles de raio 465 ou mais; as linhas rasas e fundas debaixo das avenidas, o perfil (a estação plana, o túnel até 1 em 8, a funda debaixo da rasa), as estações (as plataformas, a ilha e o mezanino, a baldeação), os acessos nos lotes reservados (a escada, a cobertura, o totem com o símbolo), o estrago (o desabamento, o afundamento da pista, o trilho arrancado), os blocos novos e a arte; o plano de cada chunk e os números medidos; os trens parados (o lugar dos vagões do mod Carros e o vão) |
 | [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos |
 
 ## Estado em 06/10/2026
@@ -57,8 +58,8 @@ Comece aqui:
 - **M4A1a (a ferrovia) feito e visto no jogo em 07/10/2026**, com as decisões do dono do mesmo dia (fotos em
   `docs/design/fotos/m4a1a/`). Os modelos dos trens e do maquinário (a arte do M4A1b) estão no mod Carros; os
   galpões, as estações e os trens no mundo estão em andamento. Ver [[10-a-ferrovia]].
-- **M4A1c (o metrô) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1c/`). Ver
-  [[11-o-metro]].
+- **M4A1c (o metrô) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1c/`); os trens parados (o vagão
+  do metrô, no mod Carros) feitos na conta no mesmo dia, sem fotos. Ver [[11-o-metro]].
 - **M4A1d (os aeroportos) feito e visto no jogo em 07/10/2026** (fotos em `docs/design/fotos/m4a1d/`): o sítio nas maiores metrópoles, o chão,
   a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].

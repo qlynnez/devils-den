@@ -18,6 +18,12 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
  * ordem): a locomotiva e os vagões (Categoria.TREM, com a ficha do trilho: o passo de engate a engate, os pivôs dos truques
  * e a roda; o chão do modelo é o topo do trilho), os contêineres (CARGA), as máquinas do pátio e da via (MAQUINA) e o truque
  * solto (PECA). Nenhum deles aparece na rua (Categoria.daRua; Mistura).
+ * <p>
+ * O VAGÃO DO METRÔ (M4A1c; o dono, 06/10/2026: "alguns trens parados"), o último: o carro de passageiros de caixa reta (TREM,
+ * com a ficha do trilho), 13 x 2,875 x 3,75 m, para caber no vão do metrô (±1,45 do eixo da via, abaixo da luminária do túnel
+ * raso: docs/arquitetura/11-o-metro.md). As portas e as pontas são acessórios (a folha fechada, meio aberta ou caída de cada
+ * uma das seis portas; a cabine ou a passagem na ponta da frente): quem sorteia é o lugar (VagoesDoMetro), não a chance da
+ * ficha (a da ficha é a da prévia: as portas fechadas e a passagem).
  */
 public enum TipoDeCarro {
 	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
@@ -117,7 +123,14 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
 			.extras(new String[] {"bagageiro", "giroflex"}, new double[] {0.4, 0.7}, 0, 1)
 			.perfil(new int[][] {{-38, -36, 11}, {-36, -31, 12}, {-31, 23, 37}, {23, 24, 12}, {24, 34, 19}, {34, 36, 12}, {36, 38, 11}, {-8, 22, 41, 0},
-				{-13, -7, 41, 1}}));
+				{-13, -7, 41, 1}})),
+	// --- M4A1c: o vagão do metrô (os trens parados do metrô: lab/veiculos/vagao_do_metro.py; a ficha, do lab/tipos_java.py) ---
+	VAGAO_DO_METRO(new Ficha(Categoria.TREM, 208, 46).abertura(0.0F).eixos(-74, 74).massa(32.0F).portas(0).trilho(224, 74, 7).semRodas(6).afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.extras(new String[] {"cabine", "caida_d0", "caida_d1", "caida_d2", "caida_e0", "caida_e1", "caida_e2", "meia_d0", "meia_d1", "meia_d2",
+				"meia_e0", "meia_e1", "meia_e2", "porta_d0", "porta_d1", "porta_d2", "porta_e0", "porta_e1", "porta_e2", "testa"},
+					new double[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1})
+			.perfil(new int[][] {{-104, 104, 60}}));
 
 	/**
 	 * O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). Os do M4A1b, no fim: TREM (a

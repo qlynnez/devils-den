@@ -80,6 +80,14 @@ public final class Pinturas {
 	private static final int[] CONTEINER = {0x3F5C80, 20, 0x8E3328, 15, 0x7A7C7E, 15, 0x4C7A4A, 12, 0xB0652F, 10, 0x6E4A32, 10, 0xD0CEC6, 8, 0xC8A23A, 5,
 		0xB8A888, 5};
 	private static final int[] MAQUINA = {0xC8A23A, 50, 0xC0702C, 30, 0x9A3A2E, 10, 0x3F5C80, 10};
+	/**
+	 * O vagão do metrô (M4A1c; proposta do agente): o aço da caixa, a pintura 1 (o inox desbotado quase sempre, o branco, o creme
+	 * e o cinza-azulado de vez em quando) e a faixa (a pintura 2), na cor da linha: a do PAINEL das estações (a faixa da parede e o
+	 * totem, PlantaDoMetro.Linha.cor: 0 vermelho, 1 azul, 2 verde, 3 amarelo), clareada de 1/0,84 (a textura da pintura é o cinza
+	 * de 0,84 que o jogo tinge: a faixa do vagão sai no tom do painel do lugar, lab/gera_texturas.py, painel_*).
+	 */
+	private static final int[] CAIXA_DO_METRO = {0xB4B6B4, 30, 0xA9ABAD, 20, 0xC0C2BE, 10, 0xD8D6CE, 25, 0xD2C8A8, 10, 0x9AA2A8, 5};
+	static final int[] LINHAS_DO_METRO = {0xA7493F, 0x476891, 0x498157, 0xD4AB46};
 	/** O preto enferrujado do truque solto (ele não tem pintura: a cor não aparece). */
 	private static final int TRUQUE = 0x3A3430;
 
@@ -220,6 +228,25 @@ public final class Pinturas {
 	public static int ferrugemDaFerrovia(SplittableRandom q) {
 		double u = q.nextDouble();
 		return u < 0.15 ? 1 : u < 0.60 ? 2 : 3;
+	}
+
+	/**
+	 * A pintura do vagão do metrô (M4A1c): a caixa (CAIXA_DO_METRO) e a faixa na cor da linha ('corDaLinha', de 0 a 3: a do
+	 * PAINEL), cada uma no seu tom (desbotada, com poeira). Os acessórios (as portas, a cabine) são do lugar (VagoesDoMetro).
+	 */
+	public static Pintura doMetro(int corDaLinha, SplittableRandom q) {
+		int cor = tom(pesado(CAIXA_DO_METRO, q.nextDouble()), q);
+		int cor2 = tom(LINHAS_DO_METRO[Math.floorMod(corDaLinha, LINHAS_DO_METRO.length)], q);
+		return new Pintura(cor, cor2, 0);
+	}
+
+	/**
+	 * A ferrugem do vagão do metrô (M4A1c): a dos veículos (o pedido: "da mesma forma que temos nos veículos"; Frota.sorteio,
+	 * pouca 35%, média 40%, muita 25%): debaixo da terra, sem a chuva, menos que a dos trens da ferrovia.
+	 */
+	public static int ferrugemDoMetro(SplittableRandom q) {
+		double u = q.nextDouble();
+		return u < 0.35 ? 1 : u < 0.75 ? 2 : 3;
 	}
 
 	/** O escolar (o ônibus da frente da escola): amarelo e preto, às vezes com o braço de parada e o ar. */

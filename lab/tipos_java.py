@@ -51,11 +51,12 @@ def normal(c):
 
 
 def extra_de(m, c):
-    """O grupo extra_* do cubo (ele ou um pai), ou None."""
+    """O grupo extra_* do cubo (ele ou um pai), ou None. As formas amassadas de um acessório (as folhas das portas do vagão do
+    metrô: "extra_porta_e0__lado_e_1") são dele: o nome é o de antes do "__"."""
     gr = c["grupo"]
     while gr and gr != "carro":
         if gr.startswith("extra_"):
-            return gr[6:]
+            return gr[6:].split("__")[0]
         gr = m.pais.get(gr, "carro")
     return None
 
@@ -104,7 +105,7 @@ def ficha(nome):
     # o tirado do modelo
     p = [list(t) for t in meta["perfil"]] if "perfil" in meta else perfil(base)
     # os acessórios: o nome (em ordem alfabética: o bit) e o trecho do perfil que sobe acima do veículo
-    nomes = sorted(gr[6:] for gr in m.grupos if gr.startswith("extra_"))
+    nomes = sorted(gr[6:] for gr in m.grupos if gr.startswith("extra_") and "__" not in gr)
     entradas = []
     no_teto = []
     alto_base = max(t[2] for t in p)

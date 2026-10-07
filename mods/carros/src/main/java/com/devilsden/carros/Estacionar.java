@@ -28,6 +28,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * na célula MAIS BAIXA LIVRE da coluna do meio (ar, planta, entulho ou um pedaço de outro veículo), ou, sem nenhuma livre (o
  * veículo baixo deitado), na camada do lastro ou do cascalho debaixo dele: nunca apaga o trilho, o cais nem o carro que já
  * estava ali. A ficha guarda o meio em relação ao bloco: o desenho não muda.
+ * Desde o M4A1c, por fim, OS TRENS PARADOS DO METRÔ (VagoesDoMetro): debaixo da terra, no túnel e nas estações que o
+ * ObrasDoMetro acabou de fazer neste chunk (o metrô vem antes dos ganchos DEPOIS, no Estrada.place); o mesmo jeito dos trens
+ * da ferrovia (o bloco do meio na célula mais baixa livre da coluna do meio: nunca no trilho, na plataforma nem no concreto).
+ * Os carros da rua nunca descem ao metrô (a Frota só conhece as ruas), e os vagões do metrô só existem nele.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
@@ -47,7 +51,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		}
 		// os trens e as máquinas (M4A1b): depois dos carros, com o bloco do meio fora do trilho e do cais (Composicoes)
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
-		if (carros.isEmpty() && daFerrovia.isEmpty()) {
+		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
+		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -75,19 +81,21 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			}
 		}
 		for (NaFerrovia v : daFerrovia) {
-			fez |= colocar(level, v, x0, z0, pos);
+			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
+		}
+		for (VagoesDoMetro.NoMetro v : doMetro) {
+			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
 		}
 		return fez;
 	}
 
 	/**
-	 * Um veículo da ferrovia no chunk: os pedaços onde está livre e o bloco do meio na célula mais baixa livre da coluna do meio
-	 * (ou num pedaço de outro veículo: o contêiner em cima da plataforma), com a ficha e o Mecanismo. A coluna do meio é de um
-	 * chunk só, e o que já está nela (o trilho, o lastro, o cais, os carros) foi posto antes, neste chunk: a conta não depende
-	 * da ordem dos chunks.
+	 * Um veículo da ferrovia (ou um vagão do metrô) no chunk: os pedaços onde está livre e o bloco do meio na célula mais baixa
+	 * livre da coluna do meio (ou num pedaço de outro veículo: o contêiner em cima da plataforma), com a ficha e o Mecanismo. A
+	 * coluna do meio é de um chunk só, e o que já está nela (o trilho, o lastro, o cais, o metrô, os carros) foi posto antes,
+	 * neste chunk: a conta não depende da ordem dos chunks.
 	 */
-	private static boolean colocar(WorldGenLevel level, NaFerrovia v, int x0, int z0, BlockPos.MutableBlockPos pos) {
-		Carro c = v.carro();
+	private static boolean colocar(WorldGenLevel level, Carro c, Mecanismo mecanismo, int x0, int z0, BlockPos.MutableBlockPos pos) {
 		List<Pegada.Celula> celulas = Pegada.celulas(c);
 		int mx = c.mestreX();
 		int mz = c.mestreZ();
@@ -130,7 +138,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			BlockState estado = (eMestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
 			level.setBlock(pos, estado, 2);
 			if (eMestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
-				be.guardar(c, v.mecanismo());
+				be.guardar(c, mecanismo);
 			}
 			fez = true;
 		}

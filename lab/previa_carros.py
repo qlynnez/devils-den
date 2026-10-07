@@ -336,7 +336,8 @@ def esconder_formas(m, pose, formas, pedidos="todos"):
         elif g in getattr(m, "ocultos_padrao", ()) and g != "aros":
             pose["ocultos"].append(g)
     for g in m.grupos:
-        if g.startswith("extra_"):
+        # as formas amassadas de um acessório ("extra_porta_e0__lado_e_1": as folhas do vagão do metrô) vão com ele (o pai)
+        if g.startswith("extra_") and "__" not in g:
             if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
                 pose["ocultos"].append(g)
 

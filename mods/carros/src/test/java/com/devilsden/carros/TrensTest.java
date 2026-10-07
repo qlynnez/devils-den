@@ -120,7 +120,9 @@ class TrensTest {
 			assertEquals(DE_ANTES[i], todos[i].name(), "o " + i + "º do enum");
 			assertTrue(todos[i].categoria.daRua(), todos[i] + ": é da rua");
 		}
-		assertEquals(11, todos.length - DE_ANTES.length, "os tipos do M4A1b");
+		// os 11 do M4A1b e o vagão do metrô do M4A1c (o último)
+		assertEquals(12, todos.length - DE_ANTES.length, "os tipos do M4A1b e do M4A1c");
+		assertEquals(TipoDeCarro.VAGAO_DO_METRO, todos[todos.length - 1], "o vagão do metrô no fim do enum");
 		for (int i = DE_ANTES.length; i < todos.length; i++) {
 			assertFalse(todos[i].categoria.daRua(), todos[i] + ": não é da rua");
 		}
@@ -227,7 +229,7 @@ class TrensTest {
 			}
 			assertEquals(t.semRodas, fundo, 1e-4, t + ": o fundo sem os truques");
 		}
-		assertEquals(6, deTrilho, "os de trilho: a locomotiva, os quatro vagões e o auto de linha");
+		assertEquals(7, deTrilho, "os de trilho: a locomotiva, os quatro vagões, o auto de linha e o vagão do metrô");
 	}
 
 	@Test

@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
 atualizado: 07/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -20,9 +20,9 @@ mesma bitola larga.
 da calçada em 07/10/2026, [[metro-e-aeroportos-aprovados]]). A metrópole de
 raio 465 ou mais (38% delas) tem de 1 a 3 linhas debaixo das avenidas, com as estações, as baldeações, os acessos nos lotes
 reservados e o estrago. As fotos são da rodada de integração, pelo integrador (`/dd metro ir` e `/dd metro contar`,
-[[05-ferramentas-de-teste]]). Os vagões ficam para a integração (o mod Carros, outra parte do M4A1): aqui há só o gancho
-(abaixo, "Para as próximas rodadas"). A "superfície" do estudo (o metrô saindo do túnel até um pátio fora da cidade) não
-foi feita: o dono não pediu.
+[[05-ferramentas-de-teste]]). **Os trens parados** (o "alguns trens parados" do pedido) estão no mod Carros desde
+07/10/2026, feitos na conta e sem fotos ainda: o vagão do metrô e o lugar dos trens (a seção "Os trens parados"). A
+"superfície" do estudo (o metrô saindo do túnel até um pátio fora da cidade) não foi feita: o dono não pediu.
 
 Todo o "decay" do pedido ("Todas as estruturas devem apresentar efeitos de decadência e destruição"): o túnel cortado
 pelo desabamento, o monte de entulho, o afundamento que abre a pista, o trilho arrancado, os cabos levados, as luminárias
@@ -42,7 +42,8 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
 | quais são os blocos novos e de onde vem a arte? | a tabela "Os blocos", `lab/gera_texturas.py` ("o metro") e `lab/gera_metro.py` |
 | como fotografar e contar o metrô? | `/dd metro ir` e `/dd metro contar` ([[05-ferramentas-de-teste]]); o mapa do `/dd planta` |
 | como ver os cortes sem abrir o jogo? | o PreviaDoMetroTest (os PNG na pasta da variável `DEVILSDEN_PREVIAS`) |
-| onde os vagões do metrô vão entrar? | a seção "Para as próximas rodadas" |
+| onde ficam os trens parados, e como cabem no túnel e na estação? | VagoesDoMetro (o mod Carros), na seção "Os trens parados"; o vagão, em [[09-os-carros]] |
+| como fotografar e contar os trens parados? | os tipos vagao e trem_* do `/dd metro ir`, e o `/dd metro contar` ([[05-ferramentas-de-teste]]) |
 
 ## Como funciona
 
@@ -213,12 +214,77 @@ coluna. A tabela `CANAIS` e o teste conferem que nenhum se repete nem sai da fai
   vergalhão, a viga de metal, a chapa e a grade enferrujadas, o vidro sujo e o quebrado, os painéis das cores, a escada de
   concreto (os degraus, as mísulas, os bancos), a calçada e a laje dela, o poste (os cabos, o totem) e a luminária velha.
 
+### Os trens parados (o mod Carros: VagoesDoMetro e o VAGAO_DO_METRO; 07/10/2026)
+O pedido do dono (06/10/2026, [[transportes-m4a1]]): "alguns trens parados"; para tudo, a decadência (a ferrugem "da mesma
+forma que temos nos veículos", o vidro quebrado, [[nada-com-cara-de-padrao]]); nada de luz, de água nem de mob. O resto é
+proposta do agente, com os números medidos abaixo. Conta pura no mod Carros: lê a planta do metrô (`planta.metro()`) e o plano
+das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada nas Ruínas lê o Carros.
+
+- **O vagão** (o VAGAO_DO_METRO, o último do TipoDeCarro; o modelo e a arte em [[09-os-carros]], "O vagão do metrô"): 208 x 46
+  x 60 px (13 x 2,875 x 3,75 m), 224 px de engate a engate. A meia largura é 1,4375 em todas as formas amassadas (o vão é
+  ±1,45: a 0,0625 da borda da plataforma; o CarrosTest confere os cantos girados de todo elemento do modelo); na cota mais
+  alta (o topo do trilho em Y + 1,06), o teto fica em Y + 4,81, 0,88 abaixo da luminária velha do túnel raso (o vinco do teto
+  leve, um adesivo, passa 0,3 px dele); o piso a 20 px do trilho, 1 px abaixo da plataforma (que fica 1,5 acima do lastro).
+- **Quantos:** por linha, nenhum trem (20%), um (60%) ou dois (20%); de 2 a 6 vagões engatados (o meio de dois sorteios: 4 é
+  o mais comum). O da frente e o de trás com a cabine para fora (o de trás é a cabine virada, o rumo + 180), os do meio com a
+  passagem nas duas pontas.
+- **A via:** a da direita do sentido do trem (anda-se pela direita, como nas ruas), com o eixo a ±2 (a rasa) ou ±4 (a funda).
+- **Onde (a cena):** PARADO NA_ESTACAO (50%): no meio da plataforma de uma estação, deslizando o que sobra dela; o trem maior
+  que a plataforma (47 blocos) passa para o túnel dos dois lados. No túnel (50%): PARADO NO_TUNEL (30% deles: nos trilhos,
+  inteiro fora das caixas das estações), DESCARRILADO (35%) e NO_DESABAMENTO (35%). A cena que não cabe vira outra (o
+  descarrilado e o do desabamento viram o do túnel e depois o da estação); o trem que não cabe inteiro encurta (os vagões que
+  ficaram, refeitos com a cabine no novo último: 2 ou mais).
+- **No trilho:** os pivôs dos truques (a ±74 px do meio) no topo do trilho da fileira de cada um (`Linha.topoEm` mais o
+  TOPO_DO_TRILHO, 3 px): o rumo é o da linha (as linhas são retas), a inclinação sai das duas alturas, e a conta refaz as
+  fileiras dos pivôs com a distância deles no chão (2b·cos) até parar. Os truques ficam retos.
+- **O descarrilado:** na rasa, o vagão da frente (em 30%, os dois da frente) com os dois truques fora do trilho, escorregado
+  para o meio da linha (o pivô da frente a 0,25 a 0,6 do eixo da via, o de trás a 0,4 disso: com o de trás no trilho, a ponta
+  de trás ia para fora, na passarela), os dois 4 px abaixo do topo do trilho (nos dormentes), o truque da frente torto de 4 a
+  12 graus; de preferência com o truque da frente num pedaço de trilho arrancado (a causa e o efeito), senão em qualquer lugar
+  do túnel. Na funda o tubo não deixa o vagão sair de lado: só no pedaço arrancado, o truque da frente caído nos dormentes, no
+  lugar, e o de trás num trilho inteiro.
+- **Contra o entulho:** o trem parou contra um desabamento da linha (o cortado, o monte ou o entulho do afundamento), o engate
+  da frente de 0,05 a 0,6 bloco da fileira de fora (a do vergalhão pendurado); o que ficava além dele acabou ali (o vagão
+  esmagado fica debaixo do entulho: nenhum vagão entra num bloco do desabamento). O vagão da frente: sem o vidro (65%) ou
+  trincado, um lado pesado (60%), o teto leve (50%), as portas mais caídas. Na rasa, em 40%, ele tombou de lado para o meio da
+  linha (o espaço entre as passarelas: a outra via), deitado em cima dos trilhos, torto até 4 graus, e o engate partiu (um vão
+  de 0,5 a 2 atrás dele); onde não cabe, fica de rodas.
+- **As portas** (cada uma das seis é um acessório do modelo: a folha fechada, meio aberta ou caída no piso, ou o vão aberto),
+  porta a porta: na estação, do lado da plataforma, abertas 48%, meio abertas 20%, fechadas 25% e caídas 7%; do outro lado e
+  no túnel, fechadas 78%, meio abertas 7%, caídas 6% e abertas 9%; o da frente contra o entulho, fechadas 50%, meio 10%,
+  caídas 20% e abertas 20%. As duas folhas da mesma porta nunca caem juntas (deitadas no piso, uma entraria na outra).
+- **O resto da ficha:** a caixa de aço (o inox desbotado 60%, o branco 25%, o creme 10%, o cinza-azulado 5%) e a faixa na cor
+  da linha, a do PAINEL da estação (`Pinturas.doMetro`); a ferrugem dos veículos (pouca 35%, média 40%, muita 25%:
+  `Pinturas.ferrugemDoMetro`; debaixo da terra, sem a chuva, menos que a dos trens da ferrovia); o vidro (inteiro 10%,
+  trincado 45%, sem 45%); os amassados (nada 70%; um lado leve ou raspado 18%; um lado e o teto leve 7%; um lado pesado 5%).
+- **O vão** (a trava, o Vao do VagoesDoMetro): cada vagão é conferido contra o plano das colunas ponto a ponto do volume (as
+  caixas da colisão na pose, com a `PELE` de 0,3 px em cima, a do vinco do teto leve; de 1/4 em 1/4 de bloco ao comprido e de
+  lado, de 1/8 na altura, com as faces de fora), com a altura de verdade de cada bloco (o lastro em camadas, o trilho, as
+  lajes, a luminária velha de 11 a 16 px, a de teto): nenhum ponto num bloco cheio nem fora do plano (a terra do mundo). Na
+  via, a caixa pode entrar até 6 px (`AFUNDA_NO_TRILHO`) abaixo do topo da PILHA dela na coluna (o lastro cheio de baixo e, no
+  bloco de cima, o trilho de qualquer nível ou o lastro em camadas; ⛑ 07/10/2026, a revisão: medido só até o topo do próprio
+  bloco, o ponto no lastro debaixo do trilho de nível 0 ou 1 parecia raso, e o vagão posto meio bloco abaixo passava em cerca
+  de metade dos casos): ela vai do topo do trilho para cima na largura toda, mas o vagão de verdade só desce até ali nas rodas;
+  o quadro do truque fica a 2 px, as caixas de equipamento e o engate a 6, a saia a 12; na rampa (2 px por bloco, em degraus) e
+  onde ela muda de −1/8 a +1/8, a beira do truque, a ponta e a lombada debaixo do meio ficam abaixo do degrau da fileira. Fora
+  do trilho, até 10 px. E as fileiras (`fileirasLivres`): a 2 ou mais do para-choque, fora do desabamento e da fileira de fora
+  dele, fora da ponta da estação que caiu, e os truques de quem está no trilho fora do trilho arrancado. Nada se encosta (o
+  retângulo, `Trens.Caixa`, e a altura: a rasa passa por cima da funda na baldeação), a 0,3.
+- **Os sorteios:** os sais novos do Carros, 0xCA77_0010 (os trens de cada linha: quantos, a cena, a composição e o lugar) e
+  0xCA77_0011 (a ficha de cada vagão), pela semente do metrô (a da metrópole com o sal do metrô). A conta é por cidade, guardada
+  pela semente do metrô ("get, calcular fora, putIfAbsent").
+- **Como entra no chunk:** pelo gancho DEPOIS do Carros (o Estacionar), depois do ObrasDoMetro no mesmo chunk (o Estrada.place
+  chama o metrô antes dos ganchos): os vagões das metrópoles que encostam no chunk (`VagoesDoMetro.perto`, as plantas do
+  ObrasDoMetro) cujo meio fica a até o ALCANCE dele. O bloco do meio vai na célula mais baixa livre da coluna do meio (o ar do
+  túnel: o vão garante que há uma), os pedaços só no ar; nunca no trilho, na plataforma nem no concreto. Os carros da rua não
+  descem ao metrô (a Frota só conhece as ruas), e o vagão do metrô só existe nele.
+
 ### Para as próximas rodadas
-- **Os vagões do metrô** (a integração; o modelo é do mod Carros, outra parte do M4A1, e o TipoDeCarro não ganhou o tipo
-  agora): as consultas puras já existem. `planta.metro()` dá o metrô da metrópole (o `metropolesPerto()` do Rodovias acha as
-  plantas de um retângulo); nele, as linhas (o eixo, a classe, a cor, de 'de' a 'ate', e `cotaEm()` e `pisoDoVagao()` de cada
-  fileira, o piso do vagão pela regra dos trens da ferrovia) e as estações (o centro, o topo, a baldeação), os
-  desabamentos (o cortado, onde o vagão bate no entulho) e o trilho arrancado (`arrancadoEm()`).
+- **As consultas puras dos vagões** (desde 07/10/2026, o VagoesDoMetro as usa: "Os trens parados", acima): `planta.metro()`
+  dá o metrô da metrópole (o `metropolesPerto()` do Rodovias acha as plantas de um retângulo); nele, as linhas (o eixo, a
+  classe, a cor, de 'de' a 'ate', e `cotaEm()` e `pisoDoVagao()` de cada fileira, o piso do vagão pela regra dos trens da
+  ferrovia) e as estações (o centro, o topo, a baldeação), os desabamentos (o cortado, onde o vagão bate no entulho) e o
+  trilho arrancado (`arrancadoEm()`).
 - **O vão do vagão** (conferido no código em 07/10/2026): a faixa do vagão é ±1,45 do eixo de cada via, de 0,55 a 3,45 do
   eixo da avenida na rasa (as vias em ±2) e de 2,55 a 5,45 na funda (as vias em ±4). Por cima dela, nada de bloco cheio
   abaixo de Y + 6,0: na rasa, o ar vai até Y + 5 (o teto em Y + 6), a viga das estações sem pilares fica encaixada no teto
@@ -226,8 +292,10 @@ coluna. A tabela `CANAIS` e o teste conferem que nenhum se repete nem sai da fai
   funda, o ar vai até Y + 5 em ±3 e ±5 (a mísula em Y + 6) e até Y + 6 em ±4, com a luminária velha em Y + 6 a cada 32 de
   cada tubo (a caixa de Y + 6,69 a Y + 7); na estação funda com o mezanino, até Y + 7. O trem mais alto do M4A1b (a
   locomotiva, 68 px de corpo, [[09-os-carros]]) em cima do trilho de 3 px, na cota mais alta (Y + 7/8), chega a ~Y + 5,3:
-  cabe. O vagão do metrô que vier tem de caber em 4,8 blocos acima da cota (a luminária do túnel raso, na cota mais alta) e
-  em ±1,45 de largura (o de 48 px do M4A1b, ±1,5, encostaria na borda da plataforma, a 3,5 do eixo da avenida na rasa).
+  cabe. O vagão do metrô tem de caber em 4,8 blocos acima da cota (a luminária do túnel raso, na cota mais alta) e em ±1,45
+  de largura (o de 48 px do M4A1b, ±1,5, encostaria na borda da plataforma, a 3,5 do eixo da avenida na rasa): o
+  VAGAO_DO_METRO tem 3,94 acima da cota (o topo do trilho, 3 px, e 60 px de alto; 3,96 com o vinco do teto leve) e ±1,4375,
+  em todas as formas (⛑ 07/10/2026, a revisão: a cornija do teto leve girava para fora, a ±1,5).
 - **As reservas** (`reservas()`, os lotes dos acessos): o aeroporto (M4A1d) não lê o metrô (a cerca dele fica fora da
   metrópole), e o metrô não lê o aeroporto: a ordem de leitura do plano continua sem volta (os povoados → as ferrovias →
   as plantas, com o metrô dentro → os carros).
@@ -267,9 +335,36 @@ rente ao degrau de antes; o totem numa fileira só dele, depois do pilar do cant
 sem pilares (pendurada nas plataformas, no teto por cima das vias) e a ponta caída de uma baldeação funda (a rampa até
 Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto.
 
+### Os trens parados (VagoesDoMetroTest e PreviaDosVagoesDoMetroTest, 07/10/2026)
+Nas 48 cidades de teste do PlantaDoMetroTest (raio de 465 a 520; uma em quatro no relevo acidentado). O sólido de cada bloco e
+a amostra do volume (de 2 em 2 px) são feitos de novo no teste, em px; a trava do VagoesDoMetro amostra o mesmo volume de 1/4 em
+1/4 de bloco. Os dois medem a via até o topo da pilha dela, e o teste da trava confere que nenhum dos dois é cego a isso.
+
+| o quê | medida |
+|---|---|
+| os trens | 89 linhas: nenhum trem em 19, um em 57, dois em 13; 83 trens pedidos e 83 postos (12 trocaram de cena, 12 encurtados); de 2 a 6 vagões: 13, 14, 32, 17 e 7 trens |
+| as cenas | na estação 41, no túnel 27, descarrilados 4 (3 com o truque da frente no trilho arrancado; 5 vagões fora do trilho), contra o entulho 11 (3 vagões tombados de lado); o engate da frente do trem do desabamento: a caixa a 0,38 a 1,04 bloco da fileira de fora |
+| os vagões | 323: 114 amassados; a ferrugem pouca 105, média 131, muita 87; o vidro inteiro 33, trincado 143, sem 147; as 1.938 portas: fechadas 1.220, meio abertas 206, caídas 125, abertas 387 |
+| no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000 |
+| o vão | 26.046.720 pontos do volume dos 323 vagões (a caixa com a pele em cima) no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra na via, até o topo da pilha dela, até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 7,19 px fora dele (5,62 antes da revisão, medido só até o topo do próprio bloco; o limite é 10); a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
+| a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam |
+| o desenho | 1.658 elementos do modelo, de todas as formas e acessórios (o CarrosTest): até 23,00 px de lado, 104,00 na ponta e 60,30 de alto (o vinco do teto leve; a caixa: 23, 104 e 60) |
+| na estação | 98 vagões com os dois truques na caixa: o piso a 1,00 px da plataforma, o vão até a borda dela 0,063 bloco; as portas abertas 43% do lado da plataforma e 11% do outro |
+| nada se encosta | 1.222 pares de vagões da mesma cidade (a rasa por cima da funda contando), nenhum encostado |
+| a ordem dos chunks | 6 cidades, 47 chunks embaralhados numa planta nova e sem nada guardado: os mesmos 37 vagões |
+| a trava | os vagões recusados em todas as tentativas: 59 pelas fileiras (o fim, o desabamento, a ponta caída, o arrancado), 2 por outro vagão, 0 pelo vão (com as regras das fileiras, o vão quase nunca recusa: ele é a trava) |
+| o custo | 14,4 ms por cidade (a conta dos trens e o plano das colunas que os vagões tocam), uma vez por cidade, guardada; a planta da cidade já é feita para o metrô |
+
+As prévias (os PNG na pasta da variável `DEVILSDEN_PREVIAS`): para um trem de cada cena e classe (e o tombado), o corte ao
+longo da via e o de través no meio do vagão da frente, com o volume dos vagões em vermelho por cima dos blocos do plano.
+Conferidas pelo agente em 07/10/2026: o trem no trilho seguindo a rampa e a estação plana, o da estação ao lado da plataforma,
+o descarrilado da rasa no meio da linha e o da funda no lugar, o tombado deitado entre as passarelas, o do desabamento parado
+antes do entulho. É para o agente; quem aprova é a foto.
+
 ### No jogo
-Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira visita no mundo novo vêm com a integração
-(`/dd metro contar` diz o tempo das plantas e as medidas do chão; `/dd metro ir` leva a câmera).
+O metrô foi visto na rodada de integração (07/10/2026, as fotos em `docs/design/fotos/m4a1c/`, mundo teste_m4i; o
+`/dd metro contar` diz o tempo das plantas e as medidas do chão; o `/dd metro ir` leva a câmera). Os trens parados, ainda
+não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo novo (só nasce vagão em chunk novo).
 
 ## O que esta rodada decidiu e difere do estudo (proposta do agente; a trava de coerência)
 
@@ -318,6 +413,16 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
 - **A areia do aterro caindo no afundamento:** o funil ficou mais estreito em cima que embaixo.
 - **O bloco roxo e preto:** o nome do modelo não bate (`python lab/gera_metro.py` reprova) ou a textura não foi gerada.
 - **O carro em cima do buraco da pista:** a Sinalizacao.daMetropole deixou de pôr o afundamento nas reservas da avenida.
+- **Um vagão do metrô dentro da parede, do teto, da luminária ou da plataforma:** a seção mudou (o Y + 5, a passarela, a
+  plataforma 1,5 acima, a luminária) ou o vagão cresceu; a trava (o Vao do VagoesDoMetro) recusa o vagão e o
+  `nenhumVagaoEntraNumBlocoDoMetro` reprova (o volume inteiro contra o plano). Muitos trens a menos ou encurtados: a trava
+  recusando (o `asContagensDeCadaCidade` mostra por quê).
+- **O trem do metrô flutuando ou afundado no trilho:** a regra do topo do trilho (o T da fileira mais 3 px) mudou num lado
+  só; o `osPivosFicamNoTopoDoTrilho` pega.
+- **Um vagão no entulho, na ponta caída ou com o truque no trilho arrancado:** as fileiras proibidas (`fileirasLivres`); o
+  `nuncaNoDesabamentoNemNaPontaCaidaNemComOTruqueNoArrancado` pega.
+- **Os vagões mudam com a ordem dos chunks:** algo da conta deixou de ser só da planta do metrô (a semente); o
+  `aOrdemDosChunksNaoMudaNada` pega.
 
 ## O que conferir antes de mexer
 
@@ -326,9 +431,13 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
 - **A ordem na planta:** os quarteirões inteiros → o metrô → os lotes. Mexer nela muda quem fica com o lugar.
 - **A ordem no chunk:** o metrô depois do Mobiliario e antes do DEPOIS; o afundamento abre a pista que a Estrada fez.
 - **Um canal novo** entra na tabela `CANAIS`, dentro de 1200-1299; o teste reprova o repetido.
-- **As medidas da seção** (as colunas, o Y + 5, a passarela, a plataforma 1,5 acima) andam junto com o vagão do metrô da
-  integração (±1,45 do eixo de cada via, o piso a 1,44 acima do lastro, nada cheio abaixo de Y + 6 por cima das vias: "O
-  vão do vagão", acima): mexeu numa, confira a outra.
+- **As medidas da seção** (as colunas, o Y + 5, a passarela, a plataforma 1,5 acima) andam junto com o vagão do metrô
+  (±1,45 do eixo de cada via, o piso a 1,44 acima do lastro, nada cheio abaixo de Y + 6 por cima das vias: "O vão do vagão",
+  acima): mexeu numa, rode o VagoesDoMetroTest (o volume dos vagões contra o plano) e olhe as prévias dos trens.
+- **Os trens parados** (as chances, os tamanhos, as distâncias) são as constantes do topo do VagoesDoMetro (proposta do
+  agente); a ordem dos sorteios (os trens de cada linha, depois a ficha de cada vagão) muda tudo o que vem depois: medir de
+  novo e trocar a tabela de "Os trens parados" no Medido. Um material novo no PlanoDoMetro precisa da altura dele no
+  `solido` do VagoesDoMetro (o que não está lá conta como cheio) e no do teste.
 - **A textura e a UV andam juntas:** a da luminária de teto (as faixas do difusor, da chapa e das pontas) no
   `lab/gera_texturas.py` e no `lab/gera_metro.py`.
 - **Os números** (o corte do raio, as chances, as profundidades) são proposta do agente: mudar um pede rodar os testes do

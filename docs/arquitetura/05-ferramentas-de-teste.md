@@ -302,13 +302,19 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     na avenida), praca (a escada da praça), escada (de dentro, no patamar de baixo), desabamento (o cortado), monte,
     afundamento, arrancado, ponta_caida e fim (o para-choque do rabicho). VISTA: ao_longo (de trás, ao longo da linha),
     contra, lado, outro_lado, diagonal e cima. Debaixo da terra, DIST pequeno (a estação tem 14 de largura por dentro) e
-    o modo espectador (a câmera atravessa a terra até o vão). Diz a linha, a classe, a cor e a fileira;
+    o modo espectador (a câmera atravessa a terra até o vão). Diz a linha, a classe, a cor e a fileira. Desde os trens
+    parados do metrô (07/10/2026, VagoesDoMetro no mod Carros; [[11-o-metro]], "Os trens parados"), mais os TIPOs vagao (o
+    meio de um vagão, a referência é o piso dele; diz a cena, a cabine, se está fora do trilho ou tombado e as portas de cada
+    lado: F fechada, M meio aberta, C caída, A aberta), vagao_tombado, trem_do_metro (o meio de um trem, qualquer cena),
+    trem_na_estacao, trem_no_tunel, trem_descarrilado e trem_no_desabamento;
   - `/dd metro contar RAIO NOME`: o metrô das metrópoles a até RAIO blocos (até 12.000), pela conta (sem gerar
     terreno; faz as plantas que faltam), em `saida/NOME/metro_contagem.json`: as metrópoles da área, as do raio do
     metrô e as com metrô; por cidade, as linhas (o eixo, a classe, a cor, o comprimento, de quanto a quanto abaixo do
     asfalto, as estações), as estações por tipo, os acessos (avenida ou praça, a cobertura, o totem, os entulhados) e o
-    estrago; o total; os blocos que o plano põe, por material (PlanoDoMetro, chunk a chunk), e o custo (o tempo das
-    plantas, as medidas do chão antes e depois, o tempo do plano por chunk).
+    estrago; os trens parados de cada cidade (os pedidos, os sem lugar, os que trocaram de cena, os encurtados, as cenas, os
+    trens e os vagões); o total (com os trens por cena, os vagões, os tombados, os fora do trilho e as portas por estado);
+    os blocos que o plano põe, por material (PlanoDoMetro, chunk a chunk), e o custo (o tempo das plantas, as medidas do
+    chão antes e depois, o tempo do plano por chunk e o dos vagões por cidade).
 - Os comandos dos aeroportos (desde o M4A1d, em IrNoAeroporto; ver [[12-os-aeroportos]]):
   - `/dd aeroporto ir TIPO INDICE VISTA DIST ALT`: voa até o INDICE-ésimo lugar mais perto do TIPO (nos aeroportos a até
     4.000 blocos e, se não acha, a até 16.000) e põe a câmera a DIST blocos dele, ALT acima de H (o pavimento), olhando
