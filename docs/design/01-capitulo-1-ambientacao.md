@@ -413,6 +413,34 @@ proposta dele:
 
 O dono: "Todos os 4 pontos estão bons e tem a minha aprovação".
 
+## O M4A1 visto pelo dono, e os ajustes antes do M4A2 (07/10/2026)
+
+As seis perguntas da grande atualização (os pátios diagonais sem terminal, os vãos de viaduto caídos, as passagens
+cortadas, os ~2% de veículos que saíram, um pátio por metrópole com trem, os descarrilados raros no metrô): "Todos os
+seis pontos que você apresentou estão aprovados; o M4A1 pode ser considerado finalizado. Basta ajustar essas questões
+antes de avançarmos" para o M4A2. As ressalvas:
+1. **A escada de embarque do aeroporto:** "A escada do carrinho parece ridiculamente pequena em relação ao restante da
+   imagem; na foto ela parece minúscula. Gostaria de entender melhor para ajustar isso."
+2. **Os trilhos nos desníveis:** "o trilho do bloco superior não se conecta ao do bloco inferior, o que fica estranho. É
+   essencial que a transição entre blocos em níveis diferentes seja fluida. Por exemplo, se um trilho está no nível 63, o
+   próximo no nível 64 e o seguinte volta ao nível 63, há um bloco isolado. Ao ajustar os trilhos, poderíamos tornar a
+   linha mais linear para evitar esse aspecto estranho."
+3. **Os postes das ruas:** "O bloco de poste horizontal não se liga ao vertical, assim como o bloco do semáforo não se
+   conecta ao poste horizontal. Embora sejam objetos diferentes, eles deveriam se unir de forma semelhante aos trilhos, o
+   que é crucial."
+4. **O centro da metrópole:** "há um grande quadrado de pedra no centro ao qual todas as ruas convergem, mas ele parece
+   desconectado. Em vez de um bloco de cimento sem contexto, proponho substituir por uma rotatória que pode ter variações
+   de apresentar uma fonte ao centro ou um monumento, variando de cidade para cidade".
+5. **A argila:** "notei blocos de argila em grande quantidade no mapa. Se realmente são argila, peço que sejam removidos,
+   pois quebram a paleta de cores" (o canto de cima, à esquerda, da foto m4a1d_de_cima). São argila: a regra do chão do
+   Leito Seco punha manchas dela (~6%).
+6. **As paleteiras e os pallets:** "gostaria de inserir nas áreas de terminais de trem – e, em menor escala, nos mercados
+   das cidades – as paleteiras e os blocos de pallet, já que ambos estão ligados à logística. Seria interessante vê‑los
+   espalhados nesses locais." A paleteira entra como veículo ("a paleteira pode ser considerada um veículo nesse caso
+   específico, já que estamos tratando de veículos relacionados à logística"), com os pallets junto; a decoração e os
+   interiores dos ambientes ficam para a atualização dos props ("Na atualização dos props, ao falar de decoração,
+   aprofundaremos esse tópico dos interiores dos ambientes").
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
