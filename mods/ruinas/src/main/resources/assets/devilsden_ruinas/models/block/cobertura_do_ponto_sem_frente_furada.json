@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/cobertura_do_ponto_sem_frente",
+  "textures": {
+    "telhado": "devilsden_ruinas:block/cobertura_do_ponto_furada"
+  }
+}

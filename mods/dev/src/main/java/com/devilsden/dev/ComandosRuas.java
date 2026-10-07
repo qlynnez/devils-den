@@ -1,0 +1,280 @@
+package com.devilsden.dev;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.estrada.Sinalizacao;
+import com.devilsden.ruinas.estrada.Sinalizacao.Objeto;
+import com.devilsden.ruinas.estrada.Sinalizacao.Tipo;
+import com.google.gson.GsonBuilder;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * Os comandos do mobiliário das ruas (o ajuste do M4a), debaixo de {@code /dd}:
+ * <pre>
+ * /dd mobiliario RAIO NOME                   o mobiliário a até RAIO blocos, pela conta (sem gerar terreno), em
+ *                                            saida/NOME/mobiliario.json: por tipo e por estado
+ * /dd ir_rua TIPO INDICE VISTA DIST ALT      a câmera a DIST blocos da peça (a INDICE-ésima mais perto do TIPO),
+ *                                            ALT blocos acima do pé dela, olhando para ela
+ * /dd comparar_pare INDICE                   ao lado da INDICE-ésima PARE inteira mais perto, põe a PARE com a palavra
+ *                                            (placa_pare_escrita), 2 blocos mais perto do cruzamento, e leva a câmera
+ *                                            para a frente das duas: a foto para o dono escolher (PARE_COM_PALAVRA)
+ * </pre>
+ * TIPO: semaforo (um poste), semaforo_caido, semaforo_torto (a cabeça torta ou o poste amassado),
+ * semaforo_amassado, semaforo_estrutura (só a estrutura de ferro), semaforo_braco (com o braço sobre a rua),
+ * cruzamento (o meio de um cruzamento com semáforo), faixa (a de pedestre), pare, pedestre, atencao,
+ * atencao_rodovia, pare_rodovia, ponto_metropole (o abrigo) e ponto_vila (a placa).
+ * VISTA, em volta da peça: frente (na frente dela, olhando para ela: a placa e o semáforo olham para quem
+ * chega; o abrigo, para a rua; a faixa, para fora do cruzamento), tras, esquerda, direita, diagonal (frente
+ * e direita), diagonal_esquerda e cima (de cima, olhando para baixo).
+ * O mobiliário só nasce no chunk gerado depois do mod: a conta acha também o que ainda não foi construído.
+ * Procura a até 1.500 blocos e, se não achar o bastante, a até 4.000.
+ */
+final class ComandosRuas {
+	/** Uma peça e a distância dela até quem chamou. */
+	private record Achado(Objeto objeto, double distancia) {
+	}
+
+	private ComandosRuas() {
+	}
+
+	/** As peças a até 'raio' blocos de (px, pz), da mais perto à mais longe (sem repetir a mesma sinalização). */
+	private static List<Achado> perto(Rodovias rodovias, int px, int pz, int raio) {
+		List<Achado> achados = new ArrayList<>();
+		Set<Sinalizacao> vistas = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+		for (Sinalizacao s : rodovias.sinalizacoesPerto(px - raio, pz - raio, px + raio, pz + raio)) {
+			if (!vistas.add(s)) {
+				continue;
+			}
+			for (Objeto o : s.objetos()) {
+				double d = Math.hypot(o.x() + 0.5 - px, o.z() + 0.5 - pz);
+				if (d <= raio) {
+					achados.add(new Achado(o, d));
+				}
+			}
+		}
+		achados.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
+		return achados;
+	}
+
+	private static boolean passa(Objeto o, String filtro) {
+		String e = o.estado();
+		return switch (filtro) {
+			case "semaforo" -> o.tipo() == Tipo.SEMAFORO;
+			case "semaforo_caido" -> o.tipo() == Tipo.SEMAFORO && e.startsWith("caido");
+			case "semaforo_torto" -> o.tipo() == Tipo.SEMAFORO && (e.startsWith("torto") || e.startsWith("amassado"));
+			case "semaforo_amassado" -> o.tipo() == Tipo.SEMAFORO && e.startsWith("amassado");
+			case "semaforo_estrutura" -> o.tipo() == Tipo.SEMAFORO && e.startsWith("estrutura");
+			case "semaforo_braco" -> o.tipo() == Tipo.SEMAFORO && e.contains("braço") && (e.startsWith("apagado") || e.startsWith("torto"));
+			case "cruzamento" -> o.tipo() == Tipo.CRUZAMENTO;
+			case "faixa" -> o.tipo() == Tipo.FAIXA;
+			case "pare" -> o.tipo() == Tipo.PARE;
+			case "pedestre" -> o.tipo() == Tipo.PEDESTRE;
+			case "atencao" -> o.tipo() == Tipo.ATENCAO;
+			case "atencao_rodovia" -> o.tipo() == Tipo.ATENCAO && (e.contains("entrada") || e.contains("antes"));
+			case "pare_rodovia" -> o.tipo() == Tipo.PARE && e.contains("rodovia");
+			case "ponto_metropole" -> o.tipo() == Tipo.PONTO_METROPOLE;
+			case "ponto_vila" -> o.tipo() == Tipo.PONTO_VILA;
+			default -> false;
+		};
+	}
+
+	static int irRua(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		String filtro = StringArgumentType.getString(ctx, "tipo");
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		String vista = StringArgumentType.getString(ctx, "vista");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<Achado> passam = new ArrayList<>();
+		int alcance = 0;
+		for (int busca : new int[] {1500, 4000}) {
+			alcance = busca;
+			passam.clear();
+			for (Achado a : perto(rodovias, px, pz, busca)) {
+				if (passa(a.objeto(), filtro)) {
+					passam.add(a);
+				}
+			}
+			if (passam.size() > indice) {
+				break;
+			}
+		}
+		if (passam.size() <= indice) {
+			String falha = "[dd] só há " + passam.size() + " (" + filtro + ") a até " + alcance + " blocos";
+			DevilsDenDev.LOGGER.info(falha);
+			ctx.getSource().sendFailure(Component.literal(falha));
+			return 0;
+		}
+		Objeto o = passam.get(indice).objeto();
+		int[] f = Sinalizacao.passo(o.rumo());
+		// a direita de quem olha na direção da frente
+		double dx = -f[1];
+		double dz = f[0];
+		double[] para = switch (vista) {
+			case "frente" -> new double[] {f[0], f[1]};
+			case "tras" -> new double[] {-f[0], -f[1]};
+			case "direita" -> new double[] {dx, dz};
+			case "esquerda" -> new double[] {-dx, -dz};
+			case "diagonal" -> new double[] {(f[0] + dx) / Math.sqrt(2), (f[1] + dz) / Math.sqrt(2)};
+			case "diagonal_esquerda" -> new double[] {(f[0] - dx) / Math.sqrt(2), (f[1] - dz) / Math.sqrt(2)};
+			default -> new double[] {0, 0};
+		};
+		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		double alvoX = o.x() + 0.5;
+		double alvoZ = o.z() + 0.5;
+		// o meio da peça: a cabeça do semáforo, a chapa da placa, o banco do abrigo, o chão da faixa
+		double alvoY = o.y() + switch (o.tipo()) {
+			case SEMAFORO -> 3.0;
+			case FAIXA, CRUZAMENTO -> 0.0;
+			case PONTO_METROPOLE -> 1.5;
+			default -> 2.0;
+		};
+		double camX = alvoX + para[0] * distancia;
+		double camZ = alvoZ + para[1] * distancia;
+		double camY = o.y() + IntegerArgumentType.getInteger(ctx, "altura");
+		camY = Math.max(camY, rodovias.greide().chaoEm((int) Math.floor(camX), (int) Math.floor(camZ)) + 2);
+		double horizontal = Math.hypot(alvoX - camX, alvoZ - camZ);
+		boolean deCima = vista.equals("cima");
+		float pitch = deCima ? 90 : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
+		float yaw = deCima ? 0 : (float) Math.toDegrees(Math.atan2(-(alvoX - camX), alvoZ - camZ));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
+		String texto = String.format(Locale.ROOT, "[dd] rua (%s) %d: %s %s em (%d, %d, %d), olhando para %s, %d blocos", filtro, indice,
+				o.tipo().name().toLowerCase(Locale.ROOT), o.estado(), o.x(), o.y(), o.z(), new String[] {"norte", "leste", "sul", "oeste"}[o.rumo() & 3],
+				o.blocos().size());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * A PARE com a palavra ao lado da sem palavra, para a foto (o dono decide qual vai para o mundo). Escreve
+	 * no mundo de teste: a placa escrita, e o concreto debaixo dela se o chão for a laje da calçada.
+	 */
+	static int compararPare(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		Rodovias rodovias = Rodovias.de(level);
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		List<Objeto> inteiras = new ArrayList<>();
+		for (Achado a : perto(rodovias, jogador.getBlockX(), jogador.getBlockZ(), 1500)) {
+			if (a.objeto().tipo() == Tipo.PARE && a.objeto().estado().startsWith("inteira")) {
+				inteiras.add(a.objeto());
+			}
+		}
+		if (inteiras.size() <= indice) {
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + inteiras.size() + " PARE inteiras a até 1500 blocos"));
+			return 0;
+		}
+		Objeto o = inteiras.get(indice);
+		int[] f = Sinalizacao.passo(o.rumo());
+		// a escrita fica 2 blocos mais perto do cruzamento (para trás da frente), na mesma calçada
+		int x = o.x() - 2 * f[0];
+		int z = o.z() - 2 * f[1];
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+		while (topo > o.y() - 3 && !level.getBlockState(pos.set(x, topo, z)).isFaceSturdy(level, pos, Direction.UP)
+				&& !level.getBlockState(pos).is(BlocosRuinas.LAJE_DE_CALCADA)) {
+			topo--;
+		}
+		if (level.getBlockState(pos.set(x, topo, z)).is(BlocosRuinas.LAJE_DE_CALCADA)) {
+			level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 3);
+		}
+		level.setBlock(pos.set(x, topo + 1, z), Blocks.AIR.defaultBlockState(), 3);
+		level.setBlock(pos.set(x, topo + 2, z), BlocosRuinas.PLACA_PARE_ESCRITA.defaultBlockState()
+				.setValue(HorizontalDirectionalBlock.FACING, Direction.from2DDataValue((o.rumo() + 2) & 3)), 3);
+		// a câmera na frente das duas, olhando para o meio delas
+		double meioX = (o.x() + x) / 2.0 + 0.5;
+		double meioZ = (o.z() + z) / 2.0 + 0.5;
+		double camX = meioX + f[0] * 6;
+		double camZ = meioZ + f[1] * 6;
+		double camY = o.y() + 1;
+		float yaw = (float) Math.toDegrees(Math.atan2(-(meioX - camX), meioZ - camZ));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, camX, camY, camZ, yaw, (float) Math.toDegrees(Math.atan2(camY + 1.62 - (o.y() + 2.5), 6)));
+		String texto = String.format(Locale.ROOT, "[dd] PARE sem palavra em (%d, %d, %d) e a escrita em (%d, %d, %d)", o.x(), o.y(), o.z(), x, topo + 1, z);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	static int mobiliario(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		String nome = StringArgumentType.getString(ctx, "nome");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		Map<String, Integer> porTipo = new TreeMap<>();
+		Map<String, Map<String, Integer>> porEstado = new TreeMap<>();
+		int blocos = 0;
+		List<Achado> achados = perto(rodovias, px, pz, raio);
+		Set<Sinalizacao> vistas = new HashSet<>();
+		int pintadas = 0;
+		for (Sinalizacao s : rodovias.sinalizacoesPerto(px - raio, pz - raio, px + raio, pz + raio)) {
+			if (vistas.add(s)) {
+				for (Sinalizacao.Pintura p : s.pinturas()) {
+					pintadas += Math.hypot(p.x() + 0.5 - px, p.z() + 0.5 - pz) <= raio ? 1 : 0;
+				}
+			}
+		}
+		for (Achado a : achados) {
+			Objeto o = a.objeto();
+			String tipo = o.tipo().name().toLowerCase(Locale.ROOT);
+			porTipo.merge(tipo, 1, Integer::sum);
+			porEstado.computeIfAbsent(tipo, k -> new TreeMap<>()).merge(o.estado(), 1, Integer::sum);
+			blocos += o.blocos().size();
+		}
+		Map<String, Object> json = new LinkedHashMap<>();
+		json.put("centro", Map.of("x", px, "z", pz));
+		json.put("raio", raio);
+		json.put("pecas", achados.size());
+		json.put("blocos_planejados", blocos);
+		json.put("colunas_pintadas", pintadas);
+		json.put("pare_com_palavra", Sinalizacao.PARE_COM_PALAVRA);
+		json.put("por_tipo", porTipo);
+		json.put("por_estado", porEstado);
+		try {
+			Path pasta = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
+			Files.createDirectories(pasta);
+			Files.writeString(pasta.resolve("mobiliario.json"), new GsonBuilder().setPrettyPrinting().create().toJson(json), StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] não deu para gravar: " + e));
+			return 0;
+		}
+		String texto = String.format(Locale.ROOT, "[dd] mobiliário '%s': %d peças a até %d blocos (%d colunas pintadas), por tipo %s", nome, achados.size(), raio,
+				pintadas, porTipo);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+}

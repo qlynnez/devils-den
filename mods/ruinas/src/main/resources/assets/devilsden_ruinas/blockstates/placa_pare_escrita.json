@@ -1,0 +1,246 @@
+{
+  "variants": {
+    "estado=inteira,facing=north,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita"
+    },
+    "estado=torta,facing=north,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita"
+      }
+    ],
+    "estado=caida,facing=north,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida"
+    },
+    "estado=inteira,facing=north,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_furada"
+    },
+    "estado=torta,facing=north,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras_furada"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente_furada"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda_furada"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita_furada"
+      }
+    ],
+    "estado=caida,facing=north,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida_furada"
+    },
+    "estado=toco,facing=north": [
+      {
+        "model": "devilsden_ruinas:block/placa_toco",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_toco_torto",
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=east,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita",
+      "y": 90
+    },
+    "estado=torta,facing=east,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida",
+      "y": 90
+    },
+    "estado=inteira,facing=east,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_furada",
+      "y": 90
+    },
+    "estado=torta,facing=east,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras_furada",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente_furada",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda_furada",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita_furada",
+        "y": 90
+      }
+    ],
+    "estado=caida,facing=east,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida_furada",
+      "y": 90
+    },
+    "estado=toco,facing=east": [
+      {
+        "model": "devilsden_ruinas:block/placa_toco",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_toco_torto",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=south,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita",
+      "y": 180
+    },
+    "estado=torta,facing=south,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida",
+      "y": 180
+    },
+    "estado=inteira,facing=south,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_furada",
+      "y": 180
+    },
+    "estado=torta,facing=south,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras_furada",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente_furada",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda_furada",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita_furada",
+        "y": 180
+      }
+    ],
+    "estado=caida,facing=south,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida_furada",
+      "y": 180
+    },
+    "estado=toco,facing=south": [
+      {
+        "model": "devilsden_ruinas:block/placa_toco",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_toco_torto",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "estado=inteira,facing=west,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita",
+      "y": 270
+    },
+    "estado=torta,facing=west,furada=false": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,furada=false": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida",
+      "y": 270
+    },
+    "estado=inteira,facing=west,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_furada",
+      "y": 270
+    },
+    "estado=torta,facing=west,furada=true": [
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_tras_furada",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_frente_furada",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_esquerda_furada",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_pare_escrita_torta_direita_furada",
+        "y": 270
+      }
+    ],
+    "estado=caida,facing=west,furada=true": {
+      "model": "devilsden_ruinas:block/placa_pare_escrita_caida_furada",
+      "y": 270
+    },
+    "estado=toco,facing=west": [
+      {
+        "model": "devilsden_ruinas:block/placa_toco",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_toco_torto",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

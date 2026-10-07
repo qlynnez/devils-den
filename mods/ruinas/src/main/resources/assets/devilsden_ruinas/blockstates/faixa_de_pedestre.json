@@ -1,0 +1,492 @@
+{
+  "variants": {
+    "axis=x,laje=false,piso=asfalto": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=false,piso=asfalto": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=true,piso=asfalto": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1_laje",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1_laje",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2_laje",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2_laje",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3_laje",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3_laje",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=true,piso=asfalto": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1_laje",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_1_laje",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2_laje",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_2_laje",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3_laje",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_asfalto_3_laje",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=false,piso=rachado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=false,piso=rachado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=true,piso=rachado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1_laje",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1_laje",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2_laje",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2_laje",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3_laje",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3_laje",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=true,piso=rachado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1_laje",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_1_laje",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2_laje",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_2_laje",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3_laje",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_rachado_3_laje",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=false,piso=arenoso": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=false,piso=arenoso": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=true,piso=arenoso": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1_laje",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1_laje",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2_laje",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2_laje",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3_laje",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3_laje",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=true,piso=arenoso": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1_laje",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_1_laje",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2_laje",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_2_laje",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3_laje",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_arenoso_3_laje",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=false,piso=empoeirado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=false,piso=empoeirado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "axis=x,laje=true,piso=empoeirado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1_laje",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1_laje",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2_laje",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2_laje",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3_laje",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3_laje",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "axis=z,laje=true,piso=empoeirado": [
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1_laje",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_1_laje",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2_laje",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_2_laje",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3_laje",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/faixa_de_pedestre_empoeirado_3_laje",
+        "y": 180,
+        "weight": 1
+      }
+    ]
+  }
+}

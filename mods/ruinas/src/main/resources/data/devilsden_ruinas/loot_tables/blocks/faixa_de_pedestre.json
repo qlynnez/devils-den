@@ -1,0 +1,133 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:laje_de_asfalto",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "asfalto",
+                    "laje": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:asfalto",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "asfalto",
+                    "laje": "false"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:laje_de_asfalto_rachado",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "rachado",
+                    "laje": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:asfalto_rachado",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "rachado",
+                    "laje": "false"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:laje_de_asfalto_arenoso",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "arenoso",
+                    "laje": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:asfalto_arenoso",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "arenoso",
+                    "laje": "false"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:laje_de_asfalto_empoeirado",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "empoeirado",
+                    "laje": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "devilsden_ruinas:asfalto_empoeirado",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "devilsden_ruinas:faixa_de_pedestre",
+                  "properties": {
+                    "piso": "empoeirado",
+                    "laje": "false"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

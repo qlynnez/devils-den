@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "#verso",
+    "haste": "devilsden_ruinas:block/haste_de_placa"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frente",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#verso"
+        },
+        "north": {
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ],
+          "texture": "#frente"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ],
+          "texture": "#frente"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#frente",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frente",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        -5
+      ],
+      "to": [
+        9,
+        2,
+        1
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            6
+          ],
+          "texture": "#haste",
+          "rotation": 90
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            6
+          ],
+          "texture": "#haste",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            7,
+            0,
+            9,
+            6
+          ],
+          "texture": "#haste",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            7,
+            0,
+            9,
+            6
+          ],
+          "texture": "#haste",
+          "rotation": 90
+        },
+        "north": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#haste"
+        },
+        "south": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#haste"
+        }
+      }
+    }
+  ]
+}

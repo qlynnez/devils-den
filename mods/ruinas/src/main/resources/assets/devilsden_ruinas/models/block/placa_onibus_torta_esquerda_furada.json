@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_ruinas:block/molde_placa_torta_esquerda",
+  "textures": {
+    "frente": "devilsden_ruinas:block/placa_onibus_furada",
+    "verso": "devilsden_ruinas:block/placa_onibus_furada_verso"
+  }
+}

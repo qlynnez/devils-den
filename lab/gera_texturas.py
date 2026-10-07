@@ -1190,6 +1190,311 @@ def liquido_no_balde(clara, media, escura):
     return img
 
 
+# =====================================================================================================
+# ----------------------------------------------- o mobiliario das ruas (o ajuste do M4a, 06/10/2026)
+# Os JSON (blockstates, modelos, loot) destes blocos saem de lab/gera_mobiliario.py.
+# A faixa de pedestre: a tinta branca gasta pintada POR CIMA do asfalto de cada bioma (o bloco da
+# faixa tem o piso como propriedade). A listra corre de cima a baixo (no topo do bloco, de norte a
+# sul), 8 pixels de tinta e 8 de asfalto: blocos lado a lado fazem a zebra. 3 desgastes por piso; o
+# blockstate sorteia um deles (e o giro de 180) pela posicao: nenhum bloco igual ao vizinho.
+TINTA_FAIXA = ["#A6A398", "#B1AEA3", "#BCB9AE"]
+FAIXA_GASTO = (0.10, 0.28, 0.50)          # a parte da tinta que ja' caiu, em cada desgaste
+PISOS_DA_FAIXA = {                         # piso -> (o asfalto, a cor que suja a tinta, quanto)
+    "asfalto": (asfalto, "#3F4043", 0.08),
+    "rachado": (asfalto_rachado, "#434447", 0.10),
+    "arenoso": (asfalto_arenoso, "#857761", 0.28),
+    "empoeirado": (asfalto_empoeirado, "#8E8D88", 0.20),
+}
+
+
+def faixa_de_pedestre(piso, desgaste):
+    """A listra da zebra (x 4 a 11), com a borda torta, falhas pelo ruido, a sujeira e uma rachadura
+    por cima. No deserto, onde a areia cobre o asfalto, ela cobre a tinta tambem."""
+    gerar, suja, quanto = PISOS_DA_FAIXA[piso]
+    img = gerar()
+    areia = img.mean(axis=2) > 100 if piso == "arenoso" else np.zeros((N, N), dtype=bool)
+    rng = np.random.default_rng(9401 + 10 * desgaste + list(PISOS_DA_FAIXA).index(piso))
+    tinta = paleta(normalizar(rng.random((N, N))), TINTA_FAIXA) * (1 - quanto) + hexa(suja) * quanto
+    listra = np.zeros((N, N), dtype=bool)
+    listra[:, 4:12] = True
+    lado = rng.random((N, 2))
+    listra[lado[:, 0] < 0.18, 3] = True
+    listra[lado[:, 0] > 0.86, 4] = False
+    listra[lado[:, 1] < 0.18, 12] = True
+    listra[lado[:, 1] > 0.86, 11] = False
+    gasto = normalizar(0.55 * ruido(rng, 4) + 0.25 * ruido(rng, 8) + 0.20 * rng.random((N, N))) < FAIXA_GASTO[desgaste]
+    pinta = listra & ~gasto & ~areia
+    img[pinta] = tinta[pinta]
+    img[pinta & (rng.random((N, N)) < 0.07)] *= 0.78
+    return _rachaduras(img, rng, 1 if desgaste < 2 else 2, "#28282A")
+
+
+# O semaforo apagado: a caixa preta encardida e as tres lentes apagadas (vermelha, amarela, verde), de
+# 4x4, na coluna u 6..9 (o modelo usa u 5..11 na frente). As lentes ficam nas linhas v 1-4, 6-9 e 11-14.
+CAIXA_DO_SEMAFORO = ["#232527", "#2A2C2E", "#313335", "#383A3C"]
+LENTES = {
+    "vermelha": (1, ["#3E1814", "#4E1E1A", "#5E2620", "#6E2E26"]),
+    "amarela": (6, ["#4A3A12", "#5A4818", "#6A5620", "#7A6428"]),
+    "verde": (11, ["#122E22", "#183A2C", "#204636", "#285240"]),
+}
+LENTE_REDONDA = [".##.", "####", "####", ".##."]
+
+
+def semaforo_caixa():
+    """O lado, o alto, o fundo, as palas e o gancho: chapa preta encardida, poeira no alto, pouca ferrugem."""
+    rng = np.random.default_rng(9411)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), CAIXA_DO_SEMAFORO)
+    img = _ferrugem(img, rng, 0.8, ("#4E3324", "#5E3C28", "#6E462E"))
+    img[0:2, :] = img[0:2, :] * 0.8 + hexa("#7A7268") * 0.2
+    return img
+
+
+def _lente(img, rng, y0, cores, estado):
+    for dy, linha in enumerate(LENTE_REDONDA):
+        for dx, ch in enumerate(linha):
+            if ch != "#":
+                continue
+            x, y = 6 + dx, y0 + dy
+            if estado == "vazia":
+                img[y, x] = hexa("#121212") if (dx, dy) not in ((0, 1), (3, 2)) else hexa("#4A3426")
+            elif estado == "quebrada" and rng.random() < 0.7:
+                img[y, x] = hexa("#0E0E0E")
+            else:
+                img[y, x] = hexa(cores[max(0, min(3, 3 - (dx + dy) // 2))]) + rng.uniform(-5, 5)
+    if estado == "inteira":
+        img[y0, 7] = img[y0, 7] * 0.5 + hexa("#B8B0A8") * 0.5      # o reflexo
+    img[max(0, y0 - 1), 6:10] *= 0.7                               # a sombra da pala
+
+
+def semaforo_frente(variante):
+    """'a' inteira; 'b' com a amarela quebrada; 'c' com a vermelha quebrada."""
+    rng = np.random.default_rng({"a": 9412, "b": 9413, "c": 9414}[variante])
+    img = semaforo_caixa() * 0.92
+    quebrada = {"a": None, "b": "amarela", "c": "vermelha"}[variante]
+    for nome, (y0, cores) in LENTES.items():
+        _lente(img, rng, y0, cores, "quebrada" if nome == quebrada else "inteira")
+    return _envelhecer(img, rng, 0.04, 0.05)
+
+
+def semaforo_carcaca():
+    """So' a estrutura: as lentes arrancadas (os buracos escuros) e mais ferrugem."""
+    rng = np.random.default_rng(9415)
+    img = semaforo_caixa() * 0.92
+    for y0, _ in LENTES.values():
+        _lente(img, rng, y0, None, "vazia")
+    return _ferrugem(img, rng, 0.78, ("#5E3A24", "#74462A", "#8A5530"))
+
+
+def semaforo_anteparo():
+    """O anteparo (a placa preta atras das lentes, u 3..12) com o friso amarelo desbotado na borda."""
+    rng = np.random.default_rng(9416)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#18191A", "#1E1F20", "#242526"])
+    amarelo = paleta(normalizar(rng.random((N, N))), ["#7A6A34", "#8A7A3A", "#968640"])
+    borda = np.zeros((N, N), dtype=bool)
+    borda[:, 3] = borda[:, 12] = True
+    borda[0, 3:13] = borda[N - 1, 3:13] = True
+    img[borda] = amarelo[borda]
+    return _envelhecer(_escorrido(img, rng, 2, 0.8), rng, 0.05, 0.1)
+
+
+# As placas (RGBA: o contorno e' o alfa; o bloco fica na camada cutout). Cada uma tem a frente, o verso
+# (a chapa galvanizada, com o alfa ESPELHADO: a face sul ve a textura ao contrario da norte) e a furada
+# (ferrugem e furos de bala, com o verso dela).
+FONTE_3X5 = {
+    "P": ["###", "#.#", "###", "#..", "#.."],
+    "A": [".#.", "#.#", "###", "#.#", "#.#"],
+    "R": ["##.", "#.#", "##.", "#.#", "#.#"],
+    "E": ["###", "#..", "##.", "#..", "###"],
+}
+PEDESTRE = ["..##..", "..##..", ".####.", "#.##.#", "..##..", ".#..#.", ".#..#.", "#....#"]
+EXCLAMACAO = ["##", "##", "##", "##", "##", "..", "##"]
+ONIBUS = [".######.", "#......#", "#.####.#", "#.####.#", "#.####.#", "#......#", "#.#..#.#", "########", ".##..##."]
+
+
+def _forma_da_placa(nome):
+    """A mascara da placa e o anel de 1 pixel por dentro do contorno."""
+    yy, xx = np.mgrid[0:N, 0:N]
+    cx, cy = xx + 0.5, yy + 0.5
+
+    def dentro(enc):
+        if nome == "octogono":
+            dx, dy = np.minimum(cx - enc, N - enc - cx), np.minimum(cy - enc, N - enc - cy)
+            return (dx >= 0) & (dy >= 0) & (dx + dy >= 4.7 - enc * 0.4)
+        if nome == "losango":
+            return np.abs(cx - 8) + np.abs(cy - 8) <= 8.0 - enc * 1.42
+        if nome == "triangulo":
+            return (cy >= 1 + enc * 2) & (cy <= 15 - enc) & (np.abs(cx - 8) <= (cy - 1) * 0.55 - enc * 1.1)
+        return (cx >= 2 + enc) & (cx <= 14 - enc) & (cy >= enc) & (cy <= N - enc)   # retangulo
+
+    fora = dentro(0)
+    return fora, fora & ~dentro(1)
+
+
+def _chapa_da_placa(semente, forma, fundo, anel):
+    rng = np.random.default_rng(semente)
+    fora, borda = _forma_da_placa(forma)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), fundo)
+    img[..., 3] = np.where(fora, 255, 0)
+    img[borda, :3] = paleta(normalizar(rng.random((N, N))), anel)[borda]
+    return img, borda, rng
+
+
+def _pintar(img, desenho, x0, y0, cor, rng):
+    for y, linha in enumerate(desenho):
+        for x, ch in enumerate(linha):
+            if ch == "#":
+                img[y0 + y, x0 + x, :3] = hexa(cor) + rng.uniform(-6, 6)
+
+
+def placa_pare(texto=None):
+    """O octogono vermelho de borda branca. Sem texto (o padrao): so' o octogono, a regra "sem palavras,
+    sem pais" dos letreiros. Com texto: 'PARE' na fonte 3x5 (15 pixels de largura), que so' cabe com o
+    anel branco aberto nas linhas do texto (previa 06/10/2026). As duas usam a mesma chapa (semente
+    9421): a placa_pare e a placa_pare_escrita so' diferem na palavra. O dono decide qual vai para o
+    mundo (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas)."""
+    img, borda, rng = _chapa_da_placa(9421, "octogono", ["#80261F", "#8C2C24", "#98322A"], ["#B8B4AA", "#C2BEB4"])
+    if texto:
+        img[borda[:, :] & (np.arange(N)[:, None] >= 6) & (np.arange(N)[:, None] <= 10), :3] = hexa("#8C2C24")
+        x = 1
+        for letra in texto:
+            _pintar(img, FONTE_3X5[letra], x, 6, "#CCC8BE", rng)
+            x += 4
+    return _envelhecer(img, rng, 0.04, 0.12)
+
+
+def placa_pedestre():
+    """O losango amarelo de borda preta com a pessoa de frente (a de lado nao se le em 16 pixels)."""
+    img, borda, rng = _chapa_da_placa(9422, "losango", ["#A8862C", "#B49034", "#BE9A3C"], ["#232120", "#2A2826"])
+    _pintar(img, PEDESTRE, 5, 4, "#1E1C1A", rng)
+    return _envelhecer(img, rng, 0.04, 0.15)
+
+
+def placa_atencao():
+    """O triangulo branco de borda vermelha com o '!' (o aviso geral, de qualquer pais)."""
+    img, borda, rng = _chapa_da_placa(9423, "triangulo", ["#B4B0A6", "#BEBAB0", "#C8C4BA"], ["#8C2C24", "#962F27"])
+    _pintar(img, EXCLAMACAO, 7, 6, "#1E1C1A", rng)
+    return _envelhecer(img, rng, 0.04, 0.12)
+
+
+def placa_onibus():
+    """O retangulo azul (12 de largura) de borda branca com o onibus de frente."""
+    img, borda, rng = _chapa_da_placa(9424, "retangulo", ["#24406A", "#2A4874", "#30507E"], ["#B0ACA2", "#B8B4AA"])
+    _pintar(img, ONIBUS, 4, 4, "#C8C4BA", rng)
+    return _envelhecer(img, rng, 0.04, 0.15)
+
+
+def _furada(frente, semente, furos=5):
+    """Ferrugem por cima da pintura e furos de bala: o pixel do furo fica transparente; em volta, o
+    metal cru e a ferrugem (a tinta saltou)."""
+    rng = np.random.default_rng(semente)
+    img = frente.copy()
+    fora = img[..., 3] > 0
+    mancha = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N))) > 0.66
+    tons = paleta(normalizar(rng.random((N, N))), ["#5E3A24", "#74462A", "#8A5530"])
+    img[mancha & fora, :3] = img[mancha & fora, :3] * 0.35 + tons[mancha & fora] * 0.65
+    ys, xs = np.nonzero(fora)
+    for _ in range(furos):
+        i = int(rng.integers(0, len(ys)))
+        y, x = int(ys[i]), int(xs[i])
+        if 1 <= x <= N - 2 and 1 <= y <= N - 2:
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if img[y + dy, x + dx, 3] > 0:
+                        img[y + dy, x + dx, :3] = hexa("#8E9092") if (dx + dy) % 2 else hexa("#6E4A30")
+            img[y, x, 3] = 0
+    return _envelhecer(img, rng, 0.05, 0.2)
+
+
+def _verso(frente, semente):
+    """O verso: chapa galvanizada com ferrugem, o mesmo contorno espelhado (com os mesmos furos)."""
+    rng = np.random.default_rng(semente)
+    img = np.zeros((N, N, 4))
+    img[..., :3] = _ferrugem(paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)),
+                                    ["#6E7074", "#787A7E", "#828488"]), rng, 0.7)
+    img[..., 3] = np.fliplr(frente[..., 3])
+    return img
+
+
+def haste_de_placa():
+    """O cano galvanizado da placa (2 pixels no modelo): cinza mais claro que o poste, faixas de cima a baixo."""
+    rng = np.random.default_rng(9431)
+    colunas = ruido(rng, 8)[0:1, :].repeat(N, axis=0)
+    img = paleta(normalizar(0.6 * colunas + 0.4 * rng.random((N, N))), ["#7A7D80", "#85888B", "#909396", "#9B9EA1"])
+    return _ferrugem(img, rng, 0.74, ("#6B412A", "#7C4D2E", "#8E5A34"))
+
+
+PLACAS = {  # tipo -> (gerador da frente, semente da furada, semente do verso)
+    "pare": (placa_pare, 9425, 9435),
+    "pare_escrita": (lambda: placa_pare("PARE"), 9429, 9439),
+    "pedestre": (placa_pedestre, 9426, 9436),
+    "atencao": (placa_atencao, 9427, 9437),
+    "onibus": (placa_onibus, 9428, 9438),
+}
+
+
+def _texturas_das_placas():
+    feitas = []
+    for tipo, (gerar, s_furo, s_verso) in PLACAS.items():
+        frente = gerar()
+        furada = _furada(frente, s_furo)
+        feitas += [(f"placa_{tipo}", frente), (f"placa_{tipo}_verso", _verso(frente, s_verso)),
+                   (f"placa_{tipo}_furada", furada), (f"placa_{tipo}_furada_verso", _verso(furada, s_verso))]
+    return feitas
+
+
+# O abrigo de onibus da metropole: a cobertura (chapa ondulada empoeirada), a testeira colorida, a
+# cobertura furada (RGBA) e o banco de chapa furada.
+def cobertura_do_ponto():
+    rng = np.random.default_rng(9441)
+    img = np.zeros((N, N, 3))
+    for x in range(N):
+        img[:, x] = hexa(["#4A5A5C", "#526466", "#3E4C4E", "#465658"][x % 4])
+    img += (rng.random((N, N, 1)) - 0.5) * 8
+    poeira = normalizar(ruido(rng, 4)) > 0.55
+    img[poeira] = img[poeira] * 0.6 + hexa("#7E7466") * 0.4
+    return _ferrugem(img, rng, 0.72, ("#5E3A24", "#74462A", "#8A5530"))
+
+
+def cobertura_do_ponto_furada():
+    rng = np.random.default_rng(9443)
+    img = np.concatenate([cobertura_do_ponto(), np.full((N, N, 1), 255.0)], axis=2)
+    buraco = normalizar(0.8 * ruido(rng, 4) + 0.2 * rng.random((N, N))) > 0.78
+    img[buraco, 3] = 0
+    return img
+
+
+def cobertura_do_ponto_borda():
+    rng = np.random.default_rng(9442)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#2E5E66", "#346870", "#3A727A"])
+    img[0, :] = img[N - 1, :] = hexa("#2A2C2E")
+    return _envelhecer(_escorrido(img, rng, 3), rng, 0.05, 0.18)
+
+
+def banco_do_ponto():
+    rng = np.random.default_rng(9444)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#5E6164", "#686B6E", "#727578"])
+    for y in range(1, N, 3):
+        for x in range(1, N, 3):
+            img[y, x] = hexa("#2A2C2E")
+    return _ferrugem(img, rng, 0.7, ("#5E3A24", "#74462A", "#8A5530"))
+
+
+def geradores_do_mobiliario():
+    """As entradas (mod, nome, gerador) para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    lista = [(m, f"faixa_de_pedestre_{p}_{d + 1}", (lambda p=p, d=d: faixa_de_pedestre(p, d)))
+             for p in PISOS_DA_FAIXA for d in range(3)]
+    lista += [(m, "semaforo_caixa", semaforo_caixa), (m, "semaforo_frente_a", lambda: semaforo_frente("a")),
+              (m, "semaforo_frente_b", lambda: semaforo_frente("b")), (m, "semaforo_frente_c", lambda: semaforo_frente("c")),
+              (m, "semaforo_carcaca", semaforo_carcaca), (m, "semaforo_anteparo", semaforo_anteparo),
+              (m, "haste_de_placa", haste_de_placa), (m, "cobertura_do_ponto", cobertura_do_ponto),
+              (m, "cobertura_do_ponto_furada", cobertura_do_ponto_furada), (m, "cobertura_do_ponto_borda", cobertura_do_ponto_borda),
+              (m, "banco_do_ponto", banco_do_ponto)]
+    lista += [(m, nome, (lambda img=img: img)) for nome, img in _texturas_das_placas()]
+    return lista
+
+
 GERADORES = [
     ("devilsden_terra", "areia_queimada", areia_queimada),
     ("devilsden_terra", "tronco_morto", tronco_morto_lado),
@@ -1260,6 +1565,7 @@ GERADORES = [
     ("devilsden_ruinas", "tambor_lado", tambor_lado),
     ("devilsden_ruinas", "tambor_topo", tambor_topo),
 ]
+GERADORES += geradores_do_mobiliario()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

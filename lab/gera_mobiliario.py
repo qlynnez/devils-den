@@ -1,0 +1,418 @@
+# -*- coding: utf-8 -*-
+"""GERA os JSON do mobiliario das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): os blockstates,
+os modelos de bloco e de item e as tabelas de loot dos blocos novos do mod Ruinas (a faixa de pedestre,
+o semaforo, o poste torto e o caido, as placas, a cobertura e o banco do ponto de onibus). As texturas
+saem de lab/gera_texturas.py; quem poe os blocos no mundo e' o Mobiliario (mods/ruinas).
+
+*** AS CONVENCOES ***
+- Os modelos sao desenhados virados para o NORTE (a frente, a face que se le, olha para -Z); o
+  blockstate gira o resto com "y": east 90, south 180, west 270 (sentido do relogio, visto de cima).
+- Torto = rotacao de elemento no JSON: so' -45/-22.5/0/22.5/45, um eixo por elemento; todos os
+  elementos de um modelo torto giram juntos em volta da mesma origem (o pe', o gancho).
+- Coordenadas de -16 a 32 (o jogo recusa fora disso): um modelo pode passar 1 bloco para cada lado.
+- Variantes de textura (desgaste, furada, lente quebrada) sao modelos-filho ("parent" + "textures") e o
+  blockstate sorteia pela posicao ([{model, weight}, ...]): o mesmo bloco nao fica igual ao vizinho.
+- A conferencia do fim (conferir) reprova o estado que nao casa com exatamente uma chave do
+  blockstate, o modelo citado que nao existe, a coordenada fora de -16..32 e o angulo recusado.
+
+    python lab/gera_mobiliario.py
+"""
+import itertools
+import json
+import os
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DESTINO = os.path.join(RAIZ, "mods", "ruinas", "src", "main", "resources")
+ASSETS = os.path.join(DESTINO, "assets", "devilsden_ruinas")
+LOOT = os.path.join(DESTINO, "data", "devilsden_ruinas", "loot_tables", "blocks")
+NS = "devilsden_ruinas:"
+GIRO = {"north": 0, "east": 90, "south": 180, "west": 270}
+ESCRITOS = {"blockstates": [], "block": [], "item": [], "loot": []}
+
+
+def escrever(pasta, nome, obj, tipo):
+    os.makedirs(pasta, exist_ok=True)
+    with open(os.path.join(pasta, nome + ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    ESCRITOS[tipo].append(nome)
+
+
+def modelo(nome, obj):
+    escrever(os.path.join(ASSETS, "models", "block"), nome, obj, "block")
+
+
+def estados(nome, obj):
+    escrever(os.path.join(ASSETS, "blockstates"), nome, obj, "blockstates")
+
+
+def item(nome, obj):
+    escrever(os.path.join(ASSETS, "models", "item"), nome, obj, "item")
+
+
+def loot(nome, entradas):
+    escrever(LOOT, nome, {"type": "minecraft:block", "pools": [{"rolls": 1.0, "bonus_rolls": 0.0, "entries": entradas,
+                                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]}, "loot")
+
+
+def tex(nome):
+    return NS + "block/" + nome
+
+
+def face(uv, textura, rotacao=None):
+    f = {"uv": uv, "texture": textura}
+    if rotacao:
+        f["rotation"] = rotacao
+    return f
+
+
+def caixa(de, ate, faces, giro=None):
+    e = {"from": de, "to": ate, "faces": faces}
+    if giro:
+        e["rotation"] = {"origin": giro[0], "axis": giro[1], "angle": giro[2]}
+    return e
+
+
+def todas(uv_lado, uv_ponta, textura, sem=()):
+    faces = {d: face(uv_lado, textura) for d in ("north", "south", "east", "west")}
+    faces.update({d: face(uv_ponta, textura) for d in ("up", "down")})
+    for d in sem:
+        faces.pop(d, None)
+    return faces
+
+
+def girar(elementos, origem, eixo, angulo):
+    return [dict(e, rotation={"origin": origem, "axis": eixo, "angle": angulo}) for e in elementos]
+
+
+def filho(pai, **texturas):
+    return {"parent": NS + "block/" + pai, "textures": {k: tex(v) for k, v in texturas.items()}}
+
+
+def var(m, y=0, peso=None):
+    v = {"model": NS + "block/" + m}
+    if y:
+        v["y"] = y
+    if peso:
+        v["weight"] = peso
+    return v
+
+
+def chave(**props):
+    return ",".join(f"{k}={v}" for k, v in sorted(props.items()))
+
+
+# ============================================================================ a faixa de pedestre
+PISOS = {"asfalto": ("asfalto", "laje_de_asfalto"), "rachado": ("asfalto_rachado", "laje_de_asfalto_rachado"),
+         "arenoso": ("asfalto_arenoso", "laje_de_asfalto_arenoso"), "empoeirado": ("asfalto_empoeirado", "laje_de_asfalto_empoeirado")}
+PESO_DO_DESGASTE = {1: 3, 2: 2, 3: 1}
+
+
+def faixa_de_pedestre():
+    variantes = {}
+    for piso, (base, _) in PISOS.items():
+        for d in (1, 2, 3):
+            t = {"top": tex(f"faixa_de_pedestre_{piso}_{d}"), "bottom": tex(base), "side": tex(base)}
+            modelo(f"faixa_de_pedestre_{piso}_{d}", {"parent": "minecraft:block/cube_bottom_top", "textures": t})
+            modelo(f"faixa_de_pedestre_{piso}_{d}_laje", {"parent": "minecraft:block/slab", "textures": t})
+        for laje, eixo in itertools.product(("false", "true"), ("x", "z")):
+            giros = (90, 270) if eixo == "x" else (0, 180)
+            fim = "_laje" if laje == "true" else ""
+            variantes[chave(axis=eixo, laje=laje, piso=piso)] = [var(f"faixa_de_pedestre_{piso}_{d}{fim}", y, PESO_DO_DESGASTE[d])
+                                                                 for d in (1, 2, 3) for y in giros]
+    estados("faixa_de_pedestre", {"variants": variantes})
+    item("faixa_de_pedestre", {"parent": NS + "block/faixa_de_pedestre_asfalto_1"})
+    # quebrou a faixa: volta o asfalto (ou a laje) do piso; a tinta nao se aproveita
+    filhos = []
+    for piso, (base, laje) in PISOS.items():
+        for e_laje, nome in (("true", laje), ("false", base)):
+            filhos.append({"type": "minecraft:item", "name": NS + nome, "conditions": [{
+                "condition": "minecraft:block_state_property", "block": NS + "faixa_de_pedestre",
+                "properties": {"piso": piso, "laje": e_laje}}]})
+    loot("faixa_de_pedestre", [{"type": "minecraft:alternatives", "children": filhos}])
+
+
+# ===================================================================================== o semaforo
+def _corpo_do_semaforo():
+    return caixa([5, 0, 6], [11, 16, 10], {
+        "north": face([5, 0, 11, 16], "#frente"), "south": face([5, 0, 11, 16], "#caixa"),
+        "east": face([6, 0, 10, 16], "#caixa"), "west": face([6, 0, 10, 16], "#caixa"),
+        "up": face([5, 6, 11, 10], "#caixa"), "down": face([5, 6, 11, 10], "#caixa")})
+
+
+def _pala(y):
+    """A pala (o bone' da lente): uma chapa de 6x1, 3 para fora, logo acima da lente."""
+    return caixa([5, y, 3], [11, y + 1, 6], {
+        "north": face([5, 0, 11, 1], "#caixa"), "east": face([3, 0, 6, 1], "#caixa"), "west": face([3, 0, 6, 1], "#caixa"),
+        "up": face([5, 3, 11, 6], "#caixa"), "down": face([5, 3, 11, 6], "#caixa")})
+
+
+GANCHO = caixa([7, 16, 7], [9, 22, 9], todas([7, 0, 9, 6], [7, 7, 9, 9], "#caixa", sem=("up", "down")))
+ANTEPARO = caixa([3, 0, 10], [13, 16, 11], {
+    "north": face([3, 0, 13, 16], "#anteparo"), "south": face([3, 0, 13, 16], "#anteparo"),
+    "east": face([3, 0, 4, 16], "#anteparo"), "west": face([12, 0, 13, 16], "#anteparo"),
+    "up": face([3, 0, 13, 1], "#anteparo"), "down": face([3, 15, 13, 16], "#anteparo")})
+PALAS = (15, 10, 5)  # acima da vermelha (y 11..15), da amarela (6..10) e da verde (1..5)
+
+
+def _semaforo_modelo(elementos, frente="semaforo_frente_a", ao=True):
+    m = {"parent": "minecraft:block/block",
+         "textures": {"particle": tex("semaforo_caixa"), "caixa": tex("semaforo_caixa"), "frente": tex(frente),
+                      "anteparo": tex("semaforo_anteparo")},
+         "elements": elementos}
+    if not ao:
+        m["ambientocclusion"] = False
+    return m
+
+
+def semaforo():
+    corpo = _corpo_do_semaforo()
+    palas = [_pala(y) for y in PALAS]
+    for pendurado, fim in ((True, ""), (False, "_no_poste")):
+        gancho = [GANCHO] if pendurado else []
+        modelo(f"semaforo_inteiro{fim}", _semaforo_modelo([corpo] + palas + gancho))
+        modelo(f"semaforo_inteiro{fim}_b", filho(f"semaforo_inteiro{fim}", frente="semaforo_frente_b"))
+        modelo(f"semaforo_anteparo{fim}", _semaforo_modelo([ANTEPARO, corpo] + palas + gancho))
+        modelo(f"semaforo_carcaca{fim}", _semaforo_modelo([corpo] + gancho, frente="semaforo_carcaca"))
+        sem_meio = [corpo, palas[0], palas[2]] + gancho     # o torto perdeu a pala do meio
+        if pendurado:   # balanca no gancho (de lado) ou girou nele
+            modelo("semaforo_torto_esquerda", _semaforo_modelo(girar(sem_meio, [8, 22, 8], "z", 22.5), "semaforo_frente_b", False))
+            modelo("semaforo_torto_direita", _semaforo_modelo(girar(sem_meio, [8, 22, 8], "z", -22.5), "semaforo_frente_c", False))
+            modelo("semaforo_torto_girado", _semaforo_modelo(girar(sem_meio, [8, 8, 8], "y", 45), "semaforo_frente_a", False))
+        else:           # tombou em cima do poste
+            modelo("semaforo_torto_no_poste_frente", _semaforo_modelo(girar(sem_meio, [8, 0, 8], "x", -22.5), "semaforo_frente_b", False))
+            modelo("semaforo_torto_no_poste_tras", _semaforo_modelo(girar(sem_meio, [8, 0, 8], "x", 22.5), "semaforo_frente_c", False))
+            modelo("semaforo_torto_no_poste_lado", _semaforo_modelo(girar(sem_meio, [8, 0, 8], "z", 22.5), "semaforo_frente_a", False))
+    # caido no chao, de costas (as lentes para cima, a vermelha para o norte), com a pala de cima de pe' e o gancho partido
+    deitado = caixa([5, 0, 0], [11, 4, 16], {
+        "up": face([5, 0, 11, 16], "#frente"), "down": face([5, 0, 11, 16], "#caixa"),
+        "north": face([5, 6, 11, 10], "#caixa"), "south": face([5, 6, 11, 10], "#caixa"),
+        "east": face([0, 6, 16, 10], "#caixa"), "west": face([0, 6, 16, 10], "#caixa")})
+    lip = caixa([5, 4, 0], [11, 7, 1], todas([5, 0, 11, 3], [5, 0, 11, 1], "#caixa"))
+    toco = caixa([7, 1, 16], [9, 3, 19], todas([7, 0, 9, 2], [7, 7, 9, 9], "#caixa"))
+    modelo("semaforo_caido", _semaforo_modelo([deitado, lip, toco]))
+    modelo("semaforo_caido_virado", _semaforo_modelo([dict(deitado, faces=dict(deitado["faces"], up=face([5, 0, 11, 16], "#caixa"),
+                                                                                down=face([5, 0, 11, 16], "#frente"))), toco]))
+    variantes = {}
+    for f, y in GIRO.items():
+        for pend, fim in (("true", ""), ("false", "_no_poste")):
+            variantes[chave(estado="inteiro", facing=f, pendurado=pend)] = [
+                var(f"semaforo_inteiro{fim}", y, 3), var(f"semaforo_inteiro{fim}_b", y, 1), var(f"semaforo_anteparo{fim}", y, 2)]
+            tortos = ("esquerda", "direita", "girado") if pend == "true" else ("no_poste_frente", "no_poste_tras", "no_poste_lado")
+            variantes[chave(estado="torto", facing=f, pendurado=pend)] = [var(f"semaforo_torto_{t}", y) for t in tortos]
+            variantes[chave(estado="carcaca", facing=f, pendurado=pend)] = var(f"semaforo_carcaca{fim}", y)
+        variantes[chave(estado="caido", facing=f)] = [var("semaforo_caido", y, 2), var("semaforo_caido_virado", y, 1)]
+    estados("semaforo", {"variants": variantes})
+    item("semaforo", {"parent": NS + "block/semaforo_inteiro_no_poste"})
+    loot("semaforo", [{"type": "minecraft:item", "name": NS + "semaforo"}])
+
+
+# ============================================================================ o poste torto e o caido
+def _cano(de_y, ate_y, giro):
+    """Um pedaco do cano de 4 pixels, de pe', com a textura na densidade certa (16 de altura no maximo)."""
+    alto = ate_y - de_y
+    return caixa([6, de_y, 6], [10, ate_y, 10], {
+        **{d: face([6, 0, 10, alto], "#poste") for d in ("north", "south", "east", "west")},
+        "up": face([6, 6, 10, 10], "#poste"), "down": face([6, 6, 10, 10], "#poste")}, giro)
+
+
+def postes():
+    base = {"parent": "minecraft:block/block", "ambientocclusion": False,
+            "textures": {"particle": tex("poste"), "poste": tex("poste")}}
+    # meia: dobrou 22,5 graus a partir do pe' do bloco; 24 pixels de cano (vai ate' y 22,2, 9,2 para a frente)
+    g = ([8, 0, 8], "x", -22.5)
+    modelo("poste_torto_meia", dict(base, elements=[_cano(0, 16, g), _cano(16, 24, g)]))
+    # forte: 45 graus; 16*raiz(2) = 22,63 pixels levam a ponta ao meio do pe' do bloco (0, +1, -1): emenda em escada
+    g = ([8, 0, 8], "x", -45)
+    modelo("poste_torto_forte", dict(base, elements=[_cano(0, 16, g), _cano(16, 22.63, g)]))
+    variantes = {chave(facing=f, inclinacao=i): var(f"poste_torto_{i}", y) for f, y in GIRO.items() for i in ("meia", "forte")}
+    estados("poste_torto", {"variants": variantes})
+    item("poste_torto", {"parent": NS + "block/poste_torto_meia"})
+    loot("poste_torto", [{"type": "minecraft:item", "name": NS + "poste"}])
+    # caido: o cano deitado NO CHAO (y 0..4), ao longo de X; as faixas da textura giram 90 para correr ao longo do cano
+    deitado = caixa([0, 0, 6], [16, 4, 10], {
+        **{d: face([6, 0, 10, 16], "#poste", 90) for d in ("north", "south", "up", "down")},
+        "east": face([6, 6, 10, 10], "#poste"), "west": face([6, 6, 10, 10], "#poste")})
+    modelo("poste_caido", dict(base, elements=[deitado]))
+    estados("poste_caido", {"variants": {"axis=x": var("poste_caido"), "axis=z": var("poste_caido", 90)}})
+    item("poste_caido", {"parent": NS + "block/poste_caido"})
+    loot("poste_caido", [{"type": "minecraft:item", "name": NS + "poste"}])
+
+
+# ======================================================================================= as placas
+# a PARE sem palavra (placa_pare) e a escrita (placa_pare_escrita): o dono decide qual vai para o mundo
+# (Sinalizacao.PARE_COM_PALAVRA, no mod Ruinas); as duas existem como bloco
+TIPOS_DE_PLACA = ("pare", "pare_escrita", "pedestre", "atencao", "onibus")
+
+
+def _haste(de_y, ate_y):
+    alto = ate_y - de_y
+    return caixa([7, de_y, 8], [9, ate_y, 10], {**{d: face([7, 0, 9, alto], "#haste") for d in ("north", "south", "east", "west")},
+                                               "up": face([7, 7, 9, 9], "#haste"), "down": face([7, 7, 9, 9], "#haste")})
+
+
+def _abracadeira(y):
+    return caixa([6.5, y, 8], [9.5, y + 1, 10.5], todas([6, 0, 9, 1], [6, 0, 9, 2], "#haste"))
+
+
+# a chapa de pe': 16x16, 1 de espessura (z 7..8); as bordas pegam a linha/coluna da textura da frente (o alfa corta)
+CHAPA = caixa([0, 16, 7], [16, 32, 8], {
+    "north": face([0, 0, 16, 16], "#frente"), "south": face([0, 0, 16, 16], "#verso"),
+    "east": face([0, 0, 1, 16], "#frente"), "west": face([15, 0, 16, 16], "#frente"),
+    "up": face([16, 0, 0, 1], "#frente"), "down": face([16, 15, 0, 16], "#frente")})
+PLACA_DE_PE = [_haste(-16, 0), _haste(0, 16), _haste(16, 30), CHAPA, _abracadeira(19), _abracadeira(28)]
+TORTAS = {"tras": ("x", 22.5), "frente": ("x", -22.5), "esquerda": ("z", 22.5), "direita": ("z", -22.5)}
+
+
+def _placa_molde(elementos):
+    return {"parent": "minecraft:block/block", "ambientocclusion": False,
+            "textures": {"particle": "#verso", "haste": tex("haste_de_placa")}, "elements": elementos}
+
+
+def placas():
+    # os moldes (sem frente nem verso): de pe', as 4 tortas, a caida e o toco
+    modelo("molde_placa_inteira", _placa_molde(PLACA_DE_PE))
+    for nome, (eixo, ang) in TORTAS.items():
+        modelo(f"molde_placa_torta_{nome}", _placa_molde(girar(PLACA_DE_PE, [8, -16, 9], eixo, ang)))
+    # caida de costas: a chapa deitada (a frente para cima, o alto da placa para o sul: textura girada 180) e um
+    # pedaco do cano partido indo para o pe' (o bloco ao norte, onde fica o toco)
+    deitada = caixa([0, 0, 0], [16, 1, 16], {
+        "up": face([0, 0, 16, 16], "#frente", 180), "down": face([0, 0, 16, 16], "#verso"),
+        "north": face([0, 15, 16, 16], "#frente"), "south": face([16, 0, 0, 1], "#frente"),
+        "east": face([0, 0, 1, 16], "#frente", 90), "west": face([15, 0, 16, 16], "#frente", 90)})
+    pedaco = caixa([7, 0, -5], [9, 2, 1], {**{d: face([7, 0, 9, 6], "#haste", 90) for d in ("east", "west", "up", "down")},
+                                          "north": face([7, 7, 9, 9], "#haste"), "south": face([7, 7, 9, 9], "#haste")})
+    modelo("molde_placa_caida", _placa_molde([deitada, pedaco]))
+    toco = [caixa([7, 0, 8], [9, 6, 10], todas([7, 10, 9, 16], [7, 7, 9, 9], "#haste")),
+            caixa([8, 6, 8], [9, 8, 9], todas([8, 8, 9, 10], [8, 7, 9, 8], "#haste"))]
+    modelo("placa_toco", {"parent": "minecraft:block/block", "textures": {"particle": tex("haste_de_placa"), "haste": tex("haste_de_placa")},
+                          "elements": toco})
+    modelo("placa_toco_torto", {"parent": "minecraft:block/block", "ambientocclusion": False,
+                                "textures": {"particle": tex("haste_de_placa"), "haste": tex("haste_de_placa")},
+                                "elements": girar(toco, [8, 0, 9], "x", 22.5)})
+    for tipo in TIPOS_DE_PLACA:
+        nome = f"placa_{tipo}"
+        for furada, fim in (("false", ""), ("true", "_furada")):
+            t = {"frente": f"placa_{tipo}{fim}", "verso": f"placa_{tipo}{fim}_verso"}
+            modelo(f"{nome}{fim}", filho("molde_placa_inteira", **t))
+            for torta in TORTAS:
+                modelo(f"{nome}_torta_{torta}{fim}", filho(f"molde_placa_torta_{torta}", **t))
+            modelo(f"{nome}_caida{fim}", filho("molde_placa_caida", **t))
+        variantes = {}
+        for f, y in GIRO.items():
+            for furada, fim in (("false", ""), ("true", "_furada")):
+                variantes[chave(estado="inteira", facing=f, furada=furada)] = var(f"{nome}{fim}", y)
+                variantes[chave(estado="torta", facing=f, furada=furada)] = [var(f"{nome}_torta_{t}{fim}", y) for t in TORTAS]
+                variantes[chave(estado="caida", facing=f, furada=furada)] = var(f"{nome}_caida{fim}", y)
+            variantes[chave(estado="toco", facing=f)] = [var("placa_toco", y, 2), var("placa_toco_torto", y, 1)]
+        estados(nome, {"variants": variantes})
+        item(nome, {"parent": "minecraft:item/generated", "textures": {"layer0": tex(nome)}})
+        loot(nome, [{"type": "minecraft:item", "name": NS + nome, "conditions": [{"condition": "minecraft:inverted", "term": {
+            "condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"estado": "toco"}}}]}])
+
+
+# ================================================================================ o abrigo de onibus
+def abrigo():
+    telhado = caixa([0, 0, 0], [16, 2, 16], {
+        "up": face([0, 0, 16, 16], "#telhado"), "down": face([0, 0, 16, 16], "#telhado"),
+        **{d: face([0, 0, 16, 2], "#borda") for d in ("north", "south", "east", "west")}})
+    testeira = caixa([0, -3, 0], [16, 2, 1], {
+        "north": face([0, 0, 16, 5], "#borda"), "south": face([0, 0, 16, 5], "#borda"),
+        "east": face([0, 0, 1, 5], "#borda"), "west": face([15, 0, 16, 5], "#borda"),
+        "up": face([0, 0, 16, 1], "#borda"), "down": face([0, 4, 16, 5], "#borda")})
+    base = {"parent": "minecraft:block/block",
+            "textures": {"particle": tex("cobertura_do_ponto"), "telhado": tex("cobertura_do_ponto"), "borda": tex("cobertura_do_ponto_borda")}}
+    for frente, fim in ((True, ""), (False, "_sem_frente")):
+        els = [telhado, testeira] if frente else [telhado]
+        modelo(f"cobertura_do_ponto{fim}", dict(base, elements=els))
+        modelo(f"cobertura_do_ponto{fim}_torta", dict(base, ambientocclusion=False, elements=girar(els, [8, 1, 16], "x", -22.5)))
+        for m in (f"cobertura_do_ponto{fim}", f"cobertura_do_ponto{fim}_torta"):
+            modelo(m + "_furada", filho(m, telhado="cobertura_do_ponto_furada"))
+    variantes = {}
+    for f, y in GIRO.items():
+        for frente, fim in (("true", ""), ("false", "_sem_frente")):
+            for estado, e in (("inteira", ""), ("torta", "_torta")):
+                m = f"cobertura_do_ponto{fim}{e}"
+                variantes[chave(estado=estado, facing=f, frente=frente)] = [var(m, y, 3), var(m + "_furada", y, 1)]
+    estados("cobertura_do_ponto", {"variants": variantes})
+    item("cobertura_do_ponto", {"parent": NS + "block/cobertura_do_ponto"})
+    loot("cobertura_do_ponto", [{"type": "minecraft:item", "name": NS + "cobertura_do_ponto"}])
+
+    # o banco: virado para o norte (quem senta olha para o norte, a rua); o encosto no sul
+    def pe(x):
+        return [caixa([x, 0, 6], [x + 2, 7, 9], todas([6, 9, 8, 16], [6, 6, 8, 9], "#metal")),
+                caixa([x, 0, 3], [x + 2, 1, 12], todas([3, 15, 12, 16], [3, 0, 12, 2], "#metal"))]
+    assento = caixa([0, 7, 3], [16, 9, 12], {"up": face([0, 3, 16, 12], "#banco"), "down": face([0, 3, 16, 12], "#banco"),
+                                             **{d: face([0, 7, 16, 9], "#banco") for d in ("north", "south")},
+                                             **{d: face([3, 7, 12, 9], "#banco") for d in ("east", "west")}})
+    encosto = [caixa([0, 11, 12], [16, 15, 13], {**{d: face([0, 1, 16, 5], "#banco") for d in ("north", "south")},
+                                                 **{d: face([12, 1, 13, 5], "#banco") for d in ("east", "west", "up", "down")}}),
+               caixa([1, 9, 12], [3, 11, 13], todas([1, 5, 3, 7], [1, 12, 3, 13], "#metal")),
+               caixa([13, 9, 12], [15, 11, 13], todas([13, 5, 15, 7], [13, 12, 15, 13], "#metal"))]
+    bb = {"parent": "minecraft:block/block", "textures": {"particle": tex("banco_do_ponto"), "banco": tex("banco_do_ponto"), "metal": tex("poste")}}
+    modelo("banco_do_ponto", dict(bb, elements=[assento] + encosto + pe(1) + pe(13)))
+    modelo("banco_do_ponto_sem_encosto", dict(bb, elements=[assento] + pe(1) + pe(13)))
+    # quebrado: o pe' do oeste sumiu; o assento e o encosto desceram 22,5 graus em volta do pe' do leste
+    modelo("banco_do_ponto_quebrado", dict(bb, ambientocclusion=False, elements=girar([assento] + encosto, [14, 9, 7], "z", 22.5) + pe(13)))
+    variantes = {}
+    for f, y in GIRO.items():
+        variantes[chave(estado="inteiro", facing=f)] = [var("banco_do_ponto", y, 2), var("banco_do_ponto_sem_encosto", y, 1)]
+        variantes[chave(estado="quebrado", facing=f)] = var("banco_do_ponto_quebrado", y)
+    estados("banco_do_ponto", {"variants": variantes})
+    item("banco_do_ponto", {"parent": NS + "block/banco_do_ponto"})
+    loot("banco_do_ponto", [{"type": "minecraft:item", "name": NS + "banco_do_ponto"}])
+
+
+# ================================================================================ a conferencia
+PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockstate cobre cada estado uma vez so')
+    "faixa_de_pedestre": {"axis": ["x", "z"], "laje": ["false", "true"], "piso": list(PISOS)},
+    "semaforo": {"estado": ["inteiro", "torto", "carcaca", "caido"], "facing": list(GIRO), "pendurado": ["false", "true"]},
+    "poste_torto": {"facing": list(GIRO), "inclinacao": ["meia", "forte"]},
+    "poste_caido": {"axis": ["x", "z"]},
+    **{f"placa_{t}": {"estado": ["inteira", "torta", "caida", "toco"], "facing": list(GIRO), "furada": ["false", "true"]}
+       for t in TIPOS_DE_PLACA},
+    "cobertura_do_ponto": {"estado": ["inteira", "torta"], "facing": list(GIRO), "frente": ["false", "true"]},
+    "banco_do_ponto": {"estado": ["inteiro", "quebrado"], "facing": list(GIRO)},
+}
+
+
+def conferir():
+    pasta_bs = os.path.join(ASSETS, "blockstates")
+    pasta_m = os.path.join(ASSETS, "models", "block")
+    modelos = {n: json.load(open(os.path.join(pasta_m, n + ".json"), encoding="utf-8")) for n in ESCRITOS["block"]}
+    erros = 0
+    for nome, props in PROPRIEDADES.items():
+        bs = json.load(open(os.path.join(pasta_bs, nome + ".json"), encoding="utf-8"))["variants"]
+        regras = [dict(p.split("=") for p in k.split(",")) for k in bs]
+        nomes = list(props)
+        for combo in itertools.product(*props.values()):
+            estado = dict(zip(nomes, combo))
+            quantos = sum(all(estado[k] == v for k, v in r.items()) for r in regras)
+            if quantos != 1:
+                print("ERRO", nome, estado, "casa com", quantos, "chaves")
+                erros += 1
+        for v in bs.values():
+            for x in (v if isinstance(v, list) else [v]):
+                m = x["model"].split("block/")[1]
+                if m not in modelos:
+                    print("ERRO", nome, "modelo inexistente", m)
+                    erros += 1
+    for n, m in modelos.items():
+        for e in m.get("elements", []):
+            for c in e["from"] + e["to"]:
+                if c < -16 or c > 32:
+                    print("ERRO", n, "fora de -16..32", e["from"], e["to"])
+                    erros += 1
+            if "rotation" in e and e["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
+                print("ERRO", n, "angulo", e["rotation"]["angle"])
+                erros += 1
+    print({k: len(v) for k, v in ESCRITOS.items()}, "erros:", erros)
+
+
+if __name__ == "__main__":
+    faixa_de_pedestre()
+    semaforo()
+    postes()
+    placas()
+    abrigo()
+    conferir()

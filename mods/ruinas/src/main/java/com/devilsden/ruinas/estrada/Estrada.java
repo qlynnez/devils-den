@@ -9,6 +9,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.cidade.Construcao;
 import com.devilsden.ruinas.cidade.Terraplenagem;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -56,7 +57,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * larguras de cada via estão em Povoados.Via.
  * Antes das estradas, na metrópole, o chão aplainado (Terraplenagem, M3c3); a rodovia que chega nela
  * termina na primeira rua (Rodovias.faixaConstruida). Depois das estradas, o mesmo chunk recebe os
- * prédios das vilas e das ruínas (Construcao).
+ * prédios das vilas e das ruínas (Construcao) e o mobiliário das ruas (Sinalizacao, Mobiliario: os
+ * semáforos, as faixas de pedestre, as placas e os pontos de ônibus).
  */
 public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/** Meia largura da pista da rodovia: 7 blocos de asfalto (as larguras de cada via estão em Povoados.Via). */
@@ -124,8 +126,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				postes(level, rodovias.desgaste(), x0, z0, trechos, colunas);
 			}
 		}
-		// depois das estradas, os prédios das vilas e das ruínas; depois, o que os outros mods pediram (os carros)
+		// depois das estradas, os prédios das vilas e das ruínas, o mobiliário das ruas e o que os outros mods pediram (os carros)
 		fez = Construcao.construir(level, x0, z0, rodovias) || fez;
+		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
+		// Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods.
+		fez = Mobiliario.construir(level, x0, z0, rodovias, trechos) || fez;
 		for (DepoisDasRuinas depois : DEPOIS) {
 			fez = depois.construir(level, x0, z0, rodovias) || fez;
 		}
@@ -177,7 +182,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		double a = Math.abs(c.lado());
 		Via via = c.trecho().via();
 		double meiaPista = via.meiaPista;
-		double borda = via.borda;
+		// a mesma regra do mobiliário das ruas (Leito.faixa): canteiro, pista, calçada (ou acostamento) e fora
+		Leito.Faixa faixa = Leito.faixa(via, a);
 		int h = (int) Math.floor(c.altura());
 		boolean meioBloco = c.altura() - h >= 0.5;
 		int chao = chao(level, pos, x, z);
@@ -185,8 +191,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		Piso piso = Piso.de(level.getBiome(pos.set(x, h, z)));
 		boolean destruido = d.destruido(c.trecho(), c.estacao());
 
-		if (a >= borda) {
-			talude(level, pos, x, z, h, chao, ponte, (int) Math.ceil(a - borda + 1e-6), piso);
+		if (faixa == Leito.Faixa.FORA) {
+			talude(level, pos, x, z, h, chao, ponte, (int) Math.ceil(a - via.borda + 1e-6), piso);
 			return;
 		}
 		if (ponte) {
@@ -209,9 +215,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		limparAcima(level, pos, x, h + 1, z);
 		if (destruido) {
 			entulho(level, pos, x, z, h, piso, d);
-		} else if (via == Via.AVENIDA && a < CANTEIRO) {
+		} else if (faixa == Leito.Faixa.CANTEIRO) {
 			canteiro(level, pos, x, z, h, meioBloco, c, d);
-		} else if (a < meiaPista) {
+		} else if (faixa == Leito.Faixa.PISTA) {
 			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
 			colocar(level, pos.set(x, h, z), BlocosRuinas.CONCRETO);
@@ -520,8 +526,11 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		return Piso.de(level.getBiome(pos)).aterro;
 	}
 
+	/** O que a estrada (e o mobiliário das ruas) pôs em pé: não é chão, e o corte não tira. */
 	private static boolean daEstrada(BlockState s) {
-		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA);
+		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA) || s.is(BlocosRuinas.SEMAFORO) || s.is(BlocosRuinas.POSTE_TORTO)
+				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
+				|| s.is(BlocosRuinas.BANCO_DO_PONTO);
 	}
 
 	private static void colocar(WorldGenLevel level, BlockPos pos, Block bloco) {

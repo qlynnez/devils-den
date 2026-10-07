@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/semaforo_inteiro",
+  "textures": {
+    "frente": "devilsden_ruinas:block/semaforo_frente_b"
+  }
+}
