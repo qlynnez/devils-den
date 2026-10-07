@@ -1,0 +1,157 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/cruz_da_ferrovia",
+    "poste": "devilsden_ruinas:block/poste",
+    "cruz": "devilsden_ruinas:block/cruz_da_ferrovia",
+    "verso": "devilsden_ruinas:block/cruz_verso"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "south": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "east": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "west": {
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ],
+          "texture": "#poste"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#poste"
+        },
+        "down": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#poste"
+        }
+      }
+    },
+    {
+      "from": [
+        -2,
+        0,
+        5.25
+      ],
+      "to": [
+        18,
+        20,
+        5.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cruz"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#verso"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            1,
+            16
+          ],
+          "texture": "#cruz"
+        },
+        "west": {
+          "uv": [
+            15,
+            0,
+            16,
+            16
+          ],
+          "texture": "#cruz"
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            0,
+            1
+          ],
+          "texture": "#cruz"
+        },
+        "down": {
+          "uv": [
+            16,
+            15,
+            0,
+            16
+          ],
+          "texture": "#cruz"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    }
+  ]
+}

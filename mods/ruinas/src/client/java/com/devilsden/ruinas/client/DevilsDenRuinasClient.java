@@ -6,6 +6,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 
 /**
  * Como os blocos das Ruínas aparecem na tela: os vidros são translúcidos; a grade, o alambrado, o toldo e a bandeira têm vãos. As
@@ -15,6 +16,11 @@ import net.minecraft.client.renderer.RenderType;
 public class DevilsDenRuinasClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// a passagem de nível (M4A1a): a cruz e a placa de aviso são recortadas; a cancela desenha a lança em qualquer ângulo
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.CRUZ_DA_FERROVIA, BlocosRuinas.PLACA_PASSAGEM,
+				BlocosRuinas.PECA_DA_CANCELA);
+		GuardaDoQuadro.iniciar();
+		BlockEntityRenderers.register(BlocosRuinas.TIPO_CANCELA, CancelaRenderer::new);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), BlocosRuinas.VIDRO_QUEBRADO, BlocosRuinas.VIDRO_SUJO, BlocosRuinas.VIDRO_FUME);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.GRADE_ENFERRUJADA, BlocosRuinas.ALAMBRADO, BlocosRuinas.TOLDO_VERMELHO,
 				BlocosRuinas.TOLDO_VERDE, BlocosRuinas.TOLDO_AZUL, BlocosRuinas.BANDEIRA, BlocosRuinas.PLACA_PARE, BlocosRuinas.PLACA_PARE_ESCRITA,

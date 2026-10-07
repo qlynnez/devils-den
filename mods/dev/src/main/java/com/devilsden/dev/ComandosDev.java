@@ -71,7 +71,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md. Os do loot (M3d: loot,
  * baus, ir_bau, abrir_bau, fechar), em ComandosLoot. Os dos carros (M4a: carros, ir_carro), em ComandosCarros. Os do
  * mobiliário das ruas (o ajuste do M4a: mobiliario, ir_rua, comparar_pare, placas), em ComandosRuas. Os da ferrovia
- * (M4A1a: ferrovia perfil), em ComandosFerrovia.
+ * (M4A1a: ferrovia perfil e, em VitrineDaFerrovia, ferrovia vitrine), em ComandosFerrovia; o da sinalização da
+ * passagem de nível (cancela vitrine), em ComandosCancela.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -208,6 +209,7 @@ public final class ComandosDev {
 				.then(Commands.literal("placas")
 						.then(Commands.argument("tipo", StringArgumentType.word())
 								.executes(ComandosRuas::placas)))
+				.then(ComandosCancela.comando())
 				.then(Commands.literal("perfil")
 						.then(Commands.argument("x", IntegerArgumentType.integer())
 								.then(Commands.argument("z", IntegerArgumentType.integer())

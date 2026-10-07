@@ -1,0 +1,102 @@
+# Os retoques de 07/10/2026, as fotos que a rodada m4a-retoques-07 deixou mal enquadradas (proposta do agente): o
+# ônibus de perto (as folhas da porta dobradas para dentro; as rodas no asfalto, rente ao chão), a frente batida dos
+# compridos de frente, a placa de pedestres, mais dois carros batidos no poste, o quartel dos bombeiros de frente e o
+# bicicletário com a bicicleta presa (na vila do mercado, a 2 km da outra: o ir_rua acha longe, o ir_carro não).
+# Mesmo mundo (teste_m4g).
+mundo teste_m4g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 80 0 90
+sincronizar 3000
+comando dd ir_carro onibus+porta 0 aberta 4 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_porta_perto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+porta 0 diagonal_direita 7 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_porta_diagonal
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+avenida 0 esquerda 8 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_rodas_perto
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus 2 direita 8 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_rodas_perto_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro onibus+frente_pesada 0 frente 11 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_onibus_frente_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_bau+frente_pesada 0 frente 9 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bau_frente_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro caminhao_aberto+frente_pesada 0 frente 9 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_aberto_frente
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro basculante+frente_pesada 0 frente 9 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_basculante_frente_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_rua pedestre 1 frente 5 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_placa_pedestre_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro no_poste 2 diagonal 7 3
+sincronizar 3000
+esperar 300
+foto m4a_retoques_no_poste_c
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_carro rodovia+no_poste 0 diagonal_direita 6 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_no_poste_rodovia_b
+comando dd ir -2720 -4573 80 0 90
+sincronizar 1000
+comando dd ir_predio bombeiros 0 fora 16 5 12
+sincronizar 3000
+esperar 300
+foto m4a_retoques_quartel_bombeiros_b
+comando dd ir 502 -3444 90 0 90
+sincronizar 3000
+comando dd ir_rua bicicletario 0 diagonal 5 2
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicletario_c
+comando dd ir 502 -3444 90 0 90
+sincronizar 1000
+comando dd ir_carro bicicletario 0 diagonal 4 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicleta_presa_b
+comando dd ir 502 -3444 90 0 90
+sincronizar 1000
+comando dd ir_carro bicicletario 0 frente 3 1
+sincronizar 3000
+esperar 300
+foto m4a_retoques_bicicleta_presa_c
+sair

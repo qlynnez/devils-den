@@ -1,0 +1,79 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/lanca",
+    "lanca": "devilsden_ruinas:block/lanca",
+    "refletor": "devilsden_ruinas:block/sinal_lente"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        7,
+        7.25
+      ],
+      "to": [
+        16,
+        9,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            7,
+            16,
+            9
+          ],
+          "texture": "#lanca"
+        },
+        "south": {
+          "uv": [
+            0,
+            7,
+            16,
+            9
+          ],
+          "texture": "#lanca"
+        },
+        "up": {
+          "uv": [
+            0,
+            7.25,
+            16,
+            8.75
+          ],
+          "texture": "#lanca"
+        },
+        "down": {
+          "uv": [
+            0,
+            7.25,
+            16,
+            8.75
+          ],
+          "texture": "#lanca"
+        },
+        "east": {
+          "uv": [
+            7.25,
+            7,
+            8.75,
+            9
+          ],
+          "texture": "#lanca"
+        },
+        "west": {
+          "uv": [
+            7.25,
+            7,
+            8.75,
+            9
+          ],
+          "texture": "#lanca"
+        }
+      }
+    }
+  ]
+}

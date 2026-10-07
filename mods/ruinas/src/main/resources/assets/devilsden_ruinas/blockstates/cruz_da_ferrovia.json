@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "estado=inteira,rotation=0": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_0",
+      "y": 180
+    },
+    "estado=inteira,rotation=1": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_1",
+      "y": 180
+    },
+    "estado=inteira,rotation=2": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_2",
+      "y": 180
+    },
+    "estado=inteira,rotation=3": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_3",
+      "y": 270
+    },
+    "estado=inteira,rotation=4": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_0",
+      "y": 270
+    },
+    "estado=inteira,rotation=5": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_1",
+      "y": 270
+    },
+    "estado=inteira,rotation=6": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_2",
+      "y": 270
+    },
+    "estado=inteira,rotation=7": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_3"
+    },
+    "estado=inteira,rotation=8": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_0"
+    },
+    "estado=inteira,rotation=9": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_1"
+    },
+    "estado=inteira,rotation=10": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_2"
+    },
+    "estado=inteira,rotation=11": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_3",
+      "y": 90
+    },
+    "estado=inteira,rotation=12": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_0",
+      "y": 90
+    },
+    "estado=inteira,rotation=13": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_1",
+      "y": 90
+    },
+    "estado=inteira,rotation=14": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_2",
+      "y": 90
+    },
+    "estado=inteira,rotation=15": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_inteira_3",
+      "y": 180
+    },
+    "estado=desbotada,rotation=0": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_0",
+      "y": 180
+    },
+    "estado=desbotada,rotation=1": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_1",
+      "y": 180
+    },
+    "estado=desbotada,rotation=2": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_2",
+      "y": 180
+    },
+    "estado=desbotada,rotation=3": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_3",
+      "y": 270
+    },
+    "estado=desbotada,rotation=4": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_0",
+      "y": 270
+    },
+    "estado=desbotada,rotation=5": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_1",
+      "y": 270
+    },
+    "estado=desbotada,rotation=6": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_2",
+      "y": 270
+    },
+    "estado=desbotada,rotation=7": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_3"
+    },
+    "estado=desbotada,rotation=8": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_0"
+    },
+    "estado=desbotada,rotation=9": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_1"
+    },
+    "estado=desbotada,rotation=10": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_2"
+    },
+    "estado=desbotada,rotation=11": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_3",
+      "y": 90
+    },
+    "estado=desbotada,rotation=12": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_0",
+      "y": 90
+    },
+    "estado=desbotada,rotation=13": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_1",
+      "y": 90
+    },
+    "estado=desbotada,rotation=14": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_2",
+      "y": 90
+    },
+    "estado=desbotada,rotation=15": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_desbotada_3",
+      "y": 180
+    },
+    "estado=meia,rotation=0": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_0",
+      "y": 180
+    },
+    "estado=meia,rotation=1": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_1",
+      "y": 180
+    },
+    "estado=meia,rotation=2": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_2",
+      "y": 180
+    },
+    "estado=meia,rotation=3": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_3",
+      "y": 270
+    },
+    "estado=meia,rotation=4": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_0",
+      "y": 270
+    },
+    "estado=meia,rotation=5": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_1",
+      "y": 270
+    },
+    "estado=meia,rotation=6": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_2",
+      "y": 270
+    },
+    "estado=meia,rotation=7": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_3"
+    },
+    "estado=meia,rotation=8": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_0"
+    },
+    "estado=meia,rotation=9": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_1"
+    },
+    "estado=meia,rotation=10": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_2"
+    },
+    "estado=meia,rotation=11": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_3",
+      "y": 90
+    },
+    "estado=meia,rotation=12": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_0",
+      "y": 90
+    },
+    "estado=meia,rotation=13": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_1",
+      "y": 90
+    },
+    "estado=meia,rotation=14": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_2",
+      "y": 90
+    },
+    "estado=meia,rotation=15": {
+      "model": "devilsden_ruinas:block/cruz_da_ferrovia_meia_3",
+      "y": 180
+    }
+  }
+}

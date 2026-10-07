@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, ComandosCancela), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -254,6 +254,16 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     pátio, a parte de cada obra (leito, túnel, viaduto), os túneis por km, as passagens por tipo (nível, por
     cima, por baixo, cortada), a maior subida, o custo (as medidas do chão antes e depois, e o tempo) e cada
     trilho. Mede o relevo de verdade antes de fechar a subida de 1 em 40.
+- `/dd cancela vitrine` (desde o M4A1a, em ComandosCancela; ver [[10-a-ferrovia]]): ao lado de quem chamou (para +x e
+  +z), num chão plano posto pelo comando, as fileiras da sinalização da passagem de nível: a lança abaixada em 0, 17,
+  33, 45, 70, 135 e 200 graus (o "qualquer ângulo" do dono); a levantada, a quebrada (o toco e o pedaço no asfalto),
+  a caída no chão, a sem lança e as desbotadas; o mastro sem o topo, o derrubado e o ausente, o sinal quebrado e o que
+  falta uma luz, a cruz desbotada, a meia e a torta, o mastro de 2 postes e a passagem sem cancela; a placa de aviso
+  inteira, torta, caída, toco e furada. Mais duas passagens planejadas pela conta (a FECHADA, com o trilho a 60°, e a
+  ABANDONADA, a 40°) numa rodovia reta de teste, com as placas de aviso nas duas mãos (o trilho é um risco de
+  cascalho). Em todos os mastros, o sinal e a cruz olham para a frente da caixa de cada lança, como na passagem
+  planejada (⛑ 07/10/2026: olhando todos para o norte, a vitrine escondia a lança levantada atravessando a luz). Leva a
+  câmera para a frente da primeira fileira e diz onde ficam as outras. ⚠ Escreve no mundo de teste.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

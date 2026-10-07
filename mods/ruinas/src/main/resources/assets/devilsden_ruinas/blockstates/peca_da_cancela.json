@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "parte=caixa": {
+      "model": "devilsden_ruinas:block/peca_caixa"
+    },
+    "parte=contrapeso": {
+      "model": "devilsden_ruinas:block/peca_contrapeso"
+    },
+    "parte=lanca": {
+      "model": "devilsden_ruinas:block/peca_lanca"
+    },
+    "parte=lanca_desbotada": {
+      "model": "devilsden_ruinas:block/peca_lanca_desbotada"
+    },
+    "parte=ponta": {
+      "model": "devilsden_ruinas:block/peca_ponta"
+    },
+    "parte=ponta_desbotada": {
+      "model": "devilsden_ruinas:block/peca_ponta_desbotada"
+    },
+    "parte=partida": {
+      "model": "devilsden_ruinas:block/peca_partida"
+    },
+    "parte=partida_desbotada": {
+      "model": "devilsden_ruinas:block/peca_partida_desbotada"
+    }
+  }
+}

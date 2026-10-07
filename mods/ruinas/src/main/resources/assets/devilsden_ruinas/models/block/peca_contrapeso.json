@@ -1,0 +1,147 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "devilsden_ruinas:block/concreto",
+    "metal": "devilsden_ruinas:block/luminaria",
+    "peso": "devilsden_ruinas:block/concreto"
+  },
+  "elements": [
+    {
+      "from": [
+        -5,
+        7.25,
+        7.5
+      ],
+      "to": [
+        0,
+        8.75,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            7.25,
+            16,
+            8.75
+          ],
+          "texture": "#metal"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            7.25,
+            1.0,
+            8.75
+          ],
+          "texture": "#metal"
+        },
+        "west": {
+          "uv": [
+            7.5,
+            7.25,
+            8.5,
+            8.75
+          ],
+          "texture": "#metal"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            7.25,
+            8.5,
+            8.75
+          ],
+          "texture": "#metal"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.5
+          ],
+          "texture": "#metal"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            7.5,
+            1.0,
+            8.5
+          ],
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        -9,
+        5,
+        6.5
+      ],
+      "to": [
+        -5,
+        11,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            15,
+            5,
+            16,
+            11
+          ],
+          "texture": "#peso"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            5,
+            1.0,
+            11
+          ],
+          "texture": "#peso"
+        },
+        "west": {
+          "uv": [
+            6.5,
+            5,
+            9.5,
+            11
+          ],
+          "texture": "#peso"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            5,
+            9.5,
+            11
+          ],
+          "texture": "#peso"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            6.5,
+            1.0,
+            9.5
+          ],
+          "texture": "#peso"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            6.5,
+            1.0,
+            9.5
+          ],
+          "texture": "#peso"
+        }
+      }
+    }
+  ]
+}
