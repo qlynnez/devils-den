@@ -49,6 +49,20 @@ public final class Desgaste {
 		return s >= inicio && s < fim;
 	}
 
+	/**
+	 * O pedaço destruído da célula k (de CADA_DESTRUIDO blocos) do trecho: {início, fim}, em estações (as
+	 * mesmas de 'destruido'), ou null se a célula não tem. A placa de atenção da rodovia fica antes dele.
+	 */
+	double[] destruidoNaCelula(Trecho t, long k) {
+		if (t.rua() || this.povoados.dado(t.semente(), k, 11) >= CHANCE_DESTRUIDO) {
+			return null;
+		}
+		double inicio = Math.max(INTEIRA_PERTO_DO_POVOADO, k * CADA_DESTRUIDO + 8 + this.povoados.dado(t.semente(), k, 12) * 40);
+		double fim = Math.min(t.comprimento() - INTEIRA_PERTO_DO_POVOADO,
+				k * CADA_DESTRUIDO + 8 + this.povoados.dado(t.semente(), k, 12) * 40 + 5 + this.povoados.dado(t.semente(), k, 13) * 18);
+		return fim > inicio ? new double[] {inicio, fim} : null;
+	}
+
 	/** Quanto a pista está coberta (de areia, cascalho ou terra) nesta estação: de 0 a 3/4. */
 	public double cobertura(Trecho t, double s) {
 		if (!t.rua() && (s < INTEIRA_PERTO_DO_POVOADO || s > t.comprimento() - INTEIRA_PERTO_DO_POVOADO)) {

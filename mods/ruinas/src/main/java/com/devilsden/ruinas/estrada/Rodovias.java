@@ -71,6 +71,14 @@ public final class Rodovias {
 	/** Os prédios já desenhados (com o estrago); a lista recomeça quando passa de VOLUMES. */
 	private final Map<Long, Volume> volumes = new ConcurrentHashMap<>();
 	private static final int VOLUMES = 4000;
+	/**
+	 * O mobiliário das ruas (o ajuste do M4a), planejado uma vez por cidade e por rodovia. São dois mapas: o
+	 * planejamento da rodovia pergunta a planta da metrópole, e um computeIfAbsent não pode chamar outro no
+	 * mesmo mapa (o ConcurrentHashMap lança "Recursive update").
+	 */
+	private final Map<Long, Sinalizacao> sinaisDasCidades = new ConcurrentHashMap<>();
+	private final Map<Long, Sinalizacao> sinaisDasRodovias = new ConcurrentHashMap<>();
+	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Trecho>> mais) {
@@ -250,6 +258,81 @@ public final class Rodovias {
 			List<Trecho> rodovias = this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0);
 			return PlantaDaRuina.de(ruina, this.povoados, this.greide, rodovias, this.pisoEm.em(ruina.x(), ruina.z()).estilos);
 		});
+	}
+
+	/** O mobiliário das ruas de uma vila ou metrópole (Sinalizacao), feito uma vez e guardado. */
+	public Sinalizacao sinalizacao(Povoado cidade) {
+		if (this.sinaisDasCidades.size() > SINAIS) {
+			this.sinaisDasCidades.clear();
+		}
+		return this.sinaisDasCidades.computeIfAbsent(cidade.semente(), chave -> {
+			int r = cidade.raio() + 32;
+			List<Trecho> perto = this.povoados.trechosPerto(cidade.x() - r, cidade.z() - r, cidade.x() + r, cidade.z() + r, 0);
+			return cidade.tipo() == Povoados.Tipo.METROPOLE
+					? Sinalizacao.daMetropole(this.plantaDaMetropole(cidade), this.povoados, this.greide, this.desgaste, perto)
+					: Sinalizacao.daVila(this.planta(cidade), this.povoados, this.greide, this.desgaste, perto);
+		});
+	}
+
+	/** As placas da rodovia (Sinalizacao.daRodovia), feitas uma vez e guardadas. Da que termina numa metrópole, só no pedaço de pé. */
+	public Sinalizacao sinalizacaoDaRodovia(Trecho rodovia) {
+		if (this.sinaisDasRodovias.size() > SINAIS) {
+			this.sinaisDasRodovias.clear();
+		}
+		return this.sinaisDasRodovias.computeIfAbsent(rodovia.semente(), chave -> {
+			double[] dePe = null;
+			for (Povoado ponta : new Povoado[] {rodovia.a(), rodovia.b()}) {
+				double[] daqui = ponta.tipo() == Povoados.Tipo.METROPOLE ? this.plantaDaMetropole(ponta).rodoviaConstruida(rodovia) : null;
+				if (daqui != null) {
+					dePe = dePe == null ? daqui : new double[] {Math.max(dePe[0], daqui[0]), Math.min(dePe[1], daqui[1])};
+				}
+			}
+			return Sinalizacao.daRodovia(rodovia, this.povoados, this.greide, this.desgaste, this.plantaDaRodovia(rodovia).predios(), dePe);
+		});
+	}
+
+	/**
+	 * O mobiliário que pode ter algo no retângulo: o das vilas e metrópoles cujo círculo (mais 24) encosta
+	 * nele e o das rodovias de 'trechos' (as que passam perto dele: trechosPerto).
+	 */
+	public List<Sinalizacao> sinalizacoesPerto(int x0, int z0, int x1, int z1, List<Trecho> trechos) {
+		List<Sinalizacao> perto = new ArrayList<>();
+		for (Povoado vila : this.vilasPerto(x0, z0, x1, z1, 24)) {
+			perto.add(this.sinalizacao(vila));
+		}
+		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, 24)) {
+			perto.add(this.sinalizacao(metro));
+		}
+		for (Trecho t : trechos) {
+			if (!t.rua()) {
+				perto.add(this.sinalizacaoDaRodovia(t));
+			}
+		}
+		return perto;
+	}
+
+	/** Como sinalizacoesPerto, achando as rodovias do retângulo. */
+	public List<Sinalizacao> sinalizacoesPerto(int x0, int z0, int x1, int z1) {
+		return this.sinalizacoesPerto(x0, z0, x1, z1, this.trechosPerto(x0, z0, x1, z1));
+	}
+
+	/**
+	 * O mobiliário de onde fica o trecho (para o mod dos carros: os pontos de ônibus e as reservas): o da
+	 * rodovia, ou o da cidade que tem a rua; null se a rua não é de nenhuma cidade daqui.
+	 */
+	public Sinalizacao sinalizacaoDe(Trecho t) {
+		if (!t.rua()) {
+			return this.sinalizacaoDaRodovia(t);
+		}
+		for (Povoado no : this.povoados.nosPerto(t.a().x(), t.a().z(), 1)) {
+			if ((no.tipo() == Povoados.Tipo.VILA || no.tipo() == Povoados.Tipo.METROPOLE) && no.distancia(t.a().x(), t.a().z()) <= no.raio() + 8) {
+				Sinalizacao s = this.sinalizacao(no);
+				if (s.temARua(t)) {
+					return s;
+				}
+			}
+		}
+		return null;
 	}
 
 	/** A planta da rodovia (os postos da beira dela), feita uma vez e guardada. */

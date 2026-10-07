@@ -1,0 +1,1364 @@
+package com.devilsden.ruinas.estrada;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Function;
+
+import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.Explosao;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Posicao;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.povoado.Povoados.Via;
+
+/**
+ * O MOBILIÁRIO DAS RUAS (o ajuste do M4a, pedido do dono de 06/10/2026, "As ruas"): os semáforos
+ * apagados, as faixas de pedestre, as placas e os pontos de ônibus, planejados de uma vez para uma cidade
+ * inteira (vila ou metrópole) ou para uma rodovia, e guardados (Rodovias). Conta pura, sem nada do
+ * Minecraft: diz QUAL bloco vai em QUAL lugar; quem escreve no mundo é o Mobiliario, chunk a chunk.
+ *
+ * O que o dono pediu, e como ficou:
+ * - "semáforos desativados (falta de energia, danos, amassados ou até totalmente destruídos, restando
+ *   apenas a estrutura de ferro), mas não em toda esquina: a ideia é variar". Só parte dos cruzamentos
+ *   tem semáforo (mais nos de avenida com avenida, quase nenhum nos de rua com rua; nas vilas, só alguns
+ *   da cruz principal). Cada poste fica numa esquina (à direita de quem chega, depois do cruzamento) e
+ *   sai com o seu estado: apagado, torto, amassado (o poste dobrado), caído no chão, só a estrutura ou
+ *   sumido (o toco). O lugar dentro da esquina, o braço, a segunda cabeça e a altura também variam;
+ * - "faixas de pedestres aqui e ali, mas sem saturar": nos cruzamentos com semáforo, cada rua que chega
+ *   com 55%; nos outros, poucos cruzamentos, numa ou duas ruas. A tinta gasta de um jeito em cada faixa;
+ * - "placas de vez em quando: Pare aqui, pedestres, avisos de atenção": a PARE nos cruzamentos sem
+ *   semáforo (a rua que chega na avenida, a perna do T), a de pedestres antes de uma faixa, a de
+ *   atenção, rara, num cruzamento; na rodovia, a de atenção na entrada das cidades, antes de um trecho
+ *   destruído e antes de uma descida forte, e a PARE onde a rodovia acaba na metrópole;
+ * - "pontos de ônibus pelas metrópoles; nas vilas, apenas um símbolo ou placa na rua": na metrópole, o
+ *   abrigo (pilares, vidro, banco, cobertura e a placa), nas avenidas e em algumas ruas (as linhas de
+ *   ônibus); na vila, só a placa na calçada, às vezes com a faixa amarela da parada no meio-fio.
+ *
+ * Tudo sai da semente (Povoados.dado, canais 801 a 863) e da altura do asfalto (Greide), nunca do
+ * mundo: a peça que passa de um chunk para o outro (o braço do semáforo, o poste caído, o abrigo) fica
+ * igual, gere-se primeiro o chunk que for. O lugar de cada peça (a calçada, a pista) sai da mesma
+ * regra da Estrada (Leito). Só o y de uma peça DEITADA NA PISTA (NO_CHAO) é lido no mundo, na própria
+ * coluna (o buraco, a areia por cima). ⚑ Todos os números são proposta do agente, para o dono ajustar
+ * pelas fotos.
+ */
+public final class Sinalizacao {
+	/**
+	 * A placa de PARE vai para o mundo com a palavra escrita? O dono pediu "Pare aqui", mas a regra dos
+	 * letreiros é "sem palavras, sem país" (04/10/2026). Até ele decidir, sem a palavra (o octógono
+	 * vermelho, placa_pare); com true, a placa_pare_escrita. As duas existem no jogo.
+	 */
+	public static final boolean PARE_COM_PALAVRA = false;
+	/** O y de uma peça deitada na pista: o escritor lê o chão da própria coluna. */
+	public static final int NO_CHAO = Integer.MIN_VALUE;
+
+	/** O que vai em cada bloco (o Mobiliario traduz em bloco do jogo). */
+	public enum Coisa {
+		/** Tira o entulho e a planta do lugar (o pé da placa, por onde passa a haste do modelo). */
+		LIVRE,
+		/** A laje da calçada debaixo do poste vira concreto: o poste não fica meio bloco no ar. */
+		SAPATA,
+		/** A laje da calçada (ou o vão dela) vira calçada inteira: o piso do abrigo, o chão da peça caída. */
+		PLATAFORMA,
+		/** O POSTE em pé; o BRACO é o POSTE deitado (o rumo dá o eixo). */
+		POSTE, BRACO,
+		/** A cabeça do semáforo: o estado (Semaforo.Estado, na ordem) e "marca" = pendurada no braço. */
+		SEMAFORO,
+		/** O poste dobrado (o estado: 0 meia, 1 forte) e o deitado no chão (o rumo dá o eixo). */
+		POSTE_TORTO, POSTE_CAIDO,
+		/** As placas: o estado (Placa.Estado, na ordem) e "marca" = furada. */
+		PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS,
+		/** O abrigo: a cobertura ("marca" = a fileira da frente, com a testeira), o banco e o vidro (o rumo dá o eixo). */
+		COBERTURA, BANCO, VIDRO_SUJO, VIDRO_QUEBRADO;
+
+		public boolean placa() {
+			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS;
+		}
+	}
+
+	/** O que é cada objeto (o /dd ir_rua procura por isto). */
+	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA }
+
+	/** Como ficou o poste do semáforo. */
+	public enum EstadoDoPoste { APAGADO, TORTO, AMASSADO, CAIDO, ESTRUTURA, SUMIDO }
+
+	/** Como ficou a placa. */
+	public enum EstadoDaPlaca { INTEIRA, TORTA, CAIDA, TOCO, SUMIDA }
+
+	/** Como ficou o abrigo do ponto de ônibus. */
+	public enum EstadoDoAbrigo { INTEIRO, SEM_VIDRO, SEM_TETO, ESTRUTURA, DESTRUIDO, SUMIDO }
+
+	/** Os estados dos blocos, na ordem dos enums deles (Semaforo.Estado, Placa.Estado, PosteTorto.Inclinacao, Cobertura, Banco). */
+	public static final int CABECA_INTEIRA = 0;
+	public static final int CABECA_TORTA = 1;
+	public static final int CABECA_CARCACA = 2;
+	public static final int CABECA_CAIDA = 3;
+	public static final int PLACA_INTEIRA = 0;
+	public static final int PLACA_TORTA = 1;
+	public static final int PLACA_CAIDA = 2;
+	public static final int PLACA_TOCO = 3;
+
+	/**
+	 * Um bloco: onde (o y pode ser NO_CHAO), o quê, o rumo (0 norte, 1 leste, 2 sul, 3 oeste: para onde a
+	 * frente olha; nas peças deitadas, o eixo), o estado do bloco e a marca (ver Coisa).
+	 */
+	public record Bloco(int x, int y, int z, Coisa coisa, int rumo, int estado, boolean marca) {
+	}
+
+	/**
+	 * Uma peça do mobiliário: o tipo, o estado (o nome, para as contagens), o lugar de referência (a coluna
+	 * do pé e o y dele, para a câmera), para onde a frente olha, os blocos e as ruas em que fica (as
+	 * sementes dos trechos, para as reservas dos carros).
+	 */
+	public record Objeto(Tipo tipo, String estado, int x, int y, int z, int rumo, List<Bloco> blocos, List<Long> ruas) {
+	}
+
+	/** O chão pintado: a zebra (a faixa de pedestre) ou a faixa amarela da parada; 'gasto' é quanto da tinta já saiu. */
+	public record Pintura(int x, int y, int z, boolean emX, boolean zebra, double gasto) {
+	}
+
+	/** Um ponto de ônibus num trecho: a estação do começo, quantos blocos tem, o lado (+1 ou -1, o do 'lado' do trecho) e se é abrigo. */
+	public record Ponto(double estacao, int comprimento, int lado, boolean abrigo) {
+	}
+
+	private final List<Objeto> objetos;
+	private final List<Pintura> pinturas;
+	private final Map<Long, List<Objeto>> porChunk = new HashMap<>();
+	private final Map<Long, List<Pintura>> pinturasPorChunk = new HashMap<>();
+	private final Map<Long, List<Ponto>> pontos;
+	private final Map<Long, Trecho> ruas;
+	private volatile Map<Long, List<double[]>> reservas;
+
+	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, Trecho> ruas) {
+		this.objetos = List.copyOf(objetos);
+		this.pinturas = List.copyOf(pinturas);
+		this.pontos = pontos;
+		this.ruas = ruas;
+		for (Objeto o : this.objetos) {
+			if (o.blocos().isEmpty()) {
+				continue;
+			}
+			int x0 = Integer.MAX_VALUE;
+			int z0 = Integer.MAX_VALUE;
+			int x1 = Integer.MIN_VALUE;
+			int z1 = Integer.MIN_VALUE;
+			for (Bloco b : o.blocos()) {
+				x0 = Math.min(x0, b.x());
+				z0 = Math.min(z0, b.z());
+				x1 = Math.max(x1, b.x());
+				z1 = Math.max(z1, b.z());
+			}
+			for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
+				for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
+					this.porChunk.computeIfAbsent(chave(cx, cz), k -> new ArrayList<>()).add(o);
+				}
+			}
+		}
+		for (Pintura p : this.pinturas) {
+			this.pinturasPorChunk.computeIfAbsent(chave(p.x() >> 4, p.z() >> 4), k -> new ArrayList<>()).add(p);
+		}
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/** O trecho (rua, avenida ou rodovia) é desta sinalização? */
+	public boolean temARua(Trecho t) {
+		return this.ruas.containsKey(t.semente());
+	}
+
+	/** Todos os objetos, na ordem em que foram planejados. */
+	public List<Objeto> objetos() {
+		return this.objetos;
+	}
+
+	/** Todas as pinturas. */
+	public List<Pintura> pinturas() {
+		return this.pinturas;
+	}
+
+	/** Os objetos com algum bloco no chunk (cx, cz) (o escritor só põe os blocos de dentro dele). */
+	public List<Objeto> noChunk(int cx, int cz) {
+		return this.porChunk.getOrDefault(chave(cx, cz), List.of());
+	}
+
+	/** As pinturas do chunk (cx, cz). */
+	public List<Pintura> pinturasNoChunk(int cx, int cz) {
+		return this.pinturasPorChunk.getOrDefault(chave(cx, cz), List.of());
+	}
+
+	/**
+	 * Os pontos de ônibus do trecho (para a frente dos carros pôr o ônibus parado no ponto, na faixa do
+	 * meio-fio do lado dele). Vazio se o trecho não é desta cidade ou não tem ponto.
+	 */
+	public List<Ponto> pontosDeOnibus(Trecho t) {
+		return this.pontos.getOrDefault(t.semente(), List.of());
+	}
+
+	/**
+	 * Onde os carros não devem ficar no trecho: {estação de, estação até, lado de, lado até} de cada peça em
+	 * pé (ou deitada) que fica na faixa dele (da pista até a borda da calçada). Para o mod dos carros
+	 * descartar o carro que encostaria nela.
+	 */
+	public List<double[]> reservas(Trecho t) {
+		Map<Long, List<double[]>> r = this.reservas;
+		if (r == null) {
+			r = new HashMap<>();
+			for (Objeto o : this.objetos) {
+				for (long semente : o.ruas()) {
+					Trecho rua = this.ruas.get(semente);
+					if (rua == null) {
+						continue;
+					}
+					double[] caixa = null;
+					for (Bloco b : o.blocos()) {
+						if (b.coisa() == Coisa.LIVRE || b.coisa() == Coisa.SAPATA || b.coisa() == Coisa.PLATAFORMA) {
+							continue;
+						}
+						Posicao p = Povoados.posicao(rua, b.x() + 0.5, b.z() + 0.5);
+						if (p == null || Math.abs(p.lado()) >= rua.via().borda + 0.5 || p.estacao() < 0 || p.estacao() > rua.comprimento()) {
+							continue;
+						}
+						if (caixa == null) {
+							caixa = new double[] {p.estacao() - 0.5, p.estacao() + 0.5, p.lado() - 0.5, p.lado() + 0.5};
+						} else {
+							caixa[0] = Math.min(caixa[0], p.estacao() - 0.5);
+							caixa[1] = Math.max(caixa[1], p.estacao() + 0.5);
+							caixa[2] = Math.min(caixa[2], p.lado() - 0.5);
+							caixa[3] = Math.max(caixa[3], p.lado() + 0.5);
+						}
+					}
+					if (caixa != null) {
+						r.computeIfAbsent(semente, k -> new ArrayList<>()).add(caixa);
+					}
+				}
+			}
+			this.reservas = r;
+		}
+		return r.getOrDefault(t.semente(), List.of());
+	}
+
+	// ------------------------------------------------------------------------------ os rumos
+	/** O rumo (0 norte, 1 leste, 2 sul, 3 oeste) do passo (dx, dz); na diagonal, o eixo maior. */
+	public static int rumo(double dx, double dz) {
+		if (Math.abs(dx) > Math.abs(dz)) {
+			return dx > 0 ? 1 : 3;
+		}
+		return dz > 0 ? 2 : 0;
+	}
+
+	/** O passo de um bloco no rumo: {dx, dz}. */
+	public static int[] passo(int rumo) {
+		return switch (rumo & 3) {
+			case 1 -> new int[] {1, 0};
+			case 2 -> new int[] {0, 1};
+			case 3 -> new int[] {-1, 0};
+			default -> new int[] {0, -1};
+		};
+	}
+
+	// ------------------------------------------------------------------------------ as entradas
+	/** O mobiliário da vila: 'rodovias' são as que passam perto dela (a mesma lista da planta). */
+	public static Sinalizacao daVila(PlantaDaVila planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias) {
+		return new Plano(povoados, greide, desgaste).cidade(planta.vila(), false, PlantaDaVila.PRACA, planta.ruas(), planta.predios(),
+				planta.explosoes(), rodovias, t -> null);
+	}
+
+	/** O mobiliário da metrópole: das rodovias que terminam nela, só conta o pedaço de pé. */
+	public static Sinalizacao daMetropole(PlantaDaMetropole planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias) {
+		return new Plano(povoados, greide, desgaste).cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(), planta.predios(),
+				planta.explosoes(), rodovias, planta::rodoviaConstruida);
+	}
+
+	/**
+	 * As placas da rodovia: 'postos' são os prédios da beira dela (PlantaDaRodovia); 'dePe', o pedaço de
+	 * pé ({de, até}; null: inteira). As das pontas que chegam numa metrópole: a 'construida' de cada uma.
+	 */
+	public static Sinalizacao daRodovia(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, List<Predio> postos, double[] dePe) {
+		Plano p = new Plano(povoados, greide, desgaste);
+		p.rodovia(t, postos, dePe);
+		return p.fim();
+	}
+
+	// ------------------------------------------------------------------------------ o planejamento
+	/** Uma rua que chega no cruzamento: o trecho e o rumo de quem chega (u, de fora para o nó). */
+	private record Aprox(Trecho t, int ux, int uz, Via via, double comprimento) {
+	}
+
+	/** A base de uma peça em pé na calçada: o y do primeiro bloco e se a laje debaixo vira sapata; 'asfalto' é o y do asfalto. */
+	private record Base(int y, boolean sapata, int asfalto, boolean meio) {
+	}
+
+	private static final class Plano {
+		private final Povoados povoados;
+		private final Greide greide;
+		private final Desgaste desgaste;
+		private final List<Objeto> objetos = new ArrayList<>();
+		private final List<Pintura> pinturas = new ArrayList<>();
+		private final Map<Long, List<Ponto>> pontos = new LinkedHashMap<>();
+		private final Map<Long, Trecho> ruas = new LinkedHashMap<>();
+		private Povoado centro;
+		private boolean metropole;
+		private int praca;
+		private List<Trecho> rodovias = List.of();
+		private Function<Trecho, double[]> dePe = t -> null;
+		private List<Explosao> explosoes = List.of();
+		private final List<Arquiteto.Desabamento> desabamentos = new ArrayList<>();
+		private final Map<Long, List<Trecho>> incidentes = new LinkedHashMap<>();
+
+		Plano(Povoados povoados, Greide greide, Desgaste desgaste) {
+			this.povoados = povoados;
+			this.greide = greide;
+			this.desgaste = desgaste;
+		}
+
+		private double dado(long a, long b, long canal) {
+			return this.povoados.dado(a, b, canal);
+		}
+
+		Sinalizacao fim() {
+			return new Sinalizacao(this.objetos, this.pinturas, this.pontos, this.ruas);
+		}
+
+		// ------------------------------------------------------------------------- a cidade
+		Sinalizacao cidade(Povoado centro, boolean metropole, int praca, List<Trecho> lista, List<Predio> predios, List<Explosao> explosoes,
+				List<Trecho> rodovias, Function<Trecho, double[]> dePe) {
+			this.centro = centro;
+			this.metropole = metropole;
+			this.praca = praca;
+			this.rodovias = rodovias;
+			this.dePe = dePe;
+			this.explosoes = explosoes;
+			for (Predio p : predios) {
+				Arquiteto.Desabamento d = Arquiteto.desabamento(p);
+				if (d != null) {
+					this.desabamentos.add(d);
+				}
+			}
+			Map<Long, Povoado> nos = new LinkedHashMap<>();
+			for (Trecho t : lista) {
+				this.ruas.put(t.semente(), t);
+				for (Povoado no : new Povoado[] {t.a(), t.b()}) {
+					long k = chave(no.x(), no.z());
+					nos.putIfAbsent(k, no);
+					this.incidentes.computeIfAbsent(k, c -> new ArrayList<>()).add(t);
+				}
+			}
+			for (Map.Entry<Long, List<Trecho>> e : this.incidentes.entrySet()) {
+				Povoado no = nos.get(e.getKey());
+				if (e.getValue().size() < 3 || no.equals(centro) || this.pertoDeRodovia(no.x() + 0.5, no.z() + 0.5, 30)) {
+					continue;
+				}
+				this.no(no, e.getValue());
+			}
+			if (metropole) {
+				this.pontosDaMetropole(lista);
+			} else {
+				this.pontosDaVila(lista);
+			}
+			return this.fim();
+		}
+
+		/** Alguma rodovia (o pedaço de pé dela) passa a menos de 'd' blocos de (x, z)? */
+		private boolean pertoDeRodovia(double x, double z, double d) {
+			for (Trecho r : this.rodovias) {
+				int[] faixa = Povoados.indicesPerto(r, x, z, x, z, d + Povoados.PASSO);
+				if (faixa == null) {
+					continue;
+				}
+				Posicao p = Povoados.posicao(r, x, z, faixa[0], faixa[1]);
+				double[] pe = this.dePe.apply(r);
+				if (p != null && Math.abs(p.lado()) < d && (pe == null || p.estacao() >= pe[0] - d && p.estacao() <= pe[1] + d)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** Alguma explosão da cidade passou perto de (x, y, z)? (1,3 raio na horizontal, e menos de 1 raio na altura) */
+		private Explosao explosaoPerto(int x, int y, int z) {
+			for (Explosao e : this.explosoes) {
+				if (e.distancia(x, z) < 1.3 * e.raio() && Math.abs(e.y() - y) < e.raio()) {
+					return e;
+				}
+			}
+			return null;
+		}
+
+		/** O monte do prédio que desabou chega a 2 blocos ou mais em (x, z)? */
+		private boolean soterrado(int x, int z) {
+			for (Arquiteto.Desabamento d : this.desabamentos) {
+				if (d.monte(x + 0.5, z + 0.5) >= 2) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		private static List<Long> sementes(List<Trecho> lista) {
+			List<Long> s = new ArrayList<>(lista.size());
+			for (Trecho t : lista) {
+				s.add(t.semente());
+			}
+			return s;
+		}
+
+		/** A base de uma peça em pé na coluna de calçada (ou canteiro) 'l': a mesma conta da Estrada.calcada. */
+		private Base base(Leito l, int x, int z) {
+			double h = this.greide.altura(l.rua(), l.estacao());
+			int y = (int) Math.floor(h);
+			boolean meio = h - y >= 0.5;
+			if (l.rua().via() == Via.RODOVIA) {
+				return new Base(y + 1, false, y, meio);
+			}
+			if (l.faixa() != Leito.Faixa.CANTEIRO && this.desgaste.ruido(x, z, 2.0, 14) < 0.2) {
+				// sem a laje: a cobertura do bioma, ou a calçada sem a placa de cima
+				return new Base(y + 1, false, y, meio);
+			}
+			// a laje (y + 1, a sapata a troca por concreto) ou, no meio bloco, a calçada inteira
+			return new Base(y + 2, !meio, y, meio);
+		}
+
+		/**
+		 * Uma peça DEITADA na coluna (x, z): na calçada, em cima dela (a laje vira calçada inteira); na pista,
+		 * no chão lido pelo escritor (NO_CHAO), menos na pista de meio bloco (a laje), onde não cabe; fora
+		 * da via, no chão lido também. Diz se coube.
+		 */
+		private boolean deitar(List<Trecho> lista, List<Bloco> blocos, int x, int z, Coisa coisa, int rumo, int estado, boolean marca) {
+			Leito l = lista.isEmpty() ? null : Leito.em(lista, x, z);
+			if (l == null || l.faixa() == Leito.Faixa.FORA) {
+				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca));
+				return true;
+			}
+			double h = this.greide.altura(l.rua(), l.estacao());
+			boolean meio = h - Math.floor(h) >= 0.5;
+			if (l.faixa() == Leito.Faixa.PISTA || l.rua().via() == Via.RODOVIA) {
+				if (meio && l.faixa() == Leito.Faixa.PISTA) {
+					return false;
+				}
+				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca));
+				return true;
+			}
+			Base b = this.base(l, x, z);
+			if (b.sapata()) {
+				blocos.add(new Bloco(x, b.y() - 1, z, Coisa.PLATAFORMA, 0, 0, false));
+			}
+			blocos.add(new Bloco(x, b.y(), z, coisa, rumo, estado, marca));
+			return true;
+		}
+
+		/** O espaço dos postes de luz do trecho (Estrada.postes). */
+		private static double espacoDosPostes(Trecho t) {
+			return t.via() == Via.AVENIDA ? Estrada.ESPACO_POSTE_AVENIDA : t.rua() ? Estrada.ESPACO_POSTE_RUA : Estrada.ESPACO_POSTE;
+		}
+
+		/** Há um poste de luz (Estrada.postes) no lado 'lado' do trecho a menos de 'folga' da estação 's'? */
+		private boolean posteDeLuz(Trecho t, double s, int lado, double folga) {
+			double espaco = espacoDosPostes(t);
+			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
+			for (long k = (long) Math.floor((s - folga) / espaco) - 1; k <= (long) Math.ceil((s + folga) / espaco); k++) {
+				double sk = k * espaco + espaco / 2;
+				int ladoK = (k & 1) == 0 ? 1 : -1;
+				if (ladoK == lado && Math.abs(sk - s) < folga && sk >= pontas && sk <= t.comprimento() - pontas && !this.desgaste.destruido(t, sk)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		// ------------------------------------------------------------------------- um cruzamento
+		private List<Aprox> aproximacoes(Povoado no, List<Trecho> lista) {
+			List<Aprox> ap = new ArrayList<>();
+			for (Trecho t : lista) {
+				Povoado outro = t.a().equals(no) ? t.b() : t.a();
+				ap.add(new Aprox(t, -Integer.signum(outro.x() - no.x()), -Integer.signum(outro.z() - no.z()), t.via(), t.comprimento()));
+			}
+			return ap;
+		}
+
+		/** A rua que chega com o rumo (ux, uz), ou null. */
+		private static Aprox achar(List<Aprox> ap, int ux, int uz) {
+			for (Aprox a : ap) {
+				if (a.ux() == ux && a.uz() == uz) {
+					return a;
+				}
+			}
+			return null;
+		}
+
+		/** A via da linha que cruza a de 'a' (a rua ou a avenida); a rua, se não há. */
+		private static Via viaQueCruza(List<Aprox> ap, Aprox a) {
+			for (Aprox o : ap) {
+				if ((o.ux() == 0) != (a.ux() == 0)) {
+					return o.via();
+				}
+			}
+			return Via.RUA;
+		}
+
+		private void no(Povoado no, List<Trecho> lista) {
+			long sn = no.semente();
+			List<Aprox> ap = this.aproximacoes(no, lista);
+			boolean cruz = ap.size() >= 4;
+			Via viaNS = Via.RUA;
+			Via viaLO = Via.RUA;
+			for (Aprox a : ap) {
+				if (a.ux() == 0) {
+					viaNS = a.via();
+				} else {
+					viaLO = a.via();
+				}
+			}
+			boolean avNS = viaNS == Via.AVENIDA;
+			boolean avLO = viaLO == Via.AVENIDA;
+			double distancia = no.distancia(this.centro.x(), this.centro.z()) / this.centro.raio();
+			boolean nsPrincipal = no.x() == this.centro.x();
+			boolean loPrincipal = no.z() == this.centro.z();
+			double chance;
+			if (this.metropole) {
+				chance = avNS && avLO ? (cruz ? 0.8 : 0.6) : avNS || avLO ? (cruz ? 0.4 : 0.25) : (cruz ? 0.07 : 0.03);
+				if (distancia >= 0.8) {
+					chance /= 2;
+				}
+			} else {
+				chance = (nsPrincipal || loPrincipal) && distancia <= 0.55 ? (cruz ? 0.2 : 0.1) : 0;
+			}
+			if (this.dado(sn, 0, 801) < chance) {
+				this.comSemaforo(no, lista, ap, cruz, avNS || avLO);
+			} else {
+				this.semSemaforo(no, lista, ap, cruz, avNS, avLO, nsPrincipal, loPrincipal);
+			}
+		}
+
+		/** O cruzamento com semáforo: 2 a 4 postes, cada um numa esquina, e faixas em parte das ruas. */
+		private void comSemaforo(Povoado no, List<Trecho> lista, List<Aprox> ap, boolean cruz, boolean comAvenida) {
+			long sn = no.semente();
+			// a ordem dos postes: primeiro um par de ruas opostas (os dois postes ficam na diagonal e servem os 4 sentidos)
+			List<Aprox> ordem = new ArrayList<>();
+			if (cruz) {
+				boolean ns = this.dado(sn, 0, 803) < 0.5;
+				for (Aprox a : ap) {
+					if ((a.ux() == 0) == ns) {
+						ordem.add(a);
+					}
+				}
+				List<Aprox> resto = new ArrayList<>(ap);
+				resto.removeAll(ordem);
+				if (this.dado(sn, 1, 803) < 0.5) {
+					Collections.reverse(resto);
+				}
+				ordem.addAll(resto);
+			} else {
+				// no T: as duas da via que passa, depois a perna
+				for (Aprox a : ap) {
+					if (achar(ap, -a.ux(), -a.uz()) != null) {
+						ordem.add(a);
+					}
+				}
+				for (Aprox a : ap) {
+					if (!ordem.contains(a)) {
+						ordem.add(a);
+					}
+				}
+			}
+			double q = this.dado(sn, 0, 802);
+			int quantos = !this.metropole ? (q < 0.7 ? 2 : 3) : cruz ? (q < 0.45 ? 2 : q < 0.8 ? 3 : 4) : (q < 0.65 ? 2 : 3);
+			boolean arrasado = this.dado(sn, 0, 806) < 0.15;
+			int postos = 0;
+			for (int k = 0; k < Math.min(quantos, ordem.size()); k++) {
+				Objeto o = this.poste(no, lista, ap, ordem.get(k), k, arrasado, comAvenida);
+				if (o != null) {
+					this.objetos.add(o);
+					postos++;
+				}
+			}
+			if (postos > 0) {
+				this.objetos.add(new Objeto(Tipo.CRUZAMENTO, postos + (arrasado ? " postes, arrasado" : " postes"), no.x(), (int) Math.floor(this.greide.alturaDoNo(no)),
+						no.z(), 0, List.of(), sementes(lista)));
+			}
+			for (int i = 0; i < ap.size(); i++) {
+				if (ap.get(i).comprimento() >= 14 && this.dado(sn, i, 810) < 0.55) {
+					this.faixa(no, lista, ap, ap.get(i), i);
+				}
+			}
+		}
+
+		/**
+		 * Um poste de semáforo, servindo quem chega por 'a': na esquina à direita dele, depois do cruzamento
+		 * (é a esquina à direita, antes do cruzamento, de quem chega pela outra rua, 'v').
+		 */
+		private Objeto poste(Povoado no, List<Trecho> lista, List<Aprox> ap, Aprox a, int k, boolean arrasado, boolean comAvenida) {
+			long sn = no.semente();
+			int rx = -a.uz();
+			int rz = a.ux();
+			Aprox v = achar(ap, -rx, -rz);
+			Via viaV = viaQueCruza(ap, a);
+			int oA = (int) Math.ceil(a.via().meiaPista);
+			int oV = (int) Math.ceil(viaV.meiaPista);
+			// a coluna dentro do quadrado 2x2 da esquina: 40, 25, 20 e 15%
+			double q = this.dado(sn, k, 808);
+			int qual = q < 0.4 ? 0 : q < 0.65 ? 1 : q < 0.85 ? 2 : 3;
+			int cx = 0;
+			int cz = 0;
+			int ao = 0;
+			Leito l = null;
+			for (int tentativa : new int[] {qual, 0}) {
+				int ea = tentativa & 1;
+				int ev = tentativa >> 1;
+				int x = no.x() + a.ux() * (oV + ev) + rx * (oA + ea);
+				int z = no.z() + a.uz() * (oV + ev) + rz * (oA + ea);
+				Leito aqui = Leito.em(lista, x, z);
+				if (aqui != null && aqui.faixa() == Leito.Faixa.CALCADA) {
+					cx = x;
+					cz = z;
+					ao = oV + ev;
+					l = aqui;
+					break;
+				}
+			}
+			if (l == null) {
+				return null;
+			}
+			Base b = this.base(l, cx, cz);
+			Explosao explosao = this.explosaoPerto(cx, b.y(), cz);
+			EstadoDoPoste estado;
+			if (arrasado || explosao != null) {
+				double e = this.dado(sn, k, 809);
+				estado = e < 0.5 ? EstadoDoPoste.CAIDO : e < 0.75 ? EstadoDoPoste.SUMIDO : EstadoDoPoste.ESTRUTURA;
+			} else {
+				double e = this.dado(sn, k, 804);
+				estado = e < 0.30 ? EstadoDoPoste.APAGADO : e < 0.50 ? EstadoDoPoste.TORTO : e < 0.62 ? EstadoDoPoste.AMASSADO
+						: e < 0.76 ? EstadoDoPoste.CAIDO : e < 0.93 ? EstadoDoPoste.ESTRUTURA : EstadoDoPoste.SUMIDO;
+			}
+			boolean braco = this.metropole && v != null
+					&& this.dado(sn, k, 805) < (v.via() == Via.AVENIDA ? 0.7 : comAvenida ? 0.35 : 0.10);
+			int mais = this.dado(sn, k, 807) < 0.3 ? 1 : 0;
+			// o bloco mais alto: o braço (com braço) ou a cabeça de cima (na coluna simples)
+			int topo = braco ? b.y() + (v.via() == Via.AVENIDA ? 5 : 4) + mais : b.y() + 3 + mais;
+			int fa = rumo(-a.ux(), -a.uz());
+			int fb = rumo(rx, rz);
+			List<Bloco> bl = new ArrayList<>();
+			if (b.sapata()) {
+				bl.add(new Bloco(cx, b.y() - 1, cz, Coisa.SAPATA, 0, 0, false));
+			}
+			switch (estado) {
+				case APAGADO, TORTO, ESTRUTURA -> {
+					Map<Integer, Bloco> coluna = new LinkedHashMap<>();
+					for (int y = b.y(); y <= (braco ? topo : topo - 1); y++) {
+						coluna.put(y, new Bloco(cx, y, cz, Coisa.POSTE, 0, 0, false));
+					}
+					// as cabeças: {x, y, z, rumo, pendurada}
+					List<int[]> cabecas = new ArrayList<>();
+					int ya = braco ? b.y() + 3 : topo;
+					cabecas.add(new int[] {cx, ya, cz, fa, 0});
+					if (braco) {
+						// o braço sai do alto do poste por cima da rua que cruza, até o meio da faixa de quem chega por ela
+						int dx = -a.ux();
+						int dz = -a.uz();
+						int ponta = ao - (v.via() == Via.AVENIDA ? 3 : 1);
+						boolean pontaCaiu = estado == EstadoDoPoste.TORTO && this.dado(sn, k, 812) < 0.3;
+						for (int i = 1; i <= (pontaCaiu ? ponta - 1 : ponta); i++) {
+							bl.add(new Bloco(cx + dx * i, topo, cz + dz * i, Coisa.BRACO, rumo(dx, dz), 0, false));
+						}
+						if (pontaCaiu) {
+							// a ponta do braço se foi, e a cabeça dela está no chão, embaixo
+							this.deitar(lista, bl, cx + dx * ponta, cz + dz * ponta, Coisa.SEMAFORO, (fb + (int) (this.dado(sn, k, 813) * 4)) & 3,
+									CABECA_CAIDA, false);
+						} else {
+							cabecas.add(new int[] {cx + dx * ponta, topo - 1, cz + dz * ponta, fb, 1});
+							int fora = ao - 5;
+							if (v.via() == Via.AVENIDA && fora >= 1 && fora < ponta && this.dado(sn, k, 813) < 0.35) {
+								// na avenida, às vezes outra cabeça sobre a faixa de fora
+								cabecas.add(new int[] {cx + dx * fora, topo - 1, cz + dz * fora, fb, 1});
+							}
+						}
+					} else if (v != null && this.dado(sn, k, 814) < 0.6) {
+						cabecas.add(new int[] {cx, ya - 1, cz, fb, 0});
+					}
+					int estadoDasCabecas = CABECA_INTEIRA;
+					if (estado == EstadoDoPoste.ESTRUTURA) {
+						// só a estrutura de ferro: sem as cabeças, ou só a carcaça delas
+						estadoDasCabecas = this.dado(sn, k, 811) < 0.5 ? -1 : CABECA_CARCACA;
+					}
+					int torta = -1;
+					if (estado == EstadoDoPoste.TORTO) {
+						torta = cabecas.size() > 1 && this.dado(sn, k, 815) < 0.5 ? 1 : 0;
+					}
+					boolean virada = estado == EstadoDoPoste.TORTO && this.dado(sn, k, 816) < 0.5;
+					for (int i = 0; i < cabecas.size() && estadoDasCabecas >= 0; i++) {
+						int[] c = cabecas.get(i);
+						int est = i == torta ? CABECA_TORTA : estadoDasCabecas;
+						// a outra cabeça do torto girou no poste: olha para o lado errado
+						int rumo = virada && i != torta ? (c[3] + 1) & 3 : c[3];
+						Bloco cabeca = new Bloco(c[0], c[1], c[2], Coisa.SEMAFORO, rumo, est, c[4] == 1);
+						if (c[4] == 0) {
+							coluna.put(c[1], cabeca);
+						} else {
+							bl.add(cabeca);
+						}
+					}
+					bl.addAll(0, coluna.values());
+				}
+				case AMASSADO -> {
+					// o toco e o poste dobrado para fora da rua; a cabeça caiu no chão, ao lado
+					int toco = 1 + (this.dado(sn, k, 811) < 0.5 ? 1 : 0);
+					for (int y = b.y(); y < b.y() + toco; y++) {
+						bl.add(new Bloco(cx, y, cz, Coisa.POSTE, 0, 0, false));
+					}
+					bl.add(new Bloco(cx, b.y() + toco, cz, Coisa.POSTE_TORTO, fb, this.dado(sn, k, 812) < 0.5 ? 0 : 1, false));
+					this.deitar(lista, bl, cx + rx, cz + rz, Coisa.SEMAFORO, (int) (this.dado(sn, k, 813) * 4), CABECA_CAIDA, false);
+				}
+				case CAIDO -> {
+					// caiu inteiro para dentro do cruzamento (para a rua de quem chega, ou para a que cruza), com a
+					// cabeça na ponta; perto de uma explosão, para longe dela
+					if (this.dado(sn, k, 811) < 0.6) {
+						bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, 0, 0, false));
+					}
+					int comprimento = topo - b.y() + 1;
+					int[][] rumos = {{-rx, -rz}, {-a.ux(), -a.uz()}};
+					boolean trocar = explosao != null
+							? (cx - explosao.x()) * rumos[1][0] + (cz - explosao.z()) * rumos[1][1] > (cx - explosao.x()) * rumos[0][0] + (cz - explosao.z()) * rumos[0][1]
+							: this.dado(sn, k, 812) < 0.5;
+					if (trocar) {
+						int[] t = rumos[0];
+						rumos[0] = rumos[1];
+						rumos[1] = t;
+					}
+					List<Bloco> melhor = null;
+					int menosFalhas = Integer.MAX_VALUE;
+					for (int[] d : rumos) {
+						List<Bloco> deitado = new ArrayList<>();
+						int falhas = 0;
+						for (int i = 1; i < comprimento; i++) {
+							falhas += this.deitar(lista, deitado, cx + d[0] * i, cz + d[1] * i, Coisa.POSTE_CAIDO, rumo(d[0], d[1]), 0, false) ? 0 : 1;
+						}
+						falhas += this.deitar(lista, deitado, cx + d[0] * comprimento, cz + d[1] * comprimento, Coisa.SEMAFORO,
+								(int) (this.dado(sn, k, 813) * 4), CABECA_CAIDA, false) ? 0 : 1;
+						if (falhas < menosFalhas) {
+							melhor = deitado;
+							menosFalhas = falhas;
+						}
+					}
+					bl.addAll(melhor);
+				}
+				case SUMIDO -> bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, 0, 0, false));
+			}
+			String nome = estado.name().toLowerCase(Locale.ROOT) + (braco ? ", com braço" : ", coluna");
+			return new Objeto(Tipo.SEMAFORO, nome, cx, b.y(), cz, fa, bl, sementes(lista));
+		}
+
+		/**
+		 * A faixa de pedestre na rua 'a', perto do cruzamento: a primeira janela de linhas (2 na rua, 3 na
+		 * avenida) em que toda a pista de 'a' é mesmo dela (a esquina da avenida tem a calçada da rua entrando).
+		 * Diz a última linha (a distância do nó), ou -1 se não coube.
+		 */
+		private int faixa(Povoado no, List<Trecho> lista, List<Aprox> ap, Aprox a, int k) {
+			long sn = no.semente();
+			int ox = -a.ux();
+			int oz = -a.uz();
+			int rx = -a.uz();
+			int rz = a.ux();
+			int largura = a.via() == Via.AVENIDA ? 3 : 2;
+			int meia = (int) Math.floor(a.via().meiaPista);
+			List<Integer> laterais = new ArrayList<>();
+			for (int o = -meia; o <= meia; o++) {
+				if (Leito.faixa(a.via(), Math.abs(o)) == Leito.Faixa.PISTA) {
+					laterais.add(o);
+				}
+			}
+			int d0 = (int) Math.ceil(viaQueCruza(ap, a).meiaPista);
+			for (int inicio = d0; inicio <= d0 + 5; inicio++) {
+				List<Pintura> linhas = new ArrayList<>();
+				boolean cabe = true;
+				double gasto = 0.15 + 0.45 * this.dado(sn, k, 818);
+				for (int d = inicio; d < inicio + largura && cabe; d++) {
+					for (int o : laterais) {
+						int x = no.x() + ox * d + rx * o;
+						int z = no.z() + oz * d + rz * o;
+						Leito l = Leito.em(lista, x, z);
+						if (l == null || l.rua() != a.t() || l.faixa() != Leito.Faixa.PISTA) {
+							cabe = false;
+							break;
+						}
+						linhas.add(new Pintura(x, (int) Math.floor(this.greide.altura(l.rua(), l.estacao())), z, a.ux() != 0, true, gasto));
+					}
+				}
+				if (cabe) {
+					this.pinturas.addAll(linhas);
+					int meio = inicio + largura / 2;
+					this.objetos.add(new Objeto(Tipo.FAIXA, String.format(Locale.ROOT, "gasta %.0f%%", gasto * 100), no.x() + ox * meio,
+							linhas.get(0).y() + 1, no.z() + oz * meio, rumo(ox, oz), List.of(), sementes(lista)));
+					return inicio + largura - 1;
+				}
+			}
+			return -1;
+		}
+
+		/** O cruzamento sem semáforo: às vezes uma faixa, a PARE, a de pedestres, a de atenção. */
+		private void semSemaforo(Povoado no, List<Trecho> lista, List<Aprox> ap, boolean cruz, boolean avNS, boolean avLO, boolean nsPrincipal,
+				boolean loPrincipal) {
+			long sn = no.semente();
+			// as faixas: poucos cruzamentos, numa ou duas ruas
+			double chanceDeFaixa = this.metropole ? (avNS && avLO ? 0.30 : avNS || avLO ? 0.25 : 0.10) : (nsPrincipal || loPrincipal ? 0.15 : 0.04);
+			int[] ultimaLinha = new int[ap.size()];
+			java.util.Arrays.fill(ultimaLinha, -1);
+			if (this.dado(sn, 0, 840) < chanceDeFaixa) {
+				int quantas = this.metropole && this.dado(sn, 0, 841) < 0.4 ? 2 : 1;
+				List<Integer> ordem = this.embaralhar(ap.size(), sn, 842);
+				for (int i : ordem) {
+					if (quantas > 0 && ap.get(i).comprimento() >= 14) {
+						ultimaLinha[i] = this.faixa(no, lista, ap, ap.get(i), i);
+						quantas--;
+					}
+				}
+			}
+			// a PARE: na perna do T; na rua que chega na avenida; num cruzamento de ruas, na que não é a preferencial
+			boolean[] pare = new boolean[ap.size()];
+			if (!cruz) {
+				for (int i = 0; i < ap.size(); i++) {
+					Aprox a = ap.get(i);
+					if (achar(ap, -a.ux(), -a.uz()) == null && this.dado(sn, 0, 850) < 0.30) {
+						pare[i] = true;
+					}
+				}
+			} else if (this.metropole && avNS != avLO) {
+				if (this.dado(sn, 0, 850) < 0.5) {
+					for (int i = 0; i < ap.size(); i++) {
+						pare[i] = ap.get(i).via() == Via.RUA && this.dado(sn, i, 851) < 0.7;
+					}
+				}
+			} else if (!this.metropole && nsPrincipal != loPrincipal) {
+				for (int i = 0; i < ap.size(); i++) {
+					boolean daPrincipal = (ap.get(i).ux() == 0) == nsPrincipal;
+					pare[i] = !daPrincipal && this.dado(sn, i, 851) < 0.25;
+				}
+			} else if (!avNS && !avLO && this.dado(sn, 0, 850) < (this.metropole ? 0.10 : 0.08)) {
+				// a preferencial é sorteada; a PARE fica numa rua da outra linha (às vezes nas duas)
+				boolean preferencialNS = this.dado(sn, 0, 852) < 0.5;
+				List<Integer> outra = new ArrayList<>();
+				for (int i = 0; i < ap.size(); i++) {
+					if ((ap.get(i).ux() == 0) != preferencialNS) {
+						outra.add(i);
+					}
+				}
+				if (!outra.isEmpty()) {
+					int primeira = this.dado(sn, 0, 853) < 0.5 ? 0 : outra.size() - 1;
+					pare[outra.get(primeira)] = true;
+					if (this.dado(sn, 1, 853) < 0.3) {
+						outra.forEach(i -> pare[i] = true);
+					}
+				}
+			}
+			boolean[] placa = new boolean[ap.size()];
+			for (int i = 0; i < ap.size(); i++) {
+				Aprox a = ap.get(i);
+				if (!pare[i] || a.comprimento() < 14) {
+					continue;
+				}
+				int oV = (int) Math.ceil(viaQueCruza(ap, a).meiaPista);
+				int dist = Math.max(oV + 2, ultimaLinha[i] + 1) + (int) (this.dado(sn, i, 860) * 3);
+				placa[i] = this.placa(Tipo.PARE, Coisa.PLACA_PARE, no, lista, a, dist, i * 8);
+			}
+			// a de pedestres, antes da faixa (nunca com a PARE na mesma rua)
+			for (int i = 0; i < ap.size(); i++) {
+				if (ultimaLinha[i] >= 0 && !pare[i] && this.dado(sn, i, 855) < 0.35) {
+					int dist = ultimaLinha[i] + 3 + (int) (this.dado(sn, i, 856) * 4);
+					placa[i] = this.placa(Tipo.PEDESTRE, Coisa.PLACA_PEDESTRE, no, lista, ap.get(i), dist, i * 8 + 1);
+				}
+			}
+			// a de atenção ("cruzamento perigoso"), rara
+			if (this.dado(sn, 0, 857) < 0.03) {
+				for (int i : this.embaralhar(ap.size(), sn, 858)) {
+					Aprox a = ap.get(i);
+					if (!placa[i] && a.comprimento() >= 14) {
+						int dist = (int) Math.ceil(viaQueCruza(ap, a).meiaPista) + 2 + (int) (this.dado(sn, i, 860) * 3);
+						if (this.placa(Tipo.ATENCAO, Coisa.PLACA_ATENCAO, no, lista, a, dist, i * 8 + 2)) {
+							break;
+						}
+					}
+				}
+			}
+		}
+
+		/** Os números de 0 a n-1 numa ordem sorteada. */
+		private List<Integer> embaralhar(int n, long semente, long canal) {
+			List<Integer> ordem = new ArrayList<>();
+			for (int i = 0; i < n; i++) {
+				ordem.add(i);
+			}
+			ordem.sort(Comparator.comparingDouble(i -> this.dado(semente, i, canal)));
+			return ordem;
+		}
+
+		/**
+		 * Uma placa na calçada da rua 'a', à direita de quem chega, 'dist' blocos antes do nó, olhando para
+		 * quem chega. Diz se coube (a coluna é calçada da própria rua, longe do poste de luz).
+		 */
+		private boolean placa(Tipo tipo, Coisa coisa, Povoado no, List<Trecho> lista, Aprox a, int dist, int k) {
+			long sn = no.semente();
+			int ox = -a.ux();
+			int oz = -a.uz();
+			int rx = -a.uz();
+			int rz = a.ux();
+			int oA = (int) Math.ceil(a.via().meiaPista);
+			int preferido = this.dado(sn, k, 861) < 0.7 ? 0 : 1;
+			for (int tentativa = 0; tentativa < 4; tentativa++) {
+				int e2 = (tentativa & 1) == 0 ? preferido : 1 - preferido;
+				int d = dist + (tentativa >> 1);
+				int x = no.x() + ox * d + rx * (oA + e2);
+				int z = no.z() + oz * d + rz * (oA + e2);
+				Leito l = Leito.em(lista, x, z);
+				if (l == null || l.rua() != a.t() || l.faixa() != Leito.Faixa.CALCADA || this.posteDeLuz(l.rua(), l.estacao(), (int) Math.signum(l.lado()), 2.5)) {
+					continue;
+				}
+				List<Bloco> bl = new ArrayList<>();
+				int facing = rumo(ox, oz);
+				EstadoDaPlaca estado = this.blocosDaPlaca(bl, lista, l, this.base(l, x, z), x, z, coisa, facing, this.dado(sn, k, 862),
+						this.dado(sn, k, 863), true);
+				this.objetos.add(new Objeto(tipo, estado.name().toLowerCase(Locale.ROOT), x, this.base(l, x, z).y(), z, facing, bl, sementes(lista)));
+				return true;
+			}
+			return false;
+		}
+
+		/**
+		 * Os blocos de uma placa no pé (x, b.y, z), olhando para 'facing': inteira (45%), torta (22%), caída
+		 * atrás do pé (15%; sem 'podeCair', o toco), só o toco (12%) ou sumida (6%); 30% furadas.
+		 */
+		private EstadoDaPlaca blocosDaPlaca(List<Bloco> bl, List<Trecho> lista, Leito l, Base b, int x, int z, Coisa coisa, int facing, double sorteio,
+				double furo, boolean podeCair) {
+			EstadoDaPlaca estado = sorteio < 0.45 ? EstadoDaPlaca.INTEIRA : sorteio < 0.67 ? EstadoDaPlaca.TORTA : sorteio < 0.82 ? EstadoDaPlaca.CAIDA
+					: sorteio < 0.94 ? EstadoDaPlaca.TOCO : EstadoDaPlaca.SUMIDA;
+			if (estado == EstadoDaPlaca.CAIDA && !podeCair) {
+				estado = EstadoDaPlaca.TOCO;
+			}
+			boolean furada = furo < 0.3;
+			if (b.sapata()) {
+				bl.add(new Bloco(x, b.y() - 1, z, Coisa.SAPATA, 0, 0, false));
+			}
+			switch (estado) {
+				case INTEIRA, TORTA -> {
+					// o bloco da placa fica um acima do pé; o modelo desce a haste até o chão
+					bl.add(new Bloco(x, b.y(), z, Coisa.LIVRE, 0, 0, false));
+					bl.add(new Bloco(x, b.y() + 1, z, coisa, facing, estado == EstadoDaPlaca.INTEIRA ? PLACA_INTEIRA : PLACA_TORTA, furada));
+				}
+				case CAIDA -> {
+					// o toco no pé e a placa deitada de costas, um bloco atrás dele
+					bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false));
+					int[] frente = passo(facing);
+					if (!this.deitar(lista, bl, x - frente[0], z - frente[1], coisa, facing, PLACA_CAIDA, furada)) {
+						return EstadoDaPlaca.TOCO;
+					}
+				}
+				case TOCO -> bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false));
+				default -> {
+				}
+			}
+			return estado;
+		}
+
+		// ------------------------------------------------------------------------- os pontos de ônibus
+		/** Quanto deixar livre na ponta 'no' do trecho: a outra rua e 12 blocos (pelo menos 14); na praça, a margem dos carros. */
+		private double margem(Povoado no, Trecho t) {
+			if (no.equals(this.centro)) {
+				return this.praca * Math.sqrt(2) + 4;
+			}
+			double borda = 0;
+			for (Trecho outra : this.incidentes.getOrDefault(chave(no.x(), no.z()), List.of())) {
+				if (outra != t) {
+					borda = Math.max(borda, outra.via().borda);
+				}
+			}
+			return Math.max(14, borda + 12);
+		}
+
+		/** A estação s0 (de um ponto de 'n' blocos) longe dos postes de luz do mesmo lado, ou -1. */
+		private int longeDosPostes(Trecho t, int lado, int s0, int n, int de, int ate) {
+			for (int s : new int[] {s0, s0 + 5, s0 - 5}) {
+				if (s >= de && s <= ate && !this.posteDeLuz(t, s + (n - 1) / 2.0, lado, n / 2.0 + 2)) {
+					return s;
+				}
+			}
+			return -1;
+		}
+
+		/**
+		 * Os abrigos da metrópole: as avenidas e 30% das linhas de rua são linhas de ônibus. Por trecho e por
+		 * lado, 18% na avenida, 12% na rua de linha e 1,5% nas outras; longe dos cruzamentos, da praça, dos
+		 * postes de luz, das rodovias e de outro ponto do mesmo lado da mesma linha (40 blocos).
+		 */
+		private void pontosDaMetropole(List<Trecho> lista) {
+			long sm = this.centro.semente();
+			Map<String, List<Double>> porLinha = new HashMap<>();
+			for (Trecho t : lista) {
+				boolean ns = t.a().x() == t.b().x();
+				int linha = ns ? t.a().x() : t.a().z();
+				boolean deOnibus = t.via() == Via.AVENIDA || this.dado(sm, linha, ns ? 820 : 829) < 0.3;
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double chance = t.via() == Via.AVENIDA ? 0.18 : deOnibus ? 0.12 : 0.015;
+					if (this.dado(t.semente(), lado, 821) < chance) {
+						this.abrigo(t, lado, porLinha.computeIfAbsent((ns ? "ns" : "lo") + linha + ":" + lado, c -> new ArrayList<>()));
+					}
+				}
+			}
+		}
+
+		private void abrigo(Trecho t, int lado, List<Double> daLinha) {
+			long ts = t.semente();
+			int n = this.dado(ts, lado, 824) < 0.5 ? 3 : 4;
+			int de = (int) Math.ceil(this.margem(t.a(), t));
+			int ate = (int) Math.floor(t.comprimento() - this.margem(t.b(), t)) - n;
+			if (ate < de) {
+				return;
+			}
+			int s0 = this.longeDosPostes(t, lado, de + (int) (this.dado(ts, lado, 822) * (ate - de + 1)), n, de, ate);
+			if (s0 < 0) {
+				return;
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int nx = -uz * lado;
+			int nz = ux * lado;
+			// o meio do ponto, ao longo da linha (para o espaço entre os pontos)
+			double meio = (ux != 0 ? t.a().x() : t.a().z()) + s0 + (n - 1) / 2.0;
+			for (double outro : daLinha) {
+				if (Math.abs(outro - meio) < 40) {
+					return;
+				}
+			}
+			int oF = (int) Math.ceil(t.via().meiaPista);
+			int oT = oF + 1;
+			int mx = t.a().x() + ux * (s0 + n / 2) + nx * oF;
+			int mz = t.a().z() + uz * (s0 + n / 2) + nz * oF;
+			if (this.pertoDeRodovia(mx + 0.5, mz + 0.5, 20)) {
+				return;
+			}
+			int[] y = new int[n];
+			int maisAlto = Integer.MIN_VALUE;
+			for (int i = 0; i < n; i++) {
+				y[i] = (int) Math.floor(this.greide.altura(t, s0 + i));
+				maisAlto = Math.max(maisAlto, y[i]);
+				for (int o : new int[] {oF, oT}) {
+					if (this.soterrado(t.a().x() + ux * (s0 + i) + nx * o, t.a().z() + uz * (s0 + i) + nz * o)) {
+						return;
+					}
+				}
+			}
+			daLinha.add(meio);
+			int teto = maisAlto + 5;
+			int paraARua = rumo(-nx, -nz);
+			int eixo = rumo(ux, uz);
+			EstadoDoAbrigo estado;
+			double e = this.dado(ts, lado, 823);
+			if (this.explosaoPerto(mx, y[n / 2] + 2, mz) != null) {
+				estado = e < 0.6 ? EstadoDoAbrigo.DESTRUIDO : EstadoDoAbrigo.SUMIDO;
+			} else {
+				estado = e < 0.25 ? EstadoDoAbrigo.INTEIRO : e < 0.50 ? EstadoDoAbrigo.SEM_VIDRO : e < 0.65 ? EstadoDoAbrigo.SEM_TETO
+						: e < 0.80 ? EstadoDoAbrigo.ESTRUTURA : e < 0.92 ? EstadoDoAbrigo.DESTRUIDO : EstadoDoAbrigo.SUMIDO;
+			}
+			List<Trecho> soEle = List.of(t);
+			List<Bloco> bl = new ArrayList<>();
+			boolean deBanco = estado != EstadoDoAbrigo.SUMIDO || this.dado(ts, lado, 826) < 0.5;
+			for (int i = 0; i < n; i++) {
+				int s = s0 + i;
+				int fx = t.a().x() + ux * s + nx * oF;
+				int fz = t.a().z() + uz * s + nz * oF;
+				int tx = t.a().x() + ux * s + nx * oT;
+				int tz = t.a().z() + uz * s + nz * oT;
+				// o piso do abrigo: a calçada inteira, sem a laje (todas as colunas na mesma altura)
+				bl.add(new Bloco(fx, y[i] + 1, fz, Coisa.PLATAFORMA, 0, 0, false));
+				bl.add(new Bloco(tx, y[i] + 1, tz, Coisa.PLATAFORMA, 0, 0, false));
+				boolean ponta = i == 0 || i == n - 1;
+				if (ponta && estado != EstadoDoAbrigo.SUMIDO) {
+					int alto = estado == EstadoDoAbrigo.DESTRUIDO ? y[i] + 2 : teto - 1;
+					for (int yy = y[i] + 2; yy <= alto; yy++) {
+						bl.add(new Bloco(tx, yy, tz, Coisa.POSTE, 0, 0, false));
+					}
+				}
+				if (!ponta && (estado == EstadoDoAbrigo.INTEIRO || estado == EstadoDoAbrigo.SEM_TETO)) {
+					for (int j = 0; j < 2; j++) {
+						double v = this.dado(ts, lado * 100 + i * 2 + j, 825);
+						if (v < 0.80) {
+							bl.add(new Bloco(tx, y[i] + 2 + j, tz, v < 0.45 ? Coisa.VIDRO_SUJO : Coisa.VIDRO_QUEBRADO, eixo, 0, false));
+						}
+					}
+				}
+				if (!ponta && estado == EstadoDoAbrigo.ESTRUTURA) {
+					// sem a cobertura: a viga de cano entre os pilares
+					bl.add(new Bloco(tx, teto - 1, tz, Coisa.BRACO, eixo, 0, false));
+				}
+				boolean banco = !ponta && deBanco && (i == 1 || this.dado(ts, lado * 100 + i, 826) < 0.7)
+						&& (estado != EstadoDoAbrigo.ESTRUTURA || this.dado(ts, lado * 100 + i, 827) < 0.5);
+				if (banco) {
+					double q = this.dado(ts, lado * 100 + i, 839);
+					boolean quebrado = estado == EstadoDoAbrigo.DESTRUIDO ? q < 0.5 : q < 0.2;
+					bl.add(new Bloco(fx, y[i] + 2, fz, Coisa.BANCO, paraARua, quebrado ? 1 : 0, false));
+				}
+				if (estado == EstadoDoAbrigo.INTEIRO || estado == EstadoDoAbrigo.SEM_VIDRO) {
+					for (int fileira = 0; fileira < 2; fileira++) {
+						double chapa = this.dado(ts, lado * 100 + i * 2 + fileira, 828);
+						if (estado == EstadoDoAbrigo.INTEIRO && chapa > 0.9) {
+							continue;
+						}
+						bl.add(new Bloco(fileira == 0 ? fx : tx, teto, fileira == 0 ? fz : tz, Coisa.COBERTURA, paraARua, chapa < 0.1 ? 1 : 0, fileira == 0));
+					}
+				}
+			}
+			if (estado == EstadoDoAbrigo.SEM_TETO || estado == EstadoDoAbrigo.DESTRUIDO) {
+				// as chapas da cobertura no chão, na beira da rua (ou em cima do piso do abrigo)
+				int caidas = estado == EstadoDoAbrigo.SEM_TETO && this.dado(ts, lado, 830) < 0.5 ? 2 : 1;
+				for (int c = 0; c < caidas; c++) {
+					int i = (int) (this.dado(ts, lado * 10 + c, 831) * n);
+					int s = s0 + i;
+					if (c == 0 && estado == EstadoDoAbrigo.DESTRUIDO) {
+						bl.add(new Bloco(t.a().x() + ux * s + nx * oF, y[i] + 2, t.a().z() + uz * s + nz * oF, Coisa.COBERTURA, paraARua, 0, false));
+					} else {
+						this.deitar(soEle, bl, t.a().x() + ux * s + nx * (oF - 1), t.a().z() + uz * s + nz * (oF - 1), Coisa.COBERTURA,
+								(paraARua + c) & 3, c, false);
+					}
+				}
+			}
+			// a placa: no meio-fio, antes do abrigo para quem vem (60%) ou depois dele
+			boolean comPlaca = estado != EstadoDoAbrigo.SUMIDO || !deBanco;
+			if (comPlaca) {
+				int antes = lado > 0 ? s0 - 1 : s0 + n;
+				int depois = lado > 0 ? s0 + n : s0 - 1;
+				int sp = this.dado(ts, lado, 832) < 0.6 ? antes : depois;
+				int px = t.a().x() + ux * sp + nx * oF;
+				int pz = t.a().z() + uz * sp + nz * oF;
+				Leito l = Leito.em(soEle, px, pz);
+				if (l != null && l.faixa() == Leito.Faixa.CALCADA) {
+					this.blocosDaPlaca(bl, soEle, l, this.base(l, px, pz), px, pz, Coisa.PLACA_ONIBUS, rumo(-ux * lado, -uz * lado),
+							estado == EstadoDoAbrigo.DESTRUIDO ? 0.5 + 0.5 * this.dado(ts, lado, 833) : 0.75 * this.dado(ts, lado, 833),
+							this.dado(ts, lado, 834), false);
+				}
+			}
+			int im = n / 2;
+			this.objetos.add(new Objeto(Tipo.PONTO_METROPOLE, estado.name().toLowerCase(Locale.ROOT), t.a().x() + ux * (s0 + im) + nx * oF, y[im] + 2,
+					t.a().z() + uz * (s0 + im) + nz * oF, paraARua, bl, List.of(ts)));
+			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, n, lado, true));
+		}
+
+		/**
+		 * Os pontos da vila: só a placa na calçada (o pedido do dono: "apenas um símbolo ou placa na rua"), nas
+		 * ruas da cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e,
+		 * raros, nas outras (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa.
+		 */
+		private void pontosDaVila(List<Trecho> lista) {
+			long sv = this.centro.semente();
+			String extra = null;
+			if (this.dado(sv, 0, 820) < 0.5) {
+				List<String> linhas = new ArrayList<>();
+				for (Trecho t : lista) {
+					boolean ns = t.a().x() == t.b().x();
+					int linha = ns ? t.a().x() : t.a().z();
+					String nome = (ns ? "ns" : "lo") + linha;
+					if (linha != (ns ? this.centro.x() : this.centro.z()) && !linhas.contains(nome)) {
+						linhas.add(nome);
+					}
+				}
+				if (!linhas.isEmpty()) {
+					extra = linhas.get((int) (this.dado(sv, 1, 820) * linhas.size()));
+				}
+			}
+			for (Trecho t : lista) {
+				boolean ns = t.a().x() == t.b().x();
+				int linha = ns ? t.a().x() : t.a().z();
+				boolean principal = linha == (ns ? this.centro.x() : this.centro.z());
+				boolean daExtra = ((ns ? "ns" : "lo") + linha).equals(extra);
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double chance = principal ? 0.08 : daExtra ? 0.06 : 0.01;
+					if (this.dado(t.semente(), lado, 821) < chance) {
+						this.placaDeOnibus(t, lado);
+					}
+				}
+			}
+		}
+
+		private void placaDeOnibus(Trecho t, int lado) {
+			long ts = t.semente();
+			int de = (int) Math.ceil(this.margem(t.a(), t));
+			int ate = (int) Math.floor(t.comprimento() - this.margem(t.b(), t));
+			if (ate < de) {
+				return;
+			}
+			int s0 = this.longeDosPostes(t, lado, de + (int) (this.dado(ts, lado, 822) * (ate - de + 1)), 1, de, ate);
+			if (s0 < 0) {
+				return;
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int nx = -uz * lado;
+			int nz = ux * lado;
+			int oF = (int) Math.ceil(t.via().meiaPista);
+			int x = t.a().x() + ux * s0 + nx * oF;
+			int z = t.a().z() + uz * s0 + nz * oF;
+			List<Trecho> soEle = List.of(t);
+			Leito l = Leito.em(soEle, x, z);
+			if (l == null || l.faixa() != Leito.Faixa.CALCADA || this.pertoDeRodovia(x + 0.5, z + 0.5, 20)) {
+				return;
+			}
+			List<Bloco> bl = new ArrayList<>();
+			int facing = rumo(-ux * lado, -uz * lado);
+			EstadoDaPlaca estado = this.blocosDaPlaca(bl, soEle, l, this.base(l, x, z), x, z, Coisa.PLACA_ONIBUS, facing, 0.85 * this.dado(ts, lado, 823),
+					this.dado(ts, lado, 834), true);
+			boolean amarela = this.dado(ts, lado, 828) < 0.35;
+			if (amarela) {
+				// a faixa amarela da parada, no meio-fio, depois da placa (no sentido de quem anda daquele lado)
+				int quantos = 4 + (int) (this.dado(ts, lado, 835) * 3);
+				for (int j = 1; j <= quantos; j++) {
+					int s = s0 + lado * j;
+					int px = t.a().x() + ux * s + nx * (oF - 1);
+					int pz = t.a().z() + uz * s + nz * (oF - 1);
+					Leito p = Leito.em(soEle, px, pz);
+					if (p != null && p.faixa() == Leito.Faixa.PISTA) {
+						this.pinturas.add(new Pintura(px, (int) Math.floor(this.greide.altura(t, p.estacao())), pz, ux != 0, false, 0.2));
+					}
+				}
+			}
+			this.objetos.add(new Objeto(Tipo.PONTO_VILA, estado.name().toLowerCase(Locale.ROOT) + (amarela ? ", com a faixa amarela" : ""), x,
+					this.base(l, x, z).y(), z, facing, bl, List.of(ts)));
+			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, 1, lado, false));
+		}
+
+		// ------------------------------------------------------------------------- a rodovia
+		/**
+		 * A chance da placa de atenção antes de um trecho destruído, em cada sentido. ⚑ Com 12% (a proposta do
+		 * desenho) saiu 1 placa a cada 1,3 km de rodovia, quase todas desta: "de vez em quando" pede menos.
+		 */
+		private static final double ANTES_DO_DESTRUIDO = 0.06;
+
+		/** Uma placa possível da rodovia: a estação, o lado, a placa e a prioridade (0 primeiro). */
+		private record Candidata(double s, int lado, Coisa coisa, Tipo tipo, int prioridade) {
+		}
+
+		/**
+		 * As placas da rodovia, no acostamento, à direita de quem vai na direção do perigo: a ATENÇÃO na entrada
+		 * das cidades (45%), antes de um trecho destruído (6%) e antes de uma descida forte (25%); a PARE onde
+		 * a rodovia acaba na metrópole (50%). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a
+		 * menos de 40 de um posto, perto de um poste de luz, no trecho destruído nem na ponte.
+		 */
+		void rodovia(Trecho t, List<Predio> postos, double[] dePe) {
+			long ts = t.semente();
+			double comprimento = t.comprimento();
+			double de = dePe == null ? 0 : dePe[0];
+			double ate = dePe == null ? comprimento : dePe[1];
+			this.ruas.put(ts, t);
+			List<Candidata> candidatas = new ArrayList<>();
+			for (int ponta = 0; ponta < 2; ponta++) {
+				Povoado p = ponta == 0 ? t.a() : t.b();
+				if (p.tipo() != Povoados.Tipo.VILA && p.tipo() != Povoados.Tipo.METROPOLE) {
+					continue;
+				}
+				// quem chega na ponta 'a' anda contra o trecho: a direita dele é o lado -
+				int lado = ponta == 0 ? -1 : 1;
+				double d = p.raio() + 25 + 30 * this.dado(ts, ponta, 830);
+				if (this.dado(ts, ponta, 831) < 0.45) {
+					candidatas.add(new Candidata(ponta == 0 ? d : comprimento - d, lado, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 1));
+				}
+				if (p.tipo() == Povoados.Tipo.METROPOLE && dePe != null && this.dado(ts, ponta, 832) < 0.5) {
+					double folga = 8 + 4 * this.dado(ts, ponta, 833);
+					candidatas.add(new Candidata(ponta == 0 ? de + folga : ate - folga, lado, Coisa.PLACA_PARE, Tipo.PARE, 0));
+				}
+			}
+			for (long k = 0; k * Desgaste.CADA_DESTRUIDO < comprimento; k++) {
+				double[] d = this.desgaste.destruidoNaCelula(t, k);
+				if (d == null) {
+					continue;
+				}
+				if (this.dado(ts, 2 * k, 834) < ANTES_DO_DESTRUIDO) {
+					candidatas.add(new Candidata(d[0] - 20 - 20 * this.dado(ts, 2 * k, 835), 1, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 2));
+				}
+				if (this.dado(ts, 2 * k + 1, 834) < ANTES_DO_DESTRUIDO) {
+					candidatas.add(new Candidata(d[1] + 20 + 20 * this.dado(ts, 2 * k + 1, 835), -1, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 2));
+				}
+			}
+			for (double s = 100; s < comprimento - 100; s += 64) {
+				double h = this.greide.altura(t, s);
+				if (this.greide.altura(t, s + 60) - h <= -10 && this.dado(ts, (long) s, 836) < 0.25) {
+					candidatas.add(new Candidata(s, 1, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 3));
+				}
+				if (this.greide.altura(t, s - 60) - h <= -10 && this.dado(ts, (long) s + 1, 836) < 0.25) {
+					candidatas.add(new Candidata(s, -1, Coisa.PLACA_ATENCAO, Tipo.ATENCAO, 3));
+				}
+			}
+			candidatas.sort(Comparator.comparingInt(Candidata::prioridade).thenComparingDouble(Candidata::s));
+			double[] dosPostos = new double[postos.size()];
+			for (int i = 0; i < postos.size(); i++) {
+				Predio p = postos.get(i);
+				dosPostos[i] = Povoados.posicao(t, (p.x0() + p.x1() + 1) / 2.0, (p.z0() + p.z1() + 1) / 2.0).estacao();
+			}
+			List<Candidata> aceitas = new ArrayList<>();
+			int n = 0;
+			for (Candidata c : candidatas) {
+				if (!this.cabeNaRodovia(t, c, de, ate, dosPostos, aceitas)) {
+					continue;
+				}
+				double[] p = Povoados.pontoNaEstacao(t, c.s());
+				double[] dir = Povoados.direcaoNaEstacao(t, c.s());
+				// na beira de fora do acostamento, como o poste de luz
+				int x = (int) Math.floor(p[0] - dir[1] * c.lado() * (t.via().borda - 0.5));
+				int z = (int) Math.floor(p[1] + dir[0] * c.lado() * (t.via().borda - 0.5));
+				List<Trecho> soEle = List.of(t);
+				Leito l = Leito.em(soEle, x, z);
+				if (l == null || l.faixa() != Leito.Faixa.CALCADA || Math.signum(l.lado()) != c.lado()) {
+					continue;
+				}
+				// na ponte, o acostamento é a mureta: sem placa
+				if (this.greide.altura(t, l.estacao()) - this.greide.chaoEm(x, z) - 1 > Estrada.VAO_DA_PONTE) {
+					continue;
+				}
+				aceitas.add(c);
+				int facing = rumo(-dir[0] * c.lado(), -dir[1] * c.lado());
+				List<Bloco> bl = new ArrayList<>();
+				Base b = this.base(l, x, z);
+				EstadoDaPlaca estado = this.blocosDaPlaca(bl, soEle, l, b, x, z, c.coisa(), facing, this.dado(ts, n, 837), this.dado(ts, n, 838), true);
+				this.objetos.add(new Objeto(c.tipo(), estado.name().toLowerCase(Locale.ROOT) + (c.prioridade() == 2 ? ", antes do trecho destruído"
+						: c.prioridade() == 3 ? ", antes da descida" : ", na entrada da cidade"), x, b.y(), z, facing, bl, List.of(ts)));
+				n++;
+			}
+		}
+
+		private boolean cabeNaRodovia(Trecho t, Candidata c, double de, double ate, double[] dosPostos, List<Candidata> aceitas) {
+			double s = c.s();
+			if (s < Math.max(10, de + 5) || s > Math.min(t.comprimento() - 10, ate - 5)) {
+				return false;
+			}
+			double[] p = Povoados.pontoNaEstacao(t, s);
+			for (Povoado ponta : new Povoado[] {t.a(), t.b()}) {
+				if (ponta.distancia(p[0], p[1]) < ponta.raio() + 20) {
+					return false;
+				}
+			}
+			for (double d = -5; d <= 5; d += 1) {
+				if (this.desgaste.destruido(t, s + d)) {
+					return false;
+				}
+			}
+			for (double sp : dosPostos) {
+				if (Math.abs(sp - s) < 40) {
+					return false;
+				}
+			}
+			if (this.posteDeLuz(t, s, c.lado(), 4)) {
+				return false;
+			}
+			for (Candidata a : aceitas) {
+				if (a.lado() == c.lado() && Math.abs(a.s() - s) < (a.tipo() == Tipo.ATENCAO && c.tipo() == Tipo.ATENCAO ? 150 : 20)) {
+					return false;
+				}
+			}
+			return true;
+		}
+	}
+}
