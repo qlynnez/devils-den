@@ -10,6 +10,8 @@ implementar, **nada aqui é decisão do dono**:
 - `partes.md`: o desenho de cada parte (o trilho em blocos, a passagem de nível com a cancela, os
   pátios e as estações, os trens e o maquinário, o metrô, o aeroporto);
 - `critica.md`: a revisão do conjunto: as contradições entre as partes, os riscos técnicos e as cinco
-  decisões para o dono (a bitola, o trem nas metrópoles, o metrô, os galpões, a cancela).
+  decisões para o dono (a bitola, o trem nas metrópoles, o metrô, os galpões, a cancela);
+- `plano-m4a1a.md` (07/10/2026): o plano do M4A1a com as respostas do dono às cinco decisões. Onde ele e o estudo
+  divergem, vale o plano.
 
 As referências arquivo:linha são do código de 06/10/2026 e envelhecem: confira antes de usar.
