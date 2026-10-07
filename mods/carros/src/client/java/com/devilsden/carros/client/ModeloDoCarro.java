@@ -33,8 +33,9 @@ import net.minecraft.resources.ResourceLocation;
  * As partes que se mexem: as duas portas da frente (no ônibus, as folhas delas), o porta-malas, as rodas e os aros
  * (a roda sem o pneu); e as formas de cada zona ("<pai>__<zona>_<forma>"): uma aparece, as outras somem (amassar).
  * Os trens e as máquinas (M4A1b) têm mais, achadas pelo nome do grupo (null no tipo que não tem): os dois truques
- * ("truque_0", "truque_1"), o garfo da empilhadeira ("garfo"), a lança do reach stacker ("lanca") e a garra dela
- * ("spreader"); o CarroRenderer as põe na pose do Mecanismo da ficha, a partir da pose do arquivo (resetPose).
+ * ("truque_0", "truque_1"), o garfo da empilhadeira ("garfo_de_carga": o "garfo" é o da roda da frente da moto e da
+ * bicicleta, que o Mecanismo não mexe), a lança do reach stacker ("lanca") e a garra dela ("spreader"); o CarroRenderer as
+ * põe na pose do Mecanismo da ficha, a partir da pose do arquivo (resetPose).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -58,7 +59,11 @@ public final class ModeloDoCarro {
 	public final ResourceLocation[] detalhes = new ResourceLocation[3];
 	/** Os truques dos trens ([0] o da frente, [1] o de trás; null o que o modelo não tem). */
 	public final ModelPart[] truques = new ModelPart[2];
-	/** O garfo da empilhadeira, a lança do reach stacker e a garra dela (null nos outros). */
+	/**
+	 * O garfo da empilhadeira (o grupo "garfo_de_carga"), a lança do reach stacker e a garra dela; null nos tipos que não têm
+	 * (⛑ 07/10/2026, a revisão do M4A1b: o grupo do garfo se chamava "garfo", como o garfo da roda da frente da moto e da
+	 * bicicleta, e o CarroRenderer mexia nele também).
+	 */
 	public final ModelPart garfo;
 	public final ModelPart lanca;
 	public final ModelPart spreader;
@@ -110,7 +115,7 @@ public final class ModeloDoCarro {
 		}
 		this.truques[0] = this.partes.get("truque_0");
 		this.truques[1] = this.partes.get("truque_1");
-		this.garfo = this.partes.get("garfo");
+		this.garfo = this.partes.get("garfo_de_carga");
 		this.lanca = this.partes.get("lanca");
 		this.spreader = this.partes.get("spreader");
 	}

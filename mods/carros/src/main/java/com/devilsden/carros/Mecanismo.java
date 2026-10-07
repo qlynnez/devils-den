@@ -6,9 +6,22 @@ package com.devilsden.carros;
  * ModeloDoCarro). A ficha sem a tag fica no REPOUSO: os truques retos e no lugar, a porta que corre toda aberta (quando a
  * porta está aberta), o garfo embaixo e a lança abaixada. Conta pura. Os números de cada veículo saem da geração (o lugar
  * dos trens é outra rodada); estes são só os limites.
+ * <p>
+ * OS SENTIDOS, num lugar só (⛑ 07/10/2026, a revisão do M4A1b; a crítica do M4A1, 3.9), no espaço do veículo (o do gerador e
+ * do Blockbench: a frente em -z, a direita em +x, y para cima). O modelo do jogo tem o X e o Y trocados de sinal, e a rotação
+ * de uma parte em volta de X e de Y troca de sentido (S·R·S; docs/aprendizados/o-modelo-invertido-inverte-a-rotacao.md): o
+ * CarroRenderer põe os números abaixo com o sinal que dá estes sentidos, e o TrensTest confere a conta nos cantos.
+ * <ul>
+ * <li>o giro POSITIVO do truque leva a ponta da frente dele para a DIREITA do veículo (+x): o sentido horário, visto de
+ * cima. Numa curva para a direita, o truque da frente gira positivo e o de trás, negativo (cada um segue o trilho debaixo
+ * dele, e o corpo fica na corda). No modelo, yRot = +giro;</li>
+ * <li>a lança POSITIVA sobe a ponta (a garra, em -z); no modelo, xRot = a do arquivo - lança, e a garra, filha dela, gira
+ * +lança (fica de nível);</li>
+ * <li>o garfo positivo sobe (no modelo, y - garfo); a corrida leva a porta para trás (+z, que o modelo não troca).</li>
+ * </ul>
  *
  * @param giroTruque0 o giro do truque da frente ("truque_0"), em graus, em volta do pivô dele (o truque torto do
- *        descarrilado: até uns 35 graus; o jogo põe no yRot do modelo)
+ *        descarrilado: até uns 35 graus; o sentido: acima)
  * @param giroTruque1 o giro do truque de trás ("truque_1")
  * @param soltos os truques que FALTAM (o bit k: o truque k; ele vira um veículo TRUQUE jogado ao lado)
  * @param corrida quanto a porta que corre anda, de 0 (fechada) a 1 (toda aberta: TipoDeCarro.corre), quando a porta está

@@ -57,7 +57,8 @@ def modelo():
     for i, z in enumerate(TRAVAS_Z):
         for lado, s, _ in tr.lados():
             xa, xb = sorted((s * (TRAVAS_X - 1), s * (TRAVAS_X + 1)))
-            tr.cubo(m, f"trava_{lado}{i}", (xa, tr.Y_PISO, z - 1), (xb, tr.Y_PISO + 1, z + 1), "aco_escuro", uv="plataforma/trava")
+            # o pé da trava, no plano do piso, é "nada"
+            tr.cubo(m, f"trava_{lado}{i}", (xa, tr.Y_PISO, z - 1), (xb, tr.Y_PISO + 1, z + 1), "aco_escuro", {"b": "nada"}, uv="plataforma/trava")
     # o volante do freio de mão, de pé na cabeceira de trás, embaixo do piso (o vagão de contêiner não tem nada acima dele)
     tr.cubo(m, "volante_freio", (8, 5, Z1 - 1), (17, 14, Z1), "aco_escuro", {"n": "aro_lado", "s": "aro_lado"})
     tr.gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas", "rodas", "aros")

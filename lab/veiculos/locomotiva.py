@@ -67,7 +67,9 @@ def estrado(m):
     # as plataformas das pontas (entre os passadiços), na frente do nariz e atrás do capô, e o fundo delas
     tr.chapa(m, "plataforma_f", -CAPO, CAPO, Y_PASSADICO, Z0 + 2, Z_NARIZ[0], tr.PRETO)
     tr.chapa(m, "plataforma_t", -CAPO, CAPO, Y_PASSADICO, Z_CAPO[1], Z1 - 2, tr.PRETO)
-    tr.chapa(m, "fundo", -M, M, Y_ESTRADO, Z0 + 2, Z1 - 2, tr.PRETO, passo=150)
+    # o fundo fica a FOLGA acima do pé das longarinas: no plano delas ficam o topo do tanque, dos reservatórios, dos piões e
+    # das rodas dos truques (o tanque não tem a face de baixo: por ela se via o topo dele brigando com o fundo)
+    tr.chapa(m, "fundo", -M, M, Y_ESTRADO + tr.FOLGA, Z0 + 2, Z1 - 2, tr.PRETO, passo=150)
     for z, s, nome, zona in ((Z0, -1, "f", "frente"), (Z1, 1, "t", "traseira")):
         za, zb = sorted((z, z - s * 2))
         tr.cubo(m, f"ponta_{nome}", (-M, Y_ESTRADO, za), (M, Y_PASSADICO, zb), tr.ALERTA, zona=zona, uv="loco/ponta")
@@ -89,7 +91,8 @@ def nariz(m):
 def cabine(m):
     za, zb = Z_CABINE
     # a frente: a chapa de baixo (aparece dos lados do nariz), o para-brisa de duas folhas, a testeira
-    tr.cubo(m, "cabine_frente", (-M, Y_PASSADICO, za), (M, 46, za + 1), "pintura", {"s": "interior"}, zona="frente")
+    # o pé das peças que ficam em cima do passadiço é "nada" (no plano dele; embaixo, o estrado é fechado)
+    tr.cubo(m, "cabine_frente", (-M, Y_PASSADICO, za), (M, 46, za + 1), "pintura", {"s": "interior", "b": "nada"}, zona="frente")
     for lado, s, _ in tr.lados():
         xa, xb = sorted((s * 1, s * (M - 1)))
         tr.cubo(m, f"para_brisa_{lado}", (xa, 46, za + 0.5), (xb, 60, za + 0.5), "vidro", zona="frente")
@@ -102,28 +105,30 @@ def cabine(m):
     for lado, s, zona in tr.lados():
         xf = -M if s < 0 else M
         x0 = -M if s < 0 else M - 1
-        tr.cubo(m, f"cabine_baixo_{lado}", (x0, Y_PASSADICO, za + 1), (x0 + 1, 46, zp0), "pintura", {"l" if s < 0 else "o": "interior"}, zona=zona)
-        tr.cubo(m, f"cabine_alto_{lado}", (x0, 60, za + 1), (x0 + 1, Y_TETO - 1, zp0), "pintura", {"l" if s < 0 else "o": "interior"}, zona=zona)
+        dentro = {"l" if s < 0 else "o": "interior"}
+        tr.cubo(m, f"cabine_baixo_{lado}", (x0, Y_PASSADICO, za + 1), (x0 + 1, 46, zp0), "pintura", dict(dentro, b="nada"), zona=zona)
+        tr.cubo(m, f"cabine_alto_{lado}", (x0, 60, za + 1), (x0 + 1, Y_TETO - 1, zp0), "pintura", dentro, zona=zona)
         for k, (c0, c1) in enumerate(((za + 1, za + 3), (zp0 - 2, zp0))):
             tr.cubo(m, f"cabine_coluna_{lado}{k}", (x0, 46, c0), (x0 + 1, 60, c1), "pintura", zona=zona, uv="loco/coluna_lado")
         xv = xf + (0.5 if s < 0 else -0.5)
         tr.cubo(m, f"cabine_janela_{lado}", (xv, 46, za + 3), (xv, 60, zp0 - 2), "vidro")
-        tr.cubo(m, f"cabine_tras_{lado}", (x0, Y_PASSADICO, zp1), (x0 + 1, Y_TETO - 1, zb), "pintura", {"l" if s < 0 else "o": "interior"}, zona=zona)
+        tr.cubo(m, f"cabine_tras_{lado}", (x0, Y_PASSADICO, zp1), (x0 + 1, Y_TETO - 1, zb), "pintura", dict(dentro, b="nada"), zona=zona)
         # a porta
         g = "porta_esquerda" if s < 0 else "porta_direita"
         m.grupo(g, (xf, 44, zp0))
-        tr.cubo(m, f"porta_baixo_{lado}", (x0, Y_PASSADICO, zp0), (x0 + 1, 48, zp1), "pintura", {"l" if s < 0 else "o": "interior"}, g, zona=zona)
-        tr.cubo(m, f"porta_alto_{lado}", (x0, 60, zp0), (x0 + 1, Y_TETO - 1, zp1), "pintura", {"l" if s < 0 else "o": "interior"}, g, zona=zona)
+        tr.cubo(m, f"porta_baixo_{lado}", (x0, Y_PASSADICO, zp0), (x0 + 1, 48, zp1), "pintura", dict(dentro, b="nada"), g, zona=zona)
+        tr.cubo(m, f"porta_alto_{lado}", (x0, 60, zp0), (x0 + 1, Y_TETO - 1, zp1), "pintura", dentro, g, zona=zona)
         for k, (c0, c1) in enumerate(((zp0, zp0 + 2), (zp1 - 2, zp1))):
             tr.cubo(m, f"porta_coluna_{lado}{k}", (x0, 48, c0), (x0 + 1, 60, c1), "pintura", None, g, zona=zona, uv="loco/porta_coluna")
         tr.cubo(m, f"porta_vidro_{lado}", (xv, 48, zp0 + 2), (xv, 60, zp1 - 2), "vidro", None, g)
-    tr.cubo(m, "cabine_fundo", (-M, Y_PASSADICO, zb - 1), (M, Y_TETO - 1, zb), "pintura", {"n": "interior"})
+    # o fundo da cabine entre as chapas dos lados (passando por elas, as faces de fora dos cantos brigavam)
+    tr.cubo(m, "cabine_fundo", (-M + 1, Y_PASSADICO, zb - 1), (M - 1, Y_TETO - 1, zb), "pintura", {"n": "interior", "b": "nada"})
     tr.cubo(m, "cabine_teto", (-M, Y_TETO - 1, za), (M, Y_TETO, zb), "pintura2", {"b": "interior"}, zona="teto")
     # dentro: o console e as duas poltronas (aparecem pelas janelas e pela porta aberta)
-    tr.cubo(m, "console", (-M + 2, Y_PASSADICO, za + 1), (M - 2, 42, za + 7), "interior")
-    tr.cubo(m, "poltrona_e", (-19, Y_PASSADICO, za + 14), (-9, 38, za + 22), "banco")
+    tr.cubo(m, "console", (-M + 2, Y_PASSADICO, za + 1), (M - 2, 42, za + 7), "interior", {"b": "nada"})
+    tr.cubo(m, "poltrona_e", (-19, Y_PASSADICO, za + 14), (-9, 38, za + 22), "banco", {"b": "nada"})
     tr.cubo(m, "encosto_e", (-19, 38, za + 20), (-9, 50, za + 23), "banco")
-    tr.cubo(m, "poltrona_d", (9, Y_PASSADICO, za + 14), (19, 38, za + 22), "banco")
+    tr.cubo(m, "poltrona_d", (9, Y_PASSADICO, za + 14), (19, 38, za + 22), "banco", {"b": "nada"})
     tr.cubo(m, "encosto_d", (9, 38, za + 20), (19, 50, za + 23), "banco")
 
 
@@ -135,14 +140,17 @@ def capo(m):
         xf = -CAPO if s < 0 else CAPO
         tr.painel(m, "capo", xf, 30, Y_CAPO, za, Z_RADIADOR, "juntas:24", lado, passo=64, uv="loco/capo")
         tr.painel(m, "capo_faixa", xf, Y_PASSADICO, 30, za, Z_RADIADOR, "pintura2", lado, passo=96, uv="loco/capo_faixa")
-        tr.painel(m, "radiador", xf, 30, Y_CAPO, Z_RADIADOR, zb, "motor", lado, passo=48, uv="loco/radiador")
-        tr.painel(m, "radiador_faixa", xf, Y_PASSADICO, 30, Z_RADIADOR, zb, "pintura2", lado, passo=48, uv="loco/radiador_faixa")
+        # o radiador para no fundo do capô (o lado do fundo, no plano dele, brigava com a ponta do radiador)
+        tr.painel(m, "radiador", xf, 30, Y_CAPO, Z_RADIADOR, zb - 1, "motor", lado, passo=48, uv="loco/radiador")
+        tr.painel(m, "radiador_faixa", xf, Y_PASSADICO, 30, Z_RADIADOR, zb - 1, "pintura2", lado, passo=48, uv="loco/radiador_faixa")
     tr.chapa(m, "capo_teto", -CAPO, CAPO, Y_CAPO, za, zb, "juntas:16", passo=48, zona="teto")
-    tr.cubo(m, "chamine", (-3, Y_CAPO, -66), (3, 66, -56), tr.PRETO)
-    tr.cubo(m, "freio_dinamico", (-12, Y_CAPO, -44), (12, 64, -12), "pintura", {"c": "grade_aco"})
+    # o que fica em cima do teto do capô: o pé, no plano dele, é "nada"
+    tr.cubo(m, "chamine", (-3, Y_CAPO, -66), (3, 66, -56), tr.PRETO, {"b": "nada"})
+    tr.cubo(m, "freio_dinamico", (-12, Y_CAPO, -44), (12, 64, -12), "pintura", {"c": "grade_aco", "b": "nada"})
     for k, z in enumerate((106, 126)):
-        tr.cubo(m, f"ventilador_{k}", (-11, Y_CAPO, z), (11, 63.5, z + 18), tr.PRETO, {"c": "grade_aco"}, uv="loco/ventilador")
-    tr.cubo(m, "capo_fundo", (-CAPO, Y_PASSADICO, zb - 1), (CAPO, Y_CAPO, zb), "pintura", {"n": "motor"}, zona="traseira")
+        tr.cubo(m, f"ventilador_{k}", (-11, Y_CAPO, z), (11, 63.5, z + 18), tr.PRETO, {"c": "grade_aco", "b": "nada"}, uv="loco/ventilador")
+    # o topo do fundo do capô fica embaixo do teto do capô
+    tr.cubo(m, "capo_fundo", (-CAPO, Y_PASSADICO, zb - 1), (CAPO, Y_CAPO, zb), "pintura", {"n": "motor", "c": "nada"}, zona="traseira")
     for lado, s, _ in tr.lados():
         xa, xb = sorted((s * 4, s * 9))
         tr.cubo(m, f"farol_t_{lado}", (xa, 52, zb), (xb, 56, zb + 0.5), "farol", uv="loco/farol_t")
@@ -156,9 +164,9 @@ def corrimao(m):
         x0 = -M + 1 if s < 0 else M - 2
         tr.seg(m, f"corrimao_{lado}", (x0, 37, Z_CABINE[1]), (x0 + 1, 38, Z_CAPO[1] + 2), AMARELO, None, passo=124, uv="loco/corrimao")
         for k, z in enumerate(range(Z_CABINE[1] + 16, Z_CAPO[1] + 2, 40)):
-            tr.cubo(m, f"balaustre_{lado}{k}", (x0, Y_PASSADICO, z), (x0 + 1, 37, z + 1), AMARELO, uv="loco/balaustre")
+            tr.cubo(m, f"balaustre_{lado}{k}", (x0, Y_PASSADICO, z), (x0 + 1, 37, z + 1), AMARELO, {"b": "nada"}, uv="loco/balaustre")
         # o da frente, nos cantos da plataforma do nariz
-        tr.cubo(m, f"balaustre_f_{lado}", (x0, Y_PASSADICO, Z0 + 3), (x0 + 1, 38, Z0 + 4), AMARELO, uv="loco/balaustre_f")
+        tr.cubo(m, f"balaustre_f_{lado}", (x0, Y_PASSADICO, Z0 + 3), (x0 + 1, 38, Z0 + 4), AMARELO, {"b": "nada"}, uv="loco/balaustre_f")
         tr.cubo(m, f"corrimao_f_{lado}", (x0, 37, Z0 + 4), (x0 + 1, 38, Z_NARIZ[0]), AMARELO, uv="loco/corrimao_f")
 
 

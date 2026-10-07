@@ -246,7 +246,7 @@ do boleto (2 px). Os outros (os contêineres, o truque solto, a empilhadeira, o 
 | tipo | categoria | corpo (px) | passo | truques e rodas | abre | amassa |
 |---|---|---|---|---|---|---|
 | LOCOMOTIVA (a de manobra e linha, cabine numa ponta, nariz curto, capô comprido; dois tons) | TREM | 304 x 46 x 68 (19,0 x 2,9 x 4,25 m) | 320 | C-C, pivôs em ±104, roda de 8 px | as duas portas da cabine | lados, teto leve, frente leve e batida |
-| VAGAO_FECHADO (a porta de correr no meio de cada lado) | TREM | 228 x 48 x 64 (as portas passam 1 px) | 244 | ±80, roda de 7 | as portas correm 36 px para trás | lados, teto leve |
+| VAGAO_FECHADO (a porta de correr no meio de cada lado) | TREM | 228 x 48 x 64 (os trilhos das portas e as trancas passam 1 px) | 244 | ±80, roda de 7 | as portas correm 36 px para trás | lados, teto leve |
 | VAGAO_TANQUE (o tanque de 2,6 m, a casca em degraus) | TREM | 200 x 46 x 67 | 216 | ±68 | a tampa do domo | lados |
 | GONDOLA (aberta; a carga: minério ou sucata, um ou outro) | TREM | 180 x 46 x 48 | 196 | ±58 | — | lados |
 | PLATAFORMA (o piso a 1,25 m, as 8 travas dos contêineres) | TREM | 230 x 46 x 21 | 246 | ±82 | — | não |
@@ -267,8 +267,14 @@ do boleto (2 px). Os outros (os contêineres, o truque solto, a empilhadeira, o 
   truque (graus, em volta do pivô; até 40) e os que faltam (o truque solto vira um TRUQUE jogado ao lado; sem as rodas, os
   dois somem), a corrida da porta que corre (de 0 a 1), a altura do garfo (até 24 px) e o quanto a lança sobe (até 45 graus;
   a garra gira o contrário e fica de nível). O `CarroRenderer` acha as partes pelo nome do grupo ("truque_0", "truque_1",
-  "garfo", "lanca", "spreader") e parte sempre da pose do arquivo (`resetPose`: a parte é a mesma para todos os veículos do
-  tipo). `CarroBlockEntity.guardar(carro, mecanismo)` é a entrada da rodada do lugar.
+  "garfo_de_carga", "lanca", "spreader"; o "garfo" é o da roda da frente da moto e da bicicleta, que não se mexe) e parte
+  sempre da pose do arquivo (`resetPose`: a parte é a mesma para todos os veículos do tipo). `CarroBlockEntity.guardar(carro,
+  mecanismo)` é a entrada da rodada do lugar. **Os sentidos** moram num lugar só, o javadoc do `Mecanismo` (⛑ 07/10/2026, a
+  revisão; [[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]): o giro positivo do truque leva a ponta da frente dele
+  para a direita do veículo (+x, o horário visto de cima: numa curva para a direita, o da frente gira positivo e o de trás,
+  negativo); a lança positiva sobe a garra; o garfo positivo sobe. O `TrensTest` faz a conta do jogo (S·R·S) nos cantos: a
+  roda da frente do truque com o giro +20, a garra com a lança a 30 e a 45 graus (de nível), e cada eixo com uma roda em
+  cada trilho.
 - **As pinturas** (`Pinturas.daFerrovia`; o estudo, 2.3): a locomotiva tem dois tons, a "companhia" da linha (6 esquemas: ocre
   e preto, laranja e grafite, azul e amarelo, óxido e cinza, verde-escuro e amarelo, gelo e azul; `Pinturas.companhia`, pela
   semente da linha); os vagões, o marrom-óxido 35%, o cinza 20%, o preto 15%, o tijolo 10% e outras; o tanque, preto, branco,
@@ -279,15 +285,17 @@ do boleto (2 px). Os outros (os contêineres, o truque solto, a empilhadeira, o 
   só na locomotiva, leve e batida (`lab/veiculos/_trem.py`, frente_da_locomotiva: o nariz amassado 1 ou 4 px, o RECUO dos
   carros, a chapa do nariz em tenda, os faróis quebrados, o limpa-trilhos torto, o para-brisa trincado ou estourado).
 - **O alcance** (`TipoDeCarro.ALCANCE`): sai do enum, a meia diagonal do maior tipo mais 1; era 7 (o ônibus), é 11 (a
-  locomotiva). A Frota usa o mesmo alcance como margem: olha uns veículos a mais por chunk, e nenhum muda de lugar.
+  locomotiva): o da busca do bloco do meio (`ParteDoCarro.acharMestre`). A margem da `Frota.perto` e dos prédios com o
+  veículo na frente (`Estacionar`) é o `ALCANCE_DA_RUA`, a mesma conta só nos tipos da rua (7, o ônibus): com o 11, a janela
+  da Frota ia de 30 x 30 para 38 x 38 blocos à toa (⛑ 07/10/2026, a revisão; os trens vêm por outra lista).
 - **Sem palavra, sem logotipo, sem número**: as faixas de alerta, as juntas das chapas, a onda do contêiner e as barras da
   tranca são desenho.
 
 **A textura** (o orçamento: os tipos novos com no máximo uns 50 MB a mais na placa de vídeo; o dono, sobre os ~82 MB de
-hoje: "pode deixar como está"). Medido nos PNG gerados em 07/10/2026 (RGBA, sem mipmap): os 15 de antes, **81,6 MB** (não
-mudaram); os 11 novos, **29,5 MB** (locomotiva 6,6; gôndola 4,8; contêiner de 40 pés 3,9; reach stacker 3,2; vagão fechado 3,1;
-vagão tanque 2,5; contêiner de 20 pés 1,8; plataforma 1,6; auto de linha 1,5; empilhadeira 0,3; truque 0,25); **111,2 MB** no
-total. Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes saem byte a byte iguais):
+hoje: "pode deixar como está"). Medido nos PNG gerados em 07/10/2026, depois da revisão (RGBA, sem mipmap, em MB de 10^6
+bytes): os 15 de antes, **81,6 MB** (não mudaram); os 11 novos, **28,9 MB** (locomotiva 6,3; gôndola 4,8; contêiner de 40
+pés 3,9; vagão fechado 3,1; reach stacker 3,0; vagão tanque 2,3; contêiner de 20 pés 1,8; plataforma 1,6; auto de linha 1,5;
+empilhadeira 0,3; truque 0,25; antes da revisão, 29,5); **110,5 MB** no total. Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes saem byte a byte iguais):
 - a chapa fina é um **plano**, não um cubo de 1 px (`_trem.painel` e `_trem.chapa`): a caixa de UV da chapa comprida tinha a
   faixa de cima quase vazia (comprimento x comprimento): a locomotiva usava 45% das 804 linhas; com os planos, 391. ⚠ O plano
   tem UMA face pintada (a outra é "nada"): o jogo desenha as duas faces do plano no mesmo lugar (sem cortar as de trás) e, com
@@ -298,10 +306,21 @@ total. Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes
 - o tipo **sem vidro** tem um PNG de detalhes só (`m.detalhe_unico`; o `ModelosDosCarros` vê que não há o `_trincado` e usa o
   do vidro inteiro nos três): os vagões, os contêineres, o truque, a empilhadeira;
 - as peças iguais **dividem a caixa de UV** (`uv_chave`, `amassados.compartilhar`): os dois truques, as rodas, os engates e os
-  painéis dos dois lados, pintados nas duas faces (a face de dentro de um é a de fora do outro);
+  painéis dos dois lados (o plano pinta só a face "o", ou a "c" na chapa, que aparece dos dois lados porque o jogo não corta
+  as faces de trás; os dois lados dividem a caixa de UV dessa face);
 - a mossa do lado só corta as peças **perto dela** (`m.corte_local`, `amassados.lado`): cortadas nas alturas da mossa, as
   peças do lado inteiro pediam outra caixa a cada forma;
-- só a locomotiva tem a pintura 2 (os vagões têm uma cor; o estrado é preto).
+- só a locomotiva tem a pintura 2 (os vagões têm uma cor; o estrado é preto);
+- as faces escondidas são "nada" (o pé do que fica num piso, o lado de dentro do montante na parede): não pedem caixa.
+
+**As faces que não se cobrem** (⛑ 07/10/2026, a revisão do M4A1b; [[../aprendizados/duas-faces-no-mesmo-plano-piscam]]): duas
+faces pintadas de peças diferentes no mesmo plano piscam no jogo (o z-fighting; a prévia, com o z estrito, não mostra). Eram 417
+pares nos 11 tipos novos (o pneu da empilhadeira no lado do contrapeso, as trancas no plano da porta do vagão fechado, os degraus
+no das longarinas, a parede do contêiner nos trilhos, os cantos das cabines, o pedestal do reach stacker dentro da casa do
+motor); são 0. A peça encostada fica a `_trem.FOLGA` (0,3 px, a do ADESIVO) ou a face escondida é "nada", e a peça anda sem
+mudar de tamanho (a caixa de UV do jogo segue o tamanho com a fração; o gerador arredonda). O
+`TrensTest.asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano` procura os pares nos .bbmodel e nas texturas. Os 15 de antes
+têm 277 pares pela mesma busca e ficaram como estão (não podiam mudar).
 
 **As prévias** (`python lab/previa_carros.py TIPO --folha trem --trilho --hatch`): o lado, o 3/4 e de cima, o de trilho em cima
 de um pedaço da via de 3 blocos (o lastro, os dormentes e os trilhos com as texturas das Ruínas) e o hatch do lado, para a

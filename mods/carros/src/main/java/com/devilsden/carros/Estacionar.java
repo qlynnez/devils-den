@@ -34,7 +34,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 					carros.addAll(Vagas.doPredio(p, () -> rodovias.volume(p, planta.explosoes())));
 				}
 				// o veículo na frente do prédio (a viatura na delegacia...): no meio-fio, a até 12 blocos da fachada
-				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE)) {
+				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
 					carros.addAll(NaFrente.doPredio(rodovias, p));
 				}
 			}

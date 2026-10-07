@@ -111,8 +111,8 @@ public enum TipoDeCarro {
 			.perfil(new int[][] {{-42, -26, 2}, {-26, 22, 36}})),
 	REACH_STACKER(new Ficha(Categoria.MAQUINA, 176, 66).abertura(0.0F).eixos(-53, 62).massa(70.0F).portas(1).semRodas(10).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.perfil(new int[][] {{-88, -74, 28}, {-74, -38, 30}, {-38, -32, 52}, {-32, -31, 30}, {-31, 3, 66}, {3, 26, 30}, {26, 66, 50}, {66, 69, 58},
-				{69, 74, 50}, {74, 88, 46}})),
+			.perfil(new int[][] {{-88, -74, 28}, {-74, -38, 30}, {-38, -32, 52}, {-32, -31, 30}, {-31, 3, 66}, {3, 26, 30}, {26, 44, 50}, {44, 60, 55},
+				{60, 66, 50}, {66, 69, 58}, {69, 74, 50}, {74, 88, 46}})),
 	AUTO_DE_LINHA(new Ficha(Categoria.MAQUINA, 76, 34).abertura(0.0F).eixos(-20, 20).massa(3.0F).portas(3).trilho(76, 20, 5).semRodas(5).afunda(0)
 			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
 			.extras(new String[] {"bagageiro", "giroflex"}, new double[] {0.4, 0.7}, 0, 1)
@@ -147,10 +147,16 @@ public enum TipoDeCarro {
 	/**
 	 * Até onde (blocos) um pedaço do veículo fica do bloco do meio: a meia diagonal do maior do enum, para cima, mais 1. O
 	 * ônibus (11 x 2,5 blocos) dava 7; a locomotiva (19 x 2,9) dá 11 (M4A1b; a crítica do M4A1, 2.8: o alcance sai do enum).
-	 * A busca do bloco do meio (ParteDoCarro) e os carros perto de um chunk (Frota.perto) usam esse alcance (na Frota, o
-	 * alcance maior só olha uns veículos a mais: os de antes não mudam de lugar).
+	 * A busca do bloco do meio (ParteDoCarro.acharMestre) usa esse alcance: ela acha o veículo de qualquer tipo.
 	 */
-	public static final int ALCANCE = alcanceDoEnum();
+	public static final int ALCANCE = alcanceDoEnum(false);
+	/**
+	 * O mesmo, só dos tipos da rua (Categoria.daRua: o ônibus, 7): a margem dos carros perto de um chunk (Frota.perto) e dos
+	 * prédios com o veículo na frente (Estacionar), que só põem veículos da rua. ⛑ 07/10/2026 (a revisão do M4A1b): com o
+	 * ALCANCE da locomotiva, a janela da Frota ia de 30 x 30 para 38 x 38 blocos, e cada veículo a mais custava a Pegada dele
+	 * sem pôr bloco nenhum no chunk. Os trens vêm por outra lista (a rodada do lugar).
+	 */
+	public static final int ALCANCE_DA_RUA = alcanceDoEnum(true);
 	/** O que abre: a porta da esquerda, a da direita e a tampa (o porta-malas, o banco da moto). */
 	public static final int PORTA_ESQUERDA = 1;
 	public static final int PORTA_DIREITA = 2;
@@ -247,11 +253,13 @@ public enum TipoDeCarro {
 		return this.passo > 0;
 	}
 
-	/** O ALCANCE: a meia diagonal do maior tipo (blocos), para cima, mais 1. */
-	private static int alcanceDoEnum() {
+	/** O ALCANCE: a meia diagonal do maior tipo (blocos; só os da rua, se 'daRua'), para cima, mais 1. */
+	private static int alcanceDoEnum(boolean daRua) {
 		double maior = 0;
 		for (TipoDeCarro t : values()) {
-			maior = Math.max(maior, Math.hypot(t.comprimento / 2.0, t.largura / 2.0) / 16.0);
+			if (!daRua || t.categoria.daRua()) {
+				maior = Math.max(maior, Math.hypot(t.comprimento / 2.0, t.largura / 2.0) / 16.0);
+			}
 		}
 		return (int) Math.ceil(maior) + 1;
 	}

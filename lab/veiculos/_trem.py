@@ -19,8 +19,15 @@ largura (a do trilho); os quadros do truque, por fora delas. O corpo tem 46 px (
 - m.detalhe_unico (o tipo sem vidro): um PNG de detalhes só (lab/gera_carros.py e ModelosDosCarros);
 - m.corte_local: a mossa do lado só corta as peças perto dela (lab/amassados.py, lado);
 - "uv_chave" (o uv= de cubo, seg e painel): as peças iguais dividem a caixa de UV (os dois truques, as rodas, os engates, os painéis dos dois
-  lados com as duas faces pintadas; lab/amassados.py, compartilhar);
+  lados; lab/amassados.py, compartilhar). O painel e a chapa são planos com UMA face pintada (a "o" ou a "c"), que aparece dos
+  dois lados porque o jogo não corta as faces de trás (entityCutoutNoCull); os dois lados dividem a caixa de UV dessa face;
 - as peças compridas em pedaços (gc.seg).
+
+*** AS FACES QUE NÃO SE COBREM *** (⛑ 07/10/2026, a revisão do M4A1b)
+Duas faces pintadas de peças diferentes no mesmo plano, uma por cima da outra, brigam na profundidade do jogo (o "z-fighting":
+pontilhado, pisca quando a câmera anda; a prévia não mostra, porque usa o z estrito). A peça encostada num plano fica a
+FOLGA dele (a do ADESIVO dos amassados), ou a face escondida dela é "nada" (o pé do que fica em cima de um piso, o lado de
+dentro do montante encostado na parede); as peças que se cruzam param na beira da outra. O TrensTest procura os pares.
 
 *** OS AMASSADOS DE TREM *** (o estudo dos trens, 3.3; proposta do agente)
 Só nos lados (leve, pesada na frente, pesada atrás, raspada) e o teto leve; a frente da locomotiva também leve e batida
@@ -72,6 +79,9 @@ RAIO_VAGAO = 7              # a roda do vagão de carga (0,875 m)
 EIXOS_VAGAO = (-13, 13)     # 1,63 m entre os eixos do truque
 Y_ESTRADO, Y_PISO = 16, 20  # o estrado do vagão: o piso a 1,25 m do trilho
 NADA = {"frente": ("normal",), "traseira": ("normal",), "teto": ("normal",), "lado_e": ("normal",), "lado_d": ("normal",)}
+# a distância entre duas faces que ficariam no mesmo plano (px): a do ADESIVO de lab/amassados.py (a 0,1, a profundidade
+# ainda brigava a partir de uns 72 blocos)
+FOLGA = 0.3
 
 CONTEINER_MEIO = 19.5       # 2,44 m de largura
 CONTEINER_ALTO = 41         # 2,59 m
@@ -123,15 +133,14 @@ def lados():
 
 
 def painel(m, nome, x_fora, y0, y1, z0, z1, material, lado, grupo="carro", passo=48, zona=True, uv=None):
-    """O painel do lado: um PLANO em x_fora (o -x do esquerdo, o +x do direito), de y0 a y1 e de z0 a z1, com as DUAS faces
-    pintadas: o painel do outro lado, com a mesma chave, usa a mesma caixa de UV (a face de dentro de um é a de fora do
-    outro). O plano em vez da chapa de 1 px: a caixa de UV do plano só tem as duas faces (2 x comprimento x altura), sem a
-    faixa de cima de comprimento x comprimento que a chapa comprida deixa quase vazia (a locomotiva usava 45% da textura).
-    'zona': True é a do lado.
-    ⚠ Só a face "o" pinta (a "l" é "nada"): as duas faces do plano ficam no mesmo lugar e o jogo desenha as duas (sem o corte
-    das faces de trás: entityCutoutNoCull); com pinturas diferentes, a que sai por cima é a da ordem do desenho, não a do lado
-    de quem olha (⛑ 07/10/2026: a porta do vagão fechado mostrava, de fora, a face de dentro). Com uma face só, o plano mostra
-    a mesma pintura dos dois lados, e os dois lados do veículo dividem a caixa de UV."""
+    """O painel do lado: um PLANO em x_fora (o -x do esquerdo, o +x do direito), de y0 a y1 e de z0 a z1, com UMA face
+    pintada, a "o" (a "l" é "nada"): ela aparece dos dois lados, porque o jogo não corta as faces de trás
+    (entityCutoutNoCull), e o painel do outro lado, com a mesma chave, usa a mesma caixa de UV. O plano em vez da chapa de
+    1 px: a caixa de UV do plano só tem as duas faces (2 x comprimento x altura), sem a faixa de cima de comprimento x
+    comprimento que a chapa comprida deixa quase vazia (a locomotiva usava 45% da textura). 'zona': True é a do lado.
+    ⚠ Por que uma face só: as duas faces do plano ficam no mesmo lugar e o jogo desenha as duas; com pinturas diferentes, a
+    que sai por cima é a da ordem do desenho, não a do lado de quem olha (⛑ 07/10/2026: a porta do vagão fechado mostrava,
+    de fora, a face de dentro). Com uma face só, o plano mostra a mesma pintura dos dois lados."""
     z = (f"lado_{lado}" if zona is True else zona)
     seg(m, f"{nome}_{lado}", (x_fora, y0, z0), (x_fora, y1, z1), material, {"l": "nada"}, grupo, passo=passo, zona=z, uv=uv)
 
@@ -218,7 +227,9 @@ def estrado(m, z0, z1, y0, y1, longarina=PRETO, piso="caixote", viga=True, zona_
     for lado, s, _ in lados():
         painel(m, "longarina", s * MEIO, y0, y1, z0 + 2, z1 - 2, longarina, lado, passo=96, zona=zona_longarina, uv="estrado/longarina")
     if viga:
-        seg(m, "viga_central", (-3, y0 - 4, z0 + 4), (3, y0, z1 - 4), PRETO, None, passo=96)
+        # o topo da viga fica embaixo do piso, fechado pelas longarinas e pelas cabeceiras: "nada" (no plano dele fica o topo
+        # do pião de cada truque, que gira)
+        seg(m, "viga_central", (-3, y0 - 4, z0 + 4), (3, y0, z1 - 4), PRETO, {"c": "nada"}, passo=96)
     chapa(m, "piso", -MEIO, MEIO, y1, z0 + 2, z1 - 2, piso, passo=96)
     for z, s, nome in ((z0, -1, "f"), (z1, 1, "t")):
         za, zb = sorted((z, z - s * 2))
@@ -244,12 +255,14 @@ def freio(m, z, y):
 
 
 def escadas(m, z0, z1, y0, y1, recuo=3):
-    """Os degraus dos quatro cantos (onde o manobrador sobe), pendurados por baixo da longarina, dentro da largura."""
+    """Os degraus dos quatro cantos (onde o manobrador sobe), pendurados por baixo da longarina, dentro da largura: a FOLGA
+    para dentro do plano da longarina (a face de fora no plano dela brigava com ela) e o topo "nada" (fica embaixo do piso ou
+    do passadiço, no plano dele)."""
     for lado, s, _ in lados():
-        x0 = -MEIO if s < 0 else MEIO - 1
+        x0 = -MEIO + FOLGA if s < 0 else MEIO - 1 - FOLGA
         for z, sz, nome in ((z0, 1, "f"), (z1, -1, "t")):
             za, zb = sorted((z + sz * recuo, z + sz * (recuo + 7)))
-            cubo(m, f"degrau_{lado}{nome}", (x0, y0, za), (x0 + 1, y1, zb), "escada", None, uv="degrau")
+            cubo(m, f"degrau_{lado}{nome}", (x0, y0, za), (x0 + 1, y1, zb), "escada", {"c": "nada"}, uv="degrau")
 
 
 # -------------------------------------------------------------------------------- a frente da locomotiva
@@ -319,16 +332,18 @@ def frente_da_locomotiva(pecas, forma, m, meio):
 
 
 def conteiner(nome, comprimento):
-    """O CONTÊINER ISO (conteiner_20.py e conteiner_40.py): as paredes de chapa ondulada (planos, as duas faces pintadas),
-    o teto ondulado, o piso de tábuas, a testa da frente, as duas folhas da porta de trás (a da direita abre: a "tampa" do
-    jogo, porta_malas, dobradiça na beira de fora, abre de lado), os quatro cantos e as oito quinas de aço. O chão do modelo
-    é o fundo do contêiner (no chão, no piso da plataforma, na garra do reach stacker)."""
+    """O CONTÊINER ISO (conteiner_20.py e conteiner_40.py): as paredes de chapa ondulada (planos de uma face pintada, que
+    aparece dos dois lados: ver painel), o teto ondulado, o piso de tábuas, a testa da frente, as duas folhas da porta de
+    trás (a da direita abre: a "tampa" do jogo, porta_malas, dobradiça na beira de fora, abre de lado), os quatro cantos e as
+    oito quinas de aço. O chão do modelo é o fundo do contêiner (no chão, no piso da plataforma, na garra do reach stacker)."""
     m = gc.Modelo(nome, lado=512)
     preparar(m, TREM, vidro=False)
     w, h = CONTEINER_MEIO, CONTEINER_ALTO
     za, zb = -comprimento / 2, comprimento / 2
     for lado, s, zona in lados():
-        painel(m, "parede", s * w, 1, h - 1, za + 2, zb - 2, "ondulado", lado, passo=48, uv="conteiner/parede")
+        # a parede vai de trilho a trilho (de 1,5 a h - 1,5): até 1 e h - 1, a faixa de 0,5 px dela brigava com o lado de fora
+        # dos trilhos, no mesmo plano, ao comprido
+        painel(m, "parede", s * w, 1.5, h - 1.5, za + 2, zb - 2, "ondulado", lado, passo=48, uv="conteiner/parede")
         # os trilhos de baixo e de cima do lado
         xa, xb = sorted((s * w, s * (w - 1.5)))
         seg(m, f"trilho_baixo_{lado}", (xa, 0, za + 2), (xb, 1.5, zb - 2), "pintura", None, passo=96, zona=zona, uv="conteiner/trilho_baixo")
@@ -340,9 +355,9 @@ def conteiner(nome, comprimento):
     cubo(m, "porta_e", (-w + 1.5, 1.5, zb - 1), (0, h - 1.5, zb - 1), "porta_conteiner", {"n": "nada"}, zona="traseira")
     m.grupo("porta_malas", (w - 1.5, h / 2, zb - 1))
     cubo(m, "porta_d", (0, 1.5, zb - 1), (w - 1.5, h - 1.5, zb - 1), "porta_conteiner", {"n": "nada"}, "porta_malas", zona="traseira")
-    # o batente da porta (em cima e embaixo) e os quatro cantos com as quinas
+    # o batente da porta (em cima e embaixo, entre as quinas de trás) e os quatro cantos com as quinas
     for nome_, y0, y1 in (("soleira", 0, 1.5), ("verga", h - 1.5, h)):
-        cubo(m, f"porta_{nome_}", (-w, y0, zb - 2), (w, y1, zb), "pintura", uv="conteiner/batente")
+        cubo(m, f"porta_{nome_}", (-w + 2, y0, zb - 2), (w - 2, y1, zb), "pintura", uv="conteiner/batente")
     for k, (sx, z) in enumerate(((-1, za), (1, za), (-1, zb - 2), (1, zb - 2))):
         xa, xb = sorted((sx * w, sx * (w - 2)))
         cubo(m, f"canto_{k}", (xa, 2, z), (xb, h - 2, z + 2), "pintura", uv="conteiner/canto")

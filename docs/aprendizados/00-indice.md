@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **23 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **24 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -39,6 +39,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-detalhe-de-todos-vira-padrao]] | o detalhe que todos de um tipo têm, no mesmo lugar, vira padrão visível: faça dele uma chance por objeto, com lugar e tamanho sorteados, e meça a variedade | FORTE | jogo |
 | [[o-modelo-invertido-inverte-a-rotacao]] | no modelo de entidade (X e Y invertidos, como os mobs), a rotação das partes também inverte, e o cubo girado vira uma sub-parte: faça a conta da ponta e confira a peça aberta numa foto | ÚTIL | jogo |
 | [[a-convencao-do-sinal-mora-num-lugar-so]] | cada pose tem uma convenção de sinal num lugar só (a Postura); a fórmula de fora é convertida para ela e conferida pelos cantos num caso torto, não pelo caso fácil | FORTE | jogo |
+| [[duas-faces-no-mesmo-plano-piscam]] | duas faces pintadas de peças diferentes no mesmo plano piscam no jogo (a prévia não mostra): a peça encostada fica a 0,3 px ou a face escondida é "nada", sem mudar o tamanho dela | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -72,6 +73,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "todas as torres com…" / "todo X tem Y" / "isso está com cara de padrão" | [[o-detalhe-de-todos-vira-padrao]] |
 | "a porta (a tampa, o braço) gira para o lado errado" / "a parte aberta sumiu dentro do modelo" / "vamos animar o porta-malas" / "girei um cubo no Blockbench" | [[o-modelo-invertido-inverte-a-rotacao]] |
 | "a fórmula do desenho diz +, o código diz -" / "o carro ficou com uma roda no ar" / "vamos inclinar (girar) mais uma coisa" | [[a-convencao-do-sinal-mora-num-lugar-so]] |
+| "a peça pisca (fica pontilhada) no jogo" / "na prévia está certo" / "vou encostar esta peça na parede (no piso)" | [[duas-faces-no-mesmo-plano-piscam]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

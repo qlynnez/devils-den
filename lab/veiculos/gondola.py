@@ -50,23 +50,31 @@ def modelo():
     m = tr.gc.Modelo("gondola", lado=512)
     tr.preparar(m, tr.SO_LADOS, vidro=False)
     tr.vagao(m, Z0, Z1, TRUQUES, piso="cor:4A4440")
+    # as paredes e os montantes por fora (a face de dentro do montante, no plano da parede, e o pé, no do piso, são "nada": a
+    # gôndola é aberta, e de cima se vê a parede por dentro)
     for lado, s, zona in tr.lados():
         tr.painel(m, "parede", s * PAREDE, Y0, YT - 2, Z0 + 2, Z1 - 2, "pintura", lado, passo=44, uv="gondola/parede")
         xa, xb = sorted((s * PAREDE, s * M))
         for i, z in enumerate(range(Z0 + 2, Z1 - 1, 20)):
-            tr.cubo(m, f"montante_{lado}{i}", (xa, Y0, z), (xb, YT - 2, z + 1), "pintura", zona=zona, uv="gondola/montante")
+            tr.cubo(m, f"montante_{lado}{i}", (xa, Y0, z), (xb, YT - 2, z + 1), "pintura", {"l" if s < 0 else "o": "nada", "b": "nada"}, zona=zona,
+                    uv=f"gondola/montante_{lado}")
         xa, xb = sorted((s * (PAREDE - 1), s * M))
         tr.seg(m, f"borda_{lado}", (xa, YT - 2, Z0), (xb, YT, Z1), "pintura", None, passo=90, zona=zona, uv="gondola/borda")
     for z, s, nome, zona in ((Z0 + 2, -1, "f", "frente"), (Z1 - 2, 1, "t", "traseira")):
-        tr.cubo(m, f"testa_{nome}", (-PAREDE, Y0, z), (PAREDE, YT - 2, z), "pintura", {"s" if s < 0 else "n": "nada"}, zona=zona)
+        dentro = "s" if s < 0 else "n"
+        tr.cubo(m, f"testa_{nome}", (-PAREDE, Y0, z), (PAREDE, YT - 2, z), "pintura", {dentro: "nada"}, zona=zona)
+        # a borda da testa entre as bordas dos lados (passando por elas, as faces dos cantos brigavam)
         za, zb = sorted((z, z + s * 2))
-        tr.cubo(m, f"testa_borda_{nome}", (-PAREDE, YT - 2, za), (PAREDE, YT, zb), "pintura", zona=zona, uv="gondola/testa_borda")
+        tr.cubo(m, f"testa_borda_{nome}", (-PAREDE + 1, YT - 2, za), (PAREDE - 1, YT, zb), "pintura", zona=zona, uv="gondola/testa_borda")
         for i, x in enumerate((-12, -1, 10)):
             za, zb = sorted((z, z + s))
-            tr.cubo(m, f"testa_montante_{nome}{i}", (x, Y0, za), (x + 2, YT - 2, zb), "pintura", zona=zona, uv="gondola/testa_montante")
+            tr.cubo(m, f"testa_montante_{nome}{i}", (x, Y0, za), (x + 2, YT - 2, zb), "pintura", {dentro: "nada"}, zona=zona,
+                    uv=f"gondola/testa_montante_{nome}")
     # a carga: o minério (três camadas, o monte mais baixo nas pontas) e a sucata (as peças tortas)
     m.grupo("extra_minerio", (0, Y0, 0))
-    for k, (mx, mz, a, b) in enumerate(((PAREDE, Z1 - 3, Y0, 36), (17, 68, 36, 42), (10, 42, 42, 46))):
+    # (a de baixo fica meio px para dentro das paredes: no plano delas, a beira brigava com elas, vista de fora; a largura
+    # fica inteira, 43 px: a caixa de UV do jogo segue o tamanho em px, e o gerador arredonda)
+    for k, (mx, mz, a, b) in enumerate(((PAREDE - 0.5, Z1 - 3, Y0, 36), (17, 68, 36, 42), (10, 42, 42, 46))):
         # só o que aparece de cima: o topo e os lados de cada camada (a de baixo enche a caixa até 36)
         tr.cubo(m, f"minerio_{k}", (-mx, a if k else b - 1, -mz), (mx, b, mz), "minerio", {"b": "nada"}, "extra_minerio")
     m.grupo("extra_sucata", (0, Y0, 0))

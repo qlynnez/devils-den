@@ -355,8 +355,9 @@ def mecanismo(m, meta, pose, aberta):
     if corre and porta:
         pose["rotacoes"].pop(porta, None)
         pose.setdefault("desloc", {})[porta] = (0, 0, corre * float(arg("corrida", "1")))
-    if "garfo" in m.grupos:
-        pose.setdefault("desloc", {})["garfo"] = (0, float(arg("garfo", "0")), 0)
+    if "garfo_de_carga" in m.grupos:
+        # o da empilhadeira (o "garfo" da moto e da bicicleta é o da roda da frente, que não se mexe)
+        pose.setdefault("desloc", {})["garfo_de_carga"] = (0, float(arg("garfo", "0")), 0)
     if "lanca" in m.grupos:
         d = math.radians(float(arg("lanca", "0")))
         r = m.rotacoes.get("lanca", (0, 0, 0))

@@ -129,7 +129,9 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 
 	/**
 	 * As peças que se mexem dos trens e das máquinas (M4A1b). No modelo, o X e o Y são trocados: subir o garfo é o y do
-	 * modelo descer; a lança sobe com o xRot do modelo negativo (lição o-modelo-invertido-inverte-a-rotacao).
+	 * modelo descer; a lança sobe com o xRot do modelo negativo (lição o-modelo-invertido-inverte-a-rotacao). Os sentidos de
+	 * cada número estão no Mecanismo (o giro positivo do truque leva a ponta da frente dele para a direita do veículo); o
+	 * TrensTest confere a conta.
 	 */
 	private static void mecanismo(ModeloDoCarro m, CarroBlockEntity be, boolean esquerdaTravada, boolean direitaEmbaixo) {
 		Mecanismo mec = be.mecanismo();

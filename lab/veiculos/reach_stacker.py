@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """O REACH STACKER (M4A1b, o maquinário do pátio de contêineres das metrópoles): a empilhadeira de contêiner, com a LANÇA
-telescópica e a GARRA ("spreader") na ponta. 176 x 66 x 66 px de chassi (11,0 x 4,1 x 4,1 m na cabine); a lança passa uns
-8 blocos da frente, e a garra, de 6 m, atravessada na ponta dela. O chão do modelo é o pé dos pneus (no chão, como os
-carros); a frente (a lança) em -Z.
+telescópica e a GARRA ("spreader") na ponta. 176 x 66 x 66 px de chassi (11,0 x 4,1 x 4,1 m na cabine); a lança tem uns 12
+blocos do pivô (em z = 52) à ponta (em -150) e passa uns 4 blocos da frente do chassi (a garra, até -152; a frente, em -88), e a
+garra, de 6 m, fica atravessada na ponta dela. O chão do modelo é o pé dos pneus (no chão, como os carros); a frente (a lança)
+em -Z.
 
 O chassi, os quatro pneus da frente (de 1,6 m, duplos), os de trás (o eixo que esterça), os para-lamas, o contrapeso atrás
 com as faixas de alerta, a casa do motor com as grades, o pedestal da lança, a CABINE de vidro do lado esquerdo (a porta da
@@ -67,8 +68,10 @@ def lanca(m):
 def cabine(m):
     xa, xb = -W + 1, -9
     za, zb = -30, 2
-    y0, y1 = 30, 66
-    tr.cubo(m, "cabine_base", (xa, 28, za), (xb, y0, zb), tr.PRETO)
+    # a cabine assenta na base, a FOLGA acima do topo do chassi (no mesmo plano, o piso da cabine brigava com ele, visto pelo
+    # vidro)
+    y0, y1 = 30 + tr.FOLGA, 66
+    tr.cubo(m, "cabine_base", (xa, y0 - 2, za), (xb, y0, zb), tr.PRETO)
     tr.cubo(m, "cabine_teto", (xa - 1, y1 - 2, za - 1), (xb + 1, y1, zb + 1), "pintura", {"b": "interior"})
     for k, (x, z) in enumerate(((xa, za), (xb - 1, za), (xa, zb - 1), (xb - 1, zb - 1))):
         tr.cubo(m, f"cabine_coluna_{k}", (x, y0, z), (x + 1, y1 - 2, z + 1), "pintura", uv="reach/coluna")
@@ -107,7 +110,8 @@ def modelo():
     for lado, s, _ in tr.lados():
         xa, xb = sorted((s * 10, s * 16))
         tr.cubo(m, f"lanterna_{lado}", (xa, 38, Z1 - 0.4), (xb, 42, Z1), "lanterna", uv="reach/lanterna")
-    tr.cubo(m, "pedestal", (-9, 30, 44), (9, PIVO[1] - 6, 60), "pintura")
+    # o pedestal sai do teto da casa do motor (antes ficava dentro dela, com o topo no plano do teto dela: brigava)
+    tr.cubo(m, "pedestal", (-9, 50, 44), (9, PIVO[1] - 1, 60), "pintura", {"b": "nada"})
     # a camisa do cilindro de levantar a lança (a haste, no grupo da lança, sai dela quando a lança sobe)
     tr.cubo(m, "lanca_camisa", (-3, 30, -38), (3, 52, -32), tr.PRETO)
     tr.cubo(m, "escapamento", (16, 50, 66), (19, 58, 69), preto)

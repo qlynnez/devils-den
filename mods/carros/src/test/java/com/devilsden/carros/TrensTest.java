@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -17,9 +18,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SplittableRandom;
 
+import javax.imageio.ImageIO;
+
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -30,7 +36,8 @@ import com.google.gson.JsonParser;
  * trilhos (o chão do modelo é o topo do trilho; o meio de cada roda na MEIA_BITOLA do GeometriaDoTrilho, a bitola larga do
  * dono), os truques nos pivôs da ficha, os engates no passo; os tipos novos não aparecem na rua (a Mistura) e os de antes não
  * mudam de lugar no enum. As medidas gerais (o comprimento, a largura, a altura, as formas dos amassados e o recuo da frente
- * batida da locomotiva) o CarrosTest confere para todos os tipos.
+ * batida da locomotiva) o CarrosTest confere para todos os tipos. ⛑ 07/10/2026 (a revisão do M4A1b): os sentidos do Mecanismo
+ * na conta do jogo (S·R·S), as rodas nos DOIS trilhos e as faces pintadas que dividiam o mesmo plano (o z-fighting).
  */
 class TrensTest {
 	private static final Path MODELOS = Path.of("src/main/resources/assets/devilsden_carros/models/carro");
@@ -117,8 +124,10 @@ class TrensTest {
 		for (int i = DE_ANTES.length; i < todos.length; i++) {
 			assertFalse(todos[i].categoria.daRua(), todos[i] + ": não é da rua");
 		}
-		// o alcance: o do ônibus era 7; o da locomotiva (19 x 2,9 blocos) dá 11
+		// o alcance: o do ônibus era 7; o da locomotiva (19 x 2,9 blocos) dá 11; o da rua (a margem da Frota e do Estacionar)
+		// continua o do ônibus
 		assertEquals(11, TipoDeCarro.ALCANCE, "o alcance");
+		assertEquals(7, TipoDeCarro.ALCANCE_DA_RUA, "o alcance dos tipos da rua");
 	}
 
 	@Test
@@ -152,6 +161,15 @@ class TrensTest {
 				}
 			}
 			assertTrue(rodas.size() >= (t.categoria == TipoDeCarro.Categoria.TREM ? 8 : 4), t + ": as rodas (" + rodas.size() + ")");
+			// cada eixo tem uma roda em cada trilho (o +12 e o -12: o Math.abs de baixo deixaria passar todas num trilho só)
+			Map<String, Integer> lados = new HashMap<>();
+			for (Elemento r : rodas) {
+				String eixo = (r.pais().contains("truque_1") ? "truque_1 " : "truque_0 ") + Math.round(r.meio(2) * 16.0);
+				lados.merge(eixo, r.meio(0) > 0 ? 2 : 1, (a, b) -> a | b);
+			}
+			for (Map.Entry<String, Integer> e : lados.entrySet()) {
+				assertEquals(3, e.getValue(), t + " " + e.getKey() + ": o eixo sem a roda de um dos trilhos");
+			}
 			Set<Long> eixos = new HashSet<>();
 			for (Elemento r : rodas) {
 				// o pé da roda no topo do trilho (y = 0), o meio dela no eixo do trilho, a largura do boleto, o raio da ficha
@@ -254,13 +272,14 @@ class TrensTest {
 	@Test
 	void todoPedacoFicaNoAlcanceDoBlocoDoMeio() {
 		// a busca do bloco do meio (ParteDoCarro.acharMestre) olha até o ALCANCE: todo pedaço de todo tipo, em todo rumo, de
-		// rodas e virado, fica nele
+		// rodas e virado, fica nele; os da rua, no ALCANCE_DA_RUA (a margem da Frota e do Estacionar)
 		for (TipoDeCarro t : TipoDeCarro.values()) {
+			int a = t.categoria.daRua() ? TipoDeCarro.ALCANCE_DA_RUA : TipoDeCarro.ALCANCE;
 			for (float rumo = 0; rumo < 360; rumo += 15) {
 				for (float rolagem : new float[] {0, 90, 180}) {
 					Carro c = new Carro(t, 100.5, 200.5, 70, rumo, 0, rolagem, Postura.Apoio.CHAO, 0xA8AAAC, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1);
 					for (Pegada.Celula cel : Pegada.celulas(c)) {
-						assertTrue(Math.abs(cel.x() - c.mestreX()) <= TipoDeCarro.ALCANCE && Math.abs(cel.z() - c.mestreZ()) <= TipoDeCarro.ALCANCE,
+						assertTrue(Math.abs(cel.x() - c.mestreX()) <= a && Math.abs(cel.z() - c.mestreZ()) <= a,
 								t + " rumo " + rumo + ": o pedaço " + cel + " fora do alcance");
 					}
 				}
@@ -329,5 +348,268 @@ class TrensTest {
 		assertEquals(Mecanismo.GARFO_MAXIMO, m.garfo(), 0);
 		assertEquals(0, m.lanca(), 0);
 		assertFalse(m.repouso());
+	}
+
+	// ------------------------------------------------------------------ os sentidos do Mecanismo, na conta do jogo
+
+	/** A rotação de cada grupo do .bbmodel (graus, no espaço do gerador, como o Blockbench guarda; [0, 0, 0] sem ela). */
+	private static Map<String, float[]> rotacoes(JsonObject json) {
+		Map<String, float[]> r = new HashMap<>();
+		for (JsonElement g : json.getAsJsonArray("outliner")) {
+			rotacoesDe(g.getAsJsonObject(), r);
+		}
+		return r;
+	}
+
+	private static void rotacoesDe(JsonObject g, Map<String, float[]> r) {
+		r.put(g.get("name").getAsString(), g.has("rotation") ? numeros(g, "rotation") : new float[3]);
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonObject()) {
+				rotacoesDe(f.getAsJsonObject(), r);
+			}
+		}
+	}
+
+	/**
+	 * Onde o ponto 'p' (no espaço do gerador) vai parar quando a parte de pivô 'pivo' fica com o xRot, o yRot e o zRot (os do
+	 * modelo, radianos): a conta do ModelPart.translateAndRotate (o Quaternionf.rotationZYX) no modelo, que tem o X e o Y
+	 * trocados de sinal (ModeloDoCarro): p' = pivô + S·R·S·(p - pivô), S = diag(-1, -1, 1).
+	 */
+	private static float[] noJogo(float[] p, float[] pivo, float xRot, float yRot, float zRot) {
+		Vector3f v = new Vector3f(-(p[0] - pivo[0]), -(p[1] - pivo[1]), p[2] - pivo[2]);
+		new Quaternionf().rotationZYX(zRot, yRot, xRot).transform(v);
+		return new float[] {pivo[0] - v.x, pivo[1] - v.y, pivo[2] + v.z};
+	}
+
+	@Test
+	void osSentidosDoMecanismoNaContaDoJogo() throws IOException {
+		// ⛑ 07/10/2026 (a revisão do M4A1b; a crítica do M4A1, 3.9: cada sentido num lugar só, com o teste dos cantos): o
+		// Mecanismo diz para onde vai cada número; aqui, a conta do jogo, com as partes do arquivo e os sinais do CarroRenderer.
+		// 1. o giro +20 do truque da frente: as rodas da frente dele vão para a direita do veículo (+x), as de trás para a
+		// esquerda (o sentido horário, visto de cima)
+		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.LOCOMOTIVA, TipoDeCarro.VAGAO_FECHADO}) {
+			Map<String, float[]> origens = new HashMap<>();
+			List<Elemento> els = elementos(json(t), origens);
+			float[] pivo = origens.get("truque_0");
+			float giro = (float) Math.toRadians(20);
+			int frente = 0;
+			int tras = 0;
+			for (Elemento e : els) {
+				if (!e.pais().contains("truque_0") || !e.nome().matches("truque_0_roda_[ed]\\d")) {
+					continue;
+				}
+				float[] meio = {(float) e.meio(0), (float) e.meio(1), (float) e.meio(2)};
+				float[] depois = noJogo(meio, pivo, 0, giro, 0);
+				double dx = meio[0] - pivo[0];
+				double dz = meio[2] - pivo[2];
+				// a roda a (dx, dz) do pivô vai para (cos·dx - sen·dz, sen·dx + cos·dz): a da frente (dz < 0) para +x
+				assertEquals(Math.cos(giro) * dx - Math.sin(giro) * dz, depois[0] - pivo[0], 1e-3, t + " " + e.nome() + ": o x da roda girada");
+				assertEquals(Math.sin(giro) * dx + Math.cos(giro) * dz, depois[2] - pivo[2], 1e-3, t + " " + e.nome() + ": o z da roda girada");
+				assertEquals(meio[1], depois[1], 1e-3, t + " " + e.nome() + ": a roda continua no trilho");
+				if (dz < -1) {
+					frente++;
+					assertTrue(depois[0] > meio[0], t + " " + e.nome() + ": a roda da frente do truque vai para a direita");
+				} else if (dz > 1) {
+					tras++;
+					assertTrue(depois[0] < meio[0], t + " " + e.nome() + ": a roda de trás do truque vai para a esquerda");
+				}
+			}
+			assertTrue(frente >= 2 && tras >= 2, t + ": as rodas do truque da frente (" + frente + ", " + tras + ")");
+			// a ponta da frente do truque (no eixo dele, 10 px à frente do pivô) vai para a direita
+			float[] ponta = noJogo(new float[] {pivo[0], pivo[1], pivo[2] - 10}, pivo, 0, giro, 0);
+			assertEquals(10 * Math.sin(giro), ponta[0] - pivo[0], 1e-3, t + ": a ponta da frente do truque com o giro +20");
+		}
+		// 2. a lança a 30 graus (e no máximo): a ponta (a garra) sobe e continua na frente; a garra, filha da lança, gira o
+		// contrário e fica de nível (o xRot do modelo: o do arquivo com o sinal trocado, menos a lança na lança, mais a lança na
+		// garra)
+		JsonObject json = json(TipoDeCarro.REACH_STACKER);
+		Map<String, float[]> origens = new HashMap<>();
+		List<Elemento> els = elementos(json, origens);
+		Map<String, float[]> rot = rotacoes(json);
+		float[] pivoLanca = origens.get("lanca");
+		float[] pivoGarra = origens.get("spreader");
+		assertNotNull(pivoLanca, "a lança");
+		assertNotNull(pivoGarra, "a garra");
+		for (float lanca : new float[] {0, 30, Mecanismo.LANCA_MAXIMA}) {
+			float sobe = (float) Math.toRadians(lanca);
+			float xLanca = (float) Math.toRadians(-rot.get("lanca")[0]) - sobe;
+			float xGarra = (float) Math.toRadians(-rot.get("spreader")[0]) + sobe;
+			double yMin = Double.MAX_VALUE;
+			double yMax = -Double.MAX_VALUE;
+			double ponta = Double.MAX_VALUE;
+			double alturaDaPonta = 0;
+			int cantos = 0;
+			for (Elemento e : els) {
+				if (!e.pais().contains("spreader") || !e.nome().equals("spreader_viga")) {
+					continue;
+				}
+				// os quatro cantos de baixo da viga da garra
+				for (float x : new float[] {e.de()[0], e.ate()[0]}) {
+					for (float z : new float[] {e.de()[2], e.ate()[2]}) {
+						float[] p = noJogo(noJogo(new float[] {x, e.de()[1], z}, pivoGarra, xGarra, 0, 0), pivoLanca, xLanca, 0, 0);
+						cantos++;
+						yMin = Math.min(yMin, p[1]);
+						yMax = Math.max(yMax, p[1]);
+						if (p[2] < ponta) {
+							ponta = p[2];
+							alturaDaPonta = p[1];
+						}
+					}
+				}
+			}
+			assertEquals(4, cantos, "os cantos da viga da garra");
+			assertTrue(yMax - yMin < 1e-3, "a garra de nível com a lança a " + lanca + " graus (" + yMin + " a " + yMax + ")");
+			assertTrue(ponta < -TipoDeCarro.REACH_STACKER.comprimento / 2.0, "a garra na frente do chassi com a lança a " + lanca);
+			if (lanca == 0) {
+				assertTrue(alturaDaPonta < pivoLanca[1], "a lança abaixada: a garra embaixo do pivô");
+			} else {
+				assertTrue(alturaDaPonta > pivoLanca[1], "a lança a " + lanca + " graus: a garra acima do pivô (" + alturaDaPonta + ")");
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------ as faces que dividem o mesmo plano
+
+	/** As camadas de textura do tipo (a pintura, a 2, os detalhes, a ferrugem): os PNG que existem. */
+	private static List<BufferedImage> camadas(TipoDeCarro t) throws IOException {
+		List<BufferedImage> c = new ArrayList<>();
+		for (String n : new String[] {"pintura", "pintura2", "detalhes_inteiro", "detalhes_trincado", "detalhes_sem", "ferrugem_1", "ferrugem_2",
+				"ferrugem_3"}) {
+			Path p = TEXTURAS.resolve(t.nome() + "_" + n + ".png");
+			if (Files.exists(p)) {
+				c.add(ImageIO.read(p.toFile()));
+			}
+		}
+		return c;
+	}
+
+	/** Os grupos de cada elemento (pelo uuid), do mais de fora para o mais de dentro. */
+	private static void cadeias(JsonObject g, List<JsonObject> cima, Map<String, List<JsonObject>> saida) {
+		List<JsonObject> estes = new ArrayList<>(cima);
+		estes.add(g);
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonPrimitive()) {
+				saida.put(f.getAsString(), estes);
+			} else {
+				cadeias(f.getAsJsonObject(), estes, saida);
+			}
+		}
+	}
+
+	/** Uma face pintada: de quem é, o acessório (ou ""), se é de um plano, o eixo, o sentido e o retângulo nos outros dois. */
+	private record Face(String dono, String extra, boolean plano, int eixo, int sentido, double[] ret) {
+	}
+
+	@Test
+	void asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano() throws IOException {
+		// ⛑ 07/10/2026 (a revisão do M4A1b) — duas faces pintadas de peças diferentes no mesmo plano, uma por cima da outra,
+		// brigam na profundidade do jogo (o z-fighting: pontilhado, pisca quando a câmera anda; a prévia usa o z estrito e não
+		// mostra). Achados: o pneu da empilhadeira no lado do contrapeso, as trancas no plano da porta do vagão fechado, os
+		// degraus no das longarinas, as paredes do contêiner nos trilhos, os cantos das cabines... A face pintada é a que tem
+		// tinta em alguma camada (a "nada" é transparente em todas). Ficam de fora: as duas faces do mesmo plano (o mesmo
+		// quadrado: a ordem do desenho decide, sem pontilhar; o vidro é assim nos carros), dois sólidos encostados de costas (as
+		// faces ficam uma dentro da outra), as formas amassadas, os acessórios entre si e as peças de giros diferentes.
+		String[] nomesFace = {"west", "east", "down", "up", "north", "south"};
+		for (TipoDeCarro t : novos()) {
+			JsonObject json = json(t);
+			List<BufferedImage> camadas = camadas(t);
+			JsonObject res = json.getAsJsonObject("resolution");
+			int w = res.get("width").getAsInt();
+			int h = res.get("height").getAsInt();
+			// a soma das áreas (a "summed-area table") dos pixels com tinta em alguma camada
+			int[][] tinta = new int[h + 1][w + 1];
+			for (BufferedImage img : camadas) {
+				assertEquals(w, img.getWidth(), t + ": a largura da textura");
+				assertEquals(h, img.getHeight(), t + ": a altura da textura");
+			}
+			for (int y = 0; y < h; y++) {
+				for (int x = 0; x < w; x++) {
+					int a = 0;
+					for (BufferedImage img : camadas) {
+						a |= (img.getRGB(x, y) >>> 24) != 0 ? 1 : 0;
+					}
+					tinta[y + 1][x + 1] = a + tinta[y][x + 1] + tinta[y + 1][x] - tinta[y][x];
+				}
+			}
+			Map<String, List<JsonObject>> cadeia = new HashMap<>();
+			cadeias(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), List.of(), cadeia);
+			Map<String, List<Face>> planos = new HashMap<>();
+			int pintadas = 0;
+			for (JsonElement e : json.getAsJsonArray("elements")) {
+				JsonObject el = e.getAsJsonObject();
+				String uuid = el.get("uuid").getAsString();
+				String extra = "";
+				StringBuilder girados = new StringBuilder();
+				boolean escondido = false;
+				for (JsonObject g : cadeia.getOrDefault(uuid, List.of())) {
+					String nome = g.get("name").getAsString();
+					escondido |= nome.matches(".*__(frente|traseira|teto|lado_e|lado_d)_[1-9]$");
+					if (nome.startsWith("extra_")) {
+						extra = nome;
+					}
+					if (g.has("rotation")) {
+						float[] r = numeros(g, "rotation");
+						if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
+							girados.append(nome).append('/');
+						}
+					}
+				}
+				if (escondido) {
+					continue;
+				}
+				if (el.has("rotation")) {
+					float[] r = numeros(el, "rotation");
+					if (r[0] != 0 || r[1] != 0 || r[2] != 0) {
+						girados.append(uuid);
+					}
+				}
+				float[] de = numeros(el, "from");
+				float[] ate = numeros(el, "to");
+				for (int f = 0; f < 6; f++) {
+					int eixo = f / 2;
+					int sentido = f % 2 == 0 ? -1 : 1;
+					int a = (eixo + 1) % 3;
+					int b = (eixo + 2) % 3;
+					double[] ret = {Math.min(de[a], ate[a]), Math.max(de[a], ate[a]), Math.min(de[b], ate[b]), Math.max(de[b], ate[b])};
+					if (ret[1] - ret[0] < 1e-6 || ret[3] - ret[2] < 1e-6) {
+						continue;
+					}
+					// pintada? algum pixel com tinta na região de UV da face
+					JsonArray uv = el.getAsJsonObject("faces").getAsJsonObject(nomesFace[f]).getAsJsonArray("uv");
+					int u0 = Math.max(0, (int) Math.floor(Math.min(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
+					int u1 = Math.min(w, (int) Math.ceil(Math.max(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
+					int v0 = Math.max(0, (int) Math.floor(Math.min(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
+					int v1 = Math.min(h, (int) Math.ceil(Math.max(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
+					if (u1 <= u0 || v1 <= v0 || tinta[v1][u1] - tinta[v0][u1] - tinta[v1][u0] + tinta[v0][u0] == 0) {
+						continue;
+					}
+					pintadas++;
+					double coord = sentido > 0 ? Math.max(de[eixo], ate[eixo]) : Math.min(de[eixo], ate[eixo]);
+					boolean plano = Math.abs(ate[eixo] - de[eixo]) < 1e-6;
+					String chave = eixo + " " + Math.round(coord * 1000) + " " + girados;
+					planos.computeIfAbsent(chave, k -> new ArrayList<>()).add(new Face(el.get("name").getAsString(), extra, plano, eixo, sentido, ret));
+				}
+			}
+			assertTrue(pintadas > 50, t + ": as faces pintadas (" + pintadas + ")");
+			List<String> brigas = new ArrayList<>();
+			for (List<Face> faces : planos.values()) {
+				for (int i = 0; i < faces.size(); i++) {
+					for (int j = i + 1; j < faces.size(); j++) {
+						Face p = faces.get(i);
+						Face q = faces.get(j);
+						if (p.dono().equals(q.dono()) || !p.extra().isEmpty() && !q.extra().isEmpty() && !p.extra().equals(q.extra())
+								|| !p.plano() && !q.plano() && p.sentido() != q.sentido()) {
+							continue;
+						}
+						double area = Math.max(0, Math.min(p.ret()[1], q.ret()[1]) - Math.max(p.ret()[0], q.ret()[0]))
+								* Math.max(0, Math.min(p.ret()[3], q.ret()[3]) - Math.max(p.ret()[2], q.ret()[2]));
+						if (area > 0.01) {
+							brigas.add(p.dono() + " e " + q.dono() + " (" + "xyz".charAt(p.eixo()) + ", " + String.format("%.2f", area) + " px²)");
+						}
+					}
+				}
+			}
+			assertTrue(brigas.isEmpty(), t + ": faces pintadas no mesmo plano: " + brigas);
+		}
 	}
 }
