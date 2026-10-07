@@ -2,6 +2,7 @@ package com.devilsden.carros.bloco;
 
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Pegada;
+import com.devilsden.carros.TipoDeCarro;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -64,9 +65,13 @@ public class ParteDoCarro extends Block {
 		}
 	}
 
-	/** O bloco do meio do carro a que este pedaço pertence (perto, a até 4 blocos), ou null. */
+	/**
+	 * O bloco do meio do veículo a que este pedaço pertence (perto: até o alcance do maior, o ônibus, e 4 camadas
+	 * acima ou abaixo, o tombado no barranco), ou null.
+	 */
 	static BlockPos acharMestre(Level level, BlockPos pos) {
-		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-4, -2, -4), pos.offset(4, 2, 4))) {
+		int a = TipoDeCarro.ALCANCE;
+		for (BlockPos p : BlockPos.betweenClosed(pos.offset(-a, -4, -a), pos.offset(a, 4, a))) {
 			if (level.getBlockEntity(p) instanceof CarroBlockEntity be) {
 				Carro c = be.carro();
 				for (Pegada.Celula cel : Pegada.celulas(c)) {

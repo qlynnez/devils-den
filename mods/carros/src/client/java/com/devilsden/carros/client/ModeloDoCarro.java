@@ -43,6 +43,10 @@ public final class ModeloDoCarro {
 	/** Todas as partes pelo nome do grupo (para mostrar a versão amassada de uma zona, por exemplo). */
 	public final Map<String, ModelPart> partes = new HashMap<>();
 	public final ResourceLocation pintura;
+	/** A pintura 2 (tingida com a cor 2: o teto do ônibus, o baú, a faixa da viatura), ou null se o tipo não tem. */
+	public final ResourceLocation pintura2;
+	/** Os acessórios (os grupos extra_*), na ordem do TipoDeCarro (o bit i do Carro.extras); null se o modelo não tem. */
+	public final ModelPart[] extras;
 	public final ResourceLocation[] detalhes = new ResourceLocation[3];
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
 	private static final Pattern VARIANTE = Pattern.compile("__(frente|traseira|teto|lado_e|lado_d)_(\\d)$");
@@ -50,7 +54,7 @@ public final class ModeloDoCarro {
 	@SuppressWarnings("unchecked")
 	private final List<ModelPart>[][] variantes = new List[Amassado.Zona.values().length][8];
 
-	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos) {
+	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2) {
 		this.raiz = raiz;
 		for (List<String> caminho : caminhos) {
 			ModelPart p = raiz;
@@ -77,6 +81,11 @@ public final class ModeloDoCarro {
 		this.aros = carro.getChild("aros");
 		String n = tipo.nome();
 		this.pintura = DevilsDenCarros.id("textures/carro/" + n + "_pintura.png");
+		this.pintura2 = temPintura2 ? DevilsDenCarros.id("textures/carro/" + n + "_pintura2.png") : null;
+		this.extras = new ModelPart[tipo.quantosExtras()];
+		for (int i = 0; i < this.extras.length; i++) {
+			this.extras[i] = this.partes.get("extra_" + tipo.extra(i));
+		}
 		String[] vidros = {"inteiro", "trincado", "sem"};
 		for (int i = 0; i < 3; i++) {
 			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[i] + ".png");
@@ -103,7 +112,7 @@ public final class ModeloDoCarro {
 	}
 
 	/** Lê o .bbmodel (já aberto em JSON). */
-	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo) {
+	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2) {
 		JsonObject resolucao = json.getAsJsonObject("resolution");
 		int largura = resolucao.get("width").getAsInt();
 		int altura = resolucao.get("height").getAsInt();
@@ -119,7 +128,7 @@ public final class ModeloDoCarro {
 				grupo(malha.getRoot(), g.getAsJsonObject(), new float[3], elementos, List.of(), caminhos);
 			}
 		}
-		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos);
+		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2);
 	}
 
 	private static void grupo(PartDefinition pai, JsonObject g, float[] origemDoPai, Map<String, JsonObject> elementos, List<String> caminhoDoPai,

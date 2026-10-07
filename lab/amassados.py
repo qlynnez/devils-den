@@ -189,8 +189,9 @@ def params_das_zonas(m, meio):
     zF = f[1][2] if f else zmin + (zmax - zmin) * 0.2
     zR = t[0][2] if t else zmax - (zmax - zmin) * 0.2
     yc = f[1][1] if f else 13
+    # yL0: onde o painel do lado começa (o caminhão tem o lado da cabine de y 17 para cima: a mossa vai nele)
     return dict(zF=zF, zR=zR, yc=yc, ycT=(t[1][1] if t else yc), ycL=(le[1][1] if le else yc), yT=(te[0][1] if te else ymax - 4),
-                zPB=zF - 2, fatias=(-round(meio / 3), round(meio / 3)), folga=2)
+                zPB=zF - 2, fatias=(-round(meio / 3), round(meio / 3)), folga=2, yL0=(le[0][1] if le else 3))
 
 
 # ------------------------------------------------------------------------------- as classes das peças
@@ -201,7 +202,9 @@ def classe(c):
     mats = set(f.split("+")[0] for f in c["faces"].values())
     if mats == {"vidro"}:
         return "vidro"
-    if mats == {"plastico"}:
+    # o para-choque: de plástico, ou o que o veículo chama assim (o da picape dupla tem a ponta de aço); a placa,
+    # presa nele, vai junto
+    if mats == {"plastico"} or c["nome"].startswith("para_choque") or c["nome"] == "placa":
         return "parachoque"
     if mats <= {"chassi", "nada"}:
         return "chassi"
@@ -617,14 +620,16 @@ def lado(pecas, forma, p, meio, rng):
         return out
     out = []
     z0, z1 = p["zF"], p["zR"]
+    # a faixa da mossa, a partir de onde o painel do lado começa (3 nos carros)
+    base_y = p.get("yL0", 3)
     if forma == "leve":
         D, hw = 1, 4
         zc = z0 + hw + int(rng.integers(max(1, int(z1 - z0 - 2 * hw))))
-        y_lo, y_hi = 5, min(p["ycL"] - 2, 11)
+        y_lo, y_hi = base_y + 2, min(p["ycL"] - 2, base_y + 8)
     else:
         D, hw = p["folga"], 7
         zc = (z0 + z1) / 2 if forma == "pesada_frente" else min(z1 - hw, z0 + (z1 - z0) * 0.8)
-        y_lo, y_hi = 4, (min(p["ycL"] - 3, 18) if p["ycL"] > 13 else 11)
+        y_lo, y_hi = base_y + 1, (min(p["ycL"] - 3, base_y + 15) if p["ycL"] - base_y > 10 else base_y + 8)
     zc = round(zc)
     cz = [zc - hw, zc - hw // 2, zc + hw // 2, zc + hw]
     for c0 in pecas:
@@ -731,7 +736,8 @@ def amassar(m, rng):
         # a peça original de cada cubo: os pedaços recortam a pintura dela (a grade e os faróis continuam
         # um desenho só, e a forma amassada tem a mesma pintura da normal)
         c.setdefault("fonte", {"nome": c["nome"], "de": list(c["de"]), "ate": list(c["ate"])})
-    meio = max(abs(c["ate"][0]) for c in m.cubos if c["grupo"] not in ("rodas", "aros"))
+    # a meia largura da lataria (sem as rodas e sem os acessórios: os espelhos do caminhão passam 4 px)
+    meio = max(abs(c["ate"][0]) for c in m.cubos if c["grupo"] not in ("rodas", "aros") and not c["grupo"].startswith("extra_"))
     meio = round(meio)
     if m.nome in PARAMS:
         p = PARAMS[m.nome]

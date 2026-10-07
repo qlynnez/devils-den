@@ -3,107 +3,214 @@ package com.devilsden.carros;
 import java.util.Locale;
 
 /**
- * Os tipos de carro (M4a, proposta do agente): o hatch, o sedã, a picape e a van. As medidas são as dos
- * modelos que lab/gera_carros.py escreve (os .bbmodel em assets/devilsden_carros/models/carro/), em
- * pixels (1/16 de bloco), com a frente em -z: o comprimento de para-choque a para-choque, a largura e o
- * PERFIL, a altura do teto ao longo do carro ({de, até, altura}). O CarrosTest confere que batem com os
- * modelos.
+ * Os tipos de veículo (M4a; os novos no ajuste do M4a, pedido do dono de 06/10/2026: "ônibus, pickups, carros de
+ * polícia, ambulância, caminhões de carga, caminhões de bombeiro... motos... bicicletas"). As medidas são as dos
+ * modelos que lab/gera_carros.py escreve (os .bbmodel em assets/devilsden_carros/models/carro/), em pixels (1/16 de
+ * bloco), com a frente em -z: o comprimento de para-choque a para-choque, a largura e o PERFIL, a altura do teto ao
+ * longo do veículo ({de, até, altura}; o trecho de um acessório leva o bit dele: {de, até, altura, bit}).
+ * lab/tipos_java.py tira as fichas do modelo; o CarrosTest confere que batem. Os números de chance e de massa são
+ * proposta do agente.
  */
 public enum TipoDeCarro {
-	HATCH(58, 28, 35, 1.5F, -18, 17, 1.0F, 3, new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}}),
-	SEDA(68, 28, 30, 1.2F, -22, 22, 1.2F, 3, new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}}),
-	PICAPE(74, 30, 20, -1.5F, -24, 23, 1.6F, 3, new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}}),
-	VAN(68, 30, 15, 1.4F, -21, 21, 1.8F, 1, new int[][] {{-34, -28, 12}, {-28, 34, 30}});
+	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
+			.perfil(new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}})),
+	SEDA(new Ficha(Categoria.CARRO, 68, 28).abertura(1.2F).eixos(-22, 22).massa(1.2F)
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}})),
+	PICAPE(new Ficha(Categoria.CARRO, 74, 30).abertura(-1.5F).eixos(-24, 23).massa(1.6F)
+			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}})),
+	VAN(new Ficha(Categoria.CARRO, 68, 30).abertura(1.4F).eixos(-21, 21).massa(1.8F).afunda(1)
+			.perfil(new int[][] {{-34, -28, 12}, {-28, 34, 30}})),
+	PICAPE_DUPLA(new Ficha(Categoria.CARRO, 80, 30).abertura(-1.5F).eixos(-27, 27).massa(2.0F).afunda(2)
+			.extras(new String[] {"capota", "santo_antonio"}, new double[] {0.2, 0.45})
+			.perfil(new int[][] {{-40, -20, 13}, {-20, 13, 25}, {13, 40, 18}, {15, 16, 25, 1}})),
+	POLICIA(new Ficha(Categoria.SERVICO, 68, 28).abertura(1.2F).eixos(-22, 22).massa(1.4F).afunda(1)
+			.extras(new String[] {"giroflex", "impulsor"}, new double[] {0.85, 0.7}, 0)
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}})),
+	AMBULANCIA(new Ficha(Categoria.SERVICO, 88, 32).abertura(-1.7F, true).eixos(-30, 30).massa(3.2F)
+			.extras(new String[] {"ar", "giroflex"}, new double[] {0.45, 0.8}, 0, 1)
+			.perfil(new int[][] {{-44, -38, 16}, {-38, 44, 40}, {4, 18, 42, 0}, {-37, 43, 42, 1}})),
+	ONIBUS(new Ficha(Categoria.ONIBUS, 176, 40).abertura(1.3F).eixos(-50, 46).massa(11.0F).portasADireita().afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"ar", "braco_parada", "espelho_d", "espelho_e"}, new double[] {0.6, 0, 0.7, 0.75}, 0)
+			.perfil(new int[][] {{-88, 88, 46}, {-30, 14, 50, 0}})),
+	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"carga", "defletor", "espelhos", "protetor", "quebra_sol"}, new double[] {0.5, 0.35, 0.8, 0.6, 0.35})
+			.perfil(new int[][] {{-76, -48, 46}, {-48, 76, 58}, {-70, -50, 57, 1}})),
+	CAMINHAO_TANQUE(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(1.4F).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"espelhos", "quebra_sol"}, new double[] {0.8, 0.3})
+			.perfil(new int[][] {{-76, -48, 46}, {-48, 72, 49}, {72, 76, 46}})),
+	CAMINHAO_ABERTO(new Ficha(Categoria.CAMINHAO, 128, 40).abertura(-1.5F).eixos(-50, 34).massa(8.0F).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"caixotes", "espelhos", "lona", "quebra_sol", "tambores"}, new double[] {0.25, 0.8, 0.15, 0.45, 0.2})
+			.perfil(new int[][] {{-64, -36, 46}, {-36, -33, 46}, {-33, 64, 32}, {-32, 49, 37, 0}, {-32, 59, 40, 2}, {-32, 26, 34, 4}})),
+	BASCULANTE(new Ficha(Categoria.CAMINHAO, 136, 40).abertura(0.9F).eixos(-54, 40).massa(11.0F).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"carga", "espelhos", "quebra_sol"}, new double[] {0.35, 0.75, 0.3})
+			.perfil(new int[][] {{-68, -46, 46}, {-46, -36, 48}, {-36, 68, 44}})),
+	BOMBEIRO(new Ficha(Categoria.SERVICO, 128, 40).abertura(1.4F).eixos(-46, 34).massa(12.0F).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"canhao", "escada", "giroflex"}, new double[] {0.4, 0.75, 0.8}, 0, 1, 2)
+			.perfil(new int[][] {{-64, 64, 44}, {43, 56, 46, 0}, {-44, 50, 46, 1}, {-61, 63, 46, 2}})),
+	MOTO(new Ficha(Categoria.MOTO, 30, 12).abertura(0.8F).eixos(-10, 10).massa(0.12F).portas(4).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"bau", "carenagem"}, new double[] {0.25, 0.15})
+			.secao(new double[][] {{-1, 0}, {1, 0}, {5, 4}, {6, 15}, {6, 18}, {-6, 18}, {-6, 15}, {-5.5, 1.4}, {-4.8, 0.8}})
+			.perfil(new int[][] {{-15, 15, 18}, {8, 15, 19, 0}})),
+	BICICLETA(new Ficha(Categoria.BICICLETA, 28, 10).abertura(0.0F).eixos(-9, 9).massa(0.015F).portas(0).semRodas(1.5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cesta", "garupa"}, new double[] {0.2, 0.35})
+			.secao(new double[][] {{-0.5, 0}, {0.5, 0}, {4.5, 2}, {5, 15}, {5, 16}, {-5, 16}, {-5, 15}, {-4.5, 5}})
+			.perfil(new int[][] {{-14, 14, 16}}));
 
+	/** O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). */
+	public enum Categoria {
+		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA;
+
+		public boolean duasRodas() {
+			return this == MOTO || this == BICICLETA;
+		}
+	}
+
+	/**
+	 * Até onde (blocos) um pedaço do veículo fica do bloco do meio: o ônibus (11 x 2,5 blocos) dá 5,6. A busca do
+	 * bloco do meio (ParteDoCarro) e os carros perto de um chunk (Frota.perto) usam esse alcance.
+	 */
+	public static final int ALCANCE = 7;
+	/** O que abre: a porta da esquerda, a da direita e a tampa (o porta-malas, o banco da moto). */
+	public static final int PORTA_ESQUERDA = 1;
+	public static final int PORTA_DIREITA = 2;
+	public static final int TAMPA = 4;
+
+	public final Categoria categoria;
 	public final int comprimento;
 	public final int largura;
-	/** O peso no sorteio do tipo. */
-	public final int peso;
 	/**
-	 * Quanto o porta-malas gira para abrir (radianos, em volta da dobradiça, no modelo): a tampa de trás
-	 * do hatch e a porta da van sobem (presas no alto), a tampa do sedã levanta (presa na frente dela) e
-	 * a da caçamba da picape desce (presa embaixo).
+	 * Quanto o porta-malas gira para abrir (radianos, em volta da dobradiça, no modelo): a tampa de trás do hatch e
+	 * a porta da van sobem (presas no alto), a tampa do sedã levanta (presa na frente dela), a da caçamba desce
+	 * (presa embaixo); a porta de trás da ambulância e a do baú abrem de lado (tampaDeLado).
 	 */
 	public final float abertura;
-	/** Os eixos (pixels do meio do carro, a frente em -z): onde as rodas encostam no chão. */
+	public final boolean tampaDeLado;
+	/** As duas portas ficam do lado direito (o ônibus: a da frente e a do meio). */
+	public final boolean portasADireita;
+	/** O que abre: PORTA_ESQUERDA, PORTA_DIREITA e TAMPA somados. */
+	public final int portas;
+	/** Os eixos (pixels do meio do veículo, a frente em -z). */
 	public final int eixoFrente;
 	public final int eixoTras;
 	/** O peso relativo (o hatch é 1): na batida da fila, o mais leve amassa mais (Amassado.engavetamento). */
 	public final float massa;
-	/** Quanto o teto afundado desce (pixels; o que lab/amassados.py faz: 3 nos carros, 1 na van, de teto alto e chato). */
+	/** Quanto o teto afundado desce (pixels; o que lab/amassados.py faz no modelo). */
 	public final int afundaTeto;
+	/** Quanto o veículo sem as rodas desce (pixels): o carro até a lataria, o caminhão até o cubo do eixo. */
+	public final double semRodas;
+	/** Os acessórios (os grupos extra_* do modelo), em ordem alfabética: o i-ésimo é o bit i do Carro.extras. */
+	private final String[] extras;
+	private final double[] chances;
+	/** Os acessórios do teto (o giroflex, o ar): o veículo de teto para baixo não os tem (arrancados). */
+	public final int extrasDoTeto;
+	/** As formas que o modelo tem em cada zona (o bit f: a forma f; Amassado). */
+	private final int[] formas;
 	private final int[][] perfil;
+	/** A seção da moto e da bicicleta (pixels, x para a direita e y para cima), ou null (a dos outros é o retângulo). */
+	private final double[][] secao;
 
-	TipoDeCarro(int comprimento, int largura, int peso, float abertura, int eixoFrente, int eixoTras, float massa, int afundaTeto, int[][] perfil) {
-		this.comprimento = comprimento;
-		this.largura = largura;
-		this.peso = peso;
-		this.abertura = abertura;
-		this.eixoFrente = eixoFrente;
-		this.eixoTras = eixoTras;
-		this.massa = massa;
-		this.afundaTeto = afundaTeto;
-		this.perfil = perfil;
+	TipoDeCarro(Ficha f) {
+		this.categoria = f.categoria;
+		this.comprimento = f.comprimento;
+		this.largura = f.largura;
+		this.abertura = f.abertura;
+		this.tampaDeLado = f.tampaDeLado;
+		this.portasADireita = f.portasADireita;
+		this.portas = f.portas;
+		this.eixoFrente = f.eixoFrente;
+		this.eixoTras = f.eixoTras;
+		this.massa = f.massa;
+		this.afundaTeto = f.afundaTeto;
+		this.semRodas = f.semRodas;
+		this.extras = f.extras;
+		this.chances = f.chances;
+		this.extrasDoTeto = f.extrasDoTeto;
+		this.formas = f.formas;
+		this.perfil = f.perfil;
+		this.secao = f.secao;
 	}
 
-	/** A altura do carro (pixels) no ponto 'z' do comprimento (pixels, a frente em -z); 0 fora dele. */
-	public int altura(double z) {
-		for (int[] trecho : this.perfil) {
-			if (z >= trecho[0] && z <= trecho[1]) {
-				return trecho[2];
+	/** O nome do arquivo (hatch, seda, onibus...). */
+	public String nome() {
+		return this.name().toLowerCase(Locale.ROOT);
+	}
+
+	// ------------------------------------------------------------------------------------ os acessórios
+
+	public int quantosExtras() {
+		return this.extras.length;
+	}
+
+	/** O nome do i-ésimo acessório (o grupo "extra_<nome>" do modelo). */
+	public String extra(int i) {
+		return this.extras[i];
+	}
+
+	/** A chance de o veículo ter o i-ésimo acessório. */
+	public double chance(int i) {
+		return this.chances[i];
+	}
+
+	/** O bit do acessório pelo nome (0 se o tipo não tem). */
+	public int bit(String nome) {
+		for (int i = 0; i < this.extras.length; i++) {
+			if (this.extras[i].equals(nome)) {
+				return 1 << i;
 			}
 		}
 		return 0;
 	}
 
-	/** Quanto o fundo do veículo (o ponto mais baixo, em pixels) fica acima da linha das rodas: com pneus, 0; só os aros, 1,5; sem rodas, 3. */
-	public static double fundo(int rodas) {
-		return rodas == 1 ? 1.5 : rodas == 2 ? 3 : 0;
+	// --------------------------------------------------------------------------------- os amassados
+
+	/** O modelo tem a forma f na zona? */
+	public boolean temForma(Amassado.Zona z, int f) {
+		return (this.formas[z.ordinal()] >> f & 1) != 0;
 	}
 
 	/**
-	 * A seção do veículo (o corte de lado a lado, em blocos: x para a direita, y para cima), para o assento da
-	 * Postura; o teto amassado desce (o capotado de teto afundado encosta o teto baixo no chão).
+	 * Os amassados que o modelo tem: a forma que falta vira a leve (se o modelo tem a leve) ou a normal (o ônibus
+	 * só amassa os lados; a moto não amassa).
 	 */
-	public double[][] secao(int rodas, int amassado) {
-		double w = this.largura / 32.0;
-		double b = fundo(rodas) / 16.0;
-		double h = (this.alturaMaxima() - Amassado.afundamento(this, amassado)) / 16.0;
-		return new double[][] {{-w, b}, {w, b}, {w, h}, {-w, h}};
-	}
-
-	/**
-	 * As caixas do volume (uma por trecho do perfil), em blocos: {x0, y0, z0, x1, y1, z1}, para a colisão. A
-	 * ponta batida recua (o canto que menos recuou: a caixa não fica menor que o desenho) e o teto amassado desce.
-	 */
-	public double[][] caixas(int rodas, int amassado) {
-		double w = this.largura / 32.0;
-		double b = fundo(rodas) / 16.0;
-		int afunda = Amassado.afundamento(this, amassado);
-		int alta = this.alturaMaxima();
-		double[][] c = new double[this.perfil.length][];
-		for (int i = 0; i < this.perfil.length; i++) {
-			int[] p = this.perfil[i];
-			double z0 = p[0] / 16.0;
-			double z1 = p[1] / 16.0;
-			if (i == 0) {
-				z0 = Math.min(z1, z0 + Amassado.recuoMinimo(Amassado.Zona.FRENTE, Amassado.forma(amassado, Amassado.Zona.FRENTE)) / 16.0);
+	public int filtrar(int amassado) {
+		int a = amassado & Amassado.ENCOSTADO;
+		for (Amassado.Zona z : Amassado.Zona.values()) {
+			int f = Amassado.forma(amassado, z);
+			if (!this.temForma(z, f)) {
+				f = f != 0 && this.temForma(z, Amassado.LEVE) ? Amassado.LEVE : 0;
 			}
-			if (i == this.perfil.length - 1) {
-				z1 = Math.max(z0, z1 - Amassado.recuoMinimo(Amassado.Zona.TRASEIRA, Amassado.forma(amassado, Amassado.Zona.TRASEIRA)) / 16.0);
-			}
-			int topo = p[2] == alta ? p[2] - afunda : p[2];
-			c[i] = new double[] {-w, b, z0, w, Math.max(b + 1 / 16.0, topo / 16.0), z1};
+			a = Amassado.com(a, z, f);
 		}
-		return c;
+		return a;
 	}
 
-	/** A rolagem a partir da qual o veículo tomba sozinho (graus): o centro de massa no meio da altura. */
-	public double tombaEm() {
-		return Math.toDegrees(Math.atan2(this.largura / 2.0, this.alturaMaxima() / 2.0));
+	// ------------------------------------------------------------------------------- o volume e a pose
+
+	/** O trecho do perfil vale com esses acessórios? (o da base sempre) */
+	private static boolean vale(int[] trecho, int extras) {
+		return trecho.length < 4 || (extras >> trecho[3] & 1) != 0;
 	}
 
-	/** A altura maior do carro (pixels). */
+	/** A altura do veículo (pixels) no ponto 'z' do comprimento (pixels, a frente em -z), com os acessórios; 0 fora dele. */
+	public int altura(double z, int extras) {
+		int alto = 0;
+		for (int[] trecho : this.perfil) {
+			if (vale(trecho, extras) && z >= trecho[0] && z <= trecho[1]) {
+				alto = Math.max(alto, trecho[2]);
+			}
+		}
+		return alto;
+	}
+
+	/** A altura maior do veículo (pixels), com todos os acessórios. */
 	public int alturaMaxima() {
 		int maior = 0;
 		for (int[] trecho : this.perfil) {
@@ -112,24 +219,193 @@ public enum TipoDeCarro {
 		return maior;
 	}
 
-	/** O nome do arquivo (hatch, seda, picape, van). */
-	public String nome() {
-		return this.name().toLowerCase(Locale.ROOT);
-	}
-
-	/** O tipo sorteado pelo peso de cada um (u de 0 a 1). */
-	public static TipoDeCarro sortear(double u) {
-		int total = 0;
-		for (TipoDeCarro t : values()) {
-			total += t.peso;
-		}
-		double alvo = u * total;
-		for (TipoDeCarro t : values()) {
-			alvo -= t.peso;
-			if (alvo < 0) {
-				return t;
+	/** A altura maior da base (pixels), sem os acessórios. */
+	public int alturaDaBase() {
+		int maior = 0;
+		for (int[] trecho : this.perfil) {
+			if (trecho.length < 4) {
+				maior = Math.max(maior, trecho[2]);
 			}
 		}
-		return HATCH;
+		return maior;
+	}
+
+	/** Quanto o fundo do veículo (pixels) fica acima da linha das rodas: com pneus, 0; só os aros, 1,5; sem rodas, o do tipo. */
+	public double fundo(int rodas) {
+		return rodas == 1 ? 1.5 : rodas == 2 ? this.semRodas : 0;
+	}
+
+	/**
+	 * A seção do veículo (o corte de lado a lado, em blocos: x para a direita, y para cima), para o assento da
+	 * Postura: o retângulo, ou o contorno da moto e da bicicleta; o teto amassado desce (o capotado de teto
+	 * afundado encosta o teto baixo no chão) e o acessório do teto sobe.
+	 */
+	public double[][] secao(int rodas, int amassado, int extras) {
+		double b = this.fundo(rodas) / 16.0;
+		if (this.secao != null) {
+			double[][] s = new double[this.secao.length][];
+			for (int i = 0; i < s.length; i++) {
+				s[i] = new double[] {this.secao[i][0] / 16.0, Math.max(b, this.secao[i][1] / 16.0)};
+			}
+			return s;
+		}
+		double w = this.largura / 32.0;
+		int alto = 0;
+		for (int[] trecho : this.perfil) {
+			if (vale(trecho, extras)) {
+				alto = Math.max(alto, trecho.length < 4 ? trecho[2] - Amassado.afundamento(this, amassado) : trecho[2]);
+			}
+		}
+		double h = alto / 16.0;
+		return new double[][] {{-w, b}, {w, b}, {w, h}, {-w, h}};
+	}
+
+	/**
+	 * As caixas do volume (uma por trecho do perfil que vale), em blocos: {x0, y0, z0, x1, y1, z1}, para a colisão.
+	 * A ponta batida recua (o canto que menos recuou: a caixa não fica menor que o desenho) e o teto amassado desce.
+	 */
+	public double[][] caixas(int rodas, int amassado, int extras) {
+		double w = this.largura / 32.0;
+		double b = this.fundo(rodas) / 16.0;
+		int afunda = Amassado.afundamento(this, amassado);
+		int alta = this.alturaDaBase();
+		int frente = Integer.MAX_VALUE;
+		int tras = Integer.MIN_VALUE;
+		int n = 0;
+		for (int[] p : this.perfil) {
+			if (vale(p, extras)) {
+				n++;
+			}
+			if (p.length < 4) {
+				frente = Math.min(frente, p[0]);
+				tras = Math.max(tras, p[1]);
+			}
+		}
+		double recuoFrente = Amassado.recuoMinimo(Amassado.Zona.FRENTE, Amassado.forma(amassado, Amassado.Zona.FRENTE)) / 16.0;
+		double recuoTras = Amassado.recuoMinimo(Amassado.Zona.TRASEIRA, Amassado.forma(amassado, Amassado.Zona.TRASEIRA)) / 16.0;
+		double[][] c = new double[n][];
+		int i = 0;
+		for (int[] p : this.perfil) {
+			if (!vale(p, extras)) {
+				continue;
+			}
+			double z0 = p[0] / 16.0;
+			double z1 = p[1] / 16.0;
+			if (p.length < 4 && p[0] == frente) {
+				z0 = Math.min(z1, z0 + recuoFrente);
+			}
+			if (p.length < 4 && p[1] == tras) {
+				z1 = Math.max(z0, z1 - recuoTras);
+			}
+			int topo = p.length < 4 && p[2] == alta ? p[2] - afunda : p[2];
+			c[i++] = new double[] {-w, b, z0, w, Math.max(b + 1 / 16.0, topo / 16.0), z1};
+		}
+		return c;
+	}
+
+	/** A rolagem a partir da qual o veículo tomba sozinho (graus): o centro de massa no meio da altura. */
+	public double tombaEm() {
+		return Math.toDegrees(Math.atan2(this.largura / 2.0, this.alturaDaBase() / 2.0));
+	}
+
+	/** Comprido (o ônibus, o caminhão): vira menos e, batido, gira pouco (atravessado numa rua, entraria nas casas). */
+	public boolean comprido() {
+		return this.comprimento > 100;
+	}
+
+	/** A ficha de um tipo, montada em partes (o construtor do enum fica legível). */
+	static final class Ficha {
+		private static final int[] TODAS = {(1 << 8) - 1, (1 << 7) - 1, (1 << 6) - 1, (1 << 7) - 1, (1 << 7) - 1};
+		final Categoria categoria;
+		final int comprimento;
+		final int largura;
+		float abertura;
+		boolean tampaDeLado;
+		boolean portasADireita;
+		int portas = PORTA_ESQUERDA | PORTA_DIREITA | TAMPA;
+		int eixoFrente;
+		int eixoTras;
+		float massa = 1;
+		int afundaTeto = 3;
+		double semRodas = 3;
+		String[] extras = {};
+		double[] chances = {};
+		int extrasDoTeto;
+		int[] formas = TODAS;
+		int[][] perfil;
+		double[][] secao;
+
+		Ficha(Categoria categoria, int comprimento, int largura) {
+			this.categoria = categoria;
+			this.comprimento = comprimento;
+			this.largura = largura;
+		}
+
+		Ficha abertura(float a) {
+			this.abertura = a;
+			return this;
+		}
+
+		Ficha abertura(float a, boolean deLado) {
+			this.abertura = a;
+			this.tampaDeLado = deLado;
+			return this;
+		}
+
+		Ficha eixos(int frente, int tras) {
+			this.eixoFrente = frente;
+			this.eixoTras = tras;
+			return this;
+		}
+
+		Ficha massa(float m) {
+			this.massa = m;
+			return this;
+		}
+
+		Ficha afunda(int px) {
+			this.afundaTeto = px;
+			return this;
+		}
+
+		Ficha semRodas(double px) {
+			this.semRodas = px;
+			return this;
+		}
+
+		Ficha portas(int mascara) {
+			this.portas = mascara;
+			return this;
+		}
+
+		Ficha portasADireita() {
+			this.portasADireita = true;
+			return this;
+		}
+
+		Ficha formas(int... porZona) {
+			this.formas = porZona;
+			return this;
+		}
+
+		/** Os acessórios (em ordem alfabética), a chance de cada um e os bits dos que ficam no teto. */
+		Ficha extras(String[] nomes, double[] chancesDeCada, int... doTeto) {
+			this.extras = nomes;
+			this.chances = chancesDeCada;
+			for (int b : doTeto) {
+				this.extrasDoTeto |= 1 << b;
+			}
+			return this;
+		}
+
+		Ficha secao(double[][] s) {
+			this.secao = s;
+			return this;
+		}
+
+		Ficha perfil(int[][] p) {
+			this.perfil = p;
+			return this;
+		}
 	}
 }

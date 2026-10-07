@@ -17,6 +17,7 @@ import com.devilsden.carros.Amassado;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Frota;
 import com.devilsden.carros.Postura;
+import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.Vagas;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
@@ -41,8 +42,9 @@ import net.minecraft.server.level.ServerPlayer;
  * /dd ir_carro FILTRO INDICE VISTA DIST ALT   a câmera a DIST blocos do carro (o INDICE-ésimo mais perto que passa no
  *                                             FILTRO), ALT blocos acima do chão dele, olhando para o meio dele
  * </pre>
- * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), hatch, seda,
- * picape, van, capotado, fila (no engarrafamento), batido (torto na pista), aro (sem os pneus), sem_rodas,
+ * FILTRO: qualquer, rodovia, rua, avenida, estacionamento (nas vagas), posto (junto das bombas), o tipo (hatch,
+ * seda, picape, van, picape_dupla, policia, ambulancia, onibus, caminhao_bau, caminhao_tanque, caminhao_aberto,
+ * basculante, bombeiro, moto, bicicleta), escolar (o ônibus amarelo), giroflex, duas_rodas, capotado, fila (no engarrafamento), batido (torto na pista), aro (sem os pneus), sem_rodas,
  * porta (uma aberta), porta_malas (o porta-malas aberto), sem_porta, sem_vidro, inclinado, laje (no meio bloco);
  * os amassados: amassado (qualquer zona), frente_pesada, traseira_pesada, engavetado (o da fila que bateu),
  * teto_amassado, lado_amassado, raspado, e "zona=forma" (frente=2: a frente na forma 2; Amassado).
@@ -67,7 +69,7 @@ final class ComandosCarros {
 		List<Achado> achados = new ArrayList<>();
 		Set<Long> vistos = new HashSet<>();
 		for (Trecho t : trechos) {
-			for (Carro c : Frota.daEstrada(t, rodovias.greide(), rodovias.desgaste())) {
+			for (Carro c : Frota.daEstrada(rodovias, t)) {
 				double d = Math.hypot(c.x() - px, c.z() - pz);
 				if (d > raio || !vistos.add(c.semente())) {
 					continue;
@@ -147,6 +149,9 @@ final class ComandosCarros {
 			case "inclinado" -> Math.abs(c.inclinacao()) > 3;
 			case "laje" -> c.chao() != Math.floor(c.chao());
 			case "amassado" -> Amassado.algum(c.amassado());
+			case "escolar" -> c.tipo() == TipoDeCarro.ONIBUS && c.cor2() == 0x2E2C2A;
+			case "giroflex" -> (c.extras() & c.tipo().bit("giroflex")) != 0;
+			case "duas_rodas" -> c.tipo().categoria.duasRodas();
 			case "frente_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.FRENTE);
 			case "traseira_pesada" -> Amassado.pesado(c.amassado(), Amassado.Zona.TRASEIRA);
 			case "engavetado" -> Amassado.encostado(c.amassado());

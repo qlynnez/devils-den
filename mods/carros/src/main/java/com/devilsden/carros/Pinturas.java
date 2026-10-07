@@ -1,0 +1,244 @@
+package com.devilsden.carros;
+
+import java.util.SplittableRandom;
+
+import com.devilsden.ruinas.povoado.Povoados;
+
+/**
+ * AS PINTURAS dos veículos (ajuste do M4a; o dono, 06/10/2026: "variações de cores que façam sentido na vida
+ * real... brancos, pretos, prata (cinza)... vermelhos e azuis, em menor quantidade, aparecendo raramente... verde,
+ * roxa, laranja e rosa... infinitamente menos frequentes"). A regra do dono vale para toda pintura de veículo
+ * comum (o carro, a picape, a cabine do caminhão, a moto, a bicicleta); as cores das cargas (a madeira, o inox,
+ * o baú, a caçamba) e as dos veículos de serviço (o ônibus da cidade, a farda da polícia, a ambulância, o
+ * bombeiro) são outra coisa. Os números são proposta do agente (o desenho de 06/10/2026):
+ * - cada grupo de cor tem 2 ou 3 tons desbotados, mais um desvio de ±4 por canal e um pouco de poeira: dois
+ *   brancos nunca saem iguais ([[nada-com-cara-de-padrao]]);
+ * - a picape, a van e a cabine do caminhão (de trabalho) são brancas mais vezes; a moto, vermelha e azul um
+ *   pouco mais (ainda raras);
+ * - o ÔNIBUS tem a cor da CIDADE (cada metrópole e cada vila escolhe a sua; 12% da "outra empresa", 8% de
+ *   fretamento); na rodovia, o rodoviário (branco ou prata com uma faixa viva); nas ruas, 12% são o ESCOLAR
+ *   (amarelo e preto, às vezes com o braço de parada);
+ * - a POLÍCIA tem a farda da cidade (o par de cores: a lataria e a faixa); a AMBULÂNCIA, a faixa da cidade; o
+ *   BOMBEIRO, o vermelho (ou o verde-limão) da cidade.
+ * Tudo sai de um sorteio à parte, pela semente do veículo: a sequência da Frota não muda. Conta pura.
+ */
+public final class Pinturas {
+	/** As cores comuns (Frota.PALETA) e os tons de cada uma, com o subpeso. */
+	private static final int[][] TONS = {
+		{0xD8D6CE, 50, 0xE2DFD6, 25, 0xCEC6B0, 25}, // branco, gelo, amarelado de sol
+		{0xA9ABAD, 50, 0xB8B8B3, 25, 0x9A9EA3, 25}, // prata
+		{0x2E2F31, 50, 0x3E3A36, 30, 0x2B3036, 20}, // preto, amarronzado, azulado
+		{0x6B6E72, 45, 0x5A5D60, 30, 0x6E7A84, 25}, // cinza, grafite, cinza-azulado
+		{0x8E3328, 50, 0x7A2A2C, 25, 0xA65038, 25}, // vermelho, vinho, queimado
+		{0x3F5C80, 50, 0x2E4262, 30, 0x6884A0, 20}, // azul, marinho, claro desbotado
+		{0x556B4A, 50, 0x3C5646, 50}, // verde, garrafa
+		{0xB0652F, 50, 0xC47C44, 50}, // laranja
+		{0x5E4870, 50, 0x74607E, 50}, // roxo, lilás
+		{0xB9788C, 50, 0xC49AA0, 50}, // rosa
+	};
+	/** As cores dos ônibus das cidades. */
+	static final int[] CIDADE = {0x3E5E8E, 0x4C7A4A, 0xA0402E, 0xC0743A, 0xC8A040, 0x7E3036, 0x5A8AAE, 0x4E8A80, 0x6A4E7C, 0x5A5E62};
+	/** As fardas da polícia: {a lataria, a faixa, o peso na metrópole e na rodovia, o peso na vila}. */
+	private static final int[][] FARDAS = {
+		{0xD8D6CE, 0x2C3E66, 45, 70}, // branco e azul-marinho
+		{0x2E2F31, 0xD8D6CE, 25, 0}, // preto e branco
+		{0xA9ABAD, 0x2C3E66, 20, 30}, // prata e marinho
+		{0x2C3E66, 0xD8D6CE, 10, 0}, // marinho e branco
+	};
+	private static final int[] BAU = {0xD8D6CE, 260, 0xE2DFD6, 160, 0xB4B6B4, 200, 0xA6A9AA, 180, 0x6B6E72, 60, 0x3F5C80, 40, 0x8E3328, 40, 0xC8A640, 30,
+		0x556B4A, 30};
+	private static final int[] TANQUE = {0xB8BAB8, 300, 0xA6A8A6, 250, 0xD8D6CE, 160, 0xE2DFD6, 90, 0xC8A640, 70, 0x8E3328, 50, 0x556B4A, 40, 0xB0652F, 40};
+	private static final int[] MADEIRA = {0x8A6A44, 200, 0x75583A, 180, 0x4E6E96, 150, 0xA0443A, 130, 0x56784A, 130, 0xC2A048, 110, 0xB0652F, 50,
+		0xD8D6CE, 50};
+	private static final int[] CACAMBA = {0xC8A640, 180, 0xC2A048, 120, 0xB0652F, 110, 0xC47C44, 90, 0x6B6E72, 110, 0x5A5D60, 90, 0x8E3328, 90,
+		0xA65038, 60, 0xD8D6CE, 100, 0x3F5C80, 50};
+	private static final int[] BAU_DA_MOTO = {0x2E2F31, 300, 0x8E3328, 250, 0xD8D6CE, 200, 0xB0652F, 120, 0xC8A640, 80, 0x3F5C80, 50};
+	private static final int[] AMBULANCIA = {0xD8D6CE, 50, 0xE2DFD6, 30, 0xCEC6B0, 20};
+	private static final int[] FAIXA_DA_AMBULANCIA = {0x9C3A2E, 50, 0x3F5C80, 30, 0x4E7A4A, 20};
+	private static final int[] BOMBEIRO = {0xA0342A, 70, 0x8E2E28, 20, 0xB8B848, 10};
+	private static final int[] FAIXA_DO_BOMBEIRO = {0xD8D6CE, 75, 0xC8A640, 25};
+	private static final int[] ESCOLAR = {0xC8A23A, 1, 0xD0AC48, 1, 0xBC9632, 1};
+	private static final int PRETO_DO_ESCOLAR = 0x2E2C2A;
+	private static final int POEIRA = 0xC8BFAE;
+
+	/** A pintura de um veículo: a cor, a cor 2 (-1: não tem) e os acessórios. */
+	public record Pintura(int cor, int cor2, int extras) {
+	}
+
+	private Pinturas() {
+	}
+
+	/**
+	 * A pintura do veículo. 'cidade': a semente da metrópole ou da vila dona da rua (na rodovia, a do trecho);
+	 * 'metropole': se a cidade é uma metrópole. q: o sorteio próprio do veículo.
+	 */
+	public static Pintura de(TipoDeCarro t, Mistura.Lugar lugar, long cidade, boolean metropole, SplittableRandom q) {
+		int cor;
+		int cor2 = -1;
+		double[] chances = new double[t.quantosExtras()];
+		for (int i = 0; i < chances.length; i++) {
+			chances[i] = t.chance(i);
+		}
+		boolean naRodovia = lugar == Mistura.Lugar.RODOVIA || lugar == Mistura.Lugar.FILA;
+		switch (t) {
+			case HATCH, SEDA -> cor = civil(q, 1, 1);
+			case PICAPE, VAN, PICAPE_DUPLA -> cor = civil(q, 1.5, 1);
+			case MOTO -> {
+				cor = civil(q, 1, 2.5);
+				cor2 = tom(pesado(BAU_DA_MOTO, q.nextDouble()), q);
+			}
+			case BICICLETA -> cor = civil(q, 1, 1);
+			case CAMINHAO_BAU -> {
+				cor = civil(q, 1.5, 1);
+				cor2 = tom(pesado(BAU, q.nextDouble()), q);
+			}
+			case CAMINHAO_TANQUE -> {
+				cor = civil(q, 1.5, 1);
+				cor2 = tom(pesado(TANQUE, q.nextDouble()), q);
+			}
+			case CAMINHAO_ABERTO -> {
+				cor = civil(q, 1.5, 1);
+				cor2 = tom(pesado(MADEIRA, q.nextDouble()), q);
+			}
+			case BASCULANTE -> {
+				cor = civil(q, 1.5, 1);
+				cor2 = tom(pesado(CACAMBA, q.nextDouble()), q);
+			}
+			case POLICIA -> {
+				int[] farda = farda(cidade, metropole && !naRodovia, naRodovia);
+				cor = tom(farda[0], q);
+				cor2 = farda[1];
+			}
+			case AMBULANCIA -> {
+				cor = tom(pesado(AMBULANCIA, q.nextDouble()), q);
+				cor2 = pesado(FAIXA_DA_AMBULANCIA, daCidade(cidade, 0xA3B0));
+			}
+			case BOMBEIRO -> {
+				cor = tom(pesado(BOMBEIRO, daCidade(cidade, 0xB0B0)), q);
+				cor2 = pesado(FAIXA_DO_BOMBEIRO, daCidade(cidade, 0xB0B1));
+			}
+			case ONIBUS -> {
+				double u = q.nextDouble();
+				int vivo = CIDADE[(int) (daCidade(cidade, 0x0B05) * CIDADE.length)];
+				if (naRodovia) {
+					// o rodoviário: branco ou prata, com a faixa numa cor viva
+					cor = tom(q.nextBoolean() ? 0xD8D6CE : 0xA9ABAD, q);
+					cor2 = CIDADE[q.nextInt(CIDADE.length)];
+				} else if (u < 0.12) {
+					// o escolar: amarelo, as colunas e os frisos pretos; às vezes com o braço de parada
+					cor = tom(pesado(ESCOLAR, q.nextDouble()), q);
+					cor2 = PRETO_DO_ESCOLAR;
+					chances[Integer.numberOfTrailingZeros(t.bit("braco_parada"))] = 0.5;
+					chances[Integer.numberOfTrailingZeros(t.bit("ar"))] = 0.15;
+				} else {
+					// o da cidade (80%), o da outra empresa (12%) ou o de fretamento (8%)
+					double v = q.nextDouble();
+					int outra = CIDADE[(int) (daCidade(cidade, 0x0B06) * CIDADE.length)];
+					cor = v < 0.80 ? vivo : v < 0.92 ? (outra != vivo ? outra : CIDADE[(indice(vivo) + 3) % CIDADE.length]) : (q.nextBoolean() ? 0xD8D6CE : 0xA9ABAD);
+					double w = q.nextDouble();
+					cor2 = cor == 0xD8D6CE || cor == 0xA9ABAD ? vivo : w < 0.6 ? 0xD8D2C0 : w < 0.8 ? 0xB0B2B0 : escurecer(cor, 0.65);
+					cor = tom(cor, q);
+				}
+			}
+			default -> cor = civil(q, 1, 1);
+		}
+		int extras = 0;
+		for (int i = 0; i < chances.length; i++) {
+			if (q.nextDouble() < chances[i]) {
+				extras |= 1 << i;
+			}
+		}
+		return new Pintura(cor, cor2, extras);
+	}
+
+	/**
+	 * Uma cor comum, num tom: os pesos da Frota.PALETA, com o branco multiplicado por 'branco' (os veículos de
+	 * trabalho) e o vermelho e o azul por 'vivos' (a moto).
+	 */
+	static int civil(SplittableRandom q, double branco, double vivos) {
+		double[] pesos = new double[Frota.PESOS.length];
+		double total = 0;
+		for (int i = 0; i < pesos.length; i++) {
+			pesos[i] = Frota.PESOS[i] * (i == 0 ? branco : i == 4 || i == 5 ? vivos : 1);
+			total += pesos[i];
+		}
+		double alvo = q.nextDouble() * total;
+		int grupo = 0;
+		for (int i = 0; i < pesos.length; i++) {
+			alvo -= pesos[i];
+			if (alvo < 0) {
+				grupo = i;
+				break;
+			}
+		}
+		return tom(pesado(TONS[grupo], q.nextDouble()), q);
+	}
+
+/** A cor de uma lista {cor, peso, cor, peso...} pelo u (de 0 a 1). */
+	static int pesado(int[] lista, double u) {
+		int total = 0;
+		for (int i = 1; i < lista.length; i += 2) {
+			total += lista[i];
+		}
+		double alvo = u * total;
+		for (int i = 0; i < lista.length; i += 2) {
+			alvo -= lista[i + 1];
+			if (alvo < 0) {
+				return lista[i];
+			}
+		}
+		return lista[0];
+	}
+
+	/** O tom: ±4 por canal e um pouco de poeira (de 0 a 12%). */
+	static int tom(int cor, SplittableRandom q) {
+		double poeira = q.nextDouble() * 0.12;
+		int r = 0;
+		for (int k = 16; k >= 0; k -= 8) {
+			int c = (cor >> k) & 255;
+			int p = (POEIRA >> k) & 255;
+			int v = (int) Math.round(c * (1 - poeira) + p * poeira) + q.nextInt(9) - 4;
+			r = (r << 8) | Math.max(0, Math.min(255, v));
+		}
+		return r;
+	}
+
+	/** A farda da polícia da cidade: {a lataria, a faixa}. */
+	private static int[] farda(long cidade, boolean metropole, boolean rodovia) {
+		int coluna = metropole || rodovia ? 2 : 3;
+		int total = 0;
+		for (int[] f : FARDAS) {
+			total += f[coluna];
+		}
+		double alvo = daCidade(cidade, 0x0F0A) * total;
+		for (int[] f : FARDAS) {
+			alvo -= f[coluna];
+			if (alvo < 0) {
+				return f;
+			}
+		}
+		return FARDAS[0];
+	}
+
+	/** Um número de 0 a 1 da cidade (o mesmo para todos os veículos dela). */
+	private static double daCidade(long cidade, long sal) {
+		return (Povoados.mistura(cidade ^ sal) >>> 11) * 0x1.0p-53;
+	}
+
+	private static int indice(int cor) {
+		for (int i = 0; i < CIDADE.length; i++) {
+			if (CIDADE[i] == cor) {
+				return i;
+			}
+		}
+		return 0;
+	}
+
+	private static int escurecer(int cor, double f) {
+		int r = 0;
+		for (int k = 16; k >= 0; k -= 8) {
+			r = (r << 8) | (int) Math.round(((cor >> k) & 255) * f);
+		}
+		return r;
+	}
+}

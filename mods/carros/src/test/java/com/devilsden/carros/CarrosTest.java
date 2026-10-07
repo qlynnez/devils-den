@@ -61,9 +61,10 @@ class CarrosTest {
 				}
 				double area = tipo.comprimento / 16.0 * tipo.largura / 16.0;
 				assertTrue(temMestre, tipo + " sem o bloco do meio");
-				assertTrue(colunas.size() >= area * 0.8 && colunas.size() <= area * 2.2, tipo + " " + rumo + ": " + colunas.size() + " colunas para " + area);
-				// a cabine passa de um bloco de altura; o teto, em oitavos, é a altura maior do tipo
-				assertEquals((int) Math.ceil(tipo.alturaMaxima() / 2.0), maisAlta, tipo + " " + rumo);
+				// a bicicleta (1,1 m²) girada cobre 3 ou 4 colunas
+				assertTrue(colunas.size() >= area * 0.8 && colunas.size() <= area * 2.2 + 3, tipo + " " + rumo + ": " + colunas.size() + " colunas para " + area);
+				// o teto, em oitavos, é a altura da base do tipo (sem os acessórios)
+				assertEquals((int) Math.ceil(tipo.alturaDaBase() / 2.0), maisAlta, tipo + " " + rumo);
 			}
 		}
 	}
@@ -322,6 +323,29 @@ class CarrosTest {
 		return dono;
 	}
 
+	/** Os grupos girados (e os filhos deles) e os dos acessórios (extra_* e os filhos). */
+	private static void gruposEspeciais(JsonObject g, boolean girado, boolean acessorio, Set<String> girados, Set<String> acessorios) {
+		String nome = g.get("name").getAsString();
+		boolean gi = girado;
+		if (g.has("rotation")) {
+			for (JsonElement v : g.getAsJsonArray("rotation")) {
+				gi |= Math.abs(v.getAsFloat()) > 1e-4;
+			}
+		}
+		boolean ac = acessorio || nome.startsWith("extra_");
+		if (gi) {
+			girados.add(nome);
+		}
+		if (ac) {
+			acessorios.add(nome);
+		}
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonObject()) {
+				gruposEspeciais(f.getAsJsonObject(), gi, ac, girados, acessorios);
+			}
+		}
+	}
+
 	private static JsonObject modelo(TipoDeCarro tipo) throws IOException {
 		return JsonParser.parseString(Files.readString(MODELOS.resolve(tipo.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
 	}
@@ -342,6 +366,9 @@ class CarrosTest {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
 			JsonObject json = modelo(tipo);
 			Map<String, String> grupos = grupoDeCadaElemento(json);
+			Set<String> girados = new HashSet<>();
+			Set<String> acessorios = new HashSet<>();
+			gruposEspeciais(json.getAsJsonArray("outliner").get(0).getAsJsonObject(), false, false, girados, acessorios);
 			float minX = Float.MAX_VALUE;
 			float maxX = -Float.MAX_VALUE;
 			float minZ = Float.MAX_VALUE;
@@ -349,8 +376,15 @@ class CarrosTest {
 			float maxY = 0;
 			for (JsonElement e : json.getAsJsonArray("elements")) {
 				JsonObject el = e.getAsJsonObject();
-				// só a geometria normal: as formas amassadas e os adesivos passam da caixa, por desenho
-				if (!normal(grupos.getOrDefault(el.get("uuid").getAsString(), "carro"))) {
+				// só a geometria normal: as formas amassadas e os adesivos passam da caixa, por desenho; os cubos dos grupos
+				// girados (o quadro da bicicleta) ficam de fora, porque o from/to não está girado
+				String grupo = grupos.getOrDefault(el.get("uuid").getAsString(), "carro");
+				if (!normal(grupo) || girados.contains(grupo)) {
+					continue;
+				}
+				// os acessórios (os espelhos passam da largura, o impulsor do comprimento) só contam na altura
+				if (acessorios.contains(grupo)) {
+					maxY = Math.max(maxY, el.getAsJsonArray("to").get(1).getAsFloat());
 					continue;
 				}
 				minX = Math.min(minX, el.getAsJsonArray("from").get(0).getAsFloat());
@@ -382,9 +416,9 @@ class CarrosTest {
 			Set<String> nomes = new HashSet<>(grupos.values());
 			double meio = tipo.largura / 2.0;
 			for (Amassado.Zona z : Amassado.Zona.values()) {
-				for (int f = 0; f < Amassado.formas(z); f++) {
+				for (int f = 1; f < Amassado.formas(z); f++) {
 					String sufixo = "__" + z.nome() + "_" + f;
-					assertTrue(nomes.stream().anyMatch(n -> n.endsWith(sufixo)), tipo + " sem a forma " + sufixo);
+					assertEquals(tipo.temForma(z, f), nomes.stream().anyMatch(n -> n.endsWith(sufixo)), tipo + ": a forma " + sufixo);
 				}
 			}
 			for (Amassado.Zona z : new Amassado.Zona[] {Amassado.Zona.FRENTE, Amassado.Zona.TRASEIRA}) {
@@ -400,8 +434,8 @@ class CarrosTest {
 					String nome = el.get("name").getAsString();
 					float[] de = numeros(el, "from");
 					float[] ate = numeros(el, "to");
-					// o para-choque, os adesivos (planos) e as peças finas aparadas não marcam a ponta
-					if (f < 0 || nome.startsWith("para_choque") || de[2] == ate[2] || ate[0] - de[0] <= 1.01) {
+					// o para-choque (e a placa, presa nele), os adesivos (planos) e as peças finas aparadas não marcam a ponta
+					if (f < 0 || nome.startsWith("para_choque") || nome.startsWith("placa__") || de[2] == ate[2] || ate[0] - de[0] <= 1.01) {
 						continue;
 					}
 					double t = ((de[0] + ate[0]) / 2 + meio) / (2 * meio);
@@ -410,7 +444,7 @@ class CarrosTest {
 				}
 				for (int f = 1; f < Amassado.formas(z); f++) {
 					for (int canto = 0; canto < 3; canto++) {
-						if (Math.abs(ponta[0][canto]) > 1e6 || Math.abs(ponta[f][canto]) > 1e6) {
+						if (!tipo.temForma(z, f) || Math.abs(ponta[0][canto]) > 1e6 || Math.abs(ponta[f][canto]) > 1e6) {
 							continue;
 						}
 						double recuo = frente ? ponta[f][canto] - ponta[0][canto] : ponta[0][canto] - ponta[f][canto];
@@ -429,8 +463,10 @@ class CarrosTest {
 					alto[f] = Math.max(alto[f], ate[1]);
 				}
 			}
-			assertEquals(tipo.afundaTeto, alto[0] - alto[Amassado.AFUNDADO], 0.05, tipo + ": o teto afundado");
-			assertEquals(1, alto[0] - alto[Amassado.TETO_E], 0.05, tipo + ": o teto torto");
+			if (tipo.temForma(Amassado.Zona.TETO, Amassado.AFUNDADO)) {
+				assertEquals(tipo.afundaTeto, alto[0] - alto[Amassado.AFUNDADO], 0.05, tipo + ": o teto afundado");
+				assertEquals(1, alto[0] - alto[Amassado.TETO_E], 0.05, tipo + ": o teto torto");
+			}
 		}
 	}
 
@@ -583,7 +619,9 @@ class CarrosTest {
 					// quem bateu: a frente do de trás e a traseira do da frente (o sentido diz quem está atrás)
 					boolean temFrente = c.amassado(Amassado.Zona.FRENTE) != 0 || o.amassado(Amassado.Zona.FRENTE) != 0;
 					boolean temTraseira = c.amassado(Amassado.Zona.TRASEIRA) != 0 || o.amassado(Amassado.Zona.TRASEIRA) != 0;
-					assertTrue(temFrente || temTraseira, "o par encostado sem amassado na ponta: " + c + " e " + o);
+					// o comprido (o ônibus, o caminhão) não tem as formas da ponta: o par dele fica só encostado
+					boolean podem = c.tipo().temForma(Amassado.Zona.FRENTE, Amassado.LEVE) || o.tipo().temForma(Amassado.Zona.FRENTE, Amassado.LEVE);
+					assertTrue(temFrente || temTraseira || !podem, "o par encostado sem amassado na ponta: " + c + " e " + o);
 				}
 			}
 		}
@@ -605,13 +643,14 @@ class CarrosTest {
 			g.fixarAltura(b, 78);
 			Trecho rua = Povoados.rua(a, b);
 			for (Carro c : Frota.sortear(rua, g, d)) {
-				if (!c.deRodas() || Math.abs(Math.sin(Math.toRadians(c.rumo()))) < 0.5) {
+				// a moto e a bicicleta ficam inclinadas no descanso, de propósito
+				if (!c.deRodas() || c.tipo().categoria.duasRodas() || Math.abs(Math.sin(Math.toRadians(c.rumo()))) < 0.5) {
 					continue;
 				}
 				Postura.Matriz m = Postura.matriz(c);
 				double w = c.tipo().largura / 32.0;
 				double l = c.tipo().comprimento / 32.0;
-				double b0 = TipoDeCarro.fundo(c.rodas()) / 16.0;
+				double b0 = c.tipo().fundo(c.rodas()) / 16.0;
 				double menor = Double.MAX_VALUE;
 				double maior = -Double.MAX_VALUE;
 				for (double[] canto : new double[][] {{-w, -l}, {w, -l}, {-w, l}, {w, l}}) {

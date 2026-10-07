@@ -63,28 +63,36 @@ public final class Vagas {
 		for (Lugar lugar : posto ? bombas(v, r) : vagas(v)) {
 			// os sorteios antes de conferir o lugar: a sequência não muda se este carro não couber
 			boolean ocupada = r.nextDouble() < lotacao;
-			TipoDeCarro tipo = TipoDeCarro.sortear(r.nextDouble());
+			Mistura.Lugar ondeFica = posto ? Mistura.Lugar.BOMBA : Mistura.Lugar.VAGA;
+			TipoDeCarro tipo = Mistura.sortear(ondeFica, r.nextDouble());
 			boolean deFrente = r.nextBoolean();
 			double folga = (r.nextDouble() - 0.5) * 0.4;
-			Frota.Sorteio sorteio = Frota.sorteio(r, 0.01, false);
+			Frota.Sorteio sorteio = Frota.sorteio(r, 0.01 * Frota.fatorDeVirar(tipo), false);
 			if (!ocupada) {
 				continue;
 			}
+			sorteio = sorteio.doTipo(tipo, ondeFica, null, p.semente());
 			double x = p.x0() + lugar.x() + (lugar.emX() ? folga : 0);
 			double z = p.z0() + lugar.z() + (lugar.emX() ? 0 : folga);
 			// o rumo como o do jogo: 0 olha para +z, 90 para -x, 180 para -z, 270 para +x
 			float rumo = (float) ((lugar.emX() ? (deFrente ? 90 : 270) : (deFrente ? 0 : 180)) + sorteio.giro());
 			// o que virou no lote fica capotado ou de lado (sem apoio para a diagonal), num sorteio à parte
 			float rolagem = 0;
-			if (sorteio.virou()) {
-				SplittableRandom rp = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xCA77_0004L));
-				double u = rp.nextDouble();
+			Postura.Apoio apoio = Postura.Apoio.CHAO;
+			SplittableRandom rp = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xCA77_0004L));
+			double u = rp.nextDouble();
+			if (tipo.categoria.duasRodas()) {
+				// a moto e a bicicleta: no descanso ou deitadas (Frota.duasRodas)
+				float[] pose = Frota.duasRodas(tipo, u, rp.nextDouble(), rp.nextDouble());
+				rolagem = pose[0];
+				apoio = Postura.Apoio.values()[(int) pose[1]];
+			} else if (sorteio.virou()) {
 				rolagem = u < 0.5 ? 180 : u < 0.75 ? 90 : -90;
 			}
 			// os amassados de quem ficou no lote (pouco: as batidas de manobra), num sorteio à parte
 			SplittableRandom q = new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0xA3A5_5AD0L));
-			int amassado = Amassado.daPostura(Amassado.sortear(Amassado.Situacao.VAGA, q, false), rolagem, Postura.Apoio.CHAO, q);
-			Carro c = Amassado.coerente(sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, Postura.Apoio.CHAO, amassado, 0), q);
+			int amassado = Amassado.daPostura(Amassado.sortear(Amassado.Situacao.VAGA, q, false), rolagem, apoio, q);
+			Carro c = Amassado.coerente(sorteio.em(tipo, x, z, p.piso() + 1, rumo, 0, rolagem, apoio, amassado, 0), q);
 			if (cabe(c, p, v)) {
 				carros.add(c);
 			}

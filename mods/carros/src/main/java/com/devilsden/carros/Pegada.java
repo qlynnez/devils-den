@@ -21,7 +21,7 @@ public final class Pegada {
 
 	public static List<Celula> celulas(Carro c) {
 		Postura.Matriz m = Postura.matriz(c);
-		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado());
+		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
 		double minX = Double.MAX_VALUE;
 		double maxX = -Double.MAX_VALUE;
 		double minZ = Double.MAX_VALUE;
@@ -80,7 +80,7 @@ public final class Pegada {
 			return menor;
 		}
 		Postura.Matriz m = Postura.matriz(c);
-		double[] corte = cortar(m.noModelo(0, 0, 0), m.direcaoNoModelo(0, 1, 0), c.tipo().caixas(c.rodas(), c.amassado()));
+		double[] corte = cortar(m.noModelo(0, 0, 0), m.direcaoNoModelo(0, 1, 0), c.tipo().caixas(c.rodas(), c.amassado(), c.extras()));
 		return (int) Math.ceil(c.chao() + (corte != null ? corte[0] : 0) - 1e-9);
 	}
 

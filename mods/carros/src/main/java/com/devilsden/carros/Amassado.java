@@ -388,7 +388,8 @@ public final class Amassado {
 	 * inteiro; o teto afundado estoura os vidros em metade das vezes.
 	 */
 	public static Carro coerente(Carro c, SplittableRandom q) {
-		int a = c.amassado();
+		// só as formas que o modelo do tipo tem (o ônibus só amassa os lados; a moto não amassa)
+		int a = c.tipo().filtrar(c.amassado());
 		int aberta = c.portaAberta();
 		int faltando = c.portaFaltando();
 		int vidro = c.vidro();

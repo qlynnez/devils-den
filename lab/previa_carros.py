@@ -5,12 +5,15 @@ monta o modelo (ModeloDoCarro + CarroRenderer): cada grupo é uma parte com o pi
 uma caixa com a caixa de UV de entidade (a conta dos polígonos é a do ModelPart.Cube do 1.20.1), X e Y
 trocados de sinal na montagem e desvirados no desenho.
 
+O modelo é o que o gerador escreve (gera_carros.gerar: os amassados, as caixas de UV e as texturas); o cubo
+girado (a chapa dobrada do amassado) vira uma sub-parte, como no ModeloDoCarro.
+
 Serve para conferir a forma, as proporções e a textura de um modelo novo (o agente lê o PNG); a palavra
 final é a foto dentro do jogo.
 
     python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
                                      [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
-                                     [--saida ARQ.png] [--escala N]
+                                     [--amassado frente=2,teto=1] [--saida ARQ.png] [--escala N]
 """
 import math
 import os
@@ -153,6 +156,7 @@ def montar(m, pose):
 VISTAS = {
     # nome: (direita da tela, cima da tela, para onde se olha)
     "lado esquerdo": (np.array([0, 0, 1.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0])),
+    "lado direito": (np.array([0, 0, -1.0]), np.array([0, 1.0, 0]), np.array([-1.0, 0, 0])),
     "frente": (np.array([-1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])),
     "cima": (np.array([1.0, 0, 0]), np.array([0, 0, -1.0]), np.array([0, -1.0, 0])),
     "trás": (np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, -1.0])),
@@ -234,9 +238,22 @@ def main():
         print(__doc__)
         sys.exit(1)
     nome = sys.argv[1]
-    m = gc.TIPOS[nome]()
-    gc.empacotar(m)
-    base, det, ferr = gc.texturas(m)
+    m = gc.gerar(nome)
+    base, det, ferr = m.texturas
+    meta = gc.METAS.get(nome, {})
+    # o cubo girado vira uma sub-parte, com o pivô dele (como o ModeloDoCarro faz)
+    for c in m.cubos:
+        if "rot" in c:
+            sub = c["nome"] + "_r"
+            m.grupos[sub] = tuple(c["pivo"])
+            m.pais[sub] = c["grupo"]
+            m.rotacoes[sub] = tuple(c["rot"])
+            c["grupo"] = sub
+    # as formas pedidas de cada zona (--amassado frente=2,teto=1); as outras zonas, a normal
+    formas = {}
+    for par in filter(None, arg("amassado", "").split(",")):
+        zona, forma = par.split("=")
+        formas[zona] = int(forma)
     cor_hex = arg("cor", "A8AAAC")
     cor = tuple(int(cor_hex[i:i + 2], 16) for i in (0, 2, 4))
     cor2_hex = arg("cor2", "D8D2C0")
@@ -252,15 +269,22 @@ def main():
     pose["ocultos"] += ["aros"] if rodas != 1 else ["rodas"]
     if rodas == 2:
         pose["ocultos"] += ["rodas", "aros"]
-    abertura = getattr(m, "abertura", 1.2)
+    abertura = meta.get("abertura", getattr(m, "abertura", 1.2))
     if aberta == "esquerda":
         pose["rotacoes"]["porta_esquerda"] = (0, 1.1, 0)
     elif aberta == "direita":
         pose["rotacoes"]["porta_direita"] = (0, -1.1, 0)
     elif aberta == "malas":
-        pose["rotacoes"]["porta_malas"] = (abertura, 0, 0)
-    for extra in getattr(m, "ocultos_padrao", ()):
-        pose["ocultos"].append(extra)
+        # a porta de trás da ambulância e a do baú abrem de lado (em Y), como o CarroRenderer
+        pose["rotacoes"]["porta_malas"] = (0, abertura, 0) if meta.get("tampaDeLado") else (abertura, 0, 0)
+    for g in m.grupos:
+        if "__" in g and not g.endswith("_r"):
+            # as formas dos amassados: só a pedida (ou a normal) de cada zona
+            zona, i = g.split("__")[1].rsplit("_", 1)
+            if int(i) != formas.get(zona, 0):
+                pose["ocultos"].append(g)
+        elif g in getattr(m, "ocultos_padrao", ()) and g != "aros":
+            pose["ocultos"].append(g)
     for g in m.grupos:
         if g.startswith("extra_"):
             if pedidos == "nenhum" or (pedidos != "todos" and g[6:] not in pedidos.split(",")):
@@ -269,17 +293,20 @@ def main():
     polis = montar(m, pose)
     vistas = [desenhar(polis, textura, v, escala) for v in VISTAS]
     margem = 10
-    lado, frente, cima, tras = vistas
+    lado, direito, frente, cima, tras = vistas
     topo = 34
     linha2 = topo + lado.height + margem + 14
-    esquerda_larg = max(lado.width, frente.width + margem + tras.width)
+    linha3 = linha2 + direito.height + margem + 14
+    esquerda_larg = max(lado.width, direito.width, frente.width + margem + tras.width)
     largura = margem + esquerda_larg + margem + cima.width + margem
-    altura = max(linha2 + max(frente.height, tras.height), topo + cima.height) + margem
+    altura = max(linha3 + max(frente.height, tras.height), topo + cima.height) + margem
     folha = Image.new("RGB", (largura, altura), (200, 198, 192))
     d = ImageDraw.Draw(folha)
     d.text((margem, 4), f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"
-           f"  ({len(m.cubos)} cubos, textura {gc.LADO}x{m.altura_textura})", fill=(20, 20, 20))
-    posicoes = [(margem, topo), (margem, linha2), (margem + esquerda_larg + margem, topo), (margem + frente.width + margem, linha2)]
+           f"{', amassado ' + arg('amassado', '') if formas else ''}  ({len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura})",
+           fill=(20, 20, 20))
+    posicoes = [(margem, topo), (margem, linha2), (margem, linha3), (margem + esquerda_larg + margem, topo),
+                (margem + frente.width + margem, linha3)]
     for (px, py), img, nome_vista in zip(posicoes, vistas, VISTAS):
         d.text((px, py - 14), nome_vista, fill=(20, 20, 20))
         folha.paste(img, (px, py))

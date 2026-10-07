@@ -11,11 +11,13 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
 /**
- * Desenha o veículo inteiro a partir do bloco do meio. Três passadas, com a mesma geometria:
+ * Desenha o veículo inteiro a partir do bloco do meio. Até quatro passadas, com a mesma geometria:
  * 1. a PINTURA, tingida com a cor do carro (a textura é cinza; transparente onde não é pintura);
- * 2. os DETALHES do vidro do carro (inteiro, trincado ou sem): vidro, pneu, aro, farol, grade, interior e os
+ * 2. a PINTURA 2, tingida com a cor 2 (o teto do ônibus, o baú do caminhão, a faixa da viatura), se o tipo tem;
+ * 3. os DETALHES do vidro do carro (inteiro, trincado ou sem): vidro, pneu, aro, farol, grade, interior e os
  *    decalques das viaturas;
- * 3. a FERRUGEM (se tiver), por cima da pintura.
+ * 4. a FERRUGEM (se tiver), por cima da pintura.
+ * Os acessórios (o giroflex, a escada, o baú da moto) aparecem pelo bit de cada um.
  * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
  * mesma conta da colisão (Postura); cada zona mostra a forma dela, a normal ou uma amassada (Amassado). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
  * TipoDeCarro.abertura) e a que falta some; deitado, a porta de baixo não abre e a de cima abre para o céu.
@@ -33,7 +35,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		}
 		pose.pushPose();
 		pose.translate(be.dx(), be.dy(), be.dz());
-		Postura.aplicar(be.tipo(), be.rumo(), be.inclinacao(), be.rolagem(), be.rodas(), be.amassado(), new Postura.Destino() {
+		Postura.aplicar(be.tipo(), be.rumo(), be.inclinacao(), be.rolagem(), be.rodas(), be.amassado(), be.extras(), new Postura.Destino() {
 			@Override
 			public void mover(double x, double y, double z) {
 				pose.translate(x, y, z);
@@ -57,6 +59,11 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		pose.scale(-1, -1, 1);
 		// a forma de cada zona (a normal ou uma amassada): o modelo é um só, e cada carro mostra a dele
 		m.amassar(be.amassado());
+		for (int i = 0; i < m.extras.length; i++) {
+			if (m.extras[i] != null) {
+				m.extras[i].visible = (be.extras() >> i & 1) != 0;
+			}
+		}
 		m.rodas.visible = be.rodas() == 0;
 		m.aros.visible = be.rodas() == 1;
 		m.portaEsquerda.visible = be.portaFaltando() != 0;
@@ -69,14 +76,26 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		float abreDeLado = Math.abs(rol) >= 60 && Math.abs(rol) < 120 ? 1.9F : 1.1F;
 		// ⛑ 06/10/2026 — com os sinais trocados, as portas abriam para dentro da cabine e sumiam: no modelo (X
 		// invertido), a da esquerda abre girando para +Y, a da direita para -Y
-		m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaEmbaixo ? abreDeLado : 0;
+		// o ônibus tem as duas portas do lado direito (a do grupo porta_esquerda é a do meio): as duas travam com a
+		// direita embaixo
+		boolean esquerdaTravada = be.tipo().portasADireita ? direitaEmbaixo : esquerdaEmbaixo;
+		m.portaEsquerda.yRot = be.portaAberta() == 0 && !esquerdaTravada ? abreDeLado : 0;
 		m.portaDireita.yRot = be.portaAberta() == 1 && !direitaEmbaixo ? -abreDeLado : 0;
-		m.portaMalas.xRot = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
+		// o porta-malas: sobe, levanta ou desce (em X); a porta de trás da ambulância e a do baú abrem de lado (em Y)
+		float malas = be.portaAberta() == 2 && Math.abs(rol) < 30 ? be.tipo().abertura : 0;
+		m.portaMalas.xRot = be.tipo().tampaDeLado ? 0 : malas;
+		m.portaMalas.yRot = be.tipo().tampaDeLado ? malas : 0;
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
 		float g = ((cor >> 8) & 255) / 255.0F;
 		float b = (cor & 255) / 255.0F;
 		m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.pintura)), luz, overlay, r, g, b, 1);
+		if (m.pintura2 != null) {
+			// sem a cor 2 na ficha (a ficha antiga), um cinza claro: a face da pintura 2 nunca fica vazia
+			int cor2 = be.cor2() >= 0 ? be.cor2() : 0xB0B2B0;
+			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.pintura2)), luz, overlay, ((cor2 >> 16) & 255) / 255.0F,
+					((cor2 >> 8) & 255) / 255.0F, (cor2 & 255) / 255.0F, 1);
+		}
 		m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.detalhes[Math.max(0, Math.min(2, be.vidro()))])), luz, overlay, 1, 1,
 				1, 1);
 		if (be.ferrugem() > 0) {

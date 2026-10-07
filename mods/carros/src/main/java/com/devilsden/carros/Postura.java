@@ -119,11 +119,11 @@ public final class Postura {
 	}
 
 	/** Aplica a pose (a guinada, a arfagem, o assento e a rolagem) no destino. */
-	public static void aplicar(TipoDeCarro t, float rumo, float inclinacao, float rolagem, int rodas, int amassado, Destino d) {
+	public static void aplicar(TipoDeCarro t, float rumo, float inclinacao, float rolagem, int rodas, int amassado, int extras, Destino d) {
 		d.girarY(180 - rumo);
 		// a frente do modelo fica em -Z: +inclinação levanta a frente (⛑ 06/10/2026, o sinal estava trocado)
 		d.girarX(inclinacao);
-		double[] a = assento(t, rolagem, rodas, amassado);
+		double[] a = assento(t, rolagem, rodas, amassado, extras);
 		d.mover(a[0], a[1], 0);
 		d.girarZ(-rolagem);
 	}
@@ -131,7 +131,7 @@ public final class Postura {
 	/** A pose do carro numa Matriz (para a colisão e as contas). */
 	public static Matriz matriz(Carro c) {
 		Matriz m = new Matriz();
-		aplicar(c.tipo(), c.rumo(), c.inclinacao(), c.rolagem(), c.rodas(), c.amassado(), m);
+		aplicar(c.tipo(), c.rumo(), c.inclinacao(), c.rolagem(), c.rodas(), c.amassado(), c.extras(), m);
 		return m;
 	}
 
@@ -140,14 +140,14 @@ public final class Postura {
 	 * encoste no chão e a sombra fique centrada. Com rolagem 0, 0 de lado e -b de altura (o carro sem pneus
 	 * desce até o aro, o sem rodas até a lataria); com 180, a altura toda (o teto no chão).
 	 */
-	public static double[] assento(TipoDeCarro t, float rolagem, int rodas, int amassado) {
+	public static double[] assento(TipoDeCarro t, float rolagem, int rodas, int amassado, int extras) {
 		double r = Math.toRadians(-rolagem);
 		double c = Math.cos(r);
 		double s = Math.sin(r);
 		double minX = Double.MAX_VALUE;
 		double maxX = -Double.MAX_VALUE;
 		double minY = Double.MAX_VALUE;
-		for (double[] p : t.secao(rodas, amassado)) {
+		for (double[] p : t.secao(rodas, amassado, extras)) {
 			double x = p[0] * c - p[1] * s;
 			double y = p[0] * s + p[1] * c;
 			minX = Math.min(minX, x);

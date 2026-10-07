@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
 
+import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.estrada.Desgaste;
@@ -57,28 +58,60 @@ public final class Frota {
 		return PALETA[0];
 	}
 	private static final Map<Long, List<Carro>> GUARDADAS = new ConcurrentHashMap<>();
+	private static final Map<Long, Cidade> CIDADES = new ConcurrentHashMap<>();
+
+	/** A cidade dona da rua: a semente (a pintura do ônibus, a farda da polícia) e se é uma metrópole. */
+	public record Cidade(long semente, boolean metropole) {
+	}
 
 	private Frota() {
 	}
 
 	/** Os carros do trecho, sorteados uma vez e guardados. */
-	public static List<Carro> daEstrada(Trecho t, Greide greide, Desgaste desgaste) {
+	public static List<Carro> daEstrada(Rodovias rodovias, Trecho t) {
 		if (GUARDADAS.size() > 8192) {
 			GUARDADAS.clear();
 		}
-		return GUARDADAS.computeIfAbsent(t.semente(), k -> sortear(t, greide, desgaste));
+		return GUARDADAS.computeIfAbsent(t.semente(), k -> sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t)));
 	}
 
 	/**
-	 * Os carros cujo meio fica no retângulo [x0, x1] × [z0, z1] (alargado de 5 blocos, o tamanho de um
-	 * carro). Da rodovia que termina numa metrópole, só os do pedaço de pé (Rodovias.faixaConstruida).
+	 * A cidade dona da rua (a vila ou a metrópole cuja planta tem a rua), achada uma vez e guardada; null na
+	 * rodovia. A planta guarda as próprias ruas: o mesmo Trecho.
+	 */
+	public static Cidade cidade(Rodovias rodovias, Trecho t) {
+		if (!t.rua()) {
+			return null;
+		}
+		if (CIDADES.size() > 8192) {
+			CIDADES.clear();
+		}
+		return CIDADES.computeIfAbsent(t.semente(), k -> {
+			int x = t.a().x();
+			int z = t.a().z();
+			for (Planta p : rodovias.plantasPerto(x, z, x, z)) {
+				if (p instanceof PlantaDaMetropole m && m.ruas().contains(t)) {
+					return new Cidade(m.metropole().semente(), true);
+				}
+				if (p instanceof PlantaDaVila v && v.ruas().contains(t)) {
+					return new Cidade(v.vila().semente(), false);
+				}
+			}
+			return new Cidade(t.semente(), false);
+		});
+	}
+
+	/**
+	 * Os carros cujo meio fica no retângulo [x0, x1] × [z0, z1] (alargado do alcance de um veículo, o ônibus
+	 * inclusive). Da rodovia que termina numa metrópole, só os do pedaço de pé (Rodovias.faixaConstruida).
 	 */
 	public static List<Carro> perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
 		List<Carro> perto = new ArrayList<>();
 		for (Trecho t : rodovias.trechosPerto(x0, z0, x1, z1)) {
 			double[] dePe = rodovias.faixaConstruida(t, x0, z0, x1, z1);
-			for (Carro c : daEstrada(t, rodovias.greide(), rodovias.desgaste())) {
-				if (c.x() < x0 - 5 || c.x() > x1 + 6 || c.z() < z0 - 5 || c.z() > z1 + 6) {
+			for (Carro c : daEstrada(rodovias, t)) {
+				int a = TipoDeCarro.ALCANCE;
+				if (c.x() < x0 - a || c.x() > x1 + a + 1 || c.z() < z0 - a || c.z() > z1 + a + 1) {
 					continue;
 				}
 				if (dePe != null) {
@@ -93,9 +126,19 @@ public final class Frota {
 		return perto;
 	}
 
+	/** Os carros do trecho sem a cidade (os testes: a rua de uma vila qualquer). */
 	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste) {
+		return sortear(t, greide, desgaste, t.rua() ? new Cidade(t.semente(), false) : null);
+	}
+
+	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade) {
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_0001L));
 		Via via = t.via();
+		Mistura.Lugar lugar = switch (via) {
+			case RODOVIA -> Mistura.Lugar.RODOVIA;
+			case AVENIDA -> Mistura.Lugar.AVENIDA;
+			case RUA -> cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+		};
 		double comprimento = t.comprimento();
 		double espaco = switch (via) {
 			case RODOVIA -> 150;
@@ -108,16 +151,19 @@ public final class Frota {
 		double s = margemA + r.nextDouble() * espaco * 0.6;
 		while (s < comprimento - margemB) {
 			if (via == Via.RODOVIA && r.nextDouble() < 0.1) {
-				s = fila(t, greide, desgaste, r, s, comprimento - margemB, carros);
+				s = fila(t, greide, desgaste, r, s, comprimento - margemB, carros, cidade);
 				s += espaco * (0.5 + r.nextDouble());
 				continue;
 			}
-			TipoDeCarro tipo = TipoDeCarro.sortear(r.nextDouble());
+			TipoDeCarro tipo = Mistura.sortear(lugar, r.nextDouble());
 			boolean batido = r.nextDouble() < 0.1;
 			int sentido = r.nextBoolean() ? 1 : -1;
 			double lado = switch (via) {
-				case RODOVIA -> r.nextDouble() < 0.25 ? sentido * 3.4 : sentido * (1.75 + (r.nextDouble() - 0.5) * 0.5);
-				case RUA -> r.nextDouble() < 0.15 ? sentido * 0.6 : sentido * 1.55;
+				// meio no acostamento ou na faixa; na rua, junto ao meio-fio ou no meio: o veículo largo (o ônibus, o
+				// caminhão) mais para dentro, sem passar do acostamento nem subir na calçada
+				case RODOVIA -> r.nextDouble() < 0.25 ? sentido * Math.min(3.4, via.borda - tipo.largura / 32.0 - 0.1)
+						: sentido * (1.75 + (r.nextDouble() - 0.5) * 0.5);
+				case RUA -> r.nextDouble() < 0.15 ? sentido * 0.6 : sentido * Math.min(1.55, via.meiaPista - tipo.largura / 32.0 + 0.05);
 				// a faixa de dentro ou a de fora; o veículo largo não passa do canteiro nem do meio-fio
 				case AVENIDA -> sentido * (r.nextBoolean() ? Math.max(2.6, Estrada.CANTEIRO + tipo.largura / 32.0 + 0.1)
 						: Math.min(4.4, via.meiaPista - tipo.largura / 32.0 - 0.1));
@@ -128,11 +174,13 @@ public final class Frota {
 				// ficava com o meio em cima do canteiro)
 				lado = via == Via.AVENIDA ? Math.signum(u) * (2.1 + Math.abs(u) * 2.4) : u * (via.meiaPista - 1);
 			}
-			Carro c = carro(t, greide, desgaste, r, tipo, s, lado, sentido, batido, 0);
+			Carro c = carro(t, greide, desgaste, r, tipo, s, lado, sentido, batido, 0, lugar, cidade);
 			if (c != null) {
 				carros.add(c);
 			}
-			s += Math.max(tipo.comprimento / 16.0 + 2, espaco * (0.3 + 1.4 * r.nextDouble()));
+			// a moto e a bicicleta ocupam meia vaga: o número de carros de quatro rodas não cai
+			boolean duas = tipo.categoria.duasRodas();
+			s += Math.max(tipo.comprimento / 16.0 + (duas ? 1 : 2), espaco * (duas ? 0.15 + 0.7 * r.nextDouble() : 0.3 + 1.4 * r.nextDouble()));
 		}
 		return carros;
 	}
@@ -144,7 +192,8 @@ public final class Frota {
 	 * par de antes bateu: o engavetamento): a frente do de trás amassa a traseira do da frente, e os dois ficam
 	 * encostados (Amassado.engavetamento).
 	 */
-	private static double fila(Trecho t, Greide greide, Desgaste desgaste, SplittableRandom r, double s, double ate, List<Carro> carros) {
+	private static double fila(Trecho t, Greide greide, Desgaste desgaste, SplittableRandom r, double s, double ate, List<Carro> carros,
+			Cidade cidade) {
 		int n = 3 + r.nextInt(6);
 		int sentido = r.nextBoolean() ? 1 : -1;
 		double fim = s;
@@ -152,16 +201,16 @@ public final class Frota {
 		int iAnterior = -1;
 		boolean bateuAntes = false;
 		for (int k = 0; k < n; k++) {
-			TipoDeCarro tipo = TipoDeCarro.sortear(r.nextDouble());
+			TipoDeCarro tipo = Mistura.sortear(Mistura.Lugar.FILA, r.nextDouble());
 			double si = fim + tipo.comprimento / 32.0;
 			if (si >= ate) {
 				break;
 			}
 			double lado = sentido * (1.75 + (r.nextDouble() - 0.5) * 0.4);
-			Sorteio so = sorteio(r, chanceDeVirar(Via.RODOVIA, false, n), false);
+			Sorteio so = sorteio(r, chanceDeVirar(Via.RODOVIA, false, n) * fatorDeVirar(tipo), false);
 			double folga = 1.2 + r.nextDouble() * 2.5;
 			int[] batida = null;
-			if (anterior != null && anterior.deRodas() && !so.virou()) {
+			if (anterior != null && anterior.deRodas() && !so.virou() && !tipo.categoria.duasRodas() && !anterior.tipo().categoria.duasRodas()) {
 				SplittableRandom rb = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_0006L ^ Double.doubleToLongBits(s) ^ (k * 0x9E37_79B9L)));
 				if (rb.nextDouble() < (bateuAntes ? 0.35 : 0.08)) {
 					// com o sentido +1, o anterior (a estação menor) está atrás: a frente dele bate na traseira deste
@@ -170,13 +219,13 @@ public final class Frota {
 			}
 			Carro c;
 			if (batida == null) {
-				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, 0);
+				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, 0);
 			} else {
 				int frente = Amassado.com(0, Amassado.Zona.FRENTE, batida[0]) | Amassado.ENCOSTADO;
 				int traseira = Amassado.com(0, Amassado.Zona.TRASEIRA, batida[1]) | Amassado.ENCOSTADO;
-				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, sentido > 0 ? traseira : frente);
+				c = carroCom(t, greide, desgaste, so, tipo, si, lado, sentido, false, n, Mistura.Lugar.FILA, cidade, sentido > 0 ? traseira : frente);
 				if (c != null) {
-					Carro a = anterior.comAmassado(anterior.amassado() | (sentido > 0 ? frente : traseira));
+					Carro a = anterior.comAmassado(juntar(anterior.amassado(), sentido > 0 ? frente : traseira));
 					a = assentar(Amassado.coerente(a, new SplittableRandom(Povoados.mistura(a.semente() ^ 0xA3A5_5AD1L))), t, greide, false);
 					carros.set(iAnterior, a);
 					c = encostar(c, a, t, greide);
@@ -212,7 +261,7 @@ public final class Frota {
 		Postura.Matriz m = Postura.matriz(c);
 		double menor = Double.MAX_VALUE;
 		double maior = -Double.MAX_VALUE;
-		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado())) {
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
 			for (int i = 0; i < 8; i++) {
 				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
 				double p = (c.x() + w[0]) * dir[0] + (c.z() + w[2]) * dir[1];
@@ -251,6 +300,28 @@ public final class Frota {
 			return new Carro(tipo, x, z, chao, rumo, inclinacao, rolagem, apoio, this.cor, this.cor2, this.ferrugem, this.vidro, this.rodas,
 					this.portaAberta, this.portaFaltando, amassado, this.extras, fila, this.semente);
 		}
+
+		/**
+		 * O sorteio ajustado ao tipo: a pintura (Pinturas, num sorteio à parte), as portas que ele não tem (a moto
+		 * só abre o banco; a bicicleta, nada), as rodas da moto (o aro, nunca sem roda) e da bicicleta (sempre).
+		 */
+		Sorteio doTipo(TipoDeCarro t, Mistura.Lugar lugar, Cidade cidade, long semDono) {
+			SplittableRandom qp = new SplittableRandom(Povoados.mistura(this.semente ^ 0x7147_0001L));
+			Pinturas.Pintura p = Pinturas.de(t, lugar, cidade != null ? cidade.semente() : semDono, cidade != null && cidade.metropole(), qp);
+			int aberta = this.portaAberta >= 0 && (t.portas >> this.portaAberta & 1) != 0 ? this.portaAberta : -1;
+			// o banco da moto aberto atravessaria o baú
+			if (aberta == 2 && (p.extras() & t.bit("bau")) != 0) {
+				aberta = -1;
+			}
+			int faltando = this.portaFaltando >= 0 && (t.portas >> this.portaFaltando & 1) != 0 ? this.portaFaltando : -1;
+			int r = t.categoria == TipoDeCarro.Categoria.BICICLETA ? 0 : t.categoria == TipoDeCarro.Categoria.MOTO ? Math.min(1, this.rodas) : this.rodas;
+			return new Sorteio(p.cor(), p.cor2(), this.ferrugem, this.vidro, r, aberta, faltando, p.extras(), this.virou, this.giro, this.semente);
+		}
+	}
+
+	/** O veículo comprido (o ônibus, o caminhão) vira menos: o centro de massa baixo e o peso. */
+	static double fatorDeVirar(TipoDeCarro t) {
+		return t.comprido() ? 0.4 : 1;
 	}
 
 	/** O estado de um carro: a cor, a ferrugem (sempre alguma), os vidros, as rodas, as portas e se virou. */
@@ -290,10 +361,10 @@ public final class Frota {
 
 	/** Um carro na estação s, a lado blocos do meio (do lado da normal), virado para sentido; null se ali não serve. */
 	private static Carro carro(Trecho t, Greide greide, Desgaste desgaste, SplittableRandom r, TipoDeCarro tipo, double s, double lado, int sentido,
-			boolean batido, int fila) {
+			boolean batido, int fila, Mistura.Lugar lugar, Cidade cidade) {
 		// todos os sorteios antes de conferir o lugar: a sequência não muda se este carro sair
-		Sorteio sorteio = sorteio(r, chanceDeVirar(t.via(), batido, fila), batido);
-		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, batido, fila, 0);
+		Sorteio sorteio = sorteio(r, chanceDeVirar(t.via(), batido, fila) * fatorDeVirar(tipo), batido);
+		return carroCom(t, greide, desgaste, sorteio, tipo, s, lado, sentido, batido, fila, lugar, cidade, 0);
 	}
 
 	/**
@@ -302,8 +373,13 @@ public final class Frota {
 	 * o da batida da fila, por cima), as coerências (a porta emperrada, o vidro) e o assento no chão.
 	 */
 	private static Carro carroCom(Trecho t, Greide greide, Desgaste desgaste, Sorteio sorteio, TipoDeCarro tipo, double s, double lado, int sentido,
-			boolean batido, int fila, int amassadoDado) {
+			boolean batido, int fila, Mistura.Lugar lugar, Cidade cidade, int amassadoDado) {
+		sorteio = sorteio.doTipo(tipo, lugar, cidade, t.semente());
 		double giro = sorteio.giro();
+		if (batido && tipo.comprido()) {
+			// o comprido batido gira pouco (atravessado numa rua, o ônibus entraria nas casas): ±25 graus, ±35 na rodovia
+			giro = ((((giro % 360) + 360) % 360) / 180 - 1) * (t.via() == Via.RODOVIA ? 35 : 25);
+		}
 		if (desgaste.destruido(t, s)) {
 			return null;
 		}
@@ -327,7 +403,7 @@ public final class Frota {
 				// direita do carro se ele anda no sentido do lado dela, e girar o rumo para mais vira para a direita
 				situacao = Amassado.Situacao.BEIRA;
 				direita = ladoDaBeira == sentido;
-				double alfa = 20 + 40 * (((giro % 360) + 360) % 360) / 360;
+				double alfa = 20 + (tipo.comprido() ? 15 : 40) * Math.abs(giro % 360) / 360;
 				giro = direita ? alfa : -alfa;
 			} else {
 				double rel = ((giro % 360) + 360) % 360;
@@ -346,6 +422,11 @@ public final class Frota {
 		boolean direitaParaFora = -Math.cos(Math.toRadians(rumo)) * -dir[1] * fora - Math.sin(Math.toRadians(rumo)) * dir[0] * fora > 0;
 		// a pose (de rodas, capotado, de lado, na diagonal), num sorteio à parte: o principal não muda
 		Pose pose = pose(t, greide, desgaste, tipo, s, lado, direitaParaFora, sorteio);
+		// de teto para baixo, os acessórios do teto (o giroflex, o ar) foram arrancados
+		if (Math.abs(pose.rolagem) >= 105 && tipo.extrasDoTeto != 0) {
+			sorteio = new Sorteio(sorteio.cor(), sorteio.cor2(), sorteio.ferrugem(), sorteio.vidro(), sorteio.rodas(), sorteio.portaAberta(),
+					sorteio.portaFaltando(), sorteio.extras() & ~tipo.extrasDoTeto, sorteio.virou(), sorteio.giro(), sorteio.semente());
+		}
 		// a normal é (-dirZ, dirX); do lado positivo dela, anda-se no sentido da estrada (pela direita)
 		double x = p[0] - dir[1] * pose.lado;
 		double z = p[1] + dir[0] * pose.lado;
@@ -401,6 +482,10 @@ public final class Frota {
 		double uLado = rp.nextDouble();
 		double uAngulo = rp.nextDouble();
 		rp.nextDouble();
+		if (tipo.categoria.duasRodas()) {
+			float[] p = duasRodas(tipo, uJeito, uLado, uAngulo);
+			return new Pose(p[0], Postura.Apoio.values()[(int) p[1]], lado);
+		}
 		if (!sorteio.virou()) {
 			return new Pose(0, Postura.Apoio.CHAO, lado);
 		}
@@ -424,6 +509,24 @@ public final class Frota {
 			}
 		}
 		return new Pose((float) (lado1 * (90 + (uAngulo - 0.5) * 8)), Postura.Apoio.CHAO, lado);
+	}
+
+	/**
+	 * A pose da moto e da bicicleta, que ninguém segura em pé (as chances são proposta do agente): a moto no descanso
+	 * em 60%, deitada em 40% (60% para a esquerda); a bicicleta, sem descanso, sempre deitada. Os ângulos são os que
+	 * o modelo mede parado sozinho (lab/veiculos/_duas_rodas.assentos): a moto no descanso -12 graus (o pneu e o pé
+	 * do descanso no chão), deitada -88 (a manopla e o descanso) ou +85 (a manopla e o silencioso); a bicicleta -87
+	 * ou +88 (a manopla e o pedal). {a rolagem, o apoio (o ordinal)}.
+	 */
+	static float[] duasRodas(TipoDeCarro tipo, double uJeito, double uLado, double uAngulo) {
+		boolean moto = tipo.categoria == TipoDeCarro.Categoria.MOTO;
+		float folga = (float) ((uAngulo - 0.5) * 1.5);
+		if (moto && uJeito < 0.60) {
+			return new float[] {-12 + folga, Postura.Apoio.DESCANSO.ordinal()};
+		}
+		boolean esquerda = uLado < 0.6;
+		float rolagem = moto ? (esquerda ? -88 : 85) : (esquerda ? -87 : 88);
+		return new float[] {rolagem + folga, Postura.Apoio.CHAO.ordinal()};
 	}
 
 	/**
@@ -462,7 +565,7 @@ public final class Frota {
 	 */
 	static Carro assentar(Carro c, Trecho t, Greide greide, boolean barranco) {
 		Postura.Matriz m = Postura.matriz(c);
-		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado());
+		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
 		double[] d = m.direcaoNoModelo(0, 1, 0);
 		double minX = Double.MAX_VALUE;
 		double maxX = -Double.MAX_VALUE;
