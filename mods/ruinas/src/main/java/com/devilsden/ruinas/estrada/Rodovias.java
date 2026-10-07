@@ -309,7 +309,12 @@ public final class Rodovias {
 			return guardada.orElse(null);
 		}
 		Terminais.Terminal t = this.ferrovias.terminal(m);
-		PlantaDoTerminal p = t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide);
+		PlantaDoTerminal p = null;
+		if (t != null) {
+			// o nó E da cidade (a ponta da avenida da cruz): a altura dele decide se a rua da cidade chega, e com ela a frente
+			int[] e = t.pontaDaCruz();
+			p = PlantaDoTerminal.de(t, this.povoados, this.greide, this.plantaDaMetropole(m).esquina(e[0], e[1]));
+		}
 		Optional<PlantaDoTerminal> antes = this.terminais.putIfAbsent(m.semente(), Optional.ofNullable(p));
 		return antes != null ? antes.orElse(null) : p;
 	}
@@ -328,8 +333,7 @@ public final class Rodovias {
 		if (t != null && t.noJ() != null) {
 			int[] e = t.terminal().pontaDaCruz();
 			Povoado noE = this.plantaDaMetropole(m).esquina(e[0], e[1]);
-			double subida = (Ferrovias.PORTA + Terminais.RUA_DA_TESTA) * Greide.INCLINACAO_MAXIMA;
-			if (noE != null && Math.abs(this.greide.alturaDoNo(noE) - this.greide.alturaDoNo(t.noJ())) <= subida) {
+			if (noE != null && Math.abs(this.greide.alturaDoNo(noE) - this.greide.alturaDoNo(t.noJ())) <= PlantaDoTerminal.SUBIDA_DA_RUA_DA_CIDADE) {
 				acesso = Povoados.rua(noE, t.noJ());
 			}
 		}

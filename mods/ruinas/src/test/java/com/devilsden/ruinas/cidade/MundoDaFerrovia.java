@@ -6,6 +6,7 @@ import java.util.function.IntBinaryOperator;
 
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho;
+import com.devilsden.ruinas.estrada.RelevoDeMentira;
 import com.devilsden.ruinas.povoado.Estacoes;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -29,6 +30,7 @@ final class MundoDaFerrovia {
 	final Ferrovias ferrovias;
 	final Greide greide;
 	final PerfilDoTrilho perfil;
+	private final java.util.Map<Long, PlantaDaMetropole> cidades = new java.util.HashMap<>();
 
 	MundoDaFerrovia(long sal) {
 		this(sal, MundoDaFerrovia::chao);
@@ -71,6 +73,15 @@ final class MundoDaFerrovia {
 		return chao(x, z) + (int) Math.round(40 * Math.sin(x / 400.0 + 1.3));
 	}
 
+	/**
+	 * O chão de RELEVO (07/10/2026, a terraplenagem do terminal): as oitavas, a rugosidade e os picos do RelevoDeMentira,
+	 * calibrados pelo desvio do chão cru nos aeroportos do jogo e pelos terminais do jogo com a regra antiga. É o chão das medidas
+	 * do terminal (o PlantaDoTerminalTest); o ondulado (chao) enganava: quase todo lote cabia no chão cru.
+	 */
+	static int relevo(int x, int z) {
+		return RelevoDeMentira.chao(x, z);
+	}
+
 	/** As metrópoles dos quadrados de 0 a 'celulas' − 1. */
 	List<Povoado> metropoles(int celulas) {
 		List<Povoado> saida = new ArrayList<>();
@@ -99,10 +110,27 @@ final class MundoDaFerrovia {
 		return saida;
 	}
 
-	/** A planta do terminal de m (como o Rodovias.plantaDoTerminal), ou null. */
+	/** A planta do terminal de m (como o Rodovias.plantaDoTerminal, com o nó E da planta da cidade), ou null. */
 	PlantaDoTerminal terminal(Povoado m) {
+		return this.terminal(m, PlantaDoTerminal.Regra.TERRAPLENAGEM);
+	}
+
+	/** A planta do terminal de m com a regra dada (a CHAO_CRU é a de antes da terraplenagem), ou null. */
+	PlantaDoTerminal terminal(Povoado m, PlantaDoTerminal.Regra regra) {
 		Terminais.Terminal t = this.ferrovias.terminal(m);
-		return t == null ? null : PlantaDoTerminal.de(t, this.povoados, this.greide);
+		if (t == null) {
+			return null;
+		}
+		int[] e = t.pontaDaCruz();
+		return PlantaDoTerminal.de(t, this.povoados, this.greide, this.cidade(m).esquina(e[0], e[1]), regra);
+	}
+
+	/** A planta da metrópole (como o Rodovias.plantaDaMetropole, sem o acesso do aeroporto: aqui não há aeroporto), guardada. */
+	PlantaDaMetropole cidade(Povoado m) {
+		return this.cidades.computeIfAbsent(m.semente(), chave -> {
+			int r = m.raio() + 32;
+			return PlantaDaMetropole.de(m, this.povoados, this.greide, this.povoados.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0), PESOS);
+		});
 	}
 
 	/** A planta da vila (como o Rodovias.planta). */

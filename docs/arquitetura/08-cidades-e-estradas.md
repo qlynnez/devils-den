@@ -120,7 +120,13 @@ asfalto ali:
   o mastro da cancela (a cancela, o sinal e a cruz) conta no `daEstrada`: o chão e o corte não o tratam como chão.
   Desde o M4A1d (07/10/2026, [[12-os-aeroportos]]): o chão do aeroporto logo depois da Terraplenagem (o chão em H, o
   pavimento, as pinturas, as dunas e as crateras) e a mobília dele (a cerca, os mastros, as luzes, as birutas, os
-  equipamentos) depois dos postes e antes da Construcao.
+  equipamentos) depois dos postes e antes da Construcao. Desde a terraplenagem do terminal de carga (07/10/2026,
+  [[10-a-ferrovia]]): o chão do terminal logo depois do chão do aeroporto (ChaoDoTerminal: o núcleo em H − 1, onde ficam os
+  lotes e as ruas do terminal, e o talude de 45° de volta ao chão cru), antes das ruas; para isso as colunas das rodovias
+  (a conta pura) saem antes de qualquer bloco. O talude do terminal nunca entra na faixa de uma rua de fora (no talude dela,
+  vem antes e a rampa da Estrada se assenta em cima) nem no miolo da cidade (até raio + 8), e morre nas duas (a revisão de
+  07/10/2026): perto do miolo, encontra o chão que fica; perto de uma rua de fora, fica no cone de 45° do asfalto dela e nunca
+  acorda a rampa num pedaço e a deixa dormindo no vizinho, onde a Estrada faz a ponte (o chão a mais de VAO_DA_PONTE + 1 abaixo).
 
 ### O asfalto de cada bioma (Piso, tags piso_*)
 | bioma | asfalto | acostamento e talude | aterro | coberto por |
@@ -323,7 +329,11 @@ maior (conta pura, feita uma vez por metrópole e guardada):
   para um bloco acima do asfalto combinado das quatro linhas da grade em volta (a altura de cada uma
   no ponto dela mais perto, com peso 1/d²), a altura do quintal dos lotes; corta o morro ou aterra o
   buraco, e o topo fica com o bloco que já era o do chão ali. Em cima da rua, é a altura dela. Da
-  borda do círculo menos 24 blocos até 16 além dela, volta aos poucos ao chão natural.
+  borda do círculo menos 24 blocos até 16 além dela, volta aos poucos ao chão natural. Desde 07/10/2026, na metrópole com
+  terminal de carga, o talude do terminal ([[10-a-ferrovia]], "A terraplenagem do terminal") pode chegar até raio + 8: ali ele
+  vem depois e lê este chão como o natural (a cidade, até raio + 8, nunca muda), e chega no círculo raio + 8 no chão de lá (a
+  divisa do miolo). A planta do terminal lê a esquina da ponta da avenida da cruz (o nó E) desta planta: sem a rua da cidade até
+  o terminal (a subida de E a J não cabe), o terminal fica sem a frente.
 - **A praça do centro**, de 33 por 33, sobre o cruzamento das avenidas.
 - **Os quarteirões inteiros** (6 + raio/60): perto da praça, as TORRES maiores (16 a 28 andares, no
   meio de uma praça seca com canteiros de árvore morta); depois, numa lista em ordem, cada um com a

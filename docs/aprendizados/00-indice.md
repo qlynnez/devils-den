@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **24 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **26 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -40,6 +40,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-modelo-invertido-inverte-a-rotacao]] | no modelo de entidade (X e Y invertidos, como os mobs), a rotação das partes também inverte, e o cubo girado vira uma sub-parte: faça a conta da ponta e confira a peça aberta numa foto | ÚTIL | jogo |
 | [[a-convencao-do-sinal-mora-num-lugar-so]] | cada pose tem uma convenção de sinal num lugar só (a Postura); a fórmula de fora é convertida para ela e conferida pelos cantos num caso torto, não pelo caso fácil | FORTE | jogo |
 | [[duas-faces-no-mesmo-plano-piscam]] | duas faces pintadas de peças diferentes no mesmo plano piscam no jogo (a prévia não mostra): a peça encostada fica a 0,3 px ou a face escondida é "nada", sem mudar o tamanho dela | FORTE | jogo |
+| [[o-chao-de-mentira-se-calibra-pelo-jogo]] | regra que depende do relevo, medida num chão de mentira suave, mede o chão: calibre o chão de teste por uma contagem do jogo e deixe um teste que falhe se ele ficar suave | FORTE | jogo |
+| [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] | a terraplenagem nova morre em toda divisa que pula e nunca acorda pela metade a regra de limiar da obra vizinha (o pontilhão do trilho, a ponte da rua); o degrau da divisa se mede com e sem ela | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -74,6 +76,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "a porta (a tampa, o braço) gira para o lado errado" / "a parte aberta sumiu dentro do modelo" / "vamos animar o porta-malas" / "girei um cubo no Blockbench" | [[o-modelo-invertido-inverte-a-rotacao]] |
 | "a fórmula do desenho diz +, o código diz -" / "o carro ficou com uma roda no ar" / "vamos inclinar (girar) mais uma coisa" | [[a-convencao-do-sinal-mora-num-lugar-so]] |
 | "a peça pisca (fica pontilhada) no jogo" / "na prévia está certo" / "vou encostar esta peça na parede (no piso)" | [[duas-faces-no-mesmo-plano-piscam]] |
+| "no teste dava certo e no jogo não" / "o lote cabe no terreno?" / "vamos medir a regra num mundo de mentira" | [[o-chao-de-mentira-se-calibra-pelo-jogo]] |
+| "vamos aplainar o chão em volta de X" / "o talude encosta na rua (no trilho, na cidade)" / "sobrou um paredão na borda da obra" | [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

@@ -600,31 +600,34 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### Na conta (ComposicoesTest, 07/10/2026, M4A1b parte 2: os trens e o maquinário no mundo)
 Em 5 mundos de 98 × 98 km (os sais do PlantaDoTerminalTest; o Rodovias de verdade, com os vulcões, num chão ondulado de
-mentira; o último com valas de 5 de fundo a cada 640 blocos, para os aterros), 11 testes (os números depois da revisão de
-07/10/2026, que pôs as pilhas do pátio de carga atrás das vagas de caminhão):
-- **as contagens:** 145 lugares, 633 galpões, **128 trens (0,202 por galpão) e 80 máquinas soltas, exatamente as da planta de
-  cada lugar**; 1.405 veículos (~2,9 por 100 km², uns cem vezes menos que os carros só das rodovias);
-- **as cenas:** parado 33, vagões soltos 7, descarrilado na garganta 38, sanfona 30, na linha 20 (**68 de 128 descarrilados,
-  53%**); empilhadeira 42, reach stacker 19, auto de linha 19. De 2 a 14 veículos de trilho por trem (a maior parte de 4 a 11); 25
-  trocas de cena (a cabeça da sanfona que não coube, 10; a sanfona sem lugar, 1; a garganta, 2) e 18 composições encurtadas;
-- **os tipos:** locomotiva 139, fechado 251, tanque 172, gôndola 221, plataforma 225, contêiner de 20 pés 191 e de 40 pés 74,
-  truque solto 52;
-- **as rodas:** 1.574 pivôs de truque nos trilhos, todos no topo do trilho que a construção põe (o PlanoDaFerrovia, o dono da
+mentira; o último com valas de 5 de fundo a cada 640 blocos, para os aterros; os pesos dos estilos direto, desde a revisão da
+terraplenagem de 07/10/2026: a planta do terminal lê o nó E da planta da metrópole, e esta lê os estilos; as contagens não
+mudaram), 11 testes (os números depois da terraplenagem do
+terminal, 07/10/2026: a fila de galpões só para nos limites de verdade, e o chão ondulado destes testes ganhou 62 galpões; antes,
+633 galpões, 128 trens e 80 máquinas soltas):
+- **as contagens:** 145 lugares, 695 galpões, **138 trens (0,199 por galpão) e 88 máquinas soltas, exatamente as da planta de
+  cada lugar**; 1.508 veículos (~3,1 por 100 km², uns cem vezes menos que os carros só das rodovias);
+- **as cenas:** parado 36, vagões soltos 9, descarrilado na garganta 41, sanfona 31, na linha 21 (**72 de 138 descarrilados,
+  52%**); empilhadeira 45, reach stacker 21, auto de linha 22. De 2 a 14 veículos de trilho por trem (a maior parte de 4 a 11); 26
+  trocas de cena (a cabeça da sanfona que não coube, 11; a sanfona sem lugar, 1; a garganta, 3) e 19 composições encurtadas;
+- **os tipos:** locomotiva 149, fechado 262, tanque 187, gôndola 250, plataforma 240, contêiner de 20 pés 202 e de 40 pés 75,
+  truque solto 55;
+- **as rodas:** 1.718 pivôs de truque nos trilhos, todos no topo do trilho que a construção põe (o PlanoDaFerrovia, o dono da
   coluna): a maior diferença, 0,00 px; o maior afastamento do eixo, 0,003; todos em cima de trilho inteiro;
 - **o giro na curva** (uma linha que vira para a direita, com o meio no vértice da corda de 1/4): o truque da frente +7,0 graus, o
   de trás −7,0 (ao contrário na volta); a roda do eixo da frente a 0,006 do eixo da via (sem o giro, 0,235);
-- **nada encosta:** 7.010 pares de veículos do mesmo lugar, nenhum a menos de 0, nenhum nos lotes (menos as máquinas), e os 2.702
+- **nada encosta:** 7.593 pares de veículos do mesmo lugar, nenhum a menos de 0, nenhum nos lotes (menos as máquinas), e os 2.946
   carros das docas fora de todos e das pilhas de contêineres;
 - **os carros das docas** (2.000 lotes sorteados, o armazém e o pátio de carga, nas quatro frentes): 69% de caminhões nos dois, 122
   pátios de carga com as vagas e as pilhas, nenhum veículo dentro de uma pilha;
-- **a sanfona:** 30, com 161 veículos fora do trilho (48 de lado, 6 tombados ou capotados no pé do aterro) e 52 truques soltos; o
-  canto mais longe a 14,6 do eixo; os 727 veículos da linha só no leito, fora das pontes, dos túneis e das zonas de passagem (20 além
-  de cada uma); nenhuma das 208.779 colunas deles numa rodovia ou numa rua do terminal;
-- **o bloco do meio:** os 1.405 com uma célula da coluna do meio acima do trilho e do cais (1.231 em cima da coroa de um trilho);
-- **os contêineres:** 254 em cima das plataformas, com o fundo no piso delas (a menos de 1 px) e dentro delas;
+- **a sanfona:** 31, com 165 veículos fora do trilho (50 de lado, 6 tombados ou capotados no pé do aterro) e 55 truques soltos; o
+  canto mais longe a 14,6 do eixo; os 751 veículos da linha só no leito, fora das pontes, dos túneis e das zonas de passagem (20 além
+  de cada uma); nenhuma das 224.144 colunas deles numa rodovia ou numa rua do terminal;
+- **o bloco do meio:** os 1.508 com uma célula da coluna do meio acima do trilho e do cais (1.323 em cima da coroa de um trilho);
+- **os contêineres:** 265 em cima das plataformas, com o fundo no piso delas (a menos de 1 px) e dentro delas;
 - **a ordem dos chunks:** 208 chunks embaralhados num mundo novo dão os mesmos 291 veículos;
 - **o custo de um lugar** (depois da planta do terminal e do perfil das linhas, que o chunk já paga): 48 medidas do chão cru (a
-  maior, 196: no jogo, ~0,1 s) e 1,7 ms de conta, uma vez.
+  maior, 196: no jogo, ~0,1 s) e de 1,7 a 3,1 ms de conta, uma vez.
 Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` num mundo novo (os "postos" de cada lugar) e das fotos
 (`/dd ferrovia ir` com os tipos dos trens, [[05-ferramentas-de-teste]]).
 

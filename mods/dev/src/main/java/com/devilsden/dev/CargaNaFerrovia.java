@@ -38,7 +38,10 @@ import net.minecraft.server.level.ServerPlayer;
  *                                              a cota, os trens e os maquinários (a regra do dono), o pórtico, os lotes por tipo,
  *                                              as pilhas, as docas, as ruas e a rua da cidade, e o que o mod Carros pôs
  *                                              ("postos": os trens e as máquinas por cena, os veículos, se conferem com a
- *                                              planta); para cada estação, o tipo, as plataformas e a rua; e os totais
+ *                                              planta); desde a terraplenagem (07/10/2026), por que cada fila parou
+ *                                              ("fins_das_filas": cota, reta, desnivel, nao_aberto), o nível do núcleo e as
+ *                                              medidas do chão cru da planta; para cada estação, o tipo, as plataformas e a
+ *                                              rua; e os totais (com os terminais sem galpão e os fins das filas)
  * </pre>
  * A VISTA dos lugares do terminal é em volta do rumo da frente do lote (o armazém olha para a rua de carga; a estação, para a
  * vila): ao_longo (de trás da frente), contra, lado, outro_lado, diagonal e cima.
@@ -188,6 +191,9 @@ final class CargaNaFerrovia {
 		int veiculos = 0;
 		boolean conferem = true;
 		Map<String, Integer> cenas = new TreeMap<>();
+		Map<String, Integer> finsDasFilas = new TreeMap<>();
+		int semGalpao = 0;
+		int semFrente = 0;
 		for (PlantaDoTerminal t : rodovias.terminaisPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Map<String, Object> lugar = new LinkedHashMap<>();
 			lugar.put("metropole", List.of(t.terminal().metropole().x(), t.terminal().metropole().z()));
@@ -209,6 +215,26 @@ final class CargaNaFerrovia {
 			lugar.put("ruas", t.ruas().size());
 			lugar.put("rua_da_cidade", rodovias.acessoDoTerminal(t.terminal().metropole()) != null);
 			lugar.put("altura", t.piso());
+			// a terraplenagem (07/10/2026): por que cada fila parou, o nível do núcleo e quantas medidas do chão cru a planta fez
+			List<String> fins = new ArrayList<>();
+			for (int i = 0; i < t.terminal().lados().size(); i++) {
+				String fim = t.fim(i).name().toLowerCase(Locale.ROOT);
+				fins.add(fim);
+				finsDasFilas.merge(fim, 1, Integer::sum);
+			}
+			lugar.put("fins_das_filas", fins);
+			// a revisão de 07/10/2026: a frente (a testa e a rua J→K) só com a rua da cidade e fora do pontilhão; sem ela, as filas
+			// recuam (o s do primeiro lote de cada lado; null se nenhum)
+			lugar.put("frente", t.frente());
+			List<Integer> inicios = new ArrayList<>();
+			for (int i = 0; i < t.terminal().lados().size(); i++) {
+				inicios.add(t.inicio(i) == Integer.MIN_VALUE ? null : t.inicio(i));
+			}
+			lugar.put("inicios_das_filas", inicios);
+			semFrente += t.frente() ? 0 : 1;
+			lugar.put("nivel_da_terraplenagem", t.nivel());
+			lugar.put("medidas_do_chao", t.medidasDoChao());
+			semGalpao += t.galpoes() == 0 ? 1 : 0;
 			// o que o mod Carros pôs no lugar (M4A1b, parte 2): os trens e as máquinas, por cena (TrensNaFerrovia)
 			TrensNaFerrovia.Contagem postos = TrensNaFerrovia.contagem(rodovias, t);
 			lugar.put("postos", postos.json());
@@ -242,6 +268,9 @@ final class CargaNaFerrovia {
 		json.put("raio", raio);
 		Map<String, Object> totais = new LinkedHashMap<>();
 		totais.put("terminais", lugares.size());
+		totais.put("terminais_sem_galpao", semGalpao);
+		totais.put("terminais_sem_frente", semFrente);
+		totais.put("fins_das_filas", finsDasFilas);
 		totais.put("galpoes", g);
 		totais.put("trens", trens);
 		totais.put("maquinarios", maquinas);

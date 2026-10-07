@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.TreeMap;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -47,6 +48,10 @@ import com.devilsden.ruinas.povoado.Terminais.Terminal;
  * contínua com o cais no trilho, as ruas ligadas e com as alturas fixadas na planta, a proporção por lugar, a ordem dos chunks,
  * as pilhas e as docas nos lotes, a variedade, o pórtico contado, os desenhos sem peça solta, as reservas e os canais. Os
  * números medidos (impressos como [medida]) ficam em docs/arquitetura/10-a-ferrovia.md.
+ *
+ * Desde 07/10/2026 (a terraplenagem do terminal), os mundos têm o CHÃO DE RELEVO (MundoDaFerrovia.relevo, o RelevoDeMentira):
+ * no chão ondulado de antes (±3) quase todo lote cabia no chão cru (4,67 galpões por terminal, 2 de 145 sem galpão), e no jogo a
+ * mesma regra deu 1,0 e 12 de 19. O oChaoDeRelevoEDoJogo confere a calibração (o desvio dos aeroportos e a regra antiga).
  */
 class PlantaDoTerminalTest {
 	private static final long[] SAIS = {11, 22, 33, 44, 55};
@@ -58,7 +63,7 @@ class PlantaDoTerminalTest {
 	@BeforeAll
 	static void medir() {
 		for (long sal : SAIS) {
-			MundoDaFerrovia w = new MundoDaFerrovia(sal);
+			MundoDaFerrovia w = new MundoDaFerrovia(sal, MundoDaFerrovia::relevo);
 			List<PlantaDoTerminal> plantas = new ArrayList<>();
 			for (Povoado m : w.metropoles(CELULAS)) {
 				PlantaDoTerminal p = w.terminal(m);
@@ -69,6 +74,13 @@ class PlantaDoTerminalTest {
 			MUNDOS.add(w);
 			PLANTAS.add(plantas);
 		}
+	}
+
+	/** Os mundos de relevo ocupam bastante memória: soltos no fim, para as classes de teste seguintes (a mesma JVM). */
+	@AfterAll
+	static void soltar() {
+		MUNDOS.clear();
+		PLANTAS.clear();
 	}
 
 	private static List<PlantaDoTerminal> todas() {
@@ -103,6 +115,17 @@ class PlantaDoTerminalTest {
 		int lotes = 0;
 		int testas = 0;
 		int escritorios = 0;
+		int vazios = 0;
+		int semFrente = 0;
+		int semFrenteComGalpao = 0;
+		int cotas = 0;
+		Map<PlantaDoTerminal.Fim, Integer> fins = new TreeMap<>();
+		Map<PlantaDoTerminal.Fim, Integer> finsDosVazios = new TreeMap<>();
+		// os terminais que ficaram abaixo da cota: pelo desnível (algum lado parou nele) ou pela reta (os lados cheios até o fim)
+		Map<String, Integer> curtosPor = new TreeMap<>();
+		// a distribuição da fração da cota que a fila alcançou (em décimos: 10 = a cota inteira)
+		Map<Integer, Integer> fracao = new TreeMap<>();
+		List<Integer> medidas = new ArrayList<>();
 		for (int i = 0; i < MUNDOS.size(); i++) {
 			MundoDaFerrovia w = MUNDOS.get(i);
 			for (Povoado m : w.metropoles(CELULAS)) {
@@ -119,6 +142,31 @@ class PlantaDoTerminalTest {
 				porCota.merge(p.terminal().cota(), 1, Integer::sum);
 				lados += p.terminal().lados().size();
 				filasCurtas += p.galpoes() < p.terminal().cota() ? 1 : 0;
+				vazios += p.galpoes() == 0 ? 1 : 0;
+				semFrente += p.frente() ? 0 : 1;
+				semFrenteComGalpao += !p.frente() && p.galpoes() > 0 ? 1 : 0;
+				cotas += p.terminal().cota();
+				fracao.merge(Math.min(10, 10 * p.galpoes() / p.terminal().cota()), 1, Integer::sum);
+				medidas.add(p.medidasDoChao());
+				boolean desnivel = false;
+				boolean pontilhao = false;
+				for (int k = 0; k < p.terminal().lados().size(); k++) {
+					desnivel |= p.fim(k) == PlantaDoTerminal.Fim.DESNIVEL;
+					pontilhao |= p.fim(k) == PlantaDoTerminal.Fim.PONTILHAO;
+				}
+				if (p.galpoes() < p.terminal().cota()) {
+					curtosPor.merge(pontilhao ? "pontilhao" : desnivel ? "desnivel" : "reta", 1, Integer::sum);
+				}
+				for (int k = 0; k < p.terminal().lados().size(); k++) {
+					fins.merge(p.fim(k), 1, Integer::sum);
+					if (p.galpoes() == 0) {
+						finsDosVazios.merge(p.fim(k), 1, Integer::sum);
+						// o terminal sem galpão só por um limite de verdade: o desnível ou o pontilhão do pátio (o fim da reta sempre
+						// cabe um lote)
+						assertTrue(p.fim(k) == PlantaDoTerminal.Fim.DESNIVEL || p.fim(k) == PlantaDoTerminal.Fim.PONTILHAO,
+								"terminal sem galpão parado por " + p.fim(k));
+					}
+				}
 				g += p.galpoes();
 				trens += p.trens();
 				maquinas += p.maquinas();
@@ -143,8 +191,93 @@ class PlantaDoTerminalTest {
 				+ "galpão), %d pórticos; %d lotes, %d de testa (%d escritórios); %d docas, %d pilhas com %d contêineres%n", g, 100 * g / area,
 				(double) g / terminais, trens, (double) trens / g, maquinas, (double) maquinas / g, porticos, lotes, testas, escritorios, docas, pilhas,
 				conteineres);
+		Collections.sort(medidas);
+		System.out.printf(Locale.ROOT, "[medida] a terraplenagem: %d terminais sem galpão (%.1f%%), %.2f galpões por terminal contra a cota de %.2f (%.0f%%); "
+				+ "a fração da cota alcançada (décimos) %s; abaixo da cota %s; os fins das filas %s (nos sem galpão %s); medidas do chão cru por terminal: "
+				+ "mediana %d, maior %d; %d terminais sem a frente (o recuo), %d deles com galpão%n", vazios, 100.0 * vazios / terminais, (double) g / terminais, (double) cotas / terminais, 100.0 * g / cotas, fracao,
+				curtosPor, fins, finsDosVazios, medidas.get(medidas.size() / 2), medidas.get(medidas.size() - 1), semFrente, semFrenteComGalpao);
 		assertTrue(terminais > 50, "só " + terminais + " terminais");
 		assertTrue(g > 200, "só " + g + " galpões");
+		// a terraplenagem: o terminal sem galpão é raro (só no desnível de verdade), e a fila chega perto da cota
+		assertTrue(vazios <= 0.08 * terminais, vazios + " de " + terminais + " terminais sem galpão");
+		assertTrue(g >= 0.85 * cotas, "só " + g + " galpões para a cota de " + cotas);
+	}
+
+	/**
+	 * O CHÃO DE RELEVO É O DO JOGO (a calibração, 07/10/2026; a contagem do jogo é a referência):
+	 * - o desvio do chão cru até H em 400 cercas do tamanho das dos aeroportos (1.100 × 407, H a mediana numa grade de 64, o
+	 *   desvio numa de 32, como o /dd aeroporto contar): os dois aeroportos do jogo (média 3,8 e 10,7; p90 8 e 23) ficam entre o
+	 *   décimo e o nonagésimo percentil daqui;
+	 * - a REGRA ANTIGA (Regra.CHAO_CRU: o chão cru a ±4 do piso) nos mesmos mundos deixa a maioria dos terminais sem galpão, como no
+	 *   jogo (12 de 19; 1,0 galpão por terminal); a terraplenagem, quase nenhum.
+	 * Falha se o chão ficar suave como o ondulado de antes (lá, a regra antiga deixava 2 de 145 sem galpão).
+	 */
+	@Test
+	void oChaoDeRelevoEDoJogo() {
+		Random r = new Random(1);
+		List<Double> medias = new ArrayList<>();
+		List<Integer> p90s = new ArrayList<>();
+		List<Integer> maiores = new ArrayList<>();
+		for (int n = 0; n < 400; n++) {
+			int x0 = r.nextInt(CELULAS * Povoados.CELULA_METROPOLE);
+			int z0 = r.nextInt(CELULAS * Povoados.CELULA_METROPOLE);
+			int w = n % 2 == 0 ? 1100 : 407;
+			int d = n % 2 == 0 ? 407 : 1100;
+			List<Integer> chao = new ArrayList<>();
+			for (int x = x0; x <= x0 + w; x += 64) {
+				for (int z = z0; z <= z0 + d; z += 64) {
+					chao.add(MundoDaFerrovia.relevo(x, z));
+				}
+			}
+			Collections.sort(chao);
+			int h = chao.get(chao.size() / 2);
+			List<Integer> desvios = new ArrayList<>();
+			for (int x = x0; x <= x0 + w; x += 32) {
+				for (int z = z0; z <= z0 + d; z += 32) {
+					desvios.add(Math.abs(MundoDaFerrovia.relevo(x, z) - h));
+				}
+			}
+			Collections.sort(desvios);
+			medias.add(desvios.stream().mapToInt(Integer::intValue).average().orElse(0));
+			p90s.add(desvios.get(desvios.size() * 9 / 10));
+			maiores.add(desvios.get(desvios.size() - 1));
+		}
+		Collections.sort(medias);
+		Collections.sort(p90s);
+		Collections.sort(maiores);
+		System.out.printf(Locale.ROOT, "[medida] o chão de relevo, 400 cercas de aeroporto: a média do desvio p10 %.1f, p25 %.1f, p50 %.1f, p75 %.1f, p90 %.1f; "
+				+ "o p90 %d, %d, %d, %d, %d; o maior %d, %d, %d, %d, %d (no jogo: médias 3,8 e 10,7, p90 8 e 23, maiores 17 e 67)%n", medias.get(40),
+				medias.get(100), medias.get(200), medias.get(300), medias.get(360), p90s.get(40), p90s.get(100), p90s.get(200), p90s.get(300), p90s.get(360),
+				maiores.get(40), maiores.get(100), maiores.get(200), maiores.get(300), maiores.get(360));
+		for (double jogo : new double[] {3.8, 10.7}) {
+			assertTrue(jogo >= medias.get(40) && jogo <= medias.get(360), "a média do desvio do jogo (" + jogo + ") fora do chão de relevo");
+		}
+		for (int jogo : new int[] {8, 23}) {
+			assertTrue(jogo >= p90s.get(40) && jogo <= p90s.get(360), "o p90 do desvio do jogo (" + jogo + ") fora do chão de relevo");
+		}
+		// a regra antiga nos mesmos mundos (uma instância nova de cada: o greide guarda as alturas fixadas)
+		int terminais = 0;
+		int vaziosAntes = 0;
+		int vaziosAgora = 0;
+		int gAntes = 0;
+		int gAgora = 0;
+		for (int i = 0; i < SAIS.length; i++) {
+			MundoDaFerrovia w = new MundoDaFerrovia(SAIS[i], MundoDaFerrovia::relevo);
+			for (PlantaDoTerminal agora : PLANTAS.get(i)) {
+				PlantaDoTerminal antes = w.terminal(agora.terminal().metropole(), PlantaDoTerminal.Regra.CHAO_CRU);
+				terminais++;
+				vaziosAntes += antes.galpoes() == 0 ? 1 : 0;
+				vaziosAgora += agora.galpoes() == 0 ? 1 : 0;
+				gAntes += antes.galpoes();
+				gAgora += agora.galpoes();
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a regra antiga (o chão cru a ±4) no chão de relevo: %d de %d terminais sem galpão (%.0f%%), %.2f galpões por "
+				+ "terminal (no jogo, 12 de 19 e 1,0); com a terraplenagem: %d sem galpão (%.1f%%), %.2f por terminal%n", vaziosAntes, terminais,
+				100.0 * vaziosAntes / terminais, (double) gAntes / terminais, vaziosAgora, 100.0 * vaziosAgora / terminais, (double) gAgora / terminais);
+		assertTrue(vaziosAntes >= 0.45 * terminais, "a regra antiga deixou só " + vaziosAntes + " de " + terminais + " sem galpão: o chão ficou suave");
+		assertTrue((double) gAntes / terminais <= 2, "a regra antiga deu " + gAntes + " galpões: o chão ficou suave");
+		assertTrue(vaziosAgora * 5 < vaziosAntes, "a terraplenagem não tirou os terminais vazios");
 	}
 
 	// --------------------------------------------------------------------------- os lotes e os trilhos
@@ -200,7 +333,9 @@ class PlantaDoTerminalTest {
 					continue;
 				}
 				filas++;
-				int esperado = Terminais.TESTA_DE;
+				// a fila começa no início do lado (TESTA_DE com a frente; sem ela, onde o cais sai do pontilhão do pátio)
+				int esperado = p.inicio(i);
+				assertTrue(esperado == Terminais.TESTA_DE || !p.frente(), "a fila recuou num terminal com a frente");
 				for (Predio pr : fila) {
 					int[] a = t.local(pr.x0(), pr.z0());
 					int[] b = t.local(pr.x1(), pr.z1());
@@ -255,10 +390,15 @@ class PlantaDoTerminalTest {
 				if (p.ruas().isEmpty()) {
 					continue;
 				}
-				assertNotNull(p.noJ());
-				int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
-				assertEquals(j[0], p.noJ().x());
-				assertEquals(j[1], p.noJ().z());
+				// sem a frente (o recuo: a frente no pontilhão do pátio ou longe demais do chão da cidade), nem J nem a rua J→K
+				if (p.frente()) {
+					assertNotNull(p.noJ());
+					int[] j = t.bloco(Terminais.RUA_DA_TESTA, 0);
+					assertEquals(j[0], p.noJ().x());
+					assertEquals(j[1], p.noJ().z());
+				} else {
+					assertEquals(null, p.noJ(), "J sem a frente");
+				}
 				for (Trecho r : p.ruas()) {
 					ruas++;
 					assertTrue(r.rua(), "a rua de carga não é rua");
@@ -267,12 +407,25 @@ class PlantaDoTerminalTest {
 						assertEquals(t.altura() - 1, w.greide.altura(r, s), 1e-9, "a rua fora de H − 1");
 					}
 				}
-				// J→K, K→L por lado: a rua de carga vai até depois do último lote
-				for (int k = 0; k < p.ruas().size(); k += 2) {
-					Trecho jk = p.ruas().get(k);
-					Trecho kl = p.ruas().get(k + 1);
-					assertEquals(p.noJ(), jk.a());
-					assertEquals(jk.b(), kl.a(), "a rua de carga não sai de K");
+				// J→K, K→L por lado (sem a frente, só K→L, com K a 6 antes do primeiro lote): a rua de carga vai até depois do último lote
+				if (p.frente()) {
+					for (int k = 0; k < p.ruas().size(); k += 2) {
+						Trecho jk = p.ruas().get(k);
+						Trecho kl = p.ruas().get(k + 1);
+						assertEquals(p.noJ(), jk.a());
+						assertEquals(jk.b(), kl.a(), "a rua de carga não sai de K");
+					}
+				} else {
+					int k = 0;
+					for (int lado = 0; lado < t.lados().size(); lado++) {
+						if (p.fila(lado).isEmpty()) {
+							continue;
+						}
+						int[] noK = t.local(p.ruas().get(k).a().x(), p.ruas().get(k).a().z());
+						assertEquals(p.inicio(lado) - (Terminais.TESTA_DE - Terminais.RUA_DA_TESTA), noK[0], "o K do recuo fora do lugar");
+						k++;
+					}
+					assertEquals(k, p.ruas().size(), "rua a mais no terminal sem a frente");
 				}
 			}
 		}
@@ -280,7 +433,7 @@ class PlantaDoTerminalTest {
 		// a altura pedida ANTES da planta não vaza para a rua (critica 3.2): num greide novo, pedir a altura dos nós das ruas (o
 		// Greide guarda o valor cru, a mediana do chão); depois da planta, a rua tem de estar em H − 1, e não no valor cru. Sem o
 		// fixarAltura por cima do guardado (um putIfAbsent, ou a rua entregue antes de fixar), a rua ficaria no cru e isto falha
-		MundoDaFerrovia w = new MundoDaFerrovia(SAIS[0]);
+		MundoDaFerrovia w = new MundoDaFerrovia(SAIS[0], MundoDaFerrovia::relevo);
 		int conferidas = 0;
 		int nos = 0;
 		int crusDiferentes = 0;
@@ -309,28 +462,39 @@ class PlantaDoTerminalTest {
 		assertTrue(crusDiferentes > 0, "o chão cru é H − 1 em todos os nós: a conferência não pegaria o vazamento");
 	}
 
+	/**
+	 * A FRENTE (a testa, J e a rua J→K) só existe onde a rua da cidade (E→J) chega: a subida de E (a ponta da avenida da cruz, na
+	 * planta da metrópole) a J cabe (1 em 3 nos 24 blocos). Sem ela, o terminal fica sem a frente (o recuo), e não sobra uma rua
+	 * J→K de frente para o barranco. Confere nos terminais do primeiro mundo, com uma planta da metrópole nova (a mesma conta).
+	 */
 	@Test
-	void aRuaDaCidadeChegaNoTerminalQuandoASubidaCabe() {
+	void aFrenteSoExisteComARuaDaCidade() {
 		MundoDaFerrovia w = MUNDOS.get(0);
-		int comAcesso = 0;
-		int semAcesso = 0;
-		for (PlantaDoTerminal p : PLANTAS.get(0).subList(0, Math.min(8, PLANTAS.get(0).size()))) {
+		int comFrente = 0;
+		int semFrenteSemRua = 0;
+		int semFrenteComRua = 0;
+		for (PlantaDoTerminal p : PLANTAS.get(0)) {
 			Povoado m = p.terminal().metropole();
 			int r = m.raio() + 32;
 			PlantaDaMetropole cidade = PlantaDaMetropole.de(m, w.povoados, w.greide, w.povoados.trechosPerto(m.x() - r, m.z() - r, m.x() + r, m.z() + r, 0),
 					MundoDaFerrovia.PESOS);
 			int[] e = p.terminal().pontaDaCruz();
 			Povoado noE = cidade.esquina(e[0], e[1]);
-			assertNotNull(noE, "a avenida da cruz não chega na borda no rumo do pátio");
-			double dif = Math.abs(w.greide.alturaDoNo(noE) - w.greide.alturaDoNo(p.noJ()));
-			if (dif <= (Ferrovias.PORTA + Terminais.RUA_DA_TESTA) * Greide.INCLINACAO_MAXIMA) {
-				comAcesso++;
+			boolean cabe = noE != null && Math.abs(w.greide.alturaDoNo(noE) - (p.terminal().altura() - 1)) <= (Ferrovias.PORTA + Terminais.RUA_DA_TESTA)
+					* Greide.INCLINACAO_MAXIMA;
+			if (p.frente()) {
+				comFrente++;
+				assertTrue(cabe, "a frente sem a rua da cidade em " + m.x() + "," + m.z());
+				assertNotNull(p.noJ());
 			} else {
-				semAcesso++;
+				assertEquals(null, p.noJ(), "J sem a frente");
+				semFrenteSemRua += cabe ? 0 : 1;
+				semFrenteComRua += cabe ? 1 : 0;
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] rua da cidade (E→J): %d com, %d sem (o barranco), nos primeiros terminais%n", comAcesso, semAcesso);
-		assertTrue(comAcesso > 0);
+		System.out.printf(Locale.ROOT, "[medida] a frente e a rua da cidade (E→J), no primeiro mundo: %d terminais com a frente (todos com a rua); sem a frente, %d "
+				+ "sem a rua (o barranco) e %d com a subida cabendo (o pontilhão do pátio ou o chão longe da cidade)%n", comFrente, semFrenteSemRua, semFrenteComRua);
+		assertTrue(comFrente > 0 && semFrenteSemRua > 0, "a conferência não pega nada");
 	}
 
 	// ------------------------------------------------------------------------------- a proporção do dono
@@ -396,7 +560,7 @@ class PlantaDoTerminalTest {
 			metropoles.add(p.terminal().metropole());
 		}
 		Collections.shuffle(metropoles, new Random(3));
-		MundoDaFerrovia w = new MundoDaFerrovia(SAIS[1]);
+		MundoDaFerrovia w = new MundoDaFerrovia(SAIS[1], MundoDaFerrovia::relevo);
 		// uma instância nova, em outra ordem, depois de pedir os trilhos de umas regiões soltas
 		Random r = new Random(5);
 		for (int k = 0; k < 40; k++) {
