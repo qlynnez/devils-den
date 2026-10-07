@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -36,7 +36,9 @@ Tudo é proposta do agente, com os números medidos abaixo, para o dono julgar p
 armazéns com o cais no trilho, os pátios de carga com as pilhas de contêineres, às vezes o pórtico, a testa, a rua de carga e a
 rua da cidade), as estações de passageiros das vilas (a de testa no fim de cada ramal e a parada ao lado da linha) e a
 proporção do dono por lugar (2 trens e 2 maquinários a cada 10 galpões). A seção "Os galpões e as estações (M4A1b)" diz como.
-Os trens e as máquinas no lugar são a parte 2 (o mod Carros). Ainda não foi visto no jogo.
+**Desde a parte 2 (07/10/2026, o mod Carros):** os trens e as máquinas no lugar, na conta exata da planta de cada lugar: parados
+no pátio, descarrilados na garganta, quebrados em sanfona ou parados na linha, e a empilhadeira, o reach stacker e o auto de
+linha (a seção "Os trens e as máquinas no lugar"; o como, em [[09-os-carros]]). Nada disso foi visto no jogo ainda.
 
 O M4A1a do capítulo 1, a malha ferroviária ([[../design/01-capitulo-1-ambientacao]], "O M4A1: os outros meios de
 transporte", pedido de 06/10/2026; [[transportes-m4a1]]). Este documento cobre, por enquanto, **os blocos e a arte**
@@ -89,6 +91,7 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | como fotografar e contar a ferrovia construída? | `/dd ferrovia ir` e `/dd ferrovia contar` ([[05-ferramentas-de-teste]]) |
 | onde ficam os galpões, as estações e quantos trens e maquinários cada lugar tem? | a seção "Os galpões e as estações (M4A1b)"; `/dd ferrovia carga` |
 | o que os trens (o mod Carros) e o aeroporto leem do terminal? | "O que os trens leem" e "O que o aeroporto lê", na mesma seção |
+| onde ficam os trens e as máquinas, e como ficam no trilho? | "Os trens e as máquinas no lugar", na mesma seção, e [[09-os-carros]] |
 
 ## Como funciona
 
@@ -642,7 +645,7 @@ na borda das metrópoles, próximo ao trem, não ao longo da linha": os galpões
 (um por metrópole, D2), e nenhum na estação nem ao longo da linha. O resto é proposta do agente, do estudo dos pátios
 (`patios.md` §3 a §6, no scratchpad da sessão de 06/10/2026) e da crítica (`docs/design/estudos/m4a1/critica.md`, 1.6, 2.3,
 2.6 e 2.7), com os números medidos abaixo. Esta é a parte 1 do M4A1b (o Ruínas: os lugares); os trens e as máquinas no
-lugar são a parte 2 (o mod Carros), que lê os dados daqui.
+lugar são a parte 2 (o mod Carros), que lê os dados daqui (feita em 07/10/2026: "Os trens e as máquinas no lugar", abaixo).
 
 ### Os três níveis (sem ciclo)
 | nível | o quê | lê | quem lê |
@@ -650,7 +653,7 @@ lugar são a parte 2 (o mod Carros), que lê os dados daqui.
 | 1, `Terminais` e `Estacoes` (povoado) | o lado de carga do pátio e a via de carga, a cota, as reservas; as estações candidatas | o pátio PLANEJADO, as rodovias, os povoados, os vulcões, as linhas (só a geometria) | o PerfilDoTrilho (as paradas), as plantas, o corredor das ruínas e dos postos, o aeroporto |
 | 1,5, `PerfilDoTrilho` | o trecho plano da parada ao lado (depois das passagens de nível) | o nível 1 | a planta da estação |
 | 2, `PlantaDoTerminal` e `PlantaDaEstacao` (cidade) | os lotes, as ruas (os nós fixados), G, os trens e os maquinários, as docas, as pilhas | o nível 1, o chão cru, a ponta da cruz da cidade | `Construcao`, `Rodovias.trechosPerto` e `plantasPerto`, o mod Carros |
-| 3, o mod Carros (a parte 2) | as composições e as máquinas, o lugar e a pose | o nível 2 e o perfil | o `Estacionar` (Estrada.DEPOIS) |
+| 3, o mod Carros (a parte 2: `Composicoes`) | as composições e as máquinas, o lugar e a pose | o nível 2, o perfil e as obras dos trilhos | o `Estacionar` (Estrada.DEPOIS) |
 
 O lado de carga sai do `Ferrovias.plano` (o pátio planejado, que não lê as linhas), e as reservas também: quem pede as
 reservas não dispara a rota das linhas. As linhas nunca leem o terminal nem as estações.
@@ -763,10 +766,31 @@ Tudo conta pura, pelo `Rodovias` do mundo:
 - a altura do trilho é a do `PerfilDoTrilho.topoDoTrilho(trilho, s)` (o pátio é plano em H); as linhas do pátio, pelo
   `ferrovias.ligadas(m)` e `linha(m, o)`.
 
+### Os trens e as máquinas no lugar (a parte 2, o mod Carros, 07/10/2026)
+O como está em [[09-os-carros]] ("Os trens e o maquinário no mundo"); aqui, o que a ferrovia precisa saber:
+- **A contagem é a da planta** (`PlantaDoTerminal`): `trens()` composições e `maquinasSoltas()` máquinas por lugar, exatas (o
+  ComposicoesTest compara lugar a lugar: 128 trens e 80 máquinas soltas em 145 lugares, 0,202 trem por galpão). O pórtico continua
+  sendo os blocos do Ruínas.
+- **Onde:** nas retas livres das vias do pátio (`vias()`; a via de carga primeiro em 40% dos parados, junto do cais), na garganta
+  (a via principal, a cabeça na agulha), na linha de cada metrópole de 400 a 3.000 blocos da ponta dela (só no LEITO, longe das
+  pontes, dos túneis, das zonas de passagem, de outro trilho, das rodovias e das estações), nas docas (`docas()`, o deque) e nos
+  corredores com pilhas (`corredores()`, `pilhas()`). 53% dos trens descarrilados (a garganta e a sanfona).
+- **No trilho, o topo do trilho é o da construção:** o T do bloco dono (a regra do maior T do PlanoDaFerrovia) mais o
+  `TOPO_DO_TRILHO`; os pivôs dos truques ficam nele (medido: 0,00 px em 1.574 pivôs). Mudar a regra do T da coluna aqui pede mudar
+  o `Trens.tDaColuna` no Carros junto.
+- **Fora do trilho:** a seção do trilho (a coroa, o ombro, a berma) e o talude da Estrada até o chão cru; a sanfona fica a até 11
+  blocos do eixo (16 o que rolou do aterro), dentro do corredor do trilho (22).
+- **O bloco do meio** do veículo da ferrovia vai na célula mais baixa livre da coluna do meio (o Estacionar): o trilho, o
+  para-choque e o cais nunca saem. O trem é a exceção que fica em cima da via.
+- **O chunk** pede os lugares com o terminal a até 240 dele e os das linhas que passam perto (só a metrópole da ponta a até 3.600
+  blocos, ao longo da linha). Cada lugar custa uma vez ~48 medidas do chão cru (~0,1 s) e o perfil das linhas da metrópole.
+
 ### O que o aeroporto lê (a reserva do nível 1)
 `ferrovias.reservasPerto(x0, z0, x1, z1, folga)` (List<Terminais.Reserva>, com o `dono`) ou `ferrovias.reservado(...)`: as
 faixas dos terminais planejados e as envelopes das estações candidatas. Não pedem a rota das linhas nem o chão. O sítio do
-aeroporto (e a rua dele) fica a uma folga delas.
+aeroporto (e a rua dele) fica a uma folga delas. Os trens e as máquinas da parte 2 não pedem reserva nova: ficam dentro das
+reservas do terminal (as máquinas), nas vias do pátio e na garganta, e a até 16 blocos do eixo das linhas (a sanfona), dentro do
+corredor de que o aeroporto já fica longe (os trilhos, a 30 ou mais).
 
 ### Os sorteios (os canais 1150 a 1199)
 O terminal no nível 1 com o `SAL_TERMINAL` (1150 o porte, 1151 o primeiro lado, 1152 a fundura); a planta do terminal com o

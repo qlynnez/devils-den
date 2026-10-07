@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -33,10 +33,12 @@ que o dono pediu em 06/10/2026 ([[veiculos-do-dono]]):
 - **o veículo ocupa os blocos dele:** dá para subir em cima, não dá para atravessar; quebrar um pedaço
   quebra o veículo todo (por enquanto não solta nada: a sucata é o M4c).
 
-E tem a **arte do M4A1b, os trens e o maquinário** (07/10/2026; o dono, 06/10/2026: trens e maquinário "esparsos,
-muitas vezes descarrilados e enferrujados"): onze tipos novos, com modelo, textura, ficha e pintura, ainda sem lugar no
-mundo (o lugar é a rodada seguinte): a locomotiva, o vagão fechado, o vagão tanque, a gôndola, a plataforma, os dois
-contêineres, o truque solto, a empilhadeira, o reach stacker e o auto de linha (a seção "Os trens e o maquinário", abaixo).
+E tem **os trens e o maquinário do M4A1b** (07/10/2026; o dono, 06/10/2026: trens e maquinário "esparsos, muitas vezes
+descarrilados e enferrujados"): onze tipos novos, com modelo, textura, ficha e pintura (a seção "Os trens e o maquinário"): a
+locomotiva, o vagão fechado, o vagão tanque, a gôndola, a plataforma, os dois contêineres, o truque solto, a empilhadeira, o
+reach stacker e o auto de linha; e, desde a parte 2 do M4A1b, **o lugar deles no mundo** (a seção "Os trens e o maquinário
+no mundo"): os trens parados no pátio, descarrilados na garganta, quebrados em sanfona ou parados na linha, e as máquinas nas
+docas, nos pátios de contêineres e nas vias, na proporção do dono (2 trens e 2 maquinários a cada 10 galpões, por lugar).
 
 Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas, os lotes e o
 mobiliário das ruas pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
@@ -326,9 +328,83 @@ têm 277 pares pela mesma busca e ficaram como estão (não podiam mudar).
 de um pedaço da via de 3 blocos (o lastro, os dormentes e os trilhos com as texturas das Ruínas) e o hatch do lado, para a
 escala; `--truques`, `--soltos`, `--corrida`, `--garfo` e `--lanca` mostram as peças do Mecanismo.
 
-**O que fica para a rodada do lugar** (o estudo dos trens, 5 a 9): onde ficam (a regra do dono, "a cada 10 galpões de
-estoque, 2 trens e 2 maquinários", com a contagem da PlantaDoPatio, a crítica 2.7), a pose no trilho (os truques nas
-estações), o comboio descarrilado, o contêiner na plataforma e na garra, e o desenho dobrado do 1.20.1 (o estudo, 6.1).
+**O lugar no mundo** é a seção seguinte (a parte 2 do M4A1b). Fica de fora o desenho dobrado do 1.20.1 (o estudo, 6.1: a
+guarda do quadro das Ruínas, GuardaDoQuadro, ainda não é usada pelo CarroRenderer).
+
+### Os trens e o maquinário no mundo (M4A1b, parte 2; 07/10/2026)
+O pedido do dono (06/10/2026, [[transportes-m4a1]]): "Trens e maquinário: esparsos, muitas vezes descarrilados e enferrujados...
+a cada 10 galpões de estoque, 2 trens e 2 maquinários; bem menos frequentes que os carros"; "Todas as estruturas devem apresentar
+efeitos de decadência e destruição"; e a D4 de 07/10/2026 (os galpões só no pátio da borda da metrópole). O resto é proposta do
+agente, do estudo dos trens (4 e 5, no scratchpad da sessão de 06/10/2026) e da crítica do M4A1 (2.2, 2.7), com os números
+medidos abaixo. Conta pura, no nível 3 da ferrovia ([[10-a-ferrovia]], "Os três níveis"): lê a planta do terminal
+(`PlantaDoTerminal`, o nível 2), o perfil e as obras dos trilhos; nada nas Ruínas lê o Carros.
+
+- **Quantos, por lugar** (o lugar é a metrópole com terminal): as composições são as `trens()` da planta (⌊0,2·G + u⌋) e as
+  máquinas, as `maquinasSoltas()` (os maquinários menos o pórtico, que já é blocos). Todas acham lugar: cada cena tem as outras de
+  reserva, e o pátio aceita a composição encurtada (`Composicoes`).
+- **Onde fica cada trem** (proposta do agente): no PÁTIO 35% (PARADO numa reta livre de via, `PlantaDoTerminal.ViaLivre`, a via
+  de carga primeiro em 40% deles, junto do cais; sem locomotiva, os VAGOES_SOLTOS), DESCARRILADO na garganta 20% (na via principal,
+  a cabeça na agulha virada para fora, os 1 a 3 primeiros com o truque da frente fora do trilho, cada vez menos, afundado no lastro;
+  às vezes um sem o truque, que fica jogado ao lado), e na LINHA 45%, de 400 a 3.000 blocos da ponta dela no pátio (no máximo até o
+  meio da linha menos 100: o outro lado é da outra metrópole): a SANFONA em 60% e parado NA_LINHA (nos trilhos) em 40%. A sanfona
+  que não cabe descarrila na garganta. Na linha, só no LEITO, longe das pontes e dos túneis (16), das zonas de passagem (30 além de
+  cada uma), de outro trilho, das rodovias, das reservas (as estações) e da areia; a sanfona também fora do corte (até 1 abaixo do
+  natural do perfil) e do aterro alto (até 4,5), e primeiro logo depois de um pedaço arrancado (a causa e o efeito).
+- **A composição** (`Composicoes.compor`): 1 locomotiva (65%), 2 (25%, a segunda de costas em metade) ou nenhuma (10%; no pátio,
+  30%); de 4 a 14 vagões na linha, de 2 a 12 no pátio, de 2 a 7 na garganta; de um tipo só (55%) ou misto (o fechado 30, o tanque
+  20, a gôndola 25, a plataforma 25). Cada veículo tem a ficha dele (`Composicoes.ficha`): a pintura e a carga da gôndola
+  (`Pinturas.daFerrovia`, a companhia da locomotiva é a da linha), a ferrugem dos trens (`Pinturas.ferrugemDaFerrovia`), o vidro da
+  locomotiva e das máquinas (inteiro 15%, trincado 45%, sem 40%), a porta (o fechado corrida em 30%, o contêiner aberto em 20%, a
+  tampa do tanque em 10%, a cabine em 15%), os amassados de parado (e os da batida, abaixo) e a carga da plataforma: dois contêineres
+  de 20 pés (35%), um de 40 (35%), um de 20 numa ponta (15%) ou vazia. O contêiner é um veículo à parte (CONTEINER_20 e _40, a
+  crítica 2.7), com o fundo no piso da plataforma (20 px acima do topo do trilho), nas travas (a ±49 px do meio, ou no meio), a porta
+  para um lado ou para o outro.
+- **No trilho** (`Trens.naVia`): os pivôs dos truques nas estações s ± b (b, a meia distância entre eles: `TipoDeCarro.truque`); o
+  rumo é a corda entre os dois, a inclinação sai das duas alturas (o seno é a diferença sobre 2b: cada pivô fica no topo do trilho
+  dele) e o chão é a média. **O topo do trilho é o da construção** (`Trens.topoDoTrilho`): o T do bloco dono que desenha o trilho ali
+  (o de estação mais perto, com a regra do maior T dos donos que encostam, a do PlanoDaFerrovia) mais o `TOPO_DO_TRILHO` (3 px):
+  o trem fica nos degraus de 2 px do lastro, como os blocos. **O giro dos truques** (o Mecanismo): o ângulo da tangente do trilho
+  debaixo de cada pivô a partir da frente, positivo para a direita (`Trens.giro`). A curva é feita de cordas (o trilho é uma
+  polilinha), então o truque só gira onde os dois pivôs ficam em pernas diferentes: na corda de 1/4, ±7 graus.
+- **Fora do trilho** (`Trens.Chao`): o chão da construção, pelo trilho mais perto da coluna (a coroa no T, o ombro 4 px abaixo, a
+  berma 8 px, o talude da Estrada a 45° até o chão cru, o chão cru mais longe). O veículo deitado no chão é inclinado pelo plano dele
+  (as 9 amostras da caixa, até 22 graus na frente e de lado; a plataforma só na frente, pelos contêineres) e apoiado no ponto mais
+  alto pela base da colisão (`Pegada.cortar`); não serve se fica um vão de mais de 0,85 debaixo dele (a seção do trilho já dá ~0,6:
+  o vagão deitado por cima da valeta da berma).
+- **A sanfona** (`Sanfona`, o estudo dos trens 4.3): a cabeça correu de 5 a 25 blocos além do ponto e saiu de 2,5 a 7 para o lado de
+  fora da curva (na reta, sorteado), o nariz de 8 a 30 graus para fora, de lado em 45%; de 2 a 7 atrás dela, cada um com a frente no
+  engate de trás do anterior (35%: o engate quebrou, um vão de 1 a 5), o giro alternando de lado (de 20 a 65 graus, 12% menos a cada
+  um), de lado em 30%, capotado em 3%; no aterro de 3 ou mais, metade dos que saíram rolou até o pé dele (tombado ou capotado). O
+  encaixe: o retângulo de cada um (`Trens.Caixa`, o teste dos eixos separados com 0,3 de folga) contra tudo o que já está no lugar, os
+  cantos a até 11 do eixo (16 no que rolou) e o chão sem vão; senão 0,7, 0,5, o outro lado, 0,5 recuado 3, e por fim reto no eixo,
+  recuado até 30; sem lugar, a sanfona acaba ali. O resto fica nos trilhos atrás, desengatado de 1 a 4, o primeiro com o truque da
+  frente fora; onde o trilho falta (o pedaço arrancado), no lastro ao longo do eixo. Os truques arrancados (25% dos vagões fora:
+  sem os dois, o estrado no chão; deitado, sem um) ficam jogados ao lado (o TRUQUE, o pedido do dono de peças perto); a plataforma
+  deitada derruba os contêineres ao lado.
+- **Os amassados da batida:** a locomotiva da cabeça (na garganta e na sanfona) com a frente batida em 60% e leve em 25%; o lado de
+  baixo do deitado (`Amassado.daPostura`) e o lado que bateu no vizinho (leve, pesado na frente ou atrás); `Amassado.coerente` por
+  fim (a porta do lado amassado emperra).
+- **As máquinas** (`Maquinas`; a crítica 2.7: uma lista só): a EMPILHADEIRA (40%) no deque de uma doca (`PlantaDoTerminal.Doca`,
+  o topo em H + 1,5: o piso do vagão parado na via de carga), ao longo dele, o garfo numa altura qualquer, tombada em 10%; a
+  REACH_STACKER (30%, só onde há pilha de contêineres) num corredor de um pátio de carga com pilhas, ao longo dele, a lança abaixada
+  (50%), erguida com um CONTEINER_20 atravessado na garra (30%: a lança sobe, de 5 em 5 graus, até a garra e o contêiner passarem
+  por cima das pilhas e do que o lote tem de pé) ou tombada de lado com um contêiner caído na frente (20%); o AUTO_DE_LINHA (30%)
+  numa via do pátio (metade) ou na linha a 60 a 1.200 blocos do pátio, nos trilhos (70%) ou tombado ao lado deles. O que não cabe
+  vira outra (a empilhadeira sempre tem doca: com maquinários ≥ 1 há galpão). A garra é a do modelo (`Maquinas.garra`: o pivô dela
+  com a lança, a conta do jogo conferida no ComposicoesTest).
+- **Nada se encosta:** os retângulos de todos os veículos do lugar a 0,3 uns dos outros (o contêiner em cima da plataforma, de
+  propósito, fica de fora: `NaFerrovia.emCima`), fora dos lotes do terminal (menos as máquinas, que são deles e conferem o desenho
+  do lote, o Volume, e as pilhas) e dos caminhões das docas (`Vagas`).
+- **A ficha no mundo** (`NaFerrovia`): o Carro, o Mecanismo, a cena, o grupo (a composição ou a máquina), a via, a estação e o sentido
+  (os de rodas nos trilhos) e se fica em cima de outro. O Carro e a ficha do bloco não mudaram: o Mecanismo vai na tag "mecanismo"
+  (`CarroBlockEntity`), como na arte.
+- **Os sorteios:** SplittableRandom com os sais próprios, novos no Carros: 0xCA77_000C (o lugar: a cena e a composição de cada
+  trem), 0xCA77_000D (a ficha de cada veículo), 0xCA77_000E (a sanfona) e 0xCA77_000F (as máquinas), pela semente da metrópole
+  (misturada; nunca a crua).
+- **Como entra no chunk** (`Composicoes.perto`): os lugares com o terminal a até 240 do chunk e os das linhas que passam a até 28
+  dele (as metrópoles das pontas, `Composicoes.donosDaLinha`, só se o chunk fica a até 3.600 blocos da ponta delas, ao longo da
+  linha); cada lugar é calculado uma vez e guardado pela semente da metrópole ("get, calcular fora, putIfAbsent"). O Estacionar põe
+  os veículos depois dos carros (a seção "Como entram no mundo").
 
 ### Os carros dos lotes (Vagas)
 - **Nas vagas** (as faixas pintadas, Peca.VAGA, de 3 em 3): o estacionamento da metrópole e o da
@@ -358,6 +434,15 @@ mobiliário), os ganchos de `Estrada.DEPOIS`; o Carros põe o dele (Estacionar).
 células dele. Assim o veículo sai inteiro, gere-se primeiro o chunk que for. Um pedaço só entra onde há
 ar, planta ou entulho; o do meio entra sempre, menos num bloco da via do trem (o trilho, o da curva, o embutido
 na pista, o para-choque: a trava do M4A1a; o NoTrilho já tirou esse carro antes). **Só nasce veículo em chunk novo.**
+
+Desde o M4A1b, depois dos carros, **os trens e as máquinas** (`Composicoes.perto`). O trem é a exceção que fica em cima da via (o
+NoTrilho é dos carros): o chão dele é o topo do trilho, e a célula mais baixa da coluna do meio cai no bloco do trilho (no pátio,
+o trilho fica no nível 0, com o topo 3 px acima do bloco de baixo). Por isso o bloco do meio do veículo da ferrovia vai na célula
+**mais baixa livre** da coluna do meio (ar, planta, entulho ou um pedaço de outro veículo: o contêiner em cima da plataforma) ou,
+sem nenhuma livre (o veículo baixo deitado no lastro), na camada do lastro ou do cascalho; nunca no trilho, no cais nem num carro.
+A coluna do meio é de um chunk só, e o que já está nela foi posto antes, no mesmo chunk: a ordem dos chunks não muda nada. A ficha
+guarda o meio em relação ao bloco (o desenho não muda) e o Mecanismo (`be.guardar(c, v.mecanismo())`); o pedaço quebrado acha o
+bloco do meio pela Pegada, onde ele estiver.
 
 ### O trilho e a passagem de nível (NoTrilho; o M4A1a, 07/10/2026)
 A ferrovia ([[10-a-ferrovia]]) cruza a rodovia na passagem de nível, com o trilho embutido no bloco do topo da pista
@@ -454,6 +539,33 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   15%, nunca as duas; a ferrugem dos trens); os limites do Mecanismo. As medidas, as formas e o recuo da frente batida da
   locomotiva, o CarrosTest confere com os outros (18 testes, todos os tipos).
 
+### Na conta (ComposicoesTest, 07/10/2026, M4A1b parte 2: os trens e o maquinário no mundo)
+Em 5 mundos de 98 × 98 km (os sais do PlantaDoTerminalTest; o Rodovias de verdade, com os vulcões, num chão ondulado de
+mentira; o último com valas de 5 de fundo a cada 640 blocos, para os aterros), 9 testes:
+- **as contagens:** 145 lugares, 633 galpões, **128 trens (0,202 por galpão) e 80 máquinas soltas, exatamente as da planta de
+  cada lugar**; 1.405 veículos (~2,9 por 100 km², uns cem vezes menos que os carros só das rodovias);
+- **as cenas:** parado 33, vagões soltos 7, descarrilado na garganta 38, sanfona 30, na linha 20 (**68 de 128 descarrilados,
+  53%**); empilhadeira 44, reach stacker 17, auto de linha 19. De 2 a 14 veículos de trilho por trem (a maior parte de 4 a 11); 27
+  trocas de cena (a cabeça da sanfona que não coube, 10; a sanfona sem lugar, 1; a garganta, 2) e 18 composições encurtadas;
+- **os tipos:** locomotiva 139, fechado 251, tanque 172, gôndola 221, plataforma 225, contêiner de 20 pés 191 e de 40 pés 74,
+  truque solto 52;
+- **as rodas:** 1.574 pivôs de truque nos trilhos, todos no topo do trilho que a construção põe (o PlanoDaFerrovia, o dono da
+  coluna): a maior diferença, 0,00 px; o maior afastamento do eixo, 0,003; todos em cima de trilho inteiro;
+- **o giro na curva** (uma linha que vira para a direita, com o meio no vértice da corda de 1/4): o truque da frente +7,0 graus, o
+  de trás −7,0 (ao contrário na volta); a roda do eixo da frente a 0,006 do eixo da via (sem o giro, 0,235);
+- **nada encosta:** 7.008 pares de veículos do mesmo lugar, nenhum a menos de 0, nenhum nos lotes (menos as máquinas), e os 2.635
+  carros das docas fora de todos;
+- **a sanfona:** 30, com 161 veículos fora do trilho (48 de lado, 6 tombados ou capotados no pé do aterro) e 52 truques soltos; o
+  canto mais longe a 14,6 do eixo; os 727 veículos da linha só no leito, fora das pontes, dos túneis e das zonas de passagem (20 além
+  de cada uma); nenhuma das 208.557 colunas deles numa rodovia ou numa rua do terminal;
+- **o bloco do meio:** os 1.405 com uma célula da coluna do meio acima do trilho e do cais (1.231 em cima da coroa de um trilho);
+- **os contêineres:** 254 em cima das plataformas, com o fundo no piso delas (a menos de 1 px) e dentro delas;
+- **a ordem dos chunks:** 209 chunks embaralhados num mundo novo dão os mesmos 292 veículos;
+- **o custo de um lugar** (depois da planta do terminal e do perfil das linhas, que o chunk já paga): 48 medidas do chão cru (a
+  maior, 196: no jogo, ~0,1 s) e 1,3 ms de conta, uma vez.
+Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` num mundo novo (os "postos" de cada lugar) e das fotos
+(`/dd ferrovia ir` com os tipos dos trens, [[05-ferramentas-de-teste]]).
+
 ### Na conta (NoPosteTest e NaCalcadaTest, 07/10/2026)
 - **O batido no poste:** nas 40 rodovias (135 km), 116 postes batidos e 44 com o carro (0,33 por km); na
   metrópole de raio 460 (26 km de rua), 43 e 22; nas 13 vilas (29 km), 43 e 17. Os outros ficam só com o
@@ -542,7 +654,18 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   dobradiça da folha no modelo (o CarrosTest confere com a conta do jogo).
 - **A faixa (o baú) sumiu e aparece o buraco:** falta a 4ª passada ou a `<tipo>_pintura2.png`.
 - **O trem flutua ou afunda na via:** o chão dele não é o topo do trilho (o lugar soma o `TOPO_DO_TRILHO` ao lastro) ou a
-  bitola mudou nas Ruínas sem gerar os modelos de novo (o TrensTest pega a roda fora do trilho).
+  bitola mudou nas Ruínas sem gerar os modelos de novo (o TrensTest pega a roda fora do trilho). Se a regra do T da coluna mudou no
+  PlanoDaFerrovia (o maior T dos donos), o `Trens.tDaColuna` tem de mudar junto: o ComposicoesTest compara as rodas com o plano.
+- **Um trem ou uma máquina a mais ou a menos num lugar:** uma cena sem reserva (o `asContagensDeCadaLugarSaoAsDoTerminal` compara
+  com a planta do terminal); o `/dd ferrovia carga` diz se os postos conferem.
+- **Um veículo da ferrovia invisível, mas com colisão:** o bloco do meio não achou célula (a coluna do meio só no trilho ou no
+  cais); o `oBlocoDoMeioTemLugarAcimaDoQueOApoia` confere a conta, e o Estacionar só usa a camada do lastro como última saída.
+- **Um vagão encostado noutro, num lote ou num caminhão da doca:** o teste dos eixos separados (`Trens.Caixa`) não viu algo (o
+  `nadaEncostaNemNosLotesNemNosCaminhoes`).
+- **O vagão da sanfona flutuando ou enterrado:** o chão de verdade não é o cru (a cratera, a ravina, que o `Trens.Chao` não vê) ou a
+  regra do talude da Estrada mudou.
+- **O truque reto na curva, ou girado para o lado errado:** o sinal mora no Mecanismo e no `Trens.giro`; o
+  `oGiroDosTruquesSegueOTrilhoNaCurva` pega pela roda.
 - **A chapa mostra, de fora, a pintura de dentro (ou as duas brigam):** um plano com as duas faces pintadas (o plano dos trens
   pinta uma face só: `_trem.painel` e `_trem.chapa`).
 - **O truque torto ou a porta do vagão não volta:** a parte não partiu da pose do arquivo (`resetPose` no `CarroRenderer`); as
@@ -574,7 +697,12 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - **O M4b (abrir e procurar o loot) e o M4c (a sucata)** entram no bloco do meio (o clique e o
   quebrar) e na ficha (o que já foi aberto).
 - **O trilho (M4A1a):** o NoTrilho e a PassagensDaRodovia são só geometria e o greide da rodovia (plano §3.11): nunca
-  pedir o perfil do trilho daqui (o custo da rodovia inteira). Os trens do M4A1b, quando entrarem, ficam fora do
-  NoTrilho (são da via).
+  pedir o perfil do trilho daqui (o custo da rodovia inteira). Os trens do M4A1b ficam fora do NoTrilho (são da via): vêm do
+  `Composicoes`, que pede o perfil só das linhas do lugar.
+- **Os trens no mundo (M4A1b):** as chances e as distâncias são as constantes do topo de `Composicoes`, `Sanfona` e `Maquinas`
+  (proposta do agente); a contagem é da planta do terminal (nunca sortear trem aqui). O topo do trilho é o da construção
+  (`Trens.topoDoTrilho`), nunca o `Frota.degrau`. Um tipo de trilho novo precisa da ficha do trilho (o passo, os pivôs) e entra na
+  `Composicoes.compor`. A ordem do sorteio (a cena e a composição de cada trem, depois as máquinas) muda tudo o que vem depois:
+  medir de novo (o ComposicoesTest) e trocar os números do Medido.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

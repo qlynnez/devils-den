@@ -17,6 +17,7 @@ Comece aqui:
 - "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
 - "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, como é o trilho em blocos, e a passagem de nível com a cancela?" → [[10-a-ferrovia]];
 - "onde ficam os galpões de carga e as estações de passageiros, e quantos trens e maquinários cada lugar tem?" → [[10-a-ferrovia]].
+- "onde ficam os trens e as máquinas, e como ficam no trilho (ou descarrilados)?" → [[09-os-carros]] e [[10-a-ferrovia]].
 
 | documento | responde |
 |---|---|

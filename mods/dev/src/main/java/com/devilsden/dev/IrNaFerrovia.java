@@ -52,7 +52,9 @@ import net.minecraft.server.level.ServerPlayer;
  * TIPO: patio (o meio do pátio), passagem (ou nivel: o cruzamento de nível), por_cima, por_baixo, cortada, tunel (a boca),
  * viaduto, trelica, vao_caido, boca_entulhada, ramal (a agulha), para_choque, reta (o meio de uma perna reta em x ou z),
  * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado). Desde o M4A1b, também os do terminal de
- * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia.
+ * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia; e os
+ * trens e as máquinas no lugar (trem, parado, vagao_solto, descarrilado, sanfona, na_linha, empilhadeira, reach_stacker,
+ * auto_de_linha): TrensNaFerrovia.
  * VISTA, em volta do lugar: ao_longo (de trás, ao longo da via), contra (de frente), lado, outro_lado, diagonal e cima.
  * Procura nos trilhos a até 1.500 blocos e, se não acha, a até 6.000. Como o ir_carro: o voo e o teleporte do jogador.
  */
@@ -202,9 +204,12 @@ final class IrNaFerrovia {
 		if (DO_TERMINAL.contains(tipo)) {
 			return CargaNaFerrovia.ir(ctx, jogador, rodovias, tipo, indice, vista);
 		}
+		if (TrensNaFerrovia.TIPOS.contains(tipo)) {
+			return TrensNaFerrovia.ir(ctx, jogador, rodovias, tipo, indice, vista);
+		}
 		if (!TIPOS.contains(tipo)) {
 			ctx.getSource().sendFailure(Component.literal("[dd] tipo desconhecido: " + tipo + " (" + String.join(", ", TIPOS) + ", "
-					+ String.join(", ", DO_TERMINAL) + ")"));
+					+ String.join(", ", DO_TERMINAL) + ", " + String.join(", ", TrensNaFerrovia.TIPOS) + ")"));
 			return 0;
 		}
 		int px = jogador.getBlockX();

@@ -36,8 +36,9 @@ import net.minecraft.server.level.ServerPlayer;
  * /dd ferrovia carga RAIO NOME                 a contagem por lugar a até RAIO blocos, pela conta (sem gerar terreno), em
  *                                              saida/NOME/ferrovia_carga.json: para cada metrópole com terminal, os galpões (G),
  *                                              a cota, os trens e os maquinários (a regra do dono), o pórtico, os lotes por tipo,
- *                                              as pilhas, as docas, as ruas e a rua da cidade; para cada estação, o tipo, as
- *                                              plataformas e a rua; e os totais (trens e maquinários por galpão)
+ *                                              as pilhas, as docas, as ruas e a rua da cidade, e o que o mod Carros pôs
+ *                                              ("postos": os trens e as máquinas por cena, os veículos, se conferem com a
+ *                                              planta); para cada estação, o tipo, as plataformas e a rua; e os totais
  * </pre>
  * A VISTA dos lugares do terminal é em volta do rumo da frente do lote (o armazém olha para a rua de carga; a estação, para a
  * vila): ao_longo (de trás da frente), contra, lado, outro_lado, diagonal e cima.
@@ -130,33 +131,41 @@ final class CargaNaFerrovia {
 			return 0;
 		}
 		Alvo a = achados.get(indice);
-		double nx = -a.dz();
-		double nz = a.dx();
-		double[] para = switch (vista) {
-			case "contra" -> new double[] {-a.dx(), -a.dz()};
-			case "lado" -> new double[] {nx, nz};
-			case "outro_lado" -> new double[] {-nx, -nz};
-			case "diagonal" -> new double[] {(a.dx() + nx) / Math.sqrt(2), (a.dz() + nz) / Math.sqrt(2)};
-			case "cima" -> new double[] {0, 0};
-			default -> new double[] {a.dx(), a.dz()};
-		};
-		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
-		double camX = a.x() + para[0] * distancia;
-		double camZ = a.z() + para[1] * distancia;
-		double camY = a.y() + IntegerArgumentType.getInteger(ctx, "altura");
-		camY = Math.max(camY, rodovias.greide().chaoEm((int) Math.floor(camX), (int) Math.floor(camZ)) + 2);
-		double horizontal = Math.hypot(a.x() - camX, a.z() - camZ);
-		float pitch = vista.equals("cima") ? 90 : (float) Math.toDegrees(Math.atan2(camY + 1.62 - a.y(), Math.max(0.01, horizontal)));
-		float yaw = vista.equals("cima") ? (float) Math.toDegrees(Math.atan2(-a.dx(), a.dz()))
-				: (float) Math.toDegrees(Math.atan2(-(a.x() - camX), a.z() - camZ));
-		jogador.getAbilities().flying = true;
-		jogador.onUpdateAbilities();
-		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
+		mirar(ctx, jogador, rodovias, a.x(), a.y(), a.z(), a.dx(), a.dz(), vista);
 		String texto = String.format(Locale.ROOT, "[dd] ferrovia (%s) %d: %s, em (%.1f, %.1f, %.1f), %.0f blocos daqui", tipo, indice, a.descricao(), a.x(),
 				a.y(), a.z(), a.distancia());
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
+	}
+
+	/**
+	 * A câmera (o voo e o teleporte do jogador) a DIST blocos do alvo (x, y, z), ALT acima dele, na VISTA em volta da frente
+	 * (dx, dz) dele: ao_longo (de trás), contra, lado, outro_lado, diagonal e cima. Também a dos trens (TrensNaFerrovia).
+	 */
+	static void mirar(CommandContext<CommandSourceStack> ctx, ServerPlayer jogador, Rodovias rodovias, double x, double y, double z, double dx,
+			double dz, String vista) {
+		double nx = -dz;
+		double nz = dx;
+		double[] para = switch (vista) {
+			case "contra" -> new double[] {-dx, -dz};
+			case "lado" -> new double[] {nx, nz};
+			case "outro_lado" -> new double[] {-nx, -nz};
+			case "diagonal" -> new double[] {(dx + nx) / Math.sqrt(2), (dz + nz) / Math.sqrt(2)};
+			case "cima" -> new double[] {0, 0};
+			default -> new double[] {dx, dz};
+		};
+		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		double camX = x + para[0] * distancia;
+		double camZ = z + para[1] * distancia;
+		double camY = y + IntegerArgumentType.getInteger(ctx, "altura");
+		camY = Math.max(camY, rodovias.greide().chaoEm((int) Math.floor(camX), (int) Math.floor(camZ)) + 2);
+		double horizontal = Math.hypot(x - camX, z - camZ);
+		float pitch = vista.equals("cima") ? 90 : (float) Math.toDegrees(Math.atan2(camY + 1.62 - y, Math.max(0.01, horizontal)));
+		float yaw = vista.equals("cima") ? (float) Math.toDegrees(Math.atan2(-dx, dz)) : (float) Math.toDegrees(Math.atan2(-(x - camX), z - camZ));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
 	}
 
 	static int carga(CommandContext<CommandSourceStack> ctx) {
@@ -174,6 +183,11 @@ final class CargaNaFerrovia {
 		int trens = 0;
 		int maquinas = 0;
 		int porticos = 0;
+		int trensPostos = 0;
+		int maquinasPostas = 0;
+		int veiculos = 0;
+		boolean conferem = true;
+		Map<String, Integer> cenas = new TreeMap<>();
 		for (PlantaDoTerminal t : rodovias.terminaisPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Map<String, Object> lugar = new LinkedHashMap<>();
 			lugar.put("metropole", List.of(t.terminal().metropole().x(), t.terminal().metropole().z()));
@@ -195,11 +209,19 @@ final class CargaNaFerrovia {
 			lugar.put("ruas", t.ruas().size());
 			lugar.put("rua_da_cidade", rodovias.acessoDoTerminal(t.terminal().metropole()) != null);
 			lugar.put("altura", t.piso());
+			// o que o mod Carros pôs no lugar (M4A1b, parte 2): os trens e as máquinas, por cena (TrensNaFerrovia)
+			TrensNaFerrovia.Contagem postos = TrensNaFerrovia.contagem(rodovias, t);
+			lugar.put("postos", postos.json());
 			lugares.add(lugar);
 			g += t.galpoes();
 			trens += t.trens();
 			maquinas += t.maquinas();
 			porticos += t.portico() != null ? 1 : 0;
+			trensPostos += postos.trens();
+			maquinasPostas += postos.maquinas();
+			conferem &= postos.conferem();
+			veiculos += postos.veiculos();
+			postos.cenas().forEach((k, v) -> cenas.merge(k, v, Integer::sum));
 		}
 		List<Map<String, Object>> estacoes = new ArrayList<>();
 		Map<String, Integer> porTipo = new TreeMap<>();
@@ -227,6 +249,11 @@ final class CargaNaFerrovia {
 		totais.put("trens_por_galpao", g == 0 ? 0 : Math.round(1000.0 * trens / g) / 1000.0);
 		totais.put("maquinarios_por_galpao", g == 0 ? 0 : Math.round(1000.0 * maquinas / g) / 1000.0);
 		totais.put("estacoes", porTipo);
+		totais.put("trens_postos", trensPostos);
+		totais.put("maquinas_postas", maquinasPostas);
+		totais.put("veiculos_da_ferrovia", veiculos);
+		totais.put("cenas", cenas);
+		totais.put("postos_conferem_com_a_planta", conferem);
 		json.put("totais", totais);
 		json.put("terminais", lugares);
 		json.put("estacoes", estacoes);
@@ -243,7 +270,8 @@ final class CargaNaFerrovia {
 			return 0;
 		}
 		String texto = String.format(Locale.ROOT, "[dd] ferrovia carga '%s' (raio %d): %d terminais, %d galpões, %d trens, %d maquinários (%d pórticos); "
-				+ "estações %s; %.1f s", nome, raio, lugares.size(), g, trens, maquinas, porticos, porTipo, (System.nanoTime() - inicio) / 1e9);
+				+ "postos %d trens e %d máquinas (%s), %d veículos; estações %s; %.1f s", nome, raio, lugares.size(), g, trens, maquinas, porticos,
+				trensPostos, maquinasPostas, conferem ? "conferem" : "NÃO conferem", veiculos, porTipo, (System.nanoTime() - inicio) / 1e9);
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return 1;
