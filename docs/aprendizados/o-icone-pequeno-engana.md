@@ -27,7 +27,9 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
 - **A ferrugem da borda comeu a última coluna do P**, que fica na beira do octógono, e a placa lia
   "STOI". O desenho passou a enferrujar pouco (no máximo 25% da cor da ferrugem por cima).
 - **Um furo de bala na letra** (o furo e o anel de metal em volta, 3×3 pixels) fazia STOP ler "UTS". Os
-  furos passaram a cair longe do desenho.
+  furos passaram a cair longe do desenho. Sorteados no que sobrava, 3 dos 4 furos da placa de ônibus
+  caíam no contorno, onde o pixel transparente vira um dente na silhueta: o furo e o anel passaram a
+  ficar inteiros dentro da chapa, sem encostar um no outro.
 
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),

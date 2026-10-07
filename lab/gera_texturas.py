@@ -1400,22 +1400,33 @@ def _furada(frente, desenho, semente, furos=5):
     """Os furos de bala: o pixel do furo fica transparente; em volta, o metal cru e um pouco de ferrugem
     (a tinta saltou). Os furos nao caem em cima do desenho (a palavra, o simbolo). ⛑ 07/10/2026: antes a
     furada trazia tambem uma mancha de ferrugem; a ferrugem passou a ser a parte (_enferrujar, em graus),
-    e a furada ficou so' com os furos; e um furo na letra fazia STOP ler "UTS"."""
+    e a furada ficou so' com os furos; e um furo na letra fazia STOP ler "UTS". O furo e o anel 3x3 em
+    volta ficam inteiros na chapa, e um furo nao encosta no anel do outro (⛑ 07/10/2026: sorteado em
+    qualquer pixel da chapa, o furo caia no contorno e virava um dente na silhueta, 3 dos 4 da de
+    onibus; e 3 furos colados liam como um rasgo). Placa pequena fica com menos de 'furos'."""
     rng = np.random.default_rng(semente)
     img = frente.copy()
-    fora = img[..., 3] > 0
-    perto = np.pad(desenho, 1)
-    perto = np.any([perto[1 + dy:N + 1 + dy, 1 + dx:N + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)], axis=0)
-    ys, xs = np.nonzero(fora & ~perto)
+
+    def vizinhos(m):  # a mascara deslocada para os 9 pixels do anel 3x3 (fora da imagem conta como vazio)
+        p = np.pad(m, 1)
+        return [p[1 + dy:N + 1 + dy, 1 + dx:N + 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+
+    dentro = np.all(vizinhos(img[..., 3] > 0), axis=0)
+    livre = dentro & ~np.any(vizinhos(desenho), axis=0)
+    if not livre.any():  # a chapa toda desenhada: o anel pode encostar no desenho, o furo nao
+        livre = dentro & ~desenho
     for _ in range(furos):
+        ys, xs = np.nonzero(livre)
+        if len(ys) == 0:
+            break
         i = int(rng.integers(0, len(ys)))
         y, x = int(ys[i]), int(xs[i])
-        if 1 <= x <= N - 2 and 1 <= y <= N - 2:
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    if img[y + dy, x + dx, 3] > 0:
-                        img[y + dy, x + dx, :3] = hexa("#8E9092") if (dx + dy) % 2 else hexa("#6E4A30")
-            img[y, x, 3] = 0
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if img[y + dy, x + dx, 3] > 0:
+                    img[y + dy, x + dx, :3] = hexa("#8E9092") if (dx + dy) % 2 else hexa("#6E4A30")
+        img[y, x, 3] = 0
+        livre[max(0, y - 2):y + 3, max(0, x - 2):x + 3] = False
     return _envelhecer(img, rng, 0.05, 0.2)
 
 
