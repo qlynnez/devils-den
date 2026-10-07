@@ -60,6 +60,18 @@ def extra_de(m, c):
     return None
 
 
+def fora_da_caixa(m, c, meta):
+    """O cubo fica fora das medidas da ficha? Os engates dos trens (o passo, de engate a engate, é outra medida:
+    Ficha.trilho) e os grupos do META "foraDaCaixa" (a lança do reach stacker: só desenho, como os espelhos), com os filhos."""
+    fora = set(meta.get("foraDaCaixa", ())) | {"engates"}
+    gr = c["grupo"]
+    while gr and gr != "carro":
+        if gr.split("__")[0] in fora:
+            return True
+        gr = m.pais.get(gr, "carro")
+    return False
+
+
 def perfil(cubos, passo=1):
     """O perfil (a altura do teto ao longo do comprimento) em trechos de altura igual: [[de, até, alto]]."""
     z0 = math.floor(min(c["de"][2] for c in cubos))
@@ -85,7 +97,7 @@ def ficha(nome):
     meta = dict(CARROS.get(nome, {}))
     meta.update(g.METAS.get(nome, {}))
     base = [c for c in m.cubos if normal(c) and c["grupo"] != "rodas" or c["grupo"] == "rodas"]
-    base = [c for c in base if extra_de(m, c) is None]
+    base = [c for c in base if extra_de(m, c) is None and not fora_da_caixa(m, c, meta)]
     largura = round(max(c["ate"][0] for c in base) - min(c["de"][0] for c in base), 3)
     comprimento = round(max(c["ate"][2] for c in base) - min(c["de"][2] for c in base), 3)
     # o perfil da base: o do META (medido pelo agente com os grupos girados, que esta conta não gira) ou, sem ele,
@@ -139,12 +151,17 @@ def ficha(nome):
 def java(f):
     meta = f["meta"]
     tipo = meta.get("tipo", f["nome"].upper())
-    cat = CATEGORIA.get(f["nome"], "CARRO")
+    cat = meta.get("categoria", CATEGORIA.get(f["nome"], "CARRO"))
     linhas = [f"{tipo}(new Ficha(Categoria.{cat}, {f['comprimento']:g}, {f['largura']:g})"]
     linhas.append(f".abertura({meta.get('abertura', 0.0)}F{', true' if meta.get('tampaDeLado') else ''})")
     linhas.append(f".eixos({meta.get('eixoFrente', 0)}, {meta.get('eixoTras', 0)}).massa({meta.get('massa', 1.0)}F)")
     if meta.get("portas", 7) != 7:
         linhas.append(f".portas({meta['portas']})")
+    if "passo" in meta:
+        # os de trilho (M4A1b): o passo (de engate a engate), a meia distância entre os pivôs dos truques e o raio da roda
+        linhas.append(f".trilho({meta['passo']}, {meta['truque']}, {meta['raio']})")
+    if meta.get("corre"):
+        linhas.append(f".corre({meta['corre']})")
     if f["nome"] == "onibus":
         linhas.append(".portasADireita()")
     if meta.get("portasDobraveis"):

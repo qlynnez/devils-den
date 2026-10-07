@@ -233,11 +233,14 @@ def cortes_naturais(m, p, meio):
     mais; a tampa deitada de trás (o sedã) do mesmo jeito; o teto em 2x2."""
     xs = p["fatias"]
     novos = []
+    # os trens (M4A1b) têm a frente própria (m.frente_propria) e as pontas sem as formas dos carros: sem os cortes da
+    # ponta, que só multiplicariam os cubos (m.cortes_da_ponta = False; os outros veículos não mudam)
+    pontas = getattr(m, "cortes_da_ponta", True)
     for c in m.cubos:
         z = c.get("zona")
         pedacos = [c]
         cl = classe(c)
-        if z in ("frente", "traseira") and cl == "bloco":
+        if pontas and z in ("frente", "traseira") and cl == "bloco":
             for x in xs:
                 pedacos = [q for pp in pedacos for q in cortar(pp, 0, x)]
             if z == "frente" and c["ate"][1] > p["yc"] - 1:
@@ -257,7 +260,7 @@ def cortes_naturais(m, p, meio):
                     else:
                         fora.append(pp)
                 pedacos = fora
-        if z == "traseira" and cl == "placa_deitada":
+        if pontas and z == "traseira" and cl == "placa_deitada":
             for x in xs:
                 pedacos = [q for pp in pedacos for q in cortar(pp, 0, x)]
             fora = []
@@ -929,6 +932,12 @@ def lado(pecas, forma, p, meio, rng):
     cz = [zc - hw, zc - hw // 2, zc + hw // 2, zc + hw]
     for c0 in pecas:
         pedacos = [copy.deepcopy(c0)]
+        if p.get("corte_local") and (c0["ate"][2] <= cz[0] or c0["de"][2] >= cz[3]):
+            # o veículo comprido (os trens, M4A1b: p["corte_local"]): a peça longe da mossa fica inteira e reaproveita a
+            # caixa de UV da forma normal; cortada nas alturas da mossa, ela pediria outra caixa (o lado de 14 m inteiro,
+            # copiado a cada forma: a textura passava de 600 linhas). Os carros, sem a chave, não mudam
+            out.append(dict(pedacos[0], origem=c0["nome"]))
+            continue
         for z in cz:
             pedacos = [q for pp in pedacos for q in cortar(pp, 2, z)]
         for y in (y_lo, y_hi):
@@ -984,11 +993,15 @@ def variantes(m, p, meio, rng):
             continue
         # a cópia de cada peça na forma normal: a dona da caixa de UV que as amassadas do mesmo tamanho usam
         da_normal = {}
-        permitidas = PERMITIDAS.get(m.nome, {}).get(zona, FORMAS[zona])
+        # as formas do modelo: as do próprio modelo (os trens, M4A1b: m.permitidas) ou as da tabela
+        permitidas = (getattr(m, "permitidas", None) or PERMITIDAS.get(m.nome, {})).get(zona, FORMAS[zona])
         for i, forma in enumerate(FORMAS[zona]):
             if forma not in permitidas:
                 continue
-            if zona == "frente" and m.nome in FRENTE_RETA:
+            if zona == "frente" and getattr(m, "frente_propria", None) is not None:
+                # a frente que o modelo desenha (a locomotiva: lab/veiculos/_trem.py, frente_da_locomotiva)
+                novas = m.frente_propria(pecas, forma, m, meio)
+            elif zona == "frente" and m.nome in FRENTE_RETA:
                 novas = frente_reta(pecas, forma, m, meio)
             elif zona == "frente":
                 novas = ponta(pecas, forma, p, meio, rng)
@@ -1043,6 +1056,8 @@ def amassar(m, rng):
         if not any(c.get("zona") for c in m.cubos):
             return
         p = params_das_zonas(m, meio)
+        if getattr(m, "corte_local", False):
+            p["corte_local"] = True
     cortes_naturais(m, p, meio)
     variantes(m, p, meio, rng)
 
@@ -1064,12 +1079,28 @@ def retangulos(w, h, d):
     return rs
 
 
-def empacotar_mapa(cubos, largura, altura_max=4096):
+def _caixa(c):
+    """A largura e a altura da caixa de UV inteira do cubo (os dois retângulos)."""
+    rs = retangulos(*tam_inteiro(c))
+    return (max(r[0] + r[2] for r in rs), max(r[1] + r[3] for r in rs)) if rs else (0, 0)
+
+
+# as ordens de empacotar: a de sempre (o maior retângulo primeiro) e, nos tipos com m.altura_livre (os trens, M4A1b), as
+# que o empacotar experimenta (a caixa mais alta, a de maior área de contorno, a mais larga) para ficar com a menor altura
+ORDENS = {
+    "maior_ret": lambda c: -max([r[2] * r[3] for r in retangulos(*tam_inteiro(c))] or [0]),
+    "alto": lambda c: (-_caixa(c)[1], -_caixa(c)[0]),
+    "contorno": lambda c: -_caixa(c)[0] * _caixa(c)[1],
+    "largo": lambda c: (-_caixa(c)[0], -_caixa(c)[1]),
+}
+
+
+def empacotar_mapa(cubos, largura, altura_max=4096, ordem="maior_ret"):
     """Arruma as caixas de UV num mapa de ocupação, usando os cantos d x d que a caixa de entidade deixa vazios
     (a imagem integral acha o primeiro lugar livre). Devolve a altura usada."""
     ocupado = np.zeros((altura_max, largura), bool)
     usado = 0
-    ordem = sorted(cubos, key=lambda c: -max([r[2] * r[3] for r in retangulos(*tam_inteiro(c))] or [0]))
+    ordem = sorted(cubos, key=ORDENS[ordem])
     for c in ordem:
         w, h, d = tam_inteiro(c)
         rs = retangulos(w, h, d)
@@ -1260,16 +1291,54 @@ def camada_da_pintura(material, base, base2):
     return base, None
 
 
+def compartilhar(m):
+    """As peças com a mesma "uv_chave" (os trens, M4A1b), o mesmo tamanho e as mesmas faces dividem a caixa de UV: a
+    primeira é a dona, as outras usam a caixa dela (uv_de). Assim os dois truques do vagão, as rodas, os engates e os
+    painéis dos dois lados (com as duas faces pintadas: o lado direito mostra a face de dentro da caixa do esquerdo)
+    pagam a textura uma vez só. A peça amassada (com "dano") e os adesivos têm a caixa deles. Os veículos sem a chave
+    não mudam."""
+    donos = {}
+    for c in m.cubos:
+        chave = c.get("uv_chave")
+        if chave is None or "uv_de" in c or c.get("dano") or c.get("classe") == "adesivo":
+            continue
+        k = (chave, tuple(round(v, 3) for v in tamanho(c)), tuple(sorted(c["faces"].items())))
+        if k in donos:
+            c["uv_de"] = donos[k]
+        else:
+            donos[k] = c
+
+
 def empacotar(m):
     """As caixas de UV dos cubos (o mapa de ocupação); as peças amassadas do mesmo tamanho da normal usam a
-    caixa dela (uv_de). A altura da textura é a potência de 2 que couber."""
+    caixa dela (uv_de). A altura da textura é a potência de 2 que couber; nos tipos com m.altura_livre (os trens,
+    M4A1b), o múltiplo de 16 que couber (o jogo aceita a altura que não é potência de 2: a regra era só deste
+    gerador; o estudo dos trens, 06/10/2026, mediu 37% a menos na locomotiva)."""
+    compartilhar(m)
     proprios = [c for c in m.cubos if "uv_de" not in c]
-    usado = empacotar_mapa(proprios, m.lado)
+    if getattr(m, "altura_livre", False):
+        # experimenta as ordens e fica com a de menor altura (a mesma ordem dá sempre o mesmo resultado)
+        melhor = None
+        for ordem in ("alto", "contorno", "largo", "maior_ret"):
+            usado = empacotar_mapa(proprios, m.lado, ordem=ordem)
+            if melhor is None or usado < melhor[0]:
+                melhor = (usado, [list(c["uv"]) for c in proprios])
+        usado = melhor[0]
+        for c, uv in zip(proprios, melhor[1]):
+            c["uv"] = uv
+    else:
+        usado = empacotar_mapa(proprios, m.lado)
     for c in m.cubos:
         if "uv_de" in c:
-            c["uv"] = list(c["uv_de"]["uv"])
+            dono = c["uv_de"]
+            while "uv_de" in dono:
+                dono = dono["uv_de"]
+            c["uv"] = list(dono["uv"])
     # as linhas que as caixas ocupam (passar da potência de 2 dobra a memória do tipo: conferir depois de mexer)
     m.linhas_usadas = usado
+    if getattr(m, "altura_livre", False):
+        m.altura_textura = max(16, -(-usado // 16) * 16)
+        return
     m.altura_textura = 16
     while m.altura_textura < usado:
         m.altura_textura *= 2

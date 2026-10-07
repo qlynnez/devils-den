@@ -2,6 +2,8 @@ package com.devilsden.carros;
 
 import java.util.Locale;
 
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
+
 /**
  * Os tipos de veículo (M4a; os novos no ajuste do M4a, pedido do dono de 06/10/2026: "ônibus, pickups, carros de
  * polícia, ambulância, caminhões de carga, caminhões de bombeiro... motos... bicicletas"). As medidas são as dos
@@ -10,6 +12,12 @@ import java.util.Locale;
  * longo do veículo ({de, até, altura}; o trecho de um acessório leva o bit dele: {de, até, altura, bit}).
  * lab/tipos_java.py tira as fichas do modelo; o CarrosTest confere que batem. Os números de chance e de massa são
  * proposta do agente.
+ * <p>
+ * OS TRENS E O MAQUINÁRIO (M4A1b; o dono, 06/10/2026: trens e maquinário "esparsos, muitas vezes descarrilados e
+ * enferrujados"), no fim do enum (a ordem dos de antes não muda: a Mistura e as fichas guardadas leem pelo nome e pela
+ * ordem): a locomotiva e os vagões (Categoria.TREM, com a ficha do trilho: o passo de engate a engate, os pivôs dos truques
+ * e a roda; o chão do modelo é o topo do trilho), os contêineres (CARGA), as máquinas do pátio e da via (MAQUINA) e o truque
+ * solto (PECA). Nenhum deles aparece na rua (Categoria.daRua; Mistura).
  */
 public enum TipoDeCarro {
 	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
@@ -68,22 +76,81 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"cesta", "garupa"}, new double[] {0.2, 0.35})
 			.secao(new double[][] {{-0.5, 0}, {0.5, 0}, {4.5, 2}, {5, 15}, {5, 16}, {-5, 16}, {-5, 15}, {-4.5, 5}})
-			.perfil(new int[][] {{-14, 14, 16}}));
+			.perfil(new int[][] {{-14, 14, 16}})),
+	// --- M4A1b: os trens e o maquinário (lab/veiculos/; as fichas, do lab/tipos_java.py) ---
+	LOCOMOTIVA(new Ficha(Categoria.TREM, 304, 46).abertura(0.0F).eixos(-104, 104).massa(120.0F).portas(3).trilho(320, 104, 8).afunda(0)
+			.formas(0b111, 0b1, 0b11, 0b11111, 0b11111)
+			.extras(new String[] {"antena", "buzina", "quebra_sol"}, new double[] {0.6, 0.8, 0.4}, 0, 1)
+			.perfil(new int[][] {{-152, -147, 24}, {-147, -128, 46}, {-128, -92, 68}, {-92, 152, 62}, {-102, -98, 78, 0}, {-116, -108, 71, 1},
+				{-131, -128, 61, 2}})),
+	VAGAO_FECHADO(new Ficha(Categoria.TREM, 228, 48).abertura(0.0F).eixos(-80, 80).massa(30.0F).portas(3).trilho(244, 80, 7).corre(36).semRodas(5)
+			.afunda(0).formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.perfil(new int[][] {{-114, 114, 64}})),
+	VAGAO_TANQUE(new Ficha(Categoria.TREM, 200, 46).abertura(-1.3F).eixos(-68, 68).massa(25.0F).portas(4).trilho(216, 68, 7).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b11111, 0b11111)
+			.perfil(new int[][] {{-100, 100, 63}, {-8, 8, 67}})),
+	GONDOLA(new Ficha(Categoria.TREM, 180, 46).abertura(0.0F).eixos(-58, 58).massa(22.0F).portas(0).trilho(196, 58, 7).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b11111, 0b11111)
+			.extras(new String[] {"minerio", "sucata"}, new double[] {0, 0})
+			.perfil(new int[][] {{-90, 90, 48}})),
+	PLATAFORMA(new Ficha(Categoria.TREM, 230, 46).abertura(0.0F).eixos(-82, 82).massa(18.0F).portas(0).trilho(246, 82, 7).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-115, 115, 21}})),
+	CONTEINER_20(new Ficha(Categoria.CARGA, 96, 39).abertura(-1.9F, true).eixos(0, 0).massa(4.0F).portas(4).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.perfil(new int[][] {{-48, 48, 41}})),
+	CONTEINER_40(new Ficha(Categoria.CARGA, 194, 39).abertura(-1.9F, true).eixos(0, 0).massa(6.0F).portas(4).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.perfil(new int[][] {{-97, 97, 41}})),
+	TRUQUE(new Ficha(Categoria.PECA, 42, 35).abertura(0.0F).eixos(-13, 13).massa(2.5F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-21, 21, 16}})),
+	EMPILHADEIRA(new Ficha(Categoria.MAQUINA, 64, 22).abertura(0.0F).eixos(-13, 12).massa(3.8F).portas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"botijao"}, new double[] {0.6})
+			.perfil(new int[][] {{-42, -26, 2}, {-26, 22, 36}})),
+	REACH_STACKER(new Ficha(Categoria.MAQUINA, 176, 66).abertura(0.0F).eixos(-53, 62).massa(70.0F).portas(1).semRodas(10).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-88, -74, 28}, {-74, -38, 30}, {-38, -32, 52}, {-32, -31, 30}, {-31, 3, 66}, {3, 26, 30}, {26, 66, 50}, {66, 69, 58},
+				{69, 74, 50}, {74, 88, 46}})),
+	AUTO_DE_LINHA(new Ficha(Categoria.MAQUINA, 76, 34).abertura(0.0F).eixos(-20, 20).massa(3.0F).portas(3).trilho(76, 20, 5).semRodas(5).afunda(0)
+			.formas(0b1, 0b1, 0b11, 0b11111, 0b11111)
+			.extras(new String[] {"bagageiro", "giroflex"}, new double[] {0.4, 0.7}, 0, 1)
+			.perfil(new int[][] {{-38, -36, 11}, {-36, -31, 12}, {-31, 23, 37}, {23, 24, 12}, {24, 34, 19}, {34, 36, 12}, {36, 38, 11}, {-8, 22, 41, 0},
+				{-13, -7, 41, 1}}));
 
-	/** O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). */
+	/**
+	 * O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). Os do M4A1b, no fim: TREM (a
+	 * locomotiva e os vagões), CARGA (o contêiner: veículo só em cima da plataforma e na garra do reach stacker; a pilha do
+	 * pátio é de blocos), MAQUINA (a empilhadeira, o reach stacker, o auto de linha) e PECA (o truque solto).
+	 */
 	public enum Categoria {
-		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA;
+		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA, TREM, CARGA, MAQUINA, PECA;
 
 		public boolean duasRodas() {
 			return this == MOTO || this == BICICLETA;
 		}
+
+		/** Aparece nas ruas, nas rodovias e nos lotes (a Mistura)? Os do M4A1b não: vêm do trilho e do pátio. */
+		public boolean daRua() {
+			return this.ordinal() <= BICICLETA.ordinal();
+		}
 	}
 
 	/**
-	 * Até onde (blocos) um pedaço do veículo fica do bloco do meio: o ônibus (11 x 2,5 blocos) dá 5,6. A busca do
-	 * bloco do meio (ParteDoCarro) e os carros perto de um chunk (Frota.perto) usam esse alcance.
+	 * A meia bitola (px: o eixo de cada trilho, do eixo da via), a constante ÚNICA da bitola, das Ruínas (o dono, 07/10/2026:
+	 * "Deixe o trilho com 3 blocos de largura"): as rodas dos truques ficam nela (lab/veiculos/_trem.py lê a mesma; o
+	 * TrensTest confere nos modelos).
 	 */
-	public static final int ALCANCE = 7;
+	public static final double MEIA_BITOLA = GeometriaDoTrilho.MEIA_BITOLA;
+
+	/**
+	 * Até onde (blocos) um pedaço do veículo fica do bloco do meio: a meia diagonal do maior do enum, para cima, mais 1. O
+	 * ônibus (11 x 2,5 blocos) dava 7; a locomotiva (19 x 2,9) dá 11 (M4A1b; a crítica do M4A1, 2.8: o alcance sai do enum).
+	 * A busca do bloco do meio (ParteDoCarro) e os carros perto de um chunk (Frota.perto) usam esse alcance (na Frota, o
+	 * alcance maior só olha uns veículos a mais: os de antes não mudam de lugar).
+	 */
+	public static final int ALCANCE = alcanceDoEnum();
 	/** O que abre: a porta da esquerda, a da direita e a tampa (o porta-malas, o banco da moto). */
 	public static final int PORTA_ESQUERDA = 1;
 	public static final int PORTA_DIREITA = 2;
@@ -133,6 +200,16 @@ public enum TipoDeCarro {
 	public final int extrasDoTeto;
 	/** As formas que o modelo tem em cada zona (o bit f: a forma f; Amassado). */
 	private final int[] formas;
+	/**
+	 * Os de trilho (M4A1b; 0 nos outros): o PASSO (px, de engate a engate: dois vagões engatados ficam a um passo, meio de
+	 * cada um, de meio a meio), o TRUQUE (px, a meia distância entre os pivôs dos dois truques, ou entre os dois rodeiros do
+	 * auto de linha) e o raio da roda (px). O chão do modelo deles é o topo do trilho.
+	 */
+	public final int passo;
+	public final int truque;
+	public final int raioDaRoda;
+	/** A porta que corre (px que ela anda para trás, aberta: o vagão fechado), ou 0 (a porta gira na dobradiça). */
+	public final int corre;
 	private final int[][] perfil;
 	/** A seção da moto e da bicicleta (pixels, x para a direita e y para cima), ou null (a dos outros é o retângulo). */
 	private final double[][] secao;
@@ -159,6 +236,24 @@ public enum TipoDeCarro {
 		this.formas = f.formas;
 		this.perfil = f.perfil;
 		this.secao = f.secao;
+		this.passo = f.passo;
+		this.truque = f.truque;
+		this.raioDaRoda = f.raioDaRoda;
+		this.corre = f.corre;
+	}
+
+	/** Anda no trilho (a locomotiva, os vagões, o auto de linha): o chão do modelo é o topo do trilho. */
+	public boolean deTrilho() {
+		return this.passo > 0;
+	}
+
+	/** O ALCANCE: a meia diagonal do maior tipo (blocos), para cima, mais 1. */
+	private static int alcanceDoEnum() {
+		double maior = 0;
+		for (TipoDeCarro t : values()) {
+			maior = Math.max(maior, Math.hypot(t.comprimento / 2.0, t.largura / 2.0) / 16.0);
+		}
+		return (int) Math.ceil(maior) + 1;
 	}
 
 	/** O nome do arquivo (hatch, seda, onibus...). */
@@ -417,6 +512,10 @@ public enum TipoDeCarro {
 		int[] formas = TODAS;
 		int[][] perfil;
 		double[][] secao;
+		int passo;
+		int truque;
+		int raioDaRoda;
+		int corre;
 
 		Ficha(Categoria categoria, int comprimento, int largura) {
 			this.categoria = categoria;
@@ -494,6 +593,20 @@ public enum TipoDeCarro {
 
 		Ficha secao(double[][] s) {
 			this.secao = s;
+			return this;
+		}
+
+		/** O de trilho: o passo (de engate a engate), a meia distância entre os pivôs dos truques e o raio da roda (px). */
+		Ficha trilho(int passoPx, int truquePx, int raio) {
+			this.passo = passoPx;
+			this.truque = truquePx;
+			this.raioDaRoda = raio;
+			return this;
+		}
+
+		/** A porta que corre: quantos px ela anda para trás, aberta (o vagão fechado). */
+		Ficha corre(int px) {
+			this.corre = px;
 			return this;
 		}
 

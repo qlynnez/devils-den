@@ -21,6 +21,12 @@ import com.devilsden.ruinas.povoado.Povoados;
  * - a POLÍCIA tem a farda da cidade (o par de cores: a lataria e a faixa); a AMBULÂNCIA, a faixa da cidade; o
  *   BOMBEIRO, o vermelho (ou o verde-limão) da cidade.
  * Tudo sai de um sorteio à parte, pela semente do veículo: a sequência da Frota não muda. Conta pura.
+ * <p>
+ * OS TRENS E O MAQUINÁRIO (M4A1b; o estudo dos trens, 2.3, proposta do agente; sem logotipo nem nome de empresa): a
+ * LOCOMOTIVA tem dois tons, a "companhia" da linha (um de 6 esquemas, pela semente da linha: locomotiva); os VAGÕES, as cores
+ * de vagão (o marrom-óxido mais que todas); o TANQUE, o preto, o branco, o cinza e a prata; o CONTÊINER, as cores de
+ * contêiner; as MÁQUINAS, o amarelo e o laranja; tudo desbotado (o tom, como os carros). A ferrugem dos trens é mais
+ * (ferrugemDaFerrovia: "enferrujados", pede o dono).
  */
 public final class Pinturas {
 	/** As cores comuns (Frota.PALETA) e os tons de cada uma, com o subpeso. */
@@ -60,6 +66,22 @@ public final class Pinturas {
 	private static final int[] ESCOLAR = {0xC8A23A, 1, 0xD0AC48, 1, 0xBC9632, 1};
 	private static final int PRETO_DO_ESCOLAR = 0x2E2C2A;
 	private static final int POEIRA = 0xC8BFAE;
+	/** As "companhias" das locomotivas: {a cor 1 (o capô, a cabine), a cor 2 (o estrado, a faixa, o teto da cabine)}. */
+	static final int[][] COMPANHIAS = {
+		{0xB0802E, 0x2E2C2A}, // ocre e preto
+		{0xC0682C, 0x4A4C4E}, // laranja e grafite
+		{0x3A5478, 0xC8A440}, // azul e amarelo
+		{0x8A3E2A, 0x7A7C7C}, // óxido e cinza
+		{0x34503C, 0xC8A440}, // verde-escuro e amarelo
+		{0xCCCCC2, 0x3A5478}, // gelo e azul
+	};
+	private static final int[] VAGAO = {0x6E3A2A, 35, 0x6B6E72, 20, 0x2E2F31, 15, 0x8E4A36, 10, 0x3C5646, 8, 0x2E5A62, 6, 0xC8A440, 3, 0xB0652F, 3};
+	private static final int[] TANQUE_DE_TREM = {0x2E2F31, 50, 0xD0CEC6, 25, 0x7A7C7E, 15, 0xA9ABAD, 10};
+	private static final int[] CONTEINER = {0x3F5C80, 20, 0x8E3328, 15, 0x7A7C7E, 15, 0x4C7A4A, 12, 0xB0652F, 10, 0x6E4A32, 10, 0xD0CEC6, 8, 0xC8A23A, 5,
+		0xB8A888, 5};
+	private static final int[] MAQUINA = {0xC8A23A, 50, 0xC0702C, 30, 0x9A3A2E, 10, 0x3F5C80, 10};
+	/** O preto enferrujado do truque solto (ele não tem pintura: a cor não aparece). */
+	private static final int TRUQUE = 0x3A3430;
 
 	/** A pintura de um veículo: a cor, a cor 2 (-1: não tem) e os acessórios. */
 	public record Pintura(int cor, int cor2, int extras) {
@@ -78,6 +100,10 @@ public final class Pinturas {
 		double[] chances = new double[t.quantosExtras()];
 		for (int i = 0; i < chances.length; i++) {
 			chances[i] = t.chance(i);
+		}
+		if (!t.categoria.daRua()) {
+			// os trens e o maquinário (M4A1b): a "cidade" faz o papel da linha (a companhia da locomotiva)
+			return daFerrovia(t, cidade, q);
 		}
 		boolean naRodovia = lugar == Mistura.Lugar.RODOVIA || lugar == Mistura.Lugar.FILA;
 		switch (t) {
@@ -149,6 +175,51 @@ public final class Pinturas {
 			}
 		}
 		return new Pintura(cor, cor2, extras);
+	}
+
+	/**
+	 * A pintura de um veículo dos trilhos ou do pátio (M4A1b). 'linha': a semente da linha (ou do pátio) dele, que escolhe a
+	 * companhia da locomotiva (todas as locomotivas da linha com o mesmo esquema, cada uma no seu tom); q: o sorteio próprio do
+	 * veículo. Os acessórios pela chance de cada um; a carga da gôndola, um ou outro (minério 40%, sucata 15%, vazia 45%).
+	 */
+	public static Pintura daFerrovia(TipoDeCarro t, long linha, SplittableRandom q) {
+		int cor;
+		int cor2 = -1;
+		switch (t) {
+			case LOCOMOTIVA -> {
+				int[] c = COMPANHIAS[companhia(linha)];
+				cor = tom(c[0], q);
+				cor2 = tom(c[1], q);
+			}
+			case VAGAO_TANQUE -> cor = tom(pesado(TANQUE_DE_TREM, q.nextDouble()), q);
+			case CONTEINER_20, CONTEINER_40 -> cor = tom(pesado(CONTEINER, q.nextDouble()), q);
+			case EMPILHADEIRA, REACH_STACKER, AUTO_DE_LINHA -> cor = tom(pesado(MAQUINA, q.nextDouble()), q);
+			case TRUQUE -> cor = TRUQUE;
+			default -> cor = tom(pesado(VAGAO, q.nextDouble()), q);
+		}
+		int extras = 0;
+		if (t == TipoDeCarro.GONDOLA) {
+			double u = q.nextDouble();
+			extras = u < 0.40 ? t.bit("minerio") : u < 0.55 ? t.bit("sucata") : 0;
+		} else {
+			for (int i = 0; i < t.quantosExtras(); i++) {
+				if (q.nextDouble() < t.chance(i)) {
+					extras |= 1 << i;
+				}
+			}
+		}
+		return new Pintura(cor, cor2, extras);
+	}
+
+	/** A companhia (o esquema de duas cores) das locomotivas da linha: de 0 a 5, pela semente da linha. */
+	public static int companhia(long linha) {
+		return Math.min(COMPANHIAS.length - 1, (int) (daCidade(linha, 0x7E3A_0851L) * COMPANHIAS.length));
+	}
+
+	/** A ferrugem de um trem ou de uma máquina (M4A1b; o estudo, 2.3): pouca 15%, média 45%, muita 40% ("enferrujados"). */
+	public static int ferrugemDaFerrovia(SplittableRandom q) {
+		double u = q.nextDouble();
+		return u < 0.15 ? 1 : u < 0.60 ? 2 : 3;
 	}
 
 	/** O escolar (o ônibus da frente da escola): amarelo e preto, às vezes com o braço de parada e o ar. */

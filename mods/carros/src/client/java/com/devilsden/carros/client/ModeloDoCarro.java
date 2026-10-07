@@ -32,6 +32,9 @@ import net.minecraft.resources.ResourceLocation;
  * pivô no "origin" dele, como o exportador do Blockbench faz (o osso "<cubo>_r1").
  * As partes que se mexem: as duas portas da frente (no ônibus, as folhas delas), o porta-malas, as rodas e os aros
  * (a roda sem o pneu); e as formas de cada zona ("<pai>__<zona>_<forma>"): uma aparece, as outras somem (amassar).
+ * Os trens e as máquinas (M4A1b) têm mais, achadas pelo nome do grupo (null no tipo que não tem): os dois truques
+ * ("truque_0", "truque_1"), o garfo da empilhadeira ("garfo"), a lança do reach stacker ("lanca") e a garra dela
+ * ("spreader"); o CarroRenderer as põe na pose do Mecanismo da ficha, a partir da pose do arquivo (resetPose).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -53,13 +56,19 @@ public final class ModeloDoCarro {
 	/** Os acessórios (os grupos extra_*), na ordem do TipoDeCarro (o bit i do Carro.extras); null se o modelo não tem. */
 	public final ModelPart[] extras;
 	public final ResourceLocation[] detalhes = new ResourceLocation[3];
+	/** Os truques dos trens ([0] o da frente, [1] o de trás; null o que o modelo não tem). */
+	public final ModelPart[] truques = new ModelPart[2];
+	/** O garfo da empilhadeira, a lança do reach stacker e a garra dela (null nos outros). */
+	public final ModelPart garfo;
+	public final ModelPart lanca;
+	public final ModelPart spreader;
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
 	private static final Pattern VARIANTE = Pattern.compile("__(frente|traseira|teto|lado_e|lado_d)_(\\d)$");
 	/** As partes de cada forma de cada zona: [zona][forma] (null: o modelo não tem). */
 	@SuppressWarnings("unchecked")
 	private final List<ModelPart>[][] variantes = new List[Amassado.Zona.values().length][8];
 
-	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2) {
+	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2, boolean detalheUnico) {
 		this.raiz = raiz;
 		for (List<String> caminho : caminhos) {
 			ModelPart p = raiz;
@@ -94,9 +103,16 @@ public final class ModeloDoCarro {
 		}
 		String[] vidros = {"inteiro", "trincado", "sem"};
 		for (int i = 0; i < 3; i++) {
-			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[i] + ".png");
+			// o tipo sem vidro (os vagões, o contêiner, a empilhadeira: M4A1b) tem um PNG de detalhes só: os três apontam para
+			// ele (uma textura na placa de vídeo em vez de três; lab/gera_carros.py, detalhe_unico)
+			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[detalheUnico ? 0 : i] + ".png");
 			this.ferrugem[i] = DevilsDenCarros.id("textures/carro/" + n + "_ferrugem_" + (i + 1) + ".png");
 		}
+		this.truques[0] = this.partes.get("truque_0");
+		this.truques[1] = this.partes.get("truque_1");
+		this.garfo = this.partes.get("garfo");
+		this.lanca = this.partes.get("lanca");
+		this.spreader = this.partes.get("spreader");
 	}
 
 	/** As quatro folhas das portas dobráveis ("porta_esquerda_f0"...), ou null se o modelo não tem alguma. */
@@ -131,8 +147,11 @@ public final class ModeloDoCarro {
 		}
 	}
 
-	/** Lê o .bbmodel (já aberto em JSON). */
-	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2) {
+	/**
+	 * Lê o .bbmodel (já aberto em JSON). 'detalheUnico': o tipo só tem o PNG dos detalhes do vidro inteiro (os sem vidro).
+	 * A altura da textura é a do arquivo (os trens: múltiplo de 16, não potência de 2).
+	 */
+	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2, boolean detalheUnico) {
 		JsonObject resolucao = json.getAsJsonObject("resolution");
 		int largura = resolucao.get("width").getAsInt();
 		int altura = resolucao.get("height").getAsInt();
@@ -148,7 +167,7 @@ public final class ModeloDoCarro {
 				grupo(malha.getRoot(), g.getAsJsonObject(), new float[3], elementos, List.of(), caminhos);
 			}
 		}
-		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2);
+		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2, detalheUnico);
 	}
 
 	private static void grupo(PartDefinition pai, JsonObject g, float[] origemDoPai, Map<String, JsonObject> elementos, List<String> caminhoDoPai,
