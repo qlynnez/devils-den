@@ -1,6 +1,6 @@
 ---
 title: O desenho de 12 pixels engana; confira na prévia se ele lê como o objeto
-atualizado: 06/10/2026
+atualizado: 07/10/2026
 forca: ÚTIL
 tema: jogo
 responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não se entende no jogo" · "a textura parece outra coisa"
@@ -23,6 +23,12 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
   a sacola pela etiqueta de preço. A cruz, a bomba, o carrinho, a estrela e a chama passaram de
   primeira.
 
+07/10/2026, a PARE com STOP e a ferrugem das placas (lab/gera_texturas.py, _enferrujar e _furada):
+- **A ferrugem da borda comeu a última coluna do P**, que fica na beira do octógono, e a placa lia
+  "STOI". O desenho passou a enferrujar pouco (no máximo 25% da cor da ferrugem por cima).
+- **Um furo de bala na letra** (o furo e o anel de metal em volta, 3×3 pixels) fazia STOP ler "UTS". Os
+  furos passaram a cair longe do desenho.
+
 ## Como usar
 - Todo desenho pequeno: os letreiros, os ícones dos itens do loot (M3d), as marcas dos carros (M4),
   os símbolos da radiação (M5).
@@ -32,6 +38,11 @@ responde: "vamos fazer um letreiro (placa, símbolo, ícone)" · "o desenho não
 ## Os limites
 - **A prévia não é o jogo.** No jogo, o letreiro aparece pequeno e de lado; o dono aprova pela foto.
 - **Sem palavras:** o estilo é "sem país" (o dono, 04/10/2026), e letras viram rabisco nesse tamanho.
+  A única exceção é a PARE, que leva STOP, em inglês, por decisão do dono de 07/10/2026 ("Você pode
+  escrever a palavra 'stop'; isso é válido. Use o termo em inglês"): 4 letras da fonte de 3×5 cabem
+  nos 15 pixels do octógono, com o anel branco aberto nas linhas do texto.
+- **Em cima do desenho, nada que mude a letra:** a ferrugem, o furo ou a sujeira na letra trocam a
+  palavra (STOI, UTS). Proteja os pixels do desenho e confira o pior grau.
 
 ## De onde veio
-`lab/gera_texturas.py` (DESENHOS, _letreiro) · [[../arquitetura/08-cidades-e-estradas]] · [[arte-texturas-e-modelos]]
+`lab/gera_texturas.py` (DESENHOS, _letreiro, placa_pare, _enferrujar, _furada) · [[../arquitetura/08-cidades-e-estradas]] · [[arte-texturas-e-modelos]]

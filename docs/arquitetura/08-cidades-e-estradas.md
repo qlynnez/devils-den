@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 06/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua e comparar_pare do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare e placas do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -438,7 +438,7 @@ placas de vez em quando (PARE, pedestres, atenção). Os números são proposta 
 uma rodovia, de uma vez, e fica guardada (Rodovias.sinalizacao, sinalizacaoDaRodovia). Ela diz qual
 bloco vai em qual lugar; o Mobiliario escreve, chunk a chunk, a parte de cada peça que cai no chunk,
 na Estrada.place, depois dos prédios (o entulho já caiu) e antes dos carros. Tudo sai da semente
-(canais 801 a 863 do Povoados.dado) e da altura do asfalto (Greide), nunca do mundo: o braço do
+(canais 801 a 864 do Povoados.dado) e da altura do asfalto (Greide), nunca do mundo: o braço do
 semáforo, o poste caído e o abrigo, que passam de um chunk para o outro, ficam iguais, gere-se primeiro
 o chunk que for. Onde fica a calçada e a pista sai do Leito, a mesma regra da Estrada (que passou a
 usar o Leito.faixa). A altura da peça em pé repete a da calçada: sem a laje, em cima da calçada; com a
@@ -450,9 +450,10 @@ lê o chão da própria coluna (o buraco, a areia).
 | semáforo | em parte dos cruzamentos de 3 ou 4 ruas, longe das rodovias (30 blocos) e fora do centro: na metrópole, 80% dos de avenida com avenida, 40% dos de avenida com rua, 7% dos de rua com rua (no T, menos; da 0,8 do raio para fora, metade); na vila, 20% dos da cruz principal até 0,55 do raio. De 2 a 4 postes (o primeiro par na diagonal, servindo os 4 sentidos), cada um na esquina à direita de quem chega, depois do cruzamento, numa coluna sorteada do quadrado 2x2 da esquina |
 | o poste | a coluna simples (a cabeça no alto, às vezes outra embaixo dela) ou, só na metrópole, com o braço sobre a rua que cruza e a cabeça pendurada no meio da faixa (70% sobre a avenida; na avenida, às vezes outra cabeça); a altura varia 1 bloco. O estado: apagado (30%; as lentes quebradas sorteadas pela posição), torto (20%: a cabeça balançando ou tombada, a outra virada; às vezes a ponta do braço caiu com a cabeça), amassado (12%: o toco e o poste dobrado para fora, a cabeça no chão), caído (14%: o poste deitado no chão para dentro do cruzamento, a cabeça na ponta), só a estrutura (17%: sem as cabeças ou só a carcaça) e sumido (7%: o toco). Perto de uma explosão, e em 15% dos cruzamentos ("arrasados"), só caído, sumido ou estrutura |
 | faixa de pedestre | o asfalto do bioma pintado (o bloco faixa_de_pedestre, com a laje na rua de meio bloco), na primeira janela de linhas junto do cruzamento em que a pista é toda da rua (2 linhas na rua, 3 na avenida). Nos cruzamentos com semáforo, cada rua com 55%; nos outros, 30% (avenida com avenida), 25% (avenida com rua) e 10% (rua com rua) dos cruzamentos da metrópole, numa ou duas ruas; na vila, 15% (cruz principal) e 4%, numa rua. A tinta gasta de 15% a 60% em cada faixa |
-| PARE | sem semáforo: a perna do T (30%); a rua que chega na avenida (metade dos cruzamentos, 70% de cada rua); a rua que chega na cruz principal da vila (25%); nos cruzamentos de rua com rua, 10% (8% na vila), na rua que não é a preferencial. Na calçada, à direita de quem chega, antes da faixa, olhando para quem chega. Sem a palavra até o dono decidir (Sinalizacao.PARE_COM_PALAVRA; a placa_pare_escrita existe) |
+| PARE | sem semáforo: a perna do T (30%); a rua que chega na avenida (metade dos cruzamentos, 70% de cada rua); a rua que chega na cruz principal da vila (25%); nos cruzamentos de rua com rua, 10% (8% na vila), na rua que não é a preferencial. Na calçada, à direita de quem chega, antes da faixa, olhando para quem chega. Com a palavra STOP, em inglês: o dono, 07/10/2026, "Você pode escrever a palavra 'stop'; isso é válido" (Sinalizacao.PARE_COM_PALAVRA, a placa_pare_escrita; a placa_pare, sem palavra, segue registrada para o `/dd comparar_pare`) |
 | pedestres e atenção | a de pedestres antes de uma faixa sem semáforo (35%), nunca com a PARE; a de atenção em 3% dos cruzamentos sem semáforo |
-| a placa | inteira (45%), torta (22%), caída de costas atrás do pé (15%), só o toco (12%) ou sumida (6%); 30% furadas de bala |
+| a placa | inteira (45%), torta (22%), caída de costas atrás do pé (15%), só o toco (12%) ou sumida (6%); 30% furadas de bala (só os furos, longe do desenho) |
+| a ferrugem da placa | o dono, 07/10/2026: "aplique a mesma lógica do efeito de ferrugem em todas as placas, da mesma forma que temos nos veículos". Toda placa tem: pouca (35%), média (40%) ou muita (25%), as chances dos veículos (Sinalizacao.grauDaFerrugem, pela coluna do pé, canal 864); o toco e a caída levam a da placa. Os graus são cumulativos (o 2 contém o 1), começam pelo contorno e por baixo, com a tinta descascando em volta, e escorrem do 2 para cima; o desenho (a palavra, o símbolo) enferruja pouco, e STOP se lê no 3. Dois desenhos de mancha por grau, sorteados pela posição ([[nada-com-cara-de-padrao]]) |
 | ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos |
 | ponto de ônibus da vila | só a placa na calçada: na cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e no resto (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa |
 | na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte |
@@ -462,7 +463,9 @@ faixa de pedestre (o piso de cada bioma, a laje e 3 desgastes sorteados pela pos
 cabeça: inteira, torta, carcaça ou caída; sentada no poste ou pendurada no braço), o poste torto (22,5°
 ou 45°) e o poste caído (o cano no chão; o POSTE deitado é o braço, na meia altura), as placas de PARE,
 PARE escrita, pedestres, atenção e ônibus (o bloco fica um acima do pé; o modelo desce a haste até o
-chão e põe a chapa de 2 a 3 metros), a cobertura e o banco do ponto. O poste e o braço do semáforo e os
+chão e põe a chapa de 2 a 3 metros; as propriedades: estado, furada e ferrugem, de 1 a 3; a textura de
+cada grau, lisa e furada, em 2 desenhos de mancha, e a frente limpa no ícone do item), a cobertura e o
+banco do ponto. O poste e o braço do semáforo e os
 pilares do abrigo são o POSTE da iluminação; o vidro do abrigo, o vidro sujo e o quebrado.
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
@@ -607,8 +610,9 @@ a delegacia mais perto saqueada e nenhum galpão com guardado a 4 km (a busca do
 | as 13 vilas do PlantaDaVilaTest | 370 cruzamentos, 12 com semáforo; 57 faixas em 1.454 ruas que chegam (4%); 28 placas de ônibus (10 com a faixa amarela) e nenhum abrigo |
 | os estados, em 4 metrópoles e 13 vilas | postes: apagado 145, caído 125, estrutura 127, torto 113, sumido 65, amassado 51 (o caído e o sumido acima do sorteio: as explosões e os cruzamentos arrasados); placas: inteira 195, torta 87, caída 85, toco 38, sumida 20; abrigos: inteiro 74, sem vidro 75, sem teto 52, destruído 45, estrutura 40, sumido 36 |
 | 40 rodovias de 3,2 km no plano | 68 placas de atenção em 129 km (1 a cada 1,9 km): 51 antes de um trecho destruído, 17 na entrada das vilas. ⛑ Com 12% antes do trecho destruído (a proposta do desenho), saíram 102 (1 a cada 1,3 km); ficou 6% |
+| a ferrugem das placas, em 4 metrópoles e 13 vilas (PlacasTest, 07/10/2026) | 698 placas, nenhuma sem ferrugem: pouca 249 (36%), média 293 (42%), muita 156 (22%); o toco e a caída com a da placa; os 353 blocos de PARE são a placa_pare_escrita (STOP) |
 
-Ainda sem rodada no jogo: o roteiro é o m4a-ruas ([[05-ferramentas-de-teste]]).
+Ainda sem rodada no jogo: o roteiro é o m4a-ruas e, para a PARE com STOP e a ferrugem das placas (07/10/2026), o m4a-placas ([[05-ferramentas-de-teste]]).
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -703,10 +707,13 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   m3c3-metropoles). Mudar a INCLINACAO muda o piso de todos os prédios da metrópole e o tanto de
   corte e aterro na borda.
 - **O mobiliário das ruas:** onde e quanto, em Sinalizacao (as chances estão no código, comentadas, e o
-  SinalizacaoTest mede); a PARE com ou sem a palavra, em Sinalizacao.PARE_COM_PALAVRA; os blocos, em
-  BlocosRuinas e no pacote bloco; os JSON, no lab/gera_mobiliario.py (rode-o, e ele confere); as texturas,
-  na seção do mobiliário do lab/gera_texturas.py. Confira pelo `/dd mobiliario` e pelas fotos (roteiro
-  m4a-ruas), num mundo novo.
+  SinalizacaoTest mede); a PARE com ou sem a palavra, em Sinalizacao.PARE_COM_PALAVRA (o bloco de cada
+  placa sai de Sinalizacao.blocoDaPlaca, e o Mobiliario o busca pelo nome); o grau da ferrugem das placas,
+  em Sinalizacao.grauDaFerrugem (o PlacasTest mede); os blocos, em BlocosRuinas e no pacote bloco; os
+  JSON, no lab/gera_mobiliario.py (rode-o, e ele confere, também se cada textura citada existe); as
+  texturas, na seção do mobiliário do lab/gera_texturas.py (a ferrugem das placas em _enferrujar: a
+  cobertura de cada grau e o número de escorridos). Confira pelo `/dd mobiliario`, pelo `/dd placas` e
+  pelas fotos (roteiros m4a-ruas e m4a-placas), num mundo novo.
 - **Os estabelecimentos:** os desenhos, o estilo, os andares, os lotes e o sorteio dos soltos ficam em
   Estabelecimentos; o lugar, em PlantaDaVila.estabelecimentos, PlantaDaRodovia e PlantaDaRuina.SOLTO.
   Confira pela lista (`/dd estabelecimentos`, que conta também por que os candidatos a posto ficaram

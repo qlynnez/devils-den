@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_ruinas:block/molde_placa_torta_direita",
+  "textures": {
+    "frente": "devilsden_ruinas:block/placa_pedestre_ferrugem_2a",
+    "verso": "devilsden_ruinas:block/placa_pedestre_verso"
+  }
+}

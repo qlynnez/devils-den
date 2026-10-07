@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_ruinas:block/molde_placa_inteira",
+  "textures": {
+    "frente": "devilsden_ruinas:block/placa_onibus_ferrugem_3b",
+    "verso": "devilsden_ruinas:block/placa_onibus_verso"
+  }
+}

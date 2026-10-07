@@ -44,7 +44,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   abrigo (pilares, vidro, banco, cobertura e a placa), nas avenidas e em algumas ruas (as linhas de
  *   ônibus); na vila, só a placa na calçada, às vezes com a faixa amarela da parada no meio-fio.
  *
- * Tudo sai da semente (Povoados.dado, canais 801 a 863) e da altura do asfalto (Greide), nunca do
+ * Tudo sai da semente (Povoados.dado, canais 801 a 864) e da altura do asfalto (Greide), nunca do
  * mundo: a peça que passa de um chunk para o outro (o braço do semáforo, o poste caído, o abrigo) fica
  * igual, gere-se primeiro o chunk que for. O lugar de cada peça (a calçada, a pista) sai da mesma
  * regra da Estrada (Leito). Só o y de uma peça DEITADA NA PISTA (NO_CHAO) é lido no mundo, na própria
@@ -53,11 +53,15 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  */
 public final class Sinalizacao {
 	/**
-	 * A placa de PARE vai para o mundo com a palavra escrita? O dono pediu "Pare aqui", mas a regra dos
-	 * letreiros é "sem palavras, sem país" (04/10/2026). Até ele decidir, sem a palavra (o octógono
-	 * vermelho, placa_pare); com true, a placa_pare_escrita. As duas existem no jogo.
+	 * A placa de PARE vai para o mundo com a palavra escrita? A regra dos letreiros é "sem palavras, sem
+	 * país" (04/10/2026), mas o dono decidiu em 07/10/2026: "Você pode escrever a palavra 'stop'; isso é
+	 * válido. Use o termo em inglês". Com true, a placa_pare_escrita (STOP); a sem palavra (placa_pare)
+	 * segue no jogo, para o /dd comparar_pare.
 	 */
-	public static final boolean PARE_COM_PALAVRA = false;
+	public static final boolean PARE_COM_PALAVRA = true;
+	/** A ferrugem das placas, como a dos veículos (Frota): pouca (35%), média (40%) ou muita (25%); nenhuma sem. */
+	public static final double FERRUGEM_POUCA = 0.35;
+	public static final double FERRUGEM_MEDIA = 0.75;
 	/** O y de uma peça deitada na pista: o escritor lê o chão da própria coluna. */
 	public static final int NO_CHAO = Integer.MIN_VALUE;
 
@@ -75,7 +79,7 @@ public final class Sinalizacao {
 		SEMAFORO,
 		/** O poste dobrado (o estado: 0 meia, 1 forte) e o deitado no chão (o rumo dá o eixo). */
 		POSTE_TORTO, POSTE_CAIDO,
-		/** As placas: o estado (Placa.Estado, na ordem) e "marca" = furada. */
+		/** As placas: o estado (Placa.Estado, na ordem), "marca" = furada e a ferrugem (1 a 3). */
 		PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS,
 		/** O abrigo: a cobertura ("marca" = a fileira da frente, com a testeira), o banco e o vidro (o rumo dá o eixo). */
 		COBERTURA, BANCO, VIDRO_SUJO, VIDRO_QUEBRADO;
@@ -109,9 +113,33 @@ public final class Sinalizacao {
 
 	/**
 	 * Um bloco: onde (o y pode ser NO_CHAO), o quê, o rumo (0 norte, 1 leste, 2 sul, 3 oeste: para onde a
-	 * frente olha; nas peças deitadas, o eixo), o estado do bloco e a marca (ver Coisa).
+	 * frente olha; nas peças deitadas, o eixo), o estado do bloco, a marca (ver Coisa) e a ferrugem (só nas
+	 * placas, de 1 a 3; nas outras peças, 0).
 	 */
-	public record Bloco(int x, int y, int z, Coisa coisa, int rumo, int estado, boolean marca) {
+	public record Bloco(int x, int y, int z, Coisa coisa, int rumo, int estado, boolean marca, int ferrugem) {
+		/** A peça sem ferrugem (tudo menos as placas). */
+		public Bloco(int x, int y, int z, Coisa coisa, int rumo, int estado, boolean marca) {
+			this(x, y, z, coisa, rumo, estado, marca, 0);
+		}
+	}
+
+	/** O grau de ferrugem de uma placa pelo sorteio 'u' (0 a 1), com as chances dos veículos: 1, 2 ou 3. */
+	public static int grauDaFerrugem(double u) {
+		return u < FERRUGEM_POUCA ? 1 : u < FERRUGEM_MEDIA ? 2 : 3;
+	}
+
+	/**
+	 * O nome do bloco de cada placa (o Mobiliario o busca no registro do jogo): a PARE é a escrita (STOP)
+	 * se PARE_COM_PALAVRA; null se a coisa não é placa.
+	 */
+	public static String blocoDaPlaca(Coisa coisa) {
+		return switch (coisa) {
+			case PLACA_PARE -> PARE_COM_PALAVRA ? "placa_pare_escrita" : "placa_pare";
+			case PLACA_PEDESTRE -> "placa_pedestre";
+			case PLACA_ATENCAO -> "placa_atencao";
+			case PLACA_ONIBUS -> "placa_onibus";
+			default -> null;
+		};
 	}
 
 	/**
@@ -437,9 +465,14 @@ public final class Sinalizacao {
 		 * da via, no chão lido também. Diz se coube.
 		 */
 		private boolean deitar(List<Trecho> lista, List<Bloco> blocos, int x, int z, Coisa coisa, int rumo, int estado, boolean marca) {
+			return this.deitar(lista, blocos, x, z, coisa, rumo, estado, marca, 0);
+		}
+
+		/** O mesmo, com a ferrugem da peça (a placa caída leva a da placa). */
+		private boolean deitar(List<Trecho> lista, List<Bloco> blocos, int x, int z, Coisa coisa, int rumo, int estado, boolean marca, int ferrugem) {
 			Leito l = lista.isEmpty() ? null : Leito.em(lista, x, z);
 			if (l == null || l.faixa() == Leito.Faixa.FORA) {
-				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca));
+				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca, ferrugem));
 				return true;
 			}
 			double h = this.greide.altura(l.rua(), l.estacao());
@@ -448,14 +481,14 @@ public final class Sinalizacao {
 				if (meio && l.faixa() == Leito.Faixa.PISTA) {
 					return false;
 				}
-				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca));
+				blocos.add(new Bloco(x, NO_CHAO, z, coisa, rumo, estado, marca, ferrugem));
 				return true;
 			}
 			Base b = this.base(l, x, z);
 			if (b.sapata()) {
 				blocos.add(new Bloco(x, b.y() - 1, z, Coisa.PLATAFORMA, 0, 0, false));
 			}
-			blocos.add(new Bloco(x, b.y(), z, coisa, rumo, estado, marca));
+			blocos.add(new Bloco(x, b.y(), z, coisa, rumo, estado, marca, ferrugem));
 			return true;
 		}
 
@@ -935,7 +968,8 @@ public final class Sinalizacao {
 
 		/**
 		 * Os blocos de uma placa no pé (x, b.y, z), olhando para 'facing': inteira (45%), torta (22%), caída
-		 * atrás do pé (15%; sem 'podeCair', o toco), só o toco (12%) ou sumida (6%); 30% furadas.
+		 * atrás do pé (15%; sem 'podeCair', o toco), só o toco (12%) ou sumida (6%); 30% furadas. Toda placa
+		 * tem a sua ferrugem (o grauDaFerrugem, pela coluna do pé, canal 864), também o toco e a caída.
 		 */
 		private EstadoDaPlaca blocosDaPlaca(List<Bloco> bl, List<Trecho> lista, Leito l, Base b, int x, int z, Coisa coisa, int facing, double sorteio,
 				double furo, boolean podeCair) {
@@ -945,6 +979,7 @@ public final class Sinalizacao {
 				estado = EstadoDaPlaca.TOCO;
 			}
 			boolean furada = furo < 0.3;
+			int ferrugem = grauDaFerrugem(this.dado(x, z, 864));
 			if (b.sapata()) {
 				bl.add(new Bloco(x, b.y() - 1, z, Coisa.SAPATA, 0, 0, false));
 			}
@@ -952,17 +987,17 @@ public final class Sinalizacao {
 				case INTEIRA, TORTA -> {
 					// o bloco da placa fica um acima do pé; o modelo desce a haste até o chão
 					bl.add(new Bloco(x, b.y(), z, Coisa.LIVRE, 0, 0, false));
-					bl.add(new Bloco(x, b.y() + 1, z, coisa, facing, estado == EstadoDaPlaca.INTEIRA ? PLACA_INTEIRA : PLACA_TORTA, furada));
+					bl.add(new Bloco(x, b.y() + 1, z, coisa, facing, estado == EstadoDaPlaca.INTEIRA ? PLACA_INTEIRA : PLACA_TORTA, furada, ferrugem));
 				}
 				case CAIDA -> {
 					// o toco no pé e a placa deitada de costas, um bloco atrás dele
-					bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false));
+					bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false, ferrugem));
 					int[] frente = passo(facing);
-					if (!this.deitar(lista, bl, x - frente[0], z - frente[1], coisa, facing, PLACA_CAIDA, furada)) {
+					if (!this.deitar(lista, bl, x - frente[0], z - frente[1], coisa, facing, PLACA_CAIDA, furada, ferrugem)) {
 						return EstadoDaPlaca.TOCO;
 					}
 				}
-				case TOCO -> bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false));
+				case TOCO -> bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false, ferrugem));
 				default -> {
 				}
 			}
