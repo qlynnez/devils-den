@@ -86,7 +86,8 @@ class LeitoTest {
 	void oQuadradoDaEsquinaECalcada() {
 		for (Via ns : Via.values()) {
 			for (Via lo : Via.values()) {
-				if (ns == Via.RODOVIA || lo == Via.RODOVIA) {
+				// só as ruas da cidade: a rodovia não tem calçada, e a ferrovia (M4A1a) não é rua
+				if (!ns.rua() || !lo.rua()) {
 					continue;
 				}
 				List<Trecho> ruas = cruz(ns, lo);

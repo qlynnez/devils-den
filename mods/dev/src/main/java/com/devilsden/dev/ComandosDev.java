@@ -70,7 +70,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * Os outros (biomas, colocar, sinal, ir_fluido, ir_bioma, ir_bloco, os de medir e os das estradas: povoados,
  * ir_estrada, ir_povoado, planta) estão em docs/arquitetura/05-ferramentas-de-teste.md. Os do loot (M3d: loot,
  * baus, ir_bau, abrir_bau, fechar), em ComandosLoot. Os dos carros (M4a: carros, ir_carro), em ComandosCarros. Os do
- * mobiliário das ruas (o ajuste do M4a: mobiliario, ir_rua, comparar_pare, placas), em ComandosRuas.
+ * mobiliário das ruas (o ajuste do M4a: mobiliario, ir_rua, comparar_pare, placas), em ComandosRuas. Os da ferrovia
+ * (M4A1a: ferrovia perfil), em ComandosFerrovia.
  */
 public final class ComandosDev {
 	private ComandosDev() {
@@ -158,6 +159,11 @@ public final class ComandosDev {
 				.then(Commands.literal("ir_povoado")
 						.then(Commands.argument("tipo", StringArgumentType.word())
 								.then(camera(ComandosDev::irPovoado))))
+				.then(Commands.literal("ferrovia")
+						.then(Commands.literal("perfil")
+								.then(Commands.argument("raio", IntegerArgumentType.integer(64, 32768))
+										.then(Commands.argument("nome", StringArgumentType.word())
+												.executes(ComandosFerrovia::perfil)))))
 				.then(Commands.literal("loot")
 						.then(Commands.argument("categoria", StringArgumentType.word())
 								.then(Commands.argument("vezes", IntegerArgumentType.integer(1, 100000))

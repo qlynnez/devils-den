@@ -259,12 +259,15 @@ public final class Frota {
 			case RODOVIA -> Mistura.Lugar.RODOVIA;
 			case AVENIDA -> Mistura.Lugar.AVENIDA;
 			case RUA -> cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+			// o trilho (M4A1a) nunca chega aqui: o Rodovias.trechosPerto só devolve estradas
+			case FERROVIA -> throw new IllegalArgumentException("trilho não tem carro");
 		};
 		double comprimento = t.comprimento();
 		double espaco = switch (via) {
 			case RODOVIA -> 150;
 			case AVENIDA -> 60;
 			case RUA -> 75;
+			case FERROVIA -> throw new IllegalArgumentException("trilho não tem carro");
 		};
 		double margemA = margem(t.a(), via);
 		double margemB = margem(t.b(), via);
@@ -288,6 +291,7 @@ public final class Frota {
 				// a faixa de dentro ou a de fora; o veículo largo não passa do canteiro nem do meio-fio
 				case AVENIDA -> sentido * (r.nextBoolean() ? Math.max(2.6, Estrada.CANTEIRO + tipo.largura / 32.0 + 0.1)
 						: Math.min(4.4, via.meiaPista - tipo.largura / 32.0 - 0.1));
+				case FERROVIA -> throw new IllegalArgumentException("trilho não tem carro");
 			};
 			if (batido) {
 				double u = r.nextDouble() * 2 - 1;

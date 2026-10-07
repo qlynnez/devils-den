@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -137,9 +137,12 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - `/dd povoados RAIO PASSO NOME`: o mapa dos povoados e das rodovias num quadrado de lado 2×RAIO,
   um pixel a cada PASSO blocos, em `saida/NOME/`:
   - `povoados.png`: os biomas apagados, as rodovias em preto, as metrópoles em vermelho, as vilas
-    em laranja e as ruínas em branco, com a legenda;
+    em laranja e as ruínas em branco, com a legenda; desde o M4A1a, também a malha ferroviária
+    (MalhaFerroviaria): as linhas em vinho, os ramais em ocre tracejado, os pátios em lilás;
   - `povoados.json`: quantos de cada (e por 100 km²), os km de rodovia e a distância de cada ponto
-    até a coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio.
+    até a coisa mais perto (povoado ou estrada): a média, o 95º percentil e o maior vazio; e, em
+    `ferrovia`, os km de linha, de ramal e de pátio, os pátios, as metrópoles com pátio e as vilas com
+    ramal e "ao lado" ([[10-a-ferrovia]]).
 - `/dd ir_estrada ALVO VISTA DISTANCIA ALTURA PITCH`: põe a câmera na rodovia mais perto que sirva
   ao ALVO:
   - `qualquer`, `ponte`, `corte`, `aterro`, `destruida`, `coberta`, ou o nome de um bioma
@@ -245,6 +248,12 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     pare_escrita, pedestre, atencao, onibus), 8 blocos à frente, na altura de quem chamou, numa faixa de
     calçada: da esquerda para a direita, a ferrugem 1, 2 e 3 e as mesmas furadas; a câmera fica de frente.
     Chamado do alto, o fundo é o céu. ⚠ Escreve no mundo de teste.
+- Os comandos da ferrovia (desde o M4A1a, em ComandosFerrovia; ver [[10-a-ferrovia]]):
+  - `/dd ferrovia perfil RAIO NOME`: o perfil das linhas e dos ramais a até RAIO blocos, pela conta (sem gerar
+    terreno; o chão é o cru, do gerador), em `saida/NOME/ferrovia_perfil.json`: os km de linha, de ramal e de
+    pátio, a parte de cada obra (leito, túnel, viaduto), os túneis por km, as passagens por tipo (nível, por
+    cima, por baixo, cortada), a maior subida, o custo (as medidas do chão antes e depois, e o tempo) e cada
+    trilho. Mede o relevo de verdade antes de fechar a subida de 1 em 40.
 - `/dd perfil X Z DX DZ PASSOS NOME` (desde o M3c3): o chão ao longo de uma linha, de (X, Z), PASSOS
   passos de (DX, DZ) (cada um de -1 a 1), nos chunks já gerados, em `saida/NOME/perfil.csv`: em cada
   ponto, o topo (com os prédios), o chão firme, o chão cru do gerador, o chão aplainado que a

@@ -359,6 +359,10 @@ Cada trecho tem a sua via, com as larguras a partir do meio dela:
 Na avenida, os postes ficam a cada 24 blocos, na beira da calçada. A estrada mexe no mundo até 16,5
 blocos do meio da via (a avenida com o talude).
 
+Desde o M4A1a há uma quarta via, a FERROVIA (o lastro até 2,5 do meio e a berma até 3,5), que a Estrada não
+constrói: é o trilho, com a malha e o perfil próprios ([[10-a-ferrovia]]). O `Trecho` diz `rua()` só para a rua e a
+avenida, e `ferrovia()` para o trilho; a rodovia não é nenhum dos dois.
+
 ### A construção dos prédios (Construcao)
 Roda no mesmo chunk, logo depois das estradas, coluna por coluna do lote:
 - a **fundação** enche do chão até o piso (no prédio, com a base do estilo; no quintal, com o aterro

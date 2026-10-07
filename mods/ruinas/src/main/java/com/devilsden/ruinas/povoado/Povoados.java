@@ -51,7 +51,12 @@ public final class Povoados {
 		 * A avenida da metrópole (M3c3): o canteiro central de 3 (com as árvores mortas), 4 de asfalto
 		 * de cada lado e 2 de calçada: 15 blocos de uma calçada à outra.
 		 */
-		AVENIDA(5.5, 7.5);
+		AVENIDA(5.5, 7.5),
+		/**
+		 * A FERROVIA (M4A1a, Ferrovias): até 'meiaPista' é o lastro (a coroa de 3 colunas e o ombro), até 'borda' a
+		 * berma de cascalho. Não é rua nem rodovia: nenhum carro, nenhuma calçada. ⚑ Sempre a última do enum.
+		 */
+		FERROVIA(2.5, 3.5);
 
 		public final double meiaPista;
 		public final double borda;
@@ -59,6 +64,11 @@ public final class Povoados {
 		Via(double meiaPista, double borda) {
 			this.meiaPista = meiaPista;
 			this.borda = borda;
+		}
+
+		/** É rua de povoado (a rua da vila ou a avenida), com calçada? A rodovia e a ferrovia não são. */
+		public boolean rua() {
+			return this == RUA || this == AVENIDA;
 		}
 	}
 
@@ -72,9 +82,14 @@ public final class Povoados {
 			return this.s[this.s.length - 1];
 		}
 
-		/** É rua de povoado (rua de vila ou avenida), e não rodovia? */
+		/** É rua de povoado (rua de vila ou avenida), e não rodovia nem ferrovia? */
 		public boolean rua() {
-			return this.via != Via.RODOVIA;
+			return this.via.rua();
+		}
+
+		/** É trilho (Ferrovias), e não estrada? */
+		public boolean ferrovia() {
+			return this.via == Via.FERROVIA;
 		}
 	}
 
@@ -303,7 +318,8 @@ public final class Povoados {
 		return t;
 	}
 
-	private static Povoado menor(Povoado a, Povoado b) {
+	/** A ponta "menor" do par (a de menor x; no empate, a de menor z): a ordem que não depende de quem pergunta. */
+	static Povoado menor(Povoado a, Povoado b) {
 		return a.x() < b.x() || (a.x() == b.x() && a.z() <= b.z()) ? a : b;
 	}
 

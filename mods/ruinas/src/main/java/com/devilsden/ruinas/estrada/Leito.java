@@ -44,7 +44,10 @@ public record Leito(Trecho rua, double estacao, double lado, Faixa faixa) {
 		return altura - h >= 0.5 ? h + 2 : h + 1.5;
 	}
 
-	/** A faixa da via a 'a' blocos do meio dela (a = |lado|). A mesma regra da Estrada.construir. */
+	/**
+	 * A faixa da via a 'a' blocos do meio dela (a = |lado|). A mesma regra da Estrada.construir. Na FERROVIA (M4A1a),
+	 * que a Estrada não constrói, a PISTA é o lastro e a CALCADA a berma: nenhum carro nem mobiliário pergunta por ela.
+	 */
 	public static Faixa faixa(Via via, double a) {
 		if (a >= via.borda) {
 			return Faixa.FORA;
