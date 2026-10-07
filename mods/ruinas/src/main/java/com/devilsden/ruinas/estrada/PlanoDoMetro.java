@@ -106,25 +106,34 @@ public final class PlanoDoMetro {
 	}
 
 	// ---------------------------------------------------------------------------------------------- a obra
-	/** As três listas de cada coluna do chunk. */
+	/** As três listas de cada coluna da obra: o chunk (de x0, z0 a x0 + 15, z0 + 15) ou, no teste, um retângulo maior. */
 	private static final class Obra {
 		final int x0;
 		final int z0;
-		@SuppressWarnings("unchecked")
-		final List<Faixa>[][] listas = new List[3][256];
-		final int[] fundo = new int[256];
+		final int x1;
+		final int z1;
+		final int largura;
+		final List<Faixa>[][] listas;
+		final int[] fundo;
 
-		Obra(int x0, int z0) {
+		@SuppressWarnings("unchecked")
+		Obra(int x0, int z0, int x1, int z1) {
 			this.x0 = x0;
 			this.z0 = z0;
+			this.x1 = x1;
+			this.z1 = z1;
+			this.largura = x1 - x0 + 1;
+			int n = this.largura * (z1 - z0 + 1);
+			this.listas = new List[3][n];
+			this.fundo = new int[n];
 			java.util.Arrays.fill(this.fundo, Integer.MAX_VALUE);
 		}
 
 		void por(int camada, int x, int z, int y0, int y1, Material m, int v) {
-			if (y1 < y0 || x < this.x0 || x > this.x0 + 15 || z < this.z0 || z > this.z0 + 15) {
+			if (y1 < y0 || x < this.x0 || x > this.x1 || z < this.z0 || z > this.z1) {
 				return;
 			}
-			int i = (z - this.z0) * 16 + (x - this.x0);
+			int i = (z - this.z0) * this.largura + (x - this.x0);
 			if (this.listas[camada][i] == null) {
 				this.listas[camada][i] = new ArrayList<>(8);
 			}
@@ -136,7 +145,7 @@ public final class PlanoDoMetro {
 
 		Plano plano() {
 			List<Coluna> colunas = new ArrayList<>();
-			for (int i = 0; i < 256; i++) {
+			for (int i = 0; i < this.fundo.length; i++) {
 				List<Faixa> todas = null;
 				for (int c = 0; c < 3; c++) {
 					if (this.listas[c][i] != null) {
@@ -147,7 +156,7 @@ public final class PlanoDoMetro {
 					}
 				}
 				if (todas != null) {
-					colunas.add(new Coluna(this.x0 + (i & 15), this.z0 + (i >> 4), List.copyOf(todas), this.fundo[i]));
+					colunas.add(new Coluna(this.x0 + i % this.largura, this.z0 + i / this.largura, List.copyOf(todas), this.fundo[i]));
 				}
 			}
 			return new Plano(List.copyOf(colunas));
@@ -219,8 +228,17 @@ public final class PlanoDoMetro {
 	// ----------------------------------------------------------------------------------------- a entrada
 	/** O plano do metrô no chunk de canto (x0, z0). */
 	public static Plano doChunk(PlantaDoMetro m, int x0, int z0) {
-		Obra o = new Obra(x0, z0);
-		if (m == null || !m.encosta(x0, z0, x0 + 15, z0 + 15)) {
+		return doRetangulo(m, x0, z0, x0 + 15, z0 + 15);
+	}
+
+	/**
+	 * O plano do metrô num retângulo qualquer (de x0, z0 a x1, z1). O jogo só pede o do chunk; o retângulo grande (a cidade
+	 * inteira de uma vez) é a referência do PlanoDoMetroTest: cada coluna feita pelo próprio chunk tem de ser igual à dele,
+	 * seja onde for a divisa dos chunks.
+	 */
+	static Plano doRetangulo(PlantaDoMetro m, int x0, int z0, int x1, int z1) {
+		Obra o = new Obra(x0, z0, x1, z1);
+		if (m == null || !m.encosta(x0, z0, x1, z1)) {
 			return o.plano();
 		}
 		for (Linha l : m.linhas()) {
@@ -245,25 +263,24 @@ public final class PlanoDoMetro {
 		return o.plano();
 	}
 
-	/** As fileiras e os lados da linha que caem no chunk (com 'largura' de cada lado), ou null. {s0, s1, l0, l1}. */
+	/** As fileiras (de sa a sb) e os lados (de la a lb) da linha que caem na obra (o chunk), ou null. {s0, s1, l0, l1}. */
 	private static int[] noChunk(Ref r, int sa, int sb, int la, int lb) {
 		Linha l = r.l();
-		int x0 = r.o().x0;
-		int z0 = r.o().z0;
+		Obra o = r.o();
 		int s0;
 		int s1;
 		int l0;
 		int l1;
 		if (l.norteSul()) {
-			s0 = Math.max(sa, z0 - l.base());
-			s1 = Math.min(sb, z0 + 15 - l.base());
-			l0 = Math.max(la, x0 - l.eixo());
-			l1 = Math.min(lb, x0 + 15 - l.eixo());
+			s0 = Math.max(sa, o.z0 - l.base());
+			s1 = Math.min(sb, o.z1 - l.base());
+			l0 = Math.max(la, o.x0 - l.eixo());
+			l1 = Math.min(lb, o.x1 - l.eixo());
 		} else {
-			s0 = Math.max(sa, x0 - l.base());
-			s1 = Math.min(sb, x0 + 15 - l.base());
-			l0 = Math.max(la, z0 - l.eixo());
-			l1 = Math.min(lb, z0 + 15 - l.eixo());
+			s0 = Math.max(sa, o.x0 - l.base());
+			s1 = Math.min(sb, o.x1 - l.base());
+			l0 = Math.max(la, o.z0 - l.eixo());
+			l1 = Math.min(lb, o.z1 - l.eixo());
 		}
 		return s0 > s1 || l0 > l1 ? null : new int[] {s0, s1, l0, l1};
 	}
@@ -475,13 +492,16 @@ public final class PlanoDoMetro {
 			if (e.pilares() && lado == 0) {
 				r.peca(s, lado, y, y + 5, Material.CONCRETO, 0);
 			} else if (!e.pilares() && a <= 7 && livre) {
-				r.peca(s, lado, y + 5, Material.VIGA, r.eixoDeTraves());
+				// a viga pendurada em Y + 5 por cima das plataformas e encaixada no teto (Y + 6) por cima das vias: o vão do
+				// vagão fica livre até Y + 6 (⛑ 07/10/2026, a revisão: a viga inteira em Y + 5 batia no trem mais alto)
+				r.peca(s, lado, a <= 3 ? y + 6 : y + 5, Material.VIGA, r.eixoDeTraves());
 			}
 		}
 		if (!livre) {
 			return;
 		}
-		if (dentro && a == 5 && Math.floorMod(ds, 4) == 0) {
+		// a luminária de teto a cada 4, menos na fileira da viga (ela tomava o lugar de um pedaço da viga)
+		if (dentro && a == 5 && Math.floorMod(ds, 4) == 0 && (e.pilares() || Math.floorMod(ds, PILAR_CADA) != PILAR_CADA / 2)) {
 			luminariaDeTeto(r, s, lado, y + 5, p);
 		}
 		if (dentro && a == 7 && e.bancos() && (Math.floorMod(ds, 12) == 2 || Math.floorMod(ds, 12) == 3)) {
@@ -838,7 +858,9 @@ public final class PlanoDoMetro {
 				break;
 			}
 		}
-		int uFimDaCobertura = a.naPraca() ? uTopo + 1 : uTopo + 2;
+		// a cobertura acaba uma fileira antes do totem: na avenida em uTopo + 2, na praça no último degrau (⛑ 07/10/2026, a
+		// revisão: na praça, o pilar do canto e o totem caíam na mesma coluna)
+		int uFimDaCobertura = a.comprimento() - 2;
 		int degrau = 0;
 		for (int u = 0; u < comp; u++) {
 			int s = a.s0() + d * u;
@@ -869,8 +891,12 @@ public final class PlanoDoMetro {
 				if (u <= 2) {
 					abertura(r, s, lado, p);
 				} else if (u <= uTopo) {
-					int piso = noDegrau ? f + degrau : f + degrau + 1;   // o y do degrau, ou o do bloco do patamar
+					// o y do degrau, ou o do bloco do patamar do meio, rente ao topo do degrau de antes (⛑ 07/10/2026, a
+					// revisão: o patamar em f + degrau + 1 deixava um ressalto de 1 bloco sem escada)
+					int piso = f + degrau;
 					int ar0 = piso + 1;
+					// onde o chão desta coluna fica abaixo do degrau (o chão do lote desce para o lado), o concreto até ele
+					r.peca(s, lado, g + 1, noDegrau ? piso - 1 : piso, Material.CONCRETO, 0);
 					if (noDegrau) {
 						r.peca(s, lado, piso, Material.ESCADA, r.frente(d, 0));
 						if (a.naPraca() && piso - 1 <= topoDoVaoDaEstacao) {
@@ -881,7 +907,10 @@ public final class PlanoDoMetro {
 					}
 					if (piso + 4 > g) {
 						r.vao(s, lado, ar0, g);
-						r.peca(s, lado, g + 1, g + 1, Material.LIMPAR_ACIMA, 0);
+						// limpa de cima do chão, ou de cima do degrau quando ele fica acima do chão da coluna (⛑ 07/10/2026, a
+						// revisão: o LIMPAR_ACIMA em g + 1 apagava o degrau de cima onde o chão do lado era 1 mais baixo)
+						int limpo = Math.max(g, piso) + 1;
+						r.peca(s, lado, limpo, limpo, Material.LIMPAR_ACIMA, 0);
 					} else {
 						r.vao(s, lado, ar0, piso + 3);
 					}
@@ -889,9 +918,12 @@ public final class PlanoDoMetro {
 						r.peca(s, lado, g + 1, Material.GRADE, r.painelDeTraves());
 					}
 				} else {
-					// o patamar de cima, calçado
-					r.peca(s, lado, g, Material.CALCADA, 0);
-					r.peca(s, lado, g + 1, g + 1, Material.LIMPAR_ACIMA, 0);
+					// o patamar de cima, calçado e plano na altura do último degrau (gTopo): o chão do lote varia de 1 de uma
+					// coluna para outra, e o patamar no chão de cada uma deixava um ressalto de 1 bloco do lado do degrau (⛑
+					// 07/10/2026, a revisão); o concreto embaixo onde o chão é mais baixo
+					r.peca(s, lado, g + 1, gTopo - 1, Material.CONCRETO, 0);
+					r.peca(s, lado, gTopo, Material.CALCADA, 0);
+					r.peca(s, lado, gTopo + 1, gTopo + 1, Material.LIMPAR_ACIMA, 0);
 				}
 			}
 		}
@@ -963,13 +995,14 @@ public final class PlanoDoMetro {
 				}
 			}
 		} else if (estado == EstadoDaCobertura.CAIDA) {
-			// o teto caiu no patamar de cima: as chapas (ou as lajes) deitadas no chão
-			for (int u = a.degraus()[a.degraus().length - 1] + 1; u <= u1; u++) {
+			// o teto caiu no patamar de cima: as chapas (ou as lajes) deitadas no chão (na praça, na fileira de cima)
+			int uTopo = a.degraus()[a.degraus().length - 1];
+			for (int u = uTopo + 1; u <= Math.max(u1, uTopo + 1); u++) {
 				for (int j = 1; j <= 3; j++) {
 					int s = a.s0() + d * u;
 					int lado = sig * (lmin + j);
 					if (r.dado(s, lado, gTopo, PlantaDoMetro.R_DEGRAU) < 0.6) {
-						r.peca(s, lado, a.chaoEm(u, j) + 1, metal ? Material.CHAPA : Material.LAJE_DE_CONCRETO, 0);
+						r.peca(s, lado, gTopo + 1, metal ? Material.CHAPA : Material.LAJE_DE_CONCRETO, 0);   // no patamar plano
 					}
 				}
 			}
@@ -992,10 +1025,10 @@ public final class PlanoDoMetro {
 		int cor = r.l().cor();
 		int outraCor = e.baldeacao() ? r.m().linhas().get(r.m().estacoes().get(e.outra()).linha()).cor() : -1;
 		if (a.totem() == EstadoDoTotem.CAIDO) {
-			// deitado no chão, para dentro do lote
+			// deitado no chão, para dentro do lote: o pé na coluna dele, o resto no patamar plano (gTopo)
 			r.peca(s, lado, g + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + (a.naPraca() ? -1 : 1)), g + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + (a.naPraca() ? -2 : 2)), g + 1, Material.PAINEL, cor);
+			r.peca(s, sig * (lmin + j + (a.naPraca() ? -1 : 1)), gTopo + 1, Material.POSTE, r.eixoDeTraves());
+			r.peca(s, sig * (lmin + j + (a.naPraca() ? -2 : 2)), gTopo + 1, Material.PAINEL, cor);
 			return;
 		}
 		r.peca(s, lado, g + 1, g + 2, Material.POSTE, 1);
@@ -1135,7 +1168,8 @@ public final class PlanoDoMetro {
 			return;
 		}
 		int y = Math.floorDiv(e.topo(), 16);
-		int tetoDoVao = l.classe() == Classe.RASA ? y + 5 : y + 7;
+		// o salão vai até Y + 5 na rasa e na baldeação da funda (sem mezanino), e até Y + 7 na funda com o mezanino
+		int tetoDoVao = l.classe() == Classe.RASA || e.baldeacao() ? y + 5 : y + 7;
 		for (int s = f[0]; s <= f[1]; s++) {
 			int k = Math.abs(s - de) + 1;
 			int alto = y - 1 + (int) Math.round((double) k / comp * (tetoDoVao - y + 1));

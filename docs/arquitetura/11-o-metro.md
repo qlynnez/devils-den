@@ -108,7 +108,10 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 - **A estação da rasa** (de −8 a 8): as plataformas de 4 a 7, com a BORDA_DA_PLATAFORMA amarela em 4 e a calçada no resto;
   o vagão (de 0,55 a 3,45 do eixo, na bitola larga) passa a 0,05 da borda. A parede em ±8: o azulejo de Y + 2 a Y + 5, a
   faixa da cor em Y + 4 e a PLACA_DO_METRO a cada 12. As luminárias de teto em ±5, a cada 4. Os bancos encostados na parede.
-  Nas fileiras das pontas da caixa, a parede do fim (só a vala continua).
+  Na estação sem pilares, a viga de metal de través a cada 8: pendurada em Y + 5 por cima das plataformas e encaixada no
+  teto (Y + 6) por cima das vias, para o vagão passar; a luminária de teto pula a fileira dela (⛑ 07/10/2026, a revisão: a
+  viga inteira em Y + 5 batia no trem mais alto, e a luminária tomava o lugar de um pedaço dela). Nas fileiras das pontas
+  da caixa, a parede do fim (só a vala continua).
 - **O tubo da funda** (de −7 a 7): a ADUELA em volta; o arco de cada tubo (o ar até Y + 6 na coluna do trilho, ±4; até Y + 5
   em ±3 e ±5, com a mísula em Y + 6; até Y + 4 em ±2 e ±6, com a mísula em Y + 5); a parede do meio de concreto (de −1 a 1),
   com a passagem de emergência a cada 64 blocos; a passarela e os cabos em ±6.
@@ -130,12 +133,18 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 - **Quantos:** na estação do meio da quadra, 1 (30%) ou 2 (70%), um de cada lado, o lote deslizando ao longo da caixa até
   caber; na baldeação de fora da praça, 2 a 4 (os 4 cantos da esquina); na praça, 2 a 4. Medido: 14,7 acessos por cidade
   (1,66 por estação), 13% deles na praça.
-- **A escada:** o patamar de baixo (3 fileiras), os degraus de concreto (um patamar de 2 a cada 6 degraus na avenida), 3 de
-  pé-direito, o teto enquanto cabe debaixo do chão; depois, aberta para o céu, com a grade em cima das paredes e de través
-  onde o teto acaba. Na avenida, a passagem atravessa a parede da estação (a coluna 8) e a do lote (a 9). O patamar de cima,
-  calçado. O último degrau fica no chão aplainado do lote: os degraus são `chão − ⌊piso⌋ + 1` (de 8 a 16, quase todos 8 a 11).
+- **A escada:** o patamar de baixo (3 fileiras), os degraus de concreto (um patamar de 2 a cada 6 degraus na avenida, rente
+  ao topo do degrau de antes), 3 de pé-direito, o teto enquanto cabe debaixo do chão; depois, aberta para o céu, com a grade
+  em cima das paredes e de través onde o teto acaba. Na avenida, a passagem atravessa a parede da estação (a coluna 8) e a
+  do lote (a 9). O patamar de cima, calçado e plano na altura do último degrau. O último degrau fica no chão aplainado do
+  lote, no meio dele: os degraus são `chão − ⌊piso⌋ + 1` (de 8 a 16, quase todos 8 a 11). O chão do lote varia de 1 de uma
+  coluna para outra: onde ele fica abaixo do degrau, o concreto embaixo, e o céu só se abre em cima do degrau (⛑ 07/10/2026,
+  a revisão: o patamar do meio ficava 1 bloco alto, o patamar de cima seguia o chão de cada coluna e a limpeza do céu
+  apagava o degrau de cima onde o chão do lado era mais baixo; nos três, um ressalto de 1 bloco sem escada).
 - **A cobertura** (o estilo, por cidade: as vigas de metal e a chapa enferrujada, ou o concreto e a laje): inteira 30%, sem
-  teto (só os pilares) 25%, caída (o teto deitado no patamar de cima) 20%, sumida (os tocos) 25%.
+  teto (só os pilares) 25%, caída (o teto deitado no patamar de cima) 20%, sumida (os tocos) 25%. Vai do primeiro degrau
+  aberto até uma fileira antes do totem: na avenida, as 2 primeiras do patamar de cima; na praça, até o último degrau (⛑
+  07/10/2026, a revisão: na praça, o pilar do canto e o totem caíam na mesma coluna).
 - **O totem** (70%): o poste, o painel da cor (as duas cores na baldeação) e a placa do metrô com o símbolo, virada para a
   avenida; caído no chão em 25% deles.
 - **O estrago da escada:** entulhada até o teto na metade de baixo (20%: o acesso fechado), o entulho espalhado nos degraus
@@ -155,7 +164,7 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 | os cabos | levados onde o ruído é baixo (mais na cidade mais destruída) |
 | as luminárias | faltam, pendem por uma ponta ou caíram no chão (só no piso inteiro), pelo dado de cada uma e o estado da cidade |
 | o azulejo e o teto | rachados pelo dado de cada bloco |
-| a ponta da estação | (12%) o entulho em rampa até o teto contra a parede do fim, o teto rachado, o vergalhão |
+| a ponta da estação | (12%) o entulho em rampa até o teto do salão (Y + 5 na rasa e na baldeação funda, Y + 7 na funda com o mezanino) contra a parede do fim, o teto rachado, o vergalhão |
 
 - **O carro e o buraco:** a Sinalizacao da metrópole põe o afundamento nas reservas da avenida (`metro().afundamentos()`):
   a Frota desvia dele como desvia do mobiliário. Nada muda no mod Carros.
@@ -207,8 +216,16 @@ coluna. A tabela `CANAIS` e o teste conferem que nenhum se repete nem sai da fai
   agora): as consultas puras já existem. `planta.metro()` dá o metrô da metrópole (o `metropolesPerto()` do Rodovias acha as
   plantas de um retângulo); nele, as linhas (o eixo, a classe, a cor, de 'de' a 'ate', e `cotaEm()` e `pisoDoVagao()` de cada
   fileira, o piso do vagão pela regra dos trens da ferrovia) e as estações (o centro, o topo, a baldeação), os
-  desabamentos (o cortado, onde o vagão bate no entulho) e o trilho arrancado (`arrancadoEm()`). O vagão ocupa de 0,55 a
-  3,45 do eixo da via (as vias em ±2 na rasa e ±4 na funda); o vão vai até Y + 5 na rasa e Y + 6 no meio do tubo.
+  desabamentos (o cortado, onde o vagão bate no entulho) e o trilho arrancado (`arrancadoEm()`).
+- **O vão do vagão** (conferido no código em 07/10/2026): a faixa do vagão é ±1,45 do eixo de cada via, de 0,55 a 3,45 do
+  eixo da avenida na rasa (as vias em ±2) e de 2,55 a 5,45 na funda (as vias em ±4). Por cima dela, nada de bloco cheio
+  abaixo de Y + 6,0: na rasa, o ar vai até Y + 5 (o teto em Y + 6), a viga das estações sem pilares fica encaixada no teto
+  por cima das vias e a luminária velha do túnel (em ±3, a cada 16, alternando o lado) é só a caixa de Y + 5,69 a Y + 6; na
+  funda, o ar vai até Y + 5 em ±3 e ±5 (a mísula em Y + 6) e até Y + 6 em ±4, com a luminária velha em Y + 6 a cada 32 de
+  cada tubo (a caixa de Y + 6,69 a Y + 7); na estação funda com o mezanino, até Y + 7. O trem mais alto do M4A1b (a
+  locomotiva, 68 px de corpo, [[09-os-carros]]) em cima do trilho de 3 px, na cota mais alta (Y + 7/8), chega a ~Y + 5,3:
+  cabe. O vagão do metrô que vier tem de caber em 4,8 blocos acima da cota (a luminária do túnel raso, na cota mais alta) e
+  em ±1,45 de largura (o de 48 px do M4A1b, ±1,5, encostaria na borda da plataforma, a 3,5 do eixo da avenida na rasa).
 - **As reservas** (`reservas()`, os lotes dos acessos): o aeroporto (M4A1d) não lê o metrô (a cerca dele fica fora da
   metrópole), e o metrô não lê o aeroporto: a ordem de leitura do plano continua sem volta (os povoados → as ferrovias →
   as plantas, com o metrô dentro → os carros).
@@ -231,7 +248,9 @@ que valem saem do `/dd metro contar` num mundo novo.
 | os detalhes | pilares 309 e vigas 117; bancos 246 de 426; bilheteria 282; catracas 229; ponta caída 42; a cobertura inteira 188, sem teto 181, caída 141, sumida 197; o totem de pé 373, caído 119, sem 215; entulhados 137 |
 | o estrago | 112 desabamentos em 48 cidades (56 cortados, 49 montes, 7 afundamentos em 5 cidades); 108 pedaços de trilho arrancado |
 | o envelope | 3.000 casos sorteados: a envoltória igual à força bruta em todos (471 viáveis), o limitador dentro das faixas e das subidas |
-| a ordem dos chunks | 255 chunks embaralhados numa instância nova (a planta refeita): as 21.826 colunas iguais |
+| a ordem dos chunks | 255 chunks embaralhados numa instância nova (a planta refeita): as 21.826 colunas iguais (o determinismo) |
+| a divisa dos chunks | 5 cidades (966 chunks, com 66 acessos, 13 na praça, 8 baldeações, 6 pontas caídas, 6 cortados e 5 montes): as 80.757 colunas feitas chunk a chunk iguais às da cidade inteira feita de uma vez (`doRetangulo`), e nenhuma coluna da cidade fora dos chunks que o metrô diz tocar |
+| as escadas | 144 acessos em 8 cidades, 6.348 fileiras de pé em pé (4.638 em degrau, 846 nos patamares do meio): nenhum ressalto de mais de meio bloco sem a escada, nenhum degrau para cima na descida, 2 de altura em todas |
 | a superfície | em 6 cidades (1.434 chunks), nenhuma coluna aberta para o céu fora dos lotes dos acessos e dos afundamentos, nenhuma casca acima do chão fora deles e da praça, nenhuma coluna do metrô dentro de um prédio |
 | as passagens | 741 colunas de patamar e de passagem (na plataforma, na parede da estação, na do lote e na escada): todas com ar do piso até 2 acima |
 | o custo | a planta de raio 500 com o metrô em ~8 ms contra ~5 ms a de raio 460 (o metrô sozinho, ~3 ms) no relevo de mentira: o metrô não mede o chão cru, e a primeira visita de verdade (5,4 s, a do M3c3) fica a mesma; o plano do chunk em ~0,05 ms; ~1.600 blocos escritos por chunk que o metrô toca (no máximo ~9.700, no chunk de uma estação funda) |
@@ -240,7 +259,11 @@ que valem saem do `/dd metro contar` num mundo novo.
 Os cortes de través (a vala e a estação da rasa, o tubo e o mezanino da funda, a baldeação), os de ao longo (a plataforma,
 o perfil das linhas, a escada da avenida e a da praça, a escada do mezanino, a baldeação) e cada desabamento, mais a cidade
 vista de cima. Conferidos pelo agente em 07/10/2026: a passagem do acesso chega na plataforma, a baldeação desce da rasa até
-a ilha, o funil do afundamento é mais largo em cima, o monte deixa 2 blocos livres. É para o agente; quem aprova é a foto.
+a ilha, o funil do afundamento é mais largo em cima, o monte deixa 2 blocos livres. Na revisão (07/10/2026), mais quatro:
+a escada com a cobertura inteira e o totem de pé, na praça e na avenida, no meio e na parede do totem (o patamar do meio
+rente ao degrau de antes; o totem numa fileira só dele, depois do pilar do canto), a fileira da viga de uma estação rasa
+sem pilares (pendurada nas plataformas, no teto por cima das vias) e a ponta caída de uma baldeação funda (a rampa até
+Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto.
 
 ### No jogo
 Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira visita no mundo novo vêm com a integração
@@ -282,8 +305,12 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
 - **A escada que não chega na plataforma** (uma parede no meio): a ordem das camadas (o vão tem de vencer a casca) ou um
   enfeite no caminho (o banco, a bilheteria, a viga: o `noAcesso` os tira); o `aPassagemDoAcessoChegaNaPlataformaOuNoMezanino`
   pega.
-- **Um degrau no túnel na divisa de dois chunks:** algo do plano passou a depender do chunk; o `aOrdemDosChunksNaoMudaNada`
-  pega.
+- **Um degrau no túnel na divisa de dois chunks:** algo do plano passou a depender do canto do chunk (o corte na borda, a
+  conta com o canto no lugar da coluna, um elemento pulado num chunk que ele toca); o `oPlanoNaoDependeDaDivisaDosChunks`
+  pega (compara cada coluna com a da cidade inteira feita de uma vez). O `aOrdemDosChunksNaoMudaNada` pega só a planta que
+  muda de uma instância para outra.
+- **Um ressalto na escada do acesso** (o patamar fora da altura do degrau, um degrau apagado pela limpeza do céu): o
+  `aEscadaDoAcessoSobeDegrauADegrau` pega (anda a escada inteira, de pé em pé, nas 3 colunas).
 - **A areia do aterro caindo no afundamento:** o funil ficou mais estreito em cima que embaixo.
 - **O bloco roxo e preto:** o nome do modelo não bate (`python lab/gera_metro.py` reprova) ou a textura não foi gerada.
 - **O carro em cima do buraco da pista:** a Sinalizacao.daMetropole deixou de pôr o afundamento nas reservas da avenida.
@@ -296,7 +323,8 @@ Ainda não: o jogo não foi aberto nesta rodada. As fotos e a medida da primeira
 - **A ordem no chunk:** o metrô depois do Mobiliario e antes do DEPOIS; o afundamento abre a pista que a Estrada fez.
 - **Um canal novo** entra na tabela `CANAIS`, dentro de 1200-1299; o teste reprova o repetido.
 - **As medidas da seção** (as colunas, o Y + 5, a passarela, a plataforma 1,5 acima) andam junto com o vagão do metrô da
-  integração (de 0,55 a 3,45 do eixo, o piso a 1,44 acima do lastro): mexeu numa, confira a outra.
+  integração (±1,45 do eixo de cada via, o piso a 1,44 acima do lastro, nada cheio abaixo de Y + 6 por cima das vias: "O
+  vão do vagão", acima): mexeu numa, confira a outra.
 - **A textura e a UV andam juntas:** a da luminária de teto (as faixas do difusor, da chapa e das pontas) no
   `lab/gera_texturas.py` e no `lab/gera_metro.py`.
 - **Os números** (o corte do raio, as chances, as profundidades) são proposta do agente: mudar um pede rodar os testes do

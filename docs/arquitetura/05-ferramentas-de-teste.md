@@ -292,7 +292,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     do chão antes e depois, e o tempo). Os números da rodada 3 saem daqui.
 - Os comandos do metrô (desde o M4A1c, em IrNoMetro; ver [[11-o-metro]]):
   - `/dd metro ir TIPO INDICE VISTA DIST ALT`: como o `/dd ferrovia ir`, voa até o INDICE-ésimo lugar mais perto do
-    TIPO (nas metrópoles com metrô a até 3.000 blocos e, se não acha, a até 9.000) e põe a câmera a DIST blocos dele,
+    TIPO (nas metrópoles com metrô a até 3.000 blocos; se não acha, a até 9.000 e depois a até 20.000, para o afundamento
+    raro) e põe a câmera a DIST blocos dele,
     ALT acima da referência (o topo do lastro; o piso da plataforma, da ilha ou do mezanino; o chão do topo do acesso;
     o asfalto do afundamento), olhando para ele. TIPO: estacao, plataforma (a da rasa), ilha (a da funda), mezanino,
     baldeacao (a ilha da funda, onde a escada da rasa chega), tunel (a vala da rasa), tubo (o da funda), acesso (a boca

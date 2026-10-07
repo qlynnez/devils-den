@@ -303,9 +303,11 @@ class PreviaDoMetroTest {
 				avenida = true;
 			}
 		}
-		// um desabamento de cada tipo (de outras cidades, se esta não tem) e o acesso da praça
+		// um desabamento de cada tipo (de outras cidades, se esta não tem), o acesso da praça, as escadas com a cobertura
+		// inteira (na praça e na avenida), a fileira da viga numa estação rasa sem pilares e a ponta caída da baldeação funda:
+		// 5 + 1 + 2 + 1 + 1 cortes
 		java.util.Set<String> vistos = new java.util.HashSet<>();
-		for (long semente = 1; semente < 300 && vistos.size() < 6; semente++) {
+		for (long semente = 1; semente < 300 && vistos.size() < 10; semente++) {
 			PlantaDaMetropole c = semente == p.metropole().semente() ? p : planta(500 + (int) (semente % 20), semente);
 			if (c.metro() == null) {
 				continue;
@@ -330,6 +332,39 @@ class PreviaDoMetroTest {
 					int fim = a.s0() + a.sentido() * (a.comprimento() + 2);
 					corte(wc, l, false, a.lado() * (a.ladoDe() + 2), Math.min(a.s0() - a.sentido() * 4, fim), Math.max(a.s0() - a.sentido() * 4, fim),
 							f - 4, a.topoDaEscada() + 7, "metro_acesso_praca_ao_longo_" + l.classe().name().toLowerCase());
+					feitos++;
+				}
+				// a escada com a cobertura inteira e o totem de pé, na praça e na avenida: o corte no meio e o da parede do
+				// totem (o pilar do canto da cobertura e o totem não dividem a coluna)
+				String n = a.naPraca() ? "praca" : "avenida";
+				if (a.cobertura() == PlantaDoMetro.EstadoDaCobertura.INTEIRA && a.totem() == PlantaDoMetro.EstadoDoTotem.DE_PE
+						&& vistos.add("inteira_" + n)) {
+					Linha l = c.metro().linhas().get(a.linha());
+					int f = (int) Math.floor(a.piso());
+					int fim = a.s0() + a.sentido() * (a.comprimento() + 2);
+					int ini = a.s0() - a.sentido() * 4;
+					for (int j : new int[] {2, a.naPraca() ? 4 : 0}) {
+						corte(wc, l, false, a.lado() * (a.ladoDe() + j), Math.min(ini, fim), Math.max(ini, fim), f - 4, a.topoDaEscada() + 7,
+								"metro_acesso_" + n + "_inteira_j" + j);
+						feitos++;
+					}
+				}
+			}
+			for (Estacao e : c.metro().estacoes()) {
+				Linha l = c.metro().linhas().get(e.linha());
+				int y = Math.floorDiv(e.topo(), 16);
+				int h = (int) Math.floor(l.asfaltoEm(e.s()));
+				// a fileira da viga (a cada 8, no meio de cada 8) da estação rasa sem pilares: pendurada nas plataformas,
+				// encaixada no teto por cima das vias
+				if (l.classe() == Classe.RASA && !e.pilares() && !e.baldeacao() && vistos.add("vigas")) {
+					corte(wc, l, true, e.s() + 4, -10, 10, y - 3, y + 9, "metro_estacao_rasa_vigas_traves");
+					feitos++;
+				}
+				// a ponta caída da baldeação funda (o salão até Y + 5): a rampa, o vergalhão e o teto rachado no teto dela
+				if (l.classe() == Classe.FUNDA && e.baldeacao() && e.pontaCaida() != 0 && vistos.add("ponta_baldeacao")) {
+					int ponta = e.s() + e.pontaCaida() * PlantaDoMetro.MEIA_CAIXA;
+					corte(wc, l, false, 0, Math.min(e.s(), ponta + e.pontaCaida() * 4), Math.max(e.s(), ponta + e.pontaCaida() * 4), y - 3, h + 4,
+							"metro_ponta_caida_baldeacao_ao_longo");
 					feitos++;
 				}
 			}

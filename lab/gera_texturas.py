@@ -505,8 +505,8 @@ def geradores_da_ferrovia():
 
 # --------------------------------------------------------------------------- o metro (M4A1c)
 # O metro das metropoles grandes: a via e' a da ferrovia (o trilho, o lastro, o para-choque); aqui so' o que o metro pede de
-# novo. Sementes 9701 a 9712. A luminaria de teto usa faixas de UV (lab/gera_metro.py). A placa do metro e' so' o simbolo
-# (a frente de um trem), sem letra nenhuma: o estilo "sem pais".
+# novo. Sementes 9701 a 9709 (livres: 9705, 9706 e de 9710 em diante). A luminaria de teto usa faixas de UV
+# (lab/gera_metro.py). A placa do metro e' so' o simbolo (a frente de um trem), sem letra nenhuma: o estilo "sem pais".
 CORES_DO_AZULEJO = {"branco": ["#B7B4AB", "#C1BEB5", "#CAC7BE", "#D2CFC6"],
                     "creme": ["#B6A988", "#C0B391", "#C9BC9A", "#D1C4A2"],
                     "cinza": ["#878A89", "#919493", "#9B9E9D", "#A4A7A6"]}

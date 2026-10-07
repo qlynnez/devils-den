@@ -221,7 +221,7 @@ final class IrNoMetro {
 			achados = lugares(rodovias, tipo, px, pz, 9000);
 		}
 		if (achados.size() <= indice) {
-			// o afundamento é raro (~1 a cada 4 cidades com metrô): a busca larga faz as plantas que faltam (segundos cada)
+			// o afundamento é raro (~1 a cada 10 cidades com metrô): a busca larga faz as plantas que faltam (segundos cada)
 			achados = lugares(rodovias, tipo, px, pz, 20000);
 		}
 		if (achados.size() <= indice) {
