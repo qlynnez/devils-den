@@ -39,15 +39,18 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * ([medida], em docs/arquitetura/11-o-metro.md):
  * - o vagão cabe no vão (a largura e o alto da ficha contra as medidas do metrô);
  * - os pivôs dos truques no topo do trilho da fileira deles, a até 1 px (as rodas, o degrau do trilho);
- * - NENHUM ponto do volume de nenhum vagão dentro de um bloco sólido do plano do metrô (PlanoDoMetro, coluna a coluna, com a
- *   altura de verdade de cada bloco), menos o degrau do trilho no lastro e no trilho (e o truque fora do trilho, no lastro);
- *   nenhum fora do metrô (a terra do mundo); o bloco do meio sempre com uma célula de ar na coluna dele;
+ * - NENHUM ponto do volume de nenhum vagão (as caixas da colisão com a PELE em cima) dentro de um bloco sólido do plano do
+ *   metrô (PlanoDoMetro, coluna a coluna, com a altura de verdade de cada bloco), menos o quanto a caixa pode entrar na via
+ *   (6 px no trilho, 10 px fora dele), medido até o topo da pilha da via na coluna; nenhum fora do metrô (a terra do mundo); o
+ *   bloco do meio sempre com uma célula de ar na coluna dele;
+ * - a trava e o teste recusam o vagão posto meio bloco abaixo (dentro da via) e o erguido até o teto;
  * - nenhum vagão encosta noutro; nenhum no desabamento, na ponta da estação que caiu, nem com um truque em cima do trilho
  *   arrancado (menos o do descarrilado);
  * - a ordem dos chunks não muda nada (instâncias novas, os chunks embaralhados);
  * - as contagens (os trens por linha, os vagões por trem, as cenas, as cabines nas pontas, as portas, a faixa da cor da linha).
- * A conta do teste (o sólido de cada bloco, a amostra do volume) é feita aqui de novo, de outro jeito que a do VagoesDoMetro (as
- * retas da Pegada): um erro de um não passa pelo outro.
+ * O sólido de cada bloco e a amostra do volume são feitos aqui de novo, em px e de 2 em 2 px (a trava do VagoesDoMetro amostra
+ * o mesmo volume de 1/4 em 1/4 de bloco e de 1/8 na altura). Os dois seguem a mesma regra (o topo da pilha da via): o teste dos
+ * vagões rebaixados confere que nenhum dos dois é cego a ela.
  */
 class VagoesDoMetroTest {
 	static final Povoados POVOADOS = new Povoados(91, (x, z) -> false);
@@ -206,17 +209,146 @@ class VagoesDoMetroTest {
 		}
 	}
 
+	/** A coluna (x, z) do plano do metrô da cidade (o plano de cada chunk feito uma vez e guardado em 'chunks'), ou null. */
+	private static Coluna coluna(PlantaDoMetro metro, Map<Long, Map<Long, Coluna>> chunks, int bx, int bz) {
+		int cx = Math.floorDiv(bx, 16);
+		int cz = Math.floorDiv(bz, 16);
+		Map<Long, Coluna> doChunk = chunks.computeIfAbsent(chave(cx, cz), ch -> {
+			Map<Long, Coluna> mapa = new HashMap<>();
+			for (Coluna col : PlanoDoMetro.doChunk(metro, cx * 16, cz * 16).colunas()) {
+				mapa.put(chave(col.x(), col.z()), col);
+			}
+			return mapa;
+		});
+		return doChunk.get(chave(bx, bz));
+	}
+
+	/** É a via (o lastro, o trilho)? */
+	private static boolean via(Faixa f) {
+		return f != null && (f.material() == PlanoDoMetro.Material.LASTRO || f.material() == PlanoDoMetro.Material.TRILHO);
+	}
+
 	/**
-	 * O VÃO: o volume de cada vagão (as caixas da colisão, TipoDeCarro.caixas, postas na pose: Postura) amostrado de 2 em 2 px
-	 * contra o plano do metrô (as colunas que o ObrasDoMetro escreve). Um ponto dentro do sólido de um bloco reprova, menos a
-	 * caixa do vagão no trilho que afunda até 6 px no lastro ou no trilho (a caixa vai do trilho para cima na largura toda, mas
-	 * o vagão de verdade só desce até ali nas rodas: o quadro do truque fica a 2 px, o equipamento a 6, a saia a 12; na rampa, a
-	 * beira do truque e a ponta ficam abaixo do degrau do trilho da fileira delas) e a do vagão fora do trilho, até 10 px (mais o
-	 * AFUNDA_FORA); o ponto numa coluna fora do plano (a terra do mundo) reprova. Medido: o quanto a caixa afunda, no máximo.
+	 * O topo da via (px acima do pé do bloco by) na coluna, do bloco by (o sólido s, a via) para cima: o bloco de cima conta
+	 * enquanto ele também é a via e começa no pé (o trilho de nível 0 ou 1 em cima do lastro cheio). Com 'pilha' falso, só o
+	 * próprio bloco (o jeito de antes da revisão de 07/10/2026: cego ao trilho de cima).
+	 */
+	private static double topoDaViaEmPx(Coluna col, int by, int[] s, boolean pilha) {
+		double topo = s[1];
+		for (int k = 1; pilha && topo >= 16 * k - 1e-6; k++) {
+			boolean[] fora = new boolean[1];
+			Faixa f = material(col, by + k, fora);
+			int[] acima = fora[0] || !via(f) ? null : solidoEmPx(f);
+			if (acima == null || acima[0] > 0) {
+				break;
+			}
+			topo = 16 * k + acima[1];
+		}
+		return topo;
+	}
+
+	/**
+	 * Os pontos do volume do vagão (as caixas da colisão, TipoDeCarro.caixas, com a PELE em cima, postas na pose: Postura) que
+	 * reprovam, amostrados de 2 em 2 px contra o plano do metrô (as colunas que o ObrasDoMetro escreve): dentro do sólido de um
+	 * bloco, menos o que entra na via até a 'tolerancia' (blocos) abaixo do topo dela (topoDaViaEmPx, com 'pilha'); numa coluna
+	 * fora do plano (a terra do mundo). 'erros' (até 12) e 'maiorAfunda' (o quanto a caixa entrou na via, no máximo) podem ser
+	 * null.
+	 */
+	private static int pontosDentro(Cidade cd, Map<Long, Map<Long, Coluna>> chunks, Carro c, double tolerancia, boolean pilha, List<String> erros,
+			double[] maiorAfunda, long[] pontos) {
+		Postura.Matriz m = Postura.matriz(c);
+		int errados = 0;
+		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+			double alto = k[4] + VagoesDoMetro.PELE;
+			int nx = (int) Math.ceil((k[3] - k[0]) * 8);
+			int ny = (int) Math.ceil((alto - k[1]) * 8);
+			int nz = (int) Math.ceil((k[5] - k[2]) * 8);
+			for (int i = 0; i <= nx; i++) {
+				for (int j = 0; j <= ny; j++) {
+					for (int q = 0; q <= nz; q++) {
+						double mx = k[0] + 1e-4 + (k[3] - k[0] - 2e-4) * i / nx;
+						double my = k[1] + 1e-4 + (alto - k[1] - 2e-4) * j / ny;
+						double mz = k[2] + 1e-4 + (k[5] - k[2] - 2e-4) * q / nz;
+						double[] w = m.noMundo(mx, my, mz);
+						double x = c.x() + w[0];
+						double y = c.chao() + w[1];
+						double z = c.z() + w[2];
+						if (pontos != null) {
+							pontos[0]++;
+						}
+						int bx = (int) Math.floor(x);
+						int by = (int) Math.floor(y);
+						int bz = (int) Math.floor(z);
+						Coluna col = coluna(cd.metro(), chunks, bx, bz);
+						boolean[] fora = new boolean[1];
+						Faixa f = col == null ? null : material(col, by, fora);
+						if (col == null || fora[0]) {
+							errados++;
+							if (erros != null && erros.size() < 12) {
+								erros.add("fora do metrô em (" + bx + ", " + by + ", " + bz + "): " + c);
+							}
+							continue;
+						}
+						int[] s = f == null ? null : solidoEmPx(f);
+						if (s == null) {
+							continue;
+						}
+						double dentro = (y - by) * 16;
+						if (dentro < s[0] - 1e-6 || dentro > s[1] + 1e-6) {
+							continue;
+						}
+						double afunda = by + topoDaViaEmPx(col, by, s, pilha) / 16.0 - y;
+						if (via(f) && afunda <= tolerancia + 1e-9) {
+							if (maiorAfunda != null) {
+								maiorAfunda[0] = Math.max(maiorAfunda[0], afunda);
+							}
+							continue;
+						}
+						errados++;
+						if (erros != null && erros.size() < 12) {
+							erros.add(f.material() + " em (" + bx + ", " + by + ", " + bz + ") a " + String.format("%.2f", afunda * 16) + " px: " + c);
+						}
+					}
+				}
+			}
+		}
+		return errados;
+	}
+
+	/** A tolerância (blocos) de quanto a caixa do vagão entra na via: 6 px no trilho (e o tombado), 10 px fora dele. */
+	private static double tolerancia(NoMetro v) {
+		return (v.noTrilho() || v.tombado() ? 6.01 : VagoesDoMetro.AFUNDA_FORA + 6.01) / 16.0;
+	}
+
+	/**
+	 * A folga do teto (blocos) na coluna do meio: do alto da caixa (o chão mais a altura do tipo) ao pé do primeiro bloco cheio
+	 * acima dele (a coluna fora do plano, a terra do mundo, é cheia).
+	 */
+	private static double folgaDoTeto(Cidade cd, Map<Long, Map<Long, Coluna>> chunks, Carro c) {
+		double alto = c.chao() + c.tipo().alturaMaxima() / 16.0;
+		Coluna col = coluna(cd.metro(), chunks, c.mestreX(), c.mestreZ());
+		for (int y = (int) Math.floor(alto); y < alto + 32; y++) {
+			boolean[] fora = new boolean[1];
+			Faixa f = material(col, y, fora);
+			int[] s = fora[0] ? new int[] {0, 16} : f == null ? null : solidoEmPx(f);
+			if (s != null && y + s[0] / 16.0 > alto - 1e-6) {
+				return y + s[0] / 16.0 - alto;
+			}
+		}
+		return Double.NaN;
+	}
+
+	/**
+	 * O VÃO: o volume de cada vagão contra o plano do metrô (pontosDentro). Um ponto dentro do sólido de um bloco reprova,
+	 * menos a caixa do vagão no trilho que entra até 6 px na via, abaixo do topo da pilha dela (a caixa vai do trilho para cima na
+	 * largura toda, mas o vagão de verdade só desce até ali nas rodas: o quadro do truque fica a 2 px, o equipamento a 6, a saia a
+	 * 12; na rampa, a beira do truque e a ponta ficam abaixo do degrau do trilho da fileira delas) e a do vagão fora do trilho,
+	 * até 10 px (mais o AFUNDA_FORA); o ponto numa coluna fora do plano (a terra do mundo) reprova. Medido: o quanto a caixa
+	 * entra, no máximo.
 	 */
 	@Test
 	void nenhumVagaoEntraNumBlocoDoMetro() {
-		long pontos = 0;
+		long[] pontos = new long[1];
 		int vagoes = 0;
 		List<String> erros = new ArrayList<>();
 		Map<String, Integer> porCena = new TreeMap<>();
@@ -227,77 +359,16 @@ class VagoesDoMetroTest {
 			for (NoMetro v : cd.conta().vagoes) {
 				vagoes++;
 				Carro c = v.carro();
-				double tolerancia = (v.noTrilho() || v.tombado() ? 6.01 : VagoesDoMetro.AFUNDA_FORA + 6.01) / 16.0;
-				Postura.Matriz m = Postura.matriz(c);
-				int erradosAqui = 0;
-				for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
-					int nx = (int) Math.ceil((k[3] - k[0]) * 8);
-					int ny = (int) Math.ceil((k[4] - k[1]) * 8);
-					int nz = (int) Math.ceil((k[5] - k[2]) * 8);
-					for (int i = 0; i <= nx; i++) {
-						for (int j = 0; j <= ny; j++) {
-							for (int q = 0; q <= nz; q++) {
-								double mx = k[0] + 1e-4 + (k[3] - k[0] - 2e-4) * i / nx;
-								double my = k[1] + 1e-4 + (k[4] - k[1] - 2e-4) * j / ny;
-								double mz = k[2] + 1e-4 + (k[5] - k[2] - 2e-4) * q / nz;
-								double[] w = m.noMundo(mx, my, mz);
-								double x = c.x() + w[0];
-								double y = c.chao() + w[1];
-								double z = c.z() + w[2];
-								pontos++;
-								int bx = (int) Math.floor(x);
-								int by = (int) Math.floor(y);
-								int bz = (int) Math.floor(z);
-								int cx = Math.floorDiv(bx, 16);
-								int cz = Math.floorDiv(bz, 16);
-								Map<Long, Coluna> doChunk = chunks.computeIfAbsent(chave(cx, cz), ch -> {
-									Map<Long, Coluna> mapa = new HashMap<>();
-									for (Coluna col : PlanoDoMetro.doChunk(cd.metro(), cx * 16, cz * 16).colunas()) {
-										mapa.put(chave(col.x(), col.z()), col);
-									}
-									return mapa;
-								});
-								Coluna col = doChunk.get(chave(bx, bz));
-								boolean[] fora = new boolean[1];
-								Faixa f = col == null ? null : material(col, by, fora);
-								if (col == null || fora[0]) {
-									erradosAqui++;
-									if (erros.size() < 12) {
-										erros.add("fora do metrô em (" + bx + ", " + by + ", " + bz + "): " + v.cena() + " " + c);
-									}
-									continue;
-								}
-								int[] s = f == null ? null : solidoEmPx(f);
-								if (s == null) {
-									// a folga do teto: o próximo bloco cheio acima do ponto mais alto (medida)
-									continue;
-								}
-								double dentro = (y - by) * 16;
-								if (dentro < s[0] - 1e-6 || dentro > s[1] + 1e-6) {
-									continue;
-								}
-								boolean via = f.material() == PlanoDoMetro.Material.LASTRO || f.material() == PlanoDoMetro.Material.TRILHO;
-								double afunda = (by + s[1] / 16.0) - y;
-								if (via && afunda <= tolerancia + 1e-9) {
-									int qual = v.noTrilho() || v.tombado() ? 0 : 1;
-									maiorAfunda[qual] = Math.max(maiorAfunda[qual], afunda);
-									continue;
-								}
-								erradosAqui++;
-								if (erros.size() < 12) {
-									erros.add(f.material() + " em (" + bx + ", " + by + ", " + bz + ") a " + String.format("%.2f", afunda * 16) + " px: " + v.cena()
-											+ " " + c);
-								}
-							}
-						}
-					}
-				}
+				double[] afundou = new double[1];
+				int erradosAqui = pontosDentro(cd, chunks, c, tolerancia(v), true, erros, afundou, pontos);
+				int qual = v.noTrilho() || v.tombado() ? 0 : 1;
+				maiorAfunda[qual] = Math.max(maiorAfunda[qual], afundou[0]);
 				porCena.merge(v.cena() + (v.tombado() ? " (tombado)" : v.noTrilho() ? "" : " (fora do trilho)"), 1, Integer::sum);
 				// o bloco do meio: a coluna do meio tem uma célula da Pegada no ar do plano (o Estacionar põe a ficha ali)
 				boolean temAr = false;
 				for (Pegada.Celula cel : Pegada.celulas(c)) {
 					if (cel.x() == c.mestreX() && cel.z() == c.mestreZ()) {
-						Coluna col = chunks.get(chave(Math.floorDiv(cel.x(), 16), Math.floorDiv(cel.z(), 16))).get(chave(cel.x(), cel.z()));
+						Coluna col = coluna(cd.metro(), chunks, cel.x(), cel.z());
 						boolean[] fora = new boolean[1];
 						Faixa f = col == null ? null : material(col, cel.y(), fora);
 						temAr |= col != null && !fora[0] && (f == null || f.material() == PlanoDoMetro.Material.AR);
@@ -306,25 +377,58 @@ class VagoesDoMetroTest {
 				assertTrue(temAr, "a coluna do meio sem uma célula de ar: " + c);
 				// a folga do teto do vagão no trilho: o ponto mais alto até o fundo do teto (o primeiro bloco cheio da coluna do meio)
 				if (v.noTrilho()) {
-					double alto = c.chao() + c.tipo().alturaMaxima() / 16.0;
-					Coluna col = chunks.get(chave(Math.floorDiv(c.mestreX(), 16), Math.floorDiv(c.mestreZ(), 16))).get(chave(c.mestreX(), c.mestreZ()));
-					for (int y = (int) Math.floor(alto); y < alto + 8; y++) {
-						boolean[] fora = new boolean[1];
-						Faixa f = material(col, y, fora);
-						int[] s = f == null || fora[0] ? (fora[0] ? new int[] {0, 16} : null) : solidoEmPx(f);
-						if (s != null && y + s[0] / 16.0 > alto - 1e-6) {
-							menorFolgaDoTeto = Math.min(menorFolgaDoTeto, y + s[0] / 16.0 - alto);
-							break;
-						}
-					}
+					menorFolgaDoTeto = Math.min(menorFolgaDoTeto, folgaDoTeto(cd, chunks, c));
 				}
-				assertEquals(0, erradosAqui, "pontos do vagão dentro do metrô: " + erros);
+				assertEquals(0, erradosAqui, "pontos do vagão dentro do metrô (" + v.cena() + "): " + erros);
 			}
 		}
 		assertTrue(vagoes > 200, "vagões: " + vagoes);
-		System.out.printf("[medida] metrô, o vão: %d vagões (%s), %d pontos do volume conferidos no plano, nenhum num bloco; a caixa afunda no lastro "
-				+ "e no trilho até %.2f px (no trilho) e %.2f px (fora dele); a menor folga do teto no meio do vagão, %.2f bloco%n", vagoes, porCena, pontos,
-				maiorAfunda[0] * 16, maiorAfunda[1] * 16, menorFolgaDoTeto);
+		System.out.printf("[medida] metrô, o vão: %d vagões (%s), %d pontos do volume conferidos no plano, nenhum num bloco; a caixa entra na via "
+				+ "(até o topo da pilha dela) até %.2f px (no trilho) e %.2f px (fora dele); a menor folga do teto no meio do vagão, %.2f bloco%n", vagoes, porCena,
+				pontos[0], maiorAfunda[0] * 16, maiorAfunda[1] * 16, menorFolgaDoTeto);
+	}
+
+	/**
+	 * A TRAVA NÃO É CEGA (⛑ 07/10/2026, a revisão): a trava (VagoesDoMetro.Vao) e a conta do teste medem o quanto a caixa entra
+	 * na via até o topo da PILHA dela na coluna (o trilho de nível 0 ou 1 fica no bloco de cima do lastro cheio: medido só até o
+	 * topo do próprio bloco, o ponto no lastro de baixo parecia raso). Cada vagão posto no trilho: cabe; meio bloco abaixo (a
+	 * caixa 8 px dentro da via, debaixo dos pivôs) e erguido até o teto (4 px dentro do bloco cheio de cima, na coluna do meio),
+	 * os dois recusam. Medido: quantos dos rebaixados o jeito de antes (só o bloco) aceitaria.
+	 */
+	@Test
+	void aTravaRecusaOVagaoAfundadoNaViaOuErguidoAteOTeto() {
+		int vagoes = 0;
+		int cegos = 0;
+		double menorFolga = Double.MAX_VALUE;
+		double maiorFolga = 0;
+		for (Cidade cd : cidades()) {
+			VagoesDoMetro.Vao vao = new VagoesDoMetro.Vao(cd.metro());
+			Map<Long, Map<Long, Coluna>> chunks = new HashMap<>();
+			for (NoMetro v : cd.conta().vagoes) {
+				if (!v.noTrilho()) {
+					continue;
+				}
+				vagoes++;
+				Carro c = v.carro();
+				double tol = tolerancia(v);
+				assertTrue(vao.cabe(c, VagoesDoMetro.AFUNDA_NO_TRILHO), "a trava recusa o vagão posto: " + c);
+				Carro baixo = c.comChao(c.chao() - 0.5);
+				assertFalse(vao.cabe(baixo, VagoesDoMetro.AFUNDA_NO_TRILHO), "a trava aceitou o vagão meio bloco abaixo, dentro da via: " + v);
+				assertTrue(pontosDentro(cd, chunks, baixo, tol, true, null, null, null) > 0, "o teste aceitou o vagão meio bloco abaixo: " + v);
+				cegos += pontosDentro(cd, chunks, baixo, tol, false, null, null, null) == 0 ? 1 : 0;
+				double folga = folgaDoTeto(cd, chunks, c);
+				assertFalse(Double.isNaN(folga), "sem teto em cima do vagão: " + v);
+				menorFolga = Math.min(menorFolga, folga);
+				maiorFolga = Math.max(maiorFolga, folga);
+				Carro alto = c.comChao(c.chao() + folga + 4 / 16.0);
+				assertFalse(vao.cabe(alto, VagoesDoMetro.AFUNDA_NO_TRILHO), "a trava aceitou o vagão erguido até o teto: " + v);
+				assertTrue(pontosDentro(cd, chunks, alto, tol, true, null, null, null) > 0, "o teste aceitou o vagão erguido até o teto: " + v);
+			}
+		}
+		assertTrue(vagoes > 200, "vagões no trilho: " + vagoes);
+		assertTrue(cegos > 0, "o jeito de antes (só o bloco) já recusava todos os rebaixados: o teste não prova nada");
+		System.out.printf("[medida] metrô, a trava: %d vagões no trilho; todos recusados meio bloco abaixo e erguidos até o teto (a folga dele, de %.2f a "
+				+ "%.2f bloco, mais 4 px); medindo só até o topo do próprio bloco, %d dos rebaixados passariam%n", vagoes, menorFolga, maiorFolga, cegos);
 	}
 
 	// ======================================================================================= nada se encosta

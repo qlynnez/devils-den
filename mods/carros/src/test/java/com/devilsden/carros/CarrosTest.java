@@ -519,6 +519,46 @@ class CarrosTest {
 		}
 	}
 
+	/**
+	 * ⛑ 07/10/2026 (a revisão do M4A1c) — o VAGÃO DO METRÔ não passa da caixa da colisão em nenhuma forma: a trava do lugar
+	 * (VagoesDoMetro.Vao) confere a caixa (com a PELE em cima) contra o vão do metrô, a 0,0625 da borda da plataforma, e os
+	 * outros tipos podem passar dela por desenho (asMedidasBatemComOsModelosDoBlockbench). Os cantos girados de todo elemento
+	 * de todo grupo (as formas amassadas, os acessórios, os adesivos; menos os engates, que são o passo): de lado e nas pontas,
+	 * dentro da caixa; em cima, até a PELE (o vinco do teto leve, um adesivo a 0,3 px da chapa). Antes, a cornija do teto leve
+	 * girava para fora (24 px) e a tinta raspada ficava a 23,3 px.
+	 */
+	@Test
+	void oVagaoDoMetroNaoPassaDaCaixaEmNenhumaForma() throws IOException {
+		TipoDeCarro tipo = TipoDeCarro.VAGAO_DO_METRO;
+		JsonObject json = modelo(tipo);
+		Map<String, String> grupos = grupoDeCadaElemento(json);
+		double meio = tipo.largura / 2.0;
+		double ponta = tipo.comprimento / 2.0;
+		double alto = tipo.alturaMaxima();
+		double pele = VagoesDoMetro.PELE * 16;
+		double[] maior = new double[3];
+		int elementos = 0;
+		for (JsonElement e : json.getAsJsonArray("elements")) {
+			JsonObject el = e.getAsJsonObject();
+			if (grupos.getOrDefault(el.get("uuid").getAsString(), "carro").equals("engates")) {
+				continue;
+			}
+			elementos++;
+			String nome = grupos.get(el.get("uuid").getAsString()) + "/" + el.get("name").getAsString();
+			for (double[] p : cantosGirados(el)) {
+				maior[0] = Math.max(maior[0], Math.abs(p[0]));
+				maior[1] = Math.max(maior[1], p[1]);
+				maior[2] = Math.max(maior[2], Math.abs(p[2]));
+				assertTrue(Math.abs(p[0]) <= meio + 1e-3, nome + ": passa do lado (" + Math.abs(p[0]) + " px)");
+				assertTrue(Math.abs(p[2]) <= ponta + 1e-3, nome + ": passa da ponta (" + Math.abs(p[2]) + " px)");
+				assertTrue(p[1] <= alto + pele + 1e-3, nome + ": passa do alto (" + p[1] + " px)");
+			}
+		}
+		assertTrue(elementos > 1000, "os elementos: " + elementos);
+		System.out.printf("[medida] o vagão do metrô, %d elementos de todas as formas: até %.2f px de lado, %.2f px na ponta e %.2f px de alto (a caixa: "
+				+ "%.1f, %.1f e %.1f)%n", elementos, maior[0], maior[2], maior[1], meio, ponta, alto);
+	}
+
 	/** Os grupos do .bbmodel pelo nome (percorrendo o "outliner"). */
 	private static Map<String, JsonObject> gruposPorNome(JsonObject json) {
 		Map<String, JsonObject> saida = new TreeMap<>();

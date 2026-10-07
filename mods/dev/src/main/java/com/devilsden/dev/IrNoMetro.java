@@ -192,7 +192,8 @@ final class IrNoMetro {
 						}
 						Linha l = m.linhas().get(v.linha());
 						Carro c = v.carro();
-						aqui.add(new Lugar(m, l, v.s(), ladoNaLinha(l, c), c.chao() + 1.25, String.format(Locale.ROOT, "vagão %d do trem %d (%s%s%s, %s)",
+						// o s do vagão é contínuo (a fileira r vai de r a r + 1); o do Lugar é o da fileira, e o mundo() soma o meio bloco
+						aqui.add(new Lugar(m, l, v.s() - 0.5, ladoNaLinha(l, c), c.chao() + 1.25, String.format(Locale.ROOT, "vagão %d do trem %d (%s%s%s, %s)",
 								v.indice(), v.trem(), v.cena().name().toLowerCase(Locale.ROOT), v.cabine() ? ", cabine" : "", v.tombado() ? ", tombado"
 										: v.noTrilho() ? "" : ", fora do trilho", portas(c)), 0));
 					}
@@ -208,7 +209,8 @@ final class IrNoMetro {
 							continue;
 						}
 						Linha l = m.linhas().get(cabeca.linha());
-						double s = (t.get(0).s() + t.get(t.size() - 1).s()) / 2;
+						// o meio do trem (o s contínuo dos vagões, menos o meio bloco que o mundo() soma)
+						double s = (t.get(0).s() + t.get(t.size() - 1).s()) / 2 - 0.5;
 						aqui.add(new Lugar(m, l, s, cabeca.via(), cabeca.carro().chao() + 1.25, String.format(Locale.ROOT, "trem %d de %d vagões (%s)",
 								cabeca.trem(), t.size(), cabeca.cena().name().toLowerCase(Locale.ROOT)), 0));
 					}

@@ -42,10 +42,11 @@ import com.devilsden.ruinas.povoado.Povoados;
  * até 1 em 8; a estação é plana).</li>
  * <li>O VÃO: nenhum vagão encosta num bloco cheio do metrô. A conta confere cada vagão contra o plano das colunas
  * (PlanoDoMetro.doChunk: o mesmo que as Ruínas constroem), com a altura de verdade de cada bloco (o lastro em camadas, o
- * trilho, as lajes, a luminária pendurada); o vagão afunda no máximo o degrau do trilho (2 px) no lastro e no trilho, e o
- * truque fora do trilho, até AFUNDA_FORA. Nunca no desabamento, nem na ponta da estação que caiu, nem com um truque em cima do
- * trilho arrancado (menos o do descarrilado, de propósito), nem a menos de 2 fileiras do para-choque; nunca encostado noutro
- * vagão (o retângulo e a altura, com a FOLGA).</li>
+ * trilho, as lajes, a luminária pendurada): a caixa da colisão (com a PELE em cima) entra no máximo 6 px no lastro e no trilho
+ * (AFUNDA_NO_TRILHO), medidos até o topo da pilha da via na coluna (o lastro cheio de baixo e o trilho ou o lastro em camadas
+ * de cima), e a do vagão fora do trilho, até 10 px (AFUNDA_DO_DESCARRILADO). Nunca no desabamento, nem na ponta da estação que
+ * caiu, nem com um truque em cima do trilho arrancado (menos o do descarrilado, de propósito), nem a menos de 2 fileiras do
+ * para-choque; nunca encostado noutro vagão (o retângulo e a altura, com a FOLGA).</li>
  * </ul>
  * OS SORTEIOS: SplittableRandom com os sais novos do Carros, 0xCA77_0010 (os trens de cada linha: quantos, a cena, a composição
  * e o lugar) e 0xCA77_0011 (a ficha de cada vagão), pela semente do metrô (a da metrópole com o sal do metrô; nunca a crua).
@@ -91,6 +92,13 @@ public final class VagoesDoMetro {
 	 */
 	public static final double AFUNDA_NO_TRILHO = 6.01 / 16;
 	public static final double AFUNDA_DO_DESCARRILADO = (AFUNDA_FORA + 6.01) / 16;
+	/**
+	 * O que o desenho passa da caixa da colisão, por cima (blocos): o vinco do teto amassado (o teto leve, 7% dos vagões e metade
+	 * dos da frente contra o entulho) é um adesivo a 0,3 px da chapa (lab/amassados.py, ADESIVO). Nos lados e nas pontas, o
+	 * modelo fica dentro da caixa em todas as formas (os lados 0,3 px para dentro dos cantos, a cornija sem amassar: o CarrosTest
+	 * confere). A trava confere a caixa com esta pele em cima.
+	 */
+	public static final double PELE = 0.3 / 16;
 	/** A folga entre dois vagões (blocos: o teste dos eixos separados e a altura). */
 	static final double FOLGA = 0.3;
 	/** As fileiras livres entre o vagão e o para-choque do fim da linha. */
@@ -800,22 +808,24 @@ public final class VagoesDoMetro {
 		}
 
 		/**
-		 * O vagão cabe no vão: os pontos do volume dele (as caixas da colisão postas na pose, de 1/4 em 1/4 de bloco ao comprido
-		 * e de lado e de 1/8 na altura, com as faces de fora) só ficam em bloco de ar do plano, ou afundam no máximo 'afunda'
-		 * (blocos) no lastro e no trilho (AFUNDA_NO_TRILHO). O ponto numa coluna fora do plano (a terra do mundo) não serve.
+		 * O vagão cabe no vão: os pontos do volume dele (as caixas da colisão postas na pose, com a PELE em cima, de 1/4 em 1/4
+		 * de bloco ao comprido e de lado e de 1/8 na altura, com as faces de fora) só ficam em bloco de ar do plano, ou afundam no
+		 * máximo 'afunda' (blocos) na via (AFUNDA_NO_TRILHO), medidos até o topo da pilha dela. O ponto numa coluna fora do plano
+		 * (a terra do mundo) não serve.
 		 */
 		boolean cabe(Carro c, double afunda) {
 			Postura.Matriz mt = Postura.matriz(c);
 			for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
+				double alto = k[4] + PELE;
 				int nx = Math.max(1, (int) Math.ceil((k[3] - k[0]) * 4));
-				int ny = Math.max(1, (int) Math.ceil((k[4] - k[1]) * 8));
+				int ny = Math.max(1, (int) Math.ceil((alto - k[1]) * 8));
 				int nz = Math.max(1, (int) Math.ceil((k[5] - k[2]) * 4));
 				for (int i = 0; i <= nx; i++) {
 					double mx = k[0] + 1e-4 + (k[3] - k[0] - 2e-4) * i / nx;
 					for (int q = 0; q <= nz; q++) {
 						double mz = k[2] + 1e-4 + (k[5] - k[2] - 2e-4) * q / nz;
 						for (int j = 0; j <= ny; j++) {
-							double my = k[1] + 1e-4 + (k[4] - k[1] - 2e-4) * j / ny;
+							double my = k[1] + 1e-4 + (alto - k[1] - 2e-4) * j / ny;
 							double[] w = mt.noMundo(mx, my, mz);
 							if (!this.livre(c.x() + w[0], c.chao() + w[1], c.z() + w[2], afunda)) {
 								return false;
@@ -840,9 +850,28 @@ public final class VagoesDoMetro {
 			if (s == null || y < by + s[0] - 1e-9 || y > by + s[1] + 1e-9) {
 				return true;
 			}
-			// o lastro e o trilho debaixo do vagão: ele pode afundar até 'afunda' (o sólido acaba até ali acima do ponto)
-			return s[2] == 1 && by + s[1] - y <= afunda + 1e-9;
+			// o lastro e o trilho debaixo do vagão: ele pode afundar até 'afunda' abaixo do topo da via na coluna
+			return s[2] == 1 && topoDaVia(col, by, s) - y <= afunda + 1e-9;
 		}
+	}
+
+	/**
+	 * O topo da via (y do mundo) na coluna, a partir do bloco y dela (s: o sólido dele, que é a via): o lastro cheio de baixo
+	 * segue no bloco de cima quando ele também é a via, começando no pé (o trilho de qualquer nível, o lastro em camadas). ⛑
+	 * 07/10/2026, a revisão: a trava media só até o topo do próprio bloco, e o ponto no lastro cheio debaixo do trilho de nível
+	 * 0 ou 1 parecia raso (o vagão posto meio bloco abaixo, 8 px dentro da via, passava em cerca de metade dos 315 vagões no
+	 * trilho do VagoesDoMetroTest).
+	 */
+	static double topoDaVia(Coluna col, int y, double[] s) {
+		double topo = y + s[1];
+		for (int k = y + 1; topo >= k - 1e-9; k++) {
+			double[] acima = solido(col, k);
+			if (acima == null || acima[2] != 1 || acima[0] > 1e-9) {
+				break;
+			}
+			topo = k + acima[1];
+		}
+		return topo;
 	}
 
 	/**

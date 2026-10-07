@@ -5,10 +5,12 @@ de aço, de caixa reta, com TRÊS PORTAS DE CORRER de cada lado, as janelas, a f
 m), 224 px de engate a engate (14,0 m). O chão do modelo (y = 0) é o TOPO DO TRILHO (lab/veiculos/_trem.py).
 
 *** O VÃO DO VAGÃO *** (docs/arquitetura/11-o-metro.md, "O vão do vagão")
-A meia largura é 23 px (1,4375 do eixo da via: o vão é ±1,45, a 0,05 da borda da plataforma) e o alto, 60 px acima do topo
-do trilho: na cota mais alta (o topo do trilho em Y + 1,06), o teto do vagão fica em Y + 4,81, abaixo da luminária velha do
-túnel raso (Y + 5,69) e do teto (Y + 6). O piso fica a 20 px do trilho (o piso do vagão da ferrovia, 1,25: a plataforma
-fica 1 px acima).
+A meia largura é 23 px (1,4375 do eixo da via: o vão é ±1,45, a 0,0625 da borda da plataforma) e o alto, 60 px acima do
+topo do trilho: na cota mais alta (o topo do trilho em Y + 1,06), o teto do vagão fica em Y + 4,81, abaixo da luminária
+velha do túnel raso (Y + 5,69) e do teto (Y + 6). O piso fica a 20 px do trilho (o piso do vagão da ferrovia, 1,25: a
+plataforma fica 1 px acima). Em TODAS as formas amassadas o desenho fica nos 23 px de lado (os lados 0,3 px para dentro dos
+cantos: a tinta raspada, um adesivo, fica no plano dos cantos; a cornija não amassa); só o vinco do teto leve (um adesivo
+em cima da chapa) passa 0,3 px do alto, e a trava do lugar (VagoesDoMetro.PELE) conta com ele. O CarrosTest confere.
 
 *** AS PEÇAS ***
 - a caixa: os lados em planos (a faixa de baixo canelada, a FAIXA DA COR em 24 a 27 px, que é a pintura 2: o jogo tinge com
@@ -47,6 +49,9 @@ Y_PORTA = 50                 # o alto do vão da porta
 Y_LADO = 57                  # o alto dos lados (a cornija vai de 57 a 60)
 Y_TETO = 60
 CORNIJA = 3                  # a largura da cornija (x de M - 3 a M)
+# o plano dos lados: a FOLGA (0,3 px) para dentro dos cantos e da cornija. A tinta raspada (lado_e_4, lado_d_4) é um adesivo
+# a 0,3 px da chapa: com a chapa em M, ele passava da caixa (23,3 px); assim, fica nos 23 px dela (o vão do metrô)
+X_LADO = M - tr.FOLGA
 TRUQUES = (-74, 74)
 PORTAS = (-58, 0, 58)        # o meio de cada vão de porta (20 px)
 MEIA_PORTA = 10
@@ -105,7 +110,7 @@ def lados(m):
     portas, janelas = _aberturas()
     za, zb = -ZP, ZP
     for lado, s, zona in tr.lados():
-        x = s * M
+        x = s * X_LADO
         tr.painel(m, "saia", x, Y_SAIA, 16, za, zb, PRETO, lado, passo=102, zona=None, uv="metro/saia")
         tr.painel(m, "chapa_baixo", x, 16, Y_PISO, za, zb, "juntas:4", lado, passo=102, uv="metro/chapa_baixo")
         # de Y_PISO a Y_PORTA, os vãos das portas cortam as faixas; nas janelas, só de Y_JANELA a Y_JANELA[1]
@@ -129,12 +134,14 @@ def lados(m):
 
 
 def teto(m):
-    """A cornija dos dois lados (o topo do lado, de 57 a 60) e o teto em chapa com as juntas, de canto a canto."""
+    """A cornija dos dois lados (o topo do lado, de 57 a 60) e o teto em chapa com as juntas, de canto a canto. Só a chapa
+    amassa (o teto leve: o meio desce 1 px); a cornija fica no lugar. Na zona do teto, ela girava em volta da beira de fora
+    e o pé dela saía 1 px do lado (24 px: passava da caixa da colisão e do vão do metrô; ⛑ 07/10/2026, a revisão)."""
     for lado, s, zona in tr.lados():
         xa, xb = sorted((s * M, s * (M - CORNIJA)))
         dentro = "l" if s < 0 else "o"
         tr.seg(m, f"cornija_{lado}", (xa, Y_LADO, Z0), (xb, Y_TETO, Z1), "pintura", {dentro: "interior", "b": "interior"}, passo=104,
-               zona="teto", uv="metro/cornija")
+               zona=None, uv="metro/cornija")
     tr.chapa(m, "teto", -(M - CORNIJA), M - CORNIJA, Y_TETO, Z0, Z1, "juntas:13", passo=104, zona="teto", uv="metro/teto")
 
 

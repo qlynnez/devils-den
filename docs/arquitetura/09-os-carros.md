@@ -303,7 +303,8 @@ hoje: "pode deixar como está"). Medido nos PNG gerados em 07/10/2026, depois da
 bytes): os 15 de antes, **81,6 MB** (não mudaram); os 11 novos, **28,9 MB** (locomotiva 6,3; gôndola 4,8; contêiner de 40
 pés 3,9; vagão fechado 3,1; reach stacker 3,0; vagão tanque 2,3; contêiner de 20 pés 1,8; plataforma 1,6; auto de linha 1,5;
 empilhadeira 0,3; truque 0,25; antes da revisão, 29,5); **110,5 MB** no total. Desde 07/10/2026, o vagão do metrô (M4A1c),
-**5,5 MB**: os tipos novos somam **34,4 MB** e o total, **116,0 MB** (medido nos PNG). Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes saem byte a byte iguais):
+**5,2 MB** (5,5 antes da revisão dele: a cornija deixou de amassar): os tipos novos somam **34,1 MB** e o total, **115,8 MB**
+(medido nos PNG). Os cortes, todos só nos tipos novos (as chaves do modelo; os 15 de antes saem byte a byte iguais):
 - a chapa fina é um **plano**, não um cubo de 1 px (`_trem.painel` e `_trem.chapa`): a caixa de UV da chapa comprida tinha a
   faixa de cima quase vazia (comprimento x comprimento): a locomotiva usava 45% das 804 linhas; com os planos, 391. ⚠ O plano
   tem UMA face pintada (a outra é "nada"): o jogo desenha as duas faces do plano no mesmo lugar (sem cortar as de trás) e, com
@@ -418,10 +419,15 @@ O pedido do dono (06/10/2026, [[transportes-m4a1]]): o metrô com "alguns trens 
 - **A caixa:** 208 x 46 x 60 px (13 x 2,875 x 3,75 m), 224 px de engate a engate (o passo: o corpo + 16); os dois truques do
   vagão de carga (os pivôs a ±74 px, a roda de 7 px), o piso a 20 px do trilho (1 px abaixo da plataforma da estação). A meia
   largura de 23 px deixa 0,0625 até a borda da plataforma; o alto deixa 0,88 de folga debaixo da luminária do túnel raso, na
-  cota mais alta.
+  cota mais alta. O desenho não passa da caixa da colisão em NENHUMA forma (o CarrosTest confere os cantos girados de todo
+  elemento): os lados ficam 0,3 px para dentro dos cantos e da cornija (a tinta raspada, um adesivo a 0,3 px da chapa, fica no
+  plano dos cantos) e a cornija não amassa; só o vinco do teto leve (um adesivo) passa 0,3 px do alto, e a trava do lugar conta
+  com ele (`VagoesDoMetro.PELE`). ⛑ 07/10/2026, a revisão: a cornija do teto leve girava para fora (24 px: ±1,5 bloco, encostando
+  no plano da borda da plataforma) e a tinta raspada ficava a 23,3 px; a trava não via nenhum dos dois.
 - **Os lados**, em planos de uma face pintada (o painel do _trem.py): a saia preta, a chapa de baixo canelada (as juntas a cada
   4 px: o inox), a FAIXA DA COR DA LINHA (de 24 a 27 px: a pintura 2, que o jogo tinge com a cor da linha) e a chapa de cima;
-  cinco janelas de cada lado (o vidro do jogo: inteiro, trincado ou sem), os cantos e a cornija; o teto em chapa com as juntas;
+  cinco janelas de cada lado (o vidro do jogo: inteiro, trincado ou sem), os cantos e a cornija (0,3 px para fora dos lados); o
+  teto em chapa com as juntas;
   por baixo, as caixas de equipamento, os reservatórios e os truques. Dentro (aparece pelas janelas quebradas e pelas portas
   abertas): o piso, os bancos ao longo dos lados e os balaústres amarelos.
 - **As portas** (três de cada lado; a folha de 20 px com a janela, a faixa e a borracha das beiras): cada porta é um acessório,
@@ -437,9 +443,10 @@ O pedido do dono (06/10/2026, [[transportes-m4a1]]): o metrô com "alguns trens 
   virado.
 - **A pintura** (`Pinturas.doMetro`): a caixa de aço (o inox desbotado, o branco, o creme, o cinza-azulado) e a faixa na cor da
   linha, a do PAINEL das estações, clareada de 1/0,84 (o tom do painel do lugar); a ferrugem dos veículos
-  (`Pinturas.ferrugemDoMetro`). Os amassados de trem: os lados (a caixa, as janelas e as folhas) e o teto leve. Sem número, sem
-  letreiro, sem logotipo.
-- **A textura:** 512 x 336, oito PNG (com o vidro e a pintura 2): **5,5 MB** na placa de vídeo; as faces pintadas de peças
+  (`Pinturas.ferrugemDoMetro`). Os amassados de trem: os lados (a caixa, as janelas e as folhas) e o teto leve (a chapa desce 1
+  px no meio; a cornija fica). Sem número, sem letreiro, sem logotipo.
+- **A textura:** 512 x 320, oito PNG (com o vidro e a pintura 2): **5,2 MB** na placa de vídeo (512 x 336 e 5,5 MB antes da
+  revisão); as faces pintadas de peças
   diferentes no mesmo plano, 0 (o TrensTest).
 - **A ficha** (`VAGAO_DO_METRO`, o último do enum: a ordem dos 26 de antes não muda): TREM, a ficha do trilho (224, 74, 7), as
   formas de trem, os 20 acessórios com a chance da prévia (as portas fechadas e a passagem); quem sorteia é o lugar
@@ -549,7 +556,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - As texturas, por tipo (256 ou 512 de largura, a altura que couber): `<tipo>_pintura.png`,
   `<tipo>_pintura2.png` (os de duas cores), `<tipo>_detalhes_<inteiro|trincado|sem>.png` e
   `<tipo>_ferrugem_<1|2|3>.png`. Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
-  amassados e dos tipos novos, 7 MB); os 11 do M4A1b, 28,9 MB, e o vagão do metrô, 5,5 MB (a seção dos trens: o tipo sem vidro só tem o
+  amassados e dos tipos novos, 7 MB); os 11 do M4A1b, 28,9 MB, e o vagão do metrô, 5,2 MB (a seção dos trens: o tipo sem vidro só tem o
   `_detalhes_inteiro.png`, e a altura da textura deles não é potência de 2).
 - **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a
   ficha; o CarrosTest confere).
@@ -581,14 +588,15 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   deitadas.
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
-- 8 testes (10 desde o M4A1c): os 15 de antes no mesmo lugar do enum e os 11 novos depois (12, com o vagão do metrô no fim; os de
-  trilho, 7); o alcance 11; os novos com peso 0 na Mistura (o
+- 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar
+  do enum e os 11 novos depois (12, com o vagão do metrô no fim; os de trilho, 7); o alcance 11; os novos com peso 0 na Mistura (o
   sorteio de cada lugar nunca os dá); em todo tipo de trilho, as rodas com o pé no topo do trilho, o meio na MEIA_BITOLA das
   Ruínas, a largura do boleto e o raio da ficha, os truques nos pivôs da ficha, os engates no passo (o corpo + 16) e o fundo
   sem os truques igual ao semRodas; as formas dos amassados de trem; o PNG de detalhes só nos sem vidro; todo pedaço de todo
   tipo, em 24 rumos e 3 rolagens, dentro do alcance; as pinturas (a companhia da linha, a carga da gôndola: minério 40%, sucata
   15%, nunca as duas; a ferrugem dos trens); os limites do Mecanismo. As medidas, as formas e o recuo da frente batida da
-  locomotiva, o CarrosTest confere com os outros (18 testes, todos os tipos).
+  locomotiva, o CarrosTest confere com os outros (19 testes, todos os tipos; o 19º, desde a revisão do M4A1c, só o vagão do
+  metrô: nenhuma forma passa da caixa da colisão).
 
 ### Na conta (ComposicoesTest, 07/10/2026, M4A1b parte 2: os trens e o maquinário no mundo)
 Em 5 mundos de 98 × 98 km (os sais do PlantaDoTerminalTest; o Rodovias de verdade, com os vulcões, num chão ondulado de
@@ -623,7 +631,8 @@ Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` nu
 ### Na conta (VagoesDoMetroTest, 07/10/2026, M4A1c: os trens parados do metrô)
 Nas 48 cidades de teste do metrô: 83 trens e 323 vagões, todos com o volume no ar do plano do metrô, os pivôs dos truques no
 topo do trilho (0,000 px), nenhum encostado noutro; a tabela inteira está em [[11-o-metro]] ("Medido", "Os trens parados"). O
-vagão em si (as medidas, as formas, as rodas na bitola, as faces no mesmo plano), o CarrosTest e o TrensTest, com os outros.
+vagão em si (as medidas, as formas, as rodas na bitola, as faces no mesmo plano), o CarrosTest e o TrensTest, com os outros; e o
+CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 23,00 px; em cima, o vinco do teto leve a 60,30).
 
 ### Na conta (NoPosteTest e NaCalcadaTest, 07/10/2026)
 - **O batido no poste:** nas 40 rodovias (135 km), 116 postes batidos e 44 com o carro (0,33 por km); na
@@ -759,7 +768,8 @@ vagão em si (as medidas, as formas, as rodas na bitola, as faces no mesmo plano
   pedir o perfil do trilho daqui (o custo da rodovia inteira). Os trens do M4A1b ficam fora do NoTrilho (são da via): vêm do
   `Composicoes`, que pede o perfil só das linhas do lugar.
 - **O vagão do metrô (M4A1c):** a largura e o alto moram no vão do metrô ([[11-o-metro]], "O vão do vagão"): mudou o modelo,
-  rode o `python lab/tipos_java.py vagao_do_metro`, o TrensTest e o VagoesDoMetroTest (o volume contra o plano). As portas e as
+  rode o `python lab/tipos_java.py vagao_do_metro`, o CarrosTest (nenhuma forma fora da caixa: a trava só vê a caixa), o
+  TrensTest e o VagoesDoMetroTest (o volume contra o plano). As portas e as
   pontas são acessórios: um acessório novo muda os bits dos que vêm depois na ordem alfabética (a ficha guardada nos blocos
   muda de sentido).
 - **Os trens no mundo (M4A1b):** as chances e as distâncias são as constantes do topo de `Composicoes`, `Sanfona` e `Maquinas`

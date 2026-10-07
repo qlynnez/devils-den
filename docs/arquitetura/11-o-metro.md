@@ -221,9 +221,10 @@ proposta do agente, com os números medidos abaixo. Conta pura no mod Carros: l�
 das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada nas Ruínas lê o Carros.
 
 - **O vagão** (o VAGAO_DO_METRO, o último do TipoDeCarro; o modelo e a arte em [[09-os-carros]], "O vagão do metrô"): 208 x 46
-  x 60 px (13 x 2,875 x 3,75 m), 224 px de engate a engate. A meia largura é 1,4375 (o vão é ±1,45: a 0,0625 da borda da
-  plataforma); na cota mais alta (o topo do trilho em Y + 1,06), o teto fica em Y + 4,81, 0,88 abaixo da luminária velha do
-  túnel raso; o piso a 20 px do trilho, 1 px abaixo da plataforma (que fica 1,5 acima do lastro).
+  x 60 px (13 x 2,875 x 3,75 m), 224 px de engate a engate. A meia largura é 1,4375 em todas as formas amassadas (o vão é
+  ±1,45: a 0,0625 da borda da plataforma; o CarrosTest confere os cantos girados de todo elemento do modelo); na cota mais
+  alta (o topo do trilho em Y + 1,06), o teto fica em Y + 4,81, 0,88 abaixo da luminária velha do túnel raso (o vinco do teto
+  leve, um adesivo, passa 0,3 px dele); o piso a 20 px do trilho, 1 px abaixo da plataforma (que fica 1,5 acima do lastro).
 - **Quantos:** por linha, nenhum trem (20%), um (60%) ou dois (20%); de 2 a 6 vagões engatados (o meio de dois sorteios: 4 é
   o mais comum). O da frente e o de trás com a cabine para fora (o de trás é a cabine virada, o rumo + 180), os do meio com a
   passagem nas duas pontas.
@@ -257,10 +258,13 @@ das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada n
   `Pinturas.ferrugemDoMetro`; debaixo da terra, sem a chuva, menos que a dos trens da ferrovia); o vidro (inteiro 10%,
   trincado 45%, sem 45%); os amassados (nada 70%; um lado leve ou raspado 18%; um lado e o teto leve 7%; um lado pesado 5%).
 - **O vão** (a trava, o Vao do VagoesDoMetro): cada vagão é conferido contra o plano das colunas ponto a ponto do volume (as
-  caixas da colisão na pose, de 1/4 em 1/4 de bloco ao comprido e de lado, de 1/8 na altura, com as faces de fora), com a
-  altura de verdade de cada bloco (o lastro em camadas, o trilho, as lajes, a luminária velha de 11 a 16 px, a de teto): nenhum
-  ponto num bloco cheio nem fora do plano (a terra do mundo). No lastro e no trilho, a caixa pode entrar até 6 px
-  (`AFUNDA_NO_TRILHO`): ela vai do topo do trilho para cima na largura toda, mas o vagão de verdade só desce até ali nas rodas;
+  caixas da colisão na pose, com a `PELE` de 0,3 px em cima, a do vinco do teto leve; de 1/4 em 1/4 de bloco ao comprido e de
+  lado, de 1/8 na altura, com as faces de fora), com a altura de verdade de cada bloco (o lastro em camadas, o trilho, as
+  lajes, a luminária velha de 11 a 16 px, a de teto): nenhum ponto num bloco cheio nem fora do plano (a terra do mundo). Na
+  via, a caixa pode entrar até 6 px (`AFUNDA_NO_TRILHO`) abaixo do topo da PILHA dela na coluna (o lastro cheio de baixo e, no
+  bloco de cima, o trilho de qualquer nível ou o lastro em camadas; ⛑ 07/10/2026, a revisão: medido só até o topo do próprio
+  bloco, o ponto no lastro debaixo do trilho de nível 0 ou 1 parecia raso, e o vagão posto meio bloco abaixo passava em cerca
+  de metade dos casos): ela vai do topo do trilho para cima na largura toda, mas o vagão de verdade só desce até ali nas rodas;
   o quadro do truque fica a 2 px, as caixas de equipamento e o engate a 6, a saia a 12; na rampa (2 px por bloco, em degraus) e
   onde ela muda de −1/8 a +1/8, a beira do truque, a ponta e a lombada debaixo do meio ficam abaixo do degrau da fileira. Fora
   do trilho, até 10 px. E as fileiras (`fileirasLivres`): a 2 ou mais do para-choque, fora do desabamento e da fileira de fora
@@ -290,7 +294,8 @@ das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada n
   locomotiva, 68 px de corpo, [[09-os-carros]]) em cima do trilho de 3 px, na cota mais alta (Y + 7/8), chega a ~Y + 5,3:
   cabe. O vagão do metrô tem de caber em 4,8 blocos acima da cota (a luminária do túnel raso, na cota mais alta) e em ±1,45
   de largura (o de 48 px do M4A1b, ±1,5, encostaria na borda da plataforma, a 3,5 do eixo da avenida na rasa): o
-  VAGAO_DO_METRO tem 3,94 acima da cota (o topo do trilho, 3 px, e 60 px de alto) e ±1,4375.
+  VAGAO_DO_METRO tem 3,94 acima da cota (o topo do trilho, 3 px, e 60 px de alto; 3,96 com o vinco do teto leve) e ±1,4375,
+  em todas as formas (⛑ 07/10/2026, a revisão: a cornija do teto leve girava para fora, a ±1,5).
 - **As reservas** (`reservas()`, os lotes dos acessos): o aeroporto (M4A1d) não lê o metrô (a cerca dele fica fora da
   metrópole), e o metrô não lê o aeroporto: a ordem de leitura do plano continua sem volta (os povoados → as ferrovias →
   as plantas, com o metrô dentro → os carros).
@@ -331,8 +336,9 @@ sem pilares (pendurada nas plataformas, no teto por cima das vias) e a ponta ca�
 Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto.
 
 ### Os trens parados (VagoesDoMetroTest e PreviaDosVagoesDoMetroTest, 07/10/2026)
-Nas 48 cidades de teste do PlantaDoMetroTest (raio de 465 a 520; uma em quatro no relevo acidentado). A conta do teste (o sólido
-de cada bloco e a amostra do volume, de 2 em 2 px) é feita de novo no teste, de outro jeito que a trava do VagoesDoMetro.
+Nas 48 cidades de teste do PlantaDoMetroTest (raio de 465 a 520; uma em quatro no relevo acidentado). O sólido de cada bloco e
+a amostra do volume (de 2 em 2 px) são feitos de novo no teste, em px; a trava do VagoesDoMetro amostra o mesmo volume de 1/4 em
+1/4 de bloco. Os dois medem a via até o topo da pilha dela, e o teste da trava confere que nenhum dos dois é cego a isso.
 
 | o quê | medida |
 |---|---|
@@ -340,12 +346,14 @@ de cada bloco e a amostra do volume, de 2 em 2 px) é feita de novo no teste, de
 | as cenas | na estação 41, no túnel 27, descarrilados 4 (3 com o truque da frente no trilho arrancado; 5 vagões fora do trilho), contra o entulho 11 (3 vagões tombados de lado); o engate da frente do trem do desabamento: a caixa a 0,38 a 1,04 bloco da fileira de fora |
 | os vagões | 323: 114 amassados; a ferrugem pouca 105, média 131, muita 87; o vidro inteiro 33, trincado 143, sem 147; as 1.938 portas: fechadas 1.220, meio abertas 206, caídas 125, abertas 387 |
 | no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000 |
-| o vão | 25.232.760 pontos do volume dos 323 vagões no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra no lastro e no trilho até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 5,62 px fora dele; a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
+| o vão | 26.046.720 pontos do volume dos 323 vagões (a caixa com a pele em cima) no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra na via, até o topo da pilha dela, até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 7,19 px fora dele (5,62 antes da revisão, medido só até o topo do próprio bloco; o limite é 10); a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
+| a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam |
+| o desenho | 1.658 elementos do modelo, de todas as formas e acessórios (o CarrosTest): até 23,00 px de lado, 104,00 na ponta e 60,30 de alto (o vinco do teto leve; a caixa: 23, 104 e 60) |
 | na estação | 98 vagões com os dois truques na caixa: o piso a 1,00 px da plataforma, o vão até a borda dela 0,063 bloco; as portas abertas 43% do lado da plataforma e 11% do outro |
 | nada se encosta | 1.222 pares de vagões da mesma cidade (a rasa por cima da funda contando), nenhum encostado |
 | a ordem dos chunks | 6 cidades, 47 chunks embaralhados numa planta nova e sem nada guardado: os mesmos 37 vagões |
 | a trava | os vagões recusados em todas as tentativas: 59 pelas fileiras (o fim, o desabamento, a ponta caída, o arrancado), 2 por outro vagão, 0 pelo vão (com as regras das fileiras, o vão quase nunca recusa: ele é a trava) |
-| o custo | 12,3 ms por cidade (a conta dos trens e o plano das colunas que os vagões tocam), uma vez por cidade, guardada; a planta da cidade já é feita para o metrô |
+| o custo | 14,4 ms por cidade (a conta dos trens e o plano das colunas que os vagões tocam), uma vez por cidade, guardada; a planta da cidade já é feita para o metrô |
 
 As prévias (os PNG na pasta da variável `DEVILSDEN_PREVIAS`): para um trem de cada cena e classe (e o tombado), o corte ao
 longo da via e o de través no meio do vagão da frente, com o volume dos vagões em vermelho por cima dos blocos do plano.
