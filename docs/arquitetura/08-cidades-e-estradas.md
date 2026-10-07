@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 07/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare e placas do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare e placas do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -29,7 +29,7 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **o mobiliário das ruas (o ajuste do M4a):** os semáforos apagados (em parte dos cruzamentos, cada
   um num estado), as faixas de pedestre, as placas (PARE, pedestres, atenção) e os pontos de ônibus
   (o abrigo nas metrópoles, a placa nas vilas); na rodovia, a placa de atenção e a PARE da chegada na
-  metrópole.
+  metrópole; nas vilas, os bicicletários de ferro (07/10/2026).
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -446,7 +446,7 @@ placas de vez em quando (PARE, pedestres, atenção). Os números são proposta 
 uma rodovia, de uma vez, e fica guardada (Rodovias.sinalizacao, sinalizacaoDaRodovia). Ela diz qual
 bloco vai em qual lugar; o Mobiliario escreve, chunk a chunk, a parte de cada peça que cai no chunk,
 na Estrada.place, depois dos prédios (o entulho já caiu) e antes dos carros. Tudo sai da semente
-(canais 801 a 864 do Povoados.dado) e da altura do asfalto (Greide), nunca do mundo: o braço do
+(canais 801 a 864 do Povoados.dado; os bicicletários, 870 a 874) e da altura do asfalto (Greide), nunca do mundo: o braço do
 semáforo, o poste caído e o abrigo, que passam de um chunk para o outro, ficam iguais, gere-se primeiro
 o chunk que for. Onde fica a calçada e a pista sai do Leito, a mesma regra da Estrada (que passou a
 usar o Leito.faixa). A altura da peça em pé repete a da calçada: sem a laje, em cima da calçada; com a
@@ -464,21 +464,27 @@ lê o chão da própria coluna (o buraco, a areia).
 | a ferrugem da placa | o dono, 07/10/2026: "aplique a mesma lógica do efeito de ferrugem em todas as placas, da mesma forma que temos nos veículos". Toda placa tem: pouca (35%), média (40%) ou muita (25%), as chances dos veículos (Sinalizacao.grauDaFerrugem, pela coluna do pé, canal 864); o toco e a caída levam a da placa. Os graus são cumulativos (o 2 contém o 1), começam pelo contorno e por baixo, com a tinta descascando em volta, e escorrem do 2 para cima; o desenho (a palavra, o símbolo) enferruja pouco, e STOP se lê no 3. Dois desenhos de mancha por grau, sorteados pela posição ([[nada-com-cara-de-padrao]]) |
 | ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos |
 | ponto de ônibus da vila | só a placa na calçada: na cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e no resto (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa |
+| bicicletário (só nas vilas; pedido do dono de 07/10/2026) | na calçada da frente da escola (60%), do mercado (40%), da igreja (15%) e das lojas, farmácias e conveniências da cruz principal (8%), e na cruz principal logo depois da praça (35% das vilas); no máximo 4 por vila, nenhum na metrópole. De 2 ou 3 arcos em fila, paralelo à rua, na coluna de dentro da calçada (a do quintal; a do meio-fio fica para a bicicleta presa), com a frente para a rua; longe das esquinas (a borda da outra rua e 8 blocos, pelo menos 12), dos postes de luz (do pé e, a 1 bloco, do poste caído da Estrada, que deita na mesma coluna do arco nas 4 estações depois do pé; ⛑ 07/10/2026, a revisão: 3,8% dos bicicletários caíam em cima de um), das rodovias, do ponto de ônibus (9 blocos) e de qualquer peça a menos de 1 bloco. Cada arco inteiro (88%), torto (9%) ou caído (3%; perto de uma explosão, 15/35/50%); a ferrugem, uma por bicicletário, a dos veículos (pouca 35%, média 40%, muita 25%). Na laje, o arco fica na sapata de concreto |
 | na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte |
 
-**Os blocos** (11, todos com a arte nossa, por código; os JSON saem do lab/gera_mobiliario.py): a
+**Os blocos** (12, todos com a arte nossa, por código; os JSON saem do lab/gera_mobiliario.py): a
 faixa de pedestre (o piso de cada bioma, a laje e 3 desgastes sorteados pela posição), o semáforo (a
 cabeça: inteira, torta, carcaça ou caída; sentada no poste ou pendurada no braço), o poste torto (22,5°
 ou 45°) e o poste caído (o cano no chão; o POSTE deitado é o braço, na meia altura), as placas de PARE,
 PARE escrita, pedestres, atenção e ônibus (o bloco fica um acima do pé; o modelo desce a haste até o
 chão e põe a chapa de 2 a 3 metros; as propriedades: estado, furada e ferrugem, de 1 a 3; a textura de
 cada grau, lisa e furada, em 2 desenhos de mancha, e a frente limpa no ícone do item), a cobertura e o
-banco do ponto. O poste e o braço do semáforo e os
+banco do ponto e o bicicletário (o arco de ferro em U
+invertido, de cano de 2 pixels: inteiro, com ou sem a travessa, torto 22,5° para a rua ou para trás, ou caído,
+arrancado do pé; a ferrugem de 1 a 3 é a propriedade "ferrugem", cumulativa como a dos veículos, em 2 desenhos
+sorteados pela posição; o caído dá 1 a 3 pepitas de ferro, os outros saem inteiros). O poste e o braço do semáforo e os
 pilares do abrigo são o POSTE da iluminação; o vidro do abrigo, o vidro sujo e o quebrado.
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
 nela, pontosDeOnibus(trecho) dá cada ponto ({estação, comprimento, lado, abrigo}) para o ônibus parado,
-e reservas(trecho) os retângulos ({estação de, até, lado de, até}) onde há peça do mobiliário.
+e reservas(trecho) os retângulos ({estação de, até, lado de, até}) onde há peça do mobiliário;
+bicicletarios(trecho) dá cada bicicletário ({estação do primeiro arco, arcos, lado, coluna, os inteiros}) para a
+bicicleta presa ([[09-os-carros]]).
 
 ## Medido
 
@@ -619,6 +625,7 @@ a delegacia mais perto saqueada e nenhum galpão com guardado a 4 km (a busca do
 | os estados, em 4 metrópoles e 13 vilas | postes: apagado 145, caído 125, estrutura 127, torto 113, sumido 65, amassado 51 (o caído e o sumido acima do sorteio: as explosões e os cruzamentos arrasados); placas: inteira 195, torta 87, caída 85, toco 38, sumida 20; abrigos: inteiro 74, sem vidro 75, sem teto 52, destruído 45, estrutura 40, sumido 36 |
 | 40 rodovias de 3,2 km no plano | 68 placas de atenção em 129 km (1 a cada 1,9 km): 51 antes de um trecho destruído, 17 na entrada das vilas. ⛑ Com 12% antes do trecho destruído (a proposta do desenho), saíram 102 (1 a cada 1,3 km); ficou 6% |
 | a ferrugem das placas, em 4 metrópoles e 13 vilas (PlacasTest, 07/10/2026) | 698 placas, nenhuma sem ferrugem: pouca 249 (36%), média 293 (42%), muita 156 (22%); o toco e a caída com a da placa; os 353 blocos de PARE são a placa_pare_escrita (STOP) |
+| os bicicletários (BicicletarioTest, 07/10/2026) | nas 13 vilas, 17 (por vila: 0 0 1 2 0 1 1 2 0 1 2 4 3; 9 vilas com algum): 6 no mercado, 5 na escola, 4 nas lojas, 1 na igreja, 1 na praça; 10 de 2 arcos e 7 de 3; dos 41 arcos, 34 inteiros, 3 tortos, 4 caídos. Na metrópole, nenhum. Em 53 vilas, 78, com a ferrugem pouca/média/muita 28/38/12. Em 163 vilas, 254 bicicletários (626 arcos), nenhum arco em cima de um poste caído nem a 1 bloco dele; 40 a menos de 8 blocos de um |
 
 Ainda sem rodada no jogo: o roteiro é o m4a-ruas e, para a PARE com STOP e a ferrugem das placas (07/10/2026), o m4a-placas ([[05-ferramentas-de-teste]]).
 

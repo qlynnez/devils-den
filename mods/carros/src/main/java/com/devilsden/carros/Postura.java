@@ -37,9 +37,12 @@ public final class Postura {
 		}
 	}
 
-	/** Onde o veículo se apoia: no chão (de rodas, de lado, capotado) ou, na diagonal, no que o segura. */
+	/**
+	 * Onde o veículo se apoia: no chão (de rodas, de lado, capotado) ou, na diagonal, no que o segura; BICICLETARIO, a
+	 * bicicleta presa, quase em pé, encostada no arco (Bicicletarios).
+	 */
 	public enum Apoio {
-		CHAO, TALUDE, CORTE, POSTE, AREIA, CALCADA, DESCANSO, PAREDE
+		CHAO, TALUDE, CORTE, POSTE, AREIA, CALCADA, DESCANSO, PAREDE, BICICLETARIO
 	}
 
 	/** Quem recebe a pose: o PoseStack do desenho ou a Matriz da conta. Ângulos em graus, como o Axis do jogo. */

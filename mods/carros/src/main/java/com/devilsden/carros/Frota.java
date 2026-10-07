@@ -34,7 +34,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - os AMASSADOS de cada um pela situação (Amassado: a física das batidas, ajuste do M4a);
  * - nenhum em cima do mobiliário das ruas (o semáforo, a placa, o abrigo: as reservas da Sinalizacao), e um
  *   ÔNIBUS parado em parte dos pontos (15% dos abrigos da metrópole, 5% das placas da vila), com a porta da
- *   frente aberta em 40%;
+ *   frente aberta em 40%; e, em parte dos bicicletários das vilas, a bicicleta presa (Bicicletarios);
  * - o carro batido em cada poste de luz batido (NoPoste) e, nas cidades, as motos e as bicicletas nas calçadas
  *   (NaCalcada, pelo daEstrada: precisa da planta da cidade) (pedidos do dono, 07/10/2026);
  * - cada um com a sua cor desbotada, a ferrugem (sempre: pouca, média ou muita; o pedido é de carros
@@ -83,7 +83,7 @@ public final class Frota {
 			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 			List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
 			List<Carro> carros = sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), reservas,
-					sinal != null ? sinal.pontosDeOnibus(t) : List.of());
+					sinal != null ? sinal.pontosDeOnibus(t) : List.of(), sinal != null ? sinal.bicicletarios(t) : List.of());
 			// na cidade (07/10/2026): o batido no poste só onde o poste é da rua (NoPoste.conferir) e as motos e as bicicletas
 			// nas calçadas (NaCalcada); os dois precisam das outras ruas (o bairro)
 			NaCalcada.Bairro bairro = NaCalcada.bairro(rodovias, t);
@@ -184,6 +184,19 @@ public final class Frota {
 		}
 		// o carro batido em cada poste de luz batido (07/10/2026): NoPoste
 		NoPoste.bater(t, greide, desgaste, cidade, reservas, carros);
+		return carros;
+	}
+
+	/**
+	 * Os carros do trecho com as bicicletas presas nos bicicletários dele (Bicicletarios: cada uma ignora a reserva do
+	 * próprio bicicletário; os outros veículos já desviaram dele, pelas reservas).
+	 */
+	static List<Carro> sortear(Trecho t, Greide greide, Desgaste desgaste, Cidade cidade, List<double[]> reservas, List<Sinalizacao.Ponto> pontos,
+			List<Sinalizacao.Bicicletario> bicicletarios) {
+		List<Carro> carros = sortear(t, greide, desgaste, cidade, reservas, pontos);
+		if (!bicicletarios.isEmpty()) {
+			carros.addAll(Bicicletarios.doTrecho(t, greide, desgaste, cidade, bicicletarios, reservas, carros));
+		}
 		return carros;
 	}
 

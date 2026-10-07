@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """GERA os JSON do mobiliario das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): os blockstates,
 os modelos de bloco e de item e as tabelas de loot dos blocos novos do mod Ruinas (a faixa de pedestre,
-o semaforo, o poste torto e o caido, as placas, a cobertura e o banco do ponto de onibus). As texturas
+o semaforo, o poste torto e o caido, as placas, a cobertura e o banco do ponto de onibus; e o bicicletario
+das vilas, pedido do dono de 07/10/2026). As texturas
 saem de lab/gera_texturas.py; quem poe os blocos no mundo e' o Mobiliario (mods/ruinas).
 
 *** AS CONVENCOES ***
@@ -374,6 +375,81 @@ def abrigo():
     loot("banco_do_ponto", [{"type": "minecraft:item", "name": NS + "banco_do_ponto"}])
 
 
+# =============================================================================== o bicicletario
+# O bicicletario das vilas (pedido do dono de 07/10/2026: "bicicletarios (estruturas de ferro) nas cidades
+# menores"): um arco de ferro em U invertido por bloco, de cano de 2 pixels, em pe' ao longo da rua, perto da
+# frente (z 3..5: a frente olha para a rua, onde a bicicleta presa encosta), com as chapas dos pes. A ferrugem
+# (1 a 3, a propriedade do bloco) troca a textura; o desenho dela (a, b) e a travessa do meio sao sorteados
+# pela posicao. Torto: o arco dobrou 22,5 graus no pe' (para a rua ou para tras). Caido: arrancado, deitado
+# no chao para tras, com os tocos dos pes.
+FORMAS_DO_BICICLETARIO = ("inteiro", "sem_travessa", "torto_frente", "torto_tras", "caido", "caido_girado")
+DESENHOS_DA_FERRUGEM = ("a", "b")
+
+
+def _peca(de, ate):
+    """Um pedaco do cano, com a UV projetada da posicao (a frente na vista de frente, o alto na de cima): a
+    ferrugem da textura cai no lugar certo (mais embaixo, nos pes)."""
+    x0, y0, z0 = de
+    x1, y1, z1 = ate
+    frente = [x0, 16 - y1, x1, 16 - y0]
+    lado = [z0, 16 - y1, z1, 16 - y0]
+    cima = [x0, z0, x1, z1]
+    return caixa(de, ate, {"north": face(frente, "#metal"), "south": face(frente, "#metal"), "east": face(lado, "#metal"),
+                           "west": face(lado, "#metal"), "up": face(cima, "#metal"), "down": face(cima, "#metal")})
+
+
+def _arco(travessa=True):
+    """O arco de pe': as duas pernas, o alto (os cantos ficam chanfrados), a travessa e as chapas dos pes."""
+    els = [_peca([2, 1, 3], [4, 11, 5]), _peca([12, 1, 3], [14, 11, 5]), _peca([3, 11, 3], [13, 13, 5]),
+           _peca([1, 0, 2], [5, 1, 6]), _peca([11, 0, 2], [15, 1, 6])]
+    if travessa:
+        els.append(_peca([4, 4, 3.5], [12, 5.5, 4.5]))
+    return els
+
+
+def _arco_caido(giro=0):
+    """O arco arrancado, deitado no chao para tras do pe' (para o sul; com 'giro', virado em volta do meio dele), e
+    os tocos das pernas nas chapas."""
+    pes = [_peca([1, 0, 2], [5, 1, 6]), _peca([11, 0, 2], [15, 1, 6]), _peca([2, 1, 3], [4, 3, 5]), _peca([12, 1, 3], [14, 2, 5])]
+    deitado = [_peca([2, 0, 6], [4, 2, 14]), _peca([12, 0, 6], [14, 2, 14]), _peca([3, 0, 14], [13, 2, 16]), _peca([4, 0, 9.5], [12, 1, 10.5])]
+    return pes + (girar(deitado, [8, 0, 10], "y", giro) if giro else deitado)
+
+
+def bicicletario():
+    base = {"parent": "minecraft:block/block", "ambientocclusion": False,
+            "textures": {"particle": "#metal"}}
+    moldes = {
+        "inteiro": _arco(),
+        "sem_travessa": _arco(False),
+        # torto: o eixo x positivo leva o alto para o sul (para tras); o pe' fica na linha do cano (z 4)
+        "torto_frente": girar(_arco(), [8, 0, 4], "x", -22.5),
+        "torto_tras": girar(_arco(), [8, 0, 4], "x", 22.5),
+        "caido": _arco_caido(),
+        "caido_girado": _arco_caido(22.5),
+    }
+    for forma, els in moldes.items():
+        modelo(f"molde_bicicletario_{forma}", dict(base, elements=els))
+        for grau in (1, 2, 3):
+            for d in DESENHOS_DA_FERRUGEM:
+                modelo(f"bicicletario_{forma}_{grau}{d}", filho(f"molde_bicicletario_{forma}", metal=f"bicicletario_ferrugem_{grau}{d}"))
+    variantes = {}
+    for f, y in GIRO.items():
+        for grau in (1, 2, 3):
+            def lista(formas, pesos):
+                return [var(f"bicicletario_{forma}_{grau}{d}", y, peso) for forma, peso in zip(formas, pesos) for d in DESENHOS_DA_FERRUGEM]
+            variantes[chave(estado="inteiro", facing=f, ferrugem=grau)] = lista(("inteiro", "sem_travessa"), (2, 1))
+            variantes[chave(estado="torto", facing=f, ferrugem=grau)] = lista(("torto_frente", "torto_tras"), (1, 1))
+            variantes[chave(estado="caido", facing=f, ferrugem=grau)] = lista(("caido", "caido_girado"), (1, 1))
+    estados("bicicletario", {"variants": variantes})
+    item("bicicletario", {"parent": NS + "block/bicicletario_inteiro_1a"})
+    # o arco de pe' (inteiro ou torto) sai inteiro; o caido, arrancado do pe', da' 1 a 3 pepitas de ferro (a sucata)
+    loot("bicicletario", [{"type": "minecraft:alternatives", "children": [
+        {"type": "minecraft:item", "name": "minecraft:iron_nugget",
+         "conditions": [{"condition": "minecraft:block_state_property", "block": NS + "bicicletario", "properties": {"estado": "caido"}}],
+         "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
+        {"type": "minecraft:item", "name": NS + "bicicletario"}]}])
+
+
 # ================================================================================ a conferencia
 PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockstate cobre cada estado uma vez so')
     "faixa_de_pedestre": {"axis": ["x", "z"], "laje": ["false", "true"], "piso": list(PISOS)},
@@ -384,6 +460,7 @@ PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockst
                       "ferrugem": [str(g) for g in GRAUS_DE_FERRUGEM]} for t in TIPOS_DE_PLACA},
     "cobertura_do_ponto": {"estado": ["inteira", "torta"], "facing": list(GIRO), "frente": ["false", "true"]},
     "banco_do_ponto": {"estado": ["inteiro", "quebrado"], "facing": list(GIRO)},
+    "bicicletario": {"estado": ["inteiro", "torto", "caido"], "facing": list(GIRO), "ferrugem": ["1", "2", "3"]},
 }
 
 
@@ -433,4 +510,5 @@ if __name__ == "__main__":
     postes()
     placas()
     abrigo()
+    bicicletario()
     conferir()

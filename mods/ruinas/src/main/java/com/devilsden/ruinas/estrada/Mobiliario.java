@@ -6,6 +6,7 @@ import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
+import com.devilsden.ruinas.bloco.Bicicletario;
 import com.devilsden.ruinas.bloco.Cobertura;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
 import com.devilsden.ruinas.bloco.Placa;
@@ -41,7 +42,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * - a peça em pé (o poste, a cabeça, a placa, o vidro, o banco, a cobertura) troca o ar, a planta e o
  *   entulho (o poste estava lá antes de o entulho cair), nunca o que é firme;
  * - a SAPATA troca a laje da calçada por concreto (só a laje); a PLATAFORMA a troca por calçada inteira;
- * - a placa só fica de pé em chão firme (a cratera, a água: sem placa);
+ * - a placa só fica de pé em chão firme (a cratera, a água: sem placa); o arco do bicicletário também;
  * - a peça deitada na pista (NO_CHAO) procura o chão firme da própria coluna (o buraco, a areia, o monte);
  * - a pintura só troca um dos quatro asfaltos (o coberto, o buraco e a borda esfarelada ficam sem ela);
  *   na rua de meio bloco, a faixa de pedestre é a laje; a faixa amarela da parada, não (some ali).
@@ -172,6 +173,11 @@ public final class Mobiliario {
 				if (!livre(atual)) {
 					return false;
 				}
+				if (b.coisa() == Coisa.BICICLETARIO
+						&& !level.getBlockState(pos.set(b.x(), y - 1, b.z())).isFaceSturdy(level, pos.set(b.x(), y - 1, b.z()), Direction.UP)) {
+					// o arco do bicicletário fica em chão firme (a sapata de concreto já entrou: vem antes na lista)
+					return false;
+				}
 				if (b.coisa().placa()) {
 					// a placa de pé tem o pé (por onde desce a haste) livre e o chão firme debaixo dele
 					boolean dePe = b.estado() == Sinalizacao.PLACA_INTEIRA || b.estado() == Sinalizacao.PLACA_TORTA;
@@ -222,6 +228,9 @@ public final class Mobiliario {
 					.setValue(Cobertura.ESTADO, Cobertura.Estado.values()[b.estado()]).setValue(Cobertura.FRENTE, b.marca());
 			case BANCO -> BlocosRuinas.BANCO_DO_PONTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(Banco.ESTADO, Banco.Estado.values()[b.estado()]);
+			case BICICLETARIO -> BlocosRuinas.BICICLETARIO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(Bicicletario.ESTADO, Bicicletario.Estado.values()[Sinalizacao.formaDoBicicletario(b.estado())])
+					.setValue(Bicicletario.FERRUGEM, Sinalizacao.ferrugemDoBicicletario(b.estado()));
 			case VIDRO_SUJO, VIDRO_QUEBRADO -> painel(b.coisa() == Coisa.VIDRO_SUJO ? BlocosRuinas.VIDRO_SUJO : BlocosRuinas.VIDRO_QUEBRADO,
 					eixo(b.rumo()) == Direction.Axis.X);
 			default -> BlocosRuinas.POSTE.defaultBlockState();

@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_ruinas:block/molde_bicicletario_inteiro",
+  "textures": {
+    "metal": "devilsden_ruinas:block/bicicletario_ferrugem_2a"
+  }
+}

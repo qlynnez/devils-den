@@ -42,14 +42,16 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   destruído e antes de uma descida forte; a PARE onde a rodovia acaba na metrópole (esta, da metrópole);
  * - "pontos de ônibus pelas metrópoles; nas vilas, apenas um símbolo ou placa na rua": na metrópole, o
  *   abrigo (pilares, vidro, banco, cobertura e a placa), nas avenidas e em algumas ruas (as linhas de
- *   ônibus); na vila, só a placa na calçada, às vezes com a faixa amarela da parada no meio-fio.
+ *   ônibus); na vila, só a placa na calçada, às vezes com a faixa amarela da parada no meio-fio;
+ * - (07/10/2026) "bicicletários (estruturas de ferro) nas cidades menores": só nas vilas, os arcos de ferro
+ *   na calçada da frente da escola, do mercado, da igreja, das lojas da cruz principal e junto da praça.
  *
- * Tudo sai da semente (Povoados.dado, canais 801 a 864) e da altura do asfalto (Greide), nunca do
- * mundo: a peça que passa de um chunk para o outro (o braço do semáforo, o poste caído, o abrigo) fica
- * igual, gere-se primeiro o chunk que for. O lugar de cada peça (a calçada, a pista) sai da mesma
- * regra da Estrada (Leito). Só o y de uma peça DEITADA NA PISTA (NO_CHAO) é lido no mundo, na própria
- * coluna (o buraco, a areia por cima). ⚑ Todos os números são proposta do agente, para o dono ajustar
- * pelas fotos.
+ * Tudo sai da semente (Povoados.dado, canais 801 a 864; os bicicletários, 870 a 874) e da altura do
+ * asfalto (Greide), nunca do mundo: a peça que passa de um chunk para o outro (o braço do semáforo, o
+ * poste caído, o abrigo) fica igual, gere-se primeiro o chunk que for. O lugar de cada peça (a calçada, a
+ * pista) sai da mesma regra da Estrada (Leito). Só o y de uma peça DEITADA NA PISTA (NO_CHAO) é lido no
+ * mundo, na própria coluna (o buraco, a areia por cima). ⚑ Todos os números são proposta do agente, para o
+ * dono ajustar pelas fotos.
  */
 public final class Sinalizacao {
 	/**
@@ -82,7 +84,9 @@ public final class Sinalizacao {
 		/** As placas: o estado (Placa.Estado, na ordem), "marca" = furada e a ferrugem (1 a 3). */
 		PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS,
 		/** O abrigo: a cobertura ("marca" = a fileira da frente, com a testeira), o banco e o vidro (o rumo dá o eixo). */
-		COBERTURA, BANCO, VIDRO_SUJO, VIDRO_QUEBRADO;
+		COBERTURA, BANCO, VIDRO_SUJO, VIDRO_QUEBRADO,
+		/** Um arco do bicicletário: o estado junta a forma e a ferrugem (estadoDoBicicletario); o rumo é a frente (a rua). */
+		BICICLETARIO;
 
 		public boolean placa() {
 			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS;
@@ -90,7 +94,7 @@ public final class Sinalizacao {
 	}
 
 	/** O que é cada objeto (o /dd ir_rua procura por isto). */
-	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA }
+	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA, BICICLETARIO }
 
 	/** Como ficou o poste do semáforo. */
 	public enum EstadoDoPoste { APAGADO, TORTO, AMASSADO, CAIDO, ESTRUTURA, SUMIDO }
@@ -110,6 +114,25 @@ public final class Sinalizacao {
 	public static final int PLACA_TORTA = 1;
 	public static final int PLACA_CAIDA = 2;
 	public static final int PLACA_TOCO = 3;
+	/** As formas do arco do bicicletário (Bicicletario.Estado, na ordem). */
+	public static final int BICICLETARIO_INTEIRO = 0;
+	public static final int BICICLETARIO_TORTO = 1;
+	public static final int BICICLETARIO_CAIDO = 2;
+
+	/** O estado do bloco do bicicletário: a forma (BICICLETARIO_INTEIRO, _TORTO, _CAIDO) e a ferrugem (1 a 3) num número só. */
+	public static int estadoDoBicicletario(int forma, int ferrugem) {
+		return forma + 3 * (ferrugem - 1);
+	}
+
+	/** A forma do arco guardada no estado do bloco (estadoDoBicicletario). */
+	public static int formaDoBicicletario(int estado) {
+		return estado % 3;
+	}
+
+	/** A ferrugem (1 a 3) guardada no estado do bloco (estadoDoBicicletario). */
+	public static int ferrugemDoBicicletario(int estado) {
+		return estado / 3 + 1;
+	}
 
 	/**
 	 * Um bloco: onde (o y pode ser NO_CHAO), o quê, o rumo (0 norte, 1 leste, 2 sul, 3 oeste: para onde a
@@ -158,18 +181,33 @@ public final class Sinalizacao {
 	public record Ponto(double estacao, int comprimento, int lado, boolean abrigo) {
 	}
 
+	/**
+	 * Um bicicletário num trecho (para o mod dos carros pôr a bicicleta presa): a estação do primeiro arco, quantos
+	 * arcos (em fila ao longo da rua, um por bloco), o lado (+1 ou -1, o do 'lado' do trecho), a coluna dos arcos
+	 * (|lado| do meio deles: a de dentro da calçada) e quais estão inteiros (o bit i: o arco da estação + i).
+	 */
+	public record Bicicletario(int estacao, int comprimento, int lado, int coluna, int inteiros) {
+		/** O arco da estação + i está inteiro (em pé, sem entortar)? */
+		public boolean inteiro(int i) {
+			return i >= 0 && i < this.comprimento && (this.inteiros >> i & 1) != 0;
+		}
+	}
+
 	private final List<Objeto> objetos;
 	private final List<Pintura> pinturas;
 	private final Map<Long, List<Objeto>> porChunk = new HashMap<>();
 	private final Map<Long, List<Pintura>> pinturasPorChunk = new HashMap<>();
 	private final Map<Long, List<Ponto>> pontos;
+	private final Map<Long, List<Bicicletario>> bicicletarios;
 	private final Map<Long, Trecho> ruas;
 	private volatile Map<Long, List<double[]>> reservas;
 
-	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, Trecho> ruas) {
+	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, List<Bicicletario>> bicicletarios,
+			Map<Long, Trecho> ruas) {
 		this.objetos = List.copyOf(objetos);
 		this.pinturas = List.copyOf(pinturas);
 		this.pontos = pontos;
+		this.bicicletarios = bicicletarios;
 		this.ruas = ruas;
 		for (Objeto o : this.objetos) {
 			if (o.blocos().isEmpty()) {
@@ -231,6 +269,14 @@ public final class Sinalizacao {
 	 */
 	public List<Ponto> pontosDeOnibus(Trecho t) {
 		return this.pontos.getOrDefault(t.semente(), List.of());
+	}
+
+	/**
+	 * Os bicicletários do trecho (para a frente dos carros pôr a bicicleta presa, encostada no arco, na coluna do
+	 * meio-fio ao lado dele). Vazio se o trecho não é de uma vila desta sinalização ou não tem bicicletário.
+	 */
+	public List<Bicicletario> bicicletarios(Trecho t) {
+		return this.bicicletarios.getOrDefault(t.semente(), List.of());
 	}
 
 	/**
@@ -335,6 +381,8 @@ public final class Sinalizacao {
 		private final List<Objeto> objetos = new ArrayList<>();
 		private final List<Pintura> pinturas = new ArrayList<>();
 		private final Map<Long, List<Ponto>> pontos = new LinkedHashMap<>();
+		private final Map<Long, List<Bicicletario>> bicicletarios = new LinkedHashMap<>();
+		private List<Predio> predios = List.of();
 		private final Map<Long, Trecho> ruas = new LinkedHashMap<>();
 		private Povoado centro;
 		private boolean metropole;
@@ -356,7 +404,7 @@ public final class Sinalizacao {
 		}
 
 		Sinalizacao fim() {
-			return new Sinalizacao(this.objetos, this.pinturas, this.pontos, this.ruas);
+			return new Sinalizacao(this.objetos, this.pinturas, this.pontos, this.bicicletarios, this.ruas);
 		}
 
 		// ------------------------------------------------------------------------- a cidade
@@ -368,6 +416,7 @@ public final class Sinalizacao {
 			this.rodovias = rodovias;
 			this.dePe = dePe;
 			this.explosoes = explosoes;
+			this.predios = predios;
 			for (Predio p : predios) {
 				Arquiteto.Desabamento d = Arquiteto.desabamento(p);
 				if (d != null) {
@@ -395,6 +444,8 @@ public final class Sinalizacao {
 				this.chegadas(lista);
 			} else {
 				this.pontosDaVila(lista);
+				// depois de todo o resto da vila: o bicicletário foge das peças que já estão na calçada
+				this.bicicletariosDaVila(lista);
 			}
 			return this.fim();
 		}
@@ -500,6 +551,29 @@ public final class Sinalizacao {
 		/** Há um poste de luz (a regra do PostesDeLuz, a mesma da Estrada) no lado 'lado' do trecho a menos de 'folga' da estação 's'? */
 		private boolean posteDeLuz(Trecho t, double s, int lado, double folga) {
 			return PostesDeLuz.perto(t, this.desgaste, s, lado, folga);
+		}
+
+		/**
+		 * Algum poste de luz do lado 'lado' do trecho cai (Estrada.poste: a sorte do canal 31 entre 0,6 e 0,8) e fica
+		 * deitado ao longo da rua, na coluna dele (a de dentro da calçada), sobre alguma estação de 'de' a 'ate'? O
+		 * deitado ocupa as 4 estações depois do pé, no sentido do trecho. Pela conta: o chão que o deixa deitar (ou
+		 * não) é o do mundo, então conta todo poste que cai.
+		 */
+		private boolean posteCaido(Trecho t, int de, int ate, int lado) {
+			double espaco = espacoDosPostes(t);
+			double pontas = t.rua() ? 6 : Desgaste.INTEIRA_PERTO_DO_POVOADO;
+			for (long k = (long) Math.floor((de - 4) / espaco) - 1; k <= (long) Math.ceil(ate / espaco); k++) {
+				double sk = k * espaco + espaco / 2;
+				int ladoK = (k & 1) == 0 ? 1 : -1;
+				if (ladoK != lado || sk + 4 < de || sk + 1 > ate || sk < pontas || sk > t.comprimento() - pontas || this.desgaste.destruido(t, sk)) {
+					continue;
+				}
+				double sorte = this.desgaste.dado(t.semente(), k, 31);
+				if (sorte >= 0.6 && sorte < 0.8) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		// ------------------------------------------------------------------------- um cruzamento
@@ -1257,6 +1331,234 @@ public final class Sinalizacao {
 			this.objetos.add(new Objeto(Tipo.PONTO_VILA, estado.name().toLowerCase(Locale.ROOT) + (amarela ? ", com a faixa amarela" : ""), x,
 					this.base(l, x, z).y(), z, facing, bl, List.of(ts)));
 			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, 1, lado, false));
+		}
+
+		// ------------------------------------------------------------------------- os bicicletários
+		/** No máximo tantos bicicletários numa vila. ⚑ proposta do agente */
+		private static final int BICICLETARIOS_POR_VILA = 4;
+
+		/**
+		 * Os BICICLETÁRIOS da vila (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades
+		 * menores"; nunca na metrópole). Onde se deixa a bicicleta: na calçada da frente da escola (60%), do mercado
+		 * (40%), da igreja (15%) e das lojas, farmácias e conveniências da cruz principal (8%), e na calçada da cruz
+		 * principal logo depois da praça (35% das vilas); no máximo BICICLETARIOS_POR_VILA. ⚑ Os números são proposta do
+		 * agente. Canais 870 (a chance e o lugar), 871 (o deslocamento), 872 (2 ou 3 arcos), 873 (a forma de cada arco) e
+		 * 874 (a ferrugem).
+		 */
+		private void bicicletariosDaVila(List<Trecho> lista) {
+			long sv = this.centro.semente();
+			int postos = 0;
+			if (this.dado(sv, 0, 870) < 0.35) {
+				// junto da praça: numa das ruas da cruz que saem do centro, logo depois da margem dela
+				List<Trecho> daPraca = new ArrayList<>();
+				for (Trecho t : lista) {
+					if (t.a().equals(this.centro) || t.b().equals(this.centro)) {
+						daPraca.add(t);
+					}
+				}
+				if (!daPraca.isEmpty()) {
+					Trecho t = daPraca.get((int) (this.dado(sv, 1, 870) * daPraca.size()));
+					int lado = this.dado(sv, 2, 870) < 0.5 ? 1 : -1;
+					int n = this.dado(sv, 0, 872) < 0.5 ? 2 : 3;
+					double m = this.margem(this.centro, t);
+					int passo = (int) (this.dado(sv, 0, 871) * 3);
+					int alvo = t.a().equals(this.centro) ? (int) Math.ceil(m) + passo : (int) Math.floor(t.comprimento() - m) - n + 1 - passo;
+					postos += this.bicicletario(lista, t, lado, alvo, n, "na praça") ? 1 : 0;
+				}
+			}
+			for (Predio p : this.predios) {
+				if (postos >= BICICLETARIOS_POR_VILA) {
+					break;
+				}
+				long ps = p.semente();
+				double chance = switch (p.tipo()) {
+					case ESCOLA -> 0.60;
+					case MERCADO -> 0.40;
+					case IGREJA -> 0.15;
+					case LOJA, FARMACIA, CONVENIENCIA -> 0.08;
+					default -> 0;
+				};
+				if (chance == 0 || this.dado(ps, 0, 870) >= chance) {
+					continue;
+				}
+				// a rua da fachada: a mais perto do meio dela, paralela a ela
+				int[] f = fachada(p);
+				Trecho rua = null;
+				Posicao pos = null;
+				for (Trecho t : lista) {
+					Posicao q = Povoados.posicao(t, f[0] + 0.5, f[1] + 0.5);
+					boolean paralela = t.a().x() == t.b().x() ? f[2] != 0 : f[3] != 0;
+					if (q == null || !paralela || Math.abs(q.lado()) > t.via().borda + 3 || q.estacao() <= 0 || q.estacao() >= t.comprimento()) {
+						continue;
+					}
+					if (pos == null || Math.abs(q.lado()) < Math.abs(pos.lado())) {
+						rua = t;
+						pos = q;
+					}
+				}
+				boolean loja = p.tipo() == Predio.Tipo.LOJA || p.tipo() == Predio.Tipo.FARMACIA || p.tipo() == Predio.Tipo.CONVENIENCIA;
+				if (rua == null || loja && !this.daCruz(rua)) {
+					continue;
+				}
+				// no meio da fachada, deslocado até 3 blocos para um lado ou o outro (sem passar dela)
+				int n = this.dado(ps, 1, 872) < 0.5 ? 2 : 3;
+				int meiaFachada = (f[2] != 0 ? p.z1() - p.z0() : p.x1() - p.x0()) / 2;
+				int folga = Math.max(0, Math.min(3, meiaFachada - n));
+				int desvio = (int) Math.round((this.dado(ps, 1, 871) * 2 - 1) * folga);
+				int alvo = (int) Math.round(pos.estacao() - (n - 1) / 2.0) + desvio;
+				String onde = switch (p.tipo()) {
+					case ESCOLA -> "na escola";
+					case MERCADO -> "no mercado";
+					case IGREJA -> "na igreja";
+					case FARMACIA -> "na farmácia";
+					case CONVENIENCIA -> "na conveniência";
+					default -> "na loja";
+				};
+				postos += this.bicicletario(lista, rua, pos.lado() >= 0 ? 1 : -1, alvo, n, onde) ? 1 : 0;
+			}
+		}
+
+		/** O trecho é de uma das duas ruas da cruz principal (as que passam pelo centro)? */
+		private boolean daCruz(Trecho t) {
+			boolean ns = t.a().x() == t.b().x();
+			return ns ? t.a().x() == this.centro.x() : t.a().z() == this.centro.z();
+		}
+
+		/** O ponto (x, z) do meio da fachada, logo fora do lote, e a normal para fora {x, z, nx, nz} (a conta do NaFrente.fachada). */
+		private static int[] fachada(Predio p) {
+			int cx = (p.x0() + p.x1()) / 2;
+			int cz = (p.z0() + p.z1()) / 2;
+			return switch (p.frente()) {
+				case NORTE -> new int[] {cx, p.z0() - 1, 0, -1};
+				case SUL -> new int[] {cx, p.z1() + 1, 0, 1};
+				case LESTE -> new int[] {p.x1() + 1, cz, 1, 0};
+				case OESTE -> new int[] {p.x0() - 1, cz, -1, 0};
+			};
+		}
+
+		/**
+		 * Quanto deixar livre na ponta 'no' do trecho para o bicicletário: na praça, a margem dos carros; na esquina, a
+		 * borda da outra rua e 8 blocos, pelo menos 12 (ali ficam o semáforo, a PARE, a faixa e a placa de pedestres). ⚑
+		 */
+		private double margemDoBicicletario(Povoado no, Trecho t) {
+			if (no.equals(this.centro)) {
+				return this.margem(no, t);
+			}
+			double borda = 0;
+			for (Trecho outra : this.incidentes.getOrDefault(chave(no.x(), no.z()), List.of())) {
+				if (outra.semente() != t.semente()) {
+					borda = Math.max(borda, outra.via().borda);
+				}
+			}
+			return Math.max(12, borda + 8);
+		}
+
+		/**
+		 * Um bicicletário de 'n' arcos no lado 'lado' do trecho, com o primeiro arco na estação 'alvo' (ou na mais perto
+		 * dela que sirva): na coluna de dentro da calçada, a do quintal (a do meio-fio fica para a bicicleta presa),
+		 * paralelo à rua, com a frente para ela; longe das esquinas, dos postes de luz (do pé, e do poste caído, que
+		 * deita na mesma coluna do arco: ⛑ 07/10/2026, a revisão achou 3,8% dos bicicletários planejados em cima de
+		 * um, e o arco que o Mobiliario recusa ou o poste cortado dependiam da ordem dos chunks), das rodovias, do
+		 * ponto de ônibus (o ônibus parado abre a porta para a calçada) e de qualquer peça que já esteja ali; nunca no
+		 * monte de um prédio desabado. Cada arco sai inteiro (88%), torto (9%) ou caído (3%); perto de uma explosão,
+		 * inteiro (15%), torto (35%) ou caído (50%). A ferrugem é uma só por bicicletário, a dos veículos: pouca 35%,
+		 * média 40%, muita 25%. Na laje da calçada, o arco fica na sapata de concreto. Diz se coube.
+		 */
+		private boolean bicicletario(List<Trecho> lista, Trecho t, int lado, int alvo, int n, String onde) {
+			long ts = t.semente();
+			int oD = (int) Math.ceil(t.via().meiaPista) + 1;
+			if (oD >= t.via().borda) {
+				return false;
+			}
+			int de = (int) Math.ceil(this.margemDoBicicletario(t.a(), t));
+			int ate = (int) Math.floor(t.comprimento() - this.margemDoBicicletario(t.b(), t)) - n + 1;
+			if (ate < de) {
+				return false;
+			}
+			// como o longeDosPostes, e também longe do poste caído (nada dele a menos de um bloco dos arcos, como as peças)
+			int s0 = -1;
+			for (int desvio : new int[] {0, 5, -5}) {
+				int s = Math.max(de, Math.min(ate, alvo)) + desvio;
+				if (s >= de && s <= ate && !this.posteDeLuz(t, s + (n - 1) / 2.0, lado, n / 2.0 + 2) && !this.posteCaido(t, s - 1, s + n, lado)) {
+					s0 = s;
+					break;
+				}
+			}
+			if (s0 < 0) {
+				return false;
+			}
+			double meio = s0 + (n - 1) / 2.0;
+			for (Ponto p : this.pontos.getOrDefault(ts, List.of())) {
+				if (p.lado() == lado && Math.abs(p.estacao() + (p.comprimento() - 1) / 2.0 - meio) < 9) {
+					return false;
+				}
+			}
+			int ux = Integer.signum(t.b().x() - t.a().x());
+			int uz = Integer.signum(t.b().z() - t.a().z());
+			int nx = -uz * lado;
+			int nz = ux * lado;
+			// as colunas do arco (oD) e da bicicleta (oD - 1): calçada do próprio trecho, sem o monte de entulho
+			for (int i = 0; i < n; i++) {
+				for (int o = oD - 1; o <= oD; o++) {
+					int x = t.a().x() + ux * (s0 + i) + nx * o;
+					int z = t.a().z() + uz * (s0 + i) + nz * o;
+					Leito l = Leito.em(lista, x, z);
+					if (l == null || l.rua().semente() != ts || l.faixa() != Leito.Faixa.CALCADA || this.soterrado(x, z)) {
+						return false;
+					}
+				}
+			}
+			int mx = t.a().x() + ux * (s0 + n / 2) + nx * oD;
+			int mz = t.a().z() + uz * (s0 + n / 2) + nz * oD;
+			if (this.pertoDeRodovia(mx + 0.5, mz + 0.5, 20)) {
+				return false;
+			}
+			// nenhuma peça a menos de um bloco do arco e da coluna da bicicleta (a placa, o semáforo, outro bicicletário)
+			java.util.Set<Long> ocupadas = new java.util.HashSet<>();
+			for (Objeto o : this.objetos) {
+				for (Bloco b : o.blocos()) {
+					ocupadas.add(chave(b.x(), b.z()));
+				}
+			}
+			for (int s = s0 - 1; s <= s0 + n; s++) {
+				for (int o = oD - 2; o <= oD + 1; o++) {
+					if (ocupadas.contains(chave(t.a().x() + ux * s + nx * o, t.a().z() + uz * s + nz * o))) {
+						return false;
+					}
+				}
+			}
+			long k = lado * 4096L + s0;
+			double uf = this.dado(ts, k, 874);
+			int ferrugem = uf < 0.35 ? 1 : uf < 0.75 ? 2 : 3;
+			int facing = rumo(-nx, -nz);
+			List<Bloco> bl = new ArrayList<>();
+			int inteiros = 0;
+			int tortos = 0;
+			int caidos = 0;
+			int yMeio = 0;
+			for (int i = 0; i < n; i++) {
+				int x = t.a().x() + ux * (s0 + i) + nx * oD;
+				int z = t.a().z() + uz * (s0 + i) + nz * oD;
+				Base b = this.base(Leito.em(lista, x, z), x, z);
+				double e = this.dado(ts, k * 8 + i, 873);
+				int forma = this.explosaoPerto(x, b.y(), z) != null
+						? (e < 0.15 ? BICICLETARIO_INTEIRO : e < 0.50 ? BICICLETARIO_TORTO : BICICLETARIO_CAIDO)
+						: (e < 0.88 ? BICICLETARIO_INTEIRO : e < 0.97 ? BICICLETARIO_TORTO : BICICLETARIO_CAIDO);
+				if (b.sapata()) {
+					bl.add(new Bloco(x, b.y() - 1, z, Coisa.SAPATA, 0, 0, false));
+				}
+				bl.add(new Bloco(x, b.y(), z, Coisa.BICICLETARIO, facing, estadoDoBicicletario(forma, ferrugem), false));
+				inteiros |= forma == BICICLETARIO_INTEIRO ? 1 << i : 0;
+				tortos += forma == BICICLETARIO_TORTO ? 1 : 0;
+				caidos += forma == BICICLETARIO_CAIDO ? 1 : 0;
+				if (i == n / 2) {
+					yMeio = b.y();
+				}
+			}
+			String estado = (caidos > 0 ? "caido" : tortos > 0 ? "torto" : "inteiro") + ", " + n + " arcos, ferrugem " + ferrugem + ", " + onde;
+			this.objetos.add(new Objeto(Tipo.BICICLETARIO, estado, mx, yMeio, mz, facing, bl, List.of(ts)));
+			this.bicicletarios.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Bicicletario(s0, n, lado, oD, inteiros));
+			return true;
 		}
 
 		// ------------------------------------------------------------------------- a rodovia
