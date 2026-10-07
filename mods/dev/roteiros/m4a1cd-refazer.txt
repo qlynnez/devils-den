@@ -1,0 +1,93 @@
+# M4A1c e M4A1d, as fotos que a rodada do metrô e do aeroporto deixou mal enquadradas (proposta do agente, 07/10/2026). No
+# metrô, a câmera do modo espectador caiu dentro da terra em algumas vistas (a terra fica transparente, como raio X): aqui
+# ela vai pelo lado de dentro da linha (ao_longo, ou de perto). No aeroporto: a vista de cima abaixo das nuvens, a torre de
+# longe (a cabine no quadro) e a cratera no outro aeroporto (o mais perto não tem). Mesmo mundo (teste_m4i).
+mundo teste_m4i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir 7124 4425 120 0 90
+sincronizar 3000
+comando dd aeroporto ir pista 0 cima 0 105
+sincronizar 6000
+esperar 500
+foto m4a1d_de_cima_b
+comando dd aeroporto ir torre 0 diagonal 70 40
+sincronizar 4000
+esperar 300
+foto m4a1d_torre_b
+comando dd aeroporto ir torre 0 lado 45 20
+sincronizar 4000
+esperar 300
+foto m4a1d_torre_c
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd metro ir plataforma 1 ao_longo 12 2
+sincronizar 4000
+esperar 300
+foto m4a1c_plataforma_b
+comando dd metro ir ilha 0 contra 12 2
+sincronizar 4000
+esperar 300
+foto m4a1c_ilha_b
+comando dd metro ir baldeacao 0 ao_longo 10 3
+sincronizar 4000
+esperar 300
+foto m4a1c_baldeacao_b
+comando dd metro ir baldeacao 0 lado 4 2
+sincronizar 3000
+esperar 300
+foto m4a1c_baldeacao_c
+comando dd metro ir tunel 0 contra 6 2
+sincronizar 4000
+esperar 300
+foto m4a1c_tunel_b
+comando dd metro ir tunel 1 ao_longo 6 2
+sincronizar 4000
+esperar 300
+foto m4a1c_tunel_c
+comando dd metro ir escada 0 lado 2 1
+sincronizar 4000
+esperar 300
+foto m4a1c_escada_b
+comando dd metro ir escada 0 outro_lado 2 1
+sincronizar 3000
+esperar 300
+foto m4a1c_escada_c
+comando dd metro ir escada 0 ao_longo 2 1
+sincronizar 3000
+esperar 300
+foto m4a1c_escada_d
+comando dd ir -2720 -4573 120 0 90
+sincronizar 6000
+comando dd metro ir ponta_caida 0 ao_longo 10 2
+sincronizar 4000
+esperar 300
+foto m4a1c_ponta_caida_b
+comando dd metro ir fim 0 ao_longo 8 2
+sincronizar 4000
+esperar 300
+foto m4a1c_fim_b
+comando dd metro ir arrancado 0 ao_longo 8 2
+sincronizar 4000
+esperar 300
+foto m4a1c_arrancado_b
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+comando dd ir 3147 -20222 140 0 90
+sincronizar 8000
+comando dd aeroporto ir cratera 0 cima 0 45
+sincronizar 6000
+esperar 500
+foto m4a1d_cratera_b
+comando dd aeroporto ir cratera 1 diagonal 30 15
+sincronizar 4000
+esperar 300
+foto m4a1d_cratera_c
+comando dd aeroporto ir terminal 0 lado 90 45
+sincronizar 5000
+esperar 400
+foto m4a1d_visao_geral_b
+sair

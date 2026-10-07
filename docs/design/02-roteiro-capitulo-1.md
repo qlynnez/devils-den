@@ -492,8 +492,9 @@ cada um com fotos:
   `fotos/m4a1a/`; como funciona em [[../arquitetura/10-a-ferrovia]]): a malha com um pátio por metrópole com trem
   (~3 a cada 10), as linhas e os ramais, o trilho de 3 blocos sobre o lastro, as obras (aterro, corte, viaduto,
   treliça, túnel, pontilhão), o estrago (trilho arrancado, vão caído, boca entulhada) e as passagens de nível com a
-  cancela. Os números são proposta do agente. Em seguida: o M4A1b (os galpões no pátio, as estações nas vilas, os
-  trens e o maquinário), o M4A1c (o metrô) e o M4A1d (os aeroportos). O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
+  cancela. Os números são proposta do agente. O M4A1c (o metrô) e o M4A1d (os aeroportos) também foram feitos e
+  vistos no jogo (abaixo). Em seguida: o M4A1b (os galpões no pátio, as estações nas vilas, os trens e o
+  maquinário). O plano do agente (**proposta**), em quatro partes, cada uma com fotos:
   - **onde mora cada coisa:** a ferrovia, o metrô, o aeroporto e o mobiliário das ruas entram no mapa
     do mod Ruínas, como a rodovia, porque a planta das vilas, dos postos e das ruínas soltas precisa
     saber por onde passa a linha (os lotes não podem cair nos trilhos); os trens (e, no M4A2, os
@@ -509,13 +510,18 @@ cada um com fotos:
     a cada 10 galpões, 2 trens e 2 maquinários;
   - **M4A1c — O metrô:** só nas maiores metrópoles, as linhas subterrâneas sob as avenidas, as
     estações com a escada na calçada, os túneis escuros e desabados em partes, alguns trens parados.
-    **Situação (07/10/2026): feito na conta, nos blocos e na construção do chunk, sem foto ainda**
-    ([[../arquitetura/11-o-metro]]): as metrópoles de raio 465 ou mais (~38%), de 1 a 3 linhas rasas e fundas, as
+    **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1c/`, mundo teste_m4i;
+    [[../arquitetura/11-o-metro]]): as metrópoles de raio 465 ou mais (~38%), de 1 a 3 linhas rasas e fundas, as
     estações, as baldeações, os acessos e o estrago. A escada fica num lote reservado logo depois da calçada (a da
-    avenida tem só 2 blocos), não na calçada. Os trens parados entram na integração, com os vagões do mod Carros;
+    avenida tem só 2 blocos), não na calçada. Os trens parados ainda faltam (os vagões do mod Carros). O afundamento
+    da pista é raro e não apareceu a até 20 km do mundo das fotos;
   - **M4A1d — Os aeroportos:** em ~20% das metrópoles (as maiores primeiro), fora da cidade e ligados
     a ela por uma estrada: a pista, o pátio, o terminal, a torre de controle e os hangares, sem
-    aviões.
+    aviões. **Situação (07/10/2026): feito e visto no jogo** (as fotos em `fotos/m4a1d/`, mundo teste_m4i;
+    [[../arquitetura/12-os-aeroportos]]): as metrópoles de raio 492 ou mais (20,4%), regional ou internacional, o
+    chão de dentro da cerca num nível só, a pista com o piano e os números, a taxiway, o pátio, o terminal, a torre,
+    os hangares, os tanques, o acesso até a primeira rua, a cerca, as crateras e o estrago. Os dois aeroportos
+    perto do mundo das fotos não têm as luzes de aproximação (25% não têm).
 - **M4A2 — Os aviões** (pedido do dono): nos aeroportos; e a revisão da taxa de 20%.
 - **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens

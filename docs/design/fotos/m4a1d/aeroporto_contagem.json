@@ -1,0 +1,223 @@
+{
+  "centro": {
+    "z": -4573,
+    "x": -2720
+  },
+  "raio": 16000,
+  "aeroportos": 2,
+  "predios": {
+    "bombeiros": 1,
+    "estacionamento": 4,
+    "galpao": 1,
+    "hangar": 7,
+    "terminal": 2,
+    "torre_de_controle": 2
+  },
+  "crateras": 6,
+  "mobilia": {
+    "biruta_0": 1,
+    "biruta_2": 1,
+    "carreta_0": 6,
+    "carreta_1": 2,
+    "escada_0": 1,
+    "luz_0": 71,
+    "luz_1": 55,
+    "mastro_0": 8,
+    "mastro_1": 6,
+    "mastro_2": 3,
+    "tambor_0": 1
+  },
+  "lista": [
+    {
+      "classe": "INTERNACIONAL",
+      "centro": {
+        "z": -20222,
+        "x": 3147
+      },
+      "metropole": {
+        "z": -21126,
+        "raio": 508,
+        "x": 4051
+      },
+      "folga_ate_a_cidade": 160,
+      "rumo_da_cidade_ao_aeroporto": 135.0,
+      "pista_em": "x",
+      "candidatos_recusados": 1,
+      "H": 79,
+      "estado": 0.38,
+      "pista": {
+        "largura": 45,
+        "numeros": "10/28",
+        "comprimento": 928
+      },
+      "taxiway": {
+        "saidas": 3,
+        "inteira": true,
+        "ate": 458,
+        "de": -458
+      },
+      "posicoes": 6,
+      "cerca": {
+        "comprimento": 1121,
+        "fundo": 407
+      },
+      "acesso_blocos": 805,
+      "predios": {
+        "bombeiros": 1,
+        "estacionamento": 2,
+        "galpao": 1,
+        "hangar": 3,
+        "terminal": 1,
+        "torre_de_controle": 1
+      },
+      "explosoes": 2,
+      "crateras": {
+        "avulsa": 3,
+        "fileira": 3
+      },
+      "mobilia": {
+        "biruta_2": 1,
+        "carreta_0": 4,
+        "carreta_1": 1,
+        "luz_0": 34,
+        "luz_1": 30,
+        "mastro_0": 4,
+        "mastro_1": 3,
+        "mastro_2": 1,
+        "tambor_0": 1
+      },
+      "lugares_de_aviao": 12,
+      "superficie": {
+        "asfalto_amarela": 506,
+        "asfalto_amarela_buraco": 14,
+        "asfalto_amarela_rachado": 82,
+        "asfalto_amarela_rachado_buraco": 1,
+        "asfalto_nenhuma": 18201,
+        "asfalto_nenhuma_buraco": 478,
+        "asfalto_nenhuma_rachado": 2006,
+        "asfalto_nenhuma_rachado_buraco": 48,
+        "placa_amarela": 227,
+        "placa_amarela_buraco": 2,
+        "placa_amarela_rachado": 28,
+        "placa_branca": 3503,
+        "placa_branca_buraco": 100,
+        "placa_branca_rachado": 392,
+        "placa_branca_rachado_buraco": 11,
+        "placa_faixa_em_x": 943,
+        "placa_faixa_em_x_buraco": 10,
+        "placa_faixa_em_x_rachado": 107,
+        "placa_faixa_em_z": 547,
+        "placa_faixa_em_z_buraco": 11,
+        "placa_faixa_em_z_rachado": 44,
+        "placa_faixa_em_z_rachado_buraco": 1,
+        "placa_nenhuma": 86211,
+        "placa_nenhuma_buraco": 1888,
+        "placa_nenhuma_rachado": 9645,
+        "placa_nenhuma_rachado_buraco": 191,
+        "terra_nenhuma": 331050
+      },
+      "desvio_do_chao": {
+        "medidas": 468,
+        "maior": 67,
+        "p90": 23,
+        "p99": 43,
+        "media": 10.7
+      }
+    },
+    {
+      "classe": "INTERNACIONAL",
+      "centro": {
+        "z": 3417,
+        "x": 7542
+      },
+      "metropole": {
+        "z": 4425,
+        "raio": 517,
+        "x": 7124
+      },
+      "folga_ate_a_cidade": 160,
+      "rumo_da_cidade_ao_aeroporto": 292.5,
+      "pista_em": "x",
+      "candidatos_recusados": 0,
+      "H": 68,
+      "estado": 0.57,
+      "pista": {
+        "largura": 45,
+        "numeros": "10/28",
+        "comprimento": 864
+      },
+      "taxiway": {
+        "saidas": 4,
+        "inteira": true,
+        "ate": 426,
+        "de": -426
+      },
+      "posicoes": 5,
+      "cerca": {
+        "comprimento": 1057,
+        "fundo": 407
+      },
+      "acesso_blocos": 685,
+      "predios": {
+        "estacionamento": 2,
+        "hangar": 4,
+        "terminal": 1,
+        "torre_de_controle": 1
+      },
+      "explosoes": 4,
+      "crateras": {},
+      "mobilia": {
+        "biruta_0": 1,
+        "carreta_0": 2,
+        "carreta_1": 1,
+        "escada_0": 1,
+        "luz_0": 37,
+        "luz_1": 25,
+        "mastro_0": 4,
+        "mastro_1": 3,
+        "mastro_2": 2
+      },
+      "lugares_de_aviao": 12,
+      "superficie": {
+        "asfalto_amarela": 592,
+        "asfalto_amarela_buraco": 10,
+        "asfalto_amarela_rachado": 43,
+        "asfalto_amarela_rachado_buraco": 1,
+        "asfalto_nenhuma": 17933,
+        "asfalto_nenhuma_buraco": 471,
+        "asfalto_nenhuma_rachado": 1197,
+        "asfalto_nenhuma_rachado_buraco": 29,
+        "placa_amarela": 302,
+        "placa_amarela_buraco": 6,
+        "placa_amarela_rachado": 16,
+        "placa_amarela_rachado_buraco": 1,
+        "placa_branca": 3674,
+        "placa_branca_buraco": 89,
+        "placa_branca_rachado": 311,
+        "placa_branca_rachado_buraco": 4,
+        "placa_faixa_em_x": 875,
+        "placa_faixa_em_x_buraco": 5,
+        "placa_faixa_em_x_rachado": 33,
+        "placa_faixa_em_z": 568,
+        "placa_faixa_em_z_buraco": 17,
+        "placa_faixa_em_z_rachado": 71,
+        "placa_nenhuma": 82311,
+        "placa_nenhuma_buraco": 1722,
+        "placa_nenhuma_rachado": 5843,
+        "placa_nenhuma_rachado_buraco": 142,
+        "terra_nenhuma": 313933
+      },
+      "desvio_do_chao": {
+        "medidas": 442,
+        "maior": 17,
+        "p90": 8,
+        "p99": 14,
+        "media": 3.8
+      }
+    }
+  ],
+  "motivos_dos_candidatos": "candidatos 3, vulcao 0, povoado 0, voronoi 0, rodovia 1, trilho 0, acesso_vulcao 0, acesso_vila 0, acesso_cerca 0, acesso_trilho 0, acesso_rodovia 0, acesso_angulo 0, aeroportos 2, sem_lugar 0",
+  "custo_antes": "838 medidas do chão em 2005 ms (2.392 ms cada)",
+  "custo_depois": "1993 medidas do chão em 4309 ms (2.162 ms cada)",
+  "tempo_ms": 2678
+}
