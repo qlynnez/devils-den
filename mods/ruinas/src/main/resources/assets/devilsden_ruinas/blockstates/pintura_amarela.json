@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/pintura_amarela"
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_amarela",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_amarela",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/pintura_amarela",
+        "y": 270
+      }
+    ]
+  }
+}

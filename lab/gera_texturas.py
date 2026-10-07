@@ -1989,6 +1989,202 @@ def geradores_da_cancela():
             (m, "cruz_meia_verso", lambda: _verso_da_cruz(cruz_meia(), 9614))]
 
 
+# --------------------------------------------------------------------------- o aeroporto (M4A1d)
+# A pista e o patio de placas de concreto (com a junta de selante a cada 5 blocos, na borda norte ou oeste), as pinturas
+# (o bloco inteiro pintado: so' a tinta, nenhuma letra; os numeros da cabeceira sao desenhados pela planta, bloco a bloco),
+# a faixa fina do eixo da taxiway, o concreto queimado, a luz de pista, a biruta, a carreta de bagagem e a escada de
+# embarque. Sementes 9901 a 9920.
+def _placa_base(rng):
+    """A placa de concreto da pista: mais clara e mais lisa que o da ponte, o agregado fino, as manchas de chuva."""
+    v = normalizar(0.45 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
+    img = paleta(v, ["#8C8981", "#95928A", "#9E9B93", "#A7A49C"])
+    img[ruido(rng, 4) < 0.22] *= 0.94
+    poros = rng.random((N, N))
+    img[poros < 0.05] = hexa("#75726B")
+    return img
+
+
+def placa_de_concreto():
+    """A placa sem junta (o meio das placas de 5 x 5)."""
+    return _placa_base(np.random.default_rng(9901))
+
+
+def _junta(semente, em_x, em_z):
+    """A placa com a junta de selante (o piche escuro, falhado aqui e ali): na borda norte (a linha ao longo de X, a linha 0 da
+    textura, que no topo do bloco fica do lado -z) e/ou na borda oeste (ao longo de Z, a coluna 0)."""
+    img = placa_de_concreto()
+    rng = np.random.default_rng(semente)
+    selante = paleta(normalizar(rng.random((N, N))), ["#36332F", "#403C37", "#4B4640"])
+    falha = rng.random(N) < 0.15
+    if em_x:
+        img[0, ~falha] = selante[0, ~falha]
+        img[0, falha] = hexa("#5E5444")
+        img[1, :] *= 0.93
+    if em_z:
+        img[~falha, 0] = selante[~falha, 0]
+        img[falha, 0] = hexa("#5E5444")
+        img[:, 1] *= 0.93
+    return img
+
+
+def _pintura(semente, cores):
+    """O bloco pintado: a tinta velha por cima da placa, com as lascas mostrando o concreto e a sujeira."""
+    img = placa_de_concreto()
+    rng = np.random.default_rng(semente)
+    tinta = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), cores)
+    lasca = normalizar(0.6 * ruido(rng, 8) + 0.4 * rng.random((N, N))) < 0.13
+    img[~lasca] = tinta[~lasca]
+    return _envelhecer(img, rng, 0.05, 0.1)
+
+
+def pintura_branca():
+    return _pintura(9905, ["#B9B5AA", "#C5C1B6", "#D0CCC1", "#D9D5CA"])
+
+
+def pintura_amarela():
+    return _pintura(9906, ["#A3873A", "#B39542", "#C1A24B", "#CAAD55"])
+
+
+def faixa_amarela():
+    """A placa com a faixa amarela fina do eixo da taxiway (2 texels, de cima a baixo: no topo do bloco, de norte a sul; o
+    bloco gira para seguir a taxiway), desbotada e falhada."""
+    img = placa_de_concreto()
+    rng = np.random.default_rng(9907)
+    tinta = paleta(normalizar(rng.random((N, N))), ["#A3873A", "#B39542", "#C1A24B"])
+    largura = np.zeros((N, N), dtype=bool)
+    largura[:, 7:9] = True
+    falha = normalizar(0.6 * ruido(rng, 8) + 0.4 * rng.random((N, N))) < 0.2
+    pinta = largura & ~falha
+    img[pinta] = tinta[pinta]
+    return img
+
+
+def concreto_queimado():
+    """O concreto que pegou fogo: preto de fuligem, com manchas do cinza de baixo e os escorridos."""
+    rng = np.random.default_rng(9908)
+    # ⛑ 07/10/2026 — com as manchas claras do ruido largo, a previa 3x3 mostrava o mesmo desenho repetido em cada bloco:
+    # o cinza de baixo aparece so' em pontos soltos
+    v = normalizar(0.4 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.25 * ruido(rng, 4))
+    img = paleta(v, ["#262428", "#2E2B2C", "#373331", "#413C37"])
+    claro = rng.random((N, N)) < 0.05
+    img[claro] = paleta(normalizar(rng.random((N, N))), ["#5E5B55", "#69665F"])[claro]
+    for _ in range(3):
+        x = int(rng.integers(0, N))
+        for y in range(int(rng.integers(4, 12))):
+            img[y, x] *= 0.8
+    return img
+
+
+def luz_de_pista():
+    """O corpo da luz de borda: a chapa pintada de amarelo gasto, o metal aparecendo e a ferrugem."""
+    rng = np.random.default_rng(9909)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8)), ["#7E6E36", "#8E7C3E", "#9E8A46"])
+    img = _ferrugem(img, rng, 0.8)
+    img[rng.random((N, N)) < 0.06] = hexa("#5C5A56")
+    return img
+
+
+def luz_de_pista_lente():
+    """A lente apagada (o vidro grosso, sujo, cor de palha), com o brilho em cima."""
+    rng = np.random.default_rng(9910)
+    img = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4)), ["#5A5644", "#6E6852", "#857E62"])
+    img[2:4, 4:9] += 26
+    img[rng.random((N, N)) < 0.08] *= 0.7
+    return img
+
+
+def luz_de_pista_quebrada():
+    """A lente estilhacada: o fundo escuro e os cacos."""
+    rng = np.random.default_rng(9911)
+    img = paleta(normalizar(rng.random((N, N))), ["#1C1B19", "#24221F", "#2C2A26"])
+    cacos = rng.random((N, N)) < 0.2
+    img[cacos] = paleta(normalizar(rng.random((N, N))), ["#6E6852", "#857E62"])[cacos]
+    return img
+
+
+def _pano(semente, cores, rasgado):
+    """O pano da biruta: a trama (as linhas alternadas), desbotado e sujo; rasgado (RGBA), com os furos e a borda comida."""
+    rng = np.random.default_rng(semente)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), cores)
+    img[::2] *= 0.94
+    img = _envelhecer(img, rng, 0.04, 0.15)
+    if not rasgado:
+        return img
+    alfa = np.full((N, N, 1), 255.0)
+    furo = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N))) < 0.24
+    alfa[furo] = 0
+    for x in range(N):
+        alfa[N - 1 - int(rng.integers(0, 4)):, x] = 0
+    return np.concatenate([img, alfa], axis=2)
+
+
+BIRUTA_LARANJA = ["#94481F", "#A55225", "#B65C2B"]
+BIRUTA_BRANCA = ["#AFA99B", "#BDB7A9", "#C9C3B5"]
+
+
+def carreta_de_bagagem():
+    """O chassi da carreta: a chapa pintada de cinza-azulado, gasta, com a ferrugem."""
+    rng = np.random.default_rng(9916)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8)), ["#3C464E", "#46525A", "#515E66"])
+    return _ferrugem(img, rng, 0.7)
+
+
+def carreta_estrado():
+    """O estrado da carreta: a chapa xadrez (os relevos em diagonal), cinza, gasta."""
+    rng = np.random.default_rng(9917)
+    img = paleta(normalizar(rng.random((N, N))), ["#57554F", "#62605A", "#6D6B65"])
+    for y in range(N):
+        for x in range(N):
+            if (x + 2 * y) % 6 == 0 or (2 * x - y) % 6 == 3:
+                img[y, x] += 18
+    return _ferrugem(img, rng, 0.75)
+
+
+def escada_de_embarque():
+    """O caminhao da escada: a pintura creme do aeroporto, gasta, com a ferrugem e a faixa escura de baixo."""
+    rng = np.random.default_rng(9918)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#ADA27A", "#BBB087", "#C6BB92"])
+    img[12:, :] = paleta(normalizar(rng.random((N, N))), ["#3A3A38", "#44443F"])[12:, :]
+    img = _ferrugem(img, rng, 0.68)
+    return _envelhecer(img, rng, 0.05, 0.1)
+
+
+def escada_degrau():
+    """O degrau de grade: as barras de aco e os vaos escuros."""
+    rng = np.random.default_rng(9919)
+    img = paleta(normalizar(rng.random((N, N))), ["#55524D", "#615E58", "#6C6963"])
+    for y in range(N):
+        for x in range(N):
+            if x % 3 == 1 and y % 4 != 0:
+                img[y, x] = hexa("#1E1D1B")
+    return _ferrugem(img, rng, 0.72)
+
+
+def roda():
+    """O pneu gasto (a borracha quase preta) com o cubo de metal no meio."""
+    rng = np.random.default_rng(9920)
+    img = paleta(normalizar(rng.random((N, N))), ["#1C1C1D", "#232324", "#2B2B2D"])
+    yy, xx = np.mgrid[0:N, 0:N]
+    cubo = (xx - 7.5) ** 2 + (yy - 7.5) ** 2 < 9
+    img[cubo] = paleta(normalizar(rng.random((N, N))), ["#55524D", "#64615B"])[cubo]
+    return img
+
+
+def geradores_do_aeroporto():
+    """As entradas (mod, nome, gerador) do aeroporto para a lista GERADORES."""
+    m = "devilsden_ruinas"
+    return [(m, "placa_de_concreto", placa_de_concreto), (m, "placa_de_concreto_x", lambda: _junta(9902, True, False)),
+            (m, "placa_de_concreto_z", lambda: _junta(9903, False, True)), (m, "placa_de_concreto_xz", lambda: _junta(9904, True, True)),
+            (m, "pintura_branca", pintura_branca), (m, "pintura_amarela", pintura_amarela), (m, "faixa_amarela", faixa_amarela),
+            (m, "concreto_queimado", concreto_queimado), (m, "luz_de_pista", luz_de_pista), (m, "luz_de_pista_lente", luz_de_pista_lente),
+            (m, "luz_de_pista_quebrada", luz_de_pista_quebrada),
+            (m, "biruta_laranja", lambda: _pano(9912, BIRUTA_LARANJA, False)), (m, "biruta_branca", lambda: _pano(9913, BIRUTA_BRANCA, False)),
+            (m, "biruta_laranja_rasgada", lambda: _pano(9914, BIRUTA_LARANJA, True)),
+            (m, "biruta_branca_rasgada", lambda: _pano(9915, BIRUTA_BRANCA, True)),
+            (m, "carreta_de_bagagem", carreta_de_bagagem), (m, "carreta_estrado", carreta_estrado),
+            (m, "escada_de_embarque", escada_de_embarque), (m, "escada_degrau", escada_degrau), (m, "roda", roda)]
+
+
 GERADORES = [
     ("devilsden_terra", "areia_queimada", areia_queimada),
     ("devilsden_terra", "tronco_morto", tronco_morto_lado),
@@ -2062,6 +2258,7 @@ GERADORES = [
 GERADORES += geradores_do_mobiliario()
 GERADORES += geradores_da_ferrovia()
 GERADORES += geradores_da_cancela()
+GERADORES += geradores_do_aeroporto()
 ANIMADAS = [  # (mod, nome, gerador, ticks por quadro)
     ("devilsden_terra", "magma_radioativo_still", magma_radioativo_parado, 3),
     ("devilsden_terra", "magma_radioativo_flow", magma_radioativo_correndo, 2),

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "junta=nenhuma": [
+      {
+        "model": "devilsden_ruinas:block/placa_de_concreto"
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_de_concreto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_de_concreto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/placa_de_concreto",
+        "y": 270
+      }
+    ],
+    "junta=x": {
+      "model": "devilsden_ruinas:block/placa_de_concreto_x"
+    },
+    "junta=z": {
+      "model": "devilsden_ruinas:block/placa_de_concreto_z"
+    },
+    "junta=xz": {
+      "model": "devilsden_ruinas:block/placa_de_concreto_xz"
+    }
+  }
+}

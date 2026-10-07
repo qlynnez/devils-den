@@ -337,14 +337,22 @@ public final class Povoados {
 	 * "S" (até 3%), de lado e tamanho sorteados. Começa e termina no centro dos dois povoados.
 	 */
 	public Trecho trecho(Povoado a, Povoado b) {
-		long semente = mistura(a.semente() ^ mistura(b.semente()));
+		return curva(a, b, mistura(a.semente() ^ mistura(b.semente())), 0.06, 0.03, Via.RODOVIA);
+	}
+
+	/**
+	 * A curva de a até b com a semente dada e o arco e o "S" de até 'arcoMaximo' e 'esseMaximo' do comprimento (a
+	 * rodovia da rede: 6% e 3%). O acesso do aeroporto (M4A1d) usa 2% e 1%: numa ligação de 1 km, os 6% desviariam 60
+	 * blocos e a estrada sairia rente à cerca.
+	 */
+	public static Trecho curva(Povoado a, Povoado b, long semente, double arcoMaximo, double esseMaximo, Via via) {
 		double dx = b.x() - a.x();
 		double dz = b.z() - a.z();
 		double comprimento = Math.sqrt(dx * dx + dz * dz);
 		double nx = -dz / comprimento;
 		double nz = dx / comprimento;
-		double arco = (uniforme(semente) * 2 - 1) * 0.06 * comprimento;
-		double esse = (uniforme(mistura(semente ^ 5L)) * 2 - 1) * 0.03 * comprimento;
+		double arco = (uniforme(semente) * 2 - 1) * arcoMaximo * comprimento;
+		double esse = (uniforme(mistura(semente ^ 5L)) * 2 - 1) * esseMaximo * comprimento;
 		int n = Math.max(2, (int) Math.ceil(comprimento / PASSO) + 1);
 		double[] xs = new double[n];
 		double[] zs = new double[n];
@@ -358,7 +366,7 @@ public final class Povoados {
 				s[i] = s[i - 1] + Math.hypot(xs[i] - xs[i - 1], zs[i] - zs[i - 1]);
 			}
 		}
-		return new Trecho(a, b, semente, xs, zs, s, Via.RODOVIA);
+		return new Trecho(a, b, semente, xs, zs, s, via);
 	}
 
 	/**

@@ -15,7 +15,8 @@ Comece aqui:
 - "como funcionam a neblina, a chuva ácida e os eventos do clima?" → [[07-a-atmosfera]];
 - "onde ficam as cidades, como as estradas e as vilas são construídas?" → [[08-cidades-e-estradas]];
 - "onde ficam os carros abandonados, e como são desenhados?" → [[09-os-carros]];
-- "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, como é o trilho em blocos, e a passagem de nível com a cancela?" → [[10-a-ferrovia]].
+- "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, como é o trilho em blocos, e a passagem de nível com a cancela?" → [[10-a-ferrovia]];
+- "que metrópole tem aeroporto, onde ele fica, como são a pista, os prédios e o estrago?" → [[12-os-aeroportos]].
 
 | documento | responde |
 |---|---|
@@ -29,6 +30,7 @@ Comece aqui:
 | [[08-cidades-e-estradas]] | o mod Ruínas: onde ficam as ruínas, as vilas e as metrópoles; as rodovias entre elas (o greide, o asfalto de cada bioma, o estrago, as pontes e os postes); as vilas (ruas com calçada, prédios destruídos, explosões), as ruínas soltas, os estabelecimentos (posto, mercado, hospital, escola…) e as metrópoles (torres, avenidas, o chão aplainado) |
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
 | [[10-a-ferrovia]] | a ferrovia (M4A1a, no mod Ruínas): quem tem trem e quem liga com quem, os pátios terminais fora das metrópoles, o traçado octilinear com o arco em cordas, os ramais para as vilas, os donos das colunas, o perfil do trilho e os tipos das passagens de nível; o trilho de bitola larga em blocos (o bloco dono que desenha a via inteira, as 76 formas de reta, corda e dobra, a altura de 2 em 2 px), os modelos feitos em código, as texturas, o para-choque, a treliça e a vitrine; a sinalização da passagem de nível (o mastro com a cancela, a lança desenhada em qualquer ângulo, o sinal, a cruz e a placa de aviso); os números medidos |
+| [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos |
 
 ## Estado em 06/10/2026
 
@@ -51,6 +53,8 @@ Comece aqui:
 - **M4A1a (a ferrovia) em andamento**, com as decisões do dono de 07/10/2026: a rodada 1 da sinalização da passagem
   de nível (os blocos, a arte, o desenho da lança em qualquer ângulo e a conta) feita em 07/10/2026, sem foto ainda.
   Ver [[10-a-ferrovia]].
+- **M4A1d (os aeroportos) feito na conta e no chunk em 07/10/2026, sem foto ainda:** o sítio nas maiores metrópoles, o chão,
+  a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

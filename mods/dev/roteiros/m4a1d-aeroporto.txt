@@ -1,0 +1,96 @@
+# M4A1d, os aeroportos no jogo pela primeira vez (proposta do agente, 07/10/2026): o mapa com os aeroportos, a contagem
+# pela conta (com o custo da primeira visita e o desvio do chão cru até H) e as fotos de cada caso (de cima, a cabeceira
+# com o número, a marca de espera, o pátio, o terminal, a torre, o hangar, os estacionamentos, o acesso chegando na
+# cidade, a porta, a cerca, as crateras, a biruta, as luzes de aproximação e os equipamentos). Mundo NOVO: o aeroporto só
+# nasce em chunk novo, e a planta das metrópoles com aeroporto mudou (o acesso entra nela). Parte da metrópole das rodadas
+# m4a; o ir procura a até 16.000 blocos. A contagem vem antes das fotos: ela mede a primeira visita.
+mundo teste_m4i 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd povoados 16000 32 m4a1d_mapa
+comando dd aeroporto contar 16000 m4a1d_contagem
+comando dd aeroporto ir pista 0 cima 0 160
+sincronizar 8000
+esperar 600
+foto m4a1d_de_cima
+comando dd aeroporto ir terminal 0 lado 90 45
+sincronizar 5000
+esperar 400
+foto m4a1d_visao_geral
+comando dd aeroporto ir cabeceira 0 contra 70 14
+sincronizar 4000
+esperar 300
+foto m4a1d_cabeceira
+comando dd aeroporto ir cabeceira 1 contra 70 14
+sincronizar 4000
+esperar 300
+foto m4a1d_cabeceira_b
+comando dd aeroporto ir saida 0 cima 0 30
+sincronizar 4000
+esperar 300
+foto m4a1d_marca_de_espera
+comando dd aeroporto ir patio 0 outro_lado 60 25
+sincronizar 4000
+esperar 300
+foto m4a1d_patio
+comando dd aeroporto ir terminal 0 outro_lado 45 10
+sincronizar 4000
+esperar 300
+foto m4a1d_terminal_do_patio
+comando dd aeroporto ir terminal 0 lado 40 8
+sincronizar 4000
+esperar 300
+foto m4a1d_terminal_da_rua
+comando dd aeroporto ir torre 0 diagonal 40 20
+sincronizar 4000
+esperar 300
+foto m4a1d_torre
+comando dd aeroporto ir hangar 0 outro_lado 45 12
+sincronizar 4000
+esperar 300
+foto m4a1d_hangar
+comando dd aeroporto ir hangar 1 diagonal 50 25
+sincronizar 4000
+esperar 300
+foto m4a1d_hangar_b
+comando dd aeroporto ir estacionamento 0 diagonal 35 16
+sincronizar 4000
+esperar 300
+foto m4a1d_estacionamento
+comando dd aeroporto ir tanques 0 diagonal 25 12
+sincronizar 4000
+esperar 300
+foto m4a1d_tanques
+comando dd aeroporto ir portao 0 lado 30 8
+sincronizar 4000
+esperar 300
+foto m4a1d_portao
+comando dd aeroporto ir acesso 0 ao_longo 25 10
+sincronizar 4000
+esperar 300
+foto m4a1d_acesso
+comando dd aeroporto ir cerca 0 outro_lado 20 6
+sincronizar 4000
+esperar 300
+foto m4a1d_cerca
+comando dd aeroporto ir cratera 0 diagonal 25 14
+sincronizar 4000
+esperar 300
+foto m4a1d_cratera
+comando dd aeroporto ir biruta 0 outro_lado 12 3
+sincronizar 4000
+esperar 300
+foto m4a1d_biruta
+comando dd aeroporto ir aproximacao 0 contra 40 6
+sincronizar 4000
+esperar 300
+foto m4a1d_aproximacao
+comando dd aeroporto ir equipamento 0 diagonal 10 4
+sincronizar 4000
+esperar 300
+foto m4a1d_equipamento

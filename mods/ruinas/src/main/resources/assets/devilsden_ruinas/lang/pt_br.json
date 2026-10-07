@@ -1,4 +1,13 @@
 {
+  "block.devilsden_ruinas.placa_de_concreto": "Placa de Concreto",
+  "block.devilsden_ruinas.pintura_branca": "Pintura Branca de Pista",
+  "block.devilsden_ruinas.pintura_amarela": "Pintura Amarela de Pista",
+  "block.devilsden_ruinas.faixa_amarela": "Placa com Faixa Amarela",
+  "block.devilsden_ruinas.concreto_queimado": "Concreto Queimado",
+  "block.devilsden_ruinas.luz_de_pista": "Luz de Pista",
+  "block.devilsden_ruinas.biruta": "Biruta",
+  "block.devilsden_ruinas.carreta_de_bagagem": "Carreta de Bagagem",
+  "block.devilsden_ruinas.escada_de_embarque": "Escada de Embarque",
   "block.devilsden_ruinas.asfalto": "Asfalto",
   "block.devilsden_ruinas.asfalto_rachado": "Asfalto Rachado",
   "block.devilsden_ruinas.asfalto_arenoso": "Asfalto Arenoso",

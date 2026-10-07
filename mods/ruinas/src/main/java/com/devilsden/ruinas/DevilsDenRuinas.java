@@ -37,6 +37,7 @@ public class DevilsDenRuinas implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		BlocosRuinas.iniciar();
+		BlocosDoAeroporto.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

@@ -38,7 +38,13 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * Os estabelecimentos grandes (M3c2): num quarteirão inteiro da vila, à beira da rodovia (o
 		 * posto) ou soltos no meio do nada (Estabelecimentos).
 		 */
-		POSTO, MERCADO, HOSPITAL, DELEGACIA, ESCOLA, SHOPPING, IGREJA, BOMBEIROS, GALPAO;
+		POSTO, MERCADO, HOSPITAL, DELEGACIA, ESCOLA, SHOPPING, IGREJA, BOMBEIROS, GALPAO,
+		/**
+		 * Os prédios do aeroporto (M4A1d, PrediosDoAeroporto): o TERMINAL (o saguão, a fachada de vidro do pátio, as pontes
+		 * de embarque), o HANGAR (a estrutura de aço, a chapa, o teto em arco ou plano, o portão), a TORRE de controle (a base,
+		 * o fuste com a escada, a cabine de vidro) e os TANQUES de combustível. No fim do enum: contam como estabelecimento.
+		 */
+		TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

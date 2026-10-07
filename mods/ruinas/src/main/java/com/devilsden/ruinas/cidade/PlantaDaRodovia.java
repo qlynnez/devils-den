@@ -74,7 +74,8 @@ public final class PlantaDaRodovia implements Planta {
 	public static PlantaDaRodovia de(Trecho t, Povoados povoados, Greide greide, Desgaste desgaste, PerfilDoTrilho.FonteDeTrilhos trilhos) {
 		PlantaDaRodovia planta = new PlantaDaRodovia(t);
 		planta.trilhos = trilhos;
-		if (t.rua()) {
+		// o acesso do aeroporto (M4A1d: uma ponta é a porta da cerca, um CRUZAMENTO) é curto: sem posto
+		if (t.rua() || t.a().tipo() == Povoados.Tipo.CRUZAMENTO || t.b().tipo() == Povoados.Tipo.CRUZAMENTO) {
 			return planta;
 		}
 		double comprimento = t.comprimento();

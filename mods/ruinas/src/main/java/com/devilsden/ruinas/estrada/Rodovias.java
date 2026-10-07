@@ -18,8 +18,10 @@ import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -71,6 +73,12 @@ public final class Rodovias {
 	private final PerfilDoTrilho perfilDoTrilho;
 	/** A ferrovia do lado do chão (M4A1a, rodada 2): as obras e o estrago de cada trilho, as passagens de cada rodovia. */
 	private final FerroviaNoChao ferroviaNoChao;
+	/**
+	 * Os aeroportos (M4A1d): o sítio lê os povoados e a ferrovia; a planta, o chão e o greide (com a altura da porta presa
+	 * em H). O acesso de cada um entra na lista de trechos das regiões e na planta da metrópole dele; ninguém daqui é lido
+	 * por eles.
+	 */
+	private final AeroportosDoMundo aeroportos;
 	/** O piso (o bioma) em (x, z), pela fonte de biomas: decide os estilos dos prédios. */
 	private final PisoEm pisoEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
@@ -125,6 +133,7 @@ public final class Rodovias {
 		this.ferrovias = new Ferrovias(povoados, (x, z) -> this.greide.chaoEm(x, z), vulcoes);
 		this.perfilDoTrilho = new PerfilDoTrilho(this.greide, povoados, this.ferrovias);
 		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, this.ferrovias::trilhosPerto, this.perfilDoTrilho);
+		this.aeroportos = new AeroportosDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, pisoEm);
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -184,6 +193,11 @@ public final class Rodovias {
 		return this.greide;
 	}
 
+	/** Os aeroportos deste mundo (M4A1d): o sítio, a planta e o acesso de cada um. */
+	public AeroportosDoMundo aeroportos() {
+		return this.aeroportos;
+	}
+
 	public Desgaste desgaste() {
 		return this.desgaste;
 	}
@@ -210,6 +224,14 @@ public final class Rodovias {
 		}
 		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, ALCANCE)) {
 			for (Trecho rua : this.plantaDaMetropole(metro).ruas()) {
+				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
+					perto.add(rua);
+				}
+			}
+		}
+		// as ruas de dentro dos aeroportos (M4A1d); o acesso vem com as rodovias da região
+		for (PlantaDoAeroporto aeroporto : this.aeroportos.perto(x0, z0, x1, z1, ALCANCE)) {
+			for (Trecho rua : aeroporto.ruas()) {
 				if (Povoados.indicesPerto(rua, x0, z0, x1, z1, ALCANCE) != null) {
 					perto.add(rua);
 				}
@@ -285,7 +307,13 @@ public final class Rodovias {
 	public PlantaDaMetropole plantaDaMetropole(Povoado metro) {
 		return this.metropoles.computeIfAbsent(metro.semente(), chave -> {
 			int r = metro.raio() + 32;
-			List<Trecho> rodovias = this.povoados.trechosPerto(metro.x() - r, metro.z() - r, metro.x() + r, metro.z() + r, 0);
+			List<Trecho> rodovias = new ArrayList<>(this.povoados.trechosPerto(metro.x() - r, metro.z() - r, metro.x() + r, metro.z() + r, 0));
+			// o acesso do aeroporto (M4A1d) por último: termina na primeira rua, como as rodovias (a planta do aeroporto não
+			// pede a da metrópole: crítica 3.3)
+			Trecho acesso = this.aeroportos.acesso(metro);
+			if (acesso != null) {
+				rodovias.add(acesso);
+			}
 			return PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias, this.pisoEm.em(metro.x(), metro.z()).estilos);
 		});
 	}
@@ -302,7 +330,8 @@ public final class Rodovias {
 	public PlantaDaRuina plantaDaRuina(Povoado ruina) {
 		return this.ruinas.computeIfAbsent(ruina.semente(), chave -> {
 			int r = ruina.raio() + 32;
-			List<Trecho> rodovias = this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0);
+			List<Trecho> rodovias = new ArrayList<>(this.povoados.trechosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0));
+			rodovias.addAll(this.aeroportos.acessosPerto(ruina.x() - r, ruina.z() - r, ruina.x() + r, ruina.z() + r, 0));
 			return PlantaDaRuina.de(ruina, this.povoados, this.greide, rodovias, this.pisoEm.em(ruina.x(), ruina.z()).estilos,
 					this.ferroviaNoChao.fonteDeTrilhos());
 		});
@@ -315,7 +344,11 @@ public final class Rodovias {
 		}
 		return this.sinaisDasCidades.computeIfAbsent(cidade.semente(), chave -> {
 			int r = cidade.raio() + 32;
-			List<Trecho> perto = this.povoados.trechosPerto(cidade.x() - r, cidade.z() - r, cidade.x() + r, cidade.z() + r, 0);
+			List<Trecho> perto = new ArrayList<>(this.povoados.trechosPerto(cidade.x() - r, cidade.z() - r, cidade.x() + r, cidade.z() + r, 0));
+			Trecho acesso = cidade.tipo() == Povoados.Tipo.METROPOLE ? this.aeroportos.acesso(cidade) : null;
+			if (acesso != null) {
+				perto.add(acesso);
+			}
 			return cidade.tipo() == Povoados.Tipo.METROPOLE
 					? Sinalizacao.daMetropole(this.plantaDaMetropole(cidade), this.povoados, this.greide, this.desgaste, perto)
 					: Sinalizacao.daVila(this.planta(cidade), this.povoados, this.greide, this.desgaste, perto);
@@ -409,6 +442,8 @@ public final class Rodovias {
 		for (Povoado metro : this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, 40)) {
 			perto.add(this.plantaDaMetropole(metro));
 		}
+		// os prédios dos aeroportos (M4A1d); a ruína que cairia na cerca (mais a mistura do chão) não nasce
+		perto.addAll(this.aeroportos.perto(x0, z0, x1, z1, 40));
 		int folga = 34 + 40;
 		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {
 			for (int cz = Math.floorDiv(z0 - folga, Povoados.CELULA_RUINA); cz <= Math.floorDiv(z1 + folga, Povoados.CELULA_RUINA); cz++) {
@@ -418,7 +453,7 @@ public final class Rodovias {
 				}
 				double dx = Math.max(0, Math.max(x0 - ruina.x(), ruina.x() - x1));
 				double dz = Math.max(0, Math.max(z0 - ruina.z(), ruina.z() - z1));
-				if (Math.hypot(dx, dz) <= ruina.raio() + 40) {
+				if (Math.hypot(dx, dz) <= ruina.raio() + 40 && !this.aeroportos.cobre(ruina.x(), ruina.z(), ruina.raio() + 45, Aeroportos.MISTURA)) {
 					perto.add(this.plantaDaRuina(ruina));
 				}
 			}
@@ -436,7 +471,17 @@ public final class Rodovias {
 		}
 		int x0 = rx * REGIAO;
 		int z0 = rz * REGIAO;
-		List<Trecho> lista = List.copyOf(this.povoados.trechosPerto(x0, z0, x0 + REGIAO - 1, z0 + REGIAO - 1, ALCANCE + Povoados.PASSO));
+		List<Trecho> rede = this.povoados.trechosPerto(x0, z0, x0 + REGIAO - 1, z0 + REGIAO - 1, ALCANCE + Povoados.PASSO);
+		// os acessos dos aeroportos (M4A1d): rodovias como as da rede, com a altura da porta presa pela planta do aeroporto
+		List<Trecho> acessos = this.aeroportos.acessosPerto(x0, z0, x0 + REGIAO - 1, z0 + REGIAO - 1, ALCANCE + Povoados.PASSO);
+		List<Trecho> lista;
+		if (acessos.isEmpty()) {
+			lista = List.copyOf(rede);
+		} else {
+			List<Trecho> juntas = new ArrayList<>(rede);
+			juntas.addAll(acessos);
+			lista = List.copyOf(juntas);
+		}
 		synchronized (this.porRegiao) {
 			this.porRegiao.put(chave, lista);
 		}

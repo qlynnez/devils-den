@@ -55,7 +55,10 @@ public enum Peca {
 	 * Os guardados com o loot: o baú (rumo: para onde a tampa abre, longe da parede), o barril em pé e
 	 * o barril caído (rumo: para onde a tampa olha). A Construcao liga a tabela de loot do tipo do prédio.
 	 */
-	BAU, BARRIL, BARRIL_DEITADO;
+	BAU, BARRIL, BARRIL_DEITADO,
+	// ------------------------------------------------------------------------------- o aeroporto (M4A1d)
+	/** O concreto queimado, preto de fuligem: as partes do terminal e da torre que pegaram fogo (o resto ficou de pé). */
+	QUEIMADO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

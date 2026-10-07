@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "estado=inteira,facing=north": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem"
+    },
+    "estado=virada,facing=north": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem_virada"
+    },
+    "estado=inteira,facing=east": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem",
+      "y": 90
+    },
+    "estado=virada,facing=east": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem_virada",
+      "y": 90
+    },
+    "estado=inteira,facing=south": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem",
+      "y": 180
+    },
+    "estado=virada,facing=south": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem_virada",
+      "y": 180
+    },
+    "estado=inteira,facing=west": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem",
+      "y": 270
+    },
+    "estado=virada,facing=west": {
+      "model": "devilsden_ruinas:block/carreta_de_bagagem_virada",
+      "y": 270
+    }
+  }
+}

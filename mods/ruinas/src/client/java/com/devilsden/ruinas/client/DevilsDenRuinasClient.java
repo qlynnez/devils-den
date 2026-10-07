@@ -29,5 +29,7 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// modelos feitos em código (ModelosDosTrilhos).
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.TRELICA);
 		ModelLoadingPlugin.register(new ModelosDosTrilhos());
+		// o aeroporto (M4A1d)
+		CamadasDoAeroporto.iniciar();
 	}
 }
