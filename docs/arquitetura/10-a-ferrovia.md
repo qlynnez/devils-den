@@ -2051,7 +2051,8 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   escuras, a intervalos, na rampa (`tr_so_lastro.png`, `tr_rampa.png`). A suspeita era: as colunas de fora do dono nas camadas de
   2 px, ou uma fresta na borda da laje. Conferido com a foto ampliada e o plano: as camadas (o degrau de 2 px de coluna a coluna,
   a face de lado escura); a borda da laje, sem fresta (ela passa 0,5 px por cima do ombro, com a face de lado da vizinha atrás).
-  O conserto e as medidas: "A beira da via".
+  O conserto e as medidas: "A beira da via". **Visto no jogo em 08/10/2026** (mundo teste_m4o, roteiro `beira-da-via.txt`; as
+  fotos em `docs/design/fotos/ajustes-m4a2/beira/`): o ombro e a berma lisos na rampa, no trecho só com o lastro e no metrô.
 - **Uma marca escura atravessando a beira na rampa de novo** (o ombro, a berma, a coroa de fora da laje): o `naMalhaABeiraNaoTemDegrau`
   e o `naRetaNaDiagonalENaCurvaEmRampa` do BeiraDaViaTest (0 px em todo canto dividido) e o `aBeiraDoMetroNaoTemDegrau`. Se só
   perto de uma agulha: o canto aparado (a beira descendo até a outra laje mais que o estado guarda: a `QUEDA` e o `SUAVE`).
