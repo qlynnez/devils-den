@@ -27,7 +27,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * A PRÉVIA DO AEROPORTO vista de cima, um pixel por bloco, sem jogo (para o agente conferir a planta; quem aprova é a foto
  * no jogo): a terra, o asfalto e as placas, as pinturas (os números das cabeceiras, o piano, os chevrons, as marcas do
  * pátio), os lotes dos prédios, as ruas de dentro, o acesso, a cerca, as crateras e a mobília. Um regional e um
- * internacional sintéticos (a cidade ao sul ou a leste). Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS, ou para
+ * internacional sintéticos (a cidade ao sul ou a leste) e, desde o M4A2e1, um aeroporto de cada tipo de acidente de avião (a
+ * beira do corredor em magenta, o sulco, a terra jogada, a fuligem e o risco, o centro do fogo em laranja; os lugares de avião
+ * em branco e os da aviação geral em ciano). Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS, ou para
  * java.io.tmpdir/devilsden-previas-aeroporto.
  */
 class PreviaDoAeroportoTest {
@@ -59,6 +61,21 @@ class PreviaDoAeroportoTest {
 					+ java.util.Arrays.toString(p.taxiway()) + ", prédios: " + tipos + ")");
 			assertTrue(f.length() > 0);
 		}
+		// os acidentes de avião (M4A2e1): um de cada tipo
+		Random ra = new Random(7);
+		java.util.Set<PlantaDoAeroporto.TipoDeAcidente> feitos = java.util.EnumSet.noneOf(PlantaDoAeroporto.TipoDeAcidente.class);
+		for (int k = 0; k < 300 && feitos.size() < 3; k++) {
+			PlantaDoAeroporto p = PlantaDoAeroporto.de(PlantaDoAeroportoTest.sintetico(ra, vazio), vazio, semTrem, g, d, PESOS);
+			for (PlantaDoAeroporto.Acidente a : p.acidentes()) {
+				if (feitos.add(a.tipo())) {
+					File f = pasta.resolve("aeroporto_acidente_" + a.tipo().name().toLowerCase(java.util.Locale.ROOT) + ".png").toFile();
+					ImageIO.write(desenhar(p), "png", f);
+					System.out.println("[medida] prévia: " + f + " (" + p + "; " + a + ")");
+					assertTrue(f.length() > 0);
+				}
+			}
+		}
+		assertTrue(feitos.size() == 3, "os três tipos de acidente: " + feitos);
 	}
 
 	static BufferedImage desenhar(PlantaDoAeroporto p) {
@@ -99,6 +116,14 @@ class PreviaDoAeroportoTest {
 				if (cr != null && cr[0] > 0) {
 					cor = 0x151210;
 				}
+				// o acidente (M4A2e1): a fuligem, o sulco e a terra jogada; a beira do corredor
+				PlantaDoAeroporto.Marca mk = p.marca(x, z);
+				if (mk != null) {
+					cor = mk.sulco() < 0 ? 0x4A3020 : mk.sulco() > 0 ? 0xA88A5C : mk.fuligem() ? 0x26201E : mk.riscado() ? 0x707070 : cor;
+				}
+				if (p.noCorredor(x, z) && (!p.noCorredor(x + 1, z) || !p.noCorredor(x, z + 1) || !p.noCorredor(x - 1, z) || !p.noCorredor(x, z - 1))) {
+					cor = 0xE040E0;
+				}
 				img.setRGB(x - c[0], z - c[1], cor);
 			}
 		}
@@ -135,6 +160,21 @@ class PreviaDoAeroportoTest {
 		}
 		for (Cratera k : p.crateras()) {
 			ponto(img, c, (int) Math.floor(k.x()), (int) Math.floor(k.z()), 0xFF3030);
+		}
+		// os lugares de avião: a aviação geral (M4A2e1) em ciano, o centro do fogo do acidente em laranja
+		for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
+			int cor = l.onde() == PlantaDoAeroporto.Onde.AVIACAO_GERAL ? 0x30E0E0 : 0xFFFFFF;
+			for (int a = -1; a <= 1; a++) {
+				for (int b = -1; b <= 1; b++) {
+					ponto(img, c, (int) Math.floor(l.x()) + a, (int) Math.floor(l.z()) + b, cor);
+				}
+			}
+		}
+		for (PlantaDoAeroporto.Acidente a : p.acidentes()) {
+			for (int i = -2; i <= 2; i++) {
+				ponto(img, c, (int) Math.floor(a.fogoX()) + i, (int) Math.floor(a.fogoZ()), 0xFF8000);
+				ponto(img, c, (int) Math.floor(a.fogoX()), (int) Math.floor(a.fogoZ()) + i, 0xFF8000);
+			}
 		}
 		return img;
 	}

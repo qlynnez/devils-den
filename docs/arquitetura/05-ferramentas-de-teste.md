@@ -372,7 +372,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     (o primeiro da fila de bagagem), trator e carreta; antes, equipamento eram os blocos de 1 m da carreta e da escada; desde
     as juntas em toda parte (07/10/2026), os postes: mastro (os mastros de luz do pátio), mastro_inteiro (a coroa com as
     luminárias penduradas), mastro_toco, mastro_caido (no chão, com a luminária caída na ponta), biruta_caida,
-    aproximacao_quebrada e cerca_toco (o poste partido da cerca, no trecho só com os tocos). VISTA,
+    aproximacao_quebrada e cerca_toco (o poste partido da cerca, no trecho só com os tocos); desde o M4A2e1 (08/10/2026),
+    acidente (o meio do caminho do acidente de avião: diz o tipo, o porte, o caminho, o corredor e o fogo) e aviacao_geral (o
+    lugar na frente de cada hangarzinho). VISTA,
     pela pista: ao_longo (de trás, ao longo dela), contra, lado (do lado da cidade), outro_lado, diagonal e cima. Diz a classe,
     o centro, H, o comprimento da pista e os números;
   - `/dd aeroporto contar RAIO NOME`: os aeroportos a até RAIO blocos (até 16.000), pela conta (sem gerar terreno), em
@@ -382,7 +384,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     tinta, o rachado e o buraco), os lugares de avião, os motivos dos candidatos recusados no jogo todo e o custo (as
     medidas do chão antes e depois, e o tempo). Rodado logo depois de criar o mundo perto de uma metrópole com aeroporto,
     mede a primeira visita. Desde o ajuste do M4A1, também os veículos do pátio de cada aeroporto e o total
-    (`veiculos_do_patio`: por tipo, por cena, de rodas e tombados).
+    (`veiculos_do_patio`: por tipo, por cena, de rodas e tombados); desde o M4A2e1, o acidente de cada aeroporto (`acidente`: o
+    tipo, o porte, o toque, o comprimento, a meia largura, o raio do fogo e a cratera), o total por tipo (`acidentes`), os lugares
+    de avião por tipo (`lugares_de_aviao_por_tipo`) e a fuligem na superfície.
 - Os comandos da rotatória do centro da metrópole (desde 07/10/2026, em IrNaRotatoria; ver [[08-cidades-e-estradas]]):
   - `/dd metropole ir TIPO INDICE VISTA DIST ALT`: voa até o INDICE-ésimo lugar mais perto do TIPO (nas metrópoles a até
     9.000 blocos e, se não acha, a até 20.000; faz as plantas que faltam) e põe a câmera a DIST blocos dele, ALT acima do

@@ -1,7 +1,7 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
 atualizado: 08/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest)
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest); os aviões, a planta (M4A2e1, 08/10/2026: o acidente de avião, planejarAcidente, acidentes, o corredor, a marca, o chão aplainado fora da cerca, o rombo, as luzes do caminho, o chão dos destroços chaoDoDestroco e firmeParaDestroco, a aviação geral, paradaDoNariz; o bloco chao_queimado; os canais 1358 a 1365; o sulco e o chão queimado do ChaoDoAeroporto; o acidente e a aviação geral no IrNoAeroporto; o teste AcidenteDoAeroportoTest)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -41,7 +41,11 @@ Num aeroporto:
   embarque**, o **trator de bagagem** e as **carretas de bagagem** em fila (a seção "Os veículos do pátio");
 - o **estrago**: a fileira de crateras do bombardeio na pista, as crateras avulsas e a grande, o pavimento rachado, a tinta
   apagada, os buracos, as dunas de areia atravessando a pista, o hangar desabado, a torre partida, a cabine estourada, o
-  terminal bombardeado e queimado, as pontes de embarque caídas.
+  terminal bombardeado e queimado, as pontes de embarque caídas;
+- desde o M4A2e1 (08/10/2026), o lugar do **acidente de avião** (em 30% dos regionais e 40% dos internacionais: o sulco na terra,
+  o risco e a fuligem na pista, o chão queimado, o rombo na cerca, as luzes do caminho quebradas ou caídas, o corredor aplainado
+  além da cerca) e os lugares da **aviação geral** na frente dos hangarzinhos; os aviões em si são da parte e2, no mod Carros
+  ([[13-os-avioes]]).
 
 ## A porta: a pergunta e onde está a resposta
 
@@ -52,6 +56,7 @@ Num aeroporto:
 | as medidas da pista, da taxiway, do pátio, do terminal | `Aeroportos.Medidas` |
 | o que vai no topo de cada coluna? (a pista, a pintura, o número, o estrago) | a `superficie(...)` da PlantaDoAeroporto |
 | onde ficam os prédios, as ruas, as crateras, a mobília? | `PlantaDoAeroporto` |
+| onde foi o acidente de avião? o que ele fez no chão? onde fica a aviação geral? | a seção "O acidente de avião e a aviação geral" (M4A2e1) |
 | como são o terminal, o hangar, a torre, os tanques? | `PrediosDoAeroporto` |
 | quem escreve no mundo, e em que ordem? | `ChaoDoAeroporto` (o chão e a mobília) e a `Construcao` (os prédios), no `Estrada.place` |
 | quem guarda as plantas, e o que o resto pergunta por retângulo? | `AeroportosDoMundo` (o campo aeroportos do `Rodovias`) |
@@ -333,13 +338,89 @@ com os tipos escada, escada_na_porta, fila, trator e carreta ([[05-ferramentas-d
 
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um
-fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 só lê a lista.
+fora da pista e, desde o M4A2e1, um na frente de cada hangarzinho (a aviação geral, abaixo); o rumo na convenção do
+`Carro.rumo` (0 sul, 90 oeste). O M4A2 só lê a lista. O lugar da pista, o da taxiway e o de fora da pista que encostam no
+corredor do acidente (a meia largura dele mais a metade do vão do lugar, ao menos 20) saem da lista; os sorteios ficam.
 
 Desde o M4A2a (08/10/2026), os pontos de integração dos aviões (o plano do M4A2, 6.4; os aviões em [[13-os-avioes]]): o
-`Onde.AVIACAO_GERAL` no fim do enum (o lugar na frente do hangarzinho: quem o põe na lista é a parte e1), o registro `Acidente`
-(o tipo, o primeiro toque, a direção, o comprimento, a meia largura do corredor, o fogo, o porte e a cratera) com o
-`TipoDeAcidente` (a saída pelo fim da pista, a queda antes dela, o acidente na pista) e o `acidentes()`, vazio até a parte e1
-planejar. Nenhum avião no aeroporto ainda: o pátio e o PlantaDoAeroportoTest não mudaram.
+`Onde.AVIACAO_GERAL` no fim do enum, o registro `Acidente` (o tipo, o primeiro toque, a direção, o comprimento, a meia
+largura do corredor, o fogo, o porte e a cratera) com o `TipoDeAcidente` (a saída pelo fim da pista, a queda antes dela, o
+acidente na pista) e o `acidentes()`. Desde o M4A2e1 (08/10/2026), a planta os preenche (a seção seguinte). Nenhum avião no
+aeroporto ainda: quem os põe é a parte e2, no mod Carros.
+
+**Onde para o nariz** do avião da posição (`paradaDoNariz`, a crítica do M4A2, 21): a conta passou para a planta, para o avião
+(o mod Carros) nunca ler o NoAeroporto. É a mesma conta do `NoAeroporto.nariz`: a distância, ao longo do rumo do lugar, do meio
+dele até o nariz, na barra de parada (`BARRA_DE_PARADA`, 12 antes do terminal: a mesma constante da pintura) ou, onde o lote do
+terminal (a faixa das pontes de embarque) avança sobre o pátio a até 4 da posição, 4 blocos antes dele (a posição remota, a da
+escada); NaN nos outros lugares. A integração troca o `NoAeroporto.nariz` por ela (esta parte não mexe no mod Carros).
+
+### O acidente de avião e a aviação geral (M4A2e1, 08/10/2026; o plano do M4A2, 5 e 8.3, com a crítica, 6, 7, 8, 14 e 21)
+O pedido do dono do M4A2 (o texto fiel em [[../design/01-capitulo-1-ambientacao]]): os aviões com a "literal destruição deles,
+onde as partes ficarão espalhadas pelo ambiente". Esta parte é só a planta: ela diz onde foi o acidente e prepara o chão; quem
+põe o avião e os destroços é a parte e2 ([[13-os-avioes]]). ⚑ Os números são proposta do agente.
+
+**O acidente** (`planejarAcidente`, entre as crateras e a mobília; nenhum ou um por aeroporto):
+
+| o quê | regra |
+|---|---|
+| quem tem | 30% dos regionais e 40% dos internacionais |
+| o tipo | a saída pelo fim da pista 35%, a queda antes da pista 25%, o acidente na pista 40% (numa ponta sorteada) |
+| o porte (o id da família no mod Carros) | regional: teco_teco 15% (a crítica, 10), turboelice_regional 34%, jato_regional 25%, jato_medio 26%; internacional: jato_medio e jato_largo, meio a meio |
+| a meia largura do corredor | a maior das metades da envergadura e do comprimento, mais 2: 8, 16, 20, 24 e 36 |
+| a saída pelo fim da pista | o avião deixa a pista de 40 a 120 antes da ponta (até 8 graus torto), passa a área de parada e a terra, rompe a cerca e o meio dele para de 0 a 45 − a meia largura além dela; o sulco na terra do caminho todo, o risco e a fuligem do freio no pavimento |
+| a queda antes da pista | o primeiro toque fica de 0 a 45 − a meia largura além da cerca (a crítica, 7: o corredor, com a borda, nunca passa de 60 dela; o toque mais longe, como o estudo pedia, fica para a parte f, se o dono quiser), e o caminho corre para a pista pela cerca rompida (até 6 graus torto): 30 a 70 blocos no teco-teco, 100 a 300 nos outros (pelo porte); o sulco só no começo (20 a 45% do caminho) |
+| o acidente na pista | o caminho do porte ao longo dela (até 30 graus torto), e o destroço principal e o fim saem da pista para a terra, do lado da taxiway (nunca nela) ou do lado de fora (nunca na cerca do fundo); o destroço principal e as colunas a 3 dele, em cruz, fora de todo pavimento (as saídas da pista também); se nenhum lado serve, o caminho fica reto, com o destroço principal na pista (nenhum dos 59 sintéticos; 1 dos 2 do mundo 11, o jato largo que começa numa cratera); em metade dos aeroportos com a fileira de crateras, começa numa delas (`cratera` no registro) |
+| o caminho e o destroço principal | o `comprimento` é o campo de destroços inteiro, do primeiro toque ao fim (o t de 0 a 1 do estudo da destruição, 5.2); o **destroço principal** fica no centro do fogo, com fogo ou sem (o tonel da asa vai nele, e o nariz mais à frente): o fim do caminho na saída, de 75 a 95% dele na queda e na pista. Uma definição só desde a revisão de 08/10/2026 (antes, o registro dizia também que o caminho parava no meio do destroço principal) |
+| o fogo | a saída 15%, a queda 60%, na pista 35%; o centro no destroço principal (sem fogo, o centro marca o mesmo lugar), o raio de meia a uma meia largura, entre 5 e 25 |
+
+Todos os sorteios saem antes de conferir o lugar (a sequência não muda se algo não couber). O corredor confere (`serve`):
+o núcleo fica de vFundo + 1 até antes do acostamento da taxiway paralela, fora dos lotes e das ruas; fora da cerca, só além das
+pontas, a no máximo 60 dela (`ALEM_DA_CERCA`, com a borda), a 16 ou mais das rodovias, do acesso, dos trilhos, das reservas da
+ferrovia e dos povoados (como as luzes de aproximação), e com o chão cru na ponta de fora a até 10 de H (até 3 medidas do chão
+cru por tentativa que sai da cerca, que entram no custo da planta: a saída e a queda conferem até duas assim, de 0 a 6 medidas
+no todo). Se não serve, o caminho fica reto; depois, dentro da cerca (o avião para antes dela, ou o toque fica dentro); depois,
+nenhum acidente. Nos 400 sítios sintéticos, nenhum ficou sem lugar.
+
+**O que o acidente faz no aeroporto** (a planta, na conta; o mundo, pelo ChaoDoAeroporto):
+- **O corredor** (`noCorredor`): o caminho alargado da meia largura, a ponta redonda incluída; tudo do avião cabe nele.
+- **Fora da cerca, o chão aplainado** (`alvo`, `noChao`): no núcleo do corredor, além da ponta da cerca, o chão fica em H (o
+  aterro ou o corte, as árvores derrubadas, o que o gerador cavou tapado); na borda dele (`BORDA_DO_CORREDOR`, 12), a volta ao
+  chão de antes (smoothstep); tudo a no máximo 60 da cerca. A terraplenagem do terminal de carga pula essas colunas (o
+  `noChao`).
+- **O rombo na cerca:** onde o núcleo do corredor cruza a linha da cerca de uma ponta (a `travessia`, guardada na planta), mais
+  2 a 6 blocos de cada lado, ao longo dela, nenhum poste nem painel. O caminho que para antes da cerca, ou o toque dentro dela
+  (o chão alto além da ponta), não abre rombo (a revisão de 08/10/2026: antes, a meia largura mais o rasgo bastava, e o avião
+  que parava 2 antes da cerca a rompia mesmo assim).
+- **As luzes do caminho** (na `mobilia`, depois dos sorteios de sempre): a luz de borda some (40%) ou quebra; a de aproximação
+  some (35%), quebra (35%) ou cai (30%, só dentro da cerca: o toco no pé e o cano no chão, pelas mesmas peças da biruta caída,
+  `pecas` e `deitar`); a biruta no caminho cai.
+- **A marca** (`marca`; `Marca`): só no núcleo do corredor. O **sulco** na terra (o fundo de 1 ou 2, de 3 a 9 de largura pelo
+  porte, mais fino no primeiro toque e no fim, a beira irregular, e a terra jogada dos lados em 70% das colunas da beira; nunca
+  na cratera); o **risco** no pavimento (o rachado forçado, a tinta apagada) e a **fuligem** do arrasto, mais no começo; o
+  **chão queimado** no círculo do fogo (a beira de 0,7 a 1,25 do raio, pelo ruído). Na superfície, a fuligem é o `fuligem` da
+  `Superficie` (sem tinta nem buraco): o `concreto_queimado` no pavimento e o `chao_queimado` na terra. A coluna do sulco não é
+  firme em H (`firmeEmH`): o mastro, a biruta caída e os veículos do pátio fogem dela. A duna não cobre o sulco.
+- **O chão dos destroços** (a crítica, 2 e 6): `chaoDoDestroco` dá o topo do chão de cada coluna pela conta, {o mais baixo, o mais
+  alto} nas duas hipóteses de bioma (a planta não sabe o bioma: no deserto, o buraco do asfalto é de areia e o monte da duna é
+  de areia; fora dele, o buraco é ar e o monte é de pedregulho, um arbusto ou nada): H, o fundo do miolo da cratera, o sulco, o
+  buraco (H − 1), o monte da duna, a laje e o pedaço arremessado da cratera (o alto a H + 1); fora da cerca, só o núcleo do
+  corredor (H, com o sulco), e null no resto. `firmeParaDestroco`: a conta sabe o topo, ele é o mesmo nas duas hipóteses e não é
+  a linha da cerca. A parte e2 põe o apoio e a peça só no firme, ou "meio enterrada" no mais alto.
+- **O fogo do acidente é da planta** (a crítica, 8): a fuligem e o chão queimado dele saem daqui. O fogo das cenas do mod Carros
+  (o avião da posição, o de fora da pista, o esmagado no hangar) é decidido lá, e o mod Carros queima o chão das cenas dele com os
+  mesmos blocos (`BlocosDoAeroporto.CHAO_QUEIMADO` e `CONCRETO_QUEIMADO`), no gancho dele e só nas colunas do chunk.
+
+**A aviação geral** (`Onde.AVIACAO_GERAL`): um lugar na frente de cada hangarzinho (o regional, em 40% deles, tem de 4 a 8; por
+dentro, só 10 x 10: o teco-teco não cabe), no pátio dele, entre a taxiway e a fachada: o ponto mais perto do meio do pátio com as
+5 x 5 colunas em volta em chão firme e livre (`chaoLivre`: fora das crateras, dos buracos, das dunas e da mobília; sem nenhum, o
+hangarzinho fica sem o lugar), o nariz para o hangarzinho ou para a taxiway (meio a meio), até 12 graus torto. O tamanho (12, a
+largura do pátio) é só uma dica: quem põe o avião confere o chão dele. Fica no fim da lista (o NoAeroporto só lê a POSICAO).
+
+**As fotos:** `/dd aeroporto ir acidente` (o meio do caminho: dali se vê o corredor inteiro; diz o tipo, o porte, o caminho, o
+corredor e o fogo) e `/dd aeroporto ir aviacao_geral`; o `/dd aeroporto contar` diz o acidente de cada aeroporto e os lugares de
+avião por tipo ([[05-ferramentas-de-teste]]); o roteiro proposto, `mods/dev/roteiros/m4a2e1-planta.txt` (num mundo novo: nada
+foi visto no jogo nesta parte). Sem o jogo, o PreviaDoAeroportoTest desenha um aeroporto de cada tipo de acidente (a beira do
+corredor, o sulco, a fuligem, o centro do fogo, os lugares da aviação geral).
 
 ### Os blocos (BlocosDoAeroporto)
 | id | o que é | estados | solta |
@@ -348,22 +429,28 @@ planejar. Nenhum avião no aeroporto ainda: o pátio e o PlantaDoAeroportoTest n
 | `pintura_branca`, `pintura_amarela` | o bloco inteiro pintado (o topo; os lados de placa) | — | a placa |
 | `faixa_amarela` | a placa com a faixa fina do eixo da taxiway | axis (x, z) | a placa |
 | `concreto_queimado` | o concreto preto de fuligem | — | ele mesmo |
+| `chao_queimado` | a terra torrada onde o avião pegou fogo (M4A2e1): o marrom quase preto, a cinza e o carvão; de pá | — | ele mesmo |
 | `luz_de_pista` | a luz de borda (e a de aproximação, no mastro), apagada | estado (inteira, quebrada) | ela mesma |
 | `biruta` | o pino, o aro e a manga listrada (20 px, ~1,25 bloco: sai 1 bloco inteiro do dela, o máximo do modelo), sem colisão | facing × estado (inteira, rasgada, sem_pano) | ela mesma |
 
 - As texturas, sementes 9901 a 9915 ("o aeroporto" do `lab/gera_texturas.py`; as 9916 a 9920 eram dos equipamentos de 1 m e
-  ficam sem uso): a placa e as três juntas, as duas pinturas, a
-  faixa amarela, o concreto queimado, o corpo e as duas lentes da luz, os panos da biruta (o laranja, o branco e os dois
-  rasgados, com os furos). Nenhuma letra: os números são desenhados bloco a bloco pela planta. A biruta e a luz são
+  ficam sem uso; a 9921, desde o M4A2e1, é o chão queimado): a placa e as três juntas, as duas pinturas, a
+  faixa amarela, o concreto queimado, o chão queimado, o corpo e as duas lentes da luz, os panos da biruta (o laranja, o branco
+  e os dois rasgados, com os furos). Nenhuma letra: os números são desenhados bloco a bloco pela planta. A biruta e a luz são
   recortadas (cutout).
 - Os JSON saem do `python lab/gera_aeroporto.py` (com a conferência no fim).
-- Os ids em português, sem acento ([[ids-em-portugues]]); os nomes nas duas línguas e a tag da picareta.
+- Os ids em português, sem acento ([[ids-em-portugues]]); os nomes nas duas línguas e a tag da picareta (o chão queimado, a da
+  pá).
 
 ### Os sorteios
 Toda decisão do aeroporto usa a semente da metrópole com o sal próprio (`Aeroportos.semente(...)`, nunca a semente crua do
-povoado), nos canais 1300 a 1357 (desde as juntas em toda parte, 07/10/2026: a coroa do mastro, C_COROA, e as lascas dos
-tocos, C_LASCAS); os ruídos de coluna (o dado nas coordenadas, sem sal), 1340 a 1347. A tabela
-`Aeroportos.CANAIS` e o teste conferem os pares (sal, canal) e que nenhum canal é da ferrovia.
+povoado), nos canais 1300 a 1365 (desde as juntas em toda parte, 07/10/2026: a coroa do mastro, C_COROA, e as lascas dos
+tocos, C_LASCAS; desde o M4A2e1, 08/10/2026: o acidente, C_ACIDENTE, o toque, C_TOQUE, o caminho, C_CAMINHO, o fogo, C_FOGO, as
+luzes do caminho, C_LUZES_DO_ACIDENTE, e a aviação geral, C_AVIACAO_GERAL, de 1358 a 1363); os ruídos de coluna (o dado nas
+coordenadas, sem sal), 1340 a 1347, e o sulco e a fuligem do acidente, R_SULCO e R_FULIGEM (1364 e 1365). A tabela
+`Aeroportos.CANAIS` e o teste conferem os pares (sal, canal) e que nenhum canal é da ferrovia. Os sorteios de antes não mudam
+com o acidente: só o estado das luzes do caminho e a cerca do rombo (o AcidenteDoAeroportoTest compara com a mesma planta sem
+ele).
 
 ## Medido
 
@@ -382,13 +469,13 @@ tocos, C_LASCAS); os ruídos de coluna (o dado nas coordenadas, sem sal), 1340 a
 ### Na conta (PlantaDoAeroportoTest e PrediosDoAeroportoTest, 07/10/2026; o chão é de mentira, ondulado)
 | o quê | medida |
 |---|---|
-| 14 aeroportos do mundo 11 | 6 a 15 prédios, 1 a 9 crateras e 54 a 101 objetos cada (59 a 112 antes do ajuste do M4A1, com a carreta e a escada de 1 bloco); 121 lotes, nenhum fora da cerca, colado em outro, na rua, na pista ou na taxiway |
+| 14 aeroportos do mundo 11 | 6 a 15 prédios, 1 a 9 crateras e 49 a 101 objetos cada (59 a 112 antes do ajuste do M4A1, com a carreta e a escada de 1 bloco; 54 a 101 antes do acidente de avião do M4A2e1: o de 49 é o regional com a saída de pista, as luzes do caminho sumidas); 121 lotes, nenhum fora da cerca, colado em outro, na rua, na pista ou na taxiway; 3 com o acidente de avião (08/10/2026) |
 | os números | as duas pontas diferem 18 e se leem do pouso (o teste relê os dígitos no mundo pelo lado do piloto) em todos; o piano com 8 faixas (regional) e 12 (internacional) |
 | o acesso | chega na porta em H exato; nos 14, a rua do encontro na cidade ficou presa na altura dele, nenhuma já presa por uma rodovia da rede; o perfil é o mesmo pedido em outra ordem (outra instância, a planta da metrópole antes) |
 | o acesso pedido primeiro pelo Rodovias | numa instância nova, o `trechosPerto` do chunk da porta antes de tudo: o asfalto na porta em H nos 4 primeiros aeroportos; o controle (o perfil do acesso do sítio pedido antes da planta) sai fora de H nos 4 |
 | 8 threads na metrópole com aeroporto | a planta, a sinalização, a lista de rodovias, a planta do aeroporto e os trechos da porta e do centro, cada thread numa ordem: sem "Recursive update" nem trava, a mesma planta em todas, a porta em H, 0,5 s |
 | o caído | 33 em 14 aeroportos (os mastros e as birutas): 25 deitados inteiros, 8 cortados pela conta, 416 colunas deitadas, todas firmes e livres pela conta e nenhuma em cima de outro objeto |
-| a ordem dos chunks | 385 e 396 chunks embaralhados, numa instância nova: 98.560 e 101.376 colunas iguais (a superfície, a cerca, o alvo, a duna, a cratera, os objetos) |
+| a ordem dos chunks | 385 e 396 chunks embaralhados, numa instância nova: 98.560 e 101.376 colunas iguais (a superfície, a cerca, o alvo, a duna, a cratera, os objetos; desde o M4A2e1, também a marca do acidente, o chão do aeroporto e o dos destroços, o acidente e os lugares de avião) |
 | 400 aeroportos sintéticos | a fileira de crateras em 66% (a chance: 70%), a grande em 18% (20%), 4,8 crateras por aeroporto; 296 de 930 hangares grandes desabados (32%; 30%), 42 de 350 torres partidas (12%; 12%); dunas em 30% das faixas fora do deserto e 65% no deserto (a faixa vizinha também conta) |
 | os prédios (240 sorteados, com e sem explosão) | nenhuma peça solta (o pátio debaixo das células vazias segura o entulho da ponte caída); a escada da torre chega na cabine em 80 de 80; 100 terminais, hangares e torres do mesmo tamanho: 100 desenhos diferentes de cada (os tanques, 99); 60 terminais internacionais: 43 com uma ponte de pé, 25 com partes queimadas |
 
@@ -417,10 +504,44 @@ inteiros.
 | as malas (6.000 sorteios) | 25% das carretas; as sete combinações dos três montes (de 203 a 246 cada); duas seguidas com malas, a mesma arrumação em 15% |
 | a ordem dos chunks | outro mundo, o pátio pedido chunk a chunk numa ordem embaralhada: os mesmos veículos |
 
+### Na conta (AcidenteDoAeroportoTest, 08/10/2026: o acidente de avião e a aviação geral, M4A2e1)
+Os 400 sítios sintéticos do PlantaDoAeroportoTest (num mundo vazio, o chão plano; Random(23)) e os 14 aeroportos do mundo 11
+(com as rodovias e a ferrovia). As tolerâncias das proporções são de 3 desvios padrão (a crítica do M4A2, 14: com ~200 sítios por
+classe, ±3 pontos reprovaria ao mudar qualquer sorteio).
+
+| o quê | medida |
+|---|---|
+| quem tem | regional 61 de 205 (29,8%; a chance, 30%), internacional 90 de 195 (46,2%; 40%, a 1,8 desvio padrão); nenhum acidente sorteado sem lugar |
+| os tipos | a saída 50, a queda 42, na pista 59 (33, 28 e 39%; o plano, 35, 25 e 40) |
+| o fogo | a saída 7 de 50, a queda 27 de 42, na pista 19 de 59 |
+| os portes | regional: teco-teco 11, turbo-hélice 23, jato regional 15, jato médio 12; internacional: jato largo 47, jato médio 43 |
+| na pista, com a fileira de crateras | 26 de 47 começam numa cratera |
+| o caminho | 184 blocos em média |
+| o corredor | nenhuma coluna do núcleo em lote, rua, taxiway ou cerca do fundo; saem da cerca as 50 saídas e as 42 quedas (e 1 saída do mundo 11), nenhum na pista; a mais longe a 55,5 da cerca (o teto, 60); com o natural a 8 de H, degrau de no máximo 2 na borda; do lado da cerca, o chão é a mistura de sempre |
+| o destroço principal (o centro do fogo; desde a revisão de 08/10/2026) | no caminho em todos: o fim na saída, de 75 a 95% dele na queda e na pista; na pista, 60 de 61 na terra, fora de todo pavimento (com o código de antes, a revisão mediu 69 de 425 no pavimento, em 3.000 sítios sintéticos), e 1 no caminho reto, na pista (o jato largo do mundo 11 que começa numa cratera) |
+| o que o acidente muda (contra a mesma planta sem ele) | no caminho, 497 luzes de borda quebradas e 329 sumidas; de aproximação, 52 quebradas, 26 caídas e 40 sumidas; 12 birutas caídas; 4.284 colunas de cerca a menos (o rombo, em todas as 92 que atravessam a cerca, a até o rasgo da travessia); 30 lugares da pista e 7 de fora da pista tirados; fora do corredor, nada mais muda (os prédios, as crateras, a mobília, a superfície, a cerca, os lugares) |
+| sem atravessar a cerca (o chão cru 26 acima de H além das pontas; desde a revisão de 08/10/2026) | 60 saídas e quedas, todas do lado de dentro (a ponta de fora reprova), nenhum rombo novo e a cerca igual; a regra de antes (a meia largura mais o rasgo) abriria o rombo em 43 delas |
+| a marca (as colunas, nos 151 acidentes e os 3 do mundo 11) | 81.852 de risco e 72.730 de fuligem no pavimento, 26.018 de chão queimado na terra; o sulco: 27.414 de fundo 1, 24.135 de fundo 2 e 19.677 de terra jogada (o acidente na pista mais na terra desde a revisão) |
+| o chão dos destroços (40 sintéticos, numa grade de 3) | 1.425.121 colunas firmes; 6.773 com o monte da duna possível (nenhuma firme), 3.735 delas só na hipótese do deserto (olhar um bioma só erraria) |
+| a aviação geral | 86 de 205 regionais com hangarzinhos (42%; a chance, 40%), 529 hangarzinhos, 517 lugares (98%: os outros, sem 5 x 5 de chão livre no pátio); o nariz para o hangarzinho 259, para a taxiway 258 |
+| o nariz da posição (100 sintéticos e o mundo 11) | 200 na barra de parada, 395 remotas (4 antes da faixa das pontes de embarque) |
+| a ordem dos chunks | 211.996 colunas iguais em 6 aeroportos com o acidente, numa instância pedida em ordem e noutra chunk a chunk embaralhada (a marca, a superfície, a cerca, o alvo, o chão do aeroporto, o dos destroços); a prova, o mesmo sítio com outra semente: 5.207 colunas diferentes |
+| o custo (o menor de 3 rodadas, média de 40 plantas) | a planta com o acidente de 0,3 a 1,2 ms, sem ele de 0,06 a 0,2 ms (o acidente, ~1 ms a mais; o teto do teste, 3 ms); antes da revisão de 08/10/2026, de 3 a 7 ms e de 0,8 a 1,8 ms: o `pertoDeRua` media a curva inteira de cada rua em cada ponto do corredor (agora pula a rua cuja caixa não pega a coluna: a mesma resposta). Mais de 0 a 6 medidas do chão cru (até 3 por tentativa que sai da cerca; ~2 ms cada no jogo) |
+| o mundo 11 | 3 de 14 aeroportos com o acidente: na pista (jato largo, a partir da cratera), na pista (jato médio, com fogo) e a saída (jato regional) |
+
+Os testes falham de verdade (provado em 08/10/2026): sem o estado forçado das luzes, "a luz de borda inteira no caminho"; sem o
+rombo, "a cerca no caminho do acidente"; sem o sulco no `firmeEmH`, "o sulco firme em H"; e na primeira rodada, a borda do
+corredor que saía pelo lado da cerca do fundo e a aviação geral que pedia o pátio inteiro livre (só 48% dos hangarzinhos com o
+lugar). Na revisão (08/10/2026), com o código de antes: com o v do fim só na faixa (sem olhar o destroço principal), "o destroço
+principal no pavimento (ASFALTO)"; com o rombo de antes, "um rombo sem o corredor atravessar a cerca"; com o `pertoDeRua` de antes,
+"o acidente custa demais: 5,0 ms a mais por planta". Cada teste tem também a prova dele, no código (a contagem contra a chance 15
+pontos acima, uma coluna de lote, uma luz inteira, o lugar 15 blocos para a taxiway, o primeiro toque visto no pavimento, a regra
+de antes do rombo, outra semente na ordem dos chunks), menos o do custo, provado só à mão (acima).
+
 ### O custo da primeira visita (na conta, contando as medidas do chão cru; ~2,1 ms cada no jogo)
 | o quê | medida |
 |---|---|
-| H do internacional | 119 a 133 medidas (**~0,25 a 0,28 s**) e ~2 ms de conta |
+| H do internacional | 119 a 133 medidas (**~0,25 a 0,28 s**) e ~1 ms de conta (~2 ms antes da revisão do M4A2e1, 08/10/2026: o `pertoDeRua`) |
 | H do regional | 65 a 70 medidas (**~0,14 a 0,15 s**) |
 | o perfil do acesso (o greide) | 52 a 86 medidas (**~0,11 a 0,18 s**) |
 | a primeira visita a uma metrópole com aeroporto | +0,25 a 0,46 s sobre os 5,4 s da planta dela (o acesso entra na planta, e a planta do aeroporto vem junto), mais o sítio (a malha ferroviária perto, que a ferrovia já calcularia) |
@@ -504,6 +625,27 @@ E as diferenças do desenho, do implementador:
 - **Um posto de gasolina no acesso:** o `PlantaDaRodovia` deixou de olhar a ponta CRUZAMENTO.
 - **A biruta ou a luz roxas e pretas:** o modelo cita uma textura que não existe (o
   `lab/gera_aeroporto.py` reprova na conferência).
+- **O acidente de avião (M4A2e1): uma luz inteira, um poste da cerca ou a biruta de pé no caminho:** a mobília ou a cerca deixou
+  de ler o corredor (`noCorredor`); o `soAsLuzesEACercaDoCaminhoMudam` pega (provado em 08/10/2026: sem o estado forçado, "a luz de
+  borda inteira no caminho"; sem o rombo, "a cerca no caminho do acidente").
+- **Um destroço voando ou enterrado no sulco, ou o mastro de pé num buraco do sulco:** o `firmeEmH` ou o `chaoDoDestroco`
+  deixou de ver o sulco, ou o ChaoDoAeroporto passou a escrever outra coisa que a conta (a terra jogada, o fundo); o
+  `oSulcoAFuligemEOChaoDosDestrocos` pega a conta (provado: sem o sulco no `firmeEmH`, "o sulco firme em H"); o mundo, só a foto.
+- **Um degrau, um paredão ou um corte além da cerca, ou o corredor do lado dela:** o `alvo` do corredor (o núcleo em H, a borda)
+  ou o `noChao` mudou; o `oCorredorFicaForaDosLotesEDasRuasEAte60DaCerca` pega (pegou em 08/10/2026 a borda que saía pelo lado
+  da cerca do fundo no acidente na pista).
+- **Um acidente que sai da cerca perto de uma rodovia, de um trilho ou de uma reserva:** o `serve` deixou de olhar o que fica
+  fora (`pertoDoQueFicaFora`); só os mundos com a ferrovia mostram (os 14 do mundo 11 no AcidenteDoAeroportoTest).
+- **Um rombo na cerca de uma ponta sem o avião ter passado por ela:** o rombo deixou de sair da `travessia` (o núcleo do corredor
+  na linha da cerca); o `semAtravessarACercaNenhumRombo` pega (provado em 08/10/2026: com a regra de antes, "um rombo sem o
+  corredor atravessar a cerca").
+- **O avião do acidente na pista parado em cima da pista ou de uma saída dela:** o v do fim deixou de pôr o destroço principal (o
+  centro do fogo) na faixa de terra, ou o `naTerra` deixou de olhar a superfície; o `oDestrocoPrincipalNaPistaFicaNaTerra` pega
+  (provado em 08/10/2026: "o destroço principal no pavimento (ASFALTO)"). O caminho reto (nenhum lado serve) fica na pista de
+  propósito, e é raro.
+- **A primeira visita ao aeroporto mais lenta de repente:** a conta da planta voltou a medir a curva inteira de uma rua (ou do
+  acesso) em cada ponto; o `oAcidenteCustaPouco` pega o acidente (provado em 08/10/2026: com o `pertoDeRua` de antes, "o acidente
+  custa demais").
 
 ## O que conferir antes de mexer
 
@@ -528,9 +670,16 @@ E as diferenças do desenho, do implementador:
 - **As texturas e os JSON:** a seção "o aeroporto" do `lab/gera_texturas.py` (sementes 9901 a 9915) e o
   `lab/gera_aeroporto.py`; a junta X da textura é a linha 0 (a borda norte do topo) e a Z a coluna 0 (a oeste): a
   `superficie(...)` da PlantaDoAeroporto traduz as juntas da planta para esses eixos.
-- **Para o M4A2:** os lugares de avião (`lugaresDeAviao()`), a taxa (`RAIO_MINIMO`) e a plataforma da escada
+- **Para o M4A2:** os lugares de avião (`lugaresDeAviao()`), o acidente (`acidentes()`), o nariz da posição (`paradaDoNariz`), o
+  chão dos destroços (`chaoDoDestroco`, `firmeParaDestroco`), a taxa (`RAIO_MINIMO`) e a plataforma da escada
   (`NoAeroporto.ALTURA_DA_PLATAFORMA`, `lancaPara`, `frenteDaPlataforma`); os aviões são veículos do mod dos carros, e entram na
-  posição antes das cenas do pátio (NoAeroporto).
+  posição antes das cenas do pátio (NoAeroporto). A planta nunca lê o mod Carros (o porte do acidente é só o nome da família).
+- **O acidente de avião (M4A2e1):** as chances, os portes, as meias larguras, os caminhos e os limites do corredor são as
+  constantes da PlantaDoAeroporto (proposta do agente). O que a planta conta e o que o ChaoDoAeroporto escreve andam juntos:
+  a `marca` (o sulco, a fuligem, o risco) e o `chaoDoDestroco` contam o mesmo chão que o `aplainar` faz (o fundo do sulco, a terra
+  jogada, a duna que não cobre o sulco, o buraco e o monte por bioma); mudou um, mude o outro. O sorteio novo do acidente vai num
+  canal novo (a sequência dos outros não muda), e as mudanças no resto da planta se limitam ao corredor (o
+  `soAsLuzesEACercaDoCaminhoMudam` compara com a mesma planta sem o acidente, o `de` com `comAcidente` falso, só dos testes).
 - **Os veículos do pátio** (NoAeroporto): as chances e as distâncias são as constantes do topo dela (proposta do agente); a conta
   da escada (o pivô, o comprimento, o repouso) anda junto com o `lab/veiculos/escada_de_embarque.py`, e o NoAeroportoTest confere
   pelo .bbmodel (a conta do jogo). Uma mobília nova no pátio entra no `objetoNa` (os veículos fogem dela).

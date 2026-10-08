@@ -2175,7 +2175,8 @@ def geradores_da_cancela():
 # (o bloco inteiro pintado: so' a tinta, nenhuma letra; os numeros da cabeceira sao desenhados pela planta, bloco a bloco),
 # a faixa fina do eixo da taxiway, o concreto queimado, a luz de pista e a biruta. Sementes 9901 a 9915 (as 9916 a 9920 eram
 # da carreta de bagagem, da escada de embarque e da roda de 1 bloco, que sairam no ajuste do M4A1, 07/10/2026: sao veiculos do
-# mod Carros, em escala real; as sementes ficam sem uso).
+# mod Carros, em escala real; as sementes ficam sem uso). Desde o M4A2e1 (08/10/2026), o chao queimado do acidente de aviao,
+# semente 9921.
 def _placa_base(rng):
     """A placa de concreto da pista: mais clara e mais lisa que o da ponte, o agregado fino, as manchas de chuva."""
     v = normalizar(0.45 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
@@ -2257,6 +2258,22 @@ def concreto_queimado():
     return img
 
 
+def chao_queimado():
+    """A terra onde o aviao pegou fogo (M4A2e1, 08/10/2026; semente 9921, a primeira livre depois das do aeroporto): o marrom
+    escuro torrado, quase preto, com os pontos de cinza clara, os tocos de carvao e, raros, os torroes avermelhados do barro
+    cozido. Sem mancha grande (a previa 3x3 nao pode mostrar o mesmo desenho em cada bloco: a licao do concreto queimado)."""
+    rng = np.random.default_rng(9921)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.3 * ruido(rng, 8) + 0.2 * ruido(rng, 4))
+    img = paleta(v, ["#221E1B", "#2B2622", "#342E29", "#3E3630"])
+    cinza = rng.random((N, N)) < 0.07
+    img[cinza] = paleta(normalizar(rng.random((N, N))), ["#5F5B56", "#6E6A64", "#7B7771"])[cinza]
+    carvao = rng.random((N, N)) < 0.06
+    img[carvao] = hexa("#151312")
+    barro = rng.random((N, N)) < 0.025
+    img[barro] = paleta(normalizar(rng.random((N, N))), ["#4E3022", "#5C3828"])[barro]
+    return img
+
+
 def luz_de_pista():
     """O corpo da luz de borda: a chapa pintada de amarelo gasto, o metal aparecendo e a ferrugem."""
     rng = np.random.default_rng(9909)
@@ -2310,13 +2327,14 @@ def geradores_do_aeroporto():
     return [(m, "placa_de_concreto", placa_de_concreto), (m, "placa_de_concreto_x", lambda: _junta(9902, True, False)),
             (m, "placa_de_concreto_z", lambda: _junta(9903, False, True)), (m, "placa_de_concreto_xz", lambda: _junta(9904, True, True)),
             (m, "pintura_branca", pintura_branca), (m, "pintura_amarela", pintura_amarela), (m, "faixa_amarela", faixa_amarela),
-            (m, "concreto_queimado", concreto_queimado), (m, "luz_de_pista", luz_de_pista), (m, "luz_de_pista_lente", luz_de_pista_lente),
+            (m, "concreto_queimado", concreto_queimado), (m, "chao_queimado", chao_queimado),
+            (m, "luz_de_pista", luz_de_pista), (m, "luz_de_pista_lente", luz_de_pista_lente),
             (m, "luz_de_pista_quebrada", luz_de_pista_quebrada),
             (m, "biruta_laranja", lambda: _pano(9912, BIRUTA_LARANJA, False)), (m, "biruta_branca", lambda: _pano(9913, BIRUTA_BRANCA, False)),
             (m, "biruta_laranja_rasgada", lambda: _pano(9914, BIRUTA_LARANJA, True)),
             (m, "biruta_branca_rasgada", lambda: _pano(9915, BIRUTA_BRANCA, True))]
 # ------------------------------------------------- o terminal de carga e a estacao (M4A1b)
-# Sementes 9801 a 9835 (a faixa 9801-9849 e' do M4A1b; 9901-9920 sao do aeroporto, M4A1d). O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
+# Sementes 9801 a 9835 (a faixa 9801-9849 e' do M4A1b; 9901-9921 sao do aeroporto, M4A1d e M4A2e1). O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
 # com a onda atravessada; a folha da porta com as duas barras da tranca, simetrica: as duas folhas da ponta usam a mesma; a
 # porta aberta, o escuro de dentro), o letreiro da estacao (a locomotiva de frente, sem palavra) e o relogio parado (o
 # mostrador com os tracos das horas, sem numero, e os ponteiros em quatro horas).

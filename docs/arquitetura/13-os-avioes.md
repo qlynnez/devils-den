@@ -252,9 +252,42 @@ caixa: serve só ao avião de rodas.
 
 ### O aeroporto (os pontos de integração)
 Nada de avião no aeroporto nesta parte. A `PlantaDoAeroporto` ganha o registro `Acidente` (o tipo, o primeiro toque, a direção, o
-corredor, o fogo, o porte e a cratera), o `TipoDeAcidente`, o `acidentes()` vazio (quem planeja é a parte e1) e o `Onde.AVIACAO_GERAL`
+corredor, o fogo, o porte e a cratera), o `TipoDeAcidente`, o `acidentes()` vazio (quem planeja é a parte e1: desde ela,
+preenchido, na seção seguinte) e o `Onde.AVIACAO_GERAL`
 no fim. O caminhão da escada continua o mesmo; a porta 1E do jato_medio fica a 3,4 m (54,4 px), a `NoAeroporto.ALTURA_DA_PLATAFORMA`,
 e a lança é a `NoAeroporto.lancaPara` dela.
+
+### A planta do aeroporto para os aviões (M4A2e1, 08/10/2026; mod Ruínas)
+A parte e1 é só a planta (a `PlantaDoAeroporto`, no mod Ruínas; o mod Carros não mudou): ela diz onde ficam os aviões e prepara
+o chão, e a parte e2 (no mod Carros) põe os aviões e os destroços lendo daqui. O detalhe, com as regras e as medidas, está em
+[[12-os-aeroportos]] ("O acidente de avião e a aviação geral"); o que a e2 lê:
+- **O acidente** (`acidentes()`, nenhum ou um por aeroporto: 30% dos regionais, 40% dos internacionais): o `Acidente` com o tipo
+  (a saída pelo fim da pista 35%, a queda antes dela 25%, na pista 40%), o primeiro toque e a direção (no mundo), o comprimento do
+  caminho (o **campo de destroços inteiro**, do primeiro toque ao fim: o t de 0 a 1 do estudo da destruição, 5.2), a meia largura
+  do corredor (o avião inteiro cabe no caminho alargado dela, a ponta redonda incluída: 8 a 36 pelo porte), o centro e o raio do
+  fogo (sem fogo, raio 0; o centro é, com fogo ou sem, o meio do **destroço principal: o tonel da asa vai nele**, e o nariz mais à
+  frente; na saída, o fim do caminho; na queda e na pista, de 75 a 95% dele; no acidente na pista, na terra fora de todo
+  pavimento, menos no caminho reto, raro, quando nenhum lado serve; uma definição só desde a revisão de 08/10/2026), o porte (o id da família: teco_teco, turboelice_regional, jato_regional, jato_medio ou
+  jato_largo; hoje só o jato_medio existe no mod Carros: o que pôr nos outros portes, até as partes b, c e d, é da parte e2) e a
+  cratera da fileira de onde o
+  acidente na pista começa. O corredor (`noCorredor`) fica fora dos lotes, das ruas e da taxiway, e fora da cerca só além das
+  pontas, a no máximo 60 dela (a crítica, 7: a queda com o toque mais longe fica para a parte f).
+- **O fogo do acidente é da planta** (a crítica, 8): o chão queimado do acidente (o `concreto_queimado` no pavimento, o
+  `chao_queimado` na terra) sai da `marca` e do ChaoDoAeroporto. **O mod Carros queima o chão das cenas dele** (o avião da
+  posição, o de fora da pista, o esmagado no hangar, o fogo que ele sorteia): os mesmos dois blocos (`BlocosDoAeroporto`), no
+  gancho dele, só nas colunas do chunk e só no chão que a conta conhece.
+- **O chão dos destroços** (a crítica, 2 e 6): `chaoDoDestroco(x, z)` dá {o topo mais baixo, o mais alto} da coluna nas duas
+  hipóteses de bioma (a planta não sabe o bioma: o buraco do asfalto e o monte da duna mudam com ele), com o miolo da cratera, o
+  sulco (o fundo e a terra jogada), a laje e o pedaço arremessado da cratera; fora da cerca, só o núcleo do corredor (aplainado
+  em H); null onde a conta não sabe. `firmeParaDestroco(x, z)`: os dois iguais e fora da linha da cerca. Os apoios e as peças
+  vão só no firme, ou "meio enterrados" no mais alto.
+- **A aviação geral** (`Onde.AVIACAO_GERAL`, no fim da lista): um lugar na frente de cada hangarzinho, com as 5 x 5 colunas em
+  volta do meio no chão livre, o nariz para o hangarzinho ou para a taxiway; o tamanho (12) é só uma dica.
+- **Onde para o nariz** do avião da posição (`paradaDoNariz`, a crítica, 21): a conta do `NoAeroporto.nariz` passou para a
+  planta, e o mod Carros (o Avioes) nunca lê o NoAeroporto; a integração troca o `NoAeroporto.nariz` por ela.
+- **Os lugares do caminho:** o lugar da pista, o da taxiway e o de fora da pista que encostam no corredor saem da lista.
+- Os canais novos das Ruínas: 1358 a 1365 (`Aeroportos.CANAIS`); os sorteios de antes não mudam, só as luzes e a cerca do caminho
+  (o AcidenteDoAeroportoTest compara com a mesma planta sem o acidente).
 
 ### A vitrine (VitrineDosAvioes; [[05-ferramentas-de-teste]])
 `/dd aviao vitrine jato_medio` limpa um pátio de concreto a sudeste de quem chamou e põe 8 cenas: o curto sem a ponta curva com a
@@ -450,7 +483,8 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
 - **Os sais:** o da ficha e da pintura de cada seção é `Montagem.SAL_FICHA` (0xCA77_0014): os tonéis (a variante e o giro) e a
   escolha das nacionais e das internacionais do mundo (`PinturasDeAviao.salDoMundo`: o 0xCA77_0014 com o índice da lista, 1 ou 2,
   nos 32 bits de cima; ⛑ 08/10/2026, a revisão do M4A2a: eram os sais 0x0A_C1 e 0x0A_C2, fora da faixa e desta lista). Os
-  0xCA77_0013, 0015 e 0016 e os canais 1358 a 1365 das Ruínas ficam para as partes seguintes (o plano, 6.4).
+  0xCA77_0013, 0015 e 0016 ficam para as partes seguintes (o plano, 6.4); os canais 1358 a 1365 das Ruínas são da parte e1 (a
+  planta do aeroporto, acima).
 - **A textura:** cada seção nova custa linhas; meça os PNG antes de dar por pronta (o plano, 7.1).
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

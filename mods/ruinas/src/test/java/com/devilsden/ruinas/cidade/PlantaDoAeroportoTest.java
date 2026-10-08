@@ -57,7 +57,7 @@ class PlantaDoAeroportoTest {
 	private static Mundo mundo;
 
 	/** Um mundo de teste: os povoados (com os vulcões), a ferrovia, os aeroportos, o greide de mentira e as plantas. */
-	private record Mundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Greide greide, Desgaste desgaste,
+	record Mundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Greide greide, Desgaste desgaste,
 			List<PlantaDoAeroporto> plantas, AtomicInteger medidas) {
 	}
 
@@ -534,12 +534,18 @@ class PlantaDoAeroportoTest {
 						int[] ca = a.crateraEm(x, z);
 						int[] cb = b.crateraEm(x, z);
 						assertEquals(ca == null ? null : java.util.Arrays.toString(ca), cb == null ? null : java.util.Arrays.toString(cb));
+						// o acidente de avião (M4A2e1): a marca, o chão do aeroporto e o dos destroços
+						assertEquals(a.marca(x, z), b.marca(x, z));
+						assertEquals(a.noChao(x, z), b.noChao(x, z));
+						assertEquals(java.util.Arrays.toString(a.chaoDoDestroco(x, z)), java.util.Arrays.toString(b.chaoDoDestroco(x, z)));
 						colunas++;
 					}
 				}
 			}
 			assertEquals(a.predios(), b.predios());
 			assertEquals(a.explosoes(), b.explosoes());
+			assertEquals(a.acidentes(), b.acidentes());
+			assertEquals(a.lugaresDeAviao(), b.lugaresDeAviao());
 			System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks: %d chunks embaralhados, %d colunas iguais%n", chunks.size(), colunas);
 		}
 	}
@@ -638,7 +644,9 @@ class PlantaDoAeroportoTest {
 				com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Celula alto1 = g.em(o.x(), chao + alto, o.z());
 				String nome = o.coisa().name().toLowerCase(Locale.ROOT) + "_" + o.estado();
 				medida.merge(nome, 1, Integer::sum);
-				boolean caido = o.coisa() == Coisa.MASTRO && o.estado() == 2 || o.coisa() == Coisa.BIRUTA && o.estado() == 3;
+				// a de aproximação caída: no caminho do acidente de avião (M4A2e1)
+				boolean caido = o.coisa() == Coisa.MASTRO && o.estado() == 2 || o.coisa() == Coisa.BIRUTA && o.estado() == 3
+						|| o.coisa() == Coisa.APROXIMACAO && o.estado() == 2;
 				boolean partido = o.coisa() == Coisa.MASTRO && o.estado() == 1 || o.coisa() == Coisa.APROXIMACAO && o.estado() == 1;
 				if (coroa) {
 					assertEquals(com.devilsden.ruinas.estrada.JuntasDoPoste.Forma.CRUZ, alto1.forma(), "o alto do mastro inteiro sem a coroa: " + o);

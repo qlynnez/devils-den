@@ -29,7 +29,10 @@ import net.minecraft.world.level.material.MapColor;
  * blocos de 1 m até o ajuste do M4A1 (07/10/2026: "a escada do carrinho parece ridiculamente pequena"); agora são veículos do
  * mod Carros, em escala real (NoAeroporto). Saíram do registro: nada foi publicado, e um mundo de teste antigo só perde os
  * blocos (o jogo troca o bloco que não existe mais por ar).
- * Todos pedem picareta (tag mineable/pickaxe), menos a biruta, de pano.
+ * Todos pedem picareta (tag mineable/pickaxe), menos a biruta, de pano, e o chão queimado, de pá.
+ * O CHÃO QUEIMADO (M4A2e1, 08/10/2026; o plano do M4A2, 4.3): a terra onde o avião pegou fogo (o pavimento queimado é o concreto
+ * queimado). O fogo do acidente da planta (PlantaDoAeroporto.marca) é do ChaoDoAeroporto; o das cenas do mod Carros (o avião da
+ * posição, o de fora da pista, o esmagado), do próprio mod Carros, com estes dois blocos.
  */
 public final class BlocosDoAeroporto {
 	public static final Block PLACA_DE_CONCRETO = registrar("placa_de_concreto", new PlacaDeConcreto(concreto(MapColor.COLOR_LIGHT_GRAY)));
@@ -37,6 +40,8 @@ public final class BlocosDoAeroporto {
 	public static final Block PINTURA_AMARELA = registrar("pintura_amarela", new Block(concreto(MapColor.COLOR_YELLOW)));
 	public static final Block FAIXA_AMARELA = registrar("faixa_amarela", new AsfaltoComFaixa(concreto(MapColor.COLOR_LIGHT_GRAY)));
 	public static final Block CONCRETO_QUEIMADO = registrar("concreto_queimado", new Block(concreto(MapColor.COLOR_BLACK)));
+	public static final Block CHAO_QUEIMADO = registrar("chao_queimado", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+			.strength(0.5F).sound(SoundType.GRAVEL)));
 	public static final Block LUZ_DE_PISTA = registrar("luz_de_pista", new LuzDePista(metal().mapColor(MapColor.COLOR_YELLOW)
 			.strength(1.5F, 4.0F).noOcclusion()));
 	public static final Block BIRUTA = registrar("biruta", new Biruta(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
@@ -63,7 +68,8 @@ public final class BlocosDoAeroporto {
 
 	/** Chamado no início do mod (depois dos blocos das Ruínas): carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
-		List<Block> todos = List.of(PLACA_DE_CONCRETO, PINTURA_BRANCA, PINTURA_AMARELA, FAIXA_AMARELA, CONCRETO_QUEIMADO, LUZ_DE_PISTA, BIRUTA);
+		List<Block> todos = List.of(PLACA_DE_CONCRETO, PINTURA_BRANCA, PINTURA_AMARELA, FAIXA_AMARELA, CONCRETO_QUEIMADO, CHAO_QUEIMADO, LUZ_DE_PISTA,
+				BIRUTA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }
