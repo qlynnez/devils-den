@@ -176,9 +176,11 @@ o chão, e a parte e2 (no mod Carros) põe os aviões e os destroços lendo daqu
 [[12-os-aeroportos]] ("O acidente de avião e a aviação geral"); o que a e2 lê:
 - **O acidente** (`acidentes()`, nenhum ou um por aeroporto: 30% dos regionais, 40% dos internacionais): o `Acidente` com o tipo
   (a saída pelo fim da pista 35%, a queda antes dela 25%, na pista 40%), o primeiro toque e a direção (no mundo), o comprimento do
-  caminho (até onde para o meio do destroço principal), a meia largura do corredor (o avião inteiro cabe no caminho alargado
-  dela, a ponta redonda incluída: 8 a 36 pelo porte), o centro e o raio do fogo (sem fogo, raio 0; o centro marca o destroço
-  principal: **o tonel da asa vai nele**), o porte (o id da família: teco_teco, turboelice_regional, jato_regional, jato_medio ou
+  caminho (o **campo de destroços inteiro**, do primeiro toque ao fim: o t de 0 a 1 do estudo da destruição, 5.2), a meia largura
+  do corredor (o avião inteiro cabe no caminho alargado dela, a ponta redonda incluída: 8 a 36 pelo porte), o centro e o raio do
+  fogo (sem fogo, raio 0; o centro é, com fogo ou sem, o meio do **destroço principal: o tonel da asa vai nele**, e o nariz mais à
+  frente; na saída, o fim do caminho; na queda e na pista, de 75 a 95% dele; no acidente na pista, na terra fora de todo
+  pavimento, menos no caminho reto, raro, quando nenhum lado serve; uma definição só desde a revisão de 08/10/2026), o porte (o id da família: teco_teco, turboelice_regional, jato_regional, jato_medio ou
   jato_largo; hoje só o jato_medio existe no mod Carros: o que pôr nos outros portes, até as partes b, c e d, é da parte e2) e a
   cratera da fileira de onde o
   acidente na pista começa. O corredor (`noCorredor`) fica fora dos lotes, das ruas e da taxiway, e fora da cerca só além das

@@ -369,15 +369,17 @@ põe o avião e os destroços é a parte e2 ([[13-os-avioes]]). ⚑ Os números 
 | a meia largura do corredor | a maior das metades da envergadura e do comprimento, mais 2: 8, 16, 20, 24 e 36 |
 | a saída pelo fim da pista | o avião deixa a pista de 40 a 120 antes da ponta (até 8 graus torto), passa a área de parada e a terra, rompe a cerca e o meio dele para de 0 a 45 − a meia largura além dela; o sulco na terra do caminho todo, o risco e a fuligem do freio no pavimento |
 | a queda antes da pista | o primeiro toque fica de 0 a 45 − a meia largura além da cerca (a crítica, 7: o corredor, com a borda, nunca passa de 60 dela; o toque mais longe, como o estudo pedia, fica para a parte f, se o dono quiser), e o caminho corre para a pista pela cerca rompida (até 6 graus torto): 30 a 70 blocos no teco-teco, 100 a 300 nos outros (pelo porte); o sulco só no começo (20 a 45% do caminho) |
-| o acidente na pista | o caminho do porte ao longo dela, e o fim sai da pista para a terra, do lado da taxiway (nunca nela) ou do lado de fora (nunca na cerca do fundo); em metade dos aeroportos com a fileira de crateras, começa numa delas (`cratera` no registro) |
-| o fogo | a saída 15%, a queda 60%, na pista 35%; o centro no destroço principal (o fim do caminho na saída, de 75 a 95% dele nos outros; sem fogo, o centro marca o mesmo lugar), o raio de meia a uma meia largura, entre 5 e 25 |
+| o acidente na pista | o caminho do porte ao longo dela (até 30 graus torto), e o destroço principal e o fim saem da pista para a terra, do lado da taxiway (nunca nela) ou do lado de fora (nunca na cerca do fundo); o destroço principal e as colunas a 3 dele, em cruz, fora de todo pavimento (as saídas da pista também); se nenhum lado serve, o caminho fica reto, com o destroço principal na pista (nenhum dos 59 sintéticos; 1 dos 2 do mundo 11, o jato largo que começa numa cratera); em metade dos aeroportos com a fileira de crateras, começa numa delas (`cratera` no registro) |
+| o caminho e o destroço principal | o `comprimento` é o campo de destroços inteiro, do primeiro toque ao fim (o t de 0 a 1 do estudo da destruição, 5.2); o **destroço principal** fica no centro do fogo, com fogo ou sem (o tonel da asa vai nele, e o nariz mais à frente): o fim do caminho na saída, de 75 a 95% dele na queda e na pista. Uma definição só desde a revisão de 08/10/2026 (antes, o registro dizia também que o caminho parava no meio do destroço principal) |
+| o fogo | a saída 15%, a queda 60%, na pista 35%; o centro no destroço principal (sem fogo, o centro marca o mesmo lugar), o raio de meia a uma meia largura, entre 5 e 25 |
 
 Todos os sorteios saem antes de conferir o lugar (a sequência não muda se algo não couber). O corredor confere (`serve`):
 o núcleo fica de vFundo + 1 até antes do acostamento da taxiway paralela, fora dos lotes e das ruas; fora da cerca, só além das
 pontas, a no máximo 60 dela (`ALEM_DA_CERCA`, com a borda), a 16 ou mais das rodovias, do acesso, dos trilhos, das reservas da
-ferrovia e dos povoados (como as luzes de aproximação), e com o chão cru na ponta de fora a até 10 de H (3 medidas do chão cru,
-que entram no custo da planta). Se não serve, o caminho fica reto; depois, dentro da cerca (o avião para antes dela, ou o
-toque fica dentro); depois, nenhum acidente. Nos 400 sítios sintéticos, nenhum ficou sem lugar.
+ferrovia e dos povoados (como as luzes de aproximação), e com o chão cru na ponta de fora a até 10 de H (até 3 medidas do chão
+cru por tentativa que sai da cerca, que entram no custo da planta: a saída e a queda conferem até duas assim, de 0 a 6 medidas
+no todo). Se não serve, o caminho fica reto; depois, dentro da cerca (o avião para antes dela, ou o toque fica dentro); depois,
+nenhum acidente. Nos 400 sítios sintéticos, nenhum ficou sem lugar.
 
 **O que o acidente faz no aeroporto** (a planta, na conta; o mundo, pelo ChaoDoAeroporto):
 - **O corredor** (`noCorredor`): o caminho alargado da meia largura, a ponta redonda incluída; tudo do avião cabe nele.
@@ -385,7 +387,10 @@ toque fica dentro); depois, nenhum acidente. Nos 400 sítios sintéticos, nenhum
   aterro ou o corte, as árvores derrubadas, o que o gerador cavou tapado); na borda dele (`BORDA_DO_CORREDOR`, 12), a volta ao
   chão de antes (smoothstep); tudo a no máximo 60 da cerca. A terraplenagem do terminal de carga pula essas colunas (o
   `noChao`).
-- **O rombo na cerca:** onde o corredor atravessa a cerca de uma ponta, mais 2 a 6 blocos de cada lado, nenhum poste nem painel.
+- **O rombo na cerca:** onde o núcleo do corredor cruza a linha da cerca de uma ponta (a `travessia`, guardada na planta), mais
+  2 a 6 blocos de cada lado, ao longo dela, nenhum poste nem painel. O caminho que para antes da cerca, ou o toque dentro dela
+  (o chão alto além da ponta), não abre rombo (a revisão de 08/10/2026: antes, a meia largura mais o rasgo bastava, e o avião
+  que parava 2 antes da cerca a rompia mesmo assim).
 - **As luzes do caminho** (na `mobilia`, depois dos sorteios de sempre): a luz de borda some (40%) ou quebra; a de aproximação
   some (35%), quebra (35%) ou cai (30%, só dentro da cerca: o toco no pé e o cano no chão, pelas mesmas peças da biruta caída,
   `pecas` e `deitar`); a biruta no caminho cai.
@@ -513,25 +518,30 @@ classe, ±3 pontos reprovaria ao mudar qualquer sorteio).
 | na pista, com a fileira de crateras | 26 de 47 começam numa cratera |
 | o caminho | 184 blocos em média |
 | o corredor | nenhuma coluna do núcleo em lote, rua, taxiway ou cerca do fundo; saem da cerca as 50 saídas e as 42 quedas (e 1 saída do mundo 11), nenhum na pista; a mais longe a 55,5 da cerca (o teto, 60); com o natural a 8 de H, degrau de no máximo 2 na borda; do lado da cerca, o chão é a mistura de sempre |
-| o que o acidente muda (contra a mesma planta sem ele) | no caminho, 500 luzes de borda quebradas e 328 sumidas; de aproximação, 52 quebradas, 26 caídas e 40 sumidas; 12 birutas caídas; 4.284 colunas de cerca a menos (o rombo, em todas as 92 que atravessam a cerca); 30 lugares da pista e 8 de fora da pista tirados; fora do corredor, nada mais muda (os prédios, as crateras, a mobília, a superfície, a cerca, os lugares) |
-| a marca (as colunas, nos 151 acidentes e os 3 do mundo 11) | 84.728 de risco e 75.497 de fuligem no pavimento, 24.366 de chão queimado na terra; o sulco: 25.588 de fundo 1, 22.035 de fundo 2 e 18.623 de terra jogada |
-| o chão dos destroços (40 sintéticos, numa grade de 3) | 1.425.122 colunas firmes; 6.773 com o monte da duna possível (nenhuma firme), 3.735 delas só na hipótese do deserto (olhar um bioma só erraria) |
+| o destroço principal (o centro do fogo; desde a revisão de 08/10/2026) | no caminho em todos: o fim na saída, de 75 a 95% dele na queda e na pista; na pista, 60 de 61 na terra, fora de todo pavimento (com o código de antes, a revisão mediu 69 de 425 no pavimento, em 3.000 sítios sintéticos), e 1 no caminho reto, na pista (o jato largo do mundo 11 que começa numa cratera) |
+| o que o acidente muda (contra a mesma planta sem ele) | no caminho, 497 luzes de borda quebradas e 329 sumidas; de aproximação, 52 quebradas, 26 caídas e 40 sumidas; 12 birutas caídas; 4.284 colunas de cerca a menos (o rombo, em todas as 92 que atravessam a cerca, a até o rasgo da travessia); 30 lugares da pista e 7 de fora da pista tirados; fora do corredor, nada mais muda (os prédios, as crateras, a mobília, a superfície, a cerca, os lugares) |
+| sem atravessar a cerca (o chão cru 26 acima de H além das pontas; desde a revisão de 08/10/2026) | 60 saídas e quedas, todas do lado de dentro (a ponta de fora reprova), nenhum rombo novo e a cerca igual; a regra de antes (a meia largura mais o rasgo) abriria o rombo em 43 delas |
+| a marca (as colunas, nos 151 acidentes e os 3 do mundo 11) | 81.852 de risco e 72.730 de fuligem no pavimento, 26.018 de chão queimado na terra; o sulco: 27.414 de fundo 1, 24.135 de fundo 2 e 19.677 de terra jogada (o acidente na pista mais na terra desde a revisão) |
+| o chão dos destroços (40 sintéticos, numa grade de 3) | 1.425.121 colunas firmes; 6.773 com o monte da duna possível (nenhuma firme), 3.735 delas só na hipótese do deserto (olhar um bioma só erraria) |
 | a aviação geral | 86 de 205 regionais com hangarzinhos (42%; a chance, 40%), 529 hangarzinhos, 517 lugares (98%: os outros, sem 5 x 5 de chão livre no pátio); o nariz para o hangarzinho 259, para a taxiway 258 |
 | o nariz da posição (100 sintéticos e o mundo 11) | 200 na barra de parada, 395 remotas (4 antes da faixa das pontes de embarque) |
-| a ordem dos chunks | 243.456 colunas iguais em 6 aeroportos com o acidente (a marca, a superfície, a cerca, o alvo, o chão do aeroporto, o dos destroços) |
-| o custo | a planta com o acidente de 3 a 5 ms, sem ele de 0,8 a 1,5 ms (na conta, com a máquina dividida); mais 0 a 3 medidas do chão cru (~2 ms cada no jogo) quando o corredor sai da cerca |
+| a ordem dos chunks | 211.996 colunas iguais em 6 aeroportos com o acidente, numa instância pedida em ordem e noutra chunk a chunk embaralhada (a marca, a superfície, a cerca, o alvo, o chão do aeroporto, o dos destroços); a prova, o mesmo sítio com outra semente: 5.207 colunas diferentes |
+| o custo (o menor de 3 rodadas, média de 40 plantas) | a planta com o acidente de 0,3 a 1,2 ms, sem ele de 0,06 a 0,2 ms (o acidente, ~1 ms a mais; o teto do teste, 3 ms); antes da revisão de 08/10/2026, de 3 a 7 ms e de 0,8 a 1,8 ms: o `pertoDeRua` media a curva inteira de cada rua em cada ponto do corredor (agora pula a rua cuja caixa não pega a coluna: a mesma resposta). Mais de 0 a 6 medidas do chão cru (até 3 por tentativa que sai da cerca; ~2 ms cada no jogo) |
 | o mundo 11 | 3 de 14 aeroportos com o acidente: na pista (jato largo, a partir da cratera), na pista (jato médio, com fogo) e a saída (jato regional) |
 
 Os testes falham de verdade (provado em 08/10/2026): sem o estado forçado das luzes, "a luz de borda inteira no caminho"; sem o
 rombo, "a cerca no caminho do acidente"; sem o sulco no `firmeEmH`, "o sulco firme em H"; e na primeira rodada, a borda do
 corredor que saía pelo lado da cerca do fundo e a aviação geral que pedia o pátio inteiro livre (só 48% dos hangarzinhos com o
-lugar). Cada teste tem também a prova dele (a contagem contra a chance 15 pontos acima, uma coluna de lote, uma luz inteira, o
-lugar 15 blocos para a taxiway).
+lugar). Na revisão (08/10/2026), com o código de antes: com o v do fim só na faixa (sem olhar o destroço principal), "o destroço
+principal no pavimento (ASFALTO)"; com o rombo de antes, "um rombo sem o corredor atravessar a cerca"; com o `pertoDeRua` de antes,
+"o acidente custa demais: 5,0 ms a mais por planta". Cada teste tem também a prova dele, no código (a contagem contra a chance 15
+pontos acima, uma coluna de lote, uma luz inteira, o lugar 15 blocos para a taxiway, o primeiro toque visto no pavimento, a regra
+de antes do rombo, outra semente na ordem dos chunks), menos o do custo, provado só à mão (acima).
 
 ### O custo da primeira visita (na conta, contando as medidas do chão cru; ~2,1 ms cada no jogo)
 | o quê | medida |
 |---|---|
-| H do internacional | 119 a 133 medidas (**~0,25 a 0,28 s**) e ~2 ms de conta |
+| H do internacional | 119 a 133 medidas (**~0,25 a 0,28 s**) e ~1 ms de conta (~2 ms antes da revisão do M4A2e1, 08/10/2026: o `pertoDeRua`) |
 | H do regional | 65 a 70 medidas (**~0,14 a 0,15 s**) |
 | o perfil do acesso (o greide) | 52 a 86 medidas (**~0,11 a 0,18 s**) |
 | a primeira visita a uma metrópole com aeroporto | +0,25 a 0,46 s sobre os 5,4 s da planta dela (o acesso entra na planta, e a planta do aeroporto vem junto), mais o sítio (a malha ferroviária perto, que a ferrovia já calcularia) |
@@ -626,6 +636,16 @@ E as diferenças do desenho, do implementador:
   da cerca do fundo no acidente na pista).
 - **Um acidente que sai da cerca perto de uma rodovia, de um trilho ou de uma reserva:** o `serve` deixou de olhar o que fica
   fora (`pertoDoQueFicaFora`); só os mundos com a ferrovia mostram (os 14 do mundo 11 no AcidenteDoAeroportoTest).
+- **Um rombo na cerca de uma ponta sem o avião ter passado por ela:** o rombo deixou de sair da `travessia` (o núcleo do corredor
+  na linha da cerca); o `semAtravessarACercaNenhumRombo` pega (provado em 08/10/2026: com a regra de antes, "um rombo sem o
+  corredor atravessar a cerca").
+- **O avião do acidente na pista parado em cima da pista ou de uma saída dela:** o v do fim deixou de pôr o destroço principal (o
+  centro do fogo) na faixa de terra, ou o `naTerra` deixou de olhar a superfície; o `oDestrocoPrincipalNaPistaFicaNaTerra` pega
+  (provado em 08/10/2026: "o destroço principal no pavimento (ASFALTO)"). O caminho reto (nenhum lado serve) fica na pista de
+  propósito, e é raro.
+- **A primeira visita ao aeroporto mais lenta de repente:** a conta da planta voltou a medir a curva inteira de uma rua (ou do
+  acesso) em cada ponto; o `oAcidenteCustaPouco` pega o acidente (provado em 08/10/2026: com o `pertoDeRua` de antes, "o acidente
+  custa demais").
 
 ## O que conferir antes de mexer
 

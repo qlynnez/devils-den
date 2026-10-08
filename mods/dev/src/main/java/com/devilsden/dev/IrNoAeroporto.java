@@ -160,7 +160,7 @@ final class IrNoAeroporto {
 					}
 				}
 				case "acidente" -> {
-					// o meio do caminho do acidente (M4A2e1): dali se vê o corredor inteiro, do toque ao destroço principal
+					// o meio do caminho do acidente (M4A2e1): dali se vê o corredor inteiro, do toque ao fim do campo de destroços
 					for (PlantaDoAeroporto.Acidente a : p.acidentes()) {
 						double meio = a.comprimento() / 2;
 						pontos.add(new double[] {a.x() + a.dx() * meio, a.z() + a.dz() * meio, h});

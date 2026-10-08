@@ -150,11 +150,14 @@ public final class PlantaDoAeroporto implements Planta {
 	/**
 	 * Um ACIDENTE de avião (M4A2a: o registro do plano do M4A2, 6.4; quem o planeja é a parte e1, o planejarAcidente): o tipo (a
 	 * saída pelo fim da pista, a queda antes dela, o acidente na pista), o primeiro toque (x, z, no mundo), a direção (o vetor de
-	 * tamanho 1, no mundo), o comprimento do caminho (do primeiro toque até onde para o meio do destroço principal), a meia largura
-	 * do CORREDOR (o caminho alargado dela para todo lado, a ponta redonda incluída: tudo do avião cabe nele), o centro e o raio do
-	 * fogo (raio 0: sem fogo; o centro marca, com fogo ou sem, onde fica o destroço principal: o tonel da asa vai nele), o porte do
-	 * avião (o id da família no mod Carros: teco_teco, turboelice_regional, jato_regional, jato_medio ou jato_largo) e a cratera de
-	 * onde começa (o índice nas crateras(), ou -1).
+	 * tamanho 1, no mundo), o comprimento do caminho (o CAMPO DE DESTROÇOS inteiro, do primeiro toque ao fim: o t de 0 a 1 do
+	 * estudo da destruição, 5.2), a meia largura do CORREDOR (o caminho alargado dela para todo lado, a ponta redonda incluída: tudo
+	 * do avião cabe nele), o centro e o raio do fogo (raio 0: sem fogo; o centro é, com fogo ou sem, o meio do DESTROÇO PRINCIPAL:
+	 * o tonel da asa vai nele; na saída, o fim do caminho; na queda e na pista, de 75 a 95% dele, e o nariz mais à frente; no
+	 * acidente na pista, na terra fora da pista, menos quando nenhum lado serve e o caminho fica reto nela), o porte do avião (o
+	 * id da família no mod Carros: teco_teco, turboelice_regional, jato_regional, jato_medio ou jato_largo) e a cratera de onde
+	 * começa (o índice nas crateras(), ou -1). (A definição do destroço principal ficou só esta na revisão de 08/10/2026: antes, o
+	 * javadoc dizia também que o caminho ia só até o meio dele.)
 	 */
 	public record Acidente(TipoDeAcidente tipo, double x, double z, double dx, double dz, double comprimento, double meiaLargura, double fogoX,
 			double fogoZ, double raioDoFogo, String porte, int cratera) {
@@ -260,6 +263,8 @@ public final class PlantaDoAeroporto implements Planta {
 	static final double[] TIPOS_DE_ACIDENTE = {0.35, 0.6};
 	/** O acidente na pista começa numa cratera da fileira (onde ela existe) nesta fração. */
 	static final double CHANCE_NA_CRATERA = 0.5;
+	/** O acidente na pista sai dela no desvio de até 30 graus (o seno). */
+	static final double MAIOR_DESVIO = 0.5;
 	/** O fogo, por tipo (na ordem do TipoDeAcidente: a saída, a queda, na pista). */
 	static final double[] FOGO_DO_TIPO = {0.15, 0.6, 0.35};
 	/**
@@ -340,6 +345,8 @@ public final class PlantaDoAeroporto implements Planta {
 	private final List<Predio> predios = new ArrayList<>();
 	private final List<Explosao> explosoes = new ArrayList<>();
 	private final List<Trecho> ruas = new ArrayList<>();
+	/** A caixa {x0, z0, x1, z1} dos pontos de cada rua de dentro, na ordem das ruas (o pertoDeRua pula a rua longe). */
+	private final List<double[]> caixasDasRuas = new ArrayList<>();
 	private final Trecho acesso;
 	private final List<Cratera> crateras = new ArrayList<>();
 	private final List<Objeto> objetos = new ArrayList<>();
@@ -351,8 +358,9 @@ public final class PlantaDoAeroporto implements Planta {
 	private int medidas;
 	/**
 	 * O acidente (M4A2e1; null: nenhum), o caminho dele na planta, o centro (u, v) e o raio do fogo, até onde vão o sulco e o risco
-	 * (a fração do caminho), as meias larguras do sulco e do risco, o rasgo da cerca além do corredor, e se o acidente sorteado
-	 * não coube em lugar nenhum (o teste conta).
+	 * (a fração do caminho), as meias larguras do sulco e do risco, onde o núcleo do corredor cruza a linha da cerca de uma ponta
+	 * ({o u da linha, o menor v, o maior v}; null se não chega nela), o rasgo da cerca além disso (o teste o lê), e se o acidente
+	 * sorteado não coube em lugar nenhum (o teste conta).
 	 */
 	private Acidente acidente;
 	private Caminho caminho;
@@ -363,7 +371,8 @@ public final class PlantaDoAeroporto implements Planta {
 	private double riscoAte;
 	private double meiaDoSulco;
 	private double meiaDoRisco;
-	private int rasgo;
+	private int[] travessia;
+	int rasgo;
 	boolean acidenteRecusado;
 
 	private PlantaDoAeroporto(Sitio sitio, Povoados povoados, Desgaste desgaste, int h) {
@@ -1141,6 +1150,16 @@ public final class PlantaDoAeroporto implements Planta {
 		if (c2.x() != s2.x() || c2.z() != s2.z()) {
 			this.ruas.add(Povoados.rua(c2, s2));
 		}
+		for (Trecho t : this.ruas) {
+			double[] c = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+			for (int i = 0; i < t.xs().length; i++) {
+				c[0] = Math.min(c[0], t.xs()[i]);
+				c[1] = Math.min(c[1], t.zs()[i]);
+				c[2] = Math.max(c[2], t.xs()[i]);
+				c[3] = Math.max(c[3], t.zs()[i]);
+			}
+			this.caixasDasRuas.add(c);
+		}
 	}
 
 	private Povoado no(int u, int v, long k) {
@@ -1148,13 +1167,23 @@ public final class PlantaDoAeroporto implements Planta {
 				Povoados.mistura(this.sitio.semente() ^ Povoados.mistura(k * 0x632BE59BD9B4E019L + 0x5A1A5L)));
 	}
 
-	/** A coluna (u, v) fica a menos de 'folga' da faixa de uma rua de dentro (a calçada vai a 4,5 do eixo)? */
+	/**
+	 * A coluna (u, v) fica a menos de 'folga' da faixa de uma rua de dentro (a calçada vai a 4,5 do eixo)? A rua cuja caixa dos
+	 * pontos, alargada disso, não pega a coluna fica de fora sem a conta da curva (a mesma resposta: a curva fica dentro da caixa;
+	 * a revisão do M4A2e1, 08/10/2026: a conferência do corredor do acidente pedia a curva inteira de cada rua em cada ponto, ~4/5
+	 * do custo dele).
+	 */
 	boolean pertoDeRua(int u, int v, double folga) {
 		double x = this.sitio.x(u, v) + 0.5;
 		double z = this.sitio.z(u, v) + 0.5;
-		for (Trecho t : this.ruas) {
-			Povoados.Posicao p = Povoados.posicao(t, x, z);
-			if (p != null && Math.abs(p.lado()) < 4.5 + folga) {
+		double r = 4.5 + folga;
+		for (int i = 0; i < this.ruas.size(); i++) {
+			double[] c = this.caixasDasRuas.get(i);
+			if (x < c[0] - r || x > c[2] + r || z < c[1] - r || z > c[3] + r) {
+				continue;
+			}
+			Povoados.Posicao p = Povoados.posicao(this.ruas.get(i), x, z);
+			if (p != null && Math.abs(p.lado()) < r) {
 				return true;
 			}
 		}
@@ -1302,8 +1331,9 @@ public final class PlantaDoAeroporto implements Planta {
 				return null;
 			}
 		}
-		// o rombo do acidente (M4A2e1): onde o corredor atravessa a cerca de uma ponta, mais o rasgo dos dois lados
-		if (this.caminho != null && Math.abs(u) == m.meiaU() && this.caminho.distancia(u, v) <= this.caminho.meiaLargura() + this.rasgo) {
+		// o rombo do acidente (M4A2e1): onde o núcleo do corredor cruza a cerca de uma ponta, mais o rasgo dos dois lados, ao longo
+		// dela (o caminho que para antes da cerca, ou o toque dentro dela, não abre rombo: a revisão de 08/10/2026)
+		if (this.travessia != null && u == this.travessia[0] && v >= this.travessia[1] - this.rasgo && v <= this.travessia[2] + this.rasgo) {
 			return null;
 		}
 		boolean canto = (u == m.meiaU() || u == -m.meiaU()) && (v == m.vFundo() || v == m.vFrente());
@@ -1731,12 +1761,15 @@ public final class PlantaDoAeroporto implements Planta {
 	 * - a QUEDA antes da pista: o primeiro toque fica entre a cerca e o mesmo limite além dela (a crítica, 7: o corredor, com a
 	 *   borda, nunca passa de 60 além da cerca), e o campo de destroços corre para a pista pela cerca rompida (o caminho do porte,
 	 *   de 30 a 300 blocos); o sulco só no começo (de 20 a 45% do caminho);
-	 * - NA PISTA: o caminho do porte ao longo dela, e o destroço principal sai da pista para a terra, do lado da taxiway ou do lado
-	 *   de fora (nunca na taxiway paralela); em metade dos aeroportos com a fileira de crateras, o toque é numa delas.
-	 * O porte, o fogo (o centro no destroço principal: o fim do caminho na saída, de 75 a 95% dele nos outros; o raio, de meia a
-	 * uma meia largura, entre 5 e 25) e o sulco (a meia largura de 1 a 4) também sorteados. Todos os sorteios antes de conferir: a
-	 * sequência não muda se algo não couber. O corredor confere (serve); se não serve, o ângulo zera; depois o caminho fica dentro
-	 * da cerca; depois, nenhum acidente (acidenteRecusado).
+	 * - NA PISTA: o caminho do porte ao longo dela, e o destroço principal (o centro do fogo) e o fim saem da pista para a terra, do
+	 *   lado da taxiway ou do lado de fora (nunca na taxiway paralela; o destroço principal e as colunas a 3 dele, em cruz, fora do
+	 *   pavimento, também das saídas da pista); se nenhum lado serve, o caminho fica reto na pista, com o destroço principal nela;
+	 *   em metade dos aeroportos com a fileira de crateras, o toque é numa delas.
+	 * O porte, o fogo (o centro no destroço principal, o mesmo ponto com fogo ou sem: o fim do caminho na saída, de 75 a 95% dele
+	 * nos outros; o raio, de meia a uma meia largura, entre 5 e 25) e o sulco (a meia largura de 1 a 4) também sorteados. Todos os
+	 * sorteios antes de conferir: a sequência não muda se algo não couber. O corredor confere (serve); se não serve, o ângulo
+	 * zera; depois o caminho fica dentro da cerca; depois, nenhum acidente (acidenteRecusado). O rombo na cerca só se abre onde o
+	 * núcleo do corredor cruza a linha dela (travessia).
 	 */
 	private void planejarAcidente(Greide greide, List<Trecho> rodovias, List<Ferrovias.Trilho> trilhos, List<Terminais.Reserva> reservas) {
 		Medidas m = this.md;
@@ -1772,6 +1805,8 @@ public final class PlantaDoAeroporto implements Planta {
 		double ml = MEIA_LARGURA_DO_PORTE[porte];
 		double comprimento = CAMINHO_DO_PORTE[porte][0] + quanto * (CAMINHO_DO_PORTE[porte][1] - CAMINHO_DO_PORTE[porte][0]);
 		double meioLp = m.lp() / 2.0;
+		// o destroço principal (o centro do fogo, com fogo ou sem): o fim do caminho na saída, de 75 a 95% dele nos outros
+		double tFogo = tipo == TipoDeAcidente.SAIDA_DE_PISTA ? 1 : 0.75 + 0.2 * ondeDoFogo;
 		// até onde, além da cerca, o caminho pode ir: o núcleo (a meia largura) e a borda cabem nos 60, com a FOLGA_DO_CORREDOR
 		double alem = Math.max(0, ALEM_DA_CERCA - BORDA_DO_CORREDOR - ml - FOLGA_DO_CORREDOR);
 		int cratera = -1;
@@ -1815,14 +1850,19 @@ public final class PlantaDoAeroporto implements Planta {
 					v0 = lateral * 0.5 * m.meia();
 				}
 				int borda = m.meia() + m.acostamento();
-				// o destroço principal na terra, do lado da taxiway (sem entrar nela) ou do lado de fora (sem encostar na cerca do fundo)
+				// o destroço principal (em tFogo) e o fim na terra, do lado da taxiway (sem entrar nela) ou do lado de fora (sem
+				// encostar na cerca do fundo): o caminho é reto, o v anda na proporção de t, e o v do fim sai da faixa em que os dois
+				// ficam nela, com o desvio de até 30 graus (antes, só o fim: o destroço principal caía no pavimento em ~1 de 6, a
+				// revisão de 08/10/2026)
 				double[][] lados = {{borda + 4, this.vLimiteDoCorredor() - ml - FOLGA_DO_CORREDOR},
 						{m.vFundo() + 1 + ml + FOLGA_DO_CORREDOR, -borda - 4}};
 				int primeiro = praTaxiway ? 0 : 1;
 				for (int i = 0; i < 2; i++) {
 					double[] faixa = lados[(primeiro + i) % 2];
-					if (faixa[1] >= faixa[0]) {
-						tentativas.add(naPista(sentido, u0, v0, faixa[0] + onde * (faixa[1] - faixa[0]), comprimento, ml));
+					double baixo = Math.max(Math.max(faixa[0], v0 + (faixa[0] - v0) / tFogo), v0 - MAIOR_DESVIO * comprimento);
+					double alto = Math.min(Math.min(faixa[1], v0 + (faixa[1] - v0) / tFogo), v0 + MAIOR_DESVIO * comprimento);
+					if (alto >= baixo) {
+						tentativas.add(naPista(sentido, u0, v0, baixo + onde * (alto - baixo), comprimento, ml));
 					}
 				}
 				tentativas.add(naPista(sentido, u0, v0, v0, comprimento, ml));
@@ -1830,7 +1870,14 @@ public final class PlantaDoAeroporto implements Planta {
 		}
 		Caminho escolhido = null;
 		for (Caminho c : tentativas) {
-			if (c != null && this.serve(c, greide, rodovias, trilhos, reservas)) {
+			if (c == null) {
+				continue;
+			}
+			// na pista, quem sai dela tem o destroço principal na terra (uma saída da pista, no caminho, também é pavimento)
+			if (tipo == TipoDeAcidente.NA_PISTA && c.dv() != 0 && !this.naTerra(c.u(tFogo), c.v(tFogo))) {
+				continue;
+			}
+			if (this.serve(c, greide, rodovias, trilhos, reservas)) {
 				escolhido = c;
 				break;
 			}
@@ -1841,7 +1888,7 @@ public final class PlantaDoAeroporto implements Planta {
 		}
 		this.caminho = escolhido;
 		this.rasgo = rasgoSorteado;
-		double tFogo = tipo == TipoDeAcidente.SAIDA_DE_PISTA ? 1 : 0.75 + 0.2 * ondeDoFogo;
+		this.travessia = this.travessia(escolhido);
 		this.fogoU = escolhido.u(tFogo);
 		this.fogoV = escolhido.v(tFogo);
 		this.raioDoFogo = comFogo < FOGO_DO_TIPO[tipo.ordinal()] ? Math.max(5, Math.min(25, ml * (0.5 + 0.5 * tamanhoDoFogo))) : 0;
@@ -1869,10 +1916,10 @@ public final class PlantaDoAeroporto implements Planta {
 		return new Caminho(s * toque, v0, -s * Math.cos(a), Math.sin(a), comprimento, meiaLargura);
 	}
 
-	/** Na pista: de (u0, v0) para o sentido, até o fim do caminho em v = vFim; null se o desvio passa de 30 graus. */
+	/** Na pista: de (u0, v0) para o sentido, até o fim do caminho em v = vFim; null se o desvio passa de 30 graus (MAIOR_DESVIO). */
 	private static Caminho naPista(int sentido, double u0, double v0, double vFim, double comprimento, double meiaLargura) {
-		double seno = (vFim - v0) / comprimento;
-		if (Math.abs(seno) > 0.5) {
+		double seno = Math.max(-MAIOR_DESVIO, Math.min(MAIOR_DESVIO, (vFim - v0) / comprimento));
+		if (Math.abs(vFim - v0) > MAIOR_DESVIO * comprimento + 1e-9) {
 			return null;
 		}
 		return new Caminho(u0, v0, sentido * Math.sqrt(1 - seno * seno), seno, comprimento, meiaLargura);
@@ -1884,10 +1931,51 @@ public final class PlantaDoAeroporto implements Planta {
 	}
 
 	/**
+	 * O ponto (u, v) da planta (o destroço principal do acidente na pista) fica na terra? A coluna dele e as a 3 dela, em cruz,
+	 * dentro da cerca e fora do pavimento (a pista, o acostamento, as saídas, a taxiway).
+	 */
+	private boolean naTerra(double u, double v) {
+		int uc = (int) Math.round(u);
+		int vc = (int) Math.round(v);
+		for (int[] d : new int[][] {{0, 0}, {3, 0}, {-3, 0}, {0, 3}, {0, -3}}) {
+			int x = this.sitio.x(uc + d[0], vc + d[1]);
+			int z = this.sitio.z(uc + d[0], vc + d[1]);
+			if (!this.sitio.dentro(x, z) || this.superficieSemMarca(x, z, uc + d[0], vc + d[1]).pavimento()) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Onde o NÚCLEO do caminho cruza a linha da cerca de uma ponta (|u| = meiaU): {o u da linha, o menor v, o maior v} das colunas
+	 * da linha no núcleo (as mesmas do noCorredor); null se o núcleo não chega a nenhuma das duas (o caminho que para antes da
+	 * cerca, ou o toque dentro dela). O rombo da cerca é isto mais o rasgo, ao longo dela.
+	 */
+	private int[] travessia(Caminho c) {
+		Medidas m = this.md;
+		for (int u : new int[] {-m.meiaU(), m.meiaU()}) {
+			int menor = Integer.MAX_VALUE;
+			int maior = Integer.MIN_VALUE;
+			for (int v = m.vFundo(); v <= m.vFrente(); v++) {
+				if (c.distancia(u, v) <= c.meiaLargura()) {
+					menor = Math.min(menor, v);
+					maior = Math.max(maior, v);
+				}
+			}
+			if (menor <= maior) {
+				return new int[] {u, menor, maior};
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * O corredor do caminho serve? O núcleo (e, fora da cerca, a borda) fica de vFundo + 1 até antes da taxiway (vLimiteDoCorredor),
 	 * fora dos lotes e das ruas; fora da cerca, só além das pontas, a no máximo ALEM_DA_CERCA dela, a LONGE_DO_CORREDOR das
-	 * rodovias, do acesso, dos trilhos, das reservas e dos povoados; e o chão cru na ponta de fora do núcleo (3 medidas, que contam
-	 * no custo) a até DESNIVEL_DO_CORREDOR de H. A grade é de 2 blocos (de 4 nas ruas e no que fica fora): cada ponto vale pelo
+	 * rodovias, do acesso, dos trilhos, das reservas e dos povoados; e o chão cru na ponta de fora do núcleo (até 3 medidas por
+	 * tentativa que sai da cerca, que contam no custo: a saída e a queda conferem até duas assim, de 0 a 6 medidas no todo) a até
+	 * DESNIVEL_DO_CORREDOR de H. A grade é de 2 blocos (de 4 nas ruas e no que fica fora): cada ponto vale pelo
 	 * corredor alargado de 1,5 e os limites ficam 1 bloco para dentro (a coluna mais perto de um ponto fica a até 1 dele em cada
 	 * eixo); os lotes e as ruas, com 2 e 4 de folga.
 	 */

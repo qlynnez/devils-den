@@ -44,11 +44,13 @@ import com.devilsden.ruinas.povoado.Povoados;
 /**
  * Os aviões, a planta (M4A2e1, 08/10/2026; o plano do M4A2, 8.3, com a crítica, 6, 7, 8, 14 e 21): o ACIDENTE de avião sai na
  * proporção do plano (a tolerância de 3 desvios padrão, a crítica 14), o corredor dele fica fora dos lotes, das ruas e da taxiway
- * e a no máximo 60 da cerca, só as luzes e a cerca do caminho mudam (a mesma planta sem o acidente tem o resto igual), o sulco e a
- * fuligem ficam onde devem e o chão dos destroços sai das duas hipóteses de bioma, a AVIAÇÃO GERAL tem um lugar na frente de cada
- * hangarzinho, no chão livre, o nariz da posição para na barra pintada, e a ordem dos chunks não muda nada. Cada teste confere os
- * dados de verdade e, uma vez, um dado estragado de propósito (a prova de que ele sabe falhar). Os sítios são os sintéticos do
- * PlantaDoAeroportoTest (num mundo vazio, o chão plano) e os 14 aeroportos do mundo 11 (com as rodovias e a ferrovia).
+ * e a no máximo 60 da cerca, o destroço principal do acidente na pista fica na terra, só as luzes e a cerca do caminho mudam (a
+ * mesma planta sem o acidente tem o resto igual; sem o corredor atravessar a cerca, nenhum rombo), o sulco e a fuligem ficam onde
+ * devem e o chão dos destroços sai das duas hipóteses de bioma, a AVIAÇÃO GERAL tem um lugar na frente de cada hangarzinho, no
+ * chão livre, o nariz da posição para na barra pintada, a ordem dos chunks não muda nada e o acidente custa pouco. Cada teste
+ * confere os dados de verdade e, uma vez, um dado estragado de propósito (a prova de que ele sabe falhar), menos o do custo, cuja
+ * prova foi feita uma vez à mão (o doc 12). Os sítios são os sintéticos do PlantaDoAeroportoTest (num mundo vazio, o chão plano)
+ * e os 14 aeroportos do mundo 11 (com as rodovias e a ferrovia).
  */
 class AcidenteDoAeroportoTest {
 	private static final double[] PESOS = {25, 25, 25, 25};
@@ -295,6 +297,61 @@ class AcidenteDoAeroportoTest {
 		assertNotNull(defeitoNoNucleo(p, s.x(s.uT(), s.medidas().vTaxi()), s.z(s.uT(), s.medidas().vTaxi())), "a prova (a taxiway)");
 	}
 
+	/**
+	 * O DESTROÇO PRINCIPAL (o centro do fogo, com fogo ou sem: o tonel da asa vai nele, a crítica 8; a definição só esta desde a
+	 * revisão de 08/10/2026) fica no caminho: no fim dele na saída, de 75 a 95% dele na queda e na pista. No acidente na pista, ele
+	 * fica na terra (fora da pista, do acostamento e das saídas da pista) e o fim do caminho fora da pista e do acostamento; só o
+	 * caminho reto (quando nenhum lado serve) fica com ele na pista, e é raro. A prova: o primeiro toque fora das crateras, no
+	 * meio da pista, é visto no pavimento pela mesma conferência.
+	 */
+	@Test
+	void oDestrocoPrincipalNaPistaFicaNaTerra() {
+		int naPista = 0;
+		int naTerra = 0;
+		int retos = 0;
+		int toques = 0;
+		int toquesNoPavimento = 0;
+		List<String> deQuem = new ArrayList<>();
+		for (PlantaDoAeroporto p : comAcidente()) {
+			Sitio s = p.sitio();
+			Medidas m = s.medidas();
+			Acidente a = p.acidentes().get(0);
+			double t = ((a.fogoX() - a.x()) * a.dx() + (a.fogoZ() - a.z()) * a.dz()) / a.comprimento();
+			double fora = Math.abs((a.fogoX() - a.x()) * a.dz() - (a.fogoZ() - a.z()) * a.dx());
+			assertTrue(fora < 1e-6, "o destroço principal fora do caminho em " + p);
+			if (a.tipo() == TipoDeAcidente.SAIDA_DE_PISTA) {
+				assertEquals(1, t, 1e-9, "o destroço principal da saída fora do fim do caminho");
+			} else {
+				assertTrue(t >= 0.75 - 1e-9 && t <= 0.95 + 1e-9, "o destroço principal a " + t + " do caminho");
+			}
+			if (a.tipo() != TipoDeAcidente.NA_PISTA) {
+				continue;
+			}
+			naPista++;
+			double[] toque = p.naPlanta(a.x(), a.z());
+			double[] fim = p.naPlanta(a.x() + a.dx() * a.comprimento(), a.z() + a.dz() * a.comprimento());
+			if (Math.abs(fim[1] - toque[1]) < 1e-9) {
+				retos++;
+				deQuem.add(a.porte() + (DO_MUNDO.contains(p) ? " (mundo 11)" : "") + ", o caminho de " + Math.round(a.comprimento()));
+				continue;
+			}
+			Superficie sup = p.superficie((int) Math.floor(a.fogoX()), (int) Math.floor(a.fogoZ()));
+			assertNotNull(sup, "o destroço principal fora da cerca");
+			assertFalse(sup.pavimento(), "o destroço principal no pavimento (" + sup.base() + ") em " + p);
+			assertTrue(Math.abs(fim[1]) > m.meia() + m.acostamento(), "o fim do caminho na pista em " + p);
+			naTerra++;
+			if (a.cratera() < 0) {
+				toques++;
+				toquesNoPavimento += p.superficie((int) Math.floor(a.x()), (int) Math.floor(a.z())).pavimento() ? 1 : 0;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o destroço principal na pista: %d de %d na terra, %d no caminho reto (na pista): %s%n", naTerra, naPista, retos,
+				deQuem);
+		assertTrue(naTerra > 0 && retos <= 0.05 * naPista, "na terra " + naTerra + ", retos " + retos + " de " + naPista);
+		// a prova: a mesma conferência vê o pavimento no primeiro toque
+		assertTrue(toques > 0 && toquesNoPavimento == toques, "a prova: " + toquesNoPavimento + " de " + toques);
+	}
+
 	/** O chão da mistura de sempre (o alvo de antes do M4A2e1) na coluna (x, z) de fora da cerca, com o natural n. */
 	private static int mistura(PlantaDoAeroporto p, int x, int z, int n) {
 		double d = p.sitio().distanciaACerca(x + 0.5, z + 0.5);
@@ -377,11 +434,20 @@ class AcidenteDoAeroportoTest {
 					medida.merge(e.getValue().coisa().name().toLowerCase(Locale.ROOT) + " sumida no caminho", 1, Integer::sum);
 				}
 			}
-			// a cerca: o rombo do corredor (toda coluna da cerca no núcleo fica sem nada), nada mais
+			// a cerca: o rombo do corredor (toda coluna da cerca no núcleo fica sem nada) e o rasgo ao longo dela, a até 'rasgo' de uma
+			// coluna da mesma linha no núcleo (a revisão de 08/10/2026: antes, a meia largura mais 7 de qualquer ponto do caminho)
 			Sitio s = com.sitio();
 			Medidas m = s.medidas();
 			int rombo = 0;
 			int atravessa = 0;
+			List<int[]> naLinha = new ArrayList<>();
+			for (int u : new int[] {-m.meiaU(), m.meiaU()}) {
+				for (int v = m.vFundo(); v <= m.vFrente(); v++) {
+					if (com.noCorredor(s.x(u, v), s.z(u, v))) {
+						naLinha.add(new int[] {u, v});
+					}
+				}
+			}
 			for (int u = -m.meiaU(); u <= m.meiaU(); u++) {
 				for (int v = m.vFundo(); v <= m.vFrente(); v++) {
 					if (u != -m.meiaU() && u != m.meiaU() && v != m.vFundo() && v != m.vFrente()) {
@@ -398,7 +464,7 @@ class AcidenteDoAeroportoTest {
 					}
 					if (cs != null && cc == null) {
 						rombo++;
-						assertTrue(Math.abs(u) == m.meiaU() && distancia(a, x + 0.5, z + 0.5) <= a.meiaLargura() + 7, "um rombo longe do corredor em " + com);
+						assertTrue(Math.abs(u) == m.meiaU() && pertoDaTravessia(naLinha, u, v, com.rasgo), "um rombo longe da travessia do corredor em " + com);
 					} else {
 						assertEquals(cs, cc, "a cerca mudou fora do rombo em " + com);
 					}
@@ -446,6 +512,66 @@ class AcidenteDoAeroportoTest {
 		int x = (int) Math.floor(a.x());
 		int z = (int) Math.floor(a.z());
 		assertNotNull(defeitoNoCaminho(p, new Objeto(Coisa.LUZ, x, z, 1, 0, 0, false, 0, 0)), "a prova");
+	}
+
+	/** A coluna (u, v) da linha da cerca de uma ponta fica a até 'rasgo', ao longo da linha, de uma coluna dela no núcleo? */
+	private static boolean pertoDaTravessia(List<int[]> naLinha, int u, int v, int rasgo) {
+		for (int[] c : naLinha) {
+			if (c[0] == u && Math.abs(c[1] - v) <= rasgo) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Sem atravessar a cerca, nenhum rombo novo (a revisão de 08/10/2026): com o chão cru 26 acima de H além das pontas, a saída e a
+	 * queda não podem sair da cerca (a ponta de fora reprova no serve) e ficam do lado de dentro (o meio do avião para a meia largura
+	 * mais 2 antes da cerca, ou o toque fica ali); o núcleo não chega à linha da cerca, e a cerca inteira fica igual à da mesma
+	 * planta sem o acidente. A prova: a regra de antes (a meia largura mais o rasgo, de qualquer ponto do caminho, sem olhar se o
+	 * núcleo chega na cerca) abriria o rombo nelas.
+	 */
+	@Test
+	void semAtravessarACercaNenhumRombo() {
+		Random r = new Random(29);
+		int dentro = 0;
+		int deAntes = 0;
+		for (int k = 0; k < 600 && dentro < 60; k++) {
+			Sitio s = PlantaDoAeroportoTest.sintetico(r, vazio);
+			Medidas m = s.medidas();
+			Greide alto = new Greide((x, z) -> Math.abs(s.u(x, z)) <= m.meiaU() ? 64 : 90);
+			PlantaDoAeroporto com = PlantaDoAeroporto.de(s, vazio, semTrem, alto, desgaste, PESOS, true);
+			if (com.acidentes().isEmpty() || com.acidentes().get(0).tipo() == TipoDeAcidente.NA_PISTA) {
+				continue;
+			}
+			Acidente a = com.acidentes().get(0);
+			PlantaDoAeroporto sem = PlantaDoAeroporto.de(s, vazio, semTrem, alto, desgaste, PESOS, false);
+			boolean chega = false;
+			int antes = 0;
+			for (int u = -m.meiaU(); u <= m.meiaU(); u++) {
+				for (int v = m.vFundo(); v <= m.vFrente(); v++) {
+					if (u != -m.meiaU() && u != m.meiaU() && v != m.vFundo() && v != m.vFrente()) {
+						v = m.vFrente() - 1;
+						continue;
+					}
+					int x = s.x(u, v);
+					int z = s.z(u, v);
+					chega |= com.noCorredor(x, z);
+					assertEquals(sem.cerca(x, z), com.cerca(x, z), "um rombo sem o corredor atravessar a cerca em " + com);
+					// a regra de antes
+					if (Math.abs(u) == m.meiaU() && sem.cerca(x, z) != null && distancia(a, x + 0.5, z + 0.5) <= a.meiaLargura() + com.rasgo) {
+						antes++;
+					}
+				}
+			}
+			assertFalse(chega, "o corredor chega na cerca com o chão alto além das pontas em " + com);
+			dentro++;
+			deAntes += antes > 0 ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o chão 26 acima de H além das pontas: %d saídas e quedas, todas do lado de dentro, a cerca igual;"
+				+ " a regra de antes abriria o rombo em %d delas%n", dentro, deAntes);
+		assertTrue(dentro >= 30, "poucas saídas e quedas do lado de dentro: " + dentro);
+		assertTrue(deAntes > 0, "a prova: a regra de antes não abriria nenhum rombo");
 	}
 
 	/** O que há de errado com o objeto no caminho do acidente (null: nada, ou fora do caminho). */
@@ -699,73 +825,125 @@ class AcidenteDoAeroportoTest {
 
 	// ----------------------------------------------------------------------------------------- a ordem dos chunks
 	/**
-	 * Duas instâncias do mesmo aeroporto (com o acidente), os chunks do corredor pedidos numa ordem embaralhada: as mesmas
-	 * respostas (o acidente, os lugares, a mobília, a marca, a superfície, a cerca, o alvo, o chão do aeroporto, o chão dos
-	 * destroços).
+	 * O mesmo aeroporto (com o acidente) em duas instâncias novas: uma pedida coluna a coluna, em ordem, e a outra chunk a chunk numa
+	 * ordem embaralhada, com o acidente, os lugares e a mobília pedidos só no fim: as mesmas respostas (a marca, a superfície, a
+	 * cerca, o alvo, o chão do aeroporto, o chão dos destroços; o acidente, os lugares, a mobília). A prova (a revisão de
+	 * 08/10/2026: antes, o teste não tinha): a mesma comparação contra o aeroporto do mesmo sítio com outra semente acha colunas
+	 * diferentes.
 	 */
 	@Test
 	void aOrdemDosChunksNaoMudaOAcidente() {
-		Povoados vazio = new Povoados(77, (x, z) -> true);
-		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
 		int colunas = 0;
+		int diferentes = 0;
 		int vistos = 0;
-		for (PlantaDoAeroporto a : comAcidente()) {
-			if (vistos++ >= 6 || DO_MUNDO.contains(a)) {
+		for (PlantaDoAeroporto p : comAcidente()) {
+			if (vistos >= 6 || DO_MUNDO.contains(p)) {
 				continue;
 			}
-			PlantaDoAeroporto b = PlantaDoAeroporto.de(a.sitio(), vazio, semTrem, new Greide((x, z) -> 64), new Desgaste(vazio), PESOS);
-			assertEquals(a.acidentes(), b.acidentes());
-			assertEquals(a.lugaresDeAviao(), b.lugaresDeAviao());
-			assertEquals(a.objetos(), b.objetos());
-			int[] c = caixa(a.acidentes().get(0), 20);
+			vistos++;
+			Sitio s = p.sitio();
+			int[] c = caixa(p.acidentes().get(0), 20);
+			PlantaDoAeroporto a = nova(s);
+			Map<Long, String> emOrdem = new HashMap<>();
+			for (int x = c[0]; x <= c[2]; x++) {
+				for (int z = c[1]; z <= c[3]; z++) {
+					emOrdem.put(chave(x, z), respostas(a, x, z));
+				}
+			}
+			PlantaDoAeroporto b = nova(s);
 			List<int[]> chunks = new ArrayList<>();
 			for (int cx = Math.floorDiv(c[0], 16); cx <= Math.floorDiv(c[2], 16); cx++) {
 				for (int cz = Math.floorDiv(c[1], 16); cz <= Math.floorDiv(c[3], 16); cz++) {
 					chunks.add(new int[] {cx, cz});
 				}
 			}
-			Collections.shuffle(chunks, new Random(5));
+			Collections.shuffle(chunks, new Random(5 + vistos));
 			for (int[] ch : chunks) {
-				for (int x = ch[0] * 16; x < ch[0] * 16 + 16; x++) {
-					for (int z = ch[1] * 16; z < ch[1] * 16 + 16; z++) {
-						assertEquals(a.marca(x, z), b.marca(x, z));
-						assertEquals(a.superficie(x, z), b.superficie(x, z));
-						assertEquals(a.cerca(x, z), b.cerca(x, z));
-						assertEquals(a.alvo(x, z, 70), b.alvo(x, z, 70));
-						assertEquals(a.noChao(x, z), b.noChao(x, z));
-						assertEquals(Arrays.toString(a.chaoDoDestroco(x, z)), Arrays.toString(b.chaoDoDestroco(x, z)));
+				for (int x = Math.max(c[0], ch[0] * 16); x <= Math.min(c[2], ch[0] * 16 + 15); x++) {
+					for (int z = Math.max(c[1], ch[1] * 16); z <= Math.min(c[3], ch[1] * 16 + 15); z++) {
+						assertEquals(emOrdem.get(chave(x, z)), respostas(b, x, z), "a coluna " + x + "," + z + " de " + p);
 						colunas++;
 					}
 				}
 			}
+			assertEquals(a.acidentes(), b.acidentes());
+			assertEquals(a.lugaresDeAviao(), b.lugaresDeAviao());
+			assertEquals(a.objetos(), b.objetos());
+			assertEquals(p.acidentes(), b.acidentes());
+			if (vistos == 1) {
+				// a prova: o mesmo sítio com outra semente
+				Sitio outro = new Sitio(s.metropole(), s.classe(), s.medidas(), s.cx(), s.cz(), s.emX(), s.sv(), s.folga(), s.rumo(), s.uT(), s.uG(),
+						s.recusados(), s.semente() + 1);
+				PlantaDoAeroporto d = nova(outro);
+				for (int x = c[0]; x <= c[2]; x++) {
+					for (int z = c[1]; z <= c[3]; z++) {
+						diferentes += emOrdem.get(chave(x, z)).equals(respostas(d, x, z)) ? 0 : 1;
+					}
+				}
+			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks do acidente: %d colunas iguais%n", colunas);
-		assertTrue(colunas > 0);
+		System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks do acidente: %d colunas iguais em %d aeroportos; a prova, outra semente: %d diferentes%n",
+				colunas, vistos, diferentes);
+		assertTrue(colunas > 0 && vistos == 6);
+		assertTrue(diferentes > 0, "a prova: outra semente dá as mesmas colunas");
+	}
+
+	/** Uma instância nova da planta do sítio sintético (com o acidente), com tudo novo (os povoados, a ferrovia, o chão, o desgaste). */
+	private static PlantaDoAeroporto nova(Sitio s) {
+		Povoados p = new Povoados(77, (x, z) -> true);
+		return PlantaDoAeroporto.de(s, p, new Ferrovias(p, (x, z) -> 64, Ferrovias.SEM_VULCOES), new Greide((x, z) -> 64), new Desgaste(p), PESOS);
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/** O que a planta responde na coluna (x, z): a marca, a superfície, a cerca, o alvo, o chão do aeroporto e o dos destroços. */
+	private static String respostas(PlantaDoAeroporto p, int x, int z) {
+		return p.marca(x, z) + "|" + p.superficie(x, z) + "|" + p.cerca(x, z) + "|" + p.alvo(x, z, 70) + "|" + p.noChao(x, z) + "|"
+				+ Arrays.toString(p.chaoDoDestroco(x, z));
 	}
 
 	// ----------------------------------------------------------------------------------------------- o custo
-	/** O custo: a planta com o acidente em até 3 vezes a sem ele (a conta do corredor é uma vez por aeroporto). */
+	/**
+	 * O custo: o acidente (a conta do corredor, uma vez por aeroporto) custa até CUSTO_DO_ACIDENTE a mais por planta, na média de
+	 * 40 sítios sintéticos com o acidente; de cada planta, o menor tempo de 3 rodadas (a máquina dividida com os outros testes
+	 * atrasa uma rodada, não as três). Antes da revisão de 08/10/2026, o teste aceitava 3 vezes a planta sem o acidente mais 40 ms
+	 * (10 vezes o custo dela: não reprovava nada). A prova foi feita uma vez, à mão (o doc 12): com o pertoDeRua de antes (a curva
+	 * inteira de cada rua em cada ponto do corredor), reprova.
+	 */
 	@Test
 	void oAcidenteCustaPouco() {
-		Povoados vazio = new Povoados(77, (x, z) -> true);
-		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
 		Greide g = new Greide((x, z) -> 64);
-		long com = 0;
-		long sem = 0;
-		int n = 0;
+		List<Sitio> sitios = new ArrayList<>();
 		for (PlantaDoAeroporto p : comAcidente()) {
-			if (n++ >= 40 || DO_MUNDO.contains(p)) {
-				continue;
+			if (sitios.size() < 40 && !DO_MUNDO.contains(p)) {
+				sitios.add(p.sitio());
 			}
-			long t0 = System.nanoTime();
-			PlantaDoAeroporto.de(p.sitio(), vazio, semTrem, g, desgaste, PESOS, true);
-			long t1 = System.nanoTime();
-			PlantaDoAeroporto.de(p.sitio(), vazio, semTrem, g, desgaste, PESOS, false);
-			com += t1 - t0;
-			sem += System.nanoTime() - t1;
 		}
-		System.out.printf(Locale.ROOT, "[medida] a planta com o acidente: %.1f ms, sem ele: %.1f ms (média de %d)%n", com / 1e6 / Math.min(n, 40),
-				sem / 1e6 / Math.min(n, 40), Math.min(n, 40));
-		assertTrue(com < 3 * sem + 40_000_000L * Math.min(n, 40), "o acidente custa demais");
+		int n = sitios.size();
+		long[] com = new long[n];
+		long[] sem = new long[n];
+		Arrays.fill(com, Long.MAX_VALUE);
+		Arrays.fill(sem, Long.MAX_VALUE);
+		for (int rodada = 0; rodada < 3; rodada++) {
+			for (int i = 0; i < n; i++) {
+				long t0 = System.nanoTime();
+				PlantaDoAeroporto.de(sitios.get(i), vazio, semTrem, g, desgaste, PESOS, true);
+				long t1 = System.nanoTime();
+				PlantaDoAeroporto.de(sitios.get(i), vazio, semTrem, g, desgaste, PESOS, false);
+				com[i] = Math.min(com[i], t1 - t0);
+				sem[i] = Math.min(sem[i], System.nanoTime() - t1);
+			}
+		}
+		long somaCom = Arrays.stream(com).sum();
+		long somaSem = Arrays.stream(sem).sum();
+		System.out.printf(Locale.ROOT, "[medida] a planta com o acidente: %.2f ms, sem ele: %.2f ms (o menor de 3 rodadas, média de %d)%n", somaCom / 1e6 / n,
+				somaSem / 1e6 / n, n);
+		assertTrue(n == 40, "poucos sítios com o acidente: " + n);
+		assertTrue(somaCom - somaSem < CUSTO_DO_ACIDENTE * n, "o acidente custa demais: " + (somaCom - somaSem) / 1e6 / n + " ms a mais por planta");
 	}
+
+	/** O teto do custo do acidente, por planta (ns): 3 ms (medido em 08/10/2026: ~1,1 ms; antes da revisão, 4 a 6 ms). */
+	private static final long CUSTO_DO_ACIDENTE = 3_000_000L;
 }
