@@ -69,7 +69,8 @@ Comece aqui:
   a pista, os prédios, o acesso, a cerca, a mobília e o estrago. Ver [[12-os-aeroportos]].
 - **M4A2a (a base dos aviões e a fatia vertical, o jato_medio) feito e fotografado em 08/10/2026** (fotos em
   `docs/design/fotos/m4a2a/`); o dono escolheu o casco de placas e a ferrugem "Mais fina e menos": o desgaste refeito na conta no
-  mesmo dia (o parado em pontos e escorridos, o destroço e o queimado numa camada própria), sem fotos (o roteiro
+  mesmo dia (o parado em pontos e escorridos, o destroço numa camada própria e, na revisão, a fuligem do queimado em outra, com a
+  regra dela: o fogo sobe), sem fotos (o roteiro
   `mods/dev/roteiros/m4a2a-ferrugem.txt`); nenhum avião nos aeroportos ainda. Ver [[13-os-avioes]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).

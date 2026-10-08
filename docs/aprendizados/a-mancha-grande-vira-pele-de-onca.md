@@ -3,7 +3,7 @@ title: A mancha grande de desgaste vira pele de onça; o objeto parado se desgas
 atualizado: 08/10/2026
 forca: FORTE
 tema: jogo
-responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece camuflagem" · "mais enferrujado" · "o veículo novo precisa de ferrugem"
+responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece camuflagem" · "mais enferrujado" · "o veículo novo precisa de ferrugem" · "o queimado (a fuligem) parece camuflagem"
 ---
 
 ## A regra
@@ -30,6 +30,13 @@ responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece c
   pele laranja de 0,3 a 1,2% na pouca, de 0,8 a 1,9% na média e de 1,7 a 3,5% na muita, a maior mancha
   de 1 a 10 texels; a sujeira (as emendas, os escorridos, o pó, a barriga) faz o resto. A mancha pesada
   ficou numa camada própria, só do destroço (de 43 a 65% da seção, manchas de até 3.006 texels).
+- **O queimado (a revisão do M4A2a, 08/10/2026):** a fuligem na máscara do destroço (o ruído com limiar,
+  mais denso embaixo, com os escorridos que descem das janelas) tingida de preto saiu uma camuflagem
+  cinza na prévia, o mesmo erro com outra cor. A fuligem ganhou a regra dela, numa camada própria: o
+  fogo SOBE (a coroa, as plumas que saem das janelas e das portas, a borda rasgada, a raiz da asa),
+  nada embaixo, e a cor queimada domina. Medido: acima das janelas de 31 a 85% com a fuligem, abaixo
+  delas de 0 a 2,4%, embaixo de 0,9 a 1,6%, a casca toda de 18 a 33% (a máscara do destroço: 49,6,
+  45,3 e 74,9%).
 
 ## Como usar
 - Todo veículo, prop ou prédio novo com desgaste: comece pelos lugares (as emendas, as bordas, o aço,
@@ -38,13 +45,17 @@ responde: "vamos pôr ferrugem (sujeira, desgaste) em X" · "a ferrugem parece c
   e o laranja fica no aço e nos parafusos.
 - Ponha o teto da mancha ligada e o teto da cor no teste do gerador (a prova: uma mancha de 12 x 12 de
   propósito tem de reprovar).
+- O fogo (o queimado): a fuligem de onde a fumaça sai e para cima (as aberturas, a coroa, a borda
+  rasgada), sobre a cor queimada; meça a fuligem acima e abaixo das aberturas e embaixo, e a parte em
+  comum com a mancha do destroço (a prova: a máscara do destroço no lugar dela tem de reprovar).
 
 ## Os limites
 - **A prévia engana para mais e para menos:** a prévia ampliada mostra cada ponto; o jogo, a 40 m,
   mostra a média. A palavra final é a foto no jogo.
 - Pouco demais some (o avião "novo"): o grau mais baixo ainda precisa das linhas sujas das emendas.
 - A mancha pesada no destroço também é padrão se todo destroço for igual: o grau de destruição muda a
-  chance, e o fogo troca a cor (a fuligem, sem laranja).
+  chance. O fogo não é a mancha do destroço pintada de preto: a fuligem tem o lugar dela (de onde a
+  fumaça sai, e para cima), e o teste mede a altura e a parte em comum com o destroço.
 
 ## De onde veio
 `lab/veiculos/_aviao.py` ("o desgaste": desgaste, GRAUS, RegraDoDesgaste) · `lab/gera_carros.py` (propensao) ·

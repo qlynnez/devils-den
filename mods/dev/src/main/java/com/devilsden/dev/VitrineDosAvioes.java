@@ -611,9 +611,9 @@ final class VitrineDosAvioes {
 	}
 
 	/**
-	 * O médio queimado: a pintura do esquema desbotada pelo calor (PinturasDeAviao.queimada) e a ferrugem QUEIMADO (a camada 4 tingida
-	 * com a fuligem, sem laranja: ⛑ 08/10/2026, o desgaste refeito; antes, a cor era a fuligem e a ferrugem 3 punha manchas laranja
-	 * por cima), sem o vidro, a coroa queimada nos tonéis, sem o trem (o do nariz arrancado; do principal, os tocos e as pernas
+	 * O médio queimado: a pintura do esquema desbotada pelo calor (PinturasDeAviao.queimada) e a ferrugem QUEIMADO (a camada 5, a
+	 * fuligem com a regra dela, tingida, sem laranja: ⛑ 08/10/2026, o desgaste refeito e a revisão; antes, a cor era a fuligem e a
+	 * ferrugem 3 punha manchas laranja por cima, e depois a camada 4 do destroço tingida de preto saía uma camuflagem cinza), sem o vidro, a coroa queimada nos tonéis, sem o trem (o do nariz arrancado; do principal, os tocos e as pernas
 	 * dobradas), de barriga: pedido nas naceles e na barriga do nariz, com as guardas (os cantos das caixas de todas as seções:
 	 * PoseNosApoios.guardas) e o centro de massa (a revisão do M4A2a). No médio, o centro de massa fica atrás das naceles: o avião tomba
 	 * para trás até a barriga de trás encostar (o nariz ~6 graus para cima); no curto e no longo, fica sobre as naceles, quase reto.

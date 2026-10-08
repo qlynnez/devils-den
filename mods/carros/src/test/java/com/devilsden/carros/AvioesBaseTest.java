@@ -1803,8 +1803,9 @@ class AvioesBaseTest {
 	/*
 	 * ⛑ 08/10/2026, o desgaste refeito: o dono viu as fotos do M4A2a (a ferrugem em manchas laranja grandes, a "pele de onça" dos carros)
 	 * e escolheu "Mais fina e menos". O avião PARADO (as camadas 1 a 3) tem a ferrugem em pontos e escorridos, pouca na pele; a pesada,
-	 * em manchas, só na camada 4 (o destroço), e o queimado é a mesma camada tingida com a fuligem, sem laranja (lab/veiculos/_aviao.py,
-	 * "o desgaste"). Medido antes, na camada 3: de 43 a 57% da pele laranja e a maior mancha ligada até 7.662 texels.
+	 * em manchas, só na camada 4 (o destroço), e o queimado tem a fuligem na camada 5, com a regra dela, sem laranja (lab/veiculos/_aviao.py,
+	 * "o desgaste"; a revisão: era a camada 4 tingida com a fuligem). Medido antes, na camada 3: de 43 a 57% da pele laranja e a maior
+	 * mancha ligada até 7.662 texels.
 	 */
 
 	/** A parte laranja da pele de cada grau no avião parado (o teto; proposta do agente, com a medida de 08/10/2026 abaixo dele). */
@@ -1967,7 +1968,7 @@ class AvioesBaseTest {
 				"a prova dos graus iguais");
 	}
 
-	/** A camada 4 (o destroço e o queimado) tingida, como o CarroRenderer desenha: o cinza vezes a tinta. */
+	/** A camada em tons de cinza (a 4, o destroço; a 5, o queimado) tingida, como o CarroRenderer desenha: o cinza vezes a tinta. */
 	private static int tingido(int argb, int tinta) {
 		int l = argb & 255;
 		int r = ((tinta >> 16) & 255) * l / 255;
@@ -1981,26 +1982,35 @@ class AvioesBaseTest {
 	 * opaco cujo bloco 2 x 2 da pintura (ou dos detalhes) não é todo visível (apareceria no furo da janela ou fora da planta).
 	 */
 	private static List<String> camadaDoDestroco(String quem, BufferedImage destroco, BufferedImage pintura, BufferedImage detalhes) {
+		return camadaReduzida(quem, "a camada 4", destroco, pintura, detalhes, 2);
+	}
+
+	/**
+	 * Os problemas de uma camada em tons de cinza reduzida 'fator' vezes (a 4, o destroço, 2; a 5, o queimado, FULIGEM_FATOR): o tamanho,
+	 * o texel que não é cinza e o texel opaco cujo bloco fator x fator da pintura (ou dos detalhes) não é todo visível.
+	 */
+	private static List<String> camadaReduzida(String quem, String qual, BufferedImage camada, BufferedImage pintura, BufferedImage detalhes,
+			int fator) {
 		List<String> p = new ArrayList<>();
-		if (destroco.getWidth() != pintura.getWidth() / 2 || destroco.getHeight() != pintura.getHeight() / 2) {
-			p.add(quem + ": a camada 4 com " + destroco.getWidth() + " x " + destroco.getHeight() + " (a pintura, " + pintura.getWidth() + " x "
+		if (camada.getWidth() != pintura.getWidth() / fator || camada.getHeight() != pintura.getHeight() / fator) {
+			p.add(quem + ": " + qual + " com " + camada.getWidth() + " x " + camada.getHeight() + " (a pintura, " + pintura.getWidth() + " x "
 					+ pintura.getHeight() + ")");
 			return p;
 		}
 		int cinzas = 0;
 		int soltos = 0;
-		for (int v = 0; v < destroco.getHeight(); v++) {
-			for (int u = 0; u < destroco.getWidth(); u++) {
-				int a = destroco.getRGB(u, v);
+		for (int v = 0; v < camada.getHeight(); v++) {
+			for (int u = 0; u < camada.getWidth(); u++) {
+				int a = camada.getRGB(u, v);
 				if ((a >>> 24) == 0) {
 					continue;
 				}
 				if (((a >> 16) & 255) != (a & 255) || ((a >> 8) & 255) != (a & 255)) {
 					cinzas++;
 				}
-				for (int k = 0; k < 4; k++) {
-					int x = 2 * u + (k & 1);
-					int y = 2 * v + (k >> 1);
+				for (int k = 0; k < fator * fator; k++) {
+					int x = fator * u + k % fator;
+					int y = fator * v + k / fator;
 					if ((pintura.getRGB(x, y) >>> 24) == 0 && (detalhes.getRGB(x, y) >>> 24) == 0) {
 						soltos++;
 						break;
@@ -2009,10 +2019,10 @@ class AvioesBaseTest {
 			}
 		}
 		if (cinzas > 0) {
-			p.add(quem + ": " + cinzas + " texels da camada 4 que não são cinza");
+			p.add(quem + ": " + cinzas + " texels d" + qual.substring(1) + " que não são cinza");
 		}
 		if (soltos > 0) {
-			p.add(quem + ": " + soltos + " texels da camada 4 fora do que se vê (o furo, fora da planta)");
+			p.add(quem + ": " + soltos + " texels d" + qual.substring(1) + " fora do que se vê (o furo, fora da planta)");
 		}
 		return p;
 	}
@@ -2125,6 +2135,249 @@ class AvioesBaseTest {
 		assertFalse(camadaDoDestroco("prova", colorida, pintura, detalhes).isEmpty(), "a prova do texel colorido");
 		assertTrue(laranja(tingido(0xFFFFFFFF, PinturasDeAviao.TINTA_DO_DESTROCO)), "a prova: a tinta do destroço é laranja");
 		assertTrue(laranja(0xFF000000 | 0xB0652F), "a prova: a cor 2 laranja do NA2 sem o calor é laranja");
+	}
+
+	// ============================================================================================ a fuligem do queimado (a revisão, 08/10/2026)
+
+	/*
+	 * ⛑ 08/10/2026, a revisão do desgaste: o queimado era a camada 4 (a máscara do destroço: as manchas iguais pela seção inteira, mais
+	 * densas embaixo, com os escorridos que DESCEM das janelas) tingida de preto, uma camuflagem cinza na prévia. Agora a fuligem tem a
+	 * regra dela, na camada 5 (o <tipo>_ferrugem_5.png, em um quarto da resolução: lab/veiculos/_aviao.py, fuligem e
+	 * camada_do_queimado): o fogo SOBE (a coroa, as plumas das janelas e das portas, a borda rasgada), nada embaixo.
+	 */
+
+	/** A redução da camada 5 (a mesma do FULIGEM_FATOR do _aviao.py: o teste lê). */
+	static final int FULIGEM_FATOR = 4;
+	/**
+	 * As placas de baixo do casco (o meio da face abaixo de y = -15) quase sem fuligem: no máximo isto delas (medido de 0,9 a 1,6%,
+	 * 08/10/2026: a volta da porta do porão e 1 px do bloco de 4 x 4 que divide duas placas no PNG; a máscara do destroço, 74,9%).
+	 */
+	static final double FULIGEM_EMBAIXO = 0.05;
+	/**
+	 * Acima das janelas (y de 14 a 26) a fuligem cobre pelo menos o dobro de abaixo delas (y de -6 a 6) mais isto (medido: acima de 31
+	 * a 85%, abaixo de 0 a 2,4%; a máscara do destroço, 49,6 e 45,3%).
+	 */
+	static final double FULIGEM_SOBE = 0.10;
+	/**
+	 * A fuligem não é a mancha do destroço: a parte comum das duas (a interseção sobre a união, nos texels da pintura) até isto (medido
+	 * de 0 a 0,43).
+	 */
+	static final double FULIGEM_COMUM = 0.5;
+	/**
+	 * A maior mancha ligada da fuligem grossa (o L até 0,5; texels da camada 5, 4 vizinhos; medido de 0 a 221: a coroa do tonel b). A
+	 * prova: a seção toda preta (o queimado de antes da revisão do desgaste, a pintura na cor da fuligem) passa.
+	 */
+	static final int FULIGEM_MANCHA = 400;
+
+	/** A camada reduzida 'fator' vezes no texel (u, v) da pintura: opaca? */
+	private static boolean marcada(BufferedImage camada, int fator, int u, int v) {
+		int x = u / fator;
+		int y = v / fator;
+		return x < camada.getWidth() && y < camada.getHeight() && (camada.getRGB(x, y) >>> 24) != 0;
+	}
+
+	/**
+	 * A fuligem pela altura nas placas do casco (a face de fora a 29,5 px ou mais do eixo; o meio da face): {acima das janelas (y de 14 a
+	 * 26), abaixo delas (y de -6 a 6), embaixo (y abaixo de -15), toda a casca}, a parte dos texels opacos da pintura com a camada.
+	 */
+	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura) throws IOException {
+		double[] com = new double[4];
+		double[] todos = new double[4];
+		for (Cubo c : cubos(t)) {
+			if (!c.normal() || c.nula("up") || c.extra() != null || c.emPrefixo("vidro_")) {
+				continue;
+			}
+			double[][] q = c.face("up");
+			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
+			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+			if (Math.hypot(x, y) < CASCA - ESPESSURA) {
+				continue;
+			}
+			int faixa = y >= 14 && y <= 26 ? 0 : Math.abs(y) <= 6 ? 1 : y < -15 ? 2 : -1;
+			int[] r = regiao(c, "up");
+			for (int v = r[1]; v < r[1] + r[3]; v++) {
+				for (int u = r[0]; u < r[0] + r[2]; u++) {
+					if ((pintura.getRGB(u, v) >>> 24) == 0) {
+						continue;
+					}
+					boolean m = marcada(camada, fator, u, v);
+					todos[3]++;
+					com[3] += m ? 1 : 0;
+					if (faixa >= 0) {
+						todos[faixa]++;
+						com[faixa] += m ? 1 : 0;
+					}
+				}
+			}
+		}
+		return new double[] {com[0] / Math.max(1, todos[0]), com[1] / Math.max(1, todos[1]), com[2] / Math.max(1, todos[2]),
+			com[3] / Math.max(1, todos[3])};
+	}
+
+	/** O fogo sobe: a fuligem acima das janelas bem mais que abaixo, e quase nada embaixo (sem o "baixo" da máscara do destroço). */
+	private static List<String> fuligemSobe(String quem, double[] f) {
+		List<String> p = new ArrayList<>();
+		if (f[2] > FULIGEM_EMBAIXO) {
+			p.add(String.format(Locale.ROOT, "%s: a fuligem embaixo em %.1f%% (o teto, %.0f%%)", quem, 100 * f[2], 100 * FULIGEM_EMBAIXO));
+		}
+		if (f[0] < 2 * f[1] + FULIGEM_SOBE) {
+			p.add(String.format(Locale.ROOT, "%s: a fuligem não sobe (acima das janelas %.1f%%, abaixo %.1f%%)", quem, 100 * f[0], 100 * f[1]));
+		}
+		return p;
+	}
+
+	/** A parte comum de duas camadas reduzidas (a interseção sobre a união), nos texels opacos da pintura. */
+	private static double comum(BufferedImage a, int fa, BufferedImage b, int fb, BufferedImage pintura) {
+		int e = 0;
+		int ou = 0;
+		for (int v = 0; v < pintura.getHeight(); v++) {
+			for (int u = 0; u < pintura.getWidth(); u++) {
+				if ((pintura.getRGB(u, v) >>> 24) == 0) {
+					continue;
+				}
+				boolean ma = marcada(a, fa, u, v);
+				boolean mb = marcada(b, fb, u, v);
+				e += ma && mb ? 1 : 0;
+				ou += ma || mb ? 1 : 0;
+			}
+		}
+		return e / (double) Math.max(1, ou);
+	}
+
+	/** A fuligem grossa (o L até 0,5) da camada 5. */
+	private static boolean grossa(int argb) {
+		return (argb >>> 24) != 0 && (argb & 255) <= 128;
+	}
+
+	@Test
+	void aFuligemDoQueimadoSobeENaoEAManchaDoDestroco() throws IOException {
+		List<String> problemas = new ArrayList<>();
+		for (TipoDeCarro t : avioes()) {
+			Path p5 = TEXTURAS.resolve(t.nome() + "_ferrugem_5.png");
+			if (!Files.exists(p5)) {
+				problemas.add(t + ": sem a camada 5 (o queimado)");
+				continue;
+			}
+			BufferedImage fuligem = ImageIO.read(p5.toFile());
+			BufferedImage destroco = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png").toFile());
+			BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
+			BufferedImage detalhes = ImageIO.read(TEXTURAS.resolve(t.nome() + "_detalhes_inteiro.png").toFile());
+			List<String> camada = camadaReduzida(t + "", "a camada 5", fuligem, pintura, detalhes, FULIGEM_FATOR);
+			problemas.addAll(camada);
+			if (!camada.isEmpty()) {
+				continue;
+			}
+			int marcados = 0;
+			int laranjas = 0;
+			for (int v = 0; v < fuligem.getHeight(); v++) {
+				for (int u = 0; u < fuligem.getWidth(); u++) {
+					int a = fuligem.getRGB(u, v);
+					if ((a >>> 24) != 0) {
+						marcados++;
+						laranjas += laranja(tingido(a, PinturasDeAviao.TINTA_DO_QUEIMADO)) ? 1 : 0;
+					}
+				}
+			}
+			double parte = comum(fuligem, FULIGEM_FATOR, destroco, 2, pintura);
+			int mancha = maiorMancha(fuligem, AvioesBaseTest::grossa);
+			String alturas = "";
+			if (papel(t).daFuselagem()) {
+				double[] f = fuligemPelaAltura(t, fuligem, FULIGEM_FATOR, pintura);
+				alturas = String.format(Locale.ROOT, "; nas placas, acima das janelas %.1f%%, abaixo %.1f%%, embaixo %.1f%%, toda a casca %.1f%%",
+						100 * f[0], 100 * f[1], 100 * f[2], 100 * f[3]);
+				problemas.addAll(fuligemSobe(t + "", f));
+				if (marcados == 0) {
+					problemas.add(t + ": a fuselagem queimada sem fuligem");
+				}
+			}
+			System.out.println(String.format(Locale.ROOT, "[fuligem] %s: a camada 5 %d x %d, %d texels com fuligem (%d laranja com a tinta), em"
+					+ " comum com o destroço %.2f, a maior mancha grossa %d texels%s", t, fuligem.getWidth(), fuligem.getHeight(), marcados, laranjas,
+					parte, mancha, alturas));
+			if (laranjas > 0) {
+				problemas.add(t + ": o queimado com " + laranjas + " texels laranja");
+			}
+			if (parte > FULIGEM_COMUM) {
+				problemas.add(String.format(Locale.ROOT, "%s: a fuligem é a mancha do destroço (em comum %.2f; o teto, %.2f)", t, parte, FULIGEM_COMUM));
+			}
+			if (mancha > FULIGEM_MANCHA) {
+				problemas.add(t + ": a fuligem grossa numa mancha de " + mancha + " texels (o teto, " + FULIGEM_MANCHA + ")");
+			}
+		}
+		assertEquals(List.of(), problemas);
+		// a redução é a mesma do _aviao.py
+		String py = Files.readString(Path.of("../../lab/veiculos/_aviao.py"), StandardCharsets.UTF_8);
+		Matcher fator = Pattern.compile("(?m)^FULIGEM_FATOR = (\\d+)").matcher(py);
+		assertTrue(fator.find(), "o FULIGEM_FATOR no _aviao.py");
+		assertEquals(FULIGEM_FATOR, Integer.parseInt(fator.group(1)), "o FULIGEM_FATOR no _aviao.py");
+		// a prova: o queimado de antes (a máscara do destroço, a camada 4) no lugar da fuligem: não sobe (mais embaixo que acima das
+		// janelas), é toda em comum com o destroço; e uma camada 5 com um texel fora do que se vê, ou colorido
+		TipoDeCarro t = TipoDeCarro.AVIAO_JM_TONEL_A;
+		BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
+		BufferedImage detalhes = ImageIO.read(TEXTURAS.resolve(t.nome() + "_detalhes_inteiro.png").toFile());
+		BufferedImage antes = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png").toFile());
+		double[] f = fuligemPelaAltura(t, antes, 2, pintura);
+		System.out.println(String.format(Locale.ROOT, "[fuligem] a prova (a máscara do destroço): acima das janelas %.1f%%, abaixo %.1f%%,"
+				+ " embaixo %.1f%%", 100 * f[0], 100 * f[1], 100 * f[2]));
+		assertFalse(fuligemSobe("prova", f).isEmpty(), "a prova: a máscara do destroço não sobe");
+		assertTrue(comum(antes, 2, antes, 2, pintura) > FULIGEM_COMUM, "a prova: a máscara do destroço é toda em comum com ela mesma");
+		BufferedImage preta = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png").toFile());
+		for (int v = 0; v < preta.getHeight(); v++) {
+			for (int u = 0; u < preta.getWidth(); u++) {
+				boolean visivel = true;
+				for (int k = 0; k < FULIGEM_FATOR * FULIGEM_FATOR && visivel; k++) {
+					visivel = (pintura.getRGB(FULIGEM_FATOR * u + k % FULIGEM_FATOR, FULIGEM_FATOR * v + k / FULIGEM_FATOR) >>> 24) != 0;
+				}
+				if (visivel) {
+					preta.setRGB(u, v, 0xFF282828);
+				}
+			}
+		}
+		assertTrue(maiorMancha(preta, AvioesBaseTest::grossa) > FULIGEM_MANCHA, "a prova: a seção toda preta passa do teto da mancha");
+		BufferedImage torta = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png").toFile());
+		int solto = -1;
+		for (int i = 0; i < torta.getWidth() * torta.getHeight() && solto < 0; i++) {
+			int u = i % torta.getWidth();
+			int v = i / torta.getWidth();
+			if ((pintura.getRGB(FULIGEM_FATOR * u, FULIGEM_FATOR * v) >>> 24) == 0 && (detalhes.getRGB(FULIGEM_FATOR * u, FULIGEM_FATOR * v) >>> 24) == 0) {
+				solto = i;
+			}
+		}
+		assertTrue(solto >= 0, "a prova: um texel transparente na pintura do tonel");
+		torta.setRGB(solto % torta.getWidth(), solto / torta.getWidth(), 0xFF808080);
+		assertFalse(camadaReduzida("prova", "a camada 5", torta, pintura, detalhes, FULIGEM_FATOR).isEmpty(), "a prova do texel fora do que se vê");
+		BufferedImage colorida = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png").toFile());
+		for (int i = 0; i < colorida.getWidth() * colorida.getHeight(); i++) {
+			if ((colorida.getRGB(i % colorida.getWidth(), i / colorida.getWidth()) >>> 24) != 0) {
+				colorida.setRGB(i % colorida.getWidth(), i / colorida.getWidth(), 0xFF9C5424);
+				break;
+			}
+		}
+		assertFalse(camadaReduzida("prova", "a camada 5", colorida, pintura, detalhes, FULIGEM_FATOR).isEmpty(), "a prova do texel colorido");
+	}
+
+	@Test
+	void aCamadaQueOJogoDesenhaPelaFerrugem() {
+		// o CarroRenderer pela PinturasDeAviao.camada: a 5 com a camada do queimado; sem ela, a 4 (tingida com a fuligem pela ficha); sem
+		// a camada 4, a 3 (a muita do parado); os outros veículos (sem a 4 e a 5) nunca passam da 3
+		assertEquals(0, PinturasDeAviao.camada(0, true, true));
+		for (int k = 1; k <= 3; k++) {
+			assertEquals(k, PinturasDeAviao.camada(k, true, true));
+			assertEquals(k, PinturasDeAviao.camada(k, false, false));
+		}
+		assertEquals(PinturasDeAviao.DESTROCO, PinturasDeAviao.camada(PinturasDeAviao.DESTROCO, true, true));
+		assertEquals(PinturasDeAviao.QUEIMADO, PinturasDeAviao.camada(PinturasDeAviao.QUEIMADO, true, true));
+		assertEquals(PinturasDeAviao.DESTROCO, PinturasDeAviao.camada(PinturasDeAviao.QUEIMADO, true, false));
+		assertEquals(3, PinturasDeAviao.camada(PinturasDeAviao.DESTROCO, false, false));
+		assertEquals(3, PinturasDeAviao.camada(PinturasDeAviao.QUEIMADO, false, false));
+		assertEquals(PinturasDeAviao.TINTA_DO_QUEIMADO, PinturasDeAviao.tinta(PinturasDeAviao.QUEIMADO));
+		// todo avião tem as duas camadas (a ficha de 4 ou 5 nunca cai na 3 num avião)
+		for (TipoDeCarro t : avioes()) {
+			assertEquals(PinturasDeAviao.QUEIMADO, PinturasDeAviao.camada(PinturasDeAviao.QUEIMADO, Files.exists(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png")),
+					Files.exists(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png"))), t + ": a camada do queimado");
+		}
+		// a prova: a regra de antes da revisão (o destroço e o queimado na mesma camada 4) desenharia o queimado com a máscara do destroço
+		java.util.function.IntUnaryOperator antes = f -> f >= PinturasDeAviao.DESTROCO ? PinturasDeAviao.DESTROCO : Math.min(3, f);
+		assertFalse(antes.applyAsInt(PinturasDeAviao.QUEIMADO) == PinturasDeAviao.QUEIMADO, "a prova: a regra de antes cai na camada 4");
 	}
 
 	/** A cor (R, G, B) de uma constante do _aviao.py ("NOME = (r, g, b)"), em 0xRRGGBB. */

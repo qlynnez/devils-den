@@ -22,7 +22,7 @@ num .bbmodel que o dono pode abrir no Blockbench; o jogo le o mesmo arquivo (Mod
   transparente onde nao e' pintura), <tipo>_detalhes_<vidro>.png (vidro, pneu, farol, interior...;
   transparente onde e' so' pintura) com os vidros inteiro, trincado e sem, e
   <tipo>_ferrugem_<1..3>.png (manchas por cima da pintura; os aviões também têm o <tipo>_ferrugem_4.png, o destroço em
-  meia resolução: lab/veiculos/_aviao.py).
+  meia resolução, e o <tipo>_ferrugem_5.png, a fuligem do queimado em um quarto: lab/veiculos/_aviao.py).
 - Arte NOSSA, do zero: nada copiado da Mojang.
 
 - Os AMASSADOS (lab/amassados.py): cada zona (frente, traseira, teto, lado_e, lado_d) ganha as formas amassadas,
@@ -1248,6 +1248,14 @@ def main():
             salvar(destroco, caminho4)
         elif os.path.exists(caminho4):
             os.remove(caminho4)
+        # a ferrugem 5 dos aviões (⛑ 08/10/2026, a revisão do desgaste: a fuligem do queimado, com a regra dela, em tons de cinza e
+        # em um quarto da resolução; lab/veiculos/_aviao.py, camada_do_queimado): também só os tipos AVIAO
+        caminho5 = os.path.join(TEXTURAS, f"{nome}_ferrugem_5.png")
+        queimado = getattr(m, "ferrugem_queimado", None)
+        if queimado is not None:
+            salvar(queimado, caminho5)
+        elif os.path.exists(caminho5):
+            os.remove(caminho5)
         # a previa do Blockbench: a pintura num vermelho desbotado, os detalhes e a ferrugem media
         previa = base.astype(float)
         previa[..., :3] *= np.array([0.62, 0.30, 0.26])

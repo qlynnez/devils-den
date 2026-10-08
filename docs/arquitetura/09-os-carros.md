@@ -683,7 +683,8 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   rodas, a porta aberta, os acessórios e os amassados pedidos (--amassado frente=2).
 - As texturas, por tipo (256 ou 512 de largura, a altura que couber): `<tipo>_pintura.png`,
   `<tipo>_pintura2.png` (os de duas cores), `<tipo>_detalhes_<inteiro|trincado|sem>.png` e
-  `<tipo>_ferrugem_<1|2|3>.png` (os aviões também têm o `<tipo>_ferrugem_4.png`, o destroço, em meia resolução). Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
+  `<tipo>_ferrugem_<1|2|3>.png` (os aviões também têm o `<tipo>_ferrugem_4.png`, o destroço, em meia resolução, e o
+  `<tipo>_ferrugem_5.png`, a fuligem do queimado, em um quarto: [[13-os-avioes]]). Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
   amassados e dos tipos novos, 7 MB); os 11 do M4A1b, 28,9 MB, e o vagão do metrô, 5,2 MB (a seção dos trens: o tipo sem vidro só tem o
   `_detalhes_inteiro.png`, e a altura da textura deles não é potência de 2).
 - **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a

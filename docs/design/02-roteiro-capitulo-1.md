@@ -555,9 +555,10 @@ cada um com fotos:
   fotografada** (a vitrine `/dd aviao vitrine`, as fotos em `fotos/m4a2a/`; [[../arquitetura/13-os-avioes]]); o dono escolheu o
   casco de placas e a ferrugem "Mais fina e menos" ([[01-capitulo-1-ambientacao]]). **O desgaste refeito na conta no mesmo dia**
   (o parado com a pintura desbotada e suja e a ferrugem em pontos e escorridos; a ferrugem pesada só no destroço; o queimado com a
-  fuligem, sem laranja; o tonel em degraus fora do código), **esperando as fotos no jogo** (o roteiro
-  `mods/dev/roteiros/m4a2a-ferrugem.txt`). Nenhum avião nos aeroportos ainda. As outras partes seguem o plano
-  (`docs/design/estudos/m4a2/plano.md`, 8.3); a pergunta P1 (a textura) tem o número medido (11,76 MB na fatia).
+  fuligem, sem laranja, e, na revisão, com a regra dela: sobe das janelas, das portas e da coroa, numa camada própria; o tonel em
+  degraus fora do código), **esperando as fotos no jogo** (o roteiro `mods/dev/roteiros/m4a2a-ferrugem.txt`; o queimado, proposta do
+  agente, o dono vê antes de a parte e2 usar o fogo). Nenhum avião nos aeroportos ainda. As outras partes seguem o plano
+  (`docs/design/estudos/m4a2/plano.md`, 8.3); a pergunta P1 (a textura) tem o número medido (11,87 MB na fatia).
 - **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
   próprios ([[loot-overhaul-futuro]]); uns vazios, já saqueados.

@@ -51,11 +51,13 @@ public final class ModelosDosCarros implements SimpleSynchronousResourceReloadLi
 						&& recursos.getResource(DevilsDenCarros.id("textures/carro/" + tipo.nome() + "_pintura2_" + (variantes + 1) + ".png")).isPresent()) {
 					variantes++;
 				}
-				// a camada do destroço e do queimado (os aviões, ⛑ 08/10/2026: o <tipo>_ferrugem_4.png, em meia resolução: o modelo lê a
-				// textura pelo u e o v de 0 a 1, e cada texel dela cobre 2 x 2 da pintura)
+				// a camada do destroço (os aviões, ⛑ 08/10/2026: o <tipo>_ferrugem_4.png, em meia resolução: o modelo lê a textura pelo u
+				// e o v de 0 a 1, e cada texel dela cobre 2 x 2 da pintura) e a do queimado (a revisão do desgaste: o <tipo>_ferrugem_5.png,
+				// a fuligem com a regra dela, em um quarto: cada texel cobre 4 x 4)
 				boolean temDestroco = recursos.getResource(DevilsDenCarros.id("textures/carro/" + tipo.nome() + "_ferrugem_4.png")).isPresent();
+				boolean temQueimado = recursos.getResource(DevilsDenCarros.id("textures/carro/" + tipo.nome() + "_ferrugem_5.png")).isPresent();
 				MODELOS.put(tipo, ModeloDoCarro.ler(JsonParser.parseReader(leitor).getAsJsonObject(), tipo, temPintura2, detalheUnico, variantes,
-						temDestroco));
+						temDestroco, temQueimado));
 			} catch (Exception e) {
 				DevilsDenCarros.LOGGER.error("[{}] não deu para ler o modelo {}", DevilsDenCarros.MOD_ID, id, e);
 			}

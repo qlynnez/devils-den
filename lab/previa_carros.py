@@ -260,17 +260,22 @@ def desenhar(polis, textura, vista, escala):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
-def camada_da_ferrugem(ferr, ferrugem, destroco=None):
+def camada_da_ferrugem(ferr, ferrugem, destroco=None, queimado=None):
     """A camada da ferrugem que o CarroRenderer desenha: a 1, a 2 ou a 3; nos aviões (⛑ 08/10/2026, o desgaste refeito), a 4 (o
-    destroço) e a 5 (o queimado) são o <tipo>_ferrugem_4.png em meia resolução (cada texel cobre 2 x 2), tingido com a tinta da
-    ferrugem ou com a da fuligem (lab/veiculos/_aviao.py: TINTA_DO_DESTROCO e TINTA_DO_QUEIMADO; o PinturasDeAviao.tinta)."""
+    destroço) é o <tipo>_ferrugem_4.png em meia resolução (cada texel cobre 2 x 2), tingido com a tinta da ferrugem, e a 5 (o
+    queimado) é o <tipo>_ferrugem_5.png em um quarto (cada texel cobre 4 x 4: a fuligem com a regra dela, a revisão do desgaste),
+    tingido com a da fuligem (lab/veiculos/_aviao.py: TINTA_DO_DESTROCO e TINTA_DO_QUEIMADO; o PinturasDeAviao.tinta). Sem a 5, o
+    queimado cai na 4 tingida com a fuligem (o CarroRenderer faz o mesmo)."""
     if ferrugem <= 0:
         return None
-    if ferrugem >= 4 and destroco is not None:
+    if ferrugem >= 4 and (destroco is not None or queimado is not None):
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos"))
         import _aviao as av
         tinta = np.array(av.TINTA_DO_QUEIMADO if ferrugem >= 5 else av.TINTA_DO_DESTROCO, float) / 255.0
-        cheia = np.repeat(np.repeat(destroco, 2, axis=0), 2, axis=1).astype(float)
+        camada, fator = (queimado, av.FULIGEM_FATOR) if ferrugem >= 5 and queimado is not None else (destroco, 2)
+        if camada is None:
+            return ferr[2]
+        cheia = np.repeat(np.repeat(camada, fator, axis=0), fator, axis=1).astype(float)
         cheia[..., :3] *= tinta
         alto, largo = ferr[0].shape[:2]
         saida = np.zeros((alto, largo, 4), float)
@@ -279,9 +284,10 @@ def camada_da_ferrugem(ferr, ferrugem, destroco=None):
     return ferr[min(3, ferrugem) - 1]
 
 
-def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=None, destroco=None):
+def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=None, destroco=None, queimado=None):
     """As passadas do CarroRenderer numa textura só: a pintura tingida com a cor, a pintura 2 tingida com a cor 2
-    (se o modelo tem), os detalhes do vidro e a ferrugem (camada_da_ferrugem: a 4 e a 5 dos aviões pelo 'destroco')."""
+    (se o modelo tem), os detalhes do vidro e a ferrugem (camada_da_ferrugem: a 4 dos aviões pelo 'destroco', a 5 pelo
+    'queimado')."""
     t = base.astype(float).copy()
     t[..., :3] *= np.array(cor, float) / 255.0
     if base2 is not None:
@@ -290,7 +296,7 @@ def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=Non
         a = b2[..., 3:4] > 0
         t[..., :3] = np.where(a, b2[..., :3], t[..., :3])
         t[..., 3:4] = np.maximum(t[..., 3:4], b2[..., 3:4])
-    camada = camada_da_ferrugem(ferr, ferrugem, destroco)
+    camada = camada_da_ferrugem(ferr, ferrugem, destroco, queimado)
     for camada in [det[vidro]] + ([camada] if camada is not None else []):
         a = camada[..., 3:4] > 0
         t[..., :3] = np.where(a, camada[..., :3], t[..., :3])
@@ -517,7 +523,8 @@ def montado(familia):
         vs = getattr(m, "pintura2_variantes", [])
         base2 = vs[k - 1] if 0 < k <= len(vs) else None
         c1 = cor_asa if papel in ("ASA_INT", "ASA_EXT", "PROFUNDOR") else cor
-        tex = textura_composta(base, det, ferr, c1, "inteiro", ferrugem, base2, cor2, getattr(m, "ferrugem_destroco", None))
+        tex = textura_composta(base, det, ferr, c1, "inteiro", ferrugem, base2, cor2, getattr(m, "ferrugem_destroco", None),
+                               getattr(m, "ferrugem_queimado", None))
         Rr = rot_z(math.radians(-rol))
         desl = np.array([x, y, z], float)
         # a luz da prévia é pelo nome da face: na seção virada (o lado direito da asa, girado 180 graus) o cima é o baixo
@@ -592,7 +599,8 @@ def main():
     pose["rotacoes"].update(pose_das_portas(m, meta, aberta))
     esconder_formas(m, pose, formas, pedidos)
     mecanismo(m, meta, pose, aberta)
-    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2, getattr(m, "ferrugem_destroco", None))
+    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2, getattr(m, "ferrugem_destroco", None),
+                               getattr(m, "ferrugem_queimado", None))
     polis = montar(m, pose)
     titulo = (f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"
               f"{', amassado ' + arg('amassado', '') if formas else ''}  ({len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura})")
