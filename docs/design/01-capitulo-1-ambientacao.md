@@ -459,6 +459,12 @@ As três perguntas do plano do M4A2 (`estudos/m4a2/plano.md`, seção 9), respon
 3. **O jato internacional grande (60 m de envergadura) nas vagas de 48 m:** "Vizinha fica vazia": a vaga do lado fica vazia ou
    recebe um avião menor; o desenho dos aeroportos não muda.
 
+O primeiro avião (o jato médio, M4A2a) visto pelo dono nas fotos, no mesmo dia; as duas perguntas, nas opções recomendadas:
+- **A ferrugem dos aviões:** saía em manchas laranja grandes, como a "pele de onça" reprovada nos carros. O dono: "Mais fina e
+  menos": o avião parado fica com a pintura desbotada e suja, e a ferrugem em pontos pequenos (nas emendas, no trem, nos
+  escorridos); a ferrugem pesada só nos destroços.
+- **O casco:** "Placas, mais lisas" (a fuselagem redonda); o casco em degraus sai do código.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
