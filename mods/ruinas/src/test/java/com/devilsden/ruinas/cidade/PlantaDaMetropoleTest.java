@@ -70,7 +70,9 @@ class PlantaDaMetropoleTest {
 		assertTrue(tipos.getOrDefault(Tipo.EDIFICIO, 0) >= 40, "edifícios: " + tipos);
 		assertTrue(tipos.getOrDefault(Tipo.PARQUE, 0) + tipos.getOrDefault(Tipo.SHOPPING, 0) + tipos.getOrDefault(Tipo.HOSPITAL, 0) >= 2,
 				"quarteirões inteiros: " + tipos);
-		assertEquals(1, tipos.getOrDefault(Tipo.PRACA, 0));
+		// a praça de calçada virou a rotatória (07/10/2026): o centro dela é um Predio ROTATORIA, e não há mais PRACA
+		assertEquals(1, tipos.getOrDefault(Tipo.ROTATORIA, 0));
+		assertEquals(0, tipos.getOrDefault(Tipo.PRACA, 0));
 	}
 
 	@Test
@@ -94,8 +96,8 @@ class PlantaDaMetropoleTest {
 		double[] dePe = p.rodoviaConstruida(RODOVIA);
 		int conferidas = 0;
 		for (Predio predio : p.predios()) {
-			if (predio.tipo() == Tipo.PRACA) {
-				continue;
+			if (predio.tipo() == Tipo.ROTATORIA) {
+				continue;   // o centro da rotatória fica na ilha, no cruzamento das avenidas da cruz
 			}
 			for (Trecho rua : p.ruas()) {
 				int folga = (rua.via() == Via.AVENIDA ? PlantaDaMetropole.MEIA_AVENIDA : PlantaDaMetropole.MEIA_RUA) + 4;

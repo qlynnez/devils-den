@@ -120,6 +120,8 @@ final class ComandosRuas {
 			case "semaforo_partida" -> o.tipo() == Tipo.SEMAFORO && tem(o, Coisa.BRACO, JuntasDoPoste.Forma.PARTIDA);
 			case "semaforo_caido_toco" -> o.tipo() == Tipo.SEMAFORO && tem(o, Coisa.POSTE_CAIDO, JuntasDoPoste.Forma.CAIDO_PARTIDO);
 			case "ponto_estrutura" -> o.tipo() == Tipo.PONTO_METROPOLE && e.equals("estrutura");
+			// a placa de dê a preferência das bocas da rotatória (07/10/2026)
+			case "preferencia" -> o.tipo() == Tipo.PREFERENCIA;
 			default -> false;
 		};
 	}

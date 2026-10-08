@@ -375,6 +375,12 @@ public final class Construcao {
 			// o alto do poste partido dos lotes: o toco com as lascas para o rumo (as juntas do poste, 07/10/2026)
 			case TOCO_DO_POSTE -> virado(BlocosRuinas.PECA_DO_POSTE, rumo).setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.TOCO);
 			case PALLET_VAZIO, PALLET_PILHA, PALLET_CARGA, PALLET_NA_LAJE -> virado(BlocosDaLogistica.PALLET, rumo);
+			// a pedra dos monumentos da rotatória (07/10/2026): os blocos de pedra do jogo, cinza como o concreto da cidade
+			case PEDRA -> Blocks.STONE_BRICKS.defaultBlockState();
+			case PEDRA_RACHADA -> Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+			case PEDRA_LISA -> Blocks.SMOOTH_STONE.defaultBlockState();
+			case PEDRA_LAJE -> Blocks.STONE_BRICK_SLAB.defaultBlockState();
+			case PEDRA_MURO -> Blocks.STONE_BRICK_WALL.defaultBlockState();
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

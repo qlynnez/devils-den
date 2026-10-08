@@ -35,7 +35,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  *   a avenida, com as curvas verticais e as 3 fileiras de cada ponta planas (o para-choque); as BORDAS entre as fileiras
  *   ficam em px inteiros (o bloco dono de cada fileira sobe de uma à outra, como na ferrovia).
  * - OS ACESSOS: a escada de concreto num lote reservado logo depois da calçada da avenida (as colunas 9 a 13 a partir do
- *   eixo), ou na praça; a cobertura, a grade e o totem com o símbolo. A estação sem acesso é recusada (menos a baldeação).
+ *   eixo); a da estação da praça (desde a rotatória, 07/10/2026) passa coberta debaixo do anel e sobe no canto da praça; a
+ *   cobertura, a grade e o totem com o símbolo. A estação sem acesso é recusada (menos a baldeação).
  * - O ESTRAGO: o desabamento que corta o túnel, o monte que deixa passar, o afundamento que abre a pista (só na rasa),
  *   o trilho arrancado, a ponta da estação que caiu. Os cabos, as luminárias e o azulejo, pelo ruído (PlanoDoMetro).
  *
@@ -69,12 +70,15 @@ public final class PlantaDoMetro {
 	/** A funda fica debaixo da rasa nas fileiras a até CRUZAMENTO da esquina, com o topo dela DEBAIXO abaixo da cota da rasa. */
 	static final int CRUZAMENTO = 9;
 	static final int DEBAIXO = 10;
-	/** O lote do acesso na avenida: as colunas 9 a 13 a partir do eixo (o lote da planta começa em 9). Na praça, 4 a 8. */
+	/**
+	 * O lote do acesso na avenida: as colunas 9 a 13 a partir do eixo (o lote da planta começa em 9). Desde a rotatória
+	 * (07/10/2026), também o da estação da praça: a escada passa coberta debaixo do anel e sobe no canto da praça (era nas
+	 * colunas 4 a 8, dentro da praça de calçada, que virou o anel e a ilha).
+	 */
 	public static final int LADO_DO_ACESSO = 9;
-	public static final int LADO_NA_PRACA = 4;
 	public static final int LARGURA_DO_ACESSO = 5;
-	/** Na praça, o lote vai até 15 blocos do centro (a praça vai até 16). */
-	static final int FIM_NA_PRACA = 15;
+	/** O acesso da estação da praça: o patamar de baixo desliza de 3 a MEIA_CAIXA − 4 do centro, de dentro para fora. */
+	static final int PRACA_DE = 3;
 	/** O lote do acesso fica a esta distância da borda do círculo, ou mais (o chão aplainado ali é puro). */
 	static final int LONGE_DA_BORDA = 26;
 	/** Um patamar de 2 blocos a cada PATAMAR degraus. */
@@ -229,17 +233,18 @@ public final class PlantaDoMetro {
 	public enum EstadoDoTotem { DE_PE, CAIDO, SEM }
 
 	/**
-	 * Um acesso: a escada do lote (na avenida ou na praça). Ao longo da linha, u vai de 0 (o patamar de baixo, u = 0 a 2, na
-	 * fileira s0) até o comprimento − 1, no sentido (s = s0 + sentido·u); de lado, as colunas lado·(ladoDe + j), j de 0 a 4
-	 * (as paredes em j = 0 e 4, a escada em 1 a 3). 'piso' é o piso de baixo (a plataforma da rasa, o mezanino da funda);
-	 * o degrau i (de 0) fica na fileira degraus[i], em y = ⌊piso⌋ + i. 'chao' é o topo do chão aplainado de cada coluna
-	 * (chao[u·5 + j]). O retângulo é o lote no mundo (a reserva).
+	 * Um acesso: a escada do lote (na avenida, ou a da estação da praça, 'naPraca', que sobe no canto da praça da rotatória).
+	 * Ao longo da linha, u vai de 0 (o patamar de baixo, u = 0 a 2, na fileira s0) até o comprimento − 1, no sentido (s = s0 +
+	 * sentido·u); de lado, as colunas lado·(ladoDe + j), j de 0 a 4 (as paredes em j = 0 e 4, a escada em 1 a 3). 'piso' é o
+	 * piso de baixo (a plataforma da rasa, o mezanino da funda); o degrau i (de 0) fica na fileira degraus[i], em y = ⌊piso⌋ +
+	 * i. 'chao' é o topo do chão de cada coluna (chao[u·5 + j]): o do chão aplainado e, debaixo do círculo da rotatória, um
+	 * abaixo do asfalto (Rotatoria.chaoParaOMetro: ali a escada é sempre coberta). O retângulo é o lote no mundo (a reserva).
 	 */
 	public record Acesso(int linha, int estacao, int lado, int sentido, int s0, boolean naPraca, double piso, int[] degraus, int comprimento,
 			int[] chao, EstadoDaCobertura cobertura, EstadoDoTotem totem, boolean entulhado, boolean espalhado, boolean areia, int x0, int z0,
 			int x1, int z1, long semente) {
 		public int ladoDe() {
-			return this.naPraca ? LADO_NA_PRACA : LADO_DO_ACESSO;
+			return LADO_DO_ACESSO;
 		}
 
 		public int chaoEm(int u, int j) {
@@ -392,17 +397,24 @@ public final class PlantaDoMetro {
 			if (d.tipo() != TipoDeDesabamento.AFUNDAMENTO) {
 				continue;
 			}
-			Linha l = this.linhas.get(d.linha());
-			int m = d.meio();
-			int la = d.lado() * 2;
-			int lb = d.lado() * 5;
-			int xa = l.x(m - 2, la);
-			int xb = l.x(m + 2, lb);
-			int za = l.z(m - 2, la);
-			int zb = l.z(m + 2, lb);
-			r.add(new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb), d.linha()});
+			int[] b = buracoDoAfundamento(this.linhas.get(d.linha()), d.meio(), d.lado());
+			r.add(new int[] {b[0], b[1], b[2], b[3], d.linha()});
 		}
 		return r;
+	}
+
+	/**
+	 * O retângulo {x0, z0, x1, z1} onde o afundamento de meio 'meio' abre a pista: as fileiras meio − 2 a meio + 2, nas laterais
+	 * 2 a 5 do lado dele (o funil do PlanoDoMetro.afundamento).
+	 */
+	private static int[] buracoDoAfundamento(Linha l, int meio, int lado) {
+		int la = lado * 2;
+		int lb = lado * 5;
+		int xa = l.x(meio - 2, la);
+		int xb = l.x(meio + 2, lb);
+		int za = l.z(meio - 2, la);
+		int zb = l.z(meio + 2, lb);
+		return new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb)};
 	}
 
 	/** O metrô tem algo (o túnel, as estações, os acessos) no retângulo? */
@@ -1120,7 +1132,6 @@ public final class PlantaDoMetro {
 	private void acessos(PlantaDaMetropole planta, Predicate<int[]> cabeLote) {
 		int q = planta.q();
 		List<int[]> reservadas = new ArrayList<>();
-		int praca = alturaDaPraca(planta);
 		// a ordem: a praça, as baldeações, e as outras do centro para fora
 		List<Integer> ordem = new ArrayList<>();
 		for (int k = 0; k < this.estacoes.size(); k++) {
@@ -1142,7 +1153,7 @@ public final class PlantaDoMetro {
 			if (e.naPraca()) {
 				for (int lado = -1; lado <= 1; lado += 2) {
 					for (int sentido = -1; sentido <= 1; sentido += 2) {
-						candidatos.add(new int[] {lado, sentido, e.s() + sentido, 1});
+						candidatos.add(new int[] {lado, sentido, 0, 1});
 					}
 				}
 				querem = u < 0.4 ? 2 : u < 0.75 ? 3 : 4;
@@ -1166,7 +1177,8 @@ public final class PlantaDoMetro {
 					break;
 				}
 				Acesso a = c[1] == 0 ? this.deslizar(planta, l, e, k, c[0], piso, cabeLote, reservadas)
-						: this.tentar(planta, l, e, k, c[0], c[1], c[2], c[3] == 1, piso, praca, cabeLote, reservadas);
+						: c[3] == 1 ? this.naPraca(planta, l, e, k, c[0], c[1], piso, cabeLote, reservadas)
+						: this.tentar(planta, l, e, k, c[0], c[1], c[2], false, false, piso, cabeLote, reservadas);
 				if (a != null) {
 					this.acessos.add(a);
 					reservadas.add(new int[] {a.x0(), a.z0(), a.x1(), a.z1()});
@@ -1209,14 +1221,30 @@ public final class PlantaDoMetro {
 		this.acessos.addAll(refeitos);
 	}
 
-	/** O piso da praça (o y da calçada dela). */
-	private static int alturaDaPraca(PlantaDaMetropole planta) {
-		for (Predio p : planta.predios()) {
-			if (p.tipo() == Predio.Tipo.PRACA) {
-				return p.piso();
+	/**
+	 * O acesso da estação da praça (07/10/2026, a rotatória): a escada de lado na avenida (as colunas 9 a 13), com o patamar de
+	 * baixo deslizando do centro para fora, e a escada subindo para fora; o primeiro que cabe. Debaixo do círculo da rotatória a
+	 * escada é coberta (tentar); ela abre no canto da praça ou, mais longe, no lote logo depois dele.
+	 */
+	private Acesso naPraca(PlantaDaMetropole planta, Linha l, Estacao e, int k, int lado, int sentido, double piso, Predicate<int[]> cabeLote,
+			List<int[]> reservadas) {
+		// primeiro a escada curta (sem os patamares do meio, o patamar de cima de 1 fileira: a da praça de antes), que cabe
+		// inteira no canto da praça; depois a comprida, que sobe no lote logo depois dele
+		for (boolean curta : new boolean[] {true, false}) {
+			for (int d = PRACA_DE; d <= MEIA_CAIXA - 4; d++) {
+				Acesso a = this.tentar(planta, l, e, k, lado, sentido, e.s() + sentido * d, true, curta, piso, cabeLote, reservadas);
+				if (a != null) {
+					return a;
+				}
 			}
 		}
-		return Integer.MIN_VALUE;
+		return null;
+	}
+
+	/** O chão da coluna para a escada: o chão aplainado; debaixo do círculo da rotatória, um abaixo do asfalto (sempre coberta). */
+	private static int chao(PlantaDaMetropole planta, int x, int z) {
+		Rotatoria r = planta.rotatoria();
+		return r != null ? r.chaoParaOMetro(x, z) : planta.chaoDaPlanta(x, z);
 	}
 
 	/**
@@ -1230,13 +1258,52 @@ public final class PlantaDoMetro {
 			for (int sentido : new int[] {primeiro, -primeiro}) {
 				// o patamar perto da ponta da caixa, com a escada subindo para fora dela
 				int s0 = e.s() + sentido * (MEIA_CAIXA - 4 - d);
-				Acesso a = this.tentar(planta, l, e, k, lado, sentido, s0, false, piso, Integer.MIN_VALUE, cabeLote, reservadas);
+				Acesso a = this.tentar(planta, l, e, k, lado, sentido, s0, false, false, piso, cabeLote, reservadas);
 				if (a != null) {
 					return a;
 				}
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Debaixo do círculo da rotatória a escada fica coberta? A mesma conta do PlanoDoMetro.acesso: o primeiro degrau aberto
+	 * (o teto dele, y + 4, passaria do chão, na coluna do meio) e, em cada coluna, o piso do degrau (ou do patamar) com o vão
+	 * de 3 e o teto abaixo do chão dela. Nenhuma coluna do círculo pode ficar na parte aberta (da fileira antes do primeiro
+	 * degrau aberto, a da grade de través, até o totem): ali o PlanoDoMetro abre o céu e põe a grade, a cobertura e o totem.
+	 */
+	public static boolean coberta(Rotatoria rot, Linha l, int lado, int sentido, int s0, int f, int[] us, int comprimento, int[] chao) {
+		if (rot == null) {
+			return true;
+		}
+		int n = us.length;
+		int uTopo = us[n - 1];
+		int uAberto = uTopo;
+		for (int i = 0; i < n; i++) {
+			if (f + i + 4 > chao[Math.min(comprimento - 1, us[i]) * LARGURA_DO_ACESSO + 2]) {
+				uAberto = us[i];
+				break;
+			}
+		}
+		int degrau = 0;
+		for (int u = 0; u < comprimento; u++) {
+			while (degrau + 1 < n && us[degrau + 1] <= u) {
+				degrau++;
+			}
+			int pisoDaFileira = u < 3 ? f : f + degrau;
+			for (int j = 0; j < LARGURA_DO_ACESSO; j++) {
+				int s = s0 + sentido * u;
+				int lj = lado * (LADO_DO_ACESSO + j);
+				if (!rot.naRoda(l.x(s, lj), l.z(s, lj))) {
+					continue;
+				}
+				if (u >= uAberto - 1 || pisoDaFileira + 4 > chao[u * LARGURA_DO_ACESSO + j]) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	/** Os degraus (as fileiras u de cada um), com o patamar de 2 a cada PATAMAR degraus ou sem. */
@@ -1248,29 +1315,33 @@ public final class PlantaDoMetro {
 		return us;
 	}
 
-	/** O acesso, se couber: a escada no lote (lado, sentido, a fileira s0 do patamar de baixo). */
-	private Acesso tentar(PlantaDaMetropole planta, Linha l, Estacao e, int k, int lado, int sentido, int s0, boolean naPraca, double piso,
-			int praca, Predicate<int[]> cabeLote, List<int[]> reservadas) {
+	/**
+	 * O acesso, se couber: a escada no lote (lado, sentido, a fileira s0 do patamar de baixo). 'naPraca' marca o da estação da
+	 * praça (a marca serve às contagens e às fotos); 'curta' é a escada sem os patamares do meio e com o patamar de cima de 1
+	 * fileira (a da praça de antes), para caber no canto da praça. Debaixo do círculo da rotatória (07/10/2026), toda coluna da
+	 * escada fica coberta (coberta): ali não há degrau aberto, patamar de cima, grade nem cobertura.
+	 */
+	private Acesso tentar(PlantaDaMetropole planta, Linha l, Estacao e, int k, int lado, int sentido, int s0, boolean naPraca, boolean curta,
+			double piso, Predicate<int[]> cabeLote, List<int[]> reservadas) {
 		// o patamar de baixo dentro da plataforma (fora das paredes das pontas da caixa)
 		for (int u = 0; u <= 2; u++) {
 			if (Math.abs(s0 + sentido * u - e.s()) > MEIA_CAIXA - 2) {
 				return null;
 			}
 		}
-		int ladoDe = naPraca ? LADO_NA_PRACA : LADO_DO_ACESSO;
+		int ladoDe = LADO_DO_ACESSO;
 		int f = (int) Math.floor(piso);
-		boolean patamares = !naPraca;
 		int[] us = null;
 		int n = 0;
-		int g = naPraca ? praca : planta.chaoDaPlanta(l.x(s0 + sentido * 8, lado * (ladoDe + 2)), l.z(s0 + sentido * 8, lado * (ladoDe + 2)));
+		int g = chao(planta, l.x(s0 + sentido * 8, lado * (ladoDe + 2)), l.z(s0 + sentido * 8, lado * (ladoDe + 2)));
 		for (int volta = 0; volta < 5; volta++) {
 			n = g - f + 1;
 			if (n < 4 || n > 24) {
 				return null;
 			}
-			us = degraus(n, patamares);
+			us = degraus(n, !curta);
 			int uTopo = us[n - 1] + 1;
-			int g2 = naPraca ? praca : planta.chaoDaPlanta(l.x(s0 + sentido * uTopo, lado * (ladoDe + 2)), l.z(s0 + sentido * uTopo, lado * (ladoDe + 2)));
+			int g2 = chao(planta, l.x(s0 + sentido * uTopo, lado * (ladoDe + 2)), l.z(s0 + sentido * uTopo, lado * (ladoDe + 2)));
 			if (g2 == g) {
 				break;
 			}
@@ -1279,10 +1350,7 @@ public final class PlantaDoMetro {
 		if (n != g - f + 1) {
 			return null;
 		}
-		int comprimento = us[n - 1] + (naPraca ? 2 : 4);
-		if (naPraca && comprimento > FIM_NA_PRACA) {
-			return null;
-		}
+		int comprimento = us[n - 1] + (curta ? 2 : 4);
 		// o lote no mundo
 		int xa = l.x(s0, lado * ladoDe);
 		int xb = l.x(s0 + sentido * (comprimento - 1), lado * (ladoDe + LARGURA_DO_ACESSO - 1));
@@ -1294,31 +1362,30 @@ public final class PlantaDoMetro {
 				return null;
 			}
 		}
-		if (naPraca) {
-			// dentro da praça (os enfeites dela ficam fora das colunas 4 a 8 e das fileiras 1 a 15: Arquiteto.praca)
-			int cx = this.metropole.x();
-			int cz = this.metropole.z();
-			if (r[0] < cx - FIM_NA_PRACA || r[2] > cx + FIM_NA_PRACA || r[1] < cz - FIM_NA_PRACA || r[3] > cz + FIM_NA_PRACA) {
+		int praca = PlantaDaMetropole.PRACA;
+		if (curta && (r[0] < this.metropole.x() - praca || r[2] > this.metropole.x() + praca || r[1] < this.metropole.z() - praca
+				|| r[3] > this.metropole.z() + praca)) {
+			return null;   // a escada curta é a que cabe inteira no quadrado da praça (no canto)
+		}
+		double limite = this.metropole.raio() - LONGE_DA_BORDA;
+		for (int[] canto : new int[][] {{r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
+			if (this.metropole.distancia(canto[0] + 0.5, canto[1] + 0.5) > limite) {
 				return null;
 			}
-		} else {
-			double limite = this.metropole.raio() - LONGE_DA_BORDA;
-			for (int[] canto : new int[][] {{r[0], r[1]}, {r[2], r[1]}, {r[0], r[3]}, {r[2], r[3]}}) {
-				if (this.metropole.distancia(canto[0] + 0.5, canto[1] + 0.5) > limite) {
-					return null;
-				}
-			}
-			if (!cabeLote.test(r)) {
-				return null;
-			}
+		}
+		if (!cabeLote.test(r)) {
+			return null;
 		}
 		int[] chao = new int[comprimento * LARGURA_DO_ACESSO];
 		for (int u = 0; u < comprimento; u++) {
 			for (int j = 0; j < LARGURA_DO_ACESSO; j++) {
 				int s = s0 + sentido * u;
 				int lj = lado * (ladoDe + j);
-				chao[u * LARGURA_DO_ACESSO + j] = naPraca ? praca : planta.chaoDaPlanta(l.x(s, lj), l.z(s, lj));
+				chao[u * LARGURA_DO_ACESSO + j] = chao(planta, l.x(s, lj), l.z(s, lj));
 			}
+		}
+		if (!coberta(planta.rotatoria(), l, lado, sentido, s0, f, us, comprimento, chao)) {
+			return null;
 		}
 		long sa = Povoados.mistura(e.semente() ^ (lado * 131L + sentido * 17L + s0 * 0x9E3779B97F4A7C15L));
 		double c = this.dado(sa, 0, C_COBERTURA);
@@ -1366,19 +1433,24 @@ public final class PlantaDoMetro {
 			boolean rasa = l.classe() == Classe.RASA;
 			TipoDeDesabamento tipo = u < (rasa ? 0.35 : 0.55) ? TipoDeDesabamento.CORTADO : u < (rasa ? 0.7 : 1) ? TipoDeDesabamento.MONTE
 					: TipoDeDesabamento.AFUNDAMENTO;
+			int lado = this.dado(l.semente(), w, C_LADO_DO_AFUNDAMENTO) < 0.5 ? -1 : 1;
 			if (tipo == TipoDeDesabamento.AFUNDAMENTO) {
 				int meio = Math.floorDiv(s0 + s1, 2 * q) * q + q / 2;
 				int desliza = meio - (s0 + s1) / 2;
+				// ⛑ 07/10/2026, a revisão: na linha do centro sem a estação da praça (nenhuma caixa o afasta), o meio da quadra
+				// do centro (q/2) punha o buraco na boca da rotatória; debaixo do círculo dela nada abre o céu: vira monte
+				Rotatoria rot = planta.rotatoria();
+				int[] buraco = buracoDoAfundamento(l, (s0 + desliza + s1 + desliza) / 2, lado);
 				if (meioDaQuadra(planta, l, meio) && s0 + desliza >= l.de() + 8
 						&& s1 + desliza <= l.ate() - 8 && longeDasCaixas(daLinha, s0 + desliza, s1 + desliza, 8)
-						&& !this.pertoDeCruzamento(l, s0 + desliza, s1 + desliza, q, 12)) {
+						&& !this.pertoDeCruzamento(l, s0 + desliza, s1 + desliza, q, 12)
+						&& (rot == null || !rot.encostaNaRoda(buraco[0], buraco[1], buraco[2], buraco[3]))) {
 					s0 += desliza;
 					s1 += desliza;
 				} else {
 					tipo = TipoDeDesabamento.MONTE;
 				}
 			}
-			int lado = this.dado(l.semente(), w, C_LADO_DO_AFUNDAMENTO) < 0.5 ? -1 : 1;
 			this.desabamentos.add(new Desabamento(l.numero(), s0, s1, tipo, lado, Povoados.mistura(l.semente() ^ w * 0x632BE59BD9B4E019L)));
 		}
 		for (int w = Math.floorDiv(l.de(), 64); w <= Math.floorDiv(l.ate(), 64); w++) {

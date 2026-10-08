@@ -840,7 +840,9 @@ public final class PlanoDoMetro {
 	/**
 	 * A escada do acesso (o estudo, seções 4 e 5): o patamar de baixo, os degraus (um patamar de 2 a cada 6), o teto enquanto
 	 * cabe debaixo do chão, a parte aberta para o céu com a grade em volta, a cobertura, o patamar de cima calçado e o totem.
-	 * Na avenida, a passagem atravessa a parede da estação (as colunas 8 e 9); na praça, a escada desce pelo teto da estação.
+	 * A passagem atravessa a parede da estação (as colunas 8 e 9). Desde a rotatória (07/10/2026), a da estação da praça é a
+	 * mesma escada (passa coberta debaixo do anel e sobe no canto da praça); a de antes, nas colunas 4 a 8 descendo pelo teto
+	 * da estação, saiu com a praça de calçada.
 	 */
 	private static void acesso(Ref r, Acesso a) {
 		Linha l = r.l();
@@ -860,10 +862,6 @@ public final class PlanoDoMetro {
 		int[] us = a.degraus();
 		int n = us.length;
 		int uTopo = us[n - 1];
-		int ye = Math.floorDiv(e.topo(), 16);
-		// na praça, a casca só em cima do teto da estação; dentro dela, o vão já existe
-		int acimaDaEstacao = l.classe() == Classe.RASA ? ye + 8 : ye + 16;
-		int topoDoVaoDaEstacao = l.classe() == Classe.RASA ? ye + 5 : ye + 13;
 		int gTopo = a.topoDaEscada();
 		// o primeiro degrau aberto para o céu (o teto dele, y + 4, passaria do chão)
 		int uAberto = uTopo;
@@ -873,8 +871,8 @@ public final class PlanoDoMetro {
 				break;
 			}
 		}
-		// a cobertura acaba uma fileira antes do totem: na avenida em uTopo + 2, na praça no último degrau (⛑ 07/10/2026, a
-		// revisão: na praça, o pilar do canto e o totem caíam na mesma coluna)
+		// a cobertura acaba uma fileira antes do totem, em uTopo + 2 (⛑ 07/10/2026, a revisão: na praça de antes, o pilar do
+		// canto e o totem caíam na mesma coluna)
 		int uFimDaCobertura = a.comprimento() - 2;
 		int degrau = 0;
 		for (int u = 0; u < comp; u++) {
@@ -888,10 +886,9 @@ public final class PlanoDoMetro {
 				int g = a.chaoEm(u, j);
 				boolean parede = j == 0 || j == 4;
 				if (u <= uTopo) {
-					int base = a.naPraca() ? acimaDaEstacao : f - 1;
-					r.casca(s, lado, base, g, Material.CONCRETO, 0);
+					r.casca(s, lado, f - 1, g, Material.CONCRETO, 0);
 				}
-				if (!a.naPraca() && u <= 2 && j == 0) {
+				if (u <= 2 && j == 0) {
 					// a passagem pela parede da estação (a coluna 8) e pela do lote (a 9)
 					abertura(r, s, sig * (lmin - 1), p);
 					abertura(r, s, lado, p);
@@ -914,11 +911,6 @@ public final class PlanoDoMetro {
 					r.peca(s, lado, g + 1, noDegrau ? piso - 1 : piso, Material.CONCRETO, 0);
 					if (noDegrau) {
 						r.peca(s, lado, piso, Material.ESCADA, r.frente(d, 0));
-						if (a.naPraca() && piso - 1 <= topoDoVaoDaEstacao) {
-							r.peca(s, lado, f, Math.min(piso - 1, topoDoVaoDaEstacao), Material.CONCRETO, 0);
-						}
-					} else if (a.naPraca() && piso <= topoDoVaoDaEstacao) {
-						r.peca(s, lado, f, piso, Material.CONCRETO, 0);
 					}
 					if (piso + 4 > g) {
 						r.vao(s, lado, ar0, g);
@@ -1033,7 +1025,7 @@ public final class PlanoDoMetro {
 		int d = a.sentido();
 		int lmin = a.ladoDe();
 		int u = a.comprimento() - 1;
-		int j = a.naPraca() ? 4 : 0;
+		int j = 0;
 		int s = a.s0() + d * u;
 		int lado = sig * (lmin + j);
 		int g = a.chaoEm(u, j);
@@ -1042,8 +1034,8 @@ public final class PlanoDoMetro {
 		if (a.totem() == EstadoDoTotem.CAIDO) {
 			// deitado no chão, para dentro do lote: o pé na coluna dele, o resto no patamar plano (gTopo)
 			r.peca(s, lado, g + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + (a.naPraca() ? -1 : 1)), gTopo + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + (a.naPraca() ? -2 : 2)), gTopo + 1, Material.PAINEL, cor);
+			r.peca(s, sig * (lmin + j + 1), gTopo + 1, Material.POSTE, r.eixoDeTraves());
+			r.peca(s, sig * (lmin + j + 2), gTopo + 1, Material.PAINEL, cor);
 			return;
 		}
 		r.peca(s, lado, g + 1, g + 2, Material.POSTE, 1);

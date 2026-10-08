@@ -329,29 +329,38 @@ class PlanoDoMetroTest {
 				}
 				maisNumChunk = Math.max(maisNumChunk, noChunk);
 				for (Coluna col : plano.colunas()) {
-					int superficie = p.chaoDaPlanta(col.x(), col.z()) - 1;
+					// o chão aplainado; no canto da praça, o calçamento dele (na altura do canto, ⛑ 07/10/2026)
+					int superficie = p.rotatoria().chaoDaPraca(col.x(), col.z()) - 1;
 					boolean livre = false;
 					for (int[] r : livres) {
 						livre |= col.x() >= r[0] && col.x() <= r[2] && col.z() >= r[1] && col.z() <= r[3];
 					}
 					for (Predio pr : p.predios()) {
-						if (pr.tipo() != Predio.Tipo.PRACA && pr.contem(col.x(), col.z())) {
+						// o centro da rotatória (a plataforma da ilha) fica em cima do metrô da praça: a Construcao só enche do chão até o
+						// piso, nada é cavado
+						if (pr.tipo() != Predio.Tipo.ROTATORIA && pr.contem(col.x(), col.z())) {
 							fail("o metrô cava o prédio " + pr + " em " + col.x() + "," + col.z());
 						}
 					}
-					boolean praca = Math.abs(col.x() - p.metropole().x()) <= PlantaDaMetropole.PRACA
-							&& Math.abs(col.z() - p.metropole().z()) <= PlantaDaMetropole.PRACA;
+					// debaixo do círculo da rotatória (07/10/2026), a escada do acesso passa coberta: nem o céu se abre nem a casca chega
+					// no bloco do asfalto, mesmo dentro da reserva
+					boolean naRoda = p.rotatoria().naRoda(col.x(), col.z());
+					int asfaltoDaRoda = (int) Math.floor(p.rotatoria().altura(col.x(), col.z()));
 					for (Faixa f : col.faixas()) {
 						blocos += f.y1() - f.y0() + 1;
 						materiais.merge(f.material().name(), f.y1() - f.y0() + 1, Integer::sum);
 						if (f.material() == Material.LIMPAR_ACIMA || f.material() == Material.AR && f.y1() >= superficie) {
-							if (!livre) {
-								fail("o metrô abre o chão fora dos acessos e dos afundamentos em " + col.x() + "," + col.z() + " (" + f + ")");
+							if (!livre || naRoda) {
+								fail("o metrô abre o chão fora dos acessos e dos afundamentos (ou na rotatória) em " + col.x() + "," + col.z() + " (" + f
+										+ ")");
 							}
 							abertas++;
 						}
-						if (!livre && !praca && f.y1() >= superficie) {
+						if (!livre && f.y1() >= superficie) {
 							fail("o metrô sobe à superfície em " + col.x() + "," + col.z() + ": " + f + " (chão " + superficie + ")");
+						}
+						if (naRoda && f.y1() >= asfaltoDaRoda) {
+							fail("o metrô sobe no anel da rotatória em " + col.x() + "," + col.z() + ": " + f + " (asfalto " + asfaltoDaRoda + ")");
 						}
 					}
 				}
@@ -360,6 +369,63 @@ class PlanoDoMetroTest {
 		System.out.printf("[medida] o plano: %d cidades, %d chunks, %d faixas abertas ao céu, %d blocos (%.0f por chunk, no máximo %d), %.2f ms "
 				+ "por chunk; %s%n", cidades, chunks, abertas, blocos, (double) blocos / chunks, maisNumChunk, nanos / 1e6 / chunks, materiais);
 		assertTrue(cidades >= 5);
+	}
+
+	/**
+	 * ⛑ 07/10/2026, a revisão: na linha do centro sem a estação da praça (nenhuma caixa afasta o desabamento), o afundamento
+	 * escorregava para o meio da quadra do centro (q/2) e abria o céu na boca da rotatória. As três cidades que o código de
+	 * antes errava (achadas numa busca de 6.000 metrópoles com metrô; o buraco nas laterais 2 a 5, a 22-26 do centro: na de
+	 * quadra 48 o funil abria 6 faixas no círculo; nas de 49 e 51, só o retângulo encostava nele) e mais 300: nenhum
+	 * afundamento encosta no círculo, e o plano dos chunks do círculo das três não sobe ao asfalto dele.
+	 */
+	@Test
+	void oAfundamentoNuncaAbreODaRotatoria() {
+		int cidades = 0;
+		int afundamentos = 0;
+		int colunas = 0;
+		List<long[]> casos = new ArrayList<>();
+		casos.add(new long[] {504, 2635});
+		casos.add(new long[] {482, 1285});
+		casos.add(new long[] {479, 1358});
+		for (long s = 2000; s < 2300; s++) {
+			casos.add(new long[] {465 + (s * 13) % 56, s});
+		}
+		for (int i = 0; i < casos.size(); i++) {
+			PlantaDaMetropole p = planta((int) casos.get(i)[0], casos.get(i)[1]);
+			PlantaDoMetro m = p.metro();
+			if (m == null) {
+				continue;
+			}
+			cidades++;
+			var r = p.rotatoria();
+			for (int[] b : m.afundamentos()) {
+				afundamentos++;
+				assertTrue(!r.encostaNaRoda(b[0], b[1], b[2], b[3]), "o afundamento abre a rotatória em " + b[0] + "," + b[1] + " a " + b[2] + ","
+						+ b[3] + " (raio " + casos.get(i)[0] + ", semente " + casos.get(i)[1] + ")");
+			}
+			if (i >= 3) {
+				continue;
+			}
+			// as três cidades de antes: o plano dos chunks do círculo, coluna a coluna
+			int raio = r.calcada() + 1;
+			for (int cx = Math.floorDiv(r.cx() - raio, 16); cx <= Math.floorDiv(r.cx() + raio, 16); cx++) {
+				for (int cz = Math.floorDiv(r.cz() - raio, 16); cz <= Math.floorDiv(r.cz() + raio, 16); cz++) {
+					for (Coluna col : PlanoDoMetro.doChunk(m, cx * 16, cz * 16).colunas()) {
+						if (!r.naRoda(col.x(), col.z())) {
+							continue;
+						}
+						int asfalto = (int) Math.floor(r.altura(col.x(), col.z()));
+						for (Faixa f : col.faixas()) {
+							assertTrue(f.y1() < asfalto, "o metrô sobe no círculo da rotatória em " + col.x() + "," + col.z() + ": " + f);
+						}
+						colunas++;
+					}
+				}
+			}
+		}
+		System.out.printf("[medida] o afundamento e a rotatória: %d cidades com metrô, %d afundamentos, nenhum no círculo; %d colunas do "
+				+ "círculo das três cidades de antes, nenhuma aberta%n", cidades, afundamentos, colunas);
+		assertTrue(cidades > 100 && colunas > 0);
 	}
 
 	@Test

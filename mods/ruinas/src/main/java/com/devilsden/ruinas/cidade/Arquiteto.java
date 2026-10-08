@@ -61,10 +61,14 @@ public final class Arquiteto {
 			case TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES -> PrediosDoAeroporto.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 			case ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA -> PrediosDaFerrovia.desenhar(p.tipo(), w, d, p.andares(), p.estado(),
 					p.semente(), r);
+			case ROTATORIA -> Monumentos.desenhar(Monumentos.centro(p), w, d, p.estado(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 		Volume v = desenho.volume().girado(p.frente());
-		if (p.tipo() != Tipo.PRACA) {
+		if (p.tipo() == Tipo.ROTATORIA) {
+			// o centro da rotatória traz o próprio estrago (Monumentos); as explosões não o tocam, e nada fica voando
+			desabar(v, r);
+		} else if (p.tipo() != Tipo.PRACA) {
 			estragar(v, p, explosoes, desenho.armacao(), r);
 			desabar(v, r);
 			monteNoLote(v, p);
@@ -1141,7 +1145,7 @@ public final class Arquiteto {
 			// a ferrovia (M4A1b)
 			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
 			case ESTACAO -> "escritorio";
-			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA -> null;
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA -> null;
 		};
 	}
 
@@ -1174,7 +1178,7 @@ public final class Arquiteto {
 			case ARMAZEM -> 3 + (int) (u * 5);
 			case PATIO_DE_CARGA -> u < 0.3 ? 1 : 0;
 			case ESTACAO -> 1 + (int) (u * 3);
-			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA -> 0;
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA -> 0;
 		};
 		return Math.min(12, n);
 	}

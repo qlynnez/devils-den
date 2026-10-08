@@ -18,6 +18,7 @@ import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaRodovia;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Rotatoria;
 import com.devilsden.ruinas.estrada.Sinalizacao.Bloco;
 import com.devilsden.ruinas.estrada.Sinalizacao.Coisa;
 import com.devilsden.ruinas.estrada.Sinalizacao.Objeto;
@@ -43,7 +44,7 @@ class SinalizacaoTest {
 	private static final Trecho RODOVIA_DA_VILA = VILA_SAL.trecho(new Povoado(Povoados.Tipo.VILA, -1500, 300, 100, 1), VILA);
 	private static final double[] PESOS = {25, 25, 25, 25};
 
-	private record Cidade(List<Trecho> ruas, List<Predio> predios, Sinalizacao sinais, Greide greide, Povoado centro) {
+	private record Cidade(List<Trecho> ruas, List<Predio> predios, Sinalizacao sinais, Greide greide, Povoado centro, Rotatoria rotatoria) {
 	}
 
 	private static Greide terrenoDaMetropole() {
@@ -57,13 +58,14 @@ class SinalizacaoTest {
 	private static Cidade metropole() {
 		Greide g = terrenoDaMetropole();
 		PlantaDaMetropole p = PlantaDaMetropole.de(METRO, METRO_SAL, g, List.of(RODOVIA_DA_METRO), PESOS);
-		return new Cidade(p.ruas(), p.predios(), Sinalizacao.daMetropole(p, METRO_SAL, g, new Desgaste(METRO_SAL), List.of(RODOVIA_DA_METRO)), g, METRO);
+		return new Cidade(p.ruas(), p.predios(), Sinalizacao.daMetropole(p, METRO_SAL, g, new Desgaste(METRO_SAL), List.of(RODOVIA_DA_METRO)), g, METRO,
+				p.rotatoria());
 	}
 
 	private static Cidade vila(Povoado vila, List<Trecho> rodovias) {
 		Greide g = terrenoDaVila();
 		PlantaDaVila p = PlantaDaVila.de(vila, VILA_SAL, g, rodovias, PESOS);
-		return new Cidade(p.ruas(), p.predios(), Sinalizacao.daVila(p, VILA_SAL, g, new Desgaste(VILA_SAL), rodovias), g, vila);
+		return new Cidade(p.ruas(), p.predios(), Sinalizacao.daVila(p, VILA_SAL, g, new Desgaste(VILA_SAL), rodovias), g, vila, null);
 	}
 
 	/** As 12 vilas do PlantaDaVilaTest (sem rodovia) e a vila dele com a rodovia. */
@@ -277,6 +279,13 @@ class SinalizacaoTest {
 						assertFalse(p.contem(b.x(), b.z()), "peça dentro de um lote (" + p.tipo() + "): " + o.tipo() + " " + b);
 					}
 					if (b.y() == Sinalizacao.NO_CHAO) {
+						continue;
+					}
+					if (o.tipo() == Tipo.PREFERENCIA) {
+						// a placa de dê a preferência da rotatória (07/10/2026): na calçada de fora ou na ilha divisora dela
+						Rotatoria.Zona zona = c.rotatoria().zona(b.x(), b.z());
+						assertTrue(zona == Rotatoria.Zona.CALCADA || zona == Rotatoria.Zona.DIVISOR, "a placa da rotatória fora da calçada: " + b + " " + zona);
+						conferidos++;
 						continue;
 					}
 					List<Trecho> ruas = new ArrayList<>();

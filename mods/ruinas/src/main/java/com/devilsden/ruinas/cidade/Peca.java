@@ -78,7 +78,13 @@ public enum Peca {
 	 * carregado (as caixas, os sacos, o fardo ou as caixas caídas) e o de cima do cais (no lugar da laje de concreto: o bloco
 	 * desenha a laje e o pallet em cima dela, de qualquer forma). A forma de cada um sai da posição (Logistica.forma).
 	 */
-	PALLET_VAZIO, PALLET_PILHA, PALLET_CARGA, PALLET_NA_LAJE;
+	PALLET_VAZIO, PALLET_PILHA, PALLET_CARGA, PALLET_NA_LAJE,
+	// --------------------------------------------------------------- o centro da rotatória (07/10/2026)
+	/**
+	 * A pedra dos monumentos (Monumentos): os tijolos de pedra, os rachados, a pedra lisa, a laje e o muro (o poste fino de
+	 * pedra: as pernas do cavalo, o braço da estátua, a ponta do obelisco).
+	 */
+	PEDRA, PEDRA_RACHADA, PEDRA_LISA, PEDRA_LAJE, PEDRA_MURO;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

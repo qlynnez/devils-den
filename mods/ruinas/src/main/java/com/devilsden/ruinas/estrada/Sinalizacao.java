@@ -15,6 +15,7 @@ import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Rotatoria;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
@@ -92,15 +93,17 @@ public final class Sinalizacao {
 		/** O abrigo: a cobertura ("marca" = a fileira da frente, com a testeira), o banco e o vidro (o rumo dá o eixo). */
 		COBERTURA, BANCO, VIDRO_SUJO, VIDRO_QUEBRADO,
 		/** Um arco do bicicletário: o estado junta a forma e a ferrugem (estadoDoBicicletario); o rumo é a frente (a rua). */
-		BICICLETARIO;
+		BICICLETARIO,
+		/** A placa de dê a preferência (07/10/2026, as bocas da rotatória do centro da metrópole): como as outras placas. */
+		PLACA_PREFERENCIA;
 
 		public boolean placa() {
-			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS;
+			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS || this == PLACA_PREFERENCIA;
 		}
 	}
 
-	/** O que é cada objeto (o /dd ir_rua procura por isto). */
-	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA, BICICLETARIO }
+	/** O que é cada objeto (o /dd ir_rua procura por isto). PREFERENCIA: a placa de dê a preferência da rotatória (07/10/2026). */
+	public enum Tipo { SEMAFORO, CRUZAMENTO, FAIXA, PARE, PEDESTRE, ATENCAO, PONTO_METROPOLE, PONTO_VILA, BICICLETARIO, PREFERENCIA }
 
 	/** Como ficou o poste do semáforo. */
 	public enum EstadoDoPoste { APAGADO, TORTO, AMASSADO, CAIDO, ESTRUTURA, SUMIDO }
@@ -167,6 +170,7 @@ public final class Sinalizacao {
 			case PLACA_PEDESTRE -> "placa_pedestre";
 			case PLACA_ATENCAO -> "placa_atencao";
 			case PLACA_ONIBUS -> "placa_onibus";
+			case PLACA_PREFERENCIA -> "placa_preferencia";
 			default -> null;
 		};
 	}
@@ -403,8 +407,11 @@ public final class Sinalizacao {
 
 	/** O mobiliário da metrópole: das rodovias que terminam nela, só conta o pedaço de pé. */
 	public static Sinalizacao daMetropole(PlantaDaMetropole planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias) {
-		Sinalizacao s = new Plano(povoados, greide, desgaste).cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(),
-				planta.predios(), planta.explosoes(), rodovias, planta::rodoviaConstruida);
+		Plano plano = new Plano(povoados, greide, desgaste);
+		// as bocas da rotatória do centro (07/10/2026): a placa de dê a preferência e a faixa de pedestre
+		plano.rotatoria = planta.rotatoria();
+		Sinalizacao s = plano.cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(), planta.predios(), planta.explosoes(), rodovias,
+				planta::rodoviaConstruida);
 		// o afundamento do metrô (M4A1c) abre a pista da avenida: entra nas reservas dela, e os carros desviam
 		if (planta.metro() != null) {
 			for (int[] b : planta.metro().afundamentos()) {
@@ -479,6 +486,8 @@ public final class Sinalizacao {
 		private final Map<Long, List<Trecho>> incidentes = new LinkedHashMap<>();
 		/** Os pedaços da rodovia ({estação de, até}) sem placa: as passagens da ferrovia e a cancela (M4A1a). */
 		private List<double[]> evitar = List.of();
+		/** A rotatória do centro da metrópole (07/10/2026), ou null (a vila, a rodovia). */
+		private Rotatoria rotatoria;
 
 		Plano(Povoados povoados, Greide greide, Desgaste desgaste) {
 			this.povoados = povoados;
@@ -529,6 +538,9 @@ public final class Sinalizacao {
 			if (metropole) {
 				this.pontosDaMetropole(lista);
 				this.chegadas(lista);
+				if (this.rotatoria != null) {
+					this.rotatoria(this.rotatoria);
+				}
 			} else {
 				this.pontosDaVila(lista);
 				// depois de todo o resto da vila: o bicicletário foge das peças que já estão na calçada
@@ -1168,6 +1180,89 @@ public final class Sinalizacao {
 				}
 			}
 			return estado;
+		}
+
+		// ------------------------------------------------------------------------- a rotatória (07/10/2026)
+		/**
+		 * As bocas da rotatória do centro da metrópole: a placa de dê a preferência na calçada de fora, à direita de quem entra
+		 * (90% das bocas), às vezes a outra na ponta da ilha divisora (35%), as duas olhando para quem chega; e a faixa de
+		 * pedestre atravessando a avenida logo depois da calçada da rotatória (70% das bocas), com a ilha divisora de refúgio.
+		 * Nenhum semáforo no anel (o centro não é cruzamento: cidade). A linha tracejada de dê a preferência, pintada no chão, é
+		 * da própria rotatória (Rotatoria, ObrasDaRotatoria). ⚑ As chances são proposta do agente.
+		 */
+		private void rotatoria(Rotatoria r) {
+			long sr = r.semente();
+			List<Trecho> doCentro = this.incidentes.getOrDefault(chave(this.centro.x(), this.centro.z()), List.of());
+			for (int k = 0; k < 4; k++) {
+				int[] dir = Rotatoria.direcao(k);
+				Trecho braco = null;
+				for (Trecho t : doCentro) {
+					Povoado outro = t.a().equals(this.centro) ? t.b() : t.a();
+					if (Integer.signum(outro.x() - this.centro.x()) == dir[0] && Integer.signum(outro.z() - this.centro.z()) == dir[1]) {
+						braco = t;
+					}
+				}
+				if (braco == null) {
+					continue;
+				}
+				List<Trecho> lista = List.of(braco);
+				int facing = rumo(dir[0], dir[1]);
+				if (this.dado(sr, k, Rotatoria.C_PLACA) < 0.9) {
+					for (int l : new int[] {-7, -6}) {
+						int[] p = r.noBraco(k, r.pista() + 1, l);
+						if (this.placaDaRotatoria(r, lista, p[0], p[1], facing, sr, k * 2)) {
+							break;
+						}
+					}
+				}
+				if (this.dado(sr, k, Rotatoria.C_PLACA_NA_ILHA) < 0.35) {
+					int[] p = r.noBraco(k, r.pista() + 2, 0);
+					this.placaDaRotatoria(r, lista, p[0], p[1], facing, sr, k * 2 + 1);
+				}
+				if (this.dado(sr, k, Rotatoria.C_FAIXA) < 0.7) {
+					this.faixaDaRotatoria(r, braco, k, facing, sr);
+				}
+			}
+		}
+
+		/** A placa de dê a preferência na coluna (x, z) da calçada de fora ou da ilha divisora; diz se coube. */
+		private boolean placaDaRotatoria(Rotatoria r, List<Trecho> lista, int x, int z, int facing, long sr, int k) {
+			Rotatoria.Zona zona = r.zona(x, z);
+			if (zona != Rotatoria.Zona.CALCADA && zona != Rotatoria.Zona.DIVISOR || !r.livre(x, z)) {
+				return false;
+			}
+			int[] b = r.baseDaPlaca(x, z);
+			List<Bloco> bl = new ArrayList<>();
+			// sem cair de costas: a placa caída deita pela regra do Leito, que não conhece a calçada da rotatória (vira o toco)
+			EstadoDaPlaca estado = this.blocosDaPlaca(bl, lista, null, new Base(b[0], b[1] == 1, b[0] - 2, false), x, z, Coisa.PLACA_PREFERENCIA,
+					facing, this.dado(sr, k, Rotatoria.C_PLACA_ESTADO), this.dado(sr, k, Rotatoria.C_PLACA_FURO), false);
+			this.objetos.add(new Objeto(Tipo.PREFERENCIA, estado.name().toLowerCase(Locale.ROOT), x, b[0], z, facing, bl, sementes(lista)));
+			return true;
+		}
+
+		/** A faixa de pedestre de 3 linhas atravessando a pista do braço k logo depois da calçada de fora da rotatória. */
+		private void faixaDaRotatoria(Rotatoria r, Trecho braco, int k, int facing, long sr) {
+			double gasto = 0.15 + 0.45 * this.dado(sr, k, Rotatoria.C_FAIXA_GASTO);
+			boolean emX = braco.a().z() == braco.b().z();
+			List<Trecho> lista = List.of(braco);
+			List<Pintura> linhas = new ArrayList<>();
+			for (int s = r.calcada() + 1; s <= r.calcada() + 3; s++) {
+				for (int l = -6; l <= 6; l++) {
+					int[] p = r.noBraco(k, s, l);
+					Leito le = Leito.em(lista, p[0], p[1]);
+					if (le == null || le.faixa() != Leito.Faixa.PISTA) {
+						continue;
+					}
+					linhas.add(new Pintura(p[0], (int) Math.floor(this.greide.altura(braco, le.estacao())), p[1], emX, true, gasto));
+				}
+			}
+			if (linhas.isEmpty()) {
+				return;
+			}
+			this.pinturas.addAll(linhas);
+			int[] meio = r.noBraco(k, r.calcada() + 2, 0);
+			this.objetos.add(new Objeto(Tipo.FAIXA, String.format(Locale.ROOT, "rotatória, gasta %.0f%%", gasto * 100), meio[0], linhas.get(0).y() + 1,
+					meio[1], facing, List.of(), sementes(lista)));
 		}
 
 		// ------------------------------------------------------------------------- os pontos de ônibus

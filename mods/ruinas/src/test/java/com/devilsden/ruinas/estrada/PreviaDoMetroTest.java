@@ -118,7 +118,8 @@ class PreviaDoMetroTest {
 			if (m != null) {
 				return CORES.get(m);
 			}
-			return y <= this.p.chaoDaPlanta(x, z) ? TERRA : CEU;
+			// o chão aplainado; no canto da praça, o calçamento dele (Rotatoria.chaoDaPraca, a altura do canto)
+			return y <= this.p.rotatoria().chaoDaPraca(x, z) ? TERRA : CEU;
 		}
 	}
 

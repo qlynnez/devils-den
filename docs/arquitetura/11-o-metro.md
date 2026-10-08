@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
 atualizado: 07/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões)
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -142,12 +142,27 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 
 ### Os acessos
 - **Onde:** num lote reservado logo depois da calçada da avenida (as colunas 9 a 13 a partir do eixo; a calçada da avenida
-  tem só 2 blocos), com o patamar de baixo dentro da plataforma (ou do mezanino) e a escada subindo ao longo do lote; ou,
-  na estação debaixo da praça, dentro da praça (as colunas 4 a 8, as fileiras 1 a 15: os enfeites dela ficam de fora), a
-  escada descendo pelo teto da estação.
+  tem só 2 blocos), com o patamar de baixo dentro da plataforma (ou do mezanino) e a escada subindo ao longo do lote.
+- **O da estação da praça** (desde a rotatória do centro, 07/10/2026; [[08-cidades-e-estradas]], "A rotatória do centro"):
+  a praça de calçada virou o anel e a ilha, e a escada de antes (as colunas 4 a 8, dentro da praça, descendo pelo teto da
+  estação) saiu com ela. Agora é a mesma escada da avenida (as colunas 9 a 13, a passagem pelas paredes), com o patamar de
+  baixo deslizando do centro para fora (de 3 a 20 blocos dele): ela passa COBERTA debaixo do anel e da calçada de fora e sobe
+  no CANTO da praça. Primeiro a escada curta (sem os patamares do meio, o patamar de cima de 1 fileira, a da praça de antes),
+  que cabe inteira no quadrado da praça; se não cabe, a comprida, que sobe no lote logo depois do quadrado (a parte de fora
+  dele segue a regra dos lotes: `PlantaDaMetropole.cabeDoAcesso`). Por quê: os cantos são a parte da praça de pé (a
+  rotatória não tem como ser atravessada a pé) e é ali que as entradas de metrô ficam nas praças de verdade. Debaixo do
+  círculo, o chão de cada coluna da escada é um abaixo do asfalto (`Rotatoria.chaoParaOMetro`); no canto, o do calçamento
+  dele, na altura do canto (`Rotatoria.chaoDaPraca`; ⛑ 07/10/2026, a revisão: antes, o chão aplainado, que perto das
+  diagonais ficava até 2 blocos acima da calçada da rotatória). A escada só cabe se ali
+  nada abrir (`PlantaDoMetro.coberta`: nenhum degrau aberto, nenhuma grade, nenhum patamar de cima, nenhum vão até a
+  superfície; o PlanoDoMetroTest confere coluna a coluna). O mobiliário dos cantos foge do lote dela.
 - **Quantos:** na estação do meio da quadra, 1 (30%) ou 2 (70%), um de cada lado, o lote deslizando ao longo da caixa até
-  caber; na baldeação de fora da praça, 2 a 4 (os 4 cantos da esquina); na praça, 2 a 4. Medido: 14,7 acessos por cidade
-  (1,66 por estação), 13% deles na praça.
+  caber; na baldeação de fora da praça, 2 a 4 (os 4 cantos da esquina); na praça, 2 a 4 (um por canto). Medido (com a
+  rotatória e o canto na altura dele, 07/10/2026): 14,4 acessos por cidade (1,64 por estação), 12% deles na praça (56%
+  destes com a escada curta, inteira no canto). ⚠ A estação da praça cuja escada não cabe em canto nenhum é recusada (vira
+  túnel): com a rotatória, ficaram 17 estações da praça nas 48 cidades de teste (18 com o canto no chão aplainado, antes da
+  revisão), contra 22 com a praça de calçada (a escada que sobe depois do
+  quadrado esbarra nos quarteirões inteiros das quatro quadras do centro, e a curta não cabe na estação funda demais).
 - **A escada:** o patamar de baixo (3 fileiras), os degraus de concreto (um patamar de 2 a cada 6 degraus na avenida, rente
   ao topo do degrau de antes), 3 de pé-direito, o teto enquanto cabe debaixo do chão; depois, aberta para o céu, com a grade
   em cima das paredes e de través onde o teto acaba. Na avenida, a passagem atravessa a parede da estação (a coluna 8) e a
@@ -158,8 +173,8 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
   apagava o degrau de cima onde o chão do lado era mais baixo; nos três, um ressalto de 1 bloco sem escada).
 - **A cobertura** (o estilo, por cidade: as vigas de metal e a chapa enferrujada, ou o concreto e a laje): inteira 30%, sem
   teto (só os pilares) 25%, caída (o teto deitado no patamar de cima) 20%, sumida (os tocos) 25%. Vai do primeiro degrau
-  aberto até uma fileira antes do totem: na avenida, as 2 primeiras do patamar de cima; na praça, até o último degrau (⛑
-  07/10/2026, a revisão: na praça, o pilar do canto e o totem caíam na mesma coluna).
+  aberto até uma fileira antes do totem: na escada comprida, as 2 primeiras do patamar de cima; na curta, até o último degrau
+  (⛑ 07/10/2026, a revisão: na praça de antes, o pilar do canto e o totem caíam na mesma coluna).
 - **O totem** (70%): o poste, o painel da cor (as duas cores na baldeação) e a placa do metrô com o símbolo, virada para a
   avenida; caído no chão em 25% deles.
 - **O estrago da escada:** entulhada até o teto na metade de baixo (20%: o acesso fechado), o entulho espalhado nos degraus
@@ -174,7 +189,7 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 | o desabamento | a cada 96 blocos de linha, a chance 0,12 + 0,3·(0,65 − estado da cidade); de 6 a 14 blocos; longe das caixas (8), das pontas e dos cruzamentos (o lugar escorrega pela janela até caber) |
 | CORTADO | (rasa 35%, funda 55%) o entulho enche o vão até o teto, em cone nas pontas; o teto vira entulho e concreto rachado (a terra de cima continua apoiada); o vergalhão pendurado nas fileiras de fora |
 | MONTE | (rasa 35%, funda 45%) o monte até Y + 3 (dá para passar), o teto rachado |
-| AFUNDAMENTO | (só na rasa, 30%, no meio da quadra: 13 ou mais de toda rua que cruza) o funil do teto do túnel até o topo da pista, raio 1 embaixo e 2 em cima (mais largo em cima: a areia do aterro fica apoiada), a 3,5 do eixo, dentro das faixas de rolamento; o entulho em cone no túnel e no funil, até 3 ou 4 abaixo do asfalto |
+| AFUNDAMENTO | (só na rasa, 30%, no meio da quadra: 13 ou mais de toda rua que cruza) o funil do teto do túnel até o topo da pista, raio 1 embaixo e 2 em cima (mais largo em cima: a areia do aterro fica apoiada), a 3,5 do eixo, dentro das faixas de rolamento; o entulho em cone no túnel e no funil, até 3 ou 4 abaixo do asfalto. Nunca encostando no círculo da rotatória (`Rotatoria.encostaNaRoda`): vira MONTE (⛑ 07/10/2026, a revisão: na linha do centro sem a estação da praça, nenhuma caixa afasta o desabamento, e o meio da quadra do centro, a q/2, punha o buraco na boca dela) |
 | o trilho arrancado | a cada 64 blocos, 12% de um pedaço de 6 a 20: sobram os dormentes (60%) ou só o lastro |
 | os cabos | levados onde o ruído é baixo (mais na cidade mais destruída) |
 | as luminárias | faltam, pendem por uma ponta ou caíram no chão (só no piso inteiro), pelo dado de cada uma e o estado da cidade |
@@ -196,8 +211,10 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
   os desabamentos e as pontas caídas.
 - **O mundo** só é lido na própria coluna: o bioma (o aterro, a areia) e o ar debaixo da laje de fundo (a caverna do
   gerador: o aterro do bioma até 12 blocos). O `LIMPAR_ACIMA` (a escada aberta, o funil) é o `Estrada.limparAcima(...)`.
-- **Nenhum prédio é cavado:** a Construcao só enche do chão até o piso; o metrô fica debaixo da avenida e da praça (até a
-  coluna 8), e o que sobe à superfície fica no lote reservado, na praça ou nas faixas de rolamento (o afundamento).
+- **Nenhum prédio é cavado:** a Construcao só enche do chão até o piso; o metrô fica debaixo da avenida e da rotatória (até a
+  coluna 8; a plataforma do centro da ilha fica em cima da estação da praça, e nada a cava), e o que sobe à superfície fica no
+  lote reservado (no canto da praça, para a estação da praça) ou nas faixas de rolamento (o afundamento). Debaixo do círculo
+  da rotatória, nem a casca chega no bloco do asfalto.
 
 ### Os sorteios
 Tudo sai da semente da metrópole misturada com o sal do metrô, nos canais 1200 a 1299 (o plano do M4A1, §3.1): 1200 a
@@ -327,17 +344,18 @@ que valem saem do `/dd metro contar` num mundo novo.
 |---|---|
 | quem tem | 1.219 de 3.179 metrópoles (38,3%) com raio 465 ou mais (80 × 80 quadrados de metrópole); todas as 48 cidades de teste (raio 465 a 520) saíram com metrô |
 | as linhas | 1 em 11 cidades, 2 em 33, 3 em 4; 44 rasas e 45 fundas; 1.153 blocos de linha por cidade |
-| as estações | 426 (8,9 por cidade): 324 comuns, 22 na praça e 80 de baldeação (40 cruzamentos com estação, de 41) |
+| as estações | 421 (8,8 por cidade): 324 comuns, 17 na praça e 80 de baldeação (40 cruzamentos com estação, de 41); com o canto da praça no chão aplainado (antes da revisão de 07/10/2026), 422, 18 na praça; com a praça de calçada (antes da rotatória, 07/10/2026), 426, 22 na praça |
 | o perfil | o trilho de 9 a 24 blocos abaixo do asfalto (55.328 fileiras); nenhuma fileira com o teto encostando no asfalto, nenhuma subida maior que 2 px por bloco, toda estação plana e de meio em meio bloco |
-| os acessos | 707 (14,7 por cidade, 1,66 por estação), 89 na praça; degraus: 569 de 8 a 11, 130 de 12 a 15, 8 de 16 ou mais; nenhum prédio encosta num acesso, e nenhum acesso em outro |
-| os detalhes | pilares 309 e vigas 117; bancos 246 de 426; bilheteria 282; catracas 229; ponta caída 42; a cobertura inteira 188, sem teto 181, caída 141, sumida 197; o totem de pé 373, caído 119, sem 215; entulhados 137 |
+| os acessos | 689 (14,4 por cidade, 1,64 por estação), 86 na praça (48 com a escada curta, inteira no canto da praça); degraus: 524 de 8 a 11, 158 de 12 a 15, 7 de 16 ou mais; nenhum prédio encosta num acesso, e nenhum acesso em outro; todo acesso sobe fora do círculo da rotatória (o PlantaDoMetroTest confere o patamar de cima) |
+| os detalhes (07/10/2026, a rodada da revisão) | pilares 304 e vigas 117; bancos 244 de 421; bilheteria 278; catracas 228; ponta caída 42; a cobertura inteira 185, sem teto 173, caída 135, sumida 196; o totem de pé 378, caído 115, sem 196; entulhados 141 |
 | o estrago | 112 desabamentos em 48 cidades (56 cortados, 49 montes, 7 afundamentos em 5 cidades); 108 pedaços de trilho arrancado |
 | o envelope | 3.000 casos sorteados: a envoltória igual à força bruta em todos (471 viáveis), o limitador dentro das faixas e das subidas |
 | a ordem dos chunks | 255 chunks embaralhados numa instância nova (a planta refeita): as 21.826 colunas iguais (o determinismo) |
-| a divisa dos chunks | 5 cidades (966 chunks, com 66 acessos, 13 na praça, 8 baldeações, 6 pontas caídas, 6 cortados e 5 montes): as 80.757 colunas feitas chunk a chunk iguais às da cidade inteira feita de uma vez (`doRetangulo`), e nenhuma coluna da cidade fora dos chunks que o metrô diz tocar |
-| as escadas | 144 acessos em 8 cidades, 6.348 fileiras de pé em pé (4.638 em degrau, 846 nos patamares do meio): nenhum ressalto de mais de meio bloco sem a escada, nenhum degrau para cima na descida, 2 de altura em todas |
-| a superfície | em 6 cidades (1.434 chunks), nenhuma coluna aberta para o céu fora dos lotes dos acessos e dos afundamentos, nenhuma casca acima do chão fora deles e da praça, nenhuma coluna do metrô dentro de um prédio |
-| as passagens | 741 colunas de patamar e de passagem (na plataforma, na parede da estação, na do lote e na escada): todas com ar do piso até 2 acima |
+| a divisa dos chunks | 5 cidades (966 chunks, com 65 acessos, 12 na praça, 8 baldeações, 6 pontas caídas, 6 cortados e 5 montes): as 81.641 colunas feitas chunk a chunk iguais às da cidade inteira feita de uma vez (`doRetangulo`), e nenhuma coluna da cidade fora dos chunks que o metrô diz tocar |
+| as escadas | 137 acessos em 8 cidades, 6.081 fileiras de pé em pé (4.413 em degrau, 846 nos patamares do meio): nenhum ressalto de mais de meio bloco sem a escada, nenhum degrau para cima na descida, 2 de altura em todas |
+| a superfície | em 6 cidades (1.434 chunks), nenhuma coluna aberta para o céu fora dos lotes dos acessos e dos afundamentos, nenhuma casca acima do chão fora deles, nenhuma coluna do metrô dentro de um prédio (a plataforma do centro da rotatória fica em cima, sem ser cavada) e, desde a rotatória (07/10/2026), debaixo do círculo dela nenhuma coluna aberta nem faixa no bloco do asfalto, mesmo dentro do lote do acesso (desligar a `PlantaDoMetro.coberta` faz este teste e o dos acessos reprovarem: conferido) |
+| o afundamento e a rotatória (desde a revisão de 07/10/2026) | 303 cidades com metrô (as três que o código de antes errava, achadas numa busca de 6.000 metrópoles, e mais 300): 44 afundamentos, nenhum encostando no círculo; nas três, as 1.539 colunas do círculo sem faixa no bloco do asfalto. Com a regra desligada, o teste reprova: na de quadra 48 (raio 504, semente 2635) o funil abria 6 faixas na boca; nas de 49 e 51, só o retângulo encostava (conferido) |
+| as passagens | 714 colunas de patamar e de passagem (na plataforma, na parede da estação, na do lote e na escada): todas com ar do piso até 2 acima |
 | o custo | a planta de raio 500 com o metrô em ~8 ms contra ~5 ms a de raio 460 (o metrô sozinho, ~3 ms) no relevo de mentira: o metrô não mede o chão cru, e a primeira visita de verdade (5,4 s, a do M3c3) fica a mesma; o plano do chunk em ~0,05 ms; ~1.600 blocos escritos por chunk que o metrô toca (no máximo ~9.700, no chunk de uma estação funda) |
 
 ### As prévias (PreviaDoMetroTest)
@@ -396,8 +414,10 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
 - **Mais desabamentos que o estudo** (2,3 por cidade, contra a estimativa de 1,3): o lugar sorteado escorrega pela janela
   até ficar longe das caixas, e o afundamento é 30% dos da rasa (o estudo: 15%), senão ele quase não aparece (2 em 48 cidades
   na primeira medida).
-- **A escada da praça** não tem patamar no meio e tem só uma fileira em cima (a praça tem 15 blocos de cada lado); a da
-  avenida tem o patamar a cada 6. A estação da praça cuja escada não cabe (funda demais) tenta a da avenida.
+- **A escada da praça** (desde a rotatória, 07/10/2026) é a da avenida, nas colunas 9 a 13, coberta debaixo do anel e aberta
+  no canto da praça: a curta (sem patamar no meio e com uma fileira em cima, como a da praça de calçada de antes) quando cabe
+  inteira no quadrado; senão, a comprida, com o patamar a cada 6, que sobe no lote logo depois dele. A estação da praça cuja
+  escada não cabe tenta, por fim, a da avenida deslizando das pontas da caixa.
 - **Os blocos novos** são 6: o azulejo, a aduela, a laje de concreto (desde a integração com o M4A1b, a mesma do terminal), a borda da plataforma, a luminária de teto e a placa;
   o estudo pedia também o TRILHO_DE_METRO (vale o da ferrovia) e o próprio para-choque (vale o da ferrovia).
 - **O D3** fica como no plano: o corte em raio 465 (as maiores). A crítica recomendava metrô em toda metrópole; o dono
@@ -427,6 +447,13 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
 - **Um ressalto na escada do acesso** (o patamar fora da altura do degrau, um degrau apagado pela limpeza do céu): o
   `aEscadaDoAcessoSobeDegrauADegrau` pega (anda a escada inteira, de pé em pé, nas 3 colunas).
 - **A areia do aterro caindo no afundamento:** o funil ficou mais estreito em cima que embaixo.
+- **O céu aberto na boca da rotatória (o funil do afundamento):** o estrago deixou de recusar o afundamento que encosta no
+  círculo (`Rotatoria.encostaNaRoda`); o `oAfundamentoNuncaAbreODaRotatoria` pega (as três cidades de antes e mais 300).
+- **A escada do metrô abrindo no anel da rotatória, ou um bloco de concreto no asfalto dele:** o chão da escada debaixo do
+  círculo deixou de ser um abaixo do asfalto (`Rotatoria.chaoParaOMetro`) ou a `PlantaDoMetro.coberta` deixou de recusar a
+  escada aberta ali; o PlanoDoMetroTest (a superfície) e o PlantaDoMetroTest (o patamar de cima fora do círculo) pegam.
+- **A estação da praça sumindo em muitas cidades:** a escada não acha canto (os quarteirões do centro tomaram o lote depois
+  do quadrado, ou a escada curta não cabe nele); o PlantaDoMetroTest reprova abaixo de 10 acessos da praça nas 48 cidades.
 - **O bloco roxo e preto:** o nome do modelo não bate (`python lab/gera_metro.py` reprova) ou a textura não foi gerada.
 - **O carro em cima do buraco da pista:** a Sinalizacao.daMetropole deixou de pôr o afundamento nas reservas da avenida.
 - **Um vagão do metrô dentro da parede, do teto, da luminária ou da plataforma:** a seção mudou (o Y + 5, a passarela, a

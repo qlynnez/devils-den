@@ -1681,8 +1681,8 @@ EXCLAMACAO = ["##", "##", "##", "##", "##", "..", "##"]
 ONIBUS = [".######.", "#......#", "#.####.#", "#.####.#", "#.####.#", "#......#", "#.#..#.#", "########", ".##..##."]
 
 
-def _forma_da_placa(nome):
-    """A mascara da placa e o anel de 1 pixel por dentro do contorno."""
+def _forma_da_placa(nome, grossura=1):
+    """A mascara da placa e o anel de 'grossura' pixels por dentro do contorno."""
     yy, xx = np.mgrid[0:N, 0:N]
     cx, cy = xx + 0.5, yy + 0.5
 
@@ -1694,15 +1694,18 @@ def _forma_da_placa(nome):
             return np.abs(cx - 8) + np.abs(cy - 8) <= 8.0 - enc * 1.42
         if nome == "triangulo":
             return (cy >= 1 + enc * 2) & (cy <= 15 - enc) & (np.abs(cx - 8) <= (cy - 1) * 0.55 - enc * 1.1)
+        if nome == "triangulo_invertido":
+            # o de dê a preferência (07/10/2026): a ponta para baixo
+            return (cy <= 15 - enc * 2) & (cy >= 1 + enc) & (np.abs(cx - 8) <= (15 - cy) * 0.55 - enc * 1.1)
         return (cx >= 2 + enc) & (cx <= 14 - enc) & (cy >= enc) & (cy <= N - enc)   # retangulo
 
     fora = dentro(0)
-    return fora, fora & ~dentro(1)
+    return fora, fora & ~dentro(grossura)
 
 
-def _chapa_da_placa(semente, forma, fundo, anel):
+def _chapa_da_placa(semente, forma, fundo, anel, grossura=1):
     rng = np.random.default_rng(semente)
-    fora, borda = _forma_da_placa(forma)
+    fora, borda = _forma_da_placa(forma, grossura)
     img = np.zeros((N, N, 4))
     img[..., :3] = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), fundo)
     img[..., 3] = np.where(fora, 255, 0)
@@ -1751,6 +1754,16 @@ def placa_atencao():
     img, borda, rng = _chapa_da_placa(9423, "triangulo", ["#B4B0A6", "#BEBAB0", "#C8C4BA"], ["#8C2C24", "#962F27"])
     desenho = np.zeros((N, N), bool)
     _pintar(img, EXCLAMACAO, 7, 6, "#1E1C1A", rng, desenho)
+    return _envelhecer(img, rng, 0.04, 0.12), desenho
+
+
+def placa_preferencia():
+    """A placa de de' a preferencia das bocas da rotatoria (07/10/2026): o triangulo de ponta para baixo, branco, com a borda
+    vermelha grossa (2 pixels), sem palavra nem simbolo (a forma e' o aviso, em qualquer pais). Semente 9471 (a furada, 9472;
+    o verso, 9473; a ferrugem, 9474)."""
+    img, borda, rng = _chapa_da_placa(9471, "triangulo_invertido", ["#B4B0A6", "#BEBAB0", "#C8C4BA"], ["#8C2C24", "#962F27", "#80261F"],
+                                      grossura=2)
+    desenho = np.zeros((N, N), bool)
     return _envelhecer(img, rng, 0.04, 0.12), desenho
 
 
@@ -1896,6 +1909,7 @@ PLACAS = {  # tipo -> (gerador da frente, semente da furada, semente do verso, s
     "atencao": (placa_atencao, 9427, 9437, 9453),
     "onibus": (placa_onibus, 9428, 9438, 9454),
     "passagem": (placa_passagem, 9602, 9603, 9615),
+    "preferencia": (placa_preferencia, 9472, 9473, 9474),
 }
 
 

@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 07/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario), cidade (PlantaDaVila, PlantaDaMetropole, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas e postes (VitrineDosPostes) do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -21,8 +21,9 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
   hospital, delegacia, escola, shopping, igreja, bombeiros e galpão, cada um com a cara do que era.
   Ficam nos quarteirões e nos lotes das vilas, na beira das rodovias (os postos) e soltos no meio do
   nada;
-- **as metrópoles (M3c3):** as cidades grandes (raio de 380 a 520), com avenidas largas, a praça
-  grande, as torres de até 28 andares com o esqueleto de aço no alto, os edifícios de
+- **as metrópoles (M3c3):** as cidades grandes (raio de 380 a 520), com avenidas largas, a rotatória
+  do centro (desde 07/10/2026, no lugar da praça de calçada: o anel, a ilha com a fonte seca ou o monumento, os cantos
+  calçados), as torres de até 28 andares com o esqueleto de aço no alto, os edifícios de
   apartamentos, os estabelecimentos, os parques secos e os estacionamentos, sobre o chão aplainado;
   a rodovia que chega termina na primeira rua;
 - **o loot (M3d):** baús e barris dentro dos prédios, com itens do jogo por tipo de prédio;
@@ -119,6 +120,9 @@ asfalto ali:
     da passagem de nível, não nasce (`PassagensDaRodovia.apagaPoste`, só geometria: [[10-a-ferrovia]]).
 - **Depois das estradas e dos prédios,** os ganchos de `Estrada.DEPOIS`: outro mod constrói no mesmo
   chunk, sempre nesta ordem (desde o M4a, os carros abandonados: [[09-os-carros]]).
+- **A rotatória do centro da metrópole** (desde 07/10/2026, `ObrasDaRotatoria`): logo depois do chão do terminal e antes das
+  ruas, as colunas da rotatória saem da lista das ruas (a avenida e os postes dela não entram ali) e são feitas pelo plano de
+  cada coluna (Rotatoria); ver "A rotatória do centro", abaixo.
 - **A ordem no chunk** (desde o M4A1a, plano §3.5): Terraplenagem → as rodovias → os TRILHOS (`Trilhos`: a via, as
   obras e a passagem de nível com o mastro da cancela; [[10-a-ferrovia]]) → os postes (pulam o trilho e a cancela) →
   Construcao → Mobiliario → o METRÔ (desde o M4A1c: `ObrasDoMetro`, [[11-o-metro]]) → DEPOIS (os carros). O trilho nunca mexe na faixa de uma rodovia, a não ser na passagem dela;
@@ -351,7 +355,9 @@ maior (conta pura, feita uma vez por metrópole e guardada):
   vem depois e lê este chão como o natural (a cidade, até raio + 8, nunca muda), e chega no círculo raio + 8 no chão de lá (a
   divisa do miolo). A planta do terminal lê a esquina da ponta da avenida da cruz (o nó E) desta planta: sem a rua da cidade até
   o terminal (a subida de E a J não cabe), o terminal fica sem a frente.
-- **A praça do centro**, de 33 por 33, sobre o cruzamento das avenidas.
+- **A rotatória do centro** (desde 07/10/2026; era a praça de calçada de 33 por 33): o quadrado da praça tem o meio lado
+  `PlantaDaMetropole.PRACA` = 26 (53 por 53), com o círculo da rotatória dentro (ver "A rotatória do centro", abaixo).
+  Nenhum lote nem quarteirão entra nele; os carros e o mobiliário das ruas ficam longe dele (a margem do centro, PRACA·√2 + 4).
 - **Os quarteirões inteiros** (6 + raio/60): perto da praça, as TORRES maiores (16 a 28 andares, no
   meio de uma praça seca com canteiros de árvore morta); depois, numa lista em ordem, cada um com a
   sua chance: shopping, hospital (4 a 8 andares), parque, igreja, mercado, escola, estacionamento,
@@ -389,6 +395,67 @@ maior (conta pura, feita uma vez por metrópole e guardada):
 | edifício | 4 a 14 andares de apartamentos, estrutura aparente, janelas em pares, simples ou em faixa; sacadas com grade (em todas as janelas da frente ou alternadas) ou aparelhos de ar; o térreo de pilotis, de lojas (vitrine, porta de aço, toldo) ou com a portaria; o núcleo com a escada e o elevador; a parede entre os apartamentos; a caixa d'água e as antenas |
 | estacionamento | o asfalto do bioma com as fileiras de vagas e os corredores, os postes, a guarita, a cerca de alambrado e a mureta da frente com a entrada |
 | parque | o chão do bioma com os caminhos de calçada em cruz e em volta, as árvores mortas, os bancos, a fonte sem água com a estátua quebrada, os postes e a grade com os portões |
+
+### A rotatória do centro (Rotatoria, Monumentos, ObrasDaRotatoria; 07/10/2026)
+O pedido do dono (07/10/2026, [[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono"): "Em toda metrópole que
+você mostrou até agora, há um grande quadrado de pedra no centro ao qual todas as ruas convergem, mas ele parece
+desconectado. Em vez de um bloco de cimento sem contexto, proponho substituir por uma rotatória que pode ter variações de
+apresentar uma fonte ao centro ou um monumento, variando de cidade para cidade". O resto é proposta do agente (⚑), para o dono
+julgar pelas fotos.
+
+**A conta** (`Rotatoria`, pura, feita uma vez dentro da planta da metrópole, depois das alturas das esquinas; o mobiliário dos
+cantos depois do metrô) dá, para cada coluna do quadrado da praça, o PLANO: a zona, a base e as faixas (o material e a
+variante), como o PlanoDoMetro. O `ObrasDaRotatoria` escreve o plano no passo das ruas do `Estrada.place` (o aterro do bioma
+do chão até a base, a limpeza de cima, as faixas), e a coluna sai da lista das ruas (a avenida e os postes dela não entram).
+Só a própria coluna: o bloco que passa de uma coluna para a outra (o braço do poste, o tronco caído) está no plano de cada
+uma. Do centro (o cruzamento das duas avenidas da cruz) para fora, pela distância do meio da coluna:
+
+| zona | de / até | o que é |
+|---|---|---|
+| ilha | até o raio da ilha (10, 11 ou 12, sorteado por cidade) | o chão seco do bioma rente ao meio-fio; o calçamento em volta do centro (até o meio lado da plataforma + 1,5), com placas faltando; o anel de árvores mortas a 2 do meio-fio (uma a cada ~5 blocos, 75% delas: de pé, de 2 a 5, só o toco ou caída deitada ao longo do anel); entulho solto |
+| meio-fio | o raio da ilha | o concreto (ou rachado), um bloco acima do asfalto; aqui e ali (6%) sem o de cima |
+| anel | as 8 colunas seguintes | duas faixas de 4 (como as da avenida), no sentido anti-horário visto de cima (a mão direita); o asfalto do bioma (e a alternativa em manchas, a regra da Estrada) de meio em meio bloco; o tracejado amarelo entre as faixas (o asfalto com faixa da estrada; traços de 3, 30% apagados, só no bloco inteiro); os buracos (o mesmo ruído da estrada), a borda esfarelada junto do meio-fio e da calçada, o chão do bioma tomando o anel em manchas (até 32%, mais na cidade mais destruída) e o entulho solto |
+| calçada de fora | as 3 colunas seguintes | a regra da calçada da rua (o mesmo ruído: sem a placa de cima, ou sem nada); os 8 postes de luz (dois em cada quarto, a 30° e 60° das avenidas, junto do anel, o braço para o centro): inteiro 40%, toco 25%, caído ao longo da calçada 15%, dobrado 10%, sumido 10%, na sapata de concreto |
+| boca | na calçada de fora, nas faixas da avenida (até 5,5 do eixo) | o asfalto da avenida chegando no anel; a ilha DIVISORA no meio (o canteiro da avenida, alargando de 1,5 para 2,5 até o anel); na entrada (a mão direita de quem chega), a linha de dê a preferência na primeira fileira: a tinta branca da faixa de pedestre de través, um bloco sim, um não (sem palavra) |
+| canto | o resto do quadrado da praça (meio lado 26), fora das avenidas | o calçamento quebrado, feito como a calçada (o bloco e a laje de cima), na altura do canto (ver "A altura"): o chão do bioma ou o concreto rachado onde a placa falta (meio bloco abaixo), o entulho; debaixo de cada objeto, o bloco inteiro no lugar da laje; em cada canto, o canteiro seco de 3 por 3 (85%: a mureta de concreto com falhas, o chão do bioma e, em 60%, a árvore morta), 0 a 2 bancos virados para a rotatória (o banco do ponto de ônibus, 35% quebrados), 1 a 4 árvores mortas nas covas do calçamento (25% só o toco) e o poste (70%) perto da quina de fora |
+
+- **A altura:** o anel segue as avenidas, sem degrau: em cada coluna, a altura de cada uma das quatro avenidas na projeção da
+  coluna nela, com pesos pelo ângulo (só ela até 25° dela, nada a partir de 65°). Na boca, só a avenida dela pesa: o anel
+  encontra o asfalto da avenida na mesma altura (o RotatoriaTest mede: de coluna para coluna, nunca mais que meio bloco). O
+  canto (`Rotatoria.alturaDoCanto`) parte da altura do anel junto do círculo (a mesma da calçada de fora e, ao longo da
+  avenida, a do greide dela) e chega na do chão aplainado (o dos quintais de fora) na última coluna do quadrado, com a
+  mistura suave (smoothstep) pela distância ao longo do raio. ⛑ 07/10/2026, a revisão: o canto ficava todo no chão aplainado
+  (a média das quatro linhas da grade em volta, com as ruas de longe), e perto das diagonais subia até 2 blocos acima da
+  calçada de fora (em 17 de 60 cidades): um platô com uma parede de aterro em volta da rotatória. O RotatoriaTest mede o
+  canto contra a calçada de fora, a calçada da avenida e o próprio canto (nunca mais que meio bloco) e contra o chão de fora
+  do quadrado (até 1 bloco, os degraus do próprio chão aplainado).
+- **O centro** (`Monumentos`; o Predio ROTATORIA, a plataforma calçada de 11 a 15 de lado no meio da ilha, no piso mais alto do
+  chão dela; a Construcao enche a fundação e põe o desenho; os 'andares' do Predio guardam o tipo). O tipo de cada cidade:
+  FONTE 35%, OBELISCO 15%, COLUNA 15%, EQUESTRE 15%, RELOGIO 10%, ESCULTURA 10%; o estrago: inteiro, danificado ou arruinado
+  (mais arruinado na cidade mais destruída); a frente, sorteada. A explosão da cidade não o toca (o estrago é o do desenho);
+  o Arquiteto só faz desabar o que ficasse solto (o teste mede: nenhum).
+
+| centro | como é (cada detalhe com a sua chance) |
+|---|---|
+| fonte | a bacia redonda de borda de pedra, SECA (nunca há água: [[agua-nao-gerada]]); o fundo rachado de concreto com o chão do bioma que o vento trouxe e o entulho; os canos enferrujados à mostra no fundo; o pedestal (2 a 4) com a taça e, em metade, a coluna fina com a segunda taça e o remate, ou a bica de cano; as bicas da borda (4 ou 8: o pilarzinho com o cano para dentro), algumas quebradas; às vezes a bacia de dentro, mais alta. No arruinado, o pedestal partido e a taça no fundo |
+| obelisco | a base de dois degraus (5 por 5 e 3 por 3), o fuste de 3 por 3 (9 a 13) e a ponta fina; danificado, o alto quebrado; arruinado, partido no terço de baixo; o pedaço caído deitado na plataforma, o entulho no pé |
+| coluna | a base, o fuste em cruz de pedra (7 a 10), o capitel e a estátua de pedra (as pernas, o corpo, os braços, um às vezes erguido, a cabeça); danificado, sem a cabeça (e às vezes sem um braço), caídos na plataforma; arruinado, só as pernas, ou a coluna partida e o resto no chão |
+| equestre | o pedestal comprido (3 por 9, 4 de altura) e o cavalo de pedra de pé ou empinado (35%), com o rabo, a cabeça, o cavaleiro e a espada erguida (o vergalhão enferrujado); sem placa nem letra nenhuma; no estrago, a espada caída, o cavaleiro no chão, às vezes o cavalo sem a cabeça |
+| relogio | a torre de tijolo (60%) ou de concreto, 10 a 13 de altura, com as frestas, os quatro relógios parados no alto (o bloco do relógio da estação, a hora pela semente), a laje, a telha e o remate; danificado, um relógio caído no pé; arruinado, o alto desabado e os tijolos no chão |
+| escultura | o aço enferrujado: a base de concreto, o pilar de viga (9 a 12), as chapas em espiral em volta e os braços de viga; no estrago, chapas no chão e, no arruinado, o alto cortado e deitado |
+
+- **A pedra** dos monumentos: os blocos de pedra do jogo (os tijolos de pedra e os rachados, a pedra lisa, a laje e o muro),
+  cinza como o concreto da cidade (Peca.PEDRA*: a Construcao os põe; nenhuma textura nova). ⚑ Para o dono julgar pela foto.
+- **O mobiliário das bocas** (Sinalizacao, ver "O mobiliário das ruas"): a placa de dê a preferência e a faixa de pedestre.
+  Nenhum semáforo no anel (o centro nunca foi cruzamento para a Sinalizacao).
+- **Os carros do anel** e o que bateu na ilha são do mod Carros (NaRotatoria, [[09-os-carros]]).
+- **O metrô da praça** sobe nos cantos ([[11-o-metro]], "Os acessos"): debaixo do círculo a escada é sempre coberta (o plano
+  dela fica um abaixo do asfalto), no canto ela sobe no calçamento dele (`Rotatoria.chaoDaPraca`, a altura do canto), e o
+  mobiliário dos cantos foge do lote dela. Nenhum afundamento do metrô abre o círculo (`Rotatoria.encostaNaRoda`: vira
+  monte).
+- **Os sorteios:** a semente da metrópole com o sal da rotatória (Rotatoria.SAL), nos canais 1500 a 1549 (a tabela CANAIS;
+  o RotatoriaTest confere); os ruídos de coluna também nessa faixa; a calçada e os buracos usam os ruídos da estrada (14 e
+  18), para a calçada de fora e o anel casarem com as da avenida.
 
 ### A avenida (Povoados.Via, Estrada; M3c3)
 Cada trecho tem a sua via, com as larguras a partir do meio dela:
@@ -534,13 +601,16 @@ lê o chão da própria coluna (o buraco, a areia).
 | ponto de ônibus da metrópole | as avenidas e 30% das linhas de rua são linhas de ônibus; por trecho e lado, 18% na avenida, 12% na rua de linha, 1,5% nas outras; longe das esquinas (12 blocos mais a borda da rua que cruza), da praça, dos postes de luz, das rodovias e de outro ponto do mesmo lado da linha (40). O abrigo, de 3 ou 4 blocos: o piso de calçada inteira, os pilares atrás, o vidro do fundo, o banco, a cobertura com a testeira e a placa no meio-fio. O estado: inteiro (25%), sem vidro (25%), sem teto (15%, as chapas no chão), só a estrutura (15%), destruído (12%) e sumido (8%: só o banco ou só a placa). Some onde o monte de um prédio desabado passa de 2 blocos. Só a estrutura: os pilares das pontas dobram no alto (o cotovelo) para a viga de cano (07/10/2026) |
 | ponto de ônibus da vila | só a placa na calçada: na cruz principal (8% por trecho e lado), numa linha sorteada (6%, em metade das vilas) e no resto (1%); em 35%, a faixa amarela da parada no meio-fio, depois da placa |
 | bicicletário (só nas vilas; pedido do dono de 07/10/2026) | na calçada da frente da escola (60%), do mercado (40%), da igreja (15%) e das lojas, farmácias e conveniências da cruz principal (8%), e na cruz principal logo depois da praça (35% das vilas); no máximo 4 por vila, nenhum na metrópole. De 2 ou 3 arcos em fila, paralelo à rua, na coluna de dentro da calçada (a do quintal; a do meio-fio fica para a bicicleta presa), com a frente para a rua; longe das esquinas (a borda da outra rua e 8 blocos, pelo menos 12), dos postes de luz (do pé e, a 1 bloco, do poste caído da Estrada, que deita na mesma coluna do arco nas 4 estações depois do pé; ⛑ 07/10/2026, a revisão: 3,8% dos bicicletários caíam em cima de um), das rodovias, do ponto de ônibus (9 blocos) e de qualquer peça a menos de 1 bloco. Cada arco inteiro (88%), torto (9%) ou caído (3%; perto de uma explosão, 15/35/50%); a ferrugem, uma por bicicletário, a dos veículos (pouca 35%, média 40%, muita 25%). Na laje, o arco fica na sapata de concreto |
+| a rotatória do centro da metrópole (07/10/2026) | em cada boca, a placa de dê a preferência (o triângulo de ponta para baixo, sem palavra; a placa_preferencia) na calçada de fora, à direita de quem entra, olhando para quem chega (90% das bocas), e às vezes outra na ponta da ilha divisora (35%); os estados e a ferrugem das outras placas, sem a caída (vira o toco: a placa deita pela regra do Leito, que não conhece a calçada da rotatória). A faixa de pedestre de 3 linhas atravessando a avenida logo depois da calçada da rotatória (70% das bocas), com a ilha divisora de refúgio; a tinta gasta de 15% a 60%. Os canais são os da rotatória (1540 a 1545). Nenhum semáforo no anel |
 | na rodovia | a de atenção no acostamento, à direita de quem vai para o perigo: na entrada das cidades (45%), antes de um trecho destruído (6% em cada sentido) e antes de uma descida forte (25%); a PARE a 8-16 blocos de onde a rodovia acaba na metrópole (50%; esta, da sinalização da metrópole, que tem a planta: a da rodovia nunca pede a planta da metrópole, que custa segundos). No máximo uma de atenção a cada 150 blocos de cada lado; nunca a menos de 40 de um posto, junto de um poste de luz, no trecho destruído nem na ponte; desde o M4A1a, nunca a menos de 16 de uma passagem da ferrovia nem das reservas da cancela (PassagensDaRodovia.evitar, [[10-a-ferrovia]]) |
 
-**Os blocos** (12, todos com a arte nossa, por código; os JSON saem do lab/gera_mobiliario.py): a
+**Os blocos** (13, todos com a arte nossa, por código; os JSON saem do lab/gera_mobiliario.py): a
 faixa de pedestre (o piso de cada bioma, a laje e 3 desgastes sorteados pela posição), o semáforo (a
 cabeça: inteira, torta, carcaça ou caída; sentada no poste ou pendurada no braço), o poste torto (22,5°
 ou 45°) e o poste caído (o cano no chão; o POSTE deitado é o braço, na meia altura), as placas de PARE,
-PARE escrita, pedestres, atenção e ônibus (o bloco fica um acima do pé; o modelo desce a haste até o
+PARE escrita, pedestres, atenção, ônibus e, desde 07/10/2026, dê a preferência (o triângulo branco de ponta para baixo com a
+borda vermelha de 2 pixels, sem palavra nem símbolo; a forma `triangulo_invertido` e as sementes 9471 a 9474 do
+lab/gera_texturas.py) (o bloco fica um acima do pé; o modelo desce a haste até o
 chão e põe a chapa de 2 a 3 metros; as propriedades: estado, furada e ferrugem, de 1 a 3; a textura de
 cada grau, lisa e furada, em 2 desenhos de mancha, e a frente limpa no ícone do item), a cobertura e o
 banco do ponto e o bicicletário (o arco de ferro em U
@@ -788,6 +858,25 @@ com o toco do cotovelo 1 px antes da face, o vão do cotovelo. As regras da revi
 toco não olham para o lado da queda", "cabeça (ou outra coisa) sentada logo abaixo do cotovelo" e "poste partido de lote
 sem a quebra"; o NomesDosBlocosTest, sem a linha do peca_do_poste.
 
+### A rotatória do centro (07/10/2026, na conta: RotatoriaTest, SinalizacaoTest, PlacasTest)
+Sem rodada no jogo ainda: as fotos saem do `/dd metropole ir` num mundo novo (só nasce no chunk gerado depois do mod).
+
+| o quê | medida |
+|---|---|
+| 60 metrópoles de raio 380 a 520 (uma em quatro no relevo acidentado) | todas com a rotatória e o centro (nenhuma praça de calçada); os centros FONTE 15, COLUNA 15, EQUESTRE 11, OBELISCO 7, ESCULTURA 7, RELOGIO 5; o estrago inteiro 14, danificado 30, arruinado 16; a ilha de raio 10, 11 e 12 em 18, 24 e 18; de 43 a 47 blocos de uma calçada à outra |
+| as bocas e a altura | as 240 bocas chegam no anel (a faixa da avenida atravessa a calçada até o asfalto do anel) e o asfalto da boca fica no máximo meio bloco do da avenida logo fora do círculo; nos 94.800 pares de colunas vizinhas do anel e das bocas, o maior degrau é meio bloco |
+| o canto e as vizinhas (desde a revisão de 07/10/2026) | de cada coluna do canto para as quatro vizinhas, o topo da calçada sem o estrago: 6.720 pares com a calçada de fora, 2.400 com a calçada da avenida e 208.992 de canto para canto, o maior degrau meio bloco; 9.120 com o chão aplainado de fora do quadrado, o maior 1 bloco (262 pares: os degraus do próprio chão aplainado). Antes (o canto no chão aplainado), a revisão mediu degraus de 1,5 a 2 blocos em 178 pares de 17 cidades; com o canto no chão aplainado, o teste novo reprova (conferido) |
+| os objetos | 1.599 conferidos: as árvores da ilha (de pé 270, toco 58, caídas 47), os postes da calçada de fora (inteiro 185, toco 142, caído 55, torto 47, sumido 49), os dos cantos (inteiro 69, toco 45, caído 25, torto 18, sumido 14), os bancos (inteiros 154, quebrados 72), os canteiros (com a árvore 83, secos 51) e as árvores das covas dos cantos (de pé 166, toco 49); nenhum objeto do canto a menos de 1 bloco da escada do metrô |
+| os centros desenhados | 360 (os seis tipos, os três estragos, os três tamanhos), todos diferentes, nenhum com peça solta (antes do desabar do Arquiteto); a altura máxima: obelisco e coluna 17, torre do relógio 16, equestre e escultura 12, fonte 9 |
+| a ordem das colunas | 11.236 colunas de 4 rotatórias iguais em qualquer ordem, numa planta refeita |
+| os blocos de 10 rotatórias (com o canto na altura dele) | calçada 19.477 (e 5.906 lajes), asfalto 7.416 (e 3.360 lajes), aterro 3.338, chão do bioma 2.417, concreto 1.067 (e 1.184 rachado), coberto 547, poste 510, entulho 447, tronco 330, buraco 273, tracejado amarelo 144, tinta de dê a preferência 74, luminária 47, banco 34 |
+| o mobiliário das bocas (a metrópole de teste do SinalizacaoTest e do PlacasTest) | 21 blocos de placa de dê a preferência nas 4 metrópoles do PlacasTest; as placas delas na calçada de fora ou na ilha divisora; a ferrugem de todas as placas: 715 (pouca 36%, média 42%, muita 23%) |
+
+As prévias (PreviaDaRotatoriaTest, os PNG na pasta da variável DEVILSDEN_PREVIAS): a planta de três rotatórias vista de cima
+(cada coluna pela cor do topo do plano) e as fachadas dos seis centros nos três estragos. Conferidas pelo agente em
+07/10/2026; duas mudanças saíram delas: o calçamento da ilha cobria quase toda ela (agora só em volta do centro, e o chão
+seco com as árvores no resto) e a estátua equestre era pequena perto das torres (o pedestal e o cavalo cresceram: 12 de altura).
+
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
 - **o asfalto do deserto e o do ermo, claros demais,** sumiam no chão. Ficaram mais escuros que a
@@ -813,6 +902,17 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   diferente em cada bioma.
 - **O /dd ir_estrada ponte não acha as pontes sobre crateras e ravinas:** ele mede o chão cru, que
   não tem crateras nem ravinas.
+- **Degrau entre a avenida e a rotatória, ou no anel:** os pesos pelo ângulo da Rotatoria.altura mudaram (a boca tem de
+  pesar só a avenida dela) ou a avenida deixou de ir em linha reta entre as esquinas. O RotatoriaTest mede a boca e cada par
+  de colunas vizinhas do asfalto (nunca mais que meio bloco).
+- **O canto da praça num platô, com uma parede de aterro em volta da calçada da rotatória:** a Rotatoria.alturaDoCanto
+  deixou de partir da altura do anel junto do círculo (o canto voltou para o chão aplainado das quatro linhas da grade). O
+  RotatoriaTest (`oCantoEncontraACalcadaEAAvenidaSemDegrau`) mede cada vizinha do canto.
+- **A avenida passando por cima do anel, ou um poste no meio do anel:** a coluna da rotatória não saiu da lista das ruas (o
+  ObrasDaRotatoria roda antes do laço das ruas no Estrada.place e apaga a coluna).
+- **Peça solta no monumento:** um desenho dos Monumentos deixou algo sem apoio; o Arquiteto faz desabar (vira entulho), e o
+  RotatoriaTest reprova (360 desenhos conferidos antes do desabar).
+- **Água na fonte:** não pode haver (nenhum material da rotatória nem peça do desenho é líquido; o RotatoriaTest confere).
 - **Prédio no meio da rua:** algum lote encostou na faixa de uma rua. O PlantaDaVilaTest confere
   todas as colunas de todos os prédios.
 - **Bloco voando num prédio:** o desabar do Arquiteto deixou passar algo. O ArquitetoTest confere 400
@@ -890,6 +990,12 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   (`/dd planta` perto de uma metrópole: a rodovia aparece só até o encontro) e pelas fotos (roteiro
   m3c3-metropoles). Mudar a INCLINACAO muda o piso de todos os prédios da metrópole e o tanto de
   corte e aterro na borda.
+- **A rotatória do centro:** as medidas (a ilha, o anel, a calçada, o meio lado da praça, PlantaDaMetropole.PRACA), as zonas,
+  a altura e o plano de cada coluna em Rotatoria (a do canto em alturaDoCanto); os desenhos do centro em Monumentos (as chances de cada tipo em CHANCES); a
+  escrita em ObrasDaRotatoria; as placas e as faixas das bocas em Sinalizacao.rotatoria; os carros em NaRotatoria (o mod
+  Carros). Mudar o PRACA muda os quarteirões perto do centro (o aparado), a margem dos lotes, a dos carros e a do mobiliário, e
+  o lugar da escada do metrô da praça. Confira pelo RotatoriaTest, pelas prévias (PreviaDaRotatoriaTest: a planta de cima e as
+  fachadas dos centros, na pasta da variável DEVILSDEN_PREVIAS) e pelas fotos (`/dd metropole ir`, num mundo novo).
 - **O mobiliário das ruas:** onde e quanto, em Sinalizacao (as chances estão no código, comentadas, e o
   SinalizacaoTest mede); a PARE com ou sem a palavra, em Sinalizacao.PARE_COM_PALAVRA (o bloco de cada
   placa sai de Sinalizacao.blocoDaPlaca, e o Mobiliario o busca pelo nome); o grau da ferrugem das placas,
