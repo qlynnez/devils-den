@@ -478,7 +478,10 @@ cancela de cada pé, as placas de aviso e as **reservas** na rodovia. Quem escre
 | SEM CANCELA | 7% | nenhuma: o pé é um poste comum (a passagem que nunca teve cancela) |
 
   Fora da arrasada, o mastro fica inteiro (85%), sem o topo (10%: o sinal e a cruz deitados no chão) ou ausente (5%:
-  só o pé). O sinal: apagado 55, quebrado 30, falta uma luz 15. A cruz: inteira 45, desbotada 35, meia 20, e torta
+  só o pé). Sem o topo, o alto do mastro é o toco partido (o PecaDoPoste, com as lascas para o lado em que o topo deitou;
+  sem a peça deitada, para longe do trilho): o POSTE de estado 1 do plano, o rumo de 4 no giro. Desde as juntas em toda
+  parte (07/10/2026, [[08-cidades-e-estradas]]); antes, o cano cortado reto. O `oMastroSemOTopoAcabaNoTocoComAsLascas` do
+  SinalizacaoDaPassagemTest confere (pela conferência das juntas: nenhum cano em pé cortado reto). O sinal: apagado 55, quebrado 30, falta uma luz 15. A cruz: inteira 45, desbotada 35, meia 20, e torta
   (girada um passo de 22,5°) em 20%. Dois postes em 40%; a lança desbotada em 35%.
 - **A lança:** abaixada, erguida de 0 a 3°; levantada, de 72 a 88°; quebrada, o toco de 0,6 a 1,8 bloco pende de 5 a
   25°, só até a ponta encostar no chão mais alto debaixo dele (a laje da pista), e o resto fica no asfalto debaixo da

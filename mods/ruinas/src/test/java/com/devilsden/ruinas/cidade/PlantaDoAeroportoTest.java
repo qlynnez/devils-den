@@ -586,6 +586,102 @@ class PlantaDoAeroportoTest {
 		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
+	/**
+	 * As juntas em toda parte (o pedido do dono de 07/10/2026: "O bloco de poste horizontal não se liga ao vertical"): os postes
+	 * da mobília (o mastro de luz, o da biruta, o de aproximação) saem das peças da planta (PlantaDoAeroporto.pecas) com a
+	 * regra dos postes da rua. Por aeroporto, numa grade só (com o chão firme em H pela conta, firmeEmH, e o natural fora da
+	 * cerca), a conferência (ConferenciaDasJuntas): a coroa do mastro inteiro com cada luminária pendurada na ponta de um braço
+	 * que sai da cruz; o toco com as lascas no alto do partido; o caído no chão, com o pé partido encostado no toco e a
+	 * luminária caída na ponta do deitado inteiro; nenhuma peça em cima da de outro objeto. E o chunk de cada peça vê o objeto
+	 * (objetosEm: a coroa passa para o vizinho), e o toco da cerca tem as lascas.
+	 */
+	@Test
+	void osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua() {
+		java.util.Map<String, Integer> medida = new java.util.TreeMap<>();
+		for (PlantaDoAeroporto p : mundo.plantas()) {
+			int h = p.altura();
+			com.devilsden.ruinas.estrada.ConferenciaDasJuntas g = new com.devilsden.ruinas.estrada.ConferenciaDasJuntas();
+			java.util.Map<Long, Objeto> dono = new java.util.HashMap<>();
+			for (Objeto o : p.objetos()) {
+				if (o.coisa() == Coisa.LUZ || o.coisa() == Coisa.TAMBOR || o.coisa() == Coisa.PNEUS) {
+					continue;
+				}
+				int chao = o.fora() ? chao(o.x(), o.z()) : h;
+				int alto = o.coisa() != Coisa.APROXIMACAO ? o.altura() : o.estado() == 0 ? Math.max(chao + 3, h + 3) - chao - 1 : 1 + ((o.x() + o.z()) & 1);
+				boolean coroa = o.coisa() == Coisa.MASTRO && o.estado() == 0;
+				if (coroa && !p.firmeEmH(o.x(), o.z())) {
+					// a conta diz que o pé não é firme em H: o mastro não fica de pé (nem a coroa no chunk vizinho)
+					medida.merge("mastros inteiros sem chão firme (não nascem)", 1, Integer::sum);
+					continue;
+				}
+				List<com.devilsden.ruinas.estrada.PostesDeLuz.Peca> pecas = PlantaDoAeroporto.pecas(o, alto);
+				assertFalse(pecas.isEmpty(), "sem peças: " + o);
+				for (com.devilsden.ruinas.estrada.PostesDeLuz.Peca c : pecas) {
+					int x = o.x() + c.dx();
+					int z = o.z() + c.dz();
+					int y = chao + 1 + c.dy();
+					Objeto outro = dono.put(((long) x << 40) ^ ((long) (y & 0xFFFF) << 24) ^ (z & 0xFFFFFFL), o);
+					assertTrue(outro == null, "duas peças no mesmo lugar: " + o + " e " + outro);
+					g.por(o.x(), chao + 1, o.z(), c);
+					// o chão debaixo das peças deitadas (no pé do poste, o chão firme da conta ou o natural de fora)
+					if (c.dy() == 0 && (o.fora() || p.firmeEmH(x, z))) {
+						g.por(x, chao, z, com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Tipo.CHAO);
+					}
+					// o chunk da peça vê o objeto
+					int x0 = Math.floorDiv(x, 16) * 16;
+					int z0 = Math.floorDiv(z, 16) * 16;
+					assertTrue(p.objetosEm(x0, z0, x0 + 15, z0 + 15).contains(o), "o chunk de uma peça não vê o objeto: " + o + " em " + x + "," + z);
+				}
+				if (o.coisa() == Coisa.BIRUTA && o.estado() != 3 || o.coisa() == Coisa.APROXIMACAO && o.estado() == 0) {
+					g.por(o.x(), chao + 1 + alto, o.z(), com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Tipo.TOPO);
+				}
+				com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Celula alto1 = g.em(o.x(), chao + alto, o.z());
+				String nome = o.coisa().name().toLowerCase(Locale.ROOT) + "_" + o.estado();
+				medida.merge(nome, 1, Integer::sum);
+				boolean caido = o.coisa() == Coisa.MASTRO && o.estado() == 2 || o.coisa() == Coisa.BIRUTA && o.estado() == 3;
+				boolean partido = o.coisa() == Coisa.MASTRO && o.estado() == 1 || o.coisa() == Coisa.APROXIMACAO && o.estado() == 1;
+				if (coroa) {
+					assertEquals(com.devilsden.ruinas.estrada.JuntasDoPoste.Forma.CRUZ, alto1.forma(), "o alto do mastro inteiro sem a coroa: " + o);
+					long luminarias = pecas.stream().filter(c -> c.parte() == com.devilsden.ruinas.estrada.PostesDeLuz.Parte.LUMINARIA).count();
+					long pontas = pecas.stream().filter(c -> c.forma() == com.devilsden.ruinas.estrada.JuntasDoPoste.Forma.PONTA).count();
+					assertEquals((o.jeito() & 1) != 0 ? 4 : 2, pontas, "as pontas da coroa: " + o);
+					medida.merge("coroas de " + pontas / 2 + " barra(s)", 1, Integer::sum);
+					medida.merge("abraçadeiras vazias (a luminária caiu)", (int) (pontas - luminarias), Integer::sum);
+				} else if (partido) {
+					assertEquals(com.devilsden.ruinas.estrada.JuntasDoPoste.Forma.TOCO, alto1.forma(), "o partido sem as lascas: " + o);
+				} else if (caido) {
+					com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Celula pe = g.em(o.x(), chao + 1, o.z());
+					assertEquals(com.devilsden.ruinas.estrada.JuntasDoPoste.Forma.TOCO, pe.forma(), "o caído sem o toco: " + o);
+					assertEquals(o.rumo(), pe.rumo(), "as lascas do toco do caído: " + o);
+					boolean comLuminaria = pecas.stream().anyMatch(c -> c.parte() == com.devilsden.ruinas.estrada.PostesDeLuz.Parte.LUMINARIA_CAIDA);
+					assertEquals(o.coisa() == Coisa.MASTRO && o.deitado() == o.inteiro(), comLuminaria, "a luminária caída na ponta: " + o);
+					medida.merge(comLuminaria ? "caídos com a luminária na ponta" : "caídos sem ela", 1, Integer::sum);
+				}
+			}
+			List<String> defeitos = g.defeitos();
+			assertEquals(List.of(), defeitos, "as juntas dos postes de " + p);
+			g.contagem().forEach((k, n) -> medida.merge("peça " + k, n, Integer::sum));
+			// o toco da cerca: as lascas no trecho só com os tocos; o poste inteiro, sem
+			Medidas m = p.sitio().medidas();
+			Sitio s = p.sitio();
+			for (int u = -m.meiaU(); u <= m.meiaU(); u++) {
+				for (int v : new int[] {m.vFundo(), m.vFrente()}) {
+					PlantaDoAeroporto.Cerca c = p.cerca(s.x(u, v), s.z(u, v));
+					if (c != null && c.poste() > 0) {
+						assertEquals(c.poste() == 1 && c.painel() == 0, c.toco(), "o toco da cerca: " + c);
+						assertTrue(c.lascas() >= -1 && c.lascas() <= 3);
+						medida.merge(c.toco() ? "postes da cerca partidos (com as lascas)" : "postes da cerca inteiros", 1, Integer::sum);
+					}
+				}
+			}
+		}
+		System.out.println("[medida] os postes de " + mundo.plantas().size() + " aeroportos: " + medida);
+		assertTrue(medida.getOrDefault("peça luminárias no braço", 0) > 20, medida.toString());
+		assertTrue(medida.getOrDefault("peça caido_partido", 0) > 0 && medida.getOrDefault("peça toco", 0) > 0, medida.toString());
+		assertTrue(medida.getOrDefault("postes da cerca partidos (com as lascas)", 0) > 0, medida.toString());
+		assertFalse(medida.containsKey("peça luminárias no teto"), medida.toString());
+	}
+
 	// ---------------------------------------------------------------------------------------------- o estrago
 	@Test
 	void oEstragoAparecePorObjetoNaProporcaoDoDesenho() {

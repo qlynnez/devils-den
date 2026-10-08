@@ -30,6 +30,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * cada bloco, a partir do pé, com as juntas da regra única (JuntasDoPoste): o alto do poste inteiro dobra no COTOVELO
  * para o braço, a ponta do braço leva a abraçadeira onde a luminária pende (pelo pescoço, presa no braço), o toco tem as
  * lascas, e o caído fica no chão (antes, o POSTE deitado ficava na meia altura, 6 px no ar), com o pé encostado no toco.
+ * Desde as juntas em toda parte (07/10/2026), a mesma conta serve a quem não é da estrada: os postes da rotatória do centro
+ * da metrópole (Rotatoria.poste, pelo pecas(Estado, ...)) e as peças dos mastros do aeroporto (PlantaDoAeroporto.pecas, que
+ * usa a Peca e a regra das juntas; a LUMINARIA_CAIDA é a da ponta do mastro caído).
  */
 public final class PostesDeLuz {
 	/** Como ficou o poste (o dado 31; o BATIDO sai do começo do INTEIRO). */
@@ -41,6 +44,8 @@ public final class PostesDeLuz {
 	public static final int CAIDO = 4;
 	/** O comprimento do braço do poste inteiro (a luminária pende da ponta). */
 	public static final int BRACO = 2;
+	/** A altura do poste inteiro, em blocos (a da Estrada; a rotatória usa a mesma). */
+	public static final int ALTURA = Estrada.ALTURA_POSTE;
 
 	/** O que é uma peça do poste de luz. */
 	public enum Parte {
@@ -53,7 +58,12 @@ public final class PostesDeLuz {
 		/** o poste dobrado pelo carro que bateu (PosteTorto; o rumo é para fora da pista) */
 		TORTO,
 		/** o poste caído no chão (o pé dele, encostado no toco, e o resto) */
-		DEITADO
+		DEITADO,
+		/**
+		 * a luminária caída no chão (Luminaria presa no chão), na ponta do mastro caído do aeroporto (PlantaDoAeroporto.pecas;
+		 * os postes da estrada não a usam)
+		 */
+		LUMINARIA_CAIDA
 	}
 
 	/**
@@ -95,13 +105,23 @@ public final class PostesDeLuz {
 	 * - SUMIDO: nada.
 	 */
 	public static List<Peca> pecas(Poste p) {
+		return pecas(p.estado(), p.toco(), Sinalizacao.rumo(p.foraX(), p.foraZ()), Sinalizacao.rumo(p.dirX(), p.dirZ()));
+	}
+
+	/**
+	 * As peças de um poste de luz pela conta de quem o planejou (as juntas em toda parte, 07/10/2026: a rotatória do centro da
+	 * metrópole usa esta, com os estados dela): o estado; a altura (o inteiro, ALTURA; o toco e o batido, a do toco; o caído e o
+	 * sumido não a leem); o rumo de 'fora' (0 norte, 1 leste, 2 sul, 3 oeste: o braço sai para o lado contrário, o batido
+	 * dobra para ele e as lascas do toco olham para ele); e o rumo 'ao' em que o caído deita (as lascas do toco dele olham
+	 * para o mesmo lado).
+	 */
+	public static List<Peca> pecas(Estado estado, int altura, int fora, int ao) {
 		List<Peca> pecas = new ArrayList<>();
-		int fora = Sinalizacao.rumo(p.foraX(), p.foraZ());
-		switch (p.estado()) {
+		switch (estado) {
 			case INTEIRO -> {
 				int braco = (fora + 2) & 3;
 				int[] d = JuntasDoPoste.passo(braco);
-				int alto = p.toco() - 1;
+				int alto = altura - 1;
 				Map<Long, JuntasDoPoste.Tipo> tipos = new HashMap<>();
 				for (int y = 0; y <= alto; y++) {
 					tipos.put(chave(0, y, 0), JuntasDoPoste.Tipo.POSTE);
@@ -123,19 +143,18 @@ public final class PostesDeLuz {
 						JuntasDoPoste.debaixoDoBraco(g, d[0] * BRACO, alto - 1, d[1] * BRACO)));
 			}
 			case BATIDO -> {
-				for (int y = 0; y < p.toco(); y++) {
+				for (int y = 0; y < altura; y++) {
 					pecas.add(new Peca(0, y, 0, Parte.POSTE, JuntasDoPoste.Forma.RETO, 0, false));
 				}
-				pecas.add(new Peca(0, p.toco(), 0, Parte.TORTO, JuntasDoPoste.Forma.RETO, fora, false));
+				pecas.add(new Peca(0, altura, 0, Parte.TORTO, JuntasDoPoste.Forma.RETO, fora, false));
 			}
 			case TOCO -> {
-				for (int y = 0; y < p.toco(); y++) {
-					JuntasDoPoste.Forma f = y == p.toco() - 1 ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO;
+				for (int y = 0; y < altura; y++) {
+					JuntasDoPoste.Forma f = y == altura - 1 ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO;
 					pecas.add(new Peca(0, y, 0, Parte.POSTE, f, fora, false));
 				}
 			}
 			case CAIDO -> {
-				int ao = Sinalizacao.rumo(p.dirX(), p.dirZ());
 				int[] d = JuntasDoPoste.passo(ao);
 				pecas.add(new Peca(0, 0, 0, Parte.POSTE, JuntasDoPoste.Forma.TOCO, ao, false));
 				for (int i = 1; i <= CAIDO; i++) {

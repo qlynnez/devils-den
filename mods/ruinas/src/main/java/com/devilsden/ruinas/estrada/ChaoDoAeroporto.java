@@ -7,6 +7,7 @@ import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Biruta;
 import com.devilsden.ruinas.bloco.LuzDePista;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.PlacaDeConcreto;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto.Base;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -37,7 +37,9 @@ import net.minecraft.world.level.block.state.BlockState;
  *   pátio, as luzes de borda da pista, as birutas, as luzes de aproximação (as de fora da cerca, no chão natural) e os
  *   tambores do pátio. Nada fica voando: cada peça só nasce em cima de chão firme e no lugar livre. Os equipamentos de solo
  *   (o caminhão da escada, o trator e as carretas de bagagem) são veículos do mod Carros desde o ajuste do M4A1 (07/10/2026:
- *   NoAeroporto, no gancho Estrada.DEPOIS).
+ *   NoAeroporto, no gancho Estrada.DEPOIS). Os postes (o mastro com a coroa, o da biruta, o de aproximação e o da cerca)
+ *   saem com as juntas dos postes da rua (PlantaDoAeroporto.pecas e Estrada.estadoDaPeca; as juntas em toda parte,
+ *   07/10/2026): a luminária presa no braço, o toco com as lascas, o caído no chão.
  * As ruas de dentro e o acesso são trechos (a Estrada os constrói, vendo o chão já em H); os prédios, da Construcao.
  */
 public final class ChaoDoAeroporto {
@@ -186,7 +188,11 @@ public final class ChaoDoAeroporto {
 						continue;
 					}
 					for (int y = h + 1; y <= h + c.poste(); y++) {
-						fez |= colocarSeLivre(level, pos.set(x, y, z), BlocosRuinas.POSTE.defaultBlockState());
+						// o trecho só com os tocos: o alto partido, com as lascas (as juntas em toda parte, 07/10/2026)
+						BlockState poste = c.toco() && y == h + c.poste() ? BlocosRuinas.PECA_DO_POSTE.defaultBlockState()
+								.setValue(HorizontalDirectionalBlock.FACING, Direction.from2DDataValue((c.lascas() + 2) & 3))
+								.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.TOCO) : BlocosRuinas.POSTE.defaultBlockState();
+						fez |= colocarSeLivre(level, pos.set(x, y, z), poste);
 					}
 					BlockState painel = BlocosRuinas.ALAMBRADO.defaultBlockState();
 					painel = c.emX() ? painel.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true)
@@ -197,44 +203,18 @@ public final class ChaoDoAeroporto {
 				}
 			}
 			for (Objeto o : p.objetosEm(x0, z0, x0 + 15, z0 + 15)) {
-				fez |= objeto(level, pos, o, h, x0, z0);
+				fez |= objeto(level, pos, p, o, h, x0, z0);
 			}
 		}
 		return fez;
 	}
 
-	private static boolean objeto(WorldGenLevel level, BlockPos.MutableBlockPos pos, Objeto o, int h, int x0, int z0) {
+	private static boolean objeto(WorldGenLevel level, BlockPos.MutableBlockPos pos, PlantaDoAeroporto p, Objeto o, int h, int x0, int z0) {
 		boolean noChunk = o.x() >= x0 && o.x() <= x0 + 15 && o.z() >= z0 && o.z() <= z0 + 15;
-		BlockState poste = BlocosRuinas.POSTE.defaultBlockState();
 		Direction rumo = Direction.from2DDataValue((o.rumo() + 2) & 3);
 		switch (o.coisa()) {
 			case MASTRO -> {
-				if (o.estado() == 2) {
-					return deitado(level, pos, o, h, x0, z0, true);
-				}
-				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {
-					return false;
-				}
-				boolean fez = false;
-				for (int y = h + 1; y <= h + o.altura(); y++) {
-					if (!colocarSeLivre(level, pos.set(o.x(), y, o.z()), poste)) {
-						return fez;
-					}
-					fez = true;
-				}
-				if (o.estado() == 0) {
-					// as luminárias em volta do alto, algumas caídas
-					int k = 0;
-					// (só nas colunas do próprio chunk: no mastro da borda, a luminária do lado de lá não nasce)
-					for (Direction lado : Direction.Plane.HORIZONTAL) {
-						int lx = o.x() + lado.getStepX();
-						int lz = o.z() + lado.getStepZ();
-						if (((o.rumo() + k++) & 3) != 3 && lx >= x0 && lx <= x0 + 15 && lz >= z0 && lz <= z0 + 15) {
-							colocarSeLivre(level, pos.set(lx, h + o.altura(), lz), BlocosRuinas.LUMINARIA.defaultBlockState());
-						}
-					}
-				}
-				return fez;
+				return poste(level, pos, p, o, h, o.altura(), x0, z0);
 			}
 			case APROXIMACAO -> {
 				if (!noChunk) {
@@ -245,12 +225,7 @@ public final class ChaoDoAeroporto {
 					return false;
 				}
 				int topo = o.estado() == 0 ? Math.max(chao + 3, h + 3) : chao + 2 + ((o.x() + o.z()) & 1);
-				for (int y = chao + 1; y < topo; y++) {
-					if (!colocarSeLivre(level, pos.set(o.x(), y, o.z()), poste)) {
-						return true;
-					}
-				}
-				if (o.estado() == 0) {
+				if (escreverPoste(level, pos, o, chao, topo - chao - 1, x0, z0) && o.estado() == 0) {
 					colocarSeLivre(level, pos.set(o.x(), topo, o.z()), BlocosDoAeroporto.LUZ_DE_PISTA.defaultBlockState());
 				}
 				return true;
@@ -263,16 +238,10 @@ public final class ChaoDoAeroporto {
 						.setValue(LuzDePista.ESTADO, o.estado() == 1 ? LuzDePista.Estado.QUEBRADA : LuzDePista.Estado.INTEIRA));
 			}
 			case BIRUTA -> {
-				if (o.estado() == 3) {
-					return deitado(level, pos, o, h, x0, z0, false);
-				}
-				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {
-					return false;
-				}
-				for (int y = h + 1; y <= h + o.altura(); y++) {
-					if (!colocarSeLivre(level, pos.set(o.x(), y, o.z()), poste)) {
-						return true;
-					}
+				// o poste (ou o caído); a biruta em cima do poste que chegou inteiro, no chunk do pé
+				boolean inteiro = poste(level, pos, p, o, h, o.altura(), x0, z0);
+				if (!inteiro || !noChunk || o.estado() == 3) {
+					return inteiro;
 				}
 				Biruta.Estado e = o.estado() == 0 ? Biruta.Estado.INTEIRA : o.estado() == 1 ? Biruta.Estado.RASGADA : Biruta.Estado.SEM_PANO;
 				colocarSeLivre(level, pos.set(o.x(), h + o.altura() + 1, o.z()), BlocosDoAeroporto.BIRUTA.defaultBlockState()
@@ -293,30 +262,63 @@ public final class ChaoDoAeroporto {
 	}
 
 	/**
-	 * O mastro (ou o poste da biruta) caído: o toco de 1 em pé e o resto deitado no chão para o rumo, nas o.deitado() colunas
-	 * que a planta decidiu (PlantaDoAeroporto.deitar: o chão firme e livre em H pela conta); no mastro deitado inteiro, a
-	 * luminária na ponta. Cada coluna só no próprio chunk. O comprimento não sai do mundo: um chunk não vê se o caminho
-	 * falhou antes, no vizinho (a ponta ficava solta, longe do toco). Aqui, a coluna que o mundo não deixa (o que a conta
-	 * não sabe) só fica sem a peça.
+	 * O mastro de luz e o poste da biruta, em H, pelas peças da planta (PlantaDoAeroporto.pecas; as juntas em toda parte,
+	 * 07/10/2026). Em pé: o cano no chunk do pé, só em chão firme, e a COROA do mastro inteiro (as barras com as luminárias
+	 * penduradas), que passa 1 bloco para cada lado: o chunk vizinho põe a parte dele sem ver o pé, e por isso o mastro
+	 * inteiro só existe onde a conta diz que o chão do pé é firme em H (firmeEmH), nos dois chunks. Caído: o toco no pé (em
+	 * chão firme) e o resto no chão, nas o.deitado() colunas que a planta decidiu (PlantaDoAeroporto.deitar: o chão firme e
+	 * livre em H pela conta); a coluna que o mundo não deixa (o que a conta não sabe) só fica sem a peça. O comprimento não
+	 * sai do mundo: um chunk não vê se o caminho falhou antes, no vizinho (a ponta ficava solta, longe do toco). Diz se o
+	 * cano em pé chegou inteiro (no chunk do pé; o de fora diz se pôs algo).
 	 */
-	private static boolean deitado(WorldGenLevel level, BlockPos.MutableBlockPos pos, Objeto o, int h, int x0, int z0, boolean luminaria) {
-		boolean fez = false;
-		if (o.x() >= x0 && o.x() <= x0 + 15 && o.z() >= z0 && o.z() <= z0 + 15 && firme(level, pos, o.x(), h, o.z())) {
-			fez = colocarSeLivre(level, pos.set(o.x(), h + 1, o.z()), BlocosRuinas.POSTE.defaultBlockState());
+	private static boolean poste(WorldGenLevel level, BlockPos.MutableBlockPos pos, PlantaDoAeroporto p, Objeto o, int h, int alto, int x0, int z0) {
+		boolean coroa = o.coisa() == PlantaDoAeroporto.Coisa.MASTRO && o.estado() == 0;
+		if (coroa && !p.firmeEmH(o.x(), o.z())) {
+			return false;
 		}
-		int[] passo = PlantaDoAeroporto.passo(o.rumo());
-		BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, passo[0] != 0 ? Direction.Axis.X : Direction.Axis.Z);
-		boolean comLuminaria = luminaria && o.deitado() == o.inteiro();
-		for (int i = 1; i <= o.deitado(); i++) {
-			int x = o.x() + passo[0] * i;
-			int z = o.z() + passo[1] * i;
-			if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15 || !firme(level, pos, x, h, z)) {
+		return escreverPoste(level, pos, o, h, alto, x0, z0);
+	}
+
+	/**
+	 * Escreve as peças do poste do objeto, com o pé um acima de 'chao', só nas colunas do chunk. O cano em pé (no chunk do pé)
+	 * só em chão firme, e para no primeiro bloco que não cabe (aí não há coroa nesse chunk); o braço e a luminária da coroa no
+	 * chunk vizinho, pela conta; o deitado e a luminária caída, cada coluna no chão firme. Diz se o cano em pé chegou inteiro
+	 * (ou, fora do chunk do pé, se pôs alguma peça).
+	 */
+	private static boolean escreverPoste(WorldGenLevel level, BlockPos.MutableBlockPos pos, Objeto o, int chao, int alto, int x0, int z0) {
+		boolean noChunk = o.x() >= x0 && o.x() <= x0 + 15 && o.z() >= z0 && o.z() <= z0 + 15;
+		boolean emPe = noChunk && firme(level, pos, o.x(), chao, o.z());
+		boolean fez = false;
+		for (PostesDeLuz.Peca c : PlantaDoAeroporto.pecas(o, alto)) {
+			int x = o.x() + c.dx();
+			int z = o.z() + c.dz();
+			if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15) {
 				continue;
 			}
-			BlockState peca = comLuminaria && i == o.deitado() ? BlocosRuinas.LUMINARIA.defaultBlockState() : deitado;
-			fez |= colocarSeLivre(level, pos.set(x, h + 1, z), peca);
+			int y = chao + 1 + c.dy();
+			switch (c.parte()) {
+				case POSTE -> {
+					if (emPe) {
+						emPe = colocarSeLivre(level, pos.set(x, y, z), Estrada.estadoDaPeca(c, false));
+						fez |= emPe;
+					}
+				}
+				case BRACO, LUMINARIA -> {
+					// a coroa: no chunk do pé, só se o cano chegou até ela; no vizinho, pela conta
+					if (!noChunk || emPe) {
+						fez |= colocarSeLivre(level, pos.set(x, y, z), Estrada.estadoDaPeca(c, false));
+					}
+				}
+				case DEITADO, LUMINARIA_CAIDA -> {
+					if (firme(level, pos, x, chao, z)) {
+						fez |= colocarSeLivre(level, pos.set(x, y, z), Estrada.estadoDaPeca(c, false));
+					}
+				}
+				default -> {
+				}
+			}
 		}
-		return fez;
+		return noChunk ? emPe : fez;
 	}
 
 	/** O bloco em (x, y, z) é firme por cima e o de cima está livre? */

@@ -192,7 +192,100 @@ class PlanoDoMetroTest {
 	 * colunas da escada, a laje de concreto e a chapa são só as da cobertura (o teto lá em cima, ou caído no patamar).
 	 */
 	private static final Set<Material> SOLTOS = EnumSet.of(Material.ENTULHO, Material.LAJE_DE_ENTULHO, Material.COBERTURA, Material.CHAPA,
-			Material.LAJE_DE_CONCRETO, Material.POSTE, Material.PAINEL, Material.PLACA, Material.VERGALHAO);
+			Material.LAJE_DE_CONCRETO, Material.POSTE, Material.POSTE_CAIDO, Material.PECA_DO_POSTE, Material.PAINEL, Material.PLACA,
+			Material.VERGALHAO);
+
+	/**
+	 * As juntas em toda parte (07/10/2026): o totem do acesso, de pé, é o cano em pé com o painel em cima; caído, deita NO CHÃO,
+	 * para dentro do lote, todo no patamar: o pé arrancado com a chapa da base (o totem não deixa toco), o cano caído e o
+	 * painel. Antes, o POSTE deitado na meia altura do bloco, 6 px no ar. Pelo plano das três colunas do totem (a última
+	 * faixa de cada y vence), a conferência das juntas: nenhum cano deitado no ar, nenhum cano em pé cortado reto.
+	 */
+	@Test
+	void oTotemCaidoDeitaNoChao() {
+		Map<String, Integer> medida = new TreeMap<>();
+		for (int i = 0; i < 12; i++) {
+			PlantaDaMetropole p = planta(470 + i * 9, 900 + i * 31L);
+			PlantaDoMetro m = p.metro();
+			if (m == null) {
+				continue;
+			}
+			Colunas cols = new Colunas(m);
+			for (Acesso a : m.acessos()) {
+				if (a.totem() == PlantaDoMetro.EstadoDoTotem.SEM) {
+					continue;
+				}
+				Linha l = m.linhas().get(a.linha());
+				int sig = a.lado();
+				int u = a.comprimento() - 1;
+				int s = a.s0() + a.sentido() * u;
+				ConferenciaDasJuntas g = new ConferenciaDasJuntas();
+				for (int k = 0; k <= 3; k++) {
+					int lado = sig * (a.ladoDe() + k);
+					Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
+					if (c == null) {
+						// a coluna da parede do lote, sem nada do plano (a do totem caído): o chão da cidade
+						g.por(l.x(s, lado), a.chaoEm(u, k), l.z(s, lado), ConferenciaDasJuntas.Tipo.CHAO);
+						continue;
+					}
+					Map<Integer, Faixa> ultima = new TreeMap<>();
+					for (Faixa f : c.faixas()) {
+						if (f.material() == Material.LIMPAR_ACIMA) {
+							ultima.keySet().removeIf(y -> y >= f.y0());
+							continue;
+						}
+						for (int y = f.y0(); y <= f.y1(); y++) {
+							ultima.put(y, f);
+						}
+					}
+					// o topo do chão aplainado da coluna (a.chaoEm), onde o plano não põe nada: o chão da cidade
+					int gk = a.chaoEm(u, k);
+					if (!ultima.containsKey(gk)) {
+						g.por(c.x(), gk, c.z(), ConferenciaDasJuntas.Tipo.CHAO);
+					}
+					for (Map.Entry<Integer, Faixa> e : ultima.entrySet()) {
+						Faixa f = e.getValue();
+						int y = e.getKey();
+						switch (f.material()) {
+							case POSTE -> g.por(c.x(), y, c.z(), f.v() == 1 ? ConferenciaDasJuntas.Tipo.POSTE : ConferenciaDasJuntas.Tipo.BRACO,
+									JuntasDoPoste.Forma.RETO, f.v() == 0 ? 1 : 0, 0);
+							case POSTE_CAIDO -> g.por(c.x(), y, c.z(), ConferenciaDasJuntas.Tipo.CAIDO, JuntasDoPoste.Forma.RETO, f.v() == 0 ? 1 : 0, 0);
+							case PECA_DO_POSTE -> g.por(c.x(), y, c.z(), ConferenciaDasJuntas.Tipo.PECA, JuntasDoPoste.Forma.values()[f.v() >> 2], f.v() & 3, 0);
+							case PAINEL, PLACA -> g.por(c.x(), y, c.z(), ConferenciaDasJuntas.Tipo.TOPO);
+							case CONCRETO, CONCRETO_RACHADO, CALCADA, ENTULHO, ATERRO -> g.por(c.x(), y, c.z(), ConferenciaDasJuntas.Tipo.CHAO);
+							case LAJE_DE_CALCADA, BORDA, LAJE_DE_CONCRETO, LAJE_DE_ENTULHO -> {
+								if (f.v() != 0) {
+									g.por(c.x(), y, c.z(), ConferenciaDasJuntas.Tipo.CHAO);
+								}
+							}
+							default -> {
+							}
+						}
+					}
+				}
+				assertEquals(List.of(), g.defeitos(), "o totem do acesso " + a.estacao() + " (" + a.totem() + ")");
+				int lado = sig * a.ladoDe();
+				int x = l.x(s, lado);
+				int z = l.z(s, lado);
+				if (a.totem() == PlantaDoMetro.EstadoDoTotem.CAIDO) {
+					// todo no patamar (gTopo), o pé arrancado na coluna seguinte, com a chapa encostada na coluna onde ele ficava
+					int x1 = l.x(s, lado + sig);
+					int z1 = l.z(s, lado + sig);
+					ConferenciaDasJuntas.Celula pe = g.em(x1, a.topoDaEscada() + 1, z1);
+					assertTrue(pe != null && pe.forma() == JuntasDoPoste.Forma.CAIDO_ARRANCADO, "o pé do totem caído: " + pe);
+					ConferenciaDasJuntas.Celula ficou = g.em(x, a.chaoEm(u, 0) + 1, z);
+					assertTrue(ficou == null || ficou.tipo() != ConferenciaDasJuntas.Tipo.POSTE && ficou.tipo() != ConferenciaDasJuntas.Tipo.PECA,
+							"o totem caído deixou o cano em pé: " + ficou);
+					medida.merge("caídos" + (a.chaoEm(u, 0) == a.topoDaEscada() ? "" : " (o chão do lote fora do patamar)"), 1, Integer::sum);
+				} else {
+					medida.merge("de pé", 1, Integer::sum);
+				}
+				g.contagem().forEach((k, n) -> medida.merge("peça " + k, n, Integer::sum));
+			}
+		}
+		System.out.println("[medida] os totens do metrô pelas juntas: " + medida);
+		assertTrue(medida.keySet().stream().anyMatch(k -> k.startsWith("caídos")) && medida.getOrDefault("de pé", 0) > 0, medida.toString());
+	}
 
 	/** A última faixa que vale no y (sem as soltas; o LIMPAR_ACIMA vale de y0 para cima), ou null (o chão de fora do plano). */
 	private static Faixa faixaEm(Coluna c, int y) {

@@ -109,7 +109,11 @@ public final class SinalizacaoDaPassagem {
 		LIVRE,
 		/** O pé da cancela: o estado 0 é o inteiro (com a caixa e a lança, que vêm da ficha), 1 o toco. */
 		CANCELA,
-		/** O poste em pé (o mastro, ou o pé da passagem sem cancela). */
+		/**
+		 * O poste em pé (o mastro, ou o pé da passagem sem cancela). O estado 1 é o alto partido do mastro sem o topo (o TOCO
+		 * do PecaDoPoste, com as lascas; as juntas em toda parte, 07/10/2026), e o giro o rumo de 4 das lascas (para onde o topo
+		 * caiu); o 0, o cano inteiro.
+		 */
 		POSTE,
 		/** O sinal das duas luzes: o estado é o ordinal de FichaDaCancela.Sinal, o giro o ROTATION_16. */
 		SINAL,
@@ -730,8 +734,13 @@ public final class SinalizacaoDaPassagem {
 				blocos.add(new Bloco(l.x(), y++, l.z(), Coisa.CANCELA, mastro == Mastro.DERRUBADO ? 1 : 0, 0, false));
 			}
 			if (mastro == Mastro.INTEIRO || mastro == Mastro.SEM_TOPO) {
+				// sem o topo, o alto do mastro é o toco partido, com as lascas para o lado em que o topo caiu (ou para longe do
+				// trilho, se ele sumiu): as juntas em toda parte, 07/10/2026; antes, o cano cortado reto
+				double[] caiu = deitado != null ? PoseDaCancela.vetorDoRumo(deitado.rumo()) : new double[] {-sigma * d[0], -sigma * d[1]};
+				int lascas = Sinalizacao.rumo(caiu[0], caiu[1]);
 				for (int i = 0; i < postes; i++) {
-					blocos.add(new Bloco(l.x(), y++, l.z(), Coisa.POSTE, 0, 0, false));
+					boolean partido = mastro == Mastro.SEM_TOPO && i == postes - 1;
+					blocos.add(new Bloco(l.x(), y++, l.z(), Coisa.POSTE, partido ? 1 : 0, partido ? lascas : 0, false));
 				}
 			}
 			if (mastro == Mastro.INTEIRO) {

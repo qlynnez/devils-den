@@ -5,6 +5,7 @@ import com.devilsden.ruinas.bloco.Cancela;
 import com.devilsden.ruinas.bloco.CancelaBlockEntity;
 import com.devilsden.ruinas.bloco.CruzDaFerrovia;
 import com.devilsden.ruinas.bloco.NoMastro;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.SinalDaFerrovia;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Aviso;
@@ -103,6 +104,9 @@ public final class EscritorDaPassagem {
 					.setValue(Placa.ESTADO, Placa.Estado.values()[b.estado()]).setValue(Placa.FURADA, b.marca())
 					.setValue(Placa.FERRUGEM, Math.max(1, Math.min(3, b.ferrugem())));
 			case LIVRE -> Blocks.AIR.defaultBlockState();
+			// o alto partido do mastro sem o topo: o toco com as lascas (as juntas em toda parte, 07/10/2026)
+			case POSTE -> b.estado() == 1 ? BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, lado(b.giro()))
+					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.TOCO) : BlocosRuinas.POSTE.defaultBlockState();
 			default -> BlocosRuinas.POSTE.defaultBlockState();
 		};
 	}

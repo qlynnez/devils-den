@@ -228,6 +228,63 @@ class SinalizacaoDaPassagemTest {
 		System.out.printf(Locale.ROOT, "[medida] %d mastros; o maior recuo antes do cruzamento: %.1f blocos%n", n, maiorRecuo);
 	}
 
+	/**
+	 * As juntas em toda parte (07/10/2026): o mastro sem o topo (o sinal e a cruz caíram, ou sumiram) acaba no TOCO partido,
+	 * com as lascas para o lado em que o topo caiu (o rumo da peça deitada; sem ela, para longe do trilho); o mastro inteiro
+	 * tem o cano inteiro até o sinal. Antes, o cano cortado reto. Pela conferência das juntas: nenhum cano em pé sem nada em
+	 * cima (o sinal e a cruz trazem o pedaço deles do mastro: o TOPO).
+	 */
+	@Test
+	void oMastroSemOTopoAcabaNoTocoComAsLascas() {
+		Map<String, Integer> medida = new TreeMap<>();
+		for (Caso k : casos()) {
+			for (Mao m : k.p().maos()) {
+				ConferenciaDasJuntas g = new ConferenciaDasJuntas();
+				Bloco ultimo = null;
+				boolean temSinal = false;
+				for (Bloco b : m.blocos()) {
+					switch (b.coisa()) {
+						case POSTE -> {
+							if (b.y() > m.y()) {
+								g.por(b.x(), b.y(), b.z(), b.estado() == 1 ? ConferenciaDasJuntas.Tipo.PECA : ConferenciaDasJuntas.Tipo.POSTE,
+										b.estado() == 1 ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO, b.giro(), 0);
+								ultimo = b;
+							} else {
+								// o pé da passagem sem cancela: o cano que segura o resto
+								g.por(b.x(), b.y(), b.z(), ConferenciaDasJuntas.Tipo.TOPO);
+							}
+						}
+						case SINAL, CRUZ -> {
+							g.por(b.x(), b.y(), b.z(), ConferenciaDasJuntas.Tipo.TOPO);
+							temSinal = true;
+						}
+						default -> g.por(b.x(), b.y(), b.z(), ConferenciaDasJuntas.Tipo.TOPO);
+					}
+				}
+				assertEquals(List.of(), g.defeitos(), "o mastro de " + m);
+				if (ultimo == null) {
+					continue;
+				}
+				Mastro mastro = m.ficha() == null ? Mastro.INTEIRO : m.ficha().mastro();
+				if (temSinal) {
+					assertEquals(0, ultimo.estado(), "o mastro inteiro com o toco: " + m);
+					medida.merge("inteiros", 1, Integer::sum);
+				} else {
+					assertEquals(1, ultimo.estado(), "o mastro sem o topo cortado reto: " + m);
+					assertTrue(ultimo.giro() >= 0 && ultimo.giro() <= 3);
+					if (mastro == Mastro.SEM_TOPO) {
+						// as lascas olham para o lado em que o topo deitou
+						double[] v = PoseDaCancela.vetorDoRumo(m.ficha().mastroRumo());
+						assertEquals(Sinalizacao.rumo(v[0], v[1]), ultimo.giro(), "as lascas não olham para o topo caído: " + m);
+					}
+					medida.merge("sem o topo (" + mastro.name().toLowerCase(Locale.ROOT) + ")", 1, Integer::sum);
+				}
+			}
+		}
+		System.out.println("[medida] os mastros da passagem de nível pelas juntas: " + medida);
+		assertTrue(medida.keySet().stream().anyMatch(s -> s.startsWith("sem o topo")), medida.toString());
+	}
+
 	/** Os blocos do mastro, de baixo para cima: o pé, os postes, o sinal e a cruz virados para quem chega. */
 	@Test
 	void oMastroEmpilhaEOlhaParaQuemChega() {

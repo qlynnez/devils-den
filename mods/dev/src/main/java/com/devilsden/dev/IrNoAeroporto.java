@@ -55,7 +55,10 @@ import net.minecraft.server.level.ServerPlayer;
  * biruta, aproximacao (as luzes de aproximação), luz (de borda) e, desde o ajuste do M4A1 (07/10/2026), os veículos do pátio
  * (NoAeroporto, do mod Carros): equipamento (o primeiro veículo de cada grupo: a escada ou a fila), escada (o caminhão da
  * escada), escada_na_porta (a de frente para o eixo, com a plataforma na porta), fila (o primeiro da fila de bagagem), trator
- * e carreta. A contagem diz quantos veículos, por tipo e por cena.
+ * e carreta. A contagem diz quantos veículos, por tipo e por cena. Desde as juntas em toda parte (07/10/2026): mastro (os
+ * mastros de luz do pátio), mastro_inteiro (a coroa: as barras com as luminárias penduradas), mastro_toco (o toco com as
+ * lascas), mastro_caido (o caído no chão, com a luminária caída na ponta), biruta_caida, aproximacao_quebrada e cerca_toco
+ * (o poste partido da cerca, no trecho só com os tocos).
  * VISTA, em volta do lugar, pela pista: ao_longo (de trás, ao longo da pista), contra (de frente), lado (do lado da cidade),
  * outro_lado, diagonal e cima. Procura nos aeroportos a até 4.000 blocos e, se não acha, a até 16.000. Como o ir da
  * ferrovia: o voo e o teleporte do jogador.
@@ -67,7 +70,8 @@ final class IrNoAeroporto {
 
 	private static final List<String> TIPOS = List.of("pista", "cabeceira", "saida", "taxiway", "patio", "terminal", "torre", "hangar", "carga",
 			"bombeiros", "tanques", "estacionamento", "portao", "acesso", "cerca", "cratera", "biruta", "aproximacao", "luz", "equipamento", "escada",
-			"escada_na_porta", "fila", "trator", "carreta");
+			"escada_na_porta", "fila", "trator", "carreta", "mastro", "mastro_inteiro", "mastro_toco", "mastro_caido", "biruta_caida",
+			"aproximacao_quebrada", "cerca_toco");
 
 	private IrNoAeroporto() {
 	}
@@ -153,11 +157,30 @@ final class IrNoAeroporto {
 						}
 					}
 				}
+				case "cerca_toco" -> {
+					// o poste partido da cerca: pelo contorno (as juntas em toda parte, 07/10/2026)
+					int[] c = s.cerca();
+					for (int x = c[0]; x <= c[2]; x++) {
+						for (int z = c[1]; z <= c[3]; z++) {
+							boolean borda = x == c[0] || x == c[2] || z == c[1] || z == c[3];
+							PlantaDoAeroporto.Cerca k = borda ? p.cerca(x, z) : null;
+							if (k != null && k.toco()) {
+								pontos.add(new double[] {x + 0.5, z + 0.5, h});
+							}
+						}
+					}
+				}
 				default -> {
 					for (Objeto o : p.objetos()) {
 						boolean serve = switch (tipo) {
 							case "biruta" -> o.coisa() == Coisa.BIRUTA;
+							case "biruta_caida" -> o.coisa() == Coisa.BIRUTA && o.estado() == 3;
 							case "aproximacao" -> o.coisa() == Coisa.APROXIMACAO;
+							case "aproximacao_quebrada" -> o.coisa() == Coisa.APROXIMACAO && o.estado() == 1;
+							case "mastro" -> o.coisa() == Coisa.MASTRO;
+							case "mastro_inteiro" -> o.coisa() == Coisa.MASTRO && o.estado() == 0;
+							case "mastro_toco" -> o.coisa() == Coisa.MASTRO && o.estado() == 1;
+							case "mastro_caido" -> o.coisa() == Coisa.MASTRO && o.estado() == 2;
 							default -> o.coisa() == Coisa.LUZ;
 						};
 						if (serve) {

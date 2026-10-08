@@ -4,6 +4,9 @@ import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
+import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
+import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.Rotatoria;
@@ -25,7 +28,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * rotatória sai da lista do Estrada, e os postes dela também). Só mexe nas colunas do próprio chunk; o mundo só é lido na
  * própria coluna (o chão, para o aterro, e o bioma: o asfalto, o chão, a cobertura). O centro da ilha (a fonte, o monumento)
  * é um Predio, e a Construcao o põe depois; a placa de dê a preferência e as faixas de pedestre das bocas são do mobiliário
- * (Sinalizacao, Mobiliario). Nada de água: nenhum material vira líquido ([[agua-nao-gerada]]).
+ * (Sinalizacao, Mobiliario). Nada de água: nenhum material vira líquido ([[agua-nao-gerada]]). Os postes de luz saem com as
+ * juntas dos postes da rua (Rotatoria.poste, pelo PostesDeLuz.pecas: o cotovelo, a ponta com a luminária pendurada, o toco
+ * com as lascas e o caído no chão; as juntas em toda parte, 07/10/2026).
  */
 public final class ObrasDaRotatoria {
 	private ObrasDaRotatoria() {
@@ -114,7 +119,12 @@ public final class ObrasDaRotatoria {
 			case POSTE -> BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, eixo(v));
 			case POSTE_TORTO -> BlocosRuinas.POSTE_TORTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3))
 					.setValue(PosteTorto.INCLINACAO, (v & 4) != 0 ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA);
-			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState();
+			// as juntas em toda parte (07/10/2026): a luminária pende do braço; a peça do poste (o cotovelo, a ponta, o toco, o pé
+			// do caído) e o cano caído no chão, como os da rua
+			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState().setValue(Luminaria.PRESA, v == 1 ? Luminaria.Presa.BRACO : Luminaria.Presa.TETO);
+			case PECA_DO_POSTE -> BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3))
+					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[v >> 2]);
+			case POSTE_CAIDO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, v == 0 ? Direction.Axis.X : Direction.Axis.Z);
 			case BANCO -> BlocosRuinas.BANCO_DO_PONTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3))
 					.setValue(Banco.ESTADO, (v & 4) != 0 ? Banco.Estado.QUEBRADO : Banco.Estado.INTEIRO);
 		};

@@ -259,7 +259,12 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     com a ponta partida (a cabeça no chão), 7 só a estrutura (a abraçadeira vazia), 8 o caído partido no toco, 9 o
     caído arrancado, 10 o sumido (o toco); 11 o abrigo só com a estrutura; 12 a luminária da praça no poste, 13 a cruz
     da igreja, 14 o poste do estacionamento, 15 o poste partido dos lotes (2 de cano e o alto com as lascas, desde a
-    revisão de 07/10/2026). A câmera fica de 3/4 (da frente e da esquerda) na peça N. Os desenhos que
+    revisão de 07/10/2026). Desde as juntas em toda parte (07/10/2026), 25 peças: os postes da rotatória são os da rua (0
+    a 4); 16 o mastro do aeroporto com a coroa de uma barra, 17 com a de duas (uma luminária caída, a abraçadeira vazia),
+    18 o toco do mastro, 19 o mastro caído com a luminária caída na ponta, 20 a biruta caída (os mastros mais baixos que no
+    aeroporto, pelo PlantaDoAeroporto.pecas), 21 a luz de aproximação quebrada, 22 o poste partido da cerca do aeroporto,
+    23 o totem do metrô caído (o pé arrancado, o cano no chão e o painel) e 24 o mastro da passagem de nível sem o topo (o
+    toco). A câmera fica de 3/4 (da frente e da esquerda) na peça N. Os desenhos que
     o blockstate sorteia pela posição variam de peça para peça. ⚠ Escreve no mundo de teste;
   - `/dd placas TIPO` (desde 07/10/2026): o mostruário da ferrugem das placas. Seis placas do TIPO (pare,
     pare_escrita, pedestre, atencao, onibus, passagem e, desde a rotatória, preferencia), 8 blocos à frente, na altura de
@@ -346,7 +351,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     meio do fundo), cratera, biruta, aproximacao (as luzes de aproximação), luz (de borda) e, desde o ajuste do M4A1
     (07/10/2026), os veículos do pátio do mod Carros (NoAeroporto): equipamento (o primeiro veículo de cada grupo: a escada ou a
     fila), escada (o caminhão da escada de embarque), escada_na_porta (a de frente para o eixo, com a plataforma na porta), fila
-    (o primeiro da fila de bagagem), trator e carreta; antes, equipamento eram os blocos de 1 m da carreta e da escada. VISTA,
+    (o primeiro da fila de bagagem), trator e carreta; antes, equipamento eram os blocos de 1 m da carreta e da escada; desde
+    as juntas em toda parte (07/10/2026), os postes: mastro (os mastros de luz do pátio), mastro_inteiro (a coroa com as
+    luminárias penduradas), mastro_toco, mastro_caido (no chão, com a luminária caída na ponta), biruta_caida,
+    aproximacao_quebrada e cerca_toco (o poste partido da cerca, no trecho só com os tocos). VISTA,
     pela pista: ao_longo (de trás, ao longo dela), contra, lado (do lado da cidade), outro_lado, diagonal e cima. Diz a classe,
     o centro, H, o comprimento da pista e os números;
   - `/dd aeroporto contar RAIO NOME`: os aeroportos a até RAIO blocos (até 16.000), pela conta (sem gerar terreno), em
@@ -363,8 +371,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     chão dele, olhando para ele. TIPO: rotatoria (o centro da ilha, qualquer), fonte (só as fontes), monumento (qualquer
     monumento), obelisco, coluna, equestre, relogio, escultura, boca (a entrada de uma avenida, na linha de dê a
     preferência), placa (a de dê a preferência), faixa (a faixa de pedestre da boca), canto (o canteiro de um canto da
-    praça), poste (um poste da calçada de fora), arvore (uma da ilha), carro (um carro do anel), batido (o que bateu na
-    ilha) e acesso (o topo da escada do metrô da praça). VISTA, pelo raio da rotatória que passa no lugar: fora (de fora,
+    praça), poste (um poste da calçada de fora), poste_do_canto (o de um canto) e, desde as juntas em toda parte
+    (07/10/2026), poste_inteiro, poste_toco, poste_caido, poste_torto e poste_sumido (os da calçada e os dos cantos, pelo
+    estado), arvore (uma da ilha), carro (um carro do anel), batido (o que bateu na ilha) e acesso (o topo da escada do
+    metrô da praça). VISTA, pelo raio da rotatória que passa no lugar: fora (de fora,
     olhando para o centro), dentro (do lado do centro, olhando para fora), lado (ao longo do anel), diagonal e cima; no
     centro, "fora" é o rumo de quem chamou. Diz o centro da metrópole, o raio da ilha e o tipo do centro;
   - `/dd metropole contar RAIO NOME`: as rotatórias das metrópoles a até RAIO blocos, pela conta (sem gerar terreno), em

@@ -1,7 +1,7 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -212,15 +212,17 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
 - **A cerca** no contorno: o poste a cada 4 (2 ou 3 de painel, por aeroporto, mais 1) e o alambrado ligado ao longo dela;
   por trecho de 8, 10% só com os tocos e 15% sem painéis; 1 a 3 rombos de 12 a 30 blocos sem nada; a porta: sem cerca a
   menos de 7 do meio dela, com os dois postes do portão.
-- **Os mastros de luz do pátio** (14 a 18 blocos, as luminárias apagadas em volta do alto): entre as posições, antes da faixa
-  das pontes, e nas duas pontas do pátio a cada 24. Os estados do poste da Estrada: inteiro 35%, toco 25%, caído 20% (deitado
-  no pátio, com a luminária na ponta quando cabe inteiro), sumido 20%.
+- **Os mastros de luz do pátio** (14 a 18 blocos, com a coroa das luminárias apagadas no alto): entre as posições, antes da
+  faixa das pontes, e nas duas pontas do pátio a cada 24. Os estados do poste da Estrada: inteiro 35%, toco 25%, caído 20%
+  (deitado no pátio, com a luminária caída na ponta quando cabe inteiro), sumido 20%. As peças, desde as juntas em toda parte
+  (abaixo).
 - **As luzes de borda** da pista, na beira do acostamento a cada 20 (25% sumidas, 30% quebradas; nenhuma na boca das
   saídas). **As birutas:** 1 ou 2, perto das cabeceiras, no lado de fora da pista, viradas para o "vento" (inteira 45%,
   rasgada 30%, sem o pano 15%, caída 10%).
 - **As luzes de aproximação** em 0, 1 ou 2 cabeceiras (25/45/30%): os mastros no prolongamento do eixo a cada 30 (até 150 ou
   300 além da ponta) e a barra de 5 a 150; fora da cerca, no chão natural, o topo em max(chão + 3, H + 3); o mastro que cairia
-  a menos de 16 de uma rodovia, de um trilho ou do acesso, ou numa vila ou metrópole (+16), não nasce.
+  a menos de 16 de uma rodovia, de um trilho ou do acesso, ou numa vila ou metrópole (+16), não nasce. A quebrada (25%: o
+  cano de 1 ou 2, sem a luz) tem o toco com as lascas no alto (o rumo do objeto, sorteado desde as juntas em toda parte).
 - **Os tambores** no pátio, em metade das posições sorteadas (60%), perto do meio delas; 15% virados. Até o ajuste do M4A1
   (07/10/2026) também a carreta de bagagem e a escada de embarque eram blocos daqui (de 1 m: "ridiculamente pequena"); agora são
   veículos do mod Carros (a seção seguinte).
@@ -233,6 +235,38 @@ Vale a primeira faixa que contém a coluna: a pista, o acostamento, a área de p
   mundo, a coluna que ainda assim não é firme só fica sem a peça. ⛑ 07/10/2026, a revisão: antes, o mundo decidia, e cada
   chunk parava na primeira falha que via; o vizinho não sabia, e a ponta com a luminária ficava solta, longe do toco (16 de
   210 mastros caídos, 7,6%, na medida da revisão em 131 aeroportos).
+
+### As juntas dos postes (as juntas em toda parte, o pedido do dono de 07/10/2026; PlantaDoAeroporto.pecas)
+O dono: "O bloco de poste horizontal não se liga ao vertical, assim como o bloco do semáforo não se conecta ao poste
+horizontal... deveriam se unir de forma semelhante aos trilhos, o que é crucial" ([[08-cidades-e-estradas]], "As juntas do
+poste" e "As juntas em toda parte"). O `ChaoDoAeroporto` escrevia o POSTE e a luminária direto: as luminárias do teto ficavam
+soltas em volta do alto do mastro (10 px longe do cano; a do lado do chunk vizinho nem nascia), o caído era o POSTE deitado
+na meia altura (6 px no ar) com a luminária do teto na ponta (11 px no ar), e o toco, a biruta e a luz de aproximação
+quebradas acabavam cortados retos. Agora a planta dá as peças de cada poste (`PlantaDoAeroporto.pecas`, pura: as peças e a
+regra dos postes da rua, `PostesDeLuz.Peca` e `JuntasDoPoste`), e o `ChaoDoAeroporto` as escreve com o `Estrada.estadoDaPeca`
+(⚑ os números são proposta do agente):
+
+| poste | as peças |
+|---|---|
+| o mastro inteiro | o cano e a COROA: no alto, a cruz (o cano com os dois tocos até as faces) no eixo do rumo do objeto, a ponta do braço dos dois lados e a luminária pendurada em cada ponta pelo pescoço (presa no braço); em 55% (`CHANCE_DUAS_BARRAS`), a segunda barra logo abaixo, no outro eixo (4 luminárias); cada luminária caiu em 25% (`CHANCE_LUMINARIA_CAIDA`): a abraçadeira fica vazia. O sorteio fica no `jeito` do `Objeto` (o canal C_COROA). Antes: 3 luminárias, uma sempre faltando |
+| o mastro toco | o cano de 1 a 3 com o toco (as lascas para o rumo) no alto |
+| o mastro caído e a biruta caída | o toco no pé (as lascas para o lado da queda), o pé partido encostado nele e o cano no chão, no comprimento que a planta decidiu (`deitar()`); na ponta do mastro deitado inteiro, a luminária caída no chão (a caixa tombada de lado, presa no chão) |
+| a biruta de pé e a luz de aproximação inteira | o cano reto; a biruta (o pino) e a luz de pista sentam no alto dele |
+| a luz de aproximação quebrada | o cano com o toco no alto |
+| o poste da cerca no trecho só com os tocos | o toco com as lascas (o rumo sorteado no canal C_LASCAS, guardado na `Cerca`); o poste inteiro da cerca fica reto |
+
+- **A coroa passa 1 bloco para cada lado:** o `objetosEm` estica o alcance do mastro inteiro em 1, e o chunk vizinho põe a
+  parte dele (o braço e a luminária) sem ver o pé. Por isso o mastro inteiro só fica de pé onde a conta diz que o chão do pé é
+  firme e livre em H (`firmeEmH`: dentro da cerca, fora da linha dela, sem a cratera, o buraco e o monte da duna em qualquer
+  bioma; a mesma conta do `deitavel`, sem a rua e o lote), nos dois chunks; no chunk do pé, também o mundo (a coluna firme, e
+  a coroa só se o cano chegou inteiro). Nos 14 aeroportos de teste, 2 de 36 mastros inteiros não nascem por isso.
+- **O teste** (`osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua` do PlantaDoAeroportoTest): por aeroporto, numa grade só, a
+  conferência das juntas (a `ConferenciaDasJuntas` dos testes, [[08-cidades-e-estradas]]) com o chão firme da conta;
+  nenhuma peça em cima da de outro objeto; o chunk de cada peça vê o objeto; e a peça que cada estado pede (a cruz no alto do
+  inteiro, o toco no partido e no pé do caído, a luminária caída só na ponta do deitado inteiro). Os números, em "Medido".
+- **As fotos:** `/dd aeroporto ir` com mastro, mastro_inteiro, mastro_toco, mastro_caido, biruta_caida, aproximacao_quebrada e
+  cerca_toco; a vitrine `/dd postes 16` a `22` ([[05-ferramentas-de-teste]]); sem o jogo, `python lab/previa_blocos.py
+  aeroporto`.
 
 ### As crateras (PlantaDoAeroporto)
 | tipo | chance | como é |
@@ -321,7 +355,8 @@ fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 s
 
 ### Os sorteios
 Toda decisão do aeroporto usa a semente da metrópole com o sal próprio (`Aeroportos.semente(...)`, nunca a semente crua do
-povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, sem sal), 1340 a 1347. A tabela
+povoado), nos canais 1300 a 1357 (desde as juntas em toda parte, 07/10/2026: a coroa do mastro, C_COROA, e as lascas dos
+tocos, C_LASCAS); os ruídos de coluna (o dado nas coordenadas, sem sal), 1340 a 1347. A tabela
 `Aeroportos.CANAIS` e o teste conferem os pares (sal, canal) e que nenhum canal é da ferrovia.
 
 ## Medido
@@ -350,6 +385,18 @@ povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, 
 | a ordem dos chunks | 385 e 396 chunks embaralhados, numa instância nova: 98.560 e 101.376 colunas iguais (a superfície, a cerca, o alvo, a duna, a cratera, os objetos) |
 | 400 aeroportos sintéticos | a fileira de crateras em 66% (a chance: 70%), a grande em 18% (20%), 4,8 crateras por aeroporto; 296 de 930 hangares grandes desabados (32%; 30%), 42 de 350 torres partidas (12%; 12%); dunas em 30% das faixas fora do deserto e 65% no deserto (a faixa vizinha também conta) |
 | os prédios (240 sorteados, com e sem explosão) | nenhuma peça solta (o pátio debaixo das células vazias segura o entulho da ponte caída); a escada da torre chega na cabine em 80 de 80; 100 terminais, hangares e torres do mesmo tamanho: 100 desenhos diferentes de cada (os tanques, 99); 60 terminais internacionais: 43 com uma ponte de pé, 25 com partes queimadas |
+
+### Na conta (PlantaDoAeroportoTest, as juntas em toda parte, 07/10/2026: os postes dos 14 aeroportos do mundo 11)
+| o quê | medida |
+|---|---|
+| os mastros (36 inteiros, 38 tocos, 31 caídos) | 2 inteiros sem o chão firme pela conta (não nascem); 36 coroas, 13 de uma barra e 23 de duas: 59 cruzes, 118 pontas, 85 luminárias penduradas e 33 abraçadeiras vazias (a luminária caiu); nenhuma luminária no teto |
+| os caídos (31 mastros e 2 birutas) | o toco no pé com as lascas para a queda; 32 pés partidos (um caído não coube deitado: só o toco) e 361 canos no chão firme da conta; 23 com a luminária caída na ponta (os deitados inteiros), 10 sem ela |
+| os outros postes | 20 birutas de pé (o cano reto com a biruta em cima) e 2 caídas; 96 luzes de aproximação inteiras e 26 quebradas (o toco no alto); ao todo, 97 tocos com as lascas e nenhum cano cortado reto |
+| a cerca | 659 postes partidos com as lascas (o trecho só com os tocos) e 5.861 inteiros |
+| o chunk de cada peça | vê o objeto (o alcance da coroa); nenhuma peça em cima da de outro objeto |
+
+O teste falha de verdade (provado em 07/10/2026): com a luminária da coroa no teto, "a luminária solta" em todos os mastros
+inteiros.
 
 ### Na conta (NoAeroportoTest, 07/10/2026: os veículos do pátio, nos mundos do ComposicoesTest)
 | o quê | medida |
@@ -431,6 +478,10 @@ E as diferenças do desenho, do implementador:
   `oitoThreadsPedemAPlantaDaMetropoleComAeroporto` pega.
 - **Um mastro caído com a ponta solta, longe do toco:** o comprimento voltou a sair do mundo (o chunk parando na primeira
   falha que vê); o `oCaidoTemOComprimentoDaPlantaENaoDoChunk` confere a conta.
+- **A luminária solta do mastro, ou um braço da coroa sem o mastro:** a luminária saiu sem o braço (o `pecas` deixou de
+  passar pela regra das juntas), ou o chunk vizinho pôs a parte dele da coroa e o pé não nasceu (a conta disse firme e o
+  mundo não: o `firmeEmH` deixou de ver alguma coisa do chão). O `osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua` pega a
+  primeira; a segunda, só a foto.
 - **Uma moto ou uma bicicleta meio bloco acima do asfalto do acesso, onde ele encontra a primeira rua:** a lista de
   rodovias do `NaCalcada` deixou de ser a `Rodovias.rodoviasDaCidade`.
 - **O acesso atravessando a rua errada, ou duas rodovias presas na mesma rua:** o teste do ângulo (20°) deixou de valer; o
@@ -459,6 +510,8 @@ E as diferenças do desenho, do implementador:
   estações pedem a rota das linhas: se a rota um dia ler o aeroporto, o sítio passa a ler só as `reservasDosTerminais`).
 - **Um canal novo:** dentro de 1300-1399, na tabela `CANAIS`; o `osCanaisNaoSeRepetem` reprova o par repetido ou o canal da
   ferrovia.
+- **Um poste novo na mobília:** as peças no `PlantaDoAeroporto.pecas` (a regra das juntas), o alcance no `objetosEm` se ele
+  passa da coluna dele, e o objeto na grade do `osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua`.
 - **As medidas** (`Aeroportos.Medidas`): a planta (as faixas, os lotes, as ruas) e o desenho do terminal (o fundo do corpo,
   `CORPO_REGIONAL` e `CORPO_INTERNACIONAL`) andam juntos.
 - **A ordem no chunk** (o `Estrada.place`): Terraplenagem → o chão do aeroporto → as rodovias e as ruas (com o acesso) → os

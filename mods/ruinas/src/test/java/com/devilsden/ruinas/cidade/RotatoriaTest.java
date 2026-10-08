@@ -25,14 +25,20 @@ import com.devilsden.ruinas.cidade.Rotatoria.Faixa;
 import com.devilsden.ruinas.cidade.Rotatoria.Material;
 import com.devilsden.ruinas.cidade.Rotatoria.Objeto;
 import com.devilsden.ruinas.cidade.Rotatoria.Zona;
+import com.devilsden.ruinas.estrada.ConferenciaDasJuntas;
+import com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Celula;
+import com.devilsden.ruinas.estrada.ConferenciaDasJuntas.Tipo;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.JuntasDoPoste;
+import com.devilsden.ruinas.estrada.JuntasDoPoste.Forma;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
  * A rotatória do centro da metrópole (07/10/2026), pela conta: toda metrópole tem uma, o centro varia de cidade para cidade, o
  * anel liga as quatro avenidas sem degrau, a ilha fica no meio, nada de água, o monumento não tem peça solta, os cantos fogem
- * da escada do metrô e o plano de cada coluna não depende da ordem dos chunks. A escada do metrô coberta debaixo do anel está
+ * da escada do metrô, o plano de cada coluna não depende da ordem dos chunks e, desde as juntas em toda parte (07/10/2026),
+ * os postes saem com as juntas dos postes da rua. A escada do metrô coberta debaixo do anel está
  * no PlanoDoMetroTest; os carros do anel, no NaRotatoriaTest (mod Carros).
  */
 class RotatoriaTest {
@@ -372,6 +378,112 @@ class RotatoriaTest {
 		}
 		System.out.printf("[medida] %d objetos conferidos (%d postes na calçada de fora)%n", conferidos, naCalcada);
 		assertTrue(conferidos > 10 * cidades().size(), "poucos objetos: " + conferidos);
+	}
+
+	/**
+	 * As juntas em toda parte (o pedido do dono de 07/10/2026: "O bloco de poste horizontal não se liga ao vertical"): os postes
+	 * da rotatória (os 8 da calçada de fora e os dos cantos, em todos os estados) saem com as peças dos postes da rua. Pelo
+	 * PLANO das colunas (a faixa de depois vence, como no ObrasDaRotatoria), a conferência (ConferenciaDasJuntas): todo braço
+	 * chega no cotovelo virado para ele e acaba na ponta, toda luminária pende da ponta, todo cano em pé termina no cotovelo,
+	 * no toco com as lascas ou no poste torto, e o caído fica no chão com o pé partido encostado no toco. E, por objeto, a peça
+	 * que o estado pede.
+	 */
+	@Test
+	void osPostesDaRotatoriaSaemComAsJuntasDosPostesDaRua() {
+		Map<String, Integer> estados = new TreeMap<>();
+		Map<String, Integer> pecas = new TreeMap<>();
+		for (PlantaDaMetropole p : cidades()) {
+			Rotatoria r = p.rotatoria();
+			ConferenciaDasJuntas g = new ConferenciaDasJuntas();
+			int q = PlantaDaMetropole.PRACA;
+			for (int x = r.cx() - q; x <= r.cx() + q; x++) {
+				for (int z = r.cz() - q; z <= r.cz() + q; z++) {
+					Coluna c = r.coluna(x, z);
+					if (c != null) {
+						juntas(g, c);
+					}
+				}
+			}
+			List<String> defeitos = g.defeitos();
+			assertEquals(List.of(), defeitos, "as juntas dos postes da rotatória de " + p.metropole());
+			g.contagem().forEach((k, n) -> pecas.merge(k, n, Integer::sum));
+			for (Objeto o : r.objetos()) {
+				if (!o.tipo().startsWith("poste")) {
+					continue;
+				}
+				estados.merge(o.estado(), 1, Integer::sum);
+				Celula pe = g.em(o.x(), o.y(), o.z());
+				switch (o.estado()) {
+					case "inteiro" -> {
+						Celula alto = g.em(o.x(), o.y() + 5, o.z());
+						assertTrue(alto != null && alto.forma() == Forma.COTOVELO, "o alto do inteiro: " + o + " " + alto);
+					}
+					case "toco", "caido" -> {
+						int y = o.y();
+						while (g.em(o.x(), y + 1, o.z()) != null) {
+							y++;
+						}
+						Celula alto = g.em(o.x(), y, o.z());
+						assertTrue(alto != null && alto.forma() == Forma.TOCO, "o partido sem as lascas: " + o + " " + alto);
+						if (o.estado().equals("caido")) {
+							int[] f = JuntasDoPoste.passo(alto.rumo());
+							Celula deitado = g.em(o.x() + f[0], o.y(), o.z() + f[1]);
+							assertTrue(deitado != null && deitado.forma() == Forma.CAIDO_PARTIDO,
+									"o caído sem o pé partido junto do toco: " + o + " " + deitado);
+						}
+					}
+					case "torto" -> {
+						int y = o.y();
+						while (g.em(o.x(), y, o.z()) != null && g.em(o.x(), y, o.z()).tipo() == Tipo.POSTE) {
+							y++;
+						}
+						assertTrue(y > o.y() && g.em(o.x(), y, o.z()) != null
+								&& g.em(o.x(), y, o.z()).tipo() == Tipo.TORTO, "o dobrado sem o poste torto: " + o);
+					}
+					default -> assertTrue(pe == null || pe.tipo() == Tipo.CHAO, "o sumido com o poste: " + o);
+				}
+			}
+		}
+		System.out.printf("[medida] os postes de %d rotatórias: os estados %s; as peças %s%n", cidades().size(), estados, pecas);
+		for (String e : new String[] {"inteiro", "toco", "caido", "torto", "sumido"}) {
+			assertTrue(estados.getOrDefault(e, 0) > 0, "nenhum poste " + e + ": " + estados);
+		}
+		assertTrue(pecas.getOrDefault("luminárias no braço", 0) > 20 && pecas.getOrDefault("caido_partido", 0) > 10, pecas.toString());
+	}
+
+	/**
+	 * As células de uma coluna do plano na conferência das juntas: a última faixa de cada y vence (a ordem do ObrasDaRotatoria);
+	 * as peças do poste e o chão firme (o bloco inteiro do calçamento, do asfalto, do aterro; a laje e o buraco, não).
+	 */
+	static void juntas(ConferenciaDasJuntas g, Coluna c) {
+		Map<Integer, Faixa> ultima = new TreeMap<>();
+		for (Faixa f : c.faixas()) {
+			for (int y = f.y0(); y <= f.y1(); y++) {
+				ultima.put(y, f);
+			}
+		}
+		for (Map.Entry<Integer, Faixa> e : ultima.entrySet()) {
+			int y = e.getKey();
+			Faixa f = e.getValue();
+			int v = f.v();
+			Forma reto = Forma.RETO;
+			switch (f.material()) {
+				case POSTE -> g.por(c.x(), y, c.z(), v == 1 ? Tipo.POSTE
+						: Tipo.BRACO, reto, v == 0 ? 1 : 0, 0);
+				case PECA_DO_POSTE -> g.por(c.x(), y, c.z(), Tipo.PECA,
+						Forma.values()[v >> 2], v & 3, 0);
+				case POSTE_CAIDO -> g.por(c.x(), y, c.z(), Tipo.CAIDO, reto, v == 0 ? 1 : 0, 0);
+				case LUMINARIA -> g.por(c.x(), y, c.z(), Tipo.LUMINARIA, reto, 0, v);
+				case POSTE_TORTO -> g.por(c.x(), y, c.z(), Tipo.TORTO, reto, v & 3, 0);
+				case TRONCO, BANCO, BURACO -> {
+				}
+				default -> {
+					if (!f.material().laje(v)) {
+						g.por(c.x(), y, c.z(), Tipo.CHAO);
+					}
+				}
+			}
+		}
 	}
 
 	@Test
