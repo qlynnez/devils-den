@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "devilsden_ruinas:lastro",
-    "devilsden_ruinas:cascalho"
+    "devilsden_ruinas:cascalho",
+    "devilsden_ruinas:lastro_inclinado",
+    "devilsden_ruinas:cascalho_inclinado"
   ]
 }

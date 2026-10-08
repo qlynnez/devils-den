@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 07/10/2026
+atualizado: 08/10/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
@@ -93,6 +93,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a-placas.txt | as placas depois das respostas do dono de 07/10/2026, num mundo NOVO (teste_m4f): a PARE do mundo com STOP (duas), a PARE com STOP ao lado da sem palavra e o mostruário da ferrugem de cada tipo de placa (`/dd placas`), no alto |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
+
+| beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
 
 ### Mais comandos (desde o M1d)
 - `/dd ir_fluido FLUIDO RAIO_CHUNKS ALTURA YAW PITCH`: procura o fluido anel por anel, de cima para
@@ -304,7 +306,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     só o lastro: as 76 formas só com o lastro nos níveis 2, 8 e 16 px (três painéis a partir de z + 128) e as mesmas
     quatro rampas com o meio arrancado, a partir de x + 160, z + 108 (a reta e a do metrô em z + 108 e z + 114, a diagonal
     em x + 206, z + 104, a virada em z + 122: inteira, só os dormentes, só o lastro e inteira de novo; na virada, as curvas
-    só com o lastro), para a foto do lastro sem degrau ao lado da via inteira. ⚠ Escreve no mundo de teste (limpa o
+    só com o lastro), para a foto do lastro sem degrau ao lado da via inteira. Desde a beira da via (08/10/2026), as oito
+    rampas ganham a beira inteira (VitrineDoTrilho.beira, a conta do plano: a coroa de fora do dono, o ombro e a berma no
+    lastro e no cascalho inclinados), para a foto da beira sem as marcas de 2 px. ⚠ Escreve no mundo de teste (limpa o
     ar acima).
 - Os comandos da ferrovia construída (desde a rodada 2 do M4A1a, em IrNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT`: como o `/dd ir_carro`, voa até o INDICE-ésimo lugar mais perto do
@@ -319,7 +323,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     diagonal, com o lastro subindo 2 px ou mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e
     so_lastro_curva (o mesmo numa corda: a curva arrancada fica sempre só com o lastro); da revisão dele (08/10/2026),
     cortada_beira (na passagem cortada, de cada lado, o primeiro dono da beira da rodovia: a laje do só o lastro acaba e
-    ficam as camadas, para a laje não passar por cima do talude da rodovia); o arrancado continua dando qualquer pedaço
+    ficam as camadas, para a laje não passar por cima do talude da rodovia; desde a beira da via, o lastro inclinado da
+    coroa); desde a beira da via (08/10/2026), rampa_diagonal (a rampa numa perna diagonal: a coroa de fora do dono aparece
+    além da laje, e o ombro e a berma correm em zigue-zague); o arrancado continua dando qualquer pedaço
     arrancado. VISTA: ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz
     o trilho, a estação e a altura;
   - `/dd ferrovia contar RAIO NOME`: a ferrovia a até RAIO blocos (até 4.096), pela conta (sem gerar terreno), em

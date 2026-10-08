@@ -59,6 +59,9 @@ import net.minecraft.server.level.ServerPlayer;
  * mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e so_lastro_curva (o mesmo numa corda: a curva
  * arrancada fica sempre só com o lastro); da revisão dele, cortada_beira (na passagem cortada, de cada lado, o primeiro dono da
  * beira da rodovia: a laje do só o lastro acaba e ficam as camadas, para a laje não passar por cima do talude da rodovia).
+ * Desde a beira da via (08/10/2026): rampa_diagonal (o mesmo que a rampa, numa perna diagonal: ali a coroa de fora do dono
+ * aparece além da laje, e o ombro e a berma correm em zigue-zague; o lastro e o cascalho inclinados, sem as marcas de 2 px);
+ * as outras rampas, o so_lastro e o cortada_beira também mostram a beira nova.
  * Desde o M4A1b, também os do terminal de
  * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia; e os
  * trens e as máquinas no lugar (trem, parado, vagao_solto, descarrilado, sanfona, na_linha, empilhadeira, reach_stacker,
@@ -74,7 +77,7 @@ final class IrNaFerrovia {
 
 	private static final List<String> TIPOS = List.of("patio", "passagem", "nivel", "por_cima", "por_baixo", "cortada", "tunel", "viaduto", "trelica",
 			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "so_lastro", "so_lastro_curva", "cortada_beira",
-			"rampa", "rampa_curva", "divisa", "crista");
+			"rampa", "rampa_curva", "rampa_diagonal", "divisa", "crista");
 	/** Os lugares do M4A1b (o terminal de carga e as estações), que não são estações de um trilho: CargaNaFerrovia. */
 	private static final List<String> DO_TERMINAL = CargaNaFerrovia.TIPOS;
 
@@ -122,7 +125,7 @@ final class IrNaFerrovia {
 						estacoes.add(comprimento);
 					}
 				}
-				case "rampa", "rampa_curva", "divisa", "crista" -> {
+				case "rampa", "rampa_curva", "rampa_diagonal", "divisa", "crista" -> {
 					if (t.papel() != Papel.PATIO) {
 						estacoes.addAll(daRampa(f.obras(t), t, tipo));
 					}
@@ -262,7 +265,8 @@ final class IrNaFerrovia {
 
 	/**
 	 * Os lugares da via contínua num trilho (estações): a RAMPA (o leito subindo a 80% ou mais da subida máxima nos 64
-	 * blocos em volta, um a cada 200), a mesma numa corda (RAMPA_CURVA), a DIVISA (a borda de um passo, numa rampa, em que o
+	 * blocos em volta, um a cada 200), a mesma numa corda (RAMPA_CURVA) ou numa diagonal (RAMPA_DIAGONAL, a beira da via,
+	 * 08/10/2026), a DIVISA (a borda de um passo, numa rampa, em que o
 	 * dono muda de bloco: GeometriaDoTrilho.linhaDoDono) e a CRISTA (as viradas do greide, FioEsticado.viradas). Fora das
 	 * zonas de passagem e das pontas.
 	 */
@@ -296,7 +300,8 @@ final class IrNaFerrovia {
 			}
 			com.devilsden.ruinas.povoado.Desenho.Passo p = com.devilsden.ruinas.povoado.Desenho.passo(t, s);
 			boolean corda = p.rumoQueSai() % 4 != 0;
-			if (tipo.equals("rampa_curva") != corda && !tipo.equals("divisa")) {
+			boolean diagonal = p.rumoQueSai() % 8 == 4;
+			if (tipo.equals("rampa_diagonal") ? !diagonal : tipo.equals("rampa_curva") != corda && !tipo.equals("divisa")) {
 				continue;
 			}
 			if (tipo.equals("divisa")) {

@@ -49,6 +49,7 @@ class PreviaDoMetroTest {
 		CORES.put(Material.ADUELA, new Color(130, 128, 120));
 		CORES.put(Material.AZULEJO, new Color(225, 222, 210));
 		CORES.put(Material.LASTRO, new Color(110, 105, 98));
+		CORES.put(Material.LASTRO_INCLINADO, new Color(110, 105, 98));
 		CORES.put(Material.TRILHO, new Color(140, 80, 45));
 		CORES.put(Material.PARA_CHOQUE, new Color(190, 50, 40));
 		CORES.put(Material.CALCADA, new Color(175, 170, 160));

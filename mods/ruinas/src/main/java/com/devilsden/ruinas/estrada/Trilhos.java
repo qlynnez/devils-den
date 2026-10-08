@@ -1,6 +1,7 @@
 package com.devilsden.ruinas.estrada;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.Trelica;
@@ -32,17 +33,20 @@ import net.minecraft.world.level.block.state.BlockState;
  * crateras e as ravinas; o bioma; o bloco da pista onde o trilho é embutido), o que a Estrada deste chunk já pôs.
  *
  * O que vai em cada coluna (Coluna.y() e Coluna.nivel(): no dono, o bloco da linha do topo mais baixo do passo e o nível
- * de 2 a 17 px, com a rampa; nas camadas, o topo T de 2 em 2 px, o bloco Y = ⌊T/16⌋ e n = (T mod 16)/2 camadas; o
- * tabuleiro, o túnel e a treliça contam da linha da via, PlanoDaFerrovia.linhaDaVia):
+ * de 2 a 17 px, com a rampa; no lastro e no cascalho INCLINADOS (a beira da via, 08/10/2026: as vizinhas da coroa, o
+ * ombro e a berma), o bloco do canto mais baixo e o nível dele, de 1 a 16 px, com o padrão dos cantos; nas camadas (só a
+ * medida da beira de antes), o topo T de 2 em 2 px, o bloco Y = ⌊T/16⌋ e n = (T mod 16)/2 camadas; o tabuleiro, o túnel e
+ * a treliça contam da linha da via, PlanoDaFerrovia.linhaDaVia):
  * - LEITO e PÁTIO: o aterro do bioma do chão até Y − 2, a cama cheia em Y − 1 (LASTRO na coroa e no ombro, CASCALHO na
- *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou as camadas; acima, limpo
+ *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou o inclinado; acima, limpo
  *   (a árvore cortada cai: Estrada.limparAcima). Num vão de verdade maior que ATERRO_MAXIMO (a cratera, a ravina), o
  *   pontilhão: o tabuleiro de concreto em Y − 1 e um pilar a cada 16 blocos (nenhum debaixo da ponte da rodovia); sem
  *   berma. O talude: a rampa da Estrada.
  * - VIADUTO: o tabuleiro de concreto em Y − 1, o lastro só na coroa, o guarda-corpo na berma, os pilares e o encontro
  *   (nunca na faixa da rodovia; o chão deles é lido ANTES do tabuleiro: o heightmap da geração anda a cada bloco); o
  *   vão caído é só o entulho no chão de baixo. Debaixo da ponte da rodovia (POR_BAIXO), a coroa e o ombro, limpando só
- *   até debaixo do tabuleiro dela.
+ *   até debaixo do tabuleiro dela. Na coroa do viaduto e da treliça (a pilha), o topo fica no bloco do plano, e o
+ *   tabuleiro desce um bloco debaixo da vizinha cujo topo cai nele (Coluna.tabuleiroNaPonte).
  * - TRELICA: a chapa enferrujada em Y − 1, as paredes da Warren (o banzo de viga em Y − 1 e Y + 5, os painéis de Y a
  *   Y + 4) e o pórtico atravessado em Y + 5.
  * - TUNEL: o piso como o leito; o ar até Y + 5 (Y + 4 no ombro) e o teto de revestimento; a parede de revestimento na
@@ -162,7 +166,8 @@ public final class Trilhos {
 
 	/**
 	 * O topo da coluna em Y: o bloco dono (pelo estado da via: o nível e a rampa do passo, a via contínua; o só com o lastro
-	 * também, desde 08/10/2026) ou as camadas. Diz se pôs algo em Y.
+	 * também, desde 08/10/2026), o lastro ou o cascalho inclinado (a beira da via, 08/10/2026: o nível e os cantos do plano) ou
+	 * as camadas. Diz se pôs algo em Y.
 	 */
 	private static boolean topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
 		BlockState s = null;
@@ -179,6 +184,10 @@ public final class Trilhos {
 								(n - GeometriaDoTrilho.NIVEL_DO_DONO_DE) / GeometriaDoTrilho.CAMADA)))
 						.setValue(Trilho.DORMENTE, c.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
 			};
+		} else if (c.inclinada()) {
+			// a beira da via (08/10/2026): o lastro ou o cascalho inclinado, pelos cantos (o nível é o canto mais baixo, de 1 a 16)
+			CamadaInclinada b = (CamadaInclinada) (cama == BlocosRuinas.CASCALHO ? BlocosRuinas.CASCALHO_INCLINADO : BlocosRuinas.LASTRO_INCLINADO);
+			s = b.estado(n, c.cantos());
 		} else if (n > 0) {
 			s = cama.defaultBlockState().setValue(Camadas.CAMADAS, n);
 		}
@@ -190,15 +199,32 @@ public final class Trilhos {
 	}
 
 	/**
-	 * Em cima do tabuleiro (o viaduto, a treliça: a linha da via y, o tabuleiro em y − 1), a coluna da coroa: o lastro cheio
-	 * até debaixo do bloco do topo dela (a vizinha pode ficar um bloco acima da linha) e o topo (o dono ou as camadas).
+	 * Em cima do tabuleiro (o viaduto, a treliça: a linha da via y, o tabuleiro em y − 1), a coluna da coroa: o topo (o dono ou
+	 * o inclinado) sempre no bloco do plano, c.y(), e o lastro cheio de cima do tabuleiro até debaixo dele (a vizinha pode
+	 * ficar um bloco acima da linha). Onde o topo cai no tabuleiro (a vizinha da coroa com o canto mais baixo rente a ele:
+	 * Coluna.tabuleiroNaPonte), o tabuleiro desce para debaixo do topo, com o material dele (⛑ 08/10/2026, a revisão da beira
+	 * da via: antes o topo subia para a linha da via, um bloco cheio de lastro até 14 px acima da laje do dono).
 	 */
-	private static void pilha(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
-		int topo = c.y();
+	private static void pilha(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama, BlockState tabuleiro) {
+		int[] p = naPilha(c);
+		int t = p[0];
+		int topo = p[1];
+		if (t < y - 1) {
+			// o tabuleiro de y − 1 sai (o topo fica no lugar dele) e desce para debaixo do topo
+			for (int k = t + 1; k < y; k++) {
+				colocar(level, pos.set(c.x(), k, c.z()), Blocks.AIR.defaultBlockState());
+			}
+			colocar(level, pos.set(c.x(), t, c.z()), tabuleiro);
+		}
 		for (int k = y; k < topo; k++) {
 			colocar(level, pos.set(c.x(), k, c.z()), cama.defaultBlockState());
 		}
-		topo(level, pos, c, Math.max(y, topo), cama);
+		topo(level, pos, c, topo, cama);
+	}
+
+	/** Onde a pilha põe a coluna da coroa na ponte (a conta, que o BeiraDaViaTest confere): {o bloco do tabuleiro, o do topo}. */
+	static int[] naPilha(Coluna c) {
+		return new int[] {c.tabuleiroNaPonte(), c.y()};
 	}
 
 	/** A areia e a poeira por cima da via (ObrasDoTrilho.cobre, a chance pelo bioma), e o monte onde é grossa. */
@@ -283,7 +309,7 @@ public final class Trilhos {
 			return;
 		}
 		switch (c.faixa()) {
-			case COROA -> pilha(level, pos, c, y, BlocosRuinas.LASTRO);
+			case COROA -> pilha(level, pos, c, y, BlocosRuinas.LASTRO, BlocosRuinas.CONCRETO.defaultBlockState());
 			case BERMA -> {
 				if (c.tem(PlanoDaFerrovia.GRADE)) {
 					BlockState grade = BlocosRuinas.GRADE_ENFERRUJADA.defaultBlockState();
@@ -391,7 +417,7 @@ public final class Trilhos {
 		}
 		colocar(level, pos.set(x, y - 1, z), BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState());
 		if (c.faixa() == Faixa.COROA) {
-			pilha(level, pos, c, y, BlocosRuinas.LASTRO);
+			pilha(level, pos, c, y, BlocosRuinas.LASTRO, BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState());
 		}
 		if (c.tem(PlanoDaFerrovia.PORTICO_M)) {
 			Direction.Axis atravessado = eixo(c.extra()) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
@@ -460,14 +486,17 @@ public final class Trilhos {
 
 	// ------------------------------------------------------------------------------------ os soltos
 	/**
-	 * O trilho solto na berma, em cima do chão firme (como o poste caído da Estrada). Onde a berma é de camadas (o
-	 * cascalho de meio bloco), ele fica no lugar delas, deitado no bloco cheio de baixo: a camada não é firme por cima.
+	 * O trilho solto na berma, em cima do chão firme (como o poste caído da Estrada). Onde a berma é de camadas ou do
+	 * cascalho inclinado (a beira da via, 08/10/2026), ele fica no lugar dela, deitado no bloco cheio de baixo: o topo dela não
+	 * é firme por cima (a colisão vai só até o canto mais baixo). O inclinado de 16 px (deitaNoInclinado) e as camadas cheias
+	 * são firmes: ele fica por cima.
 	 */
 	private static void solto(WorldGenLevel level, BlockPos.MutableBlockPos pos, Solto s) {
 		int chao = Estrada.chao(level, pos, s.x(), s.z());
 		BlockState topo = level.getBlockState(pos.set(s.x(), chao, s.z()));
 		int y = chao + 1;
-		if (topo.getBlock() instanceof Camadas && topo.getValue(Camadas.CAMADAS) < 8) {
+		if (topo.getBlock() instanceof Camadas && topo.getValue(Camadas.CAMADAS) < 8
+				|| topo.getBlock() instanceof CamadaInclinada && deitaNoInclinado(topo.getValue(CamadaInclinada.NIVEL))) {
 			y = chao;
 		}
 		if (!level.getBlockState(pos.set(s.x(), y - 1, s.z())).isFaceSturdy(level, pos, Direction.UP)) {
@@ -479,6 +508,16 @@ public final class Trilhos {
 		}
 		colocar(level, pos, BlocosRuinas.TRILHO_SOLTO.defaultBlockState().setValue(TrilhoSolto.RUMO, s.rumo())
 				.setValue(TrilhoSolto.POSE, s.erguido() ? TrilhoSolto.Pose.ERGUIDO : TrilhoSolto.Pose.DEITADO));
+	}
+
+	/**
+	 * O trilho solto deita no lugar do cascalho inclinado de nível 'nivel' (na cama cheia de baixo)? Só abaixo de 16 px: o de 16
+	 * tem a colisão cheia e o topo no alto do bloco, e ele fica por cima, como na cama cheia (⛑ 08/10/2026, a revisão da beira
+	 * da via: no lugar dele, o trilho afundava um bloco inteiro na berma). Abaixo, ele fica até 15 px abaixo do topo dela (as
+	 * camadas de antes, até 14).
+	 */
+	static boolean deitaNoInclinado(int nivel) {
+		return nivel < CantosDoLastro.NIVEL_DE + CantosDoLastro.NIVEIS - 1;
 	}
 
 	// ------------------------------------------------------------------------------------ ajudantes

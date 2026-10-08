@@ -54,6 +54,12 @@ public final class PlanoDoMetro {
 		/** O lastro da ferrovia em camadas: v = camadas (1 a 8). */
 		LASTRO,
 		/**
+		 * O lastro inclinado da ferrovia (a beira da via, 08/10/2026: as vizinhas da coroa, a coluna do meio da rasa e a de dentro
+		 * do tubo da funda): v = o nível (o canto mais baixo, 1 a 16 px) − 1 | o padrão dos cantos (CantosDoLastro) << 4. ⚑ A
+		 * conta mora em {@link PlanoDoMetro#inclinado} e nos leitores dela (nivelDoInclinado, cantosDoInclinado).
+		 */
+		LASTRO_INCLINADO,
+		/**
 		 * O bloco dono da via (Trilho.estado, a via contínua): v = a ALTURA da reta (GeometriaDoTrilho.altura: o nível e a
 		 * rampa, 0 a 79) | estado << 7 (0 inteiro, 1 só os dormentes, 2 só o lastro: o ordinal do Trilho.Estado) | madeira << 9
 		 * | rumo z << 10. ⚑ A conta mora em {@link PlanoDoMetro#trilho} e nos leitores dela (alturaDoTrilho, estadoDoTrilho,
@@ -140,6 +146,21 @@ public final class PlanoDoMetro {
 
 	public static boolean rumoZDoTrilho(int v) {
 		return (v >> 10 & 1) == 1;
+	}
+
+	/** ⚑ A variante do LASTRO_INCLINADO: o nível (o canto mais baixo, 1 a 16 px acima do pé do bloco) e o padrão dos cantos. */
+	public static int inclinado(int nivel, int cantos) {
+		return nivel - CantosDoLastro.NIVEL_DE | cantos << 4;
+	}
+
+	/** O nível (o canto mais baixo, px acima do pé do bloco) da variante do LASTRO_INCLINADO. */
+	public static int nivelDoInclinado(int v) {
+		return (v & 15) + CantosDoLastro.NIVEL_DE;
+	}
+
+	/** O padrão dos cantos (CantosDoLastro) da variante do LASTRO_INCLINADO. */
+	public static int cantosDoInclinado(int v) {
+		return v >> 4;
 	}
 
 	/** Quanto (px) o topo do bloco dono fica acima do lastro, pelo estado: o trilho (3), o dormente (1) ou nada (só o lastro). */
@@ -375,8 +396,9 @@ public final class PlanoDoMetro {
 	 * A via na coluna a d colunas do eixo dela (d de −1 a 1; o dono em 0; d = 9 é a coluna de lastro fora da coroa, a do
 	 * meio da rasa e a de dentro do tubo da funda, que fica como as vizinhas), pela via contínua (as bordas da fileira em px
 	 * inteiros, Linha.bordaAntes e bordaDepois): o dono (o trilho, ou o para-choque na ponta) no bloco da linha da borda mais
-	 * baixa (GeometriaDoTrilho.linhaDoDono), com o nível e a rampa, em cima do lastro cheio; as vizinhas em camadas, 1 ou 2
-	 * px abaixo da borda mais baixa (GeometriaDoTrilho.topoDaVizinha), em cima do lastro cheio. O trilho arrancado deixa os
+	 * baixa (GeometriaDoTrilho.linhaDoDono), com o nível e a rampa, em cima do lastro cheio; as vizinhas no lastro inclinado
+	 * (a beira da via, 08/10/2026), em cima do lastro cheio: os cantos de cada borda a PlanoDaFerrovia.canto dela (2 px abaixo),
+	 * o mesmo plano da laje, sem o degrau de 2 em 2 px de antes (as camadas, 1 ou 2 px abaixo da borda mais baixa). O trilho arrancado deixa os
 	 * dormentes, ou só o lastro: desde o lastro contínuo (08/10/2026) o dono fica também ali, só com a laje (o estado
 	 * so_lastro), sem o degrau das camadas de 2 em 2 px (a rampa do metrô sobe 2 px por fileira: antes, um degrau a cada
 	 * fileira do pedaço arrancado). 'topo' (o meio da fileira) fica para as cascas.
@@ -389,13 +411,14 @@ public final class PlanoDoMetro {
 		Arrancado a = d == 0 ? r.m().arrancadoEm(l.numero(), s) : null;
 		boolean ponta = s == l.de() || s == l.ate();
 		if (d != 0) {
-			int t = GeometriaDoTrilho.topoDaVizinha(menor);
-			int y = Math.floorDiv(t, 16);
-			int n = Math.floorMod(t, 16) / 2;
+			// a beira da via (08/10/2026): os dois cantos de cada borda da fileira (a de trás no x ou no z menor) a 2 px dela; a
+			// fileira vizinha divide a borda, e o lastro sobe sem degrau junto da laje (a rampa do metrô: 2 px por fileira)
+			int antes = PlanoDaFerrovia.canto(PlanoDaFerrovia.Faixa.COROA, entrada), depois = PlanoDaFerrovia.canto(PlanoDaFerrovia.Faixa.COROA, saida);
+			int[] k = CantosDoLastro.aparados(l.norteSul() ? new int[] {antes, antes, depois, depois} : new int[] {antes, depois, depois, antes});
+			int baixo = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
+			int y = CantosDoLastro.linha(baixo);
 			r.peca(s, lado, y - 1, Material.LASTRO, 8);
-			if (n > 0) {
-				r.peca(s, lado, y, Material.LASTRO, n);
-			}
+			r.peca(s, lado, y, Material.LASTRO_INCLINADO, inclinado(CantosDoLastro.nivel(baixo), CantosDoLastro.padraoDe(k)));
 			return;
 		}
 		int madeira = l.madeira() ? 1 : 0;

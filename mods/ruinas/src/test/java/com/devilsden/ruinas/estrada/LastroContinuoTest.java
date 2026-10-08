@@ -55,11 +55,11 @@ class LastroContinuoTest {
 	private static final long SAL = 11;
 	private static final int LADO = 40000;
 
-	private record Mundo(Povoados povoados, Greide greide, FerroviaNoChao noChao, Ferrovias ferrovias) {
+	record Mundo(Povoados povoados, Greide greide, FerroviaNoChao noChao, Ferrovias ferrovias) {
 	}
 
 	/** A malha do FerroviaNoMundoTest (os povoados, as rodovias e a ferrovia com os vulcões, no chão de mentira ondulado). */
-	private static Mundo malha() {
+	static Mundo malha() {
 		Povoados p = new Povoados(Povoados.mistura(SAL ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(SAL, x, z));
 		Greide g = new Greide(FerroviaNoMundoTest::chao);
 		Ferrovias.Vulcoes vulcoes = (x0, z0, x1, z1) -> {
@@ -220,7 +220,8 @@ class LastroContinuoTest {
 	 */
 	private static double topoVisto(Coluna c, double x, double z) {
 		if (!c.desenha()) {
-			return c.topo();
+			// as camadas (plano), ou o lastro inclinado da beira (desde 08/10/2026: o ponto levado para dentro da coluna)
+			return c.topoEm(Math.max(c.x(), Math.min(c.x() + 1, x)), Math.max(c.z(), Math.min(c.z() + 1, z)));
 		}
 		List<Caixa> caixas = c.estado() == Estado.SO_LASTRO ? GeometriaDoTrilho.soOLastro(c.forma(), c.nivel(), c.rampa())
 				: GeometriaDoTrilho.doDono(c.forma(), c.nivel(), c.rampa(), c.estado() == Estado.INTEIRA, Variante.NORMAL);

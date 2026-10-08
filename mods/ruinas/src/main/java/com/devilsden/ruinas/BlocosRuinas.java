@@ -7,6 +7,7 @@ import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bandeira;
 import com.devilsden.ruinas.bloco.Bicicletario;
 import com.devilsden.ruinas.bloco.Bomba;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.Cancela;
 import com.devilsden.ruinas.bloco.CancelaBlockEntity;
@@ -217,6 +218,10 @@ public final class BlocosRuinas {
 	public static final Block PARA_CHOQUE = registrar("para_choque", new ParaChoque(Trilho.propriedades()));
 	public static final Block TRILHO_SOLTO = registrar("trilho_solto", new TrilhoSolto(metal().strength(2.0F, 6.0F).noLootTable().noOcclusion()));
 	public static final Block TRELICA = registrar("trelica", new Trelica(metal().strength(3.0F, 6.0F).noOcclusion()));
+	// A beira da via (08/10/2026, o pendente das fotos finais do teste_m4n): o lastro e o cascalho de fora do dono com o topo
+	// pelos 4 cantos da coluna (CamadaInclinada, CantosDoLastro), no lugar das camadas de 2 em 2 px; só a geração põe (sem item)
+	public static final Block LASTRO_INCLINADO = registrarSemItem("lastro_inclinado", new CamadaInclinada(Camadas.propriedades(MapColor.COLOR_GRAY), LASTRO));
+	public static final Block CASCALHO_INCLINADO = registrarSemItem("cascalho_inclinado", new CamadaInclinada(Camadas.propriedades(MapColor.DIRT), CASCALHO));
 
 	// O terminal de carga e a estação (M4A1b): a LAJE DE CONCRETO (o deque do cais, o topo na altura do piso do vagão), o
 	// CONTÊINER das pilhas (seis cores, o lado e a ponta da porta, fechada ou aberta), o LETREIRO DA ESTAÇÃO (a locomotiva de

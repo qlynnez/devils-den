@@ -15,6 +15,7 @@ import com.devilsden.ruinas.cidade.PlantaDoMetro.Classe;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Desabamento;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Linha;
+import com.devilsden.ruinas.estrada.CantosDoLastro;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.PlanoDoMetro;
 import com.devilsden.ruinas.estrada.PlanoDoMetro.Coluna;
@@ -936,6 +937,8 @@ public final class VagoesDoMetro {
 		return switch (ultima.material()) {
 			case AR, LIMPAR_ACIMA -> null;
 			case LASTRO -> new double[] {0, Math.max(1, Math.min(8, v)) / 8.0, 1};
+			// a beira da via (08/10/2026): o lastro inclinado até o canto mais alto
+			case LASTRO_INCLINADO -> new double[] {0, CantosDoLastro.topo(PlanoDoMetro.nivelDoInclinado(v), PlanoDoMetro.cantosDoInclinado(v)) / 16.0, 1};
 			// a via contínua: o topo do lastro sobe de uma borda à outra; a conta usa a borda mais alta (o trilho de qualquer nível),
 			// mais o trilho, o dormente ou nada (o só o lastro, 08/10/2026)
 			case TRILHO -> new double[] {0, (GeometriaDoTrilho.nivelDaAltura(false, PlanoDoMetro.alturaDoTrilho(v))

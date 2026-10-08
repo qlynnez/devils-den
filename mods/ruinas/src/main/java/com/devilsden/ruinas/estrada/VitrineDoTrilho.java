@@ -218,6 +218,101 @@ public final class VitrineDoTrilho {
 	public static final int LASTRO_Z = 128;
 
 	/**
+	 * Uma coluna da BEIRA das rampas da vitrine (a beira da via, 08/10/2026): o lastro (ou o cascalho, na berma) inclinado, no
+	 * bloco dy acima do chão da vitrine, com o nível e o padrão dos cantos (CantosDoLastro), a faixa da seção e o trecho (a rampa).
+	 */
+	public record Beira(int x, int z, int dy, int nivel, int cantos, PlanoDaFerrovia.Faixa faixa, int trecho) {
+		/** Os 4 cantos (px acima do chão da vitrine, a ordem do CantosDoLastro). */
+		public int[] cantosNoChao() {
+			int[] k = CantosDoLastro.noBloco(this.nivel, this.cantos);
+			return new int[] {16 * this.dy + k[0], 16 * this.dy + k[1], 16 * this.dy + k[2], 16 * this.dy + k[3]};
+		}
+	}
+
+	/**
+	 * A beira das rampas da vitrine (as de rampas() e as arrancadas), como o plano a faz no mundo: cada coluna a até 3,5 blocos
+	 * do eixo de uma rampa (fora dos donos) fica na faixa pela distância ao passo do dono mais perto, e cada canto na altura que
+	 * PlanoDaFerrovia.canto dá ao topo do lastro contínuo ali: o plano do passo do dono mais perto do PONTO (a entrada e a
+	 * saída dele em linha reta, a mesma conta do modelo, sem a meia-esquadria da dobra). O vizinho divide o canto: sem degrau.
+	 */
+	public static List<Beira> beira() {
+		List<List<Lugar>> trechos = new ArrayList<>();
+		for (List<Dono> r : rampas()) {
+			List<Lugar> l = new ArrayList<>();
+			rampa(l, r, r == rampas().get(1) ? 2 : 1, null);
+			trechos.add(l);
+		}
+		for (List<Dono> r : rampasArrancadas()) {
+			List<Lugar> l = new ArrayList<>();
+			rampa(l, r, r == rampasArrancadas().get(1) ? 2 : 1, arrancado(r));
+			trechos.add(l);
+		}
+		Set<Long> ocupadas = new HashSet<>();
+		for (List<Lugar> l : trechos) {
+			for (Lugar d : l) {
+				ocupadas.add(chave(d.x(), d.z()));
+			}
+		}
+		List<Beira> saida = new ArrayList<>();
+		Set<Long> vistas = new HashSet<>();
+		for (List<Lugar> l : trechos) {
+			for (Lugar d : l) {
+				for (int dx = -4; dx <= 4; dx++) {
+					for (int dz = -4; dz <= 4; dz++) {
+						int x = d.x() + dx, z = d.z() + dz;
+						if (ocupadas.contains(chave(x, z)) || !vistas.add(chave(x, z))) {
+							continue;
+						}
+						// a coluna é do trecho mais perto (como no mundo, do trilho mais perto), e os cantos pelo plano dele
+						List<Lugar> dela = null;
+						double a = Double.MAX_VALUE;
+						for (List<Lugar> t : trechos) {
+							double e = pertoDoPasso(t, x + 0.5, z + 0.5)[1];
+							if (e < a) {
+								a = e;
+								dela = t;
+							}
+						}
+						PlanoDaFerrovia.Faixa f = PlanoDaFerrovia.faixa(a);
+						if (f == PlanoDaFerrovia.Faixa.TALUDE) {
+							continue;
+						}
+						int[] k = CantosDoLastro.aparados(new int[] {PlanoDaFerrovia.canto(f, pertoDoPasso(dela, x, z)[0]),
+								PlanoDaFerrovia.canto(f, pertoDoPasso(dela, x + 1, z)[0]), PlanoDaFerrovia.canto(f, pertoDoPasso(dela, x + 1, z + 1)[0]),
+								PlanoDaFerrovia.canto(f, pertoDoPasso(dela, x, z + 1)[0])});
+						int menor = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
+						saida.add(new Beira(x, z, CantosDoLastro.linha(menor), CantosDoLastro.nivel(menor), CantosDoLastro.padraoDe(k), f, trechos.indexOf(dela)));
+					}
+				}
+			}
+		}
+		return saida;
+	}
+
+	/**
+	 * O dono das rampas cujo passo (o segmento da entrada à saída, em blocos da vitrine) fica mais perto do ponto: {o topo do
+	 * lastro (px acima do chão da vitrine) no pé da perpendicular, a distância (blocos)}.
+	 */
+	private static double[] pertoDoPasso(List<Lugar> donos, double x, double z) {
+		double melhor = Double.MAX_VALUE, h = 0;
+		for (Lugar d : donos) {
+			if (Math.abs(d.x() + 0.5 - x) > 5 || Math.abs(d.z() + 0.5 - z) > 5) {
+				continue;
+			}
+			double[][] p = GeometriaDoTrilho.pontasDoPasso(d.forma());
+			double ax = d.x() + p[0][0] / 16, az = d.z() + p[0][1] / 16, bx = d.x() + p[1][0] / 16, bz = d.z() + p[1][1] / 16;
+			double vx = bx - ax, vz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)));
+			double dist = Math.hypot(x - ax - t * vx, z - az - t * vz);
+			if (dist < melhor - 1e-9) {
+				melhor = dist;
+				double entrada = d.topo() + Math.max(0, -d.rampa()), saida = d.topo() + Math.max(0, d.rampa());
+				h = entrada + t * (saida - entrada);
+			}
+		}
+		return new double[] {h, melhor};
+	}
+
+	/**
 	 * Os donos de uma rampa da vitrine, subindo 'sobe' px por passo no sentido das pernas, cada dono começando na altura em que
 	 * o de trás acaba; 'estado' (null: todos inteiros) diz o estado de cada dono: 0 inteiro, 1 só os dormentes, 2 só o lastro.
 	 */

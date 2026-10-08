@@ -14,6 +14,9 @@ As texturas saem de lab/gera_texturas.py ("a ferrovia"); a geometria do trilho, 
   para a direita.
 - O trilho, a curva, a passagem de nivel, o para-choque e o trilho solto nao tem blockstate em JSON: quem resolve e' o
   BlockStateResolver do ModelosDosTrilhos. O trilho e o para-choque nao soltam nada (a sucata e' o M4c): sem loot.
+- O lastro e o cascalho INCLINADOS (a beira da via, 08/10/2026: o topo pelos 4 cantos da coluna, CamadaInclinada) tambem
+  sao do ModelosDosTrilhos, sem blockstate em JSON e sem item; aqui, so' a tabela de loot: as camadas do bloco base pelo
+  nivel (o canto mais baixo, de 1 a 16 px): uma camada a cada 2 px, arredondando para cima.
 - A conferencia do fim reprova o estado sem chave, o modelo citado que nao existe e a textura que nao existe.
 
     python lab/gera_ferrovia.py
@@ -80,6 +83,13 @@ def camadas(nome):
     funcoes = [{"function": "minecraft:set_count", "count": float(n), "add": False, "conditions": [{
         "condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"camadas": str(n)}}]} for n in range(2, 9)]
     loot(nome, [{"type": "minecraft:item", "name": NS + nome, "functions": funcoes + [{"function": "minecraft:explosion_decay"}]}])
+
+
+def inclinado(nome, base):
+    """O lastro ou o cascalho inclinado: solta as camadas do bloco base, uma a cada 2 px do nivel (o canto mais baixo)."""
+    funcoes = [{"function": "minecraft:set_count", "count": float((n + 1) // 2), "add": False, "conditions": [{
+        "condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"nivel": str(n)}}]} for n in range(3, 17)]
+    loot(nome, [{"type": "minecraft:item", "name": NS + base, "functions": funcoes + [{"function": "minecraft:explosion_decay"}]}])
 
 
 # ===================================================================================== a passagem
@@ -186,6 +196,8 @@ def conferir():
 if __name__ == "__main__":
     camadas("lastro")
     camadas("cascalho")
+    inclinado("lastro_inclinado", "lastro")
+    inclinado("cascalho_inclinado", "cascalho")
     passagem()
     trelica()
     itens_feitos_em_codigo()

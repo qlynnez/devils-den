@@ -4,6 +4,7 @@ import com.devilsden.ruinas.BlocosDoMetro;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.Aduela;
 import com.devilsden.ruinas.bloco.Azulejo;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.LuminariaDeTeto;
 import com.devilsden.ruinas.bloco.ParaChoque;
@@ -119,6 +120,8 @@ public final class ObrasDoMetro {
 			case ADUELA -> BlocosDoMetro.ADUELA.defaultBlockState().setValue(Aduela.RACHADA, v == 1);
 			case AZULEJO -> BlocosDoMetro.AZULEJO.defaultBlockState().setValue(Azulejo.COR, Azulejo.Cor.values()[v % 3]).setValue(Azulejo.RACHADO, v >= 3);
 			case LASTRO -> BlocosRuinas.LASTRO.defaultBlockState().setValue(Camadas.CAMADAS, Math.max(1, Math.min(8, v)));
+			case LASTRO_INCLINADO -> ((CamadaInclinada) BlocosRuinas.LASTRO_INCLINADO).estado(PlanoDoMetro.nivelDoInclinado(v),
+					PlanoDoMetro.cantosDoInclinado(v));
 			case TRILHO -> Trilho.estado(PlanoDoMetro.rumoZDoTrilho(v) ? Trilho.Rumo.Z.forma() : Trilho.Rumo.X.forma(),
 					GeometriaDoTrilho.nivelDaAltura(false, PlanoDoMetro.alturaDoTrilho(v)), GeometriaDoTrilho.rampaDaAltura(false, PlanoDoMetro.alturaDoTrilho(v)),
 					Trilho.Estado.values()[PlanoDoMetro.estadoDoTrilho(v)], PlanoDoMetro.madeiraDoTrilho(v));

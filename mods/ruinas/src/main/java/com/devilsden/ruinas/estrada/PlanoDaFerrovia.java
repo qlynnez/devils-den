@@ -27,8 +27,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * pista onde o trilho é embutido.
  *
  * A SEÇÃO (pela distância |lado| ao eixo do trilho mais perto; na coluna dona, o trilho dono dela):
- * - COROA (até 1,5): o topo do lastro T; o dono põe o bloco do trilho no nível de T, as vizinhas o LASTRO em camadas;
- * - OMBRO (até 2,5): T − 4 px, LASTRO; BERMA (até 3,5): T − 8 px, CASCALHO;
+ * - COROA (até 1,5): o topo do lastro T; o dono põe o bloco do trilho no nível de T, as vizinhas o LASTRO (inclinado);
+ * - OMBRO (até 2,5): T − 4 px, LASTRO; BERMA (até 3,5): T − 8 px, CASCALHO (inclinado);
  * - TALUDE (até 3,5 + 16): a rampa de 45° a partir do topo da berma, a da Estrada (o aterro e o talude do bioma).
  * A ALTURA (a via contínua, o ajuste do dono de 07/10/2026): o dono leva as duas bordas do passo dele em px inteiros
  * (ObrasDoTrilho.bordasDoDono: a mesma conta do vizinho, que começa onde ele acaba), o bloco na linha do topo mais baixo
@@ -37,6 +37,13 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * 0,5·(|ux| + |uz|), trilho.md 2; GeometriaDoTrilho.topoDaVizinha: nunca no plano da laje), o OMBRO 4 px abaixo delas e a
  * BERMA 8 px abaixo da referência da estação (ObrasDoTrilho.topo). Os donos são contados com MARGEM colunas de folga em
  * volta do chunk, só para a altura.
+ * A BEIRA DA VIA (08/10/2026, o pendente das fotos finais do teste_m4n: o ombro e a berma ainda subiam de 2 em 2 px, com uma
+ * divisa escura a cada degrau, ao lado da laje lisa): as colunas de fora do dono que levam lastro ou cascalho (as vizinhas
+ * da coroa, o ombro, a berma, e o dono sem o bloco: a beira da rodovia, o cruzamento com outro trilho) levam o LASTRO e o
+ * CASCALHO INCLINADOS (CamadaInclinada): o topo passa pelos 4 cantos da coluna, e cada canto fica na altura de canto(faixa,
+ * H), com H o topo do lastro contínuo do trilho da coluna no PONTO do canto (ObrasDoTrilho.topoDoLastro na estação dele:
+ * a mesma função da laje e dos trens). O vizinho divide o canto: nenhum degrau ao longo da via. 'topo' é o canto mais
+ * baixo, 'cantos' o padrão dos outros (CantosDoLastro).
  *
  * AS OBRAS (pelo perfil, ObrasDoTrilho): LEITO e PATIO (aterro até 10, corte até 16, o pontilhão de concreto sobre o vão
  * de verdade maior que 10, decidido no Trilhos pelo chão real), VIADUTO (o tabuleiro de concreto, o guarda-corpo, os
@@ -70,6 +77,32 @@ public final class PlanoDaFerrovia {
 	/** O ombro fica isto (px) abaixo do topo do lastro da coroa; a berma, BERMA_ABAIXO. */
 	public static final int OMBRO_ABAIXO = 4;
 	public static final int BERMA_ABAIXO = 8;
+	/**
+	 * A beira da via (08/10/2026): o canto da vizinha da coroa fica isto (px) abaixo do topo do lastro contínuo, arredondado
+	 * para cima (de 1 a 2 px abaixo, como as camadas de antes: nunca no plano da laje, e nunca abaixo do pé do bloco do dono,
+	 * que fica 2 px ou mais abaixo da borda mais baixa dele); o ombro OMBRO_ABAIXO e a berma BERMA_ABAIXO abaixo dela.
+	 */
+	public static final int VIZINHA_ABAIXO = 2;
+	/**
+	 * A beira da via: o canto a até isto (blocos) do eixo de OUTRO trilho fica também abaixo dele, se for mais baixo: a laje do
+	 * outro (até MEIA_LAJE, 1,53 bloco do eixo dele) e meio bloco de folga. Onde duas vias correm perto (a agulha, a saída do
+	 * pátio), a laje de uma passa por cima de colunas da outra. Mais longe, nada: cada trilho com a beira dele (o degrau entre
+	 * as duas fica na divisa, de través, como entre as coroas).
+	 */
+	public static final double OUTRA_VIA = 2.0;
+	/**
+	 * A beira da via: o canto olha os pontos a até isto (colunas) dele, e fica no máximo CantosDoLastro.SUBIDA px por coluna
+	 * acima do mais baixo deles (o suave: onde o outro trilho fica mais baixo, a beira desce até ele sem saltar dentro de uma
+	 * coluna, o que o estado não guarda).
+	 */
+	public static final int SUAVE = 4;
+	/**
+	 * O outro trilho baixa o canto no máximo isto (px). A conta: com a via subindo até 0,8 px por bloco (1,13 por canto na
+	 * diagonal), o suave de SUAVE colunas só fica sem salto na borda da janela se a queda for até 2·SUAVE + 2 − 1,13·(SUAVE + 1)
+	 * = 4,35 px. Onde duas lajes se cobrem (a agulha), a diferença é de 0 a 3 px; mais que QUEDA + 2, a beira de um ficaria
+	 * acima da laje do outro (o BeiraDaViaTest reprova: nenhum na malha).
+	 */
+	public static final int QUEDA = 4;
 	/** Os donos de fora do chunk que entram na conta da altura (colunas de cada lado). */
 	public static final int MARGEM = 3;
 	/** As obras (proposta do agente, trilho.md 7): o aterro até isto; mais fundo, o pontilhão. */
@@ -144,11 +177,14 @@ public final class PlanoDaFerrovia {
 	 * - as 'marcas' (PILAR_M, ENCONTRO...) e o 'extra' (na PISTA, naPista: 4·⌊asfalto⌋ + 2·acostamento + meio bloco;
 	 *   SOB_A_PONTE, o último y que se limpa; no guarda-corpo do viaduto, o eixo do mundo da via; na parede da treliça, a
 	 *   Warren u (0 a 9) + 10·eixo; no chão dela, o eixo; o monte de entulho do túnel);
-	 * - a cobertura: quanto (de 0 a 0,75) e o dado da célula (coberta se < 0,25 vezes a chance do bioma).
+	 * - a cobertura: quanto (de 0 a 0,75) e o dado da célula (coberta se < 0,25 vezes a chance do bioma);
+	 * - 'cantos' (a beira da via, 08/10/2026): na coluna de lastro ou de cascalho sem o bloco dono, o padrão dos 4 cantos
+	 *   (CantosDoLastro.padrao: quanto cada um fica acima do mais baixo, que é o 'topo'); −1 nas camadas de antes, no dono e
+	 *   no talude.
 	 */
 	public record Coluna(int x, int z, long trilho, Papel papel, double estacao, double lado, Faixa faixa, Obra obra, Cruza cruza, int topo,
 			int topoDaVia, int forma, Estado estado, boolean madeira, int rumoDoParaChoque, int marcas, int extra, double cobre,
-			double sorteDaCobertura, int rampa) {
+			double sorteDaCobertura, int rampa, int cantos) {
 		public boolean tem(int marca) {
 			return (this.marcas & marca) != 0;
 		}
@@ -165,14 +201,53 @@ public final class PlanoDaFerrovia {
 			return this.dono() && this.cruza != Cruza.PISTA;
 		}
 
-		/** O bloco (y) do topo da coluna: o do dono (GeometriaDoTrilho.linhaDoDono) ou o das camadas (⌊topo/16⌋). */
-		public int y() {
-			return this.desenha() ? GeometriaDoTrilho.linhaDoDono(this.topo) : Math.floorDiv(this.topo, 16);
+		/** A coluna leva o lastro (ou o cascalho) inclinado: a beira da via, sem o bloco dono (desde 08/10/2026). */
+		public boolean inclinada() {
+			return !this.desenha() && this.cantos >= 0;
 		}
 
-		/** No dono, o nível (px acima do pé do bloco dele, de 2 a 17); nas camadas, quantas (0 a 7) no bloco y(). */
+		/**
+		 * O bloco (y) do topo da coluna: o do dono (GeometriaDoTrilho.linhaDoDono), o do canto mais baixo do inclinado
+		 * (CantosDoLastro.linha: o nível de 1 a 16 px) ou o das camadas (⌊topo/16⌋).
+		 */
+		public int y() {
+			return this.desenha() ? GeometriaDoTrilho.linhaDoDono(this.topo)
+					: this.inclinada() ? CantosDoLastro.linha(this.topo) : Math.floorDiv(this.topo, 16);
+		}
+
+		/**
+		 * No dono, o nível (px acima do pé do bloco dele, de 2 a 17); no inclinado, o do canto mais baixo (1 a 16); nas camadas,
+		 * quantas (0 a 7) no bloco y().
+		 */
 		public int nivel() {
-			return this.desenha() ? GeometriaDoTrilho.nivelDoDono(this.topo) : Math.floorMod(this.topo, 16) / 2;
+			return this.desenha() ? GeometriaDoTrilho.nivelDoDono(this.topo)
+					: this.inclinada() ? CantosDoLastro.nivel(this.topo) : Math.floorMod(this.topo, 16) / 2;
+		}
+
+		/** Os 4 cantos (px absolutos, na ordem do CantosDoLastro) do inclinado; nas camadas, os 4 no topo. */
+		public int[] cantosNoMundo() {
+			if (!this.inclinada()) {
+				return new int[] {this.topo, this.topo, this.topo, this.topo};
+			}
+			int[] d = CantosDoLastro.deltas(this.cantos);
+			return new int[] {this.topo + d[0], this.topo + d[1], this.topo + d[2], this.topo + d[3]};
+		}
+
+		/** O topo (px absolutos) do lastro inclinado ou das camadas no ponto (x, z) do mundo, dentro da coluna (o que o jogo desenha). */
+		public double topoEm(double x, double z) {
+			return this.inclinada() ? CantosDoLastro.altura(this.cantosNoMundo(), x - this.x, z - this.z) : this.topo;
+		}
+
+		/**
+		 * ⚑ Na ponte (o viaduto e a treliça), o bloco do tabuleiro debaixo desta coluna da coroa (o Trilhos.pilha põe o topo
+		 * sempre em y(), com os cantos onde o plano manda): o de baixo da linha da via, ou o de baixo do topo, se o topo cai no
+		 * tabuleiro ou abaixo dele. É a vizinha da coroa perto da divisa da linha, com o canto mais baixo rente ao tabuleiro (o
+		 * lastro contínuo ali já desceu até a linha de baixo): o tabuleiro desce um bloco debaixo dela, rente ao da coluna vizinha
+		 * de baixo (⛑ 08/10/2026, a revisão da beira da via: antes o Trilhos subia o inclinado para a linha da via, um bloco cheio
+		 * de lastro até 14 px acima da laje, cobrindo os dormentes; 75 colunas na malha).
+		 */
+		public int tabuleiroNaPonte() {
+			return Math.min(linhaDaVia(this.topoDaVia), this.y()) - 1;
 		}
 	}
 
@@ -221,6 +296,21 @@ public final class PlanoDaFerrovia {
 			case COROA -> tVia;
 			case OMBRO -> tVia - OMBRO_ABAIXO;
 			default -> tVia - BERMA_ABAIXO;
+		};
+	}
+
+	/**
+	 * ⚑ A BEIRA DA VIA (08/10/2026): o canto (px absolutos) da coluna de faixa f (a coroa fora do dono, o ombro ou a berma) no
+	 * ponto onde o topo do lastro contínuo da via é h (px, com fração: ObrasDoTrilho.topoDoLastro na estação do ponto). A
+	 * vizinha da coroa ⌈h⌉ − VIZINHA_ABAIXO (de 1 a 2 px abaixo da laje), o ombro OMBRO_ABAIXO e a berma BERMA_ABAIXO abaixo
+	 * dela. Uma conta só do ponto: as duas colunas que dividem o canto dão o mesmo número.
+	 */
+	public static int canto(Faixa f, double h) {
+		int v = (int) Math.ceil(h - 1e-6) - VIZINHA_ABAIXO;
+		return switch (f) {
+			case COROA -> v;
+			case OMBRO -> v - OMBRO_ABAIXO;
+			default -> v - BERMA_ABAIXO;
 		};
 	}
 
@@ -279,15 +369,25 @@ public final class PlanoDaFerrovia {
 
 	/**
 	 * O plano do chunk; 'lastroContinuo' falso dá o trecho só com o lastro de antes de 08/10/2026 (sem o dono: as camadas na
-	 * altura das vizinhas, de 2 em 2 px), só para a medida (o LastroContinuoTest confere que o teste separa os dois).
+	 * altura das vizinhas, de 2 em 2 px), só para a medida (o LastroContinuoTest confere que o teste separa os dois); a beira,
+	 * então, também a de antes.
 	 */
 	static Plano doChunk(FerroviaNoChao f, int x0, int z0, Rodovia[] rodovias, boolean lastroContinuo) {
+		return doChunk(f, x0, z0, rodovias, lastroContinuo, lastroContinuo);
+	}
+
+	/**
+	 * O plano do chunk; 'beiraLisa' falso dá a beira da via de antes de 08/10/2026 (as vizinhas, o ombro e a berma em camadas de
+	 * 2 em 2 px, pelo dono mais baixo que encosta e pela referência da estação), só para a medida (o BeiraDaViaTest confere que
+	 * o teste separa os dois).
+	 */
+	static Plano doChunk(FerroviaNoChao f, int x0, int z0, Rodovia[] rodovias, boolean lastroContinuo, boolean beiraLisa) {
 		List<SinalizacaoDaPassagem.Plano> sinais = sinalizacoes(f, x0, z0, rodovias);
 		List<Trilho> trilhos = f.trilhosPerto(x0, z0, x0 + 15, z0 + 15, ALCANCE + 2);
 		if (trilhos.isEmpty()) {
 			return new Plano(x0, z0, List.of(), List.of(), sinais);
 		}
-		Chunk c = new Chunk(f, x0, z0, trilhos, rodovias, lastroContinuo);
+		Chunk c = new Chunk(f, x0, z0, trilhos, rodovias, lastroContinuo, beiraLisa);
 		List<Coluna> colunas = new ArrayList<>();
 		Map<Long, Coluna> porChave = new HashMap<>();
 		for (int lz = 0; lz < 16; lz++) {
@@ -362,13 +462,26 @@ public final class PlanoDaFerrovia {
 		private final int[][] janelas;
 		private final Posicao[] pos;
 		private final boolean lastroContinuo;
+		private final boolean beiraLisa;
+		/**
+		 * O topo do lastro contínuo (px) de cada trilho em cada canto do chunk e em volta dele (a grade de 17 + 2·SUAVE de lado) e
+		 * a distância (blocos) do canto ao eixo dele, contados na primeira vez (NaN antes); e, por trilho da coluna, o canto que
+		 * vale (noCanto: o mais baixo e o suave), na grade de 17 × 17.
+		 */
+		private final double[][] nosCantos;
+		private final double[][] ladosNosCantos;
+		private final double[][] suaves;
 
-		Chunk(FerroviaNoChao f, int x0, int z0, List<Trilho> trilhos, Rodovia[] rodovias, boolean lastroContinuo) {
+		Chunk(FerroviaNoChao f, int x0, int z0, List<Trilho> trilhos, Rodovia[] rodovias, boolean lastroContinuo, boolean beiraLisa) {
 			this.x0 = x0;
 			this.z0 = z0;
 			this.trilhos = trilhos;
 			this.rodovias = rodovias;
 			this.lastroContinuo = lastroContinuo;
+			this.beiraLisa = beiraLisa;
+			this.nosCantos = new double[trilhos.size()][];
+			this.ladosNosCantos = new double[trilhos.size()][];
+			this.suaves = new double[trilhos.size()][];
 			this.donos = Desenho.donos(trilhos, x0 - MARGEM, z0 - MARGEM, x0 + 15 + MARGEM, z0 + 15 + MARGEM);
 			int n = trilhos.size();
 			this.obras = new ObrasDoTrilho[n];
@@ -381,6 +494,95 @@ public final class PlanoDaFerrovia {
 				// as obras (e o perfil) só dos trilhos que chegam perto de verdade
 				this.obras[i] = this.janelas[i] == null ? null : f.obras(t);
 			}
+		}
+
+		/**
+		 * O topo do lastro contínuo (px, com fração) que vale no canto (x, z) do mundo (um canto do chunk) para a coluna do
+		 * trilho i. Primeiro o do PONTO, g: o do trilho i ali (a estação dele: Povoados.posicao, a mesma janela das colunas, e a
+		 * ObrasDoTrilho.topoDoLastro nela), ou o de outro trilho cujo eixo passa a até OUTRA_VIA do ponto, se for mais baixo (na
+		 * agulha e onde duas vias correm perto, a laje do outro passa por cima da coluna: a beira fica debaixo dela, como as
+		 * camadas de antes ficavam debaixo do dono mais baixo que encosta). Depois o SUAVE: o menor g(Q) + SUBIDA·d dos pontos Q a
+		 * até SUAVE colunas (d, a distância de colunas, a maior das duas): onde o outro trilho fica bem mais baixo, a beira desce
+		 * até ele SUBIDA px por coluna (o que o estado guarda: CantosDoLastro.SUBIDA), em vez de saltar dentro de uma coluna (o
+		 * salto seria aparado e deixaria um degrau no vizinho). Longe do outro trilho a via sobe menos que isso, e o suave é o
+		 * próprio g. Tudo pelo ponto: o canto de duas colunas, e de dois chunks (que veem os mesmos trilhos e os mesmos pedaços
+		 * perto dele), dá o mesmo número. 'senao' se o ponto não tem estação no trilho i.
+		 */
+		private double noCanto(int i, int x, int z, double senao) {
+			if (this.suaves[i] == null) {
+				double[] f = new double[17 * 17];
+				int w = 17 + 2 * SUAVE;
+				double[] g = new double[w * w];
+				for (int dz = 0; dz < w; dz++) {
+					for (int dx = 0; dx < w; dx++) {
+						g[dz * w + dx] = this.doPonto(i, this.x0 - SUAVE + dx, this.z0 - SUAVE + dz);
+					}
+				}
+				for (int cz = 0; cz < 17; cz++) {
+					for (int cx = 0; cx < 17; cx++) {
+						double menor = Double.NaN;
+						for (int qz = -SUAVE; qz <= SUAVE; qz++) {
+							for (int qx = -SUAVE; qx <= SUAVE; qx++) {
+								double v = g[(cz + SUAVE + qz) * w + cx + SUAVE + qx] + CantosDoLastro.SUBIDA * Math.max(Math.abs(qx), Math.abs(qz));
+								menor = Double.isNaN(v) ? menor : Double.isNaN(menor) ? v : Math.min(menor, v);
+							}
+						}
+						f[cz * 17 + cx] = menor;
+					}
+				}
+				this.suaves[i] = f;
+			}
+			double v = this.suaves[i][(z - this.z0) * 17 + (x - this.x0)];
+			return Double.isNaN(v) ? senao : v;
+		}
+
+		/**
+		 * O g do canto (x, z) para o trilho i: o topo dele ali, ou o de outro trilho a até OUTRA_VIA, se mais baixo, mas no máximo
+		 * QUEDA px abaixo do dele (NaN sem estação). Com a queda limitada, o suave de SUAVE colunas nunca salta (a conta está na
+		 * QUEDA).
+		 */
+		private double doPonto(int i, int x, int z) {
+			double proprio = this.doTrilhoNoCanto(i, x, z);
+			if (Double.isNaN(proprio)) {
+				return proprio;
+			}
+			double h = proprio;
+			for (int k = 0; k < this.trilhos.size(); k++) {
+				if (k != i && this.obras[k] != null && this.ladoNoCanto(k, x, z) <= OUTRA_VIA) {
+					double o = this.doTrilhoNoCanto(k, x, z);
+					h = Double.isNaN(o) ? h : Math.min(h, o);
+				}
+			}
+			return Math.max(h, proprio - QUEDA);
+		}
+
+		/** O índice do canto (x, z) na grade de cada trilho (o chunk e SUAVE colunas em volta). */
+		private int naGrade(int x, int z) {
+			return (z - this.z0 + SUAVE) * (17 + 2 * SUAVE) + (x - this.x0 + SUAVE);
+		}
+
+		/** O topo do lastro contínuo do trilho k no canto (NaN sem estação), contado na primeira vez, e a distância ao eixo dele. */
+		private double doTrilhoNoCanto(int k, int x, int z) {
+			int c = this.naGrade(x, z);
+			if (this.nosCantos[k] == null) {
+				int w = 17 + 2 * SUAVE;
+				this.nosCantos[k] = new double[w * w];
+				this.ladosNosCantos[k] = new double[w * w];
+				java.util.Arrays.fill(this.nosCantos[k], Double.NaN);
+				java.util.Arrays.fill(this.ladosNosCantos[k], Double.NaN);
+			}
+			if (Double.isNaN(this.ladosNosCantos[k][c])) {
+				int[] j = this.janelas[k];
+				Posicao q = j == null || this.obras[k] == null ? null : Povoados.posicao(this.trilhos.get(k).trecho(), x, z, j[0], j[1]);
+				this.nosCantos[k][c] = q == null ? Double.NaN : this.obras[k].topoDoLastro(q.estacao());
+				this.ladosNosCantos[k][c] = q == null ? Double.MAX_VALUE : Math.abs(q.lado());
+			}
+			return this.nosCantos[k][c];
+		}
+
+		private double ladoNoCanto(int k, int x, int z) {
+			this.doTrilhoNoCanto(k, x, z);
+			return this.ladosNosCantos[k][this.naGrade(x, z)];
 		}
 
 		/** As posições da coluna (x, z) em cada trilho (null fora da janela). */
@@ -453,7 +655,7 @@ public final class PlanoDaFerrovia {
 							return null;
 						}
 						return new Coluna(x, z, t.semente(), t.papel(), s, p.lado(), faixa, Obra.LEITO, Cruza.PISTA, 16 * (int) Math.floor(r.altura() + 1),
-								16 * (int) Math.floor(r.altura() + 1), FormaDoDono.forma(d), Estado.INTEIRA, o.madeira(), -1, 0, naPista(r), 0, 1, 0);
+								16 * (int) Math.floor(r.altura() + 1), FormaDoDono.forma(d), Estado.INTEIRA, o.madeira(), -1, 0, naPista(r), 0, 1, 0, -1);
 					}
 					case POR_CIMA -> {
 						if (!ponte) {
@@ -546,8 +748,18 @@ public final class PlanoDaFerrovia {
 					rampa = Integer.signum(rampa) * GeometriaDoTrilho.rampaMaxima(!reta);
 				}
 			}
-			// o bloco do topo desta coluna: o do dono (também o só com o lastro, desde 08/10/2026), ou o das camadas
-			int yTopo = forma >= 0 ? GeometriaDoTrilho.linhaDoDono(topo) : Math.floorDiv(topo, 16);
+			// a beira da via (08/10/2026): a coluna de lastro ou de cascalho sem o bloco dono leva o inclinado, pelos cantos (o topo
+			// do lastro contínuo do trilho dela no ponto de cada canto); 'topo' fica o canto mais baixo
+			int cantos = -1;
+			if (this.beiraLisa && forma < 0 && faixa != Faixa.TALUDE) {
+				double h = o.topoDoLastro(s);
+				int[] k = CantosDoLastro.aparados(new int[] {canto(faixa, this.noCanto(i, x, z, h)), canto(faixa, this.noCanto(i, x + 1, z, h)),
+						canto(faixa, this.noCanto(i, x + 1, z + 1, h)), canto(faixa, this.noCanto(i, x, z + 1, h))});
+				topo = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
+				cantos = CantosDoLastro.padraoDe(k);
+			}
+			// o bloco do topo desta coluna: o do dono (também o só com o lastro, desde 08/10/2026), o do inclinado ou o das camadas
+			int yTopo = forma >= 0 ? GeometriaDoTrilho.linhaDoDono(topo) : cantos >= 0 ? CantosDoLastro.linha(topo) : Math.floorDiv(topo, 16);
 
 			// o túnel: a boca fica também no talude e no leito da frente dela
 			Tunel boca = bocaPerto(o, s);
@@ -610,6 +822,7 @@ public final class PlanoDaFerrovia {
 				rumo = -1;
 				rampa = 0;
 				topo = GeometriaDoTrilho.topoDaVizinha(tVia);
+				cantos = -1;
 			}
 			double cobre = 0;
 			double sorte = 1;
@@ -618,7 +831,7 @@ public final class PlanoDaFerrovia {
 				sorte = o.sorteDaCobertura(s);
 			}
 			return new Coluna(x, z, t.semente(), t.papel(), s, p.lado(), faixa, obra, cruza, topo, tVia, forma, estado, o.madeira(), rumo, marcas,
-					extra, cobre, sorte, rampa);
+					extra, cobre, sorte, rampa, cantos);
 		}
 
 		/**
