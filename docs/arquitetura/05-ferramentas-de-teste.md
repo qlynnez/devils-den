@@ -317,8 +317,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     muda de bloco: o trilho de cima emendando no de baixo) e crista (a virada do greide linear, com a curva vertical);
     desde o lastro contínuo (08/10/2026), so_lastro (o meio de um pedaço arrancado só com o lastro numa reta ou
     diagonal, com o lastro subindo 2 px ou mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e
-    so_lastro_curva (o mesmo numa corda: a curva arrancada fica sempre só com o lastro); o arrancado continua dando
-    qualquer pedaço arrancado. VISTA: ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz
+    so_lastro_curva (o mesmo numa corda: a curva arrancada fica sempre só com o lastro); da revisão dele (08/10/2026),
+    cortada_beira (na passagem cortada, de cada lado, o primeiro dono da beira da rodovia: a laje do só o lastro acaba e
+    ficam as camadas, para a laje não passar por cima do talude da rodovia); o arrancado continua dando qualquer pedaço
+    arrancado. VISTA: ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz
     o trilho, a estação e a altura;
   - `/dd ferrovia contar RAIO NOME`: a ferrovia a até RAIO blocos (até 4.096), pela conta (sem gerar terreno), em
     `saida/NOME/ferrovia_contagem.json`: os km por papel e por obra (com as pontes de concreto, as sobre a rodovia e as

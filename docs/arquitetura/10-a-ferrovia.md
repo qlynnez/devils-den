@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 08/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua); a cota do trilho na passagem de nível, do mesmo ajuste (estrada/Greide: o greide base e o final, as cotas, ligarCotas, alcanca; o PerfilDoTrilho: a faixa de cotas do NÍVEL, a segunda passada, planoNoTrilho, planoNaRodovia e as cotas da rodovia; o trilhosPerto das PassagensDaRodovia; o aCotaDaPassagemDeNivel do GreideTest, as partes novas do PerfilDoTrilhoTest, do ViaContinuaTest, do PlanoDaFerroviaTest e do FerroviaNoMundoTest); a revisão dela de 08/10/2026 (o Greide.Montagem e o trecho fixo da Cota; a vista, as exigências, os cortes da rodovia, larguraNaRodovia e alcanceNaRodovia do PerfilDoTrilho, e o corredor do linearizar com a altura do trecho plano; o oFixoSeguraARodovia do GreideTest, o doisTrilhosNaMesmaRodoviaPerto do PerfilDoTrilhoTest e o noChaoAsperoTambem do ViaContinuaTest); a luz da via das fotos da divisa de 07/10/2026 (o GeometriaDoTrilho.inclinarParaALuz, a INCLINACAO_DA_LUZ e o topoDoContorno, o assar do ModelosDosTrilhos, a luz do céu no Trilho e no TrilhoNaCurva, o LuzDaViaTest; a revisão dela de 08/10/2026: a inclinação para dentro, os dormentes escuros que eram o dormente podre); o lastro contínuo do trecho sem os trilhos, das fotos finais de 08/10/2026 (o Trilho.Estado.SO_LASTRO e o dormente nenhum do TrilhoNaCurva, o GeometriaDoTrilho.soOLastro e o topoDoContornoDoLastro, a Chave.soLastro e o ModelosDoTrilho.doDono, o dono do só o lastro no PlanoDaFerrovia (o naCortadaDeTrilho) e no Trilhos, o so_lastro do PlanoDoMetro, os painéis do só o lastro e as rampas arrancadas da vitrine, os tipos so_lastro e so_lastro_curva do /dd ferrovia ir; o LastroContinuoTest e as partes novas do GeometriaDoTrilhoTest, do LuzDaViaTest, do PlanoDaFerroviaTest e do PlanoDoMetroTest)
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua); a cota do trilho na passagem de nível, do mesmo ajuste (estrada/Greide: o greide base e o final, as cotas, ligarCotas, alcanca; o PerfilDoTrilho: a faixa de cotas do NÍVEL, a segunda passada, planoNoTrilho, planoNaRodovia e as cotas da rodovia; o trilhosPerto das PassagensDaRodovia; o aCotaDaPassagemDeNivel do GreideTest, as partes novas do PerfilDoTrilhoTest, do ViaContinuaTest, do PlanoDaFerroviaTest e do FerroviaNoMundoTest); a revisão dela de 08/10/2026 (o Greide.Montagem e o trecho fixo da Cota; a vista, as exigências, os cortes da rodovia, larguraNaRodovia e alcanceNaRodovia do PerfilDoTrilho, e o corredor do linearizar com a altura do trecho plano; o oFixoSeguraARodovia do GreideTest, o doisTrilhosNaMesmaRodoviaPerto do PerfilDoTrilhoTest e o noChaoAsperoTambem do ViaContinuaTest); a luz da via das fotos da divisa de 07/10/2026 (o GeometriaDoTrilho.inclinarParaALuz, a INCLINACAO_DA_LUZ e o topoDoContorno, o assar do ModelosDosTrilhos, a luz do céu no Trilho e no TrilhoNaCurva, o LuzDaViaTest; a revisão dela de 08/10/2026: a inclinação para dentro, os dormentes escuros que eram o dormente podre); o lastro contínuo do trecho sem os trilhos, das fotos finais de 08/10/2026 (o Trilho.Estado.SO_LASTRO e o dormente nenhum do TrilhoNaCurva, o GeometriaDoTrilho.soOLastro e o topoDoContornoDoLastro, a Chave.soLastro e o ModelosDoTrilho.doDono, o dono do só o lastro no PlanoDaFerrovia (o naCortadaDeTrilho) e no Trilhos, o so_lastro do PlanoDoMetro, os painéis do só o lastro e as rampas arrancadas da vitrine, os tipos so_lastro e so_lastro_curva do /dd ferrovia ir; o LastroContinuoTest e as partes novas do GeometriaDoTrilhoTest, do LuzDaViaTest, do PlanoDaFerroviaTest e do PlanoDoMetroTest; a revisão dele no mesmo dia: a beira da rodovia na passagem cortada, o PlanoDaFerrovia.lajeNaRodovia, o GeometriaDoTrilho.colunasDaLaje, o ObrasDoTrilho.outraVia e o tipo cortada_beira do /dd ferrovia ir)
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -55,7 +55,8 @@ de 1 px).
 ficou só com o lastro (o pedaço arrancado sem os dormentes, a curva arrancada, o lastro antes da passagem cortada), a coluna ficava
 sem o dono, com o lastro em camadas de 2 em 2 px, e na rampa sobravam o degrau e a divisa escura a cada borda de camada. Agora o
 dono fica também ali, só com a laje da via contínua (o estado so_lastro na reta, o dormente nenhum na curva), e o lastro não tem
-degrau de coluna a coluna; o metrô também. A seção "O lastro contínuo" diz como.
+degrau de coluna a coluna; o metrô também. Na revisão do mesmo dia, a beira da rodovia na passagem cortada: o dono cuja laje
+passaria por cima da faixa ou do talude da rodovia fica com as camadas, como antes. A seção "O lastro contínuo" diz como.
 **Desde a terraplenagem do terminal (07/10/2026):** a contagem no jogo (o `/dd ferrovia carga` do mundo teste_m4j) mostrou que a fila
 de galpões parava no primeiro lote que não cabia no chão cru (±4 do piso) e 12 de 19 terminais ficavam sem galpão, e sem galpão a
 proporção do dono não dava trem nem máquina. Agora o terminal corta e aterra o chão (o núcleo em H − 1 e o talude de 45° de volta ao
@@ -124,7 +125,7 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | quem decide a altura da passagem de nível? por que a rodovia sobe ou desce ali? | "A cota do trilho": a cota sai do `PerfilDoTrilho` (o `Passagem.asfalto`), a rodovia lê pelas `PerfilDoTrilho.exigencias` (o greide final do `Greide`) |
 | por que um cruzamento não é de nível? | "A cota do trilho", a regra: a rodovia não alcança o trilho (o ajuste, a rampa, a ponte, o fixo de outro trilho) ou a cota não cabe com as outras restrições do trilho |
 | dois trilhos cruzam a mesma rodovia perto: quem manda, e o vão do viaduto? | "Dois trilhos na mesma rodovia" (a revisão de 08/10/2026): o de mais prioridade; o outro vê a rodovia como ele a deixa (`PerfilDoTrilho.vista`), e o POR_CIMA e o POR_BAIXO viram trechos fixos |
-| por que o trecho arrancado (só com o lastro) não tem degrau? o que desenham o estado so_lastro e o dormente nenhum? | "O lastro contínuo" (08/10/2026): o dono fica, só com a laje (`GeometriaDoTrilho.soOLastro`); a exceção é o cruzamento com outro trilho (`PlanoDaFerrovia.naCortadaDeTrilho`) |
+| por que o trecho arrancado (só com o lastro) não tem degrau? o que desenham o estado so_lastro e o dormente nenhum? | "O lastro contínuo" (08/10/2026): o dono fica, só com a laje (`GeometriaDoTrilho.soOLastro`); as exceções são o cruzamento com outro trilho (`PlanoDaFerrovia.naCortadaDeTrilho`) e a beira da rodovia na passagem cortada (`PlanoDaFerrovia.lajeNaRodovia`) |
 
 ## Como funciona
 
@@ -852,9 +853,25 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   prioridade continua sem o dono, com as camadas, como antes. A laje passa até 1,6 bloco para os lados e cobriria o trilho do outro,
   que cruza em outra altura (o perfil de cada um é o dele). Nenhum cruzamento de trilho com trilho nos mundos medidos (o
   LastroContinuoTest reprova se a malha de teste passar a ter um: é a hora de medir a exceção).
-- **O que fica igual:** a semântica da CORTADA da rodovia (nada na faixa nem no talude dela; o só o lastro até 4 blocos além da
-  zona e o só os dormentes até 8, na reta), os trilhos soltos na berma (iguais, coluna a coluna), o SO_DORMENTES, o para-choque e
-  a passagem de nível. **Os trens nunca param no só o lastro:** o Composicoes só põe os truques no trilho inteiro
+- **A outra exceção: a beira da rodovia na passagem cortada** (⛑ 08/10/2026, a revisão do lastro contínuo;
+  `PlanoDaFerrovia.lajeNaRodovia`). A laje do dono passa até 1,6 bloco para os lados e meio passo para a frente, e na zona cortada
+  o dono cuja coluna fica fora da faixa e do talude da rodovia (a coluna que o plano anula é só a de dentro) podia ter a laje por
+  cima deles, onde a cortada não põe nada; quanto mais oblíquo o cruzamento, mais donos (e a CORTADA quase só aparece abaixo dos
+  25° do NÍVEL). Com o primeiro conserto, no cenário do `naPassagemCortadaNumaRampa`, a laje de 29, 19, 14, 11 e 8 donos ficava
+  sobre 43, 28, 21, 17 e 12 colunas da rodovia (a 8°, 12°, 16°, 20° e 24°); a revisão mediu, a 12°, até 1,95 bloco talude
+  adentro, com o topo da laje de 0,93 a 1,26 bloco acima do asfalto: uma laje de lastro de um bloco de altura sobre o talude.
+  Agora o dono do só o lastro cuja laje cobriria uma coluna da faixa ou do talude (|lado| < borda + 16) da rodovia da zona fica
+  sem o bloco, com as camadas, como antes do lastro contínuo. As colunas da laje são as que ela cobre com área
+  (`GeometriaDoTrilho.colunasDaLaje`: os eixos separadores das caixas da LAJE, com a meia-esquadria da dobra; 9,4 em média, até
+  11, contadas uma vez por forma); a coluna da rodovia, pela `Povoados.posicao` (a conta das colunas da Estrada), na rodovia da
+  própria zona (`ObrasDoTrilho.outraVia`). **Sobra o degrau na beira:** nos 8 a 29 donos por cruzamento (os dois lados juntos)
+  que ficam com as camadas, o degrau de 2 px de camada a camada e o de 1 a 3 px da laje do último dono para elas (medido: até
+  3 px, de 3 a 7 emendas com degrau por cruzamento). É o lastro de antes, só ali, colado no talude da rodovia; os trens nunca
+  param perto da zona da passagem (o Composicoes, `LONGE_DAS_ZONAS` além dela), e ali as camadas ficam de 1 a 3 px abaixo da
+  `ObrasDoTrilho.topoDoLastro`.
+- **O que fica igual:** a semântica da CORTADA da rodovia (nada na faixa nem no talude dela, nem a laje de um dono por cima deles:
+  a beira; o só o lastro até 4 blocos além da zona e o só os dormentes até 8, na reta), os trilhos soltos na berma (iguais, coluna
+  a coluna), o SO_DORMENTES, o para-choque e a passagem de nível. **Os trens nunca param no só o lastro:** o Composicoes só põe os truques no trilho inteiro
   (`Composicoes.inteiro`: sem o pedaço arrancado nem a areia, e longe das zonas de passagem; o ComposicoesTest confere o INTEIRA
   debaixo de cada pivô), e o VagoesDoMetro só fora do arrancado (`fileirasLivres`), menos o truque da frente do descarrilado, de
   propósito. O descarrilado e a sanfona da linha leem a `ObrasDoTrilho.topoDoLastro`, que agora é o lastro que se vê (antes ficava
@@ -871,7 +888,8 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   `GeometriaDoTrilhoTest.aContaDosModelos`).
 - **Para fotografar:** `/dd ferrovia ir so_lastro` (o meio de um pedaço arrancado só com o lastro numa reta ou diagonal, com o
   lastro subindo 2 px ou mais de uma ponta à outra: onde as camadas de antes faziam o degrau), `so_lastro_curva` (o mesmo numa
-  corda) e `cortada`; `/dd metro ir so_lastro`; e, na `/dd ferrovia vitrine`, os painéis do só o lastro (z + 128) e as rampas
+  corda), `cortada` e `cortada_beira` (de cada lado da passagem cortada, o primeiro dono da beira: a laje do só o lastro acaba e
+  ficam as camadas); `/dd metro ir so_lastro`; e, na `/dd ferrovia vitrine`, os painéis do só o lastro (z + 128) e as rampas
   arrancadas (x + 160, z + 108) ([[05-ferramentas-de-teste]]).
 - **Medido (na conta, 08/10/2026):**
   - **Na malha** (LastroContinuoTest, `naMalhaOLastroSemOsTrilhosNaoTemDegrau`; a malha do FerroviaNoMundoTest, 40 × 40 km): 13
@@ -882,10 +900,16 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
     antes); o plano de antes (o mesmo, com o só o lastro sem o dono: `PlanoDaFerrovia.doChunk` com `lastroContinuo` falso, só para
     a medida), 201 degraus, o maior 3 px (2 px de camada a camada, 1 a 3 da laje para as camadas). O teste reprova se o de antes não
     tiver degrau (não separaria nada).
-  - **Na passagem cortada numa rampa** (LastroContinuoTest, `naPassagemCortadaNumaRampa`; um cenário montado: a rodovia a 12°, o
-    chão subindo 1 bloco a cada 40 ao longo do trilho): 624 emendas, 62 tocando o só o lastro; agora 0 degraus (60 donos só com o
-    lastro, 394 só com os dormentes); antes 18, o maior 3 px; nas 15.077 colunas dos chunks medidos, nenhuma na faixa nem no talude
-    da rodovia.
+  - **Na passagem cortada numa rampa** (LastroContinuoTest, `naPassagemCortadaNumaRampa`; um cenário montado: a rodovia a 8°,
+    12°, 16°, 20° e 24°, o chão subindo 1 bloco a cada 40 ao longo do trilho; a revisão, 08/10/2026): a 12°, 624 emendas, 62
+    tocando o só o lastro, 41 donos só com o lastro e 394 só com os dormentes. Fora da beira, agora 0 degraus em todo ângulo; o
+    plano de antes do lastro contínuo, de 13 a 15, o maior 2 ou 3 px. Na beira, 29, 19, 14, 11 e 8 donos com as camadas (de 8° a
+    24°), e nas emendas deles 7, 5, 5, 3 e 4 degraus, o maior 2 ou 3 px (o de antes). Nos chunks medidos (de 14.658 a 15.622
+    colunas), nenhuma coluna na faixa nem no talude da rodovia e nenhuma debaixo da laje de um dono que desenha (a pegada das
+    caixas da LAJE, de 0,5 em 0,5 px, a conta do teste, à parte da do plano). E a beira é só a que precisa: todo dono do só o
+    lastro desenha, menos os da beira (o teste confere os dois sentidos).
+  - **As colunas da laje** (LastroContinuoTest, `asColunasDaLajeSaoAsDaPegada`): nas 76 formas, as do
+    `GeometriaDoTrilho.colunasDaLaje` são as da pegada do teste, 716 colunas (9,4 em média, até 11).
   - **O metrô** (PlanoDoMetroTest, `aViaDoMetroNaoTemDegrau`, as 3 cidades): 11.554 emendas de fileira a fileira (antes, 11.414:
     as 130 fileiras do arrancado só com o lastro ficavam sem dono e cortavam a conta), 140 tocando o só o lastro (56 donos dele na
     rampa), 0 fileiras sem dono, 0 degraus.
@@ -899,10 +923,13 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   - **A prova de que os testes pegam** (cada uma uma vez, à mão, e desfeita): com o metrô de volta às camadas no arrancado, o
     `aViaDoMetroNaoTemDegrau` reprova (130 fileiras sem dono); com o `ModelosDoTrilho.doDono` ignorando os dormentes, o
     `oSoOLastroSoTemALaje` reprova (3 variantes, com os dormentes e os trilhos, no lugar da laje só); o da malha e o da cortada
-    medem o jeito de antes no próprio teste.
+    medem o jeito de antes no próprio teste. A beira (a revisão): com o plano do primeiro conserto (o dono do só o lastro em toda
+    a cortada), o `naPassagemCortadaNumaRampa` novo reprova em todo ângulo (a laje sobre 43, 28, 21, 17 e 12 colunas da rodovia);
+    o de antes só olhava as colunas do plano, que a cortada sempre anulou, e passava.
 - **A conferir no jogo** (o integrador): `/dd ferrovia ir so_lastro 0 ao_longo 6 2` e `lado` (o trecho arrancado numa rampa: o
   lastro num plano só, continuando o da via inteira, sem os degraus nem as divisas escuras das fotos), `so_lastro_curva` (a curva
-  arrancada), `cortada` (o só o lastro antes da rodovia, até o talude dela), `/dd metro ir so_lastro` e as rampas arrancadas da
+  arrancada), `cortada` e `cortada_beira` (o só o lastro antes da rodovia, liso até a beira; na beira, as camadas, e nenhuma laje
+  por cima do talude da rodovia), `/dd metro ir so_lastro` e as rampas arrancadas da
   `/dd ferrovia vitrine`. O esperado: o lado da laje aceso como o resto da via (a luz da via vale para o estado novo).
 
 ## A cota do trilho na passagem de nível (o mesmo ajuste do dono, 07/10/2026)
@@ -1122,8 +1149,9 @@ exceções são as da passagem daquela rodovia, na zona dela (em estações do t
   tem vão caído.
 - **CORTADA:** nada na faixa nem no talude da rodovia; o trilho para antes: só o lastro até 4 blocos além da zona, só os
   dormentes até 8 (na reta). O cruzamento com outro trilho de mais prioridade: só o lastro na zona. Desde o lastro contínuo
-  (08/10/2026), o só o lastro antes da rodovia guarda o dono e a laje (sem degrau até o talude dela); no cruzamento com outro
-  trilho, não: ali, as camadas (a seção "O lastro contínuo", a exceção).
+  (08/10/2026), o só o lastro antes da rodovia guarda o dono e a laje, sem degrau, até a beira da rodovia: o dono cuja laje
+  passaria por cima da faixa ou do talude dela fica com as camadas (`lajeNaRodovia`, a revisão do mesmo dia); no cruzamento com
+  outro trilho, também as camadas (a seção "O lastro contínuo", as exceções).
 
 ### A sinalização da passagem de nível no chunk
 `PassagensDaRodovia` (uma por rodovia, guardada) acha os trilhos a até 16 da rodovia (pedaço a pedaço de 1.024, pelas
@@ -1994,8 +2022,12 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **O lastro em degraus, com a divisa escura, no trecho arrancado** (o lastro contínuo, 08/10/2026): o dono do só o lastro sumiu
   (o `Coluna.desenha()` voltou a recusar o SO_LASTRO, ou o `Trilhos.topo` não põe o bloco dele) ou o metrô voltou às camadas no
   arrancado. O LastroContinuoTest (a malha e a passagem cortada) e o `aViaDoMetroNaoTemDegrau` (as fileiras sem dono) pegam; no
-  jogo, `/dd ferrovia ir so_lastro` e `/dd metro ir so_lastro`. Num cruzamento de trilho com trilho o degrau é a exceção
-  (`naCortadaDeTrilho`).
+  jogo, `/dd ferrovia ir so_lastro` e `/dd metro ir so_lastro`. Num cruzamento de trilho com trilho (`naCortadaDeTrilho`) e na
+  beira da rodovia da passagem cortada (`lajeNaRodovia`) o degrau é a exceção.
+- **Uma laje de lastro por cima do talude da rodovia, na passagem cortada** (a revisão do lastro contínuo, 08/10/2026): o dono do
+  só o lastro ficou na beira (o `lajeNaRodovia` não achou a rodovia da zona, ou as `colunasDaLaje` perderam uma coluna). O
+  `naPassagemCortadaNumaRampa` (a pegada da laje contra as colunas da rodovia) e o `asColunasDaLajeSaoAsDaPegada` pegam; no jogo,
+  `/dd ferrovia ir cortada_beira`.
 - **Trilhos ou dormentes no trecho arrancado só com o lastro:** o cliente montou as variantes do dono inteiro no estado so_lastro
   (a conta é a `ModelosDoTrilho.doDono`, que o `oSoOLastroSoTemALaje` confere) ou a curva perdeu o dormente nenhum.
 - **"Cannot set property ... dormente" ao construir uma curva:** alguém pôs o `Trilho.DORMENTE` (só madeira e concreto) num
@@ -2092,8 +2124,10 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   junção), pelo `ModelosDoTrilho.doDono` (o que o cliente monta) e pelo LuzDaViaTest (as chaves dele entram no `todas()`).
 - **O só o lastro é o mesmo plano da via:** o `GeometriaDoTrilho.soOLastro` é a laje do dono inteiro, caixa por caixa (o
   `oSoOLastroSoTemALaje` confere); mexer na laje é mexer nos dois juntos. O dono do só o lastro fica em toda coluna dona do
-  SO_LASTRO, menos na zona cortada por outro trilho (`PlanoDaFerrovia.naCortadaDeTrilho`); quem mudar essa exceção mede no
-  LastroContinuoTest (ele reprova se a malha de teste passar a ter um cruzamento de trilho com trilho).
+  SO_LASTRO, menos na zona cortada por outro trilho (`PlanoDaFerrovia.naCortadaDeTrilho`) e na beira da rodovia da passagem
+  cortada (`PlanoDaFerrovia.lajeNaRodovia`); quem mudar essas exceções mede no LastroContinuoTest (ele reprova se a malha de
+  teste passar a ter um cruzamento de trilho com trilho, e mede a beira em cinco ângulos). Mexer na largura da laje (MEIA_LAJE)
+  ou no passo muda as `colunasDaLaje` e a beira junto.
 
 - **As chances e os números:** as constantes do topo da SinalizacaoDaPassagem (proposta do agente); o teste imprime as
   medidas.

@@ -47,7 +47,9 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * mesmo plano com o só o lastro sem o dono, PlanoDaFerrovia.doChunk com 'lastroContinuo' falso, só para a medida) tem os
  * degraus: o teste separa os dois. Na malha do FerroviaNoMundoTest (40 × 40 km, os pedaços arrancados na reta, na diagonal e
  * na curva) e num cenário montado da passagem cortada numa rampa (a malha medida não tem nenhuma). Os trilhos soltos na berma
- * e o só os dormentes ficam como estavam.
+ * e o só os dormentes ficam como estavam. Na passagem cortada, a BEIRA da rodovia (⛑ 08/10/2026, a revisão: o dono cuja laje
+ * passaria por cima da faixa ou do talude da rodovia) fica com as camadas: o teste confere a pegada da laje de todo dono que
+ * desenha contra as colunas da rodovia, e mede à parte o degrau que sobra na beira.
  */
 class LastroContinuoTest {
 	private static final long SAL = 11;
@@ -114,9 +116,101 @@ class LastroContinuoTest {
 
 	/** O que se mediu num jeito (com ou sem o lastro contínuo). */
 	private static final class Medida {
-		int emendas, noLastro, naCurva, naDivisa, naCortada, degraus, cortadasDeTrilho, soLastro, soDormentes;
-		double maior;
+		int emendas, noLastro, naCurva, naDivisa, naCortada, degraus, cortadasDeTrilho, soLastro, soDormentes, naBeira, degrausNaBeira;
+		double maior, maiorNaBeira;
 		final List<String> exemplos = new ArrayList<>();
+	}
+
+	/** As pegadas da laje por forma (a conta do teste, à parte da do plano: pegada). */
+	private static final Map<Integer, Set<Long>> PEGADAS = new HashMap<>();
+
+	/**
+	 * As colunas (dx, dz a partir do dono, pela Desenho.chave) que a laje do dono da forma cobre vista de cima: pontos de 0,5
+	 * em 0,5 px dentro de cada caixa da LAJE (a 0,001 px das bordas), entre os 4 cantos dela já levados para a meia-esquadria
+	 * da dobra (GeometriaDoTrilho.deformar). A laje do só o lastro é a do dono inteiro, e não muda com o nível nem a rampa.
+	 */
+	private static Set<Long> pegada(int forma) {
+		return PEGADAS.computeIfAbsent(forma, f -> {
+			Set<Long> s = new HashSet<>();
+			for (Caixa k : GeometriaDoTrilho.soOLastro(f, 8, 0)) {
+				if (k.peca() != Peca.LAJE) {
+					continue;
+				}
+				double[][] c = k.cantos();
+				for (int i = 0; i < 4; i++) {
+					double[] d = GeometriaDoTrilho.deformar(k, c[i][0], 0, c[i][1]);
+					c[i] = new double[] {d[0], d[2]};
+				}
+				int nu = (int) Math.ceil(k.comprimento() / 0.5), nv = (int) Math.ceil(k.largura() / 0.5);
+				double eu = 0.001 / k.comprimento(), ev = 0.001 / k.largura();
+				for (int i = 0; i <= nu; i++) {
+					double u = eu + i * (1 - 2 * eu) / nu;
+					for (int j = 0; j <= nv; j++) {
+						double v = ev + j * (1 - 2 * ev) / nv;
+						// os cantos: trás-direita, frente-direita, frente-esquerda, trás-esquerda (u ao longo, v de través)
+						double px = (1 - u) * (1 - v) * c[0][0] + u * (1 - v) * c[1][0] + u * v * c[2][0] + (1 - u) * v * c[3][0];
+						double pz = (1 - u) * (1 - v) * c[0][1] + u * (1 - v) * c[1][1] + u * v * c[2][1] + (1 - u) * v * c[3][1];
+						s.add(Desenho.chave((int) Math.floor(px / 16), (int) Math.floor(pz / 16)));
+					}
+				}
+			}
+			return s;
+		});
+	}
+
+	/** As colunas das rodovias, pedidas uma vez por chunk. */
+	private static final class Rodovias {
+		private final ColunasDaRodovia rs;
+		private final Map<Long, Rodovia[]> porChunk = new HashMap<>();
+
+		Rodovias(ColunasDaRodovia rs) {
+			this.rs = rs;
+		}
+
+		/** A coluna (x, z) fica na faixa ou no talude de uma rodovia (|lado| < borda + Estrada.TALUDE: onde a cortada não põe nada)? */
+		boolean naRodovia(int x, int z) {
+			int cx = Math.floorDiv(x, 16), cz = Math.floorDiv(z, 16);
+			Rodovia[] r = this.porChunk.computeIfAbsent(Desenho.chave(cx, cz), k -> this.rs.doChunk(cx * 16, cz * 16));
+			Rodovia c = r == null ? null : r[(z - cz * 16) * 16 + (x - cx * 16)];
+			return c != null && Math.abs(c.lado()) < c.borda() + Estrada.TALUDE;
+		}
+
+		/** Quantas colunas da faixa ou do talude de uma rodovia ficam debaixo da laje do dono da forma em (x, z) (e as põe em 'sob'). */
+		int sobADaLaje(int forma, int x, int z, Set<Long> sob) {
+			int n = 0;
+			for (long k : pegada(forma)) {
+				// a Desenho.chave: x nos 32 bits de cima, z nos de baixo
+				int cx = x + (int) (k >> 32), cz = z + (int) k;
+				if (this.naRodovia(cx, cz)) {
+					n++;
+					sob.add(Desenho.chave(cx, cz));
+				}
+			}
+			return n;
+		}
+	}
+
+	/**
+	 * O dono do só o lastro na BEIRA da rodovia, na passagem cortada por ela: a laje dele cobriria a faixa ou o talude de uma
+	 * rodovia (ali, as camadas: PlanoDaFerrovia.lajeNaRodovia). A conta do teste: a pegada da laje, à parte da do plano.
+	 */
+	private interface Beira {
+		boolean de(ObrasDoTrilho o, Dono d);
+	}
+
+	private static Beira beira(Rodovias rodovias) {
+		return (o, d) -> estado(o, d) == Estado.SO_LASTRO && naCortadaDaRodovia(o, d.estacao())
+				&& rodovias.sobADaLaje(FormaDoDono.forma(d), d.x(), d.z(), new HashSet<>()) > 0;
+	}
+
+	/** A estação fica no só o lastro de uma passagem cortada pela rodovia (a zona e até CORTADA_SO_LASTRO além dela)? */
+	private static boolean naCortadaDaRodovia(ObrasDoTrilho o, double s) {
+		for (Zona z : o.zonas()) {
+			if (z.tipo() == Tipo.CORTADA && !z.deTrilho() && Math.abs(s - z.sTrilho()) - z.zona() <= PlanoDaFerrovia.CORTADA_SO_LASTRO) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -197,9 +291,10 @@ class LastroContinuoTest {
 
 	/**
 	 * Mede o trilho t num jeito: dono a dono nos trechos sem os trilhos, o degrau do topo do lastro que se vê na emenda. 'vistas'
-	 * guarda as emendas já medidas (os trechos se sobrepõem).
+	 * guarda as emendas já medidas (os trechos se sobrepõem). A emenda com um dono da beira da rodovia ('beira': a laje dele
+	 * cobriria o talude dela, e ali ficam as camadas) é contada à parte, com o degrau de antes.
 	 */
-	private static void medir(Trilho t, ObrasDoTrilho o, List<Dono> donos, Planos planos, Medida m, Set<String> vistas) {
+	private static void medir(Trilho t, ObrasDoTrilho o, List<Dono> donos, Planos planos, Medida m, Set<String> vistas, Beira beira) {
 		for (double[] tr : trechosSemOsTrilhos(o)) {
 			boolean cortada = false;
 			for (Zona z : o.zonas()) {
@@ -234,6 +329,12 @@ class LastroContinuoTest {
 				m.naCurva += lastro && (!FormasDoTrilho.eReta(FormaDoDono.forma(a)) || !FormasDoTrilho.eReta(FormaDoDono.forma(b))) ? 1 : 0;
 				m.naDivisa += lastro && ca.y() != cb.y() ? 1 : 0;
 				m.naCortada += lastro && cortada ? 1 : 0;
+				if (beira.de(o, a) || beira.de(o, b)) {
+					m.naBeira++;
+					m.degrausNaBeira += d > 1e-6 ? 1 : 0;
+					m.maiorNaBeira = Math.max(m.maiorNaBeira, d);
+					continue;
+				}
 				m.maior = Math.max(m.maior, d);
 				if (d > 1e-6) {
 					m.degraus++;
@@ -268,6 +369,7 @@ class LastroContinuoTest {
 		Planos agora = new Planos(w.noChao(), rods, true), antes = new Planos(w.noChao(), rods, false);
 		Medida mAgora = new Medida(), mAntes = new Medida();
 		Set<String> vistasAgora = new HashSet<>(), vistasAntes = new HashSet<>();
+		Beira beira = beira(new Rodovias(rods));
 		int trilhos = 0, pedacos = 0, cortadas = 0;
 		for (Trilho t : w.ferrovias().trilhosPerto(0, 0, LADO, LADO, 0)) {
 			ObrasDoTrilho o = w.noChao().obras(t);
@@ -281,8 +383,8 @@ class LastroContinuoTest {
 			pedacos += trechos.size();
 			trilhos++;
 			List<Dono> donos = donos(t);
-			medir(t, o, donos, agora, mAgora, vistasAgora);
-			medir(t, o, donos, antes, mAntes, vistasAntes);
+			medir(t, o, donos, agora, mAgora, vistasAgora, beira);
+			medir(t, o, donos, antes, mAntes, vistasAntes, beira);
 		}
 		contar(agora, mAgora);
 		contar(antes, mAntes);
@@ -293,10 +395,10 @@ class LastroContinuoTest {
 			soltos += e.getValue().soltos().size();
 		}
 		System.out.printf(Locale.ROOT, "[medida] o lastro sem os trilhos na malha: %d trilhos, %d trechos (%d zonas cortadas); %d emendas de dono a dono, %d "
-				+ "tocando o só o lastro (%d na curva, %d na divisa dos blocos, %d na cortada); agora %d degraus, o maior %.1e px (%d donos só com o lastro, %d "
-				+ "só com os dormentes, %d trilhos soltos iguais); antes %d degraus, o maior %.2f px (%d donos só com o lastro; %s)%n", trilhos, pedacos,
-				cortadas, mAgora.emendas, mAgora.noLastro, mAgora.naCurva, mAgora.naDivisa, mAgora.naCortada, mAgora.degraus, mAgora.maior, mAgora.soLastro,
-				mAgora.soDormentes, soltos, mAntes.degraus, mAntes.maior, mAntes.soLastro, mAntes.exemplos);
+				+ "tocando o só o lastro (%d na curva, %d na divisa dos blocos, %d na cortada, %d na beira da rodovia); agora %d degraus, o maior %.1e px (%d "
+				+ "donos só com o lastro, %d só com os dormentes, %d trilhos soltos iguais); antes %d degraus, o maior %.2f px (%d donos só com o lastro; %s)%n",
+				trilhos, pedacos, cortadas, mAgora.emendas, mAgora.noLastro, mAgora.naCurva, mAgora.naDivisa, mAgora.naCortada, mAgora.naBeira, mAgora.degraus,
+				mAgora.maior, mAgora.soLastro, mAgora.soDormentes, soltos, mAntes.degraus, mAntes.maior, mAntes.soLastro, mAntes.exemplos);
 		assertTrue(mAgora.noLastro > 500 && mAgora.naCurva > 50 && mAgora.naDivisa > 5, mAgora.noLastro + " " + mAgora.naCurva + " " + mAgora.naDivisa);
 		assertEquals(0, mAgora.degraus, "degrau no lastro sem os trilhos: " + mAgora.exemplos);
 		assertEquals(0, mAgora.cortadasDeTrilho, "a malha agora tem cruzamento de trilho com trilho: medir a exceção");
@@ -309,13 +411,35 @@ class LastroContinuoTest {
 	}
 
 	/**
-	 * A passagem cortada numa rampa (um cenário montado: a malha medida não tem nenhuma): a rodovia cruza o trilho a 12°, o
-	 * chão sobe 1 bloco a cada 40 ao longo do trilho. Nada na faixa nem no talude da rodovia (como sempre); antes dela, o só o
-	 * lastro e o só os dormentes, e o topo do lastro que se vê não tem degrau em emenda nenhuma (antes, sim).
+	 * A passagem cortada numa rampa (um cenário montado: a malha medida não tem nenhuma): a rodovia cruza o trilho a 8°, 12°,
+	 * 16°, 20° e 24° (a CORTADA quase só aparece abaixo dos 25° do NÍVEL), e o chão sobe 1 bloco a cada 40 ao longo do trilho.
+	 * - Nada na faixa nem no talude da rodovia: nenhuma coluna do plano e nenhuma coluna debaixo da LAJE de um dono que desenha
+	 *   (a pegada das caixas dela, de 0,5 em 0,5 px). A laje passa até 1,6 bloco para os lados e meio passo para a frente: o dono
+	 *   do só o lastro cuja laje cobriria o talude (a BEIRA da rodovia) fica sem o bloco, com as camadas, como antes do lastro
+	 *   contínuo (⛑ 08/10/2026, a revisão: o dono ficava, e a laje dele entrava até 1,95 bloco no talude).
+	 * - A beira é só a que precisa: todo dono do só o lastro desenha, menos os da beira.
+	 * - Fora da beira, o topo do lastro que se vê não tem degrau em emenda nenhuma (antes, sim); na beira, o degrau de antes,
+	 *   medido e contado à parte.
 	 */
 	@Test
 	void naPassagemCortadaNumaRampa() {
-		double ang = Math.toRadians(12);
+		int beiras = 0;
+		List<String> falhas = new ArrayList<>();
+		for (int graus : new int[] {8, 12, 16, 20, 24}) {
+			// todos os ângulos medem (e imprimem) antes de o teste reprovar
+			try {
+				beiras += cortadaNumaRampa(graus);
+			} catch (AssertionError e) {
+				falhas.add(e.getMessage());
+			}
+		}
+		assertTrue(falhas.isEmpty(), String.join("; ", falhas));
+		assertTrue(beiras > 0, "nenhum dono na beira da rodovia: o teste não mede a exceção");
+	}
+
+	/** A passagem cortada a 'graus' (o cenário do naPassagemCortadaNumaRampa); devolve quantos donos ficaram na beira da rodovia. */
+	private static int cortadaNumaRampa(int graus) {
+		double ang = Math.toRadians(graus);
 		Greide g = new Greide((x, z) -> 64 + Math.floorDiv(x, 40));
 		Trecho rodovia = PerfilDoTrilhoTest.rodovia(51, 3000 - 2000 * Math.cos(ang), -2000 * Math.sin(ang), 3000 + 2000 * Math.cos(ang),
 				2000 * Math.sin(ang));
@@ -325,30 +449,96 @@ class LastroContinuoTest {
 		ObrasDoTrilho o = f.obras(t);
 		assertEquals(1, o.zonas().size());
 		Zona z = o.zonas().get(0);
-		assertEquals(Tipo.CORTADA, z.tipo());
+		assertEquals(Tipo.CORTADA, z.tipo(), graus + "°");
 		ColunasDaRodovia rs = (x0, z0) -> PlanoDaFerrovia.rodovias(rods, g, x0, z0);
+		Rodovias rodovias = new Rodovias(rs);
+		Beira beira = beira(rodovias);
 		Planos agora = new Planos(f, rs, true), antes = new Planos(f, rs, false);
 		Medida mAgora = new Medida(), mAntes = new Medida();
 		List<Dono> donos = donos(t);
-		medir(t, o, donos, agora, mAgora, new HashSet<>());
-		medir(t, o, donos, antes, mAntes, new HashSet<>());
-		// nada na faixa nem no talude da rodovia, nos chunks medidos
-		int colunas = 0;
-		for (Map.Entry<Long, Plano> e : agora.planos.entrySet()) {
-			Plano p = e.getValue();
-			Rodovia[] r = rs.doChunk(p.x0(), p.z0());
-			for (Coluna c : p.colunas()) {
-				Rodovia rc = r == null ? null : r[(c.z() - p.z0()) * 16 + (c.x() - p.x0())];
-				assertTrue(rc == null || Math.abs(rc.lado()) >= rc.borda() + Estrada.TALUDE, "a cortada mexeu na rodovia em " + c.x() + ", " + c.z());
-				colunas++;
+		medir(t, o, donos, agora, mAgora, new HashSet<>(), beira);
+		medir(t, o, donos, antes, mAntes, new HashSet<>(), beira);
+		// a beira é só a que precisa: nos trechos medidos, todo dono do só o lastro com coluna desenha, menos os da beira
+		int naBeira = 0, desenhaNaBeira = 0, semBlocoFora = 0;
+		for (Dono d : donos) {
+			if (estado(o, d) != Estado.SO_LASTRO || !medido(o, d.estacao())) {
+				continue;
+			}
+			Coluna c = agora.em(d.x(), d.z());
+			if (c == null || c.trilho() != t.semente()) {
+				continue; // na faixa ou no talude da rodovia: nada
+			}
+			boolean b = beira.de(o, d);
+			naBeira += b ? 1 : 0;
+			desenhaNaBeira += b && c.desenha() ? 1 : 0;
+			semBlocoFora += !b && !c.desenha() ? 1 : 0;
+		}
+		// nada na faixa nem no talude da rodovia: as colunas do plano e a pegada da laje de cada dono que desenha
+		int[] rAgora = naRodovia(agora, rodovias), rAntes = naRodovia(antes, rodovias);
+		contar(agora, mAgora);
+		System.out.printf(Locale.ROOT, "[medida] a passagem cortada a %d° (1 em 40): %d emendas, %d tocando o só o lastro; agora %d degraus (o maior %.1e px), "
+				+ "%d donos só com o lastro (%d na beira da rodovia, %d deles com o bloco; %d sem o bloco fora dela; na beira, %d emendas, %d com degrau, o "
+				+ "maior %.2f px) e %d só com os dormentes, a laje de %d donos sobre %d colunas da rodovia; antes %d degraus, o maior %.2f px (fora da beira), "
+				+ "a laje sobre %d; %d colunas, nenhuma na rodovia%n", graus, mAgora.emendas, mAgora.noLastro, mAgora.degraus, mAgora.maior, mAgora.soLastro,
+				naBeira, desenhaNaBeira, semBlocoFora, mAgora.naBeira, mAgora.degrausNaBeira, mAgora.maiorNaBeira, mAgora.soDormentes, rAgora[1], rAgora[2],
+				mAntes.degraus, mAntes.maior, rAntes[2], rAgora[0]);
+		assertEquals(0, rAgora[2], graus + "°: a laje do dono passa por cima da faixa ou do talude da rodovia");
+		assertEquals(0, desenhaNaBeira, graus + "°: o dono do só o lastro desenha na beira da rodovia");
+		assertEquals(0, semBlocoFora, graus + "°: o dono do só o lastro ficou sem o bloco fora da beira da rodovia");
+		assertEquals(0, rAntes[2]);
+		assertTrue(mAgora.noLastro >= 6 && mAgora.soLastro >= 6 && mAgora.soDormentes >= 6, mAgora.noLastro + " " + mAgora.soLastro + " " + mAgora.soDormentes);
+		assertEquals(0, mAgora.degraus, graus + "°: degrau no lastro antes da passagem cortada: " + mAgora.exemplos);
+		assertTrue(mAntes.degraus > 0 && mAntes.maior >= 1, graus + "°: o plano de antes não tinha degrau na cortada: o teste não separa nada");
+		return naBeira;
+	}
+
+	/**
+	 * As colunas da laje que o plano usa na beira da rodovia (GeometriaDoTrilho.colunasDaLaje: os eixos separadores, com a
+	 * folga de DENTRO_DA_COLUNA) são as da pegada do teste (os pontos de 0,5 em 0,5 px), em todas as 76 formas.
+	 */
+	@Test
+	void asColunasDaLajeSaoAsDaPegada() {
+		int colunas = 0, maior = 0;
+		for (int f = 0; f < FormasDoTrilho.TODAS; f++) {
+			Set<Long> doPlano = new HashSet<>();
+			for (int[] c : GeometriaDoTrilho.colunasDaLaje(f)) {
+				assertTrue(doPlano.add(Desenho.chave(c[0], c[1])), "a coluna " + c[0] + ", " + c[1] + " repetida na forma " + f);
+			}
+			assertEquals(pegada(f), doPlano, "a forma " + f);
+			colunas += doPlano.size();
+			maior = Math.max(maior, doPlano.size());
+		}
+		System.out.printf(Locale.ROOT, "[medida] as colunas da laje: %d formas, %d colunas (de %.1f em média a %d), iguais às da pegada%n",
+				FormasDoTrilho.TODAS, colunas, colunas / (double) FormasDoTrilho.TODAS, maior);
+		assertTrue(colunas >= 5 * FormasDoTrilho.TODAS);
+	}
+
+	/** A estação cai num dos trechos sem os trilhos (os que o medir anda)? */
+	private static boolean medido(ObrasDoTrilho o, double s) {
+		for (double[] tr : trechosSemOsTrilhos(o)) {
+			if (s >= tr[0] && s <= tr[1]) {
+				return true;
 			}
 		}
-		contar(agora, mAgora);
-		System.out.printf(Locale.ROOT, "[medida] a passagem cortada numa rampa (12°, 1 em 40): %d emendas, %d tocando o só o lastro; agora %d degraus "
-				+ "(o maior %.1e px), %d donos só com o lastro e %d só com os dormentes; antes %d degraus, o maior %.2f px; %d colunas, nenhuma na rodovia%n",
-				mAgora.emendas, mAgora.noLastro, mAgora.degraus, mAgora.maior, mAgora.soLastro, mAgora.soDormentes, mAntes.degraus, mAntes.maior, colunas);
-		assertTrue(mAgora.noLastro >= 6 && mAgora.soLastro >= 6 && mAgora.soDormentes >= 6, mAgora.noLastro + " " + mAgora.soLastro + " " + mAgora.soDormentes);
-		assertEquals(0, mAgora.degraus, "degrau no lastro antes da passagem cortada: " + mAgora.exemplos);
-		assertTrue(mAntes.degraus > 0 && mAntes.maior >= 1, "o plano de antes não tinha degrau na cortada: o teste não separa nada");
+		return false;
+	}
+
+	/**
+	 * Nos planos pedidos: {colunas, donos que desenham, colunas da faixa ou do talude de uma rodovia debaixo da laje deles (cada
+	 * uma uma vez)}; reprova se uma coluna do plano cai na faixa ou no talude de uma rodovia.
+	 */
+	private static int[] naRodovia(Planos planos, Rodovias rodovias) {
+		int colunas = 0, lajes = 0;
+		Set<Long> sob = new HashSet<>();
+		for (Plano p : planos.planos.values()) {
+			for (Coluna c : p.colunas()) {
+				assertFalse(rodovias.naRodovia(c.x(), c.z()), "a cortada mexeu na rodovia em " + c.x() + ", " + c.z());
+				colunas++;
+				if (c.desenha() && rodovias.sobADaLaje(c.forma(), c.x(), c.z(), sob) > 0) {
+					lajes++;
+				}
+			}
+		}
+		return new int[] {colunas, lajes, sob.size()};
 	}
 }

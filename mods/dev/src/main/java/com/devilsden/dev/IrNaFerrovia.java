@@ -57,7 +57,9 @@ import net.minecraft.server.level.ServerPlayer;
  * crista (a virada do greide linear, o topo de uma lombada ou o fundo de um vale, com a curva vertical). Desde o lastro contínuo
  * (08/10/2026): so_lastro (o meio de um pedaço arrancado só com o lastro numa reta ou diagonal, com o lastro subindo 2 px ou
  * mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e so_lastro_curva (o mesmo numa corda: a curva
- * arrancada fica sempre só com o lastro). Desde o M4A1b, também os do terminal de
+ * arrancada fica sempre só com o lastro); da revisão dele, cortada_beira (na passagem cortada, de cada lado, o primeiro dono da
+ * beira da rodovia: a laje do só o lastro acaba e ficam as camadas, para a laje não passar por cima do talude da rodovia).
+ * Desde o M4A1b, também os do terminal de
  * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia; e os
  * trens e as máquinas no lugar (trem, parado, vagao_solto, descarrilado, sanfona, na_linha, empilhadeira, reach_stacker,
  * auto_de_linha): TrensNaFerrovia. Desde o ajuste do M4A1 (07/10/2026), a logística (paleteira, pallet, mercado_paleteira,
@@ -71,8 +73,8 @@ final class IrNaFerrovia {
 	}
 
 	private static final List<String> TIPOS = List.of("patio", "passagem", "nivel", "por_cima", "por_baixo", "cortada", "tunel", "viaduto", "trelica",
-			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "so_lastro", "so_lastro_curva", "rampa",
-			"rampa_curva", "divisa", "crista");
+			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "so_lastro", "so_lastro_curva", "cortada_beira",
+			"rampa", "rampa_curva", "divisa", "crista");
 	/** Os lugares do M4A1b (o terminal de carga e as estações), que não são estações de um trilho: CargaNaFerrovia. */
 	private static final List<String> DO_TERMINAL = CargaNaFerrovia.TIPOS;
 
@@ -208,6 +210,25 @@ final class IrNaFerrovia {
 								}
 							}
 						}
+						case "cortada_beira" -> {
+							// a beira da rodovia na passagem cortada (⛑ 08/10/2026, a revisão do lastro contínuo): de cada lado, o
+							// primeiro dono, vindo de fora, cuja laje passaria por cima da faixa ou do talude da rodovia (ali, as
+							// camadas): a emenda da laje do só o lastro com as camadas da beira
+							for (Zona z : o.zonas()) {
+								if (z.tipo() != PerfilDoTrilho.Tipo.CORTADA || z.deTrilho()) {
+									continue;
+								}
+								for (int lado = -1; lado <= 1; lado += 2) {
+									for (double s = z.sTrilho() + lado * (z.zona() + PlanoDaFerrovia.CORTADA_SO_LASTRO); lado * (s - z.sTrilho()) > 0; s -= lado * 0.5) {
+										com.devilsden.ruinas.povoado.Desenho.Dono d = s <= 0 || s >= comprimento ? null : donoNaEstacao(t, s);
+										if (d != null && PlanoDaFerrovia.lajeNaRodovia(o, s, d)) {
+											estacoes.add(d.estacao());
+											break;
+										}
+									}
+								}
+							}
+						}
 						default -> {
 						}
 					}
@@ -223,6 +244,20 @@ final class IrNaFerrovia {
 		}
 		saida.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
 		return saida;
+	}
+
+	/** O dono do trilho cujo passo fica mais perto da estação (os donos em volta do ponto dela), ou null. */
+	private static com.devilsden.ruinas.povoado.Desenho.Dono donoNaEstacao(Trilho t, double s) {
+		double[] p = Povoados.pontoNaEstacao(t.trecho(), s);
+		int x = (int) Math.floor(p[0]);
+		int z = (int) Math.floor(p[1]);
+		com.devilsden.ruinas.povoado.Desenho.Dono melhor = null;
+		for (com.devilsden.ruinas.povoado.Desenho.Dono d : com.devilsden.ruinas.povoado.Desenho.donos(t, x - 2, z - 2, x + 2, z + 2)) {
+			if (melhor == null || Math.abs(d.estacao() - s) < Math.abs(melhor.estacao() - s)) {
+				melhor = d;
+			}
+		}
+		return melhor;
 	}
 
 	/**

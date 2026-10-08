@@ -52,8 +52,10 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - POR_BAIXO (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro, limpando só até o bloco
  *   debaixo do tabuleiro da rodovia (SOB_A_PONTE: 'extra' é o último y limpo): o leito, o viaduto (sem pilar) e o túnel,
  *   que ali se abre e vira leito; nunca a treliça (ObrasDoTrilho);
- * - CORTADA: nada na faixa nem no talude da rodovia, e o trilho para antes (CORTADA_SO_LASTRO e CORTADA_DORMENTES); o
- *   trecho só com o lastro guarda o dono e a laje da via contínua até o talude dela (o lastro contínuo, 08/10/2026).
+ * - CORTADA: nada na faixa nem no talude da rodovia (nem a laje de um dono por cima deles), e o trilho para antes
+ *   (CORTADA_SO_LASTRO e CORTADA_DORMENTES); o trecho só com o lastro guarda o dono e a laje da via contínua (o lastro
+ *   contínuo, 08/10/2026) até a BEIRA da rodovia: o dono cuja laje passaria por cima da faixa ou do talude dela fica com as
+ *   camadas (lajeNaRodovia, ⛑ 08/10/2026, a revisão).
  * A sinalização da passagem de NÍVEL (SinalizacaoDaPassagem, o plano pelas PassagensDaRodovia) entra no chunk onde
  * ficam as peças dela.
  */
@@ -114,7 +116,8 @@ public final class PlanoDaFerrovia {
 	/**
 	 * O estado da via no dono: inteira, arrancada (sobram os dormentes, só na reta; ou só o lastro) ou o para-choque. O
 	 * SO_LASTRO guarda o dono, só com a laje da via contínua (o lastro contínuo, 08/10/2026: Trilho.Estado.SO_LASTRO na reta, o
-	 * dormente nenhum na curva), menos na zona cortada por outro trilho (naCortadaDeTrilho: ali, as camadas, sem o dono).
+	 * dormente nenhum na curva), menos na zona cortada por outro trilho (naCortadaDeTrilho) e na beira da rodovia da passagem
+	 * cortada (lajeNaRodovia): ali, as camadas, sem o dono.
 	 */
 	public enum Estado { INTEIRA, SO_DORMENTES, SO_LASTRO, PARA_CHOQUE }
 
@@ -524,10 +527,11 @@ public final class PlanoDaFerrovia {
 					}
 				}
 				rampa = bordas[1] - bordas[0];
-				if (estado == Estado.SO_LASTRO && (!this.lastroContinuo || naCortadaDeTrilho(o, s))) {
+				if (estado == Estado.SO_LASTRO && (!this.lastroContinuo || naCortadaDeTrilho(o, s) || lajeNaRodovia(o, s, d))) {
 					// sem o bloco dono, as camadas na altura das vizinhas: o cruzamento com outro trilho (o lastro do de menos
-					// prioridade não passa por cima do trilho do outro; nenhum nos mundos medidos) e, só para a medida, o jeito de
-					// antes do lastro contínuo (08/10/2026)
+					// prioridade não passa por cima do trilho do outro; nenhum nos mundos medidos), a beira da rodovia na passagem
+					// cortada (a laje passaria por cima da faixa ou do talude dela, onde a cortada não põe nada: ⛑ 08/10/2026, a
+					// revisão) e, só para a medida, o jeito de antes do lastro contínuo (08/10/2026)
 					forma = -1;
 					estado = Estado.INTEIRA;
 					topo = GeometriaDoTrilho.topoDaVizinha(tVia);
@@ -764,6 +768,40 @@ public final class PlanoDaFerrovia {
 		for (Zona z : o.zonas()) {
 			if (z.tipo() == Tipo.CORTADA && z.deTrilho() && z.contem(s)) {
 				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * A BEIRA DA RODOVIA na passagem cortada (⛑ 08/10/2026, a revisão do lastro contínuo): a laje do dono 'd' (na estação s)
+	 * cobriria uma coluna da faixa ou do talude da rodovia de uma zona CORTADA (|lado| < borda + Estrada.TALUDE, onde a cortada
+	 * não põe nada)? A laje passa até 1,6 bloco para os lados e meio passo para a frente (GeometriaDoTrilho.colunasDaLaje), e a
+	 * coluna do dono pode ficar fora do talude com a laje dentro: quanto mais oblíquo o cruzamento, mais donos (no cenário do
+	 * LastroContinuoTest a 12°, 19 donos com a laje sobre 28 colunas; a revisão mediu até 1,95 bloco talude adentro, cerca de um
+	 * bloco acima do chão dele). Ali o dono do só o lastro fica sem o bloco, com as camadas, como antes do lastro contínuo (o
+	 * degrau de antes sobra na beira: 2 px de camada a camada, 1 a 3 px da laje para as camadas). A conta é a da coluna da
+	 * rodovia (Povoados.posicao, como as colunas da Estrada), pela rodovia da própria zona (outraVia).
+	 */
+	public static boolean lajeNaRodovia(ObrasDoTrilho o, double s, Dono d) {
+		List<Zona> zonas = o.zonas();
+		int[][] laje = null;
+		for (int k = 0; k < zonas.size(); k++) {
+			Zona z = zonas.get(k);
+			// o só o lastro da cortada vai até CORTADA_SO_LASTRO além da zona; mais 2 de folga (a estação da coluna e a do passo)
+			if (z.tipo() != Tipo.CORTADA || z.deTrilho() || Math.abs(s - z.sTrilho()) > z.zona() + CORTADA_SO_LASTRO + 2) {
+				continue;
+			}
+			Trecho r = o.outraVia(k);
+			double alcance = r.via().borda + Estrada.TALUDE;
+			laje = laje == null ? GeometriaDoTrilho.colunasDaLaje(FormaDoDono.forma(d)) : laje;
+			for (int[] c : laje) {
+				double x = d.x() + c[0] + 0.5, zc = d.z() + c[1] + 0.5;
+				int[] j = Povoados.indicesPerto(r, x, zc, x, zc, alcance + 1 + Povoados.PASSO);
+				Posicao p = j == null ? null : Povoados.posicao(r, x, zc, j[0], j[1]);
+				if (p != null && Math.abs(p.lado()) < alcance) {
+					return true;
+				}
 			}
 		}
 		return false;

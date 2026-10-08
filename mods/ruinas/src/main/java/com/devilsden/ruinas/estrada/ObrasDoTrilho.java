@@ -252,6 +252,11 @@ public final class ObrasDoTrilho {
 		return this.zonas;
 	}
 
+	/** A outra via (a rodovia, ou o outro trilho) da zona k: a do cruzamento da passagem k do perfil (uma zona por passagem, na ordem). */
+	public Trecho outraVia(int k) {
+		return this.perfil.passagens().get(k).cruzamento().outro();
+	}
+
 	public List<Ponte> pontes() {
 		return this.pontes;
 	}
