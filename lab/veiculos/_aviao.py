@@ -25,10 +25,17 @@ tipo, só deslocado.
 *** O CASCO ***
 A fuselagem é feita de PLACAS GIRADAS (a volta de N = 30 placas de 2 px, cada uma um cubo girado nos três eixos do
 Blockbench: Rz·Ry·Rx em volta do meio dela), em anéis; o cone do nariz e o da cauda são anéis de raio e centro que mudam
-(o nariz que desce, a cauda que sobe). Para comparar (o pedido do plano), o tonel em DEGRAUS (o casco do vagão tanque) é o
-tipo aviao_jm_tonel_degraus. A face de fora da placa é a pintura; a de dentro, o interior; os lados e as pontas são "nada"
-(o jogo não monta: "texture": null). As janelas são furos (o alfa) nas duas faces da placa, com o vidro num plano entre elas,
-em dois grupos ("vidro_inteiro" e "vidro_trincado": o jogo mostra o da ficha).
+(o nariz que desce, a cauda que sobe). ⛑ 08/10/2026: o dono escolheu as placas ("Placas, mais lisas"); o tonel em degraus
+(o casco do vagão tanque, a comparação do plano, 2.2) saiu do código. A face de fora da placa é a pintura; a de dentro, o
+interior; os lados e as pontas são "nada" (o jogo não monta: "texture": null). As janelas são furos (o alfa) nas duas faces da
+placa, com o vidro num plano entre elas, em dois grupos ("vidro_inteiro" e "vidro_trincado": o jogo mostra o da ficha).
+
+*** O DESGASTE (a ferrugem; ⛑ 08/10/2026, o dono: "Mais fina e menos") ***
+O avião PARADO (D0 e D1: as camadas 1 a 3 da ferrugem, pouca, média e muita) é a pintura DESBOTADA e SUJA, com a ferrugem em
+PONTOS pequenos e ESCORRIDOS; a ferrugem pesada, em manchas, só no DESTROÇO (D2 e D3: uma quarta camada em tons de cinza e em
+meia resolução, que o jogo tinge), e a FULIGEM do QUEIMADO numa quinta, com a regra dela (o fogo sobe: a coroa, as plumas que
+saem das janelas e das portas, a borda rasgada; em um quarto da resolução). A regra e as funções (desgaste, RegraDoDesgaste,
+GRAUS, fuligem) estão na seção "o desgaste", abaixo; as famílias seguintes usam as mesmas.
 
 *** A EMENDA ***
 A ponta de cada seção que encosta na vizinha não tem tampa. A CINTA de emenda é um anel de placas POR DENTRO da casca, 4 px
@@ -38,8 +45,7 @@ seções (até 0,004 px: o arredondamento do meio de cada uma). A conta da profu
 padrão de 12 chunks) e 0,078 m (1,25 px) a 256 (o máximo do desenho). Com 1,5 px de fundo, a pele vence a cinta até ~280
 blocos: a cinta nunca pisca por cima da pele (⛑ 08/10/2026, a revisão do M4A2a: com 0,5 px de fundo, passava a poder piscar
 de ~160 blocos em diante, e sem a pintura 2, que ela não tem). Cada seção tem as duas pontas com a cinta como acessório
-("cinta_frente" e "cinta_tras"): a montagem liga uma só por junta (a do tonel virado também). O tonel em degraus (só a
-comparação) tem a cinta dele POR FORA, CINTA (2 px) para fora da parede.
+("cinta_frente" e "cinta_tras"): a montagem liga uma só por junta (a do tonel virado também).
 
 *** A TEXTURA ***
 - m.aviao: o .bbmodel com "texture": null nas faces "nada" e de área zero; o empacotador só dá lugar às faces que se
@@ -47,6 +53,9 @@ comparação) tem a cinta dele POR FORA, CINTA (2 px) para fora da parede.
 - m.detalhe_unico: um PNG de detalhes (o vidro vai nos grupos);
 - a PINTURA 2 EM VARIANTES: <tipo>_pintura2_<k>.png (as faixas do casco, os padrões da deriva, a nacele), escolhida pelos bits
   24 a 27 dos acessórios (TipoDeCarro.variantePintura2);
+- a FERRUGEM: <tipo>_ferrugem_<1..3>.png (o parado), <tipo>_ferrugem_4.png (o destroço: m.ferrugem_destroco, em tons de cinza,
+  com a metade da largura e da altura) e <tipo>_ferrugem_5.png (a fuligem do queimado: m.ferrugem_queimado, em tons de cinza,
+  com um quarto da largura e da altura);
 - toda medida de cubo é inteira em px (a caixa de UV do jogo usa o tamanho com a fração: o gerador arredonda).
 
 As convenções são as de lab/gera_carros.py: pixels (16 por bloco), Y para cima, a frente em -Z, a direita em +X. Sem palavra,
@@ -74,8 +83,7 @@ PASSO_ANGULO = 360.0 / N
 SOLEIRA = 54.4 - Y_EIXO     # o piso da cabine e a soleira das portas, do eixo (NoAeroporto.ALTURA_DA_PLATAFORMA)
 Y_JANELA = 10.0     # o meio das janelas, do eixo (1,1 m acima do piso)
 PASSO_JANELA = 8    # uma janela a cada 8 px (0,5 m)
-CINTA = 2           # o quanto a cinta do tonel em degraus (a comparação) fica para fora da parede (px)
-CINTA_FUNDO = 1.5   # o quanto a face de fora da cinta das placas fica abaixo da pele (px: a crítica, 13; a conta no começo)
+CINTA_FUNDO = 1.5  # o quanto a face de fora da cinta das placas fica abaixo da pele (px: a crítica, 13; a conta no começo)
 PONTA = 12          # a ponta de cada seção que vira a ruptura (px)
 # os comprimentos das seções do casco (px): o curto, o médio e o longo têm 1, 2 e 3 tonéis (31,7 / 37,6 / 43,4 m)
 L_NARIZ, L_TONEL, L_TONEL_ASA, L_CAUDA = 112, 94, 96, 205
@@ -326,6 +334,7 @@ class Arte:
 
     def __init__(self):
         self.janelas = []            # os z dos meios das janelas da cabine
+        self.y_janela = Y_JANELA     # a altura do meio das janelas, do eixo (cada família a sua)
         self.portas = []             # (z0, z1, y0, y1, lado)
         self.contornos = []          # só a linha (o porão, a saída sobre a asa): (z0, z1, y0, y1, lado)
         self.furos = []              # funções P -> furo (a cabine do nariz)
@@ -334,7 +343,7 @@ class Arte:
         self.fuligem = None          # função P -> fuligem (só a camada 3 da ferrugem)
 
     def furo(self, P):
-        f, mo = janela(P, self.janelas)
+        f, mo = janela(P, self.janelas, y=self.y_janela)
         for fn in self.furos:
             f |= fn(P)
         for fn in self.molduras:
@@ -344,12 +353,17 @@ class Arte:
 
 def pos_pintura(m):
     """Depois da pintura (gera_carros.gerar chama): os furos das janelas e das portas nas duas faces das placas, a moldura de
-    borracha, a linha das portas, o vidro só nas janelas, o recorte das peças planas, a fuligem e as VARIANTES da pintura 2;
-    por fim, a arte de cima copiada na face de baixo das peças da asa (o espelho por rolagem: a crítica, 11)."""
+    borracha, a linha das portas, o vidro só nas janelas, o recorte das peças planas, o DESGASTE (o tom, a ferrugem do parado, a
+    do destroço e a fuligem do queimado: a seção "o desgaste") e as VARIANTES da pintura 2; por fim, a arte de cima copiada na
+    face de baixo das peças da asa (o espelho por rolagem: a crítica, 11), a camada do destroço em meia resolução
+    (m.ferrugem_destroco) e a do queimado em um quarto (m.ferrugem_queimado)."""
     base, det, ferr = m.texturas
     d = det["inteiro"]
     arte = m.arte
     variantes = [np.zeros_like(base) for _ in arte.padroes]
+    destroco = np.zeros_like(base)
+    queimado = np.zeros_like(base)
+    preparar_desgaste(m)
     for c in m.cubos:
         if "uv_de" in c or c.get("classe") == "adesivo":
             continue
@@ -394,26 +408,34 @@ def pos_pintura(m):
             if corte.any():
                 for camada in [base, d] + list(ferr):
                     camada[sl][corte, 3] = 0
-            if mat == "casco":
-                tom_e_ferrugem(m, c, face, P, sl, base, ferr, arte)
+            desgaste(m, c, face, mat, P, Pu, sl, base, d, ferr, destroco, queimado)
             if c.get("pintavel") and mat in ("pintura", "casco"):
                 opaco = base[sl][..., 3] > 0
                 for k, fn in enumerate(arte.padroes):
                     alvo = fn(P) & opaco
                     variantes[k][sl][alvo] = base[sl][alvo]
-            if arte.fuligem is not None and c.get("pintavel"):
-                fu = arte.fuligem(P) & (base[sl][..., 3] > 0)
-                if fu.any():
-                    ruido = np.random.default_rng(zlib.crc32(f"fuligem/{m.nome}/{c['nome']}".encode())).random(fu.shape)
-                    alvo = fu & (ruido < 0.75)
-                    ferr[2][sl][alvo, :3] = np.array([38, 34, 32], np.uint8)
-                    ferr[2][sl][alvo, 3] = 255
+    # as marcas dos amassados (os adesivos: o vinco, a mossa, a tinta raspada): a ferrugem do parado em pontos (marcas_do_amassado) e
+    # o destroço e a fuligem por cima
+    for c in m.cubos:
+        if c.get("classe") != "adesivo" or "uv_de" in c:
+            continue
+        face = c["dano"]["adesivo"]
+        u0, v0, u1, v1 = gc.regioes(c)[face]
+        if u1 <= u0 or v1 <= v0:
+            continue
+        sl = (slice(v0, v1), slice(u0, u1))
+        P, _ = pontos_da_face(c, face)
+        P = P * m.escala
+        opaco = (base[sl][..., 3] > 0) | (d[sl][..., 3] > 0)
+        marcas_do_amassado(m, P, opaco, [f[sl] for f in ferr])
+        camada_do_destroco(m, c, face, P, opaco, destroco[sl], "estrutura")
+        camada_do_queimado(m, c, face, P, opaco, queimado[sl], "casco" if m.papel in PAPEIS_DA_BARRIGA else "pele")
     for c in m.cubos:
         if c.get("espelho_cb") and "uv_de" not in c:
             reg = gc.regioes(c)
             u0, v0, u1, v1 = reg["c"]
             b0, w0, b1, w1 = reg["b"]
-            for camada in [base, d] + list(ferr) + variantes:
+            for camada in [base, d, destroco, queimado] + list(ferr) + variantes:
                 camada[w0:w1, b0:b1] = camada[v0:v1, u0:u1]
         if c.get("copia") and "uv_de" not in c:
             # a pele de baixo da asa (a face de baixo) copia a de cima (a face de cima da pele de cima do mesmo par, no mesmo
@@ -425,10 +447,16 @@ def pos_pintura(m):
             reg_c = gc.regioes(c)["b"]
             if (reg_o[2] - reg_o[0], reg_o[3] - reg_o[1]) != (reg_c[2] - reg_c[0], reg_c[3] - reg_c[1]):
                 continue
-            for camada in [base, d] + list(ferr) + variantes:
+            for camada in [base, d, destroco, queimado] + list(ferr) + variantes:
                 camada[reg_c[1]:reg_c[3], reg_c[0]:reg_c[2]] = camada[reg_o[1]:reg_o[3], reg_o[0]:reg_o[2]]
     m.pintura2 = None
     m.pintura2_variantes = variantes
+    visivel = (base[..., 3] > 0) | (d[..., 3] > 0)
+    m.ferrugem_destroco = meia_resolucao(destroco, visivel)
+    # a fuligem onde 3/4 do bloco têm a fuligem: o bloco divide a pintura de duas faces vizinhas no PNG (as placas do casco têm 7 px
+    # de largura); com a metade, a fuligem de uma vazava até 2 px na outra (embaixo, de 3 a 7% das placas de baixo), e com o bloco
+    # inteiro a borda de cada placa abria uma fresta clara no meio da fuligem
+    m.ferrugem_queimado = reduzir(queimado, visivel, FULIGEM_FATOR, FULIGEM_FATOR ** 2 * 3 // 4)
 
 
 def ruido3d(P, escala, semente):
@@ -454,70 +482,570 @@ def ruido3d(P, escala, semente):
 
 
 NORMAL_DA_FACE = {"c": (0, 1, 0), "b": (0, -1, 0), "l": (1, 0, 0), "o": (-1, 0, 0), "n": (0, 0, -1), "s": (0, 0, 1)}
+
+
+# =========================================================================================== o desgaste (a ferrugem)
+#
+# ⛑ 08/10/2026 — O DESGASTE REFEITO. O dono viu as primeiras fotos do M4A2a (docs/design/fotos/m4a2a): a ferrugem saía em manchas
+# laranja grandes pela fuselagem e pelas asas, como a "pele de onça" que ele reprovou nos carros no M4a (a lição
+# docs/aprendizados/a-mancha-grande-vira-pele-de-onca.md). A escolha dele: "Mais fina e menos". Antes, o tom_e_ferrugem punha a
+# regra das manchas dos carros (o ruído alto: de 43 a 57% da pele na camada 3; a maior mancha ligada, até 7.662 px).
+#
+# A REGRA, para toda família (as partes b, c e d usam estas funções; docs/arquitetura/13-os-avioes.md, "O desgaste"):
+# - O PARADO (D0 e D1; as camadas 1, 2 e 3 da ferrugem: pouca, média e muita) é a pintura DESBOTADA e SUJA. O desbote fica na
+#   pintura (o tom: mais claro no que olha para cima; a cor já vem desbotada do Pinturas.tom). A sujeira e a ferrugem são PONTO,
+#   LINHA e ESCORRIDO, nos lugares de onde vêm: a sujeira na linha das emendas das chapas e a ferrugem nos rebites delas; a
+#   ferrugem na volta das janelas e das portas; o escorrido de sujeira debaixo das janelas e o de ferrugem abaixo de um ponto; o
+#   pó no que olha para cima; a barriga suja (na 2 e na 3) e a fuligem atrás do motor (na 3), como chance; o AÇO (o trem, o
+#   pilone) com mais pontos e o óleo; a ASA, o alumínio com o óxido (o giz claro, em pontos juntos) e a ferrugem na linha das
+#   dobradiças. O alumínio não cria mancha laranja: mesmo a "muita" é ponto e escorrido (o AvioesBaseTest mede a parte laranja e
+#   a maior mancha ligada).
+# - O DESTROÇO (D2 e D3): a camada 4 (o <tipo>_ferrugem_4.png), a corrosão pesada em manchas (a regra de antes), em tons de cinza
+#   (o L) e em MEIA RESOLUÇÃO (a metade da largura e da altura: o jogo lê a textura pelo u e o v de 0 a 1, e cada texel dela cobre
+#   2 x 2 da pintura; um quarto da memória). O jogo a tinge com a cor da ferrugem (CarroRenderer: TINTA_DO_DESTROCO, a ferrugem 4).
+#   O texel da meia resolução só é opaco onde os 4 da pintura (ou dos detalhes) são: nada aparece no furo da janela nem fora da
+#   planta.
+# - O QUEIMADO (a ferrugem 5; ⛑ 08/10/2026, a revisão do desgaste): a FULIGEM tem a regra dela, na camada 5 (o
+#   <tipo>_ferrugem_5.png, camada_do_queimado), por cima da pintura desbotada pelo calor (PinturasDeAviao.queimada), que é o tom que
+#   domina; o jogo a tinge com a TINTA_DO_QUEIMADO, sem laranja nenhum. Antes, o queimado era a máscara do destroço tingida de
+#   preto: as manchas iguais pela seção inteira, mais densas embaixo e com os escorridos que DESCEM das janelas, e saía uma
+#   camuflagem cinza (a lição a-mancha-grande-vira-pele-de-onca). O FOGO SOBE: a fuligem fica na coroa (o que olha para cima), nas
+#   PLUMAS que saem das janelas e das portas e sobem abrindo (todas da seção inclinadas pelo mesmo vento; uma abertura em quatro
+#   sem a pluma), na volta das aberturas, na borda rasgada da ruptura e nas cavernas à mostra, no escape e no pilone do motor, e
+#   na asa perto da raiz e no que olha para cima; mais nas seções perto do centro do fogo (o tonel da asa: PESO_DA_FULIGEM). Nada
+#   de "baixo" e nenhum escorrido para baixo. O L vai do quase claro na borda (a fuligem rala, perto da cor queimada) ao quase preto
+#   no meio. Em UM QUARTO da resolução (FULIGEM_FATOR: cada texel cobre 4 x 4 da pintura, 0,11 MB na família; em meia resolução,
+#   0,43 MB, a família passaria do teto de 12 MB do plano), opaco só onde os 16 são visíveis e 12 têm a fuligem (com a metade, a
+#   fuligem de uma face vazava na vizinha do PNG; com os 16, a borda de cada placa abria uma fresta clara).
+# Tudo pelo PONTO NO ESPAÇO (P, em px da seção): o ruído e o acaso de cada texel saem da posição (ruido3d, acaso3d), e a arte
+# corre sem emenda de uma placa para a outra e é a mesma na forma amassada e na normal. Proposta do agente: os números são os do
+# GRAUS; a palavra final é a foto no jogo.
+
+# as cores (RGB)
 FERRUGEM_CLARA = np.array([156, 84, 36], float)
 FERRUGEM_ESCURA = np.array([78, 40, 22], float)
+ENCARDIDO = np.array([88, 82, 74], float)     # a sujeira das emendas e dos escorridos (longe da SUJEIRA da barriga: o teste a separa)
+POEIRA = np.array([164, 160, 152], float)     # o pó (o desbote em pontos), no que olha para cima
+OXIDO = np.array([178, 178, 172], float)      # o óxido do alumínio (o giz: claro, pouco contraste com o alumínio)
+OLEO = np.array([46, 42, 38], float)          # o óleo e a graxa do trem
+FULIGEM = np.array([38, 34, 32], float)       # a fuligem atrás do motor (a camada 3)
+SUJEIRA = np.array([104, 98, 90], float)      # a barriga suja (a crítica, 18)
+# o desbote do sol na pintura: o tom a mais na face que olha para cima (era 0,05)
+SOL = 0.07
+# as tintas com que o jogo tinge as camadas em tons de cinza: a 4, a ferrugem pesada do destroço (a ferrugem 4), e a 5, a fuligem do
+# queimado (a ferrugem 5; era (62, 60, 58): a borda da fuligem saía num degrau escuro por cima da cor queimada); as mesmas do
+# PinturasDeAviao (o AvioesBaseTest lê estas duas linhas e confere com as do Java)
+TINTA_DO_DESTROCO = (156, 84, 36)
+TINTA_DO_QUEIMADO = (86, 82, 78)
+# o desbote do calor no queimado (o PinturasDeAviao.queimada: a cor puxada QUEIMA para o CALOR); a prévia usa
+CALOR = (92, 86, 78)
+QUEIMA = 0.75
+
+# O PARADO, por grau (pouca, média, muita): a chance por texel (as linhas e os pontos) ou por fonte (os escorridos). Cada camada tem as
+# marcas da de baixo (o mesmo acaso, a chance maior). Proposta do agente
+GRAUS = {
+    "emenda": (0.22, 0.40, 0.60),       # a sujeira na linha das emendas
+    "rebite": (0.02, 0.05, 0.10),       # a ferrugem nos rebites (os texels da emenda)
+    "moldura": (0.03, 0.08, 0.16),      # a ferrugem na volta das janelas e das portas
+    "pinta": (0.001, 0.003, 0.008),     # os pontos soltos de ferrugem na pele
+    "janela": (0.20, 0.45, 0.75),       # o escorrido de sujeira debaixo de cada janela (de cada lado)
+    "escorrido": (0.0, 0.40, 0.90),     # os escorridos de ferrugem do lado, por 16 px de seção
+    "poeira": (0.01, 0.02, 0.04),       # o pó, no que olha para cima
+    "oxido": (0.86, 0.77, 0.70),        # o LIMIAR do ruído de 3 px do óxido da asa (o giz em manchinhas pontilhadas: ~4, 9 e 16%)
+    "dobradica": (0.05, 0.10, 0.18),    # a ferrugem na linha das dobradiças (o flap, o aileron, os lemes)
+    "aco": (0.05, 0.10, 0.17),          # a ferrugem do aço (o trem, o pilone)
+    "oleo": (0.04, 0.08, 0.14),         # o óleo no trem
+}
+# a barriga suja (a crítica, 18): a densidade máxima dos pontos em cada camada (a 1 sem: sai nos aviões com a ferrugem 2 ou 3)
+BARRIGA_SUJA = (0.0, 0.22, 0.40)
+PAPEIS_DA_BARRIGA = ("nariz", "fuselagem", "cauda", "motor")
+# O QUEIMADO (a camada 5). Proposta do agente: a palavra final é a foto no jogo
+FULIGEM_FATOR = 4           # a redução da camada 5 (um quarto da largura e da altura da pintura)
+FULIGEM_LIMIAR = 0.30       # a densidade a partir da qual o ponto tem fuligem
+FULIGEM_SEM_PLUMA = 0.25    # a chance de uma abertura (a janela de um lado, uma porta) não soltar a pluma
+# o quanto a seção pega de fuligem: o centro do fogo fica no tonel da asa (o plano, 4.3), e as seções de longe pegam menos
+PESO_DA_FULIGEM = {"fuselagem": 1.0, "asa_int": 1.0, "motor": 1.0, "nariz": 0.75, "cauda": 0.75, "asa_ext": 0.6, "profundor": 0.5,
+                   "deriva": 0.5}
 
 
-def tom_e_ferrugem(m, c, face, P, sl, base, ferr, arte):
-    """O TOM e a FERRUGEM da chapa do casco pelo ponto no espaço (a mesma regra dos veículos, "da mesma forma que temos nos
-    veículos": as três camadas, a parte de baixo e o que pega sol primeiro, os escorridos, aqui debaixo das janelas).
-    A BARRIGA SUJA (a crítica, 18: o cinza escurecido na barriga vira uma chance por avião): o escuro da parte de baixo não fica
-    na pintura (a base, que todo avião desenha), e sim em pontos de sujeira nas camadas 2 e 3 da ferrugem (a ficha do avião
-    escolhe a camada: a 2 ou a 3 em 80% dos D0 e D1, PinturasDeAviao.ferrugem). ⛑ 08/10/2026, a revisão do M4A2a: o termo
-    estava no tom da base, e a barriga escura saía em 100% dos aviões."""
-    semente = zlib.crc32(m.nome.encode("utf-8")) & 0x7FFFFFFF
+class RegraDoDesgaste:
+    """A GEOMETRIA do desgaste de uma família (as chances são as do GRAUS, iguais para todas): o raio de fora do casco (a barriga), o
+    |x| a partir de onde é o lado da fuselagem (as janelas, os escorridos), as emendas (ao longo, no meio de uma placa a cada
+    'cada_placa' da volta; em volta, a cada 'passo_z' px do z da seção), a faixa de altura das fontes dos escorridos de ferrugem e o
+    limiar do destroço (o ruído acima dele vira mancha), o raio da nacele (a coroa do motor, na fuligem do queimado) e o alcance da
+    fuligem nas peças planas (px a partir da raiz: a fuselagem; a peça diz onde fica a raiz dela em m.s_da_raiz). A família põe a
+    dela em m.desgaste (depois do preparar); sem, a do jato_medio (REGRA). A altura das janelas é a da Arte (y_janela)."""
+
+    def __init__(self, raio=R, lado=12.0, cada_placa=5, passo_z=32, fontes_y=(-16.0, 18.0), limiar_do_destroco=0.56,
+                 raio_da_nacele=R_NACELE, alcance_da_fuligem=180.0):
+        self.raio = raio
+        self.lado = lado
+        self.cada_placa = cada_placa
+        self.passo_z = passo_z
+        self.fontes_y = fontes_y
+        self.limiar_do_destroco = limiar_do_destroco
+        self.raio_da_nacele = raio_da_nacele
+        self.alcance_da_fuligem = alcance_da_fuligem
+
+
+REGRA = RegraDoDesgaste()
+
+
+def regra_de(m):
+    return getattr(m, "desgaste", None) or REGRA
+
+
+def semente_de(m):
+    return zlib.crc32(m.nome.encode("utf-8")) & 0x7FFFFFFF
+
+
+def acaso3d(P, semente):
+    """O acaso de 0 a 1 de cada ponto (o pixel do espaço onde ele cai, misturado com a semente): o mesmo ponto dá o mesmo valor em
+    toda face, em todo pedaço da placa e na forma amassada (que pinta a arte de onde a peça estava)."""
+    i = np.floor(P + 1e-3).astype(np.int64)
+    v = (i[..., 0] * 73856093) ^ (i[..., 1] * 19349663) ^ (i[..., 2] * 83492791) ^ ((semente * 2654435761) & 0xFFFFFFFF)
+    v = (v ^ (v >> 13)) * 1274126177
+    v = v ^ (v >> 16)
+    v = (v ^ (v >> 7)) * 668265263
+    v = v ^ (v >> 15)
+    return (v & 0xFFFFFF) / float(0x1000000)
+
+
+def para_cima(c, face):
+    """O quanto a face olha para cima (0 a 1: o y da normal dela no espaço da seção, com o giro da arte)."""
     rot = (c.get("arte") or (None, None))[0]
-    n_mundo = matriz(rot) @ np.array(NORMAL_DA_FACE[face], float)
+    return max(0.0, float((matriz(rot) @ np.array(NORMAL_DA_FACE[face], float))[1]))
+
+
+def classe_do_desgaste(m, c, mat):
+    """Que desgaste a face leva: "casco" (a pele pintada da fuselagem e da nacele), "pele" (a das peças planas: as asas, o profundor,
+    a deriva, as carenagens, a ponta curva), "aco" (a perna, o eixo e o toco do trem; o pilone), "lona" (o escorregador: não
+    enferruja), "metal" (o alumínio à mostra fora do trem, as cavernas, o radar: só o destroço) ou None (o vidro, o pneu, o aro, o
+    interior, o escape)."""
+    if c.get("dentro"):
+        return None
+    if mat == "aluminio":
+        return "aco" if c.get("grupo", "").startswith("extra_trem") else "metal"
+    if mat == "radar":
+        return "metal"
+    if mat.startswith("cor:"):
+        return "lona"
+    if mat != "casco":
+        return None
+    if c["nome"].startswith("pilone"):
+        return "aco"
+    return "pele" if m.papel in ("asa_int", "asa_ext", "profundor", "deriva") else "casco"
+
+
+def preparar_desgaste(m):
+    """O que o desgaste da seção precisa antes das faces: as dobradiças (os segmentos, em px de verdade) e as fontes dos escorridos
+    de ferrugem (no lado da fuselagem e da nacele, ao longo do z da seção, na ordem do sorteio: o grau k usa as primeiras
+    round(comprimento / 16 · GRAUS["escorrido"][k]))."""
+    regra = regra_de(m)
+    m._dobradicas = [(np.asarray(c["dobradica"][0], float) * m.escala, np.asarray(c["dobradica"][1], float) * m.escala)
+                     for c in m.cubos if c.get("dobradica")]
+    zs = [v * m.escala for c in m.cubos if c.get("pintavel") for v in (c["de"][2], c["ate"][2])]
+    m._fontes = []
+    m._comprimento = 0.0
+    m._z_casco = (min(zs), max(zs)) if zs else None
+    if zs and m.papel in PAPEIS_DA_BARRIGA:
+        z0, z1 = min(zs), max(zs)
+        m._comprimento = z1 - z0
+        r = np.random.default_rng(zlib.crc32(f"escorrido_de_ferrugem/{m.nome}".encode("utf-8")))
+        for _ in range(int(round(m._comprimento / 16 * GRAUS["escorrido"][2]))):
+            m._fontes.append((float(r.uniform(z0 + 2, z1 - 2)), float(r.uniform(*regra.fontes_y)), float(r.uniform(3, 9)),
+                              -1 if r.random() < 0.5 else 1))
+
+
+def desgaste(m, c, face, mat, P, Pu, sl, base, det, ferr, destroco, queimado):
+    """O DESGASTE de uma face (o pos_pintura chama em toda face desenhada, depois dos furos): o TOM da pintura do casco (o desbote),
+    as marcas do PARADO nas camadas 1 a 3 da ferrugem (desgaste_do_parado), as do DESTROÇO na camada 4 (camada_do_destroco) e a
+    FULIGEM do QUEIMADO na camada 5 (camada_do_queimado), pela classe da face (classe_do_desgaste). P e Pu: os pontos da face (px
+    de verdade: a peça em meia escala já vem x2)."""
+    if mat == "casco":
+        tom_da_pintura(m, c, face, P, base[sl])
+    classe = classe_do_desgaste(m, c, mat)
+    if classe is None:
+        return
+    camadas = [f[sl] for f in ferr]
+    if classe == "lona":
+        # a lona do escorregador não enferruja (o gera_carros pinta a "cor:" com a ferrugem em manchas dos carros)
+        for f in camadas:
+            f[..., 3] = 0
+        return
+    opaco = (base[sl][..., 3] > 0) if mat == "casco" else (det[sl][..., 3] > 0)
+    if not opaco.any():
+        return
+    camada_do_destroco(m, c, face, P, opaco, destroco[sl], classe)
+    camada_do_queimado(m, c, face, P, opaco, queimado[sl], classe)
+    if classe != "metal":
+        desgaste_do_parado(m, c, face, P, Pu, opaco, camadas, classe)
+
+
+def tom_da_pintura(m, c, face, P, alvo):
+    """O TOM da chapa pintada (o cinza que o jogo tinge com a cor): o desbote em manchas largas, mais claro no que olha para cima
+    (o sol, SOL). A barriga não escurece aqui (a crítica, 18: a barriga suja é uma chance, nas camadas 2 e 3 da ferrugem)."""
     rng = np.random.default_rng(zlib.crc32(f"tom/{m.nome}/{c['nome']}/{face}".encode("utf-8")))
-    baixo = np.clip(-P[..., 1] / R, 0, 1)
-    sujeira = ruido3d(P, 3.0, semente + 7)
-    tom = (0.84 + 0.05 * (rng.random(P.shape[:2]) - 0.5) + 0.10 * (ruido3d(P, 11.0, semente + 1) - 0.5) + 0.05 * max(0.0, n_mundo[1]))
-    alvo = base[sl]
+    tom = 0.84 + 0.05 * (rng.random(P.shape[:2]) - 0.5) + 0.10 * (ruido3d(P, 11.0, semente_de(m) + 1) - 0.5) + SOL * para_cima(c, face)
     opaco = alvo[..., 3] > 0
     cinza = (np.clip(tom, 0, 1) * 255).astype(np.uint8)
     for k in range(3):
         alvo[..., k] = np.where(opaco, cinza, alvo[..., k])
-    p = 0.62 * ruido3d(P, 8.0, semente + 2) + 0.38 * ruido3d(P, 2.5, semente + 3) + 0.20 * baixo ** 2 + 0.06 * max(0.0, n_mundo[1])
-    escorrido = np.zeros(P.shape[:2], bool)
-    for zc in (arte.janelas if arte is not None else []):
-        r = np.random.default_rng(zlib.crc32(f"escorrido/{m.nome}/{zc:.1f}".encode("utf-8")))
-        dz = float(r.uniform(-1.5, 1.5))
-        comprimento = float(r.uniform(3, 14))
-        escorrido |= (np.abs(P[..., 2] - zc - dz) < 0.55) & (P[..., 1] < Y_JANELA - 3.0) & (P[..., 1] > Y_JANELA - 3.0 - comprimento) & (np.abs(P[..., 0]) > 12)
-    ruido = np.random.default_rng(zlib.crc32(f"ferrugem/{m.nome}/{c['nome']}/{face}".encode("utf-8")))
-    for k, limite in enumerate((0.80, 0.69, 0.57)):
-        marca_k = (p > limite) & opaco
-        if k >= 1:
-            marca_k |= escorrido & opaco & (ruido.random(P.shape[:2]) < 0.4 + 0.25 * k)
-        fundo = np.clip((p - limite) / 0.25, 0, 1)[..., None]
-        cor = FERRUGEM_CLARA * (1 - fundo) + FERRUGEM_ESCURA * fundo + (ruido.random(P.shape[:2] + (1,)) * 24 - 12)
-        camada = ferr[k][sl]
-        camada[..., :3][marca_k] = np.clip(cor, 0, 255).astype(np.uint8)[marca_k]
-        camada[..., 3][marca_k] = 255
-    for k in (1, 2):
-        menor = ferr[k - 1][sl][..., 3] > 0
-        ferr[k][sl][menor] = ferr[k - 1][sl][menor]
-    # a barriga suja: a densidade dos pontos cresce para baixo (o mesmo desenho do escuro de antes, 0 a 1) e com a camada; o
-    # mesmo sorteio nas duas (a sujeira da 2 continua na 3), só onde a camada não tem ferrugem. Só na fuselagem e na nacele (o
-    # "baixo" é o do eixo delas; nas peças planas, o y é o do meio da peça, e a deriva ficava com a metade de baixo escura)
-    if m.papel not in PAPEIS_DA_BARRIGA:
-        return
-    suja = np.clip(baixo ** 1.5 * (0.4 + sujeira) / 1.4, 0, 1)
-    rs = np.random.default_rng(zlib.crc32(f"barriga/{m.nome}/{c['nome']}/{face}".encode("utf-8")))
-    sorteio = rs.random(P.shape[:2])
-    variacao = rs.random(P.shape[:2] + (1,)) * 16 - 8
-    for k, quanto in ((1, BARRIGA_SUJA[0]), (2, BARRIGA_SUJA[1])):
-        camada = ferr[k][sl]
-        alvo = opaco & (sorteio < suja * quanto) & (camada[..., 3] == 0)
-        cor = np.clip(SUJEIRA + variacao, 0, 255).astype(np.uint8)
-        camada[..., :3][alvo] = cor[alvo]
+
+
+def pintar(camada, alvo, cor):
+    """Põe a cor (H x W x 3) nos texels 'alvo' da camada, opacos."""
+    if alvo.any():
+        camada[..., :3][alvo] = cor.astype(np.uint8)[alvo]
         camada[..., 3][alvo] = 255
 
 
-# a barriga suja (a crítica, 18): a densidade máxima dos pontos na camada 2 e na 3 da ferrugem, e a cor (proposta do agente)
-BARRIGA_SUJA = (0.22, 0.40)
-SUJEIRA = np.array([104, 98, 90], float)
-PAPEIS_DA_BARRIGA = ("nariz", "fuselagem", "cauda", "motor")
+def cor_da_ferrugem(a, b, de=0.15, faixa=0.5):
+    """A cor da ferrugem de cada texel: do laranja (FERRUGEM_CLARA) ao marrom (FERRUGEM_ESCURA) pelo acaso 'a', a variação pelo 'b'."""
+    f = (de + faixa * a)[..., None]
+    return np.clip(FERRUGEM_CLARA * (1 - f) + FERRUGEM_ESCURA * f + (b[..., None] - 0.5) * 20, 0, 255)
+
+
+def emendas(c, P, Pu, regra):
+    """As linhas das emendas das chapas (1 px): em volta, a cada 'passo_z' px do z da seção; ao longo, no meio das placas da volta
+    com o k múltiplo de 'cada_placa' (com 30 placas, a cada 60 graus: a coroa, a quilha e, de cada lado, a linha de cima e a de
+    baixo das janelas)."""
+    em = np.mod(np.floor(P[..., 2] + 1e-6), regra.passo_z) == 0
+    k = c.get("k")
+    if k is not None and c.get("n_anel") and k % regra.cada_placa == 0:
+        em |= np.abs(Pu[..., 0]) < 0.5
+    return em
+
+
+def volta_das_janelas_e_portas(P, arte, regra):
+    """A volta das janelas da cabine (1 px por fora da moldura) e das linhas das portas (1 px de cada lado): onde a ferrugem começa."""
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    volta = np.zeros(P.shape[:2], bool)
+    lateral = np.abs(x) > regra.lado
+    dy = np.abs(y - arte.y_janela)
+    for zc in arte.janelas:
+        dz = np.abs(z - zc)
+        volta |= lateral & (dz <= 4.0) & (dy <= 4.5) & ~((dz <= 3.0) & (dy <= 3.5))
+    for (z0, z1, y0, y1, lado) in arte.portas + arte.contornos:
+        _, larga = contorno(P, z0, z1, y0, y1, lado, grossura=1.6)
+        _, linha = contorno(P, z0, z1, y0, y1, lado)
+        volta |= larga & ~linha
+    return volta
+
+
+def escorridos_das_janelas(m, P, opaco, regra):
+    """Os escorridos de SUJEIRA debaixo das janelas: um por janela e por lado, de 3 a 12 px, numa coluna sorteada perto do meio dela;
+    o grau k tem os que o sorteio da janela deixa (GRAUS["janela"]). Devolve as máscaras das 3 camadas."""
+    arte = m.arte
+    masc = [np.zeros(P.shape[:2], bool) for _ in range(3)]
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    topo = arte.y_janela - 3.5
+    for zc in arte.janelas:
+        for lado in (-1, 1):
+            r = np.random.default_rng(zlib.crc32(f"janela/{m.nome}/{zc:.1f}/{lado}".encode("utf-8")))
+            dz, comp, v = float(r.uniform(-1.5, 1.5)), float(r.uniform(3, 12)), float(r.random())
+            if v >= GRAUS["janela"][2]:
+                continue
+            alvo = opaco & (np.abs(z - zc - dz) < 0.55) & (y < topo) & (y > topo - comp) & (x * lado > regra.lado)
+            for k in range(3):
+                if v < GRAUS["janela"][k]:
+                    masc[k] |= alvo
+    return masc
+
+
+def escorridos_de_ferrugem(m, P, opaco, regra):
+    """Os escorridos de FERRUGEM do lado (as fontes da seção: preparar_desgaste): a cabeça (o ponto, 1 a 2 px) e o fio que desce dela
+    (de 3 a 9 px). Devolve as máscaras das 3 camadas da cabeça e as do fio."""
+    cabeca = [np.zeros(P.shape[:2], bool) for _ in range(3)]
+    fio = [np.zeros(P.shape[:2], bool) for _ in range(3)]
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    quantas = [int(round(m._comprimento / 16 * GRAUS["escorrido"][k])) for k in range(3)]
+    for i, (zf, yf, comp, lado) in enumerate(m._fontes[:quantas[2]]):
+        coluna = opaco & (np.abs(z - zf) < 0.55) & (x * lado > regra.lado)
+        if not coluna.any():
+            continue
+        ca = coluna & (np.abs(y - yf) < 1.0)
+        fi = coluna & (y <= yf - 1.0) & (y > yf - 1.0 - comp)
+        for k in range(3):
+            if i < quantas[k]:
+                cabeca[k] |= ca
+                fio[k] |= fi
+    return cabeca, fio
+
+
+def perto_das_dobradicas(m, P, distancia=1.5):
+    """Os pontos a até 'distancia' px da linha de alguma dobradiça da peça (o flap, o aileron, os lemes), no plano da peça (a
+    espessura dela não conta: o eixo em que a dobradiça não anda, o y da asa ou o x da deriva)."""
+    perto = np.zeros(P.shape[:2], bool)
+    for h0, h1 in getattr(m, "_dobradicas", []):
+        d = h1 - h0
+        fora = 0 if abs(d[0]) < 1e-9 and abs(d[1]) > 1e-9 else 1
+        q = P.copy()
+        q[..., fora] = h0[fora]
+        t = np.clip(((q - h0) @ d) / max(1e-9, float(d @ d)), 0, 1)
+        perto |= np.linalg.norm(q - (h0 + t[..., None] * d), axis=-1) <= distancia
+    return perto
+
+
+def desgaste_do_parado(m, c, face, P, Pu, opaco, camadas, classe):
+    """As marcas do avião PARADO nas camadas 1, 2 e 3 da ferrugem (pouca, média e muita; cada uma com as da de baixo: o mesmo acaso,
+    a chance maior). Primeiro a sujeira (o pó, o óxido, as emendas, os escorridos das janelas, o óleo; a barriga suja onde a camada
+    está vazia), depois a ferrugem por cima (os rebites, a volta das janelas e das portas, os pontos, as dobradiças, o aço, os
+    escorridos de ferrugem) e, na 3, a fuligem atrás do motor."""
+    regra = regra_de(m)
+    arte = m.arte
+    s = semente_de(m)
+    up = para_cima(c, face)
+
+    def acaso(sal):
+        return acaso3d(P, s + sal)
+
+    def cores(cor, var, sal):
+        return np.clip(cor + (acaso(sal)[..., None] - 0.5) * 2 * var, 0, 255)
+
+    sujeira = []    # (as máscaras das 3 camadas, a cor), na ordem do desenho
+    ferrugem = []
+    if up > 0.3:
+        a = acaso(1)
+        sujeira.append(([opaco & (a < GRAUS["poeira"][k] * up) for k in range(3)], cores(POEIRA, 6, 2)))
+    if classe == "pele":
+        # o óxido em manchinhas de 2 a 8 px (o ruído de 3 px acima do limiar), pontilhadas (3/4 dos texels); na deriva pintada, menos
+        a = acaso(3)
+        r = ruido3d(P, 3.0, s + 4)
+        mais = 0.05 if m.papel == "deriva" else 0.0
+        sujeira.append(([opaco & (r > GRAUS["oxido"][k] + mais) & (a < 0.75) for k in range(3)], cores(OXIDO, 6, 5)))
+    em = np.zeros(P.shape[:2], bool)
+    if classe == "casco":
+        em = emendas(c, P, Pu, regra) & opaco
+        if em.any():
+            a = acaso(6)
+            forte = 0.6 + 0.8 * ruido3d(P, 9.0, s + 7)
+            sujeira.append(([em & (a < GRAUS["emenda"][k] * forte) for k in range(3)], cores(ENCARDIDO, 6, 8)))
+        sujeira.append((escorridos_das_janelas(m, P, opaco, regra), cores(ENCARDIDO * 0.92, 6, 9)))
+    if classe == "aco" and c.get("grupo", "").startswith("extra_trem"):
+        a = acaso(10)
+        sujeira.append(([opaco & (a < GRAUS["oleo"][k]) for k in range(3)], cores(OLEO, 6, 11)))
+    marrom = cor_da_ferrugem(acaso(21), acaso(22))
+    if classe == "casco":
+        a = acaso(23)
+        volta = volta_das_janelas_e_portas(P, arte, regra) & opaco
+        for chave, alvo in (("rebite", em), ("moldura", volta), ("pinta", opaco)):
+            if alvo.any():
+                ferrugem.append(([alvo & (a < GRAUS[chave][k]) for k in range(3)], marrom))
+        cabeca, fio = escorridos_de_ferrugem(m, P, opaco, regra)
+        ferrugem.append((fio, cor_da_ferrugem(acaso(24), acaso(25), de=0.0, faixa=0.25)))
+        ferrugem.append((cabeca, marrom))
+    elif classe == "pele":
+        a = acaso(23)
+        dob = perto_das_dobradicas(m, P) & opaco
+        if dob.any():
+            ferrugem.append(([dob & (a < GRAUS["dobradica"][k]) for k in range(3)], marrom))
+        ferrugem.append(([opaco & (a < GRAUS["pinta"][k] * 0.5) for k in range(3)], marrom))
+    elif classe == "aco":
+        a = acaso(26)
+        junto = 0.5 + ruido3d(P, 2.0, s + 27)
+        ferrugem.append(([opaco & (a < GRAUS["aco"][k] * junto) for k in range(3)], marrom))
+    barriga = classe == "casco" and m.papel in PAPEIS_DA_BARRIGA
+    if barriga:
+        baixo = np.clip(-P[..., 1] / regra.raio, 0, 1)
+        suja = np.clip(baixo ** 1.5 * (0.4 + ruido3d(P, 3.0, s + 31)) / 1.4, 0, 1)
+        a_barriga = acaso(32)
+        cor_barriga = cores(SUJEIRA, 8, 33)
+    for k in range(3):
+        alvo = camadas[k]
+        for mascaras, cor in sujeira:
+            pintar(alvo, mascaras[k], cor)
+        if barriga and BARRIGA_SUJA[k] > 0:
+            # a barriga suja: a densidade cresce para baixo e com a camada; só onde a camada está vazia. Só na fuselagem e na nacele (o
+            # "baixo" é o do eixo delas; nas peças planas, a deriva ficava com a metade de baixo suja)
+            pintar(alvo, opaco & (a_barriga < suja * BARRIGA_SUJA[k]) & (alvo[..., 3] == 0), cor_barriga)
+        for mascaras, cor in ferrugem:
+            pintar(alvo, mascaras[k], cor)
+    if arte.fuligem is not None and c.get("pintavel"):
+        # a fuligem atrás do motor (só a camada 3: a chance é a da ferrugem 3; a crítica, 18)
+        pintar(camadas[2], arte.fuligem(P) & opaco & (acaso(41) < 0.75), cores(FULIGEM, 4, 42))
+
+
+# a ferrugem nas marcas dos amassados do avião parado (o vinco, a mossa, a tinta raspada), por grau: a parte dos texels da marca. O
+# amassados.marcar_dano dos carros põe 15, 40 e 70% (o vinco virava uma linha laranja); no avião, pontos (o desgaste refeito)
+FERRUGEM_NA_MARCA = (0.05, 0.12, 0.25)
+
+
+def marcas_do_amassado(m, P, opaco, camadas):
+    """A ferrugem do parado nas marcas de um adesivo do amassado (as 3 camadas da região dele): a do amassados.marcar_dano sai, e
+    ficam pontos (FERRUGEM_NA_MARCA), pelo mesmo acaso nas três."""
+    s = semente_de(m)
+    a = acaso3d(P, s + 71)
+    cor = cor_da_ferrugem(acaso3d(P, s + 72), acaso3d(P, s + 73))
+    for k in range(3):
+        camadas[k][..., 3] = 0
+        pintar(camadas[k], opaco & (a < FERRUGEM_NA_MARCA[k]), cor)
+
+
+def camada_do_destroco(m, c, face, P, opaco, alvo, classe):
+    """As marcas do DESTROÇO (a camada 4, ainda na resolução da pintura; o meia_resolucao reduz no fim): a corrosão pesada em manchas
+    (a regra de antes do 08/10/2026: o ruído 3D, mais embaixo e no que olha para cima, com os escorridos debaixo das janelas), em
+    tons de cinza (o L, de 0,3 a 1: o jogo tinge com a ferrugem ou com a fuligem). O aço, o metal à mostra e as marcas dos
+    amassados com o limiar mais baixo (comem mais)."""
+    regra = regra_de(m)
+    s = semente_de(m)
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    baixo = np.clip(-y / regra.raio, 0, 1) if classe == "casco" else 0.0
+    p = 0.62 * ruido3d(P, 8.0, s + 2) + 0.38 * ruido3d(P, 2.5, s + 3) + 0.20 * baixo ** 2 + 0.06 * para_cima(c, face)
+    limiar = regra.limiar_do_destroco - (0.10 if classe in ("aco", "metal", "estrutura") else 0.0)
+    marca = (p > limiar) & opaco
+    if classe == "casco" and m.arte is not None and m.arte.janelas:
+        escorrido = np.zeros(P.shape[:2], bool)
+        y_j = m.arte.y_janela
+        for zc in m.arte.janelas:
+            r = np.random.default_rng(zlib.crc32(f"escorrido/{m.nome}/{zc:.1f}".encode("utf-8")))
+            dz = float(r.uniform(-1.5, 1.5))
+            comprimento = float(r.uniform(3, 14))
+            escorrido |= (np.abs(z - zc - dz) < 0.55) & (y < y_j - 3.0) & (y > y_j - 3.0 - comprimento) & (np.abs(x) > regra.lado)
+        marca |= escorrido & opaco & (acaso3d(P, s + 61) < 0.65)
+    if not marca.any():
+        return
+    fundo = np.clip((p - limiar) / 0.25, 0, 1)
+    v = np.round(np.clip(1.0 - 0.55 * fundo + (acaso3d(P, s + 62) - 0.5) * 0.14, 0.3, 1.0) * 255).astype(np.uint8)
+    for i in range(3):
+        alvo[..., i][marca] = v[marca]
+    alvo[..., 3][marca] = 255
+
+
+def meia_resolucao(camada, visivel):
+    """A camada do destroço em MEIA RESOLUÇÃO (a metade da largura e da altura): o texel cobre 2 x 2 da pintura e só fica opaco onde
+    os 4 são visíveis ('visivel': a pintura ou os detalhes; nada no furo da janela, nada fora da planta da asa) e 2 ou mais têm a
+    marca; o L é a média dos marcados, nos três canais (o cinza que o jogo tinge). O reduzir de fator 2."""
+    return reduzir(camada, visivel, 2, 2)
+
+
+def reduzir(camada, visivel, fator, minimo):
+    """A camada em tons de cinza REDUZIDA ('fator' vezes na largura e na altura): o texel cobre fator x fator da pintura e só fica
+    opaco onde todos são visíveis ('visivel': a pintura ou os detalhes; nada no furo da janela, nada fora da planta da asa) e
+    'minimo' ou mais têm a marca; o L é a média dos marcados, nos três canais (o cinza que o jogo tinge). A meia_resolucao é a de
+    fator 2 (o destroço); a fuligem do queimado usa FULIGEM_FATOR."""
+    H, W = camada.shape[:2]
+    h, w = H // fator, W // fator
+    vis = visivel[:fator * h, :fator * w].reshape(h, fator, w, fator).all(axis=(1, 3))
+    marca = (camada[:fator * h, :fator * w, 3] > 0).reshape(h, fator, w, fator)
+    n = marca.sum(axis=(1, 3))
+    soma = (camada[:fator * h, :fator * w, 0].astype(float).reshape(h, fator, w, fator) * marca).sum(axis=(1, 3))
+    ok = vis & (n >= minimo)
+    val = np.clip(np.round(soma / np.maximum(n, 1)), 0, 255).astype(np.uint8)
+    out = np.zeros((h, w, 4), np.uint8)
+    for i in range(3):
+        out[..., i] = np.where(ok, val, 0)
+    out[..., 3] = np.where(ok, 255, 0)
+    return out
+
+
+def plumas(m, P, regra):
+    """As PLUMAS de fumaça do queimado (0 a 1): uma por abertura (cada janela de cada lado, cada porta, cada contorno: a saída sobre
+    a asa, a porta do porão), que SOBE da borda de cima dela e abre (0,45 px para cada lado a cada px de subida), mais forte perto
+    da abertura; a altura (de 10 a 26 px) e a força (de 0,55 a 1) sorteadas por abertura, e FULIGEM_SEM_PLUMA delas sem a pluma
+    (nada com cara de padrão). Todas as plumas da seção inclinam igual (o vento: até 0,3 px para o lado a cada px de subida)."""
+    arte = m.arte
+    d = np.zeros(P.shape[:2])
+    if arte is None:
+        return d
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    vento = float(np.random.default_rng(zlib.crc32(f"vento/{m.nome}".encode("utf-8"))).uniform(-0.3, 0.3))
+    aberturas = [(zc - 2.0, zc + 2.0, arte.y_janela + 3.5, lado) for zc in arte.janelas for lado in (-1, 1)]
+    aberturas += [(z0, z1, y1, lado) for (z0, z1, y0, y1, lado) in arte.portas + arte.contornos]
+    for (za, zb, topo, lado) in aberturas:
+        r = np.random.default_rng(zlib.crc32(f"pluma/{m.nome}/{za:.1f}/{topo:.1f}/{lado}".encode("utf-8")))
+        sem, altura, forca = float(r.random()), float(r.uniform(10, 26)), float(r.uniform(0.55, 1.0))
+        if sem < FULIGEM_SEM_PLUMA:
+            continue
+        t = y - topo
+        perto = (x * lado > 0) & (t > -1.0) & (t < altura)
+        if not perto.any():
+            continue
+        subida = np.maximum(t, 0.0)
+        meio = (za + zb) / 2 + vento * subida
+        meia = (zb - za) / 2 + 1.0 + 0.45 * subida
+        lado_a_lado = np.clip(1 - np.abs(z - meio) / meia, 0, 1) ** 0.7
+        d = np.maximum(d, np.where(perto, forca * lado_a_lado * np.clip(1 - subida / altura, 0, 1) ** 0.8, 0.0))
+    return d
+
+
+def fuligem(m, c, face, P, classe):
+    """A DENSIDADE da fuligem do queimado (0 a 1) em cada ponto da face (o fogo sobe; proposta do agente), sem o grão (o L sai
+    dela, liso; o grão entra só na borda, em camada_do_queimado):
+    - no casco da fuselagem, do nariz e da cauda: a coroa (o alto da seção, o quadrado da altura, em manchas largas do ruído de
+      20 px), as plumas das aberturas (plumas), a volta das janelas e das portas e a borda rasgada da ruptura (as placas com o
+      rasgo, mais perto da ponta da seção);
+    - no motor: a coroa da nacele, o escape (de trás para a frente) e o lugar da fuligem do parado (Arte.fuligem);
+    - nas peças planas (as asas, o profundor, a deriva): perto da raiz (o fogo vem da fuselagem: a distância de verdade da raiz
+      do avião, m.s_da_raiz mais o caminho na peça, contra o RegraDoDesgaste.alcance_da_fuligem; a asa de fora começa onde a de
+      dentro acaba, sem um degrau na junta) e no que olha para cima (a deriva, de pé, sem esse termo);
+    - o aço (o trem, o pilone) e as cavernas à mostra: muita;
+    tudo vezes o PESO_DA_FULIGEM da seção. Nenhum termo de "baixo", nenhum escorrido para baixo."""
+    regra = regra_de(m)
+    s = semente_de(m)
+    x, y, z = P[..., 0], P[..., 1], P[..., 2]
+    dano = c.get("dano") or {}
+    if m.papel in PAPEIS_DA_BARRIGA:
+        raio = regra.raio_da_nacele if m.papel == "motor" else regra.raio
+        alto = np.clip((y / raio + 0.15) / 1.15, 0, 1)
+        d = alto ** 2 * (0.45 + 0.7 * ruido3d(P, 20.0, s + 81))
+        if m.papel == "motor":
+            escape = np.clip((z - 4.0) / 28.0, 0, 1) * (0.5 + 0.5 * ruido3d(P, 12.0, s + 82))
+            d = np.maximum(d, 0.8 * escape)
+            if m.arte is not None and m.arte.fuligem is not None:
+                d = np.maximum(d, 0.9 * m.arte.fuligem(P))
+        elif classe == "casco" and m.arte is not None:
+            d = np.maximum(d, plumas(m, P, regra))
+            d = np.maximum(d, 0.55 * volta_das_janelas_e_portas(P, m.arte, regra))
+        if dano.get("rasgo") and getattr(m, "_z_casco", None):
+            z0, z1 = m._z_casco
+            ponta = np.minimum(np.abs(z - z0), np.abs(z1 - z))
+            d = np.maximum(d, 0.9 * np.exp(-ponta / 6.0))
+    else:
+        # o caminho (px) da raiz da peça até o ponto: na asa e no profundor, ao longo da envergadura (a raiz em +x: painel_local); na
+        # deriva, para cima
+        cima = 1.0
+        if m.papel == "deriva" and getattr(m, "planta_deriva", None):
+            y0, y1 = m.planta_deriva[:2]
+            caminho = y + (y1 - y0) / 2
+        elif getattr(m, "planta", None):
+            caminho = m.planta[0][0] - x
+            cima = 0.35 + 0.65 * para_cima(c, face)
+        else:
+            caminho = np.zeros(P.shape[:2])
+        perto = np.clip(1 - (getattr(m, "s_da_raiz", S_RAIZ) - S_RAIZ + caminho) / regra.alcance_da_fuligem, 0, 1)
+        d = perto ** 2 * cima * (0.6 + 0.6 * ruido3d(P, 24.0, s + 83))
+    if classe == "aco":
+        d = np.maximum(d, 0.45 + 0.4 * ruido3d(P, 8.0, s + 84))
+    if dano.get("caverna"):
+        d = np.maximum(d, 0.55 + 0.45 * ruido3d(P, 8.0, s + 85))
+    return d * PESO_DA_FULIGEM.get(m.papel, 0.6)
+
+
+def camada_do_queimado(m, c, face, P, opaco, alvo, classe):
+    """A FULIGEM do QUEIMADO (a camada 5, ainda na resolução da pintura; o reduzir leva a um quarto no fim): onde a densidade
+    (fuligem) com o grão (o ruído de 5 px: a borda irregular; sem o acaso do texel, que o bloco de 4 x 4 apaga e que abria frestas
+    nele) passa do FULIGEM_LIMIAR, em tons de cinza pela densidade lisa (o L de 0,92, a fuligem rala da borda, perto da cor
+    queimada, a 0,34, a grossa do meio: o jogo tinge com a TINTA_DO_QUEIMADO; os blocos vizinhos ficam com tons vizinhos, sem o
+    mosaico). A lona (o escorregador) não entra."""
+    if classe not in ("casco", "pele", "aco", "metal"):
+        return
+    s = semente_de(m)
+    d = fuligem(m, c, face, P, classe)
+    grao = 0.8 + 0.4 * ruido3d(P, 5.0, s + 86)
+    marca = (d * grao > FULIGEM_LIMIAR) & opaco
+    if not marca.any():
+        return
+    grosso = np.clip((d - FULIGEM_LIMIAR) / 0.45, 0, 1)
+    v = np.round(np.clip(0.92 - 0.58 * grosso, 0.3, 0.95) * 255).astype(np.uint8)
+    for i in range(3):
+        alvo[..., i][marca] = v[marca]
+    alvo[..., 3][marca] = 255
+
+
+def queimada(cor):
+    """A cor desbotada pelo calor do queimado (a mesma conta do PinturasDeAviao.queimada: puxada QUEIMA para o CALOR); a prévia usa."""
+    return tuple(int(math.floor(cor[i] + (CALOR[i] - cor[i]) * QUEIMA + 0.5)) for i in range(3))
 
 
 def meia_escala(m):
@@ -933,97 +1461,6 @@ def tonel(nome, variante="a"):
     return m
 
 
-def tonel_degraus(nome):
-    """O TONEL EM DEGRAUS (para comparar com o de placas giradas: o pedido do plano, 2.2): o casco do vagão tanque, em camadas
-    de pé e degraus deitados, com as mesmas janelas, o piso e as cintas. Sai quando o dono escolher a técnica."""
-    m = gc.Modelo(nome, lado=512)
-    preparar(m, "fuselagem")
-    z0, z1 = -L_TONEL / 2, L_TONEL / 2
-    a = m.arte
-    centros = [-40 + 8 * i for i in range(11)]
-    a.janelas = [z for i, z in enumerate(centros) if i not in (1, 7)]
-    a.padroes = padroes_do_casco()
-    # as camadas: (y de baixo, y de cima, meia largura) — o meio de cada uma no círculo de raio R
-    bordas = [-31.5, -29.5, -25.5, -19.5, -12.5, 12.5, 19.5, 25.5, 29.5, 31.5]
-    camadas = []
-    for i in range(len(bordas) - 1):
-        ya, yb = bordas[i], bordas[i + 1]
-        meio = (ya + yb) / 2
-        meia = R if abs(meio) < 1 else math.floor(math.sqrt(max(0.0, R ** 2 - meio ** 2))) + 0.5
-        camadas.append((ya, yb, meia))
-    cortes = faixas_de_z(L_TONEL, [PONTA, L_TONEL - PONTA])
-    pecas = []
-    for i, (ya, yb, meia) in enumerate(camadas):
-        for lado, s in (("e", -1), ("d", 1)):
-            for j, (za, zb) in enumerate(cortes):
-                zona = "frente" if zb <= PONTA else "traseira" if za >= L_TONEL - PONTA else ("lado_e" if s < 0 else "lado_d")
-                c = peca(m, f"lado{i}{lado}_{j}", (s * (meia - T / 2), (ya + yb) / 2, (z0 + z1) / 2), (T, yb - ya, L_TONEL), None,
-                         {"l" if s > 0 else "o": "casco", "o" if s > 0 else "l": "interior_aviao"}, zona=zona,
-                         z_local=(-L_TONEL / 2 + za, -L_TONEL / 2 + zb), casco=True, pintavel=True, face_pintavel="l" if s > 0 else "o")
-                pecas.append(c)
-    for i in range(len(camadas) - 1):
-        _, y, m0 = camadas[i]
-        m1 = camadas[i + 1][2]
-        if m0 == m1:
-            continue
-        lo, hi = sorted((m0, m1))
-        cima = m1 < m0
-        for lado, s in (("e", -1), ("d", 1)):
-            xa, xb = sorted((s * lo, s * hi))
-            for j, (za, zb) in enumerate(cortes):
-                zona = "frente" if zb <= PONTA else "traseira" if za >= L_TONEL - PONTA else ("teto" if y > 0 else None)
-                c = peca(m, f"degrau{i}{lado}_{j}", ((xa + xb) / 2, y, (z0 + z1) / 2), (xb - xa, T, L_TONEL), None,
-                         {"c" if cima else "b": "casco", "b" if cima else "c": "interior_aviao"}, zona=zona,
-                         z_local=(-L_TONEL / 2 + za, -L_TONEL / 2 + zb), casco=True, pintavel=True, face_pintavel="c" if cima else "b")
-                pecas.append(c)
-    for (ya, yb, meia), nome_t, cima in ((camadas[-1], "topo", True), (camadas[0], "fundo", False)):
-        y = yb - T / 2 if cima else ya + T / 2
-        for j, (za, zb) in enumerate(cortes):
-            zona = "frente" if zb <= PONTA else "traseira" if za >= L_TONEL - PONTA else ("teto" if cima else None)
-            c = peca(m, f"{nome_t}_{j}", (0, y, (z0 + z1) / 2), (2 * meia, T, L_TONEL), None,
-                     {"c" if cima else "b": "casco", "b" if cima else "c": "interior_aviao"}, zona=zona,
-                     z_local=(-L_TONEL / 2 + za, -L_TONEL / 2 + zb), casco=True, pintavel=True, face_pintavel="c" if cima else "b")
-            pecas.append(c)
-    vidros_degraus(m, [c for c in pecas if c["nome"].startswith("lado")])
-    piso(m, z0, z1)
-    poltronas(m, z0, z1)
-    for z, lado in ((z0, "frente"), (z1, "tras")):
-        g = f"extra_cinta_{lado}"
-        m.grupo(g, (0, 0, 0))
-        for i, (ya, yb, meia) in enumerate(camadas):
-            for s in (-1, 1):
-                peca(m, f"cinta_{lado}{i}{'ed'[s > 0]}", (s * (meia + CINTA / 2), (ya + yb) / 2, z), (CINTA, yb - ya, 4), None,
-                     {"l" if s > 0 else "o": "casco", "n": "casco", "s": "casco"}, g)
-    grupos_do_carro(m)
-    m.caixas = caixas_do_cilindro(z0, z1) + [nucleo()]
-    return m
-
-
-def vidros_degraus(m, pecas):
-    """O vidro do tonel em degraus: um plano no meio da parede de pé, onde ela tem janela."""
-    for g in ("vidro_inteiro", "vidro_trincado"):
-        if g not in m.grupos:
-            m.grupo(g, (0, 0, 0))
-    for c in pecas:
-        face = "l" if c["de"][0] > 0 else "o"
-        P, _ = pontos_da_face(c, face)
-        furo, _ = m.arte.furo(P)
-        if not furo.any():
-            continue
-        for g, mat in (("vidro_inteiro", "vidro"), ("vidro_trincado", "vidro_trincado")):
-            v = copy.deepcopy(c)
-            v["nome"] = f"{c['nome']}_{g}"
-            meio = (c["de"][0] + c["ate"][0]) / 2
-            v["de"][0] = v["ate"][0] = round(meio, 4)
-            v["faces"] = {f: "nada" for f in "nslocb"}
-            v["faces"][face] = mat
-            v["grupo"] = g
-            for k in ("casco", "fonte", "uv_chave"):
-                v.pop(k, None)
-            v["vidro_de"] = True
-            m.cubos.append(v)
-
-
 def tonel_asa(nome):
     """O TONEL DA ASA (6,0 m): o tonel reto com a carenagem da barriga (a raiz da asa entra nela), as duas saídas de emergência
     sobre a asa de cada lado (a linha), o trem principal (os acessórios "trem_e" e "trem_d": a perna e as duas rodas de cada
@@ -1363,6 +1800,7 @@ def asa_int(nome):
     m = gc.Modelo(nome, lado=512)
     preparar(m, "asa_int")
     p, s_meio, z_meio = painel_local("int")
+    m.s_da_raiz = S_RAIZ
     painel_de_asa(m, "asa", p, "lado_d", "lado_e", superficie=(p.xr - 22, p.xp + 6, 0.27), corte_raiz=p.xr - 20, corte_ponta=p.xp + 12)
     carenagens(m, "asa", p, [p.xr - 40, p.xr - 72], "int")
     grupos_do_carro(m)
@@ -1378,6 +1816,7 @@ def asa_ext(nome):
     m = gc.Modelo(nome, lado=512)
     preparar(m, "asa_ext")
     p, s_meio, z_meio = painel_local("ext")
+    m.s_da_raiz = S_QUEBRA
     painel_de_asa(m, "asa", p, "lado_d", "lado_e", superficie=(p.xr - 4, p.xp + 30, 0.28), corte_raiz=p.xr - 12, corte_ponta=p.xp + 28)
     carenagens(m, "asa", p, [p.xr - 22], "ext")
     ponta_curva(m, p)
@@ -1449,6 +1888,7 @@ def profundor(nome):
     m = gc.Modelo(nome, lado=512)
     preparar(m, "profundor")
     s0, s1, le0, le1, te0, te1 = planta_do_profundor()
+    m.s_da_raiz = s0
     s_meio = (s0 + s1) / 2
     zmin, zmax = math.floor(min(le0, le1)), math.ceil(max(te0, te1))
     z_meio = (zmin + zmax) / 2
@@ -1762,7 +2202,7 @@ def forma_propria(pecas, zona, forma, m, meio):
             if c.get("vidro_de"):
                 c["_tirar"] = True
                 continue
-            if c.get("casco") or c["nome"].startswith(("placa", "reto", "cone", "lado", "degrau", "topo", "fundo")):
+            if c.get("casco") or c["nome"].startswith(("placa", "reto", "cone")):
                 ref = ref or c
                 r = _rng(m, zona, forma, c.get("base_nome", c["nome"]))
                 corte = float(r.integers(0, 11))

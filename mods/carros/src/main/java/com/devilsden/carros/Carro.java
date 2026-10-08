@@ -17,7 +17,7 @@ package com.devilsden.carros;
  * @param apoio onde o veículo se apoia (o chão, ou, na diagonal, o barranco, a areia, o poste...)
  * @param cor a cor da pintura (RGB), desbotada
  * @param cor2 a segunda cor (RGB; o teto do ônibus, o baú do caminhão), ou -1 (o veículo de uma cor só)
- * @param ferrugem de 0 (nada) a 3 (muita)
+ * @param ferrugem de 0 (nada) a 3 (muita); nas seções de avião, também 4 (o destroço) e 5 (o queimado: PinturasDeAviao)
  * @param vidro 0 inteiro, 1 trincado, 2 sem vidro
  * @param rodas 0 com os pneus, 1 só os aros (o carro desce 1,5 pixel), 2 sem as rodas (a lataria no chão)
  * @param portaAberta -1 nenhuma, 0 a da esquerda, 1 a da direita, 2 o porta-malas

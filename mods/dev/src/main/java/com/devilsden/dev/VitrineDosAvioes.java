@@ -50,19 +50,21 @@ import net.minecraft.world.level.block.state.BlockState;
  *                                   30 blocos de altura) e põe as 8 cenas da família (jato_medio), todos com o nariz para o norte
  * /dd aviao ir N VISTA DIST ALT     a câmera na cena N da última vitrine, a DIST blocos do meio dela e ALT blocos acima do pátio
  * </pre>
- * As cenas: 0 o curto inteiro (D0) sem a ponta curva; 1 o médio inteiro com a ponta curva, com o caminhão da escada na porta 1E (a
- * lança pelo NoAeroporto.lancaPara da soleira; a porta aberta); 2 o mesmo médio com o casco EM DEGRAUS (a comparação do casco de
- * placas giradas da cena 1: o plano, 2.2; a mesma pintura e os mesmos tonéis); 3 o longo inteiro com a ponta curva; 4 o médio de
- * NARIZ NO CHÃO (o trem do nariz quebrado: a pose pelos 3 apoios no radome e nas rodas principais, PoseNosApoios); 5 o médio PARTIDO
- * EM 2 (atrás da asa: a frente deitada na nacele esquerda, com a perna esquerda quebrada, e a traseira de barriga, girada e afastada;
- * a ruptura nas duas pontas e sem a cinta na quebra); 6 o médio DESTROÇADO (cada seção solta, espalhada sem se cruzar, apoiada no
- * ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem); 7 o médio QUEIMADO (a fuligem por cima da pintura, a ferrugem 3,
- * sem o vidro, a coroa queimada, de barriga nas naceles e na barriga de trás, sem o trem do nariz). As poses de 4, 5 e 7 são as
- * dos 3 apoios com as GUARDAS (os cantos das caixas de todas as seções) e o centro de massa: nada do desenho entra no chão (o
- * VitrineDosAvioesTest confere o desenho dos .bbmodel).
+ * As cenas: 0 o curto inteiro (D0) sem a ponta curva, a ferrugem POUCA; 1 o médio inteiro com a ponta curva, a ferrugem MÉDIA, com o
+ * caminhão da escada na porta 1E (a lança pelo NoAeroporto.lancaPara da soleira; a porta aberta); 2 o mesmo médio (a mesma pintura e
+ * os mesmos tonéis) com a ferrugem MUITA (a comparação dos graus do parado com a cena 1: "ir 1 par"; ⛑ 08/10/2026, o desgaste refeito:
+ * era o casco em degraus, que saiu quando o dono escolheu as placas); 3 o longo inteiro com a ponta curva (a ferrugem do sorteio); 4 o
+ * médio de NARIZ NO CHÃO (o trem do nariz quebrado: a pose pelos 3 apoios no radome e nas rodas principais, PoseNosApoios); 5 o médio
+ * PARTIDO EM 2 (atrás da asa: a frente deitada na nacele esquerda, com a perna esquerda quebrada, e a traseira de barriga, girada e
+ * afastada; a ruptura nas duas pontas e sem a cinta na quebra; a ferrugem do DESTROÇO); 6 o médio DESTROÇADO (cada seção solta,
+ * espalhada sem se cruzar, apoiada no ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem; o DESTROÇO); 7 o médio
+ * QUEIMADO (a pintura desbotada pelo calor, PinturasDeAviao.queimada, com a fuligem por cima, a ferrugem QUEIMADO; sem o vidro, a coroa
+ * queimada, de barriga nas naceles e na barriga de trás, sem o trem do nariz). As poses de 4, 5 e 7 são as dos 3 apoios com as GUARDAS
+ * (os cantos das caixas de todas as seções) e o centro de massa: nada do desenho entra no chão (o VitrineDosAvioesTest confere o
+ * desenho dos .bbmodel).
  * VISTA: lado (o lado esquerdo do avião, a oeste), outro_lado, frente (do nariz), tras, diagonal (3/4 da frente, do lado esquerdo),
  * diagonal_tras, cima (ALT de altura), porta (a porta 1E, de 3/4 da frente) e par (o meio entre a cena N e a N+1, de 3/4 da frente: a
- * comparação do casco é "ir 1 par"). Cada seção vai no mundo pelo Estacionar.colocar com o grupo (o meio do avião, a ordem e as
+ * ferrugem média e a muita lado a lado é "ir 1 par"). Cada seção vai no mundo pelo Estacionar.colocar com o grupo (o meio do avião, a ordem e as
  * células que são dela: Montagem.donos), em cada chunk que as células tocam, como no mundo de verdade. A mensagem diz quantas seções,
  * quantas células, quantas seções ficaram sem o bloco do meio (tem de ser 0) e o tempo da conta.
  * ⚠ Escreve no mundo de teste.
@@ -80,9 +82,11 @@ final class VitrineDosAvioes {
 	private static final int COR_DA_CIDADE = 0x3F6E8C;
 	/** A semente das cenas (fixa: a vitrine sai igual toda vez). */
 	private static final long SEMENTE = 0x7A1A_2026_1008L;
-	static final String[] CENAS = {"curto inteiro, sem a ponta curva", "médio inteiro, com a escada na porta 1E",
-			"médio com o casco em degraus (a comparação da cena 1)", "longo inteiro", "médio de nariz no chão (o trem do nariz quebrado)",
-			"médio partido em 2", "médio destroçado (as seções espalhadas)", "médio queimado"};
+	static final String[] CENAS = {"curto inteiro, sem a ponta curva, a ferrugem pouca", "médio inteiro, com a escada na porta 1E, a ferrugem média",
+			"médio inteiro, a ferrugem muita (a comparação da cena 1)", "longo inteiro", "médio de nariz no chão (o trem do nariz quebrado)",
+			"médio partido em 2 (o destroço)", "médio destroçado (as seções espalhadas)", "médio queimado"};
+	/** A ferrugem de cada cena (0: a do sorteio pelo grau de destruição; PinturasDeAviao.ferrugem). */
+	static final int[] FERRUGEM_DAS_CENAS = {1, 2, 3, 0, 0, PinturasDeAviao.DESTROCO, 0, PinturasDeAviao.QUEIMADO};
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima", "porta", "par");
 
 	/** A última vitrine: a família, o pátio (y: o topo do concreto), o meio e a porta 1E de cada cena (o ir lê). */
@@ -232,14 +236,14 @@ final class VitrineDosAvioes {
 		PoseNosApoios.Chao chao = (x, z) -> y;
 		Cena c = new Cena();
 		switch (k) {
-			case 0 -> inteiro(c, f, curto, false, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 1, false, false);
+			case 0 -> inteiro(c, f, curto, false, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 1, false, FERRUGEM_DAS_CENAS[0]);
 			case 1 -> {
 				Montagem.Pose pose = new Montagem.Pose(cx, y, cz, RUMO, 0, 0);
-				inteiro(c, f, medio, true, pose, SEMENTE + 2, true, false);
+				inteiro(c, f, medio, true, pose, SEMENTE + 2, true, FERRUGEM_DAS_CENAS[1]);
 				escada(c, f, medio, pose);
 			}
-			case 2 -> inteiro(c, f, medio, true, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 2, false, true);
-			case 3 -> inteiro(c, f, longo, true, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 3, false, false);
+			case 2 -> inteiro(c, f, medio, true, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 2, false, FERRUGEM_DAS_CENAS[2]);
+			case 3 -> inteiro(c, f, longo, true, new Montagem.Pose(cx, y, cz, RUMO, 0, 0), SEMENTE + 3, false, FERRUGEM_DAS_CENAS[3]);
 			case 4 -> narizNoChao(c, f, medio, chao, cx, cz);
 			case 5 -> partido(c, f, medio, chao, cx, cz);
 			case 6 -> destrocado(c, f, medio, cx, y, cz);
@@ -250,26 +254,36 @@ final class VitrineDosAvioes {
 
 	/** O acabamento do avião (o esquema pela semente, desbotado uma vez; a ferrugem e o vidro pelo grau de destruição). */
 	private static Function<Montagem.Parte, Montagem.Acabamento> acabamento(long semente, int grau) {
+		return acabamento(semente, grau, 0);
+	}
+
+	/**
+	 * O mesmo, com a ferrugem da cena ('fixa': a do grau de destruição se 0; o sorteio gasta o número dela do mesmo jeito, e o vidro
+	 * que vem depois não muda). No QUEIMADO, a cor e a cor 2 desbotadas pelo calor (PinturasDeAviao.queimada).
+	 */
+	private static Function<Montagem.Parte, Montagem.Acabamento> acabamento(long semente, int grau, int fixa) {
 		SplittableRandom q = new SplittableRandom(semente);
 		PinturasDeAviao.Esquema e = PinturasDeAviao.escolher(PinturasDeAviao.Classe.INTERNACIONAL, semente, COR_DA_CIDADE, q);
 		int[] cores = PinturasDeAviao.cores(e, q);
-		int ferrugem = PinturasDeAviao.ferrugem(grau, false, q);
+		int sorteada = PinturasDeAviao.ferrugem(grau, false, q);
+		int ferrugem = fixa > 0 ? fixa : sorteada;
 		int vidro = PinturasDeAviao.vidro(grau, q);
 		return p -> {
 			PinturasDeAviao.Pintura t = PinturasDeAviao.daSecao(e, cores, p.secao().papel());
+			if (ferrugem == PinturasDeAviao.QUEIMADO) {
+				return Montagem.Acabamento.simples(PinturasDeAviao.queimada(t.cor()), t.cor2() < 0 ? -1 : PinturasDeAviao.queimada(t.cor2()), t.variante(),
+						ferrugem, vidro);
+			}
 			return Montagem.Acabamento.simples(t.cor(), t.cor2(), t.variante(), ferrugem, vidro);
 		};
 	}
 
-	/** O avião inteiro (D0) na pose: a porta 1E aberta ('portaAberta'), o tonel em degraus no lugar dos tonéis ('degraus'). */
+	/** O avião inteiro (D0) na pose: a porta 1E aberta ('portaAberta'), a ferrugem da cena ('ferrugem': 0, a do sorteio). */
 	private static void inteiro(Cena c, FamiliaDeAviao f, int n, boolean pontaCurva, Montagem.Pose pose, long semente, boolean portaAberta,
-			boolean degraus) {
-		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 0);
+			int ferrugem) {
+		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 0, ferrugem);
 		double[] centro = Montagem.centro(f, n, pose);
 		for (Montagem.Parte p : Montagem.partes(f, n, pontaCurva, semente)) {
-			if (degraus && p.secao().papel() == Papel.TONEL) {
-				p = new Montagem.Parte(p.secao(), emDegraus(p.tipo()), p.ordem(), p.virada(), p.extras());
-			}
 			Montagem.Acabamento a = ac.apply(p);
 			if (portaAberta && p.secao().papel() == Papel.NARIZ) {
 				a = a.comPorta(0, -1);
@@ -278,20 +292,6 @@ final class VitrineDosAvioes {
 		}
 		double[] porta = f.porta(n);
 		c.porta = pose.noMundo(porta[0], porta[1], porta[2]);
-	}
-
-	/** O tonel em degraus da família (o X_TONEL_DEGRAUS do X_TONEL_A), ou o próprio tipo. */
-	private static TipoDeCarro emDegraus(TipoDeCarro tonel) {
-		String nome = tonel.name();
-		int i = nome.lastIndexOf("_TONEL_");
-		if (i < 0) {
-			return tonel;
-		}
-		try {
-			return TipoDeCarro.valueOf(nome.substring(0, i) + "_TONEL_DEGRAUS");
-		} catch (IllegalArgumentException e) {
-			return tonel;
-		}
 	}
 
 	/**
@@ -399,7 +399,7 @@ final class VitrineDosAvioes {
 		}
 		Montagem.Parte depois = partes.get(asa + 1);
 		double zQuebra = (partes.get(asa).secao().z() + depois.secao().z()) / 2;
-		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 2);
+		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 2, FERRUGEM_DAS_CENAS[5]);
 		List<Montagem.Parte> frente = new ArrayList<>();
 		List<Montagem.Parte> tras = new ArrayList<>();
 		for (Montagem.Parte p : partes) {
@@ -611,17 +611,20 @@ final class VitrineDosAvioes {
 	}
 
 	/**
-	 * O médio queimado: a fuligem como a cor (as duas), a ferrugem 3 (a camada com a fuligem), sem o vidro, a coroa queimada nos
-	 * tonéis, sem o trem (o do nariz arrancado; do principal, os tocos e as pernas dobradas), de barriga: pedido nas naceles e na
-	 * barriga do nariz, com as guardas (os cantos das caixas de todas as seções: PoseNosApoios.guardas) e o centro de massa (a revisão
-	 * do M4A2a). No médio, o centro de massa fica atrás das naceles: o avião tomba para trás até a barriga de trás encostar (o nariz
-	 * ~6 graus para cima); no curto e no longo, fica sobre as naceles, quase reto.
+	 * O médio queimado: a pintura do esquema desbotada pelo calor (PinturasDeAviao.queimada) e a ferrugem QUEIMADO (a camada 5, a
+	 * fuligem com a regra dela, tingida, sem laranja: ⛑ 08/10/2026, o desgaste refeito e a revisão; antes, a cor era a fuligem e a
+	 * ferrugem 3 punha manchas laranja por cima, e depois a camada 4 do destroço tingida de preto saía uma camuflagem cinza), sem o vidro, a coroa queimada nos tonéis, sem o trem (o do nariz arrancado; do principal, os tocos e as pernas
+	 * dobradas), de barriga: pedido nas naceles e na barriga do nariz, com as guardas (os cantos das caixas de todas as seções:
+	 * PoseNosApoios.guardas) e o centro de massa (a revisão do M4A2a). No médio, o centro de massa fica atrás das naceles: o avião tomba
+	 * para trás até a barriga de trás encostar (o nariz ~6 graus para cima); no curto e no longo, fica sobre as naceles, quase reto.
 	 */
 	private static void queimado(Cena c, FamiliaDeAviao f, int n, PoseNosApoios.Chao chao, double cx, double cz) {
 		long semente = SEMENTE + 7;
 		List<Montagem.Parte> partes = Montagem.partes(f, n, true, semente);
+		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 3, FERRUGEM_DAS_CENAS[7]);
 		Function<Montagem.Parte, Montagem.Acabamento> mexer = p -> {
-			Montagem.Acabamento a = new Montagem.Acabamento(PinturasDeAviao.FULIGEM, PinturasDeAviao.FULIGEM, 0, 3, 2, 0, 0, -1, -1, 0, 0);
+			Montagem.Acabamento q = ac.apply(p);
+			Montagem.Acabamento a = new Montagem.Acabamento(q.cor(), q.cor2(), q.variante(), q.ferrugem(), 2, 0, 0, -1, -1, 0, 0);
 			int amassado = 0;
 			Papel papel = p.secao().papel();
 			if (papel == Papel.TONEL || papel == Papel.TONEL_ASA || papel == Papel.NARIZ) {

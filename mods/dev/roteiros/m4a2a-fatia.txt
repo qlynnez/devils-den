@@ -1,7 +1,8 @@
 # M4A2a, a fatia vertical dos aviões (proposta do agente, 08/10/2026): a família jato_medio na vitrine (/dd aviao vitrine), num
-# mundo NOVO (teste_m4p). As cenas: 0 o curto, 1 o médio com a escada na porta, 2 o médio com o casco em degraus (a comparação),
-# 3 o longo, 4 o nariz no chão, 5 o partido em 2, 6 o destroçado, 7 o queimado. As fotos a 10, 40 e 120 m, de dia e no fim da
-# tarde; as placas giradas e os degraus lado a lado (o "par"); e a 150 e a 250 m, para ver se a junta das seções pisca de longe
+# mundo NOVO (teste_m4p). As cenas: 0 o curto, 1 o médio com a escada na porta, 2 o médio com a ferrugem muita (⛑ 08/10/2026, o
+# desgaste refeito: era o casco em degraus, que saiu; as fotos de 08/10/2026 são da vitrine de antes), 3 o longo, 4 o nariz no
+# chão, 5 o partido em 2, 6 o destroçado, 7 o queimado. As fotos a 10, 40 e 120 m, de dia e no fim da tarde; a cena 1 e a 2 lado a
+# lado (o "par"); e a 150 e a 250 m, para ver se a junta das seções pisca de longe
 # (a crítica, 13). A vitrine faz o pátio onde o jogador está (o "dd ir" a 2 blocos do chão). A mensagem da vitrine e o log dizem
 # quantas seções, quantas células e quantas seções ficaram sem o bloco do meio (tem de ser 0).
 mundo teste_m4p 20261003
@@ -33,12 +34,12 @@ foto m4a2a_casco_placas_10
 comando dd aviao ir 2 lado 10 4
 sincronizar 4000
 esperar 300
-foto m4a2a_casco_degraus_10
+foto m4a2a_ferrugem_muita_10
 comando dd aviao ir 1 diagonal 120 30
 sincronizar 4000
 esperar 400
 foto m4a2a_medio_120
-# as placas giradas (cena 1) e os degraus (cena 2) lado a lado
+# a cena 1 (a ferrugem média) e a 2 (a muita) lado a lado
 comando dd aviao ir 1 par 60 10
 sincronizar 4000
 esperar 400

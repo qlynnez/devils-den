@@ -12,7 +12,7 @@ import java.util.SplittableRandom;
  * <p>
  * Nada com cara de padrão (a crítica, 18): a asa é do cinza-alumínio em ASA_CINZA dos aviões (nos outros, da cor do corpo); a
  * barriga larga da cor 2 é uma variante, não uma regra; a barriga SUJA (os pontos escuros da parte de baixo da fuselagem e da nacele)
- * mora nas camadas 2 e 3 da ferrugem (lab/veiculos/_aviao.py, tom_e_ferrugem), e sai nos aviões com a ferrugem 2 ou 3 (80% dos D0
+ * mora nas camadas 2 e 3 da ferrugem (lab/veiculos/_aviao.py, desgaste), e sai nos aviões com a ferrugem 2 ou 3 (80% dos D0
  * e D1: ferrugem; ⛑ 08/10/2026, a revisão do M4A2a: estava na pintura de toda seção, em 100% dos aviões). ⛑ 08/10/2026 (a
  * crítica, 22): o L4 do estudo (branco, com a cauda e a nacele laranja) lembrava de cara uma companhia real: saiu; as cores vivas dos esquemas são as desbotadas, e nenhum esquema usa duas cores vivas.
  */
@@ -31,9 +31,31 @@ public final class PinturasDeAviao {
 	public static final int CAUDA_PONTA = 3;
 	public static final int CAUDA_DIVIDIDA = 4;
 	public static final int NACELE_COR2 = 1;
-	/** A cor do alumínio (a asa, a nacele de metal) e a fuligem do avião queimado. */
+	/**
+	 * A cor do alumínio (a asa, a nacele de metal). ⛑ 08/10/2026, a revisão do desgaste: a FULIGEM (0x2E2C2A, a cor do queimado de
+	 * antes: a pintura nesta cor com a ferrugem 3) saiu; o fogo é a ferrugem QUEIMADO com a cor queimada (os métodos ferrugem e queimada).
+	 */
 	public static final int ALUMINIO = 0xA9ABAD;
-	public static final int FULIGEM = 0x2E2C2A;
+	/**
+	 * A FERRUGEM DOS AVIÕES além das 3 dos veículos (⛑ 08/10/2026, o desgaste refeito; o dono viu as fotos do M4A2a, a ferrugem em
+	 * manchas laranja grandes, e escolheu "Mais fina e menos"): de 1 a 3, o avião PARADO (D0 e D1), a pintura desbotada e suja com a
+	 * ferrugem em pontos e escorridos (lab/veiculos/_aviao.py, desgaste); o DESTROÇO (D2 e D3), a corrosão pesada em manchas (o
+	 * &lt;tipo&gt;_ferrugem_4.png: tons de cinza, em meia resolução); o QUEIMADO, a fuligem por cima da pintura desbotada pelo calor
+	 * (queimada), sem laranja (o &lt;tipo&gt;_ferrugem_5.png: tons de cinza, em um quarto da resolução, com a regra dela desde a revisão
+	 * do desgaste: o fogo sobe, das janelas, das portas, da coroa e da borda rasgada; _aviao.py, camada_do_queimado). O CarroRenderer
+	 * tinge cada uma com a TINTA dela.
+	 */
+	public static final int DESTROCO = 4;
+	public static final int QUEIMADO = 5;
+	/**
+	 * As tintas das camadas em tons de cinza: a ferrugem pesada (a 4) e a fuligem (a 5; ⛑ 08/10/2026, a revisão do desgaste: era
+	 * 0x3E3C3A, e a borda da fuligem saía num degrau escuro por cima da cor queimada). As mesmas do _aviao.py: o AvioesBaseTest confere.
+	 */
+	public static final int TINTA_DO_DESTROCO = 0x9C5424;
+	public static final int TINTA_DO_QUEIMADO = 0x56524E;
+	/** O desbote do calor no queimado: a cor puxada QUEIMA para o CALOR (o _aviao.py, queimada, faz a mesma conta na prévia). */
+	static final int CALOR = 0x5C564E;
+	static final double QUEIMA = 0.75;
 	/** A chance da asa cinza-alumínio (nos outros aviões, a asa tem a cor do corpo). */
 	public static final double ASA_CINZA = 0.8;
 	/** A chance de o arrendado aparecer (todo branco, a nacele cinza). */
@@ -189,18 +211,61 @@ public final class PinturasDeAviao {
 	}
 
 	/**
-	 * A ferrugem do avião (o plano, 4.1: "da mesma forma que temos nos veículos"): no inteiro e no avariado (D0 e D1) pouca 20%,
-	 * média 40%, muita 40%; no partido (D2) 10/40/50; no destroçado e no queimado, sempre muita.
+	 * A ferrugem do avião (o plano, 4.1, com o desgaste refeito de 08/10/2026): no inteiro e no avariado (D0 e D1), o parado, pouca
+	 * 20%, média 40%, muita 40% (a muita também é de pontos: só os destroços têm a pesada); no partido (D2), a muita 30% e o DESTROCO
+	 * 70%; no destroçado (D3), sempre o DESTROCO; com o fogo, o QUEIMADO. Proposta do agente. O sorteio gasta um número no D0, no D1 e
+	 * no D2 (como antes: o vidro e o resto que vêm depois não mudam).
 	 */
 	public static int ferrugem(int grauDeDestruicao, boolean fogo, SplittableRandom q) {
-		if (fogo || grauDeDestruicao >= 3) {
-			return 3;
+		if (fogo) {
+			return QUEIMADO;
+		}
+		if (grauDeDestruicao >= 3) {
+			return DESTROCO;
 		}
 		double v = q.nextDouble();
 		if (grauDeDestruicao == 2) {
-			return v < 0.10 ? 1 : v < 0.50 ? 2 : 3;
+			return v < 0.30 ? 3 : DESTROCO;
 		}
 		return v < 0.20 ? 1 : v < 0.60 ? 2 : 3;
+	}
+
+	/** A tinta com que o CarroRenderer pinta a camada do destroço ou a do queimado (pela ferrugem da ficha), em 0xRRGGBB. */
+	public static int tinta(int ferrugem) {
+		return ferrugem >= QUEIMADO ? TINTA_DO_QUEIMADO : TINTA_DO_DESTROCO;
+	}
+
+	/**
+	 * A camada que o CarroRenderer desenha para a ferrugem da ficha: 0, nenhuma; de 1 a 3, o &lt;tipo&gt;_ferrugem_&lt;k&gt;.png; DESTROCO, a
+	 * camada 4; QUEIMADO, a camada 5. A que o tipo não tem cai na de baixo: o queimado sem a 5 desenha a 4 (tingida com a fuligem pela
+	 * tinta da ficha: sem laranja, mas com as manchas do destroço), e a 4 sem a camada 4 (ou a 5 sem nenhuma das duas) desenha a 3, a
+	 * muita do parado (os pontos finos em vez da corrosão pesada; os outros veículos nunca recebem mais que 3).
+	 */
+	public static int camada(int ferrugem, boolean temDestroco, boolean temQueimado) {
+		if (ferrugem <= 0) {
+			return 0;
+		}
+		if (ferrugem >= QUEIMADO && temQueimado) {
+			return QUEIMADO;
+		}
+		if (ferrugem >= DESTROCO && temDestroco) {
+			return DESTROCO;
+		}
+		return Math.min(3, ferrugem);
+	}
+
+	/**
+	 * A cor desbotada pelo calor (o queimado: a cor e a cor 2 de toda seção que o fogo pegou; por cima, a fuligem da camada 5): puxada
+	 * QUEIMA (75%) para o CALOR, um cinza pardo escuro. Nenhum esquema sai laranja (o AvioesBaseTest confere).
+	 */
+	public static int queimada(int cor) {
+		int r = (cor >> 16) & 255;
+		int g = (cor >> 8) & 255;
+		int b = cor & 255;
+		r = (int) Math.round(r + (((CALOR >> 16) & 255) - r) * QUEIMA);
+		g = (int) Math.round(g + (((CALOR >> 8) & 255) - g) * QUEIMA);
+		b = (int) Math.round(b + ((CALOR & 255) - b) * QUEIMA);
+		return (r << 16) | (g << 8) | b;
 	}
 
 	/** O vidro do avião: inteiro 20%, trincado 45%, sem 35% (como os de serviço); do partido em diante, sem em 70%. */

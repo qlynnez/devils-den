@@ -167,7 +167,7 @@ public enum TipoDeCarro {
 			.extras(new String[] {"caixas", "pallet", "sacos"}, new double[] {0, 0, 0})
 			.perfil(new int[][] {{-14, 4, 2}, {4, 6, 3}, {6, 12, 19}, {-14, 5, 12, 0}, {-14, 5, 10, 2}})),
 	// --- M4A2a: a base dos aviões e a fatia vertical, a família jato_medio (lab/veiculos/aviao_jm_*.py e _aviao.py; as fichas, do
-	// lab/tipos_java.py). O tonel em degraus é só a comparação do casco (o plano, 2.2): sai quando o dono escolher ---
+	// lab/tipos_java.py). ⛑ 08/10/2026: o dono escolheu o casco de placas, e o tonel em degraus (a comparação do plano, 2.2) saiu ---
 	AVIAO_JM_NARIZ(new Ficha(Categoria.AVIAO, 113, 64).abertura(0.0F).eixos(0, 0).massa(40.0F).portas(3).semRodas(0).afunda(0)
 			.formas(0b1111, 0b11, 0b111, 0b1, 0b1)
 			.extras(new String[] {"cinta_tras", "escorregador", "trem", "trem_quebrado"}, new double[] {1, 0, 1, 0})
@@ -205,10 +205,6 @@ public enum TipoDeCarro {
 	AVIAO_JM_MOTOR(new Ficha(Categoria.AVIAO, 75, 36).abertura(0.0F).eixos(0, 0).massa(7.0F).portas(0).semRodas(0).afunda(0)
 			.formas(0b11, 0b11, 0b11, 0b111, 0b111)
 			.raio(54).caixas(new int[][] {{-17, -12, -35, 17, 12, 25}, {-15, -13, -35, 15, 13, 25}, {-9, -17, -35, 9, 17, 25}, {-10, -10, 25, 10, 10, 36}, {-8, -8, -8, 8, 8, 8}})),
-	AVIAO_JM_TONEL_DEGRAUS(new Ficha(Categoria.AVIAO, 94, 63).abertura(0.0F).eixos(0, 0).massa(18.0F).portas(0).semRodas(0).afunda(0)
-			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
-			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
-			.raio(61).caixas(new int[][] {{-32, -12, -47, 32, 12, 47}, {-27, -23, -47, 27, 23, 47}, {-16, -32, -47, 16, 32, 47}, {-8, -8, -8, 8, 8, 8}})),
 	// --- M4A2b: o intermunicipal (o teco-teco, o bimotor, o turbo-hélice regional) ---
 	// --- M4A2c: o nacional (o jato regional) ---
 	// --- M4A2d: o internacional (o jato largo) ---

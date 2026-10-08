@@ -92,7 +92,8 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a-ruas.txt | o ajuste do M4a, as ruas, num mundo NOVO (teste_m4c: o mobiliário só nasce no chunk gerado depois do mod; a vila e a metrópole do m4a-carros, por coordenada): a contagem do mobiliário em volta da metrópole e da vila; um cruzamento com semáforo de cima e de lado; o semáforo com braço, o torto, o amassado, o caído e o só estrutura; a faixa de pedestre; a PARE, e a PARE com a palavra ao lado (`/dd comparar_pare`); a de pedestres; dois abrigos de ônibus; a PARE onde a rodovia acaba na metrópole; a placa de ônibus da vila e a de atenção na rodovia |
 | m4a-placas.txt | as placas depois das respostas do dono de 07/10/2026, num mundo NOVO (teste_m4f): a PARE do mundo com STOP (duas), a PARE com STOP ao lado da sem palavra e o mostruário da ferrugem de cada tipo de placa (`/dd placas`), no alto |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
-| m4a2a-fatia.txt | o M4A2a, a fatia vertical dos aviões (num mundo NOVO, teste_m4p): a vitrine do jato_medio (`/dd aviao vitrine`) e as fotos a 10, 40 e 120 m de dia e no fim da tarde: o médio de 3/4, a porta com o caminhão da escada, o casco de placas e o em degraus de perto e lado a lado (o "par"), de frente, de trás e de cima, o curto, o longo, o de nariz no chão, o partido, o destroçado e o queimado, e a junta a 150 e a 250 m (a crítica do M4A2, 13). Nada foi fotografado ainda |
+| m4a2a-fatia.txt | o M4A2a, a fatia vertical dos aviões (num mundo NOVO, teste_m4p): a vitrine do jato_medio (`/dd aviao vitrine`) e as fotos a 10, 40 e 120 m de dia e no fim da tarde: o médio de 3/4, a porta com o caminhão da escada, a cena 1 e a 2 de perto e lado a lado (o "par"), de frente, de trás e de cima, o curto, o longo, o de nariz no chão, o partido, o destroçado e o queimado, e a junta a 150 e a 250 m (a crítica do M4A2, 13). Fotografado em 08/10/2026 (`docs/design/fotos/m4a2a/`), com o desgaste de antes e a cena 2 no casco em degraus; desde o desgaste refeito, a cena 2 é a ferrugem muita (a foto `m4a2a_ferrugem_muita_10`) |
+| m4a2a-ferrugem.txt | o desgaste refeito dos aviões (08/10/2026; o dono: "Mais fina e menos"), num mundo NOVO (teste_m4q): a pouca, a média e a muita do parado de perto e a 40 m, a média e a muita lado a lado a 60 e a 120 m, de cima (o óxido da asa), o partido e o destroçado (o destroço) e o queimado (a 40 m, a 10 m e, desde a revisão, de cima: a fuligem com a regra dela), e o fim da tarde ([[13-os-avioes]], "O desgaste"). Nada fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -431,11 +432,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - Os aviões (desde o M4A2a, 08/10/2026, em VitrineDosAvioes; ver [[13-os-avioes]]):
   - `/dd aviao vitrine FAMILIA` (a família pelo id: jato_medio): limpa um pátio de concreto a sudeste de quem chamou (4 x 2 cenas
     de 60 x 72 blocos, o concreto 1 bloco abaixo dos pés e o ar limpo até 30 blocos de altura) e põe as 8 cenas, todos os aviões
-    com o nariz para o norte: 0 o curto inteiro sem a ponta curva; 1 o médio inteiro com o caminhão da escada na porta 1E (a lança
-    pela `NoAeroporto.lancaPara` da soleira, a porta aberta); 2 o mesmo médio com o casco em degraus (a comparação da cena 1: a
-    mesma pintura e os mesmos tonéis); 3 o longo; 4 o médio de nariz no chão (o trem do nariz quebrado); 5 o partido em 2 atrás da
-    asa (a frente deitada na nacele esquerda, a traseira de barriga, girada e afastada); 6 o destroçado (cada seção solta,
-    espalhada sem se cruzar, apoiada no ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem); 7 o queimado (de barriga).
+    com o nariz para o norte: 0 o curto inteiro sem a ponta curva, a ferrugem pouca; 1 o médio inteiro com o caminhão da escada na
+    porta 1E (a lança pela `NoAeroporto.lancaPara` da soleira, a porta aberta), a ferrugem média; 2 o mesmo médio (a mesma pintura e
+    os mesmos tonéis) com a ferrugem muita (⛑ 08/10/2026, o desgaste refeito: era o casco em degraus, que saiu quando o dono
+    escolheu as placas); 3 o longo; 4 o médio de nariz no chão (o trem do nariz quebrado); 5 o partido em 2 atrás da asa (a frente
+    deitada na nacele esquerda, a traseira de barriga, girada e afastada; o destroço); 6 o destroçado (cada seção solta, espalhada
+    sem se cruzar, apoiada no ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem; o destroço); 7 o queimado (de
+    barriga; a pintura desbotada pelo calor e a fuligem).
     As poses de 4, 5 e 7 são as dos 3 apoios com as guardas (os cantos das caixas de todas as seções) e o centro de massa
     (`PoseNosApoios`; a revisão do M4A2a, 08/10/2026: nada do desenho entra no chão; o VitrineDosAvioesTest confere os pontos do
     desenho dos .bbmodel pelo `DesenhoDoModelo`). Cada seção entra pelo `Estacionar.colocar` com o grupo dela (o meio do avião, a
@@ -444,7 +447,7 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   - `/dd aviao ir N VISTA DIST ALT`: a câmera na cena N da última vitrine (a da sessão: o servidor reaberto pede a vitrine de
     novo), a DIST blocos do meio dela e ALT blocos acima do pátio. VISTA: lado (o lado esquerdo do avião, a oeste), outro_lado,
     frente (do nariz), tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras, cima (ALT de altura), porta (a porta 1E,
-    de 3/4 da frente) e par (o meio entre a cena N e a N+1: a comparação do casco é "ir 1 par").
+    de 3/4 da frente) e par (o meio entre a cena N e a N+1: a ferrugem média e a muita lado a lado é "ir 1 par").
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

@@ -12,7 +12,7 @@ Serve para conferir a forma, as proporções e a textura de um modelo novo (o ag
 final é a foto dentro do jogo. No ônibus, --aberta direita (a porta da frente) e --aberta esquerda (a do meio)
 dobram as duas folhas da porta para dentro (pose_das_portas).
 
-    python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3]
+    python lab/previa_carros.py TIPO [--cor RRGGBB] [--cor2 RRGGBB] [--vidro inteiro|trincado|sem] [--ferrugem 0..3 (os aviões, 0..5)]
                                      [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
                                      [--amassado frente=2,teto=1] [--saida ARQ.png] [--escala N]
                                      [--folha trem] [--trilho] [--hatch] [--truques G0,G1] [--soltos 0,1]
@@ -260,9 +260,34 @@ def desenhar(polis, textura, vista, escala):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
-def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=None):
+def camada_da_ferrugem(ferr, ferrugem, destroco=None, queimado=None):
+    """A camada da ferrugem que o CarroRenderer desenha: a 1, a 2 ou a 3; nos aviões (⛑ 08/10/2026, o desgaste refeito), a 4 (o
+    destroço) é o <tipo>_ferrugem_4.png em meia resolução (cada texel cobre 2 x 2), tingido com a tinta da ferrugem, e a 5 (o
+    queimado) é o <tipo>_ferrugem_5.png em um quarto (cada texel cobre 4 x 4: a fuligem com a regra dela, a revisão do desgaste),
+    tingido com a da fuligem (lab/veiculos/_aviao.py: TINTA_DO_DESTROCO e TINTA_DO_QUEIMADO; o PinturasDeAviao.tinta). Sem a 5, o
+    queimado cai na 4 tingida com a fuligem (o CarroRenderer faz o mesmo)."""
+    if ferrugem <= 0:
+        return None
+    if ferrugem >= 4 and (destroco is not None or queimado is not None):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos"))
+        import _aviao as av
+        tinta = np.array(av.TINTA_DO_QUEIMADO if ferrugem >= 5 else av.TINTA_DO_DESTROCO, float) / 255.0
+        camada, fator = (queimado, av.FULIGEM_FATOR) if ferrugem >= 5 and queimado is not None else (destroco, 2)
+        if camada is None:
+            return ferr[2]
+        cheia = np.repeat(np.repeat(camada, fator, axis=0), fator, axis=1).astype(float)
+        cheia[..., :3] *= tinta
+        alto, largo = ferr[0].shape[:2]
+        saida = np.zeros((alto, largo, 4), float)
+        saida[:cheia.shape[0], :cheia.shape[1]] = cheia[:alto, :largo]
+        return saida
+    return ferr[min(3, ferrugem) - 1]
+
+
+def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=None, destroco=None, queimado=None):
     """As passadas do CarroRenderer numa textura só: a pintura tingida com a cor, a pintura 2 tingida com a cor 2
-    (se o modelo tem), os detalhes do vidro e a ferrugem."""
+    (se o modelo tem), os detalhes do vidro e a ferrugem (camada_da_ferrugem: a 4 dos aviões pelo 'destroco', a 5 pelo
+    'queimado')."""
     t = base.astype(float).copy()
     t[..., :3] *= np.array(cor, float) / 255.0
     if base2 is not None:
@@ -271,7 +296,8 @@ def textura_composta(base, det, ferr, cor, vidro, ferrugem, base2=None, cor2=Non
         a = b2[..., 3:4] > 0
         t[..., :3] = np.where(a, b2[..., :3], t[..., :3])
         t[..., 3:4] = np.maximum(t[..., 3:4], b2[..., 3:4])
-    for camada in [det[vidro]] + ([ferr[ferrugem - 1]] if ferrugem > 0 else []):
+    camada = camada_da_ferrugem(ferr, ferrugem, destroco, queimado)
+    for camada in [det[vidro]] + ([camada] if camada is not None else []):
         a = camada[..., 3:4] > 0
         t[..., :3] = np.where(a, camada[..., :3], t[..., :3])
         t[..., 3:4] = np.maximum(t[..., 3:4], camada[..., 3:4])
@@ -440,8 +466,9 @@ def montado(familia):
     secoes) postas no espaço do avião como o jogo põe (o Montagem.java: o meio de cada seção em o, a rolagem a mais do diedro e
     do lado direito, que é o esquerdo girado 180 graus), com a pintura (--cor, --cor2), a variante da pintura 2 do casco
     (--faixa 0..3), a da deriva (--cauda 0..6), a da nacele (--nacele 0..1), os tonéis (--toneis 1..3), a ponta curva (--ponta
-    0|1), o vidro e a ferrugem. --casco degraus troca os tonéis pelo tonel em degraus (a comparação do plano, 2.2). As vistas:
-    o lado esquerdo, o 3/4 da frente, o 3/4 de trás, de cima, de frente e de baixo."""
+    0|1), o vidro e a ferrugem (--ferrugem 0..5: de 1 a 3 o parado, 4 o destroço, 5 o queimado, com as cores desbotadas pelo
+    calor: _aviao.queimada). As vistas: o lado esquerdo, o 3/4 da frente, o 3/4 de trás, de cima, de frente e de baixo.
+    ⛑ 08/10/2026: o --casco degraus saiu com o tonel em degraus (o dono escolheu as placas)."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos"))
     import _aviao as av
     if familia != av.FAMILIA:
@@ -455,7 +482,9 @@ def montado(familia):
     cor2 = tuple(int(arg("cor2", "3F5C80")[i:i + 2], 16) for i in (0, 2, 4))
     cor_asa = tuple(int(arg("cor_asa", "A9ABAD")[i:i + 2], 16) for i in (0, 2, 4))
     variantes = {"casco": int(arg("faixa", "1")), "deriva": int(arg("cauda", "3")), "motor": int(arg("nacele", "1"))}
-    degraus = arg("casco", "placas") == "degraus"
+    if ferrugem >= 5:
+        # o queimado: as cores desbotadas pelo calor (o PinturasDeAviao.queimada)
+        cor, cor2, cor_asa = av.queimada(cor), av.queimada(cor2), av.queimada(cor_asa)
     cache = {}
     polis = []
     lista = av.secoes(n)
@@ -466,7 +495,7 @@ def montado(familia):
         if so and papel not in so:
             continue
         if tipo == "TONEL":
-            tipo = "AVIAO_JM_TONEL_DEGRAUS" if degraus else ("AVIAO_JM_TONEL_A" if j_tonel % 2 == 0 else "AVIAO_JM_TONEL_B")
+            tipo = "AVIAO_JM_TONEL_A" if j_tonel % 2 == 0 else "AVIAO_JM_TONEL_B"
             j_tonel += 1
         nome = tipo.lower()
         if nome not in cache:
@@ -494,7 +523,8 @@ def montado(familia):
         vs = getattr(m, "pintura2_variantes", [])
         base2 = vs[k - 1] if 0 < k <= len(vs) else None
         c1 = cor_asa if papel in ("ASA_INT", "ASA_EXT", "PROFUNDOR") else cor
-        tex = textura_composta(base, det, ferr, c1, "inteiro", ferrugem, base2, cor2)
+        tex = textura_composta(base, det, ferr, c1, "inteiro", ferrugem, base2, cor2, getattr(m, "ferrugem_destroco", None),
+                               getattr(m, "ferrugem_queimado", None))
         Rr = rot_z(math.radians(-rol))
         desl = np.array([x, y, z], float)
         # a luz da prévia é pelo nome da face: na seção virada (o lado direito da asa, girado 180 graus) o cima é o baixo
@@ -505,8 +535,9 @@ def montado(familia):
             mundo = [Rr @ (p * esc) + desl for p in pts]
             polis.append((troca.get(face, face), mundo, uvs, tex, False))
     # o chão (uma linha de referência) e a escada do pátio na porta 1E, para a escala
-    titulo = (f"{familia}: {n} tonéis, ponta curva {'sim' if ponta else 'não'}, casco {'em degraus' if degraus else 'de placas'}, vidro {vidro},"
-              f" ferrugem {ferrugem}, faixa {variantes['casco']}, cauda {variantes['deriva']}")
+    nome_da_ferrugem = {0: "nenhuma", 1: "pouca", 2: "média", 3: "muita", 4: "o destroço", 5: "o queimado"}.get(ferrugem, str(ferrugem))
+    titulo = (f"{familia}: {n} tonéis, ponta curva {'sim' if ponta else 'não'}, vidro {vidro}, ferrugem {ferrugem} ({nome_da_ferrugem}),"
+              f" faixa {variantes['casco']}, cauda {variantes['deriva']}")
     nomes = [("lado esquerdo", VISTAS["lado esquerdo"]), ("3/4 da frente", _vista_livre(35, 22)), ("3/4 de trás", _vista_livre(150, 25)),
              ("cima", VISTAS["cima"]), ("frente", VISTAS["frente"]), ("de baixo", _vista_livre(60, -30))]
     imagens = []
@@ -568,7 +599,8 @@ def main():
     pose["rotacoes"].update(pose_das_portas(m, meta, aberta))
     esconder_formas(m, pose, formas, pedidos)
     mecanismo(m, meta, pose, aberta)
-    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2)
+    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2, getattr(m, "ferrugem_destroco", None),
+                               getattr(m, "ferrugem_queimado", None))
     polis = montar(m, pose)
     titulo = (f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"
               f"{', amassado ' + arg('amassado', '') if formas else ''}  ({len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura})")

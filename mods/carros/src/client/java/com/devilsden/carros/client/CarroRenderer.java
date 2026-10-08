@@ -1,6 +1,7 @@
 package com.devilsden.carros.client;
 
 import com.devilsden.carros.Mecanismo;
+import com.devilsden.carros.PinturasDeAviao;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.bloco.CarroBlockEntity;
@@ -26,7 +27,9 @@ import net.minecraft.world.phys.Vec3;
  * 2. a PINTURA 2, tingida com a cor 2 (o teto do ônibus, o baú do caminhão, a faixa da viatura), se o tipo tem;
  * 3. os DETALHES do vidro do carro (inteiro, trincado ou sem): vidro, pneu, aro, farol, grade, interior e os
  *    decalques das viaturas;
- * 4. a FERRUGEM (se tiver), por cima da pintura.
+ * 4. a FERRUGEM (se tiver), por cima da pintura; nos aviões, a 4 (o destroço, o &lt;tipo&gt;_ferrugem_4.png) e a 5 (o queimado, o
+ *    &lt;tipo&gt;_ferrugem_5.png: a fuligem com a regra dela) são camadas em tons de cinza, tingidas com a ferrugem pesada ou com a
+ *    fuligem (PinturasDeAviao.tinta); a camada que falta cai na de baixo (PinturasDeAviao.camada).
  * Os acessórios (o giroflex, a escada, o baú da moto) aparecem pelo bit de cada um.
  * A pose (o rumo, a inclinação da rua, o assento e a rolagem: de rodas, na diagonal, de lado, capotado) é a
  * mesma conta da colisão (Postura); cada zona mostra a forma dela, a normal ou uma amassada (Amassado). A porta aberta gira na dobradiça (o porta-malas, o quanto o tipo pede:
@@ -190,7 +193,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		pose.popPose();
 	}
 
-	/** As passadas: a pintura, a pintura 2 (a da ficha, ou a variante k do avião), os detalhes do vidro e a ferrugem. */
+	/** As passadas: a pintura, a pintura 2 (a da ficha, ou a variante k do avião), os detalhes do vidro e a ferrugem (a do avião, tingida). */
 	private static void desenhar(ModeloDoCarro m, CarroBlockEntity be, PoseStack pose, MultiBufferSource buffers, int luz, int overlay) {
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
@@ -210,9 +213,18 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		}
 		m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.detalhes[Math.max(0, Math.min(2, be.vidro()))])), luz, overlay, 1, 1,
 				1, 1);
-		if (be.ferrugem() > 0) {
-			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.ferrugem[Math.min(3, be.ferrugem()) - 1])), luz, overlay, 1, 1,
-					1, 1);
+		int ferrugem = be.ferrugem();
+		int camada = PinturasDeAviao.camada(ferrugem, m.destroco != null, m.queimado != null);
+		if (camada >= PinturasDeAviao.DESTROCO) {
+			// o destroço e o queimado dos aviões (⛑ 08/10/2026, o desgaste refeito; a fuligem do queimado com a regra dela desde a
+			// revisão): a camada 4 ou a 5, em tons de cinza, tingida com a ferrugem pesada ou com a fuligem (PinturasDeAviao.tinta: a da
+			// ferrugem da ficha, então o queimado que caiu na 4 ainda sai sem laranja)
+			int t = PinturasDeAviao.tinta(ferrugem);
+			net.minecraft.resources.ResourceLocation qual = camada == PinturasDeAviao.QUEIMADO ? m.queimado : m.destroco;
+			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(qual)), luz, overlay, ((t >> 16) & 255) / 255.0F,
+					((t >> 8) & 255) / 255.0F, (t & 255) / 255.0F, 1);
+		} else if (camada > 0) {
+			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.ferrugem[camada - 1])), luz, overlay, 1, 1, 1, 1);
 		}
 	}
 

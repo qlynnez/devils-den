@@ -118,7 +118,7 @@ Tudo cabe no comprimento. A cauda passa por cima da linha de rolagem (v = 88 e 1
 | fresta ou degrau de luz entre as seções | a seção "chefe" (o tonel da asa) desenha o avião inteiro, a partir da lista das seções na ficha dela; as outras só têm colisão. Junto, as seções de uma família passam a dividir as mesmas texturas, e a pintura de todas sai de uma vez |
 | chamadas de desenho demais (passar de ~600 na vista mais cheia) | o mesmo desenho pela "chefe" |
 | seções demais | subir o ALCANCE para 15. O `acharMestre` continua em até 9 chunks, mas as janelas do NoAeroporto, do Composicoes e do VagoesDoMetro crescem 36%. Medir antes |
-| o queimado de custo zero não convence nas fotos | uma camada `_queimado.png` por tipo (+1 PNG, cerca de 12% a mais) |
+| o queimado de custo zero não convence nas fotos | uma camada `_queimado.png` por tipo (+1 PNG, cerca de 12% a mais). ⛑ 08/10/2026, a revisão do desgaste: usado, a `<tipo>_ferrugem_5.png` em um quarto da resolução (~1% a mais) |
 
 ## 3. O catálogo de modelos
 
@@ -195,6 +195,13 @@ A asa fica sempre cinza-alumínio, com o bordo de ataque em metal. As pinturas c
 
 ### 4.1 A ferrugem e o desgaste da ficha
 
+> ⛑ 08/10/2026, depois das fotos do M4A2a (o dono: "Mais fina e menos"): a ferrugem do avião parado (D0 e D1) é ponto, linha e
+> escorrido, não mancha; a pesada é uma camada própria, a do destroço (D2 e D3: a ferrugem 4), e o fogo usa o queimado (a ferrugem 5,
+> `PinturasDeAviao.ferrugem(grau, fogo, q)` = `QUEIMADO`: a fuligem numa camada própria, com a regra dela, o fogo sobe; desde a
+> revisão do desgaste, não mais a camada do destroço tingida), por cima da cor desbotada pelo calor (`PinturasDeAviao.queimada` na
+> cor e na cor 2), não a cor de fuligem com a ferrugem 3. Quem escolhe: o D0 e o D1 20/40/40, o D2 muita 30% e destroço 70%, o D3 o
+> destroço. A regra, para todas as famílias: `docs/arquitetura/13-os-avioes.md`, "O desgaste". O texto abaixo é o do plano.
+
 **A ferrugem**, "da mesma forma que temos nos veículos": as 3 camadas e o mesmo gerador (a `propensao` e os escorridos). O laranja fica no aço (o trem, as rodas, os pilones, as dobradiças) e na área pintada. Há também o metal à mostra onde a tinta saiu (os bordos de ataque, em volta das janelas, a barriga) e a fuligem atrás dos motores.
 
 | estado | pouca / média / muita |
@@ -204,6 +211,9 @@ A asa fica sempre cinza-alumínio, com o bordo de ataque em metal. As pinturas c
 | D3 e fogo | sempre muita |
 
 - Os tonéis, os painéis de asa e os motores ficam em g em 70% das vezes e em g ± 1 em 30%. O nariz e a cauda ficam sempre em g.
+  ⛑ 08/10/2026 (o desgaste refeito): a variação g ± 1 só vale entre 1 e 3 (a pouca, a média e a muita do parado: o 3 + 1 fica 3, o 1
+  − 1 fica 1) e nunca move o 4 (o destroço) nem o 5 (o queimado): somada ao código, levaria a muita ao destroço e o destroço ao
+  queimado.
 - **O vidro:** o da cabine fica inteiro em 20%, trincado em 45% e sem em 35% (como os de serviço, NA:536). Cada tonel segue o estado do avião em 60% das vezes. No D2 em diante, sem vidro em 70%.
 - **Os pneus:** com pneu 45%, murcho (só o aro) 45%, sem as rodas 10%.
 - **O que falta ou está aberto**, como acessório e nunca em todos: as carenagens do motor, as tampas, a porta do porão, a porta 1 aberta (30%) ou faltando, e o escorregador murcho (8% das portas abertas).
@@ -233,7 +243,7 @@ O que cada grau muda no código:
 | **D1 avariado** | um trem quebrado: o nariz no chão (−4 a −6°) ou um principal (rolagem de 5 a 10°, a nacele ou a ponta da asa no chão); ou sentado na cauda (+8 a 12°) | o grupo `trem_quebrado` do nariz ou do tonel da asa, e a pose pelos 3 apoios (abaixo). Ou o motor caído ao lado: a seção do motor sai da montagem e ganha pose própria. Ou a ponta da asa no chão. Mais de 1 a 3 peças soltas perto (roda, porta, painel) |
 | **D2 partido** | a fuselagem em 2 ou 3 grupos rígidos, partidos nas juntas | cada grupo desliza de 1 a 8 m e gira de 5 a 35°; ruptura nas pontas; de barriga (sem trem); os motores ao longo do sulco; às vezes uma asa solta ao lado; de 4 a 12 peças soltas e blocos miúdos |
 | **D3 destroçado** | o campo de destroços: cada seção sozinha ao longo do caminho, no t de 0 a 1 do estudo C, seção 5.2 | sulco e painéis em 0 a 0,15; motores e pernas em 0,15 a 0,45; asas em 0,35 a 0,7; cauda em 0,6 a 0,85, de pé em 60%; a fuselagem em 0,7 a 1. O espalhamento de lado é σ = 3 + 0,08·d. De 12 a 30 peças soltas (no máximo 30) e de 30 a 90 blocos miúdos |
-| **o fogo** (modificador do D2 e do D3, e do parado perto de uma explosão do terminal) | as seções a até R (10 a 25 m) do centro do fogo, que fica no tonel da asa | a cor e a cor 2 em fuligem 0x2E2C2A, ferrugem 3, sem vidro, a forma "sem a coroa" em 50% dos tonéis; o chão: `concreto_queimado` no pavimento e o bloco novo `chao_queimado` na terra. Custo zero de textura; o plano B é a camada `_queimado` |
+| **o fogo** (modificador do D2 e do D3, e do parado perto de uma explosão do terminal) | as seções a até R (10 a 25 m) do centro do fogo, que fica no tonel da asa | ⛑ 08/10/2026 (o desgaste refeito e a revisão): `PinturasDeAviao.ferrugem(grau, fogo, q)` = `QUEIMADO` (a fuligem na camada 5, com a regra dela) e `PinturasDeAviao.queimada` na cor e na cor 2 (não mais a fuligem 0x2E2C2A com a ferrugem 3: a `PinturasDeAviao.FULIGEM` saiu). O texto do plano: a cor e a cor 2 em fuligem 0x2E2C2A, ferrugem 3, sem vidro, a forma "sem a coroa" em 50% dos tonéis; o chão: `concreto_queimado` no pavimento e o bloco novo `chao_queimado` na terra. Custo zero de textura; o plano B é a camada `_queimado` (⛑ 08/10/2026, a revisão: o plano B foi usado, a camada 5, `<tipo>_ferrugem_5.png`, em um quarto da resolução: 0,11 MB no jato_medio) |
 
 **A pose pelos 3 apoios** (o estudo C, seção 2.5):
 - a ficha da família lista os apoios: a roda do nariz, as duas principais, o radome, o fundo das naceles, as pontas das asas, o cone de cauda e a barriga;

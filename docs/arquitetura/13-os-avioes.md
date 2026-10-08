@@ -1,7 +1,7 @@
 ---
 title: Os aviões — o mod Carros (M4A2a): a base (a seção, a montagem, o dono da célula, o desenho) e a fatia vertical (o jato_medio)
 atualizado: 08/10/2026
-cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e o roteiro m4a2a-fatia
+cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas)
 ---
 
 # Os aviões (mod Carros, M4A2a)
@@ -17,6 +17,11 @@ nome) nos 3 comprimentos. Ainda **não há avião nos aeroportos**: quem os põe
 integração na planta do aeroporto e a vitrine do devilsden_dev para ver.
 
 **Quase tudo é proposta do agente**, com os números medidos abaixo; o que o dono decide está em "O que o dono decide".
+
+⛑ 08/10/2026, o dono viu as primeiras fotos (`docs/design/fotos/m4a2a/`) e respondeu as duas perguntas
+([[../design/01-capitulo-1-ambientacao]], "Os ajustes vistos pelo dono, e o pedido do M4A2"): a ferrugem saía em manchas laranja
+grandes, a "pele de onça" dos carros, e ele escolheu "Mais fina e menos" (o DESGASTE refeito, abaixo); o casco fica o de placas
+("Placas, mais lisas"), e o tonel em degraus saiu do código, do gerador, da vitrine e da prévia.
 
 ## Como funciona
 
@@ -37,7 +42,11 @@ pedaços, como os outros veículos. O que muda:
 - a **variante da pintura 2** vai nos bits 24 a 27 dos acessórios (`TipoDeCarro.variantePintura2`): o tipo tem os PNG
   `<tipo>_pintura2_<k>.png` (a faixa das janelas, a barriga, as caudas, a nacele) e cada avião escolhe um.
 
-Os 31 tipos de antes não mudaram (o hash dos modelos e das texturas, sem as quebras de linha, é o mesmo: 761c82df…). As seções
+Os 31 tipos de antes não mudaram (o hash dos modelos e das texturas, sem as quebras de linha, é o mesmo: 761c82df…). ⛑ 08/10/2026,
+o desgaste refeito: os 31, gerados de novo por este gerador numa pasta à parte, saem byte a byte iguais aos do mod (240 arquivos: os 31
+`.bbmodel` sem o `\r`, os 209 PNG e a partícula; o hash, na ordem dos nomes, 010bf200…1925, antes e depois). Na revisão do
+desgaste (a camada 5), de novo: os 31 gerados numa pasta à parte, os 241 arquivos (os 31 `.bbmodel` sem o `\r`, os 209 PNG e a
+partícula) byte a byte iguais aos do mod, nenhum diferente (o hash na ordem das pastas e dos nomes, 852dc558…351e). As seções
 vêm depois deles no enum, e os blocos de âncora das partes b, c, d e e2 ficam no fim (cada parte escreve só no dela: o plano, 8.2).
 
 ### A família e a montagem (FamiliaDeAviao, Montagem)
@@ -111,11 +120,13 @@ desenho), o AvioesBaseTest e o VitrineDosAvioesTest (nada do desenho no chão).
 ### O casco e a arte (lab/veiculos/_aviao.py)
 - **O casco de placas giradas:** cada anel são 30 placas planas (a corda do círculo de raio 31,5 px, 2 px de espessura), cada uma
   girada no ângulo dela; a face de fora é a pintura ("casco") e a de dentro, um plano à parte com o interior (uma caixa de UV só
-  para as iguais). O nariz e a cauda são cones de anéis subdivididos. O **tonel em degraus** (`AVIAO_JM_TONEL_DEGRAUS`, o casco de
-  caixas em escada) é só a comparação do plano, 2.2: sai quando o dono escolher.
-- **A arte por posição:** as janelas (o furo, a moldura e o vidro), as portas (a linha), o tom e a ferrugem (o ruído 3D, os
-  escorridos abaixo das janelas), as máscaras das variantes da pintura 2 e a fuligem (só na camada 3 da ferrugem) saem da posição 3D
-  de cada texel: a arte corre sem emenda de uma placa para a outra e de uma seção para a outra.
+  para as iguais). O nariz e a cauda são cones de anéis subdivididos. ⛑ 08/10/2026: o dono escolheu as placas ("Placas, mais
+  lisas"); o tonel em degraus (o `AVIAO_JM_TONEL_DEGRAUS`, o casco de caixas em escada do vagão tanque, a comparação do plano, 2.2)
+  saiu do enum, do gerador (`tonel_degraus`, `vidros_degraus`, o `aviao_jm_tonel_degraus.py`), dos assets, da prévia (`--casco
+  degraus`) e da vitrine (a cena 2).
+- **A arte por posição:** as janelas (o furo, a moldura e o vidro), as portas (a linha), o tom, o desgaste (abaixo), as máscaras das
+  variantes da pintura 2 e a fuligem (só na camada 3 da ferrugem) saem da posição 3D de cada texel: a arte corre sem emenda de uma
+  placa para a outra e de uma seção para a outra.
 - **A face "nada"** sai com `"texture": null` no `.bbmodel`: o `ModeloDoCarro` monta só as faces desenhadas (o `Set<Direction>` do
   `addBox`, pelo `FacesDoModelo`: o X e o Y do modelo trocados, a "east" do gerador é o polígono WEST do Cube) e o empacotador só
   reserva a textura delas.
@@ -126,15 +137,87 @@ desenho), o AvioesBaseTest e o VitrineDosAvioesTest (nada do desenho no chão).
   de 12 chunks) e 0,078 m (1,25 px) a 256 (o máximo do desenho). Com 1,5 px de fundo, a pele vence a cinta até ~280 blocos: ela
   nunca pisca por cima da pele. ⛑ 08/10/2026, a revisão do M4A2a: a face de fora ficava 0,5 px abaixo da pele, e de ~160 blocos em
   diante a cinta podia vencer a placa (e ela não tem a pintura 2: as placas dela dividem uma caixa de UV). O AvioesBaseTest confere
-  a face de fora a 1,3 px ou mais abaixo da pele. O tonel em degraus (só a comparação) tem a cinta por fora, 2 px.
+  a face de fora a 1,3 px ou mais abaixo da pele.
 - **A ponta curva** da asa (o acessório "ponta_curva", sem o nome de marca: a crítica, 22) e **as pinturas** (`PinturasDeAviao`: só
   cores e faixas, sem letra, número, matrícula, bandeira ou emblema; a companhia local, as nacionais, as internacionais e o
   arrendado; nenhum detalhe em todos os aviões, a crítica 18: a asa cinza em 80%, cada variante do casco e da deriva entre 5% e
   95%).
 - **A barriga suja** (a crítica, 18): o escuro da parte de baixo da fuselagem e da nacele não fica na pintura (a base, que todo avião
-  desenha), e sim em pontos de sujeira nas camadas 2 e 3 da ferrugem (`tom_e_ferrugem`: até 22% e 40% dos texels de baixo, a cor
-  (104, 98, 90)); sai nos aviões com a ferrugem 2 ou 3, 80% dos D0 e D1. ⛑ 08/10/2026, a revisão do M4A2a: o termo estava no tom da
-  base, e a barriga escura saía em 100% dos aviões (e na metade de baixo da deriva).
+  desenha), e sim em pontos de sujeira nas camadas 2 e 3 da ferrugem (`BARRIGA_SUJA`, no `desgaste_do_parado`: até 22% e 40% dos
+  texels de baixo, a cor (104, 98, 90)); sai nos aviões com a ferrugem 2 ou 3, 80% dos D0 e D1. ⛑ 08/10/2026, a revisão do M4A2a: o
+  termo estava no tom da base, e a barriga escura saía em 100% dos aviões (e na metade de baixo da deriva).
+
+### O desgaste: o parado, o destroço e o queimado (⛑ 08/10/2026, o dono: "Mais fina e menos")
+A primeira foto do jato médio saiu com a ferrugem em manchas laranja grandes pela fuselagem e pelas asas (a regra das manchas dos
+carros: o ruído 3D acima de um limiar; na camada 3, de 43 a 57% da textura laranja e a maior mancha ligada até 7.662 texels), a
+"pele de onça" que o dono reprovou nos carros no M4a ([[../aprendizados/a-mancha-grande-vira-pele-de-onca]]). A escolha dele: "Mais
+fina e menos": o avião parado fica com a pintura desbotada e suja, e a ferrugem em pontos pequenos; a pesada, só nos destroços.
+
+**A REGRA, para toda família** (as partes b, c e d usam as mesmas funções do `lab/veiculos/_aviao.py`, seção "o desgaste"; proposta
+do agente, os números no `GRAUS`):
+- **O parado (D0 e D1; a ferrugem 1, 2 e 3: pouca, média e muita)** é a pintura DESBOTADA e SUJA. O desbote fica na pintura: o
+  `tom_da_pintura` (o cinza que o jogo tinge: as manchas largas do ruído de 11 px e o sol, `SOL`, 0,07 a mais no que olha para cima;
+  a cor já vem desbotada do `Pinturas.tom`). A sujeira e a ferrugem são PONTO, LINHA e ESCORRIDO nos lugares de onde vêm, por
+  classe de face (`classe_do_desgaste`):
+  - o **casco** (a fuselagem e a nacele): a sujeira na linha das **emendas** das chapas (em volta, a cada 32 px do z da seção; ao
+    longo, no meio de uma placa a cada 5 da volta: a coroa, a quilha e as linhas de cima e de baixo das janelas), a ferrugem nos
+    **rebites** delas; a ferrugem na **volta das janelas e das portas**; o **escorrido de sujeira** debaixo de cada janela (de cada
+    lado, uma chance por janela) e o **escorrido de ferrugem** (a cabeça e o fio de 3 a 9 px, as fontes sorteadas pela seção); os
+    **pontos** soltos; o **pó** no que olha para cima; a **barriga suja** (na 2 e na 3) e a **fuligem** atrás do motor (na 3);
+  - a **pele** (as asas, o profundor, a deriva, as carenagens, a ponta curva): o alumínio com o **óxido** (o giz claro, de pouco
+    contraste, em manchinhas pontilhadas de 2 a 8 px: o ruído de 3 px acima do limiar; a deriva pintada, menos), a ferrugem na
+    **linha das dobradiças** (o flap, o aileron, os lemes: a 1,5 px da linha, no plano da peça) e poucos pontos;
+  - o **aço** (a perna, o eixo e o toco do trem; o pilone): mais pontos de ferrugem, juntos em grupinhos, e o **óleo**;
+  - a **lona** (o escorregador) não enferruja; o metal à mostra fora do trem (os bordos de ataque, as cavernas, o radar) só leva o
+    destroço; as marcas dos amassados (os adesivos) levam pontos (`FERRUGEM_NA_MARCA`: 5, 12 e 25% da marca; o vinco dos carros
+    virava uma linha laranja).
+  Cada camada tem as marcas da de baixo (o mesmo acaso, a chance maior). O alumínio não cria mancha laranja: mesmo a "muita" é ponto e
+  escorrido. O acaso e o ruído de cada texel saem da posição dele no espaço (`acaso3d`, `ruido3d`): o mesmo ponto dá o mesmo valor
+  em todo pedaço da placa e na forma amassada.
+- **O destroço (D2 e D3; a ferrugem 4, `PinturasDeAviao.DESTROCO`)**: a corrosão pesada em manchas (a regra de antes: o ruído 3D,
+  mais embaixo e no que olha para cima, com os escorridos debaixo das janelas; o aço e o metal à mostra comem mais), numa **camada
+  própria**, o `<tipo>_ferrugem_4.png` (`camada_do_destroco` e `meia_resolucao`): em **tons de cinza** (o L, de 0,3 a 1) e em **meia
+  resolução** (a metade da largura e da altura: o `LayerDefinition` guarda o tamanho da textura do `.bbmodel`, e o u e o v vão de 0 a
+  1 no `ModelPart.Polygon`, então cada texel cobre 2 x 2 da pintura: um quarto da memória, 0,43 MB na família). O texel da meia
+  resolução só é opaco onde os 4 da pintura (ou dos detalhes) são visíveis e 2 ou mais têm a marca: nada aparece no furo da janela
+  nem fora da planta da asa. O `CarroRenderer` a tinge com a ferrugem (`TINTA_DO_DESTROCO`, 0x9C5424: do laranja ao marrom).
+- **O queimado (a ferrugem 5, `QUEIMADO`; ⛑ 08/10/2026, a revisão do desgaste)**: a FULIGEM com a **regra dela**, numa **camada
+  própria**, o `<tipo>_ferrugem_5.png` (`fuligem`, `plumas`, `camada_do_queimado` e `reduzir`), por cima da pintura desbotada pelo
+  calor (`PinturasDeAviao.queimada`: a cor e a cor 2 puxadas 75% para o pardo escuro 0x5C564E; a cor 2 viva apaga), que é o tom que
+  domina. **O fogo sobe:** a fuligem fica na coroa (o quadrado da altura, em manchas largas), nas **plumas** que saem de cada janela
+  (de cada lado) e de cada porta e contorno e sobem abrindo (de 10 a 26 px de altura, todas da seção inclinadas pelo mesmo vento, uma
+  abertura em quatro sem a pluma), na volta das aberturas, na borda rasgada da ruptura e nas cavernas à mostra (a coroa queimada), no
+  escape, na coroa e no pilone do motor, e na asa perto da raiz (a distância de verdade da fuselagem: a asa de fora começa onde a de
+  dentro acaba) e no que olha para cima; mais nas seções perto do centro do fogo, o tonel da asa (`PESO_DA_FULIGEM`: a fuselagem, a
+  asa de dentro e o motor 1; o nariz e a cauda 0,75; a asa de fora 0,6; o profundor e a deriva 0,5). **Nada de "baixo" e nenhum
+  escorrido para baixo.** O L sai da densidade lisa (de 0,92, a fuligem rala da borda, a 0,34, a grossa), e o jogo tinge com a
+  `TINTA_DO_QUEIMADO` (0x56524E: a borda clara fica perto da cor queimada, sem o degrau escuro da 0x3E3C3A de antes). Em **um quarto
+  da resolução** (`FULIGEM_FATOR`: cada texel cobre 4 x 4 da pintura; 0,11 MB na família; em meia resolução, 0,43 MB, a família
+  passaria do teto de 12 MB), opaco onde os 16 são visíveis e 12 têm a fuligem (com a metade, a fuligem de uma placa vazava até 2 px
+  na vizinha do PNG, e as placas de baixo ficavam com 3 a 7% de fuligem; com os 16, a borda de cada placa abria uma fresta clara).
+  Antes, o queimado foi a pintura na cor da fuligem com a ferrugem 3 (manchas laranja por cima do preto) e, no desgaste refeito, a
+  camada 4 do destroço tingida de preto: as manchas iguais pela seção inteira, mais densas embaixo e com os escorridos que descem das
+  janelas, uma camuflagem cinza na prévia (a revisão; [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]).
+- **Quem escolhe** (`PinturasDeAviao.ferrugem`): o D0 e o D1, pouca 20%, média 40%, muita 40%; o D2, muita 30% e destroço 70%; o
+  D3, sempre o destroço; com o fogo, o queimado. O sorteio gasta o mesmo número de antes (o vidro e o resto que vêm depois não
+  mudam). As tintas e o desbote do calor moram em dois lugares (o `_aviao.py`, para a prévia, e o `PinturasDeAviao`): o
+  AvioesBaseTest lê o Python e confere. **Que camada o jogo desenha** (`PinturasDeAviao.camada`): a ficha de 1 a 3, o
+  `<tipo>_ferrugem_<k>.png`; a 4, a camada do destroço; a 5, a do queimado. A que o tipo não tem cai na de baixo: o queimado sem a 5
+  desenha a 4 tingida com a fuligem (sem laranja, mas com as manchas do destroço), e a 4 sem a camada 4 (ou a 5 sem nenhuma das
+  duas) desenha a 3, a muita do parado.
+
+A prévia dos cinco (o avião montado do `lab/previa_carros.py --montado jato_medio --ferrugem 1..5`, não a foto do jogo; o queimado
+refeito na revisão, de 3/4 da frente e de 3/4 de trás): `docs/design/fotos/m4a2a/previa-m4a2a-desgaste.png`. **Antes de a parte
+e2 usar o queimado** (o fogo das cenas), o dono vê a prévia ou as fotos do roteiro `m4a2a-ferrugem` (o queimado de perto, a 40 m e
+de cima).
+
+**A família nova** usa o `desgaste` como está (o `pos_pintura` chama em toda face) e, se a geometria for outra, põe a dela em
+`m.desgaste = RegraDoDesgaste(raio=..., lado=..., cada_placa=..., passo_z=..., fontes_y=..., raio_da_nacele=...,
+alcance_da_fuligem=...)` e a altura das janelas na `Arte.y_janela`; as classes saem do material e do papel (o `casco`, as peças
+planas, o `aluminio` do trem, o `pilone`). Para a fuligem do queimado, cada peça plana diz onde fica a raiz dela (`m.s_da_raiz`,
+px da raiz da asa: a asa de fora começa na quebra) e a deriva tem a `m.planta_deriva`; as plumas saem das `Arte.janelas`, das
+`Arte.portas` e dos `Arte.contornos`, e o motor usa a `Arte.fuligem` (a lona não pega fuligem). Confira a prévia `--ferrugem 5`
+da família nova.
 
 ### Os amassados e a destruição (AmassadoDoAviao, FORMAS_AVIAO)
 O mesmo Amassado de 3 bits por zona, com as formas pelo PAPEL da seção (`AmassadoDoAviao` e o `FORMAS_AVIAO` do
@@ -162,6 +245,10 @@ caixa: serve só ao avião de rodas.
 - **De perto** (a menos de 48 m), as poltronas (o grupo "perto_poltronas") aparecem pelas janelas.
 - O `ModeloDoCarro` tolera os grupos dos carros que faltam (as portas, as rodas) e as variantes da pintura 2 (o
   `ModelosDosCarros` conta os PNG).
+- **A ferrugem 4 e a 5** (o destroço e o queimado; ⛑ 08/10/2026): o `ModelosDosCarros` acha o `<tipo>_ferrugem_4.png` (o
+  `ModeloDoCarro.destroco`) e o `<tipo>_ferrugem_5.png` (o `ModeloDoCarro.queimado`, desde a revisão; os dois null nos outros
+  veículos), e o `CarroRenderer` desenha a quarta passada com a camada que a `PinturasDeAviao.camada` escolhe, tingida pela
+  `PinturasDeAviao.tinta` da ferrugem da ficha; as fichas de 1 a 3 continuam com o `<tipo>_ferrugem_<k>.png`.
 
 ### O aeroporto (os pontos de integração)
 Nada de avião no aeroporto nesta parte. A `PlantaDoAeroporto` ganha o registro `Acidente` (o tipo, o primeiro toque, a direção, o
@@ -170,32 +257,40 @@ no fim. O caminhão da escada continua o mesmo; a porta 1E do jato_medio fica a 
 e a lança é a `NoAeroporto.lancaPara` dela.
 
 ### A vitrine (VitrineDosAvioes; [[05-ferramentas-de-teste]])
-`/dd aviao vitrine jato_medio` limpa um pátio de concreto a sudeste de quem chamou e põe 8 cenas: o curto sem a ponta curva, o
-médio com o caminhão da escada na porta 1E (a porta aberta), o médio com o casco em degraus (a comparação), o longo, o de nariz no
-chão, o partido em 2, o destroçado (as seções espalhadas) e o queimado. As poses de nariz no chão, do partido e do queimado são as
+`/dd aviao vitrine jato_medio` limpa um pátio de concreto a sudeste de quem chamou e põe 8 cenas: o curto sem a ponta curva com a
+ferrugem pouca, o médio com o caminhão da escada na porta 1E (a porta aberta) com a média, o mesmo médio com a muita (⛑ 08/10/2026:
+era o casco em degraus; a comparação dos graus é "ir 1 par"), o longo (a ferrugem do sorteio), o de nariz no chão, o partido em 2
+(o destroço), o destroçado (as seções espalhadas; o destroço) e o queimado (a pintura desbotada pelo calor e a fuligem); a ferrugem
+de cada cena está no `VitrineDosAvioes.FERRUGEM_DAS_CENAS`. As poses de nariz no chão, do partido e do queimado são as
 dos 3 apoios com as guardas e o centro de massa. No destroçado, cada seção solta (sem o trem, nem o quebrado) fica apoiada no ponto
 mais baixo do DESENHO dela (`DesenhoDoModelo`; `VitrineDosAvioes.ENTERRADA`, 0,02 bloco abaixo do chão), e a que encosta numa já
 posta (a `CaixaAlta`, a menos de 0,4 bloco) ou sai do quadro sorteia o lugar de novo, cada vez mais longe (⛑ 08/10/2026, a revisão
 do M4A2a: as seções se atravessavam, a deriva no profundor 0,93 m, e o trem quebrado da seção girada ficava no ar ou no chão).
 `/dd aviao ir N VISTA DIST ALT` leva a câmera. Cada seção entra pelo `Estacionar.colocar` com o grupo, como entrará no aeroporto.
-O roteiro das fotos: `mods/dev/roteiros/m4a2a-fatia.txt`.
+Os roteiros das fotos: `mods/dev/roteiros/m4a2a-fatia.txt` (a fatia, fotografada em 08/10/2026 com o desgaste de antes e a cena 2
+em degraus; agora a cena 2 é a muita) e
+`mods/dev/roteiros/m4a2a-ferrugem.txt` (o desgaste refeito: os três graus de perto e lado a lado, o destroço e o queimado).
 
 ## Como acrescentar uma família (as partes b, c e d)
 
 1. O gerador da família, como o `lab/veiculos/_aviao.py` (ou ele mesmo, com os números da família): as seções, os apoios, a porta,
    o meio e a planta; um `lab/veiculos/aviao_<sigla>_<papel>.py` por seção, com o `META` literal (o tipo, a categoria AVIAO, a família,
    o papel, a massa, as chances dos acessórios).
-2. `python lab/gera_carros.py aviao_<sigla>_<papel> ...` escreve os modelos e as texturas; veja com `python lab/previa_carros.py
-   --montado <familia>` (as seis vistas; `--casco`, `--toneis`, `--ponta`, `--ferrugem`, `--cor`).
+2. `python lab/gera_carros.py aviao_<sigla>_<papel> ...` escreve os modelos e as texturas (com a camada 4 do destroço e a 5 do
+   queimado); veja com `python lab/previa_carros.py --montado <familia>` (as seis vistas; `--toneis`, `--ponta`, `--ferrugem 1..5`, `--cor`). O desgaste
+   é o do `_aviao.py` ("O desgaste", acima): a família só põe a geometria dela (`RegraDoDesgaste`, `Arte.y_janela`); nada de
+   ferrugem própria em manchas no parado.
 3. `python lab/tipos_java.py aviao_<sigla>_...` imprime as fichas (cole no bloco de âncora da parte, no fim do enum do
    TipoDeCarro: nunca antes dos de outra parte) e `python lab/tipos_java.py --familia <familia>` escreve a classe da família
    (registre no bloco de âncora de `FamiliasDeAviao`).
 4. Meça a textura (a soma dos PNG) contra o teto da parte (o plano, 7.1) antes de dar por pronta.
-5. Rode o AvioesBaseTest (ele cobre toda seção de avião do enum) e o build; a vitrine aceita a família pelo id.
+5. Rode o AvioesBaseTest (ele cobre toda seção de avião do enum: o desgaste também, a pele laranja de cada grau abaixo do teto e
+   nenhuma mancha laranja grande, a camada 4 cinza e em meia resolução, a 5 cinza, em um quarto, sem laranja, subindo e longe da
+   mancha do destroço) e o build; a vitrine aceita a família pelo id.
 
 ## Medido
 
-### Na conta (AvioesBaseTest, 28 testes, 08/10/2026)
+### Na conta (AvioesBaseTest, 33 testes, 08/10/2026; os 5 do desgaste no fim)
 Cada teste confere os dados de verdade e, uma vez, um dado estragado de propósito (a prova de que ele sabe falhar). ⛑ 08/10/2026, a
 revisão do M4A2a: 6 testes não tinham a prova (as medidas e os grupos, as células das caixas, o vidro e os detalhes, as variantes
 da pintura 2, a caixa com a altura e a família inteira); agora têm (a ficha 1 px mais larga, as caixas 2 blocos mais altas, um vidro
@@ -226,9 +321,38 @@ sem o par, o PNG da variante 2 faltando, a carreta na altura da asa, a família 
   mínimo abaixo de 5 ms e a mediana 20 vezes abaixo da de antes.
 - **A barriga suja:** na pintura, o cinza de baixo e o do lado a no máximo 2,2 tons (de 212,5 a 217,1); os pontos sujos só nas
   camadas 2 e 3 (de 133 a 414 por tipo nas placas de baixo; 0 na camada 1).
+- **O desgaste do parado** (o desgaste refeito; `aFerrugemDoAviaoParadoEFinaEMenos`): na pele de cada tipo (os texels opacos da
+  pintura nas peças normais, sem as formas dos amassados, os acessórios e o vidro), a parte laranja na pouca, na média e na muita: o
+  nariz 0,30 / 0,88 / 1,95%, o tonel a 0,35 / 0,96 / 2,25%, o b 0,32 / 0,99 / 2,09%, o tonel da asa 0,26 / 0,76 / 1,80%, a cauda
+  0,28 / 0,82 / 1,75%, a deriva 0,53 / 1,17 / 2,05%, o profundor 1,19 / 1,94 / 3,45%, a asa de dentro 0,53 / 0,91 / 1,71%, a de fora
+  0,69 / 1,26 / 2,18%, o motor 0,77 / 1,60 / 3,20% (os tetos, 1,5 / 3 / 6%); a pele com alguma marca (a sujeira junto) de 1,5 a 6% na
+  pouca, de 4,5 a 12% na média e de 10 a 21% na muita; a maior mancha laranja ligada (4 vizinhos, em todo o PNG, as marcas dos
+  amassados junto) de 1 a 10 texels (o teto, 24). Antes, medido nos mesmos PNG (a textura toda): na camada 3, de 43 a 57% laranja e
+  a maior mancha até 7.662 texels (o tonel da asa); na 1, já de 2 a 9%. As provas: a mancha de 12 x 12 posta de propósito na camada 3
+  do tonel, os números de antes e os graus iguais.
+- **O destroço e o queimado** (`oDestrocoEPesadoEOQueimadoNaoTemLaranja`): a camada 4 de todo tipo com a metade da pintura (256 de
+  largura), só cinza e nada fora do que se vê; ela cobre de 43 a 65% da seção (a fuselagem, de 55 a 65%, com a maior mancha de 500 a
+  3.006 texels: o teto de baixo, 35% e 200); tingida com a ferrugem, 100% laranja; com a fuligem (o queimado que caísse nela), 0
+  texel laranja. Nenhuma cor de esquema (as do corpo, as cor 2, o alumínio, as cores das cidades) sai laranja depois do calor. As
+  provas: um texel colorido, um fora do que se vê e a cor 2 laranja do NA2 sem o calor.
+- **A fuligem do queimado** (`aFuligemDoQueimadoSobeENaoEAManchaDoDestroco`, a revisão): a camada 5 de todo tipo com um quarto da
+  pintura (128 de largura), só cinza, nada fora do que se vê, 0 texel laranja com a tinta. Nas placas do casco da fuselagem (o meio da
+  face): acima das janelas (y de 14 a 26) de 31 a 85% com a fuligem, abaixo delas (y de -6 a 6) de 0 a 2,4%, embaixo (y abaixo de
+  -15) de 0,9 a 1,6% (os tetos: embaixo 5%; acima, o dobro de abaixo mais 10%); a casca toda, de 18 a 33% (a cor queimada domina). Em
+  comum com a mancha do destroço (a interseção sobre a união), de 0 a 0,43 (o teto, 0,5). A maior mancha ligada da fuligem grossa (o L
+  até 0,5), de 0 a 221 texels (a coroa do tonel b; o teto, 400). As provas: a máscara do destroço no lugar da fuligem (acima das
+  janelas 49,6%, abaixo 45,3%, embaixo 74,9%: não sobe; toda em comum), a seção toda preta (passa do teto da mancha), um texel fora do
+  que se vê e um colorido.
+- **A camada que o jogo desenha** (`aCamadaQueOJogoDesenhaPelaFerrugem`): a `PinturasDeAviao.camada` de cada ferrugem, com e sem as
+  camadas 4 e 5 (o queimado sem a 5 cai na 4; a 4 sem a 4, e a 5 sem as duas, caem na 3), e todo avião com as duas. A prova: a
+  regra de antes da revisão (o queimado na camada 4).
+- **Quem escolhe a ferrugem** (`aFerrugemPeloGrauDeDestruicao`, 20 mil de cada): o D0 e o D1, 20 / 40 / 40% na pouca, na média e na
+  muita, nenhum pesado; o D2, a muita 30% e o destroço 70%; o D3, o destroço; com o fogo, o queimado. A prova: a regra de antes (o fogo
+  e o D3 na 3).
 
 ### Na conta (VitrineDosAvioesTest, 08/10/2026)
-As 8 cenas cabem no quadro delas (60 x 72 blocos, até 30 de altura, as células até um bloco abaixo do chão), toda seção tem o
+A ferrugem de cada cena (`aFerrugemDeCadaCena`, o desgaste refeito): a pouca, a média e a muita nas cenas 0, 1 e 2, o destroço no
+partido e no destroçado, o queimado sem cor laranja, os outros parados (de 1 a 3). As 8 cenas cabem no quadro delas (60 x 72 blocos, até 30 de altura, as células até um bloco abaixo do chão), toda seção tem o
 bloco do meio e o caminhão da escada não entra no avião. E o desenho (a revisão do M4A2a): nenhum ponto do desenho entra no chão
 mais que 0,06 bloco (o pior, 0,031, no partido; o destroçado, 0,020, a ENTERRADA), nenhum acessório sai das caixas da seção mais
 que 0,5 bloco (o pior, 0,13) e nenhum par de seções se cruza (0 em
@@ -237,21 +361,27 @@ caixa) e duas seções no mesmo lugar. **A conta de um avião** (as partes, as s
 o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes dos outros mods rodando junto.
 
 ### Os números da fatia (08/10/2026)
-- **Textura:** o jato_medio inteiro, 11,34 MB (RGBA, sem mipmap; o tonel em degraus, a comparação, mais 2,29 MB); o teto do plano
-  para a parte, 12 MB. Por seção: o nariz e a cauda 1,84 MB, o tonel da asa 1,61, cada tonel 1,15, a deriva 1,18 (as 4 variantes),
-  a asa de dentro 0,82, o motor 0,79, a asa de fora e o profundor 0,49. Os 31 de antes: 118,4 MB.
+- **Textura:** o jato_medio inteiro, 11,87 MB (RGBA, sem mipmap; medido de novo em 08/10/2026, com o desgaste refeito: eram 11,34
+  MB, e a camada 4 do destroço, em meia resolução, custa 0,43 MB; em resolução cheia custaria 1,70 MB e passaria do teto; o tonel em
+  degraus, 2,29 MB, saiu; na revisão, a camada 5 da fuligem, em um quarto, 0,11 MB: eram 11,76); o teto do plano para a parte, 12
+  MB. Por seção (sem a camada 5, que soma de 0,006 a 0,016 MB por tipo): o nariz e a cauda 1,90 MB, o tonel da asa 1,66, cada tonel
+  1,19, a deriva 1,21 (as 4 variantes), a asa de dentro 0,86, o motor 0,82, a asa de fora e o profundor 0,52. Os 31 de antes: 118,4 MB.
 - **A extrapolação (o P1):** pela área da casca (o diâmetro x o comprimento das seções diferentes) e das peças planas, com a mesma
   técnica: o jato regional ~8 MB, o turbo-hélice ~6, o bimotor e o teco-teco ~2 a 3 cada (o piso de 512 de largura por PNG), o
   jato largo ~22 MB (acima dos 16 do plano: os cortes do 7.1 valem lá). A soma das 6 famílias, ~52 MB, mais os ~4 da e2: cabe nos
-  60 MB que o plano pede ao dono.
+  60 MB que o plano pede ao dono. A camada 4 do desgaste soma ~4% a cada família (um quarto de uma camada) e a 5 ~1% (um
+  dezesseis avos; ~55 MB nas 6).
 - **Geometria** (a forma normal, sem o vidro trincado): o nariz 1.096 cubos e 1.098 faces, a cauda 1.461 e 1.465, o tonel 198, o
   tonel da asa 199, o motor 176, as peças planas 9 a 11; o médio montado, 3.580 cubos, 3.703 faces, 14.812 vértices por passada (o
   teto do plano: 35 mil), mais 1.840 das poltronas de perto; com as 4 passadas, 59.248.
-- **O gerador:** as 11 seções em 45 s (o nariz e a cauda ~8 s cada).
+- **O gerador:** as 11 seções em 45 s (o nariz e a cauda ~8 s cada); com o desgaste refeito, as 10 seções em 27 s.
 
 ## O que o dono decide
-- **P1, o orçamento de textura:** medido 11,34 MB na fatia; a extrapolação acima.
-- **O casco:** as placas giradas ou os degraus (a vitrine, a cena 1 e a 2, e as fotos do par); o que perder sai do código.
+- **P1, o orçamento de textura:** medido 11,87 MB na fatia (08/10/2026, com as camadas 4 e 5); a extrapolação acima.
+- **O casco:** decidido em 08/10/2026, as placas ("Placas, mais lisas"); o tonel em degraus saiu do código.
+- **A ferrugem:** decidido em 08/10/2026, "Mais fina e menos"; os graus do parado, o destroço e o queimado refeitos ("O desgaste") esperam
+  as fotos no jogo (o roteiro m4a2a-ferrugem). O queimado com a regra própria da fuligem (a revisão) é proposta do agente: o dono vê a
+  prévia ou as fotos antes de a parte e2 usar o fogo.
 - As outras perguntas do plano (P2 a P5) são das partes seguintes.
 
 ## O que medir no jogo (nada foi medido no jogo nesta parte)
@@ -263,6 +393,11 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
 - A distância em que o avião aparece com o alcance de 12 chunks (~192 blocos: as seções da borda chegam com os chunks).
 - O destroçado e o queimado na vitrine (as poses novas: a seção solta no ponto mais baixo do desenho; o médio queimado tombado para
   trás) e a barriga suja de perto (os pontos da camada 2 e 3).
+- **O desgaste refeito** (o roteiro `m4a2a-ferrugem.txt`; nada medido no jogo ainda): os três graus do parado lado a lado a 10, 40 e
+  120 m (a 40 m, a pouca não pode parecer nova, nem a muita camuflagem), as linhas das emendas de longe (se viram uma grade), o óxido
+  da asa de cima, o destroço (a camada 4 em meia resolução: os blocos de 2 x 2 de perto) e o queimado (a fuligem da camada 5 por
+  cima da pintura desbotada, sem laranja: se os blocos de 4 x 4 incomodam de perto, se as plumas das janelas leem como fumaça e se a
+  coroa preta de cima não vira uma faixa igual em todo avião queimado).
 - O caminhão da escada na porta (a plataforma na soleira) e a porta aberta.
 
 ## Onde quebra, e como se percebe
@@ -288,6 +423,19 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
   para ver se é ela.
 - **A textura rosa e preta numa variante:** falta o `<tipo>_pintura2_<k>.png` daquela variante (o
   `asVariantesDaPintura2FicamNosBitsAltosEOsPngsExistem` confere as que a pintura usa).
+- **A ferrugem voltou a parecer camuflagem no avião parado:** alguém pôs manchas (o ruído com limiar) nas camadas 1 a 3, ou subiu as
+  chances do `GRAUS`; o `aFerrugemDoAviaoParadoEFinaEMenos` pega pela parte laranja da pele e pela maior mancha ligada.
+- **O destroçado com pontos finos em vez da corrosão pesada, e o queimado com pontos laranja:** a ficha com a ferrugem 4 num tipo
+  sem o `<tipo>_ferrugem_4.png`, ou com a 5 num tipo sem o `_ferrugem_4.png` e sem o `_ferrugem_5.png` (a `PinturasDeAviao.camada`
+  cai na 3, a muita do parado); **o queimado com as manchas do destroço:** o tipo sem o `<tipo>_ferrugem_5.png` (cai na 4 tingida
+  com a fuligem: sem laranja); **o queimado laranja:** a tinta trocada. O
+  `oDestrocoEPesadoEOQueimadoNaoTemLaranja`, o `aFuligemDoQueimadoSobeENaoEAManchaDoDestroco` e o
+  `aCamadaQueOJogoDesenhaPelaFerrugem` conferem os PNG de todo tipo de avião, as tintas e a escolha.
+- **O queimado voltou a parecer camuflagem cinza:** alguém pôs a máscara do destroço (ou outro ruído com limiar igual pela seção) na
+  fuligem, com o "baixo" ou com os escorridos para baixo; o `aFuligemDoQueimadoSobeENaoEAManchaDoDestroco` pega pela altura (acima e
+  abaixo das janelas, embaixo) e pela parte em comum com o destroço.
+- **Pontinhos de ferrugem no furo da janela ou fora da asa, no destroço ou no queimado:** a camada 4 (ou a 5) com um texel opaco
+  onde o bloco 2 x 2 (4 x 4) da pintura não é todo visível (o `reduzir` mudou); os mesmos testes pegam.
 
 ## O que conferir antes de mexer
 - **O modelo de uma seção e a ficha andam juntos:** mudou o `_aviao.py`, gere o tipo (`lab/gera_carros.py`), as fichas (`lab/tipos_java.py`)
@@ -295,10 +443,14 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
 - **A ordem do enum:** as seções novas entram só no bloco de âncora da parte; um tipo no meio dos de antes muda a Mistura e a ficha
   guardada (o TrensTest trava os 31 de antes).
 - **A tabela das formas** mora em dois lugares (o `FORMAS_AVIAO` e o `AmassadoDoAviao`): o teste lê as duas.
+- **As tintas das camadas 4 e 5, o desbote do calor e a redução da fuligem** moram em dois lugares (o `TINTA_DO_DESTROCO`, o
+  `TINTA_DO_QUEIMADO`, o `CALOR`, o `QUEIMA` e o `FULIGEM_FATOR` do `_aviao.py`, para a prévia e o gerador, e os do
+  `PinturasDeAviao` e do AvioesBaseTest): o teste lê o Python. A ferrugem 4 e a 5 são só dos aviões: os outros veículos nunca recebem
+  mais que 3 (a `PinturasDeAviao.camada` cai na 3 se o tipo não tem a camada 4).
 - **Os sais:** o da ficha e da pintura de cada seção é `Montagem.SAL_FICHA` (0xCA77_0014): os tonéis (a variante e o giro) e a
   escolha das nacionais e das internacionais do mundo (`PinturasDeAviao.salDoMundo`: o 0xCA77_0014 com o índice da lista, 1 ou 2,
   nos 32 bits de cima; ⛑ 08/10/2026, a revisão do M4A2a: eram os sais 0x0A_C1 e 0x0A_C2, fora da faixa e desta lista). Os
   0xCA77_0013, 0015 e 0016 e os canais 1358 a 1365 das Ruínas ficam para as partes seguintes (o plano, 6.4).
 - **A textura:** cada seção nova custa linhas; meça os PNG antes de dar por pronta (o plano, 7.1).
 
-Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]
+Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

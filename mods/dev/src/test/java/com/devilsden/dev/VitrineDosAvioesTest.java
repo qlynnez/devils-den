@@ -18,6 +18,7 @@ import com.devilsden.carros.FamiliaDeAviao;
 import com.devilsden.carros.FamiliasDeAviao;
 import com.devilsden.carros.Montagem;
 import com.devilsden.carros.Pegada;
+import com.devilsden.carros.PinturasDeAviao;
 import com.devilsden.carros.Postura;
 
 import net.minecraft.core.BlockPos;
@@ -106,6 +107,43 @@ class VitrineDosAvioesTest {
 			}
 		}
 		return problemas;
+	}
+
+	/**
+	 * A ferrugem das cenas (⛑ 08/10/2026, o desgaste refeito): as fixas (VitrineDosAvioes.FERRUGEM_DAS_CENAS: o parado pouca, média e
+	 * muita, o partido no destroço, o queimado), o destroçado no destroço, os outros parados (de 1 a 3: a pesada só nos destroços), e a
+	 * cor do queimado sem laranja (a desbotada pelo calor).
+	 */
+	@Test
+	void aFerrugemDeCadaCena() {
+		FamiliaDeAviao f = FamiliasDeAviao.porId("jato_medio");
+		List<String> problemas = new ArrayList<>();
+		for (int k = 0; k < VitrineDosAvioes.CENAS.length; k++) {
+			problemas.addAll(ferrugem(k, VitrineDosAvioes.cena(k, f, 100.5 + k * VitrineDosAvioes.SX, 64, 200.5), VitrineDosAvioes.FERRUGEM_DAS_CENAS[k]));
+		}
+		assertEquals(List.of(), problemas);
+		// a prova: a cena 1 (a média) conferida com a ferrugem da cena 2 (a muita)
+		assertTrue(!ferrugem(1, VitrineDosAvioes.cena(1, f, 100.5, 64, 200.5), VitrineDosAvioes.FERRUGEM_DAS_CENAS[2]).isEmpty(), "a prova da ferrugem");
+	}
+
+	private static List<String> ferrugem(int k, VitrineDosAvioes.Cena c, int pedida) {
+		List<String> p = new ArrayList<>();
+		for (Carro s : c.secoes) {
+			int f = s.ferrugem();
+			boolean certa = pedida > 0 ? f == pedida : k == 6 ? f == PinturasDeAviao.DESTROCO : f >= 1 && f <= 3;
+			if (!certa) {
+				p.add(k + " " + s.tipo() + ": a ferrugem " + f + " (a cena pede " + (pedida > 0 ? pedida : k == 6 ? "o destroço" : "o parado") + ")");
+				break;
+			}
+			int r = (s.cor() >> 16) & 255;
+			int g = (s.cor() >> 8) & 255;
+			int b = s.cor() & 255;
+			if (f == PinturasDeAviao.QUEIMADO && r >= 60 && r * 10 >= 14 * g && g * 10 >= 11 * b) {
+				p.add(k + " " + s.tipo() + ": o queimado laranja " + Integer.toHexString(s.cor()));
+				break;
+			}
+		}
+		return p;
 	}
 
 	/**
