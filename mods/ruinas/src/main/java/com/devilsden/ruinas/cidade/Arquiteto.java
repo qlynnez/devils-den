@@ -61,7 +61,7 @@ public final class Arquiteto {
 			case TERMINAL, HANGAR, TORRE_DE_CONTROLE, TANQUES -> PrediosDoAeroporto.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 			case ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA -> PrediosDaFerrovia.desenhar(p.tipo(), w, d, p.andares(), p.estado(),
 					p.semente(), r);
-			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
+			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 		Volume v = desenho.volume().girado(p.frente());
 		if (p.tipo() != Tipo.PRACA) {

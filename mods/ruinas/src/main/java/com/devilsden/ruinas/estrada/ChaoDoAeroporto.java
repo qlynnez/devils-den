@@ -6,7 +6,6 @@ import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Biruta;
-import com.devilsden.ruinas.bloco.Equipamento;
 import com.devilsden.ruinas.bloco.LuzDePista;
 import com.devilsden.ruinas.bloco.PlacaDeConcreto;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
@@ -36,7 +35,9 @@ import net.minecraft.world.level.block.state.BlockState;
  *   a borda rachada com o entulho, os pedaços arremessados);
  * - mobiliar (depois das ruas, dos trilhos e dos postes, antes dos prédios): a cerca de alambrado, os mastros de luz do
  *   pátio, as luzes de borda da pista, as birutas, as luzes de aproximação (as de fora da cerca, no chão natural) e os
- *   equipamentos de solo. Nada fica voando: cada peça só nasce em cima de chão firme e no lugar livre.
+ *   tambores do pátio. Nada fica voando: cada peça só nasce em cima de chão firme e no lugar livre. Os equipamentos de solo
+ *   (o caminhão da escada, o trator e as carretas de bagagem) são veículos do mod Carros desde o ajuste do M4A1 (07/10/2026:
+ *   NoAeroporto, no gancho Estrada.DEPOIS).
  * As ruas de dentro e o acesso são trechos (a Estrada os constrói, vendo o chão já em H); os prédios, da Construcao.
  */
 public final class ChaoDoAeroporto {
@@ -277,14 +278,6 @@ public final class ChaoDoAeroporto {
 				colocarSeLivre(level, pos.set(o.x(), h + o.altura() + 1, o.z()), BlocosDoAeroporto.BIRUTA.defaultBlockState()
 						.setValue(HorizontalDirectionalBlock.FACING, rumo).setValue(Biruta.ESTADO, e));
 				return true;
-			}
-			case CARRETA, ESCADA -> {
-				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {
-					return false;
-				}
-				Block bloco = o.coisa() == PlantaDoAeroporto.Coisa.CARRETA ? BlocosDoAeroporto.CARRETA_DE_BAGAGEM : BlocosDoAeroporto.ESCADA_DE_EMBARQUE;
-				return colocarSeLivre(level, pos.set(o.x(), h + 1, o.z()), bloco.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
-						.setValue(Equipamento.ESTADO, o.estado() == 1 ? Equipamento.Estado.VIRADA : Equipamento.Estado.INTEIRA));
 			}
 			case TAMBOR, PNEUS -> {
 				if (!noChunk || !firme(level, pos, o.x(), h, o.z())) {

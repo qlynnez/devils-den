@@ -6,8 +6,6 @@
   "block.devilsden_ruinas.concreto_queimado": "Burnt Concrete",
   "block.devilsden_ruinas.luz_de_pista": "Runway Light",
   "block.devilsden_ruinas.biruta": "Windsock",
-  "block.devilsden_ruinas.carreta_de_bagagem": "Baggage Cart",
-  "block.devilsden_ruinas.escada_de_embarque": "Boarding Stairs",
   "block.devilsden_ruinas.asfalto": "Asphalt",
   "block.devilsden_ruinas.asfalto_rachado": "Cracked Asphalt",
   "block.devilsden_ruinas.asfalto_arenoso": "Sandy Asphalt",
@@ -101,5 +99,6 @@
   "block.devilsden_ruinas.placa_do_metro": "Subway Sign",
   "block.devilsden_ruinas.conteiner": "Shipping Container",
   "block.devilsden_ruinas.letreiro_estacao": "Station Sign",
-  "block.devilsden_ruinas.relogio": "Stopped Clock"
+  "block.devilsden_ruinas.relogio": "Stopped Clock",
+  "block.devilsden_ruinas.pallet": "Pallet"
 }

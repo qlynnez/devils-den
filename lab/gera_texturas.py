@@ -2157,8 +2157,9 @@ def geradores_da_cancela():
 # --------------------------------------------------------------------------- o aeroporto (M4A1d)
 # A pista e o patio de placas de concreto (com a junta de selante a cada 5 blocos, na borda norte ou oeste), as pinturas
 # (o bloco inteiro pintado: so' a tinta, nenhuma letra; os numeros da cabeceira sao desenhados pela planta, bloco a bloco),
-# a faixa fina do eixo da taxiway, o concreto queimado, a luz de pista, a biruta, a carreta de bagagem e a escada de
-# embarque. Sementes 9901 a 9920.
+# a faixa fina do eixo da taxiway, o concreto queimado, a luz de pista e a biruta. Sementes 9901 a 9915 (as 9916 a 9920 eram
+# da carreta de bagagem, da escada de embarque e da roda de 1 bloco, que sairam no ajuste do M4A1, 07/10/2026: sao veiculos do
+# mod Carros, em escala real; as sementes ficam sem uso).
 def _placa_base(rng):
     """A placa de concreto da pista: mais clara e mais lisa que o da ponte, o agregado fino, as manchas de chuva."""
     v = normalizar(0.45 * rng.random((N, N)) + 0.35 * ruido(rng, 8) + 0.20 * ruido(rng, 4))
@@ -2287,54 +2288,6 @@ BIRUTA_LARANJA = ["#94481F", "#A55225", "#B65C2B"]
 BIRUTA_BRANCA = ["#AFA99B", "#BDB7A9", "#C9C3B5"]
 
 
-def carreta_de_bagagem():
-    """O chassi da carreta: a chapa pintada de cinza-azulado, gasta, com a ferrugem."""
-    rng = np.random.default_rng(9916)
-    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 8)), ["#3C464E", "#46525A", "#515E66"])
-    return _ferrugem(img, rng, 0.7)
-
-
-def carreta_estrado():
-    """O estrado da carreta: a chapa xadrez (os relevos em diagonal), cinza, gasta."""
-    rng = np.random.default_rng(9917)
-    img = paleta(normalizar(rng.random((N, N))), ["#57554F", "#62605A", "#6D6B65"])
-    for y in range(N):
-        for x in range(N):
-            if (x + 2 * y) % 6 == 0 or (2 * x - y) % 6 == 3:
-                img[y, x] += 18
-    return _ferrugem(img, rng, 0.75)
-
-
-def escada_de_embarque():
-    """O caminhao da escada: a pintura creme do aeroporto, gasta, com a ferrugem e a faixa escura de baixo."""
-    rng = np.random.default_rng(9918)
-    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#ADA27A", "#BBB087", "#C6BB92"])
-    img[12:, :] = paleta(normalizar(rng.random((N, N))), ["#3A3A38", "#44443F"])[12:, :]
-    img = _ferrugem(img, rng, 0.68)
-    return _envelhecer(img, rng, 0.05, 0.1)
-
-
-def escada_degrau():
-    """O degrau de grade: as barras de aco e os vaos escuros."""
-    rng = np.random.default_rng(9919)
-    img = paleta(normalizar(rng.random((N, N))), ["#55524D", "#615E58", "#6C6963"])
-    for y in range(N):
-        for x in range(N):
-            if x % 3 == 1 and y % 4 != 0:
-                img[y, x] = hexa("#1E1D1B")
-    return _ferrugem(img, rng, 0.72)
-
-
-def roda():
-    """O pneu gasto (a borracha quase preta) com o cubo de metal no meio."""
-    rng = np.random.default_rng(9920)
-    img = paleta(normalizar(rng.random((N, N))), ["#1C1C1D", "#232324", "#2B2B2D"])
-    yy, xx = np.mgrid[0:N, 0:N]
-    cubo = (xx - 7.5) ** 2 + (yy - 7.5) ** 2 < 9
-    img[cubo] = paleta(normalizar(rng.random((N, N))), ["#55524D", "#64615B"])[cubo]
-    return img
-
-
 def geradores_do_aeroporto():
     """As entradas (mod, nome, gerador) do aeroporto para a lista GERADORES."""
     m = "devilsden_ruinas"
@@ -2345,9 +2298,7 @@ def geradores_do_aeroporto():
             (m, "luz_de_pista_quebrada", luz_de_pista_quebrada),
             (m, "biruta_laranja", lambda: _pano(9912, BIRUTA_LARANJA, False)), (m, "biruta_branca", lambda: _pano(9913, BIRUTA_BRANCA, False)),
             (m, "biruta_laranja_rasgada", lambda: _pano(9914, BIRUTA_LARANJA, True)),
-            (m, "biruta_branca_rasgada", lambda: _pano(9915, BIRUTA_BRANCA, True)),
-            (m, "carreta_de_bagagem", carreta_de_bagagem), (m, "carreta_estrado", carreta_estrado),
-            (m, "escada_de_embarque", escada_de_embarque), (m, "escada_degrau", escada_degrau), (m, "roda", roda)]
+            (m, "biruta_branca_rasgada", lambda: _pano(9915, BIRUTA_BRANCA, True))]
 # ------------------------------------------------- o terminal de carga e a estacao (M4A1b)
 # Sementes 9801 a 9835 (a faixa 9801-9849 e' do M4A1b; 9901-9920 sao do aeroporto, M4A1d). O conteiner das pilhas (seis cores desbotadas, a chapa ondulada com a ferrugem escorrendo; o teto
 # com a onda atravessada; a folha da porta com as duas barras da tranca, simetrica: as duas folhas da ponta usam a mesma; a
@@ -2499,6 +2450,80 @@ def _relogio(hora):
     return _envelhecer(img, rng, 0.04, 0.1)
 
 
+# ------------------------------------------------------------------- a logistica (o ajuste do M4A1, 07/10/2026)
+# O pallet de madeira (as tabuas de pinho cinza do tempo, com os pregos; o toco), e a carga em cima dele: o papelao das caixas
+# (a fita, sem nada escrito), o saco de rafia, o filme de embrulhar e a cinta. Sementes 9971 a 9976.
+def pallet_madeira():
+    """A tabua do pallet: o pinho desbotado e cinza do tempo, os veios ao comprido (em x), as manchas e os pregos nas pontas."""
+    rng = np.random.default_rng(9971)
+    v = normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 4))
+    img = paleta(v, ["#8A7A5E", "#978568", "#A49274", "#B09F80"])
+    for y in range(1, N, 3):
+        img[y, :] *= 0.86
+    img = _envelhecer(img, rng, 0.04, 0.35)
+    for x in (1, 14):
+        for y in (2, 8, 13):
+            img[y, x] = hexa("#4A443E")
+    mancha = normalizar(ruido(rng, 4)) < 0.18
+    img[mancha] *= 0.8
+    return img
+
+
+def pallet_toco():
+    """O toco do pallet: a madeira mais escura, com os anéis do topo cortado e as rachaduras."""
+    rng = np.random.default_rng(9972)
+    img = paleta(normalizar(0.5 * rng.random((N, N)) + 0.5 * ruido(rng, 8)), ["#6E5E46", "#7A6950", "#87755A"])
+    yy, xx = np.mgrid[0:N, 0:N]
+    aneis = (np.hypot(xx - 7.5, yy - 7.5).astype(int) % 3) == 0
+    img[aneis] *= 0.88
+    for _ in range(2):
+        x = int(rng.integers(2, N - 2))
+        for y in range(int(rng.integers(0, 6)), int(rng.integers(8, N))):
+            img[y, x] *= 0.6
+    return _envelhecer(img, rng, 0.04, 0.25)
+
+
+def papelao():
+    """O papelão da caixa, desbotado e manchado de chuva: a onda fina em pé, a fita clara atravessando (sem nada escrito)."""
+    rng = np.random.default_rng(9973)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#8C6C48", "#997850", "#A6845A", "#B08E63"])
+    img[:, ::2] *= 0.95
+    img[7:9, :] = paleta(normalizar(rng.random((N, N))), ["#B8A07A", "#C4AC86"])[7:9, :]
+    mancha = normalizar(0.7 * ruido(rng, 4) + 0.3 * rng.random((N, N))) < 0.2
+    img[mancha] *= 0.78
+    return _escorrido(img, rng, 2, 0.85)
+
+
+def saco_de_rafia():
+    """O saco de ráfia claro: a trama em xadrez fino, a costura escura na borda de cima e a poeira."""
+    rng = np.random.default_rng(9974)
+    img = paleta(normalizar(rng.random((N, N))), ["#A89E80", "#B4AA8C", "#BEB496"])
+    yy, xx = np.mgrid[0:N, 0:N]
+    img[(yy + xx) % 2 == 0] *= 0.93
+    img[0, :] = hexa("#7A715C")
+    img[N - 1, :] *= 0.85
+    return _envelhecer(img, rng, 0.05, 0.1)
+
+
+def filme():
+    """O filme de embrulhar o fardo: o cinza leitoso por cima do papelão de dentro, os riscos claros das voltas e as dobras."""
+    rng = np.random.default_rng(9975)
+    img = paleta(normalizar(0.6 * rng.random((N, N)) + 0.4 * ruido(rng, 4)), ["#8E8272", "#9A8E7E", "#A69A8A"])
+    for y in range(0, N, 3):
+        claro = paleta(normalizar(rng.random((N, N))), ["#B8B6B0", "#C6C4BE"])
+        img[y, :] = claro[y, :]
+    dobra = rng.random((N, N)) < 0.06
+    img[dobra] = hexa("#D2D0CA")
+    return _envelhecer(img, rng, 0.06, 0.1)
+
+
+def cinta():
+    """A cinta de plástico do fardo: a fita escura e gasta."""
+    rng = np.random.default_rng(9976)
+    img = paleta(normalizar(rng.random((N, N))), ["#2E343A", "#363D44", "#3E464E"])
+    return _envelhecer(img, rng, 0.05, 0.1)
+
+
 def geradores_do_terminal():
     """As entradas (mod, nome, gerador) do terminal de carga e da estacao para a lista GERADORES."""
     m = "devilsden_ruinas"
@@ -2512,6 +2537,9 @@ def geradores_do_terminal():
     saida.append((m, "letreiro_estacao", letreiro_estacao))
     for h in range(4):
         saida.append((m, "relogio_%d" % h, lambda h=h: _relogio(h)))
+    # a logistica (o ajuste do M4A1): o pallet e a carga dele
+    saida += [(m, "pallet_madeira", pallet_madeira), (m, "pallet_toco", pallet_toco), (m, "papelao", papelao), (m, "saco_de_rafia", saco_de_rafia),
+              (m, "filme", filme), (m, "cinta", cinta)]
     return saida
 
 

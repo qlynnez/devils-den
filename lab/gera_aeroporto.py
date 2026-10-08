@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """GERA os JSON dos blocos do aeroporto (o M4A1d, pedido do dono de 06/10/2026): os blockstates, os modelos de bloco e de
 item e as tabelas de loot da placa de concreto (com a junta), das pinturas branca e amarela, da faixa amarela da taxiway,
-do concreto queimado, da luz de pista, da biruta, da carreta de bagagem e da escada de embarque. As texturas saem de
-lab/gera_texturas.py ("o aeroporto"); quem poe os blocos no mundo e' o ChaoDoAeroporto e a Construcao (mods/ruinas).
+do concreto queimado, da luz de pista e da biruta. As texturas saem de lab/gera_texturas.py ("o aeroporto"); quem poe os
+blocos no mundo e' o ChaoDoAeroporto e a Construcao (mods/ruinas). A carreta de bagagem e a escada de embarque de 1 bloco
+sairam no ajuste do M4A1 (07/10/2026: "a escada do carrinho parece ridiculamente pequena"): sao veiculos do mod Carros, em
+escala real (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py).
 
 *** AS CONVENCOES (as do lab/gera_mobiliario.py) ***
 - Os modelos com frente sao desenhados virados para o NORTE (-Z); o blockstate gira com "y": east 90, south 180, west 270.
-- Coordenadas de -16 a 32 (a biruta e a escada passam do bloco); so' os angulos -45/-22.5/0/22.5/45.
+- Coordenadas de -16 a 32 (a biruta passa do bloco); so' os angulos -45/-22.5/0/22.5/45.
 - A placa de concreto: a junta X e' a linha da borda norte da textura do topo (ao longo de X), a Z a da borda oeste (ao
   longo de Z); o blockstate nao gira a placa com junta (a linha sairia da grade de 5 x 5); a sem junta e as pinturas giram
   pela posicao (o mesmo bloco nao fica igual ao vizinho).
@@ -94,18 +96,6 @@ def caixa(de, ate, textura, faces=("north", "south", "east", "west", "up", "down
     return e
 
 
-def virar(elementos, altura):
-    """O mesmo modelo de cabeça para baixo (a carreta virada): y vira altura - y, e o topo troca com o fundo."""
-    saida = []
-    for e in elementos:
-        de, ate = e["from"], e["to"]
-        novo = {"from": [de[0], altura - ate[1], de[2]], "to": [ate[0], altura - de[1], ate[2]], "faces": {}}
-        for f, face in e["faces"].items():
-            novo["faces"][{"up": "down", "down": "up"}.get(f, f)] = face
-        saida.append(novo)
-    return saida
-
-
 # =================================================================================== a placa e as pinturas
 JUNTAS = {"nenhuma": "", "x": "_x", "z": "_z", "xz": "_xz"}
 
@@ -182,61 +172,6 @@ def biruta():
     proprio("biruta")
 
 
-# ======================================================================================== os equipamentos
-def _carreta():
-    """A carreta de bagagem de pé: as 4 rodas, o chassi, o estrado, as grades dos lados e a barra de reboque para o norte."""
-    rodas = [caixa([2, 0, 2], [4, 3, 5], "#roda"), caixa([12, 0, 2], [14, 3, 5], "#roda"), caixa([2, 0, 11], [4, 3, 14], "#roda"),
-             caixa([12, 0, 11], [14, 3, 14], "#roda")]
-    chassi = [caixa([3, 3, 2], [13, 4, 14], "#chassi"), caixa([2, 4, 1], [14, 5, 15], "#estrado")]
-    grades = [caixa([2, 5, 1], [3, 9, 2], "#chassi"), caixa([13, 5, 1], [14, 9, 2], "#chassi"), caixa([2, 5, 14], [3, 9, 15], "#chassi"),
-              caixa([13, 5, 14], [14, 9, 15], "#chassi"), caixa([2, 8, 2], [3, 9, 14], "#chassi"), caixa([13, 8, 2], [14, 9, 14], "#chassi")]
-    barra = [caixa([7.5, 3, -3], [8.5, 4, 1], "#chassi"), caixa([7, 3, -4], [9, 4, -3], "#chassi")]
-    return rodas + chassi + grades + barra
-
-
-def _escada(inteira=True):
-    """A escada de embarque: o chassi comprido (passa 8 px para o norte), as rodas, a cabine atrás e a escada subindo para o
-    norte até a plataforma, com os pés de apoio; a virada perdeu a parte de cima da escada (caiu do lado)."""
-    els = [caixa([2, 2, -8], [14, 7, 16], "#corpo"), caixa([3, 7, 11], [13, 12, 16], "#corpo")]
-    els += [caixa([2, 0, -6], [4, 2, -3], "#roda"), caixa([12, 0, -6], [14, 2, -3], "#roda"), caixa([2, 0, 11], [4, 2, 14], "#roda"),
-            caixa([12, 0, 11], [14, 2, 14], "#roda")]
-    degraus = 7 if inteira else 3
-    for k in range(degraus):
-        z1 = 10 - 2.25 * k
-        els.append(caixa([4, 7 + 2.25 * k, z1 - 2.25], [12, 8 + 2.25 * k, z1], "#degrau"))
-    if inteira:
-        els += [caixa([4, 22, -10], [12, 23, -5], "#degrau"), caixa([5, 7, -7], [6, 22, -6], "#corpo"), caixa([10, 7, -7], [11, 22, -6], "#corpo"),
-                caixa([4, 23, -10], [5, 28, -9], "#corpo"), caixa([11, 23, -10], [12, 28, -9], "#corpo"), caixa([4, 27, -10], [12, 28, -9], "#corpo")]
-    else:
-        # a parte de cima caída do lado do chassi, deitada no chão
-        els += [caixa([14, 0, -6], [16, 1.5, 10], "#degrau"), caixa([14, 1.5, -6], [15, 3, 10], "#corpo")]
-    return els
-
-
-def equipamentos():
-    texturas_carreta = {"roda": tex("roda"), "chassi": tex("carreta_de_bagagem"), "estrado": tex("carreta_estrado"),
-                        "particle": tex("carreta_de_bagagem")}
-    modelo("carreta_de_bagagem", {"parent": "minecraft:block/block", "textures": texturas_carreta, "elements": _carreta()})
-    modelo("carreta_de_bagagem_virada", {"parent": "minecraft:block/block", "textures": texturas_carreta, "elements": virar(_carreta(), 9)})
-    texturas_escada = {"roda": tex("roda"), "corpo": tex("escada_de_embarque"), "degrau": tex("escada_degrau"), "particle": tex("escada_de_embarque")}
-    modelo("escada_de_embarque", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": texturas_escada, "elements": _escada()})
-    modelo("escada_de_embarque_virada", {"parent": "minecraft:block/block", "ambientocclusion": False, "textures": texturas_escada,
-                                         "elements": _escada(False)})
-    for nome in ("carreta_de_bagagem", "escada_de_embarque"):
-        variantes = {}
-        for f, y in GIRO.items():
-            variantes[chave(estado="inteira", facing=f)] = var(nome, y)
-            variantes[chave(estado="virada", facing=f)] = var(f"{nome}_virada", y)
-        estados(nome, {"variants": variantes})
-        item(nome, {"parent": NS + "block/" + nome})
-        # de pé sai inteiro; o virado (amassado) dá 1 a 3 pepitas de ferro, como o bicicletário caído
-        loot(nome, [{"type": "minecraft:alternatives", "children": [
-            {"type": "minecraft:item", "name": "minecraft:iron_nugget",
-             "conditions": [{"condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"estado": "virada"}}],
-             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1.0, "max": 3.0}}]},
-            {"type": "minecraft:item", "name": NS + nome}]}])
-
-
 # ================================================================================================ a conferencia
 PROPRIEDADES = {   # o que cada classe Java declara
     "placa_de_concreto": {"junta": list(JUNTAS)},
@@ -246,8 +181,6 @@ PROPRIEDADES = {   # o que cada classe Java declara
     "concreto_queimado": {},
     "luz_de_pista": {"estado": ["inteira", "quebrada"]},
     "biruta": {"estado": ["inteira", "rasgada", "sem_pano"], "facing": list(GIRO)},
-    "carreta_de_bagagem": {"estado": ["inteira", "virada"], "facing": list(GIRO)},
-    "escada_de_embarque": {"estado": ["inteira", "virada"], "facing": list(GIRO)},
 }
 
 
@@ -306,5 +239,4 @@ if __name__ == "__main__":
     placa_e_pinturas()
     luz_de_pista()
     biruta()
-    equipamentos()
     raise SystemExit(1 if conferir() else 0)

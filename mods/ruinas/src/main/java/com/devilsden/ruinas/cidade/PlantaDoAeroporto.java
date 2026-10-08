@@ -40,8 +40,9 @@ import com.devilsden.ruinas.povoado.Terminais;
  *   em H, como as da vila) e o ACESSO (a rodovia da porta até a cidade: o nó da porta fica preso em H aqui, antes de o
  *   trecho sair desta planta; crítica 3.2);
  * - a CERCA de alambrado (com os trechos sem painel, os tocos e os rombos) e a MOBÍLIA: os mastros de luz do pátio, as
- *   luzes de borda da pista, as birutas, as luzes de aproximação (dentro e fora da cerca) e os equipamentos de solo (as
- *   carretas de bagagem, as escadas de embarque, os tambores);
+ *   luzes de borda da pista, as birutas, as luzes de aproximação (dentro e fora da cerca) e os tambores do pátio (os
+ *   equipamentos de solo, o caminhão da escada, o trator e as carretas de bagagem, são veículos do mod Carros desde o ajuste
+ *   do M4A1, 07/10/2026: ele lê as posições, patio e chaoLivre daqui);
  * - os LUGARES DE AVIÃO para o M4A2 (as posições, os hangares, a pista, a taxiway, fora da pista).
  *
  * As coordenadas da planta são as do sítio: u ao longo da pista, v positivo para a cidade. Tudo sai da semente do
@@ -66,13 +67,16 @@ public final class PlantaDoAeroporto implements Planta {
 		}
 	}
 
-	/** A mobília: os mastros de luz do pátio, os de aproximação, as luzes de borda, as birutas e os equipamentos de solo. */
-	public enum Coisa { MASTRO, APROXIMACAO, LUZ, BIRUTA, CARRETA, ESCADA, TAMBOR, PNEUS }
+	/**
+	 * A mobília: os mastros de luz do pátio, os de aproximação, as luzes de borda, as birutas e os tambores. (A carreta de bagagem
+	 * e a escada de embarque de 1 bloco saíram no ajuste do M4A1, 07/10/2026: são veículos do mod Carros, NoAeroporto.)
+	 */
+	public enum Coisa { MASTRO, APROXIMACAO, LUZ, BIRUTA, TAMBOR, PNEUS }
 
 	/**
 	 * Um objeto da mobília na coluna (x, z): a altura (do mastro), o estado (0 inteiro; o mastro 1 toco e 2 caído; a luz 1
-	 * quebrada; a biruta 1 rasgada, 2 sem o pano e 3 caída; o equipamento 1 virado), o rumo (0 norte, 1 leste, 2 sul, 3
-	 * oeste: para onde a biruta aponta, para onde o mastro caiu, a frente do equipamento), se fica fora da cerca (no chão
+	 * quebrada; a biruta 1 rasgada, 2 sem o pano e 3 caída; o tambor 1 virado), o rumo (0 norte, 1 leste, 2 sul, 3
+	 * oeste: para onde a biruta aponta, para onde o mastro caiu), se fica fora da cerca (no chão
 	 * natural) e, no caído (o mastro e a biruta), quantas colunas ele ocupa deitado além do toco (contando a luminária na
 	 * ponta do mastro; 0 no resto): a planta decide (deitar), e não o chunk que constrói cada pedaço.
 	 */
@@ -331,6 +335,44 @@ public final class PlantaDoAeroporto implements Planta {
 	/** A coluna fica dentro da cerca (ou nela)? */
 	public boolean dentro(int x, int z) {
 		return this.sitio.dentro(x, z);
+	}
+
+	/** A coluna (x, z) do mundo fica no pátio do terminal (das posições de avião, entre a taxiway e o terminal)? */
+	public boolean patio(int x, int z) {
+		return this.noPatio(this.sitio.u(x, z), this.sitio.v(x, z));
+	}
+
+	/**
+	 * Um veículo pode ficar na coluna (x, z), em cima do pavimento em H (o ajuste do M4A1, 07/10/2026: o caminhão da escada, o
+	 * trator e as carretas de bagagem do mod Carros, NoAeroporto)? O chão firme e livre em H pela conta (deitavel: dentro da
+	 * cerca, longe das ruas e dos lotes, fora das crateras, dos buracos e das dunas) e nenhum objeto da mobília na coluna
+	 * (objetoNa).
+	 */
+	public boolean chaoLivre(int x, int z) {
+		return this.deitavel(x, z) && !this.objetoNa(x, z);
+	}
+
+	/**
+	 * Algum objeto da mobília ocupa a coluna (x, z)? A coluna dele, o comprimento deitado do caído (o mastro, a biruta) e a
+	 * coluna do pano da biruta de pé.
+	 */
+	public boolean objetoNa(int x, int z) {
+		for (Objeto o : this.objetos) {
+			if (o.x() == x && o.z() == z) {
+				return true;
+			}
+			int n = o.coisa() == Coisa.BIRUTA && o.estado() != 3 ? 1 : o.deitado();
+			if (n == 0) {
+				continue;
+			}
+			int[] d = passo(o.rumo());
+			for (int k = 1; k <= n; k++) {
+				if (o.x() + d[0] * k == x && o.z() + d[1] * k == z) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	// =========================================================================================== o chão
@@ -1080,7 +1122,8 @@ public final class PlantaDoAeroporto implements Planta {
 				}
 			}
 		}
-		// os equipamentos de solo no pátio: carretas de bagagem em fila, escadas de embarque, tambores
+		// os tambores largados no pátio (os equipamentos de solo, o caminhão da escada, o trator e as carretas de bagagem, são
+		// veículos do mod Carros desde o ajuste do M4A1, 07/10/2026: NoAeroporto, que foge deles pela chaoLivre)
 		int ke = 0;
 		for (int i = 0; i < this.posicoes.length; i++) {
 			if (this.dado(i, Aeroportos.C_EQUIPAMENTO) >= 0.6) {
@@ -1088,16 +1131,6 @@ public final class PlantaDoAeroporto implements Planta {
 			}
 			int ui = this.posicoes[i];
 			int vMeio = (m.vPatio0() + m.vTerminal0() - 22) / 2;
-			int carretas = (int) (this.dado(i + 100, Aeroportos.C_EQUIPAMENTO) * 4);
-			int rumoDaFila = st.emX() ? 1 : 2;
-			for (int c = 0; c < carretas; c++) {
-				int u = ui + 8 + 2 * c;
-				int v = m.vTerminal0() - 24;
-				this.equipamento(Coisa.CARRETA, u, v, rumoDaFila, ke++);
-			}
-			if (this.dado(i + 200, Aeroportos.C_EQUIPAMENTO) < 0.5) {
-				this.equipamento(Coisa.ESCADA, ui - 7, vMeio, (int) (this.dado(i + 300, Aeroportos.C_EQUIPAMENTO) * 4), ke++);
-			}
 			if (this.dado(i + 400, Aeroportos.C_EQUIPAMENTO) < 0.5) {
 				this.equipamento(Coisa.TAMBOR, ui + 11, vMeio + 3, 0, ke++);
 			}

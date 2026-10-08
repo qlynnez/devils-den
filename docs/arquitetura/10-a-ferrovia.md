@@ -1046,6 +1046,41 @@ O como está em [[09-os-carros]] ("Os trens e o maquinário no mundo"); aqui, o 
 - **O chunk** pede os lugares com o terminal a até 240 dele e os das linhas que passam perto (só a metrópole da ponta a até 3.600
   blocos, ao longo da linha). Cada lugar custa uma vez ~48 medidas do chão cru (~0,1 s) e o perfil das linhas da metrópole.
 
+### Os pallets e as paleteiras (o ajuste do M4A1, 07/10/2026)
+O dono, 07/10/2026: "gostaria de inserir nas áreas de terminais de trem – e, em menor escala, nos mercados das cidades – as
+paleteiras e os blocos de pallet, já que ambos estão ligados à logística" (os interiores mais a fundo ficam para a atualização dos
+props). Proposta do agente, com os números medidos abaixo:
+- **O bloco PALLET** (`BlocosDaLogistica`, `bloco/Pallet`): o pallet de madeira de 1 x 0,75 m e 0,16 m de alto (as tábuas de
+  baixo, os nove tocos, as três travessas e as cinco tábuas de cima), o comprido para a facing; onze formas: o vazio, o quebrado
+  (as tábuas que faltam, o toco partido, a tábua solta atravessada), a pilha de 2 a 6 (cada um um pouco fora do de baixo), as
+  caixas de papelão, os sacos de ráfia, o fardo embrulhado no filme com a cinta e as caixas caídas; com `laje=true`, a meia laje
+  de concreto embaixo e o pallet em cima (o do cais, no lugar da laje). Sem palavra, sem marca. Pede machado. Os JSON saem do
+  `lab/gera_galpoes.py`; as texturas, de "a logística" do `lab/gera_texturas.py` (sementes 9971 a 9976: a madeira, o toco, o
+  papelão, o saco, o filme e a cinta).
+- **Onde, no desenho** (`Logistica`, no fim do desenho de cada lote, com o sorteio próprio: a sequência do desenho não muda): no
+  ARMAZEM, no cais (as duas fileiras de dentro do deque, no lugar da laje: a de fora fica junto do vagão), dentro do galpão do lado
+  das portas do cais e da frente (nunca na frente do vão), em fileiras de estoque ao longo das paredes dos lados e no pátio de
+  manobra, na fileira junto da parede, do lado das portas (fora das vagas); no PATIO_DE_CARGA e no PORTICO, na beira dos
+  corredores (a fileira junto das pilhas), nunca numa pilha nem nas vagas; sem pilhas, onde houver lugar; no cais, como no
+  armazém. Em grupos de 1 a 4 (ou 2 x 2), com as peças do lugar (o vazio, a pilha, o carregado) e a forma pela posição
+  (`Logistica.forma`, que a Construcao usa).
+- **Os veículos fogem deles sozinhos:** os pallets estão no desenho do lote (o Volume), que os caminhões das docas (Vagas), as
+  máquinas (Maquinas: a empilhadeira só na laje do deque) e as paleteiras leem; os trens ficam no trilho, fora do lote.
+- **As paleteiras** (o veículo PALETEIRA do mod Carros, `Paleteiras`): de 0 a 2 por armazém, uma em 35% dos pátios de carga e dos
+  pórticos, quase sempre ao lado de um pallet (os garfos virados para ele), às vezes com um pallet nos garfos (a tombada, nunca);
+  no cais, em cima da laje, deslizada até meio bloco se os garfos de 2 px ficam sem célula na coluna do meio (o bloco que
+  desenha; ⛑ 07/10/2026, a revisão do ajuste do M4A1). O como está em [[09-os-carros]] ("As paleteiras no mundo").
+- **As fotos:** `/dd ferrovia ir` com os tipos paleteira, pallet, mercado_paleteira e mercado_pallet ([[05-ferramentas-de-teste]]);
+  o roteiro proposto, `mods/dev/roteiros/ajuste-m4a1-logistica.txt`.
+- **Medido** (LogisticaTest, 07/10/2026, 300 desenhos de cada): 300 armazéns, 17,4 pallets por armazém (todos com algum), 6,5 no
+  cais; 300 pátios de carga e pórticos (164 com pilhas), 7,2 por pátio (294 com algum); 300 mercados, 2,1 por mercado (244 com
+  algum: menos que no terminal, como o dono pediu); a forma em 40 mil posições nas proporções da conta (o cais carregado 50%,
+  quebrado 10%). Nos terminais do PaleteirasTest (40 terminais de 2 mundos): 4.542 pallets em 400
+  lotes (3.665 nos armazéns, 830 nos pátios de carga, 47 nos pórticos), 1.670 no cais, nenhum numa pilha, debaixo de um veículo ou
+  na fileira do cais junto do trilho; 271 paleteiras (204 nos armazéns, 63 nos pátios de carga, 4 nos pórticos), 196 delas (com
+  as dos mercados) ao lado de um pallet (197 antes da revisão do ajuste do M4A1, que desliza as paleteiras sem célula na coluna do meio), todas com uma
+  célula na coluna do meio (antes, pela medida da revisão de 07/10/2026, 49 de 667 nos mundos 11, 22 e 33 ficavam só com os pedaços invisíveis).
+
 ### O que o aeroporto lê (a reserva do nível 1)
 `ferrovias.reservasPerto(x0, z0, x1, z1, folga)` (List<Terminais.Reserva>, com o `dono`) ou `ferrovias.reservado(...)`: as
 faixas dos terminais planejados e as envelopes das estações candidatas. Nenhuma pede o chão; as das estações PEDEM A ROTA (o
@@ -1089,7 +1124,7 @@ parênteses.
 | reservas | 515 de terminal: a linha ou o ramal mais perto, a 38 blocos; 422 de estação: nenhum outro trilho a menos de 64 |
 | perto dos terminais (um mundo) | 2 postos e 38 prédios de ruína, nenhum nas reservas (sem as reservas, nenhum entraria nelas: as faixas já ficam longe das rodovias); a fiação: 80 lotes dentro de reservas recusados pelo corredor, e com tudo reservado nenhum dos 40 postos e prédios de ruína nasce |
 | a estação de testa | 185 no topo do lastro do perfil (os 5 mundos e o das serras); nas serras, 26 candidatas de testa, 4 com a ponta do ramal a 4 a 28 blocos da altura desejada: nenhuma delas com estação (o lote não fica plano na altura do perfil) |
-| os carros das docas (ComposicoesTest, 2.000 lotes sorteados) | armazém 3.933 veículos, 69% caminhões; pátio de carga 341, 69% caminhões (antes da revisão, 1,4%); 122 pátios com vagas e pilhas, nenhum carro nelas |
+| os carros das docas (ComposicoesTest, 2.000 lotes sorteados) | armazém 3.892 veículos (3.933 antes dos pallets do ajuste do M4A1), 69% caminhões; pátio de carga 341, 69% caminhões (antes da revisão, 1,4%); 122 pátios com vagas e pilhas, nenhum carro nelas |
 | custo | não medido no jogo. Desde a terraplenagem, a planta mede o chão cru numa grade guardada (as linhas de 16 em s, três t) e, desde a revisão, as pontas da frente, a saída da rua da cidade, a borda do miolo e o cais do recuo: **76 medidas por terminal na mediana, 142 no maior** (antes da revisão, 59 e 113; no jogo, ~2 ms cada, a conta do Greide: ~0,15 a 0,3 s, uma vez), e pede a planta da metrópole (o nó E; a cidade já a pede para o chão dela); a estação, uns 3 lotes e a rua. O chão do terminal no chunk não mede nada (lê a própria coluna); o plano do chunk agora acha as ruas de fora a até 56 da borda e as vias do pátio a até 48 da berma (a conta pura; os 2 mundos do TerraplenagemDoTerminalTest em ~10 s, como antes) |
 
 ### Medido: a terraplenagem (TerraplenagemDoTerminalTest, 2 mundos de 98 × 98 km, 53 terminais, chão de relevo, 07/10/2026)

@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Biruta;
-import com.devilsden.ruinas.bloco.Equipamento;
 import com.devilsden.ruinas.bloco.LuzDePista;
 import com.devilsden.ruinas.bloco.PlacaDeConcreto;
 
@@ -20,14 +19,16 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.phys.shapes.Shapes;
 
 /**
  * Os blocos do aeroporto (M4A1d; numa classe à parte, para a dos blocos das Ruínas não crescer a cada fase): a PLACA DE
  * CONCRETO da pista e do pátio (com a junta), a PINTURA BRANCA e a AMARELA (o bloco inteiro pintado: a borda, o piano, os
  * números, os chevrons, as marcas de espera), a FAIXA AMARELA fina do eixo da taxiway no concreto, o CONCRETO QUEIMADO
- * (o terminal e a torre que pegaram fogo), a LUZ DE PISTA, a BIRUTA e os equipamentos de solo (a CARRETA DE BAGAGEM e a
- * ESCADA DE EMBARQUE). As texturas saem do lab/gera_texturas.py ("o aeroporto"); os JSON, do lab/gera_aeroporto.py.
+ * (o terminal e a torre que pegaram fogo), a LUZ DE PISTA e a BIRUTA. As texturas saem do lab/gera_texturas.py ("o
+ * aeroporto"); os JSON, do lab/gera_aeroporto.py. Os equipamentos de solo (a carreta de bagagem e a escada de embarque) eram
+ * blocos de 1 m até o ajuste do M4A1 (07/10/2026: "a escada do carrinho parece ridiculamente pequena"); agora são veículos do
+ * mod Carros, em escala real (NoAeroporto). Saíram do registro: nada foi publicado, e um mundo de teste antigo só perde os
+ * blocos (o jogo troca o bloco que não existe mais por ar).
  * Todos pedem picareta (tag mineable/pickaxe), menos a biruta, de pano.
  */
 public final class BlocosDoAeroporto {
@@ -40,11 +41,6 @@ public final class BlocosDoAeroporto {
 			.strength(1.5F, 4.0F).noOcclusion()));
 	public static final Block BIRUTA = registrar("biruta", new Biruta(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
 			.strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion().ignitedByLava()));
-	public static final Block CARRETA_DE_BAGAGEM = registrar("carreta_de_bagagem", new Equipamento(metal().strength(2.0F, 6.0F).noOcclusion(),
-			Block.box(1, 0, 1, 15, 9, 15), Block.box(1, 0, 1, 15, 7, 15)));
-	public static final Block ESCADA_DE_EMBARQUE = registrar("escada_de_embarque", new Equipamento(metal().mapColor(MapColor.QUARTZ)
-			.strength(2.5F, 6.0F).noOcclusion(), Shapes.or(Block.box(2, 0, 0, 14, 7, 16), Block.box(4, 7, 0, 12, 22, 10)),
-			Shapes.or(Block.box(2, 0, 0, 14, 7, 16), Block.box(14, 0, 0, 16, 3, 10))));
 
 	private BlocosDoAeroporto() {
 	}
@@ -67,8 +63,7 @@ public final class BlocosDoAeroporto {
 
 	/** Chamado no início do mod (depois dos blocos das Ruínas): carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
-		List<Block> todos = List.of(PLACA_DE_CONCRETO, PINTURA_BRANCA, PINTURA_AMARELA, FAIXA_AMARELA, CONCRETO_QUEIMADO, LUZ_DE_PISTA, BIRUTA,
-				CARRETA_DE_BAGAGEM, ESCADA_DE_EMBARQUE);
+		List<Block> todos = List.of(PLACA_DE_CONCRETO, PINTURA_BRANCA, PINTURA_AMARELA, FAIXA_AMARELA, CONCRETO_QUEIMADO, LUZ_DE_PISTA, BIRUTA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }

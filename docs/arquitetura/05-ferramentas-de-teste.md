@@ -340,16 +340,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     4.000 blocos e, se não acha, a até 16.000) e põe a câmera a DIST blocos dele, ALT acima de H (o pavimento), olhando
     para ele. TIPO: pista (o meio), cabeceira (os números; as duas pontas), saida (a marca de espera), taxiway, patio,
     terminal, torre, hangar, carga, bombeiros, tanques, estacionamento, portao, acesso (80 blocos fora da porta), cerca (o
-    meio do fundo), cratera, biruta, aproximacao (as luzes de aproximação), luz (de borda) e equipamento (a carreta e a
-    escada de embarque). VISTA, pela pista: ao_longo (de trás, ao longo dela), contra, lado (do lado da cidade),
-    outro_lado, diagonal e cima. Diz a classe, o centro, H, o comprimento da pista e os números;
+    meio do fundo), cratera, biruta, aproximacao (as luzes de aproximação), luz (de borda) e, desde o ajuste do M4A1
+    (07/10/2026), os veículos do pátio do mod Carros (NoAeroporto): equipamento (o primeiro veículo de cada grupo: a escada ou a
+    fila), escada (o caminhão da escada de embarque), escada_na_porta (a de frente para o eixo, com a plataforma na porta), fila
+    (o primeiro da fila de bagagem), trator e carreta; antes, equipamento eram os blocos de 1 m da carreta e da escada. VISTA,
+    pela pista: ao_longo (de trás, ao longo dela), contra, lado (do lado da cidade), outro_lado, diagonal e cima. Diz a classe,
+    o centro, H, o comprimento da pista e os números;
   - `/dd aeroporto contar RAIO NOME`: os aeroportos a até RAIO blocos (até 16.000), pela conta (sem gerar terreno), em
     `saida/NOME/aeroporto_contagem.json`: o sítio (a folga até a cidade, o rumo, os candidatos recusados), H e o desvio do
     chão cru do gerador até ele (numa grade de 32: a média, o p90, o p99 e o maior), a pista e os números, a taxiway, os
     prédios, as explosões, as crateras por tipo, a mobília por estado, a superfície de cada coluna da cerca (o material, a
     tinta, o rachado e o buraco), os lugares de avião, os motivos dos candidatos recusados no jogo todo e o custo (as
     medidas do chão antes e depois, e o tempo). Rodado logo depois de criar o mundo perto de uma metrópole com aeroporto,
-    mede a primeira visita.
+    mede a primeira visita. Desde o ajuste do M4A1, também os veículos do pátio de cada aeroporto e o total
+    (`veiculos_do_patio`: por tipo, por cena, de rodas e tombados).
 - O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
     dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a
@@ -374,6 +378,12 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     empilhadeira, reach_stacker e auto_de_linha: a câmera em volta do primeiro veículo do grupo (a cabeça da composição, ou a
     máquina), com a VISTA em volta da frente dele (ao_longo: na frente do nariz, olhando para ele; contra, lado, outro_lado,
     diagonal e cima). Procura nos lugares a até 1.500 blocos e, se não acha, a até 6.000; diz o tipo, o rumo e a rolagem.
+- A logística (desde o ajuste do M4A1, 07/10/2026, em LogisticaNaFerrovia; ver [[09-os-carros]] e [[10-a-ferrovia]]):
+  - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs paleteira (as dos terminais de carga), pallet (o primeiro de
+    cada grupo de pallets dos lotes do terminal: o armazém, o cais, o pátio de carga), mercado_paleteira e mercado_pallet (os
+    dos mercados das cidades perto): a câmera em volta dele (ao_longo: na frente da paleteira, ou ao sul do pallet; contra,
+    lado, outro_lado, diagonal e cima). Procura a até 1.500 blocos e, se não acha, a até 6.000; diz o lote, os acessórios e a
+    rolagem da paleteira ou a peça e a forma do pallet.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

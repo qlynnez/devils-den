@@ -6,15 +6,15 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.minecraft.client.renderer.RenderType;
 
 /**
- * Como os blocos do aeroporto (M4A1d) aparecem na tela: a biruta rasgada (os furos), a luz de pista (a lente), a carreta
- * de bagagem e a escada de embarque (as grades) têm o transparente da textura.
+ * Como os blocos do aeroporto (M4A1d) aparecem na tela: a biruta rasgada (os furos) e a luz de pista (a lente) têm o
+ * transparente da textura. (A carreta de bagagem e a escada de embarque de 1 bloco saíram no ajuste do M4A1, 07/10/2026: são
+ * veículos do mod Carros, em escala real.)
  */
 final class CamadasDoAeroporto {
 	private CamadasDoAeroporto() {
 	}
 
 	static void iniciar() {
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosDoAeroporto.BIRUTA, BlocosDoAeroporto.LUZ_DE_PISTA,
-				BlocosDoAeroporto.CARRETA_DE_BAGAGEM, BlocosDoAeroporto.ESCADA_DE_EMBARQUE);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosDoAeroporto.BIRUTA, BlocosDoAeroporto.LUZ_DE_PISTA);
 	}
 }

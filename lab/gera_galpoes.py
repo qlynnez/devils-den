@@ -5,8 +5,13 @@ tabelas de loot, os nomes (pt_br e en_us) e a tag da picareta dos blocos novos:
 - o CONTEINER das pilhas (as seis cores x o lado, a porta fechada e a porta aberta x as quatro facings): um cubo, o lado com a
   chapa ondulada, o teto com a onda atravessada, o fundo escuro, e a ponta da porta (a north do modelo) girada pela facing;
 - o LETREIRO DA ESTACAO (a locomotiva de frente nas duas faces, como os letreiros do M3c2);
-- o RELOGIO parado (o mostrador nas duas faces, a hora de 0 a 3).
-As texturas saem de lab/gera_texturas.py ("o terminal de carga e a estacao", sementes 9901 a 9949).
+- o RELOGIO parado (o mostrador nas duas faces, a hora de 0 a 3);
+- o PALLET de madeira (o ajuste do M4A1, 07/10/2026: "os blocos de pallet [...] ligados a logistica"): 16 x 12 px e 2,5 px de
+  alto (as tabuas de baixo, os nove tocos, as tres travessas e as cinco tabuas de cima), o comprido para a facing; as onze
+  formas (o vazio, o quebrado, a pilha de 2 a 6, as caixas, os sacos, o fardo embrulhado, as caixas caidas) e, com laje=true, a
+  meia laje de concreto embaixo (o pallet no cais). Sem palavra, sem marca. Pede machado (a tag mineable/axe).
+As texturas saem de lab/gera_texturas.py ("o terminal de carga e a estacao", sementes 9801 a 9835; "a logistica", 9971 a
+9976).
 
 *** AS CONVENCOES ***
 - A facing do conteiner e' para onde a ponta da porta olha (o modelo desenha a porta na north; o blockstate gira y = 90 a cada
@@ -37,6 +42,11 @@ NOMES = {
     "letreiro_estacao": ("Letreiro de Estação", "Station Sign"),
     "relogio": ("Relógio Parado", "Stopped Clock"),
 }
+# os de madeira (a tag do machado, e nao a da picareta)
+NOMES_DE_MADEIRA = {
+    "pallet": ("Pallet", "Pallet"),
+}
+TAG_MACHADO = os.path.join(DESTINO, "data", "minecraft", "tags", "blocks", "mineable", "axe.json")
 
 
 def escrever(pasta, nome, obj, tipo):
@@ -135,6 +145,118 @@ def relogio():
     loot("relogio", [{"type": "minecraft:item", "name": NS + "relogio"}])
 
 
+# ========================================================================================= o pallet
+FORMAS_DO_PALLET = ["vazio", "quebrado", "pilha_2", "pilha_3", "pilha_4", "pilha_5", "pilha_6", "caixas", "sacos", "fardo", "caixas_caidas"]
+TABUAS_DE_CIMA = [(2.0, 3.8), (4.55, 6.35), (7.1, 8.9), (9.65, 11.45), (12.2, 14.0)]
+FILEIRAS = [(2.0, 4.0), (7.0, 9.0), (12.0, 14.0)]       # as tabuas de baixo e os tocos, em x
+LINHAS = [(0.0, 2.0), (7.0, 9.0), (14.0, 16.0)]          # os tocos e as travessas, em z
+
+
+def caixa(de, ate, textura, rot=None):
+    """Um elemento com a mesma textura em todas as faces; a UV de cada face pelo tamanho dela, dentro do 0..16 (a coordenada
+    acima de 16, a da pilha alta, volta para dentro da textura)."""
+    def faixa(a, b):
+        largura = min(16.0, b - a)
+        inicio = a % 16 if a < 16 else 0.0
+        inicio = min(inicio, 16.0 - largura)
+        return round(inicio, 3), round(inicio + largura, 3)
+
+    x0, y0, z0 = de
+    x1, y1, z1 = ate
+    ux = faixa(x0, x1)
+    uz = faixa(z0, z1)
+    vy = faixa(max(0.0, 16 - y1), max(0.0, 16 - y1) + (y1 - y0))
+    faces = {"north": [ux[0], vy[0], ux[1], vy[1]], "south": [ux[0], vy[0], ux[1], vy[1]], "east": [uz[0], vy[0], uz[1], vy[1]],
+             "west": [uz[0], vy[0], uz[1], vy[1]], "up": [ux[0], uz[0], ux[1], uz[1]], "down": [ux[0], uz[0], ux[1], uz[1]]}
+    e = {"from": [round(c, 3) for c in de], "to": [round(c, 3) for c in ate],
+         "faces": {k: {"uv": v, "texture": textura} for k, v in faces.items()}}
+    if rot:
+        e["rotation"] = rot
+    return e
+
+
+def um_pallet(y0, dx=0.0, dz=0.0, quebrado=False):
+    """Um pallet com o pe em y0 (deslocado dx, dz): as tabuas de baixo, os tocos, as travessas e as tabuas de cima. O quebrado
+    perdeu duas tabuas de cima e a travessa do meio, tem um toco partido e uma tabua solta, atravessada por cima."""
+    els = []
+    for i, (xa, xb) in enumerate(FILEIRAS):
+        els.append(caixa([xa + dx, y0, 0 + dz], [xb + dx, y0 + 0.5, 16 + dz], "#madeira"))
+        for j, (za, zb) in enumerate(LINHAS):
+            alto = 0.6 if quebrado and (i, j) == (2, 1) else 1.0
+            els.append(caixa([xa + dx, y0 + 0.5, za + dz], [xb + dx, y0 + 0.5 + alto, zb + dz], "#toco"))
+    for j, (za, zb) in enumerate(LINHAS):
+        if quebrado and j == 1:
+            continue
+        els.append(caixa([2 + dx, y0 + 1.5, za + dz], [14 + dx, y0 + 2.0, zb + dz], "#madeira"))
+    for k, (xa, xb) in enumerate(TABUAS_DE_CIMA):
+        if quebrado and k in (1, 3):
+            continue
+        els.append(caixa([xa + dx, y0 + 2.0, 0 + dz], [xb + dx, y0 + 2.5, 16 + dz], "#madeira"))
+    if quebrado:
+        # a tabua solta, atravessada por cima (girada 22,5 graus)
+        els.append(caixa([3.5, y0 + 2.5, 7.1], [12.5, y0 + 3.0, 8.9], "#madeira", {"angle": 22.5, "axis": "y", "origin": [8, y0 + 2.5, 8]}))
+    return els
+
+
+def carga(forma, y0):
+    """A carga em cima do pallet (o pe da carga em y0): as caixas de papelao (2 camadas, uma faltando em cima), os sacos (2 camadas
+    cruzadas e um em cima), o fardo embrulhado no filme (com a cinta) ou as caixas caidas (duas de pe, uma tombada e uma
+    inclinada)."""
+    els = []
+    if forma == "caixas":
+        for x0, x1 in ((2.2, 7.9), (8.1, 13.8)):
+            for z0, z1 in ((0.3, 7.9), (8.1, 15.7)):
+                els.append(caixa([x0, y0, z0], [x1, y0 + 5, z1], "#papelao"))
+        for x0, x1, z0, z1 in ((2.5, 7.7, 0.6, 7.7), (8.3, 13.5, 0.6, 7.7), (2.5, 7.7, 8.3, 15.4)):
+            els.append(caixa([x0, y0 + 5, z0], [x1, y0 + 10, z1], "#papelao"))
+    elif forma == "sacos":
+        for x0, x1 in ((2.2, 5.9), (6.2, 9.8), (10.1, 13.8)):
+            els.append(caixa([x0, y0, 0.5], [x1, y0 + 3, 15.5], "#saco"))
+        for z0, z1 in ((0.5, 5.3), (5.6, 10.4), (10.7, 15.5)):
+            els.append(caixa([2.2, y0 + 3, z0], [13.8, y0 + 6, z1], "#saco"))
+        els.append(caixa([2.5, y0 + 6, 3.0], [6.2, y0 + 7, 13.0], "#saco"))
+    elif forma == "fardo":
+        els.append(caixa([2.3, y0, 0.3], [13.7, y0 + 11, 15.7], "#filme"))
+        els.append(caixa([2.1, y0 + 4, 7.4], [13.9, y0 + 5, 8.6], "#cinta"))
+    elif forma == "caixas_caidas":
+        els.append(caixa([2.2, y0, 0.3], [7.9, y0 + 5, 7.9], "#papelao"))
+        els.append(caixa([8.1, y0, 8.1], [13.8, y0 + 5, 15.7], "#papelao"))
+        els.append(caixa([2.4, y0, 9.0], [7.4, y0 + 4.5, 15.2], "#papelao", {"angle": -22.5, "axis": "z", "origin": [2.4, y0, 12]}))
+        els.append(caixa([8.6, y0, 1.0], [13.4, y0 + 4.5, 6.6], "#papelao", {"angle": 22.5, "axis": "x", "origin": [11, y0, 6.6]}))
+    return els
+
+
+# o deslocamento de cada pallet da pilha (px): um pouco fora do de baixo, sem padrao
+DESLOCAMENTOS = [(0, 0), (0.5, -0.5), (-0.5, 0), (0, 0.5), (0.5, 0.5), (-0.5, -0.5)]
+
+
+def pallet():
+    texturas = {"madeira": tex("pallet_madeira"), "toco": tex("pallet_toco"), "papelao": tex("papelao"), "saco": tex("saco_de_rafia"),
+                "filme": tex("filme"), "cinta": tex("cinta"), "laje": tex("concreto"), "particle": tex("pallet_madeira")}
+    variantes = {}
+    for laje in (False, True):
+        y0 = 8.0 if laje else 0.0
+        for forma in FORMAS_DO_PALLET:
+            els = [caixa([0, 0, 0], [16, 8, 16], "#laje")] if laje else []
+            if forma.startswith("pilha_"):
+                for k in range(int(forma[-1])):
+                    dx, dz = DESLOCAMENTOS[k]
+                    els += um_pallet(y0 + 2.5 * k, dx, dz)
+            else:
+                els += um_pallet(y0, quebrado=forma == "quebrado")
+                els += carga(forma, y0 + 2.5)
+            nome = "pallet_" + forma + ("_na_laje" if laje else "")
+            modelo(nome, {"parent": "minecraft:block/block", "textures": texturas, "elements": els})
+            for facing, y in FACINGS.items():
+                v = {"model": NS + "block/" + nome}
+                if y:
+                    v["y"] = y
+                variantes["facing=%s,forma=%s,laje=%s" % (facing, forma, "true" if laje else "false")] = v
+    estados("pallet", {"variants": variantes})
+    item("pallet", {"parent": NS + "block/pallet_vazio"})
+    loot("pallet", [{"type": "minecraft:item", "name": NS + "pallet"}])
+
+
 def nomes_e_tag():
     """Os nomes (pt_br e en_us) e a tag da picareta: acrescenta os que faltam, sem mexer nos outros."""
     for arquivo, i in (("pt_br.json", 0), ("en_us.json", 1)):
@@ -145,13 +267,22 @@ def nomes_e_tag():
         with open(caminho, "w", encoding="utf-8", newline="\n") as f:
             json.dump(dados, f, indent=2, ensure_ascii=False)
             f.write("\n")
-    tag = json.load(open(TAG, encoding="utf-8"))
-    for bloco in NOMES:
-        if NS + bloco not in tag["values"]:
-            tag["values"].append(NS + bloco)
-    with open(TAG, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(tag, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    for arquivo, i in (("pt_br.json", 0), ("en_us.json", 1)):
+        caminho = os.path.join(ASSETS, "lang", arquivo)
+        dados = json.load(open(caminho, encoding="utf-8"))
+        for bloco, nomes in NOMES_DE_MADEIRA.items():
+            dados.setdefault("block.devilsden_ruinas." + bloco, nomes[i])
+        with open(caminho, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dados, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    for caminho, blocos in ((TAG, NOMES), (TAG_MACHADO, NOMES_DE_MADEIRA)):
+        tag = json.load(open(caminho, encoding="utf-8"))
+        for bloco in blocos:
+            if NS + bloco not in tag["values"]:
+                tag["values"].append(NS + bloco)
+        with open(caminho, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(tag, f, indent=2, ensure_ascii=False)
+            f.write("\n")
 
 
 # ================================================================================= a conferencia
@@ -160,6 +291,7 @@ PROPRIEDADES = {
     "conteiner": {"cor": CORES, "facing": list(FACINGS), "parte": PARTES},
     "letreiro_estacao": {"facing": list(FACINGS)},
     "relogio": {"facing": list(FACINGS), "hora": [str(h) for h in range(4)]},
+    "pallet": {"facing": list(FACINGS), "forma": FORMAS_DO_PALLET, "laje": ["false", "true"]},
 }
 
 
@@ -185,6 +317,17 @@ def conferir():
                 erros += 1
     for n in ESCRITOS["block"]:
         m = json.load(open(os.path.join(pasta_m, n + ".json"), encoding="utf-8"))
+        for e in m.get("elements", []):
+            if any(c < -16 or c > 32 for c in e["from"] + e["to"]) or any(a >= b for a, b in zip(e["from"], e["to"])):
+                print("ERRO", n, "elemento fora de -16..32 ou vazio", e["from"], e["to"])
+                erros += 1
+            if "rotation" in e and e["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
+                print("ERRO", n, "angulo", e["rotation"]["angle"])
+                erros += 1
+            for face in e["faces"].values():
+                if face["texture"][1:] not in m.get("textures", {}) or any(c < 0 or c > 16 for c in face["uv"]):
+                    print("ERRO", n, "face sem textura ou UV fora de 0..16", face)
+                    erros += 1
         for t in m.get("textures", {}).values():
             if t.startswith(NS) and not os.path.exists(os.path.join(pasta_t, t.split("block/")[1] + ".png")):
                 print("ERRO", n, "textura inexistente", t)
@@ -203,5 +346,6 @@ if __name__ == "__main__":
     conteiner()
     letreiro_estacao()
     relogio()
+    pallet()
     nomes_e_tag()
     raise SystemExit(1 if conferir() else 0)

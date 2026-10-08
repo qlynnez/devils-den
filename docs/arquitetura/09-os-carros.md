@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest)
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -43,6 +43,11 @@ docas, nos pátios de contêineres e nas vias, na proporção do dono (2 trens e
 E, desde 07/10/2026, **o vagão do metrô** (M4A1c; o dono, 06/10/2026: "alguns trens parados"): o carro de passageiros de caixa
 reta que cabe no vão do metrô, com as portas de correr, a cabine nas pontas e a faixa da cor da linha (a seção "O vagão do
 metrô"); os trens parados dele, nas estações e nos túneis das maiores metrópoles, estão em [[11-o-metro]] ("Os trens parados").
+
+E, desde o ajuste do M4A1 (07/10/2026, antes do M4A2), **os veículos de serviço** (a seção "Os veículos de serviço"): o caminhão
+da escada de embarque, o trator e a carreta de bagagem, em escala real, no pátio dos aeroportos (o dono: "a escada do carrinho
+parece ridiculamente pequena"; antes eram blocos de 1 m das Ruínas), e a paleteira, nos terminais de carga e nos mercados, junto
+dos pallets das Ruínas (o dono: "a paleteira pode ser considerada um veículo").
 
 Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas, os lotes e o
 mobiliário das ruas pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
@@ -466,6 +471,76 @@ O pedido do dono (06/10/2026, [[transportes-m4a1]]): o metrô com "alguns trens 
 - **A prévia:** `python lab/previa_carros.py vagao_do_metro --folha trem --trilho --extras cabine,porta_e0,meia_e1,caida_e2`
   (os acessórios pelo nome; sem as portas pedidas, o vão fica aberto).
 
+### Os veículos de serviço (o ajuste do M4A1, 07/10/2026)
+Os pedidos do dono (07/10/2026, [[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do M4A2"):
+"a escada do carrinho parece ridiculamente pequena em relação ao restante da imagem" e "as paleteiras e os blocos de pallet [...]
+a paleteira pode ser considerada um veículo nesse caso específico". Quatro tipos novos, no fim do enum (depois do vagão do metrô:
+a ordem dos 27 de antes não muda), MAQUINA (fora da rua: Mistura peso 0), com o modelo por código (`lab/veiculos/`, a ajuda
+`_servico.py`: as rodas com os aros do pneu furado), as regras dos tipos novos do M4A1b (as faces que não se cobrem: o TrensTest
+procura os pares; as peças iguais dividem a caixa de UV) e a escala de **1 bloco = 1 m**. Tudo é proposta do agente:
+
+| tipo | medidas (m) | o que tem | acessórios | amassa |
+|---|---|---|---|---|
+| ESCADA_DE_EMBARQUE | 7,5 x 2,5 (120 x 40 px), a cabine 1,9 | o chassi, a cabine baixa (a frente com a grade e os faróis, os vidros, o painel, o banco e o volante), a grade de piso, as camisas do cilindro, os macacos, o para-choque com as faixas de alerta; a ESCADA (o grupo "lanca": as longarinas, 12 degraus de grade, os montantes e os corrimãos, as hastes do cilindro) e a PLATAFORMA de cima ("spreader": o piso de grade, as grades dos lados, o batente de borracha) | o giroflex | os lados da cabine |
+| TRATOR_DE_BAGAGEM | 2,75 x 1,4, o capô a 0,94 | o capô com a grade e os faróis, o piso do operador, o banco, o volante, a caixa das baterias, o engate com o pino | a cabine (os montantes, o teto, o para-brisa e o vidro de trás) | os lados |
+| CARRETA_DE_BAGAGEM | 3,4 x 1,6 com a barra (o estrado de 2,5 a 0,6 do chão) | o estrado de chapa xadrez, as grades da frente e de trás, os cantos, a armação do toldo a 1,9, os corrimãos dos lados, a barra com o olhal, o gancho | a lona rasgada, as duas cortinas rasgadas, as malas (três montes: na frente, no meio, atrás) | não |
+| PALETEIRA | 1,6 x 0,56; os garfos de 1,16 a 0,1 do chão; o timão de pé a 1,19 | os garfos com os roletes, o chassi, a caixa da bomba com o cilindro, as rodas de direção, o timão com a alça | o pallet nos garfos (1,2 x 0,8, as tábuas, os tocos e as travessas, os garfos pelos vãos), as caixas de papelão ou os sacos em cima dele | não |
+
+- **A escada é a lança do Mecanismo** (a do reach stacker): no arquivo, abaixada (REPOUSO, 14 graus acima da horizontal; a
+  plataforma a 2,51 m, por cima da cabine); o jogo a sobe pela `lanca` da ficha, e a plataforma (o "spreader", filho dela) gira o
+  contrário e fica de nível. Com 8,26 graus, o topo do piso da plataforma fica a 3,4 m (a soleira da porta de um avião de
+  corredor único: `NoAeroporto.ALTURA_DA_PLATAFORMA`); o lugar usa até 12 graus (3,79 m: `NoAeroporto.LANCA_DO_LUGAR`).
+  A camisa do cilindro é do chassi (de pé, parada) e a haste é da escada (gira com ela): a haste fica de pé no meio do curso
+  (girada 20 graus no arquivo, `HASTE_GIRO`), e de 0 a 12 graus o pé dela fica dentro da camisa (de 2,3 a 18 px abaixo da boca)
+  e o eixo entra pela boca (o NoAeroportoTest confere pela conta do jogo; ⛑ 07/10/2026, a revisão do ajuste do M4A1: de pé no
+  espaço da escada, a haste saía pela frente da camisa e, com a escada na porta, ficava 3 px à frente dela, com a ponta solta
+  no ar a 1,1 m). Os degraus ficam de nível no meio do curso (girados 18 graus: 4 de cada lado). A escada e a plataforma são só desenho (META
+  "foraDaCaixa", como a lança do reach stacker): a colisão é a do chassi e da cabine. A conta (`alturaDaPlataforma`, `lancaPara`,
+  `frenteDaPlataforma`) e o modelo andam juntos: o NoAeroportoTest confere pela conta do jogo (S·R·S) no .bbmodel.
+- **O timão da paleteira** é fino (1 px): sozinho, a Pegada não o vê (3 de 16 retas por coluna); o perfil (META "perfil") sobe a
+  bomba e o timão juntos (0,375 x 0,56 m até 1,19 m).
+- **As malas da carreta** são três montes (`malas_frente`, `malas_meio`, `malas_tras`) que o lugar sorteia à parte: a carreta com
+  malas (25%) leva uma das sete combinações (⛑ 07/10/2026, a revisão do ajuste do M4A1: era um acessório só, a mesma arrumação em
+  toda carreta, e duas vizinhas da fila ficavam iguais). Medido (NoAeroportoTest, 6.000 sorteios): as sete combinações, de 203 a
+  246 cada; duas carretas com malas seguidas, a mesma arrumação em 15%.
+- **O bloco do meio** (`NoAeroporto.comMeio`, também das paleteiras): o bloco que desenha só entra numa célula da coluna do meio
+  (Pegada.temMeio, a seção "Os blocos que o veículo ocupa"). A seção tombada deixa a coluna do meio no vão (o caminhão da escada:
+  o chassi de 9 px ao lado da cabine de 30; a paleteira: os garfos de 2 px ao lado da bomba de 19), e a paleteira no cais (o chão
+  de meio bloco) tem os garfos abaixo da primeira célula. Sem célula ali, o lugar desliza o veículo até meio bloco (de quarto em
+  quarto, o mais perto primeiro: `DESLIZES`) até a coluna do meio ter uma; a escada na porta e o veículo de pé na fila (o lugar
+  exato) não deslizam: o lugar não serve. Medido (a sonda do NoAeroportoTest, 6.000 poses sorteadas, 07/10/2026): sem célula
+  antes do deslize, 555 de 987 caminhões da escada tombados (56%), 483 de 1.004 paleteiras tombadas (48%), 62 de 247 paleteiras
+  de pé no cais, 4 de 249 de pé no chão e 19 de 990 tratores tombados; o deslize achou todas (⛑ 07/10/2026, a revisão: antes,
+  49 de 667 paleteiras e 5 de 438 veículos do pátio dos mundos de teste ficavam só com os pedaços invisíveis, pela medida da
+  revisão nos mundos 11, 22 e 33 do ComposicoesTest).
+- **A pintura** (`Pinturas.daLogistica`): o caminhão e o trator nas cores do pátio (o branco 30, o amarelo 25, o laranja 15, o azul
+  15, o verde 8, o vermelho 7), a escada (a cor 2) no alumínio, no branco ou na cor da cabine (20%); a carreta no cinza-azulado, no
+  azul, no verde, no amarelo, no vermelho ou no cinza; a paleteira no vermelho 35, no amarelo 25, no laranja 20, no azul 15, no
+  preto 5. **A ferrugem** (`Pinturas.ferrugemDeServico`, "da mesma forma que temos nos veículos"): pouca 25%, média 40%, muita
+  35%. Os materiais novos do gerador: a madeira do pallet, o papelão, o saco de ráfia e a lona rasgada (os furos transparentes).
+- **A textura:** 2,65 MB na placa de vídeo (medido nos PNG em 07/10/2026): o caminhão 1,57, a carreta 0,49, o trator 0,46, a
+  paleteira 0,12. O total dos 31 tipos: 118,5 MB.
+- **O lugar:** o do aeroporto em [[12-os-aeroportos]] ("Os veículos do pátio": NoAeroporto, a escada na porta ou parada, a fila
+  de bagagem, o solto); o da paleteira em [[10-a-ferrovia]] e [[08-cidades-e-estradas]] (Paleteiras, a seção seguinte).
+- **As prévias:** `python lab/previa_carros.py escada_de_embarque --folha trem --hatch --lanca 8.26` (erguida), `trator_de_bagagem
+  --extras cabine`, `carreta_de_bagagem --extras lona,cortina_e,malas_frente,malas_tras`, `paleteira --extras pallet,caixas`.
+
+### As paleteiras no mundo (Paleteiras; o ajuste do M4A1, 07/10/2026)
+Conta pura, no nível 3: lê o desenho dos lotes (o Volume, que já tem os pallets das Ruínas, `Logistica`), as pilhas de contêineres,
+os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas). Proposta do agente:
+- **quantas:** em cada armazém do terminal de carga, nenhuma (35%), uma (40%) ou duas (25%); em cada pátio de carga e pórtico, uma
+  em 35%; em cada mercado, uma em 45% (duas em 15% desses), pelo sorteio do lote (o sal 0xCA77_0012);
+- **onde:** em 80% das vezes, ao lado de um pallet do lote (de 1,6 a 2,2 blocos dele, os garfos virados para ele, um pouco torta:
+  a carga que parou ali); senão, num lugar livre do lote. No cais, em cima do deque (o topo da laje, H + 1,5);
+- **como:** o pallet nos garfos em 40% (e, nesses, as caixas ou os sacos em 50%), tombada de lado em 12% (e essa sem o pallet: o de
+  1,2 x 0,8 m passa 1,9 px de cada lado da seção de 0,56 m, e a Postura assenta a seção; ⛑ 07/10/2026, a revisão do ajuste do
+  M4A1: a beira dele entrava 0,12 m no chão), a pintura e a ferrugem dos veículos de serviço;
+- **o bloco do meio:** a coluna do meio sempre com uma célula (`NoAeroporto.comMeio`: a tombada e a do cais deslizam até meio
+  bloco; a seção anterior);
+- **nada se encosta:** os blocos dela no lote, onde o desenho não tem nada de pé (nem pallet, nem parede, nem baú), em cima do chão
+  inteiro (no cais, da laje), fora das pilhas; o retângulo (com o pallet dos garfos) a 0,3 dos trens, das máquinas, dos caminhões
+  das docas, dos carros das vagas e das outras paleteiras. Tudo guardado pela semente do lugar.
+
 ### Os carros dos lotes (Vagas)
 - **Nas vagas** (as faixas pintadas, Peca.VAGA, de 3 em 3): o estacionamento da metrópole e o da
   frente do mercado e do shopping. Cada lote tem a sua lotação, de 10% a 45% das vagas, pela semente
@@ -476,7 +551,8 @@ O pedido do dono (06/10/2026, [[transportes-m4a1]]): o metrô com "alguns trens 
   12%, o tanque 8%) e picapes, vans e um ou outro carro. A lotação, a mesma das vagas. As vagas do pátio de carga têm o fundo das
   do armazém (as faixas de z = 2 a 10: o caminhão de 9,5 cabe) e o veículo nunca entra numa pilha de contêineres (blocos da
   Construcao, fora do Volume: o `Vagas.cabe` lê a `PlantaDoTerminal.pilhasDoLote`). Medido no ComposicoesTest (2.000 lotes
-  sorteados, 07/10/2026): 69% de caminhões no armazém (3.933 veículos) e no pátio de carga (341); antes da revisão, com as faixas
+  sorteados, 07/10/2026): 69% de caminhões no armazém (3.892 veículos; 3.933 antes dos pallets do ajuste do M4A1, que tomam um
+  pedaço da fileira junto da parede) e no pátio de carga (341); antes da revisão, com as faixas
   de 1 a 5 e as pilhas logo atrás, o pátio de carga tinha 1,4% de caminhões e 4,9% dos veículos dentro de uma pilha.
 - O veículo só fica onde não há nada de pé no caminho, sobre o chão inteiro do lote e sem passar da
   cerca. 1% de virados; a moto no descanso ou deitada.
@@ -485,6 +561,9 @@ O pedido do dono (06/10/2026, [[transportes-m4a1]]): o metrô com "alguns trens 
 - O volume são as caixas do **perfil** do tipo (o capô, a cabine, o porta-malas; o trecho de cada
   acessório entra se o veículo o tem), postas na pose. Em cada coluna de bloco, 16 retas verticais cortam
   o volume; a coluna entra com 3 ou mais acertos, uma célula por bloco, com a altura em oitavos.
+- **A coluna do meio precisa de uma célula** (`Pegada.temMeio`): o bloco do meio entra numa célula dela (a coluna de
+  ⌊x⌋, ⌊z⌋ do meio do modelo); sem nenhuma, o veículo vira só os pedaços invisíveis, a colisão sem o desenho. Quem põe os
+  veículos de serviço confere e desliza o veículo até ter (`NoAeroporto.comMeio`, "Os veículos de serviço").
 - **O bloco do meio** (BlocoCarro) guarda a ficha (CarroBlockEntity: o tipo, onde fica o meio, a pose,
   o estado, os amassados, a cor 2, os acessórios e, nos trens e nas máquinas, o Mecanismo) e é por ele que o cliente desenha
   o veículo inteiro. **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio entre os blocos
@@ -508,10 +587,15 @@ A coluna do meio é de um chunk só, e o que já está nela foi posto antes, no 
 guarda o meio em relação ao bloco (o desenho não muda) e o Mecanismo (`be.guardar(c, mecanismo)`); o pedaço quebrado acha o
 bloco do meio pela Pegada, onde ele estiver.
 
-Desde o M4A1c (07/10/2026), por fim, **os trens parados do metrô** (`VagoesDoMetro.perto`: os das metrópoles que encostam no
+Desde o M4A1c (07/10/2026), **os trens parados do metrô** (`VagoesDoMetro.perto`: os das metrópoles que encostam no
 chunk), do mesmo jeito que os trens da ferrovia: debaixo da terra, depois do ObrasDoMetro do mesmo chunk (o Estrada.place chama o
 metrô antes dos ganchos), o bloco do meio na célula mais baixa livre da coluna do meio (o ar do túnel) e os pedaços só no ar. A
 conta (o lugar, o vão, a trava) está em [[11-o-metro]].
+
+Desde o ajuste do M4A1 (07/10/2026), por fim, **os veículos do pátio dos aeroportos** (`NoAeroporto.perto`: o caminhão da escada,
+com a escada na `lanca` do Mecanismo, o trator e as carretas) e **as paleteiras** (`Paleteiras.dosTerminaisPerto` e, no laço dos
+prédios, `Paleteiras.doMercadoPerto`), do mesmo jeito: o bloco do meio na célula mais baixa livre da coluna do meio, os pedaços só
+onde está livre.
 
 ### O trilho e a passagem de nível (NoTrilho; o M4A1a, 07/10/2026)
 A ferrovia ([[10-a-ferrovia]]) cruza a rodovia na passagem de nível, com o trilho embutido no bloco do topo da pista
@@ -528,8 +612,8 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
-  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "27 modelos
-  de carro lidos" (os 15 carros, os 11 do M4A1b e o vagão do metrô do M4A1c).
+  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "31 modelos
+  de carro lidos" (os 15 carros, os 11 do M4A1b, o vagão do metrô do M4A1c e os 4 veículos de serviço do ajuste do M4A1).
 - Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
   com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
@@ -545,7 +629,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos.
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 27 `.bbmodel` e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 31 `.bbmodel` e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -628,7 +712,7 @@ terminal, 07/10/2026: a fila de galpões só para nos limites de verdade, e o ch
   coluna): a maior diferença, 0,00 px; o maior afastamento do eixo, 0,003; todos em cima de trilho inteiro;
 - **o giro na curva** (uma linha que vira para a direita, com o meio no vértice da corda de 1/4): o truque da frente +7,0 graus, o
   de trás −7,0 (ao contrário na volta); a roda do eixo da frente a 0,006 do eixo da via (sem o giro, 0,235);
-- **nada encosta:** 7.593 pares de veículos do mesmo lugar, nenhum a menos de 0, nenhum nos lotes (menos as máquinas), e os 2.946
+- **nada encosta:** 7.593 pares de veículos do mesmo lugar, nenhum a menos de 0, nenhum nos lotes (menos as máquinas), e os 2.926 (2.946 antes dos pallets do ajuste do M4A1)
   carros das docas fora de todos e das pilhas de contêineres;
 - **os carros das docas** (2.000 lotes sorteados, o armazém e o pátio de carga, nas quatro frentes): 69% de caminhões nos dois, 122
   pátios de carga com as vagas e as pilhas, nenhum veículo dentro de uma pilha;
@@ -655,6 +739,18 @@ Nas 48 cidades de teste do metrô: 83 trens e 323 vagões, todos com o volume no
 topo do trilho (0,000 px), nenhum encostado noutro; a tabela inteira está em [[11-o-metro]] ("Medido", "Os trens parados"). O
 vagão em si (as medidas, as formas, as rodas na bitola, as faces no mesmo plano), o CarrosTest e o TrensTest, com os outros; e o
 CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 23,00 px; em cima, o vinco do teto leve a 60,30).
+
+### Na conta (NoAeroportoTest e PaleteirasTest, 07/10/2026: os veículos de serviço do ajuste do M4A1)
+- **Os modelos (1 bloco = 1 m), medidos no .bbmodel:** o caminhão da escada 7,50 x 2,50 m, a cabine 1,88 m; o trator 2,75 x 1,38
+  m; a carreta 3,38 x 1,63 m, o estrado a 0,59 m; a paleteira 1,63 x 0,56 m, os garfos de 1,16 m, o timão de 1,19 m. A escada,
+  pela conta do jogo: a plataforma a 2,51 m abaixada, 3,40 m com a lança a 8,26 graus e 3,79 m a 12; a frente dela a 3,95 m do
+  meio do caminhão, erguida; o piso de nível. As faces pintadas no mesmo plano: 0 nos quatro (o TrensTest).
+- **O pátio dos aeroportos** (24 aeroportos): 135 veículos (81 carretas, 35 caminhões da escada, 19 tratores) em 59 de 129
+  posições; a tabela em [[12-os-aeroportos]] ("Medido").
+- **As paleteiras** (40 terminais e 60 mercados de 2 mundos): 271 nos terminais (204 nos armazéns, 63 nos pátios de carga, 4 nos
+  pórticos; 112 com o pallet nos garfos) e 28 em 26 dos 60 mercados; 197 ao lado de um pallet. Nenhuma dentro de algo do desenho,
+  numa pilha ou encostada num trem, numa máquina, num caminhão, num carro ou noutra paleteira; a ordem dos chunks não muda nada.
+- Os tipos do enum: os 15 da rua e 16 depois (os 11 do M4A1b, o vagão do metrô e os 4 de serviço, no fim): o TrensTest.
 
 ### Na conta (NoPosteTest e NaCalcadaTest, 07/10/2026)
 - **O batido no poste:** nas 40 rodovias (135 km), 116 postes batidos e 44 com o carro (0,33 por km); na
@@ -763,6 +859,10 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   pinta uma face só: `_trem.painel` e `_trem.chapa`).
 - **O truque torto ou a porta do vagão não volta:** a parte não partiu da pose do arquivo (`resetPose` no `CarroRenderer`); as
   partes são as mesmas para todos os veículos do tipo.
+- **A plataforma da escada fora da porta, ou a escada flutuando sobre o caminhão:** a conta do `NoAeroporto` (o pivô, o
+  comprimento, o repouso) deixou de ser a do modelo; o `aContaDaEscadaEADoModelo` pega pela conta do jogo.
+- **Uma paleteira dentro de um pallet ou de uma parede:** o desenho mudou depois da conta guardada (os volumes e as paleteiras
+  são guardados pela semente; reabra o mundo) ou o `Paleteiras.cabe` deixou de olhar o térreo; o PaleteirasTest confere.
 - **O vagão sem os detalhes (a textura rosa e preta):** o tipo sem vidro perdeu o `_detalhes_inteiro.png`, ou ganhou um
   `_detalhes_trincado.png` velho (o jogo então procura os três).
 - **Textura trocada no veículo (o vidro no capô):** o gerador mudou a caixa de UV e o jogo leu o
@@ -792,6 +892,11 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 - **O trilho (M4A1a):** o NoTrilho e a PassagensDaRodovia são só geometria e o greide da rodovia (plano §3.11): nunca
   pedir o perfil do trilho daqui (o custo da rodovia inteira). Os trens do M4A1b ficam fora do NoTrilho (são da via): vêm do
   `Composicoes`, que pede o perfil só das linhas do lugar.
+- **Os veículos de serviço (o ajuste do M4A1):** a escada do caminhão e a conta dela (o pivô, o comprimento, o repouso, o fundo
+  da plataforma: as constantes do topo de `NoAeroporto`) andam juntas com o `lab/veiculos/escada_de_embarque.py`: mudou um, rode
+  o NoAeroportoTest (a conta do jogo no .bbmodel). As chances e as distâncias do lugar são as constantes do topo de `NoAeroporto` e
+  de `Paleteiras` (proposta do agente); a paleteira lê os pallets do desenho (`Logistica`, das Ruínas): um lugar novo de pallet
+  entra lá, e ela o acha sozinha.
 - **O vagão do metrô (M4A1c):** a largura e o alto moram no vão do metrô ([[11-o-metro]], "O vão do vagão"): mudou o modelo,
   rode o `python lab/tipos_java.py vagao_do_metro`, o CarrosTest (nenhuma forma fora da caixa: a trava só vê a caixa), o
   TrensTest e o VagoesDoMetroTest (o volume contra o plano). As portas e as
