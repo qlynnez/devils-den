@@ -31,6 +31,14 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
  * desenho: a plataforma de 2,5 a 3,8 m, NoAeroporto), o TRATOR_DE_BAGAGEM (2,75 x 1,4 m), a CARRETA_DE_BAGAGEM (3,4 x 1,6 m com a
  * barra) e a PALETEIRA (1,6 x 0,56 m; o pallet e a carga são acessórios). Quem sorteia os acessórios é o lugar (NoAeroporto,
  * Paleteiras); a chance da ficha é a da prévia.
+ * <p>
+ * OS AVIÕES (M4A2a, 08/10/2026; o dono: os aviões comerciais por tipo de voo, a ferrugem, os amassados e a destruição literal),
+ * depois dos de serviço: cada SEÇÃO do avião é um tipo (Categoria.AVIAO: o nariz, os tonéis, o tonel da asa, a cauda, a deriva,
+ * o profundor, as asas, o motor), com a origem no meio dela e a colisão nas CAIXAS explícitas (Ficha.caixas: o perfil dos carros
+ * faria um bloco maciço), sem o assento (Postura), e todo canto de cubo e de caixa a no máximo 10 m da origem (o RAIO: o ALCANCE
+ * continua 11). A montagem (Montagem, FamiliaDeAviao) põe as seções juntas. As peças planas (as asas, o profundor, a deriva) têm o
+ * modelo em meia escala (a ESCALA 2: o desenho dobra; a textura cai a um quarto). Depois do M4A2a, os blocos de âncora (as partes
+ * b, c, d e e2 do plano) ficam no fim: cada parte escreve só no dela (docs/design/estudos/m4a2/plano.md, 8.2).
  */
 public enum TipoDeCarro {
 	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
@@ -157,7 +165,55 @@ public enum TipoDeCarro {
 	PALETEIRA(new Ficha(Categoria.MAQUINA, 26, 9).abertura(0.0F).eixos(-12, 10).massa(0.08F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"caixas", "pallet", "sacos"}, new double[] {0, 0, 0})
-			.perfil(new int[][] {{-14, 4, 2}, {4, 6, 3}, {6, 12, 19}, {-14, 5, 12, 0}, {-14, 5, 10, 2}}));
+			.perfil(new int[][] {{-14, 4, 2}, {4, 6, 3}, {6, 12, 19}, {-14, 5, 12, 0}, {-14, 5, 10, 2}})),
+	// --- M4A2a: a base dos aviões e a fatia vertical, a família jato_medio (lab/veiculos/aviao_jm_*.py e _aviao.py; as fichas, do
+	// lab/tipos_java.py). O tonel em degraus é só a comparação do casco (o plano, 2.2): sai quando o dono escolher ---
+	AVIAO_JM_NARIZ(new Ficha(Categoria.AVIAO, 113, 64).abertura(0.0F).eixos(0, 0).massa(40.0F).portas(3).semRodas(0).afunda(0)
+			.formas(0b1111, 0b11, 0b111, 0b1, 0b1)
+			.extras(new String[] {"cinta_tras", "escorregador", "trem", "trem_quebrado"}, new double[] {1, 0, 1, 0})
+			.raio(103).caixas(new int[][] {{-18, -18, -56, 18, 7, -40}, {-16, -19, -56, 16, 8, -40}, {-10, -24, -56, 10, 13, -40}, {-26, -15, -40, 26, 10, -24}, {-22, -22, -40, 22, 16, -24}, {-13, -28, -40, 13, 23, -24}, {-30, -14, -24, 30, 11, -8}, {-26, -23, -24, 26, 21, -8}, {-15, -31, -24, 15, 29, -8}, {-32, -13, -8, 32, 12, 8}, {-27, -24, -8, 27, 23, 8}, {-16, -32, -8, 16, 31, 8}, {-32, -12, 8, 32, 12, 24}, {-27, -23, 8, 27, 23, 24}, {-16, -32, 8, 16, 32, 24}, {-32, -12, 24, 32, 12, 40}, {-27, -23, 24, 27, 23, 40}, {-16, -32, 24, 16, 32, 40}, {-32, -12, 40, 32, 12, 56}, {-27, -23, 40, 27, 23, 56}, {-16, -32, 40, 16, 32, 56}, {-8, -8, -8, 8, 8, 8}, {-7, -62, 19, 7, -50, 31, 2}, {-7, -44, 23, 7, -27, 52, 3}})),
+	AVIAO_JM_TONEL_A(new Ficha(Categoria.AVIAO, 94, 64).abertura(0.0F).eixos(0, 0).massa(18.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
+			.raio(60).caixas(new int[][] {{-32, -12, -47, 32, 12, 47}, {-27, -23, -47, 27, 23, 47}, {-16, -32, -47, 16, 32, 47}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_TONEL_B(new Ficha(Categoria.AVIAO, 94, 64).abertura(0.0F).eixos(0, 0).massa(18.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
+			.raio(60).caixas(new int[][] {{-32, -12, -47, 32, 12, 47}, {-27, -23, -47, 27, 23, 47}, {-16, -32, -47, 16, 32, 47}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_TONEL_ASA(new Ficha(Categoria.AVIAO, 96, 76).abertura(0.0F).eixos(0, 0).massa(30.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras", "trem_d", "trem_e", "trem_quebrado_d", "trem_quebrado_e"}, new double[] {0, 1, 1, 1, 0, 0})
+			.raio(100).caixas(new int[][] {{-32, -12, -48, 32, 12, 48}, {-27, -23, -48, 27, 23, 48}, {-16, -32, -48, 16, 32, 48}, {-38, -34, -40, 38, -14, 44}, {-8, -8, -8, 8, 8, 8}, {-68, -62, 20, -52, -44, 38, 3}, {52, -62, 20, 68, -44, 38, 2}, {-65, -48, 27, -55, -24, 50, 5}, {55, -48, 27, 65, -24, 50, 4}})),
+	AVIAO_JM_CAUDA(new Ficha(Categoria.AVIAO, 203, 64).abertura(0.0F).eixos(0, 0).massa(28.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b111, 0b1, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente"}, new double[] {0})
+			.raio(109).caixas(new int[][] {{-32, -12, -102, 32, 12, -86}, {-27, -23, -102, 27, 23, -86}, {-16, -32, -102, 16, 32, -86}, {-32, -12, -87, 32, 12, -70}, {-27, -23, -87, 27, 23, -70}, {-16, -32, -87, 16, 32, -70}, {-32, -12, -71, 32, 12, -54}, {-27, -23, -71, 27, 23, -54}, {-16, -32, -71, 16, 32, -54}, {-31, -12, -55, 31, 13, -38}, {-27, -23, -55, 27, 24, -38}, {-16, -31, -55, 16, 32, -38}, {-30, -11, -39, 30, 14, -22}, {-26, -21, -39, 26, 24, -22}, {-16, -29, -39, 16, 32, -22}, {-29, -10, -23, 29, 14, -6}, {-25, -20, -23, 25, 24, -6}, {-15, -27, -23, 15, 31, -6}, {-27, -8, -7, 27, 17, 10}, {-23, -16, -7, 23, 24, 10}, {-14, -23, -7, 14, 31, 10}, {-24, -6, 9, 24, 19, 26}, {-21, -11, 9, 21, 25, 26}, {-13, -18, 9, 13, 31, 26}, {-21, -4, 25, 21, 21, 42}, {-18, -7, 25, 18, 25, 42}, {-11, -12, 25, 11, 30, 42}, {-18, -1, 41, 18, 24, 58}, {-16, -2, 41, 16, 25, 58}, {-9, -7, 41, 9, 30, 58}, {-15, 1, 57, 15, 26, 74}, {-13, 3, 57, 13, 24, 74}, {-8, -1, 57, 8, 28, 74}, {-11, 5, 73, 11, 27, 90}, {-9, 8, 73, 9, 24, 90}, {-6, 5, 73, 6, 27, 90}, {-7, 11, 89, 7, 25, 100}, {-6, 13, 89, 6, 23, 100}, {-5, 11, 89, 5, 25, 100}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_DERIVA(new Ficha(Categoria.AVIAO, 103, 10).abertura(0.0F).eixos(0, 0).massa(6.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b11, 0b1, 0b1)
+			.raio(69).escala(2).caixas(new int[][] {{-5, -38, -39, 5, -22, 44}, {-5, -22, -28, 5, -6, 44}, {-5, -6, -17, 5, 10, 44}, {-5, 10, -6, 5, 26, 44}, {-5, 26, 5, 5, 42, 44}, {-5, 39, 17, 5, 49, 44}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_PROFUNDOR(new Ficha(Categoria.AVIAO, 80, 93).abertura(0.0F).eixos(0, 0).massa(3.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b111, 0b11)
+			.raio(59).escala(2).caixas(new int[][] {{-45, -5, 6, -29, 5, 35}, {-29, -5, -3, -13, 5, 33}, {-13, -5, -12, 3, 5, 30}, {3, -5, -21, 19, 5, 28}, {18, -5, -25, 27, 5, 25}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_ASA_INT(new Ficha(Categoria.AVIAO, 135, 118).abertura(0.0F).eixos(0, 0).massa(14.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b11, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima"}, new double[] {1, 0})
+			.raio(89).escala(2).caixas(new int[][] {{-58, -5, -15, -42, 5, 65}, {-42, -5, -23, -26, 5, 61}, {-26, -5, -31, -10, 5, 57}, {-10, -5, -39, 6, 5, 53}, {6, -5, -47, 22, 5, 48}, {22, -5, -55, 38, 5, 44}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_ASA_EXT(new Ficha(Categoria.AVIAO, 100, 141).abertura(0.0F).eixos(0, 0).massa(8.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b111, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima", "ponta_curva_baixo", "ponta_curva_cima"}, new double[] {1, 0, 0, 1})
+			.raio(117).escala(2).caixas(new int[][] {{-69, -5, 15, -53, 5, 48}, {-53, -5, 6, -37, 5, 45}, {-37, -5, -2, -21, 5, 42}, {-21, -5, -10, -5, 5, 40}, {-5, -5, -18, 11, 5, 37}, {11, -5, -26, 27, 5, 34}, {27, -5, -35, 43, 5, 31}, {43, -5, -43, 59, 5, 29}, {59, -5, -48, 69, 5, 26}, {-8, -8, -8, 8, 8, 8}, {-87, 0, 25, -68, 40, 66, 3}, {-87, -40, 25, -68, 0, 66, 2}})),
+	AVIAO_JM_MOTOR(new Ficha(Categoria.AVIAO, 75, 36).abertura(0.0F).eixos(0, 0).massa(7.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b11, 0b111, 0b111)
+			.raio(54).caixas(new int[][] {{-17, -12, -35, 17, 12, 25}, {-15, -13, -35, 15, 13, 25}, {-9, -17, -35, 9, 17, 25}, {-10, -10, 25, 10, 10, 36}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JM_TONEL_DEGRAUS(new Ficha(Categoria.AVIAO, 94, 63).abertura(0.0F).eixos(0, 0).massa(18.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
+			.raio(61).caixas(new int[][] {{-32, -12, -47, 32, 12, 47}, {-27, -23, -47, 27, 23, 47}, {-16, -32, -47, 16, 32, 47}, {-8, -8, -8, 8, 8, 8}})),
+	// --- M4A2b: o intermunicipal (o teco-teco, o bimotor, o turbo-hélice regional) ---
+	// --- M4A2c: o nacional (o jato regional) ---
+	// --- M4A2d: o internacional (o jato largo) ---
+	// --- M4A2e2: as peças soltas (PECA) ---
+	;
 
 	/**
 	 * O que o veículo é: decide a pintura, a pose de quem virou e onde aparece (Mistura). Os do M4A1b, no fim: TREM (a
@@ -165,7 +221,9 @@ public enum TipoDeCarro {
 	 * pátio é de blocos), MAQUINA (a empilhadeira, o reach stacker, o auto de linha) e PECA (o truque solto).
 	 */
 	public enum Categoria {
-		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA, TREM, CARGA, MAQUINA, PECA;
+		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA, TREM, CARGA, MAQUINA, PECA,
+		/** Uma seção de avião (M4A2a): a colisão nas caixas explícitas, sem o assento, montada com as outras (Montagem). */
+		AVIAO;
 
 		public boolean duasRodas() {
 			return this == MOTO || this == BICICLETA;
@@ -259,6 +317,17 @@ public enum TipoDeCarro {
 	private final int[][] perfil;
 	/** A seção da moto e da bicicleta (pixels, x para a direita e y para cima), ou null (a dos outros é o retângulo). */
 	private final double[][] secao;
+	/**
+	 * As CAIXAS da colisão da seção de avião (M4A2a; null nos outros): {x0, y0, z0, x1, y1, z1} em px, no espaço da seção (a
+	 * origem no meio dela), ou com o bit do acessório no fim (a caixa só vale com ele). Tiradas do modelo pelo lab/tipos_java.py;
+	 * toda medida tem pelo menos 9 px (0,5625 m: a crítica, 5), e o NÚCLEO de 16 px em volta da origem dá a célula da coluna do
+	 * meio em qualquer pose.
+	 */
+	private final int[][] caixasExplicitas;
+	/** O canto mais longe da origem (px, 3D; a seção de avião: no máximo 160, a regra dos 10 m), ou 0. */
+	public final int raio;
+	/** A escala do desenho (2: o modelo em meia escala, desenhado x2; 1 nos outros). */
+	public final int escala;
 
 	TipoDeCarro(Ficha f) {
 		this.categoria = f.categoria;
@@ -286,6 +355,9 @@ public enum TipoDeCarro {
 		this.truque = f.truque;
 		this.raioDaRoda = f.raioDaRoda;
 		this.corre = f.corre;
+		this.caixasExplicitas = f.caixas;
+		this.raio = f.raio;
+		this.escala = f.escala;
 	}
 
 	/** Anda no trilho (a locomotiva, os vagões, o auto de linha): o chão do modelo é o topo do trilho. */
@@ -293,15 +365,24 @@ public enum TipoDeCarro {
 		return this.passo > 0;
 	}
 
-	/** O ALCANCE: a meia diagonal do maior tipo (blocos; só os da rua, se 'daRua'), para cima, mais 1. */
+	/**
+	 * O ALCANCE: a meia diagonal do maior tipo (blocos; só os da rua, se 'daRua'), para cima, mais 1. A seção de avião (M4A2a)
+	 * conta pelo RAIO (o canto mais longe da origem, em 3D: a regra dos 10 m).
+	 */
 	private static int alcanceDoEnum(boolean daRua) {
 		double maior = 0;
 		for (TipoDeCarro t : values()) {
 			if (!daRua || t.categoria.daRua()) {
 				maior = Math.max(maior, Math.hypot(t.comprimento / 2.0, t.largura / 2.0) / 16.0);
+				maior = Math.max(maior, t.raio / 16.0);
 			}
 		}
 		return (int) Math.ceil(maior) + 1;
+	}
+
+	/** Uma seção de avião (M4A2a)? */
+	public boolean aviao() {
+		return this.categoria == Categoria.AVIAO;
 	}
 
 	/** O nome do arquivo (hatch, seda, onibus...). */
@@ -323,6 +404,20 @@ public enum TipoDeCarro {
 	/** A chance de o veículo ter o i-ésimo acessório. */
 	public double chance(int i) {
 		return this.chances[i];
+	}
+
+	/**
+	 * A VARIANTE da pintura 2 (M4A2a: os aviões têm <tipo>_pintura2_<k>.png, as faixas do casco, os padrões da deriva, a nacele):
+	 * o k nos bits 24 a 27 dos acessórios (o 0: sem a passada da pintura 2). A conta mora aqui (o CarroRenderer e a Montagem leem).
+	 */
+	public static final int BIT_DA_PINTURA2 = 24;
+
+	public static int variantePintura2(int extras) {
+		return (extras >>> BIT_DA_PINTURA2) & 0xF;
+	}
+
+	public static int comVariantePintura2(int extras, int k) {
+		return (extras & ~(0xF << BIT_DA_PINTURA2)) | ((k & 0xF) << BIT_DA_PINTURA2);
 	}
 
 	/** O bit do acessório pelo nome (0 se o tipo não tem). */
@@ -417,6 +512,16 @@ public enum TipoDeCarro {
 
 	/** A altura do veículo (pixels) no ponto 'z' do comprimento (pixels, a frente em -z), com os acessórios; 0 fora dele. */
 	public int altura(double z, int extras) {
+		if (this.caixasExplicitas != null) {
+			// a seção de avião: o topo da caixa mais alta que vale em z (px, do meio da seção)
+			int alto = Integer.MIN_VALUE;
+			for (int[] k : this.caixasExplicitas) {
+				if (valeACaixa(k, extras) && z >= k[2] && z <= k[5]) {
+					alto = Math.max(alto, k[4]);
+				}
+			}
+			return alto == Integer.MIN_VALUE ? 0 : alto;
+		}
 		int alto = 0;
 		for (int[] trecho : this.perfil) {
 			if (vale(trecho, extras) && z >= trecho[0] && z <= trecho[1]) {
@@ -428,6 +533,13 @@ public enum TipoDeCarro {
 
 	/** A altura maior do veículo (pixels), com todos os acessórios. */
 	public int alturaMaxima() {
+		if (this.caixasExplicitas != null) {
+			int maior = Integer.MIN_VALUE;
+			for (int[] k : this.caixasExplicitas) {
+				maior = Math.max(maior, k[4]);
+			}
+			return maior;
+		}
 		int maior = 0;
 		for (int[] trecho : this.perfil) {
 			maior = Math.max(maior, trecho[2]);
@@ -437,6 +549,15 @@ public enum TipoDeCarro {
 
 	/** A altura maior da base (pixels), sem os acessórios. */
 	public int alturaDaBase() {
+		if (this.caixasExplicitas != null) {
+			int maior = Integer.MIN_VALUE;
+			for (int[] k : this.caixasExplicitas) {
+				if (k.length < 7) {
+					maior = Math.max(maior, k[4]);
+				}
+			}
+			return maior;
+		}
 		int maior = 0;
 		for (int[] trecho : this.perfil) {
 			if (trecho.length < 4) {
@@ -444,6 +565,22 @@ public enum TipoDeCarro {
 			}
 		}
 		return maior;
+	}
+
+	/** A seção de avião: o fundo da caixa mais baixa sem acessório (px, do meio da seção). */
+	private int fundoDasCaixas() {
+		int menor = Integer.MAX_VALUE;
+		for (int[] k : this.caixasExplicitas) {
+			if (k.length < 7) {
+				menor = Math.min(menor, k[1]);
+			}
+		}
+		return menor;
+	}
+
+	/** A caixa da seção de avião vale com esses acessórios? (a sem bit, sempre) */
+	private static boolean valeACaixa(int[] k, int extras) {
+		return k.length < 7 || (extras >> k[6] & 1) != 0;
 	}
 
 	/** Quanto o fundo do veículo (pixels) fica acima da linha das rodas: com pneus, 0; só os aros, 1,5; sem rodas, o do tipo. */
@@ -457,6 +594,20 @@ public enum TipoDeCarro {
 	 * afundado encosta o teto baixo no chão) e o acessório do teto sobe.
 	 */
 	public double[][] secao(int rodas, int amassado, int extras) {
+		if (this.caixasExplicitas != null) {
+			// a seção de avião (não assenta: Postura): o retângulo das caixas que valem, de lado
+			double x0 = Double.MAX_VALUE;
+			double x1 = -Double.MAX_VALUE;
+			double y0 = Double.MAX_VALUE;
+			double y1 = -Double.MAX_VALUE;
+			for (double[] k : this.caixas(rodas, amassado, extras)) {
+				x0 = Math.min(x0, k[0]);
+				x1 = Math.max(x1, k[3]);
+				y0 = Math.min(y0, k[1]);
+				y1 = Math.max(y1, k[4]);
+			}
+			return new double[][] {{x0, y0}, {x1, y0}, {x1, y1}, {x0, y1}};
+		}
 		double b = this.fundo(rodas) / 16.0;
 		if (this.secao != null) {
 			double[][] s = new double[this.secao.length][];
@@ -484,6 +635,21 @@ public enum TipoDeCarro {
 	 * pede as caixas sem as rodas: o para-choque no chão não é lataria).
 	 */
 	public double[][] caixas(int rodas, int amassado, int extras) {
+		if (this.caixasExplicitas != null) {
+			// a seção de avião: as caixas explícitas que valem com esses acessórios, em blocos
+			int n = 0;
+			for (int[] k : this.caixasExplicitas) {
+				n += valeACaixa(k, extras) ? 1 : 0;
+			}
+			double[][] c = new double[n][];
+			int i = 0;
+			for (int[] k : this.caixasExplicitas) {
+				if (valeACaixa(k, extras)) {
+					c[i++] = new double[] {k[0] / 16.0, k[1] / 16.0, k[2] / 16.0, k[3] / 16.0, k[4] / 16.0, k[5] / 16.0};
+				}
+			}
+			return c;
+		}
 		double w = this.largura / 32.0;
 		double b = this.fundo(rodas) / 16.0;
 		int afunda = Amassado.afundamento(this, amassado);
@@ -529,7 +695,15 @@ public enum TipoDeCarro {
 
 	/** A rolagem a partir da qual o veículo tomba sozinho (graus): o centro de massa no meio da altura. */
 	public double tombaEm() {
+		if (this.caixasExplicitas != null) {
+			return Math.toDegrees(Math.atan2(this.largura / 2.0, (this.alturaDaBase() - this.fundoDasCaixas()) / 2.0));
+		}
 		return Math.toDegrees(Math.atan2(this.largura / 2.0, this.alturaDaBase() / 2.0));
+	}
+
+	/** As caixas explícitas da seção de avião (px; {x0, y0, z0, x1, y1, z1[, bit]}), ou null: para os testes e a CaixaAlta. */
+	public int[][] caixasDoAviao() {
+		return this.caixasExplicitas;
 	}
 
 	/** Comprido (o ônibus, o caminhão): vira menos e, batido, gira pouco (atravessado numa rua, entraria nas casas). */
@@ -564,6 +738,9 @@ public enum TipoDeCarro {
 		int truque;
 		int raioDaRoda;
 		int corre;
+		int[][] caixas;
+		int raio;
+		int escala = 1;
 
 		Ficha(Categoria categoria, int comprimento, int largura) {
 			this.categoria = categoria;
@@ -660,6 +837,24 @@ public enum TipoDeCarro {
 
 		Ficha perfil(int[][] p) {
 			this.perfil = p;
+			return this;
+		}
+
+		/** As caixas da colisão da seção de avião ({x0, y0, z0, x1, y1, z1[, bit]}, px; o lab/tipos_java.py tira do modelo). */
+		Ficha caixas(int[][] k) {
+			this.caixas = k;
+			return this;
+		}
+
+		/** O canto mais longe da origem (px, 3D: a seção de avião). */
+		Ficha raio(int px) {
+			this.raio = px;
+			return this;
+		}
+
+		/** A escala do desenho (2: o modelo em meia escala). */
+		Ficha escala(int e) {
+			this.escala = e;
 			return this;
 		}
 	}

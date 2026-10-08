@@ -156,6 +156,9 @@ def montar(m, pose):
         R, T = cache[g]
         o = m.grupos[g]
         for face, pts, uvs in poligonos_do_cubo(c["de"], c["ate"], o, *c["uv"]):
+            # a face "nada" não se desenha: nos aviões (M4A2a) ela nem tem lugar na textura (o jogo não a monta: "texture": null)
+            if c["faces"].get(face) == "nada":
+                continue
             mundo = []
             for p in pts:
                 q = R @ p + T
@@ -234,6 +237,11 @@ def desenhar(polis, textura, vista, escala):
             z = l1 * a[2] + l2 * b[2] + l3 * c[2]
             u = l1 * ua[0] + l2 * ub[0] + l3 * uc[0]
             v = l1 * ua[1] + l2 * ub[1] + l3 * uc[1]
+            if not repete:
+                # o ponto bem na borda do polígono cai no texel de fora da região da face (a prévia desenhava uma linha fina
+                # da peça vizinha da textura; 08/10/2026, M4A2a): fica dentro da região
+                u = np.clip(u, UV[:, 0].min(), UV[:, 0].max() - 1e-3)
+                v = np.clip(v, UV[:, 1].min(), UV[:, 1].max() - 1e-3)
             if repete:
                 ui = np.floor(u).astype(int) % tw
                 vi = np.floor(v).astype(int) % th
@@ -418,7 +426,117 @@ def hatch_do_lado(dx, dy, dz):
     return [(f, [p + desl for p in pts], uvs, tex, False) for f, pts, uvs in montar(mh, pose)]
 
 
+# ------------------------------------------------------------------------------------------- o avião montado (M4A2a)
+
+
+def _vista_livre(azimute, elevacao):
+    """Uma vista de qualquer lado (graus: o azimute a partir do lado esquerdo, para a frente; a elevação; negativa olha de
+    baixo)."""
+    return vista_obliqua(azimute, elevacao)
+
+
+def montado(familia):
+    """O AVIÃO MONTADO (M4A2a; python lab/previa_carros.py --montado jato_medio): as seções da família (lab/veiculos/_aviao.py,
+    secoes) postas no espaço do avião como o jogo põe (o Montagem.java: o meio de cada seção em o, a rolagem a mais do diedro e
+    do lado direito, que é o esquerdo girado 180 graus), com a pintura (--cor, --cor2), a variante da pintura 2 do casco
+    (--faixa 0..3), a da deriva (--cauda 0..6), a da nacele (--nacele 0..1), os tonéis (--toneis 1..3), a ponta curva (--ponta
+    0|1), o vidro e a ferrugem. --casco degraus troca os tonéis pelo tonel em degraus (a comparação do plano, 2.2). As vistas:
+    o lado esquerdo, o 3/4 da frente, o 3/4 de trás, de cima, de frente e de baixo."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos"))
+    import _aviao as av
+    if familia != av.FAMILIA:
+        raise SystemExit(f"família desconhecida: {familia}")
+    n = int(arg("toneis", "2"))
+    ponta = arg("ponta", "1") == "1"
+    vidro = arg("vidro", "inteiro")
+    ferrugem = int(arg("ferrugem", "1"))
+    escala = float(arg("escala", "1.5"))
+    cor = tuple(int(arg("cor", "D8D6CE")[i:i + 2], 16) for i in (0, 2, 4))
+    cor2 = tuple(int(arg("cor2", "3F5C80")[i:i + 2], 16) for i in (0, 2, 4))
+    cor_asa = tuple(int(arg("cor_asa", "A9ABAD")[i:i + 2], 16) for i in (0, 2, 4))
+    variantes = {"casco": int(arg("faixa", "1")), "deriva": int(arg("cauda", "3")), "motor": int(arg("nacele", "1"))}
+    degraus = arg("casco", "placas") == "degraus"
+    cache = {}
+    polis = []
+    lista = av.secoes(n)
+    fuselagem = [s for s in lista if s[0] in ("NARIZ", "TONEL", "TONEL_ASA", "CAUDA")]
+    j_tonel = 0
+    so = [v for v in arg("so", "").split(",") if v]
+    for i, (papel, tipo, x, y, z, rol, lado, viravel) in enumerate(lista):
+        if so and papel not in so:
+            continue
+        if tipo == "TONEL":
+            tipo = "AVIAO_JM_TONEL_DEGRAUS" if degraus else ("AVIAO_JM_TONEL_A" if j_tonel % 2 == 0 else "AVIAO_JM_TONEL_B")
+            j_tonel += 1
+        nome = tipo.lower()
+        if nome not in cache:
+            mm = gc.gerar(nome)
+            subpartes(mm)
+            cache[nome] = mm
+        m = cache[nome]
+        base, det, ferr = m.texturas
+        # os acessórios de cada seção: a cinta de trás de cada junta (a da seção da frente), o trem, a ponta curva e as
+        # carenagens pelo lado (a direita é a esquerda girada: o "_cima" fica embaixo)
+        ligar = set()
+        if papel in ("NARIZ", "TONEL", "TONEL_ASA") and (papel, tipo) != fuselagem[-1][:2]:
+            ligar.add("cinta_tras")
+        ligar |= {"trem", "trem_e", "trem_d"}
+        if lado != 0:
+            ligar.add("carenagens_baixo" if lado < 0 else "carenagens_cima")
+            if ponta:
+                ligar.add("ponta_curva_cima" if lado < 0 else "ponta_curva_baixo")
+        pose = {"ocultos": [], "rotacoes": {}}
+        esconder_formas(m, pose, {}, ",".join(sorted(ligar)) or "nenhum")
+        pose["ocultos"] += ["aros", "aros_n", "aros_e", "aros_d", "vidro_trincado" if vidro != "trincado" else "vidro_inteiro"]
+        if vidro == "sem":
+            pose["ocultos"] += ["vidro_inteiro", "vidro_trincado"]
+        k = variantes["deriva"] if papel == "DERIVA" else variantes["motor"] if papel == "MOTOR" else variantes["casco"]
+        vs = getattr(m, "pintura2_variantes", [])
+        base2 = vs[k - 1] if 0 < k <= len(vs) else None
+        c1 = cor_asa if papel in ("ASA_INT", "ASA_EXT", "PROFUNDOR") else cor
+        tex = textura_composta(base, det, ferr, c1, "inteiro", ferrugem, base2, cor2)
+        Rr = rot_z(math.radians(-rol))
+        desl = np.array([x, y, z], float)
+        # a luz da prévia é pelo nome da face: na seção virada (o lado direito da asa, girado 180 graus) o cima é o baixo
+        troca = {"c": "b", "b": "c", "l": "o", "o": "l"} if abs(rol) > 90 else {}
+        esc = getattr(m, "escala", 1)
+        for face, pts, uvs in montar(m, pose):
+            # a peça em meia escala (as asas, o profundor, a deriva) o jogo desenha x2 (TipoDeCarro.escala)
+            mundo = [Rr @ (p * esc) + desl for p in pts]
+            polis.append((troca.get(face, face), mundo, uvs, tex, False))
+    # o chão (uma linha de referência) e a escada do pátio na porta 1E, para a escala
+    titulo = (f"{familia}: {n} tonéis, ponta curva {'sim' if ponta else 'não'}, casco {'em degraus' if degraus else 'de placas'}, vidro {vidro},"
+              f" ferrugem {ferrugem}, faixa {variantes['casco']}, cauda {variantes['deriva']}")
+    nomes = [("lado esquerdo", VISTAS["lado esquerdo"]), ("3/4 da frente", _vista_livre(35, 22)), ("3/4 de trás", _vista_livre(150, 25)),
+             ("cima", VISTAS["cima"]), ("frente", VISTAS["frente"]), ("de baixo", _vista_livre(60, -30))]
+    imagens = []
+    for nome_v, v in nomes:
+        VISTAS["_tmp"] = v
+        imagens.append((nome_v, desenhar(polis, None, "_tmp", escala)))
+    margem = 10
+    largura = margem + max(im.width for _, im in imagens[:3]) + margem + max(im.width for _, im in imagens[3:]) + margem
+    col1 = 34 + sum(im.height + 14 + margem for _, im in imagens[:3])
+    col2 = 34 + sum(im.height + 14 + margem for _, im in imagens[3:])
+    folha = Image.new("RGB", (largura, max(col1, col2)), (200, 198, 192))
+    d = ImageDraw.Draw(folha)
+    d.text((margem, 4), titulo, fill=(20, 20, 20))
+    x0 = margem
+    for coluna in (imagens[:3], imagens[3:]):
+        y = 34
+        for nome_v, im in coluna:
+            d.text((x0, y - 14), nome_v, fill=(20, 20, 20))
+            folha.paste(im, (x0, y))
+            y += im.height + 14 + margem
+        x0 += max(im.width for _, im in coluna) + margem
+    destino = arg("saida", os.path.join(os.environ.get("TEMP", "."), f"previa_{familia}_montado.png"))
+    folha.save(destino)
+    print("prévia:", destino, folha.size)
+
+
 def main():
+    if "--montado" in sys.argv:
+        montado(arg("montado", "jato_medio"))
+        return
     if len(sys.argv) < 2 or sys.argv[1].startswith("--"):
         print(__doc__)
         sys.exit(1)

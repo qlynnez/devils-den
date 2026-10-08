@@ -50,6 +50,11 @@ class CarrosTest {
 	@Test
 	void oCarroOcupaOsBlocosDeleComACabineMaisAlta() {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			// a seção de avião (M4A2a; a crítica do M4A2, 1): a colisão nas caixas explícitas e sem o assento, com a origem no meio
+			// da seção (não no chão): o AvioesBaseTest confere o equivalente
+			if (tipo.aviao()) {
+				continue;
+			}
 			for (float rumo : new float[] {0, 90, 180, 270, 37}) {
 				List<Pegada.Celula> celulas = Pegada.celulas(carro(tipo, rumo, false));
 				Set<Long> colunas = new HashSet<>();
@@ -390,6 +395,10 @@ class CarrosTest {
 	@Test
 	void asMedidasBatemComOsModelosDoBlockbench() throws IOException {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			// a seção de avião (M4A2a): as placas giradas, a meia escala e sem os grupos do carro; o AvioesBaseTest confere
+			if (tipo.aviao()) {
+				continue;
+			}
 			JsonObject json = modelo(tipo);
 			Map<String, String> grupos = grupoDeCadaElemento(json);
 			Set<String> girados = new HashSet<>();
@@ -438,6 +447,10 @@ class CarrosTest {
 		// que o TipoDeCarro.recuo diz (trava o gerador e o jogo juntos; a frente reta não recua); o teto afundado desce o
 		// que o tipo diz
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
+			// a seção de avião (M4A2a): as formas pelo papel (AmassadoDoAviao, o FORMAS_AVIAO); o AvioesBaseTest confere
+			if (tipo.aviao()) {
+				continue;
+			}
 			JsonObject json = modelo(tipo);
 			Map<String, String> grupos = grupoDeCadaElemento(json);
 			Set<String> nomes = new HashSet<>(grupos.values());

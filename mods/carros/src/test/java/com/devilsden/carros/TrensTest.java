@@ -45,6 +45,10 @@ class TrensTest {
 	/** Os 15 de antes do M4A1b, na ordem do enum (a Mistura lê o peso pelo ordinal; a ficha guardada, pelo nome). */
 	private static final String[] DE_ANTES = {"HATCH", "SEDA", "PICAPE", "VAN", "PICAPE_DUPLA", "POLICIA", "AMBULANCIA", "ONIBUS", "CAMINHAO_BAU",
 		"CAMINHAO_TANQUE", "CAMINHAO_ABERTO", "BASCULANTE", "BOMBEIRO", "MOTO", "BICICLETA"};
+	/** Os 16 do M4A1b, do M4A1c e do ajuste do M4A1, depois deles (o M4A2 só acrescenta no fim: o plano do M4A2, 8.2). */
+	private static final String[] DO_M4A1 = {"LOCOMOTIVA", "VAGAO_FECHADO", "VAGAO_TANQUE", "GONDOLA", "PLATAFORMA", "CONTEINER_20", "CONTEINER_40",
+		"TRUQUE", "EMPILHADEIRA", "REACH_STACKER", "AUTO_DE_LINHA", "VAGAO_DO_METRO", "ESCADA_DE_EMBARQUE", "TRATOR_DE_BAGAGEM", "CARRETA_DE_BAGAGEM",
+		"PALETEIRA"};
 
 	/** Um elemento do .bbmodel: o nome, o grupo (o mais perto), os grupos de cima e as caixas. */
 	private record Elemento(String nome, String grupo, Set<String> pais, float[] de, float[] ate) {
@@ -121,13 +125,22 @@ class TrensTest {
 			assertTrue(todos[i].categoria.daRua(), todos[i] + ": é da rua");
 		}
 		// os 11 do M4A1b, o vagão do metrô do M4A1c e os 4 veículos de serviço do ajuste do M4A1 (07/10/2026: a escada, o trator e
-		// a carreta de bagagem, a paleteira), nessa ordem, no fim
-		assertEquals(16, todos.length - DE_ANTES.length, "os tipos do M4A1b, do M4A1c e do ajuste do M4A1");
-		assertEquals(TipoDeCarro.VAGAO_DO_METRO, todos[todos.length - 5], "o vagão do metrô antes dos de serviço");
-		assertEquals(List.of(TipoDeCarro.ESCADA_DE_EMBARQUE, TipoDeCarro.TRATOR_DE_BAGAGEM, TipoDeCarro.CARRETA_DE_BAGAGEM, TipoDeCarro.PALETEIRA),
-				List.of(todos).subList(todos.length - 4, todos.length), "os de serviço no fim do enum");
+		// a carreta de bagagem, a paleteira), nessa ordem, logo depois; ⛑ 08/10/2026 (M4A2a; a crítica do M4A2, 1): depois dos 31
+		// de antes, só as seções de avião (AVIAO) e as peças soltas (PECA, a parte e2), no fim
+		for (int i = 0; i < DO_M4A1.length; i++) {
+			assertEquals(DO_M4A1[i], todos[DE_ANTES.length + i].name(), "o " + (DE_ANTES.length + i) + "º do enum");
+		}
+		int deAntes = DE_ANTES.length + DO_M4A1.length;
+		assertEquals(31, deAntes, "os 31 de antes do M4A2");
 		for (int i = DE_ANTES.length; i < todos.length; i++) {
 			assertFalse(todos[i].categoria.daRua(), todos[i] + ": não é da rua");
+		}
+		for (int i = deAntes; i < todos.length; i++) {
+			TipoDeCarro.Categoria c = todos[i].categoria;
+			assertTrue(c == TipoDeCarro.Categoria.AVIAO || c == TipoDeCarro.Categoria.PECA, todos[i] + ": depois dos 31, só avião ou peça");
+		}
+		for (int i = 0; i < deAntes; i++) {
+			assertFalse(todos[i].aviao(), todos[i] + ": um avião antes do fim");
 		}
 		// o alcance: o do ônibus era 7; o da locomotiva (19 x 2,9 blocos) dá 11; o da rua (a margem da Frota e do Estacionar)
 		// continua o do ônibus
@@ -249,6 +262,10 @@ class TrensTest {
 		// os trens só amassam nos lados (leve, pesada na frente e atrás, raspada) e no teto leve; a frente, só a locomotiva (leve
 		// e batida); a plataforma, o truque e as máquinas, nada (o estudo dos trens, 3.3; o CarrosTest confere no modelo)
 		for (TipoDeCarro t : novos()) {
+			// as seções de avião (M4A2a): as formas pelo papel (AmassadoDoAviao); o AvioesBaseTest confere
+			if (t.aviao()) {
+				continue;
+			}
 			for (Amassado.Zona z : Amassado.Zona.values()) {
 				for (int f = 1; f < Amassado.formas(z); f++) {
 					boolean pode = switch (z) {
@@ -273,6 +290,10 @@ class TrensTest {
 		// a memória da placa de vídeo (o orçamento do M4A1b): o tipo sem vidro tem um PNG de detalhes só (o jogo usa o do vidro
 		// inteiro nos três: ModelosDosCarros); o com vidro, os três
 		for (TipoDeCarro t : novos()) {
+			// as seções de avião (M4A2a): um PNG de detalhes só, o vidro nos grupos vidro_inteiro e vidro_trincado (o AvioesBaseTest)
+			if (t.aviao()) {
+				continue;
+			}
 			boolean temVidro = false;
 			for (JsonElement e : json(t).getAsJsonArray("elements")) {
 				temVidro |= e.getAsJsonObject().get("name").getAsString().matches(".*(vidro|brisa|janela).*");
@@ -522,6 +543,13 @@ class TrensTest {
 				c.add(ImageIO.read(p.toFile()));
 			}
 		}
+		// as variantes da pintura 2 dos aviões (M4A2a: <tipo>_pintura2_<k>.png)
+		for (int k = 1; k <= 15; k++) {
+			Path p = TEXTURAS.resolve(t.nome() + "_pintura2_" + k + ".png");
+			if (Files.exists(p)) {
+				c.add(ImageIO.read(p.toFile()));
+			}
+		}
 		return c;
 	}
 
@@ -586,7 +614,8 @@ class TrensTest {
 				for (JsonObject g : cadeia.getOrDefault(uuid, List.of())) {
 					String nome = g.get("name").getAsString();
 					escondido |= nome.matches(".*__(frente|traseira|teto|lado_e|lado_d)_[1-9]$");
-					if (nome.startsWith("extra_")) {
+					// o vidro inteiro e o trincado do avião (M4A2a: grupos que nunca aparecem juntos, como dois acessórios)
+					if (nome.startsWith("extra_") || nome.equals("vidro_inteiro") || nome.equals("vidro_trincado")) {
 						extra = nome;
 					}
 					if (g.has("rotation")) {
@@ -616,8 +645,13 @@ class TrensTest {
 					if (ret[1] - ret[0] < 1e-6 || ret[3] - ret[2] < 1e-6) {
 						continue;
 					}
+					// a face com "texture": null não se monta (M4A2a: ModeloDoCarro.faces; os aviões): não briga com nada
+					JsonObject face = el.getAsJsonObject("faces").getAsJsonObject(nomesFace[f]);
+					if (face.has("texture") && face.get("texture").isJsonNull()) {
+						continue;
+					}
 					// pintada? algum pixel com tinta na região de UV da face
-					JsonArray uv = el.getAsJsonObject("faces").getAsJsonObject(nomesFace[f]).getAsJsonArray("uv");
+					JsonArray uv = face.getAsJsonArray("uv");
 					int u0 = Math.max(0, (int) Math.floor(Math.min(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
 					int u1 = Math.min(w, (int) Math.ceil(Math.max(uv.get(0).getAsFloat(), uv.get(2).getAsFloat())));
 					int v0 = Math.max(0, (int) Math.floor(Math.min(uv.get(1).getAsFloat(), uv.get(3).getAsFloat())));
@@ -632,7 +666,8 @@ class TrensTest {
 					planos.computeIfAbsent(chave, k -> new ArrayList<>()).add(new Face(el.get("name").getAsString(), extra, plano, eixo, sentido, ret));
 				}
 			}
-			assertTrue(pintadas > 50, t + ": as faces pintadas (" + pintadas + ")");
+			// a deriva do avião (M4A2a) é de poucas placas grandes (as peças planas, em meia escala)
+			assertTrue(pintadas > (t.aviao() ? 8 : 50), t + ": as faces pintadas (" + pintadas + ")");
 			List<String> brigas = new ArrayList<>();
 			for (List<Face> faces : planos.values()) {
 				for (int i = 0; i < faces.size(); i++) {

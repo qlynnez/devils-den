@@ -2,14 +2,17 @@ package com.devilsden.carros.client;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.devilsden.carros.Amassado;
 import com.devilsden.carros.DevilsDenCarros;
+import com.devilsden.carros.FacesDoModelo;
 import com.devilsden.carros.TipoDeCarro;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -21,6 +24,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -36,6 +40,12 @@ import net.minecraft.resources.ResourceLocation;
  * ("truque_0", "truque_1"), o garfo da empilhadeira ("garfo_de_carga": o "garfo" é o da roda da frente da moto e da
  * bicicleta, que o Mecanismo não mexe), a lança do reach stacker ("lanca") e a garra dela ("spreader"); o CarroRenderer as
  * põe na pose do Mecanismo da ficha, a partir da pose do arquivo (resetPose).
+ * <p>
+ * Os aviões (M4A2a): a face com "texture": null (a "nada" e a de área zero) não se monta (o Set<Direction> do addBox:
+ * FacesDoModelo, com o X e o Y trocados: o "east" do gerador é a WEST do jogo, o "up" é a DOWN); os grupos dos carros que o avião não
+ * tem (as portas, o porta-malas, as rodas, os aros) podem faltar (null: o CarroRenderer confere); as rodas e os aros de cada trem
+ * ("rodas_*", "aros_*"), o vidro inteiro e o trincado (os grupos "vidro_inteiro" e "vidro_trincado": o jogo mostra o da ficha), os
+ * grupos "perto_*" (o interior: somem de longe) e a pintura 2 em VARIANTES (<tipo>_pintura2_<k>.png).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -68,12 +78,22 @@ public final class ModeloDoCarro {
 	public final ModelPart lanca;
 	public final ModelPart spreader;
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
+	/** As variantes da pintura 2 (o avião: [k - 1] é a <tipo>_pintura2_<k>.png), ou null. */
+	public final ResourceLocation[] pintura2Variantes;
+	/** Todas as rodas e todos os aros (os grupos "rodas", "rodas_*", "aros", "aros_*"). */
+	public final List<ModelPart> todasAsRodas = new ArrayList<>();
+	public final List<ModelPart> todosOsAros = new ArrayList<>();
+	/** Os vidros do avião (os grupos "vidro_inteiro" e "vidro_trincado"), ou null. */
+	public final ModelPart vidroInteiro;
+	public final ModelPart vidroTrincado;
+	/** Os grupos que só aparecem de perto ("perto_*": o interior, as poltronas). */
+	public final List<ModelPart> deperto = new ArrayList<>();
 	private static final Pattern VARIANTE = Pattern.compile("__(frente|traseira|teto|lado_e|lado_d)_(\\d)$");
 	/** As partes de cada forma de cada zona: [zona][forma] (null: o modelo não tem). */
 	@SuppressWarnings("unchecked")
 	private final List<ModelPart>[][] variantes = new List[Amassado.Zona.values().length][8];
 
-	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2, boolean detalheUnico) {
+	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2, boolean detalheUnico, int variantes) {
 		this.raiz = raiz;
 		for (List<String> caminho : caminhos) {
 			ModelPart p = raiz;
@@ -92,16 +112,36 @@ public final class ModeloDoCarro {
 				this.variantes[z][f].add(p);
 			}
 		}
-		ModelPart carro = raiz.getChild("carro");
-		this.portaEsquerda = carro.getChild("porta_esquerda");
-		this.portaDireita = carro.getChild("porta_direita");
-		this.portaMalas = carro.getChild("porta_malas");
-		this.rodas = carro.getChild("rodas");
-		this.aros = carro.getChild("aros");
+		// os grupos dos carros: o avião (M4A2a) pode não ter (null; o CarroRenderer confere)
+		this.portaEsquerda = this.partes.get("porta_esquerda");
+		this.portaDireita = this.partes.get("porta_direita");
+		this.portaMalas = this.partes.get("porta_malas");
+		this.rodas = this.partes.get("rodas");
+		this.aros = this.partes.get("aros");
+		for (Map.Entry<String, ModelPart> e : this.partes.entrySet()) {
+			String nome = e.getKey();
+			if (nome.equals("rodas") || nome.startsWith("rodas_")) {
+				this.todasAsRodas.add(e.getValue());
+			} else if (nome.equals("aros") || nome.startsWith("aros_")) {
+				this.todosOsAros.add(e.getValue());
+			} else if (nome.startsWith("perto_")) {
+				this.deperto.add(e.getValue());
+			}
+		}
+		this.vidroInteiro = this.partes.get("vidro_inteiro");
+		this.vidroTrincado = this.partes.get("vidro_trincado");
 		this.folhas = tipo.portasDobraveis ? folhas(this.partes) : null;
 		String n = tipo.nome();
 		this.pintura = DevilsDenCarros.id("textures/carro/" + n + "_pintura.png");
 		this.pintura2 = temPintura2 ? DevilsDenCarros.id("textures/carro/" + n + "_pintura2.png") : null;
+		if (variantes > 0) {
+			this.pintura2Variantes = new ResourceLocation[variantes];
+			for (int k = 0; k < variantes; k++) {
+				this.pintura2Variantes[k] = DevilsDenCarros.id("textures/carro/" + n + "_pintura2_" + (k + 1) + ".png");
+			}
+		} else {
+			this.pintura2Variantes = null;
+		}
 		this.extras = new ModelPart[tipo.quantosExtras()];
 		for (int i = 0; i < this.extras.length; i++) {
 			this.extras[i] = this.partes.get("extra_" + tipo.extra(i));
@@ -157,6 +197,11 @@ public final class ModeloDoCarro {
 	 * A altura da textura é a do arquivo (os trens: múltiplo de 16, não potência de 2).
 	 */
 	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2, boolean detalheUnico) {
+		return ler(json, tipo, temPintura2, detalheUnico, 0);
+	}
+
+	/** O mesmo, com as variantes da pintura 2 (o avião: quantos <tipo>_pintura2_<k>.png o tipo tem). */
+	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2, boolean detalheUnico, int variantes) {
 		JsonObject resolucao = json.getAsJsonObject("resolution");
 		int largura = resolucao.get("width").getAsInt();
 		int altura = resolucao.get("height").getAsInt();
@@ -172,7 +217,7 @@ public final class ModeloDoCarro {
 				grupo(malha.getRoot(), g.getAsJsonObject(), new float[3], elementos, List.of(), caminhos);
 			}
 		}
-		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2, detalheUnico);
+		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2, detalheUnico, variantes);
 	}
 
 	private static void grupo(PartDefinition pai, JsonObject g, float[] origemDoPai, Map<String, JsonObject> elementos, List<String> caminhoDoPai,
@@ -202,7 +247,7 @@ public final class ModeloDoCarro {
 				float[] ate = numeros(e.getAsJsonArray("to"));
 				float[] uv = numeros(e.getAsJsonArray("uv_offset"));
 				cubos.texOffs((int) uv[0], (int) uv[1]).addBox(-(ate[0] - o[0]), -(ate[1] - o[1]), de[2] - o[2], ate[0] - de[0], ate[1] - de[1],
-						ate[2] - de[2]);
+						ate[2] - de[2], faces(e));
 			} else if (filho.isJsonObject()) {
 				subgrupos.add(filho.getAsJsonObject());
 			}
@@ -220,13 +265,30 @@ public final class ModeloDoCarro {
 			float[] uv = numeros(e.getAsJsonArray("uv_offset"));
 			parte.addOrReplaceChild(e.get("name").getAsString() + "_r",
 					CubeListBuilder.create().texOffs((int) uv[0], (int) uv[1]).addBox(-(ate[0] - pv[0]), -(ate[1] - pv[1]), de[2] - pv[2], ate[0] - de[0],
-							ate[1] - de[1], ate[2] - de[2]),
+							ate[1] - de[1], ate[2] - de[2], faces(e)),
 					PartPose.offsetAndRotation(-(pv[0] - o[0]), -(pv[1] - o[1]), pv[2] - o[2], (float) Math.toRadians(-rc[0]), (float) Math.toRadians(-rc[1]),
 							(float) Math.toRadians(rc[2])));
 		}
 		for (JsonObject s : subgrupos) {
 			grupo(parte, s, o, elementos, caminho, caminhos);
 		}
+	}
+
+	/**
+	 * As faces do cubo que se desenham: as que não têm "texture": null no .bbmodel (os aviões, M4A2a: a "nada" e a de área zero; os
+	 * carros de antes têm todas), na Direction do jogo (FacesDoModelo: o X e o Y trocados).
+	 */
+	private static Set<Direction> faces(JsonObject e) {
+		Set<String> nulas = new HashSet<>();
+		if (e.has("faces")) {
+			for (Map.Entry<String, JsonElement> f : e.getAsJsonObject("faces").entrySet()) {
+				JsonElement t = f.getValue().isJsonObject() ? f.getValue().getAsJsonObject().get("texture") : null;
+				if (t != null && t.isJsonNull()) {
+					nulas.add(f.getKey());
+				}
+			}
+		}
+		return FacesDoModelo.visiveis(nulas);
 	}
 
 	/** O cubo tem rotação (alguma diferente de zero)? */

@@ -41,6 +41,13 @@ public class CarroBlockEntity extends BlockEntity {
 	private int amassado;
 	private int extras;
 	private Mecanismo mecanismo = Mecanismo.REPOUSO;
+	/**
+	 * O GRUPO da seção de avião (M4A2a; null nos outros): o meio do avião em relação ao bloco (a distância do desenho conta dele: o
+	 * avião aparece inteiro de uma vez) e a ORDEM da seção no avião (o desempate do dono da célula disputada: Montagem.ganha). A tag
+	 * opcional "grupo" ({gx, gy, gz, ordem}).
+	 */
+	private float[] grupo;
+	private int ordem = -1;
 
 	public CarroBlockEntity(BlockPos pos, BlockState estado) {
 		super(BlocosCarros.TIPO_CARRO, pos, estado);
@@ -53,6 +60,17 @@ public class CarroBlockEntity extends BlockEntity {
 
 	/** Copia a ficha do veículo e as peças que se mexem (os trens e as máquinas: M4A1b). */
 	public void guardar(Carro c, Mecanismo m) {
+		this.guardar(c, m, null, -1);
+	}
+
+	/**
+	 * Copia a ficha da seção de avião (M4A2a): mais o meio do avião ('centro', no mundo; null: sem grupo) e a ordem da seção nele.
+	 */
+	public void guardar(Carro c, Mecanismo m, double[] centro, int ordemNoAviao) {
+		this.grupo = centro == null ? null
+				: new float[] {(float) (centro[0] - this.worldPosition.getX()), (float) (centro[1] - this.worldPosition.getY()),
+					(float) (centro[2] - this.worldPosition.getZ())};
+		this.ordem = ordemNoAviao;
 		this.mecanismo = m == null ? Mecanismo.REPOUSO : m;
 		this.tipo = c.tipo();
 		this.dx = (float) (c.x() - this.worldPosition.getX());
@@ -108,6 +126,14 @@ public class CarroBlockEntity extends BlockEntity {
 			}
 			tag.put("mecanismo", m);
 		}
+		if (this.grupo != null) {
+			CompoundTag g = new CompoundTag();
+			g.putFloat("gx", this.grupo[0]);
+			g.putFloat("gy", this.grupo[1]);
+			g.putFloat("gz", this.grupo[2]);
+			g.putInt("ordem", this.ordem);
+			tag.put("grupo", g);
+		}
 	}
 
 	@Override
@@ -142,6 +168,14 @@ public class CarroBlockEntity extends BlockEntity {
 					m.getFloat("garfo"), m.getFloat("lanca"), m.getFloat("inclina0"), m.getFloat("inclina1"));
 		} else {
 			this.mecanismo = Mecanismo.REPOUSO;
+		}
+		if (tag.contains("grupo")) {
+			CompoundTag g = tag.getCompound("grupo");
+			this.grupo = new float[] {g.getFloat("gx"), g.getFloat("gy"), g.getFloat("gz")};
+			this.ordem = g.getInt("ordem");
+		} else {
+			this.grupo = null;
+			this.ordem = -1;
 		}
 	}
 
@@ -240,6 +274,16 @@ public class CarroBlockEntity extends BlockEntity {
 	/** As peças que se mexem (os truques, a porta que corre, o garfo, a lança: M4A1b). */
 	public Mecanismo mecanismo() {
 		return this.mecanismo;
+	}
+
+	/** O meio do avião em relação ao bloco (a seção de avião: M4A2a), ou null. */
+	public float[] grupo() {
+		return this.grupo == null ? null : this.grupo.clone();
+	}
+
+	/** A ordem da seção no avião (-1: sem grupo). */
+	public int ordem() {
+		return this.ordem;
 	}
 
 	/** De rodas para cima (a rolagem perto de 180). */

@@ -1,6 +1,6 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
-atualizado: 07/10/2026
+atualizado: 08/10/2026
 cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
@@ -334,6 +334,12 @@ com os tipos escada, escada_na_porta, fila, trator e carreta ([[05-ferramentas-d
 ### Os lugares de avião (para o M4A2)
 `lugaresDeAviao()`: cada posição do pátio (o nariz para o terminal), cada hangar grande, um na pista, um na taxiway e um
 fora da pista; o rumo na convenção do `Carro.rumo` (0 sul, 90 oeste). O M4A2 só lê a lista.
+
+Desde o M4A2a (08/10/2026), os pontos de integração dos aviões (o plano do M4A2, 6.4; os aviões em [[13-os-avioes]]): o
+`Onde.AVIACAO_GERAL` no fim do enum (o lugar na frente do hangarzinho: quem o põe na lista é a parte e1), o registro `Acidente`
+(o tipo, o primeiro toque, a direção, o comprimento, a meia largura do corredor, o fogo, o porte e a cratera) com o
+`TipoDeAcidente` (a saída pelo fim da pista, a queda antes dela, o acidente na pista) e o `acidentes()`, vazio até a parte e1
+planejar. Nenhum avião no aeroporto ainda: o pátio e o PlantaDoAeroportoTest não mudaram.
 
 ### Os blocos (BlocosDoAeroporto)
 | id | o que é | estados | solta |

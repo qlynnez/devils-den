@@ -54,7 +54,7 @@ public class BlocoCarro extends BaseEntityBlock {
 	@Override
 	public void onRemove(BlockState estado, Level level, BlockPos pos, BlockState novo, boolean movido) {
 		if (!level.isClientSide && !novo.is(this) && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
-			ParteDoCarro.desmontar(level, be.carro(), pos);
+			ParteDoCarro.desmontar(level, be.carro(), pos, be.ordem());
 		}
 		super.onRemove(estado, level, pos, novo, movido);
 	}

@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia)
+atualizado: 08/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -588,6 +588,14 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   com ficha dos chunks carregados até o alcance (11 blocos, a locomotiva), sem limite na altura (⛑ 07/10/2026: antes, o cubo
   de ±7 x ±4 x ±7 bloco a bloco; com o alcance da locomotiva seriam 4.761 leituras por pedaço quebrado).
 - Quebrar qualquer pedaço quebra o veículo todo, sem soltar nada.
+- **A seção de avião** (desde o M4A2a, 08/10/2026; a Categoria.AVIAO, [[13-os-avioes]]): o volume são as **caixas explícitas** da
+  ficha (`TipoDeCarro.caixasDoAviao`), não o perfil; a origem é o meio da seção e a Postura não assenta. Duas seções do mesmo avião
+  que dividem uma coluna dividem as células: cada célula tem **um dono** (o de mais raios na coluna; no empate, a ordem menor), e o
+  pedaço quebrado acha a dona e só as células dela saem (`Montagem.ganha`, no `ParteDoCarro` e na geração). Os carros não mudam
+  (o primeiro bloco com ficha achado). O desmontar da seção pede à `Montagem.queSaem` as células que saem: cada vizinha entra uma
+  vez só (a Pegada dela com os raios, só nas colunas da seção: `Pegada.celulasComRaios` com a janela), e só a que pode encostar
+  (⛑ 08/10/2026, a revisão do M4A2a: refazia a Pegada de cada vizinha para cada célula, de 46 a 143 ms por seção quebrada; agora
+  ~2,5 ms, o AvioesBaseTest mede).
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
@@ -631,8 +639,10 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
-  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "31 modelos
-  de carro lidos" (os 15 carros, os 11 do M4A1b, o vagão do metrô do M4A1c e os 4 veículos de serviço do ajuste do M4A1).
+  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "42 modelos
+  de carro lidos" (os 15 carros, os 11 do M4A1b, o vagão do metrô do M4A1c, os 4 veículos de serviço do ajuste do M4A1 e, desde
+  08/10/2026, as 11 seções do jato_medio do M4A2a). Desde o M4A2a, a face com `"texture": null` não se monta (os aviões) e os grupos
+  dos carros que faltam (as portas, as rodas) são tolerados.
 - Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
   com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
@@ -645,10 +655,11 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   nas beiras do vão, giram 1,45 radiano cada uma para um lado (TipoDeCarro.portasDobraveis e giroDaFolha: o
   sinal mora ali, [[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]) e ficam de lado na beira do
   vão, dentro do ônibus. Deitado sobre o lado direito, as duas travam.
-- É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos.
+- É desenhado mesmo com o bloco do meio fora da tela e até 128 blocos. A seção de avião (M4A2a), até 256 blocos do meio do avião,
+  com a guarda do quadro e as variantes da pintura 2: [[13-os-avioes]], "O desenho".
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 31 `.bbmodel` e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 42 `.bbmodel` (desde 08/10/2026, com as 11 seções de avião: [[13-os-avioes]]) e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -701,6 +712,18 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com o bloco do meio fora dos arcos e sem encostar em nenhum veículo; 24 no chão do pé do arco e 46 meio
   bloco abaixo dele, nenhuma acima (antes da revisão, a sonda dela achou 10 de 119 acima); as 245 soltas,
   deitadas.
+
+### Na conta (a categoria AVIAO, 08/10/2026, M4A2a; a crítica do M4A2, 1)
+- Os testes que valiam para todo tipo ficaram **só para as outras categorias**: no CarrosTest, o
+  `oCarroOcupaOsBlocosDeleComACabineMaisAlta`, o `asMedidasBatemComOsModelosDoBlockbench` e o `asFormasDosAmassadosBatemComOModelo`
+  (a seção de avião tem a origem no meio, as placas giradas, a meia escala e as formas pelo papel); no TrensTest, o
+  `osAmassadosDeTremSaoOsDoEstudo` e o `oQueNaoTemVidroTemUmDetalheSo` (a seção de avião tem um PNG de detalhes só, com o vidro em
+  dois grupos). O equivalente de cada um está no AvioesBaseTest ([[13-os-avioes]], "Medido").
+- O `osDeAntesFicamNoLugarEOsNovosVemDepois` agora trava os 31 de antes, na ordem (os 15 e os 16 do M4A1), e depois deles só
+  avião ou peça (a parte e2); o ALCANCE continua 11 e o da rua, 7.
+- O `asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano` não conta a face com a textura nula (o jogo não a monta), trata o
+  vidro inteiro e o trincado como dois acessórios (nunca aparecem juntos) e lê as variantes `<tipo>_pintura2_<k>.png`; a deriva,
+  de poucas placas grandes, pede 8 faces pintadas (os outros, 50).
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar

@@ -4,14 +4,21 @@ import com.devilsden.carros.Mecanismo;
 import com.devilsden.carros.Postura;
 import com.devilsden.carros.TipoDeCarro;
 import com.devilsden.carros.bloco.CarroBlockEntity;
+import com.devilsden.ruinas.client.GuardaDoQuadro;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Desenha o veículo inteiro a partir do bloco do meio. Até quatro passadas, com a mesma geometria:
@@ -30,9 +37,39 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
  * modelo, comuns a todos os veículos do tipo): os truques giram em volta do pivô e o que falta some (e os dois somem sem as
  * rodas); a porta que corre (TipoDeCarro.corre) anda para trás em vez de girar; o garfo sobe; a lança sobe e a garra gira o
  * contrário (fica de nível).
+ * <p>
+ * AS SEÇÕES DE AVIÃO (M4A2a, 08/10/2026; o plano do M4A2, 2.2): a distância do desenho conta do MEIO DO AVIÃO (o "grupo" da ficha),
+ * até DISTANCIA_DO_AVIAO (256; os outros, 128): o avião aparece inteiro de uma vez (até onde os chunks estão carregados: o bloco com a
+ * ficha só existe no cliente com o chunk; com o alcance padrão de 12 chunks, ~192 blocos: a crítica, 9). A GUARDA DO QUADRO das Ruínas
+ * só nos aviões, atrás da chave (a crítica, 17; -Ddevilsden.semGuardaNosAvioes=true desliga): um desenho por quadro e só no campo de
+ * visão. ⚠ Com um mod de sombras que desenhe o mundo duas vezes por quadro, a guarda pula o segundo (o javadoc da GuardaDoQuadro). A
+ * LUZ do meio do avião (LUZ_DO_GRUPO) fica desligada até a foto mostrar o degrau de luz entre as seções. O modelo em meia escala (as
+ * asas, a deriva) é desenhado x2 (TipoDeCarro.escala); o vidro vem do grupo da ficha ("vidro_inteiro", "vidro_trincado"); as rodas de
+ * cada trem ("rodas_*", "aros_*") seguem as rodas da ficha; os grupos "perto_*" somem a mais de DE_PERTO blocos; a pintura 2 é a
+ * variante k da ficha (TipoDeCarro.variantePintura2; a 0 é sem a passada).
  */
 public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
+	/** A distância do desenho dos aviões (do meio do avião) e a dos outros (do bloco do meio). */
+	public static final int DISTANCIA_DO_AVIAO = 256;
+	public static final int DISTANCIA = 128;
+	/** Os grupos "perto_*" (o interior) só até esta distância (blocos). */
+	public static final double DE_PERTO = 48;
+	/** A guarda do quadro nos aviões (a crítica, 17: só no AVIAO nesta parte, atrás da chave). */
+	public static final boolean GUARDA_NOS_AVIOES = !Boolean.getBoolean("devilsden.semGuardaNosAvioes");
+	/** A luz do meio do avião em todas as seções (desligada: liga se a foto mostrar o degrau de luz). */
+	public static final boolean LUZ_DO_GRUPO = Boolean.getBoolean("devilsden.luzDoGrupo");
+
+	private final BlockEntityRenderDispatcher despachante;
+
 	public CarroRenderer(BlockEntityRendererProvider.Context contexto) {
+		this.despachante = contexto.getBlockEntityRenderDispatcher();
+	}
+
+	/** O meio do avião no mundo (a seção com o grupo), ou o meio do bloco. */
+	private static Vec3 meio(CarroBlockEntity be) {
+		float[] g = be.grupo();
+		BlockPos p = be.getBlockPos();
+		return g == null ? Vec3.atCenterOf(p) : new Vec3(p.getX() + g[0], p.getY() + g[1], p.getZ() + g[2]);
 	}
 
 	@Override
@@ -40,6 +77,19 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		ModeloDoCarro m = ModelosDosCarros.de(be.tipo());
 		if (m == null) {
 			return;
+		}
+		boolean aviao = be.tipo().aviao();
+		if (aviao && GUARDA_NOS_AVIOES) {
+			// a caixa no mundo: o bloco do meio ± o ALCANCE (toda a seção cabe nela: o raio de 10 m)
+			BlockPos p = be.getBlockPos();
+			int a = TipoDeCarro.ALCANCE;
+			if (!GuardaDoQuadro.desenhar(be, new AABB(p.getX() - a, p.getY() - a, p.getZ() - a, p.getX() + a + 1, p.getY() + a + 1, p.getZ() + a + 1))) {
+				return;
+			}
+		}
+		if (aviao && LUZ_DO_GRUPO && be.getLevel() != null && be.grupo() != null) {
+			Vec3 c = meio(be);
+			luz = LevelRenderer.getLightColor(be.getLevel(), BlockPos.containing(c.x, c.y + 1, c.z));
 		}
 		pose.pushPose();
 		pose.translate(be.dx(), be.dy(), be.dz());
@@ -64,6 +114,11 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 				pose.mulPose(Axis.ZP.rotationDegrees((float) graus));
 			}
 		});
+		int escala = be.tipo().escala;
+		if (escala != 1) {
+			// o modelo em meia escala (as asas, a deriva: a textura a um quarto), desenhado x2
+			pose.scale(escala, escala, escala);
+		}
 		pose.scale(-1, -1, 1);
 		// a forma de cada zona (a normal ou uma amassada): o modelo é um só, e cada carro mostra a dele
 		m.amassar(be.amassado());
@@ -72,8 +127,32 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 				m.extras[i].visible = (be.extras() >> i & 1) != 0;
 			}
 		}
-		m.rodas.visible = be.rodas() == 0;
-		m.aros.visible = be.rodas() == 1;
+		for (ModelPart r : m.todasAsRodas) {
+			r.visible = be.rodas() == 0;
+		}
+		for (ModelPart r : m.todosOsAros) {
+			r.visible = be.rodas() == 1;
+		}
+		if (m.vidroInteiro != null) {
+			m.vidroInteiro.visible = be.vidro() == 0;
+		}
+		if (m.vidroTrincado != null) {
+			m.vidroTrincado.visible = be.vidro() == 1;
+		}
+		if (!m.deperto.isEmpty()) {
+			Camera camera = this.despachante.camera;
+			boolean perto = camera == null || Vec3.atCenterOf(be.getBlockPos()).closerThan(camera.getPosition(), DE_PERTO);
+			for (ModelPart p : m.deperto) {
+				p.visible = perto;
+			}
+		}
+		if (m.portaEsquerda == null || m.portaDireita == null || m.portaMalas == null) {
+			// o modelo sem as portas dos carros (o avião sem um dos grupos): o resto do desenho
+			mecanismo(m, be, false, false);
+			desenhar(m, be, pose, buffers, luz, overlay);
+			pose.popPose();
+			return;
+		}
 		m.portaEsquerda.visible = be.portaFaltando() != 0;
 		m.portaDireita.visible = be.portaFaltando() != 1;
 		// deitado (rolagem de 30 graus ou mais), a porta do lado de baixo não abre, e a de cima, de lado,
@@ -107,15 +186,26 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 		m.portaMalas.xRot = be.tipo().tampaDeLado ? 0 : malas;
 		m.portaMalas.yRot = be.tipo().tampaDeLado ? malas : 0;
 		mecanismo(m, be, esquerdaTravada, direitaEmbaixo);
+		desenhar(m, be, pose, buffers, luz, overlay);
+		pose.popPose();
+	}
+
+	/** As passadas: a pintura, a pintura 2 (a da ficha, ou a variante k do avião), os detalhes do vidro e a ferrugem. */
+	private static void desenhar(ModeloDoCarro m, CarroBlockEntity be, PoseStack pose, MultiBufferSource buffers, int luz, int overlay) {
 		int cor = be.cor();
 		float r = ((cor >> 16) & 255) / 255.0F;
 		float g = ((cor >> 8) & 255) / 255.0F;
 		float b = (cor & 255) / 255.0F;
 		m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.pintura)), luz, overlay, r, g, b, 1);
-		if (m.pintura2 != null) {
+		net.minecraft.resources.ResourceLocation segunda = m.pintura2;
+		if (m.pintura2Variantes != null) {
+			int k = TipoDeCarro.variantePintura2(be.extras());
+			segunda = k > 0 && k <= m.pintura2Variantes.length ? m.pintura2Variantes[k - 1] : null;
+		}
+		if (segunda != null) {
 			// sem a cor 2 na ficha (a ficha antiga), um cinza claro: a face da pintura 2 nunca fica vazia
 			int cor2 = be.cor2() >= 0 ? be.cor2() : 0xB0B2B0;
-			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.pintura2)), luz, overlay, ((cor2 >> 16) & 255) / 255.0F,
+			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(segunda)), luz, overlay, ((cor2 >> 16) & 255) / 255.0F,
 					((cor2 >> 8) & 255) / 255.0F, (cor2 & 255) / 255.0F, 1);
 		}
 		m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.detalhes[Math.max(0, Math.min(2, be.vidro()))])), luz, overlay, 1, 1,
@@ -124,7 +214,6 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			m.raiz.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(m.ferrugem[Math.min(3, be.ferrugem()) - 1])), luz, overlay, 1, 1,
 					1, 1);
 		}
-		pose.popPose();
 	}
 
 	/**
@@ -146,7 +235,7 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 			}
 		}
 		int corre = be.tipo().corre;
-		if (corre > 0) {
+		if (corre > 0 && m.portaEsquerda != null && m.portaDireita != null) {
 			// a porta do vagão fechado não gira: corre para trás (+z, que o modelo não troca), o tanto da corrida
 			m.portaEsquerda.resetPose();
 			m.portaDireita.resetPose();
@@ -179,6 +268,18 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 
 	@Override
 	public int getViewDistance() {
-		return 128;
+		return DISTANCIA;
+	}
+
+	/**
+	 * Desenhar? O avião conta do meio dele (o grupo da ficha), até DISTANCIA_DO_AVIAO; os outros, do meio do bloco, até DISTANCIA (o
+	 * de antes).
+	 */
+	@Override
+	public boolean shouldRender(CarroBlockEntity be, Vec3 camera) {
+		if (be.tipo().aviao() && be.grupo() != null) {
+			return meio(be).closerThan(camera, DISTANCIA_DO_AVIAO);
+		}
+		return Vec3.atCenterOf(be.getBlockPos()).closerThan(camera, DISTANCIA);
 	}
 }
