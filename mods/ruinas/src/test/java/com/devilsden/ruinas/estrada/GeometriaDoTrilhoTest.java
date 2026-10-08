@@ -416,6 +416,47 @@ class GeometriaDoTrilhoTest {
 		}
 	}
 
+	/**
+	 * Nenhum dono da via é opaco (⛑ 07/10/2026, a revisão da via contínua): a caixa da oclusão do TRILHO, do TRILHO_NA_CURVA
+	 * e do PARA_CHOQUE (Trilho.oclusao: de 0 a GeometriaDoTrilho.topoDaOclusao do nível) nunca é o bloco cheio. O jogo chama
+	 * o bloco de opaco (isSolidRender) quando a oclusão é o bloco cheio e guarda a luz 0 na posição dele; o modelo da via
+	 * (sem a oclusão de ambiente) acende pela luz da própria posição toda face que não fica rente a uma face do bloco, e a
+	 * divisa da rampa (nível 16 e 17), o pátio inteiro (16) e o para-choque de altura 7 (16) saíam escuros. A conta é a do
+	 * jogo (Block.isShapeFullBlock: a caixa e o bloco cheio sem diferença), na caixa de cada altura. Abaixo de 16 px a
+	 * oclusão é o próprio nível (como antes: esconde o topo do bloco de baixo e os lados das vizinhas mais baixas); a colisão
+	 * continua até o nível (cheia no 16 e no 17: anda-se por cima).
+	 */
+	@Test
+	void nenhumDonoEOpaco() {
+		int conferidas = 0, cortadas = 0;
+		List<Integer> niveis = new ArrayList<>();
+		for (boolean curva : new boolean[] {false, true}) {
+			for (int a = 0; a < GeometriaDoTrilho.alturas(curva); a++) {
+				niveis.add(GeometriaDoTrilho.nivelDaAltura(curva, a));
+			}
+		}
+		for (int a = 0; a < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; a++) {
+			niveis.add(GeometriaDoTrilho.nivelDoParaChoque(a));
+		}
+		for (int nivel : niveis) {
+			int t = GeometriaDoTrilho.topoDaOclusao(nivel);
+			net.minecraft.world.phys.shapes.VoxelShape caixa = net.minecraft.world.phys.shapes.Shapes.box(0, 0, 0, 1, t / 16.0, 1);
+			boolean cheia = !net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(net.minecraft.world.phys.shapes.Shapes.block(), caixa,
+					net.minecraft.world.phys.shapes.BooleanOp.NOT_SAME);
+			assertTrue(!cheia, "o dono de nível " + nivel + " px é opaco (a oclusão até " + t + " px)");
+			assertTrue(t > 0 && t <= nivel, "a oclusão do nível " + nivel + " em " + t + " px");
+			if (nivel < 16) {
+				assertEquals(nivel, t, "a oclusão do nível " + nivel + " foi cortada sem precisar");
+			} else {
+				cortadas++;
+			}
+			conferidas++;
+		}
+		// os níveis 16 e 17: 2 × 5 rampas na reta, 2 × 3 na curva, e o para-choque de altura 7
+		assertEquals(80 + 48 + 8, conferidas);
+		assertEquals(10 + 6 + 1, cortadas);
+	}
+
 	// ================================================================================== a via contínua (07/10/2026)
 	/**
 	 * Os trechos de prova com as bordas de cada passo numa rampa: a borda k fica em 'pe' + subida(k) px (k contado no sentido

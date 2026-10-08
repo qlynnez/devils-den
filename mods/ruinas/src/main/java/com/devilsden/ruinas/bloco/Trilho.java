@@ -37,8 +37,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * dormentes). O DORMENTE é de madeira (as linhas velhas) ou de concreto.
  *
  * A colisão é a caixa do lastro até o nível (anda-se por cima dos trilhos, como no trilho do jogo); o contorno vai até o
- * topo do trilho na borda mais alta. A oclusão também é só a caixa do lastro. Não solta nada por enquanto: a sucata é o
- * M4c, como a do carro.
+ * topo do trilho na borda mais alta. A oclusão é a caixa do lastro cortada em 15 px (GeometriaDoTrilho.topoDaOclusao): com
+ * o nível 16 ou 17 ela seria o bloco cheio, o jogo trataria o dono como opaco (luz 0 na posição dele) e o modelo sairia
+ * escuro. Não solta nada por enquanto: a sucata é o M4c, como a do carro.
  */
 public class Trilho extends Block {
 	public enum Rumo implements StringRepresentable {
@@ -85,8 +86,12 @@ public class Trilho extends Block {
 	public static final EnumProperty<Estado> ESTADO = EnumProperty.create("estado", Estado.class);
 	public static final EnumProperty<Dormente> DORMENTE = EnumProperty.create("dormente", Dormente.class);
 
-	/** A caixa do lastro e o contorno (até o topo do trilho na borda mais alta) de cada altura, na reta [0] e na curva [1]. */
+	/**
+	 * A caixa do lastro (a colisão e o apoio), a da oclusão (cortada em 15 px: nunca opaca) e o contorno (até o topo do
+	 * trilho na borda mais alta) de cada altura, na reta [0] e na curva [1].
+	 */
 	static final VoxelShape[][] LASTRO = new VoxelShape[2][];
+	static final VoxelShape[][] OCLUSAO = new VoxelShape[2][];
 	static final VoxelShape[][] CONTORNO = new VoxelShape[2][];
 
 	static {
@@ -94,18 +99,28 @@ public class Trilho extends Block {
 			boolean curva = k == 1;
 			int n = GeometriaDoTrilho.alturas(curva);
 			LASTRO[k] = new VoxelShape[n];
+			OCLUSAO[k] = new VoxelShape[n];
 			CONTORNO[k] = new VoxelShape[n];
 			for (int a = 0; a < n; a++) {
 				int nivel = GeometriaDoTrilho.nivelDaAltura(curva, a), rampa = GeometriaDoTrilho.rampaDaAltura(curva, a);
 				LASTRO[k][a] = lastro(nivel);
+				OCLUSAO[k][a] = oclusao(nivel);
 				CONTORNO[k][a] = Block.box(0.0, 0.0, 0.0, 16.0, Math.min(24, nivel + Math.abs(rampa) + GeometriaDoTrilho.TOPO_DO_TRILHO), 16.0);
 			}
 		}
 	}
 
-	/** A caixa do lastro (a colisão e a oclusão) de um dono de nível n px (até o bloco cheio). */
+	/** A caixa do lastro (a colisão e o apoio) de um dono de nível n px (até o bloco cheio). */
 	static VoxelShape lastro(int nivel) {
 		return Block.box(0.0, 0.0, 0.0, 16.0, Math.min(16, nivel), 16.0);
+	}
+
+	/**
+	 * A caixa da oclusão de um dono de nível n px: a do lastro cortada em GeometriaDoTrilho.TOPO_DA_OCLUSAO, nunca o bloco
+	 * cheio (⛑ 07/10/2026, a revisão da via contínua: o nível 16 ou 17 deixava o dono opaco e o modelo escuro).
+	 */
+	static VoxelShape oclusao(int nivel) {
+		return Block.box(0.0, 0.0, 0.0, 16.0, GeometriaDoTrilho.topoDaOclusao(nivel), 16.0);
 	}
 
 	public Trilho(BlockBehaviour.Properties propriedades) {
@@ -158,7 +173,7 @@ public class Trilho extends Block {
 
 	@Override
 	public VoxelShape getOcclusionShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
-		return LASTRO[0][estado.getValue(ALTURA)];
+		return OCLUSAO[0][estado.getValue(ALTURA)];
 	}
 
 	@Override
@@ -171,30 +186,36 @@ public class Trilho extends Block {
 		return this.defaultBlockState().setValue(RUMO, contexto.getHorizontalDirection().getAxis() == Direction.Axis.Z ? Rumo.Z : Rumo.X);
 	}
 
-	/** Girar 90° troca x com z e as duas diagonais; 180° não muda a linha. */
+	/**
+	 * Girar 90° troca x com z e as duas diagonais; a rampa (saída − entrada no +u da forma) troca de sinal quando o +u
+	 * girado aponta para o −u da reta nova, sempre no giro de 180° (FormasDoTrilho.retaTransformada): o lado alto da via
+	 * fica onde estava (⛑ 07/10/2026, a revisão da via contínua: antes, o trecho girado descia onde subia).
+	 */
 	@Override
 	public BlockState rotate(BlockState estado, Rotation rotacao) {
-		if (rotacao == Rotation.CLOCKWISE_90 || rotacao == Rotation.COUNTERCLOCKWISE_90) {
-			return estado.setValue(RUMO, switch (estado.getValue(RUMO)) {
-				case X -> Rumo.Z;
-				case Z -> Rumo.X;
-				case NOROESTE -> Rumo.NORDESTE;
-				case NORDESTE -> Rumo.NOROESTE;
-			});
-		}
-		return estado;
+		return switch (rotacao) {
+			case CLOCKWISE_90 -> transformar(estado, FormasDoTrilho.GIRO_HORARIO);
+			case COUNTERCLOCKWISE_90 -> transformar(estado, FormasDoTrilho.GIRO_ANTI_HORARIO);
+			case CLOCKWISE_180 -> transformar(estado, FormasDoTrilho.MEIA_VOLTA);
+			default -> estado;
+		};
 	}
 
-	/** O espelho troca as duas diagonais; as retas de x e z ficam. */
+	/** O espelho troca as duas diagonais (as retas de x e z ficam) e acerta o sinal da rampa como o giro. */
 	@Override
 	public BlockState mirror(BlockState estado, Mirror espelho) {
-		if (espelho == Mirror.NONE) {
-			return estado;
-		}
-		return estado.setValue(RUMO, switch (estado.getValue(RUMO)) {
-			case NOROESTE -> Rumo.NORDESTE;
-			case NORDESTE -> Rumo.NOROESTE;
-			default -> estado.getValue(RUMO);
-		});
+		return switch (espelho) {
+			case LEFT_RIGHT -> transformar(estado, FormasDoTrilho.ESPELHO_EM_Z);
+			case FRONT_BACK -> transformar(estado, FormasDoTrilho.ESPELHO_EM_X);
+			default -> estado;
+		};
+	}
+
+	/** O estado levado pela matriz (x, z) do mundo: o rumo novo e a rampa com o sinal da reta nova; o nível fica. */
+	private static BlockState transformar(BlockState estado, int[] matriz) {
+		int[] r = FormasDoTrilho.retaTransformada(estado.getValue(RUMO).forma(), matriz);
+		int a = estado.getValue(ALTURA);
+		int nivel = GeometriaDoTrilho.nivelDaAltura(false, a), rampa = GeometriaDoTrilho.rampaDaAltura(false, a);
+		return estado.setValue(RUMO, Rumo.values()[r[0]]).setValue(ALTURA, GeometriaDoTrilho.altura(false, nivel, r[1] * rampa));
 	}
 }

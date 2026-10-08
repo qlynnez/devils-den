@@ -46,9 +46,10 @@ public class TrilhoNaCurva extends Block {
 		return Trilho.LASTRO[1][estado.getValue(ALTURA)];
 	}
 
+	/** A caixa do lastro cortada em 15 px, como no TRILHO: o dono nunca é opaco (GeometriaDoTrilho.TOPO_DA_OCLUSAO). */
 	@Override
 	public VoxelShape getOcclusionShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
-		return Trilho.LASTRO[1][estado.getValue(ALTURA)];
+		return Trilho.OCLUSAO[1][estado.getValue(ALTURA)];
 	}
 
 	@Override

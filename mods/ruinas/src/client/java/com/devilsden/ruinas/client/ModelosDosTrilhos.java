@@ -71,9 +71,10 @@ import net.minecraft.world.level.block.state.BlockState;
  *   ({@link ViaContinua}), que monta os quads de cada estado na primeira vez que ele aparece (e guarda): as caixas do
  *   GeometriaDoTrilho.doDono pelo nível e pela rampa, assadas pelo FaceBakery do jogo e depois inclinadas vértice a vértice
  *   (GeometriaDoTrilho.deformar: a subida pelo plano da via, a laje da dobra na meia-esquadria). São 1.280 estados de
- *   reta e 6.912 de curva: assar todos de uma vez seriam ~12.000 modelos (~60 MB); assim, só os que estão no mundo. O
- *   TRILHO sorteia as variantes com peso pela posição (o podre, o que falta, a junta, o flambado), a mesma conta do
- *   WeightedBakedModel do jogo.
+ *   reta e 6.912 de curva (12.032 chaves, com as variantes da reta): assar todas de uma vez seriam 12.032 modelos, ~102 MB
+ *   (a conta do GeometriaDoTrilhoTest.aContaDosModelos, 07/10/2026); assim, só os que estão no mundo. O TRILHO sorteia as
+ *   variantes com peso pela posição (o podre, o que falta, a junta, o flambado), a mesma conta do WeightedBakedModel do
+ *   jogo. O cache dos quads: get, montar fora, putIfAbsent (as threads da montagem dos chunks não esperam umas pelas outras).
  */
 public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	private static final Map<Lado, Direction> DIRECAO = new EnumMap<>(Map.of(Lado.CIMA, Direction.UP, Lado.BAIXO, Direction.DOWN, Lado.NORTE,
@@ -286,7 +287,17 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 				return List.of();
 			}
 			Chave k = this.chave(estado, sorte);
-			return this.quads.computeIfAbsent(k, c -> assar(c, this.sprites::get, this.nome));
+			// get, montar fora, putIfAbsent: o computeIfAbsent seguraria as outras threads da montagem dos chunks no mesmo
+			// pedaço do mapa enquanto o FaceBakery monta os quads; duas montando a mesma chave ficam com a que entrou primeiro
+			List<BakedQuad> q = this.quads.get(k);
+			if (q == null) {
+				List<BakedQuad> novos = assar(k, this.sprites::get, this.nome);
+				q = this.quads.putIfAbsent(k, novos);
+				if (q == null) {
+					q = novos;
+				}
+			}
+			return q;
 		}
 
 		/** A chave do estado (a forma, o nível, a rampa, os trilhos, o dormente); na reta, a variante sorteada pela posição. */

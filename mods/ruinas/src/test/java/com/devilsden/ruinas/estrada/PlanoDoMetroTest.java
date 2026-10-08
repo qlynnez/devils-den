@@ -494,6 +494,58 @@ class PlanoDoMetroTest {
 	}
 
 	/**
+	 * A coluna de lastro do lado de dentro de cada via da funda (|l| = 2, entre a parede do meio e a vizinha da coroa) fica
+	 * na altura das vizinhas, 1 ou 2 px abaixo da borda mais baixa da fileira (GeometriaDoTrilho.topoDaVizinha), nunca no
+	 * plano da laje do dono nem acima dela: a laje passa 0,5 px para dentro dessa coluna (MEIA_LAJE = 24,5 px do eixo), e o
+	 * topo antigo (o meio da fileira, de 2 em 2 px) ficava até 2 px acima da laje no começo de cada fileira da rampa (o
+	 * serrilhado ao lado da via lisa) e no plano dela nos trechos planos (as faces brigavam) (⛑ 07/10/2026, a revisão da via
+	 * contínua). Só o túnel: na estação, a coluna 2 é a borda da plataforma.
+	 */
+	@Test
+	void aColunaDeDentroDoTuboFicaAbaixoDaLaje() {
+		int conferidas = 0, naRampa = 0;
+		for (long semente : new long[] {31337, 4242, 77}) {
+			PlantaDaMetropole p = planta(600, semente);
+			PlantaDoMetro m = p.metro();
+			if (m == null) {
+				continue;
+			}
+			Colunas cols = new Colunas(m);
+			for (Linha l : m.linhas()) {
+				if (l.classe() != PlantaDoMetro.Classe.FUNDA) {
+					continue;
+				}
+				for (int s = l.de(); s <= l.ate(); s++) {
+					if (m.estacaoEm(l.numero(), s) != null) {
+						continue;
+					}
+					int menor = Math.min(l.bordaAntes(s), l.bordaDepois(s));
+					int linha = GeometriaDoTrilho.linhaDoDono(menor);
+					for (int lado : new int[] {-2, 2}) {
+						Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
+						assertNotNull(c, "sem a coluna de dentro em " + s);
+						// o topo do lastro na coluna, perto do dono (a outra linha, num cruzamento, fica longe: uma debaixo da outra)
+						int topo = Integer.MIN_VALUE;
+						for (Faixa f : c.faixas()) {
+							if (f.material() == Material.LASTRO && f.y0() >= linha - 3 && f.y1() <= linha + 2) {
+								topo = Math.max(topo, f.v() >= 8 ? 16 * f.y1() + 16 : 16 * f.y0() + GeometriaDoTrilho.alturaDasCamadas(f.v()));
+							}
+						}
+						assertTrue(topo != Integer.MIN_VALUE, "sem o lastro na coluna de dentro em " + s);
+						assertTrue(topo < menor, "a coluna de dentro em " + s + " (" + topo + " px) não fica abaixo da laje (" + menor + " px)");
+						assertEquals(GeometriaDoTrilho.topoDaVizinha(menor), topo, "a coluna de dentro em " + s + " fora da altura das vizinhas");
+						conferidas++;
+						naRampa += l.bordaAntes(s) != l.bordaDepois(s) ? 1 : 0;
+					}
+				}
+			}
+		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] a coluna de dentro do tubo da funda: %d conferidas (%d na rampa), todas abaixo da laje%n", conferidas,
+				naRampa);
+		assertTrue(conferidas > 500 && naRampa > 50, conferidas + " " + naRampa);
+	}
+
+	/**
 	 * As bordas {entrada, saída} (px do mundo) do bloco dono da via de rumo 'norteSul' na coluna (o TRILHO ou o PARA_CHOQUE: a
 	 * coluna onde duas linhas se cruzam tem os dois, um debaixo do outro), ou null sem ele.
 	 */

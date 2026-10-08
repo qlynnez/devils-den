@@ -32,10 +32,13 @@ public class ParaChoque extends Block {
 	public static final IntegerProperty ALTURA = IntegerProperty.create("altura", 0, GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE - 1);
 	private static final VoxelShape[][] FORMA = new VoxelShape[8][GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE];
 	private static final VoxelShape[] LASTRO = new VoxelShape[GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE];
+	/** A oclusão: a caixa do lastro cortada em 15 px (a altura 7, 16 px, deixaria o bloco opaco e o modelo escuro). */
+	static final VoxelShape[] OCLUSAO = new VoxelShape[GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE];
 
 	static {
 		for (int n = 0; n < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; n++) {
 			LASTRO[n] = Trilho.lastro(GeometriaDoTrilho.nivelDoParaChoque(n));
+			OCLUSAO[n] = Trilho.oclusao(GeometriaDoTrilho.nivelDoParaChoque(n));
 		}
 		for (int r = 0; r < 8; r++) {
 			for (int n = 0; n < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; n++) {
@@ -84,7 +87,7 @@ public class ParaChoque extends Block {
 
 	@Override
 	public VoxelShape getOcclusionShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
-		return LASTRO[estado.getValue(ALTURA)];
+		return OCLUSAO[estado.getValue(ALTURA)];
 	}
 
 	/** Virado para onde o jogador olha: a viga fica de frente para ele, a via vem dele. */

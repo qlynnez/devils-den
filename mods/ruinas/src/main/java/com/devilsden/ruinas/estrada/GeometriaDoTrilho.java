@@ -100,6 +100,15 @@ public final class GeometriaDoTrilho {
 	public static final int RAMPA_DA_CURVA = 1;
 	/** O para-choque (sempre plano): a altura a (0 a 7) é o topo do lastro em NIVEL_DO_DONO_DE + 2·a px. */
 	public static final int ALTURAS_DO_PARA_CHOQUE = 8;
+	/**
+	 * A caixa da OCLUSÃO dos donos (o TRILHO, o TRILHO_NA_CURVA e o PARA_CHOQUE) vai no máximo até aqui (px): nunca o bloco
+	 * cheio. Com 16 ou 17 px a caixa do lastro é o bloco cheio, e o jogo trata o bloco como opaco (isSolidRender, a luz 0
+	 * guardada na posição dele); o modelo da via, sem a oclusão de ambiente, acende pela luz da própria posição toda face que
+	 * não fica rente a uma face do bloco (as inclinadas, as das caixas giradas, os lados dos trilhos e dos dormentes), e elas
+	 * sairiam escuras: a divisa da rampa, o pátio inteiro (nível 16) e o para-choque de altura 7 (⛑ 07/10/2026, a revisão da
+	 * via contínua; antes o nível ia só até 14 px). A colisão e o apoio continuam até o nível.
+	 */
+	public static final int TOPO_DA_OCLUSAO = 15;
 
 	/** A peça de cada caixa: escolhe a textura e as faixas de UV. LAJE: a laje do lastro do dono (a cama da coroa). */
 	public enum Peca { LASTRO, DORMENTE, DORMENTE_PODRE, TRILHO, TALA, PISO, TRILHO_EMBUTIDO, SULCO, POSTE, VIGA, LAJE }
@@ -312,6 +321,14 @@ public final class GeometriaDoTrilho {
 	/** O topo do lastro (px no bloco) do para-choque de altura a (0 a 7). */
 	public static int nivelDoParaChoque(int altura) {
 		return NIVEL_DO_DONO_DE + CAMADA * altura;
+	}
+
+	/**
+	 * O topo (px) da caixa da oclusão de um dono com o lastro em 'nivel' px: o próprio nível, cortado em
+	 * {@link #TOPO_DA_OCLUSAO} (o dono nunca é opaco). Começa no pé do bloco: o topo do bloco de baixo continua escondido.
+	 */
+	public static int topoDaOclusao(int nivel) {
+		return Math.min(nivel, TOPO_DA_OCLUSAO);
 	}
 
 	/**

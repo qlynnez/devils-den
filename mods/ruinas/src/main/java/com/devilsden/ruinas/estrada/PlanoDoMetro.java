@@ -333,7 +333,8 @@ public final class PlanoDoMetro {
 	}
 
 	/**
-	 * A via na coluna a d colunas do eixo dela (d de −1 a 1; o dono em 0), pela via contínua (as bordas da fileira em px
+	 * A via na coluna a d colunas do eixo dela (d de −1 a 1; o dono em 0; d = 9 é a coluna de lastro fora da coroa, a do
+	 * meio da rasa e a de dentro do tubo da funda, que fica como as vizinhas), pela via contínua (as bordas da fileira em px
 	 * inteiros, Linha.bordaAntes e bordaDepois): o dono (o trilho, ou o para-choque na ponta) no bloco da linha da borda mais
 	 * baixa (GeometriaDoTrilho.linhaDoDono), com o nível e a rampa, em cima do lastro cheio; as vizinhas em camadas, 1 ou 2
 	 * px abaixo da borda mais baixa (GeometriaDoTrilho.topoDaVizinha), em cima do lastro cheio. O trilho arrancado deixa os
@@ -588,15 +589,14 @@ public final class PlanoDoMetro {
 	private static void pecasDoTubo(Ref r, int s, int lado, int topo) {
 		int a = Math.abs(lado);
 		int y = Math.floorDiv(topo, 16);
-		int n = Math.floorMod(topo, 16) / 2;
 		int sinal = lado >= 0 ? 1 : -1;
 		if (a >= 3 && a <= 5) {
 			via(r, s, lado, lado - 4 * sinal, topo);
 		} else if (a == 2) {
-			r.peca(s, lado, y - 1, Material.LASTRO, 8);
-			if (n > 0) {
-				r.peca(s, lado, y, Material.LASTRO, n);
-			}
+			// o lastro do lado de dentro: na altura das vizinhas, pelas bordas da fileira (como a coluna do meio da rasa). No
+			// meio da fileira (o 'topo'), ficava até 2 px acima da laje do dono, que passa 0,5 px para dentro desta coluna
+			// (⛑ 07/10/2026, a revisão da via contínua)
+			via(r, s, lado, 9, topo);
 		} else if (a == 6) {
 			piso(r, s, lado, y, pisoDaPassarela(topo), Material.CONCRETO, Material.CONCRETO, 0, Material.LAJE_DE_CONCRETO, 0);
 			if (r.ruido(s, lado, 8.0, PlantaDoMetro.R_CABOS) >= perda(r) * 0.6) {
