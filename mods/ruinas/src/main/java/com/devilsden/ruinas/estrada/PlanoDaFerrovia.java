@@ -237,6 +237,18 @@ public final class PlanoDaFerrovia {
 		public double topoEm(double x, double z) {
 			return this.inclinada() ? CantosDoLastro.altura(this.cantosNoMundo(), x - this.x, z - this.z) : this.topo;
 		}
+
+		/**
+		 * ⚑ Na ponte (o viaduto e a treliça), o bloco do tabuleiro debaixo desta coluna da coroa (o Trilhos.pilha põe o topo
+		 * sempre em y(), com os cantos onde o plano manda): o de baixo da linha da via, ou o de baixo do topo, se o topo cai no
+		 * tabuleiro ou abaixo dele. É a vizinha da coroa perto da divisa da linha, com o canto mais baixo rente ao tabuleiro (o
+		 * lastro contínuo ali já desceu até a linha de baixo): o tabuleiro desce um bloco debaixo dela, rente ao da coluna vizinha
+		 * de baixo (⛑ 08/10/2026, a revisão da beira da via: antes o Trilhos subia o inclinado para a linha da via, um bloco cheio
+		 * de lastro até 14 px acima da laje, cobrindo os dormentes; 75 colunas na malha).
+		 */
+		public int tabuleiroNaPonte() {
+			return Math.min(linhaDaVia(this.topoDaVia), this.y()) - 1;
+		}
 	}
 
 	/** A linha da via (o bloco y do dono) do topo do lastro da via em px: o tabuleiro fica em linha − 1, o teto do túnel acima dela. */

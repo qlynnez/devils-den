@@ -52,8 +52,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * longo da via e na divisa dos blocos, em reta, diagonal e curva, no pátio, no túnel, no trecho só com o lastro, na passagem
  * cortada), que a beira de antes (as camadas, PlanoDaFerrovia.doChunk com 'beiraLisa' falso, só para a medida) tinha os
  * degraus de 2 px, que a beira fica abaixo da laje de todo dono que passa por cima dela, sem fresta debaixo da laje, e que a
- * seção não inverte (a coroa acima do ombro, o ombro acima da berma). O metrô fica no PlanoDoMetroTest
- * (aBeiraDoMetroNaoTemDegrau).
+ * seção não inverte (a coroa acima do ombro, o ombro acima da berma). E onde o Trilhos põe o que o plano manda (a revisão de
+ * 08/10/2026): a coroa na ponte no bloco do plano, com o tabuleiro debaixo dela (Trilhos.naPilha), e o trilho solto da berma
+ * nunca um bloco abaixo do cascalho inclinado (Trilhos.deitaNoInclinado), com a regra de antes medida junto. O metrô fica no
+ * PlanoDoMetroTest (aBeiraDoMetroNaoTemDegrau).
  */
 class BeiraDaViaTest {
 	private static final int LADO = 40000;
@@ -283,6 +285,7 @@ class BeiraDaViaTest {
 		private final ColunasDaRodovia rodovias;
 		private final boolean beiraLisa;
 		private final Map<Long, Map<Long, Coluna>> porChunk = new HashMap<>();
+		private final Map<Long, List<PlanoDaFerrovia.Solto>> soltosPorChunk = new HashMap<>();
 
 		Planos(FerroviaNoChao f, ColunasDaRodovia rodovias, boolean beiraLisa) {
 			this.f = f;
@@ -293,11 +296,19 @@ class BeiraDaViaTest {
 		Map<Long, Coluna> chunk(int cx, int cz) {
 			return this.porChunk.computeIfAbsent(Desenho.chave(cx, cz), k -> {
 				Map<Long, Coluna> m = new LinkedHashMap<>();
-				for (Coluna c : PlanoDaFerrovia.doChunk(this.f, cx * 16, cz * 16, this.rodovias.doChunk(cx * 16, cz * 16), true, this.beiraLisa).colunas()) {
+				PlanoDaFerrovia.Plano p = PlanoDaFerrovia.doChunk(this.f, cx * 16, cz * 16, this.rodovias.doChunk(cx * 16, cz * 16), true, this.beiraLisa);
+				for (Coluna c : p.colunas()) {
 					m.put(Desenho.chave(c.x(), c.z()), c);
 				}
+				this.soltosPorChunk.put(k, p.soltos());
 				return m;
 			});
+		}
+
+		/** Os trilhos soltos do plano do chunk. */
+		List<PlanoDaFerrovia.Solto> soltos(int cx, int cz) {
+			this.chunk(cx, cz);
+			return this.soltosPorChunk.get(Desenho.chave(cx, cz));
 		}
 
 		Coluna em(int x, int z) {
@@ -310,8 +321,16 @@ class BeiraDaViaTest {
 		int colunas, inclinadas, pares, naReta, naDiagonal, naCurva, semDono, naDivisa, naBordaDoChunk, noPatio, noSoLastro, noTunel, naPonte, porFaixa[] = new int[3],
 				degraus, invertidas, pontosSobALaje, furam, frestas, frestasDeOutro;
 		double maior, menorFolga = Double.POSITIVE_INFINITY, maiorFresta, maiorFrestaDeOutro;
+		/**
+		 * A coroa na ponte (o Trilhos.naPilha): as colunas, as fora do lugar do plano (agora e pela pilha de antes, o topo na
+		 * linha da via), o tabuleiro que desce um bloco e o que desceria mais, e o topo encostado no tabuleiro (sem lastro).
+		 */
+		int coroaNaPonte, coroaNaPonteNaTrelica, foraDoLugar, foraDoLugarAntes, foraDoLugarAntesNaTrelica, tabuleiroDesce, tabuleiroDesceMais, semLastroNaPonte;
+		/** Os trilhos soltos da berma (o Trilhos.deitaNoInclinado): no inclinado, no de 16 px, e os que afundam um bloco (agora e antes). */
+		int soltos, soltosNoInclinado, soltosNo16, soltosFundos, soltosFundosAntes, maiorFundo;
 		final List<String> exemplos = new ArrayList<>();
 		final List<String> exemplosDeOutro = new ArrayList<>();
+		final List<String> exemplosDaPonte = new ArrayList<>();
 	}
 
 	/** A coluna leva o lastro ou o cascalho da beira (fora do dono, fora do talude; no viaduto e na treliça só a coroa; no túnel, sem a parede). */
@@ -404,8 +423,68 @@ class BeiraDaViaTest {
 				if (c.faixa() != Faixa.BERMA) {
 					sobALaje(planos, c, m);
 				}
+				if (c.inclinada() && c.faixa() == Faixa.COROA && (c.obra() == Obra.VIADUTO || c.obra() == Obra.TRELICA)) {
+					naPonte(c, m);
+				}
+			}
+			for (PlanoDaFerrovia.Solto s : planos.soltos((int) ch[0], (int) ch[1])) {
+				solto(planos, s, m);
 			}
 		}
+	}
+
+	/**
+	 * A coroa de fora do dono na ponte (o viaduto, a treliça): onde o Trilhos.pilha a põe (Trilhos.naPilha). O inclinado que o
+	 * jogo desenha (no bloco da pilha, com o nível e o padrão do plano) tem os cantos do plano (0 px), o tabuleiro fica debaixo
+	 * do topo e no máximo um bloco abaixo do da linha da via, e o canto mais baixo fica acima do topo do tabuleiro (o lastro em
+	 * cima dele). A pilha de antes (o topo nunca abaixo da linha da via) é medida junto: ali a vizinha rente ao tabuleiro subia
+	 * um bloco (⛑ 08/10/2026, a revisão da beira da via).
+	 */
+	private static void naPonte(Coluna c, Medida m) {
+		int linha = PlanoDaFerrovia.linhaDaVia(c.topoDaVia());
+		int[] p = Trilhos.naPilha(c);
+		int[] plano = c.cantosNoMundo();
+		int[] k = CantosDoLastro.noBloco(c.nivel(), c.cantos());
+		int antes = Math.max(linha, c.y());
+		boolean trelica = c.obra() == Obra.TRELICA, fora = false, foraAntes = false;
+		for (int i = 0; i < 4; i++) {
+			fora |= 16 * p[1] + k[i] != plano[i];
+			foraAntes |= 16 * antes + k[i] != plano[i];
+		}
+		int menor = Math.min(Math.min(plano[0], plano[1]), Math.min(plano[2], plano[3]));
+		boolean semLastro = p[0] >= p[1] || menor <= 16 * (p[0] + 1);
+		m.coroaNaPonte++;
+		m.coroaNaPonteNaTrelica += trelica ? 1 : 0;
+		m.foraDoLugar += fora ? 1 : 0;
+		m.foraDoLugarAntes += foraAntes ? 1 : 0;
+		m.foraDoLugarAntesNaTrelica += foraAntes && trelica ? 1 : 0;
+		m.tabuleiroDesce += p[0] < linha - 1 ? 1 : 0;
+		m.tabuleiroDesceMais += p[0] < linha - 2 ? 1 : 0;
+		m.semLastroNaPonte += semLastro ? 1 : 0;
+		if ((fora || semLastro || foraAntes) && m.exemplosDaPonte.size() < 4) {
+			m.exemplosDaPonte.add(String.format(Locale.ROOT, "%s %d,%d (T = %d, linha %d, cantos %s): a pilha põe o topo em %d e o tabuleiro em %d (antes, o topo em %d)",
+					c.obra(), c.x(), c.z(), c.topoDaVia(), linha, Arrays.toString(plano), p[1], p[0], antes));
+		}
+	}
+
+	/**
+	 * O trilho solto da berma em cima do cascalho inclinado do plano (Trilhos.deitaNoInclinado): o pé dele, no lugar do inclinado
+	 * (o pé do bloco) ou por cima (o pé do de cima), fica de 0 a 15 px abaixo do canto mais baixo da berma, nunca um bloco
+	 * inteiro (antes, sempre no lugar: no de 16 px, 16 px abaixo, um buraco na berma).
+	 */
+	private static void solto(Planos planos, PlanoDaFerrovia.Solto s, Medida m) {
+		m.soltos++;
+		Coluna c = planos.em(s.x(), s.z());
+		if (c == null || !c.inclinada()) {
+			return;
+		}
+		m.soltosNoInclinado++;
+		m.soltosNo16 += c.nivel() == 16 ? 1 : 0;
+		int pe = Trilhos.deitaNoInclinado(c.nivel()) ? 16 * c.y() : 16 * (c.y() + 1);
+		int fundo = c.topo() - pe;
+		m.maiorFundo = Math.max(m.maiorFundo, fundo);
+		m.soltosFundos += fundo >= 16 || fundo < 0 ? 1 : 0;
+		m.soltosFundosAntes += c.topo() - 16 * c.y() >= 16 ? 1 : 0;
 	}
 
 	/** Onde fica o par: a direção do dono mais perto (reta, diagonal, curva), a divisa dos blocos e do chunk, o pátio, o só o lastro, a obra. */
@@ -547,6 +626,15 @@ class BeiraDaViaTest {
 	private static void conferir(String nome, Medida agora, Medida antes) {
 		System.out.println("[medida] " + resumo(nome + ", agora", agora) + " " + agora.exemplos + " " + agora.exemplosDeOutro);
 		System.out.println("[medida] " + resumo(nome + ", antes", antes) + " " + antes.exemplos.subList(0, Math.min(3, antes.exemplos.size())));
+		System.out.printf(Locale.ROOT, "[medida] %s, a coroa na ponte: %d colunas inclinadas (%d na treliça), %d fora do lugar do plano (pela pilha de antes, %d;"
+				+ " %d na treliça), %d com o tabuleiro um bloco abaixo (%d mais), %d sem lastro em cima do tabuleiro %s; os trilhos soltos: %d (%d no cascalho"
+				+ " inclinado, %d no de 16 px), %d afundados um bloco (o mais fundo %d px; antes, %d)%n", nome, agora.coroaNaPonte, agora.coroaNaPonteNaTrelica,
+				agora.foraDoLugar, agora.foraDoLugarAntes, agora.foraDoLugarAntesNaTrelica, agora.tabuleiroDesce, agora.tabuleiroDesceMais, agora.semLastroNaPonte,
+				agora.exemplosDaPonte, agora.soltos, agora.soltosNoInclinado, agora.soltosNo16, agora.soltosFundos, agora.maiorFundo, agora.soltosFundosAntes);
+		assertEquals(0, agora.foraDoLugar, nome + ": a coroa na ponte fora do lugar do plano: " + agora.exemplosDaPonte);
+		assertEquals(0, agora.tabuleiroDesceMais, nome + ": o tabuleiro desce mais de um bloco: " + agora.exemplosDaPonte);
+		assertEquals(0, agora.semLastroNaPonte, nome + ": o topo da coroa encosta no tabuleiro: " + agora.exemplosDaPonte);
+		assertEquals(0, agora.soltosFundos, nome + ": trilho solto afundado um bloco na berma");
 		assertEquals(agora.colunas, antes.colunas, nome + ": as colunas da beira mudaram");
 		assertEquals(agora.colunas, agora.inclinadas, nome + ": coluna da beira sem o inclinado");
 		assertEquals(0, antes.inclinadas);
@@ -581,6 +669,10 @@ class BeiraDaViaTest {
 		conferir("a malha", agora, antes);
 		assertTrue(agora.naReta > 1000 && agora.naDiagonal > 100 && agora.naCurva > 1000 && agora.naDivisa > 100 && agora.noPatio > 1000
 				&& agora.noSoLastro > 100 && agora.naBordaDoChunk > 1000, "a malha não cobre a beira: " + resumo("agora", agora));
+		// a pilha de antes e o trilho solto de antes tinham o defeito na malha: o teste separa os dois
+		assertTrue(agora.coroaNaPonte > 1000 && agora.coroaNaPonteNaTrelica > 0 && agora.foraDoLugarAntes > 0 && agora.tabuleiroDesce == agora.foraDoLugarAntes,
+				"a coroa na ponte não separa a pilha de antes: " + agora.coroaNaPonte + " " + agora.foraDoLugarAntes + " " + agora.tabuleiroDesce);
+		assertTrue(agora.soltosNo16 > 0 && agora.soltosFundosAntes > 0, "o trilho solto não separa a regra de antes: " + agora.soltosNo16);
 	}
 
 	/**
