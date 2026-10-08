@@ -1903,6 +1903,11 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 
 ## Onde quebra, e como se percebe
 
+- **⚠ Pendente (08/10/2026, as fotos finais do teste_m4n, `docs/design/fotos/ajustes-m4a2/tr_*.png`):** o trilho, o dormente e
+  o lastro do dono emendam sem degrau, e o trecho só com o lastro também; mas nas beiradas do lastro (as colunas do ombro e da
+  berma, fora do dono) ainda aparecem pequenas marcas escuras, a intervalos, na rampa (`tr_so_lastro.png`, `tr_rampa.png`).
+  Suspeita, não conferida: as colunas de fora do dono continuam nas camadas de 2 px (o degrau de 2 px, visto de cima), ou a
+  borda da laje do dono encosta nelas com uma fresta. A conferir na próxima sessão, com a foto ampliada e o plano da coluna.
 - **Uma linha que some ao mudar uma constante:** a rede, o pátio e a rota dependem uns dos outros só para frente
   (rede, portas, linha, ramal). Mudar a `LIGACAO_MAXIMA` muda a `BUSCA` sozinha; o `aBuscaCobreALigacaoMaisLonga`
   confere a conta.
