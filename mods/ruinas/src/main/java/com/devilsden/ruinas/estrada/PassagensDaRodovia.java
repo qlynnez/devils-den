@@ -23,6 +23,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * plano da sinalização só do greide da rodovia; nunca o perfil do trilho. Por isso todo cruzamento com θ ≥ 25° (o mínimo
  * do NÍVEL) conta como se fosse de NÍVEL: as reservas são as de um conjunto que talvez nem exista (o cruzamento que o
  * perfil fez POR_CIMA perde um ou dois postes e um carro). O Trilhos só escreve a sinalização dos de NÍVEL de verdade.
+ * Desde 07/10/2026 (a cota do trilho manda), o greide que a sinalização lê é o FINAL, que já tem a cota de cada passagem de
+ * NÍVEL (Greide, PerfilDoTrilho.exigencias): a cancela fica na altura da rodovia que vai até o trilho. As reservas não mudam,
+ * mas a altura da rodovia que elas e o plano leem depende do perfil dos trilhos que a cruzam (o greide final o pede).
  * Conta pura, uma vez por rodovia (FerroviaNoChao guarda).
  */
 public final class PassagensDaRodovia {
@@ -80,15 +83,7 @@ public final class PassagensDaRodovia {
 		if (r.rua() || r.ferrovia()) {
 			return vazia(r);
 		}
-		Map<Long, Trilho> achados = new TreeMap<>();
-		double comprimento = r.comprimento();
-		for (double s0 = 0; s0 < comprimento; s0 += PEDACO) {
-			double[] cx = caixa(r, s0, Math.min(comprimento, s0 + PEDACO));
-			for (Trilho t : fonte.perto((int) Math.floor(cx[0]), (int) Math.floor(cx[1]), (int) Math.ceil(cx[2]), (int) Math.ceil(cx[3]), FOLGA)) {
-				achados.putIfAbsent(t.semente(), t);
-			}
-		}
-		List<Trilho> trilhos = new ArrayList<>(achados.values());
+		List<Trilho> trilhos = trilhosPerto(r, fonte);
 		List<Cruzamento> cruzamentos = new ArrayList<>();
 		for (Trilho t : trilhos) {
 			for (double[] c : Ferrovias.cortes(t.trecho(), r)) {
@@ -101,6 +96,22 @@ public final class PassagensDaRodovia {
 		}
 		cruzamentos.sort((a, b) -> Double.compare(a.sRodovia(), b.sRodovia()));
 		return new PassagensDaRodovia(r, List.copyOf(trilhos), List.copyOf(cruzamentos));
+	}
+
+	/**
+	 * Os trilhos a até FOLGA da rodovia, pedaço a pedaço (PEDACO), pela semente, sem repetir. Só geometria: também o que o
+	 * PerfilDoTrilho.exigencias e a vista leem para achar os cortes dela (sem o plano da sinalização, que lê o greide final).
+	 */
+	static List<Trilho> trilhosPerto(Trecho r, PerfilDoTrilho.FonteDeTrilhos fonte) {
+		Map<Long, Trilho> achados = new TreeMap<>();
+		double comprimento = r.comprimento();
+		for (double s0 = 0; s0 < comprimento; s0 += PEDACO) {
+			double[] cx = caixa(r, s0, Math.min(comprimento, s0 + PEDACO));
+			for (Trilho t : fonte.perto((int) Math.floor(cx[0]), (int) Math.floor(cx[1]), (int) Math.ceil(cx[2]), (int) Math.ceil(cx[3]), FOLGA)) {
+				achados.putIfAbsent(t.semente(), t);
+			}
+		}
+		return new ArrayList<>(achados.values());
 	}
 
 	/** A caixa {x0, z0, x1, z1} dos pontos do trecho entre as estações s0 e s1 (mais o vizinho de cada lado). */

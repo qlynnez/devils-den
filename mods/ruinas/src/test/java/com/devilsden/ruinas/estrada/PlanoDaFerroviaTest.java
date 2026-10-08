@@ -44,7 +44,10 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 class PlanoDaFerroviaTest {
 	private static final Povoados POVOADOS = new Povoados(42, (x, z) -> false);
 
-	/** A ferrovia de mentira: só os trilhos e as rodovias dados. */
+	/**
+	 * A ferrovia de mentira: só os trilhos e as rodovias dados. O perfil é o dono das cotas do greide, como o do mundo (a
+	 * rodovia vai até o trilho na passagem de nível, 07/10/2026): cada ferrovia de mentira pede um greide novo.
+	 */
 	static FerroviaNoChao noChao(Greide g, List<Trilho> trilhos, List<Trecho> rodovias) {
 		PerfilDoTrilho.FonteDeTrilhos fonte = (x0, z0, x1, z1, folga) -> {
 			List<Trilho> s = new ArrayList<>();
@@ -57,6 +60,7 @@ class PlanoDaFerroviaTest {
 			return s;
 		};
 		PerfilDoTrilho perfil = new PerfilDoTrilho(g, (x0, z0, x1, z1, f) -> rodovias, fonte);
+		g.ligarCotas(perfil::exigencias);
 		return new FerroviaNoChao(POVOADOS, g, new Desgaste(POVOADOS), fonte, perfil);
 	}
 
@@ -172,14 +176,15 @@ class PlanoDaFerroviaTest {
 
 	@Test
 	void nenhumDormenteVoaNaRetaNaDiagonalENaCurva() {
-		Greide g = new Greide((x, z) -> 64 + Math.floorDiv(x + z, 45));
+		Greide.Chao chao = (x, z) -> 64 + Math.floorDiv(x + z, 45);
+		Greide g = new Greide(chao);
 		Trilho reta = PerfilDoTrilhoTest.reta(g.chaoEm(0, 0) + 1, g.chaoEm(6000, 0) + 1);
 		nenhumDormenteVoando(noChao(g, List.of(reta), List.of()), reta, 1000, 1400, "a reta");
 		Trilho diagonal = PerfilDoTrilhoTest.trilho(931, Papel.LINHA, null, 0, g.chaoEm(0, 0) + 1, g.chaoEm(3000, 3000) + 1, null, 0, 0, 3000, 3000);
-		nenhumDormenteVoando(noChao(g, List.of(diagonal), List.of()), diagonal, 1000, 1400, "a diagonal");
+		nenhumDormenteVoando(noChao(new Greide(chao), List.of(diagonal), List.of()), diagonal, 1000, 1400, "a diagonal");
 		Trilho curva = PerfilDoTrilhoTest.trilho(932, Papel.LINHA, null, 0, g.chaoEm(0, 0) + 1, g.chaoEm(3500, 4000) + 1, null, 0, 0, 2000, 0, 3500,
 				1500, 3500, 4000);
-		nenhumDormenteVoando(noChao(g, List.of(curva), List.of()), curva, 1700, 2600, "a curva");
+		nenhumDormenteVoando(noChao(new Greide(chao), List.of(curva), List.of()), curva, 1700, 2600, "a curva");
 	}
 
 	/** Os cenários de passagem: o tipo esperado, o chão, a rodovia, o trilho e a obra esperada na faixa da rodovia (null: o leito). */
@@ -191,9 +196,11 @@ class PlanoDaFerroviaTest {
 
 	private static List<Cenario> cenarios() {
 		List<Cenario> c = new ArrayList<>();
-		Greide plano = new Greide((x, z) -> 64);
-		c.add(new Cenario("nível a 90°", Tipo.NIVEL, plano, PerfilDoTrilhoTest.rodovia(31, 3000, -2000, 3000, 2000), PerfilDoTrilhoTest.reta(65, 65)));
-		c.add(new Cenario("nível a 45°", Tipo.NIVEL, plano, PerfilDoTrilhoTest.rodovia(33, 1500, -1500, 4500, 1500), PerfilDoTrilhoTest.reta(65, 65)));
+		// um greide por cenário: cada um só aceita um dono das cotas
+		c.add(new Cenario("nível a 90°", Tipo.NIVEL, new Greide((x, z) -> 64), PerfilDoTrilhoTest.rodovia(31, 3000, -2000, 3000, 2000),
+				PerfilDoTrilhoTest.reta(65, 65)));
+		c.add(new Cenario("nível a 45°", Tipo.NIVEL, new Greide((x, z) -> 64), PerfilDoTrilhoTest.rodovia(33, 1500, -1500, 4500, 1500),
+				PerfilDoTrilhoTest.reta(65, 65)));
 		c.add(new Cenario("nível a 30°", Tipo.NIVEL, new Greide((x, z) -> 64 + Math.floorDiv(x + z, 61)),
 				PerfilDoTrilhoTest.rodovia(34, 3000 - 1732, -1000, 3000 + 1732, 1000), PerfilDoTrilhoTest.reta(64 + 1, 64 + 6000 / 61 + 1)));
 		c.add(new Cenario("por cima", Tipo.POR_CIMA, new Greide((x, z) -> Math.abs(x - 3000) < 25 ? 52 : 64),
@@ -205,7 +212,7 @@ class PlanoDaFerroviaTest {
 		c.add(new Cenario("por baixo, em viaduto", Tipo.POR_BAIXO, new Greide((x, z) -> Math.abs(x - 3000) < 60 && Math.abs(z) < 12 ? 44 : 64),
 				PerfilDoTrilhoTest.rodovia(36, 3000, -2000, 3000, 2000), PerfilDoTrilhoTest.reta(65, 65), Obra.VIADUTO));
 		double ang = Math.toRadians(12);
-		c.add(new Cenario("cortada a 12°", Tipo.CORTADA, plano,
+		c.add(new Cenario("cortada a 12°", Tipo.CORTADA, new Greide((x, z) -> 64),
 				PerfilDoTrilhoTest.rodovia(51, 3000 - 2000 * Math.cos(ang), -2000 * Math.sin(ang), 3000 + 2000 * Math.cos(ang), 2000 * Math.sin(ang)),
 				PerfilDoTrilhoTest.reta(65, 65)));
 		return c;
@@ -320,14 +327,15 @@ class PlanoDaFerroviaTest {
 	}
 
 	/**
-	 * A rampa da passagem de nível (a via contínua): o trilho de lastro chega na pista com o topo do trilho no do trilho
-	 * embutido (o topo do lastro EMBUTIDO abaixo do acostamento: ObrasDoTrilho.alturaDaVia). Entre dois donos de lastro,
-	 * nenhum degrau (as bordas são as mesmas); do último de lastro para o embutido, só o ACIMA_DO_PISO (0,1 px) e o
-	 * arredondamento ao px; dentro da pista, o degrau da própria pista (a laje contra o acostamento, 8 px).
+	 * A passagem de nível sem degrau (a via contínua e a cota do trilho, 07/10/2026): o trilho de lastro chega na pista com o
+	 * topo do trilho no do trilho embutido (o topo do lastro EMBUTIDO abaixo do acostamento, no trecho plano da cota). Entre dois
+	 * donos de lastro, nenhum degrau (as bordas são as mesmas); do último de lastro para o embutido, só o ACIMA_DO_PISO (0,1 px)
+	 * e o arredondamento ao px; dentro da pista, nenhum (a rodovia fica plana na cota, sem laje: antes da cota do trilho, o
+	 * degrau da laje contra o acostamento, 8 px).
 	 */
 	@Test
 	void aRampaDoNivelNaoTemDegrau() {
-		// a rodovia num aterro baixo (o asfalto 2 blocos acima do chão em volta): o trilho chega nela pela rampa
+		// a rodovia num aterro baixo (o asfalto 2 blocos acima do chão em volta): agora ela desce até o trilho
 		Greide g = new Greide((x, z) -> Math.abs(x - 3000) < 6 ? 66 : 64);
 		Trecho r = PerfilDoTrilhoTest.rodovia(35, 3000, -2000, 3000, 2000);
 		Trilho t = PerfilDoTrilhoTest.reta(65, 65);
@@ -367,7 +375,7 @@ class PlanoDaFerroviaTest {
 		assertTrue(emendas > 20, "só " + emendas + " emendas de lastro");
 		assertEquals(0, deLastro, 1e-9, "um degrau de " + deLastro + " px entre dois donos de lastro na rampa");
 		assertTrue(naEmenda <= 0.6, "um degrau de " + naEmenda + " px do lastro para o trilho embutido");
-		assertTrue(naPista <= 8, "um degrau de " + naPista + " px dentro da pista");
+		assertEquals(0, naPista, 1e-9, "um degrau de " + naPista + " px dentro da pista");
 		System.out.printf(Locale.ROOT, "[medida] a rampa da passagem de nível: entre donos de lastro %.2f px, do lastro para o embutido %.2f px, "
 				+ "na pista %.2f px%n", deLastro, naEmenda, naPista);
 	}

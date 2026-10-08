@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 08/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua); a luz da via das fotos da divisa de 07/10/2026 (o GeometriaDoTrilho.inclinarParaALuz, a INCLINACAO_DA_LUZ e o topoDoContorno, o assar do ModelosDosTrilhos, a luz do céu no Trilho e no TrilhoNaCurva, o LuzDaViaTest; a revisão dela de 08/10/2026: a inclinação para dentro, os dormentes escuros que eram o dormente podre)
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua); a cota do trilho na passagem de nível, do mesmo ajuste (estrada/Greide: o greide base e o final, as cotas, ligarCotas, alcanca; o PerfilDoTrilho: a faixa de cotas do NÍVEL, a segunda passada, planoNoTrilho, planoNaRodovia e as cotas da rodovia; o trilhosPerto das PassagensDaRodovia; o aCotaDaPassagemDeNivel do GreideTest, as partes novas do PerfilDoTrilhoTest, do ViaContinuaTest, do PlanoDaFerroviaTest e do FerroviaNoMundoTest); a revisão dela de 08/10/2026 (o Greide.Montagem e o trecho fixo da Cota; a vista, as exigências, os cortes da rodovia, larguraNaRodovia e alcanceNaRodovia do PerfilDoTrilho, e o corredor do linearizar com a altura do trecho plano; o oFixoSeguraARodovia do GreideTest, o doisTrilhosNaMesmaRodoviaPerto do PerfilDoTrilhoTest e o noChaoAsperoTambem do ViaContinuaTest); a luz da via das fotos da divisa de 07/10/2026 (o GeometriaDoTrilho.inclinarParaALuz, a INCLINACAO_DA_LUZ e o topoDoContorno, o assar do ModelosDosTrilhos, a luz do céu no Trilho e no TrilhoNaCurva, o LuzDaViaTest; a revisão dela de 08/10/2026: a inclinação para dentro, os dormentes escuros que eram o dormente podre)
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -43,6 +43,14 @@ linha (a seção "Os trens e as máquinas no lugar"; o como, em [[09-os-carros]]
 com as curvas verticais, sem lombada curta) e o trilho não tem mais degrau: cada bloco dono sobe da borda de entrada à de saída do
 passo, em px inteiros que o vizinho divide, com a laje do lastro na largura da coroa; os trens seguem o mesmo plano, com os truques
 inclinados. A seção "A via contínua" diz como.
+**Desde a cota do trilho (07/10/2026, o mesmo ajuste):** a via contínua deixou 105 lombadas curtas, todas presas entre passagens de
+nível (o trilho preso no asfalto da rodovia, que segue o chão de perto). Agora, na passagem de nível, quem manda é o trilho (a
+infraestrutura mais rígida): o perfil dele escolhe a cota (o topo do asfalto, inteiro) e fica plano nela, e a rodovia vai até a
+cota, plana e sem laje, com uma rampa de no máximo 1 em 4. Nenhuma lombada curta sobra. A seção "A cota do trilho" diz como.
+Na revisão de 08/10/2026, com dois trilhos na mesma rodovia, perto: a rodovia fica fixa debaixo do viaduto e em cima do trilho
+que passa por baixo (a rampa da cota de outro trilho apertava o vão), e cada trilho escolhe a cota na rodovia como os de mais
+prioridade a deixam; e o corredor do greide linear contém a altura do trecho plano perto dele (no chão áspero sobrava 1 lombada
+de 1 px).
 **Desde a terraplenagem do terminal (07/10/2026):** a contagem no jogo (o `/dd ferrovia carga` do mundo teste_m4j) mostrou que a fila
 de galpões parava no primeiro lote que não cabia no chão cru (±4 do piso) e 12 de 19 terminais ficavam sem galpão, e sem galpão a
 proporção do dono não dava trem nem máquina. Agora o terminal corta e aterra o chão (o núcleo em H − 1 e o talude de 45° de volta ao
@@ -108,6 +116,9 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | como o greide fica reto, sem lombada curta? | "O greide linear" (`PerfilDoTrilho.linearizar`, `FioEsticado`) |
 | qual é a altura do trilho num ponto qualquer (para os trens)? | `ObrasDoTrilho.topoDoLastro` mais o `TOPO_DO_TRILHO` |
 | por que uma face da via saiu preta ou escura? de onde o jogo tira a luz do modelo? por que um dormente sai quase preto? | "A luz da via" (`GeometriaDoTrilho.inclinarParaALuz`, o LuzDaViaTest) |
+| quem decide a altura da passagem de nível? por que a rodovia sobe ou desce ali? | "A cota do trilho": a cota sai do `PerfilDoTrilho` (o `Passagem.asfalto`), a rodovia lê pelas `PerfilDoTrilho.exigencias` (o greide final do `Greide`) |
+| por que um cruzamento não é de nível? | "A cota do trilho", a regra: a rodovia não alcança o trilho (o ajuste, a rampa, a ponte, o fixo de outro trilho) ou a cota não cabe com as outras restrições do trilho |
+| dois trilhos cruzam a mesma rodovia perto: quem manda, e o vão do viaduto? | "Dois trilhos na mesma rodovia" (a revisão de 08/10/2026): o de mais prioridade; o outro vê a rodovia como ele a deixa (`PerfilDoTrilho.vista`), e o POR_CIMA e o POR_BAIXO viram trechos fixos |
 
 ## Como funciona
 
@@ -257,15 +268,19 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 - **O tipo** (a regra da cancela, critica 2.4), com Δ = natural − topo do asfalto:
   - POR_BAIXO, só debaixo de uma ponte que a rodovia já tem (nos 3 pontos que o lastro cobre): o topo do lastro em
     ⌊asfalto mínimo⌋ − 6 ou menos (5 blocos livres debaixo do tabuleiro);
-  - NIVEL, sem ponte, com θ ≥ 25°, a rampa ≤ 1 bloco (quanto o trilho subiria atravessando a pista, seguindo o
-    asfalto) e −10 ≤ Δ ≤ 8: o topo do lastro PRESO no topo do asfalto (a regra da laje), numa estação inserida no
-    ponto exato;
+  - NIVEL (desde a cota do trilho, 07/10/2026), sem ponte, com θ ≥ 25° e a rodovia que alcança o trilho: as cotas (os
+    topos inteiros do asfalto) que ela alcança, com o trilho a −10 ≤ Δ ≤ 8 delas; o trilho escolhe a cota e fica plano
+    nela, e a rodovia vai até ela (a seção "A cota do trilho"). Antes: a rampa ≤ 1 bloco (quanto o trilho subiria
+    atravessando a pista, seguindo o asfalto) e o topo do lastro PRESO no topo do asfalto (a regra da laje);
   - POR_CIMA, com θ ≥ 15° e até 10 de ajuste: o topo do lastro no topo do asfalto máximo + 6 na zona do tabuleiro;
   - CORTADA: o resto, e toda restrição que não cabe (as passagens vão em ordem de ajuste crescente).
 - **Trilho contra trilho:** o de menos prioridade fica CORTADA ali, e o outro não ganha passagem nenhuma; o ramal
   que cruza a própria mãe a menos de 80 blocos da agulha não conta. Na malha medida não houve nenhum: o caminho é
   conferido com duas linhas de mentira (`oTrilhoContraTrilhoFicaCortadoSoNoDeMenosPrioridade`).
-- O trilho só lê o greide da rodovia: o perfil dela é o mesmo antes e depois de o trilho perguntar.
+- O trilho lê o greide BASE da rodovia (`Greide.alturaBase`, o nível 0): ele é o mesmo antes e depois de o trilho
+  perguntar. Desde a revisão de 08/10/2026, cada cruzamento vê a rodovia com as exigências dos trilhos de mais prioridade perto
+  (a vista: o perfil deles), e o tipo sai dela. O greide FINAL (com as cotas das passagens de nível e os trechos fixos do POR_CIMA
+  e do POR_BAIXO) é de todo o resto, e também sai igual em qualquer ordem.
 
 ### A localidade e os caches
 - **A rede:** o centro de uma metrópole fica a 764 ou mais da borda do quadrado dela, então ±3 quadrados de
@@ -499,7 +514,10 @@ cancela de cada pé, as placas de aviso e as **reservas** na rodovia. Quem escre
   lança" e o mastro caído vira "ausente".
 - **As reservas:** um retângulo {estação de, estação até, lado de, lado até} por mão (o pé, a caixa, a lança e as peças
   deitadas, com 0,6 de folga) e por placa, o mesmo formato das reservas da Sinalizacao, para os carros e os postes
-  desviarem. Só geometria e o greide da rodovia: não lê o perfil do trilho.
+  desviarem. Só geometria e o greide da rodovia: as reservas não leem o perfil do trilho. ⚠ Desde a cota do trilho (07/10/2026),
+  o greide da rodovia que elas leem é o FINAL, que pede as exigências ao `PerfilDoTrilho` (as cotas e os fixos) e, por elas, o
+  perfil dos trilhos que a cruzam: a altura depende do perfil, a posição não (a seção "A cota do trilho" e a trava de
+  coerência do plano §3.11, em "Da cota do trilho").
 - **A placa de aviso:** a Placa do mobiliário, do tipo passagem (o bloco `placa_passagem`), no acostamento da direita,
   virada para quem chega, fora do trecho destruído, da ponte, de outra rodovia e dos postes de luz; inteira 45, torta
   22, caída 15 (atrás do pé, se o chão for o mesmo), toco 12, sumida 6; furada 30%.
@@ -609,7 +627,9 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   (Greide.suave) ao longo de max(talude, `RAMPA_DO_NIVEL` × |diferença|) blocos depois da borda dela (96 por bloco de diferença: a
   rampa sobe até 0,25 px por bloco e cabe, com a subida do greide, no px por passo que a curva guarda). As rampas de duas passagens
   perto se somam. Medido: entre donos de lastro, 0 px; do último de lastro para o embutido, 0,1 px (o `ACIMA_DO_PISO` e o
-  arredondamento); na pista, o degrau da própria pista (a laje contra o acostamento, 8 px).
+  arredondamento); na pista, o degrau da própria pista (a laje contra o acostamento, 8 px). ⚑ Desde a cota do trilho (abaixo),
+  a diferença é zero (a rodovia plana na cota, o trilho em cota − EMBUTIDO) e a pista não tem mais laje: a rampa fica para a cota
+  que a rodovia recusar (nenhuma nos mundos medidos).
 
 ### O modelo (GeometriaDoTrilho, ModelosDosTrilhos)
 - **O plano da via:** cada caixa leva o gradiente (gx, gz: px de subida por px andado); y0 é a base no meio dela. O topo do lastro
@@ -774,7 +794,8 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
 - **As lombadas** (ViaContinuaTest, essa malha e 3 do PerfilDoTrilhoTest, 79 linhas e ramais, o topo do lastro de borda a borda em
   px): antes, 137 trechos monótonos mais curtos que `LOMBADA_MINIMA` = 64 blocos, 22 soltos (o mais curto, 18 blocos); agora 105,
   todos presos a menos de 120 blocos de uma passagem, de uma parada ou de uma ponta (a rampa do NÍVEL desce os 2,9 px até o trilho
-  embutido e volta: é a passagem), nenhum solto.
+  embutido e volta: é a passagem), nenhum solto. ⚑ Com a cota do trilho (abaixo), 0 (de 511 viradas para 337; desde a revisão de
+  08/10/2026, 333).
 - **O perfil num chão de mentira** (PerfilDoTrilhoTest, `osTiposNaMalhaDeTeste`): leito 99,6%, viaduto 0,3% (antes, 99,7% e 0,3%);
   a subida bloco a bloco nunca passa do limite.
 - **O metrô** (PlanoDoMetroTest): 3 cidades, 11.414 emendas de fileira a fileira (290 na divisa), 3.938 donos na rampa (remedido na revisão de 07/10/2026; o texto dizia 3.934), 32 pontas
@@ -788,6 +809,147 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
 - No jogo: ainda não. As fotos (a rampa, a divisa, a crista, as rampas da vitrine) são do integrador: `/dd ferrovia ir rampa`,
   `rampa_curva`, `divisa`, `crista` e o `/dd ferrovia vitrine` ([[05-ferramentas-de-teste]]). A prévia de lado (sem jogo) é o
   `previa_rampa_de_lado.png` do PreviaDoTrilhoTest (em cima o jeito de antes, embaixo o de agora).
+
+## A cota do trilho na passagem de nível (o mesmo ajuste do dono, 07/10/2026)
+
+### O pedido e o defeito
+O mesmo pedido da via contínua ("se um trilho está no nível 63, o próximo no nível 64 e o seguinte volta ao nível 63, há um bloco
+isolado. Ao ajustar os trilhos, poderíamos tornar a linha mais linear"). A via contínua deixou 105 lombadas curtas (trechos
+monótonos de menos de 64 blocos), todas presas entre passagens de nível: o trilho ficava PRESO no topo do asfalto de cada rodovia
+que cruzava, e a rodovia segue o chão de perto (a média em ±32 blocos, contra ±128 do trilho), com o topo do asfalto de meio em meio
+bloco; e a rampa do NÍVEL descia os 2,9 px até o trilho embutido e voltava. O conserto, proposta do agente: a infraestrutura mais
+rígida manda. O trilho (1 em 40, retas longas) escolhe a altura da passagem, e a rodovia (1 em 3) vai até ela.
+
+### Quem manda: o trilho escolhe a cota, a rodovia vai até ela
+- **A faixa de cotas** (`PerfilDoTrilho.cotasPossiveis`): as cotas A (os topos inteiros do asfalto) que a rodovia alcança. No
+  trecho plano dela o greide (o base, ou o que os trilhos de mais prioridade deixaram ali: a vista, em "Dois trilhos na mesma
+  rodovia") fica a até `Greide.AJUSTE_NA_PASSAGEM` = 3 blocos do greide da cota (A − 1 + `NO_BLOCO`, 0,25: o bloco inteiro do
+  asfalto, sem laje, longe do arredondamento); dos dois lados a rampa acaba a até `ALCANCE_DA_RAMPA` = 48 blocos; a região da
+  cota não encosta num trecho fixo nem sai do cone de outra cota (`Greide.Montagem.cabe`); e a Estrada não faz ponte ali
+  (⌊greide⌋ − chão − 1 ≤ 4). Vale a faixa contínua que tem a cota mais perto do natural do trilho.
+- **A regra do NÍVEL:** sem a ponte da rodovia, θ ≥ 25°, alguma cota alcançável e o natural do trilho a −10 ≤ Δ ≤ 8 da faixa (os
+  números de antes). Senão, POR_CIMA, POR_BAIXO ou CORTADA, pelas regras de sempre. A regra de antes (a rampa ≤ 1 bloco e o trilho
+  preso no asfalto) só existe para a medida (`PerfilDoTrilho.trilhoManda` falso, nos testes).
+- **A primeira passada:** o TRECHO PLANO do trilho, a meia extensão `planoNoTrilho` = (borda + 1)/sen θ + 3,5·|cot θ| (a pista e
+  o acostamento mais 1 bloco, na largura da seção), fica dentro da faixa [A_min − EMBUTIDO, A_max − EMBUTIDO]; o natural só é
+  puxado (a soma da diferença) se estiver fora dela. Depois, o greide de sempre: a soma, o envelope e o fio esticado.
+- **A segunda passada** (`PerfilDoTrilho.planos`): cada passagem, na ordem em que entrou, escolhe a cota mais perto do greide da
+  primeira, e o trecho plano fica em cota − EMBUTIDO (o topo do trilho de lastro no do trilho embutido), se couber com as outras
+  restrições (o teste aos pares); senão, a seguinte mais perto. Então o greide de novo. Se nenhuma couber, fica a faixa (o trilho
+  não fica plano ali, a cota é a mais perto dele e a rampa do ObrasDoTrilho emenda): nenhuma nos mundos medidos. A cota vai no
+  `Passagem.asfalto` (inteira).
+- **A rodovia** (o greide final do `Greide`): a cota é um trecho plano, a meia extensão `planoNaRodovia` = 4,5/sen θ + (borda +
+  1)·|cot θ| (por onde a seção do trilho mais 1 bloco atravessa a rodovia de borda a borda mais 1: cobre o trecho plano do
+  trilho), no greide da cota; fora dele, cada ponto fica a até `RAMPA_DA_PASSAGEM` · d da cota (o cone de 1 em 4; d, a distância
+  até o trecho plano), de bloco em bloco, e a rampa acaba onde o greide entra no cone. A subida máxima (1 em 3) continua
+  valendo, e longe da rampa a rodovia é o greide base. Duas cotas cujas regiões (o trecho plano e as rampas) se encostam cabem
+  juntas no cone (|Δ| ≤ 1/4 da distância entre os trechos planos); longe uma da outra, não se tocam (desde a revisão de
+  08/10/2026; antes, a conta do cone valia a qualquer distância).
+
+### Dois trilhos na mesma rodovia (a revisão de 08/10/2026)
+- **O defeito** (a revisão do dbc2abc, medido num cenário montado): o POR_CIMA e o POR_BAIXO mediam o vão no greide BASE, e a
+  rodovia que a Estrada constrói é a FINAL. Com a cota de outro trilho a 20 ou 30 blocos na mesma rodovia, a rampa dela mudava a
+  rodovia debaixo do viaduto (o vão de 6 para 4: 2 blocos livres em vez de 4) ou em cima do trilho que passa por baixo (o vão de 6
+  para 4, e as colunas da faixa dele viravam aterro em vez de ponte). E o trilho de menos prioridade escolhia a cota sem ver a do
+  outro: a rodovia a recusava e voltava a rampa de antes (o trilho até ~4 blocos fora ao longo de até ~380). Nos mundos medidos,
+  nenhum caso: precisa de dois trilhos cortando a mesma rodovia a menos de ~50 blocos um do outro, o mais provável perto das cidades.
+- **O TRECHO FIXO** (proposta do agente): cada POR_CIMA e POR_BAIXO vira um trecho fixo da rodovia, sR ± `larguraNaRodovia` =
+  3,5/sen θ + (borda + 1)·|cot θ| (por onde a seção do trilho passa sobre ou sob a pista e o acostamento mais 1: onde ele mede o
+  vão). Ali o greide fica como o trilho o viu, e nenhuma cota que entra depois encosta nele (a região dela a até 1 bloco,
+  `Greide.ENCOSTA`).
+- **A ORDEM do greide final** (`PerfilDoTrilho.exigencias`): trilho a trilho pela prioridade (`Desenho.PRIORIDADE`, a mesma da
+  CORTADA entre trilhos), os fixos e depois as cotas de cada um. A conta é a `Greide.Montagem`: o fixo entra sempre; a cota entra
+  se o trecho plano fica a até 3 blocos do greide de agora, se a rampa acaba, se a região não encosta em fixo nenhum e se cabe no
+  cone das cotas cuja região encosta na dela.
+- **A VISTA** (`PerfilDoTrilho.vista`): cada cruzamento com rodovia vê a rodovia como os trilhos de MAIS prioridade a deixam: a
+  Montagem com as exigências deles perto (o fecho: os cortes cuja região possível, `alcanceNaRodovia` = o maior entre o trecho
+  plano mais os 48 da rampa e o fixo, mais 1, encosta na deste ou na de um que já entrou). Nela o trilho escolhe a faixa de cotas
+  (`Montagem.cabe`), mede a ponte e o vão do POR_CIMA e do POR_BAIXO (o maior e o menor greide debaixo da seção, exatos:
+  `Montagem.extremos`; antes, de 2 em 2 blocos). O que ele escolhe cabe na mesma ordem no greide final, e as regiões longe não se
+  tocam: a rodovia final ali é a que ele viu. O de menos prioridade não entra na vista: é ele que vê este.
+- **Quem manda:** o de mais prioridade. O de menos escolhe a cota no cone da cota do outro (as paralelas) e longe do fixo dele;
+  o viaduto dele sobe sobre a rampa da cota do outro (no cenário, 2 blocos). Se nenhuma cota cabe, POR_CIMA, POR_BAIXO ou CORTADA
+  pelas regras de sempre (no cenário montado, a vala a 12 blocos do trilho que passa por baixo vira POR_CIMA).
+- **Sem ciclo:** o perfil só lê o dos trilhos de mais prioridade (a mãe do ramal é uma linha, de mais prioridade), que só leem o
+  de mais ainda; ninguém lê o greide final. O custo: um perfil a mais, só quando dois trilhos cortam a mesma rodovia perto.
+- **O que sobra para a rampa de antes** (a do ObrasDoTrilho): só o trilho que corta a MESMA rodovia duas vezes perto (a cota
+  dele encostando no próprio fixo ou na outra cota dele, que a vista não vê): nenhum nos mundos medidos.
+
+### A ordem e o dono (sem ciclo; crítica 3.2)
+- O perfil do trilho lê o greide BASE das rodovias (`Greide.alturaBase` e `Greide.montagem`, do pacote: o chão e os povoados, o
+  nível 0) e, pela vista (desde a revisão de 08/10/2026), o perfil dos trilhos de MAIS prioridade que cortam a mesma rodovia perto.
+  Nunca o greide final.
+- As exigências saem num lugar só, o perfil do trilho (a cota no `Passagem.asfalto`, o fixo pelo tipo), e a rodovia as lê pelas
+  `PerfilDoTrilho.exigencias(rodovia)`: os trilhos a até 16 dela (`PassagensDaRodovia.trilhosPerto`, só geometria; os cortes
+  ficam guardados pela semente da rodovia), o perfil de todo trilho que a corta (desde a revisão, de qualquer θ: o POR_BAIXO não
+  tem ângulo mínimo) e as passagens com a semente dela, trilho a trilho pela prioridade, os fixos e depois as cotas.
+- O greide FINAL de cada rodovia é montado de uma vez, com as exigências, e guardado ("get, calcular fora, putIfAbsent"). O dono se
+  liga ao nascer: o construtor do mundo do `PerfilDoTrilho` chama o `Greide.ligarCotas`, que recusa ligar depois de alguém ter lido
+  um greide final, e recusa um segundo dono. Ninguém vê a rodovia sem as exigências.
+- A ordem: o greide base e a malha (Ferrovias, nível 1) → o perfil de cada trilho, pela prioridade (lendo os de mais) → as
+  exigências → o greide final → a Estrada, as placas, os postes, a cancela, os carros e as plantas. As reservas da passagem
+  continuam só geometria (plano §3.11), mas a altura da rodovia agora depende do perfil dos trilhos que a cruzam (o custo, abaixo).
+
+### O que fica igual
+O pátio plano em H, as paradas e a plataforma do ramal planas, as pontes e os túneis (as obras pelo greide novo), o POR_CIMA e o
+POR_BAIXO (as regras de sempre; desde a revisão de 08/10/2026, medidos na vista e fixos no greide final: o vão é contra a rodovia
+que a Estrada constrói), a cancela e o trilho embutido (leem o greide final: ficam na cota) e a função dos trens
+(`ObrasDoTrilho.topoDoLastro`, a mesma: no trecho plano, o topo do trilho de lastro é o do embutido).
+
+### Medido (na conta, 07/10/2026)
+- **As lombadas** (ViaContinuaTest; a malha do FerroviaNoMundoTest e os 3 mundos do PerfilDoTrilhoTest da via contínua, 79 linhas e
+  ramais): antes, 105 curtas (todas presas entre passagens), 511 viradas; agora, 0 curtas, 337 viradas. Nos 6 mundos (a malha e os 5
+  do PerfilDoTrilhoTest, 121 trilhos): antes 176, agora 0 (807 e 529 viradas). Desde a revisão de 08/10/2026 (o corredor do fio
+  com a altura do trecho plano, que vale também para a passagem de antes da medida): antes 107 e 178, agora 0 e 0 (333 e 521
+  viradas).
+- **No chão áspero** (ViaContinuaTest, `noChaoAsperoTambem`; 8 mundos de 49 × 49 km, os sais 1011 a 1088, o chão suave mais um
+  ondulado de ±7 e ±5 em 47 a 71 blocos, 167 trilhos; a revisão de 08/10/2026): a cota do trilho deixava 1 lombada curta, de 1 px
+  em 53 blocos, logo depois do trecho plano de uma passagem de nível (a linha 7300316993223260022, s = 9197 a 9250): o natural
+  subia até 62,9 depois do trecho plano (60,819), a borda de baixo do corredor do fio (o greide de cima menos 2) passava 0,08 bloco
+  acima dele, e o fio subia até ela e voltava. Não era limite de verdade, era o corredor: perto de um trecho plano (a até
+  2·FOLGA_DO_GREIDE/subida, 160 blocos na linha) o corredor agora contém a altura dele. Agora 0 curtas (921 viradas para 883).
+  Nenhuma lombada curta sobra nos 14 mundos medidos.
+- **Os tipos** (PerfilDoTrilhoTest, os 5 mundos de 49 × 49 km, 654 km, 135 cruzamentos): antes, NIVEL 130, POR_CIMA 4, POR_BAIXO 0
+  e CORTADA 1; agora, NIVEL 135. Mudaram de tipo 5, todos para NIVEL (POR_CIMA → NIVEL 4, CORTADA → NIVEL 1): a rodovia alcança o
+  trilho onde antes o trilho não alcançava a rodovia. A revisão de 08/10/2026 não mudou nenhum.
+- **Na passagem** (ViaContinuaTest, os 6 mundos, 146 passagens de nível): todas com a rodovia na cota e o trilho plano nela; a
+  rampa de antes, no máximo 5,7e-15 blocos; em volta (a rampa e mais 16 blocos), 0 degraus de mais de meio bloco no topo do
+  asfalto, a maior subida da rodovia 0,25 por bloco (a do cone; o limite é 0,333), o ajuste da rodovia em média 1,67 e no máximo
+  2,91 blocos. ⚠ Nesses mundos não há POR_CIMA nem POR_BAIXO: o teste confere 0 vãos contra a rodovia final (o cenário de dois
+  trilhos perto, abaixo, é o que confere).
+- **Dois trilhos na mesma rodovia** (PerfilDoTrilhoTest, `doisTrilhosNaMesmaRodoviaPerto`, 10 cenários montados: o POR_CIMA a 20,
+  30 e 40 blocos de uma cota que sobe a rodovia 2,25 blocos; o POR_BAIXO com a vala do outro trilho a 12, 14, 16 e 18 blocos; as
+  paralelas a 9, 12 e 16 blocos, o natural de uma 4 acima do da outra; a revisão de 08/10/2026): 8 vãos conferidos contra a
+  rodovia final, de 1/4 em 1/4 de bloco (4 por cima, 4 por baixo), 0 apertados (o viaduto do POR_CIMA sobe 2 blocos onde a rampa
+  da cota passa debaixo dele); 32 colunas da ponte em cima do trilho, nenhuma virou aterro; 12 de NÍVEL, todos com a rodovia na
+  cota e sem a rampa de antes (as paralelas ficam nas cotas 63 e 63, 63 e 63, 63 e 64). A vala a 12 blocos vira POR_CIMA (nenhuma
+  cota cabe sem encostar no fixo nem virar ponte). Antes (o commit dbc2abc, a medida da revisão): o vão de 6 caía para 4 (5,5 a
+  40 blocos); com a vala a 12 blocos, 7 colunas da ponte viravam aterro, 3 delas na faixa do trilho de baixo; e as paralelas
+  ficavam com a rampa de antes.
+- **A varredura da revisão** (16 mundos de 49 × 49 km, 8 suaves e 8 ásperos; a medida não fica no repositório): 383 de NÍVEL, 9
+  POR_CIMA, 4 CORTADA; 0 vãos apertados contra a rodovia final, 0 pontes viradas aterro, 0 passagens sem a rodovia na cota, 0 com
+  a rampa de antes.
+- **A pista** (PlanoDaFerroviaTest, a rodovia num aterro de 2 blocos): do lastro para o embutido, 0,10 px; dentro da pista, 0 px
+  (antes, 8 px: a laje contra o acostamento).
+- **A ordem:** o greide final é o mesmo pedido antes ou depois do trilho e em 8 threads (PerfilDoTrilhoTest), e nos 300 chunks
+  embaralhados em instâncias novas do FerroviaNoMundoTest (as alturas das colunas das rodovias também).
+- **O custo** (FerroviaNoMundoTest, `aPrimeiraPerguntaAUmaRodoviaComPassagem`, 6 rodovias com passagem de nível, cada uma num
+  mundo novo): a primeira pergunta à altura delas mede o chão cru 176 vezes para o greide base (~0,4 s no jogo, a ~2 ms cada) e
+  mais 809 para as cotas (~1,6 s: o perfil dos trilhos que a cruzam, com o greide base das rodovias que eles cruzam), uma vez por
+  rodovia e por mundo. Antes da cota, esse perfil só era pedido perto do trilho. A primeira visita à garganta do pátio: 611
+  medidas (antes, 605). A vista (a revisão de 08/10/2026) só pede outro perfil quando dois trilhos cortam a mesma rodovia perto: a
+  primeira pergunta ao perfil de cada trilho, num mundo novo, mede o chão 811 vezes em média (a maior, 1.395; os 112 trilhos dos 5
+  mundos do PerfilDoTrilhoTest) e 782 na malha do FerroviaNoMundoTest, com e sem a vista; os 809 das cotas também não mudaram.
+- **A prova de que os testes pegam:** com as cotas desligadas (a rodovia sem a cota, o trilho na cota), 6 testes reprovam: os 146
+  de NÍVEL sem a rodovia na cota e com a rampa de antes (até 3 blocos), 17 lombadas curtas de volta nos 4 mundos, o degrau de 8 px
+  na pista, e a rodovia fora da cota nos três do PerfilDoTrilhoTest. Da revisão de 08/10/2026: sem a vista (`PerfilDoTrilho.vista`
+  falso, o jeito do dbc2abc), o `doisTrilhosNaMesmaRodoviaPerto` mede 3 vãos apertados e 7 de NÍVEL sem a rodovia na cota (o
+  próprio teste confere que separa); sem o fixo (provado uma vez, à mão), ele reprova com 4 vãos apertados e 4 colunas da ponte
+  viradas aterro, e o `oFixoSeguraARodovia` (GreideTest) também; sem o corredor com a altura do trecho plano, o
+  `noChaoAsperoTambem` reprova com 1 lombada curta.
+- No jogo: ainda não. As fotos são do integrador: `/dd ferrovia ir nivel` (a passagem de nível, de lado: a rodovia sobe ou desce
+  até o trilho, plana e sem laje na pista) e `/dd ferrovia perfil` (os tipos das passagens no chão de verdade)
+  ([[05-ferramentas-de-teste]]).
 
 ## A construção no chunk (rodada 2)
 
@@ -853,7 +1015,8 @@ exceções são as da passagem daquela rodovia, na zona dela (em estações do t
   do bioma, sem laje) viram o asfalto do bioma; debaixo da areia que cobre a pista, nada (o trilho fica enterrado). Fora
   da faixa, no talude da rodovia, a **rampa**:
   T = o perfil mais a diferença até o topo do acostamento, sumindo (Greide.suave) nos 8 blocos do talude. O perfil já
-  prende o trilho no topo do asfalto no cruzamento.
+  prende o trilho no topo do asfalto no cruzamento. ⚑ Desde a cota do trilho (07/10/2026), a rodovia fica plana na cota (sem
+  laje) e o trilho chega plano em cota − EMBUTIDO: a diferença é zero, e a rampa fica para a cota que a rodovia recusar.
 - **POR_CIMA:** o tabuleiro do viaduto passa por cima, sem pilar nem encontro a menos de borda + 1 da rodovia
   (SEM_PILAR), sem limpar embaixo.
 - **POR_BAIXO** (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro (|lado| ≤ 2,5),
@@ -1379,7 +1542,8 @@ sairiam; sem obstáculo nenhum, todas).
 ### O perfil num chão de mentira (PerfilDoTrilhoTest, 07/10/2026)
 - Num chão suave (ondas de ±12, ±8, ±4 e ±2; `osTiposNaMalhaDeTeste`), com o pátio único: 654 km de trilho, 0,21
   cruzamento por km, NIVEL 96%, POR_CIMA 3%, CORTADA 1%, sem POR_BAIXO; leito 99,7%, viaduto 0,3% (na rodada 1, 614 km
-  e 0,17 por km: 99 NIVEL, 3 POR_CIMA e 5 CORTADA em 107).
+  e 0,17 por km: 99 NIVEL, 3 POR_CIMA e 5 CORTADA em 107). Desde a cota do trilho (07/10/2026): os 135 de NÍVEL (os 4 POR_CIMA
+  e a CORTADA viraram NÍVEL); leito 99,7%, viaduto 0,3%.
 - **Na chave** (`aLinhaFicaEmHNaChave`, o mesmo chão): das 84 pontas de linha da área (30 por chave de lado), nenhuma
   sai de H enquanto os dormentes dela tocam os do trilho do pátio (a menos de 2,5 do eixo dele). Antes da revisão de
   07/10/2026, com a linha presa em H só no ponto da ponta, 35 ficavam fora de H, até 4 px.
@@ -1463,7 +1627,8 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   tabuleiro (50), também em viaduto sobre a ravina das duas (o fosso de 120 × 24 no fundo 44: 50 colunas, sem buraco,
   sem pilar; antes da revisão de 07/10/2026 essas 50 não saíam); na CORTADA, nada (e o dono a até 4 da zona só com o
   lastro). A sinalização só sai no NÍVEL. O maior
-  degrau entre donos vizinhos ao longo da rampa é de 8 px: é a laje da própria pista contra o acostamento de bloco inteiro.
+  degrau entre donos vizinhos ao longo da rampa é de 8 px: é a laje da própria pista contra o acostamento de bloco inteiro
+  (desde a cota do trilho, 0 px: a pista fica sem laje na cota).
 - **O estrago** (400 linhas de 6 km): 25,5% das células de 120 com pedaço arrancado (59,7% com os dormentes, 29,7% com
   trilhos soltos), 24,8% das células de 64 cobertas (antes do bioma), 59,8% das linhas de madeira; nada nas pontas nem
   nas zonas de NÍVEL (60 passagens).
@@ -1552,6 +1717,37 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **Os truques inclinam** (o Mecanismo ganhou a inclinação): o truque rígido, apoiado nos dois eixos, deixava uma roda até 1,3 px
   dentro do trilho na ponta da estação do metrô (a rampa de 1 em 8 muda de uma vez ali, presa pela estação plana).
 
+**Da cota do trilho (o mesmo ajuste, 07/10/2026; tudo proposta do agente):**
+- **Quem manda é o trilho:** a cancela.md e a rodada 2 prendiam o trilho no asfalto da rodovia, que não mudava ("o perfil nunca
+  escreve no greide da rodovia"). Agora o perfil do trilho escreve, num lugar só, a cota de cada passagem de nível, e o greide final
+  da rodovia a lê. Os números (o ajuste de 3 blocos, o cone de 1 em 4, o alcance de 48, o trecho plano) são propostas.
+- **O trecho plano no trilho:** a pista é plana de lado a lado (sem superelevação), e na passagem a 90° o trilho só fica sem degrau
+  na pista se for plano ali. O plano custa duas dobras secas de até 1 em 40 nas pontas dele (a curva vertical não entra no pino),
+  nenhuma virada.
+- **A cota inteira, sem laje:** o trilho embutido fica no bloco do asfalto; com a cota de meio bloco, metade da pista ficaria na laje
+  e a outra no bloco inteiro do acostamento (o degrau de 8 px de antes).
+- **A regra do NÍVEL trocou a rampa ≤ 1 bloco** (o trilho seguindo o asfalto na pista) pela rodovia que alcança a cota: a rodovia
+  achata a pista na passagem. Os mesmos −10 ≤ Δ ≤ 8 do trilho, agora contra a faixa de cotas. 5 dos 135 cruzamentos de teste mudaram
+  de tipo, todos para NÍVEL.
+- **⚠ O custo (a trava de coerência: o plano §3.11):** as reservas da passagem continuam só geometria, mas a altura de uma rodovia
+  com passagem de nível agora pede o perfil dos trilhos que a cruzam (o chão deles e o greide base das rodovias que eles cruzam). A
+  Frota, os postes e as placas pedem a altura da rodovia: o plano §3.11 dizia "sem chamar o perfil do trilho pela Frota nem pelos
+  postes". É o que o pedido exige (a rodovia não sabe a altura da passagem sem o trilho); o custo medido está acima. Para o dono e
+  o integrador julgarem no jogo.
+
+**Da revisão da cota do trilho (08/10/2026; tudo proposta do agente):**
+- **A rodovia fica fixa debaixo do viaduto e em cima do trilho que passa por baixo** (o trecho fixo), e não o contrário: o vão
+  medido tem de ser o construído. A outra saída da revisão (dimensionar o vão pelo pior caso de uma rampa perto) subiria todo
+  viaduto perto de uma passagem e não salvaria a ponte em cima do POR_BAIXO.
+- **Entre dois trilhos, manda o de mais prioridade** (a mesma ordem da CORTADA entre trilhos): o de menos lê o perfil do de mais
+  (a vista), nunca o contrário, e por isso não há ciclo. Ler o de menos daria a recursão.
+- **A conta do cone ficou de perto:** duas cotas só se comparam se as regiões delas se encostam. Assim a vista, que só tem os
+  trilhos perto, dá a mesma rodovia que o greide final.
+- **O POR_CIMA e o POR_BAIXO medem o greide exato debaixo da seção** (nas pontas e onde a linha dobra), e não de 2 em 2 blocos: a
+  rampa da cota dobra de bloco em bloco.
+- **O corredor do fio contém a altura do trecho plano a até 2·FOLGA_DO_GREIDE/subida dele:** perto da passagem o trilho pode cortar
+  ou aterrar até ~4 blocos (em vez de 2) para seguir reto, em vez de subir uma fração de bloco e voltar.
+
 **Da rodada 2 (a construção no chunk, 07/10/2026):**
 - **Os canais do estrago e das obras** são 1020 a 1052 (com os sais próprios das obras e do estrago) e 1060 a 1064 (os
   ruídos de coluna), e não os 921 a 945 do estudo (trilho.md 10): a faixa da ferrovia é 1000-1099 (plano §3.1).
@@ -1562,7 +1758,8 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **As reservas da cancela** valem para todo cruzamento de θ ≥ 25°, de NÍVEL ou não (só geometria, plano §3.11): o
   POR_CIMA perde à toa um poste ou um carro perto dele.
 - **A rampa do NÍVEL** é a diferença até o topo do ACOSTAMENTO (o bloco inteiro: a Estrada não põe laje nele), somada ao
-  perfil e sumindo nos 8 blocos do talude da rodovia; dentro da faixa, o dono embutido segue o bloco de cada coluna.
+  perfil e sumindo nos 8 blocos do talude da rodovia; dentro da faixa, o dono embutido segue o bloco de cada coluna (desde a
+  cota do trilho, 07/10/2026, a diferença é zero: a rodovia fica plana na cota).
 - **Na areia que cobre a pista**, o dono da passagem não é posto (o trilho enterrado); no buraco, na borda esfarelada e
   no acostamento (no deserto, o chão dele é a mesma areia: o plano diz qual coluna é acostamento), o piso é o asfalto do
   bioma.
@@ -1698,9 +1895,32 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **O vagão com uma roda dentro do trilho:** o truque sem a inclinação (o `Mecanismo` sem a tag `inclina0` e `inclina1`, ou o
   CarroRenderer sem o xRot); o ComposicoesTest e o VagoesDoMetroTest medem as rodas com a inclinação do truque.
 
+- **A lombada curta voltou perto de uma passagem de nível** (a cota do trilho): o trecho plano não ficou na cota (a segunda passada
+  não coube), a rodovia recusou a cota (a vista não viu o que o greide final viu: um trilho que corta a mesma rodovia duas vezes
+  perto, ou uma exigência fora do fecho) e a rampa de antes voltou, ou o corredor do fio perdeu a altura do trecho plano. O
+  `aRodoviaVaiAteOTrilhoNaPassagem` (ViaContinuaTest) conta as duas primeiras; o `oGreideLinearNaoTemLombadaCurta` e o
+  `noChaoAsperoTambem`, as lombadas.
+- **O viaduto baixo demais, ou a ponte da rodovia virando aterro em cima do trilho, perto de uma passagem de nível:** a cota de
+  outro trilho entrou no trecho fixo (o `Greide.Montagem` sem o fixo, ou a ordem das exigências trocada) ou o POR_CIMA mediu a
+  rodovia sem a vista. O `doisTrilhosNaMesmaRodoviaPerto` (PerfilDoTrilhoTest) e o `oFixoSeguraARodovia` (GreideTest) pegam.
+- **"o greide final de uma rodovia já saiu sem as cotas"** (o `IllegalStateException` do `Greide.ligarCotas`): alguém leu a altura de
+  uma rodovia antes de o perfil do trilho nascer (um greide novo usado antes do `new PerfilDoTrilho(greide, povoados, ferrovias)`).
+  É a trava da crítica 3.2: ligar depois daria uma rodovia diferente conforme a ordem dos chunks. Num teste, ler o `alturaBase`.
+- **Um degrau ou um calombo na rodovia perto da passagem:** a rampa da cota (o cone de `RAMPA_DA_PASSAGEM`) ou o `ALCANCE_DA_RAMPA`
+  mudaram fora da `Greide.Montagem` (a mesma conta para o trilho perguntar e para a rodovia fazer); o `aCotaDaPassagemDeNivel`
+  (GreideTest) e o `aRodoviaVaiAteOTrilhoNaPassagem` conferem a subida e o degrau.
+- **A cancela flutuando ou enterrada na passagem:** a sinalização leu o greide base (o `alturaBase` é só do perfil do trilho);
+  tudo o que fica na rodovia lê o `altura`.
+- **Uma recursão ou uma trava na primeira visita:** o perfil do trilho leu o greide final de alguma rodovia (o `altura` em vez do
+  `alturaBase`), ou a vista pediu o perfil de um trilho de MENOS prioridade: o final pede as exigências, que pedem o perfil, e o
+  perfil só pode pedir o de mais prioridade. O `oitoThreadsSemRecursaoEOMesmoValor` pede os dois ao mesmo tempo.
+
 ## O que conferir antes de mexer
 
-- A rede e o pátio leem o chão só para H; a rota nunca lê o perfil, e o perfil nunca escreve no greide da rodovia.
+- A rede e o pátio leem o chão só para H; a rota nunca lê o perfil. O perfil lê só o greide BASE da rodovia
+  (`Greide.alturaBase`, `Greide.montagem`) e o perfil dos trilhos de mais prioridade (a vista, desde 08/10/2026), e escreve nela
+  num lugar só: as exigências (`PerfilDoTrilho.exigencias`: a cota das passagens de nível desde 07/10/2026, e os fixos do POR_CIMA
+  e do POR_BAIXO desde 08/10/2026). Quem constrói ou põe algo na rodovia lê o greide final (`Greide.altura`).
 - A ordem do enum `Papel` é a prioridade na coluna; a `Via.FERROVIA` é sempre a última do enum.
 - Todo sorteio novo da ferrovia entra na tabela `CANAIS` (canais 1000 a 1099; a passagem e a cancela ficam com 1100 a
   1149, os pátios e as estações do M4A1b com 1150 a 1199).
@@ -1732,7 +1952,17 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **O trilho nunca mexe na faixa de uma rodovia** fora da zona da passagem dela: o `aPassagemSoMexeNaPistaDentroDaZona`
   confere os sete cenários (nível a 90°, 45° e 30°, por cima, por baixo, por baixo em viaduto, cortada).
 - **As reservas e os postes só por geometria** (PassagensDaRodovia): nunca pedir o perfil do trilho da Frota, dos postes
-  ou da Sinalizacao (o custo da rodovia inteira, critica 3.8).
+  ou da Sinalizacao (o custo da rodovia inteira, critica 3.8). ⚠ Desde a cota do trilho, a altura da rodovia com passagem de
+  nível já traz o perfil dos trilhos que a cruzam (pelas exigências, uma vez por rodovia): o custo está em "A cota do trilho".
+- **A cota da passagem de nível** é contrato entre o trilho e a rodovia: o `PerfilDoTrilho.planoNoTrilho` e o `planoNaRodovia`
+  andam juntos (o trecho plano da rodovia cobre o do trilho), e o `greideNaCota` fica no bloco inteiro, sem laje. Os números do
+  `Greide` (`AJUSTE_NA_PASSAGEM`, `RAMPA_DA_PASSAGEM`, `ALCANCE_DA_RAMPA`, `ENCOSTA`) valem para o trilho perguntar e para a rodovia
+  fazer (a mesma `Greide.Montagem`): mudar um é rodar o ViaContinuaTest e o PerfilDoTrilhoTest de novo (os tipos mudam). O
+  `PerfilDoTrilho.alcanceNaRodovia` (o fecho da vista) anda com eles e com o `larguraNaRodovia` (o fixo).
+- **Um greide, um dono das exigências:** só o construtor do mundo do PerfilDoTrilho liga; um teste com um perfil de mentira liga à
+  mão (`greide.ligarCotas(perfil::exigencias)`) e usa um greide novo para cada perfil.
+- **A ordem das exigências** (trilho a trilho pela prioridade, os fixos e depois as cotas) é a mesma no greide final
+  (`exigencias`) e na vista (`vista`, pelo `exigenciasDe`): trocar uma sem a outra faz a vista mentir.
 - **Um canal novo da construção:** na tabela `ObrasDoTrilho.CANAIS` (1020 a 1059) ou um ruído de coluna (1060 a 1069); o
   ObrasDoTrilhoTest reprova o par repetido.
 - **⚑ A altura do trilho** (a via contínua) é a `ObrasDoTrilho.alturaDaVia` e as bordas `topoNaBorda`: o dono, as vizinhas, a
