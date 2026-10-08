@@ -300,7 +300,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     de concreto; a passagem de nível; os para-choques; os trilhos soltos; a treliça; os trechos (as
     retas, as diagonais, a virada, a agulha) e, desde a via contínua (07/10/2026), as quatro rampas a partir de
     x + 160, z + 70 (a reta subindo 1 px por bloco, a do metrô 2 px por bloco, a diagonal e a virada de R = 48
-    subindo 1 px por passo: o trilho de cada dono começa onde o de trás acaba). ⚠ Escreve no mundo de teste (limpa o
+    subindo 1 px por passo: o trilho de cada dono começa onde o de trás acaba). Desde o lastro contínuo (08/10/2026), o
+    só o lastro: as 76 formas só com o lastro nos níveis 2, 8 e 16 px (três painéis a partir de z + 128) e as mesmas
+    quatro rampas com o meio arrancado, a partir de x + 160, z + 108 (a reta e a do metrô em z + 108 e z + 114, a diagonal
+    em x + 206, z + 104, a virada em z + 122: inteira, só os dormentes, só o lastro e inteira de novo; na virada, as curvas
+    só com o lastro), para a foto do lastro sem degrau ao lado da via inteira. ⚠ Escreve no mundo de teste (limpa o
     ar acima).
 - Os comandos da ferrovia construída (desde a rodada 2 do M4A1a, em IrNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT`: como o `/dd ir_carro`, voa até o INDICE-ésimo lugar mais perto do
@@ -310,9 +314,14 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     para_choque, reta (o meio de uma perna em x ou z), diagonal, curva (o meio de uma corda) e arrancado; desde a via
     contínua (07/10/2026), também rampa (o meio de um trecho de leito subindo a 80% ou mais da subida máxima por 64
     blocos, um a cada 200), rampa_curva (o mesmo numa corda), divisa (a borda de um passo, numa rampa, em que o dono
-    muda de bloco: o trilho de cima emendando no de baixo) e crista (a virada do greide linear, com a curva vertical).
-    VISTA: ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz o trilho, a estação e a
-    altura;
+    muda de bloco: o trilho de cima emendando no de baixo) e crista (a virada do greide linear, com a curva vertical);
+    desde o lastro contínuo (08/10/2026), so_lastro (o meio de um pedaço arrancado só com o lastro numa reta ou
+    diagonal, com o lastro subindo 2 px ou mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e
+    so_lastro_curva (o mesmo numa corda: a curva arrancada fica sempre só com o lastro); da revisão dele (08/10/2026),
+    cortada_beira (na passagem cortada, de cada lado, o primeiro dono da beira da rodovia: a laje do só o lastro acaba e
+    ficam as camadas, para a laje não passar por cima do talude da rodovia); o arrancado continua dando qualquer pedaço
+    arrancado. VISTA: ao_longo (de trás, ao longo da via), contra, lado, outro_lado, diagonal e cima. Diz
+    o trilho, a estação e a altura;
   - `/dd ferrovia contar RAIO NOME`: a ferrovia a até RAIO blocos (até 4.096), pela conta (sem gerar terreno), em
     `saida/NOME/ferrovia_contagem.json`: os km por papel e por obra (com as pontes de concreto, as sobre a rodovia e as
     treliças), as passagens por tipo, os vãos caídos, os túneis (as bocas entulhadas e os desabamentos), os pedaços
@@ -328,7 +337,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     baldeacao (a ilha da funda, onde a escada da rasa chega), tunel (a vala da rasa), tubo (o da funda), acesso (a boca
     na avenida), praca (a escada da estação da praça: desde a rotatória, 07/10/2026, a que sobe no canto da praça),
     escada (de dentro, no patamar de baixo), desabamento (o cortado), monte,
-    afundamento, arrancado, ponta_caida e fim (o para-choque do rabicho). VISTA: ao_longo (de trás, ao longo da linha),
+    afundamento, arrancado, so_lastro (o arrancado só com o lastro numa rampa, subindo 2 px ou mais: o lastro contínuo,
+    08/10/2026), ponta_caida e fim (o para-choque do rabicho). VISTA: ao_longo (de trás, ao longo da linha),
     contra, lado, outro_lado, diagonal e cima. Debaixo da terra, DIST pequeno (a estação tem 14 de largura por dentro) e
     o modo espectador (a câmera atravessa a terra até o vão). Diz a linha, a classe, a cor e a fileira. Desde os trens
     parados do metrô (07/10/2026, VagoesDoMetro no mod Carros; [[11-o-metro]], "Os trens parados"), mais os TIPOs vagao (o

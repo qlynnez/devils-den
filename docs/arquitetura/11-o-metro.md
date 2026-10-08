@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
-atualizado: 07/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões)
+atualizado: 08/10/2026
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -194,7 +194,7 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 | CORTADO | (rasa 35%, funda 55%) o entulho enche o vão até o teto, em cone nas pontas; o teto vira entulho e concreto rachado (a terra de cima continua apoiada); o vergalhão pendurado nas fileiras de fora |
 | MONTE | (rasa 35%, funda 45%) o monte até Y + 3 (dá para passar), o teto rachado |
 | AFUNDAMENTO | (só na rasa, 30%, no meio da quadra: 13 ou mais de toda rua que cruza) o funil do teto do túnel até o topo da pista, raio 1 embaixo e 2 em cima (mais largo em cima: a areia do aterro fica apoiada), a 3,5 do eixo, dentro das faixas de rolamento; o entulho em cone no túnel e no funil, até 3 ou 4 abaixo do asfalto. Nunca encostando no círculo da rotatória (`Rotatoria.encostaNaRoda`): vira MONTE (⛑ 07/10/2026, a revisão: na linha do centro sem a estação da praça, nenhuma caixa afasta o desabamento, e o meio da quadra do centro, a q/2, punha o buraco na boca dela) |
-| o trilho arrancado | a cada 64 blocos, 12% de um pedaço de 6 a 20: sobram os dormentes (60%) ou só o lastro |
+| o trilho arrancado | a cada 64 blocos, 12% de um pedaço de 6 a 20: sobram os dormentes (60%) ou só o lastro (desde o lastro contínuo, 08/10/2026, com o dono só com a laje: abaixo) |
 | os cabos | levados onde o ruído é baixo (mais na cidade mais destruída) |
 | as luminárias | faltam, pendem por uma ponta ou caíram no chão (só no piso inteiro), pelo dado de cada uma e o estado da cidade |
 | o azulejo e o teto | rachados pelo dado de cada bloco |
@@ -202,6 +202,16 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
 
 - **O carro e o buraco:** a Sinalizacao da metrópole põe o afundamento nas reservas da avenida (`metro().afundamentos()`):
   a Frota desvia dele como desvia do mobiliário. Nada muda no mod Carros.
+- **O arrancado só com o lastro guarda o dono** (o lastro contínuo, 08/10/2026; [[10-a-ferrovia]], "O lastro contínuo"): antes,
+  o PlanoDoMetro punha na coluna do dono as camadas das vizinhas (1 ou 2 px abaixo da borda mais baixa, de 2 em 2 px), e a rampa
+  do metrô sobe 2 px por fileira: um degrau a cada fileira do pedaço, com a divisa escura, ao lado da via lisa. Agora o dono fica
+  (o TRILHO de estado so_lastro: só a laje da via contínua), no mesmo plano das fileiras vizinhas. A variante do TRILHO no plano
+  ganhou um bit: a ALTURA | o estado << 7 (0 inteiro, 1 só os dormentes, 2 só o lastro: o ordinal do Trilho.Estado, 2 bits) |
+  madeira << 9 | rumo z << 10 (antes, o estado em 1 bit, a madeira << 8 e o rumo << 9). ⚑ A conta mora em `PlanoDoMetro.trilho`
+  e nos leitores dela (`alturaDoTrilho`, `estadoDoTrilho`, `madeiraDoTrilho`, `rumoZDoTrilho`, e `acimaDoLastro`: o trilho, o
+  dormente ou nada acima do lastro); o ObrasDoMetro, o `solido` do VagoesDoMetro e os testes leem por ali. O descarrilado da
+  funda continua com o truque da frente no pedaço arrancado (4 px abaixo do topo do trilho: agora 1 px dentro da laje; antes,
+  até 3 px acima das camadas, na rampa).
 - **Nada solto** ([[../aprendizados/o-que-ficou-solto-desaba]]): o entulho fica no piso ou apoiado; o desabamento nunca
   abre o teto debaixo da terra, menos o afundamento (o funil). Não há água nem lava debaixo da terra ([[agua-nao-gerada]]).
 
@@ -388,7 +398,7 @@ a amostra do volume (de 2 em 2 px) são feitos de novo no teste, em px; a trava 
 | as cenas | na estação 41, no túnel 27, descarrilados 4 (3 com o truque da frente no trilho arrancado; 5 vagões fora do trilho), contra o entulho 11 (3 vagões tombados de lado); o engate da frente do trem do desabamento: a caixa a 0,38 a 1,04 bloco da fileira de fora |
 | os vagões | 323: 114 amassados; a ferrugem pouca 105, média 131, muita 87; o vidro inteiro 33, trincado 143, sem 147; as 1.938 portas: fechadas 1.220, meio abertas 206, caídas 125, abertas 387 |
 | no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000. Desde a via contínua (07/10/2026): 632 pivôs a até 0,40 px do trilho (o truque apoiado nos eixos), as rodas a até 0,04 px (o truque inclinado) |
-| a via contínua (07/10/2026) | 3 cidades do PlanoDoMetroTest: 11.414 emendas de fileira a fileira, o bloco dono de uma acabando na altura em que o da seguinte começa (290 na divisa dos blocos), 3.938 donos na rampa (remedido na revisão de 07/10/2026; o texto dizia 3.934), 32 pontas planas (o para-choque); toda estação plana nas bordas de dentro; a lombada mais curta do greide, 157 fileiras. A revisão (07/10/2026): a coluna de dentro do tubo da funda em 3.162 fileiras (1.750 na rampa), todas na altura das vizinhas, abaixo da laje |
+| a via contínua (07/10/2026) | 3 cidades do PlanoDoMetroTest: 11.414 emendas de fileira a fileira, o bloco dono de uma acabando na altura em que o da seguinte começa (290 na divisa dos blocos), 3.938 donos na rampa (remedido na revisão de 07/10/2026; o texto dizia 3.934), 32 pontas planas (o para-choque); toda estação plana nas bordas de dentro; a lombada mais curta do greide, 157 fileiras. A revisão (07/10/2026): a coluna de dentro do tubo da funda em 3.162 fileiras (1.750 na rampa), todas na altura das vizinhas, abaixo da laje. O lastro contínuo (08/10/2026): as emendas passam pelo arrancado só com o lastro (antes, 130 fileiras da via sem dono, que cortavam a conta); agora 11.554 emendas (296 na divisa dos blocos, 140 tocando o arrancado só com o lastro, 56 donos dele na rampa), 3.994 donos na rampa, 0 fileiras sem dono, 0 degraus |
 | o vão | 26.046.720 pontos do volume dos 323 vagões (a caixa com a pele em cima) no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra na via, até o topo da pilha dela, até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 7,19 px fora dele (5,62 antes da revisão, medido só até o topo do próprio bloco; o limite é 10); a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
 | a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam. Desde a via contínua o dono nunca fica no nível 0 ou 1 (2 a 17 px), e nenhum passaria mais (0 de 316): a pilha fica por garantia |
 | o desenho | 1.658 elementos do modelo, de todas as formas e acessórios (o CarrosTest): até 23,00 px de lado, 104,00 na ponta e 60,30 de alto (o vinco do teto leve; a caixa: 23, 104 e 60) |
@@ -473,6 +483,10 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
   só; o `osPivosFicamNoTopoDoTrilho` pega.
 - **Um vagão no entulho, na ponta caída ou com o truque no trilho arrancado:** as fileiras proibidas (`fileirasLivres`); o
   `nuncaNoDesabamentoNemNaPontaCaidaNemComOTruqueNoArrancado` pega.
+- **O lastro em degraus no arrancado só com o lastro** (o lastro contínuo, 08/10/2026): a via voltou a pôr as camadas na coluna
+  do dono; o `aViaDoMetroNaoTemDegrau` reprova as fileiras sem dono (eram 130 nas 3 cidades de teste). **O trilho de um rumo ou
+  estado trocado** (o trilho em x numa linha norte-sul, os dormentes no lugar do lastro): alguém desmontou a variante do TRILHO à
+  mão, com os bits de antes; a conta é a do `PlanoDoMetro.trilho`.
 - **Os vagões mudam com a ordem dos chunks:** algo da conta deixou de ser só da planta do metrô (a semente); o
   `aOrdemDosChunksNaoMudaNada` pega.
 
@@ -490,6 +504,8 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
   agente); a ordem dos sorteios (os trens de cada linha, depois a ficha de cada vagão) muda tudo o que vem depois: medir de
   novo e trocar a tabela de "Os trens parados" no Medido. Um material novo no PlanoDoMetro precisa da altura dele no
   `solido` do VagoesDoMetro (o que não está lá conta como cheio) e no do teste.
+- **A variante do TRILHO** (desde o lastro contínuo, 08/10/2026, o estado em 2 bits): só pela `PlanoDoMetro.trilho` e pelos
+  leitores dela; um estado novo da via entra também no `acimaDoLastro` (a altura da pilha no `solido` do VagoesDoMetro).
 - **A textura e a UV andam juntas:** a da luminária de teto (as faixas do difusor, da chapa e das pontas) no
   `lab/gera_texturas.py` e no `lab/gera_metro.py`.
 - **Os números** (o corte do raio, as chances, as profundidades) são proposta do agente: mudar um pede rodar os testes do

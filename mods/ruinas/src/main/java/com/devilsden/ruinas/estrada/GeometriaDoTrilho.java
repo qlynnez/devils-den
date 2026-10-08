@@ -92,6 +92,8 @@ public final class GeometriaDoTrilho {
 	public static final double MEIA_LAJE = 24.5;
 	/** A laje em faixas de no máximo isto (px) de largura e de comprimento: a textura do lastro não estica (a UV vai de 0 a 16). */
 	public static final double FAIXA_DA_LAJE = 17;
+	/** A laje cobre uma coluna se entra nela mais do que isto (px; {@link #colunasDaLaje}): o toque na divisa não conta. */
+	public static final double DENTRO_DA_COLUNA = 1e-3;
 	/** O topo do lastro do dono fica de NIVEL_DO_DONO_DE a NIVEL_DO_DONO_DE + NIVEIS_DO_DONO − 1 px (2 a 17) acima do pé do bloco dele. */
 	public static final int NIVEL_DO_DONO_DE = 2;
 	public static final int NIVEIS_DO_DONO = 16;
@@ -352,6 +354,14 @@ public final class GeometriaDoTrilho {
 	}
 
 	/**
+	 * O topo (px) do contorno do dono SÓ COM O LASTRO ({@link #soOLastro}: o TRILHO de estado so_lastro, o TRILHO_NA_CURVA de
+	 * dormente nenhum): o lastro até a borda mais alta, sem os dormentes nem os trilhos por cima (no máximo 19 px).
+	 */
+	public static double topoDoContornoDoLastro(int nivel, int rampa) {
+		return nivel + Math.abs(rampa);
+	}
+
+	/**
 	 * ⚑ O vértice de uma caixa como o jogo o desenha (px no bloco): a caixa plana (o FaceBakery já girou), depois a subida
 	 * pelo plano da via (gx, gz) e, na laje da dobra, os cantos da ponta que fica no vértice levados para a meia-esquadria
 	 * (a mesma conta dos trilhos: os dois meios da laje se encontram sem fresta nem sobra). O cliente (ModelosDosTrilhos)
@@ -493,12 +503,111 @@ public final class GeometriaDoTrilho {
 	 * sobem juntos pelo plano da via (a via contínua, a classe).
 	 */
 	public static List<Caixa> doDono(int forma, int nivel, int rampa, boolean trilhos, Variante variante) {
+		return dono(forma, nivel, rampa, trilhos, true, variante);
+	}
+
+	/**
+	 * As caixas do dono SÓ COM O LASTRO (o lastro contínuo do trecho sem os trilhos, 08/10/2026: o pedaço arrancado que ficou
+	 * só com o lastro, a curva arrancada e o lastro antes da passagem cortada): só a LAJE, a mesma do dono inteiro, no mesmo
+	 * plano da via contínua (as bordas do passo em px inteiros), sem os dormentes nem os trilhos. O dono vizinho, inteiro ou
+	 * não, começa onde este acaba: antes, a coluna ficava sem dono, com o lastro em camadas de 2 em 2 px (o degrau e a
+	 * divisa escura a cada borda de camada, nas fotos aj_rampa.png e aj_divisa_ao_longo.png do mundo teste_m4m).
+	 */
+	public static List<Caixa> soOLastro(int forma, int nivel, int rampa) {
+		return dono(forma, nivel, rampa, false, false, Variante.NORMAL);
+	}
+
+	/**
+	 * As colunas que a LAJE do dono da forma cobre vista de cima: {dx, dz} a partir da coluna do dono, as que ela cobre com área
+	 * (mais de {@link #DENTRO_DA_COLUNA} px para dentro). A laje vai até MEIA_LAJE de cada lado do eixo e de uma ponta do passo à
+	 * outra (na dobra, até a meia-esquadria, pelo {@link #deformar}): passa até 1,6 bloco para os lados e entra 0,5 px nas
+	 * colunas do ombro. A mesma no dono inteiro e no só o lastro, em todo nível e rampa: uma conta por forma. O PlanoDaFerrovia
+	 * não deixa a laje do só o lastro sobre a faixa nem o talude da rodovia na passagem cortada (lajeNaRodovia).
+	 */
+	public static int[][] colunasDaLaje(int forma) {
+		return PegadaDaLaje.COLUNAS[forma];
+	}
+
+	/**
+	 * As colunas da laje de cada forma, contadas uma vez, no primeiro pedido (numa classe à parte: a conta usa as tabelas
+	 * estáticas da GeometriaDoTrilho, já prontas quando esta carrega).
+	 */
+	private static final class PegadaDaLaje {
+		static final int[][][] COLUNAS = new int[FormasDoTrilho.TODAS][][];
+
+		static {
+			for (int f = 0; f < FormasDoTrilho.TODAS; f++) {
+				COLUNAS[f] = colunas(f);
+			}
+		}
+
+		private static int[][] colunas(int forma) {
+			List<double[][]> pecas = new ArrayList<>();
+			double x0 = Double.MAX_VALUE, z0 = Double.MAX_VALUE, x1 = -Double.MAX_VALUE, z1 = -Double.MAX_VALUE;
+			for (Caixa c : soOLastro(forma, NIVEL_DO_DONO_DE, 0)) {
+				double[][] q = c.cantos();
+				for (int i = 0; i < 4; i++) {
+					double[] d = deformar(c, q[i][0], 0, q[i][1]);
+					q[i] = new double[] {d[0], d[2]};
+					x0 = Math.min(x0, d[0]);
+					z0 = Math.min(z0, d[2]);
+					x1 = Math.max(x1, d[0]);
+					z1 = Math.max(z1, d[2]);
+				}
+				pecas.add(q);
+			}
+			List<int[]> s = new ArrayList<>();
+			for (int dx = (int) Math.floor(x0 / 16); dx <= (int) Math.floor(x1 / 16); dx++) {
+				for (int dz = (int) Math.floor(z0 / 16); dz <= (int) Math.floor(z1 / 16); dz++) {
+					double[][] coluna = {{16 * dx, 16 * dz}, {16 * dx + 16, 16 * dz}, {16 * dx + 16, 16 * dz + 16}, {16 * dx, 16 * dz + 16}};
+					for (double[][] q : pecas) {
+						if (seCobrem(q, coluna)) {
+							s.add(new int[] {dx, dz});
+							break;
+						}
+					}
+				}
+			}
+			return s.toArray(new int[0][]);
+		}
+
+		/** Os dois quadriláteros convexos (x, z) se cobrem com área? Pelos eixos separadores: os lados de cada um. */
+		private static boolean seCobrem(double[][] a, double[][] b) {
+			for (double[][] p : new double[][][] {a, b}) {
+				for (int i = 0; i < 4; i++) {
+					double ex = p[(i + 1) % 4][0] - p[i][0], ez = p[(i + 1) % 4][1] - p[i][1], l = Math.hypot(ex, ez);
+					if (l < 1e-9) {
+						continue;
+					}
+					double nx = -ez / l, nz = ex / l;
+					double aMin = Double.MAX_VALUE, aMax = -Double.MAX_VALUE, bMin = Double.MAX_VALUE, bMax = -Double.MAX_VALUE;
+					for (int k = 0; k < 4; k++) {
+						double pa = a[k][0] * nx + a[k][1] * nz, pb = b[k][0] * nx + b[k][1] * nz;
+						aMin = Math.min(aMin, pa);
+						aMax = Math.max(aMax, pa);
+						bMin = Math.min(bMin, pb);
+						bMax = Math.max(bMax, pb);
+					}
+					if (aMax <= bMin + DENTRO_DA_COLUNA || bMax <= aMin + DENTRO_DA_COLUNA) {
+						return false;
+					}
+				}
+			}
+			return true;
+		}
+	}
+
+	/** O dono: a laje sempre; os dormentes e os trilhos se pedidos (os trilhos só com os dormentes debaixo). */
+	private static List<Caixa> dono(int forma, int nivel, int rampa, boolean trilhos, boolean dormentes, Variante variante) {
 		boolean curva = !FormasDoTrilho.eReta(forma);
 		double entrada = nivel + Math.max(0, -rampa), saida = nivel + Math.max(0, rampa);
 		List<Pedaco> eixo = eixo(forma);
 		Plano plano = new Plano(eixo, entrada, (saida - entrada) / comprimentoDoPasso(forma));
 		List<Caixa> s = new ArrayList<>();
 		laje(s, eixo, plano, Math.max(entrada, saida), curva ? ABAIXO_DA_LAJE_NA_CURVA : 0);
+		if (!dormentes) {
+			return s;
+		}
 		dormentes(s, eixo, plano, curva ? -ABAIXO_NA_CURVA : 0, variante);
 		if (trilhos) {
 			// o trilho em cima do plano (não desce na curva: emenda exato com o da reta)

@@ -57,7 +57,8 @@ import net.minecraft.server.level.ServerPlayer;
  * TIPO: estacao (o meio de uma estação), plataforma (a plataforma da rasa), ilha (a ilha da funda), mezanino (o da funda),
  * baldeacao (a ilha da funda, olhando a escada que desce da rasa), tunel (a vala da rasa), tubo (o tubo da funda), acesso (a
  * boca na avenida, vista da rua), praca (a escada da praça), escada (de dentro, do patamar de baixo), desabamento (o
- * cortado), monte, afundamento (o buraco na pista, de fora), arrancado (o trilho arrancado), ponta_caida (a ponta da
+ * cortado), monte, afundamento (o buraco na pista, de fora), arrancado (o trilho arrancado), so_lastro (o arrancado só com o
+ * lastro numa rampa, subindo 2 px ou mais: o lastro contínuo, 08/10/2026), ponta_caida (a ponta da
  * estação que caiu) e fim (o para-choque no rabicho). Os trens parados (VagoesDoMetro, o mod Carros): vagao (um vagão, o meio
  * dele, a referência é o piso), vagao_tombado (o tombado de lado no desabamento), trem_do_metro (o meio de um trem, qualquer
  * cena), trem_na_estacao, trem_no_tunel, trem_descarrilado e trem_no_desabamento (o meio do trem da cena).
@@ -72,7 +73,8 @@ final class IrNoMetro {
 	}
 
 	private static final List<String> TIPOS = List.of("estacao", "plataforma", "ilha", "mezanino", "baldeacao", "tunel", "tubo", "acesso", "praca",
-			"escada", "desabamento", "monte", "afundamento", "arrancado", "ponta_caida", "fim", "vagao", "vagao_tombado", "trem_do_metro", "trem_na_estacao",
+			"escada", "desabamento", "monte", "afundamento", "arrancado", "so_lastro", "ponta_caida", "fim", "vagao", "vagao_tombado", "trem_do_metro",
+			"trem_na_estacao",
 			"trem_no_tunel", "trem_descarrilado", "trem_no_desabamento");
 
 	private IrNoMetro() {
@@ -215,10 +217,13 @@ final class IrNoMetro {
 								cabeca.trem(), t.size(), cabeca.cena().name().toLowerCase(Locale.ROOT)), 0));
 					}
 				}
-				case "arrancado" -> {
+				case "arrancado", "so_lastro" -> {
 					for (Arrancado a : m.arrancados()) {
 						Linha l = m.linhas().get(a.linha());
-						if (m.estacaoEm(l.numero(), (a.s0() + a.s1()) / 2) == null) {
+						// so_lastro (o lastro contínuo, 08/10/2026): só o lastro, numa rampa (sobe 2 px ou mais: onde as camadas de antes
+						// faziam o degrau a cada fileira)
+						boolean serve = !tipo.equals("so_lastro") || a.soLastro() && Math.abs(l.bordaDepois(a.s1()) - l.bordaAntes(a.s0())) >= 2;
+						if (serve && m.estacaoEm(l.numero(), (a.s0() + a.s1()) / 2) == null) {
 							aqui.add(new Lugar(m, l, (a.s0() + a.s1()) / 2.0, 2, l.cotaEm((a.s0() + a.s1()) / 2), "arrancado" + (a.soLastro() ? " (só o lastro)"
 									: " (os dormentes)"), 0));
 						}

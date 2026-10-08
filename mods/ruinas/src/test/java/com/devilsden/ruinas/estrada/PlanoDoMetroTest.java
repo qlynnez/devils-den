@@ -588,7 +588,7 @@ class PlanoDoMetroTest {
 	 */
 	@Test
 	void aViaDoMetroNaoTemDegrau() {
-		int emendas = 0, divisas = 0, cidades = 0, rampas = 0, pontas = 0;
+		int emendas = 0, divisas = 0, cidades = 0, rampas = 0, pontas = 0, semDono = 0, noLastro = 0, lastroNaRampa = 0;
 		double menorLombada = Double.POSITIVE_INFINITY;
 		for (long semente : new long[] {31337, 4242, 77}) {
 			PlantaDaMetropole p = planta(600, semente);
@@ -602,14 +602,27 @@ class PlanoDoMetroTest {
 				int eixo = l.classe() == PlantaDoMetro.Classe.RASA ? 2 : 4;
 				for (int lado : new int[] {-eixo, eixo}) {
 					Integer saidaAntes = null;
+					boolean lastroAntes = false;
 					for (int s = l.de(); s <= l.ate(); s++) {
 						Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
 						assertNotNull(c, "sem a coluna da via em " + s);
 						int[] borda = bordasDoDono(c, l.norteSul());
+						// o lastro contínuo (08/10/2026): o pedaço arrancado só com o lastro guarda o dono (antes, as camadas, sem dono)
+						PlantaDoMetro.Arrancado ar = m.arrancadoEm(l.numero(), s);
+						boolean lastro = ar != null && ar.soLastro() && s != l.de() && s != l.ate();
 						if (borda == null) {
+							semDono++;
 							saidaAntes = null;
 							continue;
 						}
+						if (lastro) {
+							assertEquals(PlanoDoMetro.SO_LASTRO, estadoDoDono(c, l.norteSul()), "o arrancado só com o lastro sem o estado so_lastro em " + s);
+							lastroNaRampa += borda[0] != borda[1] ? 1 : 0;
+						}
+						if (saidaAntes != null && (lastro || lastroAntes)) {
+							noLastro++;
+						}
+						lastroAntes = lastro;
 						assertEquals(16 * GeometriaDoTrilho.linhaDoDono(Math.min(borda[0], borda[1])) + GeometriaDoTrilho.nivelDoDono(Math.min(borda[0], borda[1])),
 								Math.min(borda[0], borda[1]));
 						if (s == l.de() || s == l.ate()) {
@@ -647,9 +660,23 @@ class PlanoDoMetroTest {
 				}
 			}
 		}
-		System.out.printf(java.util.Locale.ROOT, "[medida] a via contínua do metrô: %d cidades, %d emendas de fileira a fileira (%d na divisa dos blocos), %d donos "
-				+ "na rampa, %d pontas planas; a lombada mais curta do greide, %.0f fileiras%n", cidades, emendas, divisas, rampas, pontas, menorLombada);
+		System.out.printf(java.util.Locale.ROOT, "[medida] a via contínua do metrô: %d cidades, %d emendas de fileira a fileira (%d na divisa dos blocos, %d "
+				+ "tocando o arrancado só com o lastro, %d donos dele na rampa), %d donos na rampa, %d pontas planas, %d fileiras da via sem dono; a lombada "
+				+ "mais curta do greide, %.0f fileiras%n", cidades, emendas, divisas, noLastro, lastroNaRampa, rampas, pontas, semDono, menorLombada);
 		assertTrue(cidades >= 2 && emendas > 1000 && rampas > 50 && pontas >= 4, cidades + " " + emendas + " " + rampas + " " + pontas);
+		// o lastro contínuo: toda fileira da via tem o dono, também o arrancado só com o lastro (antes, sem dono e com o degrau)
+		assertEquals(0, semDono, "fileiras da via sem o bloco dono");
+		assertTrue(noLastro > 20, "só " + noLastro + " emendas no arrancado só com o lastro");
+	}
+
+	/** O estado (PlanoDoMetro.TRILHO_INTEIRO, SO_DORMENTES, SO_LASTRO) do TRILHO da via de rumo 'norteSul' na coluna, ou −1. */
+	private static int estadoDoDono(Coluna c, boolean norteSul) {
+		for (Faixa f : c.faixas()) {
+			if (f.material() == Material.TRILHO && PlanoDoMetro.rumoZDoTrilho(f.v()) == norteSul) {
+				return PlanoDoMetro.estadoDoTrilho(f.v());
+			}
+		}
+		return -1;
 	}
 
 	/**
@@ -710,12 +737,12 @@ class PlanoDoMetroTest {
 	 */
 	private static int[] bordasDoDono(Coluna c, boolean norteSul) {
 		for (Faixa f : c.faixas()) {
-			boolean rumoZ = f.material() == Material.TRILHO ? (f.v() >> 9 & 1) == 1 : f.material() == Material.PARA_CHOQUE && (f.v() & 7) % 4 == 2;
+			boolean rumoZ = f.material() == Material.TRILHO ? PlanoDoMetro.rumoZDoTrilho(f.v()) : f.material() == Material.PARA_CHOQUE && (f.v() & 7) % 4 == 2;
 			if (rumoZ != norteSul) {
 				continue;
 			}
 			if (f.material() == Material.TRILHO) {
-				int a = f.v() & 127;
+				int a = PlanoDoMetro.alturaDoTrilho(f.v());
 				int nivel = GeometriaDoTrilho.nivelDaAltura(false, a), rampa = GeometriaDoTrilho.rampaDaAltura(false, a);
 				int base = 16 * f.y0() + nivel;
 				return new int[] {base + Math.max(0, -rampa), base + Math.max(0, rampa)};

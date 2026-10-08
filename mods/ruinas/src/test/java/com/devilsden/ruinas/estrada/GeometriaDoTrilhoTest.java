@@ -1,6 +1,7 @@
 package com.devilsden.ruinas.estrada;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -348,7 +349,7 @@ class GeometriaDoTrilhoTest {
 	@Test
 	void aContaDosModelos() {
 		List<Chave> todas = ModelosDoTrilho.todas();
-		long quads = 0, assados = 0, quadsDaVia = 0, chavesDaVia = 0;
+		long quads = 0, assados = 0, quadsDaVia = 0, chavesDaVia = 0, quadsDoLastro = 0, chavesDoLastro = 0;
 		int[] porTipo = new int[ModelosDoTrilho.Tipo.values().length];
 		for (Chave k : todas) {
 			int vezes = k.tipo() == ModelosDoTrilho.Tipo.TRILHO_SOLTO ? GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO : 1;
@@ -360,6 +361,10 @@ class GeometriaDoTrilhoTest {
 			if (k.tipo() == ModelosDoTrilho.Tipo.TRILHO) {
 				quadsDaVia += q;
 				chavesDaVia++;
+				if (!k.dormentes()) {
+					quadsDoLastro += q;
+					chavesDoLastro++;
+				}
 			} else {
 				quads += q;
 				assados += vezes;
@@ -367,25 +372,74 @@ class GeometriaDoTrilhoTest {
 		}
 		int retas = FormasDoTrilho.RETAS * GeometriaDoTrilho.NIVEIS_DO_DONO * 5 * (8 + 8);
 		int curvas = FormasDoTrilho.NA_CURVA * GeometriaDoTrilho.NIVEIS_DO_DONO * 3 * 2;
-		assertEquals(retas + curvas + 760 + 128 + 2, todas.size());
+		// o só o lastro (08/10/2026): uma chave por forma, nível e rampa (a laje não depende do dormente nem da variante)
+		int lastros = (FormasDoTrilho.RETAS * 5 + FormasDoTrilho.NA_CURVA * 3) * GeometriaDoTrilho.NIVEIS_DO_DONO;
+		assertEquals(retas + curvas + lastros + 760 + 128 + 2, todas.size());
+		assertEquals(lastros, chavesDoLastro);
 		assertEquals(760 + 128 + 32, assados);
 		double mb = (quads * 176.0 + assados * 400.0) / (1024 * 1024);
 		double porEstado = (quadsDaVia * 176.0 + chavesDaVia * 400.0) / chavesDaVia;
+		double porEstadoDoLastro = (quadsDoLastro * 176.0 + chavesDoLastro * 400.0) / chavesDoLastro;
 		double todasDaVia = (quadsDaVia * 176.0 + chavesDaVia * 400.0) / (1024 * 1024);
-		int estadosDaReta = 4 * GeometriaDoTrilho.alturas(false) * 2 * 2;
-		int estadosDaCurva = FormasDoTrilho.NA_CURVA * GeometriaDoTrilho.alturas(true) * 2;
+		// os estados: a reta, rumo × altura × ESTADO (inteiro, só os dormentes, só o lastro) × DORMENTE (madeira, concreto); a
+		// curva, forma × altura × DORMENTE (madeira, concreto, nenhum: o só o lastro)
+		int estadosDaReta = FormasDoTrilho.RETAS * GeometriaDoTrilho.alturas(false) * com.devilsden.ruinas.bloco.Trilho.Estado.values().length * 2;
+		int estadosDaCurva = FormasDoTrilho.NA_CURVA * GeometriaDoTrilho.alturas(true) * com.devilsden.ruinas.bloco.Trilho.Dormente.values().length;
 		System.out.printf(Locale.ROOT, "[medida] modelos assados de uma vez: %d (passagem %d, para-choque %d, trilho solto %d); %d quads; %.1f MB. "
-				+ "A via contínua: %d chaves de trilho e curva (%d retas, %d curvas), %.1f quads cada, %.1f KB por estado montado (%.0f MB se todas "
-				+ "fossem assadas de uma vez); %d estados da reta e %d da curva (antes, 128 e 1.152), ~%.0f MB de tabelas de estado%n",
-				assados, porTipo[1], porTipo[2], porTipo[3], quads, mb, chavesDaVia, retas, curvas, (double) quadsDaVia / chavesDaVia, porEstado / 1024,
-				todasDaVia, estadosDaReta, estadosDaCurva, (estadosDaReta + estadosDaCurva) * 4.0 / 1024);
+				+ "A via contínua: %d chaves de trilho e curva (%d retas, %d curvas, %d só com o lastro), %.1f quads cada, %.1f KB por estado montado (o "
+				+ "só com o lastro: %.1f quads, %.1f KB; %.0f MB se todas fossem assadas de uma vez); %d estados da reta e %d da curva (antes do só o "
+				+ "lastro, 1.280 e 6.912; antes da via contínua, 128 e 1.152), ~%.0f MB de tabelas de estado (antes, ~32)%n", assados, porTipo[1], porTipo[2],
+				porTipo[3], quads, mb, chavesDaVia, retas, curvas, lastros, (double) quadsDaVia / chavesDaVia, porEstado / 1024,
+				(double) quadsDoLastro / chavesDoLastro, porEstadoDoLastro / 1024, todasDaVia, estadosDaReta, estadosDaCurva,
+				(estadosDaReta + estadosDaCurva) * 4.0 / 1024);
 		assertTrue(mb < 16, "memória estimada " + mb);
 		assertTrue(porEstado < 16 * 1024, "um estado montado pesa " + porEstado + " bytes");
-		long curvasNaLista = todas.stream().filter(k -> k.tipo() == ModelosDoTrilho.Tipo.TRILHO && !FormasDoTrilho.eReta(k.forma())).count();
+		long curvasNaLista = todas.stream().filter(k -> k.tipo() == ModelosDoTrilho.Tipo.TRILHO && k.dormentes() && !FormasDoTrilho.eReta(k.forma())).count();
 		assertEquals(curvas, curvasNaLista);
-		assertEquals(1280, estadosDaReta);
-		assertEquals(6912, estadosDaCurva);
+		assertEquals(1920, estadosDaReta);
+		assertEquals(10368, estadosDaCurva);
 		assertEquals(Tipo.DOBRA, FormasDoTrilho.forma(FormasDoTrilho.TODAS - 1).tipo());
+	}
+
+	/**
+	 * O dono só com o lastro (o lastro contínuo, 08/10/2026) não desenha trilho nem dormente: em toda forma, nível e rampa, as
+	 * chaves que o cliente monta para o estado (ModelosDoTrilho.doDono sem os dormentes: o TRILHO de estado so_lastro e o
+	 * TRILHO_NA_CURVA de dormente nenhum) só têm caixas da LAJE, e são as mesmas caixas da laje do dono inteiro (o mesmo plano
+	 * da via contínua: o vizinho inteiro emenda sem degrau). Reprova se o estado sem os dormentes cair nas variantes do dono
+	 * inteiro (as caixas do dormente e do trilho voltam).
+	 */
+	@Test
+	void oSoOLastroSoTemALaje() {
+		int chaves = 0, caixas = 0;
+		for (int forma = 0; forma < FormasDoTrilho.TODAS; forma++) {
+			int r = GeometriaDoTrilho.rampaMaxima(!FormasDoTrilho.eReta(forma));
+			for (int nivel = GeometriaDoTrilho.NIVEL_DO_DONO_DE; nivel < GeometriaDoTrilho.NIVEL_DO_DONO_DE + GeometriaDoTrilho.NIVEIS_DO_DONO; nivel++) {
+				for (int rampa = -r; rampa <= r; rampa++) {
+					for (boolean madeira : new boolean[] {true, false}) {
+						List<ModelosDoTrilho.Peso> v = ModelosDoTrilho.doDono(forma, nivel, rampa, false, false, madeira);
+						assertEquals(1, v.size(), "o só o lastro tem variante: forma " + forma);
+						Chave k = v.get(0).chave();
+						assertFalse(k.dormentes(), k.caminho());
+						List<Caixa> laje = GeometriaDoTrilho.doDono(forma, nivel, rampa, true, Variante.NORMAL).stream().filter(c -> c.peca() == Peca.LAJE).toList();
+						List<Caixa> doLastro = k.caixas();
+						for (Caixa c : doLastro) {
+							assertEquals(Peca.LAJE, c.peca(), k.caminho() + ": o só o lastro desenha " + c.peca());
+						}
+						assertEquals(laje.size(), doLastro.size(), k.caminho());
+						for (int i = 0; i < laje.size(); i++) {
+							Caixa a = laje.get(i), b = doLastro.get(i);
+							assertTrue(a.cx() == b.cx() && a.cz() == b.cz() && a.y0() == b.y0() && a.gx() == b.gx() && a.gz() == b.gz()
+									&& a.comprimento() == b.comprimento() && a.largura() == b.largura() && a.altura() == b.altura(), k.caminho() + ": a laje mudou");
+						}
+						caixas += doLastro.size();
+						chaves++;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o só o lastro: %d estados conferidos (as 76 formas, os 16 níveis, as rampas, os dois dormentes), %d caixas, "
+				+ "todas da laje e iguais às do dono inteiro%n", chaves, caixas);
+		assertTrue(chaves > 7000, "só " + chaves);
 	}
 
 	/** A ALTURA do estado volta ao nível e à rampa, na reta e na curva, e o dono fica de 2 a 17 px no bloco dele. */

@@ -23,23 +23,28 @@ public final class VitrineDoTrilho {
 
 	/**
 	 * Um bloco da vitrine: a coluna (x, z), dy blocos acima do chão da vitrine e o que vai nela. TRILHO: a forma global,
-	 * o nível (2 a 17 px), a rampa (px, saída − entrada), com ou sem os trilhos e o dormente; PASSAGEM: a forma, a laje e o
-	 * piso (o índice de ModelosDoTrilho.PISOS); PARA_CHOQUE: o rumo, a altura (0 a 7) e o dormente; TRILHO_SOLTO: o rumo e a
-	 * pose; TRELICA: o eixo e a peça (0 sobe, 1 desce, 2 cruz).
+	 * o nível (2 a 17 px), a rampa (px, saída − entrada), com ou sem os trilhos, com ou sem os dormentes (sem os dois: só o
+	 * lastro, 08/10/2026) e o dormente; PASSAGEM: a forma, a laje e o piso (o índice de ModelosDoTrilho.PISOS); PARA_CHOQUE:
+	 * o rumo, a altura (0 a 7) e o dormente; TRILHO_SOLTO: o rumo e a pose; TRELICA: o eixo e a peça (0 sobe, 1 desce, 2 cruz).
 	 */
 	public record Lugar(int x, int dy, int z, Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, int piso, boolean metade, int rumo,
-			boolean erguido, boolean eixoZ, int peca, int rampa) {
+			boolean erguido, boolean eixoZ, int peca, int rampa, boolean dormentes) {
 		static Lugar trilho(int x, int dy, int z, int forma, int nivel, boolean madeira) {
 			return trilho(x, dy, z, forma, nivel, 0, madeira);
 		}
 
 		static Lugar trilho(int x, int dy, int z, int forma, int nivel, int rampa, boolean madeira) {
-			return new Lugar(x, dy, z, Tipo.TRILHO, forma, nivel, true, madeira, 0, false, 0, false, false, 0, rampa);
+			return via(x, dy, z, forma, nivel, rampa, madeira, true, true);
+		}
+
+		/** O dono com o estado da via: inteiro (os trilhos e os dormentes), só os dormentes (só na reta) ou só o lastro (nenhum dos dois). */
+		static Lugar via(int x, int dy, int z, int forma, int nivel, int rampa, boolean madeira, boolean trilhos, boolean dormentes) {
+			return new Lugar(x, dy, z, Tipo.TRILHO, forma, nivel, trilhos && dormentes, madeira, 0, false, 0, false, false, 0, rampa, dormentes);
 		}
 
 		Lugar(int x, int dy, int z, Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, int piso, boolean metade, int rumo,
 				boolean erguido, boolean eixoZ, int peca) {
-			this(x, dy, z, tipo, forma, nivel, trilhos, madeira, piso, metade, rumo, erguido, eixoZ, peca, 0);
+			this(x, dy, z, tipo, forma, nivel, trilhos, madeira, piso, metade, rumo, erguido, eixoZ, peca, 0, true);
 		}
 
 		/** O topo do lastro (px acima do chão da vitrine) do dono (TRILHO, na borda mais baixa) ou do para-choque; −1 nos outros. */
@@ -147,7 +152,11 @@ public final class VitrineDoTrilho {
 	 *   treliça (a Warren de 10 × 5, em x e em z) e as três peças dela soltas, nos dois eixos;
 	 * - os TRECHOS (x ≥ 160): a reta em x e em z, as duas diagonais, a virada de R = 48, a agulha e as RAMPAS da via
 	 *   contínua (rampas()): a reta subindo 1 px por bloco, a do metrô 2 px por bloco, a diagonal e a virada de R = 48
-	 *   subindo 1 px por passo, cada dono começando na altura em que o de trás acaba.
+	 *   subindo 1 px por passo, cada dono começando na altura em que o de trás acaba;
+	 * - O SÓ O LASTRO (o lastro contínuo, 08/10/2026): as 76 formas só com o lastro nos níveis 2, 8 e 16 (três painéis a
+	 *   partir de z = 128) e as RAMPAS ARRANCADAS (rampasArrancadas(), a partir de (160, 108)): as mesmas quatro rampas com o
+	 *   meio sem os trilhos (a reta e a do metrô: inteira, só os dormentes, só o lastro e inteira de novo; a diagonal também;
+	 *   na virada, as cordas e as dobras só com o lastro), para a foto do lastro sem degrau ao lado da via inteira.
 	 */
 	public static List<Lugar> lugares() {
 		List<Lugar> l = new ArrayList<>();
@@ -190,16 +199,56 @@ public final class VitrineDoTrilho {
 		trecho(l, pernas(160, 24, virada(48, 4, 6)), 2, true);
 		trecho(l, agulha(160, 56, 36, 6), 2, false);
 		for (List<Dono> r : rampas()) {
-			int sobe = r == rampas().get(1) ? 2 : 1;
-			for (int t = 0; t < r.size(); t++) {
-				Dono d = r.get(t);
-				// a borda de entrada do dono t fica em 4 + sobe·t px, a de saída em 4 + sobe·(t + 1): o vizinho começa onde ele acaba
-				int smin = 4 + sobe * t;
-				int rampa = sobe * sentido(d, r, t);
-				l.add(Lugar.trilho(d.x(), GeometriaDoTrilho.linhaDoDono(smin), d.z(), d.forma(), GeometriaDoTrilho.nivelDoDono(smin), rampa, true));
+			rampa(l, r, r == rampas().get(1) ? 2 : 1, null);
+		}
+		// o só o lastro: as 76 formas nos níveis 2, 8 e 16 e as rampas com o meio arrancado (08/10/2026)
+		for (int j = 0; j < NIVEIS.length; j++) {
+			int px = j * (10 * PASSO + 8);
+			for (int i = 0; i < FormasDoTrilho.TODAS; i++) {
+				l.add(Lugar.via(px + (i % 10) * PASSO, 0, LASTRO_Z + (i / 10) * PASSO, i, NIVEIS[j], 0, true, false, false));
 			}
 		}
+		for (List<Dono> r : rampasArrancadas()) {
+			rampa(l, r, r == rampasArrancadas().get(1) ? 2 : 1, arrancado(r));
+		}
 		return l;
+	}
+
+	/** Os painéis das formas só com o lastro começam aqui (z), depois dos extras. */
+	public static final int LASTRO_Z = 128;
+
+	/**
+	 * Os donos de uma rampa da vitrine, subindo 'sobe' px por passo no sentido das pernas, cada dono começando na altura em que
+	 * o de trás acaba; 'estado' (null: todos inteiros) diz o estado de cada dono: 0 inteiro, 1 só os dormentes, 2 só o lastro.
+	 */
+	private static void rampa(List<Lugar> l, List<Dono> r, int sobe, int[] estado) {
+		for (int t = 0; t < r.size(); t++) {
+			Dono d = r.get(t);
+			// a borda de entrada do dono t fica em 4 + sobe·t px, a de saída em 4 + sobe·(t + 1): o vizinho começa onde ele acaba
+			int smin = 4 + sobe * t;
+			int rampa = sobe * sentido(d, r, t);
+			int e = estado == null ? 0 : estado[t];
+			l.add(Lugar.via(d.x(), GeometriaDoTrilho.linhaDoDono(smin), d.z(), d.forma(), GeometriaDoTrilho.nivelDoDono(smin), rampa, true, e == 0, e != 2));
+		}
+	}
+
+	/**
+	 * O estado de cada dono das rampas arrancadas: na reta e na diagonal, o primeiro quarto inteiro, o segundo só com os
+	 * dormentes, o terceiro só com o lastro e o último inteiro de novo (as três emendas que o lastro contínuo liga); na virada,
+	 * as cordas e as dobras só com o lastro (na curva não há só os dormentes) e as retas inteiras.
+	 */
+	static int[] arrancado(List<Dono> r) {
+		int[] e = new int[r.size()];
+		boolean virada = r == rampasArrancadas().get(3);
+		for (int t = 0; t < e.length; t++) {
+			if (virada) {
+				e[t] = FormasDoTrilho.eReta(r.get(t).forma()) ? 0 : 2;
+			} else {
+				int quarto = 4 * t / e.length;
+				e[t] = quarto == 1 ? 1 : quarto == 2 ? 2 : 0;
+			}
+		}
+		return e;
 	}
 
 	/**
@@ -210,8 +259,15 @@ public final class VitrineDoTrilho {
 		return RAMPAS;
 	}
 
+	/** As mesmas quatro rampas, com o meio arrancado (arrancado()), a partir de (160, 108): o lastro contínuo (08/10/2026). */
+	public static List<List<Dono>> rampasArrancadas() {
+		return RAMPAS_ARRANCADAS;
+	}
+
 	private static final List<List<Dono>> RAMPAS = List.of(pernas(160, 70, new int[] {1, 0, 32}), pernas(160, 76, new int[] {1, 0, 32}),
 			pernas(200, 70, new int[] {1, 1, 20}), pernas(160, 82, virada(48, 4, 6)));
+	private static final List<List<Dono>> RAMPAS_ARRANCADAS = List.of(pernas(160, 108, new int[] {1, 0, 36}), pernas(160, 114, new int[] {1, 0, 36}),
+			pernas(206, 104, new int[] {1, 1, 20}), pernas(160, 122, virada(48, 4, 6)));
 
 	/**
 	 * +1 se a forma do dono t é desenhada no sentido em que o trecho anda (a entrada dela, a ponta −u, é a de trás), −1 se
