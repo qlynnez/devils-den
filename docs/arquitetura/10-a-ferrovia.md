@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua)
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine; a revisão dela no mesmo dia: a oclusão cortada em 15 px, o giro e o espelho com a rampa no FormasDoTrilho.retaTransformada e o FormasDoTrilhoTest, o cache sem trava da ViaContinua); a luz da via das fotos da divisa de 07/10/2026 (o GeometriaDoTrilho.inclinarParaALuz, a INCLINACAO_DA_LUZ e o topoDoContorno, o assar do ModelosDosTrilhos, a luz do céu no Trilho e no TrilhoNaCurva, o LuzDaViaTest)
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -107,6 +107,7 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | por que o trilho sobe sem degrau de um bloco ao outro? o que o estado do trilho guarda? | "A via contínua": as bordas (`ObrasDoTrilho.topoNaBorda`), o nível e a rampa, a laje |
 | como o greide fica reto, sem lombada curta? | "O greide linear" (`PerfilDoTrilho.linearizar`, `FioEsticado`) |
 | qual é a altura do trilho num ponto qualquer (para os trens)? | `ObrasDoTrilho.topoDoLastro` mais o `TOPO_DO_TRILHO` |
+| por que uma face da via saiu preta ou escura? de onde o jogo tira a luz do modelo? | "A luz da via" (`GeometriaDoTrilho.inclinarParaALuz`, o LuzDaViaTest) |
 
 ## Como funciona
 
@@ -391,7 +392,8 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
 - O trilho, a curva, a passagem, o para-choque e o trilho solto **não soltam nada por enquanto**: a sucata é o M4c, como a
   do carro. A oclusão do trilho, da curva e do para-choque é a caixa do lastro cortada em 15 px
   (`GeometriaDoTrilho.TOPO_DA_OCLUSAO`, `Trilho.oclusao`): nunca o bloco cheio, ou o jogo trataria o dono como opaco (ver "A
-  via contínua", "O modelo"). A colisão e o apoio vão até o nível.
+  via contínua", "O modelo"). A colisão e o apoio vão até o nível. O trilho e a curva deixam a luz do céu descer sempre
+  (`propagatesSkylightDown`; ver "A luz da via"), também quando o contorno é o bloco cheio.
 - **O giro e o espelho da estrutura** (`Trilho.rotate` e `mirror`, o bloco de estrutura e os schematics; a geração não os
   usa): o rumo vira o da reta girada e a rampa troca de sinal quando o +u girado aponta para o −u da reta nova
   (`FormasDoTrilho.retaTransformada`, com as matrizes do StructureTemplate.transform do 1.20.1): sempre na meia volta, em
@@ -632,10 +634,11 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   variantes pela posição com a conta do WeightedBakedModel do jogo. Assar tudo de uma vez seriam 12.032 modelos (~102 MB, a
   conta do GeometriaDoTrilhoTest.aContaDosModelos, 07/10/2026); assim, ~8,7 KB por estado que aparece. Os nomes
   "block/ferrovia/trilho_f<forma>_n<nível>_r<rampa>_..." continuam (o item e os testes); o caminho do JSON sai plano.
-- **⚠ A luz: o dono nunca é opaco.** O modelo não usa a oclusão de ambiente, e o jogo acende cada face pela luz flat: a face rente
-  a uma face do bloco pela luz do vizinho daquele lado, e todas as outras (as inclinadas, as das caixas giradas, os lados dos
-  trilhos e dos dormentes) pela luz da posição do próprio dono (ModelBlockRenderer.renderModelFaceFlat, conferido no código do
-  1.20.1; o Indigo da Fabric API e o Sodium fazem a mesma conta). Com o nível 16 ou 17, a caixa do lastro é o bloco cheio; se
+- **⚠ A luz: o dono nunca é opaco.** O modelo não usa a oclusão de ambiente, e o jogo acende cada face pela luz flat: a face que
+  ele chama de rente pela luz do vizinho daquele lado, e todas as outras pela luz da posição do próprio dono
+  (ModelBlockRenderer.renderModelFaceFlat, conferido no código do 1.20.1; o Indigo da Fabric API faz a mesma conta). Quais faces o
+  jogo chama de rentes (mais do que este texto dizia: ⛑ 07/10/2026, as fotos da divisa) e por que nenhuma face da via que não olha
+  para cima é rente desde então: "A luz da via", logo abaixo. Com o nível 16 ou 17, a caixa do lastro é o bloco cheio; se
   fosse também a oclusão, o jogo chamaria o dono de opaco (isSolidRender: a luz guardada ali é 0) e essas faces sairiam escuras:
   a divisa de toda rampa, o pátio inteiro (nível 16) e o para-choque de altura 7. Por isso a oclusão é cortada em 15 px
   (`GeometriaDoTrilho.TOPO_DA_OCLUSAO`; o `nenhumDonoEOpaco` do GeometriaDoTrilhoTest confere as 136 alturas pela conta do
@@ -649,6 +652,69 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   [[nada-publicado-ainda]]). A memória das tabelas de estado do jogo (o ArrayTable de vizinhos de cada estado, conferido no código
   do 1.20.1), estimada em ~4 KB por estado: ~32 MB (antes, ~5 MB). Se pesar, a curva com a borda de 2 em 2 px cai para 3.456
   estados (e a rampa vira de 2 em 2 px, menos lisa).
+
+### A luz da via (as fotos da divisa, 07/10/2026)
+- **O defeito** (as primeiras fotos da via contínua no jogo, o mundo teste_m4l, a divisa em x −19761, z −4037, y 73:
+  `docs/design/fotos/ajustes-m4a2/conferencia/conf_divisa.png`, `zoom_divisa.png` e `conf_divisa_ao_longo.png`): um retângulo
+  preto no lado da laje, uns 3 a 4 blocos de comprido e 4 a 5 px de alto, logo abaixo das pontas dos dormentes onde o dono troca
+  de bloco; dormentes com o lado preto ao lado de dormentes normais; um fio preto nos lados dos trilhos. Com o brilho da foto
+  multiplicado por 6, o retângulo mostra a textura do lastro: é uma face acesa com a luz 0, não um buraco (nenhuma face da via é
+  escondida pelo vizinho, e o teste confere). Ampliadas, as outras fotos da via mostram o mesmo: `conf_rampa.png`, dormentes com o
+  lado escuro onde a via sobe; `conf_crista.png` e `conf_rampa_curva.png` (a mesma vista, de longe), pontos escuros na fila dos dormentes.
+- **A conta do jogo** (ModelBlockRenderer.calculateShape e renderModelFaceFlat, conferidos no código do 1.20.1 com
+  `lab/fonte_mc.py`; o Indigo da Fabric API faz a mesma em AbstractBlockRenderContext.flatBrightness; o Sodium não está no pack e
+  não foi conferido): sem a oclusão de ambiente, cada face é acesa com a luz de UMA posição, a do dono, ou a do vizinho para onde
+  a face olha quando ela é "rente". Rente é a face paralela ao lado do bloco (as 4 coordenadas daquele eixo iguais) que fica **no
+  lado do bloco ou além dele**, e, quando a colisão do bloco é o cubo cheio, **toda face paralela, onde estiver**. Os vértices não
+  escolhem mais nada (sem a oclusão de ambiente não há luz por vértice): um vértice abaixo do pé do bloco não lê a luz do chão, e
+  nenhuma face da via olha para baixo. A regra, para qualquer modelo que passe do bloco:
+  [[../aprendizados/a-face-paralela-pega-a-luz-do-vizinho]].
+- **⚠ A trava de coerência: o texto de antes estava incompleto.** A nota "A luz: o dono nunca é opaco" (a revisão da via contínua,
+  07/10/2026) dizia que só a face rente a uma face do bloco lia o vizinho e que os lados dos trilhos e dos dormentes liam o dono.
+  O código do jogo e as fotos dizem outra coisa em dois casos: (1) a face paralela além do lado do bloco (o lado da laje, a
+  24,5 px do eixo; as pontas dos dormentes, a 20 px; o lado de fora dos trilhos) lê a coluna vizinha, em todo nível; (2) o dono
+  de nível 16 e 17 tem a colisão cheia (anda-se no topo do bloco), e então toda face paralela, também os lados de dentro dos
+  trilhos e dos dormentes, lê o vizinho daquele lado. A nota foi corrigida; vale o código do jogo.
+- **Por que só na divisa:** a vizinha da coroa fica 1 ou 2 px abaixo da laje (`topoDaVizinha`), e só no nível 17, o último antes
+  de a via passar para o bloco de cima, ela é a camada cheia de 16 px: o bloco cheio, opaco, com a luz 0 guardada nele. Ao longo da
+  via, o vizinho do último dono de nível 17 é a cama cheia debaixo do dono seguinte, já no bloco de cima. Daí o retângulo (o lado
+  da laje dos donos de nível 17) e os dormentes escuros. Em todo outro nível a vizinha ao lado do dono é camada parcial ou ar, e a
+  face lida por ela sai acesa (o `aVizinhaDaDivisaEOpaca` confere de topo em topo).
+- **⚑ O conserto** (`GeometriaDoTrilho.inclinarParaALuz`, que o cliente chama em todo quad da via contínua, depois do `deformar`):
+  a face que não olha para cima e é paralela ao eixo dela (com folga: menos de 1/256 px de espessura naquele eixo) tem a aresta
+  dos vértices 0 e 1 levada `INCLINACAO_DA_LUZ` = 1/128 px (1/2048 de bloco) para fora, ao longo do eixo. A face gira em volta da
+  aresta oposta, continua plana e com a mesma direção (a sombra de lado do jogo não muda), deixa de ser paralela, e o jogo a
+  acende pela posição do dono: ela nunca é opaca (a oclusão cortada em 15 px) e guarda a luz do ar da via (o dono deixa a luz do
+  céu descer, como o ar: o item abaixo). As faces de cima ficam exatamente como estavam (o topo da laje, dos dormentes e dos trilhos: a
+  continuidade não muda), acesas pelo dono ou pelo bloco de cima, o ar sobre a via. Vale para toda forma da via contínua: a reta,
+  a diagonal, a corda, a dobra, a agulha (donos de forma comum que se cruzam), o pátio (nível 16), o metrô e as partes que passam
+  para as colunas vizinhas. 1/128 px passa folgado do 1e-5 de bloco com que o Indigo chama duas coordenadas de iguais (o jogo
+  compara exato).
+- **A luz do céu no dono** (o TRILHO e o TRILHO_NA_CURVA, `propagatesSkylightDown` sempre verdadeiro; achado do agente na
+  mesma revisão): o jogo segura a luz do céu no bloco cujo contorno é o bloco cheio (Block.propagatesSkylightDown), e o contorno
+  do dono (`GeometriaDoTrilho.topoDoContorno`: o lastro até o topo do trilho na borda mais alta) dá 16 px em 8 estados, o nível
+  13 plano, o 12 com 1 px de rampa e o 11 com 2 (os dois primeiros na curva). Ali a posição do dono ficava com a luz 14 a céu
+  aberto (a fonte do céu para no bloco de cima, ChunkSkyLightSources, e desce 1), e as faces acesas por ela, as de cima
+  inclinadas desde a via contínua e as de lado desde a inclinação, saíam um tom mais escuras (~11% na luz do dia): um bloco
+  mais escuro a cada 16 px de rampa. Agora os dois blocos deixam a luz descer sempre, como já deixavam nos outros estados. O
+  `oContornoCheioSeguraALuzDoCeu` mede os 8 estados (a razão); a falta do conserto só se vê no jogo (a foto da rampa de perto).
+- **O que ficou como estava, de propósito:** a colisão do dono (cheia no 16 e no 17: anda-se no topo do bloco; cortá-la mexeria
+  no jogo e não resolveria a face além do lado); o para-choque, a passagem e o trilho solto (o caminho do JSON, sem a
+  inclinação): o para-choque não tem a colisão cheia (os postes passam do bloco) e a vizinha dele fica no máximo em 14 px (o topo
+  dele é par, e o `topoDaVizinha` tira 2); a passagem só desenha o piso (com a face de corte, como um bloco comum) e o topo dos
+  boletos; a ponta do trilho solto que passa do bloco fica dentro do vizinho quando ele é opaco.
+- **Medido** (LuzDaViaTest, 07/10/2026: os quads montados como o cliente monta, o FaceBakery do jogo em float conta por conta, o
+  `deformar` e a inclinação, contra a regra do jogo portada): as 12.032 chaves da via contínua, 581.120 quads, 464.896 que não
+  olham para cima, 80.128 inclinados. Sem a inclinação, 57.952 liam a luz de um vizinho (54.784 por ficarem no lado do bloco ou
+  além dele, os outros pela colisão cheia; 5.008 no nível 17, 1.248 deles o lado da laje; 11.808 de dormente, 11.456 de trilho);
+  com ela, 0, mesmo supondo a colisão cheia em toda chave. O vértice anda 0,0078 px e a face não torce; o giro de 90° e de 180° do
+  FaceBakery sai exato em float (nenhuma face quase paralela). Com a inclinação desligada, o teste reprova (conferido).
+- **A conferir no jogo** (o integrador): `/dd ferrovia ir divisa`, de lado e ao longo da via, como as fotos `conf_divisa.png` e
+  `zoom_divisa.png` (o lado da laje e os dormentes onde o dono troca de bloco); `/dd ferrovia ir rampa`, `crista` e `rampa_curva` de
+  perto (os lados dos trilhos e as pontas dos dormentes); `/dd ferrovia ir patio` (o nível 16, a colisão cheia); a rampa do metrô
+  (`/dd metro ir tubo`); e a `/dd ferrovia vitrine`. O esperado: nenhuma face preta; o lado da laje com a luz do topo da via, mais
+  escuro só pela sombra de lado do jogo (0,8 nas faces norte e sul, 0,6 nas leste e oeste). De noite, perto de uma tocha, uma face
+  de lado pode ficar um tom diferente da coluna vizinha (a luz flat é uma por face, e agora vem do dono).
 
 ### Os trens (o mod Carros; o como, em [[09-os-carros]])
 - O topo do trilho é o `ObrasDoTrilho.topoDoLastro` mais o TOPO_DO_TRILHO (`Trens.topoDoTrilho`), em qualquer ponto do passo.
@@ -1510,7 +1576,8 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **O desenho que passa para a vizinha some de um ângulo:** o jogo corta o que fica fora da seção de 16 × 16 × 16 do
   dono quando a seção dele sai da tela. É raro (o desenho passa no máximo 1,31 bloco).
 - **Com o Sodium** (o pack ainda não tem): não verificado. Ele desenha o modelo de bloco comum, mas conferir o desenho
-  fora do bloco quando ele entrar ([[../modpack/00-catalogo]]).
+  fora do bloco quando ele entrar ([[../modpack/00-catalogo]]), e a luz das faces de lado da via (a regra da face rente dele:
+  "A luz da via").
 - **Um dormente dobrado ou um vão na curva:** a regra do vértice (`VAO_NO_VERTICE`); o teste do passo dos dormentes pega.
 - **Metade das dobras sai espelhada (os braços para o lado errado):** o lado da dobra foi mandado como a direita ou a
   esquerda de quem anda; tem de sair de `FormasDoTrilho.ladoDaDobra(...)`.
@@ -1574,6 +1641,13 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **A laje pisca na agulha:** duas formas no mesmo plano (a `ABAIXO_DA_LAJE_NA_CURVA` mudou).
 - **O trilho some ou fica roxo e preto:** a `ViaContinua` não achou a textura (os quatro nomes do `bake`) ou o FaceBakery recebeu a
   face sem UV. É só no cliente: nenhum teste roda o cliente; a foto da vitrine mostra.
+- **Uma face da via preta ou muito escura** (o lado da laje, o lado de um dormente, o fio ao lado do trilho), quase sempre na divisa
+  (o nível 17): a face voltou a ser paralela, e o jogo a acende pelo vizinho opaco ("A luz da via"). Ou o `assar` deixou de chamar
+  o `inclinarParaALuz`, ou uma peça nova entrou por outro caminho (o do JSON não inclina). O LuzDaViaTest pega pela conta; no jogo,
+  a foto do `/dd ferrovia ir divisa`. Se a face preta mostra a textura com o brilho da foto aumentado, é luz; se mostra o céu ou o
+  que está atrás, é um buraco (uma face escondida pelo vizinho: a face de corte).
+- **Uma face de lado da via com a luz diferente da do lado** (um tom mais clara ou mais escura que a coluna vizinha, de noite perto
+  de uma tocha): esperado. A luz flat é uma por face, e a da via vem da posição do dono.
 - **O vagão com uma roda dentro do trilho:** o truque sem a inclinação (o `Mecanismo` sem a tag `inclina0` e `inclina1`, ou o
   CarroRenderer sem o xRot); o ComposicoesTest e o VagoesDoMetroTest medem as rodas com a inclinação do truque.
 
@@ -1622,6 +1696,10 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   bloco do dono fica sempre abaixo da vizinha e da laje.
 - **O cliente** monta os quads da via contínua pelo FaceBakery do jogo e pelo `GeometriaDoTrilho.deformar`: mexer na geometria é
   mexer só no GeometriaDoTrilho (os testes conferem a emenda pela mesma conta).
+- **⚑ A luz da via:** todo quad da via contínua passa pelo `GeometriaDoTrilho.inclinarParaALuz` depois do `deformar`, e o
+  LuzDaViaTest monta os quads do mesmo jeito (o FaceBakery copiado conta por conta): mexeu no `assar` do cliente, mexa no teste.
+  Uma peça nova com face de lado paralela, uma colisão nova, a oclusão de ambiente ligada ou outro modelo em código que passe do
+  bloco (os props, os veículos em bloco): a regra da face rente do jogo vale para todos ("A luz da via").
 
 - **As chances e os números:** as constantes do topo da SinalizacaoDaPassagem (proposta do agente); o teste imprime as
   medidas.

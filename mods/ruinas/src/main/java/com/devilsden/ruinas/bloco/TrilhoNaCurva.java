@@ -56,4 +56,10 @@ public class TrilhoNaCurva extends Block {
 	public VoxelShape getBlockSupportShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
 		return Trilho.LASTRO[1][estado.getValue(ALTURA)];
 	}
+
+	/** A luz do céu desce sempre pelo dono, como no TRILHO (a luz da via: o contorno de 16 px a seguraria). */
+	@Override
+	public boolean propagatesSkylightDown(BlockState estado, BlockGetter mundo, BlockPos pos) {
+		return true;
+	}
 }

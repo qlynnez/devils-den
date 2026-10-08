@@ -75,6 +75,11 @@ import net.minecraft.world.level.block.state.BlockState;
  *   (a conta do GeometriaDoTrilhoTest.aContaDosModelos, 07/10/2026); assim, só os que estão no mundo. O TRILHO sorteia as
  *   variantes com peso pela posição (o podre, o que falta, a junta, o flambado), a mesma conta do WeightedBakedModel do
  *   jogo. O cache dos quads: get, montar fora, putIfAbsent (as threads da montagem dos chunks não esperam umas pelas outras).
+ * - A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): sem a oclusão de ambiente, o jogo acende a face "rente" pela luz do
+ *   vizinho, e chama de rente a face de lado paralela que fica além do lado do bloco (o lado da laje, as pontas dos
+ *   dormentes) e, no dono de colisão cheia (nível 16 e 17), toda face paralela; na divisa o vizinho é opaco e a face saía
+ *   preta. Toda face paralela da via que não olha para cima sai inclinada 1/128 px (GeometriaDoTrilho.inclinarParaALuz) e
+ *   é acesa pela posição do dono.
  */
 public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	private static final Map<Lado, Direction> DIRECAO = new EnumMap<>(Map.of(Lado.CIMA, Direction.UP, Lado.BAIXO, Direction.DOWN, Lado.NORTE,
@@ -198,7 +203,9 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	 * Os quads da chave, inclinados (a via contínua): cada face de cada caixa assada pelo FaceBakery do jogo (a mesma UV, o
 	 * mesmo giro dos elementos) e cada vértice levado por GeometriaDoTrilho.deformar; a direção da face é a do quad
 	 * inclinado (FaceBakery.calculateFacing). Nenhuma face é escondida pelo vizinho (a laje e os dormentes passam para as
-	 * colunas vizinhas).
+	 * colunas vizinhas). A LUZ DA VIA (⛑ 07/10/2026): a face de lado paralela ao eixo dela sai inclinada 1/128 px
+	 * (GeometriaDoTrilho.inclinarParaALuz), para o jogo a acender pela posição do dono e não pela coluna vizinha (opaca na
+	 * divisa: a face saía preta).
 	 */
 	static List<BakedQuad> assar(Chave k, Function<String, TextureAtlasSprite> sprites, ResourceLocation nome) {
 		List<BakedQuad> saida = new ArrayList<>();
@@ -212,26 +219,35 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 				if (uv == null) {
 					continue;
 				}
-				Direction d = DIRECAO.get(l);
 				BlockElementFace face = new BlockElementFace(null, -1, "#" + ModelosDoTrilho.texturaDa(c.peca()), new BlockFaceUV(uv, 0));
-				BakedQuad q = FACES.bakeQuad(new Vector3f(cantos[0]), new Vector3f(cantos[1]), face, sprite, d, BlockModelRotation.X0_Y0, giro, true, nome);
-				if (c.plana()) {
-					saida.add(q);
-					continue;
-				}
+				BakedQuad q = FACES.bakeQuad(new Vector3f(cantos[0]), new Vector3f(cantos[1]), face, sprite, DIRECAO.get(l), BlockModelRotation.X0_Y0, giro,
+						true, nome);
 				int[] v = q.getVertices().clone();
+				double[][] p = new double[4][];
 				for (int i = 0; i < 4; i++) {
 					int j = i * 8;
-					double[] p = GeometriaDoTrilho.deformar(c, 16 * Float.intBitsToFloat(v[j]), 16 * Float.intBitsToFloat(v[j + 1]),
-							16 * Float.intBitsToFloat(v[j + 2]));
-					v[j] = Float.floatToRawIntBits((float) (p[0] / 16));
-					v[j + 1] = Float.floatToRawIntBits((float) (p[1] / 16));
-					v[j + 2] = Float.floatToRawIntBits((float) (p[2] / 16));
+					double x = 16 * Float.intBitsToFloat(v[j]), y = 16 * Float.intBitsToFloat(v[j + 1]), z = 16 * Float.intBitsToFloat(v[j + 2]);
+					p[i] = c.plana() ? new double[] {x, y, z} : GeometriaDoTrilho.deformar(c, x, y, z);
 				}
-				saida.add(new BakedQuad(v, q.getTintIndex(), FaceBakery.calculateFacing(v), q.getSprite(), q.isShade()));
+				gravar(v, p);
+				Direction d = c.plana() ? q.getDirection() : FaceBakery.calculateFacing(v);
+				if (GeometriaDoTrilho.inclinarParaALuz(p, d.getAxis().ordinal(), d.getAxisDirection().getStep())) {
+					gravar(v, p);
+				}
+				saida.add(new BakedQuad(v, q.getTintIndex(), d, q.getSprite(), q.isShade()));
 			}
 		}
 		return List.copyOf(saida);
+	}
+
+	/** Os vértices (px no bloco) de volta para os dados do quad (em bloco, float). A caixa plana sem inclinação volta igual. */
+	private static void gravar(int[] v, double[][] p) {
+		for (int i = 0; i < 4; i++) {
+			int j = i * 8;
+			v[j] = Float.floatToRawIntBits((float) (p[i][0] / 16));
+			v[j + 1] = Float.floatToRawIntBits((float) (p[i][1] / 16));
+			v[j + 2] = Float.floatToRawIntBits((float) (p[i][2] / 16));
+		}
 	}
 
 	/**
