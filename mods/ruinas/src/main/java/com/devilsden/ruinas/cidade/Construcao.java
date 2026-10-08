@@ -364,6 +364,8 @@ public final class Construcao {
 			case CORRENTE -> Blocks.CHAIN.defaultBlockState();
 			case LETREIRO_ESTACAO -> virado(BlocosRuinas.LETREIRO_ESTACAO, rumo);
 			case RELOGIO -> virado(BlocosRuinas.RELOGIO, rumo);
+			// o alto do poste partido dos lotes: o toco com as lascas para o rumo (as juntas do poste, 07/10/2026)
+			case TOCO_DO_POSTE -> virado(BlocosRuinas.PECA_DO_POSTE, rumo).setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.TOCO);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

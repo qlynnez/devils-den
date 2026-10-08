@@ -560,6 +560,11 @@ final class PrediosDaMetropole {
 	private static void poste(Volume v, int x, int z, int braco, SplittableRandom r) {
 		double s = r.nextDouble();
 		int altura = s < 0.55 ? 5 : s < 0.85 ? 2 + r.nextInt(2) : 0;
+		if (altura > 0 && altura < 5) {
+			// o partido: o alto rasgado, com as lascas para o lado do braço que se foi (as juntas do poste, 07/10/2026)
+			Estabelecimentos.postePartido(v, x, z, altura, braco);
+			return;
+		}
 		for (int y = 1; y <= altura; y++) {
 			v.por(x, y, z, Peca.POSTE);
 		}

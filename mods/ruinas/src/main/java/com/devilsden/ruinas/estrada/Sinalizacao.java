@@ -844,9 +844,11 @@ public final class Sinalizacao {
 					for (int y = b.y(); y <= (braco ? topo : topo - 1); y++) {
 						coluna.put(y, new Bloco(cx, y, cz, Coisa.POSTE, 0, 0, false));
 					}
-					// as cabeças: {x, y, z, rumo, pendurada}
+					// as cabeças: {x, y, z, rumo, pendurada}. Com o braço, a sentada fica pelo menos um bloco de cano abaixo do
+					// cotovelo: a escora da mão-francesa desce 2,7 px no bloco de baixo, do lado do braço, que é o lado para onde a
+					// cabeça olha, e cortaria a pala dela (a revisão de 07/10/2026; na rua sem o 'mais', a cabeça desce de 3 para 2)
 					List<int[]> cabecas = new ArrayList<>();
-					int ya = braco ? b.y() + 3 : topo;
+					int ya = braco ? Math.min(b.y() + 3, topo - 2) : topo;
 					cabecas.add(new int[] {cx, ya, cz, fa, 0});
 					if (braco) {
 						// o braço sai do alto do poste por cima da rua que cruza, até o meio da faixa de quem chega por ela
@@ -913,10 +915,6 @@ public final class Sinalizacao {
 					// caiu inteiro para dentro do cruzamento (para a rua de quem chega, ou para a que cruza), com a
 					// cabeça na ponta; perto de uma explosão, para longe dela
 					boolean toco = this.dado(sn, k, 811) < 0.6;
-					if (toco) {
-						// o toco partido (as juntas do poste, 07/10/2026): as lascas para o lado em que o resto caiu
-						bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, fa, JuntasDoPoste.Forma.TOCO.ordinal(), false));
-					}
 					int comprimento = topo - b.y() + 1;
 					int[][] rumos = {{-rx, -rz}, {-a.ux(), -a.uz()}};
 					boolean trocar = explosao != null
@@ -928,6 +926,7 @@ public final class Sinalizacao {
 						rumos[1] = t;
 					}
 					List<Bloco> melhor = null;
+					int rumoDaQueda = 0;
 					int menosFalhas = Integer.MAX_VALUE;
 					for (int[] d : rumos) {
 						List<Bloco> deitado = new ArrayList<>();
@@ -941,8 +940,14 @@ public final class Sinalizacao {
 								(int) (this.dado(sn, k, 813) * 4), CABECA_CAIDA, false) ? 0 : 1;
 						if (falhas < menosFalhas) {
 							melhor = deitado;
+							rumoDaQueda = rumo(d[0], d[1]);
 							menosFalhas = falhas;
 						}
+					}
+					if (toco) {
+						// o toco partido (as juntas do poste, 07/10/2026): as lascas para o lado em que o resto caiu, que só se
+						// sabe depois de escolher o lado da queda (a revisão de 07/10/2026)
+						bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, rumoDaQueda, JuntasDoPoste.Forma.TOCO.ordinal(), false));
 					}
 					bl.addAll(melhor);
 				}

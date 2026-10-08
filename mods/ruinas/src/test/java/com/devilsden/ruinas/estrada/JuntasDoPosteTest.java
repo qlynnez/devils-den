@@ -50,7 +50,10 @@ import com.google.gson.JsonParser;
  * - a REGRA (JuntasDoPoste) em grades feitas à mão;
  * - as juntas NO PLANO: nos semáforos e nos abrigos de 4 metrópoles e 13 vilas (todo braço chega num cotovelo, toda cabeça
  *   pendurada tem a ponta ou a abraçadeira em cima, toda ponta de braço é a ponta ou a partida), nos postes de luz das
- *   rodovias, das ruas e das avenidas, e nos postes dos lotes (o estacionamento, a praça, a igreja, a estação...).
+ *   rodovias, das ruas e das avenidas, e nos postes dos lotes (o estacionamento, a praça, a igreja, a estação...);
+ * - desde a revisão de 07/10/2026: logo abaixo de todo cotovelo, o cano (a escora da mão-francesa desce no bloco de baixo
+ *   e cortaria uma cabeça sentada ali); as lascas do toco do caído para o lado da queda; e, nos lotes, nenhum poste
+ *   partido de 2 ou 3 blocos cortado reto (o alto é o TOCO_DO_POSTE, com as lascas).
  */
 class JuntasDoPosteTest {
 	private static final Path RECURSOS = Path.of("src/main/resources/assets/devilsden_ruinas");
@@ -482,6 +485,11 @@ class JuntasDoPosteTest {
 						assertTrue(braco != null && braco.coisa() == Coisa.BRACO, "cotovelo sem o braço: " + qual);
 						Bloco acima = aqui.get(lugar(b.x(), b.y() + 1, b.z()));
 						assertTrue(acima == null || acima.coisa() != Coisa.POSTE, "cotovelo com o poste continuando: " + qual);
+						// logo abaixo do cotovelo, o cano: a escora da mão-francesa desce 2,7 px no bloco de baixo, do lado do braço
+						// (o lado para onde a cabeça sentada olha); uma cabeça ali seria cortada por ela (a revisão de 07/10/2026)
+						Bloco logoAbaixo = aqui.get(lugar(b.x(), b.y() - 1, b.z()));
+						assertTrue(logoAbaixo != null && logoAbaixo.coisa() == Coisa.POSTE && logoAbaixo.estado() == 0,
+								"cabeça (ou outra coisa) sentada logo abaixo do cotovelo: " + qual + " (embaixo " + logoAbaixo + ")");
 						// o cano desce inteiro até o pé (as cabeças sentadas no meio dele contam): embaixo, a sapata, o piso ou nada
 						int y = b.y() - 1;
 						int canos = 0;
@@ -509,6 +517,8 @@ class JuntasDoPosteTest {
 						}
 						if (forma(b, Forma.CAIDO_PARTIDO)) {
 							assertTrue(pe != null && forma(pe, Forma.TOCO), "o caído partido sem o toco atrás: " + qual);
+							// as lascas do toco dobram para o lado em que o resto caiu (a revisão de 07/10/2026)
+							assertEquals(b.rumo(), pe.rumo(), "as lascas do toco não olham para o lado da queda: " + qual + " " + pe);
 							medida.merge(b.y() == Sinalizacao.NO_CHAO ? "caídos partidos (na pista, abaixo do toco)" : "caídos partidos (na calçada, no toco)", 1,
 									Integer::sum);
 						} else {
@@ -573,6 +583,7 @@ class JuntasDoPosteTest {
 							PostesDeLuz.Peca pe = pecas.get(1);
 							assertEquals(PostesDeLuz.Parte.DEITADO, pe.parte());
 							assertEquals(Forma.CAIDO_PARTIDO, pe.forma());
+							assertEquals(pe.rumo(), pecas.get(0).rumo(), "as lascas do toco não olham para o lado da queda");
 							int[] f = JuntasDoPoste.passo(pe.rumo());
 							assertEquals(f[0], pe.dx(), "o pé do caído não encosta no toco");
 							assertEquals(f[1], pe.dz(), "o pé do caído não encosta no toco");
@@ -619,6 +630,43 @@ class JuntasDoPosteTest {
 								assertTrue(j.forma() == Forma.PONTA || j.forma() == Forma.ABRACADEIRA, tipo + ": a luminária pende de um braço sem abraçadeira " + j);
 							}
 						}
+						if (peca == Peca.POSTE || peca == Peca.CANO) {
+							// logo abaixo de todo cotovelo, o cano (a escora da mão-francesa desce no bloco de baixo)
+							if (JuntasDoPoste.junta(g, x, y, z).forma() == Forma.COTOVELO) {
+								assertEquals(Tipo.POSTE, g.em(x, y - 1, z), tipo + ": o cotovelo sem o cano embaixo");
+							}
+						}
+						if (peca == Peca.TOCO_DO_POSTE) {
+							// o alto do poste partido, com as lascas: em cima do cano, com nada em cima
+							medida.merge("postes partidos com as lascas (" + tipo.name().toLowerCase() + ")", 1, Integer::sum);
+							assertEquals(Peca.POSTE, v.em(x, y - 1, z), tipo + ": o toco sem o cano embaixo");
+							assertFalse(v.em(x, y + 1, z).solida(), tipo + ": algo em cima do toco");
+						}
+						if (peca == Peca.POSTE && v.em(x, y - 1, z) != Peca.POSTE) {
+							// o pé de uma coluna: o poste solto (nada ao lado em toda a altura, nem no bloco de cima) de 2 ou 3
+							// blocos com o alto livre é um poste partido cortado reto, sem a quebra (a revisão de 07/10/2026); o
+							// mastro da bandeira passa de 3, e o poste da cerca tem a tela ao lado ou a até 2 blocos (o vão
+							// da tela que caiu: o poste da cerca é inteiro, o alto reto é dele)
+							int alto = y;
+							while (v.em(x, alto + 1, z) == Peca.POSTE) {
+								alto++;
+							}
+							boolean sozinho = true;
+							boolean daCerca = false;
+							for (int k = y; k <= alto + 1; k++) {
+								for (int rumo = 0; rumo < 4; rumo++) {
+									int[] f = JuntasDoPoste.passo(rumo);
+									sozinho &= !v.em(x + f[0], k, z + f[1]).solida();
+									for (int passo = 1; passo <= 2; passo++) {
+										Peca ao = v.em(x + f[0] * passo, k, z + f[1] * passo);
+										daCerca |= ao == Peca.ALAMBRADO || ao == Peca.GRADE_X || ao == Peca.GRADE_Z;
+									}
+								}
+							}
+							if (sozinho && !daCerca && !v.em(x, alto + 1, z).solida() && alto - y + 1 <= 3) {
+								medida.merge("postes partidos cortados retos (" + tipo.name().toLowerCase() + " " + x + "," + y + "," + z + " de " + (alto - y + 1) + ")", 1, Integer::sum);
+							}
+						}
 						if (peca == Peca.CANO) {
 							// o cano (o braço) que encosta num poste em pé na mesma altura: o poste dobra para ele (ou é a cruz)
 							int eixo = (v.rumo(x, y, z) & 1) == 1 ? 1 : 0;
@@ -644,5 +692,9 @@ class JuntasDoPosteTest {
 		System.out.println("[medida] as juntas nos lotes (360 prédios): " + medida);
 		assertTrue(medida.getOrDefault("luminárias no braço", 0) > 20, medida.toString());
 		assertFalse(medida.containsKey("luminárias no teto"), "luminária de lote solta, sem braço nem poste: " + medida);
+		assertFalse(medida.keySet().stream().anyMatch(k -> k.startsWith("postes partidos cortados retos")), "poste partido de lote sem a quebra (as lascas): " + medida);
+		for (String tipo : new String[] {"estacionamento", "mercado", "parque", "praca", "plataforma"}) {
+			assertTrue(medida.getOrDefault("postes partidos com as lascas (" + tipo + ")", 0) > 0, "nenhum poste partido com as lascas: " + tipo + " " + medida);
+		}
 	}
 }

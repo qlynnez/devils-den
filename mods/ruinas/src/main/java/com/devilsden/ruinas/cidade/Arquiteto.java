@@ -407,6 +407,12 @@ public final class Arquiteto {
 		for (int[] c : postes) {
 			double s = r.nextDouble();
 			int altura = s < 0.5 ? 5 : s < 0.8 ? 2 : 0;
+			if (altura == 2) {
+				// o partido: o alto rasgado, com as lascas (as juntas do poste, 07/10/2026); o lado delas sai do lugar e do
+				// tamanho da praça, sem sortear (o resto do desenho não muda)
+				Estabelecimentos.postePartido(v, c[0], c[1], altura, (c[0] * 7 + c[1] * 13 + w * 3 + d) & 3);
+				continue;
+			}
 			for (int y = 1; y <= altura; y++) {
 				v.por(c[0], y, c[1], Peca.POSTE);
 			}

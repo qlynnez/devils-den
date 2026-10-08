@@ -14,7 +14,7 @@ final é a foto no jogo. Criado em 07/10/2026 para as juntas do poste (o pedido 
 CENA: rua (o poste de luz inteiro, o braço e a luminária), semaforo (o poste com o braço da avenida, a segunda cabeça na
 abraçadeira e a cabeça da ponta), quebrados (o toco, o caído partido e o arrancado, a ponta partida com a cabeça no
 chão, o amassado meio e forte), abrigo (só a estrutura: os pilares e a viga), lotes (a luminária da praça no alto do
-poste, a cruz da igreja e o poste do estacionamento) e antes (o defeito: o poste, o braço e a luminária de antes).
+poste, a cruz da igreja, o poste do estacionamento e o poste partido dos lotes, com as lascas) e antes (o defeito: o poste, o braço e a luminária de antes).
 --desenho N escolhe o N-ésimo modelo da lista do blockstate (o sorteio pela posição do jogo) em todos os blocos.
 """
 import json
@@ -264,7 +264,9 @@ def cena(nome):
         return chao(-1, 4, -1, 1) + [poste(0, y, 0) for y in range(3)] + [poste(3, y, 0) for y in range(3)] + [
             peca("cotovelo", "east", 0, 3, 0), poste(1, 3, 0, "x"), poste(2, 3, 0, "x"), peca("cotovelo", "west", 3, 3, 0)]
     if nome == "lotes":
-        return chao(-1, 8, -1, 1) + [poste(0, y, 0) for y in range(5)] + [("luminaria", {"presa": "poste"}, (0, 5, 0))] + [
+        # o poste partido dos lotes (a revisão de 07/10/2026): 2 de cano e o alto com as lascas (o TOCO_DO_POSTE do desenho)
+        partido = [poste(10, 0, 0), poste(10, 1, 0), peca("toco", "east", 10, 2, 0)]
+        return chao(-1, 11, -1, 1) + partido + [poste(0, y, 0) for y in range(5)] + [("luminaria", {"presa": "poste"}, (0, 5, 0))] + [
             poste(3, y, 0) for y in (0, 1, 3)] + [peca("cruz", "east", 3, 2, 0), poste(2, 2, 0, "x"), poste(4, 2, 0, "x")] + [
             poste(7, y, 0) for y in range(4)] + [peca("cotovelo", "north", 7, 4, 0), peca("ponta", "north", 7, 4, -1),
                                                  ("luminaria", {"presa": "braco"}, (7, 3, -1))]

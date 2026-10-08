@@ -252,12 +252,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     07/10/2026 a do mundo é a escrita, com STOP; a outra é a sem palavra), com a mesma ferrugem e a mesma
     furada, e leva a câmera para a frente das duas. ⚠ Escreve no mundo de teste;
   - `/dd postes N` (desde 07/10/2026, em VitrineDosPostes; ver [[08-cidades-e-estradas]], "As juntas do poste"): a
-    vitrine das juntas do poste, 15 peças numa fileira 10 blocos à frente de quem chamou, a cada 6 blocos, numa faixa
+    vitrine das juntas do poste, 16 peças numa fileira 10 blocos à frente de quem chamou, a cada 6 blocos, numa faixa
     de calçada com o ar limpo em cima: 0 o poste de luz inteiro, 1 caído (no toco), 2 o toco, 3 e 4 o batido meio e
     forte (as peças do PostesDeLuz); 5 o semáforo com o braço da avenida (a segunda cabeça na abraçadeira), 6 o torto
     com a ponta partida (a cabeça no chão), 7 só a estrutura (a abraçadeira vazia), 8 o caído partido no toco, 9 o
     caído arrancado, 10 o sumido (o toco); 11 o abrigo só com a estrutura; 12 a luminária da praça no poste, 13 a cruz
-    da igreja, 14 o poste do estacionamento. A câmera fica de 3/4 (da frente e da esquerda) na peça N. Os desenhos que
+    da igreja, 14 o poste do estacionamento, 15 o poste partido dos lotes (2 de cano e o alto com as lascas, desde a
+    revisão de 07/10/2026). A câmera fica de 3/4 (da frente e da esquerda) na peça N. Os desenhos que
     o blockstate sorteia pela posição variam de peça para peça. ⚠ Escreve no mundo de teste;
   - `/dd placas TIPO` (desde 07/10/2026): o mostruário da ferrugem das placas. Seis placas do TIPO (pare,
     pare_escrita, pedestre, atencao, onibus), 8 blocos à frente, na altura de quem chamou, numa faixa de

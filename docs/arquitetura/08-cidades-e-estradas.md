@@ -515,7 +515,7 @@ lê o chão da própria coluna (o buraco, a areia).
 | o quê | onde e quanto (⚑) |
 |---|---|
 | semáforo | em parte dos cruzamentos de 3 ou 4 ruas, longe das rodovias (30 blocos) e fora do centro: na metrópole, 80% dos de avenida com avenida, 40% dos de avenida com rua, 7% dos de rua com rua (no T, menos; da 0,8 do raio para fora, metade); na vila, 20% dos da cruz principal até 0,55 do raio. De 2 a 4 postes (o primeiro par na diagonal, servindo os 4 sentidos), cada um na esquina à direita de quem chega, depois do cruzamento, numa coluna sorteada do quadrado 2x2 da esquina |
-| o poste | a coluna simples (a cabeça no alto, às vezes outra embaixo dela) ou, só na metrópole, com o braço sobre a rua que cruza e a cabeça pendurada no meio da faixa (70% sobre a avenida; na avenida, às vezes outra cabeça); a altura varia 1 bloco. O estado: apagado (30%; as lentes quebradas sorteadas pela posição), torto (20%: a cabeça balançando ou tombada, a outra virada; às vezes a ponta do braço caiu com a cabeça), amassado (12%: o toco e o poste dobrado para fora, a cabeça no chão), caído (14%: o poste deitado no chão para dentro do cruzamento, a cabeça na ponta), só a estrutura (17%: sem as cabeças ou só a carcaça) e sumido (7%: o toco). Perto de uma explosão, e em 15% dos cruzamentos ("arrasados"), só caído, sumido ou estrutura. As juntas (07/10/2026): o alto do poste com braço é o cotovelo; a ponta do braço, a ponta com a abraçadeira (vazia, sem as cabeças); a cabeça do meio da avenida pende de uma abraçadeira; a ponta que caiu deixa a ponta partida; o caído deita com o pé encostado no toco partido (60%) ou arrancado com a chapa da base (40%); o sumido é o toco com as lascas |
+| o poste | a coluna simples (a cabeça no alto, às vezes outra embaixo dela) ou, só na metrópole, com o braço sobre a rua que cruza e a cabeça pendurada no meio da faixa (70% sobre a avenida; na avenida, às vezes outra cabeça); a altura varia 1 bloco. O estado: apagado (30%; as lentes quebradas sorteadas pela posição), torto (20%: a cabeça balançando ou tombada, a outra virada; às vezes a ponta do braço caiu com a cabeça), amassado (12%: o toco e o poste dobrado para fora, a cabeça no chão), caído (14%: o poste deitado no chão para dentro do cruzamento, a cabeça na ponta), só a estrutura (17%: sem as cabeças ou só a carcaça) e sumido (7%: o toco). Perto de uma explosão, e em 15% dos cruzamentos ("arrasados"), só caído, sumido ou estrutura. As juntas (07/10/2026): o alto do poste com braço é o cotovelo; a ponta do braço, a ponta com a abraçadeira (vazia, sem as cabeças); a cabeça do meio da avenida pende de uma abraçadeira; a ponta que caiu deixa a ponta partida; o caído deita com o pé encostado no toco partido (60%, as lascas para o lado em que caiu) ou arrancado com a chapa da base (40%); o sumido é o toco com as lascas. Com o braço, a cabeça sentada fica pelo menos um bloco de cano abaixo do cotovelo (na rua sem o bloco a mais, a 2 do pé; antes a 3, logo abaixo dele) |
 | faixa de pedestre | o asfalto do bioma pintado (o bloco faixa_de_pedestre, com a laje na rua de meio bloco), na primeira janela de linhas junto do cruzamento em que a pista é toda da rua (2 linhas na rua, 3 na avenida). Nos cruzamentos com semáforo, cada rua com 55%; nos outros, 30% (avenida com avenida), 25% (avenida com rua) e 10% (rua com rua) dos cruzamentos da metrópole, numa ou duas ruas; na vila, 15% (cruz principal) e 4%, numa rua. A tinta gasta de 15% a 60% em cada faixa |
 | PARE | sem semáforo: a perna do T (30%); a rua que chega na avenida (metade dos cruzamentos, 70% de cada rua); a rua que chega na cruz principal da vila (25%); nos cruzamentos de rua com rua, 10% (8% na vila), na rua que não é a preferencial. Na calçada, à direita de quem chega, antes da faixa, olhando para quem chega. Com a palavra STOP, em inglês: o dono, 07/10/2026, "Você pode escrever a palavra 'stop'; isso é válido" (Sinalizacao.PARE_COM_PALAVRA, a placa_pare_escrita; a placa_pare, sem palavra, segue registrada para o `/dd comparar_pare`) |
 | pedestres e atenção | a de pedestres antes de uma faixa sem semáforo (35%), nunca com a PARE; a de atenção em 3% dos cruzamentos sem semáforo |
@@ -562,7 +562,7 @@ Construcao, pelo desenho do prédio: `JuntasDoPoste.doVolume`) perguntam a ela:
 | ponta | o fim do braço onde pende a cabeça ou a luminária (no semáforo, sempre: a abraçadeira fica vazia sem a cabeça) | o cano vem da face do lado do poste e acaba 2 px depois do meio, com a tampa (3) ou aberta (1); a abraçadeira no meio (5,5 a 10,5, z 7 a 9) recebe o gancho da cabeça (y 16 a 22 do bloco de baixo) e o pescoço da luminária: encostam (0 px) e cabem nela |
 | abraçadeira | o meio do braço com uma cabeça embaixo (a segunda da avenida) | o braço inteiro com a abraçadeira |
 | partida | a ponta do braço do semáforo torto que caiu com a cabeça | o cano rasgado: pendendo 22,5° com as lascas, ou reto com as lascas em alturas diferentes |
-| toco | o toco do poste de luz (o de cima), o do semáforo caído e o do sumido | o cano de 8 a 12 px com as lascas para cima (dois desenhos) |
+| toco | o toco do poste de luz (o de cima), o do semáforo caído e o do sumido; desde a revisão de 07/10/2026, o alto do poste partido dos lotes (o TOCO_DO_POSTE do desenho: o estacionamento, o parque, a praça, a plataforma) | o cano de 8 a 12 px com as lascas para cima (dois desenhos); o FACING vira as lascas para o lado em que o resto caiu (no caído, o lado escolhido para a queda; no lote, o do braço que se foi) |
 | caído partido / arrancado | o primeiro pedaço do poste caído (o de luz e o do semáforo) | no chão (y 0 a 4); o partido volta 6 px para o bloco do toco e encosta na face dele (0 px), com o cano rasgado; o arrancado (o semáforo sem toco, 40%) leva a chapa da base em pé na raiz |
 | cruz | o poste com dois braços opostos (a cruz da igreja) | o cano inteiro com os dois tocos até as faces |
 
@@ -584,6 +584,22 @@ Construcao, pelo desenho do prédio: `JuntasDoPoste.doVolume`) perguntam a ela:
   abrigo com a cobertura já encostavam; o abrigo só com a estrutura (a viga) é que ganhou o cotovelo.
 - Ficaram de fora (outras áreas): o mastro de luz do aeroporto (ChaoDoAeroporto escreve o POSTE e a luminária direto) e
   a luminária do metrô; usam a luminária no teto, como antes.
+- **A revisão de 07/10/2026** (achados da revisão do código, conferidos e consertados):
+  - a escora da mão-francesa (um dos três desenhos do cotovelo) desce 2,7 px no bloco de baixo, do lado do braço, que é o
+    lado para onde a cabeça sentada olha. Na rua sem o bloco a mais, a cabeça ficava logo abaixo do cotovelo (y do pé + 3,
+    o braço em + 4), e a escora cortava a pala de cima dela. Agora a cabeça sentada fica pelo menos um bloco de cano
+    abaixo do cotovelo (`Math.min(pé + 3, topo - 2)`: nesse caso, a 2 do pé). O desenho é sorteado pelo blockstate
+    conforme a posição, por isso o conserto é na altura, não no modelo;
+  - o toco do semáforo caído recebia o rumo de quem chega antes de se saber para onde o poste caiu (em parte dos casos,
+    as lascas apontavam para o lado errado); agora ele entra depois da escolha do lado da queda, com o rumo dela, como o
+    do poste de luz;
+  - o bloco `peca_do_poste` ganhou o nome nos dois idiomas ("Peça do Poste", "Lamp Post Joint"; o NomesDosBlocosTest
+    confere que todo blockstate do mod tem nome);
+  - os postes partidos dos lotes (os de 2 ou 3 blocos, sem braço: uns 30% no estacionamento, no parque e na plataforma, e
+    a praça com 2) acabavam cortados retos e pareciam pilaretes ao lado do toco da rua. O desenho agora marca o alto
+    partido com a peça TOCO_DO_POSTE (`Estabelecimentos.postePartido`, sem sortear nada: o resto do lote não muda), e o
+    Construcao escreve o toco com as lascas. Debaixo de alguma coisa (o telhado do abrigo da plataforma), o cano chega
+    inteiro e a segura. O mastro da bandeira, as antenas e os postes das cercas não entram (não estão partidos).
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
 nela, pontosDeOnibus(trecho) dá cada ponto ({estação, comprimento, lado, abrigo}) para o ônibus parado,
@@ -753,12 +769,14 @@ poste que não sumiu, como no semáforo. A leitura do código de 07/10/2026 de m
 | o quê | medida |
 |---|---|
 | os modelos lidos dos JSON (com o giro do blockstate) | o cotovelo (os 3 desenhos, nos 4 rumos): 0 px de vão até o braço e no máximo 0,5 px acima dele (a luva); antes, o poste reto: 6 px de vão e 6 px acima. 17 ganchos e pescoços (as cabeças inteiras e as carcaças nos 4 rumos e a luminária) encostam (0 px) e cabem na abraçadeira da ponta e do meio; o pé do caído encosta no toco (0 px); a luminária da praça senta na seção do poste |
-| os semáforos e os abrigos de 4 metrópoles e 13 vilas | 702 blocos de braço, todos chegando num cotovelo virado para eles; 209 cotovelos de semáforo e 80 de abrigo (só a estrutura); 202 cabeças penduradas, todas com a ponta ou a abraçadeira em cima; 197 pontas e 12 partidas, nenhuma no meio do braço; 41 abraçadeiras no meio; 142 tocos; 75 caídos partidos (56 na calçada, no toco; 19 na pista, abaixo dele) e 46 arrancados |
+| os semáforos e os abrigos de 4 metrópoles e 13 vilas | 702 blocos de braço, todos chegando num cotovelo virado para eles; 209 cotovelos de semáforo e 80 de abrigo (só a estrutura), todos com o cano logo abaixo (desde a revisão; antes, 25 cotovelos de semáforo tinham uma cabeça sentada ali, pela sonda da revisão de 07/10/2026); 202 cabeças penduradas, todas com a ponta ou a abraçadeira em cima; 197 pontas e 12 partidas, nenhuma no meio do braço; 41 abraçadeiras no meio; 142 tocos; 75 caídos partidos (56 na calçada, no toco; 19 na pista, abaixo dele), todos com as lascas do toco para o lado da queda, e 46 arrancados |
 | os postes de luz de 40 rodovias e 40 ruas e avenidas | inteiro 1.300 (o cotovelo virado para a pista, o braço, a ponta e a luminária pendurada debaixo dela), toco 960, caído 873 (o toco e o pé encostado nele, no chão), sumido 861, batido 138 |
-| 360 lotes (estacionamento, praça, igreja, mercado, escola, parque, estação, plataforma, pátio de carga) | cotovelos: 106 no estacionamento, 66 no parque, 49 na plataforma, 31 na estação, 31 no mercado, 23 no pátio de carga; 160 cruzes nas igrejas; 301 luminárias no braço (todas com a ponta ou a abraçadeira) e 76 no alto do poste; nenhuma solta |
+| 360 lotes (estacionamento, praça, igreja, mercado, escola, parque, estação, plataforma, pátio de carga) | cotovelos: 106 no estacionamento, 66 no parque, 49 na plataforma, 31 na estação, 31 no mercado, 23 no pátio de carga; 160 cruzes nas igrejas; 301 luminárias no braço (todas com a ponta ou a abraçadeira) e 76 no alto do poste; nenhuma solta. Desde a revisão: 169 postes partidos com as lascas (50 na praça, 43 no estacionamento, 38 no parque, 25 no mercado, 13 na plataforma), todos em cima do cano e com nada em cima; nenhum poste solto de 2 ou 3 blocos cortado reto (antes, 158, fora 2 postes de cerca que perderam a tela dos dois lados) |
 
 O teste falha de verdade (provado em 07/10/2026): sem a regra na Sinalizacao, "braço solto, sem o cotovelo do poste";
-com o toco do cotovelo 1 px antes da face, o vão do cotovelo.
+com o toco do cotovelo 1 px antes da face, o vão do cotovelo. As regras da revisão também: antes do conserto, "as lascas do
+toco não olham para o lado da queda", "cabeça (ou outra coisa) sentada logo abaixo do cotovelo" e "poste partido de lote
+sem a quebra"; o NomesDosBlocosTest, sem a linha do peca_do_poste.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -871,7 +889,8 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   cobertura de cada grau e o número de escorridos). Confira pelo `/dd mobiliario`, pelo `/dd placas` e
   pelas fotos (roteiros m4a-ruas e m4a-placas), num mundo novo.
 - **As juntas do poste:** a regra, em JuntasDoPoste (a ordem da Forma é a do PecaDoPoste.Forma: acrescente no
-  fim); as peças quebradas, na Sinalizacao (o poste do semáforo) e no PostesDeLuz.pecas; os modelos, no
+  fim); as peças quebradas, na Sinalizacao (o poste do semáforo), no PostesDeLuz.pecas e, nos lotes, no
+  Estabelecimentos.postePartido (o TOCO_DO_POSTE do desenho); os modelos, no
   lab/gera_mobiliario.py (as medidas que o JuntasDoPosteTest confere estão no comentário de lá). Confira pela
   prévia (lab/previa_blocos.py), pelo teste e pela vitrine (`/dd postes N`).
 - **Os estabelecimentos:** os desenhos, o estilo, os andares, os lotes e o sorteio dos soltos ficam em

@@ -37,12 +37,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * <pre>
  * /dd postes N     põe as peças numa fileira na frente de quem chamou e leva a câmera para a peça N (de 3/4)
  * </pre>
- * As peças (de 0 a 14, da esquerda para a direita, a cada 6 blocos, 10 blocos à frente, numa faixa de calçada com o ar
+ * As peças (de 0 a 15, da esquerda para a direita, a cada 6 blocos, 10 blocos à frente, numa faixa de calçada com o ar
  * limpo em cima): o poste de luz inteiro, caído, o toco e o batido meio e forte (as peças do PostesDeLuz, como a Estrada
  * escreve); o semáforo com o braço da avenida (a segunda cabeça na abraçadeira e a da ponta), o torto com a ponta partida
  * (a cabeça no chão), só a estrutura (a abraçadeira vazia), o caído partido no toco, o caído arrancado e o sumido (o toco);
  * o abrigo só com a estrutura (os pilares e a viga); e os dos lotes: a luminária da praça no alto do poste, a cruz da
- * igreja e o poste do estacionamento. As do semáforo e do abrigo passam pela regra do plano (Sinalizacao.ligar) e pelo
+ * igreja, o poste do estacionamento e o poste partido dos lotes (o alto rasgado, com as lascas: o TOCO_DO_POSTE do
+ * desenho, desde a revisão de 07/10/2026). As do semáforo e do abrigo passam pela regra do plano (Sinalizacao.ligar) e pelo
  * escritor (Mobiliario.estado). As formas e os desenhos que o blockstate sorteia pela posição variam de peça para peça.
  * ⚠ Escreve no mundo de teste.
  */
@@ -51,7 +52,7 @@ final class VitrineDosPostes {
 	private static final String[] NOMES = {"poste de luz inteiro", "poste de luz caído (no toco)", "poste de luz toco", "poste de luz batido (meia)",
 			"poste de luz batido (forte)", "semáforo com o braço da avenida", "semáforo torto com a ponta partida", "semáforo só a estrutura",
 			"semáforo caído partido no toco", "semáforo caído arrancado", "semáforo sumido (o toco)", "abrigo só a estrutura",
-			"luminária da praça no poste", "cruz da igreja", "poste do estacionamento"};
+			"luminária da praça no poste", "cruz da igreja", "poste do estacionamento", "poste partido do lote"};
 	private static final int ESPACO = 6;
 	private static final int FRENTE = 10;
 
@@ -224,6 +225,13 @@ final class VitrineDosPostes {
 				pecas.add(new Posto(0, 4, 0, peca(JuntasDoPoste.Forma.COTOVELO, q.rumo(0, 1))));
 				pecas.add(new Posto(0, 4, 1, peca(JuntasDoPoste.Forma.PONTA, q.rumo(0, 1))));
 				pecas.add(new Posto(0, 3, 1, BlocosRuinas.LUMINARIA.defaultBlockState().setValue(Luminaria.PRESA, Luminaria.Presa.BRACO)));
+			}
+			case 15 -> {
+				// o poste partido dos lotes (o estacionamento, o parque, a praça, a plataforma): 2 de cano e o alto rasgado,
+				// as lascas para a frente (o lado do braço que se foi), como a Construcao escreve o TOCO_DO_POSTE
+				pecas.add(new Posto(0, 0, 0, BlocosRuinas.POSTE.defaultBlockState()));
+				pecas.add(new Posto(0, 1, 0, BlocosRuinas.POSTE.defaultBlockState()));
+				pecas.add(new Posto(0, 2, 0, peca(JuntasDoPoste.Forma.TOCO, q.rumo(0, 1))));
 			}
 			default -> {
 			}
