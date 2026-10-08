@@ -67,7 +67,7 @@ class PreviaDoTrilhoTest {
 
 	/** A variante que o jogo sortearia (pela posição): aqui, um sorteio fixo pela coluna, com os mesmos pesos. */
 	private static Chave comVariante(Dono d, boolean madeira) {
-		List<Peso> v = ModelosDoTrilho.variantes(d.forma(), 0, true, madeira);
+		List<Peso> v = ModelosDoTrilho.variantes(d.forma(), 2, 0, true, madeira);
 		int total = v.stream().mapToInt(Peso::peso).sum();
 		long h = (d.x() * 3129871L) ^ (d.z() * 116129781L);
 		h = h * h * 42317861L + h * 11L;
@@ -235,7 +235,7 @@ class PreviaDoTrilhoTest {
 		// as 76 formas, isoladas (a grade da vitrine)
 		List<Peca3> formas = new ArrayList<>();
 		for (int i = 0; i < FormasDoTrilho.TODAS; i++) {
-			formas.add(new Peca3((i % 10) * 4, (i / 10) * 4, Chave.trilho(i, 0, true, true, Variante.NORMAL)));
+			formas.add(new Peca3((i % 10) * 4, (i / 10) * 4, Chave.trilho(i, 2, 0, true, true, Variante.NORMAL)));
 		}
 		salvar(desenhar(formas, -3, -3, 40, 32, 2), "previa_formas.png");
 
@@ -252,5 +252,107 @@ class PreviaDoTrilhoTest {
 		}
 		salvar(desenhar(passagem, -4, -7, 34, 7, 3), "previa_passagem.png");
 		assertTrue(Files.exists(destino().resolve("previa_formas.png")));
+	}
+
+	/** A cor média de uma faixa da textura (a face de lado das caixas na prévia de lado). */
+	private static Color media(String textura, int v0, int v1) {
+		BufferedImage t = textura(textura);
+		long r = 0, g = 0, b = 0, n = 0;
+		for (int y = v0; y < v1; y++) {
+			for (int x = 0; x < 16; x++) {
+				int c = t.getRGB(x, y);
+				if ((c >>> 24) < 128) {
+					continue;
+				}
+				r += c >> 16 & 255;
+				g += c >> 8 & 255;
+				b += c & 255;
+				n++;
+			}
+		}
+		return new Color((int) (r / n), (int) (g / n), (int) (b / n));
+	}
+
+	/**
+	 * A RAMPA VISTA DE LADO (a via contínua, o ajuste do dono de 07/10/2026): uma reta em x subindo 1 em 40 por 24 blocos,
+	 * 1 em 8 (o metrô) por 12 e plana no fim, em cima o jeito de antes (cada bloco plano, o topo de 2 em 2 px: o trilho de um
+	 * acaba e o do seguinte começa 2 px acima) e embaixo o de agora (cada dono sobe da borda de entrada à de saída, em px
+	 * inteiros: o trilho, os dormentes e a laje sem degrau, também na divisa dos blocos). A face de lado de cada caixa (a
+	 * laje, os dormentes, o trilho de perto), com a subida pelo plano; a altura exagerada 3 vezes; as linhas finas são as
+	 * divisas dos blocos.
+	 */
+	@Test
+	void aRampaVistaDeLado() throws IOException {
+		int n = 40;
+		double[] h = new double[n + 1];
+		for (int k = 0; k <= n; k++) {
+			h[k] = 63.9 + Math.min(k, 24) / 40.0 + Math.max(0, Math.min(k, 36) - 24) / 8.0;
+		}
+		double escala = 4, alto = 3;
+		int largura = (int) (n * 16 * escala) + 40, faixa = 260;
+		BufferedImage img = new BufferedImage(largura, 2 * faixa, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = img.createGraphics();
+		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		g.setColor(new Color(214, 196, 170));
+		g.fillRect(0, 0, img.getWidth(), img.getHeight());
+		Color lastro = media("lastro", 0, 16), dormente = media("dormente_madeira", 0, 4), trilho = media("trilho", 2, 4);
+		double base = 16 * 63.5;
+		for (int linha = 0; linha < 2; linha++) {
+			int y0 = linha * faixa + faixa - 30;
+			java.util.function.DoubleUnaryOperator px = x -> 20 + x * escala;
+			java.util.function.DoubleUnaryOperator py = y -> y0 - (y - base) * escala * alto;
+			// as divisas dos blocos
+			g.setColor(new Color(0, 0, 0, 35));
+			for (int y = 1016; y <= 1056; y += 16) {
+				g.drawLine(0, (int) py.applyAsDouble(y), img.getWidth(), (int) py.applyAsDouble(y));
+			}
+			for (int x = 0; x <= n; x++) {
+				g.drawLine((int) px.applyAsDouble(16 * x), linha * faixa, (int) px.applyAsDouble(16 * x), linha * faixa + faixa);
+			}
+			for (int k = 0; k < n; k++) {
+				List<Caixa> caixas;
+				int linhaDoBloco;
+				if (linha == 0) {
+					// antes: o topo de 2 em 2 px no meio do passo, o bloco plano
+					int t = PerfilDoTrilho.topo((h[k] + h[k + 1]) / 2);
+					linhaDoBloco = GeometriaDoTrilho.linhaDoDono(t);
+					caixas = GeometriaDoTrilho.doDono(0, GeometriaDoTrilho.nivelDoDono(t), 0, true, Variante.NORMAL);
+				} else {
+					int e = (int) Math.round(16 * h[k]), s = (int) Math.round(16 * h[k + 1]);
+					linhaDoBloco = GeometriaDoTrilho.linhaDoDono(Math.min(e, s));
+					caixas = GeometriaDoTrilho.doDono(0, GeometriaDoTrilho.nivelDoDono(Math.min(e, s)), s - e, true, Variante.NORMAL);
+				}
+				for (Peca p : new Peca[] {Peca.LAJE, Peca.DORMENTE, Peca.TRILHO}) {
+					for (Caixa c : caixas) {
+						if (c.peca() != p || p == Peca.TRILHO && c.cz() > 8 || p == Peca.LAJE && c.cz() > 8 - 8) {
+							continue;
+						}
+						double xa, xb;
+						if (c.alinhada() || Math.abs(c.uz()) < 1e-9) {
+							xa = c.cx() - c.comprimento() / 2;
+							xb = c.cx() + c.comprimento() / 2;
+						} else {
+							xa = c.cx() - c.largura() / 2;
+							xb = c.cx() + c.largura() / 2;
+						}
+						double z = c.cz();
+						double ya = 16 * linhaDoBloco + c.baseEm(xa, z), yb = 16 * linhaDoBloco + c.baseEm(xb, z);
+						Path2D.Double f = new Path2D.Double();
+						f.moveTo(px.applyAsDouble(16 * k + xa), py.applyAsDouble(ya));
+						f.lineTo(px.applyAsDouble(16 * k + xb), py.applyAsDouble(yb));
+						f.lineTo(px.applyAsDouble(16 * k + xb), py.applyAsDouble(yb + c.altura()));
+						f.lineTo(px.applyAsDouble(16 * k + xa), py.applyAsDouble(ya + c.altura()));
+						f.closePath();
+						g.setColor(p == Peca.LAJE ? lastro : p == Peca.DORMENTE ? dormente : trilho);
+						g.fill(f);
+						g.setColor(new Color(20, 15, 10, p == Peca.LAJE ? 40 : 150));
+						g.setStroke(new BasicStroke(1));
+						g.draw(f);
+					}
+				}
+			}
+		}
+		g.dispose();
+		salvar(img, "previa_rampa_de_lado.png");
 	}
 }

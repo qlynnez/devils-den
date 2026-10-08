@@ -51,7 +51,10 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * TIPO: patio (o meio do pátio), passagem (ou nivel: o cruzamento de nível), por_cima, por_baixo, cortada, tunel (a boca),
  * viaduto, trelica, vao_caido, boca_entulhada, ramal (a agulha), para_choque, reta (o meio de uma perna reta em x ou z),
- * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado). Desde o M4A1b, também os do terminal de
+ * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado). Desde a via contínua (o ajuste do dono de
+ * 07/10/2026): rampa (o meio de um trecho de leito subindo a 80% ou mais da subida máxima por 64 blocos), rampa_curva (o mesmo
+ * numa corda), divisa (a borda de um passo numa rampa onde o dono muda de bloco: o trilho de cima emenda no de baixo) e
+ * crista (a virada do greide linear, o topo de uma lombada ou o fundo de um vale, com a curva vertical). Desde o M4A1b, também os do terminal de
  * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia; e os
  * trens e as máquinas no lugar (trem, parado, vagao_solto, descarrilado, sanfona, na_linha, empilhadeira, reach_stacker,
  * auto_de_linha): TrensNaFerrovia.
@@ -64,7 +67,7 @@ final class IrNaFerrovia {
 	}
 
 	private static final List<String> TIPOS = List.of("patio", "passagem", "nivel", "por_cima", "por_baixo", "cortada", "tunel", "viaduto", "trelica",
-			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado");
+			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "rampa", "rampa_curva", "divisa", "crista");
 	/** Os lugares do M4A1b (o terminal de carga e as estações), que não são estações de um trilho: CargaNaFerrovia. */
 	private static final List<String> DO_TERMINAL = CargaNaFerrovia.TIPOS;
 
@@ -110,6 +113,11 @@ final class IrNaFerrovia {
 				case "para_choque" -> {
 					if (t.papel() != Papel.LINHA) {
 						estacoes.add(comprimento);
+					}
+				}
+				case "rampa", "rampa_curva", "divisa", "crista" -> {
+					if (t.papel() != Papel.PATIO) {
+						estacoes.addAll(daRampa(f.obras(t), t, tipo));
 					}
 				}
 				case "reta", "diagonal", "curva" -> {
@@ -191,6 +199,63 @@ final class IrNaFerrovia {
 			}
 		}
 		saida.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
+		return saida;
+	}
+
+	/**
+	 * Os lugares da via contínua num trilho (estações): a RAMPA (o leito subindo a 80% ou mais da subida máxima nos 64
+	 * blocos em volta, um a cada 200), a mesma numa corda (RAMPA_CURVA), a DIVISA (a borda de um passo, numa rampa, em que o
+	 * dono muda de bloco: GeometriaDoTrilho.linhaDoDono) e a CRISTA (as viradas do greide, FioEsticado.viradas). Fora das
+	 * zonas de passagem e das pontas.
+	 */
+	private static List<Double> daRampa(ObrasDoTrilho o, Trilho t, String tipo) {
+		List<Double> saida = new ArrayList<>();
+		double l = t.trecho().comprimento();
+		double sub = t.papel() == Papel.RAMAL ? com.devilsden.ruinas.povoado.Ferrovias.SUBIDA_RAMAL : com.devilsden.ruinas.povoado.Ferrovias.SUBIDA_LINHA;
+		if (tipo.equals("crista")) {
+			int n = (int) Math.floor(l);
+			double[] s = new double[n + 1];
+			double[] h = new double[n + 1];
+			for (int i = 0; i <= n; i++) {
+				s[i] = i;
+				h[i] = o.alturaDaVia(i);
+			}
+			for (double v : com.devilsden.ruinas.estrada.FioEsticado.viradas(s, h, 1 / 32.0)) {
+				if (v > 100 && v < l - 100 && o.zona(v) == null) {
+					saida.add(v);
+				}
+			}
+			return saida;
+		}
+		double ultima = Double.NEGATIVE_INFINITY;
+		for (double s = 100; s < l - 100; s += 4) {
+			if (o.zona(s) != null || o.perfil().obra(s) != PerfilDoTrilho.Obra.LEITO) {
+				continue;
+			}
+			double g = (o.alturaDaVia(s + 32) - o.alturaDaVia(s - 32)) / 64;
+			if (Math.abs(g) < 0.8 * sub) {
+				continue;
+			}
+			com.devilsden.ruinas.povoado.Desenho.Passo p = com.devilsden.ruinas.povoado.Desenho.passo(t, s);
+			boolean corda = p.rumoQueSai() % 4 != 0;
+			if (tipo.equals("rampa_curva") != corda && !tipo.equals("divisa")) {
+				continue;
+			}
+			if (tipo.equals("divisa")) {
+				int a = com.devilsden.ruinas.estrada.GeometriaDoTrilho.linhaDoDono(o.topoNaBorda(p.de()));
+				int b = com.devilsden.ruinas.estrada.GeometriaDoTrilho.linhaDoDono(o.topoNaBorda(p.ate()));
+				if (a == b || p.ate() - ultima < 200) {
+					continue;
+				}
+				saida.add(p.ate());
+				ultima = p.ate();
+				continue;
+			}
+			if (s - ultima >= 200) {
+				saida.add(s);
+				ultima = s;
+			}
+		}
 		return saida;
 	}
 

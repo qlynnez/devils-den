@@ -8,12 +8,14 @@ import com.devilsden.ruinas.estrada.PerfilDoTrilho.Passagem;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Perfil;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Tipo;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.TrechoDeObra;
+import com.devilsden.ruinas.povoado.Desenho;
 import com.devilsden.ruinas.povoado.Desenho.Perna;
 import com.devilsden.ruinas.povoado.Ferrovias.Papel;
 import com.devilsden.ruinas.povoado.Ferrovias.Trilho;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.povoado.Roteador;
 
 /**
  * AS OBRAS E O ESTRAGO de um trilho (M4A1a, rodada 2; trilho.md seções 7 e 10): o que o perfil (PerfilDoTrilho) diz em
@@ -262,9 +264,102 @@ public final class ObrasDoTrilho {
 		return this.arrancados;
 	}
 
-	/** O topo do lastro em px (de 2 em 2) na estação: a função da altura do trilho (PerfilDoTrilho.topo). */
+	// ============================================================== a via contínua (o ajuste do dono, 07/10/2026)
+	/**
+	 * Na passagem de nível, a via encontra a pista com o topo do trilho no topo do trilho embutido (o boleto ACIMA_DO_PISO
+	 * acima do acostamento): o topo do lastro chega à borda da pista isto (blocos) abaixo do topo do acostamento.
+	 */
+	public static final double EMBUTIDO = (GeometriaDoTrilho.TOPO_DO_TRILHO - GeometriaDoTrilho.ACIMA_DO_PISO) / 16.0;
+
+	/**
+	 * A rampa da passagem de nível vai até isto (blocos de trilho) por bloco de diferença, além da borda da pista (proposta do
+	 * agente, a via contínua): a subida da rampa fica em até 1,5·16/RAMPA_DO_NIVEL = 0,25 px por bloco, e somada à do greide
+	 * (até 1 em 30) cabe no px por passo que a curva guarda. Nunca menos que o talude da rodovia.
+	 */
+	public static final double RAMPA_DO_NIVEL = 96;
+
+	/**
+	 * ⚑ A ALTURA DA VIA (blocos, contínua) na estação: o perfil (PerfilDoTrilho, o greide linear) e, perto de uma passagem de
+	 * NÍVEL, a rampa até a pista: a diferença até o topo do acostamento (menos EMBUTIDO: o topo do trilho de lastro encontra o
+	 * do trilho embutido) inteira na pista e sumindo (Greide.suave) ao longo de max(talude, RAMPA_DO_NIVEL·|diferença|) blocos
+	 * depois da borda dela (a borda: |s − s_cruzamento|·sen θ = a borda da rodovia). As rampas de duas passagens perto se
+	 * somam (cada uma some na ponta dela: nenhum degrau). Uma conta só, da estação: o dono, as vizinhas, a obra e os trens
+	 * leem daqui.
+	 */
+	public double alturaDaVia(double s) {
+		double h = this.perfil.altura(s);
+		for (Zona z : this.zonas) {
+			if (z.tipo() != Tipo.NIVEL || z.deTrilho()) {
+				continue;
+			}
+			double sen = Math.max(0.05, StrictMath.sin(StrictMath.toRadians(z.teta())));
+			double dif = (s < z.sTrilho() ? z.difAntes() : z.difDepois()) - EMBUTIDO;
+			double fora = Math.abs(s - z.sTrilho()) - Povoados.Via.RODOVIA.borda / sen;
+			double rampa = Math.max(Estrada.TALUDE / sen, RAMPA_DO_NIVEL * Math.abs(dif));
+			if (fora >= rampa) {
+				continue;
+			}
+			h += dif * (1 - Greide.suave(Math.max(0, fora) / rampa));
+		}
+		return h;
+	}
+
+	/**
+	 * ⚑ O topo do lastro (px absolutos, inteiro) na BORDA de um passo, na estação b: a altura da via arredondada ao px. É o
+	 * número que os dois donos vizinhos dividem: o de trás acaba nele e o da frente começa nele (a via contínua).
+	 */
+	public int topoNaBorda(double b) {
+		return (int) Math.round(16 * this.alturaDaVia(b));
+	}
+
+	/**
+	 * ⚑ O TOPO DO LASTRO CONTÍNUO (px, com fração) na estação s: em linha reta entre as bordas do passo do dono que a
+	 * contém (Desenho.passo), o mesmo plano que o modelo desenha. O topo do trilho é este mais o TOPO_DO_TRILHO: é A
+	 * função da altura do trilho, para os trens, as máquinas e os testes.
+	 */
+	public double topoDoLastro(double s) {
+		Desenho.Passo p = Desenho.passo(this.trilho, s);
+		int a = this.topoNaBorda(p.de());
+		int b = this.topoNaBorda(p.ate());
+		double u = Math.max(0, Math.min(1, (s - p.de()) / (p.ate() - p.de())));
+		return a + (b - a) * u;
+	}
+
+	/**
+	 * As bordas do dono {entrada, saída} (px absolutos) na orientação da forma: a ENTRADA é a borda da ponta −u da forma
+	 * (GeometriaDoTrilho.pontasDoPasso), que pode ser a de estação maior quando o trilho anda contra o u.
+	 */
+	public int[] bordasDoDono(Desenho.Dono d, int forma) {
+		Desenho.Passo p = Desenho.passo(this.trilho, d.estacao());
+		int a = this.topoNaBorda(p.de());
+		int b = this.topoNaBorda(p.ate());
+		return paraFrente(p, forma) ? new int[] {a, b} : new int[] {b, a};
+	}
+
+	/**
+	 * A forma é desenhada no sentido das estações (a entrada, a ponta −u dela, fica no começo do passo)? Na reta e na corda,
+	 * pelo rumo da perna contra o u da direção; na dobra, pelo rumo de quem chega contra o u do meio que chega na forma.
+	 */
+	static boolean paraFrente(Desenho.Passo p, int forma) {
+		FormasDoTrilho.Forma f = FormasDoTrilho.forma(forma);
+		int[] v;
+		double[] u;
+		if (f.tipo() == FormasDoTrilho.Tipo.DOBRA) {
+			v = Roteador.vetor(p.rumoQueChega());
+			u = FormasDoTrilho.unitario(f.lado() == 0 ? f.direcao() : f.direcao() + 1);
+		} else {
+			v = Roteador.vetor(p.rumoQueSai());
+			u = FormasDoTrilho.unitario(f.direcao());
+		}
+		return v[0] * u[0] + v[1] * u[1] > 0;
+	}
+
+	/**
+	 * O topo (px, de 2 em 2) das camadas na estação: o da coluna vizinha de um dono com o topo do lastro aqui
+	 * (GeometriaDoTrilho.topoDaVizinha), a referência da berma (− 8) e do talude.
+	 */
 	public int topo(double s) {
-		return PerfilDoTrilho.topo(this.perfil.altura(s));
+		return GeometriaDoTrilho.topoDaVizinha(this.topoNaBorda(s));
 	}
 
 	/** A zona de passagem que contém a estação (a primeira, pela estação do cruzamento), ou null. */

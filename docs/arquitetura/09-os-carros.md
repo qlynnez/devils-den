@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
 atualizado: 07/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro)
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -367,14 +367,26 @@ medidos abaixo. Conta pura, no nível 3 da ferrovia ([[10-a-ferrovia]], "Os trê
   crítica 2.7), com o fundo no piso da plataforma (20 px acima do topo do trilho), nas travas (a ±49 px do meio, ou no meio), a porta
   para um lado ou para o outro.
 - **No trilho** (`Trens.naVia`): os pivôs dos truques nas estações s ± b (b, a meia distância entre eles: `TipoDeCarro.truque`); o
-  rumo é a corda entre os dois, a inclinação sai das duas alturas (o seno é a diferença sobre 2b: cada pivô fica no topo do trilho
-  dele) e o chão é a média. **O topo do trilho é o da construção** (`Trens.topoDoTrilho`): o T do bloco dono que desenha o trilho ali
-  (o de estação mais perto, com a regra do maior T dos donos que encostam, a do PlanoDaFerrovia) mais o `TOPO_DO_TRILHO` (3 px):
-  o trem fica nos degraus de 2 px do lastro, como os blocos. **O giro dos truques** (o Mecanismo): o ângulo da tangente do trilho
-  debaixo de cada pivô a partir da frente, positivo para a direita (`Trens.giro`). A curva é feita de cordas (o trilho é uma
-  polilinha), então o truque só gira onde os dois pivôs ficam em pernas diferentes: na corda de 1/4, ±7 graus.
-- **Fora do trilho** (`Trens.Chao`): o chão da construção, pelo trilho mais perto da coluna (a coroa no T, o ombro 4 px abaixo, a
-  berma 8 px, o talude da Estrada a 45° até o chão cru, o chão cru mais longe). O veículo deitado no chão é inclinado pelo plano dele
+  rumo é a corda entre os dois, a inclinação sai das duas alturas (o seno é a diferença sobre 2b) e o chão é a média. **O topo do
+  trilho é o da construção** (`Trens.topoDoTrilho`): desde a via contínua (07/10/2026, [[10-a-ferrovia]], "A via contínua"), o
+  `ObrasDoTrilho.topoDoLastro` (o plano que o bloco dono desenha, de uma borda do passo à outra, em qualquer ponto) mais o
+  `TOPO_DO_TRILHO` (3 px). **A regra das rodas** (a via contínua): o truque se apoia nos eixos dele (`Trens.eixosDoTruque`: ±13 px no
+  vagão e no metrô, −30, 0 e 30 na locomotiva, o rodeiro do auto de linha no pivô; o TrensTest confere contra as rodas dos
+  modelos): a altura do pivô é a média do topo do trilho debaixo dos eixos (`alturaDoTruque`), e o truque se INCLINA com o trilho
+  entre os eixos de ponta, menos a inclinação do corpo (`inclinaDoTruque`; o Mecanismo, abaixo). O truque rígido deixava uma roda
+  até 1,3 px dentro do trilho onde a rampa muda de uma vez (a ponta da estação do metrô); inclinado, as rodas ficam a até 0,3 px.
+  **O giro dos truques** (o Mecanismo): o ângulo da tangente do trilho debaixo de cada pivô a partir da frente, positivo para a
+  direita (`Trens.giro`). A curva é feita de cordas (o trilho é uma polilinha), então o truque só gira onde os dois pivôs ficam em
+  pernas diferentes: na corda de 1/4, ±7 graus.
+- **A inclinação do truque** (o Mecanismo, desde 07/10/2026): `inclinaTruque0` e `inclinaTruque1` (graus, até 20), positiva sobe a
+  ponta da frente do truque (−z); guardada na ficha (as tags `inclina0` e `inclina1` do "mecanismo" da CarroBlockEntity) e
+  desenhada pelo CarroRenderer com o xRot = −inclinação (o modelo tem o X e o Y trocados: lição o-modelo-invertido-inverte-a-rotacao),
+  antes do giro (o ModelPart gira em Z, Y, X). O pivô do truque fica na altura do eixo (raioDaRoda acima do trilho: o grupo
+  "truque_k" do lab/veiculos/_trem.py). `Trens.noTruque` e `giraNoTruque` fazem a mesma conta, para os testes; o TrensTest confere o
+  sinal pela conta do jogo (as rodas da frente do truque inclinado sobem, e cada uma vai para onde a conta diz).
+- **Fora do trilho** (`Trens.Chao`): o chão da construção, pelo trilho mais perto da coluna (a coroa na laje do dono, o topo do
+  lastro contínuo; o resto da coroa e o ombro 4 px abaixo da vizinha, a berma 8 px, o talude da Estrada a 45° até o chão cru, o
+  chão cru mais longe). O veículo deitado no chão é inclinado pelo plano dele
   (as 9 amostras da caixa, até 22 graus na frente e de lado; a plataforma só na frente, pelos contêineres) e apoiado no ponto mais
   alto pela base da colisão (`Pegada.cortar`); não serve se fica um vão de mais de 0,85 debaixo dele (a seção do trilho já dá ~0,6:
   o vagão deitado por cima da valeta da berma).
@@ -488,8 +500,8 @@ ar, planta ou entulho; o do meio entra sempre, menos num bloco da via do trem (o
 na pista, o para-choque: a trava do M4A1a; o NoTrilho já tirou esse carro antes). **Só nasce veículo em chunk novo.**
 
 Desde o M4A1b, depois dos carros, **os trens e as máquinas** (`Composicoes.perto`). O trem é a exceção que fica em cima da via (o
-NoTrilho é dos carros): o chão dele é o topo do trilho, e a célula mais baixa da coluna do meio cai no bloco do trilho (no pátio,
-o trilho fica no nível 0, com o topo 3 px acima do bloco de baixo). Por isso o bloco do meio do veículo da ferrovia vai na célula
+NoTrilho é dos carros): o chão dele é o topo do trilho, e a célula mais baixa da coluna do meio cai no bloco do trilho (desde a via
+contínua, o dono fica de 2 a 17 px acima do pé do bloco dele, e o topo do trilho até 6 px dentro do bloco de cima). Por isso o bloco do meio do veículo da ferrovia vai na célula
 **mais baixa livre** da coluna do meio (ar, planta, entulho ou um pedaço de outro veículo: o contêiner em cima da plataforma) ou,
 sem nenhuma livre (o veículo baixo deitado no lastro), na camada do lastro ou do cascalho; nunca no trilho, no cais nem num carro.
 A coluna do meio é de um chunk só, e o que já está nela foi posto antes, no mesmo chunk: a ordem dos chunks não muda nada. A ficha
@@ -631,6 +643,13 @@ terminal, 07/10/2026: a fila de galpões só para nos limites de verdade, e o ch
 Os chãos são de mentira: os números que valem saem do `/dd ferrovia carga` num mundo novo (os "postos" de cada lugar) e das fotos
 (`/dd ferrovia ir` com os tipos dos trens, [[05-ferramentas-de-teste]]).
 
+### Na conta (a via contínua, 07/10/2026)
+- **Os trens na ferrovia** (ComposicoesTest): 1.758 pivôs de truque a até 0,41 px do topo do trilho que o modelo desenha (o truque
+  apoiado nos eixos: o pivô na média deles), 7.258 rodas (os eixos de cada truque, nos dois trilhos, com o giro e a inclinação do
+  truque) a até 0,29 px.
+- **No metrô** (VagoesDoMetroTest): 632 pivôs a até 0,40 px, as rodas a até 0,04 px (antes, 2,18 px: a roda não seguia o degrau
+  de 2 px; com a via contínua e o truque rígido, 1,34 px na ponta da estação).
+
 ### Na conta (VagoesDoMetroTest, 07/10/2026, M4A1c: os trens parados do metrô)
 Nas 48 cidades de teste do metrô: 83 trens e 323 vagões, todos com o volume no ar do plano do metrô, os pivôs dos truques no
 topo do trilho (0,000 px), nenhum encostado noutro; a tabela inteira está em [[11-o-metro]] ("Medido", "Os trens parados"). O
@@ -725,8 +744,11 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   dobradiça da folha no modelo (o CarrosTest confere com a conta do jogo).
 - **A faixa (o baú) sumiu e aparece o buraco:** falta a 4ª passada ou a `<tipo>_pintura2.png`.
 - **O trem flutua ou afunda na via:** o chão dele não é o topo do trilho (o lugar soma o `TOPO_DO_TRILHO` ao lastro) ou a
-  bitola mudou nas Ruínas sem gerar os modelos de novo (o TrensTest pega a roda fora do trilho). Se a regra do T da coluna mudou no
-  PlanoDaFerrovia (o maior T dos donos), o `Trens.tDaColuna` tem de mudar junto: o ComposicoesTest compara as rodas com o plano.
+  bitola mudou nas Ruínas sem gerar os modelos de novo (o TrensTest pega a roda fora do trilho). Desde a via contínua o topo do
+  trilho é o `ObrasDoTrilho.topoDoLastro`, a mesma conta do modelo: o ComposicoesTest compara os pivôs e as rodas (com o truque
+  inclinado) com o topo da laje do modelo de cada dono.
+- **Uma roda dentro do trilho onde a rampa muda:** o truque sem a inclinação (a ficha sem as tags `inclina0`/`inclina1`, o
+  CarroRenderer sem o xRot, ou os eixos do `Trens.eixosDoTruque` diferentes dos do modelo: o TrensTest pega).
 - **Um trem ou uma máquina a mais ou a menos num lugar:** uma cena sem reserva (o `asContagensDeCadaLugarSaoAsDoTerminal` compara
   com a planta do terminal); o `/dd ferrovia carga` diz se os postos conferem.
 - **Um veículo da ferrovia invisível, mas com colisão:** o bloco do meio não achou célula (a coluna do meio só no trilho ou no
@@ -777,7 +799,8 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   muda de sentido).
 - **Os trens no mundo (M4A1b):** as chances e as distâncias são as constantes do topo de `Composicoes`, `Sanfona` e `Maquinas`
   (proposta do agente); a contagem é da planta do terminal (nunca sortear trem aqui). O topo do trilho é o da construção
-  (`Trens.topoDoTrilho`), nunca o `Frota.degrau`. Um tipo de trilho novo precisa da ficha do trilho (o passo, os pivôs) e entra na
+  (`Trens.topoDoTrilho`, pelo `ObrasDoTrilho.topoDoLastro`), nunca o `Frota.degrau`. Um truque novo nos modelos (os eixos) muda o
+  `Trens.eixosDoTruque` junto (o TrensTest confere). Um tipo de trilho novo precisa da ficha do trilho (o passo, os pivôs) e entra na
   `Composicoes.compor`. A ordem do sorteio (a cena e a composição de cada trem, depois as máquinas) muda tudo o que vem depois:
   medir de novo (o ComposicoesTest) e trocar os números do Medido.
 

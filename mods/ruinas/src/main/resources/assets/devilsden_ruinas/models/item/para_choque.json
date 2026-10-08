@@ -1,5 +1,5 @@
 {
-  "parent": "devilsden_ruinas:block/ferrovia/para_choque_r0_n0_madeira",
+  "parent": "devilsden_ruinas:block/ferrovia/para_choque_r0_a0_madeira",
   "display": {
     "gui": {
       "rotation": [

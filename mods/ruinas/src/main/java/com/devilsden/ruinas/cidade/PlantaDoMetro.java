@@ -7,6 +7,9 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import com.devilsden.ruinas.estrada.Envelope;
+import com.devilsden.ruinas.estrada.FioEsticado;
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
+import com.devilsden.ruinas.estrada.PerfilDoTrilho;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
@@ -27,7 +30,10 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  *   funda, ligadas por escadas), e as do meio, a cada 2 a 3 quarteirões. A linha acaba RABICHO blocos depois da última,
  *   no para-choque.
  * - O PERFIL: a cota do trilho acompanha a avenida (o asfalto vem da planta, sem medir o chão), plana na estação, com a
- *   subida de até SUBIDA entre elas (o Envelope); a estação que não cabe é recusada.
+ *   subida de até SUBIDA entre elas (o Envelope); a estação que não cabe é recusada. Desde a via contínua (o ajuste do dono
+ *   de 07/10/2026), o greide é o fio esticado (FioEsticado) no tubo, a até PerfilDoTrilho.FOLGA_DO_GREIDE da cota que segue
+ *   a avenida, com as curvas verticais e as 3 fileiras de cada ponta planas (o para-choque); as BORDAS entre as fileiras
+ *   ficam em px inteiros (o bloco dono de cada fileira sobe de uma à outra, como na ferrovia).
  * - OS ACESSOS: a escada de concreto num lote reservado logo depois da calçada da avenida (as colunas 9 a 13 a partir do
  *   eixo), ou na praça; a cobertura, a grade e o totem com o símbolo. A estação sem acesso é recusada (menos a baldeação).
  * - O ESTRAGO: o desabamento que corta o túnel, o monte que deixa passar, o afundamento que abre a pista (só na rasa),
@@ -52,6 +58,12 @@ public final class PlantaDoMetro {
 	static final int BORDA = 32;
 	/** A subida máxima do trilho no túnel (as ruas sobem até 1 em 12; a estação plana perde altura e o túnel recupera). */
 	public static final double SUBIDA = 1.0 / 8;
+	/** O raio vertical (blocos) das curvas do greide do metrô, e as fileiras planas de cada ponta (o para-choque). Proposta do agente. */
+	static final double RAIO_VERTICAL = 400;
+	static final int PONTA_PLANA = 3;
+	/** A saída do trecho plano preso: a parábola de raio RAIO_DA_SAIDA fileiras, por SAIDA fileiras (1 em 8 em 8 fileiras). */
+	static final double RAIO_DA_SAIDA = 64;
+	static final int SAIDA = 16;
 	/** A distância mínima entre duas estações da mesma linha (a caixa e um pedaço de túnel). */
 	static final int ESPACO_MINIMO = 64;
 	/** A funda fica debaixo da rasa nas fileiras a até CRUZAMENTO da esquina, com o topo dela DEBAIXO abaixo da cota da rasa. */
@@ -118,13 +130,41 @@ public final class PlantaDoMetro {
 	/**
 	 * Uma linha: reta, debaixo da avenida k do eixo. s é a coordenada ao longo dela a partir do centro (no norte-sul, z =
 	 * base + s e x = eixo + lado; no leste-oeste, x = base + s e z = eixo + lado). A via vai de 'de' a 'ate'; topo[s − de]
-	 * é o topo do lastro em px (de 2 em 2, a regra da ferrovia) e asfalto[s − de] a altura do asfalto da avenida ali.
-	 * A cor é a do PAINEL (0 vermelho, 1 azul, 2 verde, 3 amarelo).
+	 * é o topo do lastro no meio da fileira em px (de 2 em 2, a regra das camadas: as cascas, as plataformas e as passarelas
+	 * contam dele) e asfalto[s − de] a altura do asfalto da avenida ali. bordas[s − de] e bordas[s − de + 1] são o topo do
+	 * lastro (px inteiros) nas bordas de trás e da frente da fileira s: o bloco dono dela sobe de uma à outra (a via
+	 * contínua). A cor é a do PAINEL (0 vermelho, 1 azul, 2 verde, 3 amarelo).
 	 */
 	public record Linha(int numero, boolean norteSul, int k, int eixo, int base, int de, int ate, Classe classe, int cor, boolean madeira,
-			int[] topo, double[] asfalto, long semente) {
+			int[] topo, double[] asfalto, long semente, int[] bordas) {
 		public int topoEm(int s) {
 			return this.topo[Math.max(0, Math.min(this.topo.length - 1, s - this.de))];
+		}
+
+		/** O topo do lastro (px inteiros) na borda de trás (a de s menor) da fileira s. */
+		public int bordaAntes(int s) {
+			return this.bordas[Math.max(0, Math.min(this.bordas.length - 2, s - this.de))];
+		}
+
+		/** O topo do lastro (px inteiros) na borda da frente (a de s maior) da fileira s. */
+		public int bordaDepois(int s) {
+			return this.bordas[Math.max(1, Math.min(this.bordas.length - 1, s - this.de + 1))];
+		}
+
+		/**
+		 * ⚑ O topo do lastro contínuo (px, com fração) na coordenada u ao longo da linha (u = s + 0,5 é o meio da fileira s):
+		 * em linha reta entre as bordas, o plano que o bloco dono desenha. O topo do trilho é este mais o TOPO_DO_TRILHO.
+		 */
+		public double topoDoLastro(double u) {
+			int s = (int) Math.floor(u);
+			double f = u - s;
+			if (s < this.de) {
+				return this.bordas[0];
+			}
+			if (s > this.ate) {
+				return this.bordas[this.bordas.length - 1];
+			}
+			return this.bordaAntes(s) + (this.bordaDepois(s) - this.bordaAntes(s)) * f;
 		}
 
 		/** O topo do lastro (a cota) em blocos, na fileira s. */
@@ -621,7 +661,7 @@ public final class PlantaDoMetro {
 			}
 			numero[i] = this.linhas.size();
 			this.linhas.add(new Linha(this.linhas.size(), l.norteSul(), l.k(), l.eixo(), l.base(), l.de(), l.ate(), l.classe(), l.cor(),
-					l.madeira(), l.topo(), l.asfalto(), l.semente()));
+					l.madeira(), l.topo(), l.asfalto(), l.semente(), l.bordas()));
 		}
 		for (int i = 0; i < eixos.size(); i++) {
 			if (numero[i] < 0) {
@@ -888,13 +928,148 @@ public final class PlantaDoMetro {
 		double[] hi3 = hi.clone();
 		Envelope.envoltoria(lo3, hi3, sub);
 		double[] cota = Envelope.limitar(alvo, lo3, hi3, sub);
+		cota = greideLinear(cota, lo3, hi3, sub);
 		int[] topo = new int[n];
 		for (int r = 0; r < n; r++) {
 			topo[r] = 2 * (int) Math.round(8 * cota[r]);
 		}
+		int[] bordas = new int[n + 1];
+		for (int k = 0; k <= n; k++) {
+			double b = k == 0 ? cota[0] : k == n ? cota[n - 1] : (cota[k - 1] + cota[k]) / 2;
+			bordas[k] = (int) Math.round(16 * b);
+		}
+		// a rampa de cada fileira cabe no bloco (até 2 px: 1 em 8): o arredondamento de duas bordas com a subida inteira entre
+		// elas (2 px) pode dar 3 por um resto de ponto flutuante; uma ida e uma volta acertam (a borda é a mesma dos dois donos)
+		int rampaMaxima = GeometriaDoTrilho.RAMPA_DA_RETA;
+		for (int k = 1; k <= n; k++) {
+			bordas[k] = Math.max(bordas[k - 1] - rampaMaxima, Math.min(bordas[k - 1] + rampaMaxima, bordas[k]));
+		}
+		for (int k = n - 1; k >= 0; k--) {
+			bordas[k] = Math.max(bordas[k + 1] - rampaMaxima, Math.min(bordas[k + 1] + rampaMaxima, bordas[k]));
+		}
 		long semente = Povoados.mistura(this.semente ^ (i + 1) * 0x632BE59BD9B4E019L);
 		boolean madeira = this.dado(semente, 0, C_DORMENTE) < 0.2;
-		return new Linha(i, e.norteSul(), e.k(), eixoDoMundo, base, de, ate, c, cor, madeira, topo, asfalto, semente);
+		return new Linha(i, e.norteSul(), e.k(), eixoDoMundo, base, de, ate, c, cor, madeira, topo, asfalto, semente, bordas);
+	}
+
+	/**
+	 * O GREIDE LINEAR do metrô (a via contínua, o ajuste do dono de 07/10/2026; proposta do agente): a cota que segue a
+	 * avenida (de degrau em degrau, com as lombadas de um bloco) vira o fio esticado no tubo [lo, hi] (já apertado pela
+	 * envoltória), a até PerfilDoTrilho.FOLGA_DO_GREIDE dela, com as curvas verticais (RAIO_VERTICAL) que cabem no tubo, e
+	 * as PONTA_PLANA fileiras de cada ponta planas num múltiplo de 2 px (o para-choque). Se as pontas não couberem, ficam
+	 * como estavam. A estação continua plana (o tubo dela é um pino).
+	 */
+	static double[] greideLinear(double[] cota, double[] lo, double[] hi, double[] sub) {
+		int n = cota.length;
+		double[] lo4 = lo.clone();
+		double[] hi4 = hi.clone();
+		double[] base = cota;
+		if (n > 2 * PONTA_PLANA + 2) {
+			for (int ponta = 0; ponta < 2; ponta++) {
+				int r = ponta == 0 ? 0 : n - PONTA_PLANA;
+				// o múltiplo de 2 px mais perto da cota que cabe no tubo das fileiras da ponta
+				double de = Double.NEGATIVE_INFINITY;
+				double ate = Double.POSITIVE_INFINITY;
+				for (int k = r; k < r + PONTA_PLANA; k++) {
+					de = Math.max(de, lo4[k]);
+					ate = Math.min(ate, hi4[k]);
+				}
+				double perto = Math.round(8 * cota[ponta == 0 ? 1 : n - 2]) / 8.0;
+				double v = Double.NaN;
+				for (double c : new double[] {perto, perto - 0.125, perto + 0.125, perto - 0.25, perto + 0.25}) {
+					if (Double.isNaN(v) && c >= de - 1e-9 && c <= ate + 1e-9) {
+						v = c;
+					}
+				}
+				if (Double.isNaN(v)) {
+					continue;
+				}
+				for (int k = r; k < r + PONTA_PLANA; k++) {
+					lo4[k] = v;
+					hi4[k] = v;
+				}
+			}
+			if (Envelope.envoltoria(lo4, hi4, sub)) {
+				base = Envelope.limitar(cota, lo4, hi4, sub);
+			} else {
+				lo4 = lo.clone();
+				hi4 = hi.clone();
+				Envelope.envoltoria(lo4, hi4, sub);
+			}
+		}
+		// a saída de cada trecho plano preso (a estação, a ponta): a parábola de raio RAIO_DA_SAIDA em volta da altura dele
+		// (k fileiras longe, até k²/2R acima ou abaixo): o greide sai do plano devagar, e o vagão parado na ponta da estação
+		// não fica com uma roda dentro do trilho. Onde o tubo não deixa (a avenida cai logo depois), fica como estava
+		double[] lo5 = lo4.clone();
+		double[] hi5 = hi4.clone();
+		for (int r = 0; r < n; r++) {
+			if (hi4[r] - lo4[r] > 1e-9) {
+				continue;
+			}
+			boolean preso = r > 0 && hi4[r - 1] - lo4[r - 1] <= 1e-9 || r + 1 < n && hi4[r + 1] - lo4[r + 1] <= 1e-9;
+			if (!preso) {
+				continue;
+			}
+			for (int k = 1; k <= SAIDA; k++) {
+				for (int q : new int[] {r - k, r + k}) {
+					if (q >= 0 && q < n && hi4[q] - lo4[q] > 1e-9) {
+						double d = k * k / (2.0 * RAIO_DA_SAIDA);
+						lo5[q] = Math.max(lo5[q], lo4[r] - d);
+						hi5[q] = Math.min(hi5[q], lo4[r] + d);
+					}
+				}
+			}
+		}
+		double[] lo6 = lo5.clone();
+		double[] hi6 = hi5.clone();
+		boolean cabe = Envelope.envoltoria(lo6, hi6, sub);
+		for (int r = 0; r < n && cabe; r++) {
+			cabe = base[r] >= lo6[r] - 2 && base[r] <= hi6[r] + 2;
+		}
+		if (cabe) {
+			lo4 = lo6;
+			hi4 = hi6;
+			base = Envelope.limitar(base, lo4, hi4, sub);
+		}
+		double[] s = new double[n];
+		double[] a = new double[n];
+		double[] b = new double[n];
+		for (int r = 0; r < n; r++) {
+			s[r] = r;
+			a[r] = Math.min(base[r], Math.max(lo4[r], base[r] - PerfilDoTrilho.FOLGA_DO_GREIDE));
+			b[r] = Math.max(base[r], Math.min(hi4[r], base[r] + PerfilDoTrilho.FOLGA_DO_GREIDE));
+		}
+		double[][] fio = FioEsticado.esticar(s, a, b, base[0], base[n - 1]);
+		double[] tLo = lo4;
+		double[] tHi = hi4;
+		double[][] curvas = FioEsticado.curvas(fio[0], fio[1], RAIO_VERTICAL, 0.5, 4, 1, (s0, s1, f) -> {
+			for (int r = (int) Math.ceil(s0); r <= Math.floor(s1); r++) {
+				double v = f.applyAsDouble(r);
+				if (r >= 0 && r < n && (v < tLo[r] - 1e-9 || v > tHi[r] + 1e-9)) {
+					return false;
+				}
+			}
+			return true;
+		});
+		double[] saida = new double[n];
+		for (int r = 0; r < n; r++) {
+			saida[r] = Math.max(tLo[r], Math.min(tHi[r], interpolar(curvas[0], curvas[1], r)));
+		}
+		// a subida de fileira a fileira, por garantia (o fio e a curva já respeitam)
+		return Envelope.limitar(saida, tLo, tHi, sub);
+	}
+
+	/** O valor em 'x' pela tabela (xs, ys), em linha reta; preso nas pontas. */
+	private static double interpolar(double[] xs, double[] ys, double x) {
+		if (x <= xs[0]) {
+			return ys[0];
+		}
+		for (int i = 1; i < xs.length; i++) {
+			if (x <= xs[i]) {
+				return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+			}
+		}
+		return ys[ys.length - 1];
 	}
 
 	/** O valor de meio em meio bloco dentro de [lo, hi] mais perto do alvo; NaN se não há. */

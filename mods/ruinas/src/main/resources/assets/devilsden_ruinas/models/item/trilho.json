@@ -1,5 +1,5 @@
 {
-  "parent": "devilsden_ruinas:block/ferrovia/trilho_f0_n0_inteiro_madeira_normal",
+  "parent": "devilsden_ruinas:block/ferrovia/trilho_f0_n2_r0_inteiro_madeira_normal",
   "display": {
     "gui": {
       "rotation": [

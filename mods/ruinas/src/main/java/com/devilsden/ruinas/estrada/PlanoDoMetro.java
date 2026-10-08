@@ -53,9 +53,12 @@ public final class PlanoDoMetro {
 		AZULEJO,
 		/** O lastro da ferrovia em camadas: v = camadas (1 a 8). */
 		LASTRO,
-		/** O bloco dono da via (Trilho.estado): v = nível | estado << 3 (0 inteiro, 1 só os dormentes) | madeira << 4 | rumo z << 5. */
+		/**
+		 * O bloco dono da via (Trilho.estado, a via contínua): v = a ALTURA da reta (GeometriaDoTrilho.altura: o nível e a
+		 * rampa, 0 a 79) | estado << 7 (0 inteiro, 1 só os dormentes) | madeira << 8 | rumo z << 9.
+		 */
 		TRILHO,
-		/** O para-choque da ferrovia no fim da linha: v = rumo (0 a 7) | nível << 3 | madeira << 6. */
+		/** O para-choque da ferrovia no fim da linha: v = rumo (0 a 7) | altura (0 a 7: o topo em 2 + 2a px) << 3 | madeira << 6. */
 		PARA_CHOQUE,
 		CALCADA,
 		/** As lajes: v = 0 embaixo, 1 em cima, 2 dupla. */
@@ -330,35 +333,47 @@ public final class PlanoDoMetro {
 	}
 
 	/**
-	 * A via na coluna a d colunas do eixo dela (d de −1 a 1; o dono em 0): o lastro cheio em Y − 1 e, em Y, o dono (o trilho,
-	 * ou o para-choque na ponta) ou o lastro em camadas. O trilho arrancado deixa os dormentes, ou só o lastro.
+	 * A via na coluna a d colunas do eixo dela (d de −1 a 1; o dono em 0), pela via contínua (as bordas da fileira em px
+	 * inteiros, Linha.bordaAntes e bordaDepois): o dono (o trilho, ou o para-choque na ponta) no bloco da linha da borda mais
+	 * baixa (GeometriaDoTrilho.linhaDoDono), com o nível e a rampa, em cima do lastro cheio; as vizinhas em camadas, 1 ou 2
+	 * px abaixo da borda mais baixa (GeometriaDoTrilho.topoDaVizinha), em cima do lastro cheio. O trilho arrancado deixa os
+	 * dormentes, ou só o lastro (as camadas das vizinhas). 'topo' (o meio da fileira) fica para as cascas.
 	 */
 	private static void via(Ref r, int s, int lado, int d, int topo) {
 		Linha l = r.l();
-		int y = Math.floorDiv(topo, 16);
-		int n = Math.floorMod(topo, 16) / 2;
-		r.peca(s, lado, y - 1, Material.LASTRO, 8);
-		if (d != 0) {
+		int entrada = l.bordaAntes(s);
+		int saida = l.bordaDepois(s);
+		int menor = Math.min(entrada, saida);
+		Arrancado a = d == 0 ? r.m().arrancadoEm(l.numero(), s) : null;
+		boolean ponta = s == l.de() || s == l.ate();
+		if (d != 0 || !ponta && a != null && a.soLastro()) {
+			int t = GeometriaDoTrilho.topoDaVizinha(menor);
+			int y = Math.floorDiv(t, 16);
+			int n = Math.floorMod(t, 16) / 2;
+			r.peca(s, lado, y - 1, Material.LASTRO, 8);
 			if (n > 0) {
 				r.peca(s, lado, y, Material.LASTRO, n);
 			}
 			return;
 		}
 		int madeira = l.madeira() ? 1 : 0;
-		if (s == l.de() || s == l.ate()) {
+		if (ponta) {
+			// a ponta é plana, de 2 em 2 px (PlantaDoMetro.greideLinear): o para-choque
+			int t = GeometriaDoTrilho.CAMADA * Math.floorDiv(menor, GeometriaDoTrilho.CAMADA);
+			int y = GeometriaDoTrilho.linhaDoDono(t);
+			int altura = Math.max(0, Math.min(GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE - 1,
+					(GeometriaDoTrilho.nivelDoDono(t) - GeometriaDoTrilho.NIVEL_DO_DONO_DE) / GeometriaDoTrilho.CAMADA));
 			int rumo = s == l.ate() ? (l.norteSul() ? 2 : 0) : (l.norteSul() ? 6 : 4);
-			r.peca(s, lado, y, Material.PARA_CHOQUE, rumo | n << 3 | madeira << 6);
+			r.peca(s, lado, y - 1, Material.LASTRO, 8);
+			r.peca(s, lado, y, Material.PARA_CHOQUE, rumo | altura << 3 | madeira << 6);
 			return;
 		}
-		Arrancado a = r.m().arrancadoEm(l.numero(), s);
-		if (a != null && a.soLastro()) {
-			if (n > 0) {
-				r.peca(s, lado, y, Material.LASTRO, n);
-			}
-			return;
-		}
+		int y = GeometriaDoTrilho.linhaDoDono(menor);
+		int rampa = Math.max(-GeometriaDoTrilho.RAMPA_DA_RETA, Math.min(GeometriaDoTrilho.RAMPA_DA_RETA, saida - entrada));
+		int altura = GeometriaDoTrilho.altura(false, GeometriaDoTrilho.nivelDoDono(menor), rampa);
 		int estado = a != null ? 1 : 0;
-		r.peca(s, lado, y, Material.TRILHO, n | estado << 3 | madeira << 4 | (l.norteSul() ? 1 : 0) << 5);
+		r.peca(s, lado, y - 1, Material.LASTRO, 8);
+		r.peca(s, lado, y, Material.TRILHO, altura | estado << 7 | madeira << 8 | (l.norteSul() ? 1 : 0) << 9);
 	}
 
 	/**

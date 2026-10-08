@@ -35,10 +35,11 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
  * O plano da ferrovia no chunk (M4A1a, rodada 2), com chão de mentira, trilhos e rodovias retos (os ajudantes do
- * PerfilDoTrilhoTest): a seção (as faixas, as alturas de 4 e 8 px, o talude até 19,5), a regra do maior T (nenhum
- * dormente voando: toda coluna que um dono desenha por cima fica no T dele ou acima), e a passagem: o trilho só mexe na
- * faixa da rodovia no dono da zona de NÍVEL (embutido), por cima no POR_CIMA (sem pilar), debaixo da ponte no POR_BAIXO, e
- * nunca na CORTADA (que para antes, só com o lastro).
+ * PerfilDoTrilhoTest): a seção (as faixas, as alturas de 4 e 8 px, o talude até 19,5), a laje que cobre as vizinhas (a via
+ * contínua, 07/10/2026: toda coluna que um dono desenha por cima fica 1 ou 2 px abaixo da laje dele, nunca no plano dela nem
+ * acima), e a passagem: o trilho só mexe na faixa da rodovia no dono da zona de NÍVEL (embutido), por cima no POR_CIMA (sem
+ * pilar), debaixo da ponte no POR_BAIXO, e nunca na CORTADA (que para antes, só com o lastro); a rampa do NÍVEL chega no
+ * trilho embutido sem degrau.
  */
 class PlanoDaFerroviaTest {
 	private static final Povoados POVOADOS = new Povoados(42, (x, z) -> false);
@@ -97,11 +98,16 @@ class PlanoDaFerroviaTest {
 					assertEquals(esperada, c.faixa(), "a faixa em " + c.x() + ", " + c.z());
 					assertTrue(a <= 19, "coluna fora do alcance: " + c.z());
 					assertEquals(c.x(), c.estacao(), 1e-9);
+					// o passo do dono da mesma estação (na reta, só ele encosta na vizinha): as bordas em px inteiros
+					int menor = Math.min(o.topoNaBorda(c.x() - 0.5), o.topoNaBorda(c.x() + 0.5));
 					if (a <= 2) {
-						// na reta, a vizinha tem o T do dono da mesma estação
-						assertEquals(o.topo(c.x()), c.topoDaVia(), "o T da vizinha em " + c.x() + ", " + c.z());
+						assertEquals(menor, c.topoDaVia(), "o topo da via na vizinha em " + c.x() + ", " + c.z());
 					}
-					assertEquals(c.topoDaVia() - (a <= 1 ? 0 : a == 2 ? 4 : 8), c.topo());
+					int esperado = c.dono() ? menor : a <= 1 ? GeometriaDoTrilho.topoDaVizinha(menor) : a == 2 ? GeometriaDoTrilho.topoDaVizinha(menor) - 4
+							: o.topo(c.x()) - 8;
+					if (!c.dono() || c.estado() != Estado.SO_LASTRO) {
+						assertEquals(esperado, c.topo(), "o topo em " + c.x() + ", " + c.z());
+					}
 					assertEquals(c.z() == 0, c.dono(), "o dono fica no eixo");
 					if (c.dono()) {
 						assertEquals(FormasDoTrilho.reta(0), c.forma());
@@ -115,7 +121,12 @@ class PlanoDaFerroviaTest {
 		assertEquals(7 * 16 * 39, colunas);
 	}
 
-	/** O passo de cada dono contra a coluna: a regra do maior T (trilho.md 2). */
+	/**
+	 * O passo de cada dono contra a coluna (a via contínua): a coluna da coroa e do ombro que um dono desenha por cima (o
+	 * passo dele encosta nela, trilho.md 2) fica abaixo da laje dele, nunca no plano dela (as faces de cima brigariam) nem
+	 * acima (a camada furaria a laje e cobriria os dormentes); e a da coroa fica no máximo 2 px abaixo do dono mais baixo que
+	 * encosta (a laje cobre a fresta: a base dela vai até o pé do bloco do dono).
+	 */
 	private static void nenhumDormenteVoando(FerroviaNoChao f, Trilho t, double s0, double s1, String nome) {
 		ObrasDoTrilho o = f.obras(t);
 		int conferidas = 0;
@@ -132,22 +143,30 @@ class PlanoDaFerroviaTest {
 				Posicao q = Povoados.posicao(t.trecho(), c.x() + 0.5, c.z() + 0.5);
 				double r = 0.5 * (Math.abs(q.dirX()) + Math.abs(q.dirZ()));
 				int encostam = 0;
+				int menor = Integer.MAX_VALUE;
 				for (Dono e : donos.values()) {
 					if (Math.abs(e.x() - c.x()) > 3 || Math.abs(e.z() - c.z()) > 3) {
 						continue;
 					}
 					if (Math.abs(e.estacao() - c.estacao()) < PlanoDaFerrovia.passo(e.direcao()) / 2 + r - 1e-6) {
 						encostam++;
-						assertTrue(c.topoDaVia() >= o.topo(e.estacao()),
-								nome + ": a coluna " + c.x() + ", " + c.z() + " abaixo do dono " + e.x() + ", " + e.z());
+						int[] b = o.bordasDoDono(e, FormaDoDono.forma(e));
+						menor = Math.min(menor, Math.min(b[0], b[1]));
+						if (!c.dono()) {
+							assertTrue(c.topo() <= Math.min(b[0], b[1]) - 1,
+									nome + ": a coluna " + c.x() + ", " + c.z() + " no plano da laje do dono " + e.x() + ", " + e.z() + " ou acima");
+						}
 					}
+				}
+				if (!c.dono() && c.faixa() == Faixa.COROA && encostam > 0) {
+					assertTrue(c.topo() >= menor - 2, nome + ": a coluna " + c.x() + ", " + c.z() + " mais de 2 px abaixo da laje");
 				}
 				empates += encostam > 1 ? 1 : 0;
 				conferidas++;
 			}
 		}
 		assertTrue(conferidas > 100, nome + ": poucas colunas conferidas");
-		System.out.printf(Locale.ROOT, "[medida] %s: %d colunas da coroa e do ombro; %d com mais de um dono encostando (o maior T)%n", nome,
+		System.out.printf(Locale.ROOT, "[medida] %s: %d colunas da coroa e do ombro; %d com mais de um dono encostando (o mais baixo)%n", nome,
 				conferidas, empates);
 	}
 
@@ -300,6 +319,12 @@ class PlanoDaFerroviaTest {
 		}
 	}
 
+	/**
+	 * A rampa da passagem de nível (a via contínua): o trilho de lastro chega na pista com o topo do trilho no do trilho
+	 * embutido (o topo do lastro EMBUTIDO abaixo do acostamento: ObrasDoTrilho.alturaDaVia). Entre dois donos de lastro,
+	 * nenhum degrau (as bordas são as mesmas); do último de lastro para o embutido, só o ACIMA_DO_PISO (0,1 px) e o
+	 * arredondamento ao px; dentro da pista, o degrau da própria pista (a laje contra o acostamento, 8 px).
+	 */
 	@Test
 	void aRampaDoNivelNaoTemDegrau() {
 		// a rodovia num aterro baixo (o asfalto 2 blocos acima do chão em volta): o trilho chega nela pela rampa
@@ -311,9 +336,12 @@ class PlanoDaFerroviaTest {
 		ObrasDoTrilho o = f.obras(t);
 		Zona z = o.zonas().get(0);
 		assertEquals(Tipo.NIVEL, z.tipo());
-		int maior = 0;
-		Integer antes = null;
-		for (int x = (int) (z.sTrilho() - z.zona()); x <= z.sTrilho() + z.zona(); x++) {
+		double deLastro = 0;
+		double naEmenda = 0;
+		double naPista = 0;
+		int emendas = 0;
+		Coluna antes = null;
+		for (int x = (int) (z.sTrilho() - z.zona()) - 4; x <= z.sTrilho() + z.zona() + 4; x++) {
 			int cx = Math.floorDiv(x, 16);
 			Coluna dono = null;
 			for (Coluna c : plano(f, rods, cx, 0).colunas()) {
@@ -322,15 +350,37 @@ class PlanoDaFerroviaTest {
 				}
 			}
 			assertNotNull(dono, "sem o dono em " + x);
-			int topo = dono.cruza() == Cruza.PISTA ? 16 * ((dono.extra() >> 2) + 1) + ((dono.extra() & 3) == 1 ? 8 : 0) : dono.topoDaVia();
 			if (antes != null) {
-				maior = Math.max(maior, Math.abs(topo - antes));
+				double d = Math.abs(topoDoTrilho(dono, true) - topoDoTrilho(antes, false));
+				boolean pista = dono.cruza() == Cruza.PISTA, pistaAntes = antes.cruza() == Cruza.PISTA;
+				if (!pista && !pistaAntes) {
+					deLastro = Math.max(deLastro, d);
+					emendas++;
+				} else if (pista != pistaAntes) {
+					naEmenda = Math.max(naEmenda, d);
+				} else {
+					naPista = Math.max(naPista, d);
+				}
 			}
-			antes = topo;
+			antes = dono;
 		}
-		// o maior é o meio bloco da própria pista: a laje da pista contra o acostamento, que é de bloco inteiro (Estrada); a
-		// rampa em si sobe de 2 em 2 px
-		assertTrue(maior <= 8, "um degrau de " + maior + " px ao longo da rampa");
-		System.out.printf(Locale.ROOT, "[medida] a rampa da passagem de nível: o maior degrau entre donos vizinhos, %d px%n", maior);
+		assertTrue(emendas > 20, "só " + emendas + " emendas de lastro");
+		assertEquals(0, deLastro, 1e-9, "um degrau de " + deLastro + " px entre dois donos de lastro na rampa");
+		assertTrue(naEmenda <= 0.6, "um degrau de " + naEmenda + " px do lastro para o trilho embutido");
+		assertTrue(naPista <= 8, "um degrau de " + naPista + " px dentro da pista");
+		System.out.printf(Locale.ROOT, "[medida] a rampa da passagem de nível: entre donos de lastro %.2f px, do lastro para o embutido %.2f px, "
+				+ "na pista %.2f px%n", deLastro, naEmenda, naPista);
+	}
+
+	/**
+	 * O topo do trilho (px do mundo) do dono numa ponta do passo (na reta em x que anda para +x: a entrada é a de x menor):
+	 * o de lastro, a borda mais o TOPO_DO_TRILHO; o embutido, o topo do piso (o bloco ou a laje) mais o ACIMA_DO_PISO.
+	 */
+	private static double topoDoTrilho(Coluna c, boolean entrada) {
+		if (c.cruza() == Cruza.PISTA) {
+			return 16 * ((c.extra() >> 2) + 1) + ((c.extra() & 3) == 1 ? 8 : 0) + GeometriaDoTrilho.ACIMA_DO_PISO;
+		}
+		int e = c.topo() + Math.max(0, -c.rampa()), sai = c.topo() + Math.max(0, c.rampa());
+		return (entrada ? e : sai) + GeometriaDoTrilho.TOPO_DO_TRILHO;
 	}
 }

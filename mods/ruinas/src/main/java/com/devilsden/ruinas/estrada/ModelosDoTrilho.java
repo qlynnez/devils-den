@@ -15,8 +15,13 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Variante;
 /**
  * Os modelos da ferrovia feitos em código (M4A1a): a CHAVE de cada modelo (o que ele desenha), o nome do modelo
  * ("devilsden_ruinas:block/ferrovia/..." — não há arquivo: quem responde é o ModelosDosTrilhos do cliente), as
- * texturas, as variantes com peso do TRILHO e a lista de todos os modelos que o jogo assa. Conta pura: o cliente só
- * transforma as caixas em elementos, e o teste conta os modelos e os quads (a memória).
+ * texturas, as variantes com peso do TRILHO e a lista de todas as chaves. Conta pura: o cliente só transforma as caixas
+ * em elementos (e inclina os vértices pelo plano da via), e o teste conta as chaves e os quads (a memória).
+ *
+ * Desde a via contínua (07/10/2026) o dono do trilho tem o nível de 2 a 17 px e a rampa: são 12.032 chaves de trilho e de
+ * curva. O jogo NÃO assa todas de uma vez: o bloco do trilho e o da curva têm um modelo só cada, que monta os quads de cada
+ * estado na primeira vez que ele aparece na tela e guarda (ModelosDosTrilhos). Os nomes "block/ferrovia/trilho_..."
+ * continuam para o item e para o teste.
  */
 public final class ModelosDoTrilho {
 	/** A pasta (sem arquivo) dos modelos feitos em código. */
@@ -28,22 +33,28 @@ public final class ModelosDoTrilho {
 	public enum Tipo { TRILHO, PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO }
 
 	/**
-	 * O que um modelo desenha. TRILHO (também o da curva): a forma global, o nível, com ou sem os trilhos, o dormente
-	 * (madeira ou concreto) e a variante. PASSAGEM: a forma, a laje (metade) e o piso. PARA_CHOQUE: o rumo (0-7), o nível
-	 * e o dormente. TRILHO_SOLTO: deitado ou erguido (o rumo vai no giro do modelo).
+	 * O que um modelo desenha. TRILHO (também o da curva): a forma global, o nível (o topo do lastro mais baixo do passo,
+	 * de 2 a 17 px), a rampa (px, saída − entrada), com ou sem os trilhos, o dormente (madeira ou concreto) e a variante.
+	 * PASSAGEM: a forma, a laje (metade) e o piso. PARA_CHOQUE: o rumo (0-7), a altura (0-7: o topo em 2 + 2a px) e o
+	 * dormente. TRILHO_SOLTO: deitado ou erguido (o rumo vai no giro do modelo).
 	 */
 	public record Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso,
-			int rumo, boolean erguido) {
-		public static Chave trilho(int forma, int nivel, boolean trilhos, boolean madeira, Variante variante) {
-			return new Chave(Tipo.TRILHO, forma, nivel, trilhos, madeira, variante, false, 0, 0, false);
+			int rumo, boolean erguido, int rampa) {
+		public Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso, int rumo,
+				boolean erguido) {
+			this(tipo, forma, nivel, trilhos, madeira, variante, metade, piso, rumo, erguido, 0);
+		}
+
+		public static Chave trilho(int forma, int nivel, int rampa, boolean trilhos, boolean madeira, Variante variante) {
+			return new Chave(Tipo.TRILHO, forma, nivel, trilhos, madeira, variante, false, 0, 0, false, rampa);
 		}
 
 		public static Chave passagem(int forma, boolean metade, int piso) {
 			return new Chave(Tipo.PASSAGEM, forma, 0, true, false, Variante.NORMAL, metade, piso, 0, false);
 		}
 
-		public static Chave paraChoque(int rumo, int nivel, boolean madeira) {
-			return new Chave(Tipo.PARA_CHOQUE, 0, nivel, true, madeira, Variante.NORMAL, false, 0, rumo, false);
+		public static Chave paraChoque(int rumo, int altura, boolean madeira) {
+			return new Chave(Tipo.PARA_CHOQUE, 0, altura, true, madeira, Variante.NORMAL, false, 0, rumo, false);
 		}
 
 		public static Chave trilhoSolto(boolean erguido) {
@@ -54,10 +65,10 @@ public final class ModelosDoTrilho {
 		public String caminho() {
 			String dormente = this.madeira ? "madeira" : "concreto";
 			return switch (this.tipo) {
-				case TRILHO -> String.format(Locale.ROOT, "trilho_f%d_n%d_%s_%s_%s", this.forma, this.nivel, this.trilhos ? "inteiro" : "dormentes",
-						dormente, this.variante.name().toLowerCase(Locale.ROOT));
+				case TRILHO -> String.format(Locale.ROOT, "trilho_f%d_n%d_r%d_%s_%s_%s", this.forma, this.nivel, this.rampa,
+						this.trilhos ? "inteiro" : "dormentes", dormente, this.variante.name().toLowerCase(Locale.ROOT));
 				case PASSAGEM -> String.format(Locale.ROOT, "passagem_f%d_%s_%s", this.forma, this.metade ? "meia" : "cheia", PISOS.get(this.piso));
-				case PARA_CHOQUE -> String.format(Locale.ROOT, "para_choque_r%d_n%d_%s", this.rumo, this.nivel, dormente);
+				case PARA_CHOQUE -> String.format(Locale.ROOT, "para_choque_r%d_a%d_%s", this.rumo, this.nivel, dormente);
 				case TRILHO_SOLTO -> "trilho_solto_" + (this.erguido ? "erguido" : "deitado");
 			};
 		}
@@ -65,7 +76,7 @@ public final class ModelosDoTrilho {
 		/** As caixas que o modelo desenha (px no bloco). */
 		public List<Caixa> caixas() {
 			return switch (this.tipo) {
-				case TRILHO -> GeometriaDoTrilho.doDono(this.forma, this.nivel, this.trilhos, this.variante);
+				case TRILHO -> GeometriaDoTrilho.doDono(this.forma, this.nivel, this.rampa, this.trilhos, this.variante);
 				case PASSAGEM -> GeometriaDoTrilho.daPassagem(this.forma, this.metade);
 				case PARA_CHOQUE -> GeometriaDoTrilho.doParaChoque(this.rumo, this.nivel);
 				case TRILHO_SOLTO -> GeometriaDoTrilho.doTrilhoSolto(this.erguido);
@@ -94,9 +105,9 @@ public final class ModelosDoTrilho {
 	public record Peso(Chave chave, int peso) {
 	}
 
-	private static final Pattern TRILHO = Pattern.compile("trilho_f(\\d+)_n(\\d)_(inteiro|dormentes)_(madeira|concreto)_([a-z]+)");
+	private static final Pattern TRILHO = Pattern.compile("trilho_f(\\d+)_n(\\d+)_r(-?\\d)_(inteiro|dormentes)_(madeira|concreto)_([a-z]+)");
 	private static final Pattern PASSAGEM = Pattern.compile("passagem_f(\\d+)_(cheia|meia)_([a-z]+)");
-	private static final Pattern PARA_CHOQUE = Pattern.compile("para_choque_r(\\d)_n(\\d)_(madeira|concreto)");
+	private static final Pattern PARA_CHOQUE = Pattern.compile("para_choque_r(\\d)_a(\\d)_(madeira|concreto)");
 	private static final Pattern TRILHO_SOLTO = Pattern.compile("trilho_solto_(deitado|erguido)");
 
 	private ModelosDoTrilho() {
@@ -107,11 +118,15 @@ public final class ModelosDoTrilho {
 		Matcher m = TRILHO.matcher(caminho);
 		if (m.matches()) {
 			int forma = Integer.parseInt(m.group(1));
-			Variante v = variante(m.group(5));
-			if (forma >= FormasDoTrilho.TODAS || v == null) {
+			int nivel = Integer.parseInt(m.group(2));
+			int rampa = Integer.parseInt(m.group(3));
+			Variante v = variante(m.group(6));
+			boolean curva = !FormasDoTrilho.eReta(forma);
+			if (forma >= FormasDoTrilho.TODAS || v == null || nivel < GeometriaDoTrilho.NIVEL_DO_DONO_DE
+					|| nivel >= GeometriaDoTrilho.NIVEL_DO_DONO_DE + GeometriaDoTrilho.NIVEIS_DO_DONO || Math.abs(rampa) > GeometriaDoTrilho.rampaMaxima(curva)) {
 				return null;
 			}
-			return Chave.trilho(forma, Integer.parseInt(m.group(2)), m.group(3).equals("inteiro"), m.group(4).equals("madeira"), v);
+			return Chave.trilho(forma, nivel, rampa, m.group(4).equals("inteiro"), m.group(5).equals("madeira"), v);
 		}
 		m = PASSAGEM.matcher(caminho);
 		if (m.matches()) {
@@ -144,10 +159,10 @@ public final class ModelosDoTrilho {
 	 * do agente, trilho.md 10): madeira 62/18/10/7/3, concreto 80/8/5/5/2; sem os trilhos, só as três primeiras. A curva
 	 * fica com a normal.
 	 */
-	public static List<Peso> variantes(int forma, int nivel, boolean trilhos, boolean madeira) {
+	public static List<Peso> variantes(int forma, int nivel, int rampa, boolean trilhos, boolean madeira) {
 		List<Peso> l = new ArrayList<>();
 		if (!FormasDoTrilho.eReta(forma)) {
-			l.add(new Peso(Chave.trilho(forma, nivel, trilhos, madeira, Variante.NORMAL), 1));
+			l.add(new Peso(Chave.trilho(forma, nivel, rampa, trilhos, madeira, Variante.NORMAL), 1));
 			return l;
 		}
 		int[] pesos = madeira ? new int[] {62, 18, 10, 7, 3} : new int[] {80, 8, 5, 5, 2};
@@ -155,7 +170,7 @@ public final class ModelosDoTrilho {
 			if (!trilhos && (v == Variante.JUNTA || v == Variante.FLAMBADO)) {
 				continue;
 			}
-			l.add(new Peso(Chave.trilho(forma, nivel, trilhos, madeira, v), pesos[v.ordinal()]));
+			l.add(new Peso(Chave.trilho(forma, nivel, rampa, trilhos, madeira, v), pesos[v.ordinal()]));
 		}
 		return l;
 	}
@@ -166,23 +181,28 @@ public final class ModelosDoTrilho {
 			case LASTRO -> "lastro";
 			case DORMENTE, DORMENTE_PODRE -> "dormente";
 			case TRILHO, TALA, TRILHO_EMBUTIDO, SULCO -> "trilho";
+			case LAJE -> "lastro";
 			case PISO -> "piso";
 			case POSTE, VIGA -> "para_choque";
 		};
 	}
 
 	/**
-	 * Todos os modelos que o jogo carrega dos blocos da ferrovia feitos em código: as retas com as variantes, as 72
-	 * formas de curva, as 760 de passagem, os 128 para-choques e os 2 trilhos soltos (que o jogo assa uma vez por rumo).
+	 * Todas as chaves dos blocos da ferrovia feitos em código: as retas com as variantes e as 72 formas de curva, em cada
+	 * nível e rampa; as 760 de passagem, os 128 para-choques e os 2 trilhos soltos. As de trilho e de curva não são assadas
+	 * todas: o cliente monta só as que aparecem (a classe).
 	 */
 	public static List<Chave> todas() {
 		List<Chave> l = new ArrayList<>();
-		for (int nivel = 0; nivel < GeometriaDoTrilho.NIVEIS; nivel++) {
+		for (int nivel = GeometriaDoTrilho.NIVEL_DO_DONO_DE; nivel < GeometriaDoTrilho.NIVEL_DO_DONO_DE + GeometriaDoTrilho.NIVEIS_DO_DONO; nivel++) {
 			for (int forma = 0; forma < FormasDoTrilho.TODAS; forma++) {
-				for (boolean madeira : new boolean[] {true, false}) {
-					for (boolean trilhos : FormasDoTrilho.eReta(forma) ? new boolean[] {true, false} : new boolean[] {true}) {
-						for (Peso p : variantes(forma, nivel, trilhos, madeira)) {
-							l.add(p.chave());
+				int r = GeometriaDoTrilho.rampaMaxima(!FormasDoTrilho.eReta(forma));
+				for (int rampa = -r; rampa <= r; rampa++) {
+					for (boolean madeira : new boolean[] {true, false}) {
+						for (boolean trilhos : FormasDoTrilho.eReta(forma) ? new boolean[] {true, false} : new boolean[] {true}) {
+							for (Peso p : variantes(forma, nivel, rampa, trilhos, madeira)) {
+								l.add(p.chave());
+							}
 						}
 					}
 				}
@@ -196,9 +216,9 @@ public final class ModelosDoTrilho {
 			}
 		}
 		for (int rumo = 0; rumo < 8; rumo++) {
-			for (int nivel = 0; nivel < GeometriaDoTrilho.NIVEIS; nivel++) {
+			for (int altura = 0; altura < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; altura++) {
 				for (boolean madeira : new boolean[] {true, false}) {
-					l.add(Chave.paraChoque(rumo, nivel, madeira));
+					l.add(Chave.paraChoque(rumo, altura, madeira));
 				}
 			}
 		}

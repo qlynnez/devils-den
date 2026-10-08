@@ -18,6 +18,9 @@ package com.devilsden.carros;
  * <li>a lança POSITIVA sobe a ponta (a garra, em -z); no modelo, xRot = a do arquivo - lança, e a garra, filha dela, gira
  * +lança (fica de nível);</li>
  * <li>o garfo positivo sobe (no modelo, y - garfo); a corrida leva a porta para trás (+z, que o modelo não troca).</li>
+ * <li>a inclinação POSITIVA do truque (a via contínua, 07/10/2026) sobe a ponta da frente dele (-z), em volta do pivô, depois
+ * do corpo: o truque segue o trilho debaixo dele onde a rampa muda, e as rodas ficam nos trilhos. No modelo, xRot =
+ * -inclinação (aplicada antes do giro: ModelPart, rotationZYX).</li>
  * </ul>
  *
  * @param giroTruque0 o giro do truque da frente ("truque_0"), em graus, em volta do pivô dele (o truque torto do
@@ -28,8 +31,11 @@ package com.devilsden.carros;
  *        aberta (Carro.portaAberta)
  * @param garfo a altura do garfo da empilhadeira (px, de 0 a GARFO_MAXIMO)
  * @param lanca o quanto a lança do reach stacker sobe acima da abaixada (graus, de 0 a LANCA_MAXIMA; a garra fica de nível)
+ * @param inclinaTruque0 a inclinação do truque da frente (graus, em relação ao corpo; positiva sobe a ponta da frente dele)
+ * @param inclinaTruque1 a do truque de trás
  */
-public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float corrida, float garfo, float lanca) {
+public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float corrida, float garfo, float lanca, float inclinaTruque0,
+		float inclinaTruque1) {
 	/** Os truques retos e no lugar, a porta toda aberta (se aberta), o garfo embaixo, a lança abaixada. */
 	public static final Mecanismo REPOUSO = new Mecanismo(0, 0, 0, 1, 0, 0);
 	/** O quanto o garfo sobe pela torre (px; lab/veiculos/empilhadeira.py). */
@@ -38,10 +44,18 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 	public static final float LANCA_MAXIMA = 45;
 	/** O giro maior de um truque torto (graus). */
 	public static final float GIRO_MAXIMO = 40;
+	/** A inclinação maior de um truque (graus): a rampa do metrô (1 em 8) muda até uns 14 graus de uma vez. */
+	public static final float INCLINA_MAXIMA = 20;
+
+	public Mecanismo(float giroTruque0, float giroTruque1, int soltos, float corrida, float garfo, float lanca) {
+		this(giroTruque0, giroTruque1, soltos, corrida, garfo, lanca, 0, 0);
+	}
 
 	public Mecanismo {
 		giroTruque0 = limitar(giroTruque0, -GIRO_MAXIMO, GIRO_MAXIMO);
 		giroTruque1 = limitar(giroTruque1, -GIRO_MAXIMO, GIRO_MAXIMO);
+		inclinaTruque0 = Float.isNaN(inclinaTruque0) ? 0 : limitar(inclinaTruque0, -INCLINA_MAXIMA, INCLINA_MAXIMA);
+		inclinaTruque1 = Float.isNaN(inclinaTruque1) ? 0 : limitar(inclinaTruque1, -INCLINA_MAXIMA, INCLINA_MAXIMA);
 		soltos &= 3;
 		corrida = limitar(corrida, 0, 1);
 		garfo = limitar(garfo, 0, GARFO_MAXIMO);
@@ -51,6 +65,16 @@ public record Mecanismo(float giroTruque0, float giroTruque1, int soltos, float 
 	/** O giro do truque k (graus). */
 	public float giro(int k) {
 		return k == 0 ? this.giroTruque0 : this.giroTruque1;
+	}
+
+	/** A inclinação do truque k (graus, em relação ao corpo). */
+	public float inclina(int k) {
+		return k == 0 ? this.inclinaTruque0 : this.inclinaTruque1;
+	}
+
+	/** O mesmo, com as inclinações dos truques. */
+	public Mecanismo comInclinacoes(float frente, float tras) {
+		return new Mecanismo(this.giroTruque0, this.giroTruque1, this.soltos, this.corrida, this.garfo, this.lanca, frente, tras);
 	}
 
 	/** O truque k falta (foi arrancado)? */

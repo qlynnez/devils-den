@@ -26,6 +26,7 @@ import com.devilsden.ruinas.cidade.PlantaDoMetro.Classe;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Desabamento;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Linha;
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.PlanoDoMetro;
 import com.devilsden.ruinas.estrada.PlanoDoMetro.Coluna;
@@ -104,11 +105,12 @@ class VagoesDoMetroTest {
 	// ============================================================================================== a ficha
 	@Test
 	void oVagaoCabeNoVaoDoMetro() {
-		// a largura no vão (±1,45 do eixo da via; o vão de 0,05 da borda da plataforma) e o alto: na cota mais alta (o topo do
-		// lastro em Y + 7/8, o do trilho 3 px acima), o teto do vagão abaixo da luminária velha do túnel raso (Y + 11/16 + 5)
+		// a largura no vão (±1,45 do eixo da via; o vão de 0,05 da borda da plataforma) e o alto: na cota mais alta (a via
+		// contínua: a borda do passo até 17 px acima do Y do túnel, o meio da fileira em Y + 7/8 mais 1 px da rampa e o
+		// arredondamento; o topo do trilho 3 px acima), o teto do vagão abaixo da luminária velha do túnel raso (Y + 11/16 + 5)
 		TipoDeCarro t = TipoDeCarro.VAGAO_DO_METRO;
 		assertTrue(t.largura / 32.0 <= 1.45, "a meia largura: " + t.largura / 32.0);
-		double topoDoTrilho = 7 / 8.0 + 3 / 16.0;
+		double topoDoTrilho = 17 / 16.0 + 3 / 16.0;
 		double luminaria = 5 + 11 / 16.0;
 		assertTrue(topoDoTrilho + t.alturaMaxima() / 16.0 < luminaria, "o alto: " + (topoDoTrilho + t.alturaMaxima() / 16.0));
 		assertTrue(t.deTrilho(), "de trilho");
@@ -141,15 +143,26 @@ class VagoesDoMetroTest {
 				maiorPivo = Math.max(maiorPivo, d);
 				assertTrue(d <= 1 / 16.0 + 1e-9, "o pivô fora do topo do trilho (" + d * 16 + " px): " + v);
 				pivos++;
-				// as rodas: os dois eixos do truque (a 13 px do pivô), cada um nos dois trilhos (a 12 px do eixo da via)
-				for (double eixo : new double[] {-13 / 16.0, 13 / 16.0}) {
-					for (double x : new double[] {-TipoDeCarro.MEIA_BITOLA / 16.0, TipoDeCarro.MEIA_BITOLA / 16.0}) {
-						double[] r = Trens.noMundo(c, x, 0, pz + eixo);
+				// as rodas: os dois eixos do truque (a 13 px do pivô), cada um nos dois trilhos (a 12 px do eixo da via), com o giro
+				// e a inclinação do truque (o Mecanismo: ele segue o trilho debaixo dos eixos, a via contínua)
+				int k = pz < 0 ? 0 : 1;
+				for (double eixo : Trens.eixosDoTruque(c.tipo())) {
+					for (double x : new double[] {-TipoDeCarro.MEIA_BITOLA, TipoDeCarro.MEIA_BITOLA}) {
+						double[] r = Trens.noTruque(c, v.mecanismo(), k, x, -c.tipo().raioDaRoda, eixo);
 						double sr = VagoesDoMetro.fileira(l, r[0], r[2]);
 						double dr = Math.abs(r[1] - VagoesDoMetro.trilho(l, sr));
 						maiorRoda = Math.max(maiorRoda, dr);
-						// o degrau de 2 px do trilho mais a inclinação do vagão do pivô ao eixo (13 px): a roda não segue o degrau
-						assertTrue(dr <= 2.5 / 16.0, "a roda fora do trilho (" + dr * 16 + " px): " + v);
+						// a via contínua: o trilho sobe sem degrau de fileira a fileira, e a roda fica a menos de 1 px dele
+						if (dr > 1 / 16.0 + 1e-9) {
+							StringBuilder perto = new StringBuilder();
+							for (int q = (int) Math.floor(sr) - 6; q <= (int) Math.floor(sr) + 6; q++) {
+								perto.append(q).append(':').append(l.bordaAntes(q)).append(' ');
+							}
+							double sPivo = VagoesDoMetro.fileira(l, w[0], w[2]);
+							assertTrue(false, "a roda fora do trilho (" + dr * 16 + " px) em s=" + sr + " (o pivô em " + sPivo + ", a roda em y=" + r[1]
+									+ ", o trilho " + VagoesDoMetro.trilho(l, sr) + ", o pivô em y=" + w[1] + " e o trilho dele " + VagoesDoMetro.trilho(l, sPivo)
+									+ "; as bordas " + perto + "): " + v);
+						}
 						double lado = l.norteSul() ? r[0] - l.eixo() - 0.5 : r[2] - l.eixo() - 0.5;
 						double bitola = Math.abs(Math.abs(lado - v.via()) - TipoDeCarro.MEIA_BITOLA / 16.0);
 						maiorBitola = Math.max(maiorBitola, bitola);
@@ -159,7 +172,7 @@ class VagoesDoMetroTest {
 			}
 		}
 		assertTrue(pivos > 400, "pivôs no trilho: " + pivos);
-		System.out.printf("[medida] metrô: %d pivôs de truque no trilho, a maior diferença %.3f px; as rodas, %.2f px (o degrau do trilho); a bitola, %.4f%n",
+		System.out.printf("[medida] metrô: %d pivôs de truque no trilho, a maior diferença %.3f px; as rodas, %.2f px (a via contínua); a bitola, %.4f%n",
 				pivos, maiorPivo * 16, maiorRoda * 16, maiorBitola);
 	}
 
@@ -196,8 +209,10 @@ class VagoesDoMetroTest {
 			case LASTRO:
 				return new int[] {0, 2 * Math.max(1, Math.min(8, v))};
 			case TRILHO:
-				// o lastro do nível (2 px por camada), o dormente (1 px) e o boleto (2 px); só os dormentes, sem o boleto
-				return new int[] {0, 2 * (v & 7) + ((v >> 3 & 1) == 0 ? 3 : 1)};
+				// a via contínua: o lastro até a borda mais alta (o nível e a rampa), o dormente (1 px) e o boleto (2 px); só os
+				// dormentes, sem o boleto
+				return new int[] {0, GeometriaDoTrilho.nivelDaAltura(false, v & 127) + Math.abs(GeometriaDoTrilho.rampaDaAltura(false, v & 127))
+						+ ((v >> 7 & 1) == 0 ? 3 : 1)};
 			case LAJE_DE_CALCADA, BORDA, LAJE_DE_CONCRETO, LAJE_DE_ENTULHO:
 				return v == 0 ? new int[] {0, 8} : v == 1 ? new int[] {8, 16} : new int[] {0, 16};
 			case LUMINARIA:
@@ -426,7 +441,9 @@ class VagoesDoMetroTest {
 			}
 		}
 		assertTrue(vagoes > 200, "vagões no trilho: " + vagoes);
-		assertTrue(cegos > 0, "o jeito de antes (só o bloco) já recusava todos os rebaixados: o teste não prova nada");
+		// desde a via contínua (07/10/2026) o dono nunca fica no nível 0 ou 1 em cima do lastro cheio (GeometriaDoTrilho.linhaDoDono:
+		// de 2 a 17 px), o caso que deixava o jeito de antes cego; 'cegos' fica como medida (0 é o esperado agora), e a trava com a
+		// pilha continua por garantia
 		System.out.printf("[medida] metrô, a trava: %d vagões no trilho; todos recusados meio bloco abaixo e erguidos até o teto (a folga dele, de %.2f a "
 				+ "%.2f bloco, mais 4 px); medindo só até o topo do próprio bloco, %d dos rebaixados passariam%n", vagoes, menorFolga, maiorFolga, cegos);
 	}

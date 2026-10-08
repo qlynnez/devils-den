@@ -419,4 +419,101 @@ class PlanoDoMetroTest {
 		}
 		return true;
 	}
+
+	/**
+	 * A VIA CONTÍNUA do metrô (o ajuste do dono de 07/10/2026): ao longo de cada via (o eixo a ±2 na rasa, ±4 na funda), o
+	 * bloco dono de cada fileira (o TRILHO, ou o para-choque nas pontas), lido no plano como o ObrasDoMetro o escreve (a
+	 * linha da faixa e a ALTURA dela), acaba na altura em que o da fileira seguinte começa (0 px, também na divisa dos blocos);
+	 * a rampa cabe no bloco (até 2 px por fileira: 1 em 8), a estação é plana, as pontas são planas (o para-choque) e a subida
+	 * nunca passa de 1 em 8. Também a lombada mais curta do greide linear do metrô, medida.
+	 */
+	@Test
+	void aViaDoMetroNaoTemDegrau() {
+		int emendas = 0, divisas = 0, cidades = 0, rampas = 0, pontas = 0;
+		double menorLombada = Double.POSITIVE_INFINITY;
+		for (long semente : new long[] {31337, 4242, 77}) {
+			PlantaDaMetropole p = planta(600, semente);
+			PlantaDoMetro m = p.metro();
+			if (m == null) {
+				continue;
+			}
+			cidades++;
+			Colunas cols = new Colunas(m);
+			for (Linha l : m.linhas()) {
+				int eixo = l.classe() == PlantaDoMetro.Classe.RASA ? 2 : 4;
+				for (int lado : new int[] {-eixo, eixo}) {
+					Integer saidaAntes = null;
+					for (int s = l.de(); s <= l.ate(); s++) {
+						Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
+						assertNotNull(c, "sem a coluna da via em " + s);
+						int[] borda = bordasDoDono(c, l.norteSul());
+						if (borda == null) {
+							saidaAntes = null;
+							continue;
+						}
+						assertEquals(16 * GeometriaDoTrilho.linhaDoDono(Math.min(borda[0], borda[1])) + GeometriaDoTrilho.nivelDoDono(Math.min(borda[0], borda[1])),
+								Math.min(borda[0], borda[1]));
+						if (s == l.de() || s == l.ate()) {
+							assertEquals(borda[0], borda[1], "a ponta do metrô não é plana");
+							pontas++;
+						}
+						rampas += borda[0] != borda[1] ? 1 : 0;
+						if (saidaAntes != null) {
+							assertEquals((int) saidaAntes, borda[0], "um degrau no trilho do metrô entre as fileiras " + (s - 1) + " e " + s);
+							divisas += Math.floorDiv(saidaAntes - 2, 16) != Math.floorDiv(borda[1] - 2, 16) ? 1 : 0;
+							emendas++;
+						}
+						saidaAntes = borda[1];
+					}
+				}
+				// o greide da linha: a subida e a lombada mais curta (as bordas em px, fileira a fileira)
+				int n = l.ate() - l.de() + 2;
+				double[] ss = new double[n];
+				double[] hs = new double[n];
+				for (int k = 0; k < n; k++) {
+					ss[k] = k;
+					hs[k] = k == 0 ? l.bordaAntes(l.de()) : l.bordaDepois(l.de() + k - 1);
+					if (k > 0) {
+						assertTrue(Math.abs(hs[k] - hs[k - 1]) <= 2, "a subida do metrô passa de 1 em 8 na fileira " + (l.de() + k - 1));
+					}
+				}
+				menorLombada = Math.min(menorLombada, FioEsticado.menorTrechoEntreViradas(FioEsticado.viradas(ss, hs, 0.5)));
+				for (PlantaDoMetro.Estacao e : m.estacoes()) {
+					if (e.linha() == l.numero()) {
+						// as bordas de dentro da caixa (entre as fileiras dela): a de fora fica no meio, com a fileira vizinha
+						for (int s = e.s() - PlantaDoMetro.MEIA_CAIXA; s < e.s() + PlantaDoMetro.MEIA_CAIXA; s++) {
+							assertEquals(e.topo(), l.bordaDepois(s), "a estação não é plana na fileira " + s);
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] a via contínua do metrô: %d cidades, %d emendas de fileira a fileira (%d na divisa dos blocos), %d donos "
+				+ "na rampa, %d pontas planas; a lombada mais curta do greide, %.0f fileiras%n", cidades, emendas, divisas, rampas, pontas, menorLombada);
+		assertTrue(cidades >= 2 && emendas > 1000 && rampas > 50 && pontas >= 4, cidades + " " + emendas + " " + rampas + " " + pontas);
+	}
+
+	/**
+	 * As bordas {entrada, saída} (px do mundo) do bloco dono da via de rumo 'norteSul' na coluna (o TRILHO ou o PARA_CHOQUE: a
+	 * coluna onde duas linhas se cruzam tem os dois, um debaixo do outro), ou null sem ele.
+	 */
+	private static int[] bordasDoDono(Coluna c, boolean norteSul) {
+		for (Faixa f : c.faixas()) {
+			boolean rumoZ = f.material() == Material.TRILHO ? (f.v() >> 9 & 1) == 1 : f.material() == Material.PARA_CHOQUE && (f.v() & 7) % 4 == 2;
+			if (rumoZ != norteSul) {
+				continue;
+			}
+			if (f.material() == Material.TRILHO) {
+				int a = f.v() & 127;
+				int nivel = GeometriaDoTrilho.nivelDaAltura(false, a), rampa = GeometriaDoTrilho.rampaDaAltura(false, a);
+				int base = 16 * f.y0() + nivel;
+				return new int[] {base + Math.max(0, -rampa), base + Math.max(0, rampa)};
+			}
+			if (f.material() == Material.PARA_CHOQUE) {
+				int t = 16 * f.y0() + GeometriaDoTrilho.nivelDoParaChoque(f.v() >> 3 & 7);
+				return new int[] {t, t};
+			}
+		}
+		return null;
+	}
 }

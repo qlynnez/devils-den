@@ -148,7 +148,7 @@ class FormasDoTrilhoTest {
 					assertEquals(forma, FormasDoTrilho.indice(FormasDoTrilho.direcao(dx1, dz1), 0, FormasDoTrilho.direcao(dx2, dz2), lado), nome);
 					assertEquals(lado, FormasDoTrilho.forma(forma).lado(), nome);
 					// os braços: o meio das pontas de fora dos dois trilhos, visto do vértice (8, 8)
-					List<GeometriaDoTrilho.Caixa> t = GeometriaDoTrilho.doDono(forma, 0, true, GeometriaDoTrilho.Variante.NORMAL).stream()
+					List<GeometriaDoTrilho.Caixa> t = GeometriaDoTrilho.doDono(forma, 2, 0, true, GeometriaDoTrilho.Variante.NORMAL).stream()
 							.filter(c -> c.peca() == GeometriaDoTrilho.Peca.TRILHO).toList();
 					double[] inicio = braco(t.get(0).pontas()[0], t.get(2).pontas()[0]), fim = braco(t.get(1).pontas()[1], t.get(3).pontas()[1]);
 					double l1 = Math.hypot(dx1, dz1), l2 = Math.hypot(dx2, dz2);

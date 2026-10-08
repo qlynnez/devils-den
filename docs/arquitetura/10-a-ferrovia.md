@@ -1,7 +1,7 @@
 ---
 title: A ferrovia — o mod Ruínas (M4A1a e M4A1b): a malha, o traçado, os donos das colunas, o perfil, o trilho em blocos, a passagem de nível, o terminal de carga e as estações
 atualizado: 07/10/2026
-cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga)
+cobre: mods/ruinas, pacote povoado (Ferrovias, Roteador, Desenho) e pacote estrada (PerfilDoTrilho); a Via.FERROVIA do Povoados; os campos ferrovias e perfilDoTrilho do Rodovias; os testes FerroviasTest, DesenhoTest e PerfilDoTrilhoTest; o comando ferrovia perfil (ComandosFerrovia) e a malha no mapa do povoados (MalhaFerroviaria) do devilsden_dev; mods/ruinas (estrada/FormasDoTrilho, GeometriaDoTrilho, ModelosDoTrilho, VitrineDoTrilho; bloco/Camadas, Trilho, TrilhoNaCurva, TrilhoNaPassagem, ParaChoque, TrilhoSolto, Trelica; client/ModelosDosTrilhos), os testes CamadasTest, FormasDoTrilhoTest, GeometriaDoTrilhoTest e PreviaDoTrilhoTest, lab/gera_ferrovia.py, "a ferrovia" em lab/gera_texturas.py e o /dd ferrovia vitrine do devilsden_dev; a sinalização da passagem de nível do M4A1a no mod Ruínas (estrada/CruzamentoDeNivel, SinalizacaoDaPassagem, FichaDaCancela, PoseDaCancela, EscritorDaPassagem; bloco/Cancela, CancelaBlockEntity, EtiquetasDaCancela, NoMastro, SinalDaFerrovia, CruzDaFerrovia, PecaDaCancela; o client CancelaRenderer e GuardaDoQuadro), o lab/gera_cancela.py, a parte da passagem no lab/gera_texturas.py e no lab/gera_mobiliario.py, e o comando cancela vitrine do devilsden_dev; a construção no chunk da rodada 2 (estrada/Trilhos, PlanoDaFerrovia, ObrasDoTrilho, PassagensDaRodovia, FerroviaNoChao, FormaDoDono, CorredorDoTrilho; o passo dos trilhos no Estrada.place; o carros/NoTrilho), os testes FormaDoDonoTest, PlanoDaFerroviaTest, ObrasDoTrilhoTest, FerroviaNoMundoTest e NoTrilhoTest, e os comandos ferrovia ir e ferrovia contar (IrNaFerrovia) do devilsden_dev; o terminal de carga e as estações do M4A1b (povoado/Terminais, Estacoes; as vias de carga do Ferrovias.Patio, a parada no PerfilDoTrilho; cidade/PlantaDoTerminal, PlantaDaEstacao, PrediosDaFerrovia; bloco/Conteiner, Relogio; o terminal e as estações no Rodovias e as reservas no CorredorDoTrilho), os testes PlantaDoTerminalTest e EstacoesTest, o lab/gera_galpoes.py, "o terminal de carga e a estação" no lab/gera_texturas.py e os comandos ferrovia ir (galpao, terminal, conteineres, portico, estacao, parada) e ferrovia carga (CargaNaFerrovia) do devilsden_dev; os trens e as máquinas no lugar do M4A1b, a parte 2 (o mod Carros: Composicoes, Sanfona, Maquinas, Trens, NaFerrovia; o ComposicoesTest; os tipos dos trens do ferrovia ir e os postos do ferrovia carga, TrensNaFerrovia), resumidos aqui e explicados em 09-os-carros; a terraplenagem do terminal de 07/10/2026 (estrada/TerraplenagemDoTerminal, ChaoDoTerminal; o passo dela no Estrada.place; o núcleo, o nível e os fins das filas da PlantaDoTerminal), os testes TerraplenagemDoTerminalTest e o chão de relevo dos testes (RelevoDeMentira, MundoDaFerrovia.relevo) e os fins das filas no ferrovia carga; a revisão dela no mesmo dia (o talude que morre nas divisas, o teto perto do pátio, a frente e o recuo da PlantaDoTerminal, o nó E da cidade na planta; o degrau criado no TerraplenagemDoTerminalTest; a frente e os inícios das filas no ferrovia carga); a via contínua do ajuste do dono de 07/10/2026 (estrada/FioEsticado; o greide linear do PerfilDoTrilho; a altura da via, as bordas, o topo do lastro contínuo e a rampa da passagem no ObrasDoTrilho; o Desenho.passo; a laje, o plano e o deformar do GeometriaDoTrilho; o nível e a rampa nos estados do Trilho, do TrilhoNaCurva e do ParaChoque; as vizinhas, a linha da via e a rampa da Coluna do PlanoDaFerrovia; a ViaContinua do ModelosDosTrilhos; o ViaContinuaTest e as partes novas do GeometriaDoTrilhoTest, PlanoDaFerroviaTest e PreviaDoTrilhoTest; os tipos rampa, rampa_curva, divisa e crista do /dd ferrovia ir e as rampas da vitrine)
 ---
 # A ferrovia (mod Ruínas, M4A1a)
 
@@ -39,6 +39,10 @@ proporção do dono por lugar (2 trens e 2 maquinários a cada 10 galpões). A s
 **Desde a parte 2 (07/10/2026, o mod Carros):** os trens e as máquinas no lugar, na conta exata da planta de cada lugar: parados
 no pátio, descarrilados na garganta, quebrados em sanfona ou parados na linha, e a empilhadeira, o reach stacker e o auto de
 linha (a seção "Os trens e as máquinas no lugar"; o como, em [[09-os-carros]]).
+**Desde a via contínua (07/10/2026, o ajuste do dono antes do M4A2):** o greide é o fio esticado (retas longas de subida constante,
+com as curvas verticais, sem lombada curta) e o trilho não tem mais degrau: cada bloco dono sobe da borda de entrada à de saída do
+passo, em px inteiros que o vizinho divide, com a laje do lastro na largura da coroa; os trens seguem o mesmo plano, com os truques
+inclinados. A seção "A via contínua" diz como.
 **Desde a terraplenagem do terminal (07/10/2026):** a contagem no jogo (o `/dd ferrovia carga` do mundo teste_m4j) mostrou que a fila
 de galpões parava no primeiro lote que não cabia no chão cru (±4 do piso) e 12 de 19 terminais ficavam sem galpão, e sem galpão a
 proporção do dono não dava trem nem máquina. Agora o terminal corta e aterra o chão (o núcleo em H − 1 e o talude de 45° de volta ao
@@ -100,6 +104,9 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 | onde ficam os trens e as máquinas, e como ficam no trilho? | "Os trens e as máquinas no lugar", na mesma seção, e [[09-os-carros]] |
 | por que a fila de galpões parou, e como o chão do terminal é aplainado? | "A terraplenagem do terminal", na mesma seção; os `fins_das_filas` do `/dd ferrovia carga` |
 | por que um terminal não tem a testa nem a rua da cidade, e a fila começa mais longe? | "A frente e o recuo", em "A terraplenagem do terminal"; a `frente` e os `inicios_das_filas` do `/dd ferrovia carga` |
+| por que o trilho sobe sem degrau de um bloco ao outro? o que o estado do trilho guarda? | "A via contínua": as bordas (`ObrasDoTrilho.topoNaBorda`), o nível e a rampa, a laje |
+| como o greide fica reto, sem lombada curta? | "O greide linear" (`PerfilDoTrilho.linearizar`, `FioEsticado`) |
+| qual é a altura do trilho num ponto qualquer (para os trens)? | `ObrasDoTrilho.topoDoLastro` mais o `TOPO_DO_TRILHO` |
 
 ## Como funciona
 
@@ -224,8 +231,9 @@ e da cruz, a altura do mastro, a cruz torta e a placa de aviso variam por passag
 
 ### O perfil (PerfilDoTrilho)
 - **A altura é o topo do lastro**, em blocos com fração (a superfície; o chão cru y tem a superfície em y + 1). Em
-  px, de 2 em 2: `topoDoTrilho(...)` = 2·round(8·altura). É a função da altura do trilho (plano §3.2): os trens do
-  M4A1b a usam no lugar do `Frota.degrau`.
+  px, de 2 em 2: `topoDoTrilho(...)` = 2·round(8·altura), que hoje só serve às medidas do perfil. ⚠ Desde a via contínua
+  (07/10/2026) a altura do trilho construído é a `ObrasDoTrilho.topoDoLastro` (as bordas de cada passo em px inteiros, a rampa
+  da passagem), e o greide passa pelo fio esticado (a seção "A via contínua").
 - **O natural:** o chão cru (mais 1) a cada 32 blocos, com o espelho nas pontas, a mediana das 7 em volta e a média
   com peso no meio em ±4 estações (±128).
 - **As pontas:** a linha fica plana no H do pátio nos 16 blocos de cada ponta (`Ferrovias.PONTA_PLANA`: na chave de
@@ -299,13 +307,13 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
   | os trilhos | o eixo a ±12 do eixo da via (24 entre eles), 2 × 2, em cima dos dormentes |
   | os dormentes | 40 de comprimento (±20 do eixo), 4 de largura, 1 acima do lastro |
   | o topo do trilho | 3 px acima do topo do lastro (`TOPO_DO_TRILHO`) |
-  | o lastro do dono | a caixa de 16 × 2n × 16 no nível n > 0 |
+  | a laje do lastro do dono (desde a via contínua) | ±24,5 de lado (a coroa), em faixas de até 17, do plano da via ao pé do bloco |
 
-- **O alcance:** o desenho passa até 1,31 bloco para as colunas vizinhas (medido; o teto do teste é 1,4). É só
-  desenho: nenhum bloco é escrito fora da coluna do dono, e a luz é a do dono.
-- **A altura de 2 em 2 px:** o topo do lastro T (px absolutos) dá o bloco do trilho (`blocoDoTopo`, floorDiv(T, 16)) e o
-  nível (`nivelDoTopo`, de 0 a 7). Com nível 0, o modelo é só dormentes e trilhos, sobre o bloco cheio de baixo. Na rampa
-  de 1 em 40, o topo sobe 2 px a cada 5 blocos (a laje daria 8 px a cada 20).
+- **O alcance:** o desenho passa até 1,62 bloco para as colunas vizinhas (medido desde a laje da via contínua; antes, 1,31; o
+  teto do teste é 1,7). É só desenho: nenhum bloco é escrito fora da coluna do dono, e a luz é a do dono.
+- **A altura:** desde a via contínua, o dono guarda o nível (de 2 a 17 px) e a rampa (a seção "A via contínua"); as colunas de
+  camadas continuam de 2 em 2 px: o topo T (px absolutos) dá o bloco (`blocoDoTopo`, floorDiv(T, 16)) e as camadas
+  (`nivelDoTopo`, de 0 a 7).
 - **O sinal do giro** mora em `anguloDoJogo` e só lá ([[../aprendizados/a-convencao-do-sinal-mora-num-lugar-so]]): a
   caixa nasce ao longo de +x e o jogo gira em volta de +y levando +x para (cos a, −sen a); o ângulo que leva +x para
   (ux, uz) é −atan2(uz, ux). O teste confere a diagonal (1, 1) pelos cantos, com a conta do FaceBakery e com o joml.
@@ -366,11 +374,11 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
 | id | classe | estados | colisão e forma | item; solta |
 |---|---|---|---|---|
 | `lastro`, `cascalho` | Camadas | camadas 1 a 8 (8 = cheio, o padrão) | a camada inteira (2n px; a neve tira uma); firme como chão (forceSolidOn) | sim, pá; uma camada por camada |
-| `trilho` | Trilho | rumo (x, noroeste, z, nordeste) × nivel 0-7 × estado (inteiro, so_dormentes) × dormente (madeira, concreto): 128 | a caixa do lastro (nenhuma no nível 0); o contorno até o topo do trilho | sim, picareta (o rumo pelo olhar); nada |
-| `trilho_na_curva` | TrilhoNaCurva | forma 0-71 × nivel × dormente: 1.152 | como o trilho | sem item; nada |
+| `trilho` | Trilho | rumo (x, noroeste, z, nordeste) × altura 0-79 (o nível de 2 a 17 px × a rampa de −2 a 2) × estado (inteiro, so_dormentes) × dormente (madeira, concreto): 1.280 | a caixa do lastro até o nível; o contorno até o topo do trilho na borda mais alta | sim, picareta (o rumo pelo olhar); nada |
+| `trilho_na_curva` | TrilhoNaCurva | forma 0-71 × altura 0-47 (a rampa de −1 a 1) × dormente: 6.912 | como o trilho | sem item; nada |
 | `trilho_na_passagem` | TrilhoNaPassagem | forma 0-75 × metade × piso (asfalto, rachado, arenoso, empoeirado, painel): 760 | o bloco cheio, ou a laje | sem item; nada |
 | `passagem`, `laje_de_passagem` | Block, SlabBlock | 1 e 6 (a laje: type × waterlogged) | cheio, laje | sim, picareta; ele mesmo |
-| `para_choque` | ParaChoque | rumo 0-7 (de 45 em 45° a partir de +x; para onde o trem pararia) × nivel × dormente: 128 | o lastro, os postes e a viga (passam para as colunas dos lados, os postes até 6 px e a viga até 12, como a cerca passa para cima; na diagonal, a viga é uma caixa no meio) | sim, picareta; nada |
+| `para_choque` | ParaChoque | rumo 0-7 (de 45 em 45° a partir de +x; para onde o trem pararia) × altura 0-7 (o topo em 2 + 2a px, plano) × dormente: 128 | o lastro, os postes e a viga (passam para as colunas dos lados, os postes até 6 px e a viga até 12, como a cerca passa para cima; na diagonal, a viga é uma caixa no meio) | sim, picareta; nada |
 | `trilho_solto` | TrilhoSolto | rumo 0-15 (de 22,5 em 22,5° na volta inteira: o erguido levanta a ponta para o rumo) × pose (deitado, erguido): 32 | 2 px deitado, 10 erguido | sim, picareta; nada |
 | `trelica` | Trelica | axis (x, z) × peca (sobe, desce, cruz): 6 | o painel de 2 px | sim, picareta; ela mesma |
 
@@ -393,8 +401,8 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
   posição. Sai um modelo de bloco comum, o mesmo caminho do JSON: nada de FabricBakedModel, nada de Indium.
 - **A API** (conferida no jar fonte da Fabric API 0.92.12, fabric-model-loading-api-v1 1.0.4): o ModelLoadingPlugin
   registrado no `onInitializeClient()` das Ruínas; um ModelResolver responde pelos ids "devilsden_ruinas:block/ferrovia/…"
-  (não há arquivo; o nome diz o que desenhar: `trilho_f0_n0_inteiro_madeira_normal`, "passagem_f12_meia_painel",
-  "para_choque_r3_n7_concreto", "trilho_solto_erguido"); um BlockStateResolver por bloco põe em cada estado um
+  (não há arquivo; o nome diz o que desenhar: `trilho_f0_n2_r0_inteiro_madeira_normal`, "passagem_f12_meia_painel",
+  "para_choque_r3_a7_concreto", "trilho_solto_erguido"); um BlockStateResolver por bloco põe em cada estado um
   MultiVariant (o jogo assa cada id uma vez só). O TRILHO sorteia as variantes com peso; o TRILHO_SOLTO gira o modelo
   inteiro pelo rumo (o giro do Variant, com o sinal de `anguloDoJogo`) e inclina o erguido em volta de z.
 - **Os cuidados:** a UV é explícita em toda face (a automática de uma caixa fora do bloco leria fora do desenho, no
@@ -402,7 +410,10 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
   ficaria errada sobre a coluna vizinha); as faces de baixo do que está apoiado não são desenhadas; as faces do lastro e
   do piso no contorno do bloco somem quando o vizinho as cobre.
 - **Os itens** (`lab/gera_ferrovia.py`): o do trilho, o do para-choque e o do trilho solto apontam para os modelos
-  "block/ferrovia/…", menores que um bloco (o desenho passa da coluna).
+  "block/ferrovia/…" (`trilho_f0_n2_r0_inteiro_madeira_normal`, `para_choque_r0_a0_madeira`), menores que um bloco (o desenho
+  passa da coluna).
+- **A via contínua** (07/10/2026): o TRILHO e o TRILHO_NA_CURVA não usam mais um MultiVariant por estado; o modelo de cada um é a
+  `ViaContinua`, que monta e guarda os quads de cada estado quando ele aparece (a seção "A via contínua", "O modelo").
 
 ### As texturas (lab/gera_texturas.py, "a ferrovia", sementes 9501 a 9509)
 | textura | como é (e as faixas de UV, as de `GeometriaDoTrilho.uv(...)`) |
@@ -421,11 +432,14 @@ conferem os pares (sal, canal). Desde a rodada 2, as vias do pátio são sortead
   chamou, sobre um chão de cascalho: as 76 formas nos níveis 0, 3 e 7, de madeira e de concreto (seis painéis de 10 × 8;
   a forma i na coluna i % 10 e na linha i / 10, a cada 4 blocos); a passagem nas 76 formas e nos 5 pisos; os para-choques
   nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; e, a partir de x + 160, os trechos (as retas, as diagonais, a
-  virada de R = 48, a agulha e a rampa de 2 em 2 px). A conta de onde vai cada peça é a `VitrineDoTrilho.lugares()`.
+  virada de R = 48, a agulha) e, a partir de z + 70, as rampas da via contínua (a reta subindo 1 px por bloco, a do metrô 2 px, a
+  diagonal e a virada de R = 48 subindo 1 px por passo; `rampas()` do VitrineDoTrilho). As formas ficam nos níveis 2, 8 e 16 px; as
+  vizinhas, 1 ou 2 px abaixo do dono mais baixo em volta. A conta de onde vai cada peça é a `VitrineDoTrilho.lugares()`.
 - **Sem jogo:** o PreviaDoTrilhoTest desenha a vista de cima com as texturas de verdade (a face de cima de cada caixa)
   e salva os PNG na pasta da variável DEVILSDEN_PREVIAS (ou no temporário do Java): as retas e as diagonais com o
   para-choque e os trilhos soltos, a virada de R = 300 (inteira e de perto nas dobras), a agulha, as 76 formas e a
-  passagem. É para o agente conferir a geometria; quem aprova é a foto no jogo.
+  passagem; desde a via contínua, também a rampa vista de lado (`previa_rampa_de_lado.png`: em cima o jeito de antes, embaixo o
+  de agora). É para o agente conferir a geometria; quem aprova é a foto no jogo.
 - ⚠ `VitrineDoTrilho.pernas(...)` faz os donos de uma polilinha com a mesma conta do desenho, mas **não é** o Desenho da
   rede: serve à vitrine e à prévia.
 
@@ -533,6 +547,123 @@ ar, planta sem água, entulho); o pé recebe a ficha. Desde a rodada 2, o Trilho
 chão); os postes de luz, as placas da rodovia e a Frota leem as reservas. A vitrine (`/dd cancela vitrine`,
 [[05-ferramentas-de-teste]]) também usa o escritor.
 
+## A via contínua (o ajuste do dono de 07/10/2026, antes do M4A2)
+
+### O pedido e o defeito
+O dono, vendo as fotos do M4A1 ([[../design/01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os ajustes antes do M4A2",
+o item 2): "o trilho do bloco superior não se conecta ao do bloco inferior, o que fica estranho. É essencial que a transição entre
+blocos em níveis diferentes seja fluida. Por exemplo, se um trilho está no nível 63, o próximo no nível 64 e o seguinte volta ao
+nível 63, há um bloco isolado. Ao ajustar os trilhos, poderíamos tornar a linha mais linear para evitar esse aspecto estranho."
+Medido nas fotos (`docs/design/fotos/m4a1a/reta.png`, `docs/design/fotos/m4a1b/m4a1b_f_na_linha.png`): cada bloco dono era plano,
+o topo do lastro subia de 2 em 2 px de um bloco ao outro, e na rampa o trilho de um acabava e o do seguinte começava 2 px acima (o
+degrau, e a cada 16 px o bloco de baixo virava o de cima); o greide seguia o chão de perto e fazia lombadas curtas (a mais curta
+medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
+
+### O greide linear (PerfilDoTrilho.linearizar, FioEsticado)
+- **O corredor:** o greide que o perfil já fazia (o natural, as pontas, as passagens, a soma da diferença, o envelope) vira o meio
+  de um corredor de `FOLGA_DO_GREIDE` = 2 blocos para cima e para baixo, apertado pelas restrições aceitas (as pontas planas, a
+  plataforma, o pino do NÍVEL, o vão do POR_CIMA e do POR_BAIXO, a agulha do ramal).
+- **O fio esticado** (`FioEsticado.esticar`, o "taut string"): o caminho mais curto de uma ponta à outra dentro do corredor. Retas
+  longas de subida constante, que só dobram encostadas numa borda. A subida máxima continua valendo (o greide de antes cabe no
+  corredor, e o fio é o de menor subida máxima: a prova está na classe), e não sai lombada curta: entre uma dobra no teto e a
+  seguinte no piso o chão de referência anda pelo menos a largura do corredor, então a distância entre duas viradas soltas passa de
+  2 × FOLGA / subida (160 blocos na linha, 120 no ramal); com um pino, de FOLGA / subida (80 e 60).
+- **As curvas verticais** (`FioEsticado.curvas`): cada dobra vira a parábola tangente às duas retas, de `RAIO_VERTICAL` × |Δg|
+  blocos (1.600 na linha, 1.000 no ramal; Δg de 1 em 40 dá 40 blocos), no máximo a metade de cada reta vizinha e o que afasta
+  `DESVIO_DA_CURVA` = 0,5 bloco da dobra; encurtada à metade até caber nas restrições duras (num pino, a dobra fica seca).
+- **A ida e a volta do envelope** de novo, por garantia, e as obras (o túnel, o viaduto) pelo greide novo.
+- **A plataforma do ramal** termina num múltiplo de 2 px (`noPar`): o para-choque só tem as alturas de 2 em 2 px.
+- O metrô usa o mesmo fio no tubo dele (PlantaDoMetro.greideLinear, [[11-o-metro]]).
+
+### A altura da via, as bordas e o dono (ObrasDoTrilho, Desenho.passo)
+- **⚑ A altura da via** (`ObrasDoTrilho.alturaDaVia`, blocos, contínua): o perfil e, perto de uma passagem de NÍVEL, a rampa até a
+  pista. Uma conta só, da estação: o dono, as vizinhas, a berma e os trens leem daqui.
+- **O passo do dono** (`Desenho.passo`): o pedaço do eixo que o modelo do dono desenha (de meio passo antes a meio
+  depois do dono; no vértice, meio passo de cada perna), pela conta inteira das pernas, sem procurar colunas. Os passos ladrilham o
+  trilho: a ponta de um é o começo do seguinte.
+- **⚑ A borda** (`topoNaBorda`): o topo do lastro na borda de um passo, arredondado ao px inteiro. É o número que os dois donos
+  vizinhos dividem: o de trás acaba nele e o da frente começa nele. Daí a continuidade: nenhum degrau, em reta, diagonal, corda,
+  dobra, agulha, pátio e na divisa vertical dos blocos.
+- **O dono** (`bordasDoDono`): as duas bordas na orientação da forma (a ENTRADA é a ponta −u dela; o trilho pode andar
+  contra o u, `paraFrente`). O bloco fica na linha da borda mais baixa (`GeometriaDoTrilho.linhaDoDono` = ⌊(S − 2)/16⌋: o nível de 2
+  a 17 px, nunca 0 ou 1, onde a cama cheia de baixo e as vizinhas ficariam no plano da laje) e o estado guarda o NÍVEL (a borda mais
+  baixa, px acima do pé do bloco) e a RAMPA (saída − entrada, px).
+- **⚑ O topo do lastro contínuo** (`topoDoLastro`, px com fração): em linha reta entre as duas bordas do passo que contém s, o
+  mesmo plano que o modelo desenha. O topo do trilho é este mais o `TOPO_DO_TRILHO`: é A função da altura do trilho dos trens e das
+  máquinas (o `PerfilDoTrilho.topoDoTrilho`, de 2 em 2 px, fica só para as medidas do perfil).
+- **A rampa da passagem de NÍVEL** (ex-coluna a coluna, agora pela estação): a diferença até o topo do acostamento menos
+  `EMBUTIDO` (o topo do trilho de lastro encontra o do trilho embutido: 2,9 px abaixo do acostamento) inteira na pista e sumindo
+  (Greide.suave) ao longo de max(talude, `RAMPA_DO_NIVEL` × |diferença|) blocos depois da borda dela (96 por bloco de diferença: a
+  rampa sobe até 0,25 px por bloco e cabe, com a subida do greide, no px por passo que a curva guarda). As rampas de duas passagens
+  perto se somam. Medido: entre donos de lastro, 0 px; do último de lastro para o embutido, 0,1 px (o `ACIMA_DO_PISO` e o
+  arredondamento); na pista, o degrau da própria pista (a laje contra o acostamento, 8 px).
+
+### O modelo (GeometriaDoTrilho, ModelosDosTrilhos)
+- **O plano da via:** cada caixa leva o gradiente (gx, gz: px de subida por px andado); y0 é a base no meio dela. O topo do lastro
+  sobe em linha reta da borda de entrada à de saída, ao longo do eixo (`Plano`); na dobra, cada meio passo tem o seu plano, com a
+  mesma subida por px de eixo (no vértice os dois se encontram na altura do vértice; na meia-esquadria dos trilhos, dentro do
+  bloco, sobram até 0,2 px entre os dois meios; nas bordas, nunca).
+- **A laje do lastro** (a peça LAJE, nova): a cama da via na largura da coroa, `MEIA_LAJE` = 24,5 px de cada lado do eixo (a
+  coroa e meio px: a face de lado fica na frente da da vizinha, que no mesmo plano brigaria), em faixas de até 17 px (a textura
+  não estica), com o topo no plano e a base até o pé do bloco (cobre a cama de baixo e as vizinhas). Na dobra, os cantos da ponta
+  de cada meio que ficam no vértice vão para a meia-esquadria (`deformar`: as duas lajes se encontram sem fresta nem sobra). A laje
+  das formas de curva fica `ABAIXO_DA_LAJE_NA_CURVA` = 0,2 px abaixo (na agulha a laje do desvio passa por cima da da linha por uns
+  10 blocos, no mesmo plano; 0,05 px ainda piscaria de longe); o trilho não desce na curva (emenda exato com o da reta); os
+  dormentes da curva continuam 0,05 px abaixo.
+- **As vizinhas da coroa** (as camadas): 1 ou 2 px abaixo da borda mais baixa dos donos que encostam nelas
+  (`GeometriaDoTrilho.topoDaVizinha`), nunca no plano da laje (as faces de cima brigariam) nem acima (furariam a laje); o ombro 4 px
+  abaixo delas; a berma 8 px abaixo da referência da estação (`ObrasDoTrilho.topo`, a vizinha da borda ali). O antigo "maior T dos
+  donos que encostam" saiu: os dormentes ficam em cima da laje do próprio dono.
+- **⚑ `GeometriaDoTrilho.deformar`** é o vértice como o jogo o desenha: a caixa plana (o FaceBakery já girou), a
+  subida pelo plano e a meia-esquadria da laje. O cliente e os testes usam esta conta, e só ela.
+- **O cliente** (`ModelosDosTrilhos.ViaContinua`): o TRILHO e o TRILHO_NA_CURVA têm um modelo só por bloco (um UnbakedModel comum,
+  sem FabricBakedModel), que monta os quads de cada estado na primeira vez que ele aparece e guarda (um ConcurrentHashMap: as
+  threads da montagem dos chunks dividem). Cada face de cada caixa é assada pelo FaceBakery do jogo (a mesma UV e o mesmo giro
+  dos elementos), e cada vértice vai por `deformar`; a direção da face é a do quad inclinado (FaceBakery.calculateFacing), sem
+  esconder face nenhuma pelo vizinho. O TRILHO sorteia as variantes pela posição com a conta do WeightedBakedModel do jogo.
+  Assar tudo de uma vez seriam 12.032 modelos (~102 MB); assim, ~8,7 KB por estado que aparece. Os nomes
+  "block/ferrovia/trilho_f<forma>_n<nível>_r<rampa>_..." continuam (o item e os testes); o caminho do JSON sai plano.
+- **Os estados:** o TRILHO tem a ALTURA 0 a 79 (o nível de 2 a 17 × a rampa de −2 a 2: o metrô sobe 2 px por fileira), o
+  TRILHO_NA_CURVA 0 a 47 (a rampa de −1 a 1: a linha e o ramal sobem até 1 px por passo), o PARA_CHOQUE a altura 0 a 7 (o topo em 2
+  + 2a px, plano). 1.280 estados de reta e 6.912 de curva (antes, 128 e 1.152); a FORMA (o contrato salvo no chunk) não mudou. ⚠ A
+  propriedade `nivel` (0 a 7) saiu dos três blocos: um mundo de teste antigo perde a altura dos trilhos (nada foi publicado,
+  [[nada-publicado-ainda]]). A memória das tabelas de estado do jogo (o ArrayTable de vizinhos de cada estado, conferido no código
+  do 1.20.1), estimada em ~4 KB por estado: ~32 MB (antes, ~5 MB). Se pesar, a curva com a borda de 2 em 2 px cai para 3.456
+  estados (e a rampa vira de 2 em 2 px, menos lisa).
+
+### Os trens (o mod Carros; o como, em [[09-os-carros]])
+- O topo do trilho é o `ObrasDoTrilho.topoDoLastro` mais o TOPO_DO_TRILHO (`Trens.topoDoTrilho`), em qualquer ponto do passo.
+- O truque se apoia nos eixos dele (`Trens.eixosDoTruque`: ±13 px no vagão, −30, 0 e 30 na locomotiva, o rodeiro no auto de
+  linha): a altura do pivô é a média do trilho debaixo dos eixos, e o truque se inclina com o trilho entre eles
+  (`Mecanismo.inclinaTruque0` e `1`, desenhados pelo CarroRenderer, conferidos na conta do jogo pelo TrensTest). Assim as rodas
+  ficam no trilho também onde a rampa muda de uma vez (a ponta da estação do metrô, o pino do NÍVEL).
+
+### Medido (na conta, 07/10/2026)
+- **A via contínua peça a peça** (GeometriaDoTrilhoTest): os trechos de prova (as retas e as cordas nos dois sentidos, as 64
+  viradas, as viradas de R = 160 a 384), subindo e descendo, 1 px por passo na curva e 2 na reta: 5.500 emendas (366 na divisa dos
+  blocos), 11.000 pontas de trilho e 71.500 pontos da laje, o maior degrau 1e-14 px. A laje das 32 dobras: 576 cantos na
+  meia-esquadria, todos com o par.
+- **Na malha** (ViaContinuaTest, a malha do FerroviaNoMundoTest, 40 × 40 km): 51.971 emendas de dono a dono (linha 38.311, pátio
+  6.305, ramal 7.355), 738 na divisa dos blocos, 103.942 pontas de trilho, o maior degrau 0 px; a função dos trens contra o topo da
+  laje do modelo em 259.944 pontos, 6e-12 px; os 30 para-choques na altura da via; nenhum dono com a rampa maior que o bloco guarda.
+- **As lombadas** (ViaContinuaTest, essa malha e 3 do PerfilDoTrilhoTest, 79 linhas e ramais, o topo do lastro de borda a borda em
+  px): antes, 137 trechos monótonos mais curtos que `LOMBADA_MINIMA` = 64 blocos, 22 soltos (o mais curto, 18 blocos); agora 105,
+  todos presos a menos de 120 blocos de uma passagem, de uma parada ou de uma ponta (a rampa do NÍVEL desce os 2,9 px até o trilho
+  embutido e volta: é a passagem), nenhum solto.
+- **O perfil num chão de mentira** (PerfilDoTrilhoTest, `osTiposNaMalhaDeTeste`): leito 99,6%, viaduto 0,3% (antes, 99,7% e 0,3%);
+  a subida bloco a bloco nunca passa do limite.
+- **O metrô** (PlanoDoMetroTest): 3 cidades, 11.414 emendas de fileira a fileira (290 na divisa), 3.934 donos na rampa, 32 pontas
+  planas; a lombada mais curta do greide, 157 fileiras.
+- **As rodas** (ComposicoesTest): 1.758 pivôs a até 0,41 px do trilho do modelo, 7.258 rodas a até 0,29 px; (VagoesDoMetroTest)
+  632 pivôs a até 0,40 px, as rodas a até 0,04 px (antes, 2,18 px: a roda não seguia o degrau).
+- **O alcance do desenho:** a laje passa até 25,9 px (1,62 bloco) para fora do dono (antes, 1,31): o corte da seção quando ela sai
+  da tela fica um pouco mais provável (ver "Onde quebra").
+- **Os modelos:** 920 assados de uma vez (a passagem, o para-choque, o trilho solto), 3,2 MB; as 12.032 chaves de trilho e curva,
+  48,3 quads cada, montadas só quando aparecem.
+- No jogo: ainda não. As fotos (a rampa, a divisa, a crista, as rampas da vitrine) são do integrador: `/dd ferrovia ir rampa`,
+  `rampa_curva`, `divisa`, `crista` e o `/dd ferrovia vitrine` ([[05-ferramentas-de-teste]]). A prévia de lado (sem jogo) é o
+  `previa_rampa_de_lado.png` do PreviaDoTrilhoTest (em cima o jeito de antes, embaixo o de agora).
+
 ## A construção no chunk (rodada 2)
 
 ### A ordem no chunk (Estrada.place, plano §3.5)
@@ -552,15 +683,17 @@ as crateras e as ravinas), o bioma e o bloco da pista na passagem de nível.
 ### A seção (trilho.md 1 e 2)
 | faixa | \|lado\| | topo (px) | o que vai |
 |---|---|---|---|
-| coroa | até 1,5 | T | o bloco dono no nível de T (o TRILHO, o TRILHO_NA_CURVA, o PARA_CHOQUE) ou o LASTRO em camadas; o LASTRO cheio embaixo |
-| ombro | até 2,5 | T − 4 | o LASTRO em camadas |
-| berma | até 3,5 | T − 8 | o CASCALHO em camadas |
+| coroa | até 1,5 | o dono: as bordas do passo; a vizinha: 1 ou 2 px abaixo da borda mais baixa dos donos que encostam | o bloco dono (o TRILHO, o TRILHO_NA_CURVA, o PARA_CHOQUE) na linha da borda mais baixa, com o nível e a rampa, ou o LASTRO em camadas; o LASTRO cheio embaixo |
+| ombro | até 2,5 | a vizinha − 4 | o LASTRO em camadas |
+| berma | até 3,5 | a referência da estação − 8 | o CASCALHO em camadas |
 | talude | até 3,5 + 16 | a rampa de 45° a partir da berma | `Estrada.talude` (o aterro e o talude do bioma, os mesmos da rodovia) |
 
-- **T** (o topo do lastro, px de 2 em 2) é o do perfil na estação do dono (`PerfilDoTrilho.topo`). Nas vizinhas da coroa
-  e do ombro, é o MAIOR entre os donos cujo passo encosta nelas (|s_dono − s_coluna| < passo/2 + 0,5·(|ux| + |uz|)): na
-  reta dá o T do dono da mesma estação; na diagonal e nas cordas, o empate fica com o maior (um dormente enterrado 2 px
-  é natural, um voando não).
+- **A altura** (desde a via contínua, 07/10/2026): o dono leva as duas bordas do passo dele (`ObrasDoTrilho.bordasDoDono`), e a
+  laje dele cobre a coroa; nas vizinhas da coroa e do ombro, o topo do lastro da via (`topoDaVia`) é o MENOR entre as bordas dos
+  donos cujo passo encosta nelas (|s_dono − s_coluna| < passo/2 + 0,5·(|ux| + |uz|)), e as camadas ficam 1 ou 2 px abaixo
+  (`GeometriaDoTrilho.topoDaVizinha`). A LINHA DA VIA, `PlanoDaFerrovia.linhaDaVia`, é o bloco do dono: o tabuleiro do
+  viaduto e da treliça fica nela − 1 e o teto do túnel conta dela (antes do ajuste, era o "maior T dos donos que encostam", de 2
+  em 2 px).
 - **A coluna disputada** fica com o dono dela; as outras, com o trilho de menor |lado| (no empate, o de mais prioridade).
 - **O dono e o bloco:** `FormaDoDono.forma(...)` dá a forma global (a reta, a corda, a dobra pelos passos de quem chega
   e de quem sai) e `Trilho.estado(...)` o bloco. A última coluna das vias do pátio e do ramal (a ponta B) é o
@@ -884,9 +1017,9 @@ O como está em [[09-os-carros]] ("Os trens e o maquinário no mundo"); aqui, o 
   (a via principal, a cabeça na agulha), na linha de cada metrópole de 400 a 3.000 blocos da ponta dela (só no LEITO, longe das
   pontes, dos túneis, das zonas de passagem, de outro trilho, das rodovias e das estações), nas docas (`docas()`, o deque) e nos
   corredores com pilhas (`corredores()`, `pilhas()`). 53% dos trens descarrilados (a garganta e a sanfona).
-- **No trilho, o topo do trilho é o da construção:** o T do bloco dono (a regra do maior T do PlanoDaFerrovia) mais o
-  `TOPO_DO_TRILHO`; os pivôs dos truques ficam nele (medido: 0,00 px em 1.574 pivôs). Mudar a regra do T da coluna aqui pede mudar
-  o `Trens.tDaColuna` no Carros junto.
+- **No trilho, o topo do trilho é o da construção:** desde a via contínua, o `ObrasDoTrilho.topoDoLastro` (o plano que o bloco
+  dono desenha) mais o `TOPO_DO_TRILHO` (`Trens.topoDoTrilho`); o truque se apoia nos eixos dele e se inclina com o trilho (o
+  `Mecanismo`). Medido: 1.758 pivôs a até 0,41 px e 7.258 rodas a até 0,29 px do trilho do modelo.
 - **Fora do trilho:** a seção do trilho (a coroa, o ombro, a berma) e o talude da Estrada até o chão cru; a sanfona fica a até 11
   blocos do eixo (16 o que rolou do aterro), dentro do corredor do trilho (22).
 - **O bloco do meio** do veículo da ferrovia vai na célula mais baixa livre da coluna do meio (o Estacionar): o trilho, o
@@ -1110,6 +1243,7 @@ A ligação de 16.384 é o joelho (de 12.288 para 16.384 a fração sobe 4 ponto
 0,34, saíram 33,3% com pátio; com 0,31, 29,6% (29,7% com o pátio único da rodada 2).
 
 ### Na conta (07/10/2026: CamadasTest 3, FormasDoTrilhoTest 6, GeometriaDoTrilhoTest 11, PreviaDoTrilhoTest 1)
+(Antes da via contínua; os números de agora estão em "A via contínua", "Medido".)
 - **Os modelos assados:** 2.584 (o trilho e a curva 1.664, a passagem 760, o para-choque 128, o trilho solto 32, um por
   rumo e pose), 63.072 quads (24,4 por modelo). **Memória estimada: 11,6 MB** (176 bytes por quad, 400 por modelo). É
   estimativa: a medida no jogo (o F3 antes e depois) fica para a rodada de fotos. Se pesar, o dormente vira tingimento
@@ -1239,6 +1373,25 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   mais o `ALCANCE_DO_PATIO`. Nada mudou na malha medida (as mesmas 157 linhas e os mesmos números). (3) Os testes do
   pátio único contam os pátios na saída da rede (o `trilhosPerto`), e não no `patios(m)`, que nunca dá mais de um.
 
+**Da via contínua (o ajuste do dono de 07/10/2026; tudo proposta do agente):**
+- **O greide** é o fio esticado num corredor de ±2 blocos em volta do de antes, com as curvas verticais; o "corredor" e o raio são
+  propostas (a lombada mais curta solta passa de 160 blocos na linha). A tarefa falava em "1 em 30 na linha": o código tem 1 em 40
+  na linha e 1 em 30 no ramal (`Ferrovias.SUBIDA_LINHA` e `SUBIDA_RAMAL`), e continuou assim (a trava de coerência: o dono decide
+  se muda).
+- **A borda em px inteiros** (e não 2 px): a rampa de 1 em 40 sobe 0,4 px por bloco, e com 2 px cada bloco plano tinha um bloco
+  de 7° a cada 5; com 1 px, 3,6° a cada 2 ou 3. Custa os estados (1.280 e 6.912).
+- **A laje do lastro** na largura da coroa: sem ela, os dormentes ficariam voando ou enterrados nas vizinhas de camadas (de 2 em 2
+  px). As vizinhas ficam 1 ou 2 px abaixo da laje (nunca no plano).
+- **O dono nunca no nível 0 ou 1:** o bloco fica na linha ⌊(S − 2)/16⌋, e o nível vai de 2 a 17 px (o modelo passa até 6 px para o
+  bloco de cima, onde só há ar).
+- **A passagem de nível:** o trilho de lastro chega com o topo do trilho no do trilho embutido (antes, o lastro chegava no topo
+  do acostamento e o trilho ficava 2,9 px acima da pista); a rampa é pela estação (antes, pela coluna) e mais longa quando a
+  diferença é grande.
+- **O metrô** usa o mesmo fio, com as pontas planas de 2 em 2 px (o para-choque) e a parábola na saída das estações quando o tubo
+  deixa ([[11-o-metro]]).
+- **Os truques inclinam** (o Mecanismo ganhou a inclinação): o truque rígido, apoiado nos dois eixos, deixava uma roda até 1,3 px
+  dentro do trilho na ponta da estação do metrô (a rampa de 1 em 8 muda de uma vez ali, presa pela estação plana).
+
 **Da rodada 2 (a construção no chunk, 07/10/2026):**
 - **Os canais do estrago e das obras** são 1020 a 1052 (com os sais próprios das obras e do estrago) e 1060 a 1064 (os
   ruídos de coluna), e não os 921 a 945 do estudo (trilho.md 10): a faixa da ferrovia é 1000-1099 (plano §3.1).
@@ -1354,6 +1507,22 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **A primeira visita perto da linha demora:** o perfil da linha e o greide de cada rodovia que ela cruza (o
   `aPrimeiraVisitaPertoDeUmPatio` mede as medidas do chão); as PassagensDaRodovia não pedem o perfil.
 
+- **Um degrau no trilho de um bloco ao outro** (a via contínua): alguém calculou a altura de um dono sem as bordas do passo (o
+  `ObrasDoTrilho.bordasDoDono`), ou mudou o `Desenho.passo` sem mudar o desenho dos donos. O `aViaDaMalhaNaoTemDegrau` (a malha) e
+  o `aViaContinuaNaoTemDegrauDeDonoADono` (os trechos de prova) pegam pelo modelo.
+- **O trilho sobe ao contrário numa curva** (a rampa com o sinal trocado): a orientação da forma (`ObrasDoTrilho.paraFrente`: a
+  entrada é a ponta −u) contra o rumo da perna; os dois testes acima pegam.
+- **"rampa maior que o bloco"** (o `aViaDaMalhaNaoTemDegrau`): a subida por passo passou do que o estado guarda (2 px na reta, 1 na
+  curva): a rampa da passagem de nível ficou curta demais (`RAMPA_DO_NIVEL`) ou a subida máxima mudou. O PlanoDaFerrovia corta a
+  rampa e sobra um degrau.
+- **A laje pisca com a vizinha de camadas:** a vizinha ficou no plano da laje (a regra `topoDaVizinha` mudou) ou a laje ficou
+  rente à coluna (a `MEIA_LAJE`); o `nenhumDormenteVoaNaRetaNaDiagonalENaCurva` confere "1 ou 2 px abaixo".
+- **A laje pisca na agulha:** duas formas no mesmo plano (a `ABAIXO_DA_LAJE_NA_CURVA` mudou).
+- **O trilho some ou fica roxo e preto:** a `ViaContinua` não achou a textura (os quatro nomes do `bake`) ou o FaceBakery recebeu a
+  face sem UV. É só no cliente: nenhum teste roda o cliente; a foto da vitrine mostra.
+- **O vagão com uma roda dentro do trilho:** o truque sem a inclinação (o `Mecanismo` sem a tag `inclina0` e `inclina1`, ou o
+  CarroRenderer sem o xRot); o ComposicoesTest e o VagoesDoMetroTest medem as rodas com a inclinação do truque.
+
 ## O que conferir antes de mexer
 
 - A rede e o pátio leem o chão só para H; a rota nunca lê o perfil, e o perfil nunca escreve no greide da rodovia.
@@ -1378,9 +1547,9 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
 - **Os JSON** do lastro, do cascalho, da passagem, da treliça e dos itens saem do `python lab/gera_ferrovia.py` (com a
   conferência no fim); o trilho e os outros feitos em código não têm blockstate em JSON.
 - **A rodada 2** usa: `FormaDoDono.forma(...)` (o Dono da rede, o lado pelos passos), `Trilho.estado(...)` (o bloco do
-  dono; a curva arrancada é só lastro), o Y = ⌊T/16⌋ e o nível (T mod 16)/2 de cada coluna (a regra de
-  `GeometriaDoTrilho.blocoDoTopo` e `nivelDoTopo`), `Camadas.CAMADAS` (as vizinhas) e o PisoDaPassagem.de (a passagem
-  de nível).
+  dono, desde a via contínua com o nível e a rampa; a curva arrancada é só lastro), o `Coluna.y()` e o `Coluna.nivel()` de cada
+  coluna (no dono, a linha da borda mais baixa e o nível de 2 a 17 px: `GeometriaDoTrilho.linhaDoDono`; nas camadas, ⌊T/16⌋ e
+  (T mod 16)/2: `blocoDoTopo` e `nivelDoTopo`), `Camadas.CAMADAS` (as vizinhas) e o PisoDaPassagem.de (a passagem de nível).
 - **O plano do chunk é conta pura** (PlanoDaFerrovia): tudo o que decide o que vai em cada coluna fica lá, testável; o
   Trilhos só lê o mundo na própria coluna. Uma regra nova de coluna entra no plano, com o teste, e não no Trilhos.
 - **O chão de uma coluna** (`Estrada.chao`, pelo heightmap) se lê no `Trilhos` antes do primeiro bloco posto nela: o
@@ -1391,6 +1560,14 @@ dos carros). Os chãos são de mentira: os números que valem saem do `/dd ferro
   ou da Sinalizacao (o custo da rodovia inteira, critica 3.8).
 - **Um canal novo da construção:** na tabela `ObrasDoTrilho.CANAIS` (1020 a 1059) ou um ruído de coluna (1060 a 1069); o
   ObrasDoTrilhoTest reprova o par repetido.
+- **⚑ A altura do trilho** (a via contínua) é a `ObrasDoTrilho.alturaDaVia` e as bordas `topoNaBorda`: o dono, as vizinhas, a
+  berma, o túnel, o viaduto e os trens leem daqui. Uma regra nova de altura entra lá (com o teste da malha), nunca numa coluna.
+- **O estado do trilho** (a ALTURA: o nível e a rampa) e a `GeometriaDoTrilho.altura(...)` andam juntos; a FORMA continua sendo o
+  contrato salvo no chunk. Mais rampa no bloco multiplica os estados (cada estado custa ~4 KB nas tabelas do jogo).
+- **A linha do dono** (`GeometriaDoTrilho.linhaDoDono`, o nível de 2 a 17) e a da vizinha (`topoDaVizinha`) andam juntas: o pé do
+  bloco do dono fica sempre abaixo da vizinha e da laje.
+- **O cliente** monta os quads da via contínua pelo FaceBakery do jogo e pelo `GeometriaDoTrilho.deformar`: mexer na geometria é
+  mexer só no GeometriaDoTrilho (os testes conferem a emenda pela mesma conta).
 
 - **As chances e os números:** as constantes do topo da SinalizacaoDaPassagem (proposta do agente); o teste imprime as
   medidas.

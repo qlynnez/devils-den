@@ -21,18 +21,25 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * O PARA_CHOQUE (M4A1a): o fim da via, no fim das linhas dos pátios e dos ramais. É o dono do passo seguinte ao último
  * trilho: o modelo (feito em código, GeometriaDoTrilho.doParaChoque) desenha os dormentes e os trilhos que acabam, os dois
  * postes sobre os trilhos e a viga atravessada, na altura do engate. RUMO (0 a 7, de 45 em 45 graus a partir de +x,
- * girando para +z) é para onde o trem pararia: a via chega do lado oposto. NIVEL e DORMENTE como no TRILHO.
+ * girando para +z) é para onde o trem pararia: a via chega do lado oposto. A ALTURA a (0 a 7) põe o topo do lastro, plano,
+ * em 2 + 2a px (GeometriaDoTrilho.nivelDoParaChoque: o fim da via é sempre plano, no pátio e na plataforma do ramal, de 2
+ * em 2 px); o DORMENTE como no TRILHO.
  * A colisão é a viga e os postes (passam para as colunas dos lados, os postes até 6 px e a viga até 12, como a cerca
  * passa para cima); na diagonal, a viga vira uma caixa no meio do bloco.
  */
 public class ParaChoque extends Block {
 	public static final IntegerProperty RUMO = IntegerProperty.create("rumo", 0, 7);
-	private static final VoxelShape[][] FORMA = new VoxelShape[8][GeometriaDoTrilho.NIVEIS];
+	public static final IntegerProperty ALTURA = IntegerProperty.create("altura", 0, GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE - 1);
+	private static final VoxelShape[][] FORMA = new VoxelShape[8][GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE];
+	private static final VoxelShape[] LASTRO = new VoxelShape[GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE];
 
 	static {
+		for (int n = 0; n < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; n++) {
+			LASTRO[n] = Trilho.lastro(GeometriaDoTrilho.nivelDoParaChoque(n));
+		}
 		for (int r = 0; r < 8; r++) {
-			for (int n = 0; n < GeometriaDoTrilho.NIVEIS; n++) {
-				VoxelShape s = Trilho.LASTRO[n];
+			for (int n = 0; n < GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE; n++) {
+				VoxelShape s = LASTRO[n];
 				for (Caixa c : GeometriaDoTrilho.doParaChoque(r, n)) {
 					if (c.peca() == Peca.POSTE || c.peca() == Peca.VIGA) {
 						s = Shapes.or(s, caixa(c, r % 2 == 1 && c.peca() == Peca.VIGA));
@@ -45,7 +52,7 @@ public class ParaChoque extends Block {
 
 	public ParaChoque(BlockBehaviour.Properties propriedades) {
 		super(propriedades);
-		this.registerDefaultState(this.stateDefinition.any().setValue(RUMO, 0).setValue(Trilho.NIVEL, 0).setValue(Trilho.DORMENTE,
+		this.registerDefaultState(this.stateDefinition.any().setValue(RUMO, 0).setValue(ALTURA, 7).setValue(Trilho.DORMENTE,
 				Trilho.Dormente.MADEIRA));
 	}
 
@@ -67,17 +74,17 @@ public class ParaChoque extends Block {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(RUMO, Trilho.NIVEL, Trilho.DORMENTE);
+		builder.add(RUMO, ALTURA, Trilho.DORMENTE);
 	}
 
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
-		return FORMA[estado.getValue(RUMO)][estado.getValue(Trilho.NIVEL)];
+		return FORMA[estado.getValue(RUMO)][estado.getValue(ALTURA)];
 	}
 
 	@Override
 	public VoxelShape getOcclusionShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
-		return Trilho.LASTRO[estado.getValue(Trilho.NIVEL)];
+		return LASTRO[estado.getValue(ALTURA)];
 	}
 
 	/** Virado para onde o jogador olha: a viga fica de frente para ele, a via vem dele. */

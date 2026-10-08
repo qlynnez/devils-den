@@ -37,9 +37,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * trem parou contra o entulho de um desabamento; o que ficava além dele simplesmente acaba; na rasa, em 40% deles, o vagão da
  * frente tombou de lado no espaço entre as duas vias). A cena que não cabe vira outra.</li>
  * <li>NO TRILHO: a via é a da ferrovia, com o eixo a ±2 (a rasa) ou ±4 (a funda) do eixo da avenida, a da direita do sentido
- * do trem. Os pivôs dos truques ficam no topo do trilho da fileira de cada um (o T da construção, PlantaDoMetro.Linha.topoEm,
- * mais o TOPO_DO_TRILHO); o rumo é o da linha (as linhas são retas) e a inclinação sai das duas alturas (a subida do túnel,
- * até 1 em 8; a estação é plana).</li>
+ * do trem. Os pivôs dos truques ficam no topo do trilho debaixo de cada um (a via contínua, 07/10/2026: o topo do lastro
+ * em linha reta entre as bordas da fileira, PlantaDoMetro.Linha.topoDoLastro, a mesma conta do bloco dono, mais o
+ * TOPO_DO_TRILHO); o rumo é o da linha (as linhas são retas) e a inclinação sai das duas alturas (a subida do túnel, até 1
+ * em 8; a estação é plana).</li>
  * <li>O VÃO: nenhum vagão encosta num bloco cheio do metrô. A conta confere cada vagão contra o plano das colunas
  * (PlanoDoMetro.doChunk: o mesmo que as Ruínas constroem), com a altura de verdade de cada bloco (o lastro em camadas, o
  * trilho, as lajes, a luminária pendurada): a caixa da colisão (com a PELE em cima) entra no máximo 6 px no lastro e no trilho
@@ -522,7 +523,8 @@ public final class VagoesDoMetro {
 		NoMetro noTrilho(Linha l, int via, int sv, double meio, Ficha f, Cena cena, int k) {
 			double[] p = pivos(l, meio, sv);
 			Carro c = carro(f, l, meio, via, p[2], rumo(l, sv), (float) p[3], 0);
-			return new NoMetro(c, new Mecanismo(0, 0, 0, 1, 0, 0), cena, l.numero(), this.trens, k, via, sv, meio, true);
+			Mecanismo m = new Mecanismo(0, 0, 0, 1, 0, 0, inclinaDoTruque(l, p[0], sv) - (float) p[3], inclinaDoTruque(l, p[1], sv) - (float) p[3]);
+			return new NoMetro(c, m, cena, l.numero(), this.trens, k, via, sv, meio, true);
 		}
 
 		/**
@@ -546,7 +548,7 @@ public final class VagoesDoMetro {
 				}
 			}
 			double hA = trilho(l, sA) - AFUNDA_FORA / 16.0;
-			double hB = trilho(l, sB) - (ambos ? AFUNDA_FORA / 16.0 : 0);
+			double hB = ambos ? trilho(l, sB) - AFUNDA_FORA / 16.0 : truque(l, sB);
 			double[] pa = mundo(l, sA, via + paraOMeio);
 			double[] pb = mundo(l, sB, via + 0.4 * paraOMeio);
 			double dx = pa[0] - pb[0];
@@ -557,7 +559,8 @@ public final class VagoesDoMetro {
 			Carro c = new Carro(TIPO, (pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, (hA + hB) / 2, Trens.rumo(fr[0], fr[1]), inclinacao, 0,
 					Postura.Apoio.CHAO, f.cor(), f.cor2(), f.ferrugem(), f.vidro(), 0, -1, -1, f.amassado(), f.extras(), 0, f.semente());
 			c = Amassado.coerente(c, new SplittableRandom(f.semente()));
-			return new NoMetro(c, new Mecanismo(giro, ambos ? -giro * 0.4f : 0, 0, 1, 0, 0), cena, l.numero(), this.trens, k, via, sv, meio, false);
+			Mecanismo m = new Mecanismo(giro, ambos ? -giro * 0.4f : 0, 0, 1, 0, 0, 0, ambos ? 0 : inclinaDoTruque(l, sB, sv) - inclinacao);
+			return new NoMetro(c, m, cena, l.numero(), this.trens, k, via, sv, meio, false);
 		}
 
 		/**
@@ -607,9 +610,35 @@ public final class VagoesDoMetro {
 		return Trens.rumo(f[0], f[1]);
 	}
 
-	/** O topo do trilho (blocos) na fileira da posição s (com fração): o T da construção da fileira mais o TOPO_DO_TRILHO. */
+	/**
+	 * O topo do trilho (blocos) na posição s ao longo da linha (com fração): o topo do lastro contínuo da via (o plano que o
+	 * bloco dono da fileira desenha, de uma borda à outra: PlantaDoMetro.Linha.topoDoLastro) mais o TOPO_DO_TRILHO.
+	 */
 	public static double trilho(Linha l, double s) {
-		return l.topoEm((int) Math.floor(s)) / 16.0 + TOPO;
+		return l.topoDoLastro(s) / 16.0 + TOPO;
+	}
+
+	/**
+	 * A altura (blocos) do pivô do truque na posição s, apoiado nos dois eixos (a ±13 px: Trens.eixosDoTruque): a média do
+	 * topo do trilho debaixo de cada um (a via contínua: as rodas a menos de 1 px do trilho também onde a rampa muda).
+	 */
+	static double truque(Linha l, double s) {
+		double soma = 0;
+		double[] eixos = Trens.eixosDoTruque(TIPO);
+		for (double e : eixos) {
+			soma += trilho(l, s + e / 16.0);
+		}
+		return soma / eixos.length;
+	}
+
+	/**
+	 * A inclinação (graus, positiva sobe para o 'sentido') do trilho entre os dois eixos do truque na posição s (a reta de um ao
+	 * outro: o truque apoiado nos dois). A do Mecanismo é esta menos a do corpo.
+	 */
+	static float inclinaDoTruque(Linha l, double s, int sentido) {
+		double[] eixos = Trens.eixosDoTruque(TIPO);
+		double e = eixos[eixos.length - 1] / 16.0;
+		return (float) Math.toDegrees(Math.atan((trilho(l, s + sentido * e) - trilho(l, s - sentido * e)) / (2 * e)));
 	}
 
 	/**
@@ -623,8 +652,8 @@ public final class VagoesDoMetro {
 		double hB = 0;
 		double inclinacao = 0;
 		for (int volta = 0; volta < 4; volta++) {
-			hA = trilho(l, meio + sv * meia);
-			hB = trilho(l, meio - sv * meia);
+			hA = truque(l, meio + sv * meia);
+			hB = truque(l, meio - sv * meia);
 			inclinacao = Math.asin(Math.max(-1, Math.min(1, (hA - hB) / (2 * MEIA_BASE))));
 			meia = MEIA_BASE * Math.cos(inclinacao);
 		}
@@ -907,7 +936,9 @@ public final class VagoesDoMetro {
 		return switch (ultima.material()) {
 			case AR, LIMPAR_ACIMA -> null;
 			case LASTRO -> new double[] {0, Math.max(1, Math.min(8, v)) / 8.0, 1};
-			case TRILHO -> new double[] {0, (v & 7) / 8.0 + ((v >> 3 & 1) == 0 ? GeometriaDoTrilho.TOPO_DO_TRILHO : GeometriaDoTrilho.DORMENTE_ALTO) / 16.0, 1};
+			// a via contínua: o topo do lastro sobe de uma borda à outra; a conta usa a borda mais alta (o trilho de qualquer nível)
+			case TRILHO -> new double[] {0, (GeometriaDoTrilho.nivelDaAltura(false, v & 127) + Math.abs(GeometriaDoTrilho.rampaDaAltura(false, v & 127))
+					+ ((v >> 7 & 1) == 0 ? GeometriaDoTrilho.TOPO_DO_TRILHO : GeometriaDoTrilho.DORMENTE_ALTO)) / 16.0, 1};
 			case LAJE_DE_CALCADA, BORDA, LAJE_DE_CONCRETO, LAJE_DE_ENTULHO -> v == 1 ? new double[] {0.5, 1, 0} : v == 2 ? new double[] {0, 1, 0}
 					: new double[] {0, 0.5, 0};
 			case LUMINARIA -> new double[] {11 / 16.0, 1, 0};

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import org.joml.Quaternionf;
@@ -23,7 +24,9 @@ import com.devilsden.ruinas.estrada.VitrineDoTrilho.Dono;
 /**
  * A geometria do bloco dono do trilho (M4A1a, a bitola larga do dono): a emenda de dono a dono em toda corda, desvio e
  * dobra; a meia-esquadria; o sinal do giro (a lição a-convencao-do-sinal-mora-num-lugar-so: a diagonal conferida pelos
- * cantos, com a mesma conta do jogo); o alcance do desenho; o passo dos dormentes; e a conta dos modelos e da memória.
+ * cantos, com a mesma conta do jogo); o alcance do desenho; o passo dos dormentes; a conta dos modelos e da memória; e a via
+ * contínua (o ajuste do dono de 07/10/2026): o trilho e a laje de um dono acabam na altura em que os do seguinte começam, em
+ * toda reta, corda, dobra e virada, subindo e descendo, também através da divisa vertical dos blocos.
  */
 class GeometriaDoTrilhoTest {
 	private static final double EPS = 1e-6;
@@ -31,7 +34,7 @@ class GeometriaDoTrilhoTest {
 	/** As pontas (x, z em px do mundo) de cada caixa de trilho do dono. */
 	private static List<double[][]> trilhos(Dono d) {
 		List<double[][]> l = new ArrayList<>();
-		for (Caixa c : GeometriaDoTrilho.doDono(d.forma(), 0, true, Variante.NORMAL)) {
+		for (Caixa c : GeometriaDoTrilho.doDono(d.forma(), 2, 0, true, Variante.NORMAL)) {
 			if (c.peca() == Peca.TRILHO) {
 				double[][] p = c.pontas();
 				for (double[] q : p) {
@@ -116,7 +119,7 @@ class GeometriaDoTrilhoTest {
 			double c = GeometriaDoTrilho.correcaoDaEsquadria(forma);
 			pior = Math.max(pior, c);
 			assertTrue(c <= 1.6, "forma " + forma + ": " + c);
-			List<Caixa> t = GeometriaDoTrilho.doDono(forma, 0, true, Variante.NORMAL).stream().filter(x -> x.peca() == Peca.TRILHO).toList();
+			List<Caixa> t = GeometriaDoTrilho.doDono(forma, 2, 0, true, Variante.NORMAL).stream().filter(x -> x.peca() == Peca.TRILHO).toList();
 			assertEquals(4, t.size());
 			for (int lado = 0; lado < 2; lado++) {
 				double[] fim = t.get(2 * lado).pontas()[1], comeco = t.get(2 * lado + 1).pontas()[0];
@@ -177,11 +180,12 @@ class GeometriaDoTrilhoTest {
 					double fora = Math.max(Math.max(-p[0], p[0] - 16), Math.max(-p[1], p[1] - 16));
 					pior = Math.max(pior, fora);
 				}
-				assertTrue(c.y0() > -0.1 && c.y0() + c.altura() < 32, k.caminho());
+				// a laje desce até a rampa abaixo do pé do bloco (o dono fica em cima da cama cheia); o trilho chega a 22 px
+				assertTrue(c.y0() > -GeometriaDoTrilho.RAMPA_DA_RETA - 0.1 && c.y0() + c.altura() < 32, k.caminho());
 			}
 		}
 		System.out.printf("[medida] o desenho passa até %.2f px (%.2f bloco) para fora do bloco dono%n", pior, pior / 16);
-		assertTrue(pior <= 1.4 * 16, "alcance " + pior);
+		assertTrue(pior <= 1.7 * 16, "alcance " + pior);
 	}
 
 	/** Os cantos (x, z) da caixa como o jogo desenha: o trilho solto inclinado em volta de z e girado pelo rumo. */
@@ -272,7 +276,7 @@ class GeometriaDoTrilhoTest {
 		for (List<Dono> t : trechos()) {
 			List<double[]> meios = new ArrayList<>();
 			for (Dono d : t) {
-				for (Caixa c : GeometriaDoTrilho.doDono(d.forma(), 0, true, Variante.NORMAL)) {
+				for (Caixa c : GeometriaDoTrilho.doDono(d.forma(), 2, 0, true, Variante.NORMAL)) {
 					if (c.peca() == Peca.DORMENTE) {
 						meios.add(new double[] {c.cx() + 16 * d.x(), c.cz() + 16 * d.z()});
 					}
@@ -317,11 +321,11 @@ class GeometriaDoTrilhoTest {
 		assertEquals(4, conta(forma, Variante.JUNTA, Peca.TALA));
 		assertEquals(4, conta(forma, Variante.FLAMBADO, Peca.TRILHO));
 		assertEquals(3, conta(1, Variante.NORMAL, Peca.DORMENTE));
-		assertEquals(0, GeometriaDoTrilho.doDono(forma, 3, false, Variante.NORMAL).stream().filter(c -> c.peca() == Peca.TRILHO).count());
+		assertEquals(0, GeometriaDoTrilho.doDono(forma, 8, 0, false, Variante.NORMAL).stream().filter(c -> c.peca() == Peca.TRILHO).count());
 	}
 
 	private static long conta(int forma, Variante v, Peca p) {
-		return GeometriaDoTrilho.doDono(forma, 0, true, v).stream().filter(c -> c.peca() == p).count();
+		return GeometriaDoTrilho.doDono(forma, 2, 0, true, v).stream().filter(c -> c.peca() == p).count();
 	}
 
 	/** O caminho do modelo volta à mesma chave (o cliente acha o modelo pelo nome). */
@@ -335,31 +339,259 @@ class GeometriaDoTrilhoTest {
 	}
 
 	/**
-	 * A conta dos modelos e a memória (estimada): o jogo assa cada modelo uma vez (o trilho solto, uma por rumo), e cada
-	 * face vira um quad de 32 inteiros (~176 bytes com o objeto); ~400 bytes por modelo assado (as listas de faces).
+	 * A conta dos modelos e a memória (estimada). O jogo assa uma vez os modelos da passagem, do para-choque e do trilho
+	 * solto (uma por rumo); os do trilho e da curva (a via contínua: o nível de 2 a 17 px e a rampa) são montados um por um,
+	 * na primeira vez que o estado aparece (ModelosDosTrilhos.ViaContinua). Cada face vira um quad de 32 inteiros (~176 bytes
+	 * com o objeto); ~400 bytes por modelo (as listas de faces). Os estados dos blocos: ~4 KB cada (a tabela de vizinhos do
+	 * StateHolder, um ArrayTable com as listas de chaves por estado: medido no código do 1.20.1, conta do agente).
 	 */
 	@Test
 	void aContaDosModelos() {
 		List<Chave> todas = ModelosDoTrilho.todas();
-		long quads = 0, assados = 0;
+		long quads = 0, assados = 0, quadsDaVia = 0, chavesDaVia = 0;
 		int[] porTipo = new int[ModelosDoTrilho.Tipo.values().length];
 		for (Chave k : todas) {
 			int vezes = k.tipo() == ModelosDoTrilho.Tipo.TRILHO_SOLTO ? GeometriaDoTrilho.RUMOS_DO_TRILHO_SOLTO : 1;
-			assados += vezes;
 			porTipo[k.tipo().ordinal()] += vezes;
+			long q = 0;
 			for (Caixa c : k.caixas()) {
-				quads += (long) vezes * GeometriaDoTrilho.faces(c);
+				q += (long) vezes * GeometriaDoTrilho.faces(c);
+			}
+			if (k.tipo() == ModelosDoTrilho.Tipo.TRILHO) {
+				quadsDaVia += q;
+				chavesDaVia++;
+			} else {
+				quads += q;
+				assados += vezes;
 			}
 		}
-		assertEquals(512 + 1152 + 760 + 128 + 2, todas.size());
-		assertEquals(2584, assados);
+		int retas = FormasDoTrilho.RETAS * GeometriaDoTrilho.NIVEIS_DO_DONO * 5 * (8 + 8);
+		int curvas = FormasDoTrilho.NA_CURVA * GeometriaDoTrilho.NIVEIS_DO_DONO * 3 * 2;
+		assertEquals(retas + curvas + 760 + 128 + 2, todas.size());
+		assertEquals(760 + 128 + 32, assados);
 		double mb = (quads * 176.0 + assados * 400.0) / (1024 * 1024);
-		System.out.printf("[medida] modelos assados da ferrovia: %d (trilho e curva %d, passagem %d, para-choque %d, trilho solto %d); %d quads"
-				+ " (%.1f por modelo); memória estimada %.1f MB%n", assados, porTipo[0], porTipo[1], porTipo[2], porTipo[3], quads,
-				(double) quads / assados, mb);
+		double porEstado = (quadsDaVia * 176.0 + chavesDaVia * 400.0) / chavesDaVia;
+		double todasDaVia = (quadsDaVia * 176.0 + chavesDaVia * 400.0) / (1024 * 1024);
+		int estadosDaReta = 4 * GeometriaDoTrilho.alturas(false) * 2 * 2;
+		int estadosDaCurva = FormasDoTrilho.NA_CURVA * GeometriaDoTrilho.alturas(true) * 2;
+		System.out.printf(Locale.ROOT, "[medida] modelos assados de uma vez: %d (passagem %d, para-choque %d, trilho solto %d); %d quads; %.1f MB. "
+				+ "A via contínua: %d chaves de trilho e curva (%d retas, %d curvas), %.1f quads cada, %.1f KB por estado montado (%.0f MB se todas "
+				+ "fossem assadas de uma vez); %d estados da reta e %d da curva (antes, 128 e 1.152), ~%.0f MB de tabelas de estado%n",
+				assados, porTipo[1], porTipo[2], porTipo[3], quads, mb, chavesDaVia, retas, curvas, (double) quadsDaVia / chavesDaVia, porEstado / 1024,
+				todasDaVia, estadosDaReta, estadosDaCurva, (estadosDaReta + estadosDaCurva) * 4.0 / 1024);
 		assertTrue(mb < 16, "memória estimada " + mb);
-		long curvas = todas.stream().filter(k -> k.tipo() == ModelosDoTrilho.Tipo.TRILHO && !FormasDoTrilho.eReta(k.forma())).count();
-		assertEquals(FormasDoTrilho.NA_CURVA * 8 * 2, curvas);
+		assertTrue(porEstado < 16 * 1024, "um estado montado pesa " + porEstado + " bytes");
+		long curvasNaLista = todas.stream().filter(k -> k.tipo() == ModelosDoTrilho.Tipo.TRILHO && !FormasDoTrilho.eReta(k.forma())).count();
+		assertEquals(curvas, curvasNaLista);
+		assertEquals(1280, estadosDaReta);
+		assertEquals(6912, estadosDaCurva);
 		assertEquals(Tipo.DOBRA, FormasDoTrilho.forma(FormasDoTrilho.TODAS - 1).tipo());
+	}
+
+	/** A ALTURA do estado volta ao nível e à rampa, na reta e na curva, e o dono fica de 2 a 17 px no bloco dele. */
+	@Test
+	void aAlturaDoEstadoVoltaAoNivelEARampa() {
+		for (boolean curva : new boolean[] {false, true}) {
+			Set<Integer> vistas = new HashSet<>();
+			int r = GeometriaDoTrilho.rampaMaxima(curva);
+			for (int nivel = 2; nivel <= 17; nivel++) {
+				for (int rampa = -r; rampa <= r; rampa++) {
+					int a = GeometriaDoTrilho.altura(curva, nivel, rampa);
+					assertTrue(a >= 0 && a < GeometriaDoTrilho.alturas(curva));
+					assertTrue(vistas.add(a));
+					assertEquals(nivel, GeometriaDoTrilho.nivelDaAltura(curva, a));
+					assertEquals(rampa, GeometriaDoTrilho.rampaDaAltura(curva, a));
+				}
+			}
+			assertEquals(GeometriaDoTrilho.alturas(curva), vistas.size());
+		}
+		for (int s = -100; s <= 2000; s++) {
+			int n = GeometriaDoTrilho.nivelDoDono(s);
+			assertTrue(n >= 2 && n <= 17, "o topo " + s + " no nível " + n);
+			assertEquals(s, 16 * GeometriaDoTrilho.linhaDoDono(s) + n);
+			int t = GeometriaDoTrilho.topoDaVizinha(s);
+			assertTrue(t % 2 == 0 && t < s && t >= s - 2, "a vizinha de " + s + " em " + t);
+			// a vizinha nunca cai abaixo do pé do bloco do dono (a cama cheia dele fica debaixo da laje)
+			assertTrue(t >= 16 * GeometriaDoTrilho.linhaDoDono(s), "a vizinha de " + s + " abaixo do bloco do dono");
+		}
+	}
+
+	// ================================================================================== a via contínua (07/10/2026)
+	/**
+	 * Os trechos de prova com as bordas de cada passo numa rampa: a borda k fica em 'pe' + subida(k) px (k contado no sentido
+	 * do trecho), e cada dono leva o nível e a rampa na orientação da forma dele (a entrada é a ponta −u). Devolve, por dono, a
+	 * linha (o bloco y) e as caixas.
+	 */
+	private record DonoNaRampa(Dono dono, int linha, List<Caixa> caixas) {
+	}
+
+	private static List<DonoNaRampa> naRampa(List<Dono> donos, java.util.function.IntUnaryOperator borda) {
+		List<DonoNaRampa> l = new ArrayList<>();
+		for (int t = 0; t < donos.size(); t++) {
+			Dono d = donos.get(t);
+			int sentido = VitrineDoTrilho.sentido(d, donos, t);
+			int atras = borda.applyAsInt(t), frente = borda.applyAsInt(t + 1);
+			int entrada = sentido > 0 ? atras : frente, saida = sentido > 0 ? frente : atras;
+			int menor = Math.min(entrada, saida);
+			int linha = GeometriaDoTrilho.linhaDoDono(menor);
+			l.add(new DonoNaRampa(d, linha, GeometriaDoTrilho.doDono(d.forma(), GeometriaDoTrilho.nivelDoDono(menor), saida - entrada, true, Variante.NORMAL)));
+		}
+		return l;
+	}
+
+	/** O topo (px do mundo) da caixa no ponto (x, z) do mundo, com o vértice como o jogo desenha (a subida pelo plano). */
+	private static double topoNoMundo(DonoNaRampa d, Caixa c, double x, double z) {
+		return 16 * d.linha() + c.topoEm(x - 16 * d.dono().x(), z - 16 * d.dono().z());
+	}
+
+	/**
+	 * A via contínua, peça a peça: em cada emenda de um dono com o seguinte, as pontas dos dois trilhos (as que coincidem no
+	 * plano, a emenda de cima) ficam na mesma altura (0 px, até 1e-6), e a laje dos dois tem a mesma altura nos pontos da
+	 * borda (o eixo e os lados, até a MEIA_LAJE). Em todo trecho de prova (as retas e as cordas nos dois sentidos, as 64
+	 * viradas de uma direção para a vizinha, as viradas de R = 160 a 384), subindo 1 px por passo (a curva) e 2 px (a reta,
+	 * o metrô), descendo, e com o topo atravessando a divisa dos blocos (de 14 a 40 px: o bloco de cima começa onde o de
+	 * baixo acaba).
+	 */
+	@Test
+	void aViaContinuaNaoTemDegrauDeDonoADono() {
+		int emendas = 0, trilhosConferidos = 0, lajes = 0, divisas = 0;
+		double pior = 0;
+		for (List<Dono> trecho : trechos()) {
+			boolean soReta = trecho.stream().allMatch(d -> FormasDoTrilho.eReta(d.forma()));
+			int sobe = soReta ? 2 : 1;
+			for (int sinal : new int[] {1, -1}) {
+				List<DonoNaRampa> l = naRampa(trecho, k -> 30 + sinal * sobe * k);
+				for (int i = 0; i + 1 < l.size(); i++) {
+					DonoNaRampa a = l.get(i), b = l.get(i + 1);
+					divisas += a.linha() != b.linha() ? 1 : 0;
+					// os trilhos: as pontas que se encontram no plano
+					for (Caixa ca : a.caixas()) {
+						if (ca.peca() != Peca.TRILHO) {
+							continue;
+						}
+						for (double[] pa : pontasNoMundo(ca, a.dono())) {
+							for (Caixa cb : b.caixas()) {
+								if (cb.peca() != Peca.TRILHO) {
+									continue;
+								}
+								for (double[] pb : pontasNoMundo(cb, b.dono())) {
+									if (Math.hypot(pa[0] - pb[0], pa[1] - pb[1]) <= EPS) {
+										double d = Math.abs(topoNoMundo(a, ca, pa[0], pa[1]) - topoNoMundo(b, cb, pb[0], pb[1]));
+										pior = Math.max(pior, d);
+										assertEquals(0, d, EPS, "o trilho com degrau entre " + a.dono() + " e " + b.dono());
+										trilhosConferidos++;
+									}
+								}
+							}
+						}
+					}
+					// a laje: os pontos da borda comum (a saída de a), no eixo e nos lados
+					double[] borda = bordaComum(a.dono(), b.dono());
+					if (borda != null) {
+						for (double o = -GeometriaDoTrilho.MEIA_LAJE + 0.5; o <= GeometriaDoTrilho.MEIA_LAJE - 0.5; o += 4) {
+							double x = borda[0] + o * borda[2], z = borda[1] + o * borda[3];
+							Double ta = topoDaLaje(a, x, z), tb = topoDaLaje(b, x, z);
+							if (ta != null && tb != null) {
+								assertEquals(ta, tb, 1e-4, "a laje com degrau entre " + a.dono() + " e " + b.dono() + " em " + o);
+								lajes++;
+							}
+						}
+					}
+					emendas++;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a via contínua: %d emendas (%d atravessando a divisa dos blocos), %d pontas de trilho e %d pontos da laje"
+				+ " conferidos, o maior degrau %.2e px%n", emendas, divisas, trilhosConferidos, lajes, pior);
+		assertTrue(emendas > 1000 && trilhosConferidos >= 2 * emendas && lajes > 1000 && divisas > 100, emendas + " " + trilhosConferidos + " " + lajes);
+	}
+
+	/** As pontas (x, z do mundo, px) de uma caixa do dono. */
+	private static double[][] pontasNoMundo(Caixa c, Dono d) {
+		double[][] p = c.pontas();
+		for (double[] q : p) {
+			q[0] += 16 * d.x();
+			q[1] += 16 * d.z();
+		}
+		return p;
+	}
+
+	/**
+	 * A borda comum dos passos de a e b (px do mundo): {x, z do ponto no eixo, nx, nz (de través)}: a ponta do eixo de a que
+	 * coincide com uma ponta do eixo de b; null se nenhuma coincide (a agulha).
+	 */
+	private static double[] bordaComum(Dono a, Dono b) {
+		double[][] pa = GeometriaDoTrilho.pontasDoPasso(a.forma()), pb = GeometriaDoTrilho.pontasDoPasso(b.forma());
+		for (int i = 0; i < 2; i++) {
+			for (int j = 0; j < 2; j++) {
+				double ax = pa[i][0] + 16 * a.x(), az = pa[i][1] + 16 * a.z();
+				double bx = pb[j][0] + 16 * b.x(), bz = pb[j][1] + 16 * b.z();
+				if (Math.hypot(ax - bx, az - bz) < 1e-6) {
+					double ux = pa[1][0] - pa[0][0], uz = pa[1][1] - pa[0][1];
+					if (FormasDoTrilho.forma(a.forma()).tipo() == FormasDoTrilho.Tipo.DOBRA) {
+						// a borda da dobra é de través ao meio passo que fica nela
+						double[][] m = GeometriaDoTrilho.pontasDoPasso(a.forma());
+						ux = i == 0 ? 8 - m[0][0] : m[1][0] - 8;
+						uz = i == 0 ? 8 - m[0][1] : m[1][1] - 8;
+					}
+					double l = Math.hypot(ux, uz);
+					return new double[] {ax, az, -uz / l, ux / l};
+				}
+			}
+		}
+		return null;
+	}
+
+	/** O topo da laje do dono (px do mundo) no ponto (x, z) do mundo, ou null se nenhuma faixa dela o cobre (a menos de 1e-3 da borda). */
+	private static Double topoDaLaje(DonoNaRampa d, double x, double z) {
+		double lx = x - 16 * d.dono().x(), lz = z - 16 * d.dono().z();
+		for (Caixa c : d.caixas()) {
+			if (c.peca() != Peca.LAJE) {
+				continue;
+			}
+			double ao = (lx - c.cx()) * c.ux() + (lz - c.cz()) * c.uz(), lado = -(lx - c.cx()) * c.uz() + (lz - c.cz()) * c.ux();
+			if (Math.abs(ao) <= c.comprimento() / 2 + 1e-3 && Math.abs(lado) <= c.largura() / 2 + 1e-3) {
+				// a laje da curva fica ABAIXO_DA_LAJE_NA_CURVA abaixo do plano (a agulha): o plano é o que emenda
+				return 16 * d.linha() + c.topoEm(lx, lz) + (FormasDoTrilho.eReta(d.dono().forma()) ? 0 : GeometriaDoTrilho.ABAIXO_DA_LAJE_NA_CURVA);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A laje da dobra: os cantos da ponta de cada meio que ficam no vértice vão para a meia-esquadria (deformar), e os dois
+	 * meios se encontram ali sem fresta nem sobra (o mesmo ponto e a mesma altura), em todas as 32 dobras, subindo e descendo.
+	 */
+	@Test
+	void aLajeDaDobraFechaNaEsquadria() {
+		int pontos = 0;
+		for (int forma = FormasDoTrilho.PRIMEIRA_DOBRA; forma < FormasDoTrilho.TODAS; forma++) {
+			for (int rampa = -1; rampa <= 1; rampa++) {
+				List<double[]> frente = new ArrayList<>(), tras = new ArrayList<>();
+				for (Caixa c : GeometriaDoTrilho.doDono(forma, 9, rampa, true, Variante.NORMAL)) {
+					if (c.peca() != Peca.LAJE || c.vertice() == null) {
+						continue;
+					}
+					for (double[] canto : c.cantos()) {
+						double[] p = GeometriaDoTrilho.deformar(c, canto[0], c.y0() + c.altura(), canto[1]);
+						double ao = (canto[0] - c.cx()) * c.ux() + (canto[1] - c.cz()) * c.uz();
+						if (Math.abs(ao - c.vertice()[6] * c.comprimento() / 2) < 1e-6) {
+							(c.vertice()[6] > 0 ? frente : tras).add(p);
+						}
+					}
+				}
+				assertEquals(frente.size(), tras.size(), "forma " + forma);
+				assertTrue(frente.size() >= 2);
+				for (double[] a : frente) {
+					boolean achou = false;
+					for (double[] b : tras) {
+						achou |= Math.hypot(a[0] - b[0], a[2] - b[2]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+					}
+					assertTrue(achou, "forma " + forma + ", rampa " + rampa + ": o canto " + a[0] + ", " + a[2] + " da laje sem par na esquadria");
+					pontos++;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a laje das dobras: %d cantos na meia-esquadria, todos com o par%n", pontos);
 	}
 }

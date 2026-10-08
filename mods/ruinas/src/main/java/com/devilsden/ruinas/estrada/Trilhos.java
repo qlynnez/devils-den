@@ -31,7 +31,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * plano §3.5). Só mexe nas colunas do próprio chunk; o mundo só é lido na própria coluna (o chão de verdade, com as
  * crateras e as ravinas; o bioma; o bloco da pista onde o trilho é embutido), o que a Estrada deste chunk já pôs.
  *
- * O que vai em cada coluna (o topo T em px, de 2 em 2: o bloco Y = ⌊T/16⌋ e o nível n = (T mod 16)/2):
+ * O que vai em cada coluna (Coluna.y() e Coluna.nivel(): no dono, o bloco da linha do topo mais baixo do passo e o nível
+ * de 2 a 17 px, com a rampa; nas camadas, o topo T de 2 em 2 px, o bloco Y = ⌊T/16⌋ e n = (T mod 16)/2 camadas; o
+ * tabuleiro, o túnel e a treliça contam da linha da via, PlanoDaFerrovia.linhaDaVia):
  * - LEITO e PÁTIO: o aterro do bioma do chão até Y − 2, a cama cheia em Y − 1 (LASTRO na coroa e no ombro, CASCALHO na
  *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou as camadas; acima, limpo
  *   (a árvore cortada cai: Estrada.limparAcima). Num vão de verdade maior que ATERRO_MAXIMO (a cratera, a ravina), o
@@ -91,7 +93,7 @@ public final class Trilhos {
 	}
 
 	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, Desgaste g) {
-		int yv = Math.floorDiv(c.topoDaVia(), 16);
+		int yv = PlanoDaFerrovia.linhaDaVia(c.topoDaVia());
 		Piso piso = Piso.de(level.getBiome(pos.set(c.x(), yv, c.z())));
 		if (c.cruza() == Cruza.PISTA) {
 			pista(level, pos, c, piso);
@@ -109,8 +111,7 @@ public final class Trilhos {
 	private static void leito(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, Desgaste g, Piso piso) {
 		int x = c.x();
 		int z = c.z();
-		int y = Math.floorDiv(c.topo(), 16);
-		int n = Math.floorMod(c.topo(), 16) / 2;
+		int y = c.y();
 		if (c.faixa() == Faixa.TALUDE) {
 			int chao = Estrada.chao(level, pos, x, z);
 			int h = Math.floorDiv(c.topo() - 1, 16);
@@ -150,7 +151,7 @@ public final class Trilhos {
 			}
 			colocar(level, pos.set(x, y - 1, z), cama.defaultBlockState());
 		}
-		boolean pos0 = topo(level, pos, c, y, n, cama);
+		boolean pos0 = topo(level, pos, c, y, cama);
 		if (sobAPonte) {
 			limparEntre(level, pos, x, pos0 ? y + 1 : y, c.extra(), z);
 		} else {
@@ -159,20 +160,25 @@ public final class Trilhos {
 		cobrir(level, pos, c, g, piso, y);
 	}
 
-	/** O topo da coluna em Y: o bloco dono (pelo estado da via) ou as camadas. Diz se pôs algo em Y. */
-	private static boolean topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, int n, Block cama) {
+	/**
+	 * O topo da coluna em Y: o bloco dono (pelo estado da via: o nível e a rampa do passo, a via contínua) ou as camadas.
+	 * Diz se pôs algo em Y.
+	 */
+	private static boolean topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
 		BlockState s = null;
-		if (c.dono()) {
+		int n = c.nivel();
+		if (c.desenha()) {
 			s = switch (c.estado()) {
-				case INTEIRA -> Trilho.estado(c.forma(), n, true, c.madeira());
-				// na curva não há trilho arrancado: sobra só o lastro (Trilho.estado lançaria)
-				case SO_DORMENTES -> FormasDoTrilho.eReta(c.forma()) ? Trilho.estado(c.forma(), n, false, c.madeira()) : null;
+				case INTEIRA -> Trilho.estado(c.forma(), n, c.rampa(), true, c.madeira());
+				// na curva não há trilho arrancado (o PlanoDaFerrovia já fez SO_LASTRO)
+				case SO_DORMENTES -> Trilho.estado(c.forma(), n, c.rampa(), false, c.madeira());
 				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, c.rumoDoParaChoque())
-						.setValue(Trilho.NIVEL, n).setValue(Trilho.DORMENTE, c.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
+						.setValue(ParaChoque.ALTURA, Math.max(0, Math.min(GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE - 1,
+								(n - GeometriaDoTrilho.NIVEL_DO_DONO_DE) / GeometriaDoTrilho.CAMADA)))
+						.setValue(Trilho.DORMENTE, c.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
 				case SO_LASTRO -> null;
 			};
-		}
-		if (s == null && n > 0) {
+		} else if (n > 0) {
 			s = cama.defaultBlockState().setValue(Camadas.CAMADAS, n);
 		}
 		if (s == null) {
@@ -180,6 +186,18 @@ public final class Trilhos {
 		}
 		colocar(level, pos.set(c.x(), y, c.z()), s);
 		return true;
+	}
+
+	/**
+	 * Em cima do tabuleiro (o viaduto, a treliça: a linha da via y, o tabuleiro em y − 1), a coluna da coroa: o lastro cheio
+	 * até debaixo do bloco do topo dela (a vizinha pode ficar um bloco acima da linha) e o topo (o dono ou as camadas).
+	 */
+	private static void pilha(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
+		int topo = c.y();
+		for (int k = y; k < topo; k++) {
+			colocar(level, pos.set(c.x(), k, c.z()), cama.defaultBlockState());
+		}
+		topo(level, pos, c, Math.max(y, topo), cama);
 	}
 
 	/** A areia e a poeira por cima da via (ObrasDoTrilho.cobre, a chance pelo bioma), e o monte onde é grossa. */
@@ -241,8 +259,7 @@ public final class Trilhos {
 	private static void viaduto(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, Desgaste g) {
 		int x = c.x();
 		int z = c.z();
-		int y = Math.floorDiv(c.topoDaVia(), 16);
-		int n = Math.floorMod(c.topoDaVia(), 16) / 2;
+		int y = PlanoDaFerrovia.linhaDaVia(c.topoDaVia());
 		if (c.tem(PlanoDaFerrovia.CAIDO)) {
 			entulhoDoVao(level, pos, c, g, false);
 			return;
@@ -265,7 +282,7 @@ public final class Trilhos {
 			return;
 		}
 		switch (c.faixa()) {
-			case COROA -> topo(level, pos, c, y, n, BlocosRuinas.LASTRO);
+			case COROA -> pilha(level, pos, c, y, BlocosRuinas.LASTRO);
 			case BERMA -> {
 				if (c.tem(PlanoDaFerrovia.GRADE)) {
 					BlockState grade = BlocosRuinas.GRADE_ENFERRUJADA.defaultBlockState();
@@ -349,8 +366,7 @@ public final class Trilhos {
 	private static void trelica(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, Desgaste g) {
 		int x = c.x();
 		int z = c.z();
-		int y = Math.floorDiv(c.topoDaVia(), 16);
-		int n = Math.floorMod(c.topoDaVia(), 16) / 2;
+		int y = PlanoDaFerrovia.linhaDaVia(c.topoDaVia());
 		if (c.tem(PlanoDaFerrovia.CAIDO) || c.tem(PlanoDaFerrovia.PARTIDO)) {
 			entulhoDoVao(level, pos, c, g, true);
 			return;
@@ -374,7 +390,7 @@ public final class Trilhos {
 		}
 		colocar(level, pos.set(x, y - 1, z), BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState());
 		if (c.faixa() == Faixa.COROA) {
-			topo(level, pos, c, y, n, BlocosRuinas.LASTRO);
+			pilha(level, pos, c, y, BlocosRuinas.LASTRO);
 		}
 		if (c.tem(PlanoDaFerrovia.PORTICO_M)) {
 			Direction.Axis atravessado = eixo(c.extra()) == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
@@ -391,7 +407,7 @@ public final class Trilhos {
 	private static void tunel(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, Desgaste g, Piso piso) {
 		int x = c.x();
 		int z = c.z();
-		int yv = Math.floorDiv(c.topoDaVia(), 16);
+		int yv = PlanoDaFerrovia.linhaDaVia(c.topoDaVia());
 		BlockState revestimento = c.tem(PlanoDaFerrovia.TIJOLO) ? BlocosRuinas.TIJOLO_QUEIMADO.defaultBlockState()
 				: g.ruido(x, z, 3.0, ObrasDoTrilho.R_REVESTIMENTO) < 0.3 ? BlocosRuinas.CONCRETO_RACHADO.defaultBlockState()
 						: BlocosRuinas.CONCRETO.defaultBlockState();
@@ -411,8 +427,7 @@ public final class Trilhos {
 			}
 			return;
 		}
-		int y = Math.floorDiv(c.topo(), 16);
-		int n = Math.floorMod(c.topo(), 16) / 2;
+		int y = c.y();
 		int teto = PlanoDaFerrovia.tetoDoTunel(c.faixa(), c.topoDaVia());
 		// o piso: a cama em Y − 1 e, onde a ravina passa por baixo, o aterro (até 10) ou o tabuleiro
 		int firme = firmeAbaixo(level, pos, x, y - 2, z, PlanoDaFerrovia.ATERRO_MAXIMO + 1);
@@ -424,7 +439,7 @@ public final class Trilhos {
 			}
 			colocar(level, pos.set(x, y - 1, z), BlocosRuinas.LASTRO.defaultBlockState());
 		}
-		boolean posto = topo(level, pos, c, y, n, BlocosRuinas.LASTRO);
+		boolean posto = topo(level, pos, c, y, BlocosRuinas.LASTRO);
 		limparEntre(level, pos, x, posto ? y + 1 : y, teto - 1, z);
 		colocar(level, pos.set(x, teto, z), c.tem(PlanoDaFerrovia.FURO) ? Blocks.AIR.defaultBlockState() : revestimento);
 		if (c.tem(PlanoDaFerrovia.VERGA_M)) {
