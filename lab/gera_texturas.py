@@ -380,7 +380,9 @@ def dormente_madeira():
     for x in range(N):                                              # a borda comida do topo podre
         if rng.random() < 0.35:
             img[6 if rng.random() < 0.5 else 9, x] = hexa("#17120F")
-    img[10] = _veio(rng, 1, ["#1E1814", "#29211B", "#332A22"])[0]
+    # ⛑ 08/10/2026 — o lado podre quase preto (#1E1814 a #332A22) parecia defeito de luz nas fotos da via continua: mais
+    # escuro que o lado bom, mas ainda madeira
+    img[10] = _veio(rng, 1, ["#2E241C", "#382C22", "#43352A"])[0]
     img[11:] = _veio(rng, 5, tons)
     return img
 

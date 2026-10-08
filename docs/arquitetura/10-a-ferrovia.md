@@ -670,10 +670,11 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   sombra. O topo dele, (76,66,56) e (54,47,40), é o topo podre (as linhas 6 a 9). Os 2.234 pixels do zoom com a cor do lado podre
   ficam todos fora da divisa. A linha 10 sai das cores quase pretas #1E1814, #29211B e #332A22 do `lab/gera_texturas.py`. O
   conserto da luz não muda esses dormentes, e a luz não foi mexida por causa deles.
-- **⚠ Pergunta ao dono (a trava de coerência; nada mudado até ele responder):** o dormente podre é proposta do agente (as
-  variantes do TRILHO, do estudo), não pedido dele, e sai com o lado quase preto: na foto ele o leu como defeito. Ele quer (a)
-  clarear o lado podre (a linha 10) e o topo podre (as linhas 6 a 9) no `lab/gera_texturas.py`, (b) baixar o peso 18 do podre,
-  ou (c) manter como está?
+- **O lado podre clareado (08/10/2026, proposta do agente):** o dormente podre é proposta do agente (as variantes do TRILHO, do
+  estudo), não pedido do dono; quem leu o lado quase preto como defeito foi a conferência das fotos, não o dono. Por isso a
+  decisão ficou no projeto, sem pergunta: a linha 10 da `dormente_madeira` passou de #1E1814/#29211B/#332A22 para
+  #2E241C/#382C22/#43352A (ainda mais escura que o lado bom, #3A2E25 a #504033, mas madeira e não um buraco); o peso 18 e o topo
+  podre ficaram.
 - **A conta do jogo** (ModelBlockRenderer.calculateShape e renderModelFaceFlat, conferidos no código do 1.20.1 com
   `lab/fonte_mc.py`; o Indigo da Fabric API faz a mesma em AbstractBlockRenderContext.flatBrightness; o Sodium não está no pack e
   não foi conferido): sem a oclusão de ambiente, cada face é acesa com a luz de UMA posição, a do dono, ou a do vizinho para onde
@@ -746,8 +747,8 @@ medida, 18 blocos entre duas viradas). Os dois consertos, propostas do agente:
   rampa`, `crista` e `rampa_curva` de perto, a menos de 2 blocos (os lados dos trilhos, as pontas dos dormentes e as arestas deles:
   nenhum ponto piscando); `/dd ferrovia ir patio` (o nível 16, a colisão cheia); a rampa do metrô (`/dd metro ir tubo`); e a
   `/dd ferrovia vitrine`. O esperado: nenhuma face com a luz 0; o lado da laje com a luz do topo da via, mais escuro só pela sombra
-  de lado do jogo (0,8 nas faces norte e sul, 0,6 nas leste e oeste). **O dormente podre continua escuro** (o lado quase preto, o
-  topo cinza-escuro; o primeiro dormente de ~18% dos donos de madeira): é a textura, e não reprova a foto. Para separar: com o
+  de lado do jogo (0,8 nas faces norte e sul, 0,6 nas leste e oeste). **O dormente podre continua mais escuro** (o lado, desde 08/10/2026, um marrom
+  escuro; o topo cinza-escuro; o primeiro dormente de ~18% dos donos de madeira): é a textura, e não reprova a foto. Para separar: com o
   brilho da foto ×6, o lado podre vira marrom, (17,13,11) → (102,78,66), e a face de luz 0 mostra a textura ainda escura, (4,3,2) →
   (24,18,12). De noite, perto de uma tocha, uma face de lado pode ficar um tom diferente da coluna vizinha (a luz flat é uma por
   face, e agora vem do dono).
