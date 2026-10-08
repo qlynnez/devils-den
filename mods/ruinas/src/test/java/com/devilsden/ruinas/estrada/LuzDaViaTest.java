@@ -235,7 +235,7 @@ class LuzDaViaTest {
 	@Test
 	void aLuzDaViaVemDoDono() {
 		long quads = 0, inclinados = 0, deLado = 0, antes = 0, antes17 = 0, lajeAntes17 = 0, dormenteAntes = 0, trilhoAntes = 0, antesSemCheia = 0;
-		long quaseParalelas = 0;
+		long quaseParalelas = 0, quadsDoLastro = 0, deLadoDoLastro = 0, lastroAntes17 = 0;
 		double ruido = 0;
 		for (Chave k : daVia()) {
 			boolean cheia = colisaoCheia(k.nivel());
@@ -248,6 +248,12 @@ class LuzDaViaTest {
 					assertEquals(sem.direcao(), com.direcao());
 					quads++;
 					inclinados += com.inclinado() ? 1 : 0;
+					// o só o lastro (08/10/2026): a mesma regra, nas chaves do estado novo (a laje só)
+					quadsDoLastro += k.dormentes() ? 0 : 1;
+					if (!k.dormentes() && com.direcao() != PARA_CIMA) {
+						deLadoDoLastro++;
+						lastroAntes17 += k.nivel() == 17 && rente(sem.v(), sem.direcao(), cheia) ? 1 : 0;
+					}
 					if (com.direcao() == PARA_CIMA) {
 						assertFalse(com.inclinado(), "a face de cima foi inclinada: " + k.caminho());
 						continue;
@@ -273,12 +279,15 @@ class LuzDaViaTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a luz da via: %d quads de %d chaves, %d de lado (não olham para cima), %d inclinados (%d quase paralelas,"
 				+ " com até %.1e px de espessura no eixo); sem a inclinação, %d liam a luz do vizinho (%d no nível 17, %d deles o lado da"
-				+ " laje; %d de dormente, %d de trilho; %d mesmo sem a colisão cheia, por ficarem além do lado do bloco); agora 0%n", quads,
-				daVia().size(), deLado, inclinados, quaseParalelas, ruido, antes, antes17, lajeAntes17, dormenteAntes, trilhoAntes, antesSemCheia);
+				+ " laje; %d de dormente, %d de trilho; %d mesmo sem a colisão cheia, por ficarem além do lado do bloco); agora 0. O só o lastro:"
+				+ " %d quads, %d de lado; sem a inclinação, %d do nível 17 liam o vizinho; agora 0%n", quads, daVia().size(), deLado, inclinados,
+				quaseParalelas, ruido, antes, antes17, lajeAntes17, dormenteAntes, trilhoAntes, antesSemCheia, quadsDoLastro, deLadoDoLastro, lastroAntes17);
 		// o defeito das fotos, reproduzido sem a inclinação: o retângulo preto (o lado da laje no nível 17) e os dormentes
 		assertTrue(lajeAntes17 > 0 && dormenteAntes > 0 && trilhoAntes > 0 && antesSemCheia > 0 && antes > antesSemCheia,
 				antes + " " + lajeAntes17 + " " + dormenteAntes + " " + trilhoAntes + " " + antesSemCheia);
 		assertTrue(inclinados > 0 && inclinados <= deLado);
+		// o estado novo passa pela mesma conta (as chaves dele estão na via) e, sem a inclinação, teria o mesmo retângulo preto
+		assertTrue(quadsDoLastro > 0 && deLadoDoLastro > 0 && lastroAntes17 > 0, quadsDoLastro + " " + deLadoDoLastro + " " + lastroAntes17);
 	}
 
 	/**

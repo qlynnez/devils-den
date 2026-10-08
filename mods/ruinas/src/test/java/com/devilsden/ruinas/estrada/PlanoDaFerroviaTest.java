@@ -109,9 +109,8 @@ class PlanoDaFerroviaTest {
 					}
 					int esperado = c.dono() ? menor : a <= 1 ? GeometriaDoTrilho.topoDaVizinha(menor) : a == 2 ? GeometriaDoTrilho.topoDaVizinha(menor) - 4
 							: o.topo(c.x()) - 8;
-					if (!c.dono() || c.estado() != Estado.SO_LASTRO) {
-						assertEquals(esperado, c.topo(), "o topo em " + c.x() + ", " + c.z());
-					}
+					// desde o lastro contínuo (08/10/2026), também o dono só com o lastro fica na borda mais baixa (antes, nas camadas)
+					assertEquals(esperado, c.topo(), "o topo em " + c.x() + ", " + c.z());
 					assertEquals(c.z() == 0, c.dono(), "o dono fica no eixo");
 					if (c.dono()) {
 						assertEquals(FormasDoTrilho.reta(0), c.forma());

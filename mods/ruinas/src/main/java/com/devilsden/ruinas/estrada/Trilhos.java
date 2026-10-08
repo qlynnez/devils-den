@@ -161,22 +161,23 @@ public final class Trilhos {
 	}
 
 	/**
-	 * O topo da coluna em Y: o bloco dono (pelo estado da via: o nível e a rampa do passo, a via contínua) ou as camadas.
-	 * Diz se pôs algo em Y.
+	 * O topo da coluna em Y: o bloco dono (pelo estado da via: o nível e a rampa do passo, a via contínua; o só com o lastro
+	 * também, desde 08/10/2026) ou as camadas. Diz se pôs algo em Y.
 	 */
 	private static boolean topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
 		BlockState s = null;
 		int n = c.nivel();
 		if (c.desenha()) {
 			s = switch (c.estado()) {
-				case INTEIRA -> Trilho.estado(c.forma(), n, c.rampa(), true, c.madeira());
-				// na curva não há trilho arrancado (o PlanoDaFerrovia já fez SO_LASTRO)
-				case SO_DORMENTES -> Trilho.estado(c.forma(), n, c.rampa(), false, c.madeira());
+				case INTEIRA -> Trilho.estado(c.forma(), n, c.rampa(), Trilho.Estado.INTEIRO, c.madeira());
+				// na curva não há só os dormentes (o PlanoDaFerrovia já fez SO_LASTRO)
+				case SO_DORMENTES -> Trilho.estado(c.forma(), n, c.rampa(), Trilho.Estado.SO_DORMENTES, c.madeira());
+				// o lastro contínuo (08/10/2026): o dono só com a laje, na reta e na curva
+				case SO_LASTRO -> Trilho.estado(c.forma(), n, c.rampa(), Trilho.Estado.SO_LASTRO, c.madeira());
 				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, c.rumoDoParaChoque())
 						.setValue(ParaChoque.ALTURA, Math.max(0, Math.min(GeometriaDoTrilho.ALTURAS_DO_PARA_CHOQUE - 1,
 								(n - GeometriaDoTrilho.NIVEL_DO_DONO_DE) / GeometriaDoTrilho.CAMADA)))
 						.setValue(Trilho.DORMENTE, c.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
-				case SO_LASTRO -> null;
 			};
 		} else if (n > 0) {
 			s = cama.defaultBlockState().setValue(Camadas.CAMADAS, n);

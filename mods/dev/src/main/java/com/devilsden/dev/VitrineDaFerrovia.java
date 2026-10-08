@@ -42,7 +42,10 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * madeira e de concreto (seis painéis de 10 × 8, a forma i na coluna i % 10 e na linha i / 10); a passagem de nível nas 76
  * formas e nos 5 pisos; os para-choques nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; os trechos (a reta, as
  * diagonais, a virada de R = 48, a agulha) e as rampas da via contínua (07/10/2026: a reta, a do metrô, a diagonal e a
- * virada subindo, cada dono começando onde o de trás acaba). O chão vira cascalho e o ar acima é limpo; cada dono ganha o
+ * virada subindo, cada dono começando onde o de trás acaba); e o só o lastro (o lastro contínuo, 08/10/2026): as 76 formas
+ * só com o lastro nos níveis 2, 8 e 16 (a partir de z + 128) e as mesmas rampas com o meio arrancado (a partir de x + 160,
+ * z + 108: inteira, só os dormentes, só o lastro e inteira de novo; na virada, as curvas só com o lastro). O chão vira
+ * cascalho e o ar acima é limpo; cada dono ganha o
  * lastro nas 8 vizinhas (1 ou 2 px abaixo do dono mais baixo em volta: GeometriaDoTrilho.topoDaVizinha) e o bloco cheio
  * embaixo. Não gera terreno: é só para olhar.
  */
@@ -122,7 +125,8 @@ final class VitrineDaFerrovia {
 		for (Lugar l : lugares) {
 			int y = y0 + l.dy();
 			BlockState s = switch (l.tipo()) {
-				case TRILHO -> Trilho.estado(l.forma(), l.nivel(), l.rampa(), l.trilhos(), l.madeira());
+				case TRILHO -> Trilho.estado(l.forma(), l.nivel(), l.rampa(),
+						!l.dormentes() ? Trilho.Estado.SO_LASTRO : l.trilhos() ? Trilho.Estado.INTEIRO : Trilho.Estado.SO_DORMENTES, l.madeira());
 				case PASSAGEM -> BlocosRuinas.TRILHO_NA_PASSAGEM.defaultBlockState().setValue(TrilhoNaPassagem.FORMA, l.forma())
 						.setValue(TrilhoNaPassagem.METADE, l.metade()).setValue(TrilhoNaPassagem.PISO, PisoDaPassagem.values()[l.piso()]);
 				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, l.rumo()).setValue(ParaChoque.ALTURA, l.nivel())
@@ -143,7 +147,8 @@ final class VitrineDaFerrovia {
 		}
 		int n = postos, cx = ox, cz = oz, largura = x1 - x0 + 1, fundo = z1 - z0 + 1;
 		ctx.getSource().sendSuccess(() -> Component.literal("[dd] vitrine da ferrovia: " + n + " peças a partir de (" + cx + ", " + y0 + ", " + cz
-				+ "), " + largura + " × " + fundo + " blocos (as formas a leste e ao sul; os trechos a partir de x + 160)"), false);
+				+ "), " + largura + " × " + fundo + " blocos (as formas a leste e ao sul; os trechos a partir de x + 160; o só o lastro: as formas a partir"
+				+ " de z + " + VitrineDoTrilho.LASTRO_Z + ", as rampas arrancadas em x + 160, z + 108)"), false);
 		return n;
 	}
 }

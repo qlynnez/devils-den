@@ -70,11 +70,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * - A VIA CONTÍNUA (o ajuste do dono de 07/10/2026): o TRILHO e o TRILHO_NA_CURVA têm um modelo só por bloco
  *   ({@link ViaContinua}), que monta os quads de cada estado na primeira vez que ele aparece (e guarda): as caixas do
  *   GeometriaDoTrilho.doDono pelo nível e pela rampa, assadas pelo FaceBakery do jogo e depois inclinadas vértice a vértice
- *   (GeometriaDoTrilho.deformar: a subida pelo plano da via, a laje da dobra na meia-esquadria). São 1.280 estados de
- *   reta e 6.912 de curva (12.032 chaves, com as variantes da reta): assar todas de uma vez seriam 12.032 modelos, ~102 MB
- *   (a conta do GeometriaDoTrilhoTest.aContaDosModelos, 07/10/2026); assim, só os que estão no mundo. O TRILHO sorteia as
- *   variantes com peso pela posição (o podre, o que falta, a junta, o flambado), a mesma conta do WeightedBakedModel do
- *   jogo. O cache dos quads: get, montar fora, putIfAbsent (as threads da montagem dos chunks não esperam umas pelas outras).
+ *   (GeometriaDoTrilho.deformar: a subida pelo plano da via, a laje da dobra na meia-esquadria). São 1.920 estados de
+ *   reta e 10.368 de curva desde o só o lastro (08/10/2026; antes, 1.280 e 6.912) e 15.808 chaves (12.032 com as variantes
+ *   da reta, mais 3.776 só com o lastro): assar todas de uma vez seriam ~120 MB (a conta do
+ *   GeometriaDoTrilhoTest.aContaDosModelos); assim, só os que estão no mundo. O TRILHO sorteia as variantes com peso pela
+ *   posição (o podre, o que falta, a junta, o flambado), a mesma conta do WeightedBakedModel do jogo; o só o lastro (o
+ *   estado so_lastro da reta, o dormente nenhum da curva) é a laje só, sem sorteio (ModelosDoTrilho.doDono). O cache dos
+ *   quads: get, montar fora, putIfAbsent (as threads da montagem dos chunks não esperam umas pelas outras).
  * - A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): sem a oclusão de ambiente, o jogo acende a face "rente" pela luz do
  *   vizinho, e chama de rente a face de lado paralela que fica além do lado do bloco (o lado da laje, as pontas dos
  *   dormentes) e, no dono de colisão cheia (nível 16 e 17), toda face paralela; na divisa o vizinho é opaco e a face saía
@@ -323,20 +325,31 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 			return q;
 		}
 
-		/** A chave do estado (a forma, o nível, a rampa, os trilhos, o dormente); na reta, a variante sorteada pela posição. */
+		/**
+		 * A chave do estado (a forma, o nível, a rampa, os trilhos, os dormentes, o dormente) pela conta pura
+		 * ModelosDoTrilho.doDono; na reta com os dormentes, a variante sorteada pela posição. O só o lastro (08/10/2026: o TRILHO
+		 * de estado so_lastro, o TRILHO_NA_CURVA de dormente nenhum) é uma chave só, a laje.
+		 */
 		private Chave chave(BlockState estado, RandomSource sorte) {
 			if (estado == null) {
 				return Chave.trilho(this.curva ? FormasDoTrilho.PRIMEIRA_CORDA : 0, 16, 0, true, true, GeometriaDoTrilho.Variante.NORMAL);
 			}
-			boolean madeira = estado.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA;
+			List<Peso> v;
 			if (this.curva) {
 				int a = estado.getValue(TrilhoNaCurva.ALTURA);
-				return Chave.trilho(FormasDoTrilho.global(estado.getValue(TrilhoNaCurva.FORMA)), GeometriaDoTrilho.nivelDaAltura(true, a),
-						GeometriaDoTrilho.rampaDaAltura(true, a), true, madeira, GeometriaDoTrilho.Variante.NORMAL);
+				Trilho.Dormente d = estado.getValue(TrilhoNaCurva.DORMENTE);
+				v = ModelosDoTrilho.doDono(FormasDoTrilho.global(estado.getValue(TrilhoNaCurva.FORMA)), GeometriaDoTrilho.nivelDaAltura(true, a),
+						GeometriaDoTrilho.rampaDaAltura(true, a), true, d != Trilho.Dormente.NENHUM, d == Trilho.Dormente.MADEIRA);
+			} else {
+				int a = estado.getValue(Trilho.ALTURA);
+				Trilho.Estado e = estado.getValue(Trilho.ESTADO);
+				v = ModelosDoTrilho.doDono(estado.getValue(Trilho.RUMO).forma(), GeometriaDoTrilho.nivelDaAltura(false, a), GeometriaDoTrilho.rampaDaAltura(false, a),
+						e == Trilho.Estado.INTEIRO, e != Trilho.Estado.SO_LASTRO, estado.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA);
 			}
-			int a = estado.getValue(Trilho.ALTURA);
-			List<Peso> v = ModelosDoTrilho.variantes(estado.getValue(Trilho.RUMO).forma(), GeometriaDoTrilho.nivelDaAltura(false, a),
-					GeometriaDoTrilho.rampaDaAltura(false, a), estado.getValue(Trilho.ESTADO) == Trilho.Estado.INTEIRO, madeira);
+			if (v.size() == 1) {
+				// a curva e o só o lastro: sem sorteio
+				return v.get(0).chave();
+			}
 			int total = 0;
 			for (Peso p : v) {
 				total += p.peso();

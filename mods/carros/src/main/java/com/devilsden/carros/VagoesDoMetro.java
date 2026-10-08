@@ -936,9 +936,11 @@ public final class VagoesDoMetro {
 		return switch (ultima.material()) {
 			case AR, LIMPAR_ACIMA -> null;
 			case LASTRO -> new double[] {0, Math.max(1, Math.min(8, v)) / 8.0, 1};
-			// a via contínua: o topo do lastro sobe de uma borda à outra; a conta usa a borda mais alta (o trilho de qualquer nível)
-			case TRILHO -> new double[] {0, (GeometriaDoTrilho.nivelDaAltura(false, v & 127) + Math.abs(GeometriaDoTrilho.rampaDaAltura(false, v & 127))
-					+ ((v >> 7 & 1) == 0 ? GeometriaDoTrilho.TOPO_DO_TRILHO : GeometriaDoTrilho.DORMENTE_ALTO)) / 16.0, 1};
+			// a via contínua: o topo do lastro sobe de uma borda à outra; a conta usa a borda mais alta (o trilho de qualquer nível),
+			// mais o trilho, o dormente ou nada (o só o lastro, 08/10/2026)
+			case TRILHO -> new double[] {0, (GeometriaDoTrilho.nivelDaAltura(false, PlanoDoMetro.alturaDoTrilho(v))
+					+ Math.abs(GeometriaDoTrilho.rampaDaAltura(false, PlanoDoMetro.alturaDoTrilho(v))) + PlanoDoMetro.acimaDoLastro(PlanoDoMetro.estadoDoTrilho(v)))
+					/ 16.0, 1};
 			case LAJE_DE_CALCADA, BORDA, LAJE_DE_CONCRETO, LAJE_DE_ENTULHO -> v == 1 ? new double[] {0.5, 1, 0} : v == 2 ? new double[] {0, 1, 0}
 					: new double[] {0, 0.5, 0};
 			case LUMINARIA -> new double[] {11 / 16.0, 1, 0};

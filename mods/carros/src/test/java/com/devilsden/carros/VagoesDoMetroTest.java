@@ -210,9 +210,11 @@ class VagoesDoMetroTest {
 				return new int[] {0, 2 * Math.max(1, Math.min(8, v))};
 			case TRILHO:
 				// a via contínua: o lastro até a borda mais alta (o nível e a rampa), o dormente (1 px) e o boleto (2 px); só os
-				// dormentes, sem o boleto
-				return new int[] {0, GeometriaDoTrilho.nivelDaAltura(false, v & 127) + Math.abs(GeometriaDoTrilho.rampaDaAltura(false, v & 127))
-						+ ((v >> 7 & 1) == 0 ? 3 : 1)};
+				// dormentes, sem o boleto; só o lastro (08/10/2026), nenhum dos dois
+				int estado = PlanoDoMetro.estadoDoTrilho(v);
+				return new int[] {0, GeometriaDoTrilho.nivelDaAltura(false, PlanoDoMetro.alturaDoTrilho(v))
+						+ Math.abs(GeometriaDoTrilho.rampaDaAltura(false, PlanoDoMetro.alturaDoTrilho(v)))
+						+ (estado == PlanoDoMetro.TRILHO_INTEIRO ? 3 : estado == PlanoDoMetro.SO_DORMENTES ? 1 : 0)};
 			case LAJE_DE_CALCADA, BORDA, LAJE_DE_CONCRETO, LAJE_DE_ENTULHO:
 				return v == 0 ? new int[] {0, 8} : v == 1 ? new int[] {8, 16} : new int[] {0, 16};
 			case LUMINARIA:

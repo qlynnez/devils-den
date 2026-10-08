@@ -34,7 +34,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * NÍVEL, o topo do lastro mais baixo das duas bordas do passo (de 2 a 17 px acima do pé do bloco), e a RAMPA, quanto a
  * borda de saída fica acima da de entrada (de −2 a 2 px; GeometriaDoTrilho.altura): o modelo sobe em linha reta de uma
  * borda à outra, e o dono vizinho começa onde este acaba. O ESTADO tira os trilhos (o trilho arrancado: sobram os
- * dormentes). O DORMENTE é de madeira (as linhas velhas) ou de concreto.
+ * dormentes) ou os trilhos e os dormentes (SO_LASTRO, 08/10/2026: o trecho que ficou só com o lastro guarda o dono e a laje
+ * da via contínua, sem degrau contra os vizinhos; antes, ali ficavam as camadas de 2 em 2 px). O DORMENTE é de madeira (as
+ * linhas velhas) ou de concreto (no so_lastro não aparece).
  *
  * A colisão é a caixa do lastro até o nível (anda-se por cima dos trilhos, como no trilho do jogo); o contorno vai até o
  * topo do trilho na borda mais alta. A oclusão é a caixa do lastro cortada em 15 px (GeometriaDoTrilho.topoDaOclusao): com
@@ -62,8 +64,13 @@ public class Trilho extends Block {
 		}
 	}
 
+	/**
+	 * O estado da via no dono da reta. ⚑ Só se acrescenta no fim (o nome fica salvo no chunk). SO_LASTRO (08/10/2026): sem os
+	 * trilhos e sem os dormentes, só a laje do lastro da via contínua (GeometriaDoTrilho.soOLastro). Na curva não há o
+	 * SO_DORMENTES, e o só o lastro é o DORMENTE nenhum do TRILHO_NA_CURVA.
+	 */
 	public enum Estado implements StringRepresentable {
-		INTEIRO, SO_DORMENTES;
+		INTEIRO, SO_DORMENTES, SO_LASTRO;
 
 		@Override
 		public String getSerializedName() {
@@ -71,8 +78,12 @@ public class Trilho extends Block {
 		}
 	}
 
+	/**
+	 * O dormente. NENHUM (08/10/2026) só existe no TRILHO_NA_CURVA (TrilhoNaCurva.DORMENTE): a curva só com o lastro. O TRILHO
+	 * e o PARA_CHOQUE usam o {@link #DORMENTE}, só de madeira e de concreto.
+	 */
 	public enum Dormente implements StringRepresentable {
-		MADEIRA, CONCRETO;
+		MADEIRA, CONCRETO, NENHUM;
 
 		@Override
 		public String getSerializedName() {
@@ -84,15 +95,17 @@ public class Trilho extends Block {
 	/** O nível e a rampa do dono da reta (GeometriaDoTrilho.altura(false, nivel, rampa)): 80 valores. */
 	public static final IntegerProperty ALTURA = IntegerProperty.create("altura", 0, GeometriaDoTrilho.alturas(false) - 1);
 	public static final EnumProperty<Estado> ESTADO = EnumProperty.create("estado", Estado.class);
-	public static final EnumProperty<Dormente> DORMENTE = EnumProperty.create("dormente", Dormente.class);
+	/** O dormente do TRILHO e do PARA_CHOQUE: madeira ou concreto (o NENHUM é só da curva). */
+	public static final EnumProperty<Dormente> DORMENTE = EnumProperty.create("dormente", Dormente.class, Dormente.MADEIRA, Dormente.CONCRETO);
 
 	/**
 	 * A caixa do lastro (a colisão e o apoio), a da oclusão (cortada em 15 px: nunca opaca) e o contorno (até o topo do
-	 * trilho na borda mais alta) de cada altura, na reta [0] e na curva [1].
+	 * trilho na borda mais alta; só com o lastro, até a borda mais alta do lastro) de cada altura, na reta [0] e na curva [1].
 	 */
 	static final VoxelShape[][] LASTRO = new VoxelShape[2][];
 	static final VoxelShape[][] OCLUSAO = new VoxelShape[2][];
 	static final VoxelShape[][] CONTORNO = new VoxelShape[2][];
+	static final VoxelShape[][] CONTORNO_DO_LASTRO = new VoxelShape[2][];
 
 	static {
 		for (int k = 0; k < 2; k++) {
@@ -101,11 +114,13 @@ public class Trilho extends Block {
 			LASTRO[k] = new VoxelShape[n];
 			OCLUSAO[k] = new VoxelShape[n];
 			CONTORNO[k] = new VoxelShape[n];
+			CONTORNO_DO_LASTRO[k] = new VoxelShape[n];
 			for (int a = 0; a < n; a++) {
 				int nivel = GeometriaDoTrilho.nivelDaAltura(curva, a), rampa = GeometriaDoTrilho.rampaDaAltura(curva, a);
 				LASTRO[k][a] = lastro(nivel);
 				OCLUSAO[k][a] = oclusao(nivel);
 				CONTORNO[k][a] = Block.box(0.0, 0.0, 0.0, 16.0, GeometriaDoTrilho.topoDoContorno(nivel, rampa), 16.0);
+				CONTORNO_DO_LASTRO[k][a] = Block.box(0.0, 0.0, 0.0, 16.0, GeometriaDoTrilho.topoDoContornoDoLastro(nivel, rampa), 16.0);
 			}
 		}
 	}
@@ -137,23 +152,29 @@ public class Trilho extends Block {
 
 	/**
 	 * O estado do bloco dono de uma forma global (FormasDoTrilho): a reta no TRILHO, a corda e a dobra no TRILHO_NA_CURVA,
-	 * com o nível (2 a 17 px: GeometriaDoTrilho.nivelDoDono) e a rampa (px, saída − entrada: até 2 na reta, 1 na curva).
-	 * ⚠ O trilho arrancado ('trilhos' falso) só existe na reta: na curva sobra só o lastro (trilho.md 10), e o
-	 * TRILHO_NA_CURVA não tem estado sem trilhos. Pedir a curva sem trilhos lança IllegalArgumentException: quem chama põe
-	 * o LASTRO em camadas em vez do dono (⛑ 07/10/2026, a revisão da rodada 1b: antes, a curva arrancada saía com os
-	 * trilhos, sem aviso).
+	 * com o nível (2 a 17 px: GeometriaDoTrilho.nivelDoDono), a rampa (px, saída − entrada: até 2 na reta, 1 na curva) e o
+	 * estado da via. SO_LASTRO (08/10/2026): na reta, o ESTADO so_lastro; na curva, o DORMENTE nenhum (TrilhoNaCurva.DORMENTE).
+	 * ⚠ Só os dormentes (SO_DORMENTES) só existe na reta: na curva arrancada sobra só o lastro (trilho.md 10). Pedir a curva
+	 * com SO_DORMENTES lança IllegalArgumentException (⛑ 07/10/2026, a revisão da rodada 1b: antes, a curva arrancada saía
+	 * com os trilhos, sem aviso); quem chama pede o SO_LASTRO.
 	 */
-	public static BlockState estado(int forma, int nivel, int rampa, boolean trilhos, boolean madeira) {
+	public static BlockState estado(int forma, int nivel, int rampa, Estado estado, boolean madeira) {
 		Dormente d = madeira ? Dormente.MADEIRA : Dormente.CONCRETO;
 		if (FormasDoTrilho.eReta(forma)) {
 			return BlocosRuinas.TRILHO.defaultBlockState().setValue(RUMO, Rumo.values()[forma]).setValue(ALTURA, GeometriaDoTrilho.altura(false, nivel, rampa))
-					.setValue(ESTADO, trilhos ? Estado.INTEIRO : Estado.SO_DORMENTES).setValue(DORMENTE, d);
+					.setValue(ESTADO, estado).setValue(DORMENTE, d);
 		}
-		if (!trilhos) {
-			throw new IllegalArgumentException("a forma " + forma + " é de curva: arrancada, sobra só o lastro (não há TRILHO_NA_CURVA sem trilhos)");
+		if (estado == Estado.SO_DORMENTES) {
+			throw new IllegalArgumentException("a forma " + forma + " é de curva: arrancada, sobra só o lastro (não há TRILHO_NA_CURVA só com os dormentes)");
 		}
 		return BlocosRuinas.TRILHO_NA_CURVA.defaultBlockState().setValue(TrilhoNaCurva.FORMA, FormasDoTrilho.naCurva(forma))
-				.setValue(TrilhoNaCurva.ALTURA, GeometriaDoTrilho.altura(true, nivel, rampa)).setValue(DORMENTE, d);
+				.setValue(TrilhoNaCurva.ALTURA, GeometriaDoTrilho.altura(true, nivel, rampa))
+				.setValue(TrilhoNaCurva.DORMENTE, estado == Estado.SO_LASTRO ? Dormente.NENHUM : d);
+	}
+
+	/** O mesmo, com ou sem os trilhos (sem: SO_DORMENTES, só na reta). */
+	public static BlockState estado(int forma, int nivel, int rampa, boolean trilhos, boolean madeira) {
+		return estado(forma, nivel, rampa, trilhos ? Estado.INTEIRO : Estado.SO_DORMENTES, madeira);
 	}
 
 	@Override
@@ -163,7 +184,7 @@ public class Trilho extends Block {
 
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
-		return CONTORNO[0][estado.getValue(ALTURA)];
+		return (estado.getValue(ESTADO) == Estado.SO_LASTRO ? CONTORNO_DO_LASTRO : CONTORNO)[0][estado.getValue(ALTURA)];
 	}
 
 	@Override

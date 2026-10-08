@@ -119,8 +119,9 @@ public final class ObrasDoMetro {
 			case ADUELA -> BlocosDoMetro.ADUELA.defaultBlockState().setValue(Aduela.RACHADA, v == 1);
 			case AZULEJO -> BlocosDoMetro.AZULEJO.defaultBlockState().setValue(Azulejo.COR, Azulejo.Cor.values()[v % 3]).setValue(Azulejo.RACHADO, v >= 3);
 			case LASTRO -> BlocosRuinas.LASTRO.defaultBlockState().setValue(Camadas.CAMADAS, Math.max(1, Math.min(8, v)));
-			case TRILHO -> Trilho.estado((v >> 9 & 1) == 1 ? Trilho.Rumo.Z.forma() : Trilho.Rumo.X.forma(), GeometriaDoTrilho.nivelDaAltura(false, v & 127),
-					GeometriaDoTrilho.rampaDaAltura(false, v & 127), (v >> 7 & 1) == 0, (v >> 8 & 1) == 1);
+			case TRILHO -> Trilho.estado(PlanoDoMetro.rumoZDoTrilho(v) ? Trilho.Rumo.Z.forma() : Trilho.Rumo.X.forma(),
+					GeometriaDoTrilho.nivelDaAltura(false, PlanoDoMetro.alturaDoTrilho(v)), GeometriaDoTrilho.rampaDaAltura(false, PlanoDoMetro.alturaDoTrilho(v)),
+					Trilho.Estado.values()[PlanoDoMetro.estadoDoTrilho(v)], PlanoDoMetro.madeiraDoTrilho(v));
 			case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, v & 7).setValue(ParaChoque.ALTURA, v >> 3 & 7)
 					.setValue(Trilho.DORMENTE, (v >> 6 & 1) == 1 ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
 			case CALCADA -> BlocosRuinas.CALCADA.defaultBlockState();

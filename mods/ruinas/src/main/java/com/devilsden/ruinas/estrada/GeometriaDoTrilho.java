@@ -352,6 +352,14 @@ public final class GeometriaDoTrilho {
 	}
 
 	/**
+	 * O topo (px) do contorno do dono SÓ COM O LASTRO ({@link #soOLastro}: o TRILHO de estado so_lastro, o TRILHO_NA_CURVA de
+	 * dormente nenhum): o lastro até a borda mais alta, sem os dormentes nem os trilhos por cima (no máximo 19 px).
+	 */
+	public static double topoDoContornoDoLastro(int nivel, int rampa) {
+		return nivel + Math.abs(rampa);
+	}
+
+	/**
 	 * ⚑ O vértice de uma caixa como o jogo o desenha (px no bloco): a caixa plana (o FaceBakery já girou), depois a subida
 	 * pelo plano da via (gx, gz) e, na laje da dobra, os cantos da ponta que fica no vértice levados para a meia-esquadria
 	 * (a mesma conta dos trilhos: os dois meios da laje se encontram sem fresta nem sobra). O cliente (ModelosDosTrilhos)
@@ -493,12 +501,31 @@ public final class GeometriaDoTrilho {
 	 * sobem juntos pelo plano da via (a via contínua, a classe).
 	 */
 	public static List<Caixa> doDono(int forma, int nivel, int rampa, boolean trilhos, Variante variante) {
+		return dono(forma, nivel, rampa, trilhos, true, variante);
+	}
+
+	/**
+	 * As caixas do dono SÓ COM O LASTRO (o lastro contínuo do trecho sem os trilhos, 08/10/2026: o pedaço arrancado que ficou
+	 * só com o lastro, a curva arrancada e o lastro antes da passagem cortada): só a LAJE, a mesma do dono inteiro, no mesmo
+	 * plano da via contínua (as bordas do passo em px inteiros), sem os dormentes nem os trilhos. O dono vizinho, inteiro ou
+	 * não, começa onde este acaba: antes, a coluna ficava sem dono, com o lastro em camadas de 2 em 2 px (o degrau e a
+	 * divisa escura a cada borda de camada, nas fotos aj_rampa.png e aj_divisa_ao_longo.png do mundo teste_m4m).
+	 */
+	public static List<Caixa> soOLastro(int forma, int nivel, int rampa) {
+		return dono(forma, nivel, rampa, false, false, Variante.NORMAL);
+	}
+
+	/** O dono: a laje sempre; os dormentes e os trilhos se pedidos (os trilhos só com os dormentes debaixo). */
+	private static List<Caixa> dono(int forma, int nivel, int rampa, boolean trilhos, boolean dormentes, Variante variante) {
 		boolean curva = !FormasDoTrilho.eReta(forma);
 		double entrada = nivel + Math.max(0, -rampa), saida = nivel + Math.max(0, rampa);
 		List<Pedaco> eixo = eixo(forma);
 		Plano plano = new Plano(eixo, entrada, (saida - entrada) / comprimentoDoPasso(forma));
 		List<Caixa> s = new ArrayList<>();
 		laje(s, eixo, plano, Math.max(entrada, saida), curva ? ABAIXO_DA_LAJE_NA_CURVA : 0);
+		if (!dormentes) {
+			return s;
+		}
 		dormentes(s, eixo, plano, curva ? -ABAIXO_NA_CURVA : 0, variante);
 		if (trilhos) {
 			// o trilho em cima do plano (não desce na curva: emenda exato com o da reta)

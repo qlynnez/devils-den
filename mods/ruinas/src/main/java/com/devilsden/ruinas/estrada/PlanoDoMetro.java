@@ -55,7 +55,9 @@ public final class PlanoDoMetro {
 		LASTRO,
 		/**
 		 * O bloco dono da via (Trilho.estado, a via contínua): v = a ALTURA da reta (GeometriaDoTrilho.altura: o nível e a
-		 * rampa, 0 a 79) | estado << 7 (0 inteiro, 1 só os dormentes) | madeira << 8 | rumo z << 9.
+		 * rampa, 0 a 79) | estado << 7 (0 inteiro, 1 só os dormentes, 2 só o lastro: o ordinal do Trilho.Estado) | madeira << 9
+		 * | rumo z << 10. ⚑ A conta mora em {@link PlanoDoMetro#trilho} e nos leitores dela (alturaDoTrilho, estadoDoTrilho,
+		 * madeiraDoTrilho, rumoZDoTrilho): ninguém desmonta o v à mão (desde o só o lastro, 08/10/2026, o estado tem 2 bits).
 		 */
 		TRILHO,
 		/** O para-choque da ferrovia no fim da linha: v = rumo (0 a 7) | altura (0 a 7: o topo em 2 + 2a px) << 3 | madeira << 6. */
@@ -109,7 +111,40 @@ public final class PlanoDoMetro {
 	static final int PLACA_CADA = 12;
 	static final int PILAR_CADA = 8;
 
+	/** O estado do TRILHO na variante (o ordinal do Trilho.Estado): inteiro, só os dormentes, só o lastro (08/10/2026). */
+	public static final int TRILHO_INTEIRO = 0;
+	public static final int SO_DORMENTES = 1;
+	public static final int SO_LASTRO = 2;
+
 	private PlanoDoMetro() {
+	}
+
+	/** ⚑ A variante do TRILHO (Material.TRILHO): a ALTURA da reta, o estado (TRILHO_INTEIRO, SO_DORMENTES, SO_LASTRO), a madeira e o rumo z. */
+	public static int trilho(int altura, int estado, boolean madeira, boolean rumoZ) {
+		return altura | estado << 7 | (madeira ? 1 : 0) << 9 | (rumoZ ? 1 : 0) << 10;
+	}
+
+	/** A ALTURA da reta (GeometriaDoTrilho.altura) da variante do TRILHO. */
+	public static int alturaDoTrilho(int v) {
+		return v & 127;
+	}
+
+	/** O estado (TRILHO_INTEIRO, SO_DORMENTES, SO_LASTRO) da variante do TRILHO. */
+	public static int estadoDoTrilho(int v) {
+		return v >> 7 & 3;
+	}
+
+	public static boolean madeiraDoTrilho(int v) {
+		return (v >> 9 & 1) == 1;
+	}
+
+	public static boolean rumoZDoTrilho(int v) {
+		return (v >> 10 & 1) == 1;
+	}
+
+	/** Quanto (px) o topo do bloco dono fica acima do lastro, pelo estado: o trilho (3), o dormente (1) ou nada (só o lastro). */
+	public static double acimaDoLastro(int estado) {
+		return estado == TRILHO_INTEIRO ? GeometriaDoTrilho.TOPO_DO_TRILHO : estado == SO_DORMENTES ? GeometriaDoTrilho.DORMENTE_ALTO : 0;
 	}
 
 	// ---------------------------------------------------------------------------------------------- a obra
@@ -342,7 +377,9 @@ public final class PlanoDoMetro {
 	 * inteiros, Linha.bordaAntes e bordaDepois): o dono (o trilho, ou o para-choque na ponta) no bloco da linha da borda mais
 	 * baixa (GeometriaDoTrilho.linhaDoDono), com o nível e a rampa, em cima do lastro cheio; as vizinhas em camadas, 1 ou 2
 	 * px abaixo da borda mais baixa (GeometriaDoTrilho.topoDaVizinha), em cima do lastro cheio. O trilho arrancado deixa os
-	 * dormentes, ou só o lastro (as camadas das vizinhas). 'topo' (o meio da fileira) fica para as cascas.
+	 * dormentes, ou só o lastro: desde o lastro contínuo (08/10/2026) o dono fica também ali, só com a laje (o estado
+	 * so_lastro), sem o degrau das camadas de 2 em 2 px (a rampa do metrô sobe 2 px por fileira: antes, um degrau a cada
+	 * fileira do pedaço arrancado). 'topo' (o meio da fileira) fica para as cascas.
 	 */
 	private static void via(Ref r, int s, int lado, int d, int topo) {
 		Linha l = r.l();
@@ -351,7 +388,7 @@ public final class PlanoDoMetro {
 		int menor = Math.min(entrada, saida);
 		Arrancado a = d == 0 ? r.m().arrancadoEm(l.numero(), s) : null;
 		boolean ponta = s == l.de() || s == l.ate();
-		if (d != 0 || !ponta && a != null && a.soLastro()) {
+		if (d != 0) {
 			int t = GeometriaDoTrilho.topoDaVizinha(menor);
 			int y = Math.floorDiv(t, 16);
 			int n = Math.floorMod(t, 16) / 2;
@@ -376,9 +413,9 @@ public final class PlanoDoMetro {
 		int y = GeometriaDoTrilho.linhaDoDono(menor);
 		int rampa = Math.max(-GeometriaDoTrilho.RAMPA_DA_RETA, Math.min(GeometriaDoTrilho.RAMPA_DA_RETA, saida - entrada));
 		int altura = GeometriaDoTrilho.altura(false, GeometriaDoTrilho.nivelDoDono(menor), rampa);
-		int estado = a != null ? 1 : 0;
+		int estado = a == null ? TRILHO_INTEIRO : a.soLastro() ? SO_LASTRO : SO_DORMENTES;
 		r.peca(s, lado, y - 1, Material.LASTRO, 8);
-		r.peca(s, lado, y, Material.TRILHO, altura | estado << 7 | madeira << 8 | (l.norteSul() ? 1 : 0) << 9);
+		r.peca(s, lado, y, Material.TRILHO, trilho(altura, estado, madeira == 1, l.norteSul()));
 	}
 
 	/**

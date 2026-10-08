@@ -19,9 +19,10 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Variante;
  * em elementos (e inclina os vértices pelo plano da via), e o teste conta as chaves e os quads (a memória).
  *
  * Desde a via contínua (07/10/2026) o dono do trilho tem o nível de 2 a 17 px e a rampa: são 12.032 chaves de trilho e de
- * curva. O jogo NÃO assa todas de uma vez: o bloco do trilho e o da curva têm um modelo só cada, que monta os quads de cada
- * estado na primeira vez que ele aparece na tela e guarda (ModelosDosTrilhos). Os nomes "block/ferrovia/trilho_..."
- * continuam para o item e para o teste.
+ * curva, e mais 3.776 só com o lastro desde o lastro contínuo do trecho sem os trilhos (08/10/2026: as 76 formas em cada
+ * nível e rampa), 15.808 ao todo. O jogo NÃO assa todas de uma vez: o bloco do trilho e o da curva têm um modelo só cada,
+ * que monta os quads de cada estado na primeira vez que ele aparece na tela e guarda (ModelosDosTrilhos). Os nomes
+ * "block/ferrovia/trilho_..." continuam para o item e para o teste.
  */
 public final class ModelosDoTrilho {
 	/** A pasta (sem arquivo) dos modelos feitos em código. */
@@ -34,12 +35,18 @@ public final class ModelosDoTrilho {
 
 	/**
 	 * O que um modelo desenha. TRILHO (também o da curva): a forma global, o nível (o topo do lastro mais baixo do passo,
-	 * de 2 a 17 px), a rampa (px, saída − entrada), com ou sem os trilhos, o dormente (madeira ou concreto) e a variante.
-	 * PASSAGEM: a forma, a laje (metade) e o piso. PARA_CHOQUE: o rumo (0-7), a altura (0-7: o topo em 2 + 2a px) e o
-	 * dormente. TRILHO_SOLTO: deitado ou erguido (o rumo vai no giro do modelo).
+	 * de 2 a 17 px), a rampa (px, saída − entrada), com ou sem os trilhos, o dormente (madeira ou concreto) e a variante;
+	 * sem os 'dormentes' (08/10/2026), só o lastro (a laje: GeometriaDoTrilho.soOLastro; sem trilhos, sem variante, e o
+	 * dormente não conta). PASSAGEM: a forma, a laje (metade) e o piso. PARA_CHOQUE: o rumo (0-7), a altura (0-7: o topo em
+	 * 2 + 2a px) e o dormente. TRILHO_SOLTO: deitado ou erguido (o rumo vai no giro do modelo).
 	 */
 	public record Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso,
-			int rumo, boolean erguido, int rampa) {
+			int rumo, boolean erguido, int rampa, boolean dormentes) {
+		public Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso, int rumo,
+				boolean erguido, int rampa) {
+			this(tipo, forma, nivel, trilhos, madeira, variante, metade, piso, rumo, erguido, rampa, true);
+		}
+
 		public Chave(Tipo tipo, int forma, int nivel, boolean trilhos, boolean madeira, Variante variante, boolean metade, int piso, int rumo,
 				boolean erguido) {
 			this(tipo, forma, nivel, trilhos, madeira, variante, metade, piso, rumo, erguido, 0);
@@ -47,6 +54,14 @@ public final class ModelosDoTrilho {
 
 		public static Chave trilho(int forma, int nivel, int rampa, boolean trilhos, boolean madeira, Variante variante) {
 			return new Chave(Tipo.TRILHO, forma, nivel, trilhos, madeira, variante, false, 0, 0, false, rampa);
+		}
+
+		/**
+		 * O dono só com o lastro (o trilho arrancado de todo, 08/10/2026): a laje da via contínua da forma, no nível e na
+		 * rampa. Uma chave só por forma, nível e rampa (o dormente de madeira fixo: a laje não depende dele).
+		 */
+		public static Chave soLastro(int forma, int nivel, int rampa) {
+			return new Chave(Tipo.TRILHO, forma, nivel, false, true, Variante.NORMAL, false, 0, 0, false, rampa, false);
 		}
 
 		public static Chave passagem(int forma, boolean metade, int piso) {
@@ -64,6 +79,9 @@ public final class ModelosDoTrilho {
 		/** O caminho do modelo dentro de {@link #PASTA}. */
 		public String caminho() {
 			String dormente = this.madeira ? "madeira" : "concreto";
+			if (this.tipo == Tipo.TRILHO && !this.dormentes) {
+				return String.format(Locale.ROOT, "trilho_f%d_n%d_r%d_lastro", this.forma, this.nivel, this.rampa);
+			}
 			return switch (this.tipo) {
 				case TRILHO -> String.format(Locale.ROOT, "trilho_f%d_n%d_r%d_%s_%s_%s", this.forma, this.nivel, this.rampa,
 						this.trilhos ? "inteiro" : "dormentes", dormente, this.variante.name().toLowerCase(Locale.ROOT));
@@ -76,7 +94,8 @@ public final class ModelosDoTrilho {
 		/** As caixas que o modelo desenha (px no bloco). */
 		public List<Caixa> caixas() {
 			return switch (this.tipo) {
-				case TRILHO -> GeometriaDoTrilho.doDono(this.forma, this.nivel, this.rampa, this.trilhos, this.variante);
+				case TRILHO -> this.dormentes ? GeometriaDoTrilho.doDono(this.forma, this.nivel, this.rampa, this.trilhos, this.variante)
+						: GeometriaDoTrilho.soOLastro(this.forma, this.nivel, this.rampa);
 				case PASSAGEM -> GeometriaDoTrilho.daPassagem(this.forma, this.metade);
 				case PARA_CHOQUE -> GeometriaDoTrilho.doParaChoque(this.rumo, this.nivel);
 				case TRILHO_SOLTO -> GeometriaDoTrilho.doTrilhoSolto(this.erguido);
@@ -106,6 +125,7 @@ public final class ModelosDoTrilho {
 	}
 
 	private static final Pattern TRILHO = Pattern.compile("trilho_f(\\d+)_n(\\d+)_r(-?\\d)_(inteiro|dormentes)_(madeira|concreto)_([a-z]+)");
+	private static final Pattern LASTRO = Pattern.compile("trilho_f(\\d+)_n(\\d+)_r(-?\\d)_lastro");
 	private static final Pattern PASSAGEM = Pattern.compile("passagem_f(\\d+)_(cheia|meia)_([a-z]+)");
 	private static final Pattern PARA_CHOQUE = Pattern.compile("para_choque_r(\\d)_a(\\d)_(madeira|concreto)");
 	private static final Pattern TRILHO_SOLTO = Pattern.compile("trilho_solto_(deitado|erguido)");
@@ -127,6 +147,17 @@ public final class ModelosDoTrilho {
 				return null;
 			}
 			return Chave.trilho(forma, nivel, rampa, m.group(4).equals("inteiro"), m.group(5).equals("madeira"), v);
+		}
+		m = LASTRO.matcher(caminho);
+		if (m.matches()) {
+			int forma = Integer.parseInt(m.group(1));
+			int nivel = Integer.parseInt(m.group(2));
+			int rampa = Integer.parseInt(m.group(3));
+			if (forma >= FormasDoTrilho.TODAS || nivel < GeometriaDoTrilho.NIVEL_DO_DONO_DE || nivel >= GeometriaDoTrilho.NIVEL_DO_DONO_DE + GeometriaDoTrilho.NIVEIS_DO_DONO
+					|| Math.abs(rampa) > GeometriaDoTrilho.rampaMaxima(!FormasDoTrilho.eReta(forma))) {
+				return null;
+			}
+			return Chave.soLastro(forma, nivel, rampa);
 		}
 		m = PASSAGEM.matcher(caminho);
 		if (m.matches()) {
@@ -175,6 +206,20 @@ public final class ModelosDoTrilho {
 		return l;
 	}
 
+	/**
+	 * ⚑ As chaves do bloco dono pelo estado dele, a conta que o cliente (ModelosDosTrilhos.ViaAssada) faz com cada estado do
+	 * TRILHO e do TRILHO_NA_CURVA: com os dormentes, as variantes com peso ({@link #variantes}); sem eles (o TRILHO de estado
+	 * so_lastro, o TRILHO_NA_CURVA de dormente nenhum: o lastro contínuo do trecho sem os trilhos, 08/10/2026), uma chave só,
+	 * a laje ({@link Chave#soLastro}), sem dormente nem trilho e sem variante. O teste confere por aqui que o estado novo não
+	 * desenha trilho nem dormente.
+	 */
+	public static List<Peso> doDono(int forma, int nivel, int rampa, boolean trilhos, boolean dormentes, boolean madeira) {
+		if (!dormentes) {
+			return List.of(new Peso(Chave.soLastro(forma, nivel, rampa), 1));
+		}
+		return variantes(forma, nivel, rampa, trilhos, madeira);
+	}
+
 	/** A chave da textura de cada peça (o "#nome" das faces). */
 	public static String texturaDa(Peca peca) {
 		return switch (peca) {
@@ -189,8 +234,8 @@ public final class ModelosDoTrilho {
 
 	/**
 	 * Todas as chaves dos blocos da ferrovia feitos em código: as retas com as variantes e as 72 formas de curva, em cada
-	 * nível e rampa; as 760 de passagem, os 128 para-choques e os 2 trilhos soltos. As de trilho e de curva não são assadas
-	 * todas: o cliente monta só as que aparecem (a classe).
+	 * nível e rampa, e as 76 formas só com o lastro (08/10/2026); as 760 de passagem, os 128 para-choques e os 2 trilhos
+	 * soltos. As de trilho e de curva não são assadas todas: o cliente monta só as que aparecem (a classe).
 	 */
 	public static List<Chave> todas() {
 		List<Chave> l = new ArrayList<>();
@@ -205,6 +250,7 @@ public final class ModelosDoTrilho {
 							}
 						}
 					}
+					l.add(Chave.soLastro(forma, nivel, rampa));
 				}
 			}
 		}

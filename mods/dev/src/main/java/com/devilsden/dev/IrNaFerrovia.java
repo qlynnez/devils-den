@@ -54,7 +54,10 @@ import net.minecraft.server.level.ServerPlayer;
  * diagonal, curva (o meio de uma corda) e arrancado (o meio de um pedaço arrancado). Desde a via contínua (o ajuste do dono de
  * 07/10/2026): rampa (o meio de um trecho de leito subindo a 80% ou mais da subida máxima por 64 blocos), rampa_curva (o mesmo
  * numa corda), divisa (a borda de um passo numa rampa onde o dono muda de bloco: o trilho de cima emenda no de baixo) e
- * crista (a virada do greide linear, o topo de uma lombada ou o fundo de um vale, com a curva vertical). Desde o M4A1b, também os do terminal de
+ * crista (a virada do greide linear, o topo de uma lombada ou o fundo de um vale, com a curva vertical). Desde o lastro contínuo
+ * (08/10/2026): so_lastro (o meio de um pedaço arrancado só com o lastro numa reta ou diagonal, com o lastro subindo 2 px ou
+ * mais de uma ponta à outra: onde as camadas de antes faziam o degrau) e so_lastro_curva (o mesmo numa corda: a curva
+ * arrancada fica sempre só com o lastro). Desde o M4A1b, também os do terminal de
  * carga e das estações (galpao, terminal, conteineres, portico, estacao, parada) e o /dd ferrovia carga: CargaNaFerrovia; e os
  * trens e as máquinas no lugar (trem, parado, vagao_solto, descarrilado, sanfona, na_linha, empilhadeira, reach_stacker,
  * auto_de_linha): TrensNaFerrovia. Desde o ajuste do M4A1 (07/10/2026), a logística (paleteira, pallet, mercado_paleteira,
@@ -68,7 +71,8 @@ final class IrNaFerrovia {
 	}
 
 	private static final List<String> TIPOS = List.of("patio", "passagem", "nivel", "por_cima", "por_baixo", "cortada", "tunel", "viaduto", "trelica",
-			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "rampa", "rampa_curva", "divisa", "crista");
+			"vao_caido", "boca_entulhada", "ramal", "para_choque", "reta", "diagonal", "curva", "arrancado", "so_lastro", "so_lastro_curva", "rampa",
+			"rampa_curva", "divisa", "crista");
 	/** Os lugares do M4A1b (o terminal de carga e as estações), que não são estações de um trilho: CargaNaFerrovia. */
 	private static final List<String> DO_TERMINAL = CargaNaFerrovia.TIPOS;
 
@@ -182,6 +186,24 @@ final class IrNaFerrovia {
 							for (Arrancado a : o.arrancados()) {
 								double meio = (a.s0() + a.s1()) / 2;
 								if (o.arrancado(meio) != null && o.ponte(meio) == null && o.tunel(meio) == null) {
+									estacoes.add(meio);
+								}
+							}
+						}
+						case "so_lastro", "so_lastro_curva" -> {
+							// o lastro contínuo (08/10/2026): o meio de um pedaço arrancado só com o lastro (na reta, ou a curva, que
+							// arrancada fica sempre só com o lastro), numa rampa: o lastro sobe 2 px ou mais de uma ponta à outra, onde as
+							// camadas de antes faziam o degrau
+							for (Arrancado a : o.arrancados()) {
+								double meio = (a.s0() + a.s1()) / 2;
+								if (o.arrancado(meio) == null || o.ponte(meio) != null || o.tunel(meio) != null) {
+									continue;
+								}
+								boolean corda = com.devilsden.ruinas.povoado.Desenho.passo(t, meio).rumoQueSai() % 4 != 0;
+								if (corda != tipo.equals("so_lastro_curva") || !corda && a.soDormentes()) {
+									continue;
+								}
+								if (Math.abs(o.topoNaBorda(a.s1()) - o.topoNaBorda(a.s0())) >= 2) {
 									estacoes.add(meio);
 								}
 							}
