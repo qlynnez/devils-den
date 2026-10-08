@@ -73,7 +73,11 @@ public final class Rodovias {
 	private final AtomicLong medidas = new AtomicLong();
 	private final AtomicLong nanos = new AtomicLong();
 	private final Desgaste desgaste;
-	/** A malha ferroviária (M4A1a) e o perfil dos trilhos: leem os povoados, as rodovias e o greide; ninguém daqui os lê. */
+	/**
+	 * A malha ferroviária (M4A1a) e o perfil dos trilhos: leem os povoados, as rodovias e o greide BASE. O perfil é o dono
+	 * das cotas das passagens de nível (07/10/2026): liga-se no greide ao nascer, aqui, antes de qualquer chunk, e o greide
+	 * final das rodovias lê dele.
+	 */
 	private final Ferrovias ferrovias;
 	private final PerfilDoTrilho perfilDoTrilho;
 	/** A ferrovia do lado do chão (M4A1a, rodada 2): as obras e o estrago de cada trilho, as passagens de cada rodovia. */

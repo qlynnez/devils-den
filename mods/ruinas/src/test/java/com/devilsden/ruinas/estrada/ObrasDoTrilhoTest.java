@@ -200,11 +200,11 @@ class ObrasDoTrilhoTest {
 
 	@Test
 	void oVaoCaidoNaoDeixaNadaSolto() {
-		Greide vale = new Greide((x, z) -> x >= 2000 && x < 2300 ? 34 : 64);
+		Greide.Chao vale = (x, z) -> x >= 2000 && x < 2300 ? 34 : 64;
 		int conferidos = 0;
 		for (int i = 0; i < 80 && conferidos < 5; i++) {
 			Trilho t = PerfilDoTrilhoTest.trilho(24_000 + i, Papel.LINHA, null, 0, 65, 65, null, 0, 0, 6000, 0);
-			FerroviaNoChao f = PlanoDaFerroviaTest.noChao(vale, List.of(t), List.of());
+			FerroviaNoChao f = PlanoDaFerroviaTest.noChao(new Greide(vale), List.of(t), List.of());
 			ObrasDoTrilho o = f.obras(t);
 			Ponte p = o.pontes().get(0);
 			boolean algum = false;
@@ -305,13 +305,13 @@ class ObrasDoTrilhoTest {
 	 */
 	@Test
 	void aBocaEntulhadaFechaAteOTeto() {
-		Greide morro = new Greide((x, z) -> x >= 1000 && x < 5000 ? 104 : 64);
+		Greide.Chao morro = (x, z) -> x >= 1000 && x < 5000 ? 104 : 64;
 		int bocas = 0;
 		int colunas = 0;
 		int ombroCaido = 0;
 		for (int i = 0; i < 400 && bocas < 40; i++) {
 			Trilho t = PerfilDoTrilhoTest.trilho(27_000 + i, Papel.LINHA, null, 0, 65, 65, null, 0, 0, 6000, 0);
-			FerroviaNoChao f = PlanoDaFerroviaTest.noChao(morro, List.of(t), List.of());
+			FerroviaNoChao f = PlanoDaFerroviaTest.noChao(new Greide(morro), List.of(t), List.of());
 			for (Tunel tu : f.obras(t).tuneis()) {
 				for (int lado = 0; lado < 2; lado++) {
 					double fundo = lado == 0 ? tu.entulhoA() : tu.entulhoB();

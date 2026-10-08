@@ -19,8 +19,10 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
  * O PERFIL DO TRILHO (M4A1a, juiz.md seção 7 e cancela.md seções 1 a 3, com as correções da critica.md): a altura do
- * topo do lastro ao longo de cada linha e ramal, os cruzamentos com as rodovias e o tipo de cada passagem. O Greide das
- * rodovias não muda: o trilho só LÊ a altura do asfalto (greide.altura) e o chão debaixo dele, nunca escreve.
+ * topo do lastro ao longo de cada linha e ramal, os cruzamentos com as rodovias e o tipo de cada passagem. O trilho só LÊ
+ * o greide BASE das rodovias (Greide.alturaBase, o nível 0) e o chão debaixo dele. Desde 07/10/2026 (o ajuste do dono, "a
+ * cota do trilho manda"), a altura de cada passagem de NÍVEL sai daqui (Passagem.asfalto, o topo do asfalto onde o trilho
+ * cruza) e é ela que a rodovia encontra: o Greide lê as cotas por {@link #cotas} antes de dar o greide final da rodovia.
  *
  * A altura ("altura", em blocos com fração) é o TOPO DO LASTRO, a superfície onde os dormentes apoiam: o chão cru em
  * (x, z) é o bloco y, e a superfície dele é y + 1. Em px, topoDoTrilho = 2·round(8·altura): o lastro sobe em camadas de
@@ -36,9 +38,13 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *    regra da cancela (critica 2.4), com Δ = natural − topo do asfalto:
  *    - POR_BAIXO, só debaixo de uma ponte que a rodovia já tem (nos 3 pontos que o lastro cobre): o topo do lastro em
  *      ⌊asfalto mínimo⌋ − 6 ou menos (o vão de 5 blocos debaixo do tabuleiro);
- *    - NIVEL, sem ponte, com θ ≥ 25°, a rampa R ≤ 1 bloco (quanto o trilho subiria atravessando a pista seguindo o
- *      asfalto) e −10 ≤ Δ ≤ 8: o topo do lastro PRESO no topo do asfalto (a regra da laje da Estrada), numa estação
- *      inserida no ponto exato;
+ *    - NIVEL, sem ponte, com θ ≥ 25° e a rodovia que alcança o trilho (07/10/2026, "a cota do trilho manda"): os topos
+ *      de asfalto A (inteiros, sem laje) que a rodovia alcança sem passar de Greide.AJUSTE_NA_PASSAGEM no trecho plano
+ *      dela, com a rampa que acaba em Greide.ALCANCE_DA_RAMPA e sem virar ponte (Greide.alcanca), viram a faixa do topo do
+ *      lastro no trecho plano do trilho, [A_min − EMBUTIDO, A_max − EMBUTIDO], com o natural a −10 ≤ Δ ≤ 8 dela. Depois do
+ *      greide linear, o trilho escolhe A (o mais perto do greide dele) e o trecho plano fica nele: a segunda passada
+ *      ({@link #planos}). Com o trilhoManda falso (só nos testes, para medir o antes), a regra de antes: a rampa R ≤ 1
+ *      bloco e o topo do lastro PRESO no topo do asfalto da rodovia;
  *    - POR_CIMA, com θ ≥ 15° e até 10 de ajuste: o topo do lastro em topo do asfalto máximo + 6 na zona do tabuleiro;
  *    - CORTADA: o resto, e toda restrição que não cabe com as já aceitas (o teste aos pares, exato). O trilho com
  *      menos prioridade (Desenho.PRIORIDADE) que cruza outro trilho também fica CORTADA ali;
@@ -49,12 +55,16 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * 4b. o GREIDE LINEAR (o ajuste do dono de 07/10/2026, {@link #linearizar}): o fio esticado num corredor de
  *    ±FOLGA_DO_GREIDE em volta do greide de cima, preso nas restrições, com as curvas verticais: retas longas de subida
  *    constante, sem lombada curta (o "63, 64, 63" do dono);
+ * 4c. a COTA de cada passagem de NÍVEL (o ajuste do dono de 07/10/2026, {@link #planos}): a cota inteira mais perto do
+ *    greide de 4b, o trecho plano do trilho nela (cota − EMBUTIDO: o topo do trilho de lastro no do trilho embutido) e os
+ *    passos 4 e 4b de novo. A rodovia vai até a cota (Greide, pelas {@link #cotas}): nenhuma lombada presa entre passagens;
  * 5. as OBRAS pelo chão cru de cada estação regular: TÚNEL onde o corte passa de 16 em 2 estações seguidas ou mais
  *    (as bocas onde o corte vale 16), VIADUTO onde o aterro passa de 10 (mais uma estação de cada lado se ali passar de
  *    6), e na zona de POR_CIMA; LEITO no resto (e sempre na zona de NIVEL). O pátio é todo PATIO, plano em H.
  *
  * Os perfis ficam guardados pela semente do trilho ("get, calcular fora, putIfAbsent": o do ramal pede o da mãe no
- * mesmo mapa). Conta pura: o chão e as rodovias vêm do Greide e das fontes dadas.
+ * mesmo mapa). Conta pura: o chão e as rodovias vêm do Greide e das fontes dadas. A ordem de leitura, sem ciclo: as rodovias
+ * (o greide base, nível 0) e a malha (Ferrovias, nível 1) → o perfil → as cotas → o greide final das rodovias → o resto.
  */
 public final class PerfilDoTrilho {
 	/** As estações regulares (blocos). */
@@ -113,8 +123,10 @@ public final class PerfilDoTrilho {
 	}
 
 	/**
-	 * A passagem: o cruzamento, o tipo, o topo do asfalto onde o trilho cruza (o pino do NIVEL; NaN no cruzamento com
-	 * trilho) e a meia largura da zona em estações do trilho (a rampa do NIVEL, o tabuleiro do POR_CIMA, o vão do POR_BAIXO).
+	 * A passagem: o cruzamento, o tipo, o topo do asfalto onde o trilho cruza (NaN no cruzamento com trilho) e a meia largura
+	 * da zona em estações do trilho (a rampa do NIVEL, o tabuleiro do POR_CIMA, o vão do POR_BAIXO). No NIVEL, o topo do
+	 * asfalto é a COTA da passagem, inteira (07/10/2026: o trilho a escolhe e a rodovia vai até ela; o topo do lastro fica em
+	 * cota − EMBUTIDO no trecho plano, planoNoTrilho); nos outros tipos, o do greide base da rodovia.
 	 */
 	public record Passagem(Cruzamento cruzamento, Tipo tipo, double asfalto, double zona) {
 	}
@@ -198,6 +210,11 @@ public final class PerfilDoTrilho {
 	private final FonteDeParadas paradas;
 	/** O greide linear (o fio esticado e as curvas verticais); falso só nos testes, para medir o antes. */
 	boolean linear = true;
+	/**
+	 * A cota do trilho manda na passagem de nível (07/10/2026: a rodovia vai até o trilho); falso só nos testes, para medir o
+	 * antes (o trilho preso no topo do asfalto da rodovia, sem cota nenhuma para ela).
+	 */
+	boolean trilhoManda = true;
 	private final Map<Long, Perfil> perfis = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, Perfil> mais) {
@@ -205,7 +222,10 @@ public final class PerfilDoTrilho {
 		}
 	};
 
-	/** O do mundo: as rodovias, os trilhos e as paradas candidatas (Estacoes) da malha. */
+	/**
+	 * O do mundo: as rodovias, os trilhos e as paradas candidatas (Estacoes) da malha. É o dono das cotas do greide (as
+	 * passagens de nível): liga-se nele aqui, antes de qualquer rodovia ser pedida (Greide.ligarCotas, crítica 3.2).
+	 */
 	public PerfilDoTrilho(Greide greide, Povoados povoados, Ferrovias ferrovias) {
 		this(greide, povoados::trechosPerto, ferrovias::trilhosPerto, linha -> {
 			List<double[]> saida = new ArrayList<>();
@@ -214,6 +234,7 @@ public final class PerfilDoTrilho {
 			}
 			return saida;
 		});
+		greide.ligarCotas(this::cotas);
 	}
 
 	public PerfilDoTrilho(Greide greide, FonteDeRodovias rodovias, FonteDeTrilhos trilhos) {
@@ -264,6 +285,43 @@ public final class PerfilDoTrilho {
 
 	public List<Passagem> passagens(Trilho t) {
 		return this.perfil(t).passagens();
+	}
+
+	/**
+	 * ⚑ AS COTAS DA RODOVIA (o ajuste do dono de 07/10/2026, "a cota do trilho manda"): o greide final dela lê daqui
+	 * (Greide.ligarCotas), e só daqui. Cada passagem de NÍVEL dos trilhos que a cruzam vira o trecho plano dela,
+	 * [sR − planoNaRodovia, sR + planoNaRodovia], no greide da cota (greideNaCota), na ordem da prioridade dos trilhos
+	 * (Desenho.PRIORIDADE) e da estação. Só os trilhos que a cortam a θ ≥ 25° têm o perfil pedido; o perfil lê só o greide
+	 * BASE das rodovias: sem ciclo. Vazia na rua, na ferrovia e com o trilhoManda falso.
+	 */
+	public List<Greide.Cota> cotas(Trecho r) {
+		if (!this.trilhoManda || r.rua() || r.ferrovia()) {
+			return List.of();
+		}
+		List<Trilho> perto = new ArrayList<>(PassagensDaRodovia.trilhosPerto(r, this.trilhos));
+		perto.sort(Desenho.PRIORIDADE);
+		List<Greide.Cota> saida = new ArrayList<>();
+		for (Trilho t : perto) {
+			if (t.papel() == Papel.PATIO) {
+				continue;
+			}
+			boolean corta = false;
+			for (double[] c : Ferrovias.cortes(t.trecho(), r)) {
+				corta |= c[4] >= ANGULO_NIVEL;
+			}
+			if (!corta) {
+				continue;
+			}
+			for (Passagem p : this.perfil(t).passagens()) {
+				Cruzamento c = p.cruzamento();
+				if (p.tipo() != Tipo.NIVEL || c.trilho() || c.outro().semente() != r.semente()) {
+					continue;
+				}
+				double meia = planoNaRodovia(c.teta(), r.via().borda);
+				saida.add(new Greide.Cota(c.sOutro() - meia, c.sOutro() + meia, greideNaCota(p.asfalto())));
+			}
+		}
+		return saida;
 	}
 
 	public Obra obra(Trilho t, double s) {
@@ -334,6 +392,7 @@ public final class PerfilDoTrilho {
 		List<Passagem> passagens = new ArrayList<>();
 		List<double[]> zonasDeCima = new ArrayList<>();
 		List<double[]> zonasDeNivel = new ArrayList<>();
+		List<Nivel> niveis = new ArrayList<>();
 		List<Opcoes> fila = new ArrayList<>();
 		for (Cruzamento c : this.cruzamentos(t)) {
 			if (c.trilho()) {
@@ -354,18 +413,23 @@ public final class PerfilDoTrilho {
 				Tipo tipo = o.tipos().get(k);
 				double meio = (r.s0() + r.s1()) / 2;
 				double nat = interpolar(sReg, natReg, meio);
-				double alvo = tipo == Tipo.NIVEL ? r.lo() : tipo == Tipo.POR_CIMA ? Math.max(nat, r.lo()) : Math.min(nat, r.hi());
+				// o NÍVEL com a cota do trilho: o natural trazido para dentro da faixa que a rodovia alcança (dentro dela, nada)
+				double alvo = tipo == Tipo.NIVEL ? (o.faixa() != null ? Math.max(r.lo(), Math.min(r.hi(), nat)) : r.lo())
+						: tipo == Tipo.POR_CIMA ? Math.max(nat, r.lo()) : Math.min(nat, r.hi());
 				somas.add(new double[] {r.s0(), r.s1(), alvo, Math.max(64, 1.5 * Math.abs(alvo - nat) / sub)});
 				feita = new Passagem(o.cruzamento(), tipo, o.asfalto(), o.zonas()[k]);
 				if (tipo == Tipo.POR_CIMA) {
 					zonasDeCima.add(new double[] {r.s0(), r.s1()});
 				} else if (tipo == Tipo.NIVEL) {
 					zonasDeNivel.add(new double[] {o.cruzamento().sTrilho() - o.zonas()[k], o.cruzamento().sTrilho() + o.zonas()[k]});
+					if (o.faixa() != null) {
+						niveis.add(new Nivel(o.cruzamento(), aceitas.size() - 1, somas.size() - 1, o.faixa()[0], o.faixa()[1], r.s0(), r.s1(),
+								interpolar(sReg, natReg, o.cruzamento().sTrilho())));
+					}
 				}
 			}
 			passagens.add(feita != null ? feita : new Passagem(o.cruzamento(), Tipo.CORTADA, o.asfalto(), o.zonaDaCortada()));
 		}
-		passagens.sort(Comparator.comparingDouble(p -> p.cruzamento().sTrilho()));
 
 		// 3b. as paradas ao lado (M4A1b, Estacoes): o trecho plano da plataforma na altura do natural arredondada, depois das
 		// passagens; longe de qualquer cruzamento e das pontas. A que não couber com as já aceitas fica sem parada.
@@ -388,7 +452,48 @@ public final class PerfilDoTrilho {
 			}
 		}
 
-		// 4. as estações finais (as regulares e as pontas das restrições), a soma da diferença e o envelope
+		// 4 e 4b. o greide: a soma da diferença, o envelope e o greide linear
+		double[][] g = this.greide(sReg, natReg, aceitas, somas, comprimento, sub, ramal);
+		// 4c. a cota de cada passagem de NÍVEL (07/10/2026, "a cota do trilho manda"): o trecho plano na cota inteira mais perto
+		// do greide da primeira passada, e o greide de novo com ele
+		if (!niveis.isEmpty()) {
+			planos(niveis, aceitas, somas, g, sub);
+			g = this.greide(sReg, natReg, aceitas, somas, comprimento, sub, ramal);
+			for (Nivel nv : niveis) {
+				if (!nv.plano) {
+					// nenhuma cota coube plana: a mais perto do greide, e a rampa do ObrasDoTrilho emenda a diferença
+					nv.cota = Math.max(nv.de, Math.min(nv.ate, (int) Math.round(interpolar(g[0], g[1], nv.sTrilho()) + ObrasDoTrilho.EMBUTIDO)));
+				}
+			}
+			for (int i = 0; i < passagens.size(); i++) {
+				Passagem p = passagens.get(i);
+				for (Nivel nv : niveis) {
+					if (nv.cruzamento == p.cruzamento()) {
+						passagens.set(i, new Passagem(p.cruzamento(), Tipo.NIVEL, nv.cota, p.zona()));
+					}
+				}
+			}
+		}
+		passagens.sort(Comparator.comparingDouble(p -> p.cruzamento().sTrilho()));
+		double[] s = g[0];
+		double[] h = g[1];
+		double[] nat = new double[s.length];
+		for (int i = 0; i < s.length; i++) {
+			nat[i] = interpolar(sReg, natReg, s[i]);
+		}
+
+		// 5. as obras
+		List<TrechoDeObra> obras = obras(s, h, sReg, cru, comprimento, zonasDeCima, zonasDeNivel);
+		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens), List.copyOf(paradas));
+	}
+
+	/**
+	 * Os passos 4 e 4b: as estações finais (as regulares e as pontas das restrições), a soma da diferença, o envelope e o
+	 * greide linear (o ajuste do dono de 07/10/2026: o fio esticado no corredor de ±FOLGA_DO_GREIDE em volta do greide de
+	 * cima, preso nas restrições, com as curvas verticais; a ida e a volta do envelope de novo, por garantia). {estações, alturas}.
+	 */
+	private double[][] greide(double[] sReg, double[] natReg, List<Restricao> aceitas, List<double[]> somas, double comprimento, double sub,
+			boolean ramal) {
 		TreeSet<Double> conjunto = new TreeSet<>();
 		for (double s : sReg) {
 			conjunto.add(s);
@@ -402,11 +507,9 @@ public final class PerfilDoTrilho {
 		for (double v : conjunto) {
 			s[k++] = v;
 		}
-		double[] nat = new double[s.length];
 		double[] h = new double[s.length];
 		for (int i = 0; i < s.length; i++) {
-			nat[i] = interpolar(sReg, natReg, s[i]);
-			h[i] = nat[i];
+			h[i] = interpolar(sReg, natReg, s[i]);
 		}
 		for (double[] soma : somas) {
 			double centro = interpolar(s, h, (soma[0] + soma[1]) / 2);
@@ -417,23 +520,77 @@ public final class PerfilDoTrilho {
 			}
 		}
 		limitar(s, h, sub, aceitas);
-
-		// 4b. o greide linear (o ajuste do dono de 07/10/2026): o fio esticado no corredor de ±FOLGA_DO_GREIDE em volta do
-		// greide de cima, preso nas restrições, com as curvas verticais; a ida e a volta do envelope de novo, por garantia
 		if (this.linear) {
 			double[][] linear = linearizar(s, h, sub, aceitas, ramal ? RAIO_VERTICAL_RAMAL : RAIO_VERTICAL);
 			s = linear[0];
 			h = linear[1];
 			limitar(s, h, sub, aceitas);
 		}
-		nat = new double[s.length];
-		for (int i = 0; i < s.length; i++) {
-			nat[i] = interpolar(sReg, natReg, s[i]);
+		return new double[][] {s, h};
+	}
+
+	/**
+	 * Uma passagem de NÍVEL com a cota do trilho: o cruzamento, onde ficam a restrição e a soma dela (nas listas), a faixa de
+	 * cotas que a rodovia alcança [de, ate], o trecho plano no trilho [s0, s1], o natural ali e, depois da segunda passada, a
+	 * cota escolhida e se o trecho ficou plano nela.
+	 */
+	private static final class Nivel {
+		final Cruzamento cruzamento;
+		final int restricao;
+		final int soma;
+		final int de;
+		final int ate;
+		final double s0;
+		final double s1;
+		final double natural;
+		int cota;
+		boolean plano;
+
+		Nivel(Cruzamento cruzamento, int restricao, int soma, int de, int ate, double s0, double s1, double natural) {
+			this.cruzamento = cruzamento;
+			this.restricao = restricao;
+			this.soma = soma;
+			this.de = de;
+			this.ate = ate;
+			this.s0 = s0;
+			this.s1 = s1;
+			this.natural = natural;
 		}
 
-		// 5. as obras
-		List<TrechoDeObra> obras = obras(s, h, sReg, cru, comprimento, zonasDeCima, zonasDeNivel);
-		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens), List.copyOf(paradas));
+		double sTrilho() {
+			return this.cruzamento.sTrilho();
+		}
+	}
+
+	/**
+	 * A SEGUNDA PASSADA da passagem de NÍVEL (07/10/2026, "a cota do trilho manda"; proposta do agente): cada uma, na ordem em
+	 * que entrou, escolhe a cota (o topo inteiro do asfalto, dentro da faixa que a rodovia alcança) mais perto do greide da
+	 * primeira passada (g) e troca a faixa pelo trecho plano em cota − EMBUTIDO (o topo do trilho de lastro no do trilho
+	 * embutido), se ele couber com todas as outras restrições (o teste aos pares); senão, a cota seguinte mais perto. Nenhuma
+	 * cabe: fica a faixa (o trilho não fica plano ali, e a rampa do ObrasDoTrilho emenda a diferença até a pista).
+	 */
+	private static void planos(List<Nivel> niveis, List<Restricao> aceitas, List<double[]> somas, double[][] g, double sub) {
+		for (Nivel nv : niveis) {
+			double alvo = interpolar(g[0], g[1], nv.sTrilho()) + ObrasDoTrilho.EMBUTIDO;
+			List<Integer> cotas = new ArrayList<>();
+			for (int c = nv.de; c <= nv.ate; c++) {
+				cotas.add(c);
+			}
+			cotas.sort(Comparator.comparingDouble((Integer c) -> Math.abs(c - alvo)).thenComparingInt(c -> c));
+			List<Restricao> outras = new ArrayList<>(aceitas);
+			outras.remove(nv.restricao);
+			for (int c : cotas) {
+				double lastro = c - ObrasDoTrilho.EMBUTIDO;
+				Restricao plano = new Restricao(nv.s0, nv.s1, lastro, lastro);
+				if (compativel(plano, outras, sub)) {
+					aceitas.set(nv.restricao, plano);
+					somas.set(nv.soma, new double[] {nv.s0, nv.s1, lastro, Math.max(64, 1.5 * Math.abs(lastro - nv.natural) / sub)});
+					nv.cota = c;
+					nv.plano = true;
+					break;
+				}
+			}
+		}
 	}
 
 	/**
@@ -563,16 +720,96 @@ public final class PerfilDoTrilho {
 		return h;
 	}
 
-	/** As opções de um cruzamento com rodovia, na ordem de tentar, e o que precisa para cada uma. */
+	/**
+	 * As opções de um cruzamento com rodovia, na ordem de tentar, e o que precisa para cada uma. 'faixa': no NÍVEL com a cota
+	 * do trilho, as cotas {de, até} que a rodovia alcança (null sem ele, ou na regra de antes).
+	 */
 	private record Opcoes(Cruzamento cruzamento, List<Tipo> tipos, List<Restricao> restricoes, double[] zonas, double ajuste, double asfalto,
-			double zonaDaCortada) {
+			double zonaDaCortada, int[] faixa) {
 	}
 
-	/** O tipo pela regra da cancela (critica 2.4): os números de Δ, θ, a rampa e a ponte. */
+	/**
+	 * O TRECHO PLANO DA PASSAGEM DE NÍVEL no trilho (a meia extensão, em estações do trilho; 07/10/2026): a pista e o acostamento
+	 * da rodovia mais 1 bloco, na largura da seção do trilho (Ferrovias.MEIA_LARGURA). Aí o topo do lastro fica na cota − EMBUTIDO.
+	 */
+	public static double planoNoTrilho(double teta, double borda) {
+		double sen = StrictMath.sin(StrictMath.toRadians(Math.max(1e-3, teta)));
+		double cot = StrictMath.cos(StrictMath.toRadians(Math.max(1e-3, teta))) / sen;
+		return (borda + 1) / sen + Ferrovias.MEIA_LARGURA * Math.abs(cot);
+	}
+
+	/**
+	 * O TRECHO PLANO DA PASSAGEM DE NÍVEL na rodovia (a meia extensão, em estações dela): por onde a seção do trilho (mais 1
+	 * bloco) atravessa a rodovia de borda a borda (mais 1). Cobre a projeção do trecho plano do trilho: o asfalto em volta do
+	 * trilho embutido fica todo no bloco da cota.
+	 */
+	public static double planoNaRodovia(double teta, double borda) {
+		double sen = StrictMath.sin(StrictMath.toRadians(Math.max(1e-3, teta)));
+		double cot = StrictMath.cos(StrictMath.toRadians(Math.max(1e-3, teta))) / sen;
+		return (Ferrovias.MEIA_LARGURA + 1) / sen + (borda + 1) * Math.abs(cot);
+	}
+
+	/** O topo do lastro no trecho plano da passagem de NÍVEL de cota dada: o topo do trilho de lastro no do trilho embutido. */
+	public static double lastroNaCota(double cota) {
+		return cota - ObrasDoTrilho.EMBUTIDO;
+	}
+
+	/** O greide da rodovia no trecho plano da cota (o bloco inteiro do asfalto com o topo nela, sem laje). */
+	public static double greideNaCota(double cota) {
+		return cota - 1 + Greide.NO_BLOCO;
+	}
+
+	/**
+	 * As cotas (os topos inteiros do asfalto) que a rodovia alcança na passagem: o trecho plano dela [sR − meia, sR + meia] no
+	 * greide da cota (Greide.alcanca: o ajuste, a rampa que acaba, dentro da rodovia) e sem virar ponte ali (a conta da
+	 * Estrada, pelo chão cru no meio da pista); a faixa contínua delas que tem a mais perto de 'alvo', {de, até}, ou null.
+	 */
+	private int[] cotasPossiveis(Trecho r, double sR, double meia, double alvo) {
+		double s0 = sR - meia;
+		double s1 = sR + meia;
+		if (s0 < 0 || s1 > r.comprimento()) {
+			return null;
+		}
+		// o chão cru a cada 4 blocos (cada medida custa ~2 ms no jogo; o greide base já é a média de ±32)
+		int chao = Integer.MAX_VALUE;
+		for (double u = s0;; u = Math.min(s1, u + 4)) {
+			chao = Math.min(chao, this.greide.chaoNoMeio(r, u));
+			if (u >= s1) {
+				break;
+			}
+		}
+		double a = this.greide.alturaBase(r, sR);
+		int de = (int) Math.floor(a - Greide.AJUSTE_NA_PASSAGEM);
+		int ate = (int) Math.ceil(a + Greide.AJUSTE_NA_PASSAGEM) + 2;
+		boolean[] cabe = new boolean[ate - de + 1];
+		int melhor = -1;
+		for (int i = 0; i < cabe.length; i++) {
+			int cota = de + i;
+			// a Estrada faz ponte onde ⌊greide⌋ − chão − 1 > VAO_DA_PONTE: na cota, ⌊greide⌋ = cota − 1
+			cabe[i] = cota - 1 - chao - 1 <= Estrada.VAO_DA_PONTE && this.greide.alcanca(r, s0, s1, greideNaCota(cota));
+			if (cabe[i] && (melhor < 0 || Math.abs(cota - alvo) < Math.abs(de + melhor - alvo))) {
+				melhor = i;
+			}
+		}
+		if (melhor < 0) {
+			return null;
+		}
+		int i0 = melhor;
+		int i1 = melhor;
+		while (i0 > 0 && cabe[i0 - 1]) {
+			i0--;
+		}
+		while (i1 + 1 < cabe.length && cabe[i1 + 1]) {
+			i1++;
+		}
+		return new int[] {de + i0, de + i1};
+	}
+
+	/** O tipo pela regra da cancela (critica 2.4): os números de Δ, θ, a rampa e a ponte; o greide BASE da rodovia. */
 	private Opcoes opcoes(Cruzamento c, double[] sReg, double[] natReg, double comprimento) {
 		Trecho r = c.outro();
 		double sR = c.sOutro();
-		double a = this.greide.altura(r, sR);
+		double a = this.greide.alturaBase(r, sR);
 		double topo = degrau(a);
 		double nat = interpolar(sReg, natReg, c.sTrilho());
 		double delta = nat - topo;
@@ -608,7 +845,25 @@ public final class PerfilDoTrilho {
 				ajustes.add(ajuste);
 			}
 		}
-		if (!ponteAqui && teta >= ANGULO_NIVEL && rampa <= RAMPA_MAXIMA && delta >= DELTA_DE && delta <= DELTA_ATE) {
+		int[] faixa = null;
+		if (this.trilhoManda) {
+			// a cota do trilho manda (07/10/2026): a faixa de cotas que a rodovia alcança, e o trilho a até Δ dela
+			if (!ponteAqui && teta >= ANGULO_NIVEL) {
+				int[] cotas = this.cotasPossiveis(r, sR, planoNaRodovia(teta, borda), nat + ObrasDoTrilho.EMBUTIDO);
+				double lo = cotas == null ? 0 : lastroNaCota(cotas[0]);
+				double hi = cotas == null ? 0 : lastroNaCota(cotas[1]);
+				double d = nat > hi ? nat - hi : nat < lo ? nat - lo : 0;
+				if (cotas != null && d >= DELTA_DE && d <= DELTA_ATE) {
+					double meia = planoNoTrilho(teta, borda);
+					tipos.add(Tipo.NIVEL);
+					restricoes.add(new Restricao(Math.max(0, sT - meia), Math.min(comprimento, sT + meia), lo, hi));
+					zonas.add((borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot + 2);
+					ajustes.add(Math.abs(d));
+					faixa = cotas;
+				}
+			}
+		} else if (!ponteAqui && teta >= ANGULO_NIVEL && rampa <= RAMPA_MAXIMA && delta >= DELTA_DE && delta <= DELTA_ATE) {
+			// a regra de antes (só para a medida): o topo do lastro preso no topo do asfalto da rodovia
 			tipos.add(Tipo.NIVEL);
 			restricoes.add(new Restricao(sT, sT, topo, topo));
 			zonas.add((borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot + 2);
@@ -628,7 +883,7 @@ public final class PerfilDoTrilho {
 			z[i] = zonas.get(i);
 		}
 		double ajuste = ajustes.isEmpty() ? Double.MAX_VALUE : ajustes.get(0);
-		return new Opcoes(c, tipos, restricoes, z, ajuste, topo, (borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot);
+		return new Opcoes(c, tipos, restricoes, z, ajuste, topo, (borda + Estrada.TALUDE) / sen + Ferrovias.MEIA_LARGURA * absCot, faixa);
 	}
 
 	/** A zona da passagem cortada por outro trilho: a largura dele mais a berma, de cada lado. */
@@ -639,7 +894,7 @@ public final class PerfilDoTrilho {
 
 	/** O asfalto (o greide) na estação da rodovia, presa entre as pontas. */
 	private double alturaNaRodovia(Trecho r, double s) {
-		return this.greide.altura(r, Math.max(0, Math.min(r.comprimento(), s)));
+		return this.greide.alturaBase(r, Math.max(0, Math.min(r.comprimento(), s)));
 	}
 
 	/**
@@ -650,7 +905,7 @@ public final class PerfilDoTrilho {
 	 */
 	private boolean ponte(Trecho r, double s) {
 		double e = Math.max(0, Math.min(r.comprimento(), s));
-		return Math.floor(this.greide.altura(r, e)) - this.greide.chaoNoMeio(r, e) - 1 > Estrada.VAO_DA_PONTE;
+		return Math.floor(this.greide.alturaBase(r, e)) - this.greide.chaoNoMeio(r, e) - 1 > Estrada.VAO_DA_PONTE;
 	}
 
 	/**

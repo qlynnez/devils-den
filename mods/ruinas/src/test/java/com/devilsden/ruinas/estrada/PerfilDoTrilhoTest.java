@@ -3,6 +3,7 @@ package com.devilsden.ruinas.estrada;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -15,6 +16,7 @@ import java.util.concurrent.Future;
 
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.estrada.PerfilDoTrilho.Cruzamento;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Obra;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Passagem;
 import com.devilsden.ruinas.estrada.PerfilDoTrilho.Perfil;
@@ -31,11 +33,12 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 import com.devilsden.ruinas.povoado.Roteador;
 
 /**
- * O perfil do trilho (M4A1a), com chão de mentira e rodovias retas: a subida nunca passa do limite, o NÍVEL fica
- * exatamente no topo do asfalto, POR CIMA e POR BAIXO com o vão, a ponte é a mesma da Estrada, o trilho de menos
- * prioridade fica CORTADA no outro (e a agulha não conta), o pino que não cabe vira CORTADA, o morro vira túnel e o vale
- * viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão, a rodovia não muda, e a linha
- * fica em H na chave do tronco.
+ * O perfil do trilho (M4A1a), com chão de mentira e rodovias retas: a subida nunca passa do limite, no NÍVEL o trilho fica
+ * plano na cota e a rodovia vai até ela (07/10/2026, "a cota do trilho manda"), POR CIMA e POR BAIXO com o vão, a ponte é a
+ * mesma da Estrada, o trilho de menos prioridade fica CORTADA no outro (e a agulha não conta), o pino que não cabe vira
+ * CORTADA, o morro vira túnel e o vale viaduto, o ramal sai na altura da linha mãe, o pátio é plano, 8 threads sem recursão
+ * (também com as cotas), o greide base da rodovia não muda e o final é o mesmo em qualquer ordem, e a linha fica em H na
+ * chave do tronco.
  */
 class PerfilDoTrilhoTest {
 	private static final Povoados POVOADOS = new Povoados(42, (x, z) -> false);
@@ -79,6 +82,55 @@ class PerfilDoTrilhoTest {
 	static PerfilDoTrilho perfil(Greide g, Trecho... rodovias) {
 		List<Trecho> lista = List.of(rodovias);
 		return new PerfilDoTrilho(g, (x0, z0, x1, z1, folga) -> lista, (x0, z0, x1, z1, folga) -> List.of());
+	}
+
+	/**
+	 * O perfil com os trilhos e as rodovias dados, dono das cotas do greide, como o do mundo (07/10/2026: a rodovia vai até
+	 * o trilho na passagem de nível). Um greide só aceita um dono: cada teste usa um greide novo.
+	 */
+	static PerfilDoTrilho ligado(Greide g, List<Trilho> trilhos, Trecho... rodovias) {
+		List<Trecho> lista = List.of(rodovias);
+		PerfilDoTrilho pt = new PerfilDoTrilho(g, (x0, z0, x1, z1, folga) -> lista, (x0, z0, x1, z1, folga) -> trilhos);
+		g.ligarCotas(pt::cotas);
+		return pt;
+	}
+
+	/**
+	 * A passagem de NÍVEL com a cota do trilho (o ajuste do dono de 07/10/2026): a cota é inteira; o trilho fica plano em
+	 * cota − EMBUTIDO no trecho plano dele; a rodovia fica plana no greide da cota (o topo do asfalto na cota, sem laje) no
+	 * dela; a subida da rodovia nunca passa de 1 em 3, nenhum degrau de mais de meio bloco no topo do asfalto, e longe da
+	 * rampa a rodovia é o greide base. Devolve {a maior subida da rodovia perto da passagem, o maior ajuste dela}.
+	 */
+	static double[] conferirPassagem(Greide g, Trecho r, Perfil p, Passagem pa) {
+		Cruzamento c = pa.cruzamento();
+		double cota = pa.asfalto();
+		assertEquals(Math.rint(cota), cota, 0, "a cota não é inteira");
+		double zt = PerfilDoTrilho.planoNoTrilho(c.teta(), r.via().borda);
+		for (double s = Math.max(0, c.sTrilho() - zt); s <= c.sTrilho() + zt; s += 0.25) {
+			assertEquals(PerfilDoTrilho.lastroNaCota(cota), p.altura(s), 1e-9, "o trilho fora do plano da cota em " + s);
+		}
+		double zr = PerfilDoTrilho.planoNaRodovia(c.teta(), r.via().borda);
+		for (double s = c.sOutro() - zr; s <= c.sOutro() + zr; s += 0.25) {
+			double a = g.altura(r, s);
+			assertEquals(PerfilDoTrilho.greideNaCota(cota), a, 1e-9, "a rodovia fora da cota em " + s);
+			assertEquals(cota, PerfilDoTrilho.degrau(a), 1e-12, "o asfalto fora da cota (ou na laje) em " + s);
+		}
+		double longe = zr + Greide.ALCANCE_DA_RAMPA + 1;
+		double maior = 0;
+		double ajuste = 0;
+		for (double s = 0; s + 1 <= r.comprimento(); s += 1) {
+			double a0 = g.altura(r, s);
+			double a1 = g.altura(r, s + 1);
+			assertTrue(Math.abs(a1 - a0) <= Greide.INCLINACAO_MAXIMA + 1e-9, "a rodovia sobe mais que 1 em 3 em " + s);
+			assertTrue(Math.abs(PerfilDoTrilho.degrau(a1) - PerfilDoTrilho.degrau(a0)) <= 0.5, "um degrau no asfalto em " + s);
+			if (Math.abs(s - c.sOutro()) > longe) {
+				assertEquals(g.alturaBase(r, s), a0, 1e-12, "a rodovia mexeu longe da passagem, em " + s);
+			} else {
+				maior = Math.max(maior, Math.abs(a1 - a0));
+				ajuste = Math.max(ajuste, Math.abs(a0 - g.alturaBase(r, s)));
+			}
+		}
+		return new double[] {maior, ajuste};
 	}
 
 	/** Um chão acidentado: ondas de vários tamanhos. */
@@ -128,25 +180,41 @@ class PerfilDoTrilhoTest {
 		return trilho(905 + mais, Papel.RAMAL, mae, ax, Double.NaN, 66, fixo, ax, 0, ax + corte, 0, ax + corte + 800, 800, ax + corte + 800, 2200);
 	}
 
+	/**
+	 * A cota do trilho manda (o ajuste do dono de 07/10/2026): no NÍVEL, o trilho fica plano na cota e a rodovia vai até ela
+	 * (conferirPassagem). E, para provar que o teste separa: com a regra de antes (trilhoManda falso), o trilho fica preso no
+	 * topo do asfalto da rodovia, que é de meio em meio bloco, e a rodovia não muda.
+	 */
 	@Test
-	void noNivelOTrilhoFicaExatamenteNoAsfalto() {
-		// o chão sobe devagar (o asfalto fica com fração, e às vezes na laje)
-		Greide g = new Greide((x, z) -> 64 + Math.floorDiv(x + z, 61));
+	void noNivelARodoviaVaiAteOTrilho() {
 		int contados = 0;
+		double maior = 0;
+		double ajuste = 0;
 		for (int xr : new int[] {1500, 2400, 3333, 4100}) {
+			// o chão sobe devagar (o asfalto base fica com fração, e às vezes na laje)
+			Greide g = new Greide((x, z) -> 64 + Math.floorDiv(x + z, 61));
 			Trecho r = rodovia(xr, xr, -2000, xr + 300, 2000);
 			Trilho linha = reta(g.chaoEm(0, 0) + 1, g.chaoEm(6000, 0) + 1);
-			PerfilDoTrilho pt = perfil(g, r);
-			Perfil p = pt.perfil(linha);
+			Perfil p = ligado(g, List.of(linha), r).perfil(linha);
 			assertEquals(1, p.passagens().size());
 			Passagem pa = p.passagens().get(0);
 			assertEquals(Tipo.NIVEL, pa.tipo(), "o cruzamento em " + xr);
-			double asfalto = PerfilDoTrilho.degrau(g.altura(r, pa.cruzamento().sOutro()));
-			assertEquals(asfalto, p.altura(pa.cruzamento().sTrilho()), 1e-9, "o trilho fora do asfalto");
-			assertEquals(asfalto, pa.asfalto(), 1e-9);
+			double[] m = conferirPassagem(g, r, p, pa);
+			maior = Math.max(maior, m[0]);
+			ajuste = Math.max(ajuste, m[1]);
+			// a regra de antes: o trilho no topo do asfalto base
+			Greide antes = new Greide((x, z) -> 64 + Math.floorDiv(x + z, 61));
+			PerfilDoTrilho velho = ligado(antes, List.of(linha), r);
+			velho.trilhoManda = false;
+			Passagem pv = velho.perfil(linha).passagens().get(0);
+			assertEquals(Tipo.NIVEL, pv.tipo());
+			assertEquals(PerfilDoTrilho.degrau(antes.alturaBase(r, pv.cruzamento().sOutro())), velho.perfil(linha).altura(pv.cruzamento().sTrilho()), 1e-9);
+			assertEquals(antes.alturaBase(r, pv.cruzamento().sOutro()), antes.altura(r, pv.cruzamento().sOutro()), 0, "a regra de antes mexeu na rodovia");
 			contados++;
 		}
 		assertEquals(4, contados);
+		System.out.printf(Locale.ROOT, "[medida] a rodovia vai até o trilho (4 passagens na subida): a maior subida dela perto da passagem %.3f "
+				+ "(o limite, %.3f), o maior ajuste %.2f blocos%n", maior, Greide.INCLINACAO_MAXIMA, ajuste);
 	}
 
 	@Test
@@ -195,7 +263,8 @@ class PerfilDoTrilhoTest {
 					int desloca = o;
 					int fundo = d;
 					Greide tentativa = new Greide((x, z) -> 64 + Math.floorDiv(z + desloca, subida) - (Math.abs(z) < 15 ? fundo : 0));
-					double asfalto = tentativa.altura(r, sR);
+					// o greide base (o final, pedido antes de ligar as cotas, travaria o greide: crítica 3.2)
+					double asfalto = tentativa.alturaBase(r, sR);
 					int c = tentativa.chaoNoMeio(r, sR);
 					if (Math.floor(asfalto) - c - 1 == Estrada.VAO_DA_PONTE && asfalto - Math.floor(asfalto) >= 0.5) {
 						g = tentativa;
@@ -208,11 +277,14 @@ class PerfilDoTrilhoTest {
 		}
 		assertNotNull(g, "nenhum chão de teste com o asfalto em x,5 ou mais e ⌊asfalto⌋ a 5 do chão");
 		assertTrue(a - chao - 1 > Estrada.VAO_DA_PONTE, "o caso não separa as duas contas");
-		Perfil p = perfil(g, r).perfil(reta(chao + 1, chao + 1));
+		Trilho linha = reta(chao + 1, chao + 1);
+		Perfil p = ligado(g, List.of(linha), r).perfil(linha);
 		assertEquals(1, p.passagens().size());
 		Passagem pa = p.passagens().get(0);
 		assertEquals(Tipo.NIVEL, pa.tipo(), "o aterro da Estrada (asfalto " + a + ", chão " + chao + ") virou " + pa.tipo());
-		assertEquals(PerfilDoTrilho.degrau(a), p.altura(pa.cruzamento().sTrilho()), 1e-9, "o trilho fora do asfalto");
+		// a cota do trilho (07/10/2026): o trilho plano nela, a rodovia vai até ela, e ali a Estrada não faz ponte
+		conferirPassagem(g, r, p, pa);
+		assertTrue(Math.floor(PerfilDoTrilho.greideNaCota(pa.asfalto())) - chao - 1 <= Estrada.VAO_DA_PONTE, "a rodovia virou ponte na cota");
 		System.out.printf(Locale.ROOT, "[medida] a ponte da Estrada: asfalto %.3f sobre o chão %d, %s%n", a, chao, pa.tipo());
 	}
 
@@ -372,19 +444,67 @@ class PerfilDoTrilhoTest {
 		double[] sozinho = perfil(new Greide(PerfilDoTrilhoTest::acidentado), rodovia(61, 1000, -2000, 1000, 2000),
 				rodovia(62, 3500, -2000, 3600, 2000)).perfil(r).h();
 		assertArrayEquals(sozinho, pt.perfil(r).h());
+
+		// com as cotas (07/10/2026): 8 threads pedindo a rodovia (o greide final pede o perfil do trilho) e o trilho (que pede o
+		// greide base) ao mesmo tempo, sem recursão nem trava, e o mesmo valor de uma instância pedida numa thread só
+		Trecho r1 = rodovia(61, 1000, -2000, 1000, 2000);
+		Trecho r2 = rodovia(62, 3500, -2000, 3600, 2000);
+		Trilho linha = reta(acidentado(0, 0) + 1, acidentado(6000, 0) + 1);
+		Greide g2 = new Greide(PerfilDoTrilhoTest::acidentado);
+		PerfilDoTrilho ligado = ligado(g2, List.of(linha), r1, r2);
+		ExecutorService exec2 = Executors.newFixedThreadPool(8);
+		try {
+			List<Future<double[]>> fs = new ArrayList<>();
+			for (int i = 0; i < 8; i++) {
+				int k = i;
+				fs.add(exec2.submit(() -> k % 3 == 0 ? ligado.perfil(linha).h() : amostrar(g2, k % 3 == 1 ? r1 : r2)));
+			}
+			Greide g3 = new Greide(PerfilDoTrilhoTest::acidentado);
+			PerfilDoTrilho sozinha = ligado(g3, List.of(linha), r1, r2);
+			for (int i = 0; i < 8; i++) {
+				double[] esperado = i % 3 == 0 ? sozinha.perfil(linha).h() : amostrar(g3, i % 3 == 1 ? r1 : r2);
+				assertArrayEquals(esperado, fs.get(i).get(), "a thread " + i);
+			}
+		} finally {
+			exec2.shutdownNow();
+		}
 	}
 
+	/**
+	 * A ordem de quem pergunta (crítica 3.2): o greide BASE da rodovia nunca muda quando o trilho pergunta; o FINAL (com a cota
+	 * da passagem de nível) é o mesmo pedido antes ou depois do perfil do trilho; e ligar as cotas depois de alguém ler o
+	 * greide final (ou ligar duas vezes) é recusado.
+	 */
 	@Test
-	void aRodoviaNaoMudaQuandoOTrilhoPergunta() {
+	void aRodoviaEAMesmaPedidaAntesOuDepoisDoTrilho() {
 		Trecho r = rodovia(71, 2500, -2000, 2900, 2000);
+		Trilho linha = reta(acidentado(0, 0) + 1, acidentado(6000, 0) + 1);
 		Greide antes = new Greide(PerfilDoTrilhoTest::acidentado);
-		double[] a = amostrar(antes, r);
+		double[] a = amostrarBase(antes, r);
 		Greide depois = new Greide(PerfilDoTrilhoTest::acidentado);
-		Perfil p = perfil(depois, r).perfil(reta(acidentado(0, 0) + 1, acidentado(6000, 0) + 1));
+		Perfil p = perfil(depois, r).perfil(linha);
 		assertEquals(1, p.passagens().size());
-		double[] b = amostrar(depois, r);
-		assertArrayEquals(a, b, "o perfil da rodovia mudou");
-		System.out.printf(Locale.ROOT, "[medida] a passagem no chão acidentado: %s%n", p.passagens().get(0).tipo());
+		assertArrayEquals(a, amostrarBase(depois, r), "o greide base da rodovia mudou");
+		// o final: a rodovia primeiro, ou o trilho primeiro
+		Greide g1 = new Greide(PerfilDoTrilhoTest::acidentado);
+		PerfilDoTrilho p1 = ligado(g1, List.of(linha), r);
+		double[] f1 = amostrar(g1, r);
+		Passagem pa = p1.perfil(linha).passagens().get(0);
+		Greide g2 = new Greide(PerfilDoTrilhoTest::acidentado);
+		PerfilDoTrilho p2 = ligado(g2, List.of(linha), r);
+		assertEquals(pa.tipo(), p2.perfil(linha).passagens().get(0).tipo());
+		double[] f2 = amostrar(g2, r);
+		assertArrayEquals(f1, f2, "a rodovia depende de quem perguntou primeiro");
+		if (pa.tipo() == Tipo.NIVEL) {
+			conferirPassagem(g1, r, p1.perfil(linha), pa);
+		}
+		// ligar tarde, ou duas vezes: recusado
+		Greide tarde = new Greide(PerfilDoTrilhoTest::acidentado);
+		tarde.altura(r, 100);
+		assertThrows(IllegalStateException.class, () -> tarde.ligarCotas(t -> List.of()), "ligou as cotas depois de ler a rodovia");
+		assertThrows(IllegalStateException.class, () -> g1.ligarCotas(t -> List.of()), "ligou um segundo dono");
+		System.out.printf(Locale.ROOT, "[medida] a passagem no chão acidentado: %s (o asfalto base %.2f, a cota %.0f)%n", pa.tipo(),
+				g1.alturaBase(r, pa.cruzamento().sOutro()), pa.asfalto());
 	}
 
 	private static double[] amostrar(Greide g, Trecho r) {
@@ -395,10 +515,24 @@ class PerfilDoTrilhoTest {
 		return v;
 	}
 
+	private static double[] amostrarBase(Greide g, Trecho r) {
+		double[] v = new double[(int) (r.comprimento() / 3) + 1];
+		for (int i = 0; i < v.length; i++) {
+			v[i] = g.alturaBase(r, i * 3);
+		}
+		return v;
+	}
+
+	/**
+	 * Os tipos de passagem e as obras na malha de verdade (5 mundos de 49 × 49 km, sem vulcões), num chão de mentira; e quantos
+	 * cruzamentos mudaram de tipo com a cota do trilho (07/10/2026), contra a regra de antes (o trilho preso no asfalto) no
+	 * mesmo mundo.
+	 */
 	@Test
 	void osTiposNaMalhaDeTeste() {
-		// os tipos de passagem e as obras na malha de verdade (5 mundos de 49 × 49 km, sem vulcões), num chão de mentira
 		int[] tipos = new int[Tipo.values().length];
+		int[] tiposAntes = new int[Tipo.values().length];
+		int[][] mudaram = new int[Tipo.values().length][Tipo.values().length];
 		double[] obras = new double[Obra.values().length];
 		int tuneis = 0;
 		double km = 0;
@@ -407,16 +541,25 @@ class PerfilDoTrilhoTest {
 			Greide g = new Greide(PerfilDoTrilhoTest::suave);
 			Ferrovias f = new Ferrovias(p, (x, z) -> g.chaoEm(x, z), Ferrovias.SEM_VULCOES);
 			PerfilDoTrilho pt = new PerfilDoTrilho(g, p, f);
+			PerfilDoTrilho antes = new PerfilDoTrilho(new Greide(PerfilDoTrilhoTest::suave), p, f);
+			antes.trilhoManda = false;
 			for (Trilho t : f.trilhosPerto(0, 0, 49152, 49152, 0)) {
 				if (t.papel() == Papel.PATIO) {
 					continue;
 				}
 				Perfil perfil = pt.perfil(t);
 				subidaAte(perfil, t.papel() == Papel.RAMAL ? Ferrovias.SUBIDA_RAMAL : Ferrovias.SUBIDA_LINHA);
-				for (Passagem pa : perfil.passagens()) {
+				List<Passagem> velhas = antes.perfil(t).passagens();
+				assertEquals(velhas.size(), perfil.passagens().size());
+				for (int i = 0; i < velhas.size(); i++) {
+					Passagem pa = perfil.passagens().get(i);
+					Passagem pv = velhas.get(i);
+					assertEquals(pv.cruzamento().sTrilho(), pa.cruzamento().sTrilho(), 1e-9);
 					tipos[pa.tipo().ordinal()]++;
+					tiposAntes[pv.tipo().ordinal()]++;
+					mudaram[pv.tipo().ordinal()][pa.tipo().ordinal()]++;
 					if (pa.tipo() == Tipo.NIVEL) {
-						assertEquals(pa.asfalto(), perfil.altura(pa.cruzamento().sTrilho()), 1e-9);
+						assertEquals(PerfilDoTrilho.lastroNaCota(pa.asfalto()), perfil.altura(pa.cruzamento().sTrilho()), 1e-9);
 					}
 				}
 				for (PerfilDoTrilho.TrechoDeObra o : perfil.obras()) {
@@ -427,9 +570,23 @@ class PerfilDoTrilhoTest {
 			}
 		}
 		int total = Arrays.stream(tipos).sum();
+		StringBuilder trocas = new StringBuilder();
+		int trocadas = 0;
+		for (Tipo de : Tipo.values()) {
+			for (Tipo para : Tipo.values()) {
+				int n = mudaram[de.ordinal()][para.ordinal()];
+				if (de != para && n > 0) {
+					trocadas += n;
+					trocas.append(trocas.length() == 0 ? "" : ", ").append(de).append(" para ").append(para).append(' ').append(n);
+				}
+			}
+		}
 		System.out.printf(Locale.ROOT, "[medida] %.0f km de trilho; %d cruzamentos (%.2f por km): NIVEL %d, POR_CIMA %d, POR_BAIXO %d, CORTADA %d; "
 				+ "obras: leito %.1f%%, túnel %.1f%%, viaduto %.1f%%; %.2f túneis por km%n", km, total, total / km, tipos[0], tipos[1], tipos[2], tipos[3],
 				100 * obras[0] / (km * 1000), 100 * obras[1] / (km * 1000), 100 * obras[2] / (km * 1000), tuneis / km);
+		System.out.printf(Locale.ROOT, "[medida] a cota do trilho contra a regra de antes (o trilho preso no asfalto): antes NIVEL %d, POR_CIMA %d, "
+				+ "POR_BAIXO %d, CORTADA %d; %d cruzamentos mudaram de tipo%s%n", tiposAntes[0], tiposAntes[1], tiposAntes[2], tiposAntes[3], trocadas,
+				trocadas == 0 ? "" : " (" + trocas + ")");
 		assertTrue(total > 20, "só " + total + " cruzamentos");
 		assertTrue(tipos[Tipo.NIVEL.ordinal()] >= 0.5 * total, "pouco NIVEL");
 	}

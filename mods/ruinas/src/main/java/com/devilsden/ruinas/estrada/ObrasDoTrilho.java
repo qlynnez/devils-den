@@ -122,8 +122,8 @@ public final class ObrasDoTrilho {
 	/**
 	 * Uma zona de passagem, em estações do trilho: o tipo, a semente da outra via (a rodovia; ou o outro trilho, com
 	 * 'deTrilho'), a estação do cruzamento no trilho e na outra via, o ângulo, a meia largura da zona, o topo do asfalto
-	 * (o pino do NÍVEL) e, no NÍVEL, a diferença entre o topo do acostamento e o perfil onde o eixo do trilho sai da faixa
-	 * da rodovia antes e depois do cruzamento (a rampa: Estrada.TALUDE de cada lado).
+	 * (no NÍVEL, a cota da passagem) e, no NÍVEL, a diferença entre o topo do acostamento e o perfil onde o eixo do trilho
+	 * sai da faixa da rodovia antes e depois do cruzamento (a rampa: Estrada.TALUDE de cada lado; com a cota, EMBUTIDO).
 	 */
 	public record Zona(Tipo tipo, long outra, boolean deTrilho, double sTrilho, double sOutra, double teta, double zona, double asfalto, double difAntes,
 			double difDepois) {
@@ -193,7 +193,7 @@ public final class ObrasDoTrilho {
 		this.arrancados = this.calcularArrancados();
 	}
 
-	/** As obras e o estrago do trilho, pelo perfil dele; as zonas de NÍVEL leem o greide da rodovia (a rampa). */
+	/** As obras e o estrago do trilho, pelo perfil dele; as zonas de NÍVEL leem o greide final da rodovia (a rampa). */
 	public static ObrasDoTrilho de(Trilho t, Perfil perfil, Povoados povoados, Greide greide) {
 		List<Zona> zonas = new ArrayList<>();
 		for (Passagem p : perfil.passagens()) {
@@ -284,7 +284,10 @@ public final class ObrasDoTrilho {
 	 * do trilho embutido) inteira na pista e sumindo (Greide.suave) ao longo de max(talude, RAMPA_DO_NIVEL·|diferença|) blocos
 	 * depois da borda dela (a borda: |s − s_cruzamento|·sen θ = a borda da rodovia). As rampas de duas passagens perto se
 	 * somam (cada uma some na ponta dela: nenhum degrau). Uma conta só, da estação: o dono, as vizinhas, a obra e os trens
-	 * leem daqui.
+	 * leem daqui. ⚑ Desde a cota do trilho (o ajuste do dono de 07/10/2026), a rodovia fica plana na cota da passagem e o perfil
+	 * fica em cota − EMBUTIDO no trecho plano: a diferença é zero (medido: 5,7e-15 blocos nas 146 passagens de nível do
+	 * ViaContinuaTest), e a rampa sobra só para a cota que a rodovia recusou (duas passagens perto na mesma rodovia que não
+	 * cabem juntas no cone da rampa dela: nenhuma nos mundos medidos).
 	 */
 	public double alturaDaVia(double s) {
 		double h = this.perfil.altura(s);

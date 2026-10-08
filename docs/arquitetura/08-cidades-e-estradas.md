@@ -79,8 +79,18 @@ O perfil de cada rodovia é calculado inteiro, na primeira vez que um chunk perg
 5. a subida nunca passa de 1 bloco a cada 3 andados. Onde o terreno é mais íngreme, a estrada corta
    o morro ou passa de ponte.
 
+Esse é o greide BASE (o chão e os povoados). Desde 07/10/2026 (o ajuste do dono antes do M4A2: o trilho sem lombada), o greide
+FINAL, que a Estrada e todo o resto leem (`Greide.altura`), tem também as COTAS das passagens de nível: na passagem, quem manda
+é o trilho (a subida de 1 em 40), e a rodovia vai até ele. Cada cota é um trecho plano no bloco inteiro do asfalto, sem laje, na
+altura que o perfil do trilho escolheu; fora dele, a rodovia fica a até 1 em 4 de distância da cota (o cone, `RAMPA_DA_PASSAGEM`)
+e volta ao greide base a até 48 blocos (`ALCANCE_DA_RAMPA`); ela sobe ou desce no máximo 3 blocos (`AJUSTE_NA_PASSAGEM`) no
+trecho plano. A subida máxima de 1 em 3 continua valendo. Medido (07/10/2026, 146 passagens de teste): o ajuste em média 1,67 e
+no máximo 2,91 blocos, a maior subida 0,25 por bloco, nenhum degrau. O dono das cotas é o perfil do trilho, que só lê o greide
+base (sem ciclo), e se liga ao greide ao nascer, antes de qualquer chunk (`ligarCotas` recusa ligar depois de alguém ler a
+rodovia: a crítica 3.2). Como funciona, em [[10-a-ferrovia]], "A cota do trilho".
+
 O chão cru sai da semente e da posição. Por isso o greide de um ponto é o mesmo, seja qual for o
-chunk gerado primeiro.
+chunk gerado primeiro (e as cotas também: o perfil do trilho é conta pura).
 
 ### A construção, chunk a chunk (Estrada)
 A feature roda uma vez em cada chunk, no último passo da geração (TOP_LAYER_MODIFICATION), depois
@@ -700,6 +710,7 @@ bicicleta presa ([[09-os-carros]]).
 | distância de qualquer ponto até a borda do povoado mais perto | 364 blocos em média; o maior vazio, 1.385 |
 | greide num vale de 16 blocos de largura e 20 de fundura | a estrada não desce (fica acima de 68,5 num chão de 70) |
 | greide num penhasco de 40 blocos | sobe no máximo 1/3 de bloco por bloco, e chega nos povoados na altura deles |
+| a cota de uma passagem de nível numa encosta (o `aCotaDaPassagemDeNivel`, 07/10/2026) | plana na cota, no cone de 1 em 4 e de volta ao greide base a 15 blocos dela; a maior subida 0,25 por bloco; a segunda cota que não cabe no cone fica de fora |
 
 ### No jogo (rodada m3a-estradas, mundo teste_m3c, semente 20261003, 04/10/2026)
 | o quê | medida |
@@ -972,6 +983,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **A largura, as pontes e os postes:** as constantes de Estrada; a regra dos postes (o espaço, o lado,
   a coluna e os estados), em PostesDeLuz (o PostesDeLuzTest confere a regra e mede os que a laje recusa).
 - **A subida máxima e a suavidade:** as constantes de Greide (o GreideTest confere).
+- **O greide base e o final** (desde 07/10/2026): só o perfil do trilho lê o base (`alturaBase`); tudo o que constrói ou põe
+  algo na rodovia lê o final (`altura`, com as cotas das passagens de nível). As constantes das cotas (`AJUSTE_NA_PASSAGEM`,
+  `RAMPA_DA_PASSAGEM`, `ALCANCE_DA_RAMPA`, `NO_BLOCO`) são do trilho também ([[10-a-ferrovia]], "A cota do trilho").
 - **O estrago:** as constantes de Desgaste.
 - **O material de cada bioma:** Piso e as tags piso_*. Um bioma novo com estrada entra na tag
   tem_estradas e numa piso_*; nenhum código muda.

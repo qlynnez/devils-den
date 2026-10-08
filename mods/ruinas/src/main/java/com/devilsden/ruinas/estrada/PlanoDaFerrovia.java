@@ -45,8 +45,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *
  * A RODOVIA (a coluna dela, a mesma que a Estrada construiu): o trilho NUNCA mexe na faixa de uma rodovia (|lado da
  * rodovia| < borda), nem no talude dela com o talude do trilho, a não ser na passagem dela:
- * - NIVEL: só o dono, embutido no bloco da pista (PISTA: o Trilhos põe o TRILHO_NA_PASSAGEM com o piso lido ali); fora
- *   da faixa, a rampa: a diferença até o topo do acostamento some no talude da rodovia (cancela.md 4);
+ * - NIVEL: só o dono, embutido no bloco da pista (PISTA: o Trilhos põe o TRILHO_NA_PASSAGEM com o piso lido ali); a
+ *   rodovia fica plana na cota da passagem (o greide final, 07/10/2026) e o trilho chega plano nela (cota − EMBUTIDO); a
+ *   rampa até o topo do acostamento (ObrasDoTrilho.alturaDaVia) fica em zero, e só sobra se a rodovia recusou a cota;
  * - POR_CIMA: o tabuleiro passa por cima, sem pilar nem encontro a menos de borda + 1 (SEM_PILAR);
  * - POR_BAIXO (debaixo da ponte que a rodovia já tem): na faixa (mais 1), só a coroa e o ombro, limpando só até o bloco
  *   debaixo do tabuleiro da rodovia (SOB_A_PONTE: 'extra' é o último y limpo): o leito, o viaduto (sem pilar) e o túnel,

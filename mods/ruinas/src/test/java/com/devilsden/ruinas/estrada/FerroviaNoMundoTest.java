@@ -1,5 +1,6 @@
 package com.devilsden.ruinas.estrada;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -76,6 +77,16 @@ class FerroviaNoMundoTest {
 		return PlanoDaFerrovia.doChunk(m.noChao(), cx * 16, cz * 16, PlanoDaFerrovia.rodovias(m.povoados(), m.greide(), cx * 16, cz * 16));
 	}
 
+	/** A altura do asfalto (o greide final, com as cotas das passagens de nível) em cada coluna de rodovia do chunk (NaN: nenhuma). */
+	private static double[] asfalto(Mundo m, int cx, int cz) {
+		PlanoDaFerrovia.Rodovia[] rs = PlanoDaFerrovia.rodovias(m.povoados(), m.greide(), cx * 16, cz * 16);
+		double[] a = new double[256];
+		for (int i = 0; i < 256; i++) {
+			a[i] = rs == null || rs[i] == null ? Double.NaN : rs[i].altura();
+		}
+		return a;
+	}
+
 	/** Os chunks de teste: ao longo de alguns trilhos (linhas, vias de pátio, ramais) e em volta dos cruzamentos com as rodovias. */
 	private static List<int[]> chunksDeTeste(Mundo m, int quantos) {
 		List<Trilho> trilhos = m.ferrovias().trilhosPerto(0, 0, LADO, LADO, 0);
@@ -107,10 +118,12 @@ class FerroviaNoMundoTest {
 		List<int[]> chunks = chunksDeTeste(a, 300);
 		assertTrue(chunks.size() >= 200, "poucos chunks: " + chunks.size());
 		List<Plano> planosA = new ArrayList<>();
+		List<double[]> asfaltosA = new ArrayList<>();
 		int colunas = 0;
 		for (int[] c : chunks) {
 			Plano p = plano(a, c[0], c[1]);
 			planosA.add(p);
+			asfaltosA.add(asfalto(a, c[0], c[1]));
 			colunas += p.colunas().size();
 		}
 		Mundo b = mundo();
@@ -121,6 +134,8 @@ class FerroviaNoMundoTest {
 		Collections.shuffle(ordem, new Random(7));
 		for (int i : ordem) {
 			int[] c = chunks.get(i);
+			// a rodovia antes do trilho, em ordem embaralhada: as cotas das passagens de nível já estão nela (crítica 3.2)
+			assertArrayEquals(asfaltosA.get(i), asfalto(b, c[0], c[1]), "o asfalto do chunk " + c[0] + ", " + c[1]);
 			Plano p = plano(b, c[0], c[1]);
 			Plano q = planosA.get(i);
 			assertEquals(q.colunas(), p.colunas(), "as colunas do chunk " + c[0] + ", " + c[1]);
@@ -168,6 +183,45 @@ class FerroviaNoMundoTest {
 			total += colunas;
 		}
 		assertTrue(total > 1000, "o pátio não saiu no plano: " + total);
+	}
+
+	/**
+	 * O custo da cota do trilho (o ajuste do dono de 07/10/2026): num mundo novo, a primeira pergunta à altura de uma rodovia
+	 * com passagem de nível mede o chão do greide base dela e, para as cotas, o perfil dos trilhos que a cruzam (o chão deles e
+	 * o greide base das rodovias que eles cruzam). Antes da cota, só o primeiro.
+	 */
+	@Test
+	void aPrimeiraPerguntaAUmaRodoviaComPassagem() {
+		Mundo m = mundo();
+		Trecho comPassagem = null;
+		int rodovias = 0;
+		long somaBase = 0;
+		long somaCotas = 0;
+		java.util.Set<Long> vistas = new java.util.HashSet<>();
+		for (Trilho t : m.ferrovias().trilhosPerto(0, 0, LADO, LADO, 0)) {
+			if (t.papel() == Papel.PATIO) {
+				continue;
+			}
+			for (PerfilDoTrilho.Passagem pa : m.noChao().obras(t).perfil().passagens()) {
+				if (pa.tipo() != PerfilDoTrilho.Tipo.NIVEL || pa.cruzamento().trilho() || !vistas.add(pa.cruzamento().outro().semente()) || rodovias >= 6) {
+					continue;
+				}
+				comPassagem = pa.cruzamento().outro();
+				Mundo novo = mundo();
+				long a0 = novo.medidas().get();
+				novo.greide().alturaBase(comPassagem, 0);
+				long base = novo.medidas().get() - a0;
+				long b0 = novo.medidas().get();
+				novo.greide().altura(comPassagem, 0);
+				somaBase += base;
+				somaCotas += novo.medidas().get() - b0;
+				rodovias++;
+			}
+		}
+		assertNotNull(comPassagem, "nenhuma passagem de nível no mundo de teste");
+		System.out.printf(Locale.ROOT, "[medida] a primeira pergunta a uma rodovia com passagem de nível (%d rodovias, num mundo novo cada): o greide "
+				+ "base mede o chão %.0f vezes (~%.1f s no jogo); as cotas, mais %.0f (~%.1f s: o perfil dos trilhos que a cruzam)%n", rodovias,
+				(double) somaBase / rodovias, 0.002 * somaBase / rodovias, (double) somaCotas / rodovias, 0.002 * somaCotas / rodovias);
 	}
 
 	/** As rodovias a até 'folga' dos trilhos dados (pela semente). */
