@@ -41,6 +41,10 @@ import net.minecraft.world.level.block.state.BlockState;
  *   saem com as juntas dos postes da rua (PlantaDoAeroporto.pecas e Estrada.estadoDaPeca; as juntas em toda parte,
  *   07/10/2026): a luminária presa no braço, o toco com as lascas, o caído no chão.
  * As ruas de dentro e o acesso são trechos (a Estrada os constrói, vendo o chão já em H); os prédios, da Construcao.
+ * O ACIDENTE de avião (M4A2e1, 08/10/2026; PlantaDoAeroporto.marca): no aplainar, o corredor dele fora da cerca (H no núcleo, a
+ * volta ao chão de antes na borda, até 60 da cerca: o alvo e o noChao da planta), o SULCO na terra (o fundo de terra revirada, a
+ * terra jogada dos lados) e o CHÃO QUEIMADO do fogo dele (o chao_queimado na terra, o concreto_queimado no pavimento: a fuligem
+ * da superfície); no mobiliar, a luz de aproximação caída no caminho. O fogo das cenas do mod Carros é do mod Carros.
  */
 public final class ChaoDoAeroporto {
 	private ChaoDoAeroporto() {
@@ -66,7 +70,9 @@ public final class ChaoDoAeroporto {
 					int chao = Estrada.chao(level, pos, x, z);
 					int alvo = p.alvo(x, z, chao);
 					boolean dentro = p.dentro(x, z);
-					if (!dentro && alvo == chao) {
+					// fora da cerca, a marca do acidente no corredor (o sulco, o chão queimado)
+					PlantaDoAeroporto.Marca marca = dentro ? null : p.marca(x, z);
+					if (!dentro && alvo == chao && marca == null) {
 						continue;
 					}
 					Piso piso = Piso.de(level.getBiome(pos.set(x, alvo, z)));
@@ -83,7 +89,11 @@ public final class ChaoDoAeroporto {
 					Estrada.limparAcima(level, pos, x, alvo + 1, z);
 					fez = true;
 					if (!dentro) {
-						level.setBlock(pos.set(x, alvo, z), topo, 2);
+						boolean queimado = marca != null && marca.fuligem();
+						level.setBlock(pos.set(x, alvo, z), queimado ? BlocosDoAeroporto.CHAO_QUEIMADO.defaultBlockState() : topo, 2);
+						if (marca != null && marca.sulco() != 0) {
+							sulco(level, pos, piso, x, alvo, z, marca.sulco(), queimado);
+						}
 						continue;
 					}
 					superficie(level, pos, p, d, piso, x, h, z);
@@ -101,6 +111,12 @@ public final class ChaoDoAeroporto {
 			level.setBlock(pos.set(x, h - 1, z), Blocks.GRAVEL.defaultBlockState(), 2);
 		}
 		level.setBlock(pos.set(x, h, z), bloco(s, piso, d, x, z), 2);
+		// o sulco do acidente na terra (M4A2e1): no lugar da duna e do arbusto; a planta não o põe na cratera
+		PlantaDoAeroporto.Marca marca = s.base() == Base.TERRA ? p.marca(x, z) : null;
+		if (marca != null && marca.sulco() != 0) {
+			sulco(level, pos, piso, x, h, z, marca.sulco(), s.fuligem());
+			return;
+		}
 		// a duna que atravessa a pista (a areia que engoliu: mais no deserto) e, onde é grossa, o monte por cima
 		double duna = p.duna(x, z, piso == Piso.ARENOSO);
 		if (duna > 0 && d.ruido(x, z, 2.0, Aeroportos.R_DUNA) < duna) {
@@ -138,8 +154,30 @@ public final class ChaoDoAeroporto {
 		}
 	}
 
-	/** O bloco do topo pela superfície da planta e pelo bioma (o asfalto, o buraco e a terra são os da rodovia do bioma). */
+	/**
+	 * O sulco do acidente (M4A2e1) na coluna com o topo do chão em 'y': o fundo (sulco −1 ou −2: o ar até y e a terra revirada do
+	 * bioma no fundo, queimada se a coluna tem fuligem) ou a terra jogada (+1: o bloco de terra do bioma em cima do chão, se o lugar
+	 * está livre). A PlantaDoAeroporto.chaoDoDestroco conta o mesmo.
+	 */
+	private static void sulco(WorldGenLevel level, BlockPos.MutableBlockPos pos, Piso piso, int x, int y, int z, int sulco, boolean queimado) {
+		if (sulco > 0) {
+			colocarSeLivre(level, pos.set(x, y + 1, z), piso.acostamento.defaultBlockState());
+			return;
+		}
+		for (int k = y + sulco + 1; k <= y; k++) {
+			level.setBlock(pos.set(x, k, z), Blocks.AIR.defaultBlockState(), 2);
+		}
+		level.setBlock(pos.set(x, y + sulco, z), (queimado ? BlocosDoAeroporto.CHAO_QUEIMADO : piso.acostamento).defaultBlockState(), 2);
+	}
+
+	/**
+	 * O bloco do topo pela superfície da planta e pelo bioma (o asfalto, o buraco e a terra são os da rodovia do bioma). A fuligem
+	 * do acidente (M4A2e1): o chao_queimado na terra, o concreto_queimado no pavimento.
+	 */
 	static BlockState bloco(Superficie s, Piso piso, Desgaste d, int x, int z) {
+		if (s.fuligem()) {
+			return (s.base() == Base.TERRA ? BlocosDoAeroporto.CHAO_QUEIMADO : BlocosDoAeroporto.CONCRETO_QUEIMADO).defaultBlockState();
+		}
 		if (s.base() == Base.TERRA) {
 			return piso.acostamento.defaultBlockState();
 		}
@@ -217,6 +255,10 @@ public final class ChaoDoAeroporto {
 				return poste(level, pos, p, o, h, o.altura(), x0, z0);
 			}
 			case APROXIMACAO -> {
+				if (o.estado() == 2) {
+					// a caída no caminho do acidente (M4A2e1; só dentro da cerca, em H): o toco no pé e o cano no chão, como a biruta caída
+					return escreverPoste(level, pos, o, h, 1, x0, z0);
+				}
 				if (!noChunk) {
 					return false;
 				}

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """GERA os JSON dos blocos do aeroporto (o M4A1d, pedido do dono de 06/10/2026): os blockstates, os modelos de bloco e de
 item e as tabelas de loot da placa de concreto (com a junta), das pinturas branca e amarela, da faixa amarela da taxiway,
-do concreto queimado, da luz de pista e da biruta. As texturas saem de lab/gera_texturas.py ("o aeroporto"); quem poe os
+do concreto queimado, do chao queimado (o acidente de aviao, M4A2e1, 08/10/2026), da luz de pista e da biruta. As texturas saem de lab/gera_texturas.py ("o aeroporto"); quem poe os
 blocos no mundo e' o ChaoDoAeroporto e a Construcao (mods/ruinas). A carreta de bagagem e a escada de embarque de 1 bloco
 sairam no ajuste do M4A1 (07/10/2026: "a escada do carrinho parece ridiculamente pequena"): sao veiculos do mod Carros, em
 escala real (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py).
@@ -126,11 +126,12 @@ def placa_e_pinturas():
     estados("faixa_amarela", {"variants": {"axis=x": var("faixa_amarela", 90), "axis=z": var("faixa_amarela")}})
     item("faixa_amarela", {"parent": NS + "block/faixa_amarela"})
     loot("faixa_amarela", [{"type": "minecraft:item", "name": NS + "placa_de_concreto"}])
-    # o concreto queimado
-    modelo("concreto_queimado", {"parent": "minecraft:block/cube_all", "textures": {"all": tex("concreto_queimado")}})
-    estados("concreto_queimado", {"variants": {"": [var("concreto_queimado", y) for y in GIRO.values()]}})
-    item("concreto_queimado", {"parent": NS + "block/concreto_queimado"})
-    proprio("concreto_queimado")
+    # o concreto queimado e, desde o M4A2e1 (08/10/2026), o chao queimado (a terra onde o aviao pegou fogo): giram pela posicao
+    for nome in ("concreto_queimado", "chao_queimado"):
+        modelo(nome, {"parent": "minecraft:block/cube_all", "textures": {"all": tex(nome)}})
+        estados(nome, {"variants": {"": [var(nome, y) for y in GIRO.values()]}})
+        item(nome, {"parent": NS + "block/" + nome})
+        proprio(nome)
 
 
 # ============================================================================================ a luz de pista
@@ -179,6 +180,7 @@ PROPRIEDADES = {   # o que cada classe Java declara
     "pintura_amarela": {},
     "faixa_amarela": {"axis": ["x", "z"]},
     "concreto_queimado": {},
+    "chao_queimado": {},
     "luz_de_pista": {"estado": ["inteira", "quebrada"]},
     "biruta": {"estado": ["inteira", "rasgada", "sem_pano"], "facing": list(GIRO)},
 }

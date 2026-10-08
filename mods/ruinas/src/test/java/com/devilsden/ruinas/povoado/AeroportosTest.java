@@ -343,5 +343,12 @@ class AeroportosTest {
 		for (long[] p : Ferrovias.CANAIS) {
 			assertFalse(canais.containsKey(p[1]), "canal da ferrovia no aeroporto: " + p[1]);
 		}
+		// os aviões, a planta (M4A2e1): os canais 1358 a 1365 na tabela, os ruídos de coluna com o sal 0
+		long[] doAcidente = {Aeroportos.C_ACIDENTE, Aeroportos.C_TOQUE, Aeroportos.C_CAMINHO, Aeroportos.C_FOGO, Aeroportos.C_LUZES_DO_ACIDENTE,
+				Aeroportos.C_AVIACAO_GERAL, Aeroportos.R_SULCO, Aeroportos.R_FULIGEM};
+		for (int i = 0; i < doAcidente.length; i++) {
+			assertEquals(1358 + i, doAcidente[i]);
+			assertEquals(Long.valueOf(i >= 6 ? 0L : Aeroportos.SAL_AEROPORTO), canais.get(doAcidente[i]), "o canal " + doAcidente[i] + " na tabela");
+		}
 	}
 }

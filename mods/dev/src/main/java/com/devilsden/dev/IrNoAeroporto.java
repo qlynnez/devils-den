@@ -58,7 +58,9 @@ import net.minecraft.server.level.ServerPlayer;
  * e carreta. A contagem diz quantos veículos, por tipo e por cena. Desde as juntas em toda parte (07/10/2026): mastro (os
  * mastros de luz do pátio), mastro_inteiro (a coroa: as barras com as luminárias penduradas), mastro_toco (o toco com as
  * lascas), mastro_caido (o caído no chão, com a luminária caída na ponta), biruta_caida, aproximacao_quebrada e cerca_toco
- * (o poste partido da cerca, no trecho só com os tocos).
+ * (o poste partido da cerca, no trecho só com os tocos). Desde o M4A2e1 (08/10/2026): acidente (o meio do caminho do acidente de
+ * avião da planta: o corredor, o sulco, a fuligem, o rombo da cerca, as luzes do caminho) e aviacao_geral (o lugar na frente de
+ * cada hangarzinho). A contagem diz também o acidente de cada aeroporto e os lugares de avião por tipo.
  * VISTA, em volta do lugar, pela pista: ao_longo (de trás, ao longo da pista), contra (de frente), lado (do lado da cidade),
  * outro_lado, diagonal e cima. Procura nos aeroportos a até 4.000 blocos e, se não acha, a até 16.000. Como o ir da
  * ferrovia: o voo e o teleporte do jogador.
@@ -71,7 +73,7 @@ final class IrNoAeroporto {
 	private static final List<String> TIPOS = List.of("pista", "cabeceira", "saida", "taxiway", "patio", "terminal", "torre", "hangar", "carga",
 			"bombeiros", "tanques", "estacionamento", "portao", "acesso", "cerca", "cratera", "biruta", "aproximacao", "luz", "equipamento", "escada",
 			"escada_na_porta", "fila", "trator", "carreta", "mastro", "mastro_inteiro", "mastro_toco", "mastro_caido", "biruta_caida",
-			"aproximacao_quebrada", "cerca_toco");
+			"aproximacao_quebrada", "cerca_toco", "acidente", "aviacao_geral");
 
 	private IrNoAeroporto() {
 	}
@@ -154,6 +156,20 @@ final class IrNoAeroporto {
 						};
 						if (serve) {
 							pontos.add(new double[] {c.x(), c.z(), c.chao() - 1});
+						}
+					}
+				}
+				case "acidente" -> {
+					// o meio do caminho do acidente (M4A2e1): dali se vê o corredor inteiro, do toque ao destroço principal
+					for (PlantaDoAeroporto.Acidente a : p.acidentes()) {
+						double meio = a.comprimento() / 2;
+						pontos.add(new double[] {a.x() + a.dx() * meio, a.z() + a.dz() * meio, h});
+					}
+				}
+				case "aviacao_geral" -> {
+					for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
+						if (l.onde() == PlantaDoAeroporto.Onde.AVIACAO_GERAL) {
+							pontos.add(new double[] {l.x(), l.z(), h});
 						}
 					}
 				}
@@ -255,10 +271,21 @@ final class IrNoAeroporto {
 		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
 		String texto = String.format(Locale.ROOT, "[dd] aeroporto (%s) %d: %s em (%d, %d), H %d, pista %d, números %02d/%02d; o lugar em (%.1f, %.1f, %.1f), %.0f blocos daqui",
 				tipo, indice, s.classe(), s.cx(), s.cz(), l.planta().altura(), s.medidas().lp(), l.planta().numeros()[0], l.planta().numeros()[1], l.x(),
-				l.y(), l.z(), l.distancia());
+				l.y(), l.z(), l.distancia()) + (tipo.equals("acidente") ? descricao(l.planta()) : "");
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
+	}
+
+	/** "; SAIDA_DE_PISTA (jato_medio): o caminho de 180 blocos, o corredor de 24, o fogo de raio 18": o acidente do aeroporto. */
+	private static String descricao(PlantaDoAeroporto p) {
+		StringBuilder texto = new StringBuilder();
+		for (PlantaDoAeroporto.Acidente a : p.acidentes()) {
+			texto.append(String.format(Locale.ROOT, "; %s (%s): o caminho de %.0f blocos, o corredor de %.0f, %s%s", a.tipo(), a.porte(), a.comprimento(),
+					a.meiaLargura(), a.raioDoFogo() > 0 ? String.format(Locale.ROOT, "o fogo de raio %.0f", a.raioDoFogo()) : "sem fogo",
+					a.cratera() >= 0 ? ", a partir da cratera " + a.cratera() : ""));
+		}
+		return texto.toString();
 	}
 
 	private static int contar(CommandContext<CommandSourceStack> ctx) {
@@ -275,6 +302,7 @@ final class IrNoAeroporto {
 		Map<String, Integer> predios = new TreeMap<>();
 		Map<String, Integer> objetos = new TreeMap<>();
 		Map<String, Integer> doPatio = new TreeMap<>();
+		Map<String, Integer> acidentes = new TreeMap<>();
 		int crateras = 0;
 		for (PlantaDoAeroporto p : rodovias.aeroportos().perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Sitio s = p.sitio();
@@ -326,6 +354,24 @@ final class IrNoAeroporto {
 			}
 			a.put("veiculos_do_patio", veiculos);
 			a.put("lugares_de_aviao", p.lugaresDeAviao().size());
+			// os aviões, a planta (M4A2e1): os lugares por tipo e o acidente
+			Map<String, Integer> porOnde = new TreeMap<>();
+			for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
+				porOnde.merge(l.onde().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+			}
+			a.put("lugares_de_aviao_por_tipo", porOnde);
+			for (PlantaDoAeroporto.Acidente ac : p.acidentes()) {
+				Map<String, Object> m2 = new LinkedHashMap<>();
+				m2.put("tipo", ac.tipo().name().toLowerCase(Locale.ROOT));
+				m2.put("porte", ac.porte());
+				m2.put("toque", Map.of("x", Math.round(ac.x()), "z", Math.round(ac.z())));
+				m2.put("comprimento", Math.round(ac.comprimento()));
+				m2.put("meia_largura", ac.meiaLargura());
+				m2.put("raio_do_fogo", Math.round(ac.raioDoFogo() * 10) / 10.0);
+				m2.put("cratera", ac.cratera());
+				a.put("acidente", m2);
+				acidentes.merge(ac.tipo().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+			}
 			// a superfície de cada coluna de dentro da cerca, pela conta
 			Map<String, Integer> superficie = new TreeMap<>();
 			int[] c = s.cerca();
@@ -333,7 +379,7 @@ final class IrNoAeroporto {
 				for (int z = c[1]; z <= c[3]; z++) {
 					Superficie f = p.superficie(x, z);
 					superficie.merge(f.base().name().toLowerCase(Locale.ROOT) + "_" + f.tinta().name().toLowerCase(Locale.ROOT)
-							+ (f.rachado() ? "_rachado" : "") + (f.buraco() ? "_buraco" : ""), 1, Integer::sum);
+							+ (f.rachado() ? "_rachado" : "") + (f.buraco() ? "_buraco" : "") + (f.fuligem() ? "_fuligem" : ""), 1, Integer::sum);
 				}
 			}
 			a.put("superficie", superficie);
@@ -358,6 +404,7 @@ final class IrNoAeroporto {
 		json.put("crateras", crateras);
 		json.put("mobilia", objetos);
 		json.put("veiculos_do_patio", doPatio);
+		json.put("acidentes", acidentes);
 		json.put("lista", lista);
 		json.put("motivos_dos_candidatos", Aeroportos.motivos());
 		json.put("custo_antes", custoAntes);

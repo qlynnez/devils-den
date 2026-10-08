@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/chao_queimado"
+      },
+      {
+        "model": "devilsden_ruinas:block/chao_queimado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/chao_queimado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/chao_queimado",
+        "y": 270
+      }
+    ]
+  }
+}

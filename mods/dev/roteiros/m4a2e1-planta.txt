@@ -1,0 +1,45 @@
+# M4A2e1, a planta do aeroporto para os aviões (proposta do agente, 08/10/2026): o lugar do acidente de avião (o sulco na terra,
+# o risco e a fuligem na pista, o chão queimado, o rombo na cerca, as luzes do caminho, o corredor aplainado além da cerca) e os
+# lugares da aviação geral na frente dos hangarzinhos, ainda sem os aviões (a parte e2). Mundo NOVO (teste_m4q): o acidente só
+# nasce em chunk novo. A contagem vem antes das fotos (o acidente de cada aeroporto e os lugares por tipo, no
+# aeroporto_contagem.json). Cada "ir acidente" diz no chat o tipo, o porte, o caminho, o corredor e o fogo; os índices são do
+# mais perto ao mais longe (cerca de 1 aeroporto em 3 tem acidente).
+mundo teste_m4q 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aeroporto contar 16000 m4a2e1_contagem
+# os acidentes: de cima (o corredor inteiro) e de lado, baixo (o sulco, a terra jogada, o chão queimado)
+comando dd aeroporto ir acidente 0 cima 0 140
+sincronizar 8000
+esperar 600
+foto m4a2e1_acidente_0_cima
+comando dd aeroporto ir acidente 0 diagonal 70 18
+sincronizar 4000
+esperar 400
+foto m4a2e1_acidente_0_diagonal
+comando dd aeroporto ir acidente 1 cima 0 140
+sincronizar 8000
+esperar 600
+foto m4a2e1_acidente_1_cima
+comando dd aeroporto ir acidente 1 diagonal 70 18
+sincronizar 4000
+esperar 400
+foto m4a2e1_acidente_1_diagonal
+comando dd aeroporto ir acidente 2 cima 0 140
+sincronizar 8000
+esperar 600
+foto m4a2e1_acidente_2_cima
+comando dd aeroporto ir acidente 2 lado 60 10
+sincronizar 4000
+esperar 400
+foto m4a2e1_acidente_2_lado
+# a aviação geral: o pátio dos hangarzinhos (o lugar vazio, o avião vem na parte e2)
+comando dd aeroporto ir aviacao_geral 0 lado 40 14
+sincronizar 6000
+esperar 400
+foto m4a2e1_aviacao_geral

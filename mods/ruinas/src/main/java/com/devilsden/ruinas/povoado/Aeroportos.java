@@ -150,6 +150,20 @@ public final class Aeroportos {
 	/** As juntas em toda parte (07/10/2026): a coroa do mastro inteiro (as barras, as luminárias caídas) e as lascas dos tocos. */
 	public static final long C_COROA = 1356;
 	public static final long C_LASCAS = 1357;
+	/**
+	 * Os aviões, a planta (M4A2e1, 08/10/2026; o plano do M4A2, 6.4): o ACIDENTE (se tem, o tipo, a ponta, o porte, a cratera de
+	 * onde começa, o rasgo da cerca), o primeiro TOQUE (o lugar, o lado, o ângulo), o CAMINHO (o comprimento, o sulco), o FOGO (se
+	 * tem, o raio, onde), o estado das LUZES no caminho e o nariz do avião da AVIAÇÃO GERAL; e os ruídos de coluna do sulco (a
+	 * beira, a terra jogada) e da fuligem (a mancha, o risco no pavimento).
+	 */
+	public static final long C_ACIDENTE = 1358;
+	public static final long C_TOQUE = 1359;
+	public static final long C_CAMINHO = 1360;
+	public static final long C_FOGO = 1361;
+	public static final long C_LUZES_DO_ACIDENTE = 1362;
+	public static final long C_AVIACAO_GERAL = 1363;
+	public static final long R_SULCO = 1364;
+	public static final long R_FULIGEM = 1365;
 	/** Os pares (sal, canal) dos sorteios do aeroporto (o sal 0: os ruídos de coluna). Nenhum se repete (AeroportosTest). */
 	public static final long[][] CANAIS = {{SAL_AEROPORTO, C_GIRO}, {SAL_AEROPORTO, C_FOLGA}, {SAL_AEROPORTO, C_ORIENTACAO},
 			{SAL_AEROPORTO, C_COMPRIMENTO}, {SAL_AEROPORTO, C_POSICOES}, {SAL_AEROPORTO, C_TERMINAL}, {SAL_AEROPORTO, C_PORTAO},
@@ -163,7 +177,9 @@ public final class Aeroportos {
 			{SAL_AEROPORTO, C_EXPLOSAO}, {SAL_AEROPORTO, C_HANGAR_DESABADO}, {SAL_AEROPORTO, C_TORRE_PARTIDA},
 			{SAL_AEROPORTO, C_EQUIPAMENTO}, {0, R_RACHADO}, {0, R_TINTA}, {0, R_BURACO}, {0, R_DUNA}, {0, R_MONTE}, {0, R_ARBUSTO}, {0, R_CRATERA}, {0, R_FUNDO},
 			{SAL_AEROPORTO, C_DUNA}, {SAL_AEROPORTO, C_DUNA_COBERTURA}, {SAL_AEROPORTO, C_DUNA_LARGURA}, {SAL_AEROPORTO, C_MASTRO},
-			{SAL_AEROPORTO, C_LUZ}, {SAL_AEROPORTO, C_ESTILO}, {SAL_AEROPORTO, C_COROA}, {SAL_AEROPORTO, C_LASCAS}};
+			{SAL_AEROPORTO, C_LUZ}, {SAL_AEROPORTO, C_ESTILO}, {SAL_AEROPORTO, C_COROA}, {SAL_AEROPORTO, C_LASCAS},
+			{SAL_AEROPORTO, C_ACIDENTE}, {SAL_AEROPORTO, C_TOQUE}, {SAL_AEROPORTO, C_CAMINHO}, {SAL_AEROPORTO, C_FOGO},
+			{SAL_AEROPORTO, C_LUZES_DO_ACIDENTE}, {SAL_AEROPORTO, C_AVIACAO_GERAL}, {0, R_SULCO}, {0, R_FULIGEM}};
 
 	/** Os motivos de cada candidato recusado, somados no jogo todo (o /dd aeroporto contar). */
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "acesso_vulcao", "acesso_vila",
