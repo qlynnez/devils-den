@@ -1,0 +1,171 @@
+# Os ajustes do dono antes do M4A2, as fotos (proposta do agente, 08/10/2026), num mundo NOVO (teste_m4m): a rotatória com a
+# fonte seca e os monumentos, os postes com as juntas (na rua, na rotatória, no aeroporto e na vitrine), a escada de embarque
+# e as carretas em escala real, as paleteiras e os pallets, o trilho contínuo na rampa e na divisa, a passagem de nível com a
+# rodovia indo até o trilho, e o pátio do aeroporto de cima (sem as manchas de argila da foto m4a1d_de_cima).
+mundo teste_m4m 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+# a rotatória da metrópole do começo e os centros de outras cidades
+comando dd ir -2720 -4573 120 0 90
+sincronizar 5000
+comando dd metropole ir rotatoria 0 cima 0 70
+sincronizar 8000
+esperar 600
+foto aj_rotatoria_de_cima
+comando dd metropole ir rotatoria 0 diagonal 45 35
+sincronizar 4000
+esperar 400
+foto aj_rotatoria
+comando dd metropole ir poste_inteiro 0 fora 9 4
+sincronizar 4000
+esperar 300
+foto aj_rotatoria_poste
+comando dd metropole ir poste_caido 0 fora 8 3
+sincronizar 4000
+esperar 300
+foto aj_rotatoria_poste_caido
+comando dd metropole ir fonte 0 fora 22 10
+sincronizar 6000
+esperar 500
+foto aj_fonte
+comando dd metropole ir obelisco 0 fora 24 10
+sincronizar 6000
+esperar 500
+foto aj_obelisco
+comando dd metropole ir coluna 0 fora 24 10
+sincronizar 6000
+esperar 500
+foto aj_coluna
+comando dd metropole ir equestre 0 fora 22 8
+sincronizar 6000
+esperar 500
+foto aj_equestre
+comando dd metropole ir relogio 0 fora 24 10
+sincronizar 6000
+esperar 500
+foto aj_relogio
+comando dd metropole ir escultura 0 fora 22 8
+sincronizar 6000
+esperar 500
+foto aj_escultura
+# os postes da rua (as juntas)
+comando dd ir -2720 -4573 120 0 90
+sincronizar 5000
+comando dd ir_rua poste_inteiro 0 frente 8 4
+sincronizar 4000
+esperar 300
+foto aj_poste_rua
+comando dd ir_rua semaforo_braco 0 frente 8 3
+sincronizar 4000
+esperar 300
+foto aj_semaforo
+comando dd ir_rua semaforo_partida 0 frente 7 3
+sincronizar 4000
+esperar 300
+foto aj_semaforo_partido
+comando dd ir_rua poste_caido 0 frente 7 3
+sincronizar 4000
+esperar 300
+foto aj_poste_caido
+# o trilho contínuo e a passagem de nível
+comando dd ferrovia ir divisa 0 lado 6 2
+sincronizar 6000
+esperar 400
+foto aj_divisa
+comando dd ferrovia ir divisa 0 ao_longo 10 2
+sincronizar 3000
+esperar 300
+foto aj_divisa_ao_longo
+comando dd ferrovia ir rampa 0 ao_longo 14 3
+sincronizar 4000
+esperar 300
+foto aj_rampa
+comando dd ferrovia ir nivel 0 diagonal 18 7
+sincronizar 6000
+esperar 400
+foto aj_passagem
+comando dd ferrovia ir nivel 0 lado 24 4
+sincronizar 3000
+esperar 300
+foto aj_passagem_lado
+# as paleteiras e os pallets no terminal grande
+comando dd ir -2385 -8151 160 0 90
+sincronizar 5000
+comando dd ferrovia ir paleteira 0 diagonal 5 2
+sincronizar 6000
+esperar 500
+foto aj_paleteira
+comando dd ferrovia ir pallet 0 diagonal 6 3
+sincronizar 3000
+esperar 300
+foto aj_pallet
+comando dd ferrovia ir pallet 4 diagonal 8 4
+sincronizar 3000
+esperar 300
+foto aj_pallet_b
+comando dd ferrovia ir galpao 0 diagonal 26 10
+sincronizar 4000
+esperar 300
+foto aj_armazem
+# o aeroporto: a escada, a fila de bagagem, os mastros e o pátio de cima
+comando dd ir 7542 3417 160 0 90
+sincronizar 6000
+comando dd aeroporto ir escada 0 diagonal 12 3
+sincronizar 6000
+esperar 500
+foto aj_escada
+comando dd aeroporto ir escada 0 lado 20 4
+sincronizar 3000
+esperar 300
+foto aj_escada_lado
+comando dd aeroporto ir fila 0 diagonal 14 5
+sincronizar 3000
+esperar 300
+foto aj_fila
+comando dd aeroporto ir mastro_inteiro 0 diagonal 12 6
+sincronizar 4000
+esperar 300
+foto aj_mastro
+comando dd aeroporto ir mastro_caido 0 diagonal 10 4
+sincronizar 4000
+esperar 300
+foto aj_mastro_caido
+comando dd aeroporto ir pista 0 cima 0 105
+sincronizar 6000
+esperar 500
+foto aj_aeroporto_de_cima
+# a vitrine das juntas do poste, no pátio do aeroporto (plano)
+comando dd aeroporto ir patio 0 cima 0 2
+sincronizar 3000
+comando dd postes 0
+sincronizar 2000
+esperar 400
+foto aj_vitrine_poste
+comando dd aeroporto ir patio 0 cima 0 2
+sincronizar 2000
+comando dd postes 5
+sincronizar 2000
+esperar 300
+foto aj_vitrine_semaforo
+comando dd aeroporto ir patio 0 cima 0 2
+sincronizar 2000
+comando dd postes 8
+sincronizar 2000
+esperar 300
+foto aj_vitrine_semaforo_caido
+comando dd aeroporto ir patio 0 cima 0 2
+sincronizar 2000
+comando dd postes 17
+sincronizar 2000
+esperar 300
+foto aj_vitrine_mastro
+comando dd aeroporto ir patio 0 cima 0 2
+sincronizar 2000
+comando dd postes 23
+sincronizar 2000
+esperar 300
+foto aj_vitrine_totem
+sair

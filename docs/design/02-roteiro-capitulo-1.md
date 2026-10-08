@@ -534,6 +534,22 @@ cada um com fotos:
     chão de dentro da cerca num nível só, a pista com o piano e os números, a taxiway, o pátio, o terminal, a torre,
     os hangares, os tanques, o acesso até a primeira rua, a cerca, as crateras e o estrago. Os dois aeroportos
     perto do mundo das fotos não têm as luzes de aproximação (25% não têm).
+- **Os ajustes do dono antes do M4A2 (07/10/2026; o pedido em [[01-capitulo-1-ambientacao]], "O M4A1 visto pelo dono, e os
+  ajustes antes do M4A2"; [[ajustes-antes-do-m4a2]]).** O dono deu o M4A1 por finalizado e pediu seis ajustes.
+  **Situação (08/10/2026): feitos e vistos no jogo, esperando o dono** (as fotos em `fotos/ajustes-m4a2/`, mundos teste_m4l
+  e teste_m4m):
+  - a escada de embarque, o trator e as carretas de bagagem em escala real, como veículos ([[../arquitetura/12-os-aeroportos]]);
+  - o trilho contínuo nos desníveis (o trilho, o dormente e o lastro inclinam dentro do bloco e emendam no próximo; o greide
+    sem lombada curta, a rodovia indo até a cota do trilho na passagem de nível; a luz das faces da via; o lastro contínuo nos
+    trechos arrancados) ([[../arquitetura/10-a-ferrovia]]);
+  - os postes e os semáforos ligados (o cotovelo, a ponta com a luminária ou a cabeça pendurada, o toco com as lascas, o caído
+    encostado no toco), também na rotatória, no aeroporto, no totem do metrô e no mastro da passagem
+    ([[../arquitetura/08-cidades-e-estradas]]);
+  - a rotatória no centro da metrópole, com a fonte seca ou um monumento (obelisco, coluna, estátua equestre, torre do relógio,
+    escultura de aço), variando de cidade para cidade ([[../arquitetura/08-cidades-e-estradas]]);
+  - a argila fora do Leito Seco ([[../arquitetura/06-o-chao-do-mundo]]);
+  - as paleteiras (veículo) e os pallets nos terminais de carga e, menos, nos mercados ([[../arquitetura/10-a-ferrovia]],
+    [[../arquitetura/09-os-carros]]).
 - **M4A2 — Os aviões** (pedido do dono): nos aeroportos; e a revisão da taxa de 20%.
 - **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
