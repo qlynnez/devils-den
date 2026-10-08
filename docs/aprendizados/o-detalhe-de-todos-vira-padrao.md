@@ -31,6 +31,8 @@ responde: "todas as torres com…" · "todo prédio destruído perde o alto" · 
   o mesmo estrago na mesma altura).
 - Nos próximos marcos: os carros abandonados (M4), as crateras (M5), a flora (M7). Nem todos os
   carros com a porta aberta, nem todas as crateras do mesmo tamanho.
+- O desgaste espalhado por igual na superfície é o mesmo erro em pequeno (a ferrugem em manchas vira
+  camuflagem): [[a-mancha-grande-vira-pele-de-onca]].
 
 ## Os limites
 - A chance alta demais volta a ser padrão ("quase todos"); a baixa demais some ("nunca vi"). O dono

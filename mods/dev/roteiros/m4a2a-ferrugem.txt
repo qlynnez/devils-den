@@ -1,0 +1,91 @@
+# M4A2a, o desgaste refeito (proposta do agente, 08/10/2026; o dono viu as fotos da fatia e escolheu "Mais fina e menos"): a vitrine
+# do jato_medio (/dd aviao vitrine) num mundo NOVO (teste_m4q), com a ferrugem pouca (cena 0), média (1) e muita (2), o partido e o
+# destroçado no destroço (5 e 6) e o queimado (7). As fotos: os três graus do parado de perto (10 m) e a 40 m, a média e a muita lado
+# a lado (o "par") a 60 e a 120 m, de cima (o óxido da asa), o destroço e o queimado, e o fim da tarde. O que olhar: a 40 m, a pouca
+# não pode parecer nova, nem a muita camuflagem; as linhas das emendas de longe; o queimado sem laranja.
+mundo teste_m4q 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 20
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine jato_medio
+sincronizar 30000
+esperar 400
+# os três graus do parado de perto, de lado
+comando dd aviao ir 0 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_pouca_10
+comando dd aviao ir 1 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_media_10
+comando dd aviao ir 2 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_muita_10
+# os três de 3/4 da frente, a 40 m
+comando dd aviao ir 0 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_pouca_40
+comando dd aviao ir 1 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_media_40
+comando dd aviao ir 2 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_muita_40
+# a média (cena 1) e a muita (cena 2) lado a lado
+comando dd aviao ir 1 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2a_ferr_par_60
+comando dd aviao ir 1 par 120 25
+sincronizar 4000
+esperar 400
+foto m4a2a_ferr_par_120
+# de cima: o óxido das asas e as emendas da coroa
+comando dd aviao ir 2 cima 0 45
+sincronizar 4000
+esperar 400
+foto m4a2a_ferr_muita_cima
+# o destroço (o partido e o destroçado) e o queimado
+comando dd aviao ir 5 diagonal 45 14
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_partido
+comando dd aviao ir 6 diagonal 45 18
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_destrocado
+comando dd aviao ir 6 lado 14 5
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_destrocado_14
+comando dd aviao ir 7 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_queimado_40
+comando dd aviao ir 7 porta 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_queimado_10
+# o fim da tarde
+comando time set 11500
+esperar 100
+comando dd aviao ir 1 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2a_ferr_tarde_par_60
+comando dd aviao ir 7 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_ferr_tarde_queimado
+sair

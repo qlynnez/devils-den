@@ -639,12 +639,14 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
-  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "42 modelos
+  cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "41 modelos
   de carro lidos" (os 15 carros, os 11 do M4A1b, o vagão do metrô do M4A1c, os 4 veículos de serviço do ajuste do M4A1 e, desde
-  08/10/2026, as 11 seções do jato_medio do M4A2a). Desde o M4A2a, a face com `"texture": null` não se monta (os aviões) e os grupos
-  dos carros que faltam (as portas, as rodas) são tolerados.
+  08/10/2026, as 10 seções do jato_medio do M4A2a; eram 11 com o tonel em degraus, que saiu quando o dono escolheu o casco de
+  placas). Desde o M4A2a, a face com `"texture": null` não se monta (os aviões) e os grupos dos carros que faltam (as portas, as
+  rodas) são tolerados.
 - Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
-  com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
+  com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele (nos aviões, desde 08/10/2026, a
+  ferrugem 4, o destroço, e a 5, o queimado, são uma camada em tons de cinza tingida: [[13-os-avioes]], "O desgaste").
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada
   acessório aparece pelo bit dele (as peças dos trens e das máquinas, pelo Mecanismo). A porta aberta gira na dobradiça para fora; o porta-malas sobe,
   levanta ou desce (em X), e o da ambulância e o do baú abrem de lado (em Y). Deitado, a porta de baixo
@@ -659,7 +661,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com a guarda do quadro e as variantes da pintura 2: [[13-os-avioes]], "O desenho".
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 42 `.bbmodel` (desde 08/10/2026, com as 11 seções de avião: [[13-os-avioes]]) e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 41 `.bbmodel` (desde 08/10/2026, com as 10 seções de avião: [[13-os-avioes]]) e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -681,7 +683,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   rodas, a porta aberta, os acessórios e os amassados pedidos (--amassado frente=2).
 - As texturas, por tipo (256 ou 512 de largura, a altura que couber): `<tipo>_pintura.png`,
   `<tipo>_pintura2.png` (os de duas cores), `<tipo>_detalhes_<inteiro|trincado|sem>.png` e
-  `<tipo>_ferrugem_<1|2|3>.png`. Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
+  `<tipo>_ferrugem_<1|2|3>.png` (os aviões também têm o `<tipo>_ferrugem_4.png`, o destroço, em meia resolução). Os 15 carros somam 81,6 MB na placa de vídeo (medido em 07/10/2026; antes dos
   amassados e dos tipos novos, 7 MB); os 11 do M4A1b, 28,9 MB, e o vagão do metrô, 5,2 MB (a seção dos trens: o tipo sem vidro só tem o
   `_detalhes_inteiro.png`, e a altura da textura deles não é potência de 2).
 - **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a
@@ -828,7 +830,8 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 - **Um carro da avenida ficou na praça do centro da metrópole:** a ponta da rua que chega no centro
   ganhou a margem da praça.
 - **A ferrugem em manchas iguais pela lataria toda parecia pele de onça:** passou a começar embaixo e
-  nas bordas, com escorridos.
+  nas bordas, com escorridos ([[../aprendizados/a-mancha-grande-vira-pele-de-onca]]; o mesmo erro voltou nos
+  aviões em 08/10/2026: [[13-os-avioes]], "O desgaste").
 - **O vidro trincado parecia camuflagem:** ficaram 1 ou 2 impactos por vidro.
 - **A lateral cobria a roda inteira:** entraram os arcos das rodas.
 - **Na subida, o carro parecia "invertido, levitando"** (o dono, 06/10/2026): a inclinação estava com o

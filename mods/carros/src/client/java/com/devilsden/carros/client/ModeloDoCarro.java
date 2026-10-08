@@ -45,7 +45,9 @@ import net.minecraft.resources.ResourceLocation;
  * FacesDoModelo, com o X e o Y trocados: o "east" do gerador é a WEST do jogo, o "up" é a DOWN); os grupos dos carros que o avião não
  * tem (as portas, o porta-malas, as rodas, os aros) podem faltar (null: o CarroRenderer confere); as rodas e os aros de cada trem
  * ("rodas_*", "aros_*"), o vidro inteiro e o trincado (os grupos "vidro_inteiro" e "vidro_trincado": o jogo mostra o da ficha), os
- * grupos "perto_*" (o interior: somem de longe) e a pintura 2 em VARIANTES (<tipo>_pintura2_<k>.png).
+ * grupos "perto_*" (o interior: somem de longe) e a pintura 2 em VARIANTES (<tipo>_pintura2_<k>.png). Desde 08/10/2026 (o desgaste
+ * refeito), a camada do destroço e do queimado (<tipo>_ferrugem_4.png, em meia resolução: o LayerDefinition guarda o tamanho da textura
+ * do .bbmodel, e o u e o v vão de 0 a 1, então o PNG menor cai no mesmo lugar, um texel para 2 x 2).
  */
 public final class ModeloDoCarro {
 	public final ModelPart raiz;
@@ -78,6 +80,11 @@ public final class ModeloDoCarro {
 	public final ModelPart lanca;
 	public final ModelPart spreader;
 	public final ResourceLocation[] ferrugem = new ResourceLocation[3];
+	/**
+	 * A camada do destroço e do queimado dos aviões (⛑ 08/10/2026, o desgaste refeito: o &lt;tipo&gt;_ferrugem_4.png, em tons de cinza e
+	 * em meia resolução, que o CarroRenderer tinge pela PinturasDeAviao.tinta), ou null (os outros veículos).
+	 */
+	public final ResourceLocation destroco;
 	/** As variantes da pintura 2 (o avião: [k - 1] é a <tipo>_pintura2_<k>.png), ou null. */
 	public final ResourceLocation[] pintura2Variantes;
 	/** Todas as rodas e todos os aros (os grupos "rodas", "rodas_*", "aros", "aros_*"). */
@@ -93,7 +100,8 @@ public final class ModeloDoCarro {
 	@SuppressWarnings("unchecked")
 	private final List<ModelPart>[][] variantes = new List[Amassado.Zona.values().length][8];
 
-	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2, boolean detalheUnico, int variantes) {
+	private ModeloDoCarro(ModelPart raiz, TipoDeCarro tipo, List<List<String>> caminhos, boolean temPintura2, boolean detalheUnico, int variantes,
+			boolean temDestroco) {
 		this.raiz = raiz;
 		for (List<String> caminho : caminhos) {
 			ModelPart p = raiz;
@@ -153,6 +161,7 @@ public final class ModeloDoCarro {
 			this.detalhes[i] = DevilsDenCarros.id("textures/carro/" + n + "_detalhes_" + vidros[detalheUnico ? 0 : i] + ".png");
 			this.ferrugem[i] = DevilsDenCarros.id("textures/carro/" + n + "_ferrugem_" + (i + 1) + ".png");
 		}
+		this.destroco = temDestroco ? DevilsDenCarros.id("textures/carro/" + n + "_ferrugem_4.png") : null;
 		this.truques[0] = this.partes.get("truque_0");
 		this.truques[1] = this.partes.get("truque_1");
 		this.garfo = this.partes.get("garfo_de_carga");
@@ -202,6 +211,11 @@ public final class ModeloDoCarro {
 
 	/** O mesmo, com as variantes da pintura 2 (o avião: quantos <tipo>_pintura2_<k>.png o tipo tem). */
 	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2, boolean detalheUnico, int variantes) {
+		return ler(json, tipo, temPintura2, detalheUnico, variantes, false);
+	}
+
+	/** O mesmo, com a camada do destroço (o avião: o <tipo>_ferrugem_4.png existe). */
+	static ModeloDoCarro ler(JsonObject json, TipoDeCarro tipo, boolean temPintura2, boolean detalheUnico, int variantes, boolean temDestroco) {
 		JsonObject resolucao = json.getAsJsonObject("resolution");
 		int largura = resolucao.get("width").getAsInt();
 		int altura = resolucao.get("height").getAsInt();
@@ -217,7 +231,8 @@ public final class ModeloDoCarro {
 				grupo(malha.getRoot(), g.getAsJsonObject(), new float[3], elementos, List.of(), caminhos);
 			}
 		}
-		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2, detalheUnico, variantes);
+		return new ModeloDoCarro(LayerDefinition.create(malha, largura, altura).bakeRoot(), tipo, caminhos, temPintura2, detalheUnico, variantes,
+				temDestroco);
 	}
 
 	private static void grupo(PartDefinition pai, JsonObject g, float[] origemDoPai, Map<String, JsonObject> elementos, List<String> caminhoDoPai,

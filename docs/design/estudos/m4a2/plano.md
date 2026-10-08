@@ -195,6 +195,12 @@ A asa fica sempre cinza-alumínio, com o bordo de ataque em metal. As pinturas c
 
 ### 4.1 A ferrugem e o desgaste da ficha
 
+> ⛑ 08/10/2026, depois das fotos do M4A2a (o dono: "Mais fina e menos"): a ferrugem do avião parado (D0 e D1) é ponto, linha e
+> escorrido, não mancha; a pesada é uma camada própria, a do destroço (D2 e D3: a ferrugem 4), e o fogo usa o queimado (a ferrugem 5:
+> a mesma camada tingida com a fuligem, por cima da cor desbotada pelo calor, `PinturasDeAviao.queimada`), não a cor de fuligem com
+> a ferrugem 3. Quem escolhe: o D0 e o D1 20/40/40, o D2 muita 30% e destroço 70%, o D3 o destroço. A regra, para todas as famílias:
+> `docs/arquitetura/13-os-avioes.md`, "O desgaste". O texto abaixo é o do plano.
+
 **A ferrugem**, "da mesma forma que temos nos veículos": as 3 camadas e o mesmo gerador (a `propensao` e os escorridos). O laranja fica no aço (o trem, as rodas, os pilones, as dobradiças) e na área pintada. Há também o metal à mostra onde a tinta saiu (os bordos de ataque, em volta das janelas, a barriga) e a fuligem atrás dos motores.
 
 | estado | pouca / média / muita |
