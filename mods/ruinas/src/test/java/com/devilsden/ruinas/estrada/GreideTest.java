@@ -122,4 +122,43 @@ class GreideTest {
 		System.out.printf(java.util.Locale.ROOT, "[medida] a cota de teste: a rampa até %.0f blocos da cota, a maior subida %.3f por bloco%n", alcance,
 				maior);
 	}
+
+	/**
+	 * O TRECHO FIXO (a revisão de 08/10/2026: debaixo do viaduto do trilho, em cima do trilho que passa por baixo): o fixo que
+	 * vem antes recusa a cota cuja rampa encosta nele (a rodovia fica no base, e o vão medido nela continua); o fixo que vem
+	 * depois só segura o que já está lá (a cota de mais prioridade fica); e o fixo longe não muda nada.
+	 */
+	@Test
+	void oFixoSeguraARodovia() {
+		Greide.Chao encosta = (x, z) -> 64 + x / 40 + (int) (3 * Math.sin(x / 23.0));
+		Trecho t = POVOADOS.trecho(A, B);
+		double s0 = 1000;
+		double s1 = 1012;
+		Greide base = new Greide(encosta);
+		double v = Math.floor(base.alturaBase(t, (s0 + s1) / 2)) - 2 + Greide.NO_BLOCO;
+		Greide.Cota cota = new Greide.Cota(s0, s1, v);
+		Greide.Cota perto = Greide.Cota.fixo(s1 + 4, s1 + 12);
+		Greide.Cota longe = Greide.Cota.fixo(s1 + 200, s1 + 210);
+		Greide so = new Greide(encosta);
+		so.ligarCotas(r -> List.of(cota));
+		Greide fixoAntes = new Greide(encosta);
+		fixoAntes.ligarCotas(r -> List.of(perto, cota));
+		Greide fixoDepois = new Greide(encosta);
+		fixoDepois.ligarCotas(r -> List.of(cota, perto));
+		Greide fixoLonge = new Greide(encosta);
+		fixoLonge.ligarCotas(r -> List.of(longe, cota));
+		boolean mexeu = false;
+		for (double s = 0; s <= t.comprimento(); s += 0.5) {
+			assertEquals(base.alturaBase(t, s), fixoAntes.altura(t, s), 1e-12, "a cota entrou com a rampa no fixo, em " + s);
+			assertEquals(so.altura(t, s), fixoDepois.altura(t, s), 1e-12, "o fixo de depois mexeu na cota, em " + s);
+			assertEquals(so.altura(t, s), fixoLonge.altura(t, s), 1e-12, "o fixo longe mexeu na cota, em " + s);
+			mexeu |= Math.abs(so.altura(t, s) - base.alturaBase(t, s)) > 1e-9 && s > s1 + 4;
+		}
+		assertTrue(mexeu, "a rampa da cota de teste não chega no fixo: o teste não separa");
+		// a montagem diz o mesmo antes (o que o trilho pergunta ao escolher a cota)
+		Greide.Montagem m = base.montagem(t);
+		assertTrue(m.cabe(cota));
+		m.por(perto);
+		assertTrue(!m.cabe(cota), "a montagem aceitou a cota encostada no fixo");
+	}
 }

@@ -48,8 +48,22 @@ class ViaContinuaTest {
 	 * nível de antes (o trilho preso no asfalto da rodovia: só para a medida).
 	 */
 	private static Mundo suave(long sal, boolean trilhoManda) {
+		return malha(sal, PerfilDoTrilhoTest::suave, trilhoManda);
+	}
+
+	/**
+	 * O chão ÁSPERO (a revisão de 08/10/2026): o suave mais um ondulado de ±7 e ±5 em 47 a 71 blocos (o da revisão, onde a
+	 * via contínua ainda deixava uma lombada de 1 px perto de uma passagem de nível).
+	 */
+	static int aspero(int x, int z) {
+		return 64 + (int) Math.round(12 * Math.sin(x / 530.0) + 8 * Math.sin(z / 410.0 + 2) + 4 * Math.sin((x - z) / 170.0) + 2 * Math.sin(x / 41.0)
+				+ 7 * Math.sin(x / 63.0) * Math.cos(z / 71.0) + 5 * Math.sin((x + z) / 47.0));
+	}
+
+	/** A malha de 49 × 49 km do sal dado, sem vulcões, no chão dado. */
+	private static Mundo malha(long sal, Greide.Chao chao, boolean trilhoManda) {
 		Povoados p = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> false);
-		Greide g = new Greide(PerfilDoTrilhoTest::suave);
+		Greide g = new Greide(chao);
 		Ferrovias f = new Ferrovias(p, (x, z) -> g.chaoEm(x, z), Ferrovias.SEM_VULCOES);
 		PerfilDoTrilho perfil = new PerfilDoTrilho(g, p, f);
 		perfil.trilhoManda = trilhoManda;
@@ -258,7 +272,8 @@ class ViaContinuaTest {
 	 * topo do lastro de borda a borda, em px inteiros) mais curta que PerfilDoTrilho.LOMBADA_MINIMA, nem solta nem presa entre
 	 * passagens (07/10/2026: a cota do trilho manda na passagem de nível, e a rodovia vai até ele); a subida máxima continua
 	 * valendo. Medido contra a passagem de antes (o mesmo mundo, com o greide linear e o trilho preso no asfalto da rodovia: as
-	 * 105 lombadas curtas, todas presas entre passagens, que a via contínua deixou). Na malha do FerroviaNoMundoTest e nos 5
+	 * 105 lombadas curtas, todas presas entre passagens, que a via contínua deixou; 107 com o corredor da revisão de 08/10/2026,
+	 * que vale para as duas). Na malha do FerroviaNoMundoTest e nos 5
 	 * mundos do PerfilDoTrilhoTest (49 × 49 km, o chão suave); a conta de antes da via contínua usava os 3 primeiros.
 	 */
 	@Test
@@ -292,6 +307,29 @@ class ViaContinuaTest {
 
 	/** A malha do FerroviaNoMundoTest e os 5 mundos do PerfilDoTrilhoTest (os sais 11 a 55). */
 	private static final int MUNDOS = 6;
+
+	/**
+	 * No chão ÁSPERO também (a revisão de 08/10/2026): 8 mundos de 49 × 49 km (os sais 1011 a 1088), nenhuma lombada curta. Ali
+	 * a via contínua com a cota deixava 1, de 1 px em 53 blocos, logo depois do trecho plano de uma passagem de nível: o
+	 * natural subia, e a borda de baixo do corredor do greide linear (o greide de cima menos FOLGA_DO_GREIDE) passava 0,08 bloco
+	 * acima do trecho plano, e o fio subia até ela e voltava. Desde a revisão, perto de um trecho plano o corredor contém a
+	 * altura dele (PerfilDoTrilho.linearizar).
+	 */
+	@Test
+	void noChaoAsperoTambem() {
+		int[] curtas = new int[4];
+		double[] menor = new double[1];
+		for (int k = 1; k <= 8; k++) {
+			int[] a = medirLombadas(malha(11 * k + 1000, ViaContinuaTest::aspero, true), menor, true);
+			for (int i = 0; i < 4; i++) {
+				curtas[i] += a[i];
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as lombadas no chão áspero (8 mundos, %d trilhos): %d curtas (< %.0f blocos), %d viradas%n", curtas[2],
+				curtas[0], PerfilDoTrilho.LOMBADA_MINIMA, curtas[3]);
+		assertTrue(curtas[2] > 80, "só " + curtas[2] + " trilhos");
+		assertEquals(0, curtas[0], "lombada curta no chão áspero");
+	}
 
 	/** {curtas, presas, trilhos, viradas}; menor[0]: a lombada solta mais curta (blocos). */
 	private static int[] medirLombadas(Mundo m, double[] menor, boolean conferirSubida) {
@@ -349,12 +387,14 @@ class ViaContinuaTest {
 	 * no greide da cota (o topo do asfalto na cota, sem laje) no dela, e em volta (a rampa e mais 16) nenhum degrau de mais de
 	 * meio bloco no topo do asfalto nem subida de mais de 1 em 3; a rampa do ObrasDoTrilho (a de antes, até a pista) não sobra;
 	 * e no POR_CIMA e no POR_BAIXO o vão continua contra a rodovia final (a rampa de outra passagem perto não o aperta). Na
-	 * malha do FerroviaNoMundoTest e nos 5 mundos do PerfilDoTrilhoTest.
+	 * malha do FerroviaNoMundoTest e nos 5 mundos do PerfilDoTrilhoTest. ⚠ Nesses mundos não há POR_CIMA nem POR_BAIXO (a
+	 * medida diz quantos vãos conferiu): o vão perto da cota de outro trilho tem o cenário montado no
+	 * PerfilDoTrilhoTest.doisTrilhosNaMesmaRodoviaPerto (a revisão de 08/10/2026).
 	 */
 	@Test
 	void aRodoviaVaiAteOTrilhoNaPassagem() {
 		int[] tipos = new int[Tipo.values().length];
-		int niveis = 0, naoPlanos = 0, naoAlcancadas = 0, degraus = 0, apertadas = 0, rampas = 0;
+		int niveis = 0, naoPlanos = 0, naoAlcancadas = 0, degraus = 0, apertadas = 0, vaos = 0, rampas = 0;
 		double maiorSubida = 0, maiorAjuste = 0, maiorRampa = 0, somaAjuste = 0;
 		List<String> exemplos = new ArrayList<>();
 		for (int k = 0; k < MUNDOS; k++) {
@@ -409,11 +449,11 @@ class ViaContinuaTest {
 						maiorAjuste = Math.max(maiorAjuste, ajuste);
 						somaAjuste += ajuste;
 					} else if (pa.tipo() == Tipo.POR_CIMA || pa.tipo() == Tipo.POR_BAIXO) {
-						double sen = Math.sin(Math.toRadians(c.teta()));
-						double largura = Ferrovias.MEIA_LARGURA / sen + (borda + 1) * Math.abs(Math.cos(Math.toRadians(c.teta())) / sen);
+						vaos++;
+						double largura = PerfilDoTrilho.larguraNaRodovia(c.teta(), borda);
 						double maximo = Double.NEGATIVE_INFINITY;
 						double minimo = Double.POSITIVE_INFINITY;
-						for (double u = -largura; u <= largura + 1e-9; u += 1) {
+						for (double u = -largura; u <= largura + 1e-9; u += 0.25) {
 							double a = g.altura(r, Math.max(0, Math.min(r.comprimento(), c.sOutro() + u)));
 							maximo = Math.max(maximo, PerfilDoTrilho.degrau(a));
 							minimo = Math.min(minimo, a);
@@ -441,9 +481,10 @@ class ViaContinuaTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a rodovia vai até o trilho: %d passagens (NIVEL %d, POR_CIMA %d, POR_BAIXO %d, CORTADA %d); de %d de "
 				+ "NÍVEL, %d sem a rodovia na cota, %d com o trilho fora do plano, %d com a rampa de antes (a maior %.1e blocos); em volta, %d degraus "
-				+ "no asfalto, a maior subida %.3f por bloco (o limite, %.3f), o ajuste da rodovia em média %.2f e no máximo %.2f blocos; %d vãos "
-				+ "apertados por cima ou por baixo%n", Arrays.stream(tipos).sum(), tipos[0], tipos[1], tipos[2], tipos[3], niveis, naoAlcancadas, naoPlanos,
-				rampas, maiorRampa, degraus, maiorSubida, Greide.INCLINACAO_MAXIMA, niveis == 0 ? 0 : somaAjuste / niveis, maiorAjuste, apertadas);
+				+ "no asfalto, a maior subida %.3f por bloco (o limite, %.3f), o ajuste da rodovia em média %.2f e no máximo %.2f blocos; de %d vãos "
+				+ "por cima ou por baixo conferidos contra a rodovia final, %d apertados%n", Arrays.stream(tipos).sum(), tipos[0], tipos[1], tipos[2],
+				tipos[3], niveis, naoAlcancadas, naoPlanos, rampas, maiorRampa, degraus, maiorSubida, Greide.INCLINACAO_MAXIMA,
+				niveis == 0 ? 0 : somaAjuste / niveis, maiorAjuste, vaos, apertadas);
 		assertTrue(niveis > 50, "só " + niveis + " passagens de nível");
 		assertEquals(0, naoAlcancadas, "a rodovia não chegou na cota: " + exemplos);
 		assertEquals(0, naoPlanos, "o trilho fora do plano da cota");

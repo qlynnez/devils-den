@@ -91,7 +91,7 @@ class PerfilDoTrilhoTest {
 	static PerfilDoTrilho ligado(Greide g, List<Trilho> trilhos, Trecho... rodovias) {
 		List<Trecho> lista = List.of(rodovias);
 		PerfilDoTrilho pt = new PerfilDoTrilho(g, (x0, z0, x1, z1, folga) -> lista, (x0, z0, x1, z1, folga) -> trilhos);
-		g.ligarCotas(pt::cotas);
+		g.ligarCotas(pt::exigencias);
 		return pt;
 	}
 
@@ -241,6 +241,146 @@ class PerfilDoTrilhoTest {
 		for (double s = baixo.cruzamento().sTrilho() - baixo.zona(); s <= baixo.cruzamento().sTrilho() + baixo.zona(); s += 0.5) {
 			assertTrue(p2.altura(s) <= Math.floor(asfalto) - PerfilDoTrilho.VAO_POR_BAIXO + 1e-9, "o trilho alto demais debaixo da ponte em " + s);
 		}
+	}
+
+	/**
+	 * DOIS TRILHOS NA MESMA RODOVIA, PERTO (a revisão de 08/10/2026): a rampa da cota de um não aperta o vão do outro, e as
+	 * duas cotas cabem juntas. Três cenários montados, cada um num greide novo (o RevisaoLombadasTest da revisão):
+	 * - POR_CIMA: a rodovia a 65°; o trilho A (mais prioridade) de NÍVEL num dique de 3 blocos (a cota sobe a rodovia), e o
+	 *   B (menos) a 45° (θ = 20°: POR_CIMA) a 20, 30 e 40 blocos dele: o viaduto do B vê a rodovia com a rampa do A;
+	 * - POR_BAIXO: o B (mais prioridade) num vale de chão 57 debaixo da ponte da rodovia, e o A (menos) a 90° numa vala a
+	 *   12, 14, 16 e 18 blocos: a cota do A não encosta no trecho fixo da rodovia em cima do B (a ponte fica);
+	 * - as PARALELAS: duas linhas a 9, 12 e 16 blocos, o natural de uma 4 acima do da outra: a de menos prioridade escolhe a
+	 *   cota no cone da outra, e a rodovia chega nas duas.
+	 * Em cada POR_CIMA e POR_BAIXO, o vão contra a rodovia FINAL (o lastro na zona inteira, a rodovia de 1/4 em 1/4 de bloco
+	 * debaixo da seção); no POR_BAIXO, cada coluna da rodovia na faixa do trilho que era ponte continua ponte; em cada NÍVEL,
+	 * a rodovia na cota e a rampa de antes (a do ObrasDoTrilho) zero. E, para provar que o teste separa: sem a vista (o trilho
+	 * escolhe pelo greide base, o jeito do commit dbc2abc), o vão aperta e a rodovia não chega na cota.
+	 */
+	@Test
+	void doisTrilhosNaMesmaRodoviaPerto() {
+		int[] agora = new int[7];
+		int[] antes = new int[7];
+		for (int vista = 0; vista < 2; vista++) {
+			int[] soma = vista == 1 ? agora : antes;
+			// POR_CIMA perto da cota
+			double fi = Math.toRadians(65);
+			double ux = Math.cos(fi);
+			double uz = Math.sin(fi);
+			for (int dB : new int[] {20, 30, 40}) {
+				Greide g = new Greide((x, z) -> Math.abs(z) < 6 ? 67 : 64);
+				Trecho r = rodovia(41, 3000 - 2000 * ux, -2000 * uz, 3000 + 2000 * ux, 2000 * uz);
+				Trilho a = trilho(9101, Papel.LINHA, null, 0, 68, 68, null, 0, 0, 6000, 0);
+				int px = (int) Math.round(3000 + ux * dB);
+				int pz = (int) Math.round(uz * dB);
+				Trilho b = trilho(9102 + dB, Papel.LINHA, null, 0, 65, 65, null, px - 1500, pz - 1500, px + 1500, pz + 1500);
+				somar(soma, conferirDois(g, r, ligadoComVista(g, List.of(a, b), r, vista == 1), a, b));
+			}
+			// POR_BAIXO perto da cota
+			for (int zA : new int[] {-12, -14, -16, -18}) {
+				Greide g = new Greide((x, z) -> Math.abs(z) < 8 ? 57 : Math.abs(z - zA) < 3 ? 61 : 64);
+				Trecho r = rodovia(43, 3000, -2000, 3000, 2000);
+				Trilho b = trilho(9201, Papel.LINHA, null, 0, 58, 58, null, 0, 0, 6000, 0);
+				Trilho a = trilho(9202, Papel.LINHA, null, 0, 62, 62, null, 0, zA, 6000, zA);
+				somar(soma, conferirDois(g, r, ligadoComVista(g, List.of(a, b), r, vista == 1), b, a));
+			}
+			// as paralelas
+			for (int gap : new int[] {9, 12, 16}) {
+				Greide g = new Greide((x, z) -> Math.abs(z - gap) < 3 ? 66 : Math.abs(z) < 3 ? 62 : 64);
+				Trecho r = rodovia(45, 3000, -2000, 3000, 2000);
+				Trilho a = trilho(9301, Papel.LINHA, null, 0, 63, 63, null, 0, 0, 6000, 0);
+				Trilho b = trilho(9302, Papel.LINHA, null, 0, 67, 67, null, 0, gap, 6000, gap);
+				somar(soma, conferirDois(g, r, ligadoComVista(g, List.of(a, b), r, vista == 1), a, b));
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] dois trilhos na mesma rodovia, perto (10 cenários): agora %d vãos conferidos contra a rodovia final "
+				+ "(%d por cima, %d por baixo), %d apertados, %d colunas da ponte em cima do trilho, %d viraram aterro; %d de NÍVEL, %d sem a rodovia "
+				+ "na cota (com a rampa de antes); sem a vista (o jeito de antes): %d vãos, %d apertados, %d colunas viraram aterro, %d de NÍVEL, %d sem "
+				+ "a rodovia na cota%n", agora[0] + agora[1], agora[0], agora[1], agora[2], agora[3], agora[4], agora[5], agora[6], antes[0] + antes[1],
+				antes[2], antes[4], antes[5], antes[6]);
+		assertTrue(agora[0] >= 3 && agora[1] >= 4, "o cenário não montou o POR_CIMA e o POR_BAIXO: " + Arrays.toString(agora));
+		assertTrue(agora[3] > 0 && agora[5] >= 8, "o cenário não montou a ponte e os NÍVEIS: " + Arrays.toString(agora));
+		assertEquals(0, agora[2], "o vão apertado pela rodovia final");
+		assertEquals(0, agora[4], "a ponte da rodovia virou aterro em cima do trilho");
+		assertEquals(0, agora[6], "a rodovia não chegou na cota (a outra exigência a recusou)");
+		assertTrue(antes[2] + antes[4] > 0 && antes[6] > 0, "sem a vista o cenário não aperta nada: o teste não separa " + Arrays.toString(antes));
+	}
+
+	/** O perfil ligado ao greide com a vista ligada ou não (sem ela: o trilho escolhe pelo greide base). */
+	private static PerfilDoTrilho ligadoComVista(Greide g, List<Trilho> trilhos, Trecho r, boolean vista) {
+		PerfilDoTrilho pt = ligado(g, trilhos, r);
+		pt.vista = vista;
+		return pt;
+	}
+
+	private static void somar(int[] soma, int[] parte) {
+		for (int i = 0; i < soma.length; i++) {
+			soma[i] += parte[i];
+		}
+	}
+
+	/**
+	 * Confere as passagens dos trilhos na rodovia r contra o greide FINAL: {vãos POR_CIMA conferidos, vãos POR_BAIXO
+	 * conferidos, vãos apertados, colunas da faixa do POR_BAIXO que eram ponte no base, quantas viraram aterro, passagens de
+	 * NÍVEL, NÍVEL sem a rodovia na cota ou com a rampa de antes}.
+	 */
+	private static int[] conferirDois(Greide g, Trecho r, PerfilDoTrilho pt, Trilho... trilhos) {
+		int[] saida = new int[7];
+		double borda = r.via().borda;
+		for (Trilho t : trilhos) {
+			Perfil p = pt.perfil(t);
+			for (Passagem pa : p.passagens()) {
+				Cruzamento c = pa.cruzamento();
+				if (c.trilho()) {
+					continue;
+				}
+				if (pa.tipo() == Tipo.NIVEL) {
+					saida[5]++;
+					boolean naCota = true;
+					double zr = PerfilDoTrilho.planoNaRodovia(c.teta(), borda);
+					for (double s = c.sOutro() - zr; s <= c.sOutro() + zr; s += 0.5) {
+						naCota &= Math.abs(g.altura(r, s) - PerfilDoTrilho.greideNaCota(pa.asfalto())) <= 1e-9;
+					}
+					for (int lado : new int[] {-1, 1}) {
+						naCota &= Math.abs(ObrasDoTrilho.diferenca(t, p, g, c, lado) - ObrasDoTrilho.EMBUTIDO) <= 1e-6;
+					}
+					saida[6] += naCota ? 0 : 1;
+					continue;
+				}
+				if (pa.tipo() != Tipo.POR_CIMA && pa.tipo() != Tipo.POR_BAIXO) {
+					continue;
+				}
+				boolean cima = pa.tipo() == Tipo.POR_CIMA;
+				saida[cima ? 0 : 1]++;
+				double largura = PerfilDoTrilho.larguraNaRodovia(c.teta(), borda);
+				double maximo = Double.NEGATIVE_INFINITY;
+				double minimo = Double.POSITIVE_INFINITY;
+				for (double u = -largura; u <= largura + 1e-9; u += 0.25) {
+					double a = g.altura(r, c.sOutro() + u);
+					maximo = Math.max(maximo, PerfilDoTrilho.degrau(a));
+					minimo = Math.min(minimo, a);
+				}
+				boolean apertado = false;
+				for (double s = c.sTrilho() - pa.zona(); s <= c.sTrilho() + pa.zona(); s += 0.5) {
+					double h = p.altura(s);
+					apertado |= cima ? h < maximo + PerfilDoTrilho.VAO_POR_CIMA - 1e-9 : h > Math.floor(minimo) - PerfilDoTrilho.VAO_POR_BAIXO + 1e-9;
+				}
+				saida[2] += apertado ? 1 : 0;
+				if (!cima) {
+					// a faixa do trilho debaixo da rodovia, coluna a coluna: a ponte do base continua ponte no final (a Estrada)
+					double sen = Math.sin(Math.toRadians(c.teta()));
+					for (double u = -Ferrovias.MEIA_LARGURA / sen; u <= Ferrovias.MEIA_LARGURA / sen + 1e-9; u += 1) {
+						double s = c.sOutro() + u;
+						int chao = g.chaoNoMeio(r, s);
+						if (Math.floor(g.alturaBase(r, s)) - chao - 1 > Estrada.VAO_DA_PONTE) {
+							saida[3]++;
+							saida[4] += Math.floor(g.altura(r, s)) - chao - 1 > Estrada.VAO_DA_PONTE ? 0 : 1;
+						}
+					}
+				}
+			}
+		}
+		return saida;
 	}
 
 	@Test

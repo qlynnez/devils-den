@@ -60,7 +60,7 @@ class PlanoDaFerroviaTest {
 			return s;
 		};
 		PerfilDoTrilho perfil = new PerfilDoTrilho(g, (x0, z0, x1, z1, f) -> rodovias, fonte);
-		g.ligarCotas(perfil::cotas);
+		g.ligarCotas(perfil::exigencias);
 		return new FerroviaNoChao(POVOADOS, g, new Desgaste(POVOADOS), fonte, perfil);
 	}
 

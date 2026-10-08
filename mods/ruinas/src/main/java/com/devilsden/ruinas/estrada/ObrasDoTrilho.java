@@ -286,8 +286,9 @@ public final class ObrasDoTrilho {
 	 * somam (cada uma some na ponta dela: nenhum degrau). Uma conta só, da estação: o dono, as vizinhas, a obra e os trens
 	 * leem daqui. ⚑ Desde a cota do trilho (o ajuste do dono de 07/10/2026), a rodovia fica plana na cota da passagem e o perfil
 	 * fica em cota − EMBUTIDO no trecho plano: a diferença é zero (medido: 5,7e-15 blocos nas 146 passagens de nível do
-	 * ViaContinuaTest), e a rampa sobra só para a cota que a rodovia recusou (duas passagens perto na mesma rodovia que não
-	 * cabem juntas no cone da rampa dela: nenhuma nos mundos medidos).
+	 * ViaContinuaTest), e a rampa sobra só para a cota que a rodovia recusou: desde a revisão de 08/10/2026 o trilho escolhe a
+	 * cota na rodovia como os de mais prioridade a deixam (PerfilDoTrilho.vista), então só o trilho que cruza a MESMA rodovia
+	 * duas vezes perto (a cota encostando no próprio fixo) cai aqui: nenhum nos mundos medidos.
 	 */
 	public double alturaDaVia(double s) {
 		double h = this.perfil.altura(s);

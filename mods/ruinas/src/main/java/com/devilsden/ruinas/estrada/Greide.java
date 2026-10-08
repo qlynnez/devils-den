@@ -32,14 +32,19 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *
  * AS COTAS DAS PASSAGENS DE NÍVEL (o ajuste do dono de 07/10/2026, antes do M4A2: o trilho sem lombada; proposta do agente):
  * "a infraestrutura mais rígida manda". Numa passagem de nível, quem decide a altura é o perfil do trilho (PerfilDoTrilho:
- * a subida de 1 em 40, as retas longas), e a rodovia vai ao encontro dele: o greide FINAL é o base com as COTAS, cada uma
- * um trecho plano [s0, s1] na altura do trilho, com a rampa de volta ao greide base. Ordem e dono, sem ciclo (crítica 3.2):
- * - o perfil do trilho só lê o greide BASE das rodovias (alturaBase, do pacote): o nível 0;
- * - as cotas saem do perfil do trilho, num lugar só (PerfilDoTrilho.cotas), e entram aqui ANTES de qualquer um ler o
- *   greide final da rodovia: o perfil final é calculado de uma vez, com elas, e guardado (ligarCotas recusa ligar depois);
+ * a subida de 1 em 40, as retas longas), e a rodovia vai ao encontro dele: o greide FINAL é o base com as EXIGÊNCIAS dos
+ * trilhos que a cruzam (Cota): as COTAS, cada uma um trecho plano [s0, s1] na altura do trilho, com a rampa de volta ao
+ * greide de antes; e (a revisão de 08/10/2026) os trechos FIXOS, debaixo do viaduto do trilho (POR_CIMA) e em cima do trilho
+ * que passa por baixo (POR_BAIXO), onde o greide fica como está: o vão foi medido nele, e a rampa de uma cota de outro
+ * trilho não pode apertá-lo. Ordem e dono, sem ciclo (crítica 3.2):
+ * - o perfil do trilho lê o greide BASE das rodovias (alturaBase e montagem, do pacote: o nível 0) e, na mesma rodovia, as
+ *   exigências dos trilhos de MAIS prioridade perto (a Montagem com elas: a rodovia como eles a deixam);
+ * - as exigências saem do perfil do trilho, num lugar só (PerfilDoTrilho.exigencias), na ordem da prioridade dos trilhos, e
+ *   entram aqui ANTES de qualquer um ler o greide final da rodovia: o perfil final é montado de uma vez, com elas, e guardado
+ *   (ligarCotas recusa ligar depois);
  * - todo o resto (a Estrada, as placas, os postes, a cancela, os carros, as plantas) lê o greide FINAL (altura).
  * Na cota a rodovia fica plana e sem laje (o bloco inteiro do asfalto: o trilho embutido nele); fora dela, cada ponto fica
- * a até RAMPA_DA_PASSAGEM·d da cota (d, a distância até ela), e a rampa acaba onde o greide base entra nesse cone (a até
+ * a até RAMPA_DA_PASSAGEM·d da cota (d, a distância até ela), e a rampa acaba onde o greide entra nesse cone (a até
  * ALCANCE_DA_RAMPA blocos). A subida máxima (1 em 3) continua valendo: o cone sobe menos que ela.
  *
  * Conta pura: o chão vem de fora (no jogo, a altura do terreno pelo gerador de chunks; nos testes,
@@ -80,11 +85,31 @@ public final class Greide {
 		int em(int x, int z);
 	}
 
-	/** Uma cota da rodovia (a passagem de nível): de s0 a s1 (estações dela) o greide fica plano em 'altura'. */
+	/** A distância (blocos) em que a região de uma cota ENCOSTA num fixo ou na região de outra cota. */
+	static final double ENCOSTA = 1;
+
+	/**
+	 * Uma exigência de um trilho à rodovia, de s0 a s1 (estações dela): a COTA da passagem de nível (o greide plano em
+	 * 'altura') ou, com a altura NaN, o trecho FIXO (a revisão de 08/10/2026): debaixo do viaduto do trilho (POR_CIMA) ou em
+	 * cima do trilho que passa por baixo (POR_BAIXO). O fixo entra sempre e o greide fica como está ali; a cota que vem depois
+	 * não encosta nele.
+	 */
 	public record Cota(double s0, double s1, double altura) {
+		/** O trecho fixo de s0 a s1. */
+		public static Cota fixo(double s0, double s1) {
+			return new Cota(s0, s1, Double.NaN);
+		}
+
+		/** É um trecho fixo (e não uma cota)? */
+		public boolean fixa() {
+			return Double.isNaN(this.altura);
+		}
 	}
 
-	/** Quem dá as cotas de uma rodovia (PerfilDoTrilho.cotas: as passagens de nível dos trilhos que a cruzam), na ordem de aceitar. */
+	/**
+	 * Quem dá as exigências de uma rodovia (PerfilDoTrilho.exigencias: as passagens dos trilhos que a cruzam), na ordem de
+	 * aceitar: trilho a trilho pela prioridade, os fixos e depois as cotas de cada um.
+	 */
 	@FunctionalInterface
 	public interface Cotas {
 		List<Cota> daRodovia(Trecho t);
@@ -152,25 +177,179 @@ public final class Greide {
 	}
 
 	/**
-	 * A rodovia (o greide base) alcança a cota v no trecho [s0, s1]? Em cada ponto do trecho o base fica a até
-	 * AJUSTE_NA_PASSAGEM de v, e dos dois lados a rampa acaba (o base entra no cone de RAMPA_DA_PASSAGEM) a até
-	 * ALCANCE_DA_RAMPA, dentro da rodovia. A conta do lado da rodovia (finalDe) é a mesma: a cota que cabe aqui entra lá.
+	 * A rodovia (o greide base, sem outra exigência) alcança a cota v no trecho [s0, s1]? A conta da Montagem.cabe: em cada
+	 * ponto do trecho o base fica a até AJUSTE_NA_PASSAGEM de v, e dos dois lados a rampa acaba (o base entra no cone de
+	 * RAMPA_DA_PASSAGEM) a até ALCANCE_DA_RAMPA, dentro da rodovia.
 	 */
 	boolean alcanca(Trecho t, double s0, double s1, double v) {
-		double l = t.comprimento();
-		if (s0 < 0 || s1 > l) {
-			return false;
+		return this.montagem(t).cabe(new Cota(s0, s1, v));
+	}
+
+	/**
+	 * A montagem da rodovia a partir do greide base, sem exigência nenhuma (o perfil do trilho põe nela as dos trilhos de mais
+	 * prioridade, e pergunta se a cota dele cabe). Não liga nem lê o greide final: é do nível 0.
+	 */
+	Montagem montagem(Trecho t) {
+		return new Montagem(this.perfil(t), t.comprimento(), s -> this.alturaBase(t, s));
+	}
+
+	/**
+	 * A MONTAGEM do greide de uma rodovia (a revisão de 08/10/2026; proposta do agente): o greide base e as exigências (Cota),
+	 * uma a uma, na ordem. A mesma conta faz o greide final (comCotas) e a rodovia que o trilho vê ao escolher a cota
+	 * (PerfilDoTrilho: o base com o que os trilhos de mais prioridade exigem perto): o que coube lá cabe aqui.
+	 * - o FIXO entra sempre: o greide fica como está de s0 a s1, e nenhuma cota que vier depois encosta nele;
+	 * - a COTA entra se o trecho plano fica dentro da rodovia, a até AJUSTE_NA_PASSAGEM do greide de agora em cada ponto; se a
+	 *   rampa acaba dos dois lados (o greide de agora entra no cone a até ALCANCE_DA_RAMPA, dentro da rodovia); se a região
+	 *   dela (o trecho plano e as rampas) não encosta (ENCOSTA) em nenhum fixo; e se cabe no cone de cada cota aceita cuja
+	 *   região encosta na dela (|Δaltura| ≤ RAMPA_DA_PASSAGEM · a distância entre os trechos planos). As regiões longe uma da
+	 *   outra não se tocam: a conta é só de perto, e a rodovia que o trilho vê perto da passagem dele é a final ali. Então o
+	 *   trecho plano fica na altura e cada ponto da região (de bloco em bloco) fica preso no cone dela.
+	 */
+	static final class Montagem {
+		private final double[] base;
+		private final double comprimento;
+		private final java.util.function.DoubleUnaryOperator alturaBase;
+		/** Os pontos do greide, só depois da primeira cota aceita (antes, vale o base). */
+		private TreeMap<Double, Double> pontos;
+		/** Os fixos {s0, s1}. */
+		private final List<double[]> fixos = new ArrayList<>();
+		/** As cotas aceitas {s0, s1, altura, de, até}: o trecho plano, a altura e a região (com as rampas). */
+		private final List<double[]> aceitas = new ArrayList<>();
+
+		Montagem(double[] base, double comprimento, java.util.function.DoubleUnaryOperator alturaBase) {
+			this.base = base;
+			this.comprimento = comprimento;
+			this.alturaBase = alturaBase;
 		}
-		for (double s = s0;; s = Math.min(s1, s + 1)) {
-			if (Math.abs(this.alturaBase(t, s) - v) > AJUSTE_NA_PASSAGEM + 1e-9) {
+
+		/** O greide de agora na estação (presa nas pontas). */
+		double altura(double s) {
+			double e = Math.max(0, Math.min(this.comprimento, s));
+			return this.pontos == null ? this.alturaBase.applyAsDouble(e) : interpolar(this.pontos, e);
+		}
+
+		/**
+		 * O menor e o maior greide de agora de s0 a s1 ({mínimo, máximo}), exatos: o greide vai em linha reta entre os pontos
+		 * (as estações do base, ou os da montagem), então os extremos ficam nas pontas ou num ponto do meio.
+		 */
+		double[] extremos(double s0, double s1) {
+			double a = Math.max(0, Math.min(this.comprimento, s0));
+			double b = Math.max(0, Math.min(this.comprimento, s1));
+			double minimo = Math.min(this.altura(a), this.altura(b));
+			double maximo = Math.max(this.altura(a), this.altura(b));
+			if (this.pontos != null) {
+				for (double v : this.pontos.subMap(a, false, b, false).values()) {
+					minimo = Math.min(minimo, v);
+					maximo = Math.max(maximo, v);
+				}
+			} else {
+				int n = this.base.length - 1;
+				for (int i = (int) Math.ceil(a / this.comprimento * n); i <= n && i * this.comprimento / n < b; i++) {
+					double v = this.altura(i * this.comprimento / n);
+					minimo = Math.min(minimo, v);
+					maximo = Math.max(maximo, v);
+				}
+			}
+			return new double[] {minimo, maximo};
+		}
+
+		/** A exigência cabe agora? O fixo sempre. */
+		boolean cabe(Cota c) {
+			return c.fixa() || this.regiao(c) != null;
+		}
+
+		/** Põe a exigência, se ela couber; devolve se entrou (o fixo sempre entra). */
+		boolean por(Cota c) {
+			if (c.fixa()) {
+				this.fixos.add(new double[] {c.s0(), c.s1()});
+				return true;
+			}
+			double[] r = this.regiao(c);
+			if (r == null) {
 				return false;
 			}
-			if (s >= s1) {
-				break;
+			if (this.pontos == null) {
+				this.pontos = new TreeMap<>();
+				int n = this.base.length - 1;
+				for (int i = 0; i <= n; i++) {
+					this.pontos.put(i == n ? this.comprimento : i * this.comprimento / n, this.base[i]);
+				}
 			}
+			// as estações da região, de bloco em bloco, e as pontas do trecho plano, com a altura de agora; depois, o cone
+			List<double[]> novos = new ArrayList<>();
+			for (double s = r[0];; s = Math.min(r[1], s + 1)) {
+				novos.add(new double[] {s, interpolar(this.pontos, s)});
+				if (s >= r[1]) {
+					break;
+				}
+			}
+			for (double s : new double[] {c.s0(), c.s1()}) {
+				novos.add(new double[] {s, interpolar(this.pontos, s)});
+			}
+			for (double[] p : novos) {
+				this.pontos.put(p[0], p[1]);
+			}
+			// toda estação da região (as novas e as do base que caem ali) fica no cone
+			for (Map.Entry<Double, Double> e : this.pontos.subMap(r[0], true, r[1], true).entrySet()) {
+				double d = Math.max(0, Math.max(c.s0() - e.getKey(), e.getKey() - c.s1()));
+				double cone = RAMPA_DA_PASSAGEM * d;
+				e.setValue(Math.max(c.altura() - cone, Math.min(c.altura() + cone, e.getValue())));
+			}
+			this.aceitas.add(new double[] {c.s0(), c.s1(), c.altura(), r[0], r[1]});
+			return true;
 		}
-		java.util.function.DoubleUnaryOperator base = s -> this.alturaBase(t, s);
-		return !Double.isNaN(rampa(base, s0, s1, v, -1, l)) && !Double.isNaN(rampa(base, s0, s1, v, 1, l));
+
+		/** A região {de, até} que a cota mexe (o trecho plano e as rampas dos dois lados), ou null se ela não cabe agora. */
+		private double[] regiao(Cota c) {
+			double v = c.altura();
+			if (c.s0() < 0 || c.s1() > this.comprimento || c.s0() > c.s1()) {
+				return null;
+			}
+			for (double s = c.s0();; s = Math.min(c.s1(), s + 1)) {
+				if (Math.abs(this.altura(s) - v) > AJUSTE_NA_PASSAGEM + 1e-9) {
+					return null;
+				}
+				if (s >= c.s1()) {
+					break;
+				}
+			}
+			double antes = rampa(this::altura, c.s0(), c.s1(), v, -1, this.comprimento);
+			double depois = rampa(this::altura, c.s0(), c.s1(), v, 1, this.comprimento);
+			if (Double.isNaN(antes) || Double.isNaN(depois)) {
+				return null;
+			}
+			double de = c.s0() - antes;
+			double ate = c.s1() + depois;
+			for (double[] f : this.fixos) {
+				if (de <= f[1] + ENCOSTA && ate >= f[0] - ENCOSTA) {
+					return null;
+				}
+			}
+			for (double[] a : this.aceitas) {
+				if (de <= a[4] + ENCOSTA && ate >= a[3] - ENCOSTA) {
+					double d = Math.max(0, Math.max(a[0] - c.s1(), c.s0() - a[1]));
+					if (Math.abs(a[2] - v) > RAMPA_DA_PASSAGEM * d + 1e-9) {
+						return null;
+					}
+				}
+			}
+			return new double[] {de, ate};
+		}
+
+		/** O greide montado ({estações, alturas}), ou null se nenhuma cota entrou (vale o base). */
+		double[][] tabela() {
+			if (this.pontos == null) {
+				return null;
+			}
+			double[][] f = new double[2][this.pontos.size()];
+			int k = 0;
+			for (Map.Entry<Double, Double> e : this.pontos.entrySet()) {
+				f[0][k] = e.getKey();
+				f[1][k] = e.getValue();
+				k++;
+			}
+			return f;
+		}
 	}
 
 	/**
@@ -191,8 +370,9 @@ public final class Greide {
 	}
 
 	/**
-	 * O greide final da rodovia ({estações, alturas}), ou null se ela não tem cota (vale o base). Calculado uma vez, com as
-	 * cotas que o dono der ("get, calcular fora, putIfAbsent": o dono pede o perfil dos trilhos, que pede o greide BASE).
+	 * O greide final da rodovia ({estações, alturas}), ou null se nenhuma cota entrou (vale o base). Calculado uma vez, com
+	 * as exigências que o dono der ("get, calcular fora, putIfAbsent": o dono pede o perfil dos trilhos, que pede o greide
+	 * BASE e o perfil dos trilhos de mais prioridade, nunca o final).
 	 */
 	private double[][] finalDe(Trecho t) {
 		double[][] guardado = this.finais.get(t.semente());
@@ -200,7 +380,10 @@ public final class Greide {
 			this.perguntado.set(true);
 			Cotas dono = this.cotas;
 			List<Cota> lista = dono == null ? List.of() : dono.daRodovia(t);
-			double[][] f = lista.isEmpty() ? new double[0][] : this.comCotas(t, lista);
+			double[][] f = lista.isEmpty() ? null : this.comCotas(t, lista);
+			if (f == null) {
+				f = new double[0][];
+			}
 			if (this.finais.size() > GUARDADOS) {
 				this.finais.clear();
 			}
@@ -211,65 +394,15 @@ public final class Greide {
 	}
 
 	/**
-	 * O greide base com as cotas, na ordem dada (a de mais prioridade primeiro). Cada cota entra se cabe com as já aceitas
-	 * (entre os trechos planos de duas, a diferença sobe no cone: |v1 − v2| ≤ RAMPA_DA_PASSAGEM·distância) e se a rampa dela
-	 * acaba dos dois lados (rampa); então o trecho plano fica em v, e cada ponto da rampa (de bloco em bloco) fica preso no
-	 * cone em volta dele. A que não cabe fica de fora (o trilho chega na pista pela rampa do ObrasDoTrilho, a de antes).
+	 * O greide base com as exigências, na ordem dada (Montagem): o fixo entra sempre; a cota que não cabe fica de fora (o
+	 * trilho chega na pista pela rampa do ObrasDoTrilho, a de antes). Null se nenhuma cota entrou.
 	 */
 	private double[][] comCotas(Trecho t, List<Cota> lista) {
-		double[] base = this.perfil(t);
-		int n = base.length - 1;
-		double l = t.comprimento();
-		TreeMap<Double, Double> pontos = new TreeMap<>();
-		for (int i = 0; i <= n; i++) {
-			pontos.put(i == n ? l : i * l / n, base[i]);
-		}
-		List<Cota> aceitas = new ArrayList<>();
+		Montagem m = this.montagem(t);
 		for (Cota c : lista) {
-			boolean cabe = c.s0() >= 0 && c.s1() <= l && c.s0() <= c.s1();
-			for (Cota a : aceitas) {
-				double d = Math.max(0, Math.max(a.s0() - c.s1(), c.s0() - a.s1()));
-				cabe &= Math.abs(a.altura() - c.altura()) <= RAMPA_DA_PASSAGEM * d + 1e-9;
-			}
-			if (!cabe) {
-				continue;
-			}
-			java.util.function.DoubleUnaryOperator atual = s -> interpolar(pontos, s);
-			double antes = rampa(atual, c.s0(), c.s1(), c.altura(), -1, l);
-			double depois = rampa(atual, c.s0(), c.s1(), c.altura(), 1, l);
-			if (Double.isNaN(antes) || Double.isNaN(depois)) {
-				continue;
-			}
-			// as estações da rampa e do trecho plano, de bloco em bloco, com a altura de agora; depois, o cone
-			List<double[]> novos = new ArrayList<>();
-			for (double s = c.s0() - antes;; s = Math.min(c.s1() + depois, s + 1)) {
-				novos.add(new double[] {s, interpolar(pontos, s)});
-				if (s >= c.s1() + depois) {
-					break;
-				}
-			}
-			for (double s : new double[] {c.s0(), c.s1()}) {
-				novos.add(new double[] {s, interpolar(pontos, s)});
-			}
-			for (double[] p : novos) {
-				pontos.put(p[0], p[1]);
-			}
-			// toda estação da rampa e do trecho plano (as novas e as do base que caem ali) fica no cone
-			for (Map.Entry<Double, Double> e : pontos.subMap(c.s0() - antes, true, c.s1() + depois, true).entrySet()) {
-				double d = Math.max(0, Math.max(c.s0() - e.getKey(), e.getKey() - c.s1()));
-				double cone = RAMPA_DA_PASSAGEM * d;
-				e.setValue(Math.max(c.altura() - cone, Math.min(c.altura() + cone, e.getValue())));
-			}
-			aceitas.add(c);
+			m.por(c);
 		}
-		double[][] f = new double[2][pontos.size()];
-		int k = 0;
-		for (Map.Entry<Double, Double> e : pontos.entrySet()) {
-			f[0][k] = e.getKey();
-			f[1][k] = e.getValue();
-			k++;
-		}
-		return f;
+		return m.tabela();
 	}
 
 	/** O valor em s pela tabela (s, v), em linha reta entre as estações; preso nas pontas. */

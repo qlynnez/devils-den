@@ -1,6 +1,6 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 07/10/2026
+atualizado: 08/10/2026
 cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev
 ---
 
@@ -85,9 +85,14 @@ FINAL, que a Estrada e todo o resto leem (`Greide.altura`), tem também as COTAS
 altura que o perfil do trilho escolheu; fora dele, a rodovia fica a até 1 em 4 de distância da cota (o cone, `RAMPA_DA_PASSAGEM`)
 e volta ao greide base a até 48 blocos (`ALCANCE_DA_RAMPA`); ela sobe ou desce no máximo 3 blocos (`AJUSTE_NA_PASSAGEM`) no
 trecho plano. A subida máxima de 1 em 3 continua valendo. Medido (07/10/2026, 146 passagens de teste): o ajuste em média 1,67 e
-no máximo 2,91 blocos, a maior subida 0,25 por bloco, nenhum degrau. O dono das cotas é o perfil do trilho, que só lê o greide
-base (sem ciclo), e se liga ao greide ao nascer, antes de qualquer chunk (`ligarCotas` recusa ligar depois de alguém ler a
-rodovia: a crítica 3.2). Como funciona, em [[10-a-ferrovia]], "A cota do trilho".
+no máximo 2,91 blocos, a maior subida 0,25 por bloco, nenhum degrau. Desde a revisão de 08/10/2026, o greide final tem também os
+TRECHOS FIXOS: debaixo do viaduto do trilho (POR_CIMA) e em cima do trilho que passa por baixo (POR_BAIXO), a rodovia fica como o
+trilho a mediu, e nenhuma cota encosta ali (a rampa de outra passagem apertava o vão e virava a ponte em aterro). A conta é a
+`Greide.Montagem`: as exigências dos trilhos (os fixos e as cotas) entram uma a uma, trilho a trilho pela prioridade; e duas cotas
+só se comparam (o cone) se as regiões delas se encostam. O dono das exigências é o perfil do trilho, que lê o greide base e o
+perfil dos trilhos de mais prioridade (sem ciclo; nunca o greide final), e se liga ao greide ao nascer, antes de qualquer chunk
+(`ligarCotas` recusa ligar depois de alguém ler a rodovia: a crítica 3.2). Como funciona, em [[10-a-ferrovia]], "A cota do
+trilho" e "Dois trilhos na mesma rodovia".
 
 O chão cru sai da semente e da posição. Por isso o greide de um ponto é o mesmo, seja qual for o
 chunk gerado primeiro (e as cotas também: o perfil do trilho é conta pura).
@@ -711,6 +716,7 @@ bicicleta presa ([[09-os-carros]]).
 | greide num vale de 16 blocos de largura e 20 de fundura | a estrada não desce (fica acima de 68,5 num chão de 70) |
 | greide num penhasco de 40 blocos | sobe no máximo 1/3 de bloco por bloco, e chega nos povoados na altura deles |
 | a cota de uma passagem de nível numa encosta (o `aCotaDaPassagemDeNivel`, 07/10/2026) | plana na cota, no cone de 1 em 4 e de volta ao greide base a 15 blocos dela; a maior subida 0,25 por bloco; a segunda cota que não cabe no cone fica de fora |
+| o trecho fixo perto da cota (o `oFixoSeguraARodovia`, 08/10/2026) | o fixo de antes recusa a cota cuja rampa encosta nele (a rodovia fica no base); o fixo de depois e o fixo longe não mudam a cota |
 
 ### No jogo (rodada m3a-estradas, mundo teste_m3c, semente 20261003, 04/10/2026)
 | o quê | medida |
@@ -983,9 +989,11 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **A largura, as pontes e os postes:** as constantes de Estrada; a regra dos postes (o espaço, o lado,
   a coluna e os estados), em PostesDeLuz (o PostesDeLuzTest confere a regra e mede os que a laje recusa).
 - **A subida máxima e a suavidade:** as constantes de Greide (o GreideTest confere).
-- **O greide base e o final** (desde 07/10/2026): só o perfil do trilho lê o base (`alturaBase`); tudo o que constrói ou põe
-  algo na rodovia lê o final (`altura`, com as cotas das passagens de nível). As constantes das cotas (`AJUSTE_NA_PASSAGEM`,
-  `RAMPA_DA_PASSAGEM`, `ALCANCE_DA_RAMPA`, `NO_BLOCO`) são do trilho também ([[10-a-ferrovia]], "A cota do trilho").
+- **O greide base e o final** (desde 07/10/2026): só o perfil do trilho lê o base (`alturaBase` e, desde 08/10/2026, a
+  `montagem`); tudo o que constrói ou põe algo na rodovia lê o final (`altura`, com as cotas das passagens de nível e os trechos
+  fixos). As constantes das cotas (`AJUSTE_NA_PASSAGEM`, `RAMPA_DA_PASSAGEM`, `ALCANCE_DA_RAMPA`, `NO_BLOCO`, `ENCOSTA`) são do
+  trilho também, e a `Greide.Montagem` é a mesma conta para o trilho perguntar e para a rodovia fazer ([[10-a-ferrovia]], "A cota
+  do trilho").
 - **O estrago:** as constantes de Desgaste.
 - **O material de cada bioma:** Piso e as tags piso_*. Um bioma novo com estrada entra na tag
   tem_estradas e numa piso_*; nenhum código muda.
