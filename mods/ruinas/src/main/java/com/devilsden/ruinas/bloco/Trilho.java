@@ -105,7 +105,7 @@ public class Trilho extends Block {
 				int nivel = GeometriaDoTrilho.nivelDaAltura(curva, a), rampa = GeometriaDoTrilho.rampaDaAltura(curva, a);
 				LASTRO[k][a] = lastro(nivel);
 				OCLUSAO[k][a] = oclusao(nivel);
-				CONTORNO[k][a] = Block.box(0.0, 0.0, 0.0, 16.0, Math.min(24, nivel + Math.abs(rampa) + GeometriaDoTrilho.TOPO_DO_TRILHO), 16.0);
+				CONTORNO[k][a] = Block.box(0.0, 0.0, 0.0, 16.0, GeometriaDoTrilho.topoDoContorno(nivel, rampa), 16.0);
 			}
 		}
 	}
@@ -179,6 +179,18 @@ public class Trilho extends Block {
 	@Override
 	public VoxelShape getBlockSupportShape(BlockState estado, BlockGetter mundo, BlockPos pos) {
 		return LASTRO[0][estado.getValue(ALTURA)];
+	}
+
+	/**
+	 * A luz do céu desce sempre pelo dono, como pelo ar (a luz da via, ⛑ 07/10/2026). O jogo a seguraria quando o contorno é o
+	 * bloco cheio (GeometriaDoTrilho.topoDoContorno em 16 px: o nível 13 plano, o 12 com 1 px de rampa, o 11 com 2), e a
+	 * posição do dono, de onde o modelo tira a luz das faces (GeometriaDoTrilho.inclinarParaALuz), ficaria com 14 a céu aberto
+	 * em vez de 15: um bloco mais escuro a cada 16 px de rampa. Nos outros estados o jogo já a deixava descer (o contorno
+	 * passa do bloco ou não chega ao topo dele): só esses mudam.
+	 */
+	@Override
+	public boolean propagatesSkylightDown(BlockState estado, BlockGetter mundo, BlockPos pos) {
+		return true;
 	}
 
 	@Override

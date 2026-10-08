@@ -104,11 +104,21 @@ public final class GeometriaDoTrilho {
 	 * A caixa da OCLUSÃO dos donos (o TRILHO, o TRILHO_NA_CURVA e o PARA_CHOQUE) vai no máximo até aqui (px): nunca o bloco
 	 * cheio. Com 16 ou 17 px a caixa do lastro é o bloco cheio, e o jogo trata o bloco como opaco (isSolidRender, a luz 0
 	 * guardada na posição dele); o modelo da via, sem a oclusão de ambiente, acende pela luz da própria posição toda face que
-	 * não fica rente a uma face do bloco (as inclinadas, as das caixas giradas, os lados dos trilhos e dos dormentes), e elas
-	 * sairiam escuras: a divisa da rampa, o pátio inteiro (nível 16) e o para-choque de altura 7 (⛑ 07/10/2026, a revisão da
-	 * via contínua; antes o nível ia só até 14 px). A colisão e o apoio continuam até o nível.
+	 * o jogo não chama de rente (as inclinadas, as das caixas giradas e, desde a luz da via, as de lado:
+	 * {@link #inclinarParaALuz}), e elas sairiam escuras: a divisa da rampa, o pátio inteiro (nível 16) e o para-choque de
+	 * altura 7 (⛑ 07/10/2026, a revisão da via contínua; antes o nível ia só até 14 px). A colisão e o apoio continuam até o
+	 * nível.
 	 */
 	public static final int TOPO_DA_OCLUSAO = 15;
+	/**
+	 * ⚑ A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): quanto (px) o cliente leva PARA DENTRO da caixa uma aresta de toda
+	 * face da via que não olha para cima e fica paralela ao eixo da direção dela ({@link #inclinarParaALuz}). 1/128 px (1/2048
+	 * de bloco), e passa folgado do 1e-5 de bloco com que o Indigo da Fabric API chama duas coordenadas de iguais
+	 * (GeometryHelper.isQuadParallelToFace, Mth.equal; o jogo compara exato). Não se vê porque é para dentro: a aresta movida
+	 * fica atrás da face vizinha da caixa, que não se move naquela aresta, e debaixo do topo (para fora, abria uma fresta em
+	 * cada aresta de cada caixa: a revisão da luz da via, 08/10/2026).
+	 */
+	public static final double INCLINACAO_DA_LUZ = 1.0 / 128;
 
 	/** A peça de cada caixa: escolhe a textura e as faixas de UV. LAJE: a laje do lastro do dono (a cama da coroa). */
 	public enum Peca { LASTRO, DORMENTE, DORMENTE_PODRE, TRILHO, TALA, PISO, TRILHO_EMBUTIDO, SULCO, POSTE, VIGA, LAJE }
@@ -332,6 +342,16 @@ public final class GeometriaDoTrilho {
 	}
 
 	/**
+	 * O topo (px) do contorno de um dono (o TRILHO e o TRILHO_NA_CURVA: a caixa da seleção, do lastro até o topo do trilho na
+	 * borda mais alta, no máximo 24). Quando ele dá 16 (o nível mais a rampa somando 13), o contorno é o bloco cheio, e o
+	 * jogo (Block.propagatesSkylightDown) seguraria a luz do céu no dono: por isso os dois blocos a deixam passar sempre (a
+	 * luz da via, {@link #inclinarParaALuz}).
+	 */
+	public static double topoDoContorno(int nivel, int rampa) {
+		return Math.min(24, nivel + Math.abs(rampa) + TOPO_DO_TRILHO);
+	}
+
+	/**
 	 * ⚑ O vértice de uma caixa como o jogo o desenha (px no bloco): a caixa plana (o FaceBakery já girou), depois a subida
 	 * pelo plano da via (gx, gz) e, na laje da dobra, os cantos da ponta que fica no vértice levados para a meia-esquadria
 	 * (a mesma conta dos trilhos: os dois meios da laje se encontram sem fresta nem sobra). O cliente (ModelosDosTrilhos)
@@ -352,6 +372,56 @@ public final class GeometriaDoTrilho {
 		double n1x = -v[3], n1z = v[2], n2x = -v[5], n2z = v[4];
 		double cos = v[2] * v[4] + v[3] * v[5];
 		return new double[] {v[0] + o * (n1x + n2x) / (1 + cos), ny, v[1] + o * (n1z + n2z) / (1 + cos)};
+	}
+
+	/**
+	 * ⚑ A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa: docs/design/fotos/ajustes-m4a2/conferencia). O modelo não usa a
+	 * oclusão de ambiente, e o jogo acende cada face com a luz de UMA posição (ModelBlockRenderer.renderModelFaceFlat e
+	 * calculateShape, conferidos no código do 1.20.1; o Indigo da Fabric API faz a mesma conta): a do próprio dono, ou a do
+	 * vizinho para onde a face olha, quando ela é "rente". E o jogo chama de rente a face PARALELA ao lado do bloco (as 4
+	 * coordenadas daquele eixo iguais) que fica no lado do bloco OU ALÉM dele, e, quando a colisão do bloco é o cubo cheio (o
+	 * dono de nível 16 e 17: anda-se no topo do bloco), TODA face paralela, onde estiver. A via passa até 1,6 bloco para os
+	 * lados: o lado da laje, as pontas dos dormentes e os lados dos trilhos eram acesos pela coluna vizinha, e a vizinha do
+	 * nível 17 é a camada cheia de 16 px (opaca: a luz guardada nela é 0); com a colisão cheia, também os lados de dentro (e
+	 * do outro lado da divisa fica a cama cheia). Saíam pretos: o retângulo no lado da laje, o lado dos trilhos e as pontas
+	 * dos dormentes da divisa. O conserto: a face que não olha para cima e é paralela ao eixo dela tem a aresta dos vértices 0
+	 * e 1 levada {@link #INCLINACAO_DA_LUZ} px PARA DENTRO da caixa, ao longo do eixo (a face gira em volta da aresta oposta,
+	 * que é paralela à primeira, e continua plana): deixa de ser paralela, e o jogo a acende pela posição do dono, que nunca é
+	 * opaca ({@link #TOPO_DA_OCLUSAO}) e guarda a luz do ar da via. As de cima ficam como estão: o jogo as acende pelo bloco de
+	 * cima (o ar sobre a via) ou pelo dono. O cliente (ModelosDosTrilhos) chama esta conta em todo quad da via contínua,
+	 * depois de {@link #deformar}.
+	 * <p>
+	 * ⛑ Para dentro, nunca para fora (a revisão da luz da via, 08/10/2026). Os vértices 0 e 1 de toda face de lado são uma
+	 * aresta vertical (FaceInfo do 1.20.1: a NORTH em x máximo e z mínimo, a EAST em x e z máximos, a SOUTH em x mínimo e z
+	 * máximo, a WEST em x e z mínimos), e cada aresta vertical da caixa é a 0-1 de uma face só: a outra face dela não se move
+	 * ali. Para fora, a face movida se afastava 1/128 px da vizinha e do topo, e abria uma fresta (de δ/√2 na aresta, uma
+	 * cunha de 0 a δ em cima) por onde se via o lastro dentro do dormente e do trilho: pontos que piscam de perto. Para dentro,
+	 * a aresta movida afunda atrás da face vizinha e debaixo do topo; na rampa ela sai no máximo 0,001 px acima do topo (a
+	 * inclinação dele vezes 1/128 px), e não se vê.
+	 *
+	 * @param v os 4 vértices da face (px no bloco: {x, y, z}), na ordem do quad (0 e 1 são uma aresta); mudados aqui
+	 * @param eixo o eixo da direção da face: 0 x, 1 y, 2 z
+	 * @param sentido o sentido da direção da face no eixo: +1 ou −1
+	 * @return se a face foi inclinada
+	 */
+	public static boolean inclinarParaALuz(double[][] v, int eixo, int sentido) {
+		if (eixo == 1 && sentido > 0) {
+			return false;
+		}
+		double min = Double.MAX_VALUE, max = -Double.MAX_VALUE;
+		for (double[] p : v) {
+			min = Math.min(min, p[eixo]);
+			max = Math.max(max, p[eixo]);
+		}
+		// paralela com folga (o jogo compara exato, o Indigo com 1e-5 de bloco): toda face que um dos dois chamaria de paralela
+		// é inclinada (o giro de 90° e de 180° do FaceBakery sai exato em float: medido no LuzDaViaTest, 07/10/2026)
+		if (max - min >= INCLINACAO_DA_LUZ / 2) {
+			return false;
+		}
+		// para dentro (contra o sentido da face): a aresta afunda atrás da face vizinha, sem fresta
+		v[0][eixo] -= sentido * INCLINACAO_DA_LUZ;
+		v[1][eixo] -= sentido * INCLINACAO_DA_LUZ;
+		return true;
 	}
 
 	/** Quantos dormentes por passo do eixo: 3 na diagonal (a cada 7,54 px), 2 nas outras (a cada 8 a 10 px). */

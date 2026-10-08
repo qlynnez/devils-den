@@ -420,8 +420,9 @@ class GeometriaDoTrilhoTest {
 	 * Nenhum dono da via é opaco (⛑ 07/10/2026, a revisão da via contínua): a caixa da oclusão do TRILHO, do TRILHO_NA_CURVA
 	 * e do PARA_CHOQUE (Trilho.oclusao: de 0 a GeometriaDoTrilho.topoDaOclusao do nível) nunca é o bloco cheio. O jogo chama
 	 * o bloco de opaco (isSolidRender) quando a oclusão é o bloco cheio e guarda a luz 0 na posição dele; o modelo da via
-	 * (sem a oclusão de ambiente) acende pela luz da própria posição toda face que não fica rente a uma face do bloco, e a
-	 * divisa da rampa (nível 16 e 17), o pátio inteiro (16) e o para-choque de altura 7 (16) saíam escuros. A conta é a do
+	 * (sem a oclusão de ambiente) acende pela luz da própria posição toda face que o jogo não chama de rente (desde a luz da
+	 * via, toda face que não olha para cima: o LuzDaViaTest), e a divisa da rampa (nível 16 e 17), o pátio inteiro (16) e o
+	 * para-choque de altura 7 (16) saíam escuros. A conta é a do
 	 * jogo (Block.isShapeFullBlock: a caixa e o bloco cheio sem diferença), na caixa de cada altura. Abaixo de 16 px a
 	 * oclusão é o próprio nível (como antes: esconde o topo do bloco de baixo e os lados das vizinhas mais baixas); a colisão
 	 * continua até o nível (cheia no 16 e no 17: anda-se por cima).
