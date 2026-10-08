@@ -134,11 +134,13 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 					break;
 				}
 			}
-			// nenhuma livre (o veículo baixo deitado no lastro): a camada do lastro ou do cascalho debaixo dele; nunca o trilho
+			// nenhuma livre (o veículo baixo deitado no lastro): a camada do lastro ou do cascalho debaixo dele (também o inclinado,
+			// a beira da via desde 08/10/2026); nunca o trilho
 			for (int i = 0; i < daColuna.size() && mestre == null; i++) {
 				Pegada.Celula cel = daColuna.get(i);
 				BlockState aqui = level.getBlockState(pos.set(cel.x(), cel.y(), cel.z()));
-				if (aqui.is(BlocosRuinas.LASTRO) || aqui.is(BlocosRuinas.CASCALHO)) {
+				if (aqui.is(BlocosRuinas.LASTRO) || aqui.is(BlocosRuinas.CASCALHO) || aqui.is(BlocosRuinas.LASTRO_INCLINADO)
+						|| aqui.is(BlocosRuinas.CASCALHO_INCLINADO)) {
 					mestre = cel;
 				}
 			}

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.Trelica;
@@ -13,6 +14,7 @@ import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoNaPassagem.PisoDaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoSolto;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
+import com.devilsden.ruinas.estrada.PlanoDaFerrovia;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho.Lugar;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho.Tipo;
@@ -47,7 +49,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * z + 108: inteira, só os dormentes, só o lastro e inteira de novo; na virada, as curvas só com o lastro). O chão vira
  * cascalho e o ar acima é limpo; cada dono ganha o
  * lastro nas 8 vizinhas (1 ou 2 px abaixo do dono mais baixo em volta: GeometriaDoTrilho.topoDaVizinha) e o bloco cheio
- * embaixo. Não gera terreno: é só para olhar.
+ * embaixo. Desde a beira da via (08/10/2026), as rampas ganham a beira inteira como o plano a faz no mundo
+ * (VitrineDoTrilho.beira): a coroa de fora do dono, o ombro e a berma no lastro e no cascalho inclinados, sem degrau ao longo
+ * delas. Não gera terreno: é só para olhar.
  */
 final class VitrineDaFerrovia {
 	private static final int FLAGS = Block.UPDATE_CLIENTS;
@@ -96,6 +100,19 @@ final class VitrineDaFerrovia {
 					vizinhas.merge(BlockPos.asLong(l.x() + dx, 0, l.z() + dz), l.topo(), Math::min);
 				}
 			}
+		}
+		// a beira das rampas (08/10/2026): o lastro e o cascalho inclinados, pelos cantos (VitrineDoTrilho.beira), no lugar das camadas
+		List<VitrineDoTrilho.Beira> beira = VitrineDoTrilho.beira();
+		for (VitrineDoTrilho.Beira b : beira) {
+			vizinhas.remove(BlockPos.asLong(b.x(), 0, b.z()));
+			boolean cascalhoNaBerma = b.faixa() == PlanoDaFerrovia.Faixa.BERMA;
+			BlockState cama = cascalhoNaBerma ? cascalho : lastro;
+			int x = ox + b.x(), z = oz + b.z(), yt = y0 + b.dy();
+			for (int k = y0 - 1; k < yt; k++) {
+				level.setBlock(pos.set(x, k, z), cama, FLAGS);
+			}
+			CamadaInclinada bloco = (CamadaInclinada) (cascalhoNaBerma ? BlocosRuinas.CASCALHO_INCLINADO : BlocosRuinas.LASTRO_INCLINADO);
+			level.setBlock(pos.set(x, yt, z), bloco.estado(b.nivel(), b.cantos()), FLAGS);
 		}
 		for (Map.Entry<Long, Integer> e : vizinhas.entrySet()) {
 			int x = ox + BlockPos.getX(e.getKey()), z = oz + BlockPos.getZ(e.getKey());

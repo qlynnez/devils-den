@@ -1,5 +1,6 @@
 package com.devilsden.ruinas.estrada;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -669,6 +670,75 @@ class PlanoDoMetroTest {
 		assertTrue(noLastro > 20, "só " + noLastro + " emendas no arrancado só com o lastro");
 	}
 
+	/** Os 4 cantos (px absolutos, a ordem do CantosDoLastro) do lastro inclinado da coluna perto da linha da via, ou null. */
+	private static int[] inclinado(Coluna c, int linha) {
+		for (Faixa f : c.faixas()) {
+			if (f.material() == Material.LASTRO_INCLINADO && f.y0() >= linha - 3 && f.y1() <= linha + 2) {
+				int[] k = CantosDoLastro.noBloco(PlanoDoMetro.nivelDoInclinado(f.v()), PlanoDoMetro.cantosDoInclinado(f.v()));
+				return new int[] {16 * f.y0() + k[0], 16 * f.y0() + k[1], 16 * f.y0() + k[2], 16 * f.y0() + k[3]};
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A BEIRA DO METRÔ (08/10/2026, a beira da via: as fotos do teste_m4n mostravam, no metrô, a coluna do meio da rasa com uma
+	 * marca escura a cada fileira da rampa, tr_metro_so_lastro.png): toda coluna de lastro de fora do dono (as vizinhas da
+	 * coroa, a coluna do meio da rasa e a de dentro do tubo da funda) leva o lastro inclinado, e os cantos da borda que duas
+	 * fileiras vizinhas dividem são os mesmos (0 px, também na divisa dos blocos); com as camadas de antes (a vizinha 1 ou 2 px
+	 * abaixo da borda mais baixa da fileira, de 2 em 2 px: a conta de antes, GeometriaDoTrilho.topoDaVizinha), o degrau de 2 px
+	 * a cada fileira da rampa.
+	 */
+	@Test
+	void aBeiraDoMetroNaoTemDegrau() {
+		int emendas = 0, divisas = 0, naRampa = 0, colunas = 0, degrausAntes = 0, maiorAntes = 0;
+		for (long semente : new long[] {31337, 4242, 77}) {
+			PlantaDaMetropole p = planta(600, semente);
+			PlantaDoMetro m = p.metro();
+			if (m == null) {
+				continue;
+			}
+			Colunas cols = new Colunas(m);
+			for (Linha l : m.linhas()) {
+				for (int lado = -8; lado <= 8; lado++) {
+					int[] antes = null;
+					int antesVelho = Integer.MIN_VALUE;
+					for (int s = l.de(); s <= l.ate(); s++) {
+						int menor = Math.min(l.bordaAntes(s), l.bordaDepois(s));
+						Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
+						int[] k = c == null ? null : inclinado(c, GeometriaDoTrilho.linhaDoDono(menor));
+						if (k == null) {
+							antes = null;
+							antesVelho = Integer.MIN_VALUE;
+							continue;
+						}
+						colunas++;
+						int velho = GeometriaDoTrilho.topoDaVizinha(menor);
+						if (antes != null) {
+							// a borda dividida: os cantos da frente da fileira de trás e os de trás desta
+							int[] tras = l.norteSul() ? new int[] {antes[3], antes[2]} : new int[] {antes[1], antes[2]};
+							int[] aqui = l.norteSul() ? new int[] {k[0], k[1]} : new int[] {k[0], k[3]};
+							assertArrayEquals(tras, aqui, "um degrau na beira do metrô entre as fileiras " + (s - 1) + " e " + s + " (lado " + lado + ")");
+							emendas++;
+							divisas += CantosDoLastro.linha(Math.min(Math.min(antes[0], antes[1]), Math.min(antes[2], antes[3])))
+									!= CantosDoLastro.linha(Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]))) ? 1 : 0;
+							naRampa += l.bordaAntes(s) != l.bordaDepois(s) ? 1 : 0;
+							degrausAntes += velho != antesVelho ? 1 : 0;
+							maiorAntes = Math.max(maiorAntes, Math.abs(velho - antesVelho));
+						}
+						antes = k;
+						antesVelho = velho;
+					}
+				}
+			}
+		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] a beira do metrô: %d colunas de lastro inclinado, %d emendas de fileira a fileira (%d na rampa, %d na "
+				+ "divisa dos blocos), 0 degraus; com as camadas de antes, %d degraus, o maior %d px%n", colunas, emendas, naRampa, divisas, degrausAntes,
+				maiorAntes);
+		assertTrue(emendas > 1000 && naRampa > 100 && divisas > 5, emendas + " " + naRampa + " " + divisas);
+		assertTrue(degrausAntes > 100 && maiorAntes >= 2, "as camadas de antes não tinham degrau: o teste não separa nada");
+	}
+
 	/** O estado (PlanoDoMetro.TRILHO_INTEIRO, SO_DORMENTES, SO_LASTRO) do TRILHO da via de rumo 'norteSul' na coluna, ou −1. */
 	private static int estadoDoDono(Coluna c, boolean norteSul) {
 		for (Faixa f : c.faixas()) {
@@ -681,11 +751,12 @@ class PlanoDoMetroTest {
 
 	/**
 	 * A coluna de lastro do lado de dentro de cada via da funda (|l| = 2, entre a parede do meio e a vizinha da coroa) fica
-	 * na altura das vizinhas, 1 ou 2 px abaixo da borda mais baixa da fileira (GeometriaDoTrilho.topoDaVizinha), nunca no
-	 * plano da laje do dono nem acima dela: a laje passa 0,5 px para dentro dessa coluna (MEIA_LAJE = 24,5 px do eixo), e o
-	 * topo antigo (o meio da fileira, de 2 em 2 px) ficava até 2 px acima da laje no começo de cada fileira da rampa (o
-	 * serrilhado ao lado da via lisa) e no plano dela nos trechos planos (as faces brigavam) (⛑ 07/10/2026, a revisão da via
-	 * contínua). Só o túnel: na estação, a coluna 2 é a borda da plataforma.
+	 * na altura das vizinhas, nunca no plano da laje do dono nem acima dela: a laje passa 0,5 px para dentro dessa coluna
+	 * (MEIA_LAJE = 24,5 px do eixo), e o topo antigo (o meio da fileira, de 2 em 2 px) ficava até 2 px acima da laje no começo
+	 * de cada fileira da rampa (o serrilhado ao lado da via lisa) e no plano dela nos trechos planos (as faces brigavam) (⛑
+	 * 07/10/2026, a revisão da via contínua). Desde a beira da via (08/10/2026), o lastro inclinado: os cantos de cada borda da
+	 * fileira 2 px abaixo dela (PlanoDaFerrovia.canto), o mesmo plano da laje (antes, as camadas 1 ou 2 px abaixo da borda mais
+	 * baixa, GeometriaDoTrilho.topoDaVizinha). Só o túnel: na estação, a coluna 2 é a borda da plataforma.
 	 */
 	@Test
 	void aColunaDeDentroDoTuboFicaAbaixoDaLaje() {
@@ -710,16 +781,17 @@ class PlanoDoMetroTest {
 					for (int lado : new int[] {-2, 2}) {
 						Coluna c = cols.em(l.x(s, lado), l.z(s, lado));
 						assertNotNull(c, "sem a coluna de dentro em " + s);
-						// o topo do lastro na coluna, perto do dono (a outra linha, num cruzamento, fica longe: uma debaixo da outra)
-						int topo = Integer.MIN_VALUE;
-						for (Faixa f : c.faixas()) {
-							if (f.material() == Material.LASTRO && f.y0() >= linha - 3 && f.y1() <= linha + 2) {
-								topo = Math.max(topo, f.v() >= 8 ? 16 * f.y1() + 16 : 16 * f.y0() + GeometriaDoTrilho.alturaDasCamadas(f.v()));
-							}
+						// o lastro inclinado na coluna, perto do dono (a outra linha, num cruzamento, fica longe: uma debaixo da outra)
+						int[] k = inclinado(c, linha);
+						assertTrue(k != null, "sem o lastro inclinado na coluna de dentro em " + s);
+						int antes = PlanoDaFerrovia.canto(PlanoDaFerrovia.Faixa.COROA, l.bordaAntes(s)), depois = PlanoDaFerrovia.canto(PlanoDaFerrovia.Faixa.COROA,
+								l.bordaDepois(s));
+						assertArrayEquals(l.norteSul() ? new int[] {antes, antes, depois, depois} : new int[] {antes, depois, depois, antes}, k,
+								"a coluna de dentro em " + s + " fora da altura das vizinhas");
+						for (int i = 0; i < 4; i++) {
+							assertTrue(k[i] < Math.max(l.bordaAntes(s), l.bordaDepois(s)) && k[i] <= menor + 2 - PlanoDaFerrovia.VIZINHA_ABAIXO,
+									"a coluna de dentro em " + s + " (" + k[i] + " px) não fica abaixo da laje (" + menor + " px)");
 						}
-						assertTrue(topo != Integer.MIN_VALUE, "sem o lastro na coluna de dentro em " + s);
-						assertTrue(topo < menor, "a coluna de dentro em " + s + " (" + topo + " px) não fica abaixo da laje (" + menor + " px)");
-						assertEquals(GeometriaDoTrilho.topoDaVizinha(menor), topo, "a coluna de dentro em " + s + " fora da altura das vizinhas");
 						conferidas++;
 						naRampa += l.bordaAntes(s) != l.bordaDepois(s) ? 1 : 0;
 					}

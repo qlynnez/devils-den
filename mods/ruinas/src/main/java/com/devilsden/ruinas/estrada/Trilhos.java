@@ -1,6 +1,7 @@
 package com.devilsden.ruinas.estrada;
 
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.Trelica;
@@ -32,10 +33,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * crateras e as ravinas; o bioma; o bloco da pista onde o trilho é embutido), o que a Estrada deste chunk já pôs.
  *
  * O que vai em cada coluna (Coluna.y() e Coluna.nivel(): no dono, o bloco da linha do topo mais baixo do passo e o nível
- * de 2 a 17 px, com a rampa; nas camadas, o topo T de 2 em 2 px, o bloco Y = ⌊T/16⌋ e n = (T mod 16)/2 camadas; o
- * tabuleiro, o túnel e a treliça contam da linha da via, PlanoDaFerrovia.linhaDaVia):
+ * de 2 a 17 px, com a rampa; no lastro e no cascalho INCLINADOS (a beira da via, 08/10/2026: as vizinhas da coroa, o
+ * ombro e a berma), o bloco do canto mais baixo e o nível dele, de 1 a 16 px, com o padrão dos cantos; nas camadas (só a
+ * medida da beira de antes), o topo T de 2 em 2 px, o bloco Y = ⌊T/16⌋ e n = (T mod 16)/2 camadas; o tabuleiro, o túnel e
+ * a treliça contam da linha da via, PlanoDaFerrovia.linhaDaVia):
  * - LEITO e PÁTIO: o aterro do bioma do chão até Y − 2, a cama cheia em Y − 1 (LASTRO na coroa e no ombro, CASCALHO na
- *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou as camadas; acima, limpo
+ *   berma) e, em Y, o bloco dono (o TRILHO, o TRILHO_NA_CURVA ou o PARA_CHOQUE, no nível n) ou o inclinado; acima, limpo
  *   (a árvore cortada cai: Estrada.limparAcima). Num vão de verdade maior que ATERRO_MAXIMO (a cratera, a ravina), o
  *   pontilhão: o tabuleiro de concreto em Y − 1 e um pilar a cada 16 blocos (nenhum debaixo da ponte da rodovia); sem
  *   berma. O talude: a rampa da Estrada.
@@ -162,7 +165,8 @@ public final class Trilhos {
 
 	/**
 	 * O topo da coluna em Y: o bloco dono (pelo estado da via: o nível e a rampa do passo, a via contínua; o só com o lastro
-	 * também, desde 08/10/2026) ou as camadas. Diz se pôs algo em Y.
+	 * também, desde 08/10/2026), o lastro ou o cascalho inclinado (a beira da via, 08/10/2026: o nível e os cantos do plano) ou
+	 * as camadas. Diz se pôs algo em Y.
 	 */
 	private static boolean topo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Coluna c, int y, Block cama) {
 		BlockState s = null;
@@ -179,6 +183,10 @@ public final class Trilhos {
 								(n - GeometriaDoTrilho.NIVEL_DO_DONO_DE) / GeometriaDoTrilho.CAMADA)))
 						.setValue(Trilho.DORMENTE, c.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
 			};
+		} else if (c.inclinada()) {
+			// a beira da via (08/10/2026): o lastro ou o cascalho inclinado, pelos cantos (o nível é o canto mais baixo, de 1 a 16)
+			CamadaInclinada b = (CamadaInclinada) (cama == BlocosRuinas.CASCALHO ? BlocosRuinas.CASCALHO_INCLINADO : BlocosRuinas.LASTRO_INCLINADO);
+			s = b.estado(n, c.cantos());
 		} else if (n > 0) {
 			s = cama.defaultBlockState().setValue(Camadas.CAMADAS, n);
 		}
@@ -460,14 +468,15 @@ public final class Trilhos {
 
 	// ------------------------------------------------------------------------------------ os soltos
 	/**
-	 * O trilho solto na berma, em cima do chão firme (como o poste caído da Estrada). Onde a berma é de camadas (o
-	 * cascalho de meio bloco), ele fica no lugar delas, deitado no bloco cheio de baixo: a camada não é firme por cima.
+	 * O trilho solto na berma, em cima do chão firme (como o poste caído da Estrada). Onde a berma é de camadas ou do
+	 * cascalho inclinado (a beira da via, 08/10/2026), ele fica no lugar dela, deitado no bloco cheio de baixo: o topo dela não
+	 * é firme por cima (a colisão vai só até o canto mais baixo).
 	 */
 	private static void solto(WorldGenLevel level, BlockPos.MutableBlockPos pos, Solto s) {
 		int chao = Estrada.chao(level, pos, s.x(), s.z());
 		BlockState topo = level.getBlockState(pos.set(s.x(), chao, s.z()));
 		int y = chao + 1;
-		if (topo.getBlock() instanceof Camadas && topo.getValue(Camadas.CAMADAS) < 8) {
+		if (topo.getBlock() instanceof Camadas && topo.getValue(Camadas.CAMADAS) < 8 || topo.getBlock() instanceof CamadaInclinada) {
 			y = chao;
 		}
 		if (!level.getBlockState(pos.set(s.x(), y - 1, s.z())).isFaceSturdy(level, pos, Direction.UP)) {

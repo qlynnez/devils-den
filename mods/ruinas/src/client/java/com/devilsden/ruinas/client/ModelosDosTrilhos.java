@@ -14,11 +14,13 @@ import org.joml.Vector3f;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
+import com.devilsden.ruinas.bloco.CamadaInclinada;
 import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.Trilho;
 import com.devilsden.ruinas.bloco.TrilhoNaCurva;
 import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoSolto;
+import com.devilsden.ruinas.estrada.CantosDoLastro;
 import com.devilsden.ruinas.estrada.FormasDoTrilho;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Caixa;
@@ -51,7 +53,9 @@ import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -86,6 +90,11 @@ import net.minecraft.world.level.block.state.BlockState;
  *   só na lista sem lado (o jogo esconde só os das listas de lado: ModelBlockRenderer.tesselateWithoutAO pergunta o
  *   Block.shouldRenderFace só para elas), e o FaceBakery nem lê a face de corte do BlockElementFace do assar. O
  *   LuzDaViaTest.oClienteNaoEscondeFaceDaVia lê este arquivo e reprova se a getQuads passar a devolver quads num lado.
+ * - A BEIRA DA VIA (08/10/2026, o pendente das fotos finais do teste_m4n): o LASTRO_INCLINADO e o CASCALHO_INCLINADO têm um
+ *   modelo só por bloco ({@link LastroInclinado}), que monta os quads de cada estado (o nível e o padrão dos cantos) pela conta
+ *   pura CantosDoLastro.faces: o topo pelos 4 cantos e os 4 lados do pé à aresta de cima, os lados já inclinados pela luz da
+ *   via. Sem a oclusão de ambiente (a face de cima acesa como a laje do dono: as camadas, com a do jogo, saíam mais escuras
+ *   que ela) e nada nas listas de lado, como a via.
  */
 public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	private static final Map<Lado, Direction> DIRECAO = new EnumMap<>(Map.of(Lado.CIMA, Direction.UP, Lado.BAIXO, Direction.DOWN, Lado.NORTE,
@@ -114,6 +123,14 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 				r.setModel(s, curva);
 			}
 		});
+		for (Block b : List.of(BlocosRuinas.LASTRO_INCLINADO, BlocosRuinas.CASCALHO_INCLINADO)) {
+			LastroInclinado m = new LastroInclinado(b == BlocosRuinas.CASCALHO_INCLINADO ? "cascalho" : "lastro");
+			contexto.registerBlockStateResolver(b, r -> {
+				for (BlockState s : r.block().getStateDefinition().getPossibleStates()) {
+					r.setModel(s, m);
+				}
+			});
+		}
 		contexto.registerBlockStateResolver(BlocosRuinas.TRILHO_NA_PASSAGEM, r -> {
 			for (BlockState s : r.block().getStateDefinition().getPossibleStates()) {
 				r.setModel(s, um(Chave.passagem(s.getValue(TrilhoNaPassagem.FORMA), s.getValue(TrilhoNaPassagem.METADE),
@@ -388,6 +405,134 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 		@Override
 		public TextureAtlasSprite getParticleIcon() {
 			return this.sprites.get("lastro");
+		}
+
+		@Override
+		public ItemTransforms getTransforms() {
+			return ItemTransforms.NO_TRANSFORMS;
+		}
+
+		@Override
+		public ItemOverrides getOverrides() {
+			return ItemOverrides.EMPTY;
+		}
+	}
+
+	/**
+	 * O modelo do lastro (ou do cascalho) inclinado, a beira da via (08/10/2026): um só para todos os estados do bloco. Assa
+	 * uma vez (o {@link LastroAssado}, com a textura), e ele monta os quads de cada estado quando ele aparece.
+	 */
+	static final class LastroInclinado implements UnbakedModel {
+		private final String textura;
+		private LastroAssado assado;
+
+		LastroInclinado(String textura) {
+			this.textura = textura;
+		}
+
+		@Override
+		public Collection<ResourceLocation> getDependencies() {
+			return List.of();
+		}
+
+		@Override
+		public void resolveParents(Function<ResourceLocation, UnbakedModel> pais) {
+		}
+
+		@Override
+		public synchronized BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState estado, ResourceLocation nome) {
+			if (this.assado == null) {
+				this.assado = new LastroAssado(sprites.apply(material(this.textura)));
+			}
+			return this.assado;
+		}
+	}
+
+	/**
+	 * Os quads de cada estado do inclinado (o nível × o padrão dos cantos), montados na primeira vez pela conta pura
+	 * CantosDoLastro.faces (a mesma que o BeiraDaViaTest confere): a posição, a UV na textura (com o encolhimento do FaceBakery,
+	 * para a borda do atlas não vazar) e a direção (a de cima, pela conta do jogo: FaceBakery.calculateFacing).
+	 */
+	static final class LastroAssado implements BakedModel {
+		private final TextureAtlasSprite sprite;
+		private final Map<Integer, List<BakedQuad>> quads = new ConcurrentHashMap<>();
+
+		LastroAssado(TextureAtlasSprite sprite) {
+			this.sprite = sprite;
+		}
+
+		@Override
+		public List<BakedQuad> getQuads(BlockState estado, Direction lado, RandomSource sorte) {
+			// nada nas listas de lado, como a via: os lados sobem até a aresta de cima, e o vizinho cheio esconderia a face inteira
+			if (lado != null) {
+				return List.of();
+			}
+			int nivel = estado == null ? 16 : estado.getValue(CamadaInclinada.NIVEL);
+			int cantos = estado == null ? 0 : estado.getValue(CamadaInclinada.CANTOS);
+			int k = nivel * CantosDoLastro.PADROES + cantos;
+			List<BakedQuad> q = this.quads.get(k);
+			if (q == null) {
+				List<BakedQuad> novos = this.montar(nivel, cantos);
+				q = this.quads.putIfAbsent(k, novos);
+				if (q == null) {
+					q = novos;
+				}
+			}
+			return q;
+		}
+
+		private List<BakedQuad> montar(int nivel, int cantos) {
+			List<BakedQuad> saida = new ArrayList<>();
+			float f = this.sprite.uvShrinkRatio();
+			for (CantosDoLastro.Face face : CantosDoLastro.faces(nivel, cantos)) {
+				double u0 = Double.MAX_VALUE, u1 = -Double.MAX_VALUE, v0 = Double.MAX_VALUE, v1 = -Double.MAX_VALUE;
+				for (double[] uv : face.uv()) {
+					u0 = Math.min(u0, uv[0]);
+					u1 = Math.max(u1, uv[0]);
+					v0 = Math.min(v0, uv[1]);
+					v1 = Math.max(v1, uv[1]);
+				}
+				float uc = (float) (u0 + u1) / 2, vc = (float) (v0 + v1) / 2;
+				int[] v = new int[32];
+				for (int i = 0; i < 4; i++) {
+					int j = i * 8;
+					double[] p = face.v()[i];
+					v[j] = Float.floatToRawIntBits((float) (p[0] / 16));
+					v[j + 1] = Float.floatToRawIntBits((float) (p[1] / 16));
+					v[j + 2] = Float.floatToRawIntBits((float) (p[2] / 16));
+					v[j + 3] = -1;
+					v[j + 4] = Float.floatToRawIntBits(this.sprite.getU(Mth.lerp(f, (float) face.uv()[i][0], uc)));
+					v[j + 5] = Float.floatToRawIntBits(this.sprite.getV(Mth.lerp(f, (float) face.uv()[i][1], vc)));
+				}
+				Direction d = face.direcao() == CantosDoLastro.CIMA ? FaceBakery.calculateFacing(v) : Direction.from3DDataValue(face.direcao());
+				saida.add(new BakedQuad(v, -1, d, this.sprite, true));
+			}
+			return List.copyOf(saida);
+		}
+
+		@Override
+		public boolean useAmbientOcclusion() {
+			return false;
+		}
+
+		@Override
+		public boolean isGui3d() {
+			return true;
+		}
+
+		@Override
+		public boolean usesBlockLight() {
+			return true;
+		}
+
+		@Override
+		public boolean isCustomRenderer() {
+			return false;
+		}
+
+		@Override
+		public TextureAtlasSprite getParticleIcon() {
+			return this.sprite;
 		}
 
 		@Override

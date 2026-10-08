@@ -1,5 +1,6 @@
 package com.devilsden.ruinas.estrada;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -107,10 +108,17 @@ class PlanoDaFerroviaTest {
 					if (a <= 2) {
 						assertEquals(menor, c.topoDaVia(), "o topo da via na vizinha em " + c.x() + ", " + c.z());
 					}
-					int esperado = c.dono() ? menor : a <= 1 ? GeometriaDoTrilho.topoDaVizinha(menor) : a == 2 ? GeometriaDoTrilho.topoDaVizinha(menor) - 4
-							: o.topo(c.x()) - 8;
+					// a beira da via (08/10/2026): fora do dono, o lastro e o cascalho inclinados, com os cantos de cada borda do passo a
+					// PlanoDaFerrovia.canto dela (a coroa 2 px abaixo, o ombro 6, a berma 10); o topo é o canto mais baixo. Antes, as camadas
+					// (a vizinha 1 ou 2 px abaixo da borda mais baixa, de 2 em 2 px; o ombro 4 px abaixo dela; a berma pela estação)
+					int esperado = c.dono() ? menor : a <= 3 ? PlanoDaFerrovia.canto(c.faixa(), menor) : o.topo(c.x()) - 8;
 					// desde o lastro contínuo (08/10/2026), também o dono só com o lastro fica na borda mais baixa (antes, nas camadas)
 					assertEquals(esperado, c.topo(), "o topo em " + c.x() + ", " + c.z());
+					if (!c.dono() && c.faixa() != Faixa.TALUDE) {
+						int oeste = PlanoDaFerrovia.canto(c.faixa(), o.topoNaBorda(c.x() - 0.5)), leste = PlanoDaFerrovia.canto(c.faixa(), o.topoNaBorda(c.x() + 0.5));
+						assertTrue(c.inclinada(), "sem o inclinado em " + c.x() + ", " + c.z());
+						assertArrayEquals(new int[] {oeste, leste, leste, oeste}, c.cantosNoMundo(), "os cantos em " + c.x() + ", " + c.z());
+					}
 					assertEquals(c.z() == 0, c.dono(), "o dono fica no eixo");
 					if (c.dono()) {
 						assertEquals(FormasDoTrilho.reta(0), c.forma());
@@ -128,7 +136,9 @@ class PlanoDaFerroviaTest {
 	 * O passo de cada dono contra a coluna (a via contínua): a coluna da coroa e do ombro que um dono desenha por cima (o
 	 * passo dele encosta nela, trilho.md 2) fica abaixo da laje dele, nunca no plano dela (as faces de cima brigariam) nem
 	 * acima (a camada furaria a laje e cobriria os dormentes); e a da coroa fica no máximo 2 px abaixo do dono mais baixo que
-	 * encosta (a laje cobre a fresta: a base dela vai até o pé do bloco do dono).
+	 * encosta (a laje cobre a fresta: a base dela vai até o pé do bloco do dono). Desde a beira da via (08/10/2026), a coluna
+	 * de fora do dono leva o lastro inclinado, e cada canto dele fica na conta do ponto (PlanoDaFerrovia.canto pelo topo do
+	 * lastro contínuo ali); o ponto a ponto debaixo da laje é do BeiraDaViaTest.
 	 */
 	private static void nenhumDormenteVoando(FerroviaNoChao f, Trilho t, double s0, double s1, String nome) {
 		ObrasDoTrilho o = f.obras(t);
@@ -161,7 +171,16 @@ class PlanoDaFerroviaTest {
 						}
 					}
 				}
-				if (!c.dono() && c.faixa() == Faixa.COROA && encostam > 0) {
+				if (!c.dono() && c.inclinada()) {
+					// a beira da via (08/10/2026): cada canto na conta do ponto dele (o topo do lastro contínuo ali, menos o da faixa);
+					// a folga e a fresta debaixo da laje, ponto a ponto, no BeiraDaViaTest
+					int[] k = c.cantosNoMundo();
+					for (int i = 0; i < 4; i++) {
+						double cx = c.x() + (i == 1 || i == 2 ? 1 : 0), cz = c.z() + (i >= 2 ? 1 : 0);
+						double h = o.topoDoLastro(Povoados.posicao(t.trecho(), cx, cz).estacao());
+						assertEquals(PlanoDaFerrovia.canto(c.faixa(), h), k[i], nome + ": o canto " + i + " da coluna " + c.x() + ", " + c.z());
+					}
+				} else if (!c.dono() && c.faixa() == Faixa.COROA && encostam > 0) {
 					assertTrue(c.topo() >= menor - 2, nome + ": a coluna " + c.x() + ", " + c.z() + " mais de 2 px abaixo da laje");
 				}
 				empates += encostam > 1 ? 1 : 0;

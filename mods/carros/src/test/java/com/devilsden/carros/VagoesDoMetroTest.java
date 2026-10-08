@@ -26,6 +26,7 @@ import com.devilsden.ruinas.cidade.PlantaDoMetro.Classe;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Desabamento;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Estacao;
 import com.devilsden.ruinas.cidade.PlantaDoMetro.Linha;
+import com.devilsden.ruinas.estrada.CantosDoLastro;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.PlanoDoMetro;
@@ -208,6 +209,9 @@ class VagoesDoMetroTest {
 				return null;
 			case LASTRO:
 				return new int[] {0, 2 * Math.max(1, Math.min(8, v))};
+			case LASTRO_INCLINADO:
+				// a beira da via (08/10/2026): até o canto mais alto
+				return new int[] {0, CantosDoLastro.topo(PlanoDoMetro.nivelDoInclinado(v), PlanoDoMetro.cantosDoInclinado(v))};
 			case TRILHO:
 				// a via contínua: o lastro até a borda mais alta (o nível e a rampa), o dormente (1 px) e o boleto (2 px); só os
 				// dormentes, sem o boleto; só o lastro (08/10/2026), nenhum dos dois
@@ -242,7 +246,8 @@ class VagoesDoMetroTest {
 
 	/** É a via (o lastro, o trilho)? */
 	private static boolean via(Faixa f) {
-		return f != null && (f.material() == PlanoDoMetro.Material.LASTRO || f.material() == PlanoDoMetro.Material.TRILHO);
+		return f != null && (f.material() == PlanoDoMetro.Material.LASTRO || f.material() == PlanoDoMetro.Material.LASTRO_INCLINADO
+				|| f.material() == PlanoDoMetro.Material.TRILHO);
 	}
 
 	/**

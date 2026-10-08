@@ -1,0 +1,48 @@
+# A beira da via (proposta do agente, 08/10/2026), num mundo NOVO (teste_m4o, a mesma semente e o mesmo lugar do teste_m4n):
+# depois do lastro e do cascalho inclinados nas colunas de fora do dono. As fotos do pendente de antes (tr_so_lastro, tr_rampa,
+# tr_divisa_ao_longo, tr_metro_so_lastro), de novo, e a rampa numa diagonal e a agulha: o ombro e a berma sem as marcas escuras.
+mundo teste_m4o 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 120 0 90
+sincronizar 5000
+comando dd ferrovia ir so_lastro 0 ao_longo 8 2
+sincronizar 6000
+esperar 500
+foto beira_so_lastro
+comando dd ferrovia ir so_lastro 0 lado 8 2
+sincronizar 3000
+esperar 300
+foto beira_so_lastro_lado
+comando dd ferrovia ir rampa 0 ao_longo 16 3
+sincronizar 4000
+esperar 300
+foto beira_rampa
+comando dd ferrovia ir divisa 0 ao_longo 12 2
+sincronizar 4000
+esperar 300
+foto beira_divisa_ao_longo
+comando dd ferrovia ir rampa_diagonal 0 diagonal 8 3
+sincronizar 5000
+esperar 400
+foto beira_diagonal
+comando dd ferrovia ir ramal 0 diagonal 14 5
+sincronizar 5000
+esperar 400
+foto beira_agulha
+comando dd ferrovia ir cortada_beira 0 diagonal 10 4
+sincronizar 5000
+esperar 400
+foto beira_cortada
+comando gamemode spectator
+comando effect give @s minecraft:night_vision 999999 0 true
+comando dd metro ir so_lastro 0 ao_longo 8 2
+sincronizar 6000
+esperar 500
+foto beira_metro
+comando effect clear @s minecraft:night_vision
+comando gamemode creative
+sair

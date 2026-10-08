@@ -84,6 +84,8 @@
   "block.devilsden_ruinas.bicicletario": "Bicicletário",
   "block.devilsden_ruinas.lastro": "Lastro",
   "block.devilsden_ruinas.cascalho": "Cascalho",
+  "block.devilsden_ruinas.lastro_inclinado": "Lastro Inclinado",
+  "block.devilsden_ruinas.cascalho_inclinado": "Cascalho Inclinado",
   "block.devilsden_ruinas.trilho": "Trilho",
   "block.devilsden_ruinas.trilho_na_curva": "Trilho na Curva",
   "block.devilsden_ruinas.trilho_na_passagem": "Trilho na Passagem de Nível",

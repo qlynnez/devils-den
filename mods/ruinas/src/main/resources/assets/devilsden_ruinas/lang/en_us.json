@@ -84,6 +84,8 @@
   "block.devilsden_ruinas.bicicletario": "Bike Rack",
   "block.devilsden_ruinas.lastro": "Track Ballast",
   "block.devilsden_ruinas.cascalho": "Gravel Shoulder",
+  "block.devilsden_ruinas.lastro_inclinado": "Sloped Track Ballast",
+  "block.devilsden_ruinas.cascalho_inclinado": "Sloped Gravel Shoulder",
   "block.devilsden_ruinas.trilho": "Railway Track",
   "block.devilsden_ruinas.trilho_na_curva": "Curved Railway Track",
   "block.devilsden_ruinas.trilho_na_passagem": "Level Crossing Track",

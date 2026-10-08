@@ -38,7 +38,7 @@ class PreviaDosVagoesDoMetroTest {
 
 	private static Color cor(PlanoDoMetro.Material m) {
 		return switch (m) {
-			case LASTRO -> new Color(110, 105, 98);
+			case LASTRO, LASTRO_INCLINADO -> new Color(110, 105, 98);
 			case TRILHO -> new Color(150, 85, 45);
 			case PARA_CHOQUE -> new Color(190, 50, 40);
 			case CALCADA, LAJE_DE_CALCADA -> new Color(185, 180, 170);

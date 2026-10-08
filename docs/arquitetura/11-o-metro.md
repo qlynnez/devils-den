@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
 atualizado: 08/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir)
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; a escada da estação da praça no canto da rotatória (Rotatoria.chaoParaOMetro e chaoDaPraca, PlantaDaMetropole.cabeDoAcesso, desde 07/10/2026; o afundamento longe do círculo dela, Rotatoria.encostaNaRoda); o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões); o lastro contínuo de 08/10/2026 (o dono do arrancado só com o lastro no PlanoDoMetro e a variante do TRILHO com o estado em 2 bits, PlanoDoMetro.trilho e os leitores dela, no ObrasDoMetro, no VagoesDoMetro e nos testes; o so_lastro do metro ir); a beira da via de 08/10/2026 (o Material.LASTRO_INCLINADO e a variante PlanoDoMetro.inclinado, nivelDoInclinado e cantosDoInclinado; no ObrasDoMetro e no solido do VagoesDoMetro; o aBeiraDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -12,8 +12,8 @@ o texto fiel em [[../design/01-capitulo-1-ambientacao]], "O M4A1"). O dono, 06/1
 cidades; nas cidades pequenas, não. Nas grandes cidades, os metrôs interligarão a cidade de forma subterrânea." E a
 decisão D3, 07/10/2026 ([[respostas-do-ajuste-m4a]]): "Apenas as maiores metrópoles terão metrô e estação; as menores
 ficarão sem." Vale também a D1 (a bitola): "Deixe o trilho com 3 blocos de largura, criando um bloco único para ele." O
-metrô usa a mesma via da ferrovia ([[10-a-ferrovia]]): o bloco dono TRILHO, o LASTRO em camadas e o PARA_CHOQUE, na
-mesma bitola larga.
+metrô usa a mesma via da ferrovia ([[10-a-ferrovia]]): o bloco dono TRILHO, o LASTRO (desde a beira da via, 08/10/2026, o
+lastro inclinado nas colunas de fora do dono) e o PARA_CHOQUE, na mesma bitola larga.
 
 **O que existe hoje (07/10/2026): a conta, os blocos, a arte e a construção no chunk, visto no jogo** (as fotos em
 `docs/design/fotos/m4a1c/`, mundo teste_m4i; o dono aprovou o corte em raio 465, o tamanho da rede e a escada atrás
@@ -89,7 +89,8 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
   do asfalto da avenida ali). Desde a via contínua (07/10/2026, [[10-a-ferrovia]], "A via contínua"), a via usa as BORDAS entre as
   fileiras (`Linha.bordas`, px inteiros: a média das cotas das duas fileiras, arredondada; uma ida e uma volta deixam a diferença
   de uma borda à seguinte em até 2 px): o bloco dono de cada fileira fica na linha da borda mais baixa, com o nível (2 a 17 px) e
-  a rampa (até 2 px por fileira: 1 em 8), e sobe de uma borda à outra; as vizinhas, em camadas, 1 ou 2 px abaixo. A coluna de
+  a rampa (até 2 px por fileira: 1 em 8), e sobe de uma borda à outra; as vizinhas, em camadas, 1 ou 2 px abaixo (desde a beira
+  da via, 08/10/2026, o lastro inclinado: os cantos de cada borda 2 px abaixo dela, sem o degrau de 2 px a cada fileira). A coluna de
   lastro fora da coroa fica como as vizinhas: a do meio da rasa e a de dentro do tubo da funda (|l| = 2, entre a parede do meio
   e a via), por onde a laje do dono passa 0,5 px (⛑ 07/10/2026, a revisão da via contínua: a de dentro da funda ficava no
   `topo` da fileira, até 2 px acima da laje no começo de cada fileira da rampa e no plano dela nos trechos planos; o
@@ -116,7 +117,8 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
 ### As seções, bloco a bloco
 l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é o bloco do topo do lastro.
 - **A vala da rasa** (de −5 a 5): a laje de fundo em Y − 2; as duas vias com o eixo em ±2 (a coroa de 3 colunas: o lastro
-  cheio em Y − 1, o TRILHO no dono, o lastro em camadas nas vizinhas; a coluna 0 também de lastro); a passarela em ±4, na
+  cheio em Y − 1, o TRILHO no dono, o lastro em camadas nas vizinhas, inclinado desde a beira da via; a coluna 0 também de
+  lastro); a passarela em ±4, na
   altura do piso do vagão (a cota mais 1,5, de meio em meio bloco); as paredes em ±5; o ar de Y a Y + 5; o teto de Y + 6 a
   Y + 7 (rachado pelo ruído), com a mísula (a escada de concreto de cabeça para baixo) em ±4 e os cabos (o POSTE deitado ao
   longo da linha) em Y + 4. A luminária velha (a do poste) a cada 16 blocos, alternando o lado.
@@ -399,6 +401,7 @@ a amostra do volume (de 2 em 2 px) são feitos de novo no teste, em px; a trava 
 | os vagões | 323: 114 amassados; a ferrugem pouca 105, média 131, muita 87; o vidro inteiro 33, trincado 143, sem 147; as 1.938 portas: fechadas 1.220, meio abertas 206, caídas 125, abertas 387 |
 | no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000. Desde a via contínua (07/10/2026): 632 pivôs a até 0,40 px do trilho (o truque apoiado nos eixos), as rodas a até 0,04 px (o truque inclinado) |
 | a via contínua (07/10/2026) | 3 cidades do PlanoDoMetroTest: 11.414 emendas de fileira a fileira, o bloco dono de uma acabando na altura em que o da seguinte começa (290 na divisa dos blocos), 3.938 donos na rampa (remedido na revisão de 07/10/2026; o texto dizia 3.934), 32 pontas planas (o para-choque); toda estação plana nas bordas de dentro; a lombada mais curta do greide, 157 fileiras. A revisão (07/10/2026): a coluna de dentro do tubo da funda em 3.162 fileiras (1.750 na rampa), todas na altura das vizinhas, abaixo da laje. O lastro contínuo (08/10/2026): as emendas passam pelo arrancado só com o lastro (antes, 130 fileiras da via sem dono, que cortavam a conta); agora 11.554 emendas (296 na divisa dos blocos, 140 tocando o arrancado só com o lastro, 56 donos dele na rampa), 3.994 donos na rampa, 0 fileiras sem dono, 0 degraus |
+| a beira da via (08/10/2026) | 3 cidades do PlanoDoMetroTest (`aBeiraDoMetroNaoTemDegrau`): 29.516 colunas de lastro inclinado (as vizinhas da coroa, a do meio da rasa e a de dentro do tubo da funda), 29.428 emendas de fileira a fileira (10.861 na rampa, 791 na divisa dos blocos), os cantos da borda dividida iguais: 0 degraus; com as camadas de antes (a conta de antes, GeometriaDoTrilho.topoDaVizinha da borda mais baixa), 6.279 degraus de 2 px. A coluna de dentro do tubo da funda (`aColunaDeDentroDoTuboFicaAbaixoDaLaje`), 3.162, com os cantos de cada borda 2 px abaixo dela. No plano das 6 cidades do teste de contagem, 40.128 blocos de lastro inclinado (e 55.854 de lastro, as camas cheias) |
 | o vão | 26.046.720 pontos do volume dos 323 vagões (a caixa com a pele em cima) no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra na via, até o topo da pilha dela, até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 7,19 px fora dele (5,62 antes da revisão, medido só até o topo do próprio bloco; o limite é 10); a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
 | a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam. Desde a via contínua o dono nunca fica no nível 0 ou 1 (2 a 17 px), e nenhum passaria mais (0 de 316): a pilha fica por garantia |
 | o desenho | 1.658 elementos do modelo, de todas as formas e acessórios (o CarrosTest): até 23,00 px de lado, 104,00 na ponta e 60,30 de alto (o vinco do teto leve; a caixa: 23, 104 e 60) |
@@ -487,6 +490,9 @@ não: as fotos vêm com os tipos vagao e trem_* do `/dd metro ir`, num mundo nov
   do dono; o `aViaDoMetroNaoTemDegrau` reprova as fileiras sem dono (eram 130 nas 3 cidades de teste). **O trilho de um rumo ou
   estado trocado** (o trilho em x numa linha norte-sul, os dormentes no lugar do lastro): alguém desmontou a variante do TRILHO à
   mão, com os bits de antes; a conta é a do `PlanoDoMetro.trilho`.
+- **Uma marca escura a cada fileira na coluna do meio da rasa** (a beira da via, 08/10/2026: a foto `tr_metro_so_lastro.png`): a
+  via voltou a pôr as camadas nas vizinhas; o `aBeiraDoMetroNaoTemDegrau` reprova (os cantos da borda que duas fileiras dividem).
+  A variante do inclinado só pela `PlanoDoMetro.inclinado` e os leitores dela.
 - **Os vagões mudam com a ordem dos chunks:** algo da conta deixou de ser só da planta do metrô (a semente); o
   `aOrdemDosChunksNaoMudaNada` pega.
 
