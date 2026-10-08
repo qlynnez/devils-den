@@ -451,6 +451,14 @@ O pedido do M4A2: "O foco inicial será obviamente nos aviões comerciais, para 
 para cada um desses tipos, além de também trabalhar com os graus de ferrugem, amassados e de literal destruição deles, onde
 as partes ficarão espalhadas pelo ambiente."
 
+As três perguntas do plano do M4A2 (`estudos/m4a2/plano.md`, seção 9), respondidas no mesmo dia, nas opções recomendadas:
+1. **Aviões destruídos também fora dos aeroportos:** "Sim, dentro e fora": os destroços na linha de aproximação (em ~15% dos
+   aeroportos) e quedas raras no ermo, longe de tudo.
+2. **Pistas de terra para os teco-tecos:** "Sim, pistas de terra": perto de algumas cidades sem aeroporto, com 1 a 3
+   teco-tecos e um hangarzinho.
+3. **O jato internacional grande (60 m de envergadura) nas vagas de 48 m:** "Vizinha fica vazia": a vaga do lado fica vazia ou
+   recebe um avião menor; o desenho dos aeroportos não muda.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
