@@ -243,4 +243,59 @@ public final class Montagem {
 		}
 		return saida;
 	}
+
+	/**
+	 * As células que o desmontar da seção 'c' tira (ParteDoCarro.desmontar; 'ordem': a dela, Integer.MAX_VALUE sem grupo): as da
+	 * Pegada dela ({x, y, z, altura, raios}), menos as que uma das 'vizinhas' (com as 'ordens' delas) também tem e ganha (a regra do
+	 * dono, ganha: o mesmo que donos). Cada vizinha entra uma vez só, a Pegada dela com os raios num mapa (só nas colunas da seção), e
+	 * só a que pode encostar: as colunas dela (o meio ± o raio da ficha, o canto mais longe das caixas; sem raio, ± ALCANCE) tocam as da
+	 * seção. ⛑ 08/10/2026, a
+	 * revisão do M4A2a: o desmontar refazia a Pegada inteira de cada vizinha para cada célula da seção (de 1.500 a 2.200 Pegadas por
+	 * seção quebrada; de 46 a 143 ms na linha do servidor, com as 13 vizinhas do avião médio).
+	 */
+	public static List<int[]> queSaem(Carro c, int ordem, List<Carro> vizinhas, int[] ordens) {
+		List<int[]> minhas = Pegada.celulasComRaios(c);
+		if (vizinhas.isEmpty() || minhas.isEmpty()) {
+			return minhas;
+		}
+		int x0 = Integer.MAX_VALUE;
+		int x1 = Integer.MIN_VALUE;
+		int z0 = Integer.MAX_VALUE;
+		int z1 = Integer.MIN_VALUE;
+		for (int[] cel : minhas) {
+			x0 = Math.min(x0, cel[0]);
+			x1 = Math.max(x1, cel[0]);
+			z0 = Math.min(z0, cel[2]);
+			z1 = Math.max(z1, cel[2]);
+		}
+		List<Map<Long, Integer>> mapas = new ArrayList<>();
+		List<Integer> ordensDelas = new ArrayList<>();
+		for (int i = 0; i < vizinhas.size(); i++) {
+			Carro o = vizinhas.get(i);
+			double r = o.tipo().raio > 0 ? o.tipo().raio / 16.0 + 0.01 : TipoDeCarro.ALCANCE;
+			if (Math.floor(o.x() + r) < x0 || Math.floor(o.x() - r) > x1 || Math.floor(o.z() + r) < z0 || Math.floor(o.z() - r) > z1) {
+				continue;
+			}
+			Map<Long, Integer> raios = new HashMap<>();
+			// só as colunas da vizinha que caem nas da seção (a Pegada dela recortada)
+			for (int[] cel : Pegada.celulasComRaios(o, x0, x1, z0, z1)) {
+				raios.put(chave(cel[0], cel[1], cel[2]), cel[4]);
+			}
+			mapas.add(raios);
+			ordensDelas.add(ordens[i]);
+		}
+		List<int[]> saem = new ArrayList<>();
+		for (int[] cel : minhas) {
+			long k = chave(cel[0], cel[1], cel[2]);
+			boolean deOutra = false;
+			for (int j = 0; j < mapas.size() && !deOutra; j++) {
+				Integer r = mapas.get(j).get(k);
+				deOutra = r != null && ganha(r, ordensDelas.get(j), cel[4], ordem);
+			}
+			if (!deOutra) {
+				saem.add(cel);
+			}
+		}
+		return saem;
+	}
 }

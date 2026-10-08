@@ -1,5 +1,10 @@
 package com.devilsden.carros;
 
+import static com.devilsden.carros.DesenhoDoModelo.caixas;
+import static com.devilsden.carros.DesenhoDoModelo.cruzam;
+import static com.devilsden.carros.DesenhoDoModelo.cubos;
+import static com.devilsden.carros.DesenhoDoModelo.extras;
+import static com.devilsden.carros.DesenhoDoModelo.noMundo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -27,16 +32,15 @@ import java.util.regex.Pattern;
 
 import javax.imageio.ImageIO;
 
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.carros.DesenhoDoModelo.Caixa3;
+import com.devilsden.carros.DesenhoDoModelo.Cubo;
+import com.devilsden.carros.DesenhoDoModelo.Grupo;
 import com.devilsden.carros.FamiliaDeAviao.Papel;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 
 import net.minecraft.core.Direction;
 
@@ -54,11 +58,9 @@ import net.minecraft.core.Direction;
  * de verdade (a lista vazia) e, uma vez, um dado estragado de propósito (a lista com o problema).
  */
 class AvioesBaseTest {
-	private static final Path MODELOS = Path.of("src/main/resources/assets/devilsden_carros/models/carro");
 	private static final Path TEXTURAS = Path.of("src/main/resources/assets/devilsden_carros/textures/carro");
 	private static final Path AMASSADOS_PY = Path.of("../../lab/amassados.py");
 	private static final FamiliaDeAviao JM = FamiliasDeAviao.porId("jato_medio");
-	private static final Pattern FORMA = Pattern.compile(".*__(frente|traseira|teto|lado_e|lado_d)_([0-9])$");
 	/** O raio de fora da casca da fuselagem (px: lab/veiculos/_aviao.py, R) e a espessura das placas (T). */
 	private static final double CASCA = 31.5;
 	private static final double ESPESSURA = 2;
@@ -66,193 +68,10 @@ class AvioesBaseTest {
 
 	// ============================================================================================ a leitura, na conta do jogo
 
-	/** Um grupo do .bbmodel: o nome, a origem e a rotação (graus, como o Blockbench guarda). */
-	private record Grupo(String nome, float[] origem, float[] rot) {
-	}
-
-	/** Um cubo do .bbmodel: o nome, os grupos (de fora para dentro), o de, o até, a rotação e o pivô, as faces e o uv_offset. */
-	private record Cubo(String nome, List<Grupo> grupos, float[] de, float[] ate, float[] rot, float[] pivo, JsonObject faces, float[] uv) {
-		boolean em(String grupo) {
-			for (Grupo g : this.grupos) {
-				if (g.nome().equals(grupo)) {
-					return true;
-				}
-			}
-			return false;
-		}
-
-		boolean emPrefixo(String prefixo) {
-			for (Grupo g : this.grupos) {
-				if (g.nome().startsWith(prefixo)) {
-					return true;
-				}
-			}
-			return false;
-		}
-
-		boolean emSufixo(String sufixo) {
-			for (Grupo g : this.grupos) {
-				if (g.nome().endsWith(sufixo)) {
-					return true;
-				}
-			}
-			return false;
-		}
-
-		/** A forma da zona do grupo (0 a normal), ou -1 fora das zonas. */
-		int forma() {
-			for (Grupo g : this.grupos) {
-				Matcher m = FORMA.matcher(g.nome());
-				if (m.matches()) {
-					return Integer.parseInt(m.group(2));
-				}
-			}
-			return -1;
-		}
-
-		/** O grupo do acessório (extra_*), ou null. */
-		String extra() {
-			for (Grupo g : this.grupos) {
-				if (g.nome().startsWith("extra_")) {
-					return g.nome();
-				}
-			}
-			return null;
-		}
-
-		/** Da geometria de sempre: nem as formas amassadas, nem os acessórios, nem o vidro trincado, nem o de perto. */
-		boolean normal() {
-			return this.forma() <= 0 && this.extra() == null && !this.em("vidro_trincado") && !this.emPrefixo("perto_");
-		}
-
-		boolean nula(String face) {
-			JsonObject f = this.faces.getAsJsonObject(face);
-			return f == null || f.has("texture") && f.get("texture").isJsonNull();
-		}
-
-		/** O ponto do cubo (px, o espaço do gerador) na conta do jogo: a rotação dele no pivô e a dos grupos, de dentro para fora. */
-		double[] conta(double x, double y, double z) {
-			float[] p = {(float) x, (float) y, (float) z};
-			p = girar(p, this.pivo, this.rot);
-			for (int i = this.grupos.size() - 1; i >= 0; i--) {
-				p = girar(p, this.grupos.get(i).origem(), this.grupos.get(i).rot());
-			}
-			return new double[] {p[0], p[1], p[2]};
-		}
-
-		double[][] cantos() {
-			double[][] c = new double[8][];
-			for (int i = 0; i < 8; i++) {
-				c[i] = this.conta((i & 1) == 0 ? this.de[0] : this.ate[0], (i & 2) == 0 ? this.de[1] : this.ate[1], (i & 4) == 0 ? this.de[2] : this.ate[2]);
-			}
-			return c;
-		}
-
-		/** Os 4 cantos da face (o nome do Blockbench), em volta, na conta do jogo. */
-		double[][] face(String nome) {
-			int eixo = switch (nome) {
-				case "east", "west" -> 0;
-				case "up", "down" -> 1;
-				default -> 2;
-			};
-			float fixo = switch (nome) {
-				case "east" -> this.ate[0];
-				case "west" -> this.de[0];
-				case "up" -> this.ate[1];
-				case "down" -> this.de[1];
-				case "south" -> this.ate[2];
-				default -> this.de[2];
-			};
-			int a = (eixo + 1) % 3;
-			int b = (eixo + 2) % 3;
-			float[][] q = {{this.de[a], this.de[b]}, {this.ate[a], this.de[b]}, {this.ate[a], this.ate[b]}, {this.de[a], this.ate[b]}};
-			double[][] c = new double[4][];
-			for (int i = 0; i < 4; i++) {
-				double[] p = new double[3];
-				p[eixo] = fixo;
-				p[a] = q[i][0];
-				p[b] = q[i][1];
-				c[i] = this.conta(p[0], p[1], p[2]);
-			}
-			return c;
-		}
-	}
-
-	/** A rotação do ModelPart (o Quaternionf.rotationZYX do translateAndRotate) no modelo de X e Y trocados: S·R·S. */
-	private static float[] girar(float[] p, float[] pivo, float[] r) {
-		if (r == null || r[0] == 0 && r[1] == 0 && r[2] == 0) {
-			return p;
-		}
-		Vector3f v = new Vector3f(-(p[0] - pivo[0]), -(p[1] - pivo[1]), p[2] - pivo[2]);
-		new Quaternionf().rotationZYX((float) Math.toRadians(r[2]), (float) Math.toRadians(-r[1]), (float) Math.toRadians(-r[0])).transform(v);
-		return new float[] {pivo[0] - v.x, pivo[1] - v.y, pivo[2] + v.z};
-	}
-
-	private static final Map<TipoDeCarro, JsonObject> JSONS = new EnumMap<>(TipoDeCarro.class);
-	private static final Map<TipoDeCarro, List<Cubo>> CUBOS = new EnumMap<>(TipoDeCarro.class);
-
-	private static JsonObject json(TipoDeCarro t) throws IOException {
-		JsonObject j = JSONS.get(t);
-		if (j == null) {
-			// get, calcular fora, putIfAbsent; só os aviões ficam guardados (os 31 de antes são lidos uma vez, no teste das
-			// variantes: guardar todos passaria da memória do processo dos testes, e os testes que vêm depois caíam)
-			JsonObject novo = JsonParser.parseString(Files.readString(MODELOS.resolve(t.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
-			if (!t.aviao()) {
-				return novo;
-			}
-			JSONS.putIfAbsent(t, novo);
-			j = JSONS.get(t);
-		}
-		return j;
-	}
-
 	/** Solta os modelos guardados no fim (a classe fica carregada até o fim dos testes do mod). */
 	@AfterAll
 	static void soltar() {
-		JSONS.clear();
-		CUBOS.clear();
-	}
-
-	private static List<Cubo> cubos(TipoDeCarro t) throws IOException {
-		List<Cubo> c = CUBOS.get(t);
-		if (c == null) {
-			JsonObject j = json(t);
-			Map<String, JsonObject> porUuid = new HashMap<>();
-			for (JsonElement e : j.getAsJsonArray("elements")) {
-				porUuid.put(e.getAsJsonObject().get("uuid").getAsString(), e.getAsJsonObject());
-			}
-			List<Cubo> novos = new ArrayList<>();
-			for (JsonElement g : j.getAsJsonArray("outliner")) {
-				percorrer(g.getAsJsonObject(), new ArrayList<>(), porUuid, novos);
-			}
-			CUBOS.putIfAbsent(t, List.copyOf(novos));
-			c = CUBOS.get(t);
-		}
-		return c;
-	}
-
-	private static void percorrer(JsonObject g, List<Grupo> cima, Map<String, JsonObject> porUuid, List<Cubo> saida) {
-		List<Grupo> estes = new ArrayList<>(cima);
-		estes.add(new Grupo(g.get("name").getAsString(), numeros(g, "origin"), g.has("rotation") ? numeros(g, "rotation") : null));
-		for (JsonElement f : g.getAsJsonArray("children")) {
-			if (f.isJsonPrimitive()) {
-				JsonObject el = porUuid.get(f.getAsString());
-				saida.add(new Cubo(el.get("name").getAsString(), List.copyOf(estes), numeros(el, "from"), numeros(el, "to"),
-						el.has("rotation") ? numeros(el, "rotation") : null, el.has("origin") ? numeros(el, "origin") : new float[3],
-						el.getAsJsonObject("faces"), numeros(el, "uv_offset")));
-			} else {
-				percorrer(f.getAsJsonObject(), estes, porUuid, saida);
-			}
-		}
-	}
-
-	private static float[] numeros(JsonObject o, String chave) {
-		JsonArray a = o.getAsJsonArray(chave);
-		float[] n = new float[a.size()];
-		for (int i = 0; i < n.length; i++) {
-			n[i] = a.get(i).getAsFloat();
-		}
-		return n;
+		DesenhoDoModelo.soltar();
 	}
 
 	private static List<TipoDeCarro> avioes() {
@@ -263,17 +82,6 @@ class AvioesBaseTest {
 			}
 		}
 		return a;
-	}
-
-	/** Os nomes dos acessórios do tipo (os grupos extra_* de cima do modelo). */
-	private static List<String> extras(TipoDeCarro t) throws IOException {
-		List<String> n = new ArrayList<>();
-		for (JsonElement g : json(t).getAsJsonArray("outliner").get(0).getAsJsonObject().getAsJsonArray("children")) {
-			if (g.isJsonObject() && g.getAsJsonObject().get("name").getAsString().startsWith("extra_")) {
-				n.add(g.getAsJsonObject().get("name").getAsString().substring(6));
-			}
-		}
-		return n;
 	}
 
 	/** O acessório do cubo está ligado nesses bits? (o cubo sem acessório, sempre) */
@@ -321,13 +129,6 @@ class AvioesBaseTest {
 		return new Aviao(partes, c);
 	}
 
-	/** O ponto do modelo da seção (px, o espaço do gerador) no mundo (blocos): o desenho do CarroRenderer (a pose, a escala). */
-	private static double[] noMundo(Carro c, double[] p) {
-		double e = c.tipo().escala;
-		double[] w = Postura.matriz(c).noMundo(p[0] * e / 16, p[1] * e / 16, p[2] * e / 16);
-		return new double[] {c.x() + w[0], c.chao() + w[1], c.z() + w[2]};
-	}
-
 	private static double dist(double[] a, double[] b) {
 		return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
 	}
@@ -343,76 +144,124 @@ class AvioesBaseTest {
 		// (na conta do jogo, vezes a escala), a altura das caixas, os grupos que o desenho usa
 		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
-			double[] min = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE};
-			double[] max = {-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
-			for (Cubo c : cubos(t)) {
-				if (!c.normal() || c.emPrefixo("vidro_") || c.em("rodas") || c.em("aros") || Arrays.equals(c.de(), c.ate())) {
-					continue;
-				}
-				for (double[] p : c.cantos()) {
-					for (int i = 0; i < 3; i++) {
-						min[i] = Math.min(min[i], p[i] * t.escala);
-						max[i] = Math.max(max[i], p[i] * t.escala);
-					}
-				}
-			}
-			if (t.largura != (int) Math.ceil(max[0] - min[0] - 1e-6)) {
-				problemas.add(t + ": a largura " + t.largura + " e o modelo " + (max[0] - min[0]));
-			}
-			if (t.comprimento != (int) Math.ceil(max[2] - min[2] - 1e-6)) {
-				problemas.add(t + ": o comprimento " + t.comprimento + " e o modelo " + (max[2] - min[2]));
-			}
-			int alto = Integer.MIN_VALUE;
-			for (int[] k : t.caixasDoAviao()) {
-				alto = Math.max(alto, k[4]);
-			}
-			assertEquals(alto, t.alturaMaxima(), t + ": a altura é a da caixa mais alta");
-			// os grupos de cima que o desenho lê (o CarroRenderer tolera os dos carros faltando; o gerador escreve vazios)
-			Set<String> grupos = new HashSet<>();
-			for (Cubo c : cubos(t)) {
-				for (Grupo g : c.grupos()) {
-					grupos.add(g.nome());
-				}
-			}
-			for (String e : extras(t)) {
-				assertTrue(t.bit(e) != 0, t + ": o acessório " + e + " do modelo não está na ficha");
-			}
-			assertTrue(grupos.contains("carro"), t + ": o grupo carro");
-			// a seção não tem as rodas dos carros (as do trem são acessórios): o grupo das rodas fica vazio
-			for (Cubo c : cubos(t)) {
-				assertFalse(c.em("rodas") || c.em("aros"), t + ": uma peça nas rodas dos carros");
-			}
+			problemas.addAll(medidas(t, cubos(t), t.largura, t.comprimento, t.alturaMaxima()));
 		}
 		assertEquals(List.of(), problemas);
+		// a prova: a ficha 1 px mais larga, a altura de outra caixa, e uma peça no grupo das rodas dos carros
+		TipoDeCarro t = TipoDeCarro.AVIAO_JM_TONEL_A;
+		assertFalse(medidas(t, cubos(t), t.largura + 1, t.comprimento, t.alturaMaxima()).isEmpty(), "a prova da largura");
+		assertFalse(medidas(t, cubos(t), t.largura, t.comprimento, t.alturaMaxima() - 1).isEmpty(), "a prova da altura");
+		List<Cubo> comRoda = new ArrayList<>(cubos(t));
+		Cubo um = comRoda.get(0);
+		comRoda.add(new Cubo("roda_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("rodas", new float[3], null)), um.de(), um.ate(),
+				null, new float[3], um.faces(), um.uv()));
+		assertFalse(medidas(t, comRoda, t.largura, t.comprimento, t.alturaMaxima()).isEmpty(), "a prova das rodas");
+	}
+
+	/** As medidas e os grupos do tipo contra os 'cubos' do modelo: a largura, o comprimento e a altura da ficha dados. */
+	private static List<String> medidas(TipoDeCarro t, List<Cubo> cubos, int largura, int comprimento, int altura) throws IOException {
+		List<String> p = new ArrayList<>();
+		double[] min = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE};
+		double[] max = {-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+		for (Cubo c : cubos) {
+			if (!c.normal() || c.emPrefixo("vidro_") || c.em("rodas") || c.em("aros") || Arrays.equals(c.de(), c.ate())) {
+				continue;
+			}
+			for (double[] q : c.cantos()) {
+				for (int i = 0; i < 3; i++) {
+					min[i] = Math.min(min[i], q[i] * t.escala);
+					max[i] = Math.max(max[i], q[i] * t.escala);
+				}
+			}
+		}
+		if (largura != (int) Math.ceil(max[0] - min[0] - 1e-6)) {
+			p.add(t + ": a largura " + largura + " e o modelo " + (max[0] - min[0]));
+		}
+		if (comprimento != (int) Math.ceil(max[2] - min[2] - 1e-6)) {
+			p.add(t + ": o comprimento " + comprimento + " e o modelo " + (max[2] - min[2]));
+		}
+		int alto = Integer.MIN_VALUE;
+		for (int[] k : t.caixasDoAviao()) {
+			alto = Math.max(alto, k[4]);
+		}
+		if (alto != altura) {
+			p.add(t + ": a altura " + altura + " e a da caixa mais alta " + alto);
+		}
+		// os grupos de cima que o desenho lê (o CarroRenderer tolera os dos carros faltando; o gerador escreve vazios)
+		Set<String> grupos = new HashSet<>();
+		for (Cubo c : cubos) {
+			for (Grupo g : c.grupos()) {
+				grupos.add(g.nome());
+			}
+		}
+		for (String e : extras(t)) {
+			if (t.bit(e) == 0) {
+				p.add(t + ": o acessório " + e + " do modelo não está na ficha");
+			}
+		}
+		if (!grupos.contains("carro")) {
+			p.add(t + ": sem o grupo carro");
+		}
+		// a seção não tem as rodas dos carros (as do trem são acessórios): o grupo das rodas fica vazio
+		for (Cubo c : cubos) {
+			if (c.em("rodas") || c.em("aros")) {
+				p.add(t + "/" + c.nome() + ": uma peça nas rodas dos carros");
+				break;
+			}
+		}
+		return p;
 	}
 
 	@Test
 	void oAviaoOcupaOsBlocosDasCaixas() {
 		// o equivalente do CarrosTest.oCarroOcupaOsBlocosDeleComACabineMaisAlta: parada, a seção tem o bloco do meio e as células
 		// vão do fundo ao topo das caixas (a origem é o meio da seção, não o chão)
+		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
 			for (float rumo : new float[] {0, 90, 180, 270, 37}) {
-				Carro c = new Carro(t, 100.5, 200.5, 70.25, rumo, 0, 0, Postura.Apoio.CHAO, 0xA8AAAC, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1);
-				List<Pegada.Celula> celulas = Pegada.celulas(c);
-				assertTrue(Pegada.temMeio(c), t + " " + rumo + ": sem o bloco do meio");
-				double topo = -Double.MAX_VALUE;
-				double fundo = Double.MAX_VALUE;
-				for (Pegada.Celula cel : celulas) {
-					topo = Math.max(topo, cel.y() + cel.altura() / 8.0);
-					fundo = Math.min(fundo, cel.y());
-				}
-				double alto = Double.NEGATIVE_INFINITY;
-				double baixo = Double.POSITIVE_INFINITY;
-				for (int[] k : t.caixasDoAviao()) {
-					if (k.length < 7) {
-						alto = Math.max(alto, k[4] / 16.0);
-						baixo = Math.min(baixo, k[1] / 16.0);
-					}
-				}
-				assertEquals(70.25 + alto, topo, 0.13, t + " " + rumo + ": o topo das células");
-				assertTrue(fundo <= 70.25 + baixo + 0.5 && fundo >= 70.25 + baixo - 0.5, t + " " + rumo + ": o fundo das células");
+				problemas.addAll(ocupa(new Carro(t, 100.5, 200.5, 70.25, rumo, 0, 0, Postura.Apoio.CHAO, 0xA8AAAC, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1),
+						t.caixasDoAviao()));
 			}
 		}
+		assertEquals(List.of(), problemas);
+		// a prova: as caixas 2 blocos mais altas que as da ficha
+		int[][] altas = TipoDeCarro.AVIAO_JM_TONEL_A.caixasDoAviao().clone();
+		for (int i = 0; i < altas.length; i++) {
+			altas[i] = altas[i].clone();
+			altas[i][1] += 32;
+			altas[i][4] += 32;
+		}
+		assertFalse(ocupa(new Carro(TipoDeCarro.AVIAO_JM_TONEL_A, 100.5, 200.5, 70.25, 0, 0, 0, Postura.Apoio.CHAO, 0, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1),
+				altas).isEmpty(), "a prova das células");
+	}
+
+	/** As células do Carro parado vão do fundo ao topo das 'caixas' (as sem acessório), e a coluna do meio tem célula? */
+	private static List<String> ocupa(Carro c, int[][] caixas) {
+		List<String> p = new ArrayList<>();
+		if (!Pegada.temMeio(c)) {
+			p.add(c.tipo() + " " + c.rumo() + ": sem o bloco do meio");
+		}
+		double topo = -Double.MAX_VALUE;
+		double fundo = Double.MAX_VALUE;
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			topo = Math.max(topo, cel.y() + cel.altura() / 8.0);
+			fundo = Math.min(fundo, cel.y());
+		}
+		double alto = Double.NEGATIVE_INFINITY;
+		double baixo = Double.POSITIVE_INFINITY;
+		for (int[] k : caixas) {
+			if (k.length < 7) {
+				alto = Math.max(alto, k[4] / 16.0);
+				baixo = Math.min(baixo, k[1] / 16.0);
+			}
+		}
+		if (Math.abs(c.chao() + alto - topo) > 0.13) {
+			p.add(c.tipo() + " " + c.rumo() + ": o topo das células " + topo + ", o das caixas " + (c.chao() + alto));
+		}
+		if (fundo > c.chao() + baixo + 0.5 || fundo < c.chao() + baixo - 0.5) {
+			p.add(c.tipo() + " " + c.rumo() + ": o fundo das células " + fundo + ", o das caixas " + (c.chao() + baixo));
+		}
+		return p;
 	}
 
 	@Test
@@ -885,58 +734,6 @@ class AvioesBaseTest {
 		assertFalse(brigas(tonel, tonel.subList(0, 40)).isEmpty(), "a prova das faces");
 	}
 
-	/** Uma caixa no mundo (blocos): o meio, os 3 eixos e as meias medidas. */
-	private record Caixa3(String dono, double[] c, double[][] e, double[] h) {
-	}
-
-	private static List<Caixa3> caixas(Carro c) {
-		Postura.Matriz m = Postura.matriz(c);
-		double[] o = m.noMundo(0, 0, 0);
-		double[][] eixos = new double[3][];
-		for (int i = 0; i < 3; i++) {
-			double[] w = m.noMundo(i == 0 ? 1 : 0, i == 1 ? 1 : 0, i == 2 ? 1 : 0);
-			eixos[i] = sub(w, o);
-		}
-		List<Caixa3> saida = new ArrayList<>();
-		int i = 0;
-		for (double[] k : c.tipo().caixas(c.rodas(), c.amassado(), c.extras())) {
-			double[] w = m.noMundo((k[0] + k[3]) / 2, (k[1] + k[4]) / 2, (k[2] + k[5]) / 2);
-			saida.add(new Caixa3(c.tipo() + "#" + i++, new double[] {c.x() + w[0], c.chao() + w[1], c.z() + w[2]}, eixos,
-					new double[] {(k[3] - k[0]) / 2, (k[4] - k[1]) / 2, (k[5] - k[2]) / 2}));
-		}
-		return saida;
-	}
-
-	/** As duas caixas se cruzam mais que 'folga' (blocos)? Os eixos separados (o SAT das caixas orientadas). */
-	private static boolean cruzam(Caixa3 a, Caixa3 b, double folga) {
-		List<double[]> eixos = new ArrayList<>();
-		for (int i = 0; i < 3; i++) {
-			eixos.add(a.e()[i]);
-			eixos.add(b.e()[i]);
-			for (int j = 0; j < 3; j++) {
-				double[] x = cruz(a.e()[i], b.e()[j]);
-				if (dot(x, x) > 1e-10) {
-					eixos.add(x);
-				}
-			}
-		}
-		double[] d = sub(b.c(), a.c());
-		for (double[] l : eixos) {
-			double t = Math.sqrt(dot(l, l));
-			double[] u = {l[0] / t, l[1] / t, l[2] / t};
-			double ra = 0;
-			double rb = 0;
-			for (int i = 0; i < 3; i++) {
-				ra += a.h()[i] * Math.abs(dot(a.e()[i], u));
-				rb += b.h()[i] * Math.abs(dot(b.e()[i], u));
-			}
-			if (Math.abs(dot(d, u)) >= ra + rb - folga) {
-				return false;
-			}
-		}
-		return true;
-	}
-
 	@Test
 	void asCaixasDeSecoesVizinhasNaoSeCruzam() {
 		// as caixas da colisão (com os acessórios da montagem) de duas seções não entram uma na outra (encostar pode): a célula
@@ -1204,23 +1001,47 @@ class AvioesBaseTest {
 	void oVidroDoAviaoFicaNosGruposEOsDetalhesNumPngSo() throws IOException {
 		// o equivalente do TrensTest.oQueNaoTemVidroTemUmDetalheSo: a seção de avião tem um PNG de detalhes só (o vidro trincado é
 		// pintado no mesmo PNG, num grupo à parte); o vidro inteiro e o trincado têm as mesmas peças
+		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
-			assertTrue(Files.exists(TEXTURAS.resolve(t.nome() + "_detalhes_inteiro.png")), t + ": os detalhes");
-			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_detalhes_trincado.png")), t + ": o detalhe do vidro trincado à parte");
-			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_detalhes_sem.png")), t + ": o detalhe sem o vidro à parte");
-			int inteiro = 0;
-			int trincado = 0;
-			for (Cubo c : cubos(t)) {
-				inteiro += c.em("vidro_inteiro") ? 1 : 0;
-				trincado += c.em("vidro_trincado") ? 1 : 0;
-			}
-			assertEquals(inteiro, trincado, t + ": o vidro inteiro e o trincado");
+			problemas.addAll(vidros(t, cubos(t), nome -> Files.exists(TEXTURAS.resolve(nome))));
 		}
+		assertEquals(List.of(), problemas);
 		int vidros = 0;
 		for (Cubo c : cubos(TipoDeCarro.AVIAO_JM_NARIZ)) {
 			vidros += c.em("vidro_inteiro") ? 1 : 0;
 		}
 		assertTrue(vidros > 6, "o nariz tem os vidros da cabine e as janelas");
+		// a prova: um vidro inteiro sem o par trincado, e o PNG do trincado à parte
+		TipoDeCarro t = TipoDeCarro.AVIAO_JM_TONEL_A;
+		List<Cubo> comUmAMais = new ArrayList<>(cubos(t));
+		Cubo um = comUmAMais.get(0);
+		comUmAMais.add(new Cubo("vidro_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("vidro_inteiro", new float[3], null)), um.de(),
+				um.ate(), null, new float[3], um.faces(), um.uv()));
+		assertFalse(vidros(t, comUmAMais, nome -> Files.exists(TEXTURAS.resolve(nome))).isEmpty(), "a prova do vidro");
+		assertFalse(vidros(t, cubos(t), nome -> true).isEmpty(), "a prova do PNG do trincado");
+	}
+
+	/** O vidro nos grupos (as mesmas peças no inteiro e no trincado) e um PNG de detalhes só ('existe': o PNG pelo nome). */
+	private static List<String> vidros(TipoDeCarro t, List<Cubo> cubos, java.util.function.Predicate<String> existe) {
+		List<String> p = new ArrayList<>();
+		if (!existe.test(t.nome() + "_detalhes_inteiro.png")) {
+			p.add(t + ": sem os detalhes");
+		}
+		for (String outro : new String[] {"_detalhes_trincado.png", "_detalhes_sem.png"}) {
+			if (existe.test(t.nome() + outro)) {
+				p.add(t + ": o " + outro + " à parte");
+			}
+		}
+		int inteiro = 0;
+		int trincado = 0;
+		for (Cubo c : cubos) {
+			inteiro += c.em("vidro_inteiro") ? 1 : 0;
+			trincado += c.em("vidro_trincado") ? 1 : 0;
+		}
+		if (inteiro != trincado) {
+			p.add(t + ": " + inteiro + " vidros inteiros e " + trincado + " trincados");
+		}
+		return p;
 	}
 
 	// ============================================================================================ o dono de cada célula (a crítica, 4)
@@ -1369,6 +1190,115 @@ class AvioesBaseTest {
 		Aviao a = montar(2, 1, POSES[1]);
 		List<Set<Long>> donos = Montagem.donos(a.secoes(), a.ordens());
 		assertFalse(quebrar(a.secoes(), a.ordens(), donos, false).isEmpty(), "a prova do dono");
+	}
+
+	/** As chaves das células que o desmontar tira (Montagem.queSaem). */
+	private static Set<Long> chavesQueSaem(List<int[]> saem) {
+		Set<Long> s = new HashSet<>();
+		for (int[] c : saem) {
+			s.add(Montagem.chave(c[0], c[1], c[2]));
+		}
+		return s;
+	}
+
+	/** O desmontar de antes da revisão do M4A2a (a Pegada inteira de cada vizinha para cada célula): só para a medida. */
+	private static Set<Long> queSaemDeAntes(Carro c, int ordem, List<Carro> vizinhas, int[] ordens) {
+		Set<Long> s = new HashSet<>();
+		for (int[] cel : Pegada.celulasComRaios(c)) {
+			boolean deOutra = false;
+			for (int j = 0; j < vizinhas.size() && !deOutra; j++) {
+				Carro o = vizinhas.get(j);
+				boolean ocupa = false;
+				for (Pegada.Celula k : Pegada.celulas(o)) {
+					ocupa |= k.x() == cel[0] && k.y() == cel[1] && k.z() == cel[2];
+				}
+				deOutra = ocupa && Montagem.ganha(Pegada.raios(o, cel[0], cel[2]), ordens[j], cel[4], ordem);
+			}
+			if (!deOutra) {
+				s.add(Montagem.chave(cel[0], cel[1], cel[2]));
+			}
+		}
+		return s;
+	}
+
+	@Test
+	void oDesmontarDeUmaSecaoTiraSoAsDelaEERapido() {
+		// a revisão do M4A2a: o desmontar (ParteDoCarro) refazia a Pegada de cada vizinha para cada célula (46 a 143 ms por seção,
+		// na linha do servidor). A Montagem.queSaem conta cada vizinha uma vez: tira exatamente as células da seção (as do dono, a
+		// mesma regra do Montagem.donos), em menos de 5 ms por seção do avião médio, com as 13 vizinhas
+		List<String> problemas = new ArrayList<>();
+		double pior = 0;
+		double piorMinimo = 0;
+		String quem = "";
+		for (int n : JM.comprimentos()) {
+			Aviao a = montar(n, 3, POSES[0]);
+			int[] ordens = a.ordens();
+			List<Set<Long>> donos = Montagem.donos(a.secoes(), ordens);
+			// cada seção 7 vezes: a primeira confere e aquece; a medida é a mediana das outras 6 (o relatório e o teto)
+			double[][] tempos = new double[a.secoes().size()][6];
+			for (int volta = 0; volta < 7; volta++) {
+				for (int i = 0; i < a.secoes().size(); i++) {
+					List<Carro> vizinhas = new ArrayList<>(a.secoes());
+					vizinhas.remove(i);
+					int[] ov = new int[vizinhas.size()];
+					for (int j = 0, k = 0; j < ordens.length; j++) {
+						if (j != i) {
+							ov[k++] = ordens[j];
+						}
+					}
+					long t0 = System.nanoTime();
+					Set<Long> saem = chavesQueSaem(Montagem.queSaem(a.secoes().get(i), ordens[i], vizinhas, ov));
+					double ms = (System.nanoTime() - t0) / 1e6;
+					if (volta == 0 && !saem.equals(donos.get(i))) {
+						problemas.add(n + " tonéis, " + a.secoes().get(i).tipo() + ": o desmontar tira outras células que as dela");
+					}
+					if (volta > 0) {
+						tempos[i][volta - 1] = ms;
+					}
+				}
+			}
+			for (int i = 0; i < tempos.length; i++) {
+				Arrays.sort(tempos[i]);
+				double mediana = (tempos[i][2] + tempos[i][3]) / 2;
+				if (mediana > pior) {
+					pior = mediana;
+					quem = n + " tonéis, " + a.secoes().get(i).tipo();
+				}
+				piorMinimo = Math.max(piorMinimo, tempos[i][0]);
+			}
+		}
+		// a medida de antes (só o médio, uma vez por seção: o relatório do teste)
+		Aviao m = montar(2, 3, POSES[0]);
+		double antes = 0;
+		for (int i = 0; i < m.secoes().size(); i++) {
+			List<Carro> vizinhas = new ArrayList<>(m.secoes());
+			vizinhas.remove(i);
+			int[] ov = new int[vizinhas.size()];
+			for (int j = 0, k = 0; j < m.ordens().length; j++) {
+				if (j != i) {
+					ov[k++] = m.ordens()[j];
+				}
+			}
+			long t0 = System.nanoTime();
+			Set<Long> velho = queSaemDeAntes(m.secoes().get(i), m.ordens()[i], vizinhas, ov);
+			antes = Math.max(antes, (System.nanoTime() - t0) / 1e6);
+			assertEquals(velho, chavesQueSaem(Montagem.queSaem(m.secoes().get(i), m.ordens()[i], vizinhas, ov)), "o de antes e o de agora tiram o mesmo");
+		}
+		System.out.println(String.format(Locale.ROOT, "[desmontar] a pior mediana por seção: %.2f ms (%s), o pior mínimo %.2f ms; o de antes, no médio:"
+				+ " %.1f ms", pior, quem, piorMinimo, antes));
+		assertEquals(List.of(), problemas);
+		// o tempo: a conta (o mínimo de 6 vezes: a medida da conta, sem a espera do processo, que no build divide a máquina com os
+		// testes dos outros mods) abaixo de 5 ms, e a mediana 20 vezes abaixo da de antes, medida aqui mesmo
+		assertTrue(piorMinimo < 5, "o desmontar de uma seção: " + piorMinimo + " ms (o mínimo)");
+		assertTrue(pior < antes / 20, "o desmontar de uma seção: " + pior + " ms (" + quem + "), o de antes " + antes + " ms");
+		// a prova: sem as vizinhas, a seção tira também as células da junta que são da vizinha
+		Aviao a = montar(2, 3, POSES[0]);
+		List<Set<Long>> donos = Montagem.donos(a.secoes(), a.ordens());
+		boolean algumaDiferente = false;
+		for (int i = 0; i < a.secoes().size(); i++) {
+			algumaDiferente |= !chavesQueSaem(Montagem.queSaem(a.secoes().get(i), a.ordens()[i], List.of(), new int[0])).equals(donos.get(i));
+		}
+		assertTrue(algumaDiferente, "a prova do desmontar");
 	}
 
 	// ============================================================================================ a espessura e a asa (a crítica, 5)
@@ -1703,7 +1633,8 @@ class AvioesBaseTest {
 	@Test
 	void aCintaFicaDentroDaEspessuraDaCascaEUmaPorJunta() throws IOException {
 		// a cinta é uma tira por dentro da espessura das placas (de R - T a R): só aparece pela fresta entre duas placas (a mesma
-		// pintura), nunca por fora; e a montagem liga uma só por junta, a da ponta de trás da seção da frente
+		// pintura), nunca por fora, e a face de fora dela fica FUNDO_DA_CINTA ou mais abaixo da pele (a precisão da profundidade a 256
+		// blocos: a crítica, 13); e a montagem liga uma só por junta, a da ponta de trás da seção da frente
 		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
 			// o tonel em degraus (só a comparação do casco: sai quando o dono escolher) não tem a casca redonda
@@ -1728,11 +1659,24 @@ class AvioesBaseTest {
 				}
 			}
 		}
-		// a prova: uma cinta por fora
-		Cubo c = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
-				new float[] {-3, 31, 40}, new float[] {3, 32.5F, 44}, null, new float[3], new JsonObject(), new float[2]);
-		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(c)).isEmpty(), "a prova da cinta");
+		// a prova: uma cinta por fora, e a de antes da revisão do M4A2a (a face de fora 0,5 px abaixo da pele: piscava de ~160 blocos em
+		// diante)
+		JsonObject soCima = new JsonObject();
+		soCima.add("up", new JsonObject());
+		soCima.getAsJsonObject("up").addProperty("texture", 0);
+		Cubo fora = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
+				new float[] {-3, 31, 40}, new float[] {3, 32.5F, 44}, null, new float[3], soCima, new float[2]);
+		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(fora)).isEmpty(), "a prova da cinta por fora");
+		Cubo deAntes = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
+				new float[] {-3, 30, 40}, new float[] {3, 31, 44}, null, new float[3], soCima, new float[2]);
+		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(deAntes)).isEmpty(), "a prova da cinta rasa");
 	}
+
+	/**
+	 * O quanto a face de fora da cinta fica abaixo da pele, no mínimo (px): a precisão da profundidade do jogo a 256 blocos, ~z²/(0,05 x
+	 * 2^24) = 0,078 m = 1,25 px (a crítica, 13), arredondada para cima.
+	 */
+	static final double FUNDO_DA_CINTA = 1.3;
 
 	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos) {
 		List<String> p = new ArrayList<>();
@@ -1742,11 +1686,21 @@ class AvioesBaseTest {
 				continue;
 			}
 			quantas++;
-			for (double[] q : c.cantos()) {
-				double r = Math.hypot(q[0], q[1]);
-				if (r < CASCA - ESPESSURA + 0.2 || r > CASCA - 0.2) {
-					p.add(t + "/" + c.nome() + ": a cinta a " + String.format(Locale.ROOT, "%.2f", r) + " px do eixo (a casca de "
-							+ (CASCA - ESPESSURA) + " a " + CASCA + ")");
+			// só a face de fora se desenha (a "up" da placa: o y da placa é a normal para fora)
+			for (String f : new String[] {"north", "south", "east", "west", "down"}) {
+				if (!c.nula(f)) {
+					p.add(t + "/" + c.nome() + ": a face " + f + " da cinta se desenha");
+				}
+			}
+			double[][] q = c.face("up");
+			double r = Math.hypot((q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4);
+			if (r < CASCA - ESPESSURA + 0.2 || r > CASCA - FUNDO_DA_CINTA + 1e-6) {
+				p.add(t + "/" + c.nome() + ": a face de fora da cinta a " + String.format(Locale.ROOT, "%.2f", r) + " px do eixo (de "
+						+ (CASCA - ESPESSURA + 0.2) + " a " + (CASCA - FUNDO_DA_CINTA) + ")");
+			}
+			for (double[] k : q) {
+				if (Math.hypot(k[0], k[1]) > CASCA - 0.2) {
+					p.add(t + "/" + c.nome() + ": um canto da cinta fora da casca");
 					break;
 				}
 			}
@@ -1755,6 +1709,94 @@ class AvioesBaseTest {
 			p.add(t + ": sem a cinta");
 		}
 		return p;
+	}
+
+	// ============================================================================================ a barriga suja (a crítica, 18)
+
+	/** A cor dos pontos da barriga suja (lab/veiculos/_aviao.py: SUJEIRA, com ± 8 de variação). */
+	private static boolean sujo(int argb) {
+		int r = (argb >> 16) & 255;
+		int g = (argb >> 8) & 255;
+		int b = argb & 255;
+		return (argb >>> 24) == 255 && Math.abs(r - 104) <= 8 && Math.abs(g - 98) <= 8 && Math.abs(b - 90) <= 8;
+	}
+
+	/**
+	 * A barriga do tipo nos PNG: {o cinza médio da pintura nas placas de baixo (o meio da face a mais de 22 px abaixo do eixo), o das
+	 * placas do lado (a menos de 6 px do eixo), os pontos sujos nas placas de baixo na ferrugem 1, na 2 e na 3}. As placas: a face de
+	 * fora ("up") a 29,5 px ou mais do eixo.
+	 */
+	private static double[] barriga(TipoDeCarro t) throws IOException {
+		BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
+		BufferedImage[] ferr = new BufferedImage[3];
+		for (int k = 0; k < 3; k++) {
+			ferr[k] = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_" + (k + 1) + ".png").toFile());
+		}
+		double[] soma = new double[2];
+		int[] quantos = new int[2];
+		double[] sujos = new double[3];
+		for (Cubo c : cubos(t)) {
+			if (!c.normal() || c.nula("up") || c.extra() != null || c.emPrefixo("vidro_")) {
+				continue;
+			}
+			double[][] q = c.face("up");
+			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
+			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+			if (Math.hypot(x, y) < CASCA - ESPESSURA) {
+				continue;
+			}
+			int qual = y < -22 ? 0 : Math.abs(y) < 6 ? 1 : -1;
+			if (qual < 0) {
+				continue;
+			}
+			int[] r = regiao(c, "up");
+			for (int v = r[1]; v < r[1] + r[3]; v++) {
+				for (int u = r[0]; u < r[0] + r[2]; u++) {
+					int base = pintura.getRGB(u, v);
+					if ((base >>> 24) == 0) {
+						continue;
+					}
+					soma[qual] += (base >> 16) & 255;
+					quantos[qual]++;
+					for (int k = 0; k < 3 && qual == 0; k++) {
+						sujos[k] += sujo(ferr[k].getRGB(u, v)) ? 1 : 0;
+					}
+				}
+			}
+		}
+		return new double[] {soma[0] / Math.max(1, quantos[0]), soma[1] / Math.max(1, quantos[1]), sujos[0], sujos[1], sujos[2]};
+	}
+
+	/** A barriga escura na pintura (o cinza de baixo 4 tons abaixo do do lado) ou a sujeira fora das camadas 2 e 3? */
+	private static List<String> barrigaSuja(String quem, double[] b) {
+		List<String> p = new ArrayList<>();
+		if (b[1] - b[0] > 4) {
+			p.add(quem + ": a barriga escura na pintura (o cinza de baixo " + b[0] + ", o do lado " + b[1] + "): sai em todo avião");
+		}
+		if (b[2] > 0) {
+			p.add(quem + ": a sujeira na ferrugem 1 (" + b[2] + " pontos)");
+		}
+		if (b[3] <= 0 || b[4] <= 0) {
+			p.add(quem + ": a sujeira da ferrugem 2 (" + b[3] + ") e da 3 (" + b[4] + ")");
+		}
+		return p;
+	}
+
+	@Test
+	void aBarrigaSujaSoNasFerrugensDoisETres() throws IOException {
+		// a revisão do M4A2a (a crítica, 18): o cinza escurecido na barriga estava na pintura de toda seção (100% dos aviões); agora a
+		// pintura é lisa embaixo e a sujeira é de pontos nas camadas 2 e 3 da ferrugem (o avião com a ferrugem 1 não tem)
+		List<String> problemas = new ArrayList<>();
+		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.AVIAO_JM_NARIZ, TipoDeCarro.AVIAO_JM_TONEL_A, TipoDeCarro.AVIAO_JM_TONEL_B,
+			TipoDeCarro.AVIAO_JM_TONEL_ASA, TipoDeCarro.AVIAO_JM_CAUDA}) {
+			double[] b = barriga(t);
+			System.out.println(String.format(Locale.ROOT, "[barriga] %s: o cinza de baixo %.1f e o do lado %.1f; os pontos sujos %d, %d e %d", t, b[0], b[1],
+					(int) b[2], (int) b[3], (int) b[4]));
+			problemas.addAll(barrigaSuja(t + "", b));
+		}
+		assertEquals(List.of(), problemas);
+		// a prova: a barriga de antes (o cinza de baixo 27 tons abaixo, sem os pontos)
+		assertFalse(barrigaSuja("prova", new double[] {187, 214, 0, 0, 0}).isEmpty(), "a prova da barriga");
 	}
 
 	// ============================================================================================ as chances (a crítica, 18) e os nomes (22)
@@ -1773,7 +1815,7 @@ class AvioesBaseTest {
 	@Test
 	void nenhumDetalheAparecEmTodosOsAvioes() {
 		// nada com cara de padrão (a crítica, 18): a asa cinza, cada variante do casco e da deriva, a nacele da cor 2, o tonel b, o
-		// tonel virado, o arrendado: cada um entre 5% e 95% dos aviões
+		// tonel virado, o arrendado, a barriga suja e a fuligem (as camadas 2 e 3 da ferrugem): cada um entre 5% e 95% dos aviões
 		Map<String, int[]> conta = new LinkedHashMap<>();
 		int total = 0;
 		for (PinturasDeAviao.Classe classe : PinturasDeAviao.Classe.values()) {
@@ -1803,6 +1845,10 @@ class AvioesBaseTest {
 				}
 				tem.put("algum tonel b", b);
 				tem.put("algum tonel virado", virado);
+				// a barriga suja e a fuligem: as camadas 2 e 3 da ferrugem (o D0: a ferrugem 1, 2 ou 3)
+				int ferrugem = PinturasDeAviao.ferrugem(0, false, q);
+				tem.put("barriga suja (a ferrugem 2 ou 3)", ferrugem >= 2);
+				tem.put("fuligem (a ferrugem 3)", ferrugem >= 3);
 				for (Map.Entry<String, Boolean> x : tem.entrySet()) {
 					conta.computeIfAbsent(x.getKey(), k -> new int[1])[0] += x.getValue() ? 1 : 0;
 				}
@@ -1899,15 +1945,40 @@ class AvioesBaseTest {
 				}
 			}
 		}
+		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
-			int k = 0;
-			while (Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2_" + (k + 1) + ".png"))) {
-				k++;
-			}
-			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2_" + (k + 2) + ".png")), t + ": um buraco nas variantes");
-			assertTrue(k >= maior.get(papel(t)), t + ": " + k + " variantes da pintura 2, a pintura pede " + maior.get(papel(t)));
-			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2.png")), t + ": a pintura 2 sem variante");
+			problemas.addAll(pngsDaPintura2(t, nome -> Files.exists(TEXTURAS.resolve(nome)), maior.get(papel(t))));
 		}
+		assertEquals(List.of(), problemas);
+		// a prova: a deriva sem o PNG da variante 2 (o buraco), e a nacele pedindo uma variante que não tem
+		TipoDeCarro deriva = TipoDeCarro.AVIAO_JM_DERIVA;
+		assertFalse(pngsDaPintura2(deriva, nome -> !nome.endsWith("_pintura2_2.png") && Files.exists(TEXTURAS.resolve(nome)), maior.get(Papel.DERIVA))
+				.isEmpty(), "a prova do buraco");
+		assertFalse(pngsDaPintura2(TipoDeCarro.AVIAO_JM_MOTOR, nome -> Files.exists(TEXTURAS.resolve(nome)), 5).isEmpty(), "a prova da variante que falta");
+		// a prova dos bits: a variante 16 não cabe
+		assertTrue(TipoDeCarro.variantePintura2(TipoDeCarro.comVariantePintura2(0, 16)) != 16, "a prova dos bits");
+	}
+
+	/** Os PNG das variantes da pintura 2 do tipo: de 1 em diante, sem buraco, até 'pede' ou mais, e sem o PNG sem variante. */
+	private static List<String> pngsDaPintura2(TipoDeCarro t, java.util.function.Predicate<String> existe, int pede) {
+		List<String> p = new ArrayList<>();
+		int k = 0;
+		while (existe.test(t.nome() + "_pintura2_" + (k + 1) + ".png")) {
+			k++;
+		}
+		for (int depois = k + 2; depois <= 15; depois++) {
+			if (existe.test(t.nome() + "_pintura2_" + depois + ".png")) {
+				p.add(t + ": um buraco nas variantes (falta a " + (k + 1) + ")");
+				break;
+			}
+		}
+		if (k < pede) {
+			p.add(t + ": " + k + " variantes da pintura 2, a pintura pede " + pede);
+		}
+		if (existe.test(t.nome() + "_pintura2.png")) {
+			p.add(t + ": a pintura 2 sem variante");
+		}
+		return p;
 	}
 
 	// ============================================================================================ a pose pelos 3 apoios
@@ -1948,20 +2019,19 @@ class AvioesBaseTest {
 			assertEquals(64, r.pose().y(), 1e-6, n + ": a altura de rodas");
 			assertTrue(r.naFaixa());
 			assertEquals(List.of(), encosta(JM, n, r, plano));
-			// de nariz no chão (o trem do nariz quebrado): o radome entraria no chão antes da barriga do nariz? a barriga encosta
-			// primeiro e a conta troca o apoio; o nariz desce (a inclinação negativa: + levanta a frente)
+			// de nariz no chão (o trem do nariz quebrado), só com os pontos da família: o radome entraria no chão depois de outros
+			// pontos, e a conta troca o apoio pelo mais fundo até nenhum entrar (a nacele no curto e no médio, a barriga do nariz no
+			// longo); o nariz desce (a inclinação negativa: + levanta a frente). Com as guardas (o desenho): aPoseComAsGuardasNaoEnterraODesenho
 			PoseNosApoios.Resultado nariz = PoseNosApoios.resolver(JM, n, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), null,
 					plano, 10.5, 20.5, 180, PoseNosApoios.Faixa.PARADO);
-			assertTrue(nariz.apoios().contains("barriga_nariz"), n + ": a barriga do nariz entra no lugar do radome: " + nariz.apoios());
-			FamiliaDeAviao.Apoio bn = JM.apoio(n, "barriga_nariz");
-			FamiliaDeAviao.Apoio pe = JM.apoio(n, "principal_e");
-			double esperada = -Math.toDegrees(Math.atan2(bn.y() - pe.y(), pe.z() - bn.z()));
-			assertEquals(esperada, nariz.pose().inclinacao(), 0.05, n + ": a inclinação de nariz no chão");
-			assertTrue(nariz.pose().inclinacao() < -5 && nariz.naFaixa(), n + ": o nariz desce");
+			assertFalse(nariz.apoios().contains("radome"), n + ": o radome sai dos apoios: " + nariz.apoios());
+			assertTrue(nariz.vao() < 0.01 && nariz.folgaDosOutros() >= -PoseNosApoios.FOLGA, n + ": os três encostam e o resto fica fora do chão");
+			assertTrue(nariz.pose().inclinacao() < -4 && nariz.naFaixa(), n + ": o nariz desce");
 			assertEquals(List.of(), encosta(JM, n, nariz, plano, List.of("roda_nariz")));
 			// sem dizer que a roda do nariz falta, a conta volta para a pose de rodas (a roda entraria no chão)
-			assertFalse(PoseNosApoios.resolver(JM, n, List.of("radome", "principal_e", "principal_d"), null, plano, 10.5, 20.5, 180,
-					PoseNosApoios.Faixa.PARADO).apoios().contains("barriga_nariz"), n + ": sem os ausentes");
+			PoseNosApoios.Resultado semAusentes = PoseNosApoios.resolver(JM, n, List.of("radome", "principal_e", "principal_d"), null, plano, 10.5, 20.5,
+					180, PoseNosApoios.Faixa.PARADO);
+			assertTrue(semAusentes.apoios().contains("roda_nariz") && Math.abs(semAusentes.pose().inclinacao()) < 1e-3, n + ": sem os ausentes, de rodas");
 			// no chão torto, os três encostam
 			PoseNosApoios.Chao torto = (x, z) -> 64 + 0.05 * (x - 100) - 0.08 * (z - 200);
 			PoseNosApoios.Resultado t = PoseNosApoios.resolver(JM, n, List.of("roda_nariz", "principal_e", "principal_d"), null, torto, 100, 200, 121,
@@ -1989,6 +2059,111 @@ class AvioesBaseTest {
 		assertFalse(encosta(JM, 2, torta, plano).isEmpty(), "a prova dos apoios");
 	}
 
+	/** O quanto o desenho pode entrar no chão na pose pelos 3 apoios com as guardas (blocos: as caixas seguem o desenho a ~0,5 px). */
+	static final double ENTRA_NO_CHAO = 0.06;
+
+	/**
+	 * Uma pose de teste: os 3 apoios, os ausentes, o acabamento (o trem que falta, o quebrado) e o que a pose tem de fazer ('sentido':
+	 * o nariz desce, o lado esquerdo desce, o avião desce para a barriga, ou fica de rodas).
+	 */
+	private record Caso(String nome, List<String> apoios, List<String> ausentes, java.util.function.Function<Montagem.Parte, Montagem.Acabamento> mexer,
+			java.util.function.Predicate<Montagem.Pose> sentido) {
+	}
+
+	private static java.util.function.Function<Montagem.Parte, Montagem.Acabamento> semTrem(String[] menos, String[] mais) {
+		return p -> {
+			int m = 0;
+			for (String n : menos) {
+				m |= p.tipo().bit(n);
+			}
+			int x = 0;
+			for (String n : mais) {
+				x |= p.tipo().bit(n);
+			}
+			return acabamento().comExtras(x, m);
+		};
+	}
+
+	/** O avião das partes na pose, e o ponto mais fundo do desenho dele (blocos acima do chão: negativo entra) com o cubo. */
+	private static Object[] fundoDoDesenho(List<Montagem.Parte> partes, java.util.function.Function<Montagem.Parte, Montagem.Acabamento> mexer,
+			Montagem.Pose pose, PoseNosApoios.Chao chao) {
+		double fundo = Double.MAX_VALUE;
+		String quem = null;
+		for (Montagem.Parte p : partes) {
+			Carro c = Montagem.carro(p, pose, mexer.apply(p), 1);
+			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
+				double f = k.p()[1] - chao.altura(k.p()[0], k.p()[2]);
+				if (f < fundo) {
+					fundo = f;
+					quem = c.tipo() + "/" + k.cubo();
+				}
+			}
+		}
+		return new Object[] {fundo, quem};
+	}
+
+	@Test
+	void aPoseComAsGuardasNaoEnterraODesenho() {
+		// a revisão do M4A2a: a pose só conferia os pontos da família, e o desenho entrava no chão (no de nariz no chão, a boca das
+		// naceles 0,31 m e as rodas do trem quebrado 0,42 m). Com as guardas (os cantos das caixas de todas as seções, o trem
+		// quebrado com caixa), nenhum canto de cubo desenhado (os .bbmodel, o que o CarroRenderer mostra) entra mais que
+		// ENTRA_NO_CHAO: de nariz no chão, de barriga (o trem do nariz arrancado, os tocos do principal) e com a perna esquerda
+		// quebrada, no chão plano e no torto, nos 3 comprimentos
+		List<Caso> casos = List.of(
+				new Caso("nariz no chão", List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"),
+						semTrem(new String[] {"trem"}, new String[] {"trem_quebrado"}), p -> p.inclinacao() < -2),
+				new Caso("de barriga", List.of("nacele_e", "nacele_d", "barriga_nariz"), List.of("roda_nariz", "principal_e", "principal_d"),
+						semTrem(new String[] {"trem", "trem_e", "trem_d"}, new String[] {"trem_quebrado_e", "trem_quebrado_d"}), p -> p.y() < 64 - 0.3),
+				new Caso("a perna esquerda quebrada", List.of("roda_nariz", "principal_d", "nacele_e"), List.of("principal_e"),
+						semTrem(new String[] {"trem_e"}, new String[] {"trem_quebrado_e"}), p -> p.rolagem() < -2),
+				new Caso("de rodas", List.of("roda_nariz", "principal_e", "principal_d"), List.of(), semTrem(new String[0], new String[0]),
+						p -> Math.abs(p.inclinacao()) < 2 && Math.abs(p.rolagem()) < 2));
+		PoseNosApoios.Chao plano = (x, z) -> 64;
+		PoseNosApoios.Chao torto = (x, z) -> 64 + 0.03 * (x - 10) - 0.02 * (z - 20);
+		List<String> problemas = new ArrayList<>();
+		for (int n : JM.comprimentos()) {
+			List<Montagem.Parte> partes = Montagem.partes(JM, n, true, 5);
+			for (Caso k : casos) {
+				for (PoseNosApoios.Chao chao : List.of(plano, torto)) {
+					List<double[]> guardas = PoseNosApoios.guardas(partes, k.mexer());
+					PoseNosApoios.Resultado r = PoseNosApoios.resolver(JM, n, k.apoios(), k.ausentes(), null, guardas, chao, 10.5, 20.5, 167,
+							PoseNosApoios.Faixa.PARADO);
+					Object[] f = fundoDoDesenho(partes, k.mexer(), r.pose(), chao);
+					if (chao == plano) {
+						System.out.println(String.format(Locale.ROOT, "[apoios] %d tonéis, %s: apoios %s, inclinação %.2f, rolagem %.2f, o desenho a %.3f"
+								+ " do chão (%s)", n, k.nome(), r.apoios(), r.pose().inclinacao(), r.pose().rolagem(), (double) f[0], f[1]));
+					}
+					if ((double) f[0] < -ENTRA_NO_CHAO) {
+						problemas.add(n + " tonéis, " + k.nome() + ": " + f[1] + " a " + f[0] + " do chão");
+					}
+					if (r.vao() > 0.01 || r.folgaDosOutros() < -PoseNosApoios.FOLGA) {
+						problemas.add(n + " tonéis, " + k.nome() + ": o vão " + r.vao() + ", a folga dos outros " + r.folgaDosOutros());
+					}
+					if ((double) f[0] > 0.2) {
+						problemas.add(n + " tonéis, " + k.nome() + ": o avião no ar (" + f[0] + ")");
+					}
+					if (!k.sentido().test(r.pose())) {
+						problemas.add(n + " tonéis, " + k.nome() + ": a pose não faz o que o caso pede (apoios " + r.apoios() + ", inclinação "
+								+ r.pose().inclinacao() + ", rolagem " + r.pose().rolagem() + ", altura " + r.pose().y() + ")");
+					}
+				}
+			}
+		}
+		assertEquals(List.of(), problemas);
+		// a troca dos pontos dados: o quarto ponto, mais baixo, entra no lugar de um dos três
+		PoseNosApoios.Resultado g = PoseNosApoios.resolverPontos(List.of("a", "b", "c"), new double[][] {{-14, 33, 50}, {10, 31, 50}, {0, 30.5, 182}},
+				new double[] {0, 62, 120}, List.of(new double[] {0, 20, 120}), plano, 5, 5, 171, PoseNosApoios.Faixa.PARADO);
+		assertTrue(g.apoios().contains("caixa 0") && g.folgaDosOutros() >= -PoseNosApoios.FOLGA, "a troca dos pontos dados: " + g.apoios());
+		// a prova: sem as guardas (o de antes), a boca das naceles entra no chão no de nariz no chão
+		List<Montagem.Parte> partes = Montagem.partes(JM, 2, true, 5);
+		Caso nariz = casos.get(0);
+		PoseNosApoios.Resultado sem = PoseNosApoios.resolver(JM, 2, nariz.apoios(), nariz.ausentes(), null, List.of(), plano, 10.5, 20.5, 167,
+				PoseNosApoios.Faixa.PARADO);
+		Object[] f = fundoDoDesenho(partes, nariz.mexer(), sem.pose(), plano);
+		System.out.println(String.format(Locale.ROOT, "[apoios] a prova, sem as guardas: o desenho a %.3f do chão (%s)", (double) f[0], f[1]));
+		assertTrue((double) f[0] < -ENTRA_NO_CHAO, "a prova das guardas: " + f[0]);
+	}
+
 	// ============================================================================================ a caixa com a altura
 
 	@Test
@@ -2007,6 +2182,9 @@ class AvioesBaseTest {
 			noChao |= carreta.caixa().cruza(c.caixa(), 0.3);
 		}
 		assertTrue(noChao, "o retângulo da carreta debaixo da asa cruza o da asa");
+		// a prova: a mesma carreta 2,5 blocos mais alta (na altura da asa) encosta nela
+		CaixaAlta noAlto = new CaixaAlta(carreta.caixa(), 66.5, 68.1);
+		assertTrue(CaixaAlta.cruzam(List.of(noAlto), caixas, 0.3), "a prova da altura");
 	}
 
 	// ============================================================================================ a família
@@ -2015,28 +2193,55 @@ class AvioesBaseTest {
 	void aFamiliaJatoMedioEstaInteira() {
 		assertNotNull(JM, "a família jato_medio registrada");
 		assertEquals(List.of(1, 2, 3), JM.comprimentos(), "o curto, o médio e o longo");
-		for (int n : JM.comprimentos()) {
+		assertEquals(List.of(), inteira(JM));
+		// a prova: uma família só com o nariz, sem os apoios e com o tonel da ficha no lugar do da montagem
+		FamiliaDeAviao torta = new FamiliaDeAviao.Construtor("prova").toneis(TipoDeCarro.AVIAO_JM_TONEL_A)
+				.secao(1, Papel.NARIZ, TipoDeCarro.AVIAO_JM_NARIZ, 0, 62, -50, 0, 0, false)
+				.secao(1, Papel.TONEL, TipoDeCarro.AVIAO_JM_TONEL_A, 0, 62, -80, 0, 0, true)
+				.apoio(1, "roda_nariz", 0, 0, -50).porta(1, -30, 54.4, -50).centro(1, 0, 62, 0).pronta();
+		List<String> p = inteira(torta);
+		assertTrue(p.size() >= 3, "a prova da família: " + p);
+	}
+
+	/** A família tem os apoios, a fuselagem da frente para trás, o lado de cada peça, o tonel da montagem e as plantas das asas? */
+	private static List<String> inteira(FamiliaDeAviao f) {
+		List<String> p = new ArrayList<>();
+		for (int n : f.comprimentos()) {
 			Set<String> nomes = new HashSet<>();
-			for (FamiliaDeAviao.Apoio ap : JM.apoios(n)) {
+			for (FamiliaDeAviao.Apoio ap : f.apoios(n)) {
 				nomes.add(ap.nome());
 			}
-			assertTrue(nomes.containsAll(List.of("roda_nariz", "principal_e", "principal_d", "radome", "barriga_nariz", "nacele_e", "nacele_d",
-					"barriga_cauda", "cone_cauda")), n + ": os apoios " + nomes);
+			if (!nomes.containsAll(List.of("roda_nariz", "principal_e", "principal_d", "radome", "barriga_nariz", "nacele_e", "nacele_d", "barriga_cauda",
+					"cone_cauda"))) {
+				p.add(n + ": os apoios " + nomes);
+			}
 			double z = -Double.MAX_VALUE;
-			for (FamiliaDeAviao.Secao s : JM.secoes(n)) {
-				assertTrue(s.tipo() == null || s.tipo().aviao(), s + ": um tipo de avião");
+			for (FamiliaDeAviao.Secao s : f.secoes(n)) {
+				if (s.tipo() != null && !s.tipo().aviao()) {
+					p.add(s + ": não é um tipo de avião");
+				}
 				if (s.papel().daFuselagem()) {
-					assertTrue(s.z() > z, n + ": a fuselagem da frente para trás");
+					if (s.z() <= z) {
+						p.add(n + ": a fuselagem fora da ordem da frente para trás em " + s);
+					}
 					z = s.z();
 				}
-				assertEquals(s.papel().espelhada() || s.papel() == Papel.MOTOR, s.lado() != 0, s + ": o lado");
-				assertEquals(s.papel() == Papel.TONEL, s.tipo() == null, s + ": só o tonel escolhe a variante");
+				if ((s.papel().espelhada() || s.papel() == Papel.MOTOR) != (s.lado() != 0)) {
+					p.add(s + ": o lado");
+				}
+				if ((s.papel() == Papel.TONEL) != (s.tipo() == null)) {
+					p.add(s + ": só o tonel escolhe a variante");
+				}
 			}
 		}
-		for (TipoDeCarro t : JM.tipos()) {
-			assertTrue(t.aviao(), t + ": avião");
+		for (TipoDeCarro t : f.tipos()) {
+			if (!t.aviao()) {
+				p.add(t + ": não é avião");
+			}
 		}
-		assertNotNull(JM.planta(TipoDeCarro.AVIAO_JM_ASA_INT));
-		assertNotNull(JM.planta(TipoDeCarro.AVIAO_JM_ASA_EXT));
+		if (f.planta(TipoDeCarro.AVIAO_JM_ASA_INT) == null || f.planta(TipoDeCarro.AVIAO_JM_ASA_EXT) == null) {
+			p.add(f.id() + ": sem a planta das asas");
+		}
+		return p;
 	}
 }

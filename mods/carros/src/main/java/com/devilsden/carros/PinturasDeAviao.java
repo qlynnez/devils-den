@@ -11,8 +11,10 @@ import java.util.SplittableRandom;
  * branco). Tudo desbotado (o Pinturas.tom, uma vez por avião: as seções do mesmo avião têm a mesma cor). Proposta do agente.
  * <p>
  * Nada com cara de padrão (a crítica, 18): a asa é do cinza-alumínio em ASA_CINZA dos aviões (nos outros, da cor do corpo); a
- * barriga escura é uma variante, não uma regra. ⛑ 08/10/2026 (a crítica, 22): o L4 do estudo (branco, com a cauda e a nacele laranja)
- * lembrava de cara uma companhia real: saiu; as cores vivas dos esquemas são as desbotadas, e nenhum esquema usa duas cores vivas.
+ * barriga larga da cor 2 é uma variante, não uma regra; a barriga SUJA (os pontos escuros da parte de baixo da fuselagem e da nacele)
+ * mora nas camadas 2 e 3 da ferrugem (lab/veiculos/_aviao.py, tom_e_ferrugem), e sai nos aviões com a ferrugem 2 ou 3 (80% dos D0
+ * e D1: ferrugem; ⛑ 08/10/2026, a revisão do M4A2a: estava na pintura de toda seção, em 100% dos aviões). ⛑ 08/10/2026 (a
+ * crítica, 22): o L4 do estudo (branco, com a cauda e a nacele laranja) lembrava de cara uma companhia real: saiu; as cores vivas dos esquemas são as desbotadas, e nenhum esquema usa duas cores vivas.
  */
 public final class PinturasDeAviao {
 	/** A classe do aeroporto (quem escolhe os esquemas). */
@@ -115,14 +117,23 @@ public final class PinturasDeAviao {
 		}
 		v -= local + outraLocal;
 		if (v < nacional) {
-			return doMundo(NACIONAIS, mundo, 0x0A_C1, 3 + (int) (Math.abs(mundo % 2)), q);
+			return doMundo(NACIONAIS, mundo, 1, 3 + (int) (Math.abs(mundo % 2)), q);
 		}
-		return doMundo(INTERNACIONAIS, mundo, 0x0A_C2, 5 + (int) (Math.abs((mundo >> 3) % 2)), q);
+		return doMundo(INTERNACIONAIS, mundo, 2, 5 + (int) (Math.abs((mundo >> 3) % 2)), q);
+	}
+
+	/**
+	 * O sal da escolha do mundo (as nacionais, 'lista' 1; as internacionais, 2): o da ficha e da pintura de cada seção
+	 * (Montagem.SAL_FICHA, 0xCA77_0014: o plano, 6.4) com o índice da lista nos 32 bits de cima. ⛑ 08/10/2026, a revisão do M4A2a:
+	 * eram dois sais à parte, 0x0A_C1 e 0x0A_C2, fora da faixa 0xCA77_00xx e da lista do doc 13.
+	 */
+	static long salDoMundo(int lista) {
+		return Montagem.SAL_FICHA + ((long) lista << 32);
 	}
 
 	/** Um dos 'quantos' esquemas que o mundo escolheu da lista (a semente do mundo, misturada: nunca a crua). */
-	private static Esquema doMundo(Esquema[] lista, long mundo, long sal, int quantos, SplittableRandom q) {
-		SplittableRandom m = new SplittableRandom(mundo ^ (sal * 0x9E3779B97F4A7C15L));
+	private static Esquema doMundo(Esquema[] lista, long mundo, int indice, int quantos, SplittableRandom q) {
+		SplittableRandom m = new SplittableRandom(mundo ^ (salDoMundo(indice) * 0x9E3779B97F4A7C15L));
 		int[] ordem = new int[lista.length];
 		for (int i = 0; i < ordem.length; i++) {
 			ordem[i] = i;

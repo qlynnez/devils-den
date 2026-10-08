@@ -429,7 +429,10 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     pela `NoAeroporto.lancaPara` da soleira, a porta aberta); 2 o mesmo médio com o casco em degraus (a comparação da cena 1: a
     mesma pintura e os mesmos tonéis); 3 o longo; 4 o médio de nariz no chão (o trem do nariz quebrado); 5 o partido em 2 atrás da
     asa (a frente deitada na nacele esquerda, a traseira de barriga, girada e afastada); 6 o destroçado (cada seção solta,
-    espalhada, rasgada nas juntas); 7 o queimado. Cada seção entra pelo `Estacionar.colocar` com o grupo dela (o meio do avião, a
+    espalhada sem se cruzar, apoiada no ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem); 7 o queimado (de barriga).
+    As poses de 4, 5 e 7 são as dos 3 apoios com as guardas (os cantos das caixas de todas as seções) e o centro de massa
+    (`PoseNosApoios`; a revisão do M4A2a, 08/10/2026: nada do desenho entra no chão; o VitrineDosAvioesTest confere os pontos do
+    desenho dos .bbmodel pelo `DesenhoDoModelo`). Cada seção entra pelo `Estacionar.colocar` com o grupo dela (o meio do avião, a
     ordem e as células que são dela), em cada chunk que as células tocam. A mensagem diz as seções, as células, quantas seções
     ficaram sem o bloco do meio (tem de ser 0) e o tempo da conta. ⚠ Escreve no mundo de teste;
   - `/dd aviao ir N VISTA DIST ALT`: a câmera na cena N da última vitrine (a da sessão: o servidor reaberto pede a vitrine de

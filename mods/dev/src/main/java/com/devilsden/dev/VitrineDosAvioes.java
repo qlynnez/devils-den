@@ -10,7 +10,9 @@ import java.util.function.Function;
 
 import com.devilsden.carros.Amassado;
 import com.devilsden.carros.AmassadoDoAviao;
+import com.devilsden.carros.CaixaAlta;
 import com.devilsden.carros.Carro;
+import com.devilsden.carros.DesenhoDoModelo;
 import com.devilsden.carros.Estacionar;
 import com.devilsden.carros.FamiliaDeAviao;
 import com.devilsden.carros.FamiliaDeAviao.Papel;
@@ -53,9 +55,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * placas giradas da cena 1: o plano, 2.2; a mesma pintura e os mesmos tonéis); 3 o longo inteiro com a ponta curva; 4 o médio de
  * NARIZ NO CHÃO (o trem do nariz quebrado: a pose pelos 3 apoios no radome e nas rodas principais, PoseNosApoios); 5 o médio PARTIDO
  * EM 2 (atrás da asa: a frente deitada na nacele esquerda, com a perna esquerda quebrada, e a traseira de barriga, girada e afastada;
- * a ruptura nas duas pontas e sem a cinta na quebra); 6 o médio DESTROÇADO (cada seção solta, espalhada, apoiada no canto mais baixo
- * das caixas dela, rasgada nas juntas); 7 o médio QUEIMADO (a fuligem por cima da pintura, a ferrugem 3, sem o vidro, a coroa
- * queimada, de barriga nas naceles, sem o trem).
+ * a ruptura nas duas pontas e sem a cinta na quebra); 6 o médio DESTROÇADO (cada seção solta, espalhada sem se cruzar, apoiada no
+ * ponto mais baixo do desenho dela, rasgada nas juntas, sem o trem); 7 o médio QUEIMADO (a fuligem por cima da pintura, a ferrugem 3,
+ * sem o vidro, a coroa queimada, de barriga nas naceles e na barriga de trás, sem o trem do nariz). As poses de 4, 5 e 7 são as
+ * dos 3 apoios com as GUARDAS (os cantos das caixas de todas as seções) e o centro de massa: nada do desenho entra no chão (o
+ * VitrineDosAvioesTest confere o desenho dos .bbmodel).
  * VISTA: lado (o lado esquerdo do avião, a oeste), outro_lado, frente (do nariz), tras, diagonal (3/4 da frente, do lado esquerdo),
  * diagonal_tras, cima (ALT de altura), porta (a porta 1E, de 3/4 da frente) e par (o meio entre a cena N e a N+1, de 3/4 da frente: a
  * comparação do casco é "ir 1 par"). Cada seção vai no mundo pelo Estacionar.colocar com o grupo (o meio do avião, a ordem e as
@@ -182,6 +186,8 @@ final class VitrineDosAvioes {
 			}
 		}
 		ultima = new Vitrine(f.id(), py, meios, portas);
+		// os modelos que o destroçado leu (o desenho das seções soltas): soltos depois de usar
+		DesenhoDoModelo.soltar();
 		String texto = String.format(Locale.ROOT,
 				"[dd] vitrine dos aviões (%s): %d cenas, %d seções, %d células (cada uma de uma seção só), %d seções sem o bloco do meio; a conta"
 						+ " (as partes, a pose, os donos) em %.1f ms; o pátio de (%d, %d) a (%d, %d), y %d",
@@ -346,22 +352,29 @@ final class VitrineDosAvioes {
 		return i <= 0 ? a : Amassado.com(a, local, i);
 	}
 
-	/** O médio de nariz no chão: o trem do nariz quebrado, a pose pelo radome e pelas rodas principais. */
+	/**
+	 * O médio de nariz no chão: o trem do nariz quebrado, a pose pelo radome e pelas rodas principais, com as GUARDAS (os cantos das
+	 * caixas de todas as seções, o trem quebrado com a caixa dele: PoseNosApoios.guardas). O que encosta primeiro troca de lugar
+	 * com o radome: no curto e no médio, a boca das naceles; no longo, as rodas do trem quebrado. ⛑ 08/10/2026, a revisão do M4A2a:
+	 * sem as guardas, a boca das naceles entrava 0,31 m no chão e as rodas quebradas 0,42 m.
+	 */
 	private static void narizNoChao(Cena c, FamiliaDeAviao f, int n, PoseNosApoios.Chao chao, double cx, double cz) {
 		long semente = SEMENTE + 4;
-		PoseNosApoios.Resultado r = PoseNosApoios.resolver(f, n, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), null, chao, cx,
-				cz, RUMO, PoseNosApoios.Faixa.PARADO);
 		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 1);
-		Montagem.Pose pose = r.pose();
-		double[] centro = Montagem.centro(f, n, pose);
-		grupo(c, Montagem.partes(f, n, true, semente), pose, p -> {
+		List<Montagem.Parte> partes = Montagem.partes(f, n, true, semente);
+		Function<Montagem.Parte, Montagem.Acabamento> mexer = p -> {
 			Montagem.Acabamento a = ac.apply(p);
 			if (p.secao().papel() == Papel.NARIZ) {
 				a = a.comExtras(bits(p.tipo(), "trem_quebrado"), bits(p.tipo(), "trem"));
 				a = a.comAmassado(com(0, p, Amassado.Zona.FRENTE, "radome_rachado"));
 			}
 			return a;
-		}, semente, centro);
+		};
+		PoseNosApoios.Resultado r = PoseNosApoios.resolver(f, n, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), null,
+				PoseNosApoios.guardas(partes, mexer), chao, cx, cz, RUMO, PoseNosApoios.Faixa.PARADO);
+		Montagem.Pose pose = r.pose();
+		double[] centro = Montagem.centro(f, n, pose);
+		grupo(c, partes, pose, mexer, semente, centro);
 		double[] porta = f.porta(n);
 		c.porta = pose.noMundo(porta[0], porta[1], porta[2]);
 		DevilsDenDev.LOGGER.info("[dd] vitrine, nariz no chão: apoios {}, inclinação {}, rolagem {}, folga dos outros {}", r.apoios(),
@@ -371,7 +384,8 @@ final class VitrineDosAvioes {
 	/**
 	 * O médio partido em 2, atrás da asa: a frente deitada na nacele esquerda (a perna esquerda e a do nariz quebradas), a traseira
 	 * de barriga, girada e afastada (a pose pelos 3 pontos dela: PoseNosApoios.resolverPontos). As pontas da quebra rasgadas
-	 * (a ruptura) e sem a cinta.
+	 * (a ruptura) e sem a cinta. As duas metades com as guardas (os cantos das caixas das seções de cada uma): o que encosta antes
+	 * dos 3 pontos troca de lugar com um deles (a revisão do M4A2a).
 	 */
 	private static void partido(Cena c, FamiliaDeAviao f, int n, PoseNosApoios.Chao chao, double cx, double cz) {
 		long semente = SEMENTE + 5;
@@ -396,11 +410,7 @@ final class VitrineDosAvioes {
 		}
 		// a frente: na roda principal direita, na nacele esquerda e na barriga do nariz
 		// sem a perna esquerda e a do nariz (quebradas) e sem os apoios da metade de trás
-		PoseNosApoios.Resultado ra = PoseNosApoios.resolver(f, n, List.of("barriga_nariz", "nacele_e", "principal_d"),
-				List.of("roda_nariz", "principal_e", "barriga_cauda", "cone_cauda"), null, chao, cx, cz, RUMO + 4, PoseNosApoios.Faixa.PARADO);
-		Montagem.Pose pa = ra.pose();
-		double[] centroA = Montagem.centro(f, n, pa);
-		grupo(c, frente, pa, p -> {
+		Function<Montagem.Parte, Montagem.Acabamento> mexerA = p -> {
 			Montagem.Acabamento a = ac.apply(p);
 			switch (p.secao().papel()) {
 				case NARIZ -> a = a.comExtras(bits(p.tipo(), "trem_quebrado"), bits(p.tipo(), "trem"));
@@ -413,26 +423,34 @@ final class VitrineDosAvioes {
 				}
 			}
 			return a;
-		}, semente, centroA);
+		};
+		PoseNosApoios.Resultado ra = PoseNosApoios.resolver(f, n, List.of("barriga_nariz", "nacele_e", "principal_d"),
+				List.of("roda_nariz", "principal_e", "barriga_cauda", "cone_cauda"), null, PoseNosApoios.guardas(frente, mexerA), chao, cx, cz,
+				RUMO + 4, PoseNosApoios.Faixa.PARADO);
+		Montagem.Pose pa = ra.pose();
+		double[] centroA = Montagem.centro(f, n, pa);
+		grupo(c, frente, pa, mexerA, semente, centroA);
 		// a traseira: de barriga, nos dois lados de baixo da ponta rasgada e na barriga da cauda
-		double zf = depois.secao().z() - 45;
-		FamiliaDeAviao.Apoio bc = f.apoio(n, "barriga_cauda");
-		FamiliaDeAviao.Apoio cc = f.apoio(n, "cone_cauda");
-		double[][] pontos = {{-14, 62 - Math.sqrt(32 * 32 - 14 * 14), zf}, {10, 62 - Math.sqrt(32 * 32 - 10 * 10), zf}, {bc.x(), bc.y(), bc.z()}};
-		double[] corpo = {0, 62, (zf + bc.z()) / 2};
-		List<double[]> outros = List.of(new double[] {cc.x(), cc.y(), cc.z()});
-		double[] o = {cx + 3.5, cz + 5.0};
-		PoseNosApoios.Resultado rb = PoseNosApoios.resolverPontos(List.of("quebra_e", "quebra_d", "barriga_cauda"), pontos, corpo, outros, chao, o[0],
-				o[1], RUMO - 11, PoseNosApoios.Faixa.PARADO);
-		Montagem.Pose pb = rb.pose();
-		double[] centroB = pb.noMundo(0, 62, (zf + cc.z()) / 2);
-		grupo(c, tras, pb, p -> {
+		Function<Montagem.Parte, Montagem.Acabamento> mexerB = p -> {
 			Montagem.Acabamento a = ac.apply(p);
 			if (p == depois) {
 				a = a.comAmassado(com(0, p, Amassado.Zona.FRENTE, "ruptura"));
 			}
 			return a;
-		}, semente, centroB);
+		};
+		double zf = depois.secao().z() - 45;
+		FamiliaDeAviao.Apoio bc = f.apoio(n, "barriga_cauda");
+		FamiliaDeAviao.Apoio cc = f.apoio(n, "cone_cauda");
+		double[][] pontos = {{-14, 62 - Math.sqrt(32 * 32 - 14 * 14), zf}, {10, 62 - Math.sqrt(32 * 32 - 10 * 10), zf}, {bc.x(), bc.y(), bc.z()}};
+		double[] corpo = {0, 62, (zf + bc.z()) / 2};
+		List<double[]> outros = new ArrayList<>(PoseNosApoios.guardas(tras, mexerB));
+		outros.add(new double[] {cc.x(), cc.y(), cc.z()});
+		double[] o = {cx + 3.5, cz + 5.0};
+		PoseNosApoios.Resultado rb = PoseNosApoios.resolverPontos(List.of("quebra_e", "quebra_d", "barriga_cauda"), pontos, corpo, outros, chao, o[0],
+				o[1], RUMO - 11, PoseNosApoios.Faixa.PARADO);
+		Montagem.Pose pb = rb.pose();
+		double[] centroB = pb.noMundo(0, 62, (zf + cc.z()) / 2);
+		grupo(c, tras, pb, mexerB, semente, centroB);
 		double[] porta = f.porta(n);
 		c.porta = pa.noMundo(porta[0], porta[1], porta[2]);
 		DevilsDenDev.LOGGER.info("[dd] vitrine, partido: a frente nos apoios {} (inclinação {}, rolagem {}), a traseira (inclinação {}, rolagem {})",
@@ -441,13 +459,20 @@ final class VitrineDosAvioes {
 
 	/**
 	 * O médio destroçado: cada seção solta, no lugar dela do avião espalhado (o comprimento x1,3, a largura x1,15, mais o acaso), girada
-	 * (a fuselagem de rodas, de lado ou virada; a asa às vezes de cabeça para baixo), apoiada no canto mais baixo das caixas dela e
-	 * rasgada nas juntas (as formas que preparam a destruição: AmassadoDoAviao). Sem as cintas, sem o trem, sem as rodas.
+	 * (a fuselagem de rodas, de lado ou virada; a asa às vezes de cabeça para baixo), apoiada no ponto mais baixo do DESENHO dela (o
+	 * contorno do opaco de cada face dos .bbmodel: DesenhoDoModelo; ENTERRADA abaixo do chão) e
+	 * rasgada nas juntas (as formas que preparam a destruição: AmassadoDoAviao). Sem as cintas, sem o trem (nem o quebrado: ele é
+	 * do avião de pé, e na seção girada ficava no ar ou dentro do chão), sem as rodas. Duas seções nunca se cruzam: a que encosta
+	 * (CaixaAlta, a menos de AFASTADAS) numa já posta, ou sai do quadro da cena, sorteia o lugar de novo, cada vez mais longe do dela.
+	 * ⛑ 08/10/2026, a revisão do M4A2a: as seções soltas entravam umas nas outras (a deriva no profundor 0,93 m, a asa de dentro no
+	 * motor 0,92 m).
 	 */
 	private static void destrocado(Cena c, FamiliaDeAviao f, int n, double cx, double y, double cz) {
 		long semente = SEMENTE + 6;
 		SplittableRandom q = new SplittableRandom(semente ^ 0x0DE5_7120L);
+		SplittableRandom outraVez = new SplittableRandom(semente ^ 0x0DE5_7121L);
 		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(semente, 3);
+		List<CaixaAlta> postas = new ArrayList<>();
 		for (Montagem.Parte p : Montagem.partes(f, n, true, semente)) {
 			FamiliaDeAviao.Secao s = p.secao();
 			Papel papel = s.papel();
@@ -510,21 +535,66 @@ final class VitrineDosAvioes {
 					amassado = com(amassado, p, Amassado.Zona.TETO, "pilone_torto");
 				}
 			}
-			int menos = bits(p.tipo(), "cinta_frente", "cinta_tras", "trem", "trem_e", "trem_d");
+			int menos = bits(p.tipo(), "cinta_frente", "cinta_tras", "trem", "trem_e", "trem_d", "trem_quebrado", "trem_quebrado_e", "trem_quebrado_d");
 			if (papel == Papel.ASA_EXT && q.nextBoolean()) {
 				menos |= bits(p.tipo(), "ponta_curva_cima", "ponta_curva_baixo");
 			}
-			int mais = bits(p.tipo(), "trem_quebrado", "trem_quebrado_e", "trem_quebrado_d");
-			a = a.comAmassado(p.tipo().filtrar(amassado)).comExtras(mais, menos).comRodas(2);
+			a = a.comAmassado(p.tipo().filtrar(amassado)).comExtras(0, menos).comRodas(2);
 			// a seção sozinha: a pose dela em volta do meio dela, depois o chão no canto mais baixo das caixas
 			Montagem.Pose so = new Montagem.Pose(0, 0, 0, rumo, incl, rol);
 			FamiliaDeAviao.Secao noMeio = new FamiliaDeAviao.Secao(papel, s.tipo(), 0, 0, 0, s.rolagem(), s.lado(), s.viravel());
 			Carro solta = Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), so, a, semente);
-			double baixo = maisBaixo(solta);
-			Carro posta = solta.comLugar(Montagem.quantizar(wx), Montagem.quantizar(wz), Montagem.quantizar(y - baixo - 0.06));
+			double baixo = maisBaixoDoDesenho(solta);
+			Carro posta = null;
+			for (int vez = 0; vez < 60 && posta == null; vez++) {
+				// a primeira vez no lugar planejado; depois, sorteado em volta dele, até 0,5 bloco mais longe a cada vez
+				double raio = vez * 0.5;
+				double ang = outraVez.nextDouble() * 2 * Math.PI;
+				Carro tenta = solta.comLugar(Montagem.quantizar(wx + Math.cos(ang) * raio), Montagem.quantizar(wz + Math.sin(ang) * raio),
+						Montagem.quantizar(y - baixo - ENTERRADA));
+				CaixaAlta ca = CaixaAlta.de(tenta);
+				if (!CaixaAlta.cruzam(List.of(ca), postas, AFASTADAS) && noQuadro(ca, cx, cz)) {
+					posta = tenta;
+					postas.add(ca);
+				}
+			}
+			if (posta == null) {
+				DevilsDenDev.LOGGER.warn("[dd] vitrine, destroçado: a seção {} não achou lugar livre (fica de fora)", p.tipo().nome());
+				continue;
+			}
 			c.secao(posta, p.ordem(), new double[] {posta.x(), posta.chao(), posta.z()});
 		}
 		c.porta = new double[] {cx, y + 3, cz};
+	}
+
+	/** A distância mínima entre duas seções soltas do destroçado (blocos, entre os retângulos delas no chão). */
+	static final double AFASTADAS = 0.4;
+
+	/** O retângulo da seção cabe no quadro da cena (com 1 bloco de margem)? */
+	private static boolean noQuadro(CaixaAlta ca, double cx, double cz) {
+		for (double[] k : ca.caixa().cantos()) {
+			if (Math.abs(k[0] - cx) > SX / 2.0 - 1 || Math.abs(k[1] - cz) > SZ / 2.0 - 1) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** O quanto a seção solta do destroçado fica abaixo do chão (blocos: 1/3 de px, assentada). */
+	static final double ENTERRADA = 0.02;
+
+	/**
+	 * O ponto mais baixo do DESENHO do veículo (o contorno do opaco de cada face dos .bbmodel: DesenhoDoModelo), em relação ao chão
+	 * dele (blocos); sem o desenho, o das caixas. ⛑ 08/10/2026, a revisão do M4A2a: apoiada pelas caixas da colisão, a seção solta
+	 * afundava as barras do bordo, as carenagens e as chapas da ruptura (fora das caixas) ou ficava no ar (as caixas das peças planas
+	 * são mais grossas que o desenho: a crítica, 5).
+	 */
+	private static double maisBaixoDoDesenho(Carro c) {
+		double baixo = Double.MAX_VALUE;
+		for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
+			baixo = Math.min(baixo, k.p()[1] - c.chao());
+		}
+		return baixo == Double.MAX_VALUE ? maisBaixo(c) : baixo;
 	}
 
 	/** O canto mais baixo das caixas do veículo, em relação ao chão dele (blocos). */
@@ -542,15 +612,15 @@ final class VitrineDosAvioes {
 
 	/**
 	 * O médio queimado: a fuligem como a cor (as duas), a ferrugem 3 (a camada com a fuligem), sem o vidro, a coroa queimada nos
-	 * tonéis, sem o trem (as pernas quebradas), de barriga nas naceles e na barriga do nariz.
+	 * tonéis, sem o trem (o do nariz arrancado; do principal, os tocos e as pernas dobradas), de barriga: pedido nas naceles e na
+	 * barriga do nariz, com as guardas (os cantos das caixas de todas as seções: PoseNosApoios.guardas) e o centro de massa (a revisão
+	 * do M4A2a). No médio, o centro de massa fica atrás das naceles: o avião tomba para trás até a barriga de trás encostar (o nariz
+	 * ~6 graus para cima); no curto e no longo, fica sobre as naceles, quase reto.
 	 */
 	private static void queimado(Cena c, FamiliaDeAviao f, int n, PoseNosApoios.Chao chao, double cx, double cz) {
 		long semente = SEMENTE + 7;
-		PoseNosApoios.Resultado r = PoseNosApoios.resolver(f, n, List.of("nacele_e", "nacele_d", "barriga_nariz"),
-				List.of("roda_nariz", "principal_e", "principal_d"), null, chao, cx, cz, RUMO - 3, PoseNosApoios.Faixa.PARADO);
-		Montagem.Pose pose = r.pose();
-		double[] centro = Montagem.centro(f, n, pose);
-		grupo(c, Montagem.partes(f, n, true, semente), pose, p -> {
+		List<Montagem.Parte> partes = Montagem.partes(f, n, true, semente);
+		Function<Montagem.Parte, Montagem.Acabamento> mexer = p -> {
 			Montagem.Acabamento a = new Montagem.Acabamento(PinturasDeAviao.FULIGEM, PinturasDeAviao.FULIGEM, 0, 3, 2, 0, 0, -1, -1, 0, 0);
 			int amassado = 0;
 			Papel papel = p.secao().papel();
@@ -560,10 +630,16 @@ final class VitrineDosAvioes {
 			if (papel == Papel.ASA_INT || papel == Papel.ASA_EXT) {
 				amassado = com(amassado, p, Amassado.Zona.TRASEIRA, "flap_faltando");
 			}
-			int menos = bits(p.tipo(), "trem", "trem_e", "trem_d");
-			int mais = bits(p.tipo(), "trem_quebrado", "trem_quebrado_e", "trem_quebrado_d");
+			int menos = bits(p.tipo(), "trem", "trem_e", "trem_d", "trem_quebrado");
+			int mais = bits(p.tipo(), "trem_quebrado_e", "trem_quebrado_d");
 			return a.comAmassado(p.tipo().filtrar(amassado)).comExtras(mais, menos).comRodas(2);
-		}, semente, centro);
+		};
+		PoseNosApoios.Resultado r = PoseNosApoios.resolver(f, n, List.of("nacele_e", "nacele_d", "barriga_nariz"),
+				List.of("roda_nariz", "principal_e", "principal_d"), null, PoseNosApoios.guardas(partes, mexer), chao, cx, cz, RUMO - 3,
+				PoseNosApoios.Faixa.PARADO);
+		Montagem.Pose pose = r.pose();
+		double[] centro = Montagem.centro(f, n, pose);
+		grupo(c, partes, pose, mexer, semente, centro);
 		double[] porta = f.porta(n);
 		c.porta = pose.noMundo(porta[0], porta[1], porta[2]);
 		DevilsDenDev.LOGGER.info("[dd] vitrine, queimado: apoios {}, inclinação {}, rolagem {}", r.apoios(), pose.inclinacao(), pose.rolagem());

@@ -31,10 +31,15 @@ tipo aviao_jm_tonel_degraus. A face de fora da placa é a pintura; a de dentro, 
 em dois grupos ("vidro_inteiro" e "vidro_trincado": o jogo mostra o da ficha).
 
 *** A EMENDA ***
-A ponta de cada seção que encosta na vizinha não tem tampa. A CINTA de emenda é um anel de placas 2 px para fora do casco
-(a crítica, 13: a precisão da profundidade do jogo é ~z²/(0,05·2^24), 0,08 m a 256 blocos; 2 px = 0,125 m), 4 px de largo,
-em cima da junta: cobre a fresta das duas seções. Cada seção tem as duas pontas com a cinta como acessório ("cinta_frente",
-"cinta_tras", e a de metal à mostra, "cinta_metal_*"): a montagem liga uma só por junta (a do tonel virado também).
+A ponta de cada seção que encosta na vizinha não tem tampa. A CINTA de emenda é um anel de placas POR DENTRO da casca, 4 px
+de largo, em cima da junta: a face de fora dela fica CINTA_FUNDO (1,5 px) abaixo da pele, e só se vê pela fresta das duas
+seções (até 0,004 px: o arredondamento do meio de cada uma). A conta da profundidade (a crítica, 13): com o plano de perto de
+0,05 bloco e 24 bits, a precisão a z blocos é ~z²/(0,05·2^24): 0,02 m (0,31 px) a 128, 0,05 m (0,70 px) a 192 (o alcance
+padrão de 12 chunks) e 0,078 m (1,25 px) a 256 (o máximo do desenho). Com 1,5 px de fundo, a pele vence a cinta até ~280
+blocos: a cinta nunca pisca por cima da pele (⛑ 08/10/2026, a revisão do M4A2a: com 0,5 px de fundo, passava a poder piscar
+de ~160 blocos em diante, e sem a pintura 2, que ela não tem). Cada seção tem as duas pontas com a cinta como acessório
+("cinta_frente" e "cinta_tras"): a montagem liga uma só por junta (a do tonel virado também). O tonel em degraus (só a
+comparação) tem a cinta dele POR FORA, CINTA (2 px) para fora da parede.
 
 *** A TEXTURA ***
 - m.aviao: o .bbmodel com "texture": null nas faces "nada" e de área zero; o empacotador só dá lugar às faces que se
@@ -69,7 +74,8 @@ PASSO_ANGULO = 360.0 / N
 SOLEIRA = 54.4 - Y_EIXO     # o piso da cabine e a soleira das portas, do eixo (NoAeroporto.ALTURA_DA_PLATAFORMA)
 Y_JANELA = 10.0     # o meio das janelas, do eixo (1,1 m acima do piso)
 PASSO_JANELA = 8    # uma janela a cada 8 px (0,5 m)
-CINTA = 2           # o quanto a cinta de emenda fica para fora do casco (px)
+CINTA = 2           # o quanto a cinta do tonel em degraus (a comparação) fica para fora da parede (px)
+CINTA_FUNDO = 1.5   # o quanto a face de fora da cinta das placas fica abaixo da pele (px: a crítica, 13; a conta no começo)
 PONTA = 12          # a ponta de cada seção que vira a ruptura (px)
 # os comprimentos das seções do casco (px): o curto, o médio e o longo têm 1, 2 e 3 tonéis (31,7 / 37,6 / 43,4 m)
 L_NARIZ, L_TONEL, L_TONEL_ASA, L_CAUDA = 112, 94, 96, 205
@@ -454,15 +460,18 @@ FERRUGEM_ESCURA = np.array([78, 40, 22], float)
 
 def tom_e_ferrugem(m, c, face, P, sl, base, ferr, arte):
     """O TOM e a FERRUGEM da chapa do casco pelo ponto no espaço (a mesma regra dos veículos, "da mesma forma que temos nos
-    veículos": as três camadas, a parte de baixo e o que pega sol primeiro, os escorridos, aqui debaixo das janelas)."""
+    veículos": as três camadas, a parte de baixo e o que pega sol primeiro, os escorridos, aqui debaixo das janelas).
+    A BARRIGA SUJA (a crítica, 18: o cinza escurecido na barriga vira uma chance por avião): o escuro da parte de baixo não fica
+    na pintura (a base, que todo avião desenha), e sim em pontos de sujeira nas camadas 2 e 3 da ferrugem (a ficha do avião
+    escolhe a camada: a 2 ou a 3 em 80% dos D0 e D1, PinturasDeAviao.ferrugem). ⛑ 08/10/2026, a revisão do M4A2a: o termo
+    estava no tom da base, e a barriga escura saía em 100% dos aviões."""
     semente = zlib.crc32(m.nome.encode("utf-8")) & 0x7FFFFFFF
     rot = (c.get("arte") or (None, None))[0]
     n_mundo = matriz(rot) @ np.array(NORMAL_DA_FACE[face], float)
     rng = np.random.default_rng(zlib.crc32(f"tom/{m.nome}/{c['nome']}/{face}".encode("utf-8")))
     baixo = np.clip(-P[..., 1] / R, 0, 1)
     sujeira = ruido3d(P, 3.0, semente + 7)
-    tom = (0.84 + 0.05 * (rng.random(P.shape[:2]) - 0.5) + 0.10 * (ruido3d(P, 11.0, semente + 1) - 0.5) + 0.05 * max(0.0, n_mundo[1])
-           - 0.12 * baixo ** 1.5 * (0.4 + sujeira))
+    tom = (0.84 + 0.05 * (rng.random(P.shape[:2]) - 0.5) + 0.10 * (ruido3d(P, 11.0, semente + 1) - 0.5) + 0.05 * max(0.0, n_mundo[1]))
     alvo = base[sl]
     opaco = alvo[..., 3] > 0
     cinza = (np.clip(tom, 0, 1) * 255).astype(np.uint8)
@@ -488,6 +497,27 @@ def tom_e_ferrugem(m, c, face, P, sl, base, ferr, arte):
     for k in (1, 2):
         menor = ferr[k - 1][sl][..., 3] > 0
         ferr[k][sl][menor] = ferr[k - 1][sl][menor]
+    # a barriga suja: a densidade dos pontos cresce para baixo (o mesmo desenho do escuro de antes, 0 a 1) e com a camada; o
+    # mesmo sorteio nas duas (a sujeira da 2 continua na 3), só onde a camada não tem ferrugem. Só na fuselagem e na nacele (o
+    # "baixo" é o do eixo delas; nas peças planas, o y é o do meio da peça, e a deriva ficava com a metade de baixo escura)
+    if m.papel not in PAPEIS_DA_BARRIGA:
+        return
+    suja = np.clip(baixo ** 1.5 * (0.4 + sujeira) / 1.4, 0, 1)
+    rs = np.random.default_rng(zlib.crc32(f"barriga/{m.nome}/{c['nome']}/{face}".encode("utf-8")))
+    sorteio = rs.random(P.shape[:2])
+    variacao = rs.random(P.shape[:2] + (1,)) * 16 - 8
+    for k, quanto in ((1, BARRIGA_SUJA[0]), (2, BARRIGA_SUJA[1])):
+        camada = ferr[k][sl]
+        alvo = opaco & (sorteio < suja * quanto) & (camada[..., 3] == 0)
+        cor = np.clip(SUJEIRA + variacao, 0, 255).astype(np.uint8)
+        camada[..., :3][alvo] = cor[alvo]
+        camada[..., 3][alvo] = 255
+
+
+# a barriga suja (a crítica, 18): a densidade máxima dos pontos na camada 2 e na 3 da ferrugem, e a cor (proposta do agente)
+BARRIGA_SUJA = (0.22, 0.40)
+SUJEIRA = np.array([104, 98, 90], float)
+PAPEIS_DA_BARRIGA = ("nariz", "fuselagem", "cauda", "motor")
 
 
 def meia_escala(m):
@@ -589,15 +619,17 @@ def vidros(m, pecas):
 
 
 def cinta(m, z, ca=0.0, r=R, nome="cinta", lado="tras"):
-    """A CINTA de emenda da junta z: um anel de placas DENTRO do casco (a face de fora a 0,5 px abaixo da pele, 1 px de grossura,
-    4 px de largo, metade de cada lado da junta), pintado como o casco, que só se vê pela fresta da junta (o arredondamento da
-    posição das seções, até 0,004 px; a precisão da profundidade do jogo, ~z²/(0,05·2^24): 0,08 m a 256 blocos, a crítica 13).
-    Por isso nunca pisca com a pele: onde as duas se cobrem, a pele está na frente e a cor é a mesma; e não é um detalhe em todo
-    avião (a crítica, 18: de fora não se vê). O acessório "cinta_<lado>"; a montagem liga um por junta (a do tonel virado
-    também). As placas dividem uma caixa de UV."""
+    """A CINTA de emenda da junta z: um anel de placas DENTRO do casco (a face de fora CINTA_FUNDO, 1,5 px, abaixo da pele; 1 px de
+    grossura: a face de dentro, que não se desenha, fica 0,5 px para dentro da casca; 4 px de largo, metade de cada lado da
+    junta), pintado como o casco, que só se vê pela fresta da junta (o arredondamento da posição das seções, até 0,004 px). A
+    precisão da profundidade do jogo, ~z²/(0,05·2^24), é 1,25 px a 256 blocos (a crítica, 13): com 1,5 px de fundo, a pele fica
+    na frente até ~280 blocos, e a cinta nunca pisca por cima dela. A face de fora fica acima da face de dentro da casca (29,5
+    px do eixo): de dentro da cabine, a parede a esconde. Não é um detalhe em todo avião (a crítica, 18: de fora não se vê). O
+    acessório "cinta_<lado>"; a montagem liga um por junta (a do tonel virado também). As placas dividem uma caixa de UV (por
+    isso sem a pintura 2: pela fresta, a cor do casco)."""
     g = f"extra_cinta_{lado}"
     m.grupo(g, (0, 0, 0))
-    for c in anel(m, f"{nome}_{lado}_", z - 2, z + 2, r - 0.5, r - 0.5, ca, ca, n=N, fora="casco", dentro="nada", espessura=1,
+    for c in anel(m, f"{nome}_{lado}_", z - 2, z + 2, r - CINTA_FUNDO, r - CINTA_FUNDO, ca, ca, n=N, fora="casco", dentro="nada", espessura=1,
                   grupo_de=lambda k, a, b, g=g: g, uv=f"cinta/{g}"):
         c.pop("casco", None)
         c.pop("fonte", None)
@@ -752,7 +784,8 @@ def nariz(nome):
     trem_do_nariz(m, zp + D_TREM_NARIZ)
     escorregador(m, porta)
     grupos_do_carro(m)
-    m.caixas = caixas_do_cone(PERFIL_NARIZ, zp, zt) + [nucleo()] + caixas_do_trem_do_nariz(zp + D_TREM_NARIZ)
+    m.caixas = (caixas_do_cone(PERFIL_NARIZ, zp, zt) + [nucleo()] + caixas_do_trem_do_nariz(zp + D_TREM_NARIZ)
+                + [caixa_do_grupo(m, "extra_trem_quebrado", "trem_quebrado")])
     return m
 
 
@@ -780,6 +813,27 @@ def trem_do_nariz(m, z):
 def caixas_do_trem_do_nariz(z):
     chao = -Y_EIXO
     return [[-7, chao, z - 6, 7, chao + 12, z + 6, "trem"]]
+
+
+def caixa_do_grupo(m, grupo, acessorio, y_max=None):
+    """A CAIXA da colisão de um acessório pelo desenho dele: os cantos girados dos cubos do grupo, arredondados para fora (px, o
+    espaço da seção); 'y_max' corta o topo (o que entra na asa vizinha fica fora: as caixas de seções vizinhas não se cruzam).
+    ⛑ 08/10/2026, a revisão do M4A2a: o trem quebrado não tinha caixa, e a pose pelos 3 apoios (que confere as caixas)
+    enterrava as rodas e a perna dele."""
+    pts = []
+    for c in m.cubos:
+        if c["grupo"] != grupo or c["de"] == c["ate"]:
+            continue
+        Rm = matriz(c.get("rot"))
+        pv = c.get("pivo") or [0, 0, 0]
+        for i in range(8):
+            p = np.array([c["ate"][k] if (i >> k) & 1 else c["de"][k] for k in range(3)], float) - np.asarray(pv, float)
+            pts.append(np.asarray(pv, float) + Rm @ p)
+    lo = [math.floor(min(p[k] for p in pts) + 1e-6) for k in range(3)]
+    hi = [math.ceil(max(p[k] for p in pts) - 1e-6) for k in range(3)]
+    if y_max is not None:
+        hi[1] = min(hi[1], y_max)
+    return lo + hi + [acessorio]
 
 
 def escorregador(m, porta):
@@ -997,7 +1051,8 @@ def tonel_asa(nome):
          pintavel=True, face_pintavel="b")
     trem_principal(m)
     grupos_do_carro(m)
-    m.caixas = caixas_do_cilindro(z0, z1) + [[-38, -34, -40, 38, -14, 44], nucleo()] + caixas_do_trem_principal()
+    m.caixas = (caixas_do_cilindro(z0, z1) + [[-38, -34, -40, 38, -14, 44], nucleo()] + caixas_do_trem_principal()
+                + [caixa_do_grupo(m, f"extra_trem_quebrado_{lado}", f"trem_quebrado_{lado}", TOPO_DO_TREM_QUEBRADO) for lado in ("e", "d")])
     return m
 
 
@@ -1015,19 +1070,34 @@ def trem_principal(m):
         peca(m, f"eixo_{lado}", (s * X_PRINCIPAL, y_eixo, Z_PRINCIPAL), (14, 2, 2), None, {f: "aluminio" for f in "nslocb"}, g, uv="trem/eixo")
         for j, dx in enumerate((-5, 5)):
             roda_de_aviao(m, f"roda_{lado}{j}", (s * X_PRINCIPAL + dx, y_eixo, Z_PRINCIPAL), RAIO_PRINCIPAL, 6, f"rodas_{lado}", f"aros_{lado}")
-        # o quebrado: o toco da perna e as rodas tortas no chão
+        # o quebrado: o toco da perna e a perna dobrada para trás, pendurada nele (presa à seção: a ponta dela fica ~0,9 m acima do
+        # chão do D0, acima do fundo da nacele; ⛑ 08/10/2026, a revisão do M4A2a: a perna ficava deitada no chão do D0, e o avião
+        # que desce sobre a nacele, ou a seção solta e girada, a enterrava ou a deixava no ar)
         gq = f"extra_trem_quebrado_{lado}"
         m.grupo(gq, (s * X_PRINCIPAL, 0, Z_PRINCIPAL))
-        peca(m, f"toco_{lado}", (s * X_PRINCIPAL, topo - 5, Z_PRINCIPAL), (4, 10, 4), rot_z(math.radians(s * 18)), {f: "aluminio" for f in "nslocb"},
+        a_toco = math.radians(s * 18)
+        peca(m, f"toco_{lado}", (s * X_PRINCIPAL, topo - 5, Z_PRINCIPAL), (4, 10, 4), rot_z(a_toco), {f: "aluminio" for f in "nslocb"},
              gq, uv="trem/toco")
-        peca(m, f"perna_caida_{lado}", (s * (X_PRINCIPAL + 4), chao + 3, Z_PRINCIPAL + 6), (4, 24, 4), rot_x(math.radians(80)),
-             {f: "aluminio" for f in "nslocb"}, gq, uv="trem/caida")
+        # o pé do toco (o eixo do toco é o y dele girado em z) e a perna a 55 graus para trás a partir dele
+        pe = (s * X_PRINCIPAL + 5 * math.sin(a_toco), topo - 5 - 5 * math.cos(a_toco), Z_PRINCIPAL)
+        a_perna = math.radians(PERNA_CAIDA)
+        meio = (pe[0], pe[1] - 12 * math.cos(a_perna), pe[2] + 12 * math.sin(a_perna))
+        peca(m, f"perna_caida_{lado}", meio, (4, 24, 4), rot_x(-a_perna), {f: "aluminio" for f in "nslocb"}, gq, uv="trem/caida")
+
+
+# a perna quebrada do trem principal: o ângulo para trás a partir do pé do toco (graus; proposta do agente)
+PERNA_CAIDA = 55.0
 
 
 def caixas_do_trem_principal():
     chao = -Y_EIXO
     return [[-X_PRINCIPAL - 8, chao, Z_PRINCIPAL - 9, -X_PRINCIPAL + 8, chao + 18, Z_PRINCIPAL + 9, "trem_e"],
             [X_PRINCIPAL - 8, chao, Z_PRINCIPAL - 9, X_PRINCIPAL + 8, chao + 18, Z_PRINCIPAL + 9, "trem_d"]]
+
+
+# o topo da caixa do trem quebrado (px, do eixo): 2 px abaixo do fundo da caixa da asa de dentro em cima dele (o toco que entra
+# na asa fica fora da caixa: as caixas de seções vizinhas não se cruzam)
+TOPO_DO_TREM_QUEBRADO = -24
 
 
 # ============================================================================================================== a cauda

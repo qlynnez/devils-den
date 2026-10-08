@@ -1,7 +1,7 @@
 ---
 title: Os aviões — o mod Carros (M4A2a): a base (a seção, a montagem, o dono da célula, o desenho) e a fatia vertical (o jato_medio)
 atualizado: 08/10/2026
-cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula), PoseNosApoios, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e o roteiro m4a2a-fatia
+cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e o roteiro m4a2a-fatia
 ---
 
 # Os aviões (mod Carros, M4A2a)
@@ -29,8 +29,9 @@ pedaços, como os outros veículos. O que muda:
 - **a colisão são as caixas explícitas** da ficha (`TipoDeCarro.caixasDoAviao`; o perfil dos carros faria um bloco maciço), cada
   uma com 9 px (0,5625 m) ou mais em cada eixo (a crítica, 5: mais fina, a Pegada perde a célula em parte das colunas), as do
   acessório com o bit dele (o trem, a ponta curva); na fuselagem, nenhuma passa das pontas da seção;
-- **todo canto de cubo e de caixa fica a no máximo 10 m da origem** (o `raio` da ficha): o `TipoDeCarro.ALCANCE` continua 11 e o
-  `acharMestre` dos pedaços não muda;
+- **todo canto de cubo e de caixa fica a no máximo 10 m da origem** (o `raio` da ficha): o `TipoDeCarro.ALCANCE` continua 11, e o
+  `acharMestre` dos pedaços procura até ele, como antes; do avião, ele escolhe a dona da célula pelos raios e pela ordem (não o
+  primeiro bloco com ficha: "O dono de cada célula", abaixo);
 - **as peças planas grandes** (as asas, o profundor, a deriva) têm o modelo em **meia escala** (`escala` 2: o `CarroRenderer`
   desenha x2; a textura cai a um quarto); as caixas e a planta ficam no tamanho de verdade;
 - a **variante da pintura 2** vai nos bits 24 a 27 dos acessórios (`TipoDeCarro.variantePintura2`): o tipo tem os PNG
@@ -68,13 +69,44 @@ bloco do meio do pedaço quebrado pela dona e o `desmontar` não apaga a célula
 recebe o `Estacionar.Grupo` (o meio do avião, a ordem e as células da seção) e só põe as dela; a `CarroBlockEntity` guarda o grupo
 (a tag "grupo": o meio do avião relativo ao bloco e a ordem).
 
+O `desmontar` da seção quebrada (`ParteDoCarro`) pede à `Montagem.queSaem` as células que saem: as da seção menos as que uma vizinha
+tem e ganha. Cada vizinha entra uma vez só (a Pegada dela com os raios, só nas colunas da seção), e só a que pode encostar (o meio
+dela ± o `raio` da ficha toca as colunas da seção); a `Pegada.celulasComRaios` conta os raios na mesma varredura das células. ⛑
+08/10/2026, a revisão do M4A2a: antes, o `deOutra` refazia a Pegada inteira de cada vizinha para cada célula da seção (de 1.500 a
+2.200 Pegadas, de 46 a 143 ms por seção quebrada, na linha do servidor); agora, ~2,5 ms (o "Medido").
+
 ### A pose pelos 3 apoios (PoseNosApoios)
 `PoseNosApoios.resolver` acha a inclinação e a rolagem que deixam o triângulo de 3 apoios paralelo ao chão debaixo deles e a altura
-que encosta os três (umas voltas: a posição de cada apoio muda com o giro). Se outro apoio fica abaixo do chão, ele entra no lugar
-de um dos três. Os **ausentes** (a perna quebrada, a metade de trás do avião partido) não entram no chão nem na troca: sem eles, o de
-nariz no chão achava a roda do nariz dentro do chão e voltava para a pose de rodas (o AvioesBaseTest pegou). `resolverPontos` faz o
-mesmo para um grupo rígido com 3 pontos dados (a metade do avião partido). As faixas: PARADO (a inclinação de -8 a 15, a rolagem
-±12), CAPOTADO (a rolagem em volta de 180) e PILONADO (a inclinação de -90 a -40).
+que encosta os três (umas voltas: a posição de cada apoio muda com o giro). Depois, até nada mudar (no máximo 12 vezes):
+- **a troca:** se outro ponto entra no chão mais que `FOLGA` (0,02 bloco), o mais fundo entra no lugar de um dos três: a troca cujo
+  triângulo segura o **centro de massa** (`centroDeMassa`: o meio das seções pesado pela massa da ficha; fica à frente do trem
+  principal nos 3 comprimentos, e o meio do avião, entre a ponta do nariz e o fim da cauda, não: fica atrás dele no médio e no
+  longo), depois a que fica na faixa, depois a que deixa o resto mais alto;
+- **o tombo:** se nada entra, mas o centro de massa fica fora do triângulo, o grupo tomba sobre a aresta do lado dele até o próximo
+  ponto encostar (o de menor razão entre a altura e a distância à aresta).
+
+**As guardas** (`PoseNosApoios.guardas`; ⛑ 08/10/2026, a revisão do M4A2a): os pontos da família são poucos (a nacele entrava como
+um ponto só, o fundo do meio dela), e o desenho entrava no chão (no de nariz no chão, a boca das naceles 0,31 m e as rodas do trem
+quebrado 0,42 m). Agora quem põe o avião passa também os cantos das **caixas da colisão** de todas as seções do grupo, com os
+acessórios do acabamento (o trem quebrado tem caixa, abaixo), e a troca usa esses cantos do mesmo jeito. As caixas seguem o
+desenho a ~0,5 px (as das peças planas são mais grossas: o avião fica até 1,5 px acima, nunca abaixo). Com as guardas e o centro
+de massa, de nariz no chão o avião desce 5,3 graus no curto e no médio (encosta no trem do nariz quebrado e nas rodas principais,
+a boca das naceles rente ao chão) e 3,6 no longo; de barriga, o curto e o longo ficam quase retos sobre as naceles, e o médio
+tomba para trás até a barriga de trás (o nariz 6,2 graus para cima: o centro de massa dele fica atrás das naceles); com a perna
+esquerda quebrada, a asa esquerda desce 3,3 graus. Os **ausentes** (a perna quebrada, a metade de trás do avião partido) não entram
+no chão nem na troca: sem eles, o de nariz no chão achava a roda do nariz dentro do chão e voltava para a pose de rodas.
+`resolverPontos` faz o mesmo para um grupo rígido com 3 pontos dados e as guardas dele (a metade do avião partido). As faixas:
+PARADO (a inclinação de -8 a 15, a rolagem ±12), CAPOTADO (a rolagem em volta de 180) e PILONADO (a inclinação de -90 a -40: as
+famílias pequenas, o teco-teco capotado ou de nariz no chão; a faixa só escolhe entre duas trocas).
+
+### O desenho do modelo (DesenhoDoModelo)
+A leitura dos `.bbmodel` na conta do jogo (os grupos e os cubos, a rotação do ModelPart: S·R·S), o que o `CarroRenderer` desenha de
+um Carro (a forma de cada zona, os acessórios pelos bits, as rodas e os aros, o vidro, as portas que faltam; os `perto_*` ficam de
+fora) e os **pontos do desenho** no mundo: em cada face desenhada, os cantos do contorno convexo dos texels opacos da pintura ou
+dos detalhes (a peça plana recortada pela planta, o fan redondo e o furo da janela não contam o que é transparente). Mais as caixas
+da colisão no mundo (as caixas orientadas e o teste dos eixos separados). Conta pura, sem o cliente: lê os assets pelo carregador
+de classes (no jogo, no mod dev e nos testes). Quem usa: a vitrine (a seção solta do destroçado apoiada no ponto mais baixo do
+desenho), o AvioesBaseTest e o VitrineDosAvioesTest (nada do desenho no chão).
 
 ### O casco e a arte (lab/veiculos/_aviao.py)
 - **O casco de placas giradas:** cada anel são 30 placas planas (a corda do círculo de raio 31,5 px, 2 px de espessura), cada uma
@@ -87,15 +119,22 @@ mesmo para um grupo rígido com 3 pontos dados (a metade do avião partido). As 
 - **A face "nada"** sai com `"texture": null` no `.bbmodel`: o `ModeloDoCarro` monta só as faces desenhadas (o `Set<Direction>` do
   `addBox`, pelo `FacesDoModelo`: o X e o Y do modelo trocados, a "east" do gerador é o polígono WEST do Cube) e o empacotador só
   reserva a textura delas.
-- **A cinta da junta** (a crítica, 13): uma tira por dentro da espessura das placas (de 30 a 31 px do eixo, a casca de 29,5 a 31,5):
-  só aparece pela fresta de meio pixel de uma junta (com a pintura do casco), nunca por fora. A conta da profundidade: com o plano
-  de perto de 0,05 bloco e a profundidade de 24 bits, a precisão a z metros é z² / (0,05 x 2^24) m, 0,03 m (meio px) a ~160 m; até
-  aí a cinta nunca vence a placa de cima. De 160 a 256 m ela pode aparecer em pontos (a mesma cor do casco, sem a faixa nem a
-  ferrugem): as fotos a 150 e a 250 m do roteiro medem.
+- **A cinta da junta** (a crítica, 13): uma tira por dentro da espessura das placas (a casca vai de 29,5 a 31,5 px do eixo), a face
+  de fora dela **1,5 px abaixo da pele** (30 px do eixo; a de dentro, que não se desenha, a 29): só aparece pela fresta de uma junta
+  (até 0,004 px), nunca por fora, e de dentro da cabine a parede a esconde. A conta da profundidade: com o plano de perto de 0,05
+  bloco e 24 bits, a precisão a z blocos é z² / (0,05 x 2^24): 0,02 m (0,31 px) a 128, 0,05 m (0,70 px) a 192 (o alcance padrão
+  de 12 chunks) e 0,078 m (1,25 px) a 256 (o máximo do desenho). Com 1,5 px de fundo, a pele vence a cinta até ~280 blocos: ela
+  nunca pisca por cima da pele. ⛑ 08/10/2026, a revisão do M4A2a: a face de fora ficava 0,5 px abaixo da pele, e de ~160 blocos em
+  diante a cinta podia vencer a placa (e ela não tem a pintura 2: as placas dela dividem uma caixa de UV). O AvioesBaseTest confere
+  a face de fora a 1,3 px ou mais abaixo da pele. O tonel em degraus (só a comparação) tem a cinta por fora, 2 px.
 - **A ponta curva** da asa (o acessório "ponta_curva", sem o nome de marca: a crítica, 22) e **as pinturas** (`PinturasDeAviao`: só
   cores e faixas, sem letra, número, matrícula, bandeira ou emblema; a companhia local, as nacionais, as internacionais e o
   arrendado; nenhum detalhe em todos os aviões, a crítica 18: a asa cinza em 80%, cada variante do casco e da deriva entre 5% e
   95%).
+- **A barriga suja** (a crítica, 18): o escuro da parte de baixo da fuselagem e da nacele não fica na pintura (a base, que todo avião
+  desenha), e sim em pontos de sujeira nas camadas 2 e 3 da ferrugem (`tom_e_ferrugem`: até 22% e 40% dos texels de baixo, a cor
+  (104, 98, 90)); sai nos aviões com a ferrugem 2 ou 3, 80% dos D0 e D1. ⛑ 08/10/2026, a revisão do M4A2a: o termo estava no tom da
+  base, e a barriga escura saía em 100% dos aviões (e na metade de baixo da deriva).
 
 ### Os amassados e a destruição (AmassadoDoAviao, FORMAS_AVIAO)
 O mesmo Amassado de 3 bits por zona, com as formas pelo PAPEL da seção (`AmassadoDoAviao` e o `FORMAS_AVIAO` do
@@ -103,9 +142,19 @@ O mesmo Amassado de 3 bits por zona, com as formas pelo PAPEL da seção (`Amass
 fuselagem (as placas encurtadas e dobradas, a caverna à mostra), a coroa queimada, a raiz rasgada, a ponta arrancada, o radome e o
 cone de cauda arrancados. Cada forma tem um marcador (um cubo de tamanho zero) para o grupo dela existir mesmo quando ela tira tudo.
 
+**O trem quebrado** (⛑ 08/10/2026, a revisão do M4A2a): o do nariz (a perna deitada para trás e as rodas tortas debaixo do nariz)
+e o principal (o toco e a perna dobrada 55 graus para trás, pendurada nele: a ponta a ~0,9 m do chão do D0, acima do fundo da
+nacele) têm caixa da colisão (`caixa_do_grupo` do `_aviao.py`: os cantos do desenho, para fora; a do principal cortada 2 px abaixo
+da caixa da asa). Antes, sem caixa, a pose não o via; e a perna principal ficava deitada no chão do D0: o avião que desce sobre a
+nacele a enterrava, e a seção solta e girada a deixava no ar. O escorregador (o acessório que desce até o chão do D0) continua sem
+caixa: serve só ao avião de rodas.
+
 ### O desenho (CarroRenderer)
 - **A distância do avião:** a seção conta do meio do avião (o grupo da ficha), até 256 blocos (`DISTANCIA_DO_AVIAO`; os outros
-  veículos, 128 do bloco): o avião aparece inteiro de uma vez.
+  veículos, 128 do bloco). A distância de verdade é **min(256, 16 x os chunks de alcance)** (a crítica, 9): o bloco com a ficha só
+  existe no cliente com o chunk carregado; com o alcance padrão de 12 chunks, ~192 blocos, e na borda do alcance o avião (4 a 5
+  chunks) aparece seção por seção, à medida que os chunks carregam. Dentro do alcance, as seções do mesmo avião somem e aparecem
+  juntas (contam todas do mesmo meio).
 - **A guarda do quadro** (a crítica, 17): só nos aviões, a seção cuja caixa (o bloco do meio ± o ALCANCE) está fora do quadro não
   é desenhada (a `GuardaDoQuadro` das Ruínas). A chave para medir sem ela: `-Ddevilsden.semGuardaNosAvioes=true`.
 - **A luz do grupo:** só com `-Ddevilsden.luzDoGrupo=true`, a luz vem do meio do avião (para ver se o degrau de luz entre as seções
@@ -123,8 +172,13 @@ e a lança é a `NoAeroporto.lancaPara` dela.
 ### A vitrine (VitrineDosAvioes; [[05-ferramentas-de-teste]])
 `/dd aviao vitrine jato_medio` limpa um pátio de concreto a sudeste de quem chamou e põe 8 cenas: o curto sem a ponta curva, o
 médio com o caminhão da escada na porta 1E (a porta aberta), o médio com o casco em degraus (a comparação), o longo, o de nariz no
-chão, o partido em 2, o destroçado (as seções espalhadas) e o queimado. `/dd aviao ir N VISTA DIST ALT` leva a câmera. Cada seção
-entra pelo `Estacionar.colocar` com o grupo, como entrará no aeroporto. O roteiro das fotos: `mods/dev/roteiros/m4a2a-fatia.txt`.
+chão, o partido em 2, o destroçado (as seções espalhadas) e o queimado. As poses de nariz no chão, do partido e do queimado são as
+dos 3 apoios com as guardas e o centro de massa. No destroçado, cada seção solta (sem o trem, nem o quebrado) fica apoiada no ponto
+mais baixo do DESENHO dela (`DesenhoDoModelo`; `VitrineDosAvioes.ENTERRADA`, 0,02 bloco abaixo do chão), e a que encosta numa já
+posta (a `CaixaAlta`, a menos de 0,4 bloco) ou sai do quadro sorteia o lugar de novo, cada vez mais longe (⛑ 08/10/2026, a revisão
+do M4A2a: as seções se atravessavam, a deriva no profundor 0,93 m, e o trem quebrado da seção girada ficava no ar ou no chão).
+`/dd aviao ir N VISTA DIST ALT` leva a câmera. Cada seção entra pelo `Estacionar.colocar` com o grupo, como entrará no aeroporto.
+O roteiro das fotos: `mods/dev/roteiros/m4a2a-fatia.txt`.
 
 ## Como acrescentar uma família (as partes b, c e d)
 
@@ -141,8 +195,11 @@ entra pelo `Estacionar.colocar` com o grupo, como entrará no aeroporto. O rotei
 
 ## Medido
 
-### Na conta (AvioesBaseTest, 25 testes, 08/10/2026)
-Cada teste confere os dados de verdade e, uma vez, um dado estragado de propósito (a prova de que ele sabe falhar).
+### Na conta (AvioesBaseTest, 28 testes, 08/10/2026)
+Cada teste confere os dados de verdade e, uma vez, um dado estragado de propósito (a prova de que ele sabe falhar). ⛑ 08/10/2026, a
+revisão do M4A2a: 6 testes não tinham a prova (as medidas e os grupos, as células das caixas, o vidro e os detalhes, as variantes
+da pintura 2, a caixa com a altura e a família inteira); agora têm (a ficha 1 px mais larga, as caixas 2 blocos mais altas, um vidro
+sem o par, o PNG da variante 2 faltando, a carreta na altura da asa, a família sem os apoios).
 - **As juntas da fuselagem:** 144 juntas (os 3 comprimentos, 4 sementes, 3 poses: a de inclinação -4 e rolagem 8, a reta e a
   torta), na conta do jogo (a rotação do ModelPart, S·R·S): o pior canto da casca a 0,0047 px do par (o teto, 0,01; o passo de
   1/4096 bloco é 0,0039 px).
@@ -157,13 +214,27 @@ Cada teste confere os dados de verdade e, uma vez, um dado estragado de propósi
 - **As faces e as caixas das vizinhas:** nenhuma face pintada de duas seções vizinhas no mesmo plano (o teste achou a barra do bordo
   da asa de fora no plano da pele da asa de dentro: a barra passou a 1 px acima da pele), nenhuma caixa entrando na vizinha (achou a
   cauda de meio px dentro do tonel, o profundor dentro do cone da cauda e a asa de dentro dentro da nacele: corrigidos).
-- **A pose pelos 3 apoios:** de rodas, reto na altura do chão; de nariz no chão, a barriga do nariz entra no lugar do radome e o
-  nariz desce 7,8 graus (5,5 no longo); no chão torto, os três encostam (o vão abaixo de 0,01 bloco).
+- **A pose pelos 3 apoios:** de rodas, reto na altura do chão; de nariz no chão só com os pontos da família, o radome sai dos
+  apoios e o nariz desce (4 graus ou mais); no chão torto, os três encostam (o vão abaixo de 0,01 bloco).
+- **A pose com as guardas** (a revisão do M4A2a): de nariz no chão, de barriga, com a perna esquerda quebrada e de rodas, nos 3
+  comprimentos, no chão plano e no torto, nenhum ponto do desenho (o `DesenhoDoModelo`) entra no chão mais que 0,06 bloco: o pior,
+  0,022 (o fim da nacele com a perna esquerda quebrada, no longo); a boca das naceles de nariz no chão, 0,014. A prova: sem as
+  guardas, a roda do trem quebrado do nariz entra 0,304.
+- **O desmontar** (a revisão do M4A2a): a `Montagem.queSaem` tira exatamente as células da seção (as do `Montagem.donos`, e as mesmas
+  do desmontar de antes); a pior mediana por seção, 2,5 ms (a cauda, com as vizinhas), e o pior mínimo 2,3 ms, contra 323 a 569 ms
+  do de antes medidos no mesmo teste (a máquina dividida com os testes dos outros mods: o revisor mediu 46 a 143 ms). O teto: o
+  mínimo abaixo de 5 ms e a mediana 20 vezes abaixo da de antes.
+- **A barriga suja:** na pintura, o cinza de baixo e o do lado a no máximo 2,2 tons (de 212,5 a 217,1); os pontos sujos só nas
+  camadas 2 e 3 (de 133 a 414 por tipo nas placas de baixo; 0 na camada 1).
 
 ### Na conta (VitrineDosAvioesTest, 08/10/2026)
-As 8 cenas cabem no quadro delas (60 x 72 blocos, até 30 de altura, nada mais de um bloco abaixo do chão), toda seção tem o bloco
-do meio e o caminhão da escada não entra no avião. **A conta de um avião** (as partes, as seções e os donos): 2,0 a 2,5 ms (o curto
-853 células, o médio 958, o longo 1.063), depois do aquecimento.
+As 8 cenas cabem no quadro delas (60 x 72 blocos, até 30 de altura, as células até um bloco abaixo do chão), toda seção tem o
+bloco do meio e o caminhão da escada não entra no avião. E o desenho (a revisão do M4A2a): nenhum ponto do desenho entra no chão
+mais que 0,06 bloco (o pior, 0,031, no partido; o destroçado, 0,020, a ENTERRADA), nenhum acessório sai das caixas da seção mais
+que 0,5 bloco (o pior, 0,13) e nenhum par de seções se cruza (0 em
+todas as cenas; antes, no destroçado, até 0,93 m). As provas: o nariz no chão 0,3 bloco mais baixo, o escorregador ligado (sem
+caixa) e duas seções no mesmo lugar. **A conta de um avião** (as partes, as seções e os donos): 1,3 a 1,5 ms (o curto 853 células,
+o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes dos outros mods rodando junto.
 
 ### Os números da fatia (08/10/2026)
 - **Textura:** o jato_medio inteiro, 11,34 MB (RGBA, sem mipmap; o tonel em degraus, a comparação, mais 2,29 MB); o teto do plano
@@ -187,8 +258,11 @@ do meio e o caminhão da escada não entra no avião. **A conta de um avião** (
 - O FPS e a seção "blockentities" do perfilador (F3), com e sem a guarda (`-Ddevilsden.semGuardaNosAvioes=true`), na vitrine e
   no engarrafamento da rodovia (a guarda é só dos aviões; os carros não mudam).
 - O degrau de luz entre as seções (com e sem `-Ddevilsden.luzDoGrupo=true`).
-- A junta a 150 e a 250 m (a cinta aparece pela placa?), de dia e no fim da tarde, e com o Iris (os shaders mudam o plano de perto
-  e a profundidade: o risco maior).
+- A junta a 150 e a 250 m (a cinta, agora 1,5 px abaixo da pele, não pode aparecer pela placa até ~280 m na conta), de dia e no fim
+  da tarde, e com o Iris (os shaders mudam o plano de perto e a profundidade: o risco maior).
+- A distância em que o avião aparece com o alcance de 12 chunks (~192 blocos: as seções da borda chegam com os chunks).
+- O destroçado e o queimado na vitrine (as poses novas: a seção solta no ponto mais baixo do desenho; o médio queimado tombado para
+  trás) e a barriga suja de perto (os pontos da camada 2 e 3).
 - O caminhão da escada na porta (a plataforma na soleira) e a porta aberta.
 
 ## Onde quebra, e como se percebe
@@ -198,6 +272,11 @@ do meio e o caminhão da escada não entra no avião. **A conta de um avião** (
 - **Quebrar uma seção apaga um pedaço da vizinha, ou o pedaço quebrado não acha o avião:** a regra do dono mudou de um lado só (o
   `Montagem.ganha` é o mesmo na geração e no `ParteDoCarro`) ou a ficha perdeu a ordem; o
   `cadaCelulaDoAviaoTemUmDonoSoEQuebrarUmaTiraUmaSecaoSo` pega.
+- **O desenho dentro do chão (a nacele, o trem quebrado) ou o avião de pé numa quina:** quem pôs o avião não passou as guardas
+  (`PoseNosApoios.guardas` das partes, com o acabamento) ou o acessório novo não tem caixa; o `aPoseComAsGuardasNaoEnterraODesenho`
+  e o `nadaDoDesenhoEntraNoChaoNemFicaSoltoEAsSecoesNaoSeCruzam` pegam.
+- **Quebrar uma seção trava o servidor:** o desmontar voltou a contar a Pegada das vizinhas por célula; o
+  `oDesmontarDeUmaSecaoTiraSoAsDelaEERapido` mede.
 - **Uma seção invisível com colisão:** a coluna do meio ficou toda de uma vizinha; o `todaSecaoDoAviaoGanhaOBlocoDoMeioEmTodaPoseGerada`
   e a mensagem da vitrine ("sem o bloco do meio") pegam.
 - **A asa direita com a arte trocada, um flap pendurado para cima ou a ponta curva para baixo:** a arte de baixo não copia a de
@@ -216,8 +295,10 @@ do meio e o caminhão da escada não entra no avião. **A conta de um avião** (
 - **A ordem do enum:** as seções novas entram só no bloco de âncora da parte; um tipo no meio dos de antes muda a Mistura e a ficha
   guardada (o TrensTest trava os 31 de antes).
 - **A tabela das formas** mora em dois lugares (o `FORMAS_AVIAO` e o `AmassadoDoAviao`): o teste lê as duas.
-- **Os sais:** o da ficha dos tonéis é `Montagem.SAL_FICHA` (0xCA77_0014); os 0xCA77_0013, 0015 e 0016 e os canais 1358 a 1365 das
-  Ruínas ficam para as partes seguintes (o plano, 6.4).
+- **Os sais:** o da ficha e da pintura de cada seção é `Montagem.SAL_FICHA` (0xCA77_0014): os tonéis (a variante e o giro) e a
+  escolha das nacionais e das internacionais do mundo (`PinturasDeAviao.salDoMundo`: o 0xCA77_0014 com o índice da lista, 1 ou 2,
+  nos 32 bits de cima; ⛑ 08/10/2026, a revisão do M4A2a: eram os sais 0x0A_C1 e 0x0A_C2, fora da faixa e desta lista). Os
+  0xCA77_0013, 0015 e 0016 e os canais 1358 a 1365 das Ruínas ficam para as partes seguintes (o plano, 6.4).
 - **A textura:** cada seção nova custa linhas; meça os PNG antes de dar por pronta (o plano, 7.1).
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

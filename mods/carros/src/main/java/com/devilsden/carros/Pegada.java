@@ -20,6 +20,14 @@ public final class Pegada {
 	}
 
 	public static List<Celula> celulas(Carro c) {
+		return varrer(c, null, Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE);
+	}
+
+	/**
+	 * A varredura das colunas: as células, e, se 'comRaios' não é null, as mesmas células com os raios da coluna ({x, y, z, altura,
+	 * raios}: a conta do 'raios', feita uma vez por coluna aqui mesmo). Só as colunas de x0 a x1 e de z0 a z1 (inclusive).
+	 */
+	private static List<Celula> varrer(Carro c, List<int[]> comRaios, int x0, int x1, int z0, int z1) {
 		Postura.Matriz m = Postura.matriz(c);
 		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
 		double minX = Double.MAX_VALUE;
@@ -37,8 +45,8 @@ public final class Pegada {
 		}
 		double[] d = m.direcaoNoModelo(0, 1, 0);
 		List<Celula> celulas = new ArrayList<>();
-		for (int bx = (int) Math.floor(c.x() + minX); bx <= (int) Math.floor(c.x() + maxX); bx++) {
-			for (int bz = (int) Math.floor(c.z() + minZ); bz <= (int) Math.floor(c.z() + maxZ); bz++) {
+		for (int bx = Math.max(x0, (int) Math.floor(c.x() + minX)); bx <= Math.min(x1, (int) Math.floor(c.x() + maxX)); bx++) {
+			for (int bz = Math.max(z0, (int) Math.floor(c.z() + minZ)); bz <= Math.min(z1, (int) Math.floor(c.z() + maxZ)); bz++) {
 				int acertos = 0;
 				double base = Double.MAX_VALUE;
 				double topo = -Double.MAX_VALUE;
@@ -58,8 +66,11 @@ public final class Pegada {
 				double baixo = c.chao() + base;
 				double alto = c.chao() + topo;
 				for (int y = (int) Math.floor(baixo + 0.5); y < alto - 0.05; y++) {
-					int altura = (int) Math.ceil(Math.min(1, alto - y) * 8 - 1e-9);
-					celulas.add(new Celula(bx, y, bz, Math.max(1, Math.min(8, altura))));
+					int altura = Math.max(1, Math.min(8, (int) Math.ceil(Math.min(1, alto - y) * 8 - 1e-9)));
+					celulas.add(new Celula(bx, y, bz, altura));
+					if (comRaios != null) {
+						comRaios.add(new int[] {bx, y, bz, altura, acertos});
+					}
 				}
 			}
 		}
@@ -71,16 +82,14 @@ public final class Pegada {
 	 * Montagem.donos): {x, y, z, altura, raios}, na mesma ordem e com as mesmas células de 'celulas'.
 	 */
 	public static List<int[]> celulasComRaios(Carro c) {
+		// ⛑ 08/10/2026, a revisão do M4A2a: os raios saem da mesma varredura (antes, o 'raios' refazia a pose e as caixas em cada coluna)
+		return celulasComRaios(c, Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MAX_VALUE);
+	}
+
+	/** O mesmo, só nas colunas de x0 a x1 e de z0 a z1 (inclusive: a vizinha no desmontar, Montagem.queSaem). */
+	public static List<int[]> celulasComRaios(Carro c, int x0, int x1, int z0, int z1) {
 		List<int[]> saida = new ArrayList<>();
-		int[] ultima = {Integer.MIN_VALUE, Integer.MIN_VALUE, 0};
-		for (Celula cel : celulas(c)) {
-			if (cel.x() != ultima[0] || cel.z() != ultima[1]) {
-				ultima[0] = cel.x();
-				ultima[1] = cel.z();
-				ultima[2] = raios(c, cel.x(), cel.z());
-			}
-			saida.add(new int[] {cel.x(), cel.y(), cel.z(), cel.altura(), ultima[2]});
-		}
+		varrer(c, saida, x0, x1, z0, z1);
 		return saida;
 	}
 

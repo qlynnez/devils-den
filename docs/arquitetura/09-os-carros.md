@@ -592,7 +592,10 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   ficha (`TipoDeCarro.caixasDoAviao`), não o perfil; a origem é o meio da seção e a Postura não assenta. Duas seções do mesmo avião
   que dividem uma coluna dividem as células: cada célula tem **um dono** (o de mais raios na coluna; no empate, a ordem menor), e o
   pedaço quebrado acha a dona e só as células dela saem (`Montagem.ganha`, no `ParteDoCarro` e na geração). Os carros não mudam
-  (o primeiro bloco com ficha achado).
+  (o primeiro bloco com ficha achado). O desmontar da seção pede à `Montagem.queSaem` as células que saem: cada vizinha entra uma
+  vez só (a Pegada dela com os raios, só nas colunas da seção: `Pegada.celulasComRaios` com a janela), e só a que pode encostar
+  (⛑ 08/10/2026, a revisão do M4A2a: refazia a Pegada de cada vizinha para cada célula, de 46 a 143 ms por seção quebrada; agora
+  ~2,5 ms, o AvioesBaseTest mede).
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do

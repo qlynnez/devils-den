@@ -144,26 +144,27 @@ public class ParteDoCarro extends Block {
 
 	/**
 	 * Tira os pedaços do carro (sem soltar nada). Da seção de avião ('ordem' a dela, ou -1), só as células que são dela: a célula que
-	 * uma seção vizinha também tem e que é da vizinha (Montagem.ganha) fica.
+	 * uma seção vizinha também tem e que é da vizinha (Montagem.ganha) fica. A conta é a Montagem.queSaem (cada vizinha uma vez só:
+	 * ⛑ 08/10/2026, a revisão do M4A2a; o AvioesBaseTest mede).
 	 */
 	static void desmontar(Level level, Carro c, BlockPos mestre, int ordem) {
-		List<CarroBlockEntity> vizinhas = new ArrayList<>();
+		List<Carro> vizinhas = new ArrayList<>();
+		List<Integer> ordens = new ArrayList<>();
 		if (c.tipo().aviao()) {
 			for (CarroBlockEntity be : blocosComFicha(level, mestre.getX(), mestre.getZ(), 2 * TipoDeCarro.ALCANCE + 1)) {
 				if (!be.getBlockPos().equals(mestre) && be.carro().tipo().aviao()) {
-					vizinhas.add(be);
+					vizinhas.add(be.carro());
+					ordens.add(ordemDe(be));
 				}
 			}
 		}
 		int minha = ordem < 0 ? Integer.MAX_VALUE : ordem;
+		List<int[]> saem = Montagem.queSaem(c, minha, vizinhas, ordens.stream().mapToInt(Integer::intValue).toArray());
 		desmontando = true;
 		try {
-			for (int[] cel : Pegada.celulasComRaios(c)) {
+			for (int[] cel : saem) {
 				BlockPos p = new BlockPos(cel[0], cel[1], cel[2]);
 				if (p.equals(mestre) || !(level.getBlockState(p).getBlock() instanceof ParteDoCarro)) {
-					continue;
-				}
-				if (deOutra(vizinhas, p, cel[4], minha)) {
 					continue;
 				}
 				level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
@@ -171,16 +172,5 @@ public class ParteDoCarro extends Block {
 		} finally {
 			desmontando = false;
 		}
-	}
-
-	/** A célula é de outra seção (uma vizinha que a tem e ganha dela)? */
-	private static boolean deOutra(List<CarroBlockEntity> vizinhas, BlockPos p, int meusRaios, int minhaOrdem) {
-		for (CarroBlockEntity be : vizinhas) {
-			Carro o = be.carro();
-			if (ocupa(o, p) && Montagem.ganha(Pegada.raios(o, p.getX(), p.getZ()), ordemDe(be), meusRaios, minhaOrdem)) {
-				return true;
-			}
-		}
-		return false;
 	}
 }
