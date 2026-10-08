@@ -111,10 +111,12 @@ public final class GeometriaDoTrilho {
 	 */
 	public static final int TOPO_DA_OCLUSAO = 15;
 	/**
-	 * ⚑ A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): quanto (px) o cliente leva para fora uma aresta de toda face da via
-	 * que não olha para cima e fica paralela ao eixo da direção dela ({@link #inclinarParaALuz}). 1/128 px (1/2048 de
-	 * bloco): não se vê, e passa folgado do 1e-5 de bloco com que o Indigo da Fabric API chama duas coordenadas de iguais
-	 * (GeometryHelper.isQuadParallelToFace, Mth.equal; o jogo compara exato).
+	 * ⚑ A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): quanto (px) o cliente leva PARA DENTRO da caixa uma aresta de toda
+	 * face da via que não olha para cima e fica paralela ao eixo da direção dela ({@link #inclinarParaALuz}). 1/128 px (1/2048
+	 * de bloco), e passa folgado do 1e-5 de bloco com que o Indigo da Fabric API chama duas coordenadas de iguais
+	 * (GeometryHelper.isQuadParallelToFace, Mth.equal; o jogo compara exato). Não se vê porque é para dentro: a aresta movida
+	 * fica atrás da face vizinha da caixa, que não se move naquela aresta, e debaixo do topo (para fora, abria uma fresta em
+	 * cada aresta de cada caixa: a revisão da luz da via, 08/10/2026).
 	 */
 	public static final double INCLINACAO_DA_LUZ = 1.0 / 128;
 
@@ -381,13 +383,21 @@ public final class GeometriaDoTrilho {
 	 * dono de nível 16 e 17: anda-se no topo do bloco), TODA face paralela, onde estiver. A via passa até 1,6 bloco para os
 	 * lados: o lado da laje, as pontas dos dormentes e os lados dos trilhos eram acesos pela coluna vizinha, e a vizinha do
 	 * nível 17 é a camada cheia de 16 px (opaca: a luz guardada nela é 0); com a colisão cheia, também os lados de dentro (e
-	 * do outro lado da divisa fica a cama cheia). Saíam pretos: o retângulo no lado da laje e os dormentes escuros da divisa.
-	 * O conserto: a face que não olha para cima e é paralela ao eixo dela tem a aresta dos vértices 0 e 1 levada
-	 * {@link #INCLINACAO_DA_LUZ} px para fora, ao longo do eixo (a face gira em volta da aresta oposta, que é paralela à
-	 * primeira, e continua plana): deixa de ser paralela, e o jogo a acende pela posição do dono, que nunca é opaca
-	 * ({@link #TOPO_DA_OCLUSAO}) e guarda a luz do ar da via. As de cima ficam como estão: o jogo as acende pelo bloco de cima
-	 * (o ar sobre a via) ou pelo dono. O cliente (ModelosDosTrilhos) chama esta conta em todo quad da via contínua, depois de
-	 * {@link #deformar}.
+	 * do outro lado da divisa fica a cama cheia). Saíam pretos: o retângulo no lado da laje, o lado dos trilhos e as pontas
+	 * dos dormentes da divisa. O conserto: a face que não olha para cima e é paralela ao eixo dela tem a aresta dos vértices 0
+	 * e 1 levada {@link #INCLINACAO_DA_LUZ} px PARA DENTRO da caixa, ao longo do eixo (a face gira em volta da aresta oposta,
+	 * que é paralela à primeira, e continua plana): deixa de ser paralela, e o jogo a acende pela posição do dono, que nunca é
+	 * opaca ({@link #TOPO_DA_OCLUSAO}) e guarda a luz do ar da via. As de cima ficam como estão: o jogo as acende pelo bloco de
+	 * cima (o ar sobre a via) ou pelo dono. O cliente (ModelosDosTrilhos) chama esta conta em todo quad da via contínua,
+	 * depois de {@link #deformar}.
+	 * <p>
+	 * ⛑ Para dentro, nunca para fora (a revisão da luz da via, 08/10/2026). Os vértices 0 e 1 de toda face de lado são uma
+	 * aresta vertical (FaceInfo do 1.20.1: a NORTH em x máximo e z mínimo, a EAST em x e z máximos, a SOUTH em x mínimo e z
+	 * máximo, a WEST em x e z mínimos), e cada aresta vertical da caixa é a 0-1 de uma face só: a outra face dela não se move
+	 * ali. Para fora, a face movida se afastava 1/128 px da vizinha e do topo, e abria uma fresta (de δ/√2 na aresta, uma
+	 * cunha de 0 a δ em cima) por onde se via o lastro dentro do dormente e do trilho: pontos que piscam de perto. Para dentro,
+	 * a aresta movida afunda atrás da face vizinha e debaixo do topo; na rampa ela sai no máximo 0,001 px acima do topo (a
+	 * inclinação dele vezes 1/128 px), e não se vê.
 	 *
 	 * @param v os 4 vértices da face (px no bloco: {x, y, z}), na ordem do quad (0 e 1 são uma aresta); mudados aqui
 	 * @param eixo o eixo da direção da face: 0 x, 1 y, 2 z
@@ -408,8 +418,9 @@ public final class GeometriaDoTrilho {
 		if (max - min >= INCLINACAO_DA_LUZ / 2) {
 			return false;
 		}
-		v[0][eixo] += sentido * INCLINACAO_DA_LUZ;
-		v[1][eixo] += sentido * INCLINACAO_DA_LUZ;
+		// para dentro (contra o sentido da face): a aresta afunda atrás da face vizinha, sem fresta
+		v[0][eixo] -= sentido * INCLINACAO_DA_LUZ;
+		v[1][eixo] -= sentido * INCLINACAO_DA_LUZ;
 		return true;
 	}
 

@@ -1,12 +1,25 @@
 package com.devilsden.ruinas.estrada;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
@@ -14,20 +27,28 @@ import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.bloco.Trilho;
+import com.devilsden.ruinas.bloco.TrilhoNaCurva;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Caixa;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Lado;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho.Peca;
 import com.devilsden.ruinas.estrada.ModelosDoTrilho.Chave;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
+
 /**
  * A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa em docs/design/fotos/ajustes-m4a2/conferencia: conf_divisa.png e
- * zoom_divisa.png, um retângulo preto no lado da laje e dormentes escuros onde o dono troca de bloco). O modelo da via não
+ * zoom_divisa.png, um retângulo preto no lado da laje, o lado dos trilhos e as pontas dos dormentes pretos onde o dono troca
+ * de bloco; os dormentes escuros à direita do zoom são o dormente podre, aceso normalmente: a textura). O modelo da via não
  * usa a oclusão de ambiente, e o jogo acende cada face com a luz de uma posição só: a do dono, ou a do vizinho para onde a
  * face olha, quando ela é "rente" (ModelBlockRenderer.calculateShape e renderModelFaceFlat do 1.20.1, portados aqui). Este
  * teste monta os quads de todas as chaves da via contínua como o cliente monta (o FaceBakery do jogo em float, conta por
  * conta, a subida de GeometriaDoTrilho.deformar e a inclinação de GeometriaDoTrilho.inclinarParaALuz) e confere: nenhuma
- * face que não olha para cima lê a luz de um vizinho, mesmo com a colisão cheia; a inclinação não se vê; nenhuma face da
- * via é escondida pelo vizinho nem olha para baixo. E reproduz o defeito sem a inclinação: falha se ela sair.
+ * face que não olha para cima lê a luz de um vizinho, mesmo com a colisão cheia; a inclinação não se vê e não abre fresta
+ * (para dentro da caixa); o cliente não esconde face da via; nenhuma olha para baixo; o dono deixa a luz do céu descer. E
+ * reproduz o defeito sem a inclinação: falha se ela sair.
  */
 class LuzDaViaTest {
 	/** As direções na ordem do jogo (Direction.values(), o get3DDataValue). */
@@ -262,8 +283,9 @@ class LuzDaViaTest {
 
 	/**
 	 * A inclinação não se vê e não mexe na via: só as faces de lado paralelas, cada vértice anda no máximo INCLINACAO_DA_LUZ
-	 * (1/128 px), só ao longo do eixo da face e para fora; a face continua plana (os 4 vértices no mesmo plano) e com a
-	 * mesma direção; as de cima (o topo da laje, dos dormentes e dos trilhos: a continuidade) ficam exatamente iguais.
+	 * (1/128 px), só ao longo do eixo da face e para dentro da caixa (aInclinacaoNaoAbreFresta diz por quê); a face continua
+	 * plana (os 4 vértices no mesmo plano) e com a mesma direção; as de cima (o topo da laje, dos dormentes e dos trilhos: a
+	 * continuidade) ficam exatamente iguais.
 	 */
 	@Test
 	void aInclinacaoNaoSeVe() {
@@ -286,7 +308,7 @@ class LuzDaViaTest {
 							if (e != eixo || !com.inclinado()) {
 								assertEquals(0, d, 0, k.caminho() + " " + c.peca() + " " + l + ": o vértice " + i + " andou fora do eixo da face");
 							} else {
-								assertTrue(d * SENTIDO[com.direcao()] >= 0, "a face entrou na caixa: " + k.caminho());
+								assertTrue(d * SENTIDO[com.direcao()] <= 0, "a face saiu da caixa (inclinada para fora): " + k.caminho());
 								maior = Math.max(maior, Math.abs(d));
 							}
 						}
@@ -321,12 +343,83 @@ class LuzDaViaTest {
 	}
 
 	/**
-	 * Nenhuma face da via é escondida pelo vizinho (nenhuma é "colada": o cliente assa todas sem a face de corte, porque a
-	 * laje e os dormentes passam para as colunas vizinhas e o vizinho cheio esconderia a face inteira: um buraco) e nenhuma
-	 * olha para baixo (nenhuma leria a luz do chão debaixo do dono).
+	 * A inclinação não abre fresta (⛑ 08/10/2026, a revisão da luz da via). Os vértices 0 e 1 de toda face de lado são uma
+	 * aresta vertical da caixa (FaceInfo do 1.20.1), e cada canto da caixa é o 0-1 de uma face só: a outra face daquela
+	 * aresta (os vértices 2 e 3 dela) fica parada. A primeira versão levava a aresta para fora: a face movida se afastava da
+	 * vizinha (uma fresta de δ/√2, vista de onde as duas aparecem) e do topo (uma cunha de 0 a δ), e o raio passava para
+	 * dentro do dormente e do trilho (as faces de trás são cortadas, e eles não têm a de baixo): pontos que piscam nas
+	 * arestas, de perto. Para dentro, a aresta afunda atrás da vizinha e debaixo do topo. Confere em cada caixa de toda chave:
+	 * todo vértice movido fica dentro da caixa (entre o menor e o maior de cada eixo dos vértices dela sem a inclinação; para
+	 * fora, reprova) e nenhum canto é movido por duas faces (a vizinha da aresta movida fica parada ali, cobrindo; mover a
+	 * aresta de baixo, por exemplo, abriria o canto de baixo, e reprova).
 	 */
 	@Test
-	void nenhumaFaceDaViaEEscondidaNemOlhaParaBaixo() {
+	void aInclinacaoNaoAbreFresta() {
+		long caixas = 0, movidos = 0;
+		double maisFina = Double.MAX_VALUE;
+		for (Chave k : daVia()) {
+			for (Caixa c : k.caixas()) {
+				List<Quad> sem = new ArrayList<>(), com = new ArrayList<>();
+				for (Lado l : Lado.values()) {
+					if (GeometriaDoTrilho.uv(c, l) != null) {
+						sem.add(comoOCliente(c, l, false));
+						com.add(comoOCliente(c, l, true));
+					}
+				}
+				// a caixa como o jogo a desenha sem a inclinação: o menor e o maior de cada eixo
+				float[] lo = {Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE}, hi = {-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE};
+				for (Quad q : sem) {
+					for (float[] p : q.v()) {
+						for (int e = 0; e < 3; e++) {
+							lo[e] = Math.min(lo[e], p[e]);
+							hi[e] = Math.max(hi[e], p[e]);
+						}
+					}
+				}
+				Map<String, Integer> cantos = new HashMap<>();
+				for (int f = 0; f < com.size(); f++) {
+					Quad q = com.get(f);
+					if (!q.inclinado()) {
+						continue;
+					}
+					int eixo = EIXO[q.direcao()];
+					maisFina = Math.min(maisFina, 16.0 * (hi[eixo] - lo[eixo]));
+					for (int i = 0; i < 4; i++) {
+						float[] antes = sem.get(f).v()[i], depois = q.v()[i];
+						if (Arrays.equals(antes, depois)) {
+							continue;
+						}
+						movidos++;
+						for (int e = 0; e < 3; e++) {
+							assertTrue(depois[e] >= lo[e] && depois[e] <= hi[e], k.caminho() + " " + c.peca() + ": o vértice " + i
+									+ " da face que olha para " + q.direcao() + " saiu da caixa no eixo " + e + " (a fresta na aresta)");
+						}
+						cantos.merge(Arrays.toString(antes), 1, Integer::sum);
+					}
+				}
+				for (Map.Entry<String, Integer> canto : cantos.entrySet()) {
+					assertEquals(1, canto.getValue(), k.caminho() + " " + c.peca() + ": o canto " + canto.getKey() + " movido por "
+							+ canto.getValue() + " faces (o canto abre)");
+				}
+				caixas++;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a inclinação para dentro: %d caixas, %d vértices movidos, todos dentro da caixa e cada"
+				+ " canto por uma face só; a caixa inclinada mais fina tem %.2f px no eixo da face (a inclinação, %.4f px)%n", caixas,
+				movidos, maisFina, GeometriaDoTrilho.INCLINACAO_DA_LUZ);
+		assertTrue(movidos > 0 && maisFina > 2 * GeometriaDoTrilho.INCLINACAO_DA_LUZ, movidos + " " + maisFina);
+	}
+
+	/**
+	 * Nenhuma caixa da via é "colada" nem tem a face de baixo. A colada (GeometriaDoTrilho.colada) é a face que o caminho do
+	 * JSON (ModelosDosTrilhos.elemento: o item, a passagem, o para-choque) manda para a lista de lado, que o jogo esconde
+	 * quando o vizinho a cobre. A via contínua não passa por ali (quem garante que o cliente não esconde face dela é a
+	 * ViaAssada.getQuads: o oClienteNaoEscondeFaceDaVia); se voltasse a passar, nenhuma face da laje e dos dormentes, que
+	 * passam para as colunas vizinhas, sumiria (o vizinho cheio esconderia a face inteira: um buraco). E nenhuma face olha
+	 * para baixo (nenhuma leria a luz do chão debaixo do dono).
+	 */
+	@Test
+	void nenhumaCaixaDaViaEColadaNemOlhaParaBaixo() {
 		int caixas = 0;
 		for (Chave k : daVia()) {
 			for (Caixa c : k.caixas()) {
@@ -340,12 +433,40 @@ class LuzDaViaTest {
 		assertTrue(caixas > 100000, "caixas " + caixas);
 	}
 
+	/** O cliente da via contínua (no conjunto client, que os testes não carregam: o teste lê o código). */
+	private static final Path CLIENTE = Path.of("src/client/java/com/devilsden/ruinas/client/ModelosDosTrilhos.java");
+
+	/**
+	 * O cliente não esconde nenhuma face da via contínua, e a garantia é estrutural: o jogo só esconde pelo vizinho os quads
+	 * das listas de lado (ModelBlockRenderer.tesselateWithoutAO e tesselateWithAO perguntam o Block.shouldRenderFace só para
+	 * elas; a lista sem lado é sempre desenhada), e o FaceBakery não lê a face de corte do BlockElementFace (só a UV e a cor:
+	 * conferido no código do 1.20.1 com lab/fonte_mc.py). A única porta é a ViaAssada.getQuads, que devolve a lista vazia
+	 * para todo lado não nulo. O teste lê o código do cliente e reprova se essa primeira instrução mudar: a laje e os
+	 * dormentes passam para as colunas vizinhas, e o vizinho cheio esconderia a face inteira (um buraco no lugar da face).
+	 */
+	@Test
+	void oClienteNaoEscondeFaceDaVia() throws IOException {
+		String fonte = Files.readString(CLIENTE, StandardCharsets.UTF_8);
+		int via = fonte.indexOf("class ViaAssada");
+		assertTrue(via >= 0, "a ViaAssada sumiu de " + CLIENTE);
+		Matcher assinatura = Pattern.compile("public\\s+List<BakedQuad>\\s+getQuads\\(\\s*BlockState\\s+\\w+\\s*,\\s*Direction\\s+(\\w+)\\s*,[^)]*\\)\\s*\\{")
+				.matcher(fonte);
+		assertTrue(assinatura.find(via), "a ViaAssada.getQuads sumiu de " + CLIENTE);
+		// a primeira instrução, depois dos comentários: o lado não nulo devolve a lista vazia
+		Matcher vazia = Pattern.compile("(?:\\s*//[^\\n]*)*\\s*if\\s*\\(\\s*" + Pattern.quote(assinatura.group(1))
+				+ "\\s*!=\\s*null\\s*\\)\\s*\\{\\s*return\\s+List\\.of\\(\\);\\s*\\}").matcher(fonte);
+		vazia.region(assinatura.end(), fonte.length());
+		assertTrue(vazia.lookingAt(), "a ViaAssada.getQuads não começa devolvendo a lista vazia para o lado não nulo: o jogo"
+				+ " esconderia pelo vizinho os quads que ela pusesse numa lista de lado (a laje e os dormentes que passam do bloco)");
+	}
+
 	/**
 	 * A posição do dono guarda a luz do ar: o jogo (Block.propagatesSkylightDown) segura a luz do céu no bloco cujo contorno
 	 * é o bloco cheio, e o contorno do dono (GeometriaDoTrilho.topoDoContorno, a caixa do Trilho) dá 16 px em 8 estados (o
 	 * nível 13 plano, o 12 com 1 px de rampa e o 11 com 2, na reta; os dois primeiros na curva). Ali a luz do dono seria 14 a
 	 * céu aberto, e as faces da via (todas acesas por ela desde a inclinação) sairiam um tom mais escuras: por isso o Trilho e
-	 * o TrilhoNaCurva deixam a luz descer sempre. A conta do cheio é a do jogo (Block.isShapeFullBlock).
+	 * o TrilhoNaCurva deixam a luz descer sempre. A conta do cheio é a do jogo (Block.isShapeFullBlock). Este teste mede a
+	 * razão (quais estados); quem reprova se a sobrescrita sair é o oDonoDeixaALuzDoCeuDescer.
 	 */
 	@Test
 	void oContornoCheioSeguraALuzDoCeu() {
@@ -363,6 +484,21 @@ class LuzDaViaTest {
 			}
 		}
 		assertEquals(5 + 3, cheios);
+	}
+
+	/**
+	 * O TRILHO e o TRILHO_NA_CURVA deixam a luz do céu descer sempre (a razão: oContornoCheioSeguraALuzDoCeu). Sem o jogo
+	 * carregado, o teste não cria o bloco: confere por reflexão que as duas classes declaram a sobrescrita
+	 * propagatesSkylightDown(BlockState, BlockGetter, BlockPos), sem inicializar a classe. Reprova se ela sair.
+	 */
+	@Test
+	void oDonoDeixaALuzDoCeuDescer() {
+		for (Class<?> dono : List.of(Trilho.class, TrilhoNaCurva.class)) {
+			Method m = assertDoesNotThrow(() -> dono.getDeclaredMethod("propagatesSkylightDown", BlockState.class, BlockGetter.class, BlockPos.class),
+					"o " + dono.getSimpleName() + " não sobrescreve o propagatesSkylightDown: o contorno de 16 px seguraria a luz do céu no dono");
+			assertEquals(boolean.class, m.getReturnType());
+			assertTrue(Modifier.isPublic(m.getModifiers()) && !Modifier.isAbstract(m.getModifiers()), dono.getSimpleName());
+		}
 	}
 
 	/**

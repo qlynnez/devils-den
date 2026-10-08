@@ -78,8 +78,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * - A LUZ DA VIA (⛑ 07/10/2026, as fotos da divisa): sem a oclusão de ambiente, o jogo acende a face "rente" pela luz do
  *   vizinho, e chama de rente a face de lado paralela que fica além do lado do bloco (o lado da laje, as pontas dos
  *   dormentes) e, no dono de colisão cheia (nível 16 e 17), toda face paralela; na divisa o vizinho é opaco e a face saía
- *   preta. Toda face paralela da via que não olha para cima sai inclinada 1/128 px (GeometriaDoTrilho.inclinarParaALuz) e
- *   é acesa pela posição do dono.
+ *   preta. Toda face paralela da via que não olha para cima sai inclinada 1/128 px para dentro da caixa
+ *   (GeometriaDoTrilho.inclinarParaALuz; para fora abria frestas nas arestas) e é acesa pela posição do dono.
+ * - NENHUMA FACE DA VIA CONTÍNUA É ESCONDIDA PELO VIZINHO, e a garantia é estrutural: a ViaAssada.getQuads devolve os quads
+ *   só na lista sem lado (o jogo esconde só os das listas de lado: ModelBlockRenderer.tesselateWithoutAO pergunta o
+ *   Block.shouldRenderFace só para elas), e o FaceBakery nem lê a face de corte do BlockElementFace do assar. O
+ *   LuzDaViaTest.oClienteNaoEscondeFaceDaVia lê este arquivo e reprova se a getQuads passar a devolver quads num lado.
  */
 public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	private static final Map<Lado, Direction> DIRECAO = new EnumMap<>(Map.of(Lado.CIMA, Direction.UP, Lado.BAIXO, Direction.DOWN, Lado.NORTE,
@@ -203,9 +207,10 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	 * Os quads da chave, inclinados (a via contínua): cada face de cada caixa assada pelo FaceBakery do jogo (a mesma UV, o
 	 * mesmo giro dos elementos) e cada vértice levado por GeometriaDoTrilho.deformar; a direção da face é a do quad
 	 * inclinado (FaceBakery.calculateFacing). Nenhuma face é escondida pelo vizinho (a laje e os dormentes passam para as
-	 * colunas vizinhas). A LUZ DA VIA (⛑ 07/10/2026): a face de lado paralela ao eixo dela sai inclinada 1/128 px
-	 * (GeometriaDoTrilho.inclinarParaALuz), para o jogo a acender pela posição do dono e não pela coluna vizinha (opaca na
-	 * divisa: a face saía preta).
+	 * colunas vizinhas): a face de corte do BlockElementFace é nula, mas quem garante é a ViaAssada.getQuads (os quads só
+	 * na lista sem lado). A LUZ DA VIA (⛑ 07/10/2026): a face de lado paralela ao eixo dela sai inclinada 1/128 px para
+	 * dentro da caixa (GeometriaDoTrilho.inclinarParaALuz), para o jogo a acender pela posição do dono e não pela coluna
+	 * vizinha (opaca na divisa: a face saía preta).
 	 */
 	static List<BakedQuad> assar(Chave k, Function<String, TextureAtlasSprite> sprites, ResourceLocation nome) {
 		List<BakedQuad> saida = new ArrayList<>();
@@ -299,6 +304,8 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 
 		@Override
 		public List<BakedQuad> getQuads(BlockState estado, Direction lado, RandomSource sorte) {
+			// nada nas listas de lado, as únicas que o jogo esconde pelo vizinho: a laje e os dormentes passam para as colunas
+			// vizinhas, e o vizinho cheio esconderia a face inteira (um buraco). O LuzDaViaTest.oClienteNaoEscondeFaceDaVia confere
 			if (lado != null) {
 				return List.of();
 			}
