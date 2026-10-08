@@ -258,7 +258,7 @@ escala de 1 bloco = 1 m:
 |---|---|---|
 | ESCADA_DE_EMBARQUE (o caminhão da escada) | 7,5 x 2,5 m; a cabine baixa de 1,9 m | a escada inclinada sobre o chassi, presa atrás, com os corrimãos; a plataforma de cima de nível, de 2,5 m (abaixada) a 3,8 m (o máximo do lugar); a 3,4 m, a soleira da porta de um avião de corredor único |
 | TRATOR_DE_BAGAGEM | 2,75 x 1,4 m | aberto, ou com a cabine (os montantes, o teto e os vidros) |
-| CARRETA_DE_BAGAGEM | 3,4 x 1,6 m com a barra (o estrado de 2,5 m a 0,6 m do chão) | a armação do toldo a 1,9 m, a lona e as cortinas rasgadas, as malas largadas |
+| CARRETA_DE_BAGAGEM | 3,4 x 1,6 m com a barra (o estrado de 2,5 m a 0,6 m do chão) | a armação do toldo a 1,9 m, a lona e as cortinas rasgadas, as malas largadas (três montes, sete combinações) |
 
 **Onde (NoAeroporto, proposta do agente):** em cada posição de avião do pátio (os `lugaresDeAviao()` da posição: o meio, o
 rumo do nariz e a largura), em 65% delas (nem toda posição: [[nada-com-cara-de-padrao]]):
@@ -268,7 +268,9 @@ rumo do nariz e a largura), em 65% delas (nem toda posição: [[nada-com-cara-de
   70%) ou **parada** na beira da posição, ao longo do eixo, quase sempre abaixada; tombada de lado em 6%;
 - a **fila de bagagem** (60%): o trator na frente (sem ele em 30%) e de 2 a 4 carretas, cada olhal a 0,45 bloco do engate da
   da frente, ao longo do eixo do lado direito do avião (os porões) ou de través na faixa de serviço junto do terminal; a fila
-  que não cabe encurta; carreta tombada em 10%, trator em 5%;
+  que não cabe encurta; carreta tombada em 10%, trator em 5%, caídos 0,9 bloco para o lado da fila (de través ao rumo dela;
+  ⛑ 07/10/2026, a revisão: na fila de través, o 0,9 andava ao longo da própria fila, e a tombada encostava na da frente e
+  cortava a fila); a carreta com malas leva um dos sete jeitos de arrumá-las (três montes: na frente, no meio, atrás);
 - sem nenhuma das duas, às vezes (45%) uma carreta ou um trator **solto**, torto.
 
 Nada se encosta: o retângulo de cada um (o do caminhão da escada alargado até a frente da plataforma, que é só desenho) a 0,3
@@ -278,6 +280,12 @@ estado de cada um: a pintura (o branco e o amarelo do pátio, o laranja, o azul.
 (só os aros) ou sem as rodas, os amassados de parado e os acessórios. Os sorteios: os sais 0xCA77_0010 e 0xCA77_0011, pela
 semente do aeroporto; tudo guardado por ela. O Estacionar põe os veículos no gancho DEPOIS, como os trens ([[09-os-carros]],
 "Como entram no mundo").
+
+**O bloco do meio:** o bloco que desenha o veículo só entra numa célula da coluna do meio (`Pegada.temMeio`); o caminhão da
+escada tombado deixa essa coluna, muitas vezes, no vão entre o chassi de 9 px e a cabine de 30. O lugar desliza o veículo até
+meio bloco até ela ter uma célula (`NoAeroporto.comMeio`; a escada na porta e o de pé na fila, de lugar exato, não deslizam). ⛑
+07/10/2026, a revisão do ajuste do M4A1: antes, pela medida da revisão, 5 de 438 veículos dos mundos de teste (caminhões da escada tombados) ficavam só
+com os pedaços invisíveis (a colisão sem o desenho). A conta em [[09-os-carros]] ("Os veículos de serviço").
 
 **Para o M4A2:** `NoAeroporto.ALTURA_DA_PLATAFORMA` (3,4 m), `alturaDaPlataforma(lanca)`, `lancaPara(altura)` e
 `frenteDaPlataforma(lanca)` dizem onde a plataforma fica para cada altura de porta (a escada é a "lanca" do Mecanismo); quando os
@@ -348,8 +356,12 @@ povoado), nos canais 1300 a 1355; os ruídos de coluna (o dado nas coordenadas, 
 |---|---|
 | os modelos (1 bloco = 1 m) | o caminhão da escada 7,50 x 2,50 m, a cabine 1,88 m; o trator 2,75 x 1,38 m; a carreta 3,38 x 1,63 m, o estrado a 0,59 m |
 | a escada (a conta do jogo pelo .bbmodel) | a plataforma a 2,51 m abaixada, 3,40 m com a lança a 8,26 graus (a porta), 3,79 m no máximo do lugar (12 graus); a frente dela a 3,95 m do meio do caminhão, erguida; o piso de nível em todas |
-| 24 aeroportos (2,4 s) | 129 posições, 59 com veículos (46%; sorteadas 65%: o resto não coube); 135 veículos: 81 carretas, 35 caminhões da escada, 19 tratores; as cenas: a escada na porta 16 (13 erguidas a 3,4 m), parada 19, 29 filas (92 veículos, 50 engates conferidos), 8 soltos; 12 tombados, 45 com o pneu furado, 17 sem as rodas |
-| nada se encosta | 515 pares conferidos, nenhum a menos de 0,3; nenhum pedaço fora do pátio, num lote, na mobília ou abaixo do pavimento |
+| 24 aeroportos (1,9 a 2,8 s) | 129 posições, 59 com veículos (46%; sorteadas 65%: o resto não coube); 131 veículos: 77 carretas, 35 caminhões da escada, 19 tratores; as cenas: a escada na porta 16 (13 erguidas a 3,4 m), parada 19, 29 filas (88 veículos, 50 engates conferidos), 8 soltos; 10 tombados, 46 com o pneu furado, 18 sem as rodas (medido de novo depois da revisão do ajuste do M4A1, 07/10/2026: o deslize do bloco do meio, a tombada da fila de través e o sorteio dos montes de malas mudam os sorteios seguintes; antes, 135 veículos e 515 pares) |
+| nada se encosta | 481 pares conferidos, nenhum a menos de 0,3; nenhum pedaço fora do pátio, num lote, na mobília ou abaixo do pavimento; todos com uma célula na coluna do meio (o bloco que desenha) |
+| a haste do cilindro (a conta do jogo pelo .bbmodel) | 50 poses de 0 a 12 graus (as duas hastes): o pé ao menos 2,27 px dentro da camisa, o eixo pela boca dela, a folga de lado de 0,22 px |
+| as filas | 29 filas, 50 engates; os meios no passo do engate ao longo da fila, também com uma tombada (8 pares) |
+| 150 aeroportos sintéticos (o chão plano, o sítio do PlantaDoAeroportoTest; 0,6 s) | 1.092 veículos, 93 tombados, 239 filas; carretas tombadas no meio da fila: 32 ao longo do eixo e 7 de través (com o código de antes da revisão, o teste reprova: a tombada da fila de través ficava 0,9 fora do passo); nada encostado, tudo no pátio livre, todos com uma célula na coluna do meio |
+| as malas (6.000 sorteios) | 25% das carretas; as sete combinações dos três montes (de 203 a 246 cada); duas seguidas com malas, a mesma arrumação em 15% |
 | a ordem dos chunks | outro mundo, o pátio pedido chunk a chunk numa ordem embaralhada: os mesmos veículos |
 
 ### O custo da primeira visita (na conta, contando as medidas do chão cru; ~2,1 ms cada no jogo)

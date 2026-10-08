@@ -15,9 +15,10 @@ colisão é a do chassi e da cabine (META "foraDaCaixa").
 
 As peças: a cabine baixa (a frente com a grade e os faróis, o para-brisa e os vidros dos lados e de trás, o painel, o banco e o
 volante), as longarinas, a grade de piso do chassi, os para-lamas de trás, as duas camisas do cilindro que levanta a escada
-(as hastes saem delas, no grupo da escada), os dois macacos de apoio atrás, o para-choque de trás com as faixas de alerta e
-as lanternas; a escada (as duas longarinas, os degraus de grade, os montantes e os dois corrimãos); a plataforma (o piso de
-grade, as grades dos lados e o batente de borracha da frente). O acessório: o giroflex âmbar no teto da cabine.
+(as hastes saem delas, no grupo da escada, de pé no meio do curso: o pé fica dentro da camisa de 0 a 12 graus), os dois
+macacos de apoio atrás, o para-choque de trás com as faixas de alerta e as lanternas; a escada (as duas longarinas, os degraus
+de grade, os montantes e os dois corrimãos); a plataforma (o piso de grade, as grades dos lados e o batente de borracha da
+frente). O acessório: o giroflex âmbar no teto da cabine.
 
 A cor 1 (Pinturas.daLogistica) na cabine; a cor 2 na escada e na plataforma (o alumínio, o branco ou a cor da cabine). Os
 amassados: os lados da cabine. Sem letreiro, sem logotipo, sem número.
@@ -50,6 +51,15 @@ DEGRAU_NIVELADO = 18.0      # os degraus ficam de nível com a escada a este ân
 MEIA_ESCADA = 9.5           # o vão livre dos degraus (19 px = 1,2 m); as longarinas por fora, de 2 px
 PLATAFORMA = 24             # o fundo da plataforma ao longo da escada (1,5 m)
 TOPO_DO_PISO = 3            # o topo do piso da plataforma, acima do pivô (o y do pivô é o da linha da escada)
+# a haste do cilindro (na escada: gira com ela; a camisa é do chassi, de pé): presa debaixo da longarina em HASTE_Z (no espaço
+# do arquivo, a escada deitada), HASTE de comprido, girada HASTE_GIRO para ficar de pé com a escada a 20 graus (o meio dos 12 do
+# lugar: NoAeroporto.LANCA_DO_LUGAR). Assim, de 0 a 12 graus, o pé fica dentro da camisa (de 0,7 a 2,3 px acima do fundo dela e
+# 2,3 a 18 px abaixo da boca) e o eixo entra pela boca (o NoAeroportoTest confere pela conta do jogo; ⛑ 07/10/2026, a revisão do
+# ajuste do M4A1: a haste ficava de pé no espaço da escada e, com a escada na porta, passava inteira 3 px à frente da camisa,
+# com a ponta solta no ar a 1,1 m). Proposta do agente
+HASTE_Z = -22.75
+HASTE = 24
+HASTE_GIRO = -20.0
 
 META = {
     "tipo": "ESCADA_DE_EMBARQUE",
@@ -172,10 +182,12 @@ def escada(m):
         tr.seg(m, f"corrimao_{lado}", (xa, y + 16, zf), (xb, y + 17, PIVO[2] - 1), "pintura2", None, "lanca", passo=52, uv="escada/corrimao")
         xa2, xb2 = sorted((s * (MEIA_ESCADA + 0.8), s * (MEIA_ESCADA + 1.2)))
         tr.seg(m, f"corrimao_meio_{lado}", (xa2, y + 9, zf), (xb2, y + 9.5, PIVO[2] - 1), "aco", None, "lanca", passo=52, uv="escada/meio")
-    # as hastes do cilindro (saem das camisas do chassi)
+    # as hastes do cilindro (saem das camisas do chassi): presas debaixo das longarinas, de pé no meio do curso
     for lado, s, _ in tr.lados():
         xa, xb = sorted((s * 10, s * 11))
-        tr.cubo(m, f"haste_{lado}", (xa, y - 26, -21.7), (xb, y - 2, -20.7), "aco", {"c": "nada"}, "lanca", uv="escada/haste")
+        tr.cubo(m, f"haste_{lado}", (xa, y - 2 - HASTE, HASTE_Z - 0.5), (xb, y - 2, HASTE_Z + 0.5), "aco", {"c": "nada"}, "lanca",
+                uv="escada/haste")
+        tr.am.girar(m.cubos[-1], (0, y - 2, HASTE_Z), rx=HASTE_GIRO)
     # a plataforma (de nível), na ponta da frente
     m.grupo("spreader", (0, y, zf), pai="lanca", rotacao=(-REPOUSO, 0, 0))
     yp = y + TOPO_DO_PISO

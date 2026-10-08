@@ -32,7 +32,7 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * docs/arquitetura/09-os-carros.md e 10-a-ferrovia.md):
  * - cada paleteira fica no lote dela, onde o desenho não tem nada de pé (nem pallet, nem parede), em cima do chão inteiro (no cais,
  *   da laje), fora das pilhas de contêineres, e não encosta nos trens, nas máquinas, nos caminhões das docas, nos carros das vagas
- *   nem nas outras paleteiras;
+ *   nem nas outras paleteiras; a coluna do meio dela tem uma célula (o bloco que desenha), e a tombada não tem o pallet nos garfos;
  * - nenhum pallet numa pilha de contêineres, nem debaixo de um veículo (os trens, as máquinas, os caminhões: célula a célula), e o
  *   do cais nunca na fileira de fora (junto do vagão);
  * - as contagens por lugar; a ordem dos chunks não muda nada.
@@ -136,6 +136,11 @@ class PaleteirasTest {
 		Carro c = pa.carro();
 		Predio lote = pa.lote();
 		Caixa k = Paleteiras.caixa(c);
+		// o bloco do meio (o que desenha) tem onde entrar: sem célula na coluna do meio, só os pedaços invisíveis
+		assertTrue(Pegada.temMeio(c), "a paleteira" + (c.deRodas() ? "" : " tombada") + " sem célula na coluna do meio (invisível), no lote "
+				+ lote.tipo() + ", o chão " + c.chao());
+		// tombada, sem o pallet nos garfos (o de 1,2 m passa da seção de 0,56 m e entraria no chão)
+		assertFalse(!c.deRodas() && (c.extras() & TipoDeCarro.PALETEIRA.bit("pallet")) != 0, "a paleteira tombada com o pallet nos garfos");
 		for (Pegada.Celula cel : Pegada.celulas(c)) {
 			int x = cel.x() - lote.x0();
 			int y = cel.y() - lote.piso();

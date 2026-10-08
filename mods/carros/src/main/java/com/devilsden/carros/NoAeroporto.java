@@ -29,7 +29,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * nenhuma das duas, às vezes uma carreta ou um trator SOLTO.</li>
  * <li>O ESTADO de cada um (o sorteio próprio): a pintura (Pinturas.daLogistica), a ferrugem (Pinturas.ferrugemDeServico), o vidro,
  * o pneu furado (só os aros: desce 1,5 px) ou sem as rodas, os amassados de parado (os lados do caminhão e do trator), TOMBADO de
- * lado em uma parte deles, os acessórios (o giroflex, a cabine do trator, a lona, as cortinas e as malas da carreta).</li>
+ * lado em uma parte deles, os acessórios (o giroflex, a cabine do trator, a lona, as cortinas e as malas da carreta: três montes,
+ * sete combinações).</li>
+ * <li>O BLOCO DO MEIO: a coluna do meio de cada veículo tem uma célula (comMeio: o tombado desliza até meio bloco; a escada na
+ * porta e o de pé na fila, que têm o lugar exato, não deslizam); sem ela, o Estacionar não tinha onde pôr o bloco que desenha.</li>
  * <li>NADA SE ENCOSTA: o retângulo de cada um (Trens.Caixa; o do caminhão da escada alargado até a frente da plataforma, que é
  * só desenho) a FOLGA dos outros, e todas as colunas debaixo dele no pátio e no chão livre (PlantaDoAeroporto.chaoLivre: fora
  * dos lotes, das ruas, das crateras, dos buracos, das dunas e da mobília: os mastros de pé e caídos, os tambores).</li>
@@ -54,7 +57,11 @@ public final class NoAeroporto {
 	 * erguida; proposta do agente, para o M4A2 ler).
 	 */
 	public static final double ALTURA_DA_PLATAFORMA = 3.4;
-	/** A lança mais alta que o lugar usa (graus acima do REPOUSO): a haste do cilindro ainda fica na camisa (o modelo); 3,8 m. */
+	/**
+	 * A lança mais alta que o lugar usa (graus acima do REPOUSO; a plataforma a 3,8 m). O modelo depende dela: a haste do cilindro
+	 * (da escada) fica de pé no meio do curso, e de 0 a LANCA_DO_LUGAR o pé dela fica dentro da camisa (do chassi), e o eixo
+	 * entra pela boca (lab/veiculos/escada_de_embarque.py, HASTE_GIRO; o NoAeroportoTest confere).
+	 */
 	public static final double LANCA_DO_LUGAR = 12;
 	/** O avião de corredor único que a escada espera (proposta; o M4A2 troca pelo avião de verdade): a meia largura e a porta. */
 	static final double MEIA_FUSELAGEM = 2.0;
@@ -84,6 +91,11 @@ public final class NoAeroporto {
 	/** A folga entre os retângulos (a do Composicoes) e o vão entre o engate e o olhal da carreta de trás. */
 	static final double FOLGA = Composicoes.FOLGA;
 	static final double VAO_DA_FILA = 0.45;
+	/**
+	 * Os deslizes que o comMeio tenta, nessa ordem ({dx, dz}, blocos): de quarto em quarto de bloco até meio, o mais perto
+	 * primeiro (o veículo sem célula na coluna do meio; proposta do agente: a sonda do NoAeroportoTest acha um em todas as poses).
+	 */
+	static final double[][] DESLIZES = deslizes();
 
 	static final long SAL_PATIO = 0xCA77_0010L;
 	static final long SAL_VEICULO = 0xCA77_0011L;
@@ -332,7 +344,8 @@ public final class NoAeroporto {
 			double lanca = erguida ? lancaPara(ALTURA_DA_PLATAFORMA) : lancaSolta;
 			double b = -(MEIA_FUSELAGEM + frenteDaPlataforma(lanca) + 0.1);
 			double a = q.nariz() - PORTA_ATRAS_DO_NARIZ + (u - 0.5) * 2;
-			if (tentar(pt, q, TipoDeCarro.ESCADA_DE_EMBARQUE, semente, a, b, q.rumo(0, 1, torto), 0, extras, (float) lanca, Cena.ESCADA_NA_PORTA, g, i)) {
+			if (tentar(pt, q, TipoDeCarro.ESCADA_DE_EMBARQUE, semente, a, b, q.rumo(0, 1, torto), 0, extras, (float) lanca, Cena.ESCADA_NA_PORTA, g, i,
+					false)) {
 				return true;
 			}
 		}
@@ -343,18 +356,24 @@ public final class NoAeroporto {
 			double a = q.atras() + 6 + (q.frente() - q.atras() - 12) * ((u + 0.37 * k) % 1.0);
 			float rumo = q.rumo(paraTras ? -1 : 1, 0, torto * 0.5);
 			if (tentar(pt, q, TipoDeCarro.ESCADA_DE_EMBARQUE, semente, a, b, rumo, tombada ? lado * 90 : 0, extras, (float) lanca, Cena.ESCADA_PARADA,
-					g, i)) {
+					g, i, true)) {
 				return true;
 			}
 		}
 		return false;
 	}
 
-	/** Um veículo no ponto (a, b) da posição, se cabe: a ficha, a caixa, a conferência. */
+	/**
+	 * Um veículo no ponto (a, b) da posição, se cabe: a ficha (com o bloco do meio: comMeio, deslizando até meio bloco se
+	 * 'desliza'), a caixa, a conferência.
+	 */
 	private static boolean tentar(Patio pt, Referencial q, TipoDeCarro t, long semente, double a, double b, float rumo, float rolagem, int extras,
-			float lanca, Cena cena, int g, int i) {
+			float lanca, Cena cena, int g, int i, boolean desliza) {
 		double[] w = q.em(a, b);
-		Carro c = veiculo(t, semente, w[0], w[1], pt.chao, rumo, rolagem, extras);
+		Carro c = comMeio(t, semente, w[0], w[1], pt.chao, rumo, rolagem, extras, desliza);
+		if (c == null) {
+			return false;
+		}
 		Mecanismo m = lanca > 0 ? new Mecanismo(0, 0, 0, 1, 0, lanca) : Mecanismo.REPOUSO;
 		Caixa k = caixa(c, m);
 		if (!pt.cabe(k)) {
@@ -404,12 +423,19 @@ public final class NoAeroporto {
 				double frente = (k == 0 ? 22 : 30) / 16.0;
 				double fundo = (k == 0 ? 22 : 24) / 16.0;
 				double meio = ponta - frente;
-				double a = a0 + da * meio;
-				double b = b0 + db * meio + (tombadas[k] ? lado * 0.9 : 0);
+				// a tombada caiu para o lado da fila (de través ao rumo dela: em b na fila ao longo do eixo, em a na de través; ⛑
+				// 07/10/2026, a revisão do ajuste do M4A1: na de través, o 0,9 andava ao longo da própria fila e a encurtava)
+				double lateral = tombadas[k] ? lado * 0.9 : 0;
+				double a = a0 + da * meio + (longo ? 0 : lateral);
+				double b = b0 + db * meio + (longo ? lateral : 0);
 				float rumo = q.rumo(da, db, tortos[k]);
 				float rolagem = tombadas[k] ? lado * 90 : 0;
 				double[] w = q.em(a, b);
-				Carro c = veiculo(t, sementes[k], w[0], w[1], pt.chao, rumo, rolagem, extras[k]);
+				// a de pé fica onde engata (o lugar é exato); a tombada pode deslizar até a coluna do meio ter uma célula
+				Carro c = comMeio(t, sementes[k], w[0], w[1], pt.chao, rumo, rolagem, extras[k], tombadas[k]);
+				if (c == null) {
+					break;
+				}
 				Caixa cx = caixa(c, Mecanismo.REPOUSO);
 				boolean cabe = pt.cabe(cx);
 				for (Caixa o : caixas) {
@@ -433,14 +459,25 @@ public final class NoAeroporto {
 		return false;
 	}
 
-	/** Os acessórios de uma carreta: a lona, cada cortina e as malas, cada um com a sua chance. */
-	private static int extrasDaCarreta(SplittableRandom r) {
+	/**
+	 * Os acessórios de uma carreta: a lona, cada cortina e as malas, cada um com a sua chance. As malas são três montes (na
+	 * frente, no meio, atrás): a carreta com malas leva uma das sete combinações, para duas da mesma fila raramente ficarem
+	 * iguais (⛑ 07/10/2026, a revisão do ajuste do M4A1: era um acessório só, a mesma arrumação em toda carreta). Os sorteios
+	 * saem todos, com malas ou sem (a sequência não muda).
+	 */
+	static int extrasDaCarreta(SplittableRandom r) {
 		TipoDeCarro t = TipoDeCarro.CARRETA_DE_BAGAGEM;
 		int e = 0;
 		e |= r.nextDouble() < LONA ? t.bit("lona") : 0;
 		e |= r.nextDouble() < CORTINA ? t.bit("cortina_e") : 0;
 		e |= r.nextDouble() < CORTINA ? t.bit("cortina_d") : 0;
-		e |= r.nextDouble() < MALAS ? t.bit("malas") : 0;
+		boolean malas = r.nextDouble() < MALAS;
+		int montes = 1 + r.nextInt(7);
+		if (malas) {
+			e |= (montes & 1) != 0 ? t.bit("malas_frente") : 0;
+			e |= (montes & 2) != 0 ? t.bit("malas_meio") : 0;
+			e |= (montes & 4) != 0 ? t.bit("malas_tras") : 0;
+		}
 		return e;
 	}
 
@@ -460,13 +497,46 @@ public final class NoAeroporto {
 		for (int k = 0; k < 6; k++) {
 			double a = q.atras() + 4 + (q.frente() - q.atras() - 8) * ((u + 0.29 * k) % 1.0);
 			double b = (q.meiaLargura() - 4) * (2 * ((v + 0.41 * k) % 1.0) - 1);
-			if (tentar(pt, q, t, semente, a, b, (float) ((giro + 47 * k) % 360), tombado ? lado * 90 : 0, extras, 0, Cena.SOLTO, g, i)) {
+			if (tentar(pt, q, t, semente, a, b, (float) ((giro + 47 * k) % 360), tombado ? lado * 90 : 0, extras, 0, Cena.SOLTO, g, i, true)) {
 				return;
 			}
 		}
 	}
 
 	// ============================================================================================ a ficha
+	/**
+	 * O veículo no ponto, com o bloco do meio garantido: o Estacionar põe o bloco que desenha (com a ficha) numa célula da coluna
+	 * do meio, e sem nenhuma ali o veículo vira só pedaços invisíveis (Pegada.temMeio; ⛑ 07/10/2026, a revisão do ajuste do M4A1
+	 * mediu 49 de 667 paleteiras e 5 de 438 veículos do pátio, os caminhões da escada tombados, nos mundos de teste). Sem célula
+	 * na coluna do meio, o veículo desliza (DESLIZES: até meio bloco em x e em z, o mais perto primeiro) até a primeira posição
+	 * em que ela tem uma; o desenho é o mesmo, só a posição muda. Com 'desliza' falso (o lugar é exato: a escada na porta, o
+	 * veículo de pé na fila de bagagem, engatado), ou se nenhum deslize serve, null: o lugar não serve.
+	 */
+	static Carro comMeio(TipoDeCarro t, long semente, double x, double z, double chao, float rumo, float rolagem, int extras, boolean desliza) {
+		for (double[] d : DESLIZES) {
+			Carro c = veiculo(t, semente, x + d[0], z + d[1], chao, rumo, rolagem, extras);
+			if (Pegada.temMeio(c)) {
+				return c;
+			}
+			if (!desliza) {
+				return null;
+			}
+		}
+		return null;
+	}
+
+	private static double[][] deslizes() {
+		List<double[]> d = new ArrayList<>();
+		for (int i = -2; i <= 2; i++) {
+			for (int j = -2; j <= 2; j++) {
+				d.add(new double[] {i * 0.25, j * 0.25});
+			}
+		}
+		// a ordenação é estável: no empate, a ordem dos laços (a mesma em toda máquina)
+		d.sort((p, q) -> Double.compare(p[0] * p[0] + p[1] * p[1], q[0] * q[0] + q[1] * q[1]));
+		return d.toArray(new double[0][]);
+	}
+
 	/**
 	 * Um veículo de serviço pela semente dele (o sorteio próprio, SAL_VEICULO): a pintura, a ferrugem, o vidro (inteiro 20%,
 	 * trincado 45%, sem 35%), as rodas (com os pneus 55%, só os aros, o pneu furado, 35%, sem as rodas 10%; a paleteira sempre

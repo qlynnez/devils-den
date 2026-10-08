@@ -471,18 +471,36 @@ procura os pares; as peças iguais dividem a caixa de UV) e a escala de **1 bloc
 |---|---|---|---|---|
 | ESCADA_DE_EMBARQUE | 7,5 x 2,5 (120 x 40 px), a cabine 1,9 | o chassi, a cabine baixa (a frente com a grade e os faróis, os vidros, o painel, o banco e o volante), a grade de piso, as camisas do cilindro, os macacos, o para-choque com as faixas de alerta; a ESCADA (o grupo "lanca": as longarinas, 12 degraus de grade, os montantes e os corrimãos, as hastes do cilindro) e a PLATAFORMA de cima ("spreader": o piso de grade, as grades dos lados, o batente de borracha) | o giroflex | os lados da cabine |
 | TRATOR_DE_BAGAGEM | 2,75 x 1,4, o capô a 0,94 | o capô com a grade e os faróis, o piso do operador, o banco, o volante, a caixa das baterias, o engate com o pino | a cabine (os montantes, o teto, o para-brisa e o vidro de trás) | os lados |
-| CARRETA_DE_BAGAGEM | 3,4 x 1,6 com a barra (o estrado de 2,5 a 0,6 do chão) | o estrado de chapa xadrez, as grades da frente e de trás, os cantos, a armação do toldo a 1,9, os corrimãos dos lados, a barra com o olhal, o gancho | a lona rasgada, as duas cortinas rasgadas, as malas | não |
+| CARRETA_DE_BAGAGEM | 3,4 x 1,6 com a barra (o estrado de 2,5 a 0,6 do chão) | o estrado de chapa xadrez, as grades da frente e de trás, os cantos, a armação do toldo a 1,9, os corrimãos dos lados, a barra com o olhal, o gancho | a lona rasgada, as duas cortinas rasgadas, as malas (três montes: na frente, no meio, atrás) | não |
 | PALETEIRA | 1,6 x 0,56; os garfos de 1,16 a 0,1 do chão; o timão de pé a 1,19 | os garfos com os roletes, o chassi, a caixa da bomba com o cilindro, as rodas de direção, o timão com a alça | o pallet nos garfos (1,2 x 0,8, as tábuas, os tocos e as travessas, os garfos pelos vãos), as caixas de papelão ou os sacos em cima dele | não |
 
 - **A escada é a lança do Mecanismo** (a do reach stacker): no arquivo, abaixada (REPOUSO, 14 graus acima da horizontal; a
   plataforma a 2,51 m, por cima da cabine); o jogo a sobe pela `lanca` da ficha, e a plataforma (o "spreader", filho dela) gira o
   contrário e fica de nível. Com 8,26 graus, o topo do piso da plataforma fica a 3,4 m (a soleira da porta de um avião de
-  corredor único: `NoAeroporto.ALTURA_DA_PLATAFORMA`); o lugar usa até 12 graus (3,79 m: a haste do cilindro ainda na camisa).
-  Os degraus ficam de nível no meio do curso (girados 18 graus: 4 de cada lado). A escada e a plataforma são só desenho (META
+  corredor único: `NoAeroporto.ALTURA_DA_PLATAFORMA`); o lugar usa até 12 graus (3,79 m: `NoAeroporto.LANCA_DO_LUGAR`).
+  A camisa do cilindro é do chassi (de pé, parada) e a haste é da escada (gira com ela): a haste fica de pé no meio do curso
+  (girada 20 graus no arquivo, `HASTE_GIRO`), e de 0 a 12 graus o pé dela fica dentro da camisa (de 2,3 a 18 px abaixo da boca)
+  e o eixo entra pela boca (o NoAeroportoTest confere pela conta do jogo; ⛑ 07/10/2026, a revisão do ajuste do M4A1: de pé no
+  espaço da escada, a haste saía pela frente da camisa e, com a escada na porta, ficava 3 px à frente dela, com a ponta solta
+  no ar a 1,1 m). Os degraus ficam de nível no meio do curso (girados 18 graus: 4 de cada lado). A escada e a plataforma são só desenho (META
   "foraDaCaixa", como a lança do reach stacker): a colisão é a do chassi e da cabine. A conta (`alturaDaPlataforma`, `lancaPara`,
   `frenteDaPlataforma`) e o modelo andam juntos: o NoAeroportoTest confere pela conta do jogo (S·R·S) no .bbmodel.
 - **O timão da paleteira** é fino (1 px): sozinho, a Pegada não o vê (3 de 16 retas por coluna); o perfil (META "perfil") sobe a
   bomba e o timão juntos (0,375 x 0,56 m até 1,19 m).
+- **As malas da carreta** são três montes (`malas_frente`, `malas_meio`, `malas_tras`) que o lugar sorteia à parte: a carreta com
+  malas (25%) leva uma das sete combinações (⛑ 07/10/2026, a revisão do ajuste do M4A1: era um acessório só, a mesma arrumação em
+  toda carreta, e duas vizinhas da fila ficavam iguais). Medido (NoAeroportoTest, 6.000 sorteios): as sete combinações, de 203 a
+  246 cada; duas carretas com malas seguidas, a mesma arrumação em 15%.
+- **O bloco do meio** (`NoAeroporto.comMeio`, também das paleteiras): o bloco que desenha só entra numa célula da coluna do meio
+  (Pegada.temMeio, a seção "Os blocos que o veículo ocupa"). A seção tombada deixa a coluna do meio no vão (o caminhão da escada:
+  o chassi de 9 px ao lado da cabine de 30; a paleteira: os garfos de 2 px ao lado da bomba de 19), e a paleteira no cais (o chão
+  de meio bloco) tem os garfos abaixo da primeira célula. Sem célula ali, o lugar desliza o veículo até meio bloco (de quarto em
+  quarto, o mais perto primeiro: `DESLIZES`) até a coluna do meio ter uma; a escada na porta e o veículo de pé na fila (o lugar
+  exato) não deslizam: o lugar não serve. Medido (a sonda do NoAeroportoTest, 6.000 poses sorteadas, 07/10/2026): sem célula
+  antes do deslize, 555 de 987 caminhões da escada tombados (56%), 483 de 1.004 paleteiras tombadas (48%), 62 de 247 paleteiras
+  de pé no cais, 4 de 249 de pé no chão e 19 de 990 tratores tombados; o deslize achou todas (⛑ 07/10/2026, a revisão: antes,
+  49 de 667 paleteiras e 5 de 438 veículos do pátio dos mundos de teste ficavam só com os pedaços invisíveis, pela medida da
+  revisão nos mundos 11, 22 e 33 do ComposicoesTest).
 - **A pintura** (`Pinturas.daLogistica`): o caminhão e o trator nas cores do pátio (o branco 30, o amarelo 25, o laranja 15, o azul
   15, o verde 8, o vermelho 7), a escada (a cor 2) no alumínio, no branco ou na cor da cabine (20%); a carreta no cinza-azulado, no
   azul, no verde, no amarelo, no vermelho ou no cinza; a paleteira no vermelho 35, no amarelo 25, no laranja 20, no azul 15, no
@@ -493,7 +511,7 @@ procura os pares; as peças iguais dividem a caixa de UV) e a escala de **1 bloc
 - **O lugar:** o do aeroporto em [[12-os-aeroportos]] ("Os veículos do pátio": NoAeroporto, a escada na porta ou parada, a fila
   de bagagem, o solto); o da paleteira em [[10-a-ferrovia]] e [[08-cidades-e-estradas]] (Paleteiras, a seção seguinte).
 - **As prévias:** `python lab/previa_carros.py escada_de_embarque --folha trem --hatch --lanca 8.26` (erguida), `trator_de_bagagem
-  --extras cabine`, `carreta_de_bagagem --extras lona,cortina_e,malas`, `paleteira --extras pallet,caixas`.
+  --extras cabine`, `carreta_de_bagagem --extras lona,cortina_e,malas_frente,malas_tras`, `paleteira --extras pallet,caixas`.
 
 ### As paleteiras no mundo (Paleteiras; o ajuste do M4A1, 07/10/2026)
 Conta pura, no nível 3: lê o desenho dos lotes (o Volume, que já tem os pallets das Ruínas, `Logistica`), as pilhas de contêineres,
@@ -502,8 +520,11 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   em 35%; em cada mercado, uma em 45% (duas em 15% desses), pelo sorteio do lote (o sal 0xCA77_0012);
 - **onde:** em 80% das vezes, ao lado de um pallet do lote (de 1,6 a 2,2 blocos dele, os garfos virados para ele, um pouco torta:
   a carga que parou ali); senão, num lugar livre do lote. No cais, em cima do deque (o topo da laje, H + 1,5);
-- **como:** o pallet nos garfos em 40% (e, nesses, as caixas ou os sacos em 50%), tombada de lado em 12%, a pintura e a ferrugem dos
-  veículos de serviço;
+- **como:** o pallet nos garfos em 40% (e, nesses, as caixas ou os sacos em 50%), tombada de lado em 12% (e essa sem o pallet: o de
+  1,2 x 0,8 m passa 1,9 px de cada lado da seção de 0,56 m, e a Postura assenta a seção; ⛑ 07/10/2026, a revisão do ajuste do
+  M4A1: a beira dele entrava 0,12 m no chão), a pintura e a ferrugem dos veículos de serviço;
+- **o bloco do meio:** a coluna do meio sempre com uma célula (`NoAeroporto.comMeio`: a tombada e a do cais deslizam até meio
+  bloco; a seção anterior);
 - **nada se encosta:** os blocos dela no lote, onde o desenho não tem nada de pé (nem pallet, nem parede, nem baú), em cima do chão
   inteiro (no cais, da laje), fora das pilhas; o retângulo (com o pallet dos garfos) a 0,3 dos trens, das máquinas, dos caminhões
   das docas, dos carros das vagas e das outras paleteiras. Tudo guardado pela semente do lugar.
@@ -528,6 +549,9 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
 - O volume são as caixas do **perfil** do tipo (o capô, a cabine, o porta-malas; o trecho de cada
   acessório entra se o veículo o tem), postas na pose. Em cada coluna de bloco, 16 retas verticais cortam
   o volume; a coluna entra com 3 ou mais acertos, uma célula por bloco, com a altura em oitavos.
+- **A coluna do meio precisa de uma célula** (`Pegada.temMeio`): o bloco do meio entra numa célula dela (a coluna de
+  ⌊x⌋, ⌊z⌋ do meio do modelo); sem nenhuma, o veículo vira só os pedaços invisíveis, a colisão sem o desenho. Quem põe os
+  veículos de serviço confere e desliza o veículo até ter (`NoAeroporto.comMeio`, "Os veículos de serviço").
 - **O bloco do meio** (BlocoCarro) guarda a ficha (CarroBlockEntity: o tipo, onde fica o meio, a pose,
   o estado, os amassados, a cor 2, os acessórios e, nos trens e nas máquinas, o Mecanismo) e é por ele que o cliente desenha
   o veículo inteiro. **Os pedaços** (ParteDoCarro) são invisíveis, só a colisão; cada um acha o bloco do meio entre os blocos
@@ -577,7 +601,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 ### O desenho (CarroRenderer, ModeloDoCarro, ModelosDosCarros)
 - O jogo lê os `.bbmodel` toda vez que carrega os recursos (F3+T relê): cada grupo vira uma parte, cada
   cubo uma caixa com a caixa de UV de entidade; o cubo girado vira uma sub-parte. O log diz "31 modelos
-  de carro lidos" (os 15 carros, os 11 do M4A1b e o vagão do metrô do M4A1c).
+  de carro lidos" (os 15 carros, os 11 do M4A1b, o vagão do metrô do M4A1c e os 4 veículos de serviço do ajuste do M4A1).
 - Até quatro passadas com a mesma geometria: a **pintura** (tingida com a cor), a **pintura 2** (tingida
   com a cor 2, se o tipo tem), os **detalhes** do vidro dele e a **ferrugem** do grau dele.
 - O veículo gira para o rumo, inclina com a rua, assenta e rola. Cada zona mostra a forma dela; cada

@@ -152,7 +152,7 @@ public enum TipoDeCarro {
 				{-11, 12, 34, 0}})),
 	CARRETA_DE_BAGAGEM(new Ficha(Categoria.MAQUINA, 54, 26).abertura(0.0F).eixos(-9, 17).massa(0.4F).portas(0).semRodas(4).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"cortina_d", "cortina_e", "lona", "malas"}, new double[] {0, 0, 0, 0}, 2)
+			.extras(new String[] {"cortina_d", "cortina_e", "lona", "malas_frente", "malas_meio", "malas_tras"}, new double[] {0, 0, 0, 0, 0, 0}, 2)
 			.perfil(new int[][] {{-30, -16, 6}, {-16, 24, 31}})),
 	PALETEIRA(new Ficha(Categoria.MAQUINA, 26, 9).abertura(0.0F).eixos(-12, 10).massa(0.08F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)

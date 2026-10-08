@@ -66,6 +66,23 @@ public final class Pegada {
 		return celulas;
 	}
 
+	/**
+	 * A coluna do meio (mestreX, mestreZ) tem uma célula? O bloco que desenha o veículo (o do meio, com a ficha) só entra numa
+	 * célula dela (Estacionar); sem nenhuma, o veículo vira só pedaços invisíveis: a colisão sem o desenho (⛑ 07/10/2026, a
+	 * revisão do ajuste do M4A1: a paleteira e o caminhão da escada tombados, com a coluna do meio no vão da seção, e a paleteira
+	 * no cais, com os garfos de 2 px abaixo da primeira célula). Quem põe o veículo confere (NoAeroporto.comMeio).
+	 */
+	public static boolean temMeio(Carro c) {
+		int mx = c.mestreX();
+		int mz = c.mestreZ();
+		for (Celula cel : celulas(c)) {
+			if (cel.x() == mx && cel.z() == mz) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** O bloco do meio (onde fica a ficha): a célula mais baixa da coluna do meio do carro. */
 	public static int mestreY(Carro c) {
 		int mx = c.mestreX();

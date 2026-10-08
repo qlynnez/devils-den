@@ -28,7 +28,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <li>ONDE: em PERTO_DO_PALLET das vezes, ao lado de um pallet do lote (de 1,6 a 2,2 blocos dele, os garfos virados para ele, um
  * pouco torta: a carga que parou ali); senão, num lugar livre qualquer do lote. No cais, em cima do deque (o topo da laje).</li>
  * <li>COMO: o pallet nos garfos em COM_PALLET (e, nesses, a carga: as caixas ou os sacos, em COM_CARGA); tombada de lado em
- * TOMBADA; a pintura e a ferrugem dos veículos de serviço (NoAeroporto.veiculo).</li>
+ * TOMBADA, e essa sem o pallet (o de 1,2 m é mais largo que a seção de 0,56 m e entraria no chão); a pintura e a ferrugem dos
+ * veículos de serviço (NoAeroporto.veiculo).</li>
+ * <li>O BLOCO DO MEIO: a coluna do meio sempre com uma célula (NoAeroporto.comMeio: a tombada e a do cais deslizam até meio
+ * bloco); sem ela, o Estacionar não tinha onde pôr o bloco que desenha, e a paleteira virava só a colisão invisível.</li>
  * <li>NADA SE ENCOSTA: os blocos dela ficam no lote, onde o desenho não tem nada de pé (as paredes, os pallets, os baús, as pilhas
  * de contêineres), em cima do chão inteiro (no cais, em cima da laje); o retângulo (com o pallet dos garfos) a FOLGA dos trens e
  * das máquinas do terminal (Composicoes), dos caminhões e dos carros das vagas (Vagas) e das outras paleteiras.</li>
@@ -204,7 +207,9 @@ public final class Paleteiras {
 		boolean tombada = r.nextDouble() < TOMBADA;
 		int lado = r.nextBoolean() ? 1 : -1;
 		long sVeiculo = r.nextLong();
-		int extras = comPallet ? t.bit("pallet") | (comCarga && !tombada ? t.bit(caixas ? "caixas" : "sacos") : 0) : 0;
+		// tombada, sem o pallet (⛑ 07/10/2026, a revisão do ajuste do M4A1: o de 1,2 x 0,8 m passa 1,9 px de cada lado da seção de
+		// 0,56 m, e a Postura assenta a seção: a beira do pallet entrava 0,12 m no chão ou na laje do cais)
+		int extras = comPallet && !tombada ? t.bit("pallet") | (comCarga ? t.bit(caixas ? "caixas" : "sacos") : 0) : 0;
 		List<int[]> pallets = pallets(lote, v);
 		for (int k = 0; k < 16; k++) {
 			double x;
@@ -231,7 +236,11 @@ public final class Paleteiras {
 			}
 			boolean noCais = v.em(lx, 1, lz) == Peca.LAJE_DE_CONCRETO;
 			double chao = lote.piso() + (noCais ? 1.5 : 1);
-			Carro c = NoAeroporto.veiculo(t, sVeiculo, x, z, chao, rumo, tombada ? lado * 90 : 0, extras);
+			// com o bloco do meio: a tombada e a do cais (os garfos de 2 px no meio bloco não dão célula) deslizam até meio bloco
+			Carro c = NoAeroporto.comMeio(t, sVeiculo, x, z, chao, rumo, tombada ? lado * 90 : 0, extras, true);
+			if (c == null) {
+				continue;
+			}
 			Caixa cx = caixa(c);
 			if (!cabe(c, cx, lote, v, pilhas, noCais) || encosta(cx, ocupadas)) {
 				continue;

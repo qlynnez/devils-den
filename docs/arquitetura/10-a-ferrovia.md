@@ -915,8 +915,9 @@ props). Proposta do agente, com os números medidos abaixo:
 - **Os veículos fogem deles sozinhos:** os pallets estão no desenho do lote (o Volume), que os caminhões das docas (Vagas), as
   máquinas (Maquinas: a empilhadeira só na laje do deque) e as paleteiras leem; os trens ficam no trilho, fora do lote.
 - **As paleteiras** (o veículo PALETEIRA do mod Carros, `Paleteiras`): de 0 a 2 por armazém, uma em 35% dos pátios de carga e dos
-  pórticos, quase sempre ao lado de um pallet (os garfos virados para ele), às vezes com um pallet nos garfos; no cais, em cima da
-  laje. O como está em [[09-os-carros]] ("As paleteiras no mundo").
+  pórticos, quase sempre ao lado de um pallet (os garfos virados para ele), às vezes com um pallet nos garfos (a tombada, nunca);
+  no cais, em cima da laje, deslizada até meio bloco se os garfos de 2 px ficam sem célula na coluna do meio (o bloco que
+  desenha; ⛑ 07/10/2026, a revisão do ajuste do M4A1). O como está em [[09-os-carros]] ("As paleteiras no mundo").
 - **As fotos:** `/dd ferrovia ir` com os tipos paleteira, pallet, mercado_paleteira e mercado_pallet ([[05-ferramentas-de-teste]]);
   o roteiro proposto, `mods/dev/roteiros/ajuste-m4a1-logistica.txt`.
 - **Medido** (LogisticaTest, 07/10/2026, 300 desenhos de cada): 300 armazéns, 17,4 pallets por armazém (todos com algum), 6,5 no
@@ -924,8 +925,9 @@ props). Proposta do agente, com os números medidos abaixo:
   algum: menos que no terminal, como o dono pediu); a forma em 40 mil posições nas proporções da conta (o cais carregado 50%,
   quebrado 10%). Nos terminais do PaleteirasTest (40 terminais de 2 mundos): 4.542 pallets em 400
   lotes (3.665 nos armazéns, 830 nos pátios de carga, 47 nos pórticos), 1.670 no cais, nenhum numa pilha, debaixo de um veículo ou
-  na fileira do cais junto do trilho; 271 paleteiras (204 nos armazéns, 63 nos pátios de carga, 4 nos pórticos), 197 delas (com
-  as dos mercados) ao lado de um pallet.
+  na fileira do cais junto do trilho; 271 paleteiras (204 nos armazéns, 63 nos pátios de carga, 4 nos pórticos), 196 delas (com
+  as dos mercados) ao lado de um pallet (197 antes da revisão do ajuste do M4A1, que desliza as paleteiras sem célula na coluna do meio), todas com uma
+  célula na coluna do meio (antes, pela medida da revisão de 07/10/2026, 49 de 667 nos mundos 11, 22 e 33 ficavam só com os pedaços invisíveis).
 
 ### O que o aeroporto lê (a reserva do nível 1)
 `ferrovias.reservasPerto(x0, z0, x1, z1, folga)` (List<Terminais.Reserva>, com o `dono`) ou `ferrovias.reservado(...)`: as

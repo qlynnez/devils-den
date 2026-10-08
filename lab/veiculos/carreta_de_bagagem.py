@@ -6,7 +6,9 @@ m) e o corrimão baixo dos lados; a barra de reboque na frente (com o olhal, que
 frente) e o gancho atrás, debaixo do estrado. O chão do modelo é o pé dos pneus; a frente (a barra) em -Z.
 
 Os acessórios (o lugar sorteia): a LONA do teto, as CORTINAS de lona dos dois lados (rasgadas: só uma às vezes) e as MALAS
-largadas no estrado (as caixas e as bolsas de cores fixas, sem etiqueta nem marca).
+largadas no estrado (as caixas e as bolsas de cores fixas, sem etiqueta nem marca), em três montes que o lugar sorteia à parte:
+na frente, no meio e atrás (as sete combinações: duas carretas da fila raramente ficam iguais; ⛑ 07/10/2026, a revisão do
+ajuste do M4A1: as sete malas eram um acessório só, a mesma arrumação em toda carreta).
 
 A cor 1 (Pinturas.daLogistica: o cinza-azulado, o azul, o verde, o amarelo, o vermelho) na armação e nas grades; o estrado de
 chapa xadrez. Não amassa (a ferrugem e o que falta são o desgaste). Sem letreiro, sem logotipo.
@@ -41,7 +43,7 @@ META = {
     "eixoFrente": EIXOS[0],
     "eixoTras": EIXOS[1],
     "fundoSemRodas": 4,
-    "extras": {"cortina_d": 0, "cortina_e": 0, "lona": 0, "malas": 0},
+    "extras": {"cortina_d": 0, "cortina_e": 0, "lona": 0, "malas_frente": 0, "malas_meio": 0, "malas_tras": 0},
     "amassa": False,
 }
 
@@ -89,12 +91,18 @@ def modelo():
         m.grupo(g, (s * W, Y_TOLDO, 0))
         x = s * (W + tr.FOLGA)
         tr.cubo(m, f"cortina_{lado}", (x, 12, Z0 + 1), (x, Y_TOLDO, Z1 - 1), "lona_rasgada", {"o" if s > 0 else "l": "nada"}, g, uv="carreta/cortina")
-    m.grupo("extra_malas", (0, yb, 0))
-    malas = [((-11, -4), (-14, -6), 6, "cor:2E3440"), ((-3, 5), (-15, -9), 4, "cor:5A2A26"), ((6, 11), (-12, -2), 7, "cor:3A3A36"),
-             ((-10, -2), (2, 9), 5, "cor:44506A"), ((1, 10), (8, 14), 3, "cor:6A5A3E"), ((-11, -6), (14, 22), 8, "cor:262626"),
-             ((3, 11), (16, 22), 5, "cor:7A6E58")]
-    for k, ((xa, xb), (za, zb), h, cor) in enumerate(malas):
-        tr.cubo(m, f"mala_{k}", (xa, yb, za), (xb, yb + h, zb), cor, {"b": "nada"}, "extra_malas")
+    # as malas, em três montes que não se cruzam (o lugar sorteia quais: NoAeroporto.extrasDaCarreta)
+    montes = {
+        "frente": [((-11, -4), (-14, -6), 6, "cor:2E3440"), ((-3, 5), (-15, -9), 4, "cor:5A2A26"), ((6, 11), (-12, -2), 7, "cor:3A3A36")],
+        "meio": [((-10, -2), (2, 9), 5, "cor:44506A"), ((1, 10), (8, 14), 3, "cor:6A5A3E")],
+        "tras": [((-11, -6), (14, 22), 8, "cor:262626"), ((3, 11), (16, 22), 5, "cor:7A6E58")],
+    }
+    k = 0
+    for monte, malas in montes.items():
+        m.grupo(f"extra_malas_{monte}", (0, yb, 0))
+        for (xa, xb), (za, zb), h, cor in malas:
+            tr.cubo(m, f"mala_{k}", (xa, yb, za), (xb, yb + h, zb), cor, {"b": "nada"}, f"extra_malas_{monte}")
+            k += 1
     sv.rodas(m, X_RODA, EIXOS, RAIO, 3, "carreta")
     tr.gc.grupos_vazios(m, "porta_esquerda", "porta_direita", "porta_malas")
     return m
