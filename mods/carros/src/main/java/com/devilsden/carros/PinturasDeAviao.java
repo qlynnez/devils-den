@@ -1,0 +1,209 @@
+package com.devilsden.carros;
+
+import java.util.SplittableRandom;
+
+/**
+ * AS PINTURAS DOS AVIÕES (M4A2a, 08/10/2026; o plano do M4A2, 3.3; o estudo dos tipos, 6): só cores e faixas, sem letra, número,
+ * matrícula, bandeira nem emblema. A cor 1 é o corpo (a pintura, que o jogo tinge com a cor da seção); a cor 2 é o acento (a pintura 2
+ * em VARIANTES: o casco tem a faixa das janelas ou a barriga larga, a deriva tem a inteira, a diagonal, a ponta ou a dividida em pé, a
+ * nacele tem a carenagem; a variante 0 é sem a passada). Os esquemas: a companhia LOCAL (a cor 2 é a cor do ônibus da cidade, a
+ * mesma do Pinturas), as NACIONAIS (o mundo escolhe 3 ou 4) e as INTERNACIONAIS (o mundo escolhe 5 ou 6), e o ARRENDADO (todo
+ * branco). Tudo desbotado (o Pinturas.tom, uma vez por avião: as seções do mesmo avião têm a mesma cor). Proposta do agente.
+ * <p>
+ * Nada com cara de padrão (a crítica, 18): a asa é do cinza-alumínio em ASA_CINZA dos aviões (nos outros, da cor do corpo); a
+ * barriga escura é uma variante, não uma regra. ⛑ 08/10/2026 (a crítica, 22): o L4 do estudo (branco, com a cauda e a nacele laranja)
+ * lembrava de cara uma companhia real: saiu; as cores vivas dos esquemas são as desbotadas, e nenhum esquema usa duas cores vivas.
+ */
+public final class PinturasDeAviao {
+	/** A classe do aeroporto (quem escolhe os esquemas). */
+	public enum Classe {
+		REGIONAL, INTERNACIONAL
+	}
+
+	/** As variantes da pintura 2 (o k do <tipo>_pintura2_<k>.png): o casco, a deriva e a nacele. */
+	public static final int SEM = 0;
+	public static final int FAIXA_DAS_JANELAS = 1;
+	public static final int BARRIGA = 2;
+	public static final int CAUDA_INTEIRA = 1;
+	public static final int CAUDA_DIAGONAL = 2;
+	public static final int CAUDA_PONTA = 3;
+	public static final int CAUDA_DIVIDIDA = 4;
+	public static final int NACELE_COR2 = 1;
+	/** A cor do alumínio (a asa, a nacele de metal) e a fuligem do avião queimado. */
+	public static final int ALUMINIO = 0xA9ABAD;
+	public static final int FULIGEM = 0x2E2C2A;
+	/** A chance da asa cinza-alumínio (nos outros aviões, a asa tem a cor do corpo). */
+	public static final double ASA_CINZA = 0.8;
+	/** A chance de o arrendado aparecer (todo branco, a nacele cinza). */
+	public static final double ARRENDADO = 0.08;
+
+	/**
+	 * Um esquema: o nome (para a contagem), a cor do corpo, a cor 2 (-1: a da cidade), a variante da deriva, a do casco e a da
+	 * nacele (0: o corpo; 1: a cor 2; 2: o metal).
+	 */
+	public record Esquema(String nome, int corpo, int cor2, int cauda, int casco, int nacele) {
+	}
+
+	/** O que uma seção recebe: a cor, a cor 2 e a variante da pintura 2. */
+	public record Pintura(int cor, int cor2, int variante) {
+	}
+
+	private static final int BRANCO = 0xD8D6CE;
+	private static final int GELO = 0xCEC6B0;
+	private static final int CINZA_CLARO = 0xB8B8B3;
+	private static final int METAL = 0xA9ABAD;
+
+	/** As companhias locais (a cor 2 é a da cidade: -1). */
+	static final Esquema[] LOCAIS = {
+		new Esquema("L1", BRANCO, -1, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 1),
+		new Esquema("L2", BRANCO, -1, CAUDA_DIAGONAL, BARRIGA, 0),
+		new Esquema("L3", GELO, -1, CAUDA_DIVIDIDA, FAIXA_DAS_JANELAS, 0),
+		new Esquema("L4", CINZA_CLARO, -1, CAUDA_PONTA, SEM, 1),
+		new Esquema("L5", BRANCO, -1, CAUDA_DIVIDIDA, BARRIGA, 2),
+	};
+	/** As nacionais (o mundo escolhe 3 ou 4). */
+	static final Esquema[] NACIONAIS = {
+		new Esquema("NA1", BRANCO, 0x2E4262, CAUDA_INTEIRA, SEM, 1),
+		new Esquema("NA2", BRANCO, 0xB0652F, CAUDA_DIAGONAL, BARRIGA, 0),
+		new Esquema("NA3", 0x3F5C80, BRANCO, CAUDA_PONTA, SEM, 0),
+		new Esquema("NA4", BRANCO, 0x5A5D60, CAUDA_DIAGONAL, SEM, 1),
+		new Esquema("NA5", BRANCO, 0x3C5646, CAUDA_DIVIDIDA, FAIXA_DAS_JANELAS, 1),
+		new Esquema("NA6", BRANCO, 0x7A2A2C, CAUDA_DIVIDIDA, FAIXA_DAS_JANELAS, 0),
+		new Esquema("NA7", GELO, 0x6E4A32, CAUDA_INTEIRA, BARRIGA, 0),
+		new Esquema("NA8", METAL, 0x6884A0, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 2),
+	};
+	/** As internacionais (o mundo escolhe 5 ou 6). */
+	static final Esquema[] INTERNACIONAIS = {
+		new Esquema("IN1", BRANCO, 0x3F5C80, CAUDA_PONTA, SEM, 1),
+		new Esquema("IN2", BRANCO, 0x8E3328, CAUDA_DIVIDIDA, SEM, 1),
+		new Esquema("IN3", BRANCO, 0x2E4262, CAUDA_INTEIRA, BARRIGA, 0),
+		new Esquema("IN4", CINZA_CLARO, 0x556B4A, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 2),
+		new Esquema("IN5", BRANCO, 0xB0802E, CAUDA_DIAGONAL, BARRIGA, 0),
+		new Esquema("IN6", 0x2E5A62, BRANCO, CAUDA_PONTA, BARRIGA, 0),
+		new Esquema("IN7", BRANCO, 0x5E4870, CAUDA_DIVIDIDA, SEM, 1),
+		new Esquema("IN8", METAL, 0xA65038, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 2),
+		new Esquema("IN9", BRANCO, 0x4E8A80, CAUDA_DIAGONAL, FAIXA_DAS_JANELAS, 0),
+		new Esquema("IN10", BRANCO, 0x2E2F31, CAUDA_PONTA, SEM, 1),
+		new Esquema("IN11", GELO, 0x3C5646, CAUDA_DIAGONAL, BARRIGA, 0),
+		new Esquema("IN12", BRANCO, 0x6E4A32, CAUDA_DIVIDIDA, BARRIGA, 1),
+	};
+	/** O arrendado: todo branco, sem a pintura 2, a nacele cinza. */
+	static final Esquema ARRENDADO_ESQUEMA = new Esquema("arrendado", BRANCO, METAL, SEM, SEM, 2);
+
+	private PinturasDeAviao() {
+	}
+
+	/**
+	 * O esquema de um avião: no aeroporto REGIONAL, a companhia local da cidade 55%, as nacionais 30%, o arrendado 8%, a local de
+	 * outra cidade 7%; no INTERNACIONAL, as internacionais 50%, as nacionais 35%, o arrendado 8%, a local 7%. As nacionais e as
+	 * internacionais do mundo saem da semente do mundo (3 ou 4, e 5 ou 6); a local, da cor da cidade (a do ônibus).
+	 */
+	public static Esquema escolher(Classe classe, long mundo, int corDaCidade, SplittableRandom q) {
+		double v = q.nextDouble();
+		boolean regional = classe == Classe.REGIONAL;
+		if (v < ARRENDADO) {
+			return ARRENDADO_ESQUEMA;
+		}
+		v -= ARRENDADO;
+		double local = regional ? 0.55 : 0.07;
+		double outraLocal = regional ? 0.07 : 0;
+		double nacional = regional ? 0.30 : 0.35;
+		if (v < local || v < local + outraLocal) {
+			int cor = v < local ? corDaCidade : Pinturas.CIDADE[q.nextInt(Pinturas.CIDADE.length)];
+			Esquema e = LOCAIS[q.nextInt(LOCAIS.length)];
+			return new Esquema(e.nome(), e.corpo(), cor, e.cauda(), e.casco(), e.nacele());
+		}
+		v -= local + outraLocal;
+		if (v < nacional) {
+			return doMundo(NACIONAIS, mundo, 0x0A_C1, 3 + (int) (Math.abs(mundo % 2)), q);
+		}
+		return doMundo(INTERNACIONAIS, mundo, 0x0A_C2, 5 + (int) (Math.abs((mundo >> 3) % 2)), q);
+	}
+
+	/** Um dos 'quantos' esquemas que o mundo escolheu da lista (a semente do mundo, misturada: nunca a crua). */
+	private static Esquema doMundo(Esquema[] lista, long mundo, long sal, int quantos, SplittableRandom q) {
+		SplittableRandom m = new SplittableRandom(mundo ^ (sal * 0x9E3779B97F4A7C15L));
+		int[] ordem = new int[lista.length];
+		for (int i = 0; i < ordem.length; i++) {
+			ordem[i] = i;
+		}
+		for (int i = ordem.length - 1; i > 0; i--) {
+			int j = m.nextInt(i + 1);
+			int t = ordem[i];
+			ordem[i] = ordem[j];
+			ordem[j] = t;
+		}
+		return lista[ordem[q.nextInt(Math.min(quantos, lista.length))]];
+	}
+
+	/**
+	 * As cores do avião, desbotadas uma vez (as seções do mesmo avião ficam iguais): {o corpo, a cor 2, a cor da asa}. A asa é do
+	 * alumínio em ASA_CINZA (nos outros, do corpo). As cores vivas caem no tom mais desbotado em 60% das vezes (o Pinturas.tom já
+	 * desbota e põe a poeira).
+	 */
+	public static int[] cores(Esquema e, SplittableRandom q) {
+		int corpo = Pinturas.tom(e.corpo(), q);
+		int cor2 = e.cor2() < 0 ? -1 : Pinturas.tom(e.cor2(), q);
+		if (cor2 >= 0 && q.nextDouble() < 0.6) {
+			cor2 = desbotar(cor2, 0.12);
+		}
+		int asa = q.nextDouble() < ASA_CINZA ? Pinturas.tom(ALUMINIO, q) : corpo;
+		return new int[] {corpo, cor2, asa};
+	}
+
+	/** Puxa a cor para o cinza ('quanto' de 0 a 1). */
+	static int desbotar(int cor, double quanto) {
+		int r = (cor >> 16) & 255;
+		int g = (cor >> 8) & 255;
+		int b = cor & 255;
+		int cinza = (r + g + b) / 3;
+		r = (int) Math.round(r + (cinza - r) * quanto);
+		g = (int) Math.round(g + (cinza - g) * quanto);
+		b = (int) Math.round(b + (cinza - b) * quanto);
+		return (r << 16) | (g << 8) | b;
+	}
+
+	/** A pintura de uma seção do avião (as cores de 'cores': {o corpo, a cor 2, a asa}). */
+	public static Pintura daSecao(Esquema e, int[] cores, FamiliaDeAviao.Papel p) {
+		int corpo = cores[0];
+		int cor2 = cores[1] >= 0 ? cores[1] : corpo;
+		boolean temCor2 = cores[1] >= 0;
+		return switch (p) {
+			case NARIZ, TONEL, TONEL_ASA, CAUDA -> new Pintura(corpo, cor2, temCor2 ? e.casco() : SEM);
+			case DERIVA -> new Pintura(corpo, cor2, temCor2 ? e.cauda() : SEM);
+			case MOTOR -> e.nacele() == 2 ? new Pintura(Pinturas.tom(ALUMINIO, new SplittableRandom(corpo)), cor2, SEM)
+					: new Pintura(corpo, cor2, e.nacele() == 1 && temCor2 ? NACELE_COR2 : SEM);
+			case ASA_INT, ASA_EXT, PROFUNDOR -> new Pintura(cores[2], cor2, SEM);
+		};
+	}
+
+	/**
+	 * A ferrugem do avião (o plano, 4.1: "da mesma forma que temos nos veículos"): no inteiro e no avariado (D0 e D1) pouca 20%,
+	 * média 40%, muita 40%; no partido (D2) 10/40/50; no destroçado e no queimado, sempre muita.
+	 */
+	public static int ferrugem(int grauDeDestruicao, boolean fogo, SplittableRandom q) {
+		if (fogo || grauDeDestruicao >= 3) {
+			return 3;
+		}
+		double v = q.nextDouble();
+		if (grauDeDestruicao == 2) {
+			return v < 0.10 ? 1 : v < 0.50 ? 2 : 3;
+		}
+		return v < 0.20 ? 1 : v < 0.60 ? 2 : 3;
+	}
+
+	/** O vidro do avião: inteiro 20%, trincado 45%, sem 35% (como os de serviço); do partido em diante, sem em 70%. */
+	public static int vidro(int grauDeDestruicao, SplittableRandom q) {
+		double v = q.nextDouble();
+		if (grauDeDestruicao >= 2) {
+			return v < 0.70 ? 2 : v < 0.90 ? 1 : 0;
+		}
+		return v < 0.20 ? 0 : v < 0.65 ? 1 : 2;
+	}
+
+	/** Os pneus: com o pneu 45%, murcho (só o aro) 45%, sem as rodas 10%. */
+	public static int rodas(SplittableRandom q) {
+		double v = q.nextDouble();
+		return v < 0.45 ? 0 : v < 0.90 ? 1 : 2;
+	}
+}

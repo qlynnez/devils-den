@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 07/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+atualizado: 08/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -92,6 +92,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a-ruas.txt | o ajuste do M4a, as ruas, num mundo NOVO (teste_m4c: o mobiliário só nasce no chunk gerado depois do mod; a vila e a metrópole do m4a-carros, por coordenada): a contagem do mobiliário em volta da metrópole e da vila; um cruzamento com semáforo de cima e de lado; o semáforo com braço, o torto, o amassado, o caído e o só estrutura; a faixa de pedestre; a PARE, e a PARE com a palavra ao lado (`/dd comparar_pare`); a de pedestres; dois abrigos de ônibus; a PARE onde a rodovia acaba na metrópole; a placa de ônibus da vila e a de atenção na rodovia |
 | m4a-placas.txt | as placas depois das respostas do dono de 07/10/2026, num mundo NOVO (teste_m4f): a PARE do mundo com STOP (duas), a PARE com STOP ao lado da sem palavra e o mostruário da ferrugem de cada tipo de placa (`/dd placas`), no alto |
 | m3c3-ajustes.txt | o ajuste do dono no M3c3: a mesma metrópole num mundo novo, de longe e de lado, cinco prédios desabados de um lado (de cima, na quina e o monte visto da rua), duas torres e as torres perto do centro, para ver o aço em qualquer andar |
+| m4a2a-fatia.txt | o M4A2a, a fatia vertical dos aviões (num mundo NOVO, teste_m4p): a vitrine do jato_medio (`/dd aviao vitrine`) e as fotos a 10, 40 e 120 m de dia e no fim da tarde: o médio de 3/4, a porta com o caminhão da escada, o casco de placas e o em degraus de perto e lado a lado (o "par"), de frente, de trás e de cima, o curto, o longo, o de nariz no chão, o partido, o destroçado e o queimado, e a junta a 150 e a 250 m (a crítica do M4A2, 13). Nada foi fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 ### Mais comandos (desde o M1d)
@@ -421,6 +422,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     dos mercados das cidades perto): a câmera em volta dele (ao_longo: na frente da paleteira, ou ao sul do pallet; contra,
     lado, outro_lado, diagonal e cima). Procura a até 1.500 blocos e, se não acha, a até 6.000; diz o lote, os acessórios e a
     rolagem da paleteira ou a peça e a forma do pallet.
+- Os aviões (desde o M4A2a, 08/10/2026, em VitrineDosAvioes; ver [[13-os-avioes]]):
+  - `/dd aviao vitrine FAMILIA` (a família pelo id: jato_medio): limpa um pátio de concreto a sudeste de quem chamou (4 x 2 cenas
+    de 60 x 72 blocos, o concreto 1 bloco abaixo dos pés e o ar limpo até 30 blocos de altura) e põe as 8 cenas, todos os aviões
+    com o nariz para o norte: 0 o curto inteiro sem a ponta curva; 1 o médio inteiro com o caminhão da escada na porta 1E (a lança
+    pela `NoAeroporto.lancaPara` da soleira, a porta aberta); 2 o mesmo médio com o casco em degraus (a comparação da cena 1: a
+    mesma pintura e os mesmos tonéis); 3 o longo; 4 o médio de nariz no chão (o trem do nariz quebrado); 5 o partido em 2 atrás da
+    asa (a frente deitada na nacele esquerda, a traseira de barriga, girada e afastada); 6 o destroçado (cada seção solta,
+    espalhada, rasgada nas juntas); 7 o queimado. Cada seção entra pelo `Estacionar.colocar` com o grupo dela (o meio do avião, a
+    ordem e as células que são dela), em cada chunk que as células tocam. A mensagem diz as seções, as células, quantas seções
+    ficaram sem o bloco do meio (tem de ser 0) e o tempo da conta. ⚠ Escreve no mundo de teste;
+  - `/dd aviao ir N VISTA DIST ALT`: a câmera na cena N da última vitrine (a da sessão: o servidor reaberto pede a vitrine de
+    novo), a DIST blocos do meio dela e ALT blocos acima do pátio. VISTA: lado (o lado esquerdo do avião, a oeste), outro_lado,
+    frente (do nariz), tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras, cima (ALT de altura), porta (a porta 1E,
+    de 3/4 da frente) e par (o meio entre a cena N e a N+1: a comparação do casco é "ir 1 par").
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
@@ -459,8 +474,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste**, 31 casos ao todo:
-  - RoteiroTest (8) e CoresTest (6);
+- **Lógica pura tem teste**, 33 casos ao todo:
+  - RoteiroTest (8), CoresTest (6) e, desde o M4A2a, VitrineDosAvioesTest (2: as cenas cabem no pátio e cada seção ganha o
+    bloco do meio; o tempo da conta de um avião);
   - no Terra, VulcoesTest (6: tamanho, raridade e altura do vulcão);
   - na Atmosfera, NeblinaDaManhaTest (5) e AgendaTest (6). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.

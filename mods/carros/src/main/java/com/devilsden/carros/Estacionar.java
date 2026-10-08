@@ -2,6 +2,7 @@ package com.devilsden.carros;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.devilsden.carros.bloco.ParteDoCarro;
@@ -108,13 +109,32 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 	}
 
 	/**
+	 * O GRUPO de uma seção de avião (M4A2a): o meio do avião no mundo (a ficha guarda: a distância do desenho), a ordem da seção (o
+	 * desempate do dono da célula) e as CÉLULAS que são dela (Montagem.donos: a crítica, 4; null: todas).
+	 */
+	public record Grupo(double[] centro, int ordem, Set<Long> celulas) {
+	}
+
+	/**
 	 * Um veículo da ferrovia (ou um vagão do metrô) no chunk: os pedaços onde está livre e o bloco do meio na célula mais baixa
 	 * livre da coluna do meio (ou num pedaço de outro veículo: o contêiner em cima da plataforma), com a ficha e o Mecanismo. A
 	 * coluna do meio é de um chunk só, e o que já está nela (o trilho, o lastro, o cais, o metrô, os carros) foi posto antes,
 	 * neste chunk: a conta não depende da ordem dos chunks.
 	 */
 	private static boolean colocar(WorldGenLevel level, Carro c, Mecanismo mecanismo, int x0, int z0, BlockPos.MutableBlockPos pos) {
-		List<Pegada.Celula> celulas = Pegada.celulas(c);
+		return colocar(level, c, mecanismo, x0, z0, pos, null);
+	}
+
+	/**
+	 * O mesmo, para a seção de avião (M4A2a; público: o Avioes da parte e2 e a vitrine do devilsden_dev): só as células que são dela
+	 * (o grupo; as outras são de uma seção vizinha) e o bloco do meio numa delas, com o meio do avião e a ordem na ficha. Sem grupo,
+	 * todas as células (o de antes).
+	 */
+	public static boolean colocar(WorldGenLevel level, Carro c, Mecanismo mecanismo, int x0, int z0, BlockPos.MutableBlockPos pos, Grupo grupo) {
+		List<Pegada.Celula> celulas = new ArrayList<>(Pegada.celulas(c));
+		if (grupo != null && grupo.celulas() != null) {
+			celulas.removeIf(cel -> !grupo.celulas().contains(Montagem.chave(cel.x(), cel.y(), cel.z())));
+		}
 		int mx = c.mestreX();
 		int mz = c.mestreZ();
 		boolean noChunk = mx >= x0 && mx <= x0 + 15 && mz >= z0 && mz <= z0 + 15;
@@ -156,7 +176,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			BlockState estado = (eMestre ? BlocosCarros.CARRO : BlocosCarros.PARTE).defaultBlockState().setValue(ParteDoCarro.ALTURA, cel.altura());
 			level.setBlock(pos, estado, 2);
 			if (eMestre && level.getBlockEntity(pos) instanceof CarroBlockEntity be) {
-				be.guardar(c, mecanismo);
+				if (grupo != null) {
+					be.guardar(c, mecanismo, grupo.centro(), grupo.ordem());
+				} else {
+					be.guardar(c, mecanismo);
+				}
 			}
 			fez = true;
 		}

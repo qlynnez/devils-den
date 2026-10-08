@@ -58,6 +58,27 @@ RECUO = {"leve": (1, 1, 1), "parede": (4, 4, 4), "quina_e": (6, 3, 1), "quina_d"
 # o adesivo fica a 0,3 pixel da face: a 0,1, a profundidade briga com a face a partir de uns 72 blocos (a revisão
 # de 06/10/2026; o carro se desenha até 128)
 ADESIVO = 0.3
+# AS FORMAS DOS AVIÕES (M4A2a, 08/10/2026; lab/veiculos/_aviao.py, forma_propria): por papel da seção, os nomes das formas de
+# cada zona, na ordem do índice (o mesmo Amassado de 3 bits por zona). O AmassadoDoAviao.java tem os índices; o
+# AvioesBaseTest lê esta tabela e confere os dois (a forma 0 é sempre a normal). Proposta do agente.
+FORMAS_AVIAO = {
+    "fuselagem": {"frente": ("normal", "ruptura"), "traseira": ("normal", "ruptura"), "teto": ("normal", "afundado", "sem_coroa"),
+                  "lado_e": ("normal", "mossa", "raspado"), "lado_d": ("normal", "mossa", "raspado")},
+    "nariz": {"frente": ("normal", "radome_rachado", "radome_arrancado", "cabine_estourada"), "traseira": ("normal", "ruptura"),
+              "teto": ("normal", "afundado", "sem_coroa"), "lado_e": ("normal",), "lado_d": ("normal",)},
+    "cauda": {"frente": ("normal", "ruptura"), "traseira": ("normal", "cone_arrancado", "toque_de_cauda"), "teto": ("normal",),
+              "lado_e": ("normal", "mossa", "raspado"), "lado_d": ("normal", "mossa", "raspado")},
+    "deriva": {"frente": ("normal", "bordo_amassado"), "traseira": ("normal", "leme_caido"), "teto": ("normal", "topo_partido"),
+               "lado_e": ("normal",), "lado_d": ("normal",)},
+    "asa_int": {"frente": ("normal", "bordo_amassado"), "traseira": ("normal", "flap_pendurado", "flap_faltando", "flap_pendurado_avesso"), "teto": ("normal",),
+                "lado_e": ("normal", "ruptura"), "lado_d": ("normal", "raiz_rasgada")},
+    "asa_ext": {"frente": ("normal", "bordo_amassado"), "traseira": ("normal", "flap_pendurado", "flap_faltando", "flap_pendurado_avesso"), "teto": ("normal",),
+                "lado_e": ("normal", "ponta_arrancada", "ponta_torta"), "lado_d": ("normal", "ruptura")},
+    "profundor": {"frente": ("normal", "bordo_amassado"), "traseira": ("normal", "flap_pendurado", "flap_faltando", "flap_pendurado_avesso"), "teto": ("normal",),
+                  "lado_e": ("normal", "ponta_arrancada", "ponta_torta"), "lado_d": ("normal", "raiz_rasgada")},
+    "motor": {"frente": ("normal", "bocal_amassado"), "traseira": ("normal", "escape_amassado"), "teto": ("normal", "pilone_torto"),
+              "lado_e": ("normal", "carenagem_aberta", "carenagem_faltando"), "lado_d": ("normal", "carenagem_aberta", "carenagem_faltando")},
+}
 
 # as divisas das zonas dos 4 carros do começo (pixels): zF a dobradiça da porta, zR o fim do lado, yc a
 # cintura (o chão da cabine), ycT o alto da zona de trás, ycL o alto do lado, yT onde começa a faixa do teto,
@@ -993,12 +1014,17 @@ def variantes(m, p, meio, rng):
             continue
         # a cópia de cada peça na forma normal: a dona da caixa de UV que as amassadas do mesmo tamanho usam
         da_normal = {}
-        # as formas do modelo: as do próprio modelo (os trens, M4A1b: m.permitidas) ou as da tabela
-        permitidas = (getattr(m, "permitidas", None) or PERMITIDAS.get(m.nome, {})).get(zona, FORMAS[zona])
-        for i, forma in enumerate(FORMAS[zona]):
+        # as formas do modelo: as do próprio modelo (os trens, M4A1b: m.permitidas) ou as da tabela; os aviões (M4A2a) têm os
+        # nomes das formas de cada zona deles (m.formas_zonas: o FORMAS_AVIAO, por papel da seção) e fazem as peças de cada
+        # forma (m.forma_propria)
+        nomes = (getattr(m, "formas_zonas", None) or FORMAS)[zona]
+        permitidas = (getattr(m, "permitidas", None) or PERMITIDAS.get(m.nome, {})).get(zona, nomes)
+        for i, forma in enumerate(nomes):
             if forma not in permitidas:
                 continue
-            if zona == "frente" and getattr(m, "frente_propria", None) is not None:
+            if getattr(m, "forma_propria", None) is not None:
+                novas = m.forma_propria(pecas, zona, forma, m, meio)
+            elif zona == "frente" and getattr(m, "frente_propria", None) is not None:
                 # a frente que o modelo desenha (a locomotiva: lab/veiculos/_trem.py, frente_da_locomotiva)
                 novas = m.frente_propria(pecas, forma, m, meio)
             elif zona == "frente" and m.nome in FRENTE_RETA:
@@ -1058,7 +1084,9 @@ def amassar(m, rng):
         p = params_das_zonas(m, meio)
         if getattr(m, "corte_local", False):
             p["corte_local"] = True
-    cortes_naturais(m, p, meio)
+    # os aviões (M4A2a) já vêm cortados nas zonas (lab/veiculos/_aviao.py): sem os cortes naturais dos carros
+    if not getattr(m, "aviao", False):
+        cortes_naturais(m, p, meio)
     variantes(m, p, meio, rng)
 
 
@@ -1095,18 +1123,34 @@ ORDENS = {
 }
 
 
-def empacotar_mapa(cubos, largura, altura_max=4096, ordem="maior_ret"):
+def retangulos_das_faces(c):
+    """Os aviões (M4A2a): só as regiões das faces que se desenham, relativas a (u, v) como em retangulos. A face "nada" e a
+    de área zero ficam com "texture": null no .bbmodel e o jogo não as monta (ModeloDoCarro): não pedem lugar na textura
+    (a placa do casco, de 2 px, pagava a faixa dos lados inteira)."""
+    w, h, d = tam_inteiro(c)
+    regs = {"c": (d, 0, w, d), "b": (d + w, 0, w, d), "l": (0, d, d, h), "n": (d, d, w, h), "o": (d + w, d, d, h), "s": (2 * d + w, d, w, h)}
+    return [r for f, r in regs.items() if r[2] > 0 and r[3] > 0 and c["faces"].get(f) != "nada"]
+
+
+def empacotar_mapa(cubos, largura, altura_max=4096, ordem="maior_ret", faces=False):
     """Arruma as caixas de UV num mapa de ocupação, usando os cantos d x d que a caixa de entidade deixa vazios
-    (a imagem integral acha o primeiro lugar livre). Devolve a altura usada."""
+    (a imagem integral acha o primeiro lugar livre). Devolve a altura usada. 'faces' (os aviões): só as faces que se
+    desenham pedem lugar (retangulos_das_faces)."""
     ocupado = np.zeros((altura_max, largura), bool)
     usado = 0
     ordem = sorted(cubos, key=ORDENS[ordem])
     for c in ordem:
         w, h, d = tam_inteiro(c)
-        rs = retangulos(w, h, d)
+        rs = retangulos_das_faces(c) if faces else retangulos(w, h, d)
         if not rs:
             c["uv"] = [0, 0]
             continue
+        # os aviões: as regiões começam no canto (a origem da caixa de UV pode ficar negativa: o jogo e o Blockbench só usam as
+        # faces que se desenham, e a do plano de pé, com a face a d px do canto, não perdia mais as d linhas de cima)
+        du0 = min(r[0] for r in rs) if faces else 0
+        dv0 = min(r[1] for r in rs) if faces else 0
+        if faces:
+            rs = [(r[0] - du0, r[1] - dv0, r[2], r[3]) for r in rs]
         larg = max(r[0] + r[2] for r in rs)
         alt = max(r[1] + r[3] for r in rs)
         if larg > largura:
@@ -1124,7 +1168,7 @@ def empacotar_mapa(cubos, largura, altura_max=4096, ordem="maior_ret"):
         v, u = (int(pos[0][0]), int(pos[0][1])) if len(pos) else (usado, 0)
         for du, dv, rw, rh in rs:
             ocupado[v + dv:v + dv + rh, u + du:u + du + rw] = True
-        c["uv"] = [u, v]
+        c["uv"] = [u - du0, v - dv0]
         usado = max(usado, v + alt)
     return usado
 
@@ -1319,8 +1363,9 @@ def empacotar(m):
     if getattr(m, "altura_livre", False):
         # experimenta as ordens e fica com a de menor altura (a mesma ordem dá sempre o mesmo resultado)
         melhor = None
+        so_faces = getattr(m, "aviao", False)
         for ordem in ("alto", "contorno", "largo", "maior_ret"):
-            usado = empacotar_mapa(proprios, m.lado, ordem=ordem)
+            usado = empacotar_mapa(proprios, m.lado, ordem=ordem, faces=so_faces)
             if melhor is None or usado < melhor[0]:
                 melhor = (usado, [list(c["uv"]) for c in proprios])
         usado = melhor[0]

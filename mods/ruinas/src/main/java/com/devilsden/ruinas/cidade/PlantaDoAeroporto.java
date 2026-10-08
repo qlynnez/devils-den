@@ -117,8 +117,24 @@ public final class PlantaDoAeroporto implements Planta {
 	public record Cratera(double x, double z, double raio, double fundura, int tipo) {
 	}
 
-	/** Onde fica um lugar de avião (o M4A2). */
-	public enum Onde { POSICAO, HANGAR, PISTA, TAXIWAY, FORA_DA_PISTA }
+	/**
+	 * Onde fica um lugar de avião (o M4A2). AVIACAO_GERAL (M4A2a, 08/10/2026; o plano do M4A2, 6.4): o lugar novo na frente de cada
+	 * hangarzinho (o teco-teco amarrado), no fim (o NoAeroporto só lê a POSICAO); quem o põe na lista é a parte e1.
+	 */
+	public enum Onde { POSICAO, HANGAR, PISTA, TAXIWAY, FORA_DA_PISTA, AVIACAO_GERAL }
+
+	/**
+	 * Um ACIDENTE de avião (M4A2a: o registro do plano do M4A2, 6.4; quem o planeja é a parte e1, o planejarAcidente; até lá, a planta
+	 * não tem nenhum): o tipo (a saída pelo fim da pista, a queda antes dela, o acidente na pista), o primeiro toque (x, z), a direção
+	 * (o vetor de tamanho 1), o comprimento do caminho, a meia largura do corredor, o centro e o raio do fogo (raio 0: sem fogo), o
+	 * porte do avião (o id da família) e a cratera de onde começa (o índice nas crateras(), ou -1).
+	 */
+	public record Acidente(TipoDeAcidente tipo, double x, double z, double dx, double dz, double comprimento, double meiaLargura, double fogoX,
+			double fogoZ, double raioDoFogo, String porte, int cratera) {
+	}
+
+	/** O tipo do acidente (o plano do M4A2, 5): a saída pelo fim da pista, a queda antes da pista, o acidente na pista. */
+	public enum TipoDeAcidente { SAIDA_DE_PISTA, QUEDA_ANTES, NA_PISTA }
 
 	/**
 	 * Um lugar de avião para o M4A2: o meio, o rumo do nariz (a convenção do Carro.rumo: 0 sul, 90 oeste; o vetor
@@ -330,6 +346,14 @@ public final class PlantaDoAeroporto implements Planta {
 	/** Os lugares de avião, para o M4A2 (que só lê a lista). */
 	public List<Lugar> lugaresDeAviao() {
 		return Collections.unmodifiableList(this.lugares);
+	}
+
+	/**
+	 * Os acidentes de avião do aeroporto (M4A2a: o ponto de integração; vazio até a parte e1 planejar: o planejarAcidente, entre as
+	 * crateras e a mobília).
+	 */
+	public List<Acidente> acidentes() {
+		return Collections.emptyList();
 	}
 
 	/** Os números pintados nas duas cabeceiras: {o de quem pousa para +u (na ponta −u), o de quem pousa para −u}. */

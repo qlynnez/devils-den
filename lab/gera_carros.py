@@ -737,7 +737,44 @@ MATERIAIS_FIXOS = {
     "papelao": lambda det, reg, rng, face: _papelao(det, reg, rng, face),
     "saco": lambda det, reg, rng, face: _saco(det, reg, rng),
     "lona_rasgada": lambda det, reg, rng, face: _lona_rasgada(det, reg, rng),
+    # os aviões (M4A2a, 08/10/2026; lab/veiculos/_aviao.py): só os tipos AVIAO usam estes, e os 31 de antes saem byte a byte
+    # iguais (as chaves novas nunca são lidas por eles)
+    "aluminio": lambda det, reg, rng, face: _aluminio(det, reg, rng),
+    "borracha": lambda det, reg, rng, face: _bloco(det, reg, (34, 33, 32), 8, rng),
+    "interior_aviao": lambda det, reg, rng, face: _bloco(det, reg, (70, 68, 64), 10, rng),
+    "assento": lambda det, reg, rng, face: _bloco(det, reg, (52, 56, 66), 12, rng),
+    "isolamento": lambda det, reg, rng, face: _bloco(det, reg, (122, 110, 70), 18, rng),
+    "fan": lambda det, reg, rng, face: _fan(det, reg, rng, face),
+    "escape": lambda det, reg, rng, face: _bloco(det, reg, (40, 36, 34), 10, rng),
+    "radar": lambda det, reg, rng, face: _aco(det, reg, rng, face, (96, 94, 88)),
 }
+
+
+def _aluminio(det, reg, rng):
+    """O alumínio à mostra do avião (o bordo de ataque, o trem, as pás): o cinza claro com as manchas do tempo, nos detalhes
+    (não tinge com a cor do avião)."""
+    h, w = _bloco(det, reg, (150, 150, 146), 12, rng)
+    u0, v0, u1, v1 = reg
+    mancha = ruido(int(rng.integers(1 << 30)), (h, w), escala=3) > 0.68
+    det[v0:v1, u0:u1, :3][mancha] = (det[v0:v1, u0:u1, :3][mancha] * 0.86).astype(np.uint8)
+
+
+def _fan(det, reg, rng, face):
+    """O fan do motor visto de frente: o anel escuro, as pás em raios e o cone do meio (o "spinner"); dos lados, o escuro."""
+    u0, v0, u1, v1 = reg
+    h, w = _bloco(det, reg, (30, 30, 32), 6, rng)
+    if face not in ("n", "s") or w < 6 or h < 6:
+        return
+    cy, cx = h / 2 - 0.5, w / 2 - 0.5
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.hypot(yy - cy, xx - cx)
+    ang = np.arctan2(yy - cy, xx - cx)
+    r = min(w, h) / 2
+    pas = (d < r - 0.8) & (np.abs(((ang * 18 / (2 * np.pi)) % 1) - 0.5) > 0.30)
+    det[v0:v1, u0:u1, :3][pas] = (112, 112, 108)
+    cone = d <= max(1.2, r * 0.28)
+    det[v0:v1, u0:u1, :3][cone] = (58, 58, 56)
+    det[v0:v1, u0:u1, 3][d > r + 0.3] = 0
 
 
 def _lona_rasgada(det, reg, rng):
@@ -863,6 +900,18 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
         # a segunda cor (o teto do ônibus, o baú do caminhão, a faixa): igual à pintura, mas na textura
         # <tipo>_pintura2.png, que o jogo tinge com a cor 2 do veículo
         pintar_face(PINTURA2[0], det, ferr, reg, "pintura", vidro, rng, face)
+        return
+    if material == "casco":
+        # os aviões (M4A2a): a chapa do casco, o cinza liso que o jogo tinge com a cor; o tom (o desbote) e a ferrugem vêm
+        # depois, pelo ponto no espaço (lab/veiculos/_aviao.py, pos_pintura): as placas estreitas do casco, pintadas uma a
+        # uma, davam listras de ferrugem e uma junta a cada placa
+        base[v0:v1, u0:u1, :3] = 214
+        base[v0:v1, u0:u1, 3] = 255
+        return
+    if material == "vidro_trincado":
+        # os aviões (M4A2a): o vidro trincado de um grupo próprio ("vidro_trincado"), pintado no PNG único dos detalhes (o
+        # tipo do avião tem m.detalhe_unico: o jogo mostra o grupo do vidro da ficha, não um PNG por vidro)
+        pintar_face(base, det, ferr, reg, "vidro", "trincado" if vidro == "inteiro" else vidro, rng, face)
         return
     if material == "madeira":
         # a madeira da carroceria: as tábuas no cinza da pintura 2 (tingem com a cor 2)
@@ -1063,15 +1112,25 @@ def texturas(m):
 # ------------------------------------------------------------------------------------- o .bbmodel
 
 
+def face_nula(c, f):
+    """A face não se desenha? (os aviões, M4A2a: a "nada" e a de área zero ficam com "texture": null no .bbmodel, e o jogo não
+    as monta: ModeloDoCarro passa o Set<Direction> das outras para o addBox)."""
+    w, h, d = tamanho(c)
+    area = {"c": w * d, "b": w * d, "n": w * h, "s": w * h, "l": d * h, "o": d * h}[f]
+    return c["faces"].get(f) == "nada" or area < 1e-9
+
+
 def bbmodel(m, previa_png):
     elementos = []
     ids = {}
+    # só os tipos AVIAO (M4A2a) escrevem "texture": null: os 31 de antes saem byte a byte iguais
+    aviao = getattr(m, "aviao", False)
     for c in m.cubos:
         ident = str(uuid.uuid5(uuid.NAMESPACE_URL, m.nome + "/" + c["nome"]))
         ids[c["nome"]] = ident
         nomes_face = {"n": "north", "s": "south", "l": "east", "o": "west", "c": "up", "b": "down"}
         reg = regioes(c)
-        faces = {nome: {"uv": list(reg[f]), "texture": 0} for f, nome in nomes_face.items()}
+        faces = {nome: {"uv": list(reg[f]), "texture": None if aviao and face_nula(c, f) else 0} for f, nome in nomes_face.items()}
         el = {
             "name": c["nome"], "box_uv": True, "rescale": False, "locked": False, "render_order": "default",
             "allow_mirror_modeling": True, "from": c["de"], "to": c["ate"], "autouv": 0, "color": 0,
@@ -1121,8 +1180,17 @@ def gerar(nome):
     m = TIPOS[nome]()
     m.amassa = METAS.get(nome, {}).get("amassa", True) and getattr(m, "amassa", True)
     amassados.amassar(m, np.random.default_rng(zlib.crc32(("amassar/" + nome).encode("utf-8"))))
+    # o passo antes de empacotar (os aviões, M4A2a: a meia escala das peças planas); os outros tipos não têm
+    antes = getattr(m, "antes_de_empacotar", None)
+    if antes is not None:
+        antes(m)
     amassados.empacotar(m)
     m.texturas = amassados.pintar(m, sys.modules[__name__])
+    # o passo depois da pintura (os aviões, M4A2a: os furos das janelas, as variantes da pintura 2, a mesma arte nas duas
+    # faces da asa); os outros tipos não têm
+    pos = getattr(m, "pos_pintura", None)
+    if pos is not None:
+        pos(m)
     return m
 
 
@@ -1138,15 +1206,28 @@ def main():
         base, det, ferr = m.texturas
         salvar(base, os.path.join(TEXTURAS, f"{nome}_pintura.png"))
         caminho2 = os.path.join(TEXTURAS, f"{nome}_pintura2.png")
-        if m.pintura2 is not None:
+        if getattr(m, "aviao", False):
+            # os aviões (M4A2a): a pintura 2 em VARIANTES, <tipo>_pintura2_<k>.png (k de 1 em diante; a variante 0 é sem a
+            # passada), e o k vai nos bits 24 a 27 dos acessórios (TipoDeCarro.variantePintura2)
+            variantes = getattr(m, "pintura2_variantes", [])
+            for k, arr in enumerate(variantes, 1):
+                salvar(arr, os.path.join(TEXTURAS, f"{nome}_pintura2_{k}.png"))
+            for k in range(len(variantes) + 1, 16):
+                velho = os.path.join(TEXTURAS, f"{nome}_pintura2_{k}.png")
+                if os.path.exists(velho):
+                    os.remove(velho)
+            if os.path.exists(caminho2):
+                os.remove(caminho2)
+        elif m.pintura2 is not None:
             salvar(m.pintura2, caminho2)
         elif os.path.exists(caminho2):
             os.remove(caminho2)
         if getattr(m, "detalhe_unico", False):
             # o tipo sem vidro (os vagões, o contêiner, a empilhadeira: M4A1b): os três detalhes são iguais, e o jogo usa o
             # "inteiro" nos três (ModelosDosCarros: sem o _trincado, os três apontam para o mesmo PNG); 2 texturas a menos
-            # (as marcas dos amassados sorteiam o metal de cada camada à parte: o "inteiro" serve aos três)
-            if any(f.split("+")[0] == "vidro" for c in m.cubos for f in c["faces"].values()):
+            # (as marcas dos amassados sorteiam o metal de cada camada à parte: o "inteiro" serve aos três). O avião (M4A2a)
+            # tem vidro, mas nos grupos "vidro_inteiro" e "vidro_trincado", que o jogo mostra pela ficha: um PNG só também
+            if not getattr(m, "aviao", False) and any(f.split("+")[0] == "vidro" for c in m.cubos for f in c["faces"].values()):
                 raise ValueError(f"{nome}: detalhe_unico, mas o modelo tem vidro")
             salvar(det["inteiro"], os.path.join(TEXTURAS, f"{nome}_detalhes_inteiro.png"))
             for vid in VIDROS[1:]:

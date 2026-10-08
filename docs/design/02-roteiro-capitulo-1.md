@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 07/10/2026
+atualizado: 08/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -551,6 +551,10 @@ cada um com fotos:
   - as paleteiras (veículo) e os pallets nos terminais de carga e, menos, nos mercados ([[../arquitetura/10-a-ferrovia]],
     [[../arquitetura/09-os-carros]]).
 - **M4A2 — Os aviões** (pedido do dono): nos aeroportos; e a revisão da taxa de 20%.
+  **Situação (08/10/2026): a parte M4A2a (a base técnica e a fatia vertical, a família jato_medio nos 3 comprimentos) feita na
+  conta, sem fotos no jogo** (a vitrine `/dd aviao vitrine` e o roteiro `mods/dev/roteiros/m4a2a-fatia.txt` prontos;
+  [[../arquitetura/13-os-avioes]]); nenhum avião nos aeroportos ainda. As outras partes seguem o plano
+  (`docs/design/estudos/m4a2/plano.md`, 8.3); a pergunta P1 (a textura) tem o número medido.
 - **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
   próprios ([[loot-overhaul-futuro]]); uns vazios, já saqueados.

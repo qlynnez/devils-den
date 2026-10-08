@@ -67,6 +67,40 @@ public final class Pegada {
 	}
 
 	/**
+	 * As células com os RAIOS da coluna de cada uma (M4A2a: o dono da célula disputada entre duas seções do avião é o de mais raios,
+	 * Montagem.donos): {x, y, z, altura, raios}, na mesma ordem e com as mesmas células de 'celulas'.
+	 */
+	public static List<int[]> celulasComRaios(Carro c) {
+		List<int[]> saida = new ArrayList<>();
+		int[] ultima = {Integer.MIN_VALUE, Integer.MIN_VALUE, 0};
+		for (Celula cel : celulas(c)) {
+			if (cel.x() != ultima[0] || cel.z() != ultima[1]) {
+				ultima[0] = cel.x();
+				ultima[1] = cel.z();
+				ultima[2] = raios(c, cel.x(), cel.z());
+			}
+			saida.add(new int[] {cel.x(), cel.y(), cel.z(), cel.altura(), ultima[2]});
+		}
+		return saida;
+	}
+
+	/** Quantas das 16 retas de pé da coluna (bx, bz) cortam o volume do veículo (a mesma conta de 'celulas'). */
+	public static int raios(Carro c, int bx, int bz) {
+		Postura.Matriz m = Postura.matriz(c);
+		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
+		double[] d = m.direcaoNoModelo(0, 1, 0);
+		int acertos = 0;
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < 4; j++) {
+				if (cortar(m.noModelo(bx + (i + 0.5) / 4 - c.x(), 0, bz + (j + 0.5) / 4 - c.z()), d, caixas) != null) {
+					acertos++;
+				}
+			}
+		}
+		return acertos;
+	}
+
+	/**
 	 * A coluna do meio (mestreX, mestreZ) tem uma célula? O bloco que desenha o veículo (o do meio, com a ficha) só entra numa
 	 * célula dela (Estacionar); sem nenhuma, o veículo vira só pedaços invisíveis: a colisão sem o desenho (⛑ 07/10/2026, a
 	 * revisão do ajuste do M4A1: a paleteira e o caminhão da escada tombados, com a coluna do meio no vão da seção, e a paleteira

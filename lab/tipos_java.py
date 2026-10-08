@@ -192,9 +192,150 @@ def amassados_formas(zona):
     return len(amassados.FORMAS[zona])
 
 
+# ============================================================================================ os aviões (M4A2a)
+
+
+def _av():
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos")
+    if pasta not in sys.path:
+        sys.path.insert(0, pasta)
+    import _aviao
+    return _aviao
+
+
+def cantos_girados(c):
+    """Os oito cantos do cubo, girados em volta do pivô como o Blockbench guarda (Rz·Ry·Rx, em graus)."""
+    R = _av().matriz(c.get("rot"))
+    pv = c.get("pivo") or [0, 0, 0]
+    saida = []
+    for i in range(8):
+        p = [c["ate"][k] if (i >> k) & 1 else c["de"][k] for k in range(3)]
+        q = [p[k] - pv[k] for k in range(3)]
+        saida.append([pv[k] + sum(R[k][j] * q[j] for j in range(3)) for k in range(3)])
+    return saida
+
+
+def ficha_aviao(nome, m, meta):
+    """A ficha de um tipo de avião: o comprimento e a largura da geometria normal (girada), as formas de cada zona, os
+    acessórios, o RAIO (px: o canto mais longe da origem, de todo cubo e de toda caixa; a regra dos 10 m: o ALCANCE fica 11) e
+    as CAIXAS da colisão (as do modelo, m.caixas: inteiras para fora; o acessório pelo nome vira o bit)."""
+    base = [c for c in m.cubos if normal(c) and extra_de(m, c) is None and not c["grupo"].startswith(("vidro_", "perto_", "rodas", "aros"))
+            and c["de"] != c["ate"]]
+    pts = [p for c in base for p in cantos_girados(c)]
+    e = getattr(m, "escala", 1)
+    largura = math.ceil(e * (max(p[0] for p in pts) - min(p[0] for p in pts)) - 1e-6)
+    comprimento = math.ceil(e * (max(p[2] for p in pts) - min(p[2] for p in pts)) - 1e-6)
+    nomes = sorted(gr[6:] for gr in m.grupos if gr.startswith("extra_") and "__" not in gr)
+    chances = [meta.get("extras", {}).get(n, 0.0) for n in nomes]
+    formas = []
+    for zona in amassados.ZONAS:
+        mascara = 0
+        for gr in m.grupos:
+            if f"__{zona}_" in gr:
+                mascara |= 1 << int(gr.rsplit("_", 1)[1])
+        formas.append(mascara or 1)
+    caixas = []
+    # a fuselagem: as caixas não passam das pontas da seção (a ponta de meio px, como a da cauda em -102,5, arredonda para dentro:
+    # a caixa que passasse entraria na da vizinha, e a célula da junta teria dois donos; a crítica, 4)
+    fuselagem = meta.get("papel") in ("NARIZ", "TONEL", "TONEL_ASA", "CAUDA")
+    z_de = math.ceil(min(p[2] for p in pts) - 1e-6)
+    z_ate = math.floor(max(p[2] for p in pts) + 1e-6)
+    for k in m.caixas:
+        lo = [math.floor(v + 1e-6) for v in k[:3]]
+        hi = [math.ceil(v - 1e-6) for v in k[3:6]]
+        # a grossura mínima de 9 px (0,5625 m) em cada eixo (a crítica, 5: mais fina, a Pegada perde a célula em parte das
+        # colunas): a caixa fina cresce para os dois lados
+        for i in range(3):
+            if hi[i] - lo[i] < 9:
+                c = (lo[i] + hi[i]) / 2
+                lo[i], hi[i] = math.floor(c - 4.5), math.ceil(c + 4.5)
+        if fuselagem and len(k) <= 6:
+            lo[2], hi[2] = max(lo[2], z_de), min(hi[2], z_ate)
+        linha = lo + hi
+        if len(k) > 6:
+            linha.append(nomes.index(k[6]))
+        caixas.append(linha)
+    raio = 0.0
+    escala = getattr(m, "escala", 1)
+    for c in m.cubos:
+        for p in cantos_girados(c):
+            # a peça em meia escala (as asas, a deriva): o jogo desenha x2
+            raio = max(raio, escala * math.sqrt(sum(v * v for v in p)))
+    for k in caixas:
+        for i in range(8):
+            p = [k[3 + j] if (i >> j) & 1 else k[j] for j in range(3)]
+            raio = max(raio, math.sqrt(sum(v * v for v in p)))
+    return dict(nome=nome, meta=meta, m=m, largura=largura, comprimento=comprimento, nomes=nomes, chances=chances, formas=formas,
+                caixas=caixas, raio=math.ceil(raio - 1e-6))
+
+
+def java_aviao(f):
+    meta = f["meta"]
+    linhas = [f"{meta['tipo']}(new Ficha(Categoria.AVIAO, {f['comprimento']}, {f['largura']}).abertura(0.0F).eixos(0, 0).massa({meta['massa']}F)"
+              f".portas({meta.get('portas', 0)}).semRodas(0).afunda(0)"]
+    linhas.append(".formas(" + ", ".join(f"0b{x:b}" for x in f["formas"]) + ")")
+    if f["nomes"]:
+        nomes = ", ".join(f'"{n}"' for n in f["nomes"])
+        chances = ", ".join(f"{c:g}" for c in f["chances"])
+        linhas.append(f".extras(new String[] {{{nomes}}}, new double[] {{{chances}}})")
+    caixas = ", ".join("{" + ", ".join(str(v) for v in k) + "}" for k in f["caixas"])
+    escala = getattr(f["m"], "escala", 1)
+    linhas.append(f".raio({f['raio']}){'.escala(%d)' % escala if escala != 1 else ''}.caixas(new int[][] {{{caixas}}})),")
+    return "\t" + "\n\t\t\t".join(linhas)
+
+
+def _n(v):
+    return f"{v:.4f}".rstrip("0").rstrip(".") if abs(v - round(v)) > 1e-9 else str(int(round(v)))
+
+
+def familia_java(familia):
+    """O FamiliaJatoMedio.java (gerado): as seções de cada comprimento (o papel, o tipo, o meio no espaço do avião, a rolagem a
+    mais, o lado, se vira), os apoios, a porta 1E, o meio do avião, os tonéis e as plantas dos painéis (para os testes)."""
+    av = _av()
+    if familia != av.FAMILIA:
+        raise SystemExit(f"família desconhecida: {familia}")
+    L = ["package com.devilsden.carros;", "", "import com.devilsden.carros.FamiliaDeAviao.Papel;", "", "/**",
+         " * A FAMÍLIA jato_medio (M4A2a, 08/10/2026; o A320 de referência, sem marca nem nome). GERADO por {@code python",
+         " * lab/tipos_java.py --familia jato_medio}, de lab/veiculos/_aviao.py (secoes, apoios, porta, centro): não editar à mão; mudou o",
+         " * _aviao.py, gere de novo (o AvioesBaseTest confere as seções contra os modelos). Em px (16 por bloco), no espaço do avião: x",
+         " * para a direita, y para cima com o chão em 0 (o D0, com os pneus), a frente em -z, o z = 0 no meio do tonel da asa.",
+         " */", "final class FamiliaJatoMedio {", "\tprivate FamiliaJatoMedio() {", "\t}", "",
+         "\tstatic FamiliaDeAviao criar() {", f"\t\tFamiliaDeAviao.Construtor f = new FamiliaDeAviao.Construtor(\"{familia}\");",
+         "\t\tf.toneis(TipoDeCarro.AVIAO_JM_TONEL_A, TipoDeCarro.AVIAO_JM_TONEL_B);"]
+    for n in sorted(av.TONEIS):
+        L.append(f"\t\t// {n} tonel(is): {(av.L_NARIZ + n * av.L_TONEL + av.L_TONEL_ASA + av.L_CAUDA) / 16:.2f} m")
+        for papel, tipo, x, y, z, rol, lado, viravel in av.secoes(n):
+            t = "null" if tipo == "TONEL" else f"TipoDeCarro.{tipo}"
+            L.append(f"\t\tf.secao({n}, Papel.{papel}, {t}, {_n(x)}, {_n(y)}, {_n(z)}, {_n(rol)}F, {lado}, {str(viravel).lower()});")
+        for nome, x, y, z in av.apoios(n):
+            L.append(f"\t\tf.apoio({n}, \"{nome}\", {_n(x)}, {_n(y)}, {_n(z)});")
+        px, py, pz = av.porta(n)
+        L.append(f"\t\tf.porta({n}, {_n(px)}, {_n(py)}, {_n(pz)});")
+        cx, cy, cz = av.centro(n)
+        L.append(f"\t\tf.centro({n}, {_n(cx)}, {_n(cy)}, {_n(cz)});")
+    for tipo, qual in (("AVIAO_JM_ASA_INT", "int"), ("AVIAO_JM_ASA_EXT", "ext")):
+        p, _, _ = av.painel_local(qual)
+        pts = [(p.xr, p.ler), (p.xp, p.lep), (p.xp, p.tep), (p.xr, p.ter)]
+        L.append(f"\t\tf.planta(TipoDeCarro.{tipo}, new double[][] {{" + ", ".join(f"{{{_n(a)}, {_n(b)}}}" for a, b in pts) + "});")
+    L += ["\t\treturn f.pronta();", "\t}", "}"]
+    destino = os.path.join(g.RAIZ, "mods", "carros", "src", "main", "java", "com", "devilsden", "carros", "FamiliaJatoMedio.java")
+    with open(destino, "w", encoding="utf-8", newline="\n") as arq:
+        arq.write("\n".join(L) + "\n")
+    print("escrito:", destino)
+
+
 if __name__ == "__main__":
-    pedidos = sys.argv[1:] or list(g.TIPOS)
+    if "--familia" in sys.argv:
+        familia_java(sys.argv[sys.argv.index("--familia") + 1])
+        sys.exit(0)
+    pedidos = [a for a in sys.argv[1:] if not a.startswith("--")] or list(g.TIPOS)
     for nome in pedidos:
+        if g.METAS.get(nome, {}).get("categoria") == "AVIAO":
+            m = g.gerar(nome)
+            f = ficha_aviao(nome, m, dict(g.METAS[nome]))
+            print(java_aviao(f))
+            print(f"\t// {nome}: {len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura}, raio {f['raio']} px")
+            continue
         f = ficha(nome)
         print(java(f))
         print(f"\t// {nome}: {len(f['m'].cubos)} cubos, textura {f['m'].lado}x{f['m'].altura_textura}, no teto {f['no_teto']}")

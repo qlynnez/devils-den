@@ -123,13 +123,19 @@ public final class Postura {
 		}
 	}
 
-	/** Aplica a pose (a guinada, a arfagem, o assento e a rolagem) no destino. */
+	/**
+	 * Aplica a pose (a guinada, a arfagem, o assento e a rolagem) no destino. A seção de avião (M4A2a; TipoDeCarro.aviao) não
+	 * assenta: a pose é rígida, em volta da origem dela (o meio da seção), e a montagem (Montagem) põe cada uma no lugar dela do
+	 * avião; o assento pela seção encostaria o avião pela ponta da asa (o plano, 2.2).
+	 */
 	public static void aplicar(TipoDeCarro t, float rumo, float inclinacao, float rolagem, int rodas, int amassado, int extras, Destino d) {
 		d.girarY(180 - rumo);
 		// a frente do modelo fica em -Z: +inclinação levanta a frente (⛑ 06/10/2026, o sinal estava trocado)
 		d.girarX(inclinacao);
-		double[] a = assento(t, rolagem, rodas, amassado, extras);
-		d.mover(a[0], a[1], 0);
+		if (!t.aviao()) {
+			double[] a = assento(t, rolagem, rodas, amassado, extras);
+			d.mover(a[0], a[1], 0);
+		}
 		d.girarZ(-rolagem);
 	}
 

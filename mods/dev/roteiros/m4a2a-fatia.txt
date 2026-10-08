@@ -1,0 +1,132 @@
+# M4A2a, a fatia vertical dos aviões (proposta do agente, 08/10/2026): a família jato_medio na vitrine (/dd aviao vitrine), num
+# mundo NOVO (teste_m4p). As cenas: 0 o curto, 1 o médio com a escada na porta, 2 o médio com o casco em degraus (a comparação),
+# 3 o longo, 4 o nariz no chão, 5 o partido em 2, 6 o destroçado, 7 o queimado. As fotos a 10, 40 e 120 m, de dia e no fim da
+# tarde; as placas giradas e os degraus lado a lado (o "par"); e a 150 e a 250 m, para ver se a junta das seções pisca de longe
+# (a crítica, 13). A vitrine faz o pátio onde o jogador está (o "dd ir" a 2 blocos do chão). A mensagem da vitrine e o log dizem
+# quantas seções, quantas células e quantas seções ficaram sem o bloco do meio (tem de ser 0).
+mundo teste_m4p 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 20
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine jato_medio
+sincronizar 30000
+esperar 400
+# de dia: o médio de 3/4 da frente a 40 m, de perto (a porta com a escada, o casco) e de longe
+comando dd aviao ir 1 diagonal 40 12
+sincronizar 4000
+esperar 400
+foto m4a2a_medio_40
+comando dd aviao ir 1 porta 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_porta_10
+comando dd aviao ir 1 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_casco_placas_10
+comando dd aviao ir 2 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_casco_degraus_10
+comando dd aviao ir 1 diagonal 120 30
+sincronizar 4000
+esperar 400
+foto m4a2a_medio_120
+# as placas giradas (cena 1) e os degraus (cena 2) lado a lado
+comando dd aviao ir 1 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2a_par_60
+comando dd aviao ir 1 par 120 25
+sincronizar 4000
+esperar 400
+foto m4a2a_par_120
+# o espelho das asas, de frente; a cauda de trás; de cima
+comando dd aviao ir 1 frente 40 6
+sincronizar 4000
+esperar 300
+foto m4a2a_frente_40
+comando dd aviao ir 1 diagonal_tras 40 10
+sincronizar 4000
+esperar 300
+foto m4a2a_tras_40
+comando dd aviao ir 1 cima 0 70
+sincronizar 4000
+esperar 400
+foto m4a2a_cima
+# os comprimentos e os estados
+comando dd aviao ir 0 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_curto_40
+comando dd aviao ir 3 diagonal 45 12
+sincronizar 4000
+esperar 300
+foto m4a2a_longo_40
+comando dd aviao ir 4 lado 35 6
+sincronizar 4000
+esperar 300
+foto m4a2a_nariz_no_chao
+comando dd aviao ir 5 diagonal 45 14
+sincronizar 4000
+esperar 300
+foto m4a2a_partido
+comando dd aviao ir 6 diagonal 45 18
+sincronizar 4000
+esperar 300
+foto m4a2a_destrocado
+comando dd aviao ir 6 cima 0 60
+sincronizar 4000
+esperar 300
+foto m4a2a_destrocado_cima
+comando dd aviao ir 7 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_queimado
+comando dd aviao ir 7 porta 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_queimado_10
+# a junta de longe (a crítica, 13): a 150 e a 250 m, de lado
+comando dd aviao ir 1 lado 150 20
+sincronizar 4000
+esperar 400
+foto m4a2a_junta_150
+comando dd aviao ir 1 lado 250 30
+sincronizar 4000
+esperar 400
+foto m4a2a_junta_250
+# o fim da tarde
+comando time set 11500
+esperar 100
+comando dd aviao ir 1 diagonal 40 12
+sincronizar 4000
+esperar 400
+foto m4a2a_tarde_medio_40
+comando dd aviao ir 1 porta 10 4
+sincronizar 4000
+esperar 300
+foto m4a2a_tarde_porta_10
+comando dd aviao ir 1 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2a_tarde_par_60
+comando dd aviao ir 1 diagonal 120 30
+sincronizar 4000
+esperar 400
+foto m4a2a_tarde_medio_120
+comando dd aviao ir 7 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2a_tarde_queimado
+comando dd aviao ir 6 diagonal 45 18
+sincronizar 4000
+esperar 300
+foto m4a2a_tarde_destrocado
+sair
