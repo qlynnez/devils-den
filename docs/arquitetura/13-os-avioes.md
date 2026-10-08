@@ -487,4 +487,98 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
   planta do aeroporto, acima).
 - **A textura:** cada seção nova custa linhas; meça os PNG antes de dar por pronta (o plano, 7.1).
 
+## A família nacional (M4A2c, 08/10/2026: o jato regional)
+
+O voo NACIONAL do pedido do dono ([[../design/01-capitulo-1-ambientacao]], "Os ajustes vistos pelo dono, e o pedido do M4A2") tem
+duas famílias: o jato_medio (a parte a, acima) e o **jato_regional**, desta parte: a classe E175/E190 (sem marca, nome, letra ou
+matrícula), asa baixa, os 2 jatos debaixo da asa e à frente dela, a cauda convencional, 2 comprimentos e a **escada embutida** na
+porta 1E. Tudo aqui é proposta do agente; a palavra final é a foto no jogo.
+
+### Como funciona
+- **As medidas** vêm do manual de planejamento de aeroporto do E190 (APM 1901, rev. 21, seção 02: o plano manda conferir no manual
+  do fabricante antes de modelar; o do E175 não abriu) e da referência do plano (o E175, 31,7 x 26,0 x 9,7 m). A fuselagem é um
+  círculo de 51 px (3,19 m; a de verdade é a "bolha dupla" de 3,01 x 3,35), o eixo a 50 px do chão, o piso 9 px abaixo do eixo.
+- **As seções** (`lab/veiculos/_jato_regional.py`, as mesmas regras do jato_medio): o nariz (9,6 m: o radome, a cabine, as portas 1E e
+  1D, as primeiras janelas, o trem do nariz, o escorregador e a escada embutida), os **tonéis curtos** (2,25 m, 3 janelas; as variantes
+  a e b, e o giro de 180 graus da montagem), o tonel da asa (5,25 m: a carenagem da barriga em duas metades, as saídas sobre a asa, o
+  trem principal de rodas duplas), a cauda (12,4 m: as portas de trás e a do porão só na linha), a deriva, os 2 profundores, as 2
+  **asas de uma peça só** (da raiz à ponta; o papel `ASA_EXT`, a ponta arrancada ou torta na ponta e a ruptura na raiz) e os 2
+  motores. O **curto** (2 tonéis, 1 na frente e 1 atrás da asa: a classe E175) tem 12 seções; o **longo** (4 tonéis: a E190), 14. Os
+  9 tipos, `aviao_jr_nariz`, `aviao_jr_tonel_a`, `aviao_jr_tonel_b`, `aviao_jr_tonel_asa`, `aviao_jr_cauda`, `aviao_jr_deriva`,
+  `aviao_jr_profundor`, `aviao_jr_asa` e `aviao_jr_motor`, ficam no bloco de âncora da parte c do TipoDeCarro; a família é a
+  `FamiliaJatoRegional` (gerada) e entra no bloco c do `FamiliasDeAviao`.
+- **As janelas a cada 12 px no espaço do avião** (o z múltiplo de 12): o tonel da asa tem 84 px para o tonel de trás ficar a 120 do
+  da frente, e as juntas do nariz e da cauda caem no z = 6, módulo 12; assim as janelas correm sem salto de uma seção para a outra.
+- **O que vem do `_aviao.py`:** a regra técnica toda (as placas, o anel, a cinta, o vidro nos grupos, a meia escala das peças planas)
+  e o DESGASTE do dono ("Mais fina e menos": as mesmas funções e as chances do `GRAUS`); esta família só põe a geometria dela (a
+  `RegraDoDesgaste` com o raio 25,5, as fontes dos escorridos de -4 a 14 px do eixo e o limiar do destroço em 0,51). As funções do
+  `_aviao.py` que leem as medidas do jato_medio direto têm a versão daqui; as formas dos amassados (`forma_propria`: as cavernas no
+  raio R - T, a carenagem aberta no R_NACELE) rodam com o raio desta família (o `_geometria` troca e devolve as quatro constantes).
+  Nenhum arquivo do jato_medio mudou: os 31 tipos de antes e os 10 do jato_medio continuam byte a byte (o git não vê diferença nos
+  modelos, nas texturas e na partícula).
+- **A ESCADA EMBUTIDA** (o acessório `escada_embutida` do nariz): as longarinas da soleira ao chão a 48 graus, 9 degraus de borracha e
+  os corrimãos só na metade de fora (a porta aberta gira 1,1 rad na dobradiça da frente e fica na metade de dentro). Sem caixa, como o
+  escorregador: só no avião de rodas. Quem liga é `FamiliasNacionais.comEscada`: no nariz com a porta 1E aberta (inteira) e o trem
+  do nariz de pé, em 50% das vezes (o plano, 3.1: "50% das abertas"); o sorteio gasta um número sempre. O pé dela no chão, para quem
+  põe veículos na porta não entrar nela: `FamiliasNacionais.peDaEscada` (o x de -61,3 a -24,4 px, o vão da porta em z).
+- **As pinturas:** os 8 esquemas nacionais (NA1 a NA8) são os do `PinturasDeAviao` (a parte a); o jato regional tem as variantes que
+  eles pedem (o casco 1 e 2, a deriva de 1 a 4, a nacele 1: o NacionalTest confere). A asa e o profundor ficam na cor da asa.
+- **A vitrine** (`VitrineNacional`, no devilsden_dev; [[05-ferramentas-de-teste]]): `/dd aviao vitrine nacional` põe 8 cenas, cada
+  uma com um esquema nacional (a cena k, o NA(k+1)): 0 o curto inteiro sem a ponta curva (a ferrugem pouca), 1 o longo com a porta
+  aberta e a escada embutida (a média), 2 o longo com a porta aberta sem a escada e o escorregador (a muita), 3 o curto amassado (o
+  radome rachado, a mossa e o raspado, o flap pendurado do lado direito, a carenagem aberta), 4 o curto de nariz no chão, 5 o longo
+  partido em 2, 6 o curto destroçado e 7 o longo queimado. A câmera: `/dd aviao vitrine nacional ir N VISTA DIST ALT` (o literal
+  "nacional" vence o argumento FAMILIA da vitrine dos aviões). O roteiro das fotos: `mods/dev/roteiros/m4a2c-nacional.txt`.
+- **O AvioesBaseTest com mais de uma família** (⛑ 08/10/2026, M4A2c): o papel de cada tipo saía só do jato_medio, e a casca da cinta e
+  das faixas da fuligem era o raio dele (31,5 px). Agora o papel vem de toda família registrada e a casca é a do primeiro tonel da
+  família do tipo (as faixas da fuligem na proporção dela; no jato_medio nada muda). As partes b e d vão precisar do mesmo.
+
+A prévia (o avião montado do lab, não a foto do jogo; o curto no NA1, o longo no NA6 com a escada embutida, e a porta 1E de perto):
+`docs/design/fotos/m4a2c/previa-m4a2c-nacional.png`. Nada foi visto no jogo ainda (o roteiro acima).
+
+Para gerar: `python lab/gera_carros.py aviao_jr_nariz ...` (os 9), `python lab/tipos_java.py aviao_jr_nariz ...` (as fichas, coladas
+no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoRegional), `--montado` (a prévia do avião montado, com
+`--toneis 2|4`, `--escada 1`, `--ponta`, `--ferrugem 1..5`, `--cauda`, `--faixa`), `--textura` (a soma dos PNG) e `--medidas`.
+
+### Medido (08/10/2026)
+- **As medidas** (`asMedidasBatemComAReferencia`, o desenho dos .bbmodel no D0): o curto 31,73 x 26,36 x 9,80 m (o E175, 31,68 x 26,00
+  x 9,73: +0,2%, +1,4%, +0,7%), sem a ponta curva 25,51 m de envergadura (-1,9%); o longo 36,23 m (o E190, 36,24: 0,0%). O teto, 3%.
+- **A textura** (`aTexturaDaFamiliaCabeNoTetoDaParte`): **8,84 MB** (o teto da parte, 9 MB; o plano, 7.1): o nariz 1,92, a cauda
+  1,68, o tonel da asa 1,44, a deriva 0,92 (as 4 variantes), cada tonel 0,72, a asa 0,70, o motor 0,41, o profundor 0,35. Para caber:
+  o núcleo do motor com 32 px (a textura dele ia a 48 linhas), a carenagem da barriga em duas metades (a caixa de UV inteira pedia 86
+  linhas) e o profundor com a corda de 3,1 m (com 3,4, 48 linhas). Com o jato_medio (11,87) e os 31 de antes (118,4): ~139,1 MB.
+- **A escada embutida:** o pé no chão e o topo na soleira (2,5625 m), do lado de fora do casco, no vão da porta, nos 2 comprimentos; a
+  regra, em 50,1% de 20 mil portas abertas, e nunca com a porta fechada, faltando, sem o trem do nariz ou fora do nariz.
+- **As juntas:** 120 juntas da fuselagem (2 comprimentos, 4 sementes, 3 poses) com cada canto da casca a menos de 0,01 px do par.
+- **As caixas e o dono:** nenhuma caixa de duas seções se cruzando e cada célula de uma seção só, com o bloco do meio, em 12 rumos de
+  rodas, de nariz no chão, de barriga, com a perna esquerda quebrada e nas 3 poses tortas.
+- **A pose pelos 3 apoios** (com as guardas): nenhum ponto do desenho a mais de 0,06 bloco dentro do chão, no plano e no torto; de nariz
+  no chão o nariz desce 4,5 graus (o curto) e 3,7 (o longo); de barriga, sobe 5,0 e 4,7; com a perna esquerda quebrada, rola 3,8.
+- **O desgaste** (os testes do AvioesBaseTest, os tetos do dono): a pele laranja do parado de 0,27 a 1,11% na pouca, de 0,92 a 2,21% na
+  média e de 2,03 a 3,72% na muita, a maior mancha laranja até 19 texels (o teto, 24); a camada 4 cobre de 61 a 76% da fuselagem, a maior
+  mancha de 263 a 2.587 texels; a fuligem sobe (acima das janelas de 46 a 83%, abaixo de 0 a 1%).
+
+### O que o dono decide
+- **P1, o orçamento de textura:** a família nacional mediu 8,84 MB (o teto do plano, 9; a crítica estimou ~13).
+- **A soleira e a escada do pátio** (⛑ a trava de coerência, 08/10/2026): o estudo dos tipos (`docs/design/estudos/m4a2/estudo-tipos.md`,
+  linhas 18 e 77) dá a soleira do E-Jet em ~2,0 a 2,3 m, abaixo da escada do pátio (2,51 a 3,79 m), e o plano (6.4) deixa o jato
+  regional só com a escada parada; o manual do E190 (a tabela 2.2) dá 2,59 m. Vale o manual; a soleira daqui é 2,5625 m, dentro da faixa
+  da escada do pátio. Fica para o dono (e para a parte e2): o caminhão da escada na porta 1E do jato regional nas portas abertas sem a
+  escada embutida, ou só a escada parada, como o plano diz.
+- **A asa e a deriva do E190:** os dois comprimentos usam a asa (26 m) e a deriva (9,75 m) da classe E175, como o jato_medio usa uma asa
+  só nos 3 comprimentos; o E190 de verdade tem 28,7 m de envergadura e 10,6 m de altura. Uma asa longa seria um tipo a mais (~0,7 MB).
+- **O segundo motor do jato_medio** (o plano, 3.1 e 8.3: opcional na parte c): não feito; pede um jeito de a montagem trocar o tipo do
+  motor (hoje a FamiliaJatoMedio põe um só) e ~0,8 MB, e o jato_medio já está a 11,87 do teto de 12.
+- **Os esquemas nacionais:** nenhum tem letra ou emblema; se algum lembrar de cara uma companhia de verdade nas fotos (o dono olha as 8
+  cenas da vitrine), troca-se no `PinturasDeAviao` (da parte a).
+
+### Onde quebra, e como se percebe
+- **A escada no ar, dentro do chão ou dentro da porta:** a soleira, o eixo ou o ângulo da escada mudaram no `_jato_regional.py` sem
+  gerar de novo o nariz e a `FamiliaJatoRegional`; o `aEscadaEmbutidaVaiDaSoleiraAoChaoEmMetadeDasPortasAbertas` pega.
+- **A textura passou do teto:** uma peça nova passou de uma linha de 16 no empacotador (o `--textura` do `_jato_regional.py` diz
+  qual tipo cresceu); o `aTexturaDaFamiliaCabeNoTetoDaParte` pega.
+- **O AvioesBaseTest diz "sem papel em nenhuma família":** um tipo de avião no enum sem a família registrada no `FamiliasDeAviao`.
+- **A cinta "fora da casca" num tipo da família nova:** a família sem tonel (a casca vem do primeiro tonel dela) ou um tonel com outra
+  peça mais longe do eixo que as placas.
+
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

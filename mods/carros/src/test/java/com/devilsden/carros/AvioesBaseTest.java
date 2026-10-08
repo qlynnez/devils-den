@@ -90,19 +90,55 @@ class AvioesBaseTest {
 		return e == null || (extras & t.bit(e.substring(6))) != 0;
 	}
 
-	/** O papel de cada tipo de avião na família. */
+	/**
+	 * O papel de cada tipo de avião na família dele. ⛑ 08/10/2026 (M4A2c): em todas as famílias registradas (FamiliasDeAviao), não só
+	 * no jato_medio: os testes que varrem todo tipo de avião do enum (as formas, a arte das peças planas, a cinta, o destroço, a fuligem,
+	 * as variantes) pediam o papel e quebravam com a segunda família.
+	 */
 	private static Papel papel(TipoDeCarro t) {
-		if (JM.toneis().contains(t)) {
-			return Papel.TONEL;
-		}
-		for (int n : JM.comprimentos()) {
-			for (FamiliaDeAviao.Secao s : JM.secoes(n)) {
-				if (s.tipo() == t) {
-					return s.papel();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (f.toneis().contains(t)) {
+				return Papel.TONEL;
+			}
+			for (int n : f.comprimentos()) {
+				for (FamiliaDeAviao.Secao s : f.secoes(n)) {
+					if (s.tipo() == t) {
+						return s.papel();
+					}
 				}
 			}
 		}
-		throw new IllegalArgumentException(t + " sem papel na família");
+		throw new IllegalArgumentException(t + " sem papel em nenhuma família");
+	}
+
+	private static final Map<TipoDeCarro, Double> CASCAS = new EnumMap<>(TipoDeCarro.class);
+
+	/**
+	 * O raio de fora da casca da fuselagem da família do tipo (px; o CASCA no jato_medio): o meio da face de fora ("up") das placas do
+	 * primeiro tonel da família, o mais longe do eixo (a placa do anel tem o meio da face de fora no raio do anel). ⛑ 08/10/2026 (M4A2c):
+	 * a cinta e a fuligem pela altura liam o CASCA do jato_medio em toda família (o jato regional tem a casca de 25,5 px).
+	 */
+	private static double casca(TipoDeCarro t) {
+		return CASCAS.computeIfAbsent(t, k -> {
+			for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+				if (f.tipos().contains(k) && !f.toneis().isEmpty()) {
+					double r = 0;
+					try {
+						for (Cubo c : cubos(f.toneis().get(0))) {
+							if (!c.normal() || c.emPrefixo("vidro_") || c.nula("up")) {
+								continue;
+							}
+							double[][] q = c.face("up");
+							r = Math.max(r, Math.hypot((q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4));
+						}
+					} catch (IOException e) {
+						throw new IllegalStateException(e);
+					}
+					return Math.round(r * 100) / 100.0;
+				}
+			}
+			return CASCA;
+		});
 	}
 
 	private static Montagem.Acabamento acabamento() {
@@ -1679,6 +1715,8 @@ class AvioesBaseTest {
 
 	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos) {
 		List<String> p = new ArrayList<>();
+		// a casca da família do tipo (⛑ 08/10/2026, M4A2c: era o CASCA do jato_medio em toda família)
+		double casca = casca(t);
 		int quantas = 0;
 		for (Cubo c : cubos) {
 			if (c.extra() == null || !c.extra().startsWith("extra_cinta")) {
@@ -1693,12 +1731,12 @@ class AvioesBaseTest {
 			}
 			double[][] q = c.face("up");
 			double r = Math.hypot((q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4);
-			if (r < CASCA - ESPESSURA + 0.2 || r > CASCA - FUNDO_DA_CINTA + 1e-6) {
+			if (r < casca - ESPESSURA + 0.2 || r > casca - FUNDO_DA_CINTA + 1e-6) {
 				p.add(t + "/" + c.nome() + ": a face de fora da cinta a " + String.format(Locale.ROOT, "%.2f", r) + " px do eixo (de "
-						+ (CASCA - ESPESSURA + 0.2) + " a " + (CASCA - FUNDO_DA_CINTA) + ")");
+						+ (casca - ESPESSURA + 0.2) + " a " + (casca - FUNDO_DA_CINTA) + ")");
 			}
 			for (double[] k : q) {
-				if (Math.hypot(k[0], k[1]) > CASCA - 0.2) {
+				if (Math.hypot(k[0], k[1]) > casca - 0.2) {
 					p.add(t + "/" + c.nome() + ": um canto da cinta fora da casca");
 					break;
 				}
@@ -2183,6 +2221,10 @@ class AvioesBaseTest {
 	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura) throws IOException {
 		double[] com = new double[4];
 		double[] todos = new double[4];
+		// a casca da família do tipo, e as faixas de altura na proporção dela (⛑ 08/10/2026, M4A2c: as faixas eram as do jato_medio, de
+		// casca 31,5 px; no jato_medio, s = 1 e nada muda)
+		double casca = casca(t);
+		double s = casca / CASCA;
 		for (Cubo c : cubos(t)) {
 			if (!c.normal() || c.nula("up") || c.extra() != null || c.emPrefixo("vidro_")) {
 				continue;
@@ -2190,10 +2232,10 @@ class AvioesBaseTest {
 			double[][] q = c.face("up");
 			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
 			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
-			if (Math.hypot(x, y) < CASCA - ESPESSURA) {
+			if (Math.hypot(x, y) < casca - ESPESSURA) {
 				continue;
 			}
-			int faixa = y >= 14 && y <= 26 ? 0 : Math.abs(y) <= 6 ? 1 : y < -15 ? 2 : -1;
+			int faixa = y >= 14 * s && y <= 26 * s ? 0 : Math.abs(y) <= 6 * s ? 1 : y < -15 * s ? 2 : -1;
 			int[] r = regiao(c, "up");
 			for (int v = r[1]; v < r[1] + r[3]; v++) {
 				for (int u = r[0]; u < r[0] + r[2]; u++) {

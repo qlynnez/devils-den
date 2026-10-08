@@ -16,6 +16,7 @@ public final class FamiliasDeAviao {
 		TODAS.add(FamiliaJatoMedio.criar());
 		// --- M4A2b: o intermunicipal ---
 		// --- M4A2c: o nacional ---
+		TODAS.add(FamiliaJatoRegional.criar());
 		// --- M4A2d: o internacional ---
 	}
 
