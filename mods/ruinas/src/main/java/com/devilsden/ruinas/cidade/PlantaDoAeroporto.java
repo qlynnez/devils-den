@@ -3,8 +3,10 @@ package com.devilsden.ruinas.cidade;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.devilsden.ruinas.cidade.Predio.Estilo;
@@ -12,6 +14,8 @@ import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.JuntasDoPoste;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Classe;
 import com.devilsden.ruinas.povoado.Aeroportos.Medidas;
@@ -42,7 +46,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * - a CERCA de alambrado (com os trechos sem painel, os tocos e os rombos) e a MOBÍLIA: os mastros de luz do pátio, as
  *   luzes de borda da pista, as birutas, as luzes de aproximação (dentro e fora da cerca) e os tambores do pátio (os
  *   equipamentos de solo, o caminhão da escada, o trator e as carretas de bagagem, são veículos do mod Carros desde o ajuste
- *   do M4A1, 07/10/2026: ele lê as posições, patio e chaoLivre daqui);
+ *   do M4A1, 07/10/2026: ele lê as posições, patio e chaoLivre daqui); as PEÇAS dos postes dela (pecas: a coroa do mastro
+ *   com as luminárias penduradas nos braços, o toco com as lascas, o caído no chão; as juntas em toda parte, 07/10/2026);
  * - os LUGARES DE AVIÃO para o M4A2 (as posições, os hangares, a pista, a taxiway, fora da pista).
  *
  * As coordenadas da planta são as do sítio: u ao longo da pista, v positivo para a cidade. Tudo sai da semente do
@@ -75,12 +80,14 @@ public final class PlantaDoAeroporto implements Planta {
 
 	/**
 	 * Um objeto da mobília na coluna (x, z): a altura (do mastro), o estado (0 inteiro; o mastro 1 toco e 2 caído; a luz 1
-	 * quebrada; a biruta 1 rasgada, 2 sem o pano e 3 caída; o tambor 1 virado), o rumo (0 norte, 1 leste, 2 sul, 3
-	 * oeste: para onde a biruta aponta, para onde o mastro caiu), se fica fora da cerca (no chão
-	 * natural) e, no caído (o mastro e a biruta), quantas colunas ele ocupa deitado além do toco (contando a luminária na
-	 * ponta do mastro; 0 no resto): a planta decide (deitar), e não o chunk que constrói cada pedaço.
+	 * quebrada; a biruta 1 rasgada, 2 sem o pano e 3 caída; o tambor 1 virado; a de aproximação 1 quebrada), o rumo (0 norte,
+	 * 1 leste, 2 sul, 3 oeste: para onde a biruta aponta, para onde o mastro caiu; no mastro inteiro, o eixo da barra de cima
+	 * da coroa; no partido, para onde as lascas do toco olham), se fica fora da cerca (no chão natural), no caído (o mastro e
+	 * a biruta), quantas colunas ele ocupa deitado além do toco (contando a luminária na ponta do mastro; 0 no resto): a planta
+	 * decide (deitar), e não o chunk que constrói cada pedaço; e o jeito (desde as juntas em toda parte, 07/10/2026; 0 no
+	 * resto): no mastro inteiro, a coroa (o bit 0: as duas barras; os bits 1 a 4: a luminária k caiu, a abraçadeira vazia).
 	 */
-	public record Objeto(Coisa coisa, int x, int z, int altura, int estado, int rumo, boolean fora, int deitado) {
+	public record Objeto(Coisa coisa, int x, int z, int altura, int estado, int rumo, boolean fora, int deitado, int jeito) {
 		/** Quantas colunas o caído ocuparia deitado inteiro: o mastro, a altura (a última é a luminária); a biruta, o poste sem o toco. */
 		public int inteiro() {
 			if (this.coisa == Coisa.MASTRO && this.estado == 2) {
@@ -90,8 +97,20 @@ public final class PlantaDoAeroporto implements Planta {
 		}
 	}
 
-	/** Uma coluna da cerca: a altura do poste (0: nenhum), a do painel de alambrado (0: nenhum) e se o painel corre em X. */
-	public record Cerca(int poste, int painel, boolean emX) {
+	/**
+	 * Uma coluna da cerca: a altura do poste (0: nenhum), a do painel de alambrado (0: nenhum), se o painel corre em X e, no
+	 * trecho só com os tocos, o rumo das lascas do toco (de 0 a 3; -1 no poste inteiro: as juntas em toda parte, 07/10/2026,
+	 * o poste partido com as lascas, e não cortado reto).
+	 */
+	public record Cerca(int poste, int painel, boolean emX, int lascas) {
+		public Cerca(int poste, int painel, boolean emX) {
+			this(poste, painel, emX, -1);
+		}
+
+		/** O poste é o toco partido (o trecho só com os tocos)? */
+		public boolean toco() {
+			return this.lascas >= 0;
+		}
 	}
 
 	/** Uma cratera (no mundo): o centro, o raio, a fundura e o tipo (0 a fileira do bombardeio, 1 avulsa, 2 a grande). */
@@ -141,6 +160,12 @@ public final class PlantaDoAeroporto implements Planta {
 	static final double SO_TOCOS = 0.10;
 	/** Os estados dos mastros (como os postes da Estrada): 35% inteiro, 25% toco, 20% caído, 20% sumido. */
 	static final double[] ESTADOS_DO_MASTRO = {0.35, 0.6, 0.8};
+	/**
+	 * A coroa do mastro inteiro (as juntas em toda parte, 07/10/2026): as duas barras em cruz (4 luminárias), senão uma (2); e
+	 * cada luminária caída (a abraçadeira fica vazia). Antes eram 3 luminárias soltas em volta do alto (uma sempre faltando).
+	 */
+	static final double CHANCE_DUAS_BARRAS = 0.55;
+	static final double CHANCE_LUMINARIA_CAIDA = 0.25;
 	/** A grade da altura H: o chão cru medido a cada GRADE blocos dentro da cerca. */
 	static final int GRADE = 64;
 	/** O espaço entre os prédios das alas, ao longo de u. */
@@ -1039,7 +1064,8 @@ public final class PlantaDoAeroporto implements Planta {
 		boolean poste = canto || p % 4 == 0;
 		double trecho = this.dado(p / 8, Aeroportos.C_CERCA_TRECHO);
 		if (trecho < SO_TOCOS) {
-			return poste ? new Cerca(1, 0, emX) : null;
+			// o toco do poste da cerca, partido: as lascas para um lado sorteado (as juntas em toda parte, 07/10/2026)
+			return poste ? new Cerca(1, 0, emX, (int) (this.dado(p, Aeroportos.C_LASCAS) * 4)) : null;
 		}
 		if (trecho < SO_TOCOS + SEM_PAINEL) {
 			return poste ? new Cerca(this.alturaDaCerca + 1, 0, emX) : null;
@@ -1118,7 +1144,8 @@ public final class PlantaDoAeroporto implements Planta {
 						continue;
 					}
 					boolean fora = Math.abs(u) > m.meiaU();
-					this.objeto(Coisa.APROXIMACAO, u, v, 3, s < 0.6 ? 0 : 1, 0, fora);
+					// o rumo: o das lascas do quebrado (as juntas em toda parte, 07/10/2026)
+					this.objeto(Coisa.APROXIMACAO, u, v, 3, s < 0.6 ? 0 : 1, (int) (this.dado(k, Aeroportos.C_LASCAS) * 4), fora);
 				}
 			}
 		}
@@ -1154,7 +1181,15 @@ public final class PlantaDoAeroporto implements Planta {
 				alt = 2;
 			}
 		}
-		this.objeto(coisa, u, v, alt, estado, rumo, false);
+		int jeito = 0;
+		if (estado == 0) {
+			// a coroa: as duas barras ou uma, e as luminárias que caíram (a abraçadeira vazia)
+			jeito = this.dado(k * 8L, Aeroportos.C_COROA) < CHANCE_DUAS_BARRAS ? 1 : 0;
+			for (int l = 0; l < 4; l++) {
+				jeito |= this.dado(k * 8L + l + 1, Aeroportos.C_COROA) < CHANCE_LUMINARIA_CAIDA ? 2 << l : 0;
+			}
+		}
+		this.objetos.add(new Objeto(coisa, this.sitio.x(u, v), this.sitio.z(u, v), alt, estado, rumo, false, 0, jeito));
 	}
 
 	/** O passo (du, dv) da planta que vai para o rumo do mundo (0 norte, 1 leste, 2 sul, 3 oeste). */
@@ -1173,12 +1208,98 @@ public final class PlantaDoAeroporto implements Planta {
 	}
 
 	private void objeto(Coisa coisa, int u, int v, int altura, int estado, int rumo, boolean fora) {
-		this.objetos.add(new Objeto(coisa, this.sitio.x(u, v), this.sitio.z(u, v), altura, estado, rumo, fora, 0));
+		this.objetos.add(new Objeto(coisa, this.sitio.x(u, v), this.sitio.z(u, v), altura, estado, rumo, fora, 0, 0));
 	}
 
 	/** O passo {dx, dz} no mundo para o rumo (0 norte, 1 leste, 2 sul, 3 oeste). */
 	public static int[] passo(int rumo) {
 		return new int[] {rumo == 1 ? 1 : rumo == 3 ? -1 : 0, rumo == 2 ? 1 : rumo == 0 ? -1 : 0};
+	}
+
+	/**
+	 * AS PEÇAS DO POSTE de um objeto da mobília (as juntas em toda parte, o pedido do dono de 07/10/2026: "O bloco de poste
+	 * horizontal não se liga ao vertical... deveriam se unir de forma semelhante aos trilhos"), do pé (0, 0, 0: a coluna do
+	 * objeto, um bloco acima do chão) para cima e para a ponta, com as peças e a regra única dos postes da rua (PostesDeLuz.Peca,
+	 * JuntasDoPoste). 'alto' é quantos blocos de cano em pé: no mastro e na biruta, a altura do objeto; no de aproximação, do
+	 * chão até a luz (o ChaoDoAeroporto mede o chão natural, fora da cerca). O que vai em cima do cano (a biruta, a luz de
+	 * pista) não é peça: o ChaoDoAeroporto põe quando o cano chega inteiro.
+	 * - o MASTRO inteiro: o cano e a COROA no alto: a barra de cima (a CRUZ, no eixo do rumo) com a PONTA dos dois lados e a
+	 *   luminária pendurada em cada ponta pelo pescoço; nas duas barras (o bit 0 do jeito), a outra logo abaixo, no outro eixo.
+	 *   A luminária que caiu (os bits 1 a 4) deixa a abraçadeira vazia. Antes: as luminárias do teto soltas em volta do alto,
+	 *   10 px longe do cano;
+	 * - o mastro toco, a biruta e o de aproximação quebrados: o cano com o TOCO no alto (as lascas para o rumo). Antes: o cano
+	 *   cortado reto;
+	 * - o mastro e a biruta caídos: o TOCO no pé (as lascas para o lado da queda), o pé partido encostado nele e o cano NO
+	 *   CHÃO (o comprimento que a planta decidiu, deitar); na ponta do mastro deitado inteiro, a luminária caída. Antes: o
+	 *   POSTE deitado na meia altura (6 px no ar) e a luminária do teto na ponta (11 px no ar).
+	 */
+	public static List<PostesDeLuz.Peca> pecas(Objeto o, int alto) {
+		List<PostesDeLuz.Peca> pecas = new ArrayList<>();
+		boolean caido = o.coisa() == Coisa.MASTRO && o.estado() == 2 || o.coisa() == Coisa.BIRUTA && o.estado() == 3;
+		boolean partido = o.coisa() == Coisa.MASTRO && o.estado() == 1 || o.coisa() == Coisa.APROXIMACAO && o.estado() == 1;
+		boolean deCano = o.coisa() == Coisa.MASTRO || o.coisa() == Coisa.BIRUTA || o.coisa() == Coisa.APROXIMACAO;
+		if (!deCano || alto <= 0) {
+			return pecas;
+		}
+		int rumo = o.rumo() & 3;
+		if (caido) {
+			int[] d = passo(rumo);
+			pecas.add(new PostesDeLuz.Peca(0, 0, 0, PostesDeLuz.Parte.POSTE, JuntasDoPoste.Forma.TOCO, rumo, false));
+			for (int i = 1; i <= o.deitado(); i++) {
+				boolean luminaria = o.coisa() == Coisa.MASTRO && i == o.inteiro();
+				pecas.add(new PostesDeLuz.Peca(d[0] * i, 0, d[1] * i, luminaria ? PostesDeLuz.Parte.LUMINARIA_CAIDA : PostesDeLuz.Parte.DEITADO,
+						i == 1 && !luminaria ? JuntasDoPoste.Forma.CAIDO_PARTIDO : JuntasDoPoste.Forma.RETO, rumo, false));
+			}
+			return pecas;
+		}
+		if (partido || o.coisa() != Coisa.MASTRO) {
+			for (int y = 0; y < alto; y++) {
+				boolean toco = partido && y == alto - 1;
+				pecas.add(new PostesDeLuz.Peca(0, y, 0, PostesDeLuz.Parte.POSTE, toco ? JuntasDoPoste.Forma.TOCO : JuntasDoPoste.Forma.RETO, toco ? rumo : 0,
+						false));
+			}
+			return pecas;
+		}
+		// o mastro inteiro: a coroa, pela regra das juntas numa grade com o cano, as barras e as luminárias (as que caíram
+		// também: a abraçadeira fica, vazia)
+		int topo = alto - 1;
+		Map<Long, JuntasDoPoste.Tipo> grade = new HashMap<>();
+		for (int y = 0; y <= topo; y++) {
+			grade.put(chave3(0, y, 0), JuntasDoPoste.Tipo.POSTE);
+		}
+		int barras = (o.jeito() & 1) != 0 && topo >= 3 ? 2 : 1;
+		List<int[]> lampadas = new ArrayList<>();
+		for (int b = 0; b < barras; b++) {
+			int eixo = (rumo + b) & 1;
+			int y = topo - b;
+			for (int lado = 0; lado < 2; lado++) {
+				int[] d = passo(eixo + 2 * lado);
+				grade.put(chave3(d[0], y, d[1]), eixo == 1 ? JuntasDoPoste.Tipo.BRACO_X : JuntasDoPoste.Tipo.BRACO_Z);
+				grade.put(chave3(d[0], y - 1, d[1]), JuntasDoPoste.Tipo.PENDURADO);
+				lampadas.add(new int[] {d[0], y - 1, d[1], b * 2 + lado, eixo});
+			}
+		}
+		JuntasDoPoste.Grade g = (x, y, z) -> grade.getOrDefault(chave3(x, y, z), JuntasDoPoste.Tipo.NADA);
+		for (int y = 0; y <= topo; y++) {
+			JuntasDoPoste.Junta j = JuntasDoPoste.junta(g, 0, y, 0);
+			pecas.add(new PostesDeLuz.Peca(0, y, 0, PostesDeLuz.Parte.POSTE, j.forma(), j.rumo(), false));
+		}
+		for (int[] l : lampadas) {
+			JuntasDoPoste.Junta j = JuntasDoPoste.junta(g, l[0], l[1] + 1, l[2]);
+			pecas.add(new PostesDeLuz.Peca(l[0], l[1] + 1, l[2], PostesDeLuz.Parte.BRACO, j.forma(), j.forma() == JuntasDoPoste.Forma.RETO ? l[4] : j.rumo(),
+					false));
+		}
+		for (int[] l : lampadas) {
+			if ((o.jeito() & 2 << l[3]) == 0) {
+				pecas.add(new PostesDeLuz.Peca(l[0], l[1], l[2], PostesDeLuz.Parte.LUMINARIA, JuntasDoPoste.Forma.RETO, 0,
+						JuntasDoPoste.debaixoDoBraco(g, l[0], l[1], l[2])));
+			}
+		}
+		return pecas;
+	}
+
+	private static long chave3(int x, int y, int z) {
+		return ((long) (x & 0xFFFFF) << 40) | ((long) (y & 0xFFFFF) << 20) | (z & 0xFFFFF);
 	}
 
 	/**
@@ -1212,7 +1333,7 @@ public final class PlantaDoAeroporto implements Planta {
 			for (int k = 1; k <= n; k++) {
 				tomadas.add(chave(o.x() + d[0] * k, o.z() + d[1] * k));
 			}
-			this.objetos.set(i, new Objeto(o.coisa(), o.x(), o.z(), o.altura(), o.estado(), o.rumo(), o.fora(), n));
+			this.objetos.set(i, new Objeto(o.coisa(), o.x(), o.z(), o.altura(), o.estado(), o.rumo(), o.fora(), n, o.jeito()));
 		}
 	}
 
@@ -1223,12 +1344,17 @@ public final class PlantaDoAeroporto implements Planta {
 	 * bioma da coluna, e por isso erra para o lado de deitar menos).
 	 */
 	boolean deitavel(int x, int z) {
+		return this.firmeEmH(x, z) && !this.pertoDeRua(this.sitio.u(x, z), this.sitio.v(x, z), 1)
+				&& !this.pertoDeLote(this.sitio.u(x, z), this.sitio.v(x, z), 1);
+	}
+
+	/**
+	 * Na coluna (x, z), o chão é firme e livre em H pela conta (dentro da cerca, fora da linha dela, sem a cratera, o buraco e o monte
+	 * da duna em qualquer bioma)? O mastro inteiro só fica de pé onde a conta diz que sim (as juntas em toda parte,
+	 * 07/10/2026): a coroa passa para as colunas vizinhas, e o chunk vizinho, que não vê o pé, põe a parte dele pela conta.
+	 */
+	public boolean firmeEmH(int x, int z) {
 		if (!this.sitio.dentro(x, z) || this.cerca(x, z) != null) {
-			return false;
-		}
-		int u = this.sitio.u(x, z);
-		int v = this.sitio.v(x, z);
-		if (this.pertoDeRua(u, v, 1) || this.pertoDeLote(u, v, 1)) {
 			return false;
 		}
 		int[] c = this.crateraEm(x, z);
@@ -1294,7 +1420,8 @@ public final class PlantaDoAeroporto implements Planta {
 	public List<Objeto> objetosEm(int x0, int z0, int x1, int z1) {
 		List<Objeto> perto = new ArrayList<>();
 		for (Objeto o : this.objetos) {
-			int alcance = Math.max(o.deitado(), o.coisa() == Coisa.BIRUTA ? 5 : 0);
+			// a coroa do mastro inteiro passa 1 bloco para cada lado (as juntas em toda parte, 07/10/2026)
+			int alcance = Math.max(o.deitado(), o.coisa() == Coisa.BIRUTA ? 5 : o.coisa() == Coisa.MASTRO && o.estado() == 0 ? 1 : 0);
 			if (o.x() + alcance >= x0 && o.x() - alcance <= x1 && o.z() + alcance >= z0 && o.z() - alcance <= z1) {
 				perto.add(o);
 			}

@@ -176,7 +176,11 @@ l é a coluna a partir do eixo da avenida (o eixo passa no meio do bloco); Y é 
   aberto até uma fileira antes do totem: na escada comprida, as 2 primeiras do patamar de cima; na curta, até o último degrau
   (⛑ 07/10/2026, a revisão: na praça de antes, o pilar do canto e o totem caíam na mesma coluna).
 - **O totem** (70%): o poste, o painel da cor (as duas cores na baldeação) e a placa do metrô com o símbolo, virada para a
-  avenida; caído no chão em 25% deles.
+  avenida; caído no chão em 25% deles. O caído, desde as juntas em toda parte (07/10/2026, [[08-cidades-e-estradas]]): arrancado
+  e deitado no patamar de cima, para dentro do lote: o pé com a chapa da base (o PecaDoPoste caido_arrancado; a chapa encosta
+  na coluna onde ele ficava), o cano no chão (o POSTE_CAIDO) e o painel; os materiais PECA_DO_POSTE e POSTE_CAIDO do plano.
+  Antes, o POSTE deitado na meia altura (6 px no ar), com o pé no chão do lote, que fica até 1 bloco fora do patamar (o caído
+  partia em dois degraus). O `oTotemCaidoDeitaNoChao` do PlanoDoMetroTest confere pela conferência das juntas (12 metrópoles: 123 de pé, 32 caídos, um deles com o chão do lote 1 bloco fora do patamar; nenhum defeito).
 - **O estrago da escada:** entulhada até o teto na metade de baixo (20%: o acesso fechado), o entulho espalhado nos degraus
   (30%), a areia (ou o cascalho) do bioma nos 2 degraus de cima nos pisos de areia e de cascalho (60%).
 - **A reserva:** o lote do acesso entra nas reservas da planta, e nenhum lote encosta nele (folga 1). O acesso só nasce onde
@@ -241,7 +245,9 @@ coluna. A tabela `CANAIS` e o teste conferem que nenhum se repete nem sai da fai
   da mão direita do FaceBakery, conferida no código do 1.20.1).
 - Os reaproveitados: o TRILHO, o LASTRO e o PARA_CHOQUE da ferrovia; o concreto, o rachado, o entulho e a laje dele, o
   vergalhão, a viga de metal, a chapa e a grade enferrujadas, o vidro sujo e o quebrado, os painéis das cores, a escada de
-  concreto (os degraus, as mísulas, os bancos), a calçada e a laje dela, o poste (os cabos, o totem) e a luminária velha.
+  concreto (os degraus, as mísulas, os bancos), a calçada e a laje dela, o poste (os cabos, o totem; o caído com as peças
+  do poste, desde 07/10/2026) e a luminária velha. Os cabos (o POSTE deitado ao longo do túnel) e a luminária velha no teto
+  do túnel não são postes de luz: ficaram como eram nas juntas em toda parte.
 
 ### Os trens parados (o mod Carros: VagoesDoMetro e o VAGAO_DO_METRO; 07/10/2026)
 O pedido do dono (06/10/2026, [[transportes-m4a1]]): "alguns trens parados"; para tudo, a decadência (a ferrugem "da mesma
@@ -366,7 +372,10 @@ a ilha, o funil do afundamento é mais largo em cima, o monte deixa 2 blocos liv
 a escada com a cobertura inteira e o totem de pé, na praça e na avenida, no meio e na parede do totem (o patamar do meio
 rente ao degrau de antes; o totem numa fileira só dele, depois do pilar do canto), a fileira da viga de uma estação rasa
 sem pilares (pendurada nas plataformas, no teto por cima das vias) e a ponta caída de uma baldeação funda (a rampa até
-Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto.
+Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto. Cada material do plano tem a sua cor
+(`cadaMaterialDoPlanoTemCor`, desde 07/10/2026; o que faltar sai no magenta de alerta): na revisão das juntas em toda parte, o
+PECA_DO_POSTE e o POSTE_CAIDO estavam sem cor, e o totem caído sumia dos cortes ao longo do acesso (a célula ficava com a cor
+da anterior).
 
 ### Os trens parados (VagoesDoMetroTest e PreviaDosVagoesDoMetroTest, 07/10/2026)
 Nas 48 cidades de teste do PlantaDoMetroTest (raio de 465 a 520; uma em quatro no relevo acidentado). O sólido de cada bloco e

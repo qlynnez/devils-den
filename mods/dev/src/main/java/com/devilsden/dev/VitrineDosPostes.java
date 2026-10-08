@@ -7,11 +7,15 @@ import java.util.Locale;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.Luminaria;
 import com.devilsden.ruinas.bloco.PecaDoPoste;
+import com.devilsden.ruinas.bloco.PosteCaido;
+import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
+import com.devilsden.ruinas.estrada.EscritorDaPassagem;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.JuntasDoPoste;
 import com.devilsden.ruinas.estrada.Mobiliario;
 import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.Sinalizacao;
+import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem;
 import com.devilsden.ruinas.estrada.Sinalizacao.Bloco;
 import com.devilsden.ruinas.estrada.Sinalizacao.Coisa;
 import com.mojang.brigadier.CommandDispatcher;
@@ -45,6 +49,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * igreja, o poste do estacionamento e o poste partido dos lotes (o alto rasgado, com as lascas: o TOCO_DO_POSTE do
  * desenho, desde a revisão de 07/10/2026). As do semáforo e do abrigo passam pela regra do plano (Sinalizacao.ligar) e pelo
  * escritor (Mobiliario.estado). As formas e os desenhos que o blockstate sorteia pela posição variam de peça para peça.
+ * Desde as juntas em toda parte (07/10/2026), de 16 a 24, os postes que não são da rua, pelas peças dos escritores (os da
+ * rotatória são os da rua, de 0 a 4: Rotatoria.poste usa o PostesDeLuz.pecas): o mastro do aeroporto com a coroa de uma
+ * barra e a de duas (uma luminária caída, a abraçadeira vazia), o toco do mastro, o mastro caído com a luminária caída na
+ * ponta e a biruta caída (PlantaDoAeroporto.pecas, mais baixos que no aeroporto, para caber na vitrine), a luz de aproximação
+ * quebrada, o poste partido da cerca do aeroporto, o totem do metrô caído (o pé arrancado, o cano no chão e o painel) e o
+ * mastro da passagem de nível sem o topo (o toco; EscritorDaPassagem.estado).
  * ⚠ Escreve no mundo de teste.
  */
 final class VitrineDosPostes {
@@ -52,7 +62,10 @@ final class VitrineDosPostes {
 	private static final String[] NOMES = {"poste de luz inteiro", "poste de luz caído (no toco)", "poste de luz toco", "poste de luz batido (meia)",
 			"poste de luz batido (forte)", "semáforo com o braço da avenida", "semáforo torto com a ponta partida", "semáforo só a estrutura",
 			"semáforo caído partido no toco", "semáforo caído arrancado", "semáforo sumido (o toco)", "abrigo só a estrutura",
-			"luminária da praça no poste", "cruz da igreja", "poste do estacionamento", "poste partido do lote"};
+			"luminária da praça no poste", "cruz da igreja", "poste do estacionamento", "poste partido do lote",
+			"mastro do aeroporto (a coroa de uma barra)", "mastro do aeroporto (a coroa de duas barras, uma luminária caída)", "mastro do aeroporto toco",
+			"mastro do aeroporto caído (a luminária caída na ponta)", "biruta caída", "luz de aproximação quebrada", "poste partido da cerca do aeroporto",
+			"totem do metrô caído", "mastro da passagem de nível sem o topo"};
 	private static final int ESPACO = 6;
 	private static final int FRENTE = 10;
 
@@ -232,6 +245,39 @@ final class VitrineDosPostes {
 				pecas.add(new Posto(0, 0, 0, BlocosRuinas.POSTE.defaultBlockState()));
 				pecas.add(new Posto(0, 1, 0, BlocosRuinas.POSTE.defaultBlockState()));
 				pecas.add(new Posto(0, 2, 0, peca(JuntasDoPoste.Forma.TOCO, q.rumo(0, 1))));
+			}
+			case 16, 17, 18, 19, 20, 21 -> {
+				// os postes do aeroporto, pelas peças da planta (como o ChaoDoAeroporto escreve), mais baixos para a vitrine: a barra
+				// de cima da coroa de través (o rumo 1 da planta é o eixo X: da direita de quem olha), o caído para a frente
+				int atraves = q.rumo(1, 0);
+				int frente = q.rumo(0, 1);
+				PlantaDoAeroporto.Objeto o = switch (i) {
+					case 16 -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.MASTRO, 0, 0, 8, 0, atraves, false, 0, 0);
+					case 17 -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.MASTRO, 0, 0, 8, 0, atraves, false, 0, 1 | 2 << 2);
+					case 18 -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.MASTRO, 0, 0, 2, 1, frente, false, 0, 0);
+					case 19 -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.MASTRO, 0, 0, 5, 2, frente, false, 5, 0);
+					case 20 -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.BIRUTA, 0, 0, 5, 3, frente, false, 4, 0);
+					default -> new PlantaDoAeroporto.Objeto(PlantaDoAeroporto.Coisa.APROXIMACAO, 0, 0, 3, 1, frente, false, 0, 0);
+				};
+				for (PostesDeLuz.Peca c : PlantaDoAeroporto.pecas(o, i == 21 ? 2 : o.altura())) {
+					int a = -q.fz() * c.dx() + q.fx() * c.dz();
+					int f = q.fx() * c.dx() + q.fz() * c.dz();
+					pecas.add(new Posto(a, c.dy(), f, Estrada.estadoDaPeca(c, false)));
+				}
+			}
+			case 22 -> pecas.add(new Posto(0, 0, 0, peca(JuntasDoPoste.Forma.TOCO, q.rumo(1, 0))));
+			case 23 -> {
+				// o totem do metrô caído para a frente: o pé arrancado (a chapa encostada onde ele ficava), o cano no chão e o painel
+				pecas.add(new Posto(0, 0, 1, peca(JuntasDoPoste.Forma.CAIDO_ARRANCADO, q.rumo(0, 1))));
+				Direction.Axis eixo = Math.abs(q.fz()) == 1 ? Direction.Axis.Z : Direction.Axis.X;
+				pecas.add(new Posto(0, 0, 2, BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, eixo)));
+				pecas.add(new Posto(0, 0, 3, BlocosRuinas.PAINEL_AZUL.defaultBlockState()));
+			}
+			case 24 -> {
+				// o mastro da passagem de nível sem o topo: 2 de cano, o alto partido com as lascas para a frente (o topo caiu ali)
+				pecas.add(new Posto(0, 0, 0, BlocosRuinas.POSTE.defaultBlockState()));
+				pecas.add(new Posto(0, 1, 0, EscritorDaPassagem.estado(new SinalizacaoDaPassagem.Bloco(0, 1, 0, SinalizacaoDaPassagem.Coisa.POSTE, 1,
+						q.rumo(0, 1), false))));
 			}
 			default -> {
 			}

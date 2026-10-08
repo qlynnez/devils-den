@@ -10,7 +10,9 @@ import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.JuntasDoPoste;
 import com.devilsden.ruinas.estrada.Leito;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
@@ -89,11 +91,13 @@ public final class Rotatoria {
 	 * O que vai em cada faixa da coluna (o ObrasDaRotatoria traduz pelo bioma: o asfalto, o chão, a cobertura, o aterro). Nada
 	 * de água, de propósito. O 'v' de cada faixa: na TINTA, o eixo (0 x, 1 z) mais 2 se é a laje; no TRONCO e no POSTE, o eixo
 	 * (0 x, 1 y, 2 z); no BANCO, o rumo da frente (0 norte, 1 leste, 2 sul, 3 oeste) mais 4 se quebrado; no POSTE_TORTO, o rumo
-	 * mais 4 se a dobra é forte; na FAIXA_AMARELA, o eixo (0 x, 1 z).
+	 * mais 4 se a dobra é forte; na FAIXA_AMARELA, o eixo (0 x, 1 z). Desde as juntas em toda parte (07/10/2026): na
+	 * PECA_DO_POSTE (o cotovelo, a ponta do braço, o toco com as lascas, o pé do caído; JuntasDoPoste.Forma), a forma × 4 mais o
+	 * rumo; no POSTE_CAIDO (o cano no chão), o eixo (0 x, 2 z); na LUMINARIA, onde ela está presa (0 no teto, 1 no braço).
 	 */
 	public enum Material {
 		ATERRO, SOLO, COBERTURA, MONTE, BURACO, ASFALTO, LAJE_DE_ASFALTO, TINTA, FAIXA_AMARELA, CALCADA, LAJE_DE_CALCADA, CONCRETO,
-		CONCRETO_RACHADO, ENTULHO, LAJE_DE_ENTULHO, TRONCO, POSTE, POSTE_TORTO, LUMINARIA, BANCO;
+		CONCRETO_RACHADO, ENTULHO, LAJE_DE_ENTULHO, TRONCO, POSTE, POSTE_TORTO, LUMINARIA, BANCO, PECA_DO_POSTE, POSTE_CAIDO;
 
 		/** O bloco desta faixa é meia altura (a laje)? */
 		boolean laje(int v) {
@@ -693,7 +697,13 @@ public final class Rotatoria {
 	/**
 	 * Um poste de luz na coluna (x, z) (de calçada ou de canto), com o braço para o centro: inteiro (40%; o braço de 2 e a
 	 * luminária apagada), o toco de 1 a 3 (25%), caído ao longo da calçada (15%), dobrado para fora (10%) ou sumido (10%). O pé
-	 * na sapata de concreto, como o da rua.
+	 * na sapata de concreto, como o da rua. As peças são as dos postes da rua (PostesDeLuz.pecas, a regra das juntas; as juntas
+	 * em toda parte, o pedido do dono de 07/10/2026: "O bloco de poste horizontal não se liga ao vertical"): o alto do inteiro
+	 * dobra no cotovelo para o braço, a ponta do braço tem a abraçadeira e a luminária pende dela pelo pescoço; o toco e o pé do
+	 * caído têm as lascas (as do caído para o lado da queda), e o caído deita NO CHÃO (o cano de 4 px rente ao chão), com o pé
+	 * partido encostado no toco; o dobrado é o batido da rua (o toco e o poste torto). Antes, o POSTE reto ia até o alto, o
+	 * braço era o POSTE deitado na meia altura do vizinho (6 px de vão), a luminária ficava no teto do bloco (6 px abaixo do
+	 * braço), o toco era cortado reto e o caído flutuava 6 px acima da calçada.
 	 */
 	private void poste(Povoados povoados, int i, int x, int z, int u, int v, Zona deve) {
 		if (this.zona(x, z) != deve || this.ocupada(x, z)) {
@@ -712,52 +722,60 @@ public final class Rotatoria {
 		}
 		double e = povoados.dado(s, i, C_POSTE_ESTADO);
 		int[] braco = Math.abs(u) >= Math.abs(v) ? new int[] {-Integer.signum(u), 0} : new int[] {0, -Integer.signum(v)};
-		String estado;
-		if (e < 0.4) {
-			this.por(x, z, new Faixa(y, y + 5, Material.POSTE, 1));
-			int eixo = braco[0] != 0 ? 0 : 2;
-			this.por(x + braco[0], z + braco[1], new Faixa(y + 5, y + 5, Material.POSTE, eixo));
-			this.por(x + 2 * braco[0], z + 2 * braco[1], new Faixa(y + 5, y + 5, Material.POSTE, eixo));
-			this.por(x + 2 * braco[0], z + 2 * braco[1], new Faixa(y + 4, y + 4, Material.LUMINARIA, 0));
-			estado = "inteiro";
-		} else if (e < 0.65) {
-			int toco = 1 + (int) (povoados.dado(s, i, C_POSTE_ALTURA) * 3);
-			this.por(x, z, new Faixa(y, y + toco - 1, Material.POSTE, 1));
-			estado = "toco";
-		} else if (e < 0.8) {
-			// caído ao longo da calçada (a tangente), só por cima do chão da mesma altura
-			this.por(x, z, new Faixa(y, y, Material.POSTE, 1));
-			int[] passo = tangente(u, v);
-			int deitados = 0;
-			for (int k = 1; k <= 4; k++) {
-				int xk = x + passo[0] * k;
-				int zk = z + passo[1] * k;
-				if (this.zona(xk, zk) != deve || this.ocupada(xk, zk)) {
-					break;
+		int fora = rumo(-braco[0], -braco[1]);
+		int[] passo = tangente(u, v);
+		PostesDeLuz.Estado estado = e < 0.4 ? PostesDeLuz.Estado.INTEIRO : e < 0.65 ? PostesDeLuz.Estado.TOCO : e < 0.8 ? PostesDeLuz.Estado.CAIDO
+				: e < 0.9 ? PostesDeLuz.Estado.BATIDO : PostesDeLuz.Estado.SUMIDO;
+		int altura = switch (estado) {
+			case INTEIRO -> PostesDeLuz.ALTURA;
+			case TOCO -> 1 + (int) (povoados.dado(s, i, C_POSTE_ALTURA) * 3);
+			case BATIDO -> 1 + (int) (povoados.dado(s, i, C_POSTE_ALTURA) * 2);
+			default -> 1;
+		};
+		boolean forte = estado == PostesDeLuz.Estado.BATIDO && povoados.dado(s, i, C_POSTE_DOBRA) < 0.5;
+		int deitados = 0;
+		boolean parou = false;
+		for (PostesDeLuz.Peca c : PostesDeLuz.pecas(estado, altura, fora, rumo(passo[0], passo[1]))) {
+			int xk = x + c.dx();
+			int zk = z + c.dz();
+			if (c.parte() == PostesDeLuz.Parte.DEITADO) {
+				// caído ao longo da calçada (a tangente), só por cima do chão da mesma altura; para no primeiro que não deita
+				parou |= this.zona(xk, zk) != deve || this.ocupada(xk, zk)
+						|| (deve == Zona.CALCADA ? (int) Math.floor(this.altura(xk, zk)) != h : this.pe(xk, zk) != y);
+				if (parou) {
+					continue;
 				}
 				if (deve == Zona.CALCADA) {
 					// na calçada, debaixo do poste deitado a calçada inteira (sem a laje, o poste ficaria meio bloco no ar)
-					if ((int) Math.floor(this.altura(xk, zk)) != h) {
-						break;
-					}
 					this.por(xk, zk, new Faixa(h, h + 1, Material.CALCADA, 0));
-				} else if (this.pe(xk, zk) != y) {
-					break;
 				}
-				this.por(xk, zk, new Faixa(y, y, Material.POSTE, passo[0] != 0 ? 0 : 2));
 				deitados++;
 			}
-			estado = deitados > 0 ? "caido" : "toco";
-		} else if (e < 0.9) {
-			int toco = 1 + (int) (povoados.dado(s, i, C_POSTE_ALTURA) * 2);
-			this.por(x, z, new Faixa(y, y + toco - 1, Material.POSTE, 1));
-			int fora = rumo(-braco[0], -braco[1]);
-			this.por(x, z, new Faixa(y + toco, y + toco, Material.POSTE_TORTO, fora + (povoados.dado(s, i, C_POSTE_DOBRA) < 0.5 ? 4 : 0)));
-			estado = "torto";
-		} else {
-			estado = "sumido";
+			this.por(xk, zk, faixa(c, y + c.dy(), forte));
 		}
-		this.objetos.add(new Objeto(deve == Zona.CALCADA ? "poste" : "poste_do_canto", estado, x, y, z));
+		String nome = switch (estado) {
+			case INTEIRO -> "inteiro";
+			case TOCO -> "toco";
+			case CAIDO -> deitados > 0 ? "caido" : "toco";
+			case BATIDO -> "torto";
+			default -> "sumido";
+		};
+		this.objetos.add(new Objeto(deve == Zona.CALCADA ? "poste" : "poste_do_canto", nome, x, y, z));
+	}
+
+	/** A faixa de uma peça do poste (PostesDeLuz.Peca) no y dela. */
+	private static Faixa faixa(PostesDeLuz.Peca c, int y, boolean forte) {
+		if (c.forma() != JuntasDoPoste.Forma.RETO && (c.parte() == PostesDeLuz.Parte.POSTE || c.parte() == PostesDeLuz.Parte.BRACO
+				|| c.parte() == PostesDeLuz.Parte.DEITADO)) {
+			return new Faixa(y, y, Material.PECA_DO_POSTE, c.forma().ordinal() * 4 + (c.rumo() & 3));
+		}
+		return switch (c.parte()) {
+			case POSTE -> new Faixa(y, y, Material.POSTE, 1);
+			case BRACO -> new Faixa(y, y, Material.POSTE, (c.rumo() & 1) == 1 ? 0 : 2);
+			case LUMINARIA -> new Faixa(y, y, Material.LUMINARIA, c.presaNoBraco() ? 1 : 0);
+			case TORTO -> new Faixa(y, y, Material.POSTE_TORTO, (c.rumo() & 3) + (forte ? 4 : 0));
+			case DEITADO, LUMINARIA_CAIDA -> new Faixa(y, y, Material.POSTE_CAIDO, (c.rumo() & 1) == 1 ? 0 : 2);
+		};
 	}
 
 	/** O passo de um bloco ao longo do anel (o sentido do trânsito, anti-horário visto de cima) na coluna relativa (u, v). */

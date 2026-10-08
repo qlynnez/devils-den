@@ -67,6 +67,10 @@ public final class PlanoDoMetro {
 		ESCADA,
 		/** O poste e a viga: v = eixo (0 x, 1 y, 2 z). */
 		POSTE, VIGA,
+		/** O poste caído no chão (o cano de 4 px rente ao chão; as juntas em toda parte, 07/10/2026): v = eixo (0 x, 2 z). */
+		POSTE_CAIDO,
+		/** A peça do poste (o PecaDoPoste: o pé do totem caído, arrancado com a chapa da base): v = forma (JuntasDoPoste.Forma) × 4 + rumo. */
+		PECA_DO_POSTE,
 		LUMINARIA,
 		/** A luminária de teto: v = eixo z (0/1) | estado << 1 (0 inteira, 1 pendurada, 2 caída). */
 		LUMINARIA_DE_TETO,
@@ -1032,10 +1036,14 @@ public final class PlanoDoMetro {
 		int cor = r.l().cor();
 		int outraCor = e.baldeacao() ? r.m().linhas().get(r.m().estacoes().get(e.outra()).linha()).cor() : -1;
 		if (a.totem() == EstadoDoTotem.CAIDO) {
-			// deitado no chão, para dentro do lote: o pé na coluna dele, o resto no patamar plano (gTopo)
-			r.peca(s, lado, g + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + 1), gTopo + 1, Material.POSTE, r.eixoDeTraves());
-			r.peca(s, sig * (lmin + j + 2), gTopo + 1, Material.PAINEL, cor);
+			// arrancado e deitado no chão, para dentro do lote, todo no patamar plano (gTopo): o pé com a chapa da base (o totem
+			// não deixa toco; a chapa encosta na coluna onde ele ficava), o cano e o painel. As juntas em toda parte (07/10/2026):
+			// o cano NO CHÃO; antes, o POSTE deitado na meia altura do bloco (6 px no ar), com o pé na coluna dele, no chão do lote,
+			// que fica até 1 bloco acima ou abaixo do patamar (o caído partia em dois degraus)
+			int caiu = r.frente(0, sig);
+			r.peca(s, sig * (lmin + j + 1), gTopo + 1, Material.PECA_DO_POSTE, JuntasDoPoste.Forma.CAIDO_ARRANCADO.ordinal() * 4 + caiu);
+			r.peca(s, sig * (lmin + j + 2), gTopo + 1, Material.POSTE_CAIDO, r.eixoDeTraves());
+			r.peca(s, sig * (lmin + j + 3), gTopo + 1, Material.PAINEL, cor);
 			return;
 		}
 		r.peca(s, lado, g + 1, g + 2, Material.POSTE, 1);

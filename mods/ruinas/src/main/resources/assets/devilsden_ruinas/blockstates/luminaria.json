@@ -8,6 +8,38 @@
     },
     "presa=poste": {
       "model": "devilsden_ruinas:block/luminaria_no_poste"
-    }
+    },
+    "presa=chao": [
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida"
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida",
+        "y": 270
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida_torta"
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida_torta",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida_torta",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/luminaria_caida_torta",
+        "y": 270
+      }
+    ]
   }
 }

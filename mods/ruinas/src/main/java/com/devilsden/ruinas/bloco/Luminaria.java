@@ -21,12 +21,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * - teto: só a caixa, no alto do bloco (encostada no que estiver em cima: o teto do túnel, a laje);
  * - braco: pendurada debaixo do braço do poste (o POSTE deitado, na meia altura do bloco de cima), com o pescoço de
  *   6 px que sobe até ele e entra na abraçadeira da ponta (PecaDoPoste);
- * - poste: sentada no alto de um poste em pé (o soquete, o globo e o chapéu), sem o vão de 11 px de antes.
+ * - poste: sentada no alto de um poste em pé (o soquete, o globo e o chapéu), sem o vão de 11 px de antes;
+ * - chao: caída no chão, tombada de lado, com o pescoço arrancado (desde as juntas em toda parte, 07/10/2026: a ponta do
+ *   mastro caído do aeroporto, onde antes ficava a caixa do teto 11 px no ar). O blockstate gira e entorta pela posição.
  * A geração escolhe pela vizinhança (JuntasDoPoste); posta à mão, olha o bloco de cima e o de baixo.
  */
 public class Luminaria extends Block {
 	public enum Presa implements StringRepresentable {
-		TETO("teto"), BRACO("braco"), POSTE("poste");
+		TETO("teto"), BRACO("braco"), POSTE("poste"), CHAO("chao");
 
 		private final String nome;
 
@@ -44,6 +46,7 @@ public class Luminaria extends Block {
 	private static final VoxelShape NO_TETO = Block.box(4.0, 11.0, 4.0, 12.0, 16.0, 12.0);
 	private static final VoxelShape NO_BRACO = Shapes.or(NO_TETO, Block.box(7.0, 16.0, 7.0, 9.0, 22.0, 9.0));
 	private static final VoxelShape NO_POSTE = Block.box(4.0, 0.0, 4.0, 12.0, 9.0, 12.0);
+	private static final VoxelShape NO_CHAO = Block.box(3.0, 0.0, 3.0, 13.0, 8.0, 13.0);
 
 	public Luminaria(BlockBehaviour.Properties propriedades) {
 		super(propriedades);
@@ -60,6 +63,7 @@ public class Luminaria extends Block {
 		return switch (estado.getValue(PRESA)) {
 			case BRACO -> NO_BRACO;
 			case POSTE -> NO_POSTE;
+			case CHAO -> NO_CHAO;
 			default -> NO_TETO;
 		};
 	}

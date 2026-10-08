@@ -47,8 +47,11 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * TIPO: rotatoria (o centro da ilha, qualquer), fonte (só a fonte), monumento (qualquer monumento), obelisco, coluna, equestre,
  * relogio, escultura, boca (a entrada de uma avenida, na linha de dê a preferência), placa (a placa de dê a preferência),
- * faixa (a faixa de pedestre da boca), canto (o canteiro de um canto da praça), poste (um poste da calçada de fora), arvore
- * (uma árvore da ilha), carro (um carro do anel), batido (o que bateu na ilha) e acesso (o topo da escada do metrô da praça).
+ * faixa (a faixa de pedestre da boca), canto (o canteiro de um canto da praça), poste (um poste da calçada de fora),
+ * poste_do_canto (o de um canto), poste_inteiro, poste_toco, poste_caido, poste_torto e poste_sumido (os da calçada e os dos
+ * cantos, pelo estado: as juntas em toda parte, 07/10/2026, para as fotos do cotovelo, da luminária pendurada, do toco com as
+ * lascas e do caído no chão), arvore (uma árvore da ilha), carro (um carro do anel), batido (o que bateu na ilha) e acesso (o
+ * topo da escada do metrô da praça).
  * VISTA, pelo raio da rotatória que passa no lugar: fora (de fora, olhando para o centro), dentro (do lado do centro, olhando
  * para fora), lado (ao longo do anel), diagonal (de fora, a 45 graus) e cima. Procura nas metrópoles a até 9 km e, se não
  * acha, a até 20 km (faz as plantas que faltam: segundos cada). Como o ir do metrô: o voo e o teleporte do jogador.
@@ -59,7 +62,8 @@ final class IrNaRotatoria {
 	}
 
 	private static final List<String> TIPOS = List.of("rotatoria", "fonte", "monumento", "obelisco", "coluna", "equestre", "relogio", "escultura",
-			"boca", "placa", "faixa", "canto", "poste", "arvore", "carro", "batido", "acesso");
+			"boca", "placa", "faixa", "canto", "poste", "poste_do_canto", "poste_inteiro", "poste_toco", "poste_caido", "poste_torto", "poste_sumido",
+			"arvore", "carro", "batido", "acesso");
 
 	private IrNaRotatoria() {
 	}
@@ -141,10 +145,20 @@ final class IrNaRotatoria {
 						}
 					}
 				}
-				case "canto", "poste", "arvore" -> {
+				case "canto", "poste", "arvore", "poste_do_canto" -> {
 					String procurado = tipo.equals("canto") ? "canteiro" : tipo;
 					for (Objeto o : r.objetos()) {
 						if (o.tipo().equals(procurado)) {
+							pontos.add(new double[] {o.x() + 0.5, o.z() + 0.5, o.y()});
+							nomes.add(o.tipo() + " " + o.estado());
+						}
+					}
+				}
+				case "poste_inteiro", "poste_toco", "poste_caido", "poste_torto", "poste_sumido" -> {
+					// os postes pelo estado, os da calçada de fora e os dos cantos (as juntas em toda parte, 07/10/2026)
+					String estado = tipo.substring("poste_".length());
+					for (Objeto o : r.objetos()) {
+						if (o.tipo().startsWith("poste") && o.estado().equals(estado)) {
 							pontos.add(new double[] {o.x() + 0.5, o.z() + 0.5, o.y()});
 							nomes.add(o.tipo() + " " + o.estado());
 						}

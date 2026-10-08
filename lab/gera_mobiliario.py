@@ -4,7 +4,7 @@ os modelos de bloco e de item e as tabelas de loot dos blocos novos do mod Ruina
 o semaforo, o poste torto e o caido, as placas, a cobertura e o banco do ponto de onibus; e o bicicletario
 das vilas, pedido do dono de 07/10/2026; e as juntas do poste e a luminaria presa, o pedido do dono de
 07/10/2026 antes do M4A2: "O bloco de poste horizontal nao se liga ao vertical, assim como o bloco do
-semaforo nao se conecta ao poste horizontal"). As texturas
+semaforo nao se conecta ao poste horizontal"; e a luminaria caida no chao, das juntas em toda parte). As texturas
 saem de lab/gera_texturas.py; quem poe os blocos no mundo e' o Mobiliario (mods/ruinas).
 
 *** AS CONVENCOES ***
@@ -359,7 +359,8 @@ def pecas_do_poste():
 # ======================================================================================= a luminaria presa
 # Onde a luminaria esta' presa (o pedido do dono de 07/10/2026): no TETO (so' a caixa no alto do bloco: o tunel, a laje;
 # o desenho de sempre), no BRACO (o pescoco de 2 px de y 16 a 22 sobe ate' o braco, na meia altura do bloco de cima, e
-# entra na abracadeira da ponta) ou no alto de um POSTE em pe' (o soquete no cano, o globo e o chapeu: a da praca).
+# entra na abracadeira da ponta), no alto de um POSTE em pe' (o soquete no cano, o globo e o chapeu: a da praca) ou CAIDA no
+# chao (desde as juntas em toda parte, 07/10/2026: a ponta do mastro caido do aeroporto).
 def _caixa_da_luminaria():
     return [caixa([4, 12, 4], [12, 16, 12], {**{d: face([4, 0, 12, 4], "#metal") for d in ("north", "south", "west", "east")},
                                              "up": face([4, 4, 12, 12], "#metal"), "down": face([4, 4, 12, 12], "#metal")}),
@@ -380,8 +381,16 @@ def luminaria():
     no_poste = [cano([6, 0, 6], [10, 2, 10], "#metal"), cano([5, 2, 5], [11, 7, 11], "#vidro"), cano([4, 7, 4], [12, 9, 12], "#metal"),
                 cano([7, 9, 7], [9, 10, 9], "#metal")]
     modelo("luminaria_no_poste", dict(base, elements=no_poste))
+    # caida no chao (as juntas em toda parte, 07/10/2026: a ponta do mastro caido do aeroporto): a caixa tombada de lado, o
+    # vidro para o norte e o pescoco arrancado para o sul; a torta, a mesma girada 22,5 graus. O blockstate gira as duas
+    # pela posicao (nada com cara de padrao)
+    caida = [cano([4, 0, 7], [12, 8, 11], "#metal"), cano([5, 1, 6], [11, 7, 7], "#vidro"), cano([7, 3, 11], [9, 5, 13], "#metal"),
+             cano([7.5, 4.5, 13], [8.5, 5.5, 14], "#metal")]
+    modelo("luminaria_caida", dict(base, elements=caida))
+    modelo("luminaria_caida_torta", dict(base, elements=_girados(caida, [8, 0, 9], "y", 22.5)))
     estados("luminaria", {"variants": {"presa=teto": var("luminaria"), "presa=braco": var("luminaria_pendurada"),
-                                       "presa=poste": var("luminaria_no_poste")}})
+                                       "presa=poste": var("luminaria_no_poste"),
+                                       "presa=chao": [var(m, y) for m in ("luminaria_caida", "luminaria_caida_torta") for y in GIRO.values()]}})
 
 
 # ======================================================================================= as placas
@@ -603,7 +612,7 @@ PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockst
     "poste_torto": {"facing": list(GIRO), "inclinacao": ["meia", "forte"]},
     "poste_caido": {"axis": ["x", "z"]},
     "peca_do_poste": {"facing": list(GIRO), "forma": list(FORMAS_DO_POSTE)},
-    "luminaria": {"presa": ["teto", "braco", "poste"]},
+    "luminaria": {"presa": ["teto", "braco", "poste", "chao"]},
     **{f"placa_{t}": {"estado": ["inteira", "torta", "caida", "toco"], "facing": list(GIRO), "furada": ["false", "true"],
                       "ferrugem": [str(g) for g in GRAUS_DE_FERRUGEM]} for t in TIPOS_DE_PLACA},
     "cobertura_do_ponto": {"estado": ["inteira", "torta"], "facing": list(GIRO), "frente": ["false", "true"]},

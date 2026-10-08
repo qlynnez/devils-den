@@ -7,6 +7,8 @@ import com.devilsden.ruinas.bloco.Azulejo;
 import com.devilsden.ruinas.bloco.Camadas;
 import com.devilsden.ruinas.bloco.LuminariaDeTeto;
 import com.devilsden.ruinas.bloco.ParaChoque;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
+import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.Trilho;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
@@ -129,6 +131,9 @@ public final class ObrasDoMetro {
 			case ESCADA -> BlocosRuinas.ESCADA_DE_CONCRETO.defaultBlockState().setValue(StairBlock.FACING, direcao(v & 3))
 					.setValue(StairBlock.HALF, (v & 4) != 0 ? Half.TOP : Half.BOTTOM);
 			case POSTE -> eixo(BlocosRuinas.POSTE, v);
+			case POSTE_CAIDO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, v == 0 ? Direction.Axis.X : Direction.Axis.Z);
+			case PECA_DO_POSTE -> BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3))
+					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[v >> 2]);
 			case VIGA -> eixo(BlocosRuinas.VIGA_DE_METAL, v);
 			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState();
 			case LUMINARIA_DE_TETO -> BlocosDoMetro.LUMINARIA_DE_TETO.defaultBlockState()

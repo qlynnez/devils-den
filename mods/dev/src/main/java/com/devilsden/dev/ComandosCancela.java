@@ -15,6 +15,7 @@ import com.devilsden.ruinas.estrada.FichaDaCancela.Mastro;
 import com.devilsden.ruinas.estrada.FichaDaCancela.Sinal;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.PoseDaCancela;
+import com.devilsden.ruinas.estrada.Sinalizacao;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Bloco;
 import com.devilsden.ruinas.estrada.SinalizacaoDaPassagem.Cena;
@@ -184,8 +185,12 @@ final class ComandosCancela {
 		int giro = f == null ? 8 : PoseDaCancela.rotacao16(PoseDaCancela.frenteDaCaixa(f.rumo()));
 		b.add(new Bloco(x, yy++, z, semCancela ? Coisa.POSTE : Coisa.CANCELA, mastro == Mastro.DERRUBADO ? 1 : 0, 0, false));
 		if (mastro == Mastro.INTEIRO || mastro == Mastro.SEM_TOPO) {
+			// sem o topo, o alto do mastro é o toco partido, com as lascas para onde o topo caiu (as juntas em toda parte,
+			// 07/10/2026; a regra da SinalizacaoDaPassagem)
+			double[] caiu = PoseDaCancela.vetorDoRumo(f == null ? 0 : f.mastroRumo());
 			for (int k = 0; k < postes; k++) {
-				b.add(new Bloco(x, yy++, z, Coisa.POSTE, 0, 0, false));
+				boolean partido = mastro == Mastro.SEM_TOPO && k == postes - 1;
+				b.add(new Bloco(x, yy++, z, Coisa.POSTE, partido ? 1 : 0, partido ? Sinalizacao.rumo(caiu[0], caiu[1]) : 0, false));
 			}
 		}
 		if (mastro == Mastro.INTEIRO) {

@@ -457,7 +457,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 						colocarSeLivre(level, pos, estadoDaPeca(c, false));
 					}
 				}
-				case DEITADO -> {
+				case DEITADO, LUMINARIA_CAIDA -> {
 					if (!deitado || !level.getBlockState(pos.set(x + c.dx(), y + c.dy() - 1, z + c.dz())).isFaceSturdy(level, pos, Direction.UP)) {
 						deitado = false;
 						continue;
@@ -470,7 +470,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 
 	/**
 	 * O bloco de cada peça do poste de luz (as juntas são o PecaDoPoste; o rumo 0 norte, 1 leste, 2 sul, 3 oeste; 'forte'
-	 * é a dobra do batido). Público para a vitrine dos postes do devilsden_dev.
+	 * é a dobra do batido). Público para a vitrine dos postes do devilsden_dev e para o aeroporto (ChaoDoAeroporto: os
+	 * mastros, o poste da biruta e o de aproximação, desde as juntas em toda parte, 07/10/2026).
 	 */
 	public static BlockState estadoDaPeca(PostesDeLuz.Peca c, boolean forte) {
 		Direction rumo = switch (c.rumo() & 3) {
@@ -479,7 +480,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			case 3 -> Direction.WEST;
 			default -> Direction.NORTH;
 		};
-		if (c.forma() != JuntasDoPoste.Forma.RETO && c.parte() != PostesDeLuz.Parte.LUMINARIA && c.parte() != PostesDeLuz.Parte.TORTO) {
+		if (c.forma() != JuntasDoPoste.Forma.RETO && c.parte() != PostesDeLuz.Parte.LUMINARIA && c.parte() != PostesDeLuz.Parte.TORTO
+				&& c.parte() != PostesDeLuz.Parte.LUMINARIA_CAIDA) {
 			return BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
 					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[c.forma().ordinal()]);
 		}
@@ -491,6 +493,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			case TORTO -> BlocosRuinas.POSTE_TORTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
 					.setValue(PosteTorto.INCLINACAO, forte ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA);
 			case DEITADO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, rumo.getAxis());
+			case LUMINARIA_CAIDA -> BlocosRuinas.LUMINARIA.defaultBlockState().setValue(Luminaria.PRESA, Luminaria.Presa.CHAO);
 		};
 	}
 

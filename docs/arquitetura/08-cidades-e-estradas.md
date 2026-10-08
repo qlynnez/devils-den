@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 07/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes)
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -415,7 +415,7 @@ uma. Do centro (o cruzamento das duas avenidas da cruz) para fora, pela distânc
 | ilha | até o raio da ilha (10, 11 ou 12, sorteado por cidade) | o chão seco do bioma rente ao meio-fio; o calçamento em volta do centro (até o meio lado da plataforma + 1,5), com placas faltando; o anel de árvores mortas a 2 do meio-fio (uma a cada ~5 blocos, 75% delas: de pé, de 2 a 5, só o toco ou caída deitada ao longo do anel); entulho solto |
 | meio-fio | o raio da ilha | o concreto (ou rachado), um bloco acima do asfalto; aqui e ali (6%) sem o de cima |
 | anel | as 8 colunas seguintes | duas faixas de 4 (como as da avenida), no sentido anti-horário visto de cima (a mão direita); o asfalto do bioma (e a alternativa em manchas, a regra da Estrada) de meio em meio bloco; o tracejado amarelo entre as faixas (o asfalto com faixa da estrada; traços de 3, 30% apagados, só no bloco inteiro); os buracos (o mesmo ruído da estrada), a borda esfarelada junto do meio-fio e da calçada, o chão do bioma tomando o anel em manchas (até 32%, mais na cidade mais destruída) e o entulho solto |
-| calçada de fora | as 3 colunas seguintes | a regra da calçada da rua (o mesmo ruído: sem a placa de cima, ou sem nada); os 8 postes de luz (dois em cada quarto, a 30° e 60° das avenidas, junto do anel, o braço para o centro): inteiro 40%, toco 25%, caído ao longo da calçada 15%, dobrado 10%, sumido 10%, na sapata de concreto |
+| calçada de fora | as 3 colunas seguintes | a regra da calçada da rua (o mesmo ruído: sem a placa de cima, ou sem nada); os 8 postes de luz (dois em cada quarto, a 30° e 60° das avenidas, junto do anel, o braço para o centro): inteiro 40%, toco 25%, caído ao longo da calçada 15%, dobrado 10%, sumido 10%, na sapata de concreto; desde as juntas em toda parte (07/10/2026), com as peças dos postes da rua (abaixo, "As juntas em toda parte") |
 | boca | na calçada de fora, nas faixas da avenida (até 5,5 do eixo) | o asfalto da avenida chegando no anel; a ilha DIVISORA no meio (o canteiro da avenida, alargando de 1,5 para 2,5 até o anel); na entrada (a mão direita de quem chega), a linha de dê a preferência na primeira fileira: a tinta branca da faixa de pedestre de través, um bloco sim, um não (sem palavra) |
 | canto | o resto do quadrado da praça (meio lado 26), fora das avenidas | o calçamento quebrado, feito como a calçada (o bloco e a laje de cima), na altura do canto (ver "A altura"): o chão do bioma ou o concreto rachado onde a placa falta (meio bloco abaixo), o entulho; debaixo de cada objeto, o bloco inteiro no lugar da laje; em cada canto, o canteiro seco de 3 por 3 (85%: a mureta de concreto com falhas, o chão do bioma e, em 60%, a árvore morta), 0 a 2 bancos virados para a rotatória (o banco do ponto de ônibus, 35% quebrados), 1 a 4 árvores mortas nas covas do calçamento (25% só o toco) e o poste (70%) perto da quina de fora |
 
@@ -660,10 +660,10 @@ Construcao, pelo desenho do prédio: `JuntasDoPoste.doVolume`) perguntam a ela:
   lab/previa_blocos.py rua|semaforo|quebrados|abrigo|lotes|antes` ([[01-ambiente]]); no jogo, `/dd postes N` e os tipos
   novos do `/dd ir_rua` ([[05-ferramentas-de-teste]]).
 - O mastro da passagem de nível ([[10-a-ferrovia]]) não tem braço: o sinal e a cruz trazem o próprio pedaço do mastro,
-  alinhado com o POSTE de cima e de baixo. Não mudou. A placa de rua (a haste de 2 px atrás da chapa) e os pilares do
-  abrigo com a cobertura já encostavam; o abrigo só com a estrutura (a viga) é que ganhou o cotovelo.
-- Ficaram de fora (outras áreas): o mastro de luz do aeroporto (ChaoDoAeroporto escreve o POSTE e a luminária direto) e
-  a luminária do metrô; usam a luminária no teto, como antes.
+  alinhado com o POSTE de cima e de baixo. A placa de rua (a haste de 2 px atrás da chapa) e os pilares do abrigo com a
+  cobertura já encostavam; o abrigo só com a estrutura (a viga) é que ganhou o cotovelo.
+- Ficaram de fora, nesse dia, os outros escritores (a rotatória, o aeroporto, o metrô, a passagem de nível): vieram logo
+  depois, em "As juntas em toda parte", abaixo.
 - **A revisão de 07/10/2026** (achados da revisão do código, conferidos e consertados):
   - a escora da mão-francesa (um dos três desenhos do cotovelo) desce 2,7 px no bloco de baixo, do lado do braço, que é o
     lado para onde a cabeça sentada olha. Na rua sem o bloco a mais, a cabeça ficava logo abaixo do cotovelo (y do pé + 3,
@@ -680,6 +680,53 @@ Construcao, pelo desenho do prédio: `JuntasDoPoste.doVolume`) perguntam a ela:
     partido com a peça TOCO_DO_POSTE (`Estabelecimentos.postePartido`, sem sortear nada: o resto do lote não muda), e o
     Construcao escreve o toco com as lascas. Debaixo de alguma coisa (o telhado do abrigo da plataforma), o cano chega
     inteiro e a segura. O mastro da bandeira, as antenas e os postes das cercas não entram (não estão partidos).
+
+### As juntas em toda parte (o resto do pedido do dono de 07/10/2026)
+Depois das juntas do poste da rua, alguns escritores ainda faziam o poste do jeito de antes, e o defeito que o dono viu
+continuava neles. Agora todos usam as peças e a regra única (os números novos são proposta do agente, ⚑):
+
+| quem escreve | o que era | o que é |
+|---|---|---|
+| a rotatória (`Rotatoria.poste`, `ObrasDaRotatoria`): os 8 postes da calçada de fora e os dos cantos | o POSTE reto até o alto, o braço deitado no vizinho (6 px de vão), a luminária no teto do bloco (6 px abaixo do braço), o toco cortado reto, o caído flutuando 6 px acima da calçada | as peças dos postes da rua (`PostesDeLuz.pecas` pelo estado, a altura, o rumo de fora e o da queda): o cotovelo, a ponta com a luminária pendurada pelo pescoço, o toco com as lascas, o caído no chão com o pé partido encostado no toco (as lascas para a queda), o dobrado (o batido da rua). O plano ganhou os materiais PECA_DO_POSTE (a forma × 4 + o rumo) e POSTE_CAIDO, e a LUMINARIA diz onde está presa; os estados, os dados e os objetos são os mesmos |
+| o aeroporto (`ChaoDoAeroporto`, `PlantaDoAeroporto.pecas`; o como, em [[12-os-aeroportos]]) | os mastros com 3 luminárias do teto soltas em volta do alto (10 px longe do cano; a do lado do chunk vizinho não nascia); o toco, a biruta e a luz de aproximação quebradas cortados retos; o mastro e a biruta caídos com o POSTE deitado na meia altura e a luminária do teto na ponta | a COROA do mastro inteiro: a cruz no alto com a ponta dos dois lados e a luminária pendurada em cada ponta; em 55%, a segunda barra logo abaixo, no outro eixo (4 luminárias); cada luminária cai em 25% e deixa a abraçadeira vazia. O toco com as lascas no alto do partido. O caído: o toco, o pé partido e o cano no chão, e a luminária caída (presa no chão) na ponta do mastro deitado inteiro. O poste partido da cerca (o trecho só com os tocos) com as lascas |
+| o metrô (`PlanoDoMetro.totem`, `ObrasDoMetro`; [[11-o-metro]]) | o totem caído: o POSTE deitado na meia altura, com o pé no chão do lote, que fica até 1 bloco fora do patamar | arrancado e deitado no patamar: o pé com a chapa da base (encostada na coluna onde ele ficava), o cano no chão e o painel |
+| a passagem de nível (`SinalizacaoDaPassagem`, `EscritorDaPassagem`; [[10-a-ferrovia]]) | o mastro sem o topo cortado reto | o alto é o toco com as lascas para o lado em que o topo caiu (sem a peça deitada, para longe do trilho) |
+
+- **A luminária caída** (a propriedade `presa` ganhou o chao): a caixa tombada de lado no chão, o vidro para um lado e o
+  pescoço arrancado para o outro; a torta, girada 22,5°, e as duas em 4 giros, sorteados pela posição. O modelo sai do
+  lab/gera_mobiliario.py; a peça LUMINARIA_CAIDA do `PostesDeLuz.Parte` (só o aeroporto a usa).
+- **O inventário** (todo uso direto do POSTE, da LUMINARIA, do POSTE_TORTO e do POSTE_CAIDO, 07/10/2026), o que ficou
+  como era e por quê:
+  - os pilares e o braço do semáforo e do abrigo (`Sinalizacao`, `Mobiliario`), os postes de luz das ruas (`Estrada`,
+    `PostesDeLuz`) e os postes dos lotes (`Construcao`, pelo desenho: o estacionamento, a praça, a igreja, o parque, a
+    estação, a plataforma, o pátio de carga, o terminal): já estavam nas juntas (acima);
+  - o mastro da passagem de nível inteiro e o pé da passagem sem cancela: sem braço, o sinal e a cruz trazem o pedaço do
+    mastro; o pé de baixo segura o resto;
+  - a cerca do aeroporto (o poste inteiro, a cada 4) e as cercas dos lotes: o poste da cerca, inteiro, sem braço; o alto
+    reto é o dele (os tocos da cerca do aeroporto é que ganharam as lascas);
+  - o poste da biruta de pé e o de aproximação inteiro: sem braço; a biruta (o pino de 2 px) e a luz de pista (a base de 6
+    px) sentam no alto do cano;
+  - o totem do metrô de pé: o cano com o painel (um bloco inteiro) em cima;
+  - o POSTE deitado dos cabos do metrô (ao longo do túnel, na passarela) e a luminária do túnel (no teto do túnel, que
+    encosta nela): não são postes, e a luminária de teto é a de sempre;
+  - as antenas (o POSTE com o vergalhão em cima), o cano da fonte e as bicas dos monumentos, o corrimão do aeroporto: não
+    são postes de luz (o desenho do prédio; o Construcao passa pela regra mesmo assim);
+  - os modelos que desenham o POSTE por dentro (o para-choque da ferrovia, o mastro da cancela no CancelaRenderer): não são
+    blocos;
+  - o mod dos carros só lê os postes (o batido no poste, os desvios), não escreve.
+- **Os testes** (na conta, pelo PLANO de cada escritor, nunca pelo mundo): a conferência das juntas (`ConferenciaDasJuntas`,
+  dos testes: a grade das peças e as regras: todo braço chega no cotovelo virado para ele ou na cruz e acaba na ponta ou na
+  partida; todo cotovelo tem o braço na frente e o cano embaixo; toda luminária presa no braço, no poste ou no chão; todo
+  cano em pé termina em alguma coisa, nunca cortado reto; nada em cima do toco; o pé do caído partido no chão e encostado
+  no toco, com as lascas para a queda; todo cano caído no chão e chegando no pé). O ConferenciaDasJuntasTest prova que ela
+  reprova os postes de antes (o inteiro, o toco, o caído, o mastro e o mastro caído de antes) e aprova os da rua, e que a
+  luminária caída encosta no chão em todos os giros. O RotatoriaTest, o PlantaDoAeroportoTest, o PlanoDoMetroTest e o
+  SinalizacaoDaPassagemTest a usam (abaixo, "Medido").
+- **As fotos** (para o integrador): `/dd postes 16` a `24` (a vitrine: as coroas, o toco, o caído, a biruta caída, a luz
+  de aproximação quebrada, o toco da cerca, o totem caído e o mastro sem o topo), `/dd metropole ir` com poste_inteiro,
+  poste_toco, poste_caido, poste_torto, poste_sumido e poste_do_canto, e `/dd aeroporto ir` com mastro, mastro_inteiro,
+  mastro_toco, mastro_caido, biruta_caida, aproximacao_quebrada e cerca_toco ([[05-ferramentas-de-teste]]). Sem o jogo:
+  `python lab/previa_blocos.py aeroporto` e `outros` (os postes da rotatória são os da rua: a cena rua).
 
 **Para o mod dos carros:** Rodovias.sinalizacaoDe(trecho) acha a sinalização de uma rua ou rodovia;
 nela, pontosDeOnibus(trecho) dá cada ponto ({estação, comprimento, lado, abrigo}) para o ônibus parado,
@@ -858,6 +905,21 @@ com o toco do cotovelo 1 px antes da face, o vão do cotovelo. As regras da revi
 toco não olham para o lado da queda", "cabeça (ou outra coisa) sentada logo abaixo do cotovelo" e "poste partido de lote
 sem a quebra"; o NomesDosBlocosTest, sem a linha do peca_do_poste.
 
+### As juntas em toda parte (07/10/2026, na conta; sem rodada no jogo)
+| o quê | medida |
+|---|---|
+| os postes de 60 rotatórias (RotatoriaTest) | os mesmos estados de antes (os dados não mudaram): inteiro 254, toco 187, caído 80, torto 65, sumido 63 (a calçada de fora e os cantos); as peças: 254 cotovelos, cada um com o braço reto e a ponta (254) e a luminária pendurada nela (254, nenhuma no teto); 267 tocos com as lascas (os partidos e os pés dos caídos); 80 pés partidos encostados no toco, com as lascas para a queda, e 129 canos caídos no chão; 65 postes tortos em cima do cano; nenhum defeito na conferência |
+| os postes de 14 aeroportos (PlantaDoAeroportoTest) | ver [[12-os-aeroportos]], "Medido": 36 coroas (13 de uma barra, 23 de duas), 85 luminárias no braço e 33 abraçadeiras vazias; 97 tocos; 33 caídos (23 com a luminária caída na ponta); 659 postes partidos da cerca com as lascas; nenhum defeito |
+| os totens do metrô de 12 metrópoles (PlanoDoMetroTest) | 123 de pé (o cano com o painel em cima) e 32 caídos, todos no patamar com o pé arrancado e o cano no chão (1 deles com o chão do lote 1 bloco fora do patamar: antes, o caído partia ali); nenhum defeito |
+| os mastros de 3.000 passagens de nível (SinalizacaoDaPassagemTest) | 4.652 inteiros (o cano até o sinal); 725 sem o topo, todos acabando no toco: 503 com o topo deitado (as lascas para ele) e 222 com o topo sumido (para longe do trilho); nenhum cano cortado reto |
+| os postes da rua (ConferenciaDasJuntasTest) | os 5 estados nos rumos (40 postes) aprovados; os postes de antes reprovados: o inteiro com 6 defeitos (o cano cortado reto, o braço solto e cortado reto nos 2 blocos, a luminária no teto), o toco cortado reto, o caído na meia altura, o mastro com 3 luminárias soltas e o mastro caído; a luminária caída encosta no chão nos 8 giros |
+
+Os testes falham de verdade (provado em 07/10/2026): com a regra das juntas desligada na rotatória (as peças retas), o
+RotatoriaTest reprova ("o braço solto, sem o cotovelo do poste nem a cruz", "o braço acaba cortado reto", "a luminária
+solta"); com a luminária do mastro no teto, o PlantaDoAeroportoTest reprova ("a luminária solta"); antes do conserto do
+totem (o pé no chão do lote), o PlanoDoMetroTest reprovava ("o cano caído solto, longe do pé do caído", num totem com o chão
+do lote 1 bloco fora do patamar). O controle fica no ConferenciaDasJuntasTest (os postes de antes).
+
 ### A rotatória do centro (07/10/2026, na conta: RotatoriaTest, SinalizacaoTest, PlacasTest)
 Sem rodada no jogo ainda: as fotos saem do `/dd metropole ir` num mundo novo (só nasce no chunk gerado depois do mod).
 
@@ -869,13 +931,16 @@ Sem rodada no jogo ainda: as fotos saem do `/dd metropole ir` num mundo novo (s�
 | os objetos | 1.599 conferidos: as árvores da ilha (de pé 270, toco 58, caídas 47), os postes da calçada de fora (inteiro 185, toco 142, caído 55, torto 47, sumido 49), os dos cantos (inteiro 69, toco 45, caído 25, torto 18, sumido 14), os bancos (inteiros 154, quebrados 72), os canteiros (com a árvore 83, secos 51) e as árvores das covas dos cantos (de pé 166, toco 49); nenhum objeto do canto a menos de 1 bloco da escada do metrô |
 | os centros desenhados | 360 (os seis tipos, os três estragos, os três tamanhos), todos diferentes, nenhum com peça solta (antes do desabar do Arquiteto); a altura máxima: obelisco e coluna 17, torre do relógio 16, equestre e escultura 12, fonte 9 |
 | a ordem das colunas | 11.236 colunas de 4 rotatórias iguais em qualquer ordem, numa planta refeita |
-| os blocos de 10 rotatórias (com o canto na altura dele) | calçada 19.477 (e 5.906 lajes), asfalto 7.416 (e 3.360 lajes), aterro 3.338, chão do bioma 2.417, concreto 1.067 (e 1.184 rachado), coberto 547, poste 510, entulho 447, tronco 330, buraco 273, tracejado amarelo 144, tinta de dê a preferência 74, luminária 47, banco 34 |
+| os blocos de 10 rotatórias (com o canto na altura dele) | calçada 19.477 (e 5.906 lajes), asfalto 7.416 (e 3.360 lajes), aterro 3.338, chão do bioma 2.417, concreto 1.067 (e 1.184 rachado), coberto 547, entulho 447, tronco 330, buraco 273, tracejado amarelo 144, tinta de dê a preferência 74, banco 34; os postes (desde as juntas em toda parte): o cano 334, as peças do poste 158, o cano caído 18, o torto 6, a luminária 47 (antes, 510 de POSTE) |
 | o mobiliário das bocas (a metrópole de teste do SinalizacaoTest e do PlacasTest) | 21 blocos de placa de dê a preferência nas 4 metrópoles do PlacasTest; as placas delas na calçada de fora ou na ilha divisora; a ferrugem de todas as placas: 715 (pouca 36%, média 42%, muita 23%) |
 
 As prévias (PreviaDaRotatoriaTest, os PNG na pasta da variável DEVILSDEN_PREVIAS): a planta de três rotatórias vista de cima
 (cada coluna pela cor do topo do plano) e as fachadas dos seis centros nos três estragos. Conferidas pelo agente em
 07/10/2026; duas mudanças saíram delas: o calçamento da ilha cobria quase toda ela (agora só em volta do centro, e o chão
 seco com as árvores no resto) e a estátua equestre era pequena perto das torres (o pedestal e o cavalo cresceram: 12 de altura).
+Cada material do plano tem a sua cor (`cadaMaterialDoPlanoTemCor`, desde 07/10/2026): na revisão das juntas em toda parte, o
+PECA_DO_POSTE e o POSTE_CAIDO estavam sem cor e todos os postes saíam no magenta de "material desconhecido"; o material novo
+sem cor agora reprova o build.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -959,7 +1024,8 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   mudou de um lado só (a Estrada e os carros perguntam a ela; o NoPosteTest confere).
 - **O braço solto do poste, ou a cabeça (a luminária) sem tocar no braço:** a peça saiu reta onde devia ser a junta.
   A regra é uma só (`JuntasDoPoste.junta`); quem a chama é a Sinalizacao (`Sinalizacao.ligar`), o
-  `PostesDeLuz.pecas` e o Construcao. Peça nova com braço que não passa por um deles fica sem junta. Modelo
+  `PostesDeLuz.pecas` (a rua e a rotatória), o `PlantaDoAeroporto.pecas` (os mastros) e o Construcao. Peça nova com braço
+  que não passa por um deles fica sem junta; escritor novo de poste: monte a grade dele na `ConferenciaDasJuntas` (dos testes). Modelo
   mexido: o JuntasDoPosteTest mede o vão (rode o lab/gera_mobiliario.py antes).
 - **Mancha de outra textura numa peça do poste:** a UV saiu de 0 a 16 (o pedaço que passa do bloco); o
   lab/gera_mobiliario.py reprova, e o cano() volta a UV para dentro.
@@ -1005,7 +1071,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   cobertura de cada grau e o número de escorridos). Confira pelo `/dd mobiliario`, pelo `/dd placas` e
   pelas fotos (roteiros m4a-ruas e m4a-placas), num mundo novo.
 - **As juntas do poste:** a regra, em JuntasDoPoste (a ordem da Forma é a do PecaDoPoste.Forma: acrescente no
-  fim); as peças quebradas, na Sinalizacao (o poste do semáforo), no PostesDeLuz.pecas e, nos lotes, no
+  fim; a rotatória, o metrô e a passagem guardam a forma pelo ordinal no plano); as peças quebradas, na Sinalizacao (o
+  poste do semáforo), no PostesDeLuz.pecas (a rua e a rotatória), no PlantaDoAeroporto.pecas, no PlanoDoMetro.totem, na
+  SinalizacaoDaPassagem (o mastro sem o topo) e, nos lotes, no
   Estabelecimentos.postePartido (o TOCO_DO_POSTE do desenho); os modelos, no
   lab/gera_mobiliario.py (as medidas que o JuntasDoPosteTest confere estão no comentário de lá). Confira pela
   prévia (lab/previa_blocos.py), pelo teste e pela vitrine (`/dd postes N`).

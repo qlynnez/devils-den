@@ -147,6 +147,9 @@ public final class Aeroportos {
 	public static final long C_MASTRO = 1353;
 	public static final long C_LUZ = 1354;
 	public static final long C_ESTILO = 1355;
+	/** As juntas em toda parte (07/10/2026): a coroa do mastro inteiro (as barras, as luminárias caídas) e as lascas dos tocos. */
+	public static final long C_COROA = 1356;
+	public static final long C_LASCAS = 1357;
 	/** Os pares (sal, canal) dos sorteios do aeroporto (o sal 0: os ruídos de coluna). Nenhum se repete (AeroportosTest). */
 	public static final long[][] CANAIS = {{SAL_AEROPORTO, C_GIRO}, {SAL_AEROPORTO, C_FOLGA}, {SAL_AEROPORTO, C_ORIENTACAO},
 			{SAL_AEROPORTO, C_COMPRIMENTO}, {SAL_AEROPORTO, C_POSICOES}, {SAL_AEROPORTO, C_TERMINAL}, {SAL_AEROPORTO, C_PORTAO},
@@ -160,7 +163,7 @@ public final class Aeroportos {
 			{SAL_AEROPORTO, C_EXPLOSAO}, {SAL_AEROPORTO, C_HANGAR_DESABADO}, {SAL_AEROPORTO, C_TORRE_PARTIDA},
 			{SAL_AEROPORTO, C_EQUIPAMENTO}, {0, R_RACHADO}, {0, R_TINTA}, {0, R_BURACO}, {0, R_DUNA}, {0, R_MONTE}, {0, R_ARBUSTO}, {0, R_CRATERA}, {0, R_FUNDO},
 			{SAL_AEROPORTO, C_DUNA}, {SAL_AEROPORTO, C_DUNA_COBERTURA}, {SAL_AEROPORTO, C_DUNA_LARGURA}, {SAL_AEROPORTO, C_MASTRO},
-			{SAL_AEROPORTO, C_LUZ}, {SAL_AEROPORTO, C_ESTILO}};
+			{SAL_AEROPORTO, C_LUZ}, {SAL_AEROPORTO, C_ESTILO}, {SAL_AEROPORTO, C_COROA}, {SAL_AEROPORTO, C_LASCAS}};
 
 	/** Os motivos de cada candidato recusado, somados no jogo todo (o /dd aeroporto contar). */
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "acesso_vulcao", "acesso_vila",

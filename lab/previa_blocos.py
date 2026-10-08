@@ -14,7 +14,11 @@ final é a foto no jogo. Criado em 07/10/2026 para as juntas do poste (o pedido 
 CENA: rua (o poste de luz inteiro, o braço e a luminária), semaforo (o poste com o braço da avenida, a segunda cabeça na
 abraçadeira e a cabeça da ponta), quebrados (o toco, o caído partido e o arrancado, a ponta partida com a cabeça no
 chão, o amassado meio e forte), abrigo (só a estrutura: os pilares e a viga), lotes (a luminária da praça no alto do
-poste, a cruz da igreja, o poste do estacionamento e o poste partido dos lotes, com as lascas) e antes (o defeito: o poste, o braço e a luminária de antes).
+poste, a cruz da igreja, o poste do estacionamento e o poste partido dos lotes, com as lascas), antes (o defeito: o poste, o braço e a luminária de antes) e,
+desde as juntas em toda parte (07/10/2026), aeroporto (o mastro com a coroa de uma barra e a de duas, com uma luminária
+caída e a abraçadeira vazia; o toco do mastro; o mastro caído com a luminária caída na ponta; a biruta caída; a luz de
+aproximação quebrada; o poste partido da cerca) e outros (o totem do metrô caído e o mastro da passagem de nível sem o
+topo; o poste da rotatória é o da rua: a cena rua).
 --desenho N escolhe o N-ésimo modelo da lista do blockstate (o sorteio pela posição do jogo) em todos os blocos.
 """
 import json
@@ -270,6 +274,27 @@ def cena(nome):
             poste(3, y, 0) for y in (0, 1, 3)] + [peca("cruz", "east", 3, 2, 0), poste(2, 2, 0, "x"), poste(4, 2, 0, "x")] + [
             poste(7, y, 0) for y in range(4)] + [peca("cotovelo", "north", 7, 4, 0), peca("ponta", "north", 7, 4, -1),
                                                  ("luminaria", {"presa": "braco"}, (7, 3, -1))]
+    if nome == "aeroporto":
+        luz = lambda x, y, z: ("luminaria", {"presa": "braco"}, (x, y, z))
+        # o mastro (mais baixo que no aeroporto) com a coroa de uma barra, de través (a cruz e as duas pontas)
+        um = [poste(0, y, 0) for y in range(5)] + [peca("cruz", "east", 0, 5, 0), peca("ponta", "east", 1, 5, 0), peca("ponta", "west", -1, 5, 0),
+                                                   luz(1, 4, 0), luz(-1, 4, 0)]
+        # a de duas barras: a de baixo no outro eixo; a luminária do sul caiu (a abraçadeira vazia)
+        dois = [poste(5, y, 0) for y in range(4)] + [peca("cruz", "north", 5, 4, 0), peca("cruz", "east", 5, 5, 0), peca("ponta", "east", 6, 5, 0),
+                                                     peca("ponta", "west", 4, 5, 0), luz(6, 4, 0), luz(4, 4, 0), peca("ponta", "north", 5, 4, -1),
+                                                     peca("ponta", "south", 5, 4, 1), luz(5, 3, -1)]
+        toco = [poste(9, 0, 0), peca("toco", "north", 9, 1, 0)]
+        caido = [peca("toco", "south", 12, 0, -2), peca("caido_partido", "south", 12, 0, -1), ("poste_caido", {"axis": "z"}, (12, 0, 0)),
+                 ("poste_caido", {"axis": "z"}, (12, 0, 1)), ("luminaria", {"presa": "chao"}, (12, 0, 2))]
+        biruta = [peca("toco", "south", 15, 0, -2), peca("caido_partido", "south", 15, 0, -1), ("poste_caido", {"axis": "z"}, (15, 0, 0)),
+                  ("poste_caido", {"axis": "z"}, (15, 0, 1))]
+        aproximacao = [poste(18, 0, 0), peca("toco", "west", 18, 1, 0)]
+        cerca = [peca("toco", "east", 21, 0, 0), poste(23, 0, 0), poste(23, 1, 0), poste(23, 2, 0)]
+        return chao(-2, 24, -3, 3) + um + dois + toco + caido + biruta + aproximacao + cerca
+    if nome == "outros":
+        # o totem do metrô caído (o pé arrancado, o cano no chão e o painel) e o mastro da passagem de nível sem o topo
+        return chao(-1, 6, -1, 4) + [peca("caido_arrancado", "south", 0, 0, 1), ("poste_caido", {"axis": "z"}, (0, 0, 2)),
+                                     ("painel_azul", {}, (0, 0, 3)), poste(4, 0, 0), poste(4, 1, 0), peca("toco", "south", 4, 2, 0)]
     raise SystemExit(f"cena desconhecida: {nome}")
 
 
