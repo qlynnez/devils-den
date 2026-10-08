@@ -58,6 +58,9 @@ class PreviaDoMetroTest {
 		CORES.put(Material.LAJE_DE_ENTULHO, new Color(160, 150, 140));
 		CORES.put(Material.ESCADA, new Color(90, 140, 200));
 		CORES.put(Material.POSTE, new Color(60, 60, 70));
+		// as juntas em toda parte (07/10/2026): o pé partido do totem caído e o cano deitado no patamar
+		CORES.put(Material.PECA_DO_POSTE, new Color(75, 75, 88));
+		CORES.put(Material.POSTE_CAIDO, new Color(48, 48, 58));
 		CORES.put(Material.VIGA, new Color(120, 70, 40));
 		CORES.put(Material.LUMINARIA, new Color(250, 250, 120));
 		CORES.put(Material.LUMINARIA_DE_TETO, new Color(255, 240, 80));
@@ -116,7 +119,8 @@ class PreviaDoMetroTest {
 				}
 			}
 			if (m != null) {
-				return CORES.get(m);
+				// o material sem cor sai no MAGENTA de alerta (o get dava null, e o setColor(null) deixava a cor do pixel anterior)
+				return CORES.getOrDefault(m, Color.MAGENTA);
 			}
 			// o chão aplainado; no canto da praça, o calçamento dele (Rotatoria.chaoDaPraca, a altura do canto)
 			return y <= this.p.rotatoria().chaoDaPraca(x, z) ? TERRA : CEU;
@@ -223,6 +227,14 @@ class PreviaDoMetroTest {
 		Povoado m = new Povoado(Povoados.Tipo.METROPOLE, 5000, -3000, raio, semente);
 		Greide g = new Greide((x, z) -> 66 + (int) (5 * Math.sin(x / 70.0) + 4 * Math.cos(z / 90.0)));
 		return PlantaDaMetropole.de(m, new Povoados(91, (x, z) -> false), g, List.of(), new double[] {25, 25, 25, 25});
+	}
+
+	/** Cada material do plano tem a sua cor: o material novo sem cor reprova aqui, em vez de sair calado na prévia. */
+	@Test
+	void cadaMaterialDoPlanoTemCor() {
+		for (Material m : Material.values()) {
+			assertTrue(CORES.containsKey(m), "o material " + m + " sem cor na prévia do metrô");
+		}
 	}
 
 	@Test

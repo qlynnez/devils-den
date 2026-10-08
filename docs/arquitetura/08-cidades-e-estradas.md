@@ -938,6 +938,9 @@ As prévias (PreviaDaRotatoriaTest, os PNG na pasta da variável DEVILSDEN_PREVI
 (cada coluna pela cor do topo do plano) e as fachadas dos seis centros nos três estragos. Conferidas pelo agente em
 07/10/2026; duas mudanças saíram delas: o calçamento da ilha cobria quase toda ela (agora só em volta do centro, e o chão
 seco com as árvores no resto) e a estátua equestre era pequena perto das torres (o pedestal e o cavalo cresceram: 12 de altura).
+Cada material do plano tem a sua cor (`cadaMaterialDoPlanoTemCor`, desde 07/10/2026): na revisão das juntas em toda parte, o
+PECA_DO_POSTE e o POSTE_CAIDO estavam sem cor e todos os postes saíam no magenta de "material desconhecido"; o material novo
+sem cor agora reprova o build.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:

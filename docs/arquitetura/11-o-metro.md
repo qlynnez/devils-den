@@ -372,7 +372,10 @@ a ilha, o funil do afundamento é mais largo em cima, o monte deixa 2 blocos liv
 a escada com a cobertura inteira e o totem de pé, na praça e na avenida, no meio e na parede do totem (o patamar do meio
 rente ao degrau de antes; o totem numa fileira só dele, depois do pilar do canto), a fileira da viga de uma estação rasa
 sem pilares (pendurada nas plataformas, no teto por cima das vias) e a ponta caída de uma baldeação funda (a rampa até
-Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto.
+Y + 5, o rachado no teto de verdade). É para o agente; quem aprova é a foto. Cada material do plano tem a sua cor
+(`cadaMaterialDoPlanoTemCor`, desde 07/10/2026; o que faltar sai no magenta de alerta): na revisão das juntas em toda parte, o
+PECA_DO_POSTE e o POSTE_CAIDO estavam sem cor, e o totem caído sumia dos cortes ao longo do acesso (a célula ficava com a cor
+da anterior).
 
 ### Os trens parados (VagoesDoMetroTest e PreviaDosVagoesDoMetroTest, 07/10/2026)
 Nas 48 cidades de teste do PlantaDoMetroTest (raio de 465 a 520; uma em quatro no relevo acidentado). O sólido de cada bloco e

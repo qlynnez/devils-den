@@ -52,6 +52,9 @@ class PreviaDaRotatoriaTest {
 		CORES.put(Material.POSTE_TORTO, new Color(0x3A3A80));
 		CORES.put(Material.LUMINARIA, new Color(0xF0F060));
 		CORES.put(Material.BANCO, new Color(0x6A3A2A));
+		// as juntas em toda parte (07/10/2026): o cotovelo, a ponta e o toco no alto do poste; o cano deitado do caído
+		CORES.put(Material.PECA_DO_POSTE, new Color(0x32326C));
+		CORES.put(Material.POSTE_CAIDO, new Color(0x24244E));
 		for (Peca p : Peca.values()) {
 			PECAS.put(p, new Color(0x9A9A9A));
 		}
@@ -84,6 +87,14 @@ class PreviaDaRotatoriaTest {
 		Path p = e != null ? Path.of(e) : Path.of(System.getProperty("java.io.tmpdir"), "devilsden-previas-rotatoria");
 		Files.createDirectories(p);
 		return p;
+	}
+
+	/** Cada material do plano tem a sua cor: o material novo sem cor reprova aqui, em vez de sair calado no MAGENTA da prévia. */
+	@Test
+	void cadaMaterialDoPlanoTemCor() {
+		for (Material m : Material.values()) {
+			assertTrue(CORES.containsKey(m), "o material " + m + " sem cor na prévia da rotatória");
+		}
 	}
 
 	@Test

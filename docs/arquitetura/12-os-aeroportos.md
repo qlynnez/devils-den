@@ -259,7 +259,7 @@ regra dos postes da rua, `PostesDeLuz.Peca` e `JuntasDoPoste`), e o `ChaoDoAerop
   parte dele (o braço e a luminária) sem ver o pé. Por isso o mastro inteiro só fica de pé onde a conta diz que o chão do pé é
   firme e livre em H (`firmeEmH`: dentro da cerca, fora da linha dela, sem a cratera, o buraco e o monte da duna em qualquer
   bioma; a mesma conta do `deitavel`, sem a rua e o lote), nos dois chunks; no chunk do pé, também o mundo (a coluna firme, e
-  a coroa só se o cano chegou inteiro). Nos 14 aeroportos de teste, 2 de 36 mastros inteiros não nascem por isso.
+  a coroa só se o cano chegou inteiro). Nos 14 aeroportos de teste, 2 de 38 mastros inteiros não nascem por isso (36 ficam de pé).
 - **O teste** (`osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua` do PlantaDoAeroportoTest): por aeroporto, numa grade só, a
   conferência das juntas (a `ConferenciaDasJuntas` dos testes, [[08-cidades-e-estradas]]) com o chão firme da conta;
   nenhuma peça em cima da de outro objeto; o chunk de cada peça vê o objeto; e a peça que cada estado pede (a cruz no alto do
@@ -389,7 +389,7 @@ tocos, C_LASCAS); os ruídos de coluna (o dado nas coordenadas, sem sal), 1340 a
 ### Na conta (PlantaDoAeroportoTest, as juntas em toda parte, 07/10/2026: os postes dos 14 aeroportos do mundo 11)
 | o quê | medida |
 |---|---|
-| os mastros (36 inteiros, 38 tocos, 31 caídos) | 2 inteiros sem o chão firme pela conta (não nascem); 36 coroas, 13 de uma barra e 23 de duas: 59 cruzes, 118 pontas, 85 luminárias penduradas e 33 abraçadeiras vazias (a luminária caiu); nenhuma luminária no teto |
+| os mastros (38 inteiros no plano, 38 tocos, 31 caídos) | 2 inteiros sem o chão firme pela conta (não nascem): 36 de pé, 36 coroas, 13 de uma barra e 23 de duas: 59 cruzes, 118 pontas, 85 luminárias penduradas e 33 abraçadeiras vazias (a luminária caiu); nenhuma luminária no teto |
 | os caídos (31 mastros e 2 birutas) | o toco no pé com as lascas para a queda; 32 pés partidos (um caído não coube deitado: só o toco) e 361 canos no chão firme da conta; 23 com a luminária caída na ponta (os deitados inteiros), 10 sem ela |
 | os outros postes | 20 birutas de pé (o cano reto com a biruta em cima) e 2 caídas; 96 luzes de aproximação inteiras e 26 quebradas (o toco no alto); ao todo, 97 tocos com as lascas e nenhum cano cortado reto |
 | a cerca | 659 postes partidos com as lascas (o trecho só com os tocos) e 5.861 inteiros |
