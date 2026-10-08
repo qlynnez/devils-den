@@ -171,6 +171,85 @@ class RotatoriaTest {
 		assertEquals(4 * cidades().size(), bocas);
 	}
 
+	/** O topo nominal da calçada (a de fora, a da avenida e o calçamento do canto: o bloco e a laje, sem o estrago) onde o greide é h. */
+	private static double calcada(double h) {
+		return degrau(h) + 0.5;
+	}
+
+	@Test
+	void oCantoEncontraACalcadaEAAvenidaSemDegrau() {
+		// ⛑ 07/10/2026, a revisão: o canto no chão aplainado (as quatro linhas da grade em volta, com as ruas de longe) ficava até
+		// 2 blocos acima da calçada de fora, perto das diagonais (17 de 60 cidades): um platô com uma parede de aterro em volta da
+		// rotatória. Mede, de cada coluna do canto para as quatro vizinhas, o topo nominal (sem a placa que falta): a calçada de
+		// fora, a calçada da avenida (fora do círculo, a Estrada), o próprio canto e, além do quadrado, o chão aplainado dos
+		// quintais (este em degraus de 1, como o de toda a cidade)
+		int p = PlantaDaMetropole.PRACA;
+		Map<String, Integer> pares = new TreeMap<>();
+		Map<String, Double> maior = new TreeMap<>();
+		Map<String, Integer> deUm = new TreeMap<>();
+		for (PlantaDaMetropole pl : cidades()) {
+			Rotatoria r = pl.rotatoria();
+			for (int u = -p; u <= p; u++) {
+				for (int v = -p; v <= p; v++) {
+					int x = r.cx() + u;
+					int z = r.cz() + v;
+					if (r.zona(x, z) != Zona.CANTO) {
+						assertTrue(Double.isNaN(r.alturaDoCanto(x, z)), "a altura do canto fora do canto em " + x + "," + z);
+						continue;
+					}
+					double canto = calcada(r.alturaDoCanto(x, z));
+					// o plano da coluna segue a mesma altura: o nominal, meio bloco abaixo onde a placa falta, meio acima debaixo
+					// de um objeto (o bloco inteiro no lugar da laje); a escada do metrô sobe no mesmo chão
+					Coluna c = r.coluna(x, z);
+					assertTrue(Math.abs(c.topo() - canto) <= 0.5, "o plano do canto fora da altura dele em " + x + "," + z + ": " + c.topo()
+							+ " e " + canto);
+					assertEquals((int) Math.floor(r.alturaDoCanto(x, z)) + 1, r.chaoParaOMetro(x, z), "o chão do metrô no canto");
+					for (int[] n : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+						int un = u + n[0];
+						int vn = v + n[1];
+						int xn = x + n[0];
+						int zn = z + n[1];
+						Zona b = r.zona(xn, zn);
+						String tipo;
+						double outro;
+						if (b == Zona.CALCADA) {
+							tipo = "calcada_de_fora";
+							outro = calcada(r.altura(xn, zn));
+						} else if (b == Zona.CANTO) {
+							tipo = "canto";
+							outro = calcada(r.alturaDoCanto(xn, zn));
+						} else if (Math.abs(un) > p || Math.abs(vn) > p) {
+							tipo = "quintal";
+							outro = pl.chaoDaPlanta(xn, zn) + 1;
+						} else {
+							// a calçada da avenida fora do círculo (a Estrada: o greide da avenida, as colunas 6 e 7 do eixo)
+							assertEquals(Zona.FORA, b, "o canto encosta em " + b + " em " + xn + "," + zn);
+							boolean norteSul = Math.abs(un) <= 7;
+							assertTrue(Math.abs(norteSul ? un : vn) >= 6, "o canto encosta na pista da avenida em " + xn + "," + zn);
+							tipo = "calcada_da_avenida";
+							outro = calcada(pl.alturaNaLinha(norteSul, 0, (norteSul ? zn : xn) + 0.5));
+						}
+						double d = Math.abs(canto - outro);
+						pares.merge(tipo, 1, Integer::sum);
+						maior.merge(tipo, d, Math::max);
+						if (d >= 1) {
+							deUm.merge(tipo, 1, Integer::sum);
+						}
+						if (!tipo.equals("quintal")) {
+							assertTrue(d <= 0.5, "degrau de " + d + " do canto (" + x + "," + z + ") para a " + tipo + " (" + xn + "," + zn + ")");
+						} else {
+							assertTrue(d <= 1, "degrau de " + d + " do canto (" + x + "," + z + ") para o quintal (" + xn + "," + zn + ")");
+						}
+					}
+				}
+			}
+		}
+		System.out.printf("[medida] o canto e as vizinhas em %d metrópoles: os pares %s, o maior degrau %s, os de 1 bloco ou mais %s%n",
+				cidades().size(), pares, maior, deUm);
+		assertTrue(pares.getOrDefault("calcada_de_fora", 0) > 100 * cidades().size(), "poucos pares do canto com a calçada: " + pares);
+		assertTrue(pares.getOrDefault("calcada_da_avenida", 0) > 10 * cidades().size(), "poucos pares do canto com a avenida: " + pares);
+	}
+
 	@Test
 	void nadaDeAguaEAFonteESeca() {
 		for (Material m : Material.values()) {

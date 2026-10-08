@@ -400,12 +400,18 @@ uma. Do centro (o cruzamento das duas avenidas da cruz) para fora, pela distânc
 | anel | as 8 colunas seguintes | duas faixas de 4 (como as da avenida), no sentido anti-horário visto de cima (a mão direita); o asfalto do bioma (e a alternativa em manchas, a regra da Estrada) de meio em meio bloco; o tracejado amarelo entre as faixas (o asfalto com faixa da estrada; traços de 3, 30% apagados, só no bloco inteiro); os buracos (o mesmo ruído da estrada), a borda esfarelada junto do meio-fio e da calçada, o chão do bioma tomando o anel em manchas (até 32%, mais na cidade mais destruída) e o entulho solto |
 | calçada de fora | as 3 colunas seguintes | a regra da calçada da rua (o mesmo ruído: sem a placa de cima, ou sem nada); os 8 postes de luz (dois em cada quarto, a 30° e 60° das avenidas, junto do anel, o braço para o centro): inteiro 40%, toco 25%, caído ao longo da calçada 15%, dobrado 10%, sumido 10%, na sapata de concreto |
 | boca | na calçada de fora, nas faixas da avenida (até 5,5 do eixo) | o asfalto da avenida chegando no anel; a ilha DIVISORA no meio (o canteiro da avenida, alargando de 1,5 para 2,5 até o anel); na entrada (a mão direita de quem chega), a linha de dê a preferência na primeira fileira: a tinta branca da faixa de pedestre de través, um bloco sim, um não (sem palavra) |
-| canto | o resto do quadrado da praça (meio lado 26), fora das avenidas | o calçamento quebrado no chão aplainado (o chão do bioma onde a placa falta, concreto rachado, entulho); em cada canto, o canteiro seco de 3 por 3 (85%: a mureta de concreto com falhas, o chão do bioma e, em 60%, a árvore morta), 0 a 2 bancos virados para a rotatória (o banco do ponto de ônibus, 35% quebrados), 1 a 4 árvores mortas nas covas do calçamento (25% só o toco) e o poste (70%) perto da quina de fora |
+| canto | o resto do quadrado da praça (meio lado 26), fora das avenidas | o calçamento quebrado, feito como a calçada (o bloco e a laje de cima), na altura do canto (ver "A altura"): o chão do bioma ou o concreto rachado onde a placa falta (meio bloco abaixo), o entulho; debaixo de cada objeto, o bloco inteiro no lugar da laje; em cada canto, o canteiro seco de 3 por 3 (85%: a mureta de concreto com falhas, o chão do bioma e, em 60%, a árvore morta), 0 a 2 bancos virados para a rotatória (o banco do ponto de ônibus, 35% quebrados), 1 a 4 árvores mortas nas covas do calçamento (25% só o toco) e o poste (70%) perto da quina de fora |
 
 - **A altura:** o anel segue as avenidas, sem degrau: em cada coluna, a altura de cada uma das quatro avenidas na projeção da
   coluna nela, com pesos pelo ângulo (só ela até 25° dela, nada a partir de 65°). Na boca, só a avenida dela pesa: o anel
   encontra o asfalto da avenida na mesma altura (o RotatoriaTest mede: de coluna para coluna, nunca mais que meio bloco). O
-  canto fica no chão aplainado (o dos quintais).
+  canto (`Rotatoria.alturaDoCanto`) parte da altura do anel junto do círculo (a mesma da calçada de fora e, ao longo da
+  avenida, a do greide dela) e chega na do chão aplainado (o dos quintais de fora) na última coluna do quadrado, com a
+  mistura suave (smoothstep) pela distância ao longo do raio. ⛑ 07/10/2026, a revisão: o canto ficava todo no chão aplainado
+  (a média das quatro linhas da grade em volta, com as ruas de longe), e perto das diagonais subia até 2 blocos acima da
+  calçada de fora (em 17 de 60 cidades): um platô com uma parede de aterro em volta da rotatória. O RotatoriaTest mede o
+  canto contra a calçada de fora, a calçada da avenida e o próprio canto (nunca mais que meio bloco) e contra o chão de fora
+  do quadrado (até 1 bloco, os degraus do próprio chão aplainado).
 - **O centro** (`Monumentos`; o Predio ROTATORIA, a plataforma calçada de 11 a 15 de lado no meio da ilha, no piso mais alto do
   chão dela; a Construcao enche a fundação e põe o desenho; os 'andares' do Predio guardam o tipo). O tipo de cada cidade:
   FONTE 35%, OBELISCO 15%, COLUNA 15%, EQUESTRE 15%, RELOGIO 10%, ESCULTURA 10%; o estrago: inteiro, danificado ou arruinado
@@ -427,7 +433,9 @@ uma. Do centro (o cruzamento das duas avenidas da cruz) para fora, pela distânc
   Nenhum semáforo no anel (o centro nunca foi cruzamento para a Sinalizacao).
 - **Os carros do anel** e o que bateu na ilha são do mod Carros (NaRotatoria, [[09-os-carros]]).
 - **O metrô da praça** sobe nos cantos ([[11-o-metro]], "Os acessos"): debaixo do círculo a escada é sempre coberta (o plano
-  dela fica um abaixo do asfalto), e o mobiliário dos cantos foge do lote dela.
+  dela fica um abaixo do asfalto), no canto ela sobe no calçamento dele (`Rotatoria.chaoDaPraca`, a altura do canto), e o
+  mobiliário dos cantos foge do lote dela. Nenhum afundamento do metrô abre o círculo (`Rotatoria.encostaNaRoda`: vira
+  monte).
 - **Os sorteios:** a semente da metrópole com o sal da rotatória (Rotatoria.SAL), nos canais 1500 a 1549 (a tabela CANAIS;
   o RotatoriaTest confere); os ruídos de coluna também nessa faixa; a calçada e os buracos usam os ruídos da estrada (14 e
   18), para a calçada de fora e o anel casarem com as da avenida.
@@ -765,10 +773,11 @@ Sem rodada no jogo ainda: as fotos saem do `/dd metropole ir` num mundo novo (s�
 |---|---|
 | 60 metrópoles de raio 380 a 520 (uma em quatro no relevo acidentado) | todas com a rotatória e o centro (nenhuma praça de calçada); os centros FONTE 15, COLUNA 15, EQUESTRE 11, OBELISCO 7, ESCULTURA 7, RELOGIO 5; o estrago inteiro 14, danificado 30, arruinado 16; a ilha de raio 10, 11 e 12 em 18, 24 e 18; de 43 a 47 blocos de uma calçada à outra |
 | as bocas e a altura | as 240 bocas chegam no anel (a faixa da avenida atravessa a calçada até o asfalto do anel) e o asfalto da boca fica no máximo meio bloco do da avenida logo fora do círculo; nos 94.800 pares de colunas vizinhas do anel e das bocas, o maior degrau é meio bloco |
-| os objetos | 1.602 conferidos: as árvores da ilha (de pé 270, toco 58, caídas 47), os postes da calçada de fora (inteiro 185, toco 142, caído 55, torto 47, sumido 49), os dos cantos (inteiro 69, toco 45, caído 25, torto 18, sumido 14), os bancos (inteiros 154, quebrados 72), os canteiros (com a árvore 81, secos 57) e as árvores das covas dos cantos (de pé 162, toco 52); nenhum objeto do canto a menos de 1 bloco da escada do metrô |
+| o canto e as vizinhas (desde a revisão de 07/10/2026) | de cada coluna do canto para as quatro vizinhas, o topo da calçada sem o estrago: 6.720 pares com a calçada de fora, 2.400 com a calçada da avenida e 208.992 de canto para canto, o maior degrau meio bloco; 9.120 com o chão aplainado de fora do quadrado, o maior 1 bloco (262 pares: os degraus do próprio chão aplainado). Antes (o canto no chão aplainado), a revisão mediu degraus de 1,5 a 2 blocos em 178 pares de 17 cidades; com o canto no chão aplainado, o teste novo reprova (conferido) |
+| os objetos | 1.599 conferidos: as árvores da ilha (de pé 270, toco 58, caídas 47), os postes da calçada de fora (inteiro 185, toco 142, caído 55, torto 47, sumido 49), os dos cantos (inteiro 69, toco 45, caído 25, torto 18, sumido 14), os bancos (inteiros 154, quebrados 72), os canteiros (com a árvore 83, secos 51) e as árvores das covas dos cantos (de pé 166, toco 49); nenhum objeto do canto a menos de 1 bloco da escada do metrô |
 | os centros desenhados | 360 (os seis tipos, os três estragos, os três tamanhos), todos diferentes, nenhum com peça solta (antes do desabar do Arquiteto); a altura máxima: obelisco e coluna 17, torre do relógio 16, equestre e escultura 12, fonte 9 |
 | a ordem das colunas | 11.236 colunas de 4 rotatórias iguais em qualquer ordem, numa planta refeita |
-| os blocos de 10 rotatórias | calçada 14.892, asfalto 7.416 (e 3.360 lajes), aterro 3.338, chão do bioma 2.318, concreto 1.067 (e 956 rachado), coberto 547, poste 511, entulho 447, tronco 327, buraco 273, tracejado amarelo 144, tinta de dê a preferência 74, luminária 47, banco 34 |
+| os blocos de 10 rotatórias (com o canto na altura dele) | calçada 19.477 (e 5.906 lajes), asfalto 7.416 (e 3.360 lajes), aterro 3.338, chão do bioma 2.417, concreto 1.067 (e 1.184 rachado), coberto 547, poste 510, entulho 447, tronco 330, buraco 273, tracejado amarelo 144, tinta de dê a preferência 74, luminária 47, banco 34 |
 | o mobiliário das bocas (a metrópole de teste do SinalizacaoTest e do PlacasTest) | 21 blocos de placa de dê a preferência nas 4 metrópoles do PlacasTest; as placas delas na calçada de fora ou na ilha divisora; a ferrugem de todas as placas: 715 (pouca 36%, média 42%, muita 23%) |
 
 As prévias (PreviaDaRotatoriaTest, os PNG na pasta da variável DEVILSDEN_PREVIAS): a planta de três rotatórias vista de cima
@@ -804,6 +813,9 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Degrau entre a avenida e a rotatória, ou no anel:** os pesos pelo ângulo da Rotatoria.altura mudaram (a boca tem de
   pesar só a avenida dela) ou a avenida deixou de ir em linha reta entre as esquinas. O RotatoriaTest mede a boca e cada par
   de colunas vizinhas do asfalto (nunca mais que meio bloco).
+- **O canto da praça num platô, com uma parede de aterro em volta da calçada da rotatória:** a Rotatoria.alturaDoCanto
+  deixou de partir da altura do anel junto do círculo (o canto voltou para o chão aplainado das quatro linhas da grade). O
+  RotatoriaTest (`oCantoEncontraACalcadaEAAvenidaSemDegrau`) mede cada vizinha do canto.
 - **A avenida passando por cima do anel, ou um poste no meio do anel:** a coluna da rotatória não saiu da lista das ruas (o
   ObrasDaRotatoria roda antes do laço das ruas no Estrada.place e apaga a coluna).
 - **Peça solta no monumento:** um desenho dos Monumentos deixou algo sem apoio; o Arquiteto faz desabar (vira entulho), e o
@@ -881,7 +893,7 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   m3c3-metropoles). Mudar a INCLINACAO muda o piso de todos os prédios da metrópole e o tanto de
   corte e aterro na borda.
 - **A rotatória do centro:** as medidas (a ilha, o anel, a calçada, o meio lado da praça, PlantaDaMetropole.PRACA), as zonas,
-  a altura e o plano de cada coluna em Rotatoria; os desenhos do centro em Monumentos (as chances de cada tipo em CHANCES); a
+  a altura e o plano de cada coluna em Rotatoria (a do canto em alturaDoCanto); os desenhos do centro em Monumentos (as chances de cada tipo em CHANCES); a
   escrita em ObrasDaRotatoria; as placas e as faixas das bocas em Sinalizacao.rotatoria; os carros em NaRotatoria (o mod
   Carros). Mudar o PRACA muda os quarteirões perto do centro (o aparado), a margem dos lotes, a dos carros e a do mobiliário, e
   o lugar da escada do metrô da praça. Confira pelo RotatoriaTest, pelas prévias (PreviaDaRotatoriaTest: a planta de cima e as

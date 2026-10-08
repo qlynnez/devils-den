@@ -357,17 +357,24 @@ public final class PlantaDoMetro {
 			if (d.tipo() != TipoDeDesabamento.AFUNDAMENTO) {
 				continue;
 			}
-			Linha l = this.linhas.get(d.linha());
-			int m = d.meio();
-			int la = d.lado() * 2;
-			int lb = d.lado() * 5;
-			int xa = l.x(m - 2, la);
-			int xb = l.x(m + 2, lb);
-			int za = l.z(m - 2, la);
-			int zb = l.z(m + 2, lb);
-			r.add(new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb), d.linha()});
+			int[] b = buracoDoAfundamento(this.linhas.get(d.linha()), d.meio(), d.lado());
+			r.add(new int[] {b[0], b[1], b[2], b[3], d.linha()});
 		}
 		return r;
+	}
+
+	/**
+	 * O retângulo {x0, z0, x1, z1} onde o afundamento de meio 'meio' abre a pista: as fileiras meio − 2 a meio + 2, nas laterais
+	 * 2 a 5 do lado dele (o funil do PlanoDoMetro.afundamento).
+	 */
+	private static int[] buracoDoAfundamento(Linha l, int meio, int lado) {
+		int la = lado * 2;
+		int lb = lado * 5;
+		int xa = l.x(meio - 2, la);
+		int xb = l.x(meio + 2, lb);
+		int za = l.z(meio - 2, la);
+		int zb = l.z(meio + 2, lb);
+		return new int[] {Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb)};
 	}
 
 	/** O metrô tem algo (o túnel, as estações, os acessos) no retângulo? */
@@ -1251,19 +1258,24 @@ public final class PlantaDoMetro {
 			boolean rasa = l.classe() == Classe.RASA;
 			TipoDeDesabamento tipo = u < (rasa ? 0.35 : 0.55) ? TipoDeDesabamento.CORTADO : u < (rasa ? 0.7 : 1) ? TipoDeDesabamento.MONTE
 					: TipoDeDesabamento.AFUNDAMENTO;
+			int lado = this.dado(l.semente(), w, C_LADO_DO_AFUNDAMENTO) < 0.5 ? -1 : 1;
 			if (tipo == TipoDeDesabamento.AFUNDAMENTO) {
 				int meio = Math.floorDiv(s0 + s1, 2 * q) * q + q / 2;
 				int desliza = meio - (s0 + s1) / 2;
+				// ⛑ 07/10/2026, a revisão: na linha do centro sem a estação da praça (nenhuma caixa o afasta), o meio da quadra
+				// do centro (q/2) punha o buraco na boca da rotatória; debaixo do círculo dela nada abre o céu: vira monte
+				Rotatoria rot = planta.rotatoria();
+				int[] buraco = buracoDoAfundamento(l, (s0 + desliza + s1 + desliza) / 2, lado);
 				if (meioDaQuadra(planta, l, meio) && s0 + desliza >= l.de() + 8
 						&& s1 + desliza <= l.ate() - 8 && longeDasCaixas(daLinha, s0 + desliza, s1 + desliza, 8)
-						&& !this.pertoDeCruzamento(l, s0 + desliza, s1 + desliza, q, 12)) {
+						&& !this.pertoDeCruzamento(l, s0 + desliza, s1 + desliza, q, 12)
+						&& (rot == null || !rot.encostaNaRoda(buraco[0], buraco[1], buraco[2], buraco[3]))) {
 					s0 += desliza;
 					s1 += desliza;
 				} else {
 					tipo = TipoDeDesabamento.MONTE;
 				}
 			}
-			int lado = this.dado(l.semente(), w, C_LADO_DO_AFUNDAMENTO) < 0.5 ? -1 : 1;
 			this.desabamentos.add(new Desabamento(l.numero(), s0, s1, tipo, lado, Povoados.mistura(l.semente() ^ w * 0x632BE59BD9B4E019L)));
 		}
 		for (int w = Math.floorDiv(l.de(), 64); w <= Math.floorDiv(l.ate(), 64); w++) {

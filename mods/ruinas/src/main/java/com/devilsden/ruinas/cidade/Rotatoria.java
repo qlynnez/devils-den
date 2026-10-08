@@ -40,6 +40,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * A ALTURA: o anel segue o chão aplainado (as avenidas), sem degrau: em cada coluna, a altura de cada uma das quatro
  * avenidas na projeção da coluna nela, com pesos pelo ângulo (1 até 25° da avenida, 0 a partir de 65°). Na boca, só a avenida
  * dela pesa: o anel encontra o asfalto da avenida na mesma altura. A tinta só na pista de bloco inteiro (como a da estrada).
+ * O canto, calçado como a calçada, vai da altura do anel junto do círculo à do chão aplainado na borda do quadrado
+ * (alturaDoCanto), sem degrau para a calçada de fora nem para a da avenida.
  *
  * Os sorteios: a semente da metrópole com o SAL, nos canais 1500 a 1549 (a tabela CANAIS; o RotatoriaTest confere). ⚑ Todos
  * os números são proposta do agente, para o dono ajustar pelas fotos. Nada de água: a fonte é seca ([[agua-nao-gerada]]).
@@ -267,8 +269,40 @@ public final class Rotatoria {
 	}
 
 	/**
+	 * A altura de referência do canto da praça na coluna (x, z) (o y com fração, como a do asfalto: o calçamento do canto é o
+	 * da calçada, o bloco nela e a laje de cima, meio bloco acima do asfalto). ⛑ 07/10/2026, a revisão: o canto ficava no chão
+	 * aplainado (PlantaDaMetropole.chaoDaPlanta, a média das quatro linhas da grade em volta, com as ruas de longe) e a
+	 * calçada de fora na altura do anel (só as duas avenidas da cruz); perto das diagonais, o canto subia até 2 blocos acima da
+	 * calçada, um platô com uma parede de aterro em volta da rotatória. Agora: junto do círculo, a do anel (alturaRelativa, a
+	 * mesma da calçada de fora e, ao longo da avenida, a do greide dela); na última coluna do quadrado, a do chão aplainado (a
+	 * dos quintais de fora); no meio, a mistura suave (smoothstep) pela distância ao longo do raio, do círculo até a borda do
+	 * quadrado. O RotatoriaTest mede: do canto para a calçada de fora, para a calçada da avenida e de canto para canto, nunca
+	 * mais que meio bloco. Fora do canto, NaN.
+	 */
+	public double alturaDoCanto(int x, int z) {
+		int u = x - this.cx;
+		int v = z - this.cz;
+		return this.zonaRelativa(u, v) == Zona.CANTO ? this.alturaDoCantoRelativa(u, v) : Double.NaN;
+	}
+
+	private double alturaDoCantoRelativa(int u, int v) {
+		double a = this.alturaRelativa(u, v);
+		double e = this.planta.asfaltoEm(this.cx + u + 0.5, this.cz + v + 0.5);
+		if (Double.isNaN(e)) {
+			return a;
+		}
+		double rho = Math.hypot(u, v);
+		double r0 = this.calcada + 0.5;
+		// onde o raio do centro por (u, v) passa pela última coluna do quadrado (o meio lado PRACA, em u ou em v)
+		double r1 = PlantaDaMetropole.PRACA * rho / Math.max(Math.abs(u), Math.abs(v));
+		double t = Math.max(0, Math.min(1, (rho - r0) / (r1 - r0)));
+		return a + (e - a) * t * t * (3 - 2 * t);
+	}
+
+	/**
 	 * A coluna (x, z) do braço k (a avenida: 0 leste, 1 sul, 2 oeste, 3 norte) a 's' blocos do centro e na lateral 'l' (positiva
-	 * à esquerda de quem sai; a entrada, a mão direita de quem chega, é a negativa).
+	 * à direita de quem sai, à esquerda de quem chega: no braço leste, l = z − cz, e o sul, +z, é a direita de quem vai para
+	 * leste; a entrada, a mão direita de quem chega, é a negativa).
 	 */
 	public int[] noBraco(int k, int s, int l) {
 		int[] d = direcao(k);
@@ -290,7 +324,10 @@ public final class Rotatoria {
 		};
 	}
 
-	/** A avenida (o braço) da coluna relativa (u, v): o de |lateral| menor; {k, estação, lateral}; a lateral cresce à esquerda de quem sai. */
+	/**
+	 * A avenida (o braço) da coluna relativa (u, v): o de |lateral| menor; {k, estação, lateral}; a lateral cresce à direita de
+	 * quem sai (à esquerda de quem chega; a entrada, a mão direita de quem chega, é a negativa: entrada).
+	 */
 	static int[] braco(int u, int v) {
 		int k;
 		if (Math.abs(v) <= Math.abs(u)) {
@@ -353,15 +390,31 @@ public final class Rotatoria {
 		return Math.hypot(x - this.cx, z - this.cz) < this.calcada + 0.5;
 	}
 
+	/** Alguma coluna do retângulo fica dentro do círculo (naRoda)? A coluna dele mais perto do centro decide. */
+	public boolean encostaNaRoda(int x0, int z0, int x1, int z1) {
+		return this.naRoda(Math.max(x0, Math.min(x1, this.cx)), Math.max(z0, Math.min(z1, this.cz)));
+	}
+
 	/**
 	 * O chão para o acesso do metrô (PlantaDoMetro) na coluna: dentro do círculo, um abaixo do bloco do asfalto (a casca da
-	 * escada fica debaixo do anel e da calçada, que não abrem); no canto da praça e fora dela, o chão aplainado.
+	 * escada fica debaixo do anel e da calçada, que não abrem); fora dele, o chaoDaPraca (o canto na altura dele).
 	 */
 	public int chaoParaOMetro(int x, int z) {
 		if (this.naRoda(x, z)) {
 			return (int) Math.floor(this.altura(x, z)) - 1;
 		}
-		return this.planta.chaoDaPlanta(x, z);
+		return this.chaoDaPraca(x, z);
+	}
+
+	/**
+	 * O y do bloco de cima do chão numa coluna fora do círculo: no canto da praça, o do calçamento dele (a laje ou o bloco
+	 * inteiro de cima, um acima do ⌊alturaDoCanto⌋); fora do canto (a avenida, além do quadrado), o chão aplainado
+	 * (PlantaDaMetropole.chaoDaPlanta). É o chão da escada do metrô fora do círculo (chaoParaOMetro): o patamar de cima fica
+	 * no mesmo chão do calçamento em volta.
+	 */
+	public int chaoDaPraca(int x, int z) {
+		double h = this.alturaDoCanto(x, z);
+		return Double.isNaN(h) ? this.planta.chaoDaPlanta(x, z) : (int) Math.floor(h) + 1;
 	}
 
 	// ------------------------------------------------------------------------------------------- o plano da coluna
@@ -422,12 +475,25 @@ public final class Rotatoria {
 				}
 			}
 			case CANTO -> {
-				// o calçamento quebrado do canto, no chão aplainado (o mesmo dos quintais)
-				int y = this.planta.chaoDaPlanta(x, z);
+				// o calçamento quebrado do canto, feito como a calçada (o bloco e, em cima, a laje ou o bloco inteiro) na altura do
+				// canto (alturaDoCanto: a do anel junto do círculo, a do chão aplainado na borda do quadrado; ⛑ 07/10/2026, a
+				// revisão). Onde a placa falta, o chão do bioma ou o concreto rachado só no bloco de baixo (meio bloco abaixo de onde
+				// ficaria a laje); debaixo de um objeto, o bloco inteiro em cima (a laje não segura o pé, como na sapata do poste)
+				double ac = this.alturaDoCantoRelativa(u, v);
+				int hc = (int) Math.floor(ac);
+				boolean inteiro = ac - hc >= 0.5 || objeto != null;
 				double r = d.ruido(x, z, 2.5, R_CANTO);
-				f.add(new Faixa(y, y, r < 0.1 ? Material.SOLO : r > 0.86 ? Material.CONCRETO_RACHADO : Material.CALCADA, 0));
+				Material m = r < 0.1 ? Material.SOLO : r > 0.86 ? Material.CONCRETO_RACHADO : Material.CALCADA;
+				f.add(new Faixa(hc, hc, m, 0));
+				if (m == Material.CALCADA) {
+					f.add(new Faixa(hc + 1, hc + 1, inteiro ? Material.CALCADA : Material.LAJE_DE_CALCADA, 0));
+				} else if (inteiro) {
+					f.add(new Faixa(hc + 1, hc + 1, m, 0));
+				}
 				if (objeto == null && d.dado(x, z, R_ENTULHO) < this.entulho * 3) {
-					solto.add(new Faixa(y + 1, y + 1, d.dado(x, z, R_COBERTO) < 0.3 ? Material.ENTULHO : Material.LAJE_DE_ENTULHO, 0));
+					// o entulho solto: em cima do bloco inteiro (o topo inteiro) ou no lugar da laje (o topo e meio)
+					int ys = (int) Math.floor(topo(f) + 1e-9);
+					solto.add(new Faixa(ys, ys, d.dado(x, z, R_COBERTO) < 0.3 ? Material.ENTULHO : Material.LAJE_DE_ENTULHO, 0));
 				}
 			}
 			default -> {
@@ -549,8 +615,15 @@ public final class Rotatoria {
 		return false;
 	}
 
-	/** O y de cima do chão da coluna, sem os objetos (o pé de um objeto fica nele). */
+	/**
+	 * O y de cima do chão da coluna, sem os objetos (o pé de um objeto fica nele). No canto, o de cima do bloco inteiro que a
+	 * coluna ganha debaixo do objeto (a placa que falta ou a laje não mudam o pé).
+	 */
 	private int pe(int x, int z) {
+		double canto = this.alturaDoCanto(x, z);
+		if (!Double.isNaN(canto)) {
+			return (int) Math.floor(canto) + 2;
+		}
 		Coluna c = this.coluna(x, z);
 		return c == null ? Integer.MIN_VALUE : (int) Math.ceil(c.topo() - 1e-9);
 	}
