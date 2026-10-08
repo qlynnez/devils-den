@@ -15,9 +15,22 @@ import com.devilsden.ruinas.estrada.FormasDoTrilho.Forma;
  * ÚNICA da bitola: o TRILHO, a passagem, o para-choque e (no M4A1b) os truques dos trens leem daqui.
  *
  * <b>O bloco dono</b> desenha, por cima do lastro: os dormentes (1 px acima do lastro), os dois trilhos (2 × 2 px, em cima
- * dos dormentes) e, com nível n &gt; 0, a caixa do lastro de 2n px. O desenho passa até 1,4 bloco para as colunas
- * vizinhas, que só têm lastro. A altura vai de 2 em 2 px: o topo do lastro em px absolutos (T) dá o bloco
- * {@link #blocoDoTopo} e o nível {@link #nivelDoTopo}.
+ * dos dormentes) e a LAJE do lastro, a cama da via na largura da coroa ({@link #MEIA_LAJE} de cada lado do eixo: as
+ * colunas vizinhas da coroa ficam 1 ou 2 px abaixo dela, {@link #topoDaVizinha}). O desenho passa até 1,6 bloco para as
+ * colunas vizinhas.
+ *
+ * <b>A via contínua</b> (o ajuste do dono de 07/10/2026, antes do M4A2: "É essencial que a transição entre blocos em níveis
+ * diferentes seja fluida"): o topo do lastro do dono não é mais plano. Ele sobe em linha reta, ao longo do eixo, da altura
+ * na borda de ENTRADA do passo (a ponta −u da forma) até a da borda de SAÍDA (a +u), e o dono vizinho começa exatamente na
+ * altura em que este acaba: as bordas são px inteiros, a mesma conta dos dois lados (ObrasDoTrilho.topoNaBorda). Cada
+ * caixa leva o gradiente do plano (gx, gz: px de subida por px andado), e o cliente inclina os vértices
+ * ({@link #deformar}): o lastro, os dormentes e os trilhos sobem juntos, também através da divisa vertical dos blocos (o
+ * bloco cujo topo chega a 17 px encontra o vizinho que começa em 1 px do bloco de cima). Na dobra, cada meio passo tem o
+ * seu plano, com a mesma subida por px de eixo; a laje dos dois meios se encontra na meia-esquadria do vértice.
+ * O estado do bloco guarda o NÍVEL (o topo mais baixo das duas bordas, de 2 a 17 px acima do pé do bloco:
+ * {@link #linhaDoDono}, {@link #nivelDoDono}) e a RAMPA (saída − entrada, em px: −2 a 2 na reta, −1 a 1 na curva).
+ * As colunas de camadas (as vizinhas, o lastro e o cascalho) continuam de 2 em 2 px: {@link #blocoDoTopo} e
+ * {@link #nivelDoTopo}.
  *
  * <b>O sinal do giro</b> ({@link #anguloDoJogo}, a lição a-convencao-do-sinal-mora-num-lugar-so): uma caixa nasce ao
  * longo de +x e gira em volta do eixo +y do jogo pelo ângulo dado; o giro do jogo (FaceBakery, Quaternionf.rotationAxis)
@@ -36,8 +49,15 @@ public final class GeometriaDoTrilho {
 	public static final double DORMENTE_ALTO = 1;
 	/** O topo do trilho, acima do topo do lastro (px). */
 	public static final double TOPO_DO_TRILHO = DORMENTE_ALTO + TRILHO_ALTO;
-	/** As formas de curva ficam 0,05 px abaixo: onde um dormente da curva cruza um da reta (a agulha), não brigam. */
+	/** Os dormentes das formas de curva ficam 0,05 px abaixo: onde um dormente da curva cruza um da reta (a agulha), não brigam. */
 	public static final double ABAIXO_NA_CURVA = 0.05;
+	/**
+	 * A laje das formas de curva fica 0,2 px abaixo (proposta do agente, a via contínua): na agulha, a laje do desvio (uma
+	 * corda) passa por cima da da linha (uma reta) por uns 10 blocos, no mesmo plano, e as duas brigariam (0,05 px ainda
+	 * pisca de longe). Na emenda de uma reta com uma corda da mesma via sobra um degrau de 0,2 px na laje, que não se vê; o
+	 * trilho emenda exato (ele não desce na curva).
+	 */
+	public static final double ABAIXO_DA_LAJE_NA_CURVA = 0.2;
 	/** A espessura de uma camada do lastro (px) e quantos níveis cabem no bloco do trilho (0 a 7). */
 	public static final int CAMADA = 2;
 	public static final int NIVEIS = 8;
@@ -65,9 +85,33 @@ public final class GeometriaDoTrilho {
 	 * do agente: o passo normal vai de 7,5 a 10 px; só as dobras com a diagonal passam disto, com 12,5).
 	 */
 	public static final double VAO_NO_VERTICE = 11;
+	/**
+	 * A laje do lastro do dono vai até isto (px) de cada lado do eixo: a coroa (1,5 bloco) mais meio px, para a face de lado
+	 * da laje ficar na frente da face de lado da vizinha (o mesmo plano, na reta, brigaria). Proposta do agente.
+	 */
+	public static final double MEIA_LAJE = 24.5;
+	/** A laje em faixas de no máximo isto (px) de largura e de comprimento: a textura do lastro não estica (a UV vai de 0 a 16). */
+	public static final double FAIXA_DA_LAJE = 17;
+	/** O topo do lastro do dono fica de NIVEL_DO_DONO_DE a NIVEL_DO_DONO_DE + NIVEIS_DO_DONO − 1 px (2 a 17) acima do pé do bloco dele. */
+	public static final int NIVEL_DO_DONO_DE = 2;
+	public static final int NIVEIS_DO_DONO = 16;
+	/** A rampa (px, saída − entrada) que o estado guarda: até 2 na reta (o metrô, 1 em 8: 2 px por bloco), até 1 na curva (1 em 30). */
+	public static final int RAMPA_DA_RETA = 2;
+	public static final int RAMPA_DA_CURVA = 1;
+	/** O para-choque (sempre plano): a altura a (0 a 7) é o topo do lastro em NIVEL_DO_DONO_DE + 2·a px. */
+	public static final int ALTURAS_DO_PARA_CHOQUE = 8;
+	/**
+	 * A caixa da OCLUSÃO dos donos (o TRILHO, o TRILHO_NA_CURVA e o PARA_CHOQUE) vai no máximo até aqui (px): nunca o bloco
+	 * cheio. Com 16 ou 17 px a caixa do lastro é o bloco cheio, e o jogo trata o bloco como opaco (isSolidRender, a luz 0
+	 * guardada na posição dele); o modelo da via, sem a oclusão de ambiente, acende pela luz da própria posição toda face que
+	 * não fica rente a uma face do bloco (as inclinadas, as das caixas giradas, os lados dos trilhos e dos dormentes), e elas
+	 * sairiam escuras: a divisa da rampa, o pátio inteiro (nível 16) e o para-choque de altura 7 (⛑ 07/10/2026, a revisão da
+	 * via contínua; antes o nível ia só até 14 px). A colisão e o apoio continuam até o nível.
+	 */
+	public static final int TOPO_DA_OCLUSAO = 15;
 
-	/** A peça de cada caixa: escolhe a textura e as faixas de UV. */
-	public enum Peca { LASTRO, DORMENTE, DORMENTE_PODRE, TRILHO, TALA, PISO, TRILHO_EMBUTIDO, SULCO, POSTE, VIGA }
+	/** A peça de cada caixa: escolhe a textura e as faixas de UV. LAJE: a laje do lastro do dono (a cama da coroa). */
+	public enum Peca { LASTRO, DORMENTE, DORMENTE_PODRE, TRILHO, TALA, PISO, TRILHO_EMBUTIDO, SULCO, POSTE, VIGA, LAJE }
 
 	/** As faces de uma caixa, no referencial dela (o comprimento ao longo de +x): OESTE é a ponta de trás, LESTE a da frente. */
 	public enum Lado { CIMA, BAIXO, NORTE, SUL, OESTE, LESTE }
@@ -79,11 +123,35 @@ public final class GeometriaDoTrilho {
 	 * Uma caixa: o meio da base (cx, y0, cz), comprida ao longo de (ux, uz) (unitário), 'largura' de través e 'altura'
 	 * para cima. 'inclinacao' (graus, quase sempre 0) gira a caixa em volta do eixo z, pela aresta de baixo da ponta de
 	 * trás: só no trilho solto erguido, e então (ux, uz) = (1, 0) e o rumo vai no giro do modelo inteiro.
+	 * A via contínua: (gx, gz) é o gradiente do plano da via (px de subida por px andado em x e em z): todo vértice da caixa
+	 * sobe gx·(x − cx) + gz·(z − cz), e y0 é a base no meio (cx, cz). 'vertice' (só na laje da dobra, senão null): {vx, vz,
+	 * ax, az, bx, bz, ponta}: o vértice da dobra, as direções dos dois meios passos (a que chega e a que sai) e a ponta da
+	 * caixa que fica nele (+1 a da frente, −1 a de trás); os cantos dessa ponta vão para a meia-esquadria ({@link #deformar}).
 	 */
 	public record Caixa(double cx, double y0, double cz, double ux, double uz, double comprimento, double largura, double altura, Peca peca,
-			double inclinacao) {
+			double inclinacao, double gx, double gz, double[] vertice) {
+		public Caixa(double cx, double y0, double cz, double ux, double uz, double comprimento, double largura, double altura, Peca peca,
+				double inclinacao) {
+			this(cx, y0, cz, ux, uz, comprimento, largura, altura, peca, inclinacao, 0, 0, null);
+		}
+
 		public Caixa(double cx, double y0, double cz, double ux, double uz, double comprimento, double largura, double altura, Peca peca) {
 			this(cx, y0, cz, ux, uz, comprimento, largura, altura, peca, 0);
+		}
+
+		/** A caixa é plana (nenhum vértice sobe nem anda)? Então o cliente a assa como um elemento comum. */
+		public boolean plana() {
+			return this.gx == 0 && this.gz == 0 && this.vertice == null;
+		}
+
+		/** A base da caixa (px) acima do ponto (x, z), pelo plano (no meio, y0). */
+		public double baseEm(double x, double z) {
+			return this.y0 + this.gx * (x - this.cx) + this.gz * (z - this.cz);
+		}
+
+		/** O topo da caixa (px) acima do ponto (x, z), pelo plano. */
+		public double topoEm(double x, double z) {
+			return this.baseEm(x, z) + this.altura;
 		}
 
 		public float anguloDoJogo() {
@@ -118,6 +186,45 @@ public final class GeometriaDoTrilho {
 
 		double uz() {
 			return (this.ez - this.sz) / Math.hypot(this.ex - this.sx, this.ez - this.sz);
+		}
+
+		double comprimento() {
+			return Math.hypot(this.ex - this.sx, this.ez - this.sz);
+		}
+	}
+
+	/**
+	 * O PLANO DA VIA no dono: o topo do lastro sobe 'g' px por px de eixo, da entrada (a ponta S do primeiro pedaço) à
+	 * saída; cada pedaço tem o seu plano, inclinado ao longo dele, e os dois se encontram no vértice da dobra. Plano (g = 0)
+	 * na passagem de nível e no para-choque.
+	 */
+	private record Plano(List<Pedaco> eixo, double entrada, double g) {
+		static Plano plano(List<Pedaco> eixo, double altura) {
+			return new Plano(eixo, altura, 0);
+		}
+
+		/** O topo do lastro (px) no começo do pedaço k. */
+		double inicio(int k) {
+			return k == 0 ? this.entrada : this.entrada + this.g * this.eixo.get(0).comprimento();
+		}
+
+		/** O topo do lastro (px) acima de (x, z), pelo plano do pedaço k. */
+		double em(int k, double x, double z) {
+			Pedaco p = this.eixo.get(k);
+			return this.inicio(k) + this.g * ((x - p.sx()) * p.ux() + (z - p.sz()) * p.uz());
+		}
+
+		double gx(int k) {
+			return this.g * this.eixo.get(k).ux();
+		}
+
+		double gz(int k) {
+			return this.g * this.eixo.get(k).uz();
+		}
+
+		/** Uma caixa do pedaço k com o meio da base em (cx, cz), 'acima' px acima do topo do lastro ali, inclinada pelo plano. */
+		Caixa caixa(int k, double cx, double acima, double cz, double ux, double uz, double comprimento, double largura, double altura, Peca peca) {
+			return new Caixa(cx, this.em(k, cx, cz) + acima, cz, ux, uz, comprimento, largura, altura, peca, 0, this.gx(k), this.gz(k), null);
 		}
 	}
 
@@ -156,6 +263,95 @@ public final class GeometriaDoTrilho {
 	/** A altura (px) de n camadas do LASTRO e do CASCALHO (de 1 a 8). */
 	public static int alturaDasCamadas(int camadas) {
 		return CAMADA * camadas;
+	}
+
+	// ======================================================================= o dono na via contínua (07/10/2026)
+	/**
+	 * O bloco (y) do dono cujo topo do lastro mais baixo (a borda mais baixa do passo) é sMin px absolutos: o nível fica de 2
+	 * a 17 px acima do pé dele. Nunca 0 ou 1: o topo da cama cheia de baixo (o pé do bloco) ficaria no plano da laje, e as
+	 * vizinhas (1 ou 2 px abaixo, {@link #topoDaVizinha}) cairiam no bloco de baixo do dono.
+	 */
+	public static int linhaDoDono(int sMin) {
+		return Math.floorDiv(sMin - NIVEL_DO_DONO_DE, 16);
+	}
+
+	/** O nível do dono (px acima do pé do bloco dele, de 2 a 17) para o topo mais baixo sMin. */
+	public static int nivelDoDono(int sMin) {
+		return sMin - 16 * linhaDoDono(sMin);
+	}
+
+	/**
+	 * O topo (px, par: as camadas) da coluna vizinha da coroa cujo dono mais baixo que encosta nela tem o topo do lastro em
+	 * s px: 1 ou 2 px abaixo da laje do dono, nunca no plano dela (as duas faces de cima brigariam).
+	 */
+	public static int topoDaVizinha(int s) {
+		return CAMADA * Math.floorDiv(s - 1, CAMADA);
+	}
+
+	/** A rampa máxima (px) que o bloco guarda: a reta (TRILHO) ou a curva (TRILHO_NA_CURVA). */
+	public static int rampaMaxima(boolean curva) {
+		return curva ? RAMPA_DA_CURVA : RAMPA_DA_RETA;
+	}
+
+	/** Quantos valores tem a ALTURA do bloco (o nível × a rampa): 80 na reta, 48 na curva. */
+	public static int alturas(boolean curva) {
+		return NIVEIS_DO_DONO * (2 * rampaMaxima(curva) + 1);
+	}
+
+	/** A ALTURA do estado (o número salvo no bloco) do nível (2 a 17 px) e da rampa (px). */
+	public static int altura(boolean curva, int nivel, int rampa) {
+		int r = rampaMaxima(curva);
+		if (nivel < NIVEL_DO_DONO_DE || nivel >= NIVEL_DO_DONO_DE + NIVEIS_DO_DONO || Math.abs(rampa) > r) {
+			throw new IllegalArgumentException("nível " + nivel + " ou rampa " + rampa + " fora do bloco " + (curva ? "da curva" : "da reta"));
+		}
+		return (nivel - NIVEL_DO_DONO_DE) * (2 * r + 1) + rampa + r;
+	}
+
+	/** O nível (px) da ALTURA. */
+	public static int nivelDaAltura(boolean curva, int altura) {
+		return NIVEL_DO_DONO_DE + altura / (2 * rampaMaxima(curva) + 1);
+	}
+
+	/** A rampa (px) da ALTURA. */
+	public static int rampaDaAltura(boolean curva, int altura) {
+		int r = rampaMaxima(curva);
+		return altura % (2 * r + 1) - r;
+	}
+
+	/** O topo do lastro (px no bloco) do para-choque de altura a (0 a 7). */
+	public static int nivelDoParaChoque(int altura) {
+		return NIVEL_DO_DONO_DE + CAMADA * altura;
+	}
+
+	/**
+	 * O topo (px) da caixa da oclusão de um dono com o lastro em 'nivel' px: o próprio nível, cortado em
+	 * {@link #TOPO_DA_OCLUSAO} (o dono nunca é opaco). Começa no pé do bloco: o topo do bloco de baixo continua escondido.
+	 */
+	public static int topoDaOclusao(int nivel) {
+		return Math.min(nivel, TOPO_DA_OCLUSAO);
+	}
+
+	/**
+	 * ⚑ O vértice de uma caixa como o jogo o desenha (px no bloco): a caixa plana (o FaceBakery já girou), depois a subida
+	 * pelo plano da via (gx, gz) e, na laje da dobra, os cantos da ponta que fica no vértice levados para a meia-esquadria
+	 * (a mesma conta dos trilhos: os dois meios da laje se encontram sem fresta nem sobra). O cliente (ModelosDosTrilhos)
+	 * e os testes usam esta conta, e só ela.
+	 */
+	public static double[] deformar(Caixa c, double x, double y, double z) {
+		double ny = y + c.gx() * (x - c.cx()) + c.gz() * (z - c.cz());
+		double[] v = c.vertice();
+		if (v == null) {
+			return new double[] {x, ny, z};
+		}
+		double ao = (x - c.cx()) * c.ux() + (z - c.cz()) * c.uz();
+		if (Math.abs(ao - v[6] * c.comprimento() / 2) > 1e-3) {
+			return new double[] {x, ny, z};
+		}
+		// o lado o do ponto em relação ao eixo do próprio meio passo, levado para a paralela a o na meia-esquadria
+		double o = -(x - v[0]) * c.uz() + (z - v[1]) * c.ux();
+		double n1x = -v[3], n1z = v[2], n2x = -v[5], n2z = v[4];
+		double cos = v[2] * v[4] + v[3] * v[5];
+		return new double[] {v[0] + o * (n1x + n2x) / (1 + cos), ny, v[1] + o * (n1z + n2z) / (1 + cos)};
 	}
 
 	/** Quantos dormentes por passo do eixo: 3 na diagonal (a cada 7,54 px), 2 nas outras (a cada 8 a 10 px). */
@@ -201,23 +397,76 @@ public final class GeometriaDoTrilho {
 				new Pedaco(8, 8, 8 + hb * b[0], 8 + hb * b[1], 2 * hb, nb, 0.5, 1));
 	}
 
-	/**
-	 * As caixas do bloco dono (TRILHO e TRILHO_NA_CURVA) da forma global, no nível n (0 a 7), com ou sem os trilhos (sem:
-	 * o trilho arrancado, só os dormentes) e a variante (só a reta tem as outras; a curva usa NORMAL).
-	 */
-	public static List<Caixa> doDono(int forma, int nivel, boolean trilhos, Variante variante) {
-		boolean curva = !FormasDoTrilho.eReta(forma);
-		double base = CAMADA * nivel - (curva ? ABAIXO_NA_CURVA : 0);
-		List<Caixa> s = new ArrayList<>();
-		if (nivel > 0) {
-			s.add(new Caixa(8, 0, 8, 1, 0, 16, 16, CAMADA * nivel, Peca.LASTRO));
+	/** O comprimento do eixo da forma dentro do dono (px): o passo inteiro, ou os dois meios passos da dobra. */
+	public static double comprimentoDoPasso(int forma) {
+		double l = 0;
+		for (Pedaco p : eixo(forma)) {
+			l += p.comprimento();
 		}
+		return l;
+	}
+
+	/**
+	 * As pontas do eixo da forma no dono (px no bloco): {x, z} da ENTRADA (a ponta −u, onde o topo do lastro vale o da
+	 * borda de entrada) e {x, z} da SAÍDA.
+	 */
+	public static double[][] pontasDoPasso(int forma) {
+		List<Pedaco> e = eixo(forma);
+		Pedaco a = e.get(0), b = e.get(e.size() - 1);
+		return new double[][] {{a.sx(), a.sz()}, {b.ex(), b.ez()}};
+	}
+
+	/**
+	 * As caixas do bloco dono (TRILHO e TRILHO_NA_CURVA) da forma global, com o topo do lastro de 'nivel' px (o mais baixo
+	 * das duas bordas, de 2 a 17) e a 'rampa' (px, saída − entrada), com ou sem os trilhos (sem: o trilho arrancado, só os
+	 * dormentes) e a variante (só a reta tem as outras; a curva usa NORMAL). A laje do lastro, os dormentes e os trilhos
+	 * sobem juntos pelo plano da via (a via contínua, a classe).
+	 */
+	public static List<Caixa> doDono(int forma, int nivel, int rampa, boolean trilhos, Variante variante) {
+		boolean curva = !FormasDoTrilho.eReta(forma);
+		double entrada = nivel + Math.max(0, -rampa), saida = nivel + Math.max(0, rampa);
 		List<Pedaco> eixo = eixo(forma);
-		dormentes(s, eixo, base, variante);
+		Plano plano = new Plano(eixo, entrada, (saida - entrada) / comprimentoDoPasso(forma));
+		List<Caixa> s = new ArrayList<>();
+		laje(s, eixo, plano, Math.max(entrada, saida), curva ? ABAIXO_DA_LAJE_NA_CURVA : 0);
+		dormentes(s, eixo, plano, curva ? -ABAIXO_NA_CURVA : 0, variante);
 		if (trilhos) {
-			trilhos(s, eixo, base + DORMENTE_ALTO, TRILHO_ALTO, TRILHO_LARGO, MEIA_BITOLA, Peca.TRILHO, variante);
+			// o trilho em cima do plano (não desce na curva: emenda exato com o da reta)
+			trilhos(s, eixo, plano, DORMENTE_ALTO, TRILHO_ALTO, TRILHO_LARGO, MEIA_BITOLA, Peca.TRILHO, variante);
 		}
 		return s;
+	}
+
+	/**
+	 * A laje do lastro: em cada pedaço do eixo, da ponta dele à outra e de −MEIA_LAJE a +MEIA_LAJE de lado, com o topo no
+	 * plano da via e a base 'espessura' px abaixo (o topo mais alto do passo: a base nunca passa do pé do bloco, e cobre o
+	 * topo das vizinhas). Em faixas de até FAIXA_DA_LAJE (a textura não estica). Na dobra, a ponta de cada meio que fica no
+	 * vértice vai para a meia-esquadria (o vertice da caixa, {@link #deformar}).
+	 */
+	private static void laje(List<Caixa> s, List<Pedaco> eixo, Plano plano, double espessura, double abaixo) {
+		int faixas = (int) Math.ceil(2 * MEIA_LAJE / FAIXA_DA_LAJE);
+		double largura = 2 * MEIA_LAJE / faixas;
+		for (int k = 0; k < eixo.size(); k++) {
+			Pedaco p = eixo.get(k);
+			double l = p.comprimento(), ux = p.ux(), uz = p.uz(), nx = -uz, nz = ux;
+			int partes = (int) Math.ceil(l / FAIXA_DA_LAJE - 1e-9);
+			double comprimento = l / partes;
+			for (int j = 0; j < partes; j++) {
+				double ao = (j + 0.5) * comprimento;
+				int ponta = eixo.size() == 1 ? 0 : k == 0 && j == partes - 1 ? 1 : k == 1 && j == 0 ? -1 : 0;
+				double[] vertice = null;
+				if (ponta != 0) {
+					Pedaco a = eixo.get(0), b = eixo.get(1);
+					vertice = new double[] {a.ex(), a.ez(), a.ux(), a.uz(), b.ux(), b.uz(), ponta};
+				}
+				for (int f = 0; f < faixas; f++) {
+					double lado = -MEIA_LAJE + (f + 0.5) * largura;
+					double cx = p.sx() + ux * ao + nx * lado, cz = p.sz() + uz * ao + nz * lado;
+					s.add(new Caixa(cx, plano.em(k, cx, cz) - abaixo - espessura, cz, ux, uz, comprimento, largura, espessura, Peca.LAJE, 0,
+							plano.gx(k), plano.gz(k), vertice));
+				}
+			}
+		}
 	}
 
 	/**
@@ -226,7 +475,7 @@ public final class GeometriaDoTrilho {
 	 * 45° ele ficaria a 5 px do vizinho (um dormente dobrado) e, sem ele, sobraria um vão de 12,5 px. Entra um no MEIO do
 	 * vão, de través ao pedaço onde cai (no vértice exato, de través à bissetriz): os vãos ficam de 6,3 px.
 	 */
-	private static void dormentes(List<Caixa> s, List<Pedaco> eixo, double base, Variante variante) {
+	private static void dormentes(List<Caixa> s, List<Pedaco> eixo, Plano plano, double acima, Variante variante) {
 		List<Caixa> d = new ArrayList<>();
 		double antes = 0, depois = 0;
 		int doPrimeiro = 0;
@@ -243,7 +492,7 @@ public final class GeometriaDoTrilho {
 				primeiro = Math.min(primeiro, f);
 				ultimo = Math.max(ultimo, f);
 				double u = (f - p.f0()) * p.seg();
-				d.add(dormente(p.sx() + ux * u, p.sz() + uz * u, ux, uz, base));
+				d.add(dormente(plano, k, p.sx() + ux * u, p.sz() + uz * u, ux, uz, acima));
 			}
 			if (eixo.size() > 1) {
 				if (k == 0) {
@@ -260,18 +509,19 @@ public final class GeometriaDoTrilho {
 			Caixa meio;
 			if (Math.abs(m) < 1e-9) {
 				double bx = a.ux() + b.ux(), bz = a.uz() + b.uz(), l = Math.hypot(bx, bz);
-				meio = dormente(8, 8, bx / l, bz / l, base);
+				meio = dormente(plano, 0, 8, 8, bx / l, bz / l, acima);
 			} else if (m > 0) {
-				meio = dormente(8 + b.ux() * m, 8 + b.uz() * m, b.ux(), b.uz(), base);
+				meio = dormente(plano, 1, 8 + b.ux() * m, 8 + b.uz() * m, b.ux(), b.uz(), acima);
 			} else {
-				meio = dormente(8 + a.ux() * m, 8 + a.uz() * m, a.ux(), a.uz(), base);
+				meio = dormente(plano, 0, 8 + a.ux() * m, 8 + a.uz() * m, a.ux(), a.uz(), acima);
 			}
 			d.add(doPrimeiro, meio);
 		}
 		for (int i = 0; i < d.size(); i++) {
 			Caixa c = d.get(i);
 			if (variante == Variante.PODRE && i == 0) {
-				c = new Caixa(c.cx(), c.y0(), c.cz(), c.ux(), c.uz(), c.comprimento(), c.largura(), c.altura(), Peca.DORMENTE_PODRE);
+				c = new Caixa(c.cx(), c.y0(), c.cz(), c.ux(), c.uz(), c.comprimento(), c.largura(), c.altura(), Peca.DORMENTE_PODRE, 0, c.gx(), c.gz(),
+						null);
 			}
 			if (variante == Variante.FALTANDO && i == d.size() - 1) {
 				continue;
@@ -280,16 +530,17 @@ public final class GeometriaDoTrilho {
 		}
 	}
 
-	/** Um dormente com o meio em (x, z), de través à via de rumo (ux, uz). */
-	private static Caixa dormente(double x, double z, double ux, double uz, double base) {
-		return new Caixa(x, base, z, -uz, ux, 2 * MEIO_DORMENTE, DORMENTE_LARGO, DORMENTE_ALTO, Peca.DORMENTE);
+	/** Um dormente do pedaço k com o meio em (x, z), de través à via de rumo (ux, uz), apoiado no plano. */
+	private static Caixa dormente(Plano plano, int k, double x, double z, double ux, double uz, double acima) {
+		return plano.caixa(k, x, acima, z, -uz, ux, 2 * MEIO_DORMENTE, DORMENTE_LARGO, DORMENTE_ALTO, Peca.DORMENTE);
 	}
 
 	/**
-	 * Os dois trilhos (ou os boletos embutidos, ou os sulcos) a 'meia' px do eixo, de y0 a y0 + altura. No vértice da
-	 * dobra os dois pedaços se encontram em meia-esquadria: no ponto onde as duas paralelas se cruzam.
+	 * Os dois trilhos (ou os boletos embutidos, ou os sulcos) a 'meia' px do eixo, 'acima' px acima do plano da via e
+	 * 'altura' de alto. No vértice da dobra os dois pedaços se encontram em meia-esquadria: no ponto onde as duas paralelas
+	 * se cruzam (ali o plano de cada meio difere do outro em até 0,2 px, dentro do bloco; nas bordas do passo, nunca).
 	 */
-	private static void trilhos(List<Caixa> s, List<Pedaco> eixo, double y0, double altura, double largura, double meia, Peca peca,
+	private static void trilhos(List<Caixa> s, List<Pedaco> eixo, Plano plano, double acima, double altura, double largura, double meia, Peca peca,
 			Variante variante) {
 		for (int lado = -1; lado <= 1; lado += 2) {
 			double o = lado * meia;
@@ -308,16 +559,16 @@ public final class GeometriaDoTrilho {
 				}
 				if (variante == Variante.FLAMBADO) {
 					double[] meio = {(a[0] + b[0]) / 2 + FLAMBAGEM * nx, (a[1] + b[1]) / 2 + FLAMBAGEM * nz};
-					s.add(entre(a, meio, y0, largura, altura, peca));
-					s.add(entre(meio, b, y0, largura, altura, peca));
+					s.add(entre(plano, i, a, meio, acima, largura, altura, peca));
+					s.add(entre(plano, i, meio, b, acima, largura, altura, peca));
 				} else {
-					s.add(entre(a, b, y0, largura, altura, peca));
+					s.add(entre(plano, i, a, b, acima, largura, altura, peca));
 				}
 				if (variante == Variante.JUNTA && i == 0) {
 					// a junta (as talas aparafusadas dos dois lados do trilho), no começo do passo: metade dela fica no dono de trás
 					for (int t = -1; t <= 1; t += 2) {
 						double d = t * (largura / 2 + 0.25);
-						s.add(new Caixa(a[0] + d * nx, y0, a[1] + d * nz, ux, uz, 6, 0.5, 1.5, Peca.TALA));
+						s.add(plano.caixa(i, a[0] + d * nx, acima, a[1] + d * nz, ux, uz, 6, 0.5, 1.5, Peca.TALA));
 					}
 				}
 			}
@@ -331,7 +582,13 @@ public final class GeometriaDoTrilho {
 		return new double[] {a.ex() + o * (n1x + n2x) / (1 + cos), a.ez() + o * (n1z + n2z) / (1 + cos)};
 	}
 
-	/** A caixa ao longo do segmento de a a b (x, z). */
+	/** A caixa ao longo do segmento de a a b (x, z), 'acima' px acima do plano do pedaço k. */
+	private static Caixa entre(Plano plano, int k, double[] a, double[] b, double acima, double largura, double altura, Peca peca) {
+		double dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
+		return plano.caixa(k, (a[0] + b[0]) / 2, acima, (a[1] + b[1]) / 2, dx / l, dz / l, l, largura, altura, peca);
+	}
+
+	/** A caixa plana ao longo do segmento de a a b (x, z). */
 	private static Caixa entre(double[] a, double[] b, double y0, double largura, double altura, Peca peca) {
 		double dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz);
 		return new Caixa((a[0] + b[0]) / 2, y0, (a[1] + b[1]) / 2, dx / l, dz / l, l, largura, altura, peca);
@@ -357,8 +614,9 @@ public final class GeometriaDoTrilho {
 		List<Caixa> s = new ArrayList<>();
 		s.add(new Caixa(8, 0, 8, 1, 0, 16, 16, h, Peca.PISO));
 		List<Pedaco> eixo = eixo(forma);
-		trilhos(s, eixo, h + ACIMA_DO_PISO - 1, 1, TRILHO_LARGO, MEIA_BITOLA, Peca.TRILHO_EMBUTIDO, Variante.NORMAL);
-		trilhos(s, eixo, h + ACIMA_DO_PISO / 2 - 1, 1, SULCO_LARGO, MEIA_BITOLA - (TRILHO_LARGO + SULCO_LARGO) / 2, Peca.SULCO, Variante.NORMAL);
+		Plano plano = Plano.plano(eixo, h);
+		trilhos(s, eixo, plano, ACIMA_DO_PISO - 1, 1, TRILHO_LARGO, MEIA_BITOLA, Peca.TRILHO_EMBUTIDO, Variante.NORMAL);
+		trilhos(s, eixo, plano, ACIMA_DO_PISO / 2 - 1, 1, SULCO_LARGO, MEIA_BITOLA - (TRILHO_LARGO + SULCO_LARGO) / 2, Peca.SULCO, Variante.NORMAL);
 		return s;
 	}
 
@@ -370,21 +628,21 @@ public final class GeometriaDoTrilho {
 	}
 
 	/**
-	 * As caixas do PARA_CHOQUE de rumo r: a via chega de −u e acaba no bloco. Os dormentes e os trilhos do passo (os
-	 * trilhos até o meio dos postes), os dois postes sobre os trilhos e a viga atravessada na frente deles, na altura do
-	 * engate (acima do boleto). 'u' aponta para onde o trem pararia.
+	 * As caixas do PARA_CHOQUE de rumo r e altura a (o topo do lastro em 2 + 2a px, plano): a via chega de −u e acaba no
+	 * bloco. A laje do lastro (a mesma do dono, MEIA_LAJE de cada lado), os dormentes e os trilhos do passo (os trilhos até
+	 * o meio dos postes), os dois postes sobre os trilhos e a viga atravessada na frente deles, na altura do engate (acima do
+	 * boleto). 'u' aponta para onde o trem pararia.
 	 */
-	public static List<Caixa> doParaChoque(int rumo, int nivel) {
+	public static List<Caixa> doParaChoque(int rumo, int altura) {
 		double[] u = rumoDoParaChoque(rumo);
 		int direcao = FormasDoTrilho.direcao((int) Math.round(u[0] * 2), (int) Math.round(u[1] * 2));
-		double h = meioPasso(direcao), base = CAMADA * nivel;
+		double h = meioPasso(direcao), base = nivelDoParaChoque(altura);
 		double nx = -u[1], nz = u[0];
 		List<Caixa> s = new ArrayList<>();
-		if (nivel > 0) {
-			s.add(new Caixa(8, 0, 8, 1, 0, 16, 16, base, Peca.LASTRO));
-		}
 		Pedaco p = new Pedaco(8 - h * u[0], 8 - h * u[1], 8 + h * u[0], 8 + h * u[1], 2 * h, dormentesPorPasso(direcao), 0, 1);
-		dormentes(s, List.of(p), base, Variante.NORMAL);
+		Plano plano = Plano.plano(List.of(p), base);
+		laje(s, List.of(p), plano, base, 0);
+		dormentes(s, List.of(p), plano, 0, Variante.NORMAL);
 		double topo = base + DORMENTE_ALTO;
 		// o poste vai de 2 a 6 px ao longo de u (o meio em c, logo atrás da viga); o trilho acaba no MEIO dele: a ponta do
 		// trilho no fundo do poste (u = 6) brigava com a face de trás dele (⛑ 07/10/2026, a revisão da rodada 1b)
@@ -437,6 +695,16 @@ public final class GeometriaDoTrilho {
 				case CIMA, BAIXO -> new float[] {0, 0, 16, 16};
 				default -> new float[] {0, 16 - alto, 16, 16};
 			};
+			// a laje: a textura do lastro sem esticar (a faixa tem até FAIXA_DA_LAJE); a base fica dentro da cama e das vizinhas
+			case LAJE -> {
+				float largo = (float) Math.min(16, c.largura());
+				yield switch (lado) {
+					case CIMA -> new float[] {0, 0, comprido, largo};
+					case NORTE, SUL -> new float[] {0, 16 - alto, comprido, 16};
+					case OESTE, LESTE -> new float[] {0, 16 - alto, largo, 16};
+					case BAIXO -> null;
+				};
+			}
 			case DORMENTE -> switch (lado) {
 				case CIMA -> new float[] {0, 0, 16, 4};
 				case NORTE, SUL -> new float[] {0, 4, 16, 5};
@@ -476,13 +744,19 @@ public final class GeometriaDoTrilho {
 		};
 	}
 
-	/** A face fica no contorno do bloco (o lastro e o piso alinhados): o cliente a esconde quando o vizinho a cobre. */
+	/**
+	 * A face fica no contorno do bloco (o lastro e o piso alinhados, dentro do bloco): o cliente a esconde quando o vizinho a
+	 * cobre. A laje nunca: ela passa para as vizinhas, e o vizinho cheio esconderia a face inteira.
+	 */
 	public static boolean colada(Caixa c, Lado lado) {
-		if (!c.alinhada() || (c.peca() != Peca.LASTRO && c.peca() != Peca.PISO)) {
+		if (!c.alinhada() || !c.plana() || (c.peca() != Peca.LASTRO && c.peca() != Peca.PISO)) {
 			return false;
 		}
 		double x0 = c.cx() - c.comprimento() / 2, x1 = c.cx() + c.comprimento() / 2;
 		double z0 = c.cz() - c.largura() / 2, z1 = c.cz() + c.largura() / 2;
+		if (x0 < 0 || x1 > 16 || z0 < 0 || z1 > 16) {
+			return false;
+		}
 		return switch (lado) {
 			case BAIXO -> c.y0() == 0;
 			case CIMA -> c.y0() + c.altura() == 16;

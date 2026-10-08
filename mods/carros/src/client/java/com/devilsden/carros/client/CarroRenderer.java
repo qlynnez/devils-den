@@ -141,6 +141,8 @@ public class CarroRenderer implements BlockEntityRenderer<CarroBlockEntity> {
 				t.resetPose();
 				t.visible = !mec.solto(k) && be.rodas() != 2;
 				t.yRot = (float) Math.toRadians(mec.giro(k));
+				// a inclinação positiva sobe a ponta da frente (-z) do truque: no modelo (X e Y trocados), xRot negativo
+				t.xRot = (float) -Math.toRadians(mec.inclina(k));
 			}
 		}
 		int corre = be.tipo().corre;

@@ -5,13 +5,11 @@ import java.util.List;
 import java.util.Map;
 
 import com.devilsden.ruinas.estrada.FerroviaNoChao;
-import com.devilsden.ruinas.estrada.FormasDoTrilho;
 import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.estrada.ObrasDoTrilho;
 import com.devilsden.ruinas.estrada.PlanoDaFerrovia;
 import com.devilsden.ruinas.povoado.Desenho;
-import com.devilsden.ruinas.povoado.Desenho.Dono;
 import com.devilsden.ruinas.povoado.Ferrovias.Trilho;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
@@ -20,26 +18,29 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 /**
  * A GEOMETRIA DOS TRENS NO TRILHO (M4A1b, parte 2; o estudo dos trens, 4.1; a crítica do M4A1, 2.2): conta pura.
  * <ul>
- * <li>O TOPO DO TRILHO debaixo de um ponto da via é o da construção: o T (px, de 2 em 2: PerfilDoTrilho.topo) do bloco dono
- * da coluna que desenha o trilho ali, com a regra do maior T dos donos cujo passo encosta nela (PlanoDaFerrovia, a coroa),
- * mais o TOPO_DO_TRILHO (3 px: o dormente e o boleto; GeometriaDoTrilho). O chão do modelo de trilho é esse topo.</li>
+ * <li>O TOPO DO TRILHO debaixo de um ponto da via é o da construção (a via contínua, 07/10/2026): o topo do lastro em linha
+ * reta entre as bordas do passo do dono que desenha o trilho ali (ObrasDoTrilho.topoDoLastro, a mesma conta do modelo: as
+ * bordas em px inteiros, o vizinho começando onde o dono acaba), mais o TOPO_DO_TRILHO (3 px: o dormente e o boleto;
+ * GeometriaDoTrilho). Nenhum degrau de bloco a bloco: as rodas andam no plano que o bloco desenha.</li>
  * <li>NO TRILHO, o veículo de meio na estação s e frente para o 'sentido' tem os pivôs dos truques nas estações s ± b (b, a
  * meia distância entre os pivôs: TipoDeCarro.truque): o rumo é a corda entre os dois, a inclinação sai das duas alturas
- * (sen = (hA − hB)/2b: o pivô de cada um fica exatamente no topo do trilho dele) e o chão é a média. Na curva, cada truque
+ * (sen = (hA − hB)/2b) e o chão é a média. A altura de cada pivô é a do truque apoiado nos eixos dele (a via contínua,
+ * 07/10/2026): a média do topo do trilho debaixo de cada eixo ({@link #eixosDoTruque}), e não o topo debaixo do pivô: o
+ * truque não se inclina no desenho, e assim as rodas ficam a menos de 1 px do trilho mesmo onde a rampa muda de um bloco
+ * para o outro. Na curva, cada truque
  * segue o trilho debaixo dele e gira em volta do pivô (o Mecanismo: o giro POSITIVO leva a ponta da frente do truque para a
  * DIREITA do veículo; numa curva para a direita, o da frente gira positivo e o de trás, negativo).</li>
  * <li>A CAIXA (o retângulo do veículo no chão, girado) sai das caixas da colisão postas na pose (Postura): serve para o teste
  * dos eixos separados (SAT) entre os veículos, com a folga.</li>
- * <li>O CHÃO ao lado do trilho (o do veículo fora dele) é o da construção: a coroa no topo do lastro T, o ombro em T − 4 px, a
- * berma em T − 8 px e o talude a 45° até o chão cru (a regra da Estrada.talude que o Trilhos usa), ou o chão cru longe dele.</li>
+ * <li>O CHÃO ao lado do trilho (o do veículo fora dele) é o da construção: a coroa na laje do dono (o topo do lastro contínuo),
+ * o ombro 4 px abaixo da vizinha da coroa (ObrasDoTrilho.topo, 1 ou 2 px abaixo da laje), a berma 8 px abaixo dela e o talude
+ * a 45° até o chão cru (a regra da Estrada.talude que o Trilhos usa), ou o chão cru longe dele.</li>
  * </ul>
  * O sentido do Carro: o rumo como o do jogo (0 sul, 90 oeste: a frente em (−sen, cos)); a direita do veículo é (−f.z, f.x).
  */
 public final class Trens {
 	/** As rodas do truque que saiu do trilho ficam isto abaixo do topo do trilho (px): no lastro, entre os dormentes (proposta do agente). */
 	public static final double AFUNDA = 6;
-	/** Os donos a até isto (colunas) da coluna entram na regra do maior T (PlanoDaFerrovia.MARGEM). */
-	static final int MARGEM = PlanoDaFerrovia.MARGEM;
 
 	private Trens() {
 	}
@@ -69,59 +70,47 @@ public final class Trens {
 	}
 
 	// ========================================================================================= o topo do trilho
-	/** O passo do eixo (blocos) que cada dono da direção cobre (PlanoDaFerrovia.passo). */
-	static double passo(int direcao) {
-		int[] p = FormasDoTrilho.PASSO[direcao];
-		return Math.hypot(p[0], p[1]) / FormasDoTrilho.periodo(direcao);
-	}
-
 	/**
-	 * O T (px) da coluna dona (x, z), como o PlanoDaFerrovia põe na coroa: o maior entre os donos deste trilho cujo passo
-	 * encosta nela (|s_dono − s_coluna| < passo/2 + 0,5·(|ux| + |uz|)), ou o do perfil na estação dela.
-	 */
-	static int tDaColuna(ObrasDoTrilho o, Trilho t, int x, int z) {
-		Posicao q = posicao(t.trecho(), x + 0.5, z + 0.5);
-		double r = 0.5 * (Math.abs(q.dirX()) + Math.abs(q.dirZ()));
-		int maior = Integer.MIN_VALUE;
-		for (Dono e : Desenho.donos(t, x - MARGEM, z - MARGEM, x + MARGEM, z + MARGEM)) {
-			if (Math.abs(e.estacao() - q.estacao()) < passo(e.direcao()) / 2 + r - 1e-6) {
-				maior = Math.max(maior, o.topo(e.estacao()));
-			}
-		}
-		return maior == Integer.MIN_VALUE ? o.topo(q.estacao()) : maior;
-	}
-
-	/**
-	 * O topo do trilho (blocos) na estação s: o do bloco dono que desenha o trilho ali (o dono de estação mais perto de s),
-	 * com o T da construção (tDaColuna) e o TOPO_DO_TRILHO. É a função da altura do trilho (PerfilDoTrilho.topoDoTrilho) na
-	 * coluna de verdade: o trem fica nos 2 px de cada degrau do lastro, como os blocos.
+	 * O topo do trilho (blocos) na estação s: o topo do lastro contínuo da via ali (ObrasDoTrilho.topoDoLastro: o plano que o
+	 * bloco dono desenha, de uma borda do passo à outra) mais o TOPO_DO_TRILHO. É a função da altura do trilho: o pivô do
+	 * truque fica exatamente no boleto, em qualquer ponto do passo (o TrensTest e o ComposicoesTest conferem contra o modelo).
 	 */
 	public static double topoDoTrilho(FerroviaNoChao f, Trilho t, double s) {
-		ObrasDoTrilho o = f.obras(t);
-		double[] p = Povoados.pontoNaEstacao(t.trecho(), s);
-		int bx = (int) Math.floor(p[0]);
-		int bz = (int) Math.floor(p[1]);
-		Dono melhor = null;
-		for (Dono d : Desenho.donos(t, bx - 2, bz - 2, bx + 2, bz + 2)) {
-			if (melhor == null || Math.abs(d.estacao() - s) < Math.abs(melhor.estacao() - s)) {
-				melhor = d;
-			}
-		}
-		int topo = melhor == null ? o.topo(s) : tDaColuna(o, t, melhor.x(), melhor.z());
-		return (topo + GeometriaDoTrilho.TOPO_DO_TRILHO) / 16.0;
+		return (f.obras(t).topoDoLastro(s) + GeometriaDoTrilho.TOPO_DO_TRILHO) / 16.0;
 	}
 
-	/** O topo do lastro (blocos) na estação s, pelo perfil (o chão dos truques fora do trilho, na coroa). */
+	/**
+	 * Os eixos do truque do tipo (px ao longo, a partir do pivô): os do truque do vagão a ±13 (lab/veiculos/_trem.py,
+	 * EIXOS_VAGAO, também o do metrô), os três da locomotiva a −30, 0 e 30 (lab/veiculos/locomotiva.py); o auto de linha não
+	 * tem truque (o rodeiro é o pivô). O TrensTest confere contra as rodas dos modelos.
+	 */
+	public static double[] eixosDoTruque(TipoDeCarro tipo) {
+		return tipo == TipoDeCarro.LOCOMOTIVA ? new double[] {-30, 0, 30} : tipo == TipoDeCarro.AUTO_DE_LINHA ? new double[] {0} : new double[] {-13, 13};
+	}
+
+	/** A altura (blocos) do pivô do truque na estação s, apoiado nos eixos: a média do topo do trilho debaixo de cada um. */
+	public static double alturaDoTruque(FerroviaNoChao f, Trilho t, TipoDeCarro tipo, double s) {
+		double soma = 0;
+		double[] eixos = eixosDoTruque(tipo);
+		for (double e : eixos) {
+			soma += topoDoTrilho(f, t, s + e / 16.0);
+		}
+		return soma / eixos.length;
+	}
+
+	/** O topo do lastro (blocos) na estação s: a laje da coroa (o chão dos truques fora do trilho, na coroa). */
 	static double topoDoLastro(FerroviaNoChao f, Trilho t, double s) {
-		return f.obras(t).topo(s) / 16.0;
+		return f.obras(t).topoDoLastro(s) / 16.0;
 	}
 
 	// ============================================================================================ no trilho
 	/**
-	 * A pose de um veículo de trilho: o meio (x, z), o chão (o do meio da corda entre os pivôs), o rumo, a inclinação e o
-	 * giro de cada truque (graus; o Mecanismo).
+	 * A pose de um veículo de trilho: o meio (x, z), o chão (o do meio da corda entre os pivôs), o rumo, a inclinação, o giro de
+	 * cada truque (graus; o Mecanismo) e a inclinação de cada truque em relação ao corpo (graus; o Mecanismo: o truque segue o
+	 * trilho debaixo dos eixos dele, a via contínua).
 	 */
-	public record NaVia(double x, double z, double chao, float rumo, float inclinacao, float giroDaFrente, float giroDeTras) {
+	public record NaVia(double x, double z, double chao, float rumo, float inclinacao, float giroDaFrente, float giroDeTras, float inclinaDaFrente,
+			float inclinaDeTras) {
 	}
 
 	/** Os pivôs dos truques do tipo: a meia distância entre eles (blocos). */
@@ -136,7 +125,7 @@ public final class Trens {
 		double sB = s - sentido * b;
 		double[] pa = Povoados.pontoNaEstacao(t.trecho(), sA);
 		double[] pb = Povoados.pontoNaEstacao(t.trecho(), sB);
-		return pose(f, t, pa, topoDoTrilho(f, t, sA), sA, pb, topoDoTrilho(f, t, sB), sB, sentido, b, Float.NaN);
+		return pose(f, t, tipo, pa, alturaDoTruque(f, t, tipo, sA), sA, pb, alturaDoTruque(f, t, tipo, sB), sB, sentido, b, Float.NaN);
 	}
 
 	/**
@@ -155,21 +144,69 @@ public final class Trens {
 		pa = new double[] {pa[0] - d[1] * desvio, pa[1] + d[0] * desvio};
 		double[] pb = Povoados.pontoNaEstacao(t.trecho(), sB);
 		double hA = semTruque ? topoDoLastro(f, t, sA) - tipo.semRodas / 16.0 : topoDoTrilho(f, t, sA) - AFUNDA / 16.0;
-		return pose(f, t, pa, hA, sA, pb, topoDoTrilho(f, t, sB), sB, sentido, b, giroFora);
+		return pose(f, t, tipo, pa, hA, sA, pb, alturaDoTruque(f, t, tipo, sB), sB, sentido, b, giroFora);
 	}
 
-	/** A pose pela corda entre os pivôs (pa, a frente, e pb), as alturas deles e o giro dos truques pelo trilho debaixo de cada um. */
-	private static NaVia pose(FerroviaNoChao f, Trilho t, double[] pa, double hA, double sA, double[] pb, double hB, double sB, int sentido,
-			double b, float giroDaFrenteFixo) {
+	/**
+	 * A pose pela corda entre os pivôs (pa, a frente, e pb), as alturas deles, o giro dos truques pelo trilho debaixo de cada um
+	 * e a inclinação de cada truque (a do trilho entre os eixos dele menos a do corpo; o da frente fora do trilho, 0).
+	 */
+	private static NaVia pose(FerroviaNoChao f, Trilho t, TipoDeCarro tipo, double[] pa, double hA, double sA, double[] pb, double hB, double sB,
+			int sentido, double b, float giroDaFrenteFixo) {
 		double dx = pa[0] - pb[0];
 		double dz = pa[1] - pb[1];
 		double l = Math.hypot(dx, dz);
 		double[] fr = {dx / l, dz / l};
 		double seno = Math.max(-1, Math.min(1, (hA - hB) / (2 * b)));
 		float inclinacao = (float) Math.toDegrees(Math.asin(seno));
-		float giroA = Float.isNaN(giroDaFrenteFixo) ? giro(t, sA, sentido, fr) : giroDaFrenteFixo;
+		boolean foraDoTrilho = !Float.isNaN(giroDaFrenteFixo);
+		float giroA = foraDoTrilho ? giroDaFrenteFixo : giro(t, sA, sentido, fr);
 		float giroB = giro(t, sB, sentido, fr);
-		return new NaVia((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, (hA + hB) / 2, rumo(fr[0], fr[1]), inclinacao, giroA, giroB);
+		float inclinaA = foraDoTrilho ? 0 : inclinaDoTruque(f, t, tipo, sA, sentido) - inclinacao;
+		float inclinaB = inclinaDoTruque(f, t, tipo, sB, sentido) - inclinacao;
+		return new NaVia((pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2, (hA + hB) / 2, rumo(fr[0], fr[1]), inclinacao, giroA, giroB, inclinaA, inclinaB);
+	}
+
+	/**
+	 * A inclinação (graus, positiva sobe para o 'sentido') do trilho entre os eixos de ponta do truque na estação s: a reta do
+	 * eixo de trás ao da frente (o truque apoiado nos dois). Sem truque (o rodeiro do auto de linha), 0.
+	 */
+	public static float inclinaDoTruque(FerroviaNoChao f, Trilho t, TipoDeCarro tipo, double s, int sentido) {
+		double[] eixos = eixosDoTruque(tipo);
+		double e = eixos[eixos.length - 1] / 16.0;
+		if (e <= 0) {
+			return 0;
+		}
+		double frente = topoDoTrilho(f, t, s + sentido * e);
+		double tras = topoDoTrilho(f, t, s - sentido * e);
+		return (float) Math.toDegrees(Math.atan((frente - tras) / (2 * e)));
+	}
+
+	/**
+	 * Onde fica (blocos, no mundo) o ponto (x, y, z) do truque k do veículo (px no espaço do gerador, a partir do pivô dele, que
+	 * fica na altura do eixo, raioDaRoda acima do topo do trilho: lab/veiculos/_trem.py; a frente em -z), com o giro e a
+	 * inclinação do Mecanismo e a pose do corpo: a conta do desenho (CarroRenderer: o truque gira primeiro na inclinação, em
+	 * volta do x dele, depois no giro, em volta do y; o corpo, pela Postura). O pé da roda é y = −raioDaRoda. Para os testes.
+	 */
+	public static double[] noTruque(Carro c, Mecanismo m, int k, double x, double y, double z) {
+		double[] p = giraNoTruque(m, k, x, y, z);
+		double pivo = (k == 0 ? -1 : 1) * c.tipo().truque;
+		return noMundo(c, p[0] / 16.0, (c.tipo().raioDaRoda + p[1]) / 16.0, (pivo + p[2]) / 16.0);
+	}
+
+	/**
+	 * O ponto (x, y, z) do truque k (px no espaço do gerador, a partir do pivô) depois da inclinação (em volta do x: a ponta da
+	 * frente, -z, sobe) e do giro (em volta do y: a ponta da frente vai para a direita, +x) do Mecanismo, nessa ordem (a do
+	 * ModelPart). O TrensTest confere contra a conta do jogo com os sinais do CarroRenderer.
+	 */
+	public static double[] giraNoTruque(Mecanismo m, int k, double x, double y, double z) {
+		double i = Math.toRadians(m.inclina(k));
+		double g = Math.toRadians(m.giro(k));
+		double y1 = y * Math.cos(i) - z * Math.sin(i);
+		double z1 = y * Math.sin(i) + z * Math.cos(i);
+		double x2 = x * Math.cos(g) - z1 * Math.sin(g);
+		double z2 = x * Math.sin(g) + z1 * Math.cos(g);
+		return new double[] {x2, y1, z2};
 	}
 
 	/**
@@ -326,8 +363,13 @@ public final class Trens {
 				return this.cru(bx, bz) + 1;
 			}
 			double a = Math.abs(perto.lado());
-			int tVia = this.f.obras(melhor).topo(Math.max(0, Math.min(melhor.trecho().comprimento(), perto.estacao())));
+			double sc = Math.max(0, Math.min(melhor.trecho().comprimento(), perto.estacao()));
+			int tVia = this.f.obras(melhor).topo(sc);
 			PlanoDaFerrovia.Faixa faixa = PlanoDaFerrovia.faixa(a);
+			if (faixa == PlanoDaFerrovia.Faixa.COROA && a <= GeometriaDoTrilho.MEIA_LAJE / 16) {
+				// debaixo da laje do dono: o topo do lastro contínuo
+				return this.f.obras(melhor).topoDoLastro(sc) / 16.0;
+			}
 			if (faixa != PlanoDaFerrovia.Faixa.TALUDE) {
 				return PlanoDaFerrovia.topo(faixa, tVia) / 16.0;
 			}

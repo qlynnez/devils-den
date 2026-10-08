@@ -46,6 +46,9 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  *    ENVELOPE: as restrições viram bordas [lo*, hi*] que respeitam a subida, e uma ida e uma volta de "no máximo a
  *    subida do vizinho" acertam o perfil (a subida máxima, 1 em 40 na linha e 1 em 30 no ramal, vale entre toda
  *    estação, com os espaços irregulares das inseridas);
+ * 4b. o GREIDE LINEAR (o ajuste do dono de 07/10/2026, {@link #linearizar}): o fio esticado num corredor de
+ *    ±FOLGA_DO_GREIDE em volta do greide de cima, preso nas restrições, com as curvas verticais: retas longas de subida
+ *    constante, sem lombada curta (o "63, 64, 63" do dono);
  * 5. as OBRAS pelo chão cru de cada estação regular: TÚNEL onde o corte passa de 16 em 2 estações seguidas ou mais
  *    (as bocas onde o corte vale 16), VIADUTO onde o aterro passa de 10 (mais uma estação de cada lado se ali passar de
  *    6), e na zona de POR_CIMA; LEITO no resto (e sempre na zona de NIVEL). O pátio é todo PATIO, plano em H.
@@ -79,6 +82,22 @@ public final class PerfilDoTrilho {
 	public static final double VAO_POR_BAIXO = 6;
 	/** Nenhum pino entorta o natural mais que isto (blocos). */
 	static final double AJUSTE_MAXIMO = 10;
+	/**
+	 * O greide linear (o ajuste do dono de 07/10/2026; proposta do agente): o fio esticado anda até isto (blocos) acima ou
+	 * abaixo do greide que segue o chão. A lombada mais curta fica com 2·FOLGA/subida entre duas dobras soltas (160 blocos
+	 * na linha, 120 no ramal) e FOLGA/subida quando uma é um pino (80 e 60).
+	 */
+	public static final double FOLGA_DO_GREIDE = 2;
+	/** O raio vertical (blocos): a curva de cada dobra tem raio·|Δg| de comprimento (Δg de 1/40 dá 40 blocos). */
+	public static final double RAIO_VERTICAL = 1600;
+	public static final double RAIO_VERTICAL_RAMAL = 1000;
+	/** A curva vertical não afasta o greide mais que isto (blocos) da dobra, e menor que CURVA_MINIMA (blocos) não entra. */
+	static final double DESVIO_DA_CURVA = 0.5;
+	static final double CURVA_MINIMA = 8;
+	/** Os pontos da curva vertical, a cada isto (blocos). */
+	static final double PASSO_DA_CURVA = 4;
+	/** A lombada mais curta que o teste aceita (blocos) entre duas viradas que não são duas passagens presas. Proposta do agente. */
+	public static final double LOMBADA_MINIMA = 64;
 	/** Mais perfis guardados que isto, e o mais velho sai. */
 	private static final int GUARDADOS = 4096;
 
@@ -177,6 +196,8 @@ public final class PerfilDoTrilho {
 	private final FonteDeRodovias rodovias;
 	private final FonteDeTrilhos trilhos;
 	private final FonteDeParadas paradas;
+	/** O greide linear (o fio esticado e as curvas verticais); falso só nos testes, para medir o antes. */
+	boolean linear = true;
 	private final Map<Long, Perfil> perfis = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, Perfil> mais) {
@@ -228,10 +249,9 @@ public final class PerfilDoTrilho {
 	}
 
 	/**
-	 * O topo do lastro em px (16 por bloco), de 2 em 2: a altura do trilho, para o chunk e para os trens. É a
-	 * "Trilhos.topoDoTrilho(Trilho, s)" do plano-m4a1a.md §3.2, que mora aqui (o Trilhos tem blocos no registro, e o teste
-	 * que tocasse nele morreria sem o Minecraft): "uma função só". Quem precisar dela em outra classe só repassa para esta,
-	 * sem refazer a conta.
+	 * O topo do lastro do PERFIL em px (16 por bloco), de 2 em 2. ⚠ Desde a via contínua (07/10/2026) não é mais a altura
+	 * do trilho construído: essa é a ObrasDoTrilho.topoDoLastro (as bordas de cada passo em px inteiros, a rampa da
+	 * passagem de nível), que o chunk, o modelo e os trens usam. Esta fica para as medidas do perfil (a chave, os testes).
 	 */
 	public int topoDoTrilho(Trilho t, double s) {
 		return topo(this.altura(t, s));
@@ -303,6 +323,10 @@ public final class PerfilDoTrilho {
 		}
 		double fimB = ramal ? Math.max(SEGUE_A_MAE + 1, comprimento - Ferrovias.PLATAFORMA) : comprimento - Ferrovias.PONTA_PLANA;
 		double hB = alcancavel(t.alturaB(), fimB, comprimento, aceitas, sub);
+		if (ramal) {
+			// a plataforma do ramal acaba no para-choque, que só tem as alturas de 2 em 2 px (GeometriaDoTrilho.nivelDoParaChoque)
+			hB = noPar(hB, fimB, comprimento, aceitas, sub);
+		}
 		aceitas.add(new Restricao(fimB, comprimento, hB, hB));
 		somas.add(new double[] {fimB, comprimento, hB, ponta});
 
@@ -394,9 +418,90 @@ public final class PerfilDoTrilho {
 		}
 		limitar(s, h, sub, aceitas);
 
+		// 4b. o greide linear (o ajuste do dono de 07/10/2026): o fio esticado no corredor de ±FOLGA_DO_GREIDE em volta do
+		// greide de cima, preso nas restrições, com as curvas verticais; a ida e a volta do envelope de novo, por garantia
+		if (this.linear) {
+			double[][] linear = linearizar(s, h, sub, aceitas, ramal ? RAIO_VERTICAL_RAMAL : RAIO_VERTICAL);
+			s = linear[0];
+			h = linear[1];
+			limitar(s, h, sub, aceitas);
+		}
+		nat = new double[s.length];
+		for (int i = 0; i < s.length; i++) {
+			nat[i] = interpolar(sReg, natReg, s[i]);
+		}
+
 		// 5. as obras
 		List<TrechoDeObra> obras = obras(s, h, sReg, cru, comprimento, zonasDeCima, zonasDeNivel);
 		return new Perfil(t.semente(), s, h, nat, List.copyOf(obras), List.copyOf(passagens), List.copyOf(paradas));
+	}
+
+	/**
+	 * O GREIDE LINEAR (o ajuste do dono de 07/10/2026, antes do M4A2: "poderíamos tornar a linha mais linear"; proposta do
+	 * agente): o greide (s, h) já respeita as restrições e a subida, mas segue o chão de perto e faz lombadas curtas. Aqui:
+	 * 1. o corredor: em cada estação, de h − FOLGA_DO_GREIDE a h + FOLGA_DO_GREIDE, apertado pelas restrições aceitas (as
+	 *    pontas e as plataformas planas, os pinos do NÍVEL, o vão do POR_CIMA e do POR_BAIXO);
+	 * 2. o FIO ESTICADO nele (FioEsticado.esticar): retas longas de subida constante, que só dobram encostadas numa borda; a
+	 *    subida máxima continua valendo (o greide de cima cabe no corredor) e a lombada mais curta passa de
+	 *    FOLGA_DO_GREIDE / subida dos dois lados (80 blocos na linha) a não ser entre duas passagens presas;
+	 * 3. as CURVAS VERTICAIS (FioEsticado.curvas): a parábola em cada dobra, de raio·|Δg| blocos, que só fica onde não sai de
+	 *    nenhuma restrição (num pino, a dobra fica seca).
+	 * Devolve {estações, alturas}: os vértices, as curvas e as estações de antes (as pontas de cada restrição continuam).
+	 */
+	static double[][] linearizar(double[] s, double[] h, double sub, List<Restricao> aceitas, double raio) {
+		int n = s.length;
+		double[] lo = new double[n];
+		double[] hi = new double[n];
+		for (int i = 0; i < n; i++) {
+			lo[i] = h[i] - FOLGA_DO_GREIDE;
+			hi[i] = h[i] + FOLGA_DO_GREIDE;
+			for (Restricao r : aceitas) {
+				if (s[i] >= r.s0() - 1e-9 && s[i] <= r.s1() + 1e-9) {
+					lo[i] = Math.max(lo[i], r.lo());
+					hi[i] = Math.min(hi[i], r.hi());
+				}
+			}
+			// o greide de cima está no corredor (a conta do fio precisa disso)
+			lo[i] = Math.min(lo[i], h[i]);
+			hi[i] = Math.max(hi[i], h[i]);
+		}
+		double[][] fio = FioEsticado.esticar(s, lo, hi, h[0], h[n - 1]);
+		double[][] curvas = FioEsticado.curvas(fio[0], fio[1], raio, DESVIO_DA_CURVA, CURVA_MINIMA, PASSO_DA_CURVA, (s0, s1, f) -> {
+			for (Restricao r : aceitas) {
+				double de = Math.max(s0, r.s0());
+				double ate = Math.min(s1, r.s1());
+				if (de > ate + 1e-9) {
+					continue;
+				}
+				for (double e = de;; e = Math.min(ate, e + 0.5)) {
+					double v = f.applyAsDouble(e);
+					if (v < r.lo() - 1e-9 || v > r.hi() + 1e-9) {
+						return false;
+					}
+					if (e >= ate) {
+						break;
+					}
+				}
+			}
+			return true;
+		});
+		// as estações de antes (as pontas das restrições, as regulares) entram com a altura do greide linear
+		TreeSet<Double> todas = new TreeSet<>();
+		for (double v : curvas[0]) {
+			todas.add(v);
+		}
+		for (double v : s) {
+			todas.add(v);
+		}
+		double[] ss = new double[todas.size()];
+		double[] hh = new double[ss.length];
+		int k = 0;
+		for (double v : todas) {
+			ss[k] = v;
+			hh[k] = interpolar(curvas[0], curvas[1], v);
+			k++;
+		}
+		return new double[][] {ss, hh};
 	}
 
 	/** O valor desejado na ponta B, trazido para dentro do que a subida alcança a partir das restrições aceitas. */
@@ -410,6 +515,19 @@ public final class PerfilDoTrilho {
 			hi = Math.min(hi, r.hi() + sub * d);
 		}
 		return Math.max(lo, Math.min(hi, desejado));
+	}
+
+	/** A altura h levada para o múltiplo de 1/8 de bloco (2 px) mais perto que a subida alcança; se nenhum couber, h. */
+	private static double noPar(double h, double s0, double s1, List<Restricao> aceitas, double sub) {
+		double lo = alcancavel(Double.NEGATIVE_INFINITY, s0, s1, aceitas, sub);
+		double hi = alcancavel(Double.POSITIVE_INFINITY, s0, s1, aceitas, sub);
+		double perto = Math.round(8 * h) / 8.0;
+		for (double c : new double[] {perto, perto - 0.125, perto + 0.125}) {
+			if (c >= lo - 1e-9 && c <= hi + 1e-9) {
+				return c;
+			}
+		}
+		return h;
 	}
 
 	/** O natural: a mediana das 7 em volta e a média com peso no meio em ±JANELA, com o espelho nas pontas. */

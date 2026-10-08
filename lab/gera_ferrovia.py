@@ -136,8 +136,10 @@ EXIBICAO = {
 
 
 def itens_feitos_em_codigo():
-    item("trilho", {"parent": NS + "block/ferrovia/trilho_f0_n0_inteiro_madeira_normal", "display": EXIBICAO})
-    item("para_choque", {"parent": NS + "block/ferrovia/para_choque_r0_n0_madeira", "display": EXIBICAO})
+    # a via continua (07/10/2026): o dono tem o nivel de 2 a 17 px e a rampa (o nome "trilho_f<forma>_n<nivel>_r<rampa>_...") e
+    # o para-choque a altura de 0 a 7 ("para_choque_r<rumo>_a<altura>_..."): o item mostra a reta plana no nivel 2 (a laje fina)
+    item("trilho", {"parent": NS + "block/ferrovia/trilho_f0_n2_r0_inteiro_madeira_normal", "display": EXIBICAO})
+    item("para_choque", {"parent": NS + "block/ferrovia/para_choque_r0_a0_madeira", "display": EXIBICAO})
     item("trilho_solto", {"parent": NS + "block/ferrovia/trilho_solto_deitado", "display": EXIBICAO})
 
 

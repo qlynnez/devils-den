@@ -1,10 +1,13 @@
 package com.devilsden.ruinas.client;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -27,19 +30,28 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.math.Transformation;
 
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockElementFace;
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
 import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.client.renderer.block.model.FaceBakery;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.block.model.MultiVariant;
 import net.minecraft.client.renderer.block.model.Variant;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.ModelBaker;
+import net.minecraft.client.resources.model.ModelState;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -52,14 +64,22 @@ import net.minecraft.world.level.block.state.BlockState;
  * - O ModelResolver responde pelos ids "devilsden_ruinas:block/ferrovia/..." (ModelosDoTrilho): cada um vira um BlockModel
  *   com as caixas de GeometriaDoTrilho, UV explícita em toda face (a automática leria fora do desenho, no atlas), o pai
  *   minecraft:block/block (as posições de item) e a oclusão de ambiente desligada (calculada no dono, ficaria errada
- *   sobre a coluna vizinha).
- * - O BlockStateResolver de cada bloco põe em cada estado um MultiVariant: o jogo assa cada id uma vez só (o cache do
- *   ModelBakery é por id e giro). O TRILHO sorteia as variantes com peso pela posição (o podre, o que falta, a junta, o
- *   flambado); o TRILHO_SOLTO gira o modelo inteiro pelo rumo (o giro do Variant), com o sinal de GeometriaDoTrilho.
+ *   sobre a coluna vizinha). Servem ao item do trilho (a reta plana) e aos blocos da passagem, do para-choque e do trilho
+ *   solto, que o BlockStateResolver deles põe em cada estado num MultiVariant (o jogo assa cada id uma vez só). O
+ *   TRILHO_SOLTO gira o modelo inteiro pelo rumo (o giro do Variant), com o sinal de GeometriaDoTrilho.
+ * - A VIA CONTÍNUA (o ajuste do dono de 07/10/2026): o TRILHO e o TRILHO_NA_CURVA têm um modelo só por bloco
+ *   ({@link ViaContinua}), que monta os quads de cada estado na primeira vez que ele aparece (e guarda): as caixas do
+ *   GeometriaDoTrilho.doDono pelo nível e pela rampa, assadas pelo FaceBakery do jogo e depois inclinadas vértice a vértice
+ *   (GeometriaDoTrilho.deformar: a subida pelo plano da via, a laje da dobra na meia-esquadria). São 1.280 estados de
+ *   reta e 6.912 de curva (12.032 chaves, com as variantes da reta): assar todas de uma vez seriam 12.032 modelos, ~102 MB
+ *   (a conta do GeometriaDoTrilhoTest.aContaDosModelos, 07/10/2026); assim, só os que estão no mundo. O TRILHO sorteia as
+ *   variantes com peso pela posição (o podre, o que falta, a junta, o flambado), a mesma conta do WeightedBakedModel do
+ *   jogo. O cache dos quads: get, montar fora, putIfAbsent (as threads da montagem dos chunks não esperam umas pelas outras).
  */
 public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	private static final Map<Lado, Direction> DIRECAO = new EnumMap<>(Map.of(Lado.CIMA, Direction.UP, Lado.BAIXO, Direction.DOWN, Lado.NORTE,
 			Direction.NORTH, Lado.SUL, Direction.SOUTH, Lado.OESTE, Direction.WEST, Lado.LESTE, Direction.EAST));
+	private static final FaceBakery FACES = new FaceBakery();
 
 	@Override
 	public void onInitializeModelLoader(Context contexto) {
@@ -71,20 +91,16 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 			Chave k = ModelosDoTrilho.ler(id.getPath().substring(ModelosDoTrilho.PASTA.length()));
 			return k == null ? null : modelo(k);
 		});
+		ViaContinua reta = new ViaContinua(false);
 		contexto.registerBlockStateResolver(BlocosRuinas.TRILHO, r -> {
 			for (BlockState s : r.block().getStateDefinition().getPossibleStates()) {
-				List<Variant> v = new ArrayList<>();
-				for (Peso p : ModelosDoTrilho.variantes(s.getValue(Trilho.RUMO).forma(), s.getValue(Trilho.NIVEL),
-						s.getValue(Trilho.ESTADO) == Trilho.Estado.INTEIRO, s.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA)) {
-					v.add(new Variant(id(p.chave()), Transformation.identity(), false, p.peso()));
-				}
-				r.setModel(s, new MultiVariant(v));
+				r.setModel(s, reta);
 			}
 		});
+		ViaContinua curva = new ViaContinua(true);
 		contexto.registerBlockStateResolver(BlocosRuinas.TRILHO_NA_CURVA, r -> {
 			for (BlockState s : r.block().getStateDefinition().getPossibleStates()) {
-				r.setModel(s, um(Chave.trilho(FormasDoTrilho.global(s.getValue(TrilhoNaCurva.FORMA)), s.getValue(Trilho.NIVEL), true,
-						s.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA, GeometriaDoTrilho.Variante.NORMAL), Transformation.identity()));
+				r.setModel(s, curva);
 			}
 		});
 		contexto.registerBlockStateResolver(BlocosRuinas.TRILHO_NA_PASSAGEM, r -> {
@@ -95,7 +111,7 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 		});
 		contexto.registerBlockStateResolver(BlocosRuinas.PARA_CHOQUE, r -> {
 			for (BlockState s : r.block().getStateDefinition().getPossibleStates()) {
-				r.setModel(s, um(Chave.paraChoque(s.getValue(ParaChoque.RUMO), s.getValue(Trilho.NIVEL),
+				r.setModel(s, um(Chave.paraChoque(s.getValue(ParaChoque.RUMO), s.getValue(ParaChoque.ALTURA),
 						s.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA), Transformation.identity()));
 			}
 		});
@@ -117,17 +133,46 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 		return new MultiVariant(List.of(new Variant(id(k), giro, false, 1)));
 	}
 
-	/** O modelo da chave: as caixas viram elementos, com as texturas do mod. */
+	/** O material (a textura no atlas dos blocos) do nome de textura do mod. */
+	private static Material material(String textura) {
+		return new Material(TextureAtlas.LOCATION_BLOCKS, DevilsDenRuinas.id("block/" + textura));
+	}
+
+	/**
+	 * O modelo da chave pelo caminho do JSON (as caixas viram elementos, com as texturas do mod): o do item, a passagem, o
+	 * para-choque e o trilho solto. A caixa inclinada sai plana aqui (só a reta plana do item chega neste caminho; o bloco
+	 * usa a {@link ViaContinua}).
+	 */
 	static UnbakedModel modelo(Chave k) {
 		List<BlockElement> elementos = new ArrayList<>();
 		for (Caixa c : k.caixas()) {
 			elementos.add(elemento(c));
 		}
 		Map<String, Either<Material, String>> texturas = new HashMap<>();
-		k.texturas().forEach((nome, textura) -> texturas.put(nome, Either.left(new Material(TextureAtlas.LOCATION_BLOCKS,
-				DevilsDenRuinas.id("block/" + textura)))));
+		k.texturas().forEach((nome, textura) -> texturas.put(nome, Either.left(material(textura))));
 		return new BlockModel(new ResourceLocation("minecraft", "block/block"), elementos, texturas, false, null, ItemTransforms.NO_TRANSFORMS,
 				List.of());
+	}
+
+	/** O giro do elemento da caixa: em volta de +y pelo meio da base (o sinal de GeometriaDoTrilho), ou em z (o erguido). */
+	private static BlockElementRotation giro(Caixa c) {
+		if (c.inclinacao() != 0) {
+			float m = (float) c.comprimento() / 2;
+			return new BlockElementRotation(new Vector3f(((float) c.cx() - m) / 16, (float) c.y0() / 16, (float) c.cz() / 16), Direction.Axis.Z,
+					(float) c.inclinacao(), false);
+		}
+		if (!c.alinhada()) {
+			return new BlockElementRotation(new Vector3f((float) c.cx() / 16, (float) c.y0() / 16, (float) c.cz() / 16), Direction.Axis.Y,
+					c.anguloDoJogo(), false);
+		}
+		return null;
+	}
+
+	/** Os cantos de baixo e de cima da caixa ao longo de +x (antes do giro), em px. */
+	private static Vector3f[] cantos(Caixa c) {
+		float m = (float) c.comprimento() / 2, w = (float) c.largura() / 2;
+		return new Vector3f[] {new Vector3f((float) c.cx() - m, (float) c.y0(), (float) c.cz() - w),
+				new Vector3f((float) c.cx() + m, (float) (c.y0() + c.altura()), (float) c.cz() + w)};
 	}
 
 	/**
@@ -136,17 +181,7 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 	 * pela aresta de baixo da ponta de trás.
 	 */
 	static BlockElement elemento(Caixa c) {
-		float m = (float) c.comprimento() / 2, w = (float) c.largura() / 2;
-		Vector3f de = new Vector3f((float) c.cx() - m, (float) c.y0(), (float) c.cz() - w);
-		Vector3f ate = new Vector3f((float) c.cx() + m, (float) (c.y0() + c.altura()), (float) c.cz() + w);
-		BlockElementRotation giro = null;
-		if (c.inclinacao() != 0) {
-			giro = new BlockElementRotation(new Vector3f(de.x() / 16, de.y() / 16, (float) c.cz() / 16), Direction.Axis.Z, (float) c.inclinacao(),
-					false);
-		} else if (!c.alinhada()) {
-			giro = new BlockElementRotation(new Vector3f((float) c.cx() / 16, (float) c.y0() / 16, (float) c.cz() / 16), Direction.Axis.Y,
-					c.anguloDoJogo(), false);
-		}
+		Vector3f[] k = cantos(c);
 		Map<Direction, BlockElementFace> faces = new EnumMap<>(Direction.class);
 		for (Lado l : Lado.values()) {
 			float[] uv = GeometriaDoTrilho.uv(c, l);
@@ -156,6 +191,177 @@ public final class ModelosDosTrilhos implements ModelLoadingPlugin {
 						new BlockFaceUV(uv, 0)));
 			}
 		}
-		return new BlockElement(de, ate, faces, giro, true);
+		return new BlockElement(k[0], k[1], faces, giro(c), true);
+	}
+
+	/**
+	 * Os quads da chave, inclinados (a via contínua): cada face de cada caixa assada pelo FaceBakery do jogo (a mesma UV, o
+	 * mesmo giro dos elementos) e cada vértice levado por GeometriaDoTrilho.deformar; a direção da face é a do quad
+	 * inclinado (FaceBakery.calculateFacing). Nenhuma face é escondida pelo vizinho (a laje e os dormentes passam para as
+	 * colunas vizinhas).
+	 */
+	static List<BakedQuad> assar(Chave k, Function<String, TextureAtlasSprite> sprites, ResourceLocation nome) {
+		List<BakedQuad> saida = new ArrayList<>();
+		Map<String, String> texturas = k.texturas();
+		for (Caixa c : k.caixas()) {
+			Vector3f[] cantos = cantos(c);
+			BlockElementRotation giro = giro(c);
+			TextureAtlasSprite sprite = sprites.apply(texturas.get(ModelosDoTrilho.texturaDa(c.peca())));
+			for (Lado l : Lado.values()) {
+				float[] uv = GeometriaDoTrilho.uv(c, l);
+				if (uv == null) {
+					continue;
+				}
+				Direction d = DIRECAO.get(l);
+				BlockElementFace face = new BlockElementFace(null, -1, "#" + ModelosDoTrilho.texturaDa(c.peca()), new BlockFaceUV(uv, 0));
+				BakedQuad q = FACES.bakeQuad(new Vector3f(cantos[0]), new Vector3f(cantos[1]), face, sprite, d, BlockModelRotation.X0_Y0, giro, true, nome);
+				if (c.plana()) {
+					saida.add(q);
+					continue;
+				}
+				int[] v = q.getVertices().clone();
+				for (int i = 0; i < 4; i++) {
+					int j = i * 8;
+					double[] p = GeometriaDoTrilho.deformar(c, 16 * Float.intBitsToFloat(v[j]), 16 * Float.intBitsToFloat(v[j + 1]),
+							16 * Float.intBitsToFloat(v[j + 2]));
+					v[j] = Float.floatToRawIntBits((float) (p[0] / 16));
+					v[j + 1] = Float.floatToRawIntBits((float) (p[1] / 16));
+					v[j + 2] = Float.floatToRawIntBits((float) (p[2] / 16));
+				}
+				saida.add(new BakedQuad(v, q.getTintIndex(), FaceBakery.calculateFacing(v), q.getSprite(), q.isShade()));
+			}
+		}
+		return List.copyOf(saida);
+	}
+
+	/**
+	 * O modelo do TRILHO (a reta) ou do TRILHO_NA_CURVA na via contínua: um só para todos os estados do bloco. Assa uma vez
+	 * (a {@link ViaAssada}, com as texturas), e ela monta os quads de cada estado quando ele aparece.
+	 */
+	static final class ViaContinua implements UnbakedModel {
+		private final boolean curva;
+		private ViaAssada assada;
+
+		ViaContinua(boolean curva) {
+			this.curva = curva;
+		}
+
+		@Override
+		public Collection<ResourceLocation> getDependencies() {
+			return List.of();
+		}
+
+		@Override
+		public void resolveParents(Function<ResourceLocation, UnbakedModel> pais) {
+		}
+
+		@Override
+		public synchronized BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> sprites, ModelState estado, ResourceLocation nome) {
+			if (this.assada == null) {
+				Map<String, TextureAtlasSprite> s = new HashMap<>();
+				for (String t : new String[] {"lastro", "dormente_madeira", "dormente_concreto", "trilho"}) {
+					s.put(t, sprites.apply(material(t)));
+				}
+				this.assada = new ViaAssada(this.curva, s, nome);
+			}
+			return this.assada;
+		}
+	}
+
+	/** Os quads de cada estado da via contínua, montados na primeira vez (as threads da montagem dos chunks dividem o mapa). */
+	static final class ViaAssada implements BakedModel {
+		private final boolean curva;
+		private final Map<String, TextureAtlasSprite> sprites;
+		private final ResourceLocation nome;
+		private final Map<Chave, List<BakedQuad>> quads = new ConcurrentHashMap<>();
+
+		ViaAssada(boolean curva, Map<String, TextureAtlasSprite> sprites, ResourceLocation nome) {
+			this.curva = curva;
+			this.sprites = sprites;
+			this.nome = nome;
+		}
+
+		@Override
+		public List<BakedQuad> getQuads(BlockState estado, Direction lado, RandomSource sorte) {
+			if (lado != null) {
+				return List.of();
+			}
+			Chave k = this.chave(estado, sorte);
+			// get, montar fora, putIfAbsent: o computeIfAbsent seguraria as outras threads da montagem dos chunks no mesmo
+			// pedaço do mapa enquanto o FaceBakery monta os quads; duas montando a mesma chave ficam com a que entrou primeiro
+			List<BakedQuad> q = this.quads.get(k);
+			if (q == null) {
+				List<BakedQuad> novos = assar(k, this.sprites::get, this.nome);
+				q = this.quads.putIfAbsent(k, novos);
+				if (q == null) {
+					q = novos;
+				}
+			}
+			return q;
+		}
+
+		/** A chave do estado (a forma, o nível, a rampa, os trilhos, o dormente); na reta, a variante sorteada pela posição. */
+		private Chave chave(BlockState estado, RandomSource sorte) {
+			if (estado == null) {
+				return Chave.trilho(this.curva ? FormasDoTrilho.PRIMEIRA_CORDA : 0, 16, 0, true, true, GeometriaDoTrilho.Variante.NORMAL);
+			}
+			boolean madeira = estado.getValue(Trilho.DORMENTE) == Trilho.Dormente.MADEIRA;
+			if (this.curva) {
+				int a = estado.getValue(TrilhoNaCurva.ALTURA);
+				return Chave.trilho(FormasDoTrilho.global(estado.getValue(TrilhoNaCurva.FORMA)), GeometriaDoTrilho.nivelDaAltura(true, a),
+						GeometriaDoTrilho.rampaDaAltura(true, a), true, madeira, GeometriaDoTrilho.Variante.NORMAL);
+			}
+			int a = estado.getValue(Trilho.ALTURA);
+			List<Peso> v = ModelosDoTrilho.variantes(estado.getValue(Trilho.RUMO).forma(), GeometriaDoTrilho.nivelDaAltura(false, a),
+					GeometriaDoTrilho.rampaDaAltura(false, a), estado.getValue(Trilho.ESTADO) == Trilho.Estado.INTEIRO, madeira);
+			int total = 0;
+			for (Peso p : v) {
+				total += p.peso();
+			}
+			// a conta do WeightedBakedModel do jogo
+			int r = Math.abs((int) sorte.nextLong()) % total;
+			for (Peso p : v) {
+				r -= p.peso();
+				if (r < 0) {
+					return p.chave();
+				}
+			}
+			return v.get(0).chave();
+		}
+
+		@Override
+		public boolean useAmbientOcclusion() {
+			return false;
+		}
+
+		@Override
+		public boolean isGui3d() {
+			return true;
+		}
+
+		@Override
+		public boolean usesBlockLight() {
+			return true;
+		}
+
+		@Override
+		public boolean isCustomRenderer() {
+			return false;
+		}
+
+		@Override
+		public TextureAtlasSprite getParticleIcon() {
+			return this.sprites.get("lastro");
+		}
+
+		@Override
+		public ItemTransforms getTransforms() {
+			return ItemTransforms.NO_TRANSFORMS;
+		}
+
+		@Override
+		public ItemOverrides getOverrides() {
+			return ItemOverrides.EMPTY;
+		}
 	}
 }

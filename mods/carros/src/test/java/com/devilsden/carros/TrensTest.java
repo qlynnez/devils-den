@@ -188,14 +188,23 @@ class TrensTest {
 				assertNotNull(t1, t + ": o truque de trás");
 				assertEquals(-t.truque, t0[2], 1e-4, t + ": o pivô do truque da frente");
 				assertEquals(t.truque, t1[2], 1e-4, t + ": o pivô do truque de trás");
+				Set<Long> doTruque = new HashSet<>();
 				for (Elemento r : rodas) {
 					String k = r.pais().contains("truque_0") ? "truque_0" : "truque_1";
 					assertTrue(r.pais().contains(k), t + " " + r.nome() + ": a roda fora dos truques");
 					assertTrue(Math.abs(r.meio(2) - origens.get(k)[2]) < 40, t + " " + r.nome() + ": a roda longe do pivô do truque");
+					doTruque.add((long) Math.round(r.meio(2) - origens.get(k)[2]));
 				}
+				// os eixos de cada truque são os que a conta apoia no trilho (Trens.eixosDoTruque: a via contínua)
+				Set<Long> daConta = new HashSet<>();
+				for (double e : Trens.eixosDoTruque(t)) {
+					daConta.add(Math.round(e));
+				}
+				assertEquals(daConta, doTruque, t + ": os eixos do truque do modelo e os da conta");
 			} else {
-				// o auto de linha: os dois rodeiros na meia distância da ficha
+				// o auto de linha: os dois rodeiros na meia distância da ficha (o rodeiro é o pivô: Trens.eixosDoTruque)
 				assertEquals(2, eixos.size(), t + ": os rodeiros");
+				assertEquals(1, Trens.eixosDoTruque(t).length, t + ": o rodeiro sem truque");
 				for (Elemento r : rodas) {
 					assertEquals(t.truque, Math.abs(r.meio(2)), 1e-4, t + " " + r.nome() + ": o rodeiro");
 				}
@@ -342,7 +351,9 @@ class TrensTest {
 	@Test
 	void oMecanismoFicaNosLimites() {
 		assertTrue(Mecanismo.REPOUSO.repouso());
-		Mecanismo m = new Mecanismo(90, -90, 7, 2, 99, -5);
+		Mecanismo m = new Mecanismo(90, -90, 7, 2, 99, -5, 45, -45);
+		assertEquals(Mecanismo.INCLINA_MAXIMA, m.inclina(0), 0);
+		assertEquals(-Mecanismo.INCLINA_MAXIMA, m.inclina(1), 0);
 		assertEquals(Mecanismo.GIRO_MAXIMO, m.giro(0), 0);
 		assertEquals(-Mecanismo.GIRO_MAXIMO, m.giro(1), 0);
 		assertTrue(m.solto(0) && m.solto(1));
@@ -420,6 +431,32 @@ class TrensTest {
 			// a ponta da frente do truque (no eixo dele, 10 px à frente do pivô) vai para a direita
 			float[] ponta = noJogo(new float[] {pivo[0], pivo[1], pivo[2] - 10}, pivo, 0, giro, 0);
 			assertEquals(10 * Math.sin(giro), ponta[0] - pivo[0], 1e-3, t + ": a ponta da frente do truque com o giro +20");
+		}
+		// 1b. a inclinação +10 do truque (a via contínua, 07/10/2026) com o giro +15: a conta do jogo (xRot = -inclinação, como o
+		// CarroRenderer põe) leva cada roda para onde o Trens.giraNoTruque diz, e as rodas da frente do truque sobem
+		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.LOCOMOTIVA, TipoDeCarro.VAGAO_FECHADO, TipoDeCarro.VAGAO_DO_METRO}) {
+			Map<String, float[]> origens = new HashMap<>();
+			List<Elemento> els = elementos(json(t), origens);
+			float[] pivo = origens.get("truque_0");
+			assertEquals(t.raioDaRoda, pivo[1], 1e-4, t + ": o pivô do truque na altura do eixo (o Trens.noTruque conta com isso)");
+			Mecanismo m = new Mecanismo(15, 0, 0, 1, 0, 0, 10, 0);
+			int sobem = 0;
+			for (Elemento e : els) {
+				if (!e.pais().contains("truque_0") || !e.nome().matches("truque_0_roda_[ed]\\d")) {
+					continue;
+				}
+				float[] meio = {(float) e.meio(0), (float) e.meio(1), (float) e.meio(2)};
+				float[] jogo = noJogo(meio, pivo, (float) -Math.toRadians(m.inclina(0)), (float) Math.toRadians(m.giro(0)), 0);
+				double[] conta = Trens.giraNoTruque(m, 0, meio[0] - pivo[0], meio[1] - pivo[1], meio[2] - pivo[2]);
+				for (int i = 0; i < 3; i++) {
+					assertEquals(conta[i], jogo[i] - pivo[i], 1e-3, t + " " + e.nome() + ": a roda inclinada, a coordenada " + i);
+				}
+				if (meio[2] - pivo[2] < -1) {
+					assertTrue(jogo[1] > meio[1], t + " " + e.nome() + ": a roda da frente do truque inclinado sobe");
+					sobem++;
+				}
+			}
+			assertTrue(sobem >= 2, t + ": as rodas da frente do truque inclinado");
 		}
 		// 2. a lança a 30 graus (e no máximo): a ponta (a garra) sobe e continua na frente; a garra, filha da lança, gira o
 		// contrário e fica de nível (o xRot do modelo: o do arquivo com o sinal trocado, menos a lança na lança, mais a lança na

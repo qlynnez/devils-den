@@ -1,7 +1,7 @@
 ---
 title: O metrô — o mod Ruínas (M4A1c): quem tem, a rede debaixo das avenidas, o perfil, as estações, a baldeação, os acessos, o estrago e os blocos
 atualizado: 07/10/2026
-cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest
+cobre: mods/ruinas (cidade/PlantaDoMetro; estrada/Envelope, PlanoDoMetro, ObrasDoMetro; BlocosDoMetro; bloco/Azulejo, Aduela, LuminariaDeTeto; o metrô e as reservas da PlantaDaMetropole; o passo do metrô no Estrada.place; o afundamento nas reservas da Sinalizacao.daMetropole), os testes PlantaDoMetroTest, EnvelopeTest, PlanoDoMetroTest e PreviaDoMetroTest, lab/gera_metro.py, "o metro" em lab/gera_texturas.py, os comandos metro ir e metro contar (IrNoMetro) e o metrô no mapa da planta (MapaPlanta) do devilsden_dev; os trens parados do mod Carros (VagoesDoMetro, o VAGAO_DO_METRO de lab/veiculos/vagao_do_metro.py, o gancho Estacionar) e os testes VagoesDoMetroTest e PreviaDosVagoesDoMetroTest; a via contínua de 07/10/2026 (o greide linear e as bordas da PlantaDoMetro.Linha, a via do PlanoDoMetro com o nível e a rampa, o aViaDoMetroNaoTemDegrau e o aColunaDeDentroDoTuboFicaAbaixoDaLaje do PlanoDoMetroTest; os truques inclinados dos vagões)
 ---
 # O metrô (mod Ruínas, M4A1c)
 
@@ -85,8 +85,16 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
 - **A estação sem acesso** é recusada (vira túnel), menos a baldeação (chega-se pela outra linha).
 
 ### O perfil (a cota do trilho)
-- **A cota** é o topo do lastro (a regra da ferrovia), em px de 2 em 2: o TRILHO no nível 0 a 7 do bloco, o lastro dos lados
-  em camadas. O alvo é 10 blocos abaixo do asfalto na rasa e 18 na funda (h = o bloco do asfalto da avenida ali).
+- **A cota** é o topo do lastro (a regra da ferrovia). O alvo é 10 blocos abaixo do asfalto na rasa e 18 na funda (h = o bloco
+  do asfalto da avenida ali). Desde a via contínua (07/10/2026, [[10-a-ferrovia]], "A via contínua"), a via usa as BORDAS entre as
+  fileiras (`Linha.bordas`, px inteiros: a média das cotas das duas fileiras, arredondada; uma ida e uma volta deixam a diferença
+  de uma borda à seguinte em até 2 px): o bloco dono de cada fileira fica na linha da borda mais baixa, com o nível (2 a 17 px) e
+  a rampa (até 2 px por fileira: 1 em 8), e sobe de uma borda à outra; as vizinhas, em camadas, 1 ou 2 px abaixo. A coluna de
+  lastro fora da coroa fica como as vizinhas: a do meio da rasa e a de dentro do tubo da funda (|l| = 2, entre a parede do meio
+  e a via), por onde a laje do dono passa 0,5 px (⛑ 07/10/2026, a revisão da via contínua: a de dentro da funda ficava no
+  `topo` da fileira, até 2 px acima da laje no começo de cada fileira da rampa e no plano dela nos trechos planos; o
+  `aColunaDeDentroDoTuboFicaAbaixoDaLaje` do PlanoDoMetroTest confere). O `topo` de cada fileira (o meio, de 2 em 2 px)
+  continua servindo às cascas, às plataformas e às passarelas.
 - **As faixas:** no túnel, de h − 22 a h − 9 na rasa (o teto em Y + 7 a 2 ou mais abaixo do asfalto) e de h − 30 a h − 17
   na funda; na estação, de h − 15 a h − 9 na rasa e de h − 23 a h − 18 na funda (o teto do mezanino em Y + 15, a 3 ou mais
   abaixo do asfalto).
@@ -94,7 +102,11 @@ os números medidos abaixo, para o dono julgar pelas fotos ([[nada-com-cara-de-p
   bloco inteiro); o **túnel sobe até 1 em 8** (`SUBIDA`; 2 px por bloco) e recupera o que a estação plana perdeu na avenida
   em rampa (as ruas sobem até 1 em 12).
 - **O Envelope** (O(n), a conta do estudo): a envoltória aperta as faixas pela subida, numa ida e numa volta; o limitador
-  acha o perfil mais perto do alvo dentro delas. As estações entram uma a uma como pinos (na funda, as baldeações primeiro,
+  acha o perfil mais perto do alvo dentro delas. **O greide linear** (`PlantaDoMetro.greideLinear`, a via contínua): a cota que
+  segue a avenida (de degrau em degrau, com as lombadas de um bloco) vira o fio esticado (`FioEsticado`) no tubo, a até 2 blocos
+  dela, com as curvas verticais de raio 400 que cabem no tubo; as 3 fileiras de cada ponta ficam planas num múltiplo de 2 px (o
+  para-choque); a saída de cada trecho plano preso (a estação, a ponta) fica dentro da parábola de raio 64 fileiras (o greide sai
+  do plano devagar) quando o tubo deixa (onde a avenida obriga a subir logo, a dobra fica: os truques inclinados seguem). As estações entram uma a uma como pinos (na funda, as baldeações primeiro,
   depois a da praça, depois as outras do centro para fora); a que não cabe tenta meio quarteirão para cada lado e, se não
   der, é recusada (a obrigatória, só recusada).
 - **A funda debaixo da rasa:** nas fileiras a até 9 da esquina, o topo da funda (Y + 7) fica 3 ou mais abaixo da cota da
@@ -234,9 +246,11 @@ das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada n
   inteiro fora das caixas das estações), DESCARRILADO (35%) e NO_DESABAMENTO (35%). A cena que não cabe vira outra (o
   descarrilado e o do desabamento viram o do túnel e depois o da estação); o trem que não cabe inteiro encurta (os vagões que
   ficaram, refeitos com a cabine no novo último: 2 ou mais).
-- **No trilho:** os pivôs dos truques (a ±74 px do meio) no topo do trilho da fileira de cada um (`Linha.topoEm` mais o
-  TOPO_DO_TRILHO, 3 px): o rumo é o da linha (as linhas são retas), a inclinação sai das duas alturas, e a conta refaz as
-  fileiras dos pivôs com a distância deles no chão (2b·cos) até parar. Os truques ficam retos.
+- **No trilho:** os pivôs dos truques (a ±74 px do meio) no truque apoiado nos dois eixos dele (a ±13 px: a média do topo do
+  trilho debaixo de cada um; o topo do trilho é o `Linha.topoDoLastro`, o plano que o bloco dono desenha, mais o TOPO_DO_TRILHO,
+  3 px): o rumo é o da linha (as linhas são retas), a inclinação sai das duas alturas, e a conta refaz as fileiras dos pivôs com
+  a distância deles no chão (2b·cos) até parar. Desde a via contínua (07/10/2026) os truques se inclinam com o trilho entre os
+  eixos (o `Mecanismo`, [[09-os-carros]]): as rodas ficam no trilho também na ponta da estação, onde a rampa muda de uma vez.
 - **O descarrilado:** na rasa, o vagão da frente (em 30%, os dois da frente) com os dois truques fora do trilho, escorregado
   para o meio da linha (o pivô da frente a 0,25 a 0,6 do eixo da via, o de trás a 0,4 disso: com o de trás no trilho, a ponta
   de trás ia para fora, na passarela), os dois 4 px abaixo do topo do trilho (nos dormentes), o truque da frente torto de 4 a
@@ -265,8 +279,9 @@ das colunas (`PlanoDoMetro.doChunk`, o mesmo que o ObrasDoMetro escreve); nada n
   bloco de cima, o trilho de qualquer nível ou o lastro em camadas; ⛑ 07/10/2026, a revisão: medido só até o topo do próprio
   bloco, o ponto no lastro debaixo do trilho de nível 0 ou 1 parecia raso, e o vagão posto meio bloco abaixo passava em cerca
   de metade dos casos): ela vai do topo do trilho para cima na largura toda, mas o vagão de verdade só desce até ali nas rodas;
-  o quadro do truque fica a 2 px, as caixas de equipamento e o engate a 6, a saia a 12; na rampa (2 px por bloco, em degraus) e
-  onde ela muda de −1/8 a +1/8, a beira do truque, a ponta e a lombada debaixo do meio ficam abaixo do degrau da fileira. Fora
+  o quadro do truque fica a 2 px, as caixas de equipamento e o engate a 6, a saia a 12; na rampa e onde ela muda de −1/8 a
+  +1/8, a beira do truque, a ponta e a lombada debaixo do meio ficam abaixo do topo da via ali (desde a via contínua, a altura do
+  trilho na trava é a da borda mais alta da fileira). Fora
   do trilho, até 10 px. E as fileiras (`fileirasLivres`): a 2 ou mais do para-choque, fora do desabamento e da fileira de fora
   dele, fora da ponta da estação que caiu, e os truques de quem está no trilho fora do trilho arrancado. Nada se encosta (o
   retângulo, `Trens.Caixa`, e a altura: a rasa passa por cima da funda na baldeação), a 0,3.
@@ -345,9 +360,10 @@ a amostra do volume (de 2 em 2 px) são feitos de novo no teste, em px; a trava 
 | os trens | 89 linhas: nenhum trem em 19, um em 57, dois em 13; 83 trens pedidos e 83 postos (12 trocaram de cena, 12 encurtados); de 2 a 6 vagões: 13, 14, 32, 17 e 7 trens |
 | as cenas | na estação 41, no túnel 27, descarrilados 4 (3 com o truque da frente no trilho arrancado; 5 vagões fora do trilho), contra o entulho 11 (3 vagões tombados de lado); o engate da frente do trem do desabamento: a caixa a 0,38 a 1,04 bloco da fileira de fora |
 | os vagões | 323: 114 amassados; a ferrugem pouca 105, média 131, muita 87; o vidro inteiro 33, trincado 143, sem 147; as 1.938 portas: fechadas 1.220, meio abertas 206, caídas 125, abertas 387 |
-| no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000 |
+| no trilho | 630 pivôs de truque: a maior diferença para o topo do trilho da fileira, 0,000 px; as rodas, até 2,18 px (o degrau de 2 px do trilho: a roda não o segue); a bitola, 0,0000. Desde a via contínua (07/10/2026): 632 pivôs a até 0,40 px do trilho (o truque apoiado nos eixos), as rodas a até 0,04 px (o truque inclinado) |
+| a via contínua (07/10/2026) | 3 cidades do PlanoDoMetroTest: 11.414 emendas de fileira a fileira, o bloco dono de uma acabando na altura em que o da seguinte começa (290 na divisa dos blocos), 3.938 donos na rampa (remedido na revisão de 07/10/2026; o texto dizia 3.934), 32 pontas planas (o para-choque); toda estação plana nas bordas de dentro; a lombada mais curta do greide, 157 fileiras. A revisão (07/10/2026): a coluna de dentro do tubo da funda em 3.162 fileiras (1.750 na rampa), todas na altura das vizinhas, abaixo da laje |
 | o vão | 26.046.720 pontos do volume dos 323 vagões (a caixa com a pele em cima) no plano do metrô: nenhum num bloco cheio nem fora do metrô; a caixa entra na via, até o topo da pilha dela, até 6,00 px no trilho (a lombada debaixo do meio do vagão, onde a rampa muda: o limite, as caixas de equipamento) e 7,19 px fora dele (5,62 antes da revisão, medido só até o topo do próprio bloco; o limite é 10); a menor folga do teto no meio do vagão, 1,13 bloco; o bloco do meio sempre com uma célula de ar na coluna dele |
-| a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam |
+| a trava não é cega | os 315 vagões no trilho: todos cabem; postos meio bloco abaixo (8 px dentro da via) e erguidos até o teto (a folga dele na coluna do meio, de 1,13 a 4,19 bloco, mais 4 px), todos recusados pela trava e pelo teste; medindo só até o topo do próprio bloco (o jeito de antes da revisão de 07/10/2026), 161 dos rebaixados passariam. Desde a via contínua o dono nunca fica no nível 0 ou 1 (2 a 17 px), e nenhum passaria mais (0 de 316): a pilha fica por garantia |
 | o desenho | 1.658 elementos do modelo, de todas as formas e acessórios (o CarrosTest): até 23,00 px de lado, 104,00 na ponta e 60,30 de alto (o vinco do teto leve; a caixa: 23, 104 e 60) |
 | na estação | 98 vagões com os dois truques na caixa: o piso a 1,00 px da plataforma, o vão até a borda dela 0,063 bloco; as portas abertas 43% do lado da plataforma e 11% do outro |
 | nada se encosta | 1.222 pares de vagões da mesma cidade (a rasa por cima da funda contando), nenhum encostado |

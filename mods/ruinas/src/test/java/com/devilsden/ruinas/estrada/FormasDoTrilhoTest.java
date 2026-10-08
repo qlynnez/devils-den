@@ -148,7 +148,7 @@ class FormasDoTrilhoTest {
 					assertEquals(forma, FormasDoTrilho.indice(FormasDoTrilho.direcao(dx1, dz1), 0, FormasDoTrilho.direcao(dx2, dz2), lado), nome);
 					assertEquals(lado, FormasDoTrilho.forma(forma).lado(), nome);
 					// os braços: o meio das pontas de fora dos dois trilhos, visto do vértice (8, 8)
-					List<GeometriaDoTrilho.Caixa> t = GeometriaDoTrilho.doDono(forma, 0, true, GeometriaDoTrilho.Variante.NORMAL).stream()
+					List<GeometriaDoTrilho.Caixa> t = GeometriaDoTrilho.doDono(forma, 2, 0, true, GeometriaDoTrilho.Variante.NORMAL).stream()
 							.filter(c -> c.peca() == GeometriaDoTrilho.Peca.TRILHO).toList();
 					double[] inicio = braco(t.get(0).pontas()[0], t.get(2).pontas()[0]), fim = braco(t.get(1).pontas()[1], t.get(3).pontas()[1]);
 					double l1 = Math.hypot(dx1, dz1), l2 = Math.hypot(dx2, dz2);
@@ -174,5 +174,56 @@ class FormasDoTrilhoTest {
 
 	private static boolean perto(double[] a, double[] b) {
 		return Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-6;
+	}
+
+	private static int[] aplicar(int[] m, int x, int z) {
+		return new int[] {m[0] * x + m[1] * z, m[2] * x + m[3] * z};
+	}
+
+	/**
+	 * O giro e o espelho de uma estrutura (Trilho.rotate e mirror) levam a rampa junto (⛑ 07/10/2026, a revisão da via
+	 * contínua): para toda reta e toda transformação, o lado alto da via (o +u da reta velha vezes o sinal da rampa) vai
+	 * para onde a transformação manda o ponto (o +u da reta nova vezes o sinal novo). As matrizes são as do jogo
+	 * (StructureTemplate.transform): o giro horário leva o norte (0, −1) ao leste (1, 0) e o leste ao sul. Na meia volta,
+	 * toda rampa troca de sinal (o caso do defeito: o estado ficava igual e o trecho passava a descer onde subia).
+	 */
+	@Test
+	void oGiroEOEspelhoLevamARampa() {
+		assertTrue(java.util.Arrays.equals(new int[] {1, 0}, aplicar(FormasDoTrilho.GIRO_HORARIO, 0, -1)), "o norte não vira o leste");
+		assertTrue(java.util.Arrays.equals(new int[] {0, 1}, aplicar(FormasDoTrilho.GIRO_HORARIO, 1, 0)), "o leste não vira o sul");
+		assertTrue(java.util.Arrays.equals(new int[] {0, -1}, aplicar(FormasDoTrilho.GIRO_ANTI_HORARIO, 1, 0)), "o anti-horário: o leste vira o norte");
+		assertTrue(java.util.Arrays.equals(new int[] {1, 0}, aplicar(FormasDoTrilho.ESPELHO_EM_Z, 1, 0)));
+		assertTrue(java.util.Arrays.equals(new int[] {0, -1}, aplicar(FormasDoTrilho.ESPELHO_EM_Z, 0, 1)));
+		assertTrue(java.util.Arrays.equals(new int[] {-1, 0}, aplicar(FormasDoTrilho.ESPELHO_EM_X, 1, 0)));
+		int[][] todas = {FormasDoTrilho.GIRO_HORARIO, FormasDoTrilho.GIRO_ANTI_HORARIO, FormasDoTrilho.MEIA_VOLTA, FormasDoTrilho.ESPELHO_EM_Z,
+				FormasDoTrilho.ESPELHO_EM_X};
+		int trocas = 0;
+		for (int f = 0; f < FormasDoTrilho.RETAS; f++) {
+			int[] u = FormasDoTrilho.PASSO[FormasDoTrilho.forma(f).direcao()];
+			for (int[] m : todas) {
+				int[] r = FormasDoTrilho.retaTransformada(f, m);
+				int[] u2 = FormasDoTrilho.PASSO[FormasDoTrilho.forma(r[0]).direcao()];
+				int[] alto = aplicar(m, u[0], u[1]);
+				assertTrue(alto[0] == r[1] * u2[0] && alto[1] == r[1] * u2[1], "a reta " + f + " levada para " + r[0] + " com o sinal " + r[1]);
+				trocas += r[1] < 0 ? 1 : 0;
+			}
+			assertEquals(-1, FormasDoTrilho.retaTransformada(f, FormasDoTrilho.MEIA_VOLTA)[1], "a meia volta não trocou a rampa da reta " + f);
+			assertEquals(f, FormasDoTrilho.retaTransformada(f, FormasDoTrilho.MEIA_VOLTA)[0]);
+			// quatro giros horários (e dois espelhos iguais) voltam ao começo, com o mesmo sinal
+			int g = f, sinal = 1;
+			for (int k = 0; k < 4; k++) {
+				int[] r = FormasDoTrilho.retaTransformada(g, FormasDoTrilho.GIRO_HORARIO);
+				g = r[0];
+				sinal *= r[1];
+			}
+			assertEquals(f, g);
+			assertEquals(1, sinal);
+		}
+		// o caso de cada rumo no giro horário: x vira z (o +x vai para +z), z vira x ao contrário (+z vai para −x)
+		assertEquals(List.of(2, 1), List.of(FormasDoTrilho.retaTransformada(0, FormasDoTrilho.GIRO_HORARIO)[0], FormasDoTrilho.retaTransformada(0, FormasDoTrilho.GIRO_HORARIO)[1]));
+		assertEquals(List.of(0, -1), List.of(FormasDoTrilho.retaTransformada(2, FormasDoTrilho.GIRO_HORARIO)[0], FormasDoTrilho.retaTransformada(2, FormasDoTrilho.GIRO_HORARIO)[1]));
+		// as trocas de sinal: 2 no giro horário, 2 no anti-horário, 4 na meia volta, 3 no espelho em z, 1 no espelho em x
+		assertEquals(12, trocas);
+		assertThrows(IllegalArgumentException.class, () -> FormasDoTrilho.retaTransformada(FormasDoTrilho.PRIMEIRA_CORDA, FormasDoTrilho.GIRO_HORARIO));
 	}
 }

@@ -1,6 +1,8 @@
 package com.devilsden.dev;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.Camadas;
@@ -10,6 +12,7 @@ import com.devilsden.ruinas.bloco.Trilho;
 import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoNaPassagem.PisoDaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoSolto;
+import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho.Lugar;
 import com.devilsden.ruinas.estrada.VitrineDoTrilho.Tipo;
@@ -35,11 +38,13 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * <pre>
  * /dd ferrovia vitrine     põe todos os blocos da ferrovia numa grade ao lado (a leste e ao sul) de quem chamou, para a foto
  * </pre>
- * A vitrine (VitrineDoTrilho.lugares, a conta de onde vai cada um): as 76 formas do bloco dono nos níveis 0, 3 e 7, de
+ * A vitrine (VitrineDoTrilho.lugares, a conta de onde vai cada um): as 76 formas do bloco dono nos níveis 2, 8 e 16 px, de
  * madeira e de concreto (seis painéis de 10 × 8, a forma i na coluna i % 10 e na linha i / 10); a passagem de nível nas 76
- * formas e nos 5 pisos; os para-choques nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; e os trechos (a reta, as
- * diagonais, a virada de R = 48, a agulha e a rampa de 2 em 2 px). O chão vira cascalho e o ar acima é limpo; cada dono
- * ganha o lastro nas 8 vizinhas (no mesmo nível) e o bloco cheio embaixo. Não gera terreno: é só para olhar.
+ * formas e nos 5 pisos; os para-choques nos 8 rumos e os trilhos soltos nos 16; as paredes de treliça; os trechos (a reta, as
+ * diagonais, a virada de R = 48, a agulha) e as rampas da via contínua (07/10/2026: a reta, a do metrô, a diagonal e a
+ * virada subindo, cada dono começando onde o de trás acaba). O chão vira cascalho e o ar acima é limpo; cada dono ganha o
+ * lastro nas 8 vizinhas (1 ou 2 px abaixo do dono mais baixo em volta: GeometriaDoTrilho.topoDaVizinha) e o bloco cheio
+ * embaixo. Não gera terreno: é só para olhar.
  */
 final class VitrineDaFerrovia {
 	private static final int FLAGS = Block.UPDATE_CLIENTS;
@@ -77,20 +82,34 @@ final class VitrineDaFerrovia {
 				}
 			}
 		}
-		// as vizinhas primeiro (o lastro no nível do dono, ou o piso da pista), depois os donos por cima
+		// as vizinhas primeiro (o lastro 1 ou 2 px abaixo do dono mais baixo em volta, ou o piso da pista), depois os donos por cima
+		Map<Long, Integer> vizinhas = new HashMap<>();
 		for (Lugar l : lugares) {
-			int y = y0 + l.dy();
+			if (l.topo() < 0) {
+				continue;
+			}
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
+					vizinhas.merge(BlockPos.asLong(l.x() + dx, 0, l.z() + dz), l.topo(), Math::min);
+				}
+			}
+		}
+		for (Map.Entry<Long, Integer> e : vizinhas.entrySet()) {
+			int x = ox + BlockPos.getX(e.getKey()), z = oz + BlockPos.getZ(e.getKey());
+			int t = GeometriaDoTrilho.topoDaVizinha(e.getValue());
+			int yt = y0 + Math.floorDiv(t, 16);
+			for (int k = y0 - 1; k < yt; k++) {
+				level.setBlock(pos.set(x, k, z), lastro, FLAGS);
+			}
+			if (Math.floorMod(t, 16) > 0) {
+				level.setBlock(pos.set(x, yt, z), lastro.setValue(Camadas.CAMADAS, Math.floorMod(t, 16) / 2), FLAGS);
+			}
+		}
+		for (Lugar l : lugares) {
 			for (int dx = -1; dx <= 1; dx++) {
 				for (int dz = -1; dz <= 1; dz++) {
 					int x = ox + l.x() + dx, z = oz + l.z() + dz;
-					if (l.tipo() == Tipo.TRILHO || l.tipo() == Tipo.PARA_CHOQUE) {
-						for (int k = y0 - 1; k < y; k++) {
-							level.setBlock(pos.set(x, k, z), lastro, FLAGS);
-						}
-						if (l.nivel() > 0) {
-							level.setBlock(pos.set(x, y, z), lastro.setValue(Camadas.CAMADAS, l.nivel()), FLAGS);
-						}
-					} else if (l.tipo() == Tipo.PASSAGEM) {
+					if (l.tipo() == Tipo.PASSAGEM) {
 						PisoDaPassagem piso = PisoDaPassagem.values()[l.piso()];
 						level.setBlock(pos.set(x, y0 - 1, z), BlocosRuinas.CONCRETO.defaultBlockState(), FLAGS);
 						level.setBlock(pos.set(x, y0, z), l.metade() ? piso.laje().defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM)
@@ -103,10 +122,10 @@ final class VitrineDaFerrovia {
 		for (Lugar l : lugares) {
 			int y = y0 + l.dy();
 			BlockState s = switch (l.tipo()) {
-				case TRILHO -> Trilho.estado(l.forma(), l.nivel(), l.trilhos(), l.madeira());
+				case TRILHO -> Trilho.estado(l.forma(), l.nivel(), l.rampa(), l.trilhos(), l.madeira());
 				case PASSAGEM -> BlocosRuinas.TRILHO_NA_PASSAGEM.defaultBlockState().setValue(TrilhoNaPassagem.FORMA, l.forma())
 						.setValue(TrilhoNaPassagem.METADE, l.metade()).setValue(TrilhoNaPassagem.PISO, PisoDaPassagem.values()[l.piso()]);
-				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, l.rumo()).setValue(Trilho.NIVEL, l.nivel())
+				case PARA_CHOQUE -> BlocosRuinas.PARA_CHOQUE.defaultBlockState().setValue(ParaChoque.RUMO, l.rumo()).setValue(ParaChoque.ALTURA, l.nivel())
 						.setValue(Trilho.DORMENTE, l.madeira() ? Trilho.Dormente.MADEIRA : Trilho.Dormente.CONCRETO);
 				case TRILHO_SOLTO -> BlocosRuinas.TRILHO_SOLTO.defaultBlockState().setValue(TrilhoSolto.RUMO, l.rumo())
 						.setValue(TrilhoSolto.POSE, l.erguido() ? TrilhoSolto.Pose.ERGUIDO : TrilhoSolto.Pose.DEITADO);
@@ -114,7 +133,10 @@ final class VitrineDaFerrovia {
 						.setValue(Trelica.PECA, Trelica.PecaDaTrelica.values()[l.peca()]);
 			};
 			if (l.tipo() == Tipo.TRILHO || l.tipo() == Tipo.PARA_CHOQUE) {
-				level.setBlock(pos.set(ox + l.x(), y - 1, oz + l.z()), lastro, FLAGS);
+				// o dono em cima do lastro cheio (a vizinha da coroa pode ter posto camadas na coluna dele)
+				for (int k = y0 - 1; k < y; k++) {
+					level.setBlock(pos.set(ox + l.x(), k, oz + l.z()), lastro, FLAGS);
+				}
 			}
 			level.setBlock(pos.set(ox + l.x(), y, oz + l.z()), s, FLAGS);
 			postos++;

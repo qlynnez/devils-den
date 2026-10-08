@@ -155,6 +155,59 @@ public final class Desenho {
 		return saida;
 	}
 
+	/**
+	 * O PASSO de um dono (a via contínua, 07/10/2026): o pedaço do eixo que o modelo dele desenha, de 'de' a 'ate' em
+	 * estações (de < ate), com o rumo32 de quem chega e o de quem sai (diferentes só na dobra). Os passos ladrilham o trilho:
+	 * o 'ate' de um dono é o 'de' do seguinte (na dobra, meio passo de cada perna).
+	 */
+	public record Passo(double de, double ate, int rumoQueChega, int rumoQueSai) {
+	}
+
+	/** O comprimento (blocos) de um passo do eixo dominante da perna: o passo primitivo dividido pelo período. */
+	private static double porT(Perna p) {
+		return p.passo() / Math.max(Math.abs(p.dx()), Math.abs(p.dz()));
+	}
+
+	/**
+	 * O passo do dono cujo pedaço do eixo contém a estação s do trilho (a conta inteira de {@link #donos}, sem procurar
+	 * colunas): na perna i, o dono t fica em s0 + t·porT e o passo dele vai de meio porT antes a meio depois; o primeiro
+	 * dono de cada perna (o vértice) começa meio porT da perna de antes. Fora do trilho, o passo da ponta.
+	 */
+	public static Passo passo(Trilho trilho, double s) {
+		List<Perna> pernas = trilho.pernas();
+		int lo = 0;
+		int hi = pernas.size() - 1;
+		while (lo < hi) {
+			int m = (lo + hi + 1) >>> 1;
+			if (pernas.get(m).s0() <= s) {
+				lo = m;
+			} else {
+				hi = m - 1;
+			}
+		}
+		int i = lo;
+		Perna p = pernas.get(i);
+		double porT = porT(p);
+		long t = Math.max(0, (long) Math.floor((s - p.s0()) / porT + 0.5));
+		long tMax = (long) p.passos() * Math.max(Math.abs(p.dx()), Math.abs(p.dz()));
+		if (t >= tMax && i + 1 < pernas.size()) {
+			i++;
+			p = pernas.get(i);
+			porT = porT(p);
+			t = 0;
+		}
+		t = Math.min(t, tMax);
+		double centro = p.s0() + t * porT;
+		double de = centro - porT / 2;
+		int chega = p.rumo();
+		if (t == 0 && i > 0) {
+			Perna a = pernas.get(i - 1);
+			de = centro - porT(a) / 2;
+			chega = a.rumo();
+		}
+		return new Passo(de, centro + porT / 2, chega, p.rumo());
+	}
+
 	/** A prioridade na coluna disputada: LINHA > PATIO > RAMAL, depois a ordem (a principal antes das laterais), a semente menor. */
 	public static final Comparator<Trilho> PRIORIDADE = Comparator.comparingInt((Trilho t) -> t.papel().ordinal())
 			.thenComparingInt(Trilho::ordem).thenComparingLong(Trilho::semente);

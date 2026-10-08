@@ -170,6 +170,42 @@ public final class FormasDoTrilho {
 		return direcao / 4;
 	}
 
+	/**
+	 * As matrizes {a, b, c, d} do giro e do espelho de uma estrutura no mundo, (x, z) → (a·x + b·z, c·x + d·z), como o jogo
+	 * faz (StructureTemplate.transform, conferido no código do 1.20.1): o giro horário (visto de cima: o norte vira o leste)
+	 * leva (x, z) a (−z, x), o anti-horário a (z, −x), a meia volta a (−x, −z); o espelho LEFT_RIGHT troca o sinal de z e o
+	 * FRONT_BACK o de x.
+	 */
+	public static final int[] GIRO_HORARIO = {0, -1, 1, 0};
+	public static final int[] GIRO_ANTI_HORARIO = {0, 1, -1, 0};
+	public static final int[] MEIA_VOLTA = {-1, 0, 0, -1};
+	public static final int[] ESPELHO_EM_Z = {1, 0, 0, -1};
+	public static final int[] ESPELHO_EM_X = {-1, 0, 0, 1};
+
+	/**
+	 * A reta (forma 0 a 3) depois da transformação 'm' do mundo (uma das matrizes acima) e o sinal da rampa dela: {a reta
+	 * nova, +1 ou −1}. O −1 vem quando o +u da reta velha, transformado, aponta para o −u da nova: a ALTURA do TRILHO guarda
+	 * a rampa como saída − entrada no +u da forma, e sem a troca de sinal o lado alto da via iria para o outro lado
+	 * (⛑ 07/10/2026, a revisão da via contínua: o giro e o espelho da estrutura não acompanhavam a rampa).
+	 */
+	public static int[] retaTransformada(int forma, int[] m) {
+		if (!eReta(forma)) {
+			throw new IllegalArgumentException("a forma " + forma + " não é reta");
+		}
+		int[] p = PASSO[forma(forma).direcao()];
+		int x = m[0] * p[0] + m[1] * p[1], z = m[2] * p[0] + m[3] * p[1];
+		for (int f = 0; f < RETAS; f++) {
+			int[] q = PASSO[forma(f).direcao()];
+			if (q[0] == x && q[1] == z) {
+				return new int[] {f, 1};
+			}
+			if (q[0] == -x && q[1] == -z) {
+				return new int[] {f, -1};
+			}
+		}
+		throw new IllegalArgumentException("a transformação não leva a reta " + forma + " a uma reta");
+	}
+
 	/** A corda da direção (inclinada) com o desvio dado (px). */
 	public static int corda(int direcao, int desvio) {
 		if (direcao <= 0 || direcao >= DIRECOES || direcao % 4 == 0) {

@@ -242,7 +242,7 @@ class ComposicoesTest {
 
 	/**
 	 * As duas colunas donas (do trilho da via) de estação mais perto de s, no plano da construção (o pivô no meio de duas: o
-	 * trilho de uma acaba onde começa o da outra, e o degrau de 2 px do lastro fica ali).
+	 * trilho de uma acaba onde começa o da outra, na mesma altura: a via contínua).
 	 */
 	private static List<PlanoDaFerrovia.Coluna> donasPerto(Rodovias r, Map<Long, PlanoDaFerrovia.Plano> planos, Trilho via, double s) {
 		double[] p = Povoados.pontoNaEstacao(via.trecho(), s);
@@ -265,7 +265,9 @@ class ComposicoesTest {
 	@Test
 	void asRodasFicamNoTopoDoTrilhoDaConstrucao() {
 		int pivos = 0;
+		int rodas = 0;
 		double maior = 0;
+		double maiorRoda = 0;
 		double foraDoEixo = 0;
 		for (int w = 0; w < MUNDOS.size(); w++) {
 			Rodovias r = MUNDOS.get(w);
@@ -284,12 +286,42 @@ class ComposicoesTest {
 						List<PlanoDaFerrovia.Coluna> donas = donasPerto(r, planos, x.via(), s);
 						assertFalse(donas.isEmpty(), t + ": a coluna dona debaixo do truque");
 						double dif = Double.MAX_VALUE;
+						assertEquals(PlanoDaFerrovia.Estado.INTEIRA, donas.get(0).estado(), t + ": o trilho inteiro debaixo do pivô (" + donas.get(0) + ")");
 						for (PlanoDaFerrovia.Coluna dona : donas) {
-							assertEquals(PlanoDaFerrovia.Estado.INTEIRA, dona.estado(), t + ": o trilho inteiro debaixo do truque (" + dona + ")");
-							dif = Math.min(dif, Math.abs((dona.topo() + GeometriaDoTrilho.TOPO_DO_TRILHO) / 16.0 - pivo[1]));
+							if (dona.estado() != PlanoDaFerrovia.Estado.INTEIRA) {
+								continue;
+							}
+							double topo = topoDoTrilhoNoModelo(dona, pivo[0], pivo[2]);
+							if (!Double.isNaN(topo)) {
+								dif = Math.min(dif, Math.abs(topo - pivo[1]));
+							}
 						}
 						assertTrue(dif <= 1 / 16.0 + 1e-6, t + " " + x.cena() + ": a roda no topo do trilho (" + dif * 16 + " px)");
 						maior = Math.max(maior, dif * 16);
+						// as rodas do truque (os eixos dele, Trens.eixosDoTruque, nos dois trilhos), com o giro e a inclinação do truque
+						// (o Mecanismo: ele segue o trilho debaixo dos eixos): a via contínua não tem degrau, e a roda fica a menos de 1
+						// px do trilho do modelo debaixo dela
+						for (double eixo : Trens.eixosDoTruque(t)) {
+							for (double lado : new double[] {-GeometriaDoTrilho.MEIA_BITOLA, GeometriaDoTrilho.MEIA_BITOLA}) {
+								double[] roda = Trens.noTruque(x.carro(), x.mecanismo(), k, lado, -t.raioDaRoda, eixo);
+								Posicao qr = Trens.posicao(x.via().trecho(), roda[0], roda[2]);
+								double difRoda = Double.MAX_VALUE;
+								for (PlanoDaFerrovia.Coluna dona : donasPerto(r, planos, x.via(), qr.estacao())) {
+									if (dona.estado() != PlanoDaFerrovia.Estado.INTEIRA) {
+										continue;
+									}
+									double topo = topoDoTrilhoNoModelo(dona, roda[0], roda[2]);
+									if (!Double.isNaN(topo)) {
+										difRoda = Math.min(difRoda, Math.abs(topo - roda[1]));
+									}
+								}
+								if (difRoda < Double.MAX_VALUE) {
+									assertTrue(difRoda <= 1 / 16.0 + 1e-6, t + " " + x.cena() + ": a roda fora do trilho (" + difRoda * 16 + " px)");
+									maiorRoda = Math.max(maiorRoda, difRoda * 16);
+									rodas++;
+								}
+							}
+						}
 						Posicao q = Trens.posicao(x.via().trecho(), pivo[0], pivo[2]);
 						foraDoEixo = Math.max(foraDoEixo, Math.abs(q.lado()));
 						assertTrue(Math.abs(q.lado()) < 0.2, t + ": o pivô no eixo da via (" + q.lado() + ")");
@@ -298,9 +330,30 @@ class ComposicoesTest {
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d pivôs de truque nos trilhos: a maior diferença até o topo do trilho da construção, %.2f px; o maior afastamento do eixo, %.3f%n",
-				pivos, maior, foraDoEixo);
-		assertTrue(pivos > 200);
+		System.out.printf(Locale.ROOT, "[medida] %d pivôs de truque nos trilhos: a maior diferença até o topo do trilho do modelo (a via contínua), %.2f px; "
+				+ "%d rodas, a maior diferença %.2f px; o maior afastamento do eixo, %.3f%n", pivos, maior, rodas, maiorRoda, foraDoEixo);
+		assertTrue(pivos > 200 && rodas > 3 * pivos, pivos + " pivôs, " + rodas + " rodas");
+		assertTrue(maiorRoda <= 1 + 1e-6, "a roda fora do trilho: " + maiorRoda);
+	}
+
+	/**
+	 * O topo do trilho (blocos) que o modelo do dono desenha acima do ponto (x, z) do mundo: o plano da via ali (a laje que
+	 * cobre o ponto, com a subida: GeometriaDoTrilho, o que o cliente desenha; na curva, mais os 0,2 px que a laje desce) mais o
+	 * TOPO_DO_TRILHO; NaN se o ponto fica fora do passo dele.
+	 */
+	static double topoDoTrilhoNoModelo(PlanoDaFerrovia.Coluna dona, double x, double z) {
+		double lx = 16 * (x - dona.x()), lz = 16 * (z - dona.z());
+		boolean curva = !com.devilsden.ruinas.estrada.FormasDoTrilho.eReta(dona.forma());
+		for (GeometriaDoTrilho.Caixa c : GeometriaDoTrilho.doDono(dona.forma(), dona.nivel(), dona.rampa(), true, GeometriaDoTrilho.Variante.NORMAL)) {
+			if (c.peca() != GeometriaDoTrilho.Peca.LAJE) {
+				continue;
+			}
+			double ao = (lx - c.cx()) * c.ux() + (lz - c.cz()) * c.uz(), lado = -(lx - c.cx()) * c.uz() + (lz - c.cz()) * c.ux();
+			if (Math.abs(ao) <= c.comprimento() / 2 + 1e-3 && Math.abs(lado) <= c.largura() / 2 + 1e-3) {
+				return (16 * dona.y() + c.topoEm(lx, lz) + GeometriaDoTrilho.TOPO_DO_TRILHO + (curva ? GeometriaDoTrilho.ABAIXO_DA_LAJE_NA_CURVA : 0)) / 16.0;
+			}
+		}
+		return Double.NaN;
 	}
 
 	// ==================================================================================== nada encosta
@@ -516,6 +569,7 @@ class ComposicoesTest {
 		int naCoroa = 0;
 		for (int w = 0; w < MUNDOS.size(); w++) {
 			Rodovias r = MUNDOS.get(w);
+			Map<Long, PlanoDaFerrovia.Plano> planosDoMeio = new HashMap<>();
 			for (Visto v : VISTOS.get(w)) {
 				for (NaFerrovia x : v.veiculos()) {
 					Carro c = x.carro();
@@ -531,9 +585,13 @@ class ComposicoesTest {
 					for (Trilho t : r.ferrovias().trilhosPerto(c.mestreX(), c.mestreZ(), c.mestreX(), c.mestreZ(), 2)) {
 						Posicao q = Trens.posicao(t.trecho(), mx, mz);
 						if (q != null && Math.abs(q.lado()) <= PlanoDaFerrovia.COROA) {
-							int topo = r.ferroviaNoChao().obras(t).topo(Math.max(0, Math.min(t.trecho().comprimento(), q.estacao())));
-							// o bloco do trilho fica em ⌊T/16⌋ (GeometriaDoTrilho.blocoDoTopo: no nível 0, em cima do lastro cheio)
-							protegido = Math.max(protegido, Math.floorDiv(topo, 16));
+							// o bloco do topo da coluna no plano da construção (o dono, na linha da borda mais baixa do passo; a
+							// vizinha, nas camadas): Coluna.y()
+							for (PlanoDaFerrovia.Coluna col : plano(r, planosDoMeio, c.mestreX(), c.mestreZ()).colunas()) {
+								if (col.x() == c.mestreX() && col.z() == c.mestreZ() && col.faixa() == PlanoDaFerrovia.Faixa.COROA) {
+									protegido = Math.max(protegido, col.y());
+								}
+							}
 							naCoroa++;
 						}
 					}

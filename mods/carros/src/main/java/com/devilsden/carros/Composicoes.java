@@ -576,7 +576,7 @@ public final class Composicoes {
 					return null;
 				}
 				minhas.add(cx);
-				saida.add(new NaFerrovia(carro, mecanismo(mb.tipo(), fi, nv.giroDaFrente(), nv.giroDeTras(), 0), cena, g, t, meio, sv));
+				saida.add(new NaFerrovia(carro, mecanismo(mb.tipo(), fi, nv, 0), cena, g, t, meio, sv));
 				saida.addAll(carga(carro, fi, cena, g));
 				s -= sentido * mb.passo();
 			}
@@ -646,14 +646,14 @@ public final class Composicoes {
 				int ladoDoVeiculo = 0;
 				if (noTrilho) {
 					nv = Trens.naVia(this.f, t, mb.tipo(), meio, sv);
-					mec = mecanismo(mb.tipo(), fi, nv.giroDaFrente(), nv.giroDeTras(), 0);
+					mec = mecanismo(mb.tipo(), fi, nv, 0);
 				} else {
 					// o truque da frente do veículo (o de trás de quem anda, se ele está de costas), para o lado da normal do trecho
 					double d = lado * desvio * (1 - (double) j / Math.max(1, fora));
 					float torto = (float) ((r.nextBoolean() ? 1 : -1) * (5 + 15 * r.nextDouble()));
 					nv = Trens.comAFrenteFora(this.f, t, mb.tipo(), meio, sv, d, arrancou, torto);
 					int soltos = arrancou ? 1 : 0;
-					mec = mecanismo(mb.tipo(), fi, nv.giroDaFrente(), nv.giroDeTras(), soltos);
+					mec = mecanismo(mb.tipo(), fi, nv, soltos);
 					// o lado em que ele saiu, pela direita do veículo
 					double[] dv = Povoados.direcaoNaEstacao(t.trecho(), meio);
 					double[] dir = Trens.direita(Trens.frente(nv.rumo()));
@@ -912,12 +912,22 @@ public final class Composicoes {
 		return o.cobre(s) > 0 && o.sorteDaCobertura(s) < ObrasDoTrilho.CHANCE_COBERTURA * 1.6;
 	}
 
-	/** As peças que se mexem: o giro dos truques (os de trilho com truque), os soltos, a corrida da porta do fechado. */
+	/**
+	 * As peças que se mexem: o giro e a inclinação dos truques (os de trilho com truque: a inclinação segue o trilho debaixo dos
+	 * eixos, a via contínua), os soltos, a corrida da porta do fechado.
+	 */
 	static Mecanismo mecanismo(TipoDeCarro t, Ficha f, float giroFrente, float giroTras, int soltos) {
 		boolean truques = t.categoria == TipoDeCarro.Categoria.TREM;
 		float corrida = t.corre > 0 ? f.corrida() : 1;
-		Mecanismo m = new Mecanismo(truques ? giroFrente : 0, truques ? giroTras : 0, truques ? soltos : 0, corrida, 0, 0);
-		return m;
+		return new Mecanismo(truques ? giroFrente : 0, truques ? giroTras : 0, truques ? soltos : 0, corrida, 0, 0);
+	}
+
+	/** O mesmo, com o giro e a inclinação dos truques da pose no trilho (Trens.NaVia). */
+	static Mecanismo mecanismo(TipoDeCarro t, Ficha f, Trens.NaVia nv, int soltos) {
+		boolean truques = t.categoria == TipoDeCarro.Categoria.TREM;
+		float corrida = t.corre > 0 ? f.corrida() : 1;
+		return new Mecanismo(truques ? nv.giroDaFrente() : 0, truques ? nv.giroDeTras() : 0, truques ? soltos : 0, corrida, 0, 0,
+				truques ? nv.inclinaDaFrente() : 0, truques ? nv.inclinaDeTras() : 0);
 	}
 
 	/**

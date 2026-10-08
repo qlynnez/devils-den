@@ -375,7 +375,7 @@ final class Sanfona {
 			if (temTrilho) {
 				Carro c = Composicoes.carro(mb.tipo(), fi, nv.x(), nv.z(), nv.chao(), nv.rumo(), nv.inclinacao(), 0, Postura.Apoio.CHAO, 0,
 						fi.amassado());
-				v = new NaFerrovia(c, Composicoes.mecanismo(mb.tipo(), fi, nv.giroDaFrente(), nv.giroDeTras(), 0), Cena.SANFONA, this.g,
+				v = new NaFerrovia(c, Composicoes.mecanismo(mb.tipo(), fi, nv, 0), Cena.SANFONA, this.g,
 						j == 0 ? null : this.t, j == 0 ? Double.NaN : meio, j == 0 ? 0 : sv);
 			} else {
 				Carro c = this.chao.apoiar(Composicoes.carro(mb.tipo(), fi, nv.x(), nv.z(), 0, (nv.rumo() + giro + 360) % 360, 0, 0, Postura.Apoio.CHAO,

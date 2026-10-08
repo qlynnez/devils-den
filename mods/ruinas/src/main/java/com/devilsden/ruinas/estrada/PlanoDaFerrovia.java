@@ -30,10 +30,13 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * - COROA (até 1,5): o topo do lastro T; o dono põe o bloco do trilho no nível de T, as vizinhas o LASTRO em camadas;
  * - OMBRO (até 2,5): T − 4 px, LASTRO; BERMA (até 3,5): T − 8 px, CASCALHO;
  * - TALUDE (até 3,5 + 16): a rampa de 45° a partir do topo da berma, a da Estrada (o aterro e o talude do bioma).
- * A ALTURA T (px, de 2 em 2: PerfilDoTrilho.topo): a do perfil na estação do dono; nas vizinhas da COROA e do OMBRO, a
- * MAIOR entre as dos donos cujo passo encosta nela (|s_dono − s_coluna| < passo/2 + 0,5·(|ux| + |uz|), trilho.md 2: na
- * diagonal, o empate fica com o maior: um dormente enterrado 2 px é natural, um voando não). Os donos são contados com
- * MARGEM colunas de folga em volta do chunk, só para a altura.
+ * A ALTURA (a via contínua, o ajuste do dono de 07/10/2026): o dono leva as duas bordas do passo dele em px inteiros
+ * (ObrasDoTrilho.bordasDoDono: a mesma conta do vizinho, que começa onde ele acaba), o bloco na linha do topo mais baixo
+ * (GeometriaDoTrilho.linhaDoDono) e o nível e a rampa no estado; a laje do modelo dele cobre a coroa. As vizinhas da COROA
+ * ficam 1 ou 2 px abaixo do topo mais baixo dos donos cujo passo encosta nelas (|s_dono − s_coluna| < passo/2 +
+ * 0,5·(|ux| + |uz|), trilho.md 2; GeometriaDoTrilho.topoDaVizinha: nunca no plano da laje), o OMBRO 4 px abaixo delas e a
+ * BERMA 8 px abaixo da referência da estação (ObrasDoTrilho.topo). Os donos são contados com MARGEM colunas de folga em
+ * volta do chunk, só para a altura.
  *
  * AS OBRAS (pelo perfil, ObrasDoTrilho): LEITO e PATIO (aterro até 10, corte até 16, o pontilhão de concreto sobre o vão
  * de verdade maior que 10, decidido no Trilhos pelo chão real), VIADUTO (o tabuleiro de concreto, o guarda-corpo, os
@@ -122,8 +125,11 @@ public final class PlanoDaFerrovia {
 	/**
 	 * O plano de uma coluna:
 	 * - o trilho (a semente e o papel), a estação e o lado nele, a faixa da seção e a obra; 'cruza', a rodovia;
-	 * - 'topo' (px absolutos): o topo desta coluna (T na coroa, T − 4 no ombro, T − 8 na berma e no talude, a referência
-	 *   da rampa); 'topoDaVia', o T da coroa aqui (o tabuleiro, o túnel e a treliça contam dele);
+	 * - 'topo' (px absolutos): o topo desta coluna (no dono, o topo do lastro mais baixo das duas bordas; nas camadas, de 2
+	 *   em 2: a vizinha da coroa, o ombro 4 px abaixo, a berma e o talude 8 px abaixo da referência); 'topoDaVia', o topo do
+	 *   lastro da via aqui (o do dono; nas outras, o do dono mais baixo que encosta, ou o da estação): a LINHA DA VIA,
+	 *   linhaDaVia(topoDaVia), é o bloco do dono, e o tabuleiro, o túnel e a treliça contam dela; 'rampa', no dono, quanto a
+	 *   borda de saída fica acima da de entrada (px);
 	 * - 'forma': a forma global do dono (FormasDoTrilho), ou −1 se a coluna não é dona; 'estado' da via no dono; a
 	 *   madeira dos dormentes; o rumo do para-choque (0 a 7, ou −1);
 	 * - as 'marcas' (PILAR_M, ENCONTRO...) e o 'extra' (na PISTA, naPista: 4·⌊asfalto⌋ + 2·acostamento + meio bloco;
@@ -133,7 +139,7 @@ public final class PlanoDaFerrovia {
 	 */
 	public record Coluna(int x, int z, long trilho, Papel papel, double estacao, double lado, Faixa faixa, Obra obra, Cruza cruza, int topo,
 			int topoDaVia, int forma, Estado estado, boolean madeira, int rumoDoParaChoque, int marcas, int extra, double cobre,
-			double sorteDaCobertura) {
+			double sorteDaCobertura, int rampa) {
 		public boolean tem(int marca) {
 			return (this.marcas & marca) != 0;
 		}
@@ -141,6 +147,26 @@ public final class PlanoDaFerrovia {
 		public boolean dono() {
 			return this.forma >= 0;
 		}
+
+		/** O dono põe o bloco dele (o trilho, a curva, o para-choque: o modelo com a laje)? Não na pista nem sem a via. */
+		public boolean desenha() {
+			return this.dono() && this.cruza != Cruza.PISTA && this.estado != Estado.SO_LASTRO;
+		}
+
+		/** O bloco (y) do topo da coluna: o do dono (GeometriaDoTrilho.linhaDoDono) ou o das camadas (⌊topo/16⌋). */
+		public int y() {
+			return this.desenha() ? GeometriaDoTrilho.linhaDoDono(this.topo) : Math.floorDiv(this.topo, 16);
+		}
+
+		/** No dono, o nível (px acima do pé do bloco dele, de 2 a 17); nas camadas, quantas (0 a 7) no bloco y(). */
+		public int nivel() {
+			return this.desenha() ? GeometriaDoTrilho.nivelDoDono(this.topo) : Math.floorMod(this.topo, 16) / 2;
+		}
+	}
+
+	/** A linha da via (o bloco y do dono) do topo do lastro da via em px: o tabuleiro fica em linha − 1, o teto do túnel acima dela. */
+	public static int linhaDaVia(int topoDaVia) {
+		return GeometriaDoTrilho.linhaDoDono(topoDaVia);
 	}
 
 	/** Um trilho solto na berma (o pedaço arrancado): a coluna, o rumo (0 a 15, de 22,5 em 22,5°) e se está erguido. */
@@ -186,9 +212,9 @@ public final class PlanoDaFerrovia {
 		};
 	}
 
-	/** O y do teto do túnel na faixa (a coroa ou o ombro) com o topo do lastro T: ⌊T/16⌋ + 6 na coroa, + 5 no ombro. */
+	/** O y do teto do túnel na faixa (a coroa ou o ombro) com o topo do lastro da via T: a linha da via + 6 na coroa, + 5 no ombro. */
 	public static int tetoDoTunel(Faixa f, int tVia) {
-		return Math.floorDiv(tVia, 16) + (f == Faixa.COROA ? AR_DO_TUNEL + 1 : AR_DO_TUNEL);
+		return linhaDaVia(tVia) + (f == Faixa.COROA ? AR_DO_TUNEL + 1 : AR_DO_TUNEL);
 	}
 
 	/**
@@ -378,7 +404,6 @@ public final class PlanoDaFerrovia {
 			double ar = r == null ? Double.MAX_VALUE : Math.abs(r.lado());
 			Zona zona = o.zona(s);
 			boolean daRodovia = zona != null && !zona.deTrilho() && r != null && r.trecho().semente() == zona.outra();
-			boolean nivel = daRodovia && zona.tipo() == Tipo.NIVEL;
 			int marcas = 0;
 			Cruza cruza = Cruza.NADA;
 			int extra = 0;
@@ -406,7 +431,7 @@ public final class PlanoDaFerrovia {
 							return null;
 						}
 						return new Coluna(x, z, t.semente(), t.papel(), s, p.lado(), faixa, Obra.LEITO, Cruza.PISTA, 16 * (int) Math.floor(r.altura() + 1),
-								16 * (int) Math.floor(r.altura() + 1), FormaDoDono.forma(d), Estado.INTEIRA, o.madeira(), -1, 0, naPista(r), 0, 1);
+								16 * (int) Math.floor(r.altura() + 1), FormaDoDono.forma(d), Estado.INTEIRA, o.madeira(), -1, 0, naPista(r), 0, 1, 0);
 					}
 					case POR_CIMA -> {
 						if (!ponte) {
@@ -444,18 +469,58 @@ public final class PlanoDaFerrovia {
 				marcas |= SEM_PILAR;
 			}
 
-			// a altura
+			// a altura (a via contínua): o dono pelas bordas do passo dele; as vizinhas da coroa e o ombro pelo dono mais baixo
+			// que encosta (1 ou 2 px abaixo da laje dele); a berma e o talude pela referência da estação. Na zona de NÍVEL, a
+			// rampa até a pista já vem na altura da via (ObrasDoTrilho.alturaDaVia)
+			boolean doDono = d != null && dono == i && faixa == Faixa.COROA;
+			int[] bordas = doDono ? o.bordasDoDono(d, FormaDoDono.forma(d)) : null;
 			int tVia;
-			if (nivel) {
-				double dif = s < zona.sTrilho() ? zona.difAntes() : zona.difDepois();
-				double u = Greide.suave((ar - r.borda()) / Estrada.TALUDE);
-				tVia = PerfilDoTrilho.topo(o.perfil().altura(s) + dif * (1 - u));
+			int topo;
+			if (doDono) {
+				tVia = Math.min(bordas[0], bordas[1]);
+				topo = tVia;
 			} else if (faixa == Faixa.COROA || faixa == Faixa.OMBRO) {
-				tVia = this.maiorT(x, z, o.topo(s));
+				tVia = this.menorS(x, z, o.topoNaBorda(s));
+				topo = topo(faixa, GeometriaDoTrilho.topoDaVizinha(tVia));
 			} else {
-				tVia = o.topo(s);
+				tVia = o.topoNaBorda(s);
+				topo = topo(faixa, o.topo(s));
 			}
-			int topo = topo(faixa, tVia);
+
+			// o dono e o estado da via (o vão caído da ponte, mais abaixo, tira o dono)
+			int forma = -1;
+			Estado estado = Estado.INTEIRA;
+			int rumo = -1;
+			int rampa = 0;
+			if (doDono) {
+				forma = FormaDoDono.forma(d);
+				boolean reta = FormasDoTrilho.eReta(forma);
+				if (o.temParaChoque() && FormaDoDono.ultimo(d, t.trecho().comprimento())) {
+					estado = Estado.PARA_CHOQUE;
+					rumo = FormaDoDono.rumoDoParaChoque(t.pernas().get(t.pernas().size() - 1));
+				} else {
+					estado = estadoDaVia(o, s);
+					if (estado == Estado.SO_DORMENTES && !reta) {
+						estado = Estado.SO_LASTRO;
+					}
+				}
+				rampa = bordas[1] - bordas[0];
+				if (estado == Estado.SO_LASTRO) {
+					// sem o bloco dono, as camadas na altura das vizinhas
+					topo = GeometriaDoTrilho.topoDaVizinha(tVia);
+					rampa = 0;
+				} else if (estado == Estado.PARA_CHOQUE) {
+					// o fim da via é plano (o pátio, a plataforma do ramal): de 2 em 2 px, como o para-choque
+					topo = GeometriaDoTrilho.CAMADA * Math.floorDiv(tVia, GeometriaDoTrilho.CAMADA);
+					tVia = topo;
+					rampa = 0;
+				} else if (Math.abs(rampa) > GeometriaDoTrilho.rampaMaxima(!reta)) {
+					// nunca na linha nem no ramal (a subida de 1 em 30 dá até 1 px por passo): a rampa que o bloco guarda
+					rampa = Integer.signum(rampa) * GeometriaDoTrilho.rampaMaxima(!reta);
+				}
+			}
+			// o bloco do topo desta coluna: o do dono, ou o das camadas
+			int yTopo = doDono && estado != Estado.SO_LASTRO ? GeometriaDoTrilho.linhaDoDono(topo) : Math.floorDiv(topo, 16);
 
 			// o túnel: a boca fica também no talude e no leito da frente dela
 			Tunel boca = bocaPerto(o, s);
@@ -478,7 +543,7 @@ public final class PlanoDaFerrovia {
 					}
 					// o monte em blocos a partir de Y (o bloco do topo desta faixa) até debaixo do teto dela: no ombro, Y cai um
 					// bloco quando T mod 16 < 4 (⛑ 07/10/2026, a revisão: com AR_DO_TUNEL fixo sobravam 1 ou 2 blocos de ar na boca)
-					double[] monte = monte(tu, s, tetoDoTunel(faixa, tVia) - Math.floorDiv(topo, 16));
+					double[] monte = monte(tu, s, tetoDoTunel(faixa, tVia) - yTopo);
 					if (monte[0] >= 1) {
 						marcas |= ENTULHO;
 						extra = (int) monte[0];
@@ -511,22 +576,13 @@ public final class PlanoDaFerrovia {
 				}
 			}
 
-			// o dono e o estado da via
-			int forma = -1;
-			Estado estado = Estado.INTEIRA;
-			int rumo = -1;
-			if (d != null && dono == i && faixa == Faixa.COROA && !caido) {
-				forma = FormaDoDono.forma(d);
-				boolean reta = FormasDoTrilho.eReta(forma);
-				if (o.temParaChoque() && FormaDoDono.ultimo(d, t.trecho().comprimento())) {
-					estado = Estado.PARA_CHOQUE;
-					rumo = FormaDoDono.rumoDoParaChoque(t.pernas().get(t.pernas().size() - 1));
-				} else {
-					estado = estadoDaVia(o, s);
-					if (estado == Estado.SO_DORMENTES && !reta) {
-						estado = Estado.SO_LASTRO;
-					}
-				}
+			if (caido && doDono) {
+				// o dono do vão que caiu: sem a via (o Trilhos põe o entulho no chão de baixo)
+				forma = -1;
+				estado = Estado.INTEIRA;
+				rumo = -1;
+				rampa = 0;
+				topo = GeometriaDoTrilho.topoDaVizinha(tVia);
 			}
 			double cobre = 0;
 			double sorte = 1;
@@ -535,12 +591,15 @@ public final class PlanoDaFerrovia {
 				sorte = o.sorteDaCobertura(s);
 			}
 			return new Coluna(x, z, t.semente(), t.papel(), s, p.lado(), faixa, obra, cruza, topo, tVia, forma, estado, o.madeira(), rumo, marcas,
-					extra, cobre, sorte);
+					extra, cobre, sorte, rampa);
 		}
 
-		/** O maior T dos donos (de qualquer trilho) cujo passo encosta na coluna, na coroa e no ombro deles; sem nenhum, 'senao'. */
-		private int maiorT(int x, int z, int senao) {
-			int maior = Integer.MIN_VALUE;
+		/**
+		 * O topo do lastro (px) mais baixo dos donos (de qualquer trilho) cujo passo encosta na coluna, na coroa e no ombro
+		 * deles: o mínimo das duas bordas de cada um (a laje dele cobre a coluna com o topo acima disso); sem nenhum, 'senao'.
+		 */
+		private int menorS(int x, int z, int senao) {
+			int menor = Integer.MAX_VALUE;
 			for (int dx = -MARGEM; dx <= MARGEM; dx++) {
 				for (int dz = -MARGEM; dz <= MARGEM; dz++) {
 					Dono e = this.donos.get(Desenho.chave(x + dx, z + dz));
@@ -554,11 +613,12 @@ public final class PlanoDaFerrovia {
 					}
 					double r = 0.5 * (Math.abs(q.dirX()) + Math.abs(q.dirZ()));
 					if (Math.abs(e.estacao() - q.estacao()) < passo(e.direcao()) / 2 + r - 1e-6) {
-						maior = Math.max(maior, this.obras[k].topo(e.estacao()));
+						int[] b = this.obras[k].bordasDoDono(e, FormaDoDono.forma(e));
+						menor = Math.min(menor, Math.min(b[0], b[1]));
 					}
 				}
 			}
-			return maior == Integer.MIN_VALUE ? senao : maior;
+			return menor == Integer.MAX_VALUE ? senao : menor;
 		}
 
 		/** As marcas da coluna na ponte: o pilar, o capitel, o encontro, o guarda-corpo de grade, o vão caído e o pilar partido. */

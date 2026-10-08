@@ -102,6 +102,10 @@ public class CarroBlockEntity extends BlockEntity {
 			m.putFloat("corrida", this.mecanismo.corrida());
 			m.putFloat("garfo", this.mecanismo.garfo());
 			m.putFloat("lanca", this.mecanismo.lanca());
+			if (this.mecanismo.inclinaTruque0() != 0 || this.mecanismo.inclinaTruque1() != 0) {
+				m.putFloat("inclina0", this.mecanismo.inclinaTruque0());
+				m.putFloat("inclina1", this.mecanismo.inclinaTruque1());
+			}
 			tag.put("mecanismo", m);
 		}
 	}
@@ -135,7 +139,7 @@ public class CarroBlockEntity extends BlockEntity {
 		if (tag.contains("mecanismo")) {
 			CompoundTag m = tag.getCompound("mecanismo");
 			this.mecanismo = new Mecanismo(m.getFloat("truque0"), m.getFloat("truque1"), m.getByte("soltos"), m.contains("corrida") ? m.getFloat("corrida") : 1,
-					m.getFloat("garfo"), m.getFloat("lanca"));
+					m.getFloat("garfo"), m.getFloat("lanca"), m.getFloat("inclina0"), m.getFloat("inclina1"));
 		} else {
 			this.mecanismo = Mecanismo.REPOUSO;
 		}

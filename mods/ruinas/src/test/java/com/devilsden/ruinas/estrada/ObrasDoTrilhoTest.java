@@ -329,11 +329,11 @@ class ObrasDoTrilhoTest {
 								continue;
 							}
 							assertTrue(c.tem(PlanoDaFerrovia.ENTULHO), "a boca sem entulho em " + c.x() + ", " + c.z());
-							int y = Math.floorDiv(c.topo(), 16);
+							int y = c.y();
 							assertEquals(PlanoDaFerrovia.tetoDoTunel(c.faixa(), c.topoDaVia()), y + c.extra(),
 									"o entulho não chega no teto em " + c.x() + ", " + c.z() + " (" + c.faixa() + ", T = " + c.topoDaVia() + ")");
 							colunas++;
-							ombroCaido += c.faixa() == PlanoDaFerrovia.Faixa.OMBRO && y < Math.floorDiv(c.topoDaVia(), 16) ? 1 : 0;
+							ombroCaido += c.faixa() == PlanoDaFerrovia.Faixa.OMBRO && y < PlanoDaFerrovia.linhaDaVia(c.topoDaVia()) ? 1 : 0;
 						}
 					}
 				}
