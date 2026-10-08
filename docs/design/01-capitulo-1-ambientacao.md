@@ -441,6 +441,16 @@ antes de avançarmos" para o M4A2. As ressalvas:
    interiores dos ambientes ficam para a atualização dos props ("Na atualização dos props, ao falar de decoração,
    aprofundaremos esse tópico dos interiores dos ambientes").
 
+## Os ajustes vistos pelo dono, e o pedido do M4A2 (08/10/2026)
+
+O agente mandou as pranchas dos ajustes (a rotatória, os postes ligados, a logística em escala real sem a argila, o trilho
+contínuo). O dono: "Aprovado, siga para o M4A2."
+
+O pedido do M4A2: "O foco inicial será obviamente nos aviões comerciais, para diversos tipos de voo, ou seja, intermunicipal
+(voos de até uma hora, aviões 'teco-teco'), nacional e internacional. Devemos também focar na variação das cores e modelos
+para cada um desses tipos, além de também trabalhar com os graus de ferrugem, amassados e de literal destruição deles, onde
+as partes ficarão espalhadas pelo ambiente."
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
