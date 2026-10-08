@@ -9,7 +9,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
+import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Placa;
+import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.cidade.Construcao;
 import com.devilsden.ruinas.cidade.Terraplenagem;
@@ -425,61 +428,66 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		}
 	}
 
+	/**
+	 * Escreve as peças do poste (PostesDeLuz.pecas, a conta das juntas: o cotovelo, a ponta do braço com a luminária
+	 * pendurada, o toco com as lascas, o caído no chão encostado no toco). O poste em pé para no primeiro bloco que não
+	 * cabe (e aí não há braço); o braço vai até onde couber, e a luminária só pende de uma ponta que entrou; o caído só
+	 * deita em chão firme, e para no primeiro que não deita.
+	 */
 	private static void poste(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, PostesDeLuz.Poste p) {
-		BlockState emPe = BlocosRuinas.POSTE.defaultBlockState();
-		switch (p.estado()) {
-			case INTEIRO -> {
-				for (int i = 0; i < ALTURA_POSTE; i++) {
-					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
+		boolean emPe = true;
+		boolean braco = true;
+		boolean deitado = true;
+		for (PostesDeLuz.Peca c : PostesDeLuz.pecas(p)) {
+			pos.set(x + c.dx(), y + c.dy(), z + c.dz());
+			switch (c.parte()) {
+				case POSTE, TORTO -> {
+					if (!emPe) {
 						return;
 					}
+					emPe = colocarSeLivre(level, pos, estadoDaPeca(c, p.forte()));
 				}
-				// o braço vira para a pista
-				Direction braco = Direction.getNearest(-p.foraX(), 0, -p.foraZ());
-				BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, braco.getAxis());
-				int alto = y + ALTURA_POSTE - 1;
-				colocarSeLivre(level, pos.set(x + braco.getStepX(), alto, z + braco.getStepZ()), deitado);
-				if (colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto, z + 2 * braco.getStepZ()), deitado)) {
-					colocarSeLivre(level, pos.set(x + 2 * braco.getStepX(), alto - 1, z + 2 * braco.getStepZ()), BlocosRuinas.LUMINARIA.defaultBlockState());
-				}
-			}
-			case BATIDO -> {
-				// um carro bateu (o carro é do mod dos carros: NoPoste): o toco e o poste dobrado para fora da pista, sem a luminária
-				for (int i = 0; i < p.toco(); i++) {
-					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
-						return;
+				case BRACO -> braco = emPe && braco && colocarSeLivre(level, pos, estadoDaPeca(c, false));
+				case LUMINARIA -> {
+					if (emPe && braco) {
+						colocarSeLivre(level, pos, estadoDaPeca(c, false));
 					}
 				}
-				Direction fora = Direction.getNearest(p.foraX(), 0, p.foraZ());
-				colocarSeLivre(level, pos.set(x, y + p.toco(), z), BlocosRuinas.POSTE_TORTO.defaultBlockState()
-						.setValue(HorizontalDirectionalBlock.FACING, fora)
-						.setValue(PosteTorto.INCLINACAO, p.forte() ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA));
-			}
-			case TOCO -> {
-				for (int i = 0; i < p.toco(); i++) {
-					if (!colocarSeLivre(level, pos.set(x, y + i, z), emPe)) {
-						return;
+				case DEITADO -> {
+					if (!deitado || !level.getBlockState(pos.set(x + c.dx(), y + c.dy() - 1, z + c.dz())).isFaceSturdy(level, pos, Direction.UP)) {
+						deitado = false;
+						continue;
 					}
+					deitado = colocarSeLivre(level, pos.set(x + c.dx(), y + c.dy(), z + c.dz()), estadoDaPeca(c, false));
 				}
-			}
-			case CAIDO -> {
-				// caído ao longo da estrada: o toco em pé e o resto deitado no chão, só onde há chão firme embaixo
-				colocarSeLivre(level, pos.set(x, y, z), emPe);
-				Direction ao = Direction.getNearest(p.dirX(), 0, p.dirZ());
-				BlockState deitado = BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, ao.getAxis());
-				for (int i = 1; i <= PostesDeLuz.CAIDO; i++) {
-					int px = x + ao.getStepX() * i;
-					int pz = z + ao.getStepZ() * i;
-					if (!level.getBlockState(pos.set(px, y - 1, pz)).isFaceSturdy(level, pos, Direction.UP)
-							|| !colocarSeLivre(level, pos.set(px, y, pz), deitado)) {
-						break;
-					}
-				}
-			}
-			case SUMIDO -> {
-				// o poste sumiu (levaram o metal)
 			}
 		}
+	}
+
+	/**
+	 * O bloco de cada peça do poste de luz (as juntas são o PecaDoPoste; o rumo 0 norte, 1 leste, 2 sul, 3 oeste; 'forte'
+	 * é a dobra do batido). Público para a vitrine dos postes do devilsden_dev.
+	 */
+	public static BlockState estadoDaPeca(PostesDeLuz.Peca c, boolean forte) {
+		Direction rumo = switch (c.rumo() & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+		if (c.forma() != JuntasDoPoste.Forma.RETO && c.parte() != PostesDeLuz.Parte.LUMINARIA && c.parte() != PostesDeLuz.Parte.TORTO) {
+			return BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
+					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[c.forma().ordinal()]);
+		}
+		return switch (c.parte()) {
+			case POSTE -> BlocosRuinas.POSTE.defaultBlockState();
+			case BRACO -> BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, rumo.getAxis());
+			case LUMINARIA -> BlocosRuinas.LUMINARIA.defaultBlockState().setValue(Luminaria.PRESA, c.presaNoBraco() ? Luminaria.Presa.BRACO
+					: Luminaria.Presa.TETO);
+			case TORTO -> BlocosRuinas.POSTE_TORTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
+					.setValue(PosteTorto.INCLINACAO, forte ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA);
+			case DEITADO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, rumo.getAxis());
+		};
 	}
 
 	// ------------------------------------------------------------------------------- ajudantes
@@ -573,7 +581,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 */
 	private static boolean daEstrada(BlockState s) {
 		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA) || s.is(BlocosRuinas.SEMAFORO) || s.is(BlocosRuinas.POSTE_TORTO)
-				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
+				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.is(BlocosRuinas.PECA_DO_POSTE) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
 				|| s.is(BlocosRuinas.BANCO_DO_PONTO) || s.is(BlocosRuinas.CANCELA) || s.is(BlocosRuinas.SINAL_DA_FERROVIA)
 				|| s.is(BlocosRuinas.CRUZ_DA_FERROVIA);
 	}

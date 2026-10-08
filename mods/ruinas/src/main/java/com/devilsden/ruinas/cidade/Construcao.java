@@ -7,10 +7,13 @@ import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
 import com.devilsden.ruinas.bloco.Bomba;
 import com.devilsden.ruinas.bloco.Conteiner;
+import com.devilsden.ruinas.bloco.Luminaria;
+import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Relogio;
 import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.estrada.JuntasDoPoste;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.terra.BlocosTerra;
@@ -188,6 +191,34 @@ public final class Construcao {
 		return u < 0.3 ? BlocosRuinas.CONCRETO_RACHADO.defaultBlockState() : BlocosRuinas.ENTULHO.defaultBlockState();
 	}
 
+	/**
+	 * As juntas do poste nos lotes (o pedido do dono de 07/10/2026: o braço se liga ao poste e a luminária ao braço): a
+	 * regra única (JuntasDoPoste), pela vizinhança no desenho do prédio, nunca no mundo. O alto do poste com o braço (o
+	 * CANO) vira o cotovelo; a cruz da igreja, a cruz; o fim da trave em cima do poste, o cotovelo; a ponta do braço onde
+	 * pende a luminária, a ponta com a abraçadeira; a luminária debaixo do braço pende pelo pescoço, e a do alto do poste
+	 * (a da praça) senta nele.
+	 */
+	static BlockState juntaDoPoste(Volume v, int lx, int ly, int lz, BlockState estado) {
+		JuntasDoPoste.Grade g = JuntasDoPoste.doVolume(v);
+		if (v.em(lx, ly, lz) == Peca.LUMINARIA) {
+			Luminaria.Presa presa = JuntasDoPoste.debaixoDoBraco(g, lx, ly, lz) ? Luminaria.Presa.BRACO
+					: JuntasDoPoste.emCimaDoPoste(g, lx, ly, lz) ? Luminaria.Presa.POSTE : Luminaria.Presa.TETO;
+			return estado.setValue(Luminaria.PRESA, presa);
+		}
+		JuntasDoPoste.Junta j = JuntasDoPoste.junta(g, lx, ly, lz);
+		if (j.forma() == JuntasDoPoste.Forma.RETO) {
+			return estado;
+		}
+		Direction para = switch (j.rumo() & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+		return BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, para)
+				.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[j.forma().ordinal()]);
+	}
+
 	private static void coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, Predio p, Volume v, Materiais m) {
 		int lx = x - p.x0();
 		int lz = z - p.z0();
@@ -211,6 +242,9 @@ public final class Construcao {
 				asfalto = Estrada.asfaltoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 			}
 			BlockState estado = bloco(peca, v.rumo(lx, ly, lz), m, chaoDoQuintal, asfalto);
+			if (peca == Peca.POSTE || peca == Peca.CANO || peca == Peca.LUMINARIA) {
+				estado = juntaDoPoste(v, lx, ly, lz, estado);
+			}
 			if (peca == Peca.RELOGIO) {
 				// o relógio parado: a hora pela semente do prédio (M4A1b)
 				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
@@ -330,6 +364,8 @@ public final class Construcao {
 			case CORRENTE -> Blocks.CHAIN.defaultBlockState();
 			case LETREIRO_ESTACAO -> virado(BlocosRuinas.LETREIRO_ESTACAO, rumo);
 			case RELOGIO -> virado(BlocosRuinas.RELOGIO, rumo);
+			// o alto do poste partido dos lotes: o toco com as lascas para o rumo (as juntas do poste, 07/10/2026)
+			case TOCO_DO_POSTE -> virado(BlocosRuinas.PECA_DO_POSTE, rumo).setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.TOCO);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

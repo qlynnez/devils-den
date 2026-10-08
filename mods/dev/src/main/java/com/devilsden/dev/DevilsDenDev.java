@@ -25,6 +25,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaFerrovia.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoMetro.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAeroporto.registrar(dispatcher));
+		// a vitrine das juntas do poste (07/10/2026, o pedido do dono antes do M4A2)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosPostes.registrar(dispatcher));
 		ServerTickEvents.END_SERVER_TICK.register(server -> TarefaMapa.tick());
 		LOGGER.info("[{}] carregado (ferramentas de teste)", MOD_ID);
 	}

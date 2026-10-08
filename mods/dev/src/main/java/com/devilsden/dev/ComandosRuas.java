@@ -16,10 +16,15 @@ import java.util.TreeMap;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.Placa;
+import com.devilsden.ruinas.estrada.JuntasDoPoste;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Sinalizacao;
+import com.devilsden.ruinas.estrada.Sinalizacao.Bloco;
+import com.devilsden.ruinas.estrada.Sinalizacao.Coisa;
 import com.devilsden.ruinas.estrada.Sinalizacao.Objeto;
 import com.devilsden.ruinas.estrada.Sinalizacao.Tipo;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.google.gson.GsonBuilder;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -55,7 +60,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * semaforo_amassado, semaforo_estrutura (só a estrutura de ferro), semaforo_braco (com o braço sobre a rua),
  * cruzamento (o meio de um cruzamento com semáforo), faixa (a de pedestre), pare, pedestre, atencao,
  * atencao_rodovia, pare_rodovia, ponto_metropole (o abrigo), ponto_vila (a placa), bicicletario (o das vilas) e
- * bicicletario_torto (algum arco torto ou caído).
+ * bicicletario_torto (algum arco torto ou caído). Desde as juntas do poste (07/10/2026): semaforo_partida (o braço
+ * com a ponta partida), semaforo_caido_toco (o caído partido no toco), ponto_estrutura (o abrigo só com os pilares e a
+ * viga) e os postes de luz das rodovias, das ruas e das avenidas pelo estado (PostesDeLuz): poste_inteiro (o cotovelo,
+ * o braço e a luminária pendurada; a frente é o lado da pista), poste_caido, poste_toco e poste_batido.
  * VISTA, em volta da peça: frente (na frente dela, olhando para ela: a placa e o semáforo olham para quem
  * chega; o abrigo, para a rua; a faixa, para fora do cruzamento), tras, esquerda, direita, diagonal (frente
  * e direita), diagonal_esquerda e cima (de cima, olhando para baixo).
@@ -109,8 +117,80 @@ final class ComandosRuas {
 			case "ponto_vila" -> o.tipo() == Tipo.PONTO_VILA;
 			case "bicicletario" -> o.tipo() == Tipo.BICICLETARIO;
 			case "bicicletario_torto" -> o.tipo() == Tipo.BICICLETARIO && !e.startsWith("inteiro");
+			case "semaforo_partida" -> o.tipo() == Tipo.SEMAFORO && tem(o, Coisa.BRACO, JuntasDoPoste.Forma.PARTIDA);
+			case "semaforo_caido_toco" -> o.tipo() == Tipo.SEMAFORO && tem(o, Coisa.POSTE_CAIDO, JuntasDoPoste.Forma.CAIDO_PARTIDO);
+			case "ponto_estrutura" -> o.tipo() == Tipo.PONTO_METROPOLE && e.equals("estrutura");
 			default -> false;
 		};
+	}
+
+	/** A peça tem um bloco dessa coisa nessa forma das juntas do poste? */
+	private static boolean tem(Objeto o, Coisa coisa, JuntasDoPoste.Forma forma) {
+		for (Bloco b : o.blocos()) {
+			if (b.coisa() == coisa && b.estado() == forma.ordinal()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O que a câmera procura: o pé, o rumo da frente, a altura do meio acima do pé, o texto e a distância até quem chamou. */
+	private record Alvo(int x, int y, int z, int rumo, double meio, String texto, double distancia) {
+	}
+
+	/** O estado do poste de luz pedido (poste_inteiro, poste_caido, poste_toco, poste_batido), ou null. */
+	private static PostesDeLuz.Estado estadoDoPoste(String filtro) {
+		return switch (filtro) {
+			case "poste_inteiro" -> PostesDeLuz.Estado.INTEIRO;
+			case "poste_caido" -> PostesDeLuz.Estado.CAIDO;
+			case "poste_toco" -> PostesDeLuz.Estado.TOCO;
+			case "poste_batido" -> PostesDeLuz.Estado.BATIDO;
+			default -> null;
+		};
+	}
+
+	/**
+	 * Os alvos a até 'raio' do TIPO, da mais perto à mais longe: as peças do mobiliário ou, para os postes de luz, os
+	 * postes das rodovias, das ruas e das avenidas por perto (a conta do PostesDeLuz; o pé fica um acima do asfalto).
+	 */
+	private static List<Alvo> alvos(Rodovias rodovias, String filtro, int px, int pz, int raio) {
+		List<Alvo> alvos = new ArrayList<>();
+		PostesDeLuz.Estado estado = estadoDoPoste(filtro);
+		if (estado != null) {
+			Set<Long> vistos = new HashSet<>();
+			for (Trecho t : rodovias.trechosPerto(px - raio, pz - raio, px + raio, pz + raio)) {
+				if (!vistos.add(t.semente())) {
+					continue;
+				}
+				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, rodovias.desgaste())) {
+					double d = Math.hypot(p.x() + 0.5 - px, p.z() + 0.5 - pz);
+					if (p.estado() == estado && d <= raio) {
+						int y = (int) Math.floor(rodovias.greide().altura(t, p.estacao())) + 1;
+						String via = t.rua() ? t.via().name().toLowerCase(Locale.ROOT) : "rodovia";
+						alvos.add(new Alvo(p.x(), y, p.z(), Sinalizacao.rumo(-p.foraX(), -p.foraZ()), estado == PostesDeLuz.Estado.INTEIRO ? 4.0 : 1.0,
+								"poste de luz " + estado.name().toLowerCase(Locale.ROOT) + " (" + via + ")", d));
+					}
+				}
+			}
+		} else {
+			for (Achado a : perto(rodovias, px, pz, raio)) {
+				Objeto o = a.objeto();
+				if (passa(o, filtro)) {
+					// o meio da peça: a cabeça do semáforo, a chapa da placa, o banco do abrigo, o chão da faixa
+					double meio = switch (o.tipo()) {
+						case SEMAFORO -> filtro.equals("semaforo_caido_toco") ? 0.5 : 3.0;
+						case FAIXA, CRUZAMENTO -> 0.0;
+						case PONTO_METROPOLE -> 1.5;
+						case BICICLETARIO -> 0.5;
+						default -> 2.0;
+					};
+					alvos.add(new Alvo(o.x(), o.y(), o.z(), o.rumo(), meio, o.tipo().name().toLowerCase(Locale.ROOT) + " " + o.estado() + ", "
+							+ o.blocos().size() + " blocos", a.distancia()));
+				}
+			}
+		}
+		alvos.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
+		return alvos;
 	}
 
 	static int irRua(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -121,16 +201,11 @@ final class ComandosRuas {
 		String vista = StringArgumentType.getString(ctx, "vista");
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		List<Achado> passam = new ArrayList<>();
+		List<Alvo> passam = new ArrayList<>();
 		int alcance = 0;
 		for (int busca : new int[] {1500, 4000}) {
 			alcance = busca;
-			passam.clear();
-			for (Achado a : perto(rodovias, px, pz, busca)) {
-				if (passa(a.objeto(), filtro)) {
-					passam.add(a);
-				}
-			}
+			passam = alvos(rodovias, filtro, px, pz, busca);
 			if (passam.size() > indice) {
 				break;
 			}
@@ -141,7 +216,7 @@ final class ComandosRuas {
 			ctx.getSource().sendFailure(Component.literal(falha));
 			return 0;
 		}
-		Objeto o = passam.get(indice).objeto();
+		Alvo o = passam.get(indice);
 		int[] f = Sinalizacao.passo(o.rumo());
 		// a direita de quem olha na direção da frente
 		double dx = -f[1];
@@ -158,14 +233,7 @@ final class ComandosRuas {
 		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
 		double alvoX = o.x() + 0.5;
 		double alvoZ = o.z() + 0.5;
-		// o meio da peça: a cabeça do semáforo, a chapa da placa, o banco do abrigo, o chão da faixa
-		double alvoY = o.y() + switch (o.tipo()) {
-			case SEMAFORO -> 3.0;
-			case FAIXA, CRUZAMENTO -> 0.0;
-			case PONTO_METROPOLE -> 1.5;
-			case BICICLETARIO -> 0.5;
-			default -> 2.0;
-		};
+		double alvoY = o.y() + o.meio();
 		double camX = alvoX + para[0] * distancia;
 		double camZ = alvoZ + para[1] * distancia;
 		double camY = o.y() + IntegerArgumentType.getInteger(ctx, "altura");
@@ -177,9 +245,8 @@ final class ComandosRuas {
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
-		String texto = String.format(Locale.ROOT, "[dd] rua (%s) %d: %s %s em (%d, %d, %d), olhando para %s, %d blocos", filtro, indice,
-				o.tipo().name().toLowerCase(Locale.ROOT), o.estado(), o.x(), o.y(), o.z(), new String[] {"norte", "leste", "sul", "oeste"}[o.rumo() & 3],
-				o.blocos().size());
+		String texto = String.format(Locale.ROOT, "[dd] rua (%s) %d: %s em (%d, %d, %d), olhando para %s", filtro, indice, o.texto(), o.x(), o.y(),
+				o.z(), new String[] {"norte", "leste", "sul", "oeste"}[o.rumo() & 3]);
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;

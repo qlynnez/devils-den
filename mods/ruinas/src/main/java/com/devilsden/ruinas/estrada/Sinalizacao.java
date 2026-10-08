@@ -75,11 +75,17 @@ public final class Sinalizacao {
 		SAPATA,
 		/** A laje da calçada (ou o vão dela) vira calçada inteira: o piso do abrigo, o chão da peça caída. */
 		PLATAFORMA,
-		/** O POSTE em pé; o BRACO é o POSTE deitado (o rumo dá o eixo). */
+		/**
+		 * O POSTE em pé; o BRACO é o POSTE deitado (o rumo dá o eixo). Com o estado acima de 0, a peça que une o cano
+		 * (JuntasDoPoste.Forma: o cotovelo, a ponta, a abraçadeira, a partida, o toco; o rumo é o dela): ver ligar.
+		 */
 		POSTE, BRACO,
 		/** A cabeça do semáforo: o estado (Semaforo.Estado, na ordem) e "marca" = pendurada no braço. */
 		SEMAFORO,
-		/** O poste dobrado (o estado: 0 meia, 1 forte) e o deitado no chão (o rumo dá o eixo). */
+		/**
+		 * O poste dobrado (o estado: 0 meia, 1 forte) e o deitado no chão (o rumo dá o eixo; com o estado acima de 0, o
+		 * pé dele, JuntasDoPoste.Forma CAIDO_PARTIDO ou CAIDO_ARRANCADO, caído para o rumo).
+		 */
 		POSTE_TORTO, POSTE_CAIDO,
 		/** As placas: o estado (Placa.Estado, na ordem), "marca" = furada e a ferrugem (1 a 3). */
 		PLACA_PARE, PLACA_PEDESTRE, PLACA_ATENCAO, PLACA_ONIBUS,
@@ -325,6 +331,48 @@ public final class Sinalizacao {
 			this.reservas = r;
 		}
 		return r.getOrDefault(t.semente(), List.of());
+	}
+
+	// ------------------------------------------------------------------------------ as juntas do poste
+	/** Um lugar do plano (a chave da grade das juntas). */
+	private record Lugar(int x, int y, int z) {
+	}
+
+	/**
+	 * As juntas do poste no plano de uma peça (o pedido do dono de 07/10/2026: "O bloco de poste horizontal não se liga ao
+	 * vertical, assim como o bloco do semáforo não se conecta ao poste horizontal"). O POSTE e o BRACO ainda sem forma
+	 * (estado 0) ganham a da regra única (JuntasDoPoste.junta, a vizinhança no plano, nunca no mundo): o alto do poste
+	 * dobra no COTOVELO para o braço, o braço onde pende uma cabeça leva a ABRAÇADEIRA. As formas já escolhidas pelo
+	 * estrago (a ponta, a partida, o toco, o pé do caído) ficam; a peça deitada no chão (NO_CHAO) não entra na grade.
+	 */
+	public static List<Bloco> ligar(List<Bloco> blocos) {
+		Map<Lugar, JuntasDoPoste.Tipo> tipos = new HashMap<>();
+		for (Bloco b : blocos) {
+			if (b.y() == NO_CHAO) {
+				continue;
+			}
+			JuntasDoPoste.Tipo t = switch (b.coisa()) {
+				case POSTE -> b.estado() == 0 ? JuntasDoPoste.Tipo.POSTE : JuntasDoPoste.Tipo.OUTRO;
+				case BRACO -> (b.rumo() & 1) == 1 ? JuntasDoPoste.Tipo.BRACO_X : JuntasDoPoste.Tipo.BRACO_Z;
+				case SEMAFORO -> b.marca() ? JuntasDoPoste.Tipo.PENDURADO : JuntasDoPoste.Tipo.OUTRO;
+				case LIVRE -> JuntasDoPoste.Tipo.NADA;
+				default -> JuntasDoPoste.Tipo.OUTRO;
+			};
+			tipos.put(new Lugar(b.x(), b.y(), b.z()), t);
+		}
+		JuntasDoPoste.Grade grade = (x, y, z) -> tipos.getOrDefault(new Lugar(x, y, z), JuntasDoPoste.Tipo.NADA);
+		List<Bloco> ligados = new ArrayList<>(blocos.size());
+		for (Bloco b : blocos) {
+			if ((b.coisa() == Coisa.POSTE || b.coisa() == Coisa.BRACO) && b.estado() == 0 && b.y() != NO_CHAO) {
+				JuntasDoPoste.Junta j = JuntasDoPoste.junta(grade, b.x(), b.y(), b.z());
+				if (j.forma() != JuntasDoPoste.Forma.RETO) {
+					ligados.add(new Bloco(b.x(), b.y(), b.z(), b.coisa(), j.rumo(), j.forma().ordinal(), b.marca(), b.ferrugem()));
+					continue;
+				}
+			}
+			ligados.add(b);
+		}
+		return ligados;
 	}
 
 	// ------------------------------------------------------------------------------ os rumos
@@ -796,9 +844,11 @@ public final class Sinalizacao {
 					for (int y = b.y(); y <= (braco ? topo : topo - 1); y++) {
 						coluna.put(y, new Bloco(cx, y, cz, Coisa.POSTE, 0, 0, false));
 					}
-					// as cabeças: {x, y, z, rumo, pendurada}
+					// as cabeças: {x, y, z, rumo, pendurada}. Com o braço, a sentada fica pelo menos um bloco de cano abaixo do
+					// cotovelo: a escora da mão-francesa desce 2,7 px no bloco de baixo, do lado do braço, que é o lado para onde a
+					// cabeça olha, e cortaria a pala dela (a revisão de 07/10/2026; na rua sem o 'mais', a cabeça desce de 3 para 2)
 					List<int[]> cabecas = new ArrayList<>();
-					int ya = braco ? b.y() + 3 : topo;
+					int ya = braco ? Math.min(b.y() + 3, topo - 2) : topo;
 					cabecas.add(new int[] {cx, ya, cz, fa, 0});
 					if (braco) {
 						// o braço sai do alto do poste por cima da rua que cruza, até o meio da faixa de quem chega por ela
@@ -806,8 +856,12 @@ public final class Sinalizacao {
 						int dz = -a.uz();
 						int ponta = ao - (v.via() == Via.AVENIDA ? 3 : 1);
 						boolean pontaCaiu = estado == EstadoDoPoste.TORTO && this.dado(sn, k, 812) < 0.3;
-						for (int i = 1; i <= (pontaCaiu ? ponta - 1 : ponta); i++) {
-							bl.add(new Bloco(cx + dx * i, topo, cz + dz * i, Coisa.BRACO, rumo(dx, dz), 0, false));
+						int ultimo = pontaCaiu ? ponta - 1 : ponta;
+						for (int i = 1; i <= ultimo; i++) {
+							// a ponta do braço (com a abraçadeira, mesmo sem a cabeça: ficou vazia) ou, se ela caiu, o cano partido
+							// (as juntas do poste, 07/10/2026); o meio, a regra (ligar)
+							int forma = i < ultimo ? 0 : pontaCaiu ? JuntasDoPoste.Forma.PARTIDA.ordinal() : JuntasDoPoste.Forma.PONTA.ordinal();
+							bl.add(new Bloco(cx + dx * i, topo, cz + dz * i, Coisa.BRACO, rumo(dx, dz), forma, false));
 						}
 						if (pontaCaiu) {
 							// a ponta do braço se foi, e a cabeça dela está no chão, embaixo
@@ -860,9 +914,7 @@ public final class Sinalizacao {
 				case CAIDO -> {
 					// caiu inteiro para dentro do cruzamento (para a rua de quem chega, ou para a que cruza), com a
 					// cabeça na ponta; perto de uma explosão, para longe dela
-					if (this.dado(sn, k, 811) < 0.6) {
-						bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, 0, 0, false));
-					}
+					boolean toco = this.dado(sn, k, 811) < 0.6;
 					int comprimento = topo - b.y() + 1;
 					int[][] rumos = {{-rx, -rz}, {-a.ux(), -a.uz()}};
 					boolean trocar = explosao != null
@@ -874,26 +926,36 @@ public final class Sinalizacao {
 						rumos[1] = t;
 					}
 					List<Bloco> melhor = null;
+					int rumoDaQueda = 0;
 					int menosFalhas = Integer.MAX_VALUE;
 					for (int[] d : rumos) {
 						List<Bloco> deitado = new ArrayList<>();
 						int falhas = 0;
 						for (int i = 1; i < comprimento; i++) {
-							falhas += this.deitar(lista, deitado, cx + d[0] * i, cz + d[1] * i, Coisa.POSTE_CAIDO, rumo(d[0], d[1]), 0, false) ? 0 : 1;
+							// o pé do caído encosta no toco, partido, ou leva a chapa da base, arrancado (as juntas do poste)
+							int pe = i > 1 ? 0 : toco ? JuntasDoPoste.Forma.CAIDO_PARTIDO.ordinal() : JuntasDoPoste.Forma.CAIDO_ARRANCADO.ordinal();
+							falhas += this.deitar(lista, deitado, cx + d[0] * i, cz + d[1] * i, Coisa.POSTE_CAIDO, rumo(d[0], d[1]), pe, false) ? 0 : 1;
 						}
 						falhas += this.deitar(lista, deitado, cx + d[0] * comprimento, cz + d[1] * comprimento, Coisa.SEMAFORO,
 								(int) (this.dado(sn, k, 813) * 4), CABECA_CAIDA, false) ? 0 : 1;
 						if (falhas < menosFalhas) {
 							melhor = deitado;
+							rumoDaQueda = rumo(d[0], d[1]);
 							menosFalhas = falhas;
 						}
 					}
+					if (toco) {
+						// o toco partido (as juntas do poste, 07/10/2026): as lascas para o lado em que o resto caiu, que só se
+						// sabe depois de escolher o lado da queda (a revisão de 07/10/2026)
+						bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, rumoDaQueda, JuntasDoPoste.Forma.TOCO.ordinal(), false));
+					}
 					bl.addAll(melhor);
 				}
-				case SUMIDO -> bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, 0, 0, false));
+				// levaram o metal: o toco cortado, com as lascas (as juntas do poste, 07/10/2026)
+				case SUMIDO -> bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, fb, JuntasDoPoste.Forma.TOCO.ordinal(), false));
 			}
 			String nome = estado.name().toLowerCase(Locale.ROOT) + (braco ? ", com braço" : ", coluna");
-			return new Objeto(Tipo.SEMAFORO, nome, cx, b.y(), cz, fa, bl, sementes(lista));
+			return new Objeto(Tipo.SEMAFORO, nome, cx, b.y(), cz, fa, ligar(bl), sementes(lista));
 		}
 
 		/**
@@ -1285,8 +1347,9 @@ public final class Sinalizacao {
 				}
 			}
 			int im = n / 2;
+			// só a estrutura: os pilares das pontas dobram no alto para a viga (as juntas do poste, 07/10/2026)
 			this.objetos.add(new Objeto(Tipo.PONTO_METROPOLE, estado.name().toLowerCase(Locale.ROOT), t.a().x() + ux * (s0 + im) + nx * oF, y[im] + 2,
-					t.a().z() + uz * (s0 + im) + nz * oF, paraARua, bl, List.of(ts)));
+					t.a().z() + uz * (s0 + im) + nz * oF, paraARua, ligar(bl), List.of(ts)));
 			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, n, lado, true));
 		}
 

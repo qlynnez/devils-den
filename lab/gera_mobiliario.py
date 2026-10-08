@@ -2,7 +2,9 @@
 """GERA os JSON do mobiliario das ruas (o ajuste do M4a, pedido do dono de 06/10/2026): os blockstates,
 os modelos de bloco e de item e as tabelas de loot dos blocos novos do mod Ruinas (a faixa de pedestre,
 o semaforo, o poste torto e o caido, as placas, a cobertura e o banco do ponto de onibus; e o bicicletario
-das vilas, pedido do dono de 07/10/2026). As texturas
+das vilas, pedido do dono de 07/10/2026; e as juntas do poste e a luminaria presa, o pedido do dono de
+07/10/2026 antes do M4A2: "O bloco de poste horizontal nao se liga ao vertical, assim como o bloco do
+semaforo nao se conecta ao poste horizontal"). As texturas
 saem de lab/gera_texturas.py; quem poe os blocos no mundo e' o Mobiliario (mods/ruinas).
 
 *** AS CONVENCOES ***
@@ -209,6 +211,37 @@ def semaforo():
 
 
 # ============================================================================ o poste torto e o caido
+def _uv(a0, a1):
+    """O pedaco da textura (0 a 16) de um trecho de a0 a a1 pixels: a mesma posicao no bloco (a ferrugem cai no lugar), e
+    o que passa do bloco (o modelo vai de -16 a 32) volta para dentro dele: a UV nunca sai do sprite."""
+    w = min(a1 - a0, 16)
+    s0 = a0 % 16
+    if s0 + w > 16:
+        s0 = 16 - w
+    return s0, s0 + w
+
+
+def cano(de, ate, textura="#poste", giro=None, sem=()):
+    """Um pedaco de cano (ou de chapa) com a UV projetada da posicao, como a do bicicletario: o lado na vista de frente, o
+    alto na de cima (y para cima: v = 16 - y, o que passa do bloco volta para dentro). Serve em pe' e deitado; 'sem' tira
+    faces (as que encostam numa vizinha)."""
+    x0, y0, z0 = de
+    x1, y1, z1 = ate
+    ux = _uv(x0, x1)
+    uz = _uv(z0, z1)
+    vy = _uv(16 - y1, 16 - y0) if 0 <= y0 and y1 <= 16 else _uv(0, y1 - y0)
+    faces = {"north": face([ux[0], vy[0], ux[1], vy[1]], textura), "south": face([ux[0], vy[0], ux[1], vy[1]], textura),
+             "east": face([uz[0], vy[0], uz[1], vy[1]], textura), "west": face([uz[0], vy[0], uz[1], vy[1]], textura),
+             "up": face([ux[0], uz[0], ux[1], uz[1]], textura), "down": face([ux[0], uz[0], ux[1], uz[1]], textura)}
+    for d in sem:
+        faces.pop(d, None)
+    return caixa(list(de), list(ate), faces, giro)
+
+
+# o colar da dobra do poste torto (07/10/2026): o cano amassado em volta da dobra, sem girar, de y -0,5 a 2
+COLAR_DA_DOBRA = cano([5.5, -0.5, 5.5], [10.5, 2, 10.5])
+
+
 def _cano(de_y, ate_y, giro):
     """Um pedaco do cano de 4 pixels, de pe', com a textura na densidade certa (16 de altura no maximo)."""
     alto = ate_y - de_y
@@ -221,11 +254,13 @@ def postes():
     base = {"parent": "minecraft:block/block", "ambientocclusion": False,
             "textures": {"particle": tex("poste"), "poste": tex("poste")}}
     # meia: dobrou 22,5 graus a partir do pe' do bloco; 24 pixels de cano (vai ate' y 22,2, 9,2 para a frente)
+    # (07/10/2026, as juntas do poste: o COLAR amassado na dobra cobre a cunha que o giro abria em cima do toco, de ate'
+    # 0,8 px na meia e 1,4 na forte; o cano dobrado sai de dentro dele, sem vao)
     g = ([8, 0, 8], "x", -22.5)
-    modelo("poste_torto_meia", dict(base, elements=[_cano(0, 16, g), _cano(16, 24, g)]))
+    modelo("poste_torto_meia", dict(base, elements=[_cano(0, 16, g), _cano(16, 24, g), COLAR_DA_DOBRA]))
     # forte: 45 graus; 16*raiz(2) = 22,63 pixels levam a ponta ao meio do pe' do bloco (0, +1, -1): emenda em escada
     g = ([8, 0, 8], "x", -45)
-    modelo("poste_torto_forte", dict(base, elements=[_cano(0, 16, g), _cano(16, 22.63, g)]))
+    modelo("poste_torto_forte", dict(base, elements=[_cano(0, 16, g), _cano(16, 22.63, g), COLAR_DA_DOBRA]))
     variantes = {chave(facing=f, inclinacao=i): var(f"poste_torto_{i}", y) for f, y in GIRO.items() for i in ("meia", "forte")}
     estados("poste_torto", {"variants": variantes})
     item("poste_torto", {"parent": NS + "block/poste_torto_meia"})
@@ -238,6 +273,115 @@ def postes():
     estados("poste_caido", {"variants": {"axis=x": var("poste_caido"), "axis=z": var("poste_caido", 90)}})
     item("poste_caido", {"parent": NS + "block/poste_caido"})
     loot("poste_caido", [{"type": "minecraft:item", "name": NS + "poste"}])
+
+
+# ======================================================================================= as juntas do poste
+# O pedido do dono de 07/10/2026 (antes do M4A2): o braco se liga ao poste, e a cabeca do semaforo (e a luminaria) ao
+# braco. O poste e' o cano de 4 px no meio do bloco (6 a 10), ate' o alto; o braco (o POSTE deitado) e' o mesmo cano na
+# MEIA ALTURA (y 6 a 10), de face a face do bloco vizinho. As pecas daqui (o bloco peca_do_poste; a regra de qual vai
+# onde e' a JuntasDoPoste, no mod) usam a MESMA secao, e cada emenda cai exatamente numa face de bloco:
+# - cotovelo: o cano sobe so' ate' 10 (o alto do braco) e o toco sai ate' a face do FACING (z 0): o braco do vizinho
+#   comeca ali. Tres desenhos sorteados pela posicao (nada com cara de padrao): a luva na dobra, a mao-francesa (a
+#   escora de 2 px a 45 graus, do poste ao braco) e o liso;
+# - ponta: o braco que vem da face de tras (z 16, o lado do poste) e acaba 2 px depois do meio (z 6), com a tampa
+#   (ou sem ela, caida) e a ABRACADEIRA no meio (z 7 a 9, de 5,5 a 10,5): o gancho da cabeca do semaforo (y 16 a 22 do
+#   bloco de baixo) e o pescoco da luminaria entram nela por baixo;
+# - abracadeira: o braco inteiro com a abracadeira no meio (a segunda cabeca da avenida);
+# - partida: a ponta do braco arrancada: o cano rasgado, caido 22,5 graus, ou reto com as lascas;
+# - toco: o poste partido ou cortado, de 8 a 13 px, com as lascas para cima;
+# - caido_partido: o pe' do poste caido no chao (y 0 a 4), que volta 6 px para o bloco do toco e encosta na face dele
+#   (z 22, a face do toco que fica no bloco do sul), com o cano rasgado;
+# - caido_arrancado: o pe' do poste caido sem toco, com a chapa da base em pe' na raiz;
+# - cruz: o cano inteiro com os dois tocos ate' as faces (a cruz da igreja, o T).
+# Desenhados virados para o NORTE (o FACING), como o resto; a ferrugem e' a da textura do poste (a mesma dos postes).
+FORMAS_DO_POSTE = ("reto", "cotovelo", "ponta", "abracadeira", "partida", "toco", "caido_partido", "caido_arrancado", "cruz")
+LUVA = cano([5.5, 5.5, 5.5], [10.5, 10.5, 10.5])
+ABRACADEIRA = cano([5.5, 5.5, 7], [10.5, 10.5, 9])
+# a mao-francesa: a barra de 2 px na diagonal, do poste (z 6, y -2) ao braco (z -2, y 6), girada 45 graus em volta do meio
+MAO_FRANCESA = cano([7, 1, -3.657], [9, 3, 7.657], giro=([8, 2, 2], "x", 45))
+
+
+def _modelo_do_poste(elementos):
+    return {"parent": "minecraft:block/block", "ambientocclusion": False,
+            "textures": {"particle": tex("poste"), "poste": tex("poste")}, "elements": elementos}
+
+
+def _girados(elementos, origem, eixo, angulo):
+    return [dict(e, rotation={"origin": origem, "axis": eixo, "angle": angulo}) for e in elementos]
+
+
+DESENHOS_DO_POSTE = {
+    "cotovelo": {"cotovelo_luva": ([cano([6, 0, 6], [10, 10, 10]), cano([6, 6, 0], [10, 10, 6], sem=("south",)), LUVA], 2),
+                 "cotovelo_mao": ([cano([6, 0, 6], [10, 10, 10]), cano([6, 6, 0], [10, 10, 6], sem=("south",)), MAO_FRANCESA], 2),
+                 "cotovelo_liso": ([cano([6, 0, 6], [10, 10, 10]), cano([6, 6, 0], [10, 10, 6], sem=("south",))], 1)},
+    "ponta": {"ponta": ([cano([6, 6, 6], [10, 10, 16]), cano([5.5, 5.5, 5], [10.5, 10.5, 6]), ABRACADEIRA], 3),
+              "ponta_aberta": ([cano([6, 6, 6], [10, 10, 16]), ABRACADEIRA], 1)},
+    "abracadeira": {"abracadeira": ([cano([6, 6, 0], [10, 10, 16]), ABRACADEIRA], 1)},
+    "partida": {
+        # caida: o pedaco rasgado pende 22,5 graus a partir da emenda de baixo (z 9, y 6), com duas lascas
+        "partida_caida": ([cano([6, 6, 9], [10, 10, 16])]
+                          + _girados([cano([6, 6, 4], [10, 10, 9]), cano([6, 5, 3], [7, 7, 4.5]), cano([8.5, 6.5, 3.5], [10, 9, 4.5])],
+                                     [8, 6, 9], "x", -22.5), 1),
+        # reta: o cano rasgado, as lascas em alturas diferentes
+        "partida_reta": ([cano([6, 6, 8], [10, 10, 16]), cano([6, 6, 6], [7.5, 8, 8]), cano([8.5, 8, 6.5], [10, 10, 8]),
+                          cano([7.5, 6, 7], [9, 7, 8])], 1)},
+    "toco": {
+        "toco_alto": ([cano([6, 0, 6], [10, 10, 10]), cano([6, 10, 6], [7.5, 13, 7.5]), cano([8.5, 10, 8], [10, 12, 10]),
+                       cano([6, 10, 8.5], [7, 11.5, 10])]
+                      + _girados([cano([6, 10, 6], [10, 11, 7])], [8, 10, 6.5], "x", -22.5), 1),
+        "toco_baixo": ([cano([6, 0, 6], [10, 8, 10]), cano([6, 8, 8], [8, 11, 10]), cano([9, 8, 6], [10, 9.5, 7.5]),
+                        cano([7.5, 8, 6], [9, 9, 7])], 1)},
+    "caido_partido": {
+        "caido_partido": ([cano([6, 0, 0], [10, 4, 22]), cano([6, 4, 19], [7, 6, 21]), cano([9, 4, 20], [10, 5.5, 22]),
+                           cano([7, 4, 21], [9, 5, 22])], 1)},
+    "caido_arrancado": {
+        "caido_arrancado": ([cano([6, 0, 0], [10, 4, 18]), cano([4, 0, 18], [12, 8, 19]), cano([4.5, 6.5, 19], [5.5, 7.5, 19.5]),
+                             cano([10.5, 0.5, 19], [11.5, 1.5, 19.5])], 1)},
+    "cruz": {"cruz": ([cano([6, 0, 6], [10, 16, 10]), cano([6, 6, 0], [10, 10, 6], sem=("south",)), cano([6, 6, 10], [10, 10, 16], sem=("north",)),
+                       LUVA], 1)},
+}
+
+
+def pecas_do_poste():
+    for forma, d in DESENHOS_DO_POSTE.items():
+        for nome, (els, _) in d.items():
+            modelo(f"peca_do_poste_{nome}", _modelo_do_poste(els))
+    variantes = {}
+    for f, y in GIRO.items():
+        variantes[chave(facing=f, forma="reto")] = var("poste")
+        for forma, d in DESENHOS_DO_POSTE.items():
+            variantes[chave(facing=f, forma=forma)] = [var(f"peca_do_poste_{nome}", y, peso) for nome, (_, peso) in d.items()]
+    estados("peca_do_poste", {"variants": variantes})
+    # sem item (so' a geracao poe); quebrada, solta o POSTE
+    loot("peca_do_poste", [{"type": "minecraft:item", "name": NS + "poste"}])
+
+
+# ======================================================================================= a luminaria presa
+# Onde a luminaria esta' presa (o pedido do dono de 07/10/2026): no TETO (so' a caixa no alto do bloco: o tunel, a laje;
+# o desenho de sempre), no BRACO (o pescoco de 2 px de y 16 a 22 sobe ate' o braco, na meia altura do bloco de cima, e
+# entra na abracadeira da ponta) ou no alto de um POSTE em pe' (o soquete no cano, o globo e o chapeu: a da praca).
+def _caixa_da_luminaria():
+    return [caixa([4, 12, 4], [12, 16, 12], {**{d: face([4, 0, 12, 4], "#metal") for d in ("north", "south", "west", "east")},
+                                             "up": face([4, 4, 12, 12], "#metal"), "down": face([4, 4, 12, 12], "#metal")}),
+            caixa([5, 11, 5], [11, 12, 11], {**{d: face([5, 0, 11, 1], "#vidro") for d in ("north", "south", "west", "east")},
+                                             "up": face([5, 5, 11, 11], "#vidro"), "down": face([5, 5, 11, 11], "#vidro")})]
+
+
+def luminaria():
+    base = {"parent": "minecraft:block/block",
+            "textures": {"particle": tex("luminaria"), "metal": tex("luminaria"), "vidro": tex("luminaria_vidro")}}
+    teto = _caixa_da_luminaria()
+    teto[0]["faces"]["up"]["cullface"] = "up"
+    teto[1]["faces"]["up"]["cullface"] = "up"
+    modelo("luminaria", dict(base, elements=teto))
+    pescoco = cano([7, 16, 7], [9, 22, 9], "#metal", sem=("up", "down"))
+    canopla = cano([6, 16, 6], [10, 17, 10], "#metal")
+    modelo("luminaria_pendurada", dict(base, ambientocclusion=False, elements=_caixa_da_luminaria() + [canopla, pescoco]))
+    no_poste = [cano([6, 0, 6], [10, 2, 10], "#metal"), cano([5, 2, 5], [11, 7, 11], "#vidro"), cano([4, 7, 4], [12, 9, 12], "#metal"),
+                cano([7, 9, 7], [9, 10, 9], "#metal")]
+    modelo("luminaria_no_poste", dict(base, elements=no_poste))
+    estados("luminaria", {"variants": {"presa=teto": var("luminaria"), "presa=braco": var("luminaria_pendurada"),
+                                       "presa=poste": var("luminaria_no_poste")}})
 
 
 # ======================================================================================= as placas
@@ -457,6 +601,8 @@ PROPRIEDADES = {   # o que cada classe Java declara (para conferir que o blockst
     "semaforo": {"estado": ["inteiro", "torto", "carcaca", "caido"], "facing": list(GIRO), "pendurado": ["false", "true"]},
     "poste_torto": {"facing": list(GIRO), "inclinacao": ["meia", "forte"]},
     "poste_caido": {"axis": ["x", "z"]},
+    "peca_do_poste": {"facing": list(GIRO), "forma": list(FORMAS_DO_POSTE)},
+    "luminaria": {"presa": ["teto", "braco", "poste"]},
     **{f"placa_{t}": {"estado": ["inteira", "torta", "caida", "toco"], "facing": list(GIRO), "furada": ["false", "true"],
                       "ferrugem": [str(g) for g in GRAUS_DE_FERRUGEM]} for t in TIPOS_DE_PLACA},
     "cobertura_do_ponto": {"estado": ["inteira", "torta"], "facing": list(GIRO), "frente": ["false", "true"]},
@@ -483,7 +629,8 @@ def conferir():
         for v in bs.values():
             for x in (v if isinstance(v, list) else [v]):
                 m = x["model"].split("block/")[1]
-                if m not in modelos:
+                # o modelo de outro script (o poste, das Ruinas) vale se o arquivo existe
+                if m not in modelos and not os.path.exists(os.path.join(pasta_m, m + ".json")):
                     print("ERRO", nome, "modelo inexistente", m)
                     erros += 1
     for n, m in modelos.items():
@@ -491,6 +638,11 @@ def conferir():
             for c in e["from"] + e["to"]:
                 if c < -16 or c > 32:
                     print("ERRO", n, "fora de -16..32", e["from"], e["to"])
+                    erros += 1
+            # a UV fora de 0..16 pega o sprite vizinho do atlas (o pedaco que passa do bloco volta para dentro: _uv)
+            for f in e["faces"].values():
+                if any(u < 0 or u > 16 for u in f["uv"]):
+                    print("ERRO", n, "uv fora de 0..16", f["uv"])
                     erros += 1
             if "rotation" in e and e["rotation"]["angle"] not in (-45, -22.5, 0, 22.5, 45):
                 print("ERRO", n, "angulo", e["rotation"]["angle"])
@@ -509,6 +661,8 @@ if __name__ == "__main__":
     faixa_de_pedestre()
     semaforo()
     postes()
+    pecas_do_poste()
+    luminaria()
     placas()
     abrigo()
     bicicletario()

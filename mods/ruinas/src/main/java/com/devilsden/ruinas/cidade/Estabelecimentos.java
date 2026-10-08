@@ -1394,12 +1394,34 @@ final class Estabelecimentos {
 	private static void poste(Volume v, int x, int z, int braco, SplittableRandom r) {
 		double s = r.nextDouble();
 		int altura = s < 0.55 ? 5 : s < 0.85 ? 2 + r.nextInt(2) : 0;
+		if (altura > 0 && altura < 5) {
+			postePartido(v, x, z, altura, braco);
+			return;
+		}
 		for (int y = 1; y <= altura; y++) {
 			v.por(x, y, z, Peca.POSTE);
 		}
 		if (altura == 5) {
 			v.por(x + dx(braco), 5, z + dz(braco), Peca.CANO, braco);
 			v.por(x + dx(braco), 4, z + dz(braco), Peca.LUMINARIA);
+		}
+	}
+
+	/**
+	 * O poste partido dos lotes (a revisão das juntas do poste, 07/10/2026): o cano de 'altura' blocos a partir do piso, com
+	 * o alto rasgado (o TOCO_DO_POSTE, as lascas para o lado 'rumo'), como o toco dos postes de luz das ruas e dos
+	 * semáforos; antes acabava cortado reto. Debaixo de alguma coisa (o telhado do abrigo da plataforma), o cano chega
+	 * inteiro até ela e a segura: fica sem as lascas. Não sorteia nada (o desenho do resto do lote não muda).
+	 */
+	static void postePartido(Volume v, int x, int z, int altura, int rumo) {
+		boolean segura = v.em(x, altura + 1, z).solida();
+		for (int y = 1; y < altura; y++) {
+			v.por(x, y, z, Peca.POSTE);
+		}
+		if (segura) {
+			v.por(x, altura, z, Peca.POSTE);
+		} else {
+			v.por(x, altura, z, Peca.TOCO_DO_POSTE, rumo);
 		}
 	}
 

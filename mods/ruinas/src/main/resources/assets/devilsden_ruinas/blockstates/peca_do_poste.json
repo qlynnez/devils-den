@@ -1,0 +1,327 @@
+{
+  "variants": {
+    "facing=north,forma=reto": {
+      "model": "devilsden_ruinas:block/poste"
+    },
+    "facing=north,forma=cotovelo": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_luva",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_mao",
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_liso",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=ponta": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta",
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta_aberta",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=abracadeira": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_abracadeira",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=partida": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_caida",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_reta",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=toco": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_alto",
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_baixo",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=caido_partido": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_partido",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=caido_arrancado": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_arrancado",
+        "weight": 1
+      }
+    ],
+    "facing=north,forma=cruz": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cruz",
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=reto": {
+      "model": "devilsden_ruinas:block/poste"
+    },
+    "facing=east,forma=cotovelo": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_luva",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_mao",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_liso",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=ponta": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta",
+        "y": 90,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta_aberta",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=abracadeira": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_abracadeira",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=partida": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_caida",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_reta",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=toco": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_alto",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_baixo",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=caido_partido": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_partido",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=caido_arrancado": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_arrancado",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=east,forma=cruz": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cruz",
+        "y": 90,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=reto": {
+      "model": "devilsden_ruinas:block/poste"
+    },
+    "facing=south,forma=cotovelo": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_luva",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_mao",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_liso",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=ponta": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta",
+        "y": 180,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta_aberta",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=abracadeira": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_abracadeira",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=partida": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_caida",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_reta",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=toco": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_alto",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_baixo",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=caido_partido": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_partido",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=caido_arrancado": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_arrancado",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=south,forma=cruz": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cruz",
+        "y": 180,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=reto": {
+      "model": "devilsden_ruinas:block/poste"
+    },
+    "facing=west,forma=cotovelo": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_luva",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_mao",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cotovelo_liso",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=ponta": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta",
+        "y": 270,
+        "weight": 3
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_ponta_aberta",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=abracadeira": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_abracadeira",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=partida": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_caida",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_partida_reta",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=toco": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_alto",
+        "y": 270,
+        "weight": 1
+      },
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_toco_baixo",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=caido_partido": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_partido",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=caido_arrancado": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_caido_arrancado",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+    "facing=west,forma=cruz": [
+      {
+        "model": "devilsden_ruinas:block/peca_do_poste_cruz",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

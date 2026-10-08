@@ -775,6 +775,11 @@ final class PrediosDaFerrovia {
 				continue;
 			}
 			int alto = r.nextDouble() < 0.75 ? 5 : 2 + r.nextInt(2);
+			if (alto < 5) {
+				// o partido: o alto rasgado, com as lascas para o lado do braço que se foi (as juntas do poste, 07/10/2026)
+				Estabelecimentos.postePartido(v, x, d - 1, alto, N);
+				continue;
+			}
 			for (int y = 1; y <= alto; y++) {
 				v.por(x, y, d - 1, Peca.POSTE);
 			}
