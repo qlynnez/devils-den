@@ -893,7 +893,8 @@ public final class Avioes {
 		final Set<Integer> encostados = new HashSet<>();
 		/**
 		 * As caixas livres do que desce ao chão sem a caixa da colisão (o escorregador, a escada embutida: CenasDosAvioes.semCaixa): nada do
-		 * lote nem de depois se põe ali (encostaNaCaixa; na mesa, por).
+		 * lote nem de depois se põe ali (encostaNaCaixa; na mesa, por), e elas não descem sobre o que já está na mesa nem na mobília
+		 * (livresDoLote, no caber do avião e no por).
 		 */
 		final List<CaixaAlta> semCaixa = new ArrayList<>();
 		Fogo fogo;
@@ -1149,13 +1150,53 @@ public final class Avioes {
 		return false;
 	}
 
+	/**
+	 * A CAIXA LIVRE (o escorregador, a escada embutida: CenasDosAvioes.semCaixa) desce sobre o que já está na mesa (as seções, as peças
+	 * e as caixas livres dos aviões postos, a FOLGA) ou na mobília alta (com a cerca, a 0,05: a regra do confere)? O motivo, ou null.
+	 * ⛑ 09/10/2026, a revisão da integração do M4A2: só o que vinha depois via a caixa livre (encostaNaCaixa, a mesa), e o escorregador
+	 * podia descer sobre a peça ou a seção de um avião já posto.
+	 */
+	static String livreEncosta(Mesa m, CaixaAlta livre) {
+		for (CaixaAlta o : m.caixas) {
+			if (livre.cruza(o, FOLGA)) {
+				return "escorregador_encosta";
+			}
+		}
+		double[] e = livre.caixa().envelope();
+		for (CaixaAlta o : m.chao.mobilia((int) Math.floor(e[0]) - 1, (int) Math.floor(e[1]) - 1, (int) Math.floor(e[2]) + 1, (int) Math.floor(e[3]) + 1)) {
+			if (livre.cruza(o, 0.05)) {
+				return "escorregador_na_mobilia";
+			}
+		}
+		return null;
+	}
+
+	/** As caixas livres do lote (Lote.semCaixa) descem sobre algo da mesa ou da mobília (livreEncosta)? O motivo, ou null. */
+	static String livresDoLote(Mesa m, Lote l) {
+		for (CaixaAlta livre : l.semCaixa) {
+			String motivo = livreEncosta(m, livre);
+			if (motivo != null) {
+				return motivo;
+			}
+		}
+		return null;
+	}
+
 	/** Os objetos do lote do índice 'desde' em diante cabem? Senão, saem (e o motivo vai na contagem). */
 	static boolean cabem(Mesa m, Lote l, int desde, Contexto ctx) {
 		return caber(m, l, desde, ctx) == null;
 	}
 
-	/** O mesmo, com o motivo de quem não coube (null: cabem). */
+	/** O mesmo, com o motivo de quem não coube (null: cabem); com o avião ('desde' 0), também as caixas livres dele (livresDoLote). */
 	static String caber(Mesa m, Lote l, int desde, Contexto ctx) {
+		if (desde == 0) {
+			String motivo = livresDoLote(m, l);
+			if (motivo != null) {
+				m.recusa(motivo);
+				l.cortar(desde);
+				return motivo;
+			}
+		}
 		for (int k = desde; k < l.tamanho(); k++) {
 			String motivo = confere(m, l, k, ctx);
 			if (motivo != null) {
@@ -1172,6 +1213,11 @@ public final class Avioes {
 	 * Devolve se pôs.
 	 */
 	static boolean por(Mesa m, Lote l, Aviao aviao, Contexto ctx) {
+		String livres = livresDoLote(m, l);
+		if (livres != null) {
+			m.recusa(livres);
+			return false;
+		}
 		for (int k = 0; k < l.tamanho(); k++) {
 			String motivo = confere(m, l, k, ctx);
 			if (motivo != null) {

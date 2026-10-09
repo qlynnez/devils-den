@@ -27,8 +27,9 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <ul>
  * <li>a FICHA do avião: a família, o comprimento, a ponta, a pintura (PinturasDeAviao: o esquema pela classe do aeroporto e pelo mundo,
  * a cor da cidade, as cores desbotadas uma vez), a ferrugem e o vidro pelo grau (o fogo: o queimado, a cor desbotada pelo calor, sem
- * vidro), as rodas, os amassados de parado (80% nenhum, 14% uma zona leve, 4% duas, 2% uma pesada antiga: o plano, 4.2), a porta 1E
- * aberta (30%) com o escorregador murcho (8% delas) e a carenagem do motor aberta ou faltando; cada seção a dela (os tonéis, as asas e os
+ * vidro), as rodas (o murcho só sem nada abaixo do aro: desceAbaixoDoAro), os amassados de parado (80% nenhum, 14% uma zona leve, 4%
+ * duas, 2% uma pesada antiga: o plano, 4.2), a porta 1E (a da família: parteDaPorta) aberta (30%) com o escorregador murcho (8% delas)
+ * e a carenagem do motor aberta ou faltando; cada seção a dela (os tonéis, as asas e os
  * motores com a ferrugem do avião ± 1 em 30%, o vidro de cada tonel o do avião em 60%: o plano, 4.1);</li>
  * <li>D0 PARADO (inteiro): a pose pelos 3 apoios das rodas (o pneu murcho sobe o apoio 1,5 px, e as guardas abaixo dele saem), com as
  * guardas (os cantos das caixas de todas as seções: PoseNosApoios.guardas); na posição, às vezes a porta caída ao pé da porta (8%) e o
@@ -108,6 +109,9 @@ final class CenasDosAvioes {
 		final Cena cena;
 		final int lugar;
 		final List<Montagem.Parte> partes;
+		/** A parte com a porta da família (parteDaPorta: a da soleira) e o lado dela (0 a esquerda, 1 a direita), ou null. */
+		final Montagem.Parte parteDaPorta;
+		final int ladoDaPorta;
 		/** A pintura: o esquema da companhia, ou a particular (o teco-teco e o bimotor: Intermunicipais.PARTICULARES), e as cores. */
 		PinturasDeAviao.Esquema esquema;
 		Intermunicipais.Particular particular;
@@ -139,6 +143,8 @@ final class CenasDosAvioes {
 			this.cena = cena;
 			this.lugar = lugar;
 			this.partes = Montagem.partes(f, n, ponta, semente);
+			this.parteDaPorta = parteDaPorta(f, n, this.partes);
+			this.ladoDaPorta = ladoDaPorta(f, n, this.parteDaPorta);
 		}
 
 		/** O nome da pintura (o esquema da companhia ou a particular: a contagem e a câmera). */
@@ -154,6 +160,12 @@ final class CenasDosAvioes {
 	 * toda família do intermunicipal leva as variações dele (Intermunicipais.acabamento: a hélice, a polaina, os tanques, a lona, a escada).
 	 * ⛑ 08/10/2026, a integração do M4A2: as cenas foram feitas com o jato_medio só, e as famílias pequenas saíam sem hélice (a Montagem
 	 * não liga a hélice: é o acabamento do intermunicipal), pintadas como as companhias.
+	 * <p>
+	 * A PORTA da cena (a aberta, o escorregador, a caída) é a da família (parteDaPorta), só a que o tipo abre (portaDaCena). O PNEU
+	 * MURCHO só no avião em que nada do que a ficha liga desce abaixo do aro (desceAbaixoDoAro; senão, o cheio). ⛑ 09/10/2026, a revisão
+	 * da integração do M4A2: a porta da cena era sempre a do nariz (no turbo-hélice, a de carga, com a soleira e a porta caída lá atrás);
+	 * e o murcho desce o avião 1,5 px, a escada do turbo-hélice e a polaina da bequilha entravam no chão e o avião nunca cabia (na pista
+	 * de 10 aeroportos sintéticos, 0 de 30 e 0 de 22; com o pneu cheio, todos).
 	 */
 	static Ficha ficha(Mesa m, FamiliaDeAviao f, int n, boolean ponta, long semente, int grau, boolean fogo, Cena cena, int lugar) {
 		Ficha fi = new Ficha(f, n, ponta, semente, grau, fogo, cena, lugar);
@@ -181,16 +193,120 @@ final class CenasDosAvioes {
 		boolean escorregador = qe.nextDouble() < ESCORREGADOR;
 		boolean caida = qe.nextDouble() < PORTA_CAIDA;
 		boolean tanque = qe.nextDouble() < TANQUE;
-		// a porta 1E dos aviões de linha (a do pequeno é a do intermunicipal: as variações)
-		fi.portaAberta = grau <= 1 && aberta && fi.particular == null;
-		fi.escorregador = fi.portaAberta && escorregador;
-		fi.portaCaida = cena == Cena.POSICAO && grau <= 1 && caida;
+		// a porta 1E dos aviões de linha (a do intermunicipal é das variações: a do pequeno, a escada do turbo-hélice)
+		boolean daCena = portaDaCena(fi);
+		fi.portaAberta = grau <= 1 && aberta && daCena;
+		fi.escorregador = fi.portaAberta && escorregador && fi.parteDaPorta.tipo().bit("escorregador") != 0;
+		fi.portaCaida = cena == Cena.POSICAO && grau <= 1 && caida && daCena;
 		fi.tanque = cena == Cena.POSICAO && grau == 0 && !fogo && tanque;
 		if (grau <= 1) {
 			amassadosDoParado(fi, ua, new SplittableRandom(sa));
 		}
+		if (fi.rodas == 1 && desceAbaixoDoAro(fi)) {
+			fi.rodas = 0;
+		}
 		fi.q = new SplittableRandom(Povoados.mistura(semente ^ Avioes.SAL_DESTROCOS));
 		return fi;
+	}
+
+	/**
+	 * A PARTE DA PORTA da família (a de embarque: FamiliaDeAviao.porta, a soleira): a seção da fuselagem que passa pelo z da soleira (a
+	 * de portas, TipoDeCarro.portas, se mais de uma: a asa alta do teco-teco também passa por ali; a do meio mais perto, no empate), ou
+	 * null. O nariz nos jatos, a cabine no teco-teco e no bimotor, a CAUDA no turbo-hélice (a porta de trás, a da escada embutida).
+	 */
+	static Montagem.Parte parteDaPorta(FamiliaDeAviao f, int n, List<Montagem.Parte> partes) {
+		double z = f.porta(n)[2];
+		Montagem.Parte melhor = null;
+		double nota = Double.MAX_VALUE;
+		for (Montagem.Parte p : partes) {
+			FamiliaDeAviao.Secao s = p.secao();
+			if (!s.papel().daFuselagem() || Math.abs(z - s.z()) > p.tipo().comprimento / 2.0) {
+				continue;
+			}
+			double d = Math.abs(z - s.z()) + (p.tipo().portas == 0 ? 10_000 : 0);
+			if (d < nota) {
+				nota = d;
+				melhor = p;
+			}
+		}
+		return melhor;
+	}
+
+	/** O lado da porta na parte (0 a esquerda, 1 a direita: o x da soleira; a seção virada troca os lados), ou -1 sem a parte. */
+	static int ladoDaPorta(FamiliaDeAviao f, int n, Montagem.Parte parte) {
+		if (parte == null) {
+			return -1;
+		}
+		int lado = f.porta(n)[0] < 0 ? 0 : 1;
+		return parte.virada() ? 1 - lado : lado;
+	}
+
+	/**
+	 * A cena abre ou derruba a porta da família? Só a porta que o tipo abre (TipoDeCarro.portas, a regra da Frota: a de trás do
+	 * turbo-hélice não abre de lado, ela desce como a escada) e fora das famílias do intermunicipal (a porta delas é das variações: a do
+	 * pequeno, a escada do turbo-hélice).
+	 */
+	static boolean portaDaCena(Ficha fi) {
+		return fi.parteDaPorta != null && fi.variacoes == null && (fi.parteDaPorta.tipo().portas >> fi.ladoDaPorta & 1) != 0;
+	}
+
+	/** O quanto o pneu murcho sobe o apoio da roda no avião (px: o aro no chão; o avião desce isso). */
+	static final double MURCHO = 1.5;
+	/** A pose de rodas de cada família e comprimento no chão plano (a altura 0), guardada (desceAbaixoDoAro). */
+	private static final Map<String, Montagem.Pose> DE_RODAS = new java.util.concurrent.ConcurrentHashMap<>();
+	/** O que desce abaixo do aro, por família, comprimento, seção e acessórios (desceAbaixoDoAro), guardado. */
+	private static final Map<String, Boolean> ABAIXO_DO_ARO = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/**
+	 * Algo do que a ficha liga além da montagem (os acessórios das variações: a escada do turbo-hélice, a polaina, a hélice, os
+	 * tanques; o escorregador e a escada embutida da porta aberta, que pode descer: escadaEmbutida) fica, na pose de rodas da família no
+	 * chão plano (a da bequilha, de nariz para cima), abaixo do aro do pneu murcho (MURCHO acima do chão)? Com o murcho, o avião desce
+	 * MURCHO, e o que fica abaixo dele entra no chão: a descida do deRodas o recusava em todo deslize ("desenho_abaixo_dos_apoios"), e a
+	 * escada embutida nunca ligava. Medido nos modelos (o ponto mais baixo do desenho, no espaço do avião): a escada do turbo-hélice a
+	 * 0,06 px, a escada embutida do jato regional a 0,20, o escorregador dele a 0,74; a polaina do teco-teco a 1,50 (no triciclo, de
+	 * nível, encosta; na bequilha, de nariz para cima, desce abaixo); o escorregador do jato médio a 2,01 e o do largo a 2,67.
+	 */
+	static boolean desceAbaixoDoAro(Ficha fi) {
+		Montagem.Pose pose = DE_RODAS.computeIfAbsent(fi.f.id() + "/" + fi.n, k -> {
+			PoseNosApoios.Resultado r = PoseNosApoios.resolver(fi.f, fi.n, apoiosDasRodas(fi.f, fi.n), null, (x, z) -> 0, 0, 0, 0,
+					PoseNosApoios.Faixa.PARADO);
+			return r != null ? r.pose() : new Montagem.Pose(0, 0, 0, 0, 0, 0);
+		});
+		for (Montagem.Parte p : fi.partes) {
+			int bits = fi.variacoes != null ? fi.variacoes.apply(p).extrasMais() : 0;
+			if (fi.portaAberta && fi.parteDaPorta != null && p.ordem() == fi.parteDaPorta.ordem()) {
+				bits |= (fi.escorregador ? p.tipo().bit("escorregador") : 0) | p.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA);
+			}
+			bits &= ~p.extras();
+			if (bits == 0) {
+				continue;
+			}
+			final int liga = bits;
+			String chave = fi.f.id() + "/" + fi.n + "/" + p.ordem() + "/" + p.tipo() + "/" + p.virada() + "/" + liga;
+			boolean abaixo = ABAIXO_DO_ARO.computeIfAbsent(chave, k -> {
+				Carro c = Montagem.carro(p, pose, Montagem.Acabamento.simples(0, -1, 0, 1, 0).comExtras(liga, 0), 0);
+				try {
+					for (DesenhoDoModelo.Cubo cubo : DesenhoDoModelo.cubos(c.tipo())) {
+						String e = cubo.extra();
+						if (e == null || (c.tipo().bit(e.substring(6)) & liga) == 0 || !DesenhoDoModelo.desenhado(cubo, c)) {
+							continue;
+						}
+						for (double[] canto : cubo.cantos()) {
+							if (DesenhoDoModelo.noMundo(c, canto)[1] * 16 < MURCHO - 1e-3) {
+								return true;
+							}
+						}
+					}
+				} catch (java.io.IOException e) {
+					throw new java.io.UncheckedIOException(e);
+				}
+				return false;
+			});
+			if (abaixo) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Os amassados do parado (o plano, 4.2) e as carenagens dos motores (abertas ou faltando), por ordem da seção. */
@@ -301,11 +417,12 @@ final class CenasDosAvioes {
 			int aberta = -1;
 			int faltando = -1;
 			int extras = 0;
-			if (papel == Papel.NARIZ) {
+			if (fi.parteDaPorta != null && p.ordem() == fi.parteDaPorta.ordem()) {
+				// a porta da família (a do nariz nos jatos; parteDaPorta), no lado dela
 				if (fi.portaCaida) {
-					faltando = 0;
+					faltando = fi.ladoDaPorta;
 				} else if (fi.portaAberta) {
-					aberta = 0;
+					aberta = fi.ladoDaPorta;
 					extras |= fi.escorregador ? p.tipo().bit("escorregador") : 0;
 				}
 			}
@@ -580,7 +697,7 @@ final class CenasDosAvioes {
 	static boolean inteiro(Mesa m, Ficha fi, double x, double z, float rumo, Contexto ctx) {
 		Function<Montagem.Parte, Montagem.Acabamento> ac = acabamento(fi);
 		List<String> apoios = apoiosDasRodas(fi.f, fi.n);
-		double[] baixar = fi.rodas == 1 ? new double[] {1.5, 1.5, 1.5} : null;
+		double[] baixar = fi.rodas == 1 ? new double[] {MURCHO, MURCHO, MURCHO} : null;
 		return deRodas(m, fi, fi.partes, ac, apoios, List.of(), baixar, x, z, rumo, ctx, "inteiro", null);
 	}
 
@@ -678,7 +795,8 @@ final class CenasDosAvioes {
 			double[] porta = fi.f.porta(fi.n);
 			double[] soleira = pose.noMundo(porta[0], porta[1], porta[2]);
 			double[] fr = Trens.frente(rumo);
-			double[] fora = {fr[1], -fr[0]};
+			// o lado de fora da porta (a esquerda em toda família de hoje)
+			double[] fora = porta[0] < 0 ? new double[] {fr[1], -fr[0]} : Trens.direita(fr);
 			if (fi.portaCaida) {
 				portaCaida(m, l, fi, soleira, fora, ctx);
 			}
@@ -690,7 +808,7 @@ final class CenasDosAvioes {
 				pecasPerto(m, l, fi, centro, meioComprimento(fi.f, fi.n), PECAS_D1, false, ctx);
 			}
 			fogo(l, fi, pose, ctx);
-			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, m.chao.altura(soleira[0], soleira[2]), noChao, portaAberta(partes, acFinal));
+			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, m.chao.altura(soleira[0], soleira[2]), noChao, portaAberta(fi, partes, acFinal));
 			if (Avioes.por(m, l, a, ctx)) {
 				return true;
 			}
@@ -698,14 +816,18 @@ final class CenasDosAvioes {
 		return false;
 	}
 
-	/** A porta 1E (a do nariz) ficou aberta no acabamento final (aberta e não faltando)? */
-	static boolean portaAberta(List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac) {
-		Montagem.Parte nariz = parte(partes, Papel.NARIZ, 0);
-		if (nariz == null) {
-			return false;
+	/**
+	 * A porta da família (parteDaPorta: a da soleira do resumo, no lado dela) ficou aberta no acabamento final (aberta e não faltando)?
+	 * ⛑ 09/10/2026, a revisão da integração do M4A2: era a do nariz, e no turbo-hélice a soleira é a de trás.
+	 */
+	static boolean portaAberta(Ficha fi, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac) {
+		for (Montagem.Parte p : partes) {
+			if (fi.parteDaPorta != null && p.ordem() == fi.parteDaPorta.ordem()) {
+				Montagem.Acabamento a = ac.apply(p);
+				return a.portaAberta() == fi.ladoDaPorta && a.portaFaltando() != fi.ladoDaPorta;
+			}
 		}
-		Montagem.Acabamento a = ac.apply(nariz);
-		return a.portaAberta() == 0 && a.portaFaltando() != 0;
+		return false;
 	}
 
 	/**
@@ -714,7 +836,9 @@ final class CenasDosAvioes {
 	 * a mesma conta a cada deslize, sem gastar o dos destroços). Ela não tem caixa: liga só se o desenho do avião continua encostado no
 	 * chão como estava (a descida com ela a menos de 1e-4: o pé dela não vira o ponto mais baixo do avião; o comEscada aceita o pé a até
 	 * PE_NO_CHAO). Nas outras famílias, o acabamento como está. ⛑ 08/10/2026, a integração do M4A2: as cenas nunca ligavam a escada da
-	 * parte c (o AvioesTest: em 187 jatos regionais de rodas com a porta aberta, 91 escadas).
+	 * parte c (o AvioesTest: em 187 jatos regionais de rodas com a porta aberta, 91 escadas). A caixa livre dela (semCaixa) não desce
+	 * sobre o que já está na mesa nem na mobília (Avioes.livreEncosta): ali a escada fica recolhida (⛑ 09/10/2026, a revisão da
+	 * integração: só o que vinha depois via a caixa livre).
 	 */
 	static Function<Montagem.Parte, Montagem.Acabamento> escadaEmbutida(Mesa m, Ficha fi, List<Montagem.Parte> partes,
 			Function<Montagem.Parte, Montagem.Acabamento> ac, Montagem.Pose pose, Contexto ctx) {
@@ -730,7 +854,11 @@ final class CenasDosAvioes {
 		}
 		Function<Montagem.Parte, Montagem.Acabamento> com = p -> p == nariz ? comEscada : ac.apply(p);
 		double d = descida(m, carros(fi, partes, pose, com), ctx);
-		return !Double.isNaN(d) && Math.abs(d) <= 1e-4 ? com : ac;
+		if (Double.isNaN(d) || Math.abs(d) > 1e-4) {
+			return ac;
+		}
+		CaixaAlta livre = semCaixa(Montagem.carro(nariz, pose, comEscada, fi.semente));
+		return livre != null && Avioes.livreEncosta(m, livre) != null ? ac : com;
 	}
 
 	/**
@@ -862,7 +990,7 @@ final class CenasDosAvioes {
 		int n = fi.n;
 		List<String> rodas = apoiosDasRodas(f, n);
 		boolean bequilha = f.deBequilha(n);
-		double[] baixar = fi.rodas == 1 ? new double[] {1.5, 1.5, 1.5} : null;
+		double[] baixar = fi.rodas == 1 ? new double[] {MURCHO, MURCHO, MURCHO} : null;
 		Montagem.Parte nariz = parte(fi.partes, Papel.NARIZ, 0);
 		Montagem.Parte asa = parte(fi.partes, Papel.TONEL_ASA, 0);
 		switch (jeito) {
@@ -879,7 +1007,7 @@ final class CenasDosAvioes {
 					}
 					return a;
 				};
-				double[] b = fi.rodas == 1 ? new double[] {0, 1.5, 1.5} : null;
+				double[] b = fi.rodas == 1 ? new double[] {0, MURCHO, MURCHO} : null;
 				return deRodas(m, fi, fi.partes, ac, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), b, x, z, rumo, ctx,
 						NOMES_D1[0], null);
 			}
@@ -906,7 +1034,7 @@ final class CenasDosAvioes {
 					}
 					return a;
 				};
-				double[] b = fi.rodas == 1 ? new double[] {1.5, 1.5, 0} : null;
+				double[] b = fi.rodas == 1 ? new double[] {MURCHO, MURCHO, 0} : null;
 				return deRodas(m, fi, fi.partes, ac, List.of("roda_nariz", "principal_" + outro, desce), List.of("principal_" + lado), b, x, z, rumo,
 						ctx, NOMES_D1[1], null);
 			}
@@ -923,7 +1051,7 @@ final class CenasDosAvioes {
 					}
 					return a;
 				};
-				double[] b = fi.rodas == 1 ? new double[] {1.5, 1.5, 0} : null;
+				double[] b = fi.rodas == 1 ? new double[] {MURCHO, MURCHO, 0} : null;
 				return deRodas(m, fi, fi.partes, ac, List.of("principal_e", "principal_d", "cone_cauda"), List.of(), b, x, z, rumo, ctx, NOMES_D1[2],
 						null);
 			}
@@ -1193,11 +1321,15 @@ final class CenasDosAvioes {
 		}
 	}
 
-	/** A porta caída ao pé da porta 1E (o plano, 5: 8% das posições): deitada no chão, do lado de fora, a 1 a 2,5 blocos do casco. */
+	/**
+	 * A porta caída ao pé da porta da família (o plano, 5: 8% das posições): deitada no chão, do lado de fora, a 1 a 2,5 blocos do casco;
+	 * com o escorregador em 30% (só na família que o tem na porta: parteDaPorta).
+	 */
 	static void portaCaida(Mesa m, Lote l, Ficha fi, double[] soleira, double[] fora, Contexto ctx) {
 		SplittableRandom q = new SplittableRandom(fi.q.nextLong());
 		float rumo = (float) (q.nextDouble() * 360);
-		int extras = q.nextDouble() < 0.3 ? TipoDeCarro.PECA_PORTA.bit("escorregador") : 0;
+		boolean comEscorregador = q.nextDouble() < 0.3 && fi.parteDaPorta != null && fi.parteDaPorta.tipo().bit("escorregador") != 0;
+		int extras = comEscorregador ? TipoDeCarro.PECA_PORTA.bit("escorregador") : 0;
 		int cor = fi.cores[0];
 		long s = q.nextLong();
 		for (int t = 0; t < 6; t++) {
@@ -1401,6 +1533,8 @@ final class CenasDosAvioes {
 	/** Esquece os desenhos guardados (os testes, depois de soltar os modelos). */
 	static void soltar() {
 		DESENHOS.clear();
+		DE_RODAS.clear();
+		ABAIXO_DO_ARO.clear();
 	}
 
 	// ============================================================================================ o D2

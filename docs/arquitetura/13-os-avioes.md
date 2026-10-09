@@ -328,7 +328,8 @@ cada chunk. O plano é o `docs/design/estudos/m4a2/plano.md` (5, 6 e 8.3), com a
   regional ficam vazios (o jato não cabe ali). Os testes rodam para toda família registrada. ⛑ 08/10/2026, a integração: as seis
   famílias estão registradas, e o que cada uma pede nas cenas está em "A integração do M4A2" (abaixo).
 - **Os graus** (`CenasDosAvioes`): D0 parado (de rodas, pelos 3 apoios com as guardas; na posição, a porta 1E aberta em 30%, a porta
-  caída ao pé dela em 8%, o caminhão-tanque na asa em 8%: debaixo dela onde cabe, senão ao lado da ponta); D1 avariado (o nariz no
+  caída ao pé dela em 8% (a porta da família: a da soleira, `parteDaPorta`; ⛑ 09/10/2026, a revisão da integração), o caminhão-tanque
+  na asa em 8%: debaixo dela onde cabe, senão ao lado da ponta); D1 avariado (o nariz no
   chão, uma perna quebrada, sentado na cauda de 5 a 15 graus ou o motor caído ao lado, e de 1 a 3 peças perto); D2 partido (a
   fuselagem partida numa junta, em 30% em duas, cada metade de barriga, girada e afastada; às vezes um motor ou a asa de fora soltos;
   de 2 a 6 peças e de 2 a 6 miúdos); D3 destroçado (o campo de destroços ao longo do caminho pelo t de cada papel, a cauda de pé em
@@ -1176,8 +1177,9 @@ o jato não tem. **O que mudou na integração** (proposta do agente, como o res
   sem o escorregador e com o pé no chão; liga só se o desenho do avião continua encostado como estava. Antes, as cenas nunca a ligavam.
 - **O que desce ao chão sem a caixa da colisão** (o escorregador e a escada embutida: `CenasDosAvioes.semCaixa`, a CAIXA LIVRE dos
   cubos desenhados deles): nada se põe ali (as peças e os outros aviões, pelo `Avioes.encostaNaCaixa` e pela mesa; os veículos do
-  pátio, pela `Avioes.Plano.caixasDasPosicoes`, que o NoAeroporto lê). Antes, a fila de bagagem podia parar dentro da lona e da escada.
-  A escada do pátio continua fora das famílias de escada embutida e da porta aberta (o `NoAeroporto.lancaDaPorta`).
+  pátio, pela `Avioes.Plano.caixasDasPosicoes`, que o NoAeroporto lê); e, desde a revisão (abaixo), ela mesma não desce sobre o que
+  já está na mesa. Antes, a fila de bagagem podia parar dentro da lona e da escada. A escada do pátio continua fora das famílias de
+  escada embutida e da porta aberta (o `NoAeroporto.lancaDaPorta`).
 - **A taxiway tenta como a posição** (`Avioes.tentativas`: a família sorteada, sem a ponta, e a reserva): o jato_largo de 60 m não
   cabe na maioria das taxiways (a asa no pátio ou num lote); com o jato_medio só, cabiam 13 de 21, e com as famílias de verdade, sem
   as tentativas, 11.
@@ -1194,37 +1196,84 @@ o jato não tem. **O que mudou na integração** (proposta do agente, como o res
   (o jato médio, o turbo-hélice, o jato regional e o largo; o teco-teco e o bimotor `NENHUMA`), e toda família registrada tem a linha
   dela (a nova que esquecer reprova pelo nome).
 
-### Medido (na conta, 08/10/2026; o build inteiro)
-O build inteiro (os 6 mods, todos os testes) passa. O AvioesTest (18 testes: os 15 de antes e os 3 da integração) nos 60 aeroportos
-sintéticos, agora com as seis famílias:
-- **Os aviões:** 302 nos 60 (eram 239 com o jato_medio só): o jato médio 103, o jato largo 55, o jato regional 47, o teco-teco 42, o
-  turbo-hélice 38 e o bimotor 17; na posição 165, na aviação geral 41 (era 0: sem as famílias pequenas, vazia), no hangar 35 (era 19),
-  na taxiway 18, fora da pista 17, na pista 15, no acidente 11. Por grau: D0 152 (6 com fogo), D1 88 (5), D2 46 (8), D3 16 (6). Os
-  jeitos novos: a aviação geral com 20 parados, 13 de perna quebrada (o cavalo-de-pau da bequilha entre eles), 3 de nariz no chão, 3
-  partidos e 2 capotados; o hangar com 1 esmagado capotado.
-- **As chances:** couberam a posição 165 de 170, o acidente 11 de 12, a aviação geral 41 de 45, a pista 15 de 15, fora dela 17 de 17,
-  a taxiway 15 de 21 (11 sem as tentativas da posição) e o hangar 31 de 61 (era 19).
-- **O contrato:** 4.177 objetos, um dono por célula, o bloco do meio em todos, nenhuma listra; nada encostado, nada na mobília nem na
-  cerca; os 1.140 grupos e peças com o ponto mais baixo do desenho de -0,020 a 0,000 do chão; os 741 apoios de rodas no chão.
-- **A variedade:** 106 cenas, a maior com 10,9% (a posição D0 do jato médio de 2 tonéis); a pintura e o estado repetidos no mesmo
-  aeroporto, 9 pares contra 20,0 ± 13,8; as particulares (P1 a P12) de 2 a 8 aviões cada.
-- **O intermunicipal:** nenhum pequeno com a pintura de companhia nem o contrário; as seções com a hélice 114, sem ela 35 (a que falta e
-  o capô arrancado); nenhuma polaina sem o trem inteiro, nenhuma hélice com o capô arrancado.
+### A revisão da integração (09/10/2026)
+A revisão achou quatro defeitos que os testes deixavam passar; cada um tem agora o teste que cai sem a correção (medido: tirada a
+correção, o teste cai). Proposta do agente, como o resto:
+- **O pneu murcho e o que desce até o chão** (`CenasDosAvioes.desceAbaixoDoAro`, na `ficha`): o murcho sobe o apoio da roda `MURCHO`
+  (1,5 px; o avião desce isso, e as guardas abaixo dele saem), e o que a ficha liga abaixo do aro entrava no chão: o `deRodas` recusava
+  o avião em todo deslize ("desenho_abaixo_dos_apoios"). Na pista de 10 aeroportos sintéticos, o turbo-hélice com a escada e o murcho
+  coube 0 de 30 vezes, a bequilha com a polaina e o murcho 0 de 22 (com o pneu cheio, todos); na posição e na taxiway, as tentativas
+  punham o jato_medio no lugar sem avisar (~17% dos turbo-hélices da posição), e no hangar e na aviação geral o lugar ficava vazio.
+  Agora o pneu fica **cheio** quando algo do que a ficha liga além da montagem (as variações do intermunicipal; o escorregador e a
+  escada embutida da porta aberta) fica abaixo do aro na pose de rodas da família no chão plano (a da bequilha, de nariz para cima).
+  O ponto mais baixo de cada acessório, nos modelos: a escada do turbo-hélice 0,06 px, a escada embutida do jato regional 0,20, o
+  escorregador dele 0,74, a polaina 1,50 (no triciclo, de nível, encosta; na bequilha desce abaixo), o escorregador do jato médio 2,01
+  e o do largo 2,67; a hélice e os tanques ficam bem acima. Com isso, o jato regional de porta aberta fica de pneu cheio, e a escada
+  embutida liga em metade dessas portas (antes, o murcho tirava o pé dela do chão em 55% delas). O
+  `AvioesTest.oPneuMurchoNaoDeixaNenhumaFamiliaDeFora` mede o D0 de cada família e comprimento na pista (o piso, `PISO_DO_D0`, 90%;
+  medido: 37 ou 38 de 38 em todas, e o murcho sai em todas) e prova com o murcho forçado; sem a regra, o turbo-hélice cabe 27 de 38 e
+  a bequilha 31 de 38.
+- **A porta da cena é a da família** (`CenasDosAvioes.parteDaPorta`, `ladoDaPorta` e `portaDaCena`): a porta aberta, o escorregador e
+  a porta caída das cenas eram sempre os do nariz; no turbo-hélice a soleira (`FamiliaDeAviao.porta`) é a porta de trás, na cauda, e a
+  peça da porta caía ao pé dela com a porta da frente (a de carga) faltando, às vezes com o escorregador, que ele não tem; o resumo
+  dizia a porta aberta pela do nariz. Agora a porta da cena é a da parte que passa pela soleira (a de portas, se mais de uma: a asa
+  alta do teco-teco também passa ali), no lado dela; só a que o tipo abre (`TipoDeCarro.portas`, a regra da Frota: a de trás do
+  turbo-hélice tem 0, ela desce como a escada) e fora das famílias do intermunicipal (a porta delas é das variações). As partes da
+  porta: o nariz nos jatos, a cabine no teco-teco e no bimotor, a cauda no turbo-hélice; no turbo-hélice a cena não abre nem derruba
+  porta nenhuma (a de trás é a escada das variações, no D0). A peça da porta caída leva o escorregador só na família que o tem, e o
+  resumo lê a porta da família (`portaAberta`). O `AvioesTest.aPortaDaCenaEADaFamilia` confere a parte de cada família (a soleira nela
+  e o grupo da porta no desenho), toda porta aberta ou faltando dos 60 aeroportos (80, todas na parte da porta), 300 fichas do
+  turbo-hélice sem a porta da cena e 75 portas caídas dos jatos ao pé da soleira; as provas: o nariz do turbo-hélice não passa pela
+  soleira, e a porta faltando nele reprova.
+- **A caixa livre nos dois sentidos** (`Avioes.livreEncosta` e `livresDoLote`, no `caber` do avião e no `por`): só o que vinha depois
+  via a caixa livre do escorregador e da escada embutida, e o escorregador podia descer sobre a peça ou a seção de um avião já posto
+  (nos 60 aeroportos não aconteceu: são 2 escorregadores). Agora ela não desce sobre nada da mesa (a FOLGA) nem da mobília alta (a
+  0,05, a regra do `confere`): o escorregador recusa o avião ("escorregador_encosta", "escorregador_na_mobilia"), e a escada embutida
+  fica recolhida (`escadaEmbutida`).
+- **As provas pelo código de produção** (`AvioesTest.aCaixaLivreRecusaAPecaOVeiculoEOQueJaEstaNaMesa`): as de antes só mostravam que
+  o detector do teste funciona (tirada a caixa livre do lote e das `caixasDasPosicoes`, o AvioesTest e o NoAeroportoTest passavam
+  igual). Agora o jato médio com o escorregador e o jato regional com a escada embutida, numa posição: a peça pedida
+  (`CenasDosAvioes.peca`) no pé deles é recusada, e o veículo do pátio ali encosta (`NoAeroporto.encostaNosAvioes`, a conta do pátio,
+  nas `caixasDasPosicoes`); sem a caixa livre, a peça cabe e o veículo não encosta; com uma caixa já na mesa no pé deles, o avião do
+  escorregador fica de fora e a escada fica recolhida. Medido: tirado o `l.semCaixa.add`, o `c.add(livre)` das `caixasDasPosicoes`
+  ou o `livresDoLote`, o teste cai, cada um na sua conferência.
+
+### Medido (na conta, 08/10/2026; refeito na revisão, 09/10/2026; o build inteiro)
+O build inteiro (os 6 mods, todos os testes) passa. O AvioesTest (21 testes: os 15 de antes, os 3 da integração e os 3 da revisão)
+nos 60 aeroportos sintéticos, com as seis famílias (entre parênteses, o que a revisão mudou: o pneu cheio do que desce até o chão
+devolveu aos aeroportos os turbo-hélices e as bequilhas que nunca cabiam):
+- **Os aviões:** 306 nos 60 (eram 239 com o jato_medio só; 302 antes da revisão): o jato médio 99 (103), o jato largo 55, o jato
+  regional 47, o teco-teco 45 (42), o turbo-hélice 43 (38) e o bimotor 17; na posição 166 (165), na aviação geral 44 (41; era 0 sem as
+  famílias pequenas), no hangar 35 (era 19), na taxiway 18, fora da pista 17, na pista 15, no acidente 11. Por grau: D0 156 (6 com
+  fogo), D1 88 (5), D2 46 (8), D3 16 (6). Os jeitos novos: a aviação geral com 23 parados (20), 13 de perna quebrada (o cavalo-de-pau
+  da bequilha entre eles), 3 de nariz no chão, 3 partidos e 2 capotados; o hangar com 1 esmagado capotado.
+- **As chances:** couberam a posição 166 de 170 (165), o acidente 11 de 12, a aviação geral 44 de 45 (41), a pista 15 de 15, fora
+  dela 17 de 17, a taxiway 15 de 21 (11 sem as tentativas da posição) e o hangar 31 de 61 (era 19); as recusas
+  "desenho_abaixo_dos_apoios" 21.
+- **O contrato:** 4.181 objetos, um dono por célula, o bloco do meio em todos, nenhuma listra; nada encostado, nada na mobília nem na
+  cerca; os 1.145 grupos e peças com o ponto mais baixo do desenho de -0,020 a 0,000 do chão; os 753 apoios de rodas no chão.
+- **A variedade:** 106 cenas, a maior com 9,8% (a posição D0 do jato médio de 2 tonéis); a pintura e o estado repetidos no mesmo
+  aeroporto, 9 pares contra 20,4 ± 14,0; as particulares (P1 a P12) de 3 a 8 aviões cada.
+- **O intermunicipal:** nenhum pequeno com a pintura de companhia nem o contrário; as seções com a hélice 127 (114), sem ela 35 (a que
+  falta e o capô arrancado); nenhuma polaina sem o trem inteiro, nenhuma hélice com o capô arrancado.
+- **O D0 de cada família na pista** (o piso 90%): 37 ou 38 de 38 em toda família e comprimento, com o pneu murcho em todas (de 12 de
+  38 no turbo-hélice a 22 de 38 no jato médio). **A porta da família:** 80 portas abertas ou faltando nos 60 aeroportos, todas na parte da
+  porta; 75 portas caídas dos jatos (forçadas) ao pé da soleira.
 - **A escada embutida:** nos 200 jatos regionais de rodas com a porta 1E aberta da conferência, 187 couberam e 91 com a escada (48,7%;
-  a chance 50%), todos com o contrato inteiro; nos 60 aeroportos, 2 escorregadores e nenhuma escada (a porta aberta é 30% do parado, e o
-  pneu murcho e as poses avariadas tiram o pé do chão), nada dentro deles. No pátio (o NoAeroportoTest): 1.962 seções e peças, nenhum
-  veículo encostado, numa célula, no escorregador ou na escada; 1 escada na porta nos 24 aeroportos (eram 5: as posições têm agora o
-  jato regional e o turbo-hélice, de escada embutida, e o jato largo, de soleira alta) e 12 nos 150 sintéticos (eram 20), nenhuma das
-  118 portas abertas.
+  a chance 50%), todos com o contrato inteiro; nos 60 aeroportos, 2 escorregadores e nenhuma escada (a porta aberta é 30% do parado, e
+  as poses avariadas tiram o pé do chão), nada dentro deles; pelo código de produção, a peça e o veículo no pé do escorregador e da
+  escada são recusados, e a caixa já na mesa segura os dois. No pátio (o NoAeroportoTest): 1.957 seções e peças, nenhum veículo
+  encostado, numa célula, no escorregador ou na escada; 1 escada na porta nos 24 aeroportos (eram 5: as posições têm agora o jato
+  regional e o turbo-hélice, de escada embutida, e o jato largo, de soleira alta) e 11 nos 150 sintéticos (eram 20), nenhuma das 92
+  portas abertas (eram 118: o turbo-hélice não abre mais a porta da frente).
 - **A cauda de pé:** 181 de 320 destroçados das famílias com a deriva à parte (56,6%; a chance 60% ± 8,2).
-- **O custo:** a conta de um aeroporto, quente, 71,7 ms em média com o teste sozinho (a mediana 52,4, o pior 357; o teto do teste, 300
-  de média); era 52,0 com o jato_medio só.
+- **O custo:** a conta de um aeroporto, quente, 62,6 ms em média no build inteiro (a mediana 40,7, o pior 376; o teto do teste, 300
+  de média); 71,7 com o teste sozinho antes da revisão, 52,0 com o jato_medio só.
 - **A memória dos testes:** o maior conjunto vivo, pelo log do coletor (o que sobra depois das coletas mistas do G1), ~520 MB no
   AvioesTest, ~500 no NoAeroportoTest e ~490 no AvioesBaseTest; com o padrão de 512 MB o executor caía; com 768 MB as 17 classes do mod
   passam (2,4 s de pausas do coletor); o `mods/carros/build.gradle` põe 1.536 MB.
 - **Os 31 tipos de antes e o jato médio:** nenhum arquivo deles mudou nas quatro partes nem na integração (o git, do commit antes da
-  parte b até aqui); o sha256 dos 31 (os 31 `.bbmodel` sem o `
-` e os 209 PNG, na ordem das pastas e dos nomes) b461c363…e93d, o
+  parte b até aqui); o sha256 dos 31 (os 31 `.bbmodel` sem o `\r` e os 209 PNG, na ordem das pastas e dos nomes) b461c363…e93d, o
   mesmo no checkout principal. Nenhum id de registro repetido (os blocos do mod Carros: o carro, a parte, a mala e a chapa retorcida).
 
 ### O roteiro das fotos
@@ -1249,9 +1298,15 @@ aviões" e a câmera fica onde estava.
 - **Um pequeno sem hélice no aeroporto (ou com a hélice e o capô arrancado), pintado como companhia:** a cena montou sem as variações
   do intermunicipal ou sem o coerente; o `AvioesTest.oIntermunicipalNasCenasTemAPinturaParticularEAHelice` pega (a prova: o plano
   sem a hélice).
-- **Uma peça, um avião ou um veículo do pátio dentro do escorregador ou da escada embutida:** a caixa livre saiu do lote ou das
-  `caixasDasPosicoes`; o `AvioesTest.oEscorregadorEAEscadaEmbutidaFicamLivres` e o `NoAeroportoTest` (os veículos contra os aviões)
-  pegam, pelos pontos do desenho (as provas: a roda no pé da escada; a paleteira, com a escada e sem ela).
+- **Uma peça, um avião ou um veículo do pátio dentro do escorregador ou da escada embutida:** a caixa livre saiu do lote, das
+  `caixasDasPosicoes` ou do `livresDoLote`; o `AvioesTest.aCaixaLivreRecusaAPecaOVeiculoEOQueJaEstaNaMesa` pega pelo código de
+  produção, e o `AvioesTest.oEscorregadorEAEscadaEmbutidaFicamLivres` e o `NoAeroportoTest` (os veículos contra os aviões), pelos
+  pontos do desenho.
+- **O turbo-hélice ou a bequilha somem das cenas (o jato_medio no lugar deles), ou "desenho_abaixo_dos_apoios" cresce na contagem:**
+  algo que a ficha liga desce abaixo do aro com o pneu murcho (um acessório novo que o `desceAbaixoDoAro` não conhece: ele olha as
+  variações, o escorregador e a escada embutida); o `AvioesTest.oPneuMurchoNaoDeixaNenhumaFamiliaDeFora` pega (o piso de cada família).
+- **A porta caída longe da porta, ou a porta aberta na seção errada:** a família nova com a soleira numa parte sem a porta no desenho;
+  o `AvioesTest.aPortaDaCenaEADaFamilia` pega (a soleira na parte e o grupo da porta no lado dela).
 - **A escada embutida nunca liga, ou liga no ar:** a cena perdeu o `escadaEmbutida`, ou o pé passou do chão; o mesmo teste mede (a
   escada em metade das portas abertas, a ±3σ, e o plano com todas as conferências).
 - **"Gradle Test Executor ... OutOfMemoryError":** uma classe de teste nova segura o que leu (o mundo, as plantas, os desenhos) sem o
