@@ -73,6 +73,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os aviões dos aeroportos (M4A2e2): as seções, as peças soltas, os blocos miúdos e o chão queimado das cenas com fogo
 		Avioes.NoChunk avioes = Avioes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// os teco-tecos das pistas de terra perto das cidades sem aeroporto (M4A2g): somados aos dos aeroportos, o mesmo laço
+		avioes = NasPistasDeTerra.somar(avioes, rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()) {

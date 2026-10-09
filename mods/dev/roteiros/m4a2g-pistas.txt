@@ -1,0 +1,110 @@
+# M4A2g, as PISTAS DE TERRA perto das cidades sem aeroporto (proposta do agente, 09/10/2026; o pedido do dono de 08/10/2026: "Sim,
+# pistas de terra", com 1 a 3 teco-tecos e um hangarzinho): a pista de terra batida (as trilhas das rodas, os buracos, as dunas, o mato
+# morto), o acostamento, o pátio de terra, o hangarzinho (de pé, sem portão ou desabado), a biruta, os postes da cerca, os pneus da beira,
+# os tambores no estrado, a trilha de terra até a rodovia, e os teco-tecos e bimotores (amarrados no pátio, avariados, capotados pelo
+# vento, no hangarzinho, o acidente na pista; às vezes a pista vazia).
+# Mundo NOVO (teste_m4a2g): a pista e os aviões só nascem em chunk novo. A contagem vem antes das fotos (saida/m4a2g_contagem/
+# pistas_contagem.json: as cidades, as sorteadas, as que acharam lugar, os motivos, cada pista com o tamanho, o H, a trilha, os objetos e
+# os aviões; e o VÃO no mundo debaixo dos apoios dos aviões de rodas, nos chunks já carregados: a contagem de novo no fim). Cada "ir"
+# diz no chat a cidade, o tamanho e o H da pista e, no avião, a cena, a família, o grau, o jeito e a pintura (P1 a P12: a particular);
+# os índices são do mais perto ao mais longe (a até 4.000 blocos e, sem achar, a até 16.000).
+# ⚠ AS CÂMERAS QUE PODEM NÃO ACHAR NADA: o AVIAO 2 e 3 (uma pista em quatro fica vazia, e quase todas têm 1 ou 2), a BIRUTA 1 (às vezes
+# a biruta não coube) e a TRILHA 1 (a pista sem trilha, se as candidatas caíam num posto: raro). O "ir" que não acha diz "só há N" no chat
+# e a câmera fica onde estava (a foto repete a anterior); confira na contagem do começo quantas há.
+# O que olhar: a pista de terra lida como pista (o leito batido e as trilhas das rodas, de cima e da cabeceira), o chão sem degrau na
+# volta ao natural, nada flutuando nem dentro do chão (os aviões, a biruta, os tambores, os postes), o hangarzinho com a porta para a
+# pista, a trilha chegando na beira da rodovia sem cortar o talude, nenhum texto nem logotipo, nenhuma água.
+mundo teste_m4a2g 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+sincronizar 3000
+comando dd pista contar 8000 m4a2g_contagem
+sincronizar 30000
+# a pista inteira: de cima, de lado e da cabeceira (o eixo)
+comando dd pista ir pista 0 cima 0 220
+sincronizar 10000
+esperar 800
+foto m4a2g_pista_0_cima
+comando dd pista ir pista 0 lado 90 18
+sincronizar 6000
+esperar 500
+foto m4a2g_pista_0_lado
+comando dd pista ir pista 0 frente 250 10
+sincronizar 6000
+esperar 500
+foto m4a2g_pista_0_cabeceira
+comando dd pista ir pista 1 cima 0 220
+sincronizar 10000
+esperar 800
+foto m4a2g_pista_1_cima
+comando dd pista ir pista 1 diagonal 140 30
+sincronizar 6000
+esperar 500
+foto m4a2g_pista_1_diagonal
+comando dd pista ir pista 2 cima 0 220
+sincronizar 10000
+esperar 800
+foto m4a2g_pista_2_cima
+# o hangarzinho pela porta (de pé, sem portão ou desabado)
+comando dd pista ir hangar 0 frente 24 5
+sincronizar 6000
+esperar 500
+foto m4a2g_hangar_0_frente
+comando dd pista ir hangar 1 diagonal 28 9
+sincronizar 6000
+esperar 500
+foto m4a2g_hangar_1_diagonal
+# os aviões: de perto, pelo rumo de cada um
+comando dd pista ir aviao 0 diagonal 18 5
+sincronizar 6000
+esperar 500
+foto m4a2g_aviao_0_diagonal
+comando dd pista ir aviao 0 lado 14 3
+sincronizar 4000
+esperar 400
+foto m4a2g_aviao_0_lado
+comando dd pista ir aviao 1 diagonal 18 5
+sincronizar 6000
+esperar 500
+foto m4a2g_aviao_1_diagonal
+comando dd pista ir aviao 2 diagonal 18 5
+sincronizar 6000
+esperar 500
+foto m4a2g_aviao_2_diagonal
+comando dd pista ir aviao 3 cima 0 30
+sincronizar 6000
+esperar 500
+foto m4a2g_aviao_3_cima
+# a mobília: a biruta, os tambores no estrado
+comando dd pista ir biruta 0 lado 9 2
+sincronizar 6000
+esperar 400
+foto m4a2g_biruta_0
+comando dd pista ir biruta 1 lado 9 2
+sincronizar 6000
+esperar 400
+foto m4a2g_biruta_1
+comando dd pista ir tambores 0 diagonal 8 2
+sincronizar 6000
+esperar 400
+foto m4a2g_tambores_0
+# a trilha de terra: da rodovia para a porta do pátio (de trás da junção) e de cima
+comando dd pista ir trilha 0 tras 30 10
+sincronizar 6000
+esperar 500
+foto m4a2g_trilha_0
+comando dd pista ir trilha 0 cima 0 80
+sincronizar 6000
+esperar 500
+foto m4a2g_trilha_0_cima
+comando dd pista ir trilha 1 tras 30 10
+sincronizar 6000
+esperar 500
+foto m4a2g_trilha_1
+# a contagem de novo, com os chunks das fotos carregados (o vão no mundo debaixo dos apoios)
+comando dd pista contar 8000 m4a2g_contagem_fim
+sincronizar 30000

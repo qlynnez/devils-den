@@ -88,6 +88,8 @@ public final class Rodovias {
 	 * por eles.
 	 */
 	private final AeroportosDoMundo aeroportos;
+	/** As pistas de terra perto das cidades sem aeroporto (M4A2g): o sítio lê os povoados, a ferrovia, os aeroportos e o chão cru. */
+	private final PistasDoMundo pistas;
 	/** Os estilos dos prédios em (x, z): os do piso (o bioma), pela fonte de biomas. */
 	private final EstilosEm estilosEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
@@ -177,6 +179,8 @@ public final class Rodovias {
 		};
 		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, trilhos, this.perfilDoTrilho);
 		this.aeroportos = new AeroportosDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, estilosEm);
+		this.pistas = new PistasDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, this.aeroportos.aeroportos(),
+				t -> this.plantaDaRodovia(t).predios());
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -239,6 +243,11 @@ public final class Rodovias {
 	/** Os aeroportos deste mundo (M4A1d): o sítio, a planta e o acesso de cada um. */
 	public AeroportosDoMundo aeroportos() {
 		return this.aeroportos;
+	}
+
+	/** As pistas de terra deste mundo (M4A2g): o sítio e a planta de cada uma. */
+	public PistasDoMundo pistas() {
+		return this.pistas;
 	}
 
 	public Desgaste desgaste() {
@@ -597,6 +606,8 @@ public final class Rodovias {
 		// o terminal de carga e as estações (M4A1b)
 		perto.addAll(this.terminaisPerto(x0, z0, x1, z1, 40));
 		perto.addAll(this.estacoesPerto(x0, z0, x1, z1, 40));
+		// o hangarzinho das pistas de terra (M4A2g)
+		perto.addAll(this.pistas.perto(x0, z0, x1, z1, 40));
 		int folga = 34 + 40;
 		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {
 			for (int cz = Math.floorDiv(z0 - folga, Povoados.CELULA_RUINA); cz <= Math.floorDiv(z1 + folga, Povoados.CELULA_RUINA); cz++) {

@@ -459,6 +459,143 @@ coordenadas, sem sal), 1340 a 1347, e o sulco e a fuligem do acidente, R_SULCO e
 com o acidente: só o estado das luzes do caminho e a cerca do rombo (o AcidenteDoAeroportoTest compara com a mesma planta sem
 ele).
 
+## As pistas de terra (M4A2g, 09/10/2026: Pistas, PlantaDaPista, PistasDoMundo, ChaoDaPista)
+
+O pedido do dono, de 08/10/2026 (as perguntas do plano do M4A2; o texto fiel em [[../design/01-capitulo-1-ambientacao]], "Os ajustes
+vistos pelo dono, e o pedido do M4A2"): "Sim, pistas de terra": perto de algumas cidades sem aeroporto, com 1 a 3 teco-tecos e um
+hangarzinho, para o voo intermunicipal chegar a elas. Esta parte é a pista (o sítio, a planta e o chão, no mod Ruínas); os aviões são do
+mod Carros ([[13-os-avioes]], "As pistas de terra: os teco-tecos"). ⚑ Tudo é proposta do agente (o plano do M4A2, 5 e 8.3, a parte g);
+nada foi visto no jogo nesta parte.
+
+Numa pista de terra: a **pista** de terra batida (de 320 a 480 × 15, 17 ou 19), com as duas **trilhas das rodas** gastas, os
+**buracos**, as **dunas** de areia atravessando (mais no deserto) e o **mato** morto; a **faixa** aplainada em volta (o acostamento de 4
+de cada lado e a cabeceira de 8 em cada ponta, com o chão de antes); o **pátio** de terra de um lado (o da estrada), com o
+**hangarzinho** num canto do fundo (a chapa e o teto plano do hangar do aeroporto, a porta para a pista; desabado em 35%, sem o portão
+quando o desenho o deixa caído ou aberto) e os **tambores** de combustível (no estrado de tábua ou no chão); a **biruta**; os **postes**
+da cerca (só os postes, nos dois lados da faixa, menos na frente do pátio); os **pneus** marcando a beira da pista; e a **trilha** de
+terra do outro canto do fundo do pátio até a beira da rodovia mais perto.
+
+### Quem tem e onde (Pistas, o sítio: nível 1,5)
+| o quê | regra (proposta do agente) |
+|---|---|
+| quem tem | a vila em 16% (`CHANCE_NA_VILA`) e a metrópole sem aeroporto em 30% (sem o raio dele, ou com o raio e sem o sítio), pelo dado da ficha da cidade; como uns 35% das sorteadas não acham lugar, fica ~10% das cidades (o "Medido") |
+| as medidas | a pista de 320 a 480 (de 32 em 32; abaixo da regional, de 576 a 704), a meia largura 7, 8 ou 9; o pátio de 52 a 68 ao longo da pista × 30 a 38 de fundo; o lote do hangarzinho de 14 × 12 a 18 × 14 (por dentro, de 12 × 10 a 16 × 12: o teco-teco tem 11 m de envergadura) |
+| a busca | as folgas de 40, 80, 130, 190 e 260 além do raio (a preferida sorteada, depois as vizinhas), com mais 48 para caber o pátio do lado da cidade; os 16 rumos (a partir de um giro sorteado); os eixos apontando para a cidade, de lado para ela e nas duas diagonais (`EIXOS`, mais o desvio sorteado de até ±15°): as rodovias saem da cidade para fora, e a pista de lado as corta |
+| o pátio e a porta | do lado da rodovia mais perto da faixa (a até 260 + o fundo), no u mais perto dela; a porta da trilha no canto do fundo do lado da rodovia, o hangar no outro canto, a frente dele na direção cardeal mais perto da pista |
+| longe de | o vulcão 640 (o centro; e nada no proibido), as outras cidades raio + 100, a própria raio + 40, o Voronoi das cidades (cada canto 60 mais perto da própria), as rodovias da rede 64 (a mistura, o talude e o posto da beira), os trilhos 80 + a meia largura, as reservas da ferrovia 64, as ruínas raio + 40, os aeroportos 150 (o alcance) e o acesso deles 64 |
+| a trilha | a reta da porta até a beira da rodovia (a 4,5 do eixo, do lado da porta), na estação mais perto e nas vizinhas (±24, ±48, ±72): no máximo 260, sem passar no núcleo, a 30 dos trilhos e das reservas, a 16 das outras rodovias, fora das cidades (raio + 24), das ruínas (raio + 12), dos aeroportos (o alcance + 16) e do acesso deles (32), sem cruzar a rodovia da junção; o sítio guarda as que servem, na ordem |
+| o chão | o chão cru (o do gerador) na faixa a cada 32 ao longo do eixo, no meio e nas duas beiras, no pátio e no lote: H é a mediana, e o candidato só serve se a maior e a menor medida diferem até 14 (`DESNIVEL`); no máximo 60 candidatos medem o chão (cada medida custa ~2 ms no jogo), depois a cidade fica sem pista |
+
+O núcleo (a faixa, o pátio e o lote com 2 de margem) fica em H; o chão volta ao natural em 16 (`Pistas.MISTURA`, smoothstep). O sítio
+é guardado (LRU de 256, guardando o "sem lugar"; "get, calcular fora, putIfAbsent"); o `Pistas.motivos()` soma os motivos das recusas no
+jogo todo.
+
+### A planta (PlantaDaPista: nível 2)
+- **O leito** (`leito()`): a PISTA de terra batida; as RODA (as duas trilhas das rodas, de |v| 1,5 a 3,5, com falhas pelo ruído); o
+  ACOSTAMENTO (o chão de antes, só aplainado); o PATIO; o LOTE; a TRILHA (3 de largura, fora do núcleo). Os **buracos** (`buraco()`: ~1,5%
+  das colunas da pista e do pátio, em manchas; o topo em H − 1), as **dunas** (`duna()`, a conta da do aeroporto: por faixa de 48 ao
+  longo da pista, 45% no deserto e 12% fora dele; a cobertura em H e, no deserto, o monte em H + 1 onde é grossa) e o mato (só o mundo).
+- **O hangarzinho** (o HANGAR do aeroporto, num lote pequeno: o `PrediosDoAeroporto` faz o desenho, o Arquiteto o estrago, a Construcao
+  o põe pelo `Rodovias.plantasPerto`): o piso em H, o estado o da pista ± 0,3, a porta para a pista; desabado em 35% (a explosão no meio do
+  teto, de 0,45 a 0,7 do vão: o Arquiteto derruba o resto, a Construcao espalha o entulho).
+- **A mobília** (`objetos()`, cada uma só no núcleo, em H nas duas hipóteses de bioma, fora dos buracos, das dunas, do lote com 1 de
+  folga e de outro objeto): os tambores (o estrado de 2 ou 3 tábuas em 60%, com 1 a 3 em cima; de 2 a 6 no chão, alguns pneus), a biruta
+  (na beira da faixa do lado de fora, o poste de 4 ou 5, inteira 45%, rasgada 30%, sem o pano 15%, caída 10%: as peças e os estados da
+  biruta do aeroporto; a caída deita o que a planta decide, `deitar`), os pneus da beira da pista (a cada 40, 35% sumidos) e os postes da
+  cerca (a cada 5 nas duas beiras da faixa, menos na frente do pátio: 30% sumidos, 15% o toco com as lascas, o resto de 1 ou 2 blocos).
+- **A trilha** (`trilha()`): a primeira das candidatas do sítio que fica a 3 (mais a meia largura) de todo lote a evitar: os postos das
+  rodovias perto dela (a planta da rodovia: o `PistasDoMundo` os lê e passa). Sem nenhuma, a pista fica sem trilha.
+- **Os lugares de avião** (`lugaresDeAviao()`, os mesmos `Lugar` e `Onde` do aeroporto): o HANGAR (o meio do lote, o nariz para a porta),
+  de 2 a 3 do pátio (Onde.AVIACAO_GERAL, na fileira da frente, a cada 16, com as 5 × 5 colunas do meio firmes e livres; o nariz para a
+  pista em 65%, ao longo dela no resto, girado até ±20°) e um na PISTA (até 1/3 do comprimento do meio, o nariz ao longo dela).
+- **O chão dos aviões** (`chaoDoAviao()`, `firme()`, `cobertaPelaDuna()`): {o topo mais baixo, o mais alto} de cada coluna do núcleo nas
+  duas hipóteses de bioma (o buraco H − 1 se a duna não o cobre, o monte H + 1 só no deserto; no lote, H); null fora do núcleo (a
+  mistura e a trilha a conta não sabe). O `topo()` é a mesma conta que o ChaoDaPista escreve.
+
+### No chunk (ChaoDaPista: um passo do Estrada.place)
+Logo depois da rotatória e antes das ruas (a trilha termina na beira da rodovia, e a Estrada faz o talude por cima dela), só nas colunas
+do chunk: o chão real (`Estrada.chao`), o aterro do bioma até o alvo ou o corte com o "derrubar" das árvores, e o topo: no núcleo, o leito
+(a pista e o pátio com o chão do acostamento do bioma: a terra grossa, a lama seca, o cascalho, a areia; manchas do aterro do bioma; as
+trilhas das rodas de terra, terra grossa ou cascalho; o buraco, a duna e o monte; o arbusto morto onde o bloco de baixo o segura: 1,5% da
+pista, 3% do pátio, 6% do acostamento), na mistura o bloco que já era o do chão, na trilha a terra gasta das rodas. Depois, a mobília
+(cada peça só em chão firme e no lugar livre; a biruta pelas peças, PlantaDoAeroporto.pecas, e a manga em cima do cano inteiro). Nada
+de água, nenhuma letra.
+
+### A ordem de leitura
+| nível | quem | lê | quem lê |
+|---|---|---|---|
+| 1,5 | `Pistas.sitio` | os povoados (as cidades, as rodovias da rede, as ruínas, o proibido), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (o alcance e o acesso), o chão cru | a planta da pista; as quedas do M4A2f, se quiserem fugir das pistas |
+| 2 | `PlantaDaPista` | o sítio e os lotes a evitar (os postos: a planta da rodovia, que nunca lê as pistas) | o ChaoDaPista, a Construcao (`Rodovias.plantasPerto`), o mod Carros |
+| 3 | `NasPistasDeTerra` (mod Carros) | a planta da pista e o Volume do hangarzinho | o Estacionar |
+
+O aeroporto nunca lê as pistas (a pista lê o sítio dele). As quedas do M4A2f (`QuedasDoMundo`, em paralelo) não leem as pistas nesta
+rodada: a queda perto de uma vila pode cair numa pista; a integração decide se a queda lê o `Pistas.sitio` (nível 1,5) para fugir dela.
+
+### Os sorteios
+A semente da cidade com o sal próprio (`Pistas.SAL_PISTA`, nunca a semente crua), nos canais **1400 a 1420** (a faixa das pistas vai até
+1449; a tabela `Pistas.CANAIS`): o sítio (1400 a 1407: se tem, o comprimento, a largura, a folga, o giro, o desvio do eixo, o pátio e o
+hangar), a planta (1408 a 1414: o estado, a biruta, os tambores, a cerca, os pneus, os lugares e as dunas) e os ruídos de coluna (1415 a
+1420, o sal 0: o leito, as rodas, os buracos, a duna, o monte e o mato). O `PistasTest.osCanaisNaoSeRepetem` confere a faixa e que nenhum
+canal é do aeroporto nem da ferrovia.
+
+### As fotos e a contagem
+`/dd pista ir CENA INDICE VISTA DIST ALT` (CENA: pista, hangar, aviao, biruta, tambores, trilha) e `/dd pista contar RAIO NOME`
+(`IrNaPista`, do devilsden_dev: saida/NOME/pistas_contagem.json, com as cidades, as sorteadas, as que acharam lugar, os motivos, cada
+pista e os aviões, e o vão no mundo debaixo dos apoios nos chunks carregados). O roteiro proposto: `mods/dev/roteiros/m4a2g-pistas.txt`
+(num mundo NOVO, teste_m4a2g).
+
+### Medido (na conta, 09/10/2026: o PistasTest e o PlantaDaPistaTest; o chão cru é o RelevoDeMentira, calibrado pelo jogo)
+| o quê | medida |
+|---|---|
+| quem tem (6 mundos de 98 × 98 km, só a chance) | 1.328 de 8.652 vilas (15,3%; a chance 16%), 194 de 587 metrópoles sem o raio do aeroporto (33,0%; 30%); 152 metrópoles com o raio ficam de fora |
+| o sítio (os mundos 11 e 22, com a ferrovia e os aeroportos) | 331 de 513 cidades sorteadas e elegíveis acharam lugar (65%: 292 vilas e 39 metrópoles), ~10,7% das cidades dos dois mundos (159 e 172 pistas; de 3 a 5 s por mundo, todos os sítios); 12 metrópoles com aeroporto sorteadas ficam de fora |
+| por que os candidatos foram recusados | a maioria sem rodovia ao alcance da trilha (~42%) ou perto de uma rodovia (~32%); o chão (~14%), o Voronoi (~5%), o vulcão (~3%), a ruína (~1,5%); a trilha, o trilho, o povoado e o aeroporto, quase nada; 83 buscas pararam nos 60 candidatos que mediram o chão |
+| as folgas e os comprimentos | 40: 61, 80: 76, 130: 68, 190: 54, 260: 72; 320: 67, 352: 65, 384: 57, 416: 56, 448: 46, 480: 40 |
+| o custo | as medidas do chão cru por pista p50 56, p90 190, a maior 582 (~0,1, 0,4 e 1,2 s no jogo, uma vez por pista); os candidatos recusados antes p50 16, p90 131; a primeira trilha p10 75, p50 127, p90 211 blocos |
+| as folgas, de verdade | as 331 pistas, pelas colunas do núcleo (a cada 2 e a borda inteira) contra os pontos das rodovias, dos trilhos, das reservas, das cidades, das ruínas, dos vulcões e dos aeroportos, e as trilhas ponto a ponto: nenhuma violada |
+| o chão | nas medidas da busca, a maior diferença 14; no núcleo inteiro (a cada 4), o chão cru a 2,4 de H em média, p90 5, o maior 13 (o corte ou o aterro); na mistura, o maior degrau além do do chão natural, 2 |
+| a planta (as 159 do mundo 11, de 3,7 a 6,7 s com os sítios) | 56 hangarzinhos desabados (35%); a mobília: 149 birutas (73 inteiras, 49 rasgadas, 12 sem o pano, 15 caídas, 42 colunas deitadas), 15.162 postes, 2.063 pneus, 647 tambores, 250 tábuas de estrado; os lugares: 159 de hangar, 298 do pátio, 159 na pista |
+| o chão dos aviões | 1.936.936 colunas de núcleo: 1,5% com buraco, a duna cobre 5,4% no deserto e 1,4% fora dele, as trilhas das rodas 11,4% |
+| a trilha | um "posto" de 12 × 12 no meio da primeira trilha, nas 156 pistas com mais de uma: a planta escolhe outra (a segunda em 55), sempre longe dele |
+| a ordem | as 159 pistas do mundo 11 iguais numa instância nova, com as cidades pedidas noutra ordem; a mesma planta pedida de novo, igual |
+
+Os testes falham de verdade (cada um tem a prova no código): a pista empurrada 150 para o centro da cidade dela (as folgas), H 20 acima
+das medidas (o chão), o lado do pátio trocado (a assinatura da ordem), a chance 5 pontos acima (quem tem), o hangar de frente para o outro
+lado (a porta), um pneu em cima de um poste e outro fora do núcleo (a mobília), o lugar do pátio no meio do lote (os lugares), o chão sem a
+mistura (o degrau), o firme que diz sim em toda parte (o chão dos aviões) e a primeira trilha passando no posto (a trilha).
+
+### O que o dono decide
+- **Quantas** (a chance da vila, 16%, e da metrópole sem aeroporto, 30%: ~10% das cidades, ~160 pistas por mundo de 98 × 98 km, contra
+  ~28 aeroportos) e **o tamanho** (de 320 a 480 de comprimento; o roteiro do agente sugeria 400 a 700: ficou abaixo da pista regional, para
+  caber no chão plano perto das cidades); o chão plano o bastante (até 14 de diferença nas medidas).
+- O **leito** de cada bioma (a terra grossa com as trilhas de terra, a lama seca, o cascalho, a areia com as trilhas de cascalho), os
+  **postes da cerca** (só os postes; o alambrado não, porque a pista corre em qualquer eixo e o alambrado só liga em X e Z) e os
+  **pneus** como o marco da beira: a foto decide.
+
+### Onde quebra, e como se percebe
+- **Uma pista em cima de uma rodovia, de um trilho ou dentro de uma cidade:** uma folga deixou de ser conferida no `Pistas` (o
+  `motivo`); o `PistasTest.asFolgasNuncaSaoVioladas` pega pelas colunas (não pela conta do código).
+- **A trilha cortando um posto, ou chegando no meio da rodovia:** os lotes a evitar não chegaram na planta (o `PistasDoMundo`), ou a
+  junção deixou de ficar na beira (a 4,5 do eixo); o `PlantaDaPistaTest.aTrilhaFogeDosLotesAEvitar` e o `PistasTest` pegam.
+- **Um degrau na beira da pista, ou o chão diferente de um chunk para o outro:** o `alvo` deixou de ser só da conta (a mistura); o
+  `oChaoVoltaAoNaturalSemDegrau` pega o degrau.
+- **Um tambor ou um poste flutuando, num buraco ou debaixo da areia:** a mobília deixou de passar pelo `livre` da planta; o
+  `aMobiliaFicaNoChaoFirmeELivre` pega.
+- **O avião dentro do chão ou no ar na pista:** o `ChaoDaPista` passou a escrever outro topo que o `PlantaDaPista.topo` (o buraco, a duna,
+  o monte); mudou um, mude o outro (o mesmo cuidado do aeroporto).
+- **A busca lenta (muitas medidas do chão):** o chão do bioma ficou mais acidentado, ou o `DESNIVEL` ficou menor; o "custo" do `PistasTest`
+  mostra as medidas por pista, e o `/dd pista contar`, o custo do chão antes e depois.
+
+### O que conferir antes de mexer
+- **As constantes** do topo do `Pistas` (quem tem, as medidas, as folgas, a trilha, o chão) e da `PlantaDaPista` (o desabado, os buracos,
+  as dunas, a mobília, os lugares): proposta do agente. O `ALCANCE` do `Pistas` (1.700) cobre o raio, a folga, a faixa, o pátio, a mistura
+  e a trilha; mudou uma medida, refaça a conta do comentário dele.
+- **Um canal novo:** dentro de 1400 a 1449, na tabela `Pistas.CANAIS`.
+- **A ordem de leitura:** o sítio lê só o nível 0, o 1 e os sítios dos aeroportos; a planta só o sítio e os postos. O aeroporto, a
+  ferrovia e as cidades nunca leem as pistas.
+- **O leito e o chão dos aviões andam juntos:** o `topo()` da planta e o `ChaoDaPista` (o buraco no ar, a cobertura da duna, o monte só no
+  deserto).
+
 ## Medido
 
 ### Na conta (AeroportosTest, 07/10/2026: os mundos do FerroviasTest, com os vulcões e a malha ferroviária)
