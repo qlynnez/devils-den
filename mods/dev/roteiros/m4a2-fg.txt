@@ -9,10 +9,12 @@
 # "chao_no_mundo" das quedas, o esperado 0; o vão no mundo debaixo dos apoios dos aviões das pistas).
 # ⚠ AS CÂMERAS QUE PODEM NÃO ACHAR NADA perto do começo (a conta não sabe o mundo de verdade antes de rodar; o "ir" que não acha diz
 # "só há N" no chat e a câmera fica onde estava, e a foto repete a anterior; confira nas contagens do começo quantas há):
-# - a QUEDA (a H1: ~15% dos aeroportos, uns 12 a até 32.000 blocos: perto de 2 esperadas) e a CAUDA_DE_PE (a mais rara: ~11% das
-#   quedas, e nunca dos pequenos; menos de 1 esperada a até 32.000 blocos); a BARRIGA e o CRAVADO, às vezes;
-# - o CAPOTADO das pistas (o D2 do pátio, ~1 avião em 10) e o NARIZ_NO_CHAO (~1 em 8), a até 16.000 blocos; a pista VAZIA (1 em 4) e o
-#   AMARRADO (o D0 do pátio, ~1 em 3) quase sempre acham; a BIRUTA só em ~70% das pistas.
+# - a QUEDA (a H1: 11,9 a 15% dos aeroportos; uns 7 aeroportos a até 32.000 blocos, pela densidade medida no QuedasDoMundoTest, 67 em
+#   3 x 9.664 km², 1 a cada ~433 km²: perto de 1 esperada, e nenhuma em 1 de cada 3 a 2 de cada 5 mundos) e a CAUDA_DE_PE (a mais rara:
+#   ~11% das quedas, e nunca dos pequenos; menos de 1 esperada a até 32.000 blocos); a BARRIGA e o CRAVADO, às vezes;
+# - o CAPOTADO das pistas (~1 avião em 10: 8 de 79 no NasPistasDeTerraTest, com o sal novo 0xCA77_0022) e o NARIZ_NO_CHAO (~1 em 16:
+#   5 de 79, a mesma medida), a até 16.000 blocos; a pista VAZIA (1 em 4) e o AMARRADO (o D0 do pátio, ~1 em 3) quase sempre acham; a
+#   BIRUTA só em ~70% das pistas.
 # O que olhar: nas quedas, o campo de destroços inteiro de cima (o sulco no começo, as seções e as peças espalhadas, os montes de areia na
 # beira das meio cobertas), a barriga (o partido no fim do sulco), o nariz cravado no buraco, a cauda de pé, o chão queimado; nenhuma
 # pista de terra, rodovia ou trilha perto; nas pistas, a pista de terra de cima e de lado (o leito, as trilhas das rodas, a volta ao
