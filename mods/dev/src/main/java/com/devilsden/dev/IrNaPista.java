@@ -231,9 +231,12 @@ final class IrNaPista {
 		Map<String, Integer> porFamilia = new TreeMap<>();
 		Map<String, Integer> recusas = new TreeMap<>();
 		Map<String, Integer> objetos = new TreeMap<>();
+		Map<String, Integer> pistasCom = new TreeMap<>();
+		Map<String, Integer> ondeOsTambores = new TreeMap<>();
 		List<Double> vaos = new ArrayList<>();
 		int desabados = 0;
 		int semTrilha = 0;
+		int doOutroLado = 0;
 		double ms = 0;
 		for (PlantaDaPista p : pistas(rodovias, centro.getX(), centro.getZ(), raio)) {
 			Pistas.Sitio s = p.sitio();
@@ -249,16 +252,22 @@ final class IrNaPista {
 			m.put("medidas_do_chao", s.medidas());
 			m.put("estado", Math.round(p.estado() * 100) / 100.0);
 			m.put("hangar_desabado", p.desabado());
+			m.put("hangar_do_outro_lado", s.hangarDoOutroLado());
 			double[] t = p.trilha();
 			m.put("trilha", t == null ? "nenhuma" : Math.round(Math.hypot(t[2] - t[0], t[3] - t[1])));
 			desabados += p.desabado() ? 1 : 0;
 			semTrilha += t == null ? 1 : 0;
+			doOutroLado += s.hangarDoOutroLado() ? 1 : 0;
 			Map<String, Integer> deste = new TreeMap<>();
 			for (PlantaDaPista.Objeto o : p.objetos()) {
 				deste.merge(o.coisa().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
 				objetos.merge(o.coisa().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
 			}
+			deste.keySet().forEach(k -> pistasCom.merge(k, 1, Integer::sum));
 			m.put("objetos", deste);
+			String tambores = p.tambores() == null ? "nenhum" : p.tambores().name().toLowerCase(Locale.ROOT);
+			m.put("tambores", tambores);
+			ondeOsTambores.merge(tambores, 1, Integer::sum);
 			List<Map<String, Object>> avioes = new ArrayList<>();
 			for (Avioes.Aviao a : plano.avioes()) {
 				porCena.merge(a.cena().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
@@ -302,7 +311,10 @@ final class IrNaPista {
 		json.put("pistas", lista.size());
 		json.put("hangares_desabados", desabados);
 		json.put("sem_trilha", semTrilha);
+		json.put("hangares_do_outro_lado", doOutroLado);
 		json.put("objetos", objetos);
+		json.put("pistas_com", pistasCom);
+		json.put("onde_os_tambores", ondeOsTambores);
 		json.put("avioes_por_cena", porCena);
 		json.put("avioes_por_grau", porGrau);
 		json.put("avioes_por_jeito", porJeito);

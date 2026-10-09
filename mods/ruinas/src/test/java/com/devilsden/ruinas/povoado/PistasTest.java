@@ -185,8 +185,9 @@ class PistasTest {
 	/**
 	 * As FOLGAS de um sítio, medidas pelas colunas do núcleo (a cada 2 blocos e a borda inteira) contra os pontos de verdade: as rodovias,
 	 * os trilhos e as reservas, as cidades (a própria a raio + 40, as outras a raio + 100), as ruínas, os vulcões (o centro e o proibido)
-	 * e os aeroportos (o alcance e o acesso); o lote do hangar no núcleo e fora da faixa. E as trilhas: no máximo 220, longe dos trilhos (30
-	 * + meia), das outras rodovias (16), fora das cidades (raio + 24), sem cruzar a rodovia da junção, a ponta a 4,5 do eixo dela.
+	 * e os aeroportos (o alcance e o acesso); o lote do hangar no núcleo e fora da faixa. E as trilhas: no máximo 260 (Pistas.TRILHA_MAXIMA),
+	 * longe dos trilhos (30 + meia), das outras rodovias (16), fora das cidades (raio + 24), sem cruzar a rodovia da junção, a ponta a 4,5 do
+	 * eixo dela.
 	 */
 	static List<String> folgas(Mundo w, Sitio s) {
 		List<String> p = new ArrayList<>();
@@ -368,23 +369,34 @@ class PistasTest {
 		double dz = s.cidade().z() - s.cz();
 		double d = Math.hypot(dx, dz);
 		Sitio torto = Pistas.montar(s.cidade(), s.cx() + dx / d * 150, s.cz() + dz / d * 150, s.angulo(), s.lado(), s.comprimento(), s.meia(), s.uPatio(),
-				s.larguraDoPatio(), s.fundoDoPatio(), new int[] {14, 12}, s.ladoDoHangar(), s.trilhas(), s.altura(), s.folga(), 0, 0, s.semente());
+				s.larguraDoPatio(), s.fundoDoPatio(), new int[] {14, 12}, s.ladoDoHangar(), s.arranjo(), s.trilhas(), s.altura(), s.folga(), 0, 0,
+				s.semente());
 		assertFalse(folgas(w, torto).isEmpty(), "a prova: a pista dentro da folga da cidade passaria");
 	}
 
 	// =============================================================================================== o chão
+	/**
+	 * O CHÃO de um sítio nas medidas da busca: a maior e a menor medida diferem até o DESNIVEL, e H fica entre elas. Devolve os problemas;
+	 * 'maior' recebe a maior diferença.
+	 */
+	static List<String> chaoNasMedidas(Sitio s, int[] maior) {
+		List<String> p = new ArrayList<>();
+		int[] faixa = medidas(s);
+		maior[0] = Math.max(maior[0], faixa[1] - faixa[0]);
+		if (faixa[1] - faixa[0] > Pistas.DESNIVEL || s.altura() < faixa[0] || s.altura() > faixa[1]) {
+			p.add(s + ": as medidas de " + faixa[0] + " a " + faixa[1] + " (H " + s.altura() + ")");
+		}
+		return p;
+	}
+
 	@Test
 	void oChaoEPlanoNasMedidasEPerto() {
 		List<Integer> desvios = new ArrayList<>();
 		List<String> p = new ArrayList<>();
-		int maiorNasMedidas = 0;
+		int[] maiorNasMedidas = {0};
 		for (Mundo w : MUNDOS) {
 			for (Sitio s : w.sitios()) {
-				int[] faixa = medidas(s);
-				maiorNasMedidas = Math.max(maiorNasMedidas, faixa[1] - faixa[0]);
-				if (faixa[1] - faixa[0] > Pistas.DESNIVEL || s.altura() < faixa[0] || s.altura() > faixa[1]) {
-					p.add(s + ": as medidas de " + faixa[0] + " a " + faixa[1] + " (H " + s.altura() + ")");
-				}
+				p.addAll(chaoNasMedidas(s, maiorNasMedidas));
 				int[] c = s.caixa();
 				for (int x = c[0]; x <= c[2]; x += 4) {
 					for (int z = c[1]; z <= c[3]; z += 4) {
@@ -398,13 +410,15 @@ class PistasTest {
 		Collections.sort(desvios);
 		double media = desvios.stream().mapToInt(Integer::intValue).average().orElse(0);
 		System.out.printf(Locale.ROOT, "[medida] o chão: nas medidas da busca, a maior diferença %d (o DESNIVEL %d); no núcleo inteiro (a cada 4), o chão cru"
-				+ " a |%.1f| de H em média, p90 %d, o maior %d (o corte ou o aterro)%n", maiorNasMedidas, Pistas.DESNIVEL, media,
+				+ " a |%.1f| de H em média, p90 %d, o maior %d (o corte ou o aterro)%n", maiorNasMedidas[0], Pistas.DESNIVEL, media,
 				desvios.get(desvios.size() * 9 / 10), desvios.get(desvios.size() - 1));
 		assertTrue(p.isEmpty(), p.size() + " problemas; os primeiros: " + p.subList(0, Math.min(10, p.size())));
-		// a prova: H 20 acima reprova
+		// a prova: a mesma conferência, no mesmo sítio montado com H 20 acima, reprova
 		Sitio s = MUNDOS.get(0).sitios().get(0);
-		int[] faixa = medidas(s);
-		assertTrue(s.altura() + 20 > faixa[1]);
+		Sitio alto = Pistas.montar(s.cidade(), s.cx(), s.cz(), s.angulo(), s.lado(), s.comprimento(), s.meia(), s.uPatio(), s.larguraDoPatio(),
+				s.fundoDoPatio(), new int[] {14, 12}, s.ladoDoHangar(), s.arranjo(), s.trilhas(), s.altura() + 20, s.folga(), s.recusados(), s.medidas(),
+				s.semente());
+		assertFalse(chaoNasMedidas(alto, new int[1]).isEmpty(), "a prova do chão: H 20 acima das medidas passaria");
 	}
 
 	/** {a menor, a maior} das medidas do chão cru nos mesmos pontos da busca (a faixa a cada GRADE_DO_CHAO, o pátio, o lote). */
@@ -456,7 +470,8 @@ class PistasTest {
 		// a prova: a assinatura vê o lado do pátio trocado
 		Sitio s = w.sitios().get(0);
 		Sitio trocado = Pistas.montar(s.cidade(), s.cx(), s.cz(), s.angulo(), -s.lado(), s.comprimento(), s.meia(), s.uPatio(), s.larguraDoPatio(),
-				s.fundoDoPatio(), new int[] {14, 12}, s.ladoDoHangar(), s.trilhas(), s.altura(), s.folga(), s.recusados(), s.medidas(), s.semente());
+				s.fundoDoPatio(), new int[] {14, 12}, s.ladoDoHangar(), s.arranjo(), s.trilhas(), s.altura(), s.folga(), s.recusados(), s.medidas(),
+				s.semente());
 		assertFalse(trocado.assinatura().equals(s.assinatura()));
 	}
 
@@ -475,7 +490,7 @@ class PistasTest {
 		for (long[] p : Ferrovias.CANAIS) {
 			assertFalse(canais.contains(p[1]), "canal da ferrovia nas pistas: " + p[1]);
 		}
-		assertEquals(21, Pistas.CANAIS.length);
+		assertEquals(23, Pistas.CANAIS.length);
 		assertTrue(Pistas.SAL_PISTA != Aeroportos.SAL_AEROPORTO);
 	}
 }

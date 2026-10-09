@@ -27,14 +27,19 @@ import com.devilsden.ruinas.povoado.Roteador;
  *   de terra até a rodovia; o estrago: os BURACOS da pista e do pátio, as DUNAS de areia atravessando a faixa (mais no deserto, com o
  *   monte onde é grossa) e o mato morto (o mundo põe, onde o bloco aguenta);
  * - o HANGARZINHO (o HANGAR de sempre, PrediosDoAeroporto, num lote pequeno: a chapa, o teto plano, o portão de aço fechado, entreaberto
- *   ou caído), a frente para a pista; DESABADO em CHANCE_DESABADO (a explosão no meio do teto, como o hangar grande do aeroporto);
- * - a MOBÍLIA: a BIRUTA (o poste e a manga, com as peças da biruta do aeroporto: inteira, rasgada, sem o pano ou caída), os POSTES da
- *   cerca (só os postes, nos dois lados da faixa, menos na frente do pátio: sumidos, tocos, de 1 ou 2 blocos), os PNEUS da beira da pista
- *   (o marco da borda, alguns sumidos) e os TAMBORES de combustível (no estrado de tábua ou no chão);
+ *   ou caído; o lote onde o arranjo do sítio diz: num canto do pátio ou do outro lado da pista), a frente para a pista; DESABADO em
+ *   CHANCE_DESABADO (a explosão no meio do teto, como o hangar grande do aeroporto);
+ * - a MOBÍLIA, cada peça uma CHANCE POR PISTA e o lugar sorteado ("nada com cara de padrão": nenhuma em todas, nenhuma sempre no mesmo
+ *   lugar; docs/aprendizados/o-detalhe-de-todos-vira-padrao.md): a BIRUTA (o poste e a manga, com as peças da biruta do aeroporto:
+ *   inteira, rasgada, sem o pano ou caída; em qualquer beira da faixa, em qualquer ponto ao longo dela), os POSTES da cerca (só os postes:
+ *   dos dois lados da faixa ou de um, num trecho sorteado, menos na frente do pátio; sumidos, tocos, de 1 ou 2 blocos), os PNEUS da beira
+ *   da pista (o marco da borda, de um lado ou dos dois, o espaço sorteado, alguns sumidos) e os TAMBORES de combustível (no estrado de
+ *   tábua ou no chão; ao lado do hangar, perto da porta da trilha, no meio do fundo do pátio ou na beira da faixa);
  * - a TRILHA de terra: a primeira das candidatas do sítio que não passa num lote a evitar (os postos da rodovia: a planta da rodovia, lida
  *   por quem pede esta);
  * - os LUGARES DE AVIÃO (os mesmos Lugar e Onde do aeroporto: o mod Carros põe os aviões): o hangar (o nariz para o portão), os do pátio
- *   (Onde.AVIACAO_GERAL: o teco-teco amarrado na frente, o nariz para a pista ou ao longo dela) e um na pista (Onde.PISTA);
+ *   (Onde.AVIACAO_GERAL: o teco-teco amarrado num ponto sorteado do pátio, longe do hangar e dos outros, o nariz para a pista ou ao longo
+ *   dela) e um na pista (Onde.PISTA);
  * - o CHÃO DOS AVIÕES (chaoDoAviao, firme, cobertaPelaDuna): o topo de cada coluna do núcleo nas duas hipóteses de bioma (a planta não
  *   sabe o bioma: o monte da duna só no deserto), a mesma conta que o ChaoDaPista escreve.
  *
@@ -75,21 +80,48 @@ public final class PlantaDaPista implements Planta {
 	static final int FAIXA_DA_DUNA = 48;
 	static final double CHANCE_DUNA_NO_DESERTO = 0.45;
 	static final double CHANCE_DUNA = 0.12;
-	/** A biruta: a altura do poste (4 ou 5) e os estados acumulados (inteira 45%, rasgada 30%, sem o pano 15%, caída 10%: o aeroporto). */
+	/**
+	 * O QUE CADA PISTA TEM (a chance por pista: "nada com cara de padrão", 09/10/2026). O hangarzinho fica em todas (o pedido do dono: "um
+	 * hangarzinho"), no lugar que o arranjo do sítio sorteou.
+	 */
+	static final double CHANCE_BIRUTA = 0.7;
+	static final double CHANCE_TAMBORES = 0.6;
+	static final double CHANCE_CERCA = 0.5;
+	static final double CHANCE_PNEUS = 0.4;
+	/** A biruta: a até BIRUTA_DAS_PONTAS das pontas da pista; a altura do poste (4 ou 5) e os estados acumulados (o aeroporto). */
+	static final double BIRUTA_DAS_PONTAS = 8;
 	static final double[] ESTADOS_DA_BIRUTA = {0.45, 0.75, 0.9};
-	/** Os postes da cerca: a cada ESPACO_DA_CERCA ao longo da faixa; sumido, toco, ou de 2 blocos (o resto, de 1). */
+	/**
+	 * Os postes da cerca: dos dois lados em CERCA_DOS_DOIS_LADOS (o resto, de um), cada lado num trecho de TRECHO_DA_CERCA (a fração do
+	 * comprimento da faixa) num começo sorteado; a cada ESPACO_DA_CERCA; sumido, toco, ou de 2 blocos (o resto, de 1).
+	 */
+	static final double CERCA_DOS_DOIS_LADOS = 0.5;
+	static final double[] TRECHO_DA_CERCA = {0.35, 1};
 	static final int ESPACO_DA_CERCA = 5;
 	static final double POSTE_SUMIDO = 0.3;
 	static final double POSTE_TOCO = 0.15;
 	static final double POSTE_ALTO = 0.3;
-	/** Os pneus da beira da pista: a cada ESPACO_DOS_PNEUS, alguns sumidos. */
-	static final int ESPACO_DOS_PNEUS = 40;
+	/** Os pneus da beira da pista: dos dois lados em PNEUS_DOS_DOIS_LADOS (o resto, de um), a cada ESPACOS_DOS_PNEUS (sorteado), uns sumidos. */
+	static final double PNEUS_DOS_DOIS_LADOS = 0.6;
+	static final int[] ESPACOS_DOS_PNEUS = {30, 50};
 	static final double PNEU_SUMIDO = 0.35;
-	/** Os tambores: o estrado de tábua (de 2 ou 3) em CHANCE_ESTRADO, com 1 a 3 em cima; de 2 a 6 no chão em volta. */
+	/**
+	 * Os tambores: o estrado de tábua (de 2 ou 3, ao longo da pista ou de través) em CHANCE_ESTRADO, com 1 a 3 em cima; de 2 a 6 no chão
+	 * em volta (de 1,5 a 4,5 do estrado); nunca na pista. O lugar (Tambores), um dos quatro por igual.
+	 */
 	static final double CHANCE_ESTRADO = 0.6;
-	/** Os lugares do pátio: de 2 a 3 na fileira da frente, a cada ESPACO_DO_LUGAR, o meio a FRENTE_DO_LUGAR da faixa. */
+	/** Onde ficam os tambores: ao lado do hangar, perto da porta da trilha, no meio do fundo do pátio ou na beira da faixa. */
+	public enum Tambores { HANGAR, PORTA, FUNDO, BEIRA }
+	/**
+	 * Os lugares do pátio: de 2 a 3, cada um no primeiro de TENTATIVAS_DO_LUGAR pontos sorteados do pátio (o meio a FRENTE_DO_LUGAR da
+	 * faixa e a BEIRA_DO_LUGAR das outras beiras) com as 5 × 5 colunas do meio firmes e livres, a LONGE_DO_HANGAR do lote e a
+	 * ESPACO_DO_LUGAR dos outros lugares.
+	 */
+	static final int TENTATIVAS_DO_LUGAR = 16;
 	static final int ESPACO_DO_LUGAR = 16;
 	static final double FRENTE_DO_LUGAR = 9;
+	static final double BEIRA_DO_LUGAR = 9;
+	static final double LONGE_DO_HANGAR = 8;
 	/** O nariz do avião do pátio ao longo da pista nesta fração (o resto, para a pista), girado até ± GIRO_DO_LUGAR graus. */
 	static final double AO_LONGO = 0.35;
 	static final double GIRO_DO_LUGAR = 20;
@@ -112,6 +144,8 @@ public final class PlantaDaPista implements Planta {
 	private final List<Objeto> objetos = new ArrayList<>();
 	private final List<Lugar> lugares = new ArrayList<>();
 	private final Set<Long> colunasDeObjeto = new HashSet<>();
+	/** Onde o sorteio pôs os tambores (null: a pista sem eles). */
+	private Tambores tambores;
 	/** As trilhas candidatas que caíram num lote a evitar (o posto): a contagem. */
 	int trilhasNoLote;
 
@@ -215,6 +249,11 @@ public final class PlantaDaPista implements Planta {
 
 	public List<Objeto> objetos() {
 		return Collections.unmodifiableList(this.objetos);
+	}
+
+	/** Onde o sorteio pôs os tambores (o /dd pista contar), ou null (a pista sem eles). */
+	public Tambores tambores() {
+		return this.tambores;
 	}
 
 	/** Os lugares de avião (o mod Carros só lê a lista): o hangar, os do pátio e o da pista. */
@@ -449,83 +488,166 @@ public final class PlantaDaPista implements Planta {
 	}
 
 	/**
-	 * A MOBÍLIA, na ordem: os tambores (o canto do fundo do pátio, entre o hangar e a porta), a biruta (na beira da faixa do lado de fora,
-	 * a manga numa coluna livre), os pneus da beira da pista e os postes da cerca (nas duas beiras da faixa, menos na frente do pátio).
-	 * Cada sorteio sai antes de conferir o lugar (a sequência não muda com o que não cabe).
+	 * A MOBÍLIA, na ordem (quem vem antes fica com a coluna): os tambores, a biruta, os pneus da beira da pista e os postes da cerca. Cada
+	 * peça é uma CHANCE POR PISTA (CHANCE_TAMBORES, CHANCE_BIRUTA, CHANCE_PNEUS, CHANCE_CERCA) com o lugar sorteado ("nada com cara de
+	 * padrão": nenhuma em todas, e nenhuma sempre no mesmo lugar em relação à pista e ao pátio). Os sorteios saem do dado indexado (a
+	 * sequência não muda com o que não cabe).
 	 */
 	private void mobilia() {
 		Sitio s = this.sitio;
 		double[] p = s.patio();
-		int lh = s.ladoDoHangar();
-		// os tambores: o estrado de tábua (de 2 ou 3, ao longo da pista) com 1 a 3 em cima, e de 2 a 6 no chão em volta
-		boolean estrado = this.dado(0, Pistas.C_TAMBORES) < CHANCE_ESTRADO;
-		int tabuas = 2 + (int) (this.dado(1, Pistas.C_TAMBORES) * 2);
-		int emCima = 1 + (int) (this.dado(2, Pistas.C_TAMBORES) * 3);
-		int noChao = 2 + (int) (this.dado(3, Pistas.C_TAMBORES) * 5);
-		double ut = s.uPatio() - lh * 2;
-		double vt = p[3] - 4;
-		int postos = 0;
-		if (estrado) {
-			for (int i = 0; i < tabuas; i++) {
-				int[] c = this.coluna(ut - lh * i, vt);
-				if (this.livre(c[0], c[1])) {
-					this.objeto(Coisa.ESTRADO, c[0], c[1], 1, 0, 0);
-					if (postos < emCima) {
-						// o tambor em cima do estrado (a mesma coluna: o objeto do estrado já a guarda)
-						this.objetos.add(new Objeto(Coisa.TAMBOR, c[0], c[1], 2, 0, 0, 0));
-						postos++;
+		// o que esta pista tem, e onde (o canal das presenças, C_MOBILIA)
+		boolean comTambores = this.dado(0, Pistas.C_MOBILIA) < CHANCE_TAMBORES;
+		Tambores[] lugares = Tambores.values();
+		Tambores onde = lugares[Math.min(lugares.length - 1, (int) (this.dado(1, Pistas.C_MOBILIA) * lugares.length))];
+		double ondeNoLugar = this.dado(2, Pistas.C_MOBILIA);
+		boolean estradoEmU = this.dado(3, Pistas.C_MOBILIA) < 0.5;
+		boolean comBiruta = this.dado(4, Pistas.C_MOBILIA) < CHANCE_BIRUTA;
+		int ladoDaBiruta = this.dado(5, Pistas.C_MOBILIA) < 0.5 ? -1 : 1;
+		boolean comPneus = this.dado(6, Pistas.C_MOBILIA) < CHANCE_PNEUS;
+		int espaco = ESPACOS_DOS_PNEUS[0] + (int) (this.dado(7, Pistas.C_MOBILIA) * (ESPACOS_DOS_PNEUS[1] - ESPACOS_DOS_PNEUS[0] + 1));
+		boolean pneusDosDois = this.dado(8, Pistas.C_MOBILIA) < PNEUS_DOS_DOIS_LADOS;
+		int ladoDosPneus = this.dado(9, Pistas.C_MOBILIA) < 0.5 ? -1 : 1;
+		double comecoDosPneus = this.dado(10, Pistas.C_MOBILIA) * espaco;
+		boolean comCerca = this.dado(11, Pistas.C_MOBILIA) < CHANCE_CERCA;
+		boolean cercaDosDois = this.dado(12, Pistas.C_MOBILIA) < CERCA_DOS_DOIS_LADOS;
+		int ladoDaCerca = this.dado(13, Pistas.C_MOBILIA) < 0.5 ? -1 : 1;
+		// o trecho da cerca de cada lado (de u0 a u1): a fração sorteada da faixa, num começo sorteado
+		double total = 2 * s.meioDaFaixa() - 2;
+		double[][] trechos = new double[2][];
+		for (int i = 0; i < 2; i++) {
+			double fracao = TRECHO_DA_CERCA[0] + (TRECHO_DA_CERCA[1] - TRECHO_DA_CERCA[0]) * this.dado(14 + 2 * i, Pistas.C_MOBILIA);
+			double comeco = -s.meioDaFaixa() + 1 + (1 - fracao) * total * this.dado(15 + 2 * i, Pistas.C_MOBILIA);
+			trechos[i] = new double[] {comeco, comeco + fracao * total};
+		}
+		// os tambores: o estrado de tábua (de 2 ou 3, ao longo da pista ou de través) com 1 a 3 em cima, e de 2 a 6 no chão em volta
+		if (comTambores) {
+			Tambores aqui = onde == Tambores.PORTA && this.trilha == null ? Tambores.FUNDO : onde;
+			this.tambores = aqui;
+			double[] a = this.ancoraDosTambores(aqui, ondeNoLugar);
+			boolean estrado = this.dado(0, Pistas.C_TAMBORES) < CHANCE_ESTRADO;
+			int tabuas = 2 + (int) (this.dado(1, Pistas.C_TAMBORES) * 2);
+			int emCima = 1 + (int) (this.dado(2, Pistas.C_TAMBORES) * 3);
+			int noChao = 2 + (int) (this.dado(3, Pistas.C_TAMBORES) * 5);
+			double pu = estradoEmU ? 1 : 0;
+			double pv = estradoEmU ? 0 : 1;
+			int postos = 0;
+			if (estrado) {
+				for (int i = 0; i < tabuas; i++) {
+					int[] c = this.coluna(a[0] + pu * i, a[1] + pv * i);
+					if (this.livreForaDaPista(c[0], c[1])) {
+						this.objeto(Coisa.ESTRADO, c[0], c[1], 1, 0, 0);
+						if (postos < emCima) {
+							// o tambor em cima do estrado (a mesma coluna: o objeto do estrado já a guarda)
+							this.objetos.add(new Objeto(Coisa.TAMBOR, c[0], c[1], 2, 0, 0, 0));
+							postos++;
+						}
+					}
+				}
+			}
+			double mu = a[0] + pu * (tabuas - 1) / 2.0;
+			double mv = a[1] + pv * (tabuas - 1) / 2.0;
+			for (int i = 0; i < noChao; i++) {
+				double angulo = this.dado(10 + i, Pistas.C_TAMBORES) * 2 * Math.PI;
+				double raio = 1.5 + this.dado(20 + i, Pistas.C_TAMBORES) * 3;
+				int[] c = this.coluna(mu + raio * Math.cos(angulo), mv + raio * Math.sin(angulo));
+				if (this.livreForaDaPista(c[0], c[1])) {
+					this.objeto(this.dado(30 + i, Pistas.C_TAMBORES) < 0.2 ? Coisa.PNEUS : Coisa.TAMBOR, c[0], c[1], 1, 0, 0);
+				}
+			}
+		}
+		// a biruta: numa das duas beiras da faixa, em qualquer ponto ao longo da pista
+		if (comBiruta) {
+			double ub = (this.dado(0, Pistas.C_BIRUTA) * 2 - 1) * (s.meioDaPista() - BIRUTA_DAS_PONTAS);
+			int altura = 4 + (this.dado(1, Pistas.C_BIRUTA) < 0.5 ? 0 : 1);
+			double eb = this.dado(2, Pistas.C_BIRUTA);
+			int estadoDaBiruta = eb < ESTADOS_DA_BIRUTA[0] ? 0 : eb < ESTADOS_DA_BIRUTA[1] ? 1 : eb < ESTADOS_DA_BIRUTA[2] ? 2 : 3;
+			int vento = (int) (this.dado(3, Pistas.C_BIRUTA) * 4) & 3;
+			int[] b = this.coluna(ub, ladoDaBiruta * (s.meiaDaFaixa() - 1.5));
+			int[] d = PlantaDoAeroporto.passo(vento);
+			if (this.livre(b[0], b[1]) && (estadoDaBiruta == 3 || this.livre(b[0] + d[0], b[1] + d[1]))) {
+				this.objeto(Coisa.BIRUTA, b[0], b[1], altura, estadoDaBiruta, vento);
+			}
+		}
+		// os pneus da beira da pista: das pontas para dentro, a cada 'espaco' (a partir de um começo sorteado), de um lado ou dos dois
+		if (comPneus) {
+			int k = 0;
+			for (double u = -s.meioDaPista() + 4 + comecoDosPneus; u <= s.meioDaPista() - 4; u += espaco) {
+				for (int lado = -1; lado <= 1; lado += 2) {
+					boolean sumido = this.dado(k++, Pistas.C_PNEUS) < PNEU_SUMIDO;
+					if (!pneusDosDois && lado != ladoDosPneus) {
+						continue;
+					}
+					int[] c = this.coluna(u, lado * (s.meia() + 1.5));
+					if (!sumido && this.livre(c[0], c[1])) {
+						this.objeto(Coisa.PNEUS, c[0], c[1], 1, 0, 0);
 					}
 				}
 			}
 		}
-		for (int i = 0; i < noChao; i++) {
-			double du = (this.dado(10 + i, Pistas.C_TAMBORES) * 2 - 1) * 4;
-			double dv = -1.5 - this.dado(20 + i, Pistas.C_TAMBORES) * 3;
-			int[] c = this.coluna(ut - lh * 1.5 + du, vt + dv);
-			if (this.livre(c[0], c[1])) {
-				this.objeto(this.dado(30 + i, Pistas.C_TAMBORES) < 0.2 ? Coisa.PNEUS : Coisa.TAMBOR, c[0], c[1], 1, 0, 0);
-			}
-		}
-		// a biruta: do lado de fora da faixa (o oposto do pátio), na beira, perto do meio
-		double ub = (this.dado(0, Pistas.C_BIRUTA) - 0.5) * s.comprimento() / 2.0;
-		int altura = 4 + (this.dado(1, Pistas.C_BIRUTA) < 0.5 ? 0 : 1);
-		double eb = this.dado(2, Pistas.C_BIRUTA);
-		int estadoDaBiruta = eb < ESTADOS_DA_BIRUTA[0] ? 0 : eb < ESTADOS_DA_BIRUTA[1] ? 1 : eb < ESTADOS_DA_BIRUTA[2] ? 2 : 3;
-		int vento = (int) (this.dado(3, Pistas.C_BIRUTA) * 4) & 3;
-		int[] b = this.coluna(ub, -(s.meiaDaFaixa() - 1.5));
-		int[] d = PlantaDoAeroporto.passo(vento);
-		if (this.livre(b[0], b[1]) && (estadoDaBiruta == 3 || this.livre(b[0] + d[0], b[1] + d[1]))) {
-			this.objeto(Coisa.BIRUTA, b[0], b[1], altura, estadoDaBiruta, vento);
-		}
-		// os pneus da beira da pista: das pontas para dentro, a cada ESPACO_DOS_PNEUS, dos dois lados
-		int k = 0;
-		for (double u = -s.meioDaPista() + 4; u <= s.meioDaPista() - 4; u += ESPACO_DOS_PNEUS) {
-			for (int lado = -1; lado <= 1; lado += 2) {
-				boolean sumido = this.dado(k++, Pistas.C_PNEUS) < PNEU_SUMIDO;
-				int[] c = this.coluna(u, lado * (s.meia() + 1.5));
-				if (!sumido && this.livre(c[0], c[1])) {
-					this.objeto(Coisa.PNEUS, c[0], c[1], 1, 0, 0);
+		// os postes da cerca: na beira da faixa, num trecho de um lado ou dos dois, a cada ESPACO_DA_CERCA; nenhum na frente do pátio (o
+		// pátio dá na pista) nem na frente do hangar do outro lado da pista (a porta dele dá na pista)
+		if (comCerca) {
+			double[] doHangar = s.loteLocal();
+			int k = 0;
+			for (double u = -s.meioDaFaixa() + 1; u <= s.meioDaFaixa() - 1; u += ESPACO_DA_CERCA) {
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double r = this.dado(k, Pistas.C_CERCA);
+					int lascas = (int) (this.dado(k + 100_000, Pistas.C_CERCA) * 4) & 3;
+					k++;
+					double[] t = trechos[lado < 0 ? 0 : 1];
+					if (!cercaDosDois && lado != ladoDaCerca || u < t[0] || u > t[1] || r < POSTE_SUMIDO) {
+						continue;
+					}
+					if (lado > 0 && u >= p[0] - 2 && u <= p[1] + 2 || lado < 0 && s.hangarDoOutroLado() && u >= doHangar[0] - 2 && u <= doHangar[1] + 2) {
+						continue;
+					}
+					int[] c = this.coluna(u, lado * (s.meiaDaFaixa() - 0.5));
+					if (!this.livre(c[0], c[1])) {
+						continue;
+					}
+					boolean toco = r < POSTE_SUMIDO + POSTE_TOCO;
+					int alto = !toco && r > 1 - POSTE_ALTO ? 2 : 1;
+					this.objeto(Coisa.POSTE, c[0], c[1], alto, toco ? 1 : 0, lascas);
 				}
 			}
 		}
-		// os postes da cerca: nas duas beiras da faixa, a cada ESPACO_DA_CERCA; na frente do pátio, nenhum (o pátio dá na pista)
-		k = 0;
-		for (double u = -s.meioDaFaixa() + 1; u <= s.meioDaFaixa() - 1; u += ESPACO_DA_CERCA) {
-			for (int lado = -1; lado <= 1; lado += 2) {
-				double r = this.dado(k, Pistas.C_CERCA);
-				int lascas = (int) (this.dado(k + 100_000, Pistas.C_CERCA) * 4) & 3;
-				k++;
-				if (lado > 0 && u >= p[0] - 2 && u <= p[1] + 2 || r < POSTE_SUMIDO) {
-					continue;
+	}
+
+	/** A coluna é livre (livre) e fora da pista (os tambores nunca ficam no leito batido)? */
+	private boolean livreForaDaPista(int x, int z) {
+		return this.livre(x, z) && !this.sitio.naPista(x, z);
+	}
+
+	/**
+	 * O ponto local {u, v} dos tambores (o começo do estrado) no lugar sorteado ('f', de 0 a 1, corre o ponto ao longo dele): ao lado do
+	 * HANGAR (do lado de dentro do pátio; o do outro lado da pista, no acostamento ao lado dele), perto da PORTA da trilha (6 para dentro
+	 * do pátio), no meio do FUNDO do pátio ou na BEIRA da faixa (a frente do pátio).
+	 */
+	private double[] ancoraDosTambores(Tambores onde, double f) {
+		Sitio s = this.sitio;
+		double[] p = s.patio();
+		double largura = s.larguraDoPatio();
+		switch (onde) {
+			case HANGAR: {
+				double[] l = s.loteLocal();
+				if (s.hangarDoOutroLado()) {
+					return new double[] {f < 0.5 ? l[0] - 4 : l[1] + 4, -(s.meia() + 2.5)};
 				}
-				int[] c = this.coluna(u, lado * (s.meiaDaFaixa() - 0.5));
-				if (!this.livre(c[0], c[1])) {
-					continue;
-				}
-				boolean toco = r < POSTE_SUMIDO + POSTE_TOCO;
-				int alto = !toco && r > 1 - POSTE_ALTO ? 2 : 1;
-				this.objeto(Coisa.POSTE, c[0], c[1], alto, toco ? 1 : 0, lascas);
+				return new double[] {s.ladoDoHangar() > 0 ? l[0] - 5 : l[1] + 5, l[2] + (l[3] - l[2]) * f};
 			}
+			case PORTA: {
+				double pu = s.u(this.trilha[0], this.trilha[1]);
+				double pv = s.v(this.trilha[0], this.trilha[1]);
+				double du = s.uPatio() - pu;
+				double dv = (p[2] + p[3]) / 2 - pv;
+				double d = Math.max(1e-9, Math.hypot(du, dv));
+				return new double[] {pu + du / d * 6, pv + dv / d * 6};
+			}
+			case FUNDO:
+				return new double[] {s.uPatio() + (f - 0.5) * largura / 3, p[3] - 4};
+			default:
+				return new double[] {s.uPatio() + (f - 0.5) * (largura - 16), p[2] + 4};
 		}
 	}
 
@@ -555,9 +677,10 @@ public final class PlantaDaPista implements Planta {
 	// ========================================================================================== os lugares de avião
 	/**
 	 * OS LUGARES DE AVIÃO (a ordem é a da lista: o mod Carros sorteia por ela): o HANGAR (se o lote tem 12 × 10 por dentro: o teco-teco
-	 * cabe; o nariz para o portão), os do PÁTIO (Onde.AVIACAO_GERAL: de 2 a 3 na fileira da frente, do lado da porta para o hangar, com as
-	 * 5 × 5 colunas do meio firmes e livres; o nariz para a pista ou ao longo dela, girado) e um na PISTA (Onde.PISTA: até 1/3 do
-	 * comprimento do meio, o nariz ao longo dela). O tamanho é só uma dica (quem põe o avião confere o chão dele).
+	 * cabe; o nariz para o portão), os do PÁTIO (Onde.AVIACAO_GERAL: de 2 a 3, cada um no primeiro de TENTATIVAS_DO_LUGAR pontos sorteados
+	 * do pátio com as 5 × 5 colunas do meio firmes e livres, a LONGE_DO_HANGAR do lote e a ESPACO_DO_LUGAR dos outros: nenhuma fileira de
+	 * gabarito; o nariz para a pista ou ao longo dela, girado) e um na PISTA (Onde.PISTA: até 1/3 do comprimento do meio, o nariz ao longo
+	 * dela). O tamanho é só uma dica (quem põe o avião confere o chão dele).
 	 */
 	private void planejarLugares() {
 		Sitio s = this.sitio;
@@ -575,23 +698,29 @@ public final class PlantaDaPista implements Planta {
 			this.lugares.add(new Lugar((l[0] + l[2] + 1) / 2.0, (l[1] + l[3] + 1) / 2.0, rumo, largura - 2, Onde.HANGAR));
 		}
 		double[] p = s.patio();
-		int lh = s.ladoDoHangar();
+		double largoDoPatio = Math.max(0, p[1] - p[0] - 2 * BEIRA_DO_LUGAR);
+		double fundoDoPatio = Math.max(0, p[3] - p[2] - FRENTE_DO_LUGAR - BEIRA_DO_LUGAR);
+		List<int[]> postos = new ArrayList<>();
 		int quantos = 2 + (this.dado(0, Pistas.C_LUGARES) < 0.5 ? 0 : 1);
 		for (int k = 0; k < quantos; k++) {
 			double ao = this.dado(1 + 3 * k, Pistas.C_LUGARES);
 			double giro = (this.dado(2 + 3 * k, Pistas.C_LUGARES) * 2 - 1) * GIRO_DO_LUGAR;
 			double sentido = this.dado(3 + 3 * k, Pistas.C_LUGARES) < 0.5 ? 1 : -1;
-			double u = s.uPatio() - lh * (s.larguraDoPatio() / 2.0 - 9) + lh * ESPACO_DO_LUGAR * k;
-			double v = p[2] + FRENTE_DO_LUGAR;
-			double[] c = s.noMundo(u, v);
-			int cx = (int) Math.floor(c[0]);
-			int cz = (int) Math.floor(c[1]);
-			if (!this.meioLivre(cx, cz)) {
-				continue;
+			for (int t = 0; t < TENTATIVAS_DO_LUGAR; t++) {
+				double u = p[0] + BEIRA_DO_LUGAR + largoDoPatio * this.dado(30 + 20 * k + 2 * t, Pistas.C_LUGARES);
+				double v = p[2] + FRENTE_DO_LUGAR + fundoDoPatio * this.dado(31 + 20 * k + 2 * t, Pistas.C_LUGARES);
+				double[] c = s.noMundo(u, v);
+				int cx = (int) Math.floor(c[0]);
+				int cz = (int) Math.floor(c[1]);
+				if (!this.meioLivre(cx, cz) || this.pertoDoLote(cx, cz) || pertoDeOutro(postos, cx, cz)) {
+					continue;
+				}
+				postos.add(new int[] {cx, cz});
+				double[] dir = ao < AO_LONGO ? s.direcao(sentido, 0) : s.direcao(0, -1);
+				double rumo = Math.toDegrees(Math.atan2(-dir[0], dir[1])) + giro;
+				this.lugares.add(new Lugar(cx + 0.5, cz + 0.5, (rumo + 720) % 360, ESPACO_DO_LUGAR, Onde.AVIACAO_GERAL));
+				break;
 			}
-			double[] dir = ao < AO_LONGO ? s.direcao(sentido, 0) : s.direcao(0, -1);
-			double rumo = Math.toDegrees(Math.atan2(-dir[0], dir[1])) + giro;
-			this.lugares.add(new Lugar(cx + 0.5, cz + 0.5, (rumo + 720) % 360, ESPACO_DO_LUGAR, Onde.AVIACAO_GERAL));
 		}
 		double up = (this.dado(20, Pistas.C_LUGARES) * 2 - 1) * s.comprimento() / 3.0;
 		double vp = (this.dado(21, Pistas.C_LUGARES) * 2 - 1) * 2;
@@ -599,6 +728,24 @@ public final class PlantaDaPista implements Planta {
 		double[] dir = s.direcao(this.dado(22, Pistas.C_LUGARES) < 0.5 ? 1 : -1, 0);
 		double rumo = Math.toDegrees(Math.atan2(-dir[0], dir[1]));
 		this.lugares.add(new Lugar(Math.floor(c[0]) + 0.5, Math.floor(c[1]) + 0.5, (rumo + 360) % 360, 2 * s.meia() + 1, Onde.PISTA));
+	}
+
+	/** O meio da coluna (x, z) fica a menos de LONGE_DO_HANGAR do lote do hangarzinho? */
+	private boolean pertoDoLote(int x, int z) {
+		int[] l = this.sitio.lote();
+		double dx = Math.max(0, Math.max(l[0] - (x + 0.5), x + 0.5 - (l[2] + 1)));
+		double dz = Math.max(0, Math.max(l[1] - (z + 0.5), z + 0.5 - (l[3] + 1)));
+		return Math.hypot(dx, dz) < LONGE_DO_HANGAR;
+	}
+
+	/** A coluna (x, z) fica a menos de ESPACO_DO_LUGAR de um lugar do pátio já posto? */
+	private static boolean pertoDeOutro(List<int[]> postos, int x, int z) {
+		for (int[] o : postos) {
+			if (Math.hypot(o[0] - x, o[1] - z) < ESPACO_DO_LUGAR) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** As colunas a até MEIO_DO_LUGAR da coluna (x, z) são todas do núcleo, firmes e livres (fora do lote e dos objetos)? */

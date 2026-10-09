@@ -89,7 +89,10 @@ class NasPistasDeTerraTest {
 		return q -> VOLUMES.computeIfAbsent(q, k -> Arquiteto.projetar(k, p.explosoes()));
 	}
 
-	/** Uma pista sintética: a vila em (0, 0), a pista a 300 dela num ângulo qualquer, os tamanhos e o lado sorteados, H 64. */
+	/**
+	 * Uma pista sintética: a vila em (0, 0), a pista a 600 dela num ângulo qualquer, os tamanhos, o lado e o arranjo (o hangarzinho do outro
+	 * lado da pista em 20%, os recuos no pátio) sorteados, H 64.
+	 */
 	static Pistas.Sitio sintetica(Random r) {
 		Povoado vila = new Povoado(Povoados.Tipo.VILA, 0, 0, 120, r.nextLong());
 		double rumo = r.nextDouble() * 2 * Math.PI;
@@ -101,8 +104,12 @@ class NasPistasDeTerraTest {
 		int[][] hangares = {{14, 12}, {16, 12}, {16, 14}, {18, 14}};
 		double limite = comprimento / 2.0 - largura / 2.0 - 6;
 		double uPatio = (r.nextDouble() * 2 - 1) * limite;
-		return Pistas.montar(vila, 600 * Math.cos(rumo) + 0.37, 600 * Math.sin(rumo) + 0.61, angulo, r.nextBoolean() ? 1 : -1, comprimento, meia,
-				uPatio, largura, fundo, hangares[r.nextInt(4)], r.nextBoolean() ? 1 : -1, List.of(), 64, 130, 0, 0, Pistas.semente(vila));
+		int lado = r.nextBoolean() ? 1 : -1;
+		int[] hangar = hangares[r.nextInt(4)];
+		int ladoDoHangar = r.nextBoolean() ? 1 : -1;
+		Pistas.Arranjo arranjo = new Pistas.Arranjo(r.nextDouble() < 0.2, false, r.nextDouble(), r.nextDouble(), r.nextDouble(), false, 0);
+		return Pistas.montar(vila, 600 * Math.cos(rumo) + 0.37, 600 * Math.sin(rumo) + 0.61, angulo, lado, comprimento, meia, uPatio, largura, fundo,
+				hangar, ladoDoHangar, arranjo, List.of(), 64, 130, 0, 0, Pistas.semente(vila));
 	}
 
 	// ============================================================================================== as conferências

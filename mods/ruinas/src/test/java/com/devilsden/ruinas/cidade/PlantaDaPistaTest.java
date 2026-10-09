@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.BiPredicate;
 
 import org.junit.jupiter.api.AfterAll;
@@ -32,10 +33,12 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Roteador;
 
 /**
- * A PLANTA DA PISTA DE TERRA (M4A2g, 09/10/2026): o hangarzinho no núcleo, em H, a porta para a pista (e desabado na proporção), a
- * mobília no chão firme e livre (fora dos buracos, das dunas, do lote e de outro objeto; a biruta com a manga livre, a caída deitada no
- * firme; os postes fora da frente do pátio), os lugares de avião no chão firme e livre (o do pátio com as 5 × 5 colunas; o do hangar
- * dentro dele com o nariz para o portão; o da pista na pista), o chão (H no núcleo, a volta ao natural sem degrau, e o chão dos aviões
+ * A PLANTA DA PISTA DE TERRA (M4A2g, 09/10/2026): o hangarzinho no núcleo, em H, a porta para a pista (e desabado na proporção), no
+ * pátio ou do outro lado da pista encostado na faixa; a mobília no chão firme e livre (fora dos buracos, das dunas, do lote e de outro
+ * objeto; a biruta com a manga livre, a caída deitada no firme; os postes fora da frente do pátio); a VARIEDADE ("nada com cara de
+ * padrão": nenhuma peça em todas as pistas, nenhum lugar com mais de 60% das vezes); os lugares de avião no chão firme e livre (o do
+ * pátio com as 5 × 5 colunas; o do hangar dentro dele com o nariz para o portão; o da pista na pista), o chão (H no núcleo, a volta ao
+ * natural sem degrau, e o chão dos aviões
  * coerente com o leito: o buraco, o monte só no deserto, o firme), a trilha que foge dos lotes a evitar (o posto) e a mesma planta pedida
  * de novo. As pistas são as de um mundo de teste (os povoados com os vulcões, a malha ferroviária, os aeroportos e o chão de relevo:
  * Pistas) e cada conferência tem a prova (o dado estragado reprova).
@@ -94,22 +97,37 @@ class PlantaDaPistaTest {
 		};
 	}
 
-	/** O hangar: o lote no núcleo, fora da faixa, o piso em H, a frente (a porta) para a pista (o cosseno com −v a 0,7 ou mais). */
+	/**
+	 * O hangar: o lote no núcleo, fora da faixa, o piso em H; no pátio (todas as colunas no pátio) ou do outro lado da pista (o canto do
+	 * lote mais perto da faixa a menos de MARGEM_DO_LOTE dela: a margem encosta na faixa, e o núcleo segue inteiro até a pista); a frente
+	 * (a porta) para a pista (o cosseno com a direção da pista, −v no pátio e +v do outro lado, a 0,7 ou mais).
+	 */
 	static List<String> hangar(PlantaDaPista p, Predio h) {
 		List<String> problemas = new ArrayList<>();
 		Sitio s = p.sitio();
+		double vDoMeio = s.v((h.x0() + h.x1() + 1) / 2.0, (h.z0() + h.z1() + 1) / 2.0);
 		for (int x = h.x0(); x <= h.x1(); x++) {
 			for (int z = h.z0(); z <= h.z1(); z++) {
 				if (!s.noNucleo(x, z) || s.naFaixa(x, z) || !s.noLote(x, z)) {
 					problemas.add(p + ": o hangar na coluna (" + x + ", " + z + ") fora do núcleo, na faixa ou fora do lote");
 				}
+				if (vDoMeio > 0 && !s.noPatio(x, z)) {
+					problemas.add(p + ": o hangar do lado do pátio com a coluna (" + x + ", " + z + ") fora dele");
+				}
 			}
+		}
+		double pertoDaFaixa = Double.MAX_VALUE;
+		for (double[] q : new double[][] {{h.x0(), h.z0()}, {h.x1() + 1, h.z0()}, {h.x0(), h.z1() + 1}, {h.x1() + 1, h.z1() + 1}}) {
+			pertoDaFaixa = Math.min(pertoDaFaixa, Math.abs(s.v(q[0], q[1])) - s.meiaDaFaixa());
+		}
+		if (vDoMeio < 0 && pertoDaFaixa >= Pistas.MARGEM_DO_LOTE) {
+			problemas.add(String.format(Locale.ROOT, "%s: o hangar do outro lado da pista a %.2f da faixa (a margem não encosta)", p, pertoDaFaixa));
 		}
 		if (h.piso() != p.altura()) {
 			problemas.add(p + ": o piso do hangar em " + h.piso());
 		}
 		int[] f = frente(h.frente());
-		double[] paraAPista = s.direcao(0, -1);
+		double[] paraAPista = s.direcao(0, vDoMeio > 0 ? -1 : 1);
 		if (f[0] * paraAPista[0] + f[1] * paraAPista[1] < 0.7) {
 			problemas.add(p + ": a porta do hangar (" + h.frente() + ") não olha para a pista");
 		}
@@ -141,6 +159,31 @@ class PlantaDaPistaTest {
 		};
 		Predio torto = new Predio(h.tipo(), h.x0(), h.z0(), h.x1(), h.z1(), h.andares(), h.piso(), h.estilo(), oposta, h.estado(), h.semente());
 		assertFalse(hangar(pl, torto).isEmpty());
+		// a prova do lugar: o hangar do pátio empurrado 22 para o fundo (mais que o maior recuo: sai do pátio), e o do outro lado da pista 4
+		// para longe da faixa, reprovam
+		int[] provas = new int[2];
+		for (PlantaDaPista q : PLANTAS) {
+			boolean outro = q.sitio().hangarDoOutroLado();
+			if (provas[outro ? 1 : 0] > 0) {
+				continue;
+			}
+			PlantaDaPista movida = PlantaDaPista.de(movido(q.sitio(), outro ? -4 : 22), povoados, desgaste, List.of());
+			List<String> problemas = hangar(movida, movida.hangar());
+			assertTrue(problemas.stream().anyMatch(t -> t.contains(outro ? "a margem não encosta" : "fora dele")), "a prova do lugar do hangar: " + problemas);
+			provas[outro ? 1 : 0]++;
+		}
+		assertTrue(provas[0] == 1 && provas[1] == 1, "pistas com o hangar no pátio e do outro lado da pista");
+	}
+
+	/** O mesmo sítio com o lote do hangarzinho movido 'dv' em v (arredondado no mundo). */
+	static Sitio movido(Sitio s, double dv) {
+		double[] d = s.direcao(0, dv);
+		int dx = (int) Math.round(d[0]);
+		int dz = (int) Math.round(d[1]);
+		int[] l = s.lote();
+		return new Sitio(s.cidade(), s.cx(), s.cz(), s.angulo(), s.lado(), s.comprimento(), s.meia(), s.uPatio(), s.larguraDoPatio(), s.fundoDoPatio(),
+				new int[] {l[0] + dx, l[1] + dz, l[2] + dx, l[3] + dz}, s.frente(), s.ladoDoHangar(), s.arranjo(), s.trilhas(), s.altura(), s.folga(),
+				s.recusados(), s.medidas(), s.semente());
 	}
 
 	// ============================================================================================== a mobília
@@ -209,17 +252,164 @@ class PlantaDaPistaTest {
 		semProblemas("a mobília", p);
 		System.out.printf(Locale.ROOT, "[medida] a mobília de %d pistas: %s; as birutas inteira %d, rasgada %d, sem o pano %d, caída %d (%d colunas deitadas)%n",
 				PLANTAS.size(), contagem, birutas[0], birutas[1], birutas[2], birutas[3], deitadas);
-		// a prova: um pneu num buraco (ou fora do núcleo) e outro em cima de um poste reprovam
-		PlantaDaPista pl = PLANTAS.get(0);
-		List<Objeto> estragada = new ArrayList<>(pl.objetos());
+		// a prova: um pneu num buraco (ou fora do núcleo) e outro em cima de um poste reprovam (a primeira pista com cerca)
+		PlantaDaPista pl = null;
 		Objeto poste = null;
-		for (Objeto o : pl.objetos()) {
-			poste = o.coisa() == Coisa.POSTE ? o : poste;
+		for (PlantaDaPista q : PLANTAS) {
+			for (Objeto o : q.objetos()) {
+				poste = poste == null && o.coisa() == Coisa.POSTE ? o : poste;
+			}
+			if (poste != null) {
+				pl = q;
+				break;
+			}
 		}
-		assertNotNull(poste);
+		assertNotNull(poste, "nenhuma pista com cerca");
+		List<Objeto> estragada = new ArrayList<>(pl.objetos());
 		estragada.add(new Objeto(Coisa.PNEUS, poste.x(), poste.z(), 1, 0, 0, 0));
 		estragada.add(new Objeto(Coisa.PNEUS, (int) pl.sitio().cidade().x(), pl.sitio().cidade().z(), 1, 0, 0, 0));
 		assertEquals(2, mobilia(pl, estragada).size(), "a prova da mobília");
+	}
+
+	// ============================================================================================= a variedade
+	/** Nenhum lugar fica com mais que isto das pistas (ou dos lugares) que têm a coisa. */
+	static final double MESMO_LUGAR = 0.6;
+	/** Nenhuma peça em menos que isto das pistas ("nunca vi"). */
+	static final double QUASE_NUNCA = 0.15;
+
+	/** A região do ponto local (u, v): "faixa" (fora do pátio, do lado dele ou do outro), ou a frente ou o fundo do pátio, no meio ou de lado. */
+	static String regiao(Sitio s, double u, double v) {
+		double[] p = s.patio();
+		if (v < p[2]) {
+			return "faixa";
+		}
+		return (v > (p[2] + p[3]) / 2 ? "fundo" : "frente") + (Math.abs(u - s.uPatio()) < s.larguraDoPatio() / 6.0 ? "_meio" : "_lado");
+	}
+
+	/**
+	 * A VARIEDADE ("nada com cara de padrão", docs/aprendizados/o-detalhe-de-todos-vira-padrao.md): nenhuma peça em todas as 'n' pistas nem
+	 * em menos de QUASE_NUNCA delas ('pistasCom'), e, de cada coisa, nenhum lugar com mais que MESMO_LUGAR das vezes, e mais de um lugar
+	 * ('lugares': a coisa, o lugar, quantas vezes).
+	 */
+	static List<String> variedade(int n, Map<String, Integer> pistasCom, Map<String, Map<String, Integer>> lugares) {
+		List<String> problemas = new ArrayList<>();
+		pistasCom.forEach((coisa, k) -> {
+			if (k >= n) {
+				problemas.add(coisa + " em todas as " + n + " pistas");
+			} else if (k < QUASE_NUNCA * n) {
+				problemas.add(coisa + " em só " + k + " de " + n + " pistas");
+			}
+		});
+		lugares.forEach((coisa, onde) -> {
+			int total = onde.values().stream().mapToInt(Integer::intValue).sum();
+			if (onde.size() < 2) {
+				problemas.add(coisa + " sempre em " + onde.keySet());
+			}
+			onde.forEach((lugar, k) -> {
+				if (k > MESMO_LUGAR * total) {
+					problemas.add(String.format(Locale.ROOT, "%s em %s em %d de %d", coisa, lugar, k, total));
+				}
+			});
+		});
+		return problemas;
+	}
+
+	@Test
+	void nenhumaPecaEmTodasNemSempreNoMesmoLugar() {
+		Map<String, Integer> pistasCom = new TreeMap<>();
+		Map<String, Map<String, Integer>> lugares = new TreeMap<>();
+		for (PlantaDaPista pl : PLANTAS) {
+			Sitio s = pl.sitio();
+			// o que esta pista tem (o estrado e os pneus do monte dos tambores, a até 6 de um tambor, contam como os tambores)
+			Map<Coisa, List<Objeto>> deste = new EnumMap<>(Coisa.class);
+			for (Objeto o : pl.objetos()) {
+				deste.computeIfAbsent(o.coisa() == Coisa.ESTRADO ? Coisa.TAMBOR : o.coisa(), k -> new ArrayList<>()).add(o);
+			}
+			List<Objeto> doMonte = new ArrayList<>();
+			for (Objeto o : deste.getOrDefault(Coisa.PNEUS, List.of())) {
+				for (Objeto t : deste.getOrDefault(Coisa.TAMBOR, List.of())) {
+					if (Math.hypot(o.x() - t.x(), o.z() - t.z()) <= 6) {
+						doMonte.add(o);
+						break;
+					}
+				}
+			}
+			if (!doMonte.isEmpty()) {
+				deste.get(Coisa.PNEUS).removeAll(doMonte);
+				deste.get(Coisa.TAMBOR).addAll(doMonte);
+				if (deste.get(Coisa.PNEUS).isEmpty()) {
+					deste.remove(Coisa.PNEUS);
+				}
+			}
+			for (Coisa c : new Coisa[] {Coisa.BIRUTA, Coisa.POSTE, Coisa.PNEUS, Coisa.TAMBOR}) {
+				pistasCom.merge(c.name().toLowerCase(Locale.ROOT), deste.containsKey(c) ? 1 : 0, Integer::sum);
+			}
+			// os tambores: a região do meio deles
+			List<Objeto> tambores = deste.getOrDefault(Coisa.TAMBOR, List.of());
+			if (!tambores.isEmpty()) {
+				double u = 0;
+				double v = 0;
+				for (Objeto o : tambores) {
+					u += s.u(o.x() + 0.5, o.z() + 0.5) / tambores.size();
+					v += s.v(o.x() + 0.5, o.z() + 0.5) / tambores.size();
+				}
+				lugares.computeIfAbsent("tambores", k -> new TreeMap<>()).merge(regiao(s, u, v), 1, Integer::sum);
+			}
+			// a biruta: o lado (o do pátio ou o de fora) e o terço da pista
+			for (Objeto o : deste.getOrDefault(Coisa.BIRUTA, List.of())) {
+				double u = s.u(o.x() + 0.5, o.z() + 0.5);
+				String terco = Math.abs(u) < s.comprimento() / 6.0 ? "meio" : "ponta";
+				lugares.computeIfAbsent("biruta", k -> new TreeMap<>()).merge((s.v(o.x() + 0.5, o.z() + 0.5) > 0 ? "lado_do_patio_" : "lado_de_fora_")
+						+ terco, 1, Integer::sum);
+			}
+			// a cerca: dos dois lados ou de um, e inteira ou num trecho (o vão entre o primeiro e o último poste de cada lado)
+			List<Objeto> postes = deste.getOrDefault(Coisa.POSTE, List.of());
+			if (!postes.isEmpty()) {
+				double[] menor = {Double.MAX_VALUE, Double.MAX_VALUE};
+				double[] maior = {-Double.MAX_VALUE, -Double.MAX_VALUE};
+				for (Objeto o : postes) {
+					int i = s.v(o.x() + 0.5, o.z() + 0.5) < 0 ? 0 : 1;
+					double u = s.u(o.x() + 0.5, o.z() + 0.5);
+					menor[i] = Math.min(menor[i], u);
+					maior[i] = Math.max(maior[i], u);
+				}
+				boolean dois = menor[0] < Double.MAX_VALUE && menor[1] < Double.MAX_VALUE;
+				double vao = Math.max(maior[0] - menor[0], maior[1] - menor[1]);
+				lugares.computeIfAbsent("cerca", k -> new TreeMap<>()).merge((dois ? "dois_lados" : "um_lado")
+						+ (vao > 0.85 * 2 * s.meioDaFaixa() ? "_inteira" : "_trecho"), 1, Integer::sum);
+			}
+			// o hangar: do outro lado da pista, ou a região do pátio do meio dele
+			int[] l = s.lote();
+			double hu = s.u((l[0] + l[2] + 1) / 2.0, (l[1] + l[3] + 1) / 2.0);
+			double hv = s.v((l[0] + l[2] + 1) / 2.0, (l[1] + l[3] + 1) / 2.0);
+			lugares.computeIfAbsent("hangar", k -> new TreeMap<>()).merge(hv < 0 ? "outro_lado" : regiao(s, hu, hv), 1, Integer::sum);
+			// a porta da trilha: na lateral do pátio, ou no fundo: no canto (a até 9 da lateral: a porta de antes), no meio (o terço do meio)
+			// ou entre os dois
+			double[] t = pl.trilha();
+			if (t != null) {
+				double daLateral = s.larguraDoPatio() / 2.0 - Math.abs(s.u(t[0], t[1]) - s.uPatio());
+				String porta = daLateral < 1 ? "lateral" : daLateral <= 9 ? "fundo_no_canto" : daLateral < s.larguraDoPatio() / 3.0 ? "fundo_entre"
+						: "fundo_no_meio";
+				lugares.computeIfAbsent("porta", k -> new TreeMap<>()).merge(porta, 1, Integer::sum);
+			}
+			// os aviões do pátio: a região de cada lugar
+			for (Lugar g : pl.lugaresDeAviao()) {
+				if (g.onde() == Onde.AVIACAO_GERAL) {
+					lugares.computeIfAbsent("lugar_do_patio", k -> new TreeMap<>()).merge(regiao(s, s.u(g.x(), g.z()), s.v(g.x(), g.z())), 1,
+							Integer::sum);
+				}
+			}
+		}
+		int n = PLANTAS.size();
+		System.out.printf(Locale.ROOT, "[medida] a variedade de %d pistas: as pistas com cada peça %s; os lugares %s%n", n, pistasCom, lugares);
+		semProblemas("a variedade", variedade(n, pistasCom, lugares));
+		// a prova: a cerca em todas, e os tambores sempre no meio do fundo do pátio (a planta de antes), reprovam
+		Map<String, Integer> todas = new TreeMap<>(pistasCom);
+		todas.put("poste", n);
+		assertFalse(variedade(n, todas, lugares).isEmpty(), "a prova: a cerca em todas as pistas passaria");
+		Map<String, Map<String, Integer>> mesmo = new TreeMap<>(lugares);
+		mesmo.put("tambores", Map.of("fundo_meio", pistasCom.get("tambor")));
+		assertFalse(variedade(n, pistasCom, mesmo).isEmpty(), "a prova: os tambores sempre no mesmo lugar passariam");
 	}
 
 	// ======================================================================================= os lugares de avião

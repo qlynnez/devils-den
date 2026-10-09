@@ -24,14 +24,16 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *   que chega e não achou sítio), pelo dado da ficha da cidade (local e determinístico).
  * - O QUE É (o SÍTIO, só a geometria e o chão cru): a PISTA de comprimento × (2·meia + 1) num eixo qualquer (não só X e Z: a pista de
  *   fazenda segue o terreno), a FAIXA aplainada em volta dela (o ACOSTAMENTO de cada lado e a CABECEIRA em cada ponta), o PÁTIO de terra
- *   de um lado (o lado da estrada), com o LOTE do hangarzinho (alinhado ao mundo, como todo prédio) no fundo, num canto, e a porta
- *   (a trilha de terra) no outro canto do fundo. O NÚCLEO (a faixa, o pátio e o lote) fica em H; o chão volta ao natural em MISTURA.
+ *   de um lado (o lado da estrada), com o LOTE do hangarzinho (alinhado ao mundo, como todo prédio) e a porta da trilha de terra onde o
+ *   ARRANJO sorteado diz ("nada com cara de padrão", 09/10/2026): o hangar num canto do pátio (qualquer um, a recuos sorteados do fundo e
+ *   da lateral) ou do outro lado da pista; a porta num ponto sorteado do fundo ou na lateral do pátio (e, se a trilha dela não serve, no
+ *   canto do fundo). O NÚCLEO (a faixa, o pátio e o lote) fica em H; o chão volta ao natural em MISTURA.
  * - ONDE: fora da cidade, a faixa a raio + folga + ESPACO_DO_PATIO do centro (a folga sorteada, depois as vizinhas), num dos 16 rumos
  *   (a partir de um giro sorteado), com o eixo apontando para a cidade, de lado para ela ou nas diagonais (EIXOS, mais o desvio
  *   sorteado). Vale o primeiro
  *   candidato que passa: longe dos vulcões, das outras cidades (e do lado certo do Voronoi delas), das rodovias da rede, dos trilhos e
  *   das reservas da ferrovia, das ruínas e dos aeroportos (o alcance e o acesso), com a TRILHA livre até a rodovia mais perto (a reta
- *   do canto do pátio até a beira dela: nunca cruza outra estrada nem trilho, nem entra numa cidade ou ruína) e com o chão cru plano o
+ *   da porta do pátio até a beira dela: nunca cruza outra estrada nem trilho, nem entra numa cidade ou ruína) e com o chão cru plano o
  *   bastante (DESNIVEL na grade de GRADE_DO_CHAO).
  *
  * A ORDEM DE LEITURA (nível 1,5, como o sítio do aeroporto): lê os povoados (as cidades, as rodovias da rede, as ruínas, o proibido),
@@ -66,6 +68,27 @@ public final class Pistas {
 	public static final int MISTURA = 16;
 	public static final int MARGEM_DO_LOTE = 2;
 
+	// ---------------------------------- o arranjo: onde fica o hangarzinho e de onde sai a trilha (proposta do agente, 09/10/2026)
+	/**
+	 * "Nada com cara de padrão" (docs/aprendizados/o-detalhe-de-todos-vira-padrao.md): o hangarzinho do outro lado da pista em
+	 * CHANCE_DO_OUTRO_LADO (na beira da faixa, num u sorteado perto do pátio); senão, num canto do fundo do pátio, o do lado da rodovia em
+	 * CHANCE_DO_LADO_DA_RODOVIA (o resto, o de longe dela), a RECUO_DO_LADO da lateral e a RECUO_DO_FUNDO (até a frente dele ficar a
+	 * FRENTE_DO_HANGAR da faixa) do fundo, sorteados. O do outro lado fica a ALEM_DO_PATIO do pátio, no máximo, ao longo da pista.
+	 */
+	static final double CHANCE_DO_OUTRO_LADO = 0.2;
+	static final double CHANCE_DO_LADO_DA_RODOVIA = 0.3;
+	static final double[] RECUO_DO_LADO = {3, 16};
+	static final double RECUO_DO_FUNDO = 3;
+	static final double FRENTE_DO_HANGAR = 5;
+	static final double ALEM_DO_PATIO = 30;
+	/**
+	 * A porta da trilha: na lateral do pátio do outro lado do hangar em CHANCE_PORTA_NA_LATERAL (num v sorteado, de PORTA_NA_LATERAL[0] da
+	 * faixa a PORTA_NA_LATERAL[1] do fundo); senão, num ponto sorteado do fundo, a FOLGA_DA_PORTA do canto e do hangar.
+	 */
+	static final double CHANCE_PORTA_NA_LATERAL = 0.35;
+	static final double[] PORTA_NA_LATERAL = {8, 3};
+	static final double FOLGA_DA_PORTA = 6;
+
 	// ------------------------------------------------------------------------------------ o sítio (proposta do agente)
 	/** Da borda da cidade até a faixa (mais ESPACO_DO_PATIO), na ordem da busca (a preferida sorteada primeiro). */
 	static final int[] FOLGAS = {40, 80, 130, 190, 260};
@@ -87,7 +110,7 @@ public final class Pistas {
 	static final double LONGE_DO_VULCAO = 640;
 
 	// -------------------------------------------------------------------------------- a trilha (proposta do agente)
-	/** A trilha de terra, do canto do fundo do pátio até a beira da rodovia: no máximo isto. */
+	/** A trilha de terra, da porta do pátio até a beira da rodovia: no máximo isto. */
 	static final double TRILHA_MAXIMA = 260;
 	/** A trilha fica a isto (mais a meia largura) dos trilhos e das reservas, das outras rodovias, da borda das cidades e das ruínas. */
 	static final double TRILHA_LONGE_DO_TRILHO = 30;
@@ -141,11 +164,28 @@ public final class Pistas {
 	public static final long R_DUNA = 1418;
 	public static final long R_MONTE = 1419;
 	public static final long R_MATO = 1420;
+	/**
+	 * O arranjo do sítio (onde fica o hangarzinho, de onde sai a trilha) e o que cada pista tem na planta (a biruta, os tambores e onde, a
+	 * cerca e os trechos dela, os pneus e o espaço deles): "nada com cara de padrão" (09/10/2026).
+	 */
+	public static final long C_ARRANJO = 1421;
+	public static final long C_MOBILIA = 1422;
 	/** Os pares (sal, canal) das pistas (o sal 0: os ruídos de coluna). Nenhum se repete, nem com o aeroporto e a ferrovia (PistasTest). */
 	public static final long[][] CANAIS = {{SAL_PISTA, C_TEM}, {SAL_PISTA, C_COMPRIMENTO}, {SAL_PISTA, C_LARGURA}, {SAL_PISTA, C_FOLGA},
 			{SAL_PISTA, C_GIRO}, {SAL_PISTA, C_ANGULO}, {SAL_PISTA, C_PATIO}, {SAL_PISTA, C_HANGAR}, {SAL_PISTA, C_ESTADO}, {SAL_PISTA, C_BIRUTA},
 			{SAL_PISTA, C_TAMBORES}, {SAL_PISTA, C_CERCA}, {SAL_PISTA, C_PNEUS}, {SAL_PISTA, C_LUGARES}, {SAL_PISTA, C_DUNA}, {0, R_LEITO},
-			{0, R_RODA}, {0, R_BURACO}, {0, R_DUNA}, {0, R_MONTE}, {0, R_MATO}};
+			{0, R_RODA}, {0, R_BURACO}, {0, R_DUNA}, {0, R_MONTE}, {0, R_MATO}, {SAL_PISTA, C_ARRANJO}, {SAL_PISTA, C_MOBILIA}};
+
+	/**
+	 * O ARRANJO do sítio (sorteado uma vez por cidade, antes da busca; as frações de 0 a 1): o hangarzinho do outro lado da pista
+	 * ('outroLado', no u 'ao' perto do pátio) ou num canto do pátio (o do lado da rodovia com 'ladoDaRodovia'; os recuos 'doLado' e
+	 * 'doFundo'); a porta da trilha na lateral do pátio ('portaNaLateral') ou no fundo, em 'ondeDaPorta'. CANTO: o arranjo de antes (o
+	 * hangar no canto de longe da rodovia, a 3 do fundo e da lateral; a porta no outro canto do fundo), para os testes.
+	 */
+	public record Arranjo(boolean outroLado, boolean ladoDaRodovia, double ao, double doLado, double doFundo, boolean portaNaLateral,
+			double ondeDaPorta) {
+		public static final Arranjo CANTO = new Arranjo(false, false, 0.5, 0, 0, false, 0);
+	}
 
 	/** Os motivos de cada candidato recusado, somados no jogo todo (o /dd pista contar). */
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "ruina", "aeroporto",
@@ -170,10 +210,10 @@ public final class Pistas {
 	 * O SÍTIO de uma pista de terra: a cidade, o meio da pista (cx, cz: contínuo), o ângulo do eixo (radianos: +u vai para (cos, sen)),
 	 * o lado do pátio (o +v é o lado do pátio: (−sen, cos) vezes o lado), o comprimento e a meia largura da pista, o meio do pátio ao
 	 * longo de u, a largura e o fundo dele, o LOTE do hangarzinho ({x0, z0, x1, z1}, colunas inclusivas), a frente dele (a ordem do
-	 * Predio.Frente: 0 norte, 1 sul, 2 leste, 3 oeste: a porta olha para a pista), o lado do pátio onde fica o hangar (+1 ou −1 em u), as
-	 * TRILHAS candidatas ({o x e o z da porta, o x e o z da junção na beira da rodovia}, na ordem de preferência: a planta pula a que cai
-	 * num posto), a altura H (a mediana do chão cru medido), a folga da cidade, os candidatos recusados antes, as medidas do chão cru e
-	 * a semente (com o sal da pista).
+	 * Predio.Frente: 0 norte, 1 sul, 2 leste, 3 oeste: a porta olha para a pista), o lado do pátio onde fica o hangar (+1 ou −1 em u; a
+	 * porta da trilha sai do outro), o ARRANJO (onde ficam o hangar e a porta), as TRILHAS candidatas ({o x e o z da porta, o x e o z da
+	 * junção na beira da rodovia}, na ordem de preferência: a planta pula a que cai num posto), a altura H (a mediana do chão cru medido),
+	 * a folga da cidade, os candidatos recusados antes, as medidas do chão cru e a semente (com o sal da pista).
 	 * <p>
 	 * As coordenadas locais: u ao longo do eixo, v de través, positivo para o pátio; a coluna (x, z) conta pelo meio, (x + 0,5, z + 0,5).
 	 */
@@ -191,6 +231,7 @@ public final class Pistas {
 		private final int[] lote;
 		private final int frente;
 		private final int ladoDoHangar;
+		private final Arranjo arranjo;
 		private final List<double[]> trilhas;
 		private final int altura;
 		private final int folga;
@@ -203,8 +244,8 @@ public final class Pistas {
 		private final double nz;
 
 		public Sitio(Povoado cidade, double cx, double cz, double angulo, int lado, int comprimento, int meia, double uPatio, int larguraDoPatio,
-				int fundoDoPatio, int[] lote, int frente, int ladoDoHangar, List<double[]> trilhas, int altura, int folga, int recusados, int medidas,
-				long semente) {
+				int fundoDoPatio, int[] lote, int frente, int ladoDoHangar, Arranjo arranjo, List<double[]> trilhas, int altura, int folga,
+				int recusados, int medidas, long semente) {
 			this.cidade = cidade;
 			this.cx = cx;
 			this.cz = cz;
@@ -218,6 +259,7 @@ public final class Pistas {
 			this.lote = lote.clone();
 			this.frente = frente;
 			this.ladoDoHangar = ladoDoHangar;
+			this.arranjo = arranjo;
 			List<double[]> t = new ArrayList<>();
 			for (double[] d : trilhas) {
 				t.add(d.clone());
@@ -290,6 +332,31 @@ public final class Pistas {
 		/** De que lado do pátio (em u: +1 ou −1) fica o hangar; a porta da trilha fica no outro. */
 		public int ladoDoHangar() {
 			return this.ladoDoHangar;
+		}
+
+		/** O arranjo sorteado (onde ficam o hangar e a porta da trilha). */
+		public Arranjo arranjo() {
+			return this.arranjo;
+		}
+
+		/** O hangarzinho fica do outro lado da pista (e não no pátio)? */
+		public boolean hangarDoOutroLado() {
+			return this.arranjo.outroLado();
+		}
+
+		/** O lote do hangarzinho na conta local: {u0, u1, v0, v1} (a caixa dos quatro cantos dele). */
+		public double[] loteLocal() {
+			double[] c = {Double.MAX_VALUE, -Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE};
+			for (double[] q : new double[][] {{this.lote[0], this.lote[1]}, {this.lote[2] + 1, this.lote[1]}, {this.lote[0], this.lote[3] + 1},
+					{this.lote[2] + 1, this.lote[3] + 1}}) {
+				double u = this.u(q[0], q[1]);
+				double v = this.v(q[0], q[1]);
+				c[0] = Math.min(c[0], u);
+				c[1] = Math.max(c[1], u);
+				c[2] = Math.min(c[2], v);
+				c[3] = Math.max(c[3], v);
+			}
+			return c;
 		}
 
 		/** As trilhas candidatas {px, pz, jx, jz} (a porta no pátio e a junção na beira da rodovia), na ordem de preferência. */
@@ -443,6 +510,7 @@ public final class Pistas {
 			StringBuilder t = new StringBuilder(String.format(Locale.ROOT, "%d,%d %.6f,%.6f %.6f %d %d %d %.3f %d %d %s %d %d %d %d", this.cidade.x(),
 					this.cidade.z(), this.cx, this.cz, this.angulo, this.lado, this.comprimento, this.meia, this.uPatio, this.larguraDoPatio,
 					this.fundoDoPatio, Arrays.toString(this.lote), this.frente, this.ladoDoHangar, this.altura, this.folga));
+			t.append(' ').append(this.arranjo);
 			for (double[] d : this.trilhas) {
 				t.append(' ').append(Arrays.toString(d));
 			}
@@ -625,6 +693,9 @@ public final class Pistas {
 		double giro = this.dado(s, 0, C_GIRO) * 22.5;
 		double desvio = (this.dado(s, 0, C_ANGULO) * 2 - 1) * 15;
 		int preferida = Math.min(FOLGAS.length - 1, (int) (this.dado(s, 0, C_FOLGA) * FOLGAS.length));
+		Arranjo arranjo = new Arranjo(this.dado(s, 0, C_ARRANJO) < CHANCE_DO_OUTRO_LADO, this.dado(s, 1, C_ARRANJO) < CHANCE_DO_LADO_DA_RODOVIA,
+				this.dado(s, 2, C_ARRANJO), this.dado(s, 3, C_ARRANJO), this.dado(s, 4, C_ARRANJO), this.dado(s, 5, C_ARRANJO) < CHANCE_PORTA_NA_LATERAL,
+				this.dado(s, 6, C_ARRANJO));
 		int recusados = 0;
 		int[] medidas = {0};
 		int noChao = 0;
@@ -634,7 +705,8 @@ public final class Pistas {
 				for (double gira : EIXOS) {
 					CONTAGEM.incrementAndGet(M_CANDIDATO);
 					double angulo = Math.toRadians(rumo + gira + desvio);
-					Sitio cand = this.posicionar(c, s, Math.toRadians(rumo), angulo, comprimento, meia, largura, fundo, hangar, FOLGAS[f], ob, recusados);
+					Sitio cand = this.posicionar(c, s, Math.toRadians(rumo), angulo, comprimento, meia, largura, fundo, hangar, arranjo, FOLGAS[f], ob,
+							recusados);
 					int motivo = cand == null ? M_SEM_ESTRADA : this.motivo(cand, ob);
 					if (motivo < 0) {
 						if (noChao >= TENTATIVAS_DO_CHAO) {
@@ -645,7 +717,7 @@ public final class Pistas {
 						int h = this.medirChao(cand, medidas);
 						if (h != Integer.MIN_VALUE) {
 							return montar(c, cand.cx, cand.cz, cand.angulo, cand.lado, comprimento, meia, cand.uPatio, largura, fundo, hangar,
-									cand.ladoDoHangar, cand.trilhas, h, FOLGAS[f], recusados, medidas[0], s);
+									cand.ladoDoHangar, arranjo, cand.trilhas, h, FOLGAS[f], recusados, medidas[0], s);
 						}
 						motivo = M_CHAO;
 					}
@@ -659,12 +731,12 @@ public final class Pistas {
 
 	/**
 	 * O candidato: o meio da pista no rumo (radianos, da cidade para a pista), empurrado até a faixa (alargada de ESPACO_DO_PATIO de
-	 * través) ficar a raio + folga do centro (busca binária); o pátio do lado da rodovia mais perto, no u mais perto dela; a porta da
-	 * trilha no canto do fundo do pátio que fica do lado da rodovia (ao longo de u), e o lote do hangar no outro canto (a frente para a
-	 * pista); as trilhas candidatas (trilhas). Null sem rodovia ao alcance da trilha.
+	 * través) ficar a raio + folga do centro (busca binária); o pátio do lado da rodovia mais perto, no u mais perto dela; o hangar no
+	 * canto do pátio de longe da rodovia (ao longo de u; o do lado dela, com o arranjo) ou do outro lado da pista, e a porta da trilha do
+	 * outro lado do hangar (portas); as trilhas candidatas de cada porta, na ordem (trilhas). Null sem rodovia ao alcance da trilha.
 	 */
 	private Sitio posicionar(Povoado c, long s, double rumo, double angulo, int comprimento, int meia, int largura, int fundo, int[] hangar,
-			int folga, Obstaculos ob, int recusados) {
+			Arranjo arranjo, int folga, Obstaculos ob, int recusados) {
 		double mf = comprimento / 2.0 + CABECEIRA;
 		double hv = meia + 0.5 + ACOSTAMENTO + ESPACO_DO_PATIO;
 		double alfa = rumo - angulo;
@@ -684,8 +756,8 @@ public final class Pistas {
 		double cx = c.x() + 0.5 + Math.cos(rumo) * hi;
 		double cz = c.z() + 0.5 + Math.sin(rumo) * hi;
 		// a rodovia mais perto da faixa (fora das cidades): o lado do pátio e o u dele
-		Sitio base = new Sitio(c, cx, cz, angulo, 1, comprimento, meia, 0, largura, fundo, new int[] {0, 0, 0, 0}, 0, 1, List.of(), 0, folga,
-				recusados, 0, s);
+		Sitio base = new Sitio(c, cx, cz, angulo, 1, comprimento, meia, 0, largura, fundo, new int[] {0, 0, 0, 0}, 0, 1, arranjo, List.of(), 0,
+				folga, recusados, 0, s);
 		double[] perto = this.rodoviaMaisPerto(base, cx, cz, TRILHA_MAXIMA + fundo, ob, true);
 		if (perto == null) {
 			return null;
@@ -694,22 +766,32 @@ public final class Pistas {
 		double limiteDoPatio = comprimento / 2.0 - largura / 2.0 - 6;
 		double uDaRodovia = base.u(perto[0], perto[1]);
 		double uPatio = Math.max(-limiteDoPatio, Math.min(limiteDoPatio, uDaRodovia));
-		int ladoDoHangar = uDaRodovia >= uPatio ? -1 : 1;
-		Sitio comLote = montar(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, hangar, ladoDoHangar, List.of(), 0, folga,
+		int ladoDoHangar = (uDaRodovia >= uPatio ? -1 : 1) * (arranjo.ladoDaRodovia() ? -1 : 1);
+		Sitio comLote = montar(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, hangar, ladoDoHangar, arranjo, List.of(), 0,
+				folga, recusados, 0, s);
+		List<double[]> trilhas = new ArrayList<>();
+		for (double[] porta : portas(comLote)) {
+			trilhas.addAll(this.trilhas(comLote, porta, ob));
+		}
+		return montar(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, hangar, ladoDoHangar, arranjo, trilhas, 0, folga,
 				recusados, 0, s);
-		List<double[]> trilhas = this.trilhas(comLote, porta(comLote), ob);
-		return montar(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, hangar, ladoDoHangar, trilhas, 0, folga, recusados, 0, s);
 	}
 
 	/**
-	 * O SÍTIO montado (a conta do lote do hangarzinho: a frente para a pista, a direção cardeal mais perto de −v; no canto do fundo do pátio
-	 * do lado do hangar, a 3 da beira; 'hangar': {a frente, o fundo} do lote). Público: os testes montam sítios sintéticos por aqui.
+	 * O SÍTIO montado: a conta do lote do hangarzinho ('hangar': {a frente, o fundo} do lote), pelo ARRANJO: no pátio, no canto do fundo
+	 * do lado 'ladoDoHangar' (em u), a RECUO_DO_LADO da lateral e a RECUO_DO_FUNDO do fundo (sorteados; a frente do lote a FRENTE_DO_HANGAR
+	 * da faixa, no mínimo), a porta para a pista (a direção cardeal mais perto de −v); do outro lado da pista, a caixa dele a 1 da beira da
+	 * faixa (com o arredondamento do lote, a margem dele ainda encosta nela: o núcleo segue inteiro até a pista), no u sorteado a até a
+	 * largura do pátio / 2 + ALEM_DO_PATIO do meio do pátio, a porta para a pista (+v). Público: os testes montam sítios sintéticos por
+	 * aqui (o Arranjo.CANTO dá o arranjo de antes).
 	 */
 	public static Sitio montar(Povoado c, double cx, double cz, double angulo, int lado, int comprimento, int meia, double uPatio, int largura,
-			int fundo, int[] hangar, int ladoDoHangar, List<double[]> trilhas, int altura, int folga, int recusados, int medidas, long s) {
+			int fundo, int[] hangar, int ladoDoHangar, Arranjo arranjo, List<double[]> trilhas, int altura, int folga, int recusados, int medidas,
+			long s) {
 		Sitio semLote = new Sitio(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, new int[] {0, 0, 0, 0}, 0, ladoDoHangar,
-				List.of(), 0, folga, recusados, 0, s);
-		double[] paraAPista = semLote.direcao(0, -1);
+				arranjo, List.of(), 0, folga, recusados, 0, s);
+		boolean outro = arranjo.outroLado();
+		double[] paraAPista = semLote.direcao(0, outro ? 1 : -1);
 		int frente = Math.abs(paraAPista[0]) >= Math.abs(paraAPista[1]) ? (paraAPista[0] > 0 ? 2 : 3) : (paraAPista[1] > 0 ? 1 : 0);
 		boolean deFrenteEmX = frente == 0 || frente == 1;
 		int sx = deFrenteEmX ? hangar[0] : hangar[1];
@@ -719,19 +801,63 @@ public final class Pistas {
 		double extU = sx / 2.0 * Math.abs(eu[0]) + sz / 2.0 * Math.abs(eu[1]);
 		double extV = sx / 2.0 * Math.abs(ev[0]) + sz / 2.0 * Math.abs(ev[1]);
 		double[] p = semLote.patio();
-		double uH = uPatio + ladoDoHangar * (largura / 2.0 - 3 - extU);
-		double vH = p[3] - 3 - extV;
+		double uH;
+		double vH;
+		if (outro) {
+			double limite = comprimento / 2.0 - 10 - extU;
+			uH = Math.max(-limite, Math.min(limite, uPatio + (2 * arranjo.ao() - 1) * (largura / 2.0 + ALEM_DO_PATIO)));
+			vH = -(semLote.meiaDaFaixa() + 1 + extV);
+		} else {
+			double doLado = RECUO_DO_LADO[0] + (RECUO_DO_LADO[1] - RECUO_DO_LADO[0]) * arranjo.doLado();
+			double maisFundo = Math.max(RECUO_DO_FUNDO, fundo - 2 * extV - FRENTE_DO_HANGAR);
+			double doFundo = RECUO_DO_FUNDO + (maisFundo - RECUO_DO_FUNDO) * arranjo.doFundo();
+			uH = uPatio + ladoDoHangar * (largura / 2.0 - doLado - extU);
+			vH = p[3] - doFundo - extV;
+		}
 		double[] meioDoLote = semLote.noMundo(uH, vH);
 		int lx0 = (int) Math.round(meioDoLote[0] - sx / 2.0);
 		int lz0 = (int) Math.round(meioDoLote[1] - sz / 2.0);
 		int[] lote = {lx0, lz0, lx0 + sx - 1, lz0 + sz - 1};
-		return new Sitio(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, lote, frente, ladoDoHangar, trilhas, altura, folga,
-				recusados, medidas, s);
+		return new Sitio(c, cx, cz, angulo, lado, comprimento, meia, uPatio, largura, fundo, lote, frente, ladoDoHangar, arranjo, trilhas, altura,
+				folga, recusados, medidas, s);
 	}
 
-	/** A porta da trilha: no canto do fundo do pátio do outro lado do hangar, a 6 da beira. */
+	/** A porta do canto (a de antes, e a reserva de toda pista): no canto do fundo do pátio do outro lado do hangar, a FOLGA_DA_PORTA da beira. */
 	public static double[] porta(Sitio s) {
-		return s.noMundo(s.uPatio() - s.ladoDoHangar() * (s.larguraDoPatio() / 2.0 - 6), s.patio()[3]);
+		return s.noMundo(s.uPatio() - s.ladoDoHangar() * (s.larguraDoPatio() / 2.0 - FOLGA_DA_PORTA), s.patio()[3]);
+	}
+
+	/**
+	 * As PORTAS da trilha, na ordem de preferência: a sorteada pelo arranjo (na LATERAL do pátio do outro lado do hangar, num v de
+	 * PORTA_NA_LATERAL; ou num ponto do FUNDO, de FOLGA_DA_PORTA do canto até FOLGA_DA_PORTA do hangar, medido pelos cantos do lote) e,
+	 * se for outra, a do canto (porta): quando a trilha da sorteada não serve (atravessaria o pátio até a rodovia), a do canto ainda serve.
+	 */
+	public static List<double[]> portas(Sitio s) {
+		Arranjo a = s.arranjo();
+		double[] p = s.patio();
+		int e = -s.ladoDoHangar();
+		double largura = s.larguraDoPatio();
+		List<double[]> saida = new ArrayList<>();
+		if (a.portaNaLateral()) {
+			double v0 = p[2] + PORTA_NA_LATERAL[0];
+			double v1 = p[3] - PORTA_NA_LATERAL[1];
+			saida.add(s.noMundo(s.uPatio() + e * largura / 2.0, v0 + (v1 - v0) * a.ondeDaPorta()));
+		} else {
+			// o fundo livre, medido do canto do lado da porta: até o hangar (o canto do lote mais perto daquele canto) menos a folga
+			double livre = largura - FOLGA_DA_PORTA;
+			if (!a.outroLado()) {
+				double[] l = s.loteLocal();
+				double perto = e > 0 ? s.uPatio() + largura / 2.0 - l[1] : l[0] - (s.uPatio() - largura / 2.0);
+				livre = Math.min(livre, perto - FOLGA_DA_PORTA);
+			}
+			double d = FOLGA_DA_PORTA + Math.max(0, livre - FOLGA_DA_PORTA) * a.ondeDaPorta();
+			saida.add(s.noMundo(s.uPatio() + e * (largura / 2.0 - d), p[3]));
+		}
+		double[] canto = porta(s);
+		if (Math.hypot(canto[0] - saida.get(0)[0], canto[1] - saida.get(0)[1]) > 1) {
+			saida.add(canto);
+		}
+		return saida;
 	}
 
 	/**
