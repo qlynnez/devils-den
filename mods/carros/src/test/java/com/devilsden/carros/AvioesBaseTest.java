@@ -90,19 +90,29 @@ class AvioesBaseTest {
 		return e == null || (extras & t.bit(e.substring(6))) != 0;
 	}
 
-	/** O papel de cada tipo de avião na família. */
+	/**
+	 * O papel de cada tipo de avião na família dele (⛑ 08/10/2026, M4A2b: em todas as famílias registradas, não só no jato_medio; os
+	 * testes da geometria do jato, a cinta e a fuligem pela altura da casca, ficam só nele: ehDoJato).
+	 */
 	private static Papel papel(TipoDeCarro t) {
-		if (JM.toneis().contains(t)) {
-			return Papel.TONEL;
-		}
-		for (int n : JM.comprimentos()) {
-			for (FamiliaDeAviao.Secao s : JM.secoes(n)) {
-				if (s.tipo() == t) {
-					return s.papel();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (f.toneis().contains(t)) {
+				return Papel.TONEL;
+			}
+			for (int n : f.comprimentos()) {
+				for (FamiliaDeAviao.Secao s : f.secoes(n)) {
+					if (s.tipo() == t) {
+						return s.papel();
+					}
 				}
 			}
 		}
 		throw new IllegalArgumentException(t + " sem papel na família");
+	}
+
+	/** O tipo é do jato_medio (a casca de 31,5 px e o eixo em 62: as contas da cinta e da fuligem pela altura são dele)? */
+	private static boolean ehDoJato(TipoDeCarro t) {
+		return JM.tipos().contains(t);
 	}
 
 	private static Montagem.Acabamento acabamento() {
@@ -1637,7 +1647,7 @@ class AvioesBaseTest {
 		// blocos: a crítica, 13); e a montagem liga uma só por junta, a da ponta de trás da seção da frente
 		List<String> problemas = new ArrayList<>();
 		for (TipoDeCarro t : avioes()) {
-			if (!papel(t).daFuselagem()) {
+			if (!papel(t).daFuselagem() || !ehDoJato(t)) {
 				continue;
 			}
 			problemas.addAll(cintas(t, cubos(t)));
@@ -2076,7 +2086,9 @@ class AvioesBaseTest {
 			if (laranjaNoDestroco < 0.9 * marcados) {
 				problemas.add(t + ": o destroço com só " + laranjaNoDestroco + " de " + marcados + " texels laranja (a tinta)");
 			}
-			if (papel(t).daFuselagem() && (cobertura < DESTROCO_COBRE || mancha < DESTROCO_MANCHA)) {
+			// a maior mancha em texels só no jato (as seções pequenas do intermunicipal, M4A2b, têm a camada 4 de 2.000 a 4.000 texels:
+			// o IntermunicipalTest confere a mancha pela parte da camada)
+			if (papel(t).daFuselagem() && (cobertura < DESTROCO_COBRE || ehDoJato(t) && mancha < DESTROCO_MANCHA)) {
 				problemas.add(String.format(Locale.ROOT, "%s: o destroço leve (cobre %.1f%%, a maior mancha %d)", t, 100 * cobertura, mancha));
 			}
 		}
@@ -2281,7 +2293,7 @@ class AvioesBaseTest {
 			double parte = comum(fuligem, FULIGEM_FATOR, destroco, 2, pintura);
 			int mancha = maiorMancha(fuligem, AvioesBaseTest::grossa);
 			String alturas = "";
-			if (papel(t).daFuselagem()) {
+			if (papel(t).daFuselagem() && ehDoJato(t)) {
 				double[] f = fuligemPelaAltura(t, fuligem, FULIGEM_FATOR, pintura);
 				alturas = String.format(Locale.ROOT, "; nas placas, acima das janelas %.1f%%, abaixo %.1f%%, embaixo %.1f%%, toda a casca %.1f%%",
 						100 * f[0], 100 * f[1], 100 * f[2], 100 * f[3]);

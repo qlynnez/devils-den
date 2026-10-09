@@ -321,6 +321,150 @@ em degraus; agora a cena 2 é a muita) e
    nenhuma mancha laranja grande, a camada 4 cinza e em meia resolução, a 5 cinza, em um quarto, sem laranja, subindo e longe da
    mancha do destroço) e o build; a vitrine aceita a família pelo id.
 
+## O intermunicipal (M4A2b, 08/10/2026: o teco-teco, o bimotor e o turbo-hélice regional)
+
+O pedido do dono ([[../design/01-capitulo-1-ambientacao]], "Os ajustes vistos pelo dono, e o pedido do M4A2"): o intermunicipal,
+os voos de até uma hora, os aviões "teco-teco", com as cores e os modelos variados por tipo, a ferrugem, os amassados e a destruição
+literal. A parte b do plano faz as três famílias desse voo, no mod Carros, em cima da base do M4A2a (acima): o `teco_teco`, o
+`bimotor` e o `turboelice_regional`. Ainda **não há avião nos aeroportos** (quem põe é a parte e2); a vitrine mostra. **Tudo é
+proposta do agente.**
+
+### As famílias e as seções
+| família | referência (sem marca nem nome) | "comprimento" | seções (tipos) | o que varia |
+|---|---|---|---|---|
+| `teco_teco` | o Cessna 172 (8,28 x 11,0 x 2,72 m) e o 180 | 1 o triciclo, 2 a bequilha (parada de nariz ~9,4 graus para cima) | a ASA inteira (TONEL_ASA), a CABINE (NARIZ), a CAUDA: 3 seções, 5 tipos (a cabine e a cauda de cada modelo) | a hélice de 2 pás (o triciclo) ou de 3 (a bequilha); a polaina das rodas; a porta aberta; a lona rasgada |
+| `bimotor` | o Baron 58 (9,09 x 11,53 x 2,97 m) | 1 | os dois MOTORES, a ASA inteira com o trem principal (TONEL_ASA), a CABINE (NARIZ), a CAUDA: 5 seções, 4 tipos | os tanques das pontas; a hélice de cada motor; a porta de trás aberta |
+| `turboelice_regional` | o ATR 42 e o 72 (22,67 e 27,17 m de comprimento, 27,05 de envergadura, 7,65 de altura) | 1 e 2 tonéis | o NARIZ, os TONÉIS (a e b), o TONEL DA ASA (a carenagem da asa em cima, os sponsons dos trens embaixo), a CAUDA (a porta de trás com a escada embutida), a DERIVA com o profundor em T (meia escala), as ASAS (uma por lado: ASA_EXT), os MOTORES: 9 e 10 seções, 8 tipos | os 2 comprimentos; a hélice de 6 pás de cada motor; a escada; as pinturas das companhias |
+
+A ficha das três é o `FamiliasIntermunicipais` (GERADO por `python lab/veiculos/_intermunicipal.py --familia`; registrado no bloco
+de âncora da parte b do `FamiliasDeAviao`); as fichas dos 17 tipos ficam no bloco de âncora da parte b do `TipoDeCarro` (do
+`lab/tipos_java.py`), e cada tipo tem o seu `lab/veiculos/aviao_<tt|bm|tr>_<seção>.py` (o `META` literal). O "comprimento" do
+teco-teco é o MODELO (a Montagem só escolhe variante no papel TONEL, e o teco-teco não tem tonel). O ATR 42 usa a asa do 72 (uma asa
+só: a envergadura confere com a do 72).
+
+### Como funciona
+- **O casco dos pequenos:** os anéis de placas giradas do jato, mas com a seção em SUPERELIPSE (a meia largura, o y de baixo, o de
+  cima e o expoente: o "caixote arredondado" dos pequenos; `anel_poligonal` no `lab/veiculos/_intermunicipal.py`), 12 placas na
+  volta. O turbo-hélice usa o anel redondo do jato (30 placas, raio de 23 px) e a cinta das juntas.
+- **A ORDEM das seções na família** é o desempate do dono da célula disputada (`Montagem.donos`, acima: no empate de raios, a ordem
+  menor ganha). Nos pequenos, a asa inteira passa por cima da cabine (o teco-teco) ou por baixo (o bimotor), na mesma coluna: ela
+  vem antes da cabine na lista, e os motores do bimotor antes da asa (a ponta da asa encosta na coluna do meio do motor). Com a cabine
+  primeiro, a asa perdia a única célula da coluna do meio dela (no capotado, no de nariz no chão e no rumo de 90 graus). A casca (a
+  cabine e a cauda) segue da frente para trás.
+- **A asa inteira dos pequenos** (as duas metades numa seção só, no papel TONEL_ASA): as formas são as da fuselagem, com o desenho
+  da asa: o teto "sem_coroa" é a LONA RASGADA (a pele de cima em farrapos, as nervuras e a longarina à mostra), o "afundado" é a pele
+  afundada, a frente e a traseira "ruptura" são os bordos rasgados, os lados (a pele de baixo de cada metade) a mossa e o raspado.
+  Por quê: a tabela das formas é por PAPEL (o `AmassadoDoAviao` e o `FORMAS_AVIAO`), e uma forma nova na asa do jato mudaria o
+  modelo do jato (os 31 de antes e o jato médio ficam byte a byte iguais). A asa inteira fica em meia escala (as medidas pares: a
+  ímpar cresce 1 px e encostava na vizinha). O desgaste dela é o da pele, e a fuligem conta da raiz pelo |x| (o remendo
+  `_remendar_fuligem`: só para a asa inteira). O "papel" do `META` dela é ASA_INTEIRA (não é casca: o `lab/tipos_java.py` não corta
+  as caixas nas pontas da seção, o que em meia escala cortava a corda pela metade).
+- **A HÉLICE** (a crítica do M4A2, 10, e o pedido: "inteira, torta ou sem"): nos MOTORES, ela mora no grupo `porta_direita` (o motor
+  não tem porta): a hélice que falta é a "porta que falta" da ficha (o `CarroRenderer` e o `DesenhoDoModelo` já escondem), e a torta é
+  a forma "bocal_amassado" da frente (as pás dobradas para trás na raiz, uma delas mais). No teco-teco, a hélice fica na frente da
+  cabine: a torta é a "radome_rachado" e a que falta é a "radome_arrancado" (o capô arrancado, o motor de 4 cilindros à mostra). Assim
+  o avião que a Montagem monta sem nada a mais já tem a hélice inteira.
+- **O trem do teco-teco** fica todo na cabine: o "trem" (que a Montagem liga) tem o do nariz e as molas do principal; o "trem_quebrado"
+  é o trem inteiro com a perna que quebrou (no triciclo, a do nariz deitada; na bequilha, a mola esquerda: o cavalo-de-pau). A
+  BEQUILHA (a roda da cauda) é da cauda da bequilha (fica com a cauda no destroço), e o apoio "roda_nariz" da bequilha é ela: a pose
+  "de rodas" das contas que não sabem do modelo (`Intermunicipais.apoiosDeRodas`) sai certa, de nariz para cima.
+- **A escada embutida do turbo-hélice:** a porta de trás da esquerda (a de embarque, com a soleira a 1,19 m: a escada do pátio não vai
+  nela, só a parada; o plano, 6.4) e o acessório "escada" (a porta deitada da soleira até o chão, os 5 degraus e o corrimão). A ficha
+  com a escada tira a porta (a "porta que falta" da esquerda).
+- **As pinturas:** o teco-teco e o bimotor têm as 12 PARTICULARES (`Intermunicipais.PARTICULARES`: o branco com a faixa 55%, o
+  colorido 30%, o amarelo-teco só na bequilha 10%, o metal 5%; o plano, 3.3), com os padrões da pintura 2 (a FAIXA dupla do lado, a
+  BARRIGA das duas cores, o CAPÔ, a DERIVA; as PONTAS das asas e do profundor), só cores e faixas. O turbo-hélice tem as das companhias
+  (`PinturasDeAviao`, a classe REGIONAL: a local da cidade, as nacionais, o arrendado). Quem escolhe tudo o que varia é o
+  `Intermunicipais.acabamento` (a pintura, a ferrugem e o vidro pelo grau, as rodas, a hélice de cada motor, a porta, a polaina, os
+  tanques, a lona rasgada e a escada), sempre por chance.
+- **O desgaste** é o do `_aviao.py` ("O desgaste", acima), com a geometria de cada família (a `RegraDoDesgaste` de cada seção); as
+  fontes dos escorridos da cauda dos pequenos ficam abaixo do profundor (no plano dele, o fio virava uma linha de ponta a ponta).
+- **A pose pelos 3 apoios** (`PoseNosApoios`), com os apoios do avião virado na família (o topo das asas, da deriva e do capô; os
+  sponsons e as hélices do turbo-hélice): o CAPOTADO do teco-teco (de rodas para cima, no topo das asas e da deriva; o centro de
+  massa decide se o capô encosta) e o PILONADO do triciclo (o nariz enterrado: o pilonado só para de pé com o nariz preso na terra
+  mole; o buraco de 2 blocos começa logo à frente das rodas principais, e a pose fica de nariz bem para baixo, nas rodas principais e
+  na hélice). A crítica do M4A2, 10.
+
+### A vitrine (VitrineIntermunicipal; [[05-ferramentas-de-teste]])
+`/dd aviao vitrine intermunicipal` limpa um pátio de 384 x 128 blocos a sudeste de quem chamou e põe as 20 cenas: o teco-teco
+triciclo (a pintura P1, a polaina, a porta aberta), o de bequilha (o amarelo-teco), o de nariz no chão, o cavalo-de-pau, o
+capotado, o pilonado (no buraco), o partido (a cauda arrancada), o destroçado (as três seções espalhadas, a lona rasgada) e o
+queimado; o bimotor com os tanques, com a perna quebrada, de barriga, destroçado e queimado; o turbo-hélice curto com a escada, o
+longo (a hélice direita que falta), o de nariz no chão, o partido, o destroçado e o queimado. `/dd aviao intermunicipal N VISTA DIST
+ALT` leva a câmera. O roteiro das fotos: `mods/dev/roteiros/m4a2b-intermunicipal.txt` (num mundo novo, teste_m4r).
+
+### Para a parte e2 e a integração
+- Os aviões destas famílias se montam com o `Intermunicipais.acabamento` (a e2 só soma as formas da cena por cima, com o
+  `Intermunicipais.com`); sem ele, a Montagem monta o avião de hélice inteira, sem polaina, sem tanque e sem escada.
+- O porte "teco_teco" do acidente (a planta, [[12-os-aeroportos]]) já tem família; a AVIACAO_GERAL usa o teco-teco (o triciclo ou a
+  bequilha) e o bimotor; o D2 dela (o virado pelo vento, o capotado de nariz) usa o capotado e o pilonado acima (o pilonado, só no
+  triciclo, pede o chão mole: o buraco à frente das rodas principais, ou o nariz "meio enterrado").
+- O partido da vitrine põe a traseira de barriga com os cantos DESENHADOS da seção rasgada como guardas também (as chapas da
+  ruptura saem das caixas para baixo); a e2 faz o mesmo (`DesenhoDoModelo.cantosDesenhados`).
+- Fora dos arquivos da parte, esta parte mexeu em: o `AvioesBaseTest` (o papel de cada tipo em todas as famílias; a cinta, a fuligem
+  pela altura e a maior mancha do destroço em texels ficam só no jato: `ehDoJato`), uma linha no `DevilsDenDev` (o registro da
+  vitrine) e os blocos de âncora da parte b. Ficam para a integração: a tabela das ferramentas do `01-ambiente.md` (o
+  `_intermunicipal.py`, com o `--familia` e o `--previa FAMILIA --n N`), o 00-mapa e a memória.
+
+### Medido (08/10/2026)
+Na conta (o IntermunicipalTest, 15 testes, cada um com a prova de que sabe falhar; o AvioesBaseTest, que passa por todas as famílias
+registradas; o VitrineIntermunicipalTest), sem o jogo:
+- **As medidas** (o desenho do avião de rodas, de fora a fora; a referência entre parênteses, a tolerância 3%): o teco-teco 8,31 x
+  11,00 x 2,75 m (8,28 x 11,0 x 2,72) nos dois modelos (a bequilha, 2,59 m de altura, de nariz para cima); o bimotor 9,25 x 11,48 x
+  3,02 m (9,09 x 11,53 x 2,97); o turbo-hélice curto 22,86 x 27,00 x 7,75 m (22,67 x 27,05 x 7,65: a fuselagem de 22,0 m, e o
+  profundor em T passa 0,75 m do fim do cone) e o longo 27,36 x 27,00 x 7,75 m (27,17).
+- **Os 3 apoios de rodas** (`Intermunicipais.apoiosDeRodas`) a menos de 0,05 bloco do chão, no chão plano e no torto: o triciclo, o
+  bimotor e os dois turbo-hélices retos (0,00 grau); a bequilha de nariz 9,37 graus para cima (o plano: de 9 a 12).
+- **O capotado** (o topo das asas e da deriva): o triciclo de rolagem 180, inclinação -4,65, o desenho 0,12 bloco acima do chão; a
+  bequilha, 180 e -1,49, a 0,06. **O pilonado** do triciclo (o buraco de 2 blocos à frente das rodas principais): o nariz 56,9
+  graus para baixo, no canto da caixa da hélice e nas duas rodas principais, o desenho a 0,12 bloco.
+- **A textura:** 12,78 MB (o teco-teco 3,33, o bimotor 2,05, o turbo-hélice 7,40), abaixo do teto da parte (15 MB; o plano, 7.1).
+- **As juntas da fuselagem:** 90 juntas conferidas na conta do jogo, o pior canto a 0,0044 px do par.
+- **O acabamento** (9.000 aviões): a lona rasgada em 35% dos teco-tecos, a hélice torta em 33% e a que falta em 26%, a polaina em 44%,
+  a porta aberta em 10%; os tanques em 29% dos bimotores; a escada em 22% dos turbo-hélices; as 12 particulares de 153 a 343 vezes
+  em 3.000 (nenhuma acima de 20%).
+- **A vitrine:** as 20 cenas, 111 seções, cada uma com o bloco do meio; o desenho de 0,02 bloco dentro do chão (o destroçado,
+  ENTERRADA) a 0,12 no ar; nenhum par de seções com as caixas cruzadas.
+- **Os 31 tipos de antes e o jato médio** saem byte a byte iguais do gerador: o `lab/gera_carros.py` inteiro, rodado de novo numa
+  pasta à parte com o `_intermunicipal.py` carregado (o remendo da fuligem junto), deu os 513 arquivos iguais aos do mod, e os 336
+  de antes da parte não mudaram (o sha256 de cada um).
+
+### O que o dono decide
+- **P1, o orçamento de textura:** o intermunicipal mede 12,78 MB de textura, abaixo do teto da parte (15 MB); a soma com o jato médio e
+  as partes c e d é a conta do P1.
+- Os modelos (o triciclo e a bequilha do teco-teco, o bimotor, o turbo-hélice em 2 comprimentos), as 12 pinturas particulares, a lona
+  rasgada, o capotado e o pilonado: tudo proposta do agente, à espera das fotos do roteiro m4a2b.
+
+### O que medir no jogo (nada foi medido no jogo nesta parte)
+- O roteiro `m4a2b-intermunicipal.txt`: as pinturas particulares de perto (as duas cores sem letra), a hélice de 2, 3 e 6 pás (a
+  torta e a que falta), a lona rasgada de cima, a escada do turbo-hélice, o capotado e o pilonado apoiados (nada no ar nem dentro do
+  chão), o casco de 12 placas dos pequenos a 10 m (se a superelipse lê como a fuselagem do Cessna ou como um caixote) e o FPS da
+  vitrine (20 aviões, 111 seções).
+
+### Onde quebra, e como se percebe
+- **A hélice do motor some ou aparece onde não devia:** quem pôs a ficha usou a "porta que falta" do motor para outra coisa (a hélice
+  é a porta da direita); o `IntermunicipalTest.aHeliceInteiraTortaOuSem` pega.
+- **A bequilha de nariz reto, ou o teco-teco de pé na cauda:** a "roda_nariz" da bequilha deixou de ser a bequilha; o
+  `IntermunicipalTest.osTresApoiosDeRodasEncostamEABequilhaFicaDeNarizParaCima` pega (de 9 a 12 graus).
+- **O pilonado cai para trás ou fica no ar:** o buraco não está no chão da conta, ou começa atrás das rodas principais (elas caem
+  dentro); a prova do `oTecoTecoCapotadoEPilonadoPelosTresApoios` é o pilonado sem o buraco. O pilonado é do TRICICLO: a bequilha
+  (o centro de massa 2,2 m atrás das rodas principais) só pararia de nariz no chão acima de 67 graus, onde o spinner já não alcança o
+  fundo do buraco; ela volta para as rodas ou capota (proposta do agente: a e2 usa o capotado para a bequilha).
+- **Uma seção do avião sem o desenho (só a colisão):** a coluna do meio dela ficou com a vizinha; a ordem das seções na família
+  (a asa antes da cabine, os motores antes da asa) mudou, ou as caixas da cabine voltaram para a altura da asa (no teco-teco, o topo
+  delas em 27 px: no capotado, a primeira célula da cabine fica em cima da da asa); o `todaSecaoGanhaOBlocoDoMeioEmTodaPose` e o
+  `asFamiliasEstaoInteiras` pegam.
+- **As caixas de duas seções se cruzam** (a célula da junta com dois donos): a caixa fina cresce para 9 px e entra na vizinha (as
+  faixas iguais da asa do bimotor e da do turbo-hélice; a falta da asa no motor do bimotor é a meia largura do bloco do meio, 8), ou
+  a caixa do trem do bimotor volta para meio px abaixo das rodas (o avião de rodas de nariz 0,6 grau para baixo); o
+  `asCaixasDeSecoesVizinhasNaoSeCruzam` pega.
+- **Pontilhado entre a asa e a cabine do teco-teco:** a placa do alto da cabine voltou debaixo da asa; o
+  `nenhumaFacePintadaDeSecoesVizinhasNoMesmoPlano` pega.
+- **A asa dos pequenos com listras que brigam:** um trecho de medida ímpar na meia escala; o TrensTest (as faces pintadas no mesmo
+  plano) pega.
+- **Mudou o `_intermunicipal.py`:** gere os 17 tipos (`python lab/gera_carros.py aviao_tt_cabine ...`), as fichas (`python
+  lab/tipos_java.py ...`, no bloco b) e a família (`--familia`), e rode o IntermunicipalTest e o AvioesBaseTest.
+
 ## Medido
 
 ### Na conta (AvioesBaseTest, 33 testes, 08/10/2026; os 5 do desgaste no fim)
