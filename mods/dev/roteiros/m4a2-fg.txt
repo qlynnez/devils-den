@@ -4,13 +4,16 @@
 # (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé) fica plano: desde a revisão do mesmo dia, o corte e o aterro até 4
 # em CADA COLUNA dele e até 6 em cada coluna da volta smoothstep ao chão (pelos cantos das células de 4 do gerador); no relevo dos
 # testes, ~97% das quedas do ermo e ~91% das da aproximação acham lugar, de todo porte (48 lugares; a faixa da H1 até 7.000 da cabeceira,
-# num cone de 0,15 de lado).
-# Mundo NOVO (teste_m4t, a semente 20261003: as quedas só nascem em chunk novo, e o teste_m4s já tem as quedas da regra antiga).
-# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~4.300
-# medidas, ~10 s, e o "corte" mais ~7.500, ~15 s): saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos,
+# num cone de 0,15 de lado). Desde a segunda medida do jogo (09/10/2026, o teste_m4t: o campo de um teco-teco cortou 14, a vala das
+# fotos do teste_m4s), o CAMPO (o resto do núcleo e a borda) fica a até 3 do chão cru em cada coluna (o teto do campo).
+# Mundo NOVO (teste_m4u, a semente 20261003: as quedas só nascem em chunk novo; o teste_m4t pode ter as quedas sem o teto do campo, e o
+# teste_m4s as da regra antiga).
+# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~4.500
+# medidas, ~11 s, e o "corte" mais ~8.200, ~16 s): saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos,
 # por porte, por tipo e por lugar, a H1 e a H2: as sorteadas, as achadas, as sem lugar, os motivos de cada lugar recusado, com o
 # "chao_assento", o "chao_volta" e o "chao_degrau", e o corte e o aterro de cada achada nas células do gerador: o "maior_nos_cantos",
-# um piso, e o "teto_por_coluna") e saida/m4a2fg_pistas/pistas_contagem.json.
+# um piso, e o "teto_por_coluna", e os dois de cada pedaço, o "assento", a "volta" e o "campo", com o "teto_da_regra", 4, 6 e 3; o
+# esperado: nenhum acima do da regra, e as mesmas 12 de 15 achadas do teste_m4t) e saida/m4a2fg_pistas/pistas_contagem.json.
 # As fotos em DOIS LUGARES SÓ (gerar chunk longe é lento; o roteiro inteiro cabe nos 20 minutos do executor, a distância de visão 16):
 # A, a queda de JATO DO ERMO mais perto (a cena jato_ermo: o jato regional, o médio ou o largo, só a H2), e B, a queda da APROXIMAÇÃO
 # (a H1) mais perto dali. A é sempre do ermo e B sempre da aproximação: nunca a mesma queda (⛑ a revisão de 09/10/2026: com a cena
@@ -25,10 +28,11 @@
 # as fotos daquele lugar repetem as do anterior (ou mostram o ermo vazio, se for o A). As fotos das pistas de terra ficam no roteiro
 # m4a2g-pistas.txt (cada câmera delas é outro teleporte longe).
 # O que olhar: em A e em B, o assento plano debaixo do destroço principal e a volta dele ao chão sem paredão; o campo de destroços
-# descendo ou subindo a encosta (o sulco, as seções, as peças e os miúdos no chão de verdade, nada flutuando nem enterrado); os montes de
+# descendo ou subindo a encosta, deitado no chão de verdade, sem vala nem paredão de pedra ao lado (o sulco, as seções, as peças e os
+# miúdos no chão de verdade, nada flutuando nem enterrado); os montes de
 # areia na beira das meio cobertas; o chão queimado; nenhuma rodovia, trilha, cidade ou pista de terra perto. Cada "ir" diz no chat o
 # tipo, o porte, o avião, o fogo, o lugar e o chão.
-mundo teste_m4t 20261003
+mundo teste_m4u 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon

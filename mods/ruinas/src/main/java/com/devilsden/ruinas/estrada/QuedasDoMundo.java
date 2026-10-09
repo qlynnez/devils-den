@@ -9,6 +9,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicIntegerArray;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 import java.util.function.IntBinaryOperator;
 
@@ -52,10 +54,13 @@ import com.devilsden.ruinas.povoado.Terminais;
  * destroços segue o chão. Desde 09/10/2026 (a REGRA ASSENTOS, Regra; a medida do jogo desmentiu a regra do estudo), só o ASSENTO do
  * destroço principal fica plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé: segmentoDoAssento), com o corte e
  * o aterro até CORTE_DO_ASSENTO em cada coluna dele e até TETO_DA_VOLTA em cada coluna da volta smoothstep ao chão suavizado (pelos
- * cantos das células do gerador: CELULA_DO_GERADOR); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. A regra do estudo (o
- * núcleo inteiro variando até VARIACAO_DO_CHAO) ficou só para a medida (Regra.ESTUDO). O que o gerador cavou (as crateras, as ravinas)
- * é tapado, e as árvores saem. Na BORDA (12 blocos), a volta ao chão de antes (smoothstep). O corte e o aterro que sobram (o planejado
- * contra o cru) saem no /dd aviao contar e no /dd aviao quedas (corteNasCelulas: o piso e o teto de cada queda).
+ * cantos das células do gerador: CELULA_DO_GERADOR); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. Desde a segunda
+ * medida do jogo (09/10/2026), o CAMPO (o resto do núcleo e a borda) tem teto em cada coluna: o chão cru dela mais ou menos
+ * TETO_DO_CAMPO (o ChaoCru, medido sob demanda: os cantos das células e, onde eles não bastam, a coluna). A regra do estudo (o núcleo
+ * inteiro variando até VARIACAO_DO_CHAO) e a dos assentos sem o teto do campo ficaram só para a medida (Regra.ESTUDO e
+ * Regra.ASSENTOS_SEM_TETO). O que o gerador cavou (as crateras, as ravinas) é tapado, e as árvores saem. Na BORDA (12 blocos), a volta
+ * ao chão de antes (smoothstep). O corte e o aterro que sobram (o planejado contra o cru) saem no /dd aviao contar e no /dd aviao
+ * quedas (corteNasCelulas: o piso e o teto do assento, da volta e do campo de cada queda).
  * Por cima, a MARCA (marca): o SULCO na terra (o fundo de 1 ou 2, a terra jogada dos lados), o BURACO do nariz (o fundo plano, de 2
  * ou 3), as CRATERINHAS da cauda, a terra revirada em volta e o CHÃO QUEIMADO do fogo (BlocosDoAeroporto.CHAO_QUEIMADO). O mod
  * Carros lê o topo de cada coluna do núcleo pela mesma conta (topo).
@@ -103,9 +108,17 @@ public final class QuedasDoMundo {
 		/**
 		 * O JOGO desde 09/10/2026 (proposta do agente): o caminho segue o chão (a superfície é o chão cru suavizado, sem exigir o corredor
 		 * plano), e só o ASSENTO do destroço principal fica plano, com o corte e o aterro limitados; o degrau entre os nós vizinhos
-		 * continua limitado.
+		 * continua limitado. Desde a segunda medida do jogo do mesmo dia, o CAMPO (fora do assento e da volta) tem teto em cada coluna:
+		 * o chão cru dela mais ou menos TETO_DO_CAMPO.
 		 */
 		ASSENTOS,
+		/**
+		 * A REGRA DOS ASSENTOS SEM O TETO DO CAMPO, a do jogo até a segunda medida de 09/10/2026 (o mundo teste_m4t): fora do assento e
+		 * da volta, a superfície era a interpolação dos nós de 16, sem teto por coluna; no jogo, o campo de um teco-teco cortou 14 (a vala
+		 * de paredes em degrau das fotos do teste_m4s). Só a medida (a prova do teto do campo). A conferência do lugar só muda na volta (a
+		 * mistura do nível com o campo, com o teto ou sem): nos testes, os lugares são os mesmos da ASSENTOS.
+		 */
+		ASSENTOS_SEM_TETO,
 		/**
 		 * A REGRA DO ESTUDO (6.1), a do jogo até 09/10/2026: os nós da grade de 16 do núcleo inteiro variam até VARIACAO_DO_CHAO, mais o
 		 * DEGRAU_DO_CHAO entre vizinhos. Só a medida (a calibração do chão de mentira): no jogo, 5 de 8 quedas sorteadas ficaram sem lugar,
@@ -269,9 +282,9 @@ public final class QuedasDoMundo {
 	 * ⛑ 09/10/2026, a revisão: a primeira versão media o assento numa grade de 8 e a volta só nos nós de 16, e o par de um nó do assento
 	 * com um de fora não entrava no degrau; o limite valia só nos pontos medidos, e o relevo entre eles entrava inteiro (no relevo dos
 	 * testes, até 6 numa coluna do assento e da volta, 286 colunas do assento acima de 4). Fora do assento e da volta, a superfície é a
-	 * interpolação dos nós de 16 (como na regra do estudo): o corte e o aterro de lá são o relevo do gerador entre os nós, sem teto por
-	 * coluna (medir um teto custaria ~1 medida do chão cru a cada 16 colunas do núcleo inteiro); o /dd aviao contar e o /dd aviao quedas
-	 * ... corte medem o piso e o teto de cada queda (corteNasCelulas).
+	 * interpolação dos nós de 16 (como na regra do estudo) com o TETO_DO_CAMPO em cada coluna (desde a segunda medida do jogo, 09/10/2026:
+	 * sem ele, o relevo do gerador entre os nós entrava inteiro, e no jogo um campo cortou 14); a volta vai do nível ao campo com o teto. O
+	 * /dd aviao contar e o /dd aviao quedas ... corte medem o piso e o teto de cada pedaço, o assento, a volta e o campo (corteNasCelulas).
 	 * O raio do assento de cada porte (o teco-teco, o bimotor, o turbo-hélice, o jato regional, o médio e o largo): o do destroço principal
 	 * da queda inteira (a seção do tonel da asa e a busca de 10 em volta dela), o do avião partido da barriga (segmentoDoAssento: a meia
 	 * envergadura mais 2 e, ao longo do avião, o meio comprimento mais MAIS_NA_BARRIGA, o quanto as metades escorregam), o do buraco do
@@ -280,6 +293,21 @@ public final class QuedasDoMundo {
 	static final int CORTE_DO_ASSENTO = 4;
 	static final int MAIS_NA_VOLTA = 2;
 	static final int TETO_DA_VOLTA = CORTE_DO_ASSENTO + MAIS_NA_VOLTA;
+	/**
+	 * O TETO DO CAMPO (09/10/2026, a segunda medida do jogo; proposta do agente): fora do assento e da volta (o resto do núcleo e a borda),
+	 * a superfície planejada de cada coluna fica a até TETO_DO_CAMPO do chão cru dela: o chão suavizado (os nós de 16) onde ele já fica
+	 * perto, e o chão cru da coluna mais ou menos TETO_DO_CAMPO onde não fica (o campo deita no chão de verdade: o lado do suavizado). A
+	 * marca vai por cima (o sulco de 1 ou 2, a craterinha de 1 ou 2, a terra jogada de 1). ⛑ A medida (o mundo teste_m4t, a semente
+	 * 20261003, o /dd aviao quedas 32000 ... corte): sem o teto, o campo de uma queda de teco-teco cortou 14 nos cantos das células (o
+	 * teto da coluna, 15), e as outras ficaram até 6 nos cantos; nas fotos do teste_m4s, a queda de teco-teco com o corte de 14 era uma
+	 * vala estreita de paredes de pedra em degrau ao lado do avião: uma obra, e não uma queda (o dono: nada com cara de padrão). Quem certifica
+	 * a coluna são os cantos da célula do gerador (CELULA_DO_GERADOR): o chão cru dela fica entre o canto mais baixo e o mais alto, e se o
+	 * suavizado fica a até TETO_DO_CAMPO dos dois, nada a medir; senão, a coluna é medida (o ChaoCru, sob demanda). Por que 3 e não 2: a
+	 * célula certifica sem medir a coluna só se os cantos variam até 2 × TETO_DO_CAMPO; com 2, numa encosta de meio bloco por bloco quase
+	 * toda célula pede as 16 colunas (no relevo dos testes, a conferência do lugar 7% mais cara e o pior chunk de ~140 medidas, ~280 ms,
+	 * contra 1% e ~40 com o 3; no relevo serrilhado, ~190 contra ~130).
+	 */
+	static final int TETO_DO_CAMPO = 3;
 	static final int DEGRAU_DO_CAMINHO = 8;
 	static final double VOLTA_DO_ASSENTO = 12;
 	static final double[] ASSENTO_DA_QUEDA = {12, 13, 15, 16, 17, 20};
@@ -423,9 +451,118 @@ public final class QuedasDoMundo {
 	// ================================================================================================== a superfície
 
 	/**
+	 * O CHÃO CRU que a superfície planejada lê para o TETO_DO_CAMPO (09/10/2026): o chão cru num canto de célula do gerador (x e z
+	 * múltiplos de CELULA_DO_GERADOR) e o de uma coluna qualquer.
+	 */
+	interface Cru {
+		int canto(int x, int z);
+
+		int coluna(int x, int z);
+	}
+
+	/**
+	 * O CHÃO CRU DE UMA QUEDA (o teto do campo, 09/10/2026): o chão cru (Greide.chaoEm, ~2 ms cada medida no jogo) medido SOB DEMANDA e
+	 * guardado, os cantos das células do gerador numa grade que cobre o chão da queda (o núcleo e a borda) e as colunas que os cantos não
+	 * certificam (Superficie.campo). Começa com o que a conferência do lugar já mediu (semear). Conta pura: o chão cru é o do gerador, não
+	 * o do mundo (nenhum chunk precisa existir: o mod Carros pede a mesma conta antes deles), e não depende da ordem dos chunks; quem pede
+	 * primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número (as duas escritas são iguais). O ChaoDaQueda pede, num
+	 * chunk, os cantos das células dele (25) e as colunas que eles não certificam; o plano das cenas do mod Carros, os das colunas que ele
+	 * lê (~130 por queda no relevo dos testes). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17 colunas (~1.540 por
+	 * queda, ~3 s no jogo espalhados pelos chunks dela; o pior chunk, ~40 medidas, e no relevo serrilhado ~130: QuedasDoMundoTest,
+	 * oTetoDoCampoEOCusto).
+	 */
+	static final class ChaoCru implements Cru {
+		private static final int NAO_MEDIDO = Integer.MIN_VALUE;
+		private final Greide.Chao medidor;
+		private final int ci0;
+		private final int cj0;
+		private final int ni;
+		private final int nj;
+		private final AtomicIntegerArray cantos;
+		private final Map<Long, Integer> colunas = new ConcurrentHashMap<>();
+		private final AtomicLong medidas = new AtomicLong();
+
+		/** Os cantos das células com uma coluna na caixa {x0, z0, x1, z1} ficam guardados (os de fora são medidos de novo a cada pedido). */
+		ChaoCru(Greide.Chao medidor, int[] caixa) {
+			this.medidor = medidor;
+			this.ci0 = Math.floorDiv(caixa[0], CELULA_DO_GERADOR);
+			this.cj0 = Math.floorDiv(caixa[1], CELULA_DO_GERADOR);
+			this.ni = Math.floorDiv(caixa[2], CELULA_DO_GERADOR) + 2 - this.ci0;
+			this.nj = Math.floorDiv(caixa[3], CELULA_DO_GERADOR) + 2 - this.cj0;
+			this.cantos = new AtomicIntegerArray(this.ni * this.nj);
+			for (int k = 0; k < this.ni * this.nj; k++) {
+				this.cantos.set(k, NAO_MEDIDO);
+			}
+		}
+
+		/** Guarda o que já foi medido (a conferência do lugar): os pontos {chave(x, z): y}, os cantos e as colunas. */
+		void semear(Map<Long, Integer> pontos) {
+			for (Map.Entry<Long, Integer> e : pontos.entrySet()) {
+				int x = (int) (e.getKey() >> 32);
+				int z = (int) (long) e.getKey();
+				int k = this.indice(x, z);
+				if (k >= 0) {
+					this.cantos.set(k, e.getValue());
+				} else if (Math.floorMod(x, CELULA_DO_GERADOR) != 0 || Math.floorMod(z, CELULA_DO_GERADOR) != 0) {
+					this.colunas.putIfAbsent(e.getKey(), e.getValue());
+				}
+			}
+		}
+
+		/** O índice do canto (x, z) na grade, ou -1 (fora dela, ou não é canto). */
+		private int indice(int x, int z) {
+			if (Math.floorMod(x, CELULA_DO_GERADOR) != 0 || Math.floorMod(z, CELULA_DO_GERADOR) != 0) {
+				return -1;
+			}
+			int i = Math.floorDiv(x, CELULA_DO_GERADOR) - this.ci0;
+			int j = Math.floorDiv(z, CELULA_DO_GERADOR) - this.cj0;
+			return i < 0 || i >= this.ni || j < 0 || j >= this.nj ? -1 : i * this.nj + j;
+		}
+
+		private int medir(int x, int z) {
+			this.medidas.incrementAndGet();
+			return this.medidor.em(x, z);
+		}
+
+		@Override
+		public int canto(int x, int z) {
+			int k = this.indice(x, z);
+			if (k < 0) {
+				return this.medir(x, z);
+			}
+			int y = this.cantos.get(k);
+			if (y == NAO_MEDIDO) {
+				y = this.medir(x, z);
+				this.cantos.set(k, y);
+			}
+			return y;
+		}
+
+		@Override
+		public int coluna(int x, int z) {
+			if (Math.floorMod(x, CELULA_DO_GERADOR) == 0 && Math.floorMod(z, CELULA_DO_GERADOR) == 0) {
+				return this.canto(x, z);
+			}
+			Long chave = chave(x, z);
+			Integer y = this.colunas.get(chave);
+			if (y == null) {
+				y = this.medir(x, z);
+				Integer antes = this.colunas.putIfAbsent(chave, y);
+				y = antes != null ? antes : y;
+			}
+			return y;
+		}
+
+		/** As medidas do chão cru feitas aqui (sem as da conferência do lugar, que vieram no semear). */
+		long medidas() {
+			return this.medidas.get();
+		}
+	}
+
+	/**
 	 * A SUPERFÍCIE PLANEJADA (a conta da Queda.alvoLiso; desde 09/10/2026 também a da conferência da volta, antes da queda existir): os nós
-	 * do chão cru numa grade de PASSO_DO_CHAO, com a origem (gx0, gz0) e ni × nj nós (Integer.MIN_VALUE: não medido), e o assento (null na
-	 * regra do estudo).
+	 * do chão cru numa grade de PASSO_DO_CHAO, com a origem (gx0, gz0) e ni × nj nós (Integer.MIN_VALUE: não medido), o assento (null na
+	 * regra do estudo) e o chão cru do teto do campo (null na regra do estudo e na dos assentos sem o teto).
 	 */
 	static final class Superficie {
 		private final int gx0;
@@ -434,38 +571,74 @@ public final class QuedasDoMundo {
 		private final int gnz;
 		private final int[] nos;
 		private final Assento assento;
+		private final Cru cru;
 
 		/** 'grade' é {i0, j0, ni, nj}; 'nos' fica sendo o da superfície (os nós medidos depois entram nela). */
-		Superficie(int[] grade, int[] nos, Assento assento) {
+		Superficie(int[] grade, int[] nos, Assento assento, Cru cru) {
 			this.gx0 = grade[0];
 			this.gz0 = grade[1];
 			this.gnx = grade[2];
 			this.gnz = grade[3];
 			this.nos = nos;
 			this.assento = assento;
+			this.cru = cru;
 		}
 
-		/** A superfície planejada na coluna, arredondada (o y do bloco de cima). */
+		/**
+		 * A superfície planejada na coluna, arredondada (o y do bloco de cima): o campo (o chão suavizado com o teto) e, no assento, o
+		 * nível (na volta, a mistura smoothstep do nível com o campo).
+		 */
 		int alvoLiso(int x, int z) {
-			return (int) Math.round(this.valor(x + 0.5, z + 0.5));
-		}
-
-		/** A superfície planejada no ponto (sem arredondar): o chão suavizado e, no assento, o nível (na volta, a mistura smoothstep). */
-		double valor(double px, double pz) {
-			double s = this.suavizado(px, pz);
+			double px = x + 0.5;
+			double pz = z + 0.5;
 			Assento a = this.assento;
 			if (a == null) {
-				return s;
+				return (int) Math.round(this.suavizado(px, pz));
 			}
 			double d = a.distancia(px, pz) - a.raio();
 			if (d <= 0) {
 				return a.nivel();
 			}
+			double c = this.campo(x, z);
 			if (d >= a.volta()) {
-				return s;
+				return (int) Math.round(c);
 			}
 			double k = d / a.volta();
-			return a.nivel() + (s - a.nivel()) * k * k * (3 - 2 * k);
+			return (int) Math.round(a.nivel() + (c - a.nivel()) * k * k * (3 - 2 * k));
+		}
+
+		/**
+		 * O CAMPO na coluna (o TETO_DO_CAMPO, 09/10/2026): o chão suavizado, se o arredondado dele fica a até TETO_DO_CAMPO do chão cru
+		 * da coluna; senão, o chão cru da coluna mais (ou menos, o lado do suavizado) TETO_DO_CAMPO. O chão cru da coluna fica entre o canto
+		 * mais baixo e o mais alto da célula do gerador dela (CELULA_DO_GERADOR): se o arredondado fica a até TETO_DO_CAMPO dos dois, ele
+		 * serve sem medir a coluna (no relevo dos testes, quase sempre); senão, a coluna é medida (o chão cru da queda guarda). Abaixo do
+		 * canto mais baixo, só a boca de uma caverna que abre na superfície: um buraco a tapar, como as ravinas (o teto conta do canto mais
+		 * baixo; o campo não desce para dentro da caverna). Sem o chão cru (a regra do estudo, a dos assentos sem o teto), o suavizado.
+		 */
+		double campo(int x, int z) {
+			double s = this.suavizado(x + 0.5, z + 0.5);
+			Cru c = this.cru;
+			if (c == null) {
+				return s;
+			}
+			int r = (int) Math.round(s);
+			int n = CELULA_DO_GERADOR;
+			int x0 = Math.floorDiv(x, n) * n;
+			int z0 = Math.floorDiv(z, n) * n;
+			int y00 = c.canto(x0, z0);
+			int y10 = c.canto(x0 + n, z0);
+			int y01 = c.canto(x0, z0 + n);
+			int y11 = c.canto(x0 + n, z0 + n);
+			int baixo = Math.min(Math.min(y00, y10), Math.min(y01, y11));
+			int alto = Math.max(Math.max(y00, y10), Math.max(y01, y11));
+			if (r >= alto - TETO_DO_CAMPO && r <= baixo + TETO_DO_CAMPO) {
+				return s;
+			}
+			int y = Math.max(c.coluna(x, z), baixo);
+			if (Math.abs(r - y) <= TETO_DO_CAMPO) {
+				return s;
+			}
+			return r > y ? y + TETO_DO_CAMPO : y - TETO_DO_CAMPO;
 		}
 
 		/** O chão cru suavizado no ponto: a interpolação bilinear dos nós da grade em volta. */
@@ -541,11 +714,12 @@ public final class QuedasDoMundo {
 		private final int celulaX;
 		private final int celulaZ;
 		private final Superficie superficie;
+		private final ChaoCru cru;
 		private final Desgaste desgaste;
 
 		Queda(Onde onde, Tipo tipo, String porte, boolean internacional, long semente, long cidade, Forma forma, double tPrincipal, double raioDoFogo,
 				double inclinacao, List<Ponto> pontos, double sulcoAte, double meiaDoSulco, Sitio sitio, int celulaX, int celulaZ, int[] grade, int[] nos,
-				Assento assento, Desgaste desgaste) {
+				Assento assento, ChaoCru cru, Desgaste desgaste) {
 			this.onde = onde;
 			this.tipo = tipo;
 			this.porte = porte;
@@ -562,7 +736,8 @@ public final class QuedasDoMundo {
 			this.sitio = sitio;
 			this.celulaX = celulaX;
 			this.celulaZ = celulaZ;
-			this.superficie = new Superficie(grade, nos, assento);
+			this.superficie = new Superficie(grade, nos, assento, cru);
+			this.cru = cru;
 			this.desgaste = desgaste;
 		}
 
@@ -682,22 +857,31 @@ public final class QuedasDoMundo {
 		}
 
 		/**
-		 * A SUPERFÍCIE PLANEJADA na coluna: o chão cru suavizado (a interpolação bilinear dos nós da grade em volta do meio da coluna) e,
-		 * no ASSENTO, o nível dele (na volta, a mistura smoothstep dos dois), arredondada. Só no chão da queda (fora dele, o nó mais perto
-		 * que foi medido).
+		 * A SUPERFÍCIE PLANEJADA na coluna: o chão cru suavizado (a interpolação bilinear dos nós da grade em volta do meio da coluna) com o
+		 * TETO_DO_CAMPO (desde 09/10/2026: a até TETO_DO_CAMPO do chão cru da coluna; a primeira vez que se pede uma coluna, os cantos da
+		 * célula dela e às vezes ela mesma são medidos, e ficam guardados) e, no ASSENTO, o nível dele (na volta, a mistura smoothstep do
+		 * nível com o campo), arredondada. Só no chão da queda (fora dele, o nó mais perto que foi medido).
 		 */
 		public int alvoLiso(int x, int z) {
 			return this.superficie.alvoLiso(x, z);
 		}
 
-		/** A superfície planejada no ponto (sem arredondar): o chão suavizado e o assento. */
-		double superficie(double px, double pz) {
-			return this.superficie.valor(px, pz);
-		}
-
 		/** O chão cru suavizado no ponto: a interpolação bilinear dos nós da grade em volta. */
 		double suavizado(double px, double pz) {
 			return this.superficie.suavizado(px, pz);
+		}
+
+		/** O chão cru do teto do campo (medido sob demanda e guardado), ou null (a regra do estudo, a dos assentos sem o teto). */
+		ChaoCru chaoCru() {
+			return this.cru;
+		}
+
+		/**
+		 * As medidas do chão cru que o teto do campo já fez nesta queda (as do ChaoDaQueda, do mod Carros e do /dd; sem as da conferência
+		 * do lugar): o custo dele no jogo, ~2 ms cada.
+		 */
+		public long medidasDoCampo() {
+			return this.cru == null ? 0 : this.cru.medidas();
 		}
 
 		/**
@@ -713,7 +897,8 @@ public final class QuedasDoMundo {
 				return natural;
 			}
 			double k = f / BORDA;
-			return (int) Math.round(this.alvoLiso(x, z) + (natural - this.alvoLiso(x, z)) * k * k * (3 - 2 * k));
+			int liso = this.alvoLiso(x, z);
+			return (int) Math.round(liso + (natural - liso) * k * k * (3 - 2 * k));
 		}
 
 		/**
@@ -1232,8 +1417,10 @@ public final class QuedasDoMundo {
 		}
 		int[][] grade = new int[1][];
 		Assento[] assento = new Assento[1];
+		ChaoCru[] cru = new ChaoCru[1];
 		int[] porque = new int[1];
-		int[] nos = this.regra == Regra.ESTUDO ? this.medirChao(forma, grade, porque) : this.medirComAssento(forma, so, p, dir, grade, assento, porque);
+		int[] nos = this.regra == Regra.ESTUDO ? this.medirChao(forma, grade, porque)
+				: this.medirComAssento(forma, so, p, dir, grade, assento, cru, porque);
 		if (nos == null) {
 			this.contagem.incrementAndGet(M_CHAO);
 			this.contagem.incrementAndGet(porque[0]);
@@ -1244,7 +1431,7 @@ public final class QuedasDoMundo {
 		long cidade = proprio != null ? proprio.metropole().semente() : 0;
 		double inclinacao = so.tipo() == Tipo.NARIZ ? so.angulo() : 0;
 		return new Queda(so.onde(), so.tipo(), PORTES[so.porte()], internacional, so.semente(), cidade, forma, so.tPrincipal(), so.raioDoFogo(),
-				inclinacao, pontos, so.sulcoAte(), so.meiaDoSulco(), proprio, cx, cz, grade[0], nos, assento[0], this.desgaste);
+				inclinacao, pontos, so.sulcoAte(), so.meiaDoSulco(), proprio, cx, cz, grade[0], nos, assento[0], cru[0], this.desgaste);
 	}
 
 	// ================================================================================================== longe de quê
@@ -1542,10 +1729,13 @@ public final class QuedasDoMundo {
 	 *   nó de fora a mais de VOLTA_DO_ASSENTO do assento não era conferido contra nada; o suavizado entre os dois é caminho).
 	 * Na ordem do que reprova cedo: os cantos do assento (os da grade de 16 primeiro, depois os de 8 e os de 4), os nós da volta, as
 	 * colunas da volta (os nós que entram no suavizado delas medidos antes) e os nós do assento para fora, cada um conferido assim que é
-	 * medido. Cada ponto da grade de CELULA_DO_GERADOR é medido uma vez (o nó da grade de 16 também é um canto). Devolve os nós e, em
-	 * grade[0], {i0, j0, ni, nj}, e em assento[0] o assento; null se o chão não serve (em porque[0], o motivo).
+	 * medido. Cada ponto da grade de CELULA_DO_GERADOR é medido uma vez (o nó da grade de 16 também é um canto). Desde a segunda medida
+	 * do jogo (09/10/2026, a regra ASSENTOS), a volta vai do nível ao CAMPO com o teto (Superficie.campo: as colunas da volta que os
+	 * cantos não certificam são medidas aqui), e o que foi medido segue para o chão cru da queda (cru[0], o ChaoCru: o teto do campo,
+	 * sob demanda, no resto do chão). Devolve os nós e, em grade[0], {i0, j0, ni, nj}, em assento[0] o assento e em cru[0] o chão cru
+	 * (null na regra dos assentos sem o teto); null se o chão não serve (em porque[0], o motivo).
 	 */
-	private int[] medirComAssento(Forma f, Sorteio so, double[] p, double[] dir, int[][] grade, Assento[] assento, int[] porque) {
+	private int[] medirComAssento(Forma f, Sorteio so, double[] p, double[] dir, int[][] grade, Assento[] assento, ChaoCru[] cru, int[] porque) {
 		double comprimentoDoBuraco = COMPRIMENTO_DO_BURACO[so.porte()] + so.maisNoBuraco() * MAIS_NO_BURACO;
 		double[] sg = segmentoDoAssento(so.tipo(), so.porte(), comprimentoDoBuraco, p, dir);
 		double r = sg[4];
@@ -1595,7 +1785,28 @@ public final class QuedasDoMundo {
 		}
 		int nivel = Math.floorDiv(maior + menor, 2);
 		Assento a = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, nivel);
-		Superficie superficie = new Superficie(new int[] {i0, j0, ni, nj}, nos, a);
+		// o chão cru do teto do campo, na conferência: os cantos pelo 'chao' (medidos uma vez) e as colunas medidas uma vez também
+		Cru doLugar = this.regra != Regra.ASSENTOS ? null : new Cru() {
+			@Override
+			public int canto(int x, int z) {
+				return chao.applyAsInt(x, z);
+			}
+
+			@Override
+			public int coluna(int x, int z) {
+				if (Math.floorMod(x, CELULA_DO_GERADOR) == 0 && Math.floorMod(z, CELULA_DO_GERADOR) == 0) {
+					return chao.applyAsInt(x, z);
+				}
+				Long chave = chave(x, z);
+				Integer y = cantos.get(chave);
+				if (y == null) {
+					y = QuedasDoMundo.this.greide.chaoEm(x, z);
+					cantos.put(chave, y);
+				}
+				return y;
+			}
+		};
+		Superficie superficie = new Superficie(new int[] {i0, j0, ni, nj}, nos, a, doLugar);
 		// os nós da região (o núcleo, a borda e um passo e meio), do assento para fora
 		double alcance = BORDA + PASSO_DO_CHAO * 1.5;
 		boolean[] perto = new boolean[ni * nj];
@@ -1668,6 +1879,14 @@ public final class QuedasDoMundo {
 		}
 		grade[0] = new int[] {i0, j0, ni, nj};
 		assento[0] = a;
+		if (doLugar != null) {
+			// o chão cru da queda: a caixa do chão (o núcleo e a borda, a mesma da Queda.caixa), com o que a conferência já mediu
+			double[] cc = f.caixa(BORDA + 1);
+			ChaoCru cr = new ChaoCru(this.greide::chaoEm,
+					new int[] {(int) Math.floor(cc[0]), (int) Math.floor(cc[1]), (int) Math.ceil(cc[2]), (int) Math.ceil(cc[3])});
+			cr.semear(cantos);
+			cru[0] = cr;
+		}
 		return nos;
 	}
 
@@ -1808,56 +2027,107 @@ public final class QuedasDoMundo {
 		return new double[] {maior, n == 0 ? 0 : (double) soma / n, n};
 	}
 
+	/** Os pedaços do chão de uma queda no corte e no aterro (CorteDoChao): o assento, a volta e o campo. */
+	public static final int ASSENTO = 0;
+	public static final int VOLTA = 1;
+	public static final int CAMPO = 2;
+
+	/**
+	 * O CORTE E O ATERRO de uma queda nas células do gerador, POR PEDAÇO do chão (desde a segunda medida do jogo, 09/10/2026: o integrador
+	 * confere cada um contra o teto dele): o ASSENTO (CORTE_DO_ASSENTO), a VOLTA (TETO_DA_VOLTA) e o CAMPO (TETO_DO_CAMPO); de cada um, o
+	 * PISO (o maior |alvoLiso − cru| nos cantos das células que ficam nele: o maior medido) e o TETO (o maior que uma coluna dele pode
+	 * ter); a média nos cantos, os cantos e as medidas do chão cru que esta conta pediu (as que o chão cru da queda já tinha não contam).
+	 */
+	public record CorteDoChao(int[] piso, int[] teto, double media, int cantos, long medidas) {
+		/** Os nomes dos pedaços, na ordem dos vetores (ASSENTO, VOLTA, CAMPO). */
+		public static final String[] PEDACOS = {"assento", "volta", "campo"};
+
+		/** O maior piso dos três pedaços. */
+		public int pisoMaior() {
+			return Math.max(Math.max(this.piso[ASSENTO], this.piso[VOLTA]), this.piso[CAMPO]);
+		}
+
+		/** O maior teto dos três pedaços. */
+		public int tetoMaior() {
+			return Math.max(Math.max(this.teto[ASSENTO], this.teto[VOLTA]), this.teto[CAMPO]);
+		}
+
+		/** O teto da regra dos assentos para o pedaço (ASSENTO: CORTE_DO_ASSENTO; VOLTA: TETO_DA_VOLTA; CAMPO: TETO_DO_CAMPO). */
+		public static int tetoDaRegra(int pedaco) {
+			return pedaco == ASSENTO ? CORTE_DO_ASSENTO : pedaco == VOLTA ? TETO_DA_VOLTA : TETO_DO_CAMPO;
+		}
+	}
+
+	/** O pedaço do chão da coluna (x, z): ASSENTO, VOLTA ou CAMPO (sem assento, a regra do estudo, tudo é campo). */
+	static int pedaco(Assento a, int x, int z) {
+		if (a == null) {
+			return CAMPO;
+		}
+		double d = a.distancia(x + 0.5, z + 0.5) - a.raio();
+		return d <= 0 ? ASSENTO : d < a.volta() ? VOLTA : CAMPO;
+	}
+
 	/**
 	 * O CORTE E O ATERRO NAS CÉLULAS DO GERADOR (09/10/2026, a revisão; o /dd aviao contar e o /dd aviao quedas ... corte): o chão cru nos
-	 * cantos de cada célula de CELULA_DO_GERADOR com uma coluna no núcleo (uma medida a cada ~16 colunas, ~2 ms cada no jogo) e, das
-	 * colunas do núcleo:
-	 * - o PISO: o maior |alvoLiso − cru| nos cantos que ficam no núcleo (o maior medido; uma coluna entre os cantos pode passar dele);
+	 * cantos de cada célula de CELULA_DO_GERADOR com uma coluna no chão da queda (uma medida a cada ~15 colunas, ~2 ms cada no jogo) e,
+	 * das colunas do chão, por pedaço (CorteDoChao: o assento, a volta e o campo):
+	 * - o PISO: o maior |alvoLiso − cru| nos cantos que ficam no pedaço (o maior medido; uma coluna entre os cantos pode passar dele);
 	 * - o TETO: o maior, em cada coluna, de alvoLiso − o canto mais baixo e o canto mais alto − alvoLiso da célula dela (o chão da coluna
 	 *   fica entre os 4 cantos: o corte e o aterro dela não passam disto, a menos de uma caverna que abre na superfície, um buraco a
-	 *   tapar como as ravinas).
-	 * O corte e o aterro de cada coluna ficam entre o piso e o teto. Devolve {o piso, a média nos cantos do núcleo, os cantos do núcleo,
-	 * o teto, as medidas do chão cru}.
+	 *   tapar como as ravinas); no campo, a coluna que os cantos não certificam até TETO_DO_CAMPO é medida, e vale o |alvoLiso − cru| dela
+	 *   (o mesmo que o teto do campo mede: o chão cru da queda, guardado; a boca de caverna conta do canto mais baixo).
+	 * O corte e o aterro de cada coluna ficam entre o piso e o teto. Desde a segunda medida do jogo (09/10/2026), o chão inteiro (o
+	 * núcleo e a borda; antes, só o núcleo): na borda, a superfície planejada, e o que o ChaoDaQueda escreve fica entre ela e o chão de antes.
 	 */
-	public double[] corteNasCelulas(Queda q) {
+	public CorteDoChao corteNasCelulas(Queda q) {
 		int n = CELULA_DO_GERADOR;
 		int[] c = q.caixa();
-		Map<Long, Integer> cantos = new HashMap<>();
-		IntBinaryOperator chao = (x, z) -> cantos.computeIfAbsent(chave(x, z), k -> this.greide.chaoEm(x, z));
-		int piso = 0;
+		ChaoCru cr = q.chaoCru() != null ? q.chaoCru() : new ChaoCru(this.greide::chaoEm, c);
+		long antes = cr.medidas();
+		Assento a = q.assento();
+		int[] piso = new int[3];
+		int[] teto = new int[3];
 		long soma = 0;
-		int noNucleo = 0;
-		int teto = 0;
+		int noChao = 0;
 		for (int cx = Math.floorDiv(c[0], n) * n; cx <= c[2]; cx += n) {
 			for (int cz = Math.floorDiv(c[1], n) * n; cz <= c[3]; cz += n) {
 				int baixo = Integer.MAX_VALUE;
 				int alto = Integer.MIN_VALUE;
 				for (int u = 0; u < n; u++) {
 					for (int v = 0; v < n; v++) {
-						if (!q.noNucleo(cx + u, cz + v)) {
+						int x = cx + u;
+						int z = cz + v;
+						if (!q.noChao(x, z)) {
 							continue;
 						}
 						if (baixo == Integer.MAX_VALUE) {
 							for (int[] k : new int[][] {{0, 0}, {n, 0}, {0, n}, {n, n}}) {
-								int y = chao.applyAsInt(cx + k[0], cz + k[1]);
+								int y = cr.canto(cx + k[0], cz + k[1]);
 								baixo = Math.min(baixo, y);
 								alto = Math.max(alto, y);
 							}
 						}
-						int alvo = q.alvoLiso(cx + u, cz + v);
-						teto = Math.max(teto, Math.max(alvo - baixo, alto - alvo));
+						int alvo = q.alvoLiso(x, z);
+						int pe = pedaco(a, x, z);
+						int t = Math.max(alvo - baixo, alto - alvo);
+						if (pe == CAMPO && t > TETO_DO_CAMPO) {
+							// a coluna (a boca de caverna, abaixo do canto mais baixo, é buraco a tapar: conta do canto)
+							t = Math.abs(alvo - Math.max(cr.coluna(x, z), baixo));
+						}
+						teto[pe] = Math.max(teto[pe], t);
 					}
 				}
-				// o canto de baixo da célula, se fica no núcleo (cada canto do núcleo é o de baixo de uma célula só)
-				if (baixo != Integer.MAX_VALUE && q.noNucleo(cx, cz)) {
-					int d = Math.abs(q.alvoLiso(cx, cz) - chao.applyAsInt(cx, cz));
-					piso = Math.max(piso, d);
+				// o canto de baixo da célula, se fica no chão (cada canto do chão é o de baixo de uma célula só)
+				if (baixo != Integer.MAX_VALUE && q.noChao(cx, cz)) {
+					int d = Math.abs(q.alvoLiso(cx, cz) - cr.canto(cx, cz));
+					int pe = pedaco(a, cx, cz);
+					piso[pe] = Math.max(piso[pe], d);
 					soma += d;
-					noNucleo++;
+					noChao++;
 				}
 			}
 		}
-		return new double[] {piso, noNucleo == 0 ? 0 : (double) soma / noNucleo, noNucleo, teto, cantos.size()};
+		return new CorteDoChao(piso, teto, noChao == 0 ? 0 : (double) soma / noChao, noChao, cr.medidas() - antes);
 	}
 
 	/** Esquece o que foi guardado (os testes da ordem dos chunks). */

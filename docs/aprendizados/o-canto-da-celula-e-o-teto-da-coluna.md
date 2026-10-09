@@ -3,7 +3,7 @@ title: O chão cru do 1.20.1 vem em células de 4, e os cantos delas dão o teto
 atualizado: 09/10/2026
 forca: FORTE
 tema: jogo
-responde: "o corte (o aterro) fica até N" · "vamos medir o chão a cada 8 (a cada 16)" · "o limite vale em toda coluna?" · "o maior medido foi X, então está garantido" · "quantas medidas do chão cru eu preciso?"
+responde: "o corte (o aterro) fica até N" · "vamos medir o chão a cada 8 (a cada 16)" · "o limite vale em toda coluna?" · "o maior medido foi X, então está garantido" · "quantas medidas do chão cru eu preciso?" · "fora do assento a obra segue o chão, não precisa de teto"
 ---
 
 ## A regra
@@ -17,8 +17,10 @@ acima do canto mais alto, os quatro dão ar. Por isso:
    uma coluna na obra: para cada coluna, o pior de alvo − o canto mais baixo e o canto mais alto − alvo;
 3. a conferência numa grade mais rala (a de 8, a de 16) ou fora dos cantos dá só um **piso**: o maior medido é um número que a coluna
    de verdade pode passar. O documento diz qual dos dois saiu ("até N nos pontos medidos" não é "até N").
-Custo: uma medida do chão cru a cada ~16 colunas da área conferida (~2 ms cada no jogo); por isso o teto se confere só onde a obra se
-afasta do chão (o assento, a volta), e no resto se diz que não há teto.
+Custo: uma medida do chão cru a cada ~16 colunas da área conferida (~2 ms cada no jogo). Onde a obra é grande e a conferência
+antes do lugar sairia cara, o teto vira parte da CONTA da obra, medido sob demanda: a coluna serve sem medir se o alvo fica a até N
+do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o alvo fica a até N dela (o campo das quedas de avião, desde
+09/10/2026). "Sem teto" no resto da obra é uma escolha que o jogo cobra: ver abaixo.
 
 ## O que foi medido
 09/10/2026 (as quedas de avião fora dos aeroportos, [[../arquitetura/12-os-aeroportos]], "O chão"; a revisão do M4A2f):
@@ -32,6 +34,25 @@ afasta do chão (o assento, a volta), e no resto se diz que não há teto.
 - o `/dd aviao quedas ... corte` do jogo amostrava a cada 8 (1 de 64 colunas): agora diz o piso (o maior nos cantos) e o teto de cada
   coluna (os cantos da célula), ~7.500 medidas na caixa de raio 32.000 do relevo dos testes (~15 s).
 
+09/10/2026, a medida do jogo do resto da obra ("sem teto"), e o teto que ela pediu (o campo das quedas, [[../arquitetura/12-os-aeroportos]],
+"Medido no jogo", a regra dos assentos):
+- **no jogo** (o mundo teste_m4t, a semente 20261003, o `/dd aviao quedas 32000 m4a2fg_quedas corte`): 15 sorteadas e 12 achadas (o
+  ermo 12 de 14; o teco-teco 8 de 8, o bimotor 2 de 2, o jato médio 1 de 1, o jato regional 1 de 2, a H1 sem lugar por 18 recusas de
+  ruína, e o turbo-hélice 0 de 2); o corte ou aterro **14 nos cantos e 15 de teto por coluna numa queda inteira de teco-teco** em
+  (28.982, −22.227) (o assento de raio 12, o nível 69; a média 0,74), e todas as outras até 6 nos cantos (até 8 por coluna). O assento
+  e a volta tinham teto (4 e 6): o 14 era do CAMPO, a superfície dos nós de 16 sem teto por coluna, que passava por baixo de uma
+  crista estreita entre os nós. Nas fotos do teste_m4s, a queda de teco-teco de corte 14 era uma vala estreita de paredes de pedra em
+  degrau: uma obra, e não uma queda;
+- **no relevo dos testes**, a mesma regra sem teto dava no campo até **3** (o relevo é liso abaixo da oitava de 32): o chão de mentira
+  não mostrava o caso (a lição vizinha, [[o-chao-de-mentira-se-calibra-pelo-jogo]]). O caso do jogo virou um teste de mentira (a crista
+  de 14 nos cantos entre os nós de 16: a regra sem teto cava a vala de 15), e o relevo serrilhado (os dentes das serras), um chão mais
+  áspero (a regra sem teto, até 6 em 505 colunas de 165 quedas);
+- **o teto do campo** (até 3 em cada coluna, pelos cantos e, onde eles não bastam, a coluna): no relevo nas células, no serrilhado e na
+  crista, nenhuma coluna acima de 3; o preço, ~1.540 medidas por queda achada (1 a cada ~17,6 colunas, ~3 s no jogo espalhados pelos
+  chunks dela; o pior chunk do ChaoDaQueda ~40 medidas, ~130 no serrilhado; o chunk que monta o plano das cenas do mod Carros paga
+  de uma vez também as do plano, ~146 em média e até ~695 num jato largo, ~1,4 s) e a conferência do lugar 1% mais cara. Com o teto 2, a célula só dispensa a
+  coluna se os cantos variam até 4: o pior chunk ~140 (~190 no serrilhado) e a conferência 7% mais cara.
+
 ## Como usar
 - Toda regra "o chão cru fica a até N do alvo" (o terminal, o aeroporto, a pista de terra, a queda): dizer se o N vale por coluna (os
   cantos de toda célula) ou só nos pontos medidos (um piso); se for piso, medir o maior de verdade num chão de células antes de
@@ -39,7 +60,11 @@ afasta do chão (o assento, a volta), e no resto se diz que não há teto.
 - Um teste do teto por coluna usa um chão que tenha a propriedade (o `RelevoDeMentira.nasCelulas`, ou o `QuedasDoMundoTest.nasCelulas`
   sobre outros cantos): o `RelevoDeMentira` puro é uma curva suave entre os cantos dos quadrados das oitavas, e uma coluna pode passar
   um pouco dos cantos.
-- A medida do jogo de uma terraplenagem diz os dois: o piso (o maior medido) e o teto (pelas células).
+- A medida do jogo de uma terraplenagem diz os dois: o piso (o maior medido) e o teto (pelas células), de cada pedaço da obra com
+  teto diferente (o assento, a volta e o campo das quedas: o integrador confere cada um contra o dele).
+- O teto que não dá para conferir antes (a obra grande, o lugar tentado muitas vezes) entra na conta da obra, sob demanda, pelos
+  cantos e, onde eles variam mais que 2 × N, pela coluna; a conta continua pura (o chão cru do gerador, nunca o mundo).
+- A boca de uma caverna (a coluna abaixo do canto mais baixo) não é o chão: conta do canto, como um buraco a tapar.
 
 ## Os limites
 - A propriedade vale para o chão CRU do gerador (a densidade e o `getBaseHeight`). O que vem depois (as crateras, as ravinas, as
@@ -50,5 +75,7 @@ afasta do chão (o assento, a volta), e no resto se diz que não há teto.
 `python lab/fonte_mc.py NoiseBasedChunkGenerator` (o `iterateNoiseColumn`: o `NoiseChunk` de uma célula, o `updateForX` e o
 `updateForZ` pela fração da coluna nela) · `mods/terra/src/main/resources/data/devilsden_terra/worldgen/noise_settings/ermo.json` ·
 o `QuedasDoMundo.CELULA_DO_GERADOR`, o `medirComAssento` e o `corteNasCelulas` · o QuedasDoMundoTest (`oCorteDeCadaColunaTemTeto`) ·
+o teto do campo (09/10/2026): o `QuedasDoMundo.TETO_DO_CAMPO`, o `ChaoCru` e o `Superficie.campo`, o `oCampoDeitaNoChaoDeVerdadeNaCrista`
+e o `oTetoDoCampoEOCusto` ·
 [[../arquitetura/12-os-aeroportos]], "As quedas de avião fora do aeroporto" · a lição vizinha, do chão de mentira:
 [[o-chao-de-mentira-se-calibra-pelo-jogo]]

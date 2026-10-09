@@ -7,7 +7,9 @@ degrauComOsVizinhos, os motivos chao_assento, chao_volta, chao_degrau e chao_var
 oChaoDasQuedasEDoJogo, o aRegraDosAssentosAchaLugarParaTodoPorte, o asSorteadasDaCaixaEOCusto e o oDegrauDoCaminhoEConferidoNosQuatroLados;
 o aviao quedas e a cena jato do IrNaQueda); a revisão da regra dos assentos (09/10/2026: QuedasDoMundo.CELULA_DO_GERADOR, Superficie,
 celulas, cantosEmOrdem, corteNasCelulas, lateralNoCone, o TETO_DA_VOLTA e o CONE; o oCorteDeCadaColunaTemTeto e o RelevoDeMentira.nasCelulas;
-a cena jato_ermo e a câmera do IrNaQueda; o roteiro m4a2-fg)
+a cena jato_ermo e a câmera do IrNaQueda; o roteiro m4a2-fg); e o teto do campo das quedas (09/10/2026, a segunda medida do jogo:
+QuedasDoMundo.TETO_DO_CAMPO, Cru, ChaoCru, Superficie.campo, Regra.ASSENTOS_SEM_TETO, CorteDoChao, pedaco e o corteNasCelulas por pedaço;
+o ChaoDaQueda; o RelevoDeMentira.serrilhado; o oCampoDeitaNoChaoDeVerdadeNaCrista e o oTetoDoCampoEOCusto; o corte por pedaço do IrNaQueda)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -71,6 +73,7 @@ duas (09/10/2026), a queda foge da pista de terra.
 | onde caiu um avião fora do aeroporto (na linha da pista, no ermo)? longe de quê? o que a queda faz no chão? | a seção "As quedas de avião fora do aeroporto" (M4A2f: `QuedasDoMundo`, `ChaoDaQueda`; os destroços em [[13-os-avioes]]) |
 | a queda pode cair numa pista de terra? | não, desde a integração (09/10/2026): a queda lê o sítio da pista e fica a 64 (H1) ou 200 (H2) dela; "As quedas de avião fora do aeroporto", "Longe de quê" |
 | a queda pede o chão plano? por que um jato ficou sem lugar? quantas de cada porte acham lugar? | desde 09/10/2026, só o ASSENTO do destroço principal é plano (a regra dos assentos: "As quedas de avião fora do aeroporto", "O chão"); no jogo, o `/dd aviao quedas` (as sorteadas por porte e por tipo, com os motivos); na conta, o "Medido" dela |
+| quanto a queda corta ou aterra o chão? por que não sai uma vala do lado do avião? | o assento até 4, a volta até 6 e, desde a segunda medida do jogo (09/10/2026), o campo até 3 em cada coluna (o teto do campo, medido sob demanda pelos cantos das células): "As quedas de avião fora do aeroporto", "O chão" e "Medido no jogo"; no jogo, o `/dd aviao quedas ... corte` (cada pedaço contra o teto dele) |
 | como são o terminal, o hangar, a torre, os tanques? | `PrediosDoAeroporto` |
 | quem escreve no mundo, e em que ordem? | `ChaoDoAeroporto` (o chão e a mobília) e a `Construcao` (os prédios), no `Estrada.place` |
 | quem guarda as plantas, e o que o resto pergunta por retângulo? | `AeroportosDoMundo` (o campo aeroportos do `Rodovias`) |
@@ -571,8 +574,8 @@ amarrado, nariz_no_chao e capotado, e a pista vazia) e `/dd pista contar RAIO NO
 pista e os aviões, quantas pistas têm cada peça, onde ficaram os tambores, os hangares do outro lado da pista, e o vão no mundo debaixo
 dos apoios nos chunks carregados). O roteiro proposto: `mods/dev/roteiros/m4a2g-pistas.txt`
 (num mundo NOVO, teste_m4a2g); o das pistas e das quedas juntas, o da integração: `mods/dev/roteiros/m4a2-fg.txt` (num mundo NOVO,
-teste_m4s; desde a regra dos assentos das quedas, 09/10/2026, refeito no teste_m4t: a contagem das pistas continua nele, e as fotos
-das pistas ficam no m4a2g-pistas.txt).
+teste_m4s; desde a regra dos assentos das quedas, 09/10/2026, refeito no teste_m4t, e desde o teto do campo das quedas, no teste_m4u:
+a contagem das pistas continua nele, e as fotos das pistas ficam no m4a2g-pistas.txt).
 
 ### Medido (na conta, 09/10/2026: o PistasTest e o PlantaDaPistaTest; o chão cru é o RelevoDeMentira, calibrado pelo jogo)
 | o quê | medida |
@@ -812,13 +815,23 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   é conferido assim que é medido (o que reprova cedo mede pouco); os motivos "chao_assento", "chao_volta" e "chao_degrau" dizem qual
   pedaço recusou. A **regra do estudo** (`Regra.ESTUDO`: os nós do núcleo inteiro variando até 8 e o degrau de 6, com 8 lugares), a do
   jogo até 09/10/2026, ficou só para a medida da calibração ([[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]). **O limite do
-  corte e do aterro, por coluna:** no assento, **4**; na volta, **6** (os dois pelos cantos das células: um teto de verdade, a menos de
-  uma caverna que abre na superfície, um buraco a tapar como as ravinas); no resto do núcleo, a superfície passa pelos nós de 16 (a até 1
-  deles) e, entre eles, é o relevo do gerador abaixo da grade, **sem teto por coluna** (a regra do estudo também não tinha: no jogo, ela
-  deu uma coluna de 14, a média 0,41; no relevo dos testes, até 3 numa coluna, a média 0,25). Um teto no caminho custaria uma medida do
-  chão cru a cada 16 colunas do núcleo inteiro (uma queda grande, ~2.000 medidas, ~4 s); o `/dd aviao quedas ... corte` e o `/dd aviao
-  contar` medem, de cada queda, o piso e o teto (o `corteNasCelulas`). O aterro do bioma até a superfície, o corte com o
-  "derrubar" das árvores, o que o gerador cavou tapado; na borda, a volta ao chão de antes (smoothstep), sem as árvores. Por cima, a
+  corte e do aterro, por coluna:** no assento, **4**; na volta, **6** (os dois pelos cantos das células, conferidos no lugar: um teto de
+  verdade, a menos de uma caverna que abre na superfície, um buraco a tapar como as ravinas); desde a segunda medida do jogo (09/10/2026;
+  ⚑ proposta do agente), no **campo** (o resto do núcleo e a borda), **3** (`QuedasDoMundo.TETO_DO_CAMPO`): a superfície é o chão
+  suavizado dos nós de 16 onde ele fica a até 3 do chão cru da coluna, e o chão cru da coluna mais ou menos 3 onde não fica (o campo
+  deita no chão de verdade: sobe a crista que os nós de 16 não veem; a volta vai do nível do assento a esse campo). Quem diz sem medir a
+  coluna são os cantos da célula dela ([[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]): se o suavizado fica a até 3 do canto
+  mais alto e do mais baixo, a coluna serve; senão, ela é medida (`Superficie.campo`). Os cantos e as colunas são medidos **sob
+  demanda** e guardados na queda (o `ChaoCru`: a primeira vez que o `ChaoDaQueda` ou o mod Carros pedem a coluna; é o chão cru do
+  gerador, sem depender do mundo nem da ordem dos chunks). A boca de uma caverna (a coluna abaixo do canto mais baixo da célula) é
+  buraco a tapar, como as ravinas: o teto conta do canto, e o campo não desce para dentro dela. Antes (a regra dos assentos sem o teto
+  do campo, `Regra.ASSENTOS_SEM_TETO`, agora só a medida), o campo era a interpolação dos nós de 16, sem teto por coluna: no jogo, um
+  campo cortou 14 ("Medido no jogo", a regra dos assentos). Por que 3 e não 2: a célula só dispensa a medida da coluna se os cantos
+  variam até 6 (com o 2, até 4: numa encosta de meio bloco por bloco, quase toda coluna seria medida; o "Medido"). O sulco e as
+  craterinhas vão por cima (até 2 abaixo da superfície), e o buraco do nariz (2 ou 3) fica no assento. O `/dd aviao quedas ... corte` e
+  o `/dd aviao contar` medem, de cada queda, o piso e o teto de cada pedaço, o assento, a volta e o campo (o `corteNasCelulas`). O
+  aterro do bioma até a superfície, o corte com o "derrubar" das árvores, o que o gerador cavou tapado; na borda, a volta ao chão de
+  antes (smoothstep, da superfície com o teto), sem as árvores. Por cima, a
   **marca**: o sulco (o fundo
   de 1 ou 2 de terra revirada, a terra jogada dos lados em 70% da beira: a regra do sulco do acidente da planta), o **buraco do nariz** (o fundo plano de 2, ou 3 no nariz mais inclinado que 27,5 graus, do comprimento
   da seção do nariz, de 6 no teco-teco a 12 no jato largo, mais até 2, e a meia largura de 3,5 a 5; a terra jogada em volta em 75%), as
@@ -841,14 +854,18 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   m4a2-fg, o lugar A, do ermo, nunca é a H1 do lugar B) do `/dd aviao`; o `/dd aviao contar`, que diz também as quedas (desde
   09/10/2026, com as sorteadas da caixa por porte e por tipo); e o **`/dd aviao quedas RAIO NOME [corte]`** (09/10/2026: as quedas
   SORTEADAS a até 64.000 blocos sem visitar nada, só o chão cru, por porte, por tipo e por lugar, com os motivos de cada lugar recusado;
-  no relevo dos testes, a caixa de raio 32.000 pede ~4.400 medidas do chão cru das quedas e ~800 das pistas de terra, ~10 s, e o
-  "corte" mais ~7.500, ~15 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
+  no relevo dos testes, a caixa de raio 32.000 pede ~4.500 medidas do chão cru das quedas e ~800 das pistas de terra, ~11 s, e o
+  "corte" mais ~8.200, ~16 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
   quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão de cada queda, diferentes: o
   **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteNasCelulas`, desde a revisão de 09/10/2026: o chão cru nos cantos
-  das células de 4 com uma coluna no núcleo, uma medida a cada ~16 colunas, ~2 ms cada, uma queda grande ~2.000, ~4 s; o
-  "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; antes, a cada 4
-  e a cada 8 fora dos cantos, só um piso) é o tamanho da terraplenagem; o **"chao_no_mundo"** (só nos chunks carregados) só confere que
-  o mundo bate com a conta (o que o ChaoDaQueda escreveu é o que o mod Carros lê), e não mede o corte nem o aterro.
+  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.540 medidas
+  por queda no relevo dos testes, 1 a cada ~17,6 colunas, ~3 s, do teco-teco ~530 ao jato largo ~3.160, ~6 s, na thread do servidor;
+  o que o jogo já mediu da queda, guardado, não conta de novo; o
+  "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; desde a segunda
+  medida do jogo, 09/10/2026, os dois de cada PEDAÇO, o "assento", a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, e o
+  chão inteiro, o núcleo e a borda; antes, só o núcleo, os pedaços juntos; antes da revisão, a cada 4 e a cada 8 fora dos cantos, só um
+  piso) é o tamanho da terraplenagem; o **"chao_no_mundo"** (só nos chunks carregados) só confere que o mundo bate com a conta (o que o
+  ChaoDaQueda escreveu é o que o mod Carros lê), e não mede o corte nem o aterro.
 
 ### Medido no jogo (09/10/2026, a regra do estudo; o mundo teste_m4s, a semente 20261003; o integrador rodou o roteiro m4a2-fg)
 - O `/dd aviao contar 16000` na origem (as quedas da área explorada): 8 sorteadas, **3 achadas, 5 sem lugar (63%)**; 60 lugares
@@ -861,8 +878,26 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   grade de 16 do corredor variando até 8, e o degrau de 6), e as quedas fora dos aeroportos seriam quase só de teco-teco; o pedido do
   dono (08/10/2026) é a destruição dos aviões de todos os tipos, as partes espalhadas pelo ambiente. Os números do "Medido" de antes
   vinham do chão de mentira suave, que achava lugar para todas (a lição [[../aprendizados/o-chao-de-mentira-se-calibra-pelo-jogo]]).
+- As fotos dessa rodada: a queda inteira de teco-teco em (2.260, 6.866), a do "corte_aterro" maior 14, vista de lado, é uma **vala
+  estreita de paredes de pedra em degrau** ao lado do avião: parece uma obra, e não uma queda (o dono: nada com cara de padrão; o campo
+  de uma queda fica no chão de verdade).
 
-### Medido (na conta, QuedasDoMundoTest, 09/10/2026: a regra dos assentos depois da revisão; o chão é o de RELEVO, calibrado pelo jogo, e o suave de antes ao lado)
+### Medido no jogo (09/10/2026, a regra dos assentos, antes do teto do campo; o mundo teste_m4t, a semente 20261003; o roteiro m4a2-fg)
+- O `/dd aviao quedas 32000 m4a2fg_quedas corte`: **15 sorteadas, 12 achadas**; no ermo, 12 de 14; por porte, o teco-teco 8 de 8, o
+  bimotor 2 de 2, o jato médio 1 de 1, o jato regional 1 de 2 (a sem lugar é a H1, a única sorteada na caixa: 18 lugares recusados
+  pela ruína) e o turbo-hélice 0 de 2.
+- O corte e o aterro (o `corteNasCelulas`, o núcleo, os pedaços juntos): **uma queda inteira de teco-teco**, o destroço principal em
+  (28.982, −22.227) (o assento de raio 12, o nível 69), com o **"maior_nos_cantos" 14 e o "teto_por_coluna" 15** (a média 0,74); todas
+  as outras até 6 nos cantos (até 8 por coluna). O assento fica até 4 e a volta até 6 pela conferência do lugar: o 14 é do CAMPO, o
+  resto do núcleo, que seguia a interpolação dos nós de 16 sem teto por coluna (o relevo do gerador entre os nós, uma crista ou um vale
+  estreito, entrava inteiro: a vala das fotos do teste_m4s).
+- A correção: o teto do campo (3 em cada coluna, "Como funciona", "O chão"). O que o `/dd aviao quedas 32000 NOME corte` deve dizer
+  agora (no teste_m4t mesmo: a conta só lê o chão cru, sem gerar chunk): as mesmas 12 de 15 achadas (a conferência do lugar só mudou na
+  volta, e no relevo dos testes nenhum lugar mudou) e, no "corte_aterro" da caixa e de cada achada, o **"assento" até 4 e 4, a "volta"
+  até 6 e 6 e o "campo" até 3 e 3** (o "maior_nos_cantos" e o "teto_por_coluna" de cada pedaço; o "teto_da_regra" ao lado), o teco-teco
+  de (28.982, −22.227) também. As fotos pedem um mundo novo (as quedas só nascem em chunk novo; o roteiro m4a2-fg passou para o teste_m4u).
+
+### Medido (na conta, QuedasDoMundoTest, 09/10/2026: a regra dos assentos depois da revisão, e o teto do campo; o chão é o de RELEVO, calibrado pelo jogo, e o suave de antes ao lado)
 Os mundos do FerroviasTest (11, 22 e 33: 98,3 × 98,3 km cada, 9.664 km², com os vulcões, a malha ferroviária, os aeroportos e as
 pistas de terra) e um mundo vazio (sem povoados nem vulcões: as chances), desde 09/10/2026 no **chão de relevo** (o `RelevoDeMentira`,
 o mesmo do terminal e das pistas de terra); o chão suave de antes (o do FerroviasTest) só na comparação, dito em cada linha. Refeito na
@@ -872,22 +907,25 @@ a faixa da H1 até 7.000, no cone de 0,15).
 | o quê | medida |
 |---|---|
 | a calibração (o `oChaoDasQuedasEDoJogo`: a regra do estudo, a do jogo até a medida, com os 8 lugares dela) | nos três mundos de relevo, 63 sorteadas e 24 achadas: **39 sem lugar (62%; no jogo, 5 de 8, 63%)**, e o chão recusou **181 de 356 lugares (51%; no jogo, 34 de 57, 60%)**, conferido numa faixa de 3 desvios do jogo (de 40% a 79%); no mundo vazio de relevo (40 × 40 células e 600 aeroportos), 154 de 298 sem lugar (52%), o teco-teco achando lugar em 76% e os jatos médio e largo em 33%. No **chão suave**, a mesma regra acha lugar para as 298 (0 sem lugar), e no mundo 11 suave o chão recusa 0 de 16 lugares: o teste falha se o chão dos testes ficar suave de novo. ⛑ A revisão de 09/10/2026: a parte do chão era conferida no mundo vazio, onde só o chão e a planta recusam (1.404 de 1.466, 96%, em qualquer chão que reprove algo): quase não falhava; agora é nos mundos com os povoados |
-| a regra dos assentos no relevo, o ermo (o mundo vazio, 60 × 60 células) | 472 sorteadas, **456 achadas (96,6%)**; por porte: o teco-teco 123 de 129 (95%), o bimotor 75 de 78 (96%), o turbo-hélice 87 de 90 (97%), o jato regional 77 de 78 (99%), o médio 55 de 58 (95%), o largo 39 de 39; por tipo: a queda inteira 213 de 224 (95%), a barriga 86 de 89 (97%), o nariz 108 de 110 (98%), a cauda 49 de 49; a fração de cada porte nas achadas a até 0,4 ponto da fração nas sorteadas |
-| a regra dos assentos no relevo, a aproximação (3.000 aeroportos sintéticos) | 428 sorteadas, **390 achadas (91,1%)**; por porte: o jato largo 102 de 112 (91%), o médio 144 de 163 (88%), o regional 62 de 67 (93%), o teco-teco 21 de 22 (95%), o turbo-hélice 61 de 64 (95%); por tipo: a queda inteira 194 de 214 (91%), a barriga 104 de 117 (89%), o nariz 56 de 59 (95%), a cauda 36 de 38 (95%); a fração nas achadas a até 1,2 ponto da nas sorteadas. A linha da pista fica num relevo só: com o assento em cada coluna, 32 lugares e a faixa até 5.000, 86,2% (a barriga 81%, o jato largo 83%); com 48 e até 5.000, 87,6% (a barriga 84%); com 64 e até 5.000, 88,6% (o médio 85%); o cone de 0,2 em vez de 0,15 dá o mesmo (390). A primeira versão (o assento na grade de 8, 32 lugares, ±600): 374 (87,4%) |
+| a regra dos assentos no relevo, o ermo (o mundo vazio, 60 × 60 células) | 472 sorteadas, **456 achadas (96,6%)**; por porte: o teco-teco 123 de 129 (95%), o bimotor 75 de 78 (96%), o turbo-hélice 87 de 90 (97%), o jato regional 77 de 78 (99%), o médio 55 de 58 (95%), o largo 39 de 39; por tipo: a queda inteira 213 de 224 (95%), a barriga 86 de 89 (97%), o nariz 108 de 110 (98%), a cauda 49 de 49; a fração de cada porte nas achadas a até 0,4 ponto da fração nas sorteadas. Com o teto do campo (a segunda medida do jogo), os mesmos números: nenhum lugar mudou |
+| a regra dos assentos no relevo, a aproximação (3.000 aeroportos sintéticos) | 428 sorteadas, **390 achadas (91,1%)**; por porte: o jato largo 102 de 112 (91%), o médio 144 de 163 (88%), o regional 62 de 67 (93%), o teco-teco 21 de 22 (95%), o turbo-hélice 61 de 64 (95%); por tipo: a queda inteira 194 de 214 (91%), a barriga 104 de 117 (89%), o nariz 56 de 59 (95%), a cauda 36 de 38 (95%); a fração nas achadas a até 1,2 ponto da nas sorteadas; com o teto do campo, os mesmos. A linha da pista fica num relevo só: com o assento em cada coluna, 32 lugares e a faixa até 5.000, 86,2% (a barriga 81%, o jato largo 83%); com 48 e até 5.000, 87,6% (a barriga 84%); com 64 e até 5.000, 88,6% (o médio 85%); o cone de 0,2 em vez de 0,15 dá o mesmo (390). A primeira versão (o assento na grade de 8, 32 lugares, ±600): 374 (87,4%) |
 | a regra do estudo no relevo (os mesmos sorteios) | o ermo 256 de 472 (54%: o jato largo 31%, o médio 33%, o regional 40%, o teco-teco 78%; a queda inteira 38%); a aproximação 127 de 428 (30%: o jato largo 21%; a queda inteira 10%) |
 | o chão suave (as duas regras) | todas acham lugar: 472 e 428 |
 | os mundos de relevo (a regra dos assentos) | 63 sorteadas e 60 achadas (95%): 7 na aproximação (de 67 aeroportos: 10,4%) e 53 no ermo (1 a cada 547 km²); os lugares recusados: o chão 197 (o assento 168, a volta 3, o degrau 26), a ruína 43, o vulcão 41, a rodovia 39, o povoado 33, o aeroporto 9, o trilho 7, a pista de terra 2 |
 | os mundos no chão suave (a regra dos assentos; o `osMundosNoChaoSuave`) | 63 sorteadas e 63 achadas: 8 na aproximação (11,9% de 67 aeroportos) e 55 no ermo (1 a cada 527 km²; com a regra do estudo, 54: a do mundo 22 que ficava sem lugar acha com os lugares a mais); o corte ou aterro até 1; 24.246 medidas do chão cru nos três (eram 11.830: os cantos das células); longe de tudo, nenhuma abaixo do exigido, a menor sobra: a ruína 6,6, a rodovia 64,7, o povoado 112,3, o vulcão 114,5, o chão da pista de terra 128,9, o trilho 169,3, a trilha da pista 236,3, a própria planta 264,5 |
 | os chãos de mentira (o ermo de 20 × 20 células, 50 sorteadas; o `quantasAchamLugarEmChaosMaisAsperos`) | a regra dos assentos: o suave 50, o ondulado 50, os morrotes 50, os morros 50 (107 lugares recusados pelo chão) e o relevo 49; o corte ou aterro (numa grade de 2) até 1, 3, 4, 5 e 4 (a média 0,02 a 0,82; a primeira versão, até 1, 3, 4, 7 e 6). A regra do estudo: 50, 46, 50, 1 e 27, até 1, 1, 3, 2 e 2. No chão áspero (morros de 25 a cada ~190), nenhuma nas duas |
-| a superfície, coluna a coluna (250 quedas no relevo: 150 do ermo, 40 da aproximação e as dos mundos) | **no assento, o maior 4** (a média 1,04; 228.639 colunas, nenhuma acima de 4), **na volta, o maior 4** (a média 0,77; 419.293 colunas), no resto do núcleo o maior 3 (a média 0,25; 4.452.483 colunas); a primeira versão (o assento na grade de 8), no assento 6 (286 colunas acima de 4) e na volta 6. Pela conta daqui (o `regraDosAssentos`), os cantos das células do assento a até 4 do nível, os nós da volta a até 6, cada coluna da volta a até 6 dos cantos da célula dela, o degrau do caminho até 8 (com o par do assento) e a superfície a até 1 dos nós de 16 fora do assento; 39.503 colunas marcadas, numa grade de 2 |
-| o teto de cada coluna (o `oCorteDeCadaColunaTemTeto`: o chão nas células do gerador, o `RelevoDeMentira.nasCelulas`; o ermo de 30 × 30 células e 300 aeroportos sintéticos, 167 quedas) | coluna a coluna: no assento, o maior 4 (o teto 4); na volta, 5 (o teto 6); no resto do núcleo, 3 (sem teto); o maior de verdade de cada queda entre o piso e o teto do `corteNasCelulas` |
+| a superfície, coluna a coluna (250 quedas no relevo: 150 do ermo, 40 da aproximação e as dos mundos; desde o teto do campo, o chão inteiro, o núcleo e a borda) | **no assento, o maior 4** (a média 1,04; 228.639 colunas, nenhuma acima de 4), **na volta, o maior 4** (a média 0,76; 423.567 colunas, nenhuma acima de 6), **no campo, o maior 3** (a média 0,26; 6.118.557 colunas, nenhuma acima de 3; antes do teto, só o núcleo: o maior 3, a média 0,25, 4.452.483 colunas); a primeira versão (o assento na grade de 8), no assento 6 (286 colunas acima de 4) e na volta 6. Pela conta daqui (o `regraDosAssentos`), os cantos das células do assento a até 4 do nível, os nós da volta a até 6, cada coluna da volta a até 6 dos cantos da célula dela, o degrau do caminho até 8 (com o par do assento) e a superfície a até 1 dos nós de 16 fora do assento; 39.503 colunas marcadas, numa grade de 2 |
+| o teto de cada coluna (o `oCorteDeCadaColunaTemTeto`: o chão nas células do gerador, o `RelevoDeMentira.nasCelulas`; o ermo de 30 × 30 células e 300 aeroportos sintéticos, 167 quedas) | coluna a coluna, no chão inteiro: no assento, o maior 4 (o teto 4); na volta, 5 (o teto 6); no campo, 3 (o teto 3); o maior de verdade de cada pedaço de cada queda entre o piso e o teto do `corteNasCelulas`. A regra de antes (o campo sem teto, as mesmas 167 quedas) dá no campo também 3: o relevo dos testes é liso abaixo da oitava de 32 e **não mostra o 14 do jogo** (a trava de coerência: o relevo foi calibrado pelas contagens de lugar, não pelo relevo entre os nós de 16); no **relevo serrilhado** (o `RelevoDeMentira.serrilhado`, os dentes das serras de 48 e 16 blocos, nas células; NÃO calibrado pelo jogo, só mais áspero), 165 quedas, a do jogo no campo 3 e a de antes **6** (505 colunas acima de 3; o assento e a volta iguais nas duas) |
+| o caso do jogo (o `oCampoDeitaNoChaoDeVerdadeNaCrista`: no relevo nas células, uma crista de 14 nos cantos da linha x = 16k + 8, entre os nós de 16, no campo de 8 quedas inteiras do ermo, longe do assento e da volta) | o lugar e o assento iguais nas duas regras; a regra de antes, **a vala de 15** em todas (o piso do campo no `corteNasCelulas`, 15); a do jogo, **o campo a até 3 em cada coluna** (o teto do corte, 3): ele sobe a crista. A boca de caverna de 20 ao lado da crista (as duas colunas de fora dos cantos): o campo a até 3 do canto mais baixo, e o corte do campo até 3 |
+| a escolha de recusar o lugar (impressa no `oCorteDeCadaColunaTemTeto`, a regra de antes) | no relevo nas células, 9 de 167 quedas com uma coluna do campo que os cantos não garantem até 3 (0 com um canto além de 3); no serrilhado, 15 e 5 de 165 |
+| o custo do teto do campo (o `oTetoDoCampoEOCusto`: as 167 quedas do relevo e as 165 do serrilhado, chunk a chunk) | a conferência do lugar, **524 medidas por queda sorteada** (a regra de antes, 518: +1%, as colunas da volta que os cantos não certificam); o chão inteiro de cada queda achada, **~1.540 medidas** (1 a cada 17,6 colunas; **~3 s no jogo**, espalhados pelos chunks dela), do teco-teco ~530 ao jato largo ~3.160; o pior chunk **41 medidas (~80 ms)**; no serrilhado, 516 e 510, ~1.570 e o pior chunk 126 (~250 ms). Com o teto 2 (medido para comparar): a conferência 554 (+7%), o chão inteiro ~1.570, o pior chunk 140 (~280 ms); no serrilhado, ~1.660 e 192 (~380 ms). O plano das cenas do mod Carros pede ~130 por queda (do mesmo chão cru guardado: entram nas do chão inteiro), até ~680 num jato largo, de uma vez: o chunk que monta o plano paga ~146 em média e **até ~695 (~1,4 s)**, no serrilhado até ~905 (~1,8 s) (a revisão de 09/10/2026, o `oChunkQueMontaOPlanoPagaAsMedidasDele` do QuedasTest) |
 | longe de tudo (60 quedas dos mundos de relevo; a conta do teste, da beira do chão da queda, contra o mundo inteiro) | nenhuma abaixo do exigido; a menor sobra: a ruína 6,6, a rodovia 68,4, o vulcão 81,2, o povoado 112,3, a trilha da pista 160,0, o chão da pista de terra 313,6, a própria planta 670,5, o trilho 719,1, a reserva 933,2, o acesso 1.147,3, outro aeroporto 1.496,5 |
 | a pista de terra (o `aQuedaFogeDasPistasDeTerra`) | sem as pistas (a regra de antes da integração), 2 quedas dos mundos de relevo cairiam perto de uma (no mundo 11, a 11,0 do chão dela; no 22, em cima: 0,0); com as pistas, as duas vão para o lugar seguinte. A conta `pertoDaPista` contra a distância de verdade: 658 formas perto, todas pegas, e 231 longe, nenhuma; com a folga 20 menor, 111 escapam |
 | a H1 e a planta (67: as 7 dos mundos e 60 sintéticas, com a planta inteira) | a menor distância ao alcance da planta 29,5 (o exigido 16); nenhuma luz de aproximação a menos de 16; pousando 51, decolando 25; 9 de 76 além da faixa do estudo, todas no cone; **a mais torta a 12,4 graus do eixo** (o canto da faixa do estudo, 20,6; a primeira versão, ±600 em qualquer distância, deixava 12 de 74 além da faixa e até 56 graus) |
 | as chances (o mundo vazio de relevo) | o ermo: 472 sorteadas de 3.600 células (13,1%); os tipos das achadas 213/86/108/49 (o esperado 45/20/24/11%), o fogo em 226 (o esperado 224,1); a aproximação: 85 de 600 (14,2%). No suave, as 472 acham lugar, e os tipos e o fogo são os de antes (224/89/110/49, o fogo em 238: o sorteio sai antes do lugar) |
 | a ordem dos chunks | 969 chunks iguais (6 quedas do mundo 11), numa instância nova com os chunks embaralhados |
-| o custo | por queda sorteada, no relevo: **~490 medidas do chão cru no ermo e ~710 na aproximação** (~1,0 e ~1,4 s no jogo, a ~2 ms cada; a primeira versão, ~200 e ~330; a regra do estudo, ~150 e ~170; no suave, a dos assentos ~340 e ~480); nos mundos de relevo, 8.139 a 11.820 medidas por mundo (~16 a 24 s espalhados pela exploração) e mais 1.118 a 2.664 dos sítios das pistas de terra perto; a conta, ~0,5 s por mundo |
-| o `/dd aviao quedas 32000` (o `asSorteadasDaCaixaEOCusto`: a caixa de 64 × 64 km no meio do mundo 11, numa instância nova) | 9 sorteadas, 9 achadas; 4.405 medidas do chão cru das quedas e 790 dos sítios das pistas de terra (**~10 s no jogo**); a conta, 0,11 s. Com o "corte" (o `corteNasCelulas` das 9): 7.528 medidas (**~15 s**), o piso 4 e o teto 5; a amostra a cada 8 da primeira versão, 1.646 medidas (~3 s), o maior 4. A caixa do mundo inteiro dá as mesmas achadas que a conta do mundo |
+| o custo | por queda sorteada, no relevo: **~490 medidas do chão cru no ermo e ~710 na aproximação** (~1,0 e ~1,4 s no jogo, a ~2 ms cada; a primeira versão, ~200 e ~330; a regra do estudo, ~150 e ~170; no suave, a dos assentos ~340 e ~480); mais ~1.540 do chão inteiro de cada queda achada (o teto do campo, sob demanda: a linha acima); nos mundos de relevo, 8.229 a 11.982 medidas por mundo na conferência (~16 a 24 s espalhados pela exploração) e mais 1.118 a 2.664 dos sítios das pistas de terra perto; a conta, ~0,5 s por mundo |
+| o `/dd aviao quedas 32000` (o `asSorteadasDaCaixaEOCusto`: a caixa de 64 × 64 km no meio do mundo 11, numa instância nova) | 9 sorteadas, 9 achadas; 4.486 medidas do chão cru das quedas e 790 dos sítios das pistas de terra (**~11 s no jogo**; antes do teto do campo, 4.405); a conta, 0,12 s. Com o "corte" (o `corteNasCelulas` das 9, desde o teto do campo no chão inteiro): 8.241 medidas (**~16 s**; antes, só o núcleo, 7.528), o piso 4 e o teto 5; **por pedaço, o assento 4 e 4 (a regra, 4), a volta 4 e 5 (6), o campo 2 e 3 (3)**; a amostra a cada 8 da primeira versão, 1.646 medidas (~3 s), o maior 4. A caixa do mundo inteiro dá as mesmas achadas que a conta do mundo |
 
 Os testes falham de verdade (as provas no código): a regra do estudo no chão suave não dá a ordem do jogo (a calibração), e no mundo 11
 suave a parte do chão sai da faixa do jogo; a regra do estudo no relevo reprova o "todo porte acha lugar"; um morro de 12 debaixo do
@@ -902,7 +940,11 @@ fogo conferido contra outro raio, o degrau nos quatro lados do nó da regra do e
 código de produção, à mão (09/10/2026): sem a conferência do degrau no `medirComAssento`, a conta daqui (`regraDosAssentos`) reprova
 635 pares (o degrau de 9 e 10 no caminho); com o assento aceitando 6 a mais, reprova 16 pontos (o assento a 5 do chão cru). E na
 revisão: com o assento medido de novo só na grade de 8 e sem a volta coluna a coluna (a primeira versão), a conta daqui reprova 72
-(os cantos do assento a 5 do nível) e o `oCorteDeCadaColunaTemTeto` acha 49 colunas do assento cortadas ou aterradas 5.
+(os cantos do assento a 5 do nível) e o `oCorteDeCadaColunaTemTeto` acha 49 colunas do assento cortadas ou aterradas 5. E no teto
+do campo (09/10/2026, a segunda medida do jogo): a regra de antes (`Regra.ASSENTOS_SEM_TETO`, o campo sem teto) na crista de 14 entre
+os nós de 16 cava a vala de 15 nas 8 quedas e o `corteNasCelulas` dela vê 15 no campo; no relevo serrilhado, ela passa do teto do
+campo em 505 colunas (até 6); e, à mão, o campo sem o `Math.max` do canto mais baixo desce na boca de caverna (72, o canto mais baixo
+78: o `oCampoDeitaNoChaoDeVerdadeNaCrista` reprova).
 
 ### O que o dono decide
 - As taxas (15% e 13%), as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo: proposta do agente.
@@ -917,18 +959,26 @@ revisão: com o assento medido de novo só na grade de 8 e sem a volta coluna a 
     o degrau do caminho até 8, 48 lugares; no relevo, 97% no ermo e 91% na aproximação, todo porte e todo tipo a 88% ou mais. O preço
     da garantia por coluna: ~490 medidas do chão cru por queda sorteada no ermo e ~710 na aproximação (~1 a 1,4 s no jogo, uma vez por
     queda; eram ~200 e ~330).
-  - **No resto do campo de destroços não há teto por coluna** (a superfície é a interpolação dos nós de 16, como na regra do estudo, que
-    deu no jogo uma coluna de 14): **o maior corte ou aterro de uma coluna no jogo, com a regra nova, ainda é desconhecido**. O
-    `/dd aviao quedas 32000 ... corte` do roteiro m4a2-fg diz o piso (o maior nos cantos das células) e o teto (o maior que uma coluna
-    pode ter) de cada queda achada; se o teto passar do que o dono aceita, o próximo passo é conferir o caminho também nas células
-    (~2.000 medidas a mais numa queda grande).
+  - **O teto do campo** (09/10/2026, a segunda medida do jogo; ⚑ proposta do agente, para o dono julgar pelas fotos): sem ele, o campo
+    de destroços seguia os nós de 16 sem teto por coluna, e no jogo (o teste_m4t) o campo de um teco-teco cortou 14, a vala de paredes
+    de pedra das fotos do teste_m4s. Agora o campo (o resto do núcleo e a borda) fica a até **3** do chão cru em cada coluna (o assento
+    continua até 4 e a volta até 6). As outras escolhas, medidas no relevo dos testes: o **2** (mais rente ao chão; a conferência do
+    lugar 7% mais cara e o pior chunk do `ChaoDaQueda` ~280 ms, contra 1% e ~80 ms do 3; numa encosta, quase toda coluna do campo seria medida); a **volta
+    até 5** em vez de 6 (1 queda a menos em 472 no ermo e 1 em 428 na aproximação; mudaria o lugar dessas no jogo); **recusar o lugar**
+    quando o campo passa do teto (mediria os cantos do campo inteiro em cada lugar tentado, ~1.500 medidas a cada um, e tiraria do lugar,
+    no relevo nas células, 9 de 167 quedas pelo teto de cada coluna, 0 só pelos cantos; no serrilhado, 15 e 5 de 165: elas iriam para
+    outro lugar ou ficariam sem lugar). O preço do teto: ~1.540 medidas do chão cru por queda achada (~3 s no jogo, espalhados pelos chunks dela; uma
+    queda a cada ~340 a 550 km²), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
+    num jato largo (a revisão de 09/10/2026; "Onde quebra, e como se percebe", um chunk lento). O `/dd aviao quedas 32000 NOME corte` diz, de cada queda e da caixa, o maior de cada pedaço (o
+    "assento", a "volta" e o "campo") contra o teto da regra dele.
   - **A geometria da H1 mudou** (proposta do agente): nas 8 primeiras tentativas, a faixa do estudo (400 a 3.000 da cabeceira, ±150);
     nas seguintes, até 7.000 da cabeceira e, de lado, num cone de 0,15 da distância (até ±600). O ângulo máximo do destroço principal
     com o eixo da pista, visto da cabeceira, é o do canto da faixa do estudo, **20,6 graus** (150 de lado a 400), e depois de 1.000, **8,5
     graus**; a primeira versão (±600 em qualquer distância, até 5.000) chegava a 56 graus. Medido: a mais torta a 12,4 graus.
-  Voltar à do estudo é uma linha (o `Regra.ASSENTOS` do construtor público da QuedasDoMundo); a do estudo continua no código, para a
-  medida. O jogo de verdade ainda não foi medido com a regra dos assentos: o `/dd aviao quedas 32000` do roteiro m4a2-fg diz quantas
-  de cada porte acham lugar, e as fotos dizem se o assento e o campo seguindo a encosta ficam naturais.
+  Voltar à do estudo é uma linha (o `Regra.ASSENTOS` do construtor público da QuedasDoMundo); a do estudo e a dos assentos sem o teto do
+  campo continuam no código, para a medida. O jogo mediu a regra dos assentos em 09/10/2026 (o teste_m4t: 12 de 15 achadas, "Medido no
+  jogo"), antes do teto do campo; as fotos dizem se o assento e o campo deitado no chão ficam naturais (o roteiro m4a2-fg, no
+  teste_m4u).
 - O nariz cravado não entra no chão: ele fica no buraco que o `ChaoDaQueda` cavou (o fundo plano), e a seção sai dele inclinada. O
   "nariz enterrado" de fora da pista, no aeroporto, continua esperando o dono ([[13-os-avioes]]).
 - A queda do teco-teco perto das vilas (do estudo) ficou de fora (o dono: "longe de tudo"); os teco-tecos perto das cidades são da parte g.
@@ -946,12 +996,25 @@ revisão: com o assento medido de novo só na grade de 8 e sem a volta coluna a 
 - **Poucas quedas de jato no jogo (as sem lugar voltando):** o relevo do jogo é mais áspero que o dos testes, ou a regra apertou (o
   `CORTE_DO_ASSENTO`, o raio do assento, o `DEGRAU_DO_CAMINHO`, as `TENTATIVAS`); o `/dd aviao quedas` diz, por porte e por tipo, as
   sem lugar e qual pedaço recusou ("chao_assento", "chao_volta", "chao_degrau"); na conta, o `aRegraDosAssentosAchaLugarParaTodoPorte`.
-- **Um degrau, um paredão ou um morro cortado debaixo dos destroços:** no assento e na volta, a conferência deixou de olhar os cantos
-  de toda célula (a grade ficou mais rala que a célula de 4 do gerador, ou o `noise_settings` mudou a célula: o `getCellWidth`); no
-  caminho, o relevo do gerador entre os nós de 16 (sem teto por coluna); ou o gerador cavou uma ravina funda ali (tapada: o aterro fica à
-  mostra). O "corte_aterro" do `/dd aviao contar` e do `/dd aviao quedas ... corte` mostra o piso e o teto de cada queda (a ravina não:
-  o chão cru não a tem), e a foto o resto; o `regraDosAssentos` e o `oCorteDeCadaColunaTemTeto` do teste pegam a regra. O
-  "chao_no_mundo" não serve para isto: ele só confere que o mundo bate com a conta.
+- **Um degrau, um paredão, uma vala ou um morro cortado debaixo dos destroços:** no assento e na volta, a conferência deixou de olhar os
+  cantos de toda célula (a grade ficou mais rala que a célula de 4 do gerador, ou o `noise_settings` mudou a célula: o `getCellWidth`);
+  no campo, o teto deixou de valer (o `Superficie.campo` perdeu o chão cru, a queda foi montada sem o `ChaoCru`, ou a certificação pelos
+  cantos passou a aceitar a célula que varia mais que 2 × TETO_DO_CAMPO); ou o gerador cavou uma ravina funda ali (tapada: o aterro fica à
+  mostra). O "corte_aterro" do `/dd aviao contar` e do `/dd aviao quedas ... corte` mostra o piso e o teto de cada pedaço (o "assento",
+  a "volta", o "campo") de cada queda (a ravina não: o chão cru não a tem), e a foto o resto; o `regraDosAssentos`, o
+  `oCorteDeCadaColunaTemTeto` e o `oCampoDeitaNoChaoDeVerdadeNaCrista` do teste pegam a regra. O "chao_no_mundo" não serve para isto: ele
+  só confere que o mundo bate com a conta.
+- **Um chunk lento perto de uma queda:** o teto do campo mede o chão cru sob demanda (os cantos das células do chunk e as colunas que
+  eles não certificam, ~2 ms cada, na geração do chunk); no relevo dos testes, o `ChaoDaQueda` pede no pior chunk ~40 medidas (~80
+  ms) e, no serrilhado, ~130 (~250 ms). Mas o chunk que MONTA O PLANO das cenas (o primeiro que chega a 2 blocos da queda: o
+  `Quedas.perto` do Estacionar do mod Carros) paga, de uma vez, também as medidas do plano (a revisão de 09/10/2026, o
+  `oChunkQueMontaOPlanoPagaAsMedidasDele` do QuedasTest, as 122 quedas do relevo e as 120 do serrilhado): no relevo, ~146 em média
+  (~0,3 s), do teco-teco ~41 (até 89) ao jato largo ~320, e **até ~695 num jato largo (~1,4 s)**; no serrilhado, até ~905 (~1,8 s). É
+  uma vez por queda (uma a cada ~340 a 550 km²), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
+  da queda: o teste confere). Se o jogo mostrar mais, o relevo do lugar varia mais que 6 numa célula em muitas colunas (a encosta
+  íngreme, os dentes das serras): as "medidas_do_chao_cru_do_campo" de cada queda do `/dd aviao contar` dizem quantas ela já tinha
+  pedido no jogo antes do comando (lidas antes de o comando montar o plano e medir o corte), e as "medidas_do_chao_cru_do_plano_agora",
+  as do plano que o comando montou (0: o jogo já o tinha pedido).
 - **Um sulco, um buraco ou um fogo sem avião nenhum:** a cena do tipo e a saída do mod Carros não couberam ([[13-os-avioes]], "A
   saída"); a contagem mostra a recusa "queda_sem_saida".
 - **Um destroço flutuando ou dentro do chão:** o `ChaoDaQueda` passou a escrever outra coisa que a marca e o topo da conta (o mod Carros

@@ -15,10 +15,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * O CHÃO DAS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (M4A2f, 09/10/2026; o estudo da destruição, 6.1; QuedasDoMundo), um passo do
  * Estrada.place logo depois do ChaoDoAeroporto.aplainar, só nas colunas do próprio chunk:
  * - no NÚCLEO da queda, o chão na SUPERFÍCIE PLANEJADA (o chão cru suavizado: QuedasDoMundo.Queda.alvoLiso; desde 09/10/2026, a regra
- *   dos assentos: o campo de destroços segue o chão, e só o ASSENTO do destroço principal fica plano, com a volta smoothstep): o aterro
- *   do bioma até ela, o corte com o "derrubar" das árvores (Estrada.limparAcima), o que o gerador cavou tapado; o topo fica o bloco que
- *   já era o do chão;
- * - na BORDA (12 blocos), a volta ao chão de antes (smoothstep), também sem as árvores;
+ *   dos assentos: o campo de destroços segue o chão, e só o ASSENTO do destroço principal fica plano, com a volta smoothstep; desde a
+ *   segunda medida do jogo do mesmo dia, o CAMPO a até QuedasDoMundo.TETO_DO_CAMPO do chão cru de cada coluna: os cantos das células
+ *   do chunk, e às vezes uma coluna, são medidos na primeira vez e ficam guardados na queda): o aterro do bioma até ela, o corte com o
+ *   "derrubar" das árvores (Estrada.limparAcima), o que o gerador cavou tapado; o topo fica o bloco que já era o do chão;
+ * - na BORDA (12 blocos), a volta ao chão de antes (smoothstep, da superfície planejada com o teto), também sem as árvores;
  * - por cima, a MARCA: o sulco (o ar até o fundo e a terra revirada do bioma no fundo; a terra jogada dos lados, um bloco do chão do
  *   bioma em cima), o buraco do nariz cravado (o fundo plano) e as craterinhas da cauda (o fundo revirado, a terra jogada em volta) e o CHÃO
  *   QUEIMADO no círculo do fogo (BlocosDoAeroporto.CHAO_QUEIMADO: o mesmo bloco do acidente do aeroporto; também o fundo e a terra

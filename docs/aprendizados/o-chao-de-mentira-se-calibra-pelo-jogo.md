@@ -58,6 +58,10 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 - Uma semente e poucos lugares no jogo (19 terminais, 2 aeroportos): a calibração acerta a ordem, não a casa decimal.
 - O chão de mentira não tem as crateras nem as ravinas (o chão cru do gerador também não: elas vêm depois); a obra no mundo lê o
   chão de verdade.
+- A calibração vale para a contagem que a calibrou. O relevo foi calibrado pelo desvio dos aeroportos e pelas contagens de lugar, e é
+  liso abaixo da oitava de 32: o campo das quedas sem teto dava nele até 3, e no jogo cortou 14 (09/10/2026,
+  [[o-canto-da-celula-e-o-teto-da-coluna]]). Medida nova no relevo de poucos blocos (uma crista entre os nós de 16, um dente de serra):
+  o caso do jogo vira um teste de mentira próprio, e não se confia no relevo.
 
 ## De onde veio
 `mods/ruinas/src/test/java/com/devilsden/ruinas/estrada/RelevoDeMentira.java` · o PlantaDoTerminalTest · os JSON do
