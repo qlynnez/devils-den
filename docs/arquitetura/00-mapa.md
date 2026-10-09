@@ -20,8 +20,8 @@ Comece aqui:
 - "por onde passa a ferrovia, onde ficam os pátios, como a altura do trilho é calculada, como é o trilho em blocos, e a passagem de nível com a cancela?" → [[10-a-ferrovia]];
 - "que metrópoles têm metrô, por onde passam as linhas, como são as estações, os acessos e o estrago?" → [[11-o-metro]].
 - "que metrópole tem aeroporto, onde ele fica, como são a pista, os prédios e o estrago?" → [[12-os-aeroportos]].
-- "como é feito um avião (as seções, a montagem, o dono de cada célula, o desenho), como acrescento uma família, e como vejo o
-  jato_medio?" → [[13-os-avioes]].
+- "como é feito um avião (as seções, a montagem, o dono de cada célula, o desenho), como acrescento uma família, como vejo cada
+  família (o jato médio, o intermunicipal, o nacional, o internacional), e como os aviões ficam nos aeroportos?" → [[13-os-avioes]].
 - "onde ficam os galpões de carga e as estações de passageiros, e quantos trens e maquinários cada lugar tem?" → [[10-a-ferrovia]].
 - "onde ficam os trens e as máquinas, e como ficam no trilho (ou descarrilados)?" → [[09-os-carros]] e [[10-a-ferrovia]].
 - "onde ficam os trens parados do metrô, e como cabem no túnel?" → [[11-o-metro]] (o vagão: [[09-os-carros]]).
@@ -39,7 +39,7 @@ Comece aqui:
 | [[09-os-carros]] | o mod Carros: os carros abandonados nas rodovias, nas ruas, nas avenidas, nas vagas dos estacionamentos e junto das bombas dos postos; os blocos que ocupam (a colisão), o desenho a partir dos modelos do Blockbench e as texturas por código |
 | [[10-a-ferrovia]] | a ferrovia (M4A1a, no mod Ruínas): quem tem trem e quem liga com quem, os pátios terminais fora das metrópoles, o traçado octilinear com o arco em cordas, os ramais para as vilas, os donos das colunas, o perfil do trilho e os tipos das passagens de nível; o trilho de bitola larga em blocos (o bloco dono que desenha a via inteira, as 76 formas de reta, corda e dobra, a altura de 2 em 2 px), os modelos feitos em código, as texturas, o para-choque, a treliça e a vitrine; a sinalização da passagem de nível (o mastro com a cancela, a lança desenhada em qualquer ângulo, o sinal, a cruz e a placa de aviso); desde o M4A1b, o terminal de carga de cada metrópole com pátio (os armazéns com o cais, os pátios de carga com os contêineres, o pórtico, a proporção do dono por lugar) e as estações das vilas (a de testa e a parada ao lado); os números medidos |
 | [[11-o-metro]] | o metrô (M4A1c, no mod Ruínas): só as metrópoles de raio 465 ou mais; as linhas rasas e fundas debaixo das avenidas, o perfil (a estação plana, o túnel até 1 em 8, a funda debaixo da rasa), as estações (as plataformas, a ilha e o mezanino, a baldeação), os acessos nos lotes reservados (a escada, a cobertura, o totem com o símbolo), o estrago (o desabamento, o afundamento da pista, o trilho arrancado), os blocos novos e a arte; o plano de cada chunk e os números medidos; os trens parados (o lugar dos vagões do mod Carros e o vão) |
-| [[13-os-avioes]] | os aviões (M4A2a, no mod Carros): a seção de avião (a Categoria.AVIAO: as caixas explícitas, o raio de 10 m, a meia escala, as variantes da pintura 2), a família e a montagem (a pose do grupo, o espelho, o tonel virado), o dono de cada célula, a pose pelos 3 apoios, o casco de placas giradas e a arte por posição, o desgaste (o parado em pontos e escorridos, o destroço e o queimado), os amassados da destruição, o desenho (a distância do avião, a guarda, a luz do grupo), os pontos de integração no aeroporto, a vitrine, como acrescentar uma família e os números medidos |
+| [[13-os-avioes]] | os aviões (M4A2, no mod Carros): a seção de avião (a Categoria.AVIAO: as caixas explícitas, o raio de 10 m, a meia escala, as variantes da pintura 2), a família e a montagem (a pose do grupo, o espelho, o tonel virado), o dono de cada célula, a pose pelos 3 apoios, o casco de placas giradas e a arte por posição, o desgaste (o parado em pontos e escorridos, o destroço e o queimado), os amassados da destruição, o desenho (a distância do avião, a guarda, a luz do grupo), as seis famílias (o jato médio; o teco-teco, o bimotor e o turbo-hélice; o jato regional; o jato largo), os aviões nos aeroportos (as cenas de cada grau, as peças soltas, os miúdos, o fogo), a integração das partes, as vitrines, como acrescentar uma família e os números medidos |
 | [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos |
 
 ## Estado em 06/10/2026
@@ -71,7 +71,10 @@ Comece aqui:
   `docs/design/fotos/m4a2a/`); o dono escolheu o casco de placas e a ferrugem "Mais fina e menos": o desgaste refeito na conta no
   mesmo dia (o parado em pontos e escorridos, o destroço numa camada própria e, na revisão, a fuligem do queimado em outra, com a
   regra dela: o fogo sobe), sem fotos (o roteiro
-  `mods/dev/roteiros/m4a2a-ferrugem.txt`); nenhum avião nos aeroportos ainda. Ver [[13-os-avioes]].
+  `mods/dev/roteiros/m4a2a-ferrugem.txt`). Ver [[13-os-avioes]].
+- **M4A2b, c, d e e2 (as outras cinco famílias e os aviões nos aeroportos) feitos na conta em 08/10/2026 e juntados na integração**
+  (o build inteiro passa): há aviões nos aeroportos, sem fotos ainda (o roteiro da integração,
+  `mods/dev/roteiros/m4a2-integracao.txt`). Ver [[13-os-avioes]], "A integração do M4A2".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

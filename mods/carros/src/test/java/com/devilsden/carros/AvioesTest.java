@@ -678,6 +678,7 @@ class AvioesTest {
 		}
 		p.addAll(noFogoDoAcidente(pl));
 		p.addAll(resumos(pl));
+		p.addAll(livres(pl, new int[2]));
 		return p;
 	}
 
@@ -993,9 +994,16 @@ class AvioesTest {
 
 	@Test
 	void aCaudaDePeEmSessentaPorCentoDosDestrocados() {
-		// a crítica, 14: "cauda de pé ~60% dos D3" pede pelo menos ~300 D3; o gerador direto: um D3 de cada vez numa mesa vazia
+		// a crítica, 14: "cauda de pé ~60% dos D3" pede pelo menos ~300 D3; o gerador direto: um D3 de cada vez numa mesa vazia. A cauda de
+		// pé é a cauda com a deriva (e os profundores): só as famílias que têm a deriva à parte (⛑ 08/10/2026, a integração do M4A2: o
+		// teco-teco e o bimotor têm a deriva na cauda, e nunca ficam de pé)
 		Map<TipoDeCarro, Papel> papeis = papeis();
-		List<FamiliaDeAviao> fs = FamiliasDeAviao.todas();
+		List<FamiliaDeAviao> fs = new ArrayList<>();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (f.secoes(f.comprimentos().get(0)).stream().anyMatch(s -> s.papel() == Papel.DERIVA)) {
+				fs.add(f);
+			}
+		}
 		int amostras = 0;
 		int dePe = 0;
 		int tentativas = 0;
@@ -1337,6 +1345,588 @@ class AvioesTest {
 		System.out.printf(Locale.ROOT, "[medida] o mundo de teste: %d aeroportos, %d aviões; a ordem dos chunks: %d chunks embaralhados, %d objetos, %d miúdos, "
 				+ "%d colunas queimadas iguais (%d aeroportos perto)%n", ps.size(), avioes, chunks.size(), achados.size(), miudos.size(), queimadas.size(),
 				planos.size());
+	}
+
+	// ============================================================================================== a integração do M4A2
+
+	/** O acessório do cubo é dos que descem ao chão sem a caixa da colisão (o escorregador, a escada embutida do jato regional)? */
+	static boolean semCaixa(DesenhoDoModelo.Cubo k) {
+		String e = k.extra();
+		return e != null && (e.equals("extra_escorregador") || e.equals("extra_" + FamiliasNacionais.ACESSORIO_DA_ESCADA));
+	}
+
+	/** Os cantos dos cubos desenhados do escorregador e da escada embutida no mundo (a conta daqui: os cubos e os bits). */
+	static List<double[]> pontosSemCaixa(Carro c) {
+		List<double[]> p = new ArrayList<>();
+		try {
+			for (DesenhoDoModelo.Cubo k : DesenhoDoModelo.cubos(c.tipo())) {
+				if (semCaixa(k) && DesenhoDoModelo.desenhado(k, c)) {
+					for (double[] q : k.cantos()) {
+						p.add(DesenhoDoModelo.noMundo(c, q));
+					}
+				}
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		return p;
+	}
+
+	/** Algum ponto dentro da caixa com a altura (a 'folga')? */
+	static boolean dentro(List<double[]> pontos, CaixaAlta ca, double folga) {
+		for (double[] q : pontos) {
+			if (new CaixaAlta(new Trens.Caixa(q[0], q[2], 1, 0, 0.001, 0.001), q[1], q[1]).cruza(ca, folga)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * O ESCORREGADOR E A ESCADA EMBUTIDA LIVRES (a integração do M4A2, 08/10/2026): os dois descem ao chão sem a caixa da colisão, e nada
+	 * do plano (as peças, as seções dos outros aviões) fica com a caixa num ponto do desenho deles. Devolve os problemas; 'conta' soma
+	 * {escorregadores, escadas embutidas}.
+	 */
+	static List<String> livres(Avioes.Plano pl, int[] conta) {
+		List<String> p = new ArrayList<>();
+		for (Avioes.Secao s : pl.secoes()) {
+			Carro c = s.carro();
+			List<double[]> pts = pontosSemCaixa(c);
+			if (pts.isEmpty()) {
+				continue;
+			}
+			conta[(c.extras() & c.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA)) != 0 ? 1 : 0]++;
+			for (Avioes.Secao o : pl.secoes()) {
+				if (o.aviao() != s.aviao() && dentro(pts, CaixaAlta.de(o.carro()), 0)) {
+					p.add("o avião " + s.aviao() + ": o escorregador ou a escada dentro da seção " + o.carro().tipo() + " do avião " + o.aviao());
+				}
+			}
+			for (Avioes.PecaSolta o : pl.pecas()) {
+				if (dentro(pts, CaixaAlta.de(o.carro()), 0)) {
+					p.add("o avião " + s.aviao() + ": o escorregador ou a escada dentro da peça " + o.carro().tipo() + " em (" + o.carro().x() + ", "
+							+ o.carro().z() + ")");
+				}
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void oEscorregadorEAEscadaEmbutidaFicamLivres() {
+		List<String> p = new ArrayList<>();
+		int[] conta = new int[2];
+		for (Avioes.Plano pl : PLANOS) {
+			p.addAll(livres(pl, conta));
+		}
+		System.out.printf(Locale.ROOT, "[medida] os acessórios sem a caixa da colisão: %d escorregadores e %d escadas embutidas do jato regional nos %d "
+				+ "aeroportos, nada do plano dentro deles%n", conta[0], conta[1], PLANOS.size());
+		semProblemas("o escorregador e a escada embutida", p);
+		// a escada embutida liga nas cenas: o jato regional parado de rodas (o pneu cheio) com a porta 1E aberta, na pista de um aeroporto
+		// sintético, em 200 sementes; a escada em metade das portas (FamiliasNacionais.ESCADA_EMBUTIDA, a ±3σ), e livre
+		FamiliaDeAviao jr = FamiliasDeAviao.porId(FamiliasNacionais.JATO_REGIONAL);
+		int portas = 0;
+		int escadas = 0;
+		for (int s = 0; s < 200; s++) {
+			PlantaDoAeroporto pa = PLANTAS.get(s % PLANTAS.size());
+			int i = lugar(pa, Onde.PISTA);
+			if (i < 0) {
+				continue;
+			}
+			PlantaDoAeroporto.Lugar l = pa.lugaresDeAviao().get(i);
+			Avioes.Mesa m = new Avioes.Mesa(pa, MUNDO, volumes(pa));
+			int n = jr.comprimentos().get(s % 2);
+			CenasDosAvioes.Ficha fi = CenasDosAvioes.ficha(m, jr, n, false, 9_000L + s, 0, false, Avioes.Cena.PISTA, i);
+			fi.portaAberta = true;
+			fi.escorregador = false;
+			fi.rodas = 0;
+			if (!CenasDosAvioes.porNoLugar(m, fi, l.x(), l.z(), (float) l.rumo(), null, false)) {
+				continue;
+			}
+			Avioes.Plano pl = Avioes.plano(m, 0, Map.of());
+			portas++;
+			for (Avioes.Secao q : pl.secoes()) {
+				escadas += (q.carro().extras() & q.carro().tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA)) != 0 ? 1 : 0;
+			}
+			p.addAll(tudo(pl, desgaste));
+		}
+		System.out.printf(Locale.ROOT, "[medida] a escada embutida nas cenas: %d escadas em %d jatos regionais de rodas com a porta 1E aberta%n", escadas,
+				portas);
+		semProblemas("a escada embutida nas cenas", p);
+		assertTrue(portas >= 100, "poucos jatos regionais couberam: " + portas);
+		String fora = chance("a escada embutida", escadas, portas * FamiliasNacionais.ESCADA_EMBUTIDA,
+				portas * FamiliasNacionais.ESCADA_EMBUTIDA * (1 - FamiliasNacionais.ESCADA_EMBUTIDA));
+		assertTrue(fora == null, fora);
+		// a prova: uma peça posta no pé do primeiro escorregador ou escada achado reprova
+		boolean provada = false;
+		for (Avioes.Plano pl : PLANOS) {
+			for (Avioes.Secao s : pl.secoes()) {
+				List<double[]> pts = pontosSemCaixa(s.carro());
+				if (pts.isEmpty() || provada) {
+					continue;
+				}
+				double[] pe = pts.get(0);
+				Carro roda = new Carro(TipoDeCarro.PECA_RODA, pe[0], pe[2], pe[1], 0, 0, 0, Postura.Apoio.CHAO, 0x808080, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1);
+				List<Avioes.PecaSolta> pecas = new ArrayList<>(pl.pecas());
+				pecas.add(new Avioes.PecaSolta(roda, Set.of(), Set.of(), s.aviao()));
+				assertFalse(livres(com(pl, pl.secoes(), pecas, pl.avioes()), new int[2]).isEmpty(), "a prova do escorregador e da escada livres");
+				provada = true;
+			}
+		}
+		assertTrue(provada, "a prova: nenhum escorregador nem escada embutida nos aeroportos sintéticos");
+	}
+
+	/** A pintura do avião é uma das particulares (P1 a P12: Intermunicipais.PARTICULARES)? */
+	static boolean particular(String esquema) {
+		return Intermunicipais.particular(esquema) != null;
+	}
+
+	/**
+	 * O INTERMUNICIPAL NAS CENAS (a integração do M4A2, 08/10/2026): o teco-teco e o bimotor com a pintura particular e os outros com a
+	 * das companhias; a HÉLICE (o acessório "helice", que a Montagem não liga) nos motores e na cabine do teco-teco, com ela e sem ela; e o
+	 * acabamento coerente em toda seção (a polaina só com o trem inteiro, a hélice do teco-teco nunca com o capô arrancado). 'conta' soma
+	 * {com a hélice, sem}. Devolve os problemas.
+	 */
+	static List<String> intermunicipal(List<Avioes.Plano> planos, int[] conta) {
+		List<String> p = new ArrayList<>();
+		Map<TipoDeCarro, Papel> papeis = papeis();
+		for (Avioes.Plano pl : planos) {
+			for (Avioes.Aviao a : pl.avioes()) {
+				boolean pequeno = Intermunicipais.TECO_TECO.equals(a.familia()) || Intermunicipais.BIMOTOR.equals(a.familia());
+				if (pequeno != particular(a.esquema())) {
+					p.add("o avião " + a.indice() + " (" + a.familia() + "): a pintura " + a.esquema());
+				}
+			}
+			for (Avioes.Secao s : pl.secoes()) {
+				Carro c = s.carro();
+				TipoDeCarro t = c.tipo();
+				int helice = t.bit("helice");
+				if (helice != 0) {
+					conta[(c.extras() & helice) != 0 ? 0 : 1]++;
+					boolean arrancado = papeis.get(t) == Papel.NARIZ
+							&& Amassado.forma(c.amassado(), Amassado.Zona.FRENTE) == AmassadoDoAviao.RADOME_ARRANCADO;
+					if (arrancado && (c.extras() & helice) != 0) {
+						p.add(t + " do avião " + s.aviao() + ": a hélice com o capô arrancado");
+					}
+				}
+				int polaina = t.bit("carenagem_das_rodas");
+				if (polaina != 0 && (c.extras() & polaina) != 0 && ((c.extras() & t.bit("trem")) == 0 || (c.extras() & t.bit("trem_quebrado")) != 0)) {
+					p.add(t + " do avião " + s.aviao() + ": a polaina sem o trem inteiro");
+				}
+			}
+		}
+		if (conta[0] == 0 || conta[1] == 0) {
+			p.add("a hélice: " + conta[0] + " com e " + conta[1] + " sem (as cenas pedem as duas)");
+		}
+		return p;
+	}
+
+	@Test
+	void oIntermunicipalNasCenasTemAPinturaParticularEAHelice() {
+		int[] conta = new int[2];
+		List<String> p = intermunicipal(PLANOS, conta);
+		Map<String, Integer> familias = new TreeMap<>();
+		for (Avioes.Plano pl : PLANOS) {
+			for (Avioes.Aviao a : pl.avioes()) {
+				familias.merge(a.familia(), 1, Integer::sum);
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as famílias nos %d aeroportos %s; as seções com a hélice %d, sem ela %d%n", PLANOS.size(), familias, conta[0],
+				conta[1]);
+		semProblemas("o intermunicipal nas cenas", p);
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			assertTrue(familias.containsKey(f.id()), "nenhum " + f.id() + " nos aeroportos sintéticos: " + familias);
+		}
+		// a prova: o mesmo plano com a hélice tirada de toda seção (a Montagem sozinha, sem o acabamento do intermunicipal) reprova
+		List<Avioes.Plano> semHelice = new ArrayList<>();
+		for (Avioes.Plano pl : PLANOS) {
+			List<Avioes.Secao> ss = new ArrayList<>();
+			for (Avioes.Secao s : pl.secoes()) {
+				Carro c = s.carro();
+				int sem = c.extras() & ~c.tipo().bit("helice");
+				ss.add(new Avioes.Secao(new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem(), c.apoio(), c.cor(), c.cor2(),
+						c.ferrugem(), c.vidro(), c.rodas(), c.portaAberta(), c.portaFaltando(), c.amassado(), sem, c.fila(), c.semente()), s.ordem(),
+						s.centro(), s.celulas(), s.chunks(), s.aviao()));
+			}
+			semHelice.add(com(pl, ss, pl.pecas(), pl.avioes()));
+		}
+		assertFalse(intermunicipal(semHelice, new int[2]).isEmpty(), "a prova da hélice");
+	}
+
+	/**
+	 * Os 3 APOIOS DAS RODAS de toda família e o CONTRATO DA POSE (a integração do M4A2, 08/10/2026: a bequilha do teco-teco tem a roda da
+	 * frente atrás, a 16,4 px do chão, e as cenas pegavam 2 apoios): toda família registrada dá os 3 (FamiliaDeAviao.apoiosDeRodas) e a
+	 * pose de rodas os encosta no chão plano; a pose com 2 apoios, ou com um apoio entre os ausentes, é recusada com o erro dito (não um
+	 * índice fora da lista no meio da conta).
+	 */
+	@Test
+	void osApoiosDasRodasDeTodaFamiliaEOContratoDaPose() {
+		List<String> p = new ArrayList<>();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			for (int n : f.comprimentos()) {
+				List<String> rodas = CenasDosAvioes.apoiosDasRodas(f, n);
+				if (rodas.size() != 3) {
+					p.add(f.id() + " " + n + ": os apoios das rodas " + rodas);
+					continue;
+				}
+				PoseNosApoios.Resultado r = PoseNosApoios.resolver(f, n, rodas, null, (x, z) -> 64, 0, 0, 0, PoseNosApoios.Faixa.PARADO);
+				if (r == null || r.vao() > 0.01) {
+					p.add(f.id() + " " + n + ": a pose de rodas " + (r == null ? "nula" : "com o vão " + r.vao()));
+				}
+				boolean bequilha = f.deBequilha(n);
+				if (bequilha != (Intermunicipais.TECO_TECO.equals(f.id()) && n == Intermunicipais.BEQUILHA)) {
+					p.add(f.id() + " " + n + ": de bequilha " + bequilha);
+				}
+			}
+		}
+		assertEquals(List.of(), p);
+		FamiliaDeAviao tt = FamiliasDeAviao.porId(Intermunicipais.TECO_TECO);
+		IllegalArgumentException dois = org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+				() -> PoseNosApoios.resolver(tt, Intermunicipais.BEQUILHA, List.of("principal_e", "principal_d"), null, (x, z) -> 64, 0, 0, 0,
+						PoseNosApoios.Faixa.PARADO));
+		assertTrue(dois.getMessage().contains("3 apoios"), dois.getMessage());
+		org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> PoseNosApoios.resolver(tt, 1,
+				List.of("radome", "principal_e", "principal_d"), List.of("radome"), null, List.of(), (x, z) -> 64, 0, 0, 0, PoseNosApoios.Faixa.PARADO));
+		// a prova: a regra de antes (os apoios com o y no chão) dá 2 na bequilha
+		long noChao = tt.apoios(Intermunicipais.BEQUILHA).stream().filter(a -> a.y() < 0.5).count();
+		assertEquals(2, noChao, "a prova dos apoios das rodas: a regra de antes na bequilha");
+	}
+
+	// ================================================================================= a revisão da integração do M4A2
+
+	/**
+	 * O piso do que cabe de cada família e comprimento no D0, na pista dos aeroportos sintéticos (o chão plano e firme). Medido em
+	 * 09/10/2026 com a correção do pneu murcho: todas em 40 de 40; sem ela, o turbo-hélice e a bequilha com a escada ou a polaina e o
+	 * pneu murcho nunca cabiam (os dois ~75%).
+	 */
+	static final double PISO_DO_D0 = 0.9;
+
+	/**
+	 * O D0 de uma família e comprimento na pista dos aeroportos sintéticos, em 'vezes' sementes: {postos, tentados, com o pneu murcho}.
+	 * 'forcarMurcho': o pneu murcho em todos (a regra de antes da revisão: o murcho sem olhar o que desce abaixo do aro).
+	 */
+	static int[] noD0(FamiliaDeAviao f, int n, int vezes, boolean forcarMurcho) {
+		int[] c = new int[3];
+		for (int s = 0; s < vezes; s++) {
+			PlantaDoAeroporto pa = PLANTAS.get(s % PLANTAS.size());
+			int i = lugar(pa, Onde.PISTA);
+			if (i < 0) {
+				continue;
+			}
+			PlantaDoAeroporto.Lugar l = pa.lugaresDeAviao().get(i);
+			Avioes.Mesa m = new Avioes.Mesa(pa, MUNDO, volumes(pa));
+			CenasDosAvioes.Ficha fi = CenasDosAvioes.ficha(m, f, n, false, 7_000L + s, 0, false, Avioes.Cena.PISTA, i);
+			if (forcarMurcho) {
+				fi.rodas = 1;
+			}
+			c[1]++;
+			c[2] += fi.rodas == 1 ? 1 : 0;
+			c[0] += CenasDosAvioes.porNoLugar(m, fi, l.x(), l.z(), (float) l.rumo(), null, false) ? 1 : 0;
+		}
+		return c;
+	}
+
+	/**
+	 * O PNEU MURCHO NÃO DEIXA NENHUMA FAMÍLIA DE FORA (a revisão da integração do M4A2, 09/10/2026): o murcho desce o avião 1,5 px, e o
+	 * que a ficha liga abaixo do aro (a escada do turbo-hélice, a polaina da bequilha) entrava no chão: o avião nunca cabia, e a posição e a
+	 * taxiway punham o jato_medio no lugar dele sem avisar. Toda família e comprimento, no D0 na pista, cabe em PISO_DO_D0 das sementes, e
+	 * o murcho continua saindo em toda família (a regra não o apaga).
+	 */
+	@Test
+	void oPneuMurchoNaoDeixaNenhumaFamiliaDeFora() {
+		List<String> p = new ArrayList<>();
+		StringBuilder medida = new StringBuilder();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			for (int n : f.comprimentos()) {
+				int[] c = noD0(f, n, 40, false);
+				medida.append(String.format(Locale.ROOT, "%s %d: %d de %d (%d murchos); ", f.id(), n, c[0], c[1], c[2]));
+				if (c[1] == 0 || c[0] < PISO_DO_D0 * c[1]) {
+					p.add(f.id() + " de " + n + ": cabe " + c[0] + " de " + c[1]);
+				}
+				if (c[2] == 0) {
+					p.add(f.id() + " de " + n + ": nenhum pneu murcho em " + c[1]);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o D0 de cada família na pista (o piso %.0f%%): %s%n", PISO_DO_D0 * 100, medida);
+		semProblemas("o D0 de cada família", p);
+		// a prova: o murcho em todos (a regra de antes) deixa de fora o turbo-hélice com a escada e a bequilha com a polaina
+		FamiliaDeAviao tr = FamiliasDeAviao.porId(Intermunicipais.TURBOELICE);
+		FamiliaDeAviao tt = FamiliasDeAviao.porId(Intermunicipais.TECO_TECO);
+		for (int[] c : new int[][] {noD0(tr, tr.comprimentos().get(0), 40, true), noD0(tt, Intermunicipais.BEQUILHA, 40, true)}) {
+			assertTrue(c[0] < PISO_DO_D0 * c[1], "a prova do pneu murcho: cabe " + c[0] + " de " + c[1]);
+		}
+	}
+
+	/** Um avião posto numa posição do pátio (a mesa e se coube). */
+	record NaPosicao(Avioes.Mesa m, boolean posto) {
+	}
+
+	/**
+	 * Põe UM avião D0 na primeira posição do pátio, como o Avioes.posicoes (o nariz na parada), com a ficha ajustada ('ajuste') e, antes,
+	 * o que já está na mesa ('antes', ou null).
+	 */
+	static NaPosicao naPosicao(PlantaDoAeroporto pa, FamiliaDeAviao f, int n, long semente, java.util.function.Consumer<CenasDosAvioes.Ficha> ajuste,
+			java.util.function.Consumer<Avioes.Mesa> antes) {
+		int i = lugar(pa, Onde.POSICAO);
+		Avioes.Mesa m = new Avioes.Mesa(pa, MUNDO, volumes(pa));
+		if (i < 0) {
+			return new NaPosicao(m, false);
+		}
+		if (antes != null) {
+			antes.accept(m);
+		}
+		PlantaDoAeroporto.Lugar l = pa.lugaresDeAviao().get(i);
+		CenasDosAvioes.Ficha fi = CenasDosAvioes.ficha(m, f, n, false, semente, 0, false, Avioes.Cena.POSICAO, i);
+		ajuste.accept(fi);
+		double[] fr = Trens.frente(l.rumo());
+		double ate = pa.paradaDoNariz(l) + CenasDosAvioes.pontaDoNariz(f, n) / 16.0;
+		return new NaPosicao(m, CenasDosAvioes.porNoLugar(m, fi, l.x() + fr[0] * ate, l.z() + fr[1] * ate, (float) l.rumo(), null, true));
+	}
+
+	/** A seção do plano com a caixa livre (o escorregador ou a escada embutida), ou null. */
+	static Carro comCaixaLivre(Avioes.Plano pl) {
+		for (Avioes.Secao s : pl.secoes()) {
+			if (CenasDosAvioes.semCaixa(s.carro()) != null) {
+				return s.carro();
+			}
+		}
+		return null;
+	}
+
+	/** Um ponto da caixa livre a 3/4 do casco para fora ({x, z}: longe da seção, ainda dentro da caixa). */
+	static double[] longeDoCasco(Carro c, CaixaAlta livre) {
+		Trens.Caixa k = livre.caixa();
+		double[] r = Trens.direita(new double[] {k.fx(), k.fz()});
+		double lado = Math.signum((k.x() - c.x()) * r[0] + (k.z() - c.z()) * r[1]);
+		return new double[] {k.x() + r[0] * lado * k.meia() * 0.5, k.z() + r[1] * lado * k.meia() * 0.5};
+	}
+
+	/**
+	 * A CAIXA LIVRE PELO CÓDIGO DE PRODUÇÃO (a revisão da integração do M4A2, 09/10/2026: as provas de antes só mostravam que o detector do
+	 * teste funciona; sem a caixa livre no lote e nas caixasDasPosicoes, os testes passavam igual). O jato médio parado numa posição com
+	 * o escorregador, e o jato regional com a escada embutida: (a) a peça pedida (CenasDosAvioes.peca) no pé deles é recusada (a caixa
+	 * livre foi à mesa pelo Lote.semCaixa e pelo Avioes.por); (b) o veículo do pátio ali encosta (NoAeroporto.encostaNosAvioes, nas
+	 * caixasDasPosicoes); (c) com uma caixa já na mesa no pé deles, o escorregador não desce ("escorregador_encosta": o avião fica de
+	 * fora) e a escada fica recolhida (Avioes.livreEncosta). As provas: sem a caixa livre, a peça cabe e o veículo não encosta; com a caixa
+	 * longe, o avião entra com o escorregador e a escada.
+	 */
+	@Test
+	void aCaixaLivreRecusaAPecaOVeiculoEOQueJaEstaNaMesa() {
+		FamiliaDeAviao jm = FamiliasDeAviao.porId(Avioes.RESERVA);
+		FamiliaDeAviao jr = FamiliasDeAviao.porId(FamiliasNacionais.JATO_REGIONAL);
+		java.util.function.Consumer<CenasDosAvioes.Ficha> comEscorregador = fi -> {
+			fi.portaAberta = true;
+			fi.escorregador = true;
+			fi.portaCaida = false;
+			fi.tanque = false;
+			fi.rodas = 0;
+		};
+		java.util.function.Consumer<CenasDosAvioes.Ficha> comAPortaAberta = fi -> {
+			fi.portaAberta = true;
+			fi.escorregador = false;
+			fi.portaCaida = false;
+			fi.tanque = false;
+			fi.rodas = 0;
+		};
+		for (boolean escada : new boolean[] {false, true}) {
+			FamiliaDeAviao f = escada ? jr : jm;
+			int n = f.comprimentos().get(0);
+			java.util.function.Consumer<CenasDosAvioes.Ficha> ajuste = escada ? comAPortaAberta : comEscorregador;
+			String nome = escada ? "a escada embutida" : "o escorregador";
+			// o primeiro avião que coube com o acessório
+			PlantaDoAeroporto pa = null;
+			long semente = 0;
+			NaPosicao np = null;
+			for (int s = 0; s < 200 && pa == null; s++) {
+				PlantaDoAeroporto q = PLANTAS.get(s % PLANTAS.size());
+				NaPosicao t = naPosicao(q, f, n, 31_000L + s, ajuste, null);
+				if (t.posto() && comCaixaLivre(Avioes.plano(t.m(), 0, Map.of())) != null) {
+					pa = q;
+					semente = 31_000L + s;
+					np = t;
+				}
+			}
+			assertNotNull(pa, nome + ": nenhum avião coube numa posição com ele");
+			Avioes.Plano pl = Avioes.plano(np.m(), 0, Map.of());
+			Carro c = comCaixaLivre(pl);
+			CaixaAlta livre = CenasDosAvioes.semCaixa(c);
+			assertEquals(escada, (c.extras() & c.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA)) != 0, nome + ": o acessório do avião posto");
+			double[] q = longeDoCasco(c, livre);
+			double chao = pa.altura() + 1;
+			// (a) a peça
+			Avioes.Mesa m = np.m();
+			assertFalse(CenasDosAvioes.peca(m, new Avioes.Lote(m.chao), TipoDeCarro.PECA_RODA, q[0], q[1], 0, 0, 0, 0, 0x808080, 1, 1L, Contexto.PATIO,
+					Double.NaN), nome + ": a peça no pé dele coube");
+			// (b) o veículo do pátio
+			Carro v = NoAeroporto.veiculo(TipoDeCarro.PALETEIRA, 1, q[0], q[1], chao, 0, 0, 0);
+			Trens.Caixa kv = NoAeroporto.caixa(v, Mecanismo.REPOUSO);
+			assertTrue(NoAeroporto.encostaNosAvioes(pl.caixasDasPosicoes(), kv, v, Mecanismo.REPOUSO, NoAeroporto.FOLGA), nome + ": o veículo no pé dele");
+			// as provas de (a) e (b): sem a caixa livre, a peça cabe e o veículo não encosta
+			assertTrue(m.caixas.remove(livre), nome + ": a caixa livre não estava na mesa");
+			assertTrue(CenasDosAvioes.peca(m, new Avioes.Lote(m.chao), TipoDeCarro.PECA_RODA, q[0], q[1], 0, 0, 0, 0, 0x808080, 1, 1L, Contexto.PATIO,
+					Double.NaN), nome + ": a prova da peça (sem a caixa livre, ela cabe)");
+			List<CaixaAlta> semLivre = new ArrayList<>(pl.caixasDasPosicoes());
+			assertTrue(semLivre.remove(livre), nome + ": a caixa livre não estava nas caixasDasPosicoes");
+			assertFalse(NoAeroporto.encostaNosAvioes(semLivre, kv, v, Mecanismo.REPOUSO, NoAeroporto.FOLGA), nome + ": a prova do veículo");
+			// (c) com uma caixa pequena já na mesa no pé dele (a peça de um avião de antes)
+			CaixaAlta obstaculo = new CaixaAlta(new Trens.Caixa(q[0], q[1], 1, 0, 0.1, 0.1), chao, chao + 0.3);
+			NaPosicao com = naPosicao(pa, f, n, semente, ajuste, mm -> mm.caixas.add(obstaculo));
+			if (escada) {
+				assertTrue(com.posto(), nome + ": o avião não coube com a caixa no pé da escada " + com.m().recusas);
+				Carro sem = comCaixaLivre(Avioes.plano(com.m(), 0, Map.of()));
+				assertTrue(sem == null, nome + ": a escada desceu sobre a caixa");
+			} else {
+				assertFalse(com.posto(), nome + ": o escorregador desceu sobre a caixa");
+				assertTrue(com.m().recusas.containsKey("escorregador_encosta"), nome + ": o motivo " + com.m().recusas);
+			}
+			// a prova de (c): a caixa longe (100 blocos) não muda nada
+			CaixaAlta longe = new CaixaAlta(new Trens.Caixa(q[0] + 100, q[1], 1, 0, 0.1, 0.1), chao, chao + 0.3);
+			NaPosicao semObstaculo = naPosicao(pa, f, n, semente, ajuste, mm -> mm.caixas.add(longe));
+			assertTrue(semObstaculo.posto() && comCaixaLivre(Avioes.plano(semObstaculo.m(), 0, Map.of())) != null, nome + ": a prova da caixa no pé");
+			System.out.printf(Locale.ROOT, "[medida] %s pelo código de produção: %s n=%d semente %d; a peça e o veículo no pé dele recusados (sem a caixa "
+					+ "livre, cabem); com uma caixa já no pé, %s%n", nome, f.id(), n, semente, escada ? "a escada fica recolhida" : "o avião fica de fora");
+		}
+	}
+
+	/**
+	 * A PORTA DA CENA É A DA FAMÍLIA (a revisão da integração do M4A2, 09/10/2026: a porta 1E das cenas era sempre a do nariz; no
+	 * turbo-hélice a soleira é a de trás, na cauda, e a porta caída ia ao pé dela com a do nariz, a de carga, faltando; às vezes com o
+	 * escorregador, que o turbo-hélice não tem): a parte da porta (CenasDosAvioes.parteDaPorta) de cada família passa pela soleira e tem a
+	 * porta do lado dela no desenho; toda porta aberta ou faltando dos planos é a da parte da porta, no lado dela; o turbo-hélice não abre
+	 * nem derruba a porta da cena (a de trás é a da escada: as variações); e a porta caída do jato fica ao pé da soleira, com a parte da
+	 * porta sem ela, e o escorregador só na família que o tem.
+	 */
+	@Test
+	void aPortaDaCenaEADaFamilia() throws java.io.IOException {
+		List<String> p = new ArrayList<>();
+		Map<String, String> partes = new TreeMap<>();
+		Map<String, int[]> portas = new HashMap<>();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			for (int n : f.comprimentos()) {
+				List<Montagem.Parte> ps = Montagem.partes(f, n, false, 1);
+				Montagem.Parte d = CenasDosAvioes.parteDaPorta(f, n, ps);
+				if (d == null) {
+					p.add(f.id() + " " + n + ": sem a parte da porta");
+					continue;
+				}
+				int lado = CenasDosAvioes.ladoDaPorta(f, n, d);
+				portas.put(f.id() + "/" + n, new int[] {d.ordem(), lado});
+				partes.put(f.id() + " " + n, d.secao().papel() + " (" + d.tipo() + ", lado " + lado + ")");
+				if (Math.abs(f.porta(n)[2] - d.secao().z()) > d.tipo().comprimento / 2.0) {
+					p.add(f.id() + " " + n + ": a soleira fora da parte da porta " + d.tipo());
+				}
+				String grupo = lado == 0 ? "porta_esquerda" : "porta_direita";
+				if (DesenhoDoModelo.cubos(d.tipo()).stream().noneMatch(k -> k.em(grupo))) {
+					p.add(f.id() + " " + n + ": " + d.tipo() + " sem a " + grupo);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a parte da porta de cada família: %s%n", partes);
+		FamiliaDeAviao tr = FamiliasDeAviao.porId(Intermunicipais.TURBOELICE);
+		for (int n : tr.comprimentos()) {
+			assertEquals(Papel.CAUDA, CenasDosAvioes.parteDaPorta(tr, n, Montagem.partes(tr, n, false, 1)).secao().papel(), "a porta do turbo-hélice");
+		}
+		// toda porta aberta ou faltando dos planos é a da parte da porta da família, no lado dela
+		int[] abertas = new int[1];
+		for (Avioes.Plano pl : PLANOS) {
+			p.addAll(portasForaDaParte(pl, portas, abertas));
+		}
+		// o turbo-hélice: a cena nunca abre nem derruba a porta (as fichas das posições, D0 e D1)
+		Avioes.Mesa m0 = new Avioes.Mesa(PLANTAS.get(0), MUNDO, volumes(PLANTAS.get(0)));
+		int deCena = 0;
+		for (int s = 0; s < 300; s++) {
+			CenasDosAvioes.Ficha fi = CenasDosAvioes.ficha(m0, tr, tr.comprimentos().get(s % 2), false, 50_000L + s, s % 2, false, Avioes.Cena.POSICAO, 0);
+			deCena += fi.portaAberta || fi.portaCaida || fi.escorregador ? 1 : 0;
+		}
+		if (deCena > 0) {
+			p.add("o turbo-hélice: a cena abriu ou derrubou a porta em " + deCena + " de 300 fichas");
+		}
+		// a porta caída do jato (forçada, numa posição): a peça ao pé da soleira, a parte da porta sem ela, o escorregador só onde a família tem
+		int caidas = 0;
+		for (FamiliaDeAviao f : List.of(FamiliasDeAviao.porId(Avioes.RESERVA), FamiliasDeAviao.porId(FamiliasNacionais.JATO_REGIONAL))) {
+			int n = f.comprimentos().get(0);
+			for (int s = 0; s < 40; s++) {
+				NaPosicao np = naPosicao(PLANTAS.get(s % PLANTAS.size()), f, n, 61_000L + s, fi -> {
+					fi.portaCaida = true;
+					fi.portaAberta = false;
+					fi.escorregador = false;
+					fi.tanque = false;
+				}, null);
+				if (!np.posto()) {
+					continue;
+				}
+				Avioes.Plano pl = Avioes.plano(np.m(), 0, Map.of());
+				Avioes.Aviao a = pl.avioes().get(0);
+				int[] d = portas.get(f.id() + "/" + n);
+				for (Avioes.Secao s2 : pl.secoes()) {
+					if (s2.ordem() == d[0] && s2.carro().portaFaltando() != d[1]) {
+						p.add(f.id() + ": a parte da porta com a porta " + s2.carro().portaFaltando() + " faltando");
+					}
+				}
+				for (Avioes.PecaSolta q : pl.pecas()) {
+					if (q.carro().tipo() != TipoDeCarro.PECA_PORTA) {
+						continue;
+					}
+					caidas++;
+					double dist = Math.hypot(q.carro().x() - a.soleira()[0], q.carro().z() - a.soleira()[2]);
+					if (dist > 4) {
+						p.add(f.id() + ": a porta caída a " + dist + " blocos da soleira");
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as portas abertas ou faltando dos %d aeroportos: %d, todas na parte da porta; o turbo-hélice sem a "
+				+ "porta da cena em 300 fichas; %d portas caídas dos jatos ao pé da soleira%n", PLANOS.size(), abertas[0], caidas);
+		assertTrue(abertas[0] > 0, "nenhuma porta aberta ou faltando nos aeroportos sintéticos");
+		assertTrue(caidas > 10, "poucas portas caídas: " + caidas);
+		semProblemas("a porta da cena", p);
+		// as provas: a regra de antes (a porta do nariz) põe a soleira do turbo-hélice fora da parte (a conferência da soleira reprova); a
+		// porta faltando no nariz de um turbo-hélice (como antes) reprova a conferência dos planos
+		for (int n : tr.comprimentos()) {
+			Montagem.Parte nariz = Montagem.partes(tr, n, false, 1).stream().filter(x -> x.secao().papel() == Papel.NARIZ).findFirst().orElseThrow();
+			assertTrue(Math.abs(tr.porta(n)[2] - nariz.secao().z()) > nariz.tipo().comprimento / 2.0, "a prova da parte da porta do turbo-hélice");
+		}
+		boolean provada = false;
+		for (Avioes.Plano pl : PLANOS) {
+			for (int k = 0; k < pl.secoes().size() && !provada; k++) {
+				Avioes.Secao s = pl.secoes().get(k);
+				Carro c = s.carro();
+				if (!Intermunicipais.TURBOELICE.equals(pl.avioes().get(s.aviao()).familia()) || c.tipo() != TipoDeCarro.AVIAO_TR_NARIZ) {
+					continue;
+				}
+				List<Avioes.Secao> ss = new ArrayList<>(pl.secoes());
+				ss.set(k, new Avioes.Secao(new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem(), c.apoio(), c.cor(), c.cor2(),
+						c.ferrugem(), c.vidro(), c.rodas(), -1, 0, c.amassado(), c.extras(), c.fila(), c.semente()), s.ordem(), s.centro(), s.celulas(),
+						s.chunks(), s.aviao()));
+				assertFalse(portasForaDaParte(com(pl, ss, pl.pecas(), pl.avioes()), portas, new int[1]).isEmpty(), "a prova das portas dos planos");
+				provada = true;
+			}
+		}
+		assertTrue(provada, "a prova: nenhum turbo-hélice nos aeroportos sintéticos");
+	}
+
+	/**
+	 * As portas abertas ou faltando do plano fora da parte da porta da família ('portas': {a ordem da parte, o lado} por "família/n"),
+	 * ou no outro lado; 'conta' soma as portas vistas.
+	 */
+	static List<String> portasForaDaParte(Avioes.Plano pl, Map<String, int[]> portas, int[] conta) {
+		List<String> p = new ArrayList<>();
+		Map<TipoDeCarro, Papel> papeis = papeis();
+		for (Avioes.Secao s : pl.secoes()) {
+			Carro c = s.carro();
+			if (c.portaAberta() < 0 && c.portaFaltando() < 0) {
+				continue;
+			}
+			Avioes.Aviao a = pl.avioes().get(s.aviao());
+			int[] d = portas.get(a.familia() + "/" + a.toneis());
+			int porta = c.portaAberta() >= 0 ? c.portaAberta() : c.portaFaltando();
+			conta[0]++;
+			if (d == null || s.ordem() != d[0] || porta != d[1]) {
+				p.add(a.familia() + " " + a.toneis() + " (" + a.cena() + " D" + a.grau() + "): a porta " + porta + " aberta ou faltando em "
+						+ papeis.get(c.tipo()) + " " + c.tipo());
+			}
+		}
+		return p;
 	}
 
 	// ============================================================================================== as contagens e o custo

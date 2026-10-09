@@ -455,7 +455,7 @@ class LuzDaViaTest {
 	 */
 	@Test
 	void oClienteNaoEscondeFaceDaVia() throws IOException {
-		String fonte = Files.readString(CLIENTE, StandardCharsets.UTF_8);
+		String fonte = Files.readString(CLIENTE, StandardCharsets.UTF_8).replace("\r\n", "\n");
 		int via = fonte.indexOf("class ViaAssada");
 		assertTrue(via >= 0, "a ViaAssada sumiu de " + CLIENTE);
 		Matcher assinatura = Pattern.compile("public\\s+List<BakedQuad>\\s+getQuads\\(\\s*BlockState\\s+\\w+\\s*,\\s*Direction\\s+(\\w+)\\s*,[^)]*\\)\\s*\\{")

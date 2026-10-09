@@ -147,7 +147,7 @@ class LootTest {
 		Pattern nome = Pattern.compile("\"name\"\\s*:\\s*\"([^\"]+)\"");
 		int itens = 0;
 		for (String categoria : arquivos) {
-			String json = Files.readString(TABELAS.resolve(categoria + ".json"), StandardCharsets.UTF_8);
+			String json = Files.readString(TABELAS.resolve(categoria + ".json"), StandardCharsets.UTF_8).replace("\r\n", "\n");
 			Matcher m = nome.matcher(json);
 			while (m.find()) {
 				String id = m.group(1);

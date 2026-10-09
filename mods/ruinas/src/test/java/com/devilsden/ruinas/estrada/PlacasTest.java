@@ -145,7 +145,7 @@ class PlacasTest {
 			if (!c.placa()) {
 				continue;
 			}
-			String json = Files.readString(BLOCKSTATES.resolve(Sinalizacao.blocoDaPlaca(c) + ".json"), StandardCharsets.UTF_8);
+			String json = Files.readString(BLOCKSTATES.resolve(Sinalizacao.blocoDaPlaca(c) + ".json"), StandardCharsets.UTF_8).replace("\r\n", "\n");
 			for (int g = 1; g <= 3; g++) {
 				assertTrue(json.contains("ferrugem=" + g), Sinalizacao.blocoDaPlaca(c) + " sem a ferrugem " + g);
 			}

@@ -60,6 +60,7 @@ class IntermunicipalTest {
 
 	@AfterAll
 	static void soltar() {
+		ACESSORIOS.clear();
 		DesenhoDoModelo.soltar();
 	}
 

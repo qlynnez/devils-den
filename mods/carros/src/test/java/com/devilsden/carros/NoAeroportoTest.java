@@ -108,6 +108,8 @@ class NoAeroportoTest {
 		AVIOES.clear();
 		Avioes.esquecer();
 		NoAeroporto.esquecer();
+		CenasDosAvioes.soltar();
+		DesenhoDoModelo.soltar();
 	}
 
 	// ======================================================================================== as medidas de verdade
@@ -450,7 +452,37 @@ class NoAeroportoTest {
 				break;
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] os veículos contra %d seções e peças de avião: nenhum encostado, nenhuma célula dividida%n", contraAvioes);
+		// a prova do que desce sem a caixa: o nariz do jato regional com a porta 1E aberta, longe do avião do plano, e a paleteira no pé da
+		// escada embutida (o ponto do desenho mais longe do casco): sem a escada, nada encosta; com ela (sem a caixa da colisão: só a conta dos
+		// pontos do desenho a vê), a paleteira fica dentro dela
+		FamiliaDeAviao jr = FamiliasDeAviao.porId(FamiliasNacionais.JATO_REGIONAL);
+		for (Montagem.Parte pt : Montagem.partes(jr, FamiliasNacionais.CURTO, false, 1)) {
+			if (pt.secao().papel() != FamiliaDeAviao.Papel.NARIZ) {
+				continue;
+			}
+			Montagem.Acabamento aberta = Montagem.Acabamento.simples(0xD8D6CE, 0x2E4262, 1, 1, 0).comPorta(0, -1);
+			Montagem.Pose longe = new Montagem.Pose(90_000, PLANTAS.get(0).altura() + 1, 90_000, 0, 0, 0);
+			Carro semEscada = Montagem.carro(pt, longe, aberta, 1);
+			Carro comEscada = Montagem.carro(pt, longe, aberta.comExtras(pt.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA), 0), 1);
+			double[] q = null;
+			for (double[] k : AvioesTest.pontosSemCaixa(comEscada)) {
+				if (q == null || Math.hypot(k[0] - comEscada.x(), k[2] - comEscada.z()) > Math.hypot(q[0] - comEscada.x(), q[2] - comEscada.z())) {
+					q = k;
+				}
+			}
+			assertNotNull(q, "a prova: a escada embutida sem desenho");
+			List<NoPatio> paleteira = List.of(new NoPatio(NoAeroporto.veiculo(TipoDeCarro.PALETEIRA, 1, q[0], q[2], longe.y(), 0, 0, 0), Mecanismo.REPOUSO,
+					Cena.SOLTO, 0, 0));
+			Avioes.Plano a = AVIOES.get(0);
+			for (boolean escada : new boolean[] {false, true}) {
+				Avioes.Plano comNariz = AvioesTest.com(a, List.of(new Avioes.Secao(escada ? comEscada : semEscada, 0, new double[3], Set.of(), Set.of(), 0)),
+						List.of(), a.avioes());
+				assertEquals(escada, !contraOsAvioes(PLANTAS.get(0), paleteira, comNariz).isEmpty(), "a prova da escada embutida sem caixa (com ela: "
+						+ escada + ")");
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os veículos contra %d seções e peças de avião: nenhum encostado, nenhuma célula dividida, nenhum no "
+				+ "escorregador nem na escada embutida%n", contraAvioes);
 	}
 
 	/**
@@ -466,6 +498,15 @@ class NoAeroportoTest {
 		for (Avioes.PecaSolta s : a.pecas()) {
 			caixas.add(CaixaAlta.de(s.carro()));
 		}
+		// o que desce ao chão sem a caixa da colisão (o escorregador, a escada embutida do jato regional: a integração do M4A2, 08/10/2026):
+		// nenhum veículo com a caixa num ponto do desenho deles (a conta do AvioesTest, pelos cubos)
+		List<List<double[]>> livres = new ArrayList<>();
+		for (Avioes.Secao s : a.secoes()) {
+			List<double[]> pts = AvioesTest.pontosSemCaixa(s.carro());
+			if (!pts.isEmpty()) {
+				livres.add(pts);
+			}
+		}
 		for (NoPatio v : vs) {
 			Carro c = v.carro();
 			Caixa k = NoAeroporto.caixa(c, v.mecanismo());
@@ -478,6 +519,12 @@ class NoAeroportoTest {
 			for (CaixaAlta o : caixas) {
 				if (ca.cruza(o, folga - 1e-6)) {
 					problemas.add(c.tipo() + " (" + v.cena() + ") em (" + c.x() + ", " + c.z() + ") encosta num avião");
+					break;
+				}
+			}
+			for (List<double[]> pts : livres) {
+				if (AvioesTest.dentro(pts, ca, 0)) {
+					problemas.add(c.tipo() + " (" + v.cena() + ") em (" + c.x() + ", " + c.z() + ") dentro do escorregador ou da escada embutida");
 					break;
 				}
 			}

@@ -85,6 +85,30 @@ public final class FamiliaDeAviao {
 		return this.apoios.get(toneis);
 	}
 
+	/**
+	 * Os 3 apoios das RODAS (a pose do avião de rodas, o D0): a roda do nariz e as duas principais, os nomes RODAS, que toda família
+	 * declara (o contrato: sem um deles, o erro sai aqui, com o nome; o teste das famílias confere todas). Na bequilha (o teco-teco de
+	 * roda na cauda), a "roda_nariz" é a da cauda: a pose fica de nariz para cima. ⛑ 08/10/2026, a integração do M4A2: as cenas do
+	 * aeroporto pegavam os apoios com o y no chão (y < 0,5), a bequilha (a 16,4 px) ficava com 2, e a pose lia o terceiro fora da lista.
+	 */
+	public List<String> apoiosDeRodas(int toneis) {
+		for (String roda : RODAS) {
+			if (this.apoios(toneis) == null || this.apoio(toneis, roda) == null) {
+				throw new IllegalStateException(this.id + " de " + toneis + " tonéis: falta o apoio " + roda + " (os 3 das rodas)");
+			}
+		}
+		return RODAS;
+	}
+
+	/** O trem do avião é de bequilha (a roda que a família chama de "roda_nariz" fica atrás das principais: a da cauda)? */
+	public boolean deBequilha(int toneis) {
+		this.apoiosDeRodas(toneis);
+		return this.apoio(toneis, RODAS.get(0)).z() > this.apoio(toneis, RODAS.get(1)).z();
+	}
+
+	/** Os nomes dos 3 apoios das rodas (a da frente, ou a da cauda na bequilha, e as principais esquerda e direita). */
+	public static final List<String> RODAS = List.of("roda_nariz", "principal_e", "principal_d");
+
 	/** O apoio pelo nome (null se não tem). */
 	public Apoio apoio(int toneis, String nome) {
 		for (Apoio a : this.apoios(toneis)) {

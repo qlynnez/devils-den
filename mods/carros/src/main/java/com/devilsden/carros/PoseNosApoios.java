@@ -97,9 +97,19 @@ public final class PoseNosApoios {
 	/**
 	 * O mesmo, com as GUARDAS: os pontos (px, no espaço do avião) que também não podem entrar no chão e que entram na troca (os
 	 * cantos das caixas das seções: guardas). É a pose de quem põe o avião no mundo (a vitrine, a parte e2).
+	 * <p>
+	 * O CONTRATO (⛑ 08/10/2026, a integração do M4A2): 'apoios' são TRÊS nomes diferentes, todos da família nesse comprimento e nenhum
+	 * entre os 'ausentes'; o avião de rodas pede os da família (FamiliaDeAviao.apoiosDeRodas). Fora disso, o erro diz o que veio (antes,
+	 * a lista de 2 apoios da bequilha saía como um índice fora da lista no meio da conta).
 	 */
 	public static Resultado resolver(FamiliaDeAviao f, int toneis, List<String> apoios, Collection<String> ausentes, double[] baixar,
 			List<double[]> guardas, Chao chao, double x, double z, float rumo, Faixa faixa) {
+		conferir(f.id() + " de " + toneis + " tonéis", apoios);
+		for (String n : apoios) {
+			if (ausentes != null && ausentes.contains(n)) {
+				throw new IllegalArgumentException(f.id() + " de " + toneis + " tonéis: o apoio " + n + " está entre os ausentes " + ausentes);
+			}
+		}
 		Map<String, double[]> pontos = new LinkedHashMap<>();
 		for (FamiliaDeAviao.Apoio a : f.apoios(toneis)) {
 			int i = apoios.indexOf(a.nome());
@@ -143,12 +153,23 @@ public final class PoseNosApoios {
 	 */
 	public static Resultado resolverPontos(List<String> nomes, double[][] pontos, double[] corpo, List<double[]> outros, Chao chao, double x, double z,
 			float rumo, Faixa faixa) {
+		conferir("o grupo rígido", nomes);
+		if (pontos.length != 3) {
+			throw new IllegalArgumentException("o grupo rígido: a pose pede 3 pontos, vieram " + pontos.length);
+		}
 		Map<String, double[]> todos = new LinkedHashMap<>();
 		for (int k = 0; k < 3; k++) {
 			todos.put(nomes.get(k), pontos[k].clone());
 		}
 		guardar(todos, outros == null ? List.of() : outros);
 		return assentar(todos, nomes, corpo, chao, x, z, rumo, faixa);
+	}
+
+	/** Os apoios da pose são 3 nomes diferentes (o contrato do resolver)? Senão, o erro com o que veio. */
+	static void conferir(String quem, List<String> apoios) {
+		if (apoios == null || apoios.size() != 3 || Set.copyOf(apoios).size() != 3) {
+			throw new IllegalArgumentException(quem + ": a pose pelos 3 apoios pede 3 apoios diferentes, vieram " + apoios);
+		}
 	}
 
 	/** Põe as guardas no mapa dos pontos ("caixa N"), sem repetir o mesmo ponto. */

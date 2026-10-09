@@ -1,7 +1,7 @@
 ---
 title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
 atualizado: 08/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest); os aviões, a planta (M4A2e1, 08/10/2026: o acidente de avião, planejarAcidente, acidentes, o corredor, a marca, o chão aplainado fora da cerca, o rombo, as luzes do caminho, o chão dos destroços chaoDoDestroco e firmeParaDestroco, a aviação geral, paradaDoNariz; o bloco chao_queimado; os canais 1358 a 1365; o sulco e o chão queimado do ChaoDoAeroporto; o acidente e a aviação geral no IrNoAeroporto; o teste AcidenteDoAeroportoTest)
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest); os aviões, a planta (M4A2e1, 08/10/2026: o acidente de avião, planejarAcidente, acidentes, o corredor, a marca, o chão aplainado fora da cerca, o rombo, as luzes do caminho, o chão dos destroços chaoDoDestroco e firmeParaDestroco, a aviação geral, paradaDoNariz; desde o M4A2e2, a duna por cima, cobertaPelaDuna; o bloco chao_queimado; os canais 1358 a 1365; o sulco e o chão queimado do ChaoDoAeroporto; o acidente e a aviação geral no IrNoAeroporto; o teste AcidenteDoAeroportoTest)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -345,14 +345,16 @@ corredor do acidente (a meia largura dele mais a metade do vão do lugar, ao men
 Desde o M4A2a (08/10/2026), os pontos de integração dos aviões (o plano do M4A2, 6.4; os aviões em [[13-os-avioes]]): o
 `Onde.AVIACAO_GERAL` no fim do enum, o registro `Acidente` (o tipo, o primeiro toque, a direção, o comprimento, a meia
 largura do corredor, o fogo, o porte e a cratera) com o `TipoDeAcidente` (a saída pelo fim da pista, a queda antes dela, o
-acidente na pista) e o `acidentes()`. Desde o M4A2e1 (08/10/2026), a planta os preenche (a seção seguinte). Nenhum avião no
-aeroporto ainda: quem os põe é a parte e2, no mod Carros.
+acidente na pista) e o `acidentes()`. Desde o M4A2e1 (08/10/2026), a planta os preenche (a seção seguinte). Desde o M4A2e2
+(08/10/2026), os aviões estão no aeroporto: quem os põe é o mod Carros (o `Avioes`, [[13-os-avioes]]), lendo daqui; desde a
+integração do M4A2 (08/10/2026), com as seis famílias (o jato médio, o teco-teco, o bimotor, o turbo-hélice, o jato regional e o
+jato largo).
 
 **Onde para o nariz** do avião da posição (`paradaDoNariz`, a crítica do M4A2, 21): a conta passou para a planta, para o avião
 (o mod Carros) nunca ler o NoAeroporto. É a mesma conta do `NoAeroporto.nariz`: a distância, ao longo do rumo do lugar, do meio
 dele até o nariz, na barra de parada (`BARRA_DE_PARADA`, 12 antes do terminal: a mesma constante da pintura) ou, onde o lote do
 terminal (a faixa das pontes de embarque) avança sobre o pátio a até 4 da posição, 4 blocos antes dele (a posição remota, a da
-escada); NaN nos outros lugares. A integração troca o `NoAeroporto.nariz` por ela (esta parte não mexe no mod Carros).
+escada); NaN nos outros lugares. Desde o M4A2e2 (08/10/2026), o `NoAeroporto.nariz` lê ela.
 
 ### O acidente de avião e a aviação geral (M4A2e1, 08/10/2026; o plano do M4A2, 5 e 8.3, com a crítica, 6, 7, 8, 14 e 21)
 O pedido do dono do M4A2 (o texto fiel em [[../design/01-capitulo-1-ambientacao]]): os aviões com a "literal destruição deles,
@@ -406,6 +408,11 @@ nenhum acidente. Nos 400 sítios sintéticos, nenhum ficou sem lugar.
   buraco (H − 1), o monte da duna, a laje e o pedaço arremessado da cratera (o alto a H + 1); fora da cerca, só o núcleo do
   corredor (H, com o sulco), e null no resto. `firmeParaDestroco`: a conta sabe o topo, ele é o mesmo nas duas hipóteses e não é
   a linha da cerca. A parte e2 põe o apoio e a peça só no firme, ou "meio enterrada" no mais alto.
+- **A duna por cima** (`cobertaPelaDuna`, M4A2e2, 08/10/2026, só de leitura; proposta do agente): a coluna que a areia ou a
+  cobertura cobre em alguma das duas hipóteses de bioma (fora do miolo da cratera e do sulco, onde o ChaoDoAeroporto não põe a duna;
+  a mesma conta do `chaoDoDestroco`). A regra é a desta parte (a duna por cima do queimado): o mod Carros não queima o chão das cenas
+  dele numa coluna coberta (a coberta sem o monte dá o mesmo topo nas duas hipóteses e passava como firme: o concreto queimado saía
+  no meio da areia; [[13-os-avioes]]).
 - **O fogo do acidente é da planta** (a crítica, 8): a fuligem e o chão queimado dele saem daqui. O fogo das cenas do mod Carros
   (o avião da posição, o de fora da pista, o esmagado no hangar) é decidido lá, e o mod Carros queima o chão das cenas dele com os
   mesmos blocos (`BlocosDoAeroporto.CHAO_QUEIMADO` e `CONCRETO_QUEIMADO`), no gancho dele e só nas colunas do chunk.

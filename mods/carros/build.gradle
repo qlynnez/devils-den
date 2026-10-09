@@ -19,3 +19,12 @@ loom {
 		}
 	}
 }
+
+// A memória do executor dos testes (a integração do M4A2, 08/10/2026). O padrão do Gradle é 512 MB, e os testes dos aviões passam
+// disso: o maior conjunto vivo, medido pelo log do coletor (-Xlog:gc, o que sobra depois das coletas mistas do G1) com as 17 classes
+// do mod, é ~520 MB no AvioesTest (os 60 aeroportos sintéticos com as seis famílias), ~500 no NoAeroportoTest e ~490 no
+// AvioesBaseTest; com 512 MB o executor caía sem memória no NoAeroportoTest. Com 768 MB as 17 passam (2,4 s de pausas do coletor);
+// o teto fica em ~3 vezes o medido, para as famílias e os aeroportos que ainda vêm. Cada classe solta o que leu no @AfterAll.
+test {
+	maxHeapSize = '1536m'
+}

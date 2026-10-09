@@ -247,18 +247,8 @@ public final class NoAeroporto {
 		 * 'folgaDoAviao' das seções e das peças dos aviões; e nenhuma célula dele numa célula de avião (um dono só por célula).
 		 */
 		boolean cabe(Caixa k, Carro c, Mecanismo m, double folgaDoAviao) {
-			if (!this.cabe(k)) {
+			if (!this.cabe(k) || encostaNosAvioes(this.dosAvioes, k, c, m, folgaDoAviao)) {
 				return false;
-			}
-			double alto = CaixaAlta.de(c).y1();
-			if (c.tipo() == TipoDeCarro.ESCADA_DE_EMBARQUE) {
-				alto = Math.max(alto, c.chao() + alturaDaPlataforma(m.lanca()) + 1.1);
-			}
-			CaixaAlta ca = new CaixaAlta(k, c.chao(), alto);
-			for (CaixaAlta o : this.dosAvioes) {
-				if (ca.cruza(o, folgaDoAviao)) {
-					return false;
-				}
 			}
 			for (Pegada.Celula cel : Pegada.celulas(c)) {
 				if (this.celulasDosAvioes.contains(Montagem.chave(cel.x(), cel.y(), cel.z()))) {
@@ -272,6 +262,24 @@ public final class NoAeroporto {
 			this.veiculos.add(v);
 			this.caixas.add(k);
 		}
+	}
+
+	/**
+	 * O veículo (a caixa 'k' dele, com a altura: o do caminhão da escada até o alto da plataforma) encosta, a 'folga', numa das caixas
+	 * dos aviões das posições ('dosAvioes': Avioes.Plano.caixasDasPosicoes, com as caixas livres do escorregador e da escada embutida)?
+	 */
+	static boolean encostaNosAvioes(List<CaixaAlta> dosAvioes, Caixa k, Carro c, Mecanismo m, double folga) {
+		double alto = CaixaAlta.de(c).y1();
+		if (c.tipo() == TipoDeCarro.ESCADA_DE_EMBARQUE) {
+			alto = Math.max(alto, c.chao() + alturaDaPlataforma(m.lanca()) + 1.1);
+		}
+		CaixaAlta ca = new CaixaAlta(k, c.chao(), alto);
+		for (CaixaAlta o : dosAvioes) {
+			if (ca.cruza(o, folga)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** As colunas debaixo da caixa (a cada meio bloco, as bordas um pouco para dentro) ficam no pátio e no chão livre? */

@@ -1682,6 +1682,14 @@ class AvioesBaseTest {
 		assertEquals(List.of(), problemas);
 		// o jato médio (o nariz, os 2 tonéis, o tonel da asa e a cauda) e o turbo-hélice (os mesmos 5)
 		assertTrue(conferidos >= 10, "os tipos com a cinta conferida: " + conferidos);
+		// toda família registrada declara a casca dela no CASCAS (ou NENHUMA), e o CASCAS não tem uma família que não existe (⛑ 08/10/2026,
+		// a integração do M4A2: as três partes juntaram as linhas delas; a família nova que esquecer a dela reprova aqui, pelo nome)
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			assertTrue(CASCAS.containsKey(f.id()), f.id() + ": a família sem a casca no CASCAS");
+		}
+		for (String id : CASCAS.keySet()) {
+			assertNotNull(FamiliasDeAviao.porId(id), id + ": no CASCAS, mas não registrada");
+		}
 		// uma cinta por junta da fuselagem, em toda família com a casca redonda (⛑ 08/10/2026, a junção das partes b, c e d)
 		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
 			if (CASCAS.get(f.id()) == null || CASCAS.get(f.id()) == NENHUMA) {
@@ -2154,7 +2162,7 @@ class AvioesBaseTest {
 		}
 		assertEquals(List.of(), problemas);
 		// as tintas e o desbote do calor moram em dois lugares (o _aviao.py, para a prévia, e o PinturasDeAviao): os mesmos números
-		String py = Files.readString(Path.of("../../lab/veiculos/_aviao.py"), StandardCharsets.UTF_8);
+		String py = Files.readString(Path.of("../../lab/veiculos/_aviao.py"), StandardCharsets.UTF_8).replace("\r\n", "\n");
 		assertEquals(PinturasDeAviao.TINTA_DO_DESTROCO, rgbDoPython(py, "TINTA_DO_DESTROCO"), "a tinta do destroço no _aviao.py");
 		assertEquals(PinturasDeAviao.TINTA_DO_QUEIMADO, rgbDoPython(py, "TINTA_DO_QUEIMADO"), "a tinta do queimado no _aviao.py");
 		assertEquals(PinturasDeAviao.CALOR, rgbDoPython(py, "CALOR"), "o calor no _aviao.py");
@@ -2375,7 +2383,7 @@ class AvioesBaseTest {
 		}
 		assertEquals(List.of(), problemas);
 		// a redução é a mesma do _aviao.py
-		String py = Files.readString(Path.of("../../lab/veiculos/_aviao.py"), StandardCharsets.UTF_8);
+		String py = Files.readString(Path.of("../../lab/veiculos/_aviao.py"), StandardCharsets.UTF_8).replace("\r\n", "\n");
 		Matcher fator = Pattern.compile("(?m)^FULIGEM_FATOR = (\\d+)").matcher(py);
 		assertTrue(fator.find(), "o FULIGEM_FATOR no _aviao.py");
 		assertEquals(FULIGEM_FATOR, Integer.parseInt(fator.group(1)), "o FULIGEM_FATOR no _aviao.py");

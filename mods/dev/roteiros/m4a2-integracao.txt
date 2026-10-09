@@ -1,0 +1,247 @@
+# A INTEGRAÇÃO do M4A2 (08/10/2026; proposta do agente): as quatro partes juntas (b, c, d e e2 por cima da a), num mundo NOVO
+# (teste_m4r, a semente 20261003: a do teste_m4a2e, os mesmos aeroportos). ⚠ Se o roteiro m4a2b-intermunicipal já rodou no teste_m4r,
+# apague o mundo antes (os aviões dos aeroportos só nascem em chunk novo, e o mundo existente é aberto como está).
+# 1. As VITRINES de cada família, uma ao lado da outra (cada uma limpa o pátio dela a sudeste de onde o jogador está; as quatro não se
+#    cruzam): o jato_medio em (-1200, -4600) (240 x 144 blocos), o intermunicipal em (-1200, -4420) (384 x 128), o nacional em
+#    (-1200, -4260) (240 x 144) e o internacional em (-1200, -4080) (400 x 168). O "ir" de cada vitrine lê a última dela (a da sessão).
+# 2. As CENAS nos aeroportos (/dd aviao ir CENA INDICE VISTA DIST ALT; o índice do mais perto ao mais longe, a até 4.000 blocos e,
+#    sem achar, a até 16.000): a posição, o hangar, a aviação geral, a taxiway, a pista, fora da pista, o acidente, o esmagado e o fogo,
+#    com a contagem antes e no fim (saida/m4a2_integracao_contagem*/avioes_contagem.json).
+# O que olhar: os pequenos (o teco-teco e o bimotor) com a pintura particular e a HÉLICE (inteira, torta ou sem, nunca uma parede
+# invisível na frente do motor), o teco-teco de bequilha de nariz para cima, o CAPOTADO na aviação geral; o jato regional com a ESCADA
+# EMBUTIDA na porta aberta (o pé no chão, nenhum veículo do pátio dentro dela nem do escorregador); o jato largo nas posições de 48 m
+# (a vizinha vazia ou com um avião menor); nada flutuando nem dentro do chão. Cada "ir" diz no chat a cena, a família, o grau, o jeito,
+# a pintura (P1 a P12 é particular) e a ferrugem.
+# ⚠ AS CÂMERAS QUE PODEM NÃO ACHAR NADA perto do começo (a conta não sabe o mundo de verdade antes de rodar; o "ir" que não acha diz
+# "só há N aviões" no chat e a câmera fica onde estava, e a foto repete a anterior): o ESMAGADO (o hangar grande desabado com avião:
+# raro), o HANGAR 1, a AVIACAO_GERAL 1 (o hangarzinho com o avião: 55% de cada, e só nos aeroportos que têm), a PISTA (30% dos
+# aeroportos), FORA da pista (20%) e o ACIDENTE 1 (30% dos regionais e 40% dos internacionais); a posição, a taxiway e o fogo quase
+# sempre acham. Confira na contagem do começo quantas cenas de cada há.
+mundo teste_m4r 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+# ------------------------------------------------------------------------------------------- 1a. a vitrine do jato_medio (M4A2a)
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine jato_medio
+sincronizar 30000
+esperar 400
+comando dd aviao ir 1 diagonal 40 12
+sincronizar 4000
+esperar 400
+foto m4a2i_jm_medio_40
+comando dd aviao ir 1 porta 10 4
+sincronizar 4000
+esperar 300
+foto m4a2i_jm_porta_10
+comando dd aviao ir 4 diagonal 35 10
+sincronizar 4000
+esperar 300
+foto m4a2i_jm_nariz_no_chao
+comando dd aviao ir 5 diagonal 45 14
+sincronizar 4000
+esperar 300
+foto m4a2i_jm_partido
+comando dd aviao ir 6 cima 0 55
+sincronizar 4000
+esperar 300
+foto m4a2i_jm_destrocado_cima
+comando dd aviao ir 7 diagonal 35 10
+sincronizar 4000
+esperar 300
+foto m4a2i_jm_queimado
+# ------------------------------------------------------------------------------------- 1b. a vitrine do intermunicipal (M4A2b)
+comando dd ir -1200 -4420 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine intermunicipal
+sincronizar 30000
+esperar 400
+comando dd aviao intermunicipal 0 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2i_tt_triciclo
+comando dd aviao intermunicipal 1 lado 12 2
+sincronizar 4000
+esperar 300
+foto m4a2i_tt_bequilha_lado
+comando dd aviao intermunicipal 3 frente 13 3
+sincronizar 4000
+esperar 300
+foto m4a2i_tt_cavalo_de_pau
+comando dd aviao intermunicipal 4 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2i_tt_capotado
+comando dd aviao intermunicipal 9 diagonal 16 5
+sincronizar 4000
+esperar 300
+foto m4a2i_bm_tanques
+comando dd aviao intermunicipal 14 diagonal 32 8
+sincronizar 4000
+esperar 300
+foto m4a2i_tr_curto_escada
+comando dd aviao intermunicipal 15 frente 22 6
+sincronizar 4000
+esperar 300
+foto m4a2i_tr_longo_sem_helice
+comando dd aviao intermunicipal 17 diagonal 34 10
+sincronizar 4000
+esperar 300
+foto m4a2i_tr_partido
+comando dd aviao intermunicipal 18 cima 0 40
+sincronizar 4000
+esperar 300
+foto m4a2i_tr_destrocado_cima
+# ------------------------------------------------------------------------------------------ 1c. a vitrine do nacional (M4A2c)
+comando dd ir -1200 -4260 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine nacional
+sincronizar 30000
+esperar 400
+comando dd aviao vitrine nacional ir 0 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2i_jr_par_60
+comando dd aviao vitrine nacional ir 1 porta 10 3
+sincronizar 4000
+esperar 300
+foto m4a2i_jr_escada_embutida
+comando dd aviao vitrine nacional ir 4 diagonal 35 10
+sincronizar 4000
+esperar 300
+foto m4a2i_jr_nariz_no_chao
+comando dd aviao vitrine nacional ir 5 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2i_jr_partido
+comando dd aviao vitrine nacional ir 6 cima 0 50
+sincronizar 4000
+esperar 300
+foto m4a2i_jr_destrocado_cima
+comando dd aviao vitrine nacional ir 7 diagonal 35 10
+sincronizar 4000
+esperar 300
+foto m4a2i_jr_queimado
+# ------------------------------------------------------------------------------------ 1d. a vitrine do internacional (M4A2d)
+comando dd ir -1200 -4080 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine internacional
+sincronizar 40000
+esperar 600
+comando dd aviao ir internacional 0 frente 70 12
+sincronizar 4000
+esperar 400
+foto m4a2i_jl_vizinhos_frente
+comando dd aviao ir internacional 1 diagonal 50 14
+sincronizar 4000
+esperar 400
+foto m4a2i_jl_medio_50
+comando dd aviao ir internacional 4 diagonal 50 14
+sincronizar 4000
+esperar 300
+foto m4a2i_jl_nariz_no_chao
+comando dd aviao ir internacional 5 diagonal 60 16
+sincronizar 4000
+esperar 300
+foto m4a2i_jl_partido
+comando dd aviao ir internacional 6 cima 0 70
+sincronizar 4000
+esperar 300
+foto m4a2i_jl_destrocado_cima
+comando dd aviao ir internacional 7 diagonal 50 14
+sincronizar 4000
+esperar 300
+foto m4a2i_jl_queimado
+# ----------------------------------------------------------------------------------------- 2. as cenas nos aeroportos (M4A2e2)
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aviao contar 16000 m4a2_integracao_contagem
+# a posição: o parado (a escada na porta de verdade, a porta caída, o caminhão-tanque, a escada embutida) e o avariado
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 600
+foto m4a2i_posicao_0_diagonal
+comando dd aviao ir posicao 1 diagonal 50 16
+sincronizar 6000
+esperar 400
+foto m4a2i_posicao_1_diagonal
+comando dd aviao ir posicao 2 lado 35 6
+sincronizar 6000
+esperar 400
+foto m4a2i_posicao_2_lado
+comando dd aviao ir posicao 3 diagonal 60 18
+sincronizar 6000
+esperar 400
+foto m4a2i_posicao_3_diagonal
+# o hangar grande (o nariz para o portão; os teco-tecos em grupo no regional)
+comando dd aviao ir hangar 0 frente 45 14
+sincronizar 8000
+esperar 600
+foto m4a2i_hangar_0_frente
+comando dd aviao ir hangar 1 cima 0 45
+sincronizar 6000
+esperar 400
+foto m4a2i_hangar_1_cima
+# a aviação geral (o teco-teco e o bimotor na frente do hangarzinho; o capotado é um D2 dela)
+comando dd aviao ir aviacao_geral 0 diagonal 16 5
+sincronizar 8000
+esperar 600
+foto m4a2i_aviacao_geral_0_diagonal
+comando dd aviao ir aviacao_geral 1 diagonal 16 5
+sincronizar 6000
+esperar 400
+foto m4a2i_aviacao_geral_1_diagonal
+comando dd aviao ir aviacao_geral 0 cima 0 25
+sincronizar 4000
+esperar 300
+foto m4a2i_aviacao_geral_0_cima
+# a taxiway (às vezes dois na fila) e a pista
+comando dd aviao ir taxiway 0 diagonal 55 18
+sincronizar 8000
+esperar 600
+foto m4a2i_taxiway_0_diagonal
+comando dd aviao ir pista 0 diagonal 55 18
+sincronizar 8000
+esperar 600
+foto m4a2i_pista_0_diagonal
+# fora da pista e o acidente da planta (o tonel da asa no centro do fogo dela)
+comando dd aviao ir fora 0 diagonal 50 14
+sincronizar 8000
+esperar 600
+foto m4a2i_fora_0_diagonal
+comando dd aviao ir acidente 0 cima 0 120
+sincronizar 8000
+esperar 600
+foto m4a2i_acidente_0_cima
+comando dd aviao ir acidente 0 diagonal 60 16
+sincronizar 4000
+esperar 400
+foto m4a2i_acidente_0_diagonal
+comando dd aviao ir acidente 1 diagonal 60 16
+sincronizar 8000
+esperar 600
+foto m4a2i_acidente_1_diagonal
+# o esmagado (o hangar desabado) e o fogo das cenas (o chão queimado)
+comando dd aviao ir esmagado 0 diagonal 35 12
+sincronizar 8000
+esperar 600
+foto m4a2i_esmagado_0_diagonal
+comando dd aviao ir fogo 0 cima 0 70
+sincronizar 8000
+esperar 600
+foto m4a2i_fogo_0_cima
+comando dd aviao ir fogo 0 diagonal 40 10
+sincronizar 4000
+esperar 400
+foto m4a2i_fogo_0_diagonal
+# a contagem de novo, com os chunks das fotos carregados (o vão no mundo debaixo dos apoios)
+comando dd aviao contar 16000 m4a2_integracao_contagem_fim
+sair

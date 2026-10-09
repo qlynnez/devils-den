@@ -155,6 +155,25 @@ public final class Intermunicipais {
 		};
 	}
 
+	/**
+	 * As cores de uma pintura particular, {o corpo, a cor 2, a asa}: o tom de cada uma e a cor 2 desbotada em 60% (a asa da cor do corpo:
+	 * os pequenos são pintados inteiros). A conta do acabamento; as cenas do aeroporto (a parte e2) pintam por aqui.
+	 */
+	public static int[] cores(Particular particular, SplittableRandom q) {
+		int corpo = Pinturas.tom(particular.corpo(), q);
+		int cor2 = Pinturas.tom(particular.cor2(), q);
+		if (q.nextDouble() < 0.6) {
+			cor2 = PinturasDeAviao.desbotar(cor2, 0.12);
+		}
+		return new int[] {corpo, cor2, corpo};
+	}
+
+	/** A variante da pintura 2 da parte na pintura particular (variante; o motor do avião de metal, sem a pintura 2). */
+	public static int varianteDaParte(Particular particular, Papel papel, SplittableRandom q) {
+		int v = variante(particular.padrao(), papel, q);
+		return papel == Papel.MOTOR && particular.corpo() == PinturasDeAviao.ALUMINIO ? 0 : v;
+	}
+
 	/** A forma pelo nome na zona do papel, somada ao amassado (a que o papel não tem: o amassado fica). */
 	public static int com(int amassado, Papel p, Amassado.Zona z, String forma) {
 		int i = AmassadoDoAviao.indice(p, z, forma);
@@ -222,13 +241,7 @@ public final class Intermunicipais {
 			if (forcada != null) {
 				particular = forcada;
 			}
-			int corpo = Pinturas.tom(particular.corpo(), q);
-			int cor2 = Pinturas.tom(particular.cor2(), q);
-			if (q.nextDouble() < 0.6) {
-				cor2 = PinturasDeAviao.desbotar(cor2, 0.12);
-			}
-			// a asa da cor do corpo (os pequenos são pintados inteiros)
-			cores = new int[] {corpo, cor2, corpo};
+			cores = cores(particular, q);
 		}
 		int ferrugem = PinturasDeAviao.ferrugem(g, fogo, q);
 		int vidro = PinturasDeAviao.vidro(g, q);
@@ -258,10 +271,7 @@ public final class Intermunicipais {
 			} else {
 				cor = cs[0];
 				cor2 = cs[1];
-				variante = variante(pa.padrao(), papel, r);
-				if (papel == Papel.MOTOR && pa.corpo() == PinturasDeAviao.ALUMINIO) {
-					variante = 0;
-				}
+				variante = varianteDaParte(pa, papel, r);
 			}
 			int fer = ferrugem;
 			if (fer >= 1 && fer <= 3 && (papel == Papel.MOTOR || papel == Papel.TONEL || papel == Papel.ASA_EXT) && r.nextDouble() < 0.3) {
@@ -316,9 +326,18 @@ public final class Intermunicipais {
 
 	/**
 	 * Os 3 apoios do avião de rodas (o D0): a roda do nariz (na bequilha, a "roda_nariz" é a bequilha) e as duas principais. A pose
-	 * pelos 3 apoios põe a bequilha com o nariz para cima (PoseNosApoios).
+	 * pelos 3 apoios põe a bequilha com o nariz para cima (PoseNosApoios). Os mesmos de toda família (FamiliaDeAviao.RODAS).
 	 */
 	public static java.util.List<String> apoiosDeRodas() {
-		return java.util.List.of("roda_nariz", "principal_e", "principal_d");
+		return FamiliaDeAviao.RODAS;
+	}
+
+	/**
+	 * O "trem_quebrado" da cabine quebra a PERNA PRINCIPAL ESQUERDA (o cavalo-de-pau), e não a do nariz? Só na bequilha do teco-teco:
+	 * lá o trem todo fica na cabine e a roda da frente é a da cauda (lab/veiculos/_intermunicipal.py: a mola esquerda dobrada e a roda
+	 * caída de lado); no triciclo, o quebrado é a perna do nariz. Quem põe o D1 (a parte e2) escolhe o jeito por aqui.
+	 */
+	public static boolean quebraAPernaEsquerdaNaCabine(FamiliaDeAviao f, int n) {
+		return f != null && TECO_TECO.equals(f.id()) && n == BEQUILHA;
 	}
 }
