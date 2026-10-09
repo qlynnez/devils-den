@@ -47,7 +47,7 @@ import com.devilsden.terra.vulcao.Vulcoes;
 /**
  * AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (M4A2f, 09/10/2026; QuedasDoMundo; o plano do M4A2, 5 e 8.3, a crítica, 7 e 19, e o estudo da
  * destruição, 4.2 e 6). Nos mundos do FerroviasTest (com os vulcões, a malha ferroviária e os aeroportos) e num mundo vazio (as chances,
- * com centenas de quedas), confere:
+ * com centenas de quedas), desde 09/10/2026 no chão de relevo (chao), confere:
  * - os canais: nenhum par (sal, canal) repetido, e nenhum canal das outras tabelas das Ruínas;
  * - as chances (a ±3σ: a crítica, 14): a H1 em 15% dos aeroportos, a H2 em 13% das células de 8.192, os tipos, os portes e o fogo; e
  *   quantas acham lugar;
@@ -58,10 +58,20 @@ import com.devilsden.terra.vulcao.Vulcoes;
  *   H1, o alcance da planta do próprio aeroporto (16) e nenhuma luz de aproximação nem coluna do chão da planta no chão da queda;
  * - a conta da pista de terra da QuedasDoMundo (pertoDaPista) contra a distância de verdade, e o mesmo mundo sem as pistas: as quedas
  *   que cairiam numa pista (impresso);
- * - a superfície e a marca: o chão planejado a até 2 do chão cru (nenhuma terraplenagem grande), a regra do chão do estudo (a grade de
- *   16, ≤ 8), o corteEAterro do /dd aviao contar igual à conta daqui, o topo é a superfície mais a marca, o sulco só na queda inteira e
- *   na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais
- *   ásperos, quantas acham lugar (impresso);
+ * - a superfície e a marca: a regra dos assentos pela conta daqui (desde a revisão de 09/10/2026, nas células de 4 do gerador: o
+ *   assento plano com o corte e o aterro até 4 em cada coluna, a volta até 6 em cada coluna, o degrau do caminho), a superfície passando
+ *   pelos nós de 16 fora do assento, o corteEAterro igual à conta daqui, o topo é a superfície mais a marca, o sulco só na queda inteira
+ *   e na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais
+ *   ásperos, quantas acham lugar nas duas regras (impresso); o teto de cada coluna no chão das células do gerador (oCorteDeCadaColunaTemTeto:
+ *   o assento e a volta, e o piso e o teto do corteNasCelulas do /dd aviao contar);
+ * - a H1 no cone da faixa (desde a revisão de 09/10/2026: nenhuma mais torta que o canto da faixa do estudo, 20,6 graus);
+ * - o CHÃO DOS TESTES É O DO JOGO (desde 09/10/2026: o chão é o RelevoDeMentira, calibrado pelo jogo; no chão suave de antes, a regra do
+ *   estudo achava lugar para toda queda, e no jogo 5 de 8 ficaram sem lugar): a regra do estudo no chão daqui dá a ordem do jogo, e no
+ *   suave não (a calibração: oChaoDasQuedasEDoJogo; a parte do chão nos lugares recusados, nos mundos com os povoados, desde a revisão
+ *   de 09/10/2026); a regra dos assentos acha lugar para ~90% das quedas de cada porte e de cada tipo
+ *   no relevo (aRegraDosAssentosAchaLugarParaTodoPorte, com o chão suave e a regra do estudo ao lado, impressos); os três mundos de
+ *   novo no chão suave (osMundosNoChaoSuave: as contagens e o longe de tudo, impressos ao lado);
+ * - as sorteadas de uma caixa (o /dd aviao quedas: as mesmas achadas da conta do mundo) e o custo da caixa de raio 32.000;
  * - a ordem dos chunks não muda nada (outra instância, os chunks embaralhados);
  * - as contagens por mundo e o custo (impressos: docs/arquitetura/12-os-aeroportos.md).
  * Cada conferência tem a prova de que sabe falhar (o dado estragado de propósito, no fim de cada teste).
@@ -82,6 +92,9 @@ class QuedasDoMundoTest {
 	/** O mundo vazio (sem povoados, sem vulcões, o chão de mentira): as chances. */
 	private static final List<Queda> ERMO = new ArrayList<>();
 	private static final List<Queda> APROXIMACAO = new ArrayList<>();
+	/** As sorteadas do mundo vazio (achadas ou sem lugar), para a conta por porte e por tipo. */
+	private static final List<QuedasDoMundo.Sorteada> SORTEADAS_DO_ERMO = new ArrayList<>();
+	private static final List<QuedasDoMundo.Sorteada> SORTEADAS_DA_APROXIMACAO = new ArrayList<>();
 	private static final List<Sitio> SINTETICOS = new ArrayList<>();
 	private static Povoados vazio;
 	private static Ferrovias semTrem;
@@ -109,28 +122,42 @@ class QuedasDoMundoTest {
 		};
 	}
 
-	/** O chão de mentira dos mundos de teste (o do FerroviasTest: suave). */
+	/**
+	 * O CHÃO DOS TESTES DAS QUEDAS: o de RELEVO (RelevoDeMentira, calibrado pelo jogo; ⛑ 09/10/2026, a medida do jogo no mundo teste_m4s:
+	 * no chão suave de antes, a regra do estudo achava lugar para todas as quedas, e no jogo 5 de 8 ficaram sem lugar e as achadas eram
+	 * todas de teco-teco). O oChaoDasQuedasEDoJogo falha se ele ficar suave de novo.
+	 */
 	static int chao(int x, int z) {
+		return RelevoDeMentira.chao(x, z);
+	}
+
+	/** O chão SUAVE de antes (o do FerroviasTest): só a comparação, impressa, e a prova da calibração. */
+	static int suave(int x, int z) {
 		return 64 + (int) Math.round(4 * Math.sin(x / 700.0) + 3 * Math.cos(z / 900.0));
 	}
 
 	static Mundo mundo(long sal) {
+		return mundo(sal, QuedasDoMundoTest::chao, "o relevo");
+	}
+
+	/** O mundo de teste no chão dado (o relevo, o dos testes; o suave, só a comparação). */
+	static Mundo mundo(long sal, Greide.Chao chao, String nome) {
 		long inicio = System.nanoTime();
 		Povoados p = povoados(sal);
 		Ferrovias.Vulcoes v = vulcoes(sal);
-		Ferrovias f = new Ferrovias(p, QuedasDoMundoTest::chao, v);
+		Ferrovias f = new Ferrovias(p, chao::em, v);
 		Aeroportos a = new Aeroportos(p, f, v);
 		AtomicLong medidas = new AtomicLong();
 		Greide g = new Greide((x, z) -> {
 			medidas.incrementAndGet();
-			return chao(x, z);
+			return chao.em(x, z);
 		});
 		Desgaste d = new Desgaste(p);
 		// as pistas de terra do mundo (o mesmo chão cru, contado à parte: o sítio de uma pista mede o chão uma vez, e a queda o pede)
 		AtomicLong medidasDasPistas = new AtomicLong();
 		Pistas pi = new Pistas(p, f, a, v, (x, z) -> {
 			medidasDasPistas.incrementAndGet();
-			return chao(x, z);
+			return chao.em(x, z);
 		});
 		QuedasDoMundo q = new QuedasDoMundo(p, f, a, v, g, d, pi);
 		List<Sitio> sitios = new ArrayList<>();
@@ -163,8 +190,8 @@ class QuedasDoMundoTest {
 		}
 		double s = (System.nanoTime() - t0) / 1e9;
 		long dasPistas = medidasDasPistas.get() - antesDasPistas;
-		System.out.printf(Locale.ROOT, "[medida] mundo %d: %d aeroportos, %d quedas (%d na aproximação, %d no ermo); as quedas em %.2f s, %d medidas do chão "
-				+ "cru e mais %d dos sítios das pistas de terra perto (o mundo todo, %.1f s); os motivos %s%n", sal, sitios.size(), todas.size(),
+		System.out.printf(Locale.ROOT, "[medida] mundo %d (%s): %d aeroportos, %d quedas (%d na aproximação, %d no ermo); as quedas em %.2f s, %d medidas do "
+				+ "chão cru e mais %d dos sítios das pistas de terra perto (o mundo todo, %.1f s); os motivos %s%n", sal, nome, sitios.size(), todas.size(),
 				todas.stream().filter(k -> k.onde() == Onde.APROXIMACAO).count(), todas.stream().filter(k -> k.onde() == Onde.ERMO).count(), s,
 				medidas.get() - antes, dasPistas, (System.nanoTime() - inicio) / 1e9, q.motivos());
 		return new Mundo(sal, p, f, a, v, g, d, q, sitios, todas, medidas.get() - antes, s, pi, dasPistas);
@@ -200,9 +227,12 @@ class QuedasDoMundoTest {
 		for (int cx = 0; cx < 60; cx++) {
 			for (int cz = 0; cz < 60; cz++) {
 				celulasDoErmo++;
-				Queda q = ermo.doErmo(cx, cz);
-				if (q != null) {
-					ERMO.add(q);
+				QuedasDoMundo.Sorteada so = ermo.sorteadaDoErmo(cx, cz);
+				if (so != null) {
+					SORTEADAS_DO_ERMO.add(so);
+				}
+				if (so != null && so.achada()) {
+					ERMO.add(so.queda());
 				}
 			}
 		}
@@ -213,9 +243,12 @@ class QuedasDoMundoTest {
 		for (int k = 0; k < 600; k++) {
 			Sitio s = sintetico(r, k * 40000);
 			SINTETICOS.add(s);
-			Queda q = aproximacao.daAproximacao(s);
-			if (q != null) {
-				APROXIMACAO.add(q);
+			QuedasDoMundo.Sorteada so = aproximacao.sorteadaDaAproximacao(s);
+			if (so != null) {
+				SORTEADAS_DA_APROXIMACAO.add(so);
+			}
+			if (so != null && so.achada()) {
+				APROXIMACAO.add(so.queda());
 			}
 		}
 		motivosDaAproximacao = aproximacao.motivos();
@@ -229,6 +262,8 @@ class QuedasDoMundoTest {
 		COISAS.clear();
 		ERMO.clear();
 		APROXIMACAO.clear();
+		SORTEADAS_DO_ERMO.clear();
+		SORTEADAS_DA_APROXIMACAO.clear();
 		SINTETICOS.clear();
 		vazio = null;
 		semTrem = null;
@@ -350,9 +385,10 @@ class QuedasDoMundoTest {
 		assertTrue(dentroDe3Sigma((int) sorteadasErmo, celulasDoErmo, QuedasDoMundo.CHANCE_ERMO), "o ermo: " + sorteadasErmo + " de " + celulasDoErmo);
 		assertTrue(dentroDe3Sigma((int) sorteadasAproximacao, SINTETICOS.size(), QuedasDoMundo.CHANCE_APROXIMACAO),
 				"a aproximação: " + sorteadasAproximacao + " de " + SINTETICOS.size());
-		// no mundo vazio, o ermo acha lugar sempre (só o chão confere); a aproximação perde as tentativas perto demais da planta
-		assertEquals(sorteadasErmo, ERMO.size(), "o ermo vazio sem lugar: " + motivosDoErmo);
-		assertTrue(APROXIMACAO.size() >= 0.9 * sorteadasAproximacao, "a aproximação sem lugar: " + motivosDaAproximacao);
+		// no mundo vazio só o chão confere (e, na aproximação, a planta): no relevo, quase toda queda acha lugar (a medida por porte e por
+		// tipo é a do aRegraDosAssentosAchaLugarParaTodoPorte)
+		assertTrue(ERMO.size() >= 0.9 * sorteadasErmo, "o ermo vazio sem lugar: " + motivosDoErmo);
+		assertTrue(APROXIMACAO.size() >= 0.85 * sorteadasAproximacao, "a aproximação sem lugar: " + motivosDaAproximacao);
 		List<String> p = new ArrayList<>();
 		p.addAll(proporcoes("o ermo", ERMO, QuedasDoMundo.TIPOS_DO_ERMO, QuedasDoMundo.PORTES_DO_ERMO[1], 0));
 		p.addAll(portes("o ermo", ERMO, QuedasDoMundo.PORTES_DO_ERMO));
@@ -448,12 +484,12 @@ class QuedasDoMundoTest {
 			List<Pistas.Sitio> pistas) {
 	}
 
-	private static final Map<Long, Coisas> COISAS = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final Map<Mundo, Coisas> COISAS = java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
 	/** Até onde da caixa da queda cada coisa é medida de verdade (bem além de todo exigido: o maior, o vulcão, 640). */
 	static final double LONGE = 2000;
 
 	static Coisas coisas(Mundo w) {
-		return COISAS.computeIfAbsent(w.sal(), k -> {
+		return COISAS.computeIfAbsent(w, k -> {
 			int a = -(int) LONGE;
 			int b = LADO + (int) LONGE;
 			List<Sitio> sitios = new ArrayList<>();
@@ -880,7 +916,7 @@ class QuedasDoMundoTest {
 	static Queda falsa(double x, double z, double dx, double dz, Desgaste d) {
 		Forma f = new Forma(x, z, dx, dz, 60, 20, 20);
 		return new Queda(Onde.ERMO, Tipo.QUEDA, "jato_medio", false, 1, 0, f, 0.8, 0, 0, List.of(), 0, 1, null, 0, 0, new int[] {0, 0, 1, 1},
-				new int[] {64}, d);
+				new int[] {64}, null, d);
 	}
 
 	// ============================================================================================== a aproximação e a planta
@@ -912,11 +948,21 @@ class QuedasDoMundoTest {
 		return p;
 	}
 
+	/**
+	 * O destroço principal da H1 a 'daCabeceira' da cabeceira e 'v' do eixo fica fora do cone da faixa (a lateral até max(LATERAL,
+	 * CONE × a distância), no máximo LATERAL_ABERTA; 1 de folga)?
+	 */
+	static boolean foraDoCone(double daCabeceira, double v) {
+		return Math.abs(v) > Math.max(QuedasDoMundo.LATERAL, Math.min(QuedasDoMundo.LATERAL_ABERTA, QuedasDoMundo.CONE * daCabeceira)) + 1;
+	}
+
 	@Test
 	void aAproximacaoFicaAlemDaPlantaEDasLuzes() {
 		List<String> p = new ArrayList<>();
 		double[] menor = {Double.MAX_VALUE};
 		int conferidas = 0;
+		int abertas = 0;
+		double angulo = 0;
 		int[] pousando = new int[2];
 		for (Mundo w : MUNDOS) {
 			for (Queda q : w.todas()) {
@@ -941,23 +987,34 @@ class QuedasDoMundoTest {
 			double u = s.emX() ? pr[0] - 0.5 - s.cx() : pr[1] - 0.5 - s.cz();
 			double v = s.emX() ? (pr[1] - 0.5 - s.cz()) * s.sv() : (pr[0] - 0.5 - s.cx()) * s.sv();
 			double daCabeceira = Math.abs(u) - s.medidas().lp() / 2.0;
-			if (daCabeceira < QuedasDoMundo.PERTO_DA_CABECEIRA - 1 || daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + 1 || Math.abs(v) > QuedasDoMundo.LATERAL + 1) {
+			if (daCabeceira < QuedasDoMundo.PERTO_DA_CABECEIRA - 1 || daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + QuedasDoMundo.MAIS_LONGE + 1
+					|| foraDoCone(daCabeceira, v)) {
 				p.add(String.format(Locale.ROOT, "%s: o destroço principal a %.0f da cabeceira e %.0f do eixo", q, daCabeceira, v));
 			}
+			angulo = Math.max(angulo, Math.toDegrees(Math.atan2(Math.abs(v), daCabeceira)));
+			// além da faixa do estudo (as tentativas depois das NA_LINHA primeiras: a faixa aberta)
+			abertas += daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + 1 || Math.abs(v) > QuedasDoMundo.LATERAL + 1 ? 1 : 0;
 			double[] d = q.direcao();
 			double aoLongo = s.emX() ? d[0] : d[1];
 			pousando[aoLongo * Math.signum(u) < 0 ? 0 : 1]++;
 		}
 		System.out.printf(Locale.ROOT, "[medida] a aproximação: %d conferidas com a planta; a menor distância ao alcance da planta %.1f (o exigido 16); "
-				+ "pousando %d, decolando %d%n", conferidas, menor[0], pousando[0], pousando[1]);
+				+ "pousando %d, decolando %d; %d de %d além da faixa do estudo (a faixa aberta, depois das %d primeiras tentativas); o mais torto a %.1f graus "
+				+ "do eixo (o canto da faixa do estudo, %.1f)%n", conferidas, menor[0], pousando[0], pousando[1], abertas, APROXIMACAO.size(),
+				QuedasDoMundo.NA_LINHA, angulo, Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL, QuedasDoMundo.PERTO_DA_CABECEIRA)));
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(angulo <= Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL + 1, QuedasDoMundo.PERTO_DA_CABECEIRA - 1)), "o mais torto: " + angulo);
+		// a prova do cone (⛑ 09/10/2026, a revisão): a faixa aberta da primeira versão (±600 em qualquer distância) punha o destroço a 400
+		// da cabeceira e 600 de lado, e o cone o pega; o canto da faixa do estudo e a ponta do cone, não
+		assertTrue(foraDoCone(400, 600), "o lugar de 400 e 600 de lado ficou no cone");
+		assertFalse(foraDoCone(400, QuedasDoMundo.LATERAL) || foraDoCone(5000, QuedasDoMundo.LATERAL_ABERTA));
 		assertTrue(dentroDe3Sigma(pousando[0], APROXIMACAO.size(), QuedasDoMundo.POUSANDO), "pousando: " + pousando[0] + " de " + APROXIMACAO.size());
 		// a prova: a queda de mentira em cima da cabeceira do primeiro sintético é pega
 		Sitio s = SINTETICOS.get(0);
 		double[] cabeceira = QuedasDoMundo.noMundo(s, s.medidas().lp() / 2.0, 0);
 		Forma f = new Forma(cabeceira[0], cabeceira[1], 1, 0, 60, 20, 20);
 		Queda falsa = new Queda(Onde.APROXIMACAO, Tipo.QUEDA, "jato_medio", false, 1, 0, f, 0.8, 0, 0, List.of(), 0, 1, s, 0, 0, new int[] {0, 0, 1, 1},
-				new int[] {64}, desgasteVazio);
+				new int[] {64}, null, desgasteVazio);
 		PlantaDoAeroporto planta = PlantaDoAeroporto.de(s, vazio, semTrem, greideVazio, desgasteVazio, PESOS);
 		assertFalse(alemDaPlanta(falsa, planta, new double[] {Double.MAX_VALUE}).isEmpty());
 	}
@@ -1060,16 +1117,28 @@ class QuedasDoMundoTest {
 		for (Queda q : todas) {
 			p.addAll(superficie(q, QuedasDoMundoTest::chao, maiorCorte, marcas));
 		}
-		System.out.printf(Locale.ROOT, "[medida] a superfície de %d quedas: o maior |planejado − cru| %d; %d colunas marcadas (numa grade de 2)%n", todas.size(),
-				maiorCorte[0], marcas[0]);
+		// o corte e o aterro, separados, em cada coluna: no assento (o plano), na volta e no resto do núcleo (o chão suavizado)
+		double[] noAssento = new double[4];
+		double[] naVolta = new double[4];
+		double[] fora = new double[4];
+		for (Queda k : todas) {
+			corteSeparado(k, QuedasDoMundoTest::chao, noAssento, naVolta, fora);
+		}
+		System.out.printf(Locale.ROOT, "[medida] a superfície de %d quedas (o chão de relevo): o maior |planejado − cru| %d (numa grade de 2); em cada coluna, "
+				+ "no assento o maior %.0f e a média %.2f (%.0f colunas, %.0f acima de 4), na volta o maior %.0f e a média %.2f (%.0f colunas, %.0f acima de 4), "
+				+ "no resto do núcleo o maior %.0f e a média %.2f (%.0f colunas); %d colunas marcadas (numa grade de 2)%n", todas.size(), maiorCorte[0], noAssento[0],
+				noAssento[1] / Math.max(1, noAssento[2]), noAssento[2], noAssento[3], naVolta[0], naVolta[1] / Math.max(1, naVolta[2]), naVolta[2], naVolta[3],
+				fora[0], fora[1] / Math.max(1, fora[2]), fora[2], marcas[0]);
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
-		assertTrue(maiorCorte[0] <= 2, "a terraplenagem: " + maiorCorte[0]);
-		// a regra do chão do estudo (6.1), pela conta daqui: os nós da grade de 16 bem dentro do núcleo variam até 8
+		// o maior corte ou aterro de uma coluna (entre os pontos medidos, o relevo abaixo da grade): a guarda da medida (impressa no
+		// docs/arquitetura/12-os-aeroportos.md); nos pontos medidos, o limite é o da regra (abaixo)
+		assertTrue(maiorCorte[0] <= CORTE_DE_GUARDA, "a terraplenagem: " + maiorCorte[0]);
+		// a regra dos assentos, pela conta daqui (o assento, a volta, o degrau do caminho e a superfície nos nós de 16)
 		List<String> regra = new ArrayList<>();
 		for (Queda k : todas) {
-			regra.addAll(regraDoEstudo(k, QuedasDoMundoTest::chao));
+			regra.addAll(regraDosAssentos(k, QuedasDoMundoTest::chao));
 		}
-		assertTrue(regra.isEmpty(), regra.size() + " fora da regra do estudo: " + regra.subList(0, Math.min(10, regra.size())));
+		assertTrue(regra.isEmpty(), regra.size() + " fora da regra dos assentos: " + regra.subList(0, Math.min(10, regra.size())));
 		// o corte e o aterro do /dd aviao contar (QuedasDoMundo.corteEAterro) são os desta conta: nas quedas do mundo 11, o mesmo maior
 		Mundo w11 = MUNDOS.get(0);
 		for (Queda k : w11.todas()) {
@@ -1103,7 +1172,20 @@ class QuedasDoMundoTest {
 				new Greide((x, z) -> chao(x, z) + 5), desgasteVazio);
 		assertTrue(acima.corteEAterro(todas.get(0), 2)[0] >= 4, "o corteEAterro não viu o chão 5 acima");
 		double[] pr = todas.get(0).principal();
-		assertFalse(regraDoEstudo(todas.get(0), (x, z) -> chao(x, z) + (Math.hypot(x - pr[0], z - pr[1]) < 20 ? 12 : 0)).isEmpty());
+		assertFalse(regraDosAssentos(todas.get(0), (x, z) -> chao(x, z) + (Math.hypot(x - pr[0], z - pr[1]) < 20 ? 12 : 0)).isEmpty());
+		// e um degrau de 12 no caminho, longe do assento (a metade de lá do núcleo 12 acima), também
+		Queda longa = null;
+		for (Queda k : todas) {
+			if (k.comprimento() > 150) {
+				longa = k;
+				break;
+			}
+		}
+		assertTrue(longa != null);
+		double[] meioDoCaminho = longa.toque();
+		double[] rumo = longa.direcao();
+		assertFalse(regraDosAssentos(longa, (x, z) -> chao(x, z)
+				+ ((x - meioDoCaminho[0]) * rumo[0] + (z - meioDoCaminho[1]) * rumo[1] < 40 ? 12 : 0)).isEmpty(), "o degrau de 12 no caminho passou");
 		Queda comFogo = null;
 		for (Queda k : todas) {
 			if (k.raioDoFogo() > 0) {
@@ -1158,6 +1240,232 @@ class QuedasDoMundoTest {
 		assertEquals(2, pegos, "a conta de antes pegava só 2 dos 4 lados");
 	}
 
+	/** O maior corte ou aterro de uma coluna no relevo (a guarda da medida: entre os pontos medidos, o relevo abaixo da grade). */
+	static final int CORTE_DE_GUARDA = 12;
+
+	/**
+	 * O corte e o aterro de uma queda em CADA COLUNA do núcleo, separados: no ASSENTO (as colunas dentro do raio dele), na VOLTA (até
+	 * VOLTA_DO_ASSENTO além dele) e no resto do NÚCLEO; cada um {o maior, a soma, as colunas, as colunas acima de CORTE_DO_ASSENTO}.
+	 */
+	static void corteSeparado(Queda q, Greide.Chao cru, double[] noAssento, double[] naVolta, double[] fora) {
+		int[] c = q.caixa();
+		QuedasDoMundo.Assento a = q.assento();
+		for (int x = c[0]; x <= c[2]; x++) {
+			for (int z = c[1]; z <= c[3]; z++) {
+				if (!q.noNucleo(x, z)) {
+					continue;
+				}
+				int d = Math.abs(q.alvoLiso(x, z) - cru.em(x, z));
+				double alem = a == null ? Double.MAX_VALUE : a.distancia(x + 0.5, z + 0.5) - a.raio();
+				double[] m = alem <= 0 ? noAssento : alem < QuedasDoMundo.VOLTA_DO_ASSENTO ? naVolta : fora;
+				m[0] = Math.max(m[0], d);
+				m[1] += d;
+				m[2]++;
+				m[3] += d > QuedasDoMundo.CORTE_DO_ASSENTO ? 1 : 0;
+			}
+		}
+	}
+
+	/** O chão das células do gerador sobre os cantos dados: em cada coluna, a interpolação (bilinear, arredondada) dos 4 cantos da célula de 4. */
+	static Greide.Chao nasCelulas(Greide.Chao cantos) {
+		return (x, z) -> {
+			int x0 = Math.floorDiv(x, 4) * 4;
+			int z0 = Math.floorDiv(z, 4) * 4;
+			double fx = (x - x0) / 4.0;
+			double fz = (z - z0) / 4.0;
+			double a = cantos.em(x0, z0);
+			double b = cantos.em(x0 + 4, z0);
+			double c = cantos.em(x0, z0 + 4);
+			double d = cantos.em(x0 + 4, z0 + 4);
+			return (int) Math.round((a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz);
+		};
+	}
+
+	/**
+	 * O corte e o aterro de CADA COLUNA do núcleo de uma queda contra o teto da regra (no assento, CORTE_DO_ASSENTO; na volta,
+	 * TETO_DA_VOLTA) e contra o piso e o teto do QuedasDoMundo.corteNasCelulas: os problemas; 'maior' recebe {o maior do assento, o da
+	 * volta, o do resto}.
+	 */
+	static List<String> cadaColuna(QuedasDoMundo qm, Queda q, Greide.Chao cru, int[] maior) {
+		List<String> p = new ArrayList<>();
+		QuedasDoMundo.Assento a = q.assento();
+		int[] c = q.caixa();
+		int deVerdade = 0;
+		for (int x = c[0]; x <= c[2]; x++) {
+			for (int z = c[1]; z <= c[3]; z++) {
+				if (!q.noNucleo(x, z)) {
+					continue;
+				}
+				int d = Math.abs(q.alvoLiso(x, z) - cru.em(x, z));
+				deVerdade = Math.max(deVerdade, d);
+				double alem = a.distancia(x + 0.5, z + 0.5) - a.raio();
+				int zona = alem <= 0 ? 0 : alem < QuedasDoMundo.VOLTA_DO_ASSENTO ? 1 : 2;
+				maior[zona] = Math.max(maior[zona], d);
+				if (zona == 0 && d > QuedasDoMundo.CORTE_DO_ASSENTO || zona == 1 && d > QuedasDoMundo.TETO_DA_VOLTA) {
+					p.add(String.format(Locale.ROOT, "%s: %s a coluna (%d, %d) cortada ou aterrada %d", q, zona == 0 ? "no assento" : "na volta", x, z, d));
+				}
+			}
+		}
+		double[] nc = qm.corteNasCelulas(q);
+		if (deVerdade > nc[3] || deVerdade < nc[0]) {
+			p.add(String.format(Locale.ROOT, "%s: o maior de verdade %d fora do piso %.0f e do teto %.0f", q, deVerdade, nc[0], nc[3]));
+		}
+		return p;
+	}
+
+	/**
+	 * O CORTE E O ATERRO DE CADA COLUNA TÊM TETO (09/10/2026, a revisão: o limite da regra dos assentos valia só nos pontos medidos, a grade
+	 * de 8 do assento e os nós de 16 da volta; no relevo dos testes, até 6 numa coluna do assento). No chão das células do gerador (o
+	 * RelevoDeMentira.nasCelulas: o chão de cada coluna entre os 4 cantos da célula de 4 dela, como o gerador do 1.20.1 dá), o ermo do mundo
+	 * vazio (30 × 30 células) e 300 aeroportos sintéticos: em cada coluna do núcleo, o assento até CORTE_DO_ASSENTO e a volta até
+	 * TETO_DA_VOLTA, e o maior de verdade entre o piso e o teto do corteNasCelulas (o /dd aviao contar). As provas: (a) um morrote de 9 num
+	 * canto da grade de 4 que a de 8 não vê, debaixo do assento de uma queda, a tira do lugar (e a grade de 8, a da primeira versão, via o
+	 * mesmo chão do lugar inteiro); (b) uma coluna 20 acima no meio de uma célula do assento (um chão que o gerador não dá) passa do teto,
+	 * e a conta daqui a pega.
+	 */
+	@Test
+	void oCorteDeCadaColunaTemTeto() {
+		Greide.Chao celulas = RelevoDeMentira::nasCelulas;
+		Aeroportos semAeroportos = new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES);
+		QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(celulas), desgasteVazio);
+		List<String> p = new ArrayList<>();
+		int[] maior = new int[3];
+		List<int[]> celulasComQueda = new ArrayList<>();
+		int quedas = 0;
+		for (int cx = 0; cx < 30; cx++) {
+			for (int cz = 0; cz < 30; cz++) {
+				Queda q = qm.doErmo(cx, cz);
+				if (q != null) {
+					quedas++;
+					celulasComQueda.add(new int[] {cx, cz});
+					p.addAll(cadaColuna(qm, q, celulas, maior));
+				}
+			}
+		}
+		Random r = new Random(31);
+		for (int k = 0; k < 300; k++) {
+			Queda q = qm.daAproximacao(sintetico(r, k * 40000));
+			if (q != null) {
+				quedas++;
+				p.addAll(cadaColuna(qm, q, celulas, maior));
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o teto de cada coluna (o chão nas células do gerador, %d quedas): o maior corte ou aterro no assento %d (o teto %d), "
+				+ "na volta %d (o teto %d), no resto do núcleo %d (sem teto: a interpolação dos nós de 16)%n", quedas, maior[0], QuedasDoMundo.CORTE_DO_ASSENTO,
+				maior[1], QuedasDoMundo.TETO_DA_VOLTA, maior[2]);
+		assertTrue(quedas > 50, "poucas quedas: " + quedas);
+		assertTrue(p.isEmpty(), p.size() + " colunas além do teto: " + p.subList(0, Math.min(10, p.size())));
+		// a prova (a): o morrote de 9 num canto ímpar da grade de 4 (fora da grade de 8), a até r − 6 do assento da primeira queda que tem um
+		Queda alvo = null;
+		int[] celula = null;
+		int[] canto = null;
+		for (int[] ce : celulasComQueda) {
+			Queda q = qm.doErmo(ce[0], ce[1]);
+			QuedasDoMundo.Assento a = q.assento();
+			double[] pr = q.principal();
+			for (int x = Math.floorDiv((int) pr[0], 8) * 8 - 8; canto == null && x <= pr[0] + 8; x += 4) {
+				for (int z = Math.floorDiv((int) pr[1], 8) * 8 - 8; canto == null && z <= pr[1] + 8; z += 4) {
+					if ((Math.floorMod(x, 8) != 0 || Math.floorMod(z, 8) != 0) && a.distancia(x, z) <= a.raio() - 6) {
+						canto = new int[] {x, z};
+					}
+				}
+			}
+			if (canto != null) {
+				alvo = q;
+				celula = ce;
+				break;
+			}
+		}
+		assertTrue(alvo != null, "nenhum assento com um canto ímpar perto do destroço principal");
+		int[] g = canto;
+		Greide.Chao comMorrote = nasCelulas((x, z) -> RelevoDeMentira.chao(x, z) + (x == g[0] && z == g[1] ? 9 : 0));
+		// a grade de 8 (a da primeira versão) não vê o morrote: o mesmo chão em todo ponto dela
+		QuedasDoMundo.Assento a = alvo.assento();
+		for (int x = Math.floorDiv((int) a.x0(), 8) * 8 - 48; x <= a.x0() + 48; x += 8) {
+			for (int z = Math.floorDiv((int) a.z0(), 8) * 8 - 48; z <= a.z0() + 48; z += 8) {
+				assertEquals(celulas.em(x, z), comMorrote.em(x, z), "a grade de 8 viu o morrote em " + x + ", " + z);
+			}
+		}
+		assertTrue(Math.abs(comMorrote.em(g[0], g[1]) - a.nivel()) > QuedasDoMundo.CORTE_DO_ASSENTO, "o morrote não passa do corte do assento");
+		QuedasDoMundo outra = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(comMorrote), desgasteVazio);
+		QuedasDoMundo.Sorteada so = outra.sorteadaDoErmo(celula[0], celula[1]);
+		assertTrue(so.queda() == null || !java.util.Arrays.equals(so.queda().principal(), alvo.principal()),
+				"o morrote de 9 debaixo do assento ficou: " + so.recusas());
+		assertTrue(so.recusas().contains("chao_assento"), "sem a recusa do assento: " + so.recusas());
+		// a prova (b): uma coluna 20 acima no meio de uma célula do assento passa do teto (a conta daqui pega)
+		int sx = Math.floorDiv((int) a.x0(), 4) * 4 + 2;
+		int sz = Math.floorDiv((int) a.z0(), 4) * 4 + 2;
+		Greide.Chao comPico = (x, z) -> celulas.em(x, z) + (x == sx && z == sz ? 20 : 0);
+		assertFalse(cadaColuna(qm, alvo, comPico, new int[3]).isEmpty(), "a coluna 20 acima no assento passou");
+	}
+
+	/**
+	 * A REGRA DOS ASSENTOS pela conta DAQUI (09/10/2026; a QuedasDoMundo.medirComAssento refeita sem ela; desde a revisão do mesmo dia, nas
+	 * células do gerador): o nível do assento a até CORTE_DO_ASSENTO do chão cru em cada canto (os múltiplos de 4) de cada célula de 4 × 4
+	 * com o meio de uma coluna no assento; os nós da grade de 16 da volta (até VOLTA_DO_ASSENTO além do assento) a até TETO_DA_VOLTA do
+	 * nível; cada coluna da volta no chão da queda com a superfície planejada a até TETO_DA_VOLTA do canto mais baixo e do mais alto da
+	 * célula dela; dois nós vizinhos da grade de 16, um deles bem perto do núcleo (a até 15: a conta da QuedasDoMundo usa 16 no ponto do
+	 * nó) e não os dois no assento, a até DEGRAU_DO_CAMINHO; e a superfície planejada nas colunas dos nós de 16 do núcleo, fora do assento
+	 * e da volta, a até 1 do cru (a interpolação passa pelos nós; o meio da coluna fica a meio bloco deles).
+	 */
+	static List<String> regraDosAssentos(Queda q, Greide.Chao cru) {
+		List<String> p = new ArrayList<>();
+		QuedasDoMundo.Assento a = q.assento();
+		if (a == null) {
+			return List.of(q + ": sem assento");
+		}
+		double r = a.raio();
+		double vt = QuedasDoMundo.VOLTA_DO_ASSENTO;
+		int tetoDaVolta = QuedasDoMundo.CORTE_DO_ASSENTO + QuedasDoMundo.MAIS_NA_VOLTA;
+		// as células de 4 em volta do assento e da volta: no assento, os 4 cantos a até CORTE_DO_ASSENTO do nível; na volta, cada coluna
+		for (int x = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - r - vt), 4) * 4 - 4; x <= Math.max(a.x0(), a.x1()) + r + vt + 4; x += 4) {
+			for (int z = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - r - vt), 4) * 4 - 4; z <= Math.max(a.z0(), a.z1()) + r + vt + 4; z += 4) {
+				int[] k = {cru.em(x, z), cru.em(x + 4, z), cru.em(x, z + 4), cru.em(x + 4, z + 4)};
+				int baixo = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
+				int alto = Math.max(Math.max(k[0], k[1]), Math.max(k[2], k[3]));
+				boolean noAssento = false;
+				for (int u = 0; u < 4; u++) {
+					for (int v = 0; v < 4; v++) {
+						double d = a.distancia(x + u + 0.5, z + v + 0.5);
+						noAssento |= d <= r;
+						if (d > r && d <= r + vt && q.noChao(x + u, z + v)) {
+							int alvo = q.alvoLiso(x + u, z + v);
+							if (Math.max(alvo - baixo, alto - alvo) > tetoDaVolta) {
+								p.add(String.format(Locale.ROOT, "%s: a volta na coluna (%d, %d) a até %d dos cantos da célula", q, x + u, z + v,
+										Math.max(alvo - baixo, alto - alvo)));
+							}
+						}
+					}
+				}
+				if (noAssento && (alto - a.nivel() > QuedasDoMundo.CORTE_DO_ASSENTO || a.nivel() - baixo > QuedasDoMundo.CORTE_DO_ASSENTO)) {
+					p.add(String.format(Locale.ROOT, "%s: o assento a %d e %d dos cantos da célula (%d, %d)", q, baixo - a.nivel(), alto - a.nivel(), x, z));
+				}
+			}
+		}
+		int[] c = q.caixa();
+		for (int x = Math.floorDiv(c[0], 16) * 16 - 16; x <= c[2] + 16; x += 16) {
+			for (int z = Math.floorDiv(c[1], 16) * 16 - 16; z <= c[3] + 16; z += 16) {
+				double d = a.distancia(x, z);
+				int y = cru.em(x, z);
+				if (d <= r + vt && Math.abs(y - a.nivel()) > tetoDaVolta) {
+					p.add(String.format(Locale.ROOT, "%s: a volta a %d do nível em (%d, %d)", q, y - a.nivel(), x, z));
+				}
+				for (int[] v : new int[][] {{x + 16, z}, {x, z + 16}}) {
+					if (d <= r && a.distancia(v[0], v[1]) <= r || q.fora(x, z) > 15 && q.fora(v[0], v[1]) > 15) {
+						continue;
+					}
+					if (Math.abs(cru.em(v[0], v[1]) - y) > QuedasDoMundo.DEGRAU_DO_CAMINHO) {
+						p.add(String.format(Locale.ROOT, "%s: o degrau de %d entre (%d, %d) e (%d, %d)", q, cru.em(v[0], v[1]) - y, x, z, v[0], v[1]));
+					}
+				}
+				if (d > r + QuedasDoMundo.VOLTA_DO_ASSENTO + 1 && q.noNucleo(x, z) && Math.abs(q.alvoLiso(x, z) - y) > 1) {
+					p.add(String.format(Locale.ROOT, "%s: a superfície a %d do nó (%d, %d)", q, q.alvoLiso(x, z) - y, x, z));
+				}
+			}
+		}
+		return p;
+	}
+
 	/**
 	 * A REGRA DO CHÃO DO ESTUDO (6.1: "o cru numa grade de 16 dentro do corredor variar ≤ 8"), pela conta daqui: os nós da grade de 16
 	 * a 1 ou mais dentro do núcleo (a QuedasDoMundo confere os nós do núcleo, a beira inclusive), o maior menos o menor do cru.
@@ -1180,49 +1488,456 @@ class QuedasDoMundoTest {
 	}
 
 	/**
-	 * QUANTAS ACHAM LUGAR EM CHÃOS MAIS ÁSPEROS (a medida da regra do chão: impressa para o docs/arquitetura/12-os-aeroportos.md). O chão
-	 * de mentira dos mundos é suave demais para o chão reprovar alguma; aqui, o ermo do mundo vazio (20 × 20 células) em quatro chãos: o
-	 * suave, o ondulado do FerroviaNoMundoTest (as ondas de ±10 e ±8 e as de ±3 a cada ~380), o de morrotes (as ondas longas de ±6 e os
-	 * morrotes de ±3 a cada ~40 blocos: menores que a grade de 32) e o de morros (±6 a cada ~100); de cada um, as achadas, as recusadas
-	 * pelo chão e o maior corte ou aterro (o corteEAterro, numa grade de 2). No suave, todas acham lugar.
+	 * QUANTAS ACHAM LUGAR EM CHÃOS MAIS ÁSPEROS (a medida da regra do chão: impressa para o docs/arquitetura/12-os-aeroportos.md), nas
+	 * duas regras (a do estudo e a dos assentos, desde 09/10/2026): o ermo do mundo vazio (20 × 20 células) em cinco chãos: o suave, o
+	 * ondulado do FerroviaNoMundoTest (as ondas de ±10 e ±8 e as de ±3 a cada ~380), o de morrotes (as ondas longas de ±6 e os morrotes de
+	 * ±3 a cada ~40 blocos: menores que a grade de 32), o de morros (±6 a cada ~100) e o de relevo (o dos testes, calibrado pelo jogo); de
+	 * cada um, as achadas, as recusadas pelo chão e o maior corte ou aterro (o corteEAterro, numa grade de 2). No suave, todas acham lugar.
 	 */
 	@Test
 	void quantasAchamLugarEmChaosMaisAsperos() {
 		Map<String, Greide.Chao> chaos = new java.util.LinkedHashMap<>();
-		chaos.put("suave", QuedasDoMundoTest::chao);
+		chaos.put("suave", QuedasDoMundoTest::suave);
 		chaos.put("ondulado", (x, z) -> 64 + (int) Math.round(10 * Math.sin(x / 300.0) + 8 * Math.cos(z / 250.0) + 3 * Math.sin((x + z) / 60.0)));
 		chaos.put("morrotes", (x, z) -> 64 + (int) Math.round(6 * Math.sin(x / 400.0) + 3 * Math.sin(x / 6.5) * Math.cos(z / 7.5)));
 		chaos.put("morros", (x, z) -> 64 + (int) Math.round(6 * Math.sin(x / 400.0) + 6 * Math.sin(x / 16.0) * Math.cos(z / 18.0)));
+		chaos.put("relevo", QuedasDoMundoTest::chao);
 		StringBuilder t = new StringBuilder();
-		for (Map.Entry<String, Greide.Chao> e : chaos.entrySet()) {
-			QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES,
-					new Greide(e.getValue()), desgasteVazio);
-			int achadas = 0;
-			int maior = 0;
-			double soma = 0;
-			int colunas = 0;
-			for (int cx = 0; cx < 20; cx++) {
-				for (int cz = 0; cz < 20; cz++) {
-					Queda q = qm.doErmo(cx, cz);
-					if (q == null) {
-						continue;
-					}
-					achadas++;
-					double[] ca = qm.corteEAterro(q, 2);
-					maior = Math.max(maior, (int) ca[0]);
-					soma += ca[1] * ca[2];
-					colunas += (int) ca[2];
-				}
-			}
-			Map<String, Long> mo = qm.motivos();
-			t.append(String.format(Locale.ROOT, "%s: %d de %d sorteadas (%d sem lugar; %d lugares recusados pelo chão de %d), o corte ou aterro até %d (a média %.2f); ",
-					e.getKey(), achadas, mo.get("sorteadas"), mo.get("sem_lugar"), mo.get("chao"), mo.get("lugares"), maior, soma / Math.max(1, colunas)));
-			if (e.getKey().equals("suave")) {
-				assertEquals((long) achadas, mo.get("sorteadas"), "no chão suave, uma queda sem lugar: " + mo);
+		for (QuedasDoMundo.Regra regra : QuedasDoMundo.Regra.values()) {
+			t.append(regra).append(": ");
+			for (Map.Entry<String, Greide.Chao> e : chaos.entrySet()) {
+				t.append(e.getKey()).append(": ").append(achamLugar(regra, e.getKey(), e.getValue())).append("; ");
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] o chão (a grade de %d, até %d no núcleo, %d entre vizinhos): %s%n", QuedasDoMundo.PASSO_DO_CHAO,
-				QuedasDoMundo.VARIACAO_DO_CHAO, QuedasDoMundo.DEGRAU_DO_CHAO, t);
+		System.out.printf(Locale.ROOT, "[medida] o chão nas duas regras (o estudo: a grade de %d, até %d no núcleo, %d entre vizinhos; os assentos: o assento "
+				+ "até %d, a volta até %d, %d entre vizinhos do caminho): %s%n", QuedasDoMundo.PASSO_DO_CHAO, QuedasDoMundo.VARIACAO_DO_CHAO,
+				QuedasDoMundo.DEGRAU_DO_CHAO, QuedasDoMundo.CORTE_DO_ASSENTO, QuedasDoMundo.CORTE_DO_ASSENTO + QuedasDoMundo.MAIS_NA_VOLTA,
+				QuedasDoMundo.DEGRAU_DO_CAMINHO, t);
+	}
+
+	/** As quedas do ermo do mundo vazio (20 × 20 células) na regra e no chão dados: as achadas, as recusadas pelo chão e o corte ou aterro. */
+	static String achamLugar(QuedasDoMundo.Regra regra, String nome, Greide.Chao chao) {
+		QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES, new Greide(chao),
+				desgasteVazio, regra);
+		int achadas = 0;
+		int maior = 0;
+		double soma = 0;
+		int colunas = 0;
+		for (int cx = 0; cx < 20; cx++) {
+			for (int cz = 0; cz < 20; cz++) {
+				Queda q = qm.doErmo(cx, cz);
+				if (q == null) {
+					continue;
+				}
+				achadas++;
+				double[] ca = qm.corteEAterro(q, 2);
+				maior = Math.max(maior, (int) ca[0]);
+				soma += ca[1] * ca[2];
+				colunas += (int) ca[2];
+			}
+		}
+		Map<String, Long> mo = qm.motivos();
+		if (nome.equals("suave")) {
+			assertEquals((long) achadas, mo.get("sorteadas"), "no chão suave, uma queda sem lugar: " + mo);
+		}
+		return String.format(Locale.ROOT, "%d de %d sorteadas (%d sem lugar; %d lugares recusados pelo chão de %d), o corte ou aterro até %d (a média %.2f)",
+				achadas, mo.get("sorteadas"), mo.get("sem_lugar"), mo.get("chao"), mo.get("lugares"), maior, soma / Math.max(1, colunas));
+	}
+
+	// ============================================================================================== o chão dos testes é o do jogo
+
+	/** Uma regra num chão: as sorteadas da H2 (o ermo do mundo vazio) e da H1 (os aeroportos sintéticos) e as medidas do chão cru. */
+	private record NoChao(List<QuedasDoMundo.Sorteada> ermo, List<QuedasDoMundo.Sorteada> aproximacao, long medidasDoErmo, long medidasDaAproximacao,
+			QuedasDoMundo quedas, QuedasDoMundo quedasDaAproximacao) {
+	}
+
+	/**
+	 * As sorteadas da regra no chão: o ermo do mundo vazio ('celulas' × 'celulas' células) e a aproximação de 'aeroportos' aeroportos
+	 * sintéticos (a semente 29: outros que os do medir), com as medidas do chão cru contadas à parte.
+	 */
+	static NoChao noChao(QuedasDoMundo.Regra regra, Greide.Chao chao, int celulas, int aeroportos) {
+		AtomicLong medidas = new AtomicLong();
+		Greide g = new Greide((x, z) -> {
+			medidas.incrementAndGet();
+			return chao.em(x, z);
+		});
+		QuedasDoMundo q = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES, g, desgasteVazio,
+				regra);
+		List<QuedasDoMundo.Sorteada> ermo = new ArrayList<>();
+		for (int cx = 0; cx < celulas; cx++) {
+			for (int cz = 0; cz < celulas; cz++) {
+				QuedasDoMundo.Sorteada so = q.sorteadaDoErmo(cx, cz);
+				if (so != null) {
+					ermo.add(so);
+				}
+			}
+		}
+		long doErmo = medidas.get();
+		QuedasDoMundo q1 = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES, g, desgasteVazio,
+				regra);
+		List<QuedasDoMundo.Sorteada> aproximacao = new ArrayList<>();
+		Random r = new Random(29);
+		for (int k = 0; k < aeroportos; k++) {
+			QuedasDoMundo.Sorteada so = q1.sorteadaDaAproximacao(sintetico(r, k * 40000));
+			if (so != null) {
+				aproximacao.add(so);
+			}
+		}
+		return new NoChao(ermo, aproximacao, doErmo, medidas.get() - doErmo, q, q1);
+	}
+
+	/**
+	 * Os achados de cada PORTE e de cada TIPO de uma lista de sorteadas, impressos: a fração achada de cada um e a fração dele nas achadas
+	 * contra a nas sorteadas. Devolve os problemas: um porte ou um tipo com ao menos 30 sorteadas e menos de 'minimo' achadas, ou um porte
+	 * com a fração nas achadas a mais de 'desvio' da fração nas sorteadas (os portes achados longe dos sorteados).
+	 */
+	static List<String> achadasPorPorte(String nome, List<QuedasDoMundo.Sorteada> todas, double minimo, double desvio) {
+		List<String> p = new ArrayList<>();
+		Map<String, int[]> porPorte = new TreeMap<>();
+		Map<String, int[]> porTipo = new TreeMap<>();
+		int achadas = 0;
+		for (QuedasDoMundo.Sorteada so : todas) {
+			int[] a = porPorte.computeIfAbsent(so.porte(), k -> new int[2]);
+			int[] b = porTipo.computeIfAbsent(so.tipo().name(), k -> new int[2]);
+			a[0]++;
+			b[0]++;
+			if (so.achada()) {
+				a[1]++;
+				b[1]++;
+				achadas++;
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		for (Map.Entry<String, int[]> e : porPorte.entrySet()) {
+			int[] v = e.getValue();
+			double daSorteada = (double) v[0] / todas.size();
+			double daAchada = (double) v[1] / Math.max(1, achadas);
+			t.append(String.format(Locale.ROOT, "%s %d/%d (%.0f%%; %.1f%% das achadas, %.1f%% das sorteadas); ", e.getKey(), v[1], v[0], 100.0 * v[1] / v[0],
+					100 * daAchada, 100 * daSorteada));
+			if (v[0] >= 30 && v[1] < minimo * v[0]) {
+				p.add(String.format(Locale.ROOT, "%s: o porte %s achou lugar em %d de %d", nome, e.getKey(), v[1], v[0]));
+			}
+			if (Math.abs(daAchada - daSorteada) > desvio) {
+				p.add(String.format(Locale.ROOT, "%s: o porte %s é %.1f%% das achadas e %.1f%% das sorteadas", nome, e.getKey(), 100 * daAchada, 100 * daSorteada));
+			}
+		}
+		t.append("| ");
+		for (Map.Entry<String, int[]> e : porTipo.entrySet()) {
+			int[] v = e.getValue();
+			t.append(String.format(Locale.ROOT, "%s %d/%d (%.0f%%); ", e.getKey(), v[1], v[0], 100.0 * v[1] / v[0]));
+			if (v[0] >= 30 && v[1] < minimo * v[0]) {
+				p.add(String.format(Locale.ROOT, "%s: o tipo %s achou lugar em %d de %d", nome, e.getKey(), v[1], v[0]));
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %s: %d sorteadas, %d achadas (%.1f%%); por porte %sos portes%n", nome, todas.size(), achadas,
+				100.0 * achadas / Math.max(1, todas.size()), t);
+		return p;
+	}
+
+	/**
+	 * A ORDEM DO JOGO pela REGRA DO ESTUDO (Regra.ESTUDO) num chão, no ermo do mundo vazio (40 × 40 células) e na aproximação de 600
+	 * aeroportos sintéticos. A medida do jogo (09/10/2026; o mundo teste_m4s, a semente 20261003; o /dd aviao contar 16000 na origem e as
+	 * buscas do /dd aviao ir a até 32.000 blocos): 8 quedas sorteadas e 3 achadas (5 sem lugar, 63%), 34 de 57 lugares recusados pelo chão;
+	 * as achadas (as 3 e as 4 das buscas) todas de teco-teco, nenhuma barriga, nenhuma cauda, nenhuma H1. A ordem, aqui: (a) ao menos 40%
+	 * das sorteadas sem lugar; (b) os jatos grandes (o médio e o largo) filtrados: a fração achada deles até 0,6 da do teco-teco. A parte
+	 * dos lugares recusados pelo chão (c) fica nos mundos com os povoados (fracaoDoChao: no mundo vazio, o chão e a planta são os únicos
+	 * motivos, e ela sai perto de 100% em qualquer chão que reprove algo; ⛑ 09/10/2026, a revisão). Devolve os problemas (vazio: o chão dá a
+	 * ordem do jogo).
+	 */
+	static List<String> ordemDoJogo(String nome, Greide.Chao chao) {
+		NoChao n = noChao(QuedasDoMundo.Regra.ESTUDO, chao, 40, 600);
+		List<QuedasDoMundo.Sorteada> todas = new ArrayList<>(n.ermo());
+		todas.addAll(n.aproximacao());
+		int semLugar = 0;
+		int[] teco = new int[2];
+		int[] grandes = new int[2];
+		for (QuedasDoMundo.Sorteada so : todas) {
+			semLugar += so.achada() ? 0 : 1;
+			int[] c = so.porte().equals("teco_teco") ? teco : so.porte().equals("jato_medio") || so.porte().equals("jato_largo") ? grandes : null;
+			if (c != null) {
+				c[0]++;
+				c[1] += so.achada() ? 1 : 0;
+			}
+		}
+		achadasPorPorte("a regra do estudo no chão " + nome, todas, 0, 1);
+		long lugares = 0;
+		long chaoRecusou = 0;
+		for (QuedasDoMundo q : List.of(n.quedas(), n.quedasDaAproximacao())) {
+			lugares += q.motivos().get("lugares") - q.motivos().get("achadas");
+			chaoRecusou += q.motivos().get("chao");
+		}
+		double fTeco = (double) teco[1] / Math.max(1, teco[0]);
+		double fGrandes = (double) grandes[1] / Math.max(1, grandes[0]);
+		System.out.printf(Locale.ROOT, "[medida] a regra do estudo no chão %s (o mundo vazio): %d de %d sorteadas sem lugar (%.0f%%; no jogo, 5 de 8); achados o "
+				+ "teco-teco %.0f%%, o jato médio e o largo %.0f%%; %d de %d lugares recusados pelo chão (sem os povoados: só o chão e a planta recusam)%n", nome,
+				semLugar, todas.size(), 100.0 * semLugar / todas.size(), 100 * fTeco, 100 * fGrandes, chaoRecusou, lugares);
+		List<String> p = new ArrayList<>();
+		if (semLugar < 0.40 * todas.size()) {
+			p.add(String.format(Locale.ROOT, "só %d de %d sorteadas sem lugar (o jogo: 5 de 8)", semLugar, todas.size()));
+		}
+		if (fGrandes > 0.6 * fTeco) {
+			p.add(String.format(Locale.ROOT, "os jatos grandes acham lugar em %.0f%%, o teco-teco em %.0f%% (o jogo: só teco-tecos)", 100 * fGrandes, 100 * fTeco));
+		}
+		return p;
+	}
+
+	/** A PARTE DO CHÃO nos lugares recusados do jogo (09/10/2026: 34 de 57) e a faixa de 3 desvios padrão dela (57 lugares: de 40% a 79%). */
+	static final double CHAO_NO_JOGO = 34.0 / 57;
+	static final double[] FAIXA_DO_CHAO = {CHAO_NO_JOGO - 3 * Math.sqrt(CHAO_NO_JOGO * (1 - CHAO_NO_JOGO) / 57),
+			CHAO_NO_JOGO + 3 * Math.sqrt(CHAO_NO_JOGO * (1 - CHAO_NO_JOGO) / 57)};
+
+	/** {os recusados pelo chão, os recusados} dentro da FAIXA_DO_CHAO? */
+	static boolean dentroDaFaixaDoChao(long[] c) {
+		double f = (double) c[0] / Math.max(1, c[1]);
+		return c[1] > 0 && f >= FAIXA_DO_CHAO[0] && f <= FAIXA_DO_CHAO[1];
+	}
+
+	/**
+	 * (c) A PARTE DOS LUGARES RECUSADOS PELO CHÃO, pela regra do estudo, nos mundos dados (com os povoados, as rodovias, os vulcões, as
+	 * ruínas e os aeroportos, como no jogo): {os recusados pelo chão, os recusados}. A ordem do jogo: a fração dentro da FAIXA_DO_CHAO.
+	 */
+	static long[] fracaoDoChao(List<Mundo> mundos) {
+		long chao = 0;
+		long recusados = 0;
+		for (Mundo w : mundos) {
+			QuedasDoMundo estudo = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), w.greide(), w.desgaste(), w.pistas(),
+					QuedasDoMundo.Regra.ESTUDO);
+			quedasDe(estudo, w);
+			chao += estudo.motivos().get("chao");
+			recusados += estudo.motivos().get("lugares") - estudo.motivos().get("achadas");
+		}
+		return new long[] {chao, recusados};
+	}
+
+	/**
+	 * O CHÃO DAS QUEDAS É O DO JOGO (a calibração, 09/10/2026; a lição o-chao-de-mentira-se-calibra-pelo-jogo, o passo 3): a regra do
+	 * estudo, a do jogo até a medida, no chão dos testes daqui (QuedasDoMundoTest.chao), dá a ordem que o jogo deu (ordemDoJogo); no chão
+	 * suave de antes, não (a prova: lá a regra do estudo achava lugar para todas, e a medida enganava). Falha se o chão dos testes ficar
+	 * suave de novo. (c), a parte dos lugares recusados pelo chão, nos mundos de teste (com os povoados, as rodovias e os vulcões, como no
+	 * jogo: 34 de 57, na FAIXA_DO_CHAO); a prova dela, o mundo 11 no chão suave (o chão quase não recusa). Impressa também a regra do estudo
+	 * nos mundos de teste.
+	 */
+	@Test
+	void oChaoDasQuedasEDoJogo() {
+		List<String> relevo = ordemDoJogo("dos testes (o relevo)", QuedasDoMundoTest::chao);
+		assertTrue(relevo.isEmpty(), "a regra do estudo no chão dos testes não dá a ordem do jogo (o chão ficou suave?): " + relevo);
+		List<String> suave = ordemDoJogo("suave (o de antes)", QuedasDoMundoTest::suave);
+		assertFalse(suave.isEmpty(), "no chão suave a regra do estudo deu a ordem do jogo: a calibração não prova nada");
+		// (c) nos mundos de relevo, e a prova no mundo 11 suave
+		long[] c = fracaoDoChao(MUNDOS);
+		Mundo w11suave = mundo(SAIS[0], QuedasDoMundoTest::suave, "o suave");
+		long[] cs = fracaoDoChao(List.of(w11suave));
+		COISAS.remove(w11suave);
+		System.out.printf(Locale.ROOT, "[medida] a regra do estudo nos mundos (c): o chão recusou %d de %d lugares (%.0f%%; no jogo, 34 de 57, 60%%: a faixa de "
+				+ "%.0f%% a %.0f%%); no mundo 11 suave, %d de %d%n", c[0], c[1], 100.0 * c[0] / Math.max(1, c[1]), 100 * FAIXA_DO_CHAO[0], 100 * FAIXA_DO_CHAO[1],
+				cs[0], cs[1]);
+		assertTrue(dentroDaFaixaDoChao(c), "a parte do chão nos lugares recusados dos mundos de relevo: " + c[0] + " de " + c[1]);
+		assertFalse(dentroDaFaixaDoChao(cs), "no mundo suave, a parte do chão deu a do jogo: " + cs[0] + " de " + cs[1]);
+		for (Mundo w : MUNDOS) {
+			QuedasDoMundo estudo = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), w.greide(), w.desgaste(), w.pistas(),
+					QuedasDoMundo.Regra.ESTUDO);
+			Map<String, Integer> portes = new TreeMap<>();
+			for (Queda q : quedasDe(estudo, w)) {
+				portes.merge(q.porte(), 1, Integer::sum);
+			}
+			System.out.printf(Locale.ROOT, "[medida] a regra do estudo no mundo %d (o relevo): os portes achados %s; os motivos %s (a regra dos assentos: %s)%n",
+					w.sal(), portes, estudo.motivos(), w.quedas().motivos());
+		}
+	}
+
+	/**
+	 * A REGRA DOS ASSENTOS ACHA LUGAR PARA TODO PORTE E TODO TIPO NO RELEVO (09/10/2026; o pedido do dono do M4A2: os aviões destruídos, "as
+	 * partes espalhadas pelo ambiente", de todos os tipos): no mundo vazio (o ermo, 60 × 60 células; a aproximação de 3.000 aeroportos
+	 * sintéticos), cada porte e cada tipo com ao menos 30 sorteadas acha lugar em ao menos 85%, na H2 e na H1, e a fração de cada porte nas
+	 * achadas fica a até 3 pontos da fração nas sorteadas. Impressos ao lado (a tabela do docs/arquitetura/12-os-aeroportos.md): o chão
+	 * suave nas duas regras e a regra do estudo no relevo, e as medidas do chão cru por queda sorteada. A prova: a regra do estudo no relevo
+	 * reprova (os jatos ficam sem lugar).
+	 */
+	@Test
+	void aRegraDosAssentosAchaLugarParaTodoPorte() {
+		NoChao assentos = noChao(QuedasDoMundo.Regra.ASSENTOS, QuedasDoMundoTest::chao, 60, 3000);
+		List<String> p = new ArrayList<>(achadasPorPorte("H2 (o ermo), a regra dos assentos, o relevo", assentos.ermo(), 0.85, 0.03));
+		p.addAll(achadasPorPorte("H1 (a aproximação), a regra dos assentos, o relevo", assentos.aproximacao(), 0.85, 0.03));
+		System.out.printf(Locale.ROOT, "[medida] a regra dos assentos no relevo: %.0f medidas do chão cru por queda sorteada no ermo, %.0f na aproximação; os "
+				+ "motivos do ermo %s; da aproximação %s%n", (double) assentos.medidasDoErmo() / Math.max(1, assentos.ermo().size()),
+				(double) assentos.medidasDaAproximacao() / Math.max(1, assentos.aproximacao().size()), assentos.quedas().motivos(),
+				assentos.quedasDaAproximacao().motivos());
+		assertTrue(p.isEmpty(), p.toString());
+		// ao lado: o chão suave nas duas regras e a regra do estudo no relevo
+		for (Object[] c : new Object[][] {{QuedasDoMundo.Regra.ASSENTOS, "o suave", (Greide.Chao) QuedasDoMundoTest::suave},
+				{QuedasDoMundo.Regra.ESTUDO, "o suave", (Greide.Chao) QuedasDoMundoTest::suave}}) {
+			NoChao n = noChao((QuedasDoMundo.Regra) c[0], (Greide.Chao) c[2], 60, 3000);
+			achadasPorPorte("H2 (o ermo), a regra " + c[0] + ", " + c[1], n.ermo(), 0, 1);
+			achadasPorPorte("H1 (a aproximação), a regra " + c[0] + ", " + c[1], n.aproximacao(), 0, 1);
+			System.out.printf(Locale.ROOT, "[medida] a regra %s no chão %s: %.0f medidas do chão cru por queda sorteada no ermo, %.0f na aproximação%n", c[0],
+					c[1], (double) n.medidasDoErmo() / Math.max(1, n.ermo().size()), (double) n.medidasDaAproximacao() / Math.max(1, n.aproximacao().size()));
+		}
+		// a prova: a regra do estudo no relevo deixa os jatos sem lugar
+		NoChao estudo = noChao(QuedasDoMundo.Regra.ESTUDO, QuedasDoMundoTest::chao, 60, 3000);
+		List<String> prova = new ArrayList<>(achadasPorPorte("H2 (o ermo), a regra ESTUDO, o relevo", estudo.ermo(), 0.85, 0.03));
+		prova.addAll(achadasPorPorte("H1 (a aproximação), a regra ESTUDO, o relevo", estudo.aproximacao(), 0.85, 0.03));
+		System.out.printf(Locale.ROOT, "[medida] a regra do estudo no relevo: %.0f medidas do chão cru por queda sorteada no ermo, %.0f na aproximação%n",
+				(double) estudo.medidasDoErmo() / Math.max(1, estudo.ermo().size()), (double) estudo.medidasDaAproximacao() / Math.max(1, estudo.aproximacao().size()));
+		assertFalse(prova.isEmpty(), "a regra do estudo achou lugar no relevo: a medida não prova nada");
+	}
+
+	/**
+	 * OS MUNDOS NO CHÃO SUAVE (a comparação, 09/10/2026: o chão dos testes de antes): os três mundos de novo, a regra dos assentos no chão
+	 * suave; as contagens, o longe de tudo, o corte ou aterro e o custo, impressos ao lado dos do relevo (docs/arquitetura/12-os-aeroportos.md).
+	 * Cada mundo é solto depois de medido (a memória do executor).
+	 */
+	@Test
+	void osMundosNoChaoSuave() {
+		List<String> p = new ArrayList<>();
+		Map<String, Double> menores = new TreeMap<>();
+		int h1 = 0;
+		int h2 = 0;
+		int aeroportos = 0;
+		long medidas = 0;
+		int maior = 0;
+		for (long sal : SAIS) {
+			Mundo w = mundo(sal, QuedasDoMundoTest::suave, "o suave");
+			for (Queda q : w.todas()) {
+				p.addAll(longeDeTudo(w, q, menores));
+				h1 += q.onde() == Onde.APROXIMACAO ? 1 : 0;
+				h2 += q.onde() == Onde.ERMO ? 1 : 0;
+				maior = Math.max(maior, (int) w.quedas().corteEAterro(q, 2)[0]);
+			}
+			p.addAll(entreElas(w.todas()));
+			aeroportos += w.sitios().size();
+			medidas += w.medidas();
+			COISAS.remove(w);
+		}
+		System.out.printf(Locale.ROOT, "[medida] os três mundos no chão suave (a regra dos assentos): %d quedas na aproximação (%d aeroportos), %d no ermo (1 a "
+				+ "cada %.0f km²); o maior corte ou aterro %d; %d medidas do chão cru; longe de tudo, a menor folga além do exigido %s%n", h1, aeroportos, h2,
+				LADO / 1000.0 * LADO / 1000.0 * SAIS.length / Math.max(1, h2), maior, medidas, arredondar(menores));
+		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+	}
+
+	/**
+	 * AS SORTEADAS DE UMA CAIXA (o /dd aviao quedas, 09/10/2026): a caixa do mundo 11 inteiro dá as mesmas achadas que a conta do mundo (a
+	 * H1 de cada aeroporto e a H2 de cada célula), e cada sorteada uma vez; e O CUSTO da caixa de raio 32.000 (a de 64 × 64 km no meio do
+	 * mundo, numa instância nova, sem nada guardado): as medidas do chão cru das quedas e as dos sítios das pistas de terra que elas pedem
+	 * (impressas; ~2 ms cada no jogo). A prova: a caixa de metade do mundo dá menos.
+	 */
+	@Test
+	void asSorteadasDaCaixaEOCusto() {
+		Mundo w = MUNDOS.get(0);
+		List<QuedasDoMundo.Sorteada> todas = w.quedas().sorteadasNaCaixa(0, 0, LADO - 1, LADO - 1);
+		Set<String> daCaixa = new HashSet<>();
+		Set<String> sorteadas = new HashSet<>();
+		for (QuedasDoMundo.Sorteada so : todas) {
+			assertTrue(sorteadas.add(so.onde() + " " + so.x() + "," + so.z()), "a sorteada repetida em " + so.x() + ", " + so.z());
+			if (so.achada()) {
+				daCaixa.add(identidade(so.queda()));
+			}
+		}
+		// a conta do mundo, por fora da caixa: a H1 de cada metrópole (as células do mundo e 2 em volta) com o meio do sítio no mundo, e a
+		// H2 de cada célula do ermo dele
+		Set<String> doMundo = new HashSet<>();
+		for (int cx = -2; cx < LADO / Povoados.CELULA_METROPOLE + 2; cx++) {
+			for (int cz = -2; cz < LADO / Povoados.CELULA_METROPOLE + 2; cz++) {
+				Povoado m = w.povoados().metropoleDaCelula(cx, cz);
+				Sitio s = m == null ? null : w.aeroportos().sitio(m);
+				Queda q = s == null || s.cx() < 0 || s.cx() >= LADO || s.cz() < 0 || s.cz() >= LADO ? null : w.quedas().daAproximacao(s);
+				if (q != null) {
+					doMundo.add(identidade(q));
+				}
+			}
+		}
+		for (int cx = 0; cx < LADO / QuedasDoMundo.CELULA_ERMO; cx++) {
+			for (int cz = 0; cz < LADO / QuedasDoMundo.CELULA_ERMO; cz++) {
+				Queda q = w.quedas().doErmo(cx, cz);
+				if (q != null) {
+					doMundo.add(identidade(q));
+				}
+			}
+		}
+		assertEquals(doMundo, daCaixa, "a caixa do mundo inteiro e a conta do mundo");
+		// a prova: a caixa de metade do mundo dá menos
+		assertTrue(w.quedas().sorteadasNaCaixa(0, 0, LADO / 2, LADO - 1).size() < todas.size());
+		// o custo da caixa de raio 32.000, numa instância nova
+		AtomicLong medidas = new AtomicLong();
+		AtomicLong dasPistas = new AtomicLong();
+		Greide g = new Greide((x, z) -> {
+			medidas.incrementAndGet();
+			return chao(x, z);
+		});
+		Pistas pi = new Pistas(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), (x, z) -> {
+			dasPistas.incrementAndGet();
+			return chao(x, z);
+		});
+		QuedasDoMundo nova = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), g, w.desgaste(), pi);
+		long t0 = System.nanoTime();
+		List<QuedasDoMundo.Sorteada> caixa = nova.sorteadasNaCaixa(LADO / 2 - 32000, LADO / 2 - 32000, LADO / 2 + 32000, LADO / 2 + 32000);
+		double s = (System.nanoTime() - t0) / 1e9;
+		long achadas = caixa.stream().filter(QuedasDoMundo.Sorteada::achada).count();
+		System.out.printf(Locale.ROOT, "[medida] o /dd aviao quedas 32000 (o mundo 11, a caixa de 64 × 64 km, o relevo): %d sorteadas, %d achadas; %d medidas do chão "
+				+ "cru das quedas e %d dos sítios das pistas de terra (%.0f s no jogo, a ~2 ms cada); a conta, %.2f s%n", caixa.size(), achadas, medidas.get(),
+				dasPistas.get(), (medidas.get() + dasPistas.get()) * 0.002, s);
+		assertTrue(caixa.size() > 0);
+		// o "corte" da caixa (o corteNasCelulas de cada achada: os cantos das células do núcleo) e, ao lado, a amostra a cada 8 da primeira
+		// versão: as medidas e o maior de cada um
+		long antes = medidas.get();
+		double piso = 0;
+		double teto = 0;
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.achada()) {
+				double[] nc = nova.corteNasCelulas(so.queda());
+				piso = Math.max(piso, nc[0]);
+				teto = Math.max(teto, nc[3]);
+			}
+		}
+		long nasCelulas = medidas.get() - antes;
+		antes = medidas.get();
+		double aCada8 = 0;
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.achada()) {
+				aCada8 = Math.max(aCada8, nova.corteEAterro(so.queda(), 8)[0]);
+			}
+		}
+		long medidasACada8 = medidas.get() - antes;
+		System.out.printf(Locale.ROOT, "[medida] o /dd aviao quedas 32000 ... corte: nas células, %d medidas (%.0f s no jogo), o piso %.0f e o teto %.0f; a cada 8 (a "
+				+ "primeira versão), %d medidas (%.0f s), o maior %.0f%n", nasCelulas, nasCelulas * 0.002, piso, teto, medidasACada8, medidasACada8 * 0.002, aCada8);
+		assertTrue(piso <= teto, "o piso " + piso + " e o teto " + teto);
+	}
+
+	/**
+	 * O DEGRAU DO CAMINHO (a regra dos assentos: cada nó conferido assim que é medido, com os vizinhos já medidos): numa grade de 3 × 3 com
+	 * só o nó do meio perto do núcleo, o degrau de DEGRAU_DO_CAMINHO + 1 em cada um dos quatro vizinhos reprova, medido o meio por último
+	 * ou o vizinho por último; o degrau de DEGRAU_DO_CAMINHO, não; o par com um nó no assento e o outro fora conta (desde a revisão de
+	 * 09/10/2026), o par com os dois no assento não; dois nós longe do núcleo, não; o vizinho ainda não medido, não.
+	 */
+	@Test
+	void oDegrauDoCaminhoEConferidoNosQuatroLados() {
+		boolean[] perto = new boolean[9];
+		perto[4] = true;
+		boolean[] semAssento = new boolean[9];
+		int d = QuedasDoMundo.DEGRAU_DO_CAMINHO;
+		for (int v : new int[] {1, 3, 5, 7}) {
+			int[] medidos = new int[9];
+			java.util.Arrays.fill(medidos, 64);
+			medidos[v] = 64 + d + 1;
+			assertTrue(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, semAssento, 3, 3, 4), "o degrau no vizinho " + v + ", o meio por último");
+			assertTrue(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, semAssento, 3, 3, v), "o degrau no vizinho " + v + ", o vizinho por último");
+			medidos[v] = 64 + d;
+			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, semAssento, 3, 3, 4), "o degrau do limite no vizinho " + v);
+			medidos[v] = 64 + d + 1;
+			boolean[] noAssento = new boolean[9];
+			noAssento[v] = true;
+			// ⛑ 09/10/2026, a revisão: o par de um nó do assento com um de fora conta (o suavizado entre os dois é caminho); os dois no
+			// assento, não (o assento é plano)
+			assertTrue(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, noAssento, 3, 3, 4), "o vizinho " + v + " no assento e o meio fora");
+			noAssento[4] = true;
+			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, noAssento, 3, 3, 4), "o vizinho " + v + " e o meio no assento");
+			medidos[v] = Integer.MIN_VALUE;
+			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, semAssento, 3, 3, 4), "o vizinho " + v + " sem medida");
+		}
+		int[] longe = new int[9];
+		java.util.Arrays.fill(longe, 64);
+		longe[0] = 64 + d + 1;
+		assertFalse(QuedasDoMundo.degrauComOsVizinhos(longe, perto, semAssento, 3, 3, 0), "o degrau entre dois nós longe do núcleo");
+		assertFalse(QuedasDoMundo.degrauComOsVizinhos(longe, perto, semAssento, 3, 3, 1), "o degrau entre dois nós longe do núcleo");
 	}
 
 	// ============================================================================================== a ordem dos chunks
@@ -1332,7 +2047,7 @@ class QuedasDoMundoTest {
 		assertTrue(msPorQuedaDoErmo < 50, "a conta do ermo: " + msPorQuedaDoErmo + " ms por queda");
 		// e as medidas do chão cru por queda achada (~2 ms cada no jogo)
 		for (Mundo w : MUNDOS) {
-			assertTrue(w.medidas() < 400L * Math.max(1, w.todas().size()) + 2000, "as medidas do chão cru: " + w.medidas());
+			assertTrue(w.medidas() < 1500L * Math.max(1, w.todas().size()) + 4000, "as medidas do chão cru: " + w.medidas());
 		}
 	}
 }

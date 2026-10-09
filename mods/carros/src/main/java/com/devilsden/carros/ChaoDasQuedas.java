@@ -10,7 +10,8 @@ import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
 /**
  * O CHÃO DE UMA QUEDA FORA DO AEROPORTO para as cenas dos aviões (M4A2f, 09/10/2026; Quedas): a regra do chão de verdade do lugar, como
  * o ChaoDosAvioes faz no aeroporto. O topo de cada coluna do NÚCLEO da queda é o da conta das Ruínas (QuedasDoMundo.Queda.topo: a
- * superfície planejada mais a marca, o sulco, o buraco do nariz, as craterinhas, a terra jogada), o mesmo que o ChaoDaQueda escreve;
+ * superfície planejada mais a marca, o sulco, o buraco do nariz, as craterinhas, a terra jogada; desde 09/10/2026, a regra dos assentos:
+ * o caminho segue o chão suavizado, e o assento do destroço principal é plano), o mesmo que o ChaoDaQueda escreve;
  * o bioma não muda a altura (o topo é o mesmo nas duas hipóteses: tudo firme). Fora do núcleo a conta não sabe o chão (a borda volta ao
  * chão de antes): a coluna é proibida. Sem lote, rua, cerca, duna nem mobília (a queda fica longe de tudo: o QuedasDoMundo confere).
  * Guarda o que mediu. Conta pura.

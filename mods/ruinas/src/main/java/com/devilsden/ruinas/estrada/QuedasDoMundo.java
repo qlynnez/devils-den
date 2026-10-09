@@ -2,6 +2,7 @@ package com.devilsden.ruinas.estrada;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,6 +10,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLongArray;
+import java.util.function.IntBinaryOperator;
 
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
@@ -27,8 +29,10 @@ import com.devilsden.ruinas.povoado.Terminais;
  * longe de tudo. ⚑ Os números são proposta do agente; a palavra final é a foto no jogo e o dono.
  * <ul>
  * <li>H1, A APROXIMAÇÃO ({@link Onde#APROXIMACAO}): em CHANCE_APROXIMACAO dos aeroportos, o destroço principal no prolongamento do eixo
- * da pista, de 400 a 3.000 blocos da cabeceira (mais perto mais vezes) e a até ±150 do eixo; o avião pousando (indo para a pista) ou
- * decolando (saindo dela), até 25 graus torto. TUDO da queda (o núcleo e a borda do chão) fica a LONGE_DA_PROPRIA_PLANTA além do
+ * da pista, de 400 a 3.000 blocos da cabeceira (mais perto mais vezes) e a até ±150 do eixo (as NA_LINHA primeiras tentativas; desde
+ * 09/10/2026, as seguintes abrem a faixa aos poucos, até 7.000 e, de lado, num cone de 0,15 da distância, até ±600: no morro, a linha
+ * toda fica no mesmo relevo; nenhum lugar mais torto que o canto da faixa do estudo, 20,6 graus); o avião pousando
+ * (indo para a pista) ou decolando (saindo dela), até 25 graus torto. TUDO da queda (o núcleo e a borda do chão) fica a LONGE_DA_PROPRIA_PLANTA além do
  * alcance da planta do aeroporto (Sitio.alcance: a cerca, as luzes de aproximação até 150 ou 300 além da cabeceira, + 2, e a MISTURA
  * de 48): a queda nunca derruba uma luz de aproximação nem mexe no chão da planta, e a planta nunca a lê (os acidentes da própria
  * planta ficam no corredor dela, a até 60 da cerca: a crítica, 7). A família é a do aeroporto (os portes do acidente da planta).</li>
@@ -44,11 +48,14 @@ import com.devilsden.ruinas.povoado.Terminais;
  * <p>
  * O CHÃO (ChaoDaQueda, o passo do Estrada.place logo depois do ChaoDoAeroporto.aplainar; o estudo, 6.1): o NÚCLEO da queda (o caminho
  * alargado de w0 no começo a w1 no fim, as pontas redondas: tudo o que o mod Carros põe fica nele) fica na SUPERFÍCIE PLANEJADA, o
- * chão cru do gerador (Greide.chaoEm) suavizado: a interpolação dos nós de uma grade de PASSO_DO_CHAO (16) medidos uma vez. Nunca uma
- * terraplenagem grande: a queda só serve onde os nós do núcleo variam até VARIACAO_DO_CHAO (8: a regra do estudo, "o cru numa grade de
- * 16 dentro do corredor variar ≤ 8") e dois vizinhos, um deles a até um passo do núcleo, até DEGRAU_DO_CHAO (6: proposta do agente, o
- * estudo não tem); o que o gerador cavou (as crateras, as ravinas) é tapado, e as árvores saem. Na BORDA (12 blocos), a volta ao chão
- * de antes (smoothstep). O corte e o aterro que sobram (o planejado contra o cru) saem no /dd aviao contar (corteEAterro).
+ * chão cru do gerador (Greide.chaoEm) suavizado: a interpolação dos nós de uma grade de PASSO_DO_CHAO (16) medidos uma vez; o campo de
+ * destroços segue o chão. Desde 09/10/2026 (a REGRA ASSENTOS, Regra; a medida do jogo desmentiu a regra do estudo), só o ASSENTO do
+ * destroço principal fica plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé: segmentoDoAssento), com o corte e
+ * o aterro até CORTE_DO_ASSENTO em cada coluna dele e até TETO_DA_VOLTA em cada coluna da volta smoothstep ao chão suavizado (pelos
+ * cantos das células do gerador: CELULA_DO_GERADOR); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. A regra do estudo (o
+ * núcleo inteiro variando até VARIACAO_DO_CHAO) ficou só para a medida (Regra.ESTUDO). O que o gerador cavou (as crateras, as ravinas)
+ * é tapado, e as árvores saem. Na BORDA (12 blocos), a volta ao chão de antes (smoothstep). O corte e o aterro que sobram (o planejado
+ * contra o cru) saem no /dd aviao contar e no /dd aviao quedas (corteNasCelulas: o piso e o teto de cada queda).
  * Por cima, a MARCA (marca): o SULCO na terra (o fundo de 1 ou 2, a terra jogada dos lados), o BURACO do nariz (o fundo plano, de 2
  * ou 3), as CRATERINHAS da cauda, a terra revirada em volta e o CHÃO QUEIMADO do fogo (BlocosDoAeroporto.CHAO_QUEIMADO). O mod
  * Carros lê o topo de cada coluna do núcleo pela mesma conta (topo).
@@ -89,6 +96,56 @@ public final class QuedasDoMundo {
 	public record Marca(int delta, boolean fuligem, boolean revirada) {
 	}
 
+	/**
+	 * Como a queda decide se o chão do lugar serve (a trava de coerência, 09/10/2026: a medida do jogo desmentiu a conta do chão suave).
+	 */
+	enum Regra {
+		/**
+		 * O JOGO desde 09/10/2026 (proposta do agente): o caminho segue o chão (a superfície é o chão cru suavizado, sem exigir o corredor
+		 * plano), e só o ASSENTO do destroço principal fica plano, com o corte e o aterro limitados; o degrau entre os nós vizinhos
+		 * continua limitado.
+		 */
+		ASSENTOS,
+		/**
+		 * A REGRA DO ESTUDO (6.1), a do jogo até 09/10/2026: os nós da grade de 16 do núcleo inteiro variam até VARIACAO_DO_CHAO, mais o
+		 * DEGRAU_DO_CHAO entre vizinhos. Só a medida (a calibração do chão de mentira): no jogo, 5 de 8 quedas sorteadas ficaram sem lugar,
+		 * e as achadas eram todas de teco-teco.
+		 */
+		ESTUDO
+	}
+
+	/**
+	 * O ASSENTO do destroço principal (a regra ASSENTOS): o chão PLANO no nível 'nivel' (o y do bloco de cima) até 'raio' do segmento de
+	 * (x0, z0) a (x1, z1), e a VOLTA (smoothstep em 'volta' blocos) até a superfície do chão suavizado. Só debaixo do que precisa de chão
+	 * plano para assentar (a seção do tonel da asa, o avião partido, o nariz cravado, a cauda de pé); o resto do campo de destroços segue o
+	 * chão.
+	 */
+	public record Assento(double x0, double z0, double x1, double z1, double raio, double volta, int nivel) {
+		/** A distância do ponto até o segmento do assento (o plano vai até 'raio' dela). */
+		public double distancia(double x, double z) {
+			double vx = this.x1 - this.x0;
+			double vz = this.z1 - this.z0;
+			double l2 = vx * vx + vz * vz;
+			double t = l2 == 0 ? 0 : Math.max(0, Math.min(1, ((x - this.x0) * vx + (z - this.z0) * vz) / l2));
+			return Math.hypot(x - this.x0 - vx * t, z - this.z0 - vz * t);
+		}
+	}
+
+	/**
+	 * Uma queda SORTEADA (a contagem por porte e por tipo do /dd aviao quedas e dos testes): onde, o tipo, o porte, o motivo de cada
+	 * lugar recusado (os nomes de MOTIVOS, na ordem das tentativas), a queda achada, ou null (sem lugar), e (x, z): o meio do sítio do
+	 * aeroporto (H1) ou da célula do ermo (H2).
+	 */
+	public record Sorteada(Onde onde, Tipo tipo, String porte, List<String> recusas, Queda queda, int x, int z) {
+		public Sorteada {
+			recusas = List.copyOf(recusas);
+		}
+
+		public boolean achada() {
+			return this.queda != null;
+		}
+	}
+
 	// ------------------------------------------------------------------------------------- proposta do agente
 	/** H1: os aeroportos com a queda na linha de aproximação ou de decolagem (o estudo, 4.2: 15%). */
 	static final double CHANCE_APROXIMACAO = 0.15;
@@ -97,12 +154,35 @@ public final class QuedasDoMundo {
 	static final double CHANCE_ERMO = 0.13;
 	/** O destroço principal do ermo fica a isto da borda da célula (duas quedas de células vizinhas nunca se encostam). */
 	static final int MARGEM_DO_ERMO = 800;
-	/** Os lugares que cada queda tenta (cada um com os sorteios dele). */
-	static final int TENTATIVAS = 8;
-	/** H1: o destroço principal de 400 a 3.000 blocos da cabeceira (o quadrado do sorteio: mais perto mais vezes), a até ±150 do eixo. */
+	/**
+	 * Os lugares que cada queda tenta (cada um com os sorteios dele). ⛑ 09/10/2026, a regra ASSENTOS: eram 8; no chão de relevo, com 32,
+	 * 4% das quedas do ermo e 13% das da aproximação ficavam sem lugar (o aRegraDosAssentosAchaLugarParaTodoPorte do QuedasDoMundoTest).
+	 * ⛑ 09/10/2026, a revisão (o assento e a volta conferidos em cada coluna, nas células do gerador: mais duro que a grade de 8): com 32
+	 * lugares e a faixa da H1 até 5.000, a barriga da aproximação achava lugar em 81% e o jato largo em 83%; com 48 lugares e a faixa
+	 * até 7.000, 89% e 91% (a aproximação toda, 91%; o ermo, 97%). Os lugares que sobram custam pouco: o assento, medido primeiro (os
+	 * cantos da grade de 16 e de 8 antes dos de 4), reprova cedo.
+	 */
+	static final int TENTATIVAS = 48;
+	/** Os lugares da regra do estudo (Regra.ESTUDO: a do jogo até 09/10/2026, igual, para a medida da calibração). */
+	static final int TENTATIVAS_DO_ESTUDO = 8;
+	/**
+	 * H1: o destroço principal de 400 a 3.000 blocos da cabeceira (o quadrado do sorteio: mais perto mais vezes), a até ±150 do eixo, nas
+	 * NA_LINHA primeiras tentativas (o estudo); nas seguintes (⛑ 09/10/2026, a regra ASSENTOS: os lugares da linha ficam todos no mesmo
+	 * relevo, e no morro nenhum servia), a faixa abre aos poucos, até MAIS_LONGE a mais (7.000 da cabeceira; ⛑ a revisão do mesmo dia: era
+	 * 2.000 a mais, e com o assento conferido em cada coluna a barriga da aproximação ficava abaixo de 85%) e, de lado, num CONE: a lateral
+	 * até max(LATERAL, CONE × a distância), no máximo LATERAL_ABERTA, na última. ⛑ 09/10/2026, a revisão: a primeira versão abria a
+	 * lateral a ±600 em qualquer distância, e o destroço principal podia ficar a 400 da cabeceira e 600 de lado (56 graus do eixo, o campo
+	 * correndo ao lado do aeroporto: não é "na linha de aproximação", a P3 do dono); com o cone, nenhum lugar fica mais torto que o canto
+	 * da faixa do estudo (150 de lado a 400: 20,6 graus), e depois de 1.000 da cabeceira, a até 8,5 graus (o CONE de 0,15; com o de 0,2,
+	 * 11,3 graus, a H1 achava o mesmo no relevo: 390 de 428). A direção continua a do eixo da pista (até DESVIO graus torta).
+	 */
 	static final double PERTO_DA_CABECEIRA = 400;
 	static final double LONGE_DA_CABECEIRA = 3000;
 	static final double LATERAL = 150;
+	static final int NA_LINHA = 8;
+	static final double MAIS_LONGE = 4000;
+	static final double LATERAL_ABERTA = 600;
+	static final double CONE = 0.15;
 	/** H1: o avião pousando (indo para a pista) nesta fração; o resto, decolando. O rumo, até DESVIO graus do eixo. */
 	static final double POUSANDO = 0.65;
 	static final double DESVIO = 25;
@@ -151,16 +231,61 @@ public final class QuedasDoMundo {
 	/** A borda do chão (a volta ao chão de antes, smoothstep), como a do corredor do acidente da planta. */
 	public static final int BORDA = 12;
 	/**
-	 * A grade da superfície planejada e quanto os nós podem variar: os do núcleo, todos juntos (a regra do estudo, 6.1: a grade de 16 e
-	 * ≤ 8), e dois vizinhos, um deles a até um passo do núcleo (proposta do agente: segura sobretudo os nós de fora do núcleo, que a
-	 * regra do estudo não olha e que entram na conta das colunas da beira dele; um paredão logo fora puxaria a beira para cima). ⛑
-	 * 09/10/2026, a revisão do M4A2f: a primeira versão usava a grade de 32 com 12 e 6, mais frouxa que o estudo sem dizer (a grade de 32
-	 * não vê um morro de 16 a 32 entre dois nós: no chão de morrotes do QuedasDoMundoTest, o corte ou aterro ia a 6); voltou à regra do
-	 * estudo (docs/arquitetura/12-os-aeroportos.md, a medida das duas; o degrau de 4 recusava todo lugar nos morrotes).
+	 * A grade da superfície planejada (as duas regras) e, na REGRA DO ESTUDO (Regra.ESTUDO, a do jogo até 09/10/2026), quanto os nós
+	 * podem variar: os do núcleo, todos juntos (o estudo, 6.1: a grade de 16 e ≤ 8), e dois vizinhos, um deles a até um passo do núcleo
+	 * (proposta do agente: segura sobretudo os nós de fora do núcleo, que a regra do estudo não olha e que entram na conta das colunas da
+	 * beira dele; um paredão logo fora puxaria a beira para cima). ⛑ 09/10/2026, a revisão do M4A2f: a primeira versão usava a grade de 32
+	 * com 12 e 6, mais frouxa que o estudo sem dizer (a grade de 32 não vê um morro de 16 a 32 entre dois nós: no chão de morrotes do
+	 * QuedasDoMundoTest, o corte ou aterro ia a 6); voltou à regra do estudo. ⛑ 09/10/2026, a medida do jogo (o mundo teste_m4s): com a
+	 * regra do estudo, 5 de 8 quedas sorteadas ficaram sem lugar e as achadas eram todas de teco-teco (o corredor de 100 a 500 blocos de
+	 * um jato quase nunca varia até 8 no relevo de verdade); a regra do jogo virou a ASSENTOS (abaixo), e a do estudo ficou só para a
+	 * medida (docs/arquitetura/12-os-aeroportos.md).
 	 */
 	static final int PASSO_DO_CHAO = 16;
 	static final int VARIACAO_DO_CHAO = 8;
 	static final int DEGRAU_DO_CHAO = 6;
+	/**
+	 * A CÉLULA DO GERADOR do 1.20.1 (blocos): o chão cru (Greide.chaoEm: o getBaseHeight do gerador) sai da densidade interpolada em
+	 * células de 4 × 4 colunas (NoiseBasedChunkGenerator.iterateNoiseColumn: o NoiseChunk de uma célula e o updateForX/updateForZ pela
+	 * fração da coluna nela; o noise_settings do ermo, size_horizontal 1: getCellWidth 4), com os cantos nos múltiplos de 4. A densidade de
+	 * cada coluna é a mistura, de pesos positivos, das dos 4 cantos: acima do topo do canto mais alto, os quatro dão ar, e o chão da coluna
+	 * NUNCA fica acima do canto mais alto; abaixo do canto mais baixo, só onde uma caverna ou um túnel abre na superfície (um buraco a
+	 * tapar, como as ravinas). Os cantos das células dão o limite de CADA COLUNA; uma grade mais rala (a de 8, a de 16) dá só um piso.
+	 */
+	public static final int CELULA_DO_GERADOR = 4;
+	/**
+	 * A REGRA ASSENTOS (09/10/2026; proposta do agente): o caminho segue o chão (a superfície é o chão cru suavizado pelos nós da grade de
+	 * 16, sem exigir o corredor plano), e só o ASSENTO do destroço principal fica plano:
+	 * - o nível é o meio entre o mais alto e o mais baixo do chão cru nos cantos de cada célula do gerador (CELULA_DO_GERADOR) com uma
+	 *   coluna no assento, e nenhum canto fica a mais de CORTE_DO_ASSENTO do nível: o corte e o aterro de CADA COLUNA do assento ficam
+	 *   até CORTE_DO_ASSENTO (a regra do estudo, a grade "variar ≤ 8", agora só debaixo do destroço principal);
+	 * - a VOLTA (VOLTA_DO_ASSENTO blocos além dele, smoothstep até o chão suavizado): nenhum nó dela a mais de CORTE_DO_ASSENTO +
+	 *   MAIS_NA_VOLTA do nível (a volta não vira paredão), e o corte e o aterro de CADA COLUNA dela (o núcleo e a borda) até TETO_DA_VOLTA,
+	 *   pelos cantos da célula dela (o maior de alvoLiso − o canto mais baixo e o canto mais alto − alvoLiso);
+	 * - o CAMINHO: dois nós vizinhos, um deles a até um passo do núcleo e não os dois no assento, diferem até DEGRAU_DO_CAMINHO (8 em 16: o
+	 *   campo de destroços desce ou sobe a encosta, mas não um penhasco; o degrau era o que mais segurava a aproximação no relevo: na
+	 *   varredura de 905 quedas sorteadas em aeroportos sintéticos, com 32 lugares, 10% ficaram sem lugar com o degrau 8 e 8% com o 9;
+	 *   noutra, de 290, com 16 lugares e a faixa sem abrir, 30% com o 6 e 19% com o 9).
+	 * ⛑ 09/10/2026, a revisão: a primeira versão media o assento numa grade de 8 e a volta só nos nós de 16, e o par de um nó do assento
+	 * com um de fora não entrava no degrau; o limite valia só nos pontos medidos, e o relevo entre eles entrava inteiro (no relevo dos
+	 * testes, até 6 numa coluna do assento e da volta, 286 colunas do assento acima de 4). Fora do assento e da volta, a superfície é a
+	 * interpolação dos nós de 16 (como na regra do estudo): o corte e o aterro de lá são o relevo do gerador entre os nós, sem teto por
+	 * coluna (medir um teto custaria ~1 medida do chão cru a cada 16 colunas do núcleo inteiro); o /dd aviao contar e o /dd aviao quedas
+	 * ... corte medem o piso e o teto de cada queda (corteNasCelulas).
+	 * O raio do assento de cada porte (o teco-teco, o bimotor, o turbo-hélice, o jato regional, o médio e o largo): o do destroço principal
+	 * da queda inteira (a seção do tonel da asa e a busca de 10 em volta dela), o do avião partido da barriga (segmentoDoAssento: a meia
+	 * envergadura mais 2 e, ao longo do avião, o meio comprimento mais MAIS_NA_BARRIGA, o quanto as metades escorregam), o do buraco do
+	 * nariz (a meia largura dele mais a seção que sai inclinada) e o da cauda de pé.
+	 */
+	static final int CORTE_DO_ASSENTO = 4;
+	static final int MAIS_NA_VOLTA = 2;
+	static final int TETO_DA_VOLTA = CORTE_DO_ASSENTO + MAIS_NA_VOLTA;
+	static final int DEGRAU_DO_CAMINHO = 8;
+	static final double VOLTA_DO_ASSENTO = 12;
+	static final double[] ASSENTO_DA_QUEDA = {12, 13, 15, 16, 17, 20};
+	static final double MAIS_NA_BARRIGA = 10;
+	static final double[] ASSENTO_DO_NARIZ = {10, 10, 11, 12, 13, 14};
+	static final double[] ASSENTO_DA_CAUDA = {12, 12, 14, 15, 16, 19};
 	/** O núcleo: a meia largura (a seção solta, a busca em volta dela e o espalhamento de lado do campo de destroços). */
 	static final double NUCLEO = 24;
 	/** Longe de quê (blocos; o estudo, 6.4), na aproximação (H1) e no ermo (H2): a beira do núcleo mais a BORDA até a coisa. */
@@ -225,9 +350,14 @@ public final class QuedasDoMundo {
 			{SAL_ERMO, C_LUGAR_Z}, {SAL_ERMO, C_SULCO}, {SAL_ERMO, C_NARIZ}, {SAL_ERMO, C_CRATERINHAS}, {SAL_ERMO, C_SEMENTE},
 			{0, R_SULCO}, {0, R_FULIGEM}, {0, R_REVIRADA}};
 
-	/** Os motivos de cada lugar recusado, somados no jogo todo (o /dd aviao contar). */
+	/**
+	 * Os motivos de cada lugar recusado, somados no jogo todo (o /dd aviao contar). O "chao" é o total das recusas pelo chão; desde
+	 * 09/10/2026 (a regra ASSENTOS), também o pedaço que recusou: o "chao_assento" (os cantos do assento variam mais que 2 × CORTE_DO_ASSENTO),
+	 * o "chao_volta" (um nó ou uma coluna da volta longe demais), o "chao_degrau" (o degrau entre vizinhos) e, na regra do estudo, o
+	 * "chao_variacao" (os nós do núcleo variando mais que VARIACAO_DO_CHAO).
+	 */
 	public static final String[] MOTIVOS = {"sorteadas", "achadas", "sem_lugar", "lugares", "vulcao", "povoado", "ruina", "aeroporto", "reserva",
-			"rodovia", "trilho", "outra_queda", "chao", "pista"};
+			"rodovia", "trilho", "outra_queda", "chao", "pista", "chao_assento", "chao_volta", "chao_degrau", "chao_variacao"};
 	private static final int M_SORTEADA = 0;
 	private static final int M_ACHADA = 1;
 	private static final int M_SEM_LUGAR = 2;
@@ -242,6 +372,10 @@ public final class QuedasDoMundo {
 	private static final int M_OUTRA_QUEDA = 11;
 	private static final int M_CHAO = 12;
 	private static final int M_PISTA = 13;
+	private static final int M_CHAO_ASSENTO = 14;
+	private static final int M_CHAO_VOLTA = 15;
+	private static final int M_CHAO_DEGRAU = 16;
+	private static final int M_CHAO_VARIACAO = 17;
 	private final AtomicLongArray contagem = new AtomicLongArray(MOTIVOS.length);
 
 	// ================================================================================================== a forma
@@ -286,6 +420,100 @@ public final class QuedasDoMundo {
 		}
 	}
 
+	// ================================================================================================== a superfície
+
+	/**
+	 * A SUPERFÍCIE PLANEJADA (a conta da Queda.alvoLiso; desde 09/10/2026 também a da conferência da volta, antes da queda existir): os nós
+	 * do chão cru numa grade de PASSO_DO_CHAO, com a origem (gx0, gz0) e ni × nj nós (Integer.MIN_VALUE: não medido), e o assento (null na
+	 * regra do estudo).
+	 */
+	static final class Superficie {
+		private final int gx0;
+		private final int gz0;
+		private final int gnx;
+		private final int gnz;
+		private final int[] nos;
+		private final Assento assento;
+
+		/** 'grade' é {i0, j0, ni, nj}; 'nos' fica sendo o da superfície (os nós medidos depois entram nela). */
+		Superficie(int[] grade, int[] nos, Assento assento) {
+			this.gx0 = grade[0];
+			this.gz0 = grade[1];
+			this.gnx = grade[2];
+			this.gnz = grade[3];
+			this.nos = nos;
+			this.assento = assento;
+		}
+
+		/** A superfície planejada na coluna, arredondada (o y do bloco de cima). */
+		int alvoLiso(int x, int z) {
+			return (int) Math.round(this.valor(x + 0.5, z + 0.5));
+		}
+
+		/** A superfície planejada no ponto (sem arredondar): o chão suavizado e, no assento, o nível (na volta, a mistura smoothstep). */
+		double valor(double px, double pz) {
+			double s = this.suavizado(px, pz);
+			Assento a = this.assento;
+			if (a == null) {
+				return s;
+			}
+			double d = a.distancia(px, pz) - a.raio();
+			if (d <= 0) {
+				return a.nivel();
+			}
+			if (d >= a.volta()) {
+				return s;
+			}
+			double k = d / a.volta();
+			return a.nivel() + (s - a.nivel()) * k * k * (3 - 2 * k);
+		}
+
+		/** O chão cru suavizado no ponto: a interpolação bilinear dos nós da grade em volta. */
+		double suavizado(double px, double pz) {
+			double gx = px / PASSO_DO_CHAO - this.gx0;
+			double gz = pz / PASSO_DO_CHAO - this.gz0;
+			int i = (int) Math.floor(gx);
+			int j = (int) Math.floor(gz);
+			double fx = gx - i;
+			double fz = gz - j;
+			double a = this.no(i, j);
+			double b = this.no(i + 1, j);
+			double c = this.no(i, j + 1);
+			double d = this.no(i + 1, j + 1);
+			return (a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz;
+		}
+
+		/** O nó medido (i, j) da grade (relativo à origem dela); fora da grade ou sem medida, o mais perto que foi medido. */
+		private int no(int i, int j) {
+			int ii = Math.max(0, Math.min(this.gnx - 1, i));
+			int jj = Math.max(0, Math.min(this.gnz - 1, j));
+			int v = this.nos[ii * this.gnz + jj];
+			if (v != Integer.MIN_VALUE) {
+				return v;
+			}
+			for (int r = 1; r < Math.max(this.gnx, this.gnz); r++) {
+				for (int di = -r; di <= r; di++) {
+					for (int dj = -r; dj <= r; dj++) {
+						int a = ii + di;
+						int b = jj + dj;
+						if (a >= 0 && a < this.gnx && b >= 0 && b < this.gnz && this.nos[a * this.gnz + b] != Integer.MIN_VALUE) {
+							return this.nos[a * this.gnz + b];
+						}
+					}
+				}
+			}
+			return 64;
+		}
+
+		/** Os índices (relativos à origem, presos à grade) dos 4 nós que entram no suavizado da coluna (x, z): {i, i + 1, j, j + 1}. */
+		int[] nosDaColuna(int x, int z) {
+			int i = (int) Math.floor((x + 0.5) / PASSO_DO_CHAO - this.gx0);
+			int j = (int) Math.floor((z + 0.5) / PASSO_DO_CHAO - this.gz0);
+			return new int[] {Math.max(0, Math.min(this.gnx - 1, i)), Math.max(0, Math.min(this.gnx - 1, i + 1)), Math.max(0, Math.min(this.gnz - 1, j)),
+					Math.max(0, Math.min(this.gnz - 1, j + 1))};
+		}
+	}
+
 	// ================================================================================================== a queda
 
 	/**
@@ -312,16 +540,12 @@ public final class QuedasDoMundo {
 		private final Sitio sitio;
 		private final int celulaX;
 		private final int celulaZ;
-		private final int gx0;
-		private final int gz0;
-		private final int gnx;
-		private final int gnz;
-		private final int[] nos;
+		private final Superficie superficie;
 		private final Desgaste desgaste;
 
 		Queda(Onde onde, Tipo tipo, String porte, boolean internacional, long semente, long cidade, Forma forma, double tPrincipal, double raioDoFogo,
 				double inclinacao, List<Ponto> pontos, double sulcoAte, double meiaDoSulco, Sitio sitio, int celulaX, int celulaZ, int[] grade, int[] nos,
-				Desgaste desgaste) {
+				Assento assento, Desgaste desgaste) {
 			this.onde = onde;
 			this.tipo = tipo;
 			this.porte = porte;
@@ -338,11 +562,7 @@ public final class QuedasDoMundo {
 			this.sitio = sitio;
 			this.celulaX = celulaX;
 			this.celulaZ = celulaZ;
-			this.gx0 = grade[0];
-			this.gz0 = grade[1];
-			this.gnx = grade[2];
-			this.gnz = grade[3];
-			this.nos = nos;
+			this.superficie = new Superficie(grade, nos, assento);
 			this.desgaste = desgaste;
 		}
 
@@ -456,44 +676,28 @@ public final class QuedasDoMundo {
 			return c[0] - folga <= x1 && c[2] + folga >= x0 && c[1] - folga <= z1 && c[3] + folga >= z0;
 		}
 
-		/**
-		 * A SUPERFÍCIE PLANEJADA na coluna: o chão cru suavizado (a interpolação bilinear dos nós da grade em volta do meio da coluna,
-		 * arredondada). Só no chão da queda (fora dele, o nó mais perto que foi medido).
-		 */
-		public int alvoLiso(int x, int z) {
-			double gx = (x + 0.5) / PASSO_DO_CHAO - this.gx0;
-			double gz = (z + 0.5) / PASSO_DO_CHAO - this.gz0;
-			int i = (int) Math.floor(gx);
-			int j = (int) Math.floor(gz);
-			double fx = gx - i;
-			double fz = gz - j;
-			double a = this.no(i, j);
-			double b = this.no(i + 1, j);
-			double c = this.no(i, j + 1);
-			double d = this.no(i + 1, j + 1);
-			return (int) Math.round((a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz);
+		/** O assento do destroço principal (o chão plano debaixo dele), ou null (a regra do estudo: o corredor inteiro quase plano). */
+		public Assento assento() {
+			return this.superficie.assento;
 		}
 
-		/** O nó medido (i, j) da grade (relativo à origem dela); fora da grade ou sem medida, o mais perto que foi medido. */
-		private int no(int i, int j) {
-			int ii = Math.max(0, Math.min(this.gnx - 1, i));
-			int jj = Math.max(0, Math.min(this.gnz - 1, j));
-			int v = this.nos[ii * this.gnz + jj];
-			if (v != Integer.MIN_VALUE) {
-				return v;
-			}
-			for (int r = 1; r < Math.max(this.gnx, this.gnz); r++) {
-				for (int di = -r; di <= r; di++) {
-					for (int dj = -r; dj <= r; dj++) {
-						int a = ii + di;
-						int b = jj + dj;
-						if (a >= 0 && a < this.gnx && b >= 0 && b < this.gnz && this.nos[a * this.gnz + b] != Integer.MIN_VALUE) {
-							return this.nos[a * this.gnz + b];
-						}
-					}
-				}
-			}
-			return 64;
+		/**
+		 * A SUPERFÍCIE PLANEJADA na coluna: o chão cru suavizado (a interpolação bilinear dos nós da grade em volta do meio da coluna) e,
+		 * no ASSENTO, o nível dele (na volta, a mistura smoothstep dos dois), arredondada. Só no chão da queda (fora dele, o nó mais perto
+		 * que foi medido).
+		 */
+		public int alvoLiso(int x, int z) {
+			return this.superficie.alvoLiso(x, z);
+		}
+
+		/** A superfície planejada no ponto (sem arredondar): o chão suavizado e o assento. */
+		double superficie(double px, double pz) {
+			return this.superficie.valor(px, pz);
+		}
+
+		/** O chão cru suavizado no ponto: a interpolação bilinear dos nós da grade em volta. */
+		double suavizado(double px, double pz) {
+			return this.superficie.suavizado(px, pz);
 		}
 
 		/**
@@ -624,8 +828,10 @@ public final class QuedasDoMundo {
 	private final Ferrovias.Vulcoes vulcoes;
 	private final Greide greide;
 	private final Desgaste desgaste;
-	private final Map<Long, Optional<Queda>> daAproximacao = new ConcurrentHashMap<>();
-	private final Map<Long, Optional<Queda>> doErmo = new ConcurrentHashMap<>();
+	private final Regra regra;
+	/** As sorteadas guardadas (Optional.empty: nenhuma queda sorteada ali; a Sorteada sem queda: sem lugar). */
+	private final Map<Long, Optional<Sorteada>> daAproximacao = new ConcurrentHashMap<>();
+	private final Map<Long, Optional<Sorteada>> doErmo = new ConcurrentHashMap<>();
 	private final Map<Long, List<Queda>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
 		protected boolean removeEldestEntry(Map.Entry<Long, List<Queda>> mais) {
@@ -641,6 +847,12 @@ public final class QuedasDoMundo {
 	 */
 	public QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste,
 			Pistas pistas) {
+		this(povoados, ferrovias, aeroportos, vulcoes, greide, desgaste, pistas, Regra.ASSENTOS);
+	}
+
+	/** O mesmo, com a regra do chão dada (a ESTUDO, a de antes de 09/10/2026: só a medida da calibração). */
+	QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste, Pistas pistas,
+			Regra regra) {
 		this.povoados = povoados;
 		this.ferrovias = ferrovias;
 		this.aeroportos = aeroportos;
@@ -648,11 +860,27 @@ public final class QuedasDoMundo {
 		this.vulcoes = vulcoes;
 		this.greide = greide;
 		this.desgaste = desgaste;
+		this.regra = regra;
 	}
 
 	/** O mesmo, com as pistas de terra do mesmo mundo calculadas aqui (os testes; o jogo passa o Pistas do Rodovias). */
 	public QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste) {
 		this(povoados, ferrovias, aeroportos, vulcoes, greide, desgaste, new Pistas(povoados, ferrovias, aeroportos, vulcoes, greide::chaoEm));
+	}
+
+	/** O mesmo, com a regra do chão dada (os testes da calibração). */
+	QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste, Regra regra) {
+		this(povoados, ferrovias, aeroportos, vulcoes, greide, desgaste, new Pistas(povoados, ferrovias, aeroportos, vulcoes, greide::chaoEm), regra);
+	}
+
+	/** O nome da regra do chão deste mundo ("assentos" no jogo; "estudo" só nas medidas da calibração). */
+	public String regra() {
+		return this.regra.name().toLowerCase(java.util.Locale.ROOT);
+	}
+
+	/** Os lugares que cada queda tenta nesta regra (a do estudo, igual à de antes: 8, sem abrir a faixa da aproximação). */
+	private int tentativas() {
+		return this.regra == Regra.ESTUDO ? TENTATIVAS_DO_ESTUDO : TENTATIVAS;
 	}
 
 	/** "sorteadas 40, achadas 31, ...": o que aconteceu com as quedas sorteadas até agora, neste mundo (o /dd aviao contar). */
@@ -720,7 +948,7 @@ public final class QuedasDoMundo {
 	/** As quedas (H1 e H2) cujo chão, alargado de 'folga', encosta no retângulo, sem as regiões guardadas, na ordem: H1, depois H2. */
 	private List<Queda> calcularPerto(int x0, int z0, int x1, int z1, double folga) {
 		List<Queda> saida = new ArrayList<>();
-		double busca = LONGE_DA_CABECEIRA + ALCANCE_DA_QUEDA + LATERAL + folga;
+		double busca = LONGE_DA_CABECEIRA + MAIS_LONGE + ALCANCE_DA_QUEDA + LATERAL_ABERTA + folga;
 		for (Sitio s : this.aeroportos.sitiosPerto(x0, z0, x1, z1, busca, false)) {
 			Queda q = this.daAproximacao(s);
 			if (q != null && q.encosta(x0, z0, x1, z1, folga)) {
@@ -743,20 +971,26 @@ public final class QuedasDoMundo {
 
 	/** A queda na linha de aproximação ou de decolagem do aeroporto do sítio (null: nenhuma), guardada. */
 	public Queda daAproximacao(Sitio s) {
+		Sorteada so = this.sorteadaDaAproximacao(s);
+		return so == null ? null : so.queda();
+	}
+
+	/** A queda SORTEADA na aproximação do aeroporto do sítio (null: nenhuma sorteada; a queda dela null: sem lugar), guardada. */
+	public Sorteada sorteadaDaAproximacao(Sitio s) {
 		long chave = s.metropole().semente();
-		Optional<Queda> guardada = this.daAproximacao.get(chave);
+		Optional<Sorteada> guardada = this.daAproximacao.get(chave);
 		if (guardada != null) {
 			return guardada.orElse(null);
 		}
-		Queda q = this.calcularAproximacao(s);
+		Sorteada q = this.calcularAproximacao(s);
 		if (this.daAproximacao.size() > GUARDADAS) {
 			this.daAproximacao.clear();
 		}
-		Optional<Queda> antes = this.daAproximacao.putIfAbsent(chave, Optional.ofNullable(q));
+		Optional<Sorteada> antes = this.daAproximacao.putIfAbsent(chave, Optional.ofNullable(q));
 		return antes != null ? antes.orElse(null) : q;
 	}
 
-	private Queda calcularAproximacao(Sitio s) {
+	private Sorteada calcularAproximacao(Sitio s) {
 		long a = Povoados.mistura(s.semente() ^ SAL_APROXIMACAO);
 		if (this.dado(a, 0, C_TEM) >= CHANCE_APROXIMACAO) {
 			return null;
@@ -764,12 +998,15 @@ public final class QuedasDoMundo {
 		this.contagem.incrementAndGet(M_SORTEADA);
 		boolean internacional = s.classe() == Aeroportos.Classe.INTERNACIONAL;
 		Sorteio sorteio = this.sortear(a, Onde.APROXIMACAO, internacional ? PORTES_DO_INTERNACIONAL : PORTES_DO_REGIONAL);
+		List<String> recusas = new ArrayList<>();
 		double meioLp = s.medidas().lp() / 2.0;
-		for (int k = 1; k <= TENTATIVAS; k++) {
+		for (int k = 1; k <= this.tentativas(); k++) {
 			int ponta = this.dado(a, k, C_PONTA) < 0.5 ? -1 : 1;
 			double u = this.dado(a, k, C_DISTANCIA);
-			double d = PERTO_DA_CABECEIRA + (LONGE_DA_CABECEIRA - PERTO_DA_CABECEIRA) * u * u;
-			double lateral = (this.dado(a, k, C_LATERAL) * 2 - 1) * LATERAL;
+			double abre = this.regra == Regra.ESTUDO || k <= NA_LINHA ? 0 : (double) (k - NA_LINHA) / (TENTATIVAS - NA_LINHA);
+			double longe = LONGE_DA_CABECEIRA + abre * MAIS_LONGE;
+			double d = PERTO_DA_CABECEIRA + (longe - PERTO_DA_CABECEIRA) * u * u;
+			double lateral = (this.dado(a, k, C_LATERAL) * 2 - 1) * (LATERAL + abre * (lateralNoCone(d) - LATERAL));
 			boolean pousando = this.dado(a, k, C_POUSANDO) < POUSANDO;
 			double desvio = Math.toRadians((this.dado(a, k, C_RUMO) * 2 - 1) * DESVIO);
 			this.contagem.incrementAndGet(M_LUGAR);
@@ -779,14 +1016,22 @@ public final class QuedasDoMundo {
 			double sentido = pousando ? -ponta : ponta;
 			double[] eixo = s.emX() ? new double[] {sentido, 0} : new double[] {0, sentido};
 			double[] dir = {eixo[0] * Math.cos(desvio) - eixo[1] * Math.sin(desvio), eixo[0] * Math.sin(desvio) + eixo[1] * Math.cos(desvio)};
-			Queda q = this.montar(sorteio, p, dir, s, 0, 0);
+			Queda q = this.montar(sorteio, p, dir, s, 0, 0, recusas);
 			if (q != null) {
 				this.contagem.incrementAndGet(M_ACHADA);
-				return q;
+				return new Sorteada(Onde.APROXIMACAO, sorteio.tipo(), PORTES[sorteio.porte()], recusas, q, s.cx(), s.cz());
 			}
 		}
 		this.contagem.incrementAndGet(M_SEM_LUGAR);
-		return null;
+		return new Sorteada(Onde.APROXIMACAO, sorteio.tipo(), PORTES[sorteio.porte()], recusas, null, s.cx(), s.cz());
+	}
+
+	/**
+	 * A lateral máxima da faixa aberta da H1 a 'd' blocos da cabeceira (o cone): max(LATERAL, CONE × d), no máximo LATERAL_ABERTA. Nenhum
+	 * lugar fica mais torto que o canto da faixa do estudo (LATERAL a PERTO_DA_CABECEIRA: 20,6 graus do eixo).
+	 */
+	static double lateralNoCone(double d) {
+		return Math.max(LATERAL, Math.min(LATERAL_ABERTA, CONE * d));
 	}
 
 	/** O ponto (u, v) da planta do sítio no mundo (contínuo: o meio da coluna (u, v) fica em (u, v) + 0,5). */
@@ -798,40 +1043,79 @@ public final class QuedasDoMundo {
 
 	/** A queda no ermo da célula (cx, cz) da grade CELULA_ERMO (null: nenhuma), guardada. */
 	public Queda doErmo(int cx, int cz) {
+		Sorteada so = this.sorteadaDoErmo(cx, cz);
+		return so == null ? null : so.queda();
+	}
+
+	/** A queda SORTEADA no ermo da célula (cx, cz) (null: nenhuma sorteada; a queda dela null: sem lugar), guardada. */
+	public Sorteada sorteadaDoErmo(int cx, int cz) {
 		long chave = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
-		Optional<Queda> guardada = this.doErmo.get(chave);
+		Optional<Sorteada> guardada = this.doErmo.get(chave);
 		if (guardada != null) {
 			return guardada.orElse(null);
 		}
-		Queda q = this.calcularErmo(cx, cz);
+		Sorteada q = this.calcularErmo(cx, cz);
 		if (this.doErmo.size() > GUARDADAS) {
 			this.doErmo.clear();
 		}
-		Optional<Queda> antes = this.doErmo.putIfAbsent(chave, Optional.ofNullable(q));
+		Optional<Sorteada> antes = this.doErmo.putIfAbsent(chave, Optional.ofNullable(q));
 		return antes != null ? antes.orElse(null) : q;
 	}
 
-	private Queda calcularErmo(int cx, int cz) {
+	private Sorteada calcularErmo(int cx, int cz) {
 		long a = Povoados.mistura(SAL_ERMO ^ cx * 0x632BE59BD9B4E019L ^ cz * 0x9E3779B97F4A7C15L);
 		if (this.dado(a, 0, C_TEM) >= CHANCE_ERMO) {
 			return null;
 		}
 		this.contagem.incrementAndGet(M_SORTEADA);
 		Sorteio sorteio = this.sortear(a, Onde.ERMO, PORTES_DO_ERMO);
+		List<String> recusas = new ArrayList<>();
 		double vao = CELULA_ERMO - 2.0 * MARGEM_DO_ERMO;
-		for (int k = 1; k <= TENTATIVAS; k++) {
+		for (int k = 1; k <= this.tentativas(); k++) {
 			double[] p = {cx * (double) CELULA_ERMO + MARGEM_DO_ERMO + this.dado(a, k, C_LUGAR_X) * vao,
 					cz * (double) CELULA_ERMO + MARGEM_DO_ERMO + this.dado(a, k, C_LUGAR_Z) * vao};
 			double angulo = this.dado(a, k, C_RUMO) * 2 * Math.PI;
 			this.contagem.incrementAndGet(M_LUGAR);
-			Queda q = this.montar(sorteio, p, new double[] {Math.cos(angulo), Math.sin(angulo)}, null, cx, cz);
+			Queda q = this.montar(sorteio, p, new double[] {Math.cos(angulo), Math.sin(angulo)}, null, cx, cz, recusas);
 			if (q != null) {
 				this.contagem.incrementAndGet(M_ACHADA);
-				return q;
+				return this.doErmo(sorteio, recusas, q, cx, cz);
 			}
 		}
 		this.contagem.incrementAndGet(M_SEM_LUGAR);
-		return null;
+		return this.doErmo(sorteio, recusas, null, cx, cz);
+	}
+
+	/** A sorteada do ermo da célula (cx, cz), no meio dela. */
+	private Sorteada doErmo(Sorteio sorteio, List<String> recusas, Queda q, int cx, int cz) {
+		return new Sorteada(Onde.ERMO, sorteio.tipo(), PORTES[sorteio.porte()], recusas, q, cx * CELULA_ERMO + CELULA_ERMO / 2, cz * CELULA_ERMO + CELULA_ERMO / 2);
+	}
+
+	/**
+	 * As quedas SORTEADAS de uma caixa (a contagem por porte e por tipo do /dd aviao quedas): a H1 de cada aeroporto com o meio do sítio
+	 * na caixa e a H2 de cada célula do ermo com o meio na caixa (cada uma uma vez, achada ou sem lugar). Pede só o chão cru (as
+	 * quedas, os sítios dos aeroportos e os das pistas de terra perto delas), nunca o mundo.
+	 */
+	public List<Sorteada> sorteadasNaCaixa(int x0, int z0, int x1, int z1) {
+		List<Sorteada> saida = new ArrayList<>();
+		for (Sitio s : this.aeroportos.sitiosPerto(x0, z0, x1, z1, 0, false)) {
+			if (s.cx() < x0 || s.cx() > x1 || s.cz() < z0 || s.cz() > z1) {
+				continue;
+			}
+			Sorteada so = this.sorteadaDaAproximacao(s);
+			if (so != null) {
+				saida.add(so);
+			}
+		}
+		for (int cx = (int) Math.ceil((x0 - CELULA_ERMO / 2.0) / CELULA_ERMO); cx * (double) CELULA_ERMO + CELULA_ERMO / 2.0 <= x1; cx++) {
+			for (int cz = (int) Math.ceil((z0 - CELULA_ERMO / 2.0) / CELULA_ERMO); cz * (double) CELULA_ERMO + CELULA_ERMO / 2.0 <= z1; cz++) {
+				Sorteada so = this.sorteadaDoErmo(cx, cz);
+				if (so != null) {
+					saida.add(so);
+				}
+			}
+		}
+		return saida;
 	}
 
 	// ================================================================================================== a queda montada
@@ -907,7 +1191,7 @@ public final class QuedasDoMundo {
 	 * caminho vai do primeiro toque (p menos tPrincipal do caminho) ao fim; o núcleo de cada tipo; os pontos de impacto; a superfície
 	 * planejada (a grade medida).
 	 */
-	private Queda montar(Sorteio so, double[] p, double[] dir, Sitio proprio, int cx, int cz) {
+	private Queda montar(Sorteio so, double[] p, double[] dir, Sitio proprio, int cx, int cz, List<String> recusas) {
 		double c = so.comprimento();
 		double sx = p[0] - dir[0] * c * so.tPrincipal();
 		double sz = p[1] - dir[1] * c * so.tPrincipal();
@@ -943,19 +1227,24 @@ public final class QuedasDoMundo {
 		int motivo = this.motivo(forma, so.onde(), proprio, so.a());
 		if (motivo >= 0) {
 			this.contagem.incrementAndGet(motivo);
+			recusas.add(MOTIVOS[motivo]);
 			return null;
 		}
 		int[][] grade = new int[1][];
-		int[] nos = this.medirChao(forma, grade);
+		Assento[] assento = new Assento[1];
+		int[] porque = new int[1];
+		int[] nos = this.regra == Regra.ESTUDO ? this.medirChao(forma, grade, porque) : this.medirComAssento(forma, so, p, dir, grade, assento, porque);
 		if (nos == null) {
 			this.contagem.incrementAndGet(M_CHAO);
+			this.contagem.incrementAndGet(porque[0]);
+			recusas.add(MOTIVOS[porque[0]]);
 			return null;
 		}
 		boolean internacional = proprio != null ? proprio.classe() == Aeroportos.Classe.INTERNACIONAL : so.porte() == 5;
 		long cidade = proprio != null ? proprio.metropole().semente() : 0;
 		double inclinacao = so.tipo() == Tipo.NARIZ ? so.angulo() : 0;
 		return new Queda(so.onde(), so.tipo(), PORTES[so.porte()], internacional, so.semente(), cidade, forma, so.tPrincipal(), so.raioDoFogo(),
-				inclinacao, pontos, so.sulcoAte(), so.meiaDoSulco(), proprio, cx, cz, grade[0], nos, this.desgaste);
+				inclinacao, pontos, so.sulcoAte(), so.meiaDoSulco(), proprio, cx, cz, grade[0], nos, assento[0], this.desgaste);
 	}
 
 	// ================================================================================================== longe de quê
@@ -1046,7 +1335,7 @@ public final class QuedasDoMundo {
 		}
 		// as outras quedas: a H1 dos aeroportos de semente menor (na H1) ou toda H1 perto (na H2); o ermo nunca encosta no ermo (a margem)
 		double outra = h1 ? OUTRA_QUEDA_H1 : OUTRA_QUEDA_H2;
-		for (Sitio s : this.aeroportos.sitiosPerto(x0, z0, x1, z1, LONGE_DA_CABECEIRA + ALCANCE_DA_QUEDA + LATERAL + outra, false)) {
+		for (Sitio s : this.aeroportos.sitiosPerto(x0, z0, x1, z1, LONGE_DA_CABECEIRA + MAIS_LONGE + ALCANCE_DA_QUEDA + LATERAL_ABERTA + outra, false)) {
 			if (proprio != null && (s.metropole().equals(proprio.metropole()) || s.metropole().semente() >= proprio.metropole().semente())) {
 				continue;
 			}
@@ -1153,7 +1442,7 @@ public final class QuedasDoMundo {
 	 * nós (Integer.MIN_VALUE: não medido) e, em grade[0], {i0, j0, ni, nj}; null se o chão não serve. Primeiro o destroço principal, o
 	 * começo e o fim (o que reprova cedo mede pouco).
 	 */
-	private int[] medirChao(Forma f, int[][] grade) {
+	private int[] medirChao(Forma f, int[][] grade, int[] porque) {
 		double[] c = f.caixa(BORDA + PASSO_DO_CHAO * 1.5);
 		int i0 = (int) Math.floor(c[0] / PASSO_DO_CHAO);
 		int j0 = (int) Math.floor(c[1] / PASSO_DO_CHAO);
@@ -1174,6 +1463,7 @@ public final class QuedasDoMundo {
 			maior = Math.max(maior, y);
 		}
 		if (maior - menor > VARIACAO_DO_CHAO) {
+			porque[0] = M_CHAO_VARIACAO;
 			return null;
 		}
 		double alcance = BORDA + PASSO_DO_CHAO * 1.5;
@@ -1191,6 +1481,7 @@ public final class QuedasDoMundo {
 					menor = Math.min(menor, y);
 					maior = Math.max(maior, y);
 					if (maior - menor > VARIACAO_DO_CHAO) {
+						porque[0] = M_CHAO_VARIACAO;
 						return null;
 					}
 				}
@@ -1207,10 +1498,268 @@ public final class QuedasDoMundo {
 			}
 		}
 		if (degrauDemais(nos, perto, ni, nj)) {
+			porque[0] = M_CHAO_DEGRAU;
 			return null;
 		}
 		grade[0] = new int[] {i0, j0, ni, nj};
 		return nos;
+	}
+
+	/**
+	 * O SEGMENTO E O RAIO DO ASSENTO de cada tipo {x0, z0, x1, z1, raio} (a regra ASSENTOS; 'p' é o destroço principal, 'dir' o rumo):
+	 * - a QUEDA inteira: o disco em volta do destroço principal (a seção do tonel da asa no centro do fogo, a busca de 10 em volta dela);
+	 * - a BARRIGA: o avião partido no fim do sulco (a meia envergadura mais 2 de raio, e ao longo do caminho o meio comprimento mais
+	 *   MAIS_NA_BARRIGA, 10, o quanto as metades escorregam);
+	 * - o NARIZ: o buraco e a seção que sai dele inclinada (do fundo do buraco, para trás, o comprimento dele mais 4);
+	 * - a CAUDA: o disco da cauda de pé (a busca dela vai a 10,5 do destroço principal).
+	 */
+	static double[] segmentoDoAssento(Tipo tipo, int porte, double comprimentoDoBuraco, double[] p, double[] dir) {
+		return switch (tipo) {
+			case QUEDA -> new double[] {p[0], p[1], p[0], p[1], ASSENTO_DA_QUEDA[porte]};
+			case BARRIGA -> {
+				double r = MEIA_LARGURA[porte] + 2;
+				double meio = Math.max(0, MEIO_COMPRIMENTO[porte] + MAIS_NA_BARRIGA - r);
+				yield new double[] {p[0] - dir[0] * meio, p[1] - dir[1] * meio, p[0] + dir[0] * meio, p[1] + dir[1] * meio, r};
+			}
+			case NARIZ -> new double[] {p[0] - dir[0] * (comprimentoDoBuraco + 4), p[1] - dir[1] * (comprimentoDoBuraco + 4), p[0], p[1],
+					ASSENTO_DO_NARIZ[porte]};
+			default -> new double[] {p[0], p[1], p[0], p[1], ASSENTO_DA_CAUDA[porte]};
+		};
+	}
+
+	/**
+	 * O CHÃO DA REGRA ASSENTOS (09/10/2026; proposta do agente): a superfície é o chão cru suavizado (os nós da grade de 16, como na
+	 * regra do estudo), mas o corredor não precisa ser plano: só o ASSENTO do destroço principal (segmentoDoAssento) fica plano, no nível
+	 * do meio entre o mais alto e o mais baixo do chão cru nos cantos das células do gerador (CELULA_DO_GERADOR) com uma coluna nele, e o
+	 * lugar só serve se:
+	 * - nenhum canto fica a mais de CORTE_DO_ASSENTO do nível ("chao_assento"): o chão de cada coluna do assento fica entre os cantos da
+	 *   célula dela, e o corte e o aterro de CADA COLUNA do assento ficam até CORTE_DO_ASSENTO;
+	 * - nenhum nó da volta (até VOLTA_DO_ASSENTO além do assento) fica a mais de TETO_DA_VOLTA do nível (a volta não vira paredão), e cada
+	 *   coluna da volta, no chão da queda (o núcleo e a borda), fica a até TETO_DA_VOLTA dos cantos da célula dela (o maior de alvoLiso − o
+	 *   canto mais baixo e o canto mais alto − alvoLiso: o corte e o aterro de CADA COLUNA da volta; "chao_volta");
+	 * - dois nós vizinhos, um deles a até um passo do núcleo e não os dois no assento, diferem até DEGRAU_DO_CAMINHO (o caminho segue o
+	 *   chão sem um penhasco; "chao_degrau"). O par de um nó do assento com um de fora entra (⛑ 09/10/2026, a revisão: ficava de fora, e o
+	 *   nó de fora a mais de VOLTA_DO_ASSENTO do assento não era conferido contra nada; o suavizado entre os dois é caminho).
+	 * Na ordem do que reprova cedo: os cantos do assento (os da grade de 16 primeiro, depois os de 8 e os de 4), os nós da volta, as
+	 * colunas da volta (os nós que entram no suavizado delas medidos antes) e os nós do assento para fora, cada um conferido assim que é
+	 * medido. Cada ponto da grade de CELULA_DO_GERADOR é medido uma vez (o nó da grade de 16 também é um canto). Devolve os nós e, em
+	 * grade[0], {i0, j0, ni, nj}, e em assento[0] o assento; null se o chão não serve (em porque[0], o motivo).
+	 */
+	private int[] medirComAssento(Forma f, Sorteio so, double[] p, double[] dir, int[][] grade, Assento[] assento, int[] porque) {
+		double comprimentoDoBuraco = COMPRIMENTO_DO_BURACO[so.porte()] + so.maisNoBuraco() * MAIS_NO_BURACO;
+		double[] sg = segmentoDoAssento(so.tipo(), so.porte(), comprimentoDoBuraco, p, dir);
+		double r = sg[4];
+		Assento forma = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, 0);
+		double[] c = f.caixa(BORDA + PASSO_DO_CHAO * 1.5);
+		int i0 = (int) Math.floor(c[0] / PASSO_DO_CHAO);
+		int j0 = (int) Math.floor(c[1] / PASSO_DO_CHAO);
+		int ni = (int) Math.floor(c[2] / PASSO_DO_CHAO) - i0 + 1;
+		int nj = (int) Math.floor(c[3] / PASSO_DO_CHAO) - j0 + 1;
+		int[] nos = new int[ni * nj];
+		java.util.Arrays.fill(nos, Integer.MIN_VALUE);
+		// o chão cru de um ponto da grade de CELULA_DO_GERADOR, medido uma vez (o nó da grade de 16 fica também nos nós)
+		Map<Long, Integer> cantos = new HashMap<>();
+		IntBinaryOperator chao = (x, z) -> {
+			Long chave = chave(x, z);
+			Integer y = cantos.get(chave);
+			if (y == null) {
+				y = this.greide.chaoEm(x, z);
+				cantos.put(chave, y);
+				if (Math.floorMod(x, PASSO_DO_CHAO) == 0 && Math.floorMod(z, PASSO_DO_CHAO) == 0) {
+					int i = Math.floorDiv(x, PASSO_DO_CHAO) - i0;
+					int j = Math.floorDiv(z, PASSO_DO_CHAO) - j0;
+					if (i >= 0 && i < ni && j >= 0 && j < nj) {
+						nos[i * nj + j] = y;
+					}
+				}
+			}
+			return y;
+		};
+		// o assento: os cantos das células com uma coluna nele, os da grade de 16 primeiro, depois os de 8 e os de 4
+		int menor = Integer.MAX_VALUE;
+		int maior = Integer.MIN_VALUE;
+		for (long k : cantosEmOrdem(celulas(forma, -1, r, null))) {
+			int y = chao.applyAsInt((int) (k >> 32), (int) k);
+			menor = Math.min(menor, y);
+			maior = Math.max(maior, y);
+			if (maior - menor > 2 * CORTE_DO_ASSENTO) {
+				porque[0] = M_CHAO_ASSENTO;
+				return null;
+			}
+		}
+		if (menor == Integer.MAX_VALUE) {
+			// o assento sem célula (não acontece: o menor raio é 10): o canto da célula do destroço principal
+			menor = chao.applyAsInt(Math.floorDiv((int) Math.floor(p[0]), CELULA_DO_GERADOR) * CELULA_DO_GERADOR,
+					Math.floorDiv((int) Math.floor(p[1]), CELULA_DO_GERADOR) * CELULA_DO_GERADOR);
+			maior = menor;
+		}
+		int nivel = Math.floorDiv(maior + menor, 2);
+		Assento a = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, nivel);
+		Superficie superficie = new Superficie(new int[] {i0, j0, ni, nj}, nos, a);
+		// os nós da região (o núcleo, a borda e um passo e meio), do assento para fora
+		double alcance = BORDA + PASSO_DO_CHAO * 1.5;
+		boolean[] perto = new boolean[ni * nj];
+		boolean[] noAssento = new boolean[ni * nj];
+		double[] distancia = new double[ni * nj];
+		List<Integer> ordem = new ArrayList<>();
+		for (int i = 0; i < ni; i++) {
+			for (int j = 0; j < nj; j++) {
+				int x = (i0 + i) * PASSO_DO_CHAO;
+				int z = (j0 + j) * PASSO_DO_CHAO;
+				double fo = f.fora(x, z);
+				if (fo > alcance) {
+					continue;
+				}
+				int k = i * nj + j;
+				distancia[k] = a.distancia(x, z);
+				noAssento[k] = distancia[k] <= r;
+				perto[k] = fo <= PASSO_DO_CHAO;
+				ordem.add(k);
+			}
+		}
+		ordem.sort((u, v) -> Double.compare(distancia[u], distancia[v]));
+		// a volta, nos nós: nenhum a mais de TETO_DA_VOLTA do nível (a volta não vira paredão)
+		for (int k : ordem) {
+			if (distancia[k] > r + VOLTA_DO_ASSENTO) {
+				break;
+			}
+			if (Math.abs(chao.applyAsInt((i0 + k / nj) * PASSO_DO_CHAO, (j0 + k % nj) * PASSO_DO_CHAO) - nivel) > TETO_DA_VOLTA) {
+				porque[0] = M_CHAO_VOLTA;
+				return null;
+			}
+		}
+		// a volta, coluna a coluna (no chão da queda): a superfície planejada a até TETO_DA_VOLTA dos cantos da célula dela
+		for (int[] cel : celulas(a, r, r + VOLTA_DO_ASSENTO, f)) {
+			int y00 = chao.applyAsInt(cel[0], cel[1]);
+			int y10 = chao.applyAsInt(cel[0] + CELULA_DO_GERADOR, cel[1]);
+			int y01 = chao.applyAsInt(cel[0], cel[1] + CELULA_DO_GERADOR);
+			int y11 = chao.applyAsInt(cel[0] + CELULA_DO_GERADOR, cel[1] + CELULA_DO_GERADOR);
+			int baixo = Math.min(Math.min(y00, y10), Math.min(y01, y11));
+			int alto = Math.max(Math.max(y00, y10), Math.max(y01, y11));
+			for (int b = 0; b < CELULA_DO_GERADOR * CELULA_DO_GERADOR; b++) {
+				if ((cel[2] & 1 << b) == 0) {
+					continue;
+				}
+				int x = cel[0] + b / CELULA_DO_GERADOR;
+				int z = cel[1] + b % CELULA_DO_GERADOR;
+				// os nós do suavizado da coluna, medidos antes (a superfície sem o "nó mais perto" de quem ainda não foi medido)
+				int[] ij = superficie.nosDaColuna(x, z);
+				for (int ii : new int[] {ij[0], ij[1]}) {
+					for (int jj : new int[] {ij[2], ij[3]}) {
+						chao.applyAsInt((i0 + ii) * PASSO_DO_CHAO, (j0 + jj) * PASSO_DO_CHAO);
+					}
+				}
+				int alvo = superficie.alvoLiso(x, z);
+				if (Math.max(alvo - baixo, alto - alvo) > TETO_DA_VOLTA) {
+					porque[0] = M_CHAO_VOLTA;
+					return null;
+				}
+			}
+		}
+		// o degrau de cada nó com os vizinhos já conferidos (do assento para fora: o que reprova cedo mede pouco)
+		int[] medidos = new int[ni * nj];
+		java.util.Arrays.fill(medidos, Integer.MIN_VALUE);
+		for (int k : ordem) {
+			medidos[k] = chao.applyAsInt((i0 + k / nj) * PASSO_DO_CHAO, (j0 + k % nj) * PASSO_DO_CHAO);
+			if (degrauComOsVizinhos(medidos, perto, noAssento, ni, nj, k)) {
+				porque[0] = M_CHAO_DEGRAU;
+				return null;
+			}
+		}
+		grade[0] = new int[] {i0, j0, ni, nj};
+		assento[0] = a;
+		return nos;
+	}
+
+	/** A chave de um ponto (x, z) da grade. */
+	static long chave(int x, int z) {
+		return (long) x << 32 ^ z & 0xFFFFFFFFL;
+	}
+
+	/**
+	 * As CÉLULAS DO GERADOR (CELULA_DO_GERADOR × CELULA_DO_GERADOR colunas) com ao menos uma coluna cujo meio fica a mais de 'de' e até
+	 * 'ate' do segmento do assento e, com 'forma', no chão da queda (o núcleo e a borda): {x, z, as colunas}, o canto de baixo (múltiplos
+	 * de CELULA_DO_GERADOR) e as colunas que ficam (o bit u × CELULA_DO_GERADOR + v da coluna (x + u, z + v)).
+	 */
+	static List<int[]> celulas(Assento a, double de, double ate, Forma forma) {
+		int n = CELULA_DO_GERADOR;
+		double alem = ate + n;
+		int cx0 = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - alem), n);
+		int cx1 = Math.floorDiv((int) Math.ceil(Math.max(a.x0(), a.x1()) + alem), n);
+		int cz0 = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - alem), n);
+		int cz1 = Math.floorDiv((int) Math.ceil(Math.max(a.z0(), a.z1()) + alem), n);
+		List<int[]> saida = new ArrayList<>();
+		for (int ci = cx0; ci <= cx1; ci++) {
+			for (int cj = cz0; cj <= cz1; cj++) {
+				// o meio da coluna mais longe fica a 1,5 × √2 (2,1) do meio da célula
+				double meio = a.distancia(ci * n + n / 2.0, cj * n + n / 2.0);
+				if (meio - 0.75 * n > ate || meio + 0.75 * n <= de) {
+					continue;
+				}
+				int colunas = 0;
+				for (int u = 0; u < n; u++) {
+					for (int v = 0; v < n; v++) {
+						double px = ci * n + u + 0.5;
+						double pz = cj * n + v + 0.5;
+						double d = a.distancia(px, pz);
+						if (d > de && d <= ate && (forma == null || forma.fora(px, pz) < BORDA)) {
+							colunas |= 1 << u * n + v;
+						}
+					}
+				}
+				if (colunas != 0) {
+					saida.add(new int[] {ci * n, cj * n, colunas});
+				}
+			}
+		}
+		return saida;
+	}
+
+	/** Os cantos das células, cada um uma vez: os da grade de 16 primeiro, depois os de 8 e os de 4 (o que reprova cedo mede pouco). */
+	static List<Long> cantosEmOrdem(List<int[]> celulas) {
+		java.util.Set<Long> vistos = new java.util.HashSet<>();
+		List<long[]> lista = new ArrayList<>();
+		for (int[] cel : celulas) {
+			for (int u = 0; u <= CELULA_DO_GERADOR; u += CELULA_DO_GERADOR) {
+				for (int v = 0; v <= CELULA_DO_GERADOR; v += CELULA_DO_GERADOR) {
+					int x = cel[0] + u;
+					int z = cel[1] + v;
+					if (vistos.add(chave(x, z))) {
+						int grossura = Math.floorMod(x, 16) == 0 && Math.floorMod(z, 16) == 0 ? 0 : Math.floorMod(x, 8) == 0 && Math.floorMod(z, 8) == 0 ? 1 : 2;
+						lista.add(new long[] {grossura, chave(x, z)});
+					}
+				}
+			}
+		}
+		lista.sort((p, q) -> Long.compare(p[0], q[0]));
+		List<Long> saida = new ArrayList<>();
+		for (long[] k : lista) {
+			saida.add(k[1]);
+		}
+		return saida;
+	}
+
+	/**
+	 * O nó k difere mais que DEGRAU_DO_CAMINHO de algum vizinho já medido (de lado ou de frente), um dos dois perto do núcleo e não os dois
+	 * no assento (o assento é plano; o par de um nó dele com um de fora entra: o suavizado entre os dois é caminho)?
+	 */
+	static boolean degrauComOsVizinhos(int[] medidos, boolean[] perto, boolean[] noAssento, int ni, int nj, int k) {
+		int i = k / nj;
+		int j = k % nj;
+		int[][] vizinhos = {{i - 1, j}, {i + 1, j}, {i, j - 1}, {i, j + 1}};
+		for (int[] v : vizinhos) {
+			if (v[0] < 0 || v[0] >= ni || v[1] < 0 || v[1] >= nj) {
+				continue;
+			}
+			int b = v[0] * nj + v[1];
+			if (medidos[b] == Integer.MIN_VALUE || noAssento[k] && noAssento[b] || !perto[k] && !perto[b]) {
+				continue;
+			}
+			if (Math.abs(medidos[k] - medidos[b]) > DEGRAU_DO_CAMINHO) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -1259,6 +1808,58 @@ public final class QuedasDoMundo {
 		return new double[] {maior, n == 0 ? 0 : (double) soma / n, n};
 	}
 
+	/**
+	 * O CORTE E O ATERRO NAS CÉLULAS DO GERADOR (09/10/2026, a revisão; o /dd aviao contar e o /dd aviao quedas ... corte): o chão cru nos
+	 * cantos de cada célula de CELULA_DO_GERADOR com uma coluna no núcleo (uma medida a cada ~16 colunas, ~2 ms cada no jogo) e, das
+	 * colunas do núcleo:
+	 * - o PISO: o maior |alvoLiso − cru| nos cantos que ficam no núcleo (o maior medido; uma coluna entre os cantos pode passar dele);
+	 * - o TETO: o maior, em cada coluna, de alvoLiso − o canto mais baixo e o canto mais alto − alvoLiso da célula dela (o chão da coluna
+	 *   fica entre os 4 cantos: o corte e o aterro dela não passam disto, a menos de uma caverna que abre na superfície, um buraco a
+	 *   tapar como as ravinas).
+	 * O corte e o aterro de cada coluna ficam entre o piso e o teto. Devolve {o piso, a média nos cantos do núcleo, os cantos do núcleo,
+	 * o teto, as medidas do chão cru}.
+	 */
+	public double[] corteNasCelulas(Queda q) {
+		int n = CELULA_DO_GERADOR;
+		int[] c = q.caixa();
+		Map<Long, Integer> cantos = new HashMap<>();
+		IntBinaryOperator chao = (x, z) -> cantos.computeIfAbsent(chave(x, z), k -> this.greide.chaoEm(x, z));
+		int piso = 0;
+		long soma = 0;
+		int noNucleo = 0;
+		int teto = 0;
+		for (int cx = Math.floorDiv(c[0], n) * n; cx <= c[2]; cx += n) {
+			for (int cz = Math.floorDiv(c[1], n) * n; cz <= c[3]; cz += n) {
+				int baixo = Integer.MAX_VALUE;
+				int alto = Integer.MIN_VALUE;
+				for (int u = 0; u < n; u++) {
+					for (int v = 0; v < n; v++) {
+						if (!q.noNucleo(cx + u, cz + v)) {
+							continue;
+						}
+						if (baixo == Integer.MAX_VALUE) {
+							for (int[] k : new int[][] {{0, 0}, {n, 0}, {0, n}, {n, n}}) {
+								int y = chao.applyAsInt(cx + k[0], cz + k[1]);
+								baixo = Math.min(baixo, y);
+								alto = Math.max(alto, y);
+							}
+						}
+						int alvo = q.alvoLiso(cx + u, cz + v);
+						teto = Math.max(teto, Math.max(alvo - baixo, alto - alvo));
+					}
+				}
+				// o canto de baixo da célula, se fica no núcleo (cada canto do núcleo é o de baixo de uma célula só)
+				if (baixo != Integer.MAX_VALUE && q.noNucleo(cx, cz)) {
+					int d = Math.abs(q.alvoLiso(cx, cz) - chao.applyAsInt(cx, cz));
+					piso = Math.max(piso, d);
+					soma += d;
+					noNucleo++;
+				}
+			}
+		}
+		return new double[] {piso, noNucleo == 0 ? 0 : (double) soma / noNucleo, noNucleo, teto, cantos.size()};
+	}
+
 	/** Esquece o que foi guardado (os testes da ordem dos chunks). */
 	void esquecer() {
 		this.daAproximacao.clear();
@@ -1271,11 +1872,11 @@ public final class QuedasDoMundo {
 	/** As quedas guardadas até agora (para a contagem do /dd: só o que já foi calculado). */
 	public List<Queda> guardadas() {
 		List<Queda> l = new ArrayList<>();
-		for (Optional<Queda> q : this.daAproximacao.values()) {
-			q.ifPresent(l::add);
+		for (Optional<Sorteada> q : this.daAproximacao.values()) {
+			q.filter(Sorteada::achada).ifPresent(s -> l.add(s.queda()));
 		}
-		for (Optional<Queda> q : this.doErmo.values()) {
-			q.ifPresent(l::add);
+		for (Optional<Sorteada> q : this.doErmo.values()) {
+			q.filter(Sorteada::achada).ifPresent(s -> l.add(s.queda()));
 		}
 		return Collections.unmodifiableList(l);
 	}

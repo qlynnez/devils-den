@@ -9,6 +9,9 @@ dependencies {
 	clientImplementation rootProject.project(':terra').sourceSets.client.output
 	implementation project(path: ':ruinas', configuration: 'namedElements')
 	clientImplementation rootProject.project(':ruinas').sourceSets.client.output
+	// O chão de relevo dos testes (o RelevoDeMentira das Ruínas, calibrado pelo jogo: 09/10/2026, as quedas no relevo): um só, nos dois
+	// mods. Só as classes de teste das Ruínas no caminho; os testes delas continuam rodando só no :ruinas:test.
+	testImplementation rootProject.project(':ruinas').sourceSets.test.output
 }
 
 loom {

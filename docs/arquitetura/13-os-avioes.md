@@ -1,7 +1,7 @@
 ---
 title: Os aviões — o mod Carros (M4A2): a base (a seção, a montagem, o dono da célula, o desenho), a fatia vertical (o jato_medio), as outras cinco famílias, os aviões nos aeroportos e a integração; os aviões caídos fora dos aeroportos (M4A2f) e os teco-tecos das pistas de terra (M4A2g)
 atualizado: 09/10/2026
-cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao; desde 09/10/2026, os aviões caídos fora dos aeroportos do M4A2f (Quedas, CenasDasQuedas, ChaoDasQuedas; o construtor sem a planta do ChaoDosAvioes e a Mesa de fora do aeroporto; o Quedas.perto no Estacionar; o QuedasTest; o IrNaQueda do devilsden_dev e o roteiro m4a2f-quedas) e os teco-tecos das pistas de terra do M4A2g (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerra.somar no Estacionar; o NasPistasDeTerraTest; o IrNaPista do devilsden_dev e o roteiro m4a2g-pistas); a integração das duas (09/10/2026: o sal das pistas, NasPistasDeTerra.SAL_PISTAS 0xCA77_0022, e o osSaisDosAvioesNaoSeRepetem; as câmeras novas, a queimada do aviao ir e o amarrado, o nariz_no_chao, o capotado e a vazia do pista ir; o roteiro m4a2-fg)
+cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao; desde 09/10/2026, os aviões caídos fora dos aeroportos do M4A2f (Quedas, CenasDasQuedas, ChaoDasQuedas; o construtor sem a planta do ChaoDosAvioes e a Mesa de fora do aeroporto; o Quedas.perto no Estacionar; o QuedasTest; o IrNaQueda do devilsden_dev e o roteiro m4a2f-quedas) e os teco-tecos das pistas de terra do M4A2g (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerra.somar no Estacionar; o NasPistasDeTerraTest; o IrNaPista do devilsden_dev e o roteiro m4a2g-pistas); a integração das duas (09/10/2026: o sal das pistas, NasPistasDeTerra.SAL_PISTAS 0xCA77_0022, e o osSaisDosAvioesNaoSeRepetem; as câmeras novas, a queimada do aviao ir e o amarrado, o nariz_no_chao, o capotado e a vazia do pista ir; o roteiro m4a2-fg); a regra dos assentos das quedas (09/10/2026: o QuedasTest no chão de relevo, o RelevoDeMentira das Ruínas pelo testImplementation do carros/build.gradle; o roteiro m4a2-fg refeito)
 ---
 
 # Os aviões (mod Carros, M4A2a)
@@ -524,7 +524,10 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   coube, a recusa "queda_sem_saida".
 - **O chão** (`ChaoDasQuedas`: a regra do chão de verdade do lugar, como o `ChaoDosAvioes` no aeroporto): o topo de cada coluna do
   núcleo é o da conta das Ruínas (o `topo` da queda: a superfície planejada e a marca), o mesmo que o ChaoDaQueda escreve; fora do
-  núcleo, a coluna é proibida. Sem lote, rua, cerca, duna nem mobília (a queda fica longe de tudo). O mesmo contrato das cenas dos
+  núcleo, a coluna é proibida. Desde 09/10/2026 (a regra dos assentos das Ruínas, [[12-os-aeroportos]], "O chão"), a superfície segue o
+  chão no caminho e só o **assento** do destroço principal é plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé);
+  as cenas daqui não mudaram: a seção solta acha o lugar plano dela em volta do ponto pedido (a busca de 10), e o grupo deitado (a
+  metade do partido, a cauda de pé) tomba pelos 3 apoios na encosta. Sem lote, rua, cerca, duna nem mobília (a queda fica longe de tudo). O mesmo contrato das cenas dos
   aeroportos: o desenho encosta no chão, um dono por célula, o bloco do meio, nenhuma listra, nada se encosta.
 - **O fogo é o da queda:** a cena é a ACIDENTE, e o mod Carros não queima o chão dela (o chão queimado é das Ruínas, como o do acidente do
   aeroporto); as seções e as peças perto dele ficam queimadas.
@@ -539,13 +542,17 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   da queda; a pintura pelo `Montagem.SAL_FICHA`. De 0x0018 a 0x001F ficam livres (as outras partes do M4A2); o 0x0022 é o das pistas de
   terra (⛑ 09/10/2026, a integração: a parte g, em paralelo, também tinha pegado o 0x0020).
 - **A câmera e a contagem** (`IrNaQueda`, do devilsden_dev): o "ir" das cenas queda (a H1), ermo (a H2), campo, barriga, cravado,
-  cauda_de_pe e, desde a integração, queimada (a queda com fogo) do `/dd aviao` (a até 8.000 blocos e, sem achar, 32.000), pelo rumo da queda; o `/dd aviao contar` diz também as quedas
-  (a parte "quedas_fora_dos_aeroportos" do avioes_contagem.json: cada queda, o avião e o jeito dele, as seções, as peças, os miúdos,
-  os montes, as recusas, os motivos dos lugares recusados, o "corte_aterro" de cada uma, o maior e a média de |planejado − cru| no
-  núcleo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da conta, que só confere a
-  escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na saída, o chat diz o
-  jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo teste_m4a2f); o das quedas e das
-  pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4s).
+  cauda_de_pe, desde a integração queimada (a queda com fogo), desde a regra dos assentos jato (o jato regional, o médio e o largo) e,
+  desde a revisão de 09/10/2026, jato_ermo (o jato do ermo, a H2) do `/dd aviao` (a até 8.000 blocos e, sem achar, 32.000), pelo rumo
+  da queda; a câmera fica abaixo das nuvens (y 188), mas nunca a menos de 3 do alvo por causa delas (o chão do destroço em y 186 ou mais:
+  ela fica acima das nuvens, e o chat diz). O `/dd aviao contar` diz também as quedas (a parte "quedas_fora_dos_aeroportos" do
+  avioes_contagem.json: cada queda, o avião e o jeito dele, as seções, as peças, os miúdos, os montes, as recusas, os motivos dos
+  lugares recusados, o "corte_aterro" de cada uma, desde a revisão pelos cantos das células de 4 do gerador, o piso e o teto de
+  |planejado − cru| no núcleo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da
+  conta, que só confere a escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na
+  saída, o chat diz o jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo
+  teste_m4a2f); o das quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4t; o A é o jato do
+  ermo mais perto e o B a H1 mais perto dali: nunca a mesma queda).
 
 ### Medido (na conta, QuedasTest, 09/10/2026)
 As 19 quedas do mundo de teste (o do ComposicoesTest, sal 11) e 86 de um mundo vazio (o ermo de 25 × 25 células), com as seis famílias.
@@ -575,8 +582,28 @@ abaixo da superfície, o plano sem o avião (a cicatriz vazia) e o mesmo chunk c
 mão (09/10/2026): com o ChaoDasQuedas 1 bloco acima da conta das Ruínas, o contrato reprova (23.303 problemas: as peças e os miúdos fora
 da célula de cima do chão).
 
+### Medido no relevo (na conta, QuedasTest, 09/10/2026: a regra dos assentos das Ruínas)
+O mundo vazio do teste passou para o **chão de relevo** (o `RelevoDeMentira` das Ruínas, calibrado pelo jogo: o build do mod Carros lê
+as classes de teste das Ruínas), com as quedas da aproximação de 300 aeroportos sintéticos (os jatos grandes); o chão suave de antes (o
+do ComposicoesTest) ficou ao lado, e o mundo de teste (o do ComposicoesTest, sal 11) também. Refeito na revisão da regra dos assentos
+(09/10/2026: o assento e a volta conferidos em cada coluna, 48 lugares, a faixa da H1 até 7.000 no cone): as quedas mudaram de lugar
+(umas poucas), e as cenas cabem do mesmo jeito.
+
+| o quê | medida |
+|---|---|
+| as quedas | 270: as 19 do mundo de teste, 122 do mundo vazio no relevo e 129 no suave; 14,2 ms por queda (a conta das cenas) |
+| couberam na cena do tipo | **265 de 270**: no relevo, 120 de 122 (a barriga 24 de 24, a cauda 10 de 10, o nariz 22 de 24, a queda inteira 64 de 64; o teco-teco 29 de 29, o bimotor 12 de 12, o turbo-hélice 23 de 23, o jato regional 18 de 18, o médio 21 de 21, o largo 17 de 19); no suave, 126 de 129 (o nariz 22 de 25: 2 do jato largo e 1 do médio); no mundo de teste, 19 de 19. Antes da revisão: 121 de 123 no relevo, 125 de 127 no suave |
+| na saída | as 5 que sobraram, narizes (2 no relevo, 3 no suave), no destroçado de saída ("nariz_sem_o_resto": o resto do avião, espalhado atrás, não coube na metade); nenhuma cicatriz vazia |
+| o contrato (4.540 seções e peças) | um dono por célula, o bloco do meio em todas, nenhuma listra, nenhuma célula fora do núcleo nem dentro do chão; nada encostado; o ponto mais baixo do desenho de cada grupo e peça a até 0,03 do chão da conta das Ruínas, no relevo também; nenhum monte numa célula ocupada nem encostado noutro objeto |
+| o nariz e a cauda | 49 narizes cravados com a ponta ao menos 1 abaixo da superfície e a inclinação da queda; 22 caudas de pé com a deriva ao menos 3 acima do chão |
+| o que foi posto | 2.321 seções, 2.219 peças, 9.772 miúdos, 21.030 células de monte; meio cobertas 1.601 de 3.794 soltas (42%) |
+| as recusas que mais pesaram | o campo que encosta no que já foi posto (17.722 tentativas), a seção solta sem lugar (260), a metade do partido que entra no chão (75), o apoio fora do chão firme (47) |
+| a ordem dos chunks | 885 chunks iguais, 469 coisas postas |
+
 ### O que o dono decide
 - As cenas, as chances e os montes de areia (meio cobertos): proposta do agente; a foto decide.
+- O chão das quedas é a regra dos assentos das Ruínas desde 09/10/2026 (proposta do agente, a trava de coerência:
+  [[12-os-aeroportos]], "O que o dono decide"); as cenas daqui cabem nas duas regras.
 - O nariz cravado fica no buraco (nada entra no chão); o nariz enterrado de fora da pista, no aeroporto, continua esperando o dono.
 - A saída: na conta, ~2% das quedas (2 de 105) não cabem na cena do tipo e ficam com o destroçado ao longo do caminho (proposta do
   agente; a alternativa seria deixar só a marca no chão, a cicatriz vazia).
@@ -1528,5 +1555,12 @@ acréscimos vizinhos (os dois construtores de fora do aeroporto da `Avioes.Mesa`
   perto do começo estão no começo do roteiro (a H1, a cauda de pé, o capotado e o de nariz no chão das pistas).
 - **Nada foi visto no jogo** nas duas partes: as fotos são o passo seguinte, e o dono decide pelo que estiver nelas ("O que o dono
   decide" de cada parte, aqui e em [[12-os-aeroportos]]).
+- **A medida do jogo e a regra dos assentos** (09/10/2026; ⚑ proposta do agente): o integrador rodou o roteiro no mundo teste_m4s e
+  a regra do chão das Ruínas deixou 5 de 8 quedas sem lugar, e as achadas eram todas de teco-teco (os jatos quase nunca achavam o
+  corredor plano). A regra virou a dos assentos ([[12-os-aeroportos]], "O chão" e "Medido no jogo"): o campo segue o chão e só o
+  assento do destroço principal é plano; no relevo dos testes, ~96% das quedas do ermo e ~87% das da aproximação acham lugar, de todo
+  porte e todo tipo, e as cenas daqui cabem nelas (o "Medido no relevo" acima). O roteiro `m4a2-fg.txt` foi refeito: a medida primeiro
+  (o `/dd aviao quedas 32000`, sem visitar), e as fotos em dois lugares só (a queda de jato mais perto e a da aproximação mais perto
+  dali), num mundo novo (teste_m4t); as fotos das pistas de terra ficam no `m4a2g-pistas.txt`.
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

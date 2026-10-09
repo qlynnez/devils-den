@@ -26,6 +26,7 @@ import com.devilsden.ruinas.estrada.QuedasDoMundo;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Marca;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
+import com.devilsden.ruinas.estrada.RelevoDeMentira;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
@@ -37,9 +38,10 @@ import net.minecraft.core.BlockPos;
 
 /**
  * OS AVIÕES CAÍDOS FORA DOS AEROPORTOS (M4A2f, 09/10/2026; Quedas, CenasDasQuedas, ChaoDasQuedas): nas quedas de um mundo de teste (o
- * do ComposicoesTest: os povoados, a malha, os aeroportos e o Rodovias de verdade) e de um mundo vazio (as quedas do ermo, para ter
- * muitas), confere o contrato das cenas dos aeroportos (o AvioesTest) no chão da queda, pela conta DAQUI (o topo das Ruínas,
- * QuedasDoMundo.Queda.topo, e não o ChaoDasQuedas):
+ * do ComposicoesTest: os povoados, a malha, os aeroportos e o Rodovias de verdade) e de um mundo vazio no CHÃO DE RELEVO (o
+ * RelevoDeMentira das Ruínas, calibrado pelo jogo: desde 09/10/2026, a regra dos assentos; as quedas do ermo e as da aproximação de
+ * aeroportos sintéticos, para ter muitas, de todos os portes) e no chão suave de antes (a comparação), confere o contrato das cenas dos
+ * aeroportos (o AvioesTest) no chão da queda, pela conta DAQUI (o topo das Ruínas, QuedasDoMundo.Queda.topo, e não o ChaoDasQuedas):
  * - um dono por célula, o bloco do meio, nenhuma listra; nenhuma célula fora do núcleo da queda nem dentro do chão; o miúdo na célula de
  *   cima do chão;
  * - nada se encosta (a caixa com a altura a FOLGA);
@@ -62,6 +64,8 @@ class QuedasTest {
 	static final double ENTRA = AvioesTest.ENTRA;
 	private static final List<Quedas.Plano> PLANOS = new ArrayList<>();
 	private static final List<Quedas.Plano> DO_MUNDO = new ArrayList<>();
+	/** O chão de cada plano de PLANOS (a contagem por chão): o mundo do ComposicoesTest, o relevo ou o suave. */
+	private static final List<String> CHAO_DO_PLANO = new ArrayList<>();
 	private static Rodovias mundo;
 	private static double msPorQueda;
 
@@ -74,34 +78,74 @@ class QuedasTest {
 			Quedas.Plano pl = Quedas.calcular(q, Avioes.mundo(mundo));
 			DO_MUNDO.add(pl);
 			PLANOS.add(pl);
+			CHAO_DO_PLANO.add("mundo");
 		}
-		// o mundo vazio: as quedas do ermo de 25 × 25 células (sem povoados, sem vulcões; o chão de mentira do ComposicoesTest)
-		Povoados vazio = new Povoados(77, (x, z) -> true);
-		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
-		QuedasDoMundo qv = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES,
-				new Greide(ComposicoesTest::chao), new Desgaste(vazio));
+		// o mundo vazio (sem povoados, sem vulcões) no chão de RELEVO (o do jogo) e no chão suave de antes (o do ComposicoesTest): as
+		// quedas do ermo de 25 × 25 células e as da aproximação de 300 aeroportos sintéticos (os jatos grandes)
 		double ms = 0;
 		int n = 0;
-		for (int cx = 0; cx < 25; cx++) {
-			for (int cz = 0; cz < 25; cz++) {
-				Queda q = qv.doErmo(cx, cz);
-				if (q != null) {
-					Quedas.Plano pl = Quedas.calcular(q, MUNDO);
-					PLANOS.add(pl);
-					ms += pl.avioes().ms();
-					n++;
-				}
+		for (String chao : List.of("relevo", "suave")) {
+			for (Queda q : doMundoVazio(chao.equals("relevo") ? RelevoDeMentira::chao : ComposicoesTest::chao, 25, 300)) {
+				Quedas.Plano pl = Quedas.calcular(q, MUNDO);
+				PLANOS.add(pl);
+				CHAO_DO_PLANO.add(chao);
+				ms += pl.avioes().ms();
+				n++;
 			}
 		}
 		msPorQueda = ms / Math.max(1, n);
-		System.out.printf(Locale.ROOT, "[medida] %d quedas do mundo %d e %d do mundo vazio (%.1f ms por queda, a conta das cenas); %.1f s ao todo%n",
-				DO_MUNDO.size(), SAL, n, msPorQueda, (System.nanoTime() - t0) / 1e9);
+		System.out.printf(Locale.ROOT, "[medida] %d quedas do mundo %d e %d do mundo vazio, no relevo e no suave (%.1f ms por queda, a conta das cenas); %.1f s ao "
+				+ "todo%n", DO_MUNDO.size(), SAL, n, msPorQueda, (System.nanoTime() - t0) / 1e9);
+	}
+
+	/**
+	 * As quedas de um mundo vazio no chão dado: as do ermo de 'celulas' × 'celulas' células e as da aproximação de 'aeroportos' aeroportos
+	 * sintéticos (como o QuedasDoMundoTest.sintetico: a metrópole em (k × 40.000, 0), o sítio de cada classe, a pista em x ou em z).
+	 */
+	static List<Queda> doMundoVazio(Greide.Chao chao, int celulas, int aeroportos) {
+		Povoados vazio = new Povoados(77, (x, z) -> true);
+		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
+		QuedasDoMundo qv = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES,
+				new Greide(chao), new Desgaste(vazio));
+		List<Queda> qs = new ArrayList<>();
+		for (int cx = 0; cx < celulas; cx++) {
+			for (int cz = 0; cz < celulas; cz++) {
+				Queda q = qv.doErmo(cx, cz);
+				if (q != null) {
+					qs.add(q);
+				}
+			}
+		}
+		Random r = new Random(23);
+		for (int k = 0; k < aeroportos; k++) {
+			Queda q = qv.daAproximacao(sintetico(r, k * 40000));
+			if (q != null) {
+				qs.add(q);
+			}
+		}
+		return qs;
+	}
+
+	/** Um sítio sintético (o do QuedasDoMundoTest e do PlantaDoAeroportoTest), com a metrópole em (deslocamento, 0). */
+	static Sitio sintetico(Random r, int deslocamento) {
+		Aeroportos.Classe c = r.nextBoolean() ? Aeroportos.Classe.REGIONAL : Aeroportos.Classe.INTERNACIONAL;
+		Povoado m = new Povoado(Povoados.Tipo.METROPOLE, deslocamento, 0, c == Aeroportos.Classe.REGIONAL ? 495 : 512, r.nextLong());
+		Aeroportos.Medidas md = Aeroportos.Medidas.de(c, r.nextDouble(), r.nextDouble());
+		boolean emX = r.nextBoolean();
+		int distancia = m.raio() + 300 + md.vFrente();
+		int cx = deslocamento + (emX ? 0 : -distancia);
+		int cz = emX ? -distancia : 0;
+		int limite = md.meiaU() - md.la() / 2 - 140;
+		int uT = r.nextInt(2 * limite + 1) - limite;
+		int uG = uT + (r.nextBoolean() ? 1 : -1) * md.la() / 4;
+		return new Sitio(m, c, md, cx, cz, emX, 1, 300, emX ? 270 : 180, uT, uG, 0, Aeroportos.semente(m));
 	}
 
 	@AfterAll
 	static void soltar() {
 		PLANOS.clear();
 		DO_MUNDO.clear();
+		CHAO_DO_PLANO.clear();
 		mundo = null;
 		Quedas.esquecer();
 		Avioes.esquecer();
@@ -446,6 +490,7 @@ class QuedasTest {
 	@Test
 	void quaseTodaQuedaCabeEOFogoEDaQueda() {
 		Map<String, int[]> porTipo = new TreeMap<>();
+		Map<String, int[]> porChao = new TreeMap<>();
 		Map<String, Integer> familias = new TreeMap<>();
 		Map<String, Integer> recusas = new TreeMap<>();
 		int secoes = 0;
@@ -456,10 +501,15 @@ class QuedasTest {
 		int objetosSoltos = 0;
 		List<String> p = new ArrayList<>();
 		Map<String, Integer> saidas = new TreeMap<>();
-		for (Quedas.Plano pl : PLANOS) {
+		for (int i = 0; i < PLANOS.size(); i++) {
+			Quedas.Plano pl = PLANOS.get(i);
 			Queda q = pl.queda();
 			int[] c = porTipo.computeIfAbsent(q.tipo().name(), k -> new int[2]);
 			c[0]++;
+			int[] ch = porChao.computeIfAbsent(CHAO_DO_PLANO.get(i) + " " + q.tipo().name(), k -> new int[2]);
+			int[] cp = porChao.computeIfAbsent(CHAO_DO_PLANO.get(i) + " " + q.porte(), k -> new int[2]);
+			ch[0]++;
+			cp[0]++;
 			pl.avioes().recusas().forEach((k, v) -> recusas.merge(k, v, Integer::sum));
 			Avioes.Aviao a = pl.aviao();
 			if (a == null) {
@@ -467,6 +517,8 @@ class QuedasTest {
 			}
 			if (daCena(q.tipo(), a.jeito())) {
 				c[1]++;
+				ch[1]++;
+				cp[1]++;
 			} else {
 				saidas.merge(q.tipo() + " " + a.jeito(), 1, Integer::sum);
 			}
@@ -520,15 +572,23 @@ class QuedasTest {
 		}
 		StringBuilder t = new StringBuilder();
 		porTipo.forEach((k, c) -> t.append(k).append(' ').append(c[1]).append(" de ").append(c[0]).append("; "));
-		System.out.printf(Locale.ROOT, "[medida] couberam na cena do tipo %d de %d quedas (%s); na saída %s; as famílias %s; %d seções, %d peças, %d miúdos, "
-				+ "%d montes; meio cobertas %d de %d soltas; as recusas %s%n", postas, sorteadas, t, saidas, familias, secoes, pecas, miudos, montes, meioCobertas,
-				objetosSoltos, recusas);
+		StringBuilder tc = new StringBuilder();
+		porChao.forEach((k, c) -> tc.append(k).append(' ').append(c[1]).append(" de ").append(c[0]).append("; "));
+		System.out.printf(Locale.ROOT, "[medida] couberam na cena do tipo %d de %d quedas (%s); por chão, por tipo e por porte: %s; na saída %s; as famílias %s; %d "
+				+ "seções, %d peças, %d miúdos, %d montes; meio cobertas %d de %d soltas; as recusas %s%n", postas, sorteadas, t, tc, saidas, familias, secoes, pecas,
+				miudos, montes, meioCobertas, objetosSoltos, recusas);
 		semProblemas("o fogo e a família", p);
 		// nenhuma cicatriz vazia: toda queda tem o avião da cena do tipo ou o da saída (o chão das Ruínas já tem o sulco e o fogo)
 		semProblemas("as cicatrizes vazias", cicatrizesVazias(PLANOS));
 		assertTrue(postas >= 0.85 * sorteadas, "couberam " + postas + " de " + sorteadas);
 		for (Map.Entry<String, int[]> e : porTipo.entrySet()) {
 			assertTrue(e.getValue()[1] >= 0.6 * e.getValue()[0], e.getKey() + ": couberam " + e.getValue()[1] + " de " + e.getValue()[0]);
+		}
+		// no relevo (o chão do jogo), cada tipo e cada porte também (a regra dos assentos: o caminho segue o chão, o assento é plano)
+		for (Map.Entry<String, int[]> e : porChao.entrySet()) {
+			if (e.getKey().startsWith("relevo ") && e.getValue()[0] >= 10) {
+				assertTrue(e.getValue()[1] >= 0.8 * e.getValue()[0], e.getKey() + ": couberam " + e.getValue()[1] + " de " + e.getValue()[0]);
+			}
 		}
 		// meio cobertas: a chance de cada seção solta e peça (35%); a conta daqui conta também o vizinho encostado no monte de outro (mais) e
 		// perde as que não acharam célula livre em volta (menos): a faixa de 0,6 a 1,4 vezes a chance

@@ -101,7 +101,7 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a2-integracao.txt | a integração do M4A2 (08/10/2026), num mundo NOVO (teste_m4r: apague-o se o m4a2b já rodou nele): as quatro vitrines lado a lado (o jato médio, o intermunicipal, o nacional e o internacional, cada uma no pátio dela) e as cenas nos aeroportos com as seis famílias (a posição, o hangar, a aviação geral, a taxiway, a pista, fora dela, o acidente, o esmagado e o fogo), com a contagem antes e no fim; o começo do roteiro diz que câmeras podem não achar nada perto ([[13-os-avioes]], "A integração do M4A2"). Nada fotografado ainda |
 | m4a2f-quedas.txt | o M4A2f, as quedas de avião fora dos aeroportos (09/10/2026), num mundo NOVO (teste_m4a2f): a contagem (`/dd aviao contar`, a parte das quedas: o "corte_aterro" e, no fim, o "chao_no_mundo") antes e no fim, e as quedas pela câmera `/dd aviao ir CENA`: a H1 na linha da pista, a H2 no ermo, o campo de destroços, a barriga, o nariz cravado e a cauda de pé ([[12-os-aeroportos]] e [[13-os-avioes]], as quedas). Nada fotografado ainda |
 | m4a2g-pistas.txt | o M4A2g, as pistas de terra (09/10/2026), num mundo NOVO (teste_m4a2g): a contagem (`/dd pista contar`) antes e no fim, e a pista de cima, de lado e da cabeceira, o hangarzinho, os aviões, a biruta, os tambores e a trilha ([[12-os-aeroportos]] e [[13-os-avioes]], as pistas de terra). Nada fotografado ainda |
-| m4a2-fg.txt | a integração do M4A2f e g (09/10/2026), num mundo NOVO (teste_m4s, a semente 20261003): as contagens das quedas e das pistas no começo e no fim; as quedas (a H1, a H2, o campo, a barriga, o cravado e a cauda de pé, de cima e de lado, e uma queimada) e as pistas de terra (a pista de cima e de lado, o hangarzinho, a biruta, o amarrado, o de nariz no chão, o capotado e uma pista vazia); o começo do roteiro diz que câmeras podem não achar nada perto ([[13-os-avioes]], "A integração do M4A2f e g"). Nada fotografado ainda |
+| m4a2-fg.txt | a integração do M4A2f e g, refeita com a regra dos assentos das quedas (09/10/2026), num mundo NOVO (teste_m4t, a semente 20261003; o teste_m4s, onde o integrador mediu a regra antiga, já tem as quedas dela): a medida primeiro, sem visitar (o `/dd aviao quedas 32000 ... corte` e o `/dd pista contar 8000`); as fotos em dois lugares só (o jato do ermo mais perto, a cena jato_ermo desde a revisão de 09/10/2026: de cima, de 3/4, de trás ao longo do caminho e de lado; e a queda da aproximação mais perto dali, nunca a mesma: de cima, de 3/4 e de lado), a segunda câmera de cada queda com o índice 0, a de cima a até ~100 do chão (as nuvens em y 192), a distância de visão 16, e o `/dd aviao contar 1500` em cada lugar (o "chao_no_mundo"); as fotos das pistas de terra ficam no m4a2g-pistas.txt ([[12-os-aeroportos]] e [[13-os-avioes]]). Nada fotografado ainda; a primeira versão (no teste_m4s) foi a da medida do jogo da regra antiga |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -475,17 +475,39 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     `saida/NOME/avioes_contagem.json`, e o vão medido no mundo debaixo dos apoios, nos chunks carregados.
 - As quedas de avião fora dos aeroportos (desde o M4A2f, 09/10/2026, em IrNaQueda; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
   - `/dd aviao ir CENA INDICE VISTA DIST ALT` com as CENAs das quedas: queda (a H1, na linha de aproximação ou de decolagem de um
-    aeroporto), ermo (a H2), campo (a queda inteira: o campo de destroços), barriga, cravado (o nariz cravado no buraco), cauda_de_pe
-    e, desde a integração do M4A2f e g (09/10/2026), queimada (qualquer queda com fogo): a câmera a DIST blocos do destroço
-    principal, ALT acima do chão dele, VISTA pela direção da queda (lado, outro_lado, frente, tras, diagonal, diagonal_tras, cima).
+    aeroporto), ermo (a H2), campo (a queda inteira: o campo de destroços), barriga, cravado (o nariz cravado no buraco), cauda_de_pe,
+    desde a integração do M4A2f e g (09/10/2026) queimada (qualquer queda com fogo), desde a regra dos assentos (09/10/2026)
+    jato (o jato regional, o médio e o largo) e, desde a revisão dela (09/10/2026), jato_ermo (o jato do ermo, a H2: com a "queda",
+    a H1, dá duas quedas que nunca são a mesma): a câmera a DIST blocos do destroço principal, ALT acima do chão dele, VISTA pela
+    direção da queda (lado, outro_lado, frente, tras, diagonal, diagonal_tras, cima). Desde 09/10/2026, a câmera fica abaixo das
+    nuvens (o pé em y 188 no máximo: na 1.20.1 elas ficam em y 192, `DimensionSpecialEffects.OverworldEffects.CLOUD_LEVEL`, e de cima
+    delas a foto só mostra nuvem); o chat diz quando desceu. Mas, por causa das nuvens, nunca a menos de 3 do alvo (o chão do
+    destroço + 2; desde a revisão): num morro de y 186 ou mais, a câmera fica acima das nuvens, e o chat diz ("o chão alto"). Depois
+    do primeiro "ir" de uma queda, a mais perto da CENA é ela mesma: a segunda vista da mesma queda usa o índice 0 (o índice k de novo
+    pegaria outra). O chat diz o lugar do destroço principal, "em (x, z)": duas vistas com o mesmo lugar são a mesma queda.
     Procura a até 8.000 blocos e, sem achar, a até 32.000 (a primeira vez, uns segundos: a conta dos sítios e das quedas); sem
     achar, diz "só há N quedas" e a câmera fica. Diz no chat onde, o tipo, o porte, o caminho, o fogo e o avião (o jeito:
     "destrocado_de_saida" ou "so_as_pecas" quando a cena do tipo não coube);
   - o `/dd aviao contar` ganha a parte `quedas_fora_dos_aeroportos`: as quedas a até RAIO (cada uma com onde, o tipo, o porte, o
-    caminho, o fogo, o avião, as seções, as peças, os miúdos, os montes, as recusas e o "corte_aterro": o maior e a média do desvio
-    da superfície planejada ao chão cru), os totais, os motivos dos lugares recusados no jogo todo (desde a integração, com o
+    caminho, o fogo, o avião, as seções, as peças, os miúdos, os montes, as recusas e o "corte_aterro": o desvio da superfície
+    planejada ao chão cru, desde a revisão de 09/10/2026 pelos cantos das células de 4 do gerador, `QuedasDoMundo.corteNasCelulas`:
+    o "maior_nos_cantos", um PISO do maior de cada coluna, o "teto_por_coluna", o TETO, o maior que uma coluna pode ter, a média nos
+    cantos e os cantos; antes, o maior a cada 4 fora dos cantos, um piso só), os totais, os motivos dos lugares recusados no jogo todo (desde a integração, com o
     "pista": a queda que cairia numa pista de terra) e, nos chunks carregados, o "chao_no_mundo" (as colunas do núcleo com o topo do
-    mundo diferente do da conta; o esperado, 0).
+    mundo diferente do da conta; o esperado, 0); desde 09/10/2026, também a "sorteadas_na_caixa" (as sorteadas da mesma caixa, por
+    porte e por tipo, como o `/dd aviao quedas`, sem a lista);
+  - `/dd aviao quedas RAIO NOME [corte]` (09/10/2026, a regra dos assentos): as quedas SORTEADAS a até RAIO blocos (até 64.000) sem
+    visitar nada, pela conta (só o chão cru: nenhum chunk gerado, nenhuma cena do mod Carros), em `saida/NOME/quedas_sorteadas.json`:
+    a regra do chão; o total, por porte, por tipo e por lugar (a H1 e a H2), as sorteadas, as achadas, as sem lugar e os motivos de
+    cada lugar recusado (o "chao_assento", o "chao_volta", o "chao_degrau", a "rodovia", o "vulcao"...); os km² por queda achada no
+    ermo; cada sorteada (onde, o tipo, o porte, achada ou não, o meio do sítio do aeroporto ou da célula, o destroço principal, o
+    caminho, o fogo, o assento, as tentativas e os motivos) e, com "corte", o corte e o aterro de cada achada pelas células do
+    gerador (o "maior_nos_cantos", um piso, e o "teto_por_coluna", o teto; o "corte_aterro" da caixa junta os de todas, com as
+    "medidas_do_chao_cru"; ⛑ a revisão de 09/10/2026: era o maior a cada 8, 1 de 64 colunas, um piso que tendia a não ver o maior);
+    o tempo (a conta e o corte) e os motivos do jogo todo. O CUSTO é o do chão cru (~2 ms cada medida): a caixa de raio 32.000 (64 ×
+    64 km), no relevo dos testes, ~4.400 medidas das quedas e ~800 dos sítios das pistas de terra (~10 s; o QuedasDoMundoTest,
+    asSorteadasDaCaixaEOCusto: 9 sorteadas), e o "corte" mais ~7.500 (~15 s; uma medida a cada ~16 colunas do núcleo, uma queda grande
+    ~2.000, ~4 s). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar).
 - As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
   - `/dd pista ir CENA INDICE VISTA DIST ALT`: a câmera a DIST blocos da coisa (a INDICE-ésima mais perto), ALT acima do chão dela.
     CENA: pista (o meio dela; a VISTA pelo eixo: frente é da cabeceira, lado é de través), hangar (o hangarzinho, pela porta), aviao
