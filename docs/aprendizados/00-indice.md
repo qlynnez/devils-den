@@ -79,7 +79,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "a porta (a tampa, o braço) gira para o lado errado" / "a parte aberta sumiu dentro do modelo" / "vamos animar o porta-malas" / "girei um cubo no Blockbench" | [[o-modelo-invertido-inverte-a-rotacao]] |
 | "a fórmula do desenho diz +, o código diz -" / "o carro ficou com uma roda no ar" / "vamos inclinar (girar) mais uma coisa" | [[a-convencao-do-sinal-mora-num-lugar-so]] |
 | "a peça pisca (fica pontilhada) no jogo" / "na prévia está certo" / "vou encostar esta peça na parede (no piso)" | [[duas-faces-no-mesmo-plano-piscam]] |
-| "no teste dava certo e no jogo não" / "o lote cabe no terreno?" / "vamos medir a regra num mundo de mentira" | [[o-chao-de-mentira-se-calibra-pelo-jogo]] |
+| "no teste dava certo e no jogo não" / "o lote cabe no terreno?" / "vamos medir a regra num mundo de mentira" / "quantas quedas de avião acham lugar?" | [[o-chao-de-mentira-se-calibra-pelo-jogo]] |
 | "vamos aplainar o chão em volta de X" / "o talude encosta na rua (no trilho, na cidade)" / "sobrou um paredão na borda da obra" | [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] |
 | "uma face do modelo saiu preta (escura) no jogo" / "o modelo feito em código passa do bloco" / "um prop (veículo) em bloco maior que o bloco" / "é buraco ou é luz?" / "é luz ou é a textura escura?" / "vou deslocar um vértice de leve" | [[a-face-paralela-pega-a-luz-do-vizinho]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |

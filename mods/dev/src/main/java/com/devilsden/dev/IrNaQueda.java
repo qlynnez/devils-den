@@ -1,5 +1,9 @@
 package com.devilsden.dev;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -15,10 +19,12 @@ import com.devilsden.carros.Trens;
 import com.devilsden.carros.bloco.BlocoCarro;
 import com.devilsden.carros.bloco.BlocoMiudo;
 import com.devilsden.carros.bloco.ParteDoCarro;
+import com.devilsden.ruinas.estrada.QuedasDoMundo;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Onde;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.google.gson.GsonBuilder;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -42,9 +48,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * /dd aviao ir CENA INDICE VISTA DIST ALT   a câmera a DIST blocos do destroço principal da queda (a INDICE-ésima mais perto da CENA),
  *                                           ALT acima do chão dele, olhando para ele
  * </pre>
+ * <pre>
+ * /dd aviao quedas RAIO NOME [corte]        as quedas SORTEADAS a até RAIO blocos (até 64.000), pela conta: só o chão cru, sem gerar
+ *                                           terreno nem as cenas do mod Carros; em saida/NOME/quedas_sorteadas.json, por porte, por tipo
+ *                                           e por lugar (a H1, a H2), as sorteadas, as achadas, as sem lugar e os motivos; com "corte",
+ *                                           o corte e o aterro de cada achada (a cada 8)
+ * </pre>
  * CENA: queda (H1: na linha de aproximação ou de decolagem de um aeroporto), ermo (H2: no ermo, longe de tudo), campo (o tipo QUEDA: o
- * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco), cauda_de_pe (o que caiu do céu) e, desde a integração do
- * M4A2f e g (09/10/2026), queimada (qualquer queda com fogo: o chão queimado; o fogo dos aeroportos é o "fogo" do IrNoAviao). VISTA,
+ * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco), cauda_de_pe (o que caiu do céu), desde a integração do
+ * M4A2f e g (09/10/2026) queimada (qualquer queda com fogo: o chão queimado; o fogo dos aeroportos é o "fogo" do IrNoAviao) e, desde a
+ * regra dos assentos (09/10/2026), jato (o jato regional, o médio e o largo: os aviões grandes que caem fora do aeroporto). VISTA,
  * em volta do destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as
  * quedas a até 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
  * junta a contagem daqui (contagem: as quedas a até RAIO, os tipos, os portes, o fogo, o avião de cada uma, as seções, as peças, os
@@ -52,10 +65,21 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * do mundo contra o da conta).
  */
 final class IrNaQueda {
-	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe", "queimada");
+	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe", "queimada", "jato");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
 	/** O passo da medida do corte e do aterro (cada medida do chão cru custa ~2 ms: uma queda grande, ~4.000 medidas, ~8 s). */
 	private static final int PASSO_DO_CORTE = 4;
+	/**
+	 * O /dd aviao quedas: o maior raio (a caixa de 128.000 × 128.000, ~16.000 km²: ~240 células do ermo e ~38 aeroportos) e o passo do
+	 * corte e do aterro dele (com "corte": a cada 8, ~1/4 das medidas do contar).
+	 */
+	private static final int RAIO_MAXIMO = 64000;
+	private static final int PASSO_DO_CORTE_NA_CAIXA = 8;
+	/**
+	 * A câmera do "ir" fica abaixo das nuvens (09/10/2026: na 1.20.1, DimensionSpecialEffects.OverworldEffects.CLOUD_LEVEL = 192; de cima
+	 * delas, a foto só mostra as nuvens): o pé no máximo aqui, o olho a 1,62 acima.
+	 */
+	static final double ABAIXO_DAS_NUVENS = 188;
 
 	/** Uma queda achada e a distância até quem chamou. */
 	private record Achada(Queda queda, double distancia) {
@@ -71,7 +95,10 @@ final class IrNaQueda {
 					.then(Commands.argument("vista", StringArgumentType.word()).then(Commands.argument("distancia", IntegerArgumentType.integer(0, 600))
 							.then(Commands.argument("altura", IntegerArgumentType.integer(-20, 400)).executes(c -> ir(c, cena)))))));
 		}
-		dispatcher.register(Commands.literal("dd").then(Commands.literal("aviao").then(ir)));
+		// as quedas sorteadas de uma caixa grande, sem visitar (09/10/2026: a medida da regra dos assentos no jogo)
+		LiteralArgumentBuilder<CommandSourceStack> quedas = Commands.literal("quedas").then(Commands.argument("raio", IntegerArgumentType.integer(64, RAIO_MAXIMO))
+				.then(Commands.argument("nome", StringArgumentType.word()).executes(c -> quedas(c, false)).then(Commands.literal("corte").executes(c -> quedas(c, true)))));
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("aviao").then(ir).then(quedas)));
 	}
 
 	/** A queda serve à cena pedida? */
@@ -83,6 +110,7 @@ final class IrNaQueda {
 			case "barriga" -> q.tipo() == Tipo.BARRIGA;
 			case "cravado" -> q.tipo() == Tipo.NARIZ;
 			case "queimada" -> q.raioDoFogo() > 0;
+			case "jato" -> q.porte().startsWith("jato_");
 			default -> q.tipo() == Tipo.CAUDA;
 		};
 	}
@@ -139,7 +167,8 @@ final class IrNaQueda {
 		double alvoY = q.alvoLiso((int) Math.floor(p[0]), (int) Math.floor(p[1])) + 2;
 		double camX = p[0] + para[0] * distancia;
 		double camZ = p[1] + para[1] * distancia;
-		double camY = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		double pedida = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		double camY = Math.min(pedida, ABAIXO_DAS_NUVENS);
 		double horizontal = Math.hypot(p[0] - camX, p[1] - camZ);
 		float rumo = Trens.rumo(f[0], f[1]);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
@@ -150,9 +179,9 @@ final class IrNaQueda {
 		Avioes.Aviao a = Quedas.daQueda(q, rodovias).aviao();
 		String aviao = a == null ? "o avião não coube" : String.format(Locale.ROOT, "%s de %d tonéis, D%d, %s, o esquema %s, a ferrugem %d", a.familia(),
 				a.toneis(), a.grau(), a.jeito(), a.esquema(), a.ferrugem());
-		String texto = String.format(Locale.ROOT, "[dd] queda (%s) %d: %s %s, %s, o caminho de %.0f%s; %s; em (%.0f, %.0f), %.0f blocos daqui", cena, indice,
-				q.onde(), q.tipo(), q.porte(), q.comprimento(), q.raioDoFogo() > 0 ? ", com fogo de " + Math.round(q.raioDoFogo()) : "", aviao, p[0], p[1],
-				ac.distancia());
+		String texto = String.format(Locale.ROOT, "[dd] queda (%s) %d: %s %s, %s, o caminho de %.0f%s; %s; em (%.0f, %.0f), o chão em %.0f, %.0f blocos daqui%s",
+				cena, indice, q.onde(), q.tipo(), q.porte(), q.comprimento(), q.raioDoFogo() > 0 ? ", com fogo de " + Math.round(q.raioDoFogo()) : "", aviao, p[0],
+				p[1], alvoY - 2, ac.distancia(), camY < pedida ? String.format(Locale.ROOT, "; a câmera desceu de %.0f para %.0f (as nuvens)", pedida, camY) : "");
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
@@ -260,6 +289,11 @@ final class IrNaQueda {
 				"colunas", colunasDoCorte, "passo", PASSO_DO_CORTE));
 		json.put("chao_no_mundo", Map.of("colunas", conferidas, "diferentes", diferentes));
 		json.put("motivos", r.quedas().motivos());
+		// desde 09/10/2026: as SORTEADAS da mesma caixa, por porte e por tipo (as achadas e as sem lugar, os motivos de cada uma: o
+		// /dd aviao quedas, sem a lista)
+		Map<String, Object> sorteadas = sorteadas(r, centro, raio, false);
+		sorteadas.remove("lista");
+		json.put("sorteadas_na_caixa", sorteadas);
 		json.put("lista", lista);
 		return json;
 	}
@@ -283,10 +317,147 @@ final class IrNaQueda {
 		return y;
 	}
 
+	/**
+	 * AS QUEDAS SORTEADAS DE UMA CAIXA, por porte e por tipo (09/10/2026; o /dd aviao quedas e a parte "sorteadas_na_caixa" do /dd aviao
+	 * contar): a H1 de cada aeroporto com o meio do sítio na caixa de 'raio' em volta de 'centro', e a H2 de cada célula do ermo com o meio
+	 * nela (QuedasDoMundo.sorteadasNaCaixa: só a conta e o chão cru; nada do mundo, nenhum chunk gerado, nenhuma cena do mod Carros). De
+	 * cada porte, de cada tipo e de cada lugar (a H1, a H2): as sorteadas, as achadas, as sem lugar e os motivos dos lugares recusados
+	 * (cada tentativa, pelo nome: o "chao_assento", o "chao_volta", o "chao_degrau", a "rodovia", o "vulcao"...); a lista de cada uma (onde,
+	 * o tipo, o porte, achada ou não, o meio do sítio ou da célula, o destroço principal, as tentativas e os motivos) e, com 'comCorte', o
+	 * corte e o aterro de cada achada (QuedasDoMundo.corteEAterro, a cada PASSO_DO_CORTE_NA_CAIXA). O custo é o do chão cru (~2 ms cada
+	 * medida): o tempo vai no "tempo_ms".
+	 */
+	static Map<String, Object> sorteadas(Rodovias r, BlockPos centro, int raio, boolean comCorte) {
+		long t0 = System.nanoTime();
+		List<QuedasDoMundo.Sorteada> todas = r.quedas().sorteadasNaCaixa(centro.getX() - raio, centro.getZ() - raio, centro.getX() + raio,
+				centro.getZ() + raio);
+		long tConta = System.nanoTime();
+		Map<String, Map<String, Object>> porPorte = new TreeMap<>();
+		Map<String, Map<String, Object>> porTipo = new TreeMap<>();
+		Map<String, Map<String, Object>> porOnde = new TreeMap<>();
+		Map<String, Object> total = novaConta();
+		List<Map<String, Object>> lista = new ArrayList<>();
+		int maiorCorte = 0;
+		double somaDoCorte = 0;
+		int colunasDoCorte = 0;
+		for (QuedasDoMundo.Sorteada so : todas) {
+			for (Map<String, Object> c : List.of(porPorte.computeIfAbsent(so.porte(), k -> novaConta()),
+					porTipo.computeIfAbsent(so.tipo().name().toLowerCase(Locale.ROOT), k -> novaConta()),
+					porOnde.computeIfAbsent(so.onde().name().toLowerCase(Locale.ROOT), k -> novaConta()), total)) {
+				somar(c, so);
+			}
+			Map<String, Object> m = new LinkedHashMap<>();
+			m.put("onde", so.onde().name().toLowerCase(Locale.ROOT));
+			m.put("tipo", so.tipo().name().toLowerCase(Locale.ROOT));
+			m.put("porte", so.porte());
+			m.put("achada", so.achada());
+			m.put(so.onde() == Onde.ERMO ? "meio_da_celula" : "meio_do_aeroporto", Map.of("x", so.x(), "z", so.z()));
+			m.put("tentativas", so.recusas().size() + (so.achada() ? 1 : 0));
+			Map<String, Integer> recusas = new TreeMap<>();
+			so.recusas().forEach(k -> recusas.merge(k, 1, Integer::sum));
+			m.put("recusas", recusas);
+			if (so.achada()) {
+				Queda q = so.queda();
+				double[] p = q.principal();
+				m.put("principal", Map.of("x", Math.round(p[0]), "z", Math.round(p[1])));
+				m.put("caminho", Math.round(q.comprimento()));
+				m.put("fogo", Math.round(q.raioDoFogo() * 10) / 10.0);
+				if (q.assento() != null) {
+					m.put("assento", Map.of("raio", Math.round(q.assento().raio()), "nivel", q.assento().nivel()));
+				}
+				if (comCorte) {
+					double[] ca = r.quedas().corteEAterro(q, PASSO_DO_CORTE_NA_CAIXA);
+					m.put("corte_aterro", Map.of("maior", (int) ca[0], "media", Math.round(ca[1] * 100) / 100.0, "colunas", (int) ca[2]));
+					maiorCorte = Math.max(maiorCorte, (int) ca[0]);
+					somaDoCorte += ca[1] * ca[2];
+					colunasDoCorte += (int) ca[2];
+				}
+			}
+			lista.add(m);
+		}
+		Map<String, Object> json = new LinkedHashMap<>();
+		json.put("centro", Map.of("x", centro.getX(), "z", centro.getZ()));
+		json.put("raio", raio);
+		json.put("km2", Math.round(4.0 * raio * raio / 1e6));
+		json.put("regra", r.quedas().regra());
+		json.put("total", total);
+		json.put("por_porte", porPorte);
+		json.put("por_tipo", porTipo);
+		json.put("por_onde", porOnde);
+		int achadasNoErmo = porOnde.containsKey("ermo") ? (int) porOnde.get("ermo").get("achadas") : 0;
+		json.put("km2_por_queda_achada_no_ermo", achadasNoErmo == 0 ? 0 : Math.round(4.0 * raio * raio / 1e6 / achadasNoErmo));
+		if (comCorte) {
+			json.put("corte_aterro", Map.of("maior", maiorCorte, "media", colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0,
+					"colunas", colunasDoCorte, "passo", PASSO_DO_CORTE_NA_CAIXA));
+		}
+		json.put("tempo_ms", Map.of("a_conta", (tConta - t0) / 1_000_000, "o_corte", (System.nanoTime() - tConta) / 1_000_000));
+		json.put("motivos_no_jogo_todo", r.quedas().motivos());
+		json.put("lista", lista);
+		return json;
+	}
+
+	/** Uma conta vazia: as sorteadas, as achadas, as sem lugar e os motivos dos lugares recusados. */
+	private static Map<String, Object> novaConta() {
+		Map<String, Object> c = new LinkedHashMap<>();
+		c.put("sorteadas", 0);
+		c.put("achadas", 0);
+		c.put("sem_lugar", 0);
+		c.put("recusas", new TreeMap<String, Integer>());
+		return c;
+	}
+
+	@SuppressWarnings("unchecked")
+	private static void somar(Map<String, Object> c, QuedasDoMundo.Sorteada so) {
+		c.merge("sorteadas", 1, (a, b) -> (int) a + (int) b);
+		c.merge(so.achada() ? "achadas" : "sem_lugar", 1, (a, b) -> (int) a + (int) b);
+		Map<String, Integer> recusas = (Map<String, Integer>) c.get("recusas");
+		so.recusas().forEach(k -> recusas.merge(k, 1, Integer::sum));
+	}
+
+	/** "o teco_teco 3/4, ...": as achadas e as sorteadas de cada chave, numa linha. */
+	@SuppressWarnings("unchecked")
+	static String achadasDe(Object porChave) {
+		StringBuilder t = new StringBuilder();
+		((Map<String, Map<String, Object>>) porChave).forEach((k, c) -> t.append(k).append(' ').append(c.get("achadas")).append('/').append(c.get("sorteadas"))
+				.append(", "));
+		return t.length() == 0 ? "nenhuma" : t.substring(0, t.length() - 2);
+	}
+
+	/** O /dd aviao quedas RAIO NOME [corte]: as sorteadas da caixa em saida/NOME/quedas_sorteadas.json e o resumo no chat. */
+	private static int quedas(CommandContext<CommandSourceStack> ctx, boolean comCorte) {
+		CommandSourceStack fonte = ctx.getSource();
+		int raio = IntegerArgumentType.getInteger(ctx, "raio");
+		String nome = StringArgumentType.getString(ctx, "nome");
+		Rodovias rodovias = Rodovias.de(fonte.getLevel());
+		BlockPos centro = BlockPos.containing(fonte.getPosition());
+		long inicio = System.nanoTime();
+		Map<String, Object> json = sorteadas(rodovias, centro, raio, comCorte);
+		try {
+			Path pasta = fonte.getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
+			Files.createDirectories(pasta);
+			Files.writeString(pasta.resolve("quedas_sorteadas.json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(json),
+					StandardCharsets.UTF_8);
+		} catch (IOException e) {
+			fonte.sendFailure(Component.literal("[dd] não deu para gravar: " + e));
+			return 0;
+		}
+		Map<?, ?> total = (Map<?, ?>) json.get("total");
+		String texto = String.format(Locale.ROOT, "[dd] aviao quedas '%s' (raio %d, a regra %s): %s sorteadas, %s achadas, %s sem lugar; por porte %s; por tipo %s;"
+				+ " por lugar %s; os motivos %s; %.1f s", nome, raio, json.get("regra"), total.get("sorteadas"), total.get("achadas"), total.get("sem_lugar"),
+				achadasDe(json.get("por_porte")), achadasDe(json.get("por_tipo")), achadasDe(json.get("por_onde")), total.get("recusas"),
+				(System.nanoTime() - inicio) / 1e9);
+		DevilsDenDev.LOGGER.info(texto);
+		fonte.sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
 	/** O resumo de uma linha para o chat (o /dd aviao contar). */
 	static String resumo(Map<String, Object> contagem) {
 		Map<?, ?> corte = (Map<?, ?>) contagem.get("corte_aterro");
-		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s; o maior corte ou aterro %s, a média %s)", contagem.get("quedas"),
-				contagem.get("por_tipo"), contagem.get("avioes_que_couberam"), corte.get("maior"), corte.get("media"));
+		Map<?, ?> sorteadas = (Map<?, ?>) contagem.get("sorteadas_na_caixa");
+		Map<?, ?> total = (Map<?, ?>) sorteadas.get("total");
+		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s; o maior corte ou aterro %s, a média %s); na caixa, %s sorteadas e %s "
+				+ "achadas, por porte %s", contagem.get("quedas"), contagem.get("por_tipo"), contagem.get("avioes_que_couberam"), corte.get("maior"),
+				corte.get("media"), total.get("sorteadas"), total.get("achadas"), achadasDe(sorteadas.get("por_porte")));
 	}
 }
