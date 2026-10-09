@@ -45,9 +45,10 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <p>
  * OS AVIÕES (M4A2e2, 08/10/2026; o plano do M4A2, 6.4, e a crítica, 21): o NoAeroporto lê os aviões das posições (Avioes.dasPosicoes;
  * os aviões nunca leem o NoAeroporto). Onde o nariz para é a conta da planta (PlantaDoAeroporto.paradaDoNariz). A ESCADA NA PORTA vai
- * na porta 1E de verdade do avião da posição (a soleira e o lado de fora pela família dele), só onde a altura da soleira cabe na faixa
- * da plataforma do caminhão (a lança de 0 a LANCA_DO_LUGAR: de 2,51 a 3,79 m); o avião de escada embutida (COM_ESCADA_EMBUTIDA) e o
- * widebody (a soleira de ~4,6 a 5,4 m) só têm a escada parada, e a posição vazia também. Nada encosta nos aviões: a caixa com a altura
+ * na porta 1E de verdade do avião da posição (a soleira e o lado de fora pela família dele), só na porta fechada (Avioes.Aviao.portaAberta:
+ * a folha aberta e o escorregador não têm colisão) e onde a altura da soleira cabe na faixa da plataforma do caminhão (a lança de 0 a
+ * LANCA_DO_LUGAR: de 2,51 a 3,79 m); o avião de escada embutida (COM_ESCADA_EMBUTIDA), o da porta aberta e o widebody (a soleira de ~4,6
+ * a 5,4 m) só têm a escada parada, e a posição vazia também. Nada encosta nos aviões: a caixa com a altura
  * de cada veículo (CaixaAlta: a fila de bagagem passa debaixo da asa, nunca debaixo da fuselagem) a FOLGA das caixas das seções e das
  * peças dos aviões (a da escada na porta, a 0: a plataforma encosta na porta), e nenhuma célula dele numa célula de avião.
  */
@@ -354,11 +355,14 @@ public final class NoAeroporto {
 	}
 
 	/**
-	 * A porta do avião serve à escada? A família sem a escada embutida, a soleira conhecida (o avião de rodas: D0 ou D1) e a altura dela
-	 * (do chão do pátio) na faixa da plataforma (a lança de 0 a LANCA_DO_LUGAR). Devolve a lança que põe a plataforma na soleira, ou NaN.
+	 * A porta do avião serve à escada? A família sem a escada embutida, a soleira conhecida (o avião de rodas: D0 ou D1), a porta FECHADA
+	 * (a aberta gira a folha para fora, ~0,8 m do casco, e às vezes tem o escorregador até o chão: nenhum dos dois tem caixa da colisão, e a
+	 * plataforma ficava dentro deles; ⛑ 08/10/2026, a revisão da e2: 3 das 8 escadas na porta de 60 aeroportos) e a altura dela (do chão
+	 * do pátio) na faixa da plataforma (a lança de 0 a LANCA_DO_LUGAR). Devolve a lança que põe a plataforma na soleira, ou NaN (a escada
+	 * fica parada).
 	 */
 	static double lancaDaPorta(Avioes.Aviao a, double chao) {
-		if (a == null || a.soleira() == null || COM_ESCADA_EMBUTIDA.contains(a.familia())) {
+		if (a == null || a.soleira() == null || a.portaAberta() || COM_ESCADA_EMBUTIDA.contains(a.familia())) {
 			return Double.NaN;
 		}
 		double lanca = lancaPara(a.soleira()[1] - chao);

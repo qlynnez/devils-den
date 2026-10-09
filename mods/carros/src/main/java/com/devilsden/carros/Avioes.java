@@ -43,9 +43,11 @@ import net.minecraft.core.BlockPos;
  * <p>
  * NADA SE ENCOSTA E CADA CÉLULA TEM UM DONO SÓ (a crítica, 4 e 5): cada objeto entra só se as células dele (as do avião pelo
  * Montagem.donos, as da peça pela Pegada) não são de ninguém, a caixa com a altura (CaixaAlta) fica a FOLGA das outras e da mobília
- * alta, a coluna do meio de cada seção tem uma célula dela (o bloco que desenha), e todo apoio fica no chão firme (as duas hipóteses
- * de bioma iguais) fora da mobília; nada em lote (menos o hangar do avião, pelo desenho dele), na rua, e, fora das posições, no pátio
- * (o dos veículos do pátio). O que não cabe tenta outra vez (outro lugar perto, a ponta sem a curva, a família menor) ou fica de fora.
+ * alta (com a cerca), a coluna do meio de cada seção tem uma célula dela (o bloco que desenha), nenhuma coluna que a colisão corta fica
+ * sem célula do grupo (a LISTRA: desde a revisão de 08/10/2026, em toda pose), e todo apoio fica no chão firme (as duas hipóteses de
+ * bioma iguais) fora da mobília; nada em lote (menos o hangar do avião, pelo desenho dele, no piso dele), na rua, e, fora das posições,
+ * no pátio (o dos veículos do pátio). O que não cabe tenta outra vez (um quarto de bloco ao lado, outro lugar perto, a ponta sem a
+ * curva, a família menor) ou fica de fora.
  * <p>
  * OS SORTEIOS: os sais 0xCA77_0013 (as cenas: cada lugar o dele, pela semente do aeroporto, misturada), 0xCA77_0014 (a ficha e a
  * pintura de cada seção: Montagem.SAL_FICHA), 0xCA77_0015 (os destroços: as peças e os miúdos) e 0xCA77_0016 (a aviação geral).
@@ -145,11 +147,15 @@ public final class Avioes {
 	 * Um AVIÃO (o resumo da cena: a contagem, os testes, a câmera e o NoAeroporto): a cena, o lugar (o índice nos lugaresDeAviao; -1 no
 	 * acidente), a família e o comprimento, o grau (0 a 3), o fogo, o jeito (o que aconteceu: "inteiro", "nariz_no_chao", "partido"...), o
 	 * esquema da pintura, a ferrugem, o meio, a soleira da porta 1E no mundo ({x, y, z}: o NoAeroporto põe a escada nela; null se a porta
-	 * não ficou onde a família diz), o vetor para fora da porta ({x, z}), o chão debaixo dela, os apoios no mundo ({x, y, z} de cada um,
-	 * o vão ao chão no 4º: negativo quando o avião desceu até o desenho encostar e o apoio ficou dentro do chão) e quantas seções e peças.
+	 * não ficou onde a família diz), se a porta 1E está ABERTA (a folha girada para fora, ~0,8 m do casco, às vezes com o escorregador
+	 * até o chão: nenhum dos dois tem caixa da colisão, e a escada não vai nela; ⛑ 08/10/2026, a revisão da e2: 3 das 8 escadas na porta
+	 * de 60 aeroportos ficavam numa porta aberta), o vetor para fora da porta ({x, z}), o chão debaixo dela, os apoios no mundo ({x, y, z}
+	 * de cada um, o vão ao chão no 4º: negativo quando o avião desceu até o desenho encostar e o apoio ficou dentro do chão) e quantas
+	 * seções e peças.
 	 */
 	public record Aviao(int indice, Cena cena, int lugar, String familia, int toneis, int grau, boolean fogo, String jeito, String esquema,
-			int ferrugem, double[] centro, float rumo, double[] soleira, double[] fora, double chaoDaPorta, List<double[]> apoios, int secoes, int pecas) {
+			int ferrugem, double[] centro, float rumo, double[] soleira, boolean portaAberta, double[] fora, double chaoDaPorta, List<double[]> apoios,
+			int secoes, int pecas) {
 	}
 
 	/**
@@ -241,8 +247,11 @@ public final class Avioes {
 
 	/**
 	 * As colunas do chunk que o fogo queima: no círculo dele (a beira irregular: de 0,7 a 1,25 do raio, pelo ruído de cada coluna), só no
-	 * chão que a conta conhece e firme (as duas hipóteses de bioma iguais), fora dos lotes e das ruas (no esmagado, o piso do hangar dele) e
-	 * fora do chão que a planta já queimou: {x, y do bloco de cima, z, 1 no pavimento (o concreto queimado) ou 0 na terra (o chão queimado)}.
+	 * chão que a conta conhece e firme (as duas hipóteses de bioma iguais), fora dos lotes e das ruas (no esmagado, o piso do hangar dele),
+	 * fora do chão que a planta já queimou e fora da DUNA (a coluna que a areia ou a cobertura cobre em qualquer das duas hipóteses:
+	 * PlantaDoAeroporto.cobertaPelaDuna, a regra da e1, a duna por cima do queimado; ⛑ 08/10/2026, a revisão da e2: 909 das 12.925
+	 * colunas queimadas de 60 aeroportos eram de duna, e o concreto queimado saía no meio da areia): {x, y do bloco de cima, z, 1 no
+	 * pavimento (o concreto queimado) ou 0 na terra (o chão queimado)}.
 	 */
 	static List<int[]> queimadas(PlantaDoAeroporto p, ChaoDosAvioes chao, Fogo f, int x0, int z0, int x1, int z1) {
 		List<int[]> saida = new ArrayList<>();
@@ -259,7 +268,7 @@ public final class Avioes {
 					continue;
 				}
 				int[] c = chao.coluna(x, z);
-				if (c == null || c[0] != c[1] || chao.proibida(x, z, null, true)) {
+				if (c == null || c[0] != c[1] || chao.proibida(x, z, null, true) || chao.naDuna(x, z)) {
 					continue;
 				}
 				PlantaDoAeroporto.Superficie s = p.dentro(x, z) ? p.superficie(x, z) : null;
@@ -689,7 +698,12 @@ public final class Avioes {
 		}
 	}
 
-	/** FORA DA PISTA (20%): D2 ou D3, o nariz enterrado na terra (de -4 a -6 graus), fogo em 40%. */
+	/**
+	 * FORA DA PISTA (20%): D2 (o partido, cada metade de barriga pelos 3 pontos de baixo) ou D3 (o destroçado), fogo em 40%. O plano (5)
+	 * pedia "o nariz enterrado na terra, de -4 a -6 graus": não foi feito (⛑ 08/10/2026, a revisão da e2; proposta do agente que mudou):
+	 * o contrato da e2 é que nada entra no chão (o ponto mais baixo do desenho encosta nele, nas duas hipóteses de bioma), e o nariz
+	 * enterrado pede uma exceção a ele (a ponta abaixo do chão, sem célula dentro dele); fica para a foto no jogo e o dono.
+	 */
 	static void fora(Mesa m, PlantaDoAeroporto.Lugar l, int i) {
 		SplittableRandom r = m.sorteio(SAL_CENAS, i);
 		boolean tem = r.nextDouble() < FORA_DA_PISTA;
@@ -756,7 +770,9 @@ public final class Avioes {
 		int n = comprimento(f, m.internacional ? COMPRIMENTOS_INTERNACIONAL : COMPRIMENTOS_REGIONAL, uComprimento);
 		int g = desabado ? (uEsmagado ? 1 : 2) : grau;
 		Volume v = m.volumes.apply(hangar);
-		int vezes = pequena && !m.internacional ? quantos : 1;
+		// só os teco-tecos vêm em grupo (o plano, 5: "teco-tecos (2 a 4 juntos) 30, bimotor 20"; ⛑ 08/10/2026, a revisão da e2: o
+		// bimotor também vinha em grupo, assim que a parte b o registrasse)
+		int vezes = "teco_teco".equals(id) && !m.internacional ? quantos : 1;
 		int postos = 0;
 		for (int k = 0; k < vezes; k++) {
 			long s = semente ^ (k * 0x2545F4914F6CDD1DL);
@@ -827,8 +843,9 @@ public final class Avioes {
 	/**
 	 * Um LOTE: o que entra junto (um avião e o que vai com ele). Cada objeto guarda as células dele (as seções de um grupo rígido pelo
 	 * Montagem.donos do grupo; as peças, a Pegada inteira), menos as que ficam dentro do chão (o bloco do chão fica lá: nada entra nelas, e
-	 * a coluna do meio precisa de uma célula de verdade para o bloco que desenha), e a caixa com a altura; a conferência é de um objeto por
-	 * vez (o que não cabe sai) e, no fim, de todos (por).
+	 * a coluna do meio precisa de uma célula de verdade para o bloco que desenha), a caixa com a altura e se tem LISTRA (listra: uma
+	 * coluna que a colisão dele corta sem célula nenhuma do grupo); a conferência é de um objeto por vez (o que não cabe sai) e, no fim,
+	 * de todos (por).
 	 */
 	static final class Lote {
 		final ChaoDosAvioes chao;
@@ -839,6 +856,7 @@ public final class Avioes {
 		final List<Boolean> secao = new ArrayList<>();
 		final List<Set<Long>> cels = new ArrayList<>();
 		final List<CaixaAlta> caixas = new ArrayList<>();
+		final List<Boolean> listradas = new ArrayList<>();
 		final List<Miudo> miudos = new ArrayList<>();
 		/** Os objetos que podem encostar nos outros do lote (o escombro deitado em cima do avião esmagado; as células, não). */
 		final Set<Integer> encostados = new HashSet<>();
@@ -872,6 +890,13 @@ public final class Avioes {
 				o[k] = os.get(k);
 			}
 			List<Set<Long>> donos = Montagem.donos(cs, o);
+			// as colunas do grupo: a união das Pegadas das seções dele (os donos repartem as mesmas células)
+			Set<Long> colunas = new HashSet<>();
+			for (Set<Long> d : donos) {
+				for (long k : d) {
+					colunas.add(coluna(BlockPos.getX(k), BlockPos.getZ(k)));
+				}
+			}
 			for (int k = 0; k < cs.size(); k++) {
 				this.carros.add(cs.get(k));
 				this.ordens.add(os.get(k));
@@ -880,6 +905,7 @@ public final class Avioes {
 				this.secao.add(true);
 				this.cels.add(this.foraDoChao(donos.get(k)));
 				this.caixas.add(CaixaAlta.de(cs.get(k)));
+				this.listradas.add(listra(cs.get(k), colunas));
 			}
 			return g;
 		}
@@ -887,8 +913,10 @@ public final class Avioes {
 		/** Uma peça solta (cada uma o grupo dela). */
 		void peca(Carro c) {
 			Set<Long> s = new HashSet<>();
+			Set<Long> colunas = new HashSet<>();
 			for (Pegada.Celula cel : Pegada.celulas(c)) {
 				s.add(Montagem.chave(cel.x(), cel.y(), cel.z()));
+				colunas.add(coluna(cel.x(), cel.z()));
 			}
 			this.carros.add(c);
 			this.ordens.add(-1);
@@ -897,6 +925,7 @@ public final class Avioes {
 			this.secao.add(false);
 			this.cels.add(this.foraDoChao(s));
 			this.caixas.add(CaixaAlta.de(c));
+			this.listradas.add(listra(c, colunas));
 		}
 
 		int tamanho() {
@@ -914,6 +943,7 @@ public final class Avioes {
 				this.secao.remove(k);
 				this.cels.remove(k);
 				this.caixas.remove(k);
+				this.listradas.remove(k);
 				this.encostados.remove(k);
 			}
 		}
@@ -934,11 +964,62 @@ public final class Avioes {
 		}
 	}
 
+	/** A chave da coluna (x, z). */
+	static long coluna(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/**
+	 * A LISTRA (a crítica do M4A2, 5; ⛑ 08/10/2026, a revisão da e2: nas poses de verdade, 37 colunas de 503 grupos em 60 aeroportos, a
+	 * asa de fora, o profundor e a asa de dentro nas colunas da beira, até no D0 inteiro): alguma coluna que a colisão de 'c' corta (3 ou
+	 * mais dos 16 raios de pé: a regra da Pegada) fica sem célula nenhuma de 'colunas' (as do grupo rígido dele: a união das Pegadas)? A
+	 * coluna cortada pela peça fina na metade de cima de um bloco não dá célula (a Pegada vai do meio bloco de baixo ao topo), e o
+	 * jogador atravessa o desenho ali. A mesma varredura da Pegada (as caixas nos cantos, os raios no meio dos quartos), só nas colunas
+	 * fora do grupo.
+	 */
+	static boolean listra(Carro c, Set<Long> colunas) {
+		Postura.Matriz m = Postura.matriz(c);
+		double[][] caixas = c.tipo().caixas(c.rodas(), c.amassado(), c.extras());
+		double minX = Double.MAX_VALUE;
+		double maxX = -Double.MAX_VALUE;
+		double minZ = Double.MAX_VALUE;
+		double maxZ = -Double.MAX_VALUE;
+		for (double[] k : caixas) {
+			for (int i = 0; i < 8; i++) {
+				double[] w = m.noMundo(k[(i & 1) == 0 ? 0 : 3], k[(i & 2) == 0 ? 1 : 4], k[(i & 4) == 0 ? 2 : 5]);
+				minX = Math.min(minX, w[0]);
+				maxX = Math.max(maxX, w[0]);
+				minZ = Math.min(minZ, w[2]);
+				maxZ = Math.max(maxZ, w[2]);
+			}
+		}
+		double[] d = m.direcaoNoModelo(0, 1, 0);
+		for (int bx = (int) Math.floor(c.x() + minX); bx <= (int) Math.floor(c.x() + maxX); bx++) {
+			for (int bz = (int) Math.floor(c.z() + minZ); bz <= (int) Math.floor(c.z() + maxZ); bz++) {
+				if (colunas.contains(coluna(bx, bz))) {
+					continue;
+				}
+				int acertos = 0;
+				for (int i = 0; i < 4 && acertos < 3; i++) {
+					for (int j = 0; j < 4 && acertos < 3; j++) {
+						if (Pegada.cortar(m.noModelo(bx + (i + 0.5) / 4 - c.x(), 0, bz + (j + 0.5) / 4 - c.z()), d, caixas) != null) {
+							acertos++;
+						}
+					}
+				}
+				if (acertos >= 3) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * O objeto 'k' do lote cabe? As células dele: a coluna do meio tem uma (o bloco que desenha), nenhuma é de outro objeto (da mesa ou
 	 * de outro grupo do lote), nenhuma numa coluna proibida (o lote do prédio, a rua; fora das posições, o pátio) e, no hangar, nada no
-	 * desenho dele. A caixa com a altura a FOLGA das outras (da mesa e dos outros grupos do lote) e da mobília alta. Null: cabe; senão, o
-	 * motivo.
+	 * desenho dele; nenhuma LISTRA (listra). A caixa com a altura a FOLGA das outras (da mesa e dos outros grupos do lote) e da mobília
+	 * alta (com a cerca). Null: cabe; senão, o motivo.
 	 */
 	static String confere(Mesa m, Lote l, int k, Contexto ctx) {
 		Carro c = l.carros.get(k);
@@ -964,6 +1045,9 @@ public final class Avioes {
 		}
 		if (!meio) {
 			return "sem_bloco_do_meio";
+		}
+		if (l.listradas.get(k)) {
+			return "listra";
 		}
 		int g = l.grupos.get(k);
 		for (int j = 0; j < l.carros.size(); j++) {
@@ -1083,8 +1167,8 @@ public final class Avioes {
 			m.fogos.add(new Fogo(f.x(), f.z(), f.raio(), f.semente(), f.hangar(), indice));
 		}
 		m.avioes.add(new Aviao(indice, aviao.cena(), aviao.lugar(), aviao.familia(), aviao.toneis(), aviao.grau(), aviao.fogo(), aviao.jeito(),
-				aviao.esquema(), aviao.ferrugem(), aviao.centro(), aviao.rumo(), aviao.soleira(), aviao.fora(), aviao.chaoDaPorta(), aviao.apoios(),
-				secoes, pecas));
+				aviao.esquema(), aviao.ferrugem(), aviao.centro(), aviao.rumo(), aviao.soleira(), aviao.portaAberta(), aviao.fora(), aviao.chaoDaPorta(),
+				aviao.apoios(), secoes, pecas));
 		return true;
 	}
 }

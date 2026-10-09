@@ -598,8 +598,9 @@ final class CenasDosAvioes {
 			l.grupo(carros(fi, partes, pose, ac), ordens(partes), centro);
 			String motivo = Avioes.caber(m, l, 0, ctx);
 			if (motivo != null) {
-				// deslizar só ajuda o bloco do meio (a coluna dele): o que encosta noutro avião ou na mobília não muda com um quarto de bloco
-				if (!"sem_bloco_do_meio".equals(motivo)) {
+				// deslizar só ajuda o bloco do meio e a listra (as colunas da beira mudam com um quarto de bloco): o que encosta noutro avião
+				// ou na mobília não muda
+				if (!"sem_bloco_do_meio".equals(motivo) && !"listra".equals(motivo)) {
 					return false;
 				}
 				continue;
@@ -630,12 +631,16 @@ final class CenasDosAvioes {
 		return false;
 	}
 
-	/** O resumo do avião (Avioes.Aviao), com os apoios no mundo. */
+	/**
+	 * O resumo do avião (Avioes.Aviao), com os apoios no mundo e a porta 1E aberta (a do acabamento: aberta e não caída; o escorregador só
+	 * vem com ela).
+	 */
 	static Aviao resumo(Mesa m, Ficha fi, String jeito, double[] centro, float rumo, double[] soleira, double[] fora, double chaoDaPorta,
 			List<double[]> apoios) {
 		// o esmagado (o hangar desabado) leva o prefixo no jeito: a câmera e a contagem o acham
 		return new Aviao(-1, fi.cena, fi.lugar, fi.f.id(), fi.n, fi.grau, fi.fogo, fi.esmagado ? "esmagado_" + jeito : jeito, fi.esquema.nome(),
-				fi.ferrugem, centro, rumo, soleira, fora, chaoDaPorta, apoios == null ? List.of() : List.copyOf(apoios), 0, 0);
+				fi.ferrugem, centro, rumo, soleira, fi.portaAberta && !fi.portaCaida, fora, chaoDaPorta, apoios == null ? List.of() : List.copyOf(apoios),
+				0, 0);
 	}
 
 	/** O fogo da cena (não no acidente: o dele é da planta): o centro no tonel da asa, o raio pela envergadura (de 5 a 25). */
@@ -1410,13 +1415,12 @@ final class CenasDosAvioes {
 					ok = false;
 					break;
 				}
-				double[] centro = pose.noMundo(c[0], c[1], c[2]);
-				int ini = l.tamanho();
-				l.grupo(carros(fi, g, pose, ac), ordens(g), centro);
-				if (!Avioes.cabem(m, l, ini, ctx)) {
+				pose = deslizarGrupo(m, l, fi, g, pose, ac, c, ctx);
+				if (pose == null) {
 					ok = false;
 					break;
 				}
+				double[] centro = pose.noMundo(c[0], c[1], c[2]);
 				if (comAsa) {
 					principal = pose;
 					centroPrincipal = centro;
@@ -1457,11 +1461,46 @@ final class CenasDosAvioes {
 		return false;
 	}
 
+	/**
+	 * Põe o grupo deitado (a pose já encostada) no lote, se cabe: o que não cabe pela coluna do meio ou pela LISTRA (as colunas da beira
+	 * mudam com um quarto de bloco) desliza pelos DESLIZES, a pose de cada deslize encostada de novo (encostar) e com os contatos no firme
+	 * (⛑ 08/10/2026, a revisão da e2: a listra recusava a metade do partido sem tentar o deslize, e uma saída de pista não cabia mais).
+	 * Devolve a pose posta (o grupo fica no lote), ou null (nada fica).
+	 */
+	static Montagem.Pose deslizarGrupo(Mesa m, Lote l, Ficha fi, List<Montagem.Parte> g, Montagem.Pose pose, Function<Montagem.Parte, Montagem.Acabamento> ac,
+			double[] corpo, Contexto ctx) {
+		for (double[] dl : DESLIZES) {
+			Montagem.Pose p = pose;
+			if (dl[0] != 0 || dl[1] != 0) {
+				Montagem.Pose movida = new Montagem.Pose(pose.x() + dl[0], pose.y(), pose.z() + dl[1], pose.rumo(), pose.inclinacao(), pose.rolagem());
+				p = encostar(m, fi, g, movida, ac, ctx);
+				if (p == null || !contatosFirmes(m, p, g, ac, ctx)) {
+					continue;
+				}
+			}
+			int ini = l.tamanho();
+			l.grupo(carros(fi, g, p, ac), ordens(g), p.noMundo(corpo[0], corpo[1], corpo[2]));
+			String motivo = Avioes.caber(m, l, ini, ctx);
+			if (motivo == null) {
+				return p;
+			}
+			if (!"listra".equals(motivo) && !"sem_bloco_do_meio".equals(motivo)) {
+				return null;
+			}
+		}
+		return null;
+	}
+
 	/** Os pontos que encostam no chão (dos 3 apoios da pose deitada: as guardas) ficam no firme? */
 	static boolean contatosFirmes(Mesa m, PoseNosApoios.Resultado r, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac,
 			Contexto ctx) {
+		return contatosFirmes(m, r.pose(), partes, ac, ctx);
+	}
+
+	/** O mesmo, numa pose. */
+	static boolean contatosFirmes(Mesa m, Montagem.Pose pose, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac, Contexto ctx) {
 		for (double[] g : PoseNosApoios.guardas(partes, ac)) {
-			double[] w = r.pose().noMundo(g[0], g[1], g[2]);
+			double[] w = pose.noMundo(g[0], g[1], g[2]);
 			int x = (int) Math.floor(w[0]);
 			int z = (int) Math.floor(w[2]);
 			if (w[1] - m.chao.altura(x, z) < 0.06 && !firmeAqui(m, x, z, ctx)) {
@@ -1674,10 +1713,7 @@ final class CenasDosAvioes {
 					m.recusa("cauda_de_pe_no_chao_mole");
 					continue;
 				}
-				double[] c = corpo(cauda);
-				int ini = l.tamanho();
-				l.grupo(carros(fi, cauda, pose, ac), ordens(cauda), pose.noMundo(c[0], c[1], c[2]));
-				emPe = Avioes.cabem(m, l, ini, ctx);
+				emPe = deslizarGrupo(m, l, fi, cauda, pose, ac, corpo(cauda), ctx) != null;
 			}
 			if (emPe) {
 				postas++;
