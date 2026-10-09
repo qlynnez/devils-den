@@ -88,7 +88,10 @@ public final class Rodovias {
 	 * por eles.
 	 */
 	private final AeroportosDoMundo aeroportos;
-	/** As quedas de avião fora dos aeroportos (M4A2f, 09/10/2026: o nível 2, lê só os sítios, os povoados, a ferrovia e os vulcões). */
+	/**
+	 * As quedas de avião fora dos aeroportos (M4A2f, 09/10/2026: o nível 2, lê só os sítios dos aeroportos e das pistas de terra, os
+	 * povoados, a ferrovia e os vulcões).
+	 */
 	private final QuedasDoMundo quedas;
 	/** As pistas de terra perto das cidades sem aeroporto (M4A2g): o sítio lê os povoados, a ferrovia, os aeroportos e o chão cru. */
 	private final PistasDoMundo pistas;
@@ -181,9 +184,12 @@ public final class Rodovias {
 		};
 		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, trilhos, this.perfilDoTrilho);
 		this.aeroportos = new AeroportosDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, estilosEm);
-		this.quedas = new QuedasDoMundo(povoados, this.ferrovias, this.aeroportos.aeroportos(), vulcoes, this.greide, this.desgaste);
 		this.pistas = new PistasDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, this.aeroportos.aeroportos(),
 				t -> this.plantaDaRodovia(t).predios());
+		// as quedas leem os sítios das pistas de terra (o nível 1,5, o mesmo Pistas: os sítios guardados uma vez só); a pista nunca lê
+		// as quedas (a integração do M4A2f e g, 09/10/2026)
+		this.quedas = new QuedasDoMundo(povoados, this.ferrovias, this.aeroportos.aeroportos(), vulcoes, this.greide, this.desgaste,
+				this.pistas.pistas());
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */

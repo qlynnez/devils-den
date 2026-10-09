@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 08/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes)
+atualizado: 09/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes
 ---
 
 # Os carros abandonados (mod Carros)
@@ -601,6 +601,11 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   de avião: a roda, as pernas, as poltronas, o contêiner, o painel, a porta e o escombro, a categoria PECA, como o truque solto) e os
   BLOCOS MIÚDOS (`BlocoMiudo`: a mala e a chapa retorcida, sem item) entram pelo `Estacionar` como os outros veículos, na conta do
   `Avioes` (um dono por célula, nada encostado).
+- **Os aviões fora dos aeroportos** (desde o M4A2f e g, 09/10/2026; [[13-os-avioes]]): os caídos das quedas na linha da pista e no
+  ermo (`Quedas`, com as cenas de cada tipo de queda em `CenasDasQuedas` e os montes de areia em volta das peças meio cobertas) e os
+  teco-tecos e bimotores das pistas de terra (`NasPistasDeTerra`), com as mesmas seções, peças e miúdos e o mesmo contrato. O chão
+  deles é o das Ruínas (a queda e a pista de terra, [[12-os-aeroportos]]), lido pelo `ChaoDasQuedas` e pelo `ChaoDaPistaDeTerra`, os
+  dois filhos do `ChaoDosAvioes` (o construtor sem a planta do aeroporto: o chão de fora dele).
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
@@ -628,6 +633,12 @@ Desde o ajuste do M4A1 (07/10/2026), por fim, **os veículos do pátio dos aerop
 com a escada na `lanca` do Mecanismo, o trator e as carretas) e **as paleteiras** (`Paleteiras.dosTerminaisPerto` e, no laço dos
 prédios, `Paleteiras.doMercadoPerto`), do mesmo jeito: o bloco do meio na célula mais baixa livre da coluna do meio, os pedaços só
 onde está livre.
+
+Desde o M4A2f e g (09/10/2026), no laço dos aviões dos aeroportos, **os aviões caídos fora dos aeroportos** (`Quedas.perto`: as
+seções, as peças e os miúdos das quedas que encostam no chunk; os montes de areia por último) e **os teco-tecos das pistas de terra**
+(`NasPistasDeTerra.somar`). O chão já está escrito quando o gancho roda (o ChaoDaQueda e o ChaoDaPista, no `Estrada.place`), e a
+conta lê o mesmo chão pela planta (o topo da queda, o `chaoDoAviao` da pista): nada flutua nem entra no chão. A queda nunca cai numa
+pista de terra (a integração do M4A2f e g: a queda lê o sítio da pista, [[12-os-aeroportos]]).
 
 ### O trilho e a passagem de nível (NoTrilho; o M4A1a, 07/10/2026)
 A ferrovia ([[10-a-ferrovia]]) cruza a rodovia na passagem de nível, com o trilho embutido no bloco do topo da pista

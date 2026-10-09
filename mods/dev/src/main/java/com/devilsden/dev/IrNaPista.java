@@ -45,11 +45,14 @@ import net.minecraft.server.level.ServerPlayer;
  * </pre>
  * CENA: pista (o meio dela: a VISTA pelo eixo, lado de través e frente da cabeceira), hangar (o hangarzinho, pela porta), aviao (qualquer
  * avião das pistas, pelo rumo dele), biruta, tambores (o estrado ou o primeiro tambor) e trilha (a junção na rodovia, olhando para a
- * porta). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura a até 4.000 blocos e, se não acha, a até
- * 16.000. Como o ir dos aviões (IrNoAviao): o voo e o teleporte do jogador.
+ * porta); desde a integração do M4A2f e g (09/10/2026), os aviões por jeito, para as fotos: amarrado (o D0 do pátio, a aviação geral),
+ * nariz_no_chao (o D1 de nariz no chão, fora do hangarzinho desabado) e capotado (o D2 de rodas para cima), e vazia (o meio da pista
+ * sem avião nenhum, como a cena pista). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura a até 4.000
+ * blocos e, se não acha, a até 16.000. Como o ir dos aviões (IrNoAviao): o voo e o teleporte do jogador.
  */
 final class IrNaPista {
-	private static final List<String> CENAS = List.of("pista", "hangar", "aviao", "biruta", "tambores", "trilha");
+	private static final List<String> CENAS = List.of("pista", "hangar", "aviao", "biruta", "tambores", "trilha", "amarrado", "nariz_no_chao",
+			"capotado", "vazia");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
 
 	/** O que a câmera olha: o ponto {x, y, z}, o rumo (a convenção do Carro: 0 sul, 90 oeste), a descrição e a distância a quem chamou. */
@@ -81,6 +84,15 @@ final class IrNaPista {
 		return Trens.rumo(dx, dz);
 	}
 
+	/** O avião serve à cena (aviao: qualquer um; amarrado: o D0 do pátio; nariz_no_chao e capotado: o jeito)? */
+	static boolean doJeito(Avioes.Aviao a, String cena) {
+		return switch (cena) {
+			case "amarrado" -> a.cena() == Avioes.Cena.AVIACAO_GERAL && a.grau() == 0;
+			case "nariz_no_chao", "capotado" -> a.jeito().equals(cena);
+			default -> true;
+		};
+	}
+
 	/** As coisas da cena nas pistas a até 'raio', da mais perto à mais longe. */
 	private static List<Achado> achar(Rodovias r, String cena, int px, int pz, int raio) {
 		List<Achado> saida = new ArrayList<>();
@@ -94,6 +106,12 @@ final class IrNaPista {
 					double[] a = s.direcao(1, 0);
 					saida.add(new Achado(new double[] {s.cx(), h + 1, s.cz()}, rumo(a[0], a[1]), daPista, 0));
 				}
+				case "vazia" -> {
+					if (NasPistasDeTerra.daPista(p, r).avioes().isEmpty()) {
+						double[] a = s.direcao(1, 0);
+						saida.add(new Achado(new double[] {s.cx(), h + 1, s.cz()}, rumo(a[0], a[1]), daPista + ", sem avião", 0));
+					}
+				}
 				case "hangar" -> {
 					Predio q = p.hangar();
 					float rumo = switch (q.frente()) {
@@ -105,9 +123,12 @@ final class IrNaPista {
 					saida.add(new Achado(new double[] {(q.x0() + q.x1() + 1) / 2.0, h + 1, (q.z0() + q.z1() + 1) / 2.0}, rumo,
 							daPista + ", o hangarzinho " + (p.desabado() ? "desabado" : "de pé"), 0));
 				}
-				case "aviao" -> {
+				case "aviao", "amarrado", "nariz_no_chao", "capotado" -> {
 					Avioes.Plano plano = NasPistasDeTerra.daPista(p, r);
 					for (Avioes.Aviao a : plano.avioes()) {
+						if (!doJeito(a, cena)) {
+							continue;
+						}
 						saida.add(new Achado(a.centro(), a.rumo(), String.format(Locale.ROOT, "%s; o avião %s, %s de %d, D%d%s, %s, %s, a ferrugem %d", daPista,
 								a.cena(), a.familia(), a.toneis(), a.grau(), a.fogo() ? " com fogo" : "", a.jeito(), a.esquema(), a.ferrugem()), 0));
 					}

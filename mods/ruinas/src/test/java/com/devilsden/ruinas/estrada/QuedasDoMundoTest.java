@@ -37,6 +37,7 @@ import com.devilsden.ruinas.povoado.Aeroportos.Medidas;
 import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
 import com.devilsden.ruinas.povoado.Estacoes;
 import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Pistas;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -51,10 +52,12 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * - as chances (a ±3σ: a crítica, 14): a H1 em 15% dos aeroportos, a H2 em 13% das células de 8.192, os tipos, os portes e o fogo; e
  *   quantas acham lugar;
  * - longe de tudo, pela conta DAQUI (a distância de verdade da beira do chão da queda, o núcleo e a borda, até cada coisa: não a conta da
- *   QuedasDoMundo, nem os pré-filtros dela: as rodovias, os trilhos, as reservas e os aeroportos do mundo inteiro): as rodovias e os
- *   acessos, os trilhos, as reservas, os povoados, as ruínas, os vulcões, os outros aeroportos e as outras quedas, cada coisa medida ao
- *   menos uma vez; na H1, o alcance da planta do próprio aeroporto (16) e nenhuma luz de aproximação nem coluna do chão da planta no chão
- *   da queda;
+ *   QuedasDoMundo, nem os pré-filtros dela: as rodovias, os trilhos, as reservas, os aeroportos e as pistas de terra do mundo inteiro):
+ *   as rodovias e os acessos, os trilhos, as reservas, os povoados, as ruínas, os vulcões, os outros aeroportos, as outras quedas e,
+ *   desde a integração do M4A2f e g (09/10/2026), as pistas de terra (o chão delas e as trilhas), cada coisa medida ao menos uma vez; na
+ *   H1, o alcance da planta do próprio aeroporto (16) e nenhuma luz de aproximação nem coluna do chão da planta no chão da queda;
+ * - a conta da pista de terra da QuedasDoMundo (pertoDaPista) contra a distância de verdade, e o mesmo mundo sem as pistas: as quedas
+ *   que cairiam numa pista (impresso);
  * - a superfície e a marca: o chão planejado a até 2 do chão cru (nenhuma terraplenagem grande), a regra do chão do estudo (a grade de
  *   16, ≤ 8), o corteEAterro do /dd aviao contar igual à conta daqui, o topo é a superfície mais a marca, o sulco só na queda inteira e
  *   na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais
@@ -71,7 +74,8 @@ class QuedasDoMundoTest {
 	private static final double TOLERANCIA = 1.5;
 
 	private record Mundo(long sal, Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide,
-			Desgaste desgaste, QuedasDoMundo quedas, List<Sitio> sitios, List<Queda> todas, long medidas, double segundos) {
+			Desgaste desgaste, QuedasDoMundo quedas, List<Sitio> sitios, List<Queda> todas, long medidas, double segundos, Pistas pistas,
+			long medidasDasPistas) {
 	}
 
 	private static final List<Mundo> MUNDOS = new ArrayList<>();
@@ -122,7 +126,13 @@ class QuedasDoMundoTest {
 			return chao(x, z);
 		});
 		Desgaste d = new Desgaste(p);
-		QuedasDoMundo q = new QuedasDoMundo(p, f, a, v, g, d);
+		// as pistas de terra do mundo (o mesmo chão cru, contado à parte: o sítio de uma pista mede o chão uma vez, e a queda o pede)
+		AtomicLong medidasDasPistas = new AtomicLong();
+		Pistas pi = new Pistas(p, f, a, v, (x, z) -> {
+			medidasDasPistas.incrementAndGet();
+			return chao(x, z);
+		});
+		QuedasDoMundo q = new QuedasDoMundo(p, f, a, v, g, d, pi);
 		List<Sitio> sitios = new ArrayList<>();
 		List<Queda> todas = new ArrayList<>();
 		for (int cx = 0; cx < LADO / Povoados.CELULA_METROPOLE; cx++) {
@@ -135,6 +145,7 @@ class QuedasDoMundoTest {
 			}
 		}
 		long antes = medidas.get();
+		long antesDasPistas = medidasDasPistas.get();
 		long t0 = System.nanoTime();
 		for (Sitio s : sitios) {
 			Queda h1 = q.daAproximacao(s);
@@ -151,10 +162,12 @@ class QuedasDoMundoTest {
 			}
 		}
 		double s = (System.nanoTime() - t0) / 1e9;
+		long dasPistas = medidasDasPistas.get() - antesDasPistas;
 		System.out.printf(Locale.ROOT, "[medida] mundo %d: %d aeroportos, %d quedas (%d na aproximação, %d no ermo); as quedas em %.2f s, %d medidas do chão "
-				+ "cru (o mundo todo, %.1f s); os motivos %s%n", sal, sitios.size(), todas.size(), todas.stream().filter(k -> k.onde() == Onde.APROXIMACAO).count(),
-				todas.stream().filter(k -> k.onde() == Onde.ERMO).count(), s, medidas.get() - antes, (System.nanoTime() - inicio) / 1e9, q.motivos());
-		return new Mundo(sal, p, f, a, v, g, d, q, sitios, todas, medidas.get() - antes, s);
+				+ "cru e mais %d dos sítios das pistas de terra perto (o mundo todo, %.1f s); os motivos %s%n", sal, sitios.size(), todas.size(),
+				todas.stream().filter(k -> k.onde() == Onde.APROXIMACAO).count(), todas.stream().filter(k -> k.onde() == Onde.ERMO).count(), s,
+				medidas.get() - antes, dasPistas, (System.nanoTime() - inicio) / 1e9, q.motivos());
+		return new Mundo(sal, p, f, a, v, g, d, q, sitios, todas, medidas.get() - antes, s, pi, dasPistas);
 	}
 
 	/** Um sítio sintético (o do PlantaDoAeroportoTest), com a metrópole em (deslocamento, 0). */
@@ -427,10 +440,12 @@ class QuedasDoMundoTest {
 	 * TUDO O QUE HÁ NUM MUNDO DE TESTE, numa busca larga e independente dos pré-filtros da QuedasDoMundo (⛑ 09/10/2026, a revisão do
 	 * M4A2f: o teste usava os mesmos trilhosPerto, reservasPerto e sitiosPerto, com as mesmas folgas, e um erro neles passaria nos dois
 	 * lados; nas 62 quedas, o trilho, a reserva, o acesso e o outro aeroporto nunca eram medidos): as rodovias, os trilhos e as reservas
-	 * do mundo inteiro mais 2.000 em volta (o retângulo grande: a conta direta, sem as regiões guardadas), e os sítios de todas as
-	 * células de metrópole, mais 2 em volta.
+	 * do mundo inteiro mais 2.000 em volta (o retângulo grande: a conta direta, sem as regiões guardadas), os sítios de todas as
+	 * células de metrópole, mais 2 em volta, e (desde a integração do M4A2f e g, 09/10/2026) as pistas de terra de todas as cidades
+	 * (cada célula de vila, mais 2 em volta: não o Pistas.sitiosPerto da QuedasDoMundo).
 	 */
-	private record Coisas(List<Trecho> rodovias, List<Ferrovias.Trilho> trilhos, List<Terminais.Reserva> reservas, List<Sitio> sitios) {
+	private record Coisas(List<Trecho> rodovias, List<Ferrovias.Trilho> trilhos, List<Terminais.Reserva> reservas, List<Sitio> sitios,
+			List<Pistas.Sitio> pistas) {
 	}
 
 	private static final Map<Long, Coisas> COISAS = new java.util.concurrent.ConcurrentHashMap<>();
@@ -451,9 +466,55 @@ class QuedasDoMundoTest {
 					}
 				}
 			}
+			List<Pistas.Sitio> pistas = new ArrayList<>();
+			for (int cx = -2; cx < LADO / Povoados.CELULA_VILA + 2; cx++) {
+				for (int cz = -2; cz < LADO / Povoados.CELULA_VILA + 2; cz++) {
+					Povoado c = w.povoados().noDaCelula(cx, cz);
+					Pistas.Sitio s = c == null ? null : w.pistas().sitio(c);
+					if (s != null) {
+						pistas.add(s);
+					}
+				}
+			}
 			return new Coisas(w.povoados().trechosPerto(a, a, b, b, 0), w.ferrovias().trilhosPerto(a, a, b, b, 0),
-					w.ferrovias().reservasPerto(a, a, b, b, 0), sitios);
+					w.ferrovias().reservasPerto(a, a, b, b, 0), sitios, pistas);
 		});
+	}
+
+	/**
+	 * A menor distância da beira do chão da queda até o CHÃO DA PISTA DE TERRA (o núcleo dela mais a mistura de Pistas.MISTURA), pela
+	 * distância exata de cada coluna da beira até o núcleo (Pistas.Sitio.distanciaAoNucleo); 0 se o meio da pista, um canto do lote do
+	 * hangarzinho ou o meio do pátio fica no chão da queda (uma parte da pista inteira dentro dele, sem cruzar a beira).
+	 */
+	static double aoChaoDaPista(Queda q, List<int[]> beira, Pistas.Sitio s) {
+		int[] l = s.lote();
+		double[] pa = s.patio();
+		double[] pc = s.noMundo((pa[0] + pa[1]) / 2, (pa[2] + pa[3]) / 2);
+		if (q.noChao((int) Math.floor(s.cx()), (int) Math.floor(s.cz())) || q.noChao(l[0], l[1]) || q.noChao((int) Math.floor(pc[0]), (int) Math.floor(pc[1]))) {
+			return 0;
+		}
+		double menor = Double.MAX_VALUE;
+		for (int[] k : beira) {
+			menor = Math.min(menor, Math.max(0, s.distanciaAoNucleo(k[0] + 0.5, k[1] + 0.5) - Pistas.MISTURA));
+		}
+		return menor;
+	}
+
+	/** A menor distância da beira do chão da queda até a reta da trilha {px, pz, jx, jz} (0 se um ponto dela fica no chão da queda). */
+	static double aTrilha(Queda q, List<int[]> beira, double[] t) {
+		int n = Math.max(1, (int) Math.ceil(Math.hypot(t[2] - t[0], t[3] - t[1]) / 2));
+		for (int i = 0; i <= n; i++) {
+			double x = t[0] + (t[2] - t[0]) * i / n;
+			double z = t[1] + (t[3] - t[1]) * i / n;
+			if (q.noChao((int) Math.floor(x), (int) Math.floor(z))) {
+				return 0;
+			}
+		}
+		double menor = Double.MAX_VALUE;
+		for (int[] k : beira) {
+			menor = Math.min(menor, aoSegmento(k[0] + 0.5, k[1] + 0.5, t[0], t[1], t[2], t[3]));
+		}
+		return menor;
 	}
 
 	/** A distância da caixa {x0, z0, x1, z1} ao retângulo (0 se eles se cruzam): o corte barato do que fica longe. */
@@ -466,9 +527,10 @@ class QuedasDoMundoTest {
 	/**
 	 * LONGE DE TUDO, a conta daqui: a distância da beira do chão da queda (o núcleo e a borda) até cada coisa, contra o estudo (6.4; a
 	 * distância conta da beira da borda): as rodovias e os acessos dos aeroportos, os trilhos (mais a folga de cada um), as reservas, os
-	 * povoados (raio + 200), as ruínas (raio + 60), os vulcões (640), os outros aeroportos (o alcance + 300) e, na H1, o próprio (o alcance +
-	 * 16). As rodovias, os trilhos, as reservas e os aeroportos vêm da busca larga (coisas), medidos a até LONGE da caixa. 'menores'
-	 * recebe a menor folga de cada coisa (o que sobra além do exigido).
+	 * povoados (raio + 200), as ruínas (raio + 60), os vulcões (640), os outros aeroportos (o alcance + 300), na H1, o próprio (o alcance +
+	 * 16) e as pistas de terra (a regra da integração do M4A2f e g: o chão da pista, o núcleo e a mistura, e cada trilha candidata, a 64
+	 * na H1 e 200 na H2, como a rodovia). As rodovias, os trilhos, as reservas, os aeroportos e as pistas vêm da busca larga (coisas),
+	 * medidos a até LONGE da caixa. 'menores' recebe a menor folga de cada coisa (o que sobra além do exigido).
 	 */
 	static List<String> longeDeTudo(Mundo w, Queda q, Map<String, Double> menores) {
 		List<String> p = new ArrayList<>();
@@ -478,7 +540,17 @@ class QuedasDoMundoTest {
 		double rodovia = h1 ? 64 : 200;
 		double trilho = h1 ? 40 : 150;
 		double reserva = h1 ? 30 : 64;
+		double pista = h1 ? 64 : 200;
 		Coisas tudo = coisas(w);
+		for (Pistas.Sitio s : tudo.pistas()) {
+			if (entreCaixas(c, s.alcance()) > LONGE) {
+				continue;
+			}
+			conferir(p, menores, q, "pista", aoChaoDaPista(q, b, s), pista);
+			for (double[] t : s.trilhas()) {
+				conferir(p, menores, q, "trilha_da_pista", aTrilha(q, b, t), pista);
+			}
+		}
 		for (Trecho t : tudo.rodovias()) {
 			conferir(p, menores, q, "rodovia", aCurva(b, c, t, LONGE), rodovia);
 		}
@@ -575,7 +647,8 @@ class QuedasDoMundoTest {
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
 		assertTrue(quedas > 20, "poucas quedas nos mundos: " + quedas);
 		// cada coisa foi medida ao menos uma vez (senão a conferência dela não conferiu nada)
-		for (String coisa : List.of("rodovia", "acesso", "aeroporto", "a_propria_planta", "trilho", "reserva", "povoado", "ruina", "vulcao")) {
+		for (String coisa : List.of("rodovia", "acesso", "aeroporto", "a_propria_planta", "trilho", "reserva", "povoado", "ruina", "vulcao", "pista",
+				"trilha_da_pista")) {
 			assertTrue(menores.containsKey(coisa), "nenhuma medida de " + coisa + ": " + menores.keySet());
 		}
 		// as provas: uma queda de mentira no meio de uma rodovia, de um trilho, de uma reserva e de um acesso do mundo 11, e uma no meio
@@ -607,6 +680,188 @@ class QuedasDoMundoTest {
 		Trecho acesso = s.acesso();
 		provar(w, acesso.xs()[acesso.xs().length / 2], acesso.zs()[acesso.xs().length / 2], "acesso");
 		provar(w, s.cx() + 0.5, s.cz() + 0.5, "aeroporto");
+		// e uma no meio de uma pista de terra e uma no meio da trilha dela
+		Pistas.Sitio ps = null;
+		for (Pistas.Sitio k : tudo.pistas()) {
+			if (!k.trilhas().isEmpty()) {
+				ps = k;
+				break;
+			}
+		}
+		assertTrue(ps != null, "o mundo 11 sem pista de terra com trilha");
+		provar(w, ps.cx(), ps.cz(), "pista");
+		double[] t = ps.trilhas().get(0);
+		provar(w, (t[0] + t[2]) / 2, (t[1] + t[3]) / 2, "trilha_da_pista");
+	}
+
+	/** As quedas de uma QuedasDoMundo nos aeroportos e nas células do ermo do mundo 'w' (a mesma ordem do mundo()). */
+	static List<Queda> quedasDe(QuedasDoMundo q, Mundo w) {
+		List<Queda> todas = new ArrayList<>();
+		for (Sitio s : w.sitios()) {
+			Queda h1 = q.daAproximacao(s);
+			if (h1 != null) {
+				todas.add(h1);
+			}
+		}
+		for (int cx = 0; cx < LADO / QuedasDoMundo.CELULA_ERMO; cx++) {
+			for (int cz = 0; cz < LADO / QuedasDoMundo.CELULA_ERMO; cz++) {
+				Queda h2 = q.doErmo(cx, cz);
+				if (h2 != null) {
+					todas.add(h2);
+				}
+			}
+		}
+		return todas;
+	}
+
+	/** O que identifica uma queda (o lugar, o rumo e o caminho): a mesma queda nas duas contas dá o mesmo texto. */
+	static String identidade(Queda q) {
+		double[] p = q.principal();
+		double[] d = q.direcao();
+		return String.format(Locale.ROOT, "%s %s %s %.3f,%.3f %.5f,%.5f %.3f", q.onde(), q.tipo(), q.porte(), p[0], p[1], d[0], d[1], q.comprimento());
+	}
+
+	/**
+	 * A DISTÂNCIA DE VERDADE do núcleo da forma 'f' (que não encosta na pista) até o chão da pista (o núcleo mais a MISTURA) e até as
+	 * trilhas candidatas: a menor, nos pontos da BEIRA dos discos que formam o núcleo (o caminho a cada 1 bloco, cada disco a cada 2
+	 * graus: a beira do núcleo fica neles), pela distância exata até o núcleo da pista e até cada segmento de trilha. Fica até ~1,3 acima
+	 * da de verdade (as amostras). Independente da conta da QuedasDoMundo (que anda o caminho e soma a folga).
+	 */
+	static double ateAPista(Forma f, Pistas.Sitio s) {
+		double menor = Double.MAX_VALUE;
+		int n = (int) Math.ceil(f.comprimento());
+		for (int k = 0; k <= n; k++) {
+			double t = (double) k / n;
+			double[] c = f.em(t);
+			double w = f.meia(t);
+			for (int g = 0; g < 180; g++) {
+				double x = c[0] + w * Math.cos(Math.PI * g / 90);
+				double z = c[1] + w * Math.sin(Math.PI * g / 90);
+				menor = Math.min(menor, Math.max(0, s.distanciaAoNucleo(x, z) - Pistas.MISTURA));
+				for (double[] tr : s.trilhas()) {
+					menor = Math.min(menor, aoSegmento(x, z, tr[0], tr[1], tr[2], tr[3]));
+				}
+			}
+		}
+		return menor;
+	}
+
+	/**
+	 * A conta da pista da QuedasDoMundo (pertoDaPista, com a 'folgaDaConta') contra a distância de verdade (ateAPista), nas formas
+	 * 'formas' em volta da pista 's': a que fica a menos de folga − 0,5 tem de ser pega; a que fica a mais de folga + 5, não (a conta
+	 * soma 2 e amostra o caminho a cada 2; a distância daqui, até 1,3 acima). Devolve os problemas; 'casos' recebe {pegas, livres}.
+	 */
+	static List<String> contaDaPista(List<Forma> formas, Pistas.Sitio s, double folga, double folgaDaConta, int[] casos) {
+		List<String> p = new ArrayList<>();
+		for (Forma f : formas) {
+			double d = ateAPista(f, s);
+			boolean perto = QuedasDoMundo.pertoDaPista(f, s, folgaDaConta);
+			if (d < folga - 0.5) {
+				casos[0]++;
+				if (!perto) {
+					p.add(String.format(Locale.ROOT, "a forma a %.1f da pista %s não foi pega (a folga %.0f)", d, s, folga));
+				}
+			} else if (d > folga + 5) {
+				casos[1]++;
+				if (perto) {
+					p.add(String.format(Locale.ROOT, "a forma a %.1f da pista %s foi pega (a folga %.0f)", d, s, folga));
+				}
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * A QUEDA FOGE DAS PISTAS DE TERRA (a integração do M4A2f e g, 09/10/2026):
+	 * - a conta da QuedasDoMundo (pertoDaPista) contra a distância de verdade: formas de 3 meias larguras, alargando ou não, e 2 rumos em
+	 *   volta de 8 pistas do mundo 11 (16 direções, a distância de 0,5 a 1,3 vez a folga), a da H2 (200 + a BORDA); a prova: a conta com
+	 *   a folga 20 menor deixa passar as que ficam perto;
+	 * - o mesmo mundo SEM as pistas (o Pistas com um chão que reprova todo sítio): as quedas que cairiam perto de uma pista, pela conta
+	 *   daqui, saem do lugar (ou somem) no mundo com as pistas; impresso, com quantas quedas mudaram.
+	 */
+	@Test
+	void aQuedaFogeDasPistasDeTerra() {
+		Mundo w11 = MUNDOS.get(0);
+		List<Pistas.Sitio> pistas = new ArrayList<>();
+		for (Pistas.Sitio s : coisas(w11).pistas()) {
+			if (!s.trilhas().isEmpty() && pistas.size() < 8) {
+				pistas.add(s);
+			}
+		}
+		assertTrue(pistas.size() >= 4, "poucas pistas de terra no mundo 11: " + pistas.size());
+		double folga = QuedasDoMundo.PISTA_H2 + QuedasDoMundo.BORDA;
+		List<String> p = new ArrayList<>();
+		List<String> prova = new ArrayList<>();
+		int[] casos = new int[2];
+		int[] casosDaProva = new int[2];
+		for (Pistas.Sitio s : pistas) {
+			List<Forma> formas = new ArrayList<>();
+			for (int k = 0; k < 16; k++) {
+				double a = Math.PI * 2 * k / 16;
+				for (double frac : new double[] {0.5, 0.8, 0.9, 0.95, 1.05, 1.1, 1.3}) {
+					// do meio da pista para fora, na direção a; a forma começa onde o núcleo da pista fica a frac × (folga + a mistura) + w0
+					// (o núcleo da forma nunca encosta no chão da pista: a distância de verdade fica na beira dos discos)
+					double w0 = 22 + 6 * (k % 3);
+					double w1 = w0 + (k % 2 == 0 ? 0 : 20);
+					double alvo = frac * (folga + Pistas.MISTURA) + w0;
+					double r = 0;
+					while (r < 4000 && s.distanciaAoNucleo(s.cx() + Math.cos(a) * r, s.cz() + Math.sin(a) * r) < alvo) {
+						r += 1;
+					}
+					double sx = s.cx() + Math.cos(a) * r;
+					double sz = s.cz() + Math.sin(a) * r;
+					// o caminho para fora (k par) ou de lado (k ímpar)
+					double dir = k % 2 == 0 ? a : a + Math.PI / 2;
+					formas.add(new Forma(sx, sz, Math.cos(dir), Math.sin(dir), 40, w0, w1));
+				}
+			}
+			p.addAll(contaDaPista(formas, s, folga, folga, casos));
+			prova.addAll(contaDaPista(formas, s, folga, folga - 20, casosDaProva));
+		}
+		System.out.printf(Locale.ROOT, "[medida] a conta da pista de terra (pertoDaPista, a folga %.0f): %d pistas do mundo 11, %d formas perto (pegas) e %d longe "
+				+ "(livres) pela distância de verdade; com a folga 20 menor, %d problemas%n", folga, pistas.size(), casos[0], casos[1], prova.size());
+		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(casos[0] > 100 && casos[1] > 100, "poucos casos: " + casos[0] + " / " + casos[1]);
+		// a prova: a conta com a folga 20 menor deixa passar formas que ficam perto
+		assertFalse(prova.isEmpty(), "a conta com a folga menor passou");
+		// o mesmo mundo sem as pistas: as quedas que cairiam perto de uma pista mudam de lugar com as pistas
+		StringBuilder t = new StringBuilder();
+		int pertoNosMundos = 0;
+		for (Mundo w : MUNDOS) {
+			Pistas nenhuma = new Pistas(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), (x, z) -> 64 + 40 * (Math.floorMod(x * 31 + z * 17, 3) - 1));
+			QuedasDoMundo semPistas = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), w.greide(), w.desgaste(), nenhuma);
+			List<Queda> antes = quedasDe(semPistas, w);
+			Set<String> com = new HashSet<>();
+			for (Queda q : w.todas()) {
+				com.add(identidade(q));
+			}
+			int perto = 0;
+			int mudaram = 0;
+			for (Queda q : antes) {
+				Map<String, Double> m = new TreeMap<>();
+				List<String> problemas = longeDeTudo(w, q, m);
+				List<String> daPista = problemas.stream().filter(k -> k.contains(" de pista ") || k.contains(" de trilha_da_pista ")).toList();
+				boolean naPista = !daPista.isEmpty();
+				boolean mudou = !com.contains(identidade(q));
+				if (naPista) {
+					System.out.println("[medida] sem as pistas, no mundo " + w.sal() + ": " + daPista);
+				}
+				perto += naPista ? 1 : 0;
+				mudaram += mudou ? 1 : 0;
+				if (naPista && !mudou) {
+					p.add(w.sal() + ": a queda perto da pista ficou no mesmo lugar: " + q);
+				}
+			}
+			assertTrue(semPistas.motivos().get("pista") == 0, "o mundo sem pistas recusou por pista: " + semPistas.motivos());
+			pertoNosMundos += perto;
+			t.append(String.format(Locale.ROOT, "mundo %d: %d quedas sem as pistas, %d perto de uma pista pela conta daqui, %d mudaram com as pistas (agora %d; "
+					+ "os lugares recusados por pista %d); ", w.sal(), antes.size(), perto, mudaram, w.todas().size(), w.quedas().motivos().get("pista")));
+		}
+		System.out.println("[medida] o mundo sem as pistas de terra: " + t);
+		assertTrue(p.isEmpty(), p.toString());
+		// a prova pelo código de produção: sem as pistas (a regra de antes da integração), alguma queda dos mundos cai perto de uma pista, e
+		// o longe de tudo a reprova; com elas, a mesma queda muda de lugar (acima)
+		assertTrue(pertoNosMundos > 0, "nenhuma queda do mundo sem as pistas cai perto de uma pista: a prova não prova nada");
 	}
 
 	/** A prova: a queda de mentira em (x, z) é pega pelo longe de tudo, e pela coisa dita. */
@@ -1066,7 +1321,8 @@ class QuedasDoMundoTest {
 			}
 			aeroportos += w.sitios().size();
 			segundos += w.segundos();
-			System.out.printf(Locale.ROOT, "[medida] mundo %d (%.0f km²): %s; os portes %s; %d com fogo%n", w.sal(), km2, tipos, portes, fogos);
+			System.out.printf(Locale.ROOT, "[medida] mundo %d (%.0f km²): %s; os portes %s; %d com fogo; %d medidas do chão cru das quedas e %d dos sítios das "
+					+ "pistas de terra que elas pediram%n", w.sal(), km2, tipos, portes, fogos, w.medidas(), w.medidasDasPistas());
 		}
 		System.out.printf(Locale.ROOT, "[medida] nos %d mundos: %d quedas na aproximação (%d aeroportos: %.1f%%), %d no ermo (1 a cada %.0f km²); "
 				+ "a conta de todas as quedas, %.2f s por mundo%n", MUNDOS.size(), h1, aeroportos, 100.0 * h1 / aeroportos, h2, km2 * MUNDOS.size() / Math.max(1, h2),

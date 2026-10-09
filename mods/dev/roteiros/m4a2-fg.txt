@@ -1,0 +1,140 @@
+# A INTEGRAÇÃO DO M4A2f E g (09/10/2026; proposta do agente): as QUEDAS de avião fora dos aeroportos (a H1, na linha de aproximação ou
+# de decolagem de ~15% dos aeroportos, sempre além das luzes; a H2, no ermo, longe de tudo, ~1 a cada 537 km²) e as PISTAS DE TERRA
+# perto das cidades sem aeroporto (a pista de terra batida, o pátio, o hangarzinho, a biruta, os teco-tecos e os bimotores), juntas
+# num mundo só. Desde a integração, a queda foge das pistas de terra (o chão da pista e a trilha a 64 da H1 e a 200 da H2).
+# Mundo NOVO (teste_m4s, a semente 20261003): as quedas, as pistas e os aviões só nascem em chunk novo. As CONTAGENS vêm antes das fotos:
+# saida/m4a2fg_contagem/avioes_contagem.json (a parte "quedas_fora_dos_aeroportos": cada queda, o tipo, o porte, o fogo, o avião e o
+# jeito, os motivos dos lugares recusados, agora com "pista", e o "corte_aterro" de cada uma) e saida/m4a2fg_pistas/pistas_contagem.json
+# (as cidades, as pistas, a mobília, os aviões por cena e por jeito); no fim, as duas de novo, com os chunks das fotos carregados (o
+# "chao_no_mundo" das quedas, o esperado 0; o vão no mundo debaixo dos apoios dos aviões das pistas).
+# ⚠ AS CÂMERAS QUE PODEM NÃO ACHAR NADA perto do começo (a conta não sabe o mundo de verdade antes de rodar; o "ir" que não acha diz
+# "só há N" no chat e a câmera fica onde estava, e a foto repete a anterior; confira nas contagens do começo quantas há):
+# - a QUEDA (a H1: ~15% dos aeroportos, uns 12 a até 32.000 blocos: perto de 2 esperadas) e a CAUDA_DE_PE (a mais rara: ~11% das
+#   quedas, e nunca dos pequenos; menos de 1 esperada a até 32.000 blocos); a BARRIGA e o CRAVADO, às vezes;
+# - o CAPOTADO das pistas (o D2 do pátio, ~1 avião em 10) e o NARIZ_NO_CHAO (~1 em 8), a até 16.000 blocos; a pista VAZIA (1 em 4) e o
+#   AMARRADO (o D0 do pátio, ~1 em 3) quase sempre acham; a BIRUTA só em ~70% das pistas.
+# O que olhar: nas quedas, o campo de destroços inteiro de cima (o sulco no começo, as seções e as peças espalhadas, os montes de areia na
+# beira das meio cobertas), a barriga (o partido no fim do sulco), o nariz cravado no buraco, a cauda de pé, o chão queimado; nenhuma
+# pista de terra, rodovia ou trilha perto; nas pistas, a pista de terra de cima e de lado (o leito, as trilhas das rodas, a volta ao
+# chão natural sem degrau), o hangarzinho pela porta, a biruta, os aviões no chão (nada flutuando nem dentro do chão) e a pista vazia.
+# Cada "ir" diz no chat o tipo, o porte, o avião, o fogo (as quedas) ou a cidade, o tamanho, a cena e o jeito (as pistas).
+mundo teste_m4s 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+comando dd ir 0 0 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- as contagens do começo
+comando dd aviao contar 16000 m4a2fg_contagem
+sincronizar 30000
+comando dd pista contar 8000 m4a2fg_pistas
+sincronizar 30000
+# ------------------------------------------------------------------------------------------- a H1: na linha da pista (pode não achar)
+comando dd aviao ir queda 0 cima 0 120
+sincronizar 10000
+esperar 800
+foto m4a2fg_queda_h1_cima
+comando dd aviao ir queda 0 lado 70 16
+sincronizar 6000
+esperar 600
+foto m4a2fg_queda_h1_lado
+# ------------------------------------------------------------------------------------------- a H2: no ermo
+comando dd aviao ir ermo 0 cima 0 140
+sincronizar 10000
+esperar 800
+foto m4a2fg_ermo_0_cima
+comando dd aviao ir ermo 0 lado 60 14
+sincronizar 6000
+esperar 600
+foto m4a2fg_ermo_0_lado
+# o campo de destroços inteiro (a queda inteira)
+comando dd aviao ir campo 0 cima 0 160
+sincronizar 10000
+esperar 800
+foto m4a2fg_campo_0_cima
+comando dd aviao ir campo 0 lado 70 18
+sincronizar 6000
+esperar 600
+foto m4a2fg_campo_0_lado
+# a barriga (o partido no fim do sulco)
+comando dd aviao ir barriga 0 cima 0 80
+sincronizar 10000
+esperar 800
+foto m4a2fg_barriga_0_cima
+comando dd aviao ir barriga 0 lado 45 10
+sincronizar 6000
+esperar 600
+foto m4a2fg_barriga_0_lado
+# o nariz cravado no buraco
+comando dd aviao ir cravado 0 cima 0 50
+sincronizar 10000
+esperar 800
+foto m4a2fg_cravado_0_cima
+comando dd aviao ir cravado 0 lado 22 4
+sincronizar 6000
+esperar 600
+foto m4a2fg_cravado_0_lado
+# a cauda de pé (o que caiu do céu; pode não achar)
+comando dd aviao ir cauda_de_pe 0 cima 0 70
+sincronizar 10000
+esperar 800
+foto m4a2fg_cauda_de_pe_0_cima
+comando dd aviao ir cauda_de_pe 0 lado 30 6
+sincronizar 6000
+esperar 600
+foto m4a2fg_cauda_de_pe_0_lado
+# uma queimada (o chão queimado em volta do destroço principal)
+comando dd aviao ir queimada 0 cima 0 90
+sincronizar 10000
+esperar 800
+foto m4a2fg_queimada_0_cima
+comando dd aviao ir queimada 0 diagonal 40 12
+sincronizar 6000
+esperar 600
+foto m4a2fg_queimada_0_diagonal
+# ------------------------------------------------------------------------------------------- as pistas de terra
+# a pista de cima e de lado
+comando dd pista ir pista 0 cima 0 220
+sincronizar 10000
+esperar 800
+foto m4a2fg_pista_0_cima
+comando dd pista ir pista 0 lado 90 18
+sincronizar 6000
+esperar 600
+foto m4a2fg_pista_0_lado
+# o hangarzinho pela porta e a biruta
+comando dd pista ir hangar 0 frente 24 5
+sincronizar 6000
+esperar 500
+foto m4a2fg_hangar_0_frente
+comando dd pista ir biruta 0 lado 9 2
+sincronizar 6000
+esperar 400
+foto m4a2fg_biruta_0
+# os aviões: o amarrado (o D0 do pátio), o de nariz no chão e o capotado (os dois podem não achar)
+comando dd pista ir amarrado 0 diagonal 18 5
+sincronizar 6000
+esperar 500
+foto m4a2fg_amarrado_0
+comando dd pista ir nariz_no_chao 0 lado 14 3
+sincronizar 6000
+esperar 500
+foto m4a2fg_nariz_no_chao_0
+comando dd pista ir capotado 0 diagonal 16 4
+sincronizar 6000
+esperar 500
+foto m4a2fg_capotado_0
+# uma pista vazia (sem avião nenhum), de cima
+comando dd pista ir vazia 0 cima 0 200
+sincronizar 10000
+esperar 800
+foto m4a2fg_vazia_0_cima
+# ------------------------------------------------------------------------------------------- as contagens do fim (os chunks das fotos carregados)
+comando dd aviao contar 16000 m4a2fg_contagem_fim
+sincronizar 30000
+comando dd pista contar 8000 m4a2fg_pistas_fim
+sincronizar 30000
+sair

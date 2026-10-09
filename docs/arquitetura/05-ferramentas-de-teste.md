@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 08/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+atualizado: 09/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 09/10/2026, IrNoAviao, IrNaQueda e IrNaPista), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -99,6 +99,9 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a2d-internacional.txt | o M4A2d, o internacional (08/10/2026), num mundo NOVO (teste_m4a2d): a vitrine `/dd aviao vitrine internacional` (as 8 cenas do jato largo, de 100 x 84 blocos), a regra da vizinha nas posições de 48 m, o médio e o longo, os 12 esquemas, a destruição, a 10, 40 e 120 m, a junta a 150 e a 250 m e o fim da tarde ([[13-os-avioes]], "O internacional"). Nada fotografado ainda |
 | m4a2e-cenas.txt | o M4A2e2, os aviões nos aeroportos (08/10/2026), num mundo NOVO (teste_m4a2e): a contagem (`/dd aviao contar`) antes e no fim, e as cenas pela câmera `/dd aviao ir CENA`: a posição, o hangar, o esmagado, a taxiway, a pista, fora da pista, o acidente, o atingido, o fogo e as peças de perto ([[13-os-avioes]], "Os aviões nos aeroportos"). Nada fotografado ainda |
 | m4a2-integracao.txt | a integração do M4A2 (08/10/2026), num mundo NOVO (teste_m4r: apague-o se o m4a2b já rodou nele): as quatro vitrines lado a lado (o jato médio, o intermunicipal, o nacional e o internacional, cada uma no pátio dela) e as cenas nos aeroportos com as seis famílias (a posição, o hangar, a aviação geral, a taxiway, a pista, fora dela, o acidente, o esmagado e o fogo), com a contagem antes e no fim; o começo do roteiro diz que câmeras podem não achar nada perto ([[13-os-avioes]], "A integração do M4A2"). Nada fotografado ainda |
+| m4a2f-quedas.txt | o M4A2f, as quedas de avião fora dos aeroportos (09/10/2026), num mundo NOVO (teste_m4a2f): a contagem (`/dd aviao contar`, a parte das quedas: o "corte_aterro" e, no fim, o "chao_no_mundo") antes e no fim, e as quedas pela câmera `/dd aviao ir CENA`: a H1 na linha da pista, a H2 no ermo, o campo de destroços, a barriga, o nariz cravado e a cauda de pé ([[12-os-aeroportos]] e [[13-os-avioes]], as quedas). Nada fotografado ainda |
+| m4a2g-pistas.txt | o M4A2g, as pistas de terra (09/10/2026), num mundo NOVO (teste_m4a2g): a contagem (`/dd pista contar`) antes e no fim, e a pista de cima, de lado e da cabeceira, o hangarzinho, os aviões, a biruta, os tambores e a trilha ([[12-os-aeroportos]] e [[13-os-avioes]], as pistas de terra). Nada fotografado ainda |
+| m4a2-fg.txt | a integração do M4A2f e g (09/10/2026), num mundo NOVO (teste_m4s, a semente 20261003): as contagens das quedas e das pistas no começo e no fim; as quedas (a H1, a H2, o campo, a barriga, o cravado e a cauda de pé, de cima e de lado, e uma queimada) e as pistas de terra (a pista de cima e de lado, o hangarzinho, a biruta, o amarrado, o de nariz no chão, o capotado e uma pista vazia); o começo do roteiro diz que câmeras podem não achar nada perto ([[13-os-avioes]], "A integração do M4A2f e g"). Nada fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -470,6 +473,32 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     "só há N aviões" e a câmera fica. Diz no chat a cena, a família, o grau, o jeito, a pintura e a ferrugem;
   - `/dd aviao contar RAIO NOME`: a contagem dos aviões dos aeroportos a até RAIO blocos, pela conta (sem gerar terreno), em
     `saida/NOME/avioes_contagem.json`, e o vão medido no mundo debaixo dos apoios, nos chunks carregados.
+- As quedas de avião fora dos aeroportos (desde o M4A2f, 09/10/2026, em IrNaQueda; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
+  - `/dd aviao ir CENA INDICE VISTA DIST ALT` com as CENAs das quedas: queda (a H1, na linha de aproximação ou de decolagem de um
+    aeroporto), ermo (a H2), campo (a queda inteira: o campo de destroços), barriga, cravado (o nariz cravado no buraco), cauda_de_pe
+    e, desde a integração do M4A2f e g (09/10/2026), queimada (qualquer queda com fogo): a câmera a DIST blocos do destroço
+    principal, ALT acima do chão dele, VISTA pela direção da queda (lado, outro_lado, frente, tras, diagonal, diagonal_tras, cima).
+    Procura a até 8.000 blocos e, sem achar, a até 32.000 (a primeira vez, uns segundos: a conta dos sítios e das quedas); sem
+    achar, diz "só há N quedas" e a câmera fica. Diz no chat onde, o tipo, o porte, o caminho, o fogo e o avião (o jeito:
+    "destrocado_de_saida" ou "so_as_pecas" quando a cena do tipo não coube);
+  - o `/dd aviao contar` ganha a parte `quedas_fora_dos_aeroportos`: as quedas a até RAIO (cada uma com onde, o tipo, o porte, o
+    caminho, o fogo, o avião, as seções, as peças, os miúdos, os montes, as recusas e o "corte_aterro": o maior e a média do desvio
+    da superfície planejada ao chão cru), os totais, os motivos dos lugares recusados no jogo todo (desde a integração, com o
+    "pista": a queda que cairia numa pista de terra) e, nos chunks carregados, o "chao_no_mundo" (as colunas do núcleo com o topo do
+    mundo diferente do da conta; o esperado, 0).
+- As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
+  - `/dd pista ir CENA INDICE VISTA DIST ALT`: a câmera a DIST blocos da coisa (a INDICE-ésima mais perto), ALT acima do chão dela.
+    CENA: pista (o meio dela; a VISTA pelo eixo: frente é da cabeceira, lado é de través), hangar (o hangarzinho, pela porta), aviao
+    (qualquer avião das pistas, pelo rumo dele), biruta, tambores (o estrado ou o primeiro tambor), trilha (a junção na rodovia,
+    olhando para a porta do pátio) e, desde a integração do M4A2f e g (09/10/2026), amarrado (o D0 do pátio), nariz_no_chao,
+    capotado e vazia (o meio de uma pista sem avião). Procura a até 4.000 blocos e, sem achar, a até 16.000; sem achar, diz "só há
+    N" e a câmera fica. Diz no chat a cidade, o tamanho e o H da pista e, no avião, a cena, a família, o grau, o jeito, a pintura
+    (P1 a P12: a particular) e a ferrugem;
+  - `/dd pista contar RAIO NOME`: as pistas a até RAIO blocos (até 16.000), pela conta (sem gerar terreno), em
+    `saida/NOME/pistas_contagem.json`: as cidades da área (as vilas, as metrópoles, as sorteadas, as elegíveis e as com pista), os
+    motivos dos candidatos recusados no jogo todo, cada pista (a cidade, o meio, o tamanho, o eixo, H, a folga, as medidas do chão,
+    o estado, o hangarzinho desabado ou do outro lado, a trilha, os objetos, onde ficaram os tambores, os aviões com o vão no mundo
+    debaixo dos apoios nos chunks carregados, as recusas e o tempo), os totais e o custo do chão antes e depois.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o
