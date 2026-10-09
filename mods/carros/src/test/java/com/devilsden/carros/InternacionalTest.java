@@ -7,9 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -29,8 +31,11 @@ import org.junit.jupiter.api.Test;
 
 import com.devilsden.carros.DesenhoDoModelo.Caixa3;
 import com.devilsden.carros.DesenhoDoModelo.Cubo;
+import com.devilsden.carros.DesenhoDoModelo.Grupo;
 import com.devilsden.carros.FamiliaDeAviao.Papel;
 import com.devilsden.ruinas.povoado.Aeroportos;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 
 /**
  * O INTERNACIONAL (M4A2d, 08/10/2026; o plano do M4A2, 8.3, e a crítica do plano): a família jato_largo, o widebody bimotor (o 767 e
@@ -45,9 +50,12 @@ import com.devilsden.ruinas.povoado.Aeroportos;
  * dado da regra da vizinha que a parte e2 lê);</li>
  * <li>a REGRA DA VIZINHA nas posições de 48 m do pátio internacional (o dono, P2: "Vizinha fica vazia"): dois curtos lado a lado
  * cabem; o médio e o longo, só com a vizinha vazia;</li>
- * <li>a TEXTURA da família em até 16 MB (o plano, 7.1; a crítica, 3);</li>
- * <li>as juntas, a cinta, o espelho e as junções dos 3 painéis da asa, as caixas e as faces das seções vizinhas, o dono de cada célula
- * e o bloco do meio, as colunas debaixo da asa, a pose pelos 3 apoios com as guardas e a fuligem do queimado, na geometria da família.</li>
+ * <li>a TEXTURA da família em até 16 MB (o plano, 7.1; a crítica, 3) e a PINTURA 2 EM MEIA RESOLUÇÃO igual à cheia fora da borda da
+ * faixa, sem bloco 2 x 2 com duas caixas de UV (⛑ 08/10/2026, a revisão);</li>
+ * <li>o INTERIOR dentro da casca (a antepara, o piso: a revisão) e a envergadura do PROFUNDOR (18,9 m ±3%);</li>
+ * <li>as juntas, o espelho e as junções dos 3 painéis da asa, as caixas e as faces das seções vizinhas, o dono de cada célula e o bloco
+ * do meio, as colunas debaixo da asa e a pose pelos 3 apoios com as guardas, na geometria da família. A cinta e a fuligem do queimado,
+ * o AvioesBaseTest confere em toda família, na casca dela; aqui ficam as provas na casca de 45 px.</li>
  * </ul>
  * TODO TESTE TEM DE PODER FALHAR (a crítica): cada conferência devolve a lista dos problemas; o teste confere os dados de verdade (a
  * lista vazia) e, uma vez, um dado estragado de propósito.
@@ -55,9 +63,8 @@ import com.devilsden.ruinas.povoado.Aeroportos;
 class InternacionalTest {
 	private static final Path TEXTURAS = Path.of("src/main/resources/assets/devilsden_carros/textures/carro");
 	private static final FamiliaDeAviao JL = FamiliasDeAviao.porId(FamiliasInternacionais.JATO_LARGO);
-	/** A casca da fuselagem (px: lab/veiculos/_jato_largo.py, R e T) e a altura do eixo (Y_EIXO). */
+	/** A casca da fuselagem (px: lab/veiculos/_jato_largo.py, R) e a altura do eixo (Y_EIXO). */
 	static final double CASCA = 45;
-	static final double ESPESSURA = 2;
 	static final double EIXO = 88;
 	/** As envergaduras da referência (m): o 767-300 e o A330. */
 	static final double CURTA = 47.6;
@@ -495,86 +502,50 @@ class InternacionalTest {
 		return pior;
 	}
 
+	// ============================================================================================ a cinta e a fuligem, na base
+
 	@Test
-	void aCintaFicaDentroDaEspessuraDaCascaEUmaPorJunta() throws IOException {
-		List<String> problemas = new ArrayList<>();
-		for (TipoDeCarro t : JL.tipos()) {
-			if (papel(t).daFuselagem()) {
-				problemas.addAll(cintas(t, DesenhoDoModelo.cubos(t)));
-			}
-		}
-		assertEquals(List.of(), problemas);
-		for (int n : JL.comprimentos()) {
-			for (long semente = 0; semente < 50; semente++) {
-				List<Montagem.Parte> partes = Montagem.partes(JL, n, true, semente);
-				for (int i = 0; i + 1 < partes.size(); i++) {
-					Montagem.Parte a = partes.get(i);
-					Montagem.Parte b = partes.get(i + 1);
-					if (!a.secao().papel().daFuselagem() || !b.secao().papel().daFuselagem()) {
-						continue;
-					}
-					int naJunta = (a.extras() & a.tipo().bit(a.virada() ? "cinta_frente" : "cinta_tras")) != 0 ? 1 : 0;
-					naJunta += (b.extras() & b.tipo().bit(b.virada() ? "cinta_tras" : "cinta_frente")) != 0 ? 1 : 0;
-					assertEquals(1, naJunta, n + " tonéis, " + a.tipo() + " e " + b.tipo() + ": as cintas da junta");
-				}
-			}
-		}
-		// a prova: o tonel com a cinta do jato médio (a face de fora a 30 px do eixo, dentro da cabine do jato largo)
+	void aBaseConfereACintaEAFuligemNaCascaDoJatoLargo() throws IOException {
+		// o AvioesBaseTest confere a cinta (uma por junta) e as faixas de altura e a mancha da fuligem de TODA família, na casca dela
+		// (medida no tonel: AvioesBaseTest.casca). ⛑ 08/10/2026, a revisão: a parte as tinha restringido ao jato_medio lá e copiado aqui
+		assertEquals(CASCA, AvioesBaseTest.casca(TipoDeCarro.AVIAO_JL_TONEL_A), "a casca do jato largo, medida no tonel");
+		// a prova da cinta: o tonel com a cinta do jato médio (a face de fora a 30 px do eixo, dentro da cabine do jato largo)
 		List<Cubo> doJm = new ArrayList<>();
 		for (Cubo c : DesenhoDoModelo.cubos(TipoDeCarro.AVIAO_JM_TONEL_A)) {
 			if (c.extra() != null && c.extra().startsWith("extra_cinta")) {
 				doJm.add(c);
 			}
 		}
-		assertFalse(cintas(TipoDeCarro.AVIAO_JL_TONEL_A, doJm).isEmpty(), "a prova da cinta");
-	}
-
-	/** O papel do tipo na família jato_largo. */
-	private static Papel papel(TipoDeCarro t) {
-		if (JL.toneis().contains(t)) {
-			return Papel.TONEL;
-		}
-		for (int n : JL.comprimentos()) {
-			for (FamiliaDeAviao.Secao s : JL.secoes(n)) {
-				if (s.tipo() == t) {
-					return s.papel();
+		assertEquals(List.of(), AvioesBaseTest.cintas(TipoDeCarro.AVIAO_JL_TONEL_A, DesenhoDoModelo.cubos(TipoDeCarro.AVIAO_JL_TONEL_A)));
+		assertFalse(AvioesBaseTest.cintas(TipoDeCarro.AVIAO_JL_TONEL_A, doJm).isEmpty(), "a prova da cinta");
+		// a prova da fuligem: a máscara do destroço (a camada 4) no lugar da fuligem não sobe, nas faixas da casca de 45 px
+		TipoDeCarro t = TipoDeCarro.AVIAO_JL_TONEL_A;
+		BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
+		BufferedImage fuligem = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png").toFile());
+		BufferedImage destroco = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png").toFile());
+		assertEquals(List.of(), AvioesBaseTest.fuligemSobe(t + "", AvioesBaseTest.fuligemPelaAltura(t, fuligem, AvioesBaseTest.FULIGEM_FATOR, pintura)));
+		assertFalse(AvioesBaseTest.fuligemSobe("prova", AvioesBaseTest.fuligemPelaAltura(t, destroco, 2, pintura)).isEmpty(),
+				"a prova: a máscara do destroço não sobe");
+		// o teto da mancha grossa na casca de 45 px: o do jato médio na proporção do raio (a coroa alarga com ele), não da área (era
+		// 816); e a prova: o tonel da asa (o de maior mancha, 486) todo preto passa dele
+		TipoDeCarro asa = TipoDeCarro.AVIAO_JL_TONEL_ASA;
+		assertEquals(571, AvioesBaseTest.tetoDaMancha(asa), "o teto da mancha no jato largo");
+		BufferedImage pinturaDaAsa = ImageIO.read(TEXTURAS.resolve(asa.nome() + "_pintura.png").toFile());
+		BufferedImage preta = ImageIO.read(TEXTURAS.resolve(asa.nome() + "_ferrugem_5.png").toFile());
+		int f = AvioesBaseTest.FULIGEM_FATOR;
+		for (int v = 0; v < preta.getHeight(); v++) {
+			for (int u = 0; u < preta.getWidth(); u++) {
+				boolean visivel = true;
+				for (int k = 0; k < f * f && visivel; k++) {
+					visivel = (pinturaDaAsa.getRGB(f * u + k % f, f * v + k / f) >>> 24) != 0;
+				}
+				if (visivel) {
+					preta.setRGB(u, v, 0xFF282828);
 				}
 			}
 		}
-		throw new IllegalArgumentException(t + " sem papel no jato_largo");
-	}
-
-	/** A cinta (a do AvioesBaseTest, na casca de 45 px): só a face de fora, entre R - T + 0,2 e R - FUNDO_DA_CINTA, os cantos dentro. */
-	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos) {
-		List<String> p = new ArrayList<>();
-		int quantas = 0;
-		for (Cubo c : cubos) {
-			if (c.extra() == null || !c.extra().startsWith("extra_cinta")) {
-				continue;
-			}
-			quantas++;
-			for (String f : new String[] {"north", "south", "east", "west", "down"}) {
-				if (!c.nula(f)) {
-					p.add(t + "/" + c.nome() + ": a face " + f + " da cinta se desenha");
-				}
-			}
-			double[][] q = c.face("up");
-			double r = Math.hypot((q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4);
-			if (r < CASCA - ESPESSURA + 0.2 || r > CASCA - AvioesBaseTest.FUNDO_DA_CINTA + 1e-6) {
-				p.add(t + "/" + c.nome() + ": a face de fora da cinta a " + String.format(Locale.ROOT, "%.2f", r) + " px do eixo");
-				break;
-			}
-			for (double[] k : q) {
-				if (Math.hypot(k[0], k[1]) > CASCA - 0.2) {
-					p.add(t + "/" + c.nome() + ": um canto da cinta fora da casca");
-					break;
-				}
-			}
-		}
-		if (quantas == 0) {
-			p.add(t + ": sem a cinta");
-		}
-		return p;
+		assertTrue(AvioesBaseTest.maiorMancha(preta, a -> (a >>> 24) != 0 && (a & 255) <= 128) > AvioesBaseTest.tetoDaMancha(asa),
+				"a prova: o tonel da asa todo preto passa do teto");
 	}
 
 	// ============================================================================================ o espelho e os 3 painéis da asa
@@ -1165,93 +1136,363 @@ class InternacionalTest {
 		assertTrue((double) f[0] < -AvioesBaseTest.ENTRA_NO_CHAO, "a prova das guardas: " + f[0]);
 	}
 
-	// ============================================================================================ a fuligem do queimado
+	// ============================================================================================ a pintura 2 em meia resolução
 
 	/**
-	 * As faixas da fuligem pela altura na casca do jato largo (o AvioesBaseTest usa as do jato médio: acima das janelas, y de 14 a 26,
-	 * até 0,83 da casca de 31,5 px): as janelas na mesma altura (y 10), acima delas até 0,83 da casca de 45 px, abaixo de -6 a 6 e
-	 * embaixo, abaixo de -15 vezes 45/31,5.
+	 * A REFERÊNCIA da pintura 2: a variante cheia de cada seção com a pintura 2 em meia (1 bit, branco onde tem a variante), escrita pelo
+	 * gerador junto com as texturas (lab/veiculos/_jato_largo.py, escrever_referencia). Fica nos recursos do teste: não entra no jar.
 	 */
-	static final double ACIMA_ATE = 0.83 * CASCA;
-	static final double EMBAIXO = -15 * CASCA / 31.5;
+	private static final Path REFERENCIA = Path.of("src/test/resources/pintura2_cheia");
+	private static final String[] FACES = {"north", "south", "east", "west", "up", "down"};
 
 	@Test
-	void aFuligemDoQueimadoSobeNaCascaDoJatoLargo() throws IOException {
+	void aPintura2EmMeiaNaoJuntaCaixasEErraSoNaBorda() throws IOException {
+		// ⛑ 08/10/2026, a revisão do M4A2d: o texel da meia cobre 2 x 2 da pintura, e o jogo lê pelo texel mais perto. Com as caixas de UV
+		// em qualquer coordenada, o bloco juntava duas caixas: a cor 2 de uma placa vazava na vizinha (riscos nos cones do nariz e da
+		// cauda) e a beira da caixa ímpar ficava sem a cor (a emenda na deriva). Agora: nenhum bloco com duas caixas, a meia igual à
+		// cheia fora do bloco em que a cheia muda (a borda da faixa) ou com um buraco (o furo, o rasgo, o recorte), e a cor 2 nunca num
+		// bloco com buraco na seção com janela (o furo da janela; a moldura dos detalhes cobre a beira dele)
 		List<String> problemas = new ArrayList<>();
-		// o teto da mancha grossa do jato médio (400 texels na casca de 31,5 px), pela área da casca
-		int teto = (int) Math.round(AvioesBaseTest.FULIGEM_MANCHA * (CASCA / 31.5) * (CASCA / 31.5));
+		int secoes = 0;
 		for (TipoDeCarro t : JL.tipos()) {
-			BufferedImage fuligem = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_5.png").toFile());
 			BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
-			int mancha = AvioesBaseTest.maiorMancha(fuligem, a -> (a >>> 24) != 0 && (a & 255) <= 128);
-			String alturas = "";
-			if (papel(t).daFuselagem()) {
-				double[] f = fuligemPelaAltura(t, fuligem, AvioesBaseTest.FULIGEM_FATOR, pintura);
-				alturas = String.format(Locale.ROOT, "; acima das janelas %.1f%%, abaixo %.1f%%, embaixo %.1f%%, toda a casca %.1f%%", 100 * f[0],
-						100 * f[1], 100 * f[2], 100 * f[3]);
-				problemas.addAll(sobe(t + "", f));
+			Path p1 = TEXTURAS.resolve(t.nome() + "_pintura2_1.png");
+			if (!Files.exists(p1) || ImageIO.read(p1.toFile()).getWidth() == pintura.getWidth()) {
+				// sem a pintura 2, ou com ela cheia (o motor: 1 variante, a nacele)
+				continue;
 			}
-			System.out.println(String.format(Locale.ROOT, "[jato_largo, fuligem] %s: a maior mancha grossa %d texels (o teto, %d)%s", t, mancha, teto, alturas));
-			if (mancha > teto) {
-				problemas.add(t + ": a fuligem grossa numa mancha de " + mancha + " texels (o teto, " + teto + ")");
+			secoes++;
+			List<Cubo> cubos = DesenhoDoModelo.cubos(t);
+			int[][] dono = donos(cubos, pintura.getWidth(), pintura.getHeight());
+			problemas.addAll(blocosDeDuasCaixas(t + "", dono));
+			boolean janela = cubos.stream().anyMatch(c -> c.emPrefixo("vidro_"));
+			for (int k = 1; Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2_" + k + ".png")); k++) {
+				BufferedImage meia = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura2_" + k + ".png").toFile());
+				Path pr = REFERENCIA.resolve(t.nome() + "_pintura2_" + k + ".png");
+				if (!Files.exists(pr)) {
+					problemas.add(t + ", a variante " + k + ": sem a referência cheia (gere de novo: python lab/gera_carros.py " + t.nome() + ")");
+					continue;
+				}
+				BufferedImage cheia = ImageIO.read(pr.toFile());
+				if (2 * meia.getWidth() != pintura.getWidth() || 2 * meia.getHeight() != pintura.getHeight() || cheia.getWidth() != pintura.getWidth()
+						|| cheia.getHeight() != pintura.getHeight()) {
+					problemas.add(t + ", a variante " + k + ": a meia " + meia.getWidth() + " x " + meia.getHeight() + " e a referência " + cheia.getWidth()
+							+ " x " + cheia.getHeight() + " para a pintura " + pintura.getWidth() + " x " + pintura.getHeight());
+					continue;
+				}
+				int[] r = comparar(meia, cheia, pintura, dono);
+				System.out.println(String.format(Locale.ROOT, "[jato_largo, pintura 2] %s, a variante %d: %d texels com ela na cheia; a meia erra %d na"
+						+ " borda (a faixa, o buraco) e %d fora dela; a cor 2 em %d blocos com buraco", t, k, r[3], r[1], r[0], r[2]));
+				if (r[0] > 0) {
+					problemas.add(t + ", a variante " + k + ": " + r[0] + " texels da meia diferentes da cheia fora da borda");
+				}
+				if (janela && r[2] > 0) {
+					problemas.add(t + ", a variante " + k + ": a cor 2 em " + r[2] + " blocos com buraco (o furo da janela)");
+				}
 			}
 		}
+		assertEquals(6, secoes, "as seções com a pintura 2 em meia: o nariz, os dois tonéis, o tonel da asa, a cauda e a deriva");
 		assertEquals(List.of(), problemas);
-		// a prova: a máscara do destroço (a camada 4) no lugar da fuligem não sobe
-		TipoDeCarro t = TipoDeCarro.AVIAO_JL_TONEL_A;
+		// as provas, na cauda: o mapa das caixas 1 texel para o lado (as caixas em coordenada ímpar), a redução de antes da revisão (os 4
+		// texels da pintura opacos e 2 com a variante, sem olhar as caixas) e a cor 2 num bloco com o furo de uma janela
+		TipoDeCarro t = TipoDeCarro.AVIAO_JL_CAUDA;
 		BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
-		BufferedImage destroco = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png").toFile());
-		assertFalse(sobe("prova", fuligemPelaAltura(t, destroco, 2, pintura)).isEmpty(), "a prova: a máscara do destroço não sobe");
+		int[][] dono = donos(DesenhoDoModelo.cubos(t), pintura.getWidth(), pintura.getHeight());
+		int[][] torto = new int[dono.length][dono[0].length];
+		for (int v = 0; v < dono.length; v++) {
+			torto[v][0] = -1;
+			System.arraycopy(dono[v], 0, torto[v], 1, dono[v].length - 1);
+		}
+		assertFalse(blocosDeDuasCaixas("prova", torto).isEmpty(), "a prova: as caixas em coordenada ímpar");
+		BufferedImage cheia = ImageIO.read(REFERENCIA.resolve(t.nome() + "_pintura2_1.png").toFile());
+		int[] antes = comparar(reducaoDeAntes(cheia, pintura), cheia, pintura, dono);
+		System.out.println(String.format(Locale.ROOT, "[jato_largo, pintura 2] a prova, a redução de antes na faixa da cauda: erra %d fora da borda", antes[0]));
+		assertTrue(antes[0] > 0, "a prova: a redução de antes erra fora da borda");
+		BufferedImage meia = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura2_1.png").toFile());
+		int[] furo = blocoComBuraco(dono, pintura);
+		assertNotNull(furo, "um bloco com o furo de uma janela na cauda");
+		meia.setRGB(furo[0] / 2, furo[1] / 2, 0xFF808080);
+		assertTrue(comparar(meia, cheia, pintura, dono)[2] > 0, "a prova: a cor 2 num bloco com buraco");
 	}
 
-	private static List<String> sobe(String quem, double[] f) {
-		List<String> p = new ArrayList<>();
-		if (f[2] > AvioesBaseTest.FULIGEM_EMBAIXO) {
-			p.add(String.format(Locale.ROOT, "%s: a fuligem embaixo em %.1f%%", quem, 100 * f[2]));
+	/**
+	 * O mapa das faces na textura: em cada texel, a caixa de UV dona (o índice do primeiro cubo dela; -1 fora das faces que se desenham).
+	 * A peça que usa a caixa de outra (a forma amassada do mesmo tamanho) tem os mesmos retângulos: a mesma dona.
+	 */
+	private static int[][] donos(List<Cubo> cubos, int largura, int altura) {
+		int[][] dono = new int[altura][largura];
+		for (int[] linha : dono) {
+			Arrays.fill(linha, -1);
 		}
-		if (f[0] < 2 * f[1] + AvioesBaseTest.FULIGEM_SOBE) {
-			p.add(String.format(Locale.ROOT, "%s: a fuligem não sobe (acima das janelas %.1f%%, abaixo %.1f%%)", quem, 100 * f[0], 100 * f[1]));
-		}
-		return p;
-	}
-
-	/** A fuligem pela altura nas placas do casco (o meio da face de fora): {acima das janelas, abaixo, embaixo, toda a casca}. */
-	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura) throws IOException {
-		double[] com = new double[4];
-		double[] todos = new double[4];
-		for (Cubo c : DesenhoDoModelo.cubos(t)) {
-			if (!c.normal() || c.nula("up") || c.extra() != null || c.emPrefixo("vidro_")) {
-				continue;
+		Map<String, Integer> retangulos = new HashMap<>();
+		for (int i = 0; i < cubos.size(); i++) {
+			Cubo c = cubos.get(i);
+			List<int[]> rs = new ArrayList<>();
+			Integer d = null;
+			for (String f : FACES) {
+				if (c.nula(f)) {
+					continue;
+				}
+				JsonArray uv = c.faces().getAsJsonObject(f).getAsJsonArray("uv");
+				int[] r = {uv.get(0).getAsInt(), uv.get(1).getAsInt(), uv.get(2).getAsInt(), uv.get(3).getAsInt()};
+				if (r[2] <= r[0] || r[3] <= r[1]) {
+					continue;
+				}
+				rs.add(r);
+				Integer ja = retangulos.get(Arrays.toString(r));
+				d = d == null ? ja : d;
 			}
-			double[][] q = c.face("up");
-			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
-			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
-			if (Math.hypot(x, y) < CASCA - ESPESSURA) {
-				continue;
-			}
-			int faixa = y >= 14 && y <= ACIMA_ATE ? 0 : Math.abs(y) <= 6 ? 1 : y < EMBAIXO ? 2 : -1;
-			double w = Math.abs(c.ate()[0] - c.de()[0]);
-			double d = Math.abs(c.ate()[2] - c.de()[2]);
-			int u0 = Math.round(c.uv()[0] + (float) d);
-			int v0 = Math.round(c.uv()[1]);
-			for (int v = v0; v < v0 + (int) Math.round(d); v++) {
-				for (int u = u0; u < u0 + (int) Math.round(w); u++) {
-					if ((pintura.getRGB(u, v) >>> 24) == 0) {
-						continue;
-					}
-					int cx = u / fator;
-					int cy = v / fator;
-					boolean m = cx < camada.getWidth() && cy < camada.getHeight() && (camada.getRGB(cx, cy) >>> 24) != 0;
-					todos[3]++;
-					com[3] += m ? 1 : 0;
-					if (faixa >= 0) {
-						todos[faixa]++;
-						com[faixa] += m ? 1 : 0;
+			int qual = d == null ? i : d;
+			for (int[] r : rs) {
+				retangulos.put(Arrays.toString(r), qual);
+				for (int v = Math.max(0, r[1]); v < Math.min(altura, r[3]); v++) {
+					for (int u = Math.max(0, r[0]); u < Math.min(largura, r[2]); u++) {
+						if (dono[v][u] < 0) {
+							dono[v][u] = qual;
+						}
 					}
 				}
 			}
 		}
-		return new double[] {com[0] / Math.max(1, todos[0]), com[1] / Math.max(1, todos[1]), com[2] / Math.max(1, todos[2]),
-			com[3] / Math.max(1, todos[3])};
+		return dono;
+	}
+
+	/** Os blocos 2 x 2 da textura com texels de face de duas caixas de UV. */
+	private static List<String> blocosDeDuasCaixas(String quem, int[][] dono) {
+		int n = 0;
+		String primeiro = null;
+		for (int v = 0; v + 1 < dono.length; v += 2) {
+			for (int u = 0; u + 1 < dono[0].length; u += 2) {
+				int a = -1;
+				boolean duas = false;
+				for (int k = 0; k < 4; k++) {
+					int d = dono[v + k / 2][u + k % 2];
+					if (d >= 0) {
+						duas |= a >= 0 && d != a;
+						a = d;
+					}
+				}
+				if (duas) {
+					n++;
+					primeiro = primeiro == null ? u + "," + v : primeiro;
+				}
+			}
+		}
+		return n == 0 ? List.of() : List.of(quem + ": " + n + " blocos 2 x 2 com duas caixas de UV (o primeiro em " + primeiro + ")");
+	}
+
+	private static boolean temAVariante(BufferedImage cheia, int x, int y) {
+		return (cheia.getRGB(x, y) & 0xFFFFFF) != 0;
+	}
+
+	/**
+	 * A meia contra a cheia, nos texels de face opacos na pintura: {os erros fora da borda (o bloco da cheia todo igual e sem buraco: o
+	 * defeito), os erros na borda (o bloco em que a cheia muda ou com um buraco), os blocos com buraco e a cor 2 na meia, os texels com a
+	 * variante na cheia}.
+	 */
+	private static int[] comparar(BufferedImage meia, BufferedImage cheia, BufferedImage pintura, int[][] dono) {
+		int[] r = new int[4];
+		for (int v = 0; v + 1 < dono.length; v += 2) {
+			for (int u = 0; u + 1 < dono[0].length; u += 2) {
+				int com = 0;
+				int sem = 0;
+				boolean buraco = false;
+				for (int k = 0; k < 4; k++) {
+					int x = u + k % 2;
+					int y = v + k / 2;
+					if (dono[y][x] < 0) {
+						continue;
+					}
+					if ((pintura.getRGB(x, y) >>> 24) == 0) {
+						buraco = true;
+					} else if (temAVariante(cheia, x, y)) {
+						com++;
+					} else {
+						sem++;
+					}
+				}
+				boolean naMeia = (meia.getRGB(u / 2, v / 2) >>> 24) != 0;
+				r[2] += buraco && naMeia ? 1 : 0;
+				r[3] += com;
+				int erros = naMeia ? sem : com;
+				if (buraco || com > 0 && sem > 0) {
+					r[1] += erros;
+				} else {
+					r[0] += erros;
+				}
+			}
+		}
+		return r;
+	}
+
+	/** A redução de antes da revisão, feita aqui da cheia (a prova): o texel opaco onde os 4 da pintura são opacos e 2 ou mais têm a variante. */
+	private static BufferedImage reducaoDeAntes(BufferedImage cheia, BufferedImage pintura) {
+		BufferedImage r = new BufferedImage(cheia.getWidth() / 2, cheia.getHeight() / 2, BufferedImage.TYPE_INT_ARGB);
+		for (int v = 0; v < r.getHeight(); v++) {
+			for (int u = 0; u < r.getWidth(); u++) {
+				boolean todos = true;
+				int n = 0;
+				for (int k = 0; k < 4; k++) {
+					todos &= (pintura.getRGB(2 * u + k % 2, 2 * v + k / 2) >>> 24) != 0;
+					n += temAVariante(cheia, 2 * u + k % 2, 2 * v + k / 2) ? 1 : 0;
+				}
+				r.setRGB(u, v, todos && n >= 2 ? 0xFF808080 : 0);
+			}
+		}
+		return r;
+	}
+
+	/** O primeiro bloco 2 x 2 com um texel de face transparente na pintura (o furo de uma janela), ou null. */
+	private static int[] blocoComBuraco(int[][] dono, BufferedImage pintura) {
+		for (int v = 0; v + 1 < dono.length; v += 2) {
+			for (int u = 0; u + 1 < dono[0].length; u += 2) {
+				for (int k = 0; k < 4; k++) {
+					if (dono[v + k / 2][u + k % 2] >= 0 && (pintura.getRGB(u + k % 2, v + k / 2) >>> 24) == 0) {
+						return new int[] {u, v};
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	// ============================================================================================ o interior dentro da casca
+
+	/**
+	 * As peças da casca (as placas, os pedaços das portas, os vidros e os planos de dentro delas) e as de fora de propósito (a antena, a
+	 * carenagem da barriga, a ponta do radome e a saída da unidade auxiliar), pelo nome.
+	 */
+	private static final Pattern DA_CASCA = Pattern.compile("^(cone\\d+_|reto_|placa_|antena|carenagem_|radome_ponta|apu)");
+
+	@Test
+	void oInteriorFicaDentroDaCasca() throws IOException {
+		// ⛑ 08/10/2026, a revisão do M4A2d: a antepara da cauda (um quadrado de 80 x 80) saía até 14 px (0,8 m) para fora do cone nas 4
+		// diagonais, e o piso do nariz (80 px de largo) até 2,8 px de d = 56 a d = 71: nenhum canto de peça do interior (fora da casca, dos
+		// acessórios e das formas amassadas) passa do raio de fora do perfil no z dele
+		String py = Files.readString(Path.of("../../lab/veiculos/_jato_largo.py"), StandardCharsets.UTF_8);
+		double[][] nariz = perfil(py, "PERFIL_NARIZ");
+		double[][] cauda = perfil(py, "PERFIL_CAUDA");
+		Matcher l = Pattern.compile("(?m)^L_NARIZ, L_TONEL, L_TONEL_ASA, L_CAUDA = (\\d+), (\\d+), (\\d+), (\\d+)").matcher(py);
+		assertTrue(l.find(), "os comprimentos das seções no _jato_largo.py");
+		double zNariz = -Integer.parseInt(l.group(1)) / 2.0;
+		double zCauda = -Integer.parseInt(l.group(4)) / 2.0;
+		List<String> problemas = new ArrayList<>();
+		problemas.addAll(dentroDaCasca(TipoDeCarro.AVIAO_JL_NARIZ, DesenhoDoModelo.cubos(TipoDeCarro.AVIAO_JL_NARIZ), nariz, zNariz));
+		for (TipoDeCarro t : List.of(TipoDeCarro.AVIAO_JL_TONEL_A, TipoDeCarro.AVIAO_JL_TONEL_B, TipoDeCarro.AVIAO_JL_TONEL_ASA)) {
+			problemas.addAll(dentroDaCasca(t, DesenhoDoModelo.cubos(t), null, 0));
+		}
+		problemas.addAll(dentroDaCasca(TipoDeCarro.AVIAO_JL_CAUDA, DesenhoDoModelo.cubos(TipoDeCarro.AVIAO_JL_CAUDA), cauda, zCauda));
+		assertEquals(List.of(), problemas);
+		// as provas: um dos 4 pedaços da antepara de antes (de -40 a 0 em x e em y, no d = 92 da cauda) e a faixa da frente do piso de
+		// antes no nariz (80 px de largo no d = 56)
+		Cubo antepara = cubo("antepara_0", new float[] {-40, -40, (float) zCauda + 92}, new float[] {0, 0, (float) zCauda + 92}, "north");
+		assertFalse(dentroDaCasca(TipoDeCarro.AVIAO_JL_CAUDA, List.of(antepara), cauda, zCauda).isEmpty(), "a prova da antepara de antes");
+		Cubo piso = cubo("piso_0", new float[] {-40, -10, (float) zNariz + 56}, new float[] {40, -10, (float) zNariz + 64}, "up");
+		assertFalse(dentroDaCasca(TipoDeCarro.AVIAO_JL_NARIZ, List.of(piso), nariz, zNariz).isEmpty(), "a prova do piso de antes");
+	}
+
+	/** Um cubo da prova, no grupo "carro", com uma face só. */
+	private static Cubo cubo(String nome, float[] de, float[] ate, String face) {
+		JsonObject faces = new JsonObject();
+		faces.add(face, new JsonObject());
+		faces.getAsJsonObject(face).addProperty("texture", 0);
+		return new Cubo(nome, List.of(new Grupo("carro", new float[3], null)), de, ate, null, new float[3], faces, new float[2]);
+	}
+
+	/** O perfil do _jato_largo.py (a distância, o raio de fora, o centro do eixo; px): as tuplas de 'nome', com o R de lá. */
+	private static double[][] perfil(String py, String nome) {
+		Matcher r = Pattern.compile("(?m)^R = ([\\d.]+)").matcher(py);
+		assertTrue(r.find(), "o R no _jato_largo.py");
+		double raio = Double.parseDouble(r.group(1));
+		int i = py.indexOf("\n" + nome + " = ((");
+		assertTrue(i >= 0, nome + " no _jato_largo.py");
+		String corpo = py.substring(i, py.indexOf("))\n", i) + 2);
+		Matcher t = Pattern.compile("\\(([-\\d.]+), ([-\\d.]+|R), ([-\\d.]+)\\)").matcher(corpo);
+		List<double[]> pontos = new ArrayList<>();
+		while (t.find()) {
+			pontos.add(new double[] {Double.parseDouble(t.group(1)), t.group(2).equals("R") ? raio : Double.parseDouble(t.group(2)),
+				Double.parseDouble(t.group(3))});
+		}
+		assertTrue(pontos.size() >= 5, nome + ": " + pontos.size() + " pontos");
+		return pontos.toArray(new double[0][]);
+	}
+
+	/** O raio de fora e o centro do perfil na distância d (o np.interp do _jato_largo.py: fora das pontas, a ponta). */
+	private static double[] noPerfil(double[][] perfil, double d) {
+		if (d <= perfil[0][0]) {
+			return new double[] {perfil[0][1], perfil[0][2]};
+		}
+		for (int i = 1; i < perfil.length; i++) {
+			if (d <= perfil[i][0]) {
+				double f = (d - perfil[i - 1][0]) / (perfil[i][0] - perfil[i - 1][0]);
+				return new double[] {perfil[i - 1][1] + f * (perfil[i][1] - perfil[i - 1][1]), perfil[i - 1][2] + f * (perfil[i][2] - perfil[i - 1][2])};
+			}
+		}
+		double[] u = perfil[perfil.length - 1];
+		return new double[] {u[1], u[2]};
+	}
+
+	/**
+	 * Os cantos das peças do interior (nem da casca, nem dos acessórios, nem das formas amassadas) fora do raio de fora do perfil no z
+	 * deles ('perfil' null: o tonel, a CASCA em volta do eixo).
+	 */
+	private static List<String> dentroDaCasca(TipoDeCarro t, List<Cubo> cubos, double[][] perfil, double zRef) {
+		List<String> p = new ArrayList<>();
+		int conferidas = 0;
+		for (Cubo c : cubos) {
+			if (c.forma() > 0 || c.extra() != null || DA_CASCA.matcher(c.nome()).find()) {
+				continue;
+			}
+			conferidas++;
+			double pior = 0;
+			for (double[] q : c.cantos()) {
+				double[] rc = perfil == null ? new double[] {CASCA, 0} : noPerfil(perfil, q[2] - zRef);
+				pior = Math.max(pior, Math.hypot(q[0], q[1] - rc[1]) - rc[0]);
+			}
+			if (pior > 0.01) {
+				p.add(String.format(Locale.ROOT, "%s/%s: um canto %.2f px fora da casca", t, c.nome(), pior));
+			}
+		}
+		if (conferidas == 0) {
+			p.add(t + ": nenhuma peça do interior");
+		}
+		return p;
+	}
+
+	// ============================================================================================ o profundor
+
+	/** A envergadura do profundor (m): a ponta em s = 152 com o diedro de 6 graus, 151,2 px do eixo (o 767 tem 18,6 e o A330, 19,4). */
+	static final double PROFUNDOR = 18.9;
+
+	@Test
+	void oProfundorTemAEnvergaduraDoDesenho() {
+		// ⛑ 08/10/2026, a revisão do M4A2d: a doc dizia 19,4 m, e o desenho dá 18,9 (nenhum teste media o profundor). A ±3%, como o
+		// plano pede das medidas contra a referência
+		for (int n : JL.comprimentos()) {
+			double e = largura(montar(n, 3, new Montagem.Pose(0.5, 64, 0.5, 180, 0, 0)), Papel.PROFUNDOR, false);
+			System.out.println(String.format(Locale.ROOT, "[jato_largo] %d tonéis: o profundor de %.3f m (o desenho, %.1f; %+.2f%%)", n, e, PROFUNDOR,
+					100 * (e / PROFUNDOR - 1)));
+			assertEquals(PROFUNDOR, e, PROFUNDOR * 0.03, n + " tonéis: a envergadura do profundor");
+		}
+		// a prova: o profundor de um lado só
+		double meio = largura(montar(4, 3, new Montagem.Pose(0.5, 64, 0.5, 180, 0, 0)), Papel.PROFUNDOR, true);
+		assertTrue(Math.abs(meio / PROFUNDOR - 1) > 0.03, "a prova do profundor: " + meio);
+	}
+
+	/** A largura de ponta a ponta (blocos, m) do desenho das seções do papel ('esquerda': só as do lado esquerdo). */
+	private static double largura(Aviao a, Papel papel, boolean esquerda) {
+		double x0 = Double.MAX_VALUE;
+		double x1 = -Double.MAX_VALUE;
+		for (int i = 0; i < a.secoes().size(); i++) {
+			FamiliaDeAviao.Secao s = a.partes().get(i).secao();
+			if (s.papel() != papel || esquerda && s.lado() >= 0) {
+				continue;
+			}
+			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(a.secoes().get(i))) {
+				x0 = Math.min(x0, k.p()[0]);
+				x1 = Math.max(x1, k.p()[0]);
+			}
+		}
+		return x1 - x0;
 	}
 }

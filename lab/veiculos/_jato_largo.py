@@ -24,14 +24,16 @@ os mesmos nas duas, e o de fora é um tipo para cada envergadura (AVIAO_JL_ASA_E
 20). A aleta (o acessório "ponta_curva_cima"/"_baixo", o mesmo nome do jato_medio, que a Montagem liga pelo lado) é só da asa longa.
 A envergadura de cada variante sai no FamiliasInternacionais.envergadura (a regra da vizinha da parte e2).
 
-*** A TEXTURA (a crítica, 3, e o plano, 7.1; o teto da parte, 16 MB: medido 15,96 MB) ***
+*** A TEXTURA (a crítica, 3, e o plano, 7.1; o teto da parte, 16 MB: medido 15,77 MB em 08/10/2026, depois da revisão) ***
 - as peças planas grandes (as asas, o profundor, a deriva) e o MOTOR em MEIA ESCALA (a textura a um quarto; o motor não tem janela
   nem letra: a nacele lisa é a peça grande sem detalhe fino);
 - a PINTURA 2 em meia resolução na fuselagem e na deriva (a faixa e a barriga são manchas grandes: um quarto da memória de cada
-  variante; o jogo lê a textura pelo u e o v de 0 a 1, como as camadas 4 e 5 da ferrugem): sem ela, a família teria 19,2 MB;
-- as peças iguais dividindo a caixa de UV (as rodas, as pernas, os eixos, o piso, as poltronas, as cintas, a antepara e a divisória
-  em 4 pedaços); o vidro de cada placa cortado no retângulo dos furos; a carenagem da barriga só onde a asa não a esconde;
-- o tonel da asa numa textura de 768 de largura (as placas de 152 px empacotam 12% melhor);
+  variante; o jogo lê a textura pelo u e o v de 0 a 1, como as camadas 4 e 5 da ferrugem), com as caixas de UV em coordenadas pares
+  (realinhar: o bloco 2 x 2 nunca junta duas caixas) e a redução bloco a bloco (pintura2_em_meia_resolucao): sem ela, 18,9 MB;
+- as peças iguais dividindo a caixa de UV (as rodas, as pernas, os eixos, o piso, as poltronas, as cintas, a divisória em 4 pedaços e
+  as faixas de cima e de baixo da antepara); o vidro de cada placa cortado no retângulo dos furos; a carenagem da barriga só onde a
+  asa não a esconde;
+- a largura da textura de cada seção com a pintura 2 em meia, a que dá a menor com as caixas pares (LARGURA);
 - a metade das marcas dos amassados (MARCAS: a seção do widebody tem o dobro das peças da do jato médio);
 - as variantes da pintura 2 são as mínimas que os esquemas pedem (2 no casco, 4 na deriva, 1 na nacele: o plano pedia 3 e 6).
 
@@ -125,12 +127,15 @@ def preparar(m, papel, meia=False):
         m.antes_de_empacotar = av.meia_escala
     if papel in ("nariz", "fuselagem", "cauda", "deriva"):
         # a pintura 2 em meia resolução (a crítica, 3: um quarto da memória de cada variante; as 4 da deriva eram 43% da textura
-        # dela), depois da arte do _aviao.py. O motor fica com a dele (1 variante, a nacele)
+        # dela), depois da arte do _aviao.py. O motor fica com a dele (1 variante, a nacele). Antes da arte, as caixas de UV vão
+        # para coordenadas pares (realinhar): o texel da meia nunca junta duas caixas
         pos = m.pos_pintura
 
         def pos_pintura(mm, pos=pos):
+            realinhar(mm)
             pos(mm)
             pintura2_em_meia_resolucao(mm)
+            escrever_referencia(mm)
         m.pos_pintura = pos_pintura
     return m
 
@@ -156,33 +161,190 @@ def forma_propria(pecas, zona, forma, m, meio):
     return [c for c in saida if c.get("classe") != "adesivo" or (zlib.crc32(f"marca/{m.nome}/{c['nome']}".encode("utf-8")) & 0xFFFF) < MARCAS * 0x10000]
 
 
-# a pintura 2 reduzida: o texel cobre 2 x 2 da pintura, opaco onde os 4 são opacos na pintura e 2 ou mais têm a variante (a borda da
-# faixa anda até 1 px; a janela, com a moldura de 1 px nos detalhes, nunca recebe a cor 2)
+# ⛑ 08/10/2026 (a revisão do M4A2d): A PINTURA 2 EM MEIA RESOLUÇÃO. O texel da meia cobre 2 x 2 da pintura, e o jogo lê pelo texel
+# mais perto (o mesmo a 10 e a 40 m). Antes, as caixas de UV ficavam em qualquer coordenada, e o bloco 2 x 2 juntava texels de duas
+# caixas vizinhas no PNG: a cor 2 de uma placa vazava na vizinha (riscos azuis no branco e brancos no azul nos cones do nariz e da
+# cauda, de 1 a 20% a mais na faixa) e a borda de uma caixa ímpar ficava sem a cor (a emenda cinza na deriva, 10% de buracos). Agora:
+# - REALINHAR: as caixas de UV dessas seções vão para coordenadas PARES, cada uma num bloco 2 x 2 só dela (o empacotar numa grade de
+#   meia resolução; a caixa de largura ímpar paga a coluna de folga). Nenhum bloco junta duas caixas;
+# - o texel da meia olha só os texels de FACE do bloco (os da folga, que o jogo nunca lê, não contam) e fica opaco se a metade ou mais
+#   deles tem a variante, e só se nenhum deles é transparente na pintura (o furo da janela, a beira rasgada: a cor 2 nunca cai num
+#   buraco; a moldura de 1 px dos detalhes cobre a beira da janela), a não ser o buraco escondido (m.p2_escondido: na deriva, o
+#   recorte da planta debaixo da barra do bordo de ataque e por cima do leme). Assim a meia só erra no bloco em que a variante cheia
+#   muda (a borda da faixa, até 1 px) ou que tem um buraco: o InternacionalTest compara com a cheia (escrever_referencia) e não aceita
+#   erro fora disso.
 PINTURA2_FATOR = 2
+# a LARGURA da textura de cada seção com a pintura 2 em meia (px; a altura, a que couber, em múltiplos de 16): a de menor textura com
+# as caixas em coordenadas pares, medida de 256 a 1024 (08/10/2026; o tonel da asa era 768: com as caixas pares, 416 x 272 dá 8% a
+# menos que 768 x 160). As outras seções ficam em 512. Proposta do agente
+LARGURA = {"nariz": 640, "tonel": 704, "tonel_asa": 416, "cauda": 512, "deriva": 352}
+# a variante cheia de cada seção com a pintura 2 em meia (1 bit: tem ou não tem), a referência do InternacionalTest (fora do mod:
+# os testes não entram no jar)
+REFERENCIA = os.path.join(_LAB, os.pardir, "mods", "carros", "src", "test", "resources", "pintura2_cheia")
+
+
+def _empacotar_par(cubos, largura, ordem):
+    """O am.empacotar_mapa (o dos aviões: só as faces que se desenham pedem lugar) numa grade de MEIA resolução: a caixa começa em
+    coordenada par e ocupa os blocos 2 x 2 que as faces dela tocam (a face de medida ímpar paga a folga até o par). Devolve a altura
+    usada (px da textura)."""
+    meia = largura // 2
+    alto_max = 2048
+    ocupado = np.zeros((alto_max, meia), bool)
+    usado = 0
+    for c in sorted(cubos, key=av.am.ORDENS[ordem]):
+        rs = av.am.retangulos_das_faces(c)
+        if not rs:
+            c["uv"] = [0, 0]
+            continue
+        du0 = min(r[0] for r in rs)
+        dv0 = min(r[1] for r in rs)
+        celulas = []
+        for du, dv, rw, rh in rs:
+            a, b = du - du0, dv - dv0
+            celulas.append((a // 2, b // 2, -(-(a + rw) // 2) - a // 2, -(-(b + rh) // 2) - b // 2))
+        larg = max(x + w for x, _, w, _ in celulas)
+        alt = max(y + h for _, y, _, h in celulas)
+        if larg > meia:
+            raise ValueError(f"o cubo {c['nome']} pede {2 * larg} de largura na textura (o modelo tem {largura})")
+        lim = min(alto_max, usado + alt + 1)
+        integ = np.zeros((lim + 1, meia + 1), np.int32)
+        integ[1:, 1:] = ocupado[:lim].cumsum(0).cumsum(1)
+        livre = np.ones((lim - alt + 1, meia - larg + 1), bool)
+        for x, y, w, h in celulas:
+            y0 = np.arange(lim - alt + 1)[:, None] + y
+            x0 = np.arange(meia - larg + 1)[None, :] + x
+            livre &= (integ[y0 + h, x0 + w] - integ[y0, x0 + w] - integ[y0 + h, x0] + integ[y0, x0]) == 0
+        pos = np.argwhere(livre)
+        v, u = (int(pos[0][0]), int(pos[0][1])) if len(pos) else (usado, 0)
+        for x, y, w, h in celulas:
+            ocupado[v + y:v + y + h, u + x:u + x + w] = True
+        c["uv"] = [2 * u - du0, 2 * v - dv0]
+        usado = max(usado, v + alt)
+    return 2 * usado
+
+
+def realinhar(m):
+    """As caixas de UV em coordenadas PARES (o _empacotar_par, nas mesmas quatro ordens do am.empacotar, com a de menor altura) e a
+    pintura de novo (o am.pintar: a arte de cada face sai do nome dela, não do lugar no PNG; a mesma de antes, em outro lugar). Só as
+    seções com a pintura 2 em meia passam por aqui (o gera_carros.gerar já empacotou e pintou: o _aviao.py e o amassados.py não
+    mudam, e os outros tipos saem byte a byte iguais)."""
+    proprios = [c for c in m.cubos if "uv_de" not in c]
+    melhor = None
+    for ordem in ("alto", "contorno", "largo", "maior_ret"):
+        usado = _empacotar_par(proprios, m.lado, ordem)
+        if melhor is None or usado < melhor[0]:
+            melhor = (usado, [list(c["uv"]) for c in proprios])
+    for c, uv in zip(proprios, melhor[1]):
+        c["uv"] = uv
+    for c in m.cubos:
+        if "uv_de" in c:
+            dono = c["uv_de"]
+            while "uv_de" in dono:
+                dono = dono["uv_de"]
+            c["uv"] = list(dono["uv"])
+    m.linhas_usadas = melhor[0]
+    m.altura_textura = max(16, -(-melhor[0] // 16) * 16)
+    m.texturas = av.am.pintar(m, av.gc)
+
+
+def mascara_das_faces(m):
+    """Os texels de FACE do PNG (as regiões das faces que se desenham, dos cubos com a caixa própria) e, em cada um, o índice do
+    cubo dono (-1 fora das faces)."""
+    H, W = m.texturas[0].shape[:2]
+    dono = np.full((H, W), -1, np.int32)
+    for i, c in enumerate(m.cubos):
+        if "uv_de" in c:
+            continue
+        reg = av.gc.regioes(c)
+        for f, mat in c["faces"].items():
+            if mat == "nada" or av.gc.face_nula(c, f):
+                continue
+            u0, v0, u1, v1 = reg[f]
+            if u1 > u0 and v1 > v0:
+                dono[v0:v1, u0:u1] = i
+    return dono
+
+
+def buracos_escondidos(m):
+    """Os texels do PNG em que o m.p2_escondido (a função do ponto da face, no tamanho de verdade) diz que um buraco da pintura fica
+    escondido (a cor 2 pode passar nele); sem a função, nenhum."""
+    H, W = m.texturas[0].shape[:2]
+    saida = np.zeros((H, W), bool)
+    fn = getattr(m, "p2_escondido", None)
+    if fn is None:
+        return saida
+    for c in m.cubos:
+        if "uv_de" in c:
+            continue
+        reg = av.gc.regioes(c)
+        for f, mat in c["faces"].items():
+            if mat == "nada" or av.gc.face_nula(c, f):
+                continue
+            u0, v0, u1, v1 = reg[f]
+            if u1 <= u0 or v1 <= v0:
+                continue
+            P, _ = av.pontos_da_face(c, f)
+            saida[v0:v1, u0:u1] = fn(P[:v1 - v0, :u1 - u0] * m.escala)
+    return saida
 
 
 def pintura2_em_meia_resolucao(m):
-    """As variantes da pintura 2 (m.pintura2_variantes, do pos_pintura do _aviao.py) em meia resolução: o L é a média dos texels com
-    a variante (o tom da pintura, que o jogo tinge com a cor 2)."""
+    """As variantes da pintura 2 (m.pintura2_variantes, do pos_pintura do _aviao.py) em meia resolução, bloco a bloco (o comentário
+    de cima): o L é a média dos texels com a variante (o tom da pintura, que o jogo tinge com a cor 2). Guarda as cheias em
+    m.pintura2_cheias (a referência do teste)."""
     base = m.texturas[0]
-    opaco = base[..., 3] > 0
-    reduzidas = []
     f = PINTURA2_FATOR
+    H, W = base.shape[:2]
+    h, w = H // f, W // f
+
+    def blocos(a):
+        return a[:f * h, :f * w].reshape(h, f, w, f)
+    dono = mascara_das_faces(m)
+    rosto = blocos(dono >= 0)
+    # o realinhar garante: nenhum bloco com texels de face de dois cubos
+    d = blocos(dono)
+    menor = np.where(rosto, d, np.iinfo(np.int32).max).min(axis=(1, 3))
+    maior = np.where(rosto, d, -1).max(axis=(1, 3))
+    if (rosto.any(axis=(1, 3)) & (menor != maior)).any():
+        raise ValueError(f"{m.nome}: um bloco 2 x 2 da pintura 2 junta duas caixas de UV (o realinhar)")
+    opaco = rosto & blocos(base[..., 3] > 0)
+    # os BURACOS (o texel de face transparente na pintura: o furo da janela, a beira rasgada, o recorte da planta): o texel da meia que
+    # toca um fica sem a cor 2 (a moldura de 1 px dos detalhes cobre a beira da janela), a não ser no buraco ESCONDIDO (m.p2_escondido,
+    # pelo ponto: na deriva, o recorte dentro da planta, debaixo da barra do bordo de ataque ou por cima do leme), que não conta. Sem
+    # isso, a dobradiça do leme saía num tracejado claro no meio da cor da cauda; com todo recorte valendo, a cor 2 passava 1 texel na
+    # frente da barra do bordo de ataque, em dentes
+    buraco = rosto & ~opaco & ~blocos(buracos_escondidos(m))
+    conta = opaco.sum(axis=(1, 3))
+    valido = (conta > 0) & ~buraco.any(axis=(1, 3))
+    reduzidas = []
     for v in m.pintura2_variantes:
-        H, W = v.shape[:2]
-        h, w = H // f, W // f
-        todos = opaco[:f * h, :f * w].reshape(h, f, w, f).all(axis=(1, 3))
-        marca = (v[:f * h, :f * w, 3] > 0).reshape(h, f, w, f)
+        marca = blocos(v[..., 3] > 0) & rosto
         n = marca.sum(axis=(1, 3))
-        soma = (v[:f * h, :f * w, 0].astype(float).reshape(h, f, w, f) * marca).sum(axis=(1, 3))
-        ok = todos & (n >= 2)
+        soma = (blocos(v[..., 0]).astype(float) * marca).sum(axis=(1, 3))
+        ok = valido & (2 * n >= conta)
         val = np.clip(np.round(soma / np.maximum(n, 1)), 0, 255).astype(np.uint8)
         out = np.zeros((h, w, 4), np.uint8)
         for i in range(3):
             out[..., i] = np.where(ok, val, 0)
         out[..., 3] = np.where(ok, 255, 0)
         reduzidas.append(out)
+    m.pintura2_cheias = m.pintura2_variantes
     m.pintura2_variantes = reduzidas
+
+
+def escrever_referencia(m):
+    """A variante cheia (m.pintura2_cheias) de cada k em REFERENCIA/<tipo>_pintura2_<k>.png, 1 bit (branco: tem a variante); as de
+    k a mais, de antes, saem."""
+    from PIL import Image
+    os.makedirs(REFERENCIA, exist_ok=True)
+    cheias = getattr(m, "pintura2_cheias", [])
+    for k, v in enumerate(cheias, 1):
+        Image.fromarray(np.where(v[..., 3] > 0, 255, 0).astype(np.uint8), "L").convert("1").save(
+            os.path.join(REFERENCIA, f"{m.nome}_pintura2_{k}.png"), optimize=True)
+    for k in range(len(cheias) + 1, 16):
+        velho = os.path.join(REFERENCIA, f"{m.nome}_pintura2_{k}.png")
+        if os.path.exists(velho):
+            os.remove(velho)
 
 
 def zona_do_casco(k, z0, z1, frente, tras):
@@ -198,14 +360,17 @@ def caixas_do_cilindro(z0, z1, cy=0.0, r=R):
     return av.caixas_do_cilindro(z0, z1, cy, r)
 
 
-def piso(m, z0, z1, nome="piso"):
-    """O piso da cabine (na soleira): faixas de 8 px que dividem a caixa de UV."""
-    meia = math.floor(math.sqrt((R - T) ** 2 - SOLEIRA ** 2)) - 1
+def piso(m, z0, z1, nome="piso", perfil=None, z_ref=0.0):
+    """O piso da cabine (na soleira): faixas de 8 px que dividem a caixa de UV. Com o 'perfil' (o do nariz ou o da cauda; 'z_ref':
+    o z da distância 0 dele), cada faixa cabe dentro da casca na ponta mais estreita dela (⛑ 08/10/2026, a revisão: no nariz, o piso
+    de 80 px saía até 2,8 px para fora do cone, de d = 56 a d = 71)."""
     z = z0
     i = 0
     while z < z1 - 1e-6:
         passo = min(8, z1 - z)
-        av.peca(m, f"{nome}_{i}", (0, SOLEIRA, z + passo / 2), (2 * meia, 0, passo), None, {"c": "interior_aviao"}, uv=f"piso/{passo}")
+        pontos = [(R, 0.0)] if perfil is None else [_no_perfil(perfil, zz - z_ref) for zz in (z, z + passo / 2, z + passo)]
+        meia = math.floor(min(math.sqrt((r - T) ** 2 - (SOLEIRA - c) ** 2) for r, c in pontos)) - 1
+        av.peca(m, f"{nome}_{i}", (0, SOLEIRA, z + passo / 2), (2 * meia, 0, passo), None, {"c": "interior_aviao"}, uv=f"piso/{passo}x{meia}")
         z += passo
         i += 1
 
@@ -254,10 +419,31 @@ def vidros(m, pecas):
 
 
 def plano_dividido(m, nome, centro, larg, alto, face, uv):
-    """Um plano liso do interior (a antepara, a divisória: a cor lisa com o grão) em 4 pedaços iguais que dividem a caixa de UV."""
+    """Um plano liso do interior (a divisória do nariz: a cor lisa com o grão) em 4 pedaços iguais que dividem a caixa de UV."""
     cx, cy, cz = centro
     for i, (dx, dy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
         av.peca(m, f"{nome}_{i}", (cx + dx * larg / 4, cy + dy * alto / 4, cz), (larg / 2, alto / 2, 0), None, {face: "interior_aviao"}, uv=uv)
+
+
+# a altura das faixas da antepara (px)
+ANTEPARA_FAIXA = 8
+
+
+def antepara(m, z_ref, d):
+    """A ANTEPARA de pressão (o fundo da cabine, atrás da última fileira) na distância 'd' do PERFIL_CAUDA ('z_ref': o z da distância
+    0): um disco em degraus, faixas de pé de ANTEPARA_FAIXA px de alto (a face "n", para a cabine) centradas no eixo do cone ali,
+    cada uma da largura que cabe dentro da casca (o raio de dentro, menos meio px) na beira mais longe do eixo; as faixas de cima e
+    de baixo do mesmo tamanho dividem a caixa de UV. ⛑ 08/10/2026, a revisão: o quadrado de 80 x 80 saía de 12 a 14 px (0,8 m)
+    para fora do cone da cauda nas quatro diagonais, à vista de todo lado."""
+    r, cy = _no_perfil(PERFIL_CAUDA, d)
+    dentro = r - T - 0.5
+    j = 0
+    while (j + 1) * ANTEPARA_FAIXA <= dentro:
+        meia = math.floor(math.sqrt(dentro ** 2 - ((j + 1) * ANTEPARA_FAIXA) ** 2))
+        for s, lado in ((-1, "b"), (1, "c")):
+            av.peca(m, f"antepara_{j}{lado}", (0, cy + s * (j + 0.5) * ANTEPARA_FAIXA, z_ref + d), (2 * meia, ANTEPARA_FAIXA, 0), None,
+                    {"n": "interior_aviao"}, uv=f"antepara/{meia}")
+        j += 1
 
 
 def cinta(m, z, lado):
@@ -325,7 +511,7 @@ def nariz(nome):
     """O NARIZ (11 m): o radome, a cabine com os vidros, o anel reto com as portas 1E e 1D (abrem: os grupos "porta_esquerda" e
     "porta_direita", a dobradiça na frente) e duas janelas, o trem do nariz (acessório "trem", e o quebrado), o escorregador
     (acessório) e a cinta de trás. A origem: o eixo, no meio do comprimento."""
-    m = av.gc.Modelo(nome, lado=512)
+    m = av.gc.Modelo(nome, lado=LARGURA["nariz"])
     preparar(m, "nariz")
     zp = -L_NARIZ / 2
     zt = L_NARIZ / 2
@@ -384,7 +570,7 @@ def nariz(nome):
     for c in cascos:
         c["pintavel"] = True
     vidros(m, [c for c in cascos if c in m.cubos])
-    piso(m, zp + 56, zt)
+    piso(m, zp + 56, zt, perfil=PERFIL_NARIZ, z_ref=zp)
     poltronas(m, zp + PORTA_1[1] + 2, zt)
     plano_dividido(m, "divisoria", (0, SOLEIRA + 18, zp + 80), 64, 36, "n", "divisoria")
     av.peca(m, "painel", (0, SOLEIRA + 9, zp + 50), (32, 8, 6), None, {"c": "interior_aviao", "n": "interior_aviao", "s": "interior_aviao"})
@@ -441,7 +627,7 @@ def tonel(nome, variante="a"):
     """O TONEL (6,5 m): o pedaço reto da fuselagem, de 3 a 5 por avião (o comprimento). Duas variantes (a crítica, 12), "a" e "b":
     as janelas cegas em lugares diferentes, a porta do porão só na "b" (a linha, do lado direito) e a antena de cima; a montagem
     ainda gira o tonel 180 graus em parte das vezes."""
-    m = av.gc.Modelo(nome, lado=512)
+    m = av.gc.Modelo(nome, lado=LARGURA["tonel"])
     preparar(m, "fuselagem")
     z0, z1 = -L_TONEL / 2, L_TONEL / 2
     a = m.arte
@@ -480,9 +666,8 @@ def tonel_asa(nome):
     """O TONEL DA ASA (11 m): o tonel reto com a carenagem da barriga (a raiz da asa entra nela), a porta 2 de cada lado (a linha, à
     frente da asa), o TREM PRINCIPAL de truque de 4 rodas (os acessórios "trem_e" e "trem_d": a perna, a viga do truque, os dois eixos
     e as quatro rodas de cada lado; os pneus e os aros nos grupos "rodas_e/_d" e "aros_e/_d"; e o quebrado de cada lado) e as cintas.
-    A origem dele é o meio do avião (z = 0). A textura tem 768 de largura (as placas do meio, de 152 px de comprido, empacotam 12%
-    melhor que em 512)."""
-    m = av.gc.Modelo(nome, lado=768)
+    A origem dele é o meio do avião (z = 0). A textura na largura da LARGURA (416)."""
+    m = av.gc.Modelo(nome, lado=LARGURA["tonel_asa"])
     preparar(m, "fuselagem")
     z0, z1 = -L_TONEL_ASA / 2, L_TONEL_ASA / 2
     a = m.arte
@@ -572,7 +757,7 @@ PORTA_4 = (26, 43)
 def cauda(nome):
     """A CAUDA (13,5 m): o anel reto com a porta 4 (a linha, dos dois lados) e as últimas janelas, o cone que sobe, a saída da
     unidade auxiliar e a cinta da frente. A deriva e os profundores são seções à parte."""
-    m = av.gc.Modelo(nome, lado=512)
+    m = av.gc.Modelo(nome, lado=LARGURA["cauda"])
     preparar(m, "cauda")
     zj = -L_CAUDA / 2
     a = m.arte
@@ -605,9 +790,9 @@ def cauda(nome):
     av.peca(m, "apu", (0, PERFIL_CAUDA[-1][2], zj + PERFIL_CAUDA[-1][0] + 1), (8, 8, 2), None,
             {"s": "escape", "c": "escape", "b": "escape", "l": "escape", "o": "escape"}, zona="traseira")
     vidros(m, pecas)
-    piso(m, zj, zj + 90)
+    piso(m, zj, zj + 90, perfil=PERFIL_CAUDA, z_ref=zj)
     poltronas(m, zj + PORTA_4[1] + 2, zj + 90)
-    plano_dividido(m, "antepara", (0, 0, zj + 92), 80, 80, "n", "antepara")
+    antepara(m, zj, 92)
     cinta(m, zj, "frente")
     av.grupos_do_carro(m)
     m.caixas = av.caixas_do_cone(PERFIL_CAUDA, zj, L_CAUDA / 2) + [av.nucleo()]
@@ -763,8 +948,9 @@ def caixas_da_aleta(p):
 
 
 def planta_do_profundor():
-    """O profundor (19,4 m de envergadura, a corda de 5,25 a 2 m, a flecha de 32 graus): a raiz em s = 10 (dentro do cone da cauda),
-    a ponta em s = 152; z a partir da junta da frente da cauda."""
+    """O profundor (18,9 m de envergadura: a ponta a 10 + 142 cos 6° = 151,2 px do eixo; o 767 tem 18,6 e o A330, 19,4; ⛑ 08/10/2026,
+    a revisão: o texto dizia 19,4), a corda de 5,25 a 2 m, a flecha de 32 graus: a raiz em s = 10 (dentro do cone da cauda), a ponta
+    em s = 152; z a partir da junta da frente da cauda."""
     s0, s1 = 10, 152
     le0 = 124.0
     le1 = _reta(s0, le0, s1, 32.0)
@@ -809,7 +995,7 @@ def planta_da_deriva():
 def deriva(nome):
     """A DERIVA (8,5 m acima da coroa): as duas peles de pé, o bordo de ataque, o leme de direção, a tampa do topo. A pintura 2: os 4
     padrões do jato médio (a inteira, a diagonal, a ponta, a dividida em pé)."""
-    m = av.gc.Modelo(nome, lado=512)
+    m = av.gc.Modelo(nome, lado=LARGURA["deriva"])
     preparar(m, "deriva")
     y0, y1, le0, le1, te0, te1 = planta_da_deriva()
     zmin, zmax = math.floor(min(le0, le1)), math.ceil(max(te0, te1))
@@ -834,6 +1020,10 @@ def deriva(nome):
     def cc(P):
         lo, hi = le(P[..., 1]), te(P[..., 1])
         return (P[..., 2] - lo) / np.maximum(1e-6, hi - lo)
+    # o recorte das peles e da tampa dentro da planta fica escondido (de le a le + 1, debaixo da barra do bordo de ataque, que vai de
+    # le a le + 4 por fora das peles; da dobradiça + 2 ao bordo de fuga, por cima do leme): a pintura 2 em meia passa a cor no texel
+    # que cabe inteiro ali (o texel da meia escala tem 2 px: meio texel de cada lado do ponto)
+    m.p2_escondido = lambda P: (P[..., 2] - m.escala / 2 >= le(P[..., 1])) & (P[..., 2] + m.escala / 2 <= te(P[..., 1]))
     a.padroes = [lambda P: np.ones(P.shape[:2], bool),
                  lambda P: cc(P) >= (1 - hn(P)) * 0.55,
                  lambda P: hn(P) >= 0.66,
