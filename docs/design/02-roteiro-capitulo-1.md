@@ -582,6 +582,9 @@ cada um com fotos:
   vitrines e as cenas num mundo só). Para o dono: o queimado (o fogo das cenas já liga, e ele ainda não viu), a P1 (a textura: as
   partes mediram 11,87 + 12,78 + 8,84 + 15,77 + 2,39 = ~51,7 MB, contra os 60 pedidos; o turbo-hélice passa 0,40 MB do teto dele), a
   escada do pátio na porta aberta do jato regional e o nariz enterrado fora da pista ("O que o dono decide" de cada parte, no doc 13).
+  **Visto no jogo em 09/10/2026** (o roteiro `m4a2-integracao.txt`, mundo teste_m4r; as pranchas em `fotos/m4a2/`: as famílias nas
+  vitrines e os aviões nos aeroportos). Ainda faltam as quedas fora dos aeroportos (a parte f) e as pistas de terra (a parte g),
+  que o dono aprovou em 08/10/2026, e a revisão da taxa de 20%.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens

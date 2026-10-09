@@ -1,0 +1,321 @@
+{
+  "centro": {
+    "z": -4573,
+    "x": -2720
+  },
+  "raio": 16000,
+  "aeroportos": 2,
+  "avioes_por_cena": {
+    "acidente": 1,
+    "hangar": 3,
+    "posicao": 6,
+    "taxiway": 1
+  },
+  "avioes_por_grau": {
+    "D0": 7,
+    "D1": 3,
+    "D3_fogo": 1
+  },
+  "avioes_por_jeito": {
+    "destrocado": 1,
+    "esmagado_perna_quebrada": 2,
+    "inteiro": 7,
+    "nariz_no_chao": 1
+  },
+  "avioes_por_familia": {
+    "jato_largo_4": 1,
+    "jato_medio_1": 2,
+    "jato_medio_2": 2,
+    "jato_medio_3": 2,
+    "jato_regional_2": 1,
+    "jato_regional_4": 2,
+    "turboelice_regional_1": 1
+  },
+  "secoes": 151,
+  "pecas": 40,
+  "miudos": 75,
+  "fogos": 0,
+  "vao_no_mundo": {
+    "apoios": 0
+  },
+  "lugares_que_sortearam_aviao": {
+    "acidente": 2,
+    "hangar": 5,
+    "posicao": 6,
+    "taxiway": 1
+  },
+  "recusas": {
+    "acidente": 1,
+    "cauda_inclinada_demais": 2,
+    "coluna_proibida": 1,
+    "encosta_no_lote": 278,
+    "hangar": 2,
+    "listra": 7,
+    "no_desenho_do_hangar": 13,
+    "partido_desenho_no_chao_mole": 5,
+    "partido_entra_no_chao": 9,
+    "partido_no_ar": 1,
+    "partido_no_chao_mole": 8
+  },
+  "ms_por_aeroporto": 818.4,
+  "lista": [
+    {
+      "classe": "INTERNACIONAL",
+      "centro": {
+        "z": -20222,
+        "x": 3147
+      },
+      "estado": 0.38,
+      "avioes_por_cena": {
+        "hangar": 2,
+        "posicao": 4,
+        "taxiway": 1
+      },
+      "avioes": [
+        {
+          "cena": "posicao",
+          "familia": "jato_largo",
+          "toneis": 4,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "arrendado",
+          "ferrugem": 2,
+          "centro": {
+            "z": -20389,
+            "y": 86,
+            "x": 3287
+          },
+          "secoes": 18,
+          "pecas": 0
+        },
+        {
+          "cena": "posicao",
+          "familia": "jato_medio",
+          "toneis": 3,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "NA2",
+          "ferrugem": 2,
+          "centro": {
+            "z": -20398,
+            "y": 84,
+            "x": 3336
+          },
+          "secoes": 15,
+          "pecas": 0
+        },
+        {
+          "cena": "posicao",
+          "familia": "jato_medio",
+          "toneis": 1,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "NA7",
+          "ferrugem": 1,
+          "centro": {
+            "z": -20404,
+            "y": 84,
+            "x": 3432
+          },
+          "secoes": 13,
+          "pecas": 0
+        },
+        {
+          "cena": "posicao",
+          "familia": "jato_medio",
+          "toneis": 3,
+          "grau": 1,
+          "fogo": false,
+          "jeito": "nariz_no_chao",
+          "esquema": "L3",
+          "ferrugem": 2,
+          "centro": {
+            "z": -20398,
+            "y": 84,
+            "x": 3527
+          },
+          "secoes": 15,
+          "pecas": 3
+        },
+        {
+          "cena": "taxiway",
+          "familia": "turboelice_regional",
+          "toneis": 1,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "IN10",
+          "ferrugem": 3,
+          "centro": {
+            "z": -20325,
+            "y": 82,
+            "x": 2779
+          },
+          "secoes": 9,
+          "pecas": 0
+        },
+        {
+          "cena": "hangar",
+          "familia": "jato_regional",
+          "toneis": 4,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "L3",
+          "ferrugem": 2,
+          "centro": {
+            "z": -20368,
+            "y": 83,
+            "x": 3204
+          },
+          "secoes": 14,
+          "pecas": 0
+        },
+        {
+          "cena": "hangar",
+          "familia": "jato_regional",
+          "toneis": 4,
+          "grau": 1,
+          "fogo": false,
+          "jeito": "esmagado_perna_quebrada",
+          "esquema": "NA2",
+          "ferrugem": 2,
+          "centro": {
+            "z": -20372,
+            "y": 83,
+            "x": 3134
+          },
+          "secoes": 14,
+          "pecas": 5
+        }
+      ],
+      "secoes": 98,
+      "pecas": 8,
+      "miudos": 0,
+      "fogos": 0,
+      "ms": 1489.4,
+      "sorteados": {
+        "acidente": 1,
+        "hangar": 3,
+        "posicao": 4,
+        "taxiway": 1
+      },
+      "recusas": {
+        "acidente": 1,
+        "cauda_inclinada_demais": 1,
+        "coluna_proibida": 1,
+        "encosta_no_lote": 49,
+        "hangar": 1,
+        "listra": 7,
+        "no_desenho_do_hangar": 6,
+        "partido_desenho_no_chao_mole": 5,
+        "partido_entra_no_chao": 9,
+        "partido_no_ar": 1,
+        "partido_no_chao_mole": 8
+      }
+    },
+    {
+      "classe": "INTERNACIONAL",
+      "centro": {
+        "z": 3417,
+        "x": 7542
+      },
+      "estado": 0.57,
+      "avioes_por_cena": {
+        "acidente": 1,
+        "hangar": 1,
+        "posicao": 2
+      },
+      "avioes": [
+        {
+          "cena": "posicao",
+          "familia": "jato_medio",
+          "toneis": 2,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "IN10",
+          "ferrugem": 2,
+          "centro": {
+            "z": 3597,
+            "y": 73,
+            "x": 7194
+          },
+          "secoes": 14,
+          "pecas": 0
+        },
+        {
+          "cena": "posicao",
+          "familia": "jato_medio",
+          "toneis": 1,
+          "grau": 0,
+          "fogo": false,
+          "jeito": "inteiro",
+          "esquema": "NA7",
+          "ferrugem": 1,
+          "centro": {
+            "z": 3600,
+            "y": 73,
+            "x": 7387
+          },
+          "secoes": 13,
+          "pecas": 0
+        },
+        {
+          "cena": "acidente",
+          "familia": "jato_medio",
+          "toneis": 2,
+          "grau": 3,
+          "fogo": true,
+          "jeito": "destrocado",
+          "esquema": "IN3",
+          "ferrugem": 5,
+          "centro": {
+            "z": 3413,
+            "y": 69,
+            "x": 7129
+          },
+          "secoes": 14,
+          "pecas": 26
+        },
+        {
+          "cena": "hangar",
+          "familia": "jato_regional",
+          "toneis": 2,
+          "grau": 1,
+          "fogo": false,
+          "jeito": "esmagado_perna_quebrada",
+          "esquema": "NA7",
+          "ferrugem": 2,
+          "centro": {
+            "z": 3558,
+            "y": 72,
+            "x": 7531
+          },
+          "secoes": 12,
+          "pecas": 6
+        }
+      ],
+      "secoes": 53,
+      "pecas": 32,
+      "miudos": 75,
+      "fogos": 0,
+      "ms": 147.4,
+      "sorteados": {
+        "acidente": 1,
+        "hangar": 2,
+        "posicao": 2
+      },
+      "recusas": {
+        "cauda_inclinada_demais": 1,
+        "encosta_no_lote": 229,
+        "hangar": 1,
+        "no_desenho_do_hangar": 7
+      }
+    }
+  ],
+  "tempo_ms": 2237
+}
