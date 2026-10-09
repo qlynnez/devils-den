@@ -543,11 +543,15 @@ class TrensTest {
 				c.add(ImageIO.read(p.toFile()));
 			}
 		}
-		// as variantes da pintura 2 dos aviões (M4A2a: <tipo>_pintura2_<k>.png)
+		// as variantes da pintura 2 dos aviões (M4A2a: <tipo>_pintura2_<k>.png). A variante em meia resolução (M4A2d, o jato largo: a
+		// crítica do M4A2, 3) fica de fora: ela só pinta onde a pintura (já na lista) é opaca, e a tabela das faces pintadas não muda
 		for (int k = 1; k <= 15; k++) {
 			Path p = TEXTURAS.resolve(t.nome() + "_pintura2_" + k + ".png");
 			if (Files.exists(p)) {
-				c.add(ImageIO.read(p.toFile()));
+				BufferedImage v = ImageIO.read(p.toFile());
+				if (c.isEmpty() || v.getWidth() == c.get(0).getWidth() && v.getHeight() == c.get(0).getHeight()) {
+					c.add(v);
+				}
 			}
 		}
 		return c;

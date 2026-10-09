@@ -90,19 +90,21 @@ class AvioesBaseTest {
 		return e == null || (extras & t.bit(e.substring(6))) != 0;
 	}
 
-	/** O papel de cada tipo de avião na família. */
+	/** O papel de cada tipo de avião na família dele (toda família registrada: as partes b, c e d acrescentam as delas). */
 	private static Papel papel(TipoDeCarro t) {
-		if (JM.toneis().contains(t)) {
-			return Papel.TONEL;
-		}
-		for (int n : JM.comprimentos()) {
-			for (FamiliaDeAviao.Secao s : JM.secoes(n)) {
-				if (s.tipo() == t) {
-					return s.papel();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (f.toneis().contains(t)) {
+				return Papel.TONEL;
+			}
+			for (int n : f.comprimentos()) {
+				for (FamiliaDeAviao.Secao s : f.secoes(n)) {
+					if (s.tipo() == t) {
+						return s.papel();
+					}
 				}
 			}
 		}
-		throw new IllegalArgumentException(t + " sem papel na família");
+		throw new IllegalArgumentException(t + " sem papel em nenhuma família");
 	}
 
 	private static Montagem.Acabamento acabamento() {
@@ -1636,7 +1638,9 @@ class AvioesBaseTest {
 		// pintura), nunca por fora, e a face de fora dela fica FUNDO_DA_CINTA ou mais abaixo da pele (a precisão da profundidade a 256
 		// blocos: a crítica, 13); e a montagem liga uma só por junta, a da ponta de trás da seção da frente
 		List<String> problemas = new ArrayList<>();
-		for (TipoDeCarro t : avioes()) {
+		// a casca do jato_medio (CASCA, ESPESSURA); as outras famílias conferem a cinta no raio delas, no teste da parte (o
+		// InternacionalTest, M4A2d)
+		for (TipoDeCarro t : JM.tipos()) {
 			if (!papel(t).daFuselagem()) {
 				continue;
 			}
@@ -2281,11 +2285,16 @@ class AvioesBaseTest {
 			double parte = comum(fuligem, FULIGEM_FATOR, destroco, 2, pintura);
 			int mancha = maiorMancha(fuligem, AvioesBaseTest::grossa);
 			String alturas = "";
+			// as faixas de altura (y de 14 a 26 acima das janelas: até 0,83 da casca de 31,5 px) e o teto da mancha são da geometria do
+			// jato_medio; as outras famílias conferem a regra com a delas no teste da parte (o InternacionalTest, M4A2d: a casca de 45 px)
+			boolean doJm = JM.tipos().contains(t);
 			if (papel(t).daFuselagem()) {
 				double[] f = fuligemPelaAltura(t, fuligem, FULIGEM_FATOR, pintura);
 				alturas = String.format(Locale.ROOT, "; nas placas, acima das janelas %.1f%%, abaixo %.1f%%, embaixo %.1f%%, toda a casca %.1f%%",
 						100 * f[0], 100 * f[1], 100 * f[2], 100 * f[3]);
-				problemas.addAll(fuligemSobe(t + "", f));
+				if (doJm) {
+					problemas.addAll(fuligemSobe(t + "", f));
+				}
 				if (marcados == 0) {
 					problemas.add(t + ": a fuselagem queimada sem fuligem");
 				}
@@ -2299,7 +2308,7 @@ class AvioesBaseTest {
 			if (parte > FULIGEM_COMUM) {
 				problemas.add(String.format(Locale.ROOT, "%s: a fuligem é a mancha do destroço (em comum %.2f; o teto, %.2f)", t, parte, FULIGEM_COMUM));
 			}
-			if (mancha > FULIGEM_MANCHA) {
+			if (doJm && mancha > FULIGEM_MANCHA) {
 				problemas.add(t + ": a fuligem grossa numa mancha de " + mancha + " texels (o teto, " + FULIGEM_MANCHA + ")");
 			}
 		}
