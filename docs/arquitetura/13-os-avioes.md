@@ -487,6 +487,114 @@ mesma do código).
   aeroporto, e ela o mundo dela; quem calcula aviões nos testes chama o `Avioes.esquecer` no fim da classe (⛑ 08/10/2026: com as
   posições do NoAeroporto guardadas também e sem o esquecer, o build caiu sem memória depois do NoTrilhoTest; sem guardar as posições
   e com o esquecer no fim do AvioesTest e do NoAeroportoTest, as 14 classes de teste do mod passaram).
+### O internacional: o jato_largo (M4A2d, 08/10/2026)
+A parte d do plano: a família `jato_largo`, o widebody bimotor (o 767 e o A330 de referência, sem marca nem nome), o avião dos voos
+internacionais do pedido do dono. Proposta do agente, com os números medidos abaixo; a palavra final é a foto no jogo.
+- **Onde mora:** o gerador da família é o `lab/veiculos/_jato_largo.py` (os números e as peças que mudam; a base, o casco de placas,
+  o desgaste e as formas são as do `_aviao.py`), e as 12 seções são os `lab/veiculos/aviao_jl_*.py` (os tipos `AVIAO_JL_*`, no bloco
+  de âncora d do `TipoDeCarro`). A família é o `FamiliasInternacionais` (gerado: `python lab/veiculos/_jato_largo.py --familia`, e não
+  o `--familia` do `tipos_java.py`, que é só do jato_medio), registrado no bloco d de `FamiliasDeAviao`. As ferramentas:
+  `python lab/veiculos/_jato_largo.py --previa` (o avião montado em seis vistas: `--toneis 3|4|5`, `--ponta`, `--ferrugem 0..5`,
+  `--faixa`, `--cauda`, `--cor`, `--cor2`) e `--medir` (a textura dos PNG do mod, por tipo e por camada).
+- **O modelo:** a fuselagem de Ø 5,63 m (45 px; o A330 tem 5,64), em 36 placas; o eixo a 5,5 m do chão e a soleira das portas a 4,88 m
+  (fora do alcance da lança do caminhão da escada, de 2,51 a 3,79 m: o widebody só tem a escada parada, o plano 6.4). O nariz (11 m,
+  a cabine, as portas 1E e 1D que abrem, o trem do nariz de duas rodas), os tonéis "a" e "b" de 6,5 m (as janelas cegas, a porta do
+  porão e a antena só na "b", e o giro de 180 graus da montagem: a crítica, 12), o tonel da asa (11 m: a carenagem da barriga, a porta
+  2, o **trem principal de truque de 4 rodas** de cada lado, a bitola de 10,5 m, e o quebrado), a cauda (13,5 m: a porta 4 e o cone
+  que sobe), a deriva (8,5 m acima da coroa), o profundor (18,9 m de envergadura na planta, a ponta a 151,2 px do eixo; 18,99 m
+  medidos no desenho, com a grossura; o 767 tem 18,6 e o A330, 19,4; ⛑ 08/10/2026, a revisão: o texto dizia 19,4), os 3 painéis da
+  asa de cada lado e o motor (a nacele de Ø 3 m). Os **comprimentos**: 3, 4 e 5 tonéis, 55,0, 61,5 e 68,0 m (17, 18 e 19 seções;
+  medidos no desenho, 55,05, 61,55 e 68,05). O de 4 põe o tonel a mais à frente da asa (`TONEIS`): com 2 e 2, o centro de massa ficava
+  em cima das rodas da frente do truque, e o avião de nariz no chão ficava reto, de pé nelas.
+- **A asa vai com o comprimento** (a crítica, 20: a asa de 47,6 m numa fuselagem de 68 m fica fora de proporção). O curto (3 tonéis,
+  o 767-300 de 54,9 x 47,6) leva a **asa curta**; o médio e o longo (o A330-200 e o -300, de 60,3 m) levam a **asa longa**, com a
+  aleta (o acessório "ponta_curva_cima"/"_baixo", o mesmo nome do jato_medio: a `Montagem` liga o do lado). A asa tem 3 painéis de cada
+  lado: o de dentro (`AVIAO_JL_ASA_INT`) e o do meio (`AVIAO_JL_ASA_MEIO`, com o papel ASA_INT: as formas e as carenagens) são os
+  mesmos nas duas, e o de fora é um tipo para cada envergadura (`AVIAO_JL_ASA_EXT_CURTA` e `AVIAO_JL_ASA_EXT_LONGA`, com a textura
+  própria). A aleta abre 12 graus para fora do plano da asa (perpendicular a ele, o diedro a deitava para dentro).
+- **As envergaduras** (medidas no desenho, o InternacionalTest): a curta **47,40 m** (-0,41% de 47,6); a longa **60,42 m** com a
+  aleta (+0,20% de 60,3) e 59,85 m sem ela (-0,75%). O dado que a parte e2 lê para a regra da vizinha:
+  `FamiliasInternacionais.envergadura(...)` (m, pelos tonéis e com a aleta ou sem) e `FamiliasInternacionais.cabeComAVizinha(...)` (pela
+  largura da posição e a folga).
+- **A regra da vizinha** (o dono, P2: "Vizinha fica vazia"): nas posições de 48 m do pátio internacional, dois curtos lado a lado não
+  se encostam (a `CaixaAlta` com a FOLGA de 0,3 do pátio: as pontas a 0,6 m); o médio e o longo encostam em qualquer vizinho na
+  posição do lado e não encostam com ela vazia. As caixas da colisão vão até a ponta do desenho (as da aleta, em degrau, passam até
+  0,16 m dela).
+- **A textura** (a crítica, 3: a estimativa era de 22 a 34 MB para o teto de 16): **15,77 MB** medidos depois da revisão (99 PNG; RGBA,
+  sem mipmap; 08/10/2026, `python lab/veiculos/_jato_largo.py --medir` e o InternacionalTest). Por tipo: o tonel da asa 2,63, o nariz
+  2,62, a cauda 2,29, cada tonel 1,31, a asa de dentro 1,04, a deriva 1,00, a do meio e a de fora longa 0,87, o profundor 0,70, o motor
+  0,62, a de fora curta 0,52. Os cortes, na ordem do ganho: a **pintura 2 em meia resolução** na fuselagem e na deriva (a faixa e a
+  barriga são manchas grandes; o jogo lê a textura pelo u e o v de 0 a 1, como as camadas 4 e 5: sem ela, 18,87 MB); a **meia escala**
+  nas peças planas e no **motor** (a nacele lisa, sem janela); o vidro de cada placa cortado no retângulo dos furos; a carenagem da
+  barriga só onde a asa não a esconde; a divisória em 4 pedaços e as faixas de cima e de baixo da antepara dividindo a caixa de UV
+  (como as rodas, as pernas, o piso, as poltronas e as cintas); a **largura** da textura de cada seção com a pintura 2 em meia, a de
+  menor textura com as caixas pares (`LARGURA`, medida de 256 a 1024: o nariz 640, os tonéis 704, o tonel da asa 416, a cauda 512, a
+  deriva 352); a **metade das marcas dos amassados** (`MARCAS`: a seção do widebody tem o dobro das peças da do jato médio; as marcas
+  eram 26% da textura do nariz). As variantes da pintura 2 ficam as mínimas que os esquemas pedem: 2 no casco, 4 na deriva e 1 na
+  nacele (o plano pedia 3 e 6; com menos, a pintura de alguns esquemas cairia na variante que falta).
+- **A pintura 2 em meia, refeita** (⛑ 08/10/2026, a revisão): o texel da meia cobre 2 x 2 da pintura e o jogo lê pelo texel mais perto
+  (o mesmo a 10 e a 40 m). Antes, as caixas de UV ficavam em qualquer coordenada e o bloco 2 x 2 juntava texels de duas caixas: a cor 2
+  de uma placa vazava na vizinha (riscos azuis no branco e brancos no azul nos cones do nariz e da cauda; na faixa da cauda, 1.203
+  texels a mais e 479 a menos de 6.168) e a beira da caixa ímpar ficava sem a cor (a emenda na deriva, 576 buracos de 5.908). Agora:
+  as seções com a pintura 2 em meia passam pelo `realinhar` (o empacotar numa grade de meia resolução: cada caixa em coordenada par,
+  num bloco só dela; a de medida ímpar paga a coluna de folga) e a redução olha só os texels de face do bloco; na seção com janela, o
+  bloco com um buraco (o furo, o rasgo) fica sem a cor 2 (a moldura de 1 px dos detalhes cobre a beira da janela); na deriva, o
+  recorte da planta debaixo da barra do bordo de ataque e por cima do leme não conta (`p2_escondido`: com a regra da janela, a
+  dobradiça do leme saía num tracejado claro na cor da cauda; com todo recorte valendo, a cor 2 passava em dentes na frente da barra).
+  Medido (o InternacionalTest contra a variante cheia, que o gerador escreve em `mods/carros/src/test/resources/pintura2_cheia/`):
+  nenhum bloco com duas caixas, **0 texel errado fora da borda** em todas as 14 variantes; o erro que sobra fica no bloco em que a
+  cheia muda (a borda da faixa anda até 1 px: na faixa das janelas do tonel, 240 de 2.111) ou com um buraco (debaixo da moldura). A
+  foto: `docs/design/fotos/m4a2d/pintura2-cheia-e-meia.png` (o cone da cauda, a cheia em cima e a meia embaixo): nos cones, a borda
+  da faixa sai em degraus de 1 px (6 cm) por placa. ⚠ P1 para o dono: a pintura 2 cheia só no nariz e na cauda (os cones, onde os
+  degraus aparecem) custa 1,27 MB, e a família passaria do teto (17,04 MB); fica a meia até ele escolher.
+- **O desgaste** é a regra do `_aviao.py` sem mudança (a `RegraDoDesgaste` com a casca de 45 px): o parado em pontos e escorridos (a pele
+  laranja na muita de 0,84 a 3,34%, a maior mancha de 11 texels), a camada 4 do destroço e a 5 do queimado, que sobe (acima das
+  janelas, de y 14 a 37,1, os 26 px do jato médio na proporção da casca, de 21,7 a 61,3% com a fuligem; abaixo delas, até 0,9%;
+  embaixo, 0). A maior mancha grossa da fuligem é a da coroa do tonel da asa, **486 texels**: o teto do jato médio (400) na proporção
+  do RAIO, **571** (`AvioesBaseTest.tetoDaMancha`: a coroa alarga com o raio e a densidade de texel é a mesma; pela área, como estava,
+  seriam 816, duas vezes mais frouxo). Proposta do agente; a foto: `docs/design/fotos/m4a2d/previa-m4a2d-queimado.png`.
+- **As pinturas** (as internacionais, IN1 a IN12; a crítica, 22: o próprio critério nas pinturas): o IN3 (branco com a barriga e a
+  cauda inteira azul-marinho) lembrava de cara uma companhia real, e o IN12 (branco com a barriga, a cauda e a nacele marrons) a
+  transportadora de encomendas: o IN3 passou a marfim com a faixa das janelas e a cauda diagonal azul-marinho e a nacele de metal, e o
+  IN12 a branco com a faixa das janelas e a ponta da cauda marrons. ⚠ O NA7 das nacionais (marfim com a barriga e a cauda inteira
+  marrons) tem o mesmo problema do IN12; é da parte c (o nacional).
+- **A vitrine:** `/dd aviao vitrine internacional` (a classe `VitrineInternacional`: a `VitrineDosAvioes` não serve, os quadros de 60 x
+  72 não cabem a asa de 60 m e o partido dela usa o raio do jato médio) põe 8 cenas de 100 x 84 blocos: 0 dois curtos lado a lado nas
+  posições de 48 m, 1 o médio com a porta 1E aberta, 2 o longo sem a aleta e com a ferrugem muita, 3 os 12 esquemas internacionais (a
+  deriva de pé e um tonel no chão de cada), 4 o médio de nariz no chão, 5 o longo partido em 2, 6 o curto destroçado, 7 o médio
+  queimado; `/dd aviao ir internacional N VISTA DIST ALT` leva a câmera. O roteiro das fotos: `mods/dev/roteiros/m4a2d-internacional.txt`.
+  As prévias (o avião montado, não a foto do jogo): `docs/design/fotos/m4a2d/`.
+- **Medido** (o InternacionalTest e o VitrineInternacionalTest, 08/10/2026): as 162 juntas da fuselagem, o pior canto a 0,0048 px do
+  par; as 8 rodas dos truques e as 2 do nariz a menos de 0,05 bloco do chão; a pose pelos 3 apoios com as guardas: de nariz no chão o
+  nariz desce 3,7 graus no curto e 3,0 no médio e no longo (encosta no trem do nariz quebrado), de barriga nas naceles reto, com a perna
+  esquerda quebrada a asa esquerda desce 2,8 graus, nada do desenho a mais de 0,03 bloco dentro do chão (sem as guardas, 0,96); as
+  caixas e as faces das seções vizinhas sem se cruzar, cada célula com um dono só e toda seção com o bloco do meio em 20 poses por
+  comprimento; as 8 cenas da vitrine no quadro delas, sem nada no chão, solto ou cruzado (os acessórios até 0,44 bloco fora das
+  caixas: as carenagens dos trilhos debaixo da asa), a conta de cada uma de 5 a 115 ms (a primeira, com o aquecimento, 0,7 s).
+  O interior dentro da casca: nenhum canto de peça do interior (fora da casca, dos acessórios e das formas) além do raio de fora do
+  perfil no z dele (⛑ 08/10/2026, a revisão: a antepara da cauda, um quadrado de 80 x 80, saía até 14 px, 0,8 m, nas 4 diagonais, à
+  vista de todo lado; agora é um disco em degraus, faixas de 8 px de alto, `antepara`; e o piso do nariz, de 80 px de largo, saía até
+  2,8 px do cone de d = 56 a d = 71; agora cada faixa cabe na ponta mais estreita dela). O profundor: 18,99 m (+0,49% do desenho,
+  18,9; a ±3%).
+  Os 31 tipos de antes e os 10 do jato_medio, gerados de novo por este gerador numa pasta à parte (de novo na revisão, 08/10/2026),
+  saem iguais aos do mod: os 294 PNG byte a byte e os 41 `.bbmodel` no JSON e nos pixels da prévia embutida (o `source`, o PNG da
+  prévia do Blockbench, sai com outros bytes de compressão).
+- **Onde quebra:** a barra do bordo de cada painel tem a grossura dele + 2 px e não pode cair no plano da pele do painel de dentro (as
+  grossuras de 14, 10 e 6 px: a de dentro diferente da de fora + 2); a peça plana em meia escala precisa das medidas pares (o painel de
+  fora curto, de 81 px, espichava a peça do meio 0,5 px por cima da vizinha, no mesmo plano: o TrensTest); a coroa da cauda tem de
+  descer sempre um pouco (reta, as placas de cima de dois anéis vizinhos ficavam no mesmo plano); com o motor 1 px mais alto, a caixa
+  dele entra na da asa de dentro; a caixa de UV em coordenada ímpar faz o bloco da pintura 2 em meia juntar duas caixas (o
+  `realinhar`); a peça do interior maior que o círculo de dentro da casca sai por ela. O InternacionalTest pega todos.
+- **Fora dos arquivos da parte** (para a integração): o `AvioesBaseTest` acha o papel de um tipo em toda família registrada (era só no
+  jato_medio, e as seções das outras partes davam erro; as partes b e c precisam da mesma mudança no `papel()`: a integração junta uma
+  vez só) e, desde a revisão, confere a cinta (uma por junta, em toda família) e as faixas de altura e a mancha da fuligem de TODA
+  família na casca dela, medida no tonel (`casca`: o raio de fora das placas; o jato_medio dá os 31,5 de antes e sai igual); antes a
+  parte as tinha restringido ao jato_medio, e toda família nova perdia as conferências em silêncio. O InternacionalTest só guarda as
+  provas na casca de 45 px. O `TrensTest` deixa de fora da tabela das faces pintadas a variante da pintura 2 em meia resolução (ela só
+  pinta dentro da pintura); o `PinturasDeAviao` ganhou o `internacionais()` (a vitrine lê) e o IN3 e o IN12 novos; o `DevilsDenDev`
+  registra a vitrine nova numa linha no mesmo ponto em que as das outras partes entram (a integração faz um bloco de âncora por
+  parte). Falta à integração: a linha do roteiro no 05 (as ferramentas de teste) e o resto dos docs (o mapa, o 09, o 12, o roteiro e
+  a memória), e a resposta do dono à P1 da pintura 2 (acima).
 
 ## Como acrescentar uma família (as partes b, c e d)
 

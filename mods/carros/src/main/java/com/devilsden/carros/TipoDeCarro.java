@@ -307,6 +307,53 @@ public enum TipoDeCarro {
 			.formas(0b11, 0b11, 0b11, 0b111, 0b111)
 			.raio(38).caixas(new int[][] {{-12, -12, -26, 12, 12, 18}, {-10, -9, -26, 10, 9, 18}, {-6, -12, -26, 6, 12, 18}, {-7, -7, 18, 7, 7, 29}, {-8, -8, -8, 8, 8, 8}})),
 	// --- M4A2d: o internacional (o jato largo) ---
+	// (M4A2d, 08/10/2026: a família jato_largo, o widebody bimotor; lab/veiculos/aviao_jl_*.py e _jato_largo.py; as fichas, do
+	// lab/tipos_java.py. A asa de fora curta é a do curto, de 3 tonéis, e a longa a do médio e do longo: a crítica do M4A2, 20)
+	AVIAO_JL_NARIZ(new Ficha(Categoria.AVIAO, 177, 91).abertura(0.0F).eixos(0, 0).massa(70.0F).portas(3).semRodas(0).afunda(0)
+			.formas(0b1111, 0b11, 0b111, 0b1, 0b1)
+			.extras(new String[] {"cinta_tras", "escorregador", "trem", "trem_quebrado"}, new double[] {1, 0, 1, 0})
+			.raio(144).caixas(new int[][] {{-21, -22, -88, 21, 3, -72}, {-18, -25, -88, 18, 6, -72}, {-11, -31, -88, 11, 12, -72}, {-30, -19, -72, 30, 6, -56}, {-26, -29, -72, 26, 16, -56}, {-16, -37, -72, 16, 24, -56}, {-36, -17, -56, 36, 8, -40}, {-31, -31, -56, 31, 22, -40}, {-19, -41, -56, 19, 32, -40}, {-40, -15, -40, 40, 10, -24}, {-35, -32, -40, 35, 27, -24}, {-21, -43, -40, 21, 38, -24}, {-43, -14, -24, 43, 11, -8}, {-37, -33, -24, 37, 30, -8}, {-22, -44, -24, 22, 42, -8}, {-45, -13, -8, 45, 12, 8}, {-38, -33, -8, 38, 32, 8}, {-23, -45, -8, 23, 44, 8}, {-45, -13, 8, 45, 12, 24}, {-39, -33, 8, 39, 33, 24}, {-23, -45, 8, 23, 45, 24}, {-45, -12, 24, 45, 12, 40}, {-39, -33, 24, 39, 33, 40}, {-23, -45, 24, 23, 45, 40}, {-45, -12, 40, 45, 12, 56}, {-39, -33, 40, 39, 33, 56}, {-23, -45, 40, 23, 45, 56}, {-45, -12, 56, 45, 12, 72}, {-39, -33, 56, 39, 33, 72}, {-23, -45, 56, 23, 45, 72}, {-45, -12, 72, 45, 12, 88}, {-39, -33, 72, 39, 33, 88}, {-23, -45, 72, 23, 45, 88}, {-8, -8, -8, 8, 8, 8}, {-9, -88, -5, 9, -70, 13, 2}, {-9, -62, 1, 9, -38, 42, 3}})),
+	AVIAO_JL_TONEL_A(new Ficha(Categoria.AVIAO, 104, 91).abertura(0.0F).eixos(0, 0).massa(32.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
+			.raio(73).caixas(new int[][] {{-45, -12, -52, 45, 12, 52}, {-39, -33, -52, 39, 33, 52}, {-23, -45, -52, 23, 45, 52}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_TONEL_B(new Ficha(Categoria.AVIAO, 104, 91).abertura(0.0F).eixos(0, 0).massa(32.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras"}, new double[] {0, 1})
+			.raio(73).caixas(new int[][] {{-45, -12, -52, 45, 12, 52}, {-39, -33, -52, 39, 33, 52}, {-23, -45, -52, 23, 45, 52}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_TONEL_ASA(new Ficha(Categoria.AVIAO, 176, 96).abertura(0.0F).eixos(0, 0).massa(70.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b111, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente", "cinta_tras", "trem_d", "trem_e", "trem_quebrado_d", "trem_quebrado_e"}, new double[] {0, 1, 1, 1, 0, 0})
+			.raio(152).caixas(new int[][] {{-45, -12, -88, 45, 12, 88}, {-39, -33, -88, 39, 33, 88}, {-23, -45, -88, 23, 45, 88}, {-48, -50, -78, 48, -24, 78}, {-8, -8, -8, 8, 8, 8}, {-100, -88, 17, -68, -64, 73, 3}, {68, -88, 17, 100, -64, 73, 2}, {-89, -75, 42, -79, -38, 88, 5}, {79, -75, 42, 89, -38, 88, 4}})),
+	AVIAO_JL_CAUDA(new Ficha(Categoria.AVIAO, 216, 91).abertura(0.0F).eixos(0, 0).massa(46.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b111, 0b1, 0b111, 0b111)
+			.extras(new String[] {"cinta_frente"}, new double[] {0})
+			.raio(120).caixas(new int[][] {{-45, -12, -108, 45, 12, -92}, {-39, -33, -108, 39, 33, -92}, {-23, -45, -108, 23, 45, -92}, {-45, -12, -92, 45, 12, -76}, {-39, -33, -92, 39, 33, -76}, {-23, -45, -92, 23, 45, -76}, {-45, -12, -76, 45, 12, -60}, {-39, -33, -76, 39, 33, -60}, {-23, -45, -76, 23, 45, -60}, {-45, -12, -60, 45, 12, -44}, {-39, -33, -60, 39, 33, -44}, {-23, -45, -60, 23, 45, -44}, {-45, -12, -44, 45, 13, -28}, {-39, -33, -44, 39, 33, -28}, {-23, -45, -44, 23, 45, -28}, {-44, -12, -28, 44, 13, -12}, {-38, -32, -28, 38, 33, -12}, {-23, -44, -28, 23, 45, -12}, {-44, -11, -12, 44, 14, 4}, {-38, -31, -12, 38, 33, 4}, {-22, -42, -12, 22, 45, 4}, {-41, -9, 4, 41, 16, 20}, {-36, -27, 4, 36, 34, 20}, {-21, -38, 4, 21, 45, 20}, {-39, -7, 20, 39, 18, 36}, {-33, -23, 20, 33, 34, 36}, {-20, -33, 20, 20, 44, 36}, {-35, -4, 36, 35, 21, 52}, {-30, -17, 36, 30, 34, 52}, {-18, -27, 36, 18, 43, 52}, {-31, -1, 52, 31, 24, 68}, {-26, -11, 52, 26, 34, 68}, {-16, -19, 52, 16, 42, 68}, {-25, 3, 68, 25, 28, 84}, {-22, -3, 68, 22, 34, 84}, {-13, -10, 68, 13, 40, 84}, {-19, 6, 84, 19, 31, 100}, {-16, 5, 84, 16, 33, 100}, {-10, 0, 84, 10, 38, 100}, {-11, 12, 99, 11, 33, 108}, {-9, 15, 99, 9, 30, 108}, {-6, 12, 99, 6, 33, 108}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_DERIVA(new Ficha(Categoria.AVIAO, 179, 12).abertura(0.0F).eixos(0, 0).massa(12.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b11, 0b1, 0b1)
+			.raio(117).escala(2).caixas(new int[][] {{-5, -60, -74, 5, -44, 33}, {-5, -44, -60, 5, -28, 41}, {-5, -28, -46, 5, -12, 48}, {-5, -12, -31, 5, 4, 55}, {-5, 4, -17, 5, 20, 63}, {-5, 20, -2, 5, 36, 70}, {-5, 36, 12, 5, 52, 77}, {-5, 52, 27, 5, 68, 85}, {-5, 67, 41, 5, 76, 88}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_PROFUNDOR(new Ficha(Categoria.AVIAO, 131, 145).abertura(0.0F).eixos(0, 0).massa(6.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b111, 0b11)
+			.raio(94).escala(2).caixas(new int[][] {{-71, -5, 18, -55, 5, 59}, {-55, -5, 9, -39, 5, 56}, {-39, -5, -1, -23, 5, 52}, {-23, -5, -11, -7, 5, 48}, {-7, -5, -21, 9, 5, 44}, {9, -5, -31, 25, 5, 40}, {25, -5, -41, 41, 5, 36}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_ASA_INT(new Ficha(Categoria.AVIAO, 185, 137).abertura(0.0F).eixos(0, 0).massa(34.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b11, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima"}, new double[] {1, 0})
+			.raio(114).escala(2).caixas(new int[][] {{-67, -7, -12, -52, 7, 84}, {-53, -7, -21, -37, 7, 84}, {-38, -7, -30, -22, 7, 84}, {-23, -7, -39, -7, 7, 84}, {-8, -7, -48, 8, 7, 84}, {7, -7, -57, 23, 7, 84}, {22, -7, -66, 37, 7, 84}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_ASA_MEIO(new Ficha(Categoria.AVIAO, 147, 147).abertura(0.0F).eixos(0, 0).massa(18.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b11, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima"}, new double[] {1, 0})
+			.raio(101).escala(2).caixas(new int[][] {{-70, -5, 4, -54, 5, 72}, {-55, -5, -5, -38, 5, 66}, {-39, -5, -15, -23, 5, 60}, {-24, -5, -24, -7, 5, 53}, {-8, -5, -34, 8, 5, 47}, {7, -5, -43, 24, 5, 41}, {23, -5, -53, 39, 5, 34}, {38, -5, -62, 55, 5, 28}, {54, -5, -72, 70, 5, 22}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_ASA_EXT_CURTA(new Ficha(Categoria.AVIAO, 91, 83).abertura(0.0F).eixos(0, 0).massa(6.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b111, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima"}, new double[] {1, 0})
+			.raio(61).escala(2).caixas(new int[][] {{-40, -5, -6, -24, 5, 45}, {-24, -5, -16, -8, 5, 38}, {-8, -5, -26, 8, 5, 32}, {8, -5, -35, 24, 5, 26}, {24, -5, -45, 40, 5, 19}, {-8, -8, -8, 8, 8, 8}})),
+	AVIAO_JL_ASA_EXT_LONGA(new Ficha(Categoria.AVIAO, 150, 184).abertura(0.0F).eixos(0, 0).massa(12.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b1111, 0b1, 0b111, 0b11)
+			.extras(new String[] {"carenagens_baixo", "carenagens_cima", "ponta_curva_baixo", "ponta_curva_cima"}, new double[] {1, 0, 0, 1})
+			.raio(158).escala(2).caixas(new int[][] {{-90, -5, 26, -75, 5, 75}, {-75, -5, 16, -60, 5, 67}, {-60, -5, 7, -45, 5, 59}, {-45, -5, -2, -30, 5, 52}, {-30, -5, -11, -15, 5, 44}, {-15, -5, -20, 0, 5, 37}, {0, -5, -29, 15, 5, 29}, {15, -5, -39, 30, 5, 21}, {30, -5, -48, 45, 5, 14}, {45, -5, -57, 60, 5, 6}, {60, -5, -66, 75, 5, -2}, {75, -5, -75, 90, 5, -9}, {-8, -8, -8, 8, 8, 8}, {-94, 0, 35, -85, 15, 112, 3}, {-94, -15, 35, -85, 0, 112, 2}, {-97, 15, 35, -85, 30, 112, 3}, {-97, -30, 35, -85, -15, 112, 2}, {-101, 30, 35, -85, 45, 112, 3}, {-101, -45, 35, -85, -30, 112, 2}})),
+	AVIAO_JL_MOTOR(new Ficha(Categoria.AVIAO, 121, 49).abertura(0.0F).eixos(0, 0).massa(22.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b11, 0b11, 0b11, 0b111, 0b111)
+			.raio(75).escala(2).caixas(new int[][] {{-24, -12, -50, 24, 12, 46}, {-21, -18, -50, 21, 18, 46}, {-12, -24, -50, 12, 24, 46}, {-14, -14, 46, 14, 14, 70}, {-8, -8, -8, 8, 8, 8}})),
 	// --- M4A2e2: as peças soltas (PECA) ---
 	// as peças soltas dos aviões, comuns a todas as famílias (lab/veiculos/peca_*.py e _peca.py; as fichas, do lab/tipos_java.py): a roda,
 	// a perna do trem do corredor único e o truque de 4 rodas do widebody, a fileira de 3 poltronas, o contêiner de porão, o painel do

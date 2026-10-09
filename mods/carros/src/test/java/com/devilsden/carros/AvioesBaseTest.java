@@ -123,10 +123,10 @@ class AvioesBaseTest {
 	 */
 	static final Map<String, Casca> CASCAS = Map.of("jato_medio", new Casca(CASCA, ESPESSURA, 10), "turboelice_regional", new Casca(23, 2, 8),
 			"teco_teco", NENHUMA, "bimotor", NENHUMA,
-			"jato_regional", new Casca(25.5, 2, 7));
+			"jato_regional", new Casca(25.5, 2, 7), "jato_largo", new Casca(45, 2, 10));
 
 	/** A casca da família do tipo; null se a família não declarou a dela no CASCAS (o teste acusa). */
-	private static Casca casca(TipoDeCarro t) {
+	static Casca casca(TipoDeCarro t) {
 		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
 			if (f.tipos().contains(t)) {
 				return CASCAS.get(f.id());
@@ -1682,18 +1682,24 @@ class AvioesBaseTest {
 		assertEquals(List.of(), problemas);
 		// o jato médio (o nariz, os 2 tonéis, o tonel da asa e a cauda) e o turbo-hélice (os mesmos 5)
 		assertTrue(conferidos >= 10, "os tipos com a cinta conferida: " + conferidos);
-		for (int n : JM.comprimentos()) {
-			for (long semente = 0; semente < 50; semente++) {
-				List<Montagem.Parte> partes = Montagem.partes(JM, n, true, semente);
-				for (int i = 0; i + 1 < partes.size(); i++) {
-					Montagem.Parte a = partes.get(i);
-					Montagem.Parte b = partes.get(i + 1);
-					if (!a.secao().papel().daFuselagem() || !b.secao().papel().daFuselagem()) {
-						continue;
+		// uma cinta por junta da fuselagem, em toda família com a casca redonda (⛑ 08/10/2026, a junção das partes b, c e d)
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (CASCAS.get(f.id()) == null || CASCAS.get(f.id()) == NENHUMA) {
+				continue;
+			}
+			for (int n : f.comprimentos()) {
+				for (long semente = 0; semente < 50; semente++) {
+					List<Montagem.Parte> partes = Montagem.partes(f, n, true, semente);
+					for (int i = 0; i + 1 < partes.size(); i++) {
+						Montagem.Parte a = partes.get(i);
+						Montagem.Parte b = partes.get(i + 1);
+						if (!a.secao().papel().daFuselagem() || !b.secao().papel().daFuselagem()) {
+							continue;
+						}
+						int naJunta = (a.extras() & a.tipo().bit(a.virada() ? "cinta_frente" : "cinta_tras")) != 0 ? 1 : 0;
+						naJunta += (b.extras() & b.tipo().bit(b.virada() ? "cinta_tras" : "cinta_frente")) != 0 ? 1 : 0;
+						assertEquals(1, naJunta, f.id() + ", " + n + " tonéis, " + a.tipo() + " e " + b.tipo() + ": as cintas da junta");
 					}
-					int naJunta = (a.extras() & a.tipo().bit(a.virada() ? "cinta_frente" : "cinta_tras")) != 0 ? 1 : 0;
-					naJunta += (b.extras() & b.tipo().bit(b.virada() ? "cinta_tras" : "cinta_frente")) != 0 ? 1 : 0;
-					assertEquals(1, naJunta, n + " tonéis, " + a.tipo() + " e " + b.tipo() + ": as cintas da junta");
 				}
 			}
 		}
@@ -1719,7 +1725,7 @@ class AvioesBaseTest {
 	 */
 	static final double FUNDO_DA_CINTA = 1.3;
 
-	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos, Casca casca) {
+	static List<String> cintas(TipoDeCarro t, List<Cubo> cubos, Casca casca) {
 		double raio = casca.raio();
 		List<String> p = new ArrayList<>();
 		int quantas = 0;
@@ -2216,6 +2222,16 @@ class AvioesBaseTest {
 	 */
 	static final int FULIGEM_MANCHA = 400;
 
+	/**
+	 * O teto da mancha da fuligem grossa do tipo: o FULIGEM_MANCHA na casca do jato_medio; na casca maior, na proporção do RAIO (a coroa,
+	 * o alto da seção, alarga com ele, e a densidade de texel é a mesma: o jato_largo, 571). Nunca abaixo do do jato_medio. Proposta do
+	 * agente (⛑ 08/10/2026, a revisão do M4A2d: o teto ia pela área da casca, 816, duas vezes mais frouxo sem medida que o justificasse).
+	 */
+	static int tetoDaMancha(TipoDeCarro t) throws IOException {
+		Casca k = casca(t);
+		return (int) Math.round(FULIGEM_MANCHA * Math.max(1, (k == null ? CASCA : k.raio()) / CASCA));
+	}
+
 	/** A camada reduzida 'fator' vezes no texel (u, v) da pintura: opaca? */
 	private static boolean marcada(BufferedImage camada, int fator, int u, int v) {
 		int x = u / fator;
@@ -2229,7 +2245,7 @@ class AvioesBaseTest {
 	 * 12·e px mais; no jato, de 14 a 26), abaixo delas (o mesmo para baixo; no jato, de -6 a 6), embaixo (y abaixo de -15·e), toda a
 	 * casca}, a parte dos texels opacos da pintura com a camada.
 	 */
-	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura, Casca casca) throws IOException {
+	static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura, Casca casca) throws IOException {
 		double e = casca.raio() / CASCA;
 		double[] com = new double[4];
 		double[] todos = new double[4];
@@ -2266,7 +2282,7 @@ class AvioesBaseTest {
 	}
 
 	/** O fogo sobe: a fuligem acima das janelas bem mais que abaixo, e quase nada embaixo (sem o "baixo" da máscara do destroço). */
-	private static List<String> fuligemSobe(String quem, double[] f) {
+	static List<String> fuligemSobe(String quem, double[] f) {
 		List<String> p = new ArrayList<>();
 		if (f[2] > FULIGEM_EMBAIXO) {
 			p.add(String.format(Locale.ROOT, "%s: a fuligem embaixo em %.1f%% (o teto, %.0f%%)", quem, 100 * f[2], 100 * FULIGEM_EMBAIXO));
@@ -2353,8 +2369,8 @@ class AvioesBaseTest {
 			if (parte > FULIGEM_COMUM) {
 				problemas.add(String.format(Locale.ROOT, "%s: a fuligem é a mancha do destroço (em comum %.2f; o teto, %.2f)", t, parte, FULIGEM_COMUM));
 			}
-			if (mancha > FULIGEM_MANCHA) {
-				problemas.add(t + ": a fuligem grossa numa mancha de " + mancha + " texels (o teto, " + FULIGEM_MANCHA + ")");
+			if (mancha > tetoDaMancha(t)) {
+				problemas.add(t + ": a fuligem grossa numa mancha de " + mancha + " texels (o teto, " + tetoDaMancha(t) + ")");
 			}
 		}
 		assertEquals(List.of(), problemas);

@@ -1,0 +1,127 @@
+# M4A2d, o internacional (proposta do agente, 08/10/2026): a família jato_largo (o widebody bimotor) na vitrine dela
+# (/dd aviao vitrine internacional), num mundo NOVO (teste_m4a2d). As cenas (100 x 84 blocos cada): 0 dois curtos (a asa de
+# 47,6 m) lado a lado nas posições de 48 m do pátio internacional (a regra da vizinha: o dono, P2), 1 o médio (61,5 m, a asa de
+# 60,3 m com a aleta) com a porta 1E aberta, 2 o longo (68 m) sem a aleta e com a ferrugem muita, 3 os 12 esquemas
+# internacionais (a deriva de pé e um tonel no chão de cada: IN1 a IN6 na fileira de trás, IN7 a IN12 na da frente, da esquerda
+# para a direita), 4 o médio de nariz no chão, 5 o longo partido em 2, 6 o curto destroçado, 7 o médio queimado. As fotos a 10,
+# 40 e 120 m, de dia e no fim da tarde, mais a junta a 150 e a 250 m (a crítica, 13). A vitrine faz o pátio onde o jogador está;
+# a mensagem dela e o log dizem quantas seções, quantas células e quantas ficaram sem o bloco do meio (tem de ser 0).
+mundo teste_m4a2d 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine internacional
+sincronizar 40000
+esperar 600
+# a regra da vizinha: os dois curtos nas posições de 48 m, de frente e de cima (as pontas das asas a 0,6 m)
+comando dd aviao ir internacional 0 frente 70 12
+sincronizar 4000
+esperar 400
+foto m4a2d_vizinhos_frente
+comando dd aviao ir internacional 0 cima 0 80
+sincronizar 4000
+esperar 400
+foto m4a2d_vizinhos_cima
+# o médio e o longo (a asa longa, a aleta, os comprimentos)
+comando dd aviao ir internacional 1 diagonal 50 14
+sincronizar 4000
+esperar 400
+foto m4a2d_medio_50
+comando dd aviao ir internacional 1 porta 12 5
+sincronizar 4000
+esperar 300
+foto m4a2d_porta_12
+comando dd aviao ir internacional 1 lado 12 5
+sincronizar 4000
+esperar 300
+foto m4a2d_casco_12
+comando dd aviao ir internacional 1 frente 55 8
+sincronizar 4000
+esperar 300
+foto m4a2d_medio_frente
+comando dd aviao ir internacional 1 diagonal_tras 50 14
+sincronizar 4000
+esperar 300
+foto m4a2d_medio_tras
+comando dd aviao ir internacional 2 diagonal 55 14
+sincronizar 4000
+esperar 300
+foto m4a2d_longo_55
+comando dd aviao ir internacional 2 lado 10 4
+sincronizar 4000
+esperar 300
+foto m4a2d_ferrugem_muita_10
+comando dd aviao ir internacional 1 cima 0 90
+sincronizar 4000
+esperar 400
+foto m4a2d_medio_cima
+# os truques de 4 rodas, de perto
+comando dd aviao ir internacional 1 outro_lado 14 2
+sincronizar 4000
+esperar 300
+foto m4a2d_truques
+# os 12 esquemas internacionais
+comando dd aviao ir internacional 3 frente 60 14
+sincronizar 4000
+esperar 400
+foto m4a2d_esquemas
+comando dd aviao ir internacional 3 diagonal 55 25
+sincronizar 4000
+esperar 400
+foto m4a2d_esquemas_diagonal
+# os estados
+comando dd aviao ir internacional 4 lado 45 8
+sincronizar 4000
+esperar 300
+foto m4a2d_nariz_no_chao
+comando dd aviao ir internacional 5 diagonal 55 16
+sincronizar 4000
+esperar 300
+foto m4a2d_partido
+comando dd aviao ir internacional 6 diagonal 55 20
+sincronizar 4000
+esperar 300
+foto m4a2d_destrocado
+comando dd aviao ir internacional 6 cima 0 75
+sincronizar 4000
+esperar 300
+foto m4a2d_destrocado_cima
+comando dd aviao ir internacional 7 diagonal 50 14
+sincronizar 4000
+esperar 300
+foto m4a2d_queimado
+# longe: o avião inteiro a 120 m; a junta a 150 e a 250 m (a crítica, 13)
+comando dd aviao ir internacional 1 diagonal 120 30
+sincronizar 4000
+esperar 400
+foto m4a2d_medio_120
+comando dd aviao ir internacional 1 lado 150 20
+sincronizar 4000
+esperar 400
+foto m4a2d_junta_150
+comando dd aviao ir internacional 1 lado 250 30
+sincronizar 4000
+esperar 400
+foto m4a2d_junta_250
+# o fim da tarde
+comando time set 11500
+esperar 100
+comando dd aviao ir internacional 1 diagonal 50 14
+sincronizar 4000
+esperar 400
+foto m4a2d_tarde_medio_50
+comando dd aviao ir internacional 3 frente 60 14
+sincronizar 4000
+esperar 400
+foto m4a2d_tarde_esquemas
+comando dd aviao ir internacional 7 diagonal 50 14
+sincronizar 4000
+esperar 300
+foto m4a2d_tarde_queimado
+sair

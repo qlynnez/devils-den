@@ -96,11 +96,16 @@ public final class PinturasDeAviao {
 		new Esquema("NA7", GELO, 0x6E4A32, CAUDA_INTEIRA, BARRIGA, 0),
 		new Esquema("NA8", METAL, 0x6884A0, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 2),
 	};
-	/** As internacionais (o mundo escolhe 5 ou 6). */
+	/**
+	 * As internacionais (o mundo escolhe 5 ou 6). ⛑ 08/10/2026 (M4A2d; a crítica do M4A2, 22: o próprio critério nas pinturas): o IN3
+	 * (branco, a barriga e a cauda inteira azul-marinho) lembrava de cara uma companhia real, e o IN12 (branco, a barriga, a cauda
+	 * e a nacele marrons) a transportadora de encomendas: o IN3 passou a marfim com a faixa das janelas e a cauda diagonal, e o IN12 a
+	 * branco com a faixa das janelas e a ponta da cauda marrons.
+	 */
 	static final Esquema[] INTERNACIONAIS = {
 		new Esquema("IN1", BRANCO, 0x3F5C80, CAUDA_PONTA, SEM, 1),
 		new Esquema("IN2", BRANCO, 0x8E3328, CAUDA_DIVIDIDA, SEM, 1),
-		new Esquema("IN3", BRANCO, 0x2E4262, CAUDA_INTEIRA, BARRIGA, 0),
+		new Esquema("IN3", GELO, 0x2E4262, CAUDA_DIAGONAL, FAIXA_DAS_JANELAS, 2),
 		new Esquema("IN4", CINZA_CLARO, 0x556B4A, CAUDA_INTEIRA, FAIXA_DAS_JANELAS, 2),
 		new Esquema("IN5", BRANCO, 0xB0802E, CAUDA_DIAGONAL, BARRIGA, 0),
 		new Esquema("IN6", 0x2E5A62, BRANCO, CAUDA_PONTA, BARRIGA, 0),
@@ -109,8 +114,13 @@ public final class PinturasDeAviao {
 		new Esquema("IN9", BRANCO, 0x4E8A80, CAUDA_DIAGONAL, FAIXA_DAS_JANELAS, 0),
 		new Esquema("IN10", BRANCO, 0x2E2F31, CAUDA_PONTA, SEM, 1),
 		new Esquema("IN11", GELO, 0x3C5646, CAUDA_DIAGONAL, BARRIGA, 0),
-		new Esquema("IN12", BRANCO, 0x6E4A32, CAUDA_DIVIDIDA, BARRIGA, 1),
+		new Esquema("IN12", BRANCO, 0x6E4A32, CAUDA_PONTA, FAIXA_DAS_JANELAS, 0),
 	};
+
+	/** As 12 internacionais, na ordem (a vitrine do internacional mostra todas: M4A2d). */
+	public static java.util.List<Esquema> internacionais() {
+		return java.util.List.of(INTERNACIONAIS);
+	}
 	/** O arrendado: todo branco, sem a pintura 2, a nacele cinza. */
 	static final Esquema ARRENDADO_ESQUEMA = new Esquema("arrendado", BRANCO, METAL, SEM, SEM, 2);
 

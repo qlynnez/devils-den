@@ -21,6 +21,7 @@ public final class FamiliasDeAviao {
 		// --- M4A2c: o nacional ---
 		TODAS.add(FamiliaJatoRegional.criar());
 		// --- M4A2d: o internacional ---
+		TODAS.add(FamiliasInternacionais.jatoLargo());
 	}
 
 	private FamiliasDeAviao() {
