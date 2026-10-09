@@ -84,18 +84,29 @@ class QuedasTest {
 		// quedas do ermo de 25 × 25 células e as da aproximação de 300 aeroportos sintéticos (os jatos grandes)
 		double ms = 0;
 		int n = 0;
-		for (String chao : List.of("relevo", "suave")) {
-			for (Queda q : doMundoVazio(chao.equals("relevo") ? RelevoDeMentira::chao : ComposicoesTest::chao, 25, 300)) {
+		// desde o teto do campo das Ruínas (09/10/2026), também o relevo SERRILHADO (os dentes das serras: o campo deita no chão de verdade,
+		// a até 2 dele, e as cenas cabem nele do mesmo jeito); de cada chão, as medidas do chão cru que o plano das cenas pediu (o teto do
+		// campo, sob demanda: Queda.medidasDoCampo)
+		StringBuilder medidas = new StringBuilder();
+		for (String chao : List.of("relevo", "suave", "serrilhado")) {
+			Greide.Chao g = chao.equals("relevo") ? RelevoDeMentira::chao : chao.equals("serrilhado") ? RelevoDeMentira::serrilhado : ComposicoesTest::chao;
+			long doPlano = 0;
+			int doChao = 0;
+			for (Queda q : doMundoVazio(g, 25, 300)) {
 				Quedas.Plano pl = Quedas.calcular(q, MUNDO);
 				PLANOS.add(pl);
 				CHAO_DO_PLANO.add(chao);
 				ms += pl.avioes().ms();
 				n++;
+				doPlano += q.medidasDoCampo();
+				doChao++;
 			}
+			medidas.append(String.format(Locale.ROOT, "%s %.0f; ", chao, (double) doPlano / Math.max(1, doChao)));
 		}
 		msPorQueda = ms / Math.max(1, n);
-		System.out.printf(Locale.ROOT, "[medida] %d quedas do mundo %d e %d do mundo vazio, no relevo e no suave (%.1f ms por queda, a conta das cenas); %.1f s ao "
-				+ "todo%n", DO_MUNDO.size(), SAL, n, msPorQueda, (System.nanoTime() - t0) / 1e9);
+		System.out.printf(Locale.ROOT, "[medida] %d quedas do mundo %d e %d do mundo vazio, no relevo, no suave e no serrilhado (%.1f ms por queda, a conta das cenas); "
+				+ "as medidas do chão cru que o plano pediu por queda (o teto do campo): %s%.1f s ao todo%n", DO_MUNDO.size(), SAL, n, msPorQueda, medidas,
+				(System.nanoTime() - t0) / 1e9);
 	}
 
 	/**

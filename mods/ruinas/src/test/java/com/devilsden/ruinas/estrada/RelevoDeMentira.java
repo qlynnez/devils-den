@@ -42,15 +42,61 @@ public final class RelevoDeMentira {
 	 * da célula dela; este não passa nunca (o teste do teto de cada coluna o usa).
 	 */
 	public static int nasCelulas(int x, int z) {
+		return nasCelulas(RelevoDeMentira::chao, x, z);
+	}
+
+	/** O chão das células do gerador sobre os cantos dados (a interpolação bilinear, arredondada, dos 4 cantos da célula de 4). */
+	public static int nasCelulas(Greide.Chao cantos, int x, int z) {
 		int x0 = Math.floorDiv(x, 4) * 4;
 		int z0 = Math.floorDiv(z, 4) * 4;
 		double fx = (x - x0) / 4.0;
 		double fz = (z - z0) / 4.0;
-		double a = chao(x0, z0);
-		double b = chao(x0 + 4, z0);
-		double c = chao(x0, z0 + 4);
-		double d = chao(x0 + 4, z0 + 4);
+		double a = cantos.em(x0, z0);
+		double b = cantos.em(x0 + 4, z0);
+		double c = cantos.em(x0, z0 + 4);
+		double d = cantos.em(x0 + 4, z0 + 4);
 		return (int) Math.round((a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz);
+	}
+
+	/**
+	 * As serras do relevo serrilhado: o tamanho da máscara (blocos), o limiar dela (~25% da área fica na serra), a altura dos dentes e os
+	 * dentes: {o tamanho do quadrado (blocos), o peso}.
+	 */
+	static final int SERRA = 1500;
+	static final double LIMIAR_DA_SERRA = 0.3;
+	static final double ALTURA_DOS_DENTES = 14;
+	static final double[][] DENTES = {{48, 1.0}, {16, 0.8}};
+
+	/**
+	 * O RELEVO SERRILHADO (09/10/2026, o teto do campo das quedas de avião): este relevo mais os DENTES das SERRAS, a parte serrilhada do
+	 * ermo do jogo (o noise_settings do ermo soma 0,3 × a "jaggedness" do overworld vezes o ruído "jagged" a xz_scale 1.500: cristas de
+	 * ~44 blocos e menores nas regiões de serra), que o relevo puro não tem (ele é liso abaixo da oitava de 32: no campo das quedas, a
+	 * superfície dos nós de 16 fica a até 3 do chão cru dele). Os dentes: o ruído em crista (1 − |ruído|, ao quadrado) de 48 e 16 blocos,
+	 * de até ALTURA_DOS_DENTES × (1 + 0,8), só onde a máscara das serras (o ruído de SERRA blocos) passa de LIMIAR_DA_SERRA (a mistura
+	 * smoothstep em 0,2 acima dele). ⛑ NÃO É CALIBRADO PELO JOGO (a trava de coerência): no jogo (o mundo teste_m4t, 09/10/2026), o campo de
+	 * 1 de 12 quedas cortou 14 nos cantos das células; aqui, com a regra de antes (o campo sem teto), o campo chega a 8 e nenhuma queda passa
+	 * de 6 no núcleo (as quedas fogem das serras: 48 lugares, o assento plano e o degrau do caminho), e com dentes mais altos (18) ou serras
+	 * maiores (27% da área), o mesmo. É só um chão mais áspero que o relevo, para o teto do campo e as cenas do mod Carros; o caso do jogo
+	 * (a crista estreita entre os nós de 16) é o oCampoDeitaNoChaoDeVerdadeNaCrista do QuedasDoMundoTest.
+	 */
+	public static int serrilhado(int x, int z) {
+		return serrilhado(x, z, ALTURA_DOS_DENTES, LIMIAR_DA_SERRA, DENTES);
+	}
+
+	/** O mesmo, com outra altura, outro limiar e outros dentes (a calibração). */
+	public static int serrilhado(int x, int z, double altura, double limiar, double[][] dentes) {
+		double m = (ruido(x, z, SERRA, 91) - limiar) / 0.2;
+		int base = chao(x, z);
+		if (m <= 0) {
+			return base;
+		}
+		m = m >= 1 ? 1 : m * m * (3 - 2 * m);
+		double h = 0;
+		for (double[] d : dentes) {
+			double n = 1 - Math.abs(ruido(x, z, (int) d[0], 2000 + (long) d[0]));
+			h += d[1] * n * n;
+		}
+		return base + (int) Math.round(altura * m * h);
 	}
 
 	/** O chão com outras oitavas e outra altura dos picos (a calibração). */
