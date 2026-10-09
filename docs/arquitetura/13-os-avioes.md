@@ -542,13 +542,17 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   da queda; a pintura pelo `Montagem.SAL_FICHA`. De 0x0018 a 0x001F ficam livres (as outras partes do M4A2); o 0x0022 é o das pistas de
   terra (⛑ 09/10/2026, a integração: a parte g, em paralelo, também tinha pegado o 0x0020).
 - **A câmera e a contagem** (`IrNaQueda`, do devilsden_dev): o "ir" das cenas queda (a H1), ermo (a H2), campo, barriga, cravado,
-  cauda_de_pe e, desde a integração, queimada (a queda com fogo) do `/dd aviao` (a até 8.000 blocos e, sem achar, 32.000), pelo rumo da queda; o `/dd aviao contar` diz também as quedas
-  (a parte "quedas_fora_dos_aeroportos" do avioes_contagem.json: cada queda, o avião e o jeito dele, as seções, as peças, os miúdos,
-  os montes, as recusas, os motivos dos lugares recusados, o "corte_aterro" de cada uma, o maior e a média de |planejado − cru| no
-  núcleo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da conta, que só confere a
-  escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na saída, o chat diz o
-  jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo teste_m4a2f); o das quedas e das
-  pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4s).
+  cauda_de_pe, desde a integração queimada (a queda com fogo), desde a regra dos assentos jato (o jato regional, o médio e o largo) e,
+  desde a revisão de 09/10/2026, jato_ermo (o jato do ermo, a H2) do `/dd aviao` (a até 8.000 blocos e, sem achar, 32.000), pelo rumo
+  da queda; a câmera fica abaixo das nuvens (y 188), mas nunca a menos de 3 do alvo por causa delas (o chão do destroço em y 186 ou mais:
+  ela fica acima das nuvens, e o chat diz). O `/dd aviao contar` diz também as quedas (a parte "quedas_fora_dos_aeroportos" do
+  avioes_contagem.json: cada queda, o avião e o jeito dele, as seções, as peças, os miúdos, os montes, as recusas, os motivos dos
+  lugares recusados, o "corte_aterro" de cada uma, desde a revisão pelos cantos das células de 4 do gerador, o piso e o teto de
+  |planejado − cru| no núcleo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da
+  conta, que só confere a escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na
+  saída, o chat diz o jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo
+  teste_m4a2f); o das quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4t; o A é o jato do
+  ermo mais perto e o B a H1 mais perto dali: nunca a mesma queda).
 
 ### Medido (na conta, QuedasTest, 09/10/2026)
 As 19 quedas do mundo de teste (o do ComposicoesTest, sal 11) e 86 de um mundo vazio (o ermo de 25 × 25 células), com as seis famílias.
@@ -581,17 +585,19 @@ da célula de cima do chão).
 ### Medido no relevo (na conta, QuedasTest, 09/10/2026: a regra dos assentos das Ruínas)
 O mundo vazio do teste passou para o **chão de relevo** (o `RelevoDeMentira` das Ruínas, calibrado pelo jogo: o build do mod Carros lê
 as classes de teste das Ruínas), com as quedas da aproximação de 300 aeroportos sintéticos (os jatos grandes); o chão suave de antes (o
-do ComposicoesTest) ficou ao lado, e o mundo de teste (o do ComposicoesTest, sal 11) também.
+do ComposicoesTest) ficou ao lado, e o mundo de teste (o do ComposicoesTest, sal 11) também. Refeito na revisão da regra dos assentos
+(09/10/2026: o assento e a volta conferidos em cada coluna, 48 lugares, a faixa da H1 até 7.000 no cone): as quedas mudaram de lugar
+(umas poucas), e as cenas cabem do mesmo jeito.
 
 | o quê | medida |
 |---|---|
-| as quedas | 269: as 19 do mundo de teste, 123 do mundo vazio no relevo e 127 no suave; 13,7 ms por queda (a conta das cenas) |
-| couberam na cena do tipo | **265 de 269**: no relevo, 121 de 123 (a barriga 23 de 23, a cauda 10 de 10, o nariz 21 de 23, a queda inteira 65 de 65; o teco-teco 29 de 29, o bimotor 12 de 12, o turbo-hélice 23 de 23, o jato regional 17 de 17, o médio 21 de 21, o largo 17 de 19); no suave, 125 de 127 (o nariz 23 de 25: os 2 do jato largo); no mundo de teste, 19 de 19 |
-| na saída | as 4 que sobraram, narizes de jato largo (2 no relevo, 2 no suave), no destroçado de saída ("nariz_sem_o_resto": o resto do avião, espalhado atrás, não coube na metade); nenhuma cicatriz vazia |
-| o contrato (4.527 seções e peças) | um dono por célula, o bloco do meio em todas, nenhuma listra, nenhuma célula fora do núcleo nem dentro do chão; nada encostado; o ponto mais baixo do desenho de cada grupo e peça a até 0,03 do chão da conta das Ruínas, no relevo também; nenhum monte numa célula ocupada nem encostado noutro objeto |
+| as quedas | 270: as 19 do mundo de teste, 122 do mundo vazio no relevo e 129 no suave; 14,2 ms por queda (a conta das cenas) |
+| couberam na cena do tipo | **265 de 270**: no relevo, 120 de 122 (a barriga 24 de 24, a cauda 10 de 10, o nariz 22 de 24, a queda inteira 64 de 64; o teco-teco 29 de 29, o bimotor 12 de 12, o turbo-hélice 23 de 23, o jato regional 18 de 18, o médio 21 de 21, o largo 17 de 19); no suave, 126 de 129 (o nariz 22 de 25: 2 do jato largo e 1 do médio); no mundo de teste, 19 de 19. Antes da revisão: 121 de 123 no relevo, 125 de 127 no suave |
+| na saída | as 5 que sobraram, narizes (2 no relevo, 3 no suave), no destroçado de saída ("nariz_sem_o_resto": o resto do avião, espalhado atrás, não coube na metade); nenhuma cicatriz vazia |
+| o contrato (4.540 seções e peças) | um dono por célula, o bloco do meio em todas, nenhuma listra, nenhuma célula fora do núcleo nem dentro do chão; nada encostado; o ponto mais baixo do desenho de cada grupo e peça a até 0,03 do chão da conta das Ruínas, no relevo também; nenhum monte numa célula ocupada nem encostado noutro objeto |
 | o nariz e a cauda | 49 narizes cravados com a ponta ao menos 1 abaixo da superfície e a inclinação da queda; 22 caudas de pé com a deriva ao menos 3 acima do chão |
-| o que foi posto | 2.305 seções, 2.222 peças, 9.828 miúdos, 21.240 células de monte; meio cobertas 1.595 de 3.790 soltas (42%) |
-| as recusas que mais pesaram | o campo que encosta no que já foi posto (16.506 tentativas), a seção solta sem lugar (260), a metade do partido que entra no chão (75), o apoio fora do chão firme (47) |
+| o que foi posto | 2.321 seções, 2.219 peças, 9.772 miúdos, 21.030 células de monte; meio cobertas 1.601 de 3.794 soltas (42%) |
+| as recusas que mais pesaram | o campo que encosta no que já foi posto (17.722 tentativas), a seção solta sem lugar (260), a metade do partido que entra no chão (75), o apoio fora do chão firme (47) |
 | a ordem dos chunks | 885 chunks iguais, 469 coisas postas |
 
 ### O que o dono decide

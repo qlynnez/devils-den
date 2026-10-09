@@ -1,26 +1,33 @@
 # A INTEGRAÇÃO DO M4A2f E g, REFEITA COM A REGRA DOS ASSENTOS (09/10/2026; proposta do agente). A medida do jogo (o mundo teste_m4s, a
 # semente 20261003) desmentiu a conta do chão suave: com a regra do estudo (o corredor inteiro quase plano), 5 de 8 quedas sorteadas
 # ficaram sem lugar e as achadas eram todas de teco-teco. Agora o campo de destroços segue o chão, e só o ASSENTO do destroço principal
-# (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé) fica plano, com o corte e o aterro até 4 nos pontos medidos e a
-# volta smoothstep ao chão; no relevo dos testes, ~96% das quedas do ermo e ~87% das da aproximação acham lugar, de todo porte.
+# (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé) fica plano: desde a revisão do mesmo dia, o corte e o aterro até 4
+# em CADA COLUNA dele e até 6 em cada coluna da volta smoothstep ao chão (pelos cantos das células de 4 do gerador); no relevo dos
+# testes, ~97% das quedas do ermo e ~91% das da aproximação acham lugar, de todo porte (48 lugares; a faixa da H1 até 7.000 da cabeceira,
+# num cone de 0,15 de lado).
 # Mundo NOVO (teste_m4t, a semente 20261003: as quedas só nascem em chunk novo, e o teste_m4s já tem as quedas da regra antiga).
-# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~2.600
-# medidas, ~5 s, mais ~1 min com o "corte"): saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos, por
-# porte, por tipo e por lugar, a H1 e a H2: as sorteadas, as achadas, as sem lugar, os motivos de cada lugar recusado, com o
-# "chao_assento", o "chao_volta" e o "chao_degrau", e o corte e o aterro de cada achada) e saida/m4a2fg_pistas/pistas_contagem.json.
+# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~4.300
+# medidas, ~10 s, e o "corte" mais ~7.500, ~15 s): saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos,
+# por porte, por tipo e por lugar, a H1 e a H2: as sorteadas, as achadas, as sem lugar, os motivos de cada lugar recusado, com o
+# "chao_assento", o "chao_volta" e o "chao_degrau", e o corte e o aterro de cada achada nas células do gerador: o "maior_nos_cantos",
+# um piso, e o "teto_por_coluna") e saida/m4a2fg_pistas/pistas_contagem.json.
 # As fotos em DOIS LUGARES SÓ (gerar chunk longe é lento; o roteiro inteiro cabe nos 20 minutos do executor, a distância de visão 16):
-# A, a queda de JATO mais perto (o jato regional, o médio ou o largo: a H1 ou a H2), e B, a queda da APROXIMAÇÃO (a H1) mais perto dali.
-# Em cada lugar, a primeira câmera vai longe e as outras usam o índice 0 da mesma cena (depois do primeiro teleporte, a mais perto é a
-# mesma queda; o índice k de novo pegaria outra). A câmera de cima fica a até ~100 do chão: as nuvens da 1.20.1 ficam em y 192, e o
-# "ir" desce a câmera que passaria delas (o chat diz). A contagem pequena em cada lugar (o /dd aviao contar 1500) diz o "chao_no_mundo"
-# da queda com os chunks carregados (o esperado: 0).
-# ⚠ A H1 PODE NÃO EXISTIR a até 32.000 (~1 a 2 esperadas; a medida do começo diz): o "ir" que não acha diz "só há N" no chat, a câmera
-# fica em A e as fotos de B repetem A de outros ângulos. As fotos das pistas de terra ficam no roteiro m4a2g-pistas.txt (cada câmera
-# delas é outro teleporte longe).
+# A, a queda de JATO DO ERMO mais perto (a cena jato_ermo: o jato regional, o médio ou o largo, só a H2), e B, a queda da APROXIMAÇÃO
+# (a H1) mais perto dali. A é sempre do ermo e B sempre da aproximação: nunca a mesma queda (⛑ a revisão de 09/10/2026: com a cena
+# "jato", A podia ser uma H1, e B, a H1 mais perto da câmera de A, devolvia a mesma). Em cada lugar, a primeira câmera vai longe e as
+# outras usam o índice 0 da mesma cena (depois do primeiro teleporte, a mais perto é a mesma queda; o índice k de novo pegaria outra).
+# Cada "ir" diz no chat o lugar do destroço principal "em (x, z)": duas fotos com o mesmo lugar são a mesma queda. A câmera de cima fica
+# a até ~100 do chão: as nuvens da 1.20.1 ficam em y 192, e o "ir" desce a câmera que passaria delas (o chat diz; num morro de y 186 ou
+# mais, ela fica acima das nuvens, a 5 do chão, e o chat diz também). A contagem pequena em cada lugar (o /dd aviao contar 1500) diz o
+# "chao_no_mundo" da queda com os chunks carregados (o esperado: 0) e o corte e o aterro dela (o piso e o teto).
+# ⚠ O JATO DO ERMO OU A H1 PODEM NÃO EXISTIR a até 32.000 (no relevo dos testes, ~2 jatos do ermo e ~1 a 2 H1 esperados; a medida do
+# começo diz: a "lista" com o onde e o porte de cada achada): o "ir" que não acha diz "só há N" no chat, a câmera fica onde estava, e
+# as fotos daquele lugar repetem as do anterior (ou mostram o ermo vazio, se for o A). As fotos das pistas de terra ficam no roteiro
+# m4a2g-pistas.txt (cada câmera delas é outro teleporte longe).
 # O que olhar: em A e em B, o assento plano debaixo do destroço principal e a volta dele ao chão sem paredão; o campo de destroços
 # descendo ou subindo a encosta (o sulco, as seções, as peças e os miúdos no chão de verdade, nada flutuando nem enterrado); os montes de
 # areia na beira das meio cobertas; o chão queimado; nenhuma rodovia, trilha, cidade ou pista de terra perto. Cada "ir" diz no chat o
-# tipo, o porte, o avião, o fogo e o chão.
+# tipo, o porte, o avião, o fogo, o lugar e o chão.
 mundo teste_m4t 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
@@ -35,21 +42,21 @@ comando dd aviao quedas 32000 m4a2fg_quedas corte
 sincronizar 12000
 comando dd pista contar 8000 m4a2fg_pistas
 sincronizar 12000
-# ------------------------------------------------------------------------------------------- A: a queda de jato mais perto (o teleporte longe 1)
-comando dd aviao ir jato 0 cima 0 100
+# ------------------------------------------------------------------------------------------- A: o jato do ermo mais perto (o teleporte longe 1)
+comando dd aviao ir jato_ermo 0 cima 0 100
 sincronizar 6000
 esperar 1200
 foto m4a2fg_a_jato_cima
 # a mesma queda (índice 0): de 3/4, de trás ao longo do caminho (o campo seguindo o chão) e de lado, baixo (o assento)
-comando dd aviao ir jato 0 diagonal 90 35
+comando dd aviao ir jato_ermo 0 diagonal 90 35
 sincronizar 2000
 esperar 300
 foto m4a2fg_a_jato_diagonal
-comando dd aviao ir jato 0 tras 170 45
+comando dd aviao ir jato_ermo 0 tras 170 45
 sincronizar 2000
 esperar 400
 foto m4a2fg_a_jato_tras
-comando dd aviao ir jato 0 lado 45 8
+comando dd aviao ir jato_ermo 0 lado 45 8
 sincronizar 2000
 esperar 300
 foto m4a2fg_a_jato_lado

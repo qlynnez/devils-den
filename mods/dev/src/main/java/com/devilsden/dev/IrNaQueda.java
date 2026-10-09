@@ -52,12 +52,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * /dd aviao quedas RAIO NOME [corte]        as quedas SORTEADAS a até RAIO blocos (até 64.000), pela conta: só o chão cru, sem gerar
  *                                           terreno nem as cenas do mod Carros; em saida/NOME/quedas_sorteadas.json, por porte, por tipo
  *                                           e por lugar (a H1, a H2), as sorteadas, as achadas, as sem lugar e os motivos; com "corte",
- *                                           o corte e o aterro de cada achada (a cada 8)
+ *                                           o corte e o aterro de cada achada nas células do gerador (o piso e o teto de cada coluna)
  * </pre>
  * CENA: queda (H1: na linha de aproximação ou de decolagem de um aeroporto), ermo (H2: no ermo, longe de tudo), campo (o tipo QUEDA: o
  * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco), cauda_de_pe (o que caiu do céu), desde a integração do
  * M4A2f e g (09/10/2026) queimada (qualquer queda com fogo: o chão queimado; o fogo dos aeroportos é o "fogo" do IrNoAviao) e, desde a
- * regra dos assentos (09/10/2026), jato (o jato regional, o médio e o largo: os aviões grandes que caem fora do aeroporto). VISTA,
+ * regra dos assentos (09/10/2026), jato (o jato regional, o médio e o largo: os aviões grandes que caem fora do aeroporto) e, desde a
+ * revisão do mesmo dia, jato_ermo (o jato do ermo, a H2: no roteiro, a queda de jato de um lugar nunca é a H1 do outro). VISTA,
  * em volta do destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as
  * quedas a até 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
  * junta a contagem daqui (contagem: as quedas a até RAIO, os tipos, os portes, o fogo, o avião de cada uma, as seções, as peças, os
@@ -65,21 +66,18 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * do mundo contra o da conta).
  */
 final class IrNaQueda {
-	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe", "queimada", "jato");
+	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe", "queimada", "jato", "jato_ermo");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
-	/** O passo da medida do corte e do aterro (cada medida do chão cru custa ~2 ms: uma queda grande, ~4.000 medidas, ~8 s). */
-	private static final int PASSO_DO_CORTE = 4;
-	/**
-	 * O /dd aviao quedas: o maior raio (a caixa de 128.000 × 128.000, ~16.000 km²: ~240 células do ermo e ~38 aeroportos) e o passo do
-	 * corte e do aterro dele (com "corte": a cada 8, ~1/4 das medidas do contar).
-	 */
+	/** O /dd aviao quedas: o maior raio (a caixa de 128.000 × 128.000, ~16.000 km²: ~240 células do ermo e ~38 aeroportos). */
 	private static final int RAIO_MAXIMO = 64000;
-	private static final int PASSO_DO_CORTE_NA_CAIXA = 8;
 	/**
 	 * A câmera do "ir" fica abaixo das nuvens (09/10/2026: na 1.20.1, DimensionSpecialEffects.OverworldEffects.CLOUD_LEVEL = 192; de cima
-	 * delas, a foto só mostra as nuvens): o pé no máximo aqui, o olho a 1,62 acima.
+	 * delas, a foto só mostra as nuvens): o pé no máximo aqui, o olho a 1,62 acima. ⛑ 09/10/2026, a revisão: por causa das nuvens, nunca a
+	 * menos de ACIMA_DO_ALVO do alvo (o chão do destroço + 2): com o chão do destroço em y 186 ou mais (uma queda num morro alto), a câmera
+	 * ficava no chão ou dentro dele; agora fica acima das nuvens, e o chat diz.
 	 */
 	static final double ABAIXO_DAS_NUVENS = 188;
+	static final double ACIMA_DO_ALVO = 3;
 
 	/** Uma queda achada e a distância até quem chamou. */
 	private record Achada(Queda queda, double distancia) {
@@ -111,6 +109,7 @@ final class IrNaQueda {
 			case "cravado" -> q.tipo() == Tipo.NARIZ;
 			case "queimada" -> q.raioDoFogo() > 0;
 			case "jato" -> q.porte().startsWith("jato_");
+			case "jato_ermo" -> q.onde() == Onde.ERMO && q.porte().startsWith("jato_");
 			default -> q.tipo() == Tipo.CAUDA;
 		};
 	}
@@ -168,7 +167,7 @@ final class IrNaQueda {
 		double camX = p[0] + para[0] * distancia;
 		double camZ = p[1] + para[1] * distancia;
 		double pedida = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
-		double camY = Math.min(pedida, ABAIXO_DAS_NUVENS);
+		double camY = camera(pedida, alvoY);
 		double horizontal = Math.hypot(p[0] - camX, p[1] - camZ);
 		float rumo = Trens.rumo(f[0], f[1]);
 		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
@@ -181,19 +180,30 @@ final class IrNaQueda {
 				a.toneis(), a.grau(), a.jeito(), a.esquema(), a.ferrugem());
 		String texto = String.format(Locale.ROOT, "[dd] queda (%s) %d: %s %s, %s, o caminho de %.0f%s; %s; em (%.0f, %.0f), o chão em %.0f, %.0f blocos daqui%s",
 				cena, indice, q.onde(), q.tipo(), q.porte(), q.comprimento(), q.raioDoFogo() > 0 ? ", com fogo de " + Math.round(q.raioDoFogo()) : "", aviao, p[0],
-				p[1], alvoY - 2, ac.distancia(), camY < pedida ? String.format(Locale.ROOT, "; a câmera desceu de %.0f para %.0f (as nuvens)", pedida, camY) : "");
+				p[1], alvoY - 2, ac.distancia(), camY < pedida ? String.format(Locale.ROOT, "; a câmera desceu de %.0f para %.0f (as nuvens)", pedida, camY)
+						: camY > ABAIXO_DAS_NUVENS ? String.format(Locale.ROOT, "; o chão alto: a câmera em %.0f, acima das nuvens (y 192)", camY) : "");
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
 	}
 
 	/**
+	 * O y da câmera (o pé) para a altura 'pedida' e o alvo (o chão do destroço + 2): a pedida, mas abaixo das nuvens (ABAIXO_DAS_NUVENS) se
+	 * ela passaria delas, e nunca, por causa das nuvens, a menos de ACIMA_DO_ALVO do alvo (o chão alto: a câmera fica acima das nuvens).
+	 */
+	static double camera(double pedida, double alvoY) {
+		return pedida <= ABAIXO_DAS_NUVENS ? pedida : Math.max(ABAIXO_DAS_NUVENS, Math.min(pedida, alvoY + ACIMA_DO_ALVO));
+	}
+
+	/**
 	 * A CONTAGEM das quedas a até 'raio' de 'centro' (para o /dd aviao contar): cada queda (onde, o tipo, o porte, o caminho, o fogo, o
 	 * avião, as seções, as peças, os miúdos, os montes, as recusas, o custo), os totais e os motivos dos lugares recusados
 	 * (QuedasDoMundo.motivos: o jogo todo). Duas medidas do chão, diferentes:
-	 * - o "corte_aterro" (em toda queda, carregada ou não): o quanto a superfície planejada se afasta do chão cru do gerador, o maior e a
-	 *   média nas colunas do núcleo, a cada PASSO_DO_CORTE (QuedasDoMundo.corteEAterro): o tamanho da terraplenagem, o degrau ou o morro
-	 *   cortado debaixo dos destroços;
+	 * - o "corte_aterro" (em toda queda, carregada ou não): o quanto a superfície planejada se afasta do chão cru do gerador nas colunas
+	 *   do núcleo, pelos cantos das células de 4 do gerador (QuedasDoMundo.corteNasCelulas, desde a revisão de 09/10/2026; antes, a cada
+	 *   4 fora dos cantos): o "maior_nos_cantos" (um piso: o maior medido) e o "teto_por_coluna" (o chão de cada coluna fica entre os 4
+	 *   cantos da célula dela), a média nos cantos e os cantos: o tamanho da terraplenagem, o degrau ou o morro cortado debaixo dos
+	 *   destroços;
 	 * - o "chao_no_mundo" (só nos chunks carregados): as colunas do núcleo, a cada 3, com o topo de terra do mundo diferente do topo da
 	 *   conta, fora das células dos montes. Só confere que o mundo bate com a conta (o ChaoDaQueda escreveu o que o mod Carros lê); não
 	 *   mede o corte nem o aterro.
@@ -211,6 +221,7 @@ final class IrNaQueda {
 		int montes = 0;
 		int avioes = 0;
 		int maiorCorte = 0;
+		int tetoDoCorte = 0;
 		double somaDoCorte = 0;
 		int colunasDoCorte = 0;
 		for (Queda q : r.quedas().perto(centro.getX() - raio, centro.getZ() - raio, centro.getX() + raio, centro.getZ() + raio, 0)) {
@@ -243,10 +254,11 @@ final class IrNaQueda {
 			pecas += pl.avioes().pecas().size();
 			miudos += pl.avioes().miudos().size();
 			montes += pl.montes().size();
-			// o corte e o aterro: a superfície planejada contra o chão cru do gerador (a conta, sem o mundo)
-			double[] ca = r.quedas().corteEAterro(q, PASSO_DO_CORTE);
-			m.put("corte_aterro", Map.of("maior", (int) ca[0], "media", Math.round(ca[1] * 100) / 100.0, "colunas", (int) ca[2]));
+			// o corte e o aterro: a superfície planejada contra o chão cru do gerador nos cantos das células (a conta, sem o mundo)
+			double[] ca = r.quedas().corteNasCelulas(q);
+			m.put("corte_aterro", corte(ca));
 			maiorCorte = Math.max(maiorCorte, (int) ca[0]);
+			tetoDoCorte = Math.max(tetoDoCorte, (int) ca[3]);
 			somaDoCorte += ca[1] * ca[2];
 			colunasDoCorte += (int) ca[2];
 			// o chão do mundo contra o da conta, nos chunks carregados (só confere a escrita: não mede o corte nem o aterro)
@@ -285,8 +297,8 @@ final class IrNaQueda {
 		double km2 = 4.0 * raio * raio / 1e6;
 		json.put("km2_por_queda_no_ermo", Math.round(km2 / Math.max(1, porTipo.entrySet().stream().filter(e -> e.getKey().startsWith("ERMO"))
 				.mapToInt(Map.Entry::getValue).sum())));
-		json.put("corte_aterro", Map.of("maior", maiorCorte, "media", colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0,
-				"colunas", colunasDoCorte, "passo", PASSO_DO_CORTE));
+		json.put("corte_aterro", Map.of("maior_nos_cantos", maiorCorte, "teto_por_coluna", tetoDoCorte, "media_nos_cantos",
+				colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0, "cantos", colunasDoCorte));
 		json.put("chao_no_mundo", Map.of("colunas", conferidas, "diferentes", diferentes));
 		json.put("motivos", r.quedas().motivos());
 		// desde 09/10/2026: as SORTEADAS da mesma caixa, por porte e por tipo (as achadas e as sem lugar, os motivos de cada uma: o
@@ -324,8 +336,9 @@ final class IrNaQueda {
 	 * cada porte, de cada tipo e de cada lugar (a H1, a H2): as sorteadas, as achadas, as sem lugar e os motivos dos lugares recusados
 	 * (cada tentativa, pelo nome: o "chao_assento", o "chao_volta", o "chao_degrau", a "rodovia", o "vulcao"...); a lista de cada uma (onde,
 	 * o tipo, o porte, achada ou não, o meio do sítio ou da célula, o destroço principal, as tentativas e os motivos) e, com 'comCorte', o
-	 * corte e o aterro de cada achada (QuedasDoMundo.corteEAterro, a cada PASSO_DO_CORTE_NA_CAIXA). O custo é o do chão cru (~2 ms cada
-	 * medida): o tempo vai no "tempo_ms".
+	 * corte e o aterro de cada achada nas células do gerador (QuedasDoMundo.corteNasCelulas: o piso e o teto de cada coluna; uma medida a
+	 * cada ~16 colunas do núcleo; antes da revisão de 09/10/2026, a cada 8, só um piso). O custo é o do chão cru (~2 ms cada medida): o
+	 * tempo vai no "tempo_ms".
 	 */
 	static Map<String, Object> sorteadas(Rodovias r, BlockPos centro, int raio, boolean comCorte) {
 		long t0 = System.nanoTime();
@@ -338,8 +351,10 @@ final class IrNaQueda {
 		Map<String, Object> total = novaConta();
 		List<Map<String, Object>> lista = new ArrayList<>();
 		int maiorCorte = 0;
+		int tetoDoCorte = 0;
 		double somaDoCorte = 0;
 		int colunasDoCorte = 0;
+		long medidasDoCorte = 0;
 		for (QuedasDoMundo.Sorteada so : todas) {
 			for (Map<String, Object> c : List.of(porPorte.computeIfAbsent(so.porte(), k -> novaConta()),
 					porTipo.computeIfAbsent(so.tipo().name().toLowerCase(Locale.ROOT), k -> novaConta()),
@@ -366,11 +381,13 @@ final class IrNaQueda {
 					m.put("assento", Map.of("raio", Math.round(q.assento().raio()), "nivel", q.assento().nivel()));
 				}
 				if (comCorte) {
-					double[] ca = r.quedas().corteEAterro(q, PASSO_DO_CORTE_NA_CAIXA);
-					m.put("corte_aterro", Map.of("maior", (int) ca[0], "media", Math.round(ca[1] * 100) / 100.0, "colunas", (int) ca[2]));
+					double[] ca = r.quedas().corteNasCelulas(q);
+					m.put("corte_aterro", corte(ca));
 					maiorCorte = Math.max(maiorCorte, (int) ca[0]);
+					tetoDoCorte = Math.max(tetoDoCorte, (int) ca[3]);
 					somaDoCorte += ca[1] * ca[2];
 					colunasDoCorte += (int) ca[2];
+					medidasDoCorte += (long) ca[4];
 				}
 			}
 			lista.add(m);
@@ -387,13 +404,28 @@ final class IrNaQueda {
 		int achadasNoErmo = porOnde.containsKey("ermo") ? (int) porOnde.get("ermo").get("achadas") : 0;
 		json.put("km2_por_queda_achada_no_ermo", achadasNoErmo == 0 ? 0 : Math.round(4.0 * raio * raio / 1e6 / achadasNoErmo));
 		if (comCorte) {
-			json.put("corte_aterro", Map.of("maior", maiorCorte, "media", colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0,
-					"colunas", colunasDoCorte, "passo", PASSO_DO_CORTE_NA_CAIXA));
+			json.put("corte_aterro", Map.of("maior_nos_cantos", maiorCorte, "teto_por_coluna", tetoDoCorte, "media_nos_cantos",
+					colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0, "cantos", colunasDoCorte, "medidas_do_chao_cru",
+					medidasDoCorte));
 		}
 		json.put("tempo_ms", Map.of("a_conta", (tConta - t0) / 1_000_000, "o_corte", (System.nanoTime() - tConta) / 1_000_000));
 		json.put("motivos_no_jogo_todo", r.quedas().motivos());
 		json.put("lista", lista);
 		return json;
+	}
+
+	/**
+	 * O corte e o aterro de uma queda pelo QuedasDoMundo.corteNasCelulas: o "maior_nos_cantos" (um PISO do maior de cada coluna: o maior
+	 * medido, nos cantos das células que ficam no núcleo), o "teto_por_coluna" (o TETO: o chão de cada coluna fica entre os 4 cantos da
+	 * célula dela, a menos de uma caverna que abre na superfície), a média nos cantos e os cantos.
+	 */
+	private static Map<String, Object> corte(double[] ca) {
+		Map<String, Object> m = new LinkedHashMap<>();
+		m.put("maior_nos_cantos", (int) ca[0]);
+		m.put("teto_por_coluna", (int) ca[3]);
+		m.put("media_nos_cantos", Math.round(ca[1] * 100) / 100.0);
+		m.put("cantos", (int) ca[2]);
+		return m;
 	}
 
 	/** Uma conta vazia: as sorteadas, as achadas, as sem lugar e os motivos dos lugares recusados. */
@@ -456,8 +488,9 @@ final class IrNaQueda {
 		Map<?, ?> corte = (Map<?, ?>) contagem.get("corte_aterro");
 		Map<?, ?> sorteadas = (Map<?, ?>) contagem.get("sorteadas_na_caixa");
 		Map<?, ?> total = (Map<?, ?>) sorteadas.get("total");
-		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s; o maior corte ou aterro %s, a média %s); na caixa, %s sorteadas e %s "
-				+ "achadas, por porte %s", contagem.get("quedas"), contagem.get("por_tipo"), contagem.get("avioes_que_couberam"), corte.get("maior"),
-				corte.get("media"), total.get("sorteadas"), total.get("achadas"), achadasDe(sorteadas.get("por_porte")));
+		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s; o corte ou aterro nos cantos até %s, o teto de cada coluna %s, a média "
+				+ "%s); na caixa, %s sorteadas e %s achadas, por porte %s", contagem.get("quedas"), contagem.get("por_tipo"), contagem.get("avioes_que_couberam"),
+				corte.get("maior_nos_cantos"), corte.get("teto_por_coluna"), corte.get("media_nos_cantos"), total.get("sorteadas"), total.get("achadas"),
+				achadasDe(sorteadas.get("por_porte")));
 	}
 }

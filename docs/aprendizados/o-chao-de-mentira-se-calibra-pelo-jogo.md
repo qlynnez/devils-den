@@ -34,10 +34,16 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
   recusados pelo chão, e as achadas (as 3 e as 4 das buscas a até 32.000) eram todas de teco-teco: os corredores de 100 a 450 blocos dos
   jatos quase nunca são planos no relevo de verdade;
 - **no chão de relevo** (o RelevoDeMentira, sem mexer na calibração de 07/10/2026), a regra antiga nos mundos de teste deixou **39 de 63
-  sem lugar (62%)**, a ordem do jogo, e os jatos achando lugar em 21% a 40%. Só nele a correção (a regra dos assentos: só o assento do
-  destroço principal plano) pôde ser medida: 96% no ermo e 87% na aproximação, todo porte a 85% ou mais. O teste de calibração das
-  quedas é o `oChaoDasQuedasEDoJogo` do QuedasDoMundoTest (a regra antiga no chão dos testes dá a ordem do jogo; no suave, não), e o
-  mod Carros lê o mesmo chão (o testImplementation das classes de teste das Ruínas).
+  sem lugar (62%)**, a ordem do jogo, o chão recusou 181 de 356 lugares (51%; no jogo, 34 de 57, 60%), e os jatos acharam lugar em 21%
+  a 40%. Só nele a correção (a regra dos assentos: só o assento do destroço principal plano) pôde ser medida: 97% no ermo e 91% na
+  aproximação, todo porte a 88% ou mais (depois da revisão do mesmo dia, com o corte e o aterro conferidos em cada coluna:
+  [[o-canto-da-celula-e-o-teto-da-coluna]]). O teste de calibração das quedas é o `oChaoDasQuedasEDoJogo` do QuedasDoMundoTest (a regra
+  antiga no chão dos testes dá a ordem do jogo; no suave, não), e o mod Carros lê o mesmo chão (o testImplementation das classes de
+  teste das Ruínas);
+- ⛑ a revisão do mesmo dia: a parte do chão nos lugares recusados era conferida no mundo vazio, onde só o chão e a planta do aeroporto
+  recusam (1.404 de 1.466, 96%, em qualquer chão que reprove algo): a conferência quase não falhava. Uma contagem do jogo se compara
+  num mundo de teste que tem as mesmas coisas que recusam no jogo (os povoados, as rodovias, os vulcões); agora ela é conferida nos
+  mundos de teste, numa faixa de 3 desvios do jogo (de 40% a 79%), e o mundo suave sai dela.
 
 ## Como usar
 - Medida nova que depende do relevo: rodar no chão de relevo (`MundoDaFerrovia.relevo`, ou o RelevoDeMentira direto), nunca só no
@@ -58,4 +64,5 @@ roda num chão de mentira: se ele for suave, a regra passa sempre. Antes de conf
 `/dd ferrovia carga` em `saida/m4a1b_carga/` e `saida/m4a1b_procura_*/` · [[../arquitetura/10-a-ferrovia]], "A terraplenagem do
 terminal" · o que o chão de relevo mostrou depois, nas divisas da obra: [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] · as quedas de
 avião (09/10/2026): o QuedasDoMundoTest e o QuedasTest no relevo, o `/dd aviao contar` e o `/dd aviao quedas`,
-[[../arquitetura/12-os-aeroportos]], "Medido no jogo" e "O que o dono decide"
+[[../arquitetura/12-os-aeroportos]], "Medido no jogo" e "O que o dono decide" · a lição vizinha, do teto de cada coluna (o chão cru em
+células de 4): [[o-canto-da-celula-e-o-teto-da-coluna]]

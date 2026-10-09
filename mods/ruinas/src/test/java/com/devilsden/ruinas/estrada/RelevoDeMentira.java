@@ -34,6 +34,25 @@ public final class RelevoDeMentira {
 		return chao(x, z, OITAVAS, PICO_ALTURA);
 	}
 
+	/**
+	 * O RELEVO NAS CÉLULAS DO GERADOR (09/10/2026, a revisão das quedas de avião): o chão de cada coluna interpolado (bilinear,
+	 * arredondado) entre o deste relevo nos 4 cantos da célula de 4 dela (QuedasDoMundo.CELULA_DO_GERADOR, os cantos nos múltiplos de 4),
+	 * como o gerador do 1.20.1 dá o chão cru: a densidade interpolada na célula, e o chão de cada coluna entre o canto mais baixo e o mais
+	 * alto. O relevo puro (chao) é uma curva suave entre os cantos dos quadrados das oitavas, e uma coluna pode passar um pouco dos cantos
+	 * da célula dela; este não passa nunca (o teste do teto de cada coluna o usa).
+	 */
+	public static int nasCelulas(int x, int z) {
+		int x0 = Math.floorDiv(x, 4) * 4;
+		int z0 = Math.floorDiv(z, 4) * 4;
+		double fx = (x - x0) / 4.0;
+		double fz = (z - z0) / 4.0;
+		double a = chao(x0, z0);
+		double b = chao(x0 + 4, z0);
+		double c = chao(x0, z0 + 4);
+		double d = chao(x0 + 4, z0 + 4);
+		return (int) Math.round((a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz);
+	}
+
 	/** O chão com outras oitavas e outra altura dos picos (a calibração). */
 	public static int chao(int x, int z, double[][] oitavas, double picoAltura) {
 		double r = 0.5 + 0.5 * ruido(x, z, 6000, 77);

@@ -58,13 +58,17 @@ import com.devilsden.terra.vulcao.Vulcoes;
  *   H1, o alcance da planta do próprio aeroporto (16) e nenhuma luz de aproximação nem coluna do chão da planta no chão da queda;
  * - a conta da pista de terra da QuedasDoMundo (pertoDaPista) contra a distância de verdade, e o mesmo mundo sem as pistas: as quedas
  *   que cairiam numa pista (impresso);
- * - a superfície e a marca: a regra dos assentos pela conta daqui (o assento plano com o corte e o aterro até 4 nos pontos medidos, a
- *   volta, o degrau do caminho), a superfície passando pelos nós de 16 fora do assento, o corteEAterro do /dd aviao contar igual à conta
- *   daqui, o topo é a superfície mais a marca, o sulco só na queda inteira e na barriga, o buraco do nariz na inclinação dele, o chão
- *   queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais ásperos, quantas acham lugar nas duas regras (impresso);
+ * - a superfície e a marca: a regra dos assentos pela conta daqui (desde a revisão de 09/10/2026, nas células de 4 do gerador: o
+ *   assento plano com o corte e o aterro até 4 em cada coluna, a volta até 6 em cada coluna, o degrau do caminho), a superfície passando
+ *   pelos nós de 16 fora do assento, o corteEAterro igual à conta daqui, o topo é a superfície mais a marca, o sulco só na queda inteira
+ *   e na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais
+ *   ásperos, quantas acham lugar nas duas regras (impresso); o teto de cada coluna no chão das células do gerador (oCorteDeCadaColunaTemTeto:
+ *   o assento e a volta, e o piso e o teto do corteNasCelulas do /dd aviao contar);
+ * - a H1 no cone da faixa (desde a revisão de 09/10/2026: nenhuma mais torta que o canto da faixa do estudo, 20,6 graus);
  * - o CHÃO DOS TESTES É O DO JOGO (desde 09/10/2026: o chão é o RelevoDeMentira, calibrado pelo jogo; no chão suave de antes, a regra do
  *   estudo achava lugar para toda queda, e no jogo 5 de 8 ficaram sem lugar): a regra do estudo no chão daqui dá a ordem do jogo, e no
- *   suave não (a calibração: oChaoDasQuedasEDoJogo); a regra dos assentos acha lugar para ~90% das quedas de cada porte e de cada tipo
+ *   suave não (a calibração: oChaoDasQuedasEDoJogo; a parte do chão nos lugares recusados, nos mundos com os povoados, desde a revisão
+ *   de 09/10/2026); a regra dos assentos acha lugar para ~90% das quedas de cada porte e de cada tipo
  *   no relevo (aRegraDosAssentosAchaLugarParaTodoPorte, com o chão suave e a regra do estudo ao lado, impressos); os três mundos de
  *   novo no chão suave (osMundosNoChaoSuave: as contagens e o longe de tudo, impressos ao lado);
  * - as sorteadas de uma caixa (o /dd aviao quedas: as mesmas achadas da conta do mundo) e o custo da caixa de raio 32.000;
@@ -944,12 +948,21 @@ class QuedasDoMundoTest {
 		return p;
 	}
 
+	/**
+	 * O destroço principal da H1 a 'daCabeceira' da cabeceira e 'v' do eixo fica fora do cone da faixa (a lateral até max(LATERAL,
+	 * CONE × a distância), no máximo LATERAL_ABERTA; 1 de folga)?
+	 */
+	static boolean foraDoCone(double daCabeceira, double v) {
+		return Math.abs(v) > Math.max(QuedasDoMundo.LATERAL, Math.min(QuedasDoMundo.LATERAL_ABERTA, QuedasDoMundo.CONE * daCabeceira)) + 1;
+	}
+
 	@Test
 	void aAproximacaoFicaAlemDaPlantaEDasLuzes() {
 		List<String> p = new ArrayList<>();
 		double[] menor = {Double.MAX_VALUE};
 		int conferidas = 0;
 		int abertas = 0;
+		double angulo = 0;
 		int[] pousando = new int[2];
 		for (Mundo w : MUNDOS) {
 			for (Queda q : w.todas()) {
@@ -975,9 +988,10 @@ class QuedasDoMundoTest {
 			double v = s.emX() ? (pr[1] - 0.5 - s.cz()) * s.sv() : (pr[0] - 0.5 - s.cx()) * s.sv();
 			double daCabeceira = Math.abs(u) - s.medidas().lp() / 2.0;
 			if (daCabeceira < QuedasDoMundo.PERTO_DA_CABECEIRA - 1 || daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + QuedasDoMundo.MAIS_LONGE + 1
-					|| Math.abs(v) > QuedasDoMundo.LATERAL_ABERTA + 1) {
+					|| foraDoCone(daCabeceira, v)) {
 				p.add(String.format(Locale.ROOT, "%s: o destroço principal a %.0f da cabeceira e %.0f do eixo", q, daCabeceira, v));
 			}
+			angulo = Math.max(angulo, Math.toDegrees(Math.atan2(Math.abs(v), daCabeceira)));
 			// além da faixa do estudo (as tentativas depois das NA_LINHA primeiras: a faixa aberta)
 			abertas += daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + 1 || Math.abs(v) > QuedasDoMundo.LATERAL + 1 ? 1 : 0;
 			double[] d = q.direcao();
@@ -985,9 +999,15 @@ class QuedasDoMundoTest {
 			pousando[aoLongo * Math.signum(u) < 0 ? 0 : 1]++;
 		}
 		System.out.printf(Locale.ROOT, "[medida] a aproximação: %d conferidas com a planta; a menor distância ao alcance da planta %.1f (o exigido 16); "
-				+ "pousando %d, decolando %d; %d de %d além da faixa do estudo (a faixa aberta, depois das %d primeiras tentativas)%n", conferidas, menor[0],
-				pousando[0], pousando[1], abertas, APROXIMACAO.size(), QuedasDoMundo.NA_LINHA);
+				+ "pousando %d, decolando %d; %d de %d além da faixa do estudo (a faixa aberta, depois das %d primeiras tentativas); o mais torto a %.1f graus "
+				+ "do eixo (o canto da faixa do estudo, %.1f)%n", conferidas, menor[0], pousando[0], pousando[1], abertas, APROXIMACAO.size(),
+				QuedasDoMundo.NA_LINHA, angulo, Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL, QuedasDoMundo.PERTO_DA_CABECEIRA)));
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(angulo <= Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL + 1, QuedasDoMundo.PERTO_DA_CABECEIRA - 1)), "o mais torto: " + angulo);
+		// a prova do cone (⛑ 09/10/2026, a revisão): a faixa aberta da primeira versão (±600 em qualquer distância) punha o destroço a 400
+		// da cabeceira e 600 de lado, e o cone o pega; o canto da faixa do estudo e a ponta do cone, não
+		assertTrue(foraDoCone(400, 600), "o lugar de 400 e 600 de lado ficou no cone");
+		assertFalse(foraDoCone(400, QuedasDoMundo.LATERAL) || foraDoCone(5000, QuedasDoMundo.LATERAL_ABERTA));
 		assertTrue(dentroDe3Sigma(pousando[0], APROXIMACAO.size(), QuedasDoMundo.POUSANDO), "pousando: " + pousando[0] + " de " + APROXIMACAO.size());
 		// a prova: a queda de mentira em cima da cabeceira do primeiro sintético é pega
 		Sitio s = SINTETICOS.get(0);
@@ -1097,15 +1117,18 @@ class QuedasDoMundoTest {
 		for (Queda q : todas) {
 			p.addAll(superficie(q, QuedasDoMundoTest::chao, maiorCorte, marcas));
 		}
-		// o corte e o aterro, separados: no assento (o plano) e no resto do núcleo (o chão suavizado), numa grade de 2
-		double[] noAssento = new double[3];
-		double[] fora = new double[3];
+		// o corte e o aterro, separados, em cada coluna: no assento (o plano), na volta e no resto do núcleo (o chão suavizado)
+		double[] noAssento = new double[4];
+		double[] naVolta = new double[4];
+		double[] fora = new double[4];
 		for (Queda k : todas) {
-			corteSeparado(k, QuedasDoMundoTest::chao, noAssento, fora);
+			corteSeparado(k, QuedasDoMundoTest::chao, noAssento, naVolta, fora);
 		}
-		System.out.printf(Locale.ROOT, "[medida] a superfície de %d quedas (o chão de relevo): o maior |planejado − cru| %d; no assento, o maior %.0f e a média %.2f "
-				+ "(%.0f colunas); no resto do núcleo, o maior %.0f e a média %.2f (%.0f colunas); %d colunas marcadas (numa grade de 2)%n", todas.size(),
-				maiorCorte[0], noAssento[0], noAssento[1] / Math.max(1, noAssento[2]), noAssento[2], fora[0], fora[1] / Math.max(1, fora[2]), fora[2], marcas[0]);
+		System.out.printf(Locale.ROOT, "[medida] a superfície de %d quedas (o chão de relevo): o maior |planejado − cru| %d (numa grade de 2); em cada coluna, "
+				+ "no assento o maior %.0f e a média %.2f (%.0f colunas, %.0f acima de 4), na volta o maior %.0f e a média %.2f (%.0f colunas, %.0f acima de 4), "
+				+ "no resto do núcleo o maior %.0f e a média %.2f (%.0f colunas); %d colunas marcadas (numa grade de 2)%n", todas.size(), maiorCorte[0], noAssento[0],
+				noAssento[1] / Math.max(1, noAssento[2]), noAssento[2], noAssento[3], naVolta[0], naVolta[1] / Math.max(1, naVolta[2]), naVolta[2], naVolta[3],
+				fora[0], fora[1] / Math.max(1, fora[2]), fora[2], marcas[0]);
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
 		// o maior corte ou aterro de uma coluna (entre os pontos medidos, o relevo abaixo da grade): a guarda da medida (impressa no
 		// docs/arquitetura/12-os-aeroportos.md); nos pontos medidos, o limite é o da regra (abaixo)
@@ -1221,33 +1244,169 @@ class QuedasDoMundoTest {
 	static final int CORTE_DE_GUARDA = 12;
 
 	/**
-	 * O corte e o aterro de uma queda, separados (numa grade de 2): no ASSENTO (as colunas dentro do raio dele) e no resto do NÚCLEO;
-	 * cada um {o maior, a soma, as colunas}.
+	 * O corte e o aterro de uma queda em CADA COLUNA do núcleo, separados: no ASSENTO (as colunas dentro do raio dele), na VOLTA (até
+	 * VOLTA_DO_ASSENTO além dele) e no resto do NÚCLEO; cada um {o maior, a soma, as colunas, as colunas acima de CORTE_DO_ASSENTO}.
 	 */
-	static void corteSeparado(Queda q, Greide.Chao cru, double[] noAssento, double[] fora) {
+	static void corteSeparado(Queda q, Greide.Chao cru, double[] noAssento, double[] naVolta, double[] fora) {
 		int[] c = q.caixa();
 		QuedasDoMundo.Assento a = q.assento();
-		for (int x = c[0]; x <= c[2]; x += 2) {
-			for (int z = c[1]; z <= c[3]; z += 2) {
+		for (int x = c[0]; x <= c[2]; x++) {
+			for (int z = c[1]; z <= c[3]; z++) {
 				if (!q.noNucleo(x, z)) {
 					continue;
 				}
 				int d = Math.abs(q.alvoLiso(x, z) - cru.em(x, z));
-				double[] m = a != null && a.distancia(x + 0.5, z + 0.5) <= a.raio() ? noAssento : fora;
+				double alem = a == null ? Double.MAX_VALUE : a.distancia(x + 0.5, z + 0.5) - a.raio();
+				double[] m = alem <= 0 ? noAssento : alem < QuedasDoMundo.VOLTA_DO_ASSENTO ? naVolta : fora;
 				m[0] = Math.max(m[0], d);
 				m[1] += d;
 				m[2]++;
+				m[3] += d > QuedasDoMundo.CORTE_DO_ASSENTO ? 1 : 0;
 			}
 		}
 	}
 
+	/** O chão das células do gerador sobre os cantos dados: em cada coluna, a interpolação (bilinear, arredondada) dos 4 cantos da célula de 4. */
+	static Greide.Chao nasCelulas(Greide.Chao cantos) {
+		return (x, z) -> {
+			int x0 = Math.floorDiv(x, 4) * 4;
+			int z0 = Math.floorDiv(z, 4) * 4;
+			double fx = (x - x0) / 4.0;
+			double fz = (z - z0) / 4.0;
+			double a = cantos.em(x0, z0);
+			double b = cantos.em(x0 + 4, z0);
+			double c = cantos.em(x0, z0 + 4);
+			double d = cantos.em(x0 + 4, z0 + 4);
+			return (int) Math.round((a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz);
+		};
+	}
+
 	/**
-	 * A REGRA DOS ASSENTOS pela conta DAQUI (09/10/2026; a QuedasDoMundo.medirComAssento refeita sem ela): o nível do assento a até
-	 * CORTE_DO_ASSENTO do chão cru em cada ponto da grade de 8 dentro dele; os nós da grade de 16 da volta (até VOLTA_DO_ASSENTO além do
-	 * assento) a até CORTE_DO_ASSENTO + MAIS_NA_VOLTA do nível; dois nós vizinhos da grade de 16, um deles bem perto do núcleo (a até 15:
-	 * a conta da QuedasDoMundo usa 16 no ponto do nó) e nenhum no assento, a até DEGRAU_DO_CAMINHO; e a superfície planejada nas colunas
-	 * dos nós de 16 do núcleo, fora do assento e da volta, a até 1 do cru (a interpolação passa pelos nós; o meio da coluna fica a meio
-	 * bloco deles).
+	 * O corte e o aterro de CADA COLUNA do núcleo de uma queda contra o teto da regra (no assento, CORTE_DO_ASSENTO; na volta,
+	 * TETO_DA_VOLTA) e contra o piso e o teto do QuedasDoMundo.corteNasCelulas: os problemas; 'maior' recebe {o maior do assento, o da
+	 * volta, o do resto}.
+	 */
+	static List<String> cadaColuna(QuedasDoMundo qm, Queda q, Greide.Chao cru, int[] maior) {
+		List<String> p = new ArrayList<>();
+		QuedasDoMundo.Assento a = q.assento();
+		int[] c = q.caixa();
+		int deVerdade = 0;
+		for (int x = c[0]; x <= c[2]; x++) {
+			for (int z = c[1]; z <= c[3]; z++) {
+				if (!q.noNucleo(x, z)) {
+					continue;
+				}
+				int d = Math.abs(q.alvoLiso(x, z) - cru.em(x, z));
+				deVerdade = Math.max(deVerdade, d);
+				double alem = a.distancia(x + 0.5, z + 0.5) - a.raio();
+				int zona = alem <= 0 ? 0 : alem < QuedasDoMundo.VOLTA_DO_ASSENTO ? 1 : 2;
+				maior[zona] = Math.max(maior[zona], d);
+				if (zona == 0 && d > QuedasDoMundo.CORTE_DO_ASSENTO || zona == 1 && d > QuedasDoMundo.TETO_DA_VOLTA) {
+					p.add(String.format(Locale.ROOT, "%s: %s a coluna (%d, %d) cortada ou aterrada %d", q, zona == 0 ? "no assento" : "na volta", x, z, d));
+				}
+			}
+		}
+		double[] nc = qm.corteNasCelulas(q);
+		if (deVerdade > nc[3] || deVerdade < nc[0]) {
+			p.add(String.format(Locale.ROOT, "%s: o maior de verdade %d fora do piso %.0f e do teto %.0f", q, deVerdade, nc[0], nc[3]));
+		}
+		return p;
+	}
+
+	/**
+	 * O CORTE E O ATERRO DE CADA COLUNA TÊM TETO (09/10/2026, a revisão: o limite da regra dos assentos valia só nos pontos medidos, a grade
+	 * de 8 do assento e os nós de 16 da volta; no relevo dos testes, até 6 numa coluna do assento). No chão das células do gerador (o
+	 * RelevoDeMentira.nasCelulas: o chão de cada coluna entre os 4 cantos da célula de 4 dela, como o gerador do 1.20.1 dá), o ermo do mundo
+	 * vazio (30 × 30 células) e 300 aeroportos sintéticos: em cada coluna do núcleo, o assento até CORTE_DO_ASSENTO e a volta até
+	 * TETO_DA_VOLTA, e o maior de verdade entre o piso e o teto do corteNasCelulas (o /dd aviao contar). As provas: (a) um morrote de 9 num
+	 * canto da grade de 4 que a de 8 não vê, debaixo do assento de uma queda, a tira do lugar (e a grade de 8, a da primeira versão, via o
+	 * mesmo chão do lugar inteiro); (b) uma coluna 20 acima no meio de uma célula do assento (um chão que o gerador não dá) passa do teto,
+	 * e a conta daqui a pega.
+	 */
+	@Test
+	void oCorteDeCadaColunaTemTeto() {
+		Greide.Chao celulas = RelevoDeMentira::nasCelulas;
+		Aeroportos semAeroportos = new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES);
+		QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(celulas), desgasteVazio);
+		List<String> p = new ArrayList<>();
+		int[] maior = new int[3];
+		List<int[]> celulasComQueda = new ArrayList<>();
+		int quedas = 0;
+		for (int cx = 0; cx < 30; cx++) {
+			for (int cz = 0; cz < 30; cz++) {
+				Queda q = qm.doErmo(cx, cz);
+				if (q != null) {
+					quedas++;
+					celulasComQueda.add(new int[] {cx, cz});
+					p.addAll(cadaColuna(qm, q, celulas, maior));
+				}
+			}
+		}
+		Random r = new Random(31);
+		for (int k = 0; k < 300; k++) {
+			Queda q = qm.daAproximacao(sintetico(r, k * 40000));
+			if (q != null) {
+				quedas++;
+				p.addAll(cadaColuna(qm, q, celulas, maior));
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o teto de cada coluna (o chão nas células do gerador, %d quedas): o maior corte ou aterro no assento %d (o teto %d), "
+				+ "na volta %d (o teto %d), no resto do núcleo %d (sem teto: a interpolação dos nós de 16)%n", quedas, maior[0], QuedasDoMundo.CORTE_DO_ASSENTO,
+				maior[1], QuedasDoMundo.TETO_DA_VOLTA, maior[2]);
+		assertTrue(quedas > 50, "poucas quedas: " + quedas);
+		assertTrue(p.isEmpty(), p.size() + " colunas além do teto: " + p.subList(0, Math.min(10, p.size())));
+		// a prova (a): o morrote de 9 num canto ímpar da grade de 4 (fora da grade de 8), a até r − 6 do assento da primeira queda que tem um
+		Queda alvo = null;
+		int[] celula = null;
+		int[] canto = null;
+		for (int[] ce : celulasComQueda) {
+			Queda q = qm.doErmo(ce[0], ce[1]);
+			QuedasDoMundo.Assento a = q.assento();
+			double[] pr = q.principal();
+			for (int x = Math.floorDiv((int) pr[0], 8) * 8 - 8; canto == null && x <= pr[0] + 8; x += 4) {
+				for (int z = Math.floorDiv((int) pr[1], 8) * 8 - 8; canto == null && z <= pr[1] + 8; z += 4) {
+					if ((Math.floorMod(x, 8) != 0 || Math.floorMod(z, 8) != 0) && a.distancia(x, z) <= a.raio() - 6) {
+						canto = new int[] {x, z};
+					}
+				}
+			}
+			if (canto != null) {
+				alvo = q;
+				celula = ce;
+				break;
+			}
+		}
+		assertTrue(alvo != null, "nenhum assento com um canto ímpar perto do destroço principal");
+		int[] g = canto;
+		Greide.Chao comMorrote = nasCelulas((x, z) -> RelevoDeMentira.chao(x, z) + (x == g[0] && z == g[1] ? 9 : 0));
+		// a grade de 8 (a da primeira versão) não vê o morrote: o mesmo chão em todo ponto dela
+		QuedasDoMundo.Assento a = alvo.assento();
+		for (int x = Math.floorDiv((int) a.x0(), 8) * 8 - 48; x <= a.x0() + 48; x += 8) {
+			for (int z = Math.floorDiv((int) a.z0(), 8) * 8 - 48; z <= a.z0() + 48; z += 8) {
+				assertEquals(celulas.em(x, z), comMorrote.em(x, z), "a grade de 8 viu o morrote em " + x + ", " + z);
+			}
+		}
+		assertTrue(Math.abs(comMorrote.em(g[0], g[1]) - a.nivel()) > QuedasDoMundo.CORTE_DO_ASSENTO, "o morrote não passa do corte do assento");
+		QuedasDoMundo outra = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(comMorrote), desgasteVazio);
+		QuedasDoMundo.Sorteada so = outra.sorteadaDoErmo(celula[0], celula[1]);
+		assertTrue(so.queda() == null || !java.util.Arrays.equals(so.queda().principal(), alvo.principal()),
+				"o morrote de 9 debaixo do assento ficou: " + so.recusas());
+		assertTrue(so.recusas().contains("chao_assento"), "sem a recusa do assento: " + so.recusas());
+		// a prova (b): uma coluna 20 acima no meio de uma célula do assento passa do teto (a conta daqui pega)
+		int sx = Math.floorDiv((int) a.x0(), 4) * 4 + 2;
+		int sz = Math.floorDiv((int) a.z0(), 4) * 4 + 2;
+		Greide.Chao comPico = (x, z) -> celulas.em(x, z) + (x == sx && z == sz ? 20 : 0);
+		assertFalse(cadaColuna(qm, alvo, comPico, new int[3]).isEmpty(), "a coluna 20 acima no assento passou");
+	}
+
+	/**
+	 * A REGRA DOS ASSENTOS pela conta DAQUI (09/10/2026; a QuedasDoMundo.medirComAssento refeita sem ela; desde a revisão do mesmo dia, nas
+	 * células do gerador): o nível do assento a até CORTE_DO_ASSENTO do chão cru em cada canto (os múltiplos de 4) de cada célula de 4 × 4
+	 * com o meio de uma coluna no assento; os nós da grade de 16 da volta (até VOLTA_DO_ASSENTO além do assento) a até TETO_DA_VOLTA do
+	 * nível; cada coluna da volta no chão da queda com a superfície planejada a até TETO_DA_VOLTA do canto mais baixo e do mais alto da
+	 * célula dela; dois nós vizinhos da grade de 16, um deles bem perto do núcleo (a até 15: a conta da QuedasDoMundo usa 16 no ponto do
+	 * nó) e não os dois no assento, a até DEGRAU_DO_CAMINHO; e a superfície planejada nas colunas dos nós de 16 do núcleo, fora do assento
+	 * e da volta, a até 1 do cru (a interpolação passa pelos nós; o meio da coluna fica a meio bloco deles).
 	 */
 	static List<String> regraDosAssentos(Queda q, Greide.Chao cru) {
 		List<String> p = new ArrayList<>();
@@ -1256,10 +1415,30 @@ class QuedasDoMundoTest {
 			return List.of(q + ": sem assento");
 		}
 		double r = a.raio();
-		for (int x = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - r), 8) * 8; x <= Math.max(a.x0(), a.x1()) + r; x += 8) {
-			for (int z = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - r), 8) * 8; z <= Math.max(a.z0(), a.z1()) + r; z += 8) {
-				if (a.distancia(x, z) <= r && Math.abs(cru.em(x, z) - a.nivel()) > QuedasDoMundo.CORTE_DO_ASSENTO) {
-					p.add(String.format(Locale.ROOT, "%s: o assento a %d do chão cru em (%d, %d)", q, cru.em(x, z) - a.nivel(), x, z));
+		double vt = QuedasDoMundo.VOLTA_DO_ASSENTO;
+		int tetoDaVolta = QuedasDoMundo.CORTE_DO_ASSENTO + QuedasDoMundo.MAIS_NA_VOLTA;
+		// as células de 4 em volta do assento e da volta: no assento, os 4 cantos a até CORTE_DO_ASSENTO do nível; na volta, cada coluna
+		for (int x = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - r - vt), 4) * 4 - 4; x <= Math.max(a.x0(), a.x1()) + r + vt + 4; x += 4) {
+			for (int z = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - r - vt), 4) * 4 - 4; z <= Math.max(a.z0(), a.z1()) + r + vt + 4; z += 4) {
+				int[] k = {cru.em(x, z), cru.em(x + 4, z), cru.em(x, z + 4), cru.em(x + 4, z + 4)};
+				int baixo = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
+				int alto = Math.max(Math.max(k[0], k[1]), Math.max(k[2], k[3]));
+				boolean noAssento = false;
+				for (int u = 0; u < 4; u++) {
+					for (int v = 0; v < 4; v++) {
+						double d = a.distancia(x + u + 0.5, z + v + 0.5);
+						noAssento |= d <= r;
+						if (d > r && d <= r + vt && q.noChao(x + u, z + v)) {
+							int alvo = q.alvoLiso(x + u, z + v);
+							if (Math.max(alvo - baixo, alto - alvo) > tetoDaVolta) {
+								p.add(String.format(Locale.ROOT, "%s: a volta na coluna (%d, %d) a até %d dos cantos da célula", q, x + u, z + v,
+										Math.max(alvo - baixo, alto - alvo)));
+							}
+						}
+					}
+				}
+				if (noAssento && (alto - a.nivel() > QuedasDoMundo.CORTE_DO_ASSENTO || a.nivel() - baixo > QuedasDoMundo.CORTE_DO_ASSENTO)) {
+					p.add(String.format(Locale.ROOT, "%s: o assento a %d e %d dos cantos da célula (%d, %d)", q, baixo - a.nivel(), alto - a.nivel(), x, z));
 				}
 			}
 		}
@@ -1267,15 +1446,12 @@ class QuedasDoMundoTest {
 		for (int x = Math.floorDiv(c[0], 16) * 16 - 16; x <= c[2] + 16; x += 16) {
 			for (int z = Math.floorDiv(c[1], 16) * 16 - 16; z <= c[3] + 16; z += 16) {
 				double d = a.distancia(x, z);
-				if (d <= r) {
-					continue;
-				}
 				int y = cru.em(x, z);
-				if (d <= r + QuedasDoMundo.VOLTA_DO_ASSENTO && Math.abs(y - a.nivel()) > QuedasDoMundo.CORTE_DO_ASSENTO + QuedasDoMundo.MAIS_NA_VOLTA) {
+				if (d <= r + vt && Math.abs(y - a.nivel()) > tetoDaVolta) {
 					p.add(String.format(Locale.ROOT, "%s: a volta a %d do nível em (%d, %d)", q, y - a.nivel(), x, z));
 				}
 				for (int[] v : new int[][] {{x + 16, z}, {x, z + 16}}) {
-					if (a.distancia(v[0], v[1]) <= r || q.fora(x, z) > 15 && q.fora(v[0], v[1]) > 15) {
+					if (d <= r && a.distancia(v[0], v[1]) <= r || q.fora(x, z) > 15 && q.fora(v[0], v[1]) > 15) {
 						continue;
 					}
 					if (Math.abs(cru.em(v[0], v[1]) - y) > QuedasDoMundo.DEGRAU_DO_CAMINHO) {
@@ -1462,9 +1638,11 @@ class QuedasDoMundoTest {
 	 * A ORDEM DO JOGO pela REGRA DO ESTUDO (Regra.ESTUDO) num chão, no ermo do mundo vazio (40 × 40 células) e na aproximação de 600
 	 * aeroportos sintéticos. A medida do jogo (09/10/2026; o mundo teste_m4s, a semente 20261003; o /dd aviao contar 16000 na origem e as
 	 * buscas do /dd aviao ir a até 32.000 blocos): 8 quedas sorteadas e 3 achadas (5 sem lugar, 63%), 34 de 57 lugares recusados pelo chão;
-	 * as achadas (as 3 e as 4 das buscas) todas de teco-teco, nenhuma barriga, nenhuma cauda, nenhuma H1. A ordem: (a) ao menos 40% das
-	 * sorteadas sem lugar; (b) os jatos grandes (o médio e o largo) filtrados: a fração achada deles até 0,6 da do teco-teco; (c) a maioria
-	 * dos lugares recusados, pelo chão. Devolve os problemas (vazio: o chão dá a ordem do jogo).
+	 * as achadas (as 3 e as 4 das buscas) todas de teco-teco, nenhuma barriga, nenhuma cauda, nenhuma H1. A ordem, aqui: (a) ao menos 40%
+	 * das sorteadas sem lugar; (b) os jatos grandes (o médio e o largo) filtrados: a fração achada deles até 0,6 da do teco-teco. A parte
+	 * dos lugares recusados pelo chão (c) fica nos mundos com os povoados (fracaoDoChao: no mundo vazio, o chão e a planta são os únicos
+	 * motivos, e ela sai perto de 100% em qualquer chão que reprove algo; ⛑ 09/10/2026, a revisão). Devolve os problemas (vazio: o chão dá a
+	 * ordem do jogo).
 	 */
 	static List<String> ordemDoJogo(String nome, Greide.Chao chao) {
 		NoChao n = noChao(QuedasDoMundo.Regra.ESTUDO, chao, 40, 600);
@@ -1490,9 +1668,9 @@ class QuedasDoMundoTest {
 		}
 		double fTeco = (double) teco[1] / Math.max(1, teco[0]);
 		double fGrandes = (double) grandes[1] / Math.max(1, grandes[0]);
-		System.out.printf(Locale.ROOT, "[medida] a regra do estudo no chão %s: %d de %d sorteadas sem lugar (%.0f%%; no jogo, 5 de 8); achados o teco-teco %.0f%%, "
-				+ "o jato médio e o largo %.0f%%; %d de %d lugares recusados pelo chão (no jogo, 34 de 57)%n", nome, semLugar, todas.size(),
-				100.0 * semLugar / todas.size(), 100 * fTeco, 100 * fGrandes, chaoRecusou, lugares);
+		System.out.printf(Locale.ROOT, "[medida] a regra do estudo no chão %s (o mundo vazio): %d de %d sorteadas sem lugar (%.0f%%; no jogo, 5 de 8); achados o "
+				+ "teco-teco %.0f%%, o jato médio e o largo %.0f%%; %d de %d lugares recusados pelo chão (sem os povoados: só o chão e a planta recusam)%n", nome,
+				semLugar, todas.size(), 100.0 * semLugar / todas.size(), 100 * fTeco, 100 * fGrandes, chaoRecusou, lugares);
 		List<String> p = new ArrayList<>();
 		if (semLugar < 0.40 * todas.size()) {
 			p.add(String.format(Locale.ROOT, "só %d de %d sorteadas sem lugar (o jogo: 5 de 8)", semLugar, todas.size()));
@@ -1500,17 +1678,44 @@ class QuedasDoMundoTest {
 		if (fGrandes > 0.6 * fTeco) {
 			p.add(String.format(Locale.ROOT, "os jatos grandes acham lugar em %.0f%%, o teco-teco em %.0f%% (o jogo: só teco-tecos)", 100 * fGrandes, 100 * fTeco));
 		}
-		if (chaoRecusou * 2 < lugares) {
-			p.add("o chão recusou só " + chaoRecusou + " de " + lugares + " lugares");
-		}
 		return p;
+	}
+
+	/** A PARTE DO CHÃO nos lugares recusados do jogo (09/10/2026: 34 de 57) e a faixa de 3 desvios padrão dela (57 lugares: de 40% a 79%). */
+	static final double CHAO_NO_JOGO = 34.0 / 57;
+	static final double[] FAIXA_DO_CHAO = {CHAO_NO_JOGO - 3 * Math.sqrt(CHAO_NO_JOGO * (1 - CHAO_NO_JOGO) / 57),
+			CHAO_NO_JOGO + 3 * Math.sqrt(CHAO_NO_JOGO * (1 - CHAO_NO_JOGO) / 57)};
+
+	/** {os recusados pelo chão, os recusados} dentro da FAIXA_DO_CHAO? */
+	static boolean dentroDaFaixaDoChao(long[] c) {
+		double f = (double) c[0] / Math.max(1, c[1]);
+		return c[1] > 0 && f >= FAIXA_DO_CHAO[0] && f <= FAIXA_DO_CHAO[1];
+	}
+
+	/**
+	 * (c) A PARTE DOS LUGARES RECUSADOS PELO CHÃO, pela regra do estudo, nos mundos dados (com os povoados, as rodovias, os vulcões, as
+	 * ruínas e os aeroportos, como no jogo): {os recusados pelo chão, os recusados}. A ordem do jogo: a fração dentro da FAIXA_DO_CHAO.
+	 */
+	static long[] fracaoDoChao(List<Mundo> mundos) {
+		long chao = 0;
+		long recusados = 0;
+		for (Mundo w : mundos) {
+			QuedasDoMundo estudo = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), w.greide(), w.desgaste(), w.pistas(),
+					QuedasDoMundo.Regra.ESTUDO);
+			quedasDe(estudo, w);
+			chao += estudo.motivos().get("chao");
+			recusados += estudo.motivos().get("lugares") - estudo.motivos().get("achadas");
+		}
+		return new long[] {chao, recusados};
 	}
 
 	/**
 	 * O CHÃO DAS QUEDAS É O DO JOGO (a calibração, 09/10/2026; a lição o-chao-de-mentira-se-calibra-pelo-jogo, o passo 3): a regra do
 	 * estudo, a do jogo até a medida, no chão dos testes daqui (QuedasDoMundoTest.chao), dá a ordem que o jogo deu (ordemDoJogo); no chão
 	 * suave de antes, não (a prova: lá a regra do estudo achava lugar para todas, e a medida enganava). Falha se o chão dos testes ficar
-	 * suave de novo. Impressa também a regra do estudo nos mundos de teste (com os povoados, as rodovias e os vulcões, como no jogo).
+	 * suave de novo. (c), a parte dos lugares recusados pelo chão, nos mundos de teste (com os povoados, as rodovias e os vulcões, como no
+	 * jogo: 34 de 57, na FAIXA_DO_CHAO); a prova dela, o mundo 11 no chão suave (o chão quase não recusa). Impressa também a regra do estudo
+	 * nos mundos de teste.
 	 */
 	@Test
 	void oChaoDasQuedasEDoJogo() {
@@ -1518,6 +1723,16 @@ class QuedasDoMundoTest {
 		assertTrue(relevo.isEmpty(), "a regra do estudo no chão dos testes não dá a ordem do jogo (o chão ficou suave?): " + relevo);
 		List<String> suave = ordemDoJogo("suave (o de antes)", QuedasDoMundoTest::suave);
 		assertFalse(suave.isEmpty(), "no chão suave a regra do estudo deu a ordem do jogo: a calibração não prova nada");
+		// (c) nos mundos de relevo, e a prova no mundo 11 suave
+		long[] c = fracaoDoChao(MUNDOS);
+		Mundo w11suave = mundo(SAIS[0], QuedasDoMundoTest::suave, "o suave");
+		long[] cs = fracaoDoChao(List.of(w11suave));
+		COISAS.remove(w11suave);
+		System.out.printf(Locale.ROOT, "[medida] a regra do estudo nos mundos (c): o chão recusou %d de %d lugares (%.0f%%; no jogo, 34 de 57, 60%%: a faixa de "
+				+ "%.0f%% a %.0f%%); no mundo 11 suave, %d de %d%n", c[0], c[1], 100.0 * c[0] / Math.max(1, c[1]), 100 * FAIXA_DO_CHAO[0], 100 * FAIXA_DO_CHAO[1],
+				cs[0], cs[1]);
+		assertTrue(dentroDaFaixaDoChao(c), "a parte do chão nos lugares recusados dos mundos de relevo: " + c[0] + " de " + c[1]);
+		assertFalse(dentroDaFaixaDoChao(cs), "no mundo suave, a parte do chão deu a do jogo: " + cs[0] + " de " + cs[1]);
 		for (Mundo w : MUNDOS) {
 			QuedasDoMundo estudo = new QuedasDoMundo(w.povoados(), w.ferrovias(), w.aeroportos(), w.vulcoes(), w.greide(), w.desgaste(), w.pistas(),
 					QuedasDoMundo.Regra.ESTUDO);
@@ -1661,13 +1876,37 @@ class QuedasDoMundoTest {
 				+ "cru das quedas e %d dos sítios das pistas de terra (%.0f s no jogo, a ~2 ms cada); a conta, %.2f s%n", caixa.size(), achadas, medidas.get(),
 				dasPistas.get(), (medidas.get() + dasPistas.get()) * 0.002, s);
 		assertTrue(caixa.size() > 0);
+		// o "corte" da caixa (o corteNasCelulas de cada achada: os cantos das células do núcleo) e, ao lado, a amostra a cada 8 da primeira
+		// versão: as medidas e o maior de cada um
+		long antes = medidas.get();
+		double piso = 0;
+		double teto = 0;
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.achada()) {
+				double[] nc = nova.corteNasCelulas(so.queda());
+				piso = Math.max(piso, nc[0]);
+				teto = Math.max(teto, nc[3]);
+			}
+		}
+		long nasCelulas = medidas.get() - antes;
+		antes = medidas.get();
+		double aCada8 = 0;
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.achada()) {
+				aCada8 = Math.max(aCada8, nova.corteEAterro(so.queda(), 8)[0]);
+			}
+		}
+		long medidasACada8 = medidas.get() - antes;
+		System.out.printf(Locale.ROOT, "[medida] o /dd aviao quedas 32000 ... corte: nas células, %d medidas (%.0f s no jogo), o piso %.0f e o teto %.0f; a cada 8 (a "
+				+ "primeira versão), %d medidas (%.0f s), o maior %.0f%n", nasCelulas, nasCelulas * 0.002, piso, teto, medidasACada8, medidasACada8 * 0.002, aCada8);
+		assertTrue(piso <= teto, "o piso " + piso + " e o teto " + teto);
 	}
 
 	/**
 	 * O DEGRAU DO CAMINHO (a regra dos assentos: cada nó conferido assim que é medido, com os vizinhos já medidos): numa grade de 3 × 3 com
 	 * só o nó do meio perto do núcleo, o degrau de DEGRAU_DO_CAMINHO + 1 em cada um dos quatro vizinhos reprova, medido o meio por último
-	 * ou o vizinho por último; o degrau de DEGRAU_DO_CAMINHO, não; o par com um nó no assento não conta (a volta confere esse contra o nível);
-	 * dois nós longe do núcleo, não; o vizinho ainda não medido, não.
+	 * ou o vizinho por último; o degrau de DEGRAU_DO_CAMINHO, não; o par com um nó no assento e o outro fora conta (desde a revisão de
+	 * 09/10/2026), o par com os dois no assento não; dois nós longe do núcleo, não; o vizinho ainda não medido, não.
 	 */
 	@Test
 	void oDegrauDoCaminhoEConferidoNosQuatroLados() {
@@ -1686,7 +1925,11 @@ class QuedasDoMundoTest {
 			medidos[v] = 64 + d + 1;
 			boolean[] noAssento = new boolean[9];
 			noAssento[v] = true;
-			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, noAssento, 3, 3, 4), "o vizinho " + v + " no assento");
+			// ⛑ 09/10/2026, a revisão: o par de um nó do assento com um de fora conta (o suavizado entre os dois é caminho); os dois no
+			// assento, não (o assento é plano)
+			assertTrue(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, noAssento, 3, 3, 4), "o vizinho " + v + " no assento e o meio fora");
+			noAssento[4] = true;
+			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, noAssento, 3, 3, 4), "o vizinho " + v + " e o meio no assento");
 			medidos[v] = Integer.MIN_VALUE;
 			assertFalse(QuedasDoMundo.degrauComOsVizinhos(medidos, perto, semAssento, 3, 3, 4), "o vizinho " + v + " sem medida");
 		}
