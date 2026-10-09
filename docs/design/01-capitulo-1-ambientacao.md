@@ -465,6 +465,12 @@ O primeiro avião (o jato médio, M4A2a) visto pelo dono nas fotos, no mesmo dia
   escorridos); a ferrugem pesada só nos destroços.
 - **O casco:** "Placas, mais lisas" (a fuselagem redonda); o casco em degraus sai do código.
 
+## As seis famílias de avião vistas pelo dono (09/10/2026)
+
+O agente mandou as pranchas do M4A2 (as famílias nas vitrines e os aviões e destroços nos aeroportos) e perguntou do avião
+queimado e da memória de textura (~52 MB de aviões). O dono: "Sim, eu aprovo o avião queimado e quanto à memória, não se
+preocupe, ela não é uma questão a se preocupar. Siga com o M4A2".
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
