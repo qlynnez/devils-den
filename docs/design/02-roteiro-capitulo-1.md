@@ -411,6 +411,22 @@ próprios quando existirem". O resto é **proposta do agente**:
   neve, a regra do deserto.
 - **M7 — Flora mutante:** plantas mutantes, plantas carnívoras, fungos que se espalham.
 
+### A ordem depois do M4A2 (o dono, 08/10/2026; [[01-capitulo-1-ambientacao]], "A ordem depois do M4A2, e as animações por último")
+As animações (antes previstas no M4b) vão para o fim: são as mais trabalhosas, levam mais tempo e pedem mais do computador. A
+ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
+1. **M4A3 — Polícia e presídios:** as prisões e os presídios, o ônibus dos presidiários e mais polícia nas ruas, com viaturas
+   fazendo bloqueios.
+2. **M4A4 — As forças militares:** as bases militares e os veículos (jipes, helicópteros, aviões militares, caminhões militares);
+   os bloqueios militares bem menos frequentes que os da polícia, nas rodovias, em pontos específicos.
+3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
+   componentes).
+4. **O mod de props:** os blocos de decoração de todas as estruturas das cidades (farmácias, hospitais, mercados, comércios,
+   restaurantes, bares, escolas, igrejas), o lixo nas ruas e outros elementos; o loot em móveis ([[loot-overhaul-futuro]]) e os
+   interiores ficam aqui.
+5. **As animações**, por último (o abrir do porta-malas e das portas do M4b, com o Blender: perguntar antes de instalar).
+
+O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.
+
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros
 enferrujados e abandonados no meio da estrada; o botão direito abre o porta-malas ou as portas, com
@@ -559,7 +575,8 @@ cada um com fotos:
   degraus fora do código), **esperando as fotos no jogo** (o roteiro `mods/dev/roteiros/m4a2a-ferrugem.txt`; o queimado, proposta do
   agente, o dono vê antes de a parte e2 usar o fogo). Nenhum avião nos aeroportos ainda. As outras partes seguem o plano
   (`docs/design/estudos/m4a2/plano.md`, 8.3); a pergunta P1 (a textura) tem o número medido (11,87 MB na fatia).
-- **M4b — Procurar o loot:** o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
+- **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
+  o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
   próprios ([[loot-overhaul-futuro]]); uns vazios, já saqueados.
 - **M4c — A sucata:** minerar o carro (com picareta, demora como metal) solta ferro em pedaços, a

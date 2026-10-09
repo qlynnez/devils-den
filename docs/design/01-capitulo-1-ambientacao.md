@@ -465,6 +465,29 @@ O primeiro avião (o jato médio, M4A2a) visto pelo dono nas fotos, no mesmo dia
   escorridos); a ferrugem pesada só nos destroços.
 - **O casco:** "Placas, mais lisas" (a fuselagem redonda); o casco em degraus sai do código.
 
+## A ordem depois do M4A2, e as animações por último (08/10/2026)
+
+O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
+da lista, mas serão deixadas para o fim porque são muito mais trabalhosas, consomem mais tempo e exigem mais recursos do
+computador."
+
+Os próximos passos, na ordem dele:
+1. **Prisões e presídios:** "incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como viaturas fazendo
+   bloqueios."
+2. **Bases militares** e os veículos associados: jeeps, helicópteros, aviões militares e caminhões militares. "Essas aparições
+   de bloqueios militares devem ser bem menos frequentes que as da polícia nas cidades e as vamos incluir nas rodovias em pontos
+   específicos."
+3. **A fase industrial:** "Já criamos cidades, prédios e cidades menores, mas ainda faltam as plantas industriais: um local no
+   mapa com fábricas e estruturas tipicamente industriais. Precisamos mapear essas plantas e seus componentes."
+4. **O mod de props** (blocos de decoração): "Isso inclui todas as estruturas das cidades – farmácias, hospitais, mercados,
+   comércios, restaurantes, bares, escolas, igrejas – além de lixo nas ruas e outros elementos. Esse mod demandará mais trabalho,
+   por isso será colocado depois da atualização que adiciona prisões, polícia e exército, mas antes das animações, que são as
+   mais complexas."
+5. **As animações**, por último.
+
+Observação do agente: o dono não citou o M4c (a sucata) nem os M5 a M7 (radiação e crateras, estações e temperatura, flora
+mutante); a posição deles fica para perguntar quando chegarem.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
