@@ -1,0 +1,153 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#chapa"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        0.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "south": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "east": {
+          "uv": [
+            2,
+            15.5,
+            9,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "west": {
+          "uv": [
+            2,
+            15.5,
+            9,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            9
+          ],
+          "texture": "#chapa"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            9
+          ],
+          "texture": "#chapa"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        9
+      ],
+      "to": [
+        15,
+        0.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "south": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "east": {
+          "uv": [
+            9,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "west": {
+          "uv": [
+            9,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#chapa"
+        },
+        "up": {
+          "uv": [
+            1,
+            9,
+            15,
+            15
+          ],
+          "texture": "#chapa"
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            15,
+            15
+          ],
+          "texture": "#chapa"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          9
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

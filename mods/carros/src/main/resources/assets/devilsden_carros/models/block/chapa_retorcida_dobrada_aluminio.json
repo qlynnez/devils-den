@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_carros:block/chapa_retorcida_dobrada",
+  "textures": {
+    "chapa": "devilsden_carros:block/chapa_aluminio"
+  }
+}

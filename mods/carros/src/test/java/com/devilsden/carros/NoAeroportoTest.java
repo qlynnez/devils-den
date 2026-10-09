@@ -21,6 +21,7 @@ import java.util.TreeMap;
 
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -54,8 +55,11 @@ import com.google.gson.JsonParser;
  *   das crateras, dos buracos, das dunas e da mobília), e nenhum pedaço fica dentro de um prédio;
  * - a coluna do meio de cada um tem uma célula (o bloco que desenha: Pegada.temMeio), e a sonda de poses sorteadas acha sempre
  *   um deslize (NoAeroporto.comMeio);
- * - a escada na porta fica com a plataforma na porta da frente (a MEIA_FUSELAGEM do eixo) e, erguida, na ALTURA_DA_PLATAFORMA;
- *   a haste do cilindro fica na camisa de 0 a LANCA_DO_LUGAR (a conta do jogo pelo .bbmodel);
+ * - a escada na porta fica com a frente da plataforma a 0,1 da porta 1E de verdade do avião da posição (M4A2e2: Avioes.dasPosicoes;
+ *   ao longo da porta, até meio bloco) e, erguida, na altura da soleira (a 0,05); só no avião sem a escada embutida, com a soleira na
+ *   faixa da plataforma; a haste do cilindro fica na camisa de 0 a LANCA_DO_LUGAR (a conta do jogo pelo .bbmodel);
+ * - nenhum veículo encosta num avião (a caixa com a altura a FOLGA das seções e das peças do plano inteiro: Avioes.doAeroporto; a da
+ *   escada na porta, a 0 do avião dela) nem fica numa célula dele;
  * - a fila engata (o olhal de cada carreta a VAO_DA_FILA do engate da da frente) e anda no passo, também com uma tombada (nos
  *   aeroportos sintéticos, a carreta tombada no meio da fila de través aparece);
  * - as malas da carreta variam (os três montes, as sete combinações);
@@ -67,6 +71,8 @@ class NoAeroportoTest {
 	private static final int MAXIMO = 24;
 	private static final List<PlantaDoAeroporto> PLANTAS = new ArrayList<>();
 	private static final List<List<NoPatio>> VEICULOS = new ArrayList<>();
+	/** O plano inteiro dos aviões de cada aeroporto (M4A2e2: as posições e o resto). */
+	private static final List<Avioes.Plano> AVIOES = new ArrayList<>();
 	private static double segundos;
 
 	@BeforeAll
@@ -82,12 +88,26 @@ class NoAeroportoTest {
 					if (p != null) {
 						PLANTAS.add(p);
 						VEICULOS.add(NoAeroporto.calcular(p));
+						AVIOES.add(Avioes.doAeroporto(p, r));
 					}
 				}
 			}
 		}
 		segundos = (System.nanoTime() - inicio) / 1e9;
 		assertTrue(PLANTAS.size() >= 10, "os aeroportos dos mundos de teste: " + PLANTAS.size());
+	}
+
+	/**
+	 * Solta as plantas e os planos dos aviões (M4A2e2: o guardado do Avioes segura a planta de cada aeroporto, e ela o mundo dela; os
+	 * testes seguintes do mod precisam da memória).
+	 */
+	@AfterAll
+	static void soltar() {
+		PLANTAS.clear();
+		VEICULOS.clear();
+		AVIOES.clear();
+		Avioes.esquecer();
+		NoAeroporto.esquecer();
 	}
 
 	// ======================================================================================== as medidas de verdade
@@ -412,6 +432,80 @@ class NoAeroportoTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] %d veículos em %d aeroportos, %d pares conferidos, nenhum encostado%n", veiculos, PLANTAS.size(), pares);
+		// os aviões (M4A2e2): nenhum veículo encosta numa seção ou numa peça do plano inteiro, nem fica numa célula dele
+		int contraAvioes = 0;
+		for (int i = 0; i < PLANTAS.size(); i++) {
+			List<String> problemas = contraOsAvioes(PLANTAS.get(i), VEICULOS.get(i), AVIOES.get(i));
+			assertEquals(List.of(), problemas, PLANTAS.get(i) + ": veículos nos aviões");
+			contraAvioes += AVIOES.get(i).secoes().size() + AVIOES.get(i).pecas().size();
+		}
+		// a prova: o caminhão da escada no meio de um avião encosta
+		for (int i = 0; i < PLANTAS.size(); i++) {
+			Avioes.Plano a = AVIOES.get(i);
+			if (!a.secoes().isEmpty()) {
+				Carro s = a.secoes().get(0).carro();
+				Carro c = NoAeroporto.veiculo(TipoDeCarro.ESCADA_DE_EMBARQUE, 1, s.x(), s.z(), PLANTAS.get(i).altura() + 1, 0, 0, 0);
+				assertFalse(contraOsAvioes(PLANTAS.get(i), List.of(new NoPatio(c, Mecanismo.REPOUSO, Cena.ESCADA_PARADA, 0, 0)), a).isEmpty(),
+						"a prova dos veículos nos aviões");
+				break;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os veículos contra %d seções e peças de avião: nenhum encostado, nenhuma célula dividida%n", contraAvioes);
+	}
+
+	/**
+	 * Os veículos que encostam num avião do plano (a caixa com a altura a FOLGA; a escada na porta, a 0: a plataforma encosta na porta) ou
+	 * que ficam numa célula de avião.
+	 */
+	private static List<String> contraOsAvioes(PlantaDoAeroporto p, List<NoPatio> vs, Avioes.Plano a) {
+		List<String> problemas = new ArrayList<>();
+		List<CaixaAlta> caixas = new ArrayList<>();
+		for (Avioes.Secao s : a.secoes()) {
+			caixas.add(CaixaAlta.de(s.carro()));
+		}
+		for (Avioes.PecaSolta s : a.pecas()) {
+			caixas.add(CaixaAlta.de(s.carro()));
+		}
+		for (NoPatio v : vs) {
+			Carro c = v.carro();
+			Caixa k = NoAeroporto.caixa(c, v.mecanismo());
+			double alto = CaixaAlta.de(c).y1();
+			if (c.tipo() == TipoDeCarro.ESCADA_DE_EMBARQUE) {
+				alto = Math.max(alto, c.chao() + NoAeroporto.alturaDaPlataforma(v.mecanismo().lanca()) + 1.1);
+			}
+			CaixaAlta ca = new CaixaAlta(k, c.chao(), alto);
+			double folga = v.cena() == Cena.ESCADA_NA_PORTA ? 0 : NoAeroporto.FOLGA;
+			for (CaixaAlta o : caixas) {
+				if (ca.cruza(o, folga - 1e-6)) {
+					problemas.add(c.tipo() + " (" + v.cena() + ") em (" + c.x() + ", " + c.z() + ") encosta num avião");
+					break;
+				}
+			}
+			for (Pegada.Celula cel : Pegada.celulas(c)) {
+				if (a.celulas().contains(Montagem.chave(cel.x(), cel.y(), cel.z()))) {
+					problemas.add(c.tipo() + " (" + v.cena() + ") em (" + c.x() + ", " + c.z() + ") numa célula de avião");
+					break;
+				}
+			}
+		}
+		return problemas;
+	}
+
+	/**
+	 * A PORTA 1E do avião está aberta NO MODELO (a conta daqui, não o resumo: a seção do nariz do plano com a porta aberta ou o
+	 * escorregador)? ⛑ 08/10/2026, a revisão da e2: a escada ia na porta aberta (a folha gira ~0,8 m para fora e o escorregador desce até o
+	 * chão, sem caixa da colisão), 12 das 33 escadas na porta em 150 aeroportos sintéticos.
+	 */
+	static boolean portaAbertaNoModelo(Avioes.Plano pl, Avioes.Aviao a) {
+		Map<TipoDeCarro, FamiliaDeAviao.Papel> papeis = AvioesTest.papeis();
+		for (Avioes.Secao s : pl.secoes()) {
+			Carro c = s.carro();
+			if (s.aviao() == a.indice() && papeis.get(c.tipo()) == FamiliaDeAviao.Papel.NARIZ
+					&& (c.portaAberta() >= 0 || c.tipo().bit("escorregador") != 0 && (c.extras() & c.tipo().bit("escorregador")) != 0)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	@Test
@@ -421,14 +515,23 @@ class NoAeroportoTest {
 		int filas = 0;
 		int engates = 0;
 		int comTombada = 0;
+		double pior = 0;
 		Map<String, Integer> tombadaNoMeio = new TreeMap<>();
 		for (int i = 0; i < PLANTAS.size(); i++) {
 			PlantaDoAeroporto p = PLANTAS.get(i);
-			List<PlantaDoAeroporto.Lugar> posicoes = new ArrayList<>();
-			for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
-				if (l.onde() == PlantaDoAeroporto.Onde.POSICAO) {
-					posicoes.add(l);
+			// o avião de cada posição (M4A2e2: o NoAeroporto lê os das posições, Avioes.dasPosicoes), pelo índice da posição
+			List<Integer> posicoes = new ArrayList<>();
+			List<PlantaDoAeroporto.Lugar> lugares = p.lugaresDeAviao();
+			for (int k = 0; k < lugares.size(); k++) {
+				if (lugares.get(k).onde() == PlantaDoAeroporto.Onde.POSICAO) {
+					posicoes.add(k);
 				}
+			}
+			Map<Integer, Avioes.Aviao> porLugar = new HashMap<>();
+			Avioes.Plano dp = Avioes.dasPosicoes(p);
+			for (Avioes.Aviao a : dp.avioes()) {
+				porLugar.put(a.lugar(), a);
+				assertEquals(portaAbertaNoModelo(dp, a), a.portaAberta(), p + ": a porta aberta do resumo não é a do modelo");
 			}
 			for (NoPatio v : VEICULOS.get(i)) {
 				if (v.cena() != Cena.ESCADA_NA_PORTA) {
@@ -437,17 +540,32 @@ class NoAeroportoTest {
 				naPorta++;
 				Carro c = v.carro();
 				assertEquals(TipoDeCarro.ESCADA_DE_EMBARQUE, c.tipo());
-				PlantaDoAeroporto.Lugar l = posicoes.get(v.posicao());
-				double[] f = Trens.frente(l.rumo());
-				double[] d = Trens.direita(f);
+				Avioes.Aviao a = porLugar.get(posicoes.get(v.posicao()));
+				assertNotNull(a, p + ": a escada na porta sem o avião da posição");
+				assertNotNull(a.soleira(), p + ": a escada na porta de um avião sem a porta conhecida");
+				assertFalse(NoAeroporto.COM_ESCADA_EMBUTIDA.contains(a.familia()), p + ": a escada na porta do avião de escada embutida");
+				assertFalse(portaAbertaNoModelo(dp, a), p + ": a escada na porta aberta (a folha e o escorregador sem colisão)");
+				double[] s = a.soleira();
+				double[] fora = a.fora();
+				double[] f = Trens.frente(a.rumo());
 				double[] fc = Trens.frente(c.rumo());
-				// a frente do caminhão olha para o eixo (a direita do avião, d), do lado esquerdo dele
-				assertTrue(fc[0] * d[0] + fc[1] * d[1] > 0.97, p + ": a escada na porta não olha para o eixo");
-				double lado = (c.x() - l.x()) * d[0] + (c.z() - l.z()) * d[1];
+				// a frente do caminhão olha para o casco (contra o lado de fora da porta), e a frente da plataforma fica a 0,1 dele, na porta
+				assertTrue(-(fc[0] * fora[0] + fc[1] * fora[1]) > 0.999, p + ": a escada na porta não olha para o casco");
 				double frente = NoAeroporto.frenteDaPlataforma(v.mecanismo().lanca());
-				double ponta = lado + frente * (fc[0] * d[0] + fc[1] * d[1]);
-				assertEquals(-NoAeroporto.MEIA_FUSELAGEM - 0.1, ponta, 0.1, p + ": a frente da plataforma longe da porta");
-				if (Math.abs(NoAeroporto.alturaDaPlataforma(v.mecanismo().lanca()) - NoAeroporto.ALTURA_DA_PLATAFORMA) < 1e-4) {
+				double px = c.x() + fc[0] * frente;
+				double pz = c.z() + fc[1] * frente;
+				double deFora = (px - s[0]) * fora[0] + (pz - s[2]) * fora[1];
+				double aoLongo = (px - s[0]) * f[0] + (pz - s[2]) * f[1];
+				assertEquals(0.1, deFora, 0.02, p + ": a frente da plataforma longe do casco na porta");
+				assertTrue(Math.abs(aoLongo) <= 0.5 + 1e-6, p + ": a plataforma fora da porta, ao longo dela (" + aoLongo + ")");
+				// a altura: nunca acima da soleira; erguida (a lança da porta), na soleira
+				double altura = c.chao() + NoAeroporto.alturaDaPlataforma(v.mecanismo().lanca());
+				assertTrue(altura <= s[1] + 0.05, p + ": a plataforma acima da porta");
+				double daPorta = NoAeroporto.lancaDaPorta(a, c.chao());
+				assertFalse(Double.isNaN(daPorta), p + ": a porta fora da faixa da plataforma");
+				if (Math.abs(v.mecanismo().lanca() - daPorta) < 1e-4) {
+					assertEquals(s[1], altura, 0.05, p + ": a plataforma erguida fora da altura da porta");
+					pior = Math.max(pior, Math.abs(s[1] - altura));
 					erguidas++;
 				}
 				assertTrue(v.mecanismo().lanca() <= NoAeroporto.LANCA_DO_LUGAR + 1e-4, "a lança passa do lugar");
@@ -457,9 +575,30 @@ class NoAeroportoTest {
 			engates += fs[1];
 			comTombada += fs[2];
 		}
-		System.out.printf(Locale.ROOT, "[medida] escadas na porta %d (erguidas na altura da porta %d); filas %d, %d engates conferidos, %d pares com uma "
-				+ "tombada no passo da fila; carretas tombadas no meio da fila %s%n", naPorta, erguidas, filas, engates, comTombada, tombadaNoMeio);
+		System.out.printf(Locale.ROOT, "[medida] escadas na porta %d (erguidas na altura da porta %d, a pior a %.3f dela; nenhuma na porta aberta); filas %d, "
+				+ "%d engates conferidos, %d pares com uma tombada no passo da fila; carretas tombadas no meio da fila %s%n", naPorta, erguidas, pior, filas,
+				engates, comTombada, tombadaNoMeio);
 		assertTrue(naPorta > 0 && filas > 0, "as cenas aparecem");
+		// a prova da porta aberta: um avião de porta aberta das posições (o modelo diz aberta, a lança é NaN) e o mesmo avião com a porta
+		// fechada no resumo (a lança da porta volta: a escada iria nele)
+		boolean provada = false;
+		for (int i = 0; i < PLANTAS.size() && !provada; i++) {
+			Avioes.Plano dp = Avioes.dasPosicoes(PLANTAS.get(i));
+			for (Avioes.Aviao a : dp.avioes()) {
+				if (!a.portaAberta() || a.soleira() == null || NoAeroporto.COM_ESCADA_EMBUTIDA.contains(a.familia())) {
+					continue;
+				}
+				assertTrue(portaAbertaNoModelo(dp, a), "a prova da porta aberta (o modelo)");
+				assertTrue(Double.isNaN(NoAeroporto.lancaDaPorta(a, a.chaoDaPorta())), "a prova da porta aberta (a lança)");
+				Avioes.Aviao fechada = new Avioes.Aviao(a.indice(), a.cena(), a.lugar(), a.familia(), a.toneis(), a.grau(), a.fogo(), a.jeito(), a.esquema(),
+						a.ferrugem(), a.centro(), a.rumo(), a.soleira(), false, a.fora(), a.chaoDaPorta(), a.apoios(), a.secoes(), a.pecas());
+				if (!Double.isNaN(NoAeroporto.lancaDaPorta(fechada, a.chaoDaPorta()))) {
+					provada = true;
+					break;
+				}
+			}
+		}
+		assertTrue(provada, "a prova da porta aberta: nenhum avião de porta aberta nas posições");
 	}
 
 	@Test
@@ -477,11 +616,32 @@ class NoAeroportoTest {
 		int veiculos = 0;
 		int filas = 0;
 		int tombados = 0;
+		int naPorta = 0;
+		int abertas = 0;
 		long inicio = System.nanoTime();
 		int n = 150;
 		for (int k = 0; k < n; k++) {
 			PlantaDoAeroporto p = PlantaDoAeroporto.de(sintetico(r), vazio, semTrem, greide, desgaste, new double[] {25, 25, 25, 25});
 			List<NoPatio> vs = NoAeroporto.calcular(p);
+			// a escada na porta nunca na porta aberta (⛑ 08/10/2026, a revisão da e2: 12 das 33 daqui ficavam nela)
+			List<Integer> posicoes = new ArrayList<>();
+			for (int i = 0; i < p.lugaresDeAviao().size(); i++) {
+				if (p.lugaresDeAviao().get(i).onde() == PlantaDoAeroporto.Onde.POSICAO) {
+					posicoes.add(i);
+				}
+			}
+			Avioes.Plano dp = Avioes.dasPosicoes(p);
+			Map<Integer, Avioes.Aviao> porLugar = new HashMap<>();
+			for (Avioes.Aviao a : dp.avioes()) {
+				porLugar.put(a.lugar(), a);
+				abertas += a.portaAberta() ? 1 : 0;
+			}
+			for (NoPatio v : vs) {
+				if (v.cena() == Cena.ESCADA_NA_PORTA) {
+					naPorta++;
+					assertFalse(portaAbertaNoModelo(dp, porLugar.get(posicoes.get(v.posicao()))), p + ": a escada na porta aberta");
+				}
+			}
 			List<Caixa> caixas = new ArrayList<>();
 			for (NoPatio v : vs) {
 				Caixa cx = NoAeroporto.caixa(v.carro(), v.mecanismo());
@@ -496,8 +656,9 @@ class NoAeroportoTest {
 			}
 			filas += conferirFilas(p, vs, tombadaNoMeio)[0];
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d aeroportos sintéticos (%.1f s): %d veículos, %d tombados, %d filas; carretas tombadas no meio da fila %s%n",
-				n, (System.nanoTime() - inicio) / 1e9, veiculos, tombados, filas, tombadaNoMeio);
+		System.out.printf(Locale.ROOT, "[medida] %d aeroportos sintéticos (%.1f s): %d veículos, %d tombados, %d filas; carretas tombadas no meio da fila %s; "
+				+ "%d escadas na porta, nenhuma das %d portas abertas das posições%n", n, (System.nanoTime() - inicio) / 1e9, veiculos, tombados, filas,
+				tombadaNoMeio, naPorta, abertas);
 		assertTrue(tombadaNoMeio.getOrDefault("de_traves", 0) > 0, "nenhuma carreta tombada no meio de uma fila de través: " + tombadaNoMeio);
 		assertTrue(tombadaNoMeio.getOrDefault("ao_longo", 0) > 0, "nenhuma carreta tombada no meio de uma fila ao longo do eixo: " + tombadaNoMeio);
 	}

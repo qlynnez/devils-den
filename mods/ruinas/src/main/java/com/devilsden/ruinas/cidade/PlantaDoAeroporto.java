@@ -2165,6 +2165,35 @@ public final class PlantaDoAeroporto implements Planta {
 		return c != null && c[0] == c[1] && (!this.sitio.dentro(x, z) || this.cerca(x, z) == null);
 	}
 
+	/**
+	 * A DUNA cobre o topo da coluna (x, z) em alguma das duas hipóteses de bioma (a areia no deserto, a cobertura fora dele: o
+	 * ChaoDoAeroporto.superficie põe a duna por cima do chão, também do queimado)? Fora do miolo da cratera e do sulco do acidente
+	 * (o ChaoDoAeroporto não põe a duna neles), a mesma conta do chaoDoDestroco. M4A2e2 (08/10/2026, a revisão; proposta do agente): o
+	 * mod Carros não queima o chão das cenas dele onde a duna cobre (o concreto queimado saía no meio da areia); a coluna coberta sem o
+	 * monte dá o mesmo topo nas duas hipóteses e passava como firme.
+	 */
+	public boolean cobertaPelaDuna(int x, int z) {
+		if (!this.sitio.dentro(x, z)) {
+			return false;
+		}
+		int[] c = this.crateraEm(x, z);
+		if (c != null && c[0] > 0) {
+			return false;
+		}
+		Superficie s = this.superficie(x, z);
+		Marca mk = s.base() == Base.TERRA ? this.marca(x, z) : null;
+		if (mk != null && mk.sulco() != 0) {
+			return false;
+		}
+		for (boolean arenoso : new boolean[] {false, true}) {
+			double duna = this.duna(x, z, arenoso);
+			if (duna > 0 && this.desgaste.ruido(x, z, 2.0, Aeroportos.R_DUNA) < duna) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	// ======================================================================================= os lugares de avião
 	private void planejarLugares() {
 		Medidas m = this.md;

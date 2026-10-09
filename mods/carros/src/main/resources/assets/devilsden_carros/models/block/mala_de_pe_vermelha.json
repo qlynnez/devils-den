@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_carros:block/mala_de_pe",
+  "textures": {
+    "mala": "devilsden_carros:block/mala_vermelha",
+    "roupa": "devilsden_carros:block/mala_roupa"
+  }
+}

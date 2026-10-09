@@ -1,0 +1,97 @@
+# M4A2e2, os aviões nos aeroportos (proposta do agente, 08/10/2026): as cenas (a posição, o hangar, a taxiway, a pista, fora dela, o
+# acidente, o "atingido" pela fileira de crateras, o esmagado no hangar desabado e o fogo com o chão queimado), as peças soltas (a
+# roda, as pernas do trem, as poltronas, o contêiner, o painel, a porta, o escombro) e os blocos miúdos (a mala e a chapa retorcida).
+# Mundo NOVO (teste_m4a2e): os aviões só nascem em chunk novo. A contagem vem antes das fotos (saida/m4a2e2_contagem/
+# avioes_contagem.json: as cenas, os graus, os jeitos, as famílias, as seções, as peças, os miúdos, os fogos, os lugares que sortearam
+# um avião, as recusas e o custo; e o VÃO medido no mundo debaixo de cada apoio dos aviões de rodas, nos chunks já carregados: rode a
+# contagem de novo no fim, com os chunks das fotos carregados). Cada "ir" diz no chat a cena, a família, o grau, o jeito, o esquema e
+# a ferrugem; os índices são do mais perto ao mais longe. A aviação geral fica vazia até a parte b (o teco-teco e o bimotor).
+mundo teste_m4a2e 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir -2720 -4573 90 0 90
+sincronizar 3000
+comando dd aviao contar 16000 m4a2e2_contagem
+# a posição: o parado (D0, a escada na porta de verdade, a porta caída, o caminhão-tanque na asa) e o avariado (D1)
+comando dd aviao ir posicao 0 diagonal 45 16
+sincronizar 8000
+esperar 600
+foto m4a2e2_posicao_0_diagonal
+comando dd aviao ir posicao 0 lado 30 4
+sincronizar 4000
+esperar 400
+foto m4a2e2_posicao_0_lado
+comando dd aviao ir posicao 1 diagonal 45 16
+sincronizar 6000
+esperar 400
+foto m4a2e2_posicao_1_diagonal
+comando dd aviao ir posicao 2 frente 40 8
+sincronizar 6000
+esperar 400
+foto m4a2e2_posicao_2_frente
+# o hangar (o nariz para o portão) e o esmagado no hangar desabado (o teto afundado, a deriva partida, os escombros)
+comando dd aviao ir hangar 0 frente 45 14
+sincronizar 8000
+esperar 600
+foto m4a2e2_hangar_0_frente
+comando dd aviao ir esmagado 0 cima 0 40
+sincronizar 8000
+esperar 600
+foto m4a2e2_esmagado_0_cima
+comando dd aviao ir esmagado 0 diagonal 35 12
+sincronizar 4000
+esperar 400
+foto m4a2e2_esmagado_0_diagonal
+# a taxiway (às vezes dois na fila) e a pista
+comando dd aviao ir taxiway 0 diagonal 55 18
+sincronizar 8000
+esperar 600
+foto m4a2e2_taxiway_0_diagonal
+comando dd aviao ir pista 0 diagonal 55 18
+sincronizar 8000
+esperar 600
+foto m4a2e2_pista_0_diagonal
+# fora da pista (o partido e o destroçado na terra) e o acidente da planta (o tonel da asa no centro do fogo dela)
+comando dd aviao ir fora 0 cima 0 90
+sincronizar 8000
+esperar 600
+foto m4a2e2_fora_0_cima
+comando dd aviao ir fora 0 diagonal 50 14
+sincronizar 4000
+esperar 400
+foto m4a2e2_fora_0_diagonal
+comando dd aviao ir acidente 0 cima 0 120
+sincronizar 8000
+esperar 600
+foto m4a2e2_acidente_0_cima
+comando dd aviao ir acidente 0 diagonal 60 16
+sincronizar 4000
+esperar 400
+foto m4a2e2_acidente_0_diagonal
+comando dd aviao ir acidente 1 diagonal 60 16
+sincronizar 8000
+esperar 600
+foto m4a2e2_acidente_1_diagonal
+# o atingido (o D3 em volta da cratera da fileira) e o fogo das cenas (o chão queimado do mod Carros: o concreto e a terra)
+comando dd aviao ir atingido 0 cima 0 70
+sincronizar 8000
+esperar 600
+foto m4a2e2_atingido_0_cima
+comando dd aviao ir fogo 0 cima 0 70
+sincronizar 8000
+esperar 600
+foto m4a2e2_fogo_0_cima
+comando dd aviao ir fogo 0 diagonal 40 10
+sincronizar 4000
+esperar 400
+foto m4a2e2_fogo_0_diagonal
+# as peças soltas e os miúdos de perto (o destroçado mais perto: a roda, a perna, as poltronas, o contêiner, a mala, a chapa)
+comando dd aviao ir fora 0 lado 14 3
+sincronizar 4000
+esperar 400
+foto m4a2e2_pecas_de_perto
+# a contagem de novo, com os chunks das fotos carregados (o vão no mundo debaixo dos apoios)
+comando dd aviao contar 16000 m4a2e2_contagem_fim
