@@ -34,11 +34,13 @@ import com.devilsden.carros.FamiliaDeAviao.Papel;
 /**
  * O INTERMUNICIPAL (M4A2b, 08/10/2026; o plano do M4A2, 8.3, e a crítica do plano): as famílias teco_teco, bimotor e
  * turboelice_regional, na conta do jogo. As medidas contra a referência (3%), os 3 apoios no chão (a bequilha de nariz 9 a 12 graus
- * para cima), o capotado do teco-teco e o pilonado do triciclo (a crítica, 10), a porta de trás do turbo-hélice com a escada embutida, a hélice
- * inteira, torta ou sem, a textura no teto da parte (15 MB), as juntas da fuselagem, o dono de cada célula, as caixas e as faces das
- * seções vizinhas, o bloco do meio em toda pose, o espelho da asa do turbo-hélice e o acabamento sem cara de padrão. Os testes de
- * base de toda seção de avião (o raio de 10 m, o alcance, as formas, o vidro, o desgaste) ficam no AvioesBaseTest, que passa por todas
- * as famílias registradas.
+ * para cima), o capotado do teco-teco e o pilonado do triciclo (a crítica, 10), o D1 avariado (o nariz no chão e a perna principal
+ * quebrada: o avião desce, a revisão do M4A2b), a porta de trás do turbo-hélice com a escada embutida, a hélice inteira, torta ou sem
+ * (o acessório "helice": o desenho e a caixa juntos), as caixas de cada acessório com o desenho dele (o acabamento coerente), as
+ * escoras do teco-teco dentro das caixas, a textura no teto da parte (15 MB), as juntas da fuselagem, o dono de cada célula, as caixas e
+ * as faces das seções vizinhas, o bloco do meio em toda pose, o espelho da asa do turbo-hélice e o acabamento sem cara de padrão. Os
+ * testes de base de toda seção de avião (o raio de 10 m, o alcance, as formas, o vidro, o desgaste, a cinta e a fuligem pela casca de
+ * cada família) ficam no AvioesBaseTest, que passa por todas as famílias registradas.
  * <p>
  * TODO TESTE TEM DE PODER FALHAR (a crítica): cada conferência é uma função que devolve a lista dos problemas; o teste confere os dados
  * de verdade (a lista vazia) e, uma vez, um dado estragado de propósito.
@@ -65,8 +67,9 @@ class IntermunicipalTest {
 		return List.of(TT, BM, TR);
 	}
 
+	/** O acabamento simples, com a hélice (o acessório que o Intermunicipais.acabamento liga na inteira e na torta). */
 	private static Function<Montagem.Parte, Montagem.Acabamento> simples() {
-		return p -> Montagem.Acabamento.simples(0xD8D6CE, 0x2E4262, 1, 1, 0);
+		return p -> Montagem.Acabamento.simples(0xD8D6CE, 0x2E4262, 1, 1, 0).comExtras(p.tipo().bit("helice"), 0);
 	}
 
 	/** O avião montado: as partes e os Carros, na mesma ordem. */
@@ -257,10 +260,11 @@ class IntermunicipalTest {
 		return p;
 	}
 
+	/** O acabamento simples (com a hélice), com os acessórios trocados e as formas por papel, coerente (Intermunicipais.coerente). */
 	private static Function<Montagem.Parte, Montagem.Acabamento> trocando(String[] menos, String[] mais, Map<Papel, String[]> formas) {
 		return p -> {
 			int m = 0;
-			int x = 0;
+			int x = p.tipo().bit("helice");
 			for (String n : menos) {
 				m |= p.tipo().bit(n);
 			}
@@ -275,7 +279,7 @@ class IntermunicipalTest {
 					}
 				}
 			}
-			return Montagem.Acabamento.simples(0xD8D6CE, 0x2E4262, 1, 1, 0).comExtras(x, m).comAmassado(amassado);
+			return Intermunicipais.coerente(p, Montagem.Acabamento.simples(0xD8D6CE, 0x2E4262, 1, 1, 0).comExtras(x, m).comAmassado(amassado));
 		};
 	}
 
@@ -386,6 +390,259 @@ class IntermunicipalTest {
 		return i <= -40 && i >= -90 ? List.of() : List.of(quem + ": a inclinação " + i + " (o pilonado: de -90 a -40)");
 	}
 
+	// ============================================================================================ o D1 avariado (a revisão do M4A2b)
+
+	/**
+	 * O nariz no chão de cada família (a inclinação, graus: o nariz para baixo é negativo), pelo desenho delas (proposta do agente, a
+	 * medida de 08/10/2026 entre parênteses): o teco-teco triciclo no capô (-15,1: o entre-eixos de 1,9 m e o capô a 0,6 m do chão), o
+	 * bimotor na roda torta do trem quebrado (-4,7) e o turbo-hélice na barriga do nariz (-2,3: a barriga fica a 0,44 m do chão a 10 m
+	 * das rodas principais, e o nariz não desce mais que atan(0,44 / 10,5); o plano, 4.3, pede de -4 a -6, a conta do jato: a
+	 * divergência fica para o dono, docs/arquitetura/13-os-avioes.md).
+	 */
+	static final Map<String, double[]> NARIZ_NO_CHAO = Map.of("teco_teco/1", new double[] {-18, -8}, "bimotor/1", new double[] {-6, -4},
+			"turboelice_regional/1", new double[] {-6, -2}, "turboelice_regional/2", new double[] {-6, -2});
+	/** A perna principal esquerda quebrada (a rolagem, graus: a asa esquerda desce, a rolagem negativa; o plano, 4.3: de 5 a 10). */
+	static final double[] PERNA_QUEBRADA = {-10, -5};
+
+	/** A pose do D1: os 3 apoios com as guardas (os cantos das caixas de todas as seções, com os acessórios) e o centro de massa. */
+	private static PoseNosApoios.Resultado d1(FamiliaDeAviao f, int n, Function<Montagem.Parte, Montagem.Acabamento> ac, List<String> apoios,
+			List<String> ausentes, PoseNosApoios.Faixa faixa) {
+		List<Montagem.Parte> partes = Montagem.partes(f, n, false, 3);
+		return PoseNosApoios.resolver(f, n, apoios, ausentes, null, PoseNosApoios.guardas(partes, ac), (x, z) -> 64, 10.5, 20.5, 180, faixa);
+	}
+
+	/** O trem do nariz trocado pelo quebrado (a hélice do teco-teco torta, a da cena da vitrine). */
+	private static Function<Montagem.Parte, Montagem.Acabamento> narizQuebrado() {
+		return trocando(new String[] {"trem"}, new String[] {"trem_quebrado"}, Map.of(Papel.NARIZ, new String[] {"FRENTE", "radome_rachado"}));
+	}
+
+	/** A perna principal esquerda trocada pela quebrada (o teco-teco de bequilha: a mola esquerda, o "trem_quebrado" da cabine). */
+	private static Function<Montagem.Parte, Montagem.Acabamento> pernaQuebrada(FamiliaDeAviao f) {
+		return f == TT ? trocando(new String[] {"trem"}, new String[] {"trem_quebrado"}, Map.of())
+				: trocando(new String[] {"trem_e"}, new String[] {"trem_quebrado_e"}, Map.of());
+	}
+
+	private static List<String> naFaixa(String quem, String o, double v, double[] faixa) {
+		return v >= faixa[0] && v <= faixa[1] ? List.of()
+				: List.of(String.format(Locale.ROOT, "%s: %s %.2f (de %.0f a %.0f)", quem, o, v, faixa[0], faixa[1]));
+	}
+
+	@Test
+	void oD1AvariadoDesceONarizOuAAsa() {
+		List<String> problemas = new ArrayList<>();
+		PoseNosApoios.Chao plano = (x, z) -> 64;
+		PoseNosApoios.Faixa larga = new PoseNosApoios.Faixa(-20, 20, -35, 35);
+		for (FamiliaDeAviao f : familias()) {
+			for (int n : f.comprimentos()) {
+				List<Montagem.Parte> partes = Montagem.partes(f, n, false, 3);
+				// o nariz no chão (o trem do nariz quebrado; a bequilha não tem: a roda da frente é a da cauda)
+				double[] faixa = NARIZ_NO_CHAO.get(f.id() + "/" + n);
+				if (faixa != null) {
+					Function<Montagem.Parte, Montagem.Acabamento> ac = narizQuebrado();
+					PoseNosApoios.Resultado r = d1(f, n, ac, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), larga);
+					double fundo = fundoDoDesenho(partes, ac, r.pose(), plano);
+					System.out.println(String.format(Locale.ROOT, "[d1] %s %d de nariz no chão: apoios %s, inclinação %.2f, rolagem %.2f, o desenho a %.3f",
+							f.id(), n, r.apoios(), r.pose().inclinacao(), r.pose().rolagem(), fundo));
+					problemas.addAll(encosta(f.id() + " " + n + " de nariz no chão", r, fundo));
+					problemas.addAll(naFaixa(f.id() + " " + n + " de nariz no chão", "a inclinação", r.pose().inclinacao(), faixa));
+				}
+				// a perna principal esquerda quebrada (na bequilha, a mola esquerda: o cavalo-de-pau); o triciclo só quebra a do nariz
+				if (f == TT && n == Intermunicipais.TRICICLO) {
+					continue;
+				}
+				Function<Montagem.Parte, Montagem.Acabamento> ac = pernaQuebrada(f);
+				PoseNosApoios.Resultado r = d1(f, n, ac, List.of("roda_nariz", "principal_d", "nacele_e"), List.of("principal_e"), larga);
+				double fundo = fundoDoDesenho(partes, ac, r.pose(), plano);
+				System.out.println(String.format(Locale.ROOT, "[d1] %s %d de perna esquerda quebrada: apoios %s, inclinação %.2f, rolagem %.2f, o desenho a %.3f",
+						f.id(), n, r.apoios(), r.pose().inclinacao(), r.pose().rolagem(), fundo));
+				problemas.addAll(encosta(f.id() + " " + n + " de perna quebrada", r, fundo));
+				problemas.addAll(naFaixa(f.id() + " " + n + " de perna quebrada", "a rolagem", r.pose().rolagem(), PERNA_QUEBRADA));
+			}
+		}
+		assertEquals(List.of(), problemas);
+		// a prova: o trem inteiro no lugar do quebrado (o nariz e a asa não descem)
+		Function<Montagem.Parte, Montagem.Acabamento> inteiro = trocando(new String[0], new String[0], Map.of());
+		for (FamiliaDeAviao f : familias()) {
+			PoseNosApoios.Resultado r = d1(f, 1, inteiro, List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), larga);
+			if (NARIZ_NO_CHAO.containsKey(f.id() + "/1")) {
+				assertFalse(naFaixa("prova", "a inclinação", r.pose().inclinacao(), NARIZ_NO_CHAO.get(f.id() + "/1")).isEmpty(),
+						"a prova do nariz no chão: " + f.id() + " " + r.pose().inclinacao());
+			}
+		}
+		PoseNosApoios.Resultado r = d1(TT, Intermunicipais.BEQUILHA, inteiro, List.of("roda_nariz", "principal_d", "nacele_e"), List.of("principal_e"), larga);
+		assertFalse(naFaixa("prova", "a rolagem", r.pose().rolagem(), PERNA_QUEBRADA).isEmpty(), "a prova da perna quebrada: " + r.pose().rolagem());
+	}
+
+	// ============================================================================================ as caixas dos acessórios (a revisão do M4A2b)
+
+	/** Os cubos de acessório do tipo (os grupos extra_*, as formas deles também) e os cantos deles (px, o tamanho de verdade). */
+	private static final Map<TipoDeCarro, List<Object[]>> ACESSORIOS = new HashMap<>();
+
+	private static List<Object[]> acessorios(TipoDeCarro t) throws IOException {
+		List<Object[]> lista = ACESSORIOS.get(t);
+		if (lista == null) {
+			lista = new ArrayList<>();
+			for (Cubo k : DesenhoDoModelo.cubos(t)) {
+				if (k.extra() == null) {
+					continue;
+				}
+				String nome = null;
+				for (DesenhoDoModelo.Grupo g : k.grupos()) {
+					if (g.nome().startsWith("extra_")) {
+						nome = g.nome().split("__")[0].substring(6);
+						break;
+					}
+				}
+				double[][] q = k.cantos();
+				for (double[] c : q) {
+					for (int i = 0; i < 3; i++) {
+						c[i] *= t.escala;
+					}
+				}
+				lista.add(new Object[] {k, nome, q});
+			}
+			ACESSORIOS.put(t, lista);
+		}
+		return lista;
+	}
+
+	/**
+	 * As caixas de acessório que valem no Carro (o bit ligado) sem nenhum cubo desenhado do acessório que encoste nelas (a caixa dos
+	 * cantos do cubo cruzando a caixa crescida 1 px): a caixa da hélice que falta, da polaina sem o trem, do trem que saiu. A caixa sem o
+	 * desenho é uma parede invisível (a Pegada, a CaixaAlta e as guardas da pose usam as caixas).
+	 */
+	private static List<String> caixasSemDesenho(Carro c) throws IOException {
+		List<String> p = new ArrayList<>();
+		TipoDeCarro t = c.tipo();
+		for (int[] k : t.caixasDoAviao()) {
+			if (k.length < 7 || (c.extras() >> k[6] & 1) == 0) {
+				continue;
+			}
+			String nome = t.extra(k[6]);
+			int dentro = 0;
+			for (Object[] o : acessorios(t)) {
+				if (!nome.equals(o[1]) || !DesenhoDoModelo.desenhado((Cubo) o[0], c)) {
+					continue;
+				}
+				double[] min = {Double.MAX_VALUE, Double.MAX_VALUE, Double.MAX_VALUE};
+				double[] max = {-Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+				for (double[] q : (double[][]) o[2]) {
+					for (int i = 0; i < 3; i++) {
+						min[i] = Math.min(min[i], q[i]);
+						max[i] = Math.max(max[i], q[i]);
+					}
+				}
+				boolean cruza = true;
+				for (int i = 0; i < 3 && cruza; i++) {
+					cruza = max[i] >= k[i] - 1 && min[i] <= k[i + 3] + 1;
+				}
+				dentro += cruza ? 1 : 0;
+			}
+			if (dentro == 0) {
+				p.add(t + ": a caixa do acessório " + nome + " " + java.util.Arrays.toString(k) + " sem o desenho dele (o amassado " + c.amassado() + ")");
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void asCaixasDosAcessoriosTemODesenhoDeles() throws IOException {
+		// o acabamento de cada família, com as cenas por cima (Intermunicipais.comCena: o coerente no fim): nenhuma caixa de acessório que
+		// vale fica sem o desenho (a hélice que falta, 8% dos motores do D0 e 50% do D3, deixava as caixas do disco; a polaina ficava no
+		// ar sem o trem)
+		List<java.util.function.BiFunction<Montagem.Parte, Montagem.Acabamento, Montagem.Acabamento>> cenas = List.of((p, a) -> a,
+				(p, a) -> trocar(p, a, new String[] {"trem"}, new String[] {"trem_quebrado"}),
+				(p, a) -> trocar(p, a, new String[] {"trem", "trem_e", "trem_d"}, new String[] {"trem_quebrado_e", "trem_quebrado_d"}),
+				(p, a) -> a.comAmassado(p.tipo().filtrar(Intermunicipais.com(a.amassado(), p.secao().papel(), Amassado.Zona.FRENTE, "radome_arrancado"))));
+		List<String> problemas = new ArrayList<>();
+		int conferidas = 0;
+		Montagem.Pose pose = new Montagem.Pose(0, 64, 0, 180, 0, 0);
+		for (FamiliaDeAviao f : familias()) {
+			for (int n : f.comprimentos()) {
+				for (long semente = 0; semente < 12; semente++) {
+					for (int grau = 0; grau < 4; grau++) {
+						for (var cena : cenas) {
+							Function<Montagem.Parte, Montagem.Acabamento> ac = Intermunicipais.comCena(Intermunicipais.acabamento(f, n, semente * 31 + grau, grau, false,
+									PinturasDeAviao.Classe.REGIONAL, 0x3F6E8C, 77), cena);
+							for (Montagem.Parte p : Montagem.partes(f, n, false, semente)) {
+								Carro c = Montagem.carro(p, pose, ac.apply(p), semente);
+								problemas.addAll(caixasSemDesenho(c));
+								conferidas++;
+							}
+						}
+					}
+				}
+			}
+		}
+		System.out.println("[acessórios] " + conferidas + " seções conferidas");
+		assertEquals(List.of(), problemas.subList(0, Math.min(20, problemas.size())));
+		// a prova: o capô arrancado com a hélice ligada (o acabamento sem o coerente: a caixa do disco sem o desenho)
+		TipoDeCarro t = TipoDeCarro.AVIAO_TT_CABINE;
+		int arrancado = Intermunicipais.com(0, Papel.NARIZ, Amassado.Zona.FRENTE, "radome_arrancado");
+		Carro torto = new Carro(t, 0, 0, 64, 180, 0, 0, Postura.Apoio.CHAO, 0xD8D6CE, -1, 1, 0, 0, -1, -1, arrancado, t.bit("trem") | t.bit("helice"), 0, 1);
+		assertFalse(caixasSemDesenho(torto).isEmpty(), "a prova das caixas dos acessórios");
+	}
+
+	private static Montagem.Acabamento trocar(Montagem.Parte p, Montagem.Acabamento a, String[] menos, String[] mais) {
+		int m = 0;
+		int x = 0;
+		for (String n : menos) {
+			m |= p.tipo().bit(n);
+		}
+		for (String n : mais) {
+			x |= p.tipo().bit(n);
+		}
+		return a.comExtras(x, m);
+	}
+
+	@Test
+	void asEscorasDoTecoTecoFicamDentroDasCaixas() {
+		// a escora de 2,5 m (a revisão do M4A2b: desenhada sem colisão) fica dentro das caixas da cabine ou da asa (a ponta de cima)
+		List<String> problemas = new ArrayList<>();
+		for (int n : TT.comprimentos()) {
+			Aviao a = montar(TT, n, 1, POSES[0], simples());
+			List<DesenhoDoModelo.Caixa3> todas = new ArrayList<>();
+			for (Carro c : a.secoes()) {
+				todas.addAll(DesenhoDoModelo.caixas(c));
+			}
+			problemas.addAll(escorasFora(a.secoes(), todas));
+		}
+		assertEquals(List.of(), problemas);
+		// a prova: só as caixas da asa (sem as da cabine, a escora de baixo fica fora)
+		Aviao a = montar(TT, 1, 1, POSES[0], simples());
+		assertFalse(escorasFora(a.secoes(), DesenhoDoModelo.caixas(a.secoes().get(0))).isEmpty(), "a prova das escoras");
+	}
+
+	/** Os cantos das escoras desenhadas (a forma normal do teto, no avião sem amassado) fora de todas as caixas dadas (a mais de 0,6 px). */
+	private static List<String> escorasFora(List<Carro> secoes, List<DesenhoDoModelo.Caixa3> caixas) {
+		List<String> p = new ArrayList<>();
+		int cantos = 0;
+		for (Carro c : secoes) {
+			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
+				if (!k.cubo().startsWith("escora_")) {
+					continue;
+				}
+				cantos++;
+				boolean dentro = false;
+				for (DesenhoDoModelo.Caixa3 x : caixas) {
+					boolean in = true;
+					for (int i = 0; i < 3 && in; i++) {
+						double d = (k.p()[0] - x.c()[0]) * x.e()[i][0] + (k.p()[1] - x.c()[1]) * x.e()[i][1] + (k.p()[2] - x.c()[2]) * x.e()[i][2];
+						in = Math.abs(d) <= x.h()[i] + 0.6 / 16;
+					}
+					dentro |= in;
+				}
+				if (!dentro) {
+					p.add(c.tipo() + "/" + k.cubo() + ": um canto da escora fora das caixas");
+				}
+			}
+		}
+		if (cantos < 8) {
+			p.add("as escoras não se desenham (" + cantos + " cantos)");
+		}
+		return p;
+	}
+
 	// ============================================================================================ a escada embutida e a hélice
 
 	@Test
@@ -470,8 +727,9 @@ class IntermunicipalTest {
 	static final double TR_PORTA_LARGURA = 12;
 
 	/** O meio (z, px, no espaço da seção) das pontas das pás da hélice desenhadas no Carro, ou NaN se nenhuma se desenha. */
-	private static double pontasDaHelice(TipoDeCarro t, int amassado, int portaFaltando) throws IOException {
-		Carro c = new Carro(t, 0, 0, 0, 180, 0, 0, Postura.Apoio.CHAO, 0xD8D6CE, -1, 1, 0, 0, -1, portaFaltando, amassado, t.bit("trem"), 0, 1);
+	private static double pontasDaHelice(TipoDeCarro t, int amassado, boolean helice) throws IOException {
+		Carro c = new Carro(t, 0, 0, 0, 180, 0, 0, Postura.Apoio.CHAO, 0xD8D6CE, -1, 1, 0, 0, -1, -1, amassado,
+				t.bit("trem") | (helice ? t.bit("helice") : 0), 0, 1);
 		double soma = 0;
 		int n = 0;
 		for (Cubo k : DesenhoDoModelo.cubos(t)) {
@@ -489,21 +747,50 @@ class IntermunicipalTest {
 	@Test
 	void aHeliceInteiraTortaOuSem() throws IOException {
 		List<String> problemas = new ArrayList<>();
-		// os motores: a hélice no grupo da porta da direita (a que falta) e a torta na forma "bocal_amassado"
+		// os motores: a hélice é o acessório "helice" (sem ele, falta) e a torta é a forma "bocal_amassado"; as caixas do disco só com ela
 		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.AVIAO_BM_MOTOR, TipoDeCarro.AVIAO_TR_MOTOR}) {
 			int torta = Intermunicipais.com(0, Papel.MOTOR, Amassado.Zona.FRENTE, "bocal_amassado");
-			problemas.addAll(helice(t + "", pontasDaHelice(t, 0, -1), pontasDaHelice(t, torta, -1), pontasDaHelice(t, 0, 1)));
+			problemas.addAll(helice(t + "", pontasDaHelice(t, 0, true), pontasDaHelice(t, torta, true), pontasDaHelice(t, 0, false)));
+			problemas.addAll(caixasDaHelice(t));
 		}
-		// o teco-teco: a torta na "radome_rachado", a que falta na "radome_arrancado" (o capô arrancado)
+		// o teco-teco: a torta na "radome_rachado", a que falta na "radome_arrancado" (o capô arrancado, com ou sem o acessório)
 		for (TipoDeCarro t : new TipoDeCarro[] {TipoDeCarro.AVIAO_TT_CABINE, TipoDeCarro.AVIAO_TT_CABINE_B}) {
 			int torta = Intermunicipais.com(0, Papel.NARIZ, Amassado.Zona.FRENTE, "radome_rachado");
 			int sem = Intermunicipais.com(0, Papel.NARIZ, Amassado.Zona.FRENTE, "radome_arrancado");
-			problemas.addAll(helice(t + "", pontasDaHelice(t, 0, -1), pontasDaHelice(t, torta, -1), pontasDaHelice(t, sem, -1)));
+			problemas.addAll(helice(t + "", pontasDaHelice(t, 0, true), pontasDaHelice(t, torta, true), pontasDaHelice(t, sem, true)));
+			problemas.addAll(helice(t + " sem o acessório", pontasDaHelice(t, 0, true), pontasDaHelice(t, torta, true), pontasDaHelice(t, 0, false)));
+			problemas.addAll(caixasDaHelice(t));
 		}
 		assertEquals(List.of(), problemas);
 		// a prova: a "torta" que não dobrou (a inteira duas vezes)
-		double inteira = pontasDaHelice(TipoDeCarro.AVIAO_TR_MOTOR, 0, -1);
+		double inteira = pontasDaHelice(TipoDeCarro.AVIAO_TR_MOTOR, 0, true);
 		assertFalse(helice("prova", inteira, inteira, Double.NaN).isEmpty(), "a prova da hélice");
+		// e a das caixas: um tipo sem o acessório (o nariz do turbo-hélice) não passa
+		assertFalse(caixasDaHelice(TipoDeCarro.AVIAO_TR_NARIZ).isEmpty(), "a prova das caixas da hélice");
+	}
+
+	/**
+	 * As caixas da hélice: o tipo tem o acessório "helice" e as caixas dele (a revisão do M4A2b: no motor, a hélice era a "porta que
+	 * falta" e as caixas do disco valiam sem ela), e sem o acessório a Pegada não tem as células da frente do disco.
+	 */
+	private static List<String> caixasDaHelice(TipoDeCarro t) {
+		List<String> p = new ArrayList<>();
+		int bit = t.bit("helice");
+		int comBit = 0;
+		for (int[] k : t.caixasDoAviao()) {
+			comBit += k.length > 6 && (1 << k[6]) == bit ? 1 : 0;
+		}
+		if (bit == 0 || comBit == 0) {
+			p.add(t + ": a hélice sem o acessório ou sem as caixas dele (" + comBit + ")");
+			return p;
+		}
+		Carro com = new Carro(t, 0.5, 0.5, 64, 180, 0, 0, Postura.Apoio.CHAO, 0xD8D6CE, -1, 1, 0, 0, -1, -1, 0, t.bit("trem") | bit, 0, 1);
+		Carro sem = com.comPintura(com.cor(), com.cor2(), t.bit("trem"));
+		System.out.println("[hélice] " + t + ": " + Pegada.celulas(com).size() + " células com a hélice, " + Pegada.celulas(sem).size() + " sem");
+		if (Pegada.celulas(sem).size() >= Pegada.celulas(com).size()) {
+			p.add(t + ": sem a hélice, as mesmas células (" + Pegada.celulas(sem).size() + ")");
+		}
+		return p;
 	}
 
 	/** A inteira se desenha; a torta tem as pontas das pás pelo menos 1 px para trás (+z); a sem não se desenha. */
@@ -1095,7 +1382,11 @@ class IntermunicipalTest {
 					if (p.secao().papel() == Papel.MOTOR || p.secao().papel() == Papel.NARIZ && f == TT) {
 						int frente = Amassado.forma(a.amassado(), Amassado.Zona.FRENTE);
 						boolean torta = p.secao().papel() == Papel.MOTOR ? frente == AmassadoDoAviao.BOCAL_AMASSADO : frente == AmassadoDoAviao.RADOME_RACHADO;
-						boolean falta = p.secao().papel() == Papel.MOTOR ? a.portaFaltando() == 1 : frente == AmassadoDoAviao.RADOME_ARRANCADO;
+						// a que falta: sem o acessório (e, no teco-teco, o capô arrancado)
+						boolean falta = (a.extrasMais() & t.bit("helice")) == 0;
+						if (falta && f == TT && frente != AmassadoDoAviao.RADOME_ARRANCADO) {
+							throw new AssertionError("o teco-teco sem a hélice e sem o capô arrancado: " + frente);
+						}
 						tem.merge(fam + "hélice torta", torta, Boolean::logicalOr);
 						tem.merge(fam + "hélice que falta", falta, Boolean::logicalOr);
 					}

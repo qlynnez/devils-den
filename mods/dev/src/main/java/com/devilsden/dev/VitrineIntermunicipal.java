@@ -242,7 +242,8 @@ final class VitrineIntermunicipal {
 		c.chao = (x, z) -> y;
 		PoseNosApoios.Faixa parado = PoseNosApoios.Faixa.PARADO;
 		List<String> rodas = Intermunicipais.apoiosDeRodas();
-		String[] tremDoTeco = {"trem", "carenagem_das_rodas"};
+		// o trem quebrado no lugar do inteiro (a polaina sai junto: o Intermunicipais.coerente)
+		String[] tremDoTeco = {"trem"};
 		switch (k) {
 			case 0 -> pousado(c, f, n, semente, 0, false, "P1", (p, a) -> p.secao().papel() == Papel.NARIZ ? mais(a, p, "carenagem_das_rodas").comPorta(0, -1) : a,
 					rodas, List.of(), cx, cz, parado);
@@ -291,8 +292,7 @@ final class VitrineIntermunicipal {
 					? new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), a.rodas(), a.amassado(), -1, 0,
 							a.extrasMais() | p.tipo().bit("escada"), a.extrasMenos()) : a, rodas, List.of(), cx, cz, parado);
 			case 15 -> pousado(c, f, n, semente, 0, false, null, (p, a) -> p.secao().papel() == Papel.MOTOR && p.secao().lado() > 0
-					? new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), a.rodas(), 0, -1, 1, a.extrasMais(), a.extrasMenos())
-					: a, rodas, List.of(), cx, cz, parado);
+					? a.comAmassado(0).comExtras(0, bits(p, "helice")) : a, rodas, List.of(), cx, cz, parado);
 			case 16 -> pousado(c, f, n, semente, 1, false, null, (p, a) -> p.secao().papel() == Papel.NARIZ
 					? forma(troca(a, p, new String[] {"trem"}, "trem_quebrado"), p, Amassado.Zona.FRENTE, "radome_rachado") : a,
 					List.of("radome", "principal_e", "principal_d"), List.of("roda_nariz"), cx, cz, parado);
@@ -314,12 +314,15 @@ final class VitrineIntermunicipal {
 		return (x, z) -> x >= bx - 2 && x < bx + 2 && z >= bz - 4 && z < bz ? y - BURACO : y;
 	}
 
-	/** O acabamento do intermunicipal (a pintura particular pelo nome, ou a do sorteio), com a cena por cima ('mexer'). */
+	/**
+	 * O acabamento do intermunicipal (a pintura particular pelo nome, ou a do sorteio), com a cena por cima ('mexer') e coerente
+	 * (Intermunicipais.comCena: a polaina sai com o trem, a hélice com o capô arrancado).
+	 */
 	private static Function<Montagem.Parte, Montagem.Acabamento> acabamento(FamiliaDeAviao f, int n, long semente, int grau, boolean fogo, String pintura,
 			BiFunction<Montagem.Parte, Montagem.Acabamento, Montagem.Acabamento> mexer) {
 		Function<Montagem.Parte, Montagem.Acabamento> base = Intermunicipais.acabamento(f, n, semente, grau, fogo, PinturasDeAviao.Classe.REGIONAL,
 				COR_DA_CIDADE, SEMENTE, pintura == null ? null : Intermunicipais.particular(pintura));
-		return p -> mexer.apply(p, base.apply(p));
+		return Intermunicipais.comCena(base, mexer);
 	}
 
 	private static int bits(Montagem.Parte p, String... nomes) {
@@ -345,12 +348,15 @@ final class VitrineIntermunicipal {
 		return a.comAmassado(p.tipo().filtrar(Intermunicipais.com(a.amassado(), p.secao().papel(), z, nome)));
 	}
 
-	/** Sem o trem (o queimado, o de barriga): as rodas, o trem e a polaina fora; o trem quebrado do principal (os tocos) no lugar. */
+	/**
+	 * Sem o trem (o queimado, o de barriga): as rodas, o trem e a escada fora (a polaina sai pelo Intermunicipais.coerente); o trem
+	 * quebrado do principal (os tocos) no lugar.
+	 */
 	private static Montagem.Acabamento semTrem(Montagem.Acabamento a, Montagem.Parte p) {
-		int menos = bits(p, "trem", "trem_e", "trem_d", "trem_quebrado", "carenagem_das_rodas", "escada");
+		int menos = bits(p, "trem", "trem_e", "trem_d", "trem_quebrado", "escada");
 		int maisQ = bits(p, "trem_quebrado_e", "trem_quebrado_d");
-		return new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, a.amassado(), -1, a.portaFaltando() == 1 ? 1 : -1,
-				(a.extrasMais() & ~menos) | maisQ, a.extrasMenos() | menos);
+		return new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, a.amassado(), -1, -1, (a.extrasMais() & ~menos) | maisQ,
+				a.extrasMenos() | menos);
 	}
 
 	/** O avião de barriga: sem o trem, as hélices tortas, a tampa do motor esquerdo aberta. */
@@ -433,7 +439,7 @@ final class VitrineIntermunicipal {
 			Montagem.Acabamento b = a;
 			switch (p.secao().papel()) {
 				case NARIZ -> {
-					b = troca(b, p, new String[] {"trem", "carenagem_das_rodas"}, "trem_quebrado");
+					b = troca(b, p, new String[] {"trem"}, "trem_quebrado");
 					if (!turbo) {
 						b = forma(b, p, Amassado.Zona.TRASEIRA, "ruptura");
 					}
@@ -559,8 +565,12 @@ final class VitrineIntermunicipal {
 			}
 			int menos = bits(p, "cinta_frente", "cinta_tras", "trem", "trem_e", "trem_d", "trem_quebrado", "trem_quebrado_e", "trem_quebrado_d",
 					"carenagem_das_rodas", "escada");
-			a = new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, p.tipo().filtrar(amassado), -1,
-					papel == Papel.MOTOR && q.nextBoolean() ? 1 : -1, a.extrasMais() & ~menos, a.extrasMenos() | menos);
+			// a hélice do motor solto: metade sem ela (o acessório "helice": o desenho e a caixa do disco saem juntos)
+			if (papel == Papel.MOTOR && q.nextBoolean()) {
+				menos |= bits(p, "helice");
+			}
+			a = Intermunicipais.coerente(p, new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, p.tipo().filtrar(amassado),
+					-1, -1, a.extrasMais() & ~menos, a.extrasMenos() | menos));
 			Montagem.Pose so = new Montagem.Pose(0, 0, 0, rumo, incl, rol);
 			FamiliaDeAviao.Secao noMeio = new FamiliaDeAviao.Secao(papel, sec.tipo(), 0, 0, 0, sec.rolagem(), sec.lado(), sec.viravel());
 			Carro solta = Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), so, a, semente);

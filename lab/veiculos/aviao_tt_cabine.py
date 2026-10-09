@@ -14,8 +14,11 @@ for _p in (_AQUI, os.path.dirname(_AQUI)):
 import _intermunicipal as im  # noqa: E402
 
 # ⚠ um dicionário, não uma conta do _intermunicipal: o gerador lê esta pasta enquanto o _aviao ainda carrega (o aviso do _trem.py)
-META = {"tipo": "AVIAO_TT_CABINE", "categoria": "AVIAO", "familia": "teco_teco", "papel": "NARIZ", "massa": 0.6, "portas": 3,
-        "fundoSemRodas": 0, "amassa": True, "extras": {'carenagem_das_rodas': 0, 'trem': 1, 'trem_quebrado': 0}}
+# a massa (1,2: o motor e a cabine; ⛑ 08/10/2026, a revisão do M4A2b, era 0,6): o centro de massa do avião fica 0,39 m à frente das
+# rodas principais (o Cessna 172, ~0,3 a 0,6 m); com 0,6, a 0,15 m, a caixa do trem principal (9 px) o segurava, e o de nariz no
+# chão ficava reto
+META = {"tipo": "AVIAO_TT_CABINE", "categoria": "AVIAO", "familia": "teco_teco", "papel": "NARIZ", "massa": 1.2, "portas": 3,
+        "fundoSemRodas": 0, "amassa": True, "extras": {'carenagem_das_rodas': 0, 'helice': 1, 'trem': 1, 'trem_quebrado': 0}}
 
 
 def modelo():

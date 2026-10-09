@@ -90,10 +90,7 @@ class AvioesBaseTest {
 		return e == null || (extras & t.bit(e.substring(6))) != 0;
 	}
 
-	/**
-	 * O papel de cada tipo de avião na família dele (⛑ 08/10/2026, M4A2b: em todas as famílias registradas, não só no jato_medio; os
-	 * testes da geometria do jato, a cinta e a fuligem pela altura da casca, ficam só nele: ehDoJato).
-	 */
+	/** O papel de cada tipo de avião na família dele (⛑ 08/10/2026, M4A2b: em todas as famílias registradas, não só no jato_medio). */
 	private static Papel papel(TipoDeCarro t) {
 		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
 			if (f.toneis().contains(t)) {
@@ -110,9 +107,31 @@ class AvioesBaseTest {
 		throw new IllegalArgumentException(t + " sem papel na família");
 	}
 
-	/** O tipo é do jato_medio (a casca de 31,5 px e o eixo em 62: as contas da cinta e da fuligem pela altura são dele)? */
-	private static boolean ehDoJato(TipoDeCarro t) {
-		return JM.tipos().contains(t);
+	/**
+	 * A CASCA REDONDA da fuselagem de uma família (px, do eixo, que é o y 0 da seção da fuselagem): o raio de fora, a espessura das
+	 * placas e o meio das janelas; as conferências da cinta e da fuligem pela altura usam a da família do tipo (⛑ 08/10/2026, a revisão
+	 * do M4A2b: eram só do jato médio, e as outras famílias ficavam sem elas). NENHUMA: a família sem a casca redonda e sem a cinta (o
+	 * casco poligonal do teco-teco e do bimotor).
+	 */
+	record Casca(double raio, double espessura, double janela) {
+	}
+
+	static final Casca NENHUMA = new Casca(0, 0, 0);
+	/**
+	 * A casca de cada família registrada (o _aviao.py: R, T e Y_JANELA; o _intermunicipal.py: TR_R, TR_T e TR_Y_JANELA). A família que
+	 * não está aqui FALHA as conferências (a família nova declara a dela: a cinta e a fuligem não somem caladas).
+	 */
+	static final Map<String, Casca> CASCAS = Map.of("jato_medio", new Casca(CASCA, ESPESSURA, 10), "turboelice_regional", new Casca(23, 2, 8),
+			"teco_teco", NENHUMA, "bimotor", NENHUMA);
+
+	/** A casca da família do tipo; null se a família não declarou a dela no CASCAS (o teste acusa). */
+	private static Casca casca(TipoDeCarro t) {
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			if (f.tipos().contains(t)) {
+				return CASCAS.get(f.id());
+			}
+		}
+		return null;
 	}
 
 	private static Montagem.Acabamento acabamento() {
@@ -1646,13 +1665,22 @@ class AvioesBaseTest {
 		// pintura), nunca por fora, e a face de fora dela fica FUNDO_DA_CINTA ou mais abaixo da pele (a precisão da profundidade a 256
 		// blocos: a crítica, 13); e a montagem liga uma só por junta, a da ponta de trás da seção da frente
 		List<String> problemas = new ArrayList<>();
+		int conferidos = 0;
 		for (TipoDeCarro t : avioes()) {
-			if (!papel(t).daFuselagem() || !ehDoJato(t)) {
+			Casca k = casca(t);
+			if (k == null) {
+				problemas.add(t + ": a família sem a casca no CASCAS (a cinta não se confere)");
 				continue;
 			}
-			problemas.addAll(cintas(t, cubos(t)));
+			if (!papel(t).daFuselagem() || k == NENHUMA) {
+				continue;
+			}
+			problemas.addAll(cintas(t, cubos(t), k));
+			conferidos++;
 		}
 		assertEquals(List.of(), problemas);
+		// o jato médio (o nariz, os 2 tonéis, o tonel da asa e a cauda) e o turbo-hélice (os mesmos 5)
+		assertTrue(conferidos >= 10, "os tipos com a cinta conferida: " + conferidos);
 		for (int n : JM.comprimentos()) {
 			for (long semente = 0; semente < 50; semente++) {
 				List<Montagem.Parte> partes = Montagem.partes(JM, n, true, semente);
@@ -1675,10 +1703,13 @@ class AvioesBaseTest {
 		soCima.getAsJsonObject("up").addProperty("texture", 0);
 		Cubo fora = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
 				new float[] {-3, 31, 40}, new float[] {3, 32.5F, 44}, null, new float[3], soCima, new float[2]);
-		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(fora)).isEmpty(), "a prova da cinta por fora");
+		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(fora), CASCAS.get("jato_medio")).isEmpty(), "a prova da cinta por fora");
 		Cubo deAntes = new Cubo("cinta_prova", List.of(new Grupo("carro", new float[3], null), new Grupo("extra_cinta_tras", new float[3], null)),
 				new float[] {-3, 30, 40}, new float[] {3, 31, 44}, null, new float[3], soCima, new float[2]);
-		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(deAntes)).isEmpty(), "a prova da cinta rasa");
+		assertFalse(cintas(TipoDeCarro.AVIAO_JM_TONEL_A, List.of(deAntes), CASCAS.get("jato_medio")).isEmpty(), "a prova da cinta rasa");
+		// e a do turbo-hélice conferida com a casca do jato (31,5 px): a cinta dele, a 21,4 px do eixo, fica funda demais
+		assertFalse(cintas(TipoDeCarro.AVIAO_TR_TONEL_A, cubos(TipoDeCarro.AVIAO_TR_TONEL_A), CASCAS.get("jato_medio")).isEmpty(),
+				"a prova da casca de cada família");
 	}
 
 	/**
@@ -1687,7 +1718,8 @@ class AvioesBaseTest {
 	 */
 	static final double FUNDO_DA_CINTA = 1.3;
 
-	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos) {
+	private static List<String> cintas(TipoDeCarro t, List<Cubo> cubos, Casca casca) {
+		double raio = casca.raio();
 		List<String> p = new ArrayList<>();
 		int quantas = 0;
 		for (Cubo c : cubos) {
@@ -1703,12 +1735,12 @@ class AvioesBaseTest {
 			}
 			double[][] q = c.face("up");
 			double r = Math.hypot((q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4);
-			if (r < CASCA - ESPESSURA + 0.2 || r > CASCA - FUNDO_DA_CINTA + 1e-6) {
+			if (r < raio - casca.espessura() + 0.2 || r > raio - FUNDO_DA_CINTA + 1e-6) {
 				p.add(t + "/" + c.nome() + ": a face de fora da cinta a " + String.format(Locale.ROOT, "%.2f", r) + " px do eixo (de "
-						+ (CASCA - ESPESSURA + 0.2) + " a " + (CASCA - FUNDO_DA_CINTA) + ")");
+						+ (raio - casca.espessura() + 0.2) + " a " + (raio - FUNDO_DA_CINTA) + ")");
 			}
 			for (double[] k : q) {
-				if (Math.hypot(k[0], k[1]) > CASCA - 0.2) {
+				if (Math.hypot(k[0], k[1]) > raio - 0.2) {
 					p.add(t + "/" + c.nome() + ": um canto da cinta fora da casca");
 					break;
 				}
@@ -1825,6 +1857,8 @@ class AvioesBaseTest {
 	/** O destroço é pesado: a camada 4 cobre pelo menos isto da fuselagem (os texels visíveis da meia resolução), em manchas grandes. */
 	static final double DESTROCO_COBRE = 0.35;
 	static final int DESTROCO_MANCHA = 200;
+	/** A maior mancha da seção pequena: a parte dos texels visíveis da camada 4 (a seção do jato passa dos 200 bem antes). */
+	static final double DESTROCO_MANCHA_PARTE = 0.03;
 
 	/** O laranja da ferrugem (do FERRUGEM_CLARA ao FERRUGEM_ESCURA do _aviao.py): o vermelho bem acima do verde, e o verde acima do azul. */
 	static boolean laranja(int argb) {
@@ -2086,9 +2120,9 @@ class AvioesBaseTest {
 			if (laranjaNoDestroco < 0.9 * marcados) {
 				problemas.add(t + ": o destroço com só " + laranjaNoDestroco + " de " + marcados + " texels laranja (a tinta)");
 			}
-			// a maior mancha em texels só no jato (as seções pequenas do intermunicipal, M4A2b, têm a camada 4 de 2.000 a 4.000 texels:
-			// o IntermunicipalTest confere a mancha pela parte da camada)
-			if (papel(t).daFuselagem() && (cobertura < DESTROCO_COBRE || ehDoJato(t) && mancha < DESTROCO_MANCHA)) {
+			// a maior mancha: DESTROCO_MANCHA texels, ou 3% dos visíveis na seção pequena (as do intermunicipal, M4A2b, têm a camada 4 de
+			// 2.000 a 4.000 texels; ⛑ 08/10/2026, a revisão do M4A2b: a regra vale para toda família, não só para o jato)
+			if (papel(t).daFuselagem() && (cobertura < DESTROCO_COBRE || mancha < Math.min(DESTROCO_MANCHA, DESTROCO_MANCHA_PARTE * visiveis))) {
 				problemas.add(String.format(Locale.ROOT, "%s: o destroço leve (cobre %.1f%%, a maior mancha %d)", t, 100 * cobertura, mancha));
 			}
 		}
@@ -2189,10 +2223,13 @@ class AvioesBaseTest {
 	}
 
 	/**
-	 * A fuligem pela altura nas placas do casco (a face de fora a 29,5 px ou mais do eixo; o meio da face): {acima das janelas (y de 14 a
-	 * 26), abaixo delas (y de -6 a 6), embaixo (y abaixo de -15), toda a casca}, a parte dos texels opacos da pintura com a camada.
+	 * A fuligem pela altura nas placas do casco (o meio da face de fora de raio - espessura a raio + 0,5 px do eixo: as carenagens e os
+	 * sponsons ficam de fora), com a casca da família (CASCAS; e: o raio / 31,5): {acima das janelas (y de 4 px acima do meio delas a
+	 * 12·e px mais; no jato, de 14 a 26), abaixo delas (o mesmo para baixo; no jato, de -6 a 6), embaixo (y abaixo de -15·e), toda a
+	 * casca}, a parte dos texels opacos da pintura com a camada.
 	 */
-	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura) throws IOException {
+	private static double[] fuligemPelaAltura(TipoDeCarro t, BufferedImage camada, int fator, BufferedImage pintura, Casca casca) throws IOException {
+		double e = casca.raio() / CASCA;
 		double[] com = new double[4];
 		double[] todos = new double[4];
 		for (Cubo c : cubos(t)) {
@@ -2202,10 +2239,11 @@ class AvioesBaseTest {
 			double[][] q = c.face("up");
 			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
 			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
-			if (Math.hypot(x, y) < CASCA - ESPESSURA) {
+			if (Math.hypot(x, y) < casca.raio() - casca.espessura() || Math.hypot(x, y) > casca.raio() + 0.5) {
 				continue;
 			}
-			int faixa = y >= 14 && y <= 26 ? 0 : Math.abs(y) <= 6 ? 1 : y < -15 ? 2 : -1;
+			double j = casca.janela();
+			int faixa = y >= j + 4 && y <= j + 4 + 12 * e ? 0 : y >= j - 4 - 12 * e && y <= j - 4 ? 1 : y < -15 * e ? 2 : -1;
 			int[] r = regiao(c, "up");
 			for (int v = r[1]; v < r[1] + r[3]; v++) {
 				for (int u = r[0]; u < r[0] + r[2]; u++) {
@@ -2293,8 +2331,11 @@ class AvioesBaseTest {
 			double parte = comum(fuligem, FULIGEM_FATOR, destroco, 2, pintura);
 			int mancha = maiorMancha(fuligem, AvioesBaseTest::grossa);
 			String alturas = "";
-			if (papel(t).daFuselagem() && ehDoJato(t)) {
-				double[] f = fuligemPelaAltura(t, fuligem, FULIGEM_FATOR, pintura);
+			Casca k = casca(t);
+			if (k == null) {
+				problemas.add(t + ": a família sem a casca no CASCAS (a fuligem pela altura não se confere)");
+			} else if (papel(t).daFuselagem() && k != NENHUMA) {
+				double[] f = fuligemPelaAltura(t, fuligem, FULIGEM_FATOR, pintura, k);
 				alturas = String.format(Locale.ROOT, "; nas placas, acima das janelas %.1f%%, abaixo %.1f%%, embaixo %.1f%%, toda a casca %.1f%%",
 						100 * f[0], 100 * f[1], 100 * f[2], 100 * f[3]);
 				problemas.addAll(fuligemSobe(t + "", f));
@@ -2327,7 +2368,7 @@ class AvioesBaseTest {
 		BufferedImage pintura = ImageIO.read(TEXTURAS.resolve(t.nome() + "_pintura.png").toFile());
 		BufferedImage detalhes = ImageIO.read(TEXTURAS.resolve(t.nome() + "_detalhes_inteiro.png").toFile());
 		BufferedImage antes = ImageIO.read(TEXTURAS.resolve(t.nome() + "_ferrugem_4.png").toFile());
-		double[] f = fuligemPelaAltura(t, antes, 2, pintura);
+		double[] f = fuligemPelaAltura(t, antes, 2, pintura, CASCAS.get("jato_medio"));
 		System.out.println(String.format(Locale.ROOT, "[fuligem] a prova (a máscara do destroço): acima das janelas %.1f%%, abaixo %.1f%%,"
 				+ " embaixo %.1f%%", 100 * f[0], 100 * f[1], 100 * f[2]));
 		assertFalse(fuligemSobe("prova", f).isEmpty(), "a prova: a máscara do destroço não sobe");

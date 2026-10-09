@@ -1,6 +1,7 @@
 package com.devilsden.carros;
 
 import java.util.SplittableRandom;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 import com.devilsden.carros.FamiliaDeAviao.Papel;
@@ -12,13 +13,16 @@ import com.devilsden.carros.FamiliaDeAviao.Papel;
  * {@link #acabamento}: a pintura (as PARTICULARES no teco-teco e no bimotor; as das companhias no turbo-hélice, PinturasDeAviao), a
  * ferrugem e o vidro pelo grau de destruição, as rodas, e o que varia de avião para avião, sempre por chance (nada com cara de
  * padrão): a hélice inteira, torta ou que falta (cada motor a sua), a porta aberta, a carenagem das rodas do teco-teco, os tanques
- * das pontas do bimotor, a lona rasgada da asa do teco-teco e a escada embutida do turbo-hélice. As formas da destruição de cada cena
- * (a ruptura, o nariz no chão) a cena põe por cima ({@link #com}). Proposta do agente.
+ * das pontas do bimotor, a lona rasgada da asa do teco-teco e a escada embutida do turbo-hélice. As formas e os acessórios da
+ * destruição de cada cena (a ruptura, o trem quebrado, o de barriga) a cena põe por cima, pelo {@link #comCena} (ou o {@link #com}
+ * e, no fim, o {@link #coerente}). Proposta do agente.
  * <p>
- * A HÉLICE (lab/veiculos/_intermunicipal.py): nos MOTORES, ela mora no grupo "porta_direita" (a "porta que falta" é a hélice que
- * falta) e a torta é a forma "bocal_amassado" da frente; no teco-teco, a torta é a forma "radome_rachado" da frente da cabine e a que
- * falta é a "radome_arrancado" (o capô arrancado, o motor à mostra). A ESCADA do turbo-hélice: a porta de trás que falta (a da
- * esquerda) e o acessório "escada" (a porta deitada até o chão).
+ * A HÉLICE (lab/veiculos/_intermunicipal.py): a hélice e o spinner são o ACESSÓRIO "helice", com as caixas do disco no bit dele (a
+ * que falta desliga o desenho e a colisão juntos; ⛑ 08/10/2026, a revisão do M4A2b: nos motores, ela era a "porta que falta", e as
+ * caixas do disco ficavam como uma parede invisível). Quem liga é este acabamento (a inteira e a torta); a Montagem sozinha monta o
+ * avião sem hélice. A torta é a forma "bocal_amassado" da frente dos MOTORES e a "radome_rachado" da cabine do teco-teco; no
+ * teco-teco, a que falta é ainda a forma "radome_arrancado" (o capô arrancado, o motor à mostra). A ESCADA do turbo-hélice: a porta de
+ * trás que falta (a da esquerda) e o acessório "escada" (a porta deitada até o chão).
  */
 public final class Intermunicipais {
 	/** As famílias (os ids). */
@@ -72,7 +76,10 @@ public final class Intermunicipais {
 	/** A chance da porta aberta (o teco-teco e o bimotor: a da esquerda; ela falta em PORTA_FALTA). */
 	static final double PORTA_ABERTA = 0.22;
 	static final double PORTA_FALTA = 0.05;
-	/** A chance da escada embutida do turbo-hélice no chão (a porta de trás aberta), do parado (D0 e D1). */
+	/**
+	 * A chance da escada embutida do turbo-hélice no chão (a porta de trás aberta), só no parado de rodas (D0; ⛑ 08/10/2026, a revisão
+	 * do M4A2b: era o D0 e o D1, e no D1 de nariz no chão a cauda sobe e a escada ficava no ar).
+	 */
 	static final double ESCADA = 0.45;
 	/** A lona rasgada da asa do teco-teco, por grau de destruição (D0 a D3). */
 	static final double[] LONA_RASGADA = {0.08, 0.25, 0.5, 0.6};
@@ -155,11 +162,43 @@ public final class Intermunicipais {
 	}
 
 	/**
+	 * O acabamento COERENTE da parte (⛑ 08/10/2026, a revisão do M4A2b): o que a cena mexeu por cima não deixa um acessório sem a
+	 * peça de que ele depende. A CARENAGEM DAS RODAS do teco-teco (a polaina) é da roda inteira: sem o "trem" (de barriga) ou com o
+	 * "trem_quebrado", ela sai (o desenho e a caixa dela ficariam no ar, onde as rodas estavam, ou meio enterrados). A HÉLICE do
+	 * teco-teco sai com a forma "radome_arrancado" da frente da cabine (o capô arrancado leva a hélice: a caixa do disco ficaria sem o
+	 * desenho). Os acessórios de cada parte são os da montagem com os do acabamento (a conta do Montagem.carro).
+	 */
+	public static Montagem.Acabamento coerente(Montagem.Parte p, Montagem.Acabamento a) {
+		TipoDeCarro t = p.tipo();
+		int extras = (p.extras() | a.extrasMais()) & ~a.extrasMenos();
+		int menos = 0;
+		int polaina = t.bit("carenagem_das_rodas");
+		if (polaina != 0 && ((extras & t.bit("trem")) == 0 || (extras & t.bit("trem_quebrado")) != 0)) {
+			menos |= polaina;
+		}
+		int helice = t.bit("helice");
+		if (helice != 0 && p.secao().papel() == Papel.NARIZ && Amassado.forma(a.amassado(), Amassado.Zona.FRENTE) == AmassadoDoAviao.RADOME_ARRANCADO) {
+			menos |= helice;
+		}
+		return (extras & menos) == 0 ? a : a.comExtras(0, menos);
+	}
+
+	/**
+	 * O acabamento com a CENA por cima ('cena': as formas e os acessórios de cada parte, o trem quebrado, o de barriga) e, no fim, o
+	 * {@link #coerente}: é o jeito de pôr um avião destas famílias numa cena (a vitrine, a parte e2).
+	 */
+	public static Function<Montagem.Parte, Montagem.Acabamento> comCena(Function<Montagem.Parte, Montagem.Acabamento> acabamento,
+			BiFunction<Montagem.Parte, Montagem.Acabamento, Montagem.Acabamento> cena) {
+		return p -> coerente(p, cena.apply(p, acabamento.apply(p)));
+	}
+
+	/**
 	 * O ACABAMENTO de cada seção de um avião destas famílias ('n': o comprimento; 'grau': o de destruição, de 0 a 3; 'fogo': o
 	 * queimado), pela semente do avião: a pintura (as particulares; as companhias no turbo-hélice, pela classe do aeroporto, a cor da
 	 * cidade e a semente do mundo), a ferrugem (PinturasDeAviao.ferrugem; os motores e os tonéis do turbo-hélice em g ± 1 em 30%, só
-	 * entre 1 e 3), o vidro, as rodas, a hélice de cada motor, a porta, a polaina, os tanques, a lona rasgada e a escada. As formas da
-	 * cena vão por cima (a cena soma: com).
+	 * entre 1 e 3), o vidro, as rodas, a hélice de cada motor (o acessório "helice" na inteira e na torta), a porta, a polaina, os
+	 * tanques, a lona rasgada e a escada (só no D0). As formas e os acessórios da cena vão por cima, pelo {@link #comCena} (o coerente no
+	 * fim).
 	 */
 	public static Function<Montagem.Parte, Montagem.Acabamento> acabamento(FamiliaDeAviao f, int n, long semente, int grau, boolean fogo,
 			PinturasDeAviao.Classe classe, int corDaCidade, long mundo) {
@@ -199,7 +238,7 @@ public final class Intermunicipais {
 		double vp = q.nextDouble();
 		int portaAberta = g <= 1 && vp < PORTA_ABERTA ? 0 : -1;
 		int portaFalta = vp >= PORTA_ABERTA && vp < PORTA_ABERTA + PORTA_FALTA * (1 + g) ? 0 : -1;
-		boolean escada = g <= 1 && q.nextDouble() < ESCADA;
+		boolean escada = g == 0 && q.nextDouble() < ESCADA;
 		boolean lona = q.nextDouble() < LONA_RASGADA[g];
 		long sal = q.nextLong();
 		final PinturasDeAviao.Esquema e = esquema;
@@ -238,17 +277,18 @@ public final class Intermunicipais {
 			int aberta = -1;
 			int falta = -1;
 			TipoDeCarro t = p.tipo();
-			// a hélice (cada motor a sua; a do teco-teco na frente da cabine)
+			// a hélice (cada motor a sua; a do teco-teco na frente da cabine): o acessório "helice" na inteira e na torta; a que falta
+			// fica sem ele (o desenho e as caixas do disco somem juntos)
 			double h = r.nextDouble();
 			int helice = h < HELICE[g][0] ? 0 : h < HELICE[g][0] + HELICE[g][1] ? 1 : 2;
 			if (papel == Papel.MOTOR) {
+				mais |= helice < 2 ? t.bit("helice") : 0;
 				if (helice == 1) {
 					amassado = com(amassado, papel, Amassado.Zona.FRENTE, "bocal_amassado");
-				} else if (helice == 2) {
-					falta = 1;
 				}
 			}
 			if (papel == Papel.NARIZ && TECO_TECO.equals(f.id())) {
+				mais |= helice < 2 ? t.bit("helice") : 0;
 				if (helice == 1) {
 					amassado = com(amassado, papel, Amassado.Zona.FRENTE, "radome_rachado");
 				} else if (helice == 2) {

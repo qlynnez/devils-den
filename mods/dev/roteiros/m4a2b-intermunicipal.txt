@@ -7,7 +7,9 @@
 # e de cima, de dia e no fim da tarde. O que olhar: as pinturas particulares (as duas cores, sem letra), a hélice de 2, 3 e 6 pás
 # (inteira, torta, sem), a lona rasgada, a escada da porta de trás do ATR, o capotado e o pilonado apoiados (nada no ar nem dentro
 # do chão), as seções dos pequenos (a cabine, a asa e a cauda) no partido e no destroçado. A mensagem da vitrine e o log dizem quantas
-# seções, quantas células e quantas ficaram sem o bloco do meio (tem de ser 0).
+# seções, quantas células e quantas ficaram sem o bloco do meio (tem de ser 0). ⛑ 08/10/2026, a revisão do M4A2b: o D1 desce (o
+# teco-teco de nariz no chão a ~15 graus, no capô, a cauda para o alto; o turbo-hélice a ~2,3, na barriga do nariz, o trem do nariz
+# recolhido; a perna quebrada, a asa ~7 graus para baixo), e a hélice que falta não deixa a caixa (andar até o motor da cena 15).
 mundo teste_m4r 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false

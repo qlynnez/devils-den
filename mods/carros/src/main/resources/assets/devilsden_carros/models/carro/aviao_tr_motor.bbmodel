@@ -45989,14 +45989,14 @@
     "47bb1bfb-dd6d-561c-b644-ef1c28e7ab06",
     "98c86ab8-2efc-56d1-a1ae-c739c6e3b405",
     {
-     "name": "porta_direita",
+     "name": "extra_helice",
      "origin": [
       0.0,
       0.0,
       -51.0
      ],
      "color": 0,
-     "uuid": "ac49a5d1-c76f-5f70-94ee-18e1b24aad66",
+     "uuid": "049ed02b-2033-5f92-ac9d-e04db39d2d06",
      "export": true,
      "mirror_uv": false,
      "isOpen": true,
@@ -46005,14 +46005,14 @@
      "autouv": 0,
      "children": [
       {
-       "name": "porta_direita__frente_0",
+       "name": "extra_helice__frente_0",
        "origin": [
         0.0,
         0.0,
         -51.0
        ],
        "color": 0,
-       "uuid": "9a1c82d9-c429-5eb2-a321-7243e62c9cb8",
+       "uuid": "b39c57d4-b4f0-5bc8-bbbb-5672ad2579ba",
        "export": true,
        "mirror_uv": false,
        "isOpen": true,
@@ -46041,14 +46041,14 @@
        ]
       },
       {
-       "name": "porta_direita__frente_1",
+       "name": "extra_helice__frente_1",
        "origin": [
         0.0,
         0.0,
         -51.0
        ],
        "color": 0,
-       "uuid": "ab4f6b20-c501-51e5-9ab6-5c815dca05d9",
+       "uuid": "8af1673d-20cc-546d-bb2c-87a173668cc2",
        "export": true,
        "mirror_uv": false,
        "isOpen": true,
@@ -46089,6 +46089,23 @@
      ],
      "color": 0,
      "uuid": "82e8ce51-7d37-5b4b-8820-b176df0011c0",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": []
+    },
+    {
+     "name": "porta_direita",
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "color": 0,
+     "uuid": "ac49a5d1-c76f-5f70-94ee-18e1b24aad66",
      "export": true,
      "mirror_uv": false,
      "isOpen": true,

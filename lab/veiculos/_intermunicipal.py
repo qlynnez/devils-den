@@ -21,10 +21,12 @@ Tudo é proposta do agente; a palavra final é a foto no jogo.
   DERIVA (com o profundor em T: meia escala), as ASAS (uma por lado, a direita é a esquerda girada 180 graus) e os MOTORES.
 
 *** A HÉLICE ***
-Nos MOTORES (o bimotor e o turbo-hélice), a hélice mora no grupo "porta_direita" (o motor não tem porta): a hélice que falta é a
-"porta que falta" da ficha (o CarroRenderer e o DesenhoDoModelo já escondem o grupo), e a torta é a forma "bocal_amassado" da frente;
-inteira, é a forma normal. No teco-teco, a hélice fica na frente da cabine: a torta é a forma "radome_rachado" e a que falta, a
-"radome_arrancado" (o capô arrancado, o motor à mostra). Assim o avião que a Montagem monta sem nada a mais já tem a hélice.
+A hélice e o spinner são o ACESSÓRIO "helice" (o grupo "extra_helice"), com as caixas do disco no bit dele: a hélice que falta
+desliga o desenho e a colisão juntos (⛑ 08/10/2026, a revisão do M4A2b: ela morava no grupo "porta_direita" dos motores, a "porta
+que falta" escondia o desenho, e as caixas do disco, 3,4 x 3,9 m no turbo-hélice, ficavam como uma parede invisível). Quem liga é o
+acabamento (Intermunicipais.acabamento: a inteira e a torta; a Montagem sozinha monta o avião sem hélice). A torta é a forma
+"bocal_amassado" da frente dos MOTORES e a "radome_rachado" da cabine do teco-teco; no teco-teco, a que falta é ainda a forma
+"radome_arrancado" (o capô arrancado, o motor à mostra), e o Intermunicipais.coerente desliga o acessório com ela.
 
 *** O CASCO DOS PEQUENOS ***
 O teco-teco e o bimotor têm o casco de anéis de placas giradas como o jato (o _aviao.py), mas a seção é uma SUPERELIPSE (a meia
@@ -76,6 +78,7 @@ TT_ESCORA = ((8.0, 12.0, 0.0), (42.0, 33.0, -6.0))   # a escora: o pé na fusela
 TT_NARIZ_D, TT_PRINCIPAL_D, TT_X_PRINCIPAL = 18, 48, 20.0
 TT_B_PRINCIPAL_D, TT_B_BEQUILHA_D = 30, 128
 TT_RODA_NARIZ, TT_RODA_PRINCIPAL, TT_RODA_B, TT_RODA_BEQUILHA = 3, 4, 4.5, 2.5
+TT_RODA_QUEBRADA_B = 8.1     # o meio da roda caída de lado da bequilha quebrada (y do avião): o fundo dela a 5,5 px do chão
 
 # ============================================================================================ o bimotor (o Baron 58)
 BM_Z0 = 66                   # o z = 0 do avião (d): o meio da corda da raiz da asa
@@ -127,6 +130,9 @@ TR_RAIO_HELICE = 31
 TR_NACELE = 10.5
 TR_X_PRINCIPAL = 33.0
 TR_RODA_NARIZ, TR_RODA_PRINCIPAL = 5, 7
+# o meio das rodas do trem do nariz QUEBRADO, recolhidas no poço (y do eixo): o fundo delas em -23, na linha da barriga (o fundo das
+# caixas do nariz ali), 7 px acima do chão do trem inteiro
+TR_RODA_RECOLHIDA = -18.0
 
 _AV = None
 
@@ -591,10 +597,11 @@ def variantes_dos_pequenos(d_de, y0, junta, estacoes=None, faixa_y=17.0, barriga
 
 
 def tt_cabine(nome, bequilha=False):
-    """A CABINE do teco-teco (de d 0 a 72: 4,5 m): o spinner e a hélice (2 pás deitadas no triciclo; 3 na bequilha), o capô com as
-    bocas do ar, o para-brisa, as portas (abrem: a dobradiça na frente; a janela da porta é o vidro pintado), as janelas de trás (e a
-    de cima, no triciclo), as escoras da asa (no teto), o piso e os bancos, o trem ("trem": o do nariz e o principal de mola no
-    triciclo; o principal mais à frente na bequilha, cuja bequilha fica na cauda), o trem quebrado e a carenagem das rodas (acessório).
+    """A CABINE do teco-teco (de d 0 a 72: 4,5 m): o spinner e a hélice (o acessório "helice": 2 pás deitadas no triciclo; 3 na
+    bequilha), o capô com as bocas do ar, o para-brisa, as portas (abrem: a dobradiça na frente; a janela da porta é o vidro pintado),
+    as janelas de trás (e a de cima, no triciclo), as escoras da asa (no teto, com caixas), o piso e os bancos, o trem ("trem": o do
+    nariz e o principal de mola no triciclo; o principal mais à frente na bequilha, cuja bequilha fica na cauda), o trem quebrado e a
+    carenagem das rodas (acessório).
     Debaixo da asa (de d 40 a 60), a placa do alto não existe: o teto da cabine é a asa. A origem: o meio do comprimento (d 36), na
     altura 20 do avião."""
     a_ = av()
@@ -654,10 +661,12 @@ def tt_cabine(nome, bequilha=False):
     tampa_poligonal(m, "capo_frente", TT_ESTACOES[0], TT_N, z_de(6), Y0, -1, zona="frente")
     for s in (-1, 1):
         a_.peca(m, f"boca_{'ed'[s > 0]}", (s * 3.5, TT_EIXO_HELICE - 4.5 - Y0, z_de(6) - 0.4), (3, 2, 0), None, {"n": "escape"}, zona="frente")
-    # o spinner e a hélice (a deitada no triciclo; a de 3 pás na bequilha)
+    # o spinner e a hélice (a deitada no triciclo; a de 3 pás na bequilha): o acessório "helice" (a que falta desliga o desenho e a
+    # caixa juntos; a revisão do M4A2b)
     cubo = (0.0, TT_EIXO_HELICE - Y0, z_de(5))
-    spinner(m, "spinner", cubo, 3.0, 5.0, "carro")
-    helice(m, "helice", cubo, TT_RAIO_HELICE, 3 if bequilha else 2, 0.0 if bequilha else 90.0, "carro")
+    m.grupo("extra_helice", cubo)
+    spinner(m, "spinner", cubo, 3.0, 5.0, "extra_helice")
+    helice(m, "helice", cubo, TT_RAIO_HELICE, 3 if bequilha else 2, 0.0 if bequilha else 90.0, "extra_helice")
     # o painel, o piso e os bancos (2 + 2)
     a_.peca(m, "painel", (0, 22 - Y0, z_de(30.5)), (16, 5, 2), None, {"s": "interior_aviao", "c": "interior_aviao"})
     piso_e_bancos(m, z_de(29), z_de(68), 10.0, 8, [(z_de(42), (-4, 4)), (z_de(54), (-4, 4))], Y0)
@@ -675,6 +684,7 @@ def tt_cabine(nome, bequilha=False):
     caixas = caixas_do_casco(estacoes, TT_N, z_de, Y0, 6, TT_JUNTA, topo=27.0)
     caixas += [av().nucleo()]
     caixas += _tt_caixas_da_helice(bequilha, z_de, Y0)
+    caixas += _tt_caixas_das_escoras(m, Y0)
     caixas += _tt_caixas_do_trem(m, bequilha, z_de, Y0)
     m.caixas = caixas
     return m
@@ -682,22 +692,68 @@ def tt_cabine(nome, bequilha=False):
 
 def _tt_caixas_da_helice(bequilha, z_de, y0):
     """As caixas da hélice (a deitada: a faixa de lado a lado; a de 3 pás: a pá de cima e a faixa das duas de baixo), na espessura
-    mínima de 9 px, com o spinner."""
+    mínima de 9 px, com o spinner; no bit do acessório "helice" (a que falta não deixa a caixa: a revisão do M4A2b)."""
     y = TT_EIXO_HELICE - y0
     z = z_de(5)
     r = TT_RAIO_HELICE
     if not bequilha:
-        return [[-r, y - 4.5, z - 5, r, y + 4.5, z + 4]]
-    return [[-4.5, y + 4.5, z - 5, 4.5, y + r, z + 4], [-math.ceil(r * 0.87), y - math.ceil(r * 0.5) - 0.5, z - 5, math.ceil(r * 0.87), y + 4.5,
-                                                          z + 4]]
+        return [[-r, y - 4.5, z - 5, r, y + 4.5, z + 4, "helice"]]
+    return [[-4.5, y + 4.5, z - 5, 4.5, y + r, z + 4, "helice"], [-math.ceil(r * 0.87), y - math.ceil(r * 0.5) - 0.5, z - 5, math.ceil(r * 0.87),
+                                                                    y + 4.5, z + 4, "helice"]]
+
+
+# as escoras: as caixas em 3 trechos ao longo do x (o topo no fundo da caixa da asa, y 30 do avião: as caixas de seções vizinhas não
+# se cruzam; o pedaço de cima de cada escora, de x ~38 a 42, fica dentro da caixa da asa)
+TT_ESCORA_TRECHOS = ((8.0, 18.0), (18.0, 28.0), (28.0, 38.0))
+
+
+def _tt_caixas_das_escoras(m, y0):
+    """As CAIXAS DAS ESCORAS da asa (⛑ 08/10/2026, a revisão do M4A2b: a escora de 2,5 m, desenhada, não tinha colisão; a regra das peças
+    finas, 9 px ou mais em cada eixo): os pontos da barra (o eixo dela, de 0,5 em 0,5 px, com os 4 cantos da seção de 3 x 1 px)
+    divididos pelos TT_ESCORA_TRECHOS do |x|, cada trecho numa caixa inteira para fora, de 9 px no mínimo em cada eixo (crescendo
+    para cima e para baixo por igual), com o topo no fundo da caixa da asa (y 30 do avião) e, se ficou baixa, o fundo 9 px abaixo do
+    topo. Sem bit: as escoras são da cabine (somem na forma "sem_coroa", e a caixa fica)."""
+    a_ = av()
+    topo = TT_ASA_Y - 5.0 - y0
+    caixas = []
+    for c in m.cubos:
+        if not c.get("escora"):
+            continue
+        Rm = a_.matriz(c.get("rot"))
+        pv = np.asarray(c.get("pivo") or [0, 0, 0], float)
+        de, ate = np.asarray(c["de"], float), np.asarray(c["ate"], float)
+        pts = []
+        for t in np.linspace(0.0, 1.0, int(math.ceil((ate[2] - de[2]) * 2)) + 1):
+            z = de[2] + (ate[2] - de[2]) * t
+            for x in (de[0], ate[0]):
+                for y in (de[1], ate[1]):
+                    pts.append(pv + Rm @ (np.array([x, y, z]) - pv))
+        pts = np.array(pts)
+        for x0, x1 in TT_ESCORA_TRECHOS:
+            sel = pts[(np.abs(pts[:, 0]) >= x0) & (np.abs(pts[:, 0]) <= x1) & (pts[:, 1] <= topo)]
+            if len(sel) == 0:
+                continue
+            lo = [math.floor(v + 1e-6) for v in sel.min(axis=0)]
+            hi = [math.ceil(v - 1e-6) for v in sel.max(axis=0)]
+            for i in range(3):
+                if hi[i] - lo[i] < 9:
+                    meio = (lo[i] + hi[i]) / 2
+                    lo[i], hi[i] = math.floor(meio - 4.5), math.ceil(meio + 4.5)
+            if hi[1] > topo:
+                hi[1] = math.floor(topo + 1e-6)
+                lo[1] = min(lo[1], hi[1] - 9)
+            caixas.append(lo + hi)
+    return caixas
 
 
 def _tt_trem(m, bequilha, z_de, y0):
     """O TREM do teco-teco ("trem"): no triciclo, a perna do nariz (com a roda) e as duas molas do principal (a lâmina de aço da
     fuselagem até o eixo, com a roda); na bequilha, as molas do principal mais à frente (a bequilha é da cauda). O QUEBRADO
-    ("trem_quebrado"): no triciclo, a perna do nariz deitada para trás e a roda torta debaixo do capô; na bequilha, a mola esquerda
-    dobrada (o cavalo-de-pau) e a roda caída. A CARENAGEM DAS RODAS ("carenagem_das_rodas", a polaina): a casca pintada em volta de
-    cada roda, por cima do pneu."""
+    ("trem_quebrado"): no triciclo, a perna do nariz deitada para trás, sem a roda, rente à barriga debaixo do capô (o avião desce
+    até o capô encostar); na bequilha, a mola esquerda dobrada para cima e a roda caída de lado, 5,5 px acima do chão (o cavalo-de-pau:
+    a asa esquerda desce). ⛑ 08/10/2026, a revisão do M4A2b: a roda torta do triciclo ficava 1 px acima da inteira (o nariz descia 1,7
+    grau) e a da bequilha chegava ao chão como uma roda inteira (o avião ficava reto). A CARENAGEM DAS RODAS ("carenagem_das_rodas", a
+    polaina): a casca pintada em volta de cada roda, por cima do pneu; sem o trem inteiro, ela sai junto (o Intermunicipais.coerente)."""
     a_ = av()
     m.grupo("extra_trem", (0, 0, 0))
     m.grupo("extra_trem_quebrado", (0, 0, 0))
@@ -729,18 +785,22 @@ def _tt_trem(m, bequilha, z_de, y0):
         roda(m, "roda_n", eixo, TT_RODA_NARIZ, 2, "rodas_n", "aros_n")
         a_.peca(m, "polaina_n", (0.0, eixo[1] + 1.0, eixo[2] - 0.5), (4, 5, 9), None,
                 {"c": "casco", "l": "casco", "o": "casco", "n": "casco", "s": "casco"}, "extra_carenagem_das_rodas", pintavel=True)
-        barra_entre(m, "perna_nq", (0.0, 10.4 - y0, z_de(TT_NARIZ_D) - 2), (0.0, 7.2 - y0, z_de(TT_NARIZ_D) + 7), 2, 2, "aluminio",
+        # a perna do nariz quebrada, deitada para trás rente à barriga (o pé dela 1 px abaixo da barriga; quase reta: a caixa dela, um
+        # retângulo, tem o fundo do pé na frente também, 8 px acima do chão), sem a roda: o capô encosta primeiro (o avião de nariz no
+        # chão desce ~13 graus, o capô no chão e a cauda para o alto)
+        barra_entre(m, "perna_nq", (0.0, 9.9 - y0, z_de(TT_NARIZ_D) - 1.5), (0.0, 9.1 - y0, z_de(TT_NARIZ_D) + 8.5), 2, 2, "aluminio",
                     "extra_trem_quebrado")
-        a_.peca(m, "roda_nq", (0.0, 6.4 - y0, z_de(TT_NARIZ_D) + 9), (2, 6, 6), a_.rot_x(math.radians(-25)),
-                {"n": "pneu", "s": "pneu", "c": "pneu", "b": "pneu", "l": "roda", "o": "roda"}, "extra_trem_quebrado", uv="roda3q/pneu")
     else:
-        barra_entre(m, "mola_eq", (-7.0, 9.4 - y0, z_de(d_pr) - 2), (-13.0, 6.6 - y0, z_de(d_pr) + 3), 3, 1, "aluminio", "extra_trem_quebrado")
-        a_.peca(m, "roda_eq", (-14.0, 5.0 - y0, z_de(d_pr) + 4), (3, 9, 9), a_.rot_z(math.radians(28)),
+        # a mola esquerda dobrada para cima e para trás, e a roda caída de lado (o eixo quase em pé) debaixo da raiz da asa: o fundo dela
+        # 5,5 px acima do chão (a asa esquerda desce até ela encostar)
+        barra_entre(m, "mola_eq", (-7.0, 9.4 - y0, z_de(d_pr) - 2), (-12.0, 8.6 - y0, z_de(d_pr) + 4), 3, 1, "aluminio", "extra_trem_quebrado")
+        a_.peca(m, "roda_eq", (-14.5, TT_RODA_QUEBRADA_B - y0, z_de(d_pr) + 6), (3, 9, 9), a_.rot_z(math.radians(75)),
                 {"n": "pneu", "s": "pneu", "c": "pneu", "b": "pneu", "l": "roda", "o": "roda"}, "extra_trem_quebrado", uv="roda45q/pneu")
 
 
 def _tt_caixas_do_trem(m, bequilha, z_de, y0):
-    """As caixas do trem (com o bit dele): cada roda com a perna, a do quebrado pelo desenho (caixa_do_grupo) e a da carenagem."""
+    """As caixas do trem (com o bit dele): cada roda com a perna, a do quebrado pelo desenho (caixa_pelo_fundo: o fundo no do desenho)
+    e a da carenagem."""
     d_pr = TT_B_PRINCIPAL_D if bequilha else TT_PRINCIPAL_D
     caixas = []
     for s in (-1, 1):
@@ -753,15 +813,14 @@ def _tt_caixas_do_trem(m, bequilha, z_de, y0):
     if not bequilha:
         caixas.append([-4.5, -y0, z_de(TT_NARIZ_D) - 4.5, 4.5, 9 - y0, z_de(TT_NARIZ_D) + 4.5, "trem"])
         caixas.append([-4.5, 0.5 - y0, z_de(TT_NARIZ_D) - 5, 4.5, 9.5 - y0, z_de(TT_NARIZ_D) + 4.5, "carenagem_das_rodas"])
-        caixas.append(caixa_dos_cubos(m, ("perna_nq", "roda_nq"), "trem_quebrado", 9 - y0))
+        caixas.append(caixa_pelo_fundo(m, ("perna_nq",), "trem_quebrado"))
     else:
-        caixas.append(caixa_dos_cubos(m, ("mola_eq", "roda_eq"), "trem_quebrado", 9 - y0))
+        caixas.append(caixa_pelo_fundo(m, ("mola_eq", "roda_eq"), "trem_quebrado"))
     return caixas
 
 
-def caixa_dos_cubos(m, nomes, acessorio, y_max=None):
-    """A caixa da colisão (px, para fora) dos cubos com esses nomes, girados (o _aviao.caixa_do_grupo, mas pelos nomes: o grupo do trem
-    quebrado também tem as pernas que ficaram, com as caixas delas)."""
+def _cantos_dos_cubos(m, nomes):
+    """Os cantos girados (px, o espaço da seção) dos cubos com esses nomes."""
     a_ = av()
     pts = []
     for c in m.cubos:
@@ -772,10 +831,23 @@ def caixa_dos_cubos(m, nomes, acessorio, y_max=None):
         for i in range(8):
             p = np.array([c["ate"][k] if (i >> k) & 1 else c["de"][k] for k in range(3)], float) - np.asarray(pv, float)
             pts.append(np.asarray(pv, float) + Rm @ p)
+    return pts
+
+
+def caixa_pelo_fundo(m, nomes, acessorio):
+    """A caixa do TREM QUEBRADO pelo desenho (os cubos com esses nomes, girados: o grupo do trem quebrado também tem as pernas que
+    ficaram, com as caixas delas), com o FUNDO no do desenho (⛑ 08/10/2026, a revisão do M4A2b): a caixa dos cubos, inteira para fora,
+    e a que fica baixa (menos de 9 px) cresce PARA CIMA, para dentro da seção (o lab/tipos_java.py cresceria para os dois lados, e o
+    fundo da caixa, abaixo do desenho, seria o apoio da pose; cortada no topo, a do _aviao.caixa_do_grupo também crescia para baixo:
+    o trem quebrado do turbo-hélice descia 2 px abaixo do inteiro e o nariz SUBIA); no x e no z, a fina cresce para os dois lados."""
+    pts = _cantos_dos_cubos(m, nomes)
     lo = [math.floor(min(p[k] for p in pts) + 1e-6) for k in range(3)]
     hi = [math.ceil(max(p[k] for p in pts) - 1e-6) for k in range(3)]
-    if y_max is not None:
-        hi[1] = min(hi[1], y_max)
+    for i in (0, 2):
+        if hi[i] - lo[i] < 9:
+            meio = (lo[i] + hi[i]) / 2
+            lo[i], hi[i] = math.floor(meio - 4.5), math.ceil(meio + 4.5)
+    hi[1] = max(hi[1], lo[1] + 9)
     return lo + hi + [acessorio]
 
 
@@ -1649,7 +1721,10 @@ def bm_cabine(nome):
             k[1] = max(k[1], 21.0 - Y0)
     caixas += [a_.nucleo()]
     caixas.append([-4.5, -Y0, z_de(BM_NARIZ_D) - 4.5, 4.5, 12.6 - Y0, z_de(BM_NARIZ_D) + 4.5, "trem"])
-    caixas.append(a_.caixa_do_grupo(m, "extra_trem_quebrado", "trem_quebrado", y_max=12.6 - Y0))
+    # o quebrado: uma caixa para a perna e outra para a roda, com o fundo no desenho (⛑ 08/10/2026, a revisão do M4A2b: a caixa do
+    # grupo inteiro tinha o fundo da roda e a frente da perna, e o canto da frente, no ar, era o apoio do nariz no chão)
+    caixas.append(caixa_pelo_fundo(m, ("perna_nq",), "trem_quebrado"))
+    caixas.append(caixa_pelo_fundo(m, ("roda_nq",), "trem_quebrado"))
     m.caixas = caixas
     return m
 
@@ -1678,7 +1753,9 @@ def _bm_trem_principal(m, y0):
         m.grupo(gq, (s * BM_X_PRINCIPAL, 0, z))
         barra_entre(m, f"toco_{lado}", (s * BM_X_PRINCIPAL, y_asa + 1, z - 1), (s * BM_X_PRINCIPAL, y_asa - 3, z), 2, 2, "aluminio", gq)
         barra_entre(m, f"perna_caida_{lado}", (s * BM_X_PRINCIPAL, y_asa - 3, z), (s * BM_X_PRINCIPAL, y_asa - 6.5, z + 7.5), 2, 2, "aluminio", gq)
-        caixas.append(a_.caixa_do_grupo(m, gq, f"trem_quebrado_{lado}", y_max=y_asa - 4.6))
+        # a caixa com o fundo no desenho (⛑ 08/10/2026, a revisão do M4A2b: cortada no topo, ela crescia para baixo até 0,5 px do chão,
+        # e o avião da perna quebrada ficava reto): a ponta da perna caída a ~6 px do chão, a asa desce ~7 graus
+        caixas.append(caixa_pelo_fundo(m, (f"toco_{lado}", f"perna_caida_{lado}"), f"trem_quebrado_{lado}"))
     return caixas
 
 
@@ -1719,8 +1796,8 @@ BM_NACELE_N = 10
 
 
 def bm_motor(nome):
-    """O MOTOR do bimotor (a nacele de d 24 a 94, o lado esquerdo e o direito são o mesmo tipo): o spinner e a hélice de 3 pás (no grupo
-    "porta_direita": a hélice que falta é a porta que falta), as bocas de ar, as tampas do lado do capô ("carenagem_aberta" e
+    """O MOTOR do bimotor (a nacele de d 24 a 94, o lado esquerdo e o direito são o mesmo tipo): o spinner e a hélice de 3 pás (o
+    acessório "helice", com as caixas do disco), as bocas de ar, as tampas do lado do capô ("carenagem_aberta" e
     "carenagem_faltando"; o motor por dentro), o escape do lado de fora, o fim da nacele. A origem: o meio da nacele (d 59, y 21)."""
     a_ = av()
     m = a_.gc.Modelo(nome, lado=512)
@@ -1762,11 +1839,11 @@ def bm_motor(nome):
         a_.peca(m, f"escape_{'ed'[s > 0]}", (s * 6.4, -3.0, z_de(52)), (1, 2, 6), None, {"l" if s > 0 else "o": "escape", "b": "escape"},
                 zona=None)
     tampa_poligonal(m, "fim", BM_NACELE_ESTACOES[-1], BM_NACELE_N, z_de(94), Y0, 1, zona="traseira")
-    # a hélice no grupo da porta da direita (o motor não tem porta: a hélice que falta é a porta que falta)
+    # a hélice e o spinner: o acessório "helice" (a que falta desliga o desenho e as caixas do disco juntos)
     cubo = (0.0, 0.0, z_de(24))
-    m.grupo("porta_direita", cubo)
-    spinner(m, "spinner", cubo, 2.8, 4.0, "porta_direita")
-    helice(m, "helice", cubo, BM_RAIO_HELICE, 3, 0.0, "porta_direita")
+    m.grupo("extra_helice", cubo)
+    spinner(m, "spinner", cubo, 2.8, 4.0, "extra_helice")
+    helice(m, "helice", cubo, BM_RAIO_HELICE, 3, 0.0, "extra_helice")
     grupos_do_carro(m)
     est = BM_NACELE_ESTACOES
     caixas = []
@@ -1778,8 +1855,8 @@ def bm_motor(nome):
         caixas.append([-max(xs) + 0.3, min(ys) - Y0 + 0.3, z_de(d0), max(xs) - 0.3, max(ys) - Y0 - 0.3, z_de(d1)])
     del d
     r = BM_RAIO_HELICE
-    caixas += [[-4.5, 4.5, z_de(24) - 5, 4.5, r, z_de(24) + 4], [-math.ceil(r * 0.87), -math.ceil(r * 0.5) - 0.5, z_de(24) - 5,
-                                                                 math.ceil(r * 0.87), 4.5, z_de(24) + 4]]
+    caixas += [[-4.5, 4.5, z_de(24) - 5, 4.5, r, z_de(24) + 4, "helice"], [-math.ceil(r * 0.87), -math.ceil(r * 0.5) - 0.5, z_de(24) - 5,
+                                                                           math.ceil(r * 0.87), 4.5, z_de(24) + 4, "helice"]]
     caixas.append(a_.nucleo())
     m.caixas = caixas
     return m
@@ -1981,7 +2058,9 @@ def tr_nariz(nome):
     a_.peca(m, "divisoria", (0, TR_SOLEIRA + 12, zp + 44), (30, 24, 0), None, {"n": "interior_aviao"})
     a_.peca(m, "painel", (0, TR_SOLEIRA + 6, zp + 24), (18, 5, 3), None, {"c": "interior_aviao", "n": "interior_aviao", "s": "interior_aviao"})
     a_.cinta(m, zt, r=TR_R, lado="tras")
-    # o trem do nariz: a perna e as duas rodas; o quebrado, a perna deitada e as rodas tortas debaixo do nariz
+    # o trem do nariz: a perna e as duas rodas; o QUEBRADO, a perna dobrada para trás para dentro do poço e as rodas recolhidas, o
+    # fundo delas na linha da barriga (⛑ 08/10/2026, a revisão do M4A2b: as rodas tortas desciam 2 px abaixo do chão do trem inteiro,
+    # e o nariz no chão SUBIA 0,7 grau; agora a barriga do nariz encosta: o nariz desce ~2,4 graus, o que a barriga de 0,44 m deixa)
     z = zp + 30
     chao = -TR_EIXO
     m.grupo("extra_trem", (0, 0, z))
@@ -1992,14 +2071,13 @@ def tr_nariz(nome):
     for lado, x in (("e", -3.5), ("d", 3.5)):
         roda(m, f"roda_n{lado}", (x, chao + TR_RODA_NARIZ, z), TR_RODA_NARIZ, 3, "rodas_n", "aros_n")
     m.grupo("extra_trem_quebrado", (0, 0, z))
-    a_.peca(m, "perna_nq", (0, -TR_R + 0.5, z + 7), (3, 16, 3), a_.rot_x(math.radians(-74)), {f: "aluminio" for f in "nslocb"},
-            "extra_trem_quebrado")
+    barra_entre(m, "perna_nq", (0.0, -18.0, z), (0.0, -19.5, z + 9.0), 3, 3, "aluminio", "extra_trem_quebrado")
     for lado, x in (("e", -3.5), ("d", 3.5)):
-        a_.peca(m, f"roda_nq{lado}", (x, -TR_R - 2, z + 14), (3, 10, 10), a_.rot_x(math.radians(-20)),
+        a_.peca(m, f"roda_nq{lado}", (x, TR_RODA_RECOLHIDA, z + 11), (3, 10, 10), None,
                 {"n": "pneu", "s": "pneu", "c": "pneu", "b": "pneu", "l": "roda", "o": "roda"}, "extra_trem_quebrado", uv="roda5q/pneu")
     grupos_do_carro(m)
     m.caixas = (a_.caixas_do_cone(TR_PERFIL_NARIZ, zp, zt) + [a_.nucleo()] + [[-6, chao, z - 6, 6, chao + 12, z + 6, "trem"]]
-                + [a_.caixa_do_grupo(m, "extra_trem_quebrado", "trem_quebrado", y_max=-TR_R + 2)])
+                + [caixa_pelo_fundo(m, ("perna_nq", "roda_nqe", "roda_nqd"), "trem_quebrado")])
     return m
 
 
@@ -2120,17 +2198,18 @@ def _tr_trem_principal(m):
         gq = f"extra_trem_quebrado_{lado}"
         m.grupo(gq, (s * TR_X_PRINCIPAL, 0, z))
         a_.peca(m, f"toco_{lado}", (s * TR_X_PRINCIPAL, topo - 3, z), (3, 6, 3), None, {f: "aluminio" for f in "nslocb"}, gq)
-        barra_entre(m, f"perna_caida_{lado}", (s * TR_X_PRINCIPAL, topo - 6, z), (s * TR_X_PRINCIPAL, topo - 13, z + 9), 3, 3, "aluminio", gq)
+        # a perna caída dobrada para trás, quase deitada debaixo do sponson: a ponta 7 px acima do chão (⛑ 08/10/2026, a revisão do
+        # M4A2b: ela descia até 0,5 px abaixo do chão do trem inteiro, e o lado da perna quebrada SUBIA)
+        barra_entre(m, f"perna_caida_{lado}", (s * TR_X_PRINCIPAL, topo - 5, z), (s * TR_X_PRINCIPAL, topo - 5.5, z + 10), 3, 3, "aluminio", gq)
 
 
 def _tr_caixas_do_trem_principal(m):
-    a_ = av()
     chao = -TR_EIXO
     caixas = []
     for lado, s in (("e", -1), ("d", 1)):
         x0, x1 = sorted((s * (TR_X_PRINCIPAL - 8), s * (TR_X_PRINCIPAL + 8)))
         caixas.append([x0, chao, -4, x1, 13.6 - TR_EIXO, 12, f"trem_{lado}"])
-        caixas.append(a_.caixa_do_grupo(m, f"extra_trem_quebrado_{lado}", f"trem_quebrado_{lado}", 13.6 - TR_EIXO))
+        caixas.append(caixa_pelo_fundo(m, (f"toco_{lado}", f"perna_caida_{lado}"), f"trem_quebrado_{lado}"))
     return caixas
 
 
@@ -2389,7 +2468,7 @@ TR_NACELE_D0 = -64.0     # o plano da hélice (z do avião): 2,9 m à frente do 
 
 def tr_motor(nome):
     """O MOTOR do turbo-hélice (a nacele debaixo da asa, de d 6 a 110 do plano da hélice; o esquerdo e o direito são o mesmo tipo): o
-    spinner e a hélice de 6 pás (no grupo "porta_direita": a que falta é a porta que falta; a torta, a forma "bocal_amassado"), a
+    spinner e a hélice de 6 pás (o acessório "helice", com as caixas do disco; a torta, a forma "bocal_amassado"), a
     boca de ar debaixo do spinner, as tampas do lado do capô ("carenagem_aberta" e "carenagem_faltando"; o motor por dentro), o escape
     do lado de fora e o fim da nacele. A origem: o meio da nacele (d 55), no eixo da hélice."""
     a_ = av()
@@ -2433,9 +2512,9 @@ def tr_motor(nome):
     for s in (-1, 1):
         a_.peca(m, f"escape_{'ed'[s > 0]}", (s * 10.3, 46.0 - Y0, z_de(58)), (1, 4, 10), None, {"l" if s > 0 else "o": "escape"})
     cubo = (0.0, 0.0, z_de(4))
-    m.grupo("porta_direita", cubo)
-    spinner(m, "spinner", cubo, 5.0, 8.0, "porta_direita")
-    helice(m, "helice", cubo, TR_RAIO_HELICE, 6, 0.0, "porta_direita", raio_cubo=4.5, corda=4, passo=24.0, ponta=5)
+    m.grupo("extra_helice", cubo)
+    spinner(m, "spinner", cubo, 5.0, 8.0, "extra_helice")
+    helice(m, "helice", cubo, TR_RAIO_HELICE, 6, 0.0, "extra_helice", raio_cubo=4.5, corda=4, passo=24.0, ponta=5)
     grupos_do_carro(m)
     caixas = []
     # o topo das caixas da nacele: abaixo do fundo da caixa da asa (a meia grossura 5) no lado de dentro da nacele, inteiro para baixo
@@ -2448,8 +2527,8 @@ def tr_motor(nome):
         topo = min(max(ys), topo_da_asa)
         caixas.append([-max(xs) + 0.3, min(ys) - Y0 + 0.3, z_de(d0), max(xs) - 0.3, topo - Y0, z_de(d1)])
     r = TR_RAIO_HELICE
-    caixas += [[-4.5, -r, z_de(4) - 8, 4.5, r, z_de(4) + 4], [-math.ceil(r * 0.866), -math.ceil(r * 0.5), z_de(4) - 8, math.ceil(r * 0.866),
-                                                              math.ceil(r * 0.5), z_de(4) + 4]]
+    caixas += [[-4.5, -r, z_de(4) - 8, 4.5, r, z_de(4) + 4, "helice"], [-math.ceil(r * 0.866), -math.ceil(r * 0.5), z_de(4) - 8,
+                                                                        math.ceil(r * 0.866), math.ceil(r * 0.5), z_de(4) + 4, "helice"]]
     caixas.append(a_.nucleo())
     m.caixas = caixas
     return m
@@ -2653,12 +2732,12 @@ def familia_java():
 
 
 def previa(familia, n, ferrugem=1, cor=(216, 214, 206), cor2=(63, 92, 128), cor_asa=None, variantes=None, saida=None, so=None, extras_mais=(),
-           formas=None, escala=1.5, vidro="inteiro", sem_porta=()):
+           formas=None, escala=1.5, vidro="inteiro", sem_helice=(), extras_menos=()):
     """O AVIÃO MONTADO das famílias do intermunicipal (como o --montado do lab/previa_carros.py faz com o jato médio): as seções
     postas no espaço do avião como o jogo põe (o meio de cada uma, a rolagem a mais), com a pintura, a variante da pintura 2 por
-    tipo ('variantes': {tipo: k}), os acessórios da montagem (o trem, a cinta de trás de cada junta) e os pedidos ('extras_mais'),
-    as formas ('formas': {tipo: {zona: k}}) e as portas que faltam ('sem_porta': os tipos sem a porta direita, a hélice dos motores).
-    As vistas: o lado esquerdo, o 3/4 da frente, o 3/4 de trás, de cima, de frente e de baixo."""
+    tipo ('variantes': {tipo: k}), os acessórios da montagem (o trem, a cinta de trás de cada junta), a hélice (o acessório que o
+    Intermunicipais.acabamento liga; 'sem_helice': os tipos sem ela), os pedidos ('extras_mais') e os tirados ('extras_menos': o
+    "trem" com o "trem_quebrado" no lugar), e as formas ('formas': {tipo: {zona: k}}). As vistas: o lado esquerdo, o 3/4 da frente, o 3/4 de trás, de cima, de frente e de baixo."""
     import previa_carros as pc
     from PIL import Image, ImageDraw
     a_ = av()
@@ -2682,14 +2761,12 @@ def previa(familia, n, ferrugem=1, cor=(216, 214, 206), cor2=(63, 92, 128), cor_
             cache[nome] = mm
         m = cache[nome]
         base, det, ferr = m.texturas
-        ligar = {"trem", "trem_e", "trem_d", "cinta_tras"} | set(extras_mais)
+        ligar = ({"trem", "trem_e", "trem_d", "cinta_tras"} | set(extras_mais) | ({"helice"} if tipo not in sem_helice else set())) - set(extras_menos)
         pose = {"ocultos": [], "rotacoes": {}}
         pc.esconder_formas(m, pose, (formas or {}).get(tipo, {}), ",".join(sorted(ligar)))
         pose["ocultos"] += [g for g in m.grupos if g.startswith("aros")] + ["vidro_trincado" if vidro != "trincado" else "vidro_inteiro"]
         if vidro == "sem":
             pose["ocultos"] += ["vidro_inteiro", "vidro_trincado"]
-        if tipo in sem_porta:
-            pose["ocultos"] += ["porta_direita"]
         k = (variantes or {}).get(tipo, 0)
         vs = getattr(m, "pintura2_variantes", [])
         base2 = vs[k - 1] if 0 < k <= len(vs) else None
@@ -2754,6 +2831,7 @@ if __name__ == "__main__":
             var[t.upper()] = int(k)
         previa(fam, int(_arg("n", "1")), ferrugem=int(_arg("ferrugem", "1")), cor=hexa(_arg("cor", "D8D6CE")), cor2=hexa(_arg("cor2", "3F5C80")),
                variantes=var, saida=_arg("saida", None), extras_mais=[e for e in _arg("extras", "").split(",") if e],
+               extras_menos=[e for e in _arg("sem", "").split(",") if e],
                escala=float(_arg("escala", "1.5")), vidro=_arg("vidro", "inteiro"))
     else:
         print(__doc__)
