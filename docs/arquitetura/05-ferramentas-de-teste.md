@@ -493,9 +493,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     planejada ao chão cru, desde a revisão de 09/10/2026 pelos cantos das células de 4 do gerador, `QuedasDoMundo.corteNasCelulas`:
     o "maior_nos_cantos", um PISO do maior de cada coluna, o "teto_por_coluna", o TETO, o maior que uma coluna pode ter, a média nos
     cantos e os cantos; desde o teto do campo, 09/10/2026, no chão inteiro, o núcleo e a borda, e os dois de cada PEDAÇO, o "assento",
-    a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, mais as "medidas_do_chao_cru" do corte e as
-    "medidas_do_chao_cru_do_campo" que a queda já pediu no jogo, o teto do campo sob demanda; antes, o maior a cada 4 fora dos cantos, um
-    piso só), os totais, os motivos dos lugares recusados no jogo todo (desde a integração, com o
+    a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, mais as "medidas_do_chao_cru" do corte; e, desde a revisão de
+    09/10/2026, o custo do teto do campo sob demanda: as "medidas_do_chao_cru_do_campo", as que a queda já tinha pedido no jogo ANTES
+    do comando (o ChaoDaQueda nos chunks gerados e o plano das cenas do mod Carros; lidas antes de o comando montar o plano e medir o
+    corte, que medem também), e as "medidas_do_chao_cru_do_plano_agora", as do plano montado pelo comando (0 se o jogo já o tinha
+    pedido); antes, o maior a cada 4 fora dos cantos, um piso só), os totais, os motivos dos lugares recusados no jogo todo (desde a integração, com o
     "pista": a queda que cairia numa pista de terra) e, nos chunks carregados, o "chao_no_mundo" (as colunas do núcleo com o topo do
     mundo diferente do da conta; o esperado, 0); desde 09/10/2026, também a "sorteadas_na_caixa" (as sorteadas da mesma caixa, por
     porte e por tipo, como o `/dd aviao quedas`, sem a lista);
@@ -510,8 +512,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     de todas, o maior de cada pedaço, com as "medidas_do_chao_cru"; ⛑ a revisão de 09/10/2026: era o maior a cada 8, 1 de 64 colunas,
     um piso que tendia a não ver o maior); o tempo (a conta e o corte) e os motivos do jogo todo. O CUSTO é o do chão cru (~2 ms cada
     medida): a caixa de raio 32.000 (64 × 64 km), no relevo dos testes, ~4.500 medidas das quedas e ~800 dos sítios das pistas de terra
-    (~11 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 9 sorteadas), e o "corte" mais ~8.200 (~16 s; uma medida a cada ~16 colunas
-    do chão, uma queda grande ~2.000, ~4 s). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
+    (~11 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 9 sorteadas), e o "corte" mais ~8.200 (~16 s; o chão inteiro de cada
+    queda, o núcleo e a borda, uma medida a cada ~17,6 colunas: ~1.540 por queda no relevo dos testes, ~3 s, do teco-teco ~530 ao
+    jato largo ~3.160, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
     e, com o "corte", de cada pedaço o maior nos cantos e o teto por coluna, com o da regra: "o assento 4 e 4 (a regra, até 4), a volta
     4 e 5 (até 6), o campo 2 e 3 (até 3)").
 - As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):

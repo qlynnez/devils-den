@@ -553,11 +553,6 @@ public final class QuedasDoMundo {
 			return y;
 		}
 
-		/** A coluna (x, z) já foi medida (fora dos cantos)? */
-		boolean medida(int x, int z) {
-			return this.colunas.containsKey(chave(x, z));
-		}
-
 		/** As medidas do chão cru feitas aqui (sem as da conferência do lugar, que vieram no semear). */
 		long medidas() {
 			return this.medidas.get();

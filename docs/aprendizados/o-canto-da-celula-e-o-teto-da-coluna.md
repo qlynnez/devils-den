@@ -49,7 +49,8 @@ do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o al
   áspero (a regra sem teto, até 6 em 505 colunas de 165 quedas);
 - **o teto do campo** (até 3 em cada coluna, pelos cantos e, onde eles não bastam, a coluna): no relevo nas células, no serrilhado e na
   crista, nenhuma coluna acima de 3; o preço, ~1.540 medidas por queda achada (1 a cada ~17,6 colunas, ~3 s no jogo espalhados pelos
-  chunks dela; o pior chunk ~40 medidas, ~130 no serrilhado) e a conferência do lugar 1% mais cara. Com o teto 2, a célula só dispensa a
+  chunks dela; o pior chunk do ChaoDaQueda ~40 medidas, ~130 no serrilhado; o chunk que monta o plano das cenas do mod Carros paga
+  de uma vez também as do plano, ~146 em média e até ~695 num jato largo, ~1,4 s) e a conferência do lugar 1% mais cara. Com o teto 2, a célula só dispensa a
   coluna se os cantos variam até 4: o pior chunk ~140 (~190 no serrilhado) e a conferência 7% mais cara.
 
 ## Como usar

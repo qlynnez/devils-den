@@ -209,6 +209,10 @@ final class IrNaQueda {
 	 * - o "chao_no_mundo" (só nos chunks carregados): as colunas do núcleo, a cada 3, com o topo de terra do mundo diferente do topo da
 	 *   conta, fora das células dos montes. Só confere que o mundo bate com a conta (o ChaoDaQueda escreveu o que o mod Carros lê); não
 	 *   mede o corte nem o aterro.
+	 * E o custo do teto do campo no jogo (a revisão de 09/10/2026): as "medidas_do_chao_cru_do_campo" são as que a queda já tinha pedido
+	 * ANTES do comando (o ChaoDaQueda nos chunks gerados e o plano das cenas do mod Carros), lidas antes de o comando montar o plano e
+	 * medir o corte; as "medidas_do_chao_cru_do_plano_agora", as do plano montado pelo comando (0 se o jogo já o tinha pedido), e as do
+	 * corte ficam no "corte_aterro".
 	 */
 	static Map<String, Object> contagem(ServerLevel level, Rodovias r, BlockPos centro, int raio) {
 		Map<String, Object> json = new LinkedHashMap<>();
@@ -224,7 +228,10 @@ final class IrNaQueda {
 		int avioes = 0;
 		Cortes cortes = new Cortes();
 		for (Queda q : r.quedas().perto(centro.getX() - raio, centro.getZ() - raio, centro.getX() + raio, centro.getZ() + raio, 0)) {
+			// as medidas do chão cru que o JOGO já pediu (antes do plano e do corte daqui, que medem também)
+			long jaPedidas = q.medidasDoCampo();
 			Quedas.Plano pl = Quedas.daQueda(q, r);
+			long doPlanoAgora = q.medidasDoCampo() - jaPedidas;
 			porTipo.merge(q.onde() + "_" + q.tipo(), 1, Integer::sum);
 			porPorte.merge(q.porte(), 1, Integer::sum);
 			Map<String, Object> m = new LinkedHashMap<>();
@@ -256,7 +263,8 @@ final class IrNaQueda {
 			// o corte e o aterro: a superfície planejada contra o chão cru do gerador nos cantos das células (a conta, sem o mundo)
 			QuedasDoMundo.CorteDoChao ca = r.quedas().corteNasCelulas(q);
 			m.put("corte_aterro", corte(ca));
-			m.put("medidas_do_chao_cru_do_campo", q.medidasDoCampo());
+			m.put("medidas_do_chao_cru_do_campo", jaPedidas);
+			m.put("medidas_do_chao_cru_do_plano_agora", doPlanoAgora);
 			cortes.somar(ca);
 			// o chão do mundo contra o da conta, nos chunks carregados (só confere a escrita: não mede o corte nem o aterro)
 			Set<Long> dosMontes = new HashSet<>();

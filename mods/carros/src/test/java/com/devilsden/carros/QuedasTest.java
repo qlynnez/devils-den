@@ -66,6 +66,14 @@ class QuedasTest {
 	private static final List<Quedas.Plano> DO_MUNDO = new ArrayList<>();
 	/** O chão de cada plano de PLANOS (a contagem por chão): o mundo do ComposicoesTest, o relevo ou o suave. */
 	private static final List<String> CHAO_DO_PLANO = new ArrayList<>();
+	/** De cada chão do mundo vazio, cada queda {a semente, as medidas do chão cru que o plano dela pediu} (o oChunkQueMontaOPlano). */
+	private static final Map<String, List<long[]>> DO_PLANO_POR_QUEDA = new HashMap<>();
+	/**
+	 * O teto das medidas do chão cru do chunk que monta o plano de uma queda, no relevo (o calibrado pelo jogo; ~2 ms cada, ~1,6 s): o
+	 * medido em 09/10/2026, 695 (o plano do jato largo, 677, e o pior chunk dele), com uma folga de ~15% (a guarda contra o plano ou o
+	 * campo que passam a medir mais).
+	 */
+	static final long PIOR_CHUNK_COM_O_PLANO = 800;
 	private static Rodovias mundo;
 	private static double msPorQueda;
 
@@ -100,6 +108,7 @@ class QuedasTest {
 				n++;
 				doPlano += q.medidasDoCampo();
 				doChao++;
+				DO_PLANO_POR_QUEDA.computeIfAbsent(chao, k -> new ArrayList<>()).add(new long[] {q.semente(), q.medidasDoCampo()});
 			}
 			medidas.append(String.format(Locale.ROOT, "%s %.0f; ", chao, (double) doPlano / Math.max(1, doChao)));
 		}
@@ -157,6 +166,7 @@ class QuedasTest {
 		PLANOS.clear();
 		DO_MUNDO.clear();
 		CHAO_DO_PLANO.clear();
+		DO_PLANO_POR_QUEDA.clear();
 		mundo = null;
 		Quedas.esquecer();
 		Avioes.esquecer();
@@ -667,6 +677,90 @@ class QuedasTest {
 		Quedas.Plano um = forcados.get(0);
 		Quedas.Plano vazio = new Quedas.Plano(um.queda(), AvioesTest.com(um.avioes(), List.of(), List.of(), List.of()), List.of());
 		assertFalse(cicatrizesVazias(List.of(vazio)).isEmpty());
+	}
+
+	// ============================================================================================== o chunk que monta o plano
+
+	/**
+	 * O CHUNK QUE MONTA O PLANO paga as medidas dele (a revisão de 09/10/2026): o Estacionar monta o plano de uma queda no primeiro chunk
+	 * que chega a 2 blocos dela (o Quedas.perto), e esse chunk paga, de uma vez, as medidas do chão cru que o plano pede (o teto do campo
+	 * das Ruínas, sob demanda, guardado na queda: Queda.medidasDoCampo) e as dele mesmo (o ChaoDaQueda: os cantos das células do chunk e
+	 * as colunas que eles não certificam; ~2 ms cada no jogo). Nas quedas do mundo vazio no relevo e no serrilhado, uma segunda cópia de
+	 * cada (a conta é determinística: o doMundoVazio de novo, com outro chão cru guardado), sem o plano, com o chão inteiro pedido chunk a
+	 * chunk (q.alvo, como o ChaoDaQueda e o QuedasDoMundoTest.oTetoDoCampoEOCusto): o chunk que monta o plano paga até as medidas do
+	 * plano (as do medir(), na primeira cópia) mais o pior chunk da segunda (com o plano antes, o chunk pede o mesmo ou menos). Depois, o
+	 * plano montado na segunda cópia não mede mais nada: as medidas dele são do chão da queda (entram nas do chão inteiro). Os dois
+	 * limites sabem falhar: o primeiro chunk acima de PIOR_CHUNK_COM_O_PLANO no relevo, e o plano que mede fora do chão da queda.
+	 */
+	@Test
+	void oChunkQueMontaOPlanoPagaAsMedidasDele() {
+		StringBuilder t = new StringBuilder();
+		long piorNoRelevo = 0;
+		for (String chao : List.of("relevo", "serrilhado")) {
+			Greide.Chao g = chao.equals("relevo") ? RelevoDeMentira::chao : RelevoDeMentira::serrilhado;
+			List<long[]> doPlano = DO_PLANO_POR_QUEDA.get(chao);
+			List<Queda> copias = doMundoVazio(g, 25, 300);
+			assertEquals(doPlano.size(), copias.size(), chao + ": as mesmas quedas nas duas cópias");
+			long somaDoPlano = 0;
+			long maiorPlano = 0;
+			long piorChunk = 0;
+			long primeiro = 0;
+			long somaDoPrimeiro = 0;
+			String qual = "";
+			List<String> foraDoChao = new ArrayList<>();
+			Map<String, long[]> porPorte = new TreeMap<>();
+			for (int i = 0; i < copias.size(); i++) {
+				Queda q = copias.get(i);
+				assertEquals(doPlano.get(i)[0], q.semente(), chao + ": a mesma queda nas duas cópias");
+				assertEquals(0, q.medidasDoCampo(), q + ": a cópia nova não mediu nada do chão ainda");
+				long plano = doPlano.get(i)[1];
+				int[] c = q.caixa();
+				long piorDaQueda = 0;
+				for (int x0 = Math.floorDiv(c[0], 16) * 16; x0 <= c[2]; x0 += 16) {
+					for (int z0 = Math.floorDiv(c[1], 16) * 16; z0 <= c[3]; z0 += 16) {
+						long antes = q.medidasDoCampo();
+						for (int x = x0; x < x0 + 16; x++) {
+							for (int z = z0; z < z0 + 16; z++) {
+								if (q.noChao(x, z)) {
+									q.alvo(x, z, 64);
+								}
+							}
+						}
+						piorDaQueda = Math.max(piorDaQueda, q.medidasDoCampo() - antes);
+					}
+				}
+				long doChaoInteiro = q.medidasDoCampo();
+				Quedas.calcular(q, MUNDO);
+				if (q.medidasDoCampo() != doChaoInteiro) {
+					foraDoChao.add(q + ": o plano mediu " + (q.medidasDoCampo() - doChaoInteiro) + " fora do chão inteiro");
+				}
+				somaDoPlano += plano;
+				maiorPlano = Math.max(maiorPlano, plano);
+				long[] pp = porPorte.computeIfAbsent(q.porte(), k -> new long[3]);
+				pp[0]++;
+				pp[1] += plano + piorDaQueda;
+				pp[2] = Math.max(pp[2], plano + piorDaQueda);
+				piorChunk = Math.max(piorChunk, piorDaQueda);
+				somaDoPrimeiro += plano + piorDaQueda;
+				if (plano + piorDaQueda > primeiro) {
+					primeiro = plano + piorDaQueda;
+					qual = q.porte() + " " + q.tipo();
+				}
+			}
+			int n = Math.max(1, copias.size());
+			t.append(String.format(Locale.ROOT, "%s (%d quedas): o plano %.0f medidas por queda (a maior %d), o pior chunk sem o plano %d, o chunk que monta o "
+					+ "plano até %d (%.0f ms; %s; a média %.0f); ", chao, copias.size(), (double) somaDoPlano / n, maiorPlano, piorChunk, primeiro, primeiro * 2.0,
+					qual, (double) somaDoPrimeiro / n));
+			t.append("por porte, a média e o maior do chunk que monta o plano: ");
+			porPorte.forEach((k, v) -> t.append(String.format(Locale.ROOT, "%s %.0f e %d; ", k, (double) v[1] / v[0], v[2])));
+			semProblemas(chao + ": o plano mede só o chão da queda", foraDoChao);
+			assertTrue(maiorPlano > 0, chao + ": o plano não mediu nada (o teto do campo sem o chão cru?)");
+			if (chao.equals("relevo")) {
+				piorNoRelevo = primeiro;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o chunk que monta o plano das cenas (as medidas do chão cru, ~2 ms cada no jogo): %s%n", t);
+		assertTrue(piorNoRelevo <= PIOR_CHUNK_COM_O_PLANO, "o chunk que monta o plano pede " + piorNoRelevo + " medidas no relevo");
 	}
 
 	// ============================================================================================== a ordem dos chunks

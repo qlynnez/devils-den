@@ -1247,7 +1247,7 @@ class QuedasDoMundoTest {
 	/**
 	 * O corte e o aterro de uma queda em CADA COLUNA do chão (o núcleo e a borda: a superfície planejada), separados: no ASSENTO (as
 	 * colunas dentro do raio dele), na VOLTA (até VOLTA_DO_ASSENTO além dele) e no CAMPO (o resto); cada um {o maior, a soma, as colunas,
-	 * as colunas acima do teto da regra do pedaço: 4, 6 e 2}.
+	 * as colunas acima do teto da regra do pedaço, CorteDoChao.tetoDaRegra: CORTE_DO_ASSENTO, TETO_DA_VOLTA e TETO_DO_CAMPO, 4, 6 e 3}.
 	 */
 	static void corteSeparado(Queda q, Greide.Chao cru, double[] noAssento, double[] naVolta, double[] fora) {
 		int[] c = q.caixa();
