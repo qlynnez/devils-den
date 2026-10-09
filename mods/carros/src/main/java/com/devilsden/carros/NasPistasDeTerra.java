@@ -30,13 +30,15 @@ import com.devilsden.ruinas.povoado.Povoados;
  * bequilha, de nariz para cima) e o bimotor. Às vezes a pista fica vazia. O avião do hangarzinho que não cabe nele (o desenho tem os
  * tambores, os pneus e o entulho) vai para o primeiro lugar do pátio que não sorteou avião.
  * <p>
- * OS SORTEIOS: o sal 0xCA77_0020 (SAL_PISTAS: quantos aviões, quais lugares, e cada lugar o dele, pela semente da pista, misturada); a ficha
- * e os destroços pelos sais de sempre (Montagem.SAL_FICHA, Avioes.SAL_DESTROCOS). Cada lugar sorteia tudo antes de conferir: a sequência não
+ * OS SORTEIOS: o sal 0xCA77_0022 (SAL_PISTAS: quantos aviões, quais lugares, e cada lugar o dele, pela semente da pista, misturada); a ficha
+ * e os destroços pelos sais de sempre (Montagem.SAL_FICHA, Avioes.SAL_DESTROCOS). ⛑ 09/10/2026, a integração do M4A2f e g: era o
+ * 0xCA77_0020, o mesmo do Quedas.SAL_CENA (as duas partes correram em paralelo e pegaram o primeiro livre); as quedas ficaram com o
+ * 0x0020 e o 0x0021, e as pistas com o 0x0022. Cada lugar sorteia tudo antes de conferir: a sequência não
  * muda com o que não cabe. Tudo é calculado uma vez por pista e guardado ("get, calcular fora, putIfAbsent"); cada chunk põe só as células
  * dele (o Estacionar, junto dos aviões dos aeroportos: somar). Os números são proposta do agente.
  */
 public final class NasPistasDeTerra {
-	public static final long SAL_PISTAS = 0xCA77_0020L;
+	public static final long SAL_PISTAS = 0xCA77_0022L;
 
 	// ---------------------------------------------------------------------------------------- as chances (proposta do agente)
 	/** Quantos aviões (acumulado): nenhum (a pista vazia) 25%, 1 35%, 2 25%, 3 15%. */

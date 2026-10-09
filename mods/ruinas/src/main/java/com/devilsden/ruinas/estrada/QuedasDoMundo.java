@@ -13,9 +13,11 @@ import java.util.concurrent.atomic.AtomicLongArray;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
 import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Pistas;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.povoado.Roteador;
 import com.devilsden.ruinas.povoado.Terminais;
 
 /**
@@ -53,8 +55,10 @@ import com.devilsden.ruinas.povoado.Terminais;
  * <p>
  * A ORDEM DE LEITURA (o estudo, 7): o nível 2, ao lado da planta do aeroporto, e NUNCA uma planta: lê só os povoados (as vilas, as
  * metrópoles, as ruínas, as rodovias da rede), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (Aeroportos: a
- * geometria, o alcance e o acesso) e os vulcões. Quem a lê: o ChaoDaQueda e o mod Carros (as cenas). A H1 de um aeroporto lê as H1
- * dos aeroportos de semente menor (duas nunca se encostam); a H2 lê as H1 perto (a H1 nunca lê a H2): sem ciclo.
+ * geometria, o alcance e o acesso), os sítios das pistas de terra (Pistas.sitio, o nível 1,5 do M4A2g: o núcleo, a mistura e as
+ * trilhas candidatas; desde a integração do M4A2f e g, 09/10/2026) e os vulcões. Quem a lê: o ChaoDaQueda e o mod Carros (as cenas);
+ * a pista nunca lê as quedas (ela lê os sítios dos aeroportos, que não leem nem uma nem outra). A H1 de um aeroporto lê as H1 dos
+ * aeroportos de semente menor (duas nunca se encostam); a H2 lê as H1 perto (a H1 nunca lê a H2): sem ciclo.
  * <p>
  * OS SORTEIOS: os sais SAL_APROXIMACAO (pela semente do aeroporto) e SAL_ERMO (pela célula), nos canais 1600 a 1649 (a tabela CANAIS;
  * o QuedasDoMundoTest confere os pares e que nenhum canal é do aeroporto nem da ferrovia). Tudo o que é da queda sai antes de
@@ -173,6 +177,13 @@ public final class QuedasDoMundo {
 	static final double LONGE_DA_PROPRIA_PLANTA = 16;
 	static final double OUTRA_QUEDA_H1 = 64;
 	static final double OUTRA_QUEDA_H2 = 300;
+	/**
+	 * A PISTA DE TERRA (a integração do M4A2f e g, 09/10/2026; proposta do agente): da beira do chão da queda até o chão da pista (o
+	 * núcleo dela mais a MISTURA, Pistas.MISTURA) e até cada trilha candidata dela (a reta da porta do pátio até a beira da rodovia),
+	 * como a rodovia: 64 na aproximação e 200 no ermo ("longe de tudo": a pista tem os teco-tecos, o hangarzinho e a trilha).
+	 */
+	static final double PISTA_H1 = 64;
+	static final double PISTA_H2 = 200;
 	/** Nenhuma parte da queda (o núcleo e a borda) fica a mais disto do destroço principal (a busca das células e das regiões). */
 	public static final int ALCANCE_DA_QUEDA = 700;
 	/** As quedas perto de cada região de REGIAO blocos (com a folga) ficam guardadas. */
@@ -216,7 +227,7 @@ public final class QuedasDoMundo {
 
 	/** Os motivos de cada lugar recusado, somados no jogo todo (o /dd aviao contar). */
 	public static final String[] MOTIVOS = {"sorteadas", "achadas", "sem_lugar", "lugares", "vulcao", "povoado", "ruina", "aeroporto", "reserva",
-			"rodovia", "trilho", "outra_queda", "chao"};
+			"rodovia", "trilho", "outra_queda", "chao", "pista"};
 	private static final int M_SORTEADA = 0;
 	private static final int M_ACHADA = 1;
 	private static final int M_SEM_LUGAR = 2;
@@ -230,6 +241,7 @@ public final class QuedasDoMundo {
 	private static final int M_TRILHO = 10;
 	private static final int M_OUTRA_QUEDA = 11;
 	private static final int M_CHAO = 12;
+	private static final int M_PISTA = 13;
 	private final AtomicLongArray contagem = new AtomicLongArray(MOTIVOS.length);
 
 	// ================================================================================================== a forma
@@ -608,6 +620,7 @@ public final class QuedasDoMundo {
 	private final Povoados povoados;
 	private final Ferrovias ferrovias;
 	private final Aeroportos aeroportos;
+	private final Pistas pistas;
 	private final Ferrovias.Vulcoes vulcoes;
 	private final Greide greide;
 	private final Desgaste desgaste;
@@ -622,16 +635,24 @@ public final class QuedasDoMundo {
 	private static final int GUARDADAS = 1024;
 
 	/**
-	 * Lê os povoados, a ferrovia (o nível 1), os sítios dos aeroportos (o nível 1,5: a geometria, nunca a planta), os vulcões e o chão
-	 * cru (o Greide: a superfície planejada); o Desgaste dá os ruídos de coluna da marca.
+	 * Lê os povoados, a ferrovia (o nível 1), os sítios dos aeroportos e os das pistas de terra (o nível 1,5: a geometria, nunca a
+	 * planta), os vulcões e o chão cru (o Greide: a superfície planejada); o Desgaste dá os ruídos de coluna da marca. 'pistas' é o do
+	 * mundo (o do PistasDoMundo, no Rodovias: os sítios guardados uma vez só).
 	 */
-	public QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste) {
+	public QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste,
+			Pistas pistas) {
 		this.povoados = povoados;
 		this.ferrovias = ferrovias;
 		this.aeroportos = aeroportos;
+		this.pistas = pistas;
 		this.vulcoes = vulcoes;
 		this.greide = greide;
 		this.desgaste = desgaste;
+	}
+
+	/** O mesmo, com as pistas de terra do mesmo mundo calculadas aqui (os testes; o jogo passa o Pistas do Rodovias). */
+	public QuedasDoMundo(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide, Desgaste desgaste) {
+		this(povoados, ferrovias, aeroportos, vulcoes, greide, desgaste, new Pistas(povoados, ferrovias, aeroportos, vulcoes, greide::chaoEm));
 	}
 
 	/** "sorteadas 40, achadas 31, ...": o que aconteceu com as quedas sorteadas até agora, neste mundo (o /dd aviao contar). */
@@ -942,14 +963,17 @@ public final class QuedasDoMundo {
 	/**
 	 * Por que o lugar não serve (o índice em MOTIVOS), ou -1 se serve: o núcleo e a borda da queda longe dos vulcões, dos povoados (as
 	 * vilas e as metrópoles), das ruínas, dos aeroportos (o alcance da planta: o próprio, na H1, a LONGE_DA_PROPRIA_PLANTA; os outros, a
-	 * OUTRO_AEROPORTO), das reservas da ferrovia, das rodovias da rede e dos acessos dos aeroportos, dos trilhos e das outras quedas (a
-	 * H1 dos aeroportos de semente menor, na H1; toda H1 perto, na H2). As distâncias contam da beira da borda (o núcleo mais BORDA).
+	 * OUTRO_AEROPORTO), das reservas da ferrovia, das rodovias da rede e dos acessos dos aeroportos, dos trilhos, das outras quedas (a
+	 * H1 dos aeroportos de semente menor, na H1; toda H1 perto, na H2) e das pistas de terra (o chão delas e as trilhas: PISTA_H1 e
+	 * PISTA_H2; por último, porque o sítio de uma pista ainda não pedido mede o chão cru). As distâncias contam da beira da borda (o
+	 * núcleo mais BORDA).
 	 */
 	private int motivo(Forma f, Onde onde, Sitio proprio, long semente) {
 		boolean h1 = onde == Onde.APROXIMACAO;
 		double rodovia = h1 ? RODOVIA_H1 : RODOVIA_H2;
 		double trilho = h1 ? TRILHO_H1 : TRILHO_H2;
 		double reserva = h1 ? RESERVA_H1 : RESERVA_H2;
+		double pista = h1 ? PISTA_H1 : PISTA_H2;
 		double[] cx = f.caixa(BORDA);
 		double maior = Math.max(Math.max(rodovia, OUTRO_AEROPORTO), VULCAO) + 64;
 		// os vulcões
@@ -1031,7 +1055,39 @@ public final class QuedasDoMundo {
 				return M_OUTRA_QUEDA;
 			}
 		}
+		// as pistas de terra (o nível 1,5: o sítio, que nunca lê as quedas): o chão delas (o núcleo e a mistura) e as trilhas candidatas
+		for (Pistas.Sitio s : this.pistas.sitiosPerto(x0, z0, x1, z1, pista + 2)) {
+			if (pertoDaPista(f, s, pista + BORDA)) {
+				return M_PISTA;
+			}
+		}
 		return -1;
+	}
+
+	/**
+	 * O núcleo da queda fica a menos de 'folga' do chão da pista de terra (o núcleo dela mais Pistas.MISTURA) ou de uma das trilhas
+	 * candidatas dela (a reta do meio da trilha)? Pelo caminho da queda a cada 2 blocos, com a meia largura do núcleo ali (o núcleo é
+	 * a união dos discos de raio meia(t) em volta do caminho: a distância até ele é a do ponto do caminho menos a meia; entre duas
+	 * amostras, a distância de verdade fica até 1,2 abaixo, e a conta soma 2) e a distância exata até o núcleo da pista
+	 * (Pistas.Sitio.distanciaAoNucleo).
+	 */
+	static boolean pertoDaPista(Forma f, Pistas.Sitio s, double folga) {
+		int n = Math.max(2, (int) Math.ceil(f.comprimento() / 2));
+		double a = folga + 2;
+		for (int k = 0; k <= n; k++) {
+			double t = (double) k / n;
+			double[] p = f.em(t);
+			double w = f.meia(t);
+			if (s.distanciaAoNucleo(p[0], p[1]) - Pistas.MISTURA < w + a) {
+				return true;
+			}
+			for (double[] tr : s.trilhas()) {
+				if (Roteador.distanciaAoSegmento(p[0], p[1], tr[0], tr[1], tr[2], tr[3]) < w + a) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/**

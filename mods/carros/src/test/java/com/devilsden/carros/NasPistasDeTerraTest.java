@@ -46,7 +46,8 @@ import net.minecraft.core.BlockPos;
  *   do chão; nada flutua nem entra no chão (o desenho, contra a altura de verdade: no lote, o piso + 1; fora, o topo de cima das duas
  *   hipóteses da planta + 1), os apoios no chão; o fogo só no chão firme do núcleo, fora do lote (o esmagado, no piso dele) e da duna;
  * - só o teco-teco e o bimotor; quantos aviões por pista contra as chances (a pista vazia a ±3σ); quase todo avião sorteado cabe;
- * - a ordem dos chunks não muda nada (o mundo de teste) e a conta dá o mesmo duas vezes; o custo por pista.
+ * - a ordem dos chunks não muda nada (o mundo de teste) e a conta dá o mesmo duas vezes; o custo por pista;
+ * - desde a integração do M4A2f e g (09/10/2026), os sais dos aviões do mod Carros não se repetem (as pistas e as quedas pegaram o mesmo).
  * Cada conferência tem a prova (o dado estragado reprova).
  */
 class NasPistasDeTerraTest {
@@ -407,7 +408,9 @@ class NasPistasDeTerraTest {
 		Map<String, Integer> jeitos = new TreeMap<>();
 		Map<String, Integer> recusas = new TreeMap<>();
 		Map<Integer, Integer> porPista = new TreeMap<>();
+		Map<String, Integer> porLugar = new TreeMap<>();
 		for (Avioes.Plano pl : PLANOS) {
+			pl.sorteados().forEach((kk, v) -> porLugar.merge(kk, v, Integer::sum));
 			// o "hangar_para_o_patio" é o mesmo avião do hangar, posto no pátio: não conta de novo
 			int s = pl.sorteados().entrySet().stream().filter(e -> !e.getKey().equals("hangar_para_o_patio")).mapToInt(Map.Entry::getValue).sum();
 			sorteados += s;
@@ -422,14 +425,51 @@ class NasPistasDeTerraTest {
 			}
 		}
 		System.out.printf(Locale.ROOT, "[medida] os aviões de %d pistas: %d sorteados, %d postos (%.0f%%), %d pistas vazias (%.0f%%; a chance %.0f%%), por pista"
-				+ " %s; as famílias %s; as cenas %s; os jeitos %s; as recusas %s; %.1f ms por pista%n", PLANOS.size(), sorteados, postos,
-				100.0 * postos / Math.max(1, sorteados), vazias, 100.0 * vazias / PLANOS.size(), 100 * NasPistasDeTerra.QUANTOS[0], porPista, familias, cenas,
-				jeitos, recusas, msPorPista);
+				+ " %s; os sorteados por lugar %s; as famílias %s; as cenas %s; os jeitos %s; as recusas %s; %.1f ms por pista%n", PLANOS.size(), sorteados,
+				postos, 100.0 * postos / Math.max(1, sorteados), vazias, 100.0 * vazias / PLANOS.size(), 100 * NasPistasDeTerra.QUANTOS[0], porPista, porLugar,
+				familias, cenas, jeitos, recusas, msPorPista);
 		double p0 = NasPistasDeTerra.QUANTOS[0];
 		double sigma = Math.sqrt(p0 * (1 - p0) / PLANOS.size());
 		assertTrue(Math.abs((double) vazias / PLANOS.size() - p0) <= 3 * sigma, "as pistas vazias: " + vazias);
 		assertTrue(postos >= 0.8 * sorteados, "couberam " + postos + " de " + sorteados);
 		assertTrue(msPorPista < 300, "o custo por pista: " + msPorPista + " ms");
+	}
+
+	/** Os sais repetidos da lista (o texto de cada repetição). */
+	static List<String> saisRepetidos(Map<String, Long> sais) {
+		List<String> p = new ArrayList<>();
+		Map<Long, String> vistos = new HashMap<>();
+		sais.forEach((nome, sal) -> {
+			String antes = vistos.putIfAbsent(sal, nome);
+			if (antes != null) {
+				p.add(String.format(Locale.ROOT, "%s e %s com o sal 0x%X", antes, nome, sal));
+			}
+		});
+		return p;
+	}
+
+	/**
+	 * OS SAIS DOS AVIÕES NÃO SE REPETEM (⛑ 09/10/2026, a integração do M4A2f e g: as duas partes correram em paralelo e as duas pegaram o
+	 * 0xCA77_0020, o Quedas.SAL_CENA e o NasPistasDeTerra.SAL_PISTAS; as sementes são outras, mas a regra do doc 13 é um sal por sorteio):
+	 * os sais do mod Carros desde o M4A2 (as cenas, a ficha, os destroços, a aviação geral, a escada embutida, as quedas e os montes, as
+	 * pistas de terra). A prova: a lista com o sal de antes das pistas reprova.
+	 */
+	@Test
+	void osSaisDosAvioesNaoSeRepetem() {
+		Map<String, Long> sais = new TreeMap<>();
+		sais.put("Avioes.SAL_CENAS", Avioes.SAL_CENAS);
+		sais.put("Montagem.SAL_FICHA", Montagem.SAL_FICHA);
+		sais.put("Avioes.SAL_DESTROCOS", Avioes.SAL_DESTROCOS);
+		sais.put("Avioes.SAL_AVIACAO_GERAL", Avioes.SAL_AVIACAO_GERAL);
+		sais.put("Avioes.SAL_ESCADA", Avioes.SAL_ESCADA);
+		sais.put("Quedas.SAL_CENA", Quedas.SAL_CENA);
+		sais.put("Quedas.SAL_MONTES", Quedas.SAL_MONTES);
+		sais.put("NasPistasDeTerra.SAL_PISTAS", NasPistasDeTerra.SAL_PISTAS);
+		List<String> p = saisRepetidos(sais);
+		assertTrue(p.isEmpty(), p.toString());
+		// a prova: o sal das pistas de antes da integração (o mesmo da cena das quedas) reprova
+		sais.put("NasPistasDeTerra.SAL_PISTAS", 0xCA77_0020L);
+		assertEquals(1, saisRepetidos(sais).size(), "a prova dos sais");
 	}
 
 	@Test

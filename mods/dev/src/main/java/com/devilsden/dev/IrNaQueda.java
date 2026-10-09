@@ -43,15 +43,16 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *                                           ALT acima do chão dele, olhando para ele
  * </pre>
  * CENA: queda (H1: na linha de aproximação ou de decolagem de um aeroporto), ermo (H2: no ermo, longe de tudo), campo (o tipo QUEDA: o
- * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco) e cauda_de_pe (o que caiu do céu). VISTA, em volta do
- * destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as quedas a até
- * 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
+ * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco), cauda_de_pe (o que caiu do céu) e, desde a integração do
+ * M4A2f e g (09/10/2026), queimada (qualquer queda com fogo: o chão queimado; o fogo dos aeroportos é o "fogo" do IrNoAviao). VISTA,
+ * em volta do destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as
+ * quedas a até 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
  * junta a contagem daqui (contagem: as quedas a até RAIO, os tipos, os portes, o fogo, o avião de cada uma, as seções, as peças, os
  * miúdos, os montes, as recusas, os motivos dos lugares recusados, o corte e o aterro de cada uma e, nos chunks já carregados, o chão
  * do mundo contra o da conta).
  */
 final class IrNaQueda {
-	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe");
+	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe", "queimada");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
 	/** O passo da medida do corte e do aterro (cada medida do chão cru custa ~2 ms: uma queda grande, ~4.000 medidas, ~8 s). */
 	private static final int PASSO_DO_CORTE = 4;
@@ -81,6 +82,7 @@ final class IrNaQueda {
 			case "campo" -> q.tipo() == Tipo.QUEDA;
 			case "barriga" -> q.tipo() == Tipo.BARRIGA;
 			case "cravado" -> q.tipo() == Tipo.NARIZ;
+			case "queimada" -> q.raioDoFogo() > 0;
 			default -> q.tipo() == Tipo.CAUDA;
 		};
 	}

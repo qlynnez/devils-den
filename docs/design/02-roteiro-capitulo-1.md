@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 08/10/2026
+atualizado: 09/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -583,8 +583,15 @@ cada um com fotos:
   partes mediram 11,87 + 12,78 + 8,84 + 15,77 + 2,39 = ~51,7 MB, contra os 60 pedidos; o turbo-hélice passa 0,40 MB do teto dele), a
   escada do pátio na porta aberta do jato regional e o nariz enterrado fora da pista ("O que o dono decide" de cada parte, no doc 13).
   **Visto no jogo em 09/10/2026** (o roteiro `m4a2-integracao.txt`, mundo teste_m4r; as pranchas em `fotos/m4a2/`: as famílias nas
-  vitrines e os aviões nos aeroportos). Ainda faltam as quedas fora dos aeroportos (a parte f) e as pistas de terra (a parte g),
+  vitrines e os aviões nos aeroportos). Faltavam então as quedas fora dos aeroportos (a parte f) e as pistas de terra (a parte g),
   que o dono aprovou em 08/10/2026, e a revisão da taxa de 20%.
+  **Situação (09/10/2026, a integração do M4A2f e g): as quedas fora dos aeroportos (a parte f: a H1 na linha de aproximação e a H2
+  no ermo, os quatro tipos de queda, o chão da queda e os destroços) e as pistas de terra (a parte g: o sítio perto das cidades sem
+  aeroporto, a planta, o hangarzinho, a mobília e os teco-tecos) feitas na conta e juntadas** (o build inteiro passa; na integração,
+  a queda passou a fugir da pista de terra: [[../arquitetura/12-os-aeroportos]] e [[../arquitetura/13-os-avioes]], "A integração do
+  M4A2f e g"); **esperando as fotos no jogo** (o roteiro das duas juntas, `mods/dev/roteiros/m4a2-fg.txt`, num mundo novo). Para o
+  dono, as propostas das duas partes (as taxas, as distâncias, as cenas, a variedade das pistas: o "O que o dono decide" de cada uma,
+  nos docs 12 e 13). Ainda falta a revisão da taxa de 20%.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens

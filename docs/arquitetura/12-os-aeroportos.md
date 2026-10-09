@@ -1,7 +1,7 @@
 ---
-title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago
+title: Os aeroportos — o mod Ruínas (M4A1d): quem tem, o sítio fora da cidade, o chão em H, a pista e as pinturas, os prédios, o acesso, a cerca, a mobília e o estrago; as pistas de terra (M4A2g) e as quedas de avião fora dos aeroportos (M4A2f)
 atualizado: 09/10/2026
-cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest); os aviões, a planta (M4A2e1, 08/10/2026: o acidente de avião, planejarAcidente, acidentes, o corredor, a marca, o chão aplainado fora da cerca, o rombo, as luzes do caminho, o chão dos destroços chaoDoDestroco e firmeParaDestroco, a aviação geral, paradaDoNariz; desde o M4A2e2, a duna por cima, cobertaPelaDuna; o bloco chao_queimado; os canais 1358 a 1365; o sulco e o chão queimado do ChaoDoAeroporto; o acidente e a aviação geral no IrNoAeroporto; o teste AcidenteDoAeroportoTest)
+cobre: mods/ruinas, pacote povoado (Aeroportos, a sobrecarga Povoados.curva), pacote cidade (PlantaDoAeroporto, PrediosDoAeroporto; os tipos TERMINAL, HANGAR, TORRE_DE_CONTROLE e TANQUES do Predio, a peça QUEIMADO da Peca e os casos deles no Arquiteto e na Construcao; o PlantaDaRodovia sem posto no acesso), pacote estrada (AeroportosDoMundo, ChaoDoAeroporto; os dois passos novos do Estrada.place; o campo aeroportos do Rodovias e o acesso na lista de trechos, na planta da ruína e na lista de rodovias de cada cidade (Rodovias.rodoviasDaCidade: a planta da metrópole, a sinalização dela e o NaCalcada do mod dos carros); o construtor do Rodovias com os estilos direto (EstilosEm, o dos testes); as ruínas que caem no aeroporto não nascem), os blocos (BlocosDoAeroporto; bloco/PlacaDeConcreto, LuzDePista, Biruta; o client CamadasDoAeroporto), os veículos do pátio (desde o ajuste do M4A1: NoAeroporto, do mod Carros, e os métodos patio, chaoLivre e objetoNa da PlantaDoAeroporto; o teste NoAeroportoTest), os testes AeroportosTest, PlantaDoAeroportoTest, PrediosDoAeroportoTest e PreviaDoAeroportoTest, lab/gera_aeroporto.py, "o aeroporto" em lab/gera_texturas.py, e os comandos aeroporto ir e aeroporto contar (IrNoAeroporto) e os aeroportos no mapa do povoados (AeroportosNoMapa) do devilsden_dev; as juntas em toda parte de 07/10/2026 (PlantaDoAeroporto.pecas, firmeEmH, o jeito do Objeto e as lascas da Cerca; os canais C_COROA e C_LASCAS; os postes do ChaoDoAeroporto pelas peças; o osPostesDoAeroportoSaemComAsJuntasDosPostesDaRua do PlantaDoAeroportoTest); os aviões, a planta (M4A2e1, 08/10/2026: o acidente de avião, planejarAcidente, acidentes, o corredor, a marca, o chão aplainado fora da cerca, o rombo, as luzes do caminho, o chão dos destroços chaoDoDestroco e firmeParaDestroco, a aviação geral, paradaDoNariz; desde o M4A2e2, a duna por cima, cobertaPelaDuna; o bloco chao_queimado; os canais 1358 a 1365; o sulco e o chão queimado do ChaoDoAeroporto; o acidente e a aviação geral no IrNoAeroporto; o teste AcidenteDoAeroportoTest); desde 09/10/2026, as pistas de terra do M4A2g (pacote povoado: Pistas, o sítio, nível 1,5; pacote cidade: PlantaDaPista; pacote estrada: PistasDoMundo, ChaoDaPista e o passo dele no Estrada.place, o campo pistas do Rodovias e o hangarzinho no Rodovias.plantasPerto; os testes PistasTest e PlantaDaPistaTest; o IrNaPista do devilsden_dev: pista ir, com as cenas amarrado, nariz_no_chao, capotado e vazia da integração, e pista contar), as quedas de avião fora dos aeroportos do M4A2f (pacote estrada: QuedasDoMundo, ChaoDaQueda e o passo dele no Estrada.place, o campo quedas do Rodovias; o QuedasDoMundoTest; o IrNaQueda do devilsden_dev: as cenas das quedas no aviao ir, com a queimada da integração, e as quedas no aviao contar) e a integração das duas (09/10/2026: a queda lê o Pistas.sitio e foge da pista de terra, QuedasDoMundo.PISTA_H1, PISTA_H2 e pertoDaPista; o motivo "pista"; o teste aQuedaFogeDasPistasDeTerra; o roteiro m4a2-fg)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -47,6 +47,10 @@ Num aeroporto:
   além da cerca) e os lugares da **aviação geral** na frente dos hangarzinhos; os aviões em si são da parte e2, no mod Carros
   ([[13-os-avioes]]).
 
+Fora dos aeroportos, desde 09/10/2026: as **pistas de terra** perto das cidades sem aeroporto (o M4A2g, a seção "As pistas de terra")
+e as **quedas de avião** na linha da pista e no ermo (o M4A2f, a seção "As quedas de avião fora do aeroporto"); desde a integração das
+duas (09/10/2026), a queda foge da pista de terra.
+
 ## A porta: a pergunta e onde está a resposta
 
 | se a pergunta é… | vá para |
@@ -57,11 +61,14 @@ Num aeroporto:
 | o que vai no topo de cada coluna? (a pista, a pintura, o número, o estrago) | a `superficie(...)` da PlantaDoAeroporto |
 | onde ficam os prédios, as ruas, as crateras, a mobília? | `PlantaDoAeroporto` |
 | onde foi o acidente de avião? o que ele fez no chão? onde fica a aviação geral? | a seção "O acidente de avião e a aviação geral" (M4A2e1) |
+| que cidade sem aeroporto tem pista de terra? onde ela fica, como é o chão, a mobília e o hangarzinho? | a seção "As pistas de terra" (M4A2g: `Pistas`, `PlantaDaPista`, `ChaoDaPista`; os teco-tecos em [[13-os-avioes]]) |
+| onde caiu um avião fora do aeroporto (na linha da pista, no ermo)? longe de quê? o que a queda faz no chão? | a seção "As quedas de avião fora do aeroporto" (M4A2f: `QuedasDoMundo`, `ChaoDaQueda`; os destroços em [[13-os-avioes]]) |
+| a queda pode cair numa pista de terra? | não, desde a integração (09/10/2026): a queda lê o sítio da pista e fica a 64 (H1) ou 200 (H2) dela; "As quedas de avião fora do aeroporto", "Longe de quê" |
 | como são o terminal, o hangar, a torre, os tanques? | `PrediosDoAeroporto` |
 | quem escreve no mundo, e em que ordem? | `ChaoDoAeroporto` (o chão e a mobília) e a `Construcao` (os prédios), no `Estrada.place` |
 | quem guarda as plantas, e o que o resto pergunta por retângulo? | `AeroportosDoMundo` (o campo aeroportos do `Rodovias`) |
 | os blocos, as texturas, os JSON | `BlocosDoAeroporto`, "o aeroporto" do `lab/gera_texturas.py` e o `lab/gera_aeroporto.py` |
-| como fotografar e contar? | `/dd aeroporto ir` e `/dd aeroporto contar` ([[05-ferramentas-de-teste]]); o mapa do `/dd povoados` |
+| como fotografar e contar? | `/dd aeroporto ir` e `/dd aeroporto contar` ([[05-ferramentas-de-teste]]); o mapa do `/dd povoados`; as pistas de terra, `/dd pista ir` e `/dd pista contar`; as quedas, as cenas delas no `/dd aviao ir` e o `/dd aviao contar` (o roteiro das duas juntas, `mods/dev/roteiros/m4a2-fg.txt`) |
 
 ## Como funciona
 
@@ -533,12 +540,14 @@ de água, nenhuma letra.
 ### A ordem de leitura
 | nível | quem | lê | quem lê |
 |---|---|---|---|
-| 1,5 | `Pistas.sitio` | os povoados (as cidades, as rodovias da rede, as ruínas, o proibido), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (o alcance e o acesso), o chão cru | a planta da pista; as quedas do M4A2f, se quiserem fugir das pistas |
+| 1,5 | `Pistas.sitio` | os povoados (as cidades, as rodovias da rede, as ruínas, o proibido), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (o alcance e o acesso), o chão cru | a planta da pista; as quedas do M4A2f (desde a integração, 09/10/2026: a queda foge do chão da pista e das trilhas) |
 | 2 | `PlantaDaPista` | o sítio e os lotes a evitar (os postos: a planta da rodovia, que nunca lê as pistas) | o ChaoDaPista, a Construcao (`Rodovias.plantasPerto`), o mod Carros |
 | 3 | `NasPistasDeTerra` (mod Carros) | a planta da pista e o Volume do hangarzinho | o Estacionar |
 
-O aeroporto nunca lê as pistas (a pista lê o sítio dele). As quedas do M4A2f (`QuedasDoMundo`, em paralelo) não leem as pistas nesta
-rodada: a queda perto de uma vila pode cair numa pista; a integração decide se a queda lê o `Pistas.sitio` (nível 1,5) para fugir dela.
+O aeroporto nunca lê as pistas (a pista lê o sítio dele). Desde a integração do M4A2f e g (09/10/2026), as quedas (`QuedasDoMundo`, o
+nível 2) leem o `Pistas.sitio` (o mesmo `Pistas` do `PistasDoMundo`, no `Rodovias`) e fogem do chão da pista e das trilhas candidatas
+(a seção das quedas, "Longe de quê"); a pista nunca lê as quedas: sem ciclo. Antes (as duas partes em paralelo), a queda perto de uma
+cidade podia cair numa pista: nos mundos de teste, 1 de 62 (o "Medido" das quedas).
 
 ### Os sorteios
 A semente da cidade com o sal próprio (`Pistas.SAL_PISTA`, nunca a semente crua), nos canais **1400 a 1422** (a faixa das pistas vai até
@@ -549,11 +558,13 @@ as rodas, os buracos, a duna, o monte e o mato). O `PistasTest.osCanaisNaoSeRepe
 canal é do aeroporto nem da ferrovia.
 
 ### As fotos e a contagem
-`/dd pista ir CENA INDICE VISTA DIST ALT` (CENA: pista, hangar, aviao, biruta, tambores, trilha) e `/dd pista contar RAIO NOME`
+`/dd pista ir CENA INDICE VISTA DIST ALT` (CENA: pista, hangar, aviao, biruta, tambores, trilha; desde a integração, os aviões por jeito,
+amarrado, nariz_no_chao e capotado, e a pista vazia) e `/dd pista contar RAIO NOME`
 (`IrNaPista`, do devilsden_dev: saida/NOME/pistas_contagem.json, com as cidades, as sorteadas, as que acharam lugar, os motivos, cada
 pista e os aviões, quantas pistas têm cada peça, onde ficaram os tambores, os hangares do outro lado da pista, e o vão no mundo debaixo
 dos apoios nos chunks carregados). O roteiro proposto: `mods/dev/roteiros/m4a2g-pistas.txt`
-(num mundo NOVO, teste_m4a2g).
+(num mundo NOVO, teste_m4a2g); o das pistas e das quedas juntas, o da integração: `mods/dev/roteiros/m4a2-fg.txt` (num mundo NOVO,
+teste_m4s).
 
 ### Medido (na conta, 09/10/2026: o PistasTest e o PlantaDaPistaTest; o chão cru é o RelevoDeMentira, calibrado pelo jogo)
 | o quê | medida |
@@ -616,7 +627,7 @@ toda parte (o chão dos aviões) e a primeira trilha passando no posto (a trilha
   do `Pistas` (1.700) cobre o raio, a folga, a faixa, o pátio, a mistura e a trilha; mudou uma medida, refaça a conta do comentário dele.
 - **Um canal novo:** dentro de 1400 a 1449, na tabela `Pistas.CANAIS`.
 - **A ordem de leitura:** o sítio lê só o nível 0, o 1 e os sítios dos aeroportos; a planta só o sítio e os postos. O aeroporto, a
-  ferrovia e as cidades nunca leem as pistas.
+  ferrovia e as cidades nunca leem as pistas; as quedas (nível 2) leem o sítio, e o sítio nunca lê as quedas (a integração, 09/10/2026).
 - **O leito e o chão dos aviões andam juntos:** o `topo()` da planta e o `ChaoDaPista` (o buraco no ar, a cobertura da duna, o monte só no
   deserto).
 
@@ -756,14 +767,20 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   quarto da meia envergadura. Em volta, a **borda** de 12 (a volta ao chão de antes).
 - **Longe de quê** (o estudo, 6.4; da beira da borda até a coisa):
 
-  | | rodovia e acesso | trilho | reserva | vila ou metrópole | ruína | aeroporto | vulcão | outra queda |
-  |---|---|---|---|---|---|---|---|---|
-  | H1 | 64 | 40 + a folga dele | 30 | raio + 200 | raio + 60 | o próprio: o alcance + 16; os outros: + 300 | 640 | 64 (a H1 de semente menor) |
-  | H2 | 200 | 150 + a folga | 64 | raio + 200 | raio + 60 | o alcance + 300 | 640 | 300 (toda H1 perto) |
+  | | rodovia e acesso | trilho | reserva | vila ou metrópole | ruína | aeroporto | vulcão | outra queda | pista de terra (desde a integração) |
+  |---|---|---|---|---|---|---|---|---|---|
+  | H1 | 64 | 40 + a folga dele | 30 | raio + 200 | raio + 60 | o próprio: o alcance + 16; os outros: + 300 | 640 | 64 (a H1 de semente menor) | 64 |
+  | H2 | 200 | 150 + a folga | 64 | raio + 200 | raio + 60 | o alcance + 300 | 640 | 300 (toda H1 perto) | 200 |
 
   O posto de gasolina (a até ~50 do meio da rodovia), as placas e os carros da rodovia ficam fora pela distância dela; os acessos do
   metrô, as estações e a rotatória, pela da cidade. A queda do teco-teco "perto de uma vila" do estudo (10% da H2) não entrou: o dono
   pediu as quedas do ermo "longe de tudo", e os teco-tecos perto das cidades são da pista de terra (a parte g).
+- **A pista de terra** (a integração do M4A2f e g, 09/10/2026; ⚑ proposta do agente): da beira do chão da queda até o chão da pista
+  (o núcleo: a faixa, o pátio e o lote do hangarzinho, mais a mistura de 16) e até cada trilha candidata dela (a reta da porta do pátio
+  até a beira da rodovia), 64 na H1 e 200 na H2, como a rodovia: a pista tem os teco-tecos, o hangarzinho e a trilha. A conta
+  (`pertoDaPista`): o caminho da queda a cada 2 blocos, com a meia largura do núcleo ali, contra a distância exata até o núcleo da pista
+  (`Pistas.Sitio.distanciaAoNucleo`) e até cada trilha, mais 2. É a última conferência do `motivo` (o motivo "pista" na contagem): o
+  sítio de uma pista que ninguém pediu ainda mede o chão cru, uma vez por pista (o `Pistas` é o do `PistasDoMundo`: guardado uma vez só).
 - **As luzes de aproximação** ficam todas dentro do alcance da planta (até 150 ou 300 além da cabeceira, + 2, + a mistura de 48), e a
   H1 inteira (o núcleo e a borda) fica 16 além dele: nenhuma luz cai, e o chão da planta (a mistura, o corredor do acidente) não muda.
   Os acidentes da própria planta continuam no corredor dela, a até 60 da cerca (a crítica, 7).
@@ -780,45 +797,51 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   queda); o bioma não muda a altura, só o bloco.
 - **A ordem de leitura** (o estudo, 7): o nível 2, ao lado da planta do aeroporto, e nunca uma planta. Lê os povoados (as vilas, as
   metrópoles, as ruínas, as rodovias), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (`Aeroportos`: a geometria, o
-  alcance e o acesso; nunca o perfil do acesso) e os vulcões; a H1 de um aeroporto lê as H1 dos aeroportos de semente menor, e a H2 lê
-  as H1 perto (a H1 nunca lê a H2). Quem a lê: o `ChaoDaQueda` e o mod Carros. Guardado ("get, calcular fora, putIfAbsent"), e as
+  alcance e o acesso; nunca o perfil do acesso), desde a integração os sítios das pistas de terra (`Pistas.sitio`, o nível 1,5; a pista
+  nunca lê as quedas) e os vulcões; a H1 de um aeroporto lê as H1 dos aeroportos de semente menor, e a H2 lê as H1 perto (a H1 nunca
+  lê a H2). Quem a lê: o `ChaoDaQueda` e o mod Carros. Guardado ("get, calcular fora, putIfAbsent"), e as
   quedas perto de cada região de 256, como os aeroportos.
 - **Os sorteios:** os sais próprios (`SAL_APROXIMACAO`, pela semente do aeroporto; `SAL_ERMO`, pela célula), nos canais 1600 a 1617,
   e os ruídos de coluna 1640 a 1642 (o sulco, a fuligem, a terra revirada), na tabela `QuedasDoMundo.CANAIS`: a faixa 1600-1649 estava
   livre (os aeroportos usam 1300-1399, a rotatória 1500-1549); o teste confere os pares e que nenhum canal é de outra tabela das Ruínas.
   O que é da queda (o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas) sai antes dos lugares, e cada lugar tem os
   sorteios dele: a sequência não muda se um lugar não serve.
-- **As fotos:** o "ir" das cenas queda, ermo, campo, barriga, cravado e cauda_de_pe do `/dd aviao`, e o `/dd aviao contar`, que diz
-  também as quedas ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo). Duas medidas do chão
+- **As fotos:** o "ir" das cenas queda, ermo, campo, barriga, cravado, cauda_de_pe e, desde a integração, queimada (a queda com fogo)
+  do `/dd aviao`, e o `/dd aviao contar`, que diz também as quedas ([[05-ferramentas-de-teste]]; o roteiro
+  `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão
   de cada queda, diferentes: o **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteEAterro`, o maior e a média de
   |planejado − cru| nas colunas do núcleo, a cada 4; ~2 ms por medida, uma queda grande ~8 s) é o tamanho da terraplenagem; o
   **"chao_no_mundo"** (só nos chunks carregados) só confere que o mundo bate com a conta (o que o ChaoDaQueda escreveu é o que o mod
   Carros lê), e não mede o corte nem o aterro.
 
-### Medido (na conta, QuedasDoMundoTest, 09/10/2026)
+### Medido (na conta, QuedasDoMundoTest, 09/10/2026; refeito na integração do M4A2f e g, no mesmo dia)
 Os mundos do FerroviasTest (11, 22 e 33: 98,3 × 98,3 km cada, 9.664 km², com os vulcões, a malha ferroviária e os aeroportos; o chão de
-mentira suave) e um mundo vazio (sem povoados nem vulcões: as chances).
+mentira suave), com as pistas de terra de cada um (desde a integração: o mesmo chão de mentira), e um mundo vazio (sem povoados nem
+vulcões: as chances).
 
 | o quê | medida |
 |---|---|
-| os três mundos | 67 aeroportos; 8 quedas na aproximação (11,9%; 1 sorteada ficou sem lugar) e 54 no ermo (**1 a cada 537 km²**; o estudo, 516): o mundo 11, 1 e 18; o 22, 3 e 21; o 33, 4 e 15 |
-| os lugares recusados (os três mundos) | rodovia 18, povoado 10, vulcão 9, ruína 8, trilho 4, aeroporto 3, reserva 0, outra queda 0, chão 0 |
+| os três mundos | 67 aeroportos; 8 quedas na aproximação (11,9%; 1 sorteada ficou sem lugar) e 54 no ermo (**1 a cada 537 km²**; o estudo, 516): o mundo 11, 1 e 18; o 22, 3 e 21; o 33, 4 e 15 (a mesma contagem depois da integração: a queda do mundo 22 que caía numa pista de terra achou o lugar seguinte) |
+| os lugares recusados (os três mundos) | rodovia 18, povoado 10, vulcão 9, ruína 8, trilho 4, aeroporto 3, pista de terra 1 (desde a integração), reserva 0, outra queda 0, chão 0 |
 | o mundo vazio (3.600 células do ermo) | 472 sorteadas (13,1%), todas com lugar; a queda inteira 224, a barriga 89, o nariz 110, a cauda 49 (o esperado 45/20/24/11%); fogo em 238 (o esperado 232,8); os portes: o teco-teco 129, o turbo-hélice 90, o bimotor 78, o jato regional 78, o médio 58, o largo 39 |
 | 600 aeroportos sintéticos | 85 sorteadas (14,2%), todas com lugar (9 lugares perto demais da planta recusados); os tipos 44/20/16/5; fogo em 47 (o esperado 42,7); pousando 54, decolando 31 |
-| longe de tudo (62 quedas; a conta do teste, da beira do chão da queda, contra as rodovias, os trilhos, as reservas e os aeroportos do mundo inteiro: nenhum pré-filtro da QuedasDoMundo) | nenhuma abaixo do exigido, cada coisa medida ao menos uma vez; a menor sobra: a ruína 6,6, a rodovia 64,7, o povoado 78,7, o vulcão 114,5, o trilho 169,3, a própria planta 264,5, o acesso 679,9, a reserva 933,2, outro aeroporto 1.074,4 |
+| longe de tudo (62 quedas; a conta do teste, da beira do chão da queda, contra as rodovias, os trilhos, as reservas, os aeroportos e, desde a integração, as pistas de terra do mundo inteiro: nenhum pré-filtro da QuedasDoMundo) | nenhuma abaixo do exigido, cada coisa medida ao menos uma vez; a menor sobra: a ruína 6,6, a rodovia 64,7, o povoado 112,3 (78,7 antes da integração: era a queda que caía na pista de terra), o vulcão 114,5, o chão da pista de terra 128,9, o trilho 169,3, a trilha da pista 236,3, a própria planta 264,5, o acesso 679,9, a reserva 933,2, outro aeroporto 1.074,4 |
+| a pista de terra (a integração, o `aQuedaFogeDasPistasDeTerra`) | o mesmo mundo SEM as pistas (a regra de antes): 1 de 62 quedas perto de uma pista pela conta daqui, a H2 do mundo 22 (a queda inteira de um teco-teco, com fogo) a 21,0 do chão da pista (o exigido, 200); com as pistas, ela vai para o lugar seguinte (1 lugar recusado por "pista") e nenhuma outra muda. A conta (`pertoDaPista`) contra a distância de verdade (os pontos da beira do núcleo, a cada 1 bloco e 2 graus), em volta de 8 pistas do mundo 11: 661 formas perto, todas pegas, e 228 longe, nenhuma pega; com a folga 20 menor, 115 escapam (a prova) |
 | a H1 e a planta (68: as 8 dos mundos e 60 sintéticas, com a planta inteira) | a menor distância ao alcance da planta, 56,5 (o exigido, 16); nenhuma luz de aproximação a menos de 16, nenhuma coluna do chão da planta |
-| a superfície (252 quedas) | o maior desvio do planejado ao cru, 1 bloco (o chão de mentira é suave); todas na regra do estudo pela conta do teste (os nós de 16 do núcleo variando até 8); o `corteEAterro` igual à conta do teste nas 19 do mundo 11; 40.164 colunas marcadas, numa grade de 2. No jogo, o corte e o aterro saem no "corte_aterro" do contar |
+| a superfície (252 quedas) | o maior desvio do planejado ao cru, 1 bloco (o chão de mentira é suave); todas na regra do estudo pela conta do teste (os nós de 16 do núcleo variando até 8); o `corteEAterro` igual à conta do teste nas 19 do mundo 11; 40.160 colunas marcadas, numa grade de 2 (40.164 antes da integração: a queda que mudou de lugar). No jogo, o corte e o aterro saem no "corte_aterro" do contar |
 | a regra do chão em chãos mais ásperos (o `quantasAchamLugarEmChaosMaisAsperos`: o ermo do mundo vazio, 20 × 20 células, 50 sorteadas em cada chão; a regra do estudo contra a da primeira versão, a grade de 32 com 12 e 6, as duas com o laço do degrau novo) | o suave: 50 e 50 acham lugar, o corte ou aterro até 1 nas duas. O ondulado (as ondas de ±10 e ±8 e as de ±3 a cada ~380): 46 contra 50 (4 sem lugar; 49 lugares recusados pelo chão contra 6), até 1 nas duas. Os morrotes (±3 a cada ~40, menores que a grade de 32): 50 e 50, o corte ou aterro até **3** (a média 0,78) contra até **6** (1,43). Os morros (±6 a cada ~100): 1 contra 0. Com o degrau de 4 em vez de 6, nenhum lugar nos morrotes; com o degrau de 6 ou sem ele, o mesmo |
 | a ordem dos chunks | 1.021 chunks iguais (6 quedas do mundo 11), numa instância nova com os chunks embaralhados; outro mundo dá outra coisa |
-| o custo | as quedas de um mundo de 98 km, de 0,02 a 0,12 s de conta mais 2.532 a 4.883 medidas do chão cru (~2 ms cada no jogo: ~5 a 10 s por mundo, espalhados pela exploração; ~130 a 200 por queda achada, ~0,3 a 0,4 s; a grade de 32 media 965 a 1.732) |
+| o custo | as quedas de um mundo de 98 km, de 0,02 a 0,12 s de conta mais 2.532 a 4.883 medidas do chão cru (~2 ms cada no jogo: ~5 a 10 s por mundo, espalhados pela exploração; ~130 a 200 por queda achada, ~0,3 a 0,4 s; a grade de 32 media 965 a 1.732). Desde a integração, de 0,08 a 0,14 s de conta no build inteiro (0,15 a 0,22 com a classe sozinha: os sítios das pistas de terra perto, que a queda pede) e mais 338 a 644 medidas do chão cru desses sítios (cada um uma vez: as mesmas que a pista mediria quando o jogador chegasse perto dela) |
 
 Os testes falham de verdade (as provas no código): a contagem do ermo contra a chance 15 pontos acima; uma queda de mentira no meio de
-uma rodovia, de um trilho, de uma reserva e de um acesso do mundo 11, e uma no meio de um aeroporto (cada uma pega pela coisa dela); uma
+uma rodovia, de um trilho, de uma reserva e de um acesso do mundo 11, uma no meio de um aeroporto e (desde a integração) uma no meio de
+uma pista de terra e uma no meio da trilha dela (cada uma pega pela coisa dela); a conta da pista com a folga 20 menor; uma
 na cabeceira de um aeroporto (a planta); o chão cru 5 acima (a terraplenagem, também pelo `corteEAterro`), um morro de 12 debaixo da queda
 (a regra do estudo) e o fogo conferido contra outro raio; no chão áspero (morros de 25), nenhuma queda do ermo acha lugar; o degrau nos
 quatro lados do nó perto do núcleo (a conta da primeira versão pegava só 2: o de cima e o da direita); a tabela de canais com um par
 repetido. E pelo código de produção, à mão (09/10/2026): com a rodovia do ermo a 20 em vez de 200, o longe de tudo reprova 9 quedas ("a
-45,7 de rodovia").
+45,7 de rodovia"). E pelo código de produção, no teste (a integração): a QuedasDoMundo com um `Pistas` sem pista nenhuma (o chão que
+reprova todo sítio) é a regra de antes, e a queda do mundo 22 que ela põe a 21,0 de uma pista, o longe de tudo reprova.
 
 ### O que o dono decide
 - As taxas (15% e 13%), as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo: proposta do agente.
@@ -831,10 +854,15 @@ repetido. E pelo código de produção, à mão (09/10/2026): com a rodovia do e
 - O nariz cravado não entra no chão: ele fica no buraco que o `ChaoDaQueda` cavou (o fundo plano), e a seção sai dele inclinada. O
   "nariz enterrado" de fora da pista, no aeroporto, continua esperando o dono ([[13-os-avioes]]).
 - A queda do teco-teco perto das vilas (do estudo) ficou de fora (o dono: "longe de tudo"); os teco-tecos perto das cidades são da parte g.
+- A distância da pista de terra (a integração, 09/10/2026): 64 na H1 e 200 na H2, como a rodovia; proposta do agente.
 
 ### Onde quebra, e como se percebe
-- **Um destroço numa rodovia, num trilho ou perto de uma cidade:** a tabela de distâncias mudou, ou uma coisa nova do mundo (a pista de
-  terra da parte g, um posto, uma base militar) não entrou no `motivo` da QuedasDoMundo; o `longeDeTudoPelaContaDaqui` pega as de hoje.
+- **Um destroço numa rodovia, num trilho ou perto de uma cidade:** a tabela de distâncias mudou, ou uma coisa nova do mundo (um posto,
+  uma base militar) não entrou no `motivo` da QuedasDoMundo; o `longeDeTudoPelaContaDaqui` pega as de hoje.
+- **Uma queda em cima de uma pista de terra ou da trilha dela:** a queda deixou de ler o `Pistas.sitio` (o `motivo` perdeu a
+  conferência, ou o `Rodovias` passou outro `Pistas`), ou o `pertoDaPista` deixou de somar a mistura; o `longeDeTudoPelaContaDaqui`
+  pega pela conta daqui (a "pista" e a "trilha_da_pista", de todas as pistas do mundo), e o `aQuedaFogeDasPistasDeTerra`, a conta
+  contra a distância de verdade (a prova: com a folga 20 menor, as formas perto passam).
 - **Uma luz de aproximação derrubada, ou o chão da planta mexido:** a H1 chegou perto do alcance da planta (a `LONGE_DA_PROPRIA_PLANTA`,
   ou o alcance mudou); o `aAproximacaoFicaAlemDaPlantaEDasLuzes` pega.
 - **Um degrau, um paredão ou um morro cortado debaixo dos destroços:** a superfície planejada deixou de seguir o chão cru (a grade, a
@@ -848,8 +876,10 @@ repetido. E pelo código de produção, à mão (09/10/2026): com a rodovia do e
 - **A mesma queda diferente noutra ordem de chunks:** alguém sorteou dentro de uma conferência; o `aOrdemDosChunksNaoMudaNada` pega.
 
 ### O que conferir antes de mexer
-- Uma coisa nova fora das cidades (a pista de terra, os bloqueios das rodovias, as plantas industriais): ela entra no `motivo` da
-  QuedasDoMundo (ou a queda lê a coisa: a ordem de leitura, sem ciclo), e o teste do longe de tudo ganha a linha dela.
+- Uma coisa nova fora das cidades (os bloqueios das rodovias, as plantas industriais): ela entra no `motivo` da QuedasDoMundo (ou a
+  queda lê a coisa: a ordem de leitura, sem ciclo), e o teste do longe de tudo ganha a linha dela. A pista de terra é o modelo (a
+  integração, 09/10/2026): a queda lê o sítio dela, a conferência é a última do `motivo`, e o `coisas` do teste lê as pistas do mundo
+  inteiro, não pelo pré-filtro da QuedasDoMundo.
 - Um canal novo: dentro de 1600-1649, na tabela `CANAIS`.
 - A conta da marca e o `ChaoDaQueda` andam juntos: o fundo, a terra jogada e o queimado (o mod Carros lê o topo).
 - A regra do chão (a grade, o 8, o 6): rodar o `quantasAchamLugarEmChaosMaisAsperos` e comparar com a tabela (quantas acham lugar e o
