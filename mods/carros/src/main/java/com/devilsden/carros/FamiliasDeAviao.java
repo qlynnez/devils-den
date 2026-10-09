@@ -19,6 +19,7 @@ public final class FamiliasDeAviao {
 		TODAS.add(FamiliasIntermunicipais.bimotor());
 		TODAS.add(FamiliasIntermunicipais.turboeliceRegional());
 		// --- M4A2c: o nacional ---
+		TODAS.add(FamiliaJatoRegional.criar());
 		// --- M4A2d: o internacional ---
 	}
 

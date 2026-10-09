@@ -1,0 +1,113 @@
+# M4A2c, o NACIONAL (proposta do agente, 08/10/2026; docs/arquitetura/13-os-avioes.md, "A família nacional"): a vitrine do jato
+# regional (a classe E175/E190, sem marca nem nome; /dd aviao vitrine nacional) num mundo NOVO (teste_m4a2c). As 8 cenas, cada uma com
+# um dos 8 esquemas nacionais (NA1 a NA8): 0 o curto inteiro, sem a ponta curva, a ferrugem pouca; 1 o longo com a porta 1E aberta e a
+# ESCADA EMBUTIDA, a média; 2 o longo com a porta aberta sem a escada e o escorregador murcho, a muita; 3 o curto amassado; 4 o curto
+# de nariz no chão; 5 o longo partido em 2; 6 o curto destroçado; 7 o longo queimado. As fotos: os dois comprimentos lado a lado (o
+# "par" da cena 0 e da 1), a escada embutida de perto e de lado, os 8 esquemas a 40 m, a destruição, de cima e o fim da tarde. O que
+# olhar: se o jato regional lê como um jato regional (a fuselagem fina, os motores à frente da asa, a cauda convencional), se a escada
+# toca o chão e encosta na soleira, se a porta aberta não entra na escada, se algum esquema lembra de cara uma companhia de verdade, e
+# a ferrugem "mais fina e menos" do dono (a do jato_medio). Nos destroços (5 e 6), se a cauda arrancada fica sem aba escura e o prato
+# do radar dentro do radome (a revisão de 08/10/2026). A mensagem da vitrine diz quantas seções ficaram sem o bloco do meio (0).
+mundo teste_m4a2c 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 20
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine nacional
+sincronizar 30000
+esperar 400
+# os dois comprimentos lado a lado (o curto e o longo) e cada um de lado
+comando dd aviao vitrine nacional ir 0 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2c_par_60
+comando dd aviao vitrine nacional ir 0 lado 30 4
+sincronizar 4000
+esperar 300
+foto m4a2c_curto_lado_30
+comando dd aviao vitrine nacional ir 1 lado 34 4
+sincronizar 4000
+esperar 300
+foto m4a2c_longo_lado_34
+# a escada embutida na porta 1E: de 3/4 da frente, de perto e de lado; e a porta aberta sem a escada (com o escorregador)
+comando dd aviao vitrine nacional ir 1 porta 10 3
+sincronizar 4000
+esperar 300
+foto m4a2c_escada_10
+comando dd aviao vitrine nacional ir 1 porta 22 6
+sincronizar 4000
+esperar 300
+foto m4a2c_escada_22
+comando dd aviao vitrine nacional ir 2 porta 10 3
+sincronizar 4000
+esperar 300
+foto m4a2c_porta_sem_escada_10
+# os 8 esquemas nacionais, de 3/4 da frente a 40 m (a cena k tem o NA(k+1))
+comando dd aviao vitrine nacional ir 0 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na1_40
+comando dd aviao vitrine nacional ir 1 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na2_40
+comando dd aviao vitrine nacional ir 2 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na3_40
+comando dd aviao vitrine nacional ir 3 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na4_amassado_40
+comando dd aviao vitrine nacional ir 4 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na5_nariz_no_chao_40
+comando dd aviao vitrine nacional ir 5 diagonal 45 16
+sincronizar 4000
+esperar 300
+foto m4a2c_na6_partido_45
+comando dd aviao vitrine nacional ir 6 diagonal 45 18
+sincronizar 4000
+esperar 300
+foto m4a2c_na7_destrocado_45
+comando dd aviao vitrine nacional ir 7 diagonal 40 12
+sincronizar 4000
+esperar 300
+foto m4a2c_na8_queimado_40
+# os amassados de perto (o radome rachado, a mossa do tonel, o flap pendurado da asa direita, a carenagem aberta)
+comando dd aviao vitrine nacional ir 3 frente 20 4
+sincronizar 4000
+esperar 300
+foto m4a2c_amassado_frente_20
+comando dd aviao vitrine nacional ir 3 outro_lado 22 5
+sincronizar 4000
+esperar 300
+foto m4a2c_amassado_direita_22
+# de cima: a planta da asa, os motores à frente dela, as pinturas
+comando dd aviao vitrine nacional ir 1 cima 0 70
+sincronizar 4000
+esperar 300
+foto m4a2c_cima_70
+comando dd aviao vitrine nacional ir 1 diagonal 120 30
+sincronizar 4000
+esperar 400
+foto m4a2c_longo_120
+# o fim da tarde
+comando time set 12000
+sincronizar 2000
+esperar 200
+comando dd aviao vitrine nacional ir 0 par 60 10
+sincronizar 4000
+esperar 400
+foto m4a2c_tarde_par_60
+comando dd aviao vitrine nacional ir 1 porta 12 4
+sincronizar 4000
+esperar 300
+foto m4a2c_tarde_escada_12
+sair

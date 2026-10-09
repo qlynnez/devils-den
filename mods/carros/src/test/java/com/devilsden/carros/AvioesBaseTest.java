@@ -104,7 +104,7 @@ class AvioesBaseTest {
 				}
 			}
 		}
-		throw new IllegalArgumentException(t + " sem papel na família");
+		throw new IllegalArgumentException(t + " sem papel em nenhuma família");
 	}
 
 	/**
@@ -122,7 +122,8 @@ class AvioesBaseTest {
 	 * não está aqui FALHA as conferências (a família nova declara a dela: a cinta e a fuligem não somem caladas).
 	 */
 	static final Map<String, Casca> CASCAS = Map.of("jato_medio", new Casca(CASCA, ESPESSURA, 10), "turboelice_regional", new Casca(23, 2, 8),
-			"teco_teco", NENHUMA, "bimotor", NENHUMA);
+			"teco_teco", NENHUMA, "bimotor", NENHUMA,
+			"jato_regional", new Casca(25.5, 2, 7));
 
 	/** A casca da família do tipo; null se a família não declarou a dela no CASCAS (o teste acusa). */
 	private static Casca casca(TipoDeCarro t) {
