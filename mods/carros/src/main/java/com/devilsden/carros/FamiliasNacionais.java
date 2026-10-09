@@ -21,6 +21,15 @@ public final class FamiliasNacionais {
 	public static final double ESCADA_EMBUTIDA = 0.5;
 	/** O acessório da escada embutida no nariz do jato regional. */
 	public static final String ACESSORIO_DA_ESCADA = "escada_embutida";
+	/** O escorregador murcho do nariz (o mesmo vão da porta 1E: as duas nunca juntas, comEscada). */
+	public static final String ESCORREGADOR = "escorregador";
+	/**
+	 * O quanto o pé da escada embutida pode ficar fora do chão na pose para ela ligar (blocos, para cima ou para baixo: ~0,8 px;
+	 * proposta do agente). ⛑ 08/10/2026 (a revisão do M4A2c): a escada não tem caixa, e no curto com a perna principal quebrada o pé
+	 * dela ficava 0,24 m dentro do chão (a esquerda) ou 0,28 m no ar (a direita), e sentado na cauda (10,5 graus), 2,1 m no ar (o
+	 * NacionalTest mede).
+	 */
+	public static final double PE_NO_CHAO = 0.05;
 
 	private FamiliasNacionais() {
 	}
@@ -39,22 +48,61 @@ public final class FamiliasNacionais {
 	}
 
 	/**
-	 * A ESCADA EMBUTIDA: no nariz do jato regional com a porta 1E aberta (a 0), inteira, e o trem do nariz de pé (o avião de rodas: no de
-	 * nariz no chão ou de barriga, ela ficaria no ar ou dentro do chão; ela não tem caixa), liga o acessório em ESCADA_EMBUTIDA das vezes;
-	 * nas outras, o acabamento fica como está (a porta aberta, sem escada: a do pátio, se a soleira deixar). O sorteio gasta um número
+	 * A ESCADA EMBUTIDA: liga o acessório em ESCADA_EMBUTIDA das vezes no nariz do jato regional de 'toneis' tonéis quando:
+	 * <ul>
+	 * <li>a porta 1E está aberta (a 0) e inteira;</li>
+	 * <li>o trem do nariz está de pé;</li>
+	 * <li>o escorregador não está ligado;</li>
+	 * <li>o PÉ DELA FICA NO CHÃO na pose do avião ('pose', no 'chao': peForaDoChao a menos de PE_NO_CHAO).</li>
+	 * </ul>
+	 * Ela não tem caixa, então o chão é a conta: o trem do nariz de pé não basta (⛑ 08/10/2026, a revisão do M4A2c). Com a perna
+	 * principal quebrada (a rolagem dos 3 apoios), ou sentado na cauda, o nariz fica de rodas e o pé da escada entrava no chão ou ficava
+	 * no ar.
+	 * <p>
+	 * QUEM MANDA NA PORTA: a escada e o escorregador descem da mesma soleira, no mesmo vão e para o mesmo lado, e nunca vão juntos. O
+	 * escorregador já ligado manda (a escada não liga). A escada ligada põe o escorregador nos acessórios a menos (o extrasMenos), e um
+	 * sorteio do escorregador que venha depois não o mostra. Quem chama sorteia o escorregador antes (o plano, 4.1: 8% das portas
+	 * abertas).
+	 * <p>
+	 * Nas outras vezes, o acabamento fica como está: a porta aberta sem escada. A escada do pátio nessas portas ESPERA A DECISÃO DO DONO
+	 * (a trava de coerência, docs/arquitetura/13-os-avioes.md, "A família nacional", "O que o dono decide"): a soleira do jato
+	 * regional (2,5625 m) cai na faixa dela, mas o plano (6.4) deixa este avião só com a escada parada. O sorteio gasta um número
 	 * sempre (o que vem depois não muda com a porta).
 	 */
-	public static Montagem.Acabamento comEscada(Montagem.Parte p, Montagem.Acabamento a, SplittableRandom q) {
+	public static Montagem.Acabamento comEscada(Montagem.Parte p, Montagem.Acabamento a, int toneis, Montagem.Pose pose, PoseNosApoios.Chao chao,
+			SplittableRandom q) {
 		double v = q.nextDouble();
 		int bit = p.tipo().bit(ACESSORIO_DA_ESCADA);
 		if (bit == 0 || p.secao().papel() != FamiliaDeAviao.Papel.NARIZ || a.portaAberta() != 0 || a.portaFaltando() == 0) {
 			return a;
 		}
 		int extras = (p.extras() | a.extrasMais()) & ~a.extrasMenos();
-		if ((extras & p.tipo().bit("trem")) == 0) {
+		int escorregador = p.tipo().bit(ESCORREGADOR);
+		if ((extras & p.tipo().bit("trem")) == 0 || (extras & escorregador) != 0) {
 			return a;
 		}
-		return v < ESCADA_EMBUTIDA ? a.comExtras(bit, 0) : a;
+		if (v >= ESCADA_EMBUTIDA || Math.abs(peForaDoChao(toneis, pose, chao)) > PE_NO_CHAO) {
+			return a;
+		}
+		return a.comExtras(bit, escorregador);
+	}
+
+	/**
+	 * O quanto o PÉ DA ESCADA EMBUTIDA fica fora do chão na pose (blocos: + no ar, - dentro do chão; o pior dos 3 pontos do pé, as duas
+	 * pontas e o meio do vão, no x do pé). O pé fica no chão do espaço do avião (y = 0, o D0): no avião de rodas pelos 3 trens num chão
+	 * plano, 0 (inclinado também).
+	 */
+	public static double peForaDoChao(int toneis, Montagem.Pose pose, PoseNosApoios.Chao chao) {
+		double[] e = FamiliaJatoRegional.escada(toneis);
+		double pior = 0;
+		for (double z : new double[] {e[3] - e[4], e[3], e[3] + e[4]}) {
+			double[] w = pose.noMundo(e[0], 0, z);
+			double f = w[1] - chao.altura(w[0], w[2]);
+			if (Math.abs(f) > Math.abs(pior)) {
+				pior = f;
+			}
+		}
+		return pior;
 	}
 
 	/**

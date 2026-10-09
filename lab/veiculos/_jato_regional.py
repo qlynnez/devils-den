@@ -34,7 +34,9 @@ tonel da asa tem 84 px (o tonel de trás fica a 120 do da frente) e as juntas do
 A regra técnica toda (as placas, o anel, a cinta, o vidro, o desgaste do dono "Mais fina e menos", o destroço, a fuligem do
 queimado, os amassados, a meia escala das peças planas): esta família só põe a GEOMETRIA dela. As funções do _aviao.py que leem as
 medidas do jato_medio direto (o nariz, os tonéis, a cauda, as asas, o motor, o trem) têm a versão daqui; as formas dos amassados
-(_aviao.forma_propria: as cavernas no raio R - T, a carenagem aberta no R_NACELE) rodam com o raio desta família (_geometria).
+(_aviao.forma_propria: as cavernas no raio R - T, a carenagem aberta no R_NACELE) rodam com o raio desta família (_geometria), e as
+peças novas delas que têm as medidas do jato_medio (o fundo do cone arrancado, o prato e a antena do radar) são refeitas no perfil
+desta família (tampas_no_perfil; ⛑ 08/10/2026, a revisão), sem os planos de dentro que a forma deixa sem a placa (sem_orfaos).
 """
 import contextlib
 import copy
@@ -119,9 +121,54 @@ def _geometria():
 
 
 def forma_propria(pecas, zona, forma, m, meio):
-    """As formas dos amassados (o FORMAS_AVIAO do lab/amassados.py e o _aviao.forma_propria), com o raio desta família."""
+    """As formas dos amassados (o FORMAS_AVIAO do lab/amassados.py e o _aviao.forma_propria), com o raio desta família, e as TAMPAS
+    no perfil dela (tampas_no_perfil), sem os planos de dentro que a forma deixou sem a placa (sem_orfaos)."""
     with _geometria():
-        return av.forma_propria(pecas, zona, forma, m, meio)
+        final = av.forma_propria(pecas, zona, forma, m, meio)
+    return tampas_no_perfil(sem_orfaos(pecas, final), m.papel)
+
+
+def sem_orfaos(pecas, final):
+    """⛑ 08/10/2026 (a revisão do M4A2c): o cone arrancado do _aviao.forma_propria tira as peças que começam a 32 px do fim (o z do
+    "de" de cada uma), e no cone desta família 13 planos de dentro do anel cone15 (a metade de baixo) começam ~0,2 px antes da placa
+    deles: a placa saía e o plano de dentro, escuro, ficava pendurado 7 px atrás do corte (uma aba escura debaixo da cauda arrancada;
+    no jato_medio, nenhum). Aqui o plano de dentro sai junto com a placa que a forma tirou (só a que estava nas peças da zona)."""
+    antes = {c["nome"] for c in pecas}
+    ficam = {c["nome"] for c in final}
+    return [c for c in final if not (c["nome"].endswith("_dentro") and c["nome"][:-len("_dentro")] in antes
+                                     and c["nome"][:-len("_dentro")] not in ficam)]
+
+
+def quadrado_no_perfil(perfil, d, z0, z1, meia_x=None, meia_y=None):
+    """O quadrado (de, até) que cabe no perfil (a distância, o raio de fora, o centro do eixo) de z0 a z1, com o z0 à distância d do
+    começo do perfil: o canto a T/2 por dentro do raio de fora (dentro da grossura das placas) no menor raio do pedaço e o meio no
+    centro do eixo (em meio px). 'meia_x' e 'meia_y': a meia largura e a meia altura, se menores (a antena do radar)."""
+    r = min(_perfil_em(perfil, d)[0], _perfil_em(perfil, d + (z1 - z0))[0])
+    c = _perfil_em(perfil, d + (z1 - z0) / 2)[1]
+    meia = math.floor((r - T / 2) / math.sqrt(2))
+    mx = meia if meia_x is None else min(meia, meia_x)
+    my = meia if meia_y is None else min(meia, meia_y)
+    yc = round(c * 2) / 2
+    return [-mx, yc - my, z0], [mx, yc + my, z1]
+
+
+def tampas_no_perfil(pecas, papel):
+    """⛑ 08/10/2026 (a revisão do M4A2c): as peças novas das formas do _aviao.forma_propria têm as medidas do jato_medio (o fundo do
+    cone arrancado, um quadrado de 20 px de y 4 a 24, e o prato do radar, de 22 px): no cone da cauda desta família o fundo saía
+    ~5 px para fora do casco (uma aba escura em volta da cauda arrancada) e o prato do radar, ~0,8 px para fora do radome. Aqui elas
+    são refeitas no perfil desta família (quadrado_no_perfil), no mesmo z, com as mesmas faces; o _aviao.py não muda (o jato_medio
+    fica byte a byte). O NacionalTest confere (asTampasDasFormasFicamDentroDoCasco)."""
+    for c in pecas:
+        nome = c["nome"]
+        if papel == "cauda" and nome == "fundo_do_cone":
+            z = c["de"][2]
+            c["de"], c["ate"] = quadrado_no_perfil(PERFIL_CAUDA, z + L_CAUDA / 2, z, z)
+        elif papel == "nariz" and nome in ("radar", "radar_antena"):
+            # a antena fica menor que o prato, na frente dele (a do jato_medio: 12 x 10 px, o prato de 22): aqui 10 x 8
+            z0, z1 = c["de"][2], c["ate"][2]
+            antena = nome == "radar_antena"
+            c["de"], c["ate"] = quadrado_no_perfil(PERFIL_NARIZ, z0 + L_NARIZ / 2, z0, z1, 5 if antena else None, 4 if antena else None)
+    return pecas
 
 
 def regra():
@@ -312,7 +359,8 @@ def caixas_do_trem_do_nariz(z):
 
 def escorregador(m, vao):
     """O escorregador murcho (o acessório "escorregador"), da soleira da porta 1E até o chão: a lona amarela desbotada em duas pranchas
-    tortas (sem caixa, como o do jato_medio: serve só ao avião de rodas)."""
+    tortas (sem caixa, como o do jato_medio: serve só ao avião de rodas). Desce da mesma soleira que a escada embutida: as duas nunca
+    juntas (FamiliasNacionais.comEscada)."""
     m.grupo("extra_escorregador", (0, 0, 0))
     z0, z1, y0, _ = vao
     zc = (z0 + z1) / 2
@@ -338,8 +386,8 @@ def pontos_da_escada(vao):
 def escada_embutida(m, vao):
     """A ESCADA EMBUTIDA da porta 1E (o acessório "escada_embutida"; a do E-Jet, na porta da frente): as duas longarinas da soleira ao
     chão, a 48 graus, os degraus de borracha e os corrimãos só na metade de fora (a porta aberta, girada na dobradiça da frente, fica
-    na metade de dentro). Sem caixa (como o escorregador): a montagem só a liga no avião de rodas, com a porta 1E aberta
-    (FamiliasNacionais.escadaEmbutida: 50% das portas abertas)."""
+    na metade de dentro). Sem caixa (como o escorregador): a montagem só a liga com a porta 1E aberta, o trem do nariz de pé, sem o
+    escorregador e com o pé dela no chão da pose (FamiliasNacionais.comEscada: 50% das portas abertas)."""
     g = "extra_escada_embutida"
     m.grupo(g, (0, 0, 0))
     (xt, yt), (xp, yp), zc = pontos_da_escada(vao)

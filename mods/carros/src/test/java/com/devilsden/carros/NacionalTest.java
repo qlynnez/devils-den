@@ -37,10 +37,11 @@ import com.devilsden.carros.FamiliaDeAviao.Papel;
  * O NACIONAL (M4A2c, 08/10/2026; o plano do M4A2, 8.3: "as medidas; os comprimentos; a escada embutida; a textura em até 9 MB"): a
  * família jato_regional (a classe E175/E190, sem marca nem nome: FamiliaJatoRegional, de lab/veiculos/_jato_regional.py) na conta do
  * jogo. As medidas contra a referência (3%), os 2 comprimentos, a escada embutida da porta 1E (da soleira ao chão, em 50% das portas
- * abertas, só no avião de rodas), a textura da família, as juntas da fuselagem, as caixas e o dono de cada célula, a pose pelos 3 apoios
- * sem o desenho no chão, o espelho da asa e as colunas debaixo dela, e os esquemas nacionais (NA1 a NA8) com as variantes da pintura 2
- * que eles pedem. Os testes de cada tipo de avião do enum (o raio de 10 m, as faces, as formas, o desgaste, o destroço, a fuligem, a
- * cinta) são os do AvioesBaseTest, que cobre toda seção de avião.
+ * abertas, só com o pé no chão da pose e nunca com o escorregador), as tampas das formas dentro do casco, a textura da família, as
+ * juntas da fuselagem, as caixas e o dono de cada célula, a pose pelos 3 apoios sem o desenho no chão, o espelho da asa e as colunas
+ * debaixo dela, e os esquemas nacionais (NA1 a NA8) com as variantes da pintura 2 que eles pedem. Os testes de cada tipo de avião do
+ * enum (o raio de 10 m, as faces, as formas, o desgaste, o destroço, a fuligem, a cinta) são os do AvioesBaseTest, que cobre toda seção
+ * de avião.
  * <p>
  * TODO TESTE TEM DE PODER FALHAR (a crítica do M4A2): cada conferência é uma função que devolve a lista dos problemas; o teste confere os
  * dados de verdade (a lista vazia) e, uma vez, um dado estragado de propósito (a lista com o problema).
@@ -287,37 +288,89 @@ class NacionalTest {
 		return p;
 	}
 
-	/** A fração das portas abertas com a escada (a regra 'r'), e os problemas dela: fora de 50% (±2), ou ligada onde não pode. */
-	private static List<String> regraDaEscada(java.util.function.BiFunction<Montagem.Parte, Montagem.Acabamento, Montagem.Acabamento> r) {
+	/** A chance da escada nas portas 1E abertas, escrita aqui (o plano, 3.1: "escada embutida na porta 1 (50% das abertas)"). */
+	static final double ESCADA_DO_PLANO = 0.5;
+
+	/** A regra da escada (FamiliasNacionais.comEscada, ou a prova): a parte, o acabamento, a pose do avião e o chão. */
+	@FunctionalInterface
+	private interface Regra {
+		Montagem.Acabamento aplicar(Montagem.Parte p, Montagem.Acabamento a, Montagem.Pose pose, PoseNosApoios.Chao chao);
+	}
+
+	/** O chão plano das poses da regra. */
+	private static final PoseNosApoios.Chao PLANO = (x, z) -> 64;
+
+	/** As poses do curto no chão plano: {de rodas, com a perna esquerda quebrada, com a direita, sentado na cauda}. */
+	private static Montagem.Pose[] posesDaEscada() {
+		List<Cena> cs = cenas(FamiliasNacionais.CURTO, PLANO);
+		return new Montagem.Pose[] {cs.get(0).pose(), cs.get(3).pose(), cs.get(4).pose(), sentadoNaCauda(FamiliasNacionais.CURTO, 64)};
+	}
+
+	/** Os acessórios que o Carro mostra (os da montagem, mais e menos os do acabamento: Montagem.carro). */
+	private static int mostrados(Montagem.Parte p, Montagem.Acabamento a) {
+		return (p.extras() | a.extrasMais()) & ~a.extrasMenos();
+	}
+
+	/**
+	 * A fração das portas abertas com a escada (a regra 'r', no avião de rodas), e os problemas dela: fora dos 50% do plano (±2), ou
+	 * ligada onde não pode (a porta fechada ou faltando, sem o trem do nariz, fora do nariz, com o escorregador, junto do escorregador
+	 * sorteado depois, com uma perna principal quebrada, sentado na cauda).
+	 */
+	private static List<String> regraDaEscada(Regra r) {
 		List<String> p = new ArrayList<>();
-		Montagem.Parte nariz = Montagem.partes(JR, FamiliasNacionais.CURTO, true, 1).get(0);
-		Montagem.Parte tonel = Montagem.partes(JR, FamiliasNacionais.CURTO, true, 1).get(1);
+		Montagem.Pose[] ps = posesDaEscada();
+		Montagem.Pose deRodas = ps[0];
+		String[] nomes = {"de rodas", "com a perna esquerda quebrada", "com a perna direita quebrada", "sentado na cauda"};
+		List<Montagem.Parte> partes = Montagem.partes(JR, FamiliasNacionais.CURTO, true, 1);
+		Montagem.Parte nariz = partes.get(0);
+		Montagem.Parte tonel = partes.get(1);
 		int bit = nariz.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA);
+		int esc = nariz.tipo().bit(FamiliasNacionais.ESCORREGADOR);
+		Montagem.Acabamento aberta = acabamento().comPorta(0, -1);
 		int com = 0;
 		int vezes = 20000;
-		for (int i = 0; i < vezes; i++) {
-			com += (r.apply(nariz, acabamento().comPorta(0, -1)).extrasMais() & bit) != 0 ? 1 : 0;
-			if ((r.apply(nariz, acabamento()).extrasMais() & bit) != 0) {
+		laco: for (int i = 0; i < vezes; i++) {
+			Montagem.Acabamento a = r.aplicar(nariz, aberta, deRodas, PLANO);
+			com += (mostrados(nariz, a) & bit) != 0 ? 1 : 0;
+			// o escorregador sorteado DEPOIS da escada: os dois nunca juntos
+			int depois = mostrados(nariz, a.comExtras(esc, 0));
+			if ((depois & bit) != 0 && (depois & esc) != 0) {
+				p.add("a escada e o escorregador juntos (o escorregador sorteado depois)");
+				break;
+			}
+			if ((mostrados(nariz, r.aplicar(nariz, acabamento(), deRodas, PLANO)) & bit) != 0) {
 				p.add("a escada com a porta fechada");
 				break;
 			}
-			if ((r.apply(nariz, acabamento().comPorta(0, -1).comExtras(0, nariz.tipo().bit("trem"))).extrasMais() & bit) != 0) {
+			if ((mostrados(nariz, r.aplicar(nariz, aberta.comExtras(0, nariz.tipo().bit("trem")), deRodas, PLANO)) & bit) != 0) {
 				p.add("a escada no nariz sem o trem (de nariz no chão)");
 				break;
 			}
-			if ((r.apply(nariz, acabamento().comPorta(0, 0)).extrasMais() & bit) != 0) {
+			if ((mostrados(nariz, r.aplicar(nariz, acabamento().comPorta(0, 0), deRodas, PLANO)) & bit) != 0) {
 				p.add("a escada na porta que falta");
 				break;
 			}
-			if (r.apply(tonel, acabamento().comPorta(0, -1)).extrasMais() != 0) {
+			Montagem.Acabamento t = r.aplicar(tonel, aberta, deRodas, PLANO);
+			if (t.extrasMais() != 0 || t.extrasMenos() != 0) {
 				p.add("a escada fora do nariz");
 				break;
+			}
+			if ((mostrados(nariz, r.aplicar(nariz, aberta.comExtras(esc, 0), deRodas, PLANO)) & bit) != 0) {
+				p.add("a escada com o escorregador");
+				break;
+			}
+			for (int k = 1; k < ps.length; k++) {
+				if ((mostrados(nariz, r.aplicar(nariz, aberta, ps[k], PLANO)) & bit) != 0) {
+					p.add("a escada " + nomes[k]);
+					break laco;
+				}
 			}
 		}
 		double f = com / (double) vezes;
 		System.out.println(String.format(Locale.ROOT, "[escada] a escada embutida em %.1f%% das portas 1E abertas", 100 * f));
-		if (Math.abs(f - FamiliasNacionais.ESCADA_EMBUTIDA) > 0.02) {
-			p.add(String.format(Locale.ROOT, "a escada em %.1f%% das portas abertas (o plano, 50%%)", 100 * f));
+		// a frequência só conta com as 20 mil vezes (sem um problema antes, que para o laço)
+		if (p.isEmpty() && Math.abs(f - ESCADA_DO_PLANO) > 0.02) {
+			p.add(String.format(Locale.ROOT, "a escada em %.1f%% das portas abertas (o plano, %.0f%%)", 100 * f, 100 * ESCADA_DO_PLANO));
 		}
 		return p;
 	}
@@ -334,14 +387,208 @@ class NacionalTest {
 			assertEquals(FamiliasNacionais.topoDaEscada(n), JR.porta(n)[1], 1e-9, "o topo da escada é a soleira da porta 1E");
 		}
 		assertEquals(List.of(), problemas);
+		// o pé da escada na pose: no chão de rodas (no plano e no torto), fora dele com uma perna quebrada e sentado na cauda
+		int curto = FamiliasNacionais.CURTO;
+		Montagem.Pose[] ps = posesDaEscada();
+		PoseNosApoios.Chao torto = (x, z) -> 64 + 0.06 * x - 0.04 * z;
+		Montagem.Pose deRodasNoTorto = cenas(curto, torto).get(0).pose();
+		double[] pes = {FamiliasNacionais.peForaDoChao(curto, ps[0], PLANO), FamiliasNacionais.peForaDoChao(curto, deRodasNoTorto, torto),
+			FamiliasNacionais.peForaDoChao(curto, ps[1], PLANO), FamiliasNacionais.peForaDoChao(curto, ps[2], PLANO),
+			FamiliasNacionais.peForaDoChao(curto, ps[3], PLANO)};
+		System.out.println(String.format(Locale.ROOT, "[escada] o pé fora do chão (blocos): de rodas %.3f, no chão torto %.3f; com a perna"
+				+ " esquerda quebrada %.3f, a direita %.3f; sentado na cauda (%.1f graus) %.3f", pes[0], pes[1], pes[2], pes[3], ps[3].inclinacao(),
+				pes[4]));
+		assertTrue(Math.abs(pes[0]) < 0.005 && Math.abs(pes[1]) < 0.005, "o pé no chão de rodas: " + pes[0] + ", " + pes[1]);
+		for (int k = 2; k < pes.length; k++) {
+			assertTrue(Math.abs(pes[k]) > FamiliasNacionais.PE_NO_CHAO, "o pé fora do chão no D1: " + pes[k]);
+		}
+		// sentado na cauda: as rodas principais e o cone da cauda no chão
+		for (String a : new String[] {"principal_e", "principal_d", "cone_cauda"}) {
+			FamiliaDeAviao.Apoio ap = JR.apoio(curto, a);
+			assertEquals(64, ps[3].noMundo(ap.x(), ap.y(), ap.z())[1], 0.01, "sentado na cauda: " + a + " no chão");
+		}
+		assertEquals(ESCADA_DO_PLANO, FamiliasNacionais.ESCADA_EMBUTIDA, 0, "a chance da escada é a do plano (3.1)");
 		SplittableRandom q = new SplittableRandom(13);
-		assertEquals(List.of(), regraDaEscada((p, a) -> FamiliasNacionais.comEscada(p, a, q)));
-		// a prova: a escada meio bloco abaixo (no chão) e a regra que liga sempre
+		assertEquals(List.of(), regraDaEscada((p, a, pose, chao) -> FamiliasNacionais.comEscada(p, a, curto, pose, chao, q)));
+		// a prova: a escada meio bloco abaixo (no chão) e as regras erradas, uma por vez
 		Montagem.Pose pose = new Montagem.Pose(10.25, 64, -3.5, 180, 0, 0);
-		Carro nariz = montar(FamiliasNacionais.CURTO, 2, pose, true, comEscada()).secoes().get(0);
-		double[] pe = peNoMundo(FamiliasNacionais.CURTO, pose);
-		assertFalse(escada(nariz.comLugar(nariz.x(), nariz.z(), nariz.chao() - 0.5), FamiliasNacionais.CURTO, pose.y(), pe).isEmpty(), "a prova do chão");
-		assertFalse(regraDaEscada((p, a) -> a.comExtras(p.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA), 0)).isEmpty(), "a prova da regra");
+		Carro nariz = montar(curto, 2, pose, true, comEscada()).secoes().get(0);
+		double[] pe = peNoMundo(curto, pose);
+		assertFalse(escada(nariz.comLugar(nariz.x(), nariz.z(), nariz.chao() - 0.5), curto, pose.y(), pe).isEmpty(), "a prova do chão");
+		assertFalse(regraDaEscada((p, a, po, ch) -> a.comExtras(p.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA), 0)).isEmpty(), "a prova da regra");
+		// a que esquece o escorregador (a escada ligada por cima dele, sem o tirar)
+		SplittableRandom q2 = new SplittableRandom(13);
+		List<String> semEscorregador = regraDaEscada((p, a, po, ch) -> {
+			int esc = p.tipo().bit(FamiliasNacionais.ESCORREGADOR);
+			Montagem.Acabamento sem = new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), a.rodas(), a.amassado(),
+					a.portaAberta(), a.portaFaltando(), a.extrasMais() & ~esc, a.extrasMenos());
+			Montagem.Acabamento r = FamiliasNacionais.comEscada(p, sem, curto, po, ch, q2);
+			return a.comExtras(r.extrasMais() & p.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA), 0);
+		});
+		assertTrue(semEscorregador.size() == 1 && semEscorregador.get(0).contains("escorregador"), "a prova do escorregador: " + semEscorregador);
+		// a que esquece a pose (sempre a de rodas)
+		SplittableRandom q3 = new SplittableRandom(13);
+		List<String> semPose = regraDaEscada((p, a, po, ch) -> FamiliasNacionais.comEscada(p, a, curto, ps[0], PLANO, q3));
+		assertTrue(semPose.size() == 1 && List.of("a escada com a perna esquerda quebrada", "a escada com a perna direita quebrada",
+				"a escada sentado na cauda").contains(semPose.get(0)), "a prova da pose: " + semPose);
+		// a de 30%: tudo certo, menos a frequência
+		SplittableRandom q4 = new SplittableRandom(13);
+		List<String> trinta = regraDaEscada((p, a, po, ch) -> {
+			Montagem.Acabamento r = FamiliasNacionais.comEscada(p, a, curto, po, ch, q4);
+			return !r.equals(a) && q4.nextDouble() < 0.4 ? a : r;
+		});
+		assertTrue(trinta.size() == 1 && trinta.get(0).startsWith("a escada em "), "a prova dos 50%: " + trinta);
+	}
+
+	// ============================================================================================ as tampas das formas
+
+	/**
+	 * Os perfis do nariz e da cauda (lab/veiculos/_jato_regional.py, PERFIL_NARIZ e PERFIL_CAUDA: a distância do começo da seção, o raio
+	 * de fora e o centro do eixo, px) e o z do começo de cada seção no modelo (-L/2).
+	 */
+	static final double[][] PERFIL_NARIZ = {{0, 1.6, -7.3}, {2.5, 5.7, -6.9}, {7.5, 10.5, -5.7}, {14, 15.0, -4.2}, {22, 19.0, -2.8}, {32, 22.3, -1.5},
+		{43, 24.5, -0.6}, {54, 25.4, -0.2}, {65, CASCA, 0.0}};
+	static final double[][] PERFIL_CAUDA = {{0, CASCA, 0.0}, {76, CASCA, 0.0}, {106, 23.5, 1.6}, {132, 19.0, 5.7}, {154, 14.2, 9.3}, {173, 9.7, 12.1},
+		{188, 5.7, 14.6}, {196, 3.2, 15.8}};
+	static final double Z_NARIZ = -153 / 2.0;
+	static final double Z_CAUDA = -198 / 2.0;
+	/** O quanto um canto de tampa fica, no mínimo, por dentro do raio de fora (px: dentro da grossura das placas, de 2 px). */
+	static final double FOLGA_DA_TAMPA = 0.5;
+
+	/** O raio e o centro do perfil à distância d (a interpolação linear, presa nas pontas: a do numpy.interp). */
+	static double[] noPerfil(double[][] perfil, double d) {
+		if (d <= perfil[0][0]) {
+			return new double[] {perfil[0][1], perfil[0][2]};
+		}
+		for (int i = 0; i + 1 < perfil.length; i++) {
+			if (d <= perfil[i + 1][0]) {
+				double f = (d - perfil[i][0]) / (perfil[i + 1][0] - perfil[i][0]);
+				return new double[] {perfil[i][1] + f * (perfil[i + 1][1] - perfil[i][1]), perfil[i][2] + f * (perfil[i + 1][2] - perfil[i][2])};
+			}
+		}
+		double[] u = perfil[perfil.length - 1];
+		return new double[] {u[1], u[2]};
+	}
+
+	/**
+	 * As TAMPAS das formas (as peças novas do _aviao.forma_propria: o fundo do cone arrancado, o prato e a antena do radar arrancado)
+	 * com um canto fora do casco: a menos de FOLGA_DA_TAMPA do raio de fora do perfil no z dele. E 'quantas', as tampas achadas.
+	 */
+	private static List<String> tampas(String quem, List<Cubo> cubos, double[][] perfil, double z0, int[] quantas) {
+		List<String> p = new ArrayList<>();
+		for (Cubo c : cubos) {
+			if (c.forma() <= 0 || !(c.nome().startsWith("fundo_do_cone") || c.nome().startsWith("radar"))) {
+				continue;
+			}
+			quantas[0]++;
+			double pior = -Double.MAX_VALUE;
+			for (double[] k : c.cantos()) {
+				double[] rc = noPerfil(perfil, k[2] - z0);
+				pior = Math.max(pior, Math.hypot(k[0], k[1] - rc[1]) - rc[0]);
+			}
+			if (pior > -FOLGA_DA_TAMPA) {
+				p.add(String.format(Locale.ROOT, "%s/%s: um canto a %+.2f px do raio de fora do perfil", quem, c.nome(), pior));
+			}
+		}
+		return p;
+	}
+
+	/** O quanto o meio da face de fora de uma placa dos cones pode ficar do raio do perfil (px: a sobra da placa passa da ponta). */
+	static final double DESVIO_DO_PERFIL = 0.35;
+
+	/** O maior desvio do meio da face de fora ("up") das placas dos cones (as normais) ao raio do perfil, no z dele (px). */
+	private static double desvioDoPerfil(List<Cubo> cubos, double[][] perfil, double z0) {
+		double pior = 0;
+		int placas = 0;
+		for (Cubo c : cubos) {
+			if (!c.normal() || !c.nome().matches("cone\\d+_\\d+(_\\d+)?") || c.nula("up")) {
+				continue;
+			}
+			double[][] q = c.face("up");
+			double x = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4;
+			double y = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4;
+			double z = (q[0][2] + q[1][2] + q[2][2] + q[3][2]) / 4;
+			double[] rc = noPerfil(perfil, z - z0);
+			pior = Math.max(pior, Math.abs(Math.hypot(x, y - rc[1]) - rc[0]));
+			placas++;
+		}
+		return placas == 0 ? Double.MAX_VALUE : pior;
+	}
+
+	/** O grupo da forma do cubo (o "<pai>__<zona>_<forma>" de dentro), ou null. */
+	private static String grupoDaForma(Cubo c) {
+		for (int i = c.grupos().size() - 1; i >= 0; i--) {
+			if (c.grupos().get(i).nome().matches(".*__(frente|traseira|teto|lado_e|lado_d)_[0-9]")) {
+				return c.grupos().get(i).nome();
+			}
+		}
+		return null;
+	}
+
+	/** Os planos de dentro ("_dentro") de uma forma sem a placa deles na mesma forma (o plano escuro pendurado fora do casco). */
+	private static List<String> orfaos(String quem, List<Cubo> cubos) {
+		Map<String, Set<String>> porForma = new LinkedHashMap<>();
+		for (Cubo c : cubos) {
+			String g = grupoDaForma(c);
+			if (g != null && c.forma() > 0) {
+				porForma.computeIfAbsent(g, k -> new HashSet<>()).add(c.nome().split("__")[0]);
+			}
+		}
+		List<String> p = new ArrayList<>();
+		for (Map.Entry<String, Set<String>> e : porForma.entrySet()) {
+			for (String n : e.getValue()) {
+				if (n.endsWith("_dentro") && !e.getValue().contains(n.substring(0, n.length() - "_dentro".length()))) {
+					p.add(quem + "/" + e.getKey() + ": " + n + " sem a placa");
+				}
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void asTampasDasFormasFicamDentroDoCasco() throws IOException {
+		int[] quantas = {0};
+		List<String> problemas = new ArrayList<>();
+		problemas.addAll(tampas("o nariz", cubos(TipoDeCarro.AVIAO_JR_NARIZ), PERFIL_NARIZ, Z_NARIZ, quantas));
+		problemas.addAll(tampas("a cauda", cubos(TipoDeCarro.AVIAO_JR_CAUDA), PERFIL_CAUDA, Z_CAUDA, quantas));
+		for (TipoDeCarro t : JR.tipos()) {
+			problemas.addAll(orfaos(t.nome(), cubos(t)));
+		}
+		assertEquals(3, quantas[0], "as tampas: o fundo do cone, o prato e a antena do radar");
+		assertEquals(List.of(), problemas);
+		// os perfis do teste são os dos modelos: o meio da face de fora de cada placa dos cones no raio do perfil
+		double nariz = desvioDoPerfil(cubos(TipoDeCarro.AVIAO_JR_NARIZ), PERFIL_NARIZ, Z_NARIZ);
+		double cauda = desvioDoPerfil(cubos(TipoDeCarro.AVIAO_JR_CAUDA), PERFIL_CAUDA, Z_CAUDA);
+		System.out.println(String.format(Locale.ROOT, "[tampas] as placas dos cones a até %.3f px (o nariz) e %.3f (a cauda) do perfil do teste", nariz,
+				cauda));
+		assertTrue(nariz <= DESVIO_DO_PERFIL && cauda <= DESVIO_DO_PERFIL, "o perfil do teste e o dos modelos: " + nariz + ", " + cauda);
+		double[][] torto = new double[PERFIL_CAUDA.length][];
+		for (int i = 0; i < torto.length; i++) {
+			torto[i] = new double[] {PERFIL_CAUDA[i][0], PERFIL_CAUDA[i][1] - 1, PERFIL_CAUDA[i][2]};
+		}
+		assertTrue(desvioDoPerfil(cubos(TipoDeCarro.AVIAO_JR_CAUDA), torto, Z_CAUDA) > DESVIO_DO_PERFIL, "a prova do perfil");
+		// a prova: o fundo do cone da cauda com o quadrado do jato_medio (20 px, de y 4 a 24) e a placa de um plano de dentro tirada
+		List<Cubo> velho = new ArrayList<>();
+		List<Cubo> semPlaca = new ArrayList<>();
+		String tirada = null;
+		for (Cubo c : cubos(TipoDeCarro.AVIAO_JR_CAUDA)) {
+			if (c.forma() > 0 && c.nome().startsWith("fundo_do_cone")) {
+				velho.add(new Cubo(c.nome(), c.grupos(), new float[] {-10, 4, c.de()[2]}, new float[] {10, 24, c.ate()[2]}, c.rot(), c.pivo(), c.faces(),
+						c.uv()));
+			} else {
+				velho.add(c);
+			}
+			if (tirada == null && c.forma() > 0 && c.nome().split("__")[0].endsWith("_dentro")) {
+				tirada = c.nome().split("__")[0].replace("_dentro", "") + "__";
+			}
+		}
+		for (Cubo c : cubos(TipoDeCarro.AVIAO_JR_CAUDA)) {
+			if (tirada == null || !(c.forma() > 0 && c.nome().startsWith(tirada))) {
+				semPlaca.add(c);
+			}
+		}
+		assertFalse(tampas("prova", velho, PERFIL_CAUDA, Z_CAUDA, new int[1]).isEmpty(), "a prova da tampa");
+		assertFalse(orfaos("prova", semPlaca).isEmpty(), "a prova do plano de dentro");
 	}
 
 	// ============================================================================================ a textura
@@ -523,8 +770,9 @@ class NacionalTest {
 				p.tipo().bit("trem") | p.tipo().bit("trem_e") | p.tipo().bit("trem_d")).comRodas(2);
 	}
 
-	private static Function<Montagem.Parte, Montagem.Acabamento> pernaQuebrada() {
-		return p -> acabamento().comExtras(p.tipo().bit("trem_quebrado_e"), p.tipo().bit("trem_e"));
+	/** A perna principal do 'lado' ("e" ou "d") quebrada. */
+	private static Function<Montagem.Parte, Montagem.Acabamento> pernaQuebrada(String lado) {
+		return p -> acabamento().comExtras(p.tipo().bit("trem_quebrado_" + lado), p.tipo().bit("trem_" + lado));
 	}
 
 	private static List<Cena> cenas(int n, PoseNosApoios.Chao chao) {
@@ -538,9 +786,26 @@ class NacionalTest {
 				List.of("roda_nariz", "principal_e", "principal_d"), null, PoseNosApoios.guardas(partes, deBarriga()), chao, -7.1, 9.9, 200,
 				PoseNosApoios.Faixa.PARADO).pose(), deBarriga()));
 		c.add(new Cena("com a perna esquerda quebrada", PoseNosApoios.resolver(JR, n, List.of("roda_nariz", "principal_d", "nacele_e"),
-				List.of("principal_e"), null, PoseNosApoios.guardas(partes, pernaQuebrada()), chao, 41.3, -12.8, 300, PoseNosApoios.Faixa.PARADO).pose(),
-				pernaQuebrada()));
+				List.of("principal_e"), null, PoseNosApoios.guardas(partes, pernaQuebrada("e")), chao, 41.3, -12.8, 300, PoseNosApoios.Faixa.PARADO)
+				.pose(), pernaQuebrada("e")));
+		c.add(new Cena("com a perna direita quebrada", PoseNosApoios.resolver(JR, n, List.of("roda_nariz", "principal_e", "nacele_d"),
+				List.of("principal_d"), null, PoseNosApoios.guardas(partes, pernaQuebrada("d")), chao, 41.3, -12.8, 300, PoseNosApoios.Faixa.PARADO)
+				.pose(), pernaQuebrada("d")));
 		return c;
+	}
+
+	/**
+	 * SENTADO NA CAUDA (o plano, 4.3, D1: de +8 a 12 graus): o nariz para cima até o cone da cauda encostar, as rodas principais no
+	 * chão plano 'y'. A pose posta à mão: o centro de massa do avião inteiro fica à frente do trem principal, e a conta dos 3 apoios o
+	 * tomba de volta para o nariz.
+	 */
+	static Montagem.Pose sentadoNaCauda(int n, double y) {
+		FamiliaDeAviao.Apoio m = JR.apoio(n, "principal_e");
+		FamiliaDeAviao.Apoio c = JR.apoio(n, "cone_cauda");
+		float graus = (float) Math.toDegrees(Math.atan2(c.y() - m.y(), c.z() - m.z()));
+		Montagem.Pose p = new Montagem.Pose(10.5, y, -3.5, 180, graus, 0);
+		double[] w = p.noMundo(m.x(), m.y(), m.z());
+		return new Montagem.Pose(p.x(), p.y() + (y - w[1]), p.z(), 180, graus, 0);
 	}
 
 	@Test
@@ -567,7 +832,7 @@ class NacionalTest {
 				}
 			}
 		}
-		assertTrue(avioes >= 2 * 19 * 2, "os aviões conferidos: " + avioes);
+		assertTrue(avioes >= 2 * 20 * 2, "os aviões conferidos: " + avioes);
 		assertEquals(List.of(), problemas.subList(0, Math.min(20, problemas.size())));
 		// a prova: uma seção repetida (as caixas se cruzam) e sem os donos (sem o bloco do meio)
 		Aviao a = montar(FamiliasNacionais.CURTO, 1, POSES[1]);

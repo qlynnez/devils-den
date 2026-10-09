@@ -6,7 +6,8 @@
 # "par" da cena 0 e da 1), a escada embutida de perto e de lado, os 8 esquemas a 40 m, a destruição, de cima e o fim da tarde. O que
 # olhar: se o jato regional lê como um jato regional (a fuselagem fina, os motores à frente da asa, a cauda convencional), se a escada
 # toca o chão e encosta na soleira, se a porta aberta não entra na escada, se algum esquema lembra de cara uma companhia de verdade, e
-# a ferrugem "mais fina e menos" do dono (a do jato_medio). A mensagem da vitrine diz quantas seções ficaram sem o bloco do meio (0).
+# a ferrugem "mais fina e menos" do dono (a do jato_medio). Nos destroços (5 e 6), se a cauda arrancada fica sem aba escura e o prato
+# do radar dentro do radome (a revisão de 08/10/2026). A mensagem da vitrine diz quantas seções ficaram sem o bloco do meio (0).
 mundo teste_m4a2c 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false

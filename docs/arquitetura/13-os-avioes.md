@@ -514,13 +514,25 @@ porta 1E. Tudo aqui é proposta do agente; a palavra final é a foto no jogo.
   `RegraDoDesgaste` com o raio 25,5, as fontes dos escorridos de -4 a 14 px do eixo e o limiar do destroço em 0,51). As funções do
   `_aviao.py` que leem as medidas do jato_medio direto têm a versão daqui; as formas dos amassados (`forma_propria`: as cavernas no
   raio R - T, a carenagem aberta no R_NACELE) rodam com o raio desta família (o `_geometria` troca e devolve as quatro constantes).
-  Nenhum arquivo do jato_medio mudou: os 31 tipos de antes e os 10 do jato_medio continuam byte a byte (o git não vê diferença nos
-  modelos, nas texturas e na partícula).
+  **As tampas das formas** (⛑ 08/10/2026, a revisão do M4A2c): o fundo do cone arrancado e o prato do radar arrancado do `_aviao.py`
+  têm as medidas do jato_medio (o quadrado de 20 px de y 4 a 24, o prato de 22). No cone desta família, o fundo saía ~5 px para fora do
+  casco (uma aba escura em volta da cauda arrancada) e o prato, ~0,8 px para fora do radome. Agora o `tampas_no_perfil` os refaz no
+  perfil daqui, no mesmo z: o canto 1 px por dentro do raio de fora e o meio no centro do eixo (o fundo, 14 px; o prato, 20; a antena,
+  10 x 8). E o `sem_orfaos` tira os planos de dentro que a forma deixou sem a placa: o corte do cone arrancado (pelo z do começo de
+  cada peça) tirava as placas do anel `cone15` e deixava 13 planos de dentro dele, escuros, pendurados 7 px atrás do corte (no
+  jato_medio, nenhum). Nenhum arquivo do jato_medio mudou: os 31 tipos de antes e os 10 do jato_medio continuam byte a byte (o git não
+  vê diferença nos modelos, nas texturas e na partícula).
 - **A ESCADA EMBUTIDA** (o acessório `escada_embutida` do nariz): as longarinas da soleira ao chão a 48 graus, 9 degraus de borracha e
   os corrimãos só na metade de fora (a porta aberta gira 1,1 rad na dobradiça da frente e fica na metade de dentro). Sem caixa, como o
-  escorregador: só no avião de rodas. Quem liga é `FamiliasNacionais.comEscada`: no nariz com a porta 1E aberta (inteira) e o trem
-  do nariz de pé, em 50% das vezes (o plano, 3.1: "50% das abertas"); o sorteio gasta um número sempre. O pé dela no chão, para quem
-  põe veículos na porta não entrar nela: `FamiliasNacionais.peDaEscada` (o x de -61,3 a -24,4 px, o vão da porta em z).
+  escorregador. Quem liga é `FamiliasNacionais.comEscada(parte, acabamento, tonéis, pose, chão, sorteio)`, em 50% das vezes (o plano,
+  3.1: "50% das abertas"), quando: a porta 1E está aberta e inteira; o trem do nariz está de pé; o escorregador não está ligado; e **o pé
+  dela fica no chão da pose** (`peForaDoChao` a menos de `PE_NO_CHAO`, 0,05 bloco). O sorteio gasta um número sempre. ⛑ 08/10/2026 (a
+  revisão): o trem do nariz de pé não bastava. Com uma perna principal quebrada (a rolagem dos 3 apoios) o pé entrava 0,24 m no chão
+  ou ficava 0,28 m no ar, e sentado na cauda (10,5 graus), 2,1 m no ar. **A escada e o escorregador nunca juntos** (descem da mesma
+  soleira, no mesmo vão): o escorregador já ligado manda, e a escada ligada põe o escorregador nos acessórios a menos, para um sorteio
+  dele que venha depois não pôr os dois; quem chama sorteia o escorregador antes (o plano, 4.1). O pé dela no chão, para quem põe
+  veículos na porta não entrar nela: `FamiliasNacionais.peDaEscada` (o x de -61,3 a -24,4 px, o vão da porta em z). Nas portas abertas
+  sem a escada embutida, a escada do pátio espera a decisão do dono (abaixo, "O que o dono decide").
 - **As pinturas:** os 8 esquemas nacionais (NA1 a NA8) são os do `PinturasDeAviao` (a parte a); o jato regional tem as variantes que
   eles pedem (o casco 1 e 2, a deriva de 1 a 4, a nacele 1: o NacionalTest confere). A asa e o profundor ficam na cor da asa.
 - **A vitrine** (`VitrineNacional`, no devilsden_dev; [[05-ferramentas-de-teste]]): `/dd aviao vitrine nacional` põe 8 cenas, cada
@@ -532,6 +544,12 @@ porta 1E. Tudo aqui é proposta do agente; a palavra final é a foto no jogo.
 - **O AvioesBaseTest com mais de uma família** (⛑ 08/10/2026, M4A2c): o papel de cada tipo saía só do jato_medio, e a casca da cinta e
   das faixas da fuligem era o raio dele (31,5 px). Agora o papel vem de toda família registrada e a casca é a do primeiro tonel da
   família do tipo (as faixas da fuligem na proporção dela; no jato_medio nada muda). As partes b e d vão precisar do mesmo.
+  **Para a integração** (⛑ 08/10/2026, a revisão do M4A2c): o `AvioesBaseTest.java` é da parte a, e esta parte mudou o `papel()`, o
+  `casca()` com o `CASCAS`, o `cintas()` e o `fuligemPelaAltura()`. As partes b e d trocam o mesmo trecho, e o merge desse arquivo dá
+  conflito em três versões: fique com uma versão só do `papel()` e do `casca()` (esta já serve a qualquer família) e tire as cópias
+  que vierem de b e d. A linha da vitrine no `DevilsDenDev` fica colada nas que b e d acrescentam (só juntar as três). O plano (8.2)
+  ainda não diz que o AvioesBaseTest com várias famílias é da parte a: quem registra é a integração (esta parte só escreve a sua
+  seção do doc 13).
 
 A prévia (o avião montado do lab, não a foto do jogo; o curto no NA1, o longo no NA6 com a escada embutida, e a porta 1E de perto):
 `docs/design/fotos/m4a2c/previa-m4a2c-nacional.png`. Nada foi visto no jogo ainda (o roteiro acima).
@@ -547,13 +565,22 @@ no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoReg
   1,68, o tonel da asa 1,44, a deriva 0,92 (as 4 variantes), cada tonel 0,72, a asa 0,70, o motor 0,41, o profundor 0,35. Para caber:
   o núcleo do motor com 32 px (a textura dele ia a 48 linhas), a carenagem da barriga em duas metades (a caixa de UV inteira pedia 86
   linhas) e o profundor com a corda de 3,1 m (com 3,4, 48 linhas). Com o jato_medio (11,87) e os 31 de antes (118,4): ~139,1 MB.
-- **A escada embutida:** o pé no chão e o topo na soleira (2,5625 m), do lado de fora do casco, no vão da porta, nos 2 comprimentos; a
-  regra, em 50,1% de 20 mil portas abertas, e nunca com a porta fechada, faltando, sem o trem do nariz ou fora do nariz.
+- **A escada embutida:** o pé no chão e o topo na soleira (2,5625 m), do lado de fora do casco, no vão da porta, nos 2 comprimentos.
+  A regra (`aEscadaEmbutidaVaiDaSoleiraAoChaoEmMetadeDasPortasAbertas`, o 50% escrito no teste, o do plano): em 49,3% de 20 mil portas
+  abertas. Nunca com a porta fechada, faltando, sem o trem do nariz, fora do nariz, com o escorregador ou junto dele sorteado depois,
+  com uma perna principal quebrada ou sentado na cauda. O pé fora do chão (o curto): de rodas 0,000 bloco (no chão plano e no
+  torto); com a perna esquerda quebrada -0,239, com a direita +0,282; sentado na cauda (10,5 graus, o cone encostado) +2,114. As
+  provas: a regra que liga sempre, a que esquece o escorregador, a que esquece a pose e a de 30% (reprova só na frequência).
+- **As tampas das formas** (`asTampasDasFormasFicamDentroDoCasco`): o fundo do cone, o prato e a antena do radar com o canto pior a
+  1,41, 1,53 e 7,52 px por dentro do raio de fora do perfil (antes da revisão, o fundo a 4,99 px e o prato a 0,81 px POR FORA), e
+  nenhum plano de dentro sem a placa nas formas dos 9 tipos. O perfil do teste confere com os modelos (o meio da face de fora das
+  placas dos cones a até 0,001 px). As provas: o fundo com o quadrado do jato_medio, e uma placa tirada.
 - **As juntas:** 120 juntas da fuselagem (2 comprimentos, 4 sementes, 3 poses) com cada canto da casca a menos de 0,01 px do par.
 - **As caixas e o dono:** nenhuma caixa de duas seções se cruzando e cada célula de uma seção só, com o bloco do meio, em 12 rumos de
-  rodas, de nariz no chão, de barriga, com a perna esquerda quebrada e nas 3 poses tortas.
+  rodas, de nariz no chão, de barriga, com a perna esquerda ou a direita quebrada e nas 3 poses tortas.
 - **A pose pelos 3 apoios** (com as guardas): nenhum ponto do desenho a mais de 0,06 bloco dentro do chão, no plano e no torto; de nariz
-  no chão o nariz desce 4,5 graus (o curto) e 3,7 (o longo); de barriga, sobe 5,0 e 4,7; com a perna esquerda quebrada, rola 3,8.
+  no chão o nariz desce 4,5 graus (o curto) e 3,7 (o longo); de barriga, sobe 5,0 e 4,7; com a perna esquerda quebrada, rola 3,8 (o
+  longo, 3,7), e com a direita, o mesmo para o outro lado.
 - **O desgaste** (os testes do AvioesBaseTest, os tetos do dono): a pele laranja do parado de 0,27 a 1,11% na pouca, de 0,92 a 2,21% na
   média e de 2,03 a 3,72% na muita, a maior mancha laranja até 19 texels (o teto, 24); a camada 4 cobre de 61 a 76% da fuselagem, a maior
   mancha de 263 a 2.587 texels; a fuligem sobe (acima das janelas de 46 a 83%, abaixo de 0 a 1%).
@@ -564,7 +591,10 @@ no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoReg
   linhas 18 e 77) dá a soleira do E-Jet em ~2,0 a 2,3 m, abaixo da escada do pátio (2,51 a 3,79 m), e o plano (6.4) deixa o jato
   regional só com a escada parada; o manual do E190 (a tabela 2.2) dá 2,59 m. Vale o manual; a soleira daqui é 2,5625 m, dentro da faixa
   da escada do pátio. Fica para o dono (e para a parte e2): o caminhão da escada na porta 1E do jato regional nas portas abertas sem a
-  escada embutida, ou só a escada parada, como o plano diz.
+  escada embutida, ou só a escada parada, como o plano diz. Até ele decidir, nada no código põe a escada do pátio nessas portas (o
+  `comEscada` deixa a porta aberta sem escada).
+- **Quem manda na porta 1E:** proposta do agente, o escorregador já sorteado fica e a escada não liga (a evacuação); a outra leitura
+  seria a escada mandar e o escorregador sair.
 - **A asa e a deriva do E190:** os dois comprimentos usam a asa (26 m) e a deriva (9,75 m) da classe E175, como o jato_medio usa uma asa
   só nos 3 comprimentos; o E190 de verdade tem 28,7 m de envergadura e 10,6 m de altura. Uma asa longa seria um tipo a mais (~0,7 MB).
 - **O segundo motor do jato_medio** (o plano, 3.1 e 8.3: opcional na parte c): não feito; pede um jeito de a montagem trocar o tipo do
@@ -574,7 +604,14 @@ no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoReg
 
 ### Onde quebra, e como se percebe
 - **A escada no ar, dentro do chão ou dentro da porta:** a soleira, o eixo ou o ângulo da escada mudaram no `_jato_regional.py` sem
-  gerar de novo o nariz e a `FamiliaJatoRegional`; o `aEscadaEmbutidaVaiDaSoleiraAoChaoEmMetadeDasPortasAbertas` pega.
+  gerar de novo o nariz e a `FamiliaJatoRegional`; o `aEscadaEmbutidaVaiDaSoleiraAoChaoEmMetadeDasPortasAbertas` pega. No jogo, com o
+  avião avariado: quem chamou o `comEscada` passou a pose de rodas no lugar da pose de verdade (o pé é conferido na pose que chega).
+- **A escada atravessada pela lona amarela:** o escorregador ligado depois por um caminho que não usa o `comExtras` (o extrasMenos
+  da escada o tira); o `regraDaEscada` pega o sorteio de depois.
+- **Uma aba escura na cauda arrancada ou o prato do radar fora do radome:** a forma nova do `_aviao.forma_propria` (ou uma mudada) com
+  as medidas do jato_medio, ou o perfil daqui mudado sem gerar de novo o nariz e a cauda; o `asTampasDasFormasFicamDentroDoCasco` pega
+  (o canto fora do raio, o plano de dentro sem a placa). Mudou o `PERFIL_NARIZ` ou o `PERFIL_CAUDA`: copie no NacionalTest (o teste
+  confere que o perfil dele é o dos modelos).
 - **A textura passou do teto:** uma peça nova passou de uma linha de 16 no empacotador (o `--textura` do `_jato_regional.py` diz
   qual tipo cresceu); o `aTexturaDaFamiliaCabeNoTetoDaParte` pega.
 - **O AvioesBaseTest diz "sem papel em nenhuma família":** um tipo de avião no enum sem a família registrada no `FamiliasDeAviao`.
