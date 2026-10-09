@@ -20,6 +20,7 @@ import java.util.TreeMap;
 
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -117,6 +118,17 @@ class ComposicoesTest {
 	 * metrópole (a rua da cidade decide a frente), e a planta da metrópole lê os estilos.
 	 */
 	private static final double[] PESOS = {0.35, 0.3, 0.2, 0.15};
+
+	/**
+	 * Solta os mundos e os vistos no fim (a classe fica carregada até o fim dos testes do mod: ⛑ 08/10/2026, a integração do M4A2, os 5
+	 * mundos e as plantas dos terminais seguravam ~350 MB até o fim, e os testes dos aviões que vêm depois caíam sem memória).
+	 */
+	@AfterAll
+	static void soltar() {
+		MUNDOS.clear();
+		VISTOS.clear();
+		Composicoes.esquecer();
+	}
 
 	@BeforeAll
 	static void medir() {

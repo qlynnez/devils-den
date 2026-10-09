@@ -573,8 +573,15 @@ cada um com fotos:
   (o parado com a pintura desbotada e suja e a ferrugem em pontos e escorridos; a ferrugem pesada só no destroço; o queimado com a
   fuligem, sem laranja, e, na revisão, com a regra dela: sobe das janelas, das portas e da coroa, numa camada própria; o tonel em
   degraus fora do código), **esperando as fotos no jogo** (o roteiro `mods/dev/roteiros/m4a2a-ferrugem.txt`; o queimado, proposta do
-  agente, o dono vê antes de a parte e2 usar o fogo). Nenhum avião nos aeroportos ainda. As outras partes seguem o plano
-  (`docs/design/estudos/m4a2/plano.md`, 8.3); a pergunta P1 (a textura) tem o número medido (11,87 MB na fatia).
+  agente, o dono vê antes de a parte e2 usar o fogo). As outras partes seguem o plano (`docs/design/estudos/m4a2/plano.md`, 8.3).
+  **Situação (08/10/2026, a integração): as partes M4A2b (o intermunicipal: o teco-teco, o bimotor e o turbo-hélice), M4A2c (o
+  nacional: o jato regional), M4A2d (o internacional: o jato largo) e M4A2e2 (as cenas nos aeroportos, as peças soltas e os miúdos)
+  feitas na conta e juntadas** (o build inteiro passa: [[../arquitetura/13-os-avioes]], "A integração do M4A2"); **há aviões nos
+  aeroportos, das seis famílias, esperando as fotos no jogo** (os roteiros `mods/dev/roteiros/m4a2b-intermunicipal.txt`,
+  `m4a2c-nacional.txt`, `m4a2d-internacional.txt`, `m4a2e-cenas.txt` e o da integração, `m4a2-integracao.txt`, que faz as quatro
+  vitrines e as cenas num mundo só). Para o dono: o queimado (o fogo das cenas já liga, e ele ainda não viu), a P1 (a textura: as
+  partes mediram 11,87 + 12,78 + 8,84 + 15,77 + 2,39 = ~51,7 MB, contra os 60 pedidos; o turbo-hélice passa 0,40 MB do teto dele), a
+  escada do pátio na porta aberta do jato regional e o nariz enterrado fora da pista ("O que o dono decide" de cada parte, no doc 13).
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens

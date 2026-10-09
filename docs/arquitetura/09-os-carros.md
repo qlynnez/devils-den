@@ -596,6 +596,11 @@ os trens e as máquinas do terminal (Composicoes) e os carros das vagas (Vagas).
   vez só (a Pegada dela com os raios, só nas colunas da seção: `Pegada.celulasComRaios` com a janela), e só a que pode encostar
   (⛑ 08/10/2026, a revisão do M4A2a: refazia a Pegada de cada vizinha para cada célula, de 46 a 143 ms por seção quebrada; agora
   ~2,5 ms, o AvioesBaseTest mede).
+- **Os aviões nos aeroportos** (desde o M4A2e2 e a integração do M4A2, 08/10/2026; [[13-os-avioes]]): as seções das seis famílias (o
+  jato médio, o teco-teco, o bimotor, o turbo-hélice, o jato regional e o jato largo), as PEÇAS SOLTAS dos aviões (os 8 tipos `PECA_*`
+  de avião: a roda, as pernas, as poltronas, o contêiner, o painel, a porta e o escombro, a categoria PECA, como o truque solto) e os
+  BLOCOS MIÚDOS (`BlocoMiudo`: a mala e a chapa retorcida, sem item) entram pelo `Estacionar` como os outros veículos, na conta do
+  `Avioes` (um dono por célula, nada encostado).
 
 ### Como entram no mundo (Estacionar, Estrada.DEPOIS)
 As Ruínas chamam, no fim da construção de cada chunk (depois das estradas, dos prédios e do
@@ -661,7 +666,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com a guarda do quadro e as variantes da pintura 2: [[13-os-avioes]], "O desenho".
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 41 `.bbmodel` (desde 08/10/2026, com as 10 seções de avião: [[13-os-avioes]]) e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 87 `.bbmodel` (os 31 veículos; desde 08/10/2026, as 48 seções de avião das seis famílias e as 8 peças soltas dos aviões: [[13-os-avioes]]) e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.

@@ -108,8 +108,15 @@ final class CenasDosAvioes {
 		final Cena cena;
 		final int lugar;
 		final List<Montagem.Parte> partes;
+		/** A pintura: o esquema da companhia, ou a particular (o teco-teco e o bimotor: Intermunicipais.PARTICULARES), e as cores. */
 		PinturasDeAviao.Esquema esquema;
+		Intermunicipais.Particular particular;
 		int[] cores;
+		/**
+		 * O que varia nas famílias do intermunicipal (a hélice inteira, torta ou que falta, a polaina, os tanques, a porta do pequeno, a
+		 * lona rasgada, a escada do turbo-hélice no D0: Intermunicipais.acabamento), ou null nas outras.
+		 */
+		Function<Montagem.Parte, Montagem.Acabamento> variacoes;
 		int ferrugem;
 		int vidro;
 		int rodas;
@@ -133,18 +140,34 @@ final class CenasDosAvioes {
 			this.lugar = lugar;
 			this.partes = Montagem.partes(f, n, ponta, semente);
 		}
+
+		/** O nome da pintura (o esquema da companhia ou a particular: a contagem e a câmera). */
+		String pintura() {
+			return this.particular != null ? this.particular.nome() : this.esquema.nome();
+		}
 	}
 
 	/**
 	 * A FICHA de um avião: a pintura pelo sal da ficha (0xCA77_0014), o estado pelo das cenas (o grau, o fogo, as rodas, os amassados de
 	 * parado, a porta), as contas dos destroços pelo deles (0xCA77_0015). Todos os sorteios saem sempre (a sequência não muda pelo lugar).
+	 * O teco-teco e o bimotor levam as pinturas PARTICULARES (as companhias são dos aviões de linha) e a porta deles é a do intermunicipal;
+	 * toda família do intermunicipal leva as variações dele (Intermunicipais.acabamento: a hélice, a polaina, os tanques, a lona, a escada).
+	 * ⛑ 08/10/2026, a integração do M4A2: as cenas foram feitas com o jato_medio só, e as famílias pequenas saíam sem hélice (a Montagem
+	 * não liga a hélice: é o acabamento do intermunicipal), pintadas como as companhias.
 	 */
 	static Ficha ficha(Mesa m, FamiliaDeAviao f, int n, boolean ponta, long semente, int grau, boolean fogo, Cena cena, int lugar) {
 		Ficha fi = new Ficha(f, n, ponta, semente, grau, fogo, cena, lugar);
 		SplittableRandom qp = new SplittableRandom(Povoados.mistura(semente ^ Montagem.SAL_FICHA));
-		fi.esquema = PinturasDeAviao.escolher(m.internacional ? PinturasDeAviao.Classe.INTERNACIONAL : PinturasDeAviao.Classe.REGIONAL, m.mundo,
-				m.corDaCidade, qp);
-		fi.cores = PinturasDeAviao.cores(fi.esquema, qp);
+		PinturasDeAviao.Classe classe = m.internacional ? PinturasDeAviao.Classe.INTERNACIONAL : PinturasDeAviao.Classe.REGIONAL;
+		boolean intermunicipal = Intermunicipais.daFamilia(f);
+		if (intermunicipal && !Intermunicipais.TURBOELICE.equals(f.id())) {
+			fi.particular = Intermunicipais.escolherParticular(Intermunicipais.TECO_TECO.equals(f.id()) && n == Intermunicipais.BEQUILHA, qp);
+			fi.cores = Intermunicipais.cores(fi.particular, qp);
+		} else {
+			fi.esquema = PinturasDeAviao.escolher(classe, m.mundo, m.corDaCidade, qp);
+			fi.cores = PinturasDeAviao.cores(fi.esquema, qp);
+		}
+		fi.variacoes = intermunicipal ? Intermunicipais.acabamento(f, n, semente, grau, fogo, classe, m.corDaCidade, m.mundo) : null;
 		SplittableRandom qe = new SplittableRandom(Povoados.mistura(semente ^ Avioes.SAL_CENAS));
 		fi.ferrugem = PinturasDeAviao.ferrugem(grau, fogo, qe);
 		int vidro = PinturasDeAviao.vidro(grau, qe);
@@ -158,7 +181,8 @@ final class CenasDosAvioes {
 		boolean escorregador = qe.nextDouble() < ESCORREGADOR;
 		boolean caida = qe.nextDouble() < PORTA_CAIDA;
 		boolean tanque = qe.nextDouble() < TANQUE;
-		fi.portaAberta = grau <= 1 && aberta;
+		// a porta 1E dos aviões de linha (a do pequeno é a do intermunicipal: as variações)
+		fi.portaAberta = grau <= 1 && aberta && fi.particular == null;
 		fi.escorregador = fi.portaAberta && escorregador;
 		fi.portaCaida = cena == Cena.POSICAO && grau <= 1 && caida;
 		fi.tanque = cena == Cena.POSICAO && grau == 0 && !fogo && tanque;
@@ -249,7 +273,6 @@ final class CenasDosAvioes {
 	static Function<Montagem.Parte, Montagem.Acabamento> acabamento(Ficha fi) {
 		return p -> {
 			Papel papel = p.secao().papel();
-			PinturasDeAviao.Pintura t = PinturasDeAviao.daSecao(fi.esquema, fi.cores, papel);
 			SplittableRandom q = new SplittableRandom(Povoados.mistura(fi.semente ^ (p.ordem() + 1L) * 0x632BE59BD9B4E019L));
 			double u = q.nextDouble();
 			boolean mais = q.nextBoolean();
@@ -260,8 +283,21 @@ final class CenasDosAvioes {
 				ferr = Math.max(1, Math.min(3, ferr + (mais ? 1 : -1)));
 			}
 			int vid = papel == Papel.TONEL && uv >= 0.60 && !fi.fogo ? outro : fi.vidro;
-			int cor = fi.fogo ? PinturasDeAviao.queimada(t.cor()) : t.cor();
-			int cor2 = t.cor2() < 0 ? -1 : fi.fogo ? PinturasDeAviao.queimada(t.cor2()) : t.cor2();
+			int cor;
+			int cor2;
+			int variante;
+			if (fi.particular != null) {
+				cor = fi.cores[0];
+				cor2 = fi.cores[1];
+				variante = Intermunicipais.varianteDaParte(fi.particular, papel, q);
+			} else {
+				PinturasDeAviao.Pintura t = PinturasDeAviao.daSecao(fi.esquema, fi.cores, papel);
+				cor = t.cor();
+				cor2 = t.cor2();
+				variante = t.variante();
+			}
+			cor = fi.fogo ? PinturasDeAviao.queimada(cor) : cor;
+			cor2 = cor2 < 0 ? -1 : fi.fogo ? PinturasDeAviao.queimada(cor2) : cor2;
 			int aberta = -1;
 			int faltando = -1;
 			int extras = 0;
@@ -274,14 +310,37 @@ final class CenasDosAvioes {
 				}
 			}
 			int am = fi.amassados.getOrDefault(p.ordem(), 0);
+			if (fi.variacoes != null) {
+				// o intermunicipal: as formas dele (a hélice torta ou o capô arrancado, a lona rasgada) mandam na zona delas, os acessórios
+				// dele (a hélice, a polaina, os tanques, a escada) somam, e a porta dele (a do pequeno, a de trás do turbo-hélice) manda
+				Montagem.Acabamento v = fi.variacoes.apply(p);
+				for (Amassado.Zona z : Amassado.Zona.values()) {
+					int forma = Amassado.forma(v.amassado(), z);
+					am = forma != 0 ? Amassado.com(am, z, forma) : am;
+				}
+				extras |= v.extrasMais();
+				if (v.portaAberta() >= 0 || v.portaFaltando() >= 0) {
+					aberta = v.portaAberta();
+					faltando = v.portaFaltando();
+				}
+			}
 			if (fi.esmagado && (papel == Papel.TONEL || papel == Papel.TONEL_ASA || papel == Papel.NARIZ)) {
 				am = com(am, p, Amassado.Zona.TETO, "afundado");
 			}
 			if (fi.esmagado && papel == Papel.DERIVA) {
 				am = com(am, p, Amassado.Zona.TETO, "topo_partido");
 			}
-			return new Montagem.Acabamento(cor, cor2, t.variante(), ferr, vid, fi.rodas, am, aberta, faltando, extras, 0);
+			return new Montagem.Acabamento(cor, cor2, variante, ferr, vid, fi.rodas, am, aberta, faltando, extras, 0);
 		};
+	}
+
+	/**
+	 * O acabamento COERENTE (Intermunicipais.coerente, em toda família: o que a cena mexe não deixa um acessório sem a peça de que ele
+	 * depende; a polaina sai com o trem inteiro, a hélice do teco-teco com o capô arrancado). Quem monta um grupo nas cenas passa por aqui
+	 * depois da última mudança (⛑ 08/10/2026, a integração do M4A2; nos aviões de linha nada muda: eles não têm esses acessórios).
+	 */
+	static Function<Montagem.Parte, Montagem.Acabamento> coerente(Function<Montagem.Parte, Montagem.Acabamento> ac) {
+		return p -> Intermunicipais.coerente(p, ac.apply(p));
 	}
 
 	/** Os bits dos acessórios pelo nome (os que o tipo não tem: 0). */
@@ -330,28 +389,12 @@ final class CenasDosAvioes {
 	}
 
 	/**
-	 * Os apoios das rodas do avião de rodas (os da família com o y no chão do D0): três, a roda da frente e as principais de cada lado (o
-	 * truque do widebody tem mais: a da frente, a mais à esquerda e a mais à direita).
+	 * Os apoios das rodas do avião de rodas: os 3 da família (FamiliaDeAviao.apoiosDeRodas: a roda do nariz, ou a da cauda na bequilha, e
+	 * as principais). ⛑ 08/10/2026, a integração do M4A2: eram os apoios com o y no chão do D0 (y < 0,5), e a bequilha do teco-teco (a
+	 * roda da cauda a 16,4 px) ficava com 2: a pose pelos 3 apoios lia o terceiro fora da lista (o AvioesTest caía no @BeforeAll).
 	 */
 	static List<String> apoiosDasRodas(FamiliaDeAviao f, int n) {
-		List<FamiliaDeAviao.Apoio> rodas = new ArrayList<>();
-		for (FamiliaDeAviao.Apoio a : f.apoios(n)) {
-			if (a.y() < 0.5) {
-				rodas.add(a);
-			}
-		}
-		if (rodas.size() <= 3) {
-			return rodas.stream().map(FamiliaDeAviao.Apoio::nome).toList();
-		}
-		FamiliaDeAviao.Apoio frente = rodas.get(0);
-		FamiliaDeAviao.Apoio esq = rodas.get(0);
-		FamiliaDeAviao.Apoio dir = rodas.get(0);
-		for (FamiliaDeAviao.Apoio a : rodas) {
-			frente = a.z() < frente.z() ? a : frente;
-			esq = a.x() < esq.x() ? a : esq;
-			dir = a.x() > dir.x() ? a : dir;
-		}
-		return List.of(frente.nome(), esq.nome(), dir.nome());
+		return f.apoiosDeRodas(n);
 	}
 
 	// ================================================================================================ o lugar
@@ -548,6 +591,18 @@ final class CenasDosAvioes {
 	 */
 	static boolean deRodas(Mesa m, Ficha fi, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac, List<String> apoios,
 			List<String> ausentes, double[] baixar, double x, double z, float rumo, Contexto ctx, String jeito, Montagem.Parte motorCaido) {
+		return deRodas(m, fi, partes, ac, apoios, ausentes, baixar, x, z, rumo, ctx, jeito, motorCaido, PoseNosApoios.Faixa.PARADO);
+	}
+
+	/**
+	 * O mesmo, na faixa de ângulos dada (o CAPOTADO dos pequenos: de rodas para cima). O acabamento passa pelo coerente; a ESCADA
+	 * EMBUTIDA do jato regional liga na pose final (escadaEmbutida), e o que desce ao chão sem a caixa da colisão (o escorregador e a
+	 * escada embutida) entra no lote como a caixa livre dele (semCaixa: nada se põe ali, nem os veículos do pátio).
+	 */
+	static boolean deRodas(Mesa m, Ficha fi, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> acDaCena, List<String> apoios,
+			List<String> ausentes, double[] baixar, double x, double z, float rumo, Contexto ctx, String jeito, Montagem.Parte motorCaido,
+			PoseNosApoios.Faixa faixa) {
+		Function<Montagem.Parte, Montagem.Acabamento> ac = coerente(acDaCena);
 		List<double[]> guardas = new ArrayList<>(PoseNosApoios.guardas(partes, ac));
 		if (baixar != null) {
 			// o pneu murcho: o apoio sobe 'baixar' no avião, e o fundo das caixas do trem (o pneu cheio da colisão) ficaria abaixo dele e
@@ -561,12 +616,16 @@ final class CenasDosAvioes {
 		}
 		Map<String, double[]> pontos = pontos(fi.f, fi.n, apoios, baixar, guardas);
 		for (double[] dl : DESLIZES) {
-			PoseNosApoios.Resultado r = PoseNosApoios.resolver(fi.f, fi.n, apoios, ausentes, baixar, guardas, m.chao, x + dl[0], z + dl[1], rumo,
-					PoseNosApoios.Faixa.PARADO);
+			PoseNosApoios.Resultado r = PoseNosApoios.resolver(fi.f, fi.n, apoios, ausentes, baixar, guardas, m.chao, x + dl[0], z + dl[1], rumo, faixa);
 			List<double[]> noChao = apoiosNoChao(m, r, pontos, ctx);
 			if (noChao == null) {
 				m.recusa("apoio_fora_do_chao_firme");
 				continue;
+			}
+			if (faixa != PoseNosApoios.Faixa.PARADO && !r.naFaixa()) {
+				// o capotado que a troca dos apoios devolveu de rodas não é o jeito sorteado
+				m.recusa("pose_fora_da_faixa");
+				return false;
 			}
 			if ("sentado_na_cauda".equals(jeito) && (r.pose().inclinacao() < 5 || r.pose().inclinacao() > 15)) {
 				m.recusa("cauda_inclinada_demais");
@@ -593,9 +652,17 @@ final class CenasDosAvioes {
 				}
 				noChao = descidos;
 			}
+			Function<Montagem.Parte, Montagem.Acabamento> acFinal = escadaEmbutida(m, fi, partes, ac, pose, ctx);
 			Lote l = new Lote(m.chao);
 			double[] centro = Montagem.centro(fi.f, fi.n, pose);
-			l.grupo(carros(fi, partes, pose, ac), ordens(partes), centro);
+			List<Carro> cs = carros(fi, partes, pose, acFinal);
+			l.grupo(cs, ordens(partes), centro);
+			for (Carro c : cs) {
+				CaixaAlta livre = semCaixa(c);
+				if (livre != null) {
+					l.semCaixa.add(livre);
+				}
+			}
 			String motivo = Avioes.caber(m, l, 0, ctx);
 			if (motivo != null) {
 				// deslizar só ajuda o bloco do meio e a listra (as colunas da beira mudam com um quarto de bloco): o que encosta noutro avião
@@ -623,7 +690,7 @@ final class CenasDosAvioes {
 				pecasPerto(m, l, fi, centro, meioComprimento(fi.f, fi.n), PECAS_D1, false, ctx);
 			}
 			fogo(l, fi, pose, ctx);
-			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, m.chao.altura(soleira[0], soleira[2]), noChao);
+			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, m.chao.altura(soleira[0], soleira[2]), noChao, portaAberta(partes, acFinal));
 			if (Avioes.por(m, l, a, ctx)) {
 				return true;
 			}
@@ -631,16 +698,105 @@ final class CenasDosAvioes {
 		return false;
 	}
 
+	/** A porta 1E (a do nariz) ficou aberta no acabamento final (aberta e não faltando)? */
+	static boolean portaAberta(List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac) {
+		Montagem.Parte nariz = parte(partes, Papel.NARIZ, 0);
+		if (nariz == null) {
+			return false;
+		}
+		Montagem.Acabamento a = ac.apply(nariz);
+		return a.portaAberta() == 0 && a.portaFaltando() != 0;
+	}
+
+	/**
+	 * A ESCADA EMBUTIDA do jato regional (FamiliasNacionais.comEscada: em metade das portas 1E abertas, com o trem do nariz de pé, sem o
+	 * escorregador e com o pé dela no chão da pose), na pose final do avião de rodas. O sorteio é o do sal da escada (Avioes.SAL_ESCADA:
+	 * a mesma conta a cada deslize, sem gastar o dos destroços). Ela não tem caixa: liga só se o desenho do avião continua encostado no
+	 * chão como estava (a descida com ela a menos de 1e-4: o pé dela não vira o ponto mais baixo do avião; o comEscada aceita o pé a até
+	 * PE_NO_CHAO). Nas outras famílias, o acabamento como está. ⛑ 08/10/2026, a integração do M4A2: as cenas nunca ligavam a escada da
+	 * parte c (o AvioesTest: em 187 jatos regionais de rodas com a porta aberta, 91 escadas).
+	 */
+	static Function<Montagem.Parte, Montagem.Acabamento> escadaEmbutida(Mesa m, Ficha fi, List<Montagem.Parte> partes,
+			Function<Montagem.Parte, Montagem.Acabamento> ac, Montagem.Pose pose, Contexto ctx) {
+		Montagem.Parte nariz = parte(partes, Papel.NARIZ, 0);
+		if (nariz == null || nariz.tipo().bit(FamiliasNacionais.ACESSORIO_DA_ESCADA) == 0) {
+			return ac;
+		}
+		Montagem.Acabamento antes = ac.apply(nariz);
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(fi.semente ^ Avioes.SAL_ESCADA));
+		Montagem.Acabamento comEscada = FamiliasNacionais.comEscada(nariz, antes, fi.n, pose, m.chao, q);
+		if (comEscada == antes) {
+			return ac;
+		}
+		Function<Montagem.Parte, Montagem.Acabamento> com = p -> p == nariz ? comEscada : ac.apply(p);
+		double d = descida(m, carros(fi, partes, pose, com), ctx);
+		return !Double.isNaN(d) && Math.abs(d) <= 1e-4 ? com : ac;
+	}
+
+	/**
+	 * A CAIXA LIVRE do que desce ao chão sem a caixa da colisão (o escorregador da porta 1E e a escada embutida do jato regional): o
+	 * retângulo dos cubos desenhados deles no rumo da seção, do chão ao alto deles, ou null. Nada se põe ali: nem as peças e os outros
+	 * aviões (Avioes.encostaNaCaixa), nem os veículos do pátio (o NoAeroporto lê a caixa nas caixasDasPosicoes). ⛑ 08/10/2026, a
+	 * integração do M4A2: o veículo do pátio e a peça solta podiam ficar dentro da lona e da escada (sem caixa, nada as via).
+	 */
+	static CaixaAlta semCaixa(Carro c) {
+		int bits = 0;
+		for (String n : SEM_CAIXA) {
+			bits |= c.tipo().bit(n);
+		}
+		if ((c.extras() & bits) == 0) {
+			return null;
+		}
+		double[] f = Trens.frente(c.rumo());
+		double[] r = Trens.direita(f);
+		double fMin = Double.MAX_VALUE;
+		double fMax = -Double.MAX_VALUE;
+		double rMin = Double.MAX_VALUE;
+		double rMax = -Double.MAX_VALUE;
+		double y0 = Double.MAX_VALUE;
+		double y1 = -Double.MAX_VALUE;
+		try {
+			for (DesenhoDoModelo.Cubo k : DesenhoDoModelo.cubos(c.tipo())) {
+				String e = k.extra();
+				if (e == null || (c.tipo().bit(e.substring(6)) & bits) == 0 || !DesenhoDoModelo.desenhado(k, c)) {
+					continue;
+				}
+				for (double[] p : k.cantos()) {
+					double[] w = DesenhoDoModelo.noMundo(c, p);
+					double pf = (w[0] - c.x()) * f[0] + (w[2] - c.z()) * f[1];
+					double pr = (w[0] - c.x()) * r[0] + (w[2] - c.z()) * r[1];
+					fMin = Math.min(fMin, pf);
+					fMax = Math.max(fMax, pf);
+					rMin = Math.min(rMin, pr);
+					rMax = Math.max(rMax, pr);
+					y0 = Math.min(y0, w[1]);
+					y1 = Math.max(y1, w[1]);
+				}
+			}
+		} catch (java.io.IOException | RuntimeException e) {
+			return null;
+		}
+		if (fMin > fMax) {
+			return null;
+		}
+		double cf = (fMin + fMax) / 2;
+		double cr = (rMin + rMax) / 2;
+		return new CaixaAlta(new Trens.Caixa(c.x() + f[0] * cf + r[0] * cr, c.z() + f[1] * cf + r[1] * cr, f[0], f[1], (fMax - fMin) / 2,
+				(rMax - rMin) / 2), y0, y1);
+	}
+
+	/** Os acessórios que descem ao chão sem a caixa da colisão (o desenho sem a parede: semCaixa). */
+	static final List<String> SEM_CAIXA = List.of("escorregador", FamiliasNacionais.ACESSORIO_DA_ESCADA);
+
 	/**
 	 * O resumo do avião (Avioes.Aviao), com os apoios no mundo e a porta 1E aberta (a do acabamento: aberta e não caída; o escorregador só
 	 * vem com ela).
 	 */
 	static Aviao resumo(Mesa m, Ficha fi, String jeito, double[] centro, float rumo, double[] soleira, double[] fora, double chaoDaPorta,
-			List<double[]> apoios) {
+			List<double[]> apoios, boolean portaAberta) {
 		// o esmagado (o hangar desabado) leva o prefixo no jeito: a câmera e a contagem o acham
-		return new Aviao(-1, fi.cena, fi.lugar, fi.f.id(), fi.n, fi.grau, fi.fogo, fi.esmagado ? "esmagado_" + jeito : jeito, fi.esquema.nome(),
-				fi.ferrugem, centro, rumo, soleira, fi.portaAberta && !fi.portaCaida, fora, chaoDaPorta, apoios == null ? List.of() : List.copyOf(apoios),
-				0, 0);
+		return new Aviao(-1, fi.cena, fi.lugar, fi.f.id(), fi.n, fi.grau, fi.fogo, fi.esmagado ? "esmagado_" + jeito : jeito, fi.pintura(),
+				fi.ferrugem, centro, rumo, soleira, portaAberta, fora, chaoDaPorta, apoios == null ? List.of() : List.copyOf(apoios), 0, 0);
 	}
 
 	/** O fogo da cena (não no acidente: o dele é da planta): o centro no tonel da asa, o raio pela envergadura (de 5 a 25). */
@@ -688,20 +844,31 @@ final class CenasDosAvioes {
 		return null;
 	}
 
-	/** Um jeito do D1, se a família tem o que ele pede. */
+	/**
+	 * Um jeito do D1, se a família tem o que ele pede (os apoios, as partes e o trem de cada família: ⛑ 08/10/2026, a integração do
+	 * M4A2, as cenas foram feitas para o jato_medio, e o trem dos pequenos é outro):
+	 * <ul>
+	 * <li>o NARIZ NO CHÃO pede o trem do nariz na frente (a bequilha não tem: a "roda_nariz" dela é a da cauda) e o "trem_quebrado" no
+	 * nariz (no triciclo do teco-teco, o trem todo fica na cabine, e o quebrado é a perna do nariz);</li>
+	 * <li>a PERNA QUEBRADA é o "trem_quebrado_e" ou o "_d" do tonel da asa (o jato, o turbo-hélice e o bimotor); na bequilha, o
+	 * "trem_quebrado" da cabine, só a esquerda (o cavalo-de-pau: Intermunicipais.quebraAPernaEsquerdaNaCabine); o triciclo não tem;</li>
+	 * <li>SENTADO NA CAUDA pede o trem do nariz na frente (a bequilha já fica de nariz para cima nas rodas);</li>
+	 * <li>o MOTOR CAÍDO pede um motor do lado (o teco-teco não tem).</li>
+	 * </ul>
+	 */
 	static boolean noJeito(Mesa m, Ficha fi, int jeito, boolean esquerda, boolean rachado, double x, double z, float rumo, Contexto ctx) {
 		Function<Montagem.Parte, Montagem.Acabamento> base = acabamento(fi);
 		FamiliaDeAviao f = fi.f;
 		int n = fi.n;
 		List<String> rodas = apoiosDasRodas(f, n);
+		boolean bequilha = f.deBequilha(n);
 		double[] baixar = fi.rodas == 1 ? new double[] {1.5, 1.5, 1.5} : null;
 		Montagem.Parte nariz = parte(fi.partes, Papel.NARIZ, 0);
 		Montagem.Parte asa = parte(fi.partes, Papel.TONEL_ASA, 0);
 		switch (jeito) {
 			case 0 -> {
 				// o nariz no chão: o trem do nariz quebrado, o radome e as rodas principais
-				if (nariz == null || nariz.tipo().bit("trem_quebrado") == 0 || f.apoio(n, "radome") == null || f.apoio(n, "roda_nariz") == null
-						|| f.apoio(n, "principal_e") == null || f.apoio(n, "principal_d") == null) {
+				if (bequilha || nariz == null || nariz.tipo().bit("trem_quebrado") == 0 || f.apoio(n, "radome") == null) {
 					return false;
 				}
 				Function<Montagem.Parte, Montagem.Acabamento> ac = p -> {
@@ -717,10 +884,15 @@ final class CenasDosAvioes {
 						NOMES_D1[0], null);
 			}
 			case 1 -> {
-				// uma perna principal quebrada: a asa (a nacele ou a ponta) desce daquele lado
-				String lado = esquerda ? "e" : "d";
-				String outro = esquerda ? "d" : "e";
-				if (asa == null || asa.tipo().bit("trem_quebrado_" + lado) == 0 || f.apoio(n, "roda_nariz") == null || f.apoio(n, "principal_" + outro) == null) {
+				// uma perna principal quebrada: a asa (a nacele ou a ponta) desce daquele lado; a perna é a do tonel da asa, ou, na bequilha, a
+				// mola esquerda da cabine
+				boolean naCabine = Intermunicipais.quebraAPernaEsquerdaNaCabine(f, n) && nariz != null && nariz.tipo().bit("trem_quebrado") != 0;
+				String lado = naCabine || esquerda ? "e" : "d";
+				String outro = lado.equals("e") ? "d" : "e";
+				Montagem.Parte quebra = naCabine ? nariz : asa;
+				String inteira = naCabine ? "trem" : "trem_" + lado;
+				String quebrada = naCabine ? "trem_quebrado" : "trem_quebrado_" + lado;
+				if (quebra == null || quebra.tipo().bit(quebrada) == 0) {
 					return false;
 				}
 				String desce = f.apoio(n, "nacele_" + lado) != null ? "nacele_" + lado : "ponta_" + lado;
@@ -729,8 +901,8 @@ final class CenasDosAvioes {
 				}
 				Function<Montagem.Parte, Montagem.Acabamento> ac = p -> {
 					Montagem.Acabamento a = base.apply(p);
-					if (p == asa) {
-						a = a.comExtras(bits(p.tipo(), "trem_quebrado_" + lado), bits(p.tipo(), "trem_" + lado));
+					if (p == quebra) {
+						a = a.comExtras(bits(p.tipo(), quebrada), bits(p.tipo(), inteira));
 					}
 					return a;
 				};
@@ -740,7 +912,7 @@ final class CenasDosAvioes {
 			}
 			case 2 -> {
 				// sentado na cauda: as rodas principais e o cone de cauda (o nariz para cima, de 5 a 15 graus)
-				if (f.apoio(n, "cone_cauda") == null || f.apoio(n, "principal_e") == null || f.apoio(n, "principal_d") == null) {
+				if (bequilha || f.apoio(n, "cone_cauda") == null) {
 					return false;
 				}
 				Montagem.Parte cauda = parte(fi.partes, Papel.CAUDA, 0);
@@ -788,6 +960,15 @@ final class CenasDosAvioes {
 
 	/** As peças da cena: o tipo e o jeito de cada uma (a rolagem, as rodas, os acessórios, a cor). */
 	record Pedido(TipoDeCarro tipo, float rolagem, int rodas, int extras, int cor) {
+	}
+
+	/**
+	 * As peças soltas são de avião de linha (a roda de 1,1 m, a perna, a porta com o escorregador, as poltronas de 3, o contêiner, o painel
+	 * de 2,5 m): os pequenos (as PEQUENAS: o teco-teco e o bimotor) ficam sem elas, só com os miúdos e as seções deles (⛑ 08/10/2026, a
+	 * integração do M4A2; proposta do agente). O sorteio das peças sai do mesmo jeito (a sequência não muda).
+	 */
+	static boolean semPecas(Ficha fi) {
+		return Avioes.PEQUENAS.contains(fi.f.id());
 	}
 
 	/** Uma peça sorteada ('perto': as do D1, a roda, a porta e o painel; senão, do destroço). */
@@ -936,6 +1117,9 @@ final class CenasDosAvioes {
 	 */
 	static void pecasPerto(Mesa m, Lote l, Ficha fi, double[] centro, double meio, int[] quantos, boolean largo, Contexto ctx) {
 		SplittableRandom q = new SplittableRandom(fi.q.nextLong());
+		if (semPecas(fi)) {
+			return;
+		}
 		int n = quantos[0] + q.nextInt(quantos[1] - quantos[0] + 1);
 		for (int k = 0; k < n; k++) {
 			Pedido p = pedido(fi, q, fi.grau <= 1, largo);
@@ -1089,8 +1273,8 @@ final class CenasDosAvioes {
 			double raio, Contexto ctx) {
 		FamiliaDeAviao.Secao s = p.secao();
 		FamiliaDeAviao.Secao noMeio = new FamiliaDeAviao.Secao(s.papel(), s.tipo(), 0, 0, 0, s.rolagem(), s.lado(), s.viravel());
-		Carro solta = Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), new Montagem.Pose(0, 0, 0, rumo, incl, rol), a,
-				fi.semente);
+		Carro solta = Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), new Montagem.Pose(0, 0, 0, rumo, incl, rol),
+				Intermunicipais.coerente(p, a), fi.semente);
 		double[] pts = desenho(solta);
 		int vezes = (int) Math.max(1, Math.ceil(raio / 0.6));
 		for (int vez = 0; vez <= vezes; vez++) {
@@ -1305,16 +1489,25 @@ final class CenasDosAvioes {
 	 * O D2 PARTIDO: a fuselagem partida numa junta (em 30%, em duas); o grupo do tonel da asa (com as asas e os motores) fica no lugar,
 	 * os outros escorregam para trás (ao longo de 'dir', o caminho de onde o avião veio) de 1 a 8 blocos, girados de 5 a 35 graus; todos
 	 * de barriga (sem o trem), as pontas da quebra rasgadas e sem a cinta. Às vezes um motor solto para trás (40% de cada) e a asa de fora
-	 * de um lado (25%). De 2 a 6 peças e de 2 a 6 miúdos. A família de uma seção de fuselagem só (o teco-teco) fica "capotada" (a seção
-	 * solta virada) ou com a asa solta. Tenta 5 vezes os afastamentos.
+	 * de um lado (25%). De 2 a 6 peças e de 2 a 6 miúdos. A família de uma seção de fuselagem só fica "capotada" (a seção solta virada)
+	 * ou com a asa solta. Tenta 5 vezes os afastamentos.
+	 * <p>
+	 * ⛑ 08/10/2026, a integração do M4A2: a fuselagem vai da frente para trás pelo z de cada seção (nos pequenos, a asa inteira, que é o
+	 * tonel da asa, vem antes da cabine na lista da família: o desempate do dono da célula), e os pequenos (o teco-teco e o bimotor: as
+	 * PEQUENAS) capotam em CAPOTADO das vezes (capotado: o virado pelo vento, de rodas para cima no topo das asas e da deriva; a parte b,
+	 * a crítica do M4A2, 10), antes de partir.
 	 */
 	static boolean partido(Mesa m, Ficha fi, double x, double z, float rumo, double[] dir, Contexto ctx) {
+		if (Avioes.PEQUENAS.contains(fi.f.id()) && fi.q.nextDouble() < CAPOTADO && capotado(m, fi, x, z, rumo, ctx)) {
+			return true;
+		}
 		List<Montagem.Parte> fus = new ArrayList<>();
 		for (Montagem.Parte p : fi.partes) {
 			if (p.secao().papel().daFuselagem()) {
 				fus.add(p);
 			}
 		}
+		fus.sort((a, b) -> Double.compare(a.secao().z(), b.secao().z()));
 		if (fus.size() < 2) {
 			return solto(m, fi, x, z, rumo, ctx);
 		}
@@ -1383,7 +1576,7 @@ final class CenasDosAvioes {
 			int ordemGrupo = 0;
 			for (List<Montagem.Parte> g : grupos) {
 				boolean comAsa = g.contains(asa) || asa == null && ordemGrupo == 0;
-				Function<Montagem.Parte, Montagem.Acabamento> ac = deBarriga(fi, g, quebras, fus);
+				Function<Montagem.Parte, Montagem.Acabamento> ac = coerente(deBarriga(fi, g, quebras, fus));
 				double[] c = corpo(g);
 				double tx;
 				double tz;
@@ -1442,7 +1635,7 @@ final class CenasDosAvioes {
 				secaoSolta(m, l, fi, p, a, giroSolta[0], giroSolta[1], giroSolta[2], sx, sz, 8, ctx);
 			}
 			escombros(m, l, fi, 0, l.tamanho(), ctx);
-			pecasPerto(m, l, fi, centroPrincipal, meioComprimento(fi.f, fi.n), PECAS_D2, "jato_largo".equals(fi.f.id()), ctx);
+			pecasPerto(m, l, fi, centroPrincipal, meioComprimento(fi.f, fi.n), PECAS_D2, FamiliasInternacionais.JATO_LARGO.equals(fi.f.id()), ctx);
 			SplittableRandom qm = new SplittableRandom(q.nextLong());
 			int nm = MIUDOS_D2[0] + qm.nextInt(MIUDOS_D2[1] - MIUDOS_D2[0] + 1);
 			List<double[]> pts = new ArrayList<>();
@@ -1453,7 +1646,7 @@ final class CenasDosAvioes {
 			}
 			miudos(m, l, qm, pts, ctx);
 			fogo(l, fi, principal, ctx);
-			Aviao a = resumo(m, fi, "partido", centroPrincipal, r0, null, null, Double.NaN, null);
+			Aviao a = resumo(m, fi, "partido", centroPrincipal, r0, null, null, Double.NaN, null, false);
 			if (Avioes.por(m, l, a, ctx)) {
 				return true;
 			}
@@ -1522,7 +1715,9 @@ final class CenasDosAvioes {
 			Papel papel = p.secao().papel();
 			int am = a.amassado();
 			int i = fus.indexOf(p);
-			int menos = bits(p.tipo(), "trem", "trem_e", "trem_d", "trem_quebrado");
+			// sem o trem, sem as escadas que descem ao chão (a do turbo-hélice e a embutida do jato regional: a cena que tira o trem tira a
+			// escada, a regra da parte b)
+			int menos = bits(p.tipo(), "trem", "trem_e", "trem_d", "trem_quebrado", "escada", FamiliasNacionais.ACESSORIO_DA_ESCADA);
 			int mais = papel == Papel.TONEL_ASA ? bits(p.tipo(), "trem_quebrado_e", "trem_quebrado_d") : 0;
 			if (i >= 0) {
 				if (quebras.contains(i)) {
@@ -1596,11 +1791,14 @@ final class CenasDosAvioes {
 			}
 		}
 		int menos = bits(p.tipo(), "cinta_frente", "cinta_tras", "trem", "trem_e", "trem_d", "trem_quebrado", "trem_quebrado_e", "trem_quebrado_d",
-				"escorregador");
+				"escorregador", "escada", FamiliasNacionais.ACESSORIO_DA_ESCADA);
 		if (papel == Papel.ASA_EXT && q.nextBoolean()) {
 			menos |= bits(p.tipo(), "ponta_curva_cima", "ponta_curva_baixo");
 		}
-		return new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, p.tipo().filtrar(am), -1, -1, 0, menos);
+		// os acessórios do acabamento que ficam com a seção (a hélice do intermunicipal, os tanques das pontas: a que faltava continua
+		// faltando; ⛑ 08/10/2026, a integração do M4A2: sem eles, todo motor solto saía sem a hélice)
+		return new Montagem.Acabamento(a.cor(), a.cor2(), a.variante(), a.ferrugem(), a.vidro(), 2, p.tipo().filtrar(am), -1, -1,
+				a.extrasMais() & ~menos, menos);
 	}
 
 	/**
@@ -1625,6 +1823,42 @@ final class CenasDosAvioes {
 		return new float[] {r, incl, rol};
 	}
 
+	/** A chance do D2 dos pequenos (as PEQUENAS) ser o CAPOTADO, antes do partido (proposta do agente; o plano, 5: "o virado pelo vento"). */
+	static final double CAPOTADO = 0.5;
+	/** Os 3 apoios do avião virado (a família os declara: o topo das asas e o da deriva; o IntermunicipalTest mede a pose). */
+	static final List<String> APOIOS_DO_CAPOTADO = List.of("topo_asa_e", "topo_asa_d", "topo_deriva");
+
+	/**
+	 * O CAPOTADO do pequeno (o teco-teco e o bimotor virados pelo vento; a parte b: o oTecoTecoCapotadoEPilonadoPelosTresApoios): o avião
+	 * inteiro de rodas para cima, pela pose dos 3 apoios no topo das asas e da deriva (a faixa CAPOTADO; o centro de massa decide se o capô
+	 * encosta), o teto da cabine afundado e a hélice torta (ou a que faltava). O pilonado (o nariz enterrado) não: ele pede o chão mole, e
+	 * aqui nada entra no chão. Sem os apoios do virado na família, não capota.
+	 */
+	static boolean capotado(Mesa m, Ficha fi, double x, double z, float rumo, Contexto ctx) {
+		for (String a : APOIOS_DO_CAPOTADO) {
+			if (fi.f.apoio(fi.n, a) == null) {
+				return false;
+			}
+		}
+		Function<Montagem.Parte, Montagem.Acabamento> base = acabamento(fi);
+		Function<Montagem.Parte, Montagem.Acabamento> ac = p -> {
+			Montagem.Acabamento a = base.apply(p);
+			Papel papel = p.secao().papel();
+			if (papel == Papel.NARIZ) {
+				a = a.comAmassado(com(a.amassado(), p, Amassado.Zona.TETO, "afundado"));
+				// a hélice da cabine (o teco-teco) torta, se ainda está lá; a que faltava, com o capô arrancado, fica
+				if (Amassado.forma(a.amassado(), Amassado.Zona.FRENTE) != AmassadoDoAviao.RADOME_ARRANCADO) {
+					a = a.comAmassado(com(a.amassado(), p, Amassado.Zona.FRENTE, "radome_rachado"));
+				}
+			}
+			if (papel == Papel.MOTOR) {
+				a = a.comAmassado(com(a.amassado(), p, Amassado.Zona.FRENTE, "bocal_amassado"));
+			}
+			return a.comPorta(-1, a.portaFaltando());
+		};
+		return deRodas(m, fi, fi.partes, ac, APOIOS_DO_CAPOTADO, List.of(), null, x, z, rumo, ctx, "capotado", null, PoseNosApoios.Faixa.CAPOTADO);
+	}
+
 	/** A família de uma seção só (o teco-teco): o D2 é a seção virada (capotada, de rodas para cima) ou de nariz no chão, solta. */
 	static boolean solto(Mesa m, Ficha fi, double x, double z, float rumo, Contexto ctx) {
 		Lote l = new Lote(m.chao);
@@ -1643,7 +1877,7 @@ final class CenasDosAvioes {
 			return false;
 		}
 		pecasPerto(m, l, fi, new double[] {x, 0, z}, meioComprimento(fi.f, fi.n), PECAS_D1, false, ctx);
-		Aviao a = resumo(m, fi, jeito, new double[] {x, m.chao.altura(x, z), z}, rumo, null, null, Double.NaN, null);
+		Aviao a = resumo(m, fi, jeito, new double[] {x, m.chao.altura(x, z), z}, rumo, null, null, Double.NaN, null, false);
 		return Avioes.por(m, l, a, ctx);
 	}
 
@@ -1752,8 +1986,8 @@ final class CenasDosAvioes {
 		}
 		// as peças ao longo do caminho (as rodas e os painéis em todo ele, as pernas no começo, as poltronas e os contêineres no fim)
 		SplittableRandom qp = new SplittableRandom(q.nextLong());
-		int np = PECAS_D3[0] + qp.nextInt(PECAS_D3[1] - PECAS_D3[0] + 1);
-		boolean largo = "jato_largo".equals(fi.f.id());
+		int np = semPecas(fi) ? 0 : PECAS_D3[0] + qp.nextInt(PECAS_D3[1] - PECAS_D3[0] + 1);
+		boolean largo = FamiliasInternacionais.JATO_LARGO.equals(fi.f.id());
 		for (int k = 0; k < np; k++) {
 			Pedido pe = pedido(fi, qp, false, largo);
 			double t = switch (pe.tipo()) {
@@ -1783,7 +2017,7 @@ final class CenasDosAvioes {
 			l.fogo = new Avioes.Fogo(principal[0], principal[1], raio, fi.semente ^ 0xF060L, ctx.hangar(), -1);
 		}
 		Aviao a = resumo(m, fi, jeito, new double[] {principal[0], m.chao.altura(principal[0], principal[1]), principal[1]}, rumo, null, null,
-				Double.NaN, null);
+				Double.NaN, null, false);
 		return Avioes.por(m, l, a, ctx);
 	}
 

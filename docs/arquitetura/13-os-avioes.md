@@ -1,7 +1,7 @@
 ---
-title: Os aviões — o mod Carros (M4A2a): a base (a seção, a montagem, o dono da célula, o desenho) e a fatia vertical (o jato_medio)
+title: Os aviões — o mod Carros (M4A2): a base (a seção, a montagem, o dono da célula, o desenho), a fatia vertical (o jato_medio), as outras cinco famílias, os aviões nos aeroportos e a integração
 atualizado: 08/10/2026
-cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas)
+cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao
 ---
 
 # Os aviões (mod Carros, M4A2a)
@@ -14,7 +14,8 @@ literal, sem nada com cara de padrão ([[nada-com-cara-de-padrao]]). O plano é 
 dele, o `docs/design/estudos/m4a2/critica.md` (onde os dois divergem, vale a crítica). O plano tem partes; **esta é a M4A2a**: a
 BASE TÉCNICA (o que toda família usa) e a FATIA VERTICAL, uma família inteira, o jato_medio (o A320 de referência, sem marca nem
 nome) nos 3 comprimentos. Ainda **não há avião nos aeroportos**: quem os põe lá é a parte e2; esta parte só deixa os pontos de
-integração na planta do aeroporto e a vitrine do devilsden_dev para ver.
+integração na planta do aeroporto e a vitrine do devilsden_dev para ver. As outras partes estão nas seções seguintes (o intermunicipal,
+o nacional, o internacional e os aviões nos aeroportos, a e2), e a junção delas em "A integração do M4A2", no fim.
 
 **Quase tudo é proposta do agente**, com os números medidos abaixo; o que o dono decide está em "O que o dono decide".
 
@@ -324,7 +325,8 @@ cada chunk. O plano é o `docs/design/estudos/m4a2/plano.md` (5, 6 e 8.3), com a
   (com um segundo na fila em 25%), a pista em 30%, fora dela em 20%, o hangar grande em 50%, a aviação geral em 55%.
 - **A família que ainda não existe cai no jato_medio** (`Avioes.familia`; as partes b, c e d registram as outras e as cenas já
   pedem pelo id). As pequenas (o teco-teco e o bimotor) não caem: sem elas, a aviação geral e o grupo de teco-tecos do hangar
-  regional ficam vazios (o jato não cabe ali). Os testes rodam para toda família registrada.
+  regional ficam vazios (o jato não cabe ali). Os testes rodam para toda família registrada. ⛑ 08/10/2026, a integração: as seis
+  famílias estão registradas, e o que cada uma pede nas cenas está em "A integração do M4A2" (abaixo).
 - **Os graus** (`CenasDosAvioes`): D0 parado (de rodas, pelos 3 apoios com as guardas; na posição, a porta 1E aberta em 30%, a porta
   caída ao pé dela em 8%, o caminhão-tanque na asa em 8%: debaixo dela onde cabe, senão ao lado da ponta); D1 avariado (o nariz no
   chão, uma perna quebrada, sentado na cauda de 5 a 15 graus ou o motor caído ao lado, e de 1 a 3 peças perto); D2 partido (a
@@ -487,7 +489,7 @@ mesma do código).
   aeroporto, e ela o mundo dela; quem calcula aviões nos testes chama o `Avioes.esquecer` no fim da classe (⛑ 08/10/2026: com as
   posições do NoAeroporto guardadas também e sem o esquecer, o build caiu sem memória depois do NoTrilhoTest; sem guardar as posições
   e com o esquecer no fim do AvioesTest e do NoAeroportoTest, as 14 classes de teste do mod passaram).
-### O internacional: o jato_largo (M4A2d, 08/10/2026)
+## O internacional: o jato_largo (M4A2d, 08/10/2026)
 A parte d do plano: a família `jato_largo`, o widebody bimotor (o 767 e o A330 de referência, sem marca nem nome), o avião dos voos
 internacionais do pedido do dono. Proposta do agente, com os números medidos abaixo; a palavra final é a foto no jogo.
 - **Onde mora:** o gerador da família é o `lab/veiculos/_jato_largo.py` (os números e as peças que mudam; a base, o casco de placas,
@@ -1003,8 +1005,9 @@ o médio 958, o longo 1.063), depois do aquecimento; até 3,7 ms com os testes d
 - **Os sais:** o da ficha e da pintura de cada seção é `Montagem.SAL_FICHA` (0xCA77_0014): os tonéis (a variante e o giro) e a
   escolha das nacionais e das internacionais do mundo (`PinturasDeAviao.salDoMundo`: o 0xCA77_0014 com o índice da lista, 1 ou 2,
   nos 32 bits de cima; ⛑ 08/10/2026, a revisão do M4A2a: eram os sais 0x0A_C1 e 0x0A_C2, fora da faixa e desta lista). Os
-  0xCA77_0013, 0015 e 0016 ficam para as partes seguintes (o plano, 6.4); os canais 1358 a 1365 das Ruínas são da parte e1 (a
-  planta do aeroporto, acima).
+  0xCA77_0013, 0015 e 0016 ficam para as partes seguintes (o plano, 6.4; desde a e2, as cenas, os destroços e a aviação geral), e o
+  0xCA77_0017 é o da escada embutida do jato regional nas cenas (a integração: `Avioes.SAL_ESCADA`); os canais 1358 a 1365 das Ruínas
+  são da parte e1 (a planta do aeroporto, acima).
 - **A textura:** cada seção nova custa linhas; meça os PNG antes de dar por pronta (o plano, 7.1).
 
 ## A família nacional (M4A2c, 08/10/2026: o jato regional)
@@ -1137,5 +1140,123 @@ no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoReg
 - **O AvioesBaseTest diz "sem papel em nenhuma família":** um tipo de avião no enum sem a família registrada no `FamiliasDeAviao`.
 - **A cinta "fora da casca" num tipo da família nova:** a família sem tonel (a casca vem do primeiro tonel dela) ou um tonel com outra
   peça mais longe do eixo que as placas.
+
+## A integração do M4A2 (08/10/2026: as partes b, c, d e e2 juntas)
+
+As quatro partes correram em paralelo em cima da M4A2a, e cada uma passou no build sozinha; juntas, o build caía: as cenas da e2
+foram feitas quando só o jato_medio existia (a família que faltava caía nele), e com as famílias de verdade os pequenos pediam o que
+o jato não tem. **O que mudou na integração** (proposta do agente, como o resto; a palavra final é a foto no jogo):
+- **Os 3 apoios das rodas de toda família** (`FamiliaDeAviao.RODAS` e `apoiosDeRodas`: a "roda_nariz" e as principais, que toda
+  família declara; o erro sai com o nome se faltar um): as cenas pegavam os apoios com o y no chão do D0 (y < 0,5), e a bequilha do
+  teco-teco (a roda da cauda a 16,4 px) ficava com 2; a pose pelos 3 apoios lia o terceiro fora da lista (o AvioesTest caía no
+  @BeforeAll, "Index 2 out of bounds for length 2"). **O contrato da pose** (`PoseNosApoios.resolver` e `resolverPontos`): 3 apoios
+  diferentes, nenhum entre os ausentes; fora disso, o erro diz o que veio. `FamiliaDeAviao.deBequilha`: a "roda_nariz" atrás das
+  principais.
+- **O D1 de cada família** (`CenasDosAvioes.noJeito`): o NARIZ NO CHÃO pede o trem do nariz na frente (a bequilha não tem); a PERNA
+  QUEBRADA é a do tonel da asa (o jato, o turbo-hélice, o bimotor) ou, na bequilha, o "trem_quebrado" da cabine, só a esquerda (o
+  cavalo-de-pau: `Intermunicipais.quebraAPernaEsquerdaNaCabine`); o triciclo não tem; SENTADO NA CAUDA pede o trem do nariz na frente;
+  o MOTOR CAÍDO, um motor do lado.
+- **O intermunicipal nas cenas** (`CenasDosAvioes.ficha` e `acabamento`): o teco-teco e o bimotor com as pinturas PARTICULARES
+  (`Intermunicipais.escolherParticular`, `cores` e `varianteDaParte`: a mesma conta do acabamento da parte b; o nome da pintura no
+  resumo é P1 a P12), o turbo-hélice com as das companhias; as VARIAÇÕES do intermunicipal por cima (`Intermunicipais.acabamento`: a
+  HÉLICE inteira, torta ou que falta, de cada motor e da cabine do teco-teco, a polaina, os tanques, a porta do pequeno, a lona rasgada,
+  a escada do turbo-hélice no D0); as formas dele mandam na zona delas. Sem isso, a Montagem monta o avião sem hélice (a hélice é o
+  acessório que o acabamento liga), e todo pequeno do aeroporto saía sem ela. **O acabamento coerente em toda cena**
+  (`CenasDosAvioes.coerente`, o `Intermunicipais.coerente` depois da última mudança, no avião de rodas, nos grupos do partido e na seção
+  solta): a polaina sai com o trem inteiro, a hélice do teco-teco com o capô arrancado; a seção solta guarda a hélice e os tanques (a
+  que faltava continua faltando: antes, todo motor solto saía sem a hélice). A cena que tira o trem tira a escada (a do turbo-hélice e
+  a embutida).
+- **Os pequenos** (as `Avioes.PEQUENAS`): o D2 é o **CAPOTADO** em metade das vezes (`CenasDosAvioes.capotado`, `CAPOTADO` 50%: o
+  avião inteiro de rodas para cima no topo das asas e da deriva, a faixa CAPOTADO, o teto da cabine afundado e a hélice torta; o
+  pilonado não, ele pede o chão mole), antes do partido; a fuselagem do partido vai da frente para trás pelo z (nos pequenos, a asa
+  inteira vem antes da cabine na lista da família); e **sem as peças soltas** (`semPecas`: a roda de 1,1 m, a porta com o escorregador,
+  as poltronas de 3 e o contêiner são de avião de linha; os pequenos ficam com os miúdos e as seções deles).
+- **A escada embutida do jato regional nas cenas** (`CenasDosAvioes.escadaEmbutida`, o `FamiliasNacionais.comEscada` da parte c na
+  pose final do avião de rodas; o sal 0xCA77_0017, `Avioes.SAL_ESCADA`): em metade das portas 1E abertas, com o trem do nariz de pé,
+  sem o escorregador e com o pé no chão; liga só se o desenho do avião continua encostado como estava. Antes, as cenas nunca a ligavam.
+- **O que desce ao chão sem a caixa da colisão** (o escorregador e a escada embutida: `CenasDosAvioes.semCaixa`, a CAIXA LIVRE dos
+  cubos desenhados deles): nada se põe ali (as peças e os outros aviões, pelo `Avioes.encostaNaCaixa` e pela mesa; os veículos do
+  pátio, pela `Avioes.Plano.caixasDasPosicoes`, que o NoAeroporto lê). Antes, a fila de bagagem podia parar dentro da lona e da escada.
+  A escada do pátio continua fora das famílias de escada embutida e da porta aberta (o `NoAeroporto.lancaDaPorta`).
+- **A taxiway tenta como a posição** (`Avioes.tentativas`: a família sorteada, sem a ponta, e a reserva): o jato_largo de 60 m não
+  cabe na maioria das taxiways (a asa no pátio ou num lote); com o jato_medio só, cabiam 13 de 21, e com as famílias de verdade, sem
+  as tentativas, 11.
+- **Os testes que leem os arquivos do repositório** (o `_aviao.py`, o `_jato_largo.py`, o código do cliente da via, as tabelas de loot
+  e os blockstates das placas) trocam o CRLF por LF: no checkout principal o git escreve CRLF (`core.autocrlf`), e o
+  `InternacionalTest.oInteriorFicaDentroDaCasca` procurava "))\n". Os que leem JSON pelo `JsonParser` não dependem da quebra.
+- **A memória dos testes do mod Carros** (o "Gradle Test Executor ... OutOfMemoryError" no meio do NoAeroportoTest): o executor dos
+  testes tinha o padrão do Gradle, 512 MB, e as classes seguravam o que leram até o fim (a classe fica carregada até o último teste do
+  mod). Agora soltam no `@AfterAll` (como as das Ruínas): o ComposicoesTest os 5 mundos e os vistos (e o `Composicoes.esquecer`), o
+  PaleteirasTest os mundos, os terminais e os mercados (e o `Paleteiras.esquecer`), o VagoesDoMetroTest as cidades (e o
+  `VagoesDoMetro.esquecer`), o NoAeroportoTest também os desenhos (`CenasDosAvioes.soltar` e `DesenhoDoModelo.soltar`), o
+  IntermunicipalTest os acessórios; e o `mods/carros/build.gradle` dá ao executor 1.536 MB (o porquê e a medida estão lá: "Medido", abaixo).
+- **O AvioesBaseTest com as seis famílias**: o `papel()` de uma versão só (por família registrada), o `CASCAS` com a casca de cada uma
+  (o jato médio, o turbo-hélice, o jato regional e o largo; o teco-teco e o bimotor `NENHUMA`), e toda família registrada tem a linha
+  dela (a nova que esquecer reprova pelo nome).
+
+### Medido (na conta, 08/10/2026; o build inteiro)
+O build inteiro (os 6 mods, todos os testes) passa. O AvioesTest (18 testes: os 15 de antes e os 3 da integração) nos 60 aeroportos
+sintéticos, agora com as seis famílias:
+- **Os aviões:** 302 nos 60 (eram 239 com o jato_medio só): o jato médio 103, o jato largo 55, o jato regional 47, o teco-teco 42, o
+  turbo-hélice 38 e o bimotor 17; na posição 165, na aviação geral 41 (era 0: sem as famílias pequenas, vazia), no hangar 35 (era 19),
+  na taxiway 18, fora da pista 17, na pista 15, no acidente 11. Por grau: D0 152 (6 com fogo), D1 88 (5), D2 46 (8), D3 16 (6). Os
+  jeitos novos: a aviação geral com 20 parados, 13 de perna quebrada (o cavalo-de-pau da bequilha entre eles), 3 de nariz no chão, 3
+  partidos e 2 capotados; o hangar com 1 esmagado capotado.
+- **As chances:** couberam a posição 165 de 170, o acidente 11 de 12, a aviação geral 41 de 45, a pista 15 de 15, fora dela 17 de 17,
+  a taxiway 15 de 21 (11 sem as tentativas da posição) e o hangar 31 de 61 (era 19).
+- **O contrato:** 4.177 objetos, um dono por célula, o bloco do meio em todos, nenhuma listra; nada encostado, nada na mobília nem na
+  cerca; os 1.140 grupos e peças com o ponto mais baixo do desenho de -0,020 a 0,000 do chão; os 741 apoios de rodas no chão.
+- **A variedade:** 106 cenas, a maior com 10,9% (a posição D0 do jato médio de 2 tonéis); a pintura e o estado repetidos no mesmo
+  aeroporto, 9 pares contra 20,0 ± 13,8; as particulares (P1 a P12) de 2 a 8 aviões cada.
+- **O intermunicipal:** nenhum pequeno com a pintura de companhia nem o contrário; as seções com a hélice 114, sem ela 35 (a que falta e
+  o capô arrancado); nenhuma polaina sem o trem inteiro, nenhuma hélice com o capô arrancado.
+- **A escada embutida:** nos 200 jatos regionais de rodas com a porta 1E aberta da conferência, 187 couberam e 91 com a escada (48,7%;
+  a chance 50%), todos com o contrato inteiro; nos 60 aeroportos, 2 escorregadores e nenhuma escada (a porta aberta é 30% do parado, e o
+  pneu murcho e as poses avariadas tiram o pé do chão), nada dentro deles. No pátio (o NoAeroportoTest): 1.962 seções e peças, nenhum
+  veículo encostado, numa célula, no escorregador ou na escada; 1 escada na porta nos 24 aeroportos (eram 5: as posições têm agora o
+  jato regional e o turbo-hélice, de escada embutida, e o jato largo, de soleira alta) e 12 nos 150 sintéticos (eram 20), nenhuma das
+  118 portas abertas.
+- **A cauda de pé:** 181 de 320 destroçados das famílias com a deriva à parte (56,6%; a chance 60% ± 8,2).
+- **O custo:** a conta de um aeroporto, quente, 71,7 ms em média com o teste sozinho (a mediana 52,4, o pior 357; o teto do teste, 300
+  de média); era 52,0 com o jato_medio só.
+- **A memória dos testes:** o maior conjunto vivo, pelo log do coletor (o que sobra depois das coletas mistas do G1), ~520 MB no
+  AvioesTest, ~500 no NoAeroportoTest e ~490 no AvioesBaseTest; com o padrão de 512 MB o executor caía; com 768 MB as 17 classes do mod
+  passam (2,4 s de pausas do coletor); o `mods/carros/build.gradle` põe 1.536 MB.
+- **Os 31 tipos de antes e o jato médio:** nenhum arquivo deles mudou nas quatro partes nem na integração (o git, do commit antes da
+  parte b até aqui); o sha256 dos 31 (os 31 `.bbmodel` sem o `
+` e os 209 PNG, na ordem das pastas e dos nomes) b461c363…e93d, o
+  mesmo no checkout principal. Nenhum id de registro repetido (os blocos do mod Carros: o carro, a parte, a mala e a chapa retorcida).
+
+### O roteiro das fotos
+`mods/dev/roteiros/m4a2-integracao.txt` (num mundo NOVO, teste_m4r, a semente 20261003): as quatro vitrines lado a lado (o jato médio
+em (-1200, -4600), o intermunicipal em (-1200, -4420), o nacional em (-1200, -4260) e o internacional em (-1200, -4080)) e as cenas nos
+aeroportos (`/dd aviao ir CENA`), com a contagem antes e no fim. As câmeras que podem não achar nada perto do começo (o esmagado, o
+hangar 1, a aviação geral 1, a pista, fora da pista e o acidente 1) estão no começo do roteiro; o "ir" que não acha diz "só há N
+aviões" e a câmera fica onde estava.
+
+### O que o dono decide (o que as partes deixaram, juntado)
+- **O queimado** (a parte a: o dono vê a prévia ou as fotos antes de a e2 usar o fogo): as cenas já ligam o fogo; o roteiro da
+  integração fotografa o fogo das cenas.
+- **P1, a textura:** as partes mediram 11,87 (o jato médio) + 12,78 (o intermunicipal) + 8,84 (o nacional) + 15,77 (o internacional) +
+  2,39 (as peças) = ~51,7 MB, contra os 60 que o plano pede ao dono; o turbo-hélice passa 0,40 MB do teto da família dele (a parte b).
+- **A escada do pátio na porta aberta do jato regional** (a parte c) e **o nariz enterrado fora da pista** (a parte e2) continuam
+  esperando o dono; o capotado e o fim das peças soltas nos pequenos são proposta da integração.
+
+### Onde quebra, e como se percebe
+- **"Index 2 out of bounds" ou "a pose pelos 3 apoios pede 3 apoios"**: uma cena pediu os apoios de outro jeito (a lista pelo y das
+  rodas, uma família sem a "roda_nariz" ou as principais); use o `FamiliaDeAviao.apoiosDeRodas`. O
+  `AvioesTest.osApoiosDasRodasDeTodaFamiliaEOContratoDaPose` pega (a prova: a regra de antes dá 2 na bequilha).
+- **Um pequeno sem hélice no aeroporto (ou com a hélice e o capô arrancado), pintado como companhia:** a cena montou sem as variações
+  do intermunicipal ou sem o coerente; o `AvioesTest.oIntermunicipalNasCenasTemAPinturaParticularEAHelice` pega (a prova: o plano
+  sem a hélice).
+- **Uma peça, um avião ou um veículo do pátio dentro do escorregador ou da escada embutida:** a caixa livre saiu do lote ou das
+  `caixasDasPosicoes`; o `AvioesTest.oEscorregadorEAEscadaEmbutidaFicamLivres` e o `NoAeroportoTest` (os veículos contra os aviões)
+  pegam, pelos pontos do desenho (as provas: a roda no pé da escada; a paleteira, com a escada e sem ela).
+- **A escada embutida nunca liga, ou liga no ar:** a cena perdeu o `escadaEmbutida`, ou o pé passou do chão; o mesmo teste mede (a
+  escada em metade das portas abertas, a ±3σ, e o plano com todas as conferências).
+- **"Gradle Test Executor ... OutOfMemoryError":** uma classe de teste nova segura o que leu (o mundo, as plantas, os desenhos) sem o
+  `@AfterAll`, ou o executor voltou ao padrão de 512 MB.
+- **Um teste que lê um arquivo do repositório falha só no checkout principal:** a quebra de linha (o CRLF do git); troque o "\r\n"
+  por "\n" na leitura.
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

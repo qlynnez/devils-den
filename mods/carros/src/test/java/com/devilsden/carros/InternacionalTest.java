@@ -1369,7 +1369,7 @@ class InternacionalTest {
 		// ⛑ 08/10/2026, a revisão do M4A2d: a antepara da cauda (um quadrado de 80 x 80) saía até 14 px (0,8 m) para fora do cone nas 4
 		// diagonais, e o piso do nariz (80 px de largo) até 2,8 px de d = 56 a d = 71: nenhum canto de peça do interior (fora da casca, dos
 		// acessórios e das formas amassadas) passa do raio de fora do perfil no z dele
-		String py = Files.readString(Path.of("../../lab/veiculos/_jato_largo.py"), StandardCharsets.UTF_8);
+		String py = Files.readString(Path.of("../../lab/veiculos/_jato_largo.py"), StandardCharsets.UTF_8).replace("\r\n", "\n");
 		double[][] nariz = perfil(py, "PERFIL_NARIZ");
 		double[][] cauda = perfil(py, "PERFIL_CAUDA");
 		Matcher l = Pattern.compile("(?m)^L_NARIZ, L_TONEL, L_TONEL_ASA, L_CAUDA = (\\d+), (\\d+), (\\d+), (\\d+)").matcher(py);

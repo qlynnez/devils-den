@@ -59,6 +59,8 @@ public final class Avioes {
 	public static final long SAL_CENAS = 0xCA77_0013L;
 	public static final long SAL_DESTROCOS = 0xCA77_0015L;
 	public static final long SAL_AVIACAO_GERAL = 0xCA77_0016L;
+	/** O sal da escada embutida do jato regional na porta 1E aberta (CenasDosAvioes.escadaEmbutida; a integração do M4A2, 08/10/2026). */
+	public static final long SAL_ESCADA = 0xCA77_0017L;
 	/** A distância mínima entre as caixas de dois objetos (blocos): a do pátio (NoAeroporto.FOLGA). */
 	public static final double FOLGA = 0.3;
 
@@ -106,7 +108,10 @@ public final class Avioes {
 	static final Object[][] DA_AVIACAO_GERAL = {{"teco_teco", 0.65}, {"bimotor", 0.35}};
 	/** As famílias pequenas (a aviação geral e o hangar: sem elas registradas, o lugar fica vazio, não cai no jato_medio). */
 	static final Set<String> PEQUENAS = Set.of("teco_teco", "bimotor");
-	/** A família que substitui a que ainda não foi registrada (as partes b, c e d do plano). */
+	/**
+	 * A família que substitui a que ainda não foi registrada (as partes b, c e d do plano) e a última tentativa da posição e da taxiway
+	 * (tentativas: o avião sorteado que não coube).
+	 */
 	static final String RESERVA = "jato_medio";
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
@@ -166,12 +171,20 @@ public final class Avioes {
 	public record Plano(PlantaDoAeroporto planta, List<Aviao> avioes, List<Secao> secoes, List<PecaSolta> pecas, List<Miudo> miudos, List<Fogo> fogos,
 			Set<Long> celulas, List<CaixaAlta> caixas, Map<String, Integer> recusas, Map<String, Integer> sorteados, double ms,
 			Map<String, Double> tempos) {
-		/** As caixas e as células das cenas das posições (o NoAeroporto confere os veículos do pátio contra elas). */
+		/**
+		 * As caixas e as células das cenas das posições (o NoAeroporto confere os veículos do pátio contra elas), com a caixa livre do que
+		 * desce ao chão sem a caixa da colisão (o escorregador e a escada embutida: CenasDosAvioes.semCaixa; ⛑ 08/10/2026, a integração do
+		 * M4A2: a fila de bagagem podia parar dentro da lona do escorregador ou da escada do jato regional).
+		 */
 		public List<CaixaAlta> caixasDasPosicoes() {
 			List<CaixaAlta> c = new ArrayList<>();
 			for (Secao s : this.secoes) {
 				if (this.avioes.get(s.aviao()).cena() == Cena.POSICAO) {
 					c.add(CaixaAlta.de(s.carro()));
+					CaixaAlta livre = CenasDosAvioes.semCaixa(s.carro());
+					if (livre != null) {
+						c.add(livre);
+					}
 				}
 			}
 			for (PecaSolta s : this.pecas) {
@@ -550,19 +563,9 @@ public final class Avioes {
 			boolean fogo = uFogo < (perto ? FOGO_PERTO_DA_EXPLOSAO : FOGO_POSICAO);
 			float rumo = (float) ((l.rumo() + torto + 360) % 360);
 			// as tentativas: a família sorteada com a ponta sorteada; sem a ponta; o jato_medio (a reserva); nada
-			List<Object[]> tentativas = new ArrayList<>();
-			FamiliaDeAviao fam = familia(id);
 			double[] pesos = m.internacional ? COMPRIMENTOS_INTERNACIONAL : COMPRIMENTOS_REGIONAL;
-			tentativas.add(new Object[] {fam, comprimento(fam, pesos, uComprimento), ponta});
-			if (ponta) {
-				tentativas.add(new Object[] {fam, comprimento(fam, pesos, uComprimento), false});
-			}
-			FamiliaDeAviao reserva = familia(RESERVA);
-			if (fam != reserva) {
-				tentativas.add(new Object[] {reserva, comprimento(reserva, pesos, uComprimento), false});
-			}
 			boolean posto = false;
-			for (Object[] t : tentativas) {
+			for (Object[] t : tentativas(familia(id), pesos, uComprimento, ponta)) {
 				FamiliaDeAviao ft = (FamiliaDeAviao) t[0];
 				int n = (Integer) t[1];
 				CenasDosAvioes.Ficha ficha = CenasDosAvioes.ficha(m, ft, n, (Boolean) t[2], semente, grau, fogo, Cena.POSICAO, i);
@@ -682,20 +685,48 @@ public final class Avioes {
 		}
 		double[] f = Trens.frente(l.rumo());
 		double atras = 0;
+		double[] pesos = m.internacional ? COMPRIMENTOS_INTERNACIONAL : COMPRIMENTOS_REGIONAL;
 		for (int k = 0; k < (segundo ? 2 : 1); k++) {
-			FamiliaDeAviao fam = familia(ids[k]);
-			int n = comprimento(fam, m.internacional ? COMPRIMENTOS_INTERNACIONAL : COMPRIMENTOS_REGIONAL, uComprimento[k]);
 			boolean fogo = graus[k] >= 2 && uFogo[k] < FOGO_TAXIWAY;
-			CenasDosAvioes.Ficha ficha = CenasDosAvioes.ficha(m, fam, n, ponta[k], sementes[k], graus[k], fogo, Cena.TAXIWAY, i);
-			double meio = CenasDosAvioes.meioComprimento(fam, n);
-			double x = l.x() - f[0] * (atras + (k > 0 ? meio : 0));
-			double z = l.z() - f[1] * (atras + (k > 0 ? meio : 0));
-			if (!CenasDosAvioes.porNoLugar(m, ficha, x, z, (float) l.rumo(), null, false)) {
+			// as tentativas da posição: a família sorteada, sem a ponta, e a reserva (⛑ 08/10/2026, a integração do M4A2: o jato_largo de 60
+			// m não cabe na maioria das taxiways, a asa no pátio ou no lote; com o jato_medio só, cabiam 13 de 21)
+			double meio = 0;
+			boolean posto = false;
+			for (Object[] t : tentativas(familia(ids[k]), pesos, uComprimento[k], ponta[k])) {
+				FamiliaDeAviao fam = (FamiliaDeAviao) t[0];
+				int n = (Integer) t[1];
+				CenasDosAvioes.Ficha ficha = CenasDosAvioes.ficha(m, fam, n, (Boolean) t[2], sementes[k], graus[k], fogo, Cena.TAXIWAY, i);
+				meio = CenasDosAvioes.meioComprimento(fam, n);
+				double x = l.x() - f[0] * (atras + (k > 0 ? meio : 0));
+				double z = l.z() - f[1] * (atras + (k > 0 ? meio : 0));
+				if (CenasDosAvioes.porNoLugar(m, ficha, x, z, (float) l.rumo(), null, false)) {
+					posto = true;
+					break;
+				}
+			}
+			if (!posto) {
 				m.recusa("taxiway");
 				break;
 			}
 			atras += (k > 0 ? 2 : 1) * meio + vao;
 		}
+	}
+
+	/**
+	 * As tentativas de um avião que não coube (a posição e a taxiway): {a família, o comprimento, a ponta}: a sorteada com a ponta sorteada,
+	 * sem a ponta, e a RESERVA (o jato_medio) sem a ponta.
+	 */
+	static List<Object[]> tentativas(FamiliaDeAviao fam, double[] pesos, double uComprimento, boolean ponta) {
+		List<Object[]> t = new ArrayList<>();
+		t.add(new Object[] {fam, comprimento(fam, pesos, uComprimento), ponta});
+		if (ponta) {
+			t.add(new Object[] {fam, comprimento(fam, pesos, uComprimento), false});
+		}
+		FamiliaDeAviao reserva = familia(RESERVA);
+		if (fam != reserva) {
+			t.add(new Object[] {reserva, comprimento(reserva, pesos, uComprimento), false});
+		}
+		return t;
 	}
 
 	/**
@@ -860,6 +891,11 @@ public final class Avioes {
 		final List<Miudo> miudos = new ArrayList<>();
 		/** Os objetos que podem encostar nos outros do lote (o escombro deitado em cima do avião esmagado; as células, não). */
 		final Set<Integer> encostados = new HashSet<>();
+		/**
+		 * As caixas livres do que desce ao chão sem a caixa da colisão (o escorregador, a escada embutida: CenasDosAvioes.semCaixa): nada do
+		 * lote nem de depois se põe ali (encostaNaCaixa; na mesa, por).
+		 */
+		final List<CaixaAlta> semCaixa = new ArrayList<>();
 		Fogo fogo;
 		int proximo;
 
@@ -1104,6 +1140,12 @@ public final class Avioes {
 				return true;
 			}
 		}
+		for (CaixaAlta o : l.semCaixa) {
+			if (ca.cruza(o, FOLGA)) {
+				m.recusa("encosta_no_escorregador");
+				return true;
+			}
+		}
 		return false;
 	}
 
@@ -1158,6 +1200,7 @@ public final class Avioes {
 			m.ocupadas.addAll(l.cels.get(k));
 			m.caixas.add(l.caixas.get(k));
 		}
+		m.caixas.addAll(l.semCaixa);
 		for (Miudo mi : l.miudos) {
 			m.miudos.add(new Miudo(mi.x(), mi.y(), mi.z(), mi.chapa(), mi.forma(), mi.cor(), mi.rumo(), indice));
 			m.ocupadas.add(Montagem.chave(mi.x(), mi.y(), mi.z()));

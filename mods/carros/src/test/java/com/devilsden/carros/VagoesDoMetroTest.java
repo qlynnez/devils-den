@@ -15,6 +15,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.TreeMap;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.carros.VagoesDoMetro.Cena;
@@ -77,6 +78,13 @@ class VagoesDoMetroTest {
 	}
 
 	private static List<Cidade> cidades;
+
+	/** Solta as cidades no fim (a classe fica carregada até o fim dos testes do mod; a integração do M4A2). */
+	@AfterAll
+	static synchronized void soltar() {
+		cidades = null;
+		VagoesDoMetro.esquecer();
+	}
 
 	static synchronized List<Cidade> cidades() {
 		if (cidades == null) {

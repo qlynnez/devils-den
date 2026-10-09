@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -48,6 +49,17 @@ class PaleteirasTest {
 	}
 
 	private static final List<Mercado> MERCADOS = new ArrayList<>();
+
+	/** Solta os mundos, os terminais e os mercados no fim (a classe fica carregada até o fim dos testes do mod; a integração do M4A2). */
+	@AfterAll
+	static void soltar() {
+		MUNDOS.clear();
+		TERMINAIS.clear();
+		DO_TERMINAL.clear();
+		PALETEIRAS.clear();
+		MERCADOS.clear();
+		Paleteiras.esquecer();
+	}
 
 	@BeforeAll
 	static void medir() {
