@@ -1,0 +1,94 @@
+# M4A2f, AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (09/10/2026; proposta do agente): a H1, na linha de aproximação ou de decolagem de um
+# aeroporto (~15% deles, de 400 a 3.000 blocos da cabeceira, sempre além das luzes de aproximação), e a H2, no ermo, longe de tudo
+# (~1 a cada 516 km²). Os quatro tipos: o CAMPO (a queda inteira: o destroçado ao longo do caminho, o sulco no começo), a BARRIGA (o
+# partido em 2 ou 3 no fim do sulco), o nariz CRAVADO (a seção do nariz no buraco que ela abriu, inclinada de 20 a 35 graus, o resto
+# espalhado atrás) e a CAUDA DE PÉ (o que caiu do céu: a cauda de pé e de 1 a 2 pedaços sozinhos, cada um na craterinha dele).
+# Mundo NOVO (teste_m4a2f, a semente 20261003): as quedas só nascem em chunk novo. A contagem vem antes das fotos
+# (saida/m4a2f_contagem/avioes_contagem.json, a parte "quedas_fora_dos_aeroportos": cada queda, o tipo, o porte, o fogo, o avião e o
+# jeito dele, as seções, as peças, os miúdos, os montes, as recusas, os motivos dos lugares recusados e o "corte_aterro": o maior e a
+# média do desvio da superfície planejada ao chão cru, o tamanho da terraplenagem debaixo dos destroços); no fim, de novo, com os chunks
+# das fotos carregados: o "chao_no_mundo" diz quantas colunas do núcleo de cada queda têm no mundo o topo diferente do da conta (o
+# esperado: 0; só confere a escrita, não mede o corte). O "jeito" destrocado_de_saida ou so_as_pecas: a cena do tipo não coube, e a
+# câmera daquele tipo mostra o destroçado (o chat diz).
+# O que olhar: o chão liso debaixo dos destroços (sem degrau, sem paredão; a borda voltando ao chão de antes), o sulco e a terra jogada,
+# o buraco do nariz (a ponta cravada no fundo, a seção saindo inclinada), as craterinhas da cauda, o chão queimado no fogo, os MONTES
+# de areia ou de cinza na beira das peças meio cobertas, nada flutuando nem dentro do chão, nenhuma árvore atravessando um destroço;
+# na H1, a pista ao longe e as luzes de aproximação de pé (nenhuma derrubada). Cada "ir" diz no chat o tipo, o porte, o avião e o fogo.
+# ⚠ As quedas são raras: a busca vai até 32.000 blocos (a primeira, alguns segundos), e a câmera que não acha nada diz "só há N quedas"
+# e fica onde estava (a foto repete a anterior). A H1 (queda) e a cauda de pé são as mais raras; confira na contagem quantas há.
+mundo teste_m4a2f 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 24
+comando dd ir 0 0 90 0 90
+sincronizar 3000
+comando dd aviao contar 16000 m4a2f_contagem
+# ------------------------------------------------------------------------------------------- a H1: na linha da pista
+comando dd aviao ir queda 0 cima 0 120
+sincronizar 10000
+esperar 800
+foto m4a2f_queda_0_cima
+comando dd aviao ir queda 0 tras 90 25
+sincronizar 6000
+esperar 600
+foto m4a2f_queda_0_tras
+comando dd aviao ir queda 0 diagonal 45 12
+sincronizar 4000
+esperar 400
+foto m4a2f_queda_0_diagonal
+# ------------------------------------------------------------------------------------------- a H2: no ermo
+comando dd aviao ir ermo 0 cima 0 140
+sincronizar 10000
+esperar 800
+foto m4a2f_ermo_0_cima
+comando dd aviao ir ermo 0 diagonal 50 14
+sincronizar 6000
+esperar 600
+foto m4a2f_ermo_0_diagonal
+comando dd aviao ir ermo 1 cima 0 140
+sincronizar 10000
+esperar 800
+foto m4a2f_ermo_1_cima
+comando dd aviao ir ermo 1 diagonal 50 14
+sincronizar 6000
+esperar 600
+foto m4a2f_ermo_1_diagonal
+# ------------------------------------------------------------------------------------------- os quatro tipos de perto
+comando dd aviao ir campo 0 cima 0 160
+sincronizar 10000
+esperar 800
+foto m4a2f_campo_0_cima
+comando dd aviao ir campo 0 tras 70 18
+sincronizar 6000
+esperar 600
+foto m4a2f_campo_0_tras
+comando dd aviao ir barriga 0 diagonal 45 12
+sincronizar 10000
+esperar 800
+foto m4a2f_barriga_0_diagonal
+comando dd aviao ir barriga 0 cima 0 80
+sincronizar 4000
+esperar 400
+foto m4a2f_barriga_0_cima
+comando dd aviao ir cravado 0 lado 22 4
+sincronizar 10000
+esperar 800
+foto m4a2f_cravado_0_lado
+comando dd aviao ir cravado 0 diagonal_tras 25 8
+sincronizar 4000
+esperar 400
+foto m4a2f_cravado_0_diagonal_tras
+comando dd aviao ir cauda_de_pe 0 diagonal 30 6
+sincronizar 10000
+esperar 800
+foto m4a2f_cauda_de_pe_0_diagonal
+comando dd aviao ir cauda_de_pe 0 cima 0 70
+sincronizar 4000
+esperar 400
+foto m4a2f_cauda_de_pe_0_cima
+# a contagem de novo, com os chunks das fotos carregados (o chão do mundo contra o da conta, o vão debaixo dos apoios)
+comando dd aviao contar 16000 m4a2f_contagem_fim
+sair

@@ -490,6 +490,107 @@ mesma do código).
   aeroporto, e ela o mundo dela; quem calcula aviões nos testes chama o `Avioes.esquecer` no fim da classe (⛑ 08/10/2026: com as
   posições do NoAeroporto guardadas também e sem o esquecer, o build caiu sem memória depois do NoTrilhoTest; sem guardar as posições
   e com o esquecer no fim do AvioesTest e do NoAeroportoTest, as 14 classes de teste do mod passaram).
+
+## Os aviões caídos fora dos aeroportos (M4A2f, 09/10/2026; Quedas, CenasDasQuedas, ChaoDasQuedas)
+
+O pedido do dono do M4A2: as partes "espalhadas pelo ambiente"; em 08/10/2026, "Sim, dentro e fora" (a P3 do plano: os destroços na
+linha de aproximação e as quedas raras no ermo, longe de tudo; o texto fiel em [[../design/01-capitulo-1-ambientacao]]). Onde caiu, o
+tipo, o porte, o fogo e o chão são das Ruínas ([[12-os-aeroportos]], "As quedas de avião fora do aeroporto": a QuedasDoMundo, o nível 2, e
+o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agente; a palavra final é a foto no jogo e o dono.
+
+### Como funciona
+- **O plano de cada queda** (`Quedas.daQueda`: calculado uma vez e guardado, "get, calcular fora, putIfAbsent"): a família pelo porte
+  da queda, o comprimento e a ponta pelo sal da cena, a ficha das cenas dos aeroportos (`CenasDosAvioes.ficha`: a pintura pela classe da
+  queda, a do aeroporto na H1 e a do jato largo no ermo, e a cor da cidade do aeroporto, ou uma pela semente da queda; o desgaste do
+  destroço; o queimado com o fogo da queda) e a cena do tipo, na mesa da queda (`Avioes.Mesa` com o chão dela):
+  - a **queda inteira**: o destroçado (D3) ao longo do caminho, o tonel da asa no destroço principal, a cauda de pé em 60% (o
+    `CenasDosAvioes.destrocado`, até 3 vezes);
+  - a **barriga**: o partido (D2) no fim do sulco, em 2 ou 3 grupos de barriga, os pequenos capotados em metade (o
+    `CenasDosAvioes.partido`, andando 0, ±4 e ±8 ao longo do caminho);
+  - o **nariz cravado** (`CenasDasQuedas.cravado`): a seção do nariz (a cabine nos pequenos) rasgada atrás, inclinada na inclinação da
+    queda (± 3 e ± 6), a frente dela de 0,4 a 3 blocos atrás da parede do buraco das Ruínas, e a ponta ao menos 1 bloco abaixo da
+    superfície (senão ela ficou em cima do buraco); o resto do avião em seções soltas espalhadas atrás, ao longo do caminho, mais as
+    peças (de 6 a 14) e os miúdos (de 15 a 40);
+  - a **cauda de pé** (`CenasDasQuedas.caiuDoCeu`, "o que caiu do céu"): a cauda, a deriva e os profundores juntos, de pé no destroço
+    principal (pelos 3 pontos de baixo, como a cauda de pé do destroçado); em cada craterinha, um pedaço sozinho (um motor, depois a asa
+    de fora, um tonel); umas peças (de 2 a 5) e uns miúdos (de 6 a 20). O resto do avião não está na cena: caiu longe.
+- **A saída** (⛑ 09/10/2026, a revisão do M4A2f): quando a cena do tipo não cabe, o chão das Ruínas já tem a marca (o ChaoDaQueda cavou
+  o sulco, o buraco do nariz e as craterinhas e queimou o fogo), e sem nada ficaria a cicatriz vazia: um sulco de até 200 blocos com o
+  fogo e sem avião no fim, ou um buraco sem nariz (a primeira versão deixava; no QuedasTest, 1 barriga de 105 quedas). O `Quedas` tenta
+  então o **destroçado de saída** (a ficha D3, a mesma pintura; o `CenasDosAvioes.destrocado` ao longo do mesmo caminho, até 3 vezes; a
+  queda inteira já o tentou) e, se nem ele cabe, **só as peças e os miúdos** ao longo do caminho (`CenasDasQuedas.soAsPecas`: as
+  quantidades do nariz cravado). O jeito do avião diz qual foi ("destrocado_de_saida", "so_as_pecas": a contagem e a câmera); se nada
+  coube, a recusa "queda_sem_saida".
+- **O chão** (`ChaoDasQuedas`: a regra do chão de verdade do lugar, como o `ChaoDosAvioes` no aeroporto): o topo de cada coluna do
+  núcleo é o da conta das Ruínas (o `topo` da queda: a superfície planejada e a marca), o mesmo que o ChaoDaQueda escreve; fora do
+  núcleo, a coluna é proibida. Sem lote, rua, cerca, duna nem mobília (a queda fica longe de tudo). O mesmo contrato das cenas dos
+  aeroportos: o desenho encosta no chão, um dono por célula, o bloco do meio, nenhuma listra, nada se encosta.
+- **O fogo é o da queda:** a cena é a ACIDENTE, e o mod Carros não queima o chão dela (o chão queimado é das Ruínas, como o do acidente do
+  aeroporto); as seções e as peças perto dele ficam queimadas.
+- **Meio cobertos** (o estudo da destruição, 6.2: "o monte de areia em volta... posto pelo Estacionar, calculado na conta"): em volta de
+  35% das seções soltas e das peças (`Quedas.MEIO_COBERTA`), nas colunas vizinhas da pegada delas, o MONTE (o chão do bioma, pelo
+  `Estrada.chaoDoBioma`: a areia queimada no deserto, o cascalho, a lama seca, a terra grossa; ou o `CHAO_QUEIMADO` no chão queimado da
+  queda) na célula de cima do chão, em 70% delas: só na célula livre, no núcleo, longe (0,05) de todo outro objeto. Nada entra no chão da
+  conta; o monte cobre a beirada de baixo da peça.
+- **No chunk** (o Estacionar, 3 linhas): o `Quedas.perto` junta as seções, as peças e os miúdos das quedas aos dos aeroportos (o mesmo
+  laço), e os montes vão por último. A ordem dos chunks não muda nada.
+- **Os sais** (o mod Carros): 0xCA77_0020 (a cena: a família, o comprimento, a ponta e a ficha) e 0xCA77_0021 (os montes), pela semente
+  da queda; a pintura pelo `Montagem.SAL_FICHA`. De 0x0018 a 0x001F ficam livres (as outras partes do M4A2).
+- **A câmera e a contagem** (`IrNaQueda`, do devilsden_dev): o "ir" das cenas queda (a H1), ermo (a H2), campo, barriga, cravado e
+  cauda_de_pe do `/dd aviao` (a até 8.000 blocos e, sem achar, 32.000), pelo rumo da queda; o `/dd aviao contar` diz também as quedas
+  (a parte "quedas_fora_dos_aeroportos" do avioes_contagem.json: cada queda, o avião e o jeito dele, as seções, as peças, os miúdos,
+  os montes, as recusas, os motivos dos lugares recusados, o "corte_aterro" de cada uma, o maior e a média de |planejado − cru| no
+  núcleo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da conta, que só confere a
+  escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na saída, o chat diz o
+  jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo teste_m4a2f).
+
+### Medido (na conta, QuedasTest, 09/10/2026)
+As 19 quedas do mundo de teste (o do ComposicoesTest, sal 11) e 86 de um mundo vazio (o ermo de 25 × 25 células), com as seis famílias.
+
+| o quê | medida |
+|---|---|
+| couberam na cena do tipo | 103 de 105 quedas: a queda inteira 55 de 55, a cauda 11 de 11, o nariz 20 de 21, a barriga 17 de 18 (13 partidas e 4 capotadas, os pequenos) |
+| na saída | as 2 que sobraram, no destroçado de saída (1 barriga e 1 nariz): nenhuma cicatriz vazia (a primeira versão, com a grade de 32 das Ruínas, deixava 1 barriga de 105 sem nada) |
+| a saída forçada (as duas saídas de até 6 quedas de cada tipo: 48 planos) | todos com algo posto e no contrato; o destroçado de saída coube em 23 de 24 (a cauda que não coube foi para só as peças), só as peças em todas |
+| as famílias | o teco-teco 30, o turbo-hélice 19, o bimotor 19, o jato regional 14, o médio 13, o largo 10 |
+| o que foi posto | 780 seções, 720 peças, 4.100 miúdos e 6.659 células de monte (63 por queda); 503 de 1.271 seções soltas e peças com um monte em volta (40%; a chance, 35%: a conta do teste pega também a vizinha encostada no monte de outra) |
+| o contrato (1.500 seções e peças) | um dono por célula, o bloco do meio em todas, nenhuma listra, nenhuma célula fora do núcleo nem dentro do chão; nada encostado; o ponto mais baixo do desenho de cada grupo e peça a até 0,03 do chão da conta das Ruínas; nenhum monte numa célula ocupada nem encostado noutro objeto; nenhum chão queimado do mod Carros |
+| o nariz e a cauda | 20 narizes cravados com a ponta ao menos 1 abaixo da superfície e a inclinação da queda (± 6); 11 caudas de pé com a deriva ao menos 3 acima do chão |
+| a ordem dos chunks | 885 chunks iguais, 483 coisas postas (o mundo de novo, outra instância, os chunks embaralhados) |
+| o custo | 19,9 ms por queda com o teste sozinho, 19,0 no build inteiro (a conta das cenas; o teto do teste, 300) |
+| as recusas que mais pesaram | o campo que encosta no que já foi posto (4.330 tentativas: o destroçado tenta cada peça em volta), a metade do partido que entra no chão (75), o desenho no chão mole (29 e 36 do partido), o apoio fora do chão firme (31), a seção solta sem lugar (27), o nariz no chão mole (25) |
+
+Os números mudaram com a regra do chão das Ruínas (a grade de 16 do estudo, em vez da de 32: a superfície debaixo dos destroços é
+outra; [[12-os-aeroportos]], "O que o dono decide").
+
+⛑ 09/10/2026, medido nesta parte: com o buraco do nariz em rampa (o fundo subindo na inclinação do nariz), só 8 a 11 de 21 narizes
+cabiam: a barriga da seção do nariz sobe mais devagar que o eixo dela (de 0,2 a 0,4 por bloco), e a ponta de trás encostava no fim da
+rampa com o nariz no ar; o buraco ficou de fundo plano e do comprimento da seção (as Ruínas). Os testes falham de verdade (as provas no
+código): o chão um quarto de bloco acima ("entra no chão"), uma célula repetida, um monte numa célula ocupada, a ponta do nariz exigida 4
+abaixo da superfície, o plano sem o avião (a cicatriz vazia) e o mesmo chunk com as quedas de outro mundo. E pelo código de produção, à
+mão (09/10/2026): com o ChaoDasQuedas 1 bloco acima da conta das Ruínas, o contrato reprova (23.303 problemas: as peças e os miúdos fora
+da célula de cima do chão).
+
+### O que o dono decide
+- As cenas, as chances e os montes de areia (meio cobertos): proposta do agente; a foto decide.
+- O nariz cravado fica no buraco (nada entra no chão); o nariz enterrado de fora da pista, no aeroporto, continua esperando o dono.
+- A saída: na conta, ~2% das quedas (2 de 105) não cabem na cena do tipo e ficam com o destroçado ao longo do caminho (proposta do
+  agente; a alternativa seria deixar só a marca no chão, a cicatriz vazia).
+
+### Onde quebra, e como se percebe
+- **Um destroço flutuando ou dentro do chão da queda:** o ChaoDaQueda e a conta (a marca, o topo) se desencontraram; o "chao_no_mundo" do
+  `/dd aviao contar` mostra (o esperado: 0), e o `oContratoDasCenasNoChaoDaQueda` pega a conta.
+- **Um sulco, um buraco ou um fogo sem avião (a cicatriz vazia):** nem a cena do tipo nem a saída couberam (a recusa "queda_sem_saida"
+  na contagem); o `quaseTodaQuedaCabeEOFogoEDaQueda` e o `aSaidaCabeQuandoACenaDoTipoNaoCabe` pegam na conta.
+- **Muitas quedas no destroçado de saída** (o "destrocado_de_saida" na contagem): a cena do tipo deixou de caber (o chão das Ruínas
+  mudou, ou o buraco do nariz); a contagem por tipo do QuedasTest ("couberam na cena do tipo") mostra.
+- **Um monte de areia atravessando outra peça, ou dentro de uma seção:** o `Quedas.montes` deixou de olhar as caixas dos outros
+  objetos ou as células ocupadas; o mesmo teste pega.
+- **O nariz em cima do buraco, ou inclinado de outro jeito:** o buraco das Ruínas mudou (o comprimento, a largura, a fundura) e a seção
+  não cabe mais nele; o `oNarizCravadoFicaNoBuracoEACaudaDePe` pega, e a contagem mostra "nariz_no_chao_mole".
+- **Uma família nova:** as quedas pedem pelo porte (o id): a que não está registrada cai no jato_medio; a cauda de pé pede a deriva à
+  parte (sem ela, a QuedasDoMundo já não sorteia a cauda para os pequenos).
+
 ## O internacional: o jato_largo (M4A2d, 08/10/2026)
 A parte d do plano: a família `jato_largo`, o widebody bimotor (o 767 e o A330 de referência, sem marca nem nome), o avião dos voos
 internacionais do pedido do dono. Proposta do agente, com os números medidos abaixo; a palavra final é a foto no jogo.

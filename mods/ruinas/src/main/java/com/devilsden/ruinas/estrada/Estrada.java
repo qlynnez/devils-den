@@ -126,6 +126,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// terminal de carga (M4A1b, 07/10/2026), o núcleo em H − 1 e o talude de volta ao chão cru
 		boolean fez = Terraplenagem.aplainar(level, x0, z0, rodovias);
 		fez = ChaoDoAeroporto.aplainar(level, x0, z0, rodovias) || fez;
+		fez = ChaoDaQueda.aplainar(level, x0, z0, rodovias) || fez; // as quedas de avião fora dos aeroportos (M4A2f, 09/10/2026)
 		fez = ChaoDoTerminal.aplainar(level, x0, z0, rodovias, colunas) || fez;
 		// a rotatória do centro da metrópole (07/10/2026, ObrasDaRotatoria): as colunas dela saem da lista das ruas (e dos postes
 		// da avenida) e são feitas aqui, no lugar da avenida

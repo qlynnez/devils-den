@@ -562,6 +562,138 @@ Sem jogo, o PreviaDoAeroportoTest desenha um regional e um internacional vistos 
 pavimento, as pinturas, os lotes, as ruas, o acesso, as crateras e a mobília) na pasta da variável DEVILSDEN_PREVIAS:
 é para o agente conferir a planta; quem aprova é a foto no jogo. O roteiro proposto para a rodada (o mundo novo, o mapa, a contagem e 21 fotos): `mods/dev/roteiros/m4a1d-aeroporto.txt`.
 
+## As quedas de avião fora do aeroporto (M4A2f, 09/10/2026; QuedasDoMundo e ChaoDaQueda)
+
+O pedido do dono do M4A2 (o texto fiel em [[../design/01-capitulo-1-ambientacao]]): os aviões com a "literal destruição deles, onde as
+partes ficarão espalhadas pelo ambiente". Em 08/10/2026, a pergunta P3 do plano do M4A2: "Sim, dentro e fora": os destroços na linha de
+aproximação (em ~15% dos aeroportos) e quedas raras no ermo, longe de tudo. O plano é o `docs/design/estudos/m4a2/plano.md` (5 e 8.3,
+"M4A2f"), com a crítica (7 e 19) e o estudo da destruição (`docs/design/estudos/m4a2/estudo-destruicao.md`, 4.2: H1 e H2; 6.1 a 6.5; 7).
+Esta parte das Ruínas diz onde caiu e prepara o chão; quem põe o avião e os destroços é o mod Carros ([[13-os-avioes]], "Os aviões
+caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
+
+### Como funciona
+- **Onde** (`QuedasDoMundo`, no pacote estrada, guardado no `Rodovias`: o campo quedas):
+
+  | | H1, a aproximação | H2, o ermo |
+  |---|---|---|
+  | quem tem | 15% dos aeroportos | uma grade própria de 8.192 × 8.192 com 13% (~1 a cada 516 km²) |
+  | o destroço principal | no prolongamento do eixo da pista, de 400 a 3.000 da cabeceira (o quadrado do sorteio: mais perto mais vezes), a até ±150 do eixo | dentro da célula, a 800 da borda dela (duas quedas de células vizinhas nunca se encostam) |
+  | a direção | pousando (para a pista, 65%) ou decolando (para fora), até 25 graus torta | qualquer uma |
+  | a família (o porte) | a do acidente da planta do aeroporto: o regional, o teco-teco 15%, o turbo-hélice 34%, o jato regional 25%, o médio 26%; o internacional, o médio e o largo, meio a meio | qualquer uma, os jatos grandes mais raros: o teco-teco 25%, o bimotor 20%, o turbo-hélice 20%, o jato regional 15%, o médio 13%, o largo 7% |
+  | as tentativas | 8 lugares (a ponta, a distância, o lado, o rumo), cada um com os sorteios dele | 8 lugares na célula |
+
+- **Os tipos** (os quatro do estudo; acumulados na H1 50/75/90 e na H2 45/65/80): a **queda inteira** (o campo de destroços ao longo do
+  caminho, por porte de 40 a 90 no teco-teco a 250 a 450 no jato largo, mais 50 no ermo para os jatos médio e largo; o destroço
+  principal de 75 a 95% dele; o sulco só no começo, de 20 a 45%), a **barriga** (o pouso de barriga: o sulco de 30 a 200 pelo porte, o
+  avião partido no fim dele), o **nariz** cravado (o buraco do nariz no destroço principal; o resto espalhado atrás, num caminho de 20 a
+  50) e a **cauda** de pé (o que caiu do céu: a cauda no meio de um caminho de 20 a 60, e de 1 a 2 craterinhas, uma atrás e às vezes
+  uma à frente). Os pequenos (o teco-teco e o bimotor) não têm a deriva à parte: a cauda deles vira o nariz cravado. O fogo: a queda
+  inteira 60%, a barriga 35%, o nariz 50%, a cauda 25%; o raio, de 5 a 25 pelo porte na queda e na barriga, de 5 a 10 nos outros.
+- **O núcleo** (a forma: o caminho com os discos de raio w0 no começo e w1 no fim e tudo entre eles; a distância a ele é exata): tudo o
+  que o mod Carros põe fica nele. A meia largura cresce com o espalhamento do campo de destroços (a queda inteira: de 24 + um quarto da
+  meia envergadura no começo a isso mais 0,2 do caminho no fim); a barriga, a meia envergadura + 14 a + 16; o nariz e a cauda, 26 + um
+  quarto da meia envergadura. Em volta, a **borda** de 12 (a volta ao chão de antes).
+- **Longe de quê** (o estudo, 6.4; da beira da borda até a coisa):
+
+  | | rodovia e acesso | trilho | reserva | vila ou metrópole | ruína | aeroporto | vulcão | outra queda |
+  |---|---|---|---|---|---|---|---|---|
+  | H1 | 64 | 40 + a folga dele | 30 | raio + 200 | raio + 60 | o próprio: o alcance + 16; os outros: + 300 | 640 | 64 (a H1 de semente menor) |
+  | H2 | 200 | 150 + a folga | 64 | raio + 200 | raio + 60 | o alcance + 300 | 640 | 300 (toda H1 perto) |
+
+  O posto de gasolina (a até ~50 do meio da rodovia), as placas e os carros da rodovia ficam fora pela distância dela; os acessos do
+  metrô, as estações e a rotatória, pela da cidade. A queda do teco-teco "perto de uma vila" do estudo (10% da H2) não entrou: o dono
+  pediu as quedas do ermo "longe de tudo", e os teco-tecos perto das cidades são da pista de terra (a parte g).
+- **As luzes de aproximação** ficam todas dentro do alcance da planta (até 150 ou 300 além da cabeceira, + 2, + a mistura de 48), e a
+  H1 inteira (o núcleo e a borda) fica 16 além dele: nenhuma luz cai, e o chão da planta (a mistura, o corredor do acidente) não muda.
+  Os acidentes da própria planta continuam no corredor dela, a até 60 da cerca (a crítica, 7).
+- **O chão** (`ChaoDaQueda`, o passo do `Estrada.place` logo depois do `ChaoDoAeroporto.aplainar`, só nas colunas do chunk): no núcleo,
+  a **superfície planejada**, o chão cru suavizado (a interpolação bilinear dos nós de uma grade de 16 medidos uma vez: o `alvoLiso`).
+  A queda só serve onde os nós do núcleo variam até 8 (a regra do estudo, 6.1: "o cru numa grade de 16 dentro do corredor variar ≤ 8")
+  e onde dois nós vizinhos, um deles a até 16 do núcleo, diferem até 6 (proposta do agente, que o estudo não tem: segura os nós logo
+  fora do núcleo, que entram na conta das colunas da beira dele). O aterro do bioma até ela, o corte com o "derrubar" das árvores, o
+  que o gerador cavou tapado; na borda, a volta ao chão de antes (smoothstep), sem as árvores. Por cima, a **marca**: o sulco (o fundo
+  de 1 ou 2 de terra revirada, a terra jogada dos lados em 70% da beira: a regra do sulco do acidente da planta), o **buraco do nariz** (o fundo plano de 2, ou 3 no nariz mais inclinado que 27,5 graus, do comprimento
+  da seção do nariz, de 6 no teco-teco a 12 no jato largo, mais até 2, e a meia largura de 3,5 a 5; a terra jogada em volta em 75%), as
+  craterinhas da cauda (a tigela de raio 2,5 a 4 e fundura 1 ou 2; a terra jogada na beira em 60%) e o `CHAO_QUEIMADO` no círculo do
+  fogo (a beira de 0,7 a 1,25 do raio, pelo ruído). O mod Carros lê o topo de cada coluna do núcleo pela mesma conta (o `topo` da
+  queda); o bioma não muda a altura, só o bloco.
+- **A ordem de leitura** (o estudo, 7): o nível 2, ao lado da planta do aeroporto, e nunca uma planta. Lê os povoados (as vilas, as
+  metrópoles, as ruínas, as rodovias), a ferrovia (os trilhos e as reservas), os sítios dos aeroportos (`Aeroportos`: a geometria, o
+  alcance e o acesso; nunca o perfil do acesso) e os vulcões; a H1 de um aeroporto lê as H1 dos aeroportos de semente menor, e a H2 lê
+  as H1 perto (a H1 nunca lê a H2). Quem a lê: o `ChaoDaQueda` e o mod Carros. Guardado ("get, calcular fora, putIfAbsent"), e as
+  quedas perto de cada região de 256, como os aeroportos.
+- **Os sorteios:** os sais próprios (`SAL_APROXIMACAO`, pela semente do aeroporto; `SAL_ERMO`, pela célula), nos canais 1600 a 1617,
+  e os ruídos de coluna 1640 a 1642 (o sulco, a fuligem, a terra revirada), na tabela `QuedasDoMundo.CANAIS`: a faixa 1600-1649 estava
+  livre (os aeroportos usam 1300-1399, a rotatória 1500-1549); o teste confere os pares e que nenhum canal é de outra tabela das Ruínas.
+  O que é da queda (o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas) sai antes dos lugares, e cada lugar tem os
+  sorteios dele: a sequência não muda se um lugar não serve.
+- **As fotos:** o "ir" das cenas queda, ermo, campo, barriga, cravado e cauda_de_pe do `/dd aviao`, e o `/dd aviao contar`, que diz
+  também as quedas ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo). Duas medidas do chão
+  de cada queda, diferentes: o **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteEAterro`, o maior e a média de
+  |planejado − cru| nas colunas do núcleo, a cada 4; ~2 ms por medida, uma queda grande ~8 s) é o tamanho da terraplenagem; o
+  **"chao_no_mundo"** (só nos chunks carregados) só confere que o mundo bate com a conta (o que o ChaoDaQueda escreveu é o que o mod
+  Carros lê), e não mede o corte nem o aterro.
+
+### Medido (na conta, QuedasDoMundoTest, 09/10/2026)
+Os mundos do FerroviasTest (11, 22 e 33: 98,3 × 98,3 km cada, 9.664 km², com os vulcões, a malha ferroviária e os aeroportos; o chão de
+mentira suave) e um mundo vazio (sem povoados nem vulcões: as chances).
+
+| o quê | medida |
+|---|---|
+| os três mundos | 67 aeroportos; 8 quedas na aproximação (11,9%; 1 sorteada ficou sem lugar) e 54 no ermo (**1 a cada 537 km²**; o estudo, 516): o mundo 11, 1 e 18; o 22, 3 e 21; o 33, 4 e 15 |
+| os lugares recusados (os três mundos) | rodovia 18, povoado 10, vulcão 9, ruína 8, trilho 4, aeroporto 3, reserva 0, outra queda 0, chão 0 |
+| o mundo vazio (3.600 células do ermo) | 472 sorteadas (13,1%), todas com lugar; a queda inteira 224, a barriga 89, o nariz 110, a cauda 49 (o esperado 45/20/24/11%); fogo em 238 (o esperado 232,8); os portes: o teco-teco 129, o turbo-hélice 90, o bimotor 78, o jato regional 78, o médio 58, o largo 39 |
+| 600 aeroportos sintéticos | 85 sorteadas (14,2%), todas com lugar (9 lugares perto demais da planta recusados); os tipos 44/20/16/5; fogo em 47 (o esperado 42,7); pousando 54, decolando 31 |
+| longe de tudo (62 quedas; a conta do teste, da beira do chão da queda, contra as rodovias, os trilhos, as reservas e os aeroportos do mundo inteiro: nenhum pré-filtro da QuedasDoMundo) | nenhuma abaixo do exigido, cada coisa medida ao menos uma vez; a menor sobra: a ruína 6,6, a rodovia 64,7, o povoado 78,7, o vulcão 114,5, o trilho 169,3, a própria planta 264,5, o acesso 679,9, a reserva 933,2, outro aeroporto 1.074,4 |
+| a H1 e a planta (68: as 8 dos mundos e 60 sintéticas, com a planta inteira) | a menor distância ao alcance da planta, 56,5 (o exigido, 16); nenhuma luz de aproximação a menos de 16, nenhuma coluna do chão da planta |
+| a superfície (252 quedas) | o maior desvio do planejado ao cru, 1 bloco (o chão de mentira é suave); todas na regra do estudo pela conta do teste (os nós de 16 do núcleo variando até 8); o `corteEAterro` igual à conta do teste nas 19 do mundo 11; 40.164 colunas marcadas, numa grade de 2. No jogo, o corte e o aterro saem no "corte_aterro" do contar |
+| a regra do chão em chãos mais ásperos (o `quantasAchamLugarEmChaosMaisAsperos`: o ermo do mundo vazio, 20 × 20 células, 50 sorteadas em cada chão; a regra do estudo contra a da primeira versão, a grade de 32 com 12 e 6, as duas com o laço do degrau novo) | o suave: 50 e 50 acham lugar, o corte ou aterro até 1 nas duas. O ondulado (as ondas de ±10 e ±8 e as de ±3 a cada ~380): 46 contra 50 (4 sem lugar; 49 lugares recusados pelo chão contra 6), até 1 nas duas. Os morrotes (±3 a cada ~40, menores que a grade de 32): 50 e 50, o corte ou aterro até **3** (a média 0,78) contra até **6** (1,43). Os morros (±6 a cada ~100): 1 contra 0. Com o degrau de 4 em vez de 6, nenhum lugar nos morrotes; com o degrau de 6 ou sem ele, o mesmo |
+| a ordem dos chunks | 1.021 chunks iguais (6 quedas do mundo 11), numa instância nova com os chunks embaralhados; outro mundo dá outra coisa |
+| o custo | as quedas de um mundo de 98 km, de 0,02 a 0,12 s de conta mais 2.532 a 4.883 medidas do chão cru (~2 ms cada no jogo: ~5 a 10 s por mundo, espalhados pela exploração; ~130 a 200 por queda achada, ~0,3 a 0,4 s; a grade de 32 media 965 a 1.732) |
+
+Os testes falham de verdade (as provas no código): a contagem do ermo contra a chance 15 pontos acima; uma queda de mentira no meio de
+uma rodovia, de um trilho, de uma reserva e de um acesso do mundo 11, e uma no meio de um aeroporto (cada uma pega pela coisa dela); uma
+na cabeceira de um aeroporto (a planta); o chão cru 5 acima (a terraplenagem, também pelo `corteEAterro`), um morro de 12 debaixo da queda
+(a regra do estudo) e o fogo conferido contra outro raio; no chão áspero (morros de 25), nenhuma queda do ermo acha lugar; o degrau nos
+quatro lados do nó perto do núcleo (a conta da primeira versão pegava só 2: o de cima e o da direita); a tabela de canais com um par
+repetido. E pelo código de produção, à mão (09/10/2026): com a rodovia do ermo a 20 em vez de 200, o longe de tudo reprova 9 quedas ("a
+45,7 de rodovia").
+
+### O que o dono decide
+- As taxas (15% e 13%), as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo: proposta do agente.
+- **A regra do chão** (a trava de coerência, 09/10/2026): o estudo (6.1) diz "o lugar só serve se o cru numa grade de 16 dentro do
+  corredor variar ≤ 8"; a primeira versão desta parte usava a grade de 32, com 12 no núcleo e 6 entre vizinhos, sem dizer que diferia (a
+  revisão achou). Agora vale a do estudo, mais o degrau de 6 entre vizinhos (proposta do agente). A troca, medida (a tabela acima): nos
+  morrotes menores que 32, o corte ou aterro cai de até 6 para até 3; no chão ondulado, 4 de 50 quedas a mais ficam sem lugar. O jogo
+  de verdade ainda não foi medido: o "corte_aterro" do contar e as fotos dizem se a regra do estudo é dura demais (poucas quedas) ou se
+  basta.
+- O nariz cravado não entra no chão: ele fica no buraco que o `ChaoDaQueda` cavou (o fundo plano), e a seção sai dele inclinada. O
+  "nariz enterrado" de fora da pista, no aeroporto, continua esperando o dono ([[13-os-avioes]]).
+- A queda do teco-teco perto das vilas (do estudo) ficou de fora (o dono: "longe de tudo"); os teco-tecos perto das cidades são da parte g.
+
+### Onde quebra, e como se percebe
+- **Um destroço numa rodovia, num trilho ou perto de uma cidade:** a tabela de distâncias mudou, ou uma coisa nova do mundo (a pista de
+  terra da parte g, um posto, uma base militar) não entrou no `motivo` da QuedasDoMundo; o `longeDeTudoPelaContaDaqui` pega as de hoje.
+- **Uma luz de aproximação derrubada, ou o chão da planta mexido:** a H1 chegou perto do alcance da planta (a `LONGE_DA_PROPRIA_PLANTA`,
+  ou o alcance mudou); o `aAproximacaoFicaAlemDaPlantaEDasLuzes` pega.
+- **Um degrau, um paredão ou um morro cortado debaixo dos destroços:** a superfície planejada deixou de seguir o chão cru (a grade, a
+  `VARIACAO_DO_CHAO`, o `DEGRAU_DO_CHAO`), ou o gerador cavou uma ravina funda ali (tapada: o aterro fica à mostra); o "corte_aterro"
+  do `/dd aviao contar` mostra o maior desvio de cada queda (a ravina não: o chão cru não a tem), e a foto o resto. O "chao_no_mundo" não
+  serve para isto: ele só confere que o mundo bate com a conta.
+- **Um sulco, um buraco ou um fogo sem avião nenhum:** a cena do tipo e a saída do mod Carros não couberam ([[13-os-avioes]], "A
+  saída"); a contagem mostra a recusa "queda_sem_saida".
+- **Um destroço flutuando ou dentro do chão:** o `ChaoDaQueda` passou a escrever outra coisa que a marca e o topo da conta (o mod Carros
+  lê a conta); o "chao_no_mundo" do `/dd aviao contar` mostra as colunas diferentes, e o QuedasTest do mod Carros pega a conta.
+- **A mesma queda diferente noutra ordem de chunks:** alguém sorteou dentro de uma conferência; o `aOrdemDosChunksNaoMudaNada` pega.
+
+### O que conferir antes de mexer
+- Uma coisa nova fora das cidades (a pista de terra, os bloqueios das rodovias, as plantas industriais): ela entra no `motivo` da
+  QuedasDoMundo (ou a queda lê a coisa: a ordem de leitura, sem ciclo), e o teste do longe de tudo ganha a linha dela.
+- Um canal novo: dentro de 1600-1649, na tabela `CANAIS`.
+- A conta da marca e o `ChaoDaQueda` andam juntos: o fundo, a terra jogada e o queimado (o mod Carros lê o topo).
+- A regra do chão (a grade, o 8, o 6): rodar o `quantasAchamLugarEmChaosMaisAsperos` e comparar com a tabela (quantas acham lugar e o
+  corte ou aterro); a do estudo só muda com o dono.
+
 ## O que esta rodada decidiu e difere do estudo (proposta do agente; a trava de coerência)
 
 As decisões que o estudo deixou para o dono ficaram com o padrão recomendado (proposta do agente, para o dono julgar

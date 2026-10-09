@@ -391,6 +391,21 @@ public final class Avioes {
 			this.volumes = volumes;
 		}
 
+		/**
+		 * A mesa de uma queda fora do aeroporto (M4A2f, 09/10/2026; Quedas): o chão dela, a semente das cenas, a classe da pintura e a cor
+		 * da cidade; sem planta e sem hangar (as cenas da queda pedem o grau direto).
+		 */
+		Mesa(ChaoDosAvioes chao, long semente, long mundo, boolean internacional, int corDaCidade) {
+			this.p = null;
+			this.chao = chao;
+			this.semente = semente;
+			this.mundo = mundo;
+			this.internacional = internacional;
+			this.fatorDoEstado = 1;
+			this.corDaCidade = corDaCidade;
+			this.volumes = null;
+		}
+
 		void recusa(String motivo) {
 			this.recusas.merge(motivo, 1, Integer::sum);
 		}
