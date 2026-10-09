@@ -471,6 +471,15 @@ O agente mandou as pranchas do M4A2 (as famílias nas vitrines e os aviões e de
 queimado e da memória de textura (~52 MB de aviões). O dono: "Sim, eu aprovo o avião queimado e quanto à memória, não se
 preocupe, ela não é uma questão a se preocupar. Siga com o M4A2".
 
+## As pistas de terra e as quedas vistas pelo dono (09/10/2026)
+
+O agente mandou a prancha das pistas de terra (`docs/design/fotos/m4a2g/`) e a prancha provisória das quedas fora dos aeroportos
+(`docs/design/fotos/m4a2f/`) e perguntou das quantidades (as opções que o dono escolheu):
+- **As pistas de terra:** a pergunta dizia ~1 em cada 10 cidades sem aeroporto (~160 por mundo, contra ~28 aeroportos). O dono:
+  **"Menos pistas"** (a opção: ~1 em cada 20 cidades, ~80 por mundo).
+- **As quedas no ermo:** a pergunta dizia ~1 a cada 340 km² no jogo. O dono: **"Mais comuns"** (a opção: o dobro, ~1 a cada
+  170 km²).
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
