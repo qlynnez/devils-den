@@ -17,6 +17,7 @@ import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Marca;
 import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 
@@ -37,6 +38,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * <li>a BARRIGA: o partido (D2) no fim do sulco, em 2 ou 3 grupos de barriga (CenasDosAvioes.partido; os pequenos capotam em metade);</li>
  * <li>o NARIZ cravado e a CAUDA de pé: CenasDasQuedas.</li>
  * </ul>
+ * A SAÍDA (saida): se a cena do tipo não cabe, o chão já tem a marca (o ChaoDaQueda cavou o sulco, o buraco, as craterinhas e queimou
+ * o fogo); para não ficar a cicatriz vazia, o destroçado (D3) ao longo do mesmo caminho e, se nem ele cabe, só as peças e os miúdos.
  * O FOGO é o da queda (o chão queimado é das Ruínas, como o do acidente do aeroporto: a cena é a ACIDENTE, e o mod Carros não queima o
  * chão dela); as seções e as peças perto dele ficam queimadas. MEIO COBERTOS (o estudo, 6.2: "o monte de areia em volta... posto pelo
  * Estacionar, calculado na conta"): em volta de uma parte das seções soltas e das peças, o MONTE (o chão do bioma, ou o queimado dentro
@@ -56,6 +59,13 @@ public final class Quedas {
 	/** As vezes que a queda inteira tenta o campo, e os passos ao longo do caminho da barriga. */
 	static final int VEZES = 3;
 	static final double[] AO_LONGO = {0, 4, -4, 8, -8};
+	/** O jeito do avião da saída (a contagem e a câmera): o destroçado ao longo do caminho, ou só as peças e os miúdos. */
+	public static final String DESTROCADO_DE_SAIDA = "destrocado_de_saida";
+	public static final String SO_AS_PECAS = "so_as_pecas";
+	/** Onde o plano começa (os testes da saída): a cena do tipo, o destroçado de saída ou só as peças. */
+	static final int PELA_CENA = 0;
+	static final int PELO_DESTROCADO = 1;
+	static final int PELAS_PECAS = 2;
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -171,9 +181,14 @@ public final class Quedas {
 
 	/**
 	 * O plano da queda (sem guardar): a família pelo porte (a que não existe cai no jato_medio), o comprimento e a ponta pelo sal da cena,
-	 * o grau pelo tipo (a barriga D2; o resto D3) e o fogo da queda; a cena do tipo; depois, os montes.
+	 * o grau pelo tipo (a barriga D2; o resto D3) e o fogo da queda; a cena do tipo (ou a saída); depois, os montes.
 	 */
 	static Plano calcular(Queda q, long mundo) {
+		return calcular(q, mundo, PELA_CENA);
+	}
+
+	/** O mesmo, começando por 'desde' (PELA_CENA no jogo; os testes forçam a saída). */
+	static Plano calcular(Queda q, long mundo, int desde) {
 		long t0 = System.nanoTime();
 		ChaoDasQuedas chao = new ChaoDasQuedas(q);
 		long semente = Povoados.mistura(q.semente() ^ SAL_CENA);
@@ -194,26 +209,45 @@ public final class Quedas {
 		double[] d = q.direcao();
 		double[] p = q.principal();
 		boolean posto = false;
-		switch (q.tipo()) {
-			case QUEDA -> {
-				for (int v = 0; v < VEZES && !posto; v++) {
-					posto = CenasDosAvioes.destrocado(m, fi, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, "queda");
-				}
-			}
-			case BARRIGA -> {
-				float rumo = Trens.rumo(d[0], d[1]);
-				for (double a : AO_LONGO) {
-					if (CenasDosAvioes.partido(m, fi, p[0] + d[0] * a, p[1] + d[1] * a, rumo, d, Contexto.FORA)) {
-						posto = true;
-						break;
+		if (desde == PELA_CENA) {
+			switch (q.tipo()) {
+				case QUEDA -> {
+					for (int v = 0; v < VEZES && !posto; v++) {
+						posto = CenasDosAvioes.destrocado(m, fi, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, "queda");
 					}
 				}
+				case BARRIGA -> {
+					float rumo = Trens.rumo(d[0], d[1]);
+					for (double a : AO_LONGO) {
+						if (CenasDosAvioes.partido(m, fi, p[0] + d[0] * a, p[1] + d[1] * a, rumo, d, Contexto.FORA)) {
+							posto = true;
+							break;
+						}
+					}
+				}
+				case NARIZ -> posto = CenasDasQuedas.cravado(m, fi, q);
+				default -> posto = CenasDasQuedas.caiuDoCeu(m, fi, q);
 			}
-			case NARIZ -> posto = CenasDasQuedas.cravado(m, fi, q);
-			default -> posto = CenasDasQuedas.caiuDoCeu(m, fi, q);
+			if (!posto) {
+				m.recusa("queda_" + q.tipo().name().toLowerCase(java.util.Locale.ROOT));
+			}
 		}
 		if (!posto) {
-			m.recusa("queda_" + q.tipo().name().toLowerCase(java.util.Locale.ROOT));
+			// a SAÍDA (⛑ 09/10/2026, a revisão do M4A2f: no QuedasTest, 1 barriga de 105 quedas não cabia, e o chão ficava com o sulco e o
+			// fogo sem avião nenhum): a ficha D3 (a mesma pintura; a da barriga era D2), o destroçado ao longo do mesmo caminho (a queda
+			// inteira já o tentou), e senão só as peças e os miúdos
+			CenasDosAvioes.Ficha d3 = grau == 3 ? fi
+					: CenasDosAvioes.ficha(m, f, n, ponta, sementeDoAviao, 3, q.raioDoFogo() > 0, Cena.ACIDENTE, -1);
+			boolean tentou = q.tipo() == Tipo.QUEDA && desde == PELA_CENA;
+			for (int v = 0; v < VEZES && !posto && !tentou && desde <= PELO_DESTROCADO; v++) {
+				posto = CenasDosAvioes.destrocado(m, d3, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, DESTROCADO_DE_SAIDA);
+			}
+			if (!posto) {
+				posto = CenasDasQuedas.soAsPecas(m, d3, q);
+			}
+			if (!posto) {
+				m.recusa("queda_sem_saida");
+			}
 		}
 		Map<String, Double> tempos = new TreeMap<>();
 		Avioes.Plano pl = Avioes.plano(m, (System.nanoTime() - t0) / 1e6, tempos);

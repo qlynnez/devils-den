@@ -46,6 +46,7 @@ import net.minecraft.core.BlockPos;
  * - nada flutua nem entra no chão: o ponto mais baixo do desenho de cada grupo e de cada peça encosta no chão da conta (de -0,03 a
  *   0,03), e debaixo da face de baixo o vão fica até VAO_DA_PECA;
  * - o nariz cravado fica no buraco (a ponta ao menos 1 abaixo da superfície, a inclinação da queda) e a cauda de pé fica de pé;
+ * - a saída (a cena do tipo que não cabe): o destroçado ao longo do caminho, ou só as peças e os miúdos; nenhuma cicatriz vazia;
  * - os montes: só nas células livres da camada de cima do chão, ao lado da pegada da seção solta ou da peça meio coberta, longe dos
  *   outros objetos; o queimado só no chão queimado da queda; meio coberta a ~35% (a ±3σ);
  * - o fogo é o da queda (nenhum chão queimado do mod Carros) e queima as seções;
@@ -383,7 +384,7 @@ class QuedasTest {
 
 	/**
 	 * O nariz cravado (a ponta ao menos 'cravada' abaixo da superfície, a inclinação da queda ± 6) e a cauda de pé (o alto da deriva ao
-	 * menos 'dePe' acima do chão); 'contagem' recebe {narizes, caudas}.
+	 * menos 'dePe' acima do chão), só os que ficaram na cena do tipo (a saída é o destroçado); 'contagem' recebe {narizes, caudas}.
 	 */
 	static List<String> narizECauda(double cravada, double dePe, int[] contagem) {
 		List<String> p = new ArrayList<>();
@@ -395,7 +396,7 @@ class QuedasTest {
 			if (a == null) {
 				continue;
 			}
-			if (q.tipo() == Tipo.NARIZ) {
+			if (q.tipo() == Tipo.NARIZ && "cravado".equals(a.jeito())) {
 				// a seção do nariz: a ponta (o ponto mais baixo do desenho) ao menos 1 abaixo da superfície, a inclinação da queda (± 6)
 				QuedasDoMundo.Ponto b = q.pontos().get(0);
 				double superficie = q.alvoLiso((int) Math.floor(b.x()), (int) Math.floor(b.z())) + 1;
@@ -421,7 +422,7 @@ class QuedasTest {
 				}
 				narizes++;
 			}
-			if (q.tipo() == Tipo.CAUDA) {
+			if (q.tipo() == Tipo.CAUDA && "cauda_de_pe".equals(a.jeito())) {
 				// a deriva de pé: o alto dela bem acima do chão (a cauda de pé, não deitada)
 				double alto = -Double.MAX_VALUE;
 				double chao = altura(q, (int) Math.floor(a.centro()[0]), (int) Math.floor(a.centro()[2]));
@@ -454,6 +455,7 @@ class QuedasTest {
 		int meioCobertas = 0;
 		int objetosSoltos = 0;
 		List<String> p = new ArrayList<>();
+		Map<String, Integer> saidas = new TreeMap<>();
 		for (Quedas.Plano pl : PLANOS) {
 			Queda q = pl.queda();
 			int[] c = porTipo.computeIfAbsent(q.tipo().name(), k -> new int[2]);
@@ -463,7 +465,11 @@ class QuedasTest {
 			if (a == null) {
 				continue;
 			}
-			c[1]++;
+			if (daCena(q.tipo(), a.jeito())) {
+				c[1]++;
+			} else {
+				saidas.merge(q.tipo() + " " + a.jeito(), 1, Integer::sum);
+			}
 			familias.merge(a.familia(), 1, Integer::sum);
 			if (a.fogo() != q.raioDoFogo() > 0) {
 				p.add(q + ": o fogo do avião não é o da queda");
@@ -514,9 +520,12 @@ class QuedasTest {
 		}
 		StringBuilder t = new StringBuilder();
 		porTipo.forEach((k, c) -> t.append(k).append(' ').append(c[1]).append(" de ").append(c[0]).append("; "));
-		System.out.printf(Locale.ROOT, "[medida] couberam %d de %d quedas (%s); as famílias %s; %d seções, %d peças, %d miúdos, %d montes; meio cobertas %d "
-				+ "de %d soltas; as recusas %s%n", postas, sorteadas, t, familias, secoes, pecas, miudos, montes, meioCobertas, objetosSoltos, recusas);
+		System.out.printf(Locale.ROOT, "[medida] couberam na cena do tipo %d de %d quedas (%s); na saída %s; as famílias %s; %d seções, %d peças, %d miúdos, "
+				+ "%d montes; meio cobertas %d de %d soltas; as recusas %s%n", postas, sorteadas, t, saidas, familias, secoes, pecas, miudos, montes, meioCobertas,
+				objetosSoltos, recusas);
 		semProblemas("o fogo e a família", p);
+		// nenhuma cicatriz vazia: toda queda tem o avião da cena do tipo ou o da saída (o chão das Ruínas já tem o sulco e o fogo)
+		semProblemas("as cicatrizes vazias", cicatrizesVazias(PLANOS));
 		assertTrue(postas >= 0.85 * sorteadas, "couberam " + postas + " de " + sorteadas);
 		for (Map.Entry<String, int[]> e : porTipo.entrySet()) {
 			assertTrue(e.getValue()[1] >= 0.6 * e.getValue()[0], e.getKey() + ": couberam " + e.getValue()[1] + " de " + e.getValue()[0]);
@@ -526,6 +535,67 @@ class QuedasTest {
 		assertTrue(meioCobertas <= 1.4 * objetosSoltos * Quedas.MEIO_COBERTA, "meio cobertas demais: " + meioCobertas + " de " + objetosSoltos);
 		assertTrue(meioCobertas >= 0.6 * objetosSoltos * Quedas.MEIO_COBERTA, "meio cobertas de menos: " + meioCobertas + " de " + objetosSoltos);
 		assertTrue(msPorQueda < 300, "a conta das cenas: " + msPorQueda + " ms por queda");
+	}
+
+	/** O avião deste jeito é o da cena do tipo (a barriga: o partido, ou o capotado dos pequenos)? O resto é a saída. */
+	static boolean daCena(Tipo t, String jeito) {
+		return switch (t) {
+			case QUEDA -> jeito.equals("queda");
+			case BARRIGA -> jeito.equals("partido") || jeito.equals("capotado");
+			case NARIZ -> jeito.equals("cravado");
+			default -> jeito.equals("cauda_de_pe");
+		};
+	}
+
+	/** As quedas sem nada posto (sem o avião da cena nem o da saída): a marca no chão sem nenhum destroço. */
+	static List<String> cicatrizesVazias(List<Quedas.Plano> planos) {
+		List<String> p = new ArrayList<>();
+		for (Quedas.Plano pl : planos) {
+			if (pl.aviao() == null || pl.avioes().secoes().isEmpty() && pl.avioes().pecas().isEmpty() && pl.avioes().miudos().isEmpty()) {
+				p.add(pl.queda() + ": nada posto (as recusas " + pl.avioes().recusas() + ")");
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * A SAÍDA (Quedas.calcular de PELO_DESTROCADO e de PELAS_PECAS: a cena do tipo pulada de propósito, como se não coubesse): o
+	 * destroçado de saída ao longo do caminho de cada tipo, e só as peças e os miúdos, no mesmo contrato das cenas (tudo) e com algo
+	 * posto em toda queda. A prova: o plano sem nada é pego.
+	 */
+	@Test
+	void aSaidaCabeQuandoACenaDoTipoNaoCabe() {
+		List<String> p = new ArrayList<>();
+		Map<String, Integer> jeitos = new TreeMap<>();
+		List<Quedas.Plano> forcados = new ArrayList<>();
+		Map<Tipo, Integer> porTipo = new TreeMap<>();
+		for (Quedas.Plano pl : PLANOS) {
+			Queda q = pl.queda();
+			// até 6 de cada tipo, pelas duas saídas
+			if (porTipo.merge(q.tipo(), 1, Integer::sum) > 6) {
+				continue;
+			}
+			for (int desde : new int[] {Quedas.PELO_DESTROCADO, Quedas.PELAS_PECAS}) {
+				Quedas.Plano f = Quedas.calcular(q, MUNDO, desde);
+				forcados.add(f);
+				p.addAll(tudo(f));
+				Avioes.Aviao a = f.aviao();
+				jeitos.merge(q.tipo() + " " + (a == null ? "nada" : a.jeito() + " D" + a.grau()), 1, Integer::sum);
+				if (a != null && desde == Quedas.PELAS_PECAS && !f.avioes().secoes().isEmpty()) {
+					p.add(q + ": só as peças com uma seção");
+				}
+				if (a != null && a.grau() != 3) {
+					p.add(q + ": a saída com o grau " + a.grau());
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a saída forçada: %d planos (as duas saídas de até 6 quedas de cada tipo); os jeitos %s%n", forcados.size(), jeitos);
+		semProblemas("a saída", p);
+		semProblemas("a saída, as cicatrizes vazias", cicatrizesVazias(forcados));
+		// a prova: o plano sem o avião (as seções, as peças e o resumo tirados) é pego
+		Quedas.Plano um = forcados.get(0);
+		Quedas.Plano vazio = new Quedas.Plano(um.queda(), AvioesTest.com(um.avioes(), List.of(), List.of(), List.of()), List.of());
+		assertFalse(cicatrizesVazias(List.of(vazio)).isEmpty());
 	}
 
 	// ============================================================================================== a ordem dos chunks

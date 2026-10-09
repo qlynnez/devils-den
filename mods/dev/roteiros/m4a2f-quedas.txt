@@ -4,9 +4,12 @@
 # partido em 2 ou 3 no fim do sulco), o nariz CRAVADO (a seção do nariz no buraco que ela abriu, inclinada de 20 a 35 graus, o resto
 # espalhado atrás) e a CAUDA DE PÉ (o que caiu do céu: a cauda de pé e de 1 a 2 pedaços sozinhos, cada um na craterinha dele).
 # Mundo NOVO (teste_m4a2f, a semente 20261003): as quedas só nascem em chunk novo. A contagem vem antes das fotos
-# (saida/m4a2f_contagem/avioes_contagem.json, a parte "quedas_fora_dos_aeroportos": cada queda, o tipo, o porte, o fogo, o avião, as
-# seções, as peças, os miúdos, os montes, as recusas e os motivos dos lugares recusados); no fim, de novo, com os chunks das fotos
-# carregados: o "chao_no_mundo" diz quantas colunas do núcleo de cada queda têm no mundo o topo diferente do da conta (o esperado: 0).
+# (saida/m4a2f_contagem/avioes_contagem.json, a parte "quedas_fora_dos_aeroportos": cada queda, o tipo, o porte, o fogo, o avião e o
+# jeito dele, as seções, as peças, os miúdos, os montes, as recusas, os motivos dos lugares recusados e o "corte_aterro": o maior e a
+# média do desvio da superfície planejada ao chão cru, o tamanho da terraplenagem debaixo dos destroços); no fim, de novo, com os chunks
+# das fotos carregados: o "chao_no_mundo" diz quantas colunas do núcleo de cada queda têm no mundo o topo diferente do da conta (o
+# esperado: 0; só confere a escrita, não mede o corte). O "jeito" destrocado_de_saida ou so_as_pecas: a cena do tipo não coube, e a
+# câmera daquele tipo mostra o destroçado (o chat diz).
 # O que olhar: o chão liso debaixo dos destroços (sem degrau, sem paredão; a borda voltando ao chão de antes), o sulco e a terra jogada,
 # o buraco do nariz (a ponta cravada no fundo, a seção saindo inclinada), as craterinhas da cauda, o chão queimado no fogo, os MONTES
 # de areia ou de cinza na beira das peças meio cobertas, nada flutuando nem dentro do chão, nenhuma árvore atravessando um destroço;

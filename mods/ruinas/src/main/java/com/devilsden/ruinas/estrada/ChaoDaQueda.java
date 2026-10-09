@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *   o corte com o "derrubar" das árvores (Estrada.limparAcima), o que o gerador cavou tapado; o topo fica o bloco que já era o do chão;
  * - na BORDA (12 blocos), a volta ao chão de antes (smoothstep), também sem as árvores;
  * - por cima, a MARCA: o sulco (o ar até o fundo e a terra revirada do bioma no fundo; a terra jogada dos lados, um bloco do chão do
- *   bioma em cima), o buraco do nariz cravado (a rampa) e as craterinhas da cauda (o fundo revirado, a terra jogada em volta) e o CHÃO
+ *   bioma em cima), o buraco do nariz cravado (o fundo plano) e as craterinhas da cauda (o fundo revirado, a terra jogada em volta) e o CHÃO
  *   QUEIMADO no círculo do fogo (BlocosDoAeroporto.CHAO_QUEIMADO: o mesmo bloco do acidente do aeroporto; também o fundo e a terra
  *   jogada dentro dele).
  * O que fica no chão (as seções, as peças, os miúdos) é do mod Carros, no gancho DEPOIS: ele lê o topo de cada coluna do núcleo pela

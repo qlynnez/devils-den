@@ -185,6 +185,28 @@ final class CenasDasQuedas {
 		CenasDosAvioes.miudos(m, l, qm, pts, ctx);
 	}
 
+	// ================================================================================================== a saída: só as peças
+
+	/**
+	 * SÓ AS PEÇAS E OS MIÚDOS (o fim da saída do Quedas: nem a cena do tipo nem o destroçado couberam) ao longo do caminho inteiro, de
+	 * lado a σ = 8: as quantidades do nariz cravado (nenhuma peça nos pequenos, só os miúdos). Põe se algo coube; o resumo do avião fica no
+	 * destroço principal, para a contagem e a câmera.
+	 */
+	static boolean soAsPecas(Mesa m, Ficha fi, Queda q) {
+		Contexto ctx = Contexto.FORA;
+		Lote l = new Lote(m.chao);
+		double[] dir = q.direcao();
+		pecasEMiudos(m, l, fi, q, q.toque(), dir, q.comprimento(), 0, 1, 8, PECAS_DO_NARIZ, MIUDOS_DO_NARIZ, ctx);
+		if (l.tamanho() == 0 && l.miudos.isEmpty()) {
+			m.recusa("so_as_pecas_sem_lugar");
+			return false;
+		}
+		double[] pr = q.principal();
+		Aviao av = CenasDosAvioes.resumo(m, fi, Quedas.SO_AS_PECAS, new double[] {pr[0], m.chao.altura(pr[0], pr[1]), pr[1]}, Trens.rumo(dir[0], dir[1]),
+				null, null, Double.NaN, null, false);
+		return Avioes.por(m, l, av, ctx);
+	}
+
 	// ================================================================================================== a cauda de pé
 
 	/** A CAUDA DE PÉ, "o que caiu do céu" (a classe, acima). Devolve se pôs. */

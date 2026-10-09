@@ -42,9 +42,11 @@ import com.devilsden.ruinas.povoado.Terminais;
  * <p>
  * O CHÃO (ChaoDaQueda, o passo do Estrada.place logo depois do ChaoDoAeroporto.aplainar; o estudo, 6.1): o NÚCLEO da queda (o caminho
  * alargado de w0 no começo a w1 no fim, as pontas redondas: tudo o que o mod Carros põe fica nele) fica na SUPERFÍCIE PLANEJADA, o
- * chão cru do gerador (Greide.chaoEm) suavizado: a interpolação dos nós de uma grade de PASSO_DO_CHAO (32) medidos uma vez. Nunca uma
- * terraplenagem grande: a queda só serve onde os nós do núcleo variam até VARIACAO_DO_CHAO e dois vizinhos até DEGRAU_DO_CHAO; o que o
- * gerador cavou (as crateras, as ravinas) é tapado, e as árvores saem. Na BORDA (12 blocos), a volta ao chão de antes (smoothstep).
+ * chão cru do gerador (Greide.chaoEm) suavizado: a interpolação dos nós de uma grade de PASSO_DO_CHAO (16) medidos uma vez. Nunca uma
+ * terraplenagem grande: a queda só serve onde os nós do núcleo variam até VARIACAO_DO_CHAO (8: a regra do estudo, "o cru numa grade de
+ * 16 dentro do corredor variar ≤ 8") e dois vizinhos, um deles a até um passo do núcleo, até DEGRAU_DO_CHAO (6: proposta do agente, o
+ * estudo não tem); o que o gerador cavou (as crateras, as ravinas) é tapado, e as árvores saem. Na BORDA (12 blocos), a volta ao chão
+ * de antes (smoothstep). O corte e o aterro que sobram (o planejado contra o cru) saem no /dd aviao contar (corteEAterro).
  * Por cima, a MARCA (marca): o SULCO na terra (o fundo de 1 ou 2, a terra jogada dos lados), o BURACO do nariz (o fundo plano, de 2
  * ou 3), as CRATERINHAS da cauda, a terra revirada em volta e o CHÃO QUEIMADO do fogo (BlocosDoAeroporto.CHAO_QUEIMADO). O mod
  * Carros lê o topo de cada coluna do núcleo pela mesma conta (topo).
@@ -66,7 +68,7 @@ public final class QuedasDoMundo {
 	/** O tipo da queda (o estudo da destruição, 4.2). */
 	public enum Tipo { QUEDA, BARRIGA, NARIZ, CAUDA }
 
-	/** Um ponto de impacto: o BURACO do nariz (a rampa) ou uma CRATERINHA (a tigela), ou SEM nada (a cauda de pé no chão liso). */
+	/** Um ponto de impacto: o BURACO do nariz (o fundo plano) ou uma CRATERINHA (a tigela), ou SEM nada (a cauda de pé no chão liso). */
 	public enum Impacto { BURACO, CRATERINHA, SEM }
 
 	/**
@@ -144,9 +146,16 @@ public final class QuedasDoMundo {
 	static final double[] FUNDURA_DA_CRATERINHA = {1, 2};
 	/** A borda do chão (a volta ao chão de antes, smoothstep), como a do corredor do acidente da planta. */
 	public static final int BORDA = 12;
-	/** A grade da superfície planejada, e quanto os nós do núcleo podem variar (todos, e dois vizinhos). */
-	static final int PASSO_DO_CHAO = 32;
-	static final int VARIACAO_DO_CHAO = 12;
+	/**
+	 * A grade da superfície planejada e quanto os nós podem variar: os do núcleo, todos juntos (a regra do estudo, 6.1: a grade de 16 e
+	 * ≤ 8), e dois vizinhos, um deles a até um passo do núcleo (proposta do agente: segura sobretudo os nós de fora do núcleo, que a
+	 * regra do estudo não olha e que entram na conta das colunas da beira dele; um paredão logo fora puxaria a beira para cima). ⛑
+	 * 09/10/2026, a revisão do M4A2f: a primeira versão usava a grade de 32 com 12 e 6, mais frouxa que o estudo sem dizer (a grade de 32
+	 * não vê um morro de 16 a 32 entre dois nós: no chão de morrotes do QuedasDoMundoTest, o corte ou aterro ia a 6); voltou à regra do
+	 * estudo (docs/arquitetura/12-os-aeroportos.md, a medida das duas; o degrau de 4 recusava todo lugar nos morrotes).
+	 */
+	static final int PASSO_DO_CHAO = 16;
+	static final int VARIACAO_DO_CHAO = 8;
 	static final int DEGRAU_DO_CHAO = 6;
 	/** O núcleo: a meia largura (a seção solta, a busca em volta dela e o espalhamento de lado do campo de destroços). */
 	static final double NUCLEO = 24;
@@ -493,9 +502,10 @@ public final class QuedasDoMundo {
 
 		/**
 		 * A MARCA na coluna do núcleo (null sem marca, ou fora do núcleo): o buraco do nariz (o fundo plano, da parede da frente, onde a
-		 * ponta do nariz encosta, até o comprimento dele para trás; a terra revirada no fundo e jogada em volta), as craterinhas (a tigela; a terra jogada na beira), o sulco (do primeiro toque até sulcoAte: o fundo de 2 no meio do
-		 * largo e de 1 na beira, mais fino no começo e no fim, a beira irregular; a terra jogada dos dois lados em 70% das colunas da beira)
-		 * e o chão queimado no círculo do fogo (a beira de 0,7 a 1,25 do raio, pelo ruído). O buraco e a craterinha mandam no sulco.
+		 * ponta do nariz encosta, até o comprimento dele para trás; a terra revirada no fundo e jogada em volta), as craterinhas (a tigela;
+		 * a terra jogada na beira), o sulco (do primeiro toque até sulcoAte: o fundo de 2 no meio do largo e de 1 na beira, mais fino no
+		 * começo e no fim, a beira irregular; a terra jogada dos dois lados em 70% das colunas da beira) e o chão queimado no círculo do
+		 * fogo (a beira de 0,7 a 1,25 do raio, pelo ruído). O buraco e a craterinha mandam no sulco.
 		 */
 		public Marca marca(int x, int z) {
 			if (!this.noNucleo(x, z)) {
@@ -807,7 +817,7 @@ public final class QuedasDoMundo {
 
 	/** O que é da queda, sorteado uma vez (antes dos lugares): o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas. */
 	private record Sorteio(long a, Onde onde, Tipo tipo, int porte, double comprimento, double tPrincipal, double raioDoFogo, double sulcoAte,
-			double meiaDoSulco, double angulo, double rampa, double[] craterinhas, long semente) {
+			double meiaDoSulco, double angulo, double maisNoBuraco, double[] craterinhas, long semente) {
 	}
 
 	private Sorteio sortear(long a, Onde onde, double[] portes) {
@@ -820,7 +830,7 @@ public final class QuedasDoMundo {
 		double largoDoSulco = this.dado(a, 0, C_SULCO);
 		double longoDoSulco = this.dado(a, 1, C_SULCO);
 		double angulo = this.dado(a, 0, C_NARIZ);
-		double rampa = this.dado(a, 1, C_NARIZ);
+		double maisNoBuraco = this.dado(a, 1, C_NARIZ);
 		double quantas = this.dado(a, 0, C_CRATERINHAS);
 		double[] craterinhas = {this.dado(a, 1, C_CRATERINHAS), this.dado(a, 2, C_CRATERINHAS), this.dado(a, 3, C_CRATERINHAS),
 				this.dado(a, 4, C_CRATERINHAS), this.dado(a, 5, C_CRATERINHAS), this.dado(a, 6, C_CRATERINHAS)};
@@ -868,7 +878,7 @@ public final class QuedasDoMundo {
 		double meiaDoSulco = Math.min(4, Math.max(1, Math.round(ml / 9.0 + largoDoSulco)));
 		double[] cr = quantas < 0.5 ? new double[] {craterinhas[0], craterinhas[1], craterinhas[2]} : craterinhas;
 		return new Sorteio(a, onde, tipo, porte, comprimento, tPrincipal, raio, sulcoAte, meiaDoSulco,
-				ANGULO_DO_NARIZ[0] + angulo * (ANGULO_DO_NARIZ[1] - ANGULO_DO_NARIZ[0]), rampa, cr, semente);
+				ANGULO_DO_NARIZ[0] + angulo * (ANGULO_DO_NARIZ[1] - ANGULO_DO_NARIZ[0]), maisNoBuraco, cr, semente);
 	}
 
 	/**
@@ -893,9 +903,9 @@ public final class QuedasDoMundo {
 		};
 		List<Ponto> pontos = new ArrayList<>();
 		if (so.tipo() == Tipo.NARIZ) {
-			double rampa = COMPRIMENTO_DO_BURACO[so.porte()] + so.rampa() * MAIS_NO_BURACO;
+			double comprimentoDoBuraco = COMPRIMENTO_DO_BURACO[so.porte()] + so.maisNoBuraco() * MAIS_NO_BURACO;
 			double fundura = so.angulo() >= ENGOLE_MAIS ? FUNDURA_DO_BURACO[1] : FUNDURA_DO_BURACO[0];
-			pontos.add(new Ponto(p[0], p[1], Impacto.BURACO, rampa, fundura, MEIA_LARGURA_DO_BURACO[so.porte()]));
+			pontos.add(new Ponto(p[0], p[1], Impacto.BURACO, comprimentoDoBuraco, fundura, MEIA_LARGURA_DO_BURACO[so.porte()]));
 		} else if (so.tipo() == Tipo.CAUDA) {
 			pontos.add(new Ponto(p[0], p[1], Impacto.SEM, 0, 0, 0));
 			double[] u = so.craterinhas();
@@ -1082,9 +1092,10 @@ public final class QuedasDoMundo {
 
 	/**
 	 * Mede o chão cru nos nós da grade (PASSO_DO_CHAO) em volta do chão da queda (o núcleo e a borda, mais uma célula da grade) e confere
-	 * que a queda não pede terraplenagem grande: os nós do núcleo variam até VARIACAO_DO_CHAO, e dois vizinhos do núcleo até
-	 * DEGRAU_DO_CHAO. Devolve os nós (Integer.MIN_VALUE: não medido) e, em grade[0], {i0, j0, ni, nj}; null se o chão não serve. Primeiro
-	 * o destroço principal, o começo e o fim (o que reprova cedo mede pouco).
+	 * que a queda não pede terraplenagem grande: os nós do núcleo variam até VARIACAO_DO_CHAO, e dois vizinhos (na grade, de lado ou de
+	 * frente), quando um deles fica a até um passo do núcleo (os nós que entram na conta das colunas dele), até DEGRAU_DO_CHAO. Devolve os
+	 * nós (Integer.MIN_VALUE: não medido) e, em grade[0], {i0, j0, ni, nj}; null se o chão não serve. Primeiro o destroço principal, o
+	 * começo e o fim (o que reprova cedo mede pouco).
 	 */
 	private int[] medirChao(Forma f, int[][] grade) {
 		double[] c = f.caixa(BORDA + PASSO_DO_CHAO * 1.5);
@@ -1129,21 +1140,67 @@ public final class QuedasDoMundo {
 				}
 			}
 		}
-		// o degrau entre dois vizinhos do núcleo
+		// o degrau entre dois vizinhos, um deles a até um passo do núcleo: cada par uma vez (o de cima e o da direita de cada nó), nos dois
+		// sentidos (⛑ 09/10/2026, a revisão: o laço partia só do nó perto do núcleo e olhava só os de cima e da direita, e o par com o nó
+		// de longe no lado −x ou −z nunca era conferido)
+		boolean[] perto = new boolean[ni * nj];
 		for (int i = 0; i < ni; i++) {
 			for (int j = 0; j < nj; j++) {
-				int y = nos[i * nj + j];
-				if (y == Integer.MIN_VALUE || f.fora((i0 + i) * PASSO_DO_CHAO, (j0 + j) * PASSO_DO_CHAO) > PASSO_DO_CHAO) {
-					continue;
-				}
-				if (i + 1 < ni && nos[(i + 1) * nj + j] != Integer.MIN_VALUE && Math.abs(nos[(i + 1) * nj + j] - y) > DEGRAU_DO_CHAO
-						|| j + 1 < nj && nos[i * nj + j + 1] != Integer.MIN_VALUE && Math.abs(nos[i * nj + j + 1] - y) > DEGRAU_DO_CHAO) {
-					return null;
-				}
+				perto[i * nj + j] = nos[i * nj + j] != Integer.MIN_VALUE
+						&& f.fora((i0 + i) * PASSO_DO_CHAO, (j0 + j) * PASSO_DO_CHAO) <= PASSO_DO_CHAO;
 			}
+		}
+		if (degrauDemais(nos, perto, ni, nj)) {
+			return null;
 		}
 		grade[0] = new int[] {i0, j0, ni, nj};
 		return nos;
+	}
+
+	/**
+	 * Algum par de nós vizinhos da grade de ni × nj (de lado ou de frente), os dois medidos e um deles 'perto' do núcleo, difere mais que
+	 * DEGRAU_DO_CHAO? Cada par uma vez, qualquer que seja o lado do nó perto.
+	 */
+	static boolean degrauDemais(int[] nos, boolean[] perto, int ni, int nj) {
+		for (int i = 0; i < ni; i++) {
+			for (int j = 0; j < nj; j++) {
+				int k = i * nj + j;
+				if (nos[k] != Integer.MIN_VALUE && (i + 1 < ni && degrau(nos, perto, k, k + nj) || j + 1 < nj && degrau(nos, perto, k, k + 1))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Os nós a (medido) e b, os dois medidos e um deles perto do núcleo, diferem mais que DEGRAU_DO_CHAO? */
+	private static boolean degrau(int[] nos, boolean[] perto, int a, int b) {
+		return nos[b] != Integer.MIN_VALUE && (perto[a] || perto[b]) && Math.abs(nos[a] - nos[b]) > DEGRAU_DO_CHAO;
+	}
+
+	/**
+	 * O CORTE E O ATERRO de uma queda (a conferência do /dd aviao contar e dos testes): o desvio da superfície planejada até o chão cru do
+	 * gerador, |alvoLiso − Greide.chaoEm|, nas colunas do núcleo de 'passo' em 'passo' a partir do canto da caixa (cada medida do chão
+	 * cru custa ~2 ms no jogo). O que o gerador cavou (as crateras, as ravinas) não entra: o chão cru não o tem. Devolve {o maior, a
+	 * média, as colunas medidas}.
+	 */
+	public double[] corteEAterro(Queda q, int passo) {
+		int[] c = q.caixa();
+		int maior = 0;
+		long soma = 0;
+		int n = 0;
+		for (int x = c[0]; x <= c[2]; x += passo) {
+			for (int z = c[1]; z <= c[3]; z += passo) {
+				if (!q.noNucleo(x, z)) {
+					continue;
+				}
+				int d = Math.abs(q.alvoLiso(x, z) - this.greide.chaoEm(x, z));
+				maior = Math.max(maior, d);
+				soma += d;
+				n++;
+			}
+		}
+		return new double[] {maior, n == 0 ? 0 : (double) soma / n, n};
 	}
 
 	/** Esquece o que foi guardado (os testes da ordem dos chunks). */

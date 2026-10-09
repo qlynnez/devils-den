@@ -47,11 +47,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as quedas a até
  * 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
  * junta a contagem daqui (contagem: as quedas a até RAIO, os tipos, os portes, o fogo, o avião de cada uma, as seções, as peças, os
- * miúdos, os montes, as recusas, os motivos dos lugares recusados e, nos chunks já carregados, o chão do mundo contra o da conta).
+ * miúdos, os montes, as recusas, os motivos dos lugares recusados, o corte e o aterro de cada uma e, nos chunks já carregados, o chão
+ * do mundo contra o da conta).
  */
 final class IrNaQueda {
 	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
+	/** O passo da medida do corte e do aterro (cada medida do chão cru custa ~2 ms: uma queda grande, ~4.000 medidas, ~8 s). */
+	private static final int PASSO_DO_CORTE = 4;
 
 	/** Uma queda achada e a distância até quem chamou. */
 	private record Achada(Queda queda, double distancia) {
@@ -155,9 +158,14 @@ final class IrNaQueda {
 
 	/**
 	 * A CONTAGEM das quedas a até 'raio' de 'centro' (para o /dd aviao contar): cada queda (onde, o tipo, o porte, o caminho, o fogo, o
-	 * avião, as seções, as peças, os miúdos, os montes, as recusas, o custo e, nos chunks carregados, o chão do mundo contra o da conta:
-	 * as colunas do núcleo, a cada 3, com o topo de terra diferente do topo da conta, fora das células dos montes), os totais e os
-	 * motivos dos lugares recusados (QuedasDoMundo.motivos: o jogo todo).
+	 * avião, as seções, as peças, os miúdos, os montes, as recusas, o custo), os totais e os motivos dos lugares recusados
+	 * (QuedasDoMundo.motivos: o jogo todo). Duas medidas do chão, diferentes:
+	 * - o "corte_aterro" (em toda queda, carregada ou não): o quanto a superfície planejada se afasta do chão cru do gerador, o maior e a
+	 *   média nas colunas do núcleo, a cada PASSO_DO_CORTE (QuedasDoMundo.corteEAterro): o tamanho da terraplenagem, o degrau ou o morro
+	 *   cortado debaixo dos destroços;
+	 * - o "chao_no_mundo" (só nos chunks carregados): as colunas do núcleo, a cada 3, com o topo de terra do mundo diferente do topo da
+	 *   conta, fora das células dos montes. Só confere que o mundo bate com a conta (o ChaoDaQueda escreveu o que o mod Carros lê); não
+	 *   mede o corte nem o aterro.
 	 */
 	static Map<String, Object> contagem(ServerLevel level, Rodovias r, BlockPos centro, int raio) {
 		Map<String, Object> json = new LinkedHashMap<>();
@@ -171,6 +179,9 @@ final class IrNaQueda {
 		int miudos = 0;
 		int montes = 0;
 		int avioes = 0;
+		int maiorCorte = 0;
+		double somaDoCorte = 0;
+		int colunasDoCorte = 0;
 		for (Queda q : r.quedas().perto(centro.getX() - raio, centro.getZ() - raio, centro.getX() + raio, centro.getZ() + raio, 0)) {
 			Quedas.Plano pl = Quedas.daQueda(q, r);
 			porTipo.merge(q.onde() + "_" + q.tipo(), 1, Integer::sum);
@@ -201,7 +212,13 @@ final class IrNaQueda {
 			pecas += pl.avioes().pecas().size();
 			miudos += pl.avioes().miudos().size();
 			montes += pl.montes().size();
-			// o chão do mundo contra o da conta, nos chunks carregados
+			// o corte e o aterro: a superfície planejada contra o chão cru do gerador (a conta, sem o mundo)
+			double[] ca = r.quedas().corteEAterro(q, PASSO_DO_CORTE);
+			m.put("corte_aterro", Map.of("maior", (int) ca[0], "media", Math.round(ca[1] * 100) / 100.0, "colunas", (int) ca[2]));
+			maiorCorte = Math.max(maiorCorte, (int) ca[0]);
+			somaDoCorte += ca[1] * ca[2];
+			colunasDoCorte += (int) ca[2];
+			// o chão do mundo contra o da conta, nos chunks carregados (só confere a escrita: não mede o corte nem o aterro)
 			Set<Long> dosMontes = new HashSet<>();
 			for (Quedas.Monte k : pl.montes()) {
 				dosMontes.add(BlockPos.asLong(k.x(), 0, k.z()));
@@ -237,6 +254,8 @@ final class IrNaQueda {
 		double km2 = 4.0 * raio * raio / 1e6;
 		json.put("km2_por_queda_no_ermo", Math.round(km2 / Math.max(1, porTipo.entrySet().stream().filter(e -> e.getKey().startsWith("ERMO"))
 				.mapToInt(Map.Entry::getValue).sum())));
+		json.put("corte_aterro", Map.of("maior", maiorCorte, "media", colunasDoCorte == 0 ? 0 : Math.round(somaDoCorte / colunasDoCorte * 100) / 100.0,
+				"colunas", colunasDoCorte, "passo", PASSO_DO_CORTE));
 		json.put("chao_no_mundo", Map.of("colunas", conferidas, "diferentes", diferentes));
 		json.put("motivos", r.quedas().motivos());
 		json.put("lista", lista);
@@ -264,7 +283,8 @@ final class IrNaQueda {
 
 	/** O resumo de uma linha para o chat (o /dd aviao contar). */
 	static String resumo(Map<String, Object> contagem) {
-		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s)", contagem.get("quedas"), contagem.get("por_tipo"),
-				contagem.get("avioes_que_couberam"));
+		Map<?, ?> corte = (Map<?, ?>) contagem.get("corte_aterro");
+		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s; o maior corte ou aterro %s, a média %s)", contagem.get("quedas"),
+				contagem.get("por_tipo"), contagem.get("avioes_que_couberam"), corte.get("maior"), corte.get("media"));
 	}
 }
