@@ -115,7 +115,8 @@ public final class QuedasDoMundo {
 		/**
 		 * A REGRA DOS ASSENTOS SEM O TETO DO CAMPO, a do jogo até a segunda medida de 09/10/2026 (o mundo teste_m4t): fora do assento e
 		 * da volta, a superfície era a interpolação dos nós de 16, sem teto por coluna; no jogo, o campo de um teco-teco cortou 14 (a vala
-		 * de paredes em degrau das fotos do teste_m4s). Só a medida (a prova do teto do campo); os lugares são os mesmos da ASSENTOS.
+		 * de paredes em degrau das fotos do teste_m4s). Só a medida (a prova do teto do campo). A conferência do lugar só muda na volta (a
+		 * mistura do nível com o campo, com o teto ou sem): nos testes, os lugares são os mesmos da ASSENTOS.
 		 */
 		ASSENTOS_SEM_TETO,
 		/**
@@ -301,7 +302,10 @@ public final class QuedasDoMundo {
 	 * teto da coluna, 15), e as outras ficaram até 6 nos cantos; nas fotos do teste_m4s, a queda de teco-teco com o corte de 14 era uma
 	 * vala estreita de paredes de pedra em degrau ao lado do avião: uma obra, e não uma queda (o dono: nada com cara de padrão). Quem certifica
 	 * a coluna são os cantos da célula do gerador (CELULA_DO_GERADOR): o chão cru dela fica entre o canto mais baixo e o mais alto, e se o
-	 * suavizado fica a até TETO_DO_CAMPO dos dois, nada a medir; senão, a coluna é medida (o ChaoCru, sob demanda).
+	 * suavizado fica a até TETO_DO_CAMPO dos dois, nada a medir; senão, a coluna é medida (o ChaoCru, sob demanda). Por que 3 e não 2: a
+	 * célula certifica sem medir a coluna só se os cantos variam até 2 × TETO_DO_CAMPO; com 2, numa encosta de meio bloco por bloco quase
+	 * toda célula pede as 16 colunas (no relevo dos testes, a conferência do lugar 7% mais cara e o pior chunk de ~140 medidas, ~280 ms,
+	 * contra 1% e ~40 com o 3; no relevo serrilhado, ~190 contra ~130).
 	 */
 	static final int TETO_DO_CAMPO = 3;
 	static final int DEGRAU_DO_CAMINHO = 8;
@@ -460,9 +464,12 @@ public final class QuedasDoMundo {
 	 * O CHÃO CRU DE UMA QUEDA (o teto do campo, 09/10/2026): o chão cru (Greide.chaoEm, ~2 ms cada medida no jogo) medido SOB DEMANDA e
 	 * guardado, os cantos das células do gerador numa grade que cobre o chão da queda (o núcleo e a borda) e as colunas que os cantos não
 	 * certificam (Superficie.campo). Começa com o que a conferência do lugar já mediu (semear). Conta pura: o chão cru é o do gerador, não
-	 * o do mundo, e não depende da ordem dos chunks; quem pede primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número
-	 * (as duas escritas são iguais). O ChaoDaQueda pede, num chunk, os cantos das células dele (até 25: ~50 ms no jogo), e o mod Carros os
-	 * das colunas que ele lê; o chão inteiro de uma queda, ~1 medida a cada 15 colunas.
+	 * o do mundo (nenhum chunk precisa existir: o mod Carros pede a mesma conta antes deles), e não depende da ordem dos chunks; quem pede
+	 * primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número (as duas escritas são iguais). O ChaoDaQueda pede, num
+	 * chunk, os cantos das células dele (25) e as colunas que eles não certificam; o plano das cenas do mod Carros, os das colunas que ele
+	 * lê (~130 por queda no relevo dos testes). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17 colunas (~1.540 por
+	 * queda, ~3 s no jogo espalhados pelos chunks dela; o pior chunk, ~40 medidas, e no relevo serrilhado ~130: QuedasDoMundoTest,
+	 * oTetoDoCampoEOCusto).
 	 */
 	static final class ChaoCru implements Cru {
 		private static final int NAO_MEDIDO = Integer.MIN_VALUE;
@@ -608,9 +615,10 @@ public final class QuedasDoMundo {
 		/**
 		 * O CAMPO na coluna (o TETO_DO_CAMPO, 09/10/2026): o chão suavizado, se o arredondado dele fica a até TETO_DO_CAMPO do chão cru
 		 * da coluna; senão, o chão cru da coluna mais (ou menos, o lado do suavizado) TETO_DO_CAMPO. O chão cru da coluna fica entre o canto
-		 * mais baixo e o mais alto da célula do gerador dela: se o arredondado fica a até TETO_DO_CAMPO dos dois, ele serve sem medir a
-		 * coluna (no relevo dos testes, em 99,8% das colunas do campo); senão, a coluna é medida. Sem o chão cru (a regra do estudo, a dos
-		 * assentos sem o teto), o suavizado.
+		 * mais baixo e o mais alto da célula do gerador dela (CELULA_DO_GERADOR): se o arredondado fica a até TETO_DO_CAMPO dos dois, ele
+		 * serve sem medir a coluna (no relevo dos testes, quase sempre); senão, a coluna é medida (o chão cru da queda guarda). Abaixo do
+		 * canto mais baixo, só a boca de uma caverna que abre na superfície: um buraco a tapar, como as ravinas (o teto conta do canto mais
+		 * baixo; o campo não desce para dentro da caverna). Sem o chão cru (a regra do estudo, a dos assentos sem o teto), o suavizado.
 		 */
 		double campo(int x, int z) {
 			double s = this.suavizado(x + 0.5, z + 0.5);
@@ -631,7 +639,7 @@ public final class QuedasDoMundo {
 			if (r >= alto - TETO_DO_CAMPO && r <= baixo + TETO_DO_CAMPO) {
 				return s;
 			}
-			int y = c.coluna(x, z);
+			int y = Math.max(c.coluna(x, z), baixo);
 			if (Math.abs(r - y) <= TETO_DO_CAMPO) {
 				return s;
 			}
@@ -894,7 +902,8 @@ public final class QuedasDoMundo {
 				return natural;
 			}
 			double k = f / BORDA;
-			return (int) Math.round(this.alvoLiso(x, z) + (natural - this.alvoLiso(x, z)) * k * k * (3 - 2 * k));
+			int liso = this.alvoLiso(x, z);
+			return (int) Math.round(liso + (natural - liso) * k * k * (3 - 2 * k));
 		}
 
 		/**
@@ -2071,7 +2080,7 @@ public final class QuedasDoMundo {
 	 * - o TETO: o maior, em cada coluna, de alvoLiso − o canto mais baixo e o canto mais alto − alvoLiso da célula dela (o chão da coluna
 	 *   fica entre os 4 cantos: o corte e o aterro dela não passam disto, a menos de uma caverna que abre na superfície, um buraco a
 	 *   tapar como as ravinas); no campo, a coluna que os cantos não certificam até TETO_DO_CAMPO é medida, e vale o |alvoLiso − cru| dela
-	 *   (o mesmo que o teto do campo mede: o chão cru da queda, guardado).
+	 *   (o mesmo que o teto do campo mede: o chão cru da queda, guardado; a boca de caverna conta do canto mais baixo).
 	 * O corte e o aterro de cada coluna ficam entre o piso e o teto. Desde a segunda medida do jogo (09/10/2026), o chão inteiro (o
 	 * núcleo e a borda; antes, só o núcleo): na borda, a superfície planejada, e o que o ChaoDaQueda escreve fica entre ela e o chão de antes.
 	 */
@@ -2107,7 +2116,8 @@ public final class QuedasDoMundo {
 						int pe = pedaco(a, x, z);
 						int t = Math.max(alvo - baixo, alto - alvo);
 						if (pe == CAMPO && t > TETO_DO_CAMPO) {
-							t = Math.abs(alvo - cr.coluna(x, z));
+							// a coluna (a boca de caverna, abaixo do canto mais baixo, é buraco a tapar: conta do canto)
+							t = Math.abs(alvo - Math.max(cr.coluna(x, z), baixo));
 						}
 						teto[pe] = Math.max(teto[pe], t);
 					}

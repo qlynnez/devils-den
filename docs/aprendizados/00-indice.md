@@ -82,7 +82,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "a peça pisca (fica pontilhada) no jogo" / "na prévia está certo" / "vou encostar esta peça na parede (no piso)" | [[duas-faces-no-mesmo-plano-piscam]] |
 | "no teste dava certo e no jogo não" / "o lote cabe no terreno?" / "vamos medir a regra num mundo de mentira" / "quantas quedas de avião acham lugar?" | [[o-chao-de-mentira-se-calibra-pelo-jogo]] |
 | "vamos aplainar o chão em volta de X" / "o talude encosta na rua (no trilho, na cidade)" / "sobrou um paredão na borda da obra" | [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] |
-| "o corte (o aterro) fica até N" / "vamos medir o chão a cada 8" / "o limite vale em toda coluna?" / "o maior medido foi X, está garantido" | [[o-canto-da-celula-e-o-teto-da-coluna]] |
+| "o corte (o aterro) fica até N" / "vamos medir o chão a cada 8" / "o limite vale em toda coluna?" / "o maior medido foi X, está garantido" / "fora do assento a obra segue o chão, não precisa de teto" | [[o-canto-da-celula-e-o-teto-da-coluna]] |
 | "uma face do modelo saiu preta (escura) no jogo" / "o modelo feito em código passa do bloco" / "um prop (veículo) em bloco maior que o bloco" / "é buraco ou é luz?" / "é luz ou é a textura escura?" / "vou deslocar um vértice de leve" | [[a-face-paralela-pega-a-luz-do-vizinho]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 

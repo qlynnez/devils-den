@@ -74,10 +74,10 @@ public final class RelevoDeMentira {
 	 * superfície dos nós de 16 fica a até 3 do chão cru dele). Os dentes: o ruído em crista (1 − |ruído|, ao quadrado) de 48 e 16 blocos,
 	 * de até ALTURA_DOS_DENTES × (1 + 0,8), só onde a máscara das serras (o ruído de SERRA blocos) passa de LIMIAR_DA_SERRA (a mistura
 	 * smoothstep em 0,2 acima dele). ⛑ NÃO É CALIBRADO PELO JOGO (a trava de coerência): no jogo (o mundo teste_m4t, 09/10/2026), o campo de
-	 * 1 de 12 quedas cortou 14 nos cantos das células; aqui, com a regra de antes (o campo sem teto), o campo chega a 8 e nenhuma queda passa
-	 * de 6 no núcleo (as quedas fogem das serras: 48 lugares, o assento plano e o degrau do caminho), e com dentes mais altos (18) ou serras
-	 * maiores (27% da área), o mesmo. É só um chão mais áspero que o relevo, para o teto do campo e as cenas do mod Carros; o caso do jogo
-	 * (a crista estreita entre os nós de 16) é o oCampoDeitaNoChaoDeVerdadeNaCrista do QuedasDoMundoTest.
+	 * 1 de 12 quedas cortou 14 nos cantos das células; aqui, nas células do gerador (o QuedasDoMundoTest.serrilhadoNasCelulas), com a regra
+	 * de antes (o campo sem teto), o campo de 165 quedas chega a 6 (505 colunas acima de 3), e no relevo puro a 3. É só um chão mais áspero
+	 * que o relevo, para o teto do campo, o custo dele e as cenas do mod Carros; o caso do jogo (a crista estreita entre os nós de 16) é o
+	 * oCampoDeitaNoChaoDeVerdadeNaCrista do QuedasDoMundoTest.
 	 */
 	public static int serrilhado(int x, int z) {
 		return serrilhado(x, z, ALTURA_DOS_DENTES, LIMIAR_DA_SERRA, DENTES);

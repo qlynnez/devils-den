@@ -85,8 +85,8 @@ class QuedasTest {
 		double ms = 0;
 		int n = 0;
 		// desde o teto do campo das Ruínas (09/10/2026), também o relevo SERRILHADO (os dentes das serras: o campo deita no chão de verdade,
-		// a até 2 dele, e as cenas cabem nele do mesmo jeito); de cada chão, as medidas do chão cru que o plano das cenas pediu (o teto do
-		// campo, sob demanda: Queda.medidasDoCampo)
+		// a até 3 dele, o QuedasDoMundo.TETO_DO_CAMPO, e as cenas cabem nele do mesmo jeito); de cada chão, as medidas do chão cru que o
+		// plano das cenas pediu (o teto do campo, sob demanda: Queda.medidasDoCampo)
 		StringBuilder medidas = new StringBuilder();
 		for (String chao : List.of("relevo", "suave", "serrilhado")) {
 			Greide.Chao g = chao.equals("relevo") ? RelevoDeMentira::chao : chao.equals("serrilhado") ? RelevoDeMentira::serrilhado : ComposicoesTest::chao;

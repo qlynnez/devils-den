@@ -53,7 +53,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *                                           terreno nem as cenas do mod Carros; em saida/NOME/quedas_sorteadas.json, por porte, por tipo
  *                                           e por lugar (a H1, a H2), as sorteadas, as achadas, as sem lugar e os motivos; com "corte",
  *                                           o corte e o aterro de cada achada nas células do gerador (o piso e o teto de cada coluna,
- *                                           do assento, da volta e do campo, contra o teto da regra de cada um: 4, 6 e 2)
+ *                                           do assento, da volta e do campo, contra o teto da regra de cada um: 4, 6 e 3)
  * </pre>
  * CENA: queda (H1: na linha de aproximação ou de decolagem de um aeroporto), ermo (H2: no ermo, longe de tudo), campo (o tipo QUEDA: o
  * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco), cauda_de_pe (o que caiu do céu), desde a integração do
@@ -204,7 +204,7 @@ final class IrNaQueda {
 	 *   do chão da queda, pelos cantos das células de 4 do gerador (QuedasDoMundo.corteNasCelulas, desde a revisão de 09/10/2026; antes, a
 	 *   cada 4 fora dos cantos): o "maior_nos_cantos" (um piso: o maior medido) e o "teto_por_coluna" (o chão de cada coluna fica entre os
 	 *   4 cantos da célula dela), desde a segunda medida do jogo (09/10/2026) também de cada pedaço, o "assento", a "volta" e o "campo"
-	 *   (cada um com o teto da regra: 4, 6 e 2), a média nos cantos, os cantos e as medidas do chão cru: o tamanho da terraplenagem, o
+	 *   (cada um com o teto da regra: 4, 6 e 3), a média nos cantos, os cantos e as medidas do chão cru: o tamanho da terraplenagem, o
 	 *   degrau ou o morro cortado debaixo dos destroços;
 	 * - o "chao_no_mundo" (só nos chunks carregados): as colunas do núcleo, a cada 3, com o topo de terra do mundo diferente do topo da
 	 *   conta, fora das células dos montes. Só confere que o mundo bate com a conta (o ChaoDaQueda escreveu o que o mod Carros lê); não
@@ -405,7 +405,7 @@ final class IrNaQueda {
 	 * medido, nos cantos das células que ficam no chão da queda), o "teto_por_coluna" (o TETO: o chão de cada coluna fica entre os 4 cantos
 	 * da célula dela, a menos de uma caverna que abre na superfície) e, desde a segunda medida do jogo (09/10/2026), os dois de cada pedaço
 	 * do chão, o "assento", a "volta" e o "campo" (o resto do núcleo e a borda), com o teto da regra de cada um (o "teto_da_regra": 4, 6
-	 * e 2); a média nos cantos, os cantos e as medidas do chão cru que o corte pediu.
+	 * e 3); a média nos cantos, os cantos e as medidas do chão cru que o corte pediu.
 	 */
 	private static Map<String, Object> corte(QuedasDoMundo.CorteDoChao ca) {
 		Map<String, Object> m = new LinkedHashMap<>();
@@ -461,13 +461,19 @@ final class IrNaQueda {
 		}
 	}
 
-	/** "o assento 4/4, a volta 5/6, o campo 2/2": o teto de cada pedaço e o da regra, numa linha (o chat). */
+	/**
+	 * "o assento 4 e 4 (a regra, até 4), a volta 4 e 5 (até 6), o campo 2 e 3 (até 3)": de cada pedaço, o maior nos cantos (o piso) e o
+	 * teto por coluna, e o teto da regra, numa linha (o chat).
+	 */
 	@SuppressWarnings("unchecked")
 	static String tetosDe(Object corte) {
 		StringBuilder t = new StringBuilder();
-		for (String k : QuedasDoMundo.CorteDoChao.PEDACOS) {
-			Map<String, Object> p = (Map<String, Object>) ((Map<String, Object>) corte).get(k);
-			t.append(t.length() == 0 ? "" : ", ").append("o ").append(k).append(' ').append(p.get("teto_por_coluna")).append('/').append(p.get("teto_da_regra"));
+		String[] artigos = {"o", "a", "o"};
+		for (int k = 0; k < QuedasDoMundo.CorteDoChao.PEDACOS.length; k++) {
+			Map<String, Object> p = (Map<String, Object>) ((Map<String, Object>) corte).get(QuedasDoMundo.CorteDoChao.PEDACOS[k]);
+			t.append(k == 0 ? "" : ", ").append(artigos[k]).append(' ').append(QuedasDoMundo.CorteDoChao.PEDACOS[k]).append(' ')
+					.append(p.get("maior_nos_cantos")).append(" e ").append(p.get("teto_por_coluna")).append(k == 0 ? " (a regra, até " : " (até ")
+					.append(p.get("teto_da_regra")).append(')');
 		}
 		return t.toString();
 	}
@@ -519,7 +525,7 @@ final class IrNaQueda {
 		}
 		Map<?, ?> total = (Map<?, ?>) json.get("total");
 		// com o corte, o teto de cada pedaço do chão contra o da regra (desde a segunda medida do jogo, 09/10/2026)
-		String corte = comCorte ? "; o corte ou aterro por coluna (o teto medido/o da regra): " + tetosDe(json.get("corte_aterro")) : "";
+		String corte = comCorte ? "; o corte ou aterro de cada pedaço (o maior nos cantos e o teto por coluna): " + tetosDe(json.get("corte_aterro")) : "";
 		String texto = String.format(Locale.ROOT, "[dd] aviao quedas '%s' (raio %d, a regra %s): %s sorteadas, %s achadas, %s sem lugar; por porte %s; por tipo %s;"
 				+ " por lugar %s; os motivos %s%s; %.1f s", nome, raio, json.get("regra"), total.get("sorteadas"), total.get("achadas"), total.get("sem_lugar"),
 				achadasDe(json.get("por_porte")), achadasDe(json.get("por_tipo")), achadasDe(json.get("por_onde")), total.get("recusas"), corte,
