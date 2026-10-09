@@ -26,7 +26,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * poste e o alambrado: ⛑ 08/10/2026, a revisão da e2, os destroços de fora da pista atravessavam a cerca). Guarda o que mediu. Conta
  * pura.
  */
-final class ChaoDosAvioes implements PoseNosApoios.Chao {
+class ChaoDosAvioes implements PoseNosApoios.Chao {
 	private static final int[] NADA = new int[0];
 	final PlantaDoAeroporto p;
 	private final int h;
@@ -52,6 +52,13 @@ final class ChaoDosAvioes implements PoseNosApoios.Chao {
 			}
 			this.caixasDasRuas.add(c);
 		}
+	}
+
+	/** O chão sem planta (M4A2f, 09/10/2026: as quedas fora dos aeroportos, ChaoDasQuedas): quem herda responde pelas colunas. */
+	ChaoDosAvioes(int h) {
+		this.p = null;
+		this.h = h;
+		this.cerca = new int[] {0, 0, -1, -1};
 	}
 
 	private static long chave(int x, int z) {

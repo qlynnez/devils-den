@@ -73,9 +73,13 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os aviões dos aeroportos (M4A2e2): as seções, as peças soltas, os blocos miúdos e o chão queimado das cenas com fogo
 		Avioes.NoChunk avioes = Avioes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// as quedas de avião fora dos aeroportos (M4A2f): junto com os aviões dos aeroportos; os montes de areia em volta, por último
+		Quedas.NoChunk quedas = Quedas.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		avioes = quedas.junto(avioes);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
-		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()) {
+		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
+				&& quedas.montes().isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -124,6 +128,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
 		fez |= queimar(level, avioes.queimar(), pos);
 		fez |= miudos(level, avioes.miudos(), pos);
+		fez |= quedas.montes(level, pos);
 		return fez;
 	}
 

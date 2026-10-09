@@ -1,0 +1,590 @@
+package com.devilsden.carros;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.TreeMap;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.carros.FamiliaDeAviao.Papel;
+import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.QuedasDoMundo;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Marca;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Aeroportos;
+import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+
+import net.minecraft.core.BlockPos;
+
+/**
+ * OS AVIÕES CAÍDOS FORA DOS AEROPORTOS (M4A2f, 09/10/2026; Quedas, CenasDasQuedas, ChaoDasQuedas): nas quedas de um mundo de teste (o
+ * do ComposicoesTest: os povoados, a malha, os aeroportos e o Rodovias de verdade) e de um mundo vazio (as quedas do ermo, para ter
+ * muitas), confere o contrato das cenas dos aeroportos (o AvioesTest) no chão da queda, pela conta DAQUI (o topo das Ruínas,
+ * QuedasDoMundo.Queda.topo, e não o ChaoDasQuedas):
+ * - um dono por célula, o bloco do meio, nenhuma listra; nenhuma célula fora do núcleo da queda nem dentro do chão; o miúdo na célula de
+ *   cima do chão;
+ * - nada se encosta (a caixa com a altura a FOLGA);
+ * - nada flutua nem entra no chão: o ponto mais baixo do desenho de cada grupo e de cada peça encosta no chão da conta (de -0,03 a
+ *   0,03), e debaixo da face de baixo o vão fica até VAO_DA_PECA;
+ * - o nariz cravado fica no buraco (a ponta ao menos 1 abaixo da superfície, a inclinação da queda) e a cauda de pé fica de pé;
+ * - os montes: só nas células livres da camada de cima do chão, ao lado da pegada da seção solta ou da peça meio coberta, longe dos
+ *   outros objetos; o queimado só no chão queimado da queda; meio coberta a ~35% (a ±3σ);
+ * - o fogo é o da queda (nenhum chão queimado do mod Carros) e queima as seções;
+ * - a ordem dos chunks não muda nada (outro mundo igual, os chunks embaralhados);
+ * - quantas cabem, por tipo, e o custo (impressos: docs/arquitetura/13-os-avioes.md).
+ * Cada conferência tem a prova de que sabe falhar (o dado estragado de propósito).
+ */
+class QuedasTest {
+	private static final long SAL = 11;
+	private static final long MUNDO = 12345;
+	/** O ponto mais baixo do desenho encosta no chão a até TOCA (blocos) e entra nele até ENTRA (os do AvioesTest). */
+	static final double TOCA = AvioesTest.TOCA;
+	static final double ENTRA = AvioesTest.ENTRA;
+	private static final List<Quedas.Plano> PLANOS = new ArrayList<>();
+	private static final List<Quedas.Plano> DO_MUNDO = new ArrayList<>();
+	private static Rodovias mundo;
+	private static double msPorQueda;
+
+	@BeforeAll
+	static void medir() {
+		long t0 = System.nanoTime();
+		mundo = ComposicoesTest.mundo(SAL);
+		for (Queda q : doMundo(mundo)) {
+			// a semente do mundo das companhias, a do jogo (Avioes.mundo): a mesma conta do Quedas.perto
+			Quedas.Plano pl = Quedas.calcular(q, Avioes.mundo(mundo));
+			DO_MUNDO.add(pl);
+			PLANOS.add(pl);
+		}
+		// o mundo vazio: as quedas do ermo de 25 × 25 células (sem povoados, sem vulcões; o chão de mentira do ComposicoesTest)
+		Povoados vazio = new Povoados(77, (x, z) -> true);
+		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
+		QuedasDoMundo qv = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES,
+				new Greide(ComposicoesTest::chao), new Desgaste(vazio));
+		double ms = 0;
+		int n = 0;
+		for (int cx = 0; cx < 25; cx++) {
+			for (int cz = 0; cz < 25; cz++) {
+				Queda q = qv.doErmo(cx, cz);
+				if (q != null) {
+					Quedas.Plano pl = Quedas.calcular(q, MUNDO);
+					PLANOS.add(pl);
+					ms += pl.avioes().ms();
+					n++;
+				}
+			}
+		}
+		msPorQueda = ms / Math.max(1, n);
+		System.out.printf(Locale.ROOT, "[medida] %d quedas do mundo %d e %d do mundo vazio (%.1f ms por queda, a conta das cenas); %.1f s ao todo%n",
+				DO_MUNDO.size(), SAL, n, msPorQueda, (System.nanoTime() - t0) / 1e9);
+	}
+
+	@AfterAll
+	static void soltar() {
+		PLANOS.clear();
+		DO_MUNDO.clear();
+		mundo = null;
+		Quedas.esquecer();
+		Avioes.esquecer();
+		CenasDosAvioes.soltar();
+		DesenhoDoModelo.soltar();
+	}
+
+	/** As quedas do mundo (H1 de cada aeroporto e H2 de cada célula do ermo, nos 98 × 98 km). */
+	static List<Queda> doMundo(Rodovias r) {
+		List<Queda> qs = new ArrayList<>();
+		for (int cx = 0; cx < 16; cx++) {
+			for (int cz = 0; cz < 16; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				Sitio s = m == null ? null : r.aeroportos().aeroportos().sitio(m);
+				Queda q = s == null ? null : r.quedas().daAproximacao(s);
+				if (q != null) {
+					qs.add(q);
+				}
+			}
+		}
+		for (int cx = 0; cx < 12; cx++) {
+			for (int cz = 0; cz < 12; cz++) {
+				Queda q = r.quedas().doErmo(cx, cz);
+				if (q != null) {
+					qs.add(q);
+				}
+			}
+		}
+		return qs;
+	}
+
+	static String nome(Quedas.Plano pl, Carro c) {
+		return String.format(Locale.ROOT, "%s: %s em (%.2f, %.2f, %.2f)", pl.queda(), c.tipo(), c.x(), c.chao(), c.z());
+	}
+
+	static long coluna(int x, int z) {
+		return AvioesTest.coluna(x, z);
+	}
+
+	/** A altura de verdade do chão (o topo do bloco de cima) pela conta das Ruínas: o topo da queda + 1; NaN fora do núcleo. */
+	static double altura(Queda q, int x, int z) {
+		Integer t = q.topo(x, z);
+		return t == null ? Double.NaN : t + 1;
+	}
+
+	// ============================================================================================== as conferências
+
+	/**
+	 * AS CÉLULAS E AS COLUNAS: um dono por célula, cada uma da pegada do dono menos as de dentro do chão, a coluna do meio com uma
+	 * célula, nenhuma listra (pelo grupo rígido), nenhuma célula fora do núcleo ou dentro do chão; o miúdo na célula de cima do chão, de
+	 * ninguém.
+	 */
+	static List<String> celulas(Quedas.Plano pl) {
+		List<String> p = new ArrayList<>();
+		Queda q = pl.queda();
+		List<AvioesTest.Obj> os = AvioesTest.objetos(pl.avioes());
+		Map<Integer, Set<Long>> doGrupo = new HashMap<>();
+		for (AvioesTest.Obj o : os) {
+			Set<Long> g = doGrupo.computeIfAbsent(o.grupo(), k -> new HashSet<>());
+			for (Pegada.Celula cel : Pegada.celulas(o.c())) {
+				g.add(coluna(cel.x(), cel.z()));
+			}
+		}
+		Map<Long, Integer> dono = new HashMap<>();
+		for (int i = 0; i < os.size(); i++) {
+			AvioesTest.Obj o = os.get(i);
+			Carro c = o.c();
+			Set<Long> pegada = new HashSet<>();
+			Set<Long> colunas = new HashSet<>();
+			for (Pegada.Celula cel : Pegada.celulas(c)) {
+				Integer t = q.topo(cel.x(), cel.z());
+				if (t == null || cel.y() > t) {
+					pegada.add(Montagem.chave(cel.x(), cel.y(), cel.z()));
+				}
+				colunas.add(coluna(cel.x(), cel.z()));
+			}
+			boolean meio = false;
+			for (long k : o.cels()) {
+				Integer antes = dono.put(k, i);
+				if (antes != null) {
+					p.add(nome(pl, c) + ": a célula " + AvioesTest.ponto(k) + " também é de " + nome(pl, os.get(antes).c()));
+				}
+				if (!pegada.contains(k)) {
+					p.add(nome(pl, c) + ": a célula " + AvioesTest.ponto(k) + " fora da pegada dele");
+				}
+				Integer t = q.topo(BlockPos.getX(k), BlockPos.getZ(k));
+				if (t == null) {
+					p.add(nome(pl, c) + ": a célula " + AvioesTest.ponto(k) + " fora do núcleo da queda");
+				} else if (BlockPos.getY(k) <= t) {
+					p.add(nome(pl, c) + ": a célula " + AvioesTest.ponto(k) + " dentro do chão (o topo em " + t + ")");
+				}
+				meio |= BlockPos.getX(k) == c.mestreX() && BlockPos.getZ(k) == c.mestreZ();
+			}
+			if (!meio) {
+				p.add(nome(pl, c) + ": sem célula na coluna do meio (o bloco que desenha)");
+			}
+			p.addAll(AvioesTest.listras(nome(pl, c), c, o.peca() ? colunas : doGrupo.get(o.grupo())));
+		}
+		for (Avioes.Miudo m : pl.avioes().miudos()) {
+			long k = Montagem.chave(m.x(), m.y(), m.z());
+			Integer t = q.topo(m.x(), m.z());
+			if (dono.containsKey(k) || t == null || m.y() != t + 1) {
+				p.add(pl.queda() + ": o miúdo em " + AvioesTest.ponto(k) + " numa célula de alguém ou fora da célula de cima do chão");
+			}
+		}
+		return p;
+	}
+
+	/** NADA SE ENCOSTA: as caixas com a altura de grupos diferentes a FOLGA. */
+	static List<String> encostos(Quedas.Plano pl) {
+		List<String> p = new ArrayList<>();
+		List<AvioesTest.Obj> os = AvioesTest.objetos(pl.avioes());
+		List<CaixaAlta> ks = new ArrayList<>();
+		for (AvioesTest.Obj o : os) {
+			ks.add(CaixaAlta.de(o.c()));
+		}
+		for (int i = 0; i < os.size(); i++) {
+			for (int j = i + 1; j < os.size(); j++) {
+				if (os.get(i).grupo() != os.get(j).grupo() && ks.get(i).cruza(ks.get(j), Avioes.FOLGA - 1e-6)) {
+					p.add(nome(pl, os.get(i).c()) + " encosta em " + nome(pl, os.get(j).c()));
+				}
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * NADA FLUTUA NEM ENTRA NO CHÃO, pelo DESENHO: em cada grupo rígido e em cada peça, o ponto mais baixo de cada coluna contra o chão
+	 * dela pela conta das Ruínas; o mais perto encosta (de -ENTRA a TOCA), e debaixo da face de baixo (as colunas com o ponto mais baixo a
+	 * até meio bloco do mais baixo de todos) o vão fica até VAO_DA_PECA. 'subir' soma ao chão (a prova).
+	 */
+	static List<String> noChao(Quedas.Plano pl, double subir) {
+		List<String> p = new ArrayList<>();
+		Queda q = pl.queda();
+		Map<Integer, List<AvioesTest.Obj>> grupos = new TreeMap<>();
+		for (AvioesTest.Obj o : AvioesTest.objetos(pl.avioes())) {
+			grupos.computeIfAbsent(o.grupo(), k -> new ArrayList<>()).add(o);
+		}
+		for (List<AvioesTest.Obj> g : grupos.values()) {
+			Map<Long, Double> menor = new HashMap<>();
+			double maisBaixo = Double.MAX_VALUE;
+			for (AvioesTest.Obj o : g) {
+				for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(o.c())) {
+					double[] w = k.p();
+					menor.merge(coluna((int) Math.floor(w[0]), (int) Math.floor(w[2])), w[1], Math::min);
+					maisBaixo = Math.min(maisBaixo, w[1]);
+				}
+			}
+			String quem = nome(pl, g.get(0).c()) + (g.size() > 1 ? " e o grupo dele (" + g.size() + ")" : "");
+			double vao = Double.MAX_VALUE;
+			for (Map.Entry<Long, Double> e : menor.entrySet()) {
+				int x = (int) (e.getKey() >> 32);
+				int z = (int) (long) e.getKey();
+				double chao = altura(q, x, z) + subir;
+				if (Double.isNaN(chao)) {
+					p.add(quem + ": o desenho fora do núcleo em (" + x + ", " + z + ")");
+					continue;
+				}
+				double v = e.getValue() - chao;
+				vao = Math.min(vao, v);
+				if (e.getValue() < maisBaixo + 0.5 && v > CenasDosAvioes.VAO_DA_PECA + 1e-6) {
+					p.add(String.format(Locale.ROOT, "%s: a face de baixo a %.2f do chão em (%d, %d)", quem, v, x, z));
+				}
+			}
+			if (vao > TOCA) {
+				p.add(String.format(Locale.ROOT, "%s: flutua (o ponto mais baixo a %.3f do chão)", quem, vao));
+			}
+			if (vao < -ENTRA) {
+				p.add(String.format(Locale.ROOT, "%s: entra no chão (%.3f)", quem, vao));
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * OS MONTES: cada um numa célula de ninguém (nem miúdo), na camada de cima do chão da conta (o topo + 1), no núcleo, numa coluna
+	 * vizinha (as 8 em volta) da pegada de alguma seção solta ou peça, e longe (0,05) de todo objeto que não seja um desses vizinhos; o
+	 * queimado só no chão queimado.
+	 */
+	static List<String> montes(Quedas.Plano pl) {
+		List<String> p = new ArrayList<>();
+		Queda q = pl.queda();
+		Set<Long> ocupadas = new HashSet<>(pl.avioes().celulas());
+		for (Avioes.Miudo m : pl.avioes().miudos()) {
+			ocupadas.add(Montagem.chave(m.x(), m.y(), m.z()));
+		}
+		List<AvioesTest.Obj> os = AvioesTest.objetos(pl.avioes());
+		Set<Long> vistos = new HashSet<>();
+		for (Quedas.Monte k : pl.montes()) {
+			long cel = Montagem.chave(k.x(), k.y(), k.z());
+			Integer t = q.topo(k.x(), k.z());
+			if (!vistos.add(cel) || ocupadas.contains(cel) || t == null || k.y() != t + 1) {
+				p.add(q + ": o monte em " + AvioesTest.ponto(cel) + " repetido, ocupado ou fora da camada de cima do chão");
+				continue;
+			}
+			Marca mk = q.marca(k.x(), k.z());
+			if (k.queimado() != (mk != null && mk.fuligem())) {
+				p.add(q + ": o monte em " + AvioesTest.ponto(cel) + " queimado fora do chão queimado (ou o contrário)");
+			}
+			CaixaAlta bloco = new CaixaAlta(new Trens.Caixa(k.x() + 0.5, k.z() + 0.5, 0, 1, 0.5, 0.5), k.y(), k.y() + 1);
+			int vizinhos = 0;
+			int encostados = 0;
+			for (AvioesTest.Obj o : os) {
+				boolean vizinho = false;
+				for (long c : o.cels()) {
+					vizinho |= Math.abs(BlockPos.getX(c) - k.x()) <= 1 && Math.abs(BlockPos.getZ(c) - k.z()) <= 1;
+				}
+				vizinhos += vizinho ? 1 : 0;
+				encostados += !vizinho && bloco.cruza(CaixaAlta.de(o.c()), 0.05) ? 1 : 0;
+			}
+			if (vizinhos == 0 || encostados > 0) {
+				p.add(q + ": o monte em " + AvioesTest.ponto(cel) + " longe de todo objeto, ou encostado num que não é o dele");
+			}
+		}
+		return p;
+	}
+
+	/** Tudo o que se confere num plano. */
+	static List<String> tudo(Quedas.Plano pl) {
+		List<String> p = new ArrayList<>(celulas(pl));
+		p.addAll(encostos(pl));
+		p.addAll(noChao(pl, 0));
+		p.addAll(montes(pl));
+		if (!pl.avioes().fogos().isEmpty()) {
+			p.add(pl.queda() + ": o mod Carros queimou o chão (o fogo da queda é das Ruínas)");
+		}
+		return p;
+	}
+
+	static void semProblemas(String o, List<String> p) {
+		assertTrue(p.isEmpty(), o + ": " + p.size() + " problemas; os primeiros: " + p.subList(0, Math.min(12, p.size())));
+	}
+
+	@Test
+	void oContratoDasCenasNoChaoDaQueda() {
+		List<String> p = new ArrayList<>();
+		int objetos = 0;
+		for (Quedas.Plano pl : PLANOS) {
+			p.addAll(tudo(pl));
+			objetos += pl.avioes().secoes().size() + pl.avioes().pecas().size();
+		}
+		System.out.printf(Locale.ROOT, "[medida] o contrato: %d quedas, %d objetos (as seções e as peças) conferidos%n", PLANOS.size(), objetos);
+		semProblemas("o contrato", p);
+		// a prova: o chão um quarto de bloco acima (tudo entra nele), uma célula repetida, um monte numa célula ocupada
+		Quedas.Plano pl = null;
+		for (Quedas.Plano k : PLANOS) {
+			if (k.aviao() != null && !k.montes().isEmpty() && k.avioes().secoes().size() > 1) {
+				pl = k;
+				break;
+			}
+		}
+		assertTrue(pl != null, "nenhuma queda com o avião e os montes");
+		assertFalse(noChao(pl, 0.25).isEmpty());
+		List<Avioes.Secao> secoes = new ArrayList<>(pl.avioes().secoes());
+		Avioes.Secao a = secoes.get(0);
+		Avioes.Secao b = secoes.get(1);
+		Set<Long> mais = new HashSet<>(b.celulas());
+		mais.add(a.celulas().iterator().next());
+		secoes.set(1, new Avioes.Secao(b.carro(), b.ordem(), b.centro(), mais, b.chunks(), b.aviao()));
+		Avioes.Plano estragado = AvioesTest.com(pl.avioes(), secoes, pl.avioes().pecas(), pl.avioes().avioes());
+		assertFalse(celulas(new Quedas.Plano(pl.queda(), estragado, pl.montes())).isEmpty());
+		long cel = a.celulas().iterator().next();
+		List<Quedas.Monte> montes = new ArrayList<>(pl.montes());
+		montes.add(new Quedas.Monte(BlockPos.getX(cel), BlockPos.getY(cel), BlockPos.getZ(cel), false));
+		assertFalse(montes(new Quedas.Plano(pl.queda(), pl.avioes(), montes)).isEmpty());
+	}
+
+	// ============================================================================================== as cenas
+
+	@Test
+	void oNarizCravadoFicaNoBuracoEACaudaDePe() {
+		int[] contagem = new int[2];
+		List<String> p = narizECauda(CenasDasQuedas.CRAVADA, 3, contagem);
+		System.out.printf(Locale.ROOT, "[medida] %d narizes cravados e %d caudas de pé conferidos%n", contagem[0], contagem[1]);
+		semProblemas("o nariz e a cauda", p);
+		assertTrue(contagem[0] >= 5 && contagem[1] >= 3, "poucos: " + contagem[0] + " narizes, " + contagem[1] + " caudas");
+		// a prova: a ponta 4 abaixo da superfície e a deriva 12 acima do chão reprovam
+		assertFalse(narizECauda(4, 12, new int[2]).isEmpty());
+	}
+
+	/**
+	 * O nariz cravado (a ponta ao menos 'cravada' abaixo da superfície, a inclinação da queda ± 6) e a cauda de pé (o alto da deriva ao
+	 * menos 'dePe' acima do chão); 'contagem' recebe {narizes, caudas}.
+	 */
+	static List<String> narizECauda(double cravada, double dePe, int[] contagem) {
+		List<String> p = new ArrayList<>();
+		int narizes = 0;
+		int caudas = 0;
+		for (Quedas.Plano pl : PLANOS) {
+			Queda q = pl.queda();
+			Avioes.Aviao a = pl.aviao();
+			if (a == null) {
+				continue;
+			}
+			if (q.tipo() == Tipo.NARIZ) {
+				// a seção do nariz: a ponta (o ponto mais baixo do desenho) ao menos 1 abaixo da superfície, a inclinação da queda (± 6)
+				QuedasDoMundo.Ponto b = q.pontos().get(0);
+				double superficie = q.alvoLiso((int) Math.floor(b.x()), (int) Math.floor(b.z())) + 1;
+				Carro nariz = null;
+				Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+				for (Avioes.Secao s : pl.avioes().secoes()) {
+					if (papeis.get(s.carro().tipo()) == Papel.NARIZ) {
+						nariz = s.carro();
+					}
+				}
+				if (nariz == null) {
+					p.add(q + ": o nariz cravado sem a seção do nariz");
+					continue;
+				}
+				double baixo = Double.MAX_VALUE;
+				for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(nariz)) {
+					baixo = Math.min(baixo, k.p()[1]);
+				}
+				double inclinacao = -nariz.inclinacao();
+				if (baixo > superficie - cravada + 1e-6 || Math.abs(inclinacao - q.inclinacao()) > 6 + 1e-3) {
+					p.add(String.format(Locale.ROOT, "%s: o nariz a %.2f da superfície, inclinado %.1f (a queda: %.1f)", q, baixo - superficie, inclinacao,
+							q.inclinacao()));
+				}
+				narizes++;
+			}
+			if (q.tipo() == Tipo.CAUDA) {
+				// a deriva de pé: o alto dela bem acima do chão (a cauda de pé, não deitada)
+				double alto = -Double.MAX_VALUE;
+				double chao = altura(q, (int) Math.floor(a.centro()[0]), (int) Math.floor(a.centro()[2]));
+				Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+				for (Avioes.Secao s : pl.avioes().secoes()) {
+					if (papeis.get(s.carro().tipo()) == Papel.DERIVA) {
+						alto = Math.max(alto, CaixaAlta.de(s.carro()).y1());
+					}
+				}
+				if (alto - chao < dePe) {
+					p.add(String.format(Locale.ROOT, "%s: a deriva só %.1f acima do chão", q, alto - chao));
+				}
+				caudas++;
+			}
+		}
+		contagem[0] = narizes;
+		contagem[1] = caudas;
+		return p;
+	}
+
+	@Test
+	void quaseTodaQuedaCabeEOFogoEDaQueda() {
+		Map<String, int[]> porTipo = new TreeMap<>();
+		Map<String, Integer> familias = new TreeMap<>();
+		Map<String, Integer> recusas = new TreeMap<>();
+		int secoes = 0;
+		int pecas = 0;
+		int miudos = 0;
+		int montes = 0;
+		int meioCobertas = 0;
+		int objetosSoltos = 0;
+		List<String> p = new ArrayList<>();
+		for (Quedas.Plano pl : PLANOS) {
+			Queda q = pl.queda();
+			int[] c = porTipo.computeIfAbsent(q.tipo().name(), k -> new int[2]);
+			c[0]++;
+			pl.avioes().recusas().forEach((k, v) -> recusas.merge(k, v, Integer::sum));
+			Avioes.Aviao a = pl.aviao();
+			if (a == null) {
+				continue;
+			}
+			c[1]++;
+			familias.merge(a.familia(), 1, Integer::sum);
+			if (a.fogo() != q.raioDoFogo() > 0) {
+				p.add(q + ": o fogo do avião não é o da queda");
+			}
+			if (!a.familia().equals(q.porte())) {
+				p.add(q + ": a família " + a.familia() + " no lugar do porte");
+			}
+			if (a.fogo()) {
+				for (Avioes.Secao s : pl.avioes().secoes()) {
+					if (s.carro().ferrugem() != PinturasDeAviao.QUEIMADO && s.carro().ferrugem() != PinturasDeAviao.DESTROCO) {
+						p.add(q + ": a seção " + s.carro().tipo() + " de um avião com fogo sem o queimado nem o destroço");
+					}
+				}
+			}
+			secoes += pl.avioes().secoes().size();
+			pecas += pl.avioes().pecas().size();
+			miudos += pl.avioes().miudos().size();
+			montes += pl.montes().size();
+			// as meio cobertas: as seções soltas e as peças com um monte em volta
+			Map<double[], Integer> porGrupo = new java.util.IdentityHashMap<>();
+			for (Avioes.Secao s : pl.avioes().secoes()) {
+				porGrupo.merge(s.centro(), 1, Integer::sum);
+			}
+			List<Set<Long>> soltos = new ArrayList<>();
+			for (Avioes.Secao s : pl.avioes().secoes()) {
+				if (porGrupo.get(s.centro()) == 1) {
+					soltos.add(s.celulas());
+				}
+			}
+			for (Avioes.PecaSolta s : pl.avioes().pecas()) {
+				soltos.add(s.celulas());
+			}
+			for (Set<Long> cels : soltos) {
+				objetosSoltos++;
+				boolean coberta = false;
+				for (Quedas.Monte k : pl.montes()) {
+					for (long cel : cels) {
+						coberta |= Math.abs(BlockPos.getX(cel) - k.x()) <= 1 && Math.abs(BlockPos.getZ(cel) - k.z()) <= 1;
+					}
+				}
+				meioCobertas += coberta ? 1 : 0;
+			}
+		}
+		int sorteadas = PLANOS.size();
+		int postas = 0;
+		for (int[] c : porTipo.values()) {
+			postas += c[1];
+		}
+		StringBuilder t = new StringBuilder();
+		porTipo.forEach((k, c) -> t.append(k).append(' ').append(c[1]).append(" de ").append(c[0]).append("; "));
+		System.out.printf(Locale.ROOT, "[medida] couberam %d de %d quedas (%s); as famílias %s; %d seções, %d peças, %d miúdos, %d montes; meio cobertas %d "
+				+ "de %d soltas; as recusas %s%n", postas, sorteadas, t, familias, secoes, pecas, miudos, montes, meioCobertas, objetosSoltos, recusas);
+		semProblemas("o fogo e a família", p);
+		assertTrue(postas >= 0.85 * sorteadas, "couberam " + postas + " de " + sorteadas);
+		for (Map.Entry<String, int[]> e : porTipo.entrySet()) {
+			assertTrue(e.getValue()[1] >= 0.6 * e.getValue()[0], e.getKey() + ": couberam " + e.getValue()[1] + " de " + e.getValue()[0]);
+		}
+		// meio cobertas: a chance de cada seção solta e peça (35%); a conta daqui conta também o vizinho encostado no monte de outro (mais) e
+		// perde as que não acharam célula livre em volta (menos): a faixa de 0,6 a 1,4 vezes a chance
+		assertTrue(meioCobertas <= 1.4 * objetosSoltos * Quedas.MEIO_COBERTA, "meio cobertas demais: " + meioCobertas + " de " + objetosSoltos);
+		assertTrue(meioCobertas >= 0.6 * objetosSoltos * Quedas.MEIO_COBERTA, "meio cobertas de menos: " + meioCobertas + " de " + objetosSoltos);
+		assertTrue(msPorQueda < 300, "a conta das cenas: " + msPorQueda + " ms por queda");
+	}
+
+	// ============================================================================================== a ordem dos chunks
+
+	@Test
+	void aOrdemDosChunksNaoMudaNada() {
+		// o mundo de novo (outra instância de tudo), os chunks em volta das quedas embaralhados: o mesmo que as quedas do primeiro põem
+		Rodovias outro = ComposicoesTest.mundo(SAL);
+		List<int[]> chunks = new ArrayList<>();
+		Map<String, Set<Object>> antes = new HashMap<>();
+		int k = 0;
+		for (Quedas.Plano pl : DO_MUNDO) {
+			if (pl.aviao() == null || k++ >= 4) {
+				continue;
+			}
+			int[] c = pl.queda().caixa();
+			for (int x = Math.floorDiv(c[0], 16) * 16; x <= c[2]; x += 16) {
+				for (int z = Math.floorDiv(c[1], 16) * 16; z <= c[3]; z += 16) {
+					chunks.add(new int[] {x, z});
+				}
+			}
+		}
+		assertTrue(chunks.size() > 50, "poucos chunks: " + chunks.size());
+		for (int[] ch : chunks) {
+			Set<Object> s = new HashSet<>();
+			for (Quedas.Plano pl : DO_MUNDO) {
+				Quedas.NoChunk n = Quedas.noChunk(pl, ch[0], ch[1], ch[0] + 15, ch[1] + 15);
+				s.addAll(AvioesTest.doChunk(n.avioes()));
+				s.addAll(n.montes());
+			}
+			antes.put(ch[0] + "," + ch[1], s);
+		}
+		Quedas.esquecer();
+		List<int[]> embaralhados = new ArrayList<>(chunks);
+		Collections.shuffle(embaralhados, new Random(9));
+		int iguais = 0;
+		int objetos = 0;
+		for (int[] ch : embaralhados) {
+			Quedas.NoChunk n = Quedas.perto(outro, ch[0], ch[1], ch[0] + 15, ch[1] + 15);
+			Set<Object> s = new HashSet<>(AvioesTest.doChunk(n.avioes()));
+			s.addAll(n.montes());
+			assertEquals(antes.get(ch[0] + "," + ch[1]), s, "o chunk " + ch[0] + ", " + ch[1]);
+			iguais++;
+			objetos += s.size();
+		}
+		System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks: %d chunks iguais, %d coisas postas (o mundo %d de novo, embaralhado)%n", iguais, objetos,
+				SAL);
+		assertTrue(objetos > 0);
+		// a prova: o mesmo chunk com as quedas de outro mundo não dá o mesmo
+		Quedas.esquecer();
+		Rodovias terceiro = ComposicoesTest.mundo(22);
+		boolean diferente = false;
+		for (int[] ch : chunks) {
+			Quedas.NoChunk n = Quedas.perto(terceiro, ch[0], ch[1], ch[0] + 15, ch[1] + 15);
+			Set<Object> s = new HashSet<>(AvioesTest.doChunk(n.avioes()));
+			s.addAll(n.montes());
+			diferente |= !s.equals(antes.get(ch[0] + "," + ch[1]));
+		}
+		assertTrue(diferente);
+		Quedas.esquecer();
+	}
+}

@@ -278,6 +278,9 @@ final class IrNoAviao {
 		json.put("recusas", recusas);
 		json.put("ms_por_aeroporto", lista.isEmpty() ? 0 : Math.round(ms / lista.size() * 10) / 10.0);
 		json.put("lista", lista);
+		// as quedas fora dos aeroportos (M4A2f, 09/10/2026: IrNaQueda)
+		Map<String, Object> quedas = IrNaQueda.contagem(level, rodovias, centro, raio);
+		json.put("quedas_fora_dos_aeroportos", quedas);
 		json.put("tempo_ms", (System.nanoTime() - inicio) / 1_000_000);
 		try {
 			Path pasta = fonte.getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
@@ -290,8 +293,8 @@ final class IrNoAviao {
 		}
 		int total = porCena.values().stream().mapToInt(Integer::intValue).sum();
 		String texto = String.format(Locale.ROOT, "[dd] aviao contar '%s' (raio %d): %d aeroportos, %d aviões %s; %d seções, %d peças, %d miúdos;"
-				+ " vão no mundo em %d apoios; %.1f s", nome, raio, lista.size(), total, porCena, secoes, pecas, miudos, vaos.size(),
-				(System.nanoTime() - inicio) / 1e9);
+				+ " vão no mundo em %d apoios; %s; %.1f s", nome, raio, lista.size(), total, porCena, secoes, pecas, miudos, vaos.size(),
+				IrNaQueda.resumo(quedas), (System.nanoTime() - inicio) / 1e9);
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return 1;

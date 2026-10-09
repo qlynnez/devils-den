@@ -1,0 +1,270 @@
+package com.devilsden.dev;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+import com.devilsden.carros.Avioes;
+import com.devilsden.carros.Quedas;
+import com.devilsden.carros.Trens;
+import com.devilsden.carros.bloco.BlocoCarro;
+import com.devilsden.carros.bloco.BlocoMiudo;
+import com.devilsden.carros.bloco.ParteDoCarro;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Onde;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * A câmera e a contagem das QUEDAS DE AVIÃO FORA DOS AEROPORTOS (M4A2f, 09/10/2026; QuedasDoMundo, das Ruínas, e Quedas, do mod Carros),
+ * debaixo de {@code /dd aviao} (ao lado das cenas dos aeroportos, IrNoAviao):
+ * <pre>
+ * /dd aviao ir CENA INDICE VISTA DIST ALT   a câmera a DIST blocos do destroço principal da queda (a INDICE-ésima mais perto da CENA),
+ *                                           ALT acima do chão dele, olhando para ele
+ * </pre>
+ * CENA: queda (H1: na linha de aproximação ou de decolagem de um aeroporto), ermo (H2: no ermo, longe de tudo), campo (o tipo QUEDA: o
+ * campo de destroços inteiro), barriga, cravado (o nariz cravado no buraco) e cauda_de_pe (o que caiu do céu). VISTA, em volta do
+ * destroço principal, pela direção da queda: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura as quedas a até
+ * 8.000 blocos e, se não acha, a até 32.000 (a primeira vez, a conta dos sítios e das quedas: uns segundos). O {@code /dd aviao contar}
+ * junta a contagem daqui (contagem: as quedas a até RAIO, os tipos, os portes, o fogo, o avião de cada uma, as seções, as peças, os
+ * miúdos, os montes, as recusas, os motivos dos lugares recusados e, nos chunks já carregados, o chão do mundo contra o da conta).
+ */
+final class IrNaQueda {
+	private static final List<String> CENAS = List.of("queda", "ermo", "campo", "barriga", "cravado", "cauda_de_pe");
+	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
+
+	/** Uma queda achada e a distância até quem chamou. */
+	private record Achada(Queda queda, double distancia) {
+	}
+
+	private IrNaQueda() {
+	}
+
+	static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
+		LiteralArgumentBuilder<CommandSourceStack> ir = Commands.literal("ir");
+		for (String cena : CENAS) {
+			ir.then(Commands.literal(cena).then(Commands.argument("indice", IntegerArgumentType.integer(0, 500))
+					.then(Commands.argument("vista", StringArgumentType.word()).then(Commands.argument("distancia", IntegerArgumentType.integer(0, 600))
+							.then(Commands.argument("altura", IntegerArgumentType.integer(-20, 400)).executes(c -> ir(c, cena)))))));
+		}
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("aviao").then(ir)));
+	}
+
+	/** A queda serve à cena pedida? */
+	static boolean serve(Queda q, String cena) {
+		return switch (cena) {
+			case "queda" -> q.onde() == Onde.APROXIMACAO;
+			case "ermo" -> q.onde() == Onde.ERMO;
+			case "campo" -> q.tipo() == Tipo.QUEDA;
+			case "barriga" -> q.tipo() == Tipo.BARRIGA;
+			case "cravado" -> q.tipo() == Tipo.NARIZ;
+			default -> q.tipo() == Tipo.CAUDA;
+		};
+	}
+
+	private static List<Achada> achar(Rodovias r, String cena, int px, int pz, int raio) {
+		List<Achada> saida = new ArrayList<>();
+		for (Queda q : r.quedas().perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
+			double[] p = q.principal();
+			double d = Math.hypot(p[0] - px, p[1] - pz);
+			if (serve(q, cena) && d <= raio) {
+				saida.add(new Achada(q, d));
+			}
+		}
+		saida.sort((a, b) -> Double.compare(a.distancia(), b.distancia()));
+		return saida;
+	}
+
+	private static int ir(CommandContext<CommandSourceStack> ctx, String cena) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		String vista = StringArgumentType.getString(ctx, "vista");
+		if (!VISTAS.contains(vista)) {
+			ctx.getSource().sendFailure(Component.literal("[dd] a vista vai de: " + String.join(", ", VISTAS)));
+			return 0;
+		}
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<Achada> achadas = achar(rodovias, cena, px, pz, 8000);
+		if (achadas.size() <= indice) {
+			achadas = achar(rodovias, cena, px, pz, 32000);
+		}
+		if (achadas.size() <= indice) {
+			String falha = "[dd] só há " + achadas.size() + " quedas (" + cena + ") a até 32000 blocos";
+			DevilsDenDev.LOGGER.info(falha);
+			ctx.getSource().sendFailure(Component.literal(falha));
+			return 0;
+		}
+		Achada ac = achadas.get(indice);
+		Queda q = ac.queda();
+		double[] p = q.principal();
+		double[] f = q.direcao();
+		double[] d = Trens.direita(f);
+		double[] para = switch (vista) {
+			case "lado" -> new double[] {-d[0], -d[1]};
+			case "outro_lado" -> d;
+			case "frente" -> f;
+			case "tras" -> new double[] {-f[0], -f[1]};
+			case "diagonal_tras" -> new double[] {(-f[0] - d[0]) / Math.sqrt(2), (-f[1] - d[1]) / Math.sqrt(2)};
+			case "cima" -> new double[] {0, 0};
+			default -> new double[] {(f[0] - d[0]) / Math.sqrt(2), (f[1] - d[1]) / Math.sqrt(2)};
+		};
+		int distancia = IntegerArgumentType.getInteger(ctx, "distancia");
+		double alvoY = q.alvoLiso((int) Math.floor(p[0]), (int) Math.floor(p[1])) + 2;
+		double camX = p[0] + para[0] * distancia;
+		double camZ = p[1] + para[1] * distancia;
+		double camY = alvoY + IntegerArgumentType.getInteger(ctx, "altura");
+		double horizontal = Math.hypot(p[0] - camX, p[1] - camZ);
+		float rumo = Trens.rumo(f[0], f[1]);
+		float pitch = vista.equals("cima") ? 89.9F : (float) Math.toDegrees(Math.atan2(camY + 1.62 - alvoY, Math.max(0.01, horizontal)));
+		float yaw = vista.equals("cima") ? rumo : (float) Math.toDegrees(Math.atan2(-(p[0] - camX), p[1] - camZ));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), camX, camY, camZ, yaw, pitch);
+		Avioes.Aviao a = Quedas.daQueda(q, rodovias).aviao();
+		String aviao = a == null ? "o avião não coube" : String.format(Locale.ROOT, "%s de %d tonéis, D%d, %s, o esquema %s, a ferrugem %d", a.familia(),
+				a.toneis(), a.grau(), a.jeito(), a.esquema(), a.ferrugem());
+		String texto = String.format(Locale.ROOT, "[dd] queda (%s) %d: %s %s, %s, o caminho de %.0f%s; %s; em (%.0f, %.0f), %.0f blocos daqui", cena, indice,
+				q.onde(), q.tipo(), q.porte(), q.comprimento(), q.raioDoFogo() > 0 ? ", com fogo de " + Math.round(q.raioDoFogo()) : "", aviao, p[0], p[1],
+				ac.distancia());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/**
+	 * A CONTAGEM das quedas a até 'raio' de 'centro' (para o /dd aviao contar): cada queda (onde, o tipo, o porte, o caminho, o fogo, o
+	 * avião, as seções, as peças, os miúdos, os montes, as recusas, o custo e, nos chunks carregados, o chão do mundo contra o da conta:
+	 * as colunas do núcleo, a cada 3, com o topo de terra diferente do topo da conta, fora das células dos montes), os totais e os
+	 * motivos dos lugares recusados (QuedasDoMundo.motivos: o jogo todo).
+	 */
+	static Map<String, Object> contagem(ServerLevel level, Rodovias r, BlockPos centro, int raio) {
+		Map<String, Object> json = new LinkedHashMap<>();
+		Map<String, Integer> porTipo = new TreeMap<>();
+		Map<String, Integer> porPorte = new TreeMap<>();
+		List<Map<String, Object>> lista = new ArrayList<>();
+		int conferidas = 0;
+		int diferentes = 0;
+		int secoes = 0;
+		int pecas = 0;
+		int miudos = 0;
+		int montes = 0;
+		int avioes = 0;
+		for (Queda q : r.quedas().perto(centro.getX() - raio, centro.getZ() - raio, centro.getX() + raio, centro.getZ() + raio, 0)) {
+			Quedas.Plano pl = Quedas.daQueda(q, r);
+			porTipo.merge(q.onde() + "_" + q.tipo(), 1, Integer::sum);
+			porPorte.merge(q.porte(), 1, Integer::sum);
+			Map<String, Object> m = new LinkedHashMap<>();
+			double[] p = q.principal();
+			m.put("onde", q.onde().name().toLowerCase(Locale.ROOT));
+			m.put("tipo", q.tipo().name().toLowerCase(Locale.ROOT));
+			m.put("porte", q.porte());
+			m.put("principal", Map.of("x", Math.round(p[0]), "z", Math.round(p[1])));
+			m.put("caminho", Math.round(q.comprimento()));
+			m.put("fogo", Math.round(q.raioDoFogo() * 10) / 10.0);
+			if (q.inclinacao() > 0) {
+				m.put("inclinacao_do_nariz", Math.round(q.inclinacao() * 10) / 10.0);
+			}
+			Avioes.Aviao a = pl.aviao();
+			if (a != null) {
+				avioes++;
+				m.put("aviao", a.familia() + "_" + a.toneis() + " D" + a.grau() + " " + a.jeito() + " " + a.esquema());
+			}
+			m.put("secoes", pl.avioes().secoes().size());
+			m.put("pecas", pl.avioes().pecas().size());
+			m.put("miudos", pl.avioes().miudos().size());
+			m.put("montes", pl.montes().size());
+			m.put("recusas", pl.avioes().recusas());
+			m.put("ms", Math.round(pl.avioes().ms() * 10) / 10.0);
+			secoes += pl.avioes().secoes().size();
+			pecas += pl.avioes().pecas().size();
+			miudos += pl.avioes().miudos().size();
+			montes += pl.montes().size();
+			// o chão do mundo contra o da conta, nos chunks carregados
+			Set<Long> dosMontes = new HashSet<>();
+			for (Quedas.Monte k : pl.montes()) {
+				dosMontes.add(BlockPos.asLong(k.x(), 0, k.z()));
+			}
+			int[] c = q.caixa();
+			int aqui = 0;
+			int erradas = 0;
+			for (int x = c[0]; x <= c[2]; x += 3) {
+				for (int z = c[1]; z <= c[3]; z += 3) {
+					Integer t = q.topo(x, z);
+					if (t == null || dosMontes.contains(BlockPos.asLong(x, 0, z)) || !level.hasChunk(x >> 4, z >> 4)) {
+						continue;
+					}
+					aqui++;
+					erradas += topoNoMundo(level, x, z) != t ? 1 : 0;
+				}
+			}
+			if (aqui > 0) {
+				m.put("chao_no_mundo", Map.of("colunas", aqui, "diferentes", erradas));
+			}
+			conferidas += aqui;
+			diferentes += erradas;
+			lista.add(m);
+		}
+		json.put("quedas", lista.size());
+		json.put("avioes_que_couberam", avioes);
+		json.put("por_tipo", porTipo);
+		json.put("por_porte", porPorte);
+		json.put("secoes", secoes);
+		json.put("pecas", pecas);
+		json.put("miudos", miudos);
+		json.put("montes", montes);
+		double km2 = 4.0 * raio * raio / 1e6;
+		json.put("km2_por_queda_no_ermo", Math.round(km2 / Math.max(1, porTipo.entrySet().stream().filter(e -> e.getKey().startsWith("ERMO"))
+				.mapToInt(Map.Entry::getValue).sum())));
+		json.put("chao_no_mundo", Map.of("colunas", conferidas, "diferentes", diferentes));
+		json.put("motivos", r.quedas().motivos());
+		json.put("lista", lista);
+		return json;
+	}
+
+	/**
+	 * O topo do chão na coluna, no mundo: desce do mais alto pulando o ar, as plantas, os pedaços dos veículos (o avião, as peças) e os
+	 * blocos miúdos.
+	 */
+	static int topoNoMundo(ServerLevel level, int x, int z) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+		while (y > level.getMinBuildHeight()) {
+			BlockState s = level.getBlockState(pos.set(x, y, z));
+			boolean pula = s.isAir() || s.canBeReplaced() || s.getBlock() instanceof ParteDoCarro || s.getBlock() instanceof BlocoCarro
+					|| s.getBlock() instanceof BlocoMiudo;
+			if (!pula) {
+				return y;
+			}
+			y--;
+		}
+		return y;
+	}
+
+	/** O resumo de uma linha para o chat (o /dd aviao contar). */
+	static String resumo(Map<String, Object> contagem) {
+		return String.format(Locale.ROOT, "%s quedas fora dos aeroportos %s (couberam %s)", contagem.get("quedas"), contagem.get("por_tipo"),
+				contagem.get("avioes_que_couberam"));
+	}
+}

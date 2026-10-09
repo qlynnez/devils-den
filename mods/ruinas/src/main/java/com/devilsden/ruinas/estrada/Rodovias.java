@@ -88,6 +88,8 @@ public final class Rodovias {
 	 * por eles.
 	 */
 	private final AeroportosDoMundo aeroportos;
+	/** As quedas de avião fora dos aeroportos (M4A2f, 09/10/2026: o nível 2, lê só os sítios, os povoados, a ferrovia e os vulcões). */
+	private final QuedasDoMundo quedas;
 	/** Os estilos dos prédios em (x, z): os do piso (o bioma), pela fonte de biomas. */
 	private final EstilosEm estilosEm;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
@@ -177,6 +179,7 @@ public final class Rodovias {
 		};
 		this.ferroviaNoChao = new FerroviaNoChao(povoados, this.greide, this.desgaste, trilhos, this.perfilDoTrilho);
 		this.aeroportos = new AeroportosDoMundo(povoados, this.ferrovias, vulcoes, this.greide, this.desgaste, estilosEm);
+		this.quedas = new QuedasDoMundo(povoados, this.ferrovias, this.aeroportos.aeroportos(), vulcoes, this.greide, this.desgaste);
 	}
 
 	/** "N medidas do chão em T ms": o custo das estradas até agora, neste mundo. */
@@ -243,6 +246,11 @@ public final class Rodovias {
 
 	public Desgaste desgaste() {
 		return this.desgaste;
+	}
+
+	/** As quedas de avião fora dos aeroportos deste mundo (M4A2f): a H1 na aproximação e a H2 no ermo. */
+	public QuedasDoMundo quedas() {
+		return this.quedas;
 	}
 
 	/** As rodovias (e as ruas das vilas) que passam a até ALCANCE blocos do retângulo [x0, x1] × [z0, z1]. */

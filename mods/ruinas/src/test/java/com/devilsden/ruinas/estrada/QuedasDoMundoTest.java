@@ -1,0 +1,876 @@
+package com.devilsden.ruinas.estrada;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.ruinas.cidade.PlantaDaEstacao;
+import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
+import com.devilsden.ruinas.cidade.PlantaDoMetro;
+import com.devilsden.ruinas.cidade.PlantaDoTerminal;
+import com.devilsden.ruinas.cidade.Rotatoria;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Forma;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Impacto;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Marca;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Onde;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Ponto;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Queda;
+import com.devilsden.ruinas.estrada.QuedasDoMundo.Tipo;
+import com.devilsden.ruinas.povoado.Aeroportos;
+import com.devilsden.ruinas.povoado.Aeroportos.Classe;
+import com.devilsden.ruinas.povoado.Aeroportos.Medidas;
+import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
+import com.devilsden.ruinas.povoado.Estacoes;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.povoado.Terminais;
+import com.devilsden.terra.vulcao.Vulcoes;
+
+/**
+ * AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (M4A2f, 09/10/2026; QuedasDoMundo; o plano do M4A2, 5 e 8.3, a crítica, 7 e 19, e o estudo da
+ * destruição, 4.2 e 6). Nos mundos do FerroviasTest (com os vulcões, a malha ferroviária e os aeroportos) e num mundo vazio (as chances,
+ * com centenas de quedas), confere:
+ * - os canais: nenhum par (sal, canal) repetido, e nenhum canal das outras tabelas das Ruínas;
+ * - as chances (a ±3σ: a crítica, 14): a H1 em 15% dos aeroportos, a H2 em 13% das células de 8.192, os tipos, os portes e o fogo; e
+ *   quantas acham lugar;
+ * - longe de tudo, pela conta DAQUI (a distância de verdade da beira do chão da queda, o núcleo e a borda, até cada coisa: não a conta da
+ *   QuedasDoMundo): as rodovias e os acessos, os trilhos, as reservas, os povoados, as ruínas, os vulcões, os outros aeroportos e as outras
+ *   quedas; na H1, o alcance da planta do próprio aeroporto (16) e nenhuma luz de aproximação nem coluna do chão da planta no chão da
+ *   queda;
+ * - a superfície e a marca: o chão planejado a até 2 do chão cru (nenhuma terraplenagem grande), o topo é a superfície mais a marca, o
+ *   sulco só na queda inteira e na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero,
+ *   nenhuma queda;
+ * - a ordem dos chunks não muda nada (outra instância, os chunks embaralhados);
+ * - as contagens por mundo e o custo (impressos: docs/arquitetura/12-os-aeroportos.md).
+ * Cada conferência tem a prova de que sabe falhar (o dado estragado de propósito, no fim de cada teste).
+ */
+class QuedasDoMundoTest {
+	private static final long[] SAIS = {11, 22, 33};
+	private static final int LADO = 98304;
+	private static final double[] PESOS = {25, 25, 25, 25};
+	/** A medida de folga das distâncias (o meio da coluna da beira e a beira de verdade do chão). */
+	private static final double TOLERANCIA = 1.5;
+
+	private record Mundo(long sal, Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, Greide greide,
+			Desgaste desgaste, QuedasDoMundo quedas, List<Sitio> sitios, List<Queda> todas, long medidas, double segundos) {
+	}
+
+	private static final List<Mundo> MUNDOS = new ArrayList<>();
+	/** O mundo vazio (sem povoados, sem vulcões, o chão de mentira): as chances. */
+	private static final List<Queda> ERMO = new ArrayList<>();
+	private static final List<Queda> APROXIMACAO = new ArrayList<>();
+	private static final List<Sitio> SINTETICOS = new ArrayList<>();
+	private static Povoados vazio;
+	private static Ferrovias semTrem;
+	private static Greide greideVazio;
+	private static Desgaste desgasteVazio;
+	private static Map<String, Long> motivosDoErmo;
+	private static Map<String, Long> motivosDaAproximacao;
+	private static int celulasDoErmo;
+	private static double msPorQuedaDoErmo;
+
+	static Povoados povoados(long sal) {
+		return new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+	}
+
+	static Ferrovias.Vulcoes vulcoes(long sal) {
+		return (x0, z0, x1, z1) -> {
+			List<double[]> c = new ArrayList<>();
+			for (int cx = (int) Math.floor(x0 / Vulcoes.CELULA); cx <= (int) Math.floor(x1 / Vulcoes.CELULA); cx++) {
+				for (int cz = (int) Math.floor(z0 / Vulcoes.CELULA); cz <= (int) Math.floor(z1 / Vulcoes.CELULA); cz++) {
+					Vulcoes.Centro v = Vulcoes.centroDaCelula(sal, cx, cz);
+					c.add(new double[] {v.x() + 0.5, v.z() + 0.5});
+				}
+			}
+			return c;
+		};
+	}
+
+	/** O chão de mentira dos mundos de teste (o do FerroviasTest: suave). */
+	static int chao(int x, int z) {
+		return 64 + (int) Math.round(4 * Math.sin(x / 700.0) + 3 * Math.cos(z / 900.0));
+	}
+
+	static Mundo mundo(long sal) {
+		long inicio = System.nanoTime();
+		Povoados p = povoados(sal);
+		Ferrovias.Vulcoes v = vulcoes(sal);
+		Ferrovias f = new Ferrovias(p, QuedasDoMundoTest::chao, v);
+		Aeroportos a = new Aeroportos(p, f, v);
+		AtomicLong medidas = new AtomicLong();
+		Greide g = new Greide((x, z) -> {
+			medidas.incrementAndGet();
+			return chao(x, z);
+		});
+		Desgaste d = new Desgaste(p);
+		QuedasDoMundo q = new QuedasDoMundo(p, f, a, v, g, d);
+		List<Sitio> sitios = new ArrayList<>();
+		List<Queda> todas = new ArrayList<>();
+		for (int cx = 0; cx < LADO / Povoados.CELULA_METROPOLE; cx++) {
+			for (int cz = 0; cz < LADO / Povoados.CELULA_METROPOLE; cz++) {
+				Povoado m = p.metropoleDaCelula(cx, cz);
+				Sitio s = m == null ? null : a.sitio(m);
+				if (s != null) {
+					sitios.add(s);
+				}
+			}
+		}
+		long antes = medidas.get();
+		long t0 = System.nanoTime();
+		for (Sitio s : sitios) {
+			Queda h1 = q.daAproximacao(s);
+			if (h1 != null) {
+				todas.add(h1);
+			}
+		}
+		for (int cx = 0; cx < LADO / QuedasDoMundo.CELULA_ERMO; cx++) {
+			for (int cz = 0; cz < LADO / QuedasDoMundo.CELULA_ERMO; cz++) {
+				Queda h2 = q.doErmo(cx, cz);
+				if (h2 != null) {
+					todas.add(h2);
+				}
+			}
+		}
+		double s = (System.nanoTime() - t0) / 1e9;
+		System.out.printf(Locale.ROOT, "[medida] mundo %d: %d aeroportos, %d quedas (%d na aproximação, %d no ermo); as quedas em %.2f s, %d medidas do chão "
+				+ "cru (o mundo todo, %.1f s); os motivos %s%n", sal, sitios.size(), todas.size(), todas.stream().filter(k -> k.onde() == Onde.APROXIMACAO).count(),
+				todas.stream().filter(k -> k.onde() == Onde.ERMO).count(), s, medidas.get() - antes, (System.nanoTime() - inicio) / 1e9, q.motivos());
+		return new Mundo(sal, p, f, a, v, g, d, q, sitios, todas, medidas.get() - antes, s);
+	}
+
+	/** Um sítio sintético (o do PlantaDoAeroportoTest), com a metrópole em (deslocamento, 0). */
+	static Sitio sintetico(Random r, int deslocamento) {
+		Classe c = r.nextBoolean() ? Classe.REGIONAL : Classe.INTERNACIONAL;
+		Povoado m = new Povoado(Povoados.Tipo.METROPOLE, deslocamento, 0, c == Classe.REGIONAL ? 495 : 512, r.nextLong());
+		Medidas md = Medidas.de(c, r.nextDouble(), r.nextDouble());
+		boolean emX = r.nextBoolean();
+		int distancia = m.raio() + 300 + md.vFrente();
+		int cx = deslocamento + (emX ? 0 : -distancia);
+		int cz = emX ? -distancia : 0;
+		int limite = md.meiaU() - md.la() / 2 - 140;
+		int uT = r.nextInt(2 * limite + 1) - limite;
+		int uG = uT + (r.nextBoolean() ? 1 : -1) * md.la() / 4;
+		return new Sitio(m, c, md, cx, cz, emX, 1, 300, emX ? 270 : 180, uT, uG, 0, Aeroportos.semente(m));
+	}
+
+	@BeforeAll
+	static void medir() {
+		for (long sal : SAIS) {
+			MUNDOS.add(mundo(sal));
+		}
+		vazio = new Povoados(77, (x, z) -> true);
+		semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
+		greideVazio = new Greide(QuedasDoMundoTest::chao);
+		desgasteVazio = new Desgaste(vazio);
+		Aeroportos semAeroportos = new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES);
+		QuedasDoMundo ermo = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, greideVazio, desgasteVazio);
+		long t0 = System.nanoTime();
+		for (int cx = 0; cx < 60; cx++) {
+			for (int cz = 0; cz < 60; cz++) {
+				celulasDoErmo++;
+				Queda q = ermo.doErmo(cx, cz);
+				if (q != null) {
+					ERMO.add(q);
+				}
+			}
+		}
+		motivosDoErmo = ermo.motivos();
+		msPorQuedaDoErmo = (System.nanoTime() - t0) / 1e6 / Math.max(1, motivosDoErmo.get("sorteadas"));
+		QuedasDoMundo aproximacao = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, greideVazio, desgasteVazio);
+		Random r = new Random(23);
+		for (int k = 0; k < 600; k++) {
+			Sitio s = sintetico(r, k * 40000);
+			SINTETICOS.add(s);
+			Queda q = aproximacao.daAproximacao(s);
+			if (q != null) {
+				APROXIMACAO.add(q);
+			}
+		}
+		motivosDaAproximacao = aproximacao.motivos();
+		System.out.printf(Locale.ROOT, "[medida] o mundo vazio: %d células do ermo, %s (%.2f ms por queda sorteada); 600 aeroportos sintéticos, %s%n",
+				celulasDoErmo, motivosDoErmo, msPorQuedaDoErmo, motivosDaAproximacao);
+	}
+
+	@AfterAll
+	static void soltar() {
+		MUNDOS.clear();
+		ERMO.clear();
+		APROXIMACAO.clear();
+		SINTETICOS.clear();
+		vazio = null;
+		semTrem = null;
+		greideVazio = null;
+		desgasteVazio = null;
+	}
+
+	/** A contagem 'contados' de 'n' fica a até 3 desvios padrão da chance p (a crítica do M4A2, 14)? */
+	static boolean dentroDe3Sigma(int contados, int n, double p) {
+		double sigma = Math.sqrt(p * (1 - p) / n);
+		return Math.abs((double) contados / n - p) <= 3 * sigma + 1e-9;
+	}
+
+	// ============================================================================================== os canais
+
+	/** Os pares repetidos da tabela e os canais dela que outras tabelas usam. */
+	static List<String> canaisRuins(long[][] tabela, Set<Long> deOutros) {
+		List<String> p = new ArrayList<>();
+		Set<String> pares = new HashSet<>();
+		for (long[] c : tabela) {
+			if (!pares.add(c[0] + "/" + c[1])) {
+				p.add("o par (" + c[0] + ", " + c[1] + ") repetido");
+			}
+			if (c[1] < 1600 || c[1] > 1649) {
+				p.add("o canal " + c[1] + " fora da faixa 1600-1649");
+			}
+			if (deOutros.contains(c[1])) {
+				p.add("o canal " + c[1] + " é de outra tabela");
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void osCanaisNaoSeRepetemNemSaoDosOutros() {
+		Set<Long> outros = new HashSet<>();
+		for (long[][] t : List.of(Aeroportos.CANAIS, Ferrovias.CANAIS, Estacoes.CANAIS, Terminais.CANAIS, PlantaDaEstacao.CANAIS, PlantaDoTerminal.CANAIS,
+				ObrasDoTrilho.CANAIS)) {
+			for (long[] c : t) {
+				outros.add(c[1]);
+			}
+		}
+		for (int c : PlantaDoMetro.CANAIS) {
+			outros.add((long) c);
+		}
+		for (int c : Rotatoria.CANAIS) {
+			outros.add((long) c);
+		}
+		List<String> p = canaisRuins(QuedasDoMundo.CANAIS, outros);
+		assertTrue(p.isEmpty(), p.toString());
+		// a prova: um par repetido e um canal do aeroporto
+		long[][] estragada = {{QuedasDoMundo.SAL_ERMO, QuedasDoMundo.C_TEM}, {QuedasDoMundo.SAL_ERMO, QuedasDoMundo.C_TEM},
+				{QuedasDoMundo.SAL_ERMO, Aeroportos.C_ACIDENTE}};
+		assertEquals(3, canaisRuins(estragada, outros).size());
+	}
+
+	// ============================================================================================== as chances
+
+	/** A proporção esperada de cada tipo, pelos portes (os pequenos não têm a CAUDA: ela vira NARIZ). */
+	static double[] tiposEsperados(double[] tipos, double pequenos) {
+		double queda = tipos[0];
+		double barriga = tipos[1] - tipos[0];
+		double nariz = tipos[2] - tipos[1];
+		double cauda = 1 - tipos[2];
+		return new double[] {queda, barriga, nariz + cauda * pequenos, cauda * (1 - pequenos)};
+	}
+
+	/** Os problemas das proporções dos tipos e do fogo nas quedas achadas. */
+	static List<String> proporcoes(String nome, List<Queda> qs, double[] tipos, double pequenos, double desvioDeProva) {
+		List<String> p = new ArrayList<>();
+		double[] esperado = tiposEsperados(tipos, pequenos);
+		int[] contados = new int[4];
+		int fogos = 0;
+		double fogoEsperado = 0;
+		double variancia = 0;
+		for (Queda q : qs) {
+			contados[q.tipo().ordinal()]++;
+			fogos += q.raioDoFogo() > 0 ? 1 : 0;
+			double f = QuedasDoMundo.FOGO[q.tipo().ordinal()];
+			fogoEsperado += f;
+			variancia += f * (1 - f);
+		}
+		for (Tipo t : Tipo.values()) {
+			double e = Math.min(1, Math.max(0, esperado[t.ordinal()] + desvioDeProva));
+			if (!dentroDe3Sigma(contados[t.ordinal()], qs.size(), e)) {
+				p.add(String.format(Locale.ROOT, "%s: %s em %d de %d (a chance %.3f)", nome, t, contados[t.ordinal()], qs.size(), e));
+			}
+		}
+		if (Math.abs(fogos - fogoEsperado - desvioDeProva * qs.size()) > 3 * Math.sqrt(variancia) + 1e-9) {
+			p.add(String.format(Locale.ROOT, "%s: o fogo em %d (o esperado %.1f ± %.1f)", nome, fogos, fogoEsperado, Math.sqrt(variancia)));
+		}
+		System.out.printf(Locale.ROOT, "[medida] %s: %d quedas; os tipos %s (o esperado %.2f/%.2f/%.2f/%.2f); o fogo em %d (o esperado %.1f)%n", nome, qs.size(),
+				java.util.Arrays.toString(contados), esperado[0], esperado[1], esperado[2], esperado[3], fogos, fogoEsperado);
+		return p;
+	}
+
+	/** Os problemas da proporção dos portes (acumulados) nas quedas achadas. */
+	static List<String> portes(String nome, List<Queda> qs, double[] acumulados) {
+		List<String> p = new ArrayList<>();
+		Map<String, Integer> contados = new TreeMap<>();
+		for (Queda q : qs) {
+			contados.merge(q.porte(), 1, Integer::sum);
+		}
+		for (int i = 0; i < QuedasDoMundo.PORTES.length; i++) {
+			double chance = acumulados[i] - (i == 0 ? 0 : acumulados[i - 1]);
+			int n = contados.getOrDefault(QuedasDoMundo.PORTES[i], 0);
+			if (!dentroDe3Sigma(n, qs.size(), chance)) {
+				p.add(String.format(Locale.ROOT, "%s: o porte %s em %d de %d (a chance %.2f)", nome, QuedasDoMundo.PORTES[i], n, qs.size(), chance));
+			}
+		}
+		System.out.println("[medida] " + nome + ": os portes " + contados);
+		return p;
+	}
+
+	@Test
+	void asChancesBatemEQuaseTodaQuedaAchaLugar() {
+		long sorteadasErmo = motivosDoErmo.get("sorteadas");
+		long sorteadasAproximacao = motivosDaAproximacao.get("sorteadas");
+		assertTrue(dentroDe3Sigma((int) sorteadasErmo, celulasDoErmo, QuedasDoMundo.CHANCE_ERMO), "o ermo: " + sorteadasErmo + " de " + celulasDoErmo);
+		assertTrue(dentroDe3Sigma((int) sorteadasAproximacao, SINTETICOS.size(), QuedasDoMundo.CHANCE_APROXIMACAO),
+				"a aproximação: " + sorteadasAproximacao + " de " + SINTETICOS.size());
+		// no mundo vazio, o ermo acha lugar sempre (só o chão confere); a aproximação perde as tentativas perto demais da planta
+		assertEquals(sorteadasErmo, ERMO.size(), "o ermo vazio sem lugar: " + motivosDoErmo);
+		assertTrue(APROXIMACAO.size() >= 0.9 * sorteadasAproximacao, "a aproximação sem lugar: " + motivosDaAproximacao);
+		List<String> p = new ArrayList<>();
+		p.addAll(proporcoes("o ermo", ERMO, QuedasDoMundo.TIPOS_DO_ERMO, QuedasDoMundo.PORTES_DO_ERMO[1], 0));
+		p.addAll(portes("o ermo", ERMO, QuedasDoMundo.PORTES_DO_ERMO));
+		double pequenosNaAproximacao = 0;
+		for (Queda q : APROXIMACAO) {
+			pequenosNaAproximacao += q.internacional() ? 0 : QuedasDoMundo.PORTES_DO_REGIONAL[1];
+		}
+		pequenosNaAproximacao /= Math.max(1, APROXIMACAO.size());
+		p.addAll(proporcoes("a aproximação", APROXIMACAO, QuedasDoMundo.TIPOS_DA_APROXIMACAO, pequenosNaAproximacao, 0));
+		assertTrue(p.isEmpty(), p.toString());
+		assertTrue(ERMO.size() > 300, "poucas quedas no ermo vazio: " + ERMO.size());
+		// a prova: as mesmas contagens contra as chances 15 pontos acima
+		assertFalse(dentroDe3Sigma((int) sorteadasErmo, celulasDoErmo, QuedasDoMundo.CHANCE_ERMO + 0.15));
+		assertFalse(proporcoes("o ermo (a prova)", ERMO, QuedasDoMundo.TIPOS_DO_ERMO, QuedasDoMundo.PORTES_DO_ERMO[1], 0.15).isEmpty());
+	}
+
+	// ============================================================================================== longe de tudo
+
+	static double aoSegmento(double px, double pz, double ax, double az, double bx, double bz) {
+		double vx = bx - ax;
+		double vz = bz - az;
+		double l2 = vx * vx + vz * vz;
+		double t = l2 == 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / l2));
+		return Math.hypot(px - ax - vx * t, pz - az - vz * t);
+	}
+
+	/** As colunas da beira do chão da queda (o núcleo e a borda): as do chão com um vizinho fora dele. */
+	static List<int[]> beira(Queda q) {
+		List<int[]> b = new ArrayList<>();
+		int[] c = q.caixa();
+		for (int x = c[0]; x <= c[2]; x++) {
+			for (int z = c[1]; z <= c[3]; z++) {
+				if (q.noChao(x, z) && (!q.noChao(x + 1, z) || !q.noChao(x - 1, z) || !q.noChao(x, z + 1) || !q.noChao(x, z - 1))) {
+					b.add(new int[] {x, z});
+				}
+			}
+		}
+		return b;
+	}
+
+	/** A menor distância da beira até a curva (só os segmentos perto da caixa). */
+	static double aCurva(List<int[]> beira, int[] caixa, Trecho t, double alcance) {
+		double menor = Double.MAX_VALUE;
+		for (int i = 0; i + 1 < t.xs().length; i++) {
+			double ax = t.xs()[i];
+			double az = t.zs()[i];
+			double bx = t.xs()[i + 1];
+			double bz = t.zs()[i + 1];
+			if (Math.max(ax, bx) < caixa[0] - alcance || Math.min(ax, bx) > caixa[2] + alcance || Math.max(az, bz) < caixa[1] - alcance
+					|| Math.min(az, bz) > caixa[3] + alcance) {
+				continue;
+			}
+			for (int[] k : beira) {
+				menor = Math.min(menor, aoSegmento(k[0] + 0.5, k[1] + 0.5, ax, az, bx, bz));
+			}
+		}
+		return menor;
+	}
+
+	/** A menor distância da beira até o retângulo de colunas (e 0 se um canto do retângulo fica no chão da queda). */
+	static double aoRetangulo(Queda q, List<int[]> beira, int[] r) {
+		if (q.noChao(r[0], r[1]) || q.noChao(r[2], r[3]) || q.noChao(r[0], r[3]) || q.noChao(r[2], r[1])) {
+			return 0;
+		}
+		double menor = Double.MAX_VALUE;
+		for (int[] k : beira) {
+			menor = Math.min(menor, Aeroportos.distancia(r, k[0] + 0.5, k[1] + 0.5));
+		}
+		return menor;
+	}
+
+	/** A menor distância da beira até o ponto (0 se ele fica no chão da queda). */
+	static double aoPonto(Queda q, List<int[]> beira, double x, double z) {
+		if (q.noChao((int) Math.floor(x), (int) Math.floor(z))) {
+			return 0;
+		}
+		double menor = Double.MAX_VALUE;
+		for (int[] k : beira) {
+			menor = Math.min(menor, Math.hypot(k[0] + 0.5 - x, k[1] + 0.5 - z));
+		}
+		return menor;
+	}
+
+	/**
+	 * LONGE DE TUDO, a conta daqui: a distância da beira do chão da queda (o núcleo e a borda) até cada coisa, contra o estudo (6.4; a
+	 * distância conta da beira da borda): as rodovias e os acessos dos aeroportos, os trilhos (mais a folga de cada um), as reservas, os
+	 * povoados (raio + 200), as ruínas (raio + 60), os vulcões (640), os outros aeroportos (o alcance + 300) e, na H1, o próprio (o alcance +
+	 * 16). 'menores' recebe a menor folga de cada coisa (o que sobra além do exigido).
+	 */
+	static List<String> longeDeTudo(Mundo w, Queda q, Map<String, Double> menores) {
+		List<String> p = new ArrayList<>();
+		boolean h1 = q.onde() == Onde.APROXIMACAO;
+		List<int[]> b = beira(q);
+		int[] c = q.caixa();
+		double rodovia = h1 ? 64 : 200;
+		double trilho = h1 ? 40 : 150;
+		double reserva = h1 ? 30 : 64;
+		for (Trecho t : w.povoados().trechosPerto(c[0], c[1], c[2], c[3], rodovia + 20)) {
+			conferir(p, menores, q, "rodovia", aCurva(b, c, t, rodovia + 20), rodovia);
+		}
+		for (Sitio s : w.aeroportos().sitiosPerto(c[0], c[1], c[2], c[3], 704, true)) {
+			conferir(p, menores, q, "acesso", aCurva(b, c, s.acesso(), rodovia + 20), rodovia);
+			boolean meu = h1 && s.metropole().equals(q.sitio().metropole());
+			conferir(p, menores, q, meu ? "a_propria_planta" : "aeroporto", aoRetangulo(q, b, s.alcance()), meu ? 16 : 300);
+		}
+		if (h1) {
+			conferir(p, menores, q, "a_propria_planta", aoRetangulo(q, b, q.sitio().alcance()), 16);
+		}
+		for (Ferrovias.Trilho t : w.ferrovias().trilhosPerto(c[0], c[1], c[2], c[3], trilho + 40)) {
+			conferir(p, menores, q, "trilho", aCurva(b, c, t.trecho(), trilho + 60), trilho + t.folga());
+		}
+		for (Terminais.Reserva r : w.ferrovias().reservasPerto(c[0], c[1], c[2], c[3], reserva + 8)) {
+			conferir(p, menores, q, "reserva", aoRetangulo(q, b, new int[] {r.x0(), r.z0(), r.x1(), r.z1()}), reserva);
+		}
+		double[] meio = q.principal();
+		for (Povoado no : w.povoados().nosPerto((int) meio[0], (int) meio[1], 2)) {
+			conferir(p, menores, q, "povoado", aoPonto(q, b, no.x(), no.z()) - no.raio(), 200);
+		}
+		for (int i = Math.floorDiv(c[0] - 200, Povoados.CELULA_RUINA); i <= Math.floorDiv(c[2] + 200, Povoados.CELULA_RUINA); i++) {
+			for (int j = Math.floorDiv(c[1] - 200, Povoados.CELULA_RUINA); j <= Math.floorDiv(c[3] + 200, Povoados.CELULA_RUINA); j++) {
+				Povoado ru = w.povoados().ruinaDaCelula(i, j);
+				if (ru != null) {
+					conferir(p, menores, q, "ruina", aoPonto(q, b, ru.x(), ru.z()) - ru.raio(), 60);
+				}
+			}
+		}
+		for (double[] v : w.vulcoes().centros(c[0] - 700, c[1] - 700, c[2] + 700, c[3] + 700)) {
+			conferir(p, menores, q, "vulcao", aoPonto(q, b, v[0], v[1]), 640);
+		}
+		return p;
+	}
+
+	private static void conferir(List<String> p, Map<String, Double> menores, Queda q, String coisa, double distancia, double exigido) {
+		if (distancia == Double.MAX_VALUE) {
+			// a curva não passa perto da caixa
+			return;
+		}
+		menores.merge(coisa, distancia - exigido, Math::min);
+		if (distancia < exigido - TOLERANCIA) {
+			p.add(String.format(Locale.ROOT, "%s: a %.1f de %s (o exigido %.0f)", q, distancia, coisa, exigido));
+		}
+	}
+
+	/** As quedas de um mundo, duas a duas: a beira de uma a pelo menos 64 (as duas na aproximação) ou 300 (uma no ermo) da beira da outra. */
+	static List<String> entreElas(List<Queda> qs) {
+		List<String> p = new ArrayList<>();
+		for (int i = 0; i < qs.size(); i++) {
+			for (int j = i + 1; j < qs.size(); j++) {
+				Queda a = qs.get(i);
+				Queda b = qs.get(j);
+				double exigido = a.onde() == Onde.APROXIMACAO && b.onde() == Onde.APROXIMACAO ? 64 : 300;
+				int[] ca = a.caixa();
+				int[] cb = b.caixa();
+				if (ca[0] - exigido > cb[2] || cb[0] - exigido > ca[2] || ca[1] - exigido > cb[3] || cb[1] - exigido > ca[3]) {
+					continue;
+				}
+				List<int[]> ba = beira(a);
+				List<int[]> bb = beira(b);
+				double menor = Double.MAX_VALUE;
+				for (int[] k : ba) {
+					for (int[] l : bb) {
+						menor = Math.min(menor, Math.hypot(k[0] - l[0], k[1] - l[1]));
+					}
+				}
+				if (menor < exigido - TOLERANCIA) {
+					p.add(String.format(Locale.ROOT, "%s a %.1f de %s", a, menor, b));
+				}
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void longeDeTudoPelaContaDaqui() {
+		List<String> p = new ArrayList<>();
+		Map<String, Double> menores = new TreeMap<>();
+		int quedas = 0;
+		for (Mundo w : MUNDOS) {
+			for (Queda q : w.todas()) {
+				quedas++;
+				p.addAll(longeDeTudo(w, q, menores));
+			}
+			p.addAll(entreElas(w.todas()));
+		}
+		System.out.printf(Locale.ROOT, "[medida] longe de tudo: %d quedas; a menor folga além do exigido, por coisa: %s%n", quedas, arredondar(menores));
+		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(quedas > 20, "poucas quedas nos mundos: " + quedas);
+		// a prova: uma queda no meio de uma rodovia do mundo 11 (o caminho ao longo dela) é pega
+		Mundo w = MUNDOS.get(0);
+		Trecho rodovia = null;
+		for (Trecho t : w.povoados().trechosPerto(0, 0, LADO, LADO, 0)) {
+			if (t.comprimento() > 2000) {
+				rodovia = t;
+				break;
+			}
+		}
+		assertTrue(rodovia != null, "o mundo 11 sem rodovia longa");
+		int meio = rodovia.xs().length / 2;
+		Queda falsa = falsa(rodovia.xs()[meio], rodovia.zs()[meio], 1, 0, w.desgaste());
+		List<String> provas = longeDeTudo(w, falsa, new TreeMap<>());
+		assertFalse(provas.isEmpty(), "a queda no meio da rodovia não foi pega");
+		assertTrue(provas.toString().contains("rodovia"), provas.toString());
+	}
+
+	static Map<String, Double> arredondar(Map<String, Double> m) {
+		Map<String, Double> s = new TreeMap<>();
+		m.forEach((k, v) -> s.put(k, Math.round(v * 10) / 10.0));
+		return s;
+	}
+
+	/** Uma queda de mentira (a prova): o caminho de 60 a partir de (x, z), na direção (dx, dz), o chão plano em 64. */
+	static Queda falsa(double x, double z, double dx, double dz, Desgaste d) {
+		Forma f = new Forma(x, z, dx, dz, 60, 20, 20);
+		return new Queda(Onde.ERMO, Tipo.QUEDA, "jato_medio", false, 1, 0, f, 0.8, 0, 0, List.of(), 0, 1, null, 0, 0, new int[] {0, 0, 1, 1},
+				new int[] {64}, d);
+	}
+
+	// ============================================================================================== a aproximação e a planta
+
+	/**
+	 * A H1 fica além da planta: a beira do chão dela a 16 ou mais do alcance do aeroporto (a cerca, a mistura do chão e as luzes de
+	 * aproximação), nenhuma luz de aproximação (o objeto da planta) no chão da queda nem a menos de 16 dela, e nenhuma coluna do chão
+	 * da planta (PlantaDoAeroporto.noChao: a mistura e o corredor do acidente) no chão da queda.
+	 */
+	static List<String> alemDaPlanta(Queda q, PlantaDoAeroporto planta, double[] menor) {
+		List<String> p = new ArrayList<>();
+		List<int[]> b = beira(q);
+		double d = aoRetangulo(q, b, q.sitio().alcance());
+		menor[0] = Math.min(menor[0], d);
+		if (d < 16 - TOLERANCIA) {
+			p.add(String.format(Locale.ROOT, "%s a %.1f do alcance da planta", q, d));
+		}
+		for (PlantaDoAeroporto.Objeto o : planta.objetos()) {
+			if (o.coisa() == PlantaDoAeroporto.Coisa.APROXIMACAO && aoPonto(q, b, o.x() + 0.5, o.z() + 0.5) < 16) {
+				p.add(q + ": a luz de aproximação em (" + o.x() + ", " + o.z() + ") a menos de 16");
+			}
+		}
+		for (int[] k : b) {
+			if (planta.noChao(k[0], k[1])) {
+				p.add(q + ": a coluna (" + k[0] + ", " + k[1] + ") é do chão da planta");
+				break;
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void aAproximacaoFicaAlemDaPlantaEDasLuzes() {
+		List<String> p = new ArrayList<>();
+		double[] menor = {Double.MAX_VALUE};
+		int conferidas = 0;
+		int[] pousando = new int[2];
+		for (Mundo w : MUNDOS) {
+			for (Queda q : w.todas()) {
+				if (q.onde() != Onde.APROXIMACAO) {
+					continue;
+				}
+				PlantaDoAeroporto planta = PlantaDoAeroporto.de(q.sitio(), w.povoados(), w.ferrovias(), w.greide(), w.desgaste(), PESOS);
+				p.addAll(alemDaPlanta(q, planta, menor));
+				conferidas++;
+			}
+		}
+		for (int k = 0; k < APROXIMACAO.size(); k++) {
+			Queda q = APROXIMACAO.get(k);
+			if (k < 60) {
+				PlantaDoAeroporto planta = PlantaDoAeroporto.de(q.sitio(), vazio, semTrem, greideVazio, desgasteVazio, PESOS);
+				p.addAll(alemDaPlanta(q, planta, menor));
+				conferidas++;
+			}
+			// a distância do destroço principal à cabeceira, ao longo do eixo, e o lado de cá ou de lá (pousando ou decolando)
+			Sitio s = q.sitio();
+			double[] pr = q.principal();
+			double u = s.emX() ? pr[0] - 0.5 - s.cx() : pr[1] - 0.5 - s.cz();
+			double v = s.emX() ? (pr[1] - 0.5 - s.cz()) * s.sv() : (pr[0] - 0.5 - s.cx()) * s.sv();
+			double daCabeceira = Math.abs(u) - s.medidas().lp() / 2.0;
+			if (daCabeceira < QuedasDoMundo.PERTO_DA_CABECEIRA - 1 || daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + 1 || Math.abs(v) > QuedasDoMundo.LATERAL + 1) {
+				p.add(String.format(Locale.ROOT, "%s: o destroço principal a %.0f da cabeceira e %.0f do eixo", q, daCabeceira, v));
+			}
+			double[] d = q.direcao();
+			double aoLongo = s.emX() ? d[0] : d[1];
+			pousando[aoLongo * Math.signum(u) < 0 ? 0 : 1]++;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a aproximação: %d conferidas com a planta; a menor distância ao alcance da planta %.1f (o exigido 16); "
+				+ "pousando %d, decolando %d%n", conferidas, menor[0], pousando[0], pousando[1]);
+		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(dentroDe3Sigma(pousando[0], APROXIMACAO.size(), QuedasDoMundo.POUSANDO), "pousando: " + pousando[0] + " de " + APROXIMACAO.size());
+		// a prova: a queda de mentira em cima da cabeceira do primeiro sintético é pega
+		Sitio s = SINTETICOS.get(0);
+		double[] cabeceira = QuedasDoMundo.noMundo(s, s.medidas().lp() / 2.0, 0);
+		Forma f = new Forma(cabeceira[0], cabeceira[1], 1, 0, 60, 20, 20);
+		Queda falsa = new Queda(Onde.APROXIMACAO, Tipo.QUEDA, "jato_medio", false, 1, 0, f, 0.8, 0, 0, List.of(), 0, 1, s, 0, 0, new int[] {0, 0, 1, 1},
+				new int[] {64}, desgasteVazio);
+		PlantaDoAeroporto planta = PlantaDoAeroporto.de(s, vazio, semTrem, greideVazio, desgasteVazio, PESOS);
+		assertFalse(alemDaPlanta(falsa, planta, new double[] {Double.MAX_VALUE}).isEmpty());
+	}
+
+	// ============================================================================================== a superfície e a marca
+
+	/** Os problemas da superfície e da marca de uma queda (numa grade de 2 colunas); 'maiorCorte' recebe o maior |planejado − cru|. */
+	static List<String> superficie(Queda q, Greide.Chao cru, int[] maiorCorte, int[] contagem) {
+		return superficie(q, cru, maiorCorte, contagem, q.raioDoFogo());
+	}
+
+	/** O mesmo, conferindo o queimado contra o fogo de raio 'raioDoFogo' (a prova: outro raio). */
+	static List<String> superficie(Queda q, Greide.Chao cru, int[] maiorCorte, int[] contagem, double raioDoFogo) {
+		List<String> p = new ArrayList<>();
+		int[] c = q.caixa();
+		double[] pr = q.principal();
+		int maisFundo = 0;
+		int fuligens = 0;
+		for (int x = c[0]; x <= c[2]; x += 2) {
+			for (int z = c[1]; z <= c[3]; z += 2) {
+				if (!q.noNucleo(x, z)) {
+					if (q.topo(x, z) != null || q.marca(x, z) != null) {
+						p.add(q + ": o topo ou a marca fora do núcleo em (" + x + ", " + z + ")");
+					}
+					continue;
+				}
+				int liso = q.alvoLiso(x, z);
+				maiorCorte[0] = Math.max(maiorCorte[0], Math.abs(liso - cru.em(x, z)));
+				Marca m = q.marca(x, z);
+				int delta = m == null ? 0 : m.delta();
+				if (q.topo(x, z) != liso + delta) {
+					p.add(q + ": o topo em (" + x + ", " + z + ") não é a superfície mais a marca");
+				}
+				if (q.alvo(x, z, 999) != liso) {
+					p.add(q + ": o alvo do núcleo depende do chão de agora em (" + x + ", " + z + ")");
+				}
+				if (m == null) {
+					continue;
+				}
+				contagem[0]++;
+				maisFundo = Math.min(maisFundo, delta);
+				if (delta < -5 || delta > 1) {
+					p.add(q + ": a marca " + delta + " em (" + x + ", " + z + ")");
+				}
+				if (m.fuligem()) {
+					fuligens++;
+					if (Math.hypot(x + 0.5 - pr[0], z + 0.5 - pr[1]) > raioDoFogo * 1.25 + 1e-9) {
+						p.add(q + ": o queimado longe do fogo em (" + x + ", " + z + ")");
+					}
+				}
+				// o sulco (sem ponto de impacto) só na queda inteira e na barriga
+				boolean noPonto = false;
+				for (Ponto k : q.pontos()) {
+					noPonto |= k.impacto() != Impacto.SEM && Math.hypot(x + 0.5 - k.x(), z + 0.5 - k.z()) < k.raio() + 4;
+				}
+				if (delta != 0 && !noPonto && q.tipo() != Tipo.QUEDA && q.tipo() != Tipo.BARRIGA) {
+					p.add(q + ": o sulco num tipo sem sulco em (" + x + ", " + z + ")");
+				}
+			}
+		}
+		if (raioDoFogo > 0 && fuligens == 0) {
+			p.add(q + ": com fogo e sem o chão queimado");
+		}
+		if (raioDoFogo == 0 && fuligens > 0) {
+			p.add(q + ": sem fogo e com o chão queimado");
+		}
+		if (q.tipo() == Tipo.NARIZ) {
+			Ponto b = q.pontos().get(0);
+			double esperado = q.inclinacao() >= QuedasDoMundo.ENGOLE_MAIS ? QuedasDoMundo.FUNDURA_DO_BURACO[1] : QuedasDoMundo.FUNDURA_DO_BURACO[0];
+			if (b.impacto() != Impacto.BURACO || Math.abs(b.fundura() - esperado) > 1e-9 || q.inclinacao() < 20 || q.inclinacao() > 35) {
+				p.add(q + ": o buraco do nariz fora da inclinação dele");
+			}
+			// o fundo plano: logo atrás da parede da frente e no meio do comprimento do buraco
+			double[] d = q.direcao();
+			for (double atras : new double[] {0.6, b.raio() / 2}) {
+				int x = (int) Math.floor(b.x() - d[0] * atras);
+				int z = (int) Math.floor(b.z() - d[1] * atras);
+				Marca m = q.marca(x, z);
+				if (m == null || m.delta() != -(int) Math.round(b.fundura())) {
+					p.add(q + ": o buraco do nariz sem o fundo plano a " + atras + " da parede (" + (m == null ? "nada" : m.delta()) + ")");
+				}
+			}
+		}
+		if (q.tipo() == Tipo.CAUDA && (q.pontos().size() < 2 || q.pontos().size() > 3 || q.pontos().get(0).impacto() != Impacto.SEM)) {
+			p.add(q + ": a cauda sem os pedaços nas craterinhas");
+		}
+		return p;
+	}
+
+	@Test
+	void aSuperficieSegueOChaoCruEAMarcaFicaOndeDeve() {
+		List<String> p = new ArrayList<>();
+		int[] maiorCorte = {0};
+		int[] marcas = {0};
+		List<Queda> todas = new ArrayList<>(ERMO.subList(0, Math.min(150, ERMO.size())));
+		todas.addAll(APROXIMACAO.subList(0, Math.min(40, APROXIMACAO.size())));
+		for (Mundo w : MUNDOS) {
+			todas.addAll(w.todas());
+		}
+		for (Queda q : todas) {
+			p.addAll(superficie(q, QuedasDoMundoTest::chao, maiorCorte, marcas));
+		}
+		System.out.printf(Locale.ROOT, "[medida] a superfície de %d quedas: o maior |planejado − cru| %d; %d colunas marcadas (numa grade de 2)%n", todas.size(),
+				maiorCorte[0], marcas[0]);
+		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(maiorCorte[0] <= 2, "a terraplenagem: " + maiorCorte[0]);
+		// a prova do chão: no chão áspero (morros de 25 a cada ~190 blocos), nenhuma queda do ermo acha lugar (o chão reprova)
+		Greide aspero = new Greide((x, z) -> 64 + (int) Math.round(25 * Math.sin(x / 30.0) * Math.cos(z / 30.0)));
+		QuedasDoMundo q = new QuedasDoMundo(vazio, semTrem, new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES), Ferrovias.SEM_VULCOES, aspero,
+				desgasteVazio);
+		int achadas = 0;
+		for (int cx = 0; cx < 20; cx++) {
+			for (int cz = 0; cz < 20; cz++) {
+				achadas += q.doErmo(cx, cz) != null ? 1 : 0;
+			}
+		}
+		assertEquals(0, achadas, "no chão áspero: " + q.motivos());
+		assertTrue(q.motivos().get("chao") > 0);
+		// a prova da conferência: o chão cru 5 acima do de verdade reprova a terraplenagem; e a queda com fogo, sem o fogo na conta da
+		// superfície (o raio 0 com as marcas de fogo dela), reprova o queimado
+		int[] corte = {0};
+		superficie(todas.get(0), (x, z) -> chao(x, z) + 5, corte, new int[1]);
+		assertTrue(corte[0] > 2);
+		Queda comFogo = null;
+		for (Queda k : todas) {
+			if (k.raioDoFogo() > 0) {
+				comFogo = k;
+				break;
+			}
+		}
+		assertTrue(comFogo != null);
+		assertTrue(superficie(comFogo, QuedasDoMundoTest::chao, new int[1], new int[1], 0).stream().anyMatch(k -> k.contains("sem fogo e com o chão queimado")));
+		assertTrue(superficie(comFogo, QuedasDoMundoTest::chao, new int[1], new int[1], 1).stream().anyMatch(k -> k.contains("o queimado longe do fogo")));
+	}
+
+	// ============================================================================================== a ordem dos chunks
+
+	/** O que a conta diz de cada coluna dos chunks: a semente das quedas que encostam, a superfície, o alvo e a marca. */
+	static List<String> colunas(QuedasDoMundo qm, List<int[]> chunks) {
+		List<String> s = new ArrayList<>();
+		for (int[] ch : chunks) {
+			List<Queda> perto = qm.perto(ch[0], ch[1], ch[0] + 15, ch[1] + 15, 0);
+			List<Long> sementes = new ArrayList<>();
+			for (Queda q : perto) {
+				sementes.add(q.semente());
+			}
+			Collections.sort(sementes);
+			StringBuilder t = new StringBuilder(ch[0] + "," + ch[1] + ":" + sementes);
+			for (Queda q : perto) {
+				for (int x = ch[0]; x <= ch[0] + 15; x++) {
+					for (int z = ch[1]; z <= ch[1] + 15; z++) {
+						if (q.noChao(x, z)) {
+							t.append(';').append(q.alvo(x, z, chao(x, z) + 5)).append('/').append(q.marca(x, z));
+						}
+					}
+				}
+			}
+			s.add(t.toString());
+		}
+		return s;
+	}
+
+	@Test
+	void aOrdemDosChunksNaoMudaNada() {
+		Mundo w = MUNDOS.get(0);
+		List<int[]> chunks = new ArrayList<>();
+		int k = 0;
+		for (Queda q : w.todas()) {
+			if (k++ >= 6) {
+				break;
+			}
+			int[] c = q.caixa();
+			for (int x = Math.floorDiv(c[0], 16) * 16; x <= c[2]; x += 16) {
+				for (int z = Math.floorDiv(c[1], 16) * 16; z <= c[3]; z += 16) {
+					chunks.add(new int[] {x, z});
+				}
+			}
+		}
+		assertTrue(chunks.size() > 100, "poucos chunks: " + chunks.size());
+		List<String> emOrdem = colunas(w.quedas(), chunks);
+		// outra instância, do mesmo mundo, com os chunks embaralhados
+		Povoados p = povoados(w.sal());
+		Ferrovias.Vulcoes v = vulcoes(w.sal());
+		Ferrovias f = new Ferrovias(p, QuedasDoMundoTest::chao, v);
+		QuedasDoMundo outra = new QuedasDoMundo(p, f, new Aeroportos(p, f, v), v, new Greide(QuedasDoMundoTest::chao), new Desgaste(p));
+		List<Integer> ordem = new ArrayList<>();
+		for (int i = 0; i < chunks.size(); i++) {
+			ordem.add(i);
+		}
+		Collections.shuffle(ordem, new Random(5));
+		List<int[]> embaralhados = new ArrayList<>();
+		for (int i : ordem) {
+			embaralhados.add(chunks.get(i));
+		}
+		List<String> fora = colunas(outra, embaralhados);
+		int iguais = 0;
+		for (int i = 0; i < ordem.size(); i++) {
+			assertEquals(emOrdem.get(ordem.get(i)), fora.get(i), "o chunk " + chunks.get(ordem.get(i))[0] + ", " + chunks.get(ordem.get(i))[1]);
+			iguais++;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks: %d chunks iguais (6 quedas do mundo %d)%n", iguais, w.sal());
+		// a prova: o mundo 22 nos mesmos chunks dá outra coisa
+		List<String> outroMundo = colunas(MUNDOS.get(1).quedas(), chunks);
+		assertFalse(outroMundo.equals(emOrdem));
+	}
+
+	// ============================================================================================== as contagens e o custo
+
+	@Test
+	void asContagensPorMundoEOCusto() {
+		double km2 = LADO / 1000.0 * LADO / 1000.0;
+		int h1 = 0;
+		int h2 = 0;
+		int aeroportos = 0;
+		double segundos = 0;
+		for (Mundo w : MUNDOS) {
+			Map<String, Integer> tipos = new TreeMap<>();
+			Map<String, Integer> portes = new TreeMap<>();
+			int fogos = 0;
+			for (Queda q : w.todas()) {
+				tipos.merge(q.onde() + "_" + q.tipo(), 1, Integer::sum);
+				portes.merge(q.porte(), 1, Integer::sum);
+				fogos += q.raioDoFogo() > 0 ? 1 : 0;
+				if (q.onde() == Onde.APROXIMACAO) {
+					h1++;
+				} else {
+					h2++;
+				}
+			}
+			aeroportos += w.sitios().size();
+			segundos += w.segundos();
+			System.out.printf(Locale.ROOT, "[medida] mundo %d (%.0f km²): %s; os portes %s; %d com fogo%n", w.sal(), km2, tipos, portes, fogos);
+		}
+		System.out.printf(Locale.ROOT, "[medida] nos %d mundos: %d quedas na aproximação (%d aeroportos: %.1f%%), %d no ermo (1 a cada %.0f km²); "
+				+ "a conta de todas as quedas, %.2f s por mundo%n", MUNDOS.size(), h1, aeroportos, 100.0 * h1 / aeroportos, h2, km2 * MUNDOS.size() / Math.max(1, h2),
+				segundos / MUNDOS.size());
+		assertTrue(h2 > 0 && h1 > 0, "sem quedas: " + h1 + " / " + h2);
+		// o custo da conta, no mundo vazio (o chão de mentira é de graça): por queda sorteada
+		assertTrue(msPorQuedaDoErmo < 50, "a conta do ermo: " + msPorQuedaDoErmo + " ms por queda");
+		// e as medidas do chão cru por queda achada (~2 ms cada no jogo)
+		for (Mundo w : MUNDOS) {
+			assertTrue(w.medidas() < 400L * Math.max(1, w.todas().size()) + 2000, "as medidas do chão cru: " + w.medidas());
+		}
+	}
+}
