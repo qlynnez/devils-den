@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import com.devilsden.carros.bloco.BlocoMiudo;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.devilsden.carros.bloco.ParteDoCarro;
+import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
@@ -13,6 +15,7 @@ import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Rodovias;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -36,6 +39,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * Desde o ajuste do M4A1 (07/10/2026), também OS VEÍCULOS DO PÁTIO DO AEROPORTO (NoAeroporto: o caminhão da escada, com a escada
  * no Mecanismo, o trator e as carretas de bagagem) e AS PALETEIRAS dos terminais de carga e dos mercados (Paleteiras), do mesmo
  * jeito que os trens: o bloco do meio na célula mais baixa livre da coluna do meio, os pedaços só onde está livre.
+ * Desde o M4A2e2 (08/10/2026), OS AVIÕES DOS AEROPORTOS (Avioes, antes dos veículos do pátio): cada seção só nas células que são dela
+ * (o Grupo: um dono por célula), as peças soltas como os veículos, e por último o chão queimado das cenas com fogo (o concreto
+ * queimado no pavimento, o chão queimado na terra: os blocos do aeroporto, só no bloco de cima firme que não é de veículo) e os blocos
+ * miúdos (a mala e a chapa retorcida: só na célula livre, em cima de bloco firme).
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
@@ -64,9 +71,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
 		List<VagoesDoMetro.NoMetro> doMetro = VagoesDoMetro.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// os aviões dos aeroportos (M4A2e2): as seções, as peças soltas, os blocos miúdos e o chão queimado das cenas com fogo
+		Avioes.NoChunk avioes = Avioes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
-		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty()) {
+		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -99,11 +108,61 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		for (VagoesDoMetro.NoMetro v : doMetro) {
 			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
 		}
+		// os aviões antes dos veículos do pátio (o plano do M4A2, 6.3): cada seção só nas células que são dela (o grupo)
+		for (Avioes.Secao s : avioes.secoes()) {
+			fez |= colocar(level, s.carro(), Mecanismo.REPOUSO, x0, z0, pos, s.grupo());
+		}
+		for (Avioes.PecaSolta p : avioes.pecas()) {
+			fez |= colocar(level, p.carro(), Mecanismo.REPOUSO, x0, z0, pos);
+		}
 		for (NoAeroporto.NoPatio v : doAeroporto) {
 			fez |= colocar(level, v.carro(), v.mecanismo(), x0, z0, pos);
 		}
 		for (Paleteiras.Paleteira v : paleteiras) {
 			fez |= colocar(level, v.carro(), Mecanismo.REPOUSO, x0, z0, pos);
+		}
+		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
+		fez |= queimar(level, avioes.queimar(), pos);
+		fez |= miudos(level, avioes.miudos(), pos);
+		return fez;
+	}
+
+	/**
+	 * O CHÃO QUEIMADO das cenas dos aviões com fogo (M4A2e2; a crítica do M4A2, 8): o bloco de cima da coluna vira o concreto queimado (o
+	 * pavimento) ou o chão queimado (a terra), os blocos do aeroporto (BlocosDoAeroporto), só se ele está de pé (a face de cima firme) e não
+	 * é de um veículo; as colunas vêm do Avioes (só as do chunk, só no chão que a conta conhece).
+	 */
+	private static boolean queimar(WorldGenLevel level, List<int[]> colunas, BlockPos.MutableBlockPos pos) {
+		boolean fez = false;
+		for (int[] c : colunas) {
+			BlockState aqui = level.getBlockState(pos.set(c[0], c[1], c[2]));
+			if (aqui.isAir() || aqui.is(BlocosCarros.CARRO) || aqui.is(BlocosCarros.PARTE) || !aqui.isFaceSturdy(level, pos, Direction.UP)) {
+				continue;
+			}
+			level.setBlock(pos, (c[3] == 1 ? BlocosDoAeroporto.CONCRETO_QUEIMADO : BlocosDoAeroporto.CHAO_QUEIMADO).defaultBlockState(), 2);
+			fez = true;
+		}
+		return fez;
+	}
+
+	/**
+	 * Os BLOCOS MIÚDOS dos destroços (M4A2e2: a mala e a chapa retorcida, BlocoMiudo), por último: só onde a célula está livre (o ar, a
+	 * planta: nunca um pedaço de veículo) e o bloco de baixo tem a face de cima firme (nada flutua).
+	 */
+	private static boolean miudos(WorldGenLevel level, List<Avioes.Miudo> miudos, BlockPos.MutableBlockPos pos) {
+		boolean fez = false;
+		for (Avioes.Miudo m : miudos) {
+			BlockState aqui = level.getBlockState(pos.set(m.x(), m.y(), m.z()));
+			if (!(aqui.isAir() || aqui.canBeReplaced()) || aqui.is(BlocosCarros.PARTE)) {
+				continue;
+			}
+			BlockState baixo = level.getBlockState(pos.set(m.x(), m.y() - 1, m.z()));
+			if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+				continue;
+			}
+			BlocoMiudo b = m.chapa() ? BlocosCarros.CHAPA_RETORCIDA : BlocosCarros.MALA;
+			level.setBlock(pos.set(m.x(), m.y(), m.z()), b.estado(m.forma(), m.cor(), m.rumo()), 2);
+			fez = true;
 		}
 		return fez;
 	}

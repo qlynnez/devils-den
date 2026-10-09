@@ -1,8 +1,10 @@
 package com.devilsden.carros;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -22,8 +24,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * <ul>
  * <li>ONDE: em cada posição de avião do pátio (PlantaDoAeroporto.lugaresDeAviao, Onde.POSICAO: o meio, o rumo do nariz e a
  * largura), em COM_EQUIPAMENTO delas ("nem toda posição"; proposta do agente). Na posição: a ESCADA em ESCADA delas, NA_PORTA
- * (de frente para o eixo, a plataforma na porta da frente de um avião de corredor único: à esquerda do eixo, PORTA_ATRAS_DO_NARIZ
- * atrás do nariz parado na barra de parada, ou antes da faixa das pontes de embarque, a MEIA_FUSELAGEM do eixo; a escada erguida até ALTURA_DA_PLATAFORMA em ERGUIDA delas)
+ * (de frente para o casco, a plataforma na porta 1E do avião da posição: desde o M4A2e2, a porta de verdade, abaixo; a escada erguida
+ * até a soleira em ERGUIDA delas)
  * ou PARADA na beira da posição (ao longo do eixo, quase sempre abaixada); a FILA de bagagem (o trator e 2 a 4 carretas; sem o
  * trator em SEM_TRATOR) do lado direito do eixo, ao longo dele, ou na faixa de serviço junto do terminal, de través; e, sem
  * nenhuma das duas, às vezes uma carreta ou um trator SOLTO.</li>
@@ -37,10 +39,17 @@ import com.devilsden.ruinas.povoado.Povoados;
  * só desenho) a FOLGA dos outros, e todas as colunas debaixo dele no pátio e no chão livre (PlantaDoAeroporto.chaoLivre: fora
  * dos lotes, das ruas, das crateras, dos buracos, das dunas e da mobília: os mastros de pé e caídos, os tambores).</li>
  * </ul>
- * O M4A2 (os aviões) lê ALTURA_DA_PLATAFORMA, alturaDaPlataforma, lancaPara e frenteDaPlataforma; quando os aviões vierem, eles
- * entram primeiro na posição e as cenas daqui passam a ler o avião (a porta de verdade). Os sorteios: SplittableRandom com o
- * SAL_PATIO e o SAL_VEICULO, pela semente do aeroporto (misturada; nunca a crua). Tudo é guardado pela semente do aeroporto ("get,
+ * O M4A2 (os aviões) lê ALTURA_DA_PLATAFORMA, alturaDaPlataforma, lancaPara e frenteDaPlataforma. Os sorteios: SplittableRandom com
+ * o SAL_PATIO e o SAL_VEICULO, pela semente do aeroporto (misturada; nunca a crua). Tudo é guardado pela semente do aeroporto ("get,
  * calcular fora, putIfAbsent"): a ordem dos chunks não muda nada.
+ * <p>
+ * OS AVIÕES (M4A2e2, 08/10/2026; o plano do M4A2, 6.4, e a crítica, 21): o NoAeroporto lê os aviões das posições (Avioes.dasPosicoes;
+ * os aviões nunca leem o NoAeroporto). Onde o nariz para é a conta da planta (PlantaDoAeroporto.paradaDoNariz). A ESCADA NA PORTA vai
+ * na porta 1E de verdade do avião da posição (a soleira e o lado de fora pela família dele), só onde a altura da soleira cabe na faixa
+ * da plataforma do caminhão (a lança de 0 a LANCA_DO_LUGAR: de 2,51 a 3,79 m); o avião de escada embutida (COM_ESCADA_EMBUTIDA) e o
+ * widebody (a soleira de ~4,6 a 5,4 m) só têm a escada parada, e a posição vazia também. Nada encosta nos aviões: a caixa com a altura
+ * de cada veículo (CaixaAlta: a fila de bagagem passa debaixo da asa, nunca debaixo da fuselagem) a FOLGA das caixas das seções e das
+ * peças dos aviões (a da escada na porta, a 0: a plataforma encosta na porta), e nenhuma célula dele numa célula de avião.
  */
 public final class NoAeroporto {
 	// ------------------------------------------------------------------- a escada (lab/veiculos/escada_de_embarque.py)
@@ -63,11 +72,18 @@ public final class NoAeroporto {
 	 * entra pela boca (lab/veiculos/escada_de_embarque.py, HASTE_GIRO; o NoAeroportoTest confere).
 	 */
 	public static final double LANCA_DO_LUGAR = 12;
-	/** O avião de corredor único que a escada espera (proposta; o M4A2 troca pelo avião de verdade): a meia largura e a porta. */
+	/**
+	 * As famílias de escada embutida (o plano do M4A2, 6.4: a porta de trás do turbo-hélice, a porta 1 do jato regional): só a escada
+	 * parada na posição delas (proposta do agente; a família nova que tiver a escada embutida entra aqui).
+	 */
+	static final Set<String> COM_ESCADA_EMBUTIDA = Set.of("turboelice_regional", "jato_regional");
+	/**
+	 * A meia largura do casco do corredor único (blocos): a escada na porta lê a porta de verdade desde o M4A2e2; o AvioesBaseTest confere a
+	 * porta 1E do jato_medio contra ela.
+	 */
 	static final double MEIA_FUSELAGEM = 2.0;
-	static final double PORTA_ATRAS_DO_NARIZ = 6.0;
-	/** O nariz para na barra de parada: a tantos blocos antes do terminal (PlantaDoAeroporto: a barra em vTerminal0 - 12). */
-	static final int BARRA_DE_PARADA = 12;
+	/** Os deslizes da escada na porta ao longo do eixo do avião (blocos: a porta tem ~0,8 m; a plataforma ainda encosta nela). */
+	static final double[] AO_LONGO_DA_PORTA = {0, 0.25, -0.25, 0.5, -0.5};
 
 	// ---------------------------------------------------------------------------------- as cenas (proposta do agente)
 	static final double COM_EQUIPAMENTO = 0.65;
@@ -191,17 +207,28 @@ public final class NoAeroporto {
 	}
 
 	// ============================================================================================== a conta
-	/** O pátio de um aeroporto, sendo posto: os veículos e as caixas deles. */
+	/** O pátio de um aeroporto, sendo posto: os veículos e as caixas deles, e os aviões das posições (Avioes.dasPosicoes). */
 	private static final class Patio {
 		final PlantaDoAeroporto p;
 		final double chao;
 		final List<NoPatio> veiculos = new ArrayList<>();
 		final List<Caixa> caixas = new ArrayList<>();
+		final List<CaixaAlta> dosAvioes;
+		final Set<Long> celulasDosAvioes;
+		final Map<Integer, Avioes.Aviao> porLugar = new HashMap<>();
 		int grupo;
 
 		Patio(PlantaDoAeroporto p) {
 			this.p = p;
 			this.chao = p.altura() + 1;
+			Avioes.Plano avioes = Avioes.dasPosicoes(p);
+			this.dosAvioes = avioes.caixasDasPosicoes();
+			this.celulasDosAvioes = avioes.celulas();
+			for (Avioes.Aviao a : avioes.avioes()) {
+				if (a.cena() == Avioes.Cena.POSICAO) {
+					this.porLugar.put(a.lugar(), a);
+				}
+			}
 		}
 
 		/** A caixa cabe: longe das já postas e com todas as colunas debaixo dela no pátio e no chão livre? */
@@ -212,6 +239,32 @@ public final class NoAeroporto {
 				}
 			}
 			return colunasLivres(this.p, k);
+		}
+
+		/**
+		 * O veículo cabe: a caixa dele (cabe) e, com a altura (CaixaAlta: o do caminhão da escada até o alto da plataforma), a
+		 * 'folgaDoAviao' das seções e das peças dos aviões; e nenhuma célula dele numa célula de avião (um dono só por célula).
+		 */
+		boolean cabe(Caixa k, Carro c, Mecanismo m, double folgaDoAviao) {
+			if (!this.cabe(k)) {
+				return false;
+			}
+			double alto = CaixaAlta.de(c).y1();
+			if (c.tipo() == TipoDeCarro.ESCADA_DE_EMBARQUE) {
+				alto = Math.max(alto, c.chao() + alturaDaPlataforma(m.lanca()) + 1.1);
+			}
+			CaixaAlta ca = new CaixaAlta(k, c.chao(), alto);
+			for (CaixaAlta o : this.dosAvioes) {
+				if (ca.cruza(o, folgaDoAviao)) {
+					return false;
+				}
+			}
+			for (Pegada.Celula cel : Pegada.celulas(c)) {
+				if (this.celulasDosAvioes.contains(Montagem.chave(cel.x(), cel.y(), cel.z()))) {
+					return false;
+				}
+			}
+			return true;
 		}
 
 		void por(NoPatio v, Caixa k) {
@@ -246,12 +299,14 @@ public final class NoAeroporto {
 		long semente = Povoados.mistura(p.sitio().semente() ^ SAL_PATIO);
 		Medidas md = p.sitio().medidas();
 		int i = 0;
-		for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
+		List<PlantaDoAeroporto.Lugar> lugares = p.lugaresDeAviao();
+		for (int k = 0; k < lugares.size(); k++) {
+			PlantaDoAeroporto.Lugar l = lugares.get(k);
 			if (l.onde() != Onde.POSICAO) {
 				continue;
 			}
 			SplittableRandom r = new SplittableRandom(Povoados.mistura(semente ^ (i + 1) * 0x9E37_79B9_7F4A_7C15L));
-			posicao(pt, md, l, i, r);
+			posicao(pt, md, l, i, r, pt.porLugar.get(k));
 			i++;
 		}
 		return pt.veiculos;
@@ -261,7 +316,7 @@ public final class NoAeroporto {
 	 * Uma posição de avião: o referencial dela (o meio, f para o nariz, d para a direita do avião), a escada, a fila e o solto.
 	 * Os sorteios da posição saem todos antes de conferir os lugares: a sequência não muda se algo não couber.
 	 */
-	private static void posicao(Patio pt, Medidas md, PlantaDoAeroporto.Lugar l, int i, SplittableRandom r) {
+	private static void posicao(Patio pt, Medidas md, PlantaDoAeroporto.Lugar l, int i, SplittableRandom r, Avioes.Aviao aviao) {
 		boolean tem = r.nextDouble() < COM_EQUIPAMENTO;
 		boolean escada = r.nextDouble() < ESCADA;
 		boolean naPorta = r.nextDouble() < NA_PORTA;
@@ -277,10 +332,10 @@ public final class NoAeroporto {
 		if (!tem) {
 			return;
 		}
-		Referencial q = new Referencial(l, md, nariz(pt.p, md, l));
+		Referencial q = new Referencial(l, md, nariz(pt.p, l));
 		boolean algum = false;
 		if (escada) {
-			algum |= escada(pt, q, i, naPorta, erguida, new SplittableRandom(sEscada));
+			algum |= escada(pt, q, i, naPorta, erguida, new SplittableRandom(sEscada), aviao);
 		}
 		if (fila) {
 			algum |= fila(pt, q, i, semTrator, aoLongo, carretas, new SplittableRandom(sFila));
@@ -291,20 +346,23 @@ public final class NoAeroporto {
 	}
 
 	/**
-	 * Onde para o nariz do avião da posição (a partir do meio dela, ao longo de f): na barra de parada (BARRA_DE_PARADA antes do
-	 * terminal) ou, onde a faixa das pontes de embarque (o lote do terminal) avança sobre o pátio, 4 blocos antes dela (a posição
-	 * vira a remota, a da escada).
+	 * Onde para o nariz do avião da posição (a partir do meio dela, ao longo de f): a conta é da planta (PlantaDoAeroporto.paradaDoNariz:
+	 * a crítica do M4A2, 21; ⛑ 08/10/2026, o M4A2e2: era esta mesma conta aqui, e o avião, que nunca lê o NoAeroporto, precisava dela).
 	 */
-	static double nariz(PlantaDoAeroporto p, Medidas md, PlantaDoAeroporto.Lugar l) {
-		int vMeio = (md.vPatio0() + md.vTerminal0()) / 2;
-		int ui = p.sitio().u((int) Math.floor(l.x()), (int) Math.floor(l.z()));
-		double nariz = md.vTerminal0() - BARRA_DE_PARADA - vMeio;
-		for (int[] lote : p.lotes()) {
-			if (lote[0] <= ui + 4 && lote[2] >= ui - 4 && lote[1] > vMeio) {
-				nariz = Math.min(nariz, lote[1] - 4 - vMeio);
-			}
+	static double nariz(PlantaDoAeroporto p, PlantaDoAeroporto.Lugar l) {
+		return p.paradaDoNariz(l);
+	}
+
+	/**
+	 * A porta do avião serve à escada? A família sem a escada embutida, a soleira conhecida (o avião de rodas: D0 ou D1) e a altura dela
+	 * (do chão do pátio) na faixa da plataforma (a lança de 0 a LANCA_DO_LUGAR). Devolve a lança que põe a plataforma na soleira, ou NaN.
+	 */
+	static double lancaDaPorta(Avioes.Aviao a, double chao) {
+		if (a == null || a.soleira() == null || COM_ESCADA_EMBUTIDA.contains(a.familia())) {
+			return Double.NaN;
 		}
-		return nariz;
+		double lanca = lancaPara(a.soleira()[1] - chao);
+		return lanca >= -1e-6 && lanca <= LANCA_DO_LUGAR + 1e-6 ? Math.max(0, Math.min(LANCA_DO_LUGAR, lanca)) : Double.NaN;
 	}
 
 	/**
@@ -329,7 +387,7 @@ public final class NoAeroporto {
 	}
 
 	// ======================================================================================== a escada
-	private static boolean escada(Patio pt, Referencial q, int i, boolean naPorta, boolean erguida, SplittableRandom r) {
+	private static boolean escada(Patio pt, Referencial q, int i, boolean naPorta, boolean erguida, SplittableRandom r, Avioes.Aviao aviao) {
 		boolean tombada = r.nextDouble() < ESCADA_TOMBADA;
 		int lado = r.nextBoolean() ? 1 : -1;
 		double torto = (r.nextDouble() - 0.5) * 12;
@@ -339,14 +397,29 @@ public final class NoAeroporto {
 		long semente = r.nextLong();
 		int extras = r.nextDouble() < GIROFLEX ? TipoDeCarro.ESCADA_DE_EMBARQUE.bit("giroflex") : 0;
 		int g = pt.grupo++;
-		// na porta: de frente para o eixo, do lado esquerdo do avião (-d), a plataforma na porta da frente
-		if (naPorta && !tombada) {
-			double lanca = erguida ? lancaPara(ALTURA_DA_PLATAFORMA) : lancaSolta;
-			double b = -(MEIA_FUSELAGEM + frenteDaPlataforma(lanca) + 0.1);
-			double a = q.nariz() - PORTA_ATRAS_DO_NARIZ + (u - 0.5) * 2;
-			if (tentar(pt, q, TipoDeCarro.ESCADA_DE_EMBARQUE, semente, a, b, q.rumo(0, 1, torto), 0, extras, (float) lanca, Cena.ESCADA_NA_PORTA, g, i,
-					false)) {
-				return true;
+		// na porta 1E de verdade do avião da posição (M4A2e2): de frente para o casco, a frente da plataforma a 0,1 dele na soleira; só a
+		// porta que serve (lancaDaPorta: sem a escada embutida, a soleira na faixa da plataforma); sem avião, ou com outra porta, a parada
+		double daPorta = lancaDaPorta(aviao, pt.chao);
+		if (naPorta && !tombada && !Double.isNaN(daPorta)) {
+			double lanca = erguida ? daPorta : Math.min(daPorta, lancaSolta);
+			double recuo = frenteDaPlataforma(lanca) + 0.1;
+			double[] s = aviao.soleira();
+			double[] fora = aviao.fora();
+			double[] f = Trens.frente(aviao.rumo());
+			float rumo = Trens.rumo(-fora[0], -fora[1]);
+			Mecanismo m = lanca > 0 ? new Mecanismo(0, 0, 0, 1, 0, (float) lanca) : Mecanismo.REPOUSO;
+			for (double ao : AO_LONGO_DA_PORTA) {
+				double x = s[0] + fora[0] * recuo + f[0] * ao;
+				double z = s[2] + fora[1] * recuo + f[1] * ao;
+				Carro c = veiculo(TipoDeCarro.ESCADA_DE_EMBARQUE, semente, x, z, pt.chao, rumo, 0, extras);
+				if (!Pegada.temMeio(c)) {
+					continue;
+				}
+				Caixa k = caixa(c, m);
+				if (pt.cabe(k, c, m, 0)) {
+					pt.por(new NoPatio(c, m, Cena.ESCADA_NA_PORTA, g, i), k);
+					return true;
+				}
 			}
 		}
 		// parada na beira da posição, ao longo do eixo (quase sempre abaixada); a tombada, de lado
@@ -376,7 +449,7 @@ public final class NoAeroporto {
 		}
 		Mecanismo m = lanca > 0 ? new Mecanismo(0, 0, 0, 1, 0, lanca) : Mecanismo.REPOUSO;
 		Caixa k = caixa(c, m);
-		if (!pt.cabe(k)) {
+		if (!pt.cabe(k, c, m, FOLGA)) {
 			return false;
 		}
 		pt.por(new NoPatio(c, m, cena, g, i), k);
@@ -437,7 +510,7 @@ public final class NoAeroporto {
 					break;
 				}
 				Caixa cx = caixa(c, Mecanismo.REPOUSO);
-				boolean cabe = pt.cabe(cx);
+				boolean cabe = pt.cabe(cx, c, Mecanismo.REPOUSO, FOLGA);
 				for (Caixa o : caixas) {
 					cabe &= !cx.cruza(o, FOLGA);
 				}

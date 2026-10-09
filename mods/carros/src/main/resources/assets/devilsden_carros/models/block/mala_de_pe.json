@@ -1,0 +1,135 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#mala"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        0,
+        6
+      ],
+      "to": [
+        13.5,
+        7,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            11,
+            7
+          ],
+          "texture": "#mala"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            11,
+            7
+          ],
+          "texture": "#mala"
+        },
+        "east": {
+          "uv": [
+            11,
+            0.0,
+            15,
+            7
+          ],
+          "texture": "#mala"
+        },
+        "west": {
+          "uv": [
+            11,
+            0.0,
+            15,
+            7
+          ],
+          "texture": "#mala"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            8,
+            11,
+            12
+          ],
+          "texture": "#mala"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            8,
+            11,
+            12
+          ],
+          "texture": "#mala"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7,
+        7.5
+      ],
+      "to": [
+        9.5,
+        8,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            2
+          ],
+          "texture": "#mala"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            2
+          ],
+          "texture": "#mala"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            2
+          ],
+          "texture": "#mala"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            2
+          ],
+          "texture": "#mala"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            1,
+            1,
+            2
+          ],
+          "texture": "#mala"
+        }
+      }
+    }
+  ]
+}

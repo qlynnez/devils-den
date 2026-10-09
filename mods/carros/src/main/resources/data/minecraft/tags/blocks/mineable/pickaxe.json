@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "devilsden_carros:carro",
-    "devilsden_carros:parte_do_carro"
+    "devilsden_carros:parte_do_carro",
+    "devilsden_carros:chapa_retorcida"
   ]
 }

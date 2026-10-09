@@ -209,6 +209,34 @@ public enum TipoDeCarro {
 	// --- M4A2c: o nacional (o jato regional) ---
 	// --- M4A2d: o internacional (o jato largo) ---
 	// --- M4A2e2: as peças soltas (PECA) ---
+	// as peças soltas dos aviões, comuns a todas as famílias (lab/veiculos/peca_*.py e _peca.py; as fichas, do lab/tipos_java.py): a roda,
+	// a perna do trem do corredor único e o truque de 4 rodas do widebody, a fileira de 3 poltronas, o contêiner de porão, o painel do
+	// casco, a porta (com o escorregador) e o escombro do teto do hangar. Quem as põe é o Avioes (a parte e2 do plano do M4A2)
+	PECA_RODA(new Ficha(Categoria.PECA, 18, 9).abertura(0.0F).eixos(0, 0).massa(0.15F).portas(0).semRodas(3.5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-9, 9, 18}})),
+	PECA_PERNA(new Ficha(Categoria.PECA, 47, 23).abertura(0.0F).eixos(-14, -14).massa(0.8F).portas(0).semRodas(3.5).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-23, -5, 18}, {-5, 17, 14}, {17, 24, 12}})),
+	PECA_PERNA_LARGA(new Ficha(Categoria.PECA, 44, 25).abertura(0.0F).eixos(-12, 12).massa(1.6F).portas(0).semRodas(4).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-22, -3, 20}, {-3, 3, 30}, {3, 22, 20}})),
+	PECA_POLTRONAS(new Ficha(Categoria.PECA, 24, 12).abertura(0.0F).eixos(0, 0).massa(0.06F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-12, 12, 18}})),
+	PECA_CONTEINER(new Ficha(Categoria.PECA, 24, 32).abertura(0.0F).eixos(0, 0).massa(0.12F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-12, 12, 26}})),
+	PECA_PAINEL(new Ficha(Categoria.PECA, 40, 44).abertura(0.0F).eixos(0, 0).massa(0.05F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-20, 20, 12}})),
+	PECA_PORTA(new Ficha(Categoria.PECA, 30, 14).abertura(0.0F).eixos(0, 0).massa(0.06F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"escorregador"}, new double[] {0})
+			.perfil(new int[][] {{-15, 15, 6}, {-3, 15, 8, 0}})),
+	PECA_ESCOMBRO(new Ficha(Categoria.PECA, 64, 40).abertura(0.0F).eixos(0, 0).massa(0.4F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-32, 2, 9}, {2, 32, 11}})),
 	;
 
 	/**

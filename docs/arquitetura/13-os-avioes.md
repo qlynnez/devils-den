@@ -304,6 +304,136 @@ Os roteiros das fotos: `mods/dev/roteiros/m4a2a-fatia.txt` (a fatia, fotografada
 em degraus; agora a cena 2 é a muita) e
 `mods/dev/roteiros/m4a2a-ferrugem.txt` (o desgaste refeito: os três graus de perto e lado a lado, o destroço e o queimado).
 
+## Os aviões nos aeroportos: as cenas e as peças soltas (M4A2e2, 08/10/2026)
+
+Desde a parte e2 **há aviões nos aeroportos**. Quem põe é o mod Carros, numa conta pura por aeroporto (o `Avioes`, com as cenas
+de cada grau no `CenasDosAvioes` e o chão no `ChaoDosAvioes`), lendo a planta da parte e1 (a seção anterior); o `Estacionar` põe
+cada chunk. O plano é o `docs/design/estudos/m4a2/plano.md` (5, 6 e 8.3), com as correções da crítica (2, 4, 5, 6, 8, 14, 16 e 21).
+**Os números e as regras desta parte são proposta do agente**; a palavra final é a foto no jogo e o dono.
+
+### Como funciona
+- **O plano do aeroporto** (`Avioes.doAeroporto`: calculado uma vez e guardado, "get, calcular fora, putIfAbsent"): as fases, nesta
+  ordem, cada uma vendo o que as de antes puseram: as POSIÇÕES do pátio, o ACIDENTE da planta, a PISTA, a TAXIWAY, FORA DA PISTA,
+  os HANGARES grandes (pelo desenho deles: o `Volume` do Rodovias) e a AVIAÇÃO GERAL. Os sais: 0xCA77_0013 (as cenas; cada lugar o
+  dele, pela semente do aeroporto misturada), 0xCA77_0014 (a ficha e a pintura: o `Montagem.SAL_FICHA`), 0xCA77_0015 (os destroços)
+  e 0xCA77_0016 (a aviação geral). Cada lugar sorteia tudo antes de conferir: a sequência não muda se algo não couber. Cada chunk
+  pega do plano só o que tem célula nele (`Avioes.perto`): a ordem dos chunks não muda nada.
+- **As chances** (as tabelas no começo do `Avioes`): a lotação das posições sorteada uma vez por aeroporto (20 a 85% no regional,
+  30 a 95% no internacional); as famílias da posição pela classe (o internacional com o jato_largo em 45%); o comprimento (curto,
+  médio, longo); a ponta curva; o grau de cada lugar (o D2 e o D3 vezes 1,5 menos o estado do aeroporto); o fogo; a taxiway em 40%
+  (com um segundo na fila em 25%), a pista em 30%, fora dela em 20%, o hangar grande em 50%, a aviação geral em 55%.
+- **A família que ainda não existe cai no jato_medio** (`Avioes.familia`; as partes b, c e d registram as outras e as cenas já
+  pedem pelo id). As pequenas (o teco-teco e o bimotor) não caem: sem elas, a aviação geral e o grupo de teco-tecos do hangar
+  regional ficam vazios (o jato não cabe ali). Os testes rodam para toda família registrada.
+- **Os graus** (`CenasDosAvioes`): D0 parado (de rodas, pelos 3 apoios com as guardas; na posição, a porta 1E aberta em 30%, a porta
+  caída ao pé dela em 8%, o caminhão-tanque na asa em 8%: debaixo dela onde cabe, senão ao lado da ponta); D1 avariado (o nariz no
+  chão, uma perna quebrada, sentado na cauda de 5 a 15 graus ou o motor caído ao lado, e de 1 a 3 peças perto); D2 partido (a
+  fuselagem partida numa junta, em 30% em duas, cada metade de barriga, girada e afastada; às vezes um motor ou a asa de fora soltos;
+  de 2 a 6 peças e de 2 a 6 miúdos); D3 destroçado (o campo de destroços ao longo do caminho pelo t de cada papel, a cauda de pé em
+  60%, de 12 a 30 peças e de 30 a 90 miúdos; o "atingido" em volta da cratera da fileira da pista). No HANGAR desabado (uma explosão
+  no lote dele), o "esmagado": D1 ou D2, o teto da fuselagem afundado, a deriva partida e de 2 a 4 escombros do teto em cima e em
+  volta (o jeito ganha o prefixo "esmagado_").
+- **O acidente da planta:** o porte é o id da família (a que não existe cai no jato_medio); a saída pelo fim da pista, D1 ou D2; a
+  queda antes dela, D3; na pista, D2 ou D3. **O fogo é o da planta** (o chão queimado também), e **o tonel da asa vai no centro dele**
+  (o destroço principal: a crítica, 8).
+- **Tudo encosta no chão pelo DESENHO** (o que o jogador vê: `DesenhoDoModelo`): o `ChaoDosAvioes` dá a altura de cada coluna (a de
+  cima das duas hipóteses de bioma da planta: nada entra no chão em nenhuma) e o firme (as duas iguais, fora da linha da cerca e da
+  mobília). A seção solta e cada peça ficam no ponto mais baixo do desenho de cada coluna (`CenasDosAvioes.peloDesenho`); o grupo
+  rígido posto pelos apoios (o avião de rodas, a metade do partido, a cauda de pé) desce ou sobe até o desenho encostar
+  (`CenasDosAvioes.descida`: a caixa da colisão é mais grossa que o desenho em alguns pontos; ⛑ 08/10/2026, o teste mediu o nariz
+  deitado a 0,23 bloco do chão e o pneu murcho a 0,094 antes disso). Quem encosta fica no firme; debaixo da face de baixo, o vão até
+  0,85 bloco. O avião de rodas que precisaria subir (o desenho abaixo dos apoios) não serve.
+- **Um dono por célula e nada se encosta** (a crítica, 4 e 5): cada seção leva as células que são dela (`Montagem.donos`), a peça a
+  `Pegada` inteira, ambas menos as que ficam dentro do chão (o bloco do chão fica: a coluna do meio precisa de uma célula de verdade
+  para o bloco que desenha); nenhuma célula é de dois objetos; a caixa com a altura (`CaixaAlta`) fica a 0,3 bloco das outras e a 0,05
+  da mobília alta (só o escombro deitado em cima do esmagado encosta nele). Nada em lote (menos o hangar do avião, e lá fora do desenho
+  dele), na rua, no chão que a conta não sabe e, fora das posições, no pátio (o dos veículos do pátio).
+- **O que não cabe tenta outra vez:** a posição tenta sem a ponta curva e depois o jato_medio; fora da posição, o avião anda ao longo
+  do eixo do lugar (0, ±12, ±24 blocos); o do acidente, um pouco ao longo do caminho (0, ±4, ±8); o destroçado tenta o campo 3 vezes e
+  a cauda de pé 6 lugares; o resto fica de fora, com o motivo na contagem.
+- **As peças soltas** (os 8 tipos PECA, comuns a todas as famílias: o bloco de âncora da e2 no `TipoDeCarro`; o gerador em
+  `lab/veiculos/peca_*.py` e o desgaste em `lab/veiculos/_peca.py`, o do avião: a ferrugem fina, a camada 4 do destroço e a 5 do
+  queimado): a roda (18 x 9 x 18 px), a perna do trem do corredor único (47 x 23), o truque de 4 rodas do widebody (44 x 25), a
+  fileira de 3 poltronas (24 x 12), o contêiner de porão (24 x 32), o painel do casco (40 x 44), a porta com o escorregador (30 x 14)
+  e o escombro do teto do hangar (64 x 40). A colisão do escombro tem 9 px no mínimo (0,55 m: a crítica, 5; o desenho tem de 1,5 a 11);
+  a porta, de 6 px, fica sempre deitada no chão de bloco inteiro (a célula sai em toda coluna: o teste confere).
+- **Os blocos miúdos** (`BlocoMiudo`: a mala e a chapa retorcida, sem item, quebram à mão e à picareta; o gerador
+  `lab/gera_destrocos.py`): 3 formas e 4 cores cada, na célula de cima do chão firme, depois de tudo.
+- **O chão queimado das cenas com fogo** (a crítica, 8): o círculo de 5 a 25 blocos em volta do tonel da asa, com a beira irregular;
+  o `Estacionar` troca o bloco de cima pelo concreto queimado (o pavimento) ou pelo chão queimado (a terra), os blocos do aeroporto,
+  só no chão firme que a conta conhece, fora dos lotes, das ruas e da fuligem da planta; o esmagado queima o piso do hangar.
+- **O NoAeroporto lê os aviões** (a crítica, 21; os aviões nunca leem os veículos do pátio): só a fase das posições
+  (`Avioes.dasPosicoes`: a mesma conta e os mesmos sorteios, as cores com o mundo 0). A escada na porta vai na **porta 1E de verdade**
+  (a soleira e o lado de fora pela família; a plataforma a 0,1 do casco, erguida na altura da soleira), só onde a soleira cabe na
+  faixa da plataforma (`NoAeroporto.lancaDaPorta`: de 2,51 a 3,79 m) e o avião não tem a escada embutida (`COM_ESCADA_EMBUTIDA`: o
+  turbo-hélice e o jato regional); o widebody (a soleira de ~4,6 a 5,4 m) e a posição vazia ficam com a escada parada. Nenhum veículo
+  encosta num avião nem fica numa célula dele. Onde o nariz para é a conta da planta (`paradaDoNariz`).
+- **A câmera e a contagem** (`IrNoAviao`, do devilsden_dev): `/dd aviao ir CENA INDICE VISTA DIST ALT` (CENA: posicao, hangar,
+  aviacao_geral, taxiway, pista, fora, acidente, atingido, esmagado, fogo; VISTA pelo rumo do avião: lado, outro_lado, frente, tras,
+  diagonal, diagonal_tras, cima) e `/dd aviao contar RAIO NOME` (saida/NOME/avioes_contagem.json: por aeroporto e no total, as cenas, os
+  graus, os jeitos, as famílias, as seções, as peças, os miúdos, os fogos, os lugares que sortearam um avião, as recusas, o custo e o
+  vão medido no mundo debaixo dos apoios, nos chunks carregados). O roteiro das fotos: `mods/dev/roteiros/m4a2e-cenas.txt` (o mundo
+  novo teste_m4a2e).
+
+### Medido (na conta, 08/10/2026)
+O `AvioesTest` (14 testes, cada um com a prova de que sabe falhar) em 60 aeroportos sintéticos (32 regionais e 28 internacionais,
+com e sem acidente, o mundo vazio de chão plano) e num mundo de teste (o do ComposicoesTest); o `NoAeroportoTest` com os aviões.
+- **Os aviões:** 240 nos 60: na posição 162, no hangar 19, na taxiway 17, fora da pista 17, na pista 15, no acidente 10; D0 126 (6
+  com fogo), D1 65 (5), D2 33 (6), D3 16 (6). Por aeroporto: o regional 2,9 aviões, 47 blocos-mestre (as seções e as peças; 8 peças)
+  e 12 miúdos; o internacional 5,3 aviões, 86 blocos-mestre (12 peças) e 13 miúdos (a crítica, 16, estimou ~60 e ~120 com todas as
+  famílias; hoje é só o jato_medio, e a aviação geral está vazia). As peças: 161 rodas, 139 painéis, 97 poltronas, 93 portas, 48
+  contêineres, 35 pernas, 23 escombros e 9 caminhões-tanque; 21 fogos, 12.925 colunas queimadas (615 por fogo).
+- **As chances** (a ±3σ: a crítica, 14): os lugares que sortearam um avião batem com a chance de cada lugar (as posições 170 contra
+  179 ± 33; o acidente, todo). Couberam: a posição 162 de 170, a pista 15 de 15, fora dela 17 de 17, a taxiway 14 de 21, o acidente 10
+  de 12, o hangar 19 de 61 (o jato_medio no lugar das famílias menores não cabe no hangar: 460 recusas pelo desenho dele), a aviação
+  geral 0 de 45 (sem as famílias pequenas). A conta do grau segue os pesos e o fator do estado (100 mil sorteios).
+- **O contrato:** 3.926 objetos, um dono por célula, o bloco do meio em todos, nenhuma peça fina sem célula; nenhum par encostado,
+  nada na mobília, em lote, na rua ou dentro do chão; o ponto mais baixo do desenho de cada grupo e de cada peça (1.093) de -0,020 a
+  0,000 bloco do chão, sempre no firme; os 582 apoios de rodas de -0,25 a +0,05 (o avião desce até o desenho encostar); o fogo só no
+  chão firme, fora dos lotes e das ruas; o tonel da asa a até 12 blocos do centro do fogo do acidente.
+- **Toda família registrada pelos 4 graus** (hoje o jato_medio, nos 3 comprimentos: 12 cenas). **A cauda de pé:** 180 de 320
+  destroçados (56,3%; a chance 60% ± 8,2). **A variedade:** 55 cenas (onde, grau, fogo, família, comprimento), a maior com 22,1% (a
+  posição D0 do médio); nenhum avião igual a outro no mesmo aeroporto.
+- **O mundo de teste:** 3 aeroportos, 25 aviões; os 798 chunks em volta pedidos numa ordem embaralhada dão os mesmos 159 objetos, 25
+  miúdos e 1.793 colunas queimadas; a conta duas vezes dá o mesmo; as posições que o NoAeroporto lê são as do plano inteiro. **O
+  pátio:** 24 aeroportos, 5 escadas na porta (4 erguidas, na soleira a menos de 0,001), nenhum veículo encostado nas 1.873 seções e
+  peças de avião.
+- **O custo:** a conta inteira de um aeroporto, quente, 39,5 ms em média com o teste sozinho (a mediana 37,5, o pior 103; no build
+  inteiro, com os testes dos outros mods rodando junto, 102,5 e a mediana 82); a posição custa mais. ⛑
+  08/10/2026: o desenho guardado tinha a pintura e o vidro na chave (~600 estados em 60 aeroportos, o guardado de 96 esvaziava e cada
+  desenho custava ~10 ms: 193 ms por aeroporto); agora a chave é só o que muda a forma, até 1.024 desenhos em float.
+- **A textura:** as 8 peças, 2,39 MB (a roda 0,17, a perna 0,26, o truque 0,26, as poltronas 0,09, o contêiner 0,44, o painel 0,70,
+  a porta 0,13, o escombro 0,35); os blocos miúdos, 7 PNG de 16 x 16 (7 KB). O teto da parte, 4 MB.
+
+### O que o dono decide
+- **P1, o orçamento de textura:** a e2 mediu 2,39 MB (abaixo dos 4 do plano).
+- **P2, o widebody de 60 m na posição de 48:** a posição tenta sem a ponta e depois o jato_medio (a vaga do lado fica vazia ou com um
+  avião menor); o jato_largo ainda não existe (a parte d), e o teste vale para toda família registrada.
+- **As chances e as cenas** (as tabelas do `Avioes` e do `CenasDosAvioes`) são proposta do agente: a foto no jogo decide.
+- **O caminhão-tanque** não passa debaixo da asa do corredor único (a caixa dele bate na asa): ele fica ao lado da ponta (proposta).
+- **A rua não queima** e as peças não caem nela (a regra da e2: a rua é das Ruínas).
+
+### O que medir no jogo (nada foi medido no jogo nesta parte)
+- O roteiro `m4a2e-cenas`: cada cena de perto e de longe; as peças e os miúdos (o tamanho, a cor, a ferrugem); o chão queimado; o
+  vão no mundo debaixo dos apoios (a contagem do fim, com os chunks carregados).
+- O custo no jogo (a primeira vez que um chunk pede o aeroporto: a conta inteira mais a das posições do NoAeroporto) e o FPS com os
+  destroços.
+
+### Onde quebra, e como se percebe
+- **Um avião ou uma peça flutuando, ou dentro do chão:** o desenho mudou e a guarda dele não (o `CenasDosAvioes.modelo` guarda o
+  desenho pelo estado), ou a pose não passou pela descida; o `nadaFlutuaNemEntraNoChaoEOApoioFicaNoFirme` pega.
+- **Uma seção invisível com colisão, ou um pedaço de dois aviões:** a célula do meio ficou dentro do chão ou de outro objeto; o
+  `cadaCelulaTemUmDonoSoEOBlocoDoMeio` pega.
+- **O caminhão da escada fora da porta:** a família mudou a porta (o `FamiliaDeAviao.porta`) ou a planta mudou a parada do nariz; o
+  `aEscadaNaPortaEAFilaQueEngata` do NoAeroportoTest pega.
+- **Um avião diferente noutra ordem de chunks:** alguém sorteou dentro de uma conferência (o que não cabe muda a sequência); o
+  `aOrdemDosChunksNaoMudaNadaEAsPosicoesSaoAsDoNoAeroporto` pega.
+- **A conta lenta:** o guardado dos desenhos esvaziando (a chave com o que não muda a forma); o `asContagensEOCusto` mede.
+- **Os testes do mod Carros sem memória** (OutOfMemoryError no meio de outra classe): o plano guardado do `Avioes` segura a planta do
+  aeroporto, e ela o mundo dela; quem calcula aviões nos testes chama o `Avioes.esquecer` no fim da classe (⛑ 08/10/2026: com as
+  posições do NoAeroporto guardadas também e sem o esquecer, o build caiu sem memória depois do NoTrilhoTest; sem guardar as posições
+  e com o esquecer no fim do AvioesTest e do NoAeroportoTest, as 14 classes de teste do mod passaram).
+
 ## Como acrescentar uma família (as partes b, c e d)
 
 1. O gerador da família, como o `lab/veiculos/_aviao.py` (ou ele mesmo, com os números da família): as seções, os apoios, a porta,

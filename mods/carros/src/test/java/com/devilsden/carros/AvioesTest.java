@@ -1,0 +1,1272 @@
+package com.devilsden.carros;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.BiPredicate;
+import java.util.function.Function;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import com.devilsden.carros.Avioes.Contexto;
+import com.devilsden.carros.FamiliaDeAviao.Papel;
+import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
+import com.devilsden.ruinas.cidade.PlantaDoAeroporto.Onde;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Aeroportos;
+import com.devilsden.ruinas.povoado.Aeroportos.Classe;
+import com.devilsden.ruinas.povoado.Aeroportos.Medidas;
+import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
+import com.devilsden.ruinas.povoado.Ferrovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.povoado.Povoados.Povoado;
+
+import net.minecraft.core.BlockPos;
+
+/**
+ * OS AVIÕES NOS AEROPORTOS (M4A2e2, 08/10/2026; Avioes e CenasDosAvioes): em aeroportos sintéticos (o sítio do PlantaDoAeroportoTest, num
+ * mundo vazio de chão plano: com e sem acidente, das duas classes) e num mundo de teste (o ComposicoesTest: os povoados, a malha e o
+ * Rodovias de verdade), confere o contrato e imprime as medidas ([medida], em docs/arquitetura/13-os-avioes.md):
+ * - cada célula tem um dono só (as seções, as peças, os miúdos: a crítica do M4A2, 4), a coluna do meio de cada objeto tem uma célula
+ *   dele (o bloco que desenha: a crítica, 5) e toda coluna que a colisão de uma peça corta tem uma célula dela (a peça fina: a crítica, 5);
+ * - nada se encosta (a caixa com a altura a FOLGA, menos o escombro deitado em cima do esmagado) nem na mobília alta; nada em lote (menos
+ *   o hangar do avião), na rua, no chão que a conta não sabe e, fora das posições, no pátio; nenhuma célula dentro do chão;
+ * - nada flutua nem entra no chão: o ponto mais baixo do desenho de cada grupo rígido (o avião, a metade do partido, a seção solta) e de
+ *   cada peça encosta no chão, e só no chão firme (as dunas: a crítica, 6); debaixo da face de baixo, o vão até VAO_DA_PECA; os apoios
+ *   das rodas a até VAO_DO_APOIO;
+ * - o fogo queima só o chão firme que a conta conhece, fora dos lotes, das ruas e da fuligem da planta; no acidente o fogo é da planta,
+ *   e o tonel da asa fica no centro dele (a crítica, 8);
+ * - as chances: os lugares que sortearam um avião contra a chance de cada lugar (a ±3σ: a crítica, 14), e quantos couberam;
+ * - toda família registrada passa pelos quatro graus, e a que falta cai no jato_medio (a aviação geral e o hangar pequeno ficam vazios);
+ * - a cauda de pé em ~60% dos destroçados (≥ 300 deles: a crítica, 14); nenhuma cena (onde + grau + fogo + família + comprimento) passa de
+ *   35% dos aviões; nenhum avião igual a outro no mesmo aeroporto (o dono: "nada com cara de padrão");
+ * - a ordem dos chunks não muda nada, a conta dá o mesmo duas vezes e as posições que o NoAeroporto lê são as do plano inteiro;
+ * - o custo por aeroporto;
+ * - e cada conferência tem a prova: com o dado estragado, ela reprova.
+ */
+class AvioesTest {
+	private static final int SINTETICOS = 60;
+	private static final long MUNDO = 12345;
+	/** O ponto mais baixo do desenho encosta no chão a até TOCA (blocos) e entra nele até ENTRA. */
+	static final double TOCA = 0.03;
+	static final double ENTRA = 0.03;
+	static final List<PlantaDoAeroporto> PLANTAS = new ArrayList<>();
+	static final List<Avioes.Plano> PLANOS = new ArrayList<>();
+	private static final Map<Predio, Volume> VOLUMES = new IdentityHashMap<>();
+	private static double segundos;
+
+	@BeforeAll
+	static void medir() {
+		long inicio = System.nanoTime();
+		Povoados vazio = new Povoados(77, (x, z) -> true);
+		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
+		Greide greide = new Greide((x, z) -> 64);
+		Desgaste desgaste = new Desgaste(vazio);
+		Random r = new Random(23);
+		for (int k = 0; k < SINTETICOS; k++) {
+			PlantaDoAeroporto p = PlantaDoAeroporto.de(sintetico(r), vazio, semTrem, greide, desgaste, new double[] {25, 25, 25, 25});
+			PLANTAS.add(p);
+			PLANOS.add(Avioes.calcular(p, MUNDO, volumes(p), false));
+		}
+		segundos = (System.nanoTime() - inicio) / 1e9;
+	}
+
+	@AfterAll
+	static void soltar() {
+		PLANTAS.clear();
+		PLANOS.clear();
+		VOLUMES.clear();
+		Avioes.esquecer();
+		CenasDosAvioes.soltar();
+		DesenhoDoModelo.soltar();
+	}
+
+	/** O desenho de cada hangar (o Volume do Arquiteto com as explosões do aeroporto), guardado. */
+	static Function<Predio, Volume> volumes(PlantaDoAeroporto p) {
+		return q -> VOLUMES.computeIfAbsent(q, k -> Arquiteto.projetar(k, p.explosoes()));
+	}
+
+	/** Um sítio sintético (a metrópole em (0, 0), o aeroporto ao norte ou a oeste dela; o do PlantaDoAeroportoTest). */
+	static Sitio sintetico(Random r) {
+		Classe c = r.nextBoolean() ? Classe.REGIONAL : Classe.INTERNACIONAL;
+		Povoado m = new Povoado(Povoados.Tipo.METROPOLE, 0, 0, c == Classe.REGIONAL ? 495 : 512, r.nextLong());
+		Medidas md = Medidas.de(c, r.nextDouble(), r.nextDouble());
+		boolean emX = r.nextBoolean();
+		int distancia = m.raio() + 300 + md.vFrente();
+		int cx = emX ? 0 : -distancia;
+		int cz = emX ? -distancia : 0;
+		int limite = md.meiaU() - md.la() / 2 - 140;
+		int uT = r.nextInt(2 * limite + 1) - limite;
+		int uG = uT + (r.nextBoolean() ? 1 : -1) * md.la() / 4;
+		return new Sitio(m, c, md, cx, cz, emX, 1, 300, emX ? 270 : 180, uT, uG, 0, Aeroportos.semente(m));
+	}
+
+	// ============================================================================================== os objetos do plano
+
+	/** Um objeto do plano: o Carro, as células dele, o avião, o grupo rígido (as seções com o mesmo 'centro') e se é uma peça. */
+	record Obj(Carro c, Set<Long> cels, int aviao, int grupo, boolean peca) {
+	}
+
+	static List<Obj> objetos(Avioes.Plano pl) {
+		List<Obj> s = new ArrayList<>();
+		Map<double[], Integer> grupos = new IdentityHashMap<>();
+		for (Avioes.Secao q : pl.secoes()) {
+			Integer g = grupos.get(q.centro());
+			if (g == null) {
+				g = grupos.size();
+				grupos.put(q.centro(), g);
+			}
+			s.add(new Obj(q.carro(), q.celulas(), q.aviao(), g, false));
+		}
+		int g = grupos.size();
+		for (Avioes.PecaSolta q : pl.pecas()) {
+			s.add(new Obj(q.carro(), q.celulas(), q.aviao(), g++, true));
+		}
+		return s;
+	}
+
+	static String nome(Avioes.Plano pl, Obj o) {
+		Avioes.Aviao a = pl.avioes().get(o.aviao());
+		Carro c = o.c();
+		return String.format(Locale.ROOT, "%s (%d, %d) avião %d (%s D%d %s): %s em (%.2f, %.2f, %.2f)", pl.planta().sitio().classe(),
+				pl.planta().sitio().cx(), pl.planta().sitio().cz(), o.aviao(), a.cena(), a.grau(), a.jeito(), c.tipo(), c.x(), c.chao(), c.z());
+	}
+
+	static String ponto(long k) {
+		return "(" + BlockPos.getX(k) + ", " + BlockPos.getY(k) + ", " + BlockPos.getZ(k) + ")";
+	}
+
+	static long coluna(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/** O lugar onde o avião está posto (o hangar e o desenho dele, se é do hangar; o pátio só nas posições). */
+	static Contexto contexto(PlantaDoAeroporto p, Avioes.Aviao a) {
+		if (a.cena() == Avioes.Cena.HANGAR) {
+			PlantaDoAeroporto.Lugar l = p.lugaresDeAviao().get(a.lugar());
+			for (Predio q : p.predios()) {
+				if (q.tipo() == Predio.Tipo.HANGAR && q.contem((int) Math.floor(l.x()), (int) Math.floor(l.z()))) {
+					return new Contexto(q, volumes(p).apply(q), false);
+				}
+			}
+		}
+		return a.cena() == Avioes.Cena.POSICAO ? Contexto.PATIO : Contexto.FORA;
+	}
+
+	/** O escombro deitado em cima do avião esmagado (encosta nele: Lote.encostados): o chão dele bem acima do chão do hangar. */
+	static boolean escombroEmCima(Avioes.Plano pl, Obj o, ChaoDosAvioes chao) {
+		return o.peca() && o.c().tipo() == TipoDeCarro.PECA_ESCOMBRO && pl.avioes().get(o.aviao()).jeito().startsWith("esmagado")
+				&& o.c().chao() > chao.altura(o.c().x(), o.c().z()) + 0.9;
+	}
+
+	static void semProblemas(String o, List<String> problemas) {
+		assertTrue(problemas.isEmpty(), o + ": " + problemas.size() + " problemas; os primeiros: " + problemas.subList(0, Math.min(12, problemas.size())));
+	}
+
+	// ============================================================================================== as conferências
+
+	/**
+	 * As CÉLULAS: um dono só por célula (as seções, as peças e os miúdos), cada célula da pegada do dono, a coluna do meio de cada objeto
+	 * com uma célula dele (o bloco que desenha), a peça com a pegada inteira e uma célula em toda coluna que a colisão dela corta (3 dos 16
+	 * raios: a regra da Pegada; a peça fina, sem a espessura mínima, fica sem a célula na coluna).
+	 */
+	static List<String> celulas(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		Map<Long, Integer> dono = new HashMap<>();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pl.planta());
+		List<Obj> os = objetos(pl);
+		for (int i = 0; i < os.size(); i++) {
+			Obj o = os.get(i);
+			Carro c = o.c();
+			// a pegada menos as células de dentro do chão (o bloco do chão fica: Avioes.Lote.foraDoChao)
+			Set<Long> pegada = new HashSet<>();
+			Set<Long> colunas = new HashSet<>();
+			for (Pegada.Celula cel : Pegada.celulas(c)) {
+				int[] k = chao.coluna(cel.x(), cel.z());
+				if (k == null || cel.y() > k[0]) {
+					pegada.add(Montagem.chave(cel.x(), cel.y(), cel.z()));
+				}
+				colunas.add(coluna(cel.x(), cel.z()));
+			}
+			boolean meio = false;
+			for (long k : o.cels()) {
+				Integer antes = dono.put(k, i);
+				if (antes != null) {
+					p.add(nome(pl, o) + ": a célula " + ponto(k) + " também é de " + nome(pl, os.get(antes)));
+				}
+				if (!pegada.contains(k)) {
+					p.add(nome(pl, o) + ": a célula " + ponto(k) + " fora da pegada dele");
+				}
+				meio |= BlockPos.getX(k) == c.mestreX() && BlockPos.getZ(k) == c.mestreZ();
+			}
+			if (!meio) {
+				p.add(nome(pl, o) + ": sem célula na coluna do meio (o bloco que desenha)");
+			}
+			if (o.peca()) {
+				if (!o.cels().equals(pegada)) {
+					p.add(nome(pl, o) + ": a peça sem a pegada inteira");
+				}
+				p.addAll(listras(nome(pl, o), c, colunas));
+			}
+		}
+		Set<Long> miudos = new HashSet<>();
+		for (Avioes.Miudo m : pl.miudos()) {
+			long k = Montagem.chave(m.x(), m.y(), m.z());
+			if (!miudos.add(k)) {
+				p.add("o miúdo em " + ponto(k) + " repetido");
+			}
+			if (dono.containsKey(k)) {
+				p.add("o miúdo em " + ponto(k) + " na célula de " + nome(pl, os.get(dono.get(k))));
+			}
+		}
+		return p;
+	}
+
+	/** As colunas que a colisão do carro corta (3 dos 16 raios) sem nenhuma célula dele ('colunas': as da pegada). */
+	static List<String> listras(String quem, Carro c, Set<Long> colunas) {
+		List<String> p = new ArrayList<>();
+		double[] e = Trens.caixa(c).envelope();
+		for (int x = (int) Math.floor(e[0]); x <= (int) Math.floor(e[2]); x++) {
+			for (int z = (int) Math.floor(e[1]); z <= (int) Math.floor(e[3]); z++) {
+				if (!colunas.contains(coluna(x, z)) && Pegada.raios(c, x, z) >= 3) {
+					p.add(quem + ": a coluna (" + x + ", " + z + ") corta a colisão e não tem célula (a peça fina)");
+				}
+			}
+		}
+		return p;
+	}
+
+	/** NADA SE ENCOSTA: as caixas com a altura de grupos diferentes a FOLGA (menos o escombro em cima do esmagado) e a mobília a 0,05. */
+	static List<String> encostos(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pl.planta());
+		List<Obj> os = objetos(pl);
+		List<CaixaAlta> ks = new ArrayList<>();
+		for (Obj o : os) {
+			ks.add(CaixaAlta.de(o.c()));
+		}
+		for (int i = 0; i < os.size(); i++) {
+			for (int j = i + 1; j < os.size(); j++) {
+				Obj a = os.get(i);
+				Obj b = os.get(j);
+				boolean pode = a.aviao() == b.aviao() && (escombroEmCima(pl, a, chao) || escombroEmCima(pl, b, chao));
+				if (a.grupo() != b.grupo() && !pode && ks.get(i).cruza(ks.get(j), Avioes.FOLGA - 1e-6)) {
+					p.add(nome(pl, a) + " encosta em " + nome(pl, b));
+				}
+			}
+			double[] e = ks.get(i).caixa().envelope();
+			for (CaixaAlta m : chao.mobilia((int) Math.floor(e[0]) - 1, (int) Math.floor(e[1]) - 1, (int) Math.floor(e[2]) + 1, (int) Math.floor(e[3]) + 1)) {
+				if (ks.get(i).cruza(m, 0.05 - 1e-6)) {
+					p.add(nome(pl, os.get(i)) + " encosta na mobília em (" + m.caixa().x() + ", " + m.caixa().z() + ")");
+				}
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * AS COLUNAS: nenhuma célula num lote (menos o hangar do avião, e lá fora do desenho dele), na rua, no chão que a conta não sabe ou,
+	 * fora das posições, no pátio; nenhuma dentro do chão (abaixo do topo de cima das duas hipóteses). O miúdo: no chão firme, na célula de
+	 * cima, fora dos lotes.
+	 */
+	static List<String> colunas(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		PlantaDoAeroporto pa = pl.planta();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pa);
+		for (Obj o : objetos(pl)) {
+			Contexto ctx = contexto(pa, pl.avioes().get(o.aviao()));
+			for (long k : o.cels()) {
+				int x = BlockPos.getX(k);
+				int y = BlockPos.getY(k);
+				int z = BlockPos.getZ(k);
+				if (chao.proibida(x, z, ctx.hangar(), ctx.patio())) {
+					p.add(nome(pl, o) + ": a célula " + ponto(k) + " numa coluna proibida (lote, rua, fora da conta ou o pátio)");
+				} else if (ctx.hangar() != null && !Avioes.livreNoHangar(ctx.hangar(), ctx.volume(), x, y, z)) {
+					p.add(nome(pl, o) + ": a célula " + ponto(k) + " no desenho do hangar");
+				} else {
+					int[] c = chao.coluna(x, z);
+					if (c != null && y <= c[0]) {
+						p.add(nome(pl, o) + ": a célula " + ponto(k) + " dentro do chão (o topo em " + c[0] + ")");
+					}
+				}
+			}
+		}
+		for (Avioes.Miudo m : pl.miudos()) {
+			int[] c = chao.coluna(m.x(), m.z());
+			Contexto ctx = contexto(pa, pl.avioes().get(m.aviao()));
+			if (c == null || c[0] != c[1] || m.y() != c[1] + 1 || !chao.firme(m.x(), m.z()) || chao.proibida(m.x(), m.z(), null, ctx.patio())) {
+				p.add("o miúdo em (" + m.x() + ", " + m.y() + ", " + m.z() + ") fora do chão firme de cima, ou numa coluna proibida");
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * NADA FLUTUA NEM ENTRA NO CHÃO, pelo DESENHO (DesenhoDoModelo: os pontos que o jogo desenha, não a colisão): em cada grupo rígido e em
+	 * cada peça, o ponto mais baixo de cada coluna contra o chão dela (o topo de cima das duas hipóteses); o mais perto encosta (de -ENTRA
+	 * a TOCA), as colunas que encostam ficam no chão firme ('firme'), e debaixo da face de baixo (as colunas com o ponto mais baixo a até
+	 * meio bloco do mais baixo de todos) o vão fica até VAO_DA_PECA. O escombro em cima do esmagado fica de fora (encosta no avião).
+	 * Devolve os problemas; 'medidas' recebe {o menor vão de cada grupo}.
+	 */
+	static List<String> noChao(Avioes.Plano pl, BiPredicate<Integer, Integer> firme, List<Double> medidas) {
+		List<String> p = new ArrayList<>();
+		PlantaDoAeroporto pa = pl.planta();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pa);
+		Map<Integer, List<Obj>> grupos = new TreeMap<>();
+		for (Obj o : objetos(pl)) {
+			if (!escombroEmCima(pl, o, chao)) {
+				grupos.computeIfAbsent(o.grupo(), k -> new ArrayList<>()).add(o);
+			}
+		}
+		for (List<Obj> g : grupos.values()) {
+			Map<Long, Double> menor = new HashMap<>();
+			double maisBaixo = Double.MAX_VALUE;
+			for (Obj o : g) {
+				for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(o.c())) {
+					double[] w = k.p();
+					menor.merge(coluna((int) Math.floor(w[0]), (int) Math.floor(w[2])), w[1], Math::min);
+					maisBaixo = Math.min(maisBaixo, w[1]);
+				}
+			}
+			String quem = nome(pl, g.get(0)) + (g.size() > 1 ? " e o grupo dele (" + g.size() + ")" : "");
+			Contexto ctx = contexto(pa, pl.avioes().get(g.get(0).aviao()));
+			double vao = Double.MAX_VALUE;
+			for (Map.Entry<Long, Double> e : menor.entrySet()) {
+				int x = (int) (e.getKey() >> 32);
+				int z = (int) (long) e.getKey().longValue();
+				double v = e.getValue() - chao.altura(x, z);
+				vao = Math.min(vao, v);
+				boolean noHangar = ctx.hangar() != null && ctx.hangar().contem(x, z);
+				if (v < TOCA && !(noHangar ? Avioes.pisoNoHangar(ctx.hangar(), ctx.volume(), x, z) : firme.test(x, z))) {
+					p.add(quem + ": encosta no chão mole ou na mobília em (" + x + ", " + z + ")");
+				}
+				if (e.getValue() < maisBaixo + 0.5 && v > CenasDosAvioes.VAO_DA_PECA + 1e-6) {
+					p.add(String.format(Locale.ROOT, "%s: a face de baixo a %.2f do chão em (%d, %d)", quem, v, x, z));
+				}
+			}
+			medidas.add(vao);
+			if (vao > TOCA) {
+				p.add(String.format(Locale.ROOT, "%s: flutua (o ponto mais baixo a %.3f do chão)", quem, vao));
+			}
+			if (vao < -ENTRA) {
+				p.add(String.format(Locale.ROOT, "%s: entra no chão (%.3f)", quem, vao));
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * Os APOIOS das rodas: cada um a até VAO_DO_APOIO do chão (nunca no ar) e no máximo DENTRO_DO_CHAO_DEITADO dentro dele (o avião desce
+	 * até o DESENHO encostar: o pneu murcho, a caixa do trem mais funda que o pneu desenhado), e o vão guardado é o medido.
+	 */
+	static List<String> apoios(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pl.planta());
+		for (Avioes.Aviao a : pl.avioes()) {
+			for (double[] ap : a.apoios()) {
+				double v = ap[1] - chao.altura((int) Math.floor(ap[0]), (int) Math.floor(ap[2]));
+				if (v > CenasDosAvioes.VAO_DO_APOIO + 1e-6 || v < -CenasDosAvioes.DENTRO_DO_CHAO_DEITADO - 1e-6 || Math.abs(v - ap[3]) > 1e-6) {
+					p.add(String.format(Locale.ROOT, "avião %d (%s D%d %s): o apoio em (%.2f, %.2f) a %.3f do chão (guardado %.3f)", a.indice(), a.cena(),
+							a.grau(), a.jeito(), ap[0], ap[2], v, ap[3]));
+				}
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * O FOGO: as colunas queimadas ('queimadas' do fogo 'f') no círculo dele (até 1,25 do raio), no chão firme que a conta conhece, fora
+	 * dos lotes e das ruas e fora da fuligem da planta; o do hangar, só no piso dele (por dentro das paredes). Nenhum fogo no avião do
+	 * acidente (o fogo dele é da planta).
+	 */
+	static List<String> fogo(Avioes.Plano pl, Avioes.Fogo f, List<int[]> queimadas) {
+		List<String> p = new ArrayList<>();
+		PlantaDoAeroporto pa = pl.planta();
+		ChaoDosAvioes chao = new ChaoDosAvioes(pa);
+		if (pl.avioes().get(f.aviao()).cena() == Avioes.Cena.ACIDENTE) {
+			p.add("o fogo do avião do acidente (o fogo dele é da planta)");
+		}
+		for (int[] q : queimadas) {
+			int x = q[0];
+			int z = q[2];
+			String onde = "(" + x + ", " + q[1] + ", " + z + ")";
+			if (Math.hypot(x + 0.5 - f.x(), z + 0.5 - f.z()) > f.raio() * 1.25 + 1e-9) {
+				p.add("queimou " + onde + " fora do círculo do fogo");
+			}
+			if (f.hangar() != null) {
+				Predio h = f.hangar();
+				if (!(x > h.x0() && x < h.x1() && z > h.z0() && z < h.z1()) || q[1] != h.piso()) {
+					p.add("o fogo do hangar queimou " + onde + " fora do piso dele");
+				}
+				continue;
+			}
+			int[] c = chao.coluna(x, z);
+			PlantaDoAeroporto.Superficie s = pa.dentro(x, z) ? pa.superficie(x, z) : null;
+			PlantaDoAeroporto.Marca mk = pa.marca(x, z);
+			if (c == null || c[0] != c[1] || c[1] != q[1]) {
+				p.add("queimou " + onde + " fora do chão firme que a conta conhece");
+			} else if (chao.emLote(x, z) || chao.proibida(x, z, null, true)) {
+				p.add("queimou " + onde + " num lote ou na rua");
+			} else if (s != null && s.fuligem() || mk != null && mk.fuligem()) {
+				p.add("queimou " + onde + " em cima da fuligem da planta");
+			} else if ((q[3] == 1) != (s != null && s.pavimento())) {
+				p.add("queimou " + onde + " com o bloco errado (o pavimento vira o concreto queimado; a terra, o chão queimado)");
+			}
+		}
+		return p;
+	}
+
+	/** As colunas que cada fogo do plano queima (no quadrado dele, como o chunk pede). */
+	static List<int[]> queimadas(Avioes.Plano pl, Avioes.Fogo f) {
+		int r = (int) Math.ceil(f.raio() * 1.3) + 1;
+		return Avioes.queimadas(pl.planta(), new ChaoDosAvioes(pl.planta()), f, (int) Math.floor(f.x()) - r, (int) Math.floor(f.z()) - r,
+				(int) Math.floor(f.x()) + r, (int) Math.floor(f.z()) + r);
+	}
+
+	/** O tipo de cada papel das famílias registradas (o tonel: os tipos de tonel da família). */
+	static Map<TipoDeCarro, Papel> papeis() {
+		Map<TipoDeCarro, Papel> m = new HashMap<>();
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			for (int n : f.comprimentos()) {
+				for (FamiliaDeAviao.Secao s : f.secoes(n)) {
+					if (s.tipo() != null) {
+						m.put(s.tipo(), s.papel());
+					}
+				}
+			}
+			for (TipoDeCarro t : f.toneis()) {
+				m.put(t, Papel.TONEL);
+			}
+		}
+		return m;
+	}
+
+	/** O avião do ACIDENTE com fogo: o tonel da asa no centro do fogo da planta (a até 12 blocos: o destroço principal; a crítica, 8). */
+	static List<String> noFogoDoAcidente(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		Map<TipoDeCarro, Papel> papeis = papeis();
+		for (Avioes.Aviao a : pl.avioes()) {
+			if (a.cena() != Avioes.Cena.ACIDENTE) {
+				continue;
+			}
+			PlantaDoAeroporto.Acidente perto = null;
+			double melhor = Double.MAX_VALUE;
+			for (PlantaDoAeroporto.Acidente ac : pl.planta().acidentes()) {
+				double d = Math.hypot(ac.fogoX() - a.centro()[0], ac.fogoZ() - a.centro()[2]);
+				if (d < melhor) {
+					melhor = d;
+					perto = ac;
+				}
+			}
+			if (perto == null || perto.raioDoFogo() <= 0) {
+				continue;
+			}
+			double d = Double.MAX_VALUE;
+			for (Avioes.Secao s : pl.secoes()) {
+				if (s.aviao() == a.indice() && papeis.get(s.carro().tipo()) == Papel.TONEL_ASA) {
+					d = Math.min(d, Math.hypot(s.carro().x() - perto.fogoX(), s.carro().z() - perto.fogoZ()));
+				}
+			}
+			if (d > 12) {
+				p.add(String.format(Locale.ROOT, "o avião %d do acidente (D%d %s): o tonel da asa a %.1f do centro do fogo", a.indice(), a.grau(), a.jeito(), d));
+			}
+		}
+		return p;
+	}
+
+	/** O resumo de cada avião bate com o plano (as seções, as peças, o índice). */
+	static List<String> resumos(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		for (int i = 0; i < pl.avioes().size(); i++) {
+			Avioes.Aviao a = pl.avioes().get(i);
+			final int k = i;
+			long secoes = pl.secoes().stream().filter(s -> s.aviao() == k).count();
+			long pecas = pl.pecas().stream().filter(s -> s.aviao() == k).count();
+			if (a.indice() != i || secoes != a.secoes() || pecas != a.pecas() || secoes == 0 && pecas == 0) {
+				p.add("o avião " + i + ": o resumo não bate (" + a.secoes() + " seções, " + a.pecas() + " peças) com o plano (" + secoes + ", " + pecas + ")");
+			}
+		}
+		return p;
+	}
+
+	/** Todas as conferências de um plano (o teste das famílias). */
+	static List<String> tudo(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		p.addAll(celulas(pl));
+		p.addAll(encostos(pl));
+		p.addAll(colunas(pl));
+		ChaoDosAvioes chao = new ChaoDosAvioes(pl.planta());
+		p.addAll(noChao(pl, chao::firme, new ArrayList<>()));
+		p.addAll(apoios(pl));
+		for (Avioes.Fogo f : pl.fogos()) {
+			p.addAll(fogo(pl, f, queimadas(pl, f)));
+		}
+		p.addAll(noFogoDoAcidente(pl));
+		p.addAll(resumos(pl));
+		return p;
+	}
+
+	// ============================================================================================== os testes do contrato
+
+	@Test
+	void cadaCelulaTemUmDonoSoEOBlocoDoMeio() {
+		List<String> p = new ArrayList<>();
+		int objetos = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			p.addAll(celulas(pl));
+			p.addAll(resumos(pl));
+			objetos += pl.secoes().size() + pl.pecas().size();
+		}
+		semProblemas("as células", p);
+		System.out.printf(Locale.ROOT, "[medida] as células: %d objetos em %d aeroportos, um dono por célula, o bloco do meio em todos, nenhuma peça fina sem "
+				+ "célula%n", objetos, PLANOS.size());
+	}
+
+	@Test
+	void nadaSeEncostaNemNaMobilia() {
+		List<String> p = new ArrayList<>();
+		for (Avioes.Plano pl : PLANOS) {
+			p.addAll(encostos(pl));
+		}
+		semProblemas("os encostos", p);
+	}
+
+	@Test
+	void nadaEmLoteNaRuaNoPatioNemDentroDoChao() {
+		List<String> p = new ArrayList<>();
+		for (Avioes.Plano pl : PLANOS) {
+			p.addAll(colunas(pl));
+		}
+		semProblemas("as colunas", p);
+	}
+
+	@Test
+	void nadaFlutuaNemEntraNoChaoEOApoioFicaNoFirme() {
+		List<String> p = new ArrayList<>();
+		List<Double> vaos = new ArrayList<>();
+		int apoios = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			ChaoDosAvioes chao = new ChaoDosAvioes(pl.planta());
+			p.addAll(noChao(pl, chao::firme, vaos));
+			p.addAll(apoios(pl));
+			for (Avioes.Aviao a : pl.avioes()) {
+				apoios += a.apoios().size();
+			}
+		}
+		Collections.sort(vaos);
+		System.out.printf(Locale.ROOT, "[medida] o chão: %d grupos e peças, o ponto mais baixo do desenho de %.3f a %.3f do chão (mediana %.3f); %d apoios de "
+				+ "rodas conferidos%n", vaos.size(), vaos.get(0), vaos.get(vaos.size() - 1), vaos.get(vaos.size() / 2), apoios);
+		semProblemas("o chão", p);
+	}
+
+	@Test
+	void oFogoQueimaSoOChaoFirmeEOAcidenteFicaNoCentroDoFogo() {
+		List<String> p = new ArrayList<>();
+		int fogos = 0;
+		int colunas = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			for (Avioes.Fogo f : pl.fogos()) {
+				List<int[]> q = queimadas(pl, f);
+				p.addAll(fogo(pl, f, q));
+				fogos++;
+				colunas += q.size();
+			}
+			p.addAll(noFogoDoAcidente(pl));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o fogo das cenas: %d fogos, %d colunas queimadas (%.0f por fogo)%n", fogos, colunas, colunas / Math.max(1.0, fogos));
+		semProblemas("o fogo", p);
+		assertTrue(fogos > 0, "nenhum fogo nas cenas");
+	}
+
+	// ============================================================================================== as chances (a crítica, 14)
+
+	/** O observado cabe no esperado a ±3σ (mais 1, a contagem inteira)? Null se cabe; senão, o porquê. */
+	static String chance(String nome, double observado, double esperado, double variancia) {
+		double s = Math.sqrt(variancia);
+		if (Math.abs(observado - esperado) <= 3 * s + 1) {
+			return null;
+		}
+		return String.format(Locale.ROOT, "%s: %.0f contra %.1f ± %.1f (3σ)", nome, observado, esperado, 3 * s);
+	}
+
+	@Test
+	void asChancesBatemComOsSorteiosEQuaseTudoCabe() {
+		// a lotação das posições é sorteada por aeroporto (uniforme na faixa da classe): a variância soma a do sorteio de cada posição e a
+		// da lotação (n² · Var(L))
+		double espPos = 0;
+		double varPos = 0;
+		Map<String, Integer> lugares = new TreeMap<>();
+		Map<String, Integer> sorteados = new TreeMap<>();
+		Map<String, Integer> postos = new TreeMap<>();
+		int acidentes = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			PlantaDoAeroporto p = pl.planta();
+			double[] faixa = p.sitio().classe() == Classe.INTERNACIONAL ? Avioes.LOTACAO_INTERNACIONAL : Avioes.LOTACAO_REGIONAL;
+			double media = (faixa[0] + faixa[1]) / 2;
+			double varL = (faixa[1] - faixa[0]) * (faixa[1] - faixa[0]) / 12;
+			int n = 0;
+			for (PlantaDoAeroporto.Lugar l : p.lugaresDeAviao()) {
+				lugares.merge(l.onde().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+				n += l.onde() == Onde.POSICAO ? 1 : 0;
+			}
+			espPos += n * media;
+			varPos += n * (media - (varL + media * media)) + (double) n * n * varL;
+			pl.sorteados().forEach((k, v) -> sorteados.merge(k, v, Integer::sum));
+			Set<String> comAviao = new HashSet<>();
+			for (Avioes.Aviao a : pl.avioes()) {
+				if (a.lugar() >= 0 && comAviao.add(a.cena() + "/" + a.lugar())) {
+					postos.merge(a.cena().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+				}
+				if (a.cena() == Avioes.Cena.ACIDENTE) {
+					postos.merge("acidente", 1, Integer::sum);
+				}
+			}
+			acidentes += p.acidentes().size();
+		}
+		List<String> fora = new ArrayList<>();
+		fora.add(chance("as posições", sorteados.getOrDefault("posicao", 0), espPos, varPos));
+		Object[][] simples = {{"taxiway", Avioes.TAXIWAY}, {"pista", Avioes.PISTA}, {"fora_da_pista", Avioes.FORA_DA_PISTA}, {"hangar", Avioes.HANGAR},
+			{"aviacao_geral", Avioes.AVIACAO_GERAL}};
+		for (Object[] s : simples) {
+			int n = lugares.getOrDefault((String) s[0], 0);
+			double c = (Double) s[1];
+			fora.add(chance((String) s[0], sorteados.getOrDefault((String) s[0], 0), n * c, n * c * (1 - c)));
+		}
+		int tx = sorteados.getOrDefault("taxiway", 0);
+		fora.add(chance("o segundo da taxiway", sorteados.getOrDefault("taxiway_segundo", 0), tx * Avioes.SEGUNDO_NA_FILA,
+				tx * Avioes.SEGUNDO_NA_FILA * (1 - Avioes.SEGUNDO_NA_FILA)));
+		fora.removeIf(s -> s == null);
+		assertEquals(acidentes, (int) sorteados.getOrDefault("acidente", 0), "todo acidente da planta sorteia o avião dele");
+		// o quanto coube (proposta: quase tudo nas posições e no acidente; a aviação geral e o hangar pequeno sem as famílias pequenas)
+		Map<String, String> coube = new TreeMap<>();
+		for (Map.Entry<String, Integer> e : sorteados.entrySet()) {
+			if (!e.getKey().equals("taxiway_segundo")) {
+				coube.put(e.getKey(), String.format(Locale.ROOT, "%d de %d", postos.getOrDefault(e.getKey(), 0), e.getValue()));
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as chances (%d aeroportos): os lugares %s; sorteados %s (a posição: %.1f ± %.1f); couberam %s%n", PLANOS.size(),
+				lugares, sorteados, espPos, 3 * Math.sqrt(varPos), coube);
+		semProblemas("as chances", fora);
+		assertTrue(postos.getOrDefault("posicao", 0) >= 0.85 * sorteados.getOrDefault("posicao", 0), "poucas posições couberam: " + coube);
+		assertTrue(postos.getOrDefault("acidente", 0) >= 0.75 * acidentes, "poucos acidentes couberam: " + coube);
+		for (String k : new String[] {"taxiway", "pista", "fora_da_pista"}) {
+			assertTrue(postos.getOrDefault(k, 0) >= 0.6 * sorteados.getOrDefault(k, 0), "pouco coube em " + k + ": " + coube);
+		}
+	}
+
+	@Test
+	void oGrauSegueOsPesosEOEstadoDoAeroporto() {
+		// a conta do grau (Avioes.grau): o D2 e o D3 vezes o fator do estado, o resto na mesma proporção; pelo u uniforme, as frações
+		double[][] pesos = {Avioes.GRAUS_POSICAO, Avioes.GRAUS_TAXIWAY, Avioes.GRAUS_PISTA, Avioes.GRAUS_FORA};
+		for (double[] g : pesos) {
+			for (double fator : new double[] {0.5, 1.0, 1.5}) {
+				int[] n = new int[4];
+				int total = 100_000;
+				for (int i = 0; i < total; i++) {
+					n[Avioes.grau(g, fator, (i + 0.5) / total)]++;
+				}
+				double alto = (g[2] + g[3]) * fator;
+				double baixo = g[0] + g[1];
+				double[] esperado = g.clone();
+				if (baixo > 0 && alto < 1) {
+					double e = (1 - alto) / baixo;
+					esperado = new double[] {g[0] * e, g[1] * e, g[2] * fator, g[3] * fator};
+				}
+				double soma = Arrays.stream(esperado).sum();
+				for (int k = 0; k < 4; k++) {
+					assertEquals(esperado[k] / soma, n[k] / (double) total, 1e-3, Arrays.toString(g) + " no fator " + fator + ": o D" + k);
+				}
+			}
+		}
+		// a prova: um peso errado reprova
+		int[] n = new int[4];
+		for (int i = 0; i < 1000; i++) {
+			n[Avioes.grau(Avioes.GRAUS_POSICAO, 1, (i + 0.5) / 1000)]++;
+		}
+		assertTrue(Math.abs(n[0] / 1000.0 - 0.5) > 0.1, "a prova do grau");
+	}
+
+	// ============================================================================================== as famílias e as cenas
+
+	/** O primeiro lugar do tipo na planta (o índice nos lugaresDeAviao), ou -1. */
+	static int lugar(PlantaDoAeroporto p, Onde onde) {
+		List<PlantaDoAeroporto.Lugar> ls = p.lugaresDeAviao();
+		for (int i = 0; i < ls.size(); i++) {
+			if (ls.get(i).onde() == onde) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	/** Põe UMA cena numa mesa vazia (a família, o comprimento, o grau, o fogo e a semente) num lugar de PISTA: o plano, ou null. */
+	static Avioes.Plano cena(PlantaDoAeroporto p, FamiliaDeAviao f, int n, int grau, boolean fogo, long semente) {
+		int i = lugar(p, Onde.PISTA);
+		if (i < 0) {
+			return null;
+		}
+		PlantaDoAeroporto.Lugar l = p.lugaresDeAviao().get(i);
+		Avioes.Mesa m = new Avioes.Mesa(p, MUNDO, volumes(p));
+		CenasDosAvioes.Ficha fi = CenasDosAvioes.ficha(m, f, n, (semente & 1) == 0, semente, grau, fogo, Avioes.Cena.PISTA, i);
+		if (!CenasDosAvioes.porNoLugar(m, fi, l.x(), l.z(), (float) l.rumo(), null, false)) {
+			return null;
+		}
+		return Avioes.plano(m, 0, Map.of());
+	}
+
+	@Test
+	void cadaFamiliaRegistradaPassaPelosQuatroGraus() {
+		// a família que ainda não está registrada (as partes b, c e d) cai no jato_medio; as pequenas deixam a aviação geral vazia
+		FamiliaDeAviao reserva = FamiliasDeAviao.porId(Avioes.RESERVA);
+		assertNotNull(reserva, "a reserva");
+		assertSame(reserva, Avioes.familia("familia_que_nao_existe"), "a família que falta cai na reserva");
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			assertSame(f, Avioes.familia(f.id()), "a família registrada é ela mesma");
+		}
+		boolean pequenas = Avioes.PEQUENAS.stream().anyMatch(id -> FamiliasDeAviao.porId(id) != null);
+		for (Avioes.Plano pl : PLANOS) {
+			for (Avioes.Aviao a : pl.avioes()) {
+				assertNotNull(FamiliasDeAviao.porId(a.familia()), "o avião de uma família que não existe: " + a.familia());
+				if (!pequenas) {
+					assertFalse(a.cena() == Avioes.Cena.AVIACAO_GERAL, "a aviação geral sem as famílias pequenas fica vazia");
+				}
+			}
+		}
+		// cada família registrada, cada comprimento, os quatro graus (com e sem fogo), numa mesa vazia de cada vez: cabe em até 40
+		// sementes, e o plano passa por todas as conferências
+		List<String> p = new ArrayList<>();
+		Map<String, Integer> jeitos = new TreeMap<>();
+		int cenas = 0;
+		for (FamiliaDeAviao f : FamiliasDeAviao.todas()) {
+			for (int n : f.comprimentos()) {
+				for (int g = 0; g < 4; g++) {
+					boolean posto = false;
+					for (int s = 0; s < 40 && !posto; s++) {
+						PlantaDoAeroporto pa = PLANTAS.get((s + g * 7 + n * 3) % PLANTAS.size());
+						Avioes.Plano pl = cena(pa, f, n, g, g >= 2 && s % 2 == 1, 1000L * g + 31L * s + n);
+						if (pl != null) {
+							posto = true;
+							cenas++;
+							p.addAll(tudo(pl));
+							jeitos.merge("D" + g + " " + pl.avioes().get(0).jeito(), 1, Integer::sum);
+						}
+					}
+					assertTrue(posto, f.id() + " de " + n + " tonéis, D" + g + ": não coube em 40 sementes");
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as famílias registradas %s pelos quatro graus: %d cenas, os jeitos %s%n",
+				FamiliasDeAviao.todas().stream().map(FamiliaDeAviao::id).toList(), cenas, jeitos);
+		semProblemas("as famílias", p);
+	}
+
+	/** O destroçado tem a cauda de pé (um grupo com a cauda e a deriva juntas)? */
+	static boolean caudaDePe(Avioes.Plano pl, Map<TipoDeCarro, Papel> papeis) {
+		Map<double[], Set<Papel>> grupos = new IdentityHashMap<>();
+		for (Avioes.Secao s : pl.secoes()) {
+			grupos.computeIfAbsent(s.centro(), k -> new HashSet<>()).add(papeis.get(s.carro().tipo()));
+		}
+		for (Set<Papel> g : grupos.values()) {
+			if (g.contains(Papel.CAUDA) && g.contains(Papel.DERIVA)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	@Test
+	void aCaudaDePeEmSessentaPorCentoDosDestrocados() {
+		// a crítica, 14: "cauda de pé ~60% dos D3" pede pelo menos ~300 D3; o gerador direto: um D3 de cada vez numa mesa vazia
+		Map<TipoDeCarro, Papel> papeis = papeis();
+		List<FamiliaDeAviao> fs = FamiliasDeAviao.todas();
+		int amostras = 0;
+		int dePe = 0;
+		int tentativas = 0;
+		for (int k = 0; amostras < 320 && k < 1200; k++) {
+			FamiliaDeAviao f = fs.get(k % fs.size());
+			int n = f.comprimentos().get(k % f.comprimentos().size());
+			tentativas++;
+			Avioes.Plano pl = cena(PLANTAS.get(k % PLANTAS.size()), f, n, 3, k % 4 == 0, 77_000L + k);
+			if (pl == null) {
+				continue;
+			}
+			amostras++;
+			dePe += caudaDePe(pl, papeis) ? 1 : 0;
+		}
+		double taxa = dePe / (double) amostras;
+		double s = Math.sqrt(CenasDosAvioes.DE_PE * (1 - CenasDosAvioes.DE_PE) / amostras);
+		System.out.printf(Locale.ROOT, "[medida] a cauda de pé: %d de %d destroçados (%.1f%%; a chance %.0f%% ± %.1f, 3σ), em %d tentativas%n", dePe, amostras,
+				100 * taxa, 100 * CenasDosAvioes.DE_PE, 300 * s, tentativas);
+		assertTrue(amostras >= 300, "poucos destroçados couberam: " + amostras + " de " + tentativas);
+		assertEquals(CenasDosAvioes.DE_PE, taxa, 3 * s, "a cauda de pé");
+	}
+
+	/** A cena de um avião (a crítica, 14: onde, o grau, o fogo, a família e o comprimento). */
+	static String cenaDe(Avioes.Aviao a) {
+		return a.cena() + "/D" + a.grau() + (a.fogo() ? "/fogo" : "") + "/" + a.familia() + "/" + a.toneis();
+	}
+
+	/** A assinatura de um avião (o que o jogador vê, menos o lugar): o resumo e o acabamento de cada seção e peça. */
+	static String assinatura(Avioes.Plano pl, Avioes.Aviao a) {
+		StringBuilder s = new StringBuilder(cenaDe(a) + "/" + a.jeito() + "/" + a.esquema() + "/" + a.ferrugem());
+		List<String> partes = new ArrayList<>();
+		for (Obj o : objetos(pl)) {
+			if (o.aviao() == a.indice()) {
+				Carro c = o.c();
+				partes.add(c.tipo() + ":" + c.cor() + ":" + c.cor2() + ":" + c.ferrugem() + ":" + c.vidro() + ":" + c.rodas() + ":" + c.amassado() + ":"
+						+ c.extras() + ":" + c.portaAberta() + ":" + c.portaFaltando());
+			}
+		}
+		Collections.sort(partes);
+		return s.append(partes).toString();
+	}
+
+	/** Os aviões iguais a outro do mesmo aeroporto. */
+	static List<String> repetidos(Avioes.Plano pl) {
+		List<String> p = new ArrayList<>();
+		Map<String, Integer> vistos = new HashMap<>();
+		for (Avioes.Aviao a : pl.avioes()) {
+			Integer antes = vistos.put(assinatura(pl, a), a.indice());
+			if (antes != null) {
+				p.add("o avião " + a.indice() + " (" + cenaDe(a) + ") igual ao " + antes);
+			}
+		}
+		return p;
+	}
+
+	@Test
+	void nenhumaCenaPassaDe35PorCentoENenhumAviaoSeRepete() {
+		Map<String, Integer> cenas = new TreeMap<>();
+		Map<String, Integer> esquemas = new TreeMap<>();
+		Map<String, Integer> jeitos = new TreeMap<>();
+		List<String> p = new ArrayList<>();
+		int total = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			for (Avioes.Aviao a : pl.avioes()) {
+				cenas.merge(cenaDe(a), 1, Integer::sum);
+				esquemas.merge(a.esquema(), 1, Integer::sum);
+				jeitos.merge(a.cena() + "/D" + a.grau() + "/" + a.jeito(), 1, Integer::sum);
+				total++;
+			}
+			p.addAll(repetidos(pl));
+		}
+		Map.Entry<String, Integer> maior = Collections.max(cenas.entrySet(), Map.Entry.comparingByValue());
+		System.out.printf(Locale.ROOT, "[medida] a variedade: %d aviões, %d cenas, a maior %s com %d (%.1f%%); os esquemas %s; os jeitos %s%n", total,
+				cenas.size(), maior.getKey(), maior.getValue(), 100.0 * maior.getValue() / total, esquemas, jeitos);
+		assertTrue(maior.getValue() <= 0.35 * total, "a cena " + maior.getKey() + " passa de 35%: " + cenas);
+		semProblemas("os aviões repetidos", p);
+	}
+
+	// ============================================================================================== o mundo de teste
+
+	/** Os aeroportos do mundo de teste (até 'quantos'). */
+	static List<PlantaDoAeroporto> doMundo(Rodovias r, int quantos) {
+		List<PlantaDoAeroporto> ps = new ArrayList<>();
+		for (int cx = 0; cx < 16 && ps.size() < quantos; cx++) {
+			for (int cz = 0; cz < 16 && ps.size() < quantos; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				PlantaDoAeroporto p = m == null ? null : r.aeroportos().planta(m);
+				if (p != null) {
+					ps.add(p);
+				}
+			}
+		}
+		return ps;
+	}
+
+	/** O retângulo {x0, z0, x1, z1} de tudo o que o plano põe (as células, os miúdos e os fogos). */
+	static int[] envelope(Avioes.Plano pl) {
+		int[] e = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+		for (long k : pl.celulas()) {
+			e[0] = Math.min(e[0], BlockPos.getX(k));
+			e[1] = Math.min(e[1], BlockPos.getZ(k));
+			e[2] = Math.max(e[2], BlockPos.getX(k));
+			e[3] = Math.max(e[3], BlockPos.getZ(k));
+		}
+		for (Avioes.Fogo f : pl.fogos()) {
+			int r = (int) Math.ceil(f.raio() * 1.3) + 1;
+			e[0] = Math.min(e[0], (int) Math.floor(f.x()) - r);
+			e[1] = Math.min(e[1], (int) Math.floor(f.z()) - r);
+			e[2] = Math.max(e[2], (int) Math.floor(f.x()) + r);
+			e[3] = Math.max(e[3], (int) Math.floor(f.z()) + r);
+		}
+		return e;
+	}
+
+	@Test
+	void aOrdemDosChunksNaoMudaNadaEAsPosicoesSaoAsDoNoAeroporto() {
+		Rodovias r = ComposicoesTest.mundo(11);
+		List<PlantaDoAeroporto> ps = doMundo(r, 3);
+		assertFalse(ps.isEmpty(), "nenhum aeroporto no mundo de teste");
+		Avioes.Plano a = null;
+		int avioes = 0;
+		for (PlantaDoAeroporto q : ps) {
+			Avioes.Plano pl = Avioes.doAeroporto(q, r);
+			avioes += pl.avioes().size();
+			// a conta é a mesma duas vezes (sem o guardado)
+			Avioes.Plano outra = Avioes.calcular(q, Avioes.mundo(r), x -> r.volume(x, q.explosoes()), false);
+			assertEquals(pl.secoes().stream().map(Avioes.Secao::carro).toList(), outra.secoes().stream().map(Avioes.Secao::carro).toList(), "as seções, de novo");
+			assertEquals(pl.pecas().stream().map(Avioes.PecaSolta::carro).toList(), outra.pecas().stream().map(Avioes.PecaSolta::carro).toList(), "as peças, de novo");
+			assertEquals(pl.miudos(), outra.miudos(), "os miúdos, de novo");
+			// as posições que o NoAeroporto lê (só a fase delas, o mundo 0) são as do plano inteiro: as mesmas caixas, células e portas
+			Avioes.Plano dp = Avioes.dasPosicoes(q);
+			assertEquals(dp.caixasDasPosicoes(), pl.caixasDasPosicoes(), "as caixas das posições");
+			List<double[]> s1 = new ArrayList<>();
+			List<double[]> s2 = new ArrayList<>();
+			for (Avioes.Aviao v : dp.avioes()) {
+				s1.add(v.soleira());
+			}
+			for (Avioes.Aviao v : pl.avioes()) {
+				if (v.cena() == Avioes.Cena.POSICAO) {
+					s2.add(v.soleira());
+				}
+			}
+			assertEquals(s1.size(), s2.size(), "os aviões das posições");
+			for (int i = 0; i < s1.size(); i++) {
+				assertTrue(Arrays.equals(s1.get(i), s2.get(i)), "a porta do avião " + i + " das posições");
+			}
+			semProblemas("o aeroporto do mundo de teste", tudo(pl));
+			if (a == null || pl.avioes().size() > a.avioes().size()) {
+				a = pl;
+			}
+		}
+		assertNotNull(a);
+		assertTrue(avioes > 0, "nenhum avião nos aeroportos do mundo de teste");
+		// outro mundo (o mesmo sal), o guardado esquecido, e o plano pedido chunk a chunk numa ordem embaralhada
+		Avioes.esquecer();
+		Rodovias r2 = ComposicoesTest.mundo(11);
+		int[] e = envelope(a);
+		List<int[]> chunks = new ArrayList<>();
+		for (int cx = Math.floorDiv(e[0], 16); cx <= Math.floorDiv(e[2], 16); cx++) {
+			for (int cz = Math.floorDiv(e[1], 16); cz <= Math.floorDiv(e[3], 16); cz++) {
+				chunks.add(new int[] {cx, cz});
+			}
+		}
+		Collections.shuffle(chunks, new Random(7));
+		Set<Carro> achados = new HashSet<>();
+		Set<List<Integer>> miudos = new HashSet<>();
+		Set<List<Integer>> queimadas = new HashSet<>();
+		Set<Carro> esperados = new HashSet<>();
+		Set<List<Integer>> miudosEsperados = new HashSet<>();
+		Set<List<Integer>> queimadasEsperadas = new HashSet<>();
+		Map<Long, Avioes.Plano> planos = new HashMap<>();
+		for (int[] k : chunks) {
+			int x0 = k[0] * 16;
+			int z0 = k[1] * 16;
+			Avioes.NoChunk n = Avioes.perto(r2, x0, z0, x0 + 15, z0 + 15);
+			n.secoes().forEach(s -> achados.add(s.carro()));
+			n.pecas().forEach(s -> achados.add(s.carro()));
+			n.miudos().forEach(m -> miudos.add(List.of(m.x(), m.y(), m.z())));
+			n.queimar().forEach(q -> queimadas.add(List.of(q[0], q[1], q[2], q[3])));
+			// o esperado: o plano de cada aeroporto perto, pela mesma conta do chunk (Avioes.noChunk)
+			int al = TipoDeCarro.ALCANCE + 64;
+			for (PlantaDoAeroporto q : r2.aeroportos().perto(x0 - al, z0 - al, x0 + 15 + al, z0 + 15 + al, 0)) {
+				Avioes.Plano pq = planos.computeIfAbsent(q.sitio().semente(), s -> Avioes.calcular(q, Avioes.mundo(r2), x -> r2.volume(x, q.explosoes()), false));
+				Avioes.NoChunk m = Avioes.noChunk(pq, x0, z0, x0 + 15, z0 + 15);
+				m.secoes().forEach(s -> esperados.add(s.carro()));
+				m.pecas().forEach(s -> esperados.add(s.carro()));
+				m.miudos().forEach(mi -> miudosEsperados.add(List.of(mi.x(), mi.y(), mi.z())));
+				m.queimar().forEach(q2 -> queimadasEsperadas.add(List.of(q2[0], q2[1], q2[2], q2[3])));
+			}
+		}
+		assertEquals(esperados, achados, "as seções e as peças pelos chunks noutra ordem");
+		assertEquals(miudosEsperados, miudos, "os miúdos pelos chunks noutra ordem");
+		assertEquals(queimadasEsperadas, queimadas, "o chão queimado pelos chunks noutra ordem");
+		// cada seção e cada peça do plano aparece no chunk do bloco do meio dela e no de cada célula dela
+		for (Avioes.Secao s : a.secoes()) {
+			assertTrue(achados.contains(s.carro()), "uma seção do plano não apareceu em nenhum chunk");
+			assertTrue(s.chunks().contains(Avioes.chunk(s.carro().mestreX(), s.carro().mestreZ())), "o chunk do bloco do meio");
+			for (long c : s.celulas()) {
+				assertTrue(s.chunks().contains(Avioes.chunk(BlockPos.getX(c), BlockPos.getZ(c))), "o chunk de uma célula");
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o mundo de teste: %d aeroportos, %d aviões; a ordem dos chunks: %d chunks embaralhados, %d objetos, %d miúdos, "
+				+ "%d colunas queimadas iguais (%d aeroportos perto)%n", ps.size(), avioes, chunks.size(), achados.size(), miudos.size(), queimadas.size(),
+				planos.size());
+	}
+
+	// ============================================================================================== as contagens e o custo
+
+	@Test
+	void asContagensEOCusto() {
+		// a crítica, 16: as contagens de novo (os blocos-mestre: um por seção e um por peça), por classe
+		Map<String, int[]> porClasse = new TreeMap<>();
+		Map<String, Integer> porCena = new TreeMap<>();
+		Map<String, Integer> porGrau = new TreeMap<>();
+		Map<String, Integer> pecas = new TreeMap<>();
+		Map<String, Integer> recusas = new TreeMap<>();
+		Map<String, Double> tempos = new TreeMap<>();
+		int fogos = 0;
+		for (Avioes.Plano pl : PLANOS) {
+			int[] c = porClasse.computeIfAbsent(pl.planta().sitio().classe().name().toLowerCase(Locale.ROOT), k -> new int[5]);
+			c[0]++;
+			c[1] += pl.avioes().size();
+			c[2] += pl.secoes().size() + pl.pecas().size();
+			c[3] += pl.miudos().size();
+			c[4] += pl.pecas().size();
+			for (Avioes.Aviao a : pl.avioes()) {
+				porCena.merge(a.cena().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+				porGrau.merge("D" + a.grau() + (a.fogo() ? "_fogo" : ""), 1, Integer::sum);
+			}
+			for (Avioes.PecaSolta q : pl.pecas()) {
+				pecas.merge(q.carro().tipo().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+			}
+			pl.recusas().forEach((k, v) -> recusas.merge(k, v, Integer::sum));
+			pl.tempos().forEach((k, v) -> tempos.merge(k, v / PLANOS.size(), Double::sum));
+			fogos += pl.fogos().size();
+		}
+		for (Map.Entry<String, int[]> e : porClasse.entrySet()) {
+			int[] c = e.getValue();
+			System.out.printf(Locale.ROOT, "[medida] %s: %d aeroportos, %.1f aviões, %.0f blocos-mestre (seções e peças; %.0f peças) e %.0f miúdos por aeroporto%n",
+					e.getKey(), c[0], c[1] / (double) c[0], c[2] / (double) c[0], c[4] / (double) c[0], c[3] / (double) c[0]);
+		}
+		System.out.printf(Locale.ROOT, "[medida] os aviões por cena %s, por grau %s; as peças %s; %d fogos; as recusas %s%n", porCena, porGrau, pecas, fogos,
+				recusas);
+		// o custo: a conta inteira de novo, quente (os modelos lidos, o JIT), nos 20 primeiros
+		List<Double> ms = new ArrayList<>();
+		for (int i = 0; i < Math.min(20, PLANTAS.size()); i++) {
+			PlantaDoAeroporto p = PLANTAS.get(i);
+			ms.add(Avioes.calcular(p, MUNDO, volumes(p), false).ms());
+		}
+		Collections.sort(ms);
+		double media = ms.stream().mapToDouble(Double::doubleValue).average().orElse(0);
+		System.out.printf(Locale.ROOT, "[medida] o custo (quente, %d aeroportos): a média %.1f ms, a mediana %.1f, o p90 %.1f, o pior %.1f; por fase %s; "
+				+ "o @BeforeAll (a planta e a conta, frio) %.1f s%n", ms.size(), media, ms.get(ms.size() / 2), ms.get(ms.size() * 9 / 10), ms.get(ms.size() - 1),
+				tempos, segundos);
+		assertTrue(media < 1500, "a conta dos aviões custa demais: " + media + " ms por aeroporto");
+		assertTrue(porCena.size() >= 5, "poucas cenas: " + porCena);
+	}
+
+	// ============================================================================================== as provas
+
+	@Test
+	void asProvas() {
+		// cada conferência reprova com o dado estragado
+		Avioes.Plano pl = null;
+		for (Avioes.Plano q : PLANOS) {
+			if (q.secoes().size() > 10 && q.pecas().size() > 2 && !q.fogos().isEmpty()) {
+				pl = q;
+				break;
+			}
+		}
+		assertNotNull(pl, "um plano com seções, peças e fogo");
+		final Avioes.Plano base = pl;
+		ChaoDosAvioes chao = new ChaoDosAvioes(base.planta());
+		Avioes.Secao s0 = base.secoes().get(0);
+		Avioes.PecaSolta p0 = base.pecas().get(0);
+		// a célula em dois donos: a peça com uma célula da seção
+		Set<Long> com = new HashSet<>(p0.celulas());
+		com.add(s0.celulas().iterator().next());
+		assertFalse(celulas(trocarPeca(base, 0, new Avioes.PecaSolta(p0.carro(), com, p0.chunks(), p0.aviao()))).isEmpty(), "a prova do dono");
+		// sem o bloco do meio: a seção sem as células da coluna do meio
+		Set<Long> sem = new HashSet<>(s0.celulas());
+		sem.removeIf(k -> BlockPos.getX(k) == s0.carro().mestreX() && BlockPos.getZ(k) == s0.carro().mestreZ());
+		List<Avioes.Secao> ss = new ArrayList<>(base.secoes());
+		ss.set(0, new Avioes.Secao(s0.carro(), s0.ordem(), s0.centro(), sem, s0.chunks(), s0.aviao()));
+		assertFalse(celulas(com(base, ss, base.pecas(), base.avioes())).isEmpty(), "a prova do bloco do meio");
+		// a peça fina sem célula: a porta (6 px) com o chão no meio de um bloco
+		Carro porta = new Carro(TipoDeCarro.PECA_PORTA, 0.5, 0.5, 64.6, 0, 0, 0, Postura.Apoio.CHAO, 0, -1, 1, 0, 0, -1, -1, 0, 0, 0, 1);
+		Set<Long> colunasDaPorta = new HashSet<>();
+		for (Pegada.Celula c : Pegada.celulas(porta)) {
+			colunasDaPorta.add(coluna(c.x(), c.z()));
+		}
+		assertFalse(listras("prova", porta, colunasDaPorta).isEmpty(), "a prova da peça fina");
+		// encosta: a mesma peça de novo, meio bloco ao lado (sem células)
+		Carro ao = p0.carro().comLugar(p0.carro().x() + 0.5, p0.carro().z(), p0.carro().chao());
+		List<Avioes.PecaSolta> ps = new ArrayList<>(base.pecas());
+		ps.add(new Avioes.PecaSolta(ao, Set.of(), p0.chunks(), p0.aviao()));
+		assertFalse(encostos(com(base, base.secoes(), ps, base.avioes())).isEmpty(), "a prova do encosto");
+		// no lote: a peça no meio de um prédio
+		Predio q = base.planta().predios().get(0);
+		Carro noLote = p0.carro().comLugar((q.x0() + q.x1()) / 2.0, (q.z0() + q.z1()) / 2.0, p0.carro().chao());
+		Set<Long> cels = new HashSet<>();
+		for (Pegada.Celula c : Pegada.celulas(noLote)) {
+			cels.add(Montagem.chave(c.x(), c.y(), c.z()));
+		}
+		assertFalse(colunas(trocarPeca(base, 0, new Avioes.PecaSolta(noLote, cels, p0.chunks(), p0.aviao()))).isEmpty(), "a prova do lote");
+		// flutua e entra no chão: a peça um bloco acima e um abaixo
+		for (double dy : new double[] {1, -1}) {
+			Carro c = p0.carro().comChao(p0.carro().chao() + dy);
+			Avioes.Plano pl2 = trocarPeca(base, 0, new Avioes.PecaSolta(c, p0.celulas(), p0.chunks(), p0.aviao()));
+			assertFalse(noChao(pl2, chao::firme, new ArrayList<>()).isEmpty(), "a prova do chão (" + dy + ")");
+		}
+		// o chão mole: tudo mole
+		assertFalse(noChao(base, (x, z) -> false, new ArrayList<>()).isEmpty(), "a prova do chão firme");
+		// o apoio longe do chão
+		Avioes.Aviao deRodas = null;
+		for (Avioes.Plano q2 : PLANOS) {
+			for (Avioes.Aviao v : q2.avioes()) {
+				if (!v.apoios().isEmpty() && deRodas == null) {
+					deRodas = v;
+					List<double[]> longe = new ArrayList<>();
+					for (double[] ap : v.apoios()) {
+						longe.add(new double[] {ap[0], ap[1] + 0.2, ap[2], ap[3] + 0.2});
+					}
+					List<Avioes.Aviao> as = new ArrayList<>(q2.avioes());
+					as.set(v.indice(), new Avioes.Aviao(v.indice(), v.cena(), v.lugar(), v.familia(), v.toneis(), v.grau(), v.fogo(), v.jeito(), v.esquema(),
+							v.ferrugem(), v.centro(), v.rumo(), v.soleira(), v.fora(), v.chaoDaPorta(), longe, v.secoes(), v.pecas()));
+					assertFalse(apoios(com(q2, q2.secoes(), q2.pecas(), as)).isEmpty(), "a prova do apoio");
+				}
+			}
+		}
+		assertNotNull(deRodas, "um avião de rodas");
+		// o fogo num lote
+		Avioes.Fogo f = base.fogos().get(0);
+		List<int[]> queimadas = new ArrayList<>(queimadas(base, f));
+		queimadas.add(new int[] {(q.x0() + q.x1()) / 2, base.planta().altura(), (q.z0() + q.z1()) / 2, 1});
+		assertFalse(fogo(base, f, queimadas).isEmpty(), "a prova do fogo");
+		// a chance fora da faixa
+		assertNotNull(chance("prova", 60, 30, 21), "a prova da chance");
+		// o avião repetido: o mesmo avião duas vezes
+		Avioes.Aviao a0 = base.avioes().get(0);
+		List<Avioes.Secao> dobro = new ArrayList<>(base.secoes());
+		List<Avioes.Aviao> dois = new ArrayList<>(base.avioes());
+		int novo = dois.size();
+		for (Avioes.Secao s : base.secoes()) {
+			if (s.aviao() == a0.indice()) {
+				dobro.add(new Avioes.Secao(s.carro(), s.ordem(), s.centro(), s.celulas(), s.chunks(), novo));
+			}
+		}
+		List<Avioes.PecaSolta> pecasDobro = new ArrayList<>(base.pecas());
+		for (Avioes.PecaSolta s : base.pecas()) {
+			if (s.aviao() == a0.indice()) {
+				pecasDobro.add(new Avioes.PecaSolta(s.carro(), s.celulas(), s.chunks(), novo));
+			}
+		}
+		dois.add(new Avioes.Aviao(novo, a0.cena(), a0.lugar(), a0.familia(), a0.toneis(), a0.grau(), a0.fogo(), a0.jeito(), a0.esquema(), a0.ferrugem(),
+				a0.centro(), a0.rumo(), a0.soleira(), a0.fora(), a0.chaoDaPorta(), a0.apoios(), a0.secoes(), a0.pecas()));
+		assertFalse(repetidos(com(base, dobro, pecasDobro, dois)).isEmpty(), "a prova do repetido");
+	}
+
+	/** O plano com as seções, as peças e os aviões trocados (a prova). */
+	static Avioes.Plano com(Avioes.Plano p, List<Avioes.Secao> secoes, List<Avioes.PecaSolta> pecas, List<Avioes.Aviao> avioes) {
+		return new Avioes.Plano(p.planta(), avioes, secoes, pecas, p.miudos(), p.fogos(), p.celulas(), p.caixas(), p.recusas(), p.sorteados(), p.ms(), p.tempos());
+	}
+
+	/** O plano com a peça 'i' trocada (a prova). */
+	static Avioes.Plano trocarPeca(Avioes.Plano p, int i, Avioes.PecaSolta nova) {
+		List<Avioes.PecaSolta> ps = new ArrayList<>(p.pecas());
+		ps.set(i, nova);
+		return com(p, p.secoes(), ps, p.avioes());
+	}
+
+	// ============================================================================================== a prévia (não é teste)
+
+	/**
+	 * Exporta um avião de cada cena e jeito para a prévia em Python (build/avioes-cenas/*.json: as poses de cada seção e peça, os miúdos e o
+	 * chão em volta). Só com a variável de ambiente DEVILSDEN_EXPORTAR_AVIOES (a prévia é do agente; o teste não precisa dela).
+	 */
+	@Test
+	void exportar() throws java.io.IOException {
+		Assumptions.assumeTrue(System.getenv("DEVILSDEN_EXPORTAR_AVIOES") != null, "a prévia só com DEVILSDEN_EXPORTAR_AVIOES");
+		java.nio.file.Path pasta = java.nio.file.Path.of("build", "avioes-cenas");
+		java.nio.file.Files.createDirectories(pasta);
+		Set<String> vistos = new HashSet<>();
+		for (Avioes.Plano p : PLANOS) {
+			ChaoDosAvioes chao = new ChaoDosAvioes(p.planta());
+			for (Avioes.Aviao a : p.avioes()) {
+				String nome = a.cena() + "_D" + a.grau() + "_" + a.jeito() + (a.fogo() ? "_fogo" : "");
+				if (!vistos.add(nome)) {
+					continue;
+				}
+				StringBuilder s = new StringBuilder("{\"carros\": [");
+				double x0 = Double.MAX_VALUE;
+				double z0 = Double.MAX_VALUE;
+				double x1 = -Double.MAX_VALUE;
+				double z1 = -Double.MAX_VALUE;
+				boolean primeiro = true;
+				for (Obj o : objetos(p)) {
+					if (o.aviao() != a.indice()) {
+						continue;
+					}
+					Carro c = o.c();
+					Postura.Matriz m = Postura.matriz(c);
+					double[] org = m.noMundo(0, 0, 0);
+					double[] ex = m.noMundo(1, 0, 0);
+					double[] ey = m.noMundo(0, 1, 0);
+					double[] ez = m.noMundo(0, 0, 1);
+					StringBuilder formas = new StringBuilder();
+					for (Amassado.Zona z : Amassado.Zona.values()) {
+						formas.append(formas.length() == 0 ? "" : ",").append(Amassado.forma(c.amassado(), z));
+					}
+					StringBuilder extras = new StringBuilder();
+					for (int k = 0; k < c.tipo().quantosExtras(); k++) {
+						if ((c.extras() >> k & 1) != 0) {
+							extras.append(extras.length() == 0 ? "" : ",").append("\"").append(c.tipo().extra(k)).append("\"");
+						}
+					}
+					s.append(primeiro ? "" : ",").append(String.format(Locale.ROOT,
+							"{\"tipo\": \"%s\", \"p\": [%.4f, %.4f, %.4f], \"R\": [[%.6f, %.6f, %.6f], [%.6f, %.6f, %.6f], [%.6f, %.6f, %.6f]], \"t\": [%.6f, %.6f, %.6f],"
+									+ " \"formas\": [%s], \"extras\": [%s], \"rodas\": %d, \"vidro\": %d, \"cor\": %d, \"cor2\": %d, \"variante\": %d, \"ferrugem\": %d,"
+									+ " \"falta\": %d, \"escala\": %d}",
+							c.tipo().nome(), c.x(), c.chao(), c.z(), ex[0] - org[0], ey[0] - org[0], ez[0] - org[0], ex[1] - org[1], ey[1] - org[1], ez[1] - org[1],
+							ex[2] - org[2], ey[2] - org[2], ez[2] - org[2], org[0], org[1], org[2], formas, extras, c.rodas(), c.vidro(), c.cor(), c.cor2(),
+							TipoDeCarro.variantePintura2(c.extras()), c.ferrugem(), c.portaFaltando(), c.tipo().escala));
+					primeiro = false;
+					x0 = Math.min(x0, c.x());
+					z0 = Math.min(z0, c.z());
+					x1 = Math.max(x1, c.x());
+					z1 = Math.max(z1, c.z());
+				}
+				s.append("], \"miudos\": [");
+				primeiro = true;
+				for (Avioes.Miudo mi : p.miudos()) {
+					if (mi.aviao() == a.indice()) {
+						s.append(primeiro ? "" : ",").append(String.format(Locale.ROOT, "[%d, %d, %d, %d]", mi.x(), mi.y(), mi.z(), mi.chapa() ? 1 : 0));
+						primeiro = false;
+					}
+				}
+				int gx0 = (int) Math.floor(x0) - 24;
+				int gz0 = (int) Math.floor(z0) - 24;
+				int gx1 = (int) Math.floor(x1) + 24;
+				int gz1 = (int) Math.floor(z1) + 24;
+				s.append(String.format(Locale.ROOT, "], \"chao\": {\"x0\": %d, \"z0\": %d, \"nx\": %d, \"nz\": %d, \"h\": [", gx0, gz0, gx1 - gx0 + 1, gz1 - gz0 + 1));
+				primeiro = true;
+				Set<Long> queimadas = new HashSet<>();
+				for (Avioes.Fogo f : p.fogos()) {
+					if (f.aviao() == a.indice()) {
+						for (int[] q : Avioes.queimadas(p.planta(), chao, f, gx0, gz0, gx1, gz1)) {
+							queimadas.add(coluna(q[0], q[2]));
+						}
+					}
+				}
+				for (int x = gx0; x <= gx1; x++) {
+					for (int z = gz0; z <= gz1; z++) {
+						int[] c = chao.coluna(x, z);
+						PlantaDoAeroporto.Superficie sf = p.planta().dentro(x, z) ? p.planta().superficie(x, z) : null;
+						PlantaDoAeroporto.Marca mk = p.planta().marca(x, z);
+						int tipo = queimadas.contains(coluna(x, z)) || sf != null && sf.fuligem() || mk != null && mk.fuligem() ? 3
+								: chao.emLote(x, z) ? 4 : sf != null && sf.pavimento() ? 1 : 2;
+						s.append(primeiro ? "" : ",").append(c == null ? "null" : "[" + c[0] + "," + c[1] + "," + tipo + "]");
+						primeiro = false;
+					}
+				}
+				s.append("]}}");
+				java.nio.file.Files.writeString(pasta.resolve(nome + ".json"), s.toString());
+			}
+		}
+	}
+}
