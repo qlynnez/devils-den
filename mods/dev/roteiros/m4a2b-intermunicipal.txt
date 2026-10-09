@@ -1,0 +1,167 @@
+# M4A2b, o intermunicipal (proposta do agente, 08/10/2026): as três famílias dos voos de até uma hora na vitrine
+# (/dd aviao vitrine intermunicipal), num mundo NOVO (teste_m4r). As 20 cenas: 0 o teco-teco triciclo (a pintura P1, a polaina, a
+# porta aberta), 1 o de bequilha (o amarelo-teco, de nariz para cima), 2 o de nariz no chão, 3 o cavalo-de-pau da bequilha, 4 o
+# CAPOTADO, 5 o PILONADO (o nariz enterrado no buraco de 2 blocos), 6 o partido, 7 o destroçado (a lona rasgada), 8 o queimado; 9 o
+# bimotor com os tanques, 10 com a perna quebrada, 11 de barriga, 12 destroçado, 13 queimado; 14 o turbo-hélice curto com a escada
+# embutida, 15 o longo, 16 o de nariz no chão, 17 o partido, 18 o destroçado, 19 o queimado. As fotos de perto (10 a 15 m), a 40 m
+# e de cima, de dia e no fim da tarde. O que olhar: as pinturas particulares (as duas cores, sem letra), a hélice de 2, 3 e 6 pás
+# (inteira, torta, sem), a lona rasgada, a escada da porta de trás do ATR, o capotado e o pilonado apoiados (nada no ar nem dentro
+# do chão), as seções dos pequenos (a cabine, a asa e a cauda) no partido e no destroçado. A mensagem da vitrine e o log dizem quantas
+# seções, quantas células e quantas ficaram sem o bloco do meio (tem de ser 0). ⛑ 08/10/2026, a revisão do M4A2b: o D1 desce (o
+# teco-teco de nariz no chão a ~15 graus, no capô, a cauda para o alto; o turbo-hélice a ~2,3, na barriga do nariz, o trem do nariz
+# recolhido; a perna quebrada, a asa ~7 graus para baixo), e a hélice que falta não deixa a caixa (andar até o motor da cena 15).
+mundo teste_m4r 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 20
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd aviao vitrine intermunicipal
+sincronizar 30000
+esperar 400
+# o teco-teco: os dois modelos e as pinturas, de 3/4 da frente e de lado
+comando dd aviao intermunicipal 0 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_triciclo
+comando dd aviao intermunicipal 0 lado 10 3
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_triciclo_lado
+comando dd aviao intermunicipal 0 porta 6 2
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_porta
+comando dd aviao intermunicipal 1 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_bequilha
+comando dd aviao intermunicipal 1 lado 12 2
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_bequilha_lado
+comando dd aviao intermunicipal 2 diagonal 12 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_nariz_no_chao
+comando dd aviao intermunicipal 3 frente 13 3
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_cavalo_de_pau
+# o capotado e o pilonado (a crítica do M4A2, 10)
+comando dd aviao intermunicipal 4 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_capotado
+comando dd aviao intermunicipal 4 lado 11 2
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_capotado_lado
+comando dd aviao intermunicipal 5 diagonal 13 5
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_pilonado
+comando dd aviao intermunicipal 5 lado 12 3
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_pilonado_lado
+# a destruição do teco-teco: o partido, o destroçado com a lona rasgada, o queimado
+comando dd aviao intermunicipal 6 diagonal 15 6
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_partido
+comando dd aviao intermunicipal 7 diagonal 16 9
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_destrocado
+comando dd aviao intermunicipal 7 cima 0 24
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_destrocado_cima
+comando dd aviao intermunicipal 8 diagonal 13 5
+sincronizar 4000
+esperar 300
+foto m4a2b_tt_queimado
+# o bimotor
+comando dd aviao intermunicipal 9 diagonal 14 4
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_inteiro
+comando dd aviao intermunicipal 9 frente 14 3
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_frente
+comando dd aviao intermunicipal 10 diagonal 14 4
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_perna_quebrada
+comando dd aviao intermunicipal 11 diagonal 14 4
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_barriga
+comando dd aviao intermunicipal 12 diagonal 16 9
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_destrocado
+comando dd aviao intermunicipal 13 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto m4a2b_bm_queimado
+# o turbo-hélice: o curto com a escada, o longo, a hélice de 6 pás, a destruição
+comando dd aviao intermunicipal 14 diagonal 36 8
+sincronizar 4000
+esperar 400
+foto m4a2b_tr_curto
+comando dd aviao intermunicipal 14 porta 9 2
+sincronizar 4000
+esperar 300
+foto m4a2b_tr_escada
+comando dd aviao intermunicipal 15 diagonal 40 10
+sincronizar 4000
+esperar 400
+foto m4a2b_tr_longo
+comando dd aviao intermunicipal 15 frente 30 4
+sincronizar 4000
+esperar 400
+foto m4a2b_tr_frente
+comando dd aviao intermunicipal 16 diagonal 36 8
+sincronizar 4000
+esperar 300
+foto m4a2b_tr_nariz_no_chao
+comando dd aviao intermunicipal 17 diagonal 42 12
+sincronizar 4000
+esperar 300
+foto m4a2b_tr_partido
+comando dd aviao intermunicipal 18 diagonal 40 16
+sincronizar 4000
+esperar 300
+foto m4a2b_tr_destrocado
+comando dd aviao intermunicipal 19 diagonal 36 8
+sincronizar 4000
+esperar 300
+foto m4a2b_tr_queimado
+# todas as cenas de cima, de longe (o tamanho dos três lado a lado)
+comando dd aviao intermunicipal 14 cima 0 90
+sincronizar 6000
+esperar 400
+foto m4a2b_cima_tr
+# o fim da tarde
+comando time set 11500
+esperar 100
+comando dd aviao intermunicipal 0 diagonal 13 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tarde_tt
+comando dd aviao intermunicipal 9 diagonal 14 4
+sincronizar 4000
+esperar 300
+foto m4a2b_tarde_bm
+comando dd aviao intermunicipal 15 diagonal 40 10
+sincronizar 4000
+esperar 400
+foto m4a2b_tarde_tr
+sair

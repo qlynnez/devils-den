@@ -15,6 +15,9 @@ public final class FamiliasDeAviao {
 		// --- M4A2a: a fatia vertical (o corredor único, o A320 de referência) ---
 		TODAS.add(FamiliaJatoMedio.criar());
 		// --- M4A2b: o intermunicipal ---
+		TODAS.add(FamiliasIntermunicipais.tecoTeco());
+		TODAS.add(FamiliasIntermunicipais.bimotor());
+		TODAS.add(FamiliasIntermunicipais.turboeliceRegional());
 		// --- M4A2c: o nacional ---
 		// --- M4A2d: o internacional ---
 	}
