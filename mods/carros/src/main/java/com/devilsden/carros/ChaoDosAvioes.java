@@ -54,7 +54,11 @@ class ChaoDosAvioes implements PoseNosApoios.Chao {
 		}
 	}
 
-	/** O chão sem planta (M4A2f, 09/10/2026: as quedas fora dos aeroportos, ChaoDasQuedas): quem herda responde pelas colunas. */
+	/**
+	 * O chão de FORA do aeroporto, sem a planta dele (09/10/2026: as quedas do M4A2f, ChaoDasQuedas, e a pista de terra do M4A2g,
+	 * ChaoDaPistaDeTerra): quem herda responde pela coluna, pelo lote, pelo firme, pelo proibido, pela duna e pela mobília (os
+	 * métodos que leem a planta). 'h': a altura de quem a conta não sabe (a de altura).
+	 */
 	ChaoDosAvioes(int h) {
 		this.p = null;
 		this.h = h;

@@ -76,6 +76,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// as quedas de avião fora dos aeroportos (M4A2f): junto com os aviões dos aeroportos; os montes de areia em volta, por último
 		Quedas.NoChunk quedas = Quedas.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		avioes = quedas.junto(avioes);
+		// os teco-tecos das pistas de terra perto das cidades sem aeroporto (M4A2g): somados aos dos aeroportos, o mesmo laço
+		avioes = NasPistasDeTerra.somar(avioes, rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()

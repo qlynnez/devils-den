@@ -406,6 +406,21 @@ public final class Avioes {
 			this.volumes = null;
 		}
 
+		/**
+		 * A mesa de FORA do aeroporto (M4A2g, 09/10/2026: a pista de terra, NasPistasDeTerra), sem a planta dele: o chão dado, a semente (já
+		 * com o sal de quem pede), o estado (o fator do D2 e do D3), a cidade (a cor da companhia local) e os desenhos dos prédios.
+		 */
+		Mesa(ChaoDosAvioes chao, long semente, long mundo, double estado, long cidade, Function<Predio, Volume> volumes) {
+			this.p = null;
+			this.chao = chao;
+			this.semente = semente;
+			this.mundo = mundo;
+			this.internacional = false;
+			this.fatorDoEstado = 1.5 - estado;
+			this.corDaCidade = corDaCidade(cidade);
+			this.volumes = volumes;
+		}
+
 		void recusa(String motivo) {
 			this.recusas.merge(motivo, 1, Integer::sum);
 		}

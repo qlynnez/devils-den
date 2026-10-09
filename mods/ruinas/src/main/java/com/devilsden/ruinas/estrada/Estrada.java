@@ -131,6 +131,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// a rotatória do centro da metrópole (07/10/2026, ObrasDaRotatoria): as colunas dela saem da lista das ruas (e dos postes
 		// da avenida) e são feitas aqui, no lugar da avenida
 		fez = ObrasDaRotatoria.construir(level, x0, z0, rodovias, colunas) || fez;
+		// as pistas de terra (M4A2g): o chão, o leito, a trilha e a mobília; antes das ruas (a trilha termina na beira da rodovia)
+		fez = ChaoDaPista.construir(level, x0, z0, rodovias) || fez;
 		if (colunas != null) {
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {

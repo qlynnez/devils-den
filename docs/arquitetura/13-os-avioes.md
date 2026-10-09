@@ -1,6 +1,6 @@
 ---
 title: Os aviões — o mod Carros (M4A2): a base (a seção, a montagem, o dono da célula, o desenho), a fatia vertical (o jato_medio), as outras cinco famílias, os aviões nos aeroportos e a integração
-atualizado: 08/10/2026
+atualizado: 09/10/2026
 cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao
 ---
 
@@ -1242,6 +1242,82 @@ no bloco c), `python lab/veiculos/_jato_regional.py --familia` (a FamiliaJatoReg
 - **O AvioesBaseTest diz "sem papel em nenhuma família":** um tipo de avião no enum sem a família registrada no `FamiliasDeAviao`.
 - **A cinta "fora da casca" num tipo da família nova:** a família sem tonel (a casca vem do primeiro tonel dela) ou um tonel com outra
   peça mais longe do eixo que as placas.
+
+## As pistas de terra: os teco-tecos (M4A2g, 09/10/2026: NasPistasDeTerra, ChaoDaPistaDeTerra)
+
+O pedido do dono, de 08/10/2026 ([[../design/01-capitulo-1-ambientacao]], "Os ajustes vistos pelo dono, e o pedido do M4A2"): "Sim,
+pistas de terra", perto de algumas cidades sem aeroporto, "com 1 a 3 teco-tecos e um hangarzinho". A pista (o sítio, a planta, o chão,
+o hangarzinho e a mobília) é do mod Ruínas ([[12-os-aeroportos]], "As pistas de terra"); aqui, os aviões dela. ⚑ Tudo é proposta do
+agente; nada foi visto no jogo nesta parte.
+
+### Como funciona
+- **As cenas são as dos aeroportos** (`CenasDosAvioes`), numa mesa nova sem a planta do aeroporto (o construtor de fora do aeroporto do
+  `Avioes.Mesa`: o chão dado, a semente com o sal de quem pede, o estado da pista, a cidade): o avião do PÁTIO é o da aviação geral
+  (Cena.AVIACAO_GERAL: D0 amarrado, D1 de nariz no chão, de perna quebrada, sentado na cauda ou com o motor caído, D2 o capotado pelo
+  vento ou o partido), o do HANGARZINHO (Cena.HANGAR, pelo desenho dele; no desabado, o esmagado com os escombros do teto) e o da PISTA
+  (Cena.PISTA: o que se acidentou no pouso, D1 a D3). Só o teco-teco (o triciclo 45%, o de bequilha, de nariz para cima, 55%) e o bimotor
+  (30% dos aviões).
+- **Quantos** (`NasPistasDeTerra.QUANTOS`): nenhum (a pista vazia) 25%, 1 35%, 2 25%, 3 15%; os lugares escolhidos sem repetir pelo peso
+  (o do pátio 1, o hangarzinho 0,6, a pista 0,5). Os graus: o pátio D0 55, D1 30, D2 15; o hangarzinho D0 70, D1 30; a pista D1 30, D2 45,
+  D3 25 (o D2 e o D3 vezes 1,5 menos o estado da pista); o fogo no D2 e no D3 do pátio (10%), da pista (20%) e no esmagado (30%). O avião
+  do hangarzinho que não cabe nele (o desenho tem os tambores, os pneus e o entulho) vai para o primeiro lugar do pátio que não sorteou
+  avião ("hangar_para_o_patio" na contagem).
+- **Os lugares** são os da planta da pista: o hangarzinho onde o arranjo do sítio o pôs (num canto sorteado do pátio ou do outro lado
+  da pista: aqui nada muda) e os do pátio em pontos sorteados, longe do hangar e uns dos outros (nenhuma fileira de gabarito: "nada com
+  cara de padrão", [[12-os-aeroportos]], "A planta").
+- **O chão** (`ChaoDaPistaDeTerra`, filho do `ChaoDosAvioes`: o construtor sem a planta do aeroporto, e a classe deixou de ser final): a
+  coluna pela conta da planta da pista (`PlantaDaPista.chaoDoAviao`, as duas hipóteses de bioma; no lote, o piso do hangarzinho), o firme
+  sem objeto, o proibido (o que a conta não sabe e o lote, menos o hangar do avião), a mobília com a altura (a biruta e a manga, os
+  postes, os pneus, os tambores e o estrado). Onde a conta não sabe (a mistura, a trilha, o mundo em volta), a altura é uma PAREDE de 48
+  acima de H: nenhum pedaço do desenho fica por cima do chão que a conta não sabe (o destroço da pista que passava da beira da faixa
+  ficava no ar sobre a mistura; o aeroporto não precisa: a cerca é mobília e fecha o chão dele).
+- **O fogo** queima o chão firme do núcleo fora do lote e da duna (o chão queimado na terra; no esmagado, o concreto queimado no piso
+  do hangarzinho).
+- **No mundo:** o `Estacionar` soma os aviões das pistas aos dos aeroportos (`NasPistasDeTerra.somar`, uma linha), e põe tudo no mesmo
+  laço (as seções pelo grupo, as peças, o chão queimado e os miúdos por último).
+- **Os sorteios:** o sal **0xCA77_0020** (`NasPistasDeTerra.SAL_PISTAS`: quantos, quais lugares e cada lugar o dele, pela semente da pista
+  misturada); a ficha e os destroços pelos sais de sempre. Livres no Carros: 0xCA77_0018, 0019 e de 0021 a 002F (a parte f, em paralelo,
+  fica com os dela). Tudo é calculado uma vez por pista e guardado (o mapa recomeça inteiro ao passar de 256 pistas, como o dos
+  aeroportos; "get, calcular fora, putIfAbsent"); cada chunk põe só o que tem célula nele.
+- **A câmera e a contagem:** `/dd pista ir aviao INDICE VISTA DIST ALT` e `/dd pista contar RAIO NOME` (o `IrNaPista`, com o vão no mundo
+  debaixo dos apoios); o roteiro `mods/dev/roteiros/m4a2g-pistas.txt`.
+
+### Medido (na conta, 09/10/2026: o NasPistasDeTerraTest)
+Em 80 pistas sintéticas (o `Pistas.montar`, num mundo vazio, o chão plano: os eixos, os tamanhos, os lados, os hangares e o arranjo
+sorteados: o hangarzinho do outro lado da pista em 20%, os recuos no pátio; a mobília e os lugares da planta, com a chance de cada peça)
+e nas pistas do mundo de teste do ComposicoesTest (o Rodovias de verdade). Medido de novo em 09/10/2026, depois da revisão (a mobília
+como chance por pista, o hangar e os lugares do pátio sorteados):
+- **Os aviões:** 98 sorteados, 92 postos (94%); 20 pistas vazias (25%; a chance 25%); por pista, 0: 20, 1: 35, 2: 18, 3: 7; o
+  teco-teco triciclo 24, o de bequilha 37, o bimotor 31. As cenas: o pátio D0 32, D1 18, D2 7; o hangarzinho 9 (1 com fogo, 8
+  esmagados); a pista D1 5, D2 13, D3 8 (4 com fogo). Os jeitos: inteiro 33, nariz no chão 11, perna quebrada 11, partido 11, capotado
+  9, destroçado 8, esmagado 8, motor caído 1. Dos 25 aviões sorteados para o hangarzinho, 9 couberam nele; dos 16 que não couberam
+  ("hangar_cheio": os tambores, os pneus e o entulho do desenho), 10 foram para o pátio e 6 ficaram de fora (nenhum lugar do pátio livre:
+  todos com avião, ou a planta sem eles).
+- **O contrato** (as conferências do AvioesTest, com a altura de verdade da pista): 350 objetos, um dono por célula, o bloco do meio em
+  todos, nenhuma listra; nada encostado, nem na mobília da pista; nada no lote (menos o avião do hangarzinho, fora do desenho dele), fora
+  do núcleo nem dentro do chão; o ponto mais baixo do desenho de cada grupo e de cada peça encosta no chão firme; os apoios no chão; 5
+  fogos com 348 colunas queimadas, todas no chão firme do núcleo.
+- **A ordem dos chunks:** no mundo de teste, as pistas pedidas chunk a chunk numa ordem embaralhada (numa instância nova, o guardado
+  esquecido) põem o mesmo em cada chunk; a conta dá o mesmo duas vezes.
+- **O custo:** de 14 a 52 ms por pista (14 no build inteiro, 52 com o teste sozinho, a JVM fria) (o teto do teste, 300).
+
+Os testes falham de verdade (a prova no código): o chão de verdade meio bloco abaixo (tudo flutua), a caixa de um avião na mobília (encosta),
+uma seção repetida (dois donos), o que um chunk põe trocado com o do seguinte (a ordem). Antes da PAREDE, o teste do contrato pegou o
+destroço da pista por cima da mistura ("em cima do chão que a conta não sabe").
+
+### O que o dono decide
+- Quantos aviões por pista e a pista vazia (25%), o teco-teco de bequilha mais que o triciclo, e as cenas (o amarrado, o capotado pelo
+  vento, o acidente no pouso): proposta do agente, a foto decide.
+
+### Onde quebra, e como se percebe
+- **Um avião sobre a mistura ou a trilha, no ar ou dentro do chão:** a PAREDE do `ChaoDaPistaDeTerra` saiu, ou o `chaoDoAviao` da planta
+  passou a responder fora do núcleo; o `NasPistasDeTerraTest.oContratoDosAvioesNaPista` pega.
+- **Um avião dentro de um tambor, da biruta ou de um poste:** a mobília do `ChaoDaPistaDeTerra` deixou de ver um objeto (o estrado, a manga
+  da biruta); o mesmo teste pega (os encostos).
+- **Um teco-teco a mais no pátio, em cima de outro:** o avião do hangarzinho que não coube tomou um lugar que já tinha avião (o `tomado`
+  e o `livreNoPatio`); o contrato pega (as células de dois donos).
+- **A parte f e esta mexendo no mesmo lugar:** as duas abrem o `ChaoDosAvioes` e o `Avioes.Mesa` para o chão de fora do aeroporto; na
+  integração, fica um jeito só (o filho do ChaoDosAvioes, ou uma interface do chão).
 
 ## A integração do M4A2 (08/10/2026: as partes b, c, d e e2 juntas)
 
