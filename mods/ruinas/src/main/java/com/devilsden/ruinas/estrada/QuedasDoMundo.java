@@ -55,7 +55,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * destroço principal fica plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé: segmentoDoAssento), com o corte e
  * o aterro até CORTE_DO_ASSENTO em cada coluna dele e até TETO_DA_VOLTA em cada coluna da volta smoothstep ao chão suavizado (pelos
  * cantos das células do gerador: CELULA_DO_GERADOR); desde as fotos do jogo de 09/10/2026, a beira dele e a largura da volta mudam com
- * o ângulo (o Contorno: nem disco nem anéis concêntricos); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. Desde a segunda
+ * o ângulo (o Contorno: nem disco nem anéis concêntricos), e desde a segunda revisão do mesmo dia, o perfil da volta também (os degraus
+ * dela não paralelos: Contorno.perfil); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. Desde a segunda
  * medida do jogo (09/10/2026), o CAMPO (o resto do núcleo e a borda) tem teto em cada coluna: o chão cru dela mais ou menos
  * TETO_DO_CAMPO (o ChaoCru, medido sob demanda: os cantos das células e, onde eles não bastam, a coluna). A regra do estudo (o núcleo
  * inteiro variando até VARIACAO_DO_CHAO) e a dos assentos sem o teto do campo ficaram só para a medida (Regra.ESTUDO e
@@ -194,6 +195,47 @@ public final class QuedasDoMundo {
 		}
 
 		/**
+		 * A MISTURA da volta no ponto, de 0 (no assento, o nível) a 1 (além da volta, o campo): o smoothstep do k, o quanto o ponto fica além
+		 * da beira sobre a largura da volta naquele ângulo; com o contorno, o k passa pelo PERFIL da volta antes (Contorno.perfil: o viés do
+		 * ângulo e o ruído da coluna, a segunda revisão de 09/10/2026). A superfície planejada da volta é o nível mais (o campo − o nível) ×
+		 * a mistura (Superficie.alvoLiso). Sobe sempre ao longo do raio que sai do centro (o QuedasDoMundoTest confere).
+		 */
+		public double mistura(double x, double z) {
+			Contorno k = this.contorno;
+			if (k == null) {
+				double d = this.distancia(x, z) - this.raio;
+				if (d <= 0) {
+					return 0;
+				}
+				if (d >= this.volta) {
+					return 1;
+				}
+				double t = d / this.volta;
+				return t * t * (3 - 2 * t);
+			}
+			double vx = x - (this.x0 + this.x1) / 2;
+			double vz = z - (this.z0 + this.z1) / 2;
+			double ao = vx * k.dx() + vz * k.dz();
+			double la = vz * k.dx() - vx * k.dz();
+			double rho = Math.sqrt(ao * ao + la * la);
+			if (rho < 1e-9) {
+				return 0;
+			}
+			double c = ao / rho;
+			double s = la / rho;
+			double d = rho - this.raioDaBeira(c, s);
+			if (d <= 0) {
+				return 0;
+			}
+			double v = this.volta * k.fatorDaVolta(c, s);
+			if (d >= v) {
+				return 1;
+			}
+			double t = k.perfil(d / v, c, s, x, z);
+			return t * t * (3 - 2 * t);
+		}
+
+		/**
 		 * O raio da beira na direção (c, s) a partir do centro (c ao longo do rumo da queda, s de lado; c² + s² = 1): o da forma de antes
 		 * (o disco de 'raio'; a cápsula do segmento, a meia distância dele ao longo do rumo) vezes o fator do contorno.
 		 */
@@ -247,17 +289,30 @@ public final class QuedasDoMundo {
 	 *   avião veio) e 1 + frente·cos²θ à frente (ALONGADO_ATRAS e ALONGADO_A_FRENTE, por tipo);
 	 * - um LOBO de lado (o NARIZ e a CAUDA, LOBO_DO_ASSENTO: a terra que a seção empurrou caindo): 1 + lobo·cos³(θ − θL) do lado do lobo
 	 *   (o cosseno positivo), a direção θL sorteada longe do rumo (como as fases);
-	 * - a LARGURA DA VOLTA também muda com o ângulo (outros harmônicos de 2 a 6, faixaV: 'volta' vezes de 1 a 1 + 'irregularDaVolta',
-	 *   nunca mais íngreme que a de antes): os degraus da volta não ficam paralelos à beira, e um anel não repete o outro.
+	 * - a LARGURA DA VOLTA também muda com o ângulo (outros harmônicos de 2 a 6, faixaV: 'volta' vezes de 1 a 1 + 'irregularDaVolta'):
+	 *   a volta nunca fica mais estreita que a de antes. ⛑ A segunda revisão de 09/10/2026 (a trava de coerência): esta linha dizia "os
+	 *   degraus da volta não ficam paralelos à beira, e um anel não repete o outro", e a medida desmentiu: com o smoothstep do mesmo k = d /
+	 *   largura em todo ângulo, o degrau j ficava na beira mais k_j vezes a largura, a beira empurrada para fora por uma fração quase
+	 *   constante, e os 5 degraus num chão plano 5 acima ficavam aninhados e quase paralelos (o espaçamento entre vizinhos variava só de 7%
+	 *   a 10% em volta: uma plataforma em degraus com o contorno de um blob);
+	 * - o PERFIL DA VOLTA (a segunda revisão; perfil): o k de cada coluna passa pelo VIÉS do ângulo (outros harmônicos de 2 a 6, faixaP: o
+	 *   viés de Schlick de 0,5 − 'vies' a 0,5 + 'vies': a subida perto da beira num ângulo e perto do campo noutro; a volta alarga ali na
+	 *   mesma medida, maisIngreme, e o viés não deixa a subida mais íngreme que o smoothstep na largura sem ele) e pelo RUÍDO DA COLUNA
+	 *   (ruidoDaVolta: o ruído de valor de PASSO_DO_RUIDO blocos pela semente 'sal' da queda, de −1 a 1, vezes 'ruido' × k(1 − k): pela
+	 *   coluna, não pelo ângulo); os degraus ficam juntos num lado e espalhados noutro, e cada um com a forma dele. A mistura sobe sempre ao
+	 *   longo do raio (o viés não desce, e o ruído é lento: o QuedasDoMundoTest confere), fica entre o nível e o campo (o teto de cada coluna
+	 *   continua o mesmo, TETO_DA_VOLTA, conferido no lugar) e vale 0 na beira e 1 no fim da volta.
 	 * As FASES ficam de 30 a 150 graus, ou de 210 a 330 (o seno delas, ao menos metade): a beira nunca fica simétrica em volta do rumo (o
 	 * espelho de um disco, de uma cápsula, de uma elipse alinhada). Os harmônicos de cada direção saem da direção mesmo (cos kθ e sen kθ
-	 * pela recorrência do seno e do cosseno da soma: nenhuma função transcendental na conta de cada coluna); as faixas e a direção do
-	 * lobo, uma vez, pelo StrictMath: a mesma conta em toda máquina. Os sorteios são da queda (o canal C_ASSENTO, antes dos lugares); o
-	 * rumo, do lugar. {ar, br} e {av, bv}: os harmônicos do raio e da volta, o k-ésimo (o índice k − 1; o 0, o harmônico 1, fica zero)
-	 * peso·cos(fase) e peso·sen(fase); {loboC, loboS}: a direção do lobo (o cosseno e o seno de θL).
+	 * pela recorrência do seno e do cosseno da soma: nenhuma função transcendental na conta de cada coluna; o ruído da coluna, só somas,
+	 * produtos e o embaralhar dos inteiros); as faixas e a direção do lobo, uma vez, pelo StrictMath: a mesma conta em toda máquina. Os
+	 * sorteios são da queda (o canal C_ASSENTO, antes dos lugares); o rumo, do lugar. {ar, br}, {av, bv} e {ap, bp}: os harmônicos do raio,
+	 * da volta e do viés, o k-ésimo (o índice k − 1; o 0, o harmônico 1, fica zero) peso·cos(fase) e peso·sen(fase); {loboC, loboS}: a
+	 * direção do lobo (o cosseno e o seno de θL).
 	 */
 	public record Contorno(double dx, double dz, double[] ar, double[] br, double[] faixaR, double irregular, int expoente, double[] av, double[] bv,
-			double[] faixaV, double irregularDaVolta, double atras, double frente, double lobo, double loboC, double loboS) {
+			double[] faixaV, double irregularDaVolta, double atras, double frente, double lobo, double loboC, double loboS, double[] ap, double[] bp,
+			double[] faixaP, double vies, long sal, double ruido) {
 		/** O fator do raio da beira na direção (c, s) (c ao longo do rumo, s de lado): de 1 a (1 + irregular) × o alongado × o lobo. */
 		public double fatorDoRaio(double c, double s) {
 			double alonga = 1 + (c < 0 ? this.atras : this.frente) * c * c;
@@ -271,10 +326,95 @@ public final class QuedasDoMundo {
 			return alonga * comLobo * (1 + this.irregular * fe);
 		}
 
-		/** O fator da largura da volta na direção (c, s): de 1 a 1 + irregularDaVolta. */
+		/**
+		 * O fator da largura da volta na direção (c, s): de 1 a 1 + irregularDaVolta e, desde a segunda revisão de 09/10/2026, vezes o quanto
+		 * o viés do perfil naquela direção deixaria a subida mais íngreme (maisIngreme: a volta alarga onde o viés junta os degraus, e a
+		 * subida nunca fica mais íngreme que o smoothstep na largura sem o perfil; o ruído da coluna, à parte, mede o QuedasDoMundoTest).
+		 */
 		public double fatorDaVolta(double c, double s) {
-			return 1 + this.irregularDaVolta * naFaixa(soma(this.av, this.bv, c, s), this.faixaV);
+			double f = 1 + this.irregularDaVolta * naFaixa(soma(this.av, this.bv, c, s), this.faixaV);
+			return this.vies > 0 ? f * maisIngreme(this.viesEm(c, s)) : f;
 		}
+
+		/** O VIÉS do perfil da volta na direção (c, s): de 0,5 − vies a 0,5 + vies (0,5: o smoothstep de antes). */
+		public double viesEm(double c, double s) {
+			return 0.5 + this.vies * (2 * naFaixa(soma(this.ap, this.bp, c, s), this.faixaP) - 1);
+		}
+
+		/**
+		 * O PERFIL DA VOLTA (a segunda revisão de 09/10/2026): o k (de 0, na beira, a 1, no fim da volta) da coluna (x, z) na direção (c, s)
+		 * pelo VIÉS do ângulo (o viés de Schlick, k / ((1/b − 2)(1 − k) + 1), com b de 0,5 − vies a 0,5 + vies pelos harmônicos {ap, bp}:
+		 * viesEm) e pelo RUÍDO DA COLUNA (mais ruido × o ruidoDaVolta × k(1 − k)); de 0 a 1, 0 na beira e 1 no fim. Sem o viés e sem o ruído
+		 * (0 e 0), o k.
+		 */
+		public double perfil(double k, double c, double s, double x, double z) {
+			double t = k;
+			if (this.vies > 0) {
+				double b = this.viesEm(c, s);
+				t = t / ((1 / b - 2) * (1 - t) + 1);
+			}
+			if (this.ruido > 0) {
+				t += this.ruido * ruidoDaVolta(this.sal, x, z) * t * (1 - t);
+			}
+			return Math.max(0, Math.min(1, t));
+		}
+	}
+
+	/**
+	 * O RUÍDO DA COLUNA na volta (a segunda revisão de 09/10/2026; Contorno.perfil): o ruído de valor nos nós de PASSO_DO_RUIDO blocos (cada
+	 * nó, de −1 a 1, pelo embaralhar da semente 'sal' da queda com o nó), misturado pelo smoothstep entre os 4 nós em volta do ponto; de −1
+	 * a 1, lento (a inclinação até ~4,2 / PASSO_DO_RUIDO por bloco). Só inteiros e produtos: a mesma conta em toda máquina.
+	 */
+	static double ruidoDaVolta(long sal, double x, double z) {
+		double gx = x / PASSO_DO_RUIDO;
+		double gz = z / PASSO_DO_RUIDO;
+		long i = (long) Math.floor(gx);
+		long j = (long) Math.floor(gz);
+		double fx = gx - i;
+		double fz = gz - j;
+		fx = fx * fx * (3 - 2 * fx);
+		fz = fz * fz * (3 - 2 * fz);
+		double a = valorDoNo(sal, i, j);
+		double b = valorDoNo(sal, i + 1, j);
+		double c = valorDoNo(sal, i, j + 1);
+		double d = valorDoNo(sal, i + 1, j + 1);
+		return (a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz;
+	}
+
+	/** O valor do nó (i, j) do ruído da volta, de −1 a 1, pela semente 'sal'. */
+	static double valorDoNo(long sal, long i, long j) {
+		long h = Povoados.mistura(sal ^ i * 0x9E37_79B9_7F4A_7C15L ^ j * 0xC2B2_AE3D_27D4_EB4FL);
+		return (h >>> 11) * 0x1.0p-53 * 2 - 1;
+	}
+
+	/** Os passos da tabela do maisIngreme (|b − 0,5| de 0 a 0,45, de 0,005 em 0,005). */
+	private static final double[] INGREME = new double[91];
+
+	static {
+		for (int i = 0; i < INGREME.length; i++) {
+			double b = 0.5 - 0.005 * i;
+			double c = 1 / b - 2;
+			double maior = 0;
+			for (int j = 0; j <= 4000; j++) {
+				double k = j / 4000.0;
+				double den = c * (1 - k) + 1;
+				double f = k / den;
+				maior = Math.max(maior, 6 * f * (1 - f) * (c + 1) / (den * den));
+			}
+			INGREME[i] = maior / 1.5;
+		}
+	}
+
+	/**
+	 * O quanto o viés b deixa a subida da volta mais íngreme que o smoothstep (a maior inclinação de smoothstep(viés(k)) sobre a do
+	 * smoothstep, 1,5): 1 em b = 0,5, ~1,08 em 0,4 (ou 0,6), ~1,35 em 0,3 e ~1,61 em 0,25 (o mesmo dos dois lados: o viés de 1 − b é o
+	 * espelho do de b). Pela tabela INGREME (a conta uma vez, só somas e produtos), entre os passos, a reta.
+	 */
+	static double maisIngreme(double b) {
+		double u = Math.min(0.45, Math.abs(b - 0.5)) / 0.005;
+		int i = Math.min(INGREME.length - 2, (int) u);
+		double f = u - i;
+		return INGREME[i] + (INGREME[i + 1] - INGREME[i]) * f;
 	}
 
 	/** O valor 'v' na faixa {o menor, o maior} levado de 0 a 1 (fora dela, preso: a amostra de ANGULOS_DO_CONTORNO direções). */
@@ -301,7 +441,8 @@ public final class QuedasDoMundo {
 
 	/**
 	 * O CONTORNO de uma queda no lugar de rumo 'dir' (os sorteios 'u' da queda: 6 por harmônico, o peso, a fase e o lado da fase do raio e
-	 * os da volta; e os 3 do lobo, a fase, o lado dela e o tamanho) e o alongado e o lobo do tipo.
+	 * os da volta; os 3 do lobo, a fase, o lado dela e o tamanho; desde a segunda revisão de 09/10/2026, depois deles, 3 por harmônico do
+	 * viés do perfil da volta e o da semente do ruído da coluna) e o alongado e o lobo do tipo.
 	 */
 	static Contorno contorno(double[] u, Tipo tipo, double[] dir) {
 		int n = HARMONICO_MAIOR;
@@ -309,6 +450,8 @@ public final class QuedasDoMundo {
 		double[] br = new double[n];
 		double[] av = new double[n];
 		double[] bv = new double[n];
+		double[] ap = new double[n];
+		double[] bp = new double[n];
 		int i = 0;
 		for (int k = PRIMEIRO_HARMONICO; k <= n; k++) {
 			double[] h = harmonico(1, u[i], u[i + 1], u[i + 2]);
@@ -321,9 +464,18 @@ public final class QuedasDoMundo {
 		}
 		double[] lobo = LOBO_DO_ASSENTO[tipo.ordinal()];
 		double fase = fase(u[i], u[i + 1]);
+		double tamanho = u[i + 2];
+		i += 3;
+		for (int k = PRIMEIRO_HARMONICO; k <= n; k++) {
+			double[] h = harmonico(1, u[i], u[i + 1], u[i + 2]);
+			ap[k - 1] = h[0];
+			bp[k - 1] = h[1];
+			i += 3;
+		}
+		long sal = (long) (u[i] * (1L << 53));
 		return new Contorno(dir[0], dir[1], ar, br, faixa(ar, br), IRREGULAR_DO_ASSENTO, EXPOENTE_DO_ASSENTO, av, bv, faixa(av, bv), IRREGULAR_DA_VOLTA,
-				ALONGADO_ATRAS[tipo.ordinal()], ALONGADO_A_FRENTE[tipo.ordinal()], lobo[0] + u[i + 2] * (lobo[1] - lobo[0]), StrictMath.cos(fase),
-				StrictMath.sin(fase));
+				ALONGADO_ATRAS[tipo.ordinal()], ALONGADO_A_FRENTE[tipo.ordinal()], lobo[0] + tamanho * (lobo[1] - lobo[0]), StrictMath.cos(fase),
+				StrictMath.sin(fase), ap, bp, faixa(ap, bp), VIES_DA_VOLTA, sal, RUIDO_DA_VOLTA);
 	}
 
 	/**
@@ -546,8 +698,24 @@ public final class QuedasDoMundo {
 	static final double[] ALONGADO_ATRAS = {0.3, 0.2, 0.15, 0};
 	static final double[] ALONGADO_A_FRENTE = {0, 0, 0, 0};
 	static final double[][] LOBO_DO_ASSENTO = {{0, 0}, {0, 0}, {0.08, 0.16}, {0.12, 0.25}};
-	/** Os sorteios do contorno de uma queda (no canal C_ASSENTO): 6 por harmônico (o raio e a volta) e 3 do lobo. */
-	static final int SORTEIOS_DO_CONTORNO = 6 * (HARMONICO_MAIOR - PRIMEIRO_HARMONICO + 1) + 3;
+	/**
+	 * O PERFIL DA VOLTA (a segunda revisão de 09/10/2026; ⚑ proposta do agente: Contorno.perfil): o viés do ângulo de 0,5 − VIES_DA_VOLTA
+	 * a 0,5 + VIES_DA_VOLTA (de 0,25 a 0,75) e o ruído da coluna de ±RUIDO_DA_VOLTA × k(1 − k), nos nós de PASSO_DO_RUIDO blocos; a volta
+	 * alarga onde o viés junta os degraus (Contorno.fatorDaVolta, maisIngreme: até ~1,6 vez, a volta de 12 a ~27). ⛑ A medida: com o mesmo
+	 * k em todo ângulo, os degraus da volta ficavam aninhados e quase paralelos (o QuedasDoMundoTest, oAssentoNaoERedondoNemAVoltaFazAneis:
+	 * o espaçamento entre degraus vizinhos variando de 7% a 10% em volta). Os três juntos seguram a subida: com o viés até 0,25 e o ruído
+	 * até 0,2 nos nós de 32, a mistura sobe sempre ao longo do raio (o viés sobe ao menos 0,33 / largura por bloco, a largura até ~27; o
+	 * ruído muda no máximo 4,24 / 32 por bloco, e o termo dele no k, no máximo 0,2 × 0,25 disso: ~0,5 da subida mais lenta).
+	 */
+	static final double VIES_DA_VOLTA = 0.25;
+	static final double RUIDO_DA_VOLTA = 0.2;
+	static final double PASSO_DO_RUIDO = 32;
+	/**
+	 * Os sorteios do contorno de uma queda (no canal C_ASSENTO): 6 por harmônico (o raio e a volta), 3 do lobo e, desde a segunda revisão
+	 * de 09/10/2026, 3 por harmônico do viés do perfil da volta e 1 da semente do ruído da coluna (os índices novos depois dos de antes: o
+	 * raio, a volta e o lobo de cada queda não mudam).
+	 */
+	static final int SORTEIOS_DO_CONTORNO = 9 * (HARMONICO_MAIOR - PRIMEIRO_HARMONICO + 1) + 4;
 	/** O núcleo: a meia largura (a seção solta, a busca em volta dela e o espalhamento de lado do campo de destroços). */
 	static final double NUCLEO = 24;
 	/** Longe de quê (blocos; o estudo, 6.4), na aproximação (H1) e no ermo (H2): a beira do núcleo mais a BORDA até a coisa. */
@@ -822,7 +990,8 @@ public final class QuedasDoMundo {
 
 		/**
 		 * A superfície planejada na coluna, arredondada (o y do bloco de cima): o campo (o chão suavizado com o teto) e, no assento, o
-		 * nível (na volta, a mistura smoothstep do nível com o campo, na largura da volta naquele ângulo: Contorno).
+		 * nível (na volta, a mistura do nível com o campo: Assento.mistura, o smoothstep na largura da volta naquele ângulo e, desde a
+		 * segunda revisão de 09/10/2026, com o perfil da volta: Contorno).
 		 */
 		int alvoLiso(int x, int z) {
 			double px = x + 0.5;
@@ -831,17 +1000,12 @@ public final class QuedasDoMundo {
 			if (a == null) {
 				return (int) Math.round(this.suavizado(px, pz));
 			}
-			double d = a.alem(px, pz);
-			if (d <= 0) {
+			double m = a.mistura(px, pz);
+			if (m <= 0) {
 				return a.nivel();
 			}
 			double c = this.campo(x, z);
-			double v = a.voltaEm(px, pz);
-			if (d >= v) {
-				return (int) Math.round(c);
-			}
-			double k = d / v;
-			return (int) Math.round(a.nivel() + (c - a.nivel()) * k * k * (3 - 2 * k));
+			return m >= 1 ? (int) Math.round(c) : (int) Math.round(a.nivel() + (c - a.nivel()) * m);
 		}
 
 		/**

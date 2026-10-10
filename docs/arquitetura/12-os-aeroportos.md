@@ -16,7 +16,9 @@ raioDaBeira, faixas e centro; o celulas e o pedaco pelo contorno; o oAssentoNaoE
 desde a revisão do mesmo dia, os harmônicos de 2 a 6 sem o peso dividido por k, o ruído ao quadrado, o lobo de lado e o alongado do
 nariz: PRIMEIRO_HARMONICO, HARMONICO_MAIOR, EXPOENTE_DO_ASSENTO, LOBO_DO_ASSENTO, SORTEIOS_DO_CONTORNO, harmonico, fase e faixa; no teste, a
 distância à forma regular mais perto, desvioDaFormaRegular, curvasDoAssento, nelderMead, DESVIO_MINIMO, DESVIO_DOS_DEGRAUS e
-contornoDeAntes)
+contornoDeAntes; desde a segunda revisão do mesmo dia, o perfil da volta: Assento.mistura, Contorno.perfil, viesEm e o fatorDaVolta
+com o maisIngreme, ruidoDaVolta, valorDoNo, VIES_DA_VOLTA, RUIDO_DA_VOLTA, PASSO_DO_RUIDO e a tabela INGREME; o alvoLiso pela mistura; no
+teste, paralelismo, subida, semPerfil e PARALELISMO_MINIMO)
 ---
 # Os aeroportos (mod Ruínas, M4A1d)
 
@@ -820,16 +822,27 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   (`LOBO_DO_ASSENTO`). O harmônico 1 ficou de fora: r = R + a·cos(θ + φ) é o mesmo círculo com o centro deslocado (⛑ a revisão de
   09/10/2026: a primeira versão, os harmônicos de 1 a 4 com o peso dividido por k e a amplitude de 0,25, deixava a cauda e o nariz num
   círculo deslocado, a 0,2 a 0,5 bloco da forma regular mais perto; "Medido", o contorno). A largura da volta também muda com o ângulo
-  (outros harmônicos de 2 a 6: de 12 a 16,8, nunca mais íngreme que a de antes), e a distância entre um degrau e o outro varia em
-  volta. As fases ficam longe de 0 e 180 graus: a beira nunca é simétrica em volta do rumo (o espelho do disco, da cápsula, da
-  elipse). A beira só cresce porque, em volta do raio de base (de 0,85 a 1,25 dele, com a volta de 7,2 a 16,8), as cenas do mod Carros
-  cabiam pior ("Medido", o contorno). É a mesma conta para o `ChaoDaQueda` e para o mod Carros (o `alvoLiso`). O chão cru do 1.20.1
+  (outros harmônicos de 2 a 6: de 12 a 16,8 sem o perfil, abaixo). As fases ficam longe de 0 e 180 graus: a beira nunca é simétrica
+  em volta do rumo (o espelho do disco, da cápsula, da elipse). A beira só cresce porque, em volta do raio de base (de 0,85 a 1,25
+  dele, com a volta de 7,2 a 16,8), as cenas do mod Carros cabiam pior ("Medido", o contorno). **O perfil da volta** (⛑ a segunda
+  revisão de 09/10/2026, a trava de coerência: este doc dizia "a distância entre um degrau e o outro varia em volta", e a medida
+  desmentiu; ⚑ proposta do agente): com o smoothstep do mesmo k = d / largura em todo ângulo, o degrau j de um chão plano 5 acima
+  ficava na beira mais k_j vezes a largura, a beira empurrada para fora por uma fração quase constante, e os 5 degraus ficavam
+  aninhados e quase paralelos (o espaçamento entre vizinhos variando só de 7% a 10% em volta: uma plataforma em degraus com o contorno
+  de um blob). Agora o k de cada coluna passa pelo **viés do ângulo** (`Contorno.perfil` e `viesEm`: o viés de Schlick de 0,25 a 0,75,
+  outros harmônicos de 2 a 6; num ângulo a subida fica perto da beira, noutro perto do campo; `VIES_DA_VOLTA`, 0,25) e pelo **ruído da
+  coluna** (`ruidoDaVolta`: o ruído de valor nos nós de 32 blocos, pela semente da queda, vezes 0,2 × k(1 − k): pela coluna, não pelo
+  ângulo; `RUIDO_DA_VOLTA` e `PASSO_DO_RUIDO`), e a volta **alarga onde o viés junta os degraus** (`maisIngreme`: até ~1,6 vez, a volta
+  de 12 a ~27), para o viés não deixar a subida mais íngreme que o smoothstep na largura sem ele. A mistura (`Assento.mistura`) sobe
+  sempre ao longo do raio, fica entre o nível e o campo e vale 0 na beira e 1 no fim; o ruído deixa a subida até ~15% mais íngreme em
+  poucos pontos ("Medido", o contorno). É a mesma conta para o `ChaoDaQueda` e para o mod Carros (o `alvoLiso`). O chão cru do 1.20.1
   sai da densidade interpolada em **células de 4 × 4
   colunas** (`QuedasDoMundo.CELULA_DO_GERADOR`), e o de cada coluna nunca fica acima do canto mais alto da célula dela
   ([[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]): o nível do assento é o meio entre o mais alto e o mais baixo do chão cru
   nos cantos de cada célula com uma coluna no assento, e a queda só serve se nenhum canto fica a mais de **4** do nível (o corte e o
   aterro de **cada coluna** do assento até 4: a regra do estudo, a grade "variar ≤ 8", agora só debaixo do destroço principal), nenhum
-  nó da **volta** (os 12 blocos além do assento, a mistura smoothstep até o chão suavizado) a mais de **6** do nível, nenhuma coluna da
+  nó da **volta** (os 12 blocos além do assento, a mistura smoothstep até o chão suavizado; desde o contorno, de 12 a ~27 pelo ângulo,
+  e a mistura pelo perfil da volta) a mais de **6** do nível, nenhuma coluna da
   volta, no chão da queda, a mais de **6** dos cantos da célula dela (o corte e o aterro de cada coluna da volta até 6), e dois nós
   vizinhos do caminho, um deles a até 16 do núcleo e não os dois no assento, diferem até **8** (o campo desce ou sobe a encosta, mas
   não um penhasco). ⛑ 09/10/2026, a revisão: a primeira versão media o assento numa grade de 8 e a volta só nos nós de 16, e o par de
@@ -868,8 +881,9 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   lê a H2). Quem a lê: o `ChaoDaQueda` e o mod Carros. Guardado ("get, calcular fora, putIfAbsent"), e as
   quedas perto de cada região de 256, como os aeroportos.
 - **Os sorteios:** os sais próprios (`SAL_APROXIMACAO`, pela semente do aeroporto; `SAL_ERMO`, pela célula), nos canais 1600 a 1618 (o
-  1618, `C_ASSENTO`, desde o contorno irregular: os pesos e as fases da queda e, desde a revisão, o lado e o tamanho do lobo, 33
-  índices no mesmo canal; o rumo é o do lugar),
+  1618, `C_ASSENTO`, desde o contorno irregular: os pesos e as fases da queda e, desde a revisão, o lado e o tamanho do lobo; desde a
+  segunda revisão, depois deles, os do viés do perfil da volta e a semente do ruído da coluna: 49 índices no mesmo canal, os 33 de antes
+  sem mudar; o rumo é o do lugar),
   e os ruídos de coluna 1640 a 1642 (o sulco, a fuligem, a terra revirada), na tabela `QuedasDoMundo.CANAIS`: a faixa 1600-1649 estava
   livre (os aeroportos usam 1300-1399, a rotatória 1500-1549); o teste confere os pares e que nenhum canal é de outra tabela das Ruínas.
   O que é da queda (o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas) sai antes dos lugares, e cada lugar tem os
@@ -879,14 +893,14 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   m4a2-fg, o lugar A, do ermo, nunca é a H1 do lugar B) do `/dd aviao`; o `/dd aviao contar`, que diz também as quedas (desde
   09/10/2026, com as sorteadas da caixa por porte e por tipo); e o **`/dd aviao quedas RAIO NOME [corte]`** (09/10/2026: as quedas
   SORTEADAS a até 64.000 blocos sem visitar nada, só o chão cru, por porte, por tipo e por lugar, com os motivos de cada lugar recusado;
-  no relevo dos testes, a caixa de raio 32.000 pede ~4.100 medidas do chão cru das quedas e ~800 das pistas de terra, ~10 s, e o
-  "corte" mais ~6.100, ~12 s, desde a revisão do contorno do assento; a primeira versão dele, ~5.100 e ~7.500; antes dele, ~4.500 e
-  ~8.200: as sorteadas da caixa acham outros lugares) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
+  no relevo dos testes, a caixa de raio 32.000 pede ~4.400 medidas do chão cru das quedas e ~800 das pistas de terra, ~10 s, e o
+  "corte" mais ~5.800, ~12 s, desde a segunda revisão do contorno do assento (o perfil da volta); a revisão, ~4.100 e ~6.100; a
+  primeira versão dele, ~5.100 e ~7.500; antes dele, ~4.500 e ~8.200: as sorteadas da caixa acham outros lugares) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
   quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão de cada queda, diferentes: o
   **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteNasCelulas`, desde a revisão de 09/10/2026: o chão cru nos cantos
-  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.460 medidas
-  por queda no relevo dos testes desde o contorno do assento (eram ~1.540), 1 a cada ~18,5 colunas, ~3 s, do teco-teco ~470 ao jato
-  largo ~3.030, ~6 s, na thread do servidor;
+  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.420 medidas
+  por queda no relevo dos testes desde a segunda revisão do contorno do assento (a revisão, ~1.460; antes do contorno, ~1.540), 1 a
+  cada ~19,1 colunas, ~3 s, do teco-teco ~440 ao jato largo ~2.980, ~6 s, na thread do servidor;
   o que o jogo já mediu da queda, guardado, não conta de novo; o
   "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; desde a segunda
   medida do jogo, 09/10/2026, os dois de cada PEDAÇO, o "assento", a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, e o
@@ -939,6 +953,12 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   do contorno ainda era um círculo, só que deslocado (o harmônico 1 só translada), e na conta mais seções soltas ficavam de pé ou na
   ponta de uma haste (a deriva em T do turbo-hélice de lado, com o profundor de pé, ~7,3 blocos; a cabine e a cauda dos pequenos de
   lado). As duas correções foram refeitas ("Medido", o contorno; [[13-os-avioes]], "Medido", as seções soltas); as fotos de novo decidem.
+- ⛑ A segunda revisão do mesmo dia (a trava de coerência de novo: o que a revisão afirmava, a medida desmentiu): os degraus da volta
+  continuavam ANÉIS, só que com a forma de um blob (o mesmo k em todo ângulo: aninhados e quase paralelos, o espaçamento variando de
+  7% a 10% em volta; o contorno dizia "um anel não repete o outro"), e as seções soltas deitadas ainda ficavam equilibradas numa ponta
+  pelo ruído do giro (a cabine do teco-teco virada na ponta de uma haste, as caudas viradas em pé sobre a deriva). As correções: o
+  perfil da volta ("Como funciona", "O chão"; "Medido", o contorno) e a seção solta acomodada ([[13-os-avioes]], "As seções soltas
+  ficam deitadas"); as fotos de novo decidem.
 
 ### Medido (na conta, QuedasDoMundoTest, 09/10/2026: a regra dos assentos depois da revisão, e o teto do campo; o chão é o de RELEVO, calibrado pelo jogo, e o suave de antes ao lado)
 Os mundos do FerroviasTest (11, 22 e 33: 98,3 × 98,3 km cada, 9.664 km², com os vulcões, a malha ferroviária, os aeroportos e as
@@ -1012,6 +1032,22 @@ a 16,8 achavam lugar do mesmo jeito (o ermo 96,4%, a aproximação 91,1%), mas o
 volta mais íngreme faziam as cenas do mod Carros caberem pior e o plano de um jato largo pedir 991 medidas em vez de 538
 ([[13-os-avioes]], "Medido", o contorno): a beira passou a só crescer, e a volta, a só alargar.
 
+### Medido (na conta, QuedasDoMundoTest, 09/10/2026: a segunda revisão do contorno, o perfil da volta)
+O mesmo teste e as mesmas 167 quedas (o perfil não muda a beira: os sorteios dele vêm depois dos de antes no canal 1618). ⛑ A trava
+de coerência: a tabela acima e o `Contorno` diziam que os degraus da volta "não ficam paralelos à beira, e um anel não repete o
+outro", e a revisão de quem conferiu mediu o contrário (o espaçamento entre degraus vizinhos de um chão plano 5 acima variando só
+de 7% a 10% em volta: degraus aninhados e quase paralelos, a beira empurrada para fora). A medida nova é o **paralelismo**
+(`paralelismo`: a variação em volta, o desvio padrão sobre a média em 72 raios, do espaçamento entre cada par de degraus vizinhos, da
+beira ao 5º, a média dos 5 pares), com a prova da mesma volta sem o perfil (`semPerfil`).
+
+| o quê | medida |
+|---|---|
+| os degraus da volta (o `oAssentoNaoERedondoNemAVoltaFazAneis`, 167 quedas) | **a variação do espaçamento em volta, a média dos 5 pares, de 0,210 a 0,316 (a mediana 0,26)**: a cauda de 0,224 a 0,301, a queda inteira de 0,210 a 0,313, o nariz de 0,219 a 0,313, a barriga de 0,230 a 0,316; o par mais paralelo (o do meio: o viés de Schlick move o meio da subida, e os dois degraus do meio andam juntos) de 0,074 a 0,146. O limite do teste (⚑ proposta do agente): a média ao menos 0,2 em toda queda. **A prova: a mesma volta sem o perfil (o mesmo k em todo ângulo, a da revisão), de 0,063 a 0,101 (a mediana 0,081): reprova as 167.** A volta sobe sempre ao longo do raio (o maior que ela desce, 0,000, em 72 raios de 0,05 em 0,05 bloco); a maior inclinação dela vezes a largura sem o perfil, de 1,54 a 1,73 (a mediana 1,62; o smoothstep de antes, 1,5: o ruído da coluna deixa até ~15% mais íngreme em poucos pontos). A volta de 12 a ~27,1 (a largura alarga onde o viés junta os degraus). A beira e os degraus longe da forma regular mais perto: a beira como antes (a cauda de 1,08 a 2,08 blocos); o degrau mais regular, a cauda de 1,25 a 3,11, a queda inteira de 0,98 a 3,13, o nariz de 1,40 a 3,03, a barriga de 1,29 a 5,16 (mais longe que antes: cada degrau tem a forma dele). O espelho da volta de 0,076 a 0,306 |
+| quantas acham lugar (o `aRegraDosAssentosAchaLugarParaTodoPorte`) | o ermo **452 de 472 (95,8%; a revisão, 96,0%)**: o teco-teco 95%, o bimotor 94%, o turbo-hélice 97%, o jato regional 99%, o médio 93%, o largo 100%; a queda inteira 94%, a barriga 97%, o nariz 96%, a cauda 100%. A aproximação **384 de 428 (89,7%; 90,0%)**: o jato largo 90%, o médio 88%, o regional 91%, o teco-teco 86%, o turbo-hélice 92%; a queda inteira 90%, a barriga 86%, o nariz 93%, a cauda 92%. O "chao_assento" recusa 2.222 de 2.892 lugares no ermo e o "chao_volta", 118. Os morros, 46 de 50 (como antes) |
+| o teto de cada coluna (o `oCorteDeCadaColunaTemTeto` e a superfície de 247 quedas) | o assento até 4 (o teto 4), a volta até 5 (o teto 6), o campo até 3 (o teto 3), no relevo e no serrilhado; nenhuma coluna além do teto |
+| o custo | a conferência do lugar **~588 medidas do chão cru por queda sorteada no ermo e ~779 na aproximação** (a revisão, ~555 e ~734: a volta mais larga onde o viés junta os degraus); o chão inteiro de cada queda ~1.422 (a revisão, ~1.456), o pior chunk do `ChaoDaQueda` 37 (~75 ms; no serrilhado, 126); o `/dd aviao quedas 32000`: 8 de 9 achadas, 4.387 medidas das quedas e 790 das pistas de terra (~10 s) e, com o "corte", mais 5.847 (~12 s); o chunk que monta o plano das cenas até 768 (~1,5 s; [[13-os-avioes]]) |
+| a ordem dos chunks e o determinismo | 918 chunks iguais; o ruído da coluna é só de somas, produtos e do embaralhar dos inteiros, e a tabela do `maisIngreme` é contada uma vez com somas e produtos (a mesma conta em toda máquina) |
+
 ### O que o dono decide
 - As taxas (15% e 13%), as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo: proposta do agente.
 - **A regra do chão** (a trava de coerência, 09/10/2026; ⚑ a troca é proposta do agente, para o dono julgar pelas fotos): este
@@ -1057,6 +1093,16 @@ volta mais íngreme faziam as cenas do mod Carros caberem pior e o plano de um j
     mais lugares (no relevo, o ermo de 96,6% para 96,0% e a aproximação de 91,1% para 90,0%; todo porte e todo tipo a 86% ou mais) e a
     conferência do lugar mede mais (~555 medidas do chão cru por queda sorteada no ermo e ~734 na aproximação; eram ~494 e ~711).
     Voltar ao redondo é uma linha (o contorno null no `medirComAssento`: a `Regra.ASSENTOS_REDONDOS`, que ficou para a medida).
+  - **O perfil da volta** (a segunda revisão de 09/10/2026; ⚑ proposta do agente, para o dono julgar pelas fotos de novo): os degraus
+    da volta saíam como anéis paralelos à beira, só que com a forma de um blob. Agora a subida fica perto da beira num ângulo e perto do
+    campo noutro (o viés de 0,25 a 0,75, os harmônicos de 2 a 6), com um ruído lento pela coluna (±0,2, nos nós de 32), e a volta alarga
+    onde o viés junta os degraus (de 12 a ~27): o espaçamento entre degraus vizinhos varia ~26% em volta (era ~8%). As escolhas: o viés
+    (0,25), o ruído (0,2 e 32), o alargar pelo viés e o limite do teste (0,2). As alternativas medidas e recusadas: o viés de 0,15 sem
+    alargar (a variação ~0,16, perto da de antes num desenho de cima) e o de 0,25 sem alargar (~0,22, mas a subida até 2 vezes mais
+    íngreme que o smoothstep de antes); o ruído de 0,3 (a subida ~24% mais íngreme em poucos pontos, sem ganhar variação). O preço: a
+    volta mais larga num lado recusa um pouco mais de lugar (o ermo de 96,0% para 95,8%, a aproximação de 90,0% para 89,7%) e a
+    conferência do lugar mede ~6% mais (~588 e ~779 por queda sorteada); o ruído deixa a subida até ~15% mais íngreme em poucos pontos.
+    Voltar à volta sem o perfil é o viés e o ruído 0 (o `VIES_DA_VOLTA` e o `RUIDO_DA_VOLTA`; o `semPerfil` do teste).
   Voltar à do estudo é uma linha (o `Regra.ASSENTOS` do construtor público da QuedasDoMundo); a do estudo e a dos assentos sem o teto do
   campo continuam no código, para a medida. O jogo mediu a regra dos assentos em 09/10/2026 (o teste_m4t: 12 de 15 achadas, "Medido no
   jogo"), antes do teto do campo; as fotos dizem se o assento e o campo deitado no chão ficam naturais (o roteiro m4a2-fg, no
@@ -1091,7 +1137,11 @@ volta mais íngreme faziam as cenas do mod Carros caberem pior e o plano de um j
   `Assento.voltaEm`), ou as fases dos harmônicos ficaram simétricas, ou o harmônico 1 voltou (só desloca o círculo), ou a amplitude
   caiu; o `oAssentoNaoERedondoNemAVoltaFazAneis` pega (a distância da beira e de cada degrau da volta à forma regular mais perto, o
   círculo, a elipse e a cápsula de centro livre; e o espelho em volta do rumo), e o "assento" do `/dd aviao quedas` diz a beira e a
-  volta de cada queda (a menor e a maior: no disco redondo de antes, iguais).
+  volta de cada queda (a menor e a maior: no disco redondo de antes, iguais). **Os degraus da volta em cascas paralelas à beira** (a
+  segunda revisão de 09/10/2026): o perfil da volta deixou de valer (o `alvoLiso` voltou ao smoothstep do mesmo k, sem o
+  `Assento.mistura`, ou o `VIES_DA_VOLTA` e o `RUIDO_DA_VOLTA` foram a 0); o mesmo teste pega pelo paralelismo (o espaçamento entre
+  degraus vizinhos variando menos de 0,2 em volta), e um poço ou um calombo na volta (o ruído rápido demais, o `PASSO_DO_RUIDO` pequeno)
+  pela subida.
 - **Um chunk lento perto de uma queda:** o teto do campo mede o chão cru sob demanda (os cantos das células do chunk e as colunas que
   eles não certificam, ~2 ms cada, na geração do chunk); no relevo dos testes, o `ChaoDaQueda` pede no pior chunk ~40 medidas (~80
   ms) e, no serrilhado, ~130 (~250 ms). Mas o chunk que MONTA O PLANO das cenas (o primeiro que chega a 2 blocos da queda: o
@@ -1100,8 +1150,9 @@ volta mais íngreme faziam as cenas do mod Carros caberem pior e o plano de um j
   (~0,3 s), do teco-teco ~41 (até 89) ao jato largo ~320, e **até ~695 num jato largo (~1,4 s)**; no serrilhado, até ~905 (~1,8 s);
   desde o contorno do assento (09/10/2026), ~137 em média e até ~687 nos dois (o assento que encolhia levava um jato largo a ~1.011,
   ~2 s); desde a revisão do contorno (o mesmo dia), ~141 em média e até ~891 no relevo (~1,8 s: um jato largo da aproximação que o
-  assento maior mandou para outro lugar, num chão mais áspero, com o destroçado tentado de novo) e ~672 no serrilhado: o teste
-  reprova acima de 950 (era 800). É
+  assento maior mandou para outro lugar, num chão mais áspero, com o destroçado tentado de novo) e ~672 no serrilhado, e o teto do teste
+  passou a 950; desde a segunda revisão (o mesmo dia: o perfil da volta e a seção solta acomodada), ~146 em média e até ~768 no relevo
+  (~1,5 s, um jato largo da queda inteira) e ~744 no serrilhado: o teste reprova acima de 800 de novo. É
   uma vez por queda (uma a cada ~340 a 550 km²), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
   da queda: o teste confere). Se o jogo mostrar mais, o relevo do lugar varia mais que 6 numa célula em muitas colunas (a encosta
   íngreme, os dentes das serras): as "medidas_do_chao_cru_do_campo" de cada queda do `/dd aviao contar` dizem quantas ela já tinha
@@ -1132,7 +1183,10 @@ volta mais íngreme faziam as cenas do mod Carros caberem pior e o plano de um j
 - Um raio novo de assento (uma família nova, um tipo novo): o `segmentoDoAssento` cobre a cena que precisa de chão plano no mod Carros
   ([[13-os-avioes]]); o resto do campo segue o chão. O contorno só faz crescer a forma de base (o assento menor que ela fez as cenas
   caberem pior: "Medido", o contorno); um tipo novo que desliza ganha o alongado dele (`ALONGADO_ATRAS`), o que cai do céu, o lobo
-  (`LOBO_DO_ASSENTO`), e o `oAssentoNaoERedondoNemAVoltaFazAneis` confere a forma (a distância à forma regular mais perto).
+  (`LOBO_DO_ASSENTO`), e o `oAssentoNaoERedondoNemAVoltaFazAneis` confere a forma (a distância à forma regular mais perto) e os degraus
+  da volta (o paralelismo e a subida). Um perfil novo da volta (outro viés, outro ruído) sobe sempre ao longo do raio só se o termo do
+  ruído fica abaixo da subida mais lenta do viés na volta mais larga (a conta do `VIES_DA_VOLTA`); a mistura fica entre o nível e o
+  campo, e o teto de cada coluna da volta continua conferido no lugar.
 
 ## O que esta rodada decidiu e difere do estudo (proposta do agente; a trava de coerência)
 

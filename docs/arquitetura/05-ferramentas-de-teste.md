@@ -512,12 +512,12 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     de cada PEDAÇO, o "assento", a "volta" e o "campo", com o "teto_da_regra" de cada um, 4, 6 e 3; o "corte_aterro" da caixa junta os
     de todas, o maior de cada pedaço, com as "medidas_do_chao_cru"; ⛑ a revisão de 09/10/2026: era o maior a cada 8, 1 de 64 colunas,
     um piso que tendia a não ver o maior); o tempo (a conta e o corte) e os motivos do jogo todo. O CUSTO é o do chão cru (~2 ms cada
-    medida): a caixa de raio 32.000 (64 × 64 km), no relevo dos testes, ~4.100 medidas das quedas e ~800 dos sítios das pistas de terra
-    (~10 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 9 sorteadas, 8 achadas), e o "corte" mais ~6.100 (~12 s; o chão inteiro de
-    cada queda, o núcleo e a borda, uma medida a cada ~18,6 colunas: ~1.460 por queda no relevo dos testes, ~3 s, do teco-teco ~470 ao
-    jato largo ~3.020, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto; desde a revisão do contorno irregular do
-    assento, 09/10/2026: a primeira versão dele, ~5.100, ~7.500 e ~1.460; antes dele, ~4.500, ~8.200 e ~1.540; a caixa muda com o lugar
-    que cada sorteada acha). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
+    medida): a caixa de raio 32.000 (64 × 64 km), no relevo dos testes, ~4.400 medidas das quedas e ~800 dos sítios das pistas de terra
+    (~10 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 9 sorteadas, 8 achadas), e o "corte" mais ~5.800 (~12 s; o chão inteiro de
+    cada queda, o núcleo e a borda, uma medida a cada ~19,1 colunas: ~1.420 por queda no relevo dos testes, ~3 s, do teco-teco ~440 ao
+    jato largo ~2.980, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto; desde a segunda revisão do contorno
+    irregular do assento, o perfil da volta, 09/10/2026: a revisão, ~4.100, ~6.100 e ~1.460; a primeira versão dele, ~5.100, ~7.500 e
+    ~1.460; antes dele, ~4.500, ~8.200 e ~1.540; a caixa muda com o lugar que cada sorteada acha). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
     e, com o "corte", de cada pedaço o maior nos cantos e o teto por coluna, com o da regra: "o assento 4 e 4 (a regra, até 4), a volta
     4 e 5 (até 6), o campo 2 e 3 (até 3)").
 - As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):

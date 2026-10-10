@@ -67,7 +67,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * - o assento não é redondo e a volta não faz anéis (desde as fotos do jogo de 09/10/2026: o contorno irregular, sem espelho em volta
  *   do rumo; desde a revisão do mesmo dia, a beira e os degraus da volta longe da forma regular mais perto, o círculo, a elipse e a
  *   cápsula de centro livre; oAssentoNaoERedondoNemAVoltaFazAneis, com a prova do assento redondo de antes, do círculo deslocado e do
- *   contorno da primeira versão);
+ *   contorno da primeira versão; desde a segunda revisão do mesmo dia, os degraus da volta não paralelos, o espaçamento entre vizinhos
+ *   variando em volta, com a prova da volta sem o perfil, e a volta subindo sempre ao longo do raio);
  * - a H1 no cone da faixa (desde a revisão de 09/10/2026: nenhuma mais torta que o canto da faixa do estudo, 20,6 graus);
  * - o CHÃO DOS TESTES É O DO JOGO (desde 09/10/2026: o chão é o RelevoDeMentira, calibrado pelo jogo; no chão suave de antes, a regra do
  *   estudo achava lugar para toda queda, e no jogo 5 de 8 ficaram sem lugar): a regra do estudo no chão daqui dá a ordem do jogo, e no
@@ -1668,6 +1669,12 @@ class QuedasDoMundoTest {
 	static final double DESVIO_MEDIANO = 0.08;
 	/** Os degraus da volta num chão plano 5 acima do nível (a superfície planejada arredondada: o nível mais 1, mais 2... mais 5). */
 	static final int DEGRAUS_DA_VOLTA = 5;
+	/**
+	 * O PARALELISMO MÍNIMO dos degraus da volta (a segunda revisão de 09/10/2026; ⚑ proposta do agente): a variação em volta do
+	 * espaçamento entre degraus vizinhos (paralelismo: o desvio padrão sobre a média, a média dos 5 pares) ao menos isto em toda queda.
+	 * Os degraus paralelos à beira (a volta sem o perfil, o mesmo k em todo ângulo) ficam na variação da largura da volta, até ~0,10.
+	 */
+	static final double PARALELISMO_MINIMO = 0.2;
 
 	/** O primeiro r de 'de' a 'ate' em que f(r) passa de 0 (f cresce ao longo do raio), pela bisseção; 'ate' se não passa. */
 	static double cruza(java.util.function.DoubleUnaryOperator f, double de, double ate) {
@@ -1705,8 +1712,9 @@ class QuedasDoMundoTest {
 	/**
 	 * As CURVAS de um assento, em RAIOS_DO_CONTORNO raios a partir do centro dele (o ângulo θ a partir do rumo da queda 'd'), {x, z}
 	 * seguidos: a BEIRA (o raio em que a conta sai do assento, Assento.alem) e os DEGRAUS_DA_VOLTA degraus da superfície planejada num chão
-	 * plano 5 acima do nível (o arredondado sobe de 1 onde o smoothstep da volta passa de (j + 0,5) / 5: a beira mais k_j vezes a largura
-	 * da volta naquele ângulo, Assento.voltaEm). A conta é a do alvoLiso (o que o ChaoDaQueda escreve), sem o serrilhado dos blocos.
+	 * plano 5 acima do nível (o arredondado sobe de 1 onde a mistura da volta, Assento.mistura, passa de (j − 0,5) / 5; sem o perfil da
+	 * volta, a beira mais k_j vezes a largura da volta naquele ângulo). A conta é a do alvoLiso (o que o ChaoDaQueda escreve), sem o
+	 * serrilhado dos blocos; a mistura sobe sempre ao longo do raio (aVoltaSobeSempre), e a bisseção acha o degrau.
 	 */
 	static double[][] curvasDoAssento(QuedasDoMundo.Assento a, double[] d) {
 		double[] c = a.centro();
@@ -1719,13 +1727,81 @@ class QuedasDoMundoTest {
 			double ux = d[0] * Math.cos(th) - d[1] * Math.sin(th);
 			double uz = d[1] * Math.cos(th) + d[0] * Math.sin(th);
 			for (int j = 0; j <= DEGRAUS_DA_VOLTA; j++) {
-				double k = j == 0 ? 0 : smoothstepInverso((j - 0.5) / DEGRAUS_DA_VOLTA);
-				double r = cruza(t -> a.alem(c[0] + ux * t, c[1] + uz * t) - k * a.voltaEm(c[0] + ux * t, c[1] + uz * t), 0, longe);
+				double alvo = (j - 0.5) / DEGRAUS_DA_VOLTA;
+				double r = j == 0 ? cruza(t -> a.alem(c[0] + ux * t, c[1] + uz * t), 0, longe)
+						: cruza(t -> a.mistura(c[0] + ux * t, c[1] + uz * t) - alvo, 0, longe);
 				curvas[j][2 * i] = c[0] + ux * r;
 				curvas[j][2 * i + 1] = c[1] + uz * r;
 			}
 		}
 		return curvas;
+	}
+
+	/**
+	 * O PARALELISMO dos degraus da volta (a segunda revisão de 09/10/2026): para cada par de curvas vizinhas (a beira e o 1º degrau, o 1º e
+	 * o 2º... o 4º e o 5º: curvasDoAssento), o coeficiente de variação, em volta, do espaçamento entre elas ao longo de cada raio (o desvio
+	 * padrão sobre a média, nos RAIOS_DO_CONTORNO raios); {a média dos pares, o menor, o maior}. Os degraus paralelos à beira (o mesmo k em
+	 * todo ângulo) dão a variação da largura da volta só (~0,08); 0, os anéis concêntricos de um disco.
+	 */
+	static double[] paralelismo(QuedasDoMundo.Assento a, double[] d) {
+		double[][] cv = curvasDoAssento(a, d);
+		double[] c = a.centro();
+		int n = RAIOS_DO_CONTORNO;
+		double soma = 0;
+		double menor = Double.MAX_VALUE;
+		double maior = 0;
+		for (int j = 0; j < cv.length - 1; j++) {
+			double s = 0;
+			double s2 = 0;
+			for (int i = 0; i < n; i++) {
+				double r1 = Math.hypot(cv[j][2 * i] - c[0], cv[j][2 * i + 1] - c[1]);
+				double r2 = Math.hypot(cv[j + 1][2 * i] - c[0], cv[j + 1][2 * i + 1] - c[1]);
+				s += r2 - r1;
+				s2 += (r2 - r1) * (r2 - r1);
+			}
+			double m = s / n;
+			double cvj = Math.sqrt(Math.max(0, s2 / n - m * m)) / m;
+			soma += cvj;
+			menor = Math.min(menor, cvj);
+			maior = Math.max(maior, cvj);
+		}
+		return new double[] {soma / (cv.length - 1), menor, maior};
+	}
+
+	/**
+	 * A VOLTA SOBE SEMPRE ao longo do raio (a segunda revisão: o perfil da volta não faz poço nem calombo num chão plano): em
+	 * RAIOS_DO_CONTORNO raios, a mistura de 0,05 em 0,05 bloco da beira ao fim da volta; {o maior quanto ela desce entre dois passos (0: só
+	 * sobe), a maior inclinação dela vezes a largura da volta SEM O PERFIL naquele ângulo (semPerfil: a do smoothstep de antes, 1,5)}.
+	 */
+	static double[] subida(QuedasDoMundo.Assento a, double[] d) {
+		double[] c = a.centro();
+		double[] fx = a.faixas();
+		double longe = fx[1] + fx[3] + 2;
+		double desce = 0;
+		double inclinacao = 0;
+		QuedasDoMundo.Assento sem = a.contorno() == null ? a
+				: new QuedasDoMundo.Assento(a.x0(), a.z0(), a.x1(), a.z1(), a.raio(), a.volta(), a.nivel(), semPerfil(a.contorno()));
+		for (int i = 0; i < RAIOS_DO_CONTORNO; i++) {
+			double th = 2 * Math.PI * i / RAIOS_DO_CONTORNO;
+			double ux = d[0] * Math.cos(th) - d[1] * Math.sin(th);
+			double uz = d[1] * Math.cos(th) + d[0] * Math.sin(th);
+			double antes = 0;
+			double r0 = cruza(t -> a.alem(c[0] + ux * t, c[1] + uz * t), 0, longe);
+			double largura = sem.voltaEm(c[0] + ux * (r0 + 0.01), c[1] + uz * (r0 + 0.01));
+			for (double t = r0; t <= longe; t += 0.05) {
+				double m = a.mistura(c[0] + ux * t, c[1] + uz * t);
+				desce = Math.max(desce, antes - m);
+				inclinacao = Math.max(inclinacao, (m - antes) / 0.05 * largura);
+				antes = m;
+			}
+		}
+		return new double[] {desce, inclinacao};
+	}
+
+	/** O mesmo contorno sem o perfil da volta (a volta da primeira revisão: o mesmo k em todo ângulo; a prova do paralelismo). */
+	static QuedasDoMundo.Contorno semPerfil(QuedasDoMundo.Contorno k) {
+		return new QuedasDoMundo.Contorno(k.dx(), k.dz(), k.ar(), k.br(), k.faixaR(), k.irregular(), k.expoente(), k.av(), k.bv(), k.faixaV(),
+				k.irregularDaVolta(), k.atras(), k.frente(), k.lobo(), k.loboC(), k.loboS(), k.ap(), k.bp(), k.faixaP(), 0, k.sal(), 0);
 	}
 
 	/** O mínimo de f pelo simplex de Nelder e Mead, a partir de x0 com os passos dados: {o ponto..., o valor}. */
@@ -1954,7 +2030,7 @@ class QuedasDoMundoTest {
 		}
 		double[] atras = {0.3, 0.2, 0, 0};
 		return new QuedasDoMundo.Contorno(dir[0], dir[1], ar, br, QuedasDoMundo.faixa(ar, br), 0.25, 1, av, bv, QuedasDoMundo.faixa(av, bv), 0.4,
-				atras[tipo.ordinal()], 0, 0, 1, 0);
+				atras[tipo.ordinal()], 0, 0, 1, 0, new double[4], new double[4], new double[] {0, 1}, 0, 0, 0);
 	}
 
 	/**
@@ -1972,7 +2048,13 @@ class QuedasDoMundoTest {
 	 *   revisão), o espelho, as faixas da beira e da volta; e quantas acham lugar (a regra do jogo contra a de antes; o
 	 *   aRegraDosAssentosAchaLugarParaTodoPorte confere o porte e o tipo);
 	 * - as provas: no assento redondo de antes, toda queda reprova (o desvio 0); um círculo perfeito deslocado 1,5 bloco de lado reprova; e o
-	 *   contorno de antes da revisão (contornoDeAntes, nas mesmas quedas) reprova em quase toda queda, e em toda cauda.
+	 *   contorno de antes da revisão (contornoDeAntes, nas mesmas quedas) reprova em quase toda queda, e em toda cauda;
+	 * - desde a segunda revisão do mesmo dia (⛑ a trava de coerência: o Contorno dizia "um anel não repete o outro", e os degraus ficavam
+	 *   aninhados e quase paralelos, o espaçamento entre vizinhos variando de 7% a 10% em volta), os DEGRAUS NÃO PARALELOS: na regra do
+	 *   jogo, a variação em volta do espaçamento entre degraus vizinhos (paralelismo, a média dos 5 pares: a beira e o 1º degrau... o 4º e o
+	 *   5º) ao menos PARALELISMO_MINIMO em toda queda, e a VOLTA SOBE SEMPRE ao longo do raio (subida: nenhum poço nem calombo do perfil
+	 *   num chão plano); impressas a maior inclinação da volta vezes a largura sem o perfil (o smoothstep de antes, 1,5); a prova: a mesma
+	 *   volta sem o perfil (semPerfil: o mesmo k em todo ângulo) reprova em toda queda.
 	 * O mesmo assento dá o chão do ChaoDaQueda e o que o mod Carros lê (Queda.alvoLiso: a mesma conta); o teto de cada coluna do assento,
 	 * da volta e do campo é o do oCorteDeCadaColunaTemTeto e do regraDosAssentos, com o contorno.
 	 */
@@ -1983,6 +2065,7 @@ class QuedasDoMundoTest {
 		Map<String, Integer> quantas = new TreeMap<>();
 		StringBuilder t = new StringBuilder();
 		List<Queda> doJogo = null;
+		int[] paralelasSemPerfil = new int[2];
 		for (QuedasDoMundo.Regra regra : List.of(QuedasDoMundo.Regra.ASSENTOS, QuedasDoMundo.Regra.ASSENTOS_REDONDOS)) {
 			QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(QuedasDoMundoTest::chao), desgasteVazio, regra);
 			List<Queda> qs = quedasDoTeto(qm, null);
@@ -2010,6 +2093,28 @@ class QuedasDoMundoTest {
 				}
 				if (m[0] < ESPELHO_MINIMO || m[1] < ESPELHO_MINIMO) {
 					p.add(String.format(Locale.ROOT, "%s: o espelho da beira %.4f e o da volta %.4f", q, m[0], m[1]));
+				}
+				if (regra == QuedasDoMundo.Regra.ASSENTOS) {
+					// os degraus da volta não paralelos e a volta subindo sempre (a segunda revisão); a prova, a mesma volta sem o perfil
+					double[] pa = paralelismo(a, q.direcao());
+					double[] sb = subida(a, q.direcao());
+					double[] semP = paralelismo(new QuedasDoMundo.Assento(a.x0(), a.z0(), a.x1(), a.z1(), a.raio(), a.volta(), a.nivel(), semPerfil(a.contorno())),
+							q.direcao());
+					medidas.computeIfAbsent(tp + " o espaçamento dos degraus vizinhos, a variação em volta (a média dos 5 pares)", k -> new ArrayList<>()).add(pa[0]);
+					medidas.computeIfAbsent(tp + " o par de degraus mais paralelo (a variação em volta)", k -> new ArrayList<>()).add(pa[1]);
+					medidas.computeIfAbsent("sem o perfil da volta, a variação em volta (a média dos 5 pares)", k -> new ArrayList<>()).add(semP[0]);
+					medidas.computeIfAbsent("sem o perfil da volta, o par mais variado", k -> new ArrayList<>()).add(semP[2]);
+					medidas.computeIfAbsent("a volta desce (a mistura, entre dois passos de 0,05)", k -> new ArrayList<>()).add(sb[0]);
+					medidas.computeIfAbsent("a maior inclinação da volta vezes a largura (o smoothstep de antes, 1,5)", k -> new ArrayList<>()).add(sb[1]);
+					if (pa[0] < PARALELISMO_MINIMO) {
+						p.add(String.format(Locale.ROOT, "%s: os degraus da volta quase paralelos (a variação do espaçamento em volta, %.3f na média dos pares; o "
+								+ "mínimo %.2f)", q, pa[0], PARALELISMO_MINIMO));
+					}
+					if (sb[0] > 1e-9) {
+						p.add(String.format(Locale.ROOT, "%s: a volta desce %.4f ao longo de um raio (um poço ou um calombo no chão plano)", q, sb[0]));
+					}
+					paralelasSemPerfil[0] += semP[0] < PARALELISMO_MINIMO ? 1 : 0;
+					paralelasSemPerfil[1]++;
 				}
 				// a beira e a volta, sobre o raio e a volta de antes: o menor e o maior de cada tipo
 				double[] fx = a.faixas();
@@ -2068,12 +2173,15 @@ class QuedasDoMundoTest {
 		double[] circulo = desvioDaFormaRegular(deslocado);
 		System.out.printf(Locale.ROOT, "[medida] o contorno do assento (o relevo, %d raios; o limite do desvio da beira, o maior de %.2f bloco e %.2f do raio de "
 				+ "base, e o dos degraus, de %.2f e %.2f; a meta da mediana, %.2f): %s; o contorno de antes da revisão nas mesmas quedas: %d de %d reprovadas (as caudas, "
-				+ "%d de %d), o desvio da beira de %.3f a %.3f (a mediana %.3f); o círculo deslocado 1,5: %.4f%n", RAIOS_DO_CONTORNO, DESVIO_MINIMO[0],
-				DESVIO_MINIMO[1], DESVIO_DOS_DEGRAUS[0], DESVIO_DOS_DEGRAUS[1], DESVIO_MEDIANO, t, reprovadas, doJogo.size(), caudasReprovadas, caudas,
-				naFracao(deAntes, 0), naFracao(deAntes, 0.999), naFracao(deAntes, 0.5), circulo[0]);
+				+ "%d de %d), o desvio da beira de %.3f a %.3f (a mediana %.3f); o círculo deslocado 1,5: %.4f; a volta sem o perfil (a primeira revisão), os "
+				+ "degraus quase paralelos em %d de %d (o mínimo da variação, %.2f)%n", RAIOS_DO_CONTORNO, DESVIO_MINIMO[0], DESVIO_MINIMO[1], DESVIO_DOS_DEGRAUS[0],
+				DESVIO_DOS_DEGRAUS[1], DESVIO_MEDIANO, t, reprovadas, doJogo.size(), caudasReprovadas, caudas, naFracao(deAntes, 0), naFracao(deAntes, 0.999),
+				naFracao(deAntes, 0.5), circulo[0], paralelasSemPerfil[0], paralelasSemPerfil[1], PARALELISMO_MINIMO);
 		List<String> doJogoP = problemas.get("assentos");
 		assertTrue(doJogoP.isEmpty(), doJogoP.size() + " assentos com cara de padrão: " + doJogoP.subList(0, Math.min(10, doJogoP.size())));
 		assertTrue(quantas.get("assentos") > 100, "poucas quedas: " + quantas);
+		// a prova do paralelismo: a mesma volta sem o perfil (o mesmo k em todo ângulo, a primeira revisão) reprova em toda queda
+		assertEquals(paralelasSemPerfil[1], paralelasSemPerfil[0], "a volta sem o perfil passou em alguma queda (os degraus paralelos)");
 		// as provas: o assento redondo de antes reprova em toda queda (a forma regular), o círculo deslocado reprova, e o contorno de antes da
 		// revisão reprova em toda cauda e em quase toda queda
 		long regulares = problemas.get("assentos_redondos").stream().filter(k -> k.contains("da forma regular mais perto")).count();
