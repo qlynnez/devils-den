@@ -38,7 +38,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * alcance da planta do aeroporto (Sitio.alcance: a cerca, as luzes de aproximação até 150 ou 300 além da cabeceira, + 2, e a MISTURA
  * de 48): a queda nunca derruba uma luz de aproximação nem mexe no chão da planta, e a planta nunca a lê (os acidentes da própria
  * planta ficam no corredor dela, a até 60 da cerca: a crítica, 7). A família é a do aeroporto (os portes do acidente da planta).</li>
- * <li>H2, O ERMO ({@link Onde#ERMO}): numa grade própria de CELULA_ERMO (8.192) com CHANCE_ERMO (13%: ~1 a cada 516 km²), o destroço
+ * <li>H2, O ERMO ({@link Onde#ERMO}): numa grade própria de CELULA_ERMO (8.192) com CHANCE_ERMO (26%, o dobro do estudo pela decisão do
+ * dono de 09/10/2026: ~1 sorteada a cada 258 km²), o destroço
  * principal sorteado dentro da célula (a MARGEM_DO_ERMO da borda: duas quedas de células vizinhas nunca se encostam), em qualquer
  * rumo; longe de tudo. A família, qualquer uma, com os jatos grandes mais raros.</li>
  * </ul>
@@ -162,9 +163,16 @@ public final class QuedasDoMundo {
 	// ------------------------------------------------------------------------------------- proposta do agente
 	/** H1: os aeroportos com a queda na linha de aproximação ou de decolagem (o estudo, 4.2: 15%). */
 	static final double CHANCE_APROXIMACAO = 0.15;
-	/** H2: a grade do ermo e a chance de cada célula (o estudo: 8.192 × 8.192 com 13%, ~1 a cada 516 km²). */
+	/**
+	 * H2: a grade do ermo e a chance de cada célula. O estudo: 8.192 × 8.192 com 13%, ~1 a cada 516 km². O DONO, 09/10/2026 ("Mais
+	 * comuns", docs/design/01-capitulo-1-ambientacao.md, "As pistas de terra e as quedas vistas pelo dono"): o dobro, 26%, ~1 sorteada a
+	 * cada 258 km². A célula ficou a mesma (o dobro pela chance, e não por uma grade menor): a margem de 800, a distância da H1 e a da pista
+	 * de terra não mudam, uma queda por célula continua, e as sorteadas de antes continuam sorteadas, com os mesmos sorteios (o dado delas
+	 * abaixo de 13%; o lugar só muda na que fugia de uma pista de terra que sumiu, a metade das pistas do mesmo dia); as novas são as
+	 * células com o dado de 13% a 26%.
+	 */
 	public static final int CELULA_ERMO = 8192;
-	static final double CHANCE_ERMO = 0.13;
+	static final double CHANCE_ERMO = 0.26;
 	/** O destroço principal do ermo fica a isto da borda da célula (duas quedas de células vizinhas nunca se encostam). */
 	static final int MARGEM_DO_ERMO = 800;
 	/**

@@ -496,7 +496,7 @@ a beira da rodovia mais perto. O resto é uma chance por pista, com o lugar sort
 ### Quem tem e onde (Pistas, o sítio: nível 1,5)
 | o quê | regra (proposta do agente) |
 |---|---|
-| quem tem | a vila em 16% (`CHANCE_NA_VILA`) e a metrópole sem aeroporto em 30% (sem o raio dele, ou com o raio e sem o sítio), pelo dado da ficha da cidade; como uns 35% das sorteadas não acham lugar, fica ~10% das cidades (o "Medido") |
+| quem tem (⚑ o dono, 09/10/2026: "Menos pistas") | a vila em 8% (`CHANCE_NA_VILA`) e a metrópole sem aeroporto em 15% (sem o raio dele, ou com o raio e sem o sítio), pelo dado da ficha da cidade: a metade da proposta do agente (16% e 30%, ~1 em cada 10 cidades); como uns 35% das sorteadas não acham lugar, fica ~1 em cada 20 cidades sem aeroporto (o "Medido") |
 | as medidas | a pista de 320 a 480 (de 32 em 32; abaixo da regional, de 576 a 704), a meia largura 7, 8 ou 9; o pátio de 52 a 68 ao longo da pista × 30 a 38 de fundo; o lote do hangarzinho de 14 × 12 a 18 × 14 (por dentro, de 12 × 10 a 16 × 12: o teco-teco tem 11 m de envergadura) |
 | a busca | as folgas de 40, 80, 130, 190 e 260 além do raio (a preferida sorteada, depois as vizinhas), com mais 48 para caber o pátio do lado da cidade; os 16 rumos (a partir de um giro sorteado); os eixos apontando para a cidade, de lado para ela e nas duas diagonais (`EIXOS`, mais o desvio sorteado de até ±15°): as rodovias saem da cidade para fora, e a pista de lado as corta |
 | o pátio | do lado da rodovia mais perto da faixa (a até 260 + o fundo), no u mais perto dela |
@@ -601,10 +601,30 @@ faixa (o lugar do hangar), um pneu em cima de um poste e outro fora do núcleo (
 no meio do fundo (a variedade), o lugar do pátio no meio do lote (os lugares), o chão sem a mistura (o degrau), o firme que diz sim em
 toda parte (o chão dos aviões) e a primeira trilha passando no posto (a trilha).
 
+### Medido com as chances do dono (na conta, 09/10/2026: "Menos pistas"; o PistasTest e o PlantaDaPistaTest, o mesmo RelevoDeMentira)
+A tabela de cima foi medida com as chances de antes (16% e 30%). Com a metade (8% e 15%, a decisão do dono), o sítio de cada cidade
+é o mesmo (ele não lê as outras pistas): as pistas de agora são as de antes com o dado abaixo da chance nova, e a outra metade sumiu.
+
+| o quê | medida |
+|---|---|
+| quem tem (6 mundos, só a chance) | 675 de 8.652 vilas (7,8%; a chance 8%), 101 de 587 metrópoles sem o raio do aeroporto (17,2%; 15%); as chances de antes (o dobro) reprovam as duas contagens |
+| uma em cada vinte (o `umaEmCadaVinteCidadesSemAeroporto`, os mundos 11 e 22) | **165 pistas em 3.064 cidades sem aeroporto: 5,4%, 1 em cada 18,6** (de todas as 3.108 cidades, 5,3%); 85 e 80 pistas, **~83 por mundo de 98 × 98 km** (eram 159 e 172, 10,8% das cidades sem aeroporto); a faixa do teste, de 3,5% a 7,5% das cidades sem aeroporto; a prova do teste, pelo sorteio do código (⛑ a revisão de 09/10/2026: era o dobro das pistas de agora, só aritmética, que só reprovaria de 3,5% a 3,75%): as 513 cidades elegíveis com o dado abaixo das chances de antes, vezes os 64,7% das sorteadas de agora que acham lugar, ~332 pistas, 10,8% (fora da faixa; a prova exata, à mão, abaixo: 331). No jogo, a mesma fração: num `/dd pista contar`, cada sorteada e cada pista de antes fica com a chance de 1/2 |
+| o sítio | 165 de 255 sorteadas e elegíveis acharam lugar (65%, como antes; 152 vilas e 13 metrópoles), 5 metrópoles com aeroporto sorteadas ficam de fora; as folgas 40: 34, 80: 37, 130: 35, 190: 27, 260: 32; os comprimentos 320: 34, 352: 32, 384: 30, 416: 29, 448: 22, 480: 18 |
+| o custo | as medidas do chão cru por pista p50 62, p90 189, a maior 531; os sítios dos dois mundos, 2,0 e 3,2 s (eram 3,8 e 5,1 s) |
+| as folgas, o chão e a ordem | as 165 pistas: nenhuma folga violada; o chão nas medidas até 14, no núcleo a 2,4 de H em média, p90 5, o maior 12; as 85 do mundo 11 iguais noutra ordem |
+| a planta (as 85 do mundo 11) | 29 hangarzinhos desabados (34%; 35%); a mobília: 61 birutas, 1.928 postes, 363 pneus, 205 tambores, 84 tábuas de estrado; as pistas com cada peça: a biruta 61 (72%), os tambores 50 (59%), a cerca 37 (44%), os pneus 34 (40%), nenhuma em todas; o hangar do outro lado da pista 15; os lugares de avião 85 de hangar, 121 do pátio e 85 na pista; 84 pistas trocam de trilha com um posto no meio da primeira; o chão dos aviões, 1.043.261 colunas de núcleo, 1,5% com buraco |
+| as quedas | nos mundos de relevo, 1 lugar de queda recusado por pista (eram 2: a pista do mundo 11 que a queda evitava sumiu, e a queda voltou ao lugar dela); a do mundo 22 ficou (a prova do `aQuedaFogeDasPistasDeTerra`) |
+
+A prova pelo código de produção, à mão (09/10/2026): com as chances de antes no `Pistas` (16% e 30%), o
+`umaEmCadaVinteCidadesSemAeroporto` reprova (331 pistas, 10,8% das cidades sem aeroporto: as 159 e 172 de antes, iguais).
+
 ### O que o dono decide
-- **Quantas** (a chance da vila, 16%, e da metrópole sem aeroporto, 30%: ~10% das cidades, ~160 pistas por mundo de 98 × 98 km, contra
-  ~28 aeroportos) e **o tamanho** (de 320 a 480 de comprimento; o roteiro do agente sugeria 400 a 700: ficou abaixo da pista regional, para
-  caber no chão plano perto das cidades); o chão plano o bastante (até 14 de diferença nas medidas).
+- **Quantas: decidido pelo dono em 09/10/2026** ("Menos pistas", vendo a prancha das pistas; [[../design/01-capitulo-1-ambientacao]],
+  "As pistas de terra e as quedas vistas pelo dono"): a metade da proposta do agente (a vila 16% e a metrópole sem aeroporto 30%, ~1 em
+  cada 10 cidades sem aeroporto, ~160 pistas por mundo de 98 × 98 km, contra ~28 aeroportos), agora a vila **8%** e a metrópole **15%**:
+  ~1 em cada 20, ~80 por mundo (o "Medido com as chances do dono", acima). Continuam proposta do agente **o tamanho** (de 320 a 480 de
+  comprimento; o roteiro do agente sugeria 400 a 700: ficou abaixo da pista regional, para caber no chão plano perto das cidades) e o
+  chão plano o bastante (até 14 de diferença nas medidas).
 - O **leito** de cada bioma (a terra grossa com as trilhas de terra, a lama seca, o cascalho, a areia com as trilhas de cascalho), os
   **postes da cerca** (só os postes; o alambrado não, porque a pista corre em qualquer eixo e o alambrado só liga em X e Z) e os
   **pneus** como o marco da beira: a foto decide.
@@ -759,7 +779,7 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
 
   | | H1, a aproximação | H2, o ermo |
   |---|---|---|
-  | quem tem | 15% dos aeroportos | uma grade própria de 8.192 × 8.192 com 13% (~1 a cada 516 km²) |
+  | quem tem | 15% dos aeroportos | uma grade própria de 8.192 × 8.192 com 26% (~1 sorteada a cada 258 km²; ⚑ o dono, 09/10/2026, "Mais comuns": o dobro dos 13% do estudo, ~1 a cada 516 km²) |
   | o destroço principal | no prolongamento do eixo da pista, de 400 a 3.000 da cabeceira (o quadrado do sorteio: mais perto mais vezes), a até ±150 do eixo, nas 8 primeiras tentativas; nas seguintes (desde 09/10/2026), a faixa abre aos poucos, até 7.000 da cabeceira na última e, de lado, num **cone**: a lateral até 0,15 da distância, entre ±150 e ±600 (no morro, a linha inteira fica no mesmo relevo). Nenhum lugar fica mais torto que o canto da faixa do estudo (150 de lado a 400: 20,6 graus do eixo), e depois de 1.000 da cabeceira, a até 8,5 graus (⛑ a revisão de 09/10/2026: a primeira versão abria ±600 em qualquer distância, até 56 graus do eixo, o campo correndo ao lado do aeroporto; e ia só até 5.000) | dentro da célula, a 800 da borda dela (duas quedas de células vizinhas nunca se encostam) |
   | a direção | pousando (para a pista, 65%) ou decolando (para fora), até 25 graus torta | qualquer uma |
   | a família (o porte) | a do acidente da planta do aeroporto: o regional, o teco-teco 15%, o turbo-hélice 34%, o jato regional 25%, o médio 26%; o internacional, o médio e o largo, meio a meio | qualquer uma, os jatos grandes mais raros: o teco-teco 25%, o bimotor 20%, o turbo-hélice 20%, o jato regional 15%, o médio 13%, o largo 7% |
@@ -854,12 +874,14 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   m4a2-fg, o lugar A, do ermo, nunca é a H1 do lugar B) do `/dd aviao`; o `/dd aviao contar`, que diz também as quedas (desde
   09/10/2026, com as sorteadas da caixa por porte e por tipo); e o **`/dd aviao quedas RAIO NOME [corte]`** (09/10/2026: as quedas
   SORTEADAS a até 64.000 blocos sem visitar nada, só o chão cru, por porte, por tipo e por lugar, com os motivos de cada lugar recusado;
-  no relevo dos testes, a caixa de raio 32.000 pede ~4.500 medidas do chão cru das quedas e ~800 das pistas de terra, ~11 s, e o
-  "corte" mais ~8.200, ~16 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
+  no relevo dos testes, a caixa de raio 32.000 pede ~7.100 medidas do chão cru das quedas e ~300 das pistas de terra, ~15 s, e o
+  "corte" mais ~12.100, ~24 s, desde as quantidades do dono de 09/10/2026, o dobro das quedas no ermo e a metade das pistas; antes,
+  ~4.500, ~800, ~11 s e ~8.200, ~16 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
   quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão de cada queda, diferentes: o
   **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteNasCelulas`, desde a revisão de 09/10/2026: o chão cru nos cantos
-  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.540 medidas
-  por queda no relevo dos testes, 1 a cada ~17,6 colunas, ~3 s, do teco-teco ~530 ao jato largo ~3.160, ~6 s, na thread do servidor;
+  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.420 medidas
+  por queda no relevo dos testes (desde o dobro das quedas no ermo; eram ~1.540: a mistura do teste ganhou quedas do ermo, de aviões
+  menores), 1 a cada ~17,7 colunas, ~3 s, do teco-teco ~500 ao jato largo ~3.150, ~6 s, na thread do servidor;
   o que o jogo já mediu da queda, guardado, não conta de novo; o
   "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; desde a segunda
   medida do jogo, 09/10/2026, os dois de cada PEDAÇO, o "assento", a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, e o
@@ -946,8 +968,34 @@ os nós de 16 cava a vala de 15 nas 8 quedas e o `corteNasCelulas` dela vê 15 n
 campo em 505 colunas (até 6); e, à mão, o campo sem o `Math.max` do canto mais baixo desce na boca de caverna (72, o canto mais baixo
 78: o `oCampoDeitaNoChaoDeVerdadeNaCrista` reprova).
 
+### Medido com o dobro das quedas no ermo (na conta, QuedasDoMundoTest, 09/10/2026: a decisão do dono; o chão de RELEVO, calibrado pelo jogo)
+A tabela de cima foi medida com a chance de 13%. Com 26% (o dobro, a decisão do dono), as sorteadas de antes continuam sorteadas, com
+os mesmos sorteios (o dado da célula abaixo de 13%), e as novas são as células de 13% a 26%; a H1, as regras do chão e as distâncias
+não mudaram. Com a metade das pistas de terra (a mesma decisão), a queda que fugia de uma pista que sumiu volta ao lugar dela.
+
+| o quê | medida |
+|---|---|
+| os mundos de relevo (o `oDobroDasQuedasNoErmo`: os 3 mundos, 432 células, 28.991 km²) | **115 sorteadas no ermo (26,6%; a chance 26%) e 109 achadas (94,8%): 1 a cada 266 km²**; as de antes (o dado abaixo de 13%): 55 sorteadas e 53 achadas, 1 a cada 547 km², as mesmas da tabela de cima; por porte, as achadas de cada sorteada: o teco-teco 27 de 29, o bimotor 20 de 20, o turbo-hélice 21 de 22, o jato regional 21 de 22, o médio 11 de 13, o largo 9 de 9. A aproximação não mudou (7 de 67 aeroportos). A faixa do teste, de 200 a 360 km² por achada, não segue a constante (as de antes, 547, reprovam) |
+| **o que o jogo deve mostrar** por 4.096 km² (a caixa do `/dd aviao quedas 32000`: 61 células do ermo) | **~15,9 sorteadas no ermo e ~15 achadas, 1 a cada ~270 km²** (eram ~7,9 e ~7,6); nos mundos de relevo, 15,4 achadas por 4.096 km². No teste_m4t (o jogo mediu 14 sorteadas e 12 achadas no ermo da caixa, mais que as ~8 da chance de antes), as 14 continuam e entram ~7,5 novas (as 50 células sem queda, cada uma com a chance de 0,13 / 0,87): **~21 a 22 sorteadas e ~19 achadas, 1 a cada ~220 km²**. Os ~170 km² da opção do dono, na média, pediriam ~42% das células |
+| o mundo vazio de relevo (60 × 60 células) | 941 sorteadas (26,1%) e 910 achadas (96,7%; eram 472 e 456); por porte, de 95% a 99% (o jato largo 80 de 81, o médio 115 de 120, o teco-teco 236 de 242); por tipo, de 96% a 98% (a barriga 179 de 183, a queda inteira 409 de 428); os tipos e o fogo nas chances (o fogo em 446, o esperado 445,8) |
+| longe de tudo (116 quedas dos mundos de relevo) | nenhuma abaixo do exigido; a menor sobra: o povoado 5,4, a ruína 6,6, a rodovia 9,5, o vulcão 9,6, o trilho 156,1, a trilha da pista 160,0, o chão da pista de terra 313,6 |
+| a superfície e o teto de cada coluna (306 quedas; o `oCorteDeCadaColunaTemTeto`, 286 no relevo e 284 no serrilhado) | o assento até 4, a volta até 5, o campo até 3: nenhuma coluna além do teto; no serrilhado, a regra de antes (o campo sem teto) até 7 (1.389 colunas além de 3) |
+| a calibração (a regra do estudo nos mundos de relevo) | o chão recusou 369 de 687 lugares (54%; no jogo, 60%: dentro da faixa de 40% a 79%) |
+| o custo | a conferência do lugar, ~490 medidas por queda sorteada; o chão inteiro de cada queda achada, ~1.420 (o pior chunk 41); nos mundos de relevo, de 15.197 a 24.389 medidas por mundo na conferência (eram 8.229 a 11.982: ~30 a 49 s espalhados pela exploração de 98 × 98 km) e de 734 a 3.225 dos sítios das pistas de terra; a conta, ~1 s por mundo |
+| o `/dd aviao quedas 32000` (o mundo 11) | 17 sorteadas e 16 achadas (eram 9 e 9); 7.090 medidas das quedas e 312 dos sítios das pistas (**~15 s**; eram 4.486 e 790, ~11 s); com o "corte", mais 12.106 (**~24 s**; eram 8.241, ~16 s); por pedaço, o assento 4, a volta 5 e o campo 3, como antes |
+| a ordem dos chunks | 952 chunks iguais (6 quedas do mundo 11) |
+
+A prova pelo código de produção, à mão (09/10/2026): com a chance de antes (13%), o `oDobroDasQuedasNoErmo` reprova (55 sorteadas e 53
+achadas, 1 a cada 547 km²: as de antes, iguais; por 4.096 km², ~7,9 sorteadas e ~7,6 achadas).
+
 ### O que o dono decide
-- As taxas (15% e 13%), as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo: proposta do agente.
+- **A taxa do ermo: decidida pelo dono em 09/10/2026** ("Mais comuns", vendo a prancha provisória das quedas;
+  [[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas pelo dono"): o dobro, **26%** das células de 8.192 (eram
+  13%, a do estudo). A taxa da H1 (15% dos aeroportos) ficou (a pergunta foi só das quedas no ermo), e as distâncias da tabela, os tipos
+  e as chances deles, a família pelo lugar e o fogo continuam proposta do agente. ⚑ A trava de coerência (o "Medido com o dobro das
+  quedas no ermo", acima): a opção dizia "~1 a cada 170 km²", o dobro da contagem de um mundo só (o teste_m4t, ~1 a cada 340), que
+  ficou acima da média da chance; o dobro aplicado dá ~1 a cada ~270 km² na média (~220 no teste_m4t), e os ~170 pediriam ~42%: o
+  dono diz qual vale.
 - **A regra do chão** (a trava de coerência, 09/10/2026; ⚑ a troca é proposta do agente, para o dono julgar pelas fotos): este
   documento dizia "a do estudo só muda com o dono". As duas versões:
   - a **regra do estudo** (6.1: "o lugar só serve se o cru numa grade de 16 dentro do corredor variar ≤ 8", mais o degrau de 6 entre
@@ -967,8 +1015,8 @@ campo em 505 colunas (até 6); e, à mão, o campo sem o `Math.max` do canto mai
     até 5** em vez de 6 (1 queda a menos em 472 no ermo e 1 em 428 na aproximação; mudaria o lugar dessas no jogo); **recusar o lugar**
     quando o campo passa do teto (mediria os cantos do campo inteiro em cada lugar tentado, ~1.500 medidas a cada um, e tiraria do lugar,
     no relevo nas células, 9 de 167 quedas pelo teto de cada coluna, 0 só pelos cantos; no serrilhado, 15 e 5 de 165: elas iriam para
-    outro lugar ou ficariam sem lugar). O preço do teto: ~1.540 medidas do chão cru por queda achada (~3 s no jogo, espalhados pelos chunks dela; uma
-    queda a cada ~340 a 550 km²), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
+    outro lugar ou ficariam sem lugar). O preço do teto: ~1.420 medidas do chão cru por queda achada (eram ~1.540 antes do dobro do dono; ~3 s no jogo, espalhados pelos chunks dela; uma
+    queda a cada ~220 a 270 km² desde o dobro do dono; eram ~340 a 550), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
     num jato largo (a revisão de 09/10/2026; "Onde quebra, e como se percebe", um chunk lento). O `/dd aviao quedas 32000 NOME corte` diz, de cada queda e da caixa, o maior de cada pedaço (o
     "assento", a "volta" e o "campo") contra o teto da regra dele.
   - **A geometria da H1 mudou** (proposta do agente): nas 8 primeiras tentativas, a faixa do estudo (400 a 3.000 da cabeceira, ±150);
@@ -1010,7 +1058,7 @@ campo em 505 colunas (até 6); e, à mão, o campo sem o `Math.max` do canto mai
   `Quedas.perto` do Estacionar do mod Carros) paga, de uma vez, também as medidas do plano (a revisão de 09/10/2026, o
   `oChunkQueMontaOPlanoPagaAsMedidasDele` do QuedasTest, as 122 quedas do relevo e as 120 do serrilhado): no relevo, ~146 em média
   (~0,3 s), do teco-teco ~41 (até 89) ao jato largo ~320, e **até ~695 num jato largo (~1,4 s)**; no serrilhado, até ~905 (~1,8 s). É
-  uma vez por queda (uma a cada ~340 a 550 km²), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
+  uma vez por queda (uma a cada ~220 a 270 km² desde o dobro do dono), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
   da queda: o teste confere). Se o jogo mostrar mais, o relevo do lugar varia mais que 6 numa célula em muitas colunas (a encosta
   íngreme, os dentes das serras): as "medidas_do_chao_cru_do_campo" de cada queda do `/dd aviao contar` dizem quantas ela já tinha
   pedido no jogo antes do comando (lidas antes de o comando montar o plano e medir o corte), e as "medidas_do_chao_cru_do_plano_agora",

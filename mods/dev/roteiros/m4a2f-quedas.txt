@@ -1,7 +1,8 @@
 # M4A2f, AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (09/10/2026; proposta do agente): a H1, na linha de aproximação ou de decolagem de um
 # aeroporto (~15% deles, de 400 a 3.000 blocos da cabeceira, sempre além das luzes de aproximação), e a H2, no ermo, longe de tudo
-# (~1 a cada 516 km²). Os quatro tipos: o CAMPO (a queda inteira: o destroçado ao longo do caminho, o sulco no começo), a BARRIGA (o
-# partido em 2 ou 3 no fim do sulco), o nariz CRAVADO (a seção do nariz no buraco que ela abriu, inclinada de 20 a 35 graus, o resto
+# (~1 sorteada a cada 258 km² desde a decisão do dono de 09/10/2026, o dobro; era ~1 a cada 516). Os quatro tipos: o CAMPO (a queda
+# inteira: o destroçado ao longo do caminho, o sulco no começo), a BARRIGA (o partido em 2 ou 3 no fim do sulco), o nariz CRAVADO (a
+# seção do nariz no buraco que ela abriu, inclinada de 20 a 35 graus, o resto
 # espalhado atrás) e a CAUDA DE PÉ (o que caiu do céu: a cauda de pé e de 1 a 2 pedaços sozinhos, cada um na craterinha dele).
 # Mundo NOVO (teste_m4a2f, a semente 20261003): as quedas só nascem em chunk novo. A contagem vem antes das fotos
 # (saida/m4a2f_contagem/avioes_contagem.json, a parte "quedas_fora_dos_aeroportos": cada queda, o tipo, o porte, o fogo, o avião e o

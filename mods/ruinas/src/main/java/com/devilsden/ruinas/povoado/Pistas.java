@@ -43,11 +43,16 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * 1449 (a tabela CANAIS). Conta pura (PistasTest); os caches seguem "get, calcular fora, putIfAbsent".
  */
 public final class Pistas {
-	// ------------------------------------------------------------------------------------- quem tem (proposta do agente)
-	/** A vila com pista de terra (o resto, sem). Medido em "Medido" do doc 12. */
-	public static final double CHANCE_NA_VILA = 0.16;
-	/** A metrópole sem aeroporto com pista de terra (a cidade grande sem aeroporto tem mais avião particular). */
-	public static final double CHANCE_NA_METROPOLE = 0.30;
+	// ------------------------------------------------------------------------------- quem tem (a decisão do dono, 09/10/2026)
+	/**
+	 * A vila com pista de terra (o resto, sem). O DONO, 09/10/2026 ("Menos pistas", docs/design/01-capitulo-1-ambientacao.md, "As pistas
+	 * de terra e as quedas vistas pelo dono"): a metade das chances da proposta do agente (16% e 30%: ~1 em cada 10 cidades sem aeroporto,
+	 * ~160 pistas por mundo de 98 × 98 km), ~1 em cada 20 (~80 por mundo). O sítio de uma cidade não lê os das outras: as pistas de agora
+	 * são as de antes com o dado abaixo da chance nova (a outra metade sumiu, e nenhuma mudou de lugar). Medido em "Medido" do doc 12.
+	 */
+	public static final double CHANCE_NA_VILA = 0.08;
+	/** A metrópole sem aeroporto com pista de terra (a cidade grande sem aeroporto tem mais avião particular; a metade de 30%, o dono). */
+	public static final double CHANCE_NA_METROPOLE = 0.15;
 
 	// -------------------------------------------------------------------------------- as medidas (proposta do agente)
 	/** O comprimento da pista: de 320 a 480, de 32 em 32 (abaixo da pista do aeroporto regional, de 576 a 704). */

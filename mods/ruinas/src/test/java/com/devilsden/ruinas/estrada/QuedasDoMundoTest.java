@@ -49,8 +49,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  * destruição, 4.2 e 6). Nos mundos do FerroviasTest (com os vulcões, a malha ferroviária e os aeroportos) e num mundo vazio (as chances,
  * com centenas de quedas), desde 09/10/2026 no chão de relevo (chao), confere:
  * - os canais: nenhum par (sal, canal) repetido, e nenhum canal das outras tabelas das Ruínas;
- * - as chances (a ±3σ: a crítica, 14): a H1 em 15% dos aeroportos, a H2 em 13% das células de 8.192, os tipos, os portes e o fogo; e
- *   quantas acham lugar;
+ * - as chances (a ±3σ: a crítica, 14): a H1 em 15% dos aeroportos, a H2 em 26% das células de 8.192 (o dobro do estudo, a decisão do
+ *   dono de 09/10/2026: a chance de antes, 13%, reprova a contagem), os tipos, os portes e o fogo; e quantas acham lugar;
  * - longe de tudo, pela conta DAQUI (a distância de verdade da beira do chão da queda, o núcleo e a borda, até cada coisa: não a conta da
  *   QuedasDoMundo, nem os pré-filtros dela: as rodovias, os trilhos, as reservas, os aeroportos e as pistas de terra do mundo inteiro):
  *   as rodovias e os acessos, os trilhos, as reservas, os povoados, as ruínas, os vulcões, os outros aeroportos, as outras quedas e,
@@ -400,8 +400,10 @@ class QuedasDoMundoTest {
 		p.addAll(proporcoes("a aproximação", APROXIMACAO, QuedasDoMundo.TIPOS_DA_APROXIMACAO, pequenosNaAproximacao, 0));
 		assertTrue(p.isEmpty(), p.toString());
 		assertTrue(ERMO.size() > 300, "poucas quedas no ermo vazio: " + ERMO.size());
-		// a prova: as mesmas contagens contra as chances 15 pontos acima
+		// a prova: as mesmas contagens contra as chances 15 pontos acima, e o ermo contra a chance de antes da decisão do dono (09/10/2026:
+		// "Mais comuns", o dobro; antes, 13%)
 		assertFalse(dentroDe3Sigma((int) sorteadasErmo, celulasDoErmo, QuedasDoMundo.CHANCE_ERMO + 0.15));
+		assertFalse(dentroDe3Sigma((int) sorteadasErmo, celulasDoErmo, QuedasDoMundo.CHANCE_ERMO / 2), "o ermo na chance de antes: " + sorteadasErmo);
 		assertFalse(proporcoes("o ermo (a prova)", ERMO, QuedasDoMundo.TIPOS_DO_ERMO, QuedasDoMundo.PORTES_DO_ERMO[1], 0.15).isEmpty());
 	}
 
@@ -2383,5 +2385,76 @@ class QuedasDoMundoTest {
 		for (Mundo w : MUNDOS) {
 			assertTrue(w.medidas() < 1500L * Math.max(1, w.todas().size()) + 4000, "as medidas do chão cru: " + w.medidas());
 		}
+	}
+
+	/** O dado do "tem" da célula (cx, cz) do ermo: a mesma conta do QuedasDoMundo (o sal da célula, o canal C_TEM, o dado dos povoados). */
+	static double dadoDaCelula(Povoados p, int cx, int cz) {
+		return p.dado(Povoados.mistura(QuedasDoMundo.SAL_ERMO ^ cx * 0x632BE59BD9B4E019L ^ cz * 0x9E3779B97F4A7C15L), 0, QuedasDoMundo.C_TEM);
+	}
+
+	/**
+	 * O DOBRO DAS QUEDAS NO ERMO (a decisão do dono, 09/10/2026: "Mais comuns", docs/design/01-capitulo-1-ambientacao.md, "As pistas de
+	 * terra e as quedas vistas pelo dono"): nos três mundos de relevo (com os povoados, a ferrovia, os aeroportos e as pistas de terra), a
+	 * célula é sorteada exatamente quando o dado dela fica abaixo da CHANCE_ERMO (a conta daqui é a do código), as sorteadas ficam a ±3σ
+	 * dela, e as de antes (o dado abaixo de 13%, a chance do estudo) são ~metade, a ±3σ da chance de antes; e a decisão presa num número
+	 * que não segue a constante: de 200 a 360 km² por achada nestes mundos (~270 com o dobro). Impressos: as achadas por km² e o que o
+	 * jogo deve mostrar por 4.096 km² (a caixa do /dd aviao quedas 32000). As provas: as sorteadas de antes, contra a chance de agora,
+	 * reprovam, e a densidade delas (~550 km²) sai da faixa.
+	 */
+	@Test
+	void oDobroDasQuedasNoErmo() {
+		int celulas = 0;
+		int sorteadas = 0;
+		int achadas = 0;
+		int deAntes = 0;
+		int achadasDeAntes = 0;
+		Map<String, int[]> porPorte = new TreeMap<>();
+		for (Mundo w : MUNDOS) {
+			for (int cx = 0; cx < LADO / QuedasDoMundo.CELULA_ERMO; cx++) {
+				for (int cz = 0; cz < LADO / QuedasDoMundo.CELULA_ERMO; cz++) {
+					celulas++;
+					double dado = dadoDaCelula(w.povoados(), cx, cz);
+					QuedasDoMundo.Sorteada so = w.quedas().sorteadaDoErmo(cx, cz);
+					assertEquals(dado < QuedasDoMundo.CHANCE_ERMO, so != null, "a célula (" + cx + ", " + cz + ") do mundo " + w.sal() + ", o dado " + dado);
+					if (so == null) {
+						continue;
+					}
+					sorteadas++;
+					achadas += so.achada() ? 1 : 0;
+					int[] n = porPorte.computeIfAbsent(so.porte(), k -> new int[2]);
+					n[0]++;
+					n[1] += so.achada() ? 1 : 0;
+					if (dado < QuedasDoMundo.CHANCE_ERMO / 2) {
+						deAntes++;
+						achadasDeAntes += so.achada() ? 1 : 0;
+					}
+				}
+			}
+		}
+		double km2 = celulas * (QuedasDoMundo.CELULA_ERMO / 1000.0) * (QuedasDoMundo.CELULA_ERMO / 1000.0);
+		double celulasPorCaixa = 4096.0 / ((QuedasDoMundo.CELULA_ERMO / 1000.0) * (QuedasDoMundo.CELULA_ERMO / 1000.0));
+		double achaLugar = (double) achadas / Math.max(1, sorteadas);
+		StringBuilder portes = new StringBuilder();
+		for (Map.Entry<String, int[]> e : porPorte.entrySet()) {
+			portes.append(String.format(Locale.ROOT, "%s %d/%d; ", e.getKey(), e.getValue()[1], e.getValue()[0]));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o dobro das quedas no ermo (os %d mundos de relevo, %d células, %.0f km²): %d sorteadas (%.1f%%; a chance %.0f%%), "
+				+ "%d achadas (%.1f%%; 1 a cada %.0f km²); as de antes (o dado abaixo de %.1f%%): %d sorteadas, %d achadas (1 a cada %.0f km²); por porte, as "
+				+ "achadas de cada sorteada: %s%n", MUNDOS.size(), celulas, km2, sorteadas, 100.0 * sorteadas / celulas, 100 * QuedasDoMundo.CHANCE_ERMO, achadas,
+				100 * achaLugar, km2 / Math.max(1, achadas), 50 * QuedasDoMundo.CHANCE_ERMO, deAntes, achadasDeAntes, km2 / Math.max(1, achadasDeAntes), portes);
+		System.out.printf(Locale.ROOT, "[medida] o que o jogo deve mostrar por 4.096 km² (a caixa do /dd aviao quedas 32000: %.1f células do ermo): %.1f sorteadas "
+				+ "no ermo (a chance) e ~%.1f achadas (a fração destes mundos, %.1f%%); nestes mundos, %.1f achadas por 4.096 km²%n", celulasPorCaixa,
+				celulasPorCaixa * QuedasDoMundo.CHANCE_ERMO, celulasPorCaixa * QuedasDoMundo.CHANCE_ERMO * achaLugar, 100 * achaLugar, achadas * 4096 / km2);
+		assertTrue(dentroDe3Sigma(sorteadas, celulas, QuedasDoMundo.CHANCE_ERMO), "as sorteadas do ermo nos mundos: " + sorteadas + " de " + celulas);
+		assertTrue(dentroDe3Sigma(deAntes, celulas, QuedasDoMundo.CHANCE_ERMO / 2), "as de antes: " + deAntes + " de " + celulas);
+		assertTrue(achadas >= 0.85 * sorteadas, "as achadas do ermo nos mundos: " + achadas + " de " + sorteadas);
+		// a decisão do dono presa num número (as contas acima seguem a constante; esta não): o dobro dá ~1 achada a cada ~270 km² nestes
+		// mundos (a chance de antes, ~550; os ~170 km² da opção pediriam ~42% das células)
+		double km2PorAchada = km2 / Math.max(1, achadas);
+		assertTrue(km2PorAchada >= 200 && km2PorAchada <= 360, "1 achada a cada " + km2PorAchada + " km²");
+		// as provas: as sorteadas de antes (a chance do estudo) contra a chance de agora reprovam, e a densidade delas sai da faixa
+		assertFalse(dentroDe3Sigma(deAntes, celulas, QuedasDoMundo.CHANCE_ERMO), "as de antes passariam pela chance de agora: " + deAntes);
+		double km2PorAchadaDeAntes = km2 / Math.max(1, achadasDeAntes);
+		assertFalse(km2PorAchadaDeAntes >= 200 && km2PorAchadaDeAntes <= 360, "as de antes passariam: 1 a cada " + km2PorAchadaDeAntes + " km²");
 	}
 }

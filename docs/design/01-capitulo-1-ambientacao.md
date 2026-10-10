@@ -1,6 +1,6 @@
 ---
 title: Capítulo 1 — Ambientação: o que o dono pediu
-atualizado: 03/10/2026
+atualizado: 09/10/2026
 cobre: o pedido do dono para a ambientação (ditado em 03/10/2026), organizado por tema, mais as decisões que ele tomou e o que ainda está em aberto
 ---
 
@@ -479,6 +479,13 @@ O agente mandou a prancha das pistas de terra (`docs/design/fotos/m4a2g/`) e a p
   **"Menos pistas"** (a opção: ~1 em cada 20 cidades, ~80 por mundo).
 - **As quedas no ermo:** a pergunta dizia ~1 a cada 340 km² no jogo. O dono: **"Mais comuns"** (a opção: o dobro, ~1 a cada
   170 km²).
+
+Aplicado em 09/10/2026 ([[../arquitetura/12-os-aeroportos]], "O que o dono decide" das pistas e das quedas): as pistas com a metade das
+chances (~1 em cada 19 cidades sem aeroporto nos mundos de teste, ~83 por mundo) e o ermo com o dobro da chance (26% das células).
+Observação do agente (a trava de coerência, para o dono decidir): o "~1 a cada 340 km²" da pergunta era a contagem de um mundo só (o
+teste_m4t: 12 quedas em 64 × 64 km), acima da média da chance de antes (~1 a cada ~550 km² nos mundos de teste). O dobro aplicado dá
+~1 a cada ~270 km² na média (~220 no teste_m4t, que já tinha mais); o "~170 km²" da opção, na média, pediria ~42% das células (mais
+de três vezes a chance de antes). Fica o dobro até o dono dizer qual dos dois vale.
 
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
