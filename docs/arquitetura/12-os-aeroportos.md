@@ -959,6 +959,11 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   pelo ruído do giro (a cabine do teco-teco virada na ponta de uma haste, as caudas viradas em pé sobre a deriva). As correções: o
   perfil da volta ("Como funciona", "O chão"; "Medido", o contorno) e a seção solta acomodada ([[13-os-avioes]], "As seções soltas
   ficam deitadas"); as fotos de novo decidem.
+- ⛑ A terceira revisão do mesmo dia (a trava de coerência: o doc 13 chamava de limite conhecido de 2,9% das soltas, e era ~1 de cada 6
+  quedas com soltas): a seção solta acomodada num chão plano e posta no lugar pelo ponto mais baixo ficava, num degrau, encostada só na
+  beira do de cima, o resto no ar sobre o de baixo (a asa inteira do teco-teco ~0,75 acima do terraço). A correção é do mod Carros: a
+  seção apoiada no chão de verdade, deitada sobre o degrau quando não para no plano ([[13-os-avioes]], "As seções soltas ficam
+  deitadas"); o chão das Ruínas não mudou.
 
 ### Medido (na conta, QuedasDoMundoTest, 09/10/2026: a regra dos assentos depois da revisão, e o teto do campo; o chão é o de RELEVO, calibrado pelo jogo, e o suave de antes ao lado)
 Os mundos do FerroviasTest (11, 22 e 33: 98,3 × 98,3 km cada, 9.664 km², com os vulcões, a malha ferroviária, os aeroportos e as
@@ -1152,7 +1157,9 @@ beira ao 5º, a média dos 5 pares), com a prova da mesma volta sem o perfil (`s
   ~2 s); desde a revisão do contorno (o mesmo dia), ~141 em média e até ~891 no relevo (~1,8 s: um jato largo da aproximação que o
   assento maior mandou para outro lugar, num chão mais áspero, com o destroçado tentado de novo) e ~672 no serrilhado, e o teto do teste
   passou a 950; desde a segunda revisão (o mesmo dia: o perfil da volta e a seção solta acomodada), ~146 em média e até ~768 no relevo
-  (~1,5 s, um jato largo da queda inteira) e ~744 no serrilhado: o teste reprova acima de 800 de novo. É
+  (~1,5 s, um jato largo da queda inteira) e ~744 no serrilhado: o teste reprova acima de 800 de novo; desde a terceira revisão (o
+  mesmo dia: a seção solta apoiada no chão de verdade, deitada sobre um degrau sem lugar plano em volta), ~145 em média e até ~744 nos
+  dois (o jato largo que pedia ~768 pede ~600: o destroçado coube da primeira vez). É
   uma vez por queda (uma a cada ~340 a 550 km²), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
   da queda: o teste confere). Se o jogo mostrar mais, o relevo do lugar varia mais que 6 numa célula em muitas colunas (a encosta
   íngreme, os dentes das serras): as "medidas_do_chao_cru_do_campo" de cada queda do `/dd aviao contar` dizem quantas ela já tinha

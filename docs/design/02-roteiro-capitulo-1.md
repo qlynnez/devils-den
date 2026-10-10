@@ -594,7 +594,8 @@ cada um com fotos:
   inteira do teco-teco de pé como um poste: [[../arquitetura/12-os-aeroportos]], "O chão", e [[../arquitetura/13-os-avioes]], "As
   seções soltas ficam deitadas"), refeitos na revisão do mesmo dia (o assento ainda saía um círculo deslocado; a deriva em T e a
   cabine do teco-teco ainda ficavam de lado) e na segunda revisão (os degraus da volta ainda eram anéis paralelos à beira, e as seções
-  soltas ainda ficavam equilibradas numa ponta: o perfil da volta e a seção solta acomodada); **esperando as fotos de novo** (as
+  soltas ainda ficavam equilibradas numa ponta: o perfil da volta e a seção solta acomodada) e na terceira (as soltas ainda pairavam
+  encostadas na beira de um degrau, em ~1 de cada 6 quedas: a seção solta apoiada no chão de verdade); **esperando as fotos de novo** (as
   propostas do agente para o dono julgar). Para o
   dono, as propostas das duas partes (as taxas, as distâncias, as cenas, a variedade das pistas: o "O que o dono decide" de cada uma,
   nos docs 12 e 13). Ainda falta a revisão da taxa de 20%.

@@ -49,7 +49,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * alguns pontos): cada seção solta e cada peça no ponto mais baixo do desenho de cada coluna (peloDesenho; a seção solta ENTERRADA
  * abaixo do chão), e cada grupo rígido posto pelos apoios (o avião de rodas, a metade do partido, a cauda de pé) desce ou sobe até o
  * desenho encostar (descida, encostar); o chão debaixo de quem encosta é firme (ChaoDosAvioes.firme: a duna, o buraco e a mobília
- * ficam de fora) e o vão debaixo da face de baixo fica até VAO_DA_PECA;</li>
+ * ficam de fora) e o vão debaixo da face de baixo fica até VAO_DA_PECA; a seção solta fica com o centro de massa em cima do que encosta
+ * no chão de verdade (apoiadaNoChao; num degrau, ela tomba no chão do lugar: acomodadaNoChao);</li>
  * <li>fora da posição e do hangar, o avião anda ao longo do eixo do lugar (AO_LONGO_DO_LUGAR) até caber; o do acidente, um pouco ao
  * longo do caminho (AO_LONGO_DO_ACIDENTE); o destroçado tenta o campo VEZES_DO_DESTROCADO vezes e a cauda de pé, CAUDA_DE_PE
  * lugares;</li>
@@ -1398,10 +1399,13 @@ final class CenasDosAvioes {
 
 	/**
 	 * Uma SEÇÃO SOLTA (do destroçado, o motor caído, a asa solta do partido): girada em volta do meio dela (rumo, inclinação, rolagem),
-	 * ACOMODADA num chão plano (acomodada: desde a revisão de 09/10/2026, o giro é só o começo da queda, e a seção tomba até o centro de
-	 * massa ficar em cima do que encosta) e apoiada no ponto mais baixo do DESENHO dela (DesenhoDoModelo; ENTERRADA abaixo do chão) perto
-	 * de (x, z): a primeira vez no lugar pedido, depois sorteada em volta, cada vez mais longe (até 'raio'). Quem encosta no chão fica no
-	 * firme; o vão debaixo do que fica embaixo, até VAO_DA_PECA. Entra no lote (um grupo só dela) se cabe.
+	 * ACOMODADA num chão plano (acomodadaDeitada: desde a revisão de 09/10/2026, o giro é só o começo da queda, e a seção tomba até o centro
+	 * de massa ficar em cima do que encosta) e apoiada no ponto mais baixo do DESENHO dela (DesenhoDoModelo; ENTERRADA abaixo do chão)
+	 * perto de (x, z): a primeira vez no lugar pedido, depois sorteada em volta, cada vez mais longe (até 'raio'). Quem encosta no chão fica
+	 * no firme; o vão debaixo do que fica embaixo, até VAO_DA_PECA. Desde a terceira revisão de 09/10/2026, APOIADA NO CHÃO DE VERDADE
+	 * (apoiadaNoChao): num degrau, encostada só na beira do de cima com o centro de massa no ar, ela tomba no chão do lugar
+	 * (noChaoDoLugar); e, sem lugar em volta, ela tomba no chão de um dos lugares em que a pose do plano não coube pelo vão (deitada sobre
+	 * o degrau), na ordem em que foram tentados, sem sortear de novo. Entra no lote (um grupo só dela) se cabe.
 	 */
 	static boolean secaoSolta(Mesa m, Lote l, Ficha fi, Montagem.Parte p, Montagem.Acabamento a, float rumo, float incl, float rol, double x, double z,
 			double raio, Contexto ctx) {
@@ -1418,10 +1422,23 @@ final class CenasDosAvioes {
 		FamiliaDeAviao.Secao noMeio = new FamiliaDeAviao.Secao(s.papel(), s.tipo(), 0, 0, 0, s.rolagem(), s.lado(), s.viravel());
 		Carro solta = Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), new Montagem.Pose(0, 0, 0, rumo, incl, rol),
 				Intermunicipais.coerente(p, a), fi.semente);
-		if (acomodar) {
-			solta = acomodada(solta);
+		boolean noChao = acomodar && solta.tipo().aviao();
+		FormaDaSolta forma = noChao ? forma(s.papel(), solta) : null;
+		if (noChao) {
+			solta = acomodadaDeitada(solta, forma);
+			if (solta == null) {
+				m.recusa("secao_solta_inclinada");
+				return false;
+			}
 		}
+		// a inclinação que o tombo no chão de verdade pode dar: a da forma (a deriva em T com o leme caído, tombada no plano além dela, até a
+		// dela)
+		double inclinavel = !noChao ? 0
+				: forma == FormaDaSolta.EM_T ? Math.max(INCLINACAO_MAXIMA[forma.ordinal()], inclinacao(solta, forma)) + 1e-3
+				: INCLINACAO_MAXIMA[forma.ordinal()] + 1e-3;
 		double[] pts = desenho(solta);
+		// os lugares em que a pose do plano não coube pelo desenho (o vão debaixo da face de baixo: um degrau; ou o chão mole)
+		List<double[]> noVao = new ArrayList<>();
 		int vezes = (int) Math.max(1, Math.ceil(raio / 0.6));
 		for (int vez = 0; vez <= vezes; vez++) {
 			double r = vez * 0.6;
@@ -1430,20 +1447,69 @@ final class CenasDosAvioes {
 			double wz = Montagem.quantizar(z + Math.sin(ang) * r);
 			double chao = peloDesenho(m, pts, wx, wz, ENTERRADA, ctx);
 			if (Double.isNaN(chao)) {
+				noVao.add(new double[] {wx, wz});
 				continue;
 			}
 			Carro posta = solta.comLugar(wx, wz, Montagem.quantizar(chao));
-			if (Avioes.encostaNaCaixa(m, l, CaixaAlta.de(posta))) {
-				continue;
+			if (noChao && !apoiadaNoChao(m, posta)) {
+				// num degrau do chão de verdade (encostada na beira do de cima, o centro de massa no ar): tomba no chão do lugar
+				posta = noChaoDoLugar(m, posta, forma, inclinavel, ctx, "secao_solta_no_degrau");
 			}
-			int ini = l.tamanho();
-			l.grupo(List.of(posta), List.of(p.ordem()), new double[] {posta.x(), posta.chao(), posta.z()});
-			if (Avioes.cabem(m, l, ini, ctx)) {
+			if (posta != null && cabeSolta(m, l, p, posta, ctx)) {
+				return true;
+			}
+		}
+		// sem lugar em volta: a seção tomba no chão de um dos lugares em que a pose do plano não coube (deitada sobre o degrau), na ordem em
+		// que foram tentados, sem sortear de novo (os mesmos lugares: o chão deles já foi medido)
+		for (int k = 0; noChao && k < noVao.size(); k++) {
+			double[] w = noVao.get(k);
+			Carro posta = noChaoDoLugar(m, solta.comLugar(w[0], w[1], 0), forma, inclinavel, ctx, "secao_solta_no_vao");
+			if (posta != null && cabeSolta(m, l, p, posta, ctx)) {
 				return true;
 			}
 		}
 		m.recusa("secao_solta_sem_lugar");
 		return false;
+	}
+
+	/** A seção solta 'posta' entra no lote (um grupo só dela) se não encosta em nada e cabe (Avioes.cabem; senão, sai do lote). */
+	private static boolean cabeSolta(Mesa m, Lote l, Montagem.Parte p, Carro posta, Contexto ctx) {
+		if (Avioes.encostaNaCaixa(m, l, CaixaAlta.de(posta))) {
+			return false;
+		}
+		int ini = l.tamanho();
+		l.grupo(List.of(posta), List.of(p.ordem()), new double[] {posta.x(), posta.chao(), posta.z()});
+		return Avioes.cabem(m, l, ini, ctx);
+	}
+
+	/**
+	 * A seção 'posta' (acomodada num chão plano e posta pelo ponto mais baixo do desenho) que não fica apoiada no chão de verdade
+	 * (apoiadaNoChao: num degrau), ou que nem coube pelo desenho naquele lugar (o vão), tombada no chão do lugar (acomodadaNoChao) e posta de
+	 * novo pelo desenho (peloDesenho: o chão firme, o vão debaixo da face de baixo), ou null (a recusa 'motivo' mais "_sem_apoio": ela não
+	 * para, passa da inclinação 'inclinavel' da forma, cai no chão mole, ou continua sem apoio; a secaoSolta tenta o próximo lugar). O
+	 * 'motivo' conta as tentativas: "secao_solta_no_degrau" (a pose do plano posta, sem apoio) ou "secao_solta_no_vao" (a pose do plano não
+	 * coube pelo desenho naquele lugar).
+	 */
+	static Carro noChaoDoLugar(Mesa m, Carro posta, FormaDaSolta forma, double inclinavel, Contexto ctx, String motivo) {
+		m.recusa(motivo);
+		Carro tombada = acomodadaNoChao(m, posta);
+		if (tombada == null || inclinacao(tombada, forma) > inclinavel) {
+			m.recusa(motivo + "_sem_apoio");
+			return null;
+		}
+		double tx = Montagem.quantizar(tombada.x());
+		double tz = Montagem.quantizar(tombada.z());
+		double chao = peloDesenho(m, desenho(tombada), tx, tz, ENTERRADA, ctx);
+		if (Double.isNaN(chao)) {
+			m.recusa(motivo + "_sem_apoio");
+			return null;
+		}
+		Carro nova = tombada.comLugar(tx, tz, Montagem.quantizar(chao));
+		if (!apoiadaNoChao(m, nova)) {
+			m.recusa(motivo + "_sem_apoio");
+			return null;
+		}
+		return nova;
 	}
 
 	/** O ponto do desenho até isto acima do mais baixo ENCOSTA no chão, na acomodação (blocos: ~1/6 de px). */
@@ -1533,16 +1599,7 @@ final class CenasDosAvioes {
 			return c;
 		}
 		double[] g = centroDeMassa(c);
-		// a rotação do Carro (a seção de avião não assenta: a pose é só o giro em volta do meio), r[i][j]: o eixo j do modelo no mundo
-		Postura.Matriz mm = Postura.matriz(c);
-		double[] o = mm.noMundo(0, 0, 0);
-		double[][] r = new double[3][3];
-		for (int j = 0; j < 3; j++) {
-			double[] e = mm.noMundo(j == 0 ? 1 : 0, j == 1 ? 1 : 0, j == 2 ? 1 : 0);
-			for (int i = 0; i < 3; i++) {
-				r[i][j] = e[i] - o[i];
-			}
-		}
+		double[][] r = rotacao(c);
 		double[] w = new double[3 * n];
 		boolean tombou = false;
 		for (int tombo = 0; tombo <= TOMBOS; tombo++) {
@@ -1632,15 +1689,256 @@ final class CenasDosAvioes {
 		if (!tombou) {
 			return c;
 		}
-		// de volta à Postura: r = Ry(180 − rumo)·Rx(inclinação)·Rz(−rolagem)
+		Carro girada = comRotacao(c, r);
+		return girada == null ? c : girada;
+	}
+
+	/**
+	 * A acomodada (num chão plano) que fica DEITADA pela forma: se o tombo do giro sorteado passa da INCLINACAO_MAXIMA dela (⛑ a terceira
+	 * revisão de 09/10/2026: a asa de fora do jato médio rasgada, com a ponta torta, tombava do giro de ±7 graus até ~48, apoiada na ponta
+	 * e na beira; com o tombo no chão do lugar ela passou a achar lugar e o QuedasTest a pegou), a acomodada da pose reta (sem inclinação,
+	 * a rolagem no múltiplo de 90 mais perto: de rodas, de lado ou virada); null se as duas passam. A deriva em T fica como tombou (com o
+	 * leme caído, ela tomba de frente ou de trás de propósito: o QuedasTest a aceita pela altura).
+	 */
+	static Carro acomodadaDeitada(Carro solta, FormaDaSolta forma) {
+		Carro ac = acomodada(solta);
+		double limite = INCLINACAO_MAXIMA[forma.ordinal()] + 1e-3;
+		if (forma == FormaDaSolta.EM_T || inclinacao(ac, forma) <= limite) {
+			return ac;
+		}
+		Carro reta = acomodada(solta.comAngulos(0, Math.round(solta.rolagem() / 90f) * 90f));
+		return inclinacao(reta, forma) <= limite ? reta : null;
+	}
+
+	/** A rotação do Carro (a seção de avião não assenta: a pose é só o giro em volta do meio), r[i][j]: o eixo j do modelo no mundo. */
+	static double[][] rotacao(Carro c) {
+		Postura.Matriz mm = Postura.matriz(c);
+		double[] o = mm.noMundo(0, 0, 0);
+		double[][] r = new double[3][3];
+		for (int j = 0; j < 3; j++) {
+			double[] e = mm.noMundo(j == 0 ? 1 : 0, j == 1 ? 1 : 0, j == 2 ? 1 : 0);
+			for (int i = 0; i < 3; i++) {
+				r[i][j] = e[i] - o[i];
+			}
+		}
+		return r;
+	}
+
+	/**
+	 * O Carro com a rotação 'r' de volta à Postura (o rumo, a inclinação e a rolagem: r = Ry(180 − rumo)·Rx(inclinação)·Rz(−rolagem)), ou
+	 * null se ela fica de pé (a inclinação a ±90: a rolagem e o rumo se confundem).
+	 */
+	static Carro comRotacao(Carro c, double[][] r) {
 		double sb = -r[1][2];
 		if (Math.abs(sb) > 0.9999) {
-			return c;
+			return null;
 		}
 		double incl = Math.toDegrees(Math.asin(sb));
 		double rol = -Math.toDegrees(Math.atan2(r[1][0], r[1][1]));
 		double rumo = 180 - Math.toDegrees(Math.atan2(r[0][2], r[2][2]));
 		return c.comGiro(Montagem.normalizar((float) rumo), (float) incl, Montagem.normalizar((float) rol));
+	}
+
+	/**
+	 * A SEÇÃO SOLTA ACOMODADA NO CHÃO DO LUGAR (⛑ a terceira revisão de 09/10/2026; ⚑ proposta do agente): a seção 'c', acomodada num chão
+	 * plano (acomodada) e posta no lugar dela pelo ponto mais baixo do desenho (peloDesenho), num DEGRAU do chão de verdade ficava encostada
+	 * só na beira do de cima, com o centro de massa sobre o de baixo e o resto no ar (até ~0,85: o VAO_DA_PECA deixava passar). Quem
+	 * conferiu mediu, no QuedasTest, 59 de 2.057 soltas assim (2,9%), mas em ~1 de cada 6 quedas com soltas no relevo (20 de 112; no
+	 * serrilhado, 18 de 110), o centro de massa até 6,7 blocos fora do apoio: a asa inteira do teco-teco ~0,75 acima do terraço, encostada
+	 * só no canto do degrau. Aqui ela TOMBA NO CHÃO DE VERDADE (a altura de cada coluna, m.chao), como a acomodada tomba no plano: posta
+	 * pelo ponto mais baixo, cada tombo gira a seção em volta da ARESTA do polígono do que encosta (os pontos do desenho até ENCOSTA do
+	 * chão da coluna deles) mais perto do centro de massa (a reta pelos dois pontos dela, inclinada quando eles ficam em degraus
+	 * diferentes) ou, quando o mais perto é uma ponta, da reta horizontal por ela, para o lado do centro de massa, até o primeiro ponto de
+	 * fora encostar no chão da coluna dele (o menor ângulo); o meio da seção anda com o giro (o pivô fica no lugar), e a seção é posta de
+	 * novo pelo ponto mais baixo (um ponto que passou para a coluna de um degrau mais alto a levanta). Até TOMBOS vezes. Devolve a seção com
+	 * o giro e o lugar novos (o chão, a pôr de novo: peloDesenho), a mesma se ela já fica apoiada, ou null se ela não para (ou fica de pé).
+	 */
+	static Carro acomodadaNoChao(Mesa m, Carro c) {
+		if (!c.tipo().aviao()) {
+			return c;
+		}
+		float[] p = modelo(c);
+		int n = p.length / 3;
+		if (n < 3) {
+			return c;
+		}
+		double[] g = centroDeMassa(c);
+		double[][] r = rotacao(c);
+		// o meio da seção, relativo a (c.x, c.z): anda com o giro em volta do pivô
+		double tx = 0;
+		double tz = 0;
+		double[] w = new double[3 * n];
+		double[] chao = new double[n];
+		Map<Long, Double> alturas = new HashMap<>();
+		boolean tombou = false;
+		for (int tombo = 0;; tombo++) {
+			// posta pelo ponto mais baixo: y0, a altura do meio, com o ponto mais alto contra o chão da coluna dele encostando
+			double y0 = -Double.MAX_VALUE;
+			for (int k = 0; k < n; k++) {
+				double x = p[3 * k];
+				double y = p[3 * k + 1];
+				double z = p[3 * k + 2];
+				w[3 * k] = tx + r[0][0] * x + r[0][1] * y + r[0][2] * z;
+				w[3 * k + 1] = r[1][0] * x + r[1][1] * y + r[1][2] * z;
+				w[3 * k + 2] = tz + r[2][0] * x + r[2][1] * y + r[2][2] * z;
+				int bx = (int) Math.floor(c.x() + w[3 * k]);
+				int bz = (int) Math.floor(c.z() + w[3 * k + 2]);
+				chao[k] = alturas.computeIfAbsent(Montagem.chave(bx, 0, bz), q -> m.chao.altura(bx + 0.5, bz + 0.5));
+				y0 = Math.max(y0, chao[k] - w[3 * k + 1]);
+			}
+			double mx = 0;
+			double mz = 0;
+			List<double[]> encostam = new ArrayList<>();
+			for (int k = 0; k < n; k++) {
+				w[3 * k + 1] += y0;
+				mx += w[3 * k] / n;
+				mz += w[3 * k + 2] / n;
+				if (w[3 * k + 1] - chao[k] <= ENCOSTA) {
+					encostam.add(new double[] {w[3 * k], w[3 * k + 2], w[3 * k + 1]});
+				}
+			}
+			double gx = tx + r[0][0] * g[0] + r[0][1] * g[1] + r[0][2] * g[2];
+			double gz = tz + r[2][0] * g[0] + r[2][1] * g[1] + r[2][2] * g[2];
+			List<double[]> casca = casca(encostam);
+			if (maisPerto(casca, gx, gz) == null) {
+				break;
+			}
+			if (tombo == TOMBOS) {
+				return null;
+			}
+			// o pivô e o eixo: a aresta mais perto do centro de massa (a reta pelos dois pontos, no espaço) ou a ponta (a reta horizontal
+			// por ela, perpendicular à direção do centro de massa)
+			double[] eixo = eixoDoTombo(casca, gx, gz, mx, mz);
+			double[] q = {eixo[3], eixo[4], eixo[5]};
+			double ux = eixo[0];
+			double uy = eixo[1];
+			double uz = eixo[2];
+			// o lado do centro de massa desce: (u × (G − Q)) no y < 0 (senão, o eixo ao contrário)
+			double desce = uz * (gx - q[0]) - ux * (gz - q[2]);
+			if (Math.abs(desce) < 1e-9) {
+				desce = uz * (mx - q[0]) - ux * (mz - q[2]);
+			}
+			if (desce > 0) {
+				ux = -ux;
+				uy = -uy;
+				uz = -uz;
+			}
+			// o menor ângulo em que um ponto de fora encosta no chão da coluna dele: a altura dele no giro φ é
+			// Q.y + u.y·(d·u) + A·cos φ + B·sin φ, com A = d.y − u.y·(d·u) e B = (u × d).y
+			double fi = Double.MAX_VALUE;
+			for (int k = 0; k < n; k++) {
+				double dx = w[3 * k] - q[0];
+				double dy = w[3 * k + 1] - q[1];
+				double dz = w[3 * k + 2] - q[2];
+				if (w[3 * k + 1] - chao[k] <= ENCOSTA) {
+					continue;
+				}
+				double du = dx * ux + dy * uy + dz * uz;
+				double a = dy - uy * du;
+				double b = uz * dx - ux * dz;
+				double cc = chao[k] - q[1] - uy * du;
+				fi = Math.min(fi, primeiroToque(a, b, cc));
+			}
+			if (fi > Math.PI / 2) {
+				return null;
+			}
+			double s = Math.sin(fi);
+			double cs = Math.cos(fi);
+			double[][] rot = {{cs + ux * ux * (1 - cs), ux * uy * (1 - cs) - uz * s, ux * uz * (1 - cs) + uy * s},
+					{uy * ux * (1 - cs) + uz * s, cs + uy * uy * (1 - cs), uy * uz * (1 - cs) - ux * s},
+					{uz * ux * (1 - cs) - uy * s, uz * uy * (1 - cs) + ux * s, cs + uz * uz * (1 - cs)}};
+			double[][] nova = new double[3][3];
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					nova[i][j] = rot[i][0] * r[0][j] + rot[i][1] * r[1][j] + rot[i][2] * r[2][j];
+				}
+			}
+			r = nova;
+			// o meio gira em volta do pivô
+			double ox = tx - q[0];
+			double oy = y0 - q[1];
+			double oz = tz - q[2];
+			tx = q[0] + rot[0][0] * ox + rot[0][1] * oy + rot[0][2] * oz;
+			tz = q[2] + rot[2][0] * ox + rot[2][1] * oy + rot[2][2] * oz;
+			tombou = true;
+		}
+		if (!tombou) {
+			return c;
+		}
+		Carro girada = comRotacao(c, r);
+		return girada == null ? null : girada.comLugar(c.x() + tx, c.z() + tz, c.chao());
+	}
+
+	/**
+	 * O EIXO do tombo no chão de verdade (acomodadaNoChao) {ux, uy, uz, o pivô x, y, z}: a aresta da casca do que encosta ({x, z, y} cada
+	 * ponto) mais perto do centro de massa (gx, gz), a reta pelos dois pontos no espaço; se o mais perto é uma ponta (ou a aresta é curta
+	 * demais, ~0,05), a reta horizontal pela ponta, perpendicular à direção do centro de massa (no equilíbrio de faca, à do meio dos pontos,
+	 * 'mx' e 'mz', como na acomodada).
+	 */
+	static double[] eixoDoTombo(List<double[]> casca, double gx, double gz, double mx, double mz) {
+		int h = casca.size();
+		double melhor = Double.MAX_VALUE;
+		double[] a = casca.get(0);
+		double[] b = null;
+		double t = 0;
+		for (int i = 0; i < (h == 1 ? 1 : h == 2 ? 1 : h); i++) {
+			double[] p0 = casca.get(i);
+			double[] p1 = casca.get((i + 1) % h);
+			double vx = p1[0] - p0[0];
+			double vz = p1[1] - p0[1];
+			double l2 = vx * vx + vz * vz;
+			double ti = l2 == 0 ? 0 : Math.max(0, Math.min(1, ((gx - p0[0]) * vx + (gz - p0[1]) * vz) / l2));
+			double d = Math.hypot(gx - p0[0] - vx * ti, gz - p0[1] - vz * ti);
+			if (d < melhor) {
+				melhor = d;
+				a = p0;
+				b = p1;
+				t = ti;
+			}
+		}
+		if (b != null && t > 1e-6 && t < 1 - 1e-6 && Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.05) {
+			double ex = b[0] - a[0];
+			double ey = b[2] - a[2];
+			double ez = b[1] - a[1];
+			double l = Math.sqrt(ex * ex + ey * ey + ez * ez);
+			return new double[] {ex / l, ey / l, ez / l, a[0], a[2], a[1]};
+		}
+		// a ponta: a mais perto (a ponta da aresta mais perto, pelo t)
+		double[] v = b != null && t >= 0.5 ? b : a;
+		double nx = gx - v[0];
+		double nz = gz - v[1];
+		if (Math.hypot(nx, nz) < 1e-9) {
+			nx = mx - v[0];
+			nz = mz - v[1];
+			if (Math.hypot(nx, nz) < 1e-9) {
+				nx = 1;
+				nz = 0;
+			}
+		}
+		double d = Math.hypot(nx, nz);
+		return new double[] {-nz / d, 0, nx / d, v[0], v[2], v[1]};
+	}
+
+	/**
+	 * O menor ângulo φ em (0, π] em que A·cos φ + B·sin φ = C (o ponto que gira chega ao chão da coluna dele; em φ = 0 ele fica acima: A > C),
+	 * ou MAX_VALUE se nunca chega.
+	 */
+	static double primeiroToque(double a, double b, double c) {
+		double raio = Math.hypot(a, b);
+		if (raio < 1e-12 || Math.abs(c) > raio) {
+			return Double.MAX_VALUE;
+		}
+		double delta = Math.atan2(b, a);
+		double alfa = Math.acos(c / raio);
+		double menor = Double.MAX_VALUE;
+		for (double f : new double[] {delta + alfa, delta - alfa}) {
+			double v = f % (2 * Math.PI);
+			v = v <= 1e-9 ? v + 2 * Math.PI : v;
+			if (v > 1e-9 && v <= Math.PI) {
+				menor = Math.min(menor, v);
+			}
+		}
+		return menor;
 	}
 
 	/** Os pontos do desenho até isto acima do chão debaixo deles encostam, no apoio de verdade (blocos: o apoiadaNoChao). */
@@ -2369,7 +2667,9 @@ final class CenasDosAvioes {
 	 * flape); a deriva em T, de cabeça para baixo. Acomodadas (acomodada, a segunda revisão de 09/10/2026), elas ficam até ~18 (a cauda na
 	 * bequilha e na beira da frente, a cabine virada no teto e numa haste); a deriva em T com o leme caído tomba de frente ou de trás sobre
 	 * a ponta da deriva (o centro de massa sai de cima da corda do profundor: o plano dele a ~56 graus, e ela mais baixa que de cabeça para
-	 * baixo, 3,4 blocos contra 5,1), e o QuedasTest a aceita assim. De lado, nenhuma seção solta fica mais alta que 1,2 vez a altura dela
+	 * baixo, 3,4 blocos contra 5,1), e o QuedasTest a aceita assim. Desde a terceira revisão do mesmo dia, a secaoSolta confere o limite: a
+	 * acomodada que passa dele vai pela pose reta (acomodadaDeitada), e o tombo no chão do lugar que passa dele é recusado (noChaoDoLugar;
+	 * deitadas sobre um degrau, elas ficam até ~19,9). De lado, nenhuma seção solta fica mais alta que 1,2 vez a altura dela
 	 * deitada mais meio bloco (o QuedasTest; o motor, que rola livre, fica de fora). As que ficam de pé ou cravadas de propósito não contam:
 	 * o nariz cravado (a inclinação da queda, no buraco) e a cauda de pé (o grupo da cauda, da deriva e dos profundores).
 	 */
