@@ -79,7 +79,8 @@ class QuedasTest {
 	 * lugar; a média do chunk ficou em ~141, e a do jato largo em ~326, como antes; no serrilhado, 672, e antes do contorno ele chegava a
 	 * 905): o teto passou a 950 (~1,9 s, uma vez por queda). ⛑ A segunda revisão do mesmo dia (o perfil da volta, a seção solta acomodada e
 	 * a metade de uma seção do partido como seção solta): 768 (um jato largo da queda inteira; a média ~146, a do jato largo ~324; no
-	 * serrilhado, 744): o teto voltou a 800.
+	 * serrilhado, 744): o teto voltou a 800. ⛑ A junção com as quantidades do dono (10/10/2026: ~1 queda a cada 170 km² no ermo, 289 quedas
+	 * no relevo): 744, um jato largo da queda inteira, como antes (a média ~117, a do jato largo ~278; no serrilhado, 744): o teto continua 800.
 	 */
 	static final long PIOR_CHUNK_COM_O_PLANO = 800;
 	private static Rodovias mundo;

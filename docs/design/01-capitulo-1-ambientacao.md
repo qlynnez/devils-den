@@ -1,6 +1,6 @@
 ---
 title: Capítulo 1 — Ambientação: o que o dono pediu
-atualizado: 09/10/2026
+atualizado: 10/10/2026
 cobre: o pedido do dono para a ambientação (ditado em 03/10/2026), organizado por tema, mais as decisões que ele tomou e o que ainda está em aberto
 ---
 
@@ -493,6 +493,11 @@ a chance sobe para chegar a ~170 km² na média, umas 3 vezes as quedas de antes
 Aplicado em 09/10/2026 ([[../arquitetura/12-os-aeroportos]], "O que o dono decide" das quedas): 41% das células do ermo, ~1 queda a
 cada ~170 km² na média (medido: a chance que dá ~170 km² por queda que acha lugar, não os 42% estimados na pergunta; nos mundos de
 teste, ~1 a cada 176).
+
+Observação do agente (10/10/2026, a junção com os retoques das fotos do teste_m4u; para o dono saber): o assento irregular do destroço
+principal é maior e recusa um pouco mais de lugar, e os mesmos 41% dão ~1 queda a cada ~173 km² no ermo dos testes (181 nos mundos de
+teste): ainda "~170" na média, e a chance ficou 41%. Para o 170 de novo, 42% (~169) ([[../arquitetura/12-os-aeroportos]], "O que o
+dono decide" das quedas).
 
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 

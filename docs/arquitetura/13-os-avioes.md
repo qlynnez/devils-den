@@ -1,6 +1,6 @@
 ---
 title: Os aviões — o mod Carros (M4A2): a base (a seção, a montagem, o dono da célula, o desenho), a fatia vertical (o jato_medio), as outras cinco famílias, os aviões nos aeroportos e a integração; os aviões caídos fora dos aeroportos (M4A2f) e os teco-tecos das pistas de terra (M4A2g)
-atualizado: 09/10/2026
+atualizado: 10/10/2026
 cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao; desde 09/10/2026, os aviões caídos fora dos aeroportos do M4A2f (Quedas, CenasDasQuedas, ChaoDasQuedas; o construtor sem a planta do ChaoDosAvioes e a Mesa de fora do aeroporto; o Quedas.perto no Estacionar; o QuedasTest; o IrNaQueda do devilsden_dev e o roteiro m4a2f-quedas) e os teco-tecos das pistas de terra do M4A2g (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerra.somar no Estacionar; o NasPistasDeTerraTest; o IrNaPista do devilsden_dev e o roteiro m4a2g-pistas); a integração das duas (09/10/2026: o sal das pistas, NasPistasDeTerra.SAL_PISTAS 0xCA77_0022, e o osSaisDosAvioesNaoSeRepetem; as câmeras novas, a queimada do aviao ir e o amarrado, o nariz_no_chao, o capotado e a vazia do pista ir; o roteiro m4a2-fg); a regra dos assentos das quedas (09/10/2026: o QuedasTest no chão de relevo, o RelevoDeMentira das Ruínas pelo testImplementation do carros/build.gradle; o roteiro m4a2-fg refeito); o teto do campo das quedas das Ruínas (09/10/2026: o QuedasTest também no relevo serrilhado, com as medidas do chão cru que o plano pede; o roteiro m4a2-fg no teste_m4u); as seções soltas deitadas e o contorno irregular do assento das Ruínas (09/10/2026, as fotos do jogo no teste_m4u: CenasDosAvioes.FormaDaSolta, forma, inclinacao, INCLINACAO_MAXIMA, ASA_INTEIRA e o giroDaSolta pela forma da seção; o asSecoesSoltasFicamDeitadas do QuedasTest); a revisão do mesmo dia (a deriva em T e a roliça com hastes, pelo desenho da seção: FormaDaSolta.EM_T e COM_HASTES, as constantes EM_T e COM_HASTES, desenhoDeitado, medidas e o giroDaSolta com o acabamento; no QuedasTest, a altura de lado contra a deitada, ALTURA_DE_LADO, FOLGA_DE_LADO, alturaDoDesenho, alturaDeitada, rolado e provaDeLado, e o PIOR_CHUNK_COM_O_PLANO de 950); a segunda revisão do mesmo dia (a seção solta acomodada: CenasDosAvioes.acomodada, centroDeMassa, ENCOSTA, TOMBOS, casca, maisPerto, area, apoiadaNoChao, APOIO_NO_CHAO, a secaoSolta com o acomodar e o solto sem ele, a metade de uma seção do partido sem apoio como seção solta, o vidro e a chave do desenho guardado, chave e o centro de massa guardado; Carro.comGiro; no QuedasTest, o apoio num chão plano, apoio, foraDoApoio, centroDeMassa, cascaDoApoio, foraDaCasca, pose, APOIO, FORA_DO_APOIO, provaDoApoio, estragada e foraNoChaoDeVerdade (desde a terceira revisão, apoioNoChao), a deriva em T tombada, e o PIOR_CHUNK_COM_O_PLANO de volta a 800); a terceira revisão do mesmo dia (a seção solta apoiada no chão de verdade: CenasDosAvioes.acomodadaNoChao, eixoDoTombo, primeiroToque, noChaoDoLugar, acomodadaDeitada, cabeSolta, rotacao e comRotacao, a secaoSolta com o tombo no degrau e os lugares do vão, as recusas secao_solta_no_degrau, secao_solta_no_vao e secao_solta_inclinada; no QuedasTest, o apoio no chão de verdade, apoioNoChao, area, soltasNoChao, assentada, pairado, a estragada posta no chão e provaDoDegrau)
 ---
 
@@ -532,9 +532,9 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   ~27; [[12-os-aeroportos]], "O chão");
   desde a segunda medida do jogo (09/10/2026), o **campo** fica a até 3 do chão cru em cada coluna (o teto do campo das Ruínas: a conta
   mede o chão cru do gerador sob demanda, os cantos das células e as colunas que eles não certificam, e guarda na queda; o plano das
-  cenas pede ~105 medidas por queda no relevo dos testes desde a decisão do dono de 09/10/2026 (eram ~128 com a chance do estudo),
-  ~0,2 s no jogo, e até ~680 num jato largo, de uma vez, na primeira vez que
-  um chunk pede a queda: esse chunk paga até ~695 com as dele, ~1,4 s, uma vez por queda (a revisão de 09/10/2026, o
+  cenas pede ~100 medidas por queda no relevo dos testes desde a junção das quantidades do dono com os retoques, 10/10/2026 (~105 com
+  as quantidades e o assento redondo, ~128 com a chance do estudo), ~0,2 s no jogo, e até ~724 num jato largo, de uma vez, na primeira vez que
+  um chunk pede a queda: esse chunk paga até ~744 com as dele, ~1,5 s, uma vez por queda (a revisão de 09/10/2026, o
   `oChunkQueMontaOPlanoPagaAsMedidasDele`; [[12-os-aeroportos]], "Onde quebra, e como se percebe"), e o resto do chão
   é o `ChaoDaQueda` que pede, chunk a chunk; nenhum chunk precisa existir, e a ordem deles não muda nada). As cenas daqui não mudaram: a seção solta acha o lugar plano dela em volta do ponto pedido (a busca de 10; desde a terceira revisão de 09/10/2026, apoiada no chão de verdade, e, sem lugar plano em volta, deitada sobre um degrau: "As seções soltas ficam deitadas"), e o grupo deitado (a
   metade do partido, a cauda de pé) tomba pelos 3 apoios na encosta (desde a segunda revisão de 09/10/2026, a metade de uma seção só
@@ -602,7 +602,8 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   em `TOMBOS` ou que continua sem apoio é recusado, e a seção tenta o próximo lugar (`noChaoDoLugar`). E, SEM LUGAR PLANO em volta (a
   pose do plano não coube pelo vão em nenhum dos lugares tentados), ela tomba no chão de um desses lugares, na ordem em que foram
   tentados, sem sortear de novo (o chão deles já foi medido): deitada sobre o degrau, em vez de não ir. Deitadas sobre um degrau ficam
-  ~12% das soltas (272 de 2.313, em 128 de 368 quedas com soltas); as outras continuam no lugar plano delas. A acomodada no plano que
+  ~10% das soltas (535 de 5.103, em 255 de 893 quedas com soltas, desde a junção com as quantidades do dono de 10/10/2026; na terceira
+  revisão, com a chance do estudo, ~12%: 272 de 2.313, em 128 de 368); as outras continuam no lugar plano delas. A acomodada no plano que
   passa da inclinação da forma vai pela pose reta, sem inclinação e com a rolagem no múltiplo de 90 mais perto (`acomodadaDeitada`): a
   asa de fora do jato médio rasgada, com a ponta torta, tombava do giro de ±7 graus até ~48, apoiada na ponta e na beira, e com o tombo
   no chão do lugar ela passou a achar lugar (a deriva em T fica como tombou). A alternativa medida e recusada: tombar no chão do PRIMEIRO
@@ -628,7 +629,8 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   |planejado − cru| no chão da queda, desde o teto do campo de cada pedaço, o assento, a volta e o campo, e, nos chunks carregados, o "chao_no_mundo": as colunas do núcleo com o topo do mundo diferente do da
   conta, que só confere a escrita e não mede o corte; [[12-os-aeroportos]]). A câmera de um tipo acha a queda pelo tipo: na que caiu na
   saída, o chat diz o jeito ("destrocado_de_saida"). O roteiro das fotos: `mods/dev/roteiros/m4a2f-quedas.txt` (o mundo novo
-  teste_m4a2f); o das quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4u desde o teto do campo das Ruínas; o A é o jato do
+  teste_m4a2f); o das quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt` (o mundo novo teste_m4v desde a junção das quantidades do dono com os retoques, 10/10/2026; era o
+  teste_m4u desde o teto do campo das Ruínas; o A é o jato do
   ermo mais perto e o B a H1 mais perto dali: nunca a mesma queda).
 
 ### Medido (na conta, QuedasTest, 09/10/2026)
@@ -763,17 +765,40 @@ revisão), o `asSecoesSoltasFicamDeitadas` reprova com **59 problemas** (as mesm
 do apoio no chão de verdade), e o teste imprime as quedas com uma solta fora do apoio: no relevo 20 de 112, no serrilhado 18 de 110,
 no suave 14 de 124 e no mundo de teste 1 de 17.
 
+### Medido (a junção das quantidades do dono com os retoques, 10/10/2026)
+As tabelas de cima foram medidas com uma das duas linhas do mesmo dia 09/10/2026: a de ~1 queda a cada 170 km² no ermo com as cenas de
+antes das fotos e o assento redondo das Ruínas, e as três de depois das fotos (o giro pela forma, a seção solta acomodada e apoiada no
+chão de verdade, o contorno irregular e o perfil da volta das Ruínas) com a chance do estudo, 13%. A junção (10/10/2026) juntou o código
+sem conflito; esta é a medida do estado juntado: as quedas da decisão do dono (41% das células do ermo) com tudo de depois das fotos.
+**O build inteiro passou como juntou** (nenhum teste falhou, nenhum limite mudou; o teto do chunk que monta o plano, 800, passa com 744).
+As Ruínas: [[12-os-aeroportos]], "Medido", a junção.
+
+| o quê | medida |
+|---|---|
+| as quedas | 940 (com o assento redondo e as cenas de antes, 950): as 57 do mundo de teste (sal 11) e 883 do mundo vazio, 289 no relevo, 307 no suave e 287 no serrilhado; 21,2 ms por queda (a conta das cenas, com o tombo no chão do lugar; eram 8,3) |
+| couberam na cena do tipo | **935 de 940** (99,5%): no relevo, 288 de 289 (o nariz 65 de 66; o jato largo 30 de 31); no serrilhado, 286 de 287 (o nariz 65 de 66, o largo 30 de 31); no suave, 304 de 307 (o nariz 70 de 73; o largo 29 de 31, o médio 45 de 46); no mundo de teste, 57 de 57; os outros portes e tipos, todos. As 5 que sobraram, narizes ("nariz_sem_o_resto"), no destroçado de saída; nenhuma cicatriz vazia (com o assento redondo e as cenas de antes, 940 de 950: 9 narizes e 1 barriga). A saída forçada: 48 planos, todos com algo posto e no contrato |
+| o contrato | 14.185 seções e peças: um dono por célula, o bloco do meio, nenhuma listra, nada encostado, nada flutua nem entra no chão (a até 0,03 do chão da conta, no serrilhado também); 208 narizes cravados e 97 caudas de pé |
+| o que foi posto | 7.485 seções, 6.700 peças, 33.285 miúdos e 67.324 células de monte; meio cobertas 4.969 de 12.011 soltas (41%; a chance, 35%, e a conta do teste pega também a vizinha); as famílias: o teco-teco 228, o bimotor 182, o turbo-hélice 175, o jato médio 136, o regional 122, o largo 97 |
+| as seções soltas (o `asSecoesSoltasFicamDeitadas`) | **0 de 5.103 acima de um limite** (a inclinação da forma, a altura de lado e o apoio no chão de verdade; o maior fora do apoio, 0,000 em toda forma e toda pose). Por forma, as soltas, a maior inclinação e a maior altura: a roliça 2.901 (436 de lado, até 1,12 vez a deitada), 20,0 graus e 7,8 blocos; a plana 1.559, 19,9 graus e 6,4 blocos; a com hastes 472 (nenhuma de lado), 18,6 graus e 2,6 blocos; a deriva 131 (todas de lado), 17,7 graus e 3,2 blocos; a deriva em T 40 (de cabeça para baixo), 5,1 blocos (56,3 graus nas do leme caído, tombadas sobre a ponta da deriva, como antes). Por cena: a queda inteira 3.694, o resto do nariz cravado 1.033, o partido 192, a cauda de pé 136, a saída 48; por porte: o teco-teco 511, o bimotor 704, o turbo-hélice 1.026, o jato regional 855, o médio 1.168, o largo 839 |
+| por queda, no chão de verdade | as quedas com soltas, as com uma fora do apoio e as com uma deitada sobre um degrau: no relevo 273, **0** e 103; no serrilhado 273, **0** e 102; no suave 293, 0 e 43; no mundo de teste 54, 0 e 7. Deitadas sobre um degrau, 535 das 5.103 soltas (~10%; na terceira revisão, com a chance do estudo, ~12%) |
+| as provas | todas pegas, como antes: de lado, a asa inteira do teco-teco (11,0 blocos), a deriva em T (7,3 blocos contra o limite de 6,7) e a cabine do teco-teco (5,8 contra 2,4); os giros de antes da acomodação, a cabine do teco-teco virada a −172 graus (77 de 134 fora do apoio, até 2,46), a cauda do teco-teco virada (147 de 147), a do bimotor (148 de 148), a cauda do teco-teco de rodas (147 de 147), a deriva em T a −175 (40 de 40) e a asa inteira a 8 graus (187 de 187), todas apoiadas quando acomodadas; a prova do degrau, 535 soltas tombadas no chão do lugar (em 255 quedas), com a pose de antes 524 fora do apoio (até 7,29 blocos), 461 pairando |
+| o chunk que monta o plano (289 quedas no relevo e 287 no serrilhado) | o plano ~100 medidas por queda no relevo (o maior 724), o pior chunk sem o plano 29, o chunk que monta o plano ~117 em média e **até 744 (~1,5 s)**, um jato largo da queda inteira; por porte, a média e o maior: teco-teco 28 e 69, bimotor 36 e 94, turbo-hélice 102 e 348, jato regional 143 e 409, jato médio 250 e 610, jato largo 278 e 744. No serrilhado, ~101 por queda, o pior chunk sem o plano 139 e o que monta o plano ~120 em média e até 744. **O teto do teste, 800, passa** (com o assento redondo e as cenas de antes, até 695; com os retoques e a chance do estudo, 744) |
+| as recusas que mais pesaram | o campo que encosta no que já foi posto (47.430 tentativas), a pose do plano que não coube pelo vão tombada no chão do lugar (5.508 vezes; 3.373 tombos recusados), a seção solta sem lugar (348), a metade do partido que entra no chão (201), a pose do plano sem apoio num degrau (185; 14 tombos recusados), o apoio fora do chão firme (166), a metade do partido sem apoio virada seção solta (55) |
+| os aeroportos (o AvioesTest) | o acidente 11 de 12 e a taxiway 15 de 21, como antes (a junção não mexe nos aeroportos) |
+| a ordem dos chunks | 885 chunks iguais, 362 coisas postas |
+
 ### O que o dono decide
 - **Quantas no ermo: decidido pelo dono em 09/10/2026** ("Mais comuns" e, à trava de coerência, "~1 a cada 170 km²": vale o número, na
   média; [[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas pelo dono"): 41% das células do ermo (o dobro,
   26%, aplicado antes da resposta, ficou só nas tabelas datadas); a taxa e as contas do jogo estão em [[12-os-aeroportos]] ("O que o
-  dono decide" das quedas). Daqui, nada mudou: só há mais quedas, e as cenas cabem nelas.
+  dono decide" das quedas). Daqui, nada mudou: só há mais quedas, e as cenas cabem nelas (na junção com os retoques de depois das
+  fotos, 10/10/2026, 935 de 940 na cena do tipo e 0 de 5.103 soltas acima de um limite: "Medido", a junção).
 - As cenas, as chances e os montes de areia (meio cobertos): proposta do agente; a foto decide.
 - O chão das quedas é a regra dos assentos das Ruínas desde 09/10/2026 (proposta do agente, a trava de coerência:
   [[12-os-aeroportos]], "O que o dono decide"), e desde a segunda medida do jogo do mesmo dia o campo tem teto (3 em cada coluna,
   proposta do agente); as cenas daqui cabem nas duas regras e com o teto do campo, no relevo e no serrilhado.
 - O nariz cravado fica no buraco (nada entra no chão); o nariz enterrado de fora da pista, no aeroporto, continua esperando o dono.
-- A saída: na conta, ~2% das quedas (2 de 105) não cabem na cena do tipo e ficam com o destroçado ao longo do caminho (proposta do
+- A saída: na conta, ~0,5% das quedas (5 de 940 na junção de 10/10/2026, todas narizes; ~2%, 2 de 105, na primeira medida) não cabem na cena do tipo e ficam com o destroçado ao longo do caminho (proposta do
   agente; a alternativa seria deixar só a marca no chão, a cicatriz vazia).
 - **As seções soltas deitadas** (09/10/2026, as fotos do jogo; ⚑ proposta do agente): o limite da inclinação de cada forma (a roliça e
   a roliça com hastes, o eixo até 20 graus da horizontal; a plana, a deriva e a deriva em T, o plano até 20 graus do chão), o de lado
@@ -792,7 +817,7 @@ no suave 14 de 124 e no mundo de teste 1 de 17.
   quem conferiu) e a deriva em T com o leme caído tombada. ⛑ A segunda revisão escolheu o chão plano ("2,9% das soltas ficam
   atravessadas numa encosta"), e eram ~1 de cada 6 quedas com soltas: desde a terceira revisão, **o chão do lugar** (a seção apoiada no
   chão de verdade, deitada sobre um degrau até 20 graus quando não para no plano) e **o lugar plano primeiro** (a deitada sobre o degrau
-  só sem lugar plano em volta: ~12% das soltas). As alternativas: recusar o lugar sem apoio e tentar o próximo (a primeira saída de quem
+  só sem lugar plano em volta: ~10% das soltas desde a junção de 10/10/2026, ~12% com a chance do estudo). As alternativas: recusar o lugar sem apoio e tentar o próximo (a primeira saída de quem
   conferiu: menos seções postas, e o jato largo mais caro só com as peças); tombar no primeiro lugar (~31% das soltas sobre degraus,
   mais barato, mas muda o jeito de quase toda cena no chão áspero).
 - **O contorno irregular do assento** (das Ruínas; ⚑ proposta do agente): [[12-os-aeroportos]], "O que o dono decide".
@@ -1779,5 +1804,11 @@ acréscimos vizinhos (os dois construtores de fora do aeroporto da `Avioes.Mesa`
   achou 12 de 15 quedas, e o campo de uma queda de teco-teco cortou 14 (a vala de paredes de pedra das fotos do teste_m4s). Nas Ruínas, o
   campo ganhou o teto de 3 em cada coluna ([[12-os-aeroportos]], "O chão" e "Medido no jogo"); daqui, nada mudou nas cenas (o topo vem
   da mesma conta), e elas cabem do mesmo jeito no relevo serrilhado (o "Medido no relevo" acima). O roteiro passou para o teste_m4u.
+- **A junção das quantidades do dono com os retoques** (10/10/2026): as quantidades do dono (~1 queda a cada 170 km² no ermo, a metade
+  das pistas de terra) e os retoques de depois das fotos do teste_m4u (o contorno irregular do assento e o perfil da volta nas Ruínas,
+  a seção solta acomodada e apoiada no chão de verdade daqui) correram em paralelo e juntaram sem conflito no código; o build inteiro
+  passou como juntou, e a medida do estado juntado está nos "Medido", a junção, daqui e de [[12-os-aeroportos]] (no ermo, ~1 queda
+  a cada 173 km² no mundo vazio dos testes; as cenas, 935 de 940; o chunk que monta o plano até 744). O roteiro passou para o mundo
+  novo teste_m4v (a mesma semente): a caixa dele deve mostrar 28 quedas sorteadas, a conta exata do sorteio.
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]
