@@ -41,7 +41,9 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * 2. nada pendurado: o balanço (o concreto a 4 e o aço a 6 do apoio, no que o corte piorou), nenhum pedaço fino de pé (menos de 6 de largura
  *    e mais de 16 de alto: a crítica, 5c) e nenhuma parede sozinha mais alta que 12; a prova, o Balanco desligado; e (a revisão,
  *    10/10/2026) nenhuma face cortada à faca nos arrasados de mais de 4 andares, em cada jeito (a prova, a fenda desligada no mergulho), e
- *    o vidro que não segura nada (o passo do vidro não derruba longe do corte mais do que o ruído; a prova, o vidro como apoio);
+ *    o vidro que não segura nada (o passo do vidro não derruba longe do corte mais do que o ruído; a prova, o vidro como apoio); e (a
+ *    segunda revisão) nenhum degrau ao lado do arrasado (a prova, a beira da fenda até T no arrasado do voo que passa de T) e a onda do
+ *    vidro nos prédios sem corte (a prova, o filtro de antes do naQueda);
  * 3. o golpe acha o prédio: a fração dos golpes no ar, medida contra o desenho DEPOIS do estrago (a crítica, 18), e o alto de cada alto
  *    cortado no fundo da faixa (±1); a prova, o alto do sorteio ligado nos golpeados;
  * 4. o mesmo prédio por qualquer caminho: o Rodovias.volume pedido pelo caminho dos Carros (os estacionamentos primeiro) e pelo da
@@ -68,7 +70,8 @@ class CorteDaQuedaTest {
 	/** O que cada golpeado deixou para os testes. */
 	record Medida(int queda, Classe classe, Predio.Tipo tipo, boolean armacao, int soltas, int pendurados, int colunasFinas, int paredesSozinhas,
 			boolean noAr, int colunasDoAlto, int colunasNoFundo, int nucleoCheio, int pocos, int bausNoAr, boolean rasgoDePe, int blocosAntes,
-			int blocosTirados, double ms, Jeito jeito, boolean daFenda, int colunasAFaca, int altoAFaca) {
+			int blocosTirados, double ms, Jeito jeito, boolean daFenda, int colunasAFaca, int altoAFaca, int colunasDoDegrau, int maiorDegrau,
+			boolean peloDeslize, int degrauNaProva, int maiorNaProva) {
 	}
 
 	static final List<Medida> MEDIDAS = new ArrayList<>();
@@ -138,10 +141,40 @@ class CorteDaQuedaTest {
 		int[] nucleo = nucleo(q, co, antes, v);
 		boolean daFenda = daFenda(co);
 		int[] faca = daFenda ? faca(antes, v) : new int[2];
+		int[] degrau = daFenda ? degrau(antes, v) : new int[2];
+		// a prova do degrau (a segunda revisão): no arrasado que a linha pegou no voo, a beira de antes (até T); o lote em que ela muda o
+		// desenho é o que o Plano.em arrasa também pelo deslize
+		boolean peloDeslize = false;
+		int[] naProva = {-1, -1};
+		if (daFenda && q.jeito() != Jeito.MERGULHO && co.tau() < q.sToque()) {
+			List<Volume> etapasDaProva = new ArrayList<>();
+			Volume pv = Arquiteto.projetar(p, pl.explosoes(), nq, EnumSet.of(RegraDoCorte.BEIRA_PELO_DESLIZE), etapasDaProva);
+			if (!iguais(pv, v)) {
+				peloDeslize = true;
+				naProva = degrau(etapasDaProva.get(0), pv);
+			}
+		}
 		return new Medida(indice, co.classe(), p.tipo(), co.armacao(), soltas(v), Balanco.pendurados(v, antes), finos[0], finos[1],
 				noAr(co, antes), alto[0], alto[1], nucleo[0], nucleo[1], bausNoAr(v, antes, p.tipo() != Predio.Tipo.MURO),
 				co.classe() == Classe.RASGO && rasgoDePe(co, antes, v), solidos(antes), solidos(antes) - solidos(v), ms, q.jeito(), daFenda, faca[0],
-				faca[1]);
+				faca[1], degrau[0], degrau[1], peloDeslize, naProva[0], naProva[1]);
+	}
+
+	/** Os dois desenhos iguais, peça a peça? */
+	static boolean iguais(Volume a, Volume b) {
+		if (a.largura != b.largura || a.altura != b.altura || a.profundidade != b.profundidade) {
+			return false;
+		}
+		for (int y = 0; y < a.altura; y++) {
+			for (int z = 0; z < a.profundidade; z++) {
+				for (int x = 0; x < a.largura; x++) {
+					if (a.em(x, y, z) != b.em(x, y, z)) {
+						return false;
+					}
+				}
+			}
+		}
+		return true;
 	}
 
 	/** O arrasado de mais de 4 andares (sem o arrasado da asa): o prédio da fenda que abre para cima (a crítica, 5b), em todo jeito. */
@@ -161,23 +194,7 @@ class CorteDaQuedaTest {
 		int[] deAntes = Balanco.altos(antes, false);
 		int w = v.largura;
 		int d = v.profundidade;
-		boolean[] doCorpo = new boolean[w * d];
-		for (int x = 0; x < w; x++) {
-			for (int z = 0; z < d; z++) {
-				int alto = deAntes[z * w + x];
-				int faixas = 0;
-				int cheias = 0;
-				for (int y0 = 1; y0 <= alto; y0 += Arquiteto.A) {
-					faixas++;
-					boolean tem = false;
-					for (int y = y0; y < y0 + Arquiteto.A && y <= alto && !tem; y++) {
-						tem = Balanco.estrutura(antes.em(x, y, z), false);
-					}
-					cheias += tem ? 1 : 0;
-				}
-				doCorpo[z * w + x] = faixas > 0 && cheias * 2 >= faixas;
-			}
-		}
+		boolean[] doCorpo = doCorpo(antes, deAntes);
 		int colunas = 0;
 		int maior = 0;
 		for (int x = 0; x < w; x++) {
@@ -200,6 +217,69 @@ class CorteDaQuedaTest {
 				if (junto) {
 					colunas++;
 					maior = Math.max(maior, agora[i]);
+				}
+			}
+		}
+		return new int[] {colunas, maior};
+	}
+
+	/** As colunas DO CORPO: no desenho de antes, com peça em metade ou mais das faixas de andar até o alto dela ('deAntes'). */
+	static boolean[] doCorpo(Volume antes, int[] deAntes) {
+		int w = antes.largura;
+		int d = antes.profundidade;
+		boolean[] doCorpo = new boolean[w * d];
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				int alto = deAntes[z * w + x];
+				int faixas = 0;
+				int cheias = 0;
+				for (int y0 = 1; y0 <= alto; y0 += Arquiteto.A) {
+					faixas++;
+					boolean tem = false;
+					for (int y = y0; y < y0 + Arquiteto.A && y <= alto && !tem; y++) {
+						tem = Balanco.estrutura(antes.em(x, y, z), false);
+					}
+					cheias += tem ? 1 : 0;
+				}
+				doCorpo[z * w + x] = faixas > 0 && cheias * 2 >= faixas;
+			}
+		}
+		return doCorpo;
+	}
+
+	/**
+	 * O DEGRAU ao lado do arrasado (a segunda revisão, 10/10/2026): {as colunas de pé mais de 16 (a ALTURA_DO_PEDACO) acima de uma das 8
+	 * vizinhas que é do corpo, passava de 16 e ficou arrasada (2 ou menos), o maior degrau}. Sem os 80% do alto de antes da faca: a face de
+	 * 30 de uma torre de 96 conta. A fenda sobe a até 2,5 andares a cada 6 blocos da beira: ao lado da coluna arrasada, a quebra fica perto
+	 * do chão.
+	 */
+	static int[] degrau(Volume antes, Volume v) {
+		int[] agora = Balanco.altos(v, false);
+		int[] deAntes = Balanco.altos(antes, false);
+		boolean[] doCorpo = doCorpo(antes, deAntes);
+		int w = v.largura;
+		int d = v.profundidade;
+		int colunas = 0;
+		int maior = 0;
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				int i = z * w + x;
+				int degrau = 0;
+				for (int dx = -1; dx <= 1; dx++) {
+					for (int dz = -1; dz <= 1; dz++) {
+						int xx = x + dx;
+						int zz = z + dz;
+						if ((dx != 0 || dz != 0) && xx >= 0 && zz >= 0 && xx < w && zz < d) {
+							int j = zz * w + xx;
+							if (deAntes[j] > Balanco.ALTURA_DO_PEDACO && agora[j] <= 2 && doCorpo[j]) {
+								degrau = Math.max(degrau, agora[i] - agora[j]);
+							}
+						}
+					}
+				}
+				if (degrau > Balanco.ALTURA_DO_PEDACO) {
+					colunas++;
+					maior = Math.max(maior, degrau);
 				}
 			}
 		}
@@ -596,6 +676,55 @@ class CorteDaQuedaTest {
 		assertTrue(pr > 5 && prComFaca > LIMITE_DA_FACA * pr * 3, "sem a fenda o mergulho não deixou a face à faca: o teste não prova nada");
 	}
 
+	/**
+	 * 2, nenhum degrau ao lado do arrasado (a segunda revisão, 10/10/2026: no arrasado que a linha pegou no voo e que passa de T, a beira da
+	 * fenda acabava em T, e a fenda subia ao lado do arrasado do deslize): nos arrasados de mais de 4 andares, em cada jeito, quantos ficam
+	 * com uma coluna de pé mais de 16 acima de uma vizinha do corpo arrasada. A prova, a beira de antes (até T), em todos os arrasados do voo
+	 * em que ela muda o desenho (os que o Plano.em arrasa também pelo deslize), nas 500 quedas.
+	 */
+	@Test
+	void nenhumDegrauAoLadoDoArrasado() {
+		Map<Jeito, int[]> porJeito = new java.util.EnumMap<>(Jeito.class);
+		List<String> exemplos = new ArrayList<>();
+		int peloDeslize = 0;
+		int comDegrau = 0;
+		int naProva = 0;
+		int colunasNaProva = 0;
+		int maiorNaProva = 0;
+		for (Medida m : MEDIDAS) {
+			if (!m.daFenda()) {
+				continue;
+			}
+			int[] c = porJeito.computeIfAbsent(m.jeito(), k -> new int[4]);
+			c[0]++;
+			if (m.colunasDoDegrau() > 0) {
+				c[1]++;
+				c[2] += m.colunasDoDegrau();
+				c[3] = Math.max(c[3], m.maiorDegrau());
+				if (exemplos.size() < 5) {
+					exemplos.add(m.toString());
+				}
+			}
+			if (m.peloDeslize()) {
+				peloDeslize++;
+				comDegrau += m.colunasDoDegrau() > 0 ? 1 : 0;
+				naProva += m.degrauNaProva() > 0 ? 1 : 0;
+				colunasNaProva += m.degrauNaProva();
+				maiorNaProva = Math.max(maiorNaProva, m.maiorNaProva());
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		porJeito.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d (%d colunas, o maior %d); ", k, c[1], c[0], c[2], c[3])));
+		System.out.printf(Locale.ROOT, "[medida] o degrau ao lado do arrasado (a coluna de pé mais de %d acima de uma vizinha do corpo arrasada), nos "
+				+ "arrasados de mais de %d andares: %s os do voo que passam de T (a beira pelo deslize), %d com degrau de %d; a prova, a beira até T, %d "
+				+ "(%d colunas, o maior %d)%n", Balanco.ALTURA_DO_PEDACO, Arquiteto.ANDARES_DA_FENDA, t, comDegrau, peloDeslize, naProva, colunasNaProva,
+				maiorNaProva);
+		assertTrue(peloDeslize > 20, "poucos arrasados do voo que passam de T: " + peloDeslize);
+		assertEquals(0, comDegrau, "o degrau nos arrasados do voo que passam de T: " + exemplos);
+		porJeito.forEach((k, c) -> assertEquals(0, c[1], "o degrau ao lado do arrasado no " + k + ": " + t + exemplos));
+		assertTrue(naProva > 0, "com a beira até T nenhum degrau: o teste não prova nada");
+	}
+
 	/** As peças que contam como estrutura na medida do vidro (sem o vidro, o entulho e os guardados). */
 	static boolean daEstrutura(Peca pc) {
 		return pc.solida() && !Arquiteto.vidro(pc) && pc != Peca.ENTULHO && pc != Peca.ENTULHO_LAJE && pc != Peca.BAU && pc != Peca.BARRIL
@@ -796,6 +925,102 @@ class CorteDaQuedaTest {
 		assertTrue(marcados <= 0.01 * marcadosNaProva + 50, "nos prédios sem golpe, a regra do balanço marca: " + marcados);
 		assertTrue(prova[0] > 5 * (provaRuido[0] + 20), "com o vidro como apoio o passo do vidro não derrubou nada: o teste não prova nada");
 		assertTrue(marcadosNaProva > 50 * 5, "com o vidro como apoio nada ficou marcado sem golpe: o teste não prova nada");
+	}
+
+	/**
+	 * A distância do bloco (x, y, z) do mundo à linha, contada como no vidro do Arquiteto (o plano de través do voo e do deslize, com o que
+	 * passa das pontas): {a do voo, a do deslize} (MAX_VALUE fora do segmento ou no mergulho, sem o deslize).
+	 */
+	static double[] aLinha(Plano q, int x, int y, int z) {
+		double sT = q.sToque();
+		double sS = q.sParada();
+		double[] r = {Double.MAX_VALUE, Double.MAX_VALUE};
+		for (int seg = 0; seg < (q.jeito() == Jeito.MERGULHO ? 1 : 2); seg++) {
+			double[] slh = q.noPlanoDeTraves(seg, x + 0.5, y + 0.5, z + 0.5, Arquiteto.ONDA[1]);
+			if (slh == null) {
+				continue;
+			}
+			double s0 = seg == 0 ? 0 : sT;
+			double s1 = seg == 0 ? Math.min(sT, sS) : sS;
+			double ds = Math.max(0, Math.max(s0 - slh[0], slh[0] - s1));
+			r[seg] = Math.sqrt(ds * ds + slh[1] * slh[1] + slh[2] * slh[2]);
+		}
+		return r;
+	}
+
+	/**
+	 * 2b, A ONDA DO VIDRO nos prédios sem corte (D 4.3; a segunda revisão, 10/10/2026: o naQueda devolvia null para o prédio sem corte fora do
+	 * bairro, e a onda só valia nos golpeados, no sopro do voo e no bairro). Nos prédios sem corte e fora do bairro das quedas guardadas, o
+	 * vidro inteiro (o comum, que quebra) do desenho sem a queda a até ONDA[0] (20) da linha: quanto dele a queda esvazia ou quebra (a onda,
+	 * sorteada de 20 a 40 por prédio, sempre o pega: vazio 50 e quebrado 40). A prova: o filtro de antes (a ONDA_SEM_CORTE desligada) o deixa
+	 * inteiro.
+	 */
+	@Test
+	void aOndaDoVidro() {
+		long[] perto = new long[2];
+		long[] mexidos = new long[2];
+		long[] naProva = new long[2];
+		int predios = 0;
+		int quedasSemFogo = 0;
+		long semFogo = 0;
+		long semFogoMexidos = 0;
+		for (Object[] g : GUARDADAS) {
+			Plano q = (Plano) g[0];
+			PlantaDaMetropole pl = (PlantaDaMetropole) g[1];
+			quedasSemFogo += q.fogo().tem() ? 0 : 1;
+			for (Predio p : pl.predios()) {
+				boolean bairro = q.fogo().tem() && Arquiteto.distanciaAoLote(p, q.fogo().x(), q.fogo().z()) <= q.fogo().bairro();
+				if (p.tipo() == Predio.Tipo.ROTATORIA || q.corte(p) != null || bairro) {
+					continue;
+				}
+				Volume sem = Arquiteto.projetar(p, pl.explosoes());
+				List<int[]> vidros = new ArrayList<>();
+				for (int y = 1; y < sem.altura; y++) {
+					for (int z = 0; z < sem.profundidade; z++) {
+						for (int x = 0; x < sem.largura; x++) {
+							Peca pc = sem.em(x, y, z);
+							if (pc != Peca.VIDRO_X && pc != Peca.VIDRO_Z) {
+								continue;
+							}
+							double[] l = aLinha(q, p.x0() + x, p.piso() + y, p.z0() + z);
+							if (Math.min(l[0], l[1]) <= Arquiteto.ONDA[0]) {
+								vidros.add(new int[] {x, y, z, l[1] <= l[0] ? 1 : 0});
+							}
+						}
+					}
+				}
+				if (vidros.isEmpty()) {
+					continue;
+				}
+				predios++;
+				Volume hoje = Arquiteto.projetar(p, pl.explosoes(), Arquiteto.naQueda(q, p));
+				Volume prova = Arquiteto.projetar(p, pl.explosoes(), Arquiteto.naQueda(q, p, EnumSet.of(RegraDoCorte.ONDA_SEM_CORTE)));
+				for (int[] c : vidros) {
+					Peca pc = sem.em(c[0], c[1], c[2]);
+					boolean mexido = hoje.em(c[0], c[1], c[2]) != pc;
+					perto[c[3]]++;
+					mexidos[c[3]] += mexido ? 1 : 0;
+					naProva[c[3]] += prova.em(c[0], c[1], c[2]) != pc ? 1 : 0;
+					if (!q.fogo().tem()) {
+						semFogo++;
+						semFogoMexidos += mexido ? 1 : 0;
+					}
+				}
+			}
+		}
+		long todos = perto[0] + perto[1];
+		double fracao = (double) (mexidos[0] + mexidos[1]) / Math.max(1, todos);
+		double doDeslize = (double) mexidos[1] / Math.max(1, perto[1]);
+		double prova = (double) (naProva[0] + naProva[1]) / Math.max(1, todos);
+		System.out.printf(Locale.ROOT, "[medida] a onda do vidro nos prédios sem corte fora do bairro (%d quedas guardadas, %d sem fogo): %d prédios com %d "
+				+ "vidros a até %.0f da linha (%d do deslize, %d do voo); esvaziados ou quebrados %.1f%% (do deslize %.1f%%, do voo %.1f%%; nas quedas sem "
+				+ "fogo, %d de %d). A prova, o filtro de antes (só o corte e o bairro): %.1f%%%n", GUARDADAS.size(), quedasSemFogo, predios, todos,
+				Arquiteto.ONDA[0], perto[1], perto[0], 100 * fracao, 100 * doDeslize, 100.0 * mexidos[0] / Math.max(1, perto[0]), semFogoMexidos, semFogo,
+				100 * prova);
+		assertTrue(perto[1] > 500, "pouco vidro perto do deslize nos prédios sem corte: " + perto[1]);
+		// a onda: vazio 50 e quebrado 40 (o inteiro 10); o desabar e o entulho também mexem
+		assertTrue(fracao >= 0.8 && doDeslize >= 0.8, "a onda não chega ao vidro dos prédios sem corte: " + fracao + ", do deslize " + doDeslize);
+		assertTrue(prova <= 0.1, "com o filtro de antes o vidro saiu: o teste não prova nada (" + prova + ")");
 	}
 
 	// ========================================================================================= 3. o golpe acha o prédio

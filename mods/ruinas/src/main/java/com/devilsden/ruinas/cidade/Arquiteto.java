@@ -1206,16 +1206,20 @@ public final class Arquiteto {
 	 * quebra derruba o que se apoiava nele, longe do corte);</li>
 	 * <li>PASSO_DO_VIDRO: o vidro da queda (desligada: o vidro fica o do desenho; só para medir o que o passo do vidro derruba);</li>
 	 * <li>ABERTURA_NA_PAREDE: a abertura do fogo tem parede de pé logo acima (desligada: a laje e o piso também contam, e cada andar aberto
-	 * da face cortada vira uma abertura com a borda da laje queimada, uma listra preta por andar).</li>
+	 * da face cortada vira uma abertura com a borda da laje queimada, uma listra preta por andar);</li>
+	 * <li>ONDA_SEM_CORTE: a onda do vidro também nos prédios sem corte fora do bairro, a até ONDA[1] da linha (o naQueda; desligada: só o
+	 * corte e o bairro, e o vidro ao lado do deslize fica inteiro na queda sem fogo);</li>
+	 * <li>BEIRA_PELO_DESLIZE: a beira da fenda do arrasado que a linha pegou no voo segue pelo deslize, até onde o Plano.em arrasa o lote
+	 * (desligada: a beira acaba em T, e a fenda sobe ao lado do arrasado do deslize, um degrau de pé ao lado da coluna arrasada).</li>
 	 * </ul>
 	 */
 	public enum RegraDoCorte { CORTE_ANTES_DO_DESABAR, BALANCO, ALTO_DESLIGADO, SORTEIO_PROPRIO, NUCLEO_VAZIO, GUARDADOS_NO_FIM, FOGO_QUE_SOBE,
-		ASA_SO_CASCA, FENDA, VIDRO_NAO_APOIA, PASSO_DO_VIDRO, ABERTURA_NA_PAREDE }
+		ASA_SO_CASCA, FENDA, VIDRO_NAO_APOIA, PASSO_DO_VIDRO, ABERTURA_NA_PAREDE, ONDA_SEM_CORTE, BEIRA_PELO_DESLIZE }
 
 	/**
-	 * O que a QUEDA DE AVIÃO DENTRO DA METRÓPOLE faz num prédio (M4A2h-b): o plano da queda, o corte do prédio (null: o prédio sem corte, só
-	 * no bairro queimado) e se ele fica no bairro queimado (o lote a até o raio do bairro do centro do fogo). Achado pelo Rodovias.volume
-	 * (naQueda), antes de guardar o desenho.
+	 * O que a QUEDA DE AVIÃO DENTRO DA METRÓPOLE faz num prédio (M4A2h-b): o plano da queda, o corte do prédio (null: o prédio sem corte, no
+	 * bairro queimado ou na onda do vidro) e se ele fica no bairro queimado (o lote a até o raio do bairro do centro do fogo). Achado pelo
+	 * Rodovias.volume (naQueda), antes de guardar o desenho.
 	 */
 	public record NaQueda(QuedaNaMetropole.Plano plano, QuedaNaMetropole.Corte corte, boolean bairro) {
 		/** O prédio tem golpe (B a E e a parada: o alto do sorteio fica desligado e o corte entra)? */
@@ -1226,16 +1230,48 @@ public final class Arquiteto {
 
 	/**
 	 * O que a queda faz no prédio p, ou null: a planta sem a queda, o prédio de fora da planta dela (o centro da rotatória, as vilas), o prédio
-	 * sem corte fora do bairro queimado.
+	 * sem corte fora do bairro queimado e longe da onda do vidro.
 	 */
 	public static NaQueda naQueda(QuedaNaMetropole.Plano plano, Predio p) {
+		return naQueda(plano, p, Set.of());
+	}
+
+	/** O naQueda com as regras do corte desligadas (só nas provas: a ONDA_SEM_CORTE). */
+	static NaQueda naQueda(QuedaNaMetropole.Plano plano, Predio p, Set<RegraDoCorte> desligadas) {
 		if (plano == null || plano.cidade().porSemente.get(p.semente()) == null) {
 			return null;
 		}
 		QuedaNaMetropole.Corte co = plano.corte(p);
 		QuedaNaMetropole.Fogo f = plano.fogo();
 		boolean bairro = f.tem() && distanciaAoLote(p, f.x(), f.z()) <= f.bairro();
-		return co == null && !bairro ? null : new NaQueda(plano, co, bairro);
+		if (co == null && !bairro && (desligadas.contains(RegraDoCorte.ONDA_SEM_CORTE) || !naOnda(plano, p))) {
+			return null;
+		}
+		return new NaQueda(plano, co, bairro);
+	}
+
+	/**
+	 * A ONDA DO VIDRO pode chegar ao lote (⛑ 10/10/2026, a segunda revisão: a onda, D 4.3, só valia nos golpeados, no sopro do voo e no bairro,
+	 * e o vidro dos prédios sem corte ao lado do deslize ficava inteiro na queda sem fogo)? O retângulo do lote a até ONDA[1] da linha, na
+	 * horizontal: no deslize, a mesma distância da conta do vidro (o s e o l dele são horizontais); no voo, ONDA[1] × √(1 + sen² da descida),
+	 * porque a conta do vidro mede o s do voo na horizontal, e a distância dela fica até esse fator abaixo da horizontal. O lote a mais não
+	 * muda nada: o prédio sem corte fora do bairro só tem o passo do vidro (o desabar e o r seguem iguais), e o vidro longe da onda fica.
+	 */
+	static boolean naOnda(QuedaNaMetropole.Plano plano, Predio p) {
+		double sT = plano.sToque();
+		double sS = plano.sParada();
+		double[] e = plano.entrada();
+		double[] fimDoVoo = plano.eixo(Math.min(sT, sS));
+		double sen = StrictMath.sin(plano.descida());
+		if (distanciaAoSegmento(p, e[0], e[2], fimDoVoo[0], fimDoVoo[2]) <= ONDA[1] * Math.sqrt(1 + sen * sen)) {
+			return true;
+		}
+		if (plano.jeito() == QuedaNaMetropole.Jeito.MERGULHO) {
+			return false;
+		}
+		double[] t = plano.eixo(sT);
+		double[] s = plano.eixo(Math.max(sT, sS));
+		return distanciaAoSegmento(p, t[0], t[2], s[0], s[2]) <= ONDA[1];
 	}
 
 	/** A distância horizontal do ponto (x, z) ao lote (0 dentro dele). */
@@ -1243,6 +1279,23 @@ public final class Arquiteto {
 		double dx = Math.max(0, Math.max(p.x0() - x, x - (p.x1() + 1)));
 		double dz = Math.max(0, Math.max(p.z0() - z, z - (p.z1() + 1)));
 		return Math.sqrt(dx * dx + dz * dz);
+	}
+
+	/** A distância horizontal do segmento a→b ao lote (a área [x0, x1 + 1] × [z0, z1 + 1]; 0 se ele toca o lote). */
+	static double distanciaAoSegmento(Predio p, double ax, double az, double bx, double bz) {
+		if (distanciaAoLote(p, ax, az) == 0 || distanciaAoLote(p, bx, bz) == 0) {
+			return 0;
+		}
+		double x0 = p.x0();
+		double z0 = p.z0();
+		double x1 = p.x1() + 1;
+		double z1 = p.z1() + 1;
+		double[][] lados = {{x0, z0, x1, z0}, {x1, z0, x1, z1}, {x1, z1, x0, z1}, {x0, z1, x0, z0}};
+		double d = Double.MAX_VALUE;
+		for (double[] l : lados) {
+			d = Math.min(d, QuedaNaMetropole.distSegSeg(ax, az, bx, bz, l[0], l[1], l[2], l[3]));
+		}
+		return d;
 	}
 
 	// ---- os números (⚑ proposta do agente, do estudo da destruição, 4.1 a 4.3 e 6, e da crítica; a calibrar nas fotos)
@@ -1675,8 +1728,11 @@ public final class Arquiteto {
 		 * acima. A beira: no rasante, a faixa do arrasado (a linha dentro do lote, da entrada à saída, mais a meia largura do arrasado), com uma
 		 * inclinação de cada lado; no mergulho, o disco em volta da cratera (o mesmo do Plano.em: a cratera mais o arrasado do mergulho), com a
 		 * inclinação pelo ângulo ao rumo do voo, da de trás à da frente, sem degrau (⛑ 10/10/2026, a revisão: o mergulho ficava de fora, e o
-		 * disco cortava o prédio como um cilindro do piso ao telhado). As lâminas finas que sobrarem o Balanco derruba. Devolve a quebra de
-		 * cada coluna (0 fora da fenda).
+		 * disco cortava o prédio como um cilindro do piso ao telhado). No arrasado que a linha pegou no voo e que o Plano.em arrasa também
+		 * pelo deslize (o lote que passa de T), a beira segue pelo deslize: a faixa de T ao último s arrasado do lote, com as pontas retas, e a
+		 * inclinação do lado dela (⛑ 10/10/2026, a segunda revisão: a beira acabava em T, a entrada e a saída do corte, e a fenda subia com a
+		 * distância a T ao lado do arrasado do deslize, um degrau de até 30 de pé ao lado da coluna arrasada). As lâminas finas que sobrarem o
+		 * Balanco derruba. Devolve a quebra de cada coluna (0 fora da fenda).
 		 */
 		int[] fenda(Volume v, byte[] parte) {
 			int w = v.largura;
@@ -1693,6 +1749,7 @@ public final class Arquiteto {
 			double[] centro = this.plano.planejado();
 			double disco = this.plano.cratera() + this.plano.arrasadoDoMergulho();
 			double[] rumo = this.plano.rumoDoVoo();
+			double[] peloDeslize = mergulho || !this.liga(RegraDoCorte.BEIRA_PELO_DESLIZE) ? null : this.arrasadoPeloDeslize(meia);
 			int[] quebras = new int[w * d];
 			for (int x = 0; x < w; x++) {
 				for (int z = 0; z < d; z++) {
@@ -1710,6 +1767,17 @@ public final class Arquiteto {
 					} else {
 						e = QuedaNaMetropole.distSeg(px, pz, a[0], a[1], b[0], b[1]) - meia;
 						incl = inclinacao[(b[0] - a[0]) * (pz - a[1]) - (b[1] - a[1]) * (px - a[0]) < 0 ? 0 : 1];
+						if (peloDeslize != null) {
+							// a faixa do deslize no plano de través dele (o s e o l horizontais), com as pontas retas: dentro dela, o arrasado
+							double[] slh = this.plano.noPlanoDeTraves(1, px, 0, pz, Double.MAX_VALUE);
+							double ds = Math.max(0, Math.max(peloDeslize[0] - slh[0], slh[0] - peloDeslize[1]));
+							double dl = Math.max(0, Math.abs(slh[1]) - meia);
+							double eDeslize = Math.sqrt(ds * ds + dl * dl);
+							if (eDeslize < e) {
+								e = eDeslize;
+								incl = inclinacao[slh[1] < 0 ? 0 : 1];
+							}
+						}
 					}
 					if (e <= 0) {
 						continue;
@@ -1729,6 +1797,31 @@ public final class Arquiteto {
 				}
 			}
 			return quebras;
+		}
+
+		/**
+		 * O arrasado do DESLIZE no lote do arrasado que a linha pegou no voo (a entrada e a saída do corte vão só até T): {o menor s, o maior
+		 * s} das colunas do lote que o Plano.em arrasa pelo deslize (o s até S, o l a até a meia largura do arrasado), ou null (o lote pegado
+		 * no deslize, cuja entrada e saída já são as dele; o lote que não passa de T).
+		 */
+		double[] arrasadoPeloDeslize(double meia) {
+			double sT = this.plano.sToque();
+			if (this.corte.tau() >= sT || this.plano.sPlanejado() <= sT) {
+				return null;
+			}
+			double sS = this.plano.sParada();
+			double lo = Double.MAX_VALUE;
+			double hi = -Double.MAX_VALUE;
+			for (int x = this.p.x0(); x <= this.p.x1(); x++) {
+				for (int z = this.p.z0(); z <= this.p.z1(); z++) {
+					double[] slh = this.plano.noPlanoDeTraves(1, x + 0.5, 0, z + 0.5, 0);
+					if (slh != null && slh[0] <= sS && Math.abs(slh[1]) <= meia) {
+						lo = Math.min(lo, slh[0]);
+						hi = Math.max(hi, slh[0]);
+					}
+				}
+			}
+			return lo > hi ? null : new double[] {lo, hi};
 		}
 
 		/**
