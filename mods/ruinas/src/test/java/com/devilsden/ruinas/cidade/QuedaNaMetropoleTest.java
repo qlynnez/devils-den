@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -78,9 +79,12 @@ import com.devilsden.ruinas.povoado.Terminais;
  *    antes de T, S sempre de T em diante; as provas, a força gasta no voo e a regra dos rasantes desligada;
  * 9. os canais 1650 a 1699 sem par repetido e nenhum de outra tabela; a prova, um par repetido e um canal das quedas do ermo;
  * 10. as explosões fora da faixa (na cidade da queda; nas outras, a lista igual: o teste 2); a prova, o filtro desligado;
- * 11. o custo: os tetos do plano (4.9), impressos.
- * E mais: o degradê do dono (a resposta 2), a silhueta do dono (a resposta 3), a API do plano (o que as partes b, c e d leem). As medidas
- * saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
+ * 11. o custo: os tetos do plano (4.9): o caminho 50 ms e o plano 300 ms no pior (as cidades mais lentas medidas de novo, a menor de 3
+ *     rodadas), a mediana do caminho; e o teto das medidas do chão cru.
+ * E mais: o degradê do dono (a resposta 2), a silhueta do dono (a resposta 3), a API do plano (o que as partes b, c e d leem; desde a
+ * revisão de 10/10/2026, também S: o lote aberto arrasado e S como lugar de peça, com a prova), pela avenida o deslize na avenida (a
+ * crítica, 6, com a prova) e a crista entre as amostras do chão cru (a crítica, 4b, com a prova). As medidas saem como [medida]
+ * (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
  */
 class QuedaNaMetropoleTest {
 	static final long[] SAIS = {11, 22, 33, 44, 55};
@@ -91,13 +95,21 @@ class QuedaNaMetropoleTest {
 	/**
 	 * O HASH DOS 500 PLANOS (a crítica, 12), fixado no fim da parte a (10/10/2026): a conta do plano não pode mudar sem querer (as partes b, c e
 	 * d só leem o plano). Mudou de propósito: o número novo vai aqui, com o porquê.
+	 * ⛑ 10/10/2026, a revisão da parte a (era 0x0BA18EB710880000L): o chão cru pelo teto das células debaixo do eixo e da ponta da asa (as
+	 * recusas pelo chão cru de 14 a 18, e outros lugares aceitos nessas cidades) e o lote aberto arrasado (o parque e o estacionamento onde a
+	 * fuselagem passa no chão; S num deles não é mais a parada no prédio).
 	 */
-	static final long HASH_DOS_PLANOS = 0x0BA18EB710880000L;
+	static final long HASH_DOS_PLANOS = 0x9C78E9801E65EB70L;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};
 	static final long[] HASH_DAS_VILAS = {0x79BB2D49F915F6F4L, 0x19D443350724E72AL};
 	static final long HASH_DOS_DESENHOS = 0x9F01D62F0D71431DL;
+	/**
+	 * O teto das medidas do chão cru de uma cidade (o teto das células debaixo do eixo e da ponta da asa, a cada bloco: a revisão, 10/10/2026;
+	 * a primeira medida, 300 na mediana e 795 no pior, nos 5 mundos).
+	 */
+	static final int MEDIDAS_DO_CHAO_CRU = 1000;
 
 	/** O que cada queda dos mundos deixou para os testes (o plano inteiro só dos primeiros: a memória). */
 	record Resumo(long sal, Povoado m, boolean sorteada, Plano plano, long assinatura, double msDoCaminho, double msDoPlano,
@@ -168,15 +180,57 @@ class QuedaNaMetropoleTest {
 	record Leve(Jeito jeito, Jeito jeitoSorteado, String familia, boolean doAeroporto, Lugar lugar, double rumoNaGrade, int primeiraAsa,
 			Parada parada, boolean silhueta, boolean silhuetaSorteada, PoseDaCauda cauda, Map<String, Integer> classes, int golpeados, int trocados,
 			int tiradas, long medidas, double deslize, double voo, double primeiroToque, double[] degrade, boolean comFogo, int montes,
-			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda) {
+			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda, double naAvenida, String loteDeS, boolean pecaEmS) {
 		Leve(Plano q) {
 			this(q.jeito(), q.jeitoSorteado(), q.familia(), q.doAeroporto(), q.lugar(), QuedaNaMetropoleTest.rumoNaGrade(q),
 					QuedaNaMetropoleTest.primeiraAsa(q), q.ondeParou(), QuedaNaMetropoleTest.silhueta(q), q.silhuetaSorteada(), q.cauda().pose(),
 					QuedaNaMetropoleTest.classes(q), QuedaNaMetropoleTest.golpeados(q), q.estadosTrocados().size(), q.explosoesTiradas().size(),
 					q.medidasDoChaoCru(), q.sParada() - q.sToque(), q.voo(), q.primeiroToque(), QuedaNaMetropoleTest.degrade(q), q.fogo().tem(),
 					q.montes().size(), q.destrocos().size(), q.tentativa() + (q.jeitosTentados() - 1) * q.cidade().regras.tentativas(),
-					QuedaNaMetropoleTest.tipos(q), QuedaNaMetropoleTest.daBorda(q));
+					QuedaNaMetropoleTest.tipos(q), QuedaNaMetropoleTest.daBorda(q),
+					q.jeito() == Jeito.AVENIDA ? QuedaNaMetropoleTest.naAvenida(q) : Double.NaN, QuedaNaMetropoleTest.loteDeS(q),
+					q.lugarDePeca((int) Math.floor(q.parada()[0]), (int) Math.floor(q.parada()[2])));
 		}
+	}
+
+	/**
+	 * Pela avenida (a crítica, 6): a fração das colunas da faixa da fuselagem no deslize (|l| ≤ o raio + 1, de T a S, a cada meio bloco) em
+	 * cima de uma avenida da cidade (as ruas da planta com a calçada: Cidade.ruas, a avenida marcada).
+	 */
+	static double naAvenida(Plano q) {
+		QuedaNaMetropole.Cidade c = q.cidade();
+		double[] t = q.toque();
+		double[] f = q.rumoDoDeslize();
+		double meia = q.medidas().raio() + 1;
+		double comprimento = Math.max(0, q.sParada() - q.sToque());
+		Set<Long> colunas = new HashSet<>();
+		int emCima = 0;
+		for (double u = 0; u <= comprimento + 1e-9; u += 0.5) {
+			for (double l = -meia; l <= meia + 1e-9; l += 0.5) {
+				int x = (int) Math.floor(t[0] + f[0] * u - f[1] * l);
+				int z = (int) Math.floor(t[2] + f[1] * u + f[0] * l);
+				if (colunas.add(QuedaNaMetropole.chave(x, z)) && emAvenida(c, x, z)) {
+					emCima++;
+				}
+			}
+		}
+		return colunas.isEmpty() ? 1 : (double) emCima / colunas.size();
+	}
+
+	static boolean emAvenida(QuedaNaMetropole.Cidade c, int x, int z) {
+		for (int[] r : c.ruas) {
+			if (r[4] == 1 && x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3]) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O tipo do lote onde o nariz parou (S), ou null (a rua). */
+	static String loteDeS(Plano q) {
+		double[] s = q.parada();
+		Predio p = q.cidade().loteEm((int) Math.floor(s[0]), (int) Math.floor(s[2]));
+		return p == null ? null : p.tipo().name().toLowerCase(Locale.ROOT);
 	}
 
 	/** Os prédios com golpe (B a P) por tipo. */
@@ -588,26 +642,41 @@ class QuedaNaMetropoleTest {
 				p.add("o estado nulo");
 			}
 		}
-		// o chão cru (a crítica, 4b): a linha de antes de E sobre o chão cru do mundo, da beira do chão aplainado até 200 além
+		// o chão cru (a crítica, 4b; a revisão, 10/10/2026): a linha de antes de E sobre o chão cru do mundo, da beira do chão aplainado até
+		// 200 além, COLUNA A COLUNA (a conta daqui, sem as células: o chão de cada coluna), a cada bloco, debaixo do eixo e da ponta da asa de
+		// baixo
 		if (w != null) {
-			double[] e = q.entrada();
-			double[] f = q.rumoDoVoo();
-			double fundo0 = FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem());
-			for (double s = 0; s >= -(QuedaNaMetropole.APROXIMACAO + 60); s -= 10) {
-				double x = e[0] + f[0] * s;
-				double z = e[2] + f[1] * s;
-				if (c.doCentro(x, z) > c.raio + PlantaDaMetropole.FORA_DO_CHAO + QuedaNaMetropole.APROXIMACAO) {
-					break;
-				}
-				double y = e[1] - s * StrictMath.tan(q.descida()) + fundo0;
-				int cru = w.greide().chaoEm((int) Math.floor(x), (int) Math.floor(z));
+			p.addAll(chaoCru(q, (x, z) -> w.greide().chaoEm(x, z)));
+		}
+		return p;
+	}
+
+	/** A linha de antes de E contra o chão cru de cada coluna debaixo do eixo e da ponta da asa de baixo (os problemas: um, o primeiro). */
+	static List<String> chaoCru(Plano q, com.devilsden.ruinas.estrada.Greide.Chao chao) {
+		QuedaNaMetropole.Cidade c = q.cidade();
+		double[] e = q.entrada();
+		double[] f = q.rumoDoVoo();
+		double fundo0 = FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem());
+		int lado = q.rolagem() > 0 ? 1 : q.rolagem() < 0 ? -1 : 0;
+		double ponta = q.variante().meiaEnvergadura() * StrictMath.cos(q.rolagem());
+		for (double s = 0; s >= -(QuedaNaMetropole.APROXIMACAO + PlantaDaMetropole.FORA_DO_CHAO + QuedaNaMetropole.BORDA + 64); s -= 1) {
+			double x = e[0] + f[0] * s;
+			double z = e[2] + f[1] * s;
+			if (c.doCentro(x, z) > c.raio + PlantaDaMetropole.FORA_DO_CHAO + QuedaNaMetropole.APROXIMACAO) {
+				break;
+			}
+			double y = e[1] - s * StrictMath.tan(q.descida()) + fundo0;
+			for (int linha = 0; linha <= (lado == 0 ? 0 : 1); linha++) {
+				double px = linha == 0 ? x : x - f[1] * lado * ponta;
+				double pz = linha == 0 ? z : z + f[0] * lado * ponta;
+				int cru = chao.em((int) Math.floor(px), (int) Math.floor(pz));
 				if (y < cru + QuedaNaMetropole.ACIMA_DO_CHAO) {
-					p.add(String.format(Locale.ROOT, "CHAO_CRU: a linha %.1f abaixo do chão cru antes de E (s %.0f)", cru + QuedaNaMetropole.ACIMA_DO_CHAO - y, s));
-					break;
+					return List.of(String.format(Locale.ROOT, "CHAO_CRU: a linha %.1f abaixo do chão cru antes de E (s %.0f, %s)",
+							cru + QuedaNaMetropole.ACIMA_DO_CHAO - y, s, linha == 0 ? "no eixo" : "na ponta da asa"));
 				}
 			}
 		}
-		return p;
+		return List.of();
 	}
 
 	/** A regra de cada motivo de recusa (para escolher as cidades da prova). */
@@ -954,12 +1023,12 @@ class QuedaNaMetropoleTest {
 			}
 			antes += co.alturaDoCorte() > Predio.ALTURA_DO_ANDAR ? 1 : 0;
 			if (co.classe() == Classe.ALTO_CORTADO) {
-				// a linha desce ao longo do prédio: o corte mais baixo fica na saída (o fim do pedaço da linha que passa pelo lote), o mais alto
-				// na entrada
+				// a linha desce ao longo do prédio: o corte mais baixo fica onde a linha passa mais baixo pelo lote (a saída do voo; e, no lote
+				// que o deslize também cruza, o chão do deslize depois de T, que pode descer: a revisão de 10/10/2026, a torre de piso 9 do
+				// mundo 33 golpeada pelo motor a 1 do piso no deslize), o mais alto na entrada
 				double sSaida = Math.min(co.sMax(), q.sToque());
-				double[] e = q.eixo(sSaida);
 				double[] ent = q.eixo(Math.min(Math.max(co.sMin(), 0), q.sToque()));
-				double fundo = e[1] + FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem(sSaida));
+				double fundo = fundoNoLote(q, co, sSaida);
 				double coroa = ent[1] + q.medidas().raio() + QuedaNaMetropole.ACIMA_DA_COROA;
 				if (co.fundo() < Math.floor(fundo) - 1 || co.fundo() > coroa + 2) {
 					p.add(String.format(Locale.ROOT, "o alto cortado de %s fora da linha: o corte em %d, a faixa de %.1f a %.1f", co.predio().tipo(), co.fundo(),
@@ -971,6 +1040,29 @@ class QuedaNaMetropoleTest {
 			p.add("só " + antes + " prédios golpeados acima do térreo antes de T");
 		}
 		return p;
+	}
+
+	/**
+	 * O fundo da silhueta girada onde a linha passa mais baixo pelo lote do corte: na saída do voo (sSaida) e, se o deslize também cruza o
+	 * lote (a faixa inteira, a até a meia envergadura + 2 de lado), no deslize até S, a cada meio bloco.
+	 */
+	static double fundoNoLote(Plano q, Corte co, double sSaida) {
+		double fundo = q.eixo(sSaida)[1] + FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem(sSaida));
+		if (q.sParada() <= q.sToque()) {
+			return fundo;
+		}
+		double[] t = q.toque();
+		double[] f = q.rumoDoDeslize();
+		double[] pr = QuedaNaMetropole.projetar(co.predio(), t[0], t[2], f[0], f[1], -f[1], f[0]);
+		double meia = q.variante().meiaEnvergadura() + 2;
+		if (pr[3] < -meia || pr[2] > meia || pr[1] < 0 || pr[0] > q.sParada() - q.sToque()) {
+			return fundo;
+		}
+		double fundo0 = FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), 0);
+		for (double u = Math.max(0, pr[0]); u <= Math.min(q.sParada() - q.sToque(), pr[1]) + 1e-9; u += 0.5) {
+			fundo = Math.min(fundo, q.eixo(q.sToque() + u)[1] + fundo0);
+		}
+		return fundo;
 	}
 
 	@Test
@@ -1018,6 +1110,171 @@ class QuedaNaMetropoleTest {
 		}
 		assertTrue(noAr > 0, "com a força gasta no voo, nenhum S ficou no ar: o teste não prova nada");
 		assertTrue(rasante > 0, "sem a regra dos rasantes, nada mudou: o teste não prova nada");
+	}
+
+	// ============================================================================ pela avenida, o deslize na avenida (a crítica, 6)
+	/**
+	 * PELA AVENIDA, O DESLIZE NA AVENIDA (a crítica, 6; a revisão da parte a, 10/10/2026): em toda queda pela avenida, 90% ou mais das
+	 * colunas da faixa da fuselagem no deslize (|l| ≤ o raio + 1, de T a S) em cima da avenida. A prova: o deslize com o rumo torto do voo,
+	 * de 4 a 12° (a linha reta, sem a dobra em T: DESLIZE_NA_AVENIDA desligada) tira o deslize da avenida.
+	 */
+	@Test
+	void peloEixoDaAvenida() {
+		List<Double> fracoes = new ArrayList<>();
+		List<String> fora = new ArrayList<>();
+		for (int i = 0; i < ALEM.size(); i++) {
+			Leve v = ALEM.get(i);
+			if (v == null || v.jeito() != Jeito.AVENIDA) {
+				continue;
+			}
+			fracoes.add(v.naAvenida());
+			if (v.naAvenida() < 0.9 && fora.size() < 10) {
+				fora.add(RESUMOS.get(i).m() + String.format(Locale.ROOT, ": %.1f%%", 100 * v.naAvenida()));
+			}
+		}
+		List<Double> tortos = new ArrayList<>();
+		Rodovias w = MUNDOS.get(11L);
+		int k = 0;
+		for (Povoado m : metropoles(w)) {
+			if (k++ >= 24 || tortos.size() >= 10) {
+				break;
+			}
+			Plano q = plano(w, m, Regras.PADRAO.comTodas(true).comJeito(Jeito.AVENIDA).sem(Regra.DESLIZE_NA_AVENIDA));
+			if (!q.semLugar() && q.jeito() == Jeito.AVENIDA) {
+				tortos.add(naAvenida(q));
+			}
+		}
+		long inteiras = fracoes.stream().filter(x -> x >= 1 - 1e-9).count();
+		System.out.printf(Locale.ROOT, "[medida] pela avenida, a fração da faixa da fuselagem no deslize em cima da avenida: %s; a menor %.3f; inteira em "
+				+ "%d; a prova, com o deslize torto do voo: %s, a menor %.3f%n", resumo(fracoes), fracoes.isEmpty() ? Double.NaN : Collections.min(fracoes),
+				inteiras, resumo(tortos), tortos.isEmpty() ? Double.NaN : Collections.min(tortos));
+		assertTrue(fracoes.size() >= 50, "poucas quedas pela avenida: " + fracoes.size());
+		assertTrue(fora.isEmpty(), "o deslize fora da avenida: " + fora);
+		// a prova: com o deslize de 4 a 12° da avenida, a faixa sai dela
+		assertTrue(tortos.size() >= 3, "a prova achou poucas quedas: " + tortos.size());
+		assertTrue(tortos.stream().filter(x -> x < 0.9).count() > tortos.size() / 2, "com o deslize torto, a faixa ficou na avenida: " + tortos);
+	}
+
+	// ====================================================================== o chão cru pelo teto das células (a crítica, 4b)
+	/** A planta da metrópole sobre outro chão cru (um Greide novo), com o resto do mundo 'r' (as rodovias da cidade, o sítio do aeroporto). */
+	static PlantaDaMetropole plantaNoChao(Rodovias r, Povoado m, com.devilsden.ruinas.estrada.Greide.Chao chao, Regras regras) {
+		return PlantaDaMetropole.de(m, r.povoados(), new com.devilsden.ruinas.estrada.Greide(chao), r.rodoviasDaCidade(m), PESOS,
+				r.aeroportos().aeroportos().sitio(m), regras);
+	}
+
+	/** O ponto {x, z} da linha do voo em s (s negativo: antes de E). */
+	static double[] naLinha(Plano q, double s) {
+		double[] e = q.entrada();
+		double[] f = q.rumoDoVoo();
+		return new double[] {e[0] + f[0] * s, e[2] + f[1] * s};
+	}
+
+	/**
+	 * A CRISTA ENTRE AS AMOSTRAS (a crítica, 4b, e a lição o-canto-da-celula-e-o-teto-da-coluna; a revisão da parte a, 10/10/2026: no jogo,
+	 * uma crista de 14 entre os nós de 16 passou por baixo da conferência de antes). No chão das células do gerador (o
+	 * RelevoDeMentira.nasCelulas: nenhuma coluna acima do canto mais alto da célula dela), uma crista estreita, numa fileira de cantos, cruza a
+	 * linha de antes de E de um lugar aceito, a meio caminho entre duas amostras da regra de antes (um canto só a cada 20 blocos), fora do
+	 * chão aplainado e longe das rodovias (a planta da cidade sem a queda fica igual). A regra de agora (o teto de cada célula debaixo do eixo
+	 * e da ponta da asa, a cada bloco) recusa aquele lugar pelo chão cru; a de antes (TETO_DO_CHAO_CRU desligada) aceita o mesmo plano, com a
+	 * linha passando por dentro da crista.
+	 */
+	@Test
+	void aCristaEntreAsAmostrasRecusaOLugar() {
+		Rodovias base = MUNDOS.get(11L);
+		com.devilsden.ruinas.estrada.Greide.Chao liso = (x, z) -> RelevoDeMentira.nasCelulas(x, z);
+		Regras agora = Regras.PADRAO.comTodas(true);
+		Regras antes = agora.sem(Regra.TETO_DO_CHAO_CRU);
+		int provadas = 0;
+		int tentadas = 0;
+		List<String> casos = new ArrayList<>();
+		for (Povoado m : metropoles(base)) {
+			if (provadas >= 2 || tentadas >= 30) {
+				break;
+			}
+			tentadas++;
+			Plano q = plantaNoChao(base, m, liso, agora).queda();
+			if (q.semLugar() || q.jeito() == Jeito.MERGULHO) {
+				continue;
+			}
+			Plano qAntes = plantaNoChao(base, m, liso, antes).queda();
+			if (qAntes.semLugar() || qAntes.jeito() != q.jeito() || qAntes.tentativa() != q.tentativa()) {
+				continue;
+			}
+			QuedaNaMetropole.Cidade c = q.cidade();
+			// sBorda (a beira do chão aplainado, na linha) e as amostras da regra de antes (os cantos que ela mede)
+			double sBorda = Double.NaN;
+			for (double s = 0; s <= q.sToque(); s += 1) {
+				double[] p = naLinha(q, s);
+				if (c.doCentro(p[0], p[1]) <= c.raio - QuedaNaMetropole.BORDA) {
+					sBorda = s;
+					break;
+				}
+			}
+			if (Double.isNaN(sBorda)) {
+				continue;
+			}
+			double longe = c.raio + PlantaDaMetropole.FORA_DO_CHAO + QuedaNaMetropole.APROXIMACAO;
+			Set<Long> amostras = new HashSet<>();
+			double sCrista = Double.NaN;
+			for (int j = 0; ; j++) {
+				double s = sBorda - QuedaNaMetropole.PASSO_DO_CHAO_CRU * j;
+				double[] p = naLinha(q, s);
+				if (c.doCentro(p[0], p[1]) > longe) {
+					break;
+				}
+				amostras.add(QuedaNaMetropole.chave(Math.floorDiv((int) Math.floor(p[0]), 4) * 4, Math.floorDiv((int) Math.floor(p[1]), 4) * 4));
+				double[] meio = naLinha(q, s - QuedaNaMetropole.PASSO_DO_CHAO_CRU / 2);
+				double r = c.doCentro(meio[0], meio[1]);
+				if (Double.isNaN(sCrista) && r >= c.raio + PlantaDaMetropole.FORA_DO_CHAO + 24 && r <= longe - 30) {
+					sCrista = s - QuedaNaMetropole.PASSO_DO_CHAO_CRU / 2;
+				}
+			}
+			if (Double.isNaN(sCrista)) {
+				continue;
+			}
+			// a crista: os cantos a até 6 do segmento atravessado à linha em sCrista (a envergadura e mais 6; três fileiras de cantos: a coluna
+			// debaixo da linha fica na altura da crista), na altura da linha + 3; os cantos das amostras de antes ficam de fora
+			double fundo0 = FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem());
+			double yCrista = q.entrada()[1] - sCrista * StrictMath.tan(q.descida()) + fundo0;
+			int alto = (int) Math.ceil(yCrista) + 3;
+			double[] meio = naLinha(q, sCrista);
+			double[] f = q.rumoDoVoo();
+			double meia = q.variante().meiaEnvergadura() + 6;
+			double ax = meio[0] + f[1] * meia;
+			double az = meio[1] - f[0] * meia;
+			double bx = meio[0] - f[1] * meia;
+			double bz = meio[1] + f[0] * meia;
+			Set<Long> crista = new HashSet<>();
+			for (int x = Math.floorDiv((int) Math.floor(Math.min(ax, bx)) - 4, 4) * 4; x <= Math.max(ax, bx) + 4; x += 4) {
+				for (int z = Math.floorDiv((int) Math.floor(Math.min(az, bz)) - 4, 4) * 4; z <= Math.max(az, bz) + 4; z += 4) {
+					if (QuedaNaMetropole.distSeg(x, z, ax, az, bx, bz) <= 6 && !amostras.contains(QuedaNaMetropole.chave(x, z))) {
+						crista.add(QuedaNaMetropole.chave(x, z));
+					}
+				}
+			}
+			com.devilsden.ruinas.estrada.Greide.Chao cantos = (x, z) -> crista.contains(QuedaNaMetropole.chave(x, z))
+					? Math.max(RelevoDeMentira.chao(x, z), alto) : RelevoDeMentira.chao(x, z);
+			com.devilsden.ruinas.estrada.Greide.Chao comCrista = (x, z) -> RelevoDeMentira.nasCelulas(cantos, x, z);
+			// a cidade sem a queda é a mesma nos dois chãos (a crista longe das rodovias e do chão aplainado)
+			if (HashDeAntes.daPlanta(plantaNoChao(base, m, liso, Regras.PADRAO.comChance(0))) != HashDeAntes.daPlanta(
+					plantaNoChao(base, m, comCrista, Regras.PADRAO.comChance(0)))) {
+				continue;
+			}
+			Plano depois = plantaNoChao(base, m, comCrista, agora).queda();
+			Plano depoisAntes = plantaNoChao(base, m, comCrista, antes).queda();
+			boolean recusou = depois.recusas().contains(new QuedaNaMetropole.Recusa(q.tentativa(), q.jeito(), "chao_cru"));
+			boolean igualAntes = HashDeAntes.hash(depoisAntes.assinatura()) == HashDeAntes.hash(qAntes.assinatura());
+			// a linha da regra de antes passa por dentro da crista (a conta daqui, coluna a coluna)
+			boolean dentro = !chaoCru(depoisAntes, comCrista).isEmpty();
+			casos.add(String.format(Locale.ROOT, "%s: a crista de %d cantos a %.0f do centro, a linha a %.1f; agora recusa %b, antes igual %b, a linha de antes "
+					+ "no chão %b", m, crista.size(), c.doCentro(meio[0], meio[1]), yCrista, recusou, igualAntes, dentro));
+			assertTrue(recusou, "a crista entre as amostras não recusou o lugar: " + casos.get(casos.size() - 1));
+			assertTrue(igualAntes, "a regra de antes viu a crista (o teste não prova nada): " + casos.get(casos.size() - 1));
+			provadas += dentro ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a crista entre as amostras de antes: %d cidades provadas (a linha de antes dentro do chão) em %d tentadas; "
+				+ "%s%n", provadas, tentadas, casos);
+		assertTrue(provadas >= 1, "nenhuma cidade serviu para a prova da crista");
 	}
 
 	// ======================================================================================= 9. os canais
@@ -1146,15 +1403,43 @@ class QuedaNaMetropoleTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] o custo (sem as 10 primeiras: o aquecimento): o caminho (ms) %s; o plano inteiro (ms) %s; as medidas do chão "
 				+ "cru por cidade %s%n", resumo(caminho), resumo(plano), resumo(medidas));
+		// os TETOS DO PLANO (4.9): o caminho 50 ms por cidade, o plano inteiro 300 ms por cidade sorteada. A mediana direto da medida; o pior
+		// medido de novo (a revisão da parte a, 10/10/2026: o teste aceitava 250 ms no caminho, cinco vezes o teto): as 5 cidades mais lentas
+		// de cada um refeitas 3 vezes, e vale a MENOR das 3 (sem a pausa do coletor e as threads dos outros testes do build, que só somam)
+		List<Integer> ordem = new ArrayList<>();
+		for (int i = 10; i < RESUMOS.size(); i++) {
+			ordem.add(i);
+		}
+		double piorCaminho = 0;
+		double piorPlano = 0;
+		List<String> lentas = new ArrayList<>();
+		for (int qual = 0; qual < 2; qual++) {
+			boolean doCaminho = qual == 0;
+			ordem.sort(Comparator.comparingDouble((Integer i) -> doCaminho ? RESUMOS.get(i).msDoCaminho() : RESUMOS.get(i).msDoPlano()).reversed());
+			for (int i : ordem.subList(0, 5)) {
+				Resumo r = RESUMOS.get(i);
+				double menor = Double.MAX_VALUE;
+				for (int vez = 0; vez < 3; vez++) {
+					Plano q = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true));
+					menor = Math.min(menor, doCaminho ? q.msDoCaminho() : q.msDoPlano());
+				}
+				lentas.add(String.format(Locale.ROOT, "%s %s %.1f → %.1f", doCaminho ? "caminho" : "plano", r.m(), doCaminho ? r.msDoCaminho() : r.msDoPlano(),
+						menor));
+				if (doCaminho) {
+					piorCaminho = Math.max(piorCaminho, menor);
+				} else {
+					piorPlano = Math.max(piorPlano, menor);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o custo no pior, medido de novo (o menor de 3): o caminho %.1f ms, o plano %.1f ms; %s%n", piorCaminho, piorPlano,
+				lentas);
 		Collections.sort(caminho);
-		Collections.sort(plano);
-		// os tetos (o plano, 4.9; a primeira medida real, 10/10/2026: o caminho 0,8 ms na mediana e até ~90 no pior, nas cidades grandes com
-		// metrô que trocam de jeito; o plano ~37 ms na mediana e ~130 no pior)
 		assertTrue(caminho.get(caminho.size() / 2) <= 10, "o caminho na mediana: " + caminho.get(caminho.size() / 2));
-		assertTrue(caminho.get(caminho.size() - 1) <= 250, "o caminho no pior: " + caminho.get(caminho.size() - 1));
-		assertTrue(plano.get(plano.size() - 1) <= 300, "o plano no pior: " + plano.get(plano.size() - 1));
+		assertTrue(piorCaminho <= 50, "o caminho no pior (o teto do plano, 4.9): " + piorCaminho + " ms; " + lentas);
+		assertTrue(piorPlano <= 300, "o plano no pior (o teto do plano, 4.9): " + piorPlano + " ms; " + lentas);
 		for (double m : medidas) {
-			assertTrue(m <= 60, "as medidas do chão cru de uma cidade: " + m);
+			assertTrue(m <= MEDIDAS_DO_CHAO_CRU, "as medidas do chão cru de uma cidade: " + m);
 		}
 	}
 
@@ -1358,6 +1643,21 @@ class QuedaNaMetropoleTest {
 				p.add("a peça do voo cai num lote");
 			}
 		}
+		// onde o avião parou (a revisão da parte a, 10/10/2026): o lote aberto (o parque, o estacionamento) onde S ficou é arrasado, nunca a
+		// parada no prédio; em D (e no lote aberto), a coluna de S é lugar de peça (o nariz e as peças do chão vão para lá: a parte d)
+		double[] s = q.parada();
+		int sx = (int) Math.floor(s[0]);
+		int sz = (int) Math.floor(s[2]);
+		Predio emS = c.loteEm(sx, sz);
+		if (QuedaNaMetropole.aberto(emS)) {
+			Corte co = q.corte(emS);
+			if (q.ondeParou() == Parada.NO_PREDIO || co == null || co.classe() != Classe.ARRASADO) {
+				p.add("S no lote aberto de " + emS.tipo() + " como " + q.ondeParou() + " e " + (co == null ? "sem corte" : co.classe()));
+			}
+		}
+		if ((q.ondeParou() == Parada.NO_DESTROCO || QuedaNaMetropole.aberto(emS)) && !q.lugarDePeca(sx, sz)) {
+			p.add("S sem lugar de peça (" + q.ondeParou() + (emS == null ? "" : ", no lote de " + emS.tipo()) + ")");
+		}
 		return p;
 	}
 
@@ -1387,6 +1687,40 @@ class QuedaNaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] os prédios golpeados por queda %s; as classes %s; os montes %s; os destroços do ar %s; com fogo %d de %d%n",
 				resumo(golpeados), classes, resumo(montes), resumo(destrocos), fogo, leves().size());
 		assertEquals(0, problemas, exemplos.toString());
+		// onde o avião parou (a revisão, 10/10/2026): S num lote aberto, e S como lugar de peça por onde parou
+		Map<String, Integer> lotesDeS = new TreeMap<>();
+		Map<String, int[]> pecaPorParada = new TreeMap<>();
+		List<Integer> abertos = new ArrayList<>();
+		for (int i = 0; i < ALEM.size(); i++) {
+			Leve v = ALEM.get(i);
+			if (v == null) {
+				continue;
+			}
+			lotesDeS.merge(v.loteDeS() == null ? "rua" : v.loteDeS(), 1, Integer::sum);
+			int[] c = pecaPorParada.computeIfAbsent(v.parada().name(), k -> new int[2]);
+			c[0]++;
+			c[1] += v.pecaEmS() ? 1 : 0;
+			if ("parque".equals(v.loteDeS()) || "estacionamento".equals(v.loteDeS())) {
+				abertos.add(i);
+			}
+		}
+		StringBuilder pp = new StringBuilder();
+		pecaPorParada.forEach((k, c) -> pp.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
+		System.out.printf(Locale.ROOT, "[medida] onde o nariz parou (S), por lote: %s; S como lugar de peça, por onde parou: %s%n", lotesDeS, pp);
+		assertFalse(abertos.isEmpty(), "nenhum S num lote aberto: a regra não foi conferida");
+		// a prova: sem a regra do lote aberto, o parque ou o estacionamento onde S ficou vira a parada ou o alto cortado (sem o núcleo e sem
+		// as peças no lugar aberto onde o avião parou)
+		int pegos = 0;
+		for (int i : abertos) {
+			Resumo r = RESUMOS.get(i);
+			Plano sem = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.LOTE_ABERTO));
+			if (!sem.semLugar() && api(sem).stream().anyMatch(x -> x.startsWith("S "))) {
+				pegos++;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova do lote aberto: sem a regra, %d dos %d S em parque ou estacionamento ficam sem o arrasado ou sem o "
+				+ "lugar de peça%n", pegos, abertos.size());
+		assertTrue(pegos > 0, "sem a regra do lote aberto, nada mudou em S: o teste não prova nada");
 		// a tabela do mobiliário forçado (o estudo, 5.4): fora das zonas, nada; no núcleo, não nasce
 		assertNull(Plano.forcado(Objeto.SEMAFORO, Zona.FORA, 0.3));
 		assertEquals(QuedaNaMetropole.EstadoForcado.NAO_NASCE, Plano.forcado(Objeto.ABRIGO, Zona.MONTE, 0.9).estado());

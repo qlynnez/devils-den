@@ -176,7 +176,8 @@ acostamento, ES:221-260), e o chão do avião ficaria espalhado em todas essas r
 **Quem tem.** O dado do nível 0: a semente da metrópole com o sal da queda, num canal novo, contra 1/20. Não precisa da planta: o `/dd`
 lista as cidades da queda sem calcular nada. Conta minha (binomial): num mundo de teste de ~98 metrópoles, a média é 4,9; nenhuma em
 0,7% dos mundos, até 2 em 12,7%, 8 ou mais em 11,8% (⛑ 10/10/2026, a crítica, 19: o mundo de teste tem ~122 metrópoles, não ~98;
-a média é ~6,1, e a parte a mediu 6,2 por mundo, 31 em 609). Se o dono quiser menos variação entre mundos, dá para sortear uma por grupo de ~20
+a média é ~6,1, e a parte a mediu 6,2 por mundo, 31 em 609; com 122, nenhuma em ~0,2% dos mundos, até 2 em ~5,3%, 8 ou mais em
+~26,7%, a revisão da parte a, a mesma conta binomial). Se o dono quiser menos variação entre mundos, dá para sortear uma por grupo de ~20
 metrópoles vizinhas, com a mesma média (proposta; o sorteio independente é o mais simples).
 
 **A entrada** (só o que a planta já tem pronto, nada desenhado):
@@ -451,8 +452,9 @@ Para o dono (a recomendação do agente entre parênteses):
    prédios, nas ruas e nos carros, que já moram nas Ruínas e nos Carros; um mod à parte teria de pedir licença a eles em cada ponto.
 2. **O que a queda evita na primeira versão:** a rotatória, os acessos do metrô e a chegada das rodovias. (Evitar agora; o fim na
    rotatória do estudo irmão pede uma passada nova da rotatória, que pode vir depois.)
-3. **O sorteio por cidade** (o "1 em 20" independente: 4,9 por mundo de teste na média, nenhuma em 0,7% dos mundos) **ou um por grupo
-   de ~20 cidades** (mais uniforme). (O independente.)
+3. **O sorteio por cidade** (o "1 em 20" independente: 4,9 por mundo de teste na média, nenhuma em 0,7% dos mundos; ⛑ 10/10/2026, a
+   crítica, 19: com as ~122 metrópoles do mundo de teste, ~6,1 por mundo, 6,2 medido na parte a, e nenhuma em ~0,2% dos mundos) **ou um
+   por grupo de ~20 cidades** (mais uniforme). (O independente.)
 4. **Os carros da faixa:** só somem, ou voltam jogados para a frente (sem arte nova), ou queimados (arte nova por tipo de carro). (Jogados.)
 
 ---

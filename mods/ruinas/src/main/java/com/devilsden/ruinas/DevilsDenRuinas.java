@@ -1,10 +1,12 @@
 package com.devilsden.ruinas;
 
+import com.devilsden.ruinas.estrada.ChaveDaQuedaNaMetropole;
 import com.devilsden.ruinas.estrada.Estrada;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -43,6 +45,10 @@ public class DevilsDenRuinas implements ModInitializer {
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);
+		// a chave "todas" da queda na metrópole (M4A2h): lida do arquivo do mundo na thread do servidor, no LOAD (antes de qualquer chunk);
+		// o Rodovias, nas threads da geração, só lê o que ficou guardado (ChaveDaQuedaNaMetropole)
+		ServerWorldEvents.LOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.abrir(mundo));
+		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.fechar(mundo));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

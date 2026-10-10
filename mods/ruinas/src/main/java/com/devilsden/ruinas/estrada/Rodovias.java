@@ -221,8 +221,9 @@ public final class Rodovias {
 			BiomeSource biomas = gerador.getBiomeSource();
 			Climate.Sampler amostrador = estado.sampler();
 			long salDosVulcoes = SalDosVulcoes.de(mundo);
-			// a chave "todas" da queda na metrópole (M4A2h), salva no mundo: lida uma vez, aqui
-			boolean todas = ChaveDaQuedaNaMetropole.de(mundo).todas();
+			// a chave "todas" da queda na metrópole (M4A2h), salva no mundo: a lida no LOAD (na thread do servidor; daqui, de qualquer
+			// thread, só a leitura do que ficou guardado), uma vez, aqui, com a marca do nascimento do Rodovias salva no mundo
+			boolean todas = ChaveDaQuedaNaMetropole.aoNascerORodovias(mundo);
 			// getBaseHeight devolve o primeiro ar acima do chão; o topo do chão é um abaixo
 			Rodovias.PisoEm pisoEm = (x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z),
 					amostrador));
@@ -231,7 +232,10 @@ public final class Rodovias {
 		});
 	}
 
-	/** O Rodovias deste mundo já nasceu (algum chunk já foi gerado)? A ChaveDaQuedaNaMetropole só liga antes. */
+	/**
+	 * O Rodovias deste mundo já nasceu NESTA SESSÃO (algum chunk já foi gerado)? Só a memória: o mundo reaberto numa sessão nova não tem
+	 * Rodovias até gerar um chunk novo. A ChaveDaQuedaNaMetropole.podeLigar lê também a marca salva no mundo e o level.dat.
+	 */
 	static synchronized boolean jaNasceu(ServerLevel level) {
 		return POR_MUNDO.containsKey(level);
 	}

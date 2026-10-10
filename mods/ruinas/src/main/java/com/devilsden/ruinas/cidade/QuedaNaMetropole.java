@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,8 +58,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * (a resistência W de cada uma), os motores saem (num prédio ou de 20 a 60 depois de T), a força se gasta SÓ NO CHÃO (de T em diante: o
  * atrito e os blocos), e o avião para em S (D, ou antes).</li>
  * <li>AS CLASSES dos prédios (o estudo da destruição, 4.1, e a crítica, 1 e 5): o sopro, o alto cortado, o rasgo (só num prédio de até 20
- * de fundo; senão vira alto cortado), o arrasado, só a asa e a PARADA (S dentro do prédio). A silhueta (o dono: ~20% das quedas, prédios
- * de até 6 andares, com uma asa já perdida).</li>
+ * de fundo; senão vira alto cortado), o arrasado, só a asa e a PARADA (S dentro do prédio). O lote aberto (o parque, o estacionamento)
+ * onde a fuselagem passa no chão fica arrasado, e o avião parado nele não é a parada no prédio. A silhueta (o dono: ~20% das quedas,
+ * prédios de até 6 andares, com uma asa já perdida).</li>
  * <li>O CHÃO, OS MONTES, AS ZONAS: o núcleo (as colunas que o chão da queda reescreve, separado dos lugares das peças: a crítica, 2), a
  * marca de cada coluna e o topo, os montes, as zonas do mobiliário forçado (o estudo da destruição, 5.4), o fogo e o bairro, o índice por
  * chunk.</li>
@@ -220,10 +222,15 @@ public final class QuedaNaMetropole {
 	static final double[] PRIMEIRO_TOQUE = {12, 70};
 	static final int PREDIOS_ANTES_DO_TOQUE = 2;
 	static final double ACIMA_DO_CHAO = 2;
-	/** O chão cru (a crítica, 4b): da beira do chão aplainado até FORA_DO_CHAO e mais APROXIMACAO blocos, a cada PASSO_DO_CHAO_CRU. */
+	/**
+	 * O chão cru (a crítica, 4b): da beira do chão aplainado até FORA_DO_CHAO e mais APROXIMACAO blocos, pelo teto das células do gerador
+	 * (CELULA: os cantos nos múltiplos de 4) debaixo do eixo e da ponta da asa de baixo, a cada bloco (desde a revisão, 10/10/2026; antes,
+	 * um canto só a cada PASSO_DO_CHAO_CRU, que ficou só para a prova).
+	 */
 	static final double APROXIMACAO = 200;
 	static final double PASSO_DO_CHAO_CRU = 20;
 	static final double FOLGA_DO_CHAO_CRU = 4;
+	static final int CELULA = QuedasDoMundo.CELULA_DO_GERADOR;
 	/** As marcas do chão (D 5.1). */
 	static final double[] LARGURA_DO_SULCO = {4, 4, 5, 7};
 	static final double[] FUNDO_DO_SULCO = {1, 2};
@@ -308,11 +315,15 @@ public final class QuedaNaMetropole {
 	public enum Origem { ALTO, ARRASADO, RASGO }
 
 	/**
-	 * As regras do longe de quê (a tabela 3.3 do plano com a crítica, 3 e 4). Cada uma pode ser desligada SÓ PARA A PROVA de um teste (a
-	 * regra desligada deixa passar o que ela proíbe): nunca no jogo.
+	 * As regras do longe de quê (a tabela 3.3 do plano com a crítica, 3 e 4) e as do caminho. Cada uma pode ser desligada SÓ PARA A PROVA de
+	 * um teste (a regra desligada deixa passar o que ela proíbe): nunca no jogo. Desde a revisão da parte a (10/10/2026):
+	 * DESLIZE_NA_AVENIDA (a crítica, 6: o deslize no eixo da avenida, a linha dobrando em T; desligada, o deslize segue o rumo torto do
+	 * voo), TETO_DO_CHAO_CRU (o chão cru pelo teto de cada célula de 4 debaixo do eixo e da ponta da asa de baixo, célula a célula;
+	 * desligada, a medida de antes: um canto só, a cada PASSO_DO_CHAO_CRU) e LOTE_ABERTO (o parque e o estacionamento onde a fuselagem
+	 * passa no chão ficam arrasados, e o avião parado num deles não é a parada no prédio).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
-		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE }
+		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -595,6 +606,8 @@ public final class QuedaNaMetropole {
 		final double chaoDoCentro;
 		final double rumoDoAeroporto;
 		long medidasDoChaoCru;
+		/** O chão cru dos cantos das células do gerador já medidos (cada canto uma vez por cidade; só a busca, nunca a ordem, sai daqui). */
+		final Map<Long, Integer> cantosDoChaoCru = new HashMap<>();
 		/** Os lugares candidatos a D de cada jeito ({a lista dos pontos, a dos tipos}), achados uma vez. */
 		final Map<Jeito, Object[]> lugares = new java.util.EnumMap<>(Jeito.class);
 
@@ -680,6 +693,28 @@ public final class QuedaNaMetropole {
 
 		double dado(long k, long canal) {
 			return this.povoados.dado(this.semente, k, canal);
+		}
+
+		/** O chão cru do mundo num canto (x, z) das células do gerador (os múltiplos de CELULA), medido uma vez. */
+		int cantoDoChaoCru(int x, int z) {
+			Integer y = this.cantosDoChaoCru.get(chave(x, z));
+			if (y == null) {
+				y = this.greide.chaoEm(x, z);
+				this.medidasDoChaoCru++;
+				this.cantosDoChaoCru.put(chave(x, z), y);
+			}
+			return y;
+		}
+
+		/**
+		 * O TETO do chão cru na célula (ci, cj) do gerador: o maior dos 4 cantos (a lição o-canto-da-celula-e-o-teto-da-coluna: o chão de
+		 * toda coluna da célula fica abaixo dele).
+		 */
+		int tetoDaCelula(int ci, int cj) {
+			int x = ci * CELULA;
+			int z = cj * CELULA;
+			return Math.max(Math.max(this.cantoDoChaoCru(x, z), this.cantoDoChaoCru(x + CELULA, z)),
+					Math.max(this.cantoDoChaoCru(x, z + CELULA), this.cantoDoChaoCru(x + CELULA, z + CELULA)));
 		}
 
 		/** O chão da planta em (x, z) (o topo do chão aplainado: a superfície do asfalto da rua). */
@@ -803,6 +838,11 @@ public final class QuedaNaMetropole {
 
 	static long chave(int a, int b) {
 		return ((long) a << 32) ^ (b & 0xFFFFFFFFL);
+	}
+
+	/** O lote ABERTO (o parque e o estacionamento): sem corpo de prédio, o lugar aberto que D pode ser (C 4.2). */
+	static boolean aberto(Predio p) {
+		return p != null && (p.tipo() == Predio.Tipo.PARQUE || p.tipo() == Predio.Tipo.ESTACIONAMENTO);
 	}
 
 	static int[] retangulo(int xa, int za, int xb, int zb) {
@@ -1227,12 +1267,19 @@ public final class QuedaNaMetropole {
 				double torto = Math.toRadians(entre(TORTO_DO_VOO, uTorto)) * (uLadoDoTorto < 0.5 ? -1 : 1);
 				double base = StrictMath.atan2(k.sz, k.sx);
 				rumo = base + torto;
-				k.tx = ttx;
-				k.tz = ttz;
 				// T fica na avenida (a linha da avenida vai até a ponta dela)
 				if (!naAvenida(c, ttx, ttz, d)) {
 					return "fim_da_avenida";
 				}
+				if (!c.regras.liga(Regra.DESLIZE_NA_AVENIDA)) {
+					// só a prova do teste (a crítica, 6): a linha reta, sem a dobra em T, o deslize com o rumo torto do voo até D
+					k.sx = StrictMath.cos(rumo);
+					k.sz = StrictMath.sin(rumo);
+					ttx = k.dx - k.sx * k.deslize;
+					ttz = k.dz - k.sz * k.deslize;
+				}
+				k.tx = ttx;
+				k.tz = ttz;
 			} else if (j == Jeito.GRADE) {
 				// da metade das tentativas em diante, o rumo livre (o rumo pelo centro leva o deslize para a praça e para as estações do miolo)
 				if (uCentro < PELO_CENTRO && encolhe == 1) {
@@ -1634,25 +1681,65 @@ public final class QuedaNaMetropole {
 				}
 				if (!Double.isNaN(sBorda)) {
 					double fundo0 = FaixaDoAviao.fundoGirado(so.medidas, so.variante, FaixaDoAviao.inteiro(so.variante), this.rolagem);
-					for (double s = sBorda; s >= -(APROXIMACAO + PlantaDaMetropole.FORA_DO_CHAO + BORDA + 64); s -= PASSO_DO_CHAO_CRU) {
-						double x = this.ex + this.fx * s;
-						double z = this.ez + this.fz * s;
-						double r0 = c.doCentro(x, z);
-						if (r0 > c.raio + PlantaDaMetropole.FORA_DO_CHAO + APROXIMACAO) {
-							break;
-						}
-						int cxc = Math.floorDiv((int) Math.floor(x), 4) * 4;
-						int czc = Math.floorDiv((int) Math.floor(z), 4) * 4;
-						int cru = c.greide.chaoEm(cxc, czc);
-						c.medidasDoChaoCru++;
-						double fundo = this.ty + (this.voo - s) * this.tanA + fundo0;
-						if (fundo < cru + ACIMA_DO_CHAO + FOLGA_DO_CHAO_CRU) {
+					double limite = -(APROXIMACAO + PlantaDaMetropole.FORA_DO_CHAO + BORDA + 64);
+					if (r.liga(Regra.TETO_DO_CHAO_CRU)) {
+						if (this.chaoCruPeloTeto(c, so, sBorda, limite, fundo0)) {
 							return "chao_cru";
+						}
+					} else {
+						// só a prova do teste: a medida de antes da revisão, um canto só da célula a cada PASSO_DO_CHAO_CRU (um piso)
+						for (double s = sBorda; s >= limite; s -= PASSO_DO_CHAO_CRU) {
+							double x = this.ex + this.fx * s;
+							double z = this.ez + this.fz * s;
+							if (c.doCentro(x, z) > c.raio + PlantaDaMetropole.FORA_DO_CHAO + APROXIMACAO) {
+								break;
+							}
+							int cru = c.cantoDoChaoCru(Math.floorDiv((int) Math.floor(x), CELULA) * CELULA, Math.floorDiv((int) Math.floor(z), CELULA) * CELULA);
+							double fundo = this.ty + (this.voo - s) * this.tanA + fundo0;
+							if (fundo < cru + ACIMA_DO_CHAO + FOLGA_DO_CHAO_CRU) {
+								return "chao_cru";
+							}
 						}
 					}
 				}
 			}
 			return this;
+		}
+
+		/**
+		 * O CHÃO CRU PELO TETO (a crítica, 4b, e a lição o-canto-da-celula-e-o-teto-da-coluna; a revisão da parte a, 10/10/2026): a linha de
+		 * antes de E, a cada bloco de sBorda para trás, contra o TETO de cada célula de 4 do gerador debaixo do EIXO e debaixo da PONTA DA ASA
+		 * DE BAIXO (a rolagem para o lado dela; sem rolagem, o ponto mais baixo fica no eixo e nos motores, perto dele): o maior dos 4 cantos,
+		 * acima do qual nenhuma coluna da célula passa. Cada célula conta uma vez, na primeira passada (a de s maior: a linha mais baixa
+		 * sobre ela), e cada canto é medido uma vez por cidade. A linha recusada passa a menos de ACIMA_DO_CHAO + FOLGA_DO_CHAO_CRU do teto
+		 * de uma célula. É um teto nas duas linhas; entre elas (o meio da asa) não há medida: um pico estreito ali seria um piso.
+		 */
+		boolean chaoCruPeloTeto(Cidade c, Sorteio so, double sBorda, double limite, double fundo0) {
+			int lado = this.rolagem > 0 ? 1 : this.rolagem < 0 ? -1 : 0;
+			double ponta = so.meia() * StrictMath.cos(this.rolagem);
+			Set<Long> vistas = new HashSet<>();
+			for (double s = sBorda; s >= limite; s -= 1) {
+				double x = this.ex + this.fx * s;
+				double z = this.ez + this.fz * s;
+				if (c.doCentro(x, z) > c.raio + PlantaDaMetropole.FORA_DO_CHAO + APROXIMACAO) {
+					break;
+				}
+				double fundo = this.ty + (this.voo - s) * this.tanA + fundo0;
+				for (int linha = 0; linha <= (lado == 0 ? 0 : 1); linha++) {
+					// a ponta de baixo: l = lado × ponta, l para a direita (−fz, fx)
+					double px = linha == 0 ? x : x - this.fz * lado * ponta;
+					double pz = linha == 0 ? z : z + this.fx * lado * ponta;
+					int ci = Math.floorDiv((int) Math.floor(px), CELULA);
+					int cj = Math.floorDiv((int) Math.floor(pz), CELULA);
+					if (!vistas.add(chave(ci, cj))) {
+						continue;
+					}
+					if (fundo < c.tetoDaCelula(ci, cj) + ACIMA_DO_CHAO + FOLGA_DO_CHAO_CRU) {
+						return true;
+					}
+				}
+			}
+			return false;
 		}
 	}
 
@@ -2338,7 +2425,10 @@ public final class QuedaNaMetropole {
 			double[] pS = k.ponto(this.parada);
 			Predio noLote = c.loteEm((int) Math.floor(pS[0]), (int) Math.floor(pS[1]));
 			Golpeado dentro = noLote == null ? null : v.golpeados.get(noLote.semente());
-			boolean noPredio = !mergulho && dentro != null && dentro.fuselagem && dentro.ultimoTau >= this.parada - 6;
+			// o parque e o estacionamento não têm térreo nem fachada que desaba sobre o nariz: o avião parado num deles parou no aberto (a
+			// revisão da parte a, 10/10/2026: o lote fica arrasado, LOTE_ABERTO)
+			boolean noPredio = !mergulho && dentro != null && dentro.fuselagem && dentro.ultimoTau >= this.parada - 6
+					&& !(c.regras.liga(Regra.LOTE_ABERTO) && aberto(noLote));
 			this.ondeParou = mergulho || this.parada >= k.fim() - 1e-6 ? Parada.NO_DESTROCO : noPredio ? Parada.NO_PREDIO : Parada.NA_RUA;
 			// o núcleo
 			this.larguraDoSulco = LARGURA_DO_SULCO[s.familia];
@@ -2419,15 +2509,34 @@ public final class QuedaNaMetropole {
 						}
 					}
 				}
-				for (Map.Entry<Long, Classe> f : forcadas.entrySet()) {
-					if (!golpeados.containsKey(f.getKey())) {
-						Predio p = c.porSemente.get(f.getKey());
-						Arquiteto.Desenho cru = Arquiteto.desenhoCru(p);
-						Golpeado g = new Golpeado(p, cru.armacao(), new int[cru.volume().largura * cru.volume().profundidade], cru.volume().largura);
+			} else if (c.regras.liga(Regra.LOTE_ABERTO) && this.parada > k.voo) {
+				// o LOTE ABERTO (o parque, o estacionamento; a revisão da parte a, 10/10/2026): onde a faixa da fuselagem passa no chão (de T a
+				// S), ele fica arrasado, golpeado ou não (as árvores, a fonte, os postes e a guarita vão ao chão com o sulco). Sem isso, o lote
+				// em que a força acabou nas árvores virava a PARADA, o de S = D virava o alto cortado, e o núcleo, as peças e os miúdos não
+				// entravam no lugar aberto onde o avião parou (o podeCavar e o lugarDePeca só aceitam o arrasado)
+				double alcance = m.raio() + 1;
+				for (Predio p : c.prediosEm(Math.min(k.tx, pS[0]) - alcance, Math.min(k.tz, pS[1]) - alcance, Math.max(k.tx, pS[0]) + alcance,
+						Math.max(k.tz, pS[1]) + alcance)) {
+					if (aberto(p) && distRet(new int[] {p.x0(), p.z0(), p.x1(), p.z1()}, k.tx, k.tz, pS[0], pS[1]) <= alcance) {
+						forcadas.put(p.semente(), Classe.ARRASADO);
+					}
+				}
+			}
+			for (Map.Entry<Long, Classe> f : forcadas.entrySet()) {
+				if (!golpeados.containsKey(f.getKey())) {
+					Predio p = c.porSemente.get(f.getKey());
+					Arquiteto.Desenho cru = Arquiteto.desenhoCru(p);
+					Golpeado g = new Golpeado(p, cru.armacao(), new int[cru.volume().largura * cru.volume().profundidade], cru.volume().largura);
+					if (mergulho) {
 						g.tau = k.voo;
 						g.ultimoTau = k.voo;
-						golpeados.put(f.getKey(), g);
+					} else {
+						// onde o deslize entra e sai do lote (até S)
+						double[] projDes = projetar(p, k.tx, k.tz, k.sx, k.sz, -k.sz, k.sx);
+						g.tau = k.voo + Math.max(0, Math.min(k.deslize, projDes[0]));
+						g.ultimoTau = Math.max(g.tau, Math.min(this.parada, k.voo + Math.min(k.deslize, projDes[1])));
 					}
+					golpeados.put(f.getKey(), g);
 				}
 			}
 			boolean silhuetaPosta = false;
@@ -3057,8 +3166,10 @@ public final class QuedaNaMetropole {
 				double dz = z + 0.5 - k.dz;
 				return Math.sqrt(dx * dx + dz * dz) <= this.sorteio.cratera + this.sorteio.arrasadoDoMergulho;
 			}
-			double[] slh = k.noDeslize(x + 0.5, 0, z + 0.5, this.sorteio.medidas.raio(), 0);
-			if (slh != null && slh[0] <= this.parada && Math.abs(slh[1]) <= co.meiaDoArrasado()) {
+			// até a coluna do nariz (o meio dela passa de S por até ~0,7 bloco; a revisão, 10/10/2026: a coluna de S = D, no fim do deslize,
+			// ficava fora do arrasado do lote e não era lugar de peça)
+			double[] slh = k.noDeslize(x + 0.5, 0, z + 0.5, this.sorteio.medidas.raio(), 1);
+			if (slh != null && slh[0] <= this.parada + 1 && Math.abs(slh[1]) <= co.meiaDoArrasado()) {
 				return true;
 			}
 			double[] voo = k.voo2d(x + 0.5, z + 0.5);

@@ -776,10 +776,21 @@ a bloco.
 - **Quem tem:** o dado da semente da metrópole com o sal próprio (`SAL_QUEDA_NA_METROPOLE`), no canal 1650, abaixo de 1/20. É só a
   ficha: sem a queda, nenhum outro sorteio da cidade muda (o hash de antes confere: abaixo, "Medido").
 - **A chave "todas"** (o mundo de teste em que toda metrópole tem a queda; a crítica, 9): fica NO MUNDO, nunca num estático. É a
-  `ChaveDaQuedaNaMetropole` (os dados salvos do overworld, no arquivo `devilsden_queda_na_metropole`, a etiqueta `toda_metropole`),
-  desligada no mundo novo; só o mod dev a liga (a parte e), e o `ligar` recusa depois de o Rodovias do mundo nascer (a cidade já
-  planejada não muda). O Rodovias a lê quando nasce, e o `regrasDaQueda()` diz como ficou. O ChaveDaQuedaNaMetropoleTest confere o
-  arquivo salvo e lido, o Rodovias com e sem a chave e o fonte sem estático mutável.
+  `ChaveDaQuedaNaMetropole` (os dados salvos do overworld, no arquivo `devilsden_queda_na_metropole`, as etiquetas `toda_metropole` e
+  `rodovias_nasceu`), desligada no mundo novo; só o mod dev a liga (a parte e). Desde a revisão da parte a (10/10/2026):
+  - **lida na thread do servidor**, no `ServerWorldEvents.LOAD` do mundo principal (o `DevilsDenRuinas` registra): o armazém dos dados
+    salvos do 1.20.1 (o `DimensionDataStorage`) é um HashMap sem trava, e lido das threads da geração ele corria com o autosave e com o
+    `EstadoDoClima` da Atmosfera. O LOAD vem antes de qualquer chunk (o `MinecraftServer.createLevels` põe o mundo no mapa e a Fabric
+    chama o LOAD ali; o `setInitialSpawn` e o `prepareLevels` vêm depois). O Rodovias, de qualquer thread, só lê a chave que ficou
+    guardada, uma vez, quando nasce, e marca `rodovias_nasceu` no arquivo (o `setDirty` pela thread do servidor); o `regrasDaQueda()`
+    diz como ficou;
+  - **o `ligar` só no mundo novo** (no LOAD do mundo de teste, antes do `setInitialSpawn`): recusa o mundo com a marca do nascimento, o
+    mundo já inicializado (o level.dat; o mundo reaberto, mesmo o de antes da marca) e o Rodovias vivo nesta sessão (`podeLigar`, a
+    conta pura). Antes, só o Rodovias vivo na memória recusava, e o mundo reaberto numa sessão nova, sem nenhum Rodovias até o primeiro
+    chunk novo, deixava ligar a chave com as metrópoles já em parte geradas sem a queda;
+  - **o teste** (ChaveDaQuedaNaMetropoleTest): o arquivo salvo e lido (a chave e a marca), a regra do mundo novo (a prova: a regra de
+    antes ligava no mundo reaberto), o Rodovias com e sem a chave e o fonte sem estático mutável. A leitura no LOAD e a marca no jogo
+    ficam para o roteiro da parte e (o mundo da chave reaberto).
 - **O avião:** a família (o jato largo 40%, o médio 30%, o turbo-hélice 20%, o regional 10%; na cidade com aeroporto, metade das quedas
   tem a mistura de famílias do aeroporto e o destroço do lado dele, a ±60° do rumo da cerca), a variante (os tonéis, o comprimento e a
   meia envergadura dos modelos do Carros: a `FaixaDoAviao`, que dá a silhueta de cada lâmina, a fuselagem, o motor, a asa e a deriva,
@@ -803,7 +814,7 @@ a bloco.
 | `CRATERA_LONGE_DO_METRO` | a cratera do mergulho a 3 ou mais de todo túnel |
 | RODOVIAS | a 16 mais a meia largura, ou mais, do pedaço de pé das rodovias que chegam (com o acesso do aeroporto) |
 | `LINHA_ACIMA_DO_CHAO` | o fundo da silhueta girada acima do chão da planta até T (a folga cresce com a distância até T, até 2) |
-| `CHAO_CRU` | a linha antes de E acima do chão cru do mundo, medido a cada 20 blocos da beira do chão aplainado até 200 além dela (só na tentativa que passou no resto: ~2 ms por medida no jogo) |
+| `CHAO_CRU` | a linha antes de E (o ponto mais baixo da silhueta girada) a 2 + 4 ou mais acima do TETO de cada célula de 4 do gerador debaixo do EIXO e debaixo da PONTA DA ASA DE BAIXO, a cada bloco, da beira do chão aplainado até 200 além dela (o teto: o maior dos 4 cantos, acima do qual nenhuma coluna da célula passa: [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]; cada canto medido uma vez por cidade, só na tentativa que passou no resto: ~2 ms por medida no jogo). É um **teto** nas duas linhas; entre elas (o meio da asa, mais alto que a ponta de baixo) não há medida, e lá é um piso. Desde a revisão de 10/10/2026; antes, um canto só a cada 20 blocos no eixo (um piso: a crista estreita entre duas amostras passava; o `aCristaEntreAsAmostrasRecusaOLugar` prova) |
 | RASANTES | 2 prédios ou mais antes de T (nas caixas e, depois da varredura, no desenho), o primeiro toque de 12 a 70 acima da rua |
 
 - **O degradê** (o dono; os números são do estudo da destruição, 4.3, e da crítica, 10, ⚑ a medir): os prédios tocados pelo caminho
@@ -819,7 +830,14 @@ a bloco.
   de 20 de fundo ao longo da linha também, até o alto); C, o rasgo; D, o arrasado (a fuselagem a até 4 do piso, ou o disco do
   mergulho); E, só a asa; P, a parada (S dentro do prédio). A silhueta (o dono): no primeiro rasgo elegível (até 6 andares, com
   armação, uma asa perdida e a outra inteira), sorteada em 66% das quedas que têm um, ~20% de todas; quando nenhuma asa quebrou antes,
-  uma quebra forçada antes do prédio.
+  uma quebra forçada antes do prédio. **O lote aberto** (o parque, o estacionamento; a revisão, 10/10/2026): onde a faixa da fuselagem
+  passa no chão (de T a S, a até o raio + 1), ele é arrasado, golpeado ou não, e o avião parado nele parou no aberto, nunca a parada no
+  prédio (não há térreo nem fachada para desabar sobre o nariz). Antes, o parque em que a força acabou nas árvores virava a parada, e o
+  estacionamento de S = D, o alto cortado: o núcleo, as peças e os miúdos (o `podeCavar` e o `lugarDePeca` só aceitam o arrasado) não
+  entravam no lugar aberto onde o avião parou.
+- **Pela avenida** (a crítica, 6): o deslize no eixo da avenida, afastado até 4 de D e de T, e o voo torto de 4 a 12°: a linha dobra em
+  T. O `peloEixoDaAvenida` confere, em toda queda pela avenida, 90% ou mais das colunas da faixa da fuselagem no deslize em cima da
+  avenida (a prova: o deslize com o rumo torto do voo, `DESLIZE_NA_AVENIDA` desligada).
 - **O que o plano deixa para as outras partes:** o núcleo (as colunas que o chão da queda reescreve), a marca, a base e o topo de cada
   coluna, os montes fora dos lotes (com a máscara: nunca num lote intocado, na praça, nas reservas, além do raio − 24), as zonas do
   mobiliário forçado e o estado forçado de cada objeto, os destroços do ar (a asa de fora, a asa inteira, o motor: onde soltaram e a
@@ -837,6 +855,29 @@ a bloco.
   de reserva. A tabela é a `CANAIS`, e b e c não a editam.
 - **O determinismo** (a crítica, 12): todo seno, cosseno, arco e potência pelo StrictMath (o teste lê o fonte), nenhuma iteração de
   HashMap decide nada, e o hash de 500 planos fica fixo no teste: o plano não muda sem querer.
+
+**Quem escreve cada marca** (a crítica, 8, que pede "uma tabela ... para cada marca (dentro e fora do núcleo), com quem escreve e em que
+passo"; escrita na revisão da parte a, 10/10/2026, pelo plano, 2.2, 2.4 e 3.5 a 3.9, com a crítica, 2, 8, 11, 13 e 16). É o contrato
+das partes b, c e d: cada marca tem UM dono, e o que não está aqui ninguém escreve. A ordem no chunk é a do plano, 2.4: as ruas → os
+postes → a Construcao (os prédios já cortados) → o ObrasDaQueda → o Mobiliario → o metrô → os ganchos (os carros e o avião).
+
+| a marca | onde | quem escreve (a parte) | em que passo | o que lê do plano |
+|---|---|---|---|---|
+| o degradê (as fichas dos prédios em volta do rasgo) | a planta | o plano (a, feito) | o passo 6 do `PlantaDaMetropole.de` | — |
+| as explosões tiradas da faixa | a planta | o plano (a, feito) | o passo 6 | — |
+| o prédio golpeado: o corte, a fuligem, o vidro, o alto desligado, o núcleo vazio, o balanço | dentro do lote golpeado | o Arquiteto (b) | o desenho (`Rodovias.volume`), posto pela Construcao | `corte`, `faixa`, `em`, `nucleo` |
+| o bairro queimado: os telhados, as plumas, o vidro | os prédios sem golpe a até o bairro | o Arquiteto (b), com o sorteio próprio (1670 a 1679) | o desenho | `noBairro`, `fogo` |
+| o monte dentro do lote | só no lote com golpe | o Arquiteto (b) | o desenho | `monte(x, z)`, a mesma função do lado de fora |
+| o núcleo: o sulco, a bacia, a cratera, os riscos, a terra empurrada, o asfalto rachado, o rastro do combustível; a coluna inteira (limpa acima, enche abaixo, o topo pela conta) | as colunas do núcleo (a rua, a calçada, o canteiro e a zona do arrasado dos lotes) | o ObrasDaQueda (c), com o laço próprio (a crítica, 16: sem o `limparAcima` nem o `derrubar`) | no `Estrada.place`, depois da Construcao e antes do Mobiliario | `nucleo`, `marca`, `base`, `topo` |
+| o monte fora dos lotes | a rua, a calçada, o canteiro (nunca a praça, as reservas nem além do raio − 24) | o ObrasDaQueda (c) | o mesmo passo | `monte(x, z)` |
+| o chão queimado fora do núcleo | as colunas abertas para o céu fora dos lotes de pé, a até o raio do fogo | o ObrasDaQueda (c), na altura da conta, nunca a do heightmap (a crítica, 8) | o mesmo passo | `noFogo`, `base` |
+| o poste de luz: não nasce, o estado forçado, o caído para fora do núcleo | as ruas | os postes do `Estrada.place` (c: `apagaPoste`, `estadoDoPoste`) | o passo dos postes, antes da Construcao | `estadoDoObjeto(POSTE, ...)`, `zona` |
+| o semáforo, a placa, o abrigo, o bicicletário; a faixa de pedestre não pintada no núcleo | as ruas | a `Sinalizacao.daMetropole` (c), posta pelo Mobiliario | o Mobiliario | `estadoDoObjeto`, `nucleo`, `zona` |
+| a árvore do canteiro: sai inteira, o toco | o canteiro | o `canteiro` do `Estrada.place` (c) | o passo das ruas | `estadoDoObjeto(ARVORE, ...)` |
+| os carros de antes: saem os que encostam no núcleo, num monte, no voo baixo ou na asa baixa | as ruas, as vagas, a frente dos prédios, a calçada | o Estacionar e o NaCalcada (d) | os ganchos | `engole` |
+| os carros jogados e os queimados | onde o `lugarDePeca` deixa | o Estacionar (d, o sal 0xCA77_0019) | os ganchos, depois do avião | `lugarDePeca`, `noFogo` |
+| o avião: as seções, as peças do chão, os miúdos, os destroços do ar, a cauda (presa no prédio B) | onde o `lugarDePeca` deixa; a cauda presa, na laje do Volume cortado | o QuedasNaMetropole (d, os sais 0xCA77_0018 e 001A) | os ganchos, no laço dos aviões | `toque`, `parada`, `eixo`, `destrocos`, `cauda`, `pontos`, `lugarDePeca` |
+| o fogo no chão do mod Carros | ninguém: a cena da cidade fica fora, como a do acidente (o chão queimado é do ObrasDaQueda) | — | — | — |
 
 #### Os prédios cortados (M4A2h-b)
 (Vazia: a parte b escreve aqui. O que ela lê: o corte de cada prédio e o golpe de cada bloco, acima.)
@@ -1055,26 +1096,31 @@ sem cor agora reprova o build.
 
 ### A queda de avião dentro da metrópole (M4A2h-a, 10/10/2026, na conta: QuedaNaMetropoleTest; sem rodada no jogo)
 Nos 5 mundos do FerroviasTest (os sais 11 a 55, 98 × 98 km cada, o relevo de mentira dos testes, com os vulcões e o Rodovias de verdade:
-as rodovias da cidade com o acesso do aeroporto, o sítio dele), 609 metrópoles, todas com a chave "todas" (~95 s); as sorteadas pelo dado,
+as rodovias da cidade com o acesso do aeroporto, o sítio dele), 609 metrópoles, todas com a chave "todas" (~98 s); as sorteadas pelo dado,
 à parte. Cada linha com "a prova" é um teste que falha com a regra quebrada de propósito (no código de produção: a regra desligada).
+Os números são os da revisão da parte a (10/10/2026, no mesmo dia: o chão cru pelo teto das células, o lote aberto arrasado, a chave lida
+no LOAD, os testes novos); o que ela mudou está dito em cada linha.
 
 | o quê | medida |
 |---|---|
 | uma em vinte (o dado, sem a chave) | **31 de 609 (5,09%), 6,2 por mundo**: 4 de 115, 11 de 132, 4 de 104, 5 de 136 e 7 de 122 (a faixa do teste: 5% a 3 desvios, de 2,4 a 7,6%). A prova: a chance em 10% reprova |
-| as outras 19 de cada 20 ficam iguais | o hash de antes, tirado no main antes de qualquer mudança: as plantas (os prédios, as explosões, as ruas, as reservas) e a sinalização de 3 metrópoles sem a queda (uma de raio 492 ou mais, uma de 465 a 491, uma menor) e de 2 vilas, e 300 desenhos delas, iguais; no mod Carros, os planos das 940 quedas do ermo (QuedasTest) e a Frota de uma cidade sem a queda (FrotaSemAQuedaTest), iguais; com a chave, as 3 plantas mudam. A prova: o dado tirado num canal comum muda o hash |
-| toda sorteada acha caminho | 609 de 609 com a chave (as 31 sorteadas, todas); o jeito sorteado achou em 224 de 226 pela avenida (99,1%), 267 de 269 pela grade (99,3%) e 114 de 114 no mergulho. As recusas, em todas as tentativas: a praça 1.238, a reserva do metrô 471, a linha no chão 354, a borda 229, a estação 148, o primeiro toque 64, o chão cru 14, a rodovia 8, o rasante sem prédios 6 (e 5 no desenho), o voo baixo na praça 3, a cratera no metrô 2. A prova: com 1 tentativa e sem trocar de jeito, alguma fica sem lugar |
-| o longe de quê | nenhum problema nas 609 (a conta do teste, pela API: as colunas do núcleo, dos montes, das peças e de onde caem as do voo, as cápsulas das caixas, o voo sobre a praça, a linha e o chão cru). A prova: cada uma das 9 regras, desligada, deixa passar o que proíbe (a rodovia, com as regras de depois dela desligadas também: o lugar recusado por ela fica na beira, e o voo dele é recusado logo depois pela linha ou pelo chão cru) |
+| as outras 19 de cada 20 ficam iguais | o hash de antes, tirado no main antes de qualquer mudança: as plantas (os prédios, as explosões, as ruas, as reservas) e a sinalização de 3 metrópoles sem a queda (uma de raio 492 ou mais, uma de 465 a 491, uma menor) e de 2 vilas, e 300 desenhos delas, iguais; no mod Carros, os planos das 940 quedas do ermo (QuedasTest), a Frota de uma cidade sem a queda (FrotaSemAQuedaTest) e, desde a revisão (a crítica, 8: o `destrocado` e o Contexto servem aos três donos), os planos dos aviões de 20 aeroportos sintéticos, de 40 pistas de terra sintéticas e dos 3 primeiros aeroportos e 3 primeiras pistas do mundo 11 (AvioesDeAntesTest: 183 aviões; tirado no main 6dee75c exportado pelo `git archive`, com o mod Carros sem mudança), iguais; com a chave, as 3 plantas mudam. A prova: o dado tirado num canal comum muda o hash |
+| toda sorteada acha caminho | 609 de 609 com a chave (as 31 sorteadas, todas); o jeito sorteado achou em 224 de 226 pela avenida (99,1%), 267 de 269 pela grade (99,3%) e 114 de 114 no mergulho. As recusas, em todas as tentativas: a praça 1.253, a reserva do metrô 471, a linha no chão 362, a borda 236, a estação 148, o primeiro toque 66, o chão cru 18 (eram 14 com um canto só a cada 20), a rodovia 9, o rasante sem prédios 6 (e 5 no desenho), o voo baixo na praça 3, a cratera no metrô 2. A prova: com 1 tentativa e sem trocar de jeito, alguma fica sem lugar |
+| o longe de quê | nenhum problema nas 609 (a conta do teste, pela API: as colunas do núcleo, dos montes, das peças e de onde caem as do voo, as cápsulas das caixas, o voo sobre a praça, a linha e o chão cru; o chão cru, desde a revisão, coluna a coluna, a cada bloco, debaixo do eixo e da ponta da asa de baixo). A prova: cada uma das 9 regras, desligada, deixa passar o que proíbe (a rodovia, com as regras de depois dela desligadas também: o lugar recusado por ela fica na beira, e o voo dele é recusado logo depois pela linha ou pelo chão cru) |
+| o chão cru pelo teto das células (a crítica, 4b) | no chão das células do gerador (o `RelevoDeMentira.nasCelulas`), a crista de 3 fileiras de cantos atravessada à linha de antes de E de um lugar aceito, a meio caminho entre duas amostras da regra de antes, fora do chão aplainado e longe das rodovias (a planta sem a queda igual): em 2 de 2 cidades, a regra de agora recusa aquele lugar pelo chão cru, e a de antes (um canto só a cada 20) aceita o mesmo plano com a linha passando por dentro da crista (`aCristaEntreAsAmostrasRecusaOLugar`) |
+| pela avenida, o deslize na avenida (a crítica, 6) | nas 226 quedas pela avenida, a faixa da fuselagem no deslize (as colunas a até o raio + 1, de T a S) inteira em cima da avenida em 221, e a menor fração 98,8% (o teste pede 90% ou mais em cada uma: `peloEixoDaAvenida`). A prova: o deslize com o rumo torto do voo (`DESLIZE_NA_AVENIDA` desligada) em 10 quedas do mundo 11: 40% na mediana, a menor 14% |
+| onde o avião parou (S) | na rua 514 das 609; num parque 29 e num estacionamento 15 (todos arrasados, nenhum como a parada no prédio); num lote de prédio 51 (o edifício 19, a torre 10, a loja 8, o sobrado 8 e outros 6), os 51 da parada no prédio; S é lugar de peça em 462 de 462 em D e em 96 de 96 parados antes, na rua (os 51 dentro do prédio ficam com o térreo: a parte d). A prova: sem a regra do lote aberto, 9 dos 44 S em parque ou estacionamento ficam como a parada ou o alto cortado, ou sem o lugar de peça |
 | a mesma queda em qualquer ordem | 8 quedas iguais com as cidades pedidas na ordem inversa, noutra instância; o índice por chunk igual à conta em 530.944 colunas de 2.074 chunks |
 | a conta igual em toda máquina | nenhum seno, cosseno, arco ou potência do Math nas duas classes; o hash dos 500 primeiros planos fixo no teste |
-| a variedade | os jeitos: avenida 226, grade 269, mergulho 114; as famílias: o jato largo 217, o médio 186, o turbo-hélice 144, o regional 62; D num cruzamento de avenidas 279, de avenida com rua 281, num parque ou estacionamento 49; nos 495 rasantes, o avião parou em D em 71% e dentro de um prédio em 12% (os 57, todos pela grade: pela avenida o deslize corre na rua); a cauda de pé 267, deitada 246, presa num prédio 96; o rumo da grade sempre de 20 a 70° das linhas. A prova: o jeito fixo reprova |
+| a variedade | os jeitos: avenida 226, grade 269, mergulho 114; as famílias: o jato largo 217, o médio 186, o turbo-hélice 144, o regional 62; D num cruzamento de avenidas 276, de avenida com rua 284, num parque ou estacionamento 49; nos 495 rasantes, o avião parou em D em 70% e dentro de um prédio em 10% (os 51, todos pela grade: pela avenida o deslize corre na rua; eram 57 antes do lote aberto); a cauda de pé 267, deitada 246, presa num prédio 96; o rumo da grade sempre de 20 a 70° das linhas. A prova: o jeito fixo reprova |
 | a silhueta (o dono: "em poucas quedas") | em 124 das 609 (20,4%), sorteada em 418 que tinham o rasgo elegível |
-| o caminho (só medida) | a tentativa que achou, a 2ª na mediana (p90 a 11ª, a pior a 88ª, já noutro jeito); o voo de E a T, 357 na mediana (p10 156, p90 531, o maior 694); o deslize de T a S, 136 (p90 193, o maior 249; 0 no mergulho); da borda do círculo ao primeiro prédio golpeado, 189 (p10 89, p90 283); os golpeados por tipo, nas 609: edifício 3.636, torre 1.557, sobrado 1.130, loja 577, esqueleto 446, casa 238, farmácia 168, conveniência 127, parque 74, escola 60, hospital 51, estacionamento 49, shopping 44, mercado 41, igreja 34, muro 31, delegacia 29; alguma torre golpeada em 500 das 609 |
-| a linha se lê e o avião para no chão | nos 495 rasantes, o primeiro toque a 25,1 acima da rua na mediana (p10 15,2, p90 38,2, o maior 61,6); o corte de cada alto cortado entre o fundo e a coroa da silhueta; S sempre de T em diante, no chão. As provas: a força gasta no voo (algum S fica no ar) e os rasantes desligados |
-| os prédios | 13 golpeados por queda na mediana (p10 7, p90 22, o maior 32); nas 609: o sopro 19.300, o alto cortado 2.300, o rasgo 1.087, o arrasado 2.087, só a asa 2.761, a parada 57; os montes, 7 por queda na mediana (até 26); os destroços do ar, 4 (até 8); o fogo em 495 (81%) |
+| o caminho (só medida) | a tentativa que achou, a 2ª na mediana (p90 a 11ª, a pior a 88ª, já noutro jeito); o voo de E a T, 357 na mediana (p10 156, p90 531, o maior 694); o deslize de T a S, 135 (p90 193, o maior 249; 0 no mergulho); da borda do círculo ao primeiro prédio golpeado, 189 (p10 89, p90 283); os golpeados por tipo, nas 609: edifício 3.653, torre 1.559, sobrado 1.132, loja 577, esqueleto 445, casa 238, farmácia 169, conveniência 125, parque 73, escola 60, hospital 50, estacionamento 49, shopping 44, mercado 41, igreja 34, muro 31, delegacia 29; alguma torre golpeada em 500 das 609 |
+| a linha se lê e o avião para no chão | nos 495 rasantes, o primeiro toque a 25,1 acima da rua na mediana (p10 15,3, p90 38,2, o maior 61,6); o corte de cada alto cortado entre o fundo e a coroa da silhueta (o fundo onde a linha passa mais baixo pelo lote: a saída do voo e, no lote que o deslize também cruza, o chão do deslize até S; desde a revisão, quando um lugar novo pegou uma torre no motor a 1 do piso, no deslize depois de T); S sempre de T em diante, no chão. As provas: a força gasta no voo (algum S fica no ar) e os rasantes desligados |
+| os prédios | 13 golpeados por queda na mediana (p10 7, p90 22, o maior 34); nas 609: o sopro 19.296, o alto cortado 2.299, o rasgo 1.088, o arrasado 2.107, só a asa 2.764, a parada 51; os montes, 7 por queda na mediana (até 26); os destroços do ar, 4 (até 8); o fogo em 495 (81%) |
 | o degradê (o dono) | 106 prédios trocados por queda na mediana (p10 48, p90 205, o maior 316); o estado novo sobre o antigo: os golpeados 0,65, os vizinhos até 1/3 do bairro 0,72, de 1/3 a 2/3 0,85, de 2/3 ao bairro 0,97; nenhum mudado além do bairro; nos 4.482 conferidos de 40 quedas, nenhum fora da regra. A prova: o degradê desligado |
 | as explosões da cidade | 0,7 tiradas por queda (a mediana 0, p90 2, o maior 5); nenhuma das que ficaram encostando na faixa ou no núcleo. A prova: o filtro desligado |
-| o custo (no teste, sem as 10 primeiras) | o caminho, 0,8 ms na mediana (p90 2,6, o maior 13,4); o plano inteiro, 37 ms (p90 78, o maior 130); o chão cru, 13 medidas por cidade na mediana (até 31; ~2 ms cada no jogo, ~26 ms) |
-| a chave "todas" (ChaveDaQuedaNaMetropoleTest) | salva e lida de novo, ligada; o arquivo sem ela, desligada; o Rodovias com a chave dá a queda a toda metrópole, sem ela só às sorteadas; nenhum estático mutável no fonte da queda, da planta, do Rodovias e da chave |
+| o custo (no teste, sem as 10 primeiras) | o caminho, 0,9 ms na mediana (p90 2,9, o maior 15,3); o plano inteiro, 40 ms (p90 86, o maior 134); no pior, as 5 cidades mais lentas de cada um medidas de novo (a menor de 3 rodadas: sem a pausa do coletor e as outras threads do build), o caminho 14 ms e o plano 126 ms, contra os tetos do plano (4.9), 50 e 300 ms (desde a revisão; antes o teste aceitava 250 ms no caminho, cinco vezes o teto). O chão cru, pelo teto das células, 300 medidas por cidade na mediana (p10 195, p90 340, o maior 795; eram 13, um canto só a cada 20): a ~2 ms cada no jogo, ~0,6 s na primeira visita de uma cidade sorteada (~1,6 s no pior), uma vez |
+| a chave "todas" (ChaveDaQuedaNaMetropoleTest) | salva e lida de novo, ligada (a chave e a marca do nascimento); o arquivo sem ela, desligada; só liga num mundo novo (a marca, o mundo inicializado e o Rodovias vivo recusam; a prova: a regra de antes, só o Rodovias vivo, ligava no mundo reaberto); o Rodovias com a chave dá a queda a toda metrópole, sem ela só às sorteadas; nenhum estático mutável no fonte da queda, da planta, do Rodovias e da chave |
 
 As prévias (PreviaDaQuedaNaMetropoleTest, os PNG na pasta da variável DEVILSDEN_PREVIAS): 18 quedas dos mundos 11 e 22, 6 de cada
 jeito, de cima (os lotes pela classe, o degradê, o núcleo, os montes, as zonas, o fogo, a linha, D, T, E e S, os destroços do ar, as
@@ -1178,12 +1224,17 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **Uma metrópole SEM a queda mudou (um prédio, uma explosão, a sinalização), ou o ermo e a Frota mudaram:** o dado "tem queda"
   saiu de um canal comum, o passo 6 sorteou algo antes de saber se a cidade tem a queda, ou a extração do desenho cru mexeu num
   desenho. O QuedaNaMetropoleTest (`asOutrasDezenoveFicamIguais`) compara com o hash de antes, tirado no main antes da queda, e o
-  QuedasTest e o FrotaSemAQuedaTest do mod Carros, com o das 940 quedas do ermo e o da Frota.
+  QuedasTest, o FrotaSemAQuedaTest e o AvioesDeAntesTest do mod Carros, com o das 940 quedas do ermo, o da Frota e o dos aviões dos
+  aeroportos e dos teco-tecos das pistas de terra.
 - **O plano da queda mudou sem ninguém mexer nele (outra máquina, outra ordem de chunks):** um Math no lugar do StrictMath, ou uma
   iteração de HashMap decidindo. O QuedaNaMetropoleTest lê o fonte e fixa o hash de 500 planos.
 - **Toda metrópole com a queda num mundo comum, ou nenhuma no mundo de teste:** a chave "todas" do mundo (o arquivo
-  `devilsden_queda_na_metropole` dos dados do overworld). O Rodovias a lê uma vez, quando nasce; por isso o `ligar` recusa (devolve
-  false) depois do primeiro chunk gerado, e a chave só liga num mundo novo.
+  `devilsden_queda_na_metropole` dos dados do overworld, lido no `ServerWorldEvents.LOAD`). O Rodovias a lê uma vez, quando nasce, e
+  marca o nascimento no arquivo; o `ligar` devolve false no mundo com a marca, no mundo já inicializado (o level.dat) e com o Rodovias
+  vivo, e por isso a chave só liga no LOAD de um mundo novo, antes do primeiro chunk. "A chave não foi lida no LOAD do mundo" no log: o
+  Rodovias nasceu sem o LOAD (o registro do evento no `DevilsDenRuinas` sumiu), e a chave ficou desligada.
+- **A cidade da queda com o avião parado num parque sem nada no chão:** a regra do lote aberto (`LOTE_ABERTO`); o `aApiDoPlanoEInteira`
+  confere S.
 - **Uma explosão da cidade dentro do rasgo:** o filtro das explosões (o plano tira as que encostam na faixa ou no núcleo) não rodou.
 
 ## O que conferir antes de mexer

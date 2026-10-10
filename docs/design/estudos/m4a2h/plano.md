@@ -503,7 +503,7 @@ fora do núcleo.)
 | o plano inteiro (com os desenhos crus do caminho escolhido) | 300 ms por cidade sorteada, uma vez | estimativa, a medir na parte a |
 | os desenhos dos prédios cortados | 0,3 s por cidade, espalhados pelos chunks | estimativa, a medir na parte b |
 | o plano do avião | 150 ms por queda | o do ermo: 21,2 ms por queda na conta (doc 13, "Medido", a junção) |
-| o chão cru | **0 medidas** | PM:71, 320 |
+| o chão cru | **0 medidas** | PM:71, 320. ⛑ 10/10/2026: a crítica, 4b, mudou para "algumas dezenas por cidade sorteada, uma vez"; na revisão da parte a, o teto das células de 4 debaixo do eixo e da ponta da asa de baixo, a cada bloco (a lição o-canto-da-celula-e-o-teto-da-coluna), mediu 300 medidas por cidade na mediana e 795 no pior (~0,6 s e ~1,6 s no jogo, a ~2 ms cada, uma vez na primeira visita da cidade sorteada): o doc 08, "Medido" |
 | por chunk | 1 ms a mais | o plano do metrô, ~0,05 ms (doc 11, "Medido") |
 | a sinalização da metrópole | + 20% | 120 a 135 ms hoje (doc 08, "Medido") |
 
@@ -529,6 +529,11 @@ Para não brigar no merge:
 - **O hash de antes:** no começo da parte a, no `main`, tira-se o hash da planta (os prédios, as explosões, as ruas, as reservas), da
   sinalização e de 300 desenhos de 3 metrópoles sem a queda e de 2 vilas, e o dos planos das 940 quedas do ermo e da Frota de uma cidade.
   Ficam como constantes nos testes: é a prova de que as 19 de cada 20 cidades e o ermo não mudam.
+  ⛑ 10/10/2026 (a crítica, 8, conferida na revisão da parte a): também os planos dos aviões dos aeroportos e dos teco-tecos das pistas
+  de terra (o `CenasDosAvioes.destrocado` e o Contexto servem aos três donos), tirados no main com o mod Carros ainda sem mudança: o
+  `AvioesDeAntesTest` do mod Carros. A tabela de quem escreve cada marca, dentro e fora do núcleo, e em que passo, que a crítica pede
+  aqui, ficou no doc 08 ([[../../../arquitetura/08-cidades-e-estradas]], "Quem escreve cada marca"), o documento que as partes b, c e d
+  leem.
 
 **A fatia no jogo** (proposta, entre c e d): depois de b e c juntadas, uma rodada curta (`m4a2h-fatia.txt`) na queda sorteada mais perto
 (achada pelo `/dd metropole quedas` da parte a e alcançada pelo `/dd ir`), a cidade cortada ainda sem o avião, de cima e da rua. Pega
