@@ -26,6 +26,7 @@ import com.devilsden.ruinas.cidade.FaixaDoAviao.Parte;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Classe;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Corte;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Destroco;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole.Jeito;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Plano;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Regras;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -38,7 +39,9 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * teste com a PROVA pela produção (a RegraDoCorte desligada, ou o caminho errado):
  * 1. nada solto (o molde do ArquitetoTest) em todos os golpeados; a prova, o corte depois do desabar;
  * 2. nada pendurado: o balanço (o concreto a 4 e o aço a 6 do apoio, no que o corte piorou), nenhum pedaço fino de pé (menos de 6 de largura
- *    e mais de 16 de alto: a crítica, 5c) e nenhuma parede sozinha mais alta que 12; a prova, o Balanco desligado;
+ *    e mais de 16 de alto: a crítica, 5c) e nenhuma parede sozinha mais alta que 12; a prova, o Balanco desligado; e (a revisão,
+ *    10/10/2026) nenhuma face cortada à faca nos arrasados de mais de 4 andares, em cada jeito (a prova, a fenda desligada no mergulho), e
+ *    o vidro que não segura nada (o passo do vidro não derruba longe do corte mais do que o ruído; a prova, o vidro como apoio);
  * 3. o golpe acha o prédio: a fração dos golpes no ar, medida contra o desenho DEPOIS do estrago (a crítica, 18), e o alto de cada alto
  *    cortado no fundo da faixa (±1); a prova, o alto do sorteio ligado nos golpeados;
  * 4. o mesmo prédio por qualquer caminho: o Rodovias.volume pedido pelo caminho dos Carros (os estacionamentos primeiro) e pelo da
@@ -48,7 +51,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  *    prédio que o corte não arrasa ali; as provas, o núcleo vazio desligado e o núcleo do plano de antes da crítica (o motor a 15 de lado);
  * 7. nenhum baú no ar: todo guardado em cima de um piso firme; a prova, os guardados antes do corte;
  * 8. o fogo sobe: o queimado dos 3 blocos acima das aberturas contra os 3 de baixo, 5 para 1 ou mais, e a maior mancha queimada ligada de
- *    cada fachada abaixo do teto (sem parede inteira preta); a prova, a esfera do PrediosDoAeroporto.queimar;
+ *    cada fachada abaixo do teto (sem parede inteira preta); a prova, a esfera do PrediosDoAeroporto.queimar; e (a revisão, 10/10/2026)
+ *    sem as listras (a borda da laje entre dois andares abertos da face cortada queimada); a prova, a laje como a parede de cima;
  * 9. o custo: o desenho dos golpeados de uma cidade contra o teto do plano (4.9: 0,3 s); a prova, um teto de 1 ms reprova;
  * e a crítica, 1: os rasgos com os andares de cima de pé, por tipo; a prova, a asa como miolo.
  * As medidas saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "Os prédios cortados").
@@ -64,7 +68,7 @@ class CorteDaQuedaTest {
 	/** O que cada golpeado deixou para os testes. */
 	record Medida(int queda, Classe classe, Predio.Tipo tipo, boolean armacao, int soltas, int pendurados, int colunasFinas, int paredesSozinhas,
 			boolean noAr, int colunasDoAlto, int colunasNoFundo, int nucleoCheio, int pocos, int bausNoAr, boolean rasgoDePe, int blocosAntes,
-			int blocosTirados, double ms) {
+			int blocosTirados, double ms, Jeito jeito, boolean daFenda, int colunasAFaca, int altoAFaca) {
 	}
 
 	static final List<Medida> MEDIDAS = new ArrayList<>();
@@ -132,9 +136,74 @@ class CorteDaQuedaTest {
 		int[] finos = Balanco.finos(v, antes);
 		int[] alto = co.classe() == Classe.ALTO_CORTADO ? altoNoFundo(q, co, v) : new int[2];
 		int[] nucleo = nucleo(q, co, antes, v);
+		boolean daFenda = daFenda(co);
+		int[] faca = daFenda ? faca(antes, v) : new int[2];
 		return new Medida(indice, co.classe(), p.tipo(), co.armacao(), soltas(v), Balanco.pendurados(v, antes), finos[0], finos[1],
 				noAr(co, antes), alto[0], alto[1], nucleo[0], nucleo[1], bausNoAr(v, antes, p.tipo() != Predio.Tipo.MURO),
-				co.classe() == Classe.RASGO && rasgoDePe(co, antes, v), solidos(antes), solidos(antes) - solidos(v), ms);
+				co.classe() == Classe.RASGO && rasgoDePe(co, antes, v), solidos(antes), solidos(antes) - solidos(v), ms, q.jeito(), daFenda, faca[0],
+				faca[1]);
+	}
+
+	/** O arrasado de mais de 4 andares (sem o arrasado da asa): o prédio da fenda que abre para cima (a crítica, 5b), em todo jeito. */
+	static boolean daFenda(Corte co) {
+		return co.classe() == Classe.ARRASADO && !co.separado() && co.predio().andares() > Arquiteto.ANDARES_DA_FENDA;
+	}
+
+	/**
+	 * A FACE CORTADA À FACA (a crítica, 5; a revisão, 10/10/2026): {as colunas de pé com mais de 16 de alto (a ALTURA_DO_PEDACO) e ao
+	 * menos 80% do alto de antes do corte, a até 2 (na planta) de uma coluna do corpo que era alta (mais de 16) e ficou arrasada (2 ou
+	 * menos), o maior alto delas}. Os altos sem o entulho solto em cima e sem o vidro (o Balanco.altos). A coluna DO CORPO tinha peça em
+	 * metade ou mais das faixas de andar até o alto dela (⛑ 10/10/2026, a primeira medida: as 10 faces que sobraram no mergulho eram todas o
+	 * poço do elevador com a casinha em cima, o ar-condicionado na fachada ou a laje sozinha, a "coluna alta" de uma peça só).
+	 */
+	static int[] faca(Volume antes, Volume v) {
+		int[] agora = Balanco.altos(v, false);
+		int[] deAntes = Balanco.altos(antes, false);
+		int w = v.largura;
+		int d = v.profundidade;
+		boolean[] doCorpo = new boolean[w * d];
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				int alto = deAntes[z * w + x];
+				int faixas = 0;
+				int cheias = 0;
+				for (int y0 = 1; y0 <= alto; y0 += Arquiteto.A) {
+					faixas++;
+					boolean tem = false;
+					for (int y = y0; y < y0 + Arquiteto.A && y <= alto && !tem; y++) {
+						tem = Balanco.estrutura(antes.em(x, y, z), false);
+					}
+					cheias += tem ? 1 : 0;
+				}
+				doCorpo[z * w + x] = faixas > 0 && cheias * 2 >= faixas;
+			}
+		}
+		int colunas = 0;
+		int maior = 0;
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				int i = z * w + x;
+				if (agora[i] <= Balanco.ALTURA_DO_PEDACO || agora[i] < 0.8 * deAntes[i]) {
+					continue;
+				}
+				boolean junto = false;
+				for (int dx = -2; dx <= 2 && !junto; dx++) {
+					for (int dz = -2; dz <= 2 && !junto; dz++) {
+						int xx = x + dx;
+						int zz = z + dz;
+						if (xx >= 0 && zz >= 0 && xx < w && zz < d) {
+							int j = zz * w + xx;
+							junto = deAntes[j] > Balanco.ALTURA_DO_PEDACO && agora[j] <= 2 && doCorpo[j];
+						}
+					}
+				}
+				if (junto) {
+					colunas++;
+					maior = Math.max(maior, agora[i]);
+				}
+			}
+		}
+		return new int[] {colunas, maior};
 	}
 
 	// ============================================================================================ as contas
@@ -473,6 +542,262 @@ class CorteDaQuedaTest {
 		assertTrue(prova > 0, "sem o Balanco nada ficou pendurado: o teste não prova nada");
 	}
 
+	/** O limite da face cortada à faca: no máximo esta fração dos arrasados de mais de 4 andares, em cada jeito (⚑ a revisão, 10/10/2026). */
+	static final double LIMITE_DA_FACA = 0.03;
+
+	/**
+	 * 2, a face cortada à faca (a crítica, 5; a revisão, 10/10/2026: o mergulho ficava sem a fenda): nos arrasados de mais de 4 andares, em
+	 * cada jeito, quantos ficam com a face (faca); a prova, a fenda desligada, nos do mergulho das quedas guardadas.
+	 */
+	@Test
+	void nadaCortadoAFaca() {
+		Map<Jeito, int[]> porJeito = new java.util.EnumMap<>(Jeito.class);
+		List<String> exemplos = new ArrayList<>();
+		for (Medida m : MEDIDAS) {
+			if (!m.daFenda()) {
+				continue;
+			}
+			int[] c = porJeito.computeIfAbsent(m.jeito(), k -> new int[3]);
+			c[0]++;
+			if (m.colunasAFaca() > 0) {
+				c[1]++;
+				c[2] = Math.max(c[2], m.altoAFaca());
+				if (exemplos.size() < 5) {
+					exemplos.add(m.toString());
+				}
+			}
+		}
+		StringBuilder t = new StringBuilder();
+		porJeito.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d (o maior alto %d); ", k, c[1], c[0], c[2])));
+		// a prova: a fenda desligada no mergulho
+		int pr = 0;
+		int prComFaca = 0;
+		int prMaior = 0;
+		int deHoje = 0;
+		for (Object[] g : golpeados(DO_FOGO)) {
+			Plano q = (Plano) g[0];
+			Corte co = (Corte) g[2];
+			if (q.jeito() != Jeito.MERGULHO || !daFenda(co)) {
+				continue;
+			}
+			Volume[] vs = comRegras(g, EnumSet.of(RegraDoCorte.FENDA));
+			int[] f = faca(vs[1], vs[0]);
+			pr++;
+			prComFaca += f[0] > 0 ? 1 : 0;
+			prMaior = Math.max(prMaior, f[1]);
+			Volume[] hoje = comRegras(g, Set.of());
+			deHoje += faca(hoje[1], hoje[0])[0] > 0 ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a face cortada à faca (a coluna de pé com mais de %d de alto e 80%% do de antes, a até 2 de uma alta "
+				+ "arrasada), nos arrasados de mais de %d andares: %s a prova, a fenda desligada no mergulho, %d de %d (o maior alto %d; com a fenda, %d)%n",
+				Balanco.ALTURA_DO_PEDACO, Arquiteto.ANDARES_DA_FENDA, t, prComFaca, pr, prMaior, deHoje);
+		assertTrue(porJeito.getOrDefault(Jeito.MERGULHO, new int[3])[0] > 20, "poucos arrasados do mergulho: " + t);
+		porJeito.forEach((k, c) -> assertTrue(c[1] <= LIMITE_DA_FACA * c[0], "a face à faca no " + k + ": " + t + exemplos));
+		assertTrue(pr > 5 && prComFaca > LIMITE_DA_FACA * pr * 3, "sem a fenda o mergulho não deixou a face à faca: o teste não prova nada");
+	}
+
+	/** As peças que contam como estrutura na medida do vidro (sem o vidro, o entulho e os guardados). */
+	static boolean daEstrutura(Peca pc) {
+		return pc.solida() && !Arquiteto.vidro(pc) && pc != Peca.ENTULHO && pc != Peca.ENTULHO_LAJE && pc != Peca.BAU && pc != Peca.BARRIL
+				&& pc != Peca.BARRIL_DEITADO;
+	}
+
+	/**
+	 * Perto do que o Plano.em tira: as células a até 'r' (no cubo) de um bloco sólido do desenho de antes do corte que o Plano.em tira (o
+	 * golpe, a fenda fica fora: ela também tira longe da faixa).
+	 */
+	static boolean[] pertoDoCorte(Plano q, Corte co, Volume antes, int r) {
+		Predio p = co.predio();
+		int w = antes.largura;
+		int h = antes.altura;
+		int d = antes.profundidade;
+		int[] marca = new int[w * h * d];
+		for (int y = 1; y < h; y++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					if (antes.em(x, y, z).solida() && q.em(co, p.x0() + x, p.piso() + y, p.z0() + z) != Parte.FORA) {
+						marca[(y * d + z) * w + x] = 1;
+					}
+				}
+			}
+		}
+		// a dilatação do cubo, um eixo de cada vez (a janela de 2r + 1 pela soma corrida)
+		int[][] eixos = {{1, w}, {w, d}, {w * d, h}};
+		for (int[] e : eixos) {
+			int passo = e[0];
+			int n = e[1];
+			int[] saida = new int[marca.length];
+			for (int i0 = 0; i0 < marca.length; i0++) {
+				if ((i0 / passo) % n != 0) {
+					continue;
+				}
+				int soma = 0;
+				for (int k = 0; k < Math.min(n, r); k++) {
+					soma += marca[i0 + k * passo];
+				}
+				for (int k = 0; k < n; k++) {
+					if (k + r < n) {
+						soma += marca[i0 + (k + r) * passo];
+					}
+					if (k - r - 1 >= 0) {
+						soma -= marca[i0 + (k - r - 1) * passo];
+					}
+					saida[i0 + k * passo] = soma > 0 ? 1 : 0;
+				}
+			}
+			marca = saida;
+		}
+		boolean[] perto = new boolean[marca.length];
+		for (int i = 0; i < marca.length; i++) {
+			perto[i] = marca[i] > 0;
+		}
+		return perto;
+	}
+
+	/**
+	 * As peças ligadas ao chão (y 0) pelas seis faces SEM passar pelo vidro: a que não está ligada assim fica pendurada no vidro, e cai pelo
+	 * desabar quando o vidro some (o ar-condicionado e o toldo presos na janela; a física certa, igual no prédio sem golpe).
+	 */
+	static boolean[] ligadasSemVidro(Volume v) {
+		int w = v.largura;
+		int h = v.altura;
+		int d = v.profundidade;
+		boolean[] preso = new boolean[w * h * d];
+		ArrayDeque<int[]> fila = new ArrayDeque<>();
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				if (Balanco.estrutura(v.em(x, 0, z), false)) {
+					preso[z * w + x] = true;
+					fila.add(new int[] {x, 0, z});
+				}
+			}
+		}
+		int[][] viz = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+		while (!fila.isEmpty()) {
+			int[] c = fila.poll();
+			for (int[] n : viz) {
+				int x = c[0] + n[0];
+				int y = c[1] + n[1];
+				int z = c[2] + n[2];
+				if (!v.dentro(x, y, z)) {
+					continue;
+				}
+				int i = (y * d + z) * w + x;
+				if (!preso[i] && Balanco.estrutura(v.em(x, y, z), false)) {
+					preso[i] = true;
+					fila.add(new int[] {x, y, z});
+				}
+			}
+		}
+		return preso;
+	}
+
+	/**
+	 * Os blocos da estrutura que há em 'de' e não em 'em', longe do corte (fora de 'perto'): {os ligados ao chão sem o vidro em 'de' (o que o
+	 * balanço derrubou), os pendurados no vidro em 'de' (o que o desabar derrubou quando o vidro sumiu)}.
+	 */
+	static int[] somem(Volume de, Volume em, boolean[] perto) {
+		boolean[] ligadas = ligadasSemVidro(de);
+		int peloBalanco = 0;
+		int noVidro = 0;
+		for (int y = 1; y < de.altura; y++) {
+			for (int z = 0; z < de.profundidade; z++) {
+				for (int x = 0; x < de.largura; x++) {
+					int i = (y * de.profundidade + z) * de.largura + x;
+					if (perto[i] || !daEstrutura(de.em(x, y, z)) || daEstrutura(em.em(x, y, z))) {
+						continue;
+					}
+					if (ligadas[i]) {
+						peloBalanco++;
+					} else {
+						noVidro++;
+					}
+				}
+			}
+		}
+		return new int[] {peloBalanco, noVidro};
+	}
+
+	/** Longe do corte: a mais de 8 de um bloco que o Plano.em tira. */
+	static final int LONGE_DO_CORTE = 8;
+
+	/**
+	 * 2, o vidro não segura nada (a revisão, 10/10/2026): nos golpeados das quedas guardadas, os blocos da estrutura que o PASSO DO VIDRO
+	 * derruba longe do corte (o desenho sem o passo do vidro contra o pronto), ligados ao chão sem o vidro: o vidro quebrado não pode mudar a
+	 * conta do balanço, e eles ficam no nível do ruído (o sentido inverso: os sorteios do desabar que andam diferente). Os pendurados no
+	 * vidro, que o desabar derruba quando ele some, contam à parte. E, nos prédios sem golpe (o sopro e o bairro), o que a regra do balanço
+	 * marcaria no pronto (o vidro e os telhados da queda, sem o balanço): perto de 0, a mesma regra de pé no vizinho. A prova, o vidro como
+	 * apoio (a regra de antes da revisão), nos dois.
+	 */
+	@Test
+	void oVidroNaoSeguraNada() {
+		int[] hoje = new int[2];
+		int[] ruido = new int[2];
+		int[] prova = new int[2];
+		int[] provaRuido = new int[2];
+		int vistos = 0;
+		int comPerda = 0;
+		int comPerdaNaProva = 0;
+		for (Object[] g : golpeados(DO_FOGO)) {
+			Plano q = (Plano) g[0];
+			Corte co = (Corte) g[2];
+			Volume[] pronto = comRegras(g, Set.of());
+			Volume semVidro = comRegras(g, EnumSet.of(RegraDoCorte.PASSO_DO_VIDRO))[0];
+			Volume apoia = comRegras(g, EnumSet.of(RegraDoCorte.VIDRO_NAO_APOIA))[0];
+			Volume apoiaSemVidro = comRegras(g, EnumSet.of(RegraDoCorte.VIDRO_NAO_APOIA, RegraDoCorte.PASSO_DO_VIDRO))[0];
+			boolean[] perto = pertoDoCorte(q, co, pronto[1], LONGE_DO_CORTE);
+			int[] a = somem(semVidro, pronto[0], perto);
+			int[] b = somem(pronto[0], semVidro, perto);
+			int[] c = somem(apoiaSemVidro, apoia, perto);
+			int[] e = somem(apoia, apoiaSemVidro, perto);
+			for (int k = 0; k < 2; k++) {
+				hoje[k] += a[k];
+				ruido[k] += b[k];
+				prova[k] += c[k];
+				provaRuido[k] += e[k];
+			}
+			vistos++;
+			comPerda += a[0] > 0 ? 1 : 0;
+			comPerdaNaProva += c[0] > 0 ? 1 : 0;
+		}
+		// os prédios sem golpe das mesmas quedas
+		int semGolpe = 0;
+		int marcados = 0;
+		int comMarca = 0;
+		int marcadosNaProva = 0;
+		int comMarcaNaProva = 0;
+		for (Object[] g : GUARDADAS) {
+			Plano q = (Plano) g[0];
+			PlantaDaMetropole pl = (PlantaDaMetropole) g[1];
+			for (Predio p : pl.predios()) {
+				NaQueda nq = Arquiteto.naQueda(q, p);
+				if (nq == null || nq.golpe()) {
+					continue;
+				}
+				List<Volume> etapas = new ArrayList<>();
+				Volume v = Arquiteto.projetar(p, pl.explosoes(), nq, Set.of(), etapas);
+				int n = Balanco.pendurados(v, etapas.get(0));
+				int np = Balanco.pendurados(v, etapas.get(0), true);
+				semGolpe++;
+				marcados += n;
+				comMarca += n > 0 ? 1 : 0;
+				marcadosNaProva += np;
+				comMarcaNaProva += np > 0 ? 1 : 0;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o vidro não segura nada: em %d golpeados, o passo do vidro derruba a mais de %d do que o Plano.em tira %d "
+				+ "blocos da estrutura ligados ao chão sem o vidro (em %d prédios; o ruído, o sentido inverso, %d) e %d pendurados no vidro (o desabar; o "
+				+ "ruído, %d); nos %d prédios sem golpe, a regra do balanço marcaria %d blocos em %d. A prova, o vidro como apoio: %d ligados (em %d "
+				+ "prédios; o ruído, %d) e %d no vidro; sem golpe, %d blocos em %d%n", vistos, LONGE_DO_CORTE, hoje[0], comPerda, ruido[0], hoje[1],
+				ruido[1], semGolpe, marcados, comMarca, prova[0], comPerdaNaProva, provaRuido[0], prova[1], marcadosNaProva, comMarcaNaProva);
+		assertTrue(vistos > 100 && semGolpe > 500, "poucos prédios: " + vistos + ", " + semGolpe);
+		// longe do corte, o passo do vidro não derruba pelo balanço mais do que o ruído e uma folga pequena (20 blocos nos ~500 golpeados)
+		assertTrue(hoje[0] <= ruido[0] + 20, "o passo do vidro derruba longe do corte: " + hoje[0] + " contra o ruído " + ruido[0]);
+		assertTrue(marcados <= 0.01 * marcadosNaProva + 50, "nos prédios sem golpe, a regra do balanço marca: " + marcados);
+		assertTrue(prova[0] > 5 * (provaRuido[0] + 20), "com o vidro como apoio o passo do vidro não derrubou nada: o teste não prova nada");
+		assertTrue(marcadosNaProva > 50 * 5, "com o vidro como apoio nada ficou marcado sem golpe: o teste não prova nada");
+	}
+
 	// ========================================================================================= 3. o golpe acha o prédio
 	@Test
 	void oGolpeAchaOPredio() {
@@ -693,13 +1018,17 @@ class CorteDaQuedaTest {
 	// ================================================================================================ 8. o fogo sobe
 	/**
 	 * Os prédios do fogo e do bairro das 'quantas' primeiras quedas guardadas, desenhados com as regras dadas: {a parte queimada acima das
-	 * aberturas, a de baixo, a maior mancha sobre a fachada, os prédios, as fachadas, as paredes acima, as de baixo}.
+	 * aberturas, a de baixo, a maior mancha sobre a fachada, os prédios, as fachadas, as paredes acima, as de baixo, as bordas de laje
+	 * queimadas entre dois andares abertos (as listras), as bordas assim à vista, os prédios com 4 listras ou mais}.
 	 */
 	static double[] fogo(Set<RegraDoCorte> desligadas, int quantas) {
 		long acima = 0;
 		long paredesAcima = 0;
 		long abaixo = 0;
 		long paredesAbaixo = 0;
+		long listras = 0;
+		long bordas = 0;
+		int listrados = 0;
 		double maiorFracao = 0;
 		int predios = 0;
 		int fachadas = 0;
@@ -718,7 +1047,8 @@ class CorteDaQuedaTest {
 				if (nq == null || !nq.bairro() || Arquiteto.distanciaAoLote(p, q.fogo().x(), q.fogo().z()) > q.fogo().raio() * 1.5 && !nq.golpe()) {
 					continue;
 				}
-				Volume v = Arquiteto.projetar(p, pl.explosoes(), nq, desligadas, null);
+				List<Volume> etapas = new ArrayList<>();
+				Volume v = Arquiteto.projetar(p, pl.explosoes(), nq, desligadas, etapas);
 				predios++;
 				long[] c = acimaEAbaixo(v);
 				acima += c[0];
@@ -729,10 +1059,45 @@ class CorteDaQuedaTest {
 					fachadas++;
 					maiorFracao = Math.max(maiorFracao, f[0] / f[1]);
 				}
+				int[] l = listras(etapas.get(0), v);
+				listras += l[0];
+				bordas += l[1];
+				listrados += l[0] >= 4 ? 1 : 0;
 			}
 		}
 		return new double[] {(double) acima / Math.max(1, paredesAcima), (double) abaixo / Math.max(1, paredesAbaixo), maiorFracao, predios, fachadas,
-				paredesAcima, paredesAbaixo};
+				paredesAcima, paredesAbaixo, listras, bordas, listrados};
+	}
+
+	/**
+	 * As LISTRAS (a revisão, 10/10/2026): {as bordas de laje queimadas, as bordas de laje à vista}. A borda de laje é a peça deitada do
+	 * desenho de antes do corte (a laje, o piso, o telhado) que se vê de fora numa direção, com vão logo embaixo e logo em cima (o andar
+	 * aberto da face cortada); queimada, é a pluma de uma "abertura" sem parede de pé em cima, a listra preta por andar.
+	 */
+	static int[] listras(Volume antes, Volume v) {
+		int[][] dirs = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
+		int queimadas = 0;
+		int bordas = 0;
+		for (int y = 1; y + 1 < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					Peca pc = v.em(x, y, z);
+					if (!Arquiteto.deitada(antes.em(x, y, z)) || !(pc == Peca.QUEIMADO || Arquiteto.deitada(pc))
+							|| !Arquiteto.vao(v.em(x, y - 1, z)) || !Arquiteto.vao(v.em(x, y + 1, z))) {
+						continue;
+					}
+					boolean aVista = false;
+					for (int[] n : dirs) {
+						aVista |= Arquiteto.visivel(v, x, y, z, n[0], n[1]);
+					}
+					if (aVista) {
+						bordas++;
+						queimadas += pc == Peca.QUEIMADO ? 1 : 0;
+					}
+				}
+			}
+		}
+		return new int[] {queimadas, bordas};
 	}
 
 	/**
@@ -854,7 +1219,19 @@ class CorteDaQuedaTest {
 		System.out.printf(Locale.ROOT, "[medida] a prova do fogo: com a esfera, acima %.1f%%, abaixo %.1f%%, a razão %.1f, a maior mancha %.1f%%%n", 100 * e[0],
 				100 * e[1], razaoDaEsfera, 100 * e[2]);
 		assertTrue(razaoDaEsfera < 5, "a esfera passou na razão: o teste não prova nada");
+		// as listras (a revisão, 10/10/2026): a borda da laje entre dois andares abertos da face cortada não é a parede de cima de uma abertura
+		double listras = f[7] / Math.max(1, f[8]);
+		double[] l = fogo(EnumSet.of(RegraDoCorte.ABERTURA_NA_PAREDE), DO_FOGO);
+		double listrasDaProva = l[7] / Math.max(1, l[8]);
+		System.out.printf(Locale.ROOT, "[medida] as listras: %d de %d bordas de laje à vista entre dois andares abertos queimadas (%.1f%%), %d prédios com "
+				+ "4 ou mais; a prova, a laje como a parede de cima da abertura, %d de %d (%.1f%%), %d prédios%n", (long) f[7], (long) f[8], 100 * listras,
+				(int) f[9], (long) l[7], (long) l[8], 100 * listrasDaProva, (int) l[9]);
+		assertTrue(listras <= LIMITE_DAS_LISTRAS, "as bordas de laje queimadas em listras: " + listras);
+		assertTrue(listrasDaProva > 3 * LIMITE_DAS_LISTRAS, "com a laje como parede de cima não houve listras: o teste não prova nada");
 	}
+
+	/** As bordas de laje à vista entre dois andares abertos queimadas: no máximo esta fração (⚑ a revisão, 10/10/2026). */
+	static final double LIMITE_DAS_LISTRAS = 0.05;
 
 	// ==================================================================================================== 9. o custo
 	@Test

@@ -938,11 +938,14 @@ nas fotos da parte e). O código: o `Arquiteto` (o `projetar` com o `NaQueda`, a
     fora de 1 a 4 acima dele e, com armação, o **ferro puxado**: em 30% das colunas de aço que ficaram, o alto dobra no rumo do avião, de 1 a
     3 blocos de viga deitada;
   - **C, o rasgo** e **E, só a asa:** a silhueta varrida; os andares de cima ficam pelo balanço;
-  - **D, o arrasado:** a faixa da fuselagem mais 3 a 6 de cada lado ao piso (a fundação fica); **no de mais de 4 andares, a fenda abre
-    para cima** (a crítica, 5b): dos dois lados da faixa (a linha dentro do lote, da entrada à saída), a quebra sobe a inclinação do
-    desabamento de cada lado (0,5 a 2,5 andares, sorteada) a cada 6 blocos para longe dela, com o ruído; acima dela cai, e o aço fica de 1 a
-    3 acima (o entulho em cima do toco em 40%). As lâminas que sobram, o pedaço fino derruba. O arrasado da asa (o E sem armação) tira o
-    lote do fundo da fenda para cima (a parte a);
+  - **D, o arrasado:** a faixa da fuselagem mais 3 a 6 de cada lado ao piso (a fundação fica); no mergulho, o disco em volta da cratera
+    (a cratera mais o arrasado do mergulho). **No de mais de 4 andares, em todo jeito, a fenda abre para cima** (a crítica, 5b): para longe
+    da beira do arrasado, a quebra sobe a inclinação do desabamento (0,5 a 2,5 andares, sorteada) a cada 6 blocos, com o ruído; acima dela
+    cai, e o aço fica de 1 a 3 acima (o entulho em cima do toco em 40%). A beira: no rasante, a faixa (a linha dentro do lote, da entrada à
+    saída), com uma inclinação de cada lado; no mergulho, o disco, com a inclinação pelo ângulo ao rumo do voo, da de trás à da frente, sem
+    degrau (⛑ 10/10/2026, a revisão: o mergulho ficava sem a fenda, e o disco cortava o prédio como um cilindro do piso ao telhado, com o
+    resto de pé na altura inteira: a face cortada à faca, medida abaixo). As lâminas que sobram, o pedaço fino derruba. O arrasado da asa (o
+    E sem armação) tira o lote do fundo da fenda para cima (a parte a);
   - **P, a parada** (a crítica, 5a): o furo da fuselagem da fachada da entrada até S (o `Plano.em`) e os andares de cima desabados sobre o
     nariz, pelo desabamento de um lado (o `desabarUmLado`): o lado da fachada mais perto de onde a linha entra, a fração do quanto o nariz
     entrou mais 0,1 (de 0,3 a 0,65), a quebra logo acima do furo (a coroa da fuselagem mais 1), a inclinação de 0,5 a 2,5 andares;
@@ -959,15 +962,21 @@ nas fotos da parte e). O código: o `Arquiteto` (o `projetar` com o `NaQueda`, a
     para fora do corte e o entulho no telhado não passam disso; a coluna que já era fina antes do corte (o mastro, a torre da igreja) fica;
   - a **parede sozinha:** o pedaço acima de 8 sem dois por dois de colunas (a parede de 1, o pilar, a chaminé) que não se liga ao resto e
     passa de 12 desce até 8 (a que já era assim antes do corte fica);
-  - o que cai vira entulho como no desabar (um terço, no primeiro bloco firme embaixo).
+  - o que cai vira entulho como no desabar (um terço, no primeiro bloco firme embaixo);
+  - **o vidro não segura nada** (⛑ 10/10/2026, a revisão): nas três contas, o vidro (o inteiro, o quebrado, o fumê) não é apoio, nem
+    caminho na camada, nem pedaço, nem o alto da coluna, no desenho de antes do corte e no de agora; ele mesmo fica ou cai pelo desabar,
+    ligado à moldura. Com o vidro contando, o passo do vidro (que vem antes do balanço) esvaziava janelas longe do corte, e a verga, a borda
+    da laje e a parede que se apoiavam nelas caíam no prédio golpeado e ficavam de pé no vizinho sem golpe (medido abaixo).
 - **O núcleo vazio, sem poço** (a crítica, 2): as colunas do núcleo do plano ficam AR do y 0 para cima, só no lote cujo corte é o
   arrasado (o núcleo do plano só entra na zona do arrasado: a parte a). O chão da coluna é do chão da queda (a parte c).
 - **O fogo nas fachadas, que sobe** (D 6; [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]), só na queda com fogo: as **aberturas**
-  são o vão de cima de cada janela, porta ou buraco com a parede logo acima, que se vê de fora numa direção e tem o vão de dentro atrás
-  (debaixo da marquise e da sacada não conta); de cada uma, a **pluma** de 2 a 6 blocos de parede para cima vira o `QUEIMADO` (o concreto
-  queimado), abrindo 1 a cada 2 até 1 de cada lado (⚑ mais larga, as plumas das janelas vizinhas se juntavam numa parede inteira preta),
-  parando na abertura de cima; a chance, de 90% no centro do fogo a 20% na beira dele; nada embaixo. A borda de cima de 70% dos rasgos,
-  de 2 a 4 queimados; a coroa de 40% dos altos cortados, de 1 a 3 logo abaixo do corte.
+  são o vão de cima de cada janela, porta ou buraco com a parede **de pé** logo acima, que se vê de fora numa direção e tem o vão de dentro
+  atrás (debaixo da marquise e da sacada não conta; ⛑ 10/10/2026, a revisão: a laje, o piso e o telhado não contam como a parede de cima,
+  senão cada andar aberto da face cortada virava uma abertura, e a pluma queimava só a borda da laje, uma listra preta por andar em toda a
+  face; a janela da fachada tem a faixa ou a parede em cima, nunca a laje); de cada uma, a **pluma** de 2 a 6 blocos de parede para cima
+  vira o `QUEIMADO` (o concreto queimado), abrindo 1 a cada 2 até 1 de cada lado (⚑ mais larga, as plumas das janelas vizinhas se
+  juntavam numa parede inteira preta), parando na abertura de cima; a chance, de 90% no centro do fogo a 20% na beira dele; nada embaixo.
+  A borda de cima de 70% dos rasgos, de 2 a 4 queimados; a coroa de 40% dos altos cortados, de 1 a 3 logo abaixo do corte.
 - **O bairro queimado** (D 6; os prédios a até o raio do bairro do centro do fogo, com golpe ou não, sem corte a mais): os telhados de
   telha e os toldos somem em manchas, de 90% perto do fogo a 60% na beira do bairro; as plumas em 60% a 30% das aberturas; o piso logo
   atrás das aberturas queimado em 40% a 20%; o vidro vazio em 80%.
@@ -979,37 +988,46 @@ nas fotos da parte e). O código: o `Arquiteto` (o `projetar` com o `NaQueda`, a
 - **A menor extensão da API da parte a** (dita aqui, porque as partes rodam em paralelo): o `noPlanoDeTraves` do Plano (pacote), o ponto
   no plano de través do voo ou do deslize, a mesma conta do `faixa`; o vidro mede ali a distância à faixa e à linha.
 - **As regras do corte** (`RegraDoCorte`), desligadas só nas provas, nunca no jogo: o corte antes do desabar, o balanço, o alto
-  desligado, o sorteio próprio, o núcleo vazio, os guardados no fim, o fogo que sobe e a asa só casca.
+  desligado, o sorteio próprio, o núcleo vazio, os guardados no fim, o fogo que sobe, a asa só casca, a fenda, o vidro que não apoia, o
+  passo do vidro (desligado só para medir o que ele derruba) e a abertura na parede de pé.
 
-**Medido** (`CorteDaQuedaTest`, 10/10/2026, na conta; sem rodada no jogo): as 500 primeiras quedas dos mundos 11, 22, 33, 44 e 55 do
-FerroviasTest, com a chave "todas" (o relevo de mentira, os aeroportos, o Rodovias de verdade), 6.467 prédios golpeados, desenhados pelo
-caminho do jogo (~146 s); as provas, nos golpeados das 40 primeiras (529). Cada linha com a prova pela produção (a regra desligada):
+**Medido** (`CorteDaQuedaTest`, 10/10/2026, na conta, refeito depois da revisão; sem rodada no jogo): as 500 primeiras quedas dos
+mundos 11, 22, 33, 44 e 55 do FerroviasTest, com a chave "todas" (o relevo de mentira, os aeroportos, o Rodovias de verdade), 6.467
+prédios golpeados, desenhados pelo caminho do jogo (~141 a 155 s); as provas, nos golpeados das 40 primeiras (529). Cada linha com a
+prova pela produção (a regra desligada):
 
 | o quê | medida |
 |---|---|
 | os golpeados | B 1.433, C 599, D 2.056, E 2.337, P 42 |
 | 1. nada solto | 0 peças soltas nos 6.467. A prova: o corte depois do desabar e do balanço, 155 soltas em 20 golpeados |
-| 2. nada pendurado | 0 blocos em balanço (no que o corte piorou), 0 colunas finas de pé, 0 paredes sozinhas. A prova: sem o Balanco, 15.795 blocos pendurados ou finos nos 529 |
-| 3. o golpe acha o prédio | no desenho DEPOIS do estrago e antes do corte (a crítica, 18), 11 golpes no ar de 6.467 (0,2%: B 2, C 1, D 2, E 6); o alto cortado no fundo da faixa (±1; o alto que sobrou entre o corte e a peça do desenho cru logo abaixo dele, o buraco do estrago numa laje fora) em 95,3% das 216.337 colunas de 1.366 altos cortados (o teste pede 90%). A prova: o alto do sorteio ligado nos golpeados, 80,3% |
-| 4. o mesmo prédio por qualquer caminho | 61 prédios de uma cidade da queda (17 golpeados) iguais pelo caminho dos Carros (os estacionamentos primeiro, depois do fim para o começo) e pelo da Construcao, noutra instância, e iguais ao `projetar` com o `NaQueda`. A prova: o corte passado por quem chama (o caminho dos Carros passa null), 33 diferentes |
+| 2. nada pendurado | 0 blocos em balanço (no que o corte piorou), 0 colunas finas de pé, 0 paredes sozinhas. A prova: sem o Balanco, 12.790 blocos pendurados ou finos nos 529 |
+| 2. nada cortado à faca (a revisão) | a coluna de pé com mais de 16 de alto e 80% ou mais do alto de antes, a até 2 de uma coluna do corpo (com peça em metade ou mais das faixas de andar) que passava de 16 e ficou com 2 ou menos, nos arrasados de mais de 4 andares: o mergulho 0 de 272, a grade 1 de 678 (21 de alto), a avenida 0 de 5 (o teste pede até 3% em cada jeito). A prova: a fenda desligada no mergulho, 6 de 10 (até 49 de alto). ⛑ A primeira medida contava como "coluna alta arrasada" o poço do elevador com a casinha em cima, o ar-condicionado da fachada e a laje sozinha: as 10 faces que sobravam no mergulho eram todas assim |
+| 2. o vidro não segura nada (a revisão) | a mais de 8 do que o `Plano.em` tira, o passo do vidro derruba 11 blocos da estrutura ligados ao chão sem o vidro, em 5 dos 529 golpeados, contra o ruído de 10 (o sentido inverso: os sorteios do desabar andam diferente; o teste pede até o ruído mais 20), e 160 pendurados só no vidro (o ar-condicionado, o toldo, a escada, o aço preso na janela), que o desabar derruba quando ele some, como no prédio sem golpe; nos 1.921 prédios sem golpe das 40 quedas, a regra do balanço marcaria 21 blocos em 16. A prova: o vidro como apoio (a regra de antes), 1.668 ligados em 156 prédios (o ruído, 20) e, sem golpe, 6.350 blocos em 590 |
+| 3. o golpe acha o prédio | no desenho DEPOIS do estrago e antes do corte (a crítica, 18), 11 golpes no ar de 6.467 (0,2%: B 2, C 1, D 2, E 6); o alto cortado no fundo da faixa (±1; o alto que sobrou entre o corte e a peça do desenho cru logo abaixo dele, o buraco do estrago numa laje fora) em 95,4% das 216.337 colunas de 1.366 altos cortados (o teste pede 90%). A prova: o alto do sorteio ligado nos golpeados, 80,3% |
+| 4. o mesmo prédio por qualquer caminho | 61 prédios de uma cidade da queda (17 golpeados) iguais pelo caminho dos Carros (os estacionamentos primeiro, depois do fim para o começo) e pelo da Construcao, noutra instância, e iguais ao `projetar` com o `NaQueda`. A prova: o corte passado por quem chama (o caminho dos Carros passa null), 32 diferentes |
 | 5. sem corte, o de hoje | os 300 desenhos do hash de antes iguais pelo `projetar` e pelo `Rodovias.volume`. A prova: o sorteio próprio desligado muda o hash; com a chave, o `Rodovias` acha a queda em 19 dos 300 |
 | 6. o núcleo vazio, sem poço | 0 colunas do núcleo com peça, 0 poços (a coluna esvaziada dentro do corpo, com peça que o corte não tira, cercada em todas as 8 direções a até 6 numa altura de laje), nos 2.056 arrasados. As provas: sem o núcleo vazio, 78 colunas com peça; o núcleo do plano de antes da crítica, 2 (o motor que saiu num prédio, a até 1 da coluna dele), 277 poços em 66 motores |
 | 7. nenhum baú no ar | 0 guardados sem piso firme ou sem teto (a regra do guardar). A prova: os guardados antes do corte, 27 |
-| 8. o fogo sobe | nos 271 prédios do fogo e do bairro das 40 primeiras quedas (901 fachadas), o queimado em 41,3% das paredes nos 3 acima das aberturas e em 1,7% nas 3 abaixo do peitoril (sem as que ficam acima de outra abertura: as janelas empilhadas), a razão 24,8 (o teste pede 5); a maior mancha queimada ligada, 27,5% de uma fachada (o teto, 50%). A prova: a esfera do aeroporto no lugar das plumas, a razão 0,8 e a mancha 61,5% |
-| 9. o custo | o desenho de um golpeado (com as cópias das etapas), 3,4 a 3,7 ms na mediana em duas rodadas (p90 8 a 9, o maior 94 a 123: um hospital); os golpeados de uma cidade, sem as etapas, 43 a 48 ms na mediana (p90 92 a 108, o maior 177 a 229) contra o teto do plano, 300 ms (o teste pede a mediana até 300 e o pior até 600); os prédios sem golpe que a queda muda (o sopro e o bairro: o vidro e o fogo), 32 ms por cidade na mediana, contra 28 ms dos mesmos sem a queda |
+| 8. o fogo sobe | nos 271 prédios do fogo e do bairro das 40 primeiras quedas (892 fachadas), o queimado em 41,7% das paredes nos 3 acima das aberturas e em 1,4% nas 3 abaixo do peitoril (sem as que ficam acima de outra abertura: as janelas empilhadas), a razão 28,8 (o teste pede 5); a maior mancha queimada ligada, 17,0% de uma fachada (o teto, 50%). A prova: a esfera do aeroporto no lugar das plumas, a razão 0,9 e a mancha 61,5% |
+| 8. sem as listras (a revisão) | a borda de laje à vista entre dois andares abertos (a peça deitada do desenho de antes, com vão logo embaixo e logo em cima): 55 de 4.644 queimadas (1,2%: as outras queimas que chegam à laje, a borda de cima do rasgo, a coroa e o piso do bairro, não separadas na medida), 1 prédio com 4 ou mais (o teste pede até 5%). A prova: a laje como a parede de cima da abertura, 1.714 de 4.791 (35,8%), 114 prédios |
+| 9. o custo | o desenho de um golpeado (com as cópias das etapas), 3,4 a 3,7 ms na mediana em duas rodadas (p90 8 a 9, o maior 145 a 151: um hospital); os golpeados de uma cidade, sem as etapas, 45 a 65 ms na mediana (p90 109 a 146, o maior 189 a 267; a máquina ocupada pesa) contra o teto do plano, 300 ms (o teste pede a mediana até 300 e o pior até 600); os prédios sem golpe que a queda muda (o sopro e o bairro: o vidro e o fogo), 39 a 52 ms por cidade na mediana, contra 34 a 47 ms dos mesmos sem a queda |
 | o rasgo com os andares de cima de pé (a crítica, 1) | metade ou mais do que havia acima da caixa do golpe ficou: 465 de 574 rasgos com armação (81,0%; o edifício 327 de 396, a torre 87 de 101, o sobrado 40 de 61); sem armação, 9 de 25. A prova: a asa como miolo, 26 de 45 (57,8%). ⛑ A crítica previa "perto de 0": quando o rasgo vem, a asa daquele lado em geral já quebrou nos prédios de antes, e a fenda não atravessa o corpo inteiro |
-| os blocos tirados por classe (do desenho depois do estrago ao pronto, na mediana) | B 599, C 324, D 824, E 67, P 1.030 (o entulho do desabar e do estado mais baixo do degradê às vezes soma mais do que o corte tira: o p10 do E é −49) |
+| os blocos tirados por classe (do desenho depois do estrago ao pronto, na mediana) | B 581, C 320, D 1.076 (a fenda no mergulho), E 63, P 1.028 (o entulho do desabar e do estado mais baixo do degradê às vezes soma mais do que o corte tira: o p10 do E é −54) |
 
 As prévias (`asFachadas`, os PNG na pasta da variável DEVILSDEN_PREVIAS): 10 quedas, cada golpeado em ordem de τ, visto olhando no
 rumo do avião, em cima o desenho depois do estrago e embaixo o pronto. Conferidas pelo agente em 10/10/2026: o B corta as torres numa
 linha, com o aço para fora e o ferro puxado; o D de mais de 4 andares sai em rampa dos dois lados (a fenda que abre para cima), e a
-torre alta arrasada na base quase some; pela avenida, o E deixa a fenda da asa no térreo de cada lado; o C fica com os andares de cima
-presos no aço; a P desaba do lado da entrada; as plumas sobem das janelas, em riscos curtos. O que lê mal, para a foto no jogo (a parte e):
+torre alta arrasada na base quase some; no mergulho, depois da revisão, a torre de 9 e o edifício de 10 arrasados saem em rampa baixa
+com o aço, e não mais de pé na altura inteira ao lado do disco (as prévias 08 e 09); pela avenida, o E deixa a fenda da asa no térreo de
+cada lado; o C fica com os andares de cima presos no aço; a P desaba do lado da entrada; as plumas sobem das janelas, em riscos curtos. O
+que lê mal, para a foto no jogo (a parte e):
 - **a silhueta do dono** (a parte a escolhe o prédio: o primeiro rasgo elegível) fica no prédio de até 6 andares, e a deriva do jato largo
   (11,3 acima do eixo) passa do telhado quando o eixo está a mais de ~12 do piso: o contorno do avião aparece (a fenda da asa, o furo da
   fuselagem, a fenda da deriva), mas sem o telhado em cima da deriva; e pela avenida o avião bate na fachada quase de raspão (4 a 12° da
   avenida), e o desenho sai esticado. Fica para a integração decidir com as fotos (a escolha é da parte a);
-- **o fogo em toda janela** do prédio no centro do fogo (90%) fica denso de perto, um risco preto acima de cada janela.
+- **o fogo em toda janela** do prédio no centro do fogo (90%) fica denso de perto, um risco preto acima de cada janela; a face cortada
+  não tem mais a listra por andar (a revisão), mas a torre de 9 da prévia 08 ainda mostra uma linha preta de ~6 blocos num andar (uma
+  das queimas que chegam à laje; de qual delas, não separei).
 
 #### O chão, os postes e o mobiliário (M4A2h-c)
 (Vazia: a parte c escreve aqui. O que ela lê: o núcleo, as marcas, os montes, as zonas e os estados forçados, acima.)

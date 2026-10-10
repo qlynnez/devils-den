@@ -22,6 +22,11 @@ import java.util.SplittableRandom;
  * PAREDE_DESCE_ATE. A que já estava assim antes do corte fica.</li>
  * </ul>
  * O que cai vira entulho como no desabar (um terço, no primeiro bloco firme embaixo). Conta pura sobre o Volume.
+ * <p>
+ * O VIDRO NÃO SEGURA NADA (⛑ 10/10/2026, a revisão): nas três contas, o vidro (o inteiro, o quebrado, o fumê) não é apoio, nem caminho,
+ * nem pedaço, nem o alto da coluna, no desenho de antes e no de agora. Com o vidro contando, a verga e a borda da laje que se apoiavam nele
+ * caíam quando o passo do vidro da queda (antes do balanço) o esvaziava, longe do corte, e a mesma verga ficava de pé no prédio vizinho sem
+ * golpe. O vidro mesmo fica ou cai pelo desabar (ligado à moldura).
  */
 final class Balanco {
 	/** O concreto (a parede, a laje, o pilar e o resto) a até 4 do apoio; o aço (a viga, o vergalhão) a até 6 (D 4.2). */
@@ -49,21 +54,35 @@ final class Balanco {
 		return aco(p) ? ACO : CONCRETO;
 	}
 
+	/** O que conta nas contas do Balanco: o bloco sólido, menos o vidro ('vidroApoia' só na prova: a RegraDoCorte.VIDRO_NAO_APOIA desligada). */
+	static boolean estrutura(Peca p, boolean vidroApoia) {
+		return p.solida() && (vidroApoia || !Arquiteto.vidro(p));
+	}
+
 	/**
 	 * A distância de cada bloco sólido ao apoio dele, pela regra pura (o bloco fica se a distância não passa do limite): o desenho de ANTES do
 	 * corte, para a regra do que piorou. No índice do Volume ((y·profundidade + z)·largura + x); 0 onde não há bloco sólido.
 	 */
 	static int[] distancias(Volume v) {
-		return conta(v, null, null);
+		return distancias(v, false);
+	}
+
+	static int[] distancias(Volume v, boolean vidroApoia) {
+		return conta(v, null, null, vidroApoia);
 	}
 
 	/**
-	 * A CONTA, em camadas de baixo para cima. Em cada camada, os APOIOS são os blocos sólidos com o de baixo firme (no y 0, todo bloco
-	 * sólido); a distância é a do caminho mais curto pelos blocos sólidos da camada (quatro vizinhos) até um apoio. O bloco é FIRME se a
-	 * distância não passa do limite dele ('antes' null) ou do maior entre o limite e a distância de antes ('antes': a regra do que o corte
-	 * piorou; quem era vazio antes vale 0). 'firme', se não for null, recebe quem fica. Devolve as distâncias.
+	 * A CONTA, em camadas de baixo para cima. Em cada camada, os APOIOS são os blocos da estrutura (sólidos, sem o vidro) com o de baixo
+	 * firme (no y 0, todo bloco da estrutura); a distância é a do caminho mais curto pelos blocos da estrutura da camada (quatro vizinhos)
+	 * até um apoio. O bloco é FIRME se a distância não passa do limite dele ('antes' null) ou do maior entre o limite e a distância de antes
+	 * ('antes': a regra do que o corte piorou; quem era vazio antes vale 0). 'firme', se não for null, recebe quem fica (o vidro, nunca).
+	 * Devolve as distâncias.
 	 */
 	static int[] conta(Volume v, int[] antes, boolean[] firme) {
+		return conta(v, antes, firme, false);
+	}
+
+	static int[] conta(Volume v, int[] antes, boolean[] firme, boolean vidroApoia) {
 		int w = v.largura;
 		int h = v.altura;
 		int d = v.profundidade;
@@ -77,7 +96,7 @@ final class Balanco {
 			for (int z = 0; z < d; z++) {
 				for (int x = 0; x < w; x++) {
 					int i = base + z * w + x;
-					if (!v.em(x, y, z).solida()) {
+					if (!estrutura(v.em(x, y, z), vidroApoia)) {
 						continue;
 					}
 					if (y == 0 || fica[i - d * w]) {
@@ -100,7 +119,7 @@ final class Balanco {
 						continue;
 					}
 					int j = base + zz * w + xx;
-					if (dist[j] > dc + 1 && v.em(xx, y, zz).solida()) {
+					if (dist[j] > dc + 1 && estrutura(v.em(xx, y, zz), vidroApoia)) {
 						dist[j] = dc + 1;
 						fila[fim++] = zz * w + xx;
 					}
@@ -110,7 +129,7 @@ final class Balanco {
 				for (int x = 0; x < w; x++) {
 					int i = base + z * w + x;
 					Peca p = v.em(x, y, z);
-					if (!p.solida()) {
+					if (!estrutura(p, vidroApoia)) {
 						continue;
 					}
 					int pode = limite(p);
@@ -129,15 +148,16 @@ final class Balanco {
 
 	/**
 	 * O BALANÇO, o PEDAÇO FINO e a PAREDE SOZINHA no desenho 'v', contra o de antes do corte ('antes', do mesmo tamanho), até nada mais cair
-	 * (no máximo VOLTAS voltas). Devolve quantos blocos caíram (quem chama roda o desabar de novo, se caiu algo).
+	 * (no máximo VOLTAS voltas). Devolve quantos blocos caíram (quem chama roda o desabar de novo, se caiu algo). 'vidroApoia' só na prova
+	 * (a RegraDoCorte.VIDRO_NAO_APOIA desligada: o vidro conta como apoio, a regra de antes da revisão); no jogo, false.
 	 */
-	static int aplicar(Volume v, Volume antes, SplittableRandom r) {
-		int[] dAntes = distancias(antes);
-		boolean[] finoAntes = colunasFinas(antes);
-		int[][] pedacosAntes = pedacos(antes);
+	static int aplicar(Volume v, Volume antes, SplittableRandom r, boolean vidroApoia) {
+		int[] dAntes = distancias(antes, vidroApoia);
+		boolean[] finoAntes = colunasFinas(antes, vidroApoia);
+		int[][] pedacosAntes = pedacos(antes, vidroApoia);
 		int caiu = 0;
 		for (int volta = 0; volta < VOLTAS; volta++) {
-			int n = balanco(v, dAntes, r) + pedacoFino(v, finoAntes, r) + paredeSozinha(v, pedacosAntes, r);
+			int n = balanco(v, dAntes, r, vidroApoia) + pedacoFino(v, finoAntes, r, vidroApoia) + paredeSozinha(v, pedacosAntes, r, vidroApoia);
 			caiu += n;
 			if (n == 0) {
 				break;
@@ -147,16 +167,16 @@ final class Balanco {
 	}
 
 	/** O balanço: cai o que não fica pela conta do que piorou. Devolve quantos caíram. */
-	static int balanco(Volume v, int[] dAntes, SplittableRandom r) {
+	static int balanco(Volume v, int[] dAntes, SplittableRandom r, boolean vidroApoia) {
 		boolean[] fica = new boolean[v.largura * v.altura * v.profundidade];
-		conta(v, dAntes, fica);
+		conta(v, dAntes, fica, vidroApoia);
 		boolean[] cai = new boolean[fica.length];
 		int n = 0;
 		for (int y = 1; y < v.altura; y++) {
 			for (int z = 0; z < v.profundidade; z++) {
 				for (int x = 0; x < v.largura; x++) {
 					int i = (y * v.profundidade + z) * v.largura + x;
-					if (v.em(x, y, z).solida() && !fica[i]) {
+					if (estrutura(v.em(x, y, z), vidroApoia) && !fica[i]) {
 						cai[i] = true;
 						n++;
 					}
@@ -171,13 +191,18 @@ final class Balanco {
 
 	/** Quantos blocos o balanço derrubaria (0 no desenho pronto: o teste 2, "nada pendurado"). */
 	static int pendurados(Volume v, Volume antes) {
+		return pendurados(v, antes, false);
+	}
+
+	/** Os pendurados; 'vidroApoia' só na prova (a regra de antes da revisão: o vidro como apoio). */
+	static int pendurados(Volume v, Volume antes, boolean vidroApoia) {
 		boolean[] fica = new boolean[v.largura * v.altura * v.profundidade];
-		conta(v, distancias(antes), fica);
+		conta(v, distancias(antes, vidroApoia), fica, vidroApoia);
 		int n = 0;
 		for (int y = 1; y < v.altura; y++) {
 			for (int z = 0; z < v.profundidade; z++) {
 				for (int x = 0; x < v.largura; x++) {
-					if (v.em(x, y, z).solida() && !fica[(y * v.profundidade + z) * v.largura + x]) {
+					if (estrutura(v.em(x, y, z), vidroApoia) && !fica[(y * v.profundidade + z) * v.largura + x]) {
 						n++;
 					}
 				}
@@ -190,10 +215,10 @@ final class Balanco {
 	 * A BASE LARGA de cada coluna (no índice z·largura + x): a maior altura até onde ela faz parte de um bloco de LARGURA × LARGURA colunas
 	 * (o maior, entre os quadrados que a contêm, do menor alto do quadrado); 0 se nenhum quadrado cabe.
 	 */
-	static int[] baseLarga(Volume v) {
+	static int[] baseLarga(Volume v, boolean vidroApoia) {
 		int w = v.largura;
 		int d = v.profundidade;
-		int[] alto = altos(v);
+		int[] alto = altos(v, vidroApoia);
 		int[] base = new int[w * d];
 		for (int z0 = 0; z0 + LARGURA <= d; z0++) {
 			for (int x0 = 0; x0 + LARGURA <= w; x0++) {
@@ -213,8 +238,8 @@ final class Balanco {
 		return base;
 	}
 
-	/** O alto de cada coluna (o y do bloco sólido mais alto, sem o entulho solto em cima; 0 sem nenhum), no índice z·largura + x. */
-	static int[] altos(Volume v) {
+	/** O alto de cada coluna (o y do bloco da estrutura mais alto, sem o entulho solto em cima; 0 sem nenhum), no índice z·largura + x. */
+	static int[] altos(Volume v, boolean vidroApoia) {
 		int w = v.largura;
 		int d = v.profundidade;
 		int[] alto = new int[w * d];
@@ -222,7 +247,7 @@ final class Balanco {
 			for (int x = 0; x < w; x++) {
 				for (int y = v.altura - 1; y >= 1; y--) {
 					Peca p = v.em(x, y, z);
-					if (p.solida() && p != Peca.ENTULHO && p != Peca.ENTULHO_LAJE) {
+					if (estrutura(p, vidroApoia) && p != Peca.ENTULHO && p != Peca.ENTULHO_LAJE) {
 						alto[z * w + x] = y;
 						break;
 					}
@@ -237,9 +262,9 @@ final class Balanco {
 	 * menos de LARGURA de largura e mais de 16 de alto, do chão ou de cima do bloco largo; o aço que fica para fora do corte e o entulho no
 	 * telhado não passam disso).
 	 */
-	static boolean[] colunasFinas(Volume v) {
-		int[] alto = altos(v);
-		int[] base = baseLarga(v);
+	static boolean[] colunasFinas(Volume v, boolean vidroApoia) {
+		int[] alto = altos(v, vidroApoia);
+		int[] base = baseLarga(v, vidroApoia);
 		boolean[] fina = new boolean[alto.length];
 		for (int i = 0; i < fina.length; i++) {
 			fina[i] = alto[i] - base[i] > ALTURA_DO_PEDACO;
@@ -251,9 +276,9 @@ final class Balanco {
 	 * O pedaço fino (a crítica, 5c): a coluna fina agora, que não era fina antes, cai de uma quebra de 4 a 12 acima da base larga dela para
 	 * cima.
 	 */
-	static int pedacoFino(Volume v, boolean[] finoAntes, SplittableRandom r) {
-		boolean[] fina = colunasFinas(v);
-		int[] base = baseLarga(v);
+	static int pedacoFino(Volume v, boolean[] finoAntes, SplittableRandom r, boolean vidroApoia) {
+		boolean[] fina = colunasFinas(v, vidroApoia);
+		int[] base = baseLarga(v, vidroApoia);
 		int w = v.largura;
 		int h = v.altura;
 		int d = v.profundidade;
@@ -283,7 +308,7 @@ final class Balanco {
 	 * Os pedaços acima de PAREDE_DESCE_ATE (seis faces, só os blocos de y maior): o rótulo de cada bloco (−1 fora), e por rótulo, se é fino
 	 * (nenhum dois por dois de colunas) e o alto.
 	 */
-	static int[][] pedacos(Volume v) {
+	static int[][] pedacos(Volume v, boolean vidroApoia) {
 		int w = v.largura;
 		int h = v.altura;
 		int d = v.profundidade;
@@ -297,7 +322,7 @@ final class Balanco {
 			for (int z = 0; z < d; z++) {
 				for (int x = 0; x < w; x++) {
 					int i = (y * d + z) * w + x;
-					if (rotulo[i] >= 0 || !v.em(x, y, z).solida()) {
+					if (rotulo[i] >= 0 || !estrutura(v.em(x, y, z), vidroApoia)) {
 						continue;
 					}
 					int r = info.size();
@@ -317,7 +342,7 @@ final class Balanco {
 								continue;
 							}
 							int j = (yy * d + zz) * w + xx;
-							if (rotulo[j] < 0 && v.em(xx, yy, zz).solida()) {
+							if (rotulo[j] < 0 && estrutura(v.em(xx, yy, zz), vidroApoia)) {
 								rotulo[j] = r;
 								fila.add(new int[] {xx, yy, zz});
 							}
@@ -349,8 +374,8 @@ final class Balanco {
 	 * As PAREDES NOVAS: os blocos dos pedaços finos (acima de PAREDE_DESCE_ATE) mais altos que PAREDE_SOZINHA que não eram assim antes do
 	 * corte (o pedaço que tem algum bloco que, antes, era de uma parede sozinha fica: o dono aprovou o desenho de antes).
 	 */
-	static boolean[] paredesNovas(Volume v, int[][] deAntes) {
-		int[][] agora = pedacos(v);
+	static boolean[] paredesNovas(Volume v, int[][] deAntes, boolean vidroApoia) {
+		int[][] agora = pedacos(v, vidroApoia);
 		int[] rotulo = agora[0];
 		boolean[] novo = new boolean[agora.length - 1];
 		boolean algum = false;
@@ -380,8 +405,8 @@ final class Balanco {
 	}
 
 	/** A parede sozinha (D 4.2): a parede nova (paredesNovas) cai até PAREDE_DESCE_ATE. */
-	static int paredeSozinha(Volume v, int[][] deAntes, SplittableRandom r) {
-		boolean[] cai = paredesNovas(v, deAntes);
+	static int paredeSozinha(Volume v, int[][] deAntes, SplittableRandom r, boolean vidroApoia) {
+		boolean[] cai = paredesNovas(v, deAntes, vidroApoia);
 		int n = 0;
 		for (boolean c : cai) {
 			n += c ? 1 : 0;
@@ -394,14 +419,14 @@ final class Balanco {
 
 	/** Quantos pedaços finos de pé há (o teste 2): {as colunas finas que não eram, os blocos das paredes sozinhas que não eram}, no desenho. */
 	static int[] finos(Volume v, Volume antes) {
-		boolean[] fina = colunasFinas(v);
-		boolean[] finaAntes = colunasFinas(antes);
+		boolean[] fina = colunasFinas(v, false);
+		boolean[] finaAntes = colunasFinas(antes, false);
 		int colunas = 0;
 		for (int i = 0; i < fina.length; i++) {
 			colunas += fina[i] && !finaAntes[i] ? 1 : 0;
 		}
 		int paredes = 0;
-		for (boolean c : paredesNovas(v, pedacos(antes))) {
+		for (boolean c : paredesNovas(v, pedacos(antes, false), false)) {
 			paredes += c ? 1 : 0;
 		}
 		return new int[] {colunas, paredes};

@@ -1199,11 +1199,18 @@ public final class Arquiteto {
 	 * <li>NUCLEO_VAZIO: as colunas do núcleo do chão ficam AR no lote (desligada: o desenho fica nelas);</li>
 	 * <li>GUARDADOS_NO_FIM: os guardados depois do corte (desligada: antes dele, e o corte tira o piso de baixo);</li>
 	 * <li>FOGO_QUE_SOBE: as plumas das aberturas (desligada: a esfera do PrediosDoAeroporto.queimar no lugar delas);</li>
-	 * <li>ASA_SO_CASCA: a asa e a deriva só pelo cortar (a crítica, 1; desligada: como miolo, o aço também sai, e a fenda separa o prédio).</li>
+	 * <li>ASA_SO_CASCA: a asa e a deriva só pelo cortar (a crítica, 1; desligada: como miolo, o aço também sai, e a fenda separa o prédio);</li>
+	 * <li>FENDA: a fenda que abre para cima no arrasado de mais de 4 andares, em todo jeito (a crítica, 5b; desligada: o arrasado sobe reto do
+	 * piso ao telhado, e o que fica fora dele fica de pé na altura inteira, o prédio cortado à faca);</li>
+	 * <li>VIDRO_NAO_APOIA: o vidro não é apoio nem caminho no Balanco (desligada: o vidro segura a verga e a laje, e o vidro que a queda
+	 * quebra derruba o que se apoiava nele, longe do corte);</li>
+	 * <li>PASSO_DO_VIDRO: o vidro da queda (desligada: o vidro fica o do desenho; só para medir o que o passo do vidro derruba);</li>
+	 * <li>ABERTURA_NA_PAREDE: a abertura do fogo tem parede de pé logo acima (desligada: a laje e o piso também contam, e cada andar aberto
+	 * da face cortada vira uma abertura com a borda da laje queimada, uma listra preta por andar).</li>
 	 * </ul>
 	 */
 	public enum RegraDoCorte { CORTE_ANTES_DO_DESABAR, BALANCO, ALTO_DESLIGADO, SORTEIO_PROPRIO, NUCLEO_VAZIO, GUARDADOS_NO_FIM, FOGO_QUE_SOBE,
-		ASA_SO_CASCA }
+		ASA_SO_CASCA, FENDA, VIDRO_NAO_APOIA, PASSO_DO_VIDRO, ABERTURA_NA_PAREDE }
 
 	/**
 	 * O que a QUEDA DE AVIÃO DENTRO DA METRÓPOLE faz num prédio (M4A2h-b): o plano da queda, o corte do prédio (null: o prédio sem corte, só
@@ -1345,18 +1352,34 @@ public final class Arquiteto {
 		}
 	}
 
+	/** O que fica deitado (a laje, o piso, o telhado, a calçada): a borda dele não é a parede de cima de uma abertura. */
+	static boolean deitada(Peca p) {
+		return switch (p) {
+			case LAJE, LAJE_VIGA_X, LAJE_VIGA_Z, PISO, TELHADO, CALCADA -> true;
+			default -> false;
+		};
+	}
+
 	/**
-	 * As ABERTURAS das paredes de fora (M4A2h-b, o fogo que sobe): o vão de cima de cada janela, porta ou buraco, com a parede logo acima
-	 * dele, que se vê de fora numa direção (nx, nz) e tem o vão de dentro atrás: {x, y, z, nx, nz}. Debaixo da marquise ou da sacada (a
-	 * parede atrás) não conta.
+	 * As ABERTURAS das paredes de fora (M4A2h-b, o fogo que sobe): o vão de cima de cada janela, porta ou buraco, com a parede DE PÉ logo
+	 * acima dele, que se vê de fora numa direção (nx, nz) e tem o vão de dentro atrás: {x, y, z, nx, nz}. Debaixo da marquise ou da sacada (a
+	 * parede atrás) não conta. ⛑ 10/10/2026, a revisão: com a laje e o piso contando como a parede de cima, cada andar aberto da face
+	 * cortada virava uma abertura, e a pluma queimava só a borda da laje (o andar de cima é vão): uma listra preta por andar, em toda a face.
+	 * A janela da fachada tem a faixa ou a parede em cima, nunca a laje (o corpo e a estrutura dos prédios).
 	 */
 	static List<int[]> aberturas(Volume v) {
+		return aberturas(v, false);
+	}
+
+	/** As aberturas; 'lajeConta' só na prova do teste 8 (RegraDoCorte.ABERTURA_NA_PAREDE desligada: a laje e o piso contam). */
+	static List<int[]> aberturas(Volume v, boolean lajeConta) {
 		int[][] dirs = {{0, -1}, {1, 0}, {0, 1}, {-1, 0}};
 		List<int[]> l = new ArrayList<>();
 		for (int y = 1; y + 1 < v.altura; y++) {
 			for (int z = 0; z < v.profundidade; z++) {
 				for (int x = 0; x < v.largura; x++) {
-					if (!vao(v.em(x, y, z)) || !parede(v.em(x, y + 1, z))) {
+					Peca cima = v.em(x, y + 1, z);
+					if (!vao(v.em(x, y, z)) || !parede(cima) || !lajeConta && deitada(cima)) {
 						continue;
 					}
 					for (int[] n : dirs) {
@@ -1465,7 +1488,8 @@ public final class Arquiteto {
 				return;
 			}
 			SplittableRandom q = this.sorteio(C_BALANCO);
-			for (int volta = 0; volta < 4 && Balanco.aplicar(v, antes, q) > 0; volta++) {
+			boolean vidroApoia = !this.liga(RegraDoCorte.VIDRO_NAO_APOIA);
+			for (int volta = 0; volta < 4 && Balanco.aplicar(v, antes, q, vidroApoia) > 0; volta++) {
 				desabar(v, r);
 			}
 		}
@@ -1518,8 +1542,10 @@ public final class Arquiteto {
 			int[] quebraDaFenda = null;
 			if (co.classe() == QuedaNaMetropole.Classe.ALTO_CORTADO) {
 				this.bordaDoAlto(v, parte);
-			} else if (co.classe() == QuedaNaMetropole.Classe.ARRASADO && !co.separado() && this.plano.jeito() != QuedaNaMetropole.Jeito.MERGULHO
-					&& this.p.andares() > ANDARES_DA_FENDA) {
+			} else if (co.classe() == QuedaNaMetropole.Classe.ARRASADO && !co.separado() && this.p.andares() > ANDARES_DA_FENDA
+					&& this.liga(RegraDoCorte.FENDA)) {
+				// em todo jeito: no mergulho, em volta do disco do arrasado (⛑ 10/10/2026, a revisão: sem ela, o mergulho deixava a face
+				// cortada à faca em cerca de metade dos arrasados de mais de 4 andares; o CorteDaQuedaTest.nadaCortadoAFaca)
 				quebraDaFenda = this.fenda(v, parte);
 			}
 			if (!co.silhueta() && co.classe() != QuedaNaMetropole.Classe.ALTO_CORTADO) {
@@ -1644,10 +1670,13 @@ public final class Arquiteto {
 		}
 
 		/**
-		 * A FENDA QUE ABRE PARA CIMA (a crítica, 5b: o arrasado de mais de 4 andares): dos dois lados da faixa do arrasado (a linha dentro do
-		 * lote, da entrada à saída, mais a meia largura do arrasado), a quebra sobe a inclinação de cada lado (0,5 a 2,5 andares) a cada
-		 * LARGURA_DA_QUEBRA blocos para longe dela, com o ruído; acima dela cai, e o aço fica de 1 a 3 acima. As lâminas finas que sobrarem o
-		 * Balanco derruba. Devolve a quebra de cada coluna (0 fora da fenda).
+		 * A FENDA QUE ABRE PARA CIMA (a crítica, 5b: o arrasado de mais de 4 andares, em todo jeito): para longe da beira do arrasado, a
+		 * quebra sobe a inclinação (0,5 a 2,5 andares) a cada LARGURA_DA_QUEBRA blocos, com o ruído; acima dela cai, e o aço fica de 1 a 3
+		 * acima. A beira: no rasante, a faixa do arrasado (a linha dentro do lote, da entrada à saída, mais a meia largura do arrasado), com uma
+		 * inclinação de cada lado; no mergulho, o disco em volta da cratera (o mesmo do Plano.em: a cratera mais o arrasado do mergulho), com a
+		 * inclinação pelo ângulo ao rumo do voo, da de trás à da frente, sem degrau (⛑ 10/10/2026, a revisão: o mergulho ficava de fora, e o
+		 * disco cortava o prédio como um cilindro do piso ao telhado). As lâminas finas que sobrarem o Balanco derruba. Devolve a quebra de
+		 * cada coluna (0 fora da fenda).
 		 */
 		int[] fenda(Volume v, byte[] parte) {
 			int w = v.largura;
@@ -1660,17 +1689,32 @@ public final class Arquiteto {
 			double[] a = this.corte.entrada();
 			double[] b = this.corte.saida();
 			double meia = this.corte.meiaDoArrasado();
+			boolean mergulho = this.plano.jeito() == QuedaNaMetropole.Jeito.MERGULHO;
+			double[] centro = this.plano.planejado();
+			double disco = this.plano.cratera() + this.plano.arrasadoDoMergulho();
+			double[] rumo = this.plano.rumoDoVoo();
 			int[] quebras = new int[w * d];
 			for (int x = 0; x < w; x++) {
 				for (int z = 0; z < d; z++) {
 					double px = this.p.x0() + x + 0.5;
 					double pz = this.p.z0() + z + 0.5;
-					double e = QuedaNaMetropole.distSeg(px, pz, a[0], a[1], b[0], b[1]) - meia;
+					double e;
+					double incl;
+					if (mergulho) {
+						double ox = px - centro[0];
+						double oz = pz - centro[1];
+						double r = Math.sqrt(ox * ox + oz * oz);
+						e = r - disco;
+						double cos = r > 0 ? (ox * rumo[0] + oz * rumo[1]) / r : 0;
+						incl = inclinacao[0] + (inclinacao[1] - inclinacao[0]) * (1 + cos) / 2;
+					} else {
+						e = QuedaNaMetropole.distSeg(px, pz, a[0], a[1], b[0], b[1]) - meia;
+						incl = inclinacao[(b[0] - a[0]) * (pz - a[1]) - (b[1] - a[1]) * (px - a[0]) < 0 ? 0 : 1];
+					}
 					if (e <= 0) {
 						continue;
 					}
-					int lado = (b[0] - a[0]) * (pz - a[1]) - (b[1] - a[1]) * (px - a[0]) < 0 ? 0 : 1;
-					int quebra = (int) Math.max(1, Math.round(1 + inclinacao[lado] * A * e / LARGURA_DA_QUEBRA + (ruido[x][z] - 0.5) * A * 0.8));
+					int quebra = (int) Math.max(1, Math.round(1 + incl * A * e / LARGURA_DA_QUEBRA + (ruido[x][z] - 0.5) * A * 0.8));
 					int aco = 1 + (int) (borda[x][z] * 3);
 					if (quebra + 1 >= h) {
 						continue;
@@ -1766,7 +1810,9 @@ public final class Arquiteto {
 		 * aberturas.
 		 */
 		void fogoEVidro(Volume v) {
-			this.vidro(v);
+			if (this.liga(RegraDoCorte.PASSO_DO_VIDRO)) {
+				this.vidro(v);
+			}
 			QuedaNaMetropole.Fogo f = this.plano.fogo();
 			if (!f.tem()) {
 				return;
@@ -1792,7 +1838,7 @@ public final class Arquiteto {
 			if (this.queda.bairro()) {
 				this.telhados(v, noBairro);
 			}
-			List<int[]> aberturas = aberturas(v);
+			List<int[]> aberturas = aberturas(v, !this.liga(RegraDoCorte.ABERTURA_NA_PAREDE));
 			double chanceDoBairro = this.queda.bairro() ? entre(PLUMAS_DO_BAIRRO, noBairro) : 0;
 			for (int[] a : aberturas) {
 				int wx = this.p.x0() + a[0];
