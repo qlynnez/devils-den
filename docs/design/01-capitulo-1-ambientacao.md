@@ -487,6 +487,9 @@ teste_m4t: 12 quedas em 64 × 64 km), acima da média da chance de antes (~1 a c
 ~1 a cada ~270 km² na média (~220 no teste_m4t, que já tinha mais); o "~170 km²" da opção, na média, pediria ~42% das células (mais
 de três vezes a chance de antes). Fica o dobro até o dono dizer qual dos dois vale.
 
+O dono respondeu no mesmo dia (09/10/2026), à pergunta da trava de coerência: **"~1 a cada 170 km²"** (a opção: vale o número, e
+a chance sobe para chegar a ~170 km² na média, umas 3 vezes as quedas de antes).
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
