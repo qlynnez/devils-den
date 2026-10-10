@@ -537,12 +537,42 @@ public final class Rodovias {
 		return juntas;
 	}
 
-	/** O prédio desenhado inteiro, com o estrago (Arquiteto), feito uma vez e guardado. */
+	/**
+	 * O prédio desenhado inteiro, com o estrago (Arquiteto), feito uma vez e guardado. Desde o M4A2h-b (10/10/2026), com o que a queda de
+	 * avião dentro da metrópole fez nele (o corte, o fogo, o bairro queimado): achado AQUI, antes do computeIfAbsent (a crítica do M4A2h, o
+	 * risco do "desenho decidido por quem pede primeiro"), e não passado por quem chama: as 13 chamadas (a Construcao, as vagas, as
+	 * paleteiras, os aviões, as máquinas, o dev) recebem o mesmo Volume, peça quem pedir primeiro. O guardado refeito depois de a lista
+	 * recomeçar sai igual.
+	 */
 	public Volume volume(Predio p, List<Explosao> explosoes) {
 		if (this.volumes.size() > VOLUMES) {
 			this.volumes.clear();
 		}
-		return this.volumes.computeIfAbsent(p.semente(), chave -> Arquiteto.projetar(p, explosoes));
+		Volume guardado = this.volumes.get(p.semente());
+		if (guardado != null) {
+			return guardado;
+		}
+		// fora do computeIfAbsent dos volumes: a planta da metrópole é de outro mapa (um computeIfAbsent nunca chama outro no mesmo mapa)
+		Arquiteto.NaQueda queda = this.naQueda(p);
+		return this.volumes.computeIfAbsent(p.semente(), chave -> Arquiteto.projetar(p, explosoes, queda));
+	}
+
+	/**
+	 * O que a queda de avião dentro da metrópole faz no prédio (M4A2h-b), ou null: a metrópole cujo círculo tem o meio do lote, o dado "tem
+	 * queda" dela (o nível 0, sem pedir a planta), e só então a queda da planta (o queda(): null nas outras 19 de cada 20 e na sem lugar).
+	 */
+	public Arquiteto.NaQueda naQueda(Predio p) {
+		int x = (p.x0() + p.x1()) / 2;
+		int z = (p.z0() + p.z1()) / 2;
+		for (Povoado m : this.perto(Povoados.Tipo.METROPOLE, x, z, x, z, 0)) {
+			if (QuedaNaMetropole.tem(this.povoados, m, this.regrasDaQueda)) {
+				Arquiteto.NaQueda q = Arquiteto.naQueda(this.plantaDaMetropole(m).queda(), p);
+				if (q != null) {
+					return q;
+				}
+			}
+		}
+		return null;
 	}
 
 	/** A planta da ruína, feita uma vez e guardada. */

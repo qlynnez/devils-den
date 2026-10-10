@@ -382,6 +382,157 @@ class PreviaDaQuedaNaMetropoleTest {
 		return img;
 	}
 
+	// ---------------------------------------------------------------------------- as fachadas (M4A2h-b, 10/10/2026)
+	/** Quantas quedas a vista das fachadas mostra (o plano, 5.3: 10). */
+	static final int FACHADAS = 10;
+
+	/**
+	 * AS FACHADAS DOS PRÉDIOS CORTADOS (a parte b, 10/10/2026): de 10 quedas (as de cima, de cada jeito), cada prédio golpeado em ordem de τ,
+	 * visto de frente olhando no rumo do avião (do lado por onde ele entrou), em cima o desenho depois do estrago (antes do corte) e embaixo o
+	 * pronto (o corte, o fogo, o vidro, o balanço). A cor pela peça (o queimado em preto, o vidro em azul, o aço em ferrugem, o entulho em
+	 * marrom), mais escura quanto mais para dentro.
+	 */
+	@Test
+	void asFachadas() throws IOException {
+		List<Plano> quedas = quedas();
+		// as quedas: as que têm a silhueta do dono (até 2), as outras alternadas pelos jeitos (a 1ª, a 3ª, a 5ª de cada um) e as de
+		// depois, até 10
+		List<Plano> escolhidas = new ArrayList<>();
+		for (Plano q : quedas) {
+			if (escolhidas.size() < 2 && q.cortes().stream().anyMatch(Corte::silhueta)) {
+				escolhidas.add(q);
+			}
+		}
+		Map<Jeito, Integer> n = new EnumMap<>(Jeito.class);
+		for (Plano q : quedas) {
+			int k = n.merge(q.jeito(), 1, Integer::sum);
+			if (k % 2 == 1 && escolhidas.size() < FACHADAS && !escolhidas.contains(q)) {
+				escolhidas.add(q);
+			}
+		}
+		for (Plano q : quedas) {
+			if (escolhidas.size() < FACHADAS && !escolhidas.contains(q)) {
+				escolhidas.add(q);
+			}
+		}
+		int feitas = 0;
+		for (Plano q : escolhidas) {
+			boolean silhueta = q.cortes().stream().anyMatch(Corte::silhueta);
+			String nome = String.format(Locale.ROOT, "queda_fachadas_%02d_%s_%s%s", ++feitas, q.jeito().name().toLowerCase(Locale.ROOT), q.familia(),
+					silhueta ? "_silhueta" : "");
+			ImageIO.write(fachadas(q), "png", pasta().resolve(nome + ".png").toFile());
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prévia das fachadas: %d quedas, em %s%n", feitas, pasta());
+		assertTrue(feitas >= 6, "poucas quedas nas fachadas: " + feitas);
+	}
+
+	static BufferedImage fachadas(Plano q) {
+		PlantaDaMetropole pl = q.cidade().planta;
+		List<Corte> golpes = new ArrayList<>();
+		for (Corte co : q.cortes()) {
+			if (co.classe().golpe()) {
+				golpes.add(co);
+			}
+		}
+		golpes = golpes.subList(0, Math.min(golpes.size(), 16));
+		int esc = 3;
+		List<Volume[]> vs = new ArrayList<>();
+		int largura = 10;
+		int altura = 0;
+		for (Corte co : golpes) {
+			List<Volume> etapas = new ArrayList<>();
+			Volume v = Arquiteto.projetar(co.predio(), pl.explosoes(), Arquiteto.naQueda(q, co.predio()), java.util.Set.of(), etapas);
+			vs.add(new Volume[] {etapas.get(0), v});
+			int[] vista = vista(q, co);
+			largura += (vista[0] != 0 ? v.profundidade : v.largura) * esc + 14;
+			altura = Math.max(altura, v.altura);
+		}
+		int faixa = altura * esc + 34;
+		BufferedImage img = new BufferedImage(Math.max(400, largura), 2 * faixa + 30, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = img.createGraphics();
+		g.setColor(new Color(0xEEF2F8));
+		g.fillRect(0, 0, img.getWidth(), img.getHeight());
+		g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
+		int ox = 10;
+		for (int i = 0; i < golpes.size(); i++) {
+			Corte co = golpes.get(i);
+			int[] vista = vista(q, co);
+			for (int etapa = 0; etapa < 2; etapa++) {
+				Volume v = vs.get(i)[etapa];
+				int oy = etapa * faixa + 20 + (altura - v.altura) * esc;
+				desenharFachada(g, v, vista, ox, oy, esc);
+			}
+			Volume v = vs.get(i)[1];
+			int w = (vista[0] != 0 ? v.profundidade : v.largura) * esc;
+			g.setColor(Color.BLACK);
+			g.drawString(co.classe().letra + (co.silhueta() ? " silhueta" : "") + (co.separado() ? " (da asa)" : ""), ox, 14);
+			g.drawString(co.predio().tipo().name().toLowerCase(Locale.ROOT) + " " + co.predio().andares(), ox, faixa + 14);
+			ox += w + 14;
+		}
+		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+		g.drawString(String.format(Locale.ROOT, "%s, %s: em cima, o desenho depois do estrago; embaixo, o pronto (o rumo do avião entra na folha)", q.jeito(),
+				q.familia()), 6, img.getHeight() - 8);
+		g.dispose();
+		return img;
+	}
+
+	/** A vista do prédio: {dx, dz} do rumo do avião no lote (o eixo mais perto), para onde a vista olha. */
+	static int[] vista(Plano q, Corte co) {
+		double[] f = co.tau() >= q.sToque() ? q.rumoDoDeslize() : q.rumoDoVoo();
+		return Math.abs(f[0]) >= Math.abs(f[1]) ? new int[] {f[0] < 0 ? -1 : 1, 0} : new int[] {0, f[1] < 0 ? -1 : 1};
+	}
+
+	/** A fachada do desenho vista olhando para (dx, dz): a primeira peça sólida de cada raio, mais escura quanto mais para dentro. */
+	static void desenharFachada(Graphics2D g, Volume v, int[] vista, int ox, int oy, int esc) {
+		int dx = vista[0];
+		int dz = vista[1];
+		// a direita de quem olha: (−dz, dx)
+		int largura = dx != 0 ? v.profundidade : v.largura;
+		int fundo = dx != 0 ? v.largura : v.profundidade;
+		for (int u = 0; u < largura; u++) {
+			for (int y = 0; y < v.altura; y++) {
+				Color cor = null;
+				for (int k = 0; k < fundo && cor == null; k++) {
+					int x;
+					int z;
+					if (dx != 0) {
+						x = dx > 0 ? k : v.largura - 1 - k;
+						z = dx > 0 ? u : v.profundidade - 1 - u;
+					} else {
+						z = dz > 0 ? k : v.profundidade - 1 - k;
+						x = dz > 0 ? v.largura - 1 - u : u;
+					}
+					Peca pc = v.em(x, y, z);
+					if (!pc.solida()) {
+						continue;
+					}
+					Color base = corDaPeca(pc);
+					double t = 1 - 0.55 * k / Math.max(1, fundo);
+					cor = new Color((int) (base.getRed() * t), (int) (base.getGreen() * t), (int) (base.getBlue() * t));
+				}
+				if (cor != null) {
+					g.setColor(cor);
+					g.fillRect(ox + u * esc, oy + (v.altura - 1 - y) * esc, esc, esc);
+				}
+			}
+		}
+	}
+
+	static Color corDaPeca(Peca p) {
+		return switch (p) {
+			case QUEIMADO -> new Color(0x1C1A18);
+			case VIDRO_X, VIDRO_Z, VIDRO_FUME -> new Color(0x8CC8F0);
+			case VIDRO_QUEBRADO_X, VIDRO_QUEBRADO_Z -> new Color(0x4C88B0);
+			case VIGA_X, VIGA_Y, VIGA_Z, VERGALHAO -> new Color(0xB0603A);
+			case ENTULHO, ENTULHO_LAJE -> new Color(0x8A6A48);
+			case TELHA, TELHA_N, TELHA_L, TELHA_S, TELHA_O, TELHA_LAJE -> new Color(0xA04030);
+			case LAJE, LAJE_VIGA_X, LAJE_VIGA_Z, PISO, TELHADO, CONCRETO -> new Color(0xA8A8A0);
+			case PILAR, FAIXA -> new Color(0xC8C4B8);
+			case CHAO, CALCADA, BASE -> new Color(0x9A9080);
+			default -> new Color(0xDCD6C8);
+		};
+	}
+
 	// ------------------------------------------------------------------------------------------- a silhueta
 	static BufferedImage silhuetas() {
 		int esc = 6;

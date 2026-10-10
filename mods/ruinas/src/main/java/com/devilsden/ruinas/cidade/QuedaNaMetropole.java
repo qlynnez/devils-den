@@ -3132,6 +3132,16 @@ public final class QuedaNaMetropole {
 			return FaixaDoAviao.fundoEm(m, this.sorteio.variante, this.estado(tau), slh[1]);
 		}
 
+		/**
+		 * O ponto do mundo (x, y, z) no plano de través da linha (M4A2h-b, 10/10/2026: a parte b mede ali a distância do vidro à faixa e o lado
+		 * da fenda do arrasado; a menor extensão da API): {s, l, h} no VOO (o segmento 0: s de E, l para a direita, h para cima, desfeita a
+		 * rolagem) ou no DESLIZE (o segmento 1: h a partir do eixo no chão), ou null fora do segmento (com 'folga' blocos além das pontas). É a
+		 * mesma conta do faixa(...).
+		 */
+		double[] noPlanoDeTraves(int segmento, double x, double y, double z, double folga) {
+			return segmento == 0 ? this.caminho.noVoo(x, y, z, folga) : this.caminho.noDeslize(x, y, z, this.sorteio.medidas.raio(), folga);
+		}
+
 		/** Os estilhaços do mergulho: {x, y, z, raio}. */
 		public List<double[]> estilhacos() {
 			return Collections.unmodifiableList(this.estilhacos);
