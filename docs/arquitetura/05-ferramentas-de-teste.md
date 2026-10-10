@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 10/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -411,6 +411,21 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     `saida/NOME/rotatoria_contagem.json`: por cidade, a ilha, o anel e a calçada, o centro (o tipo, o estrago, a frente, o
     piso), os objetos por estado, as placas e as faixas das bocas, os carros do anel e os acessos do metrô da praça; e os
     totais (os centros por tipo, as placas, as faixas, os carros, os acessos).
+- A queda de avião dentro das metrópoles (desde o M4A2h-a, 10/10/2026, em IrNaQuedaDaMetropole; ver [[08-cidades-e-estradas]], "A
+  queda de avião dentro da metrópole"):
+  - `/dd metropole quedas RAIO NOME [caminho]`: as metrópoles SORTEADAS para a queda a até RAIO blocos (de 64 a 64.000; a caixa de
+    lado 2 × RAIO em volta de quem chamou), só pelo dado (a semente da cidade com o sal da queda: milissegundos, sem gerar nada nem
+    fazer planta), em `saida/NOME/quedas_nas_metropoles.json`: a caixa, a chave "todas" do mundo e a chance, as metrópoles da caixa, as
+    sorteadas e, de cada uma, o centro, o raio, o dado, o metrô, o aeroporto e a distância. Com "caminho", a planta de cada sorteada
+    (a planta inteira, na thread do servidor; sem medida no jogo ainda: a do M3c3, a primeira vez que a câmera chega perto de uma
+    metrópole, foi de ~5,4 s com a planta e o terreno em volta, [[08-cidades-e-estradas]]) e o resumo do caminho da queda: o jeito (e o sorteado), a família, os tonéis, se é do aeroporto, o
+    lugar de D, a tentativa, D, T, E e S, onde parou, a descida, o voo, o deslize até S, o primeiro toque acima da rua, os prédios por
+    classe (A a E e P), a silhueta, a cauda, o fogo, os estados trocados do degradê, as explosões tiradas, os montes, os destroços do
+    ar, as medidas do chão cru, o tempo; e as achadas, as sem lugar e os motivos das recusas da caixa (o plano de cada sorteada vem do
+    `quedaSorteada()` da planta, com o sem lugar; desde a segunda revisão da parte a, 10/10/2026, o `queda()` é null nele, o contrato
+    das partes b, c e d). O chat diz o resumo e se a chave
+    "todas" está ligada no mundo (ela passa por cima do dado: aí toda metrópole da caixa é sorteada). O número exato de sorteadas de
+    uma caixa é a trava de coerência do roteiro da parte e (a mesma conta, pela semente do jogo).
 - O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
     dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a

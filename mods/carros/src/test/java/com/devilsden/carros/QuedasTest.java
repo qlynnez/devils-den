@@ -1413,4 +1413,34 @@ class QuedasTest {
 		assertTrue(diferente);
 		Quedas.esquecer();
 	}
+
+	/**
+	 * O HASH DE ANTES DO M4A2h (10/10/2026; o plano do M4A2h, 5.1, e a crítica, 8): os planos das 940 quedas do ermo deste teste (as 57 do mundo
+	 * 11 e as 883 do mundo vazio, no relevo, no suave e no serrilhado: docs/arquitetura/13-os-avioes.md, "Medido", a junção), tirados no main
+	 * antes de qualquer mudança da queda na metrópole: a queda, o avião, as seções, as peças, os miúdos, os fogos, as células e os montes
+	 * (HashDeAntes, das Ruínas). A queda na metrópole não pode mudar o ermo (a parte d do M4A2h, teste 8).
+	 */
+	static final long HASH_DOS_PLANOS_DE_ANTES = 0xC8EF658C126AC1E1L;
+
+	/** O hash dos planos, na ordem. */
+	static long hashDosPlanos(List<Quedas.Plano> planos) {
+		long[] partes = new long[planos.size()];
+		for (int i = 0; i < planos.size(); i++) {
+			Quedas.Plano pl = planos.get(i);
+			partes[i] = com.devilsden.ruinas.cidade.HashDeAntes.hash(pl.queda(), pl.queda().semente(), pl.avioes().avioes(), pl.avioes().secoes(),
+					pl.avioes().pecas(), pl.avioes().miudos(), pl.avioes().fogos(), pl.avioes().celulas(), pl.montes());
+		}
+		return com.devilsden.ruinas.cidade.HashDeAntes.hash(partes);
+	}
+
+	@Test
+	void osPlanosDoErmoSaoOsDeAntes() {
+		long h = hashDosPlanos(PLANOS);
+		System.out.printf(Locale.ROOT, "[medida] o hash dos planos das %d quedas do ermo: 0x%016XL (o de antes do M4A2h: 0x%016XL)%n", PLANOS.size(), h,
+				HASH_DOS_PLANOS_DE_ANTES);
+		assertEquals(940, PLANOS.size(), "as quedas do ermo deste teste mudaram");
+		assertEquals(HASH_DOS_PLANOS_DE_ANTES, h, "os planos das quedas do ermo mudaram");
+		// a prova: os mesmos planos sem o último dão outro hash
+		assertTrue(hashDosPlanos(PLANOS.subList(0, PLANOS.size() - 1)) != h);
+	}
 }
