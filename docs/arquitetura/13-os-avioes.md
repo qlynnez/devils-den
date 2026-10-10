@@ -1826,8 +1826,14 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
   (`QuedaNaMetropole.Plano.variante`: a faixa é o avião), D3, e a do fogo para o que fica dentro dele (`noFogo`: o queimado, a cor
   desbotada, sem vidro). A cena pelo jeito do plano: os RASANTES (pela grade, pela avenida e a parada no prédio) e o MERGULHO (o nariz
   cravado; quando a cauda do plano é a de pé, "o que caiu do céu", a cauda para cima: `CenasDasQuedas.cravado` e `caiuDoCeu`, que
-  passaram a ler um `CenasDasQuedas.Lugar`: o do ermo, `doErmo`, e o da cidade, com os pontos de impacto das Ruínas); o que não cabe
-  vai para a SAÍDA (o destroçado na ordem da cidade, e senão só as peças e os miúdos).
+  passaram a ler um `CenasDasQuedas.Lugar`: o do ermo, `doErmo`, e o da cidade, `lugarDoMergulho`, com os pontos de impacto das
+  Ruínas; a cauda de pé tenta à frente da cratera, depois em D, o destroço principal planejado, e na meia cratera,
+  `PRINCIPAIS_DA_CAUDA`); o que não cabe vai para a SAÍDA (o destroçado na ordem da cidade; no mergulho do nariz cravado, o NARIZ
+  CRAVADO SEM A FRAÇÃO DO RESTO, `cravadoSemOResto`, o jeito `cravado_sem_o_resto`; e senão só as peças e os miúdos). ⛑ 10/10/2026, a
+  segunda revisão: o mergulho caía em só as peças em 16 de 21 quedas, sem nenhuma seção do avião; o nariz cravava em 11 de 13, mas a
+  cena saía por "nariz_sem_o_resto" (de 0 a 5 seções do resto no campo à frente, cujos lotes arrasados ainda são telhado sem a parte b),
+  e a cauda de pé só à frente da cratera achava os 3 apoios em 1 de 8 (o "chão mole" do nariz é a face de baixo dele contra a cratera
+  em degraus de 1 bloco: no ermo, o ChaoDaQueda cava um buraco de fundo plano para o nariz; aqui, 2 de 13 narizes não acham lugar).
 - **A ordem da cidade** (a crítica, 7; `QuedasNaMetropole.ordem`, na escala u: 0 em T, 1 em S): o nariz de 0,92 a 1, contra a última
   fachada, NADA DELE ALÉM DE S (o pedaço do nariz que não cabe inteiro vai seção a seção pelo MEIO dele, só com passos para trás,
   `PASSOS_DO_NARIZ`); o pedaço do tonel da asa de 0,8 a 0,95, com as asas que ficaram presas até S, e, COM FOGO, a seção TONEL_ASA NO
@@ -1851,6 +1857,14 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
   pedaços (`PEDACOS`, por família); pela avenida, o partido em S (de 0,75 a 0,95,
   girados de 3 a 10 graus). O destroçado ganhou a ordem como parâmetro (`CenasDosAvioes.destrocado` com a ordem; a de sempre,
   `ORDEM_DE_SEMPRE`, no aeroporto e no ermo).
+- **A ordem do chão posta** (⛑ 10/10/2026, a segunda revisão; `CenaDaCidade.cabeNaOrdem`, nos dois jeitos, a grade e o partido): toda
+  seção da cauda do chão (a cauda, a deriva, os profundores) fica ATRÁS DO MEIO DE TODA SEÇÃO DA FUSELAGEM POSTA (o nariz e os tonéis;
+  pela avenida, a cauda saía do sorteio cru de 0,75 a 0,9, sem saber onde os pedaços ficaram, e caía na frente de uma seção deles em 8
+  de 43 rasantes, uma na frente do nariz); e nenhum tonel (TONEL e TONEL_ASA) com o meio na frente do meio do nariz posto além de
+  `FOLGA_DO_NARIZ` (meio bloco, o deslize do grupo): as seções de trás do pedaço do nariz posto seção a seção SEGUEM O RECUO DO NARIZ, o
+  fim de cada pedaço sai das seções que ficaram, e o lugar que deixaria um tonel na frente do nariz ou a cauda na frente da fuselagem é
+  recusado ("metropole_fora_da_ordem"; antes, o nariz recuava sozinho nos `PASSOS_DO_NARIZ` e um tonel ficava até 9 blocos na frente
+  dele, em 3 de 70).
 - **A cauda:** a do plano (as chances das Ruínas, 45/30/25). A de pé e a presa tentam `CAUDA_TENTATIVAS` lugares (a primeira com os
   profundores; as outras sem eles, soltos ao lado: o grupo inteiro é largo demais para o sulco e o lote), girada até `GIRO_DA_CAUDA` do
   rumo; a presa pelos 3 pontos de baixo na laje que ficou (o andar do prédio, no contexto), com os 3 apoios a até 0,05 dela
@@ -1860,7 +1874,8 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
   pende sobre o monte, o lote de pé ou o que a conta não sabe sai do lote (⛑ a revisão: o `peloDesenho` mede o vão contra a altura do
   obstáculo, e a peça com a beirada sobre o monte ficava a um bloco da rua de verdade). As cenas do aeroporto e do ermo ficam como estão.
 - **As regras da prova** (`QuedasNaMetropole.Regra`, o molde do `QuedaNaMetropole.Regras`: só os testes as desligam): `NARIZ_ATE_S`,
-  `TONEL_NO_FOGO` e `RASTRO_NO_CORTE`; desligada, a conta de antes da revisão.
+  `TONEL_NO_FOGO` e `RASTRO_NO_CORTE` (a primeira revisão); `JOGADOS_VARRIDOS`, `CAUDA_ATRAS`, `NARIZ_NA_FRENTE` e
+  `MERGULHO_NA_CIDADE` (a segunda); desligada, a conta de antes da revisão dela.
 - **O chão** (`ChaoDaMetropole`, filho do `ChaoDosAvioes`; a crítica, 2 e 8): UMA ALTURA POR COLUNA, só onde a conta a sabe:
   - no NÚCLEO, o topo da conta (`QuedaNaMetropole.Plano.topo`: a parte c escreve o mesmo);
   - no lote do ARRASADO (a máscara das peças, `naMascara`), o bloco firme mais alto do desenho do prédio (o `Rodovias.volume`, o mesmo da
@@ -1883,10 +1898,16 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
   (a Frota, a rotatória, as vagas, a frente dos prédios, as paleteiras) sai todo veículo com o meio ou uma célula no núcleo, num monte,
   no voo baixo ou na asa baixa, ou encostado (a FOLGA) no avião ou num jogado (`QuedasNaMetropole.engole`). O `NoPoste` só deixa o carro
   batido no poste que a queda deixa batido, e o `NaCalcada` não estaciona moto nem bicicleta na calçada que a queda engole.
-- **Os jogados** (o plano, 4.8): dos carros que a queda tirou da Frota, o sorteio manda 60% voltarem (o sal `0xCA77_0019`), e voltam os
-  que acham lugar (a rua da cidade ao lado do sulco é estreita: "Medido"): o que estava a até 12 da PONTA DO NARIZ POSTO (ao longo da
-  linha), empurrado na frente dele (de 0 a 4 da ponta, no rumo do deslize; sem o nariz no chão, de S); os outros, jogados de lado (de 2 a
-  10 além da faixa da fuselagem, do lado de onde estavam), girados de 30 a 150 graus; capotados 35%, de lado 35% e na diagonal 15% (de
+- **Os jogados** (o plano, 4.8): dos carros que a queda tirou da Frota, só os que o AVIÃO VARREU (`varrido`: o meio ou uma célula no
+  núcleo, no voo baixo ou na asa baixa; o que está só num monte, o do alto cortado no voo ou o do arrasado, some debaixo do entulho), e
+  deles o sorteio manda 60% voltarem (o sal `0xCA77_0019`); voltam os que acham lugar (a rua da cidade ao lado do sulco é estreita:
+  "Medido"): o que estava a até 12 da PONTA DO NARIZ POSTO (ao longo da linha), empurrado na frente dele (de 0 a 4 da ponta, no rumo do
+  deslize; sem o nariz no chão, de S); os outros, JOGADOS DE LADO AO LADO DE ONDE ESTAVAM (um pouco adiante, ao longo da linha:
+  `Linha.naLinha` e `pontoNaLinha`, antes de T pela reta do voo), do lado deles, de 2 a 10 além da faixa da fuselagem ou, o de debaixo
+  da asa (já fora dela), além de onde estava (a crítica, 11: "empurrado para fora"), girados de 30 a 150 graus. ⛑ 10/10/2026, a segunda
+  revisão: o jogado de lado ia pelo u da linha travado em T, e o carro tirado antes de T (119 de 387, quase todos dos montes dos altos
+  cortados no voo) voltava ao lado de T: 10 dos 112 jogados a mais de 30 blocos do lugar do carro, até 172. Capotados 35%, de lado 35%
+  e na diagonal 15% (de
   lado, sem o apoio), de rodas 15%, com os amassados pesados; o ônibus tombado. Dentro do fogo, o QUEIMADO BARATO (sem arte nova: a cor
   desbotada pelo calor, a ferrugem 3, sem vidro, sem pneu), decidido pelo lugar onde ele fica. Cada um tenta os lugares da faixa dele
   (`LUGARES_NA_FRENTE`, `LUGARES_DE_LADO`) e 6 passos em volta de cada; nunca no núcleo nem num monte; o que não cabe some debaixo do
@@ -1918,56 +1939,72 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
 ### Medido (na conta, 10/10/2026: o QuedasNaMetropoleTest, o mundo 11 das Ruínas com a chave, sem as partes b e c)
 No mundo 11 do relevo de mentira das Ruínas (o do HashDeAntes: os povoados com os vulcões, o Rodovias de verdade) com a CHAVE (toda
 metrópole com a queda: 115 quedas, de todos os jeitos e famílias). Os números de antes da parte b (o desenho dos prédios sem o corte) e da
-c (sem as obras); os da revisão do mesmo dia (o build inteiro dela), e entre parênteses os de antes da revisão.
-- **Os jeitos:** 89 rasantes postos pela cena (pela grade 41, pela avenida 40, a parada no prédio 8); o mergulho, 3 (o nariz cravado 2, a
-  cauda para cima 1); a saída, 23 (o destroçado 2, só as peças 21: quase todas mergulhos, o nariz sem o resto).
-- **As seções:** nos 89 rasantes, 543 postas de 1.264 pedidas (antes, 491 de 1.272); por papel (e em quantas quedas): o nariz 70 (70), os
-  tonéis 179 (83), o tonel da asa 37 (37; antes, 25), os motores 140 (81), a cauda 43 (43; antes, 17), a deriva 17 (17), os profundores
-  43 (34), a asa de fora 9 (9), a de dentro 5 (5). ⚠ As asas quase nunca cabem: sem a parte b, a faixa delas (os lotes arrasados) ainda
-  tem os telhados, que não são chão.
-- **O contrato:** 94 quedas com seções, 2.321 objetos (as seções, as peças e os jogados): um dono por célula, o bloco do meio, nenhuma
-  listra, nada encostado, o ponto mais baixo de cada grupo a até 0,03 do chão de verdade (o tirado no teste, sem o ChaoDaMetropole) e a
-  face de baixo a até 0,85, só sobre colunas que a conta sabe; nenhuma célula dentro de bloco sólido de prédio de pé (441 objetos com o
-  meio num lote).
+c (sem as obras); os da segunda revisão do mesmo dia (o build inteiro dela), e entre parênteses os de antes, quando mudaram.
+- **Os jeitos:** 89 rasantes postos pela cena (pela grade 41, pela avenida 40, a parada no prédio 8); o mergulho, 21: pela cena do plano
+  14 (o nariz cravado 2, o nariz cravado sem a fração do resto 8, a cauda de pé 4), o destroçado 1, só as peças 6 (o caiu do céu sem os 3
+  apoios em 4, o nariz sem lugar na cratera em 2); antes da segunda revisão, 3 pela cena e 16 em só as peças. As seções do avião em
+  cada uma (com as peças do ar): o nariz cravado 3 e 7, sem a fração do resto de 1 a 3, a cauda de pé de 3 a 5, só as peças 0. A prova
+  (a `Regra.MERGULHO_NA_CIDADE` desligada): 3 de 21 pela cena.
+- **As seções:** nos 89 rasantes, 552 postas de 1.264 pedidas (na primeira revisão, 543; antes dela, 491 de 1.272); por papel (e em
+  quantas quedas): o nariz 70 (70), os tonéis 178 (83), o tonel da asa 36 (36), os motores 137 (81), a cauda 54 (54; na primeira revisão,
+  43; antes dela, 17), a deriva 20 (20), os profundores 44 (37), a asa de fora 8 (7), a de dentro 5 (5). ⚠ As asas quase nunca cabem: sem
+  a parte b, a faixa delas (os lotes arrasados) ainda tem os telhados, que não são chão.
+- **O contrato:** 104 quedas com seções (antes da segunda revisão, 94: os mergulhos), 2.316 objetos (as seções, as peças e os jogados):
+  um dono por célula, o bloco do meio, nenhuma listra, nada encostado, o ponto mais baixo de cada grupo a até 0,03 do chão de verdade (o
+  tirado no teste, sem o ChaoDaMetropole) e a face de baixo a até 0,85, só sobre colunas que a conta sabe; nenhuma célula dentro de bloco
+  sólido de prédio de pé (410 objetos com o meio num lote).
 - **A ordem da cidade** (pelo meio de onde cada seção ficou): nenhuma seção do chão antes de T; o nariz em 79 rasantes, o meio mais à
   frente do pedaço dele a 8 blocos ATRÁS de S no máximo (a mediana, 14; antes, até 14 além de S); cada pedaço na faixa dele, ou empurrado
-  pelo da frente (190 pedaços); 132 motores do chão de 0,85 a 1,15; 18 caudas do chão na faixa ou atrás do último pedaço; 17 peças do
-  ar, cada uma a até a busca (5) do ponto onde o acontecimento dela a deixa cair. As provas: a ordem do destroçado de sempre (as 15
-  primeiras quedas) reprova; o último pedaço e a cauda levados para T reprovam; sem a `Regra.NARIZ_ATE_S`, 6 seções do nariz além de S
-  em 80 quedas refeitas; e, conferido à mão, o u posto velho de volta no código dá 21 problemas (os pedaços e a cauda em T, vãos de 50
-  a 124 blocos até o da frente).
-- **O tonel da asa no fogo:** 32 rasantes com fogo e o tonel no chão; 17 a até meio raio do centro, 30 dentro do fogo (antes, 21, com 6
-  fora do raio e 16 além de meio raio); os 15 além de meio raio, todos pela ordem (o nariz até S, ou onde ele coube, na frente do tonel:
-  "O que o dono decide"); a distância sobre o raio, mediana 0,44. A prova (o sorteio de antes, `TONEL_NO_FOGO` desligada): 5 de 32 longe.
+  pelo da frente (188 pedaços); 130 motores do chão de 0,85 a 1,15; 17 caudas do chão pela grade na faixa ou atrás do último pedaço; 15
+  peças do ar, cada uma a até a busca (5) do ponto onde o acontecimento dela a deixa cair; nos dois jeitos, nenhuma seção da cauda na
+  frente do meio de uma seção da fuselagem posta e nenhum tonel na frente do nariz (a ordem do chão posta). As provas: a ordem do
+  destroçado de sempre (as 15 primeiras quedas) reprova; o último pedaço e a cauda levados para T reprovam; sem a `Regra.NARIZ_ATE_S`, 6
+  seções do nariz além de S em 80 quedas refeitas; com o sorteio cru da cauda do partido (`CAUDA_ATRAS` desligada), 23 seções da cauda
+  na frente da fuselagem em 40 quedas pela avenida; sem a `NARIZ_NA_FRENTE`, 3 tonéis na frente do nariz em 80 quedas; e, conferido à
+  mão, o u posto velho de volta no código dá 21 problemas (os pedaços e a cauda em T, vãos de 50 a 124 blocos até o da frente).
+- **O tonel da asa no fogo:** 31 rasantes com fogo e o tonel no chão; 16 a até meio raio do centro, 29 dentro do fogo (antes da primeira
+  revisão, 21, com 6 fora do raio e 16 além de meio raio); os 15 além de meio raio, todos pela ordem (o nariz até S, ou onde ele coube,
+  na frente do tonel: "O que o dono decide"); a distância sobre o raio, mediana 0,44. A prova (o sorteio de antes, `TONEL_NO_FOGO`
+  desligada): 5 de 31 longe.
 - **O rastro dos rasgos** (a crítica, 13): 125 rasgos nos rasantes postos, 101 (81%) com o rastro visto pelo furo (a busca pelo ar e pelo
-  que o corte abre, debaixo do furo); dos 582 objetos dentro dos prédios deles, 570 (98%) vistos. As provas: sem a máscara do corte, 216
-  de 301 vistos (72%); sem o rastro, nenhum rasgo com ele.
-- **A cauda** (a do plano → a posta): a deitada, 24 deitadas e 23 sem lugar; a de pé, 6 de pé, 25 deitadas e 18 sem lugar; a presa, 0
-  presas, 14 deitadas e 5 sem lugar (sem a laje cortada da parte b: a pendência `PRESA_ESPERA_A_PARTE_B`). Nos rasantes, a seção da cauda
-  em 43 de 89 (48%; antes, 17 de 90), a de pé posta em 5 das 38 que o plano pede de pé ("O que o dono decide"). A prova dos 3 apoios: 22
-  caudas no chão seguram pelos 3 apoios, e nenhuma com a laje 0,25 abaixo.
-- **Os jogados:** 112 dos 387 carros tirados voltam (29%; antes, 57, 15%; o sorteio pede 60%, e o resto não acha lugar: 5.346 recusas
-  "jogado_sem_chao", o lote de pé, e 1.783 "jogado_sem_apoio"); 6 empurrados na frente do nariz posto, a até 0 a 4 da ponta; capotados 35,
-  de lado 59 (com a diagonal), de rodas 18 (as chances do plano, a 3 desvios); 9 queimados, todos dentro do fogo.
+  que o corte abre, debaixo do furo); dos 584 objetos dentro dos prédios deles, 572 (98%) vistos. As provas: sem a máscara do corte, 213
+  de 297 vistos (72%); sem o rastro, nenhum rasgo com ele.
+- **A cauda** (a do plano → a posta): a deitada, 27 deitadas e 20 sem lugar; a de pé, 11 de pé, 25 deitadas e 13 sem lugar; a presa, 0
+  presas, 15 deitadas e 4 sem lugar (sem a laje cortada da parte b: a pendência `PRESA_ESPERA_A_PARTE_B`). Nos rasantes, a seção da cauda
+  em 54 de 89 (61%; na primeira revisão, 43; antes dela, 17 de 90), a de pé posta em 7 das 38 que o plano pede de pé ("O que o dono
+  decide"); a de pé do mergulho (o caiu do céu), 4. A prova dos 3 apoios: 35 caudas no chão seguram pelos 3 apoios, e nenhuma com a laje
+  0,25 abaixo.
+- **Os jogados:** dos 387 carros tirados, 269 varridos pelo avião (os 118 só nos montes somem debaixo do entulho); 110 dos varridos
+  voltam (41%; na primeira revisão, 112 dos 387 tirados, com os do monte; antes dela, 57; o sorteio pede 60%, e o resto não acha lugar:
+  2.939 recusas "jogado_sem_chao", o lote de pé, e 1.333 "jogado_sem_apoio"); 5 empurrados na frente do nariz posto, a até 0 a 4 da
+  ponta, e 105 de lado, cada um a até 13 blocos do carro tirado ao longo da linha (o maior, a 16,5 dele; antes, 10 a mais de 30, até
+  172); capotados 33, de lado 55 (com a diagonal), de rodas 22 (as chances do plano, a 3 desvios); 4 queimados, todos dentro do fogo. A
+  prova (a `Regra.JOGADOS_VARRIDOS` desligada, em 42 quedas com um carro do monte a mais de 30 blocos antes de T): 27 problemas, 9 deles
+  o jogado longe do carro tirado.
 - **O filtro único** (o `Estacionar.veiculosDoChunk`, a mesma conta do `construir`): em 10 quedas (8.713 chunks), 8.386 veículos de
-  antes; 187 no caminho sem o filtro (48 debaixo da asa baixa), os 187 tirados.
+  antes; 181 no caminho sem o filtro (48 debaixo da asa baixa), 185 tirados pelo filtro (os do caminho e os que encostam num jogado).
 - **O resto do mundo igual:** 3 metrópoles sem a queda (771 chunks) sem plano nem filtro; o `FrotaSemAQuedaTest` e o `AvioesDeAntesTest`
   com os hashes de antes; o ermo com o hash de antes (0xC8EF658C126AC1E1) e 935 de 940 na cena do tipo, e com a ordem da cidade, 20 de 20
   destroçados mudam (a prova do `oErmoNaoMudaComAOrdemDaCidade`).
-- **A ordem dos chunks:** 3.181 chunks iguais (606 coisas postas) numa instância nova do mundo, com os chunks embaralhados; a conta dá o
+- **A ordem dos chunks:** 3.181 chunks iguais (634 coisas postas) numa instância nova do mundo, com os chunks embaralhados; a conta dá o
   mesmo duas vezes (o `oCusto` confere).
 - **A faixa é o avião:** os 115 aviões com a família, os tonéis e a ponta da variante das Ruínas; a tabela da `FaixaDoAviao` contra o
   desenho (±0,5) bate, menos a deriva do jato_medio ("O que o dono decide").
 - **O custo** (o teto do plano, 4.9: 150 ms por queda; a máquina dividida com as outras partes, o tempo de CPU do Windows em passos de
-  15,6 ms): a PRIMEIRA CONTA (a fria, a que o jogo paga), de 125 a 156 ms de CPU na mediana nas sete rodadas da revisão (a do último
-  build, 125; p90 297; o relógio, 134), NO TETO ("O que o dono decide"); o AVIÃO SOZINHO (a conta de novo, com a Frota, os desenhos e a
-  sinalização já feitos), de 62 a 94 (a do último build, 62; p90 156); por fase, a mediana no relógio: a cena ~95 a 107 (a cauda ~20 a
-  30, a fuselagem ~32 a 36, as peças ~9), os jogados ~20 a 24, o chão ~8 a 9. Cada chunk depois do plano, ~0,005 ms; o chunk que monta o
-  plano, ~150 a 210 ms (uma vez por cidade com a queda).
+  15,6 ms): a PRIMEIRA CONTA (a fria, a que o jogo paga), de 125 a 156 ms de CPU na mediana nas sete rodadas da primeira revisão e de
+  109 a 125 nas três da segunda (a do último build, 109; p90 266; o relógio, 108), NO TETO ("O que o dono decide"); o AVIÃO SOZINHO (a
+  conta de novo, com a Frota, os desenhos e a sinalização já feitos), de 62 a 94 (a do último build, 62; p90 141); por fase, a mediana no
+  relógio: a cena ~80 a 107 (a cauda ~12 a 30, a fuselagem ~31 a 36, as peças ~8 a 9), os jogados ~16 a 24, o chão ~7 a 9. Cada chunk
+  depois do plano, ~0,005 ms; o chunk que monta o plano, ~150 a 210 ms (uma vez por cidade com a queda). ⚠ O maior da primeira conta
+  nas rodadas da segunda revisão, de 0,73 a 1,9 s de CPU (antes, 0,6), com as partes b e c compilando ao lado; refeita a conta quente
+  com as regras novas e com as de antes, nenhuma queda passou de 350 ms nem dobrou (o mergulho mais caro, 344 e 328): a medir de novo na
+  integração, com a máquina livre.
 
 ### O que rodar de novo depois das partes b e c
 - **Com a parte b (os prédios cortados):** o `QuedasNaMetropoleTest` inteiro. O chão do arrasado passa a ser o do térreo de verdade (hoje,
-  quase sempre o telhado de pé, que a regra do `ALTO_DO_PISO` recusa), a cauda presa passa a achar a laje cortada (hoje, nenhuma presa),
+  quase sempre o telhado de pé, que a regra do `ALTO_DO_PISO` recusa), e o mergulho ganha os lotes arrasados em volta da cratera (o
+  resto do nariz cravado e a cauda de pé do caiu do céu: hoje, telhado; o `oMergulho` trava 60% pela cena, e o nariz cravado sem a
+  fração do resto deve ceder lugar ao com o resto), a cauda presa passa a achar a laje cortada (hoje, nenhuma presa),
   a parada acha o térreo aberto (hoje, o nariz fica na frente da fachada: "metropole_nariz_fora_do_terreo") e o rastro do rasgo, o piso
   dele. O contrato, a "nenhuma célula dentro de prédio de pé" (que hoje pula o núcleo: vazio no desenho cortado), a cauda (as presas
   devem passar de 0: o `aCauda` reprova até a marca `PRESA_ESPERA_A_PARTE_B` sair), o rastro (o `noCorte` e o `vistasPeloFuro` contam
@@ -1981,12 +2018,21 @@ c (sem as obras); os da revisão do mesmo dia (o build inteiro dela), e entre pa
 - Os números da cena (a ordem da cidade, quantos pedaços, os jogados: quantos voltam, as poses, o queimado) são os do plano do M4A2h
   (4.7 e 4.8, propostas do agente); a foto decide.
 - **⚠ As diferenças do plano que ficam (10/10/2026, a revisão; para o dono e a integração; os testes travam o medido, não o alvo):**
-  - a CAUDA: a seção dela fica em menos da metade dos rasantes (o plano pede toda queda com ela), e a de pé em ~1 de cada 10 das quedas
-    que o plano pede de pé (45% delas); a presa espera a parte b (`PRESA_ESPERA_A_PARTE_B`). O fundo do sulco em degraus e o grupo largo
-    da cauda são o que falta; o corte vem com mais lugar para ela, ou com a cauda de pé menor.
-  - os JOGADOS: voltam ~3 de cada 10 tirados (o sorteio pede 6): o resto não acha lugar na rua estreita ao lado do sulco (a maior parte
-    das recusas é "jogado_sem_chao", o lote de pé). Pode ficar (os outros somem debaixo do entulho, o que o plano já previa) ou pedir
-    mais lugar (os jogados no lote arrasado, na parte b).
+  - a CAUDA: a seção dela fica em ~6 de cada 10 rasantes (o plano pede toda queda com ela), e a de pé em ~2 de cada 10 das quedas que o
+    plano pede de pé (45% delas); a presa espera a parte b (`PRESA_ESPERA_A_PARTE_B`). O fundo do sulco em degraus e o grupo largo da
+    cauda são o que falta; o corte vem com mais lugar para ela, ou com a cauda de pé menor.
+  - os JOGADOS: voltam ~4 de cada 10 que o avião varreu (o sorteio pede 6), e nenhum dos que estavam só num monte (o do alto cortado no
+    voo, o do arrasado: somem debaixo do entulho desde a segunda revisão; antes, voltavam ao lado de T, longe de onde estavam): o resto
+    não acha lugar na rua estreita ao lado do sulco (a maior parte das recusas é "jogado_sem_chao", o lote de pé). Pode
+    ficar (os outros somem debaixo do entulho, o que o plano já previa) ou pedir mais lugar (os jogados no lote arrasado, na parte b). O
+    de debaixo da asa vai além de onde estava (a crítica, 11: "empurrado para fora"), não para 2 a 10 da faixa da fuselagem, como o de
+    dentro dela: proposta do agente.
+  - o MERGULHO (a segunda revisão): o plano (3.9) pede o nariz cravado na cratera ou "o que caiu do céu"; sem a parte b, 14 de 21
+    mergulhos ficam pela cena, 8 deles com o nariz cravado SEM A FRAÇÃO DO RESTO (o nariz na cratera e de 0 a 2 outras seções, onde os
+    lotes arrasados do campo ainda são telhado; antes, a saída punha só as peças, sem nenhuma seção do avião), e a cauda de pé do caiu do céu
+    tenta à frente da cratera, depois em D e na meia cratera (antes, só à frente: 1 de 8). Pode ficar assim, ou o nariz sozinho na
+    cratera vira outra cena; e 2 de 13 narizes não cabem na cratera em degraus de 1 bloco (no ermo, o buraco do nariz tem o fundo plano:
+    a parte a ou c pode cavar o mesmo aqui).
   - o TONEL DA ASA NO FOGO: as Ruínas sorteiam o centro do fogo de 0,8 a 0,95 de T a S sem saber do avião, e com o nariz até S o tonel
     nem sempre chega ao centro (a ponta do nariz até o tonel passa do que sobra de S ao centro, ou o nariz coube mais atrás): ~metade
     dos toneis fica a até meio raio, quase todos dentro do fogo. A parte a pode pôr o centro do fogo onde o tonel cabe (o avião da
@@ -2008,8 +2054,13 @@ c (sem as obras); os da revisão do mesmo dia (o build inteiro dela), e entre pa
 - **Um carro de antes debaixo da asa ou dentro do sulco:** o filtro único saiu do `Estacionar.veiculosDoChunk` (a conta que o
   `construir` e o teste chamam) ou a zona mudou nas Ruínas; o `nenhumCarroDeAntesNaFaixa` pega (a prova: a mesma conta sem nenhuma
   queda, `NoChunk.NADA`, acha os carros).
-- **O motor atrás da cauda, a cauda na frente do nariz:** a ordem da cidade voltou a ser a do destroçado de sempre (o `tDoPapel`); o
-  `aOrdemDaCidade` pega (a prova é essa troca).
+- **O motor atrás da cauda:** a ordem da cidade voltou a ser a do destroçado de sempre (o `tDoPapel`); o `aOrdemDaCidade` pega (a prova
+  é essa troca).
+- **A cauda na frente da fuselagem ou do nariz, um tonel na frente do nariz:** a cauda voltou a sair do sorteio cru (pela avenida, sem
+  saber onde os pedaços ficaram) ou o nariz voltou a recuar sozinho; o `aOrdemDaCidade` pega nos dois jeitos (a ordem do chão posta,
+  `ordemPosta`: a cauda atrás do meio de toda seção da fuselagem, nenhum tonel na frente do meio do nariz além de meio bloco; as provas
+  desligam a `Regra.CAUDA_ATRAS` e a `NARIZ_NA_FRENTE`). ⛑ 10/10/2026, a segunda revisão: até ela, o teste só conferia a faixa de 0,75
+  a 0,9 da cauda do partido, e esta linha dizia que ele pegava a cauda na frente do nariz, o que só valia para a troca do `tDoPapel`.
 - **Um pedaço da fuselagem ou a cauda sozinhos em T, nada no meio do sulco:** o u posto de um pedaço voltou a ficar velho (o achado
   da revisão); o `aOrdemDaCidade` pega (cada pedaço abaixo da faixa só empurrado pelo da frente; a prova leva o último pedaço e a cauda
   para T; ⛑ 10/10/2026, com o u posto velho de volta no código, 21 problemas, vãos de 50 a 124 blocos).
@@ -2020,6 +2071,11 @@ c (sem as obras); os da revisão do mesmo dia (o build inteiro dela), e entre pa
 - **O rastro do rasgo nos cômodos de pé, ou nenhum:** o `oRastroDosRasgos` pega (a prova desliga a `Regra.RASTRO_NO_CORTE`, e tira o
   rastro do plano).
 - **O empurrado longe do nariz:** o `osJogados` pega (a prova o leva 12 blocos para a frente da ponta).
+- **O jogado longe de onde o carro estava, ou o carro do monte de volta:** o jogado de lado voltou a ir pelo u da linha travado em T, ou
+  o filtro do varrido saiu; o `osJogados` pega (cada jogado de um carro varrido; o de lado a até 13 blocos do carro tirado ao longo da
+  linha, e a até 10 além da faixa da fuselagem, ou de onde estava, de lado; a prova desliga a `Regra.JOGADOS_VARRIDOS`).
+- **O mergulho em só as peças:** a cauda de pé voltou a tentar só à frente da cratera, ou o nariz cravado sem a fração do resto saiu da
+  saída; o `oMergulho` pega (a trava, 60% pela cena; a prova desliga a `Regra.MERGULHO_NA_CIDADE`: 3 de 21).
 - **O ermo ou uma cidade sem a queda mudou:** o `QuedasTest.oErmoNaoMudaComAOrdemDaCidade` e o `osPlanosDoErmoSaoOsDeAntes` (o hash de
   antes), o `FrotaSemAQuedaTest` e o `asCidadesSemAQuedaNaoMudam` pegam.
 - **O plano ficou caro:** o `oCusto` (a CPU) pega o avião sozinho acima do teto de 150 ms e a primeira conta acima da trava de 300.

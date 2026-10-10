@@ -76,18 +76,22 @@ import net.minecraft.world.level.block.state.BlockState;
  * largura da faixa ali; o RASTRO no piso de cada rasgo e de cada alto cortado (a crítica, 13: de 0 a 2 peças e de 3 a 12 miúdos), só
  * onde o corte abre (noCorte).</li>
  * </ul>
- * Pela grade, o avião espalhado de T a S; pela avenida, o partido em S (os pedaços juntos, girados de 3 a 10 graus); no mergulho, o
- * nariz cravado na cratera ou, quando a cauda do plano é a de pé, "o que caiu do céu", com os pontos de impacto das Ruínas
- * (CenasDasQuedas.Lugar). As seções soltas na cidade deitam com o comprido ao longo da rua (giroNaRua).
- * A SAÍDA: sem nenhum pedaço da fuselagem posto, o destroçado de T a S na ordem da cidade (o tDoPapel como parâmetro: ordem), e senão só
- * as peças e os miúdos.
+ * Pela grade, o avião espalhado de T a S; pela avenida, o partido em S (os pedaços juntos, girados de 3 a 10 graus); nos dois, a ORDEM
+ * DO CHÃO POSTA (CenaDaCidade.cabeNaOrdem): nenhum tonel na frente do nariz posto, a cauda atrás de toda seção da fuselagem posta. No
+ * mergulho, o nariz cravado na cratera ou, quando a cauda do plano é a de pé, "o que caiu do céu" (a cauda de pé à frente da cratera,
+ * em D ou na meia cratera), com os pontos de impacto das Ruínas (CenasDasQuedas.Lugar). As seções soltas na cidade deitam com o
+ * comprido ao longo da rua (giroNaRua).
+ * A SAÍDA: sem nenhum pedaço da fuselagem posto, o destroçado de T a S na ordem da cidade (o tDoPapel como parâmetro: ordem); no
+ * mergulho do nariz cravado, o nariz na cratera sem a fração do resto; e senão só as peças e os miúdos.
  * <p>
  * OS CARROS (o plano, 3.8; a crítica, 11): o FILTRO ÚNICO do Estacionar (engole, no Estacionar.veiculosDoChunk) tira todo veículo de
  * antes (a Frota, a rotatória, as vagas, a frente dos prédios, as motos e as bicicletas, as paleteiras) cuja pegada encosta no núcleo, num
  * monte, no voo baixo ou na ASA BAIXA (as zonas do plano: nenhum carro inteiro debaixo da asa), ou que encosta no avião ou num jogado. Dos
- * carros da Frota que a queda tirou, o sorteio manda 60% voltarem JOGADOS (o sal 0xCA77_0019; voltam os que acham lugar, e a rua da
- * cidade ao lado do sulco é estreita: o doc 13, Medido): empurrados na frente do nariz posto ou jogados de lado (de 2 a 10 além da faixa da fuselagem,
- * girados de 30 a 150 graus), capotados (35%), de lado (35% e mais os 15% da diagonal, que pede um apoio que a cidade não tem) ou de rodas
+ * carros da Frota que a queda tirou e que o AVIÃO VARREU (o núcleo, o voo baixo, a asa baixa: o do monte some debaixo do entulho), o
+ * sorteio manda 60% voltarem JOGADOS (o sal 0xCA77_0019; voltam os que acham lugar, e a rua da cidade ao lado do sulco é estreita: o doc
+ * 13, Medido): empurrados na frente do nariz posto ou jogados de lado, ao lado de onde estavam (de 2 a 10 além da faixa da fuselagem, ou
+ * além de onde estavam debaixo da asa; girados de 30 a 150 graus), capotados (35%), de lado (35% e mais os 15% da diagonal, que pede um
+ * apoio que a cidade não tem) ou de rodas
  * (15%), com os amassados pesados, nunca no núcleo nem num monte; dentro do fogo, o QUEIMADO BARATO, sem arte nova (a cor queimada do
  * PinturasDeAviao, a ferrugem 3, sem vidro, só os aros); o ônibus, tombado.
  * <p>
@@ -175,6 +179,20 @@ public final class QuedasNaMetropole {
 	static final double[] PASSOS_DO_NARIZ = {0, -5, -10};
 	/** A fração do resto do avião que o nariz cravado do mergulho precisa pôr na cidade (a do ermo, 0,5: CenasDasQuedas.Lugar.resto). */
 	static final double RESTO_DO_CRAVADO = 0.25;
+	/**
+	 * Onde o caiu do céu tenta a cauda de pé, de D (o destroço principal planejado) no rumo do voo, um depois do outro: {crateras, blocos a
+	 * mais}: à frente da cratera (a cratera mais 5, o de antes), em D e na meia cratera. ⛑ 10/10/2026, a segunda revisão: só à frente da
+	 * cratera, a cauda de pé coube em 1 de 8 quedas (o lote do arrasado do mergulho ainda é telhado sem a parte b, e a rua é estreita); com
+	 * D e a meia cratera depois, a sonda pôs 6 de 8.
+	 */
+	static final double[][] PRINCIPAIS_DA_CAUDA = {{1, 5}, {0, 0}, {0.5, 0}};
+	/** O jeito do nariz cravado posto pela saída, sem a fração do resto (CenaDaCidade.cravadoSemOResto). */
+	static final String CRAVADO_SEM_O_RESTO = "cravado_sem_o_resto";
+	/**
+	 * O quanto o meio de um tonel pode ficar na frente do meio do nariz posto (blocos: o deslize do grupo, CenasDosAvioes.DESLIZES, meio
+	 * bloco; a regra NARIZ_NA_FRENTE).
+	 */
+	static final double FOLGA_DO_NARIZ = 0.5;
 	/**
 	 * Quantas vezes a cena tenta o TOMBO (a CenasDosAvioes.secaoSolta: a busca de perto e a seção tombada sobre o degrau do chão) quando a
 	 * seção solta não acha lugar plano em volta. ⛑ 10/10/2026, o perfil da sonda (115 quedas): o tombo em cada passo de cada seção sem
@@ -298,9 +316,15 @@ public final class QuedasNaMetropole {
 	 * proíbe; nunca no jogo). Desde a revisão do M4A2h-d (10/10/2026): NARIZ_ATE_S (o pedaço do nariz que não coube inteiro vai seção a
 	 * seção pelo MEIO dele, sem o passo para a frente; desligada, a conta de antes: a frente usada como meio, e o nariz passava de S),
 	 * TONEL_NO_FOGO (o TONEL_ASA no centro do fogo das Ruínas, o plano, 3.9; desligada, o sorteio de antes, de 0,8 a 0,95, com o lado
-	 * sorteado) e RASTRO_NO_CORTE (o rastro do rasgo só onde o corte abre; desligada, a até 6 de lado em qualquer lugar do lote).
+	 * sorteado) e RASTRO_NO_CORTE (o rastro do rasgo só onde o corte abre; desligada, a até 6 de lado em qualquer lugar do lote). Desde a
+	 * segunda revisão (10/10/2026): JOGADOS_VARRIDOS (só volta jogado o carro que o avião varreu, ao lado de onde estava: antes de T, pela
+	 * reta do voo; desligada, a conta de antes: o do monte também, e o u travado em T), CAUDA_ATRAS (a cauda do chão atrás do meio de toda
+	 * seção da fuselagem posta, também pela avenida; desligada, o sorteio cru de 0,75 a 0,9 no partido), NARIZ_NA_FRENTE (nenhum tonel na
+	 * frente do meio do nariz posto além da FOLGA_DO_NARIZ; o pedaço do nariz seção a seção segue o recuo do nariz, e o fim de cada pedaço
+	 * sai das seções postas; desligada, a conta de antes) e MERGULHO_NA_CIDADE (o caiu do céu tenta D e a meia cratera depois do lugar à
+	 * frente dela; o nariz cravado sem a exigência do resto antes de só as peças; desligada, a conta de antes).
 	 */
-	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE }
+	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE }
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -326,11 +350,11 @@ public final class QuedasNaMetropole {
 	 * O que a cena fez (as medidas e os testes): o jeito do avião, se a fuselagem ficou no partido em S (pela avenida; falso quando ela
 	 * foi espalhada de T a S, como pela grade), os pedaços da fuselagem ({do meio até a frente, do meio até o fim}, blocos, na ordem da
 	 * quebra: a geometria, postos ou não), a pose da cauda que ficou (null sem cauda), o maior vão dos 3 apoios da cauda presa até a laje
-	 * (NaN sem ela), as seções pedidas e postas, as postas e onde, os rasgos e os com o rastro, os carros tirados, jogados e queimados, as
-	 * recusas e o custo (ms).
+	 * (NaN sem ela), as seções pedidas e postas, as postas e onde, os rasgos e os com o rastro, os carros tirados, os varridos (os que o
+	 * avião varreu: os que podem voltar), os jogados e os queimados, as recusas e o custo (ms).
 	 */
 	public record Medidas(String jeito, boolean partido, List<double[]> pedacos, PoseDaCauda cauda, double apoiosDaCauda, int pedidas, int postas,
-			List<Posta> onde, int rasgos, int comRastro, int tirados, int jogados, int queimados, Map<String, Integer> recusas, double ms,
+			List<Posta> onde, int rasgos, int comRastro, int tirados, int varridos, int jogados, int queimados, Map<String, Integer> recusas, double ms,
 			Map<String, Double> tempos) {
 	}
 
@@ -585,7 +609,7 @@ public final class QuedasNaMetropole {
 		t = marcar(tempos, "cena", t);
 		cena.tempos.forEach((k, v) -> tempos.merge(k, v, Double::sum));
 		int nAviao = m.avioes.size();
-		Jogados jg = jogados(m, q, chao, r, planta, cena.nariz);
+		Jogados jg = jogados(m, q, chao, r, planta, cena.nariz, desligadas);
 		t = marcar(tempos, "jogados", t);
 		Avioes.Plano todos = Avioes.plano(m, (System.nanoTime() - t0) / 1e6, tempos);
 		// os jogados à parte: as peças do resumo deles (o último, "jogados")
@@ -601,7 +625,7 @@ public final class QuedasNaMetropole {
 		marcar(tempos, "montes", t);
 		double ms = (System.nanoTime() - t0) / 1e6;
 		Medidas md = new Medidas(cena.jeito, cena.partido, List.copyOf(cena.pedacos), cena.caudaPosta, cena.apoiosDaCauda, cena.pedidas, cena.onde.size(),
-				List.copyOf(cena.onde), cena.rasgos, cena.comRastro, jg.tirados.size(), jogados.size(), jg.queimados, todos.recusas(), ms,
+				List.copyOf(cena.onde), cena.rasgos, cena.comRastro, jg.tirados.size(), jg.varridos, jogados.size(), jg.queimados, todos.recusas(), ms,
 				Collections.unmodifiableMap(tempos));
 		return new Plano(q, doAviao, List.copyOf(jogados), List.copyOf(jg.tirados), montes, md);
 	}
@@ -661,6 +685,34 @@ public final class QuedasNaMetropole {
 		float rumo() {
 			return Trens.rumo(this.rx, this.rz);
 		}
+
+		/**
+		 * O lugar de (x, z) na linha, em blocos: {ao longo dela desde T (antes de T, negativo, pela RETA DO VOO: na avenida, a linha dobra em
+		 * T), o lado (positivo à direita de quem voa: antes de T, da reta do voo; depois, do deslize)}. ⛑ 10/10/2026, a segunda revisão do
+		 * M4A2h-d: o ponto (u) trava o u em 0, e o carro tirado antes de T voltava jogado ao lado de T, até 172 blocos de onde estava.
+		 */
+		double[] naLinha(double x, double z) {
+			double[] t = this.q.toque();
+			double[] f = this.q.rumoDoVoo();
+			double vx = x - t[0];
+			double vz = z - t[2];
+			double noVoo = vx * f[0] + vz * f[1];
+			if (noVoo < 0) {
+				return new double[] {noVoo, vx * -f[1] + vz * f[0]};
+			}
+			double[] u = this.uEm(x, z);
+			return new double[] {Math.max(0, u[0] * this.comp), u[1]};
+		}
+
+		/** O ponto {x, z} a 'a' blocos de T ao longo da linha (antes de T, negativo: pela reta do voo, sem a trava do ponto) e a 'l' de lado. */
+		double[] pontoNaLinha(double a, double l) {
+			if (a >= 0) {
+				return this.ponto(a / this.comp, l);
+			}
+			double[] t = this.q.toque();
+			double[] f = this.q.rumoDoVoo();
+			return new double[] {t[0] + f[0] * a - f[1] * l, t[2] + f[1] * a + f[0] * l};
+		}
 	}
 
 	// ================================================================================================== a cena
@@ -703,6 +755,14 @@ public final class QuedasNaMetropole {
 		Lote l;
 		Linha linha;
 		double[] centro;
+		/**
+		 * A ORDEM DO CHÃO POSTA (a segunda revisão, 10/10/2026: as regras NARIZ_NA_FRENTE e CAUDA_ATRAS), das seções da fuselagem (o nariz e
+		 * os tonéis) postas no chão: o u do meio do nariz (NaN sem ele), o menor u do meio delas, o menor u do fim delas e o fim da última.
+		 */
+		double meioDoNariz = Double.NaN;
+		double meioMaisAtras = Double.MAX_VALUE;
+		double fimPosto = Double.MAX_VALUE;
+		double ultimoFim = Double.NaN;
 
 		CenaDaCidade(Mesa m, Ficha fi, Ficha fq, QuedaNaMetropole.Plano q, ChaoDaMetropole chao, Function<Papel, double[]> ordem, Set<Regra> desligadas) {
 			this.m = m;
@@ -743,6 +803,45 @@ public final class QuedasNaMetropole {
 			this.rasgos = 0;
 			this.comRastro = 0;
 			this.nariz = null;
+			this.meioDoNariz = Double.NaN;
+			this.meioMaisAtras = Double.MAX_VALUE;
+			this.fimPosto = Double.MAX_VALUE;
+			this.ultimoFim = Double.NaN;
+		}
+
+		/**
+		 * A seção 'p' com o meio em (x, z) respeita a ORDEM DO CHÃO (a segunda revisão, 10/10/2026)? A da cauda no chão (naCena "cauda": a
+		 * cauda, a deriva e os profundores), atrás do meio de toda seção da fuselagem posta (Regra.CAUDA_ATRAS: ⛑ pela avenida, a cauda saía
+		 * do sorteio cru, sem saber onde os pedaços ficaram, e caía na frente deles em 8 de 43 rasantes, uma na frente do nariz); o tonel no
+		 * chão (TONEL e TONEL_ASA de um pedaço), a até FOLGA_DO_NARIZ na frente do meio do nariz posto (Regra.NARIZ_NA_FRENTE: ⛑ o nariz que
+		 * recuava sozinho nos PASSOS_DO_NARIZ deixava um tonel até 9 blocos na frente dele).
+		 */
+		boolean cabeNaOrdem(Montagem.Parte p, Rotulo rot, double x, double z) {
+			if (this.linha == null || !"chao".equals(rot.jeito())) {
+				return true;
+			}
+			if ("cauda".equals(rot.naCena())) {
+				return !this.liga(Regra.CAUDA_ATRAS) || this.meioMaisAtras == Double.MAX_VALUE || this.linha.uEm(x, z)[0] < this.meioMaisAtras;
+			}
+			Papel papel = p.secao().papel();
+			if (rot.pedaco() >= 0 && (papel == Papel.TONEL || papel == Papel.TONEL_ASA)) {
+				return !this.liga(Regra.NARIZ_NA_FRENTE) || Double.isNaN(this.meioDoNariz)
+						|| this.linha.uEm(x, z)[0] <= this.meioDoNariz + FOLGA_DO_NARIZ / this.linha.comp;
+			}
+			return true;
+		}
+
+		/** As seções 'g' postas no lote do índice 'ini' em diante respeitam a ordem do chão (cabeNaOrdem)? Senão, saem do lote. */
+		boolean naOrdem(List<Montagem.Parte> g, int ini, Rotulo rot) {
+			for (int k = 0; k < g.size() && ini + k < this.l.tamanho(); k++) {
+				Carro c = this.l.carros.get(ini + k);
+				if (!this.cabeNaOrdem(g.get(k), rot, c.x(), c.z())) {
+					this.l.cortar(ini);
+					this.m.recusa("metropole_fora_da_ordem");
+					return false;
+				}
+			}
+			return true;
 		}
 
 		long marcar(String fase, long t) {
@@ -1047,13 +1146,44 @@ public final class QuedasNaMetropole {
 					posto = this.grupo(g, frente, true, giro, lado, fusComCauda, quebras, rot, TENTATIVAS_DO_PEDACO, TENTATIVAS_DO_PEDACO.length);
 				}
 				boolean coube = !Double.isNaN(posto);
-				// o fim deste pedaço (o u posto, devolvido pelo grupo: a frente do nariz, o meio dos outros; ⛑ 10/10/2026, a revisão: a seção
-				// sozinha posta pela secaoSolta não atualizava o u posto, o limite ficava o do pedaço de antes (0 sem nenhum), e os pedaços de
-				// trás e a cauda iam todos para T, a até 190 blocos de S, com nada no meio do sulco)
+				boolean segue = this.liga(Regra.NARIZ_NA_FRENTE);
+				// o fim das seções deste pedaço postas uma a uma (NARIZ_NA_FRENTE: o fim do pedaço sai de onde elas ficaram)
+				double fimDasSecoes = Double.MAX_VALUE;
 				if (!coube) {
+					// o pedaço não coube: seção a seção, cada uma no lugar dela no pedaço, pelo MEIO do pedaço (⛑ 10/10/2026, a revisão: no do
+					// nariz, o u é a FRENTE, e com ele como meio cada seção andava para a frente o tanto da frente ao meio, e mais o passo de 5
+					// e o anel de 6: o nariz ficava até 14 blocos além de S; o pedaço do nariz não dá o passo para a frente). ⛑ A segunda
+					// revisão (10/10/2026): as seções de trás do pedaço do nariz SEGUEM O RECUO DO NARIZ (o nariz recuava sozinho nos
+					// PASSOS_DO_NARIZ, e o tonel logo atrás dele ficava no lugar pedido, até 9 blocos na frente do nariz)
+					this.m.recusa("metropole_pedaco_em_secoes");
+					double[] cp = CenasDosAvioes.corpo(g);
+					boolean ateS = nariz && this.liga(Regra.NARIZ_ATE_S);
+					double meio = ateS ? u - ext[0] / comp : u;
+					Rotulo solta = new Rotulo(papel, i, 0, "chao", ateS);
+					double recuo = 0;
+					for (Montagem.Parte p : g) {
+						double du = (p.secao().z() - cp[2]) / 16.0 / this.linha.comp;
+						if (this.solta(p, meio - du + recuo, lado, 6, solta)) {
+							postas++;
+							fimDasSecoes = Math.min(fimDasSecoes, this.ultimoFim);
+							if (segue && p.secao().papel() == Papel.NARIZ && !Double.isNaN(this.meioDoNariz)) {
+								recuo = Math.min(0, this.meioDoNariz - (meio - du));
+							}
+						}
+					}
+					if (comAsas) {
+						presas.clear();
+					}
 					posto = u;
 				}
+				// o fim deste pedaço (o u posto, devolvido pelo grupo: a frente do nariz, o meio dos outros; ⛑ 10/10/2026, a revisão: a seção
+				// sozinha posta pela secaoSolta não atualizava o u posto, o limite ficava o do pedaço de antes (0 sem nenhum), e os pedaços de
+				// trás e a cauda iam todos para T, a até 190 blocos de S, com nada no meio do sulco); o pedaço seção a seção, pelo pedido e,
+				// com NARIZ_NA_FRENTE, pelo fim das seções que ficaram
 				double fim = nariz ? posto - (ext[0] + ext[1]) / comp : posto - ext[1] / comp;
+				if (segue && fimDasSecoes != Double.MAX_VALUE) {
+					fim = Math.min(fim, fimDasSecoes);
+				}
 				if (tonelLogo && i == iAsa) {
 					frenteDoTonel = posto + ext[0] / comp;
 					limite = fim;
@@ -1068,27 +1198,12 @@ public final class QuedasNaMetropole {
 						double[] c = this.linha.ponto(u, lado);
 						this.centro = c;
 					}
-					continue;
-				}
-				// o pedaço não coube: seção a seção, cada uma no lugar dela no pedaço, pelo MEIO do pedaço (⛑ 10/10/2026, a revisão: no do
-				// nariz, o u é a FRENTE, e com ele como meio cada seção andava para a frente o tanto da frente ao meio, e mais o passo de 5 e
-				// o anel de 6: o nariz ficava até 14 blocos além de S; o pedaço do nariz não dá o passo para a frente)
-				this.m.recusa("metropole_pedaco_em_secoes");
-				double[] cp = CenasDosAvioes.corpo(g);
-				boolean ateS = nariz && this.liga(Regra.NARIZ_ATE_S);
-				double meio = ateS ? u - ext[0] / comp : u;
-				Rotulo solta = new Rotulo(papel, i, 0, "chao", ateS);
-				for (Montagem.Parte p : g) {
-					double du = (p.secao().z() - cp[2]) / 16.0 / this.linha.comp;
-					if (this.solta(p, meio - du, lado, 6, solta)) {
-						postas++;
-					}
-				}
-				if (comAsas) {
-					presas.clear();
 				}
 			}
-			if (!avenida) {
+			// a cauda atrás do último pedaço: pela grade, o limite; com CAUDA_ATRAS, também pela avenida, e do fim de toda seção posta
+			if (this.liga(Regra.CAUDA_ATRAS)) {
+				this.fimDaFuselagem = Math.min(avenida ? Double.MAX_VALUE : limite, this.fimPosto);
+			} else if (!avenida) {
 				this.fimDaFuselagem = limite;
 			}
 			return postas;
@@ -1184,7 +1299,8 @@ public final class QuedasNaMetropole {
 					if (this.tombos < TOMBOS_DA_CENA) {
 						this.tombos++;
 						int antes = this.l.tamanho();
-						if (CenasDosAvioes.secaoSolta(this.m, this.l, fx, so, ac.apply(so), rg, 0, 0, tx, tz, 3, this.ctx) && this.faceNoChao(antes)) {
+						if (CenasDosAvioes.secaoSolta(this.m, this.l, fx, so, ac.apply(so), rg, 0, 0, tx, tz, 3, this.ctx) && this.faceNoChao(antes)
+								&& this.naOrdem(g, antes, rot)) {
 							// o u pelo lugar onde ela ficou (a busca de perto e o tombo a tiram do lugar pedido)
 							Carro posta = this.l.carros.get(this.l.tamanho() - 1);
 							this.posta(so, posta, uu, rot, frente);
@@ -1196,7 +1312,7 @@ public final class QuedasNaMetropole {
 				}
 				int antes = this.l.tamanho();
 				pose = CenasDosAvioes.deslizarGrupo(this.m, this.l, fx, g, pose, ac, c, this.ctx);
-				if (pose == null || !this.faceNoChao(antes)) {
+				if (pose == null || !this.faceNoChao(antes) || !this.naOrdem(g, this.l.tamanho() - g.size(), rot)) {
 					continue;
 				}
 				int ini = this.l.tamanho() - g.size();
@@ -1288,6 +1404,18 @@ public final class QuedasNaMetropole {
 		 */
 		void posta(Montagem.Parte p, Carro c, double u, Rotulo rot, boolean frente) {
 			this.onde.add(new Posta(p.secao().papel(), rot.naCena(), rot.pedaco(), u, rot.jeito(), rot.predio(), p.secao().lado(), c.x(), c.z()));
+			Papel papel = p.secao().papel();
+			if (this.linha != null && rot.pedaco() >= 0 && "chao".equals(rot.jeito()) && (papel == Papel.NARIZ || papel == Papel.TONEL || papel == Papel.TONEL_ASA)) {
+				// a ordem do chão posta (cabeNaOrdem): o meio e o fim (o meio menos meio comprimento) desta seção da fuselagem
+				double uc = this.linha.uEm(c.x(), c.z())[0];
+				double fim = uc - c.tipo().comprimento / 32.0 / this.linha.comp;
+				this.meioMaisAtras = Math.min(this.meioMaisAtras, uc);
+				this.fimPosto = Math.min(this.fimPosto, fim);
+				this.ultimoFim = fim;
+				if (papel == Papel.NARIZ) {
+					this.meioDoNariz = uc;
+				}
+			}
 			if (p.secao().papel() == Papel.NARIZ && "chao".equals(rot.jeito()) && this.linha != null) {
 				double meia = c.tipo().comprimento / 32.0;
 				this.nariz = new double[] {c.x() + this.linha.rx * meia, c.z() + this.linha.rz * meia, this.linha.rx, this.linha.rz};
@@ -1353,7 +1481,7 @@ public final class QuedasNaMetropole {
 						double ang = 2 * Math.PI * k / n;
 						double cx = Montagem.quantizar(x + Math.cos(ang) * r);
 						double cz = Montagem.quantizar(z + Math.sin(ang) * r);
-						if (!chaoEmVolta(chao, cx, cz, meia)) {
+						if (!this.cabeNaOrdem(p, rot, cx, cz) || !chaoEmVolta(chao, cx, cz, meia)) {
 							continue;
 						}
 						double ch = CenasDosAvioes.peloDesenho(this.m, pts, cx, cz, CenasDosAvioes.ENTERRADA, this.ctx);
@@ -1416,7 +1544,8 @@ public final class QuedasNaMetropole {
 			Montagem.Acabamento a = CenasDosAvioes.soltaRasgada(fx, p, CenasDosAvioes.acabamento(fx).apply(p), this.qq);
 			float[] g = this.giroNaRua(fx, p, a, x, z);
 			int antes = this.l.tamanho();
-			if (CenasDosAvioes.secaoSolta(this.m, this.l, fx, p, a, g[0], g[1], g[2], x, z, 1.2, this.ctx) && this.faceNoChao(antes)) {
+			if (CenasDosAvioes.secaoSolta(this.m, this.l, fx, p, a, g[0], g[1], g[2], x, z, 1.2, this.ctx) && this.faceNoChao(antes)
+					&& this.naOrdem(List.of(p), antes, rot)) {
 				// o meio de onde ela ficou (a busca e o tombo a tiram do lugar pedido)
 				Carro posta = this.l.carros.get(this.l.tamanho() - 1);
 				this.posta(p, posta, u, rot, false);
@@ -1517,7 +1646,7 @@ public final class QuedasNaMetropole {
 			}
 			int antes = this.l.tamanho();
 			Montagem.Pose posta = CenasDosAvioes.deslizarGrupo(this.m, this.l, fx, cauda, pose, ac, CenasDosAvioes.corpo(cauda), this.ctx);
-			if (posta != null && !this.faceNoChao(antes)) {
+			if (posta != null && (!this.faceNoChao(antes) || !this.naOrdem(cauda, antes, rot))) {
 				posta = null;
 			}
 			if (posta == null) {
@@ -1868,8 +1997,9 @@ public final class QuedasNaMetropole {
 		// ------------------------------------------------------------------------------------------ o mergulho
 		/**
 		 * O MERGULHO (o plano, 3.9): o nariz cravado na cratera (CenasDasQuedas.cravado: o buraco é a metade da frente da cratera, a
-		 * inclinação a da descida) ou, quando a cauda do plano é a de pé, "o que caiu do céu" (CenasDasQuedas.caiuDoCeu: a cauda para cima à
-		 * frente da cratera, um pedaço sozinho na cratera), com os pontos de impacto das Ruínas; o resto e as peças no campo à frente. Depois, as peças do ar (as asas que
+		 * inclinação a da descida) ou, quando a cauda do plano é a de pé, "o que caiu do céu" (CenasDasQuedas.caiuDoCeu: a cauda de pé à
+		 * frente da cratera, ou, sem lugar ali, em D, o destroço principal planejado, ou na meia cratera: PRINCIPAIS_DA_CAUDA; um pedaço
+		 * sozinho na cratera), com os pontos de impacto das Ruínas; o resto e as peças no campo à frente. Depois, as peças do ar (as asas que
 		 * quebraram na descida), noutro lote.
 		 */
 		boolean mergulho(boolean cravado) {
@@ -1877,16 +2007,48 @@ public final class QuedasNaMetropole {
 			double[] d = this.q.planejado();
 			double[] r = this.q.rumoDoVoo();
 			double cr = this.q.cratera();
+			this.pedidas = this.fi.partes.size();
+			Ficha fx = this.ficha(d[0], d[1]);
+			boolean posto = false;
+			if (cravado) {
+				this.jeito = "cravado";
+				double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
+				posto = CenasDasQuedas.cravado(this.m, fx, this.lugarDoMergulho(true, fogo, RESTO_DO_CRAVADO), this.ctx);
+			} else {
+				this.jeito = "cauda_de_pe";
+				int lugares = this.liga(Regra.MERGULHO_NA_CIDADE) ? PRINCIPAIS_DA_CAUDA.length : 1;
+				for (int k = 0; k < lugares && !posto; k++) {
+					double a = cr * PRINCIPAIS_DA_CAUDA[k][0] + PRINCIPAIS_DA_CAUDA[k][1];
+					posto = CenasDasQuedas.caiuDoCeu(this.m, fx, this.lugarDoMergulho(false, new double[] {d[0] + r[0] * a, d[1] + r[1] * a}, RESTO_DO_CRAVADO),
+							this.ctx);
+				}
+				if (posto) {
+					this.caudaPosta = PoseDaCauda.DE_PE;
+				}
+			}
+			if (!posto) {
+				return false;
+			}
+			this.pecasDoAr();
+			return true;
+		}
+
+		/**
+		 * O LUGAR do mergulho para as cenas do ermo (CenasDasQuedas.Lugar): a direção do voo, a inclinação da descida, o toque em D, o campo à
+		 * frente, o destroço 'principal', o raio do fogo, os pontos de impacto (no cravado, o buraco do nariz primeiro: a parede da frente da
+		 * cratera, o meio da metade da frente, com a fundura dela), a superfície da base e a fração do resto que o nariz cravado pede.
+		 */
+		CenasDasQuedas.Lugar lugarDoMergulho(boolean cravado, double[] principal, double resto) {
+			double[] d = this.q.planejado();
+			double[] r = this.q.rumoDoVoo();
+			double cr = this.q.cratera();
 			double campo = Math.max(20, this.q.campoDoMergulho());
-			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
 			double raioDoFogo = this.q.fogo().tem() ? this.q.fogo().raio() : 0;
 			List<QuedasDoMundo.Ponto> pontos = new ArrayList<>();
-			// o buraco do nariz: a parede da frente da cratera (o meio da metade da frente), a fundura dela
 			pontos.add(new QuedasDoMundo.Ponto(d[0] + r[0] * cr * 0.45, d[1] + r[1] * cr * 0.45, QuedasDoMundo.Impacto.BURACO, cr * 0.5, cr * 0.3, 3));
 			pontos.addAll(this.q.pontos());
-			double[] principal = cravado ? fogo : new double[] {d[0] + r[0] * (cr + 5), d[1] + r[1] * (cr + 5)};
 			QuedaNaMetropole.Plano qp = this.q;
-			CenasDasQuedas.Lugar lugar = new CenasDasQuedas.Lugar() {
+			return new CenasDasQuedas.Lugar() {
 				@Override
 				public double[] direcao() {
 					return r.clone();
@@ -1929,27 +2091,35 @@ public final class QuedasNaMetropole {
 
 				@Override
 				public double resto() {
-					return RESTO_DO_CRAVADO;
+					return resto;
 				}
 			};
+		}
+
+		/**
+		 * O NARIZ CRAVADO SEM O RESTO (a saída do mergulho, antes de só as peças; a Regra.MERGULHO_NA_CIDADE): o nariz na cratera com o que
+		 * coube do resto no campo à frente, sem a fração que o cravado pede. ⛑ 10/10/2026, a segunda revisão: o nariz cravava em 11 de 13
+		 * quedas, e em 9 delas a cena saía por "nariz_sem_o_resto" (de 0 a 5 seções do resto no campo, cujos lotes arrasados ainda são
+		 * telhado sem a parte b); a saída era só as peças, sem nenhuma seção do avião.
+		 */
+		boolean cravadoSemOResto() {
+			this.ctx = this.andares();
+			double[] d = this.q.planejado();
+			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
 			this.pedidas = this.fi.partes.size();
-			Ficha fx = this.ficha(d[0], d[1]);
-			boolean posto;
-			if (cravado) {
-				this.jeito = "cravado";
-				posto = CenasDasQuedas.cravado(this.m, fx, lugar, this.ctx);
-			} else {
-				this.jeito = "cauda_de_pe";
-				posto = CenasDasQuedas.caiuDoCeu(this.m, fx, lugar, this.ctx);
-				if (posto) {
-					this.caudaPosta = PoseDaCauda.DE_PE;
-				}
-			}
-			if (!posto) {
+			if (!CenasDasQuedas.cravado(this.m, this.ficha(d[0], d[1]), this.lugarDoMergulho(true, fogo, 0), this.ctx)) {
 				return false;
 			}
+			this.jeito = CRAVADO_SEM_O_RESTO;
+			this.pecasDoAr();
+			return true;
+		}
+
+		/** As PEÇAS DO AR do mergulho (as asas de fora que quebraram nos prédios da descida): noutro lote, depois do avião. */
+		void pecasDoAr() {
+			double[] d = this.q.planejado();
+			double[] r = this.q.rumoDoVoo();
 			this.centro = d.clone();
-			// as peças do ar (as asas que quebraram nos prédios da descida): noutro lote, depois do avião
 			this.l = new Lote(CenasDosAvioes.chao(this.m, this.ctx));
 			this.linha = null;
 			List<Montagem.Parte> asas = new ArrayList<>();
@@ -1971,7 +2141,6 @@ public final class QuedasNaMetropole {
 						Double.NaN, null, false);
 				Avioes.por(this.m, this.l, a, this.ctx);
 			}
-			return true;
 		}
 
 		/** As entradas do mapa em ordem da seção (a ordem do mapa de identidade não decide nada). */
@@ -1985,8 +2154,9 @@ public final class QuedasNaMetropole {
 
 		// ------------------------------------------------------------------------------------------ a saída
 		/**
-		 * A SAÍDA (nenhum pedaço da fuselagem coube): o destroçado de T a S na ordem da cidade (o tDoPagel como parâmetro: ordem), até 3
-		 * vezes; senão, só as peças e os miúdos ao longo da linha.
+		 * A SAÍDA (nenhum pedaço da fuselagem coube): o destroçado de T a S na ordem da cidade (o tDoPagel como parâmetro: ordem), até
+		 * VEZES_DA_SAIDA vezes; no mergulho do nariz cravado, o nariz na cratera sem a fração do resto (cravadoSemOResto); senão, só as peças
+		 * e os miúdos ao longo da linha.
 		 */
 		boolean saida() {
 			Contexto c = this.andares();
@@ -2002,6 +2172,10 @@ public final class QuedasNaMetropole {
 					this.jeito = "destrocado_da_metropole";
 					return true;
 				}
+			}
+			// o mergulho do nariz cravado: o nariz na cratera com o que coube do resto, antes de só as peças (Regra.MERGULHO_NA_CIDADE)
+			if (mergulho && this.q.cauda().pose() != PoseDaCauda.DE_PE && this.liga(Regra.MERGULHO_NA_CIDADE) && this.cravadoSemOResto()) {
+				return true;
 			}
 			QuedaNaMetropole.Plano qp = this.q;
 			double[] pr = fogo != null ? fogo : new double[] {this.q.parada()[0], this.q.parada()[2]};
@@ -2099,20 +2273,29 @@ public final class QuedasNaMetropole {
 
 	// ================================================================================================== os carros jogados
 
-	/** Os jogados de uma queda: os carros que a queda tirou da Frota e quantos dos jogados ficaram queimados. */
-	record Jogados(List<Carro> tirados, int queimados) {
+	/**
+	 * Os jogados de uma queda: os carros que a queda tirou da Frota, quantos deles o avião varreu (os que podem voltar: varrido) e quantos
+	 * dos jogados ficaram queimados.
+	 */
+	record Jogados(List<Carro> tirados, int varridos, int queimados) {
 	}
 
 	/**
 	 * Os CARROS TIRADOS (os da Frota das ruas da cidade com a pegada nas zonas que engolem: o núcleo, o monte, o voo baixo, a asa baixa) e
-	 * os JOGADOS (o sorteio de VOLTAM, 60%, o sal 0xCA77_0019 pela semente de cada um; os que acham lugar): perto do nariz (a até
-	 * PERTO_DO_NARIZ da ponta dele, ao longo da linha), EMPURRADOS NA FRENTE DELE, encostados (de 0 a 4 da ponta do nariz posto pela cena,
-	 * 'nariz'; sem o nariz no chão, de S); os outros jogados de lado (de 2 a 10 além da faixa da fuselagem, o lado de onde estavam),
-	 * girados de 30 a 150 graus; capotados, de lado ou de rodas, com os amassados pesados; o ônibus tombado; dentro do fogo, o queimado
-	 * barato. Cada um tenta os LUGARES do sorteio dele (lugares: o sorteado, depois os outros da mesma faixa) e 6 passos em volta de cada;
-	 * nunca no núcleo nem num monte; o que não cabe some debaixo do entulho. Postos na mesa depois do avião, num resumo "jogados".
+	 * os JOGADOS: dos que o avião VARREU (varrido: o núcleo, o voo baixo, a asa baixa; o que está só num monte some debaixo do entulho), o
+	 * sorteio de VOLTAM, 60% (o sal 0xCA77_0019 pela semente de cada um; voltam os que acham lugar): perto do nariz (a até PERTO_DO_NARIZ
+	 * da ponta dele, ao longo da linha), EMPURRADOS NA FRENTE DELE, encostados (de 0 a 4 da ponta do nariz posto pela cena, 'nariz'; sem o
+	 * nariz no chão, de S); os outros JOGADOS DE LADO, AO LADO DE ONDE ESTAVAM (um pouco adiante, ao longo da linha: antes de T, pela reta
+	 * do voo, Linha.naLinha), do lado deles, de 2 a 10 além da faixa da fuselagem ou, o de debaixo da asa (já fora dela), além de onde
+	 * estava (a crítica, 11: "empurrado para fora"), girados de 30 a 150 graus; capotados, de lado ou de rodas, com os amassados pesados; o
+	 * ônibus tombado; dentro do fogo, o queimado barato. Cada um tenta os LUGARES do sorteio dele (lugares: o sorteado, depois os outros da
+	 * mesma faixa) e 6 passos em volta de cada; nunca no núcleo nem num monte; o que não cabe some debaixo do entulho. Postos na mesa
+	 * depois do avião, num resumo "jogados". ⛑ 10/10/2026, a segunda revisão (a Regra.JOGADOS_VARRIDOS): o jogado de lado ia pelo u da
+	 * linha travado em T, e o carro tirado antes de T (119 de 387, quase todos dos montes dos altos cortados no voo) voltava ao lado de T,
+	 * até 172 blocos de onde estava.
 	 */
-	static Jogados jogados(Mesa m, QuedaNaMetropole.Plano q, ChaoDaMetropole chao, Rodovias r, PlantaDaMetropole planta, double[] nariz) {
+	static Jogados jogados(Mesa m, QuedaNaMetropole.Plano q, ChaoDaMetropole chao, Rodovias r, PlantaDaMetropole planta, double[] nariz,
+			Set<Regra> desligadas) {
 		int[] e = q.extensao();
 		List<Carro> tirados = new ArrayList<>();
 		Map<Long, Boolean> engoleNoChunk = new HashMap<>();
@@ -2127,9 +2310,14 @@ public final class QuedasNaMetropole {
 				}
 			}
 		}
+		boolean aoLado = !desligadas.contains(Regra.JOGADOS_VARRIDOS);
+		int varridos = 0;
+		for (Carro c : tirados) {
+			varridos += !aoLado || varrido(q, c) ? 1 : 0;
+		}
 		if (tirados.isEmpty() || q.jeito() == QuedaNaMetropole.Jeito.MERGULHO && q.sParada() <= q.sToque()) {
 			// no mergulho sem deslize, os tirados somem debaixo do entulho da cratera e do campo
-			return new Jogados(tirados, 0);
+			return new Jogados(tirados, varridos, 0);
 		}
 		Linha linha = new Linha(q);
 		double fuselagem = q.medidas().raio() + 1;
@@ -2145,7 +2333,7 @@ public final class QuedasNaMetropole {
 			double naFrente = NA_FRENTE_DO_NARIZ[0] + (NA_FRENTE_DO_NARIZ[1] - NA_FRENTE_DO_NARIZ[0]) * rj.nextDouble();
 			double adiante = rj.nextDouble() * 4;
 			long sa = rj.nextLong();
-			if (!volta) {
+			if (!volta || aoLado && !varrido(q, c)) {
 				continue;
 			}
 			double[] ul = linha.uEm(c.x(), c.z());
@@ -2164,8 +2352,18 @@ public final class QuedasNaMetropole {
 					double l2 = lat + d[1];
 					lugares.add(new double[] {ponta[0] + ponta[2] * f - ponta[3] * l2, ponta[1] + ponta[3] * f + ponta[2] * l2});
 				}
+			} else if (aoLado) {
+				// jogado de lado, ao lado de onde estava, um pouco adiante (antes de T, pela reta do voo), do lado dele: de 2 a 10 além da faixa
+				// da fuselagem, ou além de onde estava (o de debaixo da asa)
+				double[] nl = linha.naLinha(c.x(), c.z());
+				int ladoNaLinha = nl[1] < 0 ? -1 : 1;
+				double meia = c.tipo().largura / 32.0;
+				for (double[] d : LUGARES_DE_LADO) {
+					double a2 = Math.max(ALEM_DA_FUSELAGEM[0], Math.min(ALEM_DA_FUSELAGEM[1], alem + d[0]));
+					lugares.add(linha.pontoNaLinha(nl[0] + adiante + d[1], ladoNaLinha * (Math.max(fuselagem, Math.abs(nl[1]) - meia) + a2 + meia)));
+				}
 			} else {
-				// jogado de lado: de 2 a 10 além da faixa da fuselagem, do lado de onde estava, um pouco adiante
+				// a conta de antes (a prova da regra): de 2 a 10 além da faixa da fuselagem, pelo u da linha travado em T
 				for (double[] d : LUGARES_DE_LADO) {
 					double a2 = Math.max(ALEM_DA_FUSELAGEM[0], Math.min(ALEM_DA_FUSELAGEM[1], alem + d[0]));
 					lugares.add(linha.ponto(ul[0] + (adiante + d[1]) / linha.comp, lado * (fuselagem + a2 + c.tipo().largura / 32.0)));
@@ -2200,10 +2398,10 @@ public final class QuedasNaMetropole {
 					new double[] {linha.sP[0], linha.sP[1], linha.sP[2]}, linha.rumo(), null, false, null, Double.NaN, List.of(), 0, 0);
 			if (!Avioes.por(m, l, a, Contexto.FORA)) {
 				m.recusa("jogados_sem_por");
-				return new Jogados(tirados, 0);
+				return new Jogados(tirados, varridos, 0);
 			}
 		}
-		return new Jogados(tirados, queimados);
+		return new Jogados(tirados, varridos, queimados);
 	}
 
 	/**
@@ -2245,6 +2443,27 @@ public final class QuedasNaMetropole {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * O carro tirado que o AVIÃO VARREU (pode voltar jogado): a coluna do meio ou uma célula no núcleo, no voo baixo ou na asa baixa. O que
+	 * está só num monte (o do alto cortado no voo, o do arrasado) não foi levado pelo avião: some debaixo do entulho.
+	 */
+	static boolean varrido(QuedaNaMetropole.Plano q, Carro c) {
+		if (varre(q.zona(c.mestreX(), c.mestreZ()))) {
+			return true;
+		}
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			if (varre(q.zona(cel.x(), cel.z()))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** A zona é das que o avião varre (o núcleo, o voo baixo, a asa baixa)? */
+	static boolean varre(Zona z) {
+		return z == Zona.NUCLEO || z == Zona.VOO_BAIXO || z == Zona.ASA_BAIXA;
 	}
 
 	/** O carro da Frota tem a coluna do meio ou uma célula numa zona que engole (o núcleo, o monte, o voo baixo, a asa baixa)? */
