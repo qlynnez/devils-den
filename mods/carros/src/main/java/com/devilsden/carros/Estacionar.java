@@ -49,8 +49,19 @@ import net.minecraft.world.level.block.state.BlockState;
  * meio cobrir por último. Na cidade sem a queda (e fora dela), nada muda.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
-	@Override
-	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+	/** Os veículos de antes do chunk (os carros e as paleteiras), já sem os que a queda na metrópole engole. */
+	public record DeAntes(List<Carro> carros, List<Paleteiras.Paleteira> paleteiras) {
+	}
+
+	/**
+	 * OS VEÍCULOS DE ANTES do chunk de (x0, z0), na ordem em que o construir os põe: a Frota das estradas, a rotatória, as vagas dos
+	 * estacionamentos e dos postos, a frente dos prédios, e as paleteiras dos terminais e dos mercados; e o FILTRO ÚNICO da queda na
+	 * metrópole (M4A2h-d: QuedasNaMetropole.engole) tirando deles todo veículo no núcleo, num monte, no voo baixo, na asa baixa, no avião
+	 * ou num jogado das quedas de 'metropole' (NoChunk.NADA: nenhuma, e nada sai). Conta pura: o construir e o teste do filtro
+	 * (QuedasNaMetropoleTest.nenhumCarroDeAntesNaFaixa) chamam esta mesma (⛑ 10/10/2026, a revisão: o teste refazia as listas numa cópia,
+	 * e o filtro podia sair daqui com ele verde).
+	 */
+	public static DeAntes veiculosDoChunk(Rodovias rodovias, int x0, int z0, QuedasNaMetropole.NoChunk metropole) {
 		List<Carro> carros = new ArrayList<>(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
 		carros.addAll(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
@@ -71,6 +82,24 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 			}
 		}
+		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
+		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
+		// num jogado. Sem a queda perto, nada muda
+		if (!metropole.planos().isEmpty()) {
+			carros.removeIf(metropole::engole);
+			paleteiras.removeIf(p -> metropole.engole(p.carro()));
+		}
+		return new DeAntes(carros, paleteiras);
+	}
+
+	@Override
+	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		// a queda de avião dentro da metrópole (M4A2h-d): o avião vai no laço dos aviões; os jogados depois das paleteiras; os montes por
+		// último; o filtro único fica no veiculosDoChunk
+		QuedasNaMetropole.NoChunk metropole = QuedasNaMetropole.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		DeAntes deAntes = veiculosDoChunk(rodovias, x0, z0, metropole);
+		List<Carro> carros = deAntes.carros();
+		List<Paleteiras.Paleteira> paleteiras = deAntes.paleteiras();
 		// os trens e as máquinas (M4A1b): depois dos carros, com o bloco do meio fora do trilho e do cais (Composicoes)
 		List<NaFerrovia> daFerrovia = Composicoes.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// os trens parados do metrô (M4A1c): os das metrópoles que encostam no chunk (as mesmas do ObrasDoMetro)
@@ -82,14 +111,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		avioes = quedas.junto(avioes);
 		// os teco-tecos das pistas de terra perto das cidades sem aeroporto (M4A2g): somados aos dos aeroportos, o mesmo laço
 		avioes = NasPistasDeTerra.somar(avioes, rodovias, x0, z0, x0 + 15, z0 + 15);
-		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
-		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
-		// num jogado; o avião vai no laço dos aviões; os jogados depois das paleteiras; os montes por último. Sem a queda perto, nada muda
-		QuedasNaMetropole.NoChunk metropole = QuedasNaMetropole.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
-		if (!metropole.planos().isEmpty()) {
-			carros.removeIf(metropole::engole);
-			paleteiras.removeIf(p -> metropole.engole(p.carro()));
-		}
+		// a queda de avião dentro da metrópole (M4A2h-d): o avião no laço dos aviões
 		avioes = metropole.junto(avioes);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
