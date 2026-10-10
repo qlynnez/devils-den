@@ -73,6 +73,11 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *    desvios; a prova: o mobiliário sem ler a queda;
  * 7. os montes: nenhum monte do ObrasDaQueda num lote (o do lote golpeado é do Arquiteto) nem além do raio − 24, e o plano sem monte num lote
  *    intocado; a prova: o monte sem a regra do lote (Regra.MONTE_FORA_DOS_LOTES);
+ *    desde a revisão de 10/10/2026: 7b, o chão queimado (o lote que não está de pé queima todo, o de pé nenhum; nenhuma calçada nem
+ *    canteiro; a pista num tom só por rua; nenhuma listra; as provas: LOTES_ABERTOS e QUEIMA_PELA_FAIXA); 7c, a idade e o rastro sem cara
+ *    de padrão (as provas: IDADE_COM_RUIDO e BORDA_DO_RASTRO); e a guarda do escritor no fonte (a crítica, 16: o laço próprio, o heightmap
+ *    só no LIMPAR_ACIMA, só a própria coluna; a prova: o fonte trocado); no 1, também o chão queimado no mundo simulado (a prova: a peça da
+ *    estrada segurando o bloco) e o prédio de madeira encostado no núcleo (a prova: o "derrubar" da Estrada);
  * 8. nenhuma meia árvore: as árvores do canteiro no núcleo, nos montes e nas zonas saem inteiras, ficam no toco ou inteiras; a prova: a
  *    árvore sem ler a queda (o tronco furando o monte);
  * 9. o custo por chunk (o plano, 4.9: 1 ms a mais) e o da sinalização da cidade (+ 20%); a prova: a primeira medida fixa o número.
@@ -172,6 +177,32 @@ class ObrasDaQuedaTest {
 		long montesForaDoRaio;
 		long montePlanoEmLoteIntocado;
 		long queimadas;
+		// 7b. o chão queimado fora do núcleo (a revisão de 10/10/2026): as colunas no fogo, quem queima, as listras, os lotes
+		Map<String, long[]> fogo = new TreeMap<>();
+		long noFogo;
+		long queimadasNoFogo;
+		long noFogoDoMergulho;
+		long queimadasDoMergulho;
+		long lotesAbertos;
+		long lotesAbertosSemQueimar;
+		long lotesDePeQueimados;
+		long calcadasQueimadas;
+		long pistaPretaComLaje;
+		long vizinhasNaRua;
+		long listras;
+		long ruasPretas;
+		long ruasRachadas;
+		// 7c. a idade e o rastro sem cara de padrão
+		long candidatas;
+		long cobertas;
+		long cobertasDoOutroLado;
+		List<Integer> corridas = new ArrayList<>();
+		long rastro;
+		long rastroQueimado;
+		long fatiasDoRastro;
+		long fatiasCheias;
+		long pontasDoRastro;
+		long pontasDesfiadas;
 		// 8. as árvores
 		long arvores;
 		long arvoresNoMonte;
@@ -187,6 +218,10 @@ class ObrasDaQuedaTest {
 		List<Caso> sobreARasa = new ArrayList<>();
 		List<Caso> comNucleoNoLote = new ArrayList<>();
 		List<Caso> pelaAvenida = new ArrayList<>();
+		List<Caso> comLoteAbertoNoFogo = new ArrayList<>();
+		List<Caso> comRuaRachada = new ArrayList<>();
+		List<Caso> comRastro = new ArrayList<>();
+		List<Caso> comMadeiraNoNucleo = new ArrayList<>();
 		// por queda: as colunas do núcleo, o maior corte e aterro, os montes, as queimadas
 		List<int[]> porQueda = new ArrayList<>();
 
@@ -237,6 +272,38 @@ class ObrasDaQuedaTest {
 			this.montesForaDoRaio += o.montesForaDoRaio;
 			this.montePlanoEmLoteIntocado += o.montePlanoEmLoteIntocado;
 			this.queimadas += o.queimadas;
+			o.fogo.forEach((k, v) -> {
+				long[] a = this.fogo.computeIfAbsent(k, kk -> new long[2]);
+				a[0] += v[0];
+				a[1] += v[1];
+			});
+			this.noFogo += o.noFogo;
+			this.queimadasNoFogo += o.queimadasNoFogo;
+			this.noFogoDoMergulho += o.noFogoDoMergulho;
+			this.queimadasDoMergulho += o.queimadasDoMergulho;
+			this.lotesAbertos += o.lotesAbertos;
+			this.lotesAbertosSemQueimar += o.lotesAbertosSemQueimar;
+			this.lotesDePeQueimados += o.lotesDePeQueimados;
+			this.calcadasQueimadas += o.calcadasQueimadas;
+			this.pistaPretaComLaje += o.pistaPretaComLaje;
+			this.vizinhasNaRua += o.vizinhasNaRua;
+			this.listras += o.listras;
+			this.ruasPretas += o.ruasPretas;
+			this.ruasRachadas += o.ruasRachadas;
+			this.candidatas += o.candidatas;
+			this.cobertas += o.cobertas;
+			this.cobertasDoOutroLado += o.cobertasDoOutroLado;
+			this.corridas.addAll(o.corridas);
+			this.rastro += o.rastro;
+			this.rastroQueimado += o.rastroQueimado;
+			this.fatiasDoRastro += o.fatiasDoRastro;
+			this.fatiasCheias += o.fatiasCheias;
+			this.pontasDoRastro += o.pontasDoRastro;
+			this.pontasDesfiadas += o.pontasDesfiadas;
+			this.comLoteAbertoNoFogo.addAll(o.comLoteAbertoNoFogo);
+			this.comRuaRachada.addAll(o.comRuaRachada);
+			this.comRastro.addAll(o.comRastro);
+			this.comMadeiraNoNucleo.addAll(o.comMadeiraNoNucleo);
 			this.arvores += o.arvores;
 			this.arvoresNoMonte += o.arvoresNoMonte;
 			this.meiasArvores += o.meiasArvores;
@@ -316,6 +383,7 @@ class ObrasDaQuedaTest {
 		Set<Long> doIndice = new HashSet<>();
 		Map<Long, Coluna> nucleo = new HashMap<>();
 		Map<Long, Coluna> montes = new HashMap<>();
+		Map<Long, Coluna> queimadasNaObra = new HashMap<>();
 		int menorDelta = 0;
 		int maiorDelta = 0;
 		int queimadas = 0;
@@ -343,11 +411,31 @@ class ObrasDaQuedaTest {
 				switch (c.tipo()) {
 					case NUCLEO -> nucleo.put(ObrasDaQueda.chave(c.x(), c.z()), c);
 					case MONTE -> montes.put(ObrasDaQueda.chave(c.x(), c.z()), c);
-					default -> queimadas++;
+					default -> {
+						queimadas++;
+						queimadasNaObra.put(ObrasDaQueda.chave(c.x(), c.z()), c);
+					}
 				}
 			}
 		}
 		md.queimadas += queimadas;
+		// 7b. o chão queimado fora do núcleo; 7c. a idade e o rastro
+		Fogo fg = fogo(q, planta, g, d, queimadasNaObra);
+		fg.somarEm(md);
+		if (fg.lotesAbertos > 0) {
+			md.comLoteAbertoNoFogo.add(caso);
+		}
+		if (fg.ruasRachadas > 0) {
+			md.comRuaRachada.add(caso);
+		}
+		Padrao pd = padrao(q, r.povoados(), nucleo);
+		pd.somarEm(md);
+		if (pd.rastro > 0) {
+			md.comRastro.add(caso);
+		}
+		if (madeiraNoNucleo(planta, nucleo.keySet()) > 0) {
+			md.comMadeiraNoNucleo.add(caso);
+		}
 		// 2. o topo é um só
 		md.nucleo += doIndice.size();
 		md.nucleoDaObra += nucleo.size();
@@ -686,6 +774,323 @@ class ObrasDaQuedaTest {
 		}
 	}
 
+	// ------------------------------------------------------------------------------------------- o chão queimado
+	/** O que o fogo de uma queda deixa fora do núcleo e dos montes (as medidas do 7b). */
+	static final class Fogo {
+		final Map<String, long[]> porTipo = new TreeMap<>();
+		boolean mergulho;
+		long noFogo;
+		long queimadas;
+		long lotesAbertos;
+		long lotesAbertosSemQueimar;
+		long lotesDePeQueimados;
+		long calcadasQueimadas;
+		long pistaPretaComLaje;
+		long vizinhas;
+		long listras;
+		long ruasPretas;
+		long ruasRachadas;
+
+		void somarEm(Medidas md) {
+			this.porTipo.forEach((k, v) -> {
+				long[] a = md.fogo.computeIfAbsent(k, kk -> new long[2]);
+				a[0] += v[0];
+				a[1] += v[1];
+			});
+			md.noFogo += this.noFogo;
+			md.queimadasNoFogo += this.queimadas;
+			if (this.mergulho) {
+				md.noFogoDoMergulho += this.noFogo;
+				md.queimadasDoMergulho += this.queimadas;
+			}
+			md.lotesAbertos += this.lotesAbertos;
+			md.lotesAbertosSemQueimar += this.lotesAbertosSemQueimar;
+			md.lotesDePeQueimados += this.lotesDePeQueimados;
+			md.calcadasQueimadas += this.calcadasQueimadas;
+			md.pistaPretaComLaje += this.pistaPretaComLaje;
+			md.vizinhasNaRua += this.vizinhas;
+			md.listras += this.listras;
+			md.ruasPretas += this.ruasPretas;
+			md.ruasRachadas += this.ruasRachadas;
+		}
+	}
+
+	/**
+	 * O CHÃO QUEIMADO de uma queda, como o escritor o deixa pela conta: cada coluna no fogo fora do núcleo, dos montes, da praça e além do chão
+	 * aplainado (as que o doChunk olha), o que ela é (o lote aberto, a zona do arrasado, o lote de pé; a pista, a calçada, o canteiro; o
+	 * chão) e o TOM que fica ('Q' o queimado; 'R' o asfalto rachado: a laje da pista ou a variante RACHADO; 'N' nada: a coluna sem a faixa
+	 * QUEIMAR, ou a laje da calçada, que não é firme nem asfalto). As LISTRAS: as vizinhas (as 4) da mesma faixa da mesma rua, as duas no
+	 * fogo, com o tom diferente (a rua em rampa, se o formato do bloco decidisse).
+	 */
+	static Fogo fogo(Plano q, PlantaDaMetropole planta, Greide g, Desgaste d, Map<Long, Coluna> queimadas) {
+		Fogo f = new Fogo();
+		f.mergulho = q.jeito() == Jeito.MERGULHO;
+		Map<Long, Character> tons = new HashMap<>();
+		Map<Long, Leito> leitos = new HashMap<>();
+		Set<Trecho> pretas = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+		Set<Trecho> rachadas = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+		Povoado m = planta.metropole();
+		int praca = PlantaDaMetropole.PRACA + 1;
+		double borda = m.raio() - PlantaDaMetropole.BORDA_DO_CHAO;
+		for (long chave : q.chunks()) {
+			int cx = (int) (chave >> 32);
+			int cz = (int) chave;
+			NoChunk no = q.porChunk(cx, cz);
+			List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, cx * 16, cz * 16);
+			List<Predio> lotes = ObrasDaQueda.lotesPerto(planta, cx * 16, cz * 16);
+			for (int z = cz * 16; z < cz * 16 + 16; z++) {
+				for (int x = cx * 16; x < cx * 16 + 16; x++) {
+					Zona zona = no.zona(x, z);
+					if (zona == Zona.FORA || zona == Zona.NUCLEO || zona == Zona.MONTE || !q.noFogo(x, z)
+							|| Math.abs(x - m.x()) <= praca && Math.abs(z - m.z()) <= praca || Math.hypot(x + 0.5 - m.x(), z + 0.5 - m.z()) > borda) {
+						continue;
+					}
+					long k = ObrasDaQueda.chave(x, z);
+					Coluna c = queimadas.get(k);
+					Predio lote = ObrasDaQueda.loteEm(lotes, x, z);
+					String tipo;
+					char tom;
+					if (lote != null) {
+						boolean aberto = ObrasDaQueda.aberto(lote);
+						boolean arrasado = q.noArrasado(x, z);
+						tipo = "lote " + (aberto ? "aberto" : arrasado ? "arrasado" : "de pé");
+						if (aberto || arrasado) {
+							f.lotesAbertos++;
+							if (c == null) {
+								f.lotesAbertosSemQueimar++;
+							}
+						} else if (c != null) {
+							f.lotesDePeQueimados++;
+						}
+						tom = c == null ? 'N' : 'Q';
+					} else {
+						Leito l = ruas.isEmpty() ? null : Leito.em(ruas, x, z);
+						double sup = ObrasDaQueda.superficie(planta, ruas, g, d, null, x, z);
+						boolean inteiro = sup == Math.floor(sup);
+						if (l != null && l.faixa() != Leito.Faixa.FORA) {
+							leitos.put(k, l);
+							tipo = "rua " + l.faixa().name().toLowerCase(Locale.ROOT);
+							if (c == null) {
+								tom = 'N';
+							} else if (l.faixa() == Leito.Faixa.PISTA) {
+								boolean rachado = (c.faixas().get(0).v() & ObrasDaQueda.RACHADO) != 0;
+								tom = inteiro && !rachado ? 'Q' : 'R';
+								if (!rachado && !inteiro) {
+									f.pistaPretaComLaje++;
+								}
+								(rachado ? rachadas : pretas).add(l.rua());
+								tipo += rachado ? " rachada" : " preta";
+							} else {
+								f.calcadasQueimadas++;
+								tom = inteiro ? 'Q' : 'N';
+							}
+						} else {
+							tipo = "chão";
+							tom = c == null ? 'N' : 'Q';
+						}
+					}
+					tons.put(k, tom);
+					long[] a = f.porTipo.computeIfAbsent(tipo, kk -> new long[2]);
+					a[0]++;
+					f.noFogo++;
+					if (c != null) {
+						a[1]++;
+						f.queimadas++;
+					}
+				}
+			}
+		}
+		for (Map.Entry<Long, Leito> e : leitos.entrySet()) {
+			int x = (int) (e.getKey() >> 32);
+			int z = (int) (long) e.getKey();
+			Leito l = e.getValue();
+			for (int[] v : new int[][] {{1, 0}, {0, 1}}) {
+				long kv = ObrasDaQueda.chave(x + v[0], z + v[1]);
+				Leito lv = leitos.get(kv);
+				if (lv == null || lv.rua() != l.rua() || lv.faixa() != l.faixa()) {
+					continue;
+				}
+				f.vizinhas++;
+				if (!tons.get(e.getKey()).equals(tons.get(kv))) {
+					f.listras++;
+				}
+			}
+		}
+		f.ruasPretas = pretas.size();
+		f.ruasRachadas = rachadas.size();
+		return f;
+	}
+
+	/** As obras de todos os chunks de uma queda por tipo de coluna, com as regras da parte c desligadas (só as provas). */
+	static Map<Tipo, Map<Long, Coluna>> obras(Rodovias r, PlantaDaMetropole planta, Plano q, Set<ObrasDaQueda.Regra> desligadas) {
+		Map<Tipo, Map<Long, Coluna>> porTipo = new EnumMap<>(Tipo.class);
+		for (Tipo t : Tipo.values()) {
+			porTipo.put(t, new HashMap<>());
+		}
+		for (long k : q.chunks()) {
+			for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16, desligadas)
+					.colunas()) {
+				porTipo.get(c.tipo()).put(ObrasDaQueda.chave(c.x(), c.z()), c);
+			}
+		}
+		return porTipo;
+	}
+
+	// ------------------------------------------------------------------------------------------- a idade e o rastro
+	/** A idade e o rastro de uma queda (as medidas do 7c). */
+	static final class Padrao {
+		long candidatas;
+		long cobertas;
+		long doOutroLado;
+		final List<Integer> corridas = new ArrayList<>();
+		long rastro;
+		long rastroQueimado;
+		long fatias;
+		long cheias;
+		long pontas;
+		long desfiadas;
+
+		void somarEm(Medidas md) {
+			md.candidatas += this.candidatas;
+			md.cobertas += this.cobertas;
+			md.cobertasDoOutroLado += this.doOutroLado;
+			md.corridas.addAll(this.corridas);
+			md.rastro += this.rastro;
+			md.rastroQueimado += this.rastroQueimado;
+			md.fatiasDoRastro += this.fatias;
+			md.fatiasCheias += this.cheias;
+			md.pontasDoRastro += this.pontas;
+			md.pontasDesfiadas += this.desfiadas;
+		}
+
+		/** A parte das corridas da idade (entre duas fatias descobertas) com o comprimento múltiplo de 8 (± 1): o trecho fixo de antes. */
+		static double deOito(List<Integer> corridas) {
+			long n = corridas.stream().filter(c -> c % 8 == 0 || c % 8 == 1 || c % 8 == 7).count();
+			return corridas.isEmpty() ? 0 : (double) n / corridas.size();
+		}
+	}
+
+	/**
+	 * A IDADE E O RASTRO de uma queda, como a conta os deixa no núcleo (o material de cada coluna): t ao longo do sulco (a partir do toque, no
+	 * rumo do deslize) e l para o lado do vento (no mergulho, ao longo do vento, a partir de D). A idade: as candidatas (a terra revirada fora
+	 * do fogo e do rastro: a terra ou a areia), as cobertas e as do outro lado (l < −0,5: o corte no eixo de antes nunca as cobre); as
+	 * CORRIDAS (fora do mergulho): as fatias de t (de 1 bloco) do lado do vento (0 ≤ l ≤ a meia largura do sulco + 1) cobertas em metade ou
+	 * mais, contadas entre duas fatias descobertas. O rastro (a marca queimada fora do fogo): as fatias com 3 colunas ou mais, as cheias
+	 * (todas queimadas: o retângulo), e as pontas (a primeira e a última fatia de cada mancha), as desfiadas (alguma sem queimar).
+	 */
+	static Padrao padrao(Plano q, Povoados povoados, Map<Long, Coluna> nucleo) {
+		Padrao p = new Padrao();
+		ObrasDaQueda.Idade idade = ObrasDaQueda.Idade.de(q, povoados, false);
+		boolean mergulho = q.jeito() == Jeito.MERGULHO;
+		double meia = q.larguraDoSulco() / 2;
+		TreeMap<Integer, int[]> fatias = new TreeMap<>();
+		TreeMap<Integer, int[]> rastro = new TreeMap<>();
+		for (Coluna c : nucleo.values()) {
+			QuedaNaMetropole.Marca mk = q.marca(c.x(), c.z());
+			ObrasDaQueda.Material mat = c.faixas().get(1).material();
+			double px = c.x() + 0.5;
+			double pz = c.z() + 0.5;
+			double t;
+			double l;
+			if (mergulho) {
+				double[] dd = q.planejado();
+				l = (px - dd[0]) * idade.vx() + (pz - dd[1]) * idade.vz();
+				t = -(px - dd[0]) * idade.vz() + (pz - dd[1]) * idade.vx();
+			} else {
+				double[] tq = q.toque();
+				double[] rr = q.rumoDoDeslize();
+				t = (px - tq[0]) * rr[0] + (pz - tq[2]) * rr[1];
+				l = (-(px - tq[0]) * rr[1] + (pz - tq[2]) * rr[0]) * idade.lado();
+			}
+			if (mk.revirada() && (mat == ObrasDaQueda.Material.TERRA || mat == ObrasDaQueda.Material.COBERTURA)) {
+				boolean coberta = mat == ObrasDaQueda.Material.COBERTURA;
+				p.candidatas++;
+				if (coberta) {
+					p.cobertas++;
+					if (l < -0.5) {
+						p.doOutroLado++;
+					}
+				}
+				if (!mergulho && l >= 0 && l <= meia + 1) {
+					int[] a = fatias.computeIfAbsent((int) Math.floor(t), k -> new int[2]);
+					a[0]++;
+					a[1] += coberta ? 1 : 0;
+				}
+			}
+			if (!mergulho && mk.queimado() && !q.noFogo(c.x(), c.z())) {
+				boolean queimou = mat == ObrasDaQueda.Material.CHAO_QUEIMADO || mat == ObrasDaQueda.Material.CONCRETO_QUEIMADO;
+				p.rastro++;
+				p.rastroQueimado += queimou ? 1 : 0;
+				int[] a = rastro.computeIfAbsent((int) Math.floor(t), k -> new int[2]);
+				a[0]++;
+				a[1] += queimou ? 1 : 0;
+			}
+		}
+		// as corridas da idade: C (coberta em metade ou mais), D (descoberta) ou nada (a fatia sem candidata quebra a corrida)
+		if (!fatias.isEmpty()) {
+			char antes = ' ';
+			int corrida = 0;
+			boolean depoisDeUmaDescoberta = false;
+			for (int t = fatias.firstKey(); t <= fatias.lastKey() + 1; t++) {
+				int[] a = fatias.get(t);
+				char e = a == null ? ' ' : 2 * a[1] >= a[0] ? 'C' : 'D';
+				if (e == 'C') {
+					if (antes == 'C') {
+						corrida++;
+					} else {
+						corrida = 1;
+						depoisDeUmaDescoberta = antes == 'D';
+					}
+				} else if (e == 'D' && antes == 'C' && depoisDeUmaDescoberta) {
+					p.corridas.add(corrida);
+				}
+				antes = e;
+			}
+		}
+		// o rastro: as fatias e as pontas de cada mancha
+		for (Map.Entry<Integer, int[]> e : rastro.entrySet()) {
+			int[] a = e.getValue();
+			if (a[0] >= 3) {
+				p.fatias++;
+				p.cheias += a[1] == a[0] ? 1 : 0;
+			}
+			boolean comeco = !rastro.containsKey(e.getKey() - 1);
+			boolean fim = !rastro.containsKey(e.getKey() + 1);
+			int pontas = (comeco ? 1 : 0) + (fim ? 1 : 0);
+			p.pontas += pontas;
+			p.desfiadas += a[1] < a[0] ? pontas : 0;
+		}
+		return p;
+	}
+
+	// ------------------------------------------------------------------------------------------- o prédio de madeira
+	/** O tronco do prédio (o tronco_morto: o pilar e a faixa do estilo madeira, a árvore do parque). */
+	static boolean tronco(Predio p, com.devilsden.ruinas.cidade.Peca peca) {
+		return peca == com.devilsden.ruinas.cidade.Peca.TRONCO || p.estilo() == Predio.Estilo.MADEIRA && p.tipo() != Predio.Tipo.ESQUELETO
+				&& (peca == com.devilsden.ruinas.cidade.Peca.PILAR || peca == com.devilsden.ruinas.cidade.Peca.FAIXA);
+	}
+
+	/** Os lotes com tronco (o estilo madeira, o parque) que encostam (com a diagonal) numa coluna do núcleo fora dele. */
+	static int madeiraNoNucleo(PlantaDaMetropole planta, Set<Long> nucleo) {
+		Set<Predio> achados = new HashSet<>();
+		List<Predio> comTronco = new ArrayList<>();
+		for (Predio p : planta.predios()) {
+			if (p.estilo() == Predio.Estilo.MADEIRA && p.tipo() != Predio.Tipo.ESQUELETO || p.tipo() == Predio.Tipo.PARQUE) {
+				comTronco.add(p);
+			}
+		}
+		for (long k : nucleo) {
+			int x = (int) (k >> 32);
+			int z = (int) k;
+			for (Predio p : comTronco) {
+				if (x >= p.x0() - 1 && x <= p.x1() + 1 && z >= p.z0() - 1 && z <= p.z1() + 1) {
+					achados.add(p);
+				}
+			}
+		}
+		return achados.size();
+	}
+
 	// ------------------------------------------------------------------------------------------- o limiar
 	/**
 	 * O degrau na beira do núcleo: para cada vizinha (as 4) que não é do núcleo, a superfície dela (a rua, a calçada, o chão; o lote só onde o
@@ -967,6 +1372,7 @@ class ObrasDaQuedaTest {
 		List<Caso> casos = M.casos.subList(0, 8);
 		int chunks = 0;
 		int colunas = 0;
+		int queimadas = 0;
 		for (Caso caso : casos) {
 			Rodovias a = MUNDOS.get(caso.sal());
 			PlantaDaMetropole pa = planta(a, caso.m(), TODAS);
@@ -994,41 +1400,261 @@ class ObrasDaQuedaTest {
 				chunks++;
 				colunas += ob.colunas().size();
 			}
-			// o mundo dos postes e da obra (o simulador das duas escritas) igual nas duas ordens
+			// o mundo dos postes e da obra (o simulador das escritas que cruzam a divisa, e a queimada) igual nas duas ordens
 			MundoSimulado ida = MundoSimulado.gerar(pa, a, qa, List.of(qa), new ArrayList<>(qa.chunks()), Set.of());
 			MundoSimulado volta = MundoSimulado.gerar(pa, a, qa, List.of(qa), ordem, Set.of());
 			assertEquals(ida.pecas, volta.pecas, "as peças dos postes em " + caso.m());
+			assertEquals(ida.queimadas, volta.queimadas, "o chão queimado em " + caso.m());
+			queimadas += ida.queimadas.size();
 		}
 		assertTrue(colunas > 10_000, "poucas colunas: " + colunas);
+		assertTrue(queimadas > 1000, "pouco chão queimado no mundo simulado: " + queimadas);
 		// a prova: o poste sem a conta da queda (Regra.MOBILIARIO: decidido pelo mundo, o que a vala deixa ou não): o braço e o caído do
 		// vizinho por cima do núcleo dependem de quem foi gerado antes (antes da vala, cortados pela limpeza dela; depois, no ar por cima dela
 		// ou parados na beira). E a medida da regra de antes da segunda revisão da parte a (só o pé: PEGADA_DO_POSTE desligada): perto do
 		// sulco a zona da asa já derruba o poste (sem braço), e o caído que entra no núcleo sai cortado nas duas ordens
 		int[] semConta = mundosQueMudam(M.casos.subList(0, 40), TODAS, Set.of(ObrasDaQueda.Regra.MOBILIARIO));
 		int[] soOPe = mundosQueMudam(M.casos.subList(0, 20), TODAS.sem(Regra.PEGADA_DO_POSTE), Set.of());
+		// a prova do chão queimado (a revisão de 10/10/2026): a peça da estrada por cima segura o bloco (a regra de antes, PECAS_DA_ESTRADA
+		// desligada), e o caído do poste do vizinho deixa o chão sem queimar ou queimado conforme quem foi gerado antes. Com a faixa decidindo,
+		// o caído deita na calçada, que não queima: a medida só com a peça; a prova, na calçada que queimava (as duas regras de antes), com o
+		// controle (só a faixa de antes: a peça não conta, e o mundo é o mesmo)
+		int[][] pecas = mundosQueMudam(espalhadas(250), TODAS, List.of(Set.of(ObrasDaQueda.Regra.PECAS_DA_ESTRADA),
+				Set.of(ObrasDaQueda.Regra.PECAS_DA_ESTRADA, ObrasDaQueda.Regra.QUEIMA_PELA_FAIXA), Set.of(ObrasDaQueda.Regra.QUEIMA_PELA_FAIXA)));
+		int[] soAPeca = pecas[0];
+		int[] comAPeca = pecas[1];
+		int[] controle = pecas[2];
+		// o prédio de madeira encostado no núcleo (a crítica, 16): os troncos fora das colunas do núcleo ficam, nas duas ordens; a prova, o
+		// limpar acima com o "derrubar" da Estrada (ES:560: os troncos encostados nos cortados saem, até 64, nos chunks vizinhos)
+		List<Caso> deMadeira = M.comMadeiraNoNucleo.subList(0, Math.min(80, M.comMadeiraNoNucleo.size()));
+		int[] madeira = madeira(deMadeira, false);
+		int[] derrubando = madeira(deMadeira, true);
 		System.out.printf(Locale.ROOT, "[medida] a ordem dos chunks: %d chunks de %d quedas embaralhados em instâncias novas, %d colunas das obras iguais, "
-				+ "e o mesmo mundo dos postes e da obra nas duas ordens; a prova (o poste sem a conta da queda): o mundo muda com a ordem em %d de %d "
-				+ "quedas; só pelo pé (a regra de antes da segunda revisão da parte a), em %d de %d%n", chunks, casos.size(), colunas, semConta[0], semConta[1],
-				soOPe[0], soOPe[1]);
+				+ "e o mesmo mundo dos postes e da obra nas duas ordens (%d blocos queimados); a prova (o poste sem a conta da queda): o mundo muda com a "
+				+ "ordem em %d de %d quedas; só pelo pé (a regra de antes da segunda revisão da parte a), em %d de %d; o queimado com a peça da estrada "
+				+ "segurando o bloco: o chão muda com a ordem em %d de %d quedas; a prova (a peça e a faixa de antes: a calçada queimava), em %d de %d; "
+				+ "o controle (só a faixa de antes), em %d de %d%n", chunks, casos.size(), colunas, queimadas, semConta[0], semConta[2], soOPe[0],
+				soOPe[2], soAPeca[1], soAPeca[2], comAPeca[1], comAPeca[2], controle[1], controle[2]);
+		System.out.printf(Locale.ROOT, "[medida] o prédio de madeira encostado no núcleo: %d quedas com troncos de lote (o pilar e a faixa do estilo madeira, "
+				+ "a árvore do parque) a 1 coluna do núcleo, %d troncos ali, %d deles no próprio núcleo acima do topo; com o laço próprio, %d troncos fora "
+				+ "do núcleo mudam e o mundo muda com a ordem em %d quedas; a prova (o derrubar da Estrada): %d troncos fora do núcleo saem, e o mundo muda "
+				+ "com a ordem em %d quedas%n", madeira[0], madeira[1], madeira[2], madeira[3], madeira[4], derrubando[3], derrubando[4]);
 		assertTrue(semConta[0] > 0, "a prova da ordem dos chunks não pega: o poste sem a conta da queda dá o mesmo mundo em qualquer ordem");
+		assertTrue(comAPeca[1] > 0, "a prova do chão queimado não pega: a peça da estrada por cima dá o mesmo chão em qualquer ordem");
+		assertEquals(0, controle[1], "o chão queimado muda com a ordem sem a peça da estrada contar");
+		assertTrue(madeira[0] > 0 && madeira[2] > 0, "nenhum prédio de madeira com tronco no núcleo: " + madeira[0] + " quedas");
+		assertEquals(0, madeira[3] + madeira[4], "a obra mexe fora das colunas do núcleo");
+		assertTrue(derrubando[3] > 0 && derrubando[4] > 0, "a prova do prédio de madeira não pega");
 	}
 
-	/** Em quantas das quedas o mundo simulado dos postes e da obra muda entre a ordem das chaves e a embaralhada: {mudam, quedas}. */
+	/**
+	 * Em quantas das quedas o mundo simulado dos postes e da obra muda entre a ordem das chaves e a embaralhada: {as peças mudam, o chão
+	 * queimado muda, quedas}.
+	 */
 	static int[] mundosQueMudam(List<Caso> casos, Regras regras, Set<ObrasDaQueda.Regra> desligadas) {
-		int diferentes = 0;
+		return mundosQueMudam(casos, regras, List.of(desligadas))[0];
+	}
+
+	/**
+	 * O mesmo, para várias escolhas de regras desligadas nas mesmas quedas (a planta feita uma vez por queda), cada mundo numa thread (o
+	 * Rodovias de um mundo nunca é dividido entre threads, como no medir): uma linha por escolha.
+	 */
+	static int[][] mundosQueMudam(List<Caso> casos, Regras regras, List<Set<ObrasDaQueda.Regra>> escolhas) {
+		Map<Long, List<Caso>> porMundo = new LinkedHashMap<>();
 		for (Caso caso : casos) {
-			Rodovias a = MUNDOS.get(caso.sal());
-			PlantaDaMetropole p = planta(a, caso.m(), regras);
-			Plano q = p.queda();
-			List<Long> ordem = new ArrayList<>(q.chunks());
-			Collections.shuffle(ordem, new Random(7));
-			MundoSimulado ida = MundoSimulado.gerar(p, a, q, List.of(q), new ArrayList<>(q.chunks()), desligadas);
-			MundoSimulado volta = MundoSimulado.gerar(p, a, q, List.of(q), ordem, desligadas);
-			if (!ida.pecas.equals(volta.pecas)) {
-				diferentes++;
+			porMundo.computeIfAbsent(caso.sal(), k -> new ArrayList<>()).add(caso);
+		}
+		ExecutorService pool = Executors.newFixedThreadPool(Math.max(1, porMundo.size()));
+		try {
+			List<Future<int[][]>> futuros = new ArrayList<>();
+			for (List<Caso> doMundo : porMundo.values()) {
+				futuros.add(pool.submit(() -> {
+					int[][] n = new int[escolhas.size()][2];
+					for (Caso caso : doMundo) {
+						Rodovias a = MUNDOS.get(caso.sal());
+						PlantaDaMetropole p = planta(a, caso.m(), regras);
+						Plano q = p.queda();
+						List<Long> ordem = new ArrayList<>(q.chunks());
+						Collections.shuffle(ordem, new Random(7));
+						for (int i = 0; i < escolhas.size(); i++) {
+							MundoSimulado ida = MundoSimulado.gerar(p, a, q, List.of(q), new ArrayList<>(q.chunks()), escolhas.get(i));
+							MundoSimulado volta = MundoSimulado.gerar(p, a, q, List.of(q), ordem, escolhas.get(i));
+							n[i][0] += ida.pecas.equals(volta.pecas) ? 0 : 1;
+							n[i][1] += ida.queimadas.equals(volta.queimadas) ? 0 : 1;
+						}
+					}
+					return n;
+				}));
+			}
+			int[][] total = new int[escolhas.size()][3];
+			for (Future<int[][]> f : futuros) {
+				int[][] n = f.get();
+				for (int i = 0; i < escolhas.size(); i++) {
+					total[i][0] += n[i][0];
+					total[i][1] += n[i][1];
+					total[i][2] = casos.size();
+				}
+			}
+			return total;
+		} catch (Exception e) {
+			throw new AssertionError(e);
+		} finally {
+			pool.shutdown();
+		}
+	}
+
+	/** n quedas espalhadas pelos mundos (as primeiras de cada um, uma de cada vez): as threads do mundosQueMudam ficam com o mesmo tanto. */
+	static List<Caso> espalhadas(int n) {
+		Map<Long, List<Caso>> porMundo = new LinkedHashMap<>();
+		for (Caso caso : M.casos) {
+			porMundo.computeIfAbsent(caso.sal(), k -> new ArrayList<>()).add(caso);
+		}
+		List<Caso> l = new ArrayList<>();
+		for (int i = 0; l.size() < n && l.size() < M.casos.size(); i++) {
+			for (List<Caso> doMundo : porMundo.values()) {
+				if (i < doMundo.size() && l.size() < n) {
+					l.add(doMundo.get(i));
+				}
 			}
 		}
-		return new int[] {diferentes, casos.size()};
+		return l;
+	}
+
+	/**
+	 * O PRÉDIO DE MADEIRA ENCOSTADO NO NÚCLEO (a crítica, 16): nos lotes com tronco (o pilar e a faixa do estilo madeira, a árvore do parque:
+	 * o tronco_morto, na tag dos troncos) a até 1 coluna do núcleo (com a diagonal), os troncos do Volume desenhado (o de antes do corte da
+	 * parte b: o núcleo do lote arrasado ainda tem o prédio, e o laço da obra o corta). O mundo simulado, nas duas ordens dos chunks: cada
+	 * chunk põe os troncos das colunas dele (a Construcao) e depois a obra limpa as colunas do núcleo acima do topo (as faixas do doChunk: o
+	 * topo substitui o tronco de lá; o LIMPAR_ACIMA tira os de cima), pelo laço próprio (só a coluna: a guarda do escritor confere no
+	 * fonte) ou, só na prova, com o "derrubar" do Estrada.limparAcima (os troncos encostados nos cortados, com a diagonal, até 64, sem passar
+	 * dos chunks vizinhos). {quedas com troncos encostados, troncos encostados, troncos no núcleo acima do topo, troncos fora do núcleo que
+	 * mudam, quedas em que o mundo muda com a ordem}.
+	 */
+	static int[] madeira(List<Caso> casos, boolean derrubar) {
+		int quedas = 0;
+		int encostados = 0;
+		int noNucleo = 0;
+		int mudam = 0;
+		int comAOrdem = 0;
+		for (Caso caso : casos) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
+			Plano q = planta.queda();
+			Map<Long, Integer> topos = new HashMap<>();
+			for (Coluna c : obras(r, planta, q, Set.of()).get(Tipo.NUCLEO).values()) {
+				topos.put(ObrasDaQueda.chave(c.x(), c.z()), c.topo());
+			}
+			Set<List<Integer>> troncos = new HashSet<>();
+			int aqui = 0;
+			for (Predio p : planta.predios()) {
+				if (!(p.estilo() == Predio.Estilo.MADEIRA && p.tipo() != Predio.Tipo.ESQUELETO || p.tipo() == Predio.Tipo.PARQUE)) {
+					continue;
+				}
+				com.devilsden.ruinas.cidade.Volume v = null;
+				for (int x = p.x0(); x <= p.x1(); x++) {
+					for (int z = p.z0(); z <= p.z1(); z++) {
+						if (!pertoDoNucleo(topos, x, z)) {
+							continue;
+						}
+						if (v == null) {
+							v = r.volume(p, planta.explosoes());
+						}
+						for (int ly = 0; ly < v.altura; ly++) {
+							if (tronco(p, v.em(x - p.x0(), ly, z - p.z0()))) {
+								troncos.add(List.of(x, p.piso() + ly, z));
+								Integer topo = topos.get(ObrasDaQueda.chave(x, z));
+								if (topo != null && p.piso() + ly > topo) {
+									aqui++;
+								}
+							}
+						}
+					}
+				}
+			}
+			if (troncos.isEmpty()) {
+				continue;
+			}
+			quedas++;
+			encostados += troncos.size();
+			noNucleo += aqui;
+			// os chunks da queda e os dos troncos (o lote pode passar da extensão dela)
+			Set<Long> doMundo = new java.util.TreeSet<>(q.chunks());
+			for (List<Integer> t : troncos) {
+				doMundo.add(ObrasDaQueda.chave(Math.floorDiv(t.get(0), 16), Math.floorDiv(t.get(2), 16)));
+			}
+			List<Long> ordem = new ArrayList<>(doMundo);
+			Set<List<Integer>> ida = madeiraNoMundo(ordem, troncos, topos, derrubar);
+			Collections.shuffle(ordem, new Random(7));
+			Set<List<Integer>> volta = madeiraNoMundo(ordem, troncos, topos, derrubar);
+			for (List<Integer> t : troncos) {
+				if (!topos.containsKey(ObrasDaQueda.chave(t.get(0), t.get(2))) && (!ida.contains(t) || !volta.contains(t))) {
+					mudam++;
+				}
+			}
+			comAOrdem += ida.equals(volta) ? 0 : 1;
+		}
+		return new int[] {quedas, encostados, noNucleo, mudam, comAOrdem};
+	}
+
+	static boolean pertoDoNucleo(Map<Long, Integer> topos, int x, int z) {
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				if (topos.containsKey(ObrasDaQueda.chave(x + dx, z + dz))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** Os troncos que ficam no mundo simulado: os chunks na ordem, cada um com a Construcao (os troncos dele) e a obra do núcleo. */
+	static Set<List<Integer>> madeiraNoMundo(List<Long> ordem, Set<List<Integer>> troncos, Map<Long, Integer> topos, boolean derrubar) {
+		Set<List<Integer>> mundo = new HashSet<>();
+		for (long k : ordem) {
+			int cx = (int) (k >> 32);
+			int cz = (int) k;
+			for (List<Integer> t : troncos) {
+				if (Math.floorDiv(t.get(0), 16) == cx && Math.floorDiv(t.get(2), 16) == cz) {
+					mundo.add(t);
+				}
+			}
+			List<List<Integer>> cortados = new ArrayList<>();
+			for (List<Integer> t : new ArrayList<>(mundo)) {
+				Integer topo = topos.get(ObrasDaQueda.chave(t.get(0), t.get(2)));
+				if (topo == null || Math.floorDiv(t.get(0), 16) != cx || Math.floorDiv(t.get(2), 16) != cz || t.get(1) < topo) {
+					continue;
+				}
+				mundo.remove(t);
+				if (t.get(1) > topo) {
+					cortados.add(t);
+				}
+			}
+			if (derrubar && !cortados.isEmpty()) {
+				// o derrubar do Estrada.limparAcima (ES:560): os troncos encostados nos que saíram, também na diagonal, até 64, sem passar dos
+				// chunks vizinhos
+				java.util.ArrayDeque<List<Integer>> fila = new java.util.ArrayDeque<>(cortados);
+				Set<List<Integer>> vistos = new HashSet<>(cortados);
+				int derrubados = 0;
+				while (!fila.isEmpty() && derrubados < 64) {
+					List<Integer> p = fila.poll();
+					for (int dx = -1; dx <= 1; dx++) {
+						for (int dy = -1; dy <= 1; dy++) {
+							for (int dz = -1; dz <= 1; dz++) {
+								List<Integer> v = List.of(p.get(0) + dx, p.get(1) + dy, p.get(2) + dz);
+								if (Math.abs(Math.floorDiv(v.get(0), 16) - cx) > 1 || Math.abs(Math.floorDiv(v.get(2), 16) - cz) > 1 || !vistos.add(v)) {
+									continue;
+								}
+								if (mundo.remove(v)) {
+									derrubados++;
+									fila.add(v);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return mundo;
 	}
 
 	/** Os postes de luz com o pé no chunk, como a queda os deixa (os que nascem). */
@@ -1047,35 +1673,66 @@ class ObrasDaQuedaTest {
 		return l;
 	}
 
+	/** A ordem das posições (x, y, z) nos mapas do mundo simulado. */
+	static final java.util.Comparator<List<Integer>> POSICAO = (a, b) -> {
+		for (int i = 0; i < 3; i++) {
+			int c = Integer.compare(a.get(i), b.get(i));
+			if (c != 0) {
+				return c;
+			}
+		}
+		return 0;
+	};
+
 	/**
-	 * O MUNDO SIMULADO dos postes e da obra (o simulador da lição a-obra-nova-nao-acorda-o-limiar-pela-metade, só com as duas escritas que
-	 * cruzam a divisa: o poste do Estrada.poste, que passa o braço e o caído para o vizinho, e a coluna do núcleo, que limpa acima do topo):
-	 * os chunks na ordem dada, cada um com os postes de pé nele (pela regra do Estrada.poste: o em pé para no primeiro que não cabe, o braço
-	 * e a luminária só no em pé inteiro, o caído só em chão firme) e depois a obra dele. O que fica: as peças de cada lugar.
+	 * O MUNDO SIMULADO dos postes e da obra (o simulador da lição a-obra-nova-nao-acorda-o-limiar-pela-metade, só com as escritas que cruzam
+	 * a divisa ou dependem do que cruza: o poste do Estrada.poste, que passa o braço e o caído para o vizinho; a coluna do núcleo, que limpa
+	 * acima do topo; e, desde a revisão de 10/10/2026, a coluna QUEIMADA, que lê o bloco de cima): os chunks na ordem dada, cada um com os
+	 * postes de pé nele (pela regra do Estrada.poste: o em pé para no primeiro que não cabe, o braço e a luminária só no em pé inteiro, o
+	 * caído só em chão firme) e depois a obra dele (a queimada como o ObrasDaQueda.queimar: o bloco aberto para o céu, a peça da estrada por
+	 * cima não conta, menos na prova, RESPEITA_AS_PECAS; o queimado é firme como o asfalto, e o caído deita nele do mesmo jeito). O que fica:
+	 * as peças de cada lugar e o tom de cada bloco queimado ('Q' o queimado, 'R' o rachado).
 	 */
 	static final class MundoSimulado {
-		final Map<List<Integer>, PostesDeLuz.Parte> pecas = new TreeMap<>((a, b) -> {
-			for (int i = 0; i < 3; i++) {
-				int c = Integer.compare(a.get(i), b.get(i));
-				if (c != 0) {
-					return c;
-				}
-			}
-			return 0;
-		});
+		final Map<List<Integer>, PostesDeLuz.Parte> pecas = new TreeMap<>(POSICAO);
+		final Map<List<Integer>, Character> queimadas = new TreeMap<>(POSICAO);
 		final Map<Long, Integer> chao = new HashMap<>();
 
 		static MundoSimulado gerar(PlantaDaMetropole planta, Rodovias r, Plano q, List<Plano> quedas, List<Long> ordem,
 				Set<ObrasDaQueda.Regra> desligadas) {
 			MundoSimulado w = new MundoSimulado();
+			// os postes de cada chunk (os do postesDoChunk, na mesma ordem: as ruas da planta, e os postes de cada uma), feitos uma vez
+			Set<Long> doMundo = new HashSet<>(ordem);
+			Map<Long, List<PostesDeLuz.Poste>> postes = new HashMap<>();
+			for (Trecho t : planta.ruas()) {
+				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, r.desgaste())) {
+					long k = ObrasDaQueda.chave(Math.floorDiv(p.x(), 16), Math.floorDiv(p.z(), 16));
+					if (!doMundo.contains(k)) {
+						continue;
+					}
+					PostesDeLuz.Poste q2 = ObrasDaQueda.poste(quedas, p, desligadas);
+					if (q2 != null) {
+						postes.computeIfAbsent(k, kk -> new ArrayList<>()).add(q2);
+					}
+				}
+			}
 			for (long k : ordem) {
 				int cx = (int) (k >> 32);
 				int cz = (int) k;
-				for (PostesDeLuz.Poste p : postesDoChunk(planta, r.desgaste(), quedas, cx, cz, desligadas)) {
+				for (PostesDeLuz.Poste p : postes.getOrDefault(k, List.of())) {
 					w.poste(planta, r, p);
 				}
-				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), cx * 16, cz * 16, Set.of());
+				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), cx * 16, cz * 16, desligadas);
 				for (Coluna c : o.colunas()) {
+					if (c.tipo() == Tipo.QUEIMADA) {
+						Faixa f = c.faixas().get(0);
+						char tom = w.tom(planta, r, c);
+						if (tom == 'N' || (f.v() & ObrasDaQueda.RESPEITA_AS_PECAS) != 0 && w.pecas.containsKey(List.of(c.x(), f.y0() + 1, c.z()))) {
+							continue;
+						}
+						w.queimadas.put(List.of(c.x(), f.y0(), c.z()), tom);
+						continue;
+					}
 					if (c.tipo() != Tipo.NUCLEO) {
 						continue;
 					}
@@ -1086,14 +1743,40 @@ class ObrasDaQuedaTest {
 			return w;
 		}
 
-		/** O chão firme da coluna (o topo do bloco de cima): o da obra, se já passou; senão o de antes, pela conta. */
+		/** O chão firme da coluna (o topo do bloco de cima): o da obra, se já passou; senão o de antes, pela conta (no lote, o piso). */
 		int chao(PlantaDaMetropole planta, Rodovias r, int x, int z) {
 			Integer c = this.chao.get(ObrasDaQueda.chave(x, z));
 			if (c != null) {
 				return c;
 			}
-			List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, x & ~15, z & ~15);
-			return (int) Math.ceil(ObrasDaQueda.superficie(planta, ruas, r.greide(), r.desgaste(), null, x, z)) - 1;
+			long k = ObrasDaQueda.chave(x & ~15, z & ~15);
+			List<Trecho> ruas = this.ruas.computeIfAbsent(k, kk -> ObrasDaQueda.ruasPerto(planta, x & ~15, z & ~15));
+			Predio lote = ObrasDaQueda.loteEm(this.lotes.computeIfAbsent(k, kk -> ObrasDaQueda.lotesPerto(planta, x & ~15, z & ~15)), x, z);
+			return (int) Math.ceil(ObrasDaQueda.superficie(planta, ruas, r.greide(), r.desgaste(), lote, x, z)) - 1;
+		}
+
+		final Map<Long, List<Trecho>> ruas = new HashMap<>();
+		final Map<Long, List<Predio>> lotes = new HashMap<>();
+
+		/**
+		 * O que o ObrasDaQueda.queimar faz no bloco da coluna queimada (o bloco aberto à parte): 'Q' (o bloco inteiro: o lote, o chão, a pista
+		 * preta), 'R' (a pista rachada, ou a laje dela) ou 'N' (a laje que não é da pista: não é firme nem asfalto, fica).
+		 */
+		char tom(PlantaDaMetropole planta, Rodovias r, Coluna c) {
+			int x = c.x();
+			int z = c.z();
+			long k = ObrasDaQueda.chave(x & ~15, z & ~15);
+			if (ObrasDaQueda.loteEm(this.lotes.computeIfAbsent(k, kk -> ObrasDaQueda.lotesPerto(planta, x & ~15, z & ~15)), x, z) != null) {
+				return 'Q';
+			}
+			List<Trecho> rs = this.ruas.computeIfAbsent(k, kk -> ObrasDaQueda.ruasPerto(planta, x & ~15, z & ~15));
+			Leito l = rs.isEmpty() ? null : Leito.em(rs, x, z);
+			double sup = ObrasDaQueda.superficie(planta, rs, r.greide(), r.desgaste(), null, x, z);
+			boolean pista = l != null && l.faixa() == Leito.Faixa.PISTA;
+			if (sup != Math.floor(sup)) {
+				return pista ? 'R' : 'N';
+			}
+			return pista && (c.faixas().get(0).v() & ObrasDaQueda.RACHADO) != 0 ? 'R' : 'Q';
 		}
 
 		boolean livre(PlantaDaMetropole planta, Rodovias r, int x, int y, int z) {
@@ -1406,6 +2089,175 @@ class ObrasDaQuedaTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a prova dos montes (sem a regra do lote, 20 quedas): %d colunas de monte num lote%n", emLote);
 		assertTrue(emLote > 0, "a prova dos montes não pega");
+	}
+
+	/**
+	 * 7b. O chão queimado fora do núcleo (a crítica, 8; a revisão de 10/10/2026): nos lotes, só o que não está de pé (o parque, o
+	 * estacionamento, o muro, a zona do arrasado), e todo ele; nas ruas, nenhuma calçada nem canteiro, a pista num tom só por rua (o preto só
+	 * na rua sem laje no fogo), e nenhuma listra entre vizinhas da mesma faixa. As provas: nenhum lote (LOTES_ABERTOS desligada) e o formato do
+	 * bloco decidindo (QUEIMA_PELA_FAIXA desligada).
+	 */
+	@Test
+	void oChaoQueimado() {
+		StringBuilder porTipo = new StringBuilder();
+		M.fogo.forEach((k, v) -> porTipo.append(String.format(Locale.ROOT, " %s %d de %d;", k, v[1], v[0])));
+		System.out.printf(Locale.ROOT, "[medida] o chão queimado: %d colunas no fogo fora do núcleo e dos montes (dentro do chão aplainado, fora da praça), "
+				+ "%d queimam (no mergulho, %d de %d); por tipo (queimam de):%s os lotes que não estão de pé: %d, %d sem queimar; %d lotes de pé "
+				+ "queimados; %d calçadas e canteiros queimados; as ruas no fogo: %d pretas, %d rachadas, %d colunas da pista preta com laje; %d "
+				+ "vizinhas da mesma faixa, %d listras%n", M.noFogo, M.queimadasNoFogo, M.queimadasDoMergulho, M.noFogoDoMergulho, porTipo, M.lotesAbertos,
+				M.lotesAbertosSemQueimar, M.lotesDePeQueimados, M.calcadasQueimadas, M.ruasPretas, M.ruasRachadas, M.pistaPretaComLaje, M.vizinhasNaRua,
+				M.listras);
+		assertTrue(M.noFogo > 50_000 && M.lotesAbertos > 5000, "pouco fogo: " + M.noFogo + " colunas, " + M.lotesAbertos + " nos lotes abertos");
+		assertEquals(0, M.lotesAbertosSemQueimar, "coluna do lote que não está de pé sem queimar");
+		assertEquals(0, M.lotesDePeQueimados, "o lote de pé queimado");
+		assertEquals(0, M.calcadasQueimadas, "a calçada ou o canteiro queimado");
+		assertEquals(0, M.pistaPretaComLaje, "a pista preta com laje (a rua em rampa)");
+		assertTrue(M.vizinhasNaRua > 10_000 && M.ruasRachadas > 100, "poucas vizinhas ou ruas em rampa no fogo: " + M.vizinhasNaRua);
+		assertEquals(0, M.listras, "listras no chão queimado da rua");
+		// as provas: sem os lotes, o lote aberto fica sem queimar; o formato do bloco decidindo, as listras da rua em rampa
+		Medidas semLotes = new Medidas();
+		for (Caso caso : M.comLoteAbertoNoFogo.subList(0, Math.min(20, M.comLoteAbertoNoFogo.size()))) {
+			provaDoFogo(caso, Set.of(ObrasDaQueda.Regra.LOTES_ABERTOS), semLotes);
+		}
+		Medidas peloFormato = new Medidas();
+		for (Caso caso : M.comRuaRachada.subList(0, Math.min(20, M.comRuaRachada.size()))) {
+			provaDoFogo(caso, Set.of(ObrasDaQueda.Regra.QUEIMA_PELA_FAIXA), peloFormato);
+		}
+		System.out.printf(Locale.ROOT, "[medida] as provas do chão queimado (20 quedas cada): sem os lotes, %d de %d colunas do lote aberto sem queimar; "
+				+ "pelo formato do bloco, %d listras em %d vizinhas, %d calçadas e canteiros queimados, %d colunas da pista preta com laje%n",
+				semLotes.lotesAbertosSemQueimar, semLotes.lotesAbertos, peloFormato.listras, peloFormato.vizinhasNaRua, peloFormato.calcadasQueimadas,
+				peloFormato.pistaPretaComLaje);
+		assertTrue(semLotes.lotesAbertosSemQueimar > 0, "a prova dos lotes não pega");
+		assertTrue(peloFormato.listras > 0 && peloFormato.calcadasQueimadas > 0, "a prova das listras não pega");
+	}
+
+	/** O chão queimado de uma queda com as regras da parte c desligadas (só as provas), somado em md. */
+	static void provaDoFogo(Caso caso, Set<ObrasDaQueda.Regra> desligadas, Medidas md) {
+		Rodovias r = MUNDOS.get(caso.sal());
+		PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
+		Plano q = planta.queda();
+		fogo(q, planta, r.greide(), r.desgaste(), obras(r, planta, q, desligadas).get(Tipo.QUEIMADA)).somarEm(md);
+	}
+
+	/**
+	 * 7c. A idade e o rastro sem cara de padrão (a regra do dono "nada com cara de padrão"; a revisão de 10/10/2026): a areia da idade passa do
+	 * eixo para o lado de lá (a beira do lado em onda), e as corridas dela ao longo do sulco não saem em múltiplos de 8; o rastro do
+	 * combustível com as pontas desfiadas e a beira pela metade (não um retângulo da largura do sulco). As provas: a idade de antes
+	 * (IDADE_COM_RUIDO desligada: os trechos de 8 cortados no eixo) e o rastro de antes (BORDA_DO_RASTRO desligada).
+	 */
+	@Test
+	void aIdadeEORastroSemPadrao() {
+		double deOito = Padrao.deOito(M.corridas);
+		System.out.printf(Locale.ROOT, "[medida] a idade: %d colunas de terra revirada, %d cobertas pela areia (%.0f%%), %d do lado de lá do eixo; %d "
+				+ "corridas ao longo do sulco, %.0f%% com o comprimento múltiplo de 8 (± 1); o rastro: %d colunas fora do fogo, %d queimadas; %d fatias, "
+				+ "%d cheias; %d pontas, %d desfiadas%n", M.candidatas, M.cobertas, 100.0 * M.cobertas / Math.max(1, M.candidatas), M.cobertasDoOutroLado,
+				M.corridas.size(), 100 * deOito, M.rastro, M.rastroQueimado, M.fatiasDoRastro, M.fatiasCheias, M.pontasDoRastro, M.pontasDesfiadas);
+		assertTrue(M.candidatas > 50_000 && M.corridas.size() > 500 && M.fatiasDoRastro > 500 && M.pontasDoRastro > 500, "pouca idade ou rastro");
+		double cobertas = (double) M.cobertas / M.candidatas;
+		assertTrue(cobertas >= 0.15 && cobertas <= 0.45, "a idade fora de 20 a 40%: " + cobertas);
+		assertTrue(M.cobertasDoOutroLado > 0.03 * M.cobertas, "a idade cortada no eixo: " + M.cobertasDoOutroLado + " de " + M.cobertas);
+		assertTrue(deOito < 0.6, "as corridas da idade em múltiplos de 8: " + deOito);
+		assertTrue(M.fatiasCheias < 0.5 * M.fatiasDoRastro, "o rastro em retângulo: " + M.fatiasCheias + " de " + M.fatiasDoRastro + " fatias cheias");
+		assertTrue(M.pontasDesfiadas > 0.5 * M.pontasDoRastro, "as pontas do rastro retas: " + M.pontasDesfiadas + " de " + M.pontasDoRastro);
+		// as provas: a idade de antes (os trechos de 8 cortados no eixo) e o rastro de antes (o retângulo)
+		Medidas idade = new Medidas();
+		Medidas rastro = new Medidas();
+		for (Caso caso : M.pelaAvenida.subList(0, Math.min(40, M.pelaAvenida.size()))) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
+			Plano q = planta.queda();
+			padrao(q, r.povoados(), obras(r, planta, q, Set.of(ObrasDaQueda.Regra.IDADE_COM_RUIDO)).get(Tipo.NUCLEO)).somarEm(idade);
+		}
+		for (Caso caso : M.comRastro.subList(0, Math.min(40, M.comRastro.size()))) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
+			Plano q = planta.queda();
+			padrao(q, r.povoados(), obras(r, planta, q, Set.of(ObrasDaQueda.Regra.BORDA_DO_RASTRO)).get(Tipo.NUCLEO)).somarEm(rastro);
+		}
+		System.out.printf(Locale.ROOT, "[medida] as provas (40 quedas cada): a idade de antes, %d de %d cobertas do lado de lá, %.0f%% de %d corridas em "
+				+ "múltiplos de 8; o rastro de antes, %d de %d fatias cheias, %d de %d pontas desfiadas%n", idade.cobertasDoOutroLado, idade.cobertas,
+				100 * Padrao.deOito(idade.corridas), idade.corridas.size(), rastro.fatiasCheias, rastro.fatiasDoRastro, rastro.pontasDesfiadas,
+				rastro.pontasDoRastro);
+		assertTrue(idade.cobertasDoOutroLado <= 0.03 * idade.cobertas && Padrao.deOito(idade.corridas) >= 0.6, "a prova da idade não pega");
+		assertTrue(rastro.fatiasCheias >= 0.5 * rastro.fatiasDoRastro && rastro.pontasDesfiadas <= 0.5 * rastro.pontasDoRastro,
+				"a prova do rastro não pega");
+	}
+
+	/**
+	 * A GUARDA DO ESCRITOR (a crítica, 16; a revisão de 10/10/2026), lida no fonte como a ordem do place: o escritor do ObrasDaQueda (de "a
+	 * escrita (o jogo)" até "a conta (o chunk)") não chama o limparAcima, o derrubar nem o chão da Estrada, só lê o heightmap no limite do
+	 * LIMPAR_ACIMA, e toda posição que ele lê ou escreve é da própria coluna (pos.set(x, ..., z), nenhum offset nem BlockPos novo). Os
+	 * testes rodam a conta (o doChunk); o que só o jogo roda, o escritor, fica preso aqui. As violações (vazio: nenhuma).
+	 */
+	static List<String> guardaDoEscritor(String fonte) {
+		List<String> erros = new ArrayList<>();
+		int ini = fonte.indexOf("a escrita (o jogo)");
+		int fim = fonte.indexOf("a conta (o chunk)");
+		if (ini < 0 || fim < ini) {
+			erros.add("o escritor não foi achado no fonte");
+			return erros;
+		}
+		String escrita = fonte.substring(ini, fim);
+		for (String proibido : new String[] {"limparAcima(", "derrubar(", "Estrada.chao(", "new BlockPos(", ".offset(", ".above(", ".below(", ".relative(",
+				"immutable("}) {
+			if (escrita.contains(proibido)) {
+				erros.add("o escritor usa " + proibido);
+			}
+		}
+		int limpar = escrita.indexOf("case LIMPAR_ACIMA");
+		int depois = limpar < 0 ? -1 : escrita.indexOf("case ", limpar + 1);
+		for (int i = escrita.indexOf("getHeight("); i >= 0; i = escrita.indexOf("getHeight(", i + 1)) {
+			if (i < limpar || i > depois) {
+				erros.add("o escritor lê o heightmap fora do LIMPAR_ACIMA");
+			}
+		}
+		for (int i = escrita.indexOf("pos.set("); i >= 0; i = escrita.indexOf("pos.set(", i + 1)) {
+			List<String> args = new ArrayList<>();
+			int nivel = 0;
+			StringBuilder a = new StringBuilder();
+			for (int j = i + "pos.set(".length(); j < escrita.length(); j++) {
+				char ch = escrita.charAt(j);
+				if (ch == '(') {
+					nivel++;
+				} else if (ch == ')' && nivel-- == 0) {
+					args.add(a.toString().trim());
+					break;
+				} else if (ch == ',' && nivel == 0) {
+					args.add(a.toString().trim());
+					a.setLength(0);
+					continue;
+				}
+				a.append(ch);
+			}
+			if (args.size() != 3 || !args.get(0).equals("x") || !args.get(2).equals("z")) {
+				erros.add("o escritor sai da coluna: pos.set(" + String.join(", ", args) + ")");
+			}
+		}
+		return erros;
+	}
+
+	/** O escritor só mexe na própria coluna (a guarda do fonte); a prova: a guarda reprova o escritor trocado (o limpar da Estrada, etc.). */
+	@Test
+	void oEscritorSoMexeNaColuna() throws IOException {
+		String fonte = Files.readString(Path.of("src", "main", "java", "com", "devilsden", "ruinas", "estrada", "ObrasDaQueda.java"), StandardCharsets.UTF_8);
+		List<String> erros = guardaDoEscritor(fonte);
+		// as provas: o escritor trocado reprova (o laço próprio pelo limpar da Estrada, o queimado pelo heightmap, a posição do vizinho)
+		String[][] trocas = {
+				{"case LIMPAR_ACIMA -> {", "case LIMPAR_ACIMA -> {\n\t\t\t\t\tEstrada.limparAcima(level, pos, x, f.y0(), z);"},
+				{"private static void queimar(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int v) {",
+						"private static void queimar(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int v) {\n\t\ty = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;"},
+				{"pos.set(x, y + 1, z)", "pos.set(x + 1, y + 1, z)"}};
+		List<Integer> pegas = new ArrayList<>();
+		for (String[] t : trocas) {
+			assertTrue(fonte.contains(t[0]), "a troca da prova não acha o trecho: " + t[0]);
+			pegas.add(guardaDoEscritor(fonte.replace(t[0], t[1])).size());
+		}
+		System.out.printf(Locale.ROOT, "[medida] a guarda do escritor: %d violações no fonte; as provas (o limpar da Estrada, o heightmap no queimado, a "
+				+ "posição do vizinho): %s violações%n", erros.size(), pegas);
+		assertTrue(erros.isEmpty(), "o escritor do ObrasDaQueda: " + erros);
+		for (int n : pegas) {
+			assertTrue(n > 0, "a prova da guarda não pega");
+		}
 	}
 
 	/** 8. Nenhuma meia árvore: as árvores do canteiro no núcleo, nos montes e nas zonas. */

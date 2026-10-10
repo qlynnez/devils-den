@@ -598,9 +598,10 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 
 	/**
 	 * O que a estrada (e o mobiliário das ruas) pôs em pé: não é chão, e o corte não tira. Desde o M4A1a, também o mastro da
-	 * passagem de nível (a cancela, o sinal e a cruz; a placa de aviso é uma Placa).
+	 * passagem de nível (a cancela, o sinal e a cruz; a placa de aviso é uma Placa). O chão queimado da queda passa por baixo delas
+	 * (ObrasDaQueda.queimar: o caído do poste do vizinho atravessa a divisa).
 	 */
-	private static boolean daEstrada(BlockState s) {
+	static boolean daEstrada(BlockState s) {
 		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA) || s.is(BlocosRuinas.SEMAFORO) || s.is(BlocosRuinas.POSTE_TORTO)
 				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.is(BlocosRuinas.PECA_DO_POSTE) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
 				|| s.is(BlocosRuinas.BANCO_DO_PONTO) || s.is(BlocosRuinas.CANCELA) || s.is(BlocosRuinas.SINAL_DA_FERROVIA)

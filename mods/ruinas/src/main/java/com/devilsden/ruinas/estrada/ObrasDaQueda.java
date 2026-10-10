@@ -1,7 +1,11 @@
 package com.devilsden.ruinas.estrada;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.devilsden.ruinas.BlocosDoAeroporto;
@@ -36,37 +40,73 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * asa, a terra empurrada): a coluna é da queda. O TOPO é o QuedaNaMetropole.Plano.topo (a mesma função pura que o mod Carros lê: o contrato
  * do plano, 3.6), com o material pela marca: a terra revirada do bioma (Piso.aterro) no fundo e na terra jogada; o asfalto rachado onde
  * era a pista; a calçada sem a laje de cima onde era a calçada e o canteiro (o canteiro esmagado); o chão do bioma no lote arrasado; o
- * concreto queimado (o pavimento) e o chão queimado (a terra) no raio do fogo e no rastro do combustível; e A IDADE (o estudo da
- * destruição, 9: "nada fresco"): o fundo coberto pela areia do bioma (Piso.cobertura) em 20 a 40% do comprimento, em trechos, de um lado
- * só (o vento da cidade). Abaixo do topo, o vão (a caverna, o buraco da pista, o meio bloco de uma laje) enche com a terra do bioma; acima,
- * TUDO sai, pelo laço próprio (a crítica, 16: o Estrada.limparAcima deixa o que a estrada pôs e o "derrubar" dele tira troncos dos chunks
- * vizinhos, o pilar de madeira de um prédio inclusive, conforme a ordem dos chunks). A árvore do canteiro é de uma coluna só: sai inteira
- * com ela;</li>
+ * concreto queimado (o pavimento) e o chão queimado (a terra) no raio do fogo e no rastro do combustível (as pontas do rastro desfiadas e
+ * a beira dele queimada pela metade, pelo ruído da coluna); e A IDADE (o estudo da destruição, 9: "nada fresco"): o fundo coberto pela
+ * areia do bioma (Piso.cobertura) em 20 a 40% do comprimento, em trechos de 5 a 12, do lado do vento da cidade, com as bordas pelo ruído
+ * (a beira do lado ondula e passa do eixo, as pontas saem em dente). Abaixo do topo, o vão (a caverna, o buraco da pista, o meio bloco de
+ * uma laje) enche com a terra do bioma; acima, TUDO sai, pelo laço próprio (a crítica, 16: o Estrada.limparAcima deixa o que a estrada pôs
+ * e o "derrubar" dele tira troncos dos chunks vizinhos, o pilar de madeira de um prédio inclusive, conforme a ordem dos chunks; o teste
+ * lê o fonte do escritor). A árvore do canteiro é de uma coluna só: sai inteira com ela;</li>
  * <li>o MONTE fora dos lotes (a zona MONTE: o alto que caiu para a frente, o arrasado que transborda, a saída do rasgo; o de dentro do lote
  * golpeado é do Arquiteto, a parte b): a altura é a do Plano.monte (os blocos inteiros e a laje de entulho no meio bloco que sobra, como o
  * monte do desabamento: Construcao.monteNaRua), em cima da SUPERFÍCIE da coluna pela conta (a regra da Estrada: a pista, a laje da
  * calçada e do canteiro, o chão da planta fora da rua), nunca a do mundo; o vão debaixo da base (o buraco da pista) enche com a terra;</li>
- * <li>o CHÃO QUEIMADO fora do núcleo e dos montes (a crítica, 8): as colunas fora dos lotes a até o raio do fogo (o Plano.noFogo, com a
- * beira pelo ruído), na altura da conta e nunca a do heightmap (o braço do poste do vizinho muda o heightmap conforme a ordem dos chunks);
- * o bloco de cima, aberto para o céu, vira o concreto queimado (o asfalto, a calçada) ou o chão queimado (a terra); a laje do asfalto da
- * pista de meio bloco, a do asfalto rachado (a altura não muda); a laje da calçada e a do canteiro ficam.</li>
+ * <li>o CHÃO QUEIMADO fora do núcleo e dos montes (a crítica, 8): as colunas a até o raio do fogo (o Plano.noFogo, com a beira pelo
+ * ruído) abertas para o céu fora dos lotes de pé, na altura da conta e nunca a do heightmap (o braço do poste do vizinho muda o heightmap
+ * conforme a ordem dos chunks). Quem queima decide a FAIXA, pela conta, nunca o formato do bloco (⛑ a revisão de 10/10/2026: pelo formato,
+ * a rua em rampa saía em listras): a pista queima num tom só por rua (o concreto queimado onde a pista dela no fogo é toda de bloco
+ * inteiro; senão, o bloco e a laje no asfalto rachado); a calçada e o canteiro não queimam (não há laje queimada), e a borda fica no
+ * meio-fio; o chão fora das ruas vira o chão queimado; nos lotes, o que não está de pé (o parque, o estacionamento, o muro e a zona do
+ * arrasado: Plano.noArrasado), no piso. O bloco só queima aberto para o céu, e as peças da estrada por cima não contam (o caído do poste
+ * do vizinho deita antes ou depois: o mesmo mundo nas duas ordens).</li>
  * </ul>
  * Os postes de luz, o mobiliário (a Sinalizacao) e as árvores do canteiro leem a queda pela conta, cada um no passo dele (o braço do poste
  * e o caído passam para o chunk vizinho: decididos aqui, saem iguais em qualquer ordem de chunks): poste, arvore e quedas, abaixo.
  * <p>
  * Nenhum bloco novo, nenhum líquido nem fogo do jogo. ⚑ Os números que não são do plano são proposta do agente: a idade, os pedaços do
- * monte. Os canais da parte c são os de QuedaNaMetropole.CANAIS_DO_CHAO (1680 a 1689).
+ * monte, as bordas pelo ruído. Os canais da parte c são os de QuedaNaMetropole.CANAIS_DO_CHAO (1680 a 1689).
  */
 public final class ObrasDaQueda {
-	/** A idade (1680): a fração do sulco coberta e o lado do vento; os trechos cobertos (1681); os pedaços do monte (1682). */
+	/**
+	 * A idade (1680): a fração do sulco coberta e o lado do vento; os trechos cobertos (1681); os pedaços do monte (1682); as pontas do
+	 * rastro (1683); o comprimento dos trechos da idade (1684); as bordas da idade, o dente das pontas e a beira do lado (1685); a onda da
+	 * beira do lado (1686).
+	 */
 	static final long C_IDADE = QuedaNaMetropole.CANAIS_DO_CHAO[0];
 	static final long C_TRECHO = QuedaNaMetropole.CANAIS_DO_CHAO[1];
 	static final long C_MONTE = QuedaNaMetropole.CANAIS_DO_CHAO[2];
+	static final long C_RASTRO = QuedaNaMetropole.CANAIS_DO_CHAO[3];
+	static final long C_COMPRIMENTO = QuedaNaMetropole.CANAIS_DO_CHAO[4];
+	static final long C_BORDA = QuedaNaMetropole.CANAIS_DO_CHAO[5];
+	static final long C_ONDA = QuedaNaMetropole.CANAIS_DO_CHAO[6];
 	/** O vão debaixo do topo (a caverna, o buraco) enche com a terra do bioma até esta profundidade. */
 	static final int ENCHE = 12;
-	/** A idade (o estudo da destruição, 9): o sulco coberto em 20 a 40% do comprimento, em trechos de TRECHO blocos. ⚑ proposta */
+	/**
+	 * A idade (o estudo da destruição, 9): o sulco coberto em 20 a 40% do comprimento, em trechos de TRECHOS blocos (5 a 12), com o dente
+	 * das pontas (DENTE: ± metade, pela coluna), a beira do lado em onda (ONDA: ± 1,5 a cada PASSO_DA_ONDA, pela linha) e o dente dela
+	 * (± metade de DENTE_DO_LADO, pela coluna). ⚑ proposta. TRECHO: o trecho fixo de antes da revisão (só a prova, IDADE_COM_RUIDO).
+	 */
 	static final double[] IDADE = {0.2, 0.4};
 	static final int TRECHO = 8;
+	static final double[] TRECHOS = {5, 12};
+	static final double DENTE = 2.5;
+	static final double ONDA = 1.5;
+	static final double PASSO_DA_ONDA = 6;
+	static final double DENTE_DO_LADO = 1.0;
+	/** Os trechos da idade são contados a partir daqui (antes do toque) até ATE_ONDE: o sulco mais longo cabe com folga. */
+	static final double DESDE = -64;
+	static final double ATE_ONDE = 800;
+	/**
+	 * O rastro do combustível (a marca queimado do plano fora do fogo, D 6): as pontas desfiadas em PONTA blocos (a chance de queimar sobe
+	 * de 1/(PONTA + 1) a 1 em direção ao meio do rastro) e a beira do sulco queimada pela metade (BEIRA_DO_RASTRO). ⚑ proposta
+	 */
+	static final int PONTA = 3;
+	static final double BEIRA_DO_RASTRO = 0.5;
+	/** O tom da pista queimada (a variante da faixa QUEIMAR): o preto (o concreto queimado) ou o rachado (o bloco e a laje). */
+	public static final int PRETO = 0;
+	public static final int RACHADO = 1;
+	/** Só a prova (Regra.PECAS_DA_ESTRADA desligada): o queimar respeita as peças da estrada por cima, a regra de antes. */
+	public static final int RESPEITA_AS_PECAS = 2;
 	/** O monte: a viga e o concreto rachado entre o entulho (as chances do Construcao.monteNaRua). */
 	static final double VIGA = 0.08;
 	static final double CONCRETO = 0.3;
@@ -81,7 +121,11 @@ public final class ObrasDaQueda {
 		ASFALTO_RACHADO, CALCADA, CHAO, TERRA, COBERTURA, CONCRETO_QUEIMADO, CHAO_QUEIMADO,
 		/** O monte: os pedaços (a viga: v = eixo, 0 x, 2 z) e a laje de entulho do meio bloco de cima. */
 		ENTULHO, CONCRETO_RACHADO, VIGA, LAJE_DE_ENTULHO,
-		/** O bloco de cima, se for inteiro e aberto para o céu, vira queimado: o pavimento, o concreto queimado; a terra, o chão queimado. */
+		/**
+		 * O bloco de y, aberto para o céu (as peças da estrada por cima não contam), vira queimado: o pavimento, o concreto queimado; a terra,
+		 * o chão queimado; a laje do asfalto, a do asfalto rachado. Na variante RACHADO (a pista em rampa), o asfalto inteiro vira o asfalto
+		 * rachado (o tom da laje).
+		 */
 		QUEIMAR
 	}
 
@@ -112,9 +156,14 @@ public final class ObrasDaQueda {
 	 * As regras da parte c que um teste desliga SÓ PARA A PROVA (nunca no jogo; o jogo passa Set.of()): LIMPAR_ACIMA (a coluna do núcleo
 	 * limpa acima do topo; desligada, só o topo é escrito, e o que estava acima fica: a laje, a árvore, o entulho), MONTE_FORA_DOS_LOTES (o
 	 * monte daqui só fora dos lotes; desligada, também nos lotes golpeados, que são do Arquiteto) e MOBILIARIO (os postes, o mobiliário e as
-	 * árvores do canteiro leem a queda; desligada, o de antes).
+	 * árvores do canteiro leem a queda; desligada, o de antes). Desde a revisão de 10/10/2026: LOTES_ABERTOS (o chão queimado nos lotes que
+	 * não estão de pé; desligada, nenhum lote queima), QUEIMA_PELA_FAIXA (a faixa decide quem queima e o tom da pista; desligada, o formato
+	 * do bloco: as listras da rua em rampa), PECAS_DA_ESTRADA (o queimado passa por baixo das peças da estrada; desligada, a peça por cima
+	 * segura o bloco, e o caído do vizinho deixa o mundo pela ordem dos chunks), IDADE_COM_RUIDO (as bordas da idade pelo ruído; desligada,
+	 * os trechos de 8 cortados no eixo) e BORDA_DO_RASTRO (as pontas do rastro desfiadas e a beira dele pela metade; desligada, o retângulo).
 	 */
-	public enum Regra { LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES, MOBILIARIO }
+	public enum Regra { LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES, MOBILIARIO, LOTES_ABERTOS, QUEIMA_PELA_FAIXA, PECAS_DA_ESTRADA, IDADE_COM_RUIDO,
+		BORDA_DO_RASTRO }
 
 	private ObrasDaQueda() {
 	}
@@ -180,7 +229,7 @@ public final class ObrasDaQueda {
 						level.setBlock(pos, terra, 2);
 					}
 				}
-				case QUEIMAR -> queimar(level, pos, x, f.y0(), z);
+				case QUEIMAR -> queimar(level, pos, x, f.y0(), z, f.v());
 				case LAJE_DE_ENTULHO -> {
 					// a laje de entulho troca o ar, a planta e a laje da coluna (a da calçada, a do asfalto de meio bloco)
 					BlockState s = level.getBlockState(pos.set(x, f.y0(), z));
@@ -220,14 +269,19 @@ public final class ObrasDaQueda {
 	}
 
 	/**
-	 * O chão queimado: o bloco em y, aberto para o céu (a laje por cima, o monte, o poste: fica), vira queimado se for inteiro; a laje do
-	 * asfalto (a pista de meio bloco) vira a laje do asfalto rachado, a mais escura que existe (nenhum bloco novo: a altura não muda, e os
-	 * carros e o mobiliário seguem apoiados nela). ⛑ 10/10/2026, a prévia: só o bloco inteiro queimando, a rua em rampa saía em listras de
-	 * preto e cinza a cada 6 blocos (o meio bloco do greide); a laje da calçada e do canteiro fica.
+	 * O chão queimado: o bloco em y, aberto para o céu, vira queimado se for inteiro; a laje do asfalto (a pista de meio bloco) vira a laje do
+	 * asfalto rachado, a mais escura que existe (nenhum bloco novo: a altura não muda, e os carros e o mobiliário seguem apoiados nela). Na
+	 * variante RACHADO (a pista com laje no fogo), o asfalto inteiro vira o asfalto rachado também: o mesmo tom da laje. Quem queima e o tom
+	 * vêm da conta (o doChunk, pela faixa), nunca do formato do bloco: ⛑ 10/10/2026, a revisão, o formato decidia (o inteiro queimava, a laje
+	 * da calçada e do canteiro ficava), e a rua em rampa saía em listras de preto e claro a cada ~6 blocos na calçada e no canteiro (a
+	 * revisão mediu 1.323 trocas em 42 de 60 quedas do mundo 11), e de preto e cinza na pista. Aberto para o céu: o ar, a planta e AS PEÇAS
+	 * DA ESTRADA (o caído do poste do vizinho deita até 4 blocos, passa a divisa e só deita em chão firme: o queimado é firme como o asfalto,
+	 * e o mundo sai o mesmo em qualquer ordem dos chunks; ⛑ antes, a peça segurava o bloco, e a revisão mediu 11 peças de caído sobre o
+	 * queimado de outro chunk, em 5 de 120 quedas).
 	 */
-	private static void queimar(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z) {
+	private static void queimar(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int v) {
 		BlockState acima = level.getBlockState(pos.set(x, y + 1, z));
-		if (!acima.isAir() && !acima.canBeReplaced()) {
+		if (!acima.isAir() && !acima.canBeReplaced() && ((v & RESPEITA_AS_PECAS) != 0 || !Estrada.daEstrada(acima))) {
 			return;
 		}
 		BlockState s = level.getBlockState(pos.set(x, y, z));
@@ -238,16 +292,21 @@ public final class ObrasDaQueda {
 		if (s.isAir() || !s.getFluidState().isEmpty() || !s.isFaceSturdy(level, pos, Direction.UP)) {
 			return;
 		}
-		if (pavimento(s)) {
+		if ((v & RACHADO) != 0 && asfalto(s)) {
+			if (!s.is(BlocosRuinas.ASFALTO_RACHADO)) {
+				level.setBlock(pos, BlocosRuinas.ASFALTO_RACHADO.defaultBlockState(), 2);
+			}
+		} else if (asfalto(s) || s.is(BlocosRuinas.CALCADA) || s.is(BlocosRuinas.CONCRETO) || s.is(BlocosRuinas.CONCRETO_RACHADO)) {
 			level.setBlock(pos, BlocosDoAeroporto.CONCRETO_QUEIMADO.defaultBlockState(), 2);
 		} else if (!s.hasBlockEntity() && !s.is(BlocosDoAeroporto.CONCRETO_QUEIMADO)) {
 			level.setBlock(pos, BlocosDoAeroporto.CHAO_QUEIMADO.defaultBlockState(), 2);
 		}
 	}
 
-	private static boolean pavimento(BlockState s) {
+	/** Os asfaltos inteiros da pista (e a faixa pintada dela). */
+	private static boolean asfalto(BlockState s) {
 		return s.is(BlocosRuinas.ASFALTO) || s.is(BlocosRuinas.ASFALTO_RACHADO) || s.is(BlocosRuinas.ASFALTO_ARENOSO) || s.is(BlocosRuinas.ASFALTO_EMPOEIRADO)
-				|| s.is(BlocosRuinas.ASFALTO_COM_FAIXA) || s.is(BlocosRuinas.CALCADA) || s.is(BlocosRuinas.CONCRETO) || s.is(BlocosRuinas.CONCRETO_RACHADO);
+				|| s.is(BlocosRuinas.ASFALTO_COM_FAIXA);
 	}
 
 	// ============================================================================================ a conta (o chunk)
@@ -263,7 +322,9 @@ public final class ObrasDaQueda {
 		}
 		List<Predio> lotes = lotesPerto(planta, x0, z0);
 		List<Trecho> ruas = ruasPerto(planta, x0, z0);
-		Idade idade = Idade.de(q, povoados);
+		Idade idade = Idade.de(q, povoados, !desligadas.contains(Regra.IDADE_COM_RUIDO));
+		Map<Trecho, Integer> tons = new IdentityHashMap<>();
+		Map<Long, Boolean> eixo = new HashMap<>();
 		List<Coluna> colunas = new ArrayList<>();
 		int cx = planta.metropole().x();
 		int cz = planta.metropole().z();
@@ -273,7 +334,7 @@ public final class ObrasDaQueda {
 			for (int x = x0; x < x0 + 16; x++) {
 				Zona zona = no.zona(x, z);
 				if (zona == Zona.NUCLEO) {
-					colunas.add(nucleo(q, ruas, povoados, idade, x, z, desligadas));
+					colunas.add(nucleo(q, ruas, povoados, idade, eixo, x, z, desligadas));
 					continue;
 				}
 				Predio lote = loteEm(lotes, x, z);
@@ -285,7 +346,7 @@ public final class ObrasDaQueda {
 				}
 				// o chão queimado (a zona FORA nunca está no fogo: o índice já o diz); longe da praça (o chão da rotatória é dela) e dentro do
 				// chão aplainado (fora dele, a superfície é a do mundo)
-				if (lote != null || zona == Zona.FORA || !q.noFogo(x, z)) {
+				if (zona == Zona.FORA || !q.noFogo(x, z)) {
 					continue;
 				}
 				double dx = x + 0.5 - cx;
@@ -293,12 +354,103 @@ public final class ObrasDaQueda {
 				if (Math.abs(x - cx) <= praca && Math.abs(z - cz) <= praca || Math.sqrt(dx * dx + dz * dz) > borda) {
 					continue;
 				}
-				// o bloco onde fica a superfície (a laje, no meio bloco): o escritor queima o inteiro e escurece a laje do asfalto
-				int y = (int) Math.ceil(superficie(planta, ruas, greide, desgaste, null, x, z)) - 1;
-				colunas.add(new Coluna(x, z, Tipo.QUEIMADA, y, List.of(new Faixa(y, y, Material.QUEIMAR, 0))));
+				Coluna queimada = queimada(q, planta, ruas, greide, desgaste, lote, tons, x, z, desligadas);
+				if (queimada != null) {
+					colunas.add(queimada);
+				}
 			}
 		}
 		return colunas.isEmpty() ? Obras.VAZIA : new Obras(List.copyOf(colunas));
+	}
+
+	/**
+	 * A COLUNA QUEIMADA fora do núcleo e dos montes (a coluna no fogo, longe da praça e dentro do chão aplainado), ou null: não queima. Pela
+	 * conta, nunca pelo mundo (a crítica, 8; a revisão de 10/10/2026):
+	 * <ul>
+	 * <li>no LOTE, só o que não está de pé, no piso: o lote aberto (o parque, o estacionamento, o muro) e a zona do arrasado
+	 * (Plano.noArrasado: o corte leva tudo do piso para cima); o lote de pé fica (o telhado e o vidro queimados são da parte b);</li>
+	 * <li>na RUA, pela faixa: a calçada e o canteiro não queimam (não há laje queimada, e a laje e o bloco inteiro se alternam na rampa:
+	 * a borda fica no meio-fio); a pista no tom da rua (tomDaPista);</li>
+	 * <li>fora deles (o talude, o chão da planta), o bloco da superfície.</li>
+	 * </ul>
+	 */
+	static Coluna queimada(Plano q, PlantaDaMetropole planta, List<Trecho> ruas, Greide greide, Desgaste desgaste, Predio lote,
+			Map<Trecho, Integer> tons, int x, int z, Set<Regra> desligadas) {
+		int pecas = desligadas.contains(Regra.PECAS_DA_ESTRADA) ? RESPEITA_AS_PECAS : 0;
+		if (lote != null) {
+			if (desligadas.contains(Regra.LOTES_ABERTOS) || !(aberto(lote) || q.noArrasado(x, z))) {
+				return null;
+			}
+			int y = lote.piso();
+			return new Coluna(x, z, Tipo.QUEIMADA, y, List.of(new Faixa(y, y, Material.QUEIMAR, PRETO | pecas)));
+		}
+		int tom = PRETO;
+		if (!desligadas.contains(Regra.QUEIMA_PELA_FAIXA)) {
+			Leito l = ruas.isEmpty() ? null : Leito.em(ruas, x, z);
+			if (l != null && (l.faixa() == Leito.Faixa.CALCADA || l.faixa() == Leito.Faixa.CANTEIRO)) {
+				return null;
+			}
+			if (l != null && l.faixa() == Leito.Faixa.PISTA) {
+				tom = tons.computeIfAbsent(l.rua(), t -> tomDaPista(q, t, greide));
+			}
+		}
+		// o bloco onde fica a superfície (a laje, no meio bloco)
+		int y = (int) Math.ceil(superficie(planta, ruas, greide, desgaste, null, x, z)) - 1;
+		return new Coluna(x, z, Tipo.QUEIMADA, y, List.of(new Faixa(y, y, Material.QUEIMAR, tom | pecas)));
+	}
+
+	/** O lote aberto, sem prédio de pé: o parque, o estacionamento, o muro (o que sobrou da casa derrubada). */
+	static boolean aberto(Predio lote) {
+		return lote.tipo() == Predio.Tipo.PARQUE || lote.tipo() == Predio.Tipo.ESTACIONAMENTO || lote.tipo() == Predio.Tipo.MURO;
+	}
+
+	/**
+	 * O TOM DA PISTA da rua no fogo, um só para a rua inteira (a revisão de 10/10/2026: nunca pelo formato do bloco): PRETO (o concreto
+	 * queimado) se a pista dela a até o alcance do fogo é toda de bloco inteiro (o greide da rua vai em reta de uma ponta à outra: basta
+	 * a altura nas duas pontas do pedaço de perto); senão RACHADO (o bloco inteiro e a laje no asfalto rachado: o mesmo tom). A emenda entre
+	 * as ruas fica no cruzamento, onde o Leito troca de rua.
+	 */
+	static int tomDaPista(Plano q, Trecho rua, Greide greide) {
+		QuedaNaMetropole.Fogo f = q.fogo();
+		// o pedaço da rua cujas colunas da pista podem estar no fogo: as estações a até o alcance mais a meia pista (a coluna da pista fica a
+		// até a meia pista da linha dela) e a folga de meio bloco, a corda do círculo em cada segmento do trecho
+		double r = q.alcanceDoFogo() + rua.via().meiaPista + 0.75;
+		double s0 = Double.MAX_VALUE;
+		double s1 = -Double.MAX_VALUE;
+		double[] xs = rua.xs();
+		double[] zs = rua.zs();
+		double[] ss = rua.s();
+		for (int i = 0; i + 1 < xs.length; i++) {
+			double ex = xs[i + 1] - xs[i];
+			double ez = zs[i + 1] - zs[i];
+			double len2 = ex * ex + ez * ez;
+			double fx = xs[i] - f.x();
+			double fz = zs[i] - f.z();
+			// |(xs, zs) + u e − c|² = r²: a u² + 2 b u + cc = 0
+			double b = fx * ex + fz * ez;
+			double cc = fx * fx + fz * fz - r * r;
+			double disc = b * b - len2 * cc;
+			if (len2 <= 0 || disc < 0) {
+				continue;
+			}
+			double raiz = Math.sqrt(disc);
+			double u0 = Math.max(0, (-b - raiz) / len2);
+			double u1 = Math.min(1, (-b + raiz) / len2);
+			if (u0 > u1) {
+				continue;
+			}
+			s0 = Math.min(s0, ss[i] + u0 * (ss[i + 1] - ss[i]));
+			s1 = Math.max(s1, ss[i] + u1 * (ss[i + 1] - ss[i]));
+		}
+		if (s0 > s1) {
+			return RACHADO;
+		}
+		// o greide da rua vai em reta de uma ponta à outra: o mais baixo e o mais alto do pedaço ficam nas pontas dele
+		double ha = greide.altura(rua, s0);
+		double hb = greide.altura(rua, s1);
+		double baixo = Math.min(ha, hb);
+		double alto = Math.max(ha, hb);
+		return Math.floor(baixo) == Math.floor(alto) && alto - Math.floor(alto) < 0.5 ? PRETO : RACHADO;
 	}
 
 	/**
@@ -307,26 +459,28 @@ public final class ObrasDaQueda {
 	 * não é do núcleo.
 	 */
 	public static Coluna coluna(Plano q, List<Trecho> ruas, Povoados povoados, int x, int z) {
-		return q.nucleo(x, z) ? nucleo(q, ruas, povoados, Idade.de(q, povoados), x, z, Set.of()) : null;
+		return q.nucleo(x, z) ? nucleo(q, ruas, povoados, Idade.de(q, povoados, true), new HashMap<>(), x, z, Set.of()) : null;
 	}
 
-	private static Coluna nucleo(Plano q, List<Trecho> ruas, Povoados povoados, Idade idade, int x, int z, Set<Regra> desligadas) {
+	private static Coluna nucleo(Plano q, List<Trecho> ruas, Povoados povoados, Idade idade, Map<Long, Boolean> eixo, int x, int z,
+			Set<Regra> desligadas) {
 		Marca mk = q.marca(x, z);
 		int topo = q.topo(x, z);
+		boolean queimado = mk.queimado() && (desligadas.contains(Regra.BORDA_DO_RASTRO) || queimaNoRastro(q, povoados, mk, eixo, x, z));
 		Material m;
 		if (mk.revirada()) {
-			m = mk.queimado() ? Material.CHAO_QUEIMADO : idade.coberta(q, povoados, x, z) ? Material.COBERTURA : Material.TERRA;
+			m = queimado ? Material.CHAO_QUEIMADO : idade.coberta(q, povoados, x, z) ? Material.COBERTURA : Material.TERRA;
 		} else if (mk.rua()) {
 			Leito l = ruas.isEmpty() ? null : Leito.em(ruas, x, z);
 			if (l == null || l.faixa() == Leito.Faixa.FORA) {
-				m = mk.queimado() ? Material.CHAO_QUEIMADO : Material.CHAO;
-			} else if (mk.queimado()) {
+				m = queimado ? Material.CHAO_QUEIMADO : Material.CHAO;
+			} else if (queimado) {
 				m = Material.CONCRETO_QUEIMADO;
 			} else {
 				m = l.faixa() == Leito.Faixa.PISTA ? Material.ASFALTO_RACHADO : Material.CALCADA;
 			}
 		} else {
-			m = mk.queimado() ? Material.CHAO_QUEIMADO : Material.CHAO;
+			m = queimado ? Material.CHAO_QUEIMADO : Material.CHAO;
 		}
 		List<Faixa> faixas = new ArrayList<>(3);
 		// a ordem: o vão de baixo primeiro (a areia e o cascalho do topo nunca ficam no ar), o topo, e o de cima sai
@@ -336,6 +490,39 @@ public final class ObrasDaQueda {
 			faixas.add(new Faixa(topo + 1, topo + 1, Material.LIMPAR_ACIMA, 0));
 		}
 		return new Coluna(x, z, Tipo.NUCLEO, topo, List.copyOf(faixas));
+	}
+
+	/**
+	 * A coluna do núcleo com a marca queimada queima? No fogo (o Plano.noFogo), sempre; fora dele, a marca é o RASTRO do combustível (D 6:
+	 * as manchas ao longo do sulco), que sai com as pontas desfiadas e a beira pela metade, pelo ruído da coluna (⛑ a revisão de 10/10/2026:
+	 * o rastro saía em retângulos da largura inteira do sulco, com as pontas retas). A ponta é a distância, ao longo do sulco (o rumo do
+	 * deslize), até a primeira coluna do eixo sem a marca queimada: de 1 a PONTA, a chance de queimar sobe de 1/(PONTA + 1); mais longe, o
+	 * meio do rastro, queima (a beira, pela metade).
+	 */
+	static boolean queimaNoRastro(Plano q, Povoados povoados, Marca mk, Map<Long, Boolean> eixo, int x, int z) {
+		if (q.noFogo(x, z) || q.jeito() == QuedaNaMetropole.Jeito.MERGULHO) {
+			return true;
+		}
+		double[] tq = q.toque();
+		double[] r = q.rumoDoDeslize();
+		double t = (x + 0.5 - tq[0]) * r[0] + (z + 0.5 - tq[2]) * r[1];
+		int ponta = PONTA + 1;
+		for (int j = 1; j <= PONTA && ponta > PONTA; j++) {
+			for (int sinal = -1; sinal <= 1; sinal += 2) {
+				double s = t + sinal * j;
+				int ex = (int) Math.floor(tq[0] + s * r[0]);
+				int ez = (int) Math.floor(tq[2] + s * r[1]);
+				if (!eixo.computeIfAbsent(chave(ex, ez), k -> {
+					Marca e = q.marca(ex, ez);
+					return e != null && e.queimado();
+				})) {
+					ponta = j;
+					break;
+				}
+			}
+		}
+		double chance = (double) ponta / (PONTA + 1) * (mk.beira() ? BEIRA_DO_RASTRO : 1);
+		return povoados.dado(q.semente() ^ chave(x, z) * 0x632BE59BD9B4E019L, 0, C_RASTRO) < chance;
 	}
 
 	/** Uma coluna de monte: os pedaços em cima da superfície pela conta, a laje no meio bloco que sobra, o vão de baixo enchido. */
@@ -430,39 +617,72 @@ public final class ObrasDaQueda {
 	}
 
 	/**
-	 * A IDADE (o estudo da destruição, 9: "nada fresco"): a fração do fundo coberta pela areia do bioma (20 a 40%), em trechos de TRECHO
-	 * blocos ao longo do sulco, só do lado do vento (um por cidade); no mergulho, a cratera do lado do vento, em faixas atravessadas a ele.
+	 * A IDADE (o estudo da destruição, 9: "nada fresco"): a fração do fundo coberta pela areia do bioma (20 a 40%), em trechos ao longo do
+	 * sulco, do lado do vento (um por cidade); no mergulho, a cratera do lado do vento, em faixas atravessadas a ele. Com o ruído (a revisão
+	 * de 10/10/2026: os trechos de 8 cortados reto no eixo liam como estêncil, contra a regra do dono "nada com cara de padrão"): os trechos
+	 * de 5 a 12 (os 'cortes', contados de DESDE a ATE_ONDE ao longo do sulco), a ponta de cada um em dente (a coluna anda até DENTE / 2 ao
+	 * longo do sulco) e a beira do lado em onda (a linha que passa do eixo para os dois lados, até ONDA, mais o dente de cada coluna). Sem o
+	 * ruído (só a prova, IDADE_COM_RUIDO), os trechos de TRECHO e o corte no eixo de antes.
 	 */
-	record Idade(double fracao, int lado, double vx, double vz) {
-		static Idade de(Plano q, Povoados povoados) {
+	record Idade(double fracao, int lado, double vx, double vz, double[] cortes, boolean ruido) {
+		static Idade de(Plano q, Povoados povoados, boolean ruido) {
 			double fracao = IDADE[0] + (IDADE[1] - IDADE[0]) * povoados.dado(q.semente(), 0, C_IDADE);
 			int lado = povoados.dado(q.semente(), 1, C_IDADE) < 0.5 ? -1 : 1;
 			double ang = 2 * Math.PI * povoados.dado(q.semente(), 2, C_IDADE);
-			return new Idade(fracao, lado, StrictMath.cos(ang), StrictMath.sin(ang));
+			double[] cortes = null;
+			if (ruido) {
+				List<Double> l = new ArrayList<>();
+				double t = DESDE;
+				for (int k = 0; t <= ATE_ONDE; k++) {
+					l.add(t);
+					t += TRECHOS[0] + (TRECHOS[1] - TRECHOS[0]) * povoados.dado(q.semente(), k, C_COMPRIMENTO);
+				}
+				cortes = new double[l.size()];
+				for (int i = 0; i < cortes.length; i++) {
+					cortes[i] = l.get(i);
+				}
+			}
+			return new Idade(fracao, lado, StrictMath.cos(ang), StrictMath.sin(ang), cortes, ruido);
 		}
 
 		boolean coberta(Plano q, Povoados povoados, int x, int z) {
 			double px = x + 0.5;
 			double pz = z + 0.5;
+			// t: ao longo do sulco (no mergulho, atravessado ao vento, a partir de D mais 64: os cortes começam em DESDE); l: para o lado do
+			// vento (no mergulho, ao longo dele, a partir de D)
 			double t;
 			double l;
 			if (q.jeito() == QuedaNaMetropole.Jeito.MERGULHO) {
 				double[] d = q.planejado();
 				l = (px - d[0]) * this.vx + (pz - d[1]) * this.vz;
-				t = -(px - d[0]) * this.vz + (pz - d[1]) * this.vx + 1000;
-				if (l < 0) {
-					return false;
-				}
+				t = -(px - d[0]) * this.vz + (pz - d[1]) * this.vx + (this.ruido ? 64 : 1000);
 			} else {
 				double[] tq = q.toque();
 				double[] r = q.rumoDoDeslize();
 				t = (px - tq[0]) * r[0] + (pz - tq[2]) * r[1];
-				l = -(px - tq[0]) * r[1] + (pz - tq[2]) * r[0];
-				if (l * this.lado < -0.5) {
-					return false;
-				}
+				l = (-(px - tq[0]) * r[1] + (pz - tq[2]) * r[0]) * this.lado;
 			}
-			return povoados.dado(q.semente(), (long) Math.floor(t / TRECHO), C_TRECHO) < this.fracao;
+			double limite = q.jeito() == QuedaNaMetropole.Jeito.MERGULHO ? 0 : -0.5;
+			if (!this.ruido) {
+				return l >= limite && povoados.dado(q.semente(), (long) Math.floor(t / TRECHO), C_TRECHO) < this.fracao;
+			}
+			long coluna = q.semente() ^ chave(x, z) * 0x632BE59BD9B4E019L;
+			// a beira do lado: a onda pela linha (os nós a cada PASSO_DA_ONDA, ligados pelo smoothstep) e o dente de cada coluna
+			double u = t / PASSO_DA_ONDA;
+			long k = (long) Math.floor(u);
+			double f = u - k;
+			f = f * f * (3 - 2 * f);
+			double a = 2 * povoados.dado(q.semente(), k, C_ONDA) - 1;
+			double b = 2 * povoados.dado(q.semente(), k + 1, C_ONDA) - 1;
+			limite += ONDA * (a + (b - a) * f) + DENTE_DO_LADO * (povoados.dado(coluna, 1, C_BORDA) - 0.5);
+			if (l < limite) {
+				return false;
+			}
+			// a ponta em dente: a coluna anda ao longo do sulco antes de achar o trecho dela
+			double td = t + DENTE * (povoados.dado(coluna, 0, C_BORDA) - 0.5);
+			int i = Arrays.binarySearch(this.cortes, td);
+			long trecho = i >= 0 ? i : -i - 2;
+			return povoados.dado(q.semente(), trecho, C_TRECHO) < this.fracao;
 		}
 	}
 

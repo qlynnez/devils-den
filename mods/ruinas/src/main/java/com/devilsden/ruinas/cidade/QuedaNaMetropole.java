@@ -3686,6 +3686,20 @@ public final class QuedaNaMetropole {
 			return true;
 		}
 
+		/**
+		 * A coluna é da ZONA DO ARRASADO de um lote (o que o corte leva do piso para cima: o lote fica aberto para o céu no piso)? Fora dos
+		 * lotes e no lote sem o arrasado, não. Desde a parte c (10/10/2026, a revisão): o chão queimado entra no lote arrasado (a mesma zona
+		 * do podeCavar e do lugarDePeca).
+		 */
+		public boolean noArrasado(int x, int z) {
+			Predio lote = this.cidade.loteEm(x, z);
+			if (lote == null) {
+				return false;
+			}
+			Corte co = this.porSemente.get(lote.semente());
+			return co != null && co.classe() == Classe.ARRASADO && this.naZonaDoArrasado(co, x, z);
+		}
+
 		// ======================================================================================= a API: o ar, a cauda, o fogo
 		/** Os destroços do ar (a asa de fora, a asa inteira, o motor), em ordem de τ. */
 		public List<Destroco> destrocos() {
@@ -3703,6 +3717,14 @@ public final class QuedaNaMetropole {
 
 		public Fogo fogo() {
 			return this.fogo;
+		}
+
+		/**
+		 * O ALCANCE do fogo: a maior distância do centro em que o noFogo ainda pode valer (o raio vezes a beira mais larga), 0 sem fogo. Desde a
+		 * parte c (10/10/2026, a revisão): o tom da pista queimada é um por rua, pelo pedaço dela a até aqui.
+		 */
+		public double alcanceDoFogo() {
+			return this.fogo.tem() ? this.fogo.raio() * BEIRA_DO_FOGO[1] : 0;
 		}
 
 		/** A coluna fica no fogo (o raio com a beira de 0,7 a 1,25 pelo ruído do ângulo)? */

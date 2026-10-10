@@ -168,17 +168,10 @@ class PreviaDasObrasDaQuedaTest {
 					double alto = q.monte(c.x(), c.z());
 					cor = escurecer(new Color(0xC8A070), Math.max(0.45, 1 - alto * 0.1));
 				} else {
-					// o que o escritor faz: o bloco inteiro queima; a laje do asfalto vira a do rachado; a laje da calçada e do canteiro fica
-					List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, cx * 16, cz * 16);
-					double sup = ObrasDaQueda.superficie(planta, ruas, r.greide(), r.desgaste(), null, c.x(), c.z());
-					Leito l = ruas.isEmpty() ? null : Leito.em(ruas, c.x(), c.z());
-					if (sup == Math.floor(sup)) {
-						cor = new Color(0x4A4038);
-					} else if (l != null && l.faixa() == Leito.Faixa.PISTA) {
-						cor = new Color(0x56565A);
-					} else {
-						continue;
-					}
+					// o que o escritor faz, pela conta (a revisão de 10/10/2026: a faixa decide, nunca o formato do bloco): o tom da faixa QUEIMAR,
+					// o preto (o queimado: o chão, o lote que não está de pé, a pista sem laje no fogo) ou o rachado (a pista em rampa: o bloco e a
+					// laje); a calçada e o canteiro não têm a faixa
+					cor = (c.faixas().get(0).v() & ObrasDaQueda.RACHADO) != 0 ? new Color(0x56565A) : new Color(0x4A4038);
 					queimadas++;
 				}
 				g.setColor(cor);
@@ -319,7 +312,7 @@ class PreviaDasObrasDaQuedaTest {
 		itens.add(new Object[] {"chão queimado (núcleo)", MATERIAIS.get(Material.CHAO_QUEIMADO)});
 		itens.add(new Object[] {"monte (mais escuro: mais alto)", new Color(0xC8A070)});
 		itens.add(new Object[] {"queimado fora do núcleo", new Color(0x4A4038)});
-		itens.add(new Object[] {"laje do asfalto rachada (fogo)", new Color(0x56565A)});
+		itens.add(new Object[] {"pista em rampa no fogo (rachada)", new Color(0x56565A)});
 		itens.add(new Object[] {"pista", new Color(0x6E6E72)});
 		itens.add(new Object[] {"calçada", new Color(0xC8C8C0)});
 		itens.add(new Object[] {"canteiro", new Color(0x9AA890)});
