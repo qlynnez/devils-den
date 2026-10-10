@@ -7,9 +7,11 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.cidade.Peca;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole;
@@ -17,6 +19,7 @@ import com.devilsden.ruinas.cidade.QuedaNaMetropole.Marca;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.NoChunk;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Plano;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Zona;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
@@ -52,13 +55,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * monte do desabamento: Construcao.monteNaRua), em cima da SUPERFÍCIE da coluna pela conta (a regra da Estrada: a pista, a laje da
  * calçada e do canteiro, o chão da planta fora da rua), nunca a do mundo; o vão debaixo da base (o buraco da pista) enche com a terra;</li>
  * <li>o CHÃO QUEIMADO fora do núcleo e dos montes (a crítica, 8): as colunas a até o raio do fogo (o Plano.noFogo, com a beira pelo
- * ruído) abertas para o céu fora dos lotes de pé, na altura da conta e nunca a do heightmap (o braço do poste do vizinho muda o heightmap
+ * ruído) abertas para o céu fora dos prédios de pé, na altura da conta e nunca a do heightmap (o braço do poste do vizinho muda o heightmap
  * conforme a ordem dos chunks). Quem queima decide a FAIXA, pela conta, nunca o formato do bloco (⛑ a revisão de 10/10/2026: pelo formato,
  * a rua em rampa saía em listras): a pista queima num tom só por rua (o concreto queimado onde a pista dela no fogo é toda de bloco
  * inteiro; senão, o bloco e a laje no asfalto rachado); a calçada e o canteiro não queimam (não há laje queimada), e a borda fica no
  * meio-fio; o chão fora das ruas vira o chão queimado; nos lotes, o que não está de pé (o parque, o estacionamento, o muro e a zona do
- * arrasado: Plano.noArrasado), no piso. O bloco só queima aberto para o céu, e as peças da estrada por cima não contam (o caído do poste
- * do vizinho deita antes ou depois: o mesmo mundo nas duas ordens).</li>
+ * arrasado: Plano.noArrasado) e o quintal aberto do lote de pé (pelo Volume, o desenho do prédio), no piso. O bloco só queima aberto para
+ * o céu, e as peças da estrada por cima não contam (o caído do poste do vizinho deita antes ou depois: o mesmo mundo nas duas ordens).</li>
  * </ul>
  * Os postes de luz, o mobiliário (a Sinalizacao) e as árvores do canteiro leem a queda pela conta, cada um no passo dele (o braço do poste
  * e o caído passam para o chunk vizinho: decididos aqui, saem iguais em qualquer ordem de chunks): poste, arvore e quedas, abaixo.
@@ -161,9 +164,11 @@ public final class ObrasDaQueda {
 	 * do bloco: as listras da rua em rampa), PECAS_DA_ESTRADA (o queimado passa por baixo das peças da estrada; desligada, a peça por cima
 	 * segura o bloco, e o caído do vizinho deixa o mundo pela ordem dos chunks), IDADE_COM_RUIDO (as bordas da idade pelo ruído; desligada,
 	 * os trechos de 8 cortados no eixo) e BORDA_DO_RASTRO (as pontas do rastro desfiadas e a beira dele pela metade; desligada, o retângulo).
+	 * Desde a segunda revisão (10/10/2026): QUINTAL_ABERTO (o quintal aberto do lote de pé queima, pelo Volume; desligada, o lote de pé fica
+	 * inteiro sem fogo, e o chão de fora queima em riscos até a divisa).
 	 */
 	public enum Regra { LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES, MOBILIARIO, LOTES_ABERTOS, QUEIMA_PELA_FAIXA, PECAS_DA_ESTRADA, IDADE_COM_RUIDO,
-		BORDA_DO_RASTRO }
+		BORDA_DO_RASTRO, QUINTAL_ABERTO }
 
 	private ObrasDaQueda() {
 	}
@@ -195,7 +200,8 @@ public final class ObrasDaQueda {
 			if (q == null) {
 				continue;
 			}
-			Obras obras = doChunk(q, planta, rodovias.greide(), rodovias.desgaste(), rodovias.povoados(), x0, z0, Set.of());
+			Obras obras = doChunk(q, planta, rodovias.greide(), rodovias.desgaste(), rodovias.povoados(), p -> rodovias.volume(p, planta.explosoes()),
+					x0, z0, Set.of());
 			for (Coluna c : obras.colunas()) {
 				escrever(level, pos, c);
 				fez = true;
@@ -312,10 +318,12 @@ public final class ObrasDaQueda {
 	// ============================================================================================ a conta (o chunk)
 	/**
 	 * AS OBRAS DO CHUNK de canto (x0, z0), conta pura: as colunas do núcleo, dos montes fora dos lotes e do chão queimado, pelo índice da
-	 * queda (Plano.porChunk; nada no índice, nada aqui). 'desligadas': só as provas dos testes (o jogo passa Set.of()).
+	 * queda (Plano.porChunk; nada no índice, nada aqui). 'volume': o prédio desenhado de cada lote (o jogo passa o Rodovias.volume, puro e
+	 * guardado, o mesmo que a Construcao escreve: o quintal aberto do lote de pé queima). 'desligadas': só as provas dos testes (o jogo passa
+	 * Set.of()).
 	 */
-	public static Obras doChunk(Plano q, PlantaDaMetropole planta, Greide greide, Desgaste desgaste, Povoados povoados, int x0, int z0,
-			Set<Regra> desligadas) {
+	public static Obras doChunk(Plano q, PlantaDaMetropole planta, Greide greide, Desgaste desgaste, Povoados povoados,
+			Function<Predio, Volume> volume, int x0, int z0, Set<Regra> desligadas) {
 		NoChunk no = q.porChunk(Math.floorDiv(x0, 16), Math.floorDiv(z0, 16));
 		if (no == null) {
 			return Obras.VAZIA;
@@ -354,7 +362,7 @@ public final class ObrasDaQueda {
 				if (Math.abs(x - cx) <= praca && Math.abs(z - cz) <= praca || Math.sqrt(dx * dx + dz * dz) > borda) {
 					continue;
 				}
-				Coluna queimada = queimada(q, planta, ruas, greide, desgaste, lote, tons, x, z, desligadas);
+				Coluna queimada = queimada(q, planta, ruas, greide, desgaste, volume, lote, tons, x, z, desligadas);
 				if (queimada != null) {
 					colunas.add(queimada);
 				}
@@ -367,18 +375,24 @@ public final class ObrasDaQueda {
 	 * A COLUNA QUEIMADA fora do núcleo e dos montes (a coluna no fogo, longe da praça e dentro do chão aplainado), ou null: não queima. Pela
 	 * conta, nunca pelo mundo (a crítica, 8; a revisão de 10/10/2026):
 	 * <ul>
-	 * <li>no LOTE, só o que não está de pé, no piso: o lote aberto (o parque, o estacionamento, o muro) e a zona do arrasado
-	 * (Plano.noArrasado: o corte leva tudo do piso para cima); o lote de pé fica (o telhado e o vidro queimados são da parte b);</li>
+	 * <li>no LOTE, no piso, o que não está de pé: o lote aberto (o parque, o estacionamento, o muro), a zona do arrasado (Plano.noArrasado:
+	 * o corte leva tudo do piso para cima) e, no lote de pé, o QUINTAL ABERTO (quintalAberto: pelo Volume, o desenho que a Construcao
+	 * escreve; ⛑ a segunda revisão de 10/10/2026: sem ele, o chão de fora dos lotes queimava até a divisa e o quintal não, e o fogo saía em
+	 * riscos pretos de 1 a 2 blocos contornando os lotes). O prédio de pé fica (o telhado e o vidro queimados são da parte b);</li>
 	 * <li>na RUA, pela faixa: a calçada e o canteiro não queimam (não há laje queimada, e a laje e o bloco inteiro se alternam na rampa:
 	 * a borda fica no meio-fio); a pista no tom da rua (tomDaPista);</li>
 	 * <li>fora deles (o talude, o chão da planta), o bloco da superfície.</li>
 	 * </ul>
 	 */
-	static Coluna queimada(Plano q, PlantaDaMetropole planta, List<Trecho> ruas, Greide greide, Desgaste desgaste, Predio lote,
-			Map<Trecho, Integer> tons, int x, int z, Set<Regra> desligadas) {
+	static Coluna queimada(Plano q, PlantaDaMetropole planta, List<Trecho> ruas, Greide greide, Desgaste desgaste, Function<Predio, Volume> volume,
+			Predio lote, Map<Trecho, Integer> tons, int x, int z, Set<Regra> desligadas) {
 		int pecas = desligadas.contains(Regra.PECAS_DA_ESTRADA) ? RESPEITA_AS_PECAS : 0;
 		if (lote != null) {
-			if (desligadas.contains(Regra.LOTES_ABERTOS) || !(aberto(lote) || q.noArrasado(x, z))) {
+			if (desligadas.contains(Regra.LOTES_ABERTOS)) {
+				return null;
+			}
+			if (!(aberto(lote) || q.noArrasado(x, z))
+					&& (desligadas.contains(Regra.QUINTAL_ABERTO) || !quintalAberto(volume.apply(lote), x - lote.x0(), z - lote.z0()))) {
 				return null;
 			}
 			int y = lote.piso();
@@ -402,6 +416,26 @@ public final class ObrasDaQueda {
 	/** O lote aberto, sem prédio de pé: o parque, o estacionamento, o muro (o que sobrou da casa derrubada). */
 	static boolean aberto(Predio lote) {
 		return lote.tipo() == Predio.Tipo.PARQUE || lote.tipo() == Predio.Tipo.ESTACIONAMENTO || lote.tipo() == Predio.Tipo.MURO;
+	}
+
+	/**
+	 * O QUINTAL ABERTO do lote de pé na coluna (lx, lz) do desenho: no piso (o y 0 do Volume), o chão do quintal, a calçada ou o pavimento do
+	 * pátio (o asfalto, a vaga e o concreto: o queimar os leva ao concreto queimado, como o do estacionamento), e nada por cima (só NADA e
+	 * AR: o céu aberto). O piso do prédio, a base, a quadra (o queimar a levaria ao chão queimado) e o que tem algo em cima (a parede, o
+	 * telhado, a bomba, o pneu, o entulho) ficam. O mundo ainda confere o bloco de cima no queimar (o entulho espalhado das explosões não
+	 * está no desenho).
+	 */
+	static boolean quintalAberto(Volume v, int lx, int lz) {
+		Peca chao = v.em(lx, 0, lz);
+		if (chao != Peca.CHAO && chao != Peca.CALCADA && chao != Peca.ASFALTO && chao != Peca.VAGA && chao != Peca.CONCRETO) {
+			return false;
+		}
+		for (int y = 1; y < v.altura; y++) {
+			if (v.em(lx, y, lz).solida()) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

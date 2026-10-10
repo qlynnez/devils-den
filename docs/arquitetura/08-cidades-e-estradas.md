@@ -917,8 +917,9 @@ Feita em 10/10/2026 (o plano, 3.6, 3.7 e 5.4, com a crítica, 2, 3, 8 e 16). Nen
 números que não são do plano são proposta do agente.
 - **Onde roda:** o `ObrasDaQueda`, uma linha no `Estrada.place` depois da `Construcao` (os prédios já cortados: antes, a fundação
   encheria a vala e a rua viraria ponte em cima dela) e antes do `Mobiliario`. É a conta pura do chunk (`doChunk`: cada coluna com as
-  FAIXAS na ordem de escrita, sem nada do Minecraft) e a escrita fina dela (`construir`), só nas colunas do próprio chunk; o mundo só é
-  lido nelas (o bioma, o vão debaixo do topo, o bloco que queima). Nada no índice da queda (`porChunk`), nada aqui.
+  FAIXAS na ordem de escrita, sem nada do Minecraft; o desenho de cada lote chega como função, o `Rodovias.volume` no jogo) e a escrita
+  fina dela (`construir`), só nas colunas do próprio chunk; o mundo só é lido nelas (o bioma, o vão debaixo do topo, o bloco que
+  queima). Nada no índice da queda (`porChunk`), nada aqui.
 - **O núcleo** (a zona NUCLEO do índice): o TOPO é o `topo` do plano, a mesma função que o mod Carros lê; o vão de baixo (a caverna, o
   buraco da pista, o meio bloco de uma laje) enche com a terra do bioma até 12 (primeiro: a areia e o cascalho do topo nunca ficam no
   ar), o topo é escrito e tudo de cima sai, pelo laço próprio (a crítica, 16: nada do `limparAcima` nem do "derrubar", que tira troncos
@@ -941,12 +942,22 @@ números que não são do plano são proposta do agente.
   (`ObrasDaQueda.superficie`: a regra da Estrada pela faixa do `Leito` e o greide, a laje da calçada e a do meio bloco trocadas pelo
   primeiro pedaço; fora da rua, o chão da planta), nunca a do heightmap; o vão debaixo da base (o buraco da pista) enche com a terra.
 - **O chão queimado fora do núcleo** (a crítica, 8; refeito na revisão de 10/10/2026): as colunas a até o raio do fogo (o `noFogo`, com
-  a beira pelo ruído), longe da praça e dentro do chão aplainado, abertas para o céu fora dos lotes de pé, na altura da conta e nunca a
-  do heightmap. QUEM QUEIMA E O TOM SAEM DA CONTA (`ObrasDaQueda.queimada`, a faixa QUEIMAR com o tom), nunca do formato do bloco:
-  - **nos lotes**, só o que não está de pé, no piso: o lote aberto (o parque, o estacionamento, o muro) e a zona do arrasado
-    (`Plano.noArrasado`: o corte da parte b leva tudo do piso para cima). O lote de pé fica (o telhado e o vidro queimados são da parte
-    b). ⛑ Antes da revisão, nenhum lote queimava: a zona do arrasado ficava sem fogo, e a cratera do mergulho no meio do lote arrasado
-    tinha o queimado só em tiras na calçada (a revisão mediu 47.116 de 137.994 colunas no fogo em lotes, 34%, nenhuma queimando);
+  a beira pelo ruído), longe da praça e dentro do chão aplainado, abertas para o céu fora dos prédios de pé, na altura da conta e nunca a
+  do heightmap (a linha da tabela do contrato, acima, diz "fora dos lotes de pé": o quintal aberto do lote de pé queima desde a segunda
+  revisão, e a linha fica para a integração acertar). QUEM QUEIMA E O TOM SAEM DA CONTA (`ObrasDaQueda.queimada`, a faixa QUEIMAR com o
+  tom), nunca do formato do bloco:
+  - **nos lotes**, no piso, o que não está de pé: o lote aberto (o parque, o estacionamento, o muro), a zona do arrasado
+    (`Plano.noArrasado`: o corte da parte b leva tudo do piso para cima) e, no lote de pé, o QUINTAL ABERTO (`quintalAberto`, lido do
+    desenho do prédio, o `Volume` que a `Construcao` escreve, pelo `Rodovias.volume`, puro e guardado, que o `doChunk` recebe como função:
+    no y 0, o chão do quintal, a calçada ou o pavimento do pátio, o asfalto, a vaga e o concreto, que o `queimar` leva ao concreto
+    queimado como o do estacionamento; nada por cima). O prédio de pé fica (o telhado e o vidro queimados são da parte b), e também o piso
+    dele sem teto, a base e a quadra (o `queimar` as levaria ao chão queimado). ⛑ Antes da revisão, nenhum lote queimava: a zona do
+    arrasado ficava sem fogo, e a cratera do mergulho no meio do lote arrasado tinha o queimado só em tiras na calçada (a revisão mediu
+    47.116 de 137.994 colunas no fogo em lotes, 34%, nenhuma queimando). ⛑ Depois dela, o quintal do lote de pé seguia sem fogo e o chão de
+    fora dos lotes queimava até a divisa: o fogo saía em riscos pretos retos de 1 a 2 blocos contornando cada lote, quintal, risco,
+    quintal (a segunda revisão mediu, em 120 quedas dos mundos 11 e 22, 27% do chão queimado de fora em faixas de 1 bloco e 38% de até 2,
+    e 4.532 das 18.111 bordas dele encostadas num quintal aberto). O que se escreveu então, que queimar o quintal dependia da parte b,
+    estava errado: o `Rodovias.volume` já estava no main, e o Carros já o lia; com o corte da parte b, o desenho cortado entra sozinho;
   - **nas ruas**, a calçada e o canteiro não queimam (não há laje queimada, e o bloco inteiro e a laje se alternam na rampa: a borda fica
     no meio-fio); a PISTA queima num tom só por rua (`tomDaPista`): o concreto queimado se a pista dela no alcance do fogo
     (`Plano.alcanceDoFogo`, mais a meia pista) é toda de bloco inteiro (o greide da rua vai em reta: bastam as duas pontas do pedaço);
@@ -957,10 +968,11 @@ números que não são do plano são proposta do agente.
   - **fora deles** (o talude, o chão da planta), o bloco da superfície vira o chão queimado.
   O escritor (`queimar`): o bloco aberto para o céu vira queimado (o pavimento, o concreto queimado; a terra, o chão queimado); a laje do
   asfalto, a do asfalto rachado (a altura não muda, e os carros e o mobiliário seguem apoiados nela); no tom rachado, o asfalto inteiro
-  vira o asfalto rachado. Aberto para o céu: o ar, a planta e as PEÇAS DA ESTRADA (`Estrada.daEstrada`, agora visível no pacote): o caído
-  do poste do vizinho deita até 4 blocos, passa a divisa e só deita em chão firme, e o queimado é firme como o asfalto: o mesmo mundo em
-  qualquer ordem dos chunks. ⛑ Antes, a peça por cima segurava o bloco (a revisão mediu 11 peças de caído sobre o queimado de outro
-  chunk, em 5 de 120 quedas).
+  vira o asfalto rachado. O asfalto rachado e o asfalto têm a mesma cor (a média da textura, 61, 62, 64): no bioma comum, a pista
+  rachada no fogo não muda de cor (só a faixa pintada some); no arenoso e no empoeirado, ela escurece. Aberto para o céu: o ar, a planta
+  e as PEÇAS DA ESTRADA (`Estrada.daEstrada`, agora visível no pacote): o caído do poste do vizinho deita até 4 blocos, passa a divisa e
+  só deita em chão firme, e o queimado é firme como o asfalto: o mesmo mundo em qualquer ordem dos chunks. ⛑ Antes, a peça por cima
+  segurava o bloco (a revisão mediu 11 peças de caído sobre o queimado de outro chunk, em 5 de 120 quedas).
 - **Os postes de luz:** o `Estrada.postes` pergunta ao `ObrasDaQueda.poste`, que é o `estadoDoPoste` do plano (a pegada inteira: o pé, o
   braço, o caído), pela conta; o que não nasce sai antes do mundo ser lido.
 - **As árvores do canteiro:** a regra da árvore morta do canteiro foi para o `Leito.arvoreDoCanteiro` (a conta, sem o mundo), e o
@@ -986,50 +998,55 @@ números que não são do plano são proposta do agente.
 - **As regras da prova da parte c** (`ObrasDaQueda.Regra`, nunca no jogo): LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES e MOBILIARIO (os postes, o
   mobiliário e as árvores sem ler a queda); desde a revisão (10/10/2026), LOTES_ABERTOS (nenhum lote queima), QUEIMA_PELA_FAIXA (o
   formato do bloco decide: as listras), PECAS_DA_ESTRADA (a peça da estrada por cima segura o bloco), IDADE_COM_RUIDO (os trechos de 8
-  cortados no eixo) e BORDA_DO_RASTRO (o rastro em retângulo).
+  cortados no eixo) e BORDA_DO_RASTRO (o rastro em retângulo); desde a segunda revisão (10/10/2026), QUINTAL_ABERTO (o lote de pé
+  inteiro sem fogo: os riscos contornando os lotes).
 - **O que ficou de fora:** a laje de asfalto rachado solta na borda do núcleo (o plano, 4.5, "15 a 30%, só na borda"): toda coluna da beira
   é lugar de peça do mod Carros (o `lugarDePeca`), e o plano pede só bloco inteiro onde o Carros põe peça (3.6); a laje em cima do topo
   deixaria a peça meio bloco enterrada. Fica para a integração com a parte d decidir. A laje da calçada e a do canteiro não queimam, e a
   pista em rampa fica no asfalto rachado (não há laje queimada: bloco novo, pergunta ao dono). Na conta, 91 das 1.343 ruas no fogo das
   500 quedas são pretas (6.255 colunas da pista) e 1.252 rachadas (93.576): o asfalto rachado tem o tom do asfalto de antes (a média
-  60 a 61 de cinza), e no bioma comum a pista no fogo fica quase como estava; só no arenoso e no empoeirado ela escurece. Com uma laje
-  queimada, a pista inteira pode ir ao preto. O quintal do lote de pé no fogo fica sem queimar (o contrato da tabela: "fora dos lotes
-  de pé"; 134.501 colunas no fogo nos lotes de pé, o prédio inclusive): queimá-lo pede ler o Volume (o desenho do prédio, da parte b)
-  para saber o que é aberto para o céu, e fica para a integração com a parte b. O chão da zona do arrasado queima no piso, depois da
+  60 a 61 de cinza), e no bioma comum a pista no fogo fica como estava (só a faixa pintada some); só no arenoso e no empoeirado ela
+  escurece. Com uma laje queimada, a pista inteira pode ir ao preto. No lote de pé, o piso sem teto, a base e a quadra ficam sem queimar
+  (o `queimar` as levaria ao chão queimado, a terra: o material errado). O chão da zona do arrasado queima no piso, depois da
   Construcao: o que a parte b deixar ali (o entulho fora do monte, a fuligem) fica por cima, e o bloco debaixo não queima (só o aberto
   para o céu); se o entulho do arrasado for da parte b, a altura dele se combina na integração.
 
 Medido (ObrasDaQuedaTest, 10/10/2026, na conta: as 500 primeiras metrópoles dos 5 mundos do FerroviasTest com a chave "todas", 75.887
-chunks, de 80 a 105 s com um mundo por thread; sem rodada no jogo; refeito na revisão do mesmo dia). Cada linha com a prova (a regra da produção
-desligada, ou a ordem trocada):
+chunks, de 50 a 105 s com um mundo por thread; sem rodada no jogo; refeito nas duas revisões do mesmo dia). Cada linha com a prova (a regra
+da produção desligada, ou a ordem trocada):
 
 | o quê | medida |
 |---|---|
-| 1. a ordem dos chunks | 1.355 chunks de 8 quedas embaralhados em instâncias novas: as obras (20.539 colunas), os postes e o mobiliário de cada chunk iguais; o mundo que os postes e a obra escrevem (o simulador das escritas que cruzam a divisa e, desde a revisão, do queimado, que lê o bloco de cima: 4.139 blocos queimados) igual nas duas ordens. A prova: o poste sem a conta da queda (MOBILIARIO) muda o mundo com a ordem (1 de 40 quedas: o braço do vizinho por cima da vala, cortado ou no ar). Só pelo pé (a regra de antes da segunda revisão da parte a), 0 de 20: perto do sulco a asa já derruba o poste, e o caído que entra no núcleo sai cortado nas duas ordens. O queimado com a peça da estrada segurando o bloco (PECAS_DA_ESTRADA): 0 de 250 quedas mudam (com a faixa decidindo, o caído deita na calçada, que não queima); a prova, na calçada que queimava (as duas regras de antes), 1 de 250 (raro: no fogo o poste vira toco), e o controle (só a faixa de antes, a peça não contando), 0 de 250. O prédio de madeira encostado no núcleo (a crítica, 16): 59 quedas com troncos de lote (o pilar e a faixa do estilo madeira, a árvore do parque) a 1 coluna do núcleo, 2.302 troncos, 1.560 no próprio núcleo acima do topo; com o laço próprio, nenhum tronco fora do núcleo muda, em nenhuma ordem. A prova: o limpar com o "derrubar" da Estrada (ES:560, no simulador), 276 troncos fora do núcleo saem, e o mundo muda com a ordem em 2 quedas |
+| 1. a ordem dos chunks | 1.355 chunks de 8 quedas embaralhados em instâncias novas: as obras (21.256 colunas, cada instância com o próprio `Rodovias.volume`), os postes e o mobiliário de cada chunk iguais; o mundo que os postes e a obra escrevem (o simulador das escritas que cruzam a divisa e, desde a revisão, do queimado, que lê o bloco de cima: 4.856 blocos queimados, os quintais inclusive) igual nas duas ordens. A prova: o poste sem a conta da queda (MOBILIARIO) muda o mundo com a ordem (1 de 40 quedas: o braço do vizinho por cima da vala, cortado ou no ar). Só pelo pé (a regra de antes da segunda revisão da parte a), 0 de 20: perto do sulco a asa já derruba o poste, e o caído que entra no núcleo sai cortado nas duas ordens. O queimado com a peça da estrada segurando o bloco (PECAS_DA_ESTRADA): 0 de 250 quedas mudam (com a faixa decidindo, o caído deita na calçada, que não queima); a prova, na calçada que queimava (as duas regras de antes), 1 de 250 (raro: no fogo o poste vira toco), e o controle (só a faixa de antes, a peça não contando), 0 de 250. O prédio de madeira encostado no núcleo (a crítica, 16): 59 quedas com troncos de lote (o pilar e a faixa do estilo madeira, a árvore do parque) a 1 coluna do núcleo, 2.302 troncos, 1.560 no próprio núcleo acima do topo; com o laço próprio, nenhum tronco fora do núcleo muda, em nenhuma ordem. A prova: o limpar com o "derrubar" da Estrada (ES:560, no simulador), 276 troncos fora do núcleo saem, e o mundo muda com a ordem em 2 quedas |
 | 2. o topo é um só | 491.115 colunas do núcleo nas 500 quedas, todas do índice e com o `topo` do plano; a coluna simulada (a de antes pela conta: a laje, a árvore, o chão; as faixas da obra) acaba no topo em todas. As marcas: −6 a −3 (a cratera) 10.331, −2 185.668, −1 153.803, 0 46.897, +1 88.466, +2 5.950; os materiais: terra 230.458, chão queimado 185.473, areia da idade 45.152, asfalto rachado 9.616, chão 7.858, concreto queimado 6.571, calçada 5.987 (o rastro desfiado devolve à terra, ao asfalto e à calçada o que ele não queima). A prova: sem limpar acima, 10.350 colunas de 10 quedas acabam fora do topo |
 | 3. nenhum limiar acordado | nas 117.906 beiras do núcleo fora da cratera, o degrau criado (com a obra menos sem ela) de −2 a 2 (2.610 beiras com 2); na pista plana, 0 de 6.738 beiras com degrau; na rampa da cratera (7.814), até 2. Nenhuma das 325.469 colunas do núcleo na rua vira ponte na ordem do `Estrada.place` (lida do fonte: as ruas, a Construcao, a obra, o Mobiliario). As provas: a obra antes das ruas, 82 pontes e 229.883 valas aterradas; a base do lote pelo chão da planta, o degrau criado até 4 (65 de 3); as pontas do sulco abertas (pela avenida), até 3 (44); a base da rua pelo chão da planta, 9 de 294 beiras da pista plana com degrau |
 | 4. o metrô | 2.392 colunas do núcleo sobre a linha rasa (em 18 quedas): nenhuma cava mais que 1, nenhuma no teto do túnel (o topo do lastro + 7) ou abaixo; nenhuma coluna da cratera a menos de 3 de uma linha; nenhuma coluna do núcleo nem dos montes nas reservas dos acessos e nos afundamentos. A prova: o fundo de cada marca sobre a rasa, 286 colunas cavando 2 em 5 quedas |
 | 5. nada de pé no núcleo nem nos montes | 160.262 postes perto das quedas: 1.395 não nascem, 1.837 mudados, nenhuma peça (o pé, o braço, o caído) no núcleo ou num monte; 249.089 objetos do mobiliário, nenhum bloco nem linha de faixa neles. Não nasceram 693 semáforos, 212 abrigos e 119 placas (as do ponto de ônibus inclusive); 232 faixas inteiras e 724 em parte apagadas. A prova: o mobiliário sem ler a queda, em 20 quedas, 293 peças de poste, 424 blocos e 690 linhas de faixa no núcleo ou num monte |
 | 6. os estados forçados | todo objeto na zona forçada num estado da tabela 4.8 (o fogo, o mínimo ou pior), e as chances a 3 desvios: o poste na asa baixa (1.465) toco 576, caído 609, sumido 280; o semáforo na asa baixa (437) estrutura 161, caído 186, sumido 90, no voo baixo (71) caído 30, sumido 41; a placa na asa baixa (285) toco 109, caído 113, sumido 63; o abrigo na asa baixa (168) destruído 80, estrutura 88; a árvore no voo baixo (248) saiu 181, toco 67, na asa baixa (423) saiu 230, toco 193. A prova: o mobiliário sem ler a queda, em 30 quedas, 99 objetos fora da tabela (o poste inteiro na asa baixa, o semáforo apagado, o abrigo inteiro) |
-| 7. os montes | 342.442 colunas de monte fora dos lotes: nenhuma num lote, nenhuma além do raio − 24; o monte do plano em nenhum lote intocado; 226.513 colunas de chão queimado fora do núcleo. A prova: sem a regra do lote, 6.167 colunas de monte em lotes de 20 quedas |
-| 7b. o chão queimado (a revisão) | 444.787 colunas no fogo fora do núcleo e dos montes (dentro do chão aplainado, fora da praça), 226.513 queimam (no mergulho, 57.398 de 78.351). Por tipo, queimam: o chão 80.314 de 80.314; o lote aberto 19.331 de 19.331; a zona do arrasado 27.037 de 27.037; o lote de pé 0 de 134.501; a calçada 0 de 59.064; o canteiro 0 de 24.709; a pista preta 6.255 (91 ruas) e a rachada 93.576 (1.252 ruas), todas; nenhuma coluna da pista preta com laje; nenhuma listra nas 278.927 vizinhas da mesma faixa da mesma rua. As provas (20 quedas cada): sem os lotes (LOTES_ABERTOS), 2.963 de 2.963 colunas do lote aberto sem queimar; pelo formato do bloco (QUEIMA_PELA_FAIXA), 880 listras em 13.423 vizinhas, 3.963 calçadas e canteiros queimados e 2.697 colunas da pista preta com laje |
+| 7. os montes | 342.442 colunas de monte fora dos lotes: nenhuma num lote, nenhuma além do raio − 24; o monte do plano em nenhum lote intocado; 252.660 colunas de chão queimado fora do núcleo. A prova: sem a regra do lote, 6.167 colunas de monte em lotes de 20 quedas |
+| 7b. o chão queimado (as duas revisões) | 444.787 colunas no fogo fora do núcleo e dos montes (dentro do chão aplainado, fora da praça), 252.660 queimam (no mergulho, 58.051 de 78.351). Por tipo, queimam: o chão 80.314 de 80.314; o lote aberto 19.331 de 19.331; a zona do arrasado 27.037 de 27.037; o quintal aberto do lote de pé (lido do desenho pela conta do teste) 26.147 de 26.147 (o chão 22.759, a calçada 2.714, o asfalto 340, o concreto 277, a vaga 57); o resto do lote de pé 0 de 108.354 (o coberto 103.910; abertos para o céu, o piso 3.253, a base 647, a quadra 544); a calçada 0 de 59.064; o canteiro 0 de 24.709; a pista preta 6.255 (91 ruas) e a rachada 93.576 (1.252 ruas), todas; nenhuma coluna da pista preta com laje; nenhuma listra nas 278.927 vizinhas da mesma faixa da mesma rua. O chão queimado de fora dos lotes e das ruas: 80.314 colunas, 8% em riscos de 1 bloco (a menor corrida queimada que passa pela coluna, em x ou em z) e 23% de até 2; das 38.767 bordas dele com o que não queima, nenhuma com um quintal aberto sem queimar (os riscos que sobram ficam entre o prédio, a calçada e a pista). As provas (20 quedas cada): sem os lotes (LOTES_ABERTOS), 2.963 de 2.963 colunas do lote aberto sem queimar; pelo formato do bloco (QUEIMA_PELA_FAIXA), 880 listras em 13.423 vizinhas, 3.963 calçadas e canteiros queimados e 2.697 colunas da pista preta com laje; sem o quintal (QUINTAL_ABERTO, 40 quedas), 3.065 de 3.065 colunas de quintal sem queimar, 2.711 das 7.333 bordas do chão queimado encostadas num quintal, e os riscos de 1 bloco em 23% do chão queimado e de até 2 em 40% (com a regra, nas mesmas quedas: 0 bordas, 8% e 26%). O desenho que os testes passam ao `doChunk` (a conta do `Rodovias.volume` guardada só por queda: guardada nos 5 mundos do teste, ela estourou a memória da JVM dos testes no build inteiro) é o do `Rodovias.volume` em 1.425 de 1.425 lotes da extensão de 5 quedas; a prova (o desenho do lote seguinte), 1.425 diferentes |
 | 7c. a idade e o rastro (a revisão) | a idade: 275.610 colunas de terra revirada, 45.152 cobertas (16%: 20 a 40% do comprimento, de um lado só), 3.454 do lado de lá do eixo; 622 corridas ao longo do sulco, 47% com o comprimento múltiplo de 8 (± 1; no sorteio de 5 a 12, 3 dos 8 comprimentos). O rastro: 116.404 colunas fora do fogo, 81.902 queimam; 2.767 de 16.080 fatias cheias, 1.952 de 2.036 pontas desfiadas. As provas (40 quedas cada): a idade de antes (IDADE_COM_RUIDO), 0 de 4.363 do lado de lá e 100% de 64 corridas em múltiplos de 8; o rastro de antes (BORDA_DO_RASTRO), 1.460 de 1.460 fatias cheias, 0 de 194 pontas desfiadas |
 | o escritor (a revisão; a crítica, 16) | os testes rodam a conta; o escritor, que só o jogo roda, fica preso no fonte (`oEscritorSoMexeNaColuna`, como a ordem do place): nada do `limparAcima`, do `derrubar` nem do `Estrada.chao`, o heightmap só no limite do LIMPAR_ACIMA, toda posição da própria coluna. 0 violações; as provas (o fonte trocado: o laço pelo limpar da Estrada, o queimado lendo o heightmap, a posição do vizinho), 1 violação cada |
 | 8. nenhuma meia árvore | 3.719 árvores do canteiro nas zonas (540 nos montes): 2.067 saem com o núcleo, 540 com o monte, no voo baixo 181 saem e 67 ficam no toco, na asa baixa 230 e 193, no fogo 441 ficam; nenhuma meia árvore. A prova: a árvore sem ler a queda, 14 meias árvores (o tronco furando o monte) em 10 quedas |
-| 9. o custo | a conta do chunk de 0,03 a 0,05 ms na mediana conforme a rodada (p99 de 0,8 a 1 ms; o teto do plano, 4.9: 1 ms a mais por chunk); a sinalização da cidade da queda igual à de sem ela (de −3 a +9% conforme a rodada, 6 a 9 ms; o teto: + 20%). Por queda: 923 colunas do núcleo na mediana (de 197 a 2.255), o corte mais fundo 2 (até 6, a cratera), 647 colunas de monte (até 2.352), 344 queimadas fora do núcleo (até 2.179) |
+| 9. o custo | a conta do chunk de 0,03 a 0,05 ms na mediana conforme a rodada (p99 de 0,8 a 1 ms; o teto do plano, 4.9: 1 ms a mais por chunk); desde a segunda revisão, de 0,03 a 0,05 ms na mediana e p99 de 1,2 a 1,5 ms: o teste desenha o prédio no primeiro chunk do lote, e no jogo a `Construcao` já o desenhou no mesmo chunk (o `Rodovias.volume` guardado). A sinalização da cidade da queda igual à de sem ela (de −3 a +9% conforme a rodada, 5 a 9 ms; o teto: + 20%). Por queda: 923 colunas do núcleo na mediana (de 197 a 2.255), o corte mais fundo 2 (até 6, a cratera), 647 colunas de monte (até 2.352), 379 queimadas fora do núcleo (até 2.231) |
 
 A prévia (`PreviaDasObrasDaQuedaTest`, os PNG na pasta da variável DEVILSDEN_PREVIAS): 2 quedas de cada jeito do mundo 11, inteira e de
-perto (o núcleo com 20 em volta): o núcleo pelo material e pela fundura, os montes pela altura, o chão queimado, as ruas, os lotes, as
-árvores do canteiro, os postes e o mobiliário (de pé, mudados, os que não nasceram); o queimado pelo tom da conta (o preto; a pista
-rachada). Conferidas pelo agente em 10/10/2026, de novo depois da revisão: pela avenida, o sulco corre no canteiro e come a avenida de
-calçada a calçada, e no fogo do fim o chão entre os lotes e a pista queimam, a calçada e os lotes de pé ficam; pela grade, a diagonal
-pelos quarteirões com os montes nas fachadas e no cruzamento do fim, as manchas do rastro desfiadas e a areia da idade em manchas de
-borda irregular, passando do eixo; o mergulho (2982, 78058), a cratera no meio do lote arrasado com o queimado em volta dela no chão do
-lote (o disco do arrasado no fogo), e o outro (7249, 53695), a cratera no cruzamento com os cantos dos lotes arrasados queimados e a
-pista em volta no tom rachado; sem monte nos dois (o plano não põe monte no mergulho). ⛑ A descrição de antes da revisão ("a cratera no
-cruzamento com o queimado em volta") não valia para o primeiro mergulho: o queimado eram tiras na calçada. O que olhar nas fotos do jogo
-(a parte e): a calçada clara dentro do fogo (a borda no meio-fio), a pista em rampa no fogo quase como estava, a idade lida como areia e
-não como mancha, o degrau de 2 do fim do sulco no canteiro.
+perto (o núcleo com 20 em volta): o núcleo pelo material e pela fundura, os montes pela altura, o chão queimado, as ruas, os lotes (desde
+a segunda revisão, o prédio, lido do desenho, mais escuro que o quintal aberto), as árvores do canteiro, os postes e o mobiliário (de pé,
+mudados, os que não nasceram); o queimado pelo tom da conta: o preto; a pista rachada na cor da pista de antes, com um ponto claro de
+perto (no bioma comum, a cor dela não muda no jogo: o asfalto rachado e o asfalto têm a mesma média; ⛑ até a segunda revisão, a prévia a
+pintava num cinza mais escuro, que lia como fogo). Conferidas pelo agente em 10/10/2026, de novo depois de cada revisão: pela avenida, o
+sulco corre no canteiro e come a avenida de calçada a calçada, e no fogo do fim o chão entre os lotes e o quintal deles queimam até o pé
+dos prédios (os riscos contornando os lotes, que a segunda revisão pegou, saíram), a calçada e os prédios ficam, e a pista em volta segue
+na cor de antes; pela grade, a diagonal pelos quarteirões com os montes nas fachadas e no cruzamento do fim, as manchas do rastro desfiadas e a
+areia da idade em manchas de borda irregular, passando do eixo; o mergulho (2982, 78058), a cratera no meio do lote arrasado com o
+queimado em volta dela no chão do lote (o disco do arrasado no fogo), e o outro (7249, 53695), a cratera no cruzamento com os cantos dos
+lotes arrasados queimados; a pista em volta é a rachada, que no jogo fica com a cor de antes (só a faixa pintada some); sem monte nos
+dois (o plano não põe monte no mergulho). ⛑ A descrição de antes da revisão ("a cratera no cruzamento com o queimado em volta") não
+valia para o primeiro mergulho: o queimado eram tiras na calçada; e a da primeira revisão ("a pista em volta no tom rachado") lia o
+cinza da prévia como fogo. O que olhar nas fotos do jogo (a parte e): a calçada clara dentro do fogo (a borda no meio-fio), a pista em
+rampa no fogo como estava, o quintal queimado até a parede do prédio, a idade lida como areia e não como mancha, o degrau de 2 do fim
+do sulco no canteiro.
 
 Onde quebra: **degrau de 3 ou mais na beira do sulco** (a base do plano deixou de ser a superfície da Estrada, ou a beira deixou de fechar
 uma ponta: o `nenhumLimiarAcordado`); **a vala aterrada ou a rua em ponte por cima dela** (o `ObrasDaQueda.construir` saiu de depois da
@@ -1037,8 +1054,9 @@ Construcao: o teste lê a ordem no fonte); **meio semáforo ou meia placa na bei
 inteira, ou alguém escreve o mobiliário no núcleo: o `nadaDePeNoNucleo`); **galho de árvore voando em cima do monte** (o canteiro deixou
 de perguntar ao `ObrasDaQueda.arvore`); **a areia ou o cascalho do fundo caindo** (o vão debaixo do topo deixou de ser enchido antes do
 topo); **listras de claro e preto na rua em rampa dentro do fogo** (o formato do bloco voltou a decidir quem queima: o `oChaoQueimado`);
-**o lote aberto ou a zona do arrasado sem fogo, ou o lote de pé queimado** (o `oChaoQueimado`); **o chão queimado debaixo do caído do
-poste dependendo da ordem dos chunks** (o queimar voltou a respeitar a peça da estrada: o `aOrdemDosChunks`); **a areia da idade em
+**o lote aberto ou a zona do arrasado sem fogo, ou o prédio de pé queimado** (o `oChaoQueimado`); **riscos pretos contornando os lotes,
+com o quintal claro dos dois lados** (o quintal aberto deixou de ler o desenho do prédio: o `oChaoQueimado`); **o chão queimado debaixo
+do caído do poste dependendo da ordem dos chunks** (o queimar voltou a respeitar a peça da estrada: o `aOrdemDosChunks`); **a areia da idade em
 retângulos de 8 cortados no eixo, ou o rastro em retângulo** (o `aIdadeEORastroSemPadrao`); **o pilar de madeira do prédio do lado
 sumindo** (o escritor voltou a chamar o `limparAcima` ou o `derrubar`: o `oEscritorSoMexeNaColuna`).
 

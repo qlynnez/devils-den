@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 import javax.imageio.ImageIO;
 
@@ -29,6 +30,7 @@ import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Jeito;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Plano;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Zona;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Coluna;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Material;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Tipo;
@@ -38,16 +40,20 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 /**
  * A PRÉVIA DAS OBRAS DA QUEDA (M4A2h-c, 10/10/2026), sem jogo: de cima, o que o chão, os postes e o mobiliário da cidade da queda ficam (as
  * obras de cada chunk pela conta, o ObrasDaQueda.doChunk; os postes pelo ObrasDaQueda.poste; a sinalização pela Sinalizacao.daMetropole):
- * o núcleo pelo material e pela fundura (o fundo do sulco mais escuro), os montes pela altura, o chão queimado, as ruas, a calçada e o
- * canteiro, os lotes, as árvores do canteiro (inteira, toco, saiu), os postes de luz (de pé, mudado pela queda, não nasceu), o mobiliário
- * (de pé, forçado, não nasceu: as anotações da Sinalizacao.naQueda) e as faixas de pedestre; a linha de E a T e o deslize até S. De 2 quedas
- * de cada jeito dos mundos 11 e 22. É para o agente conferir a conta; quem aprova é a foto no jogo (a parte e). Os PNG vão para a pasta da
- * variável DEVILSDEN_PREVIAS, ou para java.io.tmpdir/devilsden-previas-obras-da-queda.
+ * o núcleo pelo material e pela fundura (o fundo do sulco mais escuro), os montes pela altura, o chão queimado (a pista rachada na cor da
+ * pista de antes, com o ponto claro: no jogo, a cor não muda), as ruas, a calçada e o canteiro, os lotes (o prédio no desenho mais
+ * escuro que o quintal aberto, o que queima), as árvores do canteiro (inteira, toco, saiu), os postes de luz (de pé, mudado pela queda, não
+ * nasceu), o mobiliário (de pé, forçado, não nasceu: as anotações da Sinalizacao.naQueda) e as faixas de pedestre; a linha de E a T e o
+ * deslize até S. De 2 quedas de cada jeito dos mundos 11 e 22. É para o agente conferir a conta; quem aprova é a foto no jogo (a parte
+ * e). Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS, ou para java.io.tmpdir/devilsden-previas-obras-da-queda.
  */
 class PreviaDasObrasDaQuedaTest {
 	static final int POR_JEITO = 2;
 	static final int PX = 3;
 	static final Map<Material, Color> MATERIAIS = new EnumMap<>(Material.class);
+	/** A pista de antes; a pista rachada no fogo tem a mesma cor (o asfalto rachado e o asfalto têm a mesma média, 61, 62, 64) e o ponto claro. */
+	static final Color PISTA = new Color(0x6E6E72);
+	static final Color PONTO_DA_RACHADA = new Color(0xA4A4AA);
 
 	static {
 		MATERIAIS.put(Material.ASFALTO_RACHADO, new Color(0x3C3C40));
@@ -87,9 +93,10 @@ class PreviaDasObrasDaQuedaTest {
 				desenhar(pasta, sal, r, planta, q, q.extensao(), PX, "inteira");
 				// de perto: o núcleo com 20 blocos em volta, até ~2.400 px
 				int[] perto = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+				Function<Predio, Volume> desenhos = ObrasDaQuedaTest.volumes(planta);
 				for (long k : q.chunks()) {
-					for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16, Set.of())
-							.colunas()) {
+					for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+							(int) (k >> 32) * 16, (int) k * 16, Set.of()).colunas()) {
 						if (c.tipo() == Tipo.NUCLEO) {
 							perto[0] = Math.min(perto[0], c.x() - 20);
 							perto[1] = Math.min(perto[1], c.z() - 20);
@@ -116,13 +123,14 @@ class PreviaDasObrasDaQuedaTest {
 		int w = ext[2] - ext[0] + 1;
 		int h = ext[3] - ext[1] + 1;
 		int topo = 48;
-		int legenda = 112;
+		int legenda = alturaDaLegenda(w * px);
 		BufferedImage img = new BufferedImage(w * px, h * px + topo + legenda, BufferedImage.TYPE_INT_RGB);
 		Graphics2D g = img.createGraphics();
 		g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g.setColor(new Color(0xE8E4D8));
 		g.fillRect(0, 0, img.getWidth(), img.getHeight());
 		// o chão de antes: as ruas (a pista, a calçada, o canteiro) e os lotes
+		Function<Predio, Volume> desenhos = ObrasDaQuedaTest.volumes(planta);
 		List<Predio> predios = planta.predios();
 		Map<Long, List<Trecho>> ruasDoChunk = new HashMap<>();
 		for (int z = ext[1]; z <= ext[3]; z++) {
@@ -134,7 +142,7 @@ class PreviaDasObrasDaQuedaTest {
 				Color c = null;
 				if (l != null && l.faixa() != Leito.Faixa.FORA) {
 					c = switch (l.faixa()) {
-						case PISTA -> new Color(0x6E6E72);
+						case PISTA -> PISTA;
 						case CALCADA -> new Color(0xC8C8C0);
 						default -> new Color(0x9AA890);
 					};
@@ -142,6 +150,12 @@ class PreviaDasObrasDaQuedaTest {
 					Predio p = ObrasDaQuedaTest.loteEm(predios, x, z);
 					QuedaNaMetropole.Corte co = q.corte(p);
 					c = co != null && co.classe() == QuedaNaMetropole.Classe.ARRASADO ? new Color(0xE0B0A8) : new Color(0xD8CCB0);
+					// o prédio (no desenho, o Volume de antes do corte da parte b: a coluna coberta, ou o piso, a base e a quadra abertos) mais
+					// escuro que o quintal aberto (o que queima): o chão queimado encostado no prédio é o pé dele, não o risco contornando o lote
+					String peca = ObrasDaQuedaTest.abertaNoDesenho(desenhos.apply(p), x - p.x0(), z - p.z0());
+					if (peca == null || !ObrasDaQuedaTest.QUINTAL.contains(peca)) {
+						c = escurecer(c, 0.84);
+					}
 				}
 				if (c != null) {
 					g.setColor(c);
@@ -156,8 +170,10 @@ class PreviaDasObrasDaQuedaTest {
 		for (long k : q.chunks()) {
 			int cx = (int) (k >> 32);
 			int cz = (int) k;
-			for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), cx * 16, cz * 16, Set.of()).colunas()) {
+			for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+					cx * 16, cz * 16, Set.of()).colunas()) {
 				Color cor;
+				boolean rachada = false;
 				if (c.tipo() == Tipo.NUCLEO) {
 					nucleo++;
 					int delta = q.marca(c.x(), c.z()).delta();
@@ -169,13 +185,21 @@ class PreviaDasObrasDaQuedaTest {
 					cor = escurecer(new Color(0xC8A070), Math.max(0.45, 1 - alto * 0.1));
 				} else {
 					// o que o escritor faz, pela conta (a revisão de 10/10/2026: a faixa decide, nunca o formato do bloco): o tom da faixa QUEIMAR,
-					// o preto (o queimado: o chão, o lote que não está de pé, a pista sem laje no fogo) ou o rachado (a pista em rampa: o bloco e a
-					// laje); a calçada e o canteiro não têm a faixa
-					cor = (c.faixas().get(0).v() & ObrasDaQueda.RACHADO) != 0 ? new Color(0x56565A) : new Color(0x4A4038);
+					// o preto (o queimado: o chão, o lote que não está de pé, o quintal aberto, a pista sem laje no fogo) ou o rachado (a pista em
+					// rampa: o bloco e a laje), pintado na cor da pista de antes (⛑ a segunda revisão de 10/10/2026: o cinza mais escuro de antes
+					// lia como fogo, e no jogo a cor não muda: o asfalto rachado e o asfalto têm a mesma média) com o ponto claro, de perto; a
+					// calçada e o canteiro não têm a faixa
+					rachada = (c.faixas().get(0).v() & ObrasDaQueda.RACHADO) != 0;
+					cor = rachada ? PISTA : new Color(0x4A4038);
 					queimadas++;
 				}
 				g.setColor(cor);
 				g.fillRect((c.x() - x0) * px, (c.z() - z0) * px + topo, px, px);
+				if (rachada && px >= 4) {
+					int d = Math.max(1, px / 3);
+					g.setColor(PONTO_DA_RACHADA);
+					g.fillRect((c.x() - x0) * px + (px - d) / 2, (c.z() - z0) * px + topo + (px - d) / 2, d, d);
+				}
 			}
 		}
 		// as árvores do canteiro nas zonas
@@ -301,7 +325,17 @@ class PreviaDasObrasDaQuedaTest {
 				Math.min(255, (int) (c.getBlue() + (255 - c.getBlue()) * f)));
 	}
 
-	static void legenda(Graphics2D g, int largura, int y0) {
+	/** A altura que a legenda pede nesta largura (a legenda desenhada numa imagem de rascunho: as linhas dependem do texto). */
+	static int alturaDaLegenda(int largura) {
+		BufferedImage rascunho = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = rascunho.createGraphics();
+		int y = legenda(g, largura, 0);
+		g.dispose();
+		return y + 10;
+	}
+
+	/** Desenha a legenda a partir de y0; devolve o y da última linha. */
+	static int legenda(Graphics2D g, int largura, int y0) {
 		List<Object[]> itens = new ArrayList<>();
 		itens.add(new Object[] {"asfalto rachado", MATERIAIS.get(Material.ASFALTO_RACHADO)});
 		itens.add(new Object[] {"calçada esmagada", MATERIAIS.get(Material.CALCADA)});
@@ -311,12 +345,14 @@ class PreviaDasObrasDaQuedaTest {
 		itens.add(new Object[] {"concreto queimado", MATERIAIS.get(Material.CONCRETO_QUEIMADO)});
 		itens.add(new Object[] {"chão queimado (núcleo)", MATERIAIS.get(Material.CHAO_QUEIMADO)});
 		itens.add(new Object[] {"monte (mais escuro: mais alto)", new Color(0xC8A070)});
-		itens.add(new Object[] {"queimado fora do núcleo", new Color(0x4A4038)});
-		itens.add(new Object[] {"pista em rampa no fogo (rachada)", new Color(0x56565A)});
-		itens.add(new Object[] {"pista", new Color(0x6E6E72)});
+		itens.add(new Object[] {"queimado fora do núcleo (o chão, o lote aberto, o quintal aberto, a pista preta)", new Color(0x4A4038)});
+		itens.add(new Object[] {"pista (a rachada no fogo tem a mesma cor: no bioma comum, nada muda)", PISTA});
+		itens.add(new Object[] {"ponto claro, de perto: a pista rachada no fogo", PONTO_DA_RACHADA});
 		itens.add(new Object[] {"calçada", new Color(0xC8C8C0)});
 		itens.add(new Object[] {"canteiro", new Color(0x9AA890)});
-		itens.add(new Object[] {"lote / arrasado", new Color(0xD8CCB0)});
+		itens.add(new Object[] {"lote: o quintal aberto", new Color(0xD8CCB0)});
+		itens.add(new Object[] {"lote: o prédio (o coberto, o piso, a base, a quadra)", escurecer(new Color(0xD8CCB0), 0.84)});
+		itens.add(new Object[] {"lote arrasado (o quintal; o prédio, mais escuro)", new Color(0xE0B0A8)});
 		itens.add(new Object[] {"árvore inteira", new Color(0x2E7A28)});
 		itens.add(new Object[] {"árvore toco", new Color(0x8AC060)});
 		itens.add(new Object[] {"árvore saiu", new Color(0xD04040)});
@@ -345,5 +381,6 @@ class PreviaDasObrasDaQuedaTest {
 			g.drawString(nome, x + 14, y);
 			x += w;
 		}
+		return y;
 	}
 }

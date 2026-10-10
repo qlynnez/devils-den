@@ -23,10 +23,12 @@ import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.function.Function;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.FaixaDoAviao;
 import com.devilsden.ruinas.cidade.HashDeAntes;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
@@ -41,6 +43,7 @@ import com.devilsden.ruinas.cidade.QuedaNaMetropole.Plano;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Regra;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Regras;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Zona;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Coluna;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Faixa;
 import com.devilsden.ruinas.estrada.ObrasDaQueda.Obras;
@@ -73,11 +76,13 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *    desvios; a prova: o mobiliário sem ler a queda;
  * 7. os montes: nenhum monte do ObrasDaQueda num lote (o do lote golpeado é do Arquiteto) nem além do raio − 24, e o plano sem monte num lote
  *    intocado; a prova: o monte sem a regra do lote (Regra.MONTE_FORA_DOS_LOTES);
- *    desde a revisão de 10/10/2026: 7b, o chão queimado (o lote que não está de pé queima todo, o de pé nenhum; nenhuma calçada nem
- *    canteiro; a pista num tom só por rua; nenhuma listra; as provas: LOTES_ABERTOS e QUEIMA_PELA_FAIXA); 7c, a idade e o rastro sem cara
- *    de padrão (as provas: IDADE_COM_RUIDO e BORDA_DO_RASTRO); e a guarda do escritor no fonte (a crítica, 16: o laço próprio, o heightmap
- *    só no LIMPAR_ACIMA, só a própria coluna; a prova: o fonte trocado); no 1, também o chão queimado no mundo simulado (a prova: a peça da
- *    estrada segurando o bloco) e o prédio de madeira encostado no núcleo (a prova: o "derrubar" da Estrada);
+ *    desde a revisão de 10/10/2026: 7b, o chão queimado (o lote que não está de pé queima todo; do de pé, só o quintal aberto, todo, lido
+ *    do desenho, e nenhum risco do chão queimado encostado num quintal sem fogo; nenhuma calçada nem canteiro; a pista num tom só por rua;
+ *    nenhuma listra; as provas: LOTES_ABERTOS, QUEIMA_PELA_FAIXA e QUINTAL_ABERTO; o desenho dos testes é o do Rodovias.volume, com a
+ *    prova do lote trocado); 7c, a idade e o rastro sem cara de padrão (as provas: IDADE_COM_RUIDO e BORDA_DO_RASTRO); e a guarda do
+ *    escritor no fonte (a crítica, 16: o laço próprio, o heightmap só no LIMPAR_ACIMA, só a própria coluna; a prova: o fonte trocado);
+ *    no 1, também o chão queimado no mundo simulado (a prova: a peça da estrada segurando o bloco) e o prédio de madeira encostado no
+ *    núcleo (a prova: o "derrubar" da Estrada);
  * 8. nenhuma meia árvore: as árvores do canteiro no núcleo, nos montes e nas zonas saem inteiras, ficam no toco ou inteiras; a prova: a
  *    árvore sem ler a queda (o tronco furando o monte);
  * 9. o custo por chunk (o plano, 4.9: 1 ms a mais) e o da sinalização da cidade (+ 20%); a prova: a primeira medida fixa o número.
@@ -102,6 +107,17 @@ class ObrasDaQuedaTest {
 
 	static PlantaDaMetropole planta(Rodovias r, Povoado m, Regras regras) {
 		return PlantaDaMetropole.de(m, r.povoados(), r.greide(), r.rodoviasDaCidade(m), PESOS, r.aeroportos().aeroportos().sitio(m), regras);
+	}
+
+	/**
+	 * O prédio desenhado de cada lote, como o jogo o passa ao ObrasDaQueda.doChunk: a conta do Rodovias.volume (o Arquiteto.projetar com as
+	 * explosões da planta), guardada só enquanto a função vive (uma por queda). ⛑ 10/10/2026: com o Rodovias.volume dos 5 mundos do teste,
+	 * os desenhos das 500 quedas ficavam guardados até o fim da JVM dos testes, e o build inteiro estourou a memória dela (512 MB) num teste
+	 * de depois. O oDesenhoEODoJogo confere que esta conta é a do Rodovias.volume.
+	 */
+	static Function<Predio, Volume> volumes(PlantaDaMetropole planta) {
+		Map<Long, Volume> feitos = new HashMap<>();
+		return p -> feitos.computeIfAbsent(p.semente(), k -> Arquiteto.projetar(p, planta.explosoes()));
 	}
 
 	static List<Povoado> metropoles(Rodovias r) {
@@ -186,6 +202,14 @@ class ObrasDaQuedaTest {
 		long lotesAbertos;
 		long lotesAbertosSemQueimar;
 		long lotesDePeQueimados;
+		long quintais;
+		long quintaisSemQueimar;
+		long bordasDoChao;
+		long bordasComQuintal;
+		long chaoQueimado;
+		long chaoDeUm;
+		long chaoDeDois;
+		Map<String, Long> abertasDePe = new TreeMap<>();
 		long calcadasQueimadas;
 		long pistaPretaComLaje;
 		long vizinhasNaRua;
@@ -219,6 +243,7 @@ class ObrasDaQuedaTest {
 		List<Caso> comNucleoNoLote = new ArrayList<>();
 		List<Caso> pelaAvenida = new ArrayList<>();
 		List<Caso> comLoteAbertoNoFogo = new ArrayList<>();
+		List<Caso> comQuintalNoFogo = new ArrayList<>();
 		List<Caso> comRuaRachada = new ArrayList<>();
 		List<Caso> comRastro = new ArrayList<>();
 		List<Caso> comMadeiraNoNucleo = new ArrayList<>();
@@ -284,6 +309,14 @@ class ObrasDaQuedaTest {
 			this.lotesAbertos += o.lotesAbertos;
 			this.lotesAbertosSemQueimar += o.lotesAbertosSemQueimar;
 			this.lotesDePeQueimados += o.lotesDePeQueimados;
+			this.quintais += o.quintais;
+			this.quintaisSemQueimar += o.quintaisSemQueimar;
+			this.bordasDoChao += o.bordasDoChao;
+			this.bordasComQuintal += o.bordasComQuintal;
+			this.chaoQueimado += o.chaoQueimado;
+			this.chaoDeUm += o.chaoDeUm;
+			this.chaoDeDois += o.chaoDeDois;
+			somar(this.abertasDePe, o.abertasDePe);
 			this.calcadasQueimadas += o.calcadasQueimadas;
 			this.pistaPretaComLaje += o.pistaPretaComLaje;
 			this.vizinhasNaRua += o.vizinhasNaRua;
@@ -301,6 +334,7 @@ class ObrasDaQuedaTest {
 			this.pontasDoRastro += o.pontasDoRastro;
 			this.pontasDesfiadas += o.pontasDesfiadas;
 			this.comLoteAbertoNoFogo.addAll(o.comLoteAbertoNoFogo);
+			this.comQuintalNoFogo.addAll(o.comQuintalNoFogo);
 			this.comRuaRachada.addAll(o.comRuaRachada);
 			this.comRastro.addAll(o.comRastro);
 			this.comMadeiraNoNucleo.addAll(o.comMadeiraNoNucleo);
@@ -389,12 +423,13 @@ class ObrasDaQuedaTest {
 		int queimadas = 0;
 		boolean noLote = false;
 		boolean sobreRasa = false;
+		Function<Predio, Volume> desenhos = volumes(planta);
 		for (long chave : q.chunks()) {
 			int cx = (int) (chave >> 32);
 			int cz = (int) chave;
 			NoChunk no = q.porChunk(cx, cz);
 			long t0 = System.nanoTime();
-			Obras obras = ObrasDaQueda.doChunk(q, planta, g, d, r.povoados(), cx * 16, cz * 16, Set.of());
+			Obras obras = ObrasDaQueda.doChunk(q, planta, g, d, r.povoados(), desenhos, cx * 16, cz * 16, Set.of());
 			md.msPorChunk.add((System.nanoTime() - t0) / 1e6);
 			md.chunks++;
 			for (int z = cz * 16; z < cz * 16 + 16; z++) {
@@ -420,10 +455,13 @@ class ObrasDaQuedaTest {
 		}
 		md.queimadas += queimadas;
 		// 7b. o chão queimado fora do núcleo; 7c. a idade e o rastro
-		Fogo fg = fogo(q, planta, g, d, queimadasNaObra);
+		Fogo fg = fogo(q, planta, g, d, desenhos, queimadasNaObra);
 		fg.somarEm(md);
 		if (fg.lotesAbertos > 0) {
 			md.comLoteAbertoNoFogo.add(caso);
+		}
+		if (fg.quintais > 0) {
+			md.comQuintalNoFogo.add(caso);
 		}
 		if (fg.ruasRachadas > 0) {
 			md.comRuaRachada.add(caso);
@@ -784,6 +822,14 @@ class ObrasDaQuedaTest {
 		long lotesAbertos;
 		long lotesAbertosSemQueimar;
 		long lotesDePeQueimados;
+		long quintais;
+		long quintaisSemQueimar;
+		long bordasDoChao;
+		long bordasComQuintal;
+		long chaoQueimado;
+		long chaoDeUm;
+		long chaoDeDois;
+		final Map<String, Long> abertasDePe = new TreeMap<>();
 		long calcadasQueimadas;
 		long pistaPretaComLaje;
 		long vizinhas;
@@ -806,6 +852,14 @@ class ObrasDaQuedaTest {
 			md.lotesAbertos += this.lotesAbertos;
 			md.lotesAbertosSemQueimar += this.lotesAbertosSemQueimar;
 			md.lotesDePeQueimados += this.lotesDePeQueimados;
+			md.quintais += this.quintais;
+			md.quintaisSemQueimar += this.quintaisSemQueimar;
+			md.bordasDoChao += this.bordasDoChao;
+			md.bordasComQuintal += this.bordasComQuintal;
+			md.chaoQueimado += this.chaoQueimado;
+			md.chaoDeUm += this.chaoDeUm;
+			md.chaoDeDois += this.chaoDeDois;
+			somar(md.abertasDePe, this.abertasDePe);
 			md.calcadasQueimadas += this.calcadasQueimadas;
 			md.pistaPretaComLaje += this.pistaPretaComLaje;
 			md.vizinhasNaRua += this.vizinhas;
@@ -820,12 +874,18 @@ class ObrasDaQuedaTest {
 	 * aplainado (as que o doChunk olha), o que ela é (o lote aberto, a zona do arrasado, o lote de pé; a pista, a calçada, o canteiro; o
 	 * chão) e o TOM que fica ('Q' o queimado; 'R' o asfalto rachado: a laje da pista ou a variante RACHADO; 'N' nada: a coluna sem a faixa
 	 * QUEIMAR, ou a laje da calçada, que não é firme nem asfalto). As LISTRAS: as vizinhas (as 4) da mesma faixa da mesma rua, as duas no
-	 * fogo, com o tom diferente (a rua em rampa, se o formato do bloco decidisse).
+	 * fogo, com o tom diferente (a rua em rampa, se o formato do bloco decidisse). Desde a segunda revisão (10/10/2026), o QUINTAL ABERTO do
+	 * lote de pé, lido aqui do desenho (o Volume: no y 0, o chão do quintal, a calçada ou o pavimento do pátio, e nada por cima; a conta do
+	 * teste, não a da produção): quantos, quantos sem queimar, e as BORDAS do chão queimado de fora dos lotes e das ruas (as 4 vizinhas no
+	 * fogo) com o quintal aberto que ficou sem queimar (o risco preto contornando o lote); a LARGURA de cada coluna do chão queimado (a menor
+	 * corrida de colunas queimadas que passa por ela, em x ou em z: 1 é o risco) e as colunas do lote de pé abertas para o céu, pela peça do
+	 * piso.
 	 */
-	static Fogo fogo(Plano q, PlantaDaMetropole planta, Greide g, Desgaste d, Map<Long, Coluna> queimadas) {
+	static Fogo fogo(Plano q, PlantaDaMetropole planta, Greide g, Desgaste d, Function<Predio, Volume> volume, Map<Long, Coluna> queimadas) {
 		Fogo f = new Fogo();
 		f.mergulho = q.jeito() == Jeito.MERGULHO;
 		Map<Long, Character> tons = new HashMap<>();
+		Map<Long, String> tipos = new HashMap<>();
 		Map<Long, Leito> leitos = new HashMap<>();
 		Set<Trecho> pretas = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 		Set<Trecho> rachadas = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
@@ -853,14 +913,24 @@ class ObrasDaQuedaTest {
 					if (lote != null) {
 						boolean aberto = ObrasDaQueda.aberto(lote);
 						boolean arrasado = q.noArrasado(x, z);
-						tipo = "lote " + (aberto ? "aberto" : arrasado ? "arrasado" : "de pé");
+						String peca = aberto || arrasado ? null : abertaNoDesenho(volume.apply(lote), x - lote.x0(), z - lote.z0());
+						boolean quintal = peca != null && QUINTAL.contains(peca);
+						tipo = "lote " + (aberto ? "aberto" : arrasado ? "arrasado" : quintal ? "de pé, quintal aberto" : "de pé");
 						if (aberto || arrasado) {
 							f.lotesAbertos++;
 							if (c == null) {
 								f.lotesAbertosSemQueimar++;
 							}
+						} else if (quintal) {
+							f.quintais++;
+							if (c == null) {
+								f.quintaisSemQueimar++;
+							}
 						} else if (c != null) {
 							f.lotesDePeQueimados++;
+						}
+						if (!aberto && !arrasado) {
+							mais(f.abertasDePe, peca == null ? "coberta" : peca.toLowerCase(Locale.ROOT));
 						}
 						tom = c == null ? 'N' : 'Q';
 					} else {
@@ -890,6 +960,7 @@ class ObrasDaQuedaTest {
 						}
 					}
 					tons.put(k, tom);
+					tipos.put(k, tipo);
 					long[] a = f.porTipo.computeIfAbsent(tipo, kk -> new long[2]);
 					a[0]++;
 					f.noFogo++;
@@ -916,9 +987,60 @@ class ObrasDaQuedaTest {
 				}
 			}
 		}
+		// o chão queimado de fora dos lotes e das ruas: as bordas dele com o quintal aberto sem queimar, e a largura (a menor corrida queimada)
+		for (Map.Entry<Long, String> e : tipos.entrySet()) {
+			if (!e.getValue().equals("chão") || tons.get(e.getKey()) != 'Q') {
+				continue;
+			}
+			int x = (int) (e.getKey() >> 32);
+			int z = (int) (long) e.getKey();
+			f.chaoQueimado++;
+			for (int[] v : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+				long kv = ObrasDaQueda.chave(x + v[0], z + v[1]);
+				String tv = tipos.get(kv);
+				if (tv == null || tons.get(kv) == 'Q') {
+					continue;
+				}
+				f.bordasDoChao++;
+				if (tv.equals("lote de pé, quintal aberto")) {
+					f.bordasComQuintal++;
+				}
+			}
+			int largura = Math.min(corrida(tons, x, z, 1, 0), corrida(tons, x, z, 0, 1));
+			f.chaoDeUm += largura == 1 ? 1 : 0;
+			f.chaoDeDois += largura <= 2 ? 1 : 0;
+		}
 		f.ruasPretas = pretas.size();
 		f.ruasRachadas = rachadas.size();
 		return f;
+	}
+
+	/** As peças do piso do quintal aberto (o chão, a calçada e o pavimento do pátio: o asfalto, a vaga, o concreto), pelo nome. */
+	static final Set<String> QUINTAL = Set.of("CHAO", "CALCADA", "ASFALTO", "VAGA", "CONCRETO");
+
+	/** As colunas queimadas seguidas ('Q') que passam por (x, z) na direção (dx, dz), ela inclusive. */
+	static int corrida(Map<Long, Character> tons, int x, int z, int dx, int dz) {
+		int n = 1;
+		for (int s = -1; s <= 1; s += 2) {
+			for (int i = 1; tons.getOrDefault(ObrasDaQueda.chave(x + s * i * dx, z + s * i * dz), 'N') == 'Q'; i++) {
+				n++;
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * A coluna (lx, lz) do desenho do prédio aberta para o céu (nada sólido do y 1 para cima: só NADA e AR): o nome da peça do piso (o y 0);
+	 * null se algo a cobre. A conta do teste, escrita à parte da ObrasDaQueda.quintalAberto.
+	 */
+	static String abertaNoDesenho(Volume v, int lx, int lz) {
+		for (int y = 1; y < v.altura; y++) {
+			com.devilsden.ruinas.cidade.Peca p = v.em(lx, y, lz);
+			if (p != com.devilsden.ruinas.cidade.Peca.NADA && p != com.devilsden.ruinas.cidade.Peca.AR) {
+				return null;
+			}
+		}
+		return v.em(lx, 0, lz).name();
 	}
 
 	/** As obras de todos os chunks de uma queda por tipo de coluna, com as regras da parte c desligadas (só as provas). */
@@ -927,9 +1049,10 @@ class ObrasDaQuedaTest {
 		for (Tipo t : Tipo.values()) {
 			porTipo.put(t, new HashMap<>());
 		}
+		Function<Predio, Volume> desenhos = volumes(planta);
 		for (long k : q.chunks()) {
-			for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16, desligadas)
-					.colunas()) {
+			for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+					(int) (k >> 32) * 16, (int) k * 16, desligadas).colunas()) {
 				porTipo.get(c.tipo()).put(ObrasDaQueda.chave(c.x(), c.z()), c);
 			}
 		}
@@ -1385,13 +1508,16 @@ class ObrasDaQuedaTest {
 			List<Long> ordem = new ArrayList<>(qa.chunks());
 			Collections.shuffle(ordem, new Random(7));
 			Map<Long, Obras> obrasA = new HashMap<>();
+			Function<Predio, Volume> desenhosA = volumes(pa);
 			for (long k : qa.chunks()) {
-				obrasA.put(k, ObrasDaQueda.doChunk(qa, pa, a.greide(), a.desgaste(), a.povoados(), (int) (k >> 32) * 16, (int) k * 16, Set.of()));
+				obrasA.put(k, ObrasDaQueda.doChunk(qa, pa, a.greide(), a.desgaste(), a.povoados(), desenhosA,
+						(int) (k >> 32) * 16, (int) k * 16, Set.of()));
 			}
+			Function<Predio, Volume> desenhosB = volumes(pb);
 			for (long k : ordem) {
 				int cx = (int) (k >> 32);
 				int cz = (int) k;
-				Obras ob = ObrasDaQueda.doChunk(qb, pb, b.greide(), b.desgaste(), b.povoados(), cx * 16, cz * 16, Set.of());
+				Obras ob = ObrasDaQueda.doChunk(qb, pb, b.greide(), b.desgaste(), b.povoados(), desenhosB, cx * 16, cz * 16, Set.of());
 				assertEquals(obrasA.get(k), ob, "as obras do chunk " + cx + ", " + cz + " de " + caso.m());
 				assertEquals(sa.noChunk(cx, cz), sb.noChunk(cx, cz), "o mobiliário do chunk " + cx + ", " + cz);
 				assertEquals(sa.pinturasNoChunk(cx, cz), sb.pinturasNoChunk(cx, cz), "as pinturas do chunk " + cx + ", " + cz);
@@ -1716,13 +1842,14 @@ class ObrasDaQuedaTest {
 					}
 				}
 			}
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : ordem) {
 				int cx = (int) (k >> 32);
 				int cz = (int) k;
 				for (PostesDeLuz.Poste p : postes.getOrDefault(k, List.of())) {
 					w.poste(planta, r, p);
 				}
-				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), cx * 16, cz * 16, desligadas);
+				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos, cx * 16, cz * 16, desligadas);
 				for (Coluna c : o.colunas()) {
 					if (c.tipo() == Tipo.QUEIMADA) {
 						Faixa f = c.faixas().get(0);
@@ -1844,9 +1971,10 @@ class ObrasDaQuedaTest {
 			Rodovias r = MUNDOS.get(caso.sal());
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
 			Plano q = planta.queda();
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : q.chunks()) {
-				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16,
-						Set.of(ObrasDaQueda.Regra.LIMPAR_ACIMA));
+				Obras o = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+						(int) (k >> 32) * 16, (int) k * 16, Set.of(ObrasDaQueda.Regra.LIMPAR_ACIMA));
 				for (Coluna c : o.colunas()) {
 					if (c.tipo() != Tipo.NUCLEO) {
 						continue;
@@ -1905,9 +2033,10 @@ class ObrasDaQuedaTest {
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(regra));
 			Plano q = planta.queda();
 			Map<Long, Coluna> nucleo = new HashMap<>();
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : q.chunks()) {
-				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16, Set.of())
-						.colunas()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+						(int) (k >> 32) * 16, (int) k * 16, Set.of()).colunas()) {
 					if (c.tipo() == Tipo.NUCLEO) {
 						nucleo.put(ObrasDaQueda.chave(c.x(), c.z()), c);
 					}
@@ -1946,9 +2075,10 @@ class ObrasDaQuedaTest {
 			Rodovias r = MUNDOS.get(caso.sal());
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(Regra.FUNDO_SOBRE_O_METRO));
 			Plano q = planta.queda();
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : q.chunks()) {
-				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16, Set.of())
-						.colunas()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+						(int) (k >> 32) * 16, (int) k * 16, Set.of()).colunas()) {
 					if (c.tipo() == Tipo.NUCLEO && sobreARasa(planta.metro(), c.x(), c.z()) != null && c.topo() - q.base(c.x(), c.z()) < -1) {
 						fundas++;
 					}
@@ -2078,9 +2208,10 @@ class ObrasDaQuedaTest {
 			Rodovias r = MUNDOS.get(caso.sal());
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
 			Plano q = planta.queda();
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : q.chunks()) {
-				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), (int) (k >> 32) * 16, (int) k * 16,
-						Set.of(ObrasDaQueda.Regra.MONTE_FORA_DOS_LOTES)).colunas()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+						(int) (k >> 32) * 16, (int) k * 16, Set.of(ObrasDaQueda.Regra.MONTE_FORA_DOS_LOTES)).colunas()) {
 					if (c.tipo() == Tipo.MONTE && loteEm(planta.predios(), c.x(), c.z()) != null) {
 						emLote++;
 					}
@@ -2094,27 +2225,38 @@ class ObrasDaQuedaTest {
 	/**
 	 * 7b. O chão queimado fora do núcleo (a crítica, 8; a revisão de 10/10/2026): nos lotes, só o que não está de pé (o parque, o
 	 * estacionamento, o muro, a zona do arrasado), e todo ele; nas ruas, nenhuma calçada nem canteiro, a pista num tom só por rua (o preto só
-	 * na rua sem laje no fogo), e nenhuma listra entre vizinhas da mesma faixa. As provas: nenhum lote (LOTES_ABERTOS desligada) e o formato do
-	 * bloco decidindo (QUEIMA_PELA_FAIXA desligada).
+	 * na rua sem laje no fogo), e nenhuma listra entre vizinhas da mesma faixa. Desde a segunda revisão (10/10/2026): o quintal aberto do
+	 * lote de pé (lido do desenho pela conta do teste) queima todo, o resto do lote de pé nada, e nenhuma borda do chão queimado de fora com
+	 * um quintal aberto sem queimar (o risco preto contornando o lote). As provas: nenhum lote (LOTES_ABERTOS desligada), o formato do bloco
+	 * decidindo (QUEIMA_PELA_FAIXA desligada) e o lote de pé inteiro sem fogo (QUINTAL_ABERTO desligada).
 	 */
 	@Test
 	void oChaoQueimado() {
 		StringBuilder porTipo = new StringBuilder();
 		M.fogo.forEach((k, v) -> porTipo.append(String.format(Locale.ROOT, " %s %d de %d;", k, v[1], v[0])));
 		System.out.printf(Locale.ROOT, "[medida] o chão queimado: %d colunas no fogo fora do núcleo e dos montes (dentro do chão aplainado, fora da praça), "
-				+ "%d queimam (no mergulho, %d de %d); por tipo (queimam de):%s os lotes que não estão de pé: %d, %d sem queimar; %d lotes de pé "
-				+ "queimados; %d calçadas e canteiros queimados; as ruas no fogo: %d pretas, %d rachadas, %d colunas da pista preta com laje; %d "
-				+ "vizinhas da mesma faixa, %d listras%n", M.noFogo, M.queimadasNoFogo, M.queimadasDoMergulho, M.noFogoDoMergulho, porTipo, M.lotesAbertos,
-				M.lotesAbertosSemQueimar, M.lotesDePeQueimados, M.calcadasQueimadas, M.ruasPretas, M.ruasRachadas, M.pistaPretaComLaje, M.vizinhasNaRua,
+				+ "%d queimam (no mergulho, %d de %d); por tipo (queimam de):%s os lotes que não estão de pé: %d, %d sem queimar; os quintais abertos "
+				+ "dos lotes de pé: %d, %d sem queimar; %d colunas do lote de pé fora do quintal queimadas; %d calçadas e canteiros queimados; as ruas "
+				+ "no fogo: %d pretas, %d rachadas, %d colunas da pista preta com laje; %d vizinhas da mesma faixa, %d listras%n", M.noFogo,
+				M.queimadasNoFogo, M.queimadasDoMergulho, M.noFogoDoMergulho, porTipo, M.lotesAbertos, M.lotesAbertosSemQueimar, M.quintais,
+				M.quintaisSemQueimar, M.lotesDePeQueimados, M.calcadasQueimadas, M.ruasPretas, M.ruasRachadas, M.pistaPretaComLaje, M.vizinhasNaRua,
 				M.listras);
-		assertTrue(M.noFogo > 50_000 && M.lotesAbertos > 5000, "pouco fogo: " + M.noFogo + " colunas, " + M.lotesAbertos + " nos lotes abertos");
+		System.out.printf(Locale.ROOT, "[medida] o chão queimado de fora dos lotes e das ruas: %d colunas, %d (%.0f%%) em riscos de 1 bloco e %d (%.0f%%) de "
+				+ "até 2; %d bordas com o que não queima, %d delas com um quintal aberto sem queimar; as colunas do lote de pé no fogo, abertas para o céu "
+				+ "pela peça do piso: %s%n", M.chaoQueimado, M.chaoDeUm, 100.0 * M.chaoDeUm / Math.max(1, M.chaoQueimado), M.chaoDeDois,
+				100.0 * M.chaoDeDois / Math.max(1, M.chaoQueimado), M.bordasDoChao, M.bordasComQuintal, M.abertasDePe);
+		assertTrue(M.noFogo > 50_000 && M.lotesAbertos > 5000 && M.quintais > 5000, "pouco fogo: " + M.noFogo + " colunas, " + M.lotesAbertos
+				+ " nos lotes abertos, " + M.quintais + " nos quintais");
 		assertEquals(0, M.lotesAbertosSemQueimar, "coluna do lote que não está de pé sem queimar");
-		assertEquals(0, M.lotesDePeQueimados, "o lote de pé queimado");
+		assertEquals(0, M.quintaisSemQueimar, "o quintal aberto do lote de pé sem queimar");
+		assertEquals(0, M.lotesDePeQueimados, "o lote de pé queimado fora do quintal aberto");
+		assertEquals(0, M.bordasComQuintal, "o chão queimado encostado num quintal aberto sem queimar (o risco contornando o lote)");
 		assertEquals(0, M.calcadasQueimadas, "a calçada ou o canteiro queimado");
 		assertEquals(0, M.pistaPretaComLaje, "a pista preta com laje (a rua em rampa)");
 		assertTrue(M.vizinhasNaRua > 10_000 && M.ruasRachadas > 100, "poucas vizinhas ou ruas em rampa no fogo: " + M.vizinhasNaRua);
 		assertEquals(0, M.listras, "listras no chão queimado da rua");
-		// as provas: sem os lotes, o lote aberto fica sem queimar; o formato do bloco decidindo, as listras da rua em rampa
+		// as provas: sem os lotes, o lote aberto fica sem queimar; o formato do bloco decidindo, as listras da rua em rampa; sem o quintal, o
+		// risco preto contornando o lote de pé (nas mesmas quedas, a medida com a regra, para comparar a largura)
 		Medidas semLotes = new Medidas();
 		for (Caso caso : M.comLoteAbertoNoFogo.subList(0, Math.min(20, M.comLoteAbertoNoFogo.size()))) {
 			provaDoFogo(caso, Set.of(ObrasDaQueda.Regra.LOTES_ABERTOS), semLotes);
@@ -2123,12 +2265,80 @@ class ObrasDaQuedaTest {
 		for (Caso caso : M.comRuaRachada.subList(0, Math.min(20, M.comRuaRachada.size()))) {
 			provaDoFogo(caso, Set.of(ObrasDaQueda.Regra.QUEIMA_PELA_FAIXA), peloFormato);
 		}
+		Medidas semQuintal = new Medidas();
+		Medidas comQuintal = new Medidas();
+		for (Caso caso : M.comQuintalNoFogo.subList(0, Math.min(40, M.comQuintalNoFogo.size()))) {
+			provaDoFogo(caso, Set.of(ObrasDaQueda.Regra.QUINTAL_ABERTO), semQuintal);
+			provaDoFogo(caso, Set.of(), comQuintal);
+		}
 		System.out.printf(Locale.ROOT, "[medida] as provas do chão queimado (20 quedas cada): sem os lotes, %d de %d colunas do lote aberto sem queimar; "
 				+ "pelo formato do bloco, %d listras em %d vizinhas, %d calçadas e canteiros queimados, %d colunas da pista preta com laje%n",
 				semLotes.lotesAbertosSemQueimar, semLotes.lotesAbertos, peloFormato.listras, peloFormato.vizinhasNaRua, peloFormato.calcadasQueimadas,
 				peloFormato.pistaPretaComLaje);
+		System.out.printf(Locale.ROOT, "[medida] a prova do quintal (40 quedas): sem o quintal aberto, %d de %d colunas de quintal sem queimar, %d de %d "
+				+ "bordas do chão queimado com o quintal, o chão queimado em riscos de 1 bloco %.0f%% e de até 2 %.0f%%; com ele, %d bordas, %.0f%% e "
+				+ "%.0f%%%n", semQuintal.quintaisSemQueimar, semQuintal.quintais, semQuintal.bordasComQuintal, semQuintal.bordasDoChao,
+				100.0 * semQuintal.chaoDeUm / Math.max(1, semQuintal.chaoQueimado), 100.0 * semQuintal.chaoDeDois / Math.max(1, semQuintal.chaoQueimado),
+				comQuintal.bordasComQuintal, 100.0 * comQuintal.chaoDeUm / Math.max(1, comQuintal.chaoQueimado),
+				100.0 * comQuintal.chaoDeDois / Math.max(1, comQuintal.chaoQueimado));
 		assertTrue(semLotes.lotesAbertosSemQueimar > 0, "a prova dos lotes não pega");
 		assertTrue(peloFormato.listras > 0 && peloFormato.calcadasQueimadas > 0, "a prova das listras não pega");
+		assertTrue(semQuintal.quintaisSemQueimar > 0 && semQuintal.bordasComQuintal > 0, "a prova do quintal não pega");
+		assertTrue(comQuintal.chaoDeUm < semQuintal.chaoDeUm, "o quintal não tira os riscos de 1 bloco: " + comQuintal.chaoDeUm + " contra "
+				+ semQuintal.chaoDeUm);
+	}
+
+	/**
+	 * O desenho dos testes é o do jogo: o volumes (a conta guardada só por queda) dá, lote a lote, o mesmo Volume do Rodovias.volume (o que
+	 * a Construcao escreve e o ObrasDaQueda.construir passa ao doChunk), nos lotes da extensão das 5 primeiras quedas (o Rodovias.volume de
+	 * uma instância nova, que a memória solta depois). Se o Rodovias.volume mudar (o corte da parte b, na integração), o teste avisa que o
+	 * volumes tem de mudar junto. A prova: o desenho do lote seguinte da lista no lugar do dele.
+	 */
+	@Test
+	void oDesenhoEODoJogo() {
+		int lotes = 0;
+		int diferentes = 0;
+		int prova = 0;
+		for (Caso caso : M.casos.subList(0, 5)) {
+			Rodovias doJogo = mundo(caso.sal());
+			PlantaDaMetropole planta = planta(MUNDOS.get(caso.sal()), caso.m(), TODAS);
+			int[] ext = planta.queda().extensao();
+			Function<Predio, Volume> desenhos = volumes(planta);
+			List<Predio> perto = new ArrayList<>();
+			for (Predio p : planta.predios()) {
+				if (p.encosta(ext[0], ext[1], ext[2], ext[3], 0)) {
+					perto.add(p);
+				}
+			}
+			for (int i = 0; i < perto.size(); i++) {
+				Volume jogo = doJogo.volume(perto.get(i), planta.explosoes());
+				lotes++;
+				diferentes += iguais(jogo, desenhos.apply(perto.get(i))) ? 0 : 1;
+				prova += iguais(jogo, desenhos.apply(perto.get((i + 1) % perto.size()))) ? 0 : 1;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o desenho dos testes e o do jogo (o Rodovias.volume): %d lotes da extensão de 5 quedas, %d diferentes; a "
+				+ "prova (o desenho do lote seguinte): %d diferentes%n", lotes, diferentes, prova);
+		assertTrue(lotes > 100, "poucos lotes: " + lotes);
+		assertEquals(0, diferentes, "o desenho dos testes não é o do Rodovias.volume");
+		assertTrue(prova > lotes / 2, "a prova do desenho não pega: " + prova + " de " + lotes);
+	}
+
+	/** Os dois desenhos iguais: as medidas, a peça e o rumo de cada célula. */
+	static boolean iguais(Volume a, Volume b) {
+		if (a.largura != b.largura || a.altura != b.altura || a.profundidade != b.profundidade) {
+			return false;
+		}
+		for (int y = 0; y < a.altura; y++) {
+			for (int z = 0; z < a.profundidade; z++) {
+				for (int x = 0; x < a.largura; x++) {
+					if (a.em(x, y, z) != b.em(x, y, z) || a.rumo(x, y, z) != b.rumo(x, y, z)) {
+						return false;
+					}
+				}
+			}
+		}
+		return true;
 	}
 
 	/** O chão queimado de uma queda com as regras da parte c desligadas (só as provas), somado em md. */
@@ -2136,7 +2346,7 @@ class ObrasDaQuedaTest {
 		Rodovias r = MUNDOS.get(caso.sal());
 		PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
 		Plano q = planta.queda();
-		fogo(q, planta, r.greide(), r.desgaste(), obras(r, planta, q, desligadas).get(Tipo.QUEIMADA)).somarEm(md);
+		fogo(q, planta, r.greide(), r.desgaste(), volumes(planta), obras(r, planta, q, desligadas).get(Tipo.QUEIMADA)).somarEm(md);
 	}
 
 	/**
@@ -2273,12 +2483,14 @@ class ObrasDaQuedaTest {
 			Rodovias r = MUNDOS.get(caso.sal());
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
 			Plano q = planta.queda();
+			Function<Predio, Volume> desenhos = volumes(planta);
 			for (long k : q.chunks()) {
 				int cx = (int) (k >> 32);
 				int cz = (int) k;
 				Map<Long, Coluna> nucleo = new HashMap<>();
 				Map<Long, Coluna> montes = new HashMap<>();
-				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), cx * 16, cz * 16, Set.of()).colunas()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos,
+						cx * 16, cz * 16, Set.of()).colunas()) {
 					if (c.tipo() != Tipo.QUEIMADA) {
 						(c.tipo() == Tipo.NUCLEO ? nucleo : montes).put(ObrasDaQueda.chave(c.x(), c.z()), c);
 					}
