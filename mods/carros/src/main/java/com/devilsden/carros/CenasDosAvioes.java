@@ -1765,7 +1765,7 @@ final class CenasDosAvioes {
 				double lado = (q.nextDouble() - 0.5) * 8;
 				double sx = centroPrincipal[0] - dir[0] * d + dir[1] * lado;
 				double sz = centroPrincipal[2] - dir[1] * d - dir[0] * lado;
-				float[] giroSolta = giroDaSolta(p.secao().papel(), q, rumo);
+				float[] giroSolta = giroDaSolta(p, q, rumo);
 				secaoSolta(m, l, fi, p, a, giroSolta[0], giroSolta[1], giroSolta[2], sx, sz, 8, ctx);
 			}
 			escombros(m, l, fi, 0, l.tamanho(), ctx);
@@ -1936,18 +1936,24 @@ final class CenasDosAvioes {
 	}
 
 	/**
-	 * O giro de uma seção solta pelo papel {rumo, inclinação, rolagem}: a fuselagem de rodas (55%: ±15), de lado (30%) ou virada (15%);
-	 * a deriva deitada de lado; o motor qualquer; as peças planas quase deitadas (de cabeça para baixo em 25%).
+	 * O giro de uma seção solta pela forma dela (FormaDaSolta) {rumo, inclinação, rolagem}: a fuselagem de rodas (55%: ±15), de lado (30%)
+	 * ou virada (15%); a deriva deitada de lado; o motor qualquer; as peças planas e a asa inteira dos pequenos quase deitadas (de costas em
+	 * 25%). ⛑ 09/10/2026, as fotos do jogo (o mundo teste_m4u, o teco-teco em (28.982, −22.227)): o giro ia pelo papel, e a asa inteira
+	 * do teco-teco e do bimotor (o papel TONEL_ASA, "da fuselagem") ficava de lado em 30% das vezes: a asa de pé, ~11 blocos de altura,
+	 * como um poste (no QuedasTest, 36 de 2.222 seções soltas, todas essa asa; o asSecoesSoltasFicamDeitadas).
 	 */
-	static float[] giroDaSolta(Papel papel, SplittableRandom q, float rumo) {
+	static float[] giroDaSolta(Montagem.Parte p, SplittableRandom q, float rumo) {
+		Papel papel = p.secao().papel();
+		FormaDaSolta forma = forma(papel, p.tipo());
+		boolean tubo = forma == FormaDaSolta.ROLICA && papel.daFuselagem();
 		double u = q.nextDouble();
-		float r = (float) (rumo + (q.nextDouble() - 0.5) * (papel.daFuselagem() ? 70 : 80));
+		float r = (float) (rumo + (q.nextDouble() - 0.5) * (tubo ? 70 : 80));
 		float incl = (float) ((q.nextDouble() - 0.5) * 14);
 		float rol;
-		if (papel.daFuselagem()) {
+		if (tubo) {
 			rol = (float) (u < 0.55 ? (q.nextDouble() - 0.5) * 30 : u < 0.85 ? (q.nextBoolean() ? 1 : -1) * (80 + q.nextDouble() * 20)
 					: 180 + (q.nextDouble() - 0.5) * 30);
-		} else if (papel == Papel.DERIVA) {
+		} else if (forma == FormaDaSolta.DERIVA) {
 			rol = (float) ((q.nextBoolean() ? 1 : -1) * (84 + q.nextDouble() * 8));
 		} else if (papel == Papel.MOTOR) {
 			rol = (float) (q.nextDouble() * 360 - 180);
@@ -1955,6 +1961,58 @@ final class CenasDosAvioes {
 			rol = (float) ((q.nextDouble() - 0.5) * 16 + (u < 0.25 ? 180 : 0));
 		}
 		return new float[] {r, incl, rol};
+	}
+
+	/**
+	 * A FORMA DE UMA SEÇÃO SOLTA (⛑ 09/10/2026, as fotos do jogo no mundo teste_m4u; ⚑ proposta do agente): o que manda no giro dela e no
+	 * quanto ela pode ficar inclinada deitada no chão (INCLINACAO_MAXIMA):
+	 * - ROLICA: a fuselagem (o nariz, a cabine, os tonéis, o tonel da asa dos jatos e do turbo-hélice, a cauda) e o motor: deitada de
+	 *   rodas, de lado ou virada (a rolagem é livre: um tubo rola), o EIXO (o comprimento, o z do modelo) quase na horizontal;
+	 * - PLANA: a peça plana (a asa de dentro e a de fora, o profundor) e a ASA INTEIRA dos pequenos (o tonel da asa do teco-teco e do
+	 *   bimotor: as duas metades numa seção só, larga ASA_INTEIRA vezes o comprimento ou mais): deitada ou de costas, o PLANO dela (o y do
+	 *   modelo é a normal) quase na horizontal;
+	 * - DERIVA: a deriva, uma placa em pé no avião: deitada de lado (a normal é o x do modelo) quase na horizontal.
+	 */
+	enum FormaDaSolta {
+		ROLICA, PLANA, DERIVA
+	}
+
+	/** A seção do tonel da asa larga ao menos isto vezes o comprimento é a asa inteira (a dos pequenos: o teco-teco 6,3, o bimotor 5,1). */
+	static final double ASA_INTEIRA = 2.5;
+	/**
+	 * A INCLINAÇÃO MÁXIMA de uma seção solta deitada, por forma (graus; ⚑ proposta do agente): a roliça, o eixo até 20 da horizontal; a
+	 * plana e a deriva, o plano até 20 do chão (deitada ou de costas; encostada no amassado, na ponta do flape). O giro das soltas fica em
+	 * até ~15 (a inclinação de ±7, a rolagem de ±8 e a rolagem da seção no avião, o diedro; no QuedasTest, 14,8). As que ficam de pé ou
+	 * cravadas de propósito não contam: o nariz cravado (a inclinação da queda, no buraco) e a cauda de pé (o grupo da cauda, da deriva e
+	 * dos profundores).
+	 */
+	static final double[] INCLINACAO_MAXIMA = {20, 20, 20};
+
+	/** A forma da seção solta pelo papel e pelo tipo (FormaDaSolta). */
+	static FormaDaSolta forma(Papel papel, TipoDeCarro tipo) {
+		if (papel == Papel.DERIVA) {
+			return FormaDaSolta.DERIVA;
+		}
+		if (papel.espelhada() || papel == Papel.TONEL_ASA && tipo.largura >= ASA_INTEIRA * tipo.comprimento) {
+			return FormaDaSolta.PLANA;
+		}
+		return FormaDaSolta.ROLICA;
+	}
+
+	/**
+	 * A INCLINAÇÃO de uma seção posta (graus), pela forma dela: a roliça, o eixo (o z do modelo) contra a horizontal; a plana, o plano (a
+	 * normal, o y do modelo) contra o chão, de rodas ou de costas; a deriva, o plano dela (a normal, o x do modelo) contra o chão.
+	 */
+	static double inclinacao(Carro c, FormaDaSolta f) {
+		Postura.Matriz m = Postura.matriz(c);
+		double[] o = m.noMundo(0, 0, 0);
+		double[] e = switch (f) {
+			case ROLICA -> m.noMundo(0, 0, 1);
+			case PLANA -> m.noMundo(0, 1, 0);
+			case DERIVA -> m.noMundo(1, 0, 0);
+		};
+		double y = Math.abs(e[1] - o[1]) / Math.sqrt((e[0] - o[0]) * (e[0] - o[0]) + (e[1] - o[1]) * (e[1] - o[1]) + (e[2] - o[2]) * (e[2] - o[2]));
+		return f == FormaDaSolta.ROLICA ? Math.toDegrees(Math.asin(Math.min(1, y))) : Math.toDegrees(Math.acos(Math.min(1, y)));
 	}
 
 	/** A chance do D2 dos pequenos (as PEQUENAS) ser o CAPOTADO, antes do partido (proposta do agente; o plano, 5: "o virado pelo vento"). */
@@ -2103,7 +2161,7 @@ final class CenasDosAvioes {
 				w = ponto(sx, sz, dx, dz, lado, comp, t[0] + (t[1] - t[0]) * q.nextDouble(), q, radial);
 			}
 			Montagem.Acabamento a = soltaRasgada(fi, p, base.apply(p), q);
-			float[] g = giroDaSolta(papel, q, rumo);
+			float[] g = giroDaSolta(p, q, rumo);
 			if (secaoSolta(m, l, fi, p, a, g[0], g[1], g[2], w[0], w[1], 10, ctx)) {
 				postas++;
 				if (papel == Papel.TONEL_ASA && principal == null) {

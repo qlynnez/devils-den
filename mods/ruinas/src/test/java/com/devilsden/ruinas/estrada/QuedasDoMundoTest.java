@@ -64,6 +64,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  *   e na barriga, o buraco do nariz na inclinação dele, o chão queimado no círculo do fogo; no chão áspero, nenhuma queda; em chãos mais
  *   ásperos, quantas acham lugar nas duas regras (impresso); o teto de cada coluna no chão das células do gerador (oCorteDeCadaColunaTemTeto:
  *   o assento e a volta, e o piso e o teto do corteNasCelulas do /dd aviao contar);
+ * - o assento não é redondo e a volta não faz anéis (desde as fotos do jogo de 09/10/2026: o contorno irregular, sem espelho em volta
+ *   do rumo; oAssentoNaoERedondoNemAVoltaFazAneis, com a prova do assento redondo de antes);
  * - a H1 no cone da faixa (desde a revisão de 09/10/2026: nenhuma mais torta que o canto da faixa do estudo, 20,6 graus);
  * - o CHÃO DOS TESTES É O DO JOGO (desde 09/10/2026: o chão é o RelevoDeMentira, calibrado pelo jogo; no chão suave de antes, a regra do
  *   estudo achava lugar para toda queda, e no jogo 5 de 8 ficaram sem lugar): a regra do estudo no chão daqui dá a ordem do jogo, e no
@@ -1467,7 +1469,7 @@ class QuedasDoMundoTest {
 			double[] pr = q.principal();
 			for (int x = Math.floorDiv((int) pr[0], 8) * 8 - 8; canto == null && x <= pr[0] + 8; x += 4) {
 				for (int z = Math.floorDiv((int) pr[1], 8) * 8 - 8; canto == null && z <= pr[1] + 8; z += 4) {
-					if ((Math.floorMod(x, 8) != 0 || Math.floorMod(z, 8) != 0) && a.distancia(x, z) <= a.raio() - 6) {
+					if ((Math.floorMod(x, 8) != 0 || Math.floorMod(z, 8) != 0) && a.alem(x, z) <= -6) {
 						canto = new int[] {x, z};
 					}
 				}
@@ -1643,6 +1645,182 @@ class QuedasDoMundoTest {
 		assertTrue(casos >= 3, "poucas quedas com a crista no campo: " + casos);
 	}
 
+	/** Os raios que saem do centro do assento, na medida do contorno (de 5 em 5 graus a partir do rumo da queda). */
+	static final int RAIOS_DO_CONTORNO = 72;
+	/**
+	 * O menor ESPELHO da beira e da volta (a diferença média entre o ângulo θ e o −θ, o espelho em volta do rumo, sobre a média): o disco, a
+	 * cápsula e qualquer forma desenhada em volta do caminho dão 0.
+	 */
+	static final double ESPELHO_MINIMO = 0.015;
+
+	/** O primeiro r de 'de' a 'ate' em que f(r) passa de 0 (f cresce ao longo do raio), pela bisseção; 'ate' se não passa. */
+	static double cruza(java.util.function.DoubleUnaryOperator f, double de, double ate) {
+		if (f.applyAsDouble(ate) <= 0) {
+			return ate;
+		}
+		double a = de;
+		double b = ate;
+		for (int i = 0; i < 40; i++) {
+			double m = (a + b) / 2;
+			if (f.applyAsDouble(m) <= 0) {
+				a = m;
+			} else {
+				b = m;
+			}
+		}
+		return (a + b) / 2;
+	}
+
+	/**
+	 * O CONTORNO de um assento, em RAIOS_DO_CONTORNO raios a partir do centro dele (o ângulo θ a partir do rumo da queda): a BEIRA (o raio
+	 * em que a conta sai do assento, Assento.alem), a LARGURA DA VOLTA (até o campo) e, na superfície planejada (alvoLiso, o que o
+	 * ChaoDaQueda escreve), o PRIMEIRO DEGRAU (a primeira coluna do raio, além da beira, fora do nível: o primeiro anel visto de cima).
+	 * Devolve {o espelho da beira, o da volta, o maior raio da beira sobre o menor, a variação (o desvio sobre a média) da largura da volta,
+	 * a do primeiro degrau além da beira (NaN com menos de 12 raios com degrau), o espelho do primeiro degrau (NaN idem)}.
+	 */
+	static double[] contornoDoAssento(Queda q) {
+		QuedasDoMundo.Assento a = q.assento();
+		double[] c = a.centro();
+		double[] d = q.direcao();
+		double[] fx = a.faixas();
+		double longe = fx[1] + fx[3] + 8;
+		int n = RAIOS_DO_CONTORNO;
+		double[] beira = new double[n];
+		double[] volta = new double[n];
+		double[] degrau = new double[n];
+		for (int i = 0; i < n; i++) {
+			double th = 2 * Math.PI * i / n;
+			double ux = d[0] * Math.cos(th) - d[1] * Math.sin(th);
+			double uz = d[1] * Math.cos(th) + d[0] * Math.sin(th);
+			beira[i] = cruza(r -> a.alem(c[0] + ux * r, c[1] + uz * r), 0, longe);
+			double b = beira[i];
+			volta[i] = cruza(r -> a.alem(c[0] + ux * r, c[1] + uz * r) - a.voltaEm(c[0] + ux * r, c[1] + uz * r), b, longe) - b;
+			degrau[i] = Double.NaN;
+			for (double r = b + 0.25; r <= b + volta[i]; r += 0.25) {
+				if (q.alvoLiso((int) Math.floor(c[0] + ux * r), (int) Math.floor(c[1] + uz * r)) != a.nivel()) {
+					degrau[i] = r - b;
+					break;
+				}
+			}
+		}
+		double[] degraus = java.util.Arrays.stream(degrau).filter(v -> !Double.isNaN(v)).toArray();
+		boolean comDegrau = degraus.length >= 12;
+		double espelhoDoDegrau = Double.NaN;
+		if (comDegrau) {
+			double soma = 0;
+			int k = 0;
+			for (int i = 0; i < n; i++) {
+				double o = degrau[(n - i) % n];
+				if (!Double.isNaN(degrau[i]) && !Double.isNaN(o)) {
+					soma += Math.abs(degrau[i] - o);
+					k++;
+				}
+			}
+			espelhoDoDegrau = k == 0 ? Double.NaN : soma / k / media(degraus);
+		}
+		return new double[] {espelho(beira), espelho(volta), java.util.Arrays.stream(beira).max().getAsDouble() / java.util.Arrays.stream(beira).min().getAsDouble(),
+				desvio(volta) / media(volta), comDegrau ? desvio(degraus) / media(degraus) : Double.NaN, espelhoDoDegrau};
+	}
+
+	static double media(double[] v) {
+		return java.util.Arrays.stream(v).average().orElse(0);
+	}
+
+	static double desvio(double[] v) {
+		double m = media(v);
+		return Math.sqrt(java.util.Arrays.stream(v).map(x -> (x - m) * (x - m)).average().orElse(0));
+	}
+
+	/** O ESPELHO de um contorno de RAIOS_DO_CONTORNO raios: a média de |v(θ) − v(−θ)| sobre a média de v. */
+	static double espelho(double[] v) {
+		int n = v.length;
+		double soma = 0;
+		for (int i = 0; i < n; i++) {
+			soma += Math.abs(v[i] - v[(n - i) % n]);
+		}
+		return soma / n / media(v);
+	}
+
+	/** O valor de um vetor ordenado na fração 'f' (a mediana com 0,5). */
+	static double naFracao(List<Double> v, double f) {
+		List<Double> s = new ArrayList<>(v);
+		Collections.sort(s);
+		return s.isEmpty() ? Double.NaN : s.get(Math.min(s.size() - 1, (int) Math.floor(f * s.size())));
+	}
+
+	/**
+	 * O ASSENTO NÃO É REDONDO, E A VOLTA NÃO FAZ ANÉIS (09/10/2026, as fotos do jogo no mundo teste_m4u: o assento do destroço principal
+	 * era um disco perfeito, e os degraus da volta smoothstep, anéis concêntricos: uma plataforma redonda de obra; o contorno irregular,
+	 * QuedasDoMundo.Contorno, ⚑ proposta do agente). No relevo dos testes, as quedas do ermo (30 × 30 células) e da aproximação (300
+	 * aeroportos sintéticos), na regra do jogo e na do assento redondo de antes (Regra.ASSENTOS_REDONDOS, a prova), em RAIOS_DO_CONTORNO
+	 * raios a partir do centro do assento (contornoDoAssento):
+	 * - na regra do jogo, a beira e a largura da volta de toda queda sem espelho em volta do rumo (o espelho de cada uma ao menos
+	 *   ESPELHO_MINIMO: o disco, a cápsula e a elipse alinhada dão 0), e a beira dos discos (a queda inteira e a cauda) com o maior raio ao
+	 *   menos 1,15 do menor;
+	 * - impressos, por regra: o espelho, a variação da volta e, na superfície planejada, a variação e o espelho do primeiro degrau além da
+	 *   beira (o primeiro anel visto de cima); e quantas acham lugar (a regra do jogo contra a de antes; o aRegraDosAssentosAchaLugarParaTodoPorte
+	 *   confere o porte e o tipo);
+	 * - a prova: no assento redondo de antes, toda queda tem a beira e a volta no espelho (abaixo de ESPELHO_MINIMO), e os discos, o maior
+	 *   raio igual ao menor.
+	 * O mesmo assento dá o chão do ChaoDaQueda e o que o mod Carros lê (Queda.alvoLiso: a mesma conta); o teto de cada coluna do assento,
+	 * da volta e do campo é o do oCorteDeCadaColunaTemTeto e do regraDosAssentos, com o contorno.
+	 */
+	@Test
+	void oAssentoNaoERedondoNemAVoltaFazAneis() {
+		Aeroportos semAeroportos = new Aeroportos(vazio, semTrem, Ferrovias.SEM_VULCOES);
+		Map<String, List<String>> problemas = new java.util.LinkedHashMap<>();
+		Map<String, Integer> quantas = new TreeMap<>();
+		StringBuilder t = new StringBuilder();
+		for (QuedasDoMundo.Regra regra : List.of(QuedasDoMundo.Regra.ASSENTOS, QuedasDoMundo.Regra.ASSENTOS_REDONDOS)) {
+			QuedasDoMundo qm = new QuedasDoMundo(vazio, semTrem, semAeroportos, Ferrovias.SEM_VULCOES, new Greide(QuedasDoMundoTest::chao), desgasteVazio, regra);
+			List<Queda> qs = quedasDoTeto(qm, null);
+			List<String> p = new ArrayList<>();
+			Map<String, List<Double>> medidas = new TreeMap<>();
+			Map<String, double[]> faixasPorTipo = new TreeMap<>();
+			for (Queda q : qs) {
+				double[] m = contornoDoAssento(q);
+				String[] nomes = {"espelho da beira", "espelho da volta", "beira maior/menor", "variação da volta", "variação do primeiro degrau",
+						"espelho do primeiro degrau"};
+				for (int i = 0; i < m.length; i++) {
+					if (!Double.isNaN(m[i])) {
+						medidas.computeIfAbsent(nomes[i], k -> new ArrayList<>()).add(m[i]);
+					}
+				}
+				if (m[0] < ESPELHO_MINIMO || m[1] < ESPELHO_MINIMO) {
+					p.add(String.format(Locale.ROOT, "%s: o espelho da beira %.4f e o da volta %.4f", q, m[0], m[1]));
+				}
+				boolean disco = q.tipo() == Tipo.QUEDA || q.tipo() == Tipo.CAUDA;
+				if (disco && m[2] < 1.15) {
+					p.add(String.format(Locale.ROOT, "%s: o disco redondo (o maior raio da beira %.3f do menor)", q, m[2]));
+				}
+				// a beira e a volta, sobre o raio e a volta de antes: o menor e o maior de cada tipo
+				QuedasDoMundo.Assento a = q.assento();
+				double[] fx = a.faixas();
+				double[] f = faixasPorTipo.computeIfAbsent(q.tipo().name(), k -> new double[] {Double.MAX_VALUE, 0, Double.MAX_VALUE, 0});
+				f[0] = Math.min(f[0], fx[0] / a.raio());
+				f[1] = Math.max(f[1], fx[1] / a.raio());
+				f[2] = Math.min(f[2], fx[2]);
+				f[3] = Math.max(f[3], fx[3]);
+			}
+			problemas.put(qm.regra(), p);
+			quantas.put(qm.regra(), qs.size());
+			t.append(String.format(Locale.ROOT, "a regra %s, %d quedas (%d de %d sorteadas acharam lugar): ", qm.regra(), qs.size(), qm.motivos().get("achadas"),
+					qm.motivos().get("sorteadas")));
+			medidas.forEach((k, v) -> t.append(String.format(Locale.ROOT, "%s de %.3f a %.3f (a mediana %.3f); ", k, naFracao(v, 0), naFracao(v, 0.999),
+					naFracao(v, 0.5))));
+			faixasPorTipo.forEach((k, f) -> t.append(String.format(Locale.ROOT, "%s a beira de %.2f a %.2f do raio de antes, a volta de %.1f a %.1f; ", k, f[0], f[1],
+					f[2], f[3])));
+			t.append("| ");
+		}
+		System.out.printf(Locale.ROOT, "[medida] o contorno do assento (o relevo, %d raios): %s%n", RAIOS_DO_CONTORNO, t);
+		List<String> doJogo = problemas.get("assentos");
+		assertTrue(doJogo.isEmpty(), doJogo.size() + " assentos com cara de padrão: " + doJogo.subList(0, Math.min(10, doJogo.size())));
+		assertTrue(quantas.get("assentos") > 100, "poucas quedas: " + quantas);
+		// a prova: o assento redondo de antes reprova em toda queda (a beira e a volta no espelho)
+		long noEspelho = problemas.get("assentos_redondos").stream().filter(k -> k.contains(": o espelho")).count();
+		assertEquals((long) quantas.get("assentos_redondos"), noEspelho, "o assento redondo de antes passou em alguma queda");
+	}
+
 	/**
 	 * O CUSTO DO TETO DO CAMPO (09/10/2026; cada medida do chão cru, ~2 ms no jogo), nas quedas do ermo (30 × 30 células) e da aproximação
 	 * (300 aeroportos sintéticos), no relevo e no relevo serrilhado:
@@ -1724,8 +1902,9 @@ class QuedasDoMundoTest {
 
 	/**
 	 * A REGRA DOS ASSENTOS pela conta DAQUI (09/10/2026; a QuedasDoMundo.medirComAssento refeita sem ela; desde a revisão do mesmo dia, nas
-	 * células do gerador): o nível do assento a até CORTE_DO_ASSENTO do chão cru em cada canto (os múltiplos de 4) de cada célula de 4 × 4
-	 * com o meio de uma coluna no assento; os nós da grade de 16 da volta (até VOLTA_DO_ASSENTO além do assento) a até TETO_DA_VOLTA do
+	 * células do gerador; desde o contorno irregular, também de 09/10/2026, o assento até a beira de cada ângulo e a volta até a largura
+	 * dela ali: Assento.alem e voltaEm): o nível do assento a até CORTE_DO_ASSENTO do chão cru em cada canto (os múltiplos de 4) de cada
+	 * célula de 4 × 4 com o meio de uma coluna no assento; os nós da grade de 16 da volta (até a largura dela além da beira) a até TETO_DA_VOLTA do
 	 * nível; cada coluna da volta no chão da queda com a superfície planejada a até TETO_DA_VOLTA do canto mais baixo e do mais alto da
 	 * célula dela; dois nós vizinhos da grade de 16, um deles bem perto do núcleo (a até 15: a conta da QuedasDoMundo usa 16 no ponto do
 	 * nó) e não os dois no assento, a até DEGRAU_DO_CAMINHO; e a superfície planejada nas colunas dos nós de 16 do núcleo, fora do assento
@@ -1737,21 +1916,23 @@ class QuedasDoMundoTest {
 		if (a == null) {
 			return List.of(q + ": sem assento");
 		}
-		double r = a.raio();
-		double vt = QuedasDoMundo.VOLTA_DO_ASSENTO;
+		// desde o contorno irregular (09/10/2026): o assento até a beira de cada ângulo (Assento.alem) e a volta até a largura dela ali
+		double[] centro = a.centro();
+		double[] faixas = a.faixas();
+		double alcance = faixas[1] + faixas[3] + 2;
 		int tetoDaVolta = QuedasDoMundo.CORTE_DO_ASSENTO + QuedasDoMundo.MAIS_NA_VOLTA;
 		// as células de 4 em volta do assento e da volta: no assento, os 4 cantos a até CORTE_DO_ASSENTO do nível; na volta, cada coluna
-		for (int x = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - r - vt), 4) * 4 - 4; x <= Math.max(a.x0(), a.x1()) + r + vt + 4; x += 4) {
-			for (int z = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - r - vt), 4) * 4 - 4; z <= Math.max(a.z0(), a.z1()) + r + vt + 4; z += 4) {
+		for (int x = Math.floorDiv((int) Math.floor(centro[0] - alcance), 4) * 4 - 4; x <= centro[0] + alcance + 4; x += 4) {
+			for (int z = Math.floorDiv((int) Math.floor(centro[1] - alcance), 4) * 4 - 4; z <= centro[1] + alcance + 4; z += 4) {
 				int[] k = {cru.em(x, z), cru.em(x + 4, z), cru.em(x, z + 4), cru.em(x + 4, z + 4)};
 				int baixo = Math.min(Math.min(k[0], k[1]), Math.min(k[2], k[3]));
 				int alto = Math.max(Math.max(k[0], k[1]), Math.max(k[2], k[3]));
 				boolean noAssento = false;
 				for (int u = 0; u < 4; u++) {
 					for (int v = 0; v < 4; v++) {
-						double d = a.distancia(x + u + 0.5, z + v + 0.5);
-						noAssento |= d <= r;
-						if (d > r && d <= r + vt && q.noChao(x + u, z + v)) {
+						double d = a.alem(x + u + 0.5, z + v + 0.5);
+						noAssento |= d <= 0;
+						if (d > 0 && d <= a.voltaEm(x + u + 0.5, z + v + 0.5) && q.noChao(x + u, z + v)) {
 							int alvo = q.alvoLiso(x + u, z + v);
 							if (Math.max(alvo - baixo, alto - alvo) > tetoDaVolta) {
 								p.add(String.format(Locale.ROOT, "%s: a volta na coluna (%d, %d) a até %d dos cantos da célula", q, x + u, z + v,
@@ -1768,20 +1949,20 @@ class QuedasDoMundoTest {
 		int[] c = q.caixa();
 		for (int x = Math.floorDiv(c[0], 16) * 16 - 16; x <= c[2] + 16; x += 16) {
 			for (int z = Math.floorDiv(c[1], 16) * 16 - 16; z <= c[3] + 16; z += 16) {
-				double d = a.distancia(x, z);
+				double d = a.alem(x, z);
 				int y = cru.em(x, z);
-				if (d <= r + vt && Math.abs(y - a.nivel()) > tetoDaVolta) {
+				if (d <= a.voltaEm(x, z) && Math.abs(y - a.nivel()) > tetoDaVolta) {
 					p.add(String.format(Locale.ROOT, "%s: a volta a %d do nível em (%d, %d)", q, y - a.nivel(), x, z));
 				}
 				for (int[] v : new int[][] {{x + 16, z}, {x, z + 16}}) {
-					if (d <= r && a.distancia(v[0], v[1]) <= r || q.fora(x, z) > 15 && q.fora(v[0], v[1]) > 15) {
+					if (d <= 0 && a.alem(v[0], v[1]) <= 0 || q.fora(x, z) > 15 && q.fora(v[0], v[1]) > 15) {
 						continue;
 					}
 					if (Math.abs(cru.em(v[0], v[1]) - y) > QuedasDoMundo.DEGRAU_DO_CAMINHO) {
 						p.add(String.format(Locale.ROOT, "%s: o degrau de %d entre (%d, %d) e (%d, %d)", q, cru.em(v[0], v[1]) - y, x, z, v[0], v[1]));
 					}
 				}
-				if (d > r + QuedasDoMundo.VOLTA_DO_ASSENTO + 1 && q.noNucleo(x, z) && Math.abs(q.alvoLiso(x, z) - y) > 1) {
+				if (QuedasDoMundo.pedaco(a, x, z) == QuedasDoMundo.CAMPO && d > a.voltaEm(x, z) + 1 && q.noNucleo(x, z) && Math.abs(q.alvoLiso(x, z) - y) > 1) {
 					p.add(String.format(Locale.ROOT, "%s: a superfície a %d do nó (%d, %d)", q, q.alvoLiso(x, z) - y, x, z));
 				}
 			}

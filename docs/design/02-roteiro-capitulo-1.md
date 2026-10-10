@@ -589,8 +589,10 @@ cada um com fotos:
   no ermo, os quatro tipos de queda, o chão da queda e os destroços) e as pistas de terra (a parte g: o sítio perto das cidades sem
   aeroporto, a planta, o hangarzinho, a mobília e os teco-tecos) feitas na conta e juntadas** (o build inteiro passa; na integração,
   a queda passou a fugir da pista de terra: [[../arquitetura/12-os-aeroportos]] e [[../arquitetura/13-os-avioes]], "A integração do
-  M4A2f e g"); **esperando as fotos no jogo** (o roteiro das duas juntas, `mods/dev/roteiros/m4a2-fg.txt`, num mundo novo: desde as
-  duas medidas do jogo do mesmo dia, que mudaram o chão das quedas, a regra dos assentos e o teto do campo, o teste_m4u). Para o
+  M4A2f e g"); vistas no jogo em 09/10/2026 (o roteiro das duas juntas, `mods/dev/roteiros/m4a2-fg.txt`, no mundo novo teste_m4u),
+  e dois defeitos das fotos corrigidos na conta no mesmo dia (o assento redondo do destroço principal, com os anéis da volta, e a asa
+  inteira do teco-teco de pé como um poste: [[../arquitetura/12-os-aeroportos]], "O chão", e [[../arquitetura/13-os-avioes]], "As
+  seções soltas ficam deitadas"); **esperando as fotos de novo** (as propostas do agente para o dono julgar). Para o
   dono, as propostas das duas partes (as taxas, as distâncias, as cenas, a variedade das pistas: o "O que o dono decide" de cada uma,
   nos docs 12 e 13). Ainda falta a revisão da taxa de 20%.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):

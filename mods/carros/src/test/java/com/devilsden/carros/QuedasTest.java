@@ -48,6 +48,8 @@ import net.minecraft.core.BlockPos;
  * - nada flutua nem entra no chão: o ponto mais baixo do desenho de cada grupo e de cada peça encosta no chão da conta (de -0,03 a
  *   0,03), e debaixo da face de baixo o vão fica até VAO_DA_PECA;
  * - o nariz cravado fica no buraco (a ponta ao menos 1 abaixo da superfície, a inclinação da queda) e a cauda de pé fica de pé;
+ * - as seções soltas ficam deitadas (desde as fotos do jogo de 09/10/2026: a asa inteira do teco-teco de pé, como um poste): a
+ *   inclinação de cada uma até o limite da forma dela (CenasDosAvioes.INCLINACAO_MAXIMA);
  * - a saída (a cena do tipo que não cabe): o destroçado ao longo do caminho, ou só as peças e os miúdos; nenhuma cicatriz vazia;
  * - os montes: só nas células livres da camada de cima do chão, ao lado da pegada da seção solta ou da peça meio coberta, longe dos
  *   outros objetos; o queimado só no chão queimado da queda; meio coberta a ~35% (a ±3σ);
@@ -505,6 +507,121 @@ class QuedasTest {
 		}
 		contagem[0] = narizes;
 		contagem[1] = caudas;
+		return p;
+	}
+
+	/**
+	 * AS SEÇÕES SOLTAS FICAM DEITADAS (⛑ 09/10/2026, as fotos do jogo no mundo teste_m4u: na queda inteira do teco-teco de 2 tonéis em
+	 * (28.982, −22.227), uma seção comprida e fina, a ASA INTEIRA do teco-teco, ficou DE PÉ, ~11 blocos de altura, como um poste: o giro
+	 * das soltas, CenasDosAvioes.giroDaSolta, tratava o tonel da asa dos pequenos como fuselagem e o rolava de lado em 30% das vezes). Em
+	 * cada seção que é um grupo só dela (a seção solta do destroçado e da saída, o resto do nariz cravado, os pedaços da cauda de pé, as
+	 * soltas e as metades de uma seção do partido), menos o NARIZ CRAVADO (inclinado de propósito, no buraco), a inclinação pela forma dela
+	 * (CenasDosAvioes.FormaDaSolta: o eixo da roliça, o plano da plana e o da deriva) fica até a INCLINACAO_MAXIMA da forma; a cauda de pé
+	 * (de pé de propósito) é um grupo de várias e não entra. Impressos: as soltas e as de cima do limite por cena (o jeito do avião) e por
+	 * porte, e, por forma, a maior inclinação e a maior altura do desenho (o alto menos o baixo: o poste da asa de pé, ~11). A prova: a asa
+	 * inteira de um pequeno rolada de lado (o giro de antes) é pega.
+	 */
+	@Test
+	void asSecoesSoltasFicamDeitadas() {
+		Map<String, int[]> porCena = new TreeMap<>();
+		Map<String, int[]> porPorte = new TreeMap<>();
+		Map<String, double[]> porForma = new TreeMap<>();
+		List<String> p = new ArrayList<>();
+		for (Quedas.Plano pl : PLANOS) {
+			p.addAll(soltasDeitadas(pl, porCena, porPorte, porForma));
+		}
+		StringBuilder t = new StringBuilder();
+		int soltas = 0;
+		for (int[] c : porCena.values()) {
+			soltas += c[0];
+		}
+		t.append("por cena: ");
+		porCena.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
+		t.append("por porte: ");
+		porPorte.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
+		t.append("por forma, a maior inclinação e a maior altura: ");
+		porForma.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %.1f graus e %.1f blocos (%d soltas); ", k, c[0], c[1], (int) c[2])));
+		System.out.printf(Locale.ROOT, "[medida] as seções soltas (%d em %d quedas), as acima do limite da inclinação (%s): %s%n", soltas, PLANOS.size(),
+				java.util.Arrays.toString(CenasDosAvioes.INCLINACAO_MAXIMA), t);
+		assertTrue(soltas > 1000, "poucas soltas: " + soltas);
+		semProblemas("as seções soltas deitadas", p);
+		// a prova: a asa inteira de um pequeno (o tonel da asa do teco-teco ou do bimotor), rolada de lado como no giro de antes, é pega
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		boolean provou = false;
+		for (Quedas.Plano pl : PLANOS) {
+			List<Avioes.Secao> secoes = new ArrayList<>(pl.avioes().secoes());
+			for (int i = 0; i < secoes.size() && !provou; i++) {
+				Carro c = secoes.get(i).carro();
+				if (papeis.get(c.tipo()) != Papel.TONEL_ASA || CenasDosAvioes.forma(Papel.TONEL_ASA, c.tipo()) != CenasDosAvioes.FormaDaSolta.PLANA
+						|| sozinhas(pl).get(secoes.get(i).centro()) != 1) {
+					continue;
+				}
+				Carro dePe = new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem() + 90, c.apoio(), c.cor(), c.cor2(), c.ferrugem(),
+						c.vidro(), c.rodas(), c.portaAberta(), c.portaFaltando(), c.amassado(), c.extras(), c.fila(), c.semente());
+				Avioes.Secao s = secoes.get(i);
+				secoes.set(i, new Avioes.Secao(dePe, s.ordem(), s.centro(), s.celulas(), s.chunks(), s.aviao()));
+				Quedas.Plano estragado = new Quedas.Plano(pl.queda(), AvioesTest.com(pl.avioes(), secoes, pl.avioes().pecas(), pl.avioes().avioes()), pl.montes());
+				assertFalse(soltasDeitadas(estragado, new TreeMap<>(), new TreeMap<>(), new TreeMap<>()).isEmpty(), "a asa inteira de pé passou");
+				provou = true;
+			}
+			if (provou) {
+				break;
+			}
+		}
+		assertTrue(provou, "nenhuma asa inteira solta nas quedas (a prova)");
+	}
+
+	/** Quantas seções há no grupo de cada seção (o centro do grupo é o mesmo vetor: 1 é a seção solta). */
+	static Map<double[], Integer> sozinhas(Quedas.Plano pl) {
+		Map<double[], Integer> porGrupo = new java.util.IdentityHashMap<>();
+		for (Avioes.Secao s : pl.avioes().secoes()) {
+			porGrupo.merge(s.centro(), 1, Integer::sum);
+		}
+		return porGrupo;
+	}
+
+	/**
+	 * As seções soltas de um plano (asSecoesSoltasFicamDeitadas) acima do limite da inclinação da forma delas; 'porCena' e 'porPorte'
+	 * recebem {as soltas, as acima}, 'porForma' {a maior inclinação, a maior altura do desenho, as soltas}.
+	 */
+	static List<String> soltasDeitadas(Quedas.Plano pl, Map<String, int[]> porCena, Map<String, int[]> porPorte, Map<String, double[]> porForma) {
+		List<String> p = new ArrayList<>();
+		Avioes.Aviao a = pl.aviao();
+		if (a == null) {
+			return p;
+		}
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		Map<double[], Integer> porGrupo = sozinhas(pl);
+		for (Avioes.Secao s : pl.avioes().secoes()) {
+			Carro c = s.carro();
+			Papel papel = papeis.get(c.tipo());
+			if (porGrupo.get(s.centro()) != 1 || papel == Papel.NARIZ && "cravado".equals(a.jeito())) {
+				continue;
+			}
+			CenasDosAvioes.FormaDaSolta f = CenasDosAvioes.forma(papel, c.tipo());
+			double incl = CenasDosAvioes.inclinacao(c, f);
+			double alto = -Double.MAX_VALUE;
+			double baixo = Double.MAX_VALUE;
+			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
+				alto = Math.max(alto, k.p()[1]);
+				baixo = Math.min(baixo, k.p()[1]);
+			}
+			boolean acima = incl > CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()] + 1e-3;
+			int[] pc = porCena.computeIfAbsent(a.jeito(), k -> new int[2]);
+			int[] pp = porPorte.computeIfAbsent(a.familia(), k -> new int[2]);
+			pc[0]++;
+			pp[0]++;
+			pc[1] += acima ? 1 : 0;
+			pp[1] += acima ? 1 : 0;
+			double[] pf = porForma.computeIfAbsent(f.name(), k -> new double[3]);
+			pf[0] = Math.max(pf[0], incl);
+			pf[1] = Math.max(pf[1], alto - baixo);
+			pf[2]++;
+			if (acima) {
+				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s inclinada %.1f graus (o limite %.0f), %.1f blocos de altura", nome(pl, c), a.jeito(), papel,
+						f, incl, CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()], alto - baixo));
+			}
+		}
 		return p;
 	}
 

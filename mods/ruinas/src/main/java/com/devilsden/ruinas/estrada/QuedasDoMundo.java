@@ -54,7 +54,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * destroços segue o chão. Desde 09/10/2026 (a REGRA ASSENTOS, Regra; a medida do jogo desmentiu a regra do estudo), só o ASSENTO do
  * destroço principal fica plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé: segmentoDoAssento), com o corte e
  * o aterro até CORTE_DO_ASSENTO em cada coluna dele e até TETO_DA_VOLTA em cada coluna da volta smoothstep ao chão suavizado (pelos
- * cantos das células do gerador: CELULA_DO_GERADOR); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. Desde a segunda
+ * cantos das células do gerador: CELULA_DO_GERADOR); desde as fotos do jogo de 09/10/2026, a beira dele e a largura da volta mudam com
+ * o ângulo (o Contorno: nem disco nem anéis concêntricos); no caminho, dois nós vizinhos diferem até DEGRAU_DO_CAMINHO. Desde a segunda
  * medida do jogo (09/10/2026), o CAMPO (o resto do núcleo e a borda) tem teto em cada coluna: o chão cru dela mais ou menos
  * TETO_DO_CAMPO (o ChaoCru, medido sob demanda: os cantos das células e, onde eles não bastam, a coluna). A regra do estudo (o núcleo
  * inteiro variando até VARIACAO_DO_CHAO) e a dos assentos sem o teto do campo ficaram só para a medida (Regra.ESTUDO e
@@ -72,7 +73,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * a pista nunca lê as quedas (ela lê os sítios dos aeroportos, que não leem nem uma nem outra). A H1 de um aeroporto lê as H1 dos
  * aeroportos de semente menor (duas nunca se encostam); a H2 lê as H1 perto (a H1 nunca lê a H2): sem ciclo.
  * <p>
- * OS SORTEIOS: os sais SAL_APROXIMACAO (pela semente do aeroporto) e SAL_ERMO (pela célula), nos canais 1600 a 1649 (a tabela CANAIS;
+ * OS SORTEIOS: os sais SAL_APROXIMACAO (pela semente do aeroporto) e SAL_ERMO (pela célula), nos canais 1600 a 1649 (a tabela CANAIS; o
+ * contorno do assento no C_ASSENTO, 1618, desde 09/10/2026;
  * o QuedasDoMundoTest confere os pares e que nenhum canal é do aeroporto nem da ferrovia). Tudo o que é da queda sai antes de
  * conferir, e cada tentativa de lugar tem os dela: a sequência não muda se um lugar não serve. Guardado ("get, calcular fora,
  * putIfAbsent"); conta pura (só o chão cru, pelo Greide).
@@ -120,6 +122,12 @@ public final class QuedasDoMundo {
 		 */
 		ASSENTOS_SEM_TETO,
 		/**
+		 * A REGRA DOS ASSENTOS COM O ASSENTO REDONDO, a do jogo até as fotos de 09/10/2026 (o mundo teste_m4u): o assento um disco (ou a
+		 * cápsula do segmento) de raio fixo e a volta da mesma largura em toda volta, os degraus dela em anéis concêntricos (Contorno).
+		 * Só a medida (a prova do contorno irregular); o resto é o da ASSENTOS (o teto do campo também).
+		 */
+		ASSENTOS_REDONDOS,
+		/**
 		 * A REGRA DO ESTUDO (6.1), a do jogo até 09/10/2026: os nós da grade de 16 do núcleo inteiro variam até VARIACAO_DO_CHAO, mais o
 		 * DEGRAU_DO_CHAO entre vizinhos. Só a medida (a calibração do chão de mentira): no jogo, 5 de 8 quedas sorteadas ficaram sem lugar,
 		 * e as achadas eram todas de teco-teco.
@@ -128,13 +136,15 @@ public final class QuedasDoMundo {
 	}
 
 	/**
-	 * O ASSENTO do destroço principal (a regra ASSENTOS): o chão PLANO no nível 'nivel' (o y do bloco de cima) até 'raio' do segmento de
-	 * (x0, z0) a (x1, z1), e a VOLTA (smoothstep em 'volta' blocos) até a superfície do chão suavizado. Só debaixo do que precisa de chão
-	 * plano para assentar (a seção do tonel da asa, o avião partido, o nariz cravado, a cauda de pé); o resto do campo de destroços segue o
-	 * chão.
+	 * O ASSENTO do destroço principal (a regra ASSENTOS): o chão PLANO no nível 'nivel' (o y do bloco de cima) até a BEIRA dele, e a VOLTA
+	 * (smoothstep) até a superfície do chão suavizado. Só debaixo do que precisa de chão plano para assentar (a seção do tonel da asa, o
+	 * avião partido, o nariz cravado, a cauda de pé); o resto do campo de destroços segue o chão. A forma de antes (o 'raio' do segmento de
+	 * (x0, z0) a (x1, z1): o disco, ou a cápsula; a volta de 'volta' blocos em toda volta) é a base; o CONTORNO irregular (desde as fotos do
+	 * jogo de 09/10/2026: Contorno) muda o raio da beira e a largura da volta com o ângulo em volta do centro (o meio do segmento). Sem
+	 * contorno (null: a Regra.ASSENTOS_REDONDOS, só a medida), a forma de antes, igual.
 	 */
-	public record Assento(double x0, double z0, double x1, double z1, double raio, double volta, int nivel) {
-		/** A distância do ponto até o segmento do assento (o plano vai até 'raio' dela). */
+	public record Assento(double x0, double z0, double x1, double z1, double raio, double volta, int nivel, Contorno contorno) {
+		/** A distância do ponto até o segmento do assento (a forma de antes: o plano ia até 'raio' dela). */
 		public double distancia(double x, double z) {
 			double vx = this.x1 - this.x0;
 			double vz = this.z1 - this.z0;
@@ -142,6 +152,177 @@ public final class QuedasDoMundo {
 			double t = l2 == 0 ? 0 : Math.max(0, Math.min(1, ((x - this.x0) * vx + (z - this.z0) * vz) / l2));
 			return Math.hypot(x - this.x0 - vx * t, z - this.z0 - vz * t);
 		}
+
+		/** O centro do assento {x, z}: o meio do segmento (o destroço principal no disco). */
+		public double[] centro() {
+			return new double[] {(this.x0 + this.x1) / 2, (this.z0 + this.z1) / 2};
+		}
+
+		/**
+		 * O quanto o ponto fica ALÉM DA BEIRA do assento (blocos; 0 ou menos: no assento): com o contorno, ao longo do raio que sai do
+		 * centro (a distância ao centro menos o raio da beira naquele ângulo); sem ele, a distância ao segmento menos o 'raio' (a forma de
+		 * antes).
+		 */
+		public double alem(double x, double z) {
+			Contorno k = this.contorno;
+			if (k == null) {
+				return this.distancia(x, z) - this.raio;
+			}
+			double vx = x - (this.x0 + this.x1) / 2;
+			double vz = z - (this.z0 + this.z1) / 2;
+			double ao = vx * k.dx() + vz * k.dz();
+			double la = vz * k.dx() - vx * k.dz();
+			double rho = Math.sqrt(ao * ao + la * la);
+			if (rho < 1e-9) {
+				return -this.raioDaBeira(1, 0);
+			}
+			return rho - this.raioDaBeira(ao / rho, la / rho);
+		}
+
+		/** A LARGURA DA VOLTA no ângulo do ponto (blocos): sem o contorno, 'volta' em toda volta. */
+		public double voltaEm(double x, double z) {
+			Contorno k = this.contorno;
+			if (k == null) {
+				return this.volta;
+			}
+			double vx = x - (this.x0 + this.x1) / 2;
+			double vz = z - (this.z0 + this.z1) / 2;
+			double ao = vx * k.dx() + vz * k.dz();
+			double la = vz * k.dx() - vx * k.dz();
+			double rho = Math.sqrt(ao * ao + la * la);
+			return rho < 1e-9 ? this.volta : this.volta * k.fatorDaVolta(ao / rho, la / rho);
+		}
+
+		/**
+		 * O raio da beira na direção (c, s) a partir do centro (c ao longo do rumo da queda, s de lado; c² + s² = 1): o da forma de antes
+		 * (o disco de 'raio'; a cápsula do segmento, a meia distância dele ao longo do rumo) vezes o fator do contorno.
+		 */
+		public double raioDaBeira(double c, double s) {
+			double vx = this.x1 - this.x0;
+			double vz = this.z1 - this.z0;
+			double meio = Math.sqrt(vx * vx + vz * vz) / 2;
+			double ac = Math.abs(c);
+			double as = Math.abs(s);
+			double base = this.raio * ac <= meio * as ? this.raio / as : meio * ac + Math.sqrt(Math.max(0, this.raio * this.raio - meio * meio * as * as));
+			return this.contorno == null ? base : base * this.contorno.fatorDoRaio(c, s);
+		}
+
+		/**
+		 * As FAIXAS do assento, em ANGULOS_DO_CONTORNO direções a partir do centro: {o menor raio da beira, o maior, a volta mais estreita, a
+		 * mais larga} (o /dd aviao quedas e as caixas das contas).
+		 */
+		public double[] faixas() {
+			double[] f = {Double.MAX_VALUE, 0, Double.MAX_VALUE, 0};
+			for (int i = 0; i < ANGULOS_DO_CONTORNO; i++) {
+				double th = 2 * Math.PI * i / ANGULOS_DO_CONTORNO;
+				double c = StrictMath.cos(th);
+				double s = StrictMath.sin(th);
+				double r = this.raioDaBeira(c, s);
+				double v = this.contorno == null ? this.volta : this.volta * this.contorno.fatorDaVolta(c, s);
+				f[0] = Math.min(f[0], r);
+				f[1] = Math.max(f[1], r);
+				f[2] = Math.min(f[2], v);
+				f[3] = Math.max(f[3], v);
+			}
+			return f;
+		}
+	}
+
+	/** As direções em que o contorno é medido (a norma do ruído, as faixas do assento). */
+	static final int ANGULOS_DO_CONTORNO = 360;
+
+	/**
+	 * O CONTORNO DO ASSENTO (⚑ proposta do agente, 09/10/2026; as fotos do jogo no mundo teste_m4u: o assento do destroço principal era um
+	 * DISCO perfeito, e a volta smoothstep em volta dele fazia os degraus em ANÉIS concêntricos, uma plataforma redonda de obra, sobretudo
+	 * vista de cima: a cauda de pé do jato regional em (−22.972, 2.322) e a do jato médio em (1.620, −1.620); o dono: nada com cara de
+	 * padrão). O raio da beira muda com o ângulo θ em volta do centro do assento, medido a partir do rumo da queda (dx, dz):
+	 * - um ruído BAIXO e DETERMINÍSTICO do ângulo: HARMONICOS_DO_ASSENTO harmônicos (o k-ésimo com o peso de meio a 1, dividido por k, e a
+	 *   fase sorteada; a soma levada de 0 a 1 pela faixa dela em ANGULOS_DO_CONTORNO direções, faixaR), o raio de antes vezes de 1 a
+	 *   1 + IRREGULAR_DO_ASSENTO: a beira só cresce (as cenas do mod Carros contam com o chão plano até o raio de antes) e não toca o raio de
+	 *   antes num arco, só num ponto ou noutro;
+	 * - nos tipos que DESLIZAM (a QUEDA inteira e a BARRIGA), alongado ao longo do caminho: 1 + atras·cos²θ para trás (por onde o avião veio)
+	 *   e 1 + frente·cos²θ à frente (ALONGADO_ATRAS e ALONGADO_A_FRENTE, por tipo);
+	 * - a LARGURA DA VOLTA também muda com o ângulo (outros harmônicos, faixaV: VOLTA_DO_ASSENTO vezes de 1 a 1 + IRREGULAR_DA_VOLTA, nunca
+	 *   mais íngreme que a de antes): os degraus da volta não ficam paralelos à beira, e um anel não repete o outro.
+	 * As FASES ficam de 30 a 150 graus, ou de 210 a 330 (o seno delas, ao menos metade): a beira nunca fica simétrica em volta do rumo (o
+	 * espelho de um disco, de uma cápsula, de uma elipse alinhada). Os harmônicos de cada direção saem da direção mesmo (cos kθ e sen kθ
+	 * pela recorrência do seno e do cosseno da soma: nenhuma função transcendental na conta de cada coluna); as faixas, uma vez, pelo
+	 * StrictMath: a mesma conta em toda máquina. Os sorteios são da queda (o canal C_ASSENTO, antes dos lugares); o rumo, do lugar.
+	 * {ar, br} e {av, bv}: os harmônicos do raio e da volta, o k-ésimo peso·cos(fase) e peso·sen(fase).
+	 */
+	public record Contorno(double dx, double dz, double[] ar, double[] br, double[] faixaR, double[] av, double[] bv, double[] faixaV, double atras,
+			double frente) {
+		/** O fator do raio da beira na direção (c, s) (c ao longo do rumo, s de lado): de 1 a (1 + IRREGULAR_DO_ASSENTO) × o alongado. */
+		public double fatorDoRaio(double c, double s) {
+			double alonga = 1 + (c < 0 ? this.atras : this.frente) * c * c;
+			return alonga * (1 + IRREGULAR_DO_ASSENTO * naFaixa(soma(this.ar, this.br, c, s), this.faixaR));
+		}
+
+		/** O fator da largura da volta na direção (c, s): de 1 a 1 + IRREGULAR_DA_VOLTA. */
+		public double fatorDaVolta(double c, double s) {
+			return 1 + IRREGULAR_DA_VOLTA * naFaixa(soma(this.av, this.bv, c, s), this.faixaV);
+		}
+	}
+
+	/** O valor 'v' na faixa {o menor, o maior} levado de 0 a 1 (fora dela, preso: a amostra de ANGULOS_DO_CONTORNO direções). */
+	static double naFaixa(double v, double[] faixa) {
+		return Math.max(0, Math.min(1, (v - faixa[0]) / (faixa[1] - faixa[0])));
+	}
+
+	/** A soma dos harmônicos na direção (c, s) = (cos θ, sen θ): Σ a_k·cos kθ − b_k·sen kθ (k de 1 em diante), pela recorrência. */
+	static double soma(double[] a, double[] b, double c, double s) {
+		double ck = c;
+		double sk = s;
+		double total = 0;
+		for (int k = 0; k < a.length; k++) {
+			total += a[k] * ck - b[k] * sk;
+			double cn = ck * c - sk * s;
+			sk = sk * c + ck * s;
+			ck = cn;
+		}
+		return total;
+	}
+
+	/**
+	 * O CONTORNO de uma queda no lugar de rumo 'dir' (os sorteios 'u' da queda, 6 por harmônico: o peso, a fase e o lado da fase do raio e
+	 * os da volta) e o alongado do tipo.
+	 */
+	static Contorno contorno(double[] u, Tipo tipo, double[] dir) {
+		int n = HARMONICOS_DO_ASSENTO;
+		double[] ar = new double[n];
+		double[] br = new double[n];
+		double[] av = new double[n];
+		double[] bv = new double[n];
+		for (int k = 1; k <= n; k++) {
+			int i = (k - 1) * 6;
+			double[] h = harmonico(k, u[i], u[i + 1], u[i + 2]);
+			ar[k - 1] = h[0];
+			br[k - 1] = h[1];
+			h = harmonico(k, u[i + 3], u[i + 4], u[i + 5]);
+			av[k - 1] = h[0];
+			bv[k - 1] = h[1];
+		}
+		return new Contorno(dir[0], dir[1], ar, br, faixa(ar, br), av, bv, faixa(av, bv), ALONGADO_ATRAS[tipo.ordinal()], ALONGADO_A_FRENTE[tipo.ordinal()]);
+	}
+
+	/** O harmônico k {peso·cos(fase), peso·sen(fase)}: o peso de meio a 1, dividido por k; a fase de 30 a 150 graus, ou de 210 a 330. */
+	private static double[] harmonico(int k, double uPeso, double uFase, double uLado) {
+		double peso = (0.5 + 0.5 * uPeso) / k;
+		double fase = Math.PI / 6 + uFase * (2 * Math.PI / 3) + (uLado < 0.5 ? 0 : Math.PI);
+		return new double[] {peso * StrictMath.cos(fase), peso * StrictMath.sin(fase)};
+	}
+
+	/** A FAIXA da soma dos harmônicos {a menor, a maior} em ANGULOS_DO_CONTORNO direções (naFaixa a leva de 0 a 1). */
+	private static double[] faixa(double[] a, double[] b) {
+		double menor = Double.MAX_VALUE;
+		double maior = -Double.MAX_VALUE;
+		for (int i = 0; i < ANGULOS_DO_CONTORNO; i++) {
+			double th = 2 * Math.PI * i / ANGULOS_DO_CONTORNO;
+			double v = soma(a, b, StrictMath.cos(th), StrictMath.sin(th));
+			menor = Math.min(menor, v);
+			maior = Math.max(maior, v);
+		}
+		return new double[] {menor, Math.max(maior, menor + 1e-9)};
 	}
 
 	/**
@@ -314,6 +495,20 @@ public final class QuedasDoMundo {
 	static final double MAIS_NA_BARRIGA = 10;
 	static final double[] ASSENTO_DO_NARIZ = {10, 10, 11, 12, 13, 14};
 	static final double[] ASSENTO_DA_CAUDA = {12, 12, 14, 15, 16, 19};
+	/**
+	 * O CONTORNO IRREGULAR DO ASSENTO (09/10/2026, as fotos do jogo; ⚑ proposta do agente: Contorno): os harmônicos do ângulo, a amplitude
+	 * do raio da beira (o raio de antes vezes de 1 a 1 + IRREGULAR_DO_ASSENTO), a da largura da volta (VOLTA_DO_ASSENTO vezes de 1 a 1 +
+	 * IRREGULAR_DA_VOLTA) e o alongado ao longo do caminho por tipo (QUEDA, BARRIGA, NARIZ, CAUDA: para trás, por onde o avião deslizou; à
+	 * frente, nenhum: ele parou ali). O assento e a volta nunca ficam menores que os de antes. ⛑ 09/10/2026, medido nesta revisão: com o
+	 * ruído em volta do raio de antes (de 0,85 a 1,25 dele) e a volta de 7,2 a 16,8, as cenas do mod Carros cabiam pior (no QuedasTest, o
+	 * destroçado sem lugar de 3 para 9 vezes, a cauda de pé sem apoio de 36 para 49) e o plano de um jato largo, no mesmo lugar, pedia
+	 * 991 medidas do chão cru em vez de 538 (o destroçado tentado de novo): o assento das cenas encolhia e a volta ficava mais íngreme.
+	 */
+	static final int HARMONICOS_DO_ASSENTO = 4;
+	static final double IRREGULAR_DO_ASSENTO = 0.25;
+	static final double IRREGULAR_DA_VOLTA = 0.4;
+	static final double[] ALONGADO_ATRAS = {0.3, 0.2, 0, 0};
+	static final double[] ALONGADO_A_FRENTE = {0, 0, 0, 0};
 	/** O núcleo: a meia largura (a seção solta, a busca em volta dela e o espalhamento de lado do campo de destroços). */
 	static final double NUCLEO = 24;
 	/** Longe de quê (blocos; o estudo, 6.4), na aproximação (H1) e no ermo (H2): a beira do núcleo mais a BORDA até a coisa. */
@@ -364,6 +559,8 @@ public final class QuedasDoMundo {
 	public static final long C_NARIZ = 1615;
 	public static final long C_CRATERINHAS = 1616;
 	public static final long C_SEMENTE = 1617;
+	/** O contorno irregular do assento (09/10/2026: Contorno; os índices de 0 a 6 × HARMONICOS_DO_ASSENTO − 1). */
+	public static final long C_ASSENTO = 1618;
 	/** Os ruídos de coluna (o dado nas coordenadas, sem sal): a beira do sulco e a terra jogada, a fuligem, a terra revirada. */
 	public static final long R_SULCO = 1640;
 	public static final long R_FULIGEM = 1641;
@@ -373,10 +570,10 @@ public final class QuedasDoMundo {
 			{SAL_APROXIMACAO, C_COMPRIMENTO}, {SAL_APROXIMACAO, C_FOGO}, {SAL_APROXIMACAO, C_TAMANHO_DO_FOGO}, {SAL_APROXIMACAO, C_PRINCIPAL},
 			{SAL_APROXIMACAO, C_PONTA}, {SAL_APROXIMACAO, C_DISTANCIA}, {SAL_APROXIMACAO, C_LATERAL}, {SAL_APROXIMACAO, C_RUMO},
 			{SAL_APROXIMACAO, C_POUSANDO}, {SAL_APROXIMACAO, C_SULCO}, {SAL_APROXIMACAO, C_NARIZ}, {SAL_APROXIMACAO, C_CRATERINHAS},
-			{SAL_APROXIMACAO, C_SEMENTE}, {SAL_ERMO, C_TEM}, {SAL_ERMO, C_TIPO}, {SAL_ERMO, C_PORTE}, {SAL_ERMO, C_COMPRIMENTO},
-			{SAL_ERMO, C_FOGO}, {SAL_ERMO, C_TAMANHO_DO_FOGO}, {SAL_ERMO, C_PRINCIPAL}, {SAL_ERMO, C_RUMO}, {SAL_ERMO, C_LUGAR_X},
-			{SAL_ERMO, C_LUGAR_Z}, {SAL_ERMO, C_SULCO}, {SAL_ERMO, C_NARIZ}, {SAL_ERMO, C_CRATERINHAS}, {SAL_ERMO, C_SEMENTE},
-			{0, R_SULCO}, {0, R_FULIGEM}, {0, R_REVIRADA}};
+			{SAL_APROXIMACAO, C_SEMENTE}, {SAL_APROXIMACAO, C_ASSENTO}, {SAL_ERMO, C_TEM}, {SAL_ERMO, C_TIPO}, {SAL_ERMO, C_PORTE},
+			{SAL_ERMO, C_COMPRIMENTO}, {SAL_ERMO, C_FOGO}, {SAL_ERMO, C_TAMANHO_DO_FOGO}, {SAL_ERMO, C_PRINCIPAL}, {SAL_ERMO, C_RUMO},
+			{SAL_ERMO, C_LUGAR_X}, {SAL_ERMO, C_LUGAR_Z}, {SAL_ERMO, C_SULCO}, {SAL_ERMO, C_NARIZ}, {SAL_ERMO, C_CRATERINHAS},
+			{SAL_ERMO, C_SEMENTE}, {SAL_ERMO, C_ASSENTO}, {0, R_SULCO}, {0, R_FULIGEM}, {0, R_REVIRADA}};
 
 	/**
 	 * Os motivos de cada lugar recusado, somados no jogo todo (o /dd aviao contar). O "chao" é o total das recusas pelo chão; desde
@@ -586,7 +783,7 @@ public final class QuedasDoMundo {
 
 		/**
 		 * A superfície planejada na coluna, arredondada (o y do bloco de cima): o campo (o chão suavizado com o teto) e, no assento, o
-		 * nível (na volta, a mistura smoothstep do nível com o campo).
+		 * nível (na volta, a mistura smoothstep do nível com o campo, na largura da volta naquele ângulo: Contorno).
 		 */
 		int alvoLiso(int x, int z) {
 			double px = x + 0.5;
@@ -595,15 +792,16 @@ public final class QuedasDoMundo {
 			if (a == null) {
 				return (int) Math.round(this.suavizado(px, pz));
 			}
-			double d = a.distancia(px, pz) - a.raio();
+			double d = a.alem(px, pz);
 			if (d <= 0) {
 				return a.nivel();
 			}
 			double c = this.campo(x, z);
-			if (d >= a.volta()) {
+			double v = a.voltaEm(px, pz);
+			if (d >= v) {
 				return (int) Math.round(c);
 			}
-			double k = d / a.volta();
+			double k = d / v;
 			return (int) Math.round(a.nivel() + (c - a.nivel()) * k * k * (3 - 2 * k));
 		}
 
@@ -1305,9 +1503,12 @@ public final class QuedasDoMundo {
 
 	// ================================================================================================== a queda montada
 
-	/** O que é da queda, sorteado uma vez (antes dos lugares): o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas. */
+	/**
+	 * O que é da queda, sorteado uma vez (antes dos lugares): o tipo, o porte, o caminho, o fogo, o sulco, o nariz, as craterinhas e o
+	 * contorno do assento (os pesos e as fases: Contorno; o rumo é do lugar).
+	 */
 	private record Sorteio(long a, Onde onde, Tipo tipo, int porte, double comprimento, double tPrincipal, double raioDoFogo, double sulcoAte,
-			double meiaDoSulco, double angulo, double maisNoBuraco, double[] craterinhas, long semente) {
+			double meiaDoSulco, double angulo, double maisNoBuraco, double[] craterinhas, long semente, double[] contorno) {
 	}
 
 	private Sorteio sortear(long a, Onde onde, double[] portes) {
@@ -1325,6 +1526,10 @@ public final class QuedasDoMundo {
 		double[] craterinhas = {this.dado(a, 1, C_CRATERINHAS), this.dado(a, 2, C_CRATERINHAS), this.dado(a, 3, C_CRATERINHAS),
 				this.dado(a, 4, C_CRATERINHAS), this.dado(a, 5, C_CRATERINHAS), this.dado(a, 6, C_CRATERINHAS)};
 		long semente = Povoados.mistura(a ^ (long) (this.dado(a, 0, C_SEMENTE) * (1L << 53)));
+		double[] contorno = new double[6 * HARMONICOS_DO_ASSENTO];
+		for (int i = 0; i < contorno.length; i++) {
+			contorno[i] = this.dado(a, i, C_ASSENTO);
+		}
 		int porte = 0;
 		while (porte < portes.length - 1 && qualPorte >= portes[porte]) {
 			porte++;
@@ -1368,7 +1573,7 @@ public final class QuedasDoMundo {
 		double meiaDoSulco = Math.min(4, Math.max(1, Math.round(ml / 9.0 + largoDoSulco)));
 		double[] cr = quantas < 0.5 ? new double[] {craterinhas[0], craterinhas[1], craterinhas[2]} : craterinhas;
 		return new Sorteio(a, onde, tipo, porte, comprimento, tPrincipal, raio, sulcoAte, meiaDoSulco,
-				ANGULO_DO_NARIZ[0] + angulo * (ANGULO_DO_NARIZ[1] - ANGULO_DO_NARIZ[0]), maisNoBuraco, cr, semente);
+				ANGULO_DO_NARIZ[0] + angulo * (ANGULO_DO_NARIZ[1] - ANGULO_DO_NARIZ[0]), maisNoBuraco, cr, semente, contorno);
 	}
 
 	/**
@@ -1699,6 +1904,8 @@ public final class QuedasDoMundo {
 	 *   MAIS_NA_BARRIGA, 10, o quanto as metades escorregam);
 	 * - o NARIZ: o buraco e a seção que sai dele inclinada (do fundo do buraco, para trás, o comprimento dele mais 4);
 	 * - a CAUDA: o disco da cauda de pé (a busca dela vai a 10,5 do destroço principal).
+	 * É a forma de BASE: desde as fotos do jogo de 09/10/2026, o Contorno a faz crescer de um jeito irregular em volta do centro (nunca
+	 * menor que ela).
 	 */
 	static double[] segmentoDoAssento(Tipo tipo, int porte, double comprimentoDoBuraco, double[] p, double[] dir) {
 		return switch (tipo) {
@@ -1721,7 +1928,8 @@ public final class QuedasDoMundo {
 	 * lugar só serve se:
 	 * - nenhum canto fica a mais de CORTE_DO_ASSENTO do nível ("chao_assento"): o chão de cada coluna do assento fica entre os cantos da
 	 *   célula dela, e o corte e o aterro de CADA COLUNA do assento ficam até CORTE_DO_ASSENTO;
-	 * - nenhum nó da volta (até VOLTA_DO_ASSENTO além do assento) fica a mais de TETO_DA_VOLTA do nível (a volta não vira paredão), e cada
+	 * - nenhum nó da volta (até a largura dela além da beira do assento, naquele ângulo: o Contorno) fica a mais de TETO_DA_VOLTA do nível
+	 *   (a volta não vira paredão), e cada
 	 *   coluna da volta, no chão da queda (o núcleo e a borda), fica a até TETO_DA_VOLTA dos cantos da célula dela (o maior de alvoLiso − o
 	 *   canto mais baixo e o canto mais alto − alvoLiso: o corte e o aterro de CADA COLUNA da volta; "chao_volta");
 	 * - dois nós vizinhos, um deles a até um passo do núcleo e não os dois no assento, diferem até DEGRAU_DO_CAMINHO (o caminho segue o
@@ -1739,7 +1947,9 @@ public final class QuedasDoMundo {
 		double comprimentoDoBuraco = COMPRIMENTO_DO_BURACO[so.porte()] + so.maisNoBuraco() * MAIS_NO_BURACO;
 		double[] sg = segmentoDoAssento(so.tipo(), so.porte(), comprimentoDoBuraco, p, dir);
 		double r = sg[4];
-		Assento forma = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, 0);
+		// o contorno irregular (desde as fotos do jogo de 09/10/2026), ou o assento redondo de antes (só a medida)
+		Contorno contorno = this.regra == Regra.ASSENTOS_REDONDOS ? null : contorno(so.contorno(), so.tipo(), dir);
+		Assento forma = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, 0, contorno);
 		double[] c = f.caixa(BORDA + PASSO_DO_CHAO * 1.5);
 		int i0 = (int) Math.floor(c[0] / PASSO_DO_CHAO);
 		int j0 = (int) Math.floor(c[1] / PASSO_DO_CHAO);
@@ -1768,7 +1978,7 @@ public final class QuedasDoMundo {
 		// o assento: os cantos das células com uma coluna nele, os da grade de 16 primeiro, depois os de 8 e os de 4
 		int menor = Integer.MAX_VALUE;
 		int maior = Integer.MIN_VALUE;
-		for (long k : cantosEmOrdem(celulas(forma, -1, r, null))) {
+		for (long k : cantosEmOrdem(celulas(forma, false, null))) {
 			int y = chao.applyAsInt((int) (k >> 32), (int) k);
 			menor = Math.min(menor, y);
 			maior = Math.max(maior, y);
@@ -1784,9 +1994,9 @@ public final class QuedasDoMundo {
 			maior = menor;
 		}
 		int nivel = Math.floorDiv(maior + menor, 2);
-		Assento a = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, nivel);
+		Assento a = new Assento(sg[0], sg[1], sg[2], sg[3], r, VOLTA_DO_ASSENTO, nivel, contorno);
 		// o chão cru do teto do campo, na conferência: os cantos pelo 'chao' (medidos uma vez) e as colunas medidas uma vez também
-		Cru doLugar = this.regra != Regra.ASSENTOS ? null : new Cru() {
+		Cru doLugar = this.regra == Regra.ASSENTOS_SEM_TETO ? null : new Cru() {
 			@Override
 			public int canto(int x, int z) {
 				return chao.applyAsInt(x, z);
@@ -1807,11 +2017,12 @@ public final class QuedasDoMundo {
 			}
 		};
 		Superficie superficie = new Superficie(new int[] {i0, j0, ni, nj}, nos, a, doLugar);
-		// os nós da região (o núcleo, a borda e um passo e meio), do assento para fora
+		// os nós da região (o núcleo, a borda e um passo e meio), do assento para fora (o quanto cada um fica além da beira dele)
 		double alcance = BORDA + PASSO_DO_CHAO * 1.5;
 		boolean[] perto = new boolean[ni * nj];
 		boolean[] noAssento = new boolean[ni * nj];
-		double[] distancia = new double[ni * nj];
+		boolean[] naVolta = new boolean[ni * nj];
+		double[] alem = new double[ni * nj];
 		List<Integer> ordem = new ArrayList<>();
 		for (int i = 0; i < ni; i++) {
 			for (int j = 0; j < nj; j++) {
@@ -1822,17 +2033,19 @@ public final class QuedasDoMundo {
 					continue;
 				}
 				int k = i * nj + j;
-				distancia[k] = a.distancia(x, z);
-				noAssento[k] = distancia[k] <= r;
+				alem[k] = a.alem(x, z);
+				noAssento[k] = alem[k] <= 0;
+				naVolta[k] = alem[k] <= a.voltaEm(x, z);
 				perto[k] = fo <= PASSO_DO_CHAO;
 				ordem.add(k);
 			}
 		}
-		ordem.sort((u, v) -> Double.compare(distancia[u], distancia[v]));
-		// a volta, nos nós: nenhum a mais de TETO_DA_VOLTA do nível (a volta não vira paredão)
+		ordem.sort((u, v) -> Double.compare(alem[u], alem[v]));
+		// a volta, nos nós (até a largura da volta além da beira, naquele ângulo): nenhum a mais de TETO_DA_VOLTA do nível (a volta não
+		// vira paredão)
 		for (int k : ordem) {
-			if (distancia[k] > r + VOLTA_DO_ASSENTO) {
-				break;
+			if (!naVolta[k]) {
+				continue;
 			}
 			if (Math.abs(chao.applyAsInt((i0 + k / nj) * PASSO_DO_CHAO, (j0 + k % nj) * PASSO_DO_CHAO) - nivel) > TETO_DA_VOLTA) {
 				porque[0] = M_CHAO_VOLTA;
@@ -1840,7 +2053,7 @@ public final class QuedasDoMundo {
 			}
 		}
 		// a volta, coluna a coluna (no chão da queda): a superfície planejada a até TETO_DA_VOLTA dos cantos da célula dela
-		for (int[] cel : celulas(a, r, r + VOLTA_DO_ASSENTO, f)) {
+		for (int[] cel : celulas(a, true, f)) {
 			int y00 = chao.applyAsInt(cel[0], cel[1]);
 			int y10 = chao.applyAsInt(cel[0] + CELULA_DO_GERADOR, cel[1]);
 			int y01 = chao.applyAsInt(cel[0], cel[1] + CELULA_DO_GERADOR);
@@ -1896,23 +2109,29 @@ public final class QuedasDoMundo {
 	}
 
 	/**
-	 * As CÉLULAS DO GERADOR (CELULA_DO_GERADOR × CELULA_DO_GERADOR colunas) com ao menos uma coluna cujo meio fica a mais de 'de' e até
-	 * 'ate' do segmento do assento e, com 'forma', no chão da queda (o núcleo e a borda): {x, z, as colunas}, o canto de baixo (múltiplos
-	 * de CELULA_DO_GERADOR) e as colunas que ficam (o bit u × CELULA_DO_GERADOR + v da coluna (x + u, z + v)).
+	 * As CÉLULAS DO GERADOR (CELULA_DO_GERADOR × CELULA_DO_GERADOR colunas) com ao menos uma coluna cujo meio fica no assento (até a beira
+	 * dele) ou, com 'daVolta', na volta (além da beira e até a largura da volta naquele ângulo) e, com 'forma', no chão da queda (o núcleo
+	 * e a borda): {x, z, as colunas}, o canto de baixo (múltiplos de CELULA_DO_GERADOR) e as colunas que ficam (o bit u × CELULA_DO_GERADOR
+	 * + v da coluna (x + u, z + v)). As células longe demais do centro pelas faixas do assento ficam de fora sem olhar as colunas.
 	 */
-	static List<int[]> celulas(Assento a, double de, double ate, Forma forma) {
+	static List<int[]> celulas(Assento a, boolean daVolta, Forma forma) {
 		int n = CELULA_DO_GERADOR;
+		double[] centro = a.centro();
+		double[] fx = a.faixas();
+		// a distância ao centro: a do assento até o maior raio da beira (com a volta, mais a volta mais larga); a volta começa no menor
+		double ate = (daVolta ? fx[1] + fx[3] : fx[1]) + 1;
+		double de = daVolta ? fx[0] - 1 : -1;
 		double alem = ate + n;
-		int cx0 = Math.floorDiv((int) Math.floor(Math.min(a.x0(), a.x1()) - alem), n);
-		int cx1 = Math.floorDiv((int) Math.ceil(Math.max(a.x0(), a.x1()) + alem), n);
-		int cz0 = Math.floorDiv((int) Math.floor(Math.min(a.z0(), a.z1()) - alem), n);
-		int cz1 = Math.floorDiv((int) Math.ceil(Math.max(a.z0(), a.z1()) + alem), n);
+		int cx0 = Math.floorDiv((int) Math.floor(centro[0] - alem), n);
+		int cx1 = Math.floorDiv((int) Math.ceil(centro[0] + alem), n);
+		int cz0 = Math.floorDiv((int) Math.floor(centro[1] - alem), n);
+		int cz1 = Math.floorDiv((int) Math.ceil(centro[1] + alem), n);
 		List<int[]> saida = new ArrayList<>();
 		for (int ci = cx0; ci <= cx1; ci++) {
 			for (int cj = cz0; cj <= cz1; cj++) {
 				// o meio da coluna mais longe fica a 1,5 × √2 (2,1) do meio da célula
-				double meio = a.distancia(ci * n + n / 2.0, cj * n + n / 2.0);
-				if (meio - 0.75 * n > ate || meio + 0.75 * n <= de) {
+				double meio = Math.hypot(ci * n + n / 2.0 - centro[0], cj * n + n / 2.0 - centro[1]);
+				if (meio - 0.75 * n > ate || meio + 0.75 * n < de) {
 					continue;
 				}
 				int colunas = 0;
@@ -1920,8 +2139,9 @@ public final class QuedasDoMundo {
 					for (int v = 0; v < n; v++) {
 						double px = ci * n + u + 0.5;
 						double pz = cj * n + v + 0.5;
-						double d = a.distancia(px, pz);
-						if (d > de && d <= ate && (forma == null || forma.fora(px, pz) < BORDA)) {
+						double d = a.alem(px, pz);
+						boolean fica = daVolta ? d > 0 && d <= a.voltaEm(px, pz) : d <= 0;
+						if (fica && (forma == null || forma.fora(px, pz) < BORDA)) {
 							colunas |= 1 << u * n + v;
 						}
 					}
@@ -2058,13 +2278,16 @@ public final class QuedasDoMundo {
 		}
 	}
 
-	/** O pedaço do chão da coluna (x, z): ASSENTO, VOLTA ou CAMPO (sem assento, a regra do estudo, tudo é campo). */
+	/**
+	 * O pedaço do chão da coluna (x, z): ASSENTO (até a beira), VOLTA (até a largura da volta naquele ângulo) ou CAMPO (sem assento, a
+	 * regra do estudo, tudo é campo).
+	 */
 	static int pedaco(Assento a, int x, int z) {
 		if (a == null) {
 			return CAMPO;
 		}
-		double d = a.distancia(x + 0.5, z + 0.5) - a.raio();
-		return d <= 0 ? ASSENTO : d < a.volta() ? VOLTA : CAMPO;
+		double d = a.alem(x + 0.5, z + 0.5);
+		return d <= 0 ? ASSENTO : d < a.voltaEm(x + 0.5, z + 0.5) ? VOLTA : CAMPO;
 	}
 
 	/**
