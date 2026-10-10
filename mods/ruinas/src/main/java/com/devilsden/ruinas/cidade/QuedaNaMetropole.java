@@ -3710,6 +3710,34 @@ public final class QuedaNaMetropole {
 			return co != null && co.classe() == Classe.ARRASADO && this.naZonaDoArrasado(co, x, z);
 		}
 
+		/**
+		 * A coluna fica na MÁSCARA DAS PEÇAS (o lugarDePeca sem a faixa)? Fora da borda (o raio − 24), da praça, das reservas do metrô e do
+		 * pedaço de pé das rodovias; num lote, só na zona do arrasado de um prédio arrasado. Acrescentado pela parte d (M4A2h-d, 10/10/2026:
+		 * a API das partes b, c e d é só leitura, e o acréscimo é o menor que serve): as peças do ar caem fora da faixa do deslize (o
+		 * Destroco, caiX e caiZ: a coluna livre do Cidade.queda, fora dos lotes), e o chão do avião da cidade no mod Carros (o
+		 * ChaoDaMetropole) precisa da mesma máscara em toda a extensão da queda, não só na faixa.
+		 */
+		public boolean naMascara(int x, int z) {
+			Cidade c = this.cidade;
+			double px = x + 0.5;
+			double pz = z + 0.5;
+			if (this.caminho == null || c.regras.liga(Regra.BORDA) && c.doCentro(px, pz) > c.raio - BORDA || c.regras.liga(Regra.PRACA) && c.naPraca(px, pz)
+					|| c.regras.liga(Regra.RESERVAS) && this.emReserva(x, z) || c.regras.liga(Regra.RODOVIAS) && this.naRodovia(x, z)) {
+				return false;
+			}
+			Predio lote = c.loteEm(x, z);
+			if (lote != null) {
+				Corte co = this.porSemente.get(lote.semente());
+				return co != null && co.classe() == Classe.ARRASADO && this.naZonaDoArrasado(co, x, z);
+			}
+			return true;
+		}
+
+		/** O campo de peças do mergulho (de 40 a 120 à frente da cratera); 0 nos rasantes (a parte d, M4A2h-d: o campo do avião da cidade). */
+		public double campoDoMergulho() {
+			return this.caminho != null && this.caminho.jeito == Jeito.MERGULHO ? this.sorteio.campoDoMergulho : 0;
+		}
+
 		// ======================================================================================= a API: o ar, a cauda, o fogo
 		/** Os destroços do ar (a asa de fora, a asa inteira, o motor), em ordem de τ. */
 		public List<Destroco> destrocos() {

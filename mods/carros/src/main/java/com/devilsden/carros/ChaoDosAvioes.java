@@ -70,6 +70,15 @@ class ChaoDosAvioes implements PoseNosApoios.Chao {
 	}
 
 	/**
+	 * O chão no CONTEXTO da cena (M4A2h-d, 10/10/2026; a crítica do plano do M4A2h, 8: "o chão do avião é de duas dimensões", uma altura por
+	 * coluna e um hangar por Contexto): com os andares dos prédios do Contexto, o chão que abre o lote de cada um no nível dele (o da queda
+	 * na metrópole: ChaoDaMetropole). Aqui (o aeroporto, o ermo, a pista de terra) o contexto não muda o chão: o mesmo objeto.
+	 */
+	ChaoDosAvioes em(Avioes.Contexto ctx) {
+		return this;
+	}
+
+	/**
 	 * {o topo mais baixo, o mais alto} da coluna nas duas hipóteses de bioma (o y do bloco de cima), ou null se a conta não sabe; no lote
 	 * de um prédio, o piso dele nas duas.
 	 */

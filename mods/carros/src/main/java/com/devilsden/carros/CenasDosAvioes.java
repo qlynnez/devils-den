@@ -98,6 +98,14 @@ final class CenasDosAvioes {
 	private CenasDosAvioes() {
 	}
 
+	/**
+	 * O chão da mesa no contexto da cena (M4A2h-d, 10/10/2026; a crítica do plano do M4A2h, 8): com os andares dos prédios do Contexto (a
+	 * queda na metrópole), o chão que abre o lote de cada um no nível dele; no aeroporto, no ermo e na pista de terra, o chão da mesa.
+	 */
+	static ChaoDosAvioes chao(Mesa m, Contexto ctx) {
+		return m.chao.em(ctx);
+	}
+
 	// ================================================================================================== a ficha
 
 	/** O que o avião é e como está (a ficha; a cena muda o grau, o fogo e o resto pelo lugar). */
@@ -663,20 +671,20 @@ final class CenasDosAvioes {
 			if (!firmeAqui(m, x, z, ctx)) {
 				return null;
 			}
-			saida.add(new double[] {w[0], w[1], w[2], w[1] - m.chao.altura(x, z)});
+			saida.add(new double[] {w[0], w[1], w[2], w[1] - chao(m, ctx).altura(x, z)});
 		}
 		return saida;
 	}
 
 	/** A coluna serve de apoio: firme, permitida e, no hangar, com o piso de pé. */
 	static boolean firmeAqui(Mesa m, int x, int z, Contexto ctx) {
-		if (m.chao.proibida(x, z, ctx.hangar(), ctx.patio())) {
+		if (chao(m, ctx).proibida(x, z, ctx.hangar(), ctx.patio())) {
 			return false;
 		}
 		if (ctx.hangar() != null && ctx.hangar().contem(x, z)) {
 			return Avioes.pisoNoHangar(ctx.hangar(), ctx.volume(), x, z);
 		}
-		return m.chao.firme(x, z);
+		return chao(m, ctx).firme(x, z);
 	}
 
 	/** Os carros das partes na pose do grupo (Montagem.carro), as ordens e o meio do grupo. */
@@ -735,7 +743,7 @@ final class CenasDosAvioes {
 		}
 		Map<String, double[]> pontos = pontos(fi.f, fi.n, apoios, baixar, guardas);
 		for (double[] dl : DESLIZES) {
-			PoseNosApoios.Resultado r = PoseNosApoios.resolver(fi.f, fi.n, apoios, ausentes, baixar, guardas, m.chao, x + dl[0], z + dl[1], rumo, faixa);
+			PoseNosApoios.Resultado r = PoseNosApoios.resolver(fi.f, fi.n, apoios, ausentes, baixar, guardas, chao(m, ctx), x + dl[0], z + dl[1], rumo, faixa);
 			List<double[]> noChao = apoiosNoChao(m, r, pontos, ctx);
 			if (noChao == null) {
 				m.recusa("apoio_fora_do_chao_firme");
@@ -772,7 +780,7 @@ final class CenasDosAvioes {
 				noChao = descidos;
 			}
 			Function<Montagem.Parte, Montagem.Acabamento> acFinal = escadaEmbutida(m, fi, partes, ac, pose, ctx);
-			Lote l = new Lote(m.chao);
+			Lote l = new Lote(chao(m, ctx));
 			double[] centro = Montagem.centro(fi.f, fi.n, pose);
 			List<Carro> cs = carros(fi, partes, pose, acFinal);
 			l.grupo(cs, ordens(partes), centro);
@@ -810,7 +818,7 @@ final class CenasDosAvioes {
 				pecasPerto(m, l, fi, centro, meioComprimento(fi.f, fi.n), PECAS_D1, false, ctx);
 			}
 			fogo(l, fi, pose, ctx);
-			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, m.chao.altura(soleira[0], soleira[2]), noChao, portaAberta(fi, partes, acFinal));
+			Aviao a = resumo(m, fi, jeito, centro, rumo, soleira, fora, chao(m, ctx).altura(soleira[0], soleira[2]), noChao, portaAberta(fi, partes, acFinal));
 			if (Avioes.por(m, l, a, ctx)) {
 				return true;
 			}
@@ -850,7 +858,7 @@ final class CenasDosAvioes {
 		}
 		Montagem.Acabamento antes = ac.apply(nariz);
 		SplittableRandom q = new SplittableRandom(Povoados.mistura(fi.semente ^ Avioes.SAL_ESCADA));
-		Montagem.Acabamento comEscada = FamiliasNacionais.comEscada(nariz, antes, fi.n, pose, m.chao, q);
+		Montagem.Acabamento comEscada = FamiliasNacionais.comEscada(nariz, antes, fi.n, pose, chao(m, ctx), q);
 		if (comEscada == antes) {
 			return ac;
 		}
@@ -1214,7 +1222,7 @@ final class CenasDosAvioes {
 		double chao = -Double.MAX_VALUE;
 		for (int i = 0; i < menor.length; i++) {
 			if (menor[i] != Double.MAX_VALUE) {
-				chao = Math.max(chao, m.chao.altura(cx0 + i / nz, cz0 + i % nz) - menor[i]);
+				chao = Math.max(chao, chao(m, ctx).altura(cx0 + i / nz, cz0 + i % nz) - menor[i]);
 			}
 		}
 		chao -= enterrada;
@@ -1224,7 +1232,7 @@ final class CenasDosAvioes {
 			}
 			int bx = cx0 + i / nz;
 			int bz = cz0 + i % nz;
-			double vao = chao + menor[i] - m.chao.altura(bx, bz);
+			double vao = chao + menor[i] - chao(m, ctx).altura(bx, bz);
 			if (vao < 0.06 && !firmeAqui(m, bx, bz, ctx) || menor[i] < baixo + 0.5 && vao > VAO_DA_PECA) {
 				return Double.NaN;
 			}
@@ -1383,7 +1391,7 @@ final class CenasDosAvioes {
 			int rumo = q.nextInt(4);
 			int x = (int) Math.floor(p[0]);
 			int z = (int) Math.floor(p[1]);
-			int[] c = m.chao.coluna(x, z);
+			int[] c = chao(m, ctx).coluna(x, z);
 			if (c == null || c[0] != c[1] || !firmeAqui(m, x, z, ctx) || ctx.hangar() != null && ctx.hangar().contem(x, z)) {
 				continue;
 			}
@@ -1451,7 +1459,7 @@ final class CenasDosAvioes {
 				continue;
 			}
 			Carro posta = solta.comLugar(wx, wz, Montagem.quantizar(chao));
-			if (noChao && !apoiadaNoChao(m, posta)) {
+			if (noChao && !apoiadaNoChao(m, posta, ctx)) {
 				// num degrau do chão de verdade (encostada na beira do de cima, o centro de massa no ar): tomba no chão do lugar
 				posta = noChaoDoLugar(m, posta, forma, inclinavel, ctx, "secao_solta_no_degrau");
 			}
@@ -1473,7 +1481,7 @@ final class CenasDosAvioes {
 	}
 
 	/** A seção solta 'posta' entra no lote (um grupo só dela) se não encosta em nada e cabe (Avioes.cabem; senão, sai do lote). */
-	private static boolean cabeSolta(Mesa m, Lote l, Montagem.Parte p, Carro posta, Contexto ctx) {
+	static boolean cabeSolta(Mesa m, Lote l, Montagem.Parte p, Carro posta, Contexto ctx) {
 		if (Avioes.encostaNaCaixa(m, l, CaixaAlta.de(posta))) {
 			return false;
 		}
@@ -1492,7 +1500,13 @@ final class CenasDosAvioes {
 	 */
 	static Carro noChaoDoLugar(Mesa m, Carro posta, FormaDaSolta forma, double inclinavel, Contexto ctx, String motivo) {
 		m.recusa(motivo);
-		Carro tombada = acomodadaNoChao(m, posta);
+		if (m.tombosDoLugar <= 0) {
+			// o teto dos tombos da mesa (a queda na metrópole: o custo; Mesa.tombosDoLugar)
+			m.recusa(motivo + "_sem_tombo");
+			return null;
+		}
+		m.tombosDoLugar--;
+		Carro tombada = acomodadaNoChao(m, posta, ctx);
 		if (tombada == null || inclinacao(tombada, forma) > inclinavel) {
 			m.recusa(motivo + "_sem_apoio");
 			return null;
@@ -1505,7 +1519,7 @@ final class CenasDosAvioes {
 			return null;
 		}
 		Carro nova = tombada.comLugar(tx, tz, Montagem.quantizar(chao));
-		if (!apoiadaNoChao(m, nova)) {
+		if (!apoiadaNoChao(m, nova, ctx)) {
 			m.recusa(motivo + "_sem_apoio");
 			return null;
 		}
@@ -1753,7 +1767,7 @@ final class CenasDosAvioes {
 	 * novo pelo ponto mais baixo (um ponto que passou para a coluna de um degrau mais alto a levanta). Até TOMBOS vezes. Devolve a seção com
 	 * o giro e o lugar novos (o chão, a pôr de novo: peloDesenho), a mesma se ela já fica apoiada, ou null se ela não para (ou fica de pé).
 	 */
-	static Carro acomodadaNoChao(Mesa m, Carro c) {
+	static Carro acomodadaNoChao(Mesa m, Carro c, Contexto ctx) {
 		if (!c.tipo().aviao()) {
 			return c;
 		}
@@ -1783,7 +1797,9 @@ final class CenasDosAvioes {
 				w[3 * k + 2] = tz + r[2][0] * x + r[2][1] * y + r[2][2] * z;
 				int bx = (int) Math.floor(c.x() + w[3 * k]);
 				int bz = (int) Math.floor(c.z() + w[3 * k + 2]);
-				chao[k] = alturas.computeIfAbsent(Montagem.chave(bx, 0, bz), q -> m.chao.altura(bx + 0.5, bz + 0.5));
+				// a chave misturada (uma bijeção da coluna: a do BlockPos, com o hash dos bits de baixo quase iguais nas colunas vizinhas, caía em
+				// árvore no mapa: o perfil da queda na metrópole, M4A2h-d); o valor é o mesmo
+				chao[k] = alturas.computeIfAbsent(Povoados.mistura(((long) bx << 32) | (bz & 0xFFFFFFFFL)), q -> chao(m, ctx).altura(bx + 0.5, bz + 0.5));
 				y0 = Math.max(y0, chao[k] - w[3 * k + 1]);
 			}
 			double mx = 0;
@@ -1948,11 +1964,11 @@ final class CenasDosAvioes {
 	 * A seção POSTA fica APOIADA no chão de verdade (a mesa)? O centro de massa dela (centroDeMassa) em cima da casca dos pontos do desenho
 	 * até APOIO_NO_CHAO acima do chão debaixo de cada um, a até 0,05 dela (a revisão de 09/10/2026: a metade de uma seção do partido).
 	 */
-	static boolean apoiadaNoChao(Mesa m, Carro c) {
+	static boolean apoiadaNoChao(Mesa m, Carro c, Contexto ctx) {
 		double[] d = desenho(List.of(c), true);
 		List<double[]> encostam = new ArrayList<>();
 		for (int i = 0; i < d.length; i += 3) {
-			if (d[i + 1] - m.chao.altura(Math.floor(d[i]), Math.floor(d[i + 2])) <= APOIO_NO_CHAO) {
+			if (d[i + 1] - chao(m, ctx).altura(Math.floor(d[i]), Math.floor(d[i + 2])) <= APOIO_NO_CHAO) {
 				encostam.add(new double[] {d[i], d[i + 2]});
 			}
 		}
@@ -2171,7 +2187,7 @@ final class CenasDosAvioes {
 	 * chão e o corpo ficar em cima do triângulo). Null se não achou.
 	 */
 	static PoseNosApoios.Resultado deitar(Mesa m, List<Montagem.Parte> partes, Function<Montagem.Parte, Montagem.Acabamento> ac, double tx, double tz,
-			float rumo, boolean virado) {
+			float rumo, boolean virado, Contexto ctx) {
 		List<double[]> guardas = PoseNosApoios.guardas(partes, ac);
 		if (guardas.size() < 3) {
 			return null;
@@ -2204,7 +2220,7 @@ final class CenasDosAvioes {
 		}
 		Montagem.Pose sem = new Montagem.Pose(0, 0, 0, rumo, 0, virado ? 180 : 0);
 		double[] w = sem.noMundo(c[0], c[1], c[2]);
-		return PoseNosApoios.resolverPontos(List.of("frente", "tras", "lado"), new double[][] {frente, tras, lado}, c, guardas, m.chao, tx - w[0], tz - w[2],
+		return PoseNosApoios.resolverPontos(List.of("frente", "tras", "lado"), new double[][] {frente, tras, lado}, c, guardas, chao(m, ctx), tx - w[0], tz - w[2],
 				rumo, virado ? PoseNosApoios.Faixa.CAPOTADO : PoseNosApoios.Faixa.PARADO);
 	}
 
@@ -2315,7 +2331,7 @@ final class CenasDosAvioes {
 			double giro = (5 + 30 * q.nextDouble()) * (q.nextBoolean() ? 1 : -1);
 			double desliza = 1 + 7 * q.nextDouble();
 			double deLado = (q.nextDouble() - 0.5) * 6;
-			Lote l = new Lote(m.chao);
+			Lote l = new Lote(chao(m, ctx));
 			Montagem.Pose principal = null;
 			double[] centroPrincipal = null;
 			boolean ok = true;
@@ -2343,7 +2359,7 @@ final class CenasDosAvioes {
 					tz = z + w[2] + dir[1] * desliza * sinal - dir[0] * deLado;
 					rg = (float) (rumo + giro * (c[2] < 0 ? -0.5 : 1));
 				}
-				PoseNosApoios.Resultado r = deitar(m, g, ac, tx, tz, rg, false);
+				PoseNosApoios.Resultado r = deitar(m, g, ac, tx, tz, rg, false, ctx);
 				String semApoio = r == null ? "partido_sem_pose" : r.folgaDosOutros() < -DENTRO_DO_CHAO_DEITADO ? "partido_entra_no_chao"
 						: r.vao() > VAO_DO_APOIO * 2 ? "partido_no_ar" : !contatosFirmes(m, r, g, ac, ctx) ? "partido_no_chao_mole" : null;
 				Montagem.Pose pose = semApoio == null ? encostar(m, fi, g, r.pose(), ac, ctx) : null;
@@ -2355,7 +2371,7 @@ final class CenasDosAvioes {
 					ok = false;
 					break;
 				}
-				if (g.size() == 1 && !comAsa && !apoiadaNoChao(m, carros(fi, g, pose, ac).get(0))) {
+				if (g.size() == 1 && !comAsa && !apoiadaNoChao(m, carros(fi, g, pose, ac).get(0), ctx)) {
 					// a metade de uma seção só (o nariz, a cabine, a cauda) que os 3 apoios deixaram sem apoio pelo desenho: a seção solta de
 					// barriga, acomodada (secaoSolta). ⛑ A revisão de 09/10/2026: os 3 apoios vão pelas caixas da colisão e pelo meio da seção, e
 					// a cabine do bimotor ficava com o nariz no ar, apoiada só na ponta de trás (o QuedasTest, o apoio num chão plano: 1,9 bloco
@@ -2457,7 +2473,7 @@ final class CenasDosAvioes {
 			double[] w = pose.noMundo(g[0], g[1], g[2]);
 			int x = (int) Math.floor(w[0]);
 			int z = (int) Math.floor(w[2]);
-			if (w[1] - m.chao.altura(x, z) < 0.06 && !firmeAqui(m, x, z, ctx)) {
+			if (w[1] - chao(m, ctx).altura(x, z) < 0.06 && !firmeAqui(m, x, z, ctx)) {
 				return false;
 			}
 		}
@@ -2754,7 +2770,7 @@ final class CenasDosAvioes {
 
 	/** A família de uma seção só (o teco-teco): o D2 é a seção virada (capotada, de rodas para cima) ou de nariz no chão, solta. */
 	static boolean solto(Mesa m, Ficha fi, double x, double z, float rumo, Contexto ctx) {
-		Lote l = new Lote(m.chao);
+		Lote l = new Lote(chao(m, ctx));
 		Function<Montagem.Parte, Montagem.Acabamento> base = acabamento(fi);
 		SplittableRandom q = fi.q;
 		boolean capotado = q.nextDouble() < 0.6;
@@ -2770,11 +2786,17 @@ final class CenasDosAvioes {
 			return false;
 		}
 		pecasPerto(m, l, fi, new double[] {x, 0, z}, meioComprimento(fi.f, fi.n), PECAS_D1, false, ctx);
-		Aviao a = resumo(m, fi, jeito, new double[] {x, m.chao.altura(x, z), z}, rumo, null, null, Double.NaN, null, false);
+		Aviao a = resumo(m, fi, jeito, new double[] {x, chao(m, ctx).altura(x, z), z}, rumo, null, null, Double.NaN, null, false);
 		return Avioes.por(m, l, a, ctx);
 	}
 
 	// ============================================================================================ o D3
+
+	/**
+	 * A ORDEM DE SEMPRE do destroçado (o aeroporto, o ermo e a pista de terra: tDoPapel), uma instância só: o destroçado compara por ela, e
+	 * com ela a cauda de pé fica no trecho de antes, sorteado do mesmo jeito (o hash de antes do ermo: QuedasTest.osPlanosDoErmoSaoOsDeAntes).
+	 */
+	static final Function<Papel, double[]> ORDEM_DE_SEMPRE = CenasDosAvioes::tDoPapel;
 
 	/** O t do caminho de cada papel no destroçado ({de, até}: o estudo da destruição, 5.2). */
 	static double[] tDoPapel(Papel p) {
@@ -2794,12 +2816,22 @@ final class CenasDosAvioes {
 	 * menos metade das seções coube.
 	 */
 	static boolean destrocado(Mesa m, Ficha fi, double sx, double sz, double dx, double dz, double comp, double[] fogo, Contexto ctx, String jeito) {
+		return destrocado(m, fi, sx, sz, dx, dz, comp, fogo, ctx, jeito, ORDEM_DE_SEMPRE);
+	}
+
+	/**
+	 * O mesmo, com a ORDEM do campo ('ordem': o t de cada papel, {de, até}; M4A2h-d, 10/10/2026: o plano do M4A2h, 3.9, "o tDoPapel vira
+	 * parâmetro"). O aeroporto, o ermo e a pista de terra usam a de sempre (tDoPapel: os motores no começo); a saída da queda na metrópole,
+	 * a da cidade (QuedasNaMetropole.ordem: os motores jogados para a frente, a cauda ficando para trás).
+	 */
+	static boolean destrocado(Mesa m, Ficha fi, double sx, double sz, double dx, double dz, double comp, double[] fogo, Contexto ctx, String jeito,
+			Function<Papel, double[]> ordem) {
 		SplittableRandom q = fi.q;
 		boolean radial = dx == 0 && dz == 0;
 		float rumo = radial ? (float) (q.nextDouble() * 360) : Trens.rumo(dx, dz);
 		double[] lado = {-dz, dx};
 		Function<Montagem.Parte, Montagem.Acabamento> base = acabamento(fi);
-		Lote l = new Lote(m.chao);
+		Lote l = new Lote(chao(m, ctx));
 		boolean dePe = q.nextDouble() < DE_PE;
 		List<Montagem.Parte> cauda = new ArrayList<>();
 		if (dePe) {
@@ -2827,10 +2859,11 @@ final class CenasDosAvioes {
 			// a cauda de pé tenta CAUDA_DE_PE lugares do trecho dela (o AvioesTest: de uma vez só, ela ficava de pé em 42% e não nos 60%)
 			boolean emPe = false;
 			for (int vez = 0; vez < CAUDA_DE_PE && !emPe; vez++) {
-				double t = 0.6 + 0.25 * q.nextDouble();
+				double[] tc = ordem == ORDEM_DE_SEMPRE ? null : ordem.apply(Papel.CAUDA);
+				double t = tc == null ? 0.6 + 0.25 * q.nextDouble() : tc[0] + (tc[1] - tc[0]) * q.nextDouble();
 				double[] w = ponto(sx, sz, dx, dz, lado, comp, t, q, radial);
 				float rg = (float) (rumo + (q.nextDouble() - 0.5) * 80);
-				PoseNosApoios.Resultado r = deitar(m, cauda, ac, w[0], w[1], rg, false);
+				PoseNosApoios.Resultado r = deitar(m, cauda, ac, w[0], w[1], rg, false, ctx);
 				if (apoiosDoDeitado(m, r, ctx) == null || !contatosFirmes(m, r, cauda, ac, ctx)) {
 					m.recusa("cauda_de_pe_sem_apoio");
 					continue;
@@ -2858,7 +2891,7 @@ final class CenasDosAvioes {
 			if (papel == Papel.TONEL_ASA && fogo != null) {
 				w = fogo;
 			} else {
-				double[] t = tDoPapel(papel);
+				double[] t = ordem.apply(papel);
 				w = ponto(sx, sz, dx, dz, lado, comp, t[0] + (t[1] - t[0]) * q.nextDouble(), q, radial);
 			}
 			Montagem.Acabamento a = soltaRasgada(fi, p, base.apply(p), q);
@@ -2909,7 +2942,7 @@ final class CenasDosAvioes {
 			double raio = Math.max(5, Math.min(25, meiaEnvergadura(fi.f, fi.n) * (0.6 + 0.4 * q.nextDouble())));
 			l.fogo = new Avioes.Fogo(principal[0], principal[1], raio, fi.semente ^ 0xF060L, ctx.hangar(), -1);
 		}
-		Aviao a = resumo(m, fi, jeito, new double[] {principal[0], m.chao.altura(principal[0], principal[1]), principal[1]}, rumo, null, null,
+		Aviao a = resumo(m, fi, jeito, new double[] {principal[0], chao(m, ctx).altura(principal[0], principal[1]), principal[1]}, rumo, null, null,
 				Double.NaN, null, false);
 		return Avioes.por(m, l, a, ctx);
 	}

@@ -43,6 +43,11 @@ public final class NaRotatoria {
 	private NaRotatoria() {
 	}
 
+	/** Esquece os carros guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
+	static void esquecer() {
+		GUARDADAS.clear();
+	}
+
 	/** Os carros das rotatórias cujo quadrado encosta no retângulo (alargado do alcance de um veículo), com o meio dentro dele. */
 	public static List<Carro> perto(Rodovias rodovias, int x0, int z0, int x1, int z1) {
 		List<Carro> perto = new ArrayList<>();

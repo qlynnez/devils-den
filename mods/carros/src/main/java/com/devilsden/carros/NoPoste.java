@@ -8,6 +8,7 @@ import java.util.SplittableRandom;
 
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
@@ -108,6 +109,14 @@ public final class NoPoste {
 	 * é da outra. A Frota.sortear não conhece as outras ruas: quem chama isto é o daEstrada, com o bairro (NaCalcada).
 	 */
 	static void conferir(Trecho t, NaCalcada.Bairro b, List<Carro> carros) {
+		conferir(t, b, carros, null);
+	}
+
+	/**
+	 * O mesmo; na cidade da queda (o bairro com ela; M4A2h-d), com o desgaste (os postes do trecho), também o batido cujo poste a queda
+	 * apaga ou derruba (batidoDePe). Sem o desgaste (os testes antigos), só a regra de antes.
+	 */
+	static void conferir(Trecho t, NaCalcada.Bairro b, List<Carro> carros, Desgaste desgaste) {
 		if (b == null || !t.rua()) {
 			return;
 		}
@@ -118,8 +127,24 @@ public final class NoPoste {
 			}
 			int[] p = poste(c);
 			Leito l = Leito.em(vizinhas, p[0], p[1]);
-			return l == null || l.rua().semente() != t.semente() || l.faixa() != Leito.Faixa.CALCADA || b.pertoDeRodovia(p[0] + 0.5, p[1] + 0.5, 8);
+			return l == null || l.rua().semente() != t.semente() || l.faixa() != Leito.Faixa.CALCADA || b.pertoDeRodovia(p[0] + 0.5, p[1] + 0.5, 8)
+					|| b.queda() != null && desgaste != null && !batidoDePe(t, desgaste, b.queda(), p);
 		});
+	}
+
+	/**
+	 * Na cidade da queda (M4A2h-d, 10/10/2026; o plano do M4A2h, 3.7: "o NoPoste do Carros lê o mesmo"): o poste batido da coluna 'p' nasce
+	 * ainda batido (QuedaNaMetropole.Plano.estadoDoPoste: nem apagado nem tocado pela queda)? Senão, o carro batido nele sai (como o
+	 * NoTrilho faz com a ferrovia); o filtro do Estacionar tira os outros carros do caminho da queda.
+	 */
+	static boolean batidoDePe(Trecho t, Desgaste desgaste, QuedaNaMetropole.Plano queda, int[] p) {
+		for (PostesDeLuz.Poste poste : PostesDeLuz.doTrecho(t, desgaste)) {
+			if (poste.estado() == PostesDeLuz.Estado.BATIDO && poste.x() == p[0] && poste.z() == p[1]) {
+				PostesDeLuz.Poste e = queda.estadoDoPoste(poste);
+				return e != null && e.estado() == PostesDeLuz.Estado.BATIDO;
+			}
+		}
+		return false;
 	}
 
 	/** O lugar do trecho, para os pesos da Mistura e a pintura. */

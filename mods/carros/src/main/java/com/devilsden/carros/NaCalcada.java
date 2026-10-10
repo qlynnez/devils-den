@@ -16,6 +16,7 @@ import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
@@ -89,7 +90,8 @@ public final class NaCalcada {
 	 * SUMIDO fica sozinho na calçada).
 	 */
 	public record Bairro(Povoado centro, int praca, boolean metropole, Map<Long, List<Trecho>> incidentes, Map<Long, List<Trecho>> perto,
-			List<Arquiteto.Desabamento> montes, List<Explosao> explosoes, List<Trecho> rodovias, Function<Trecho, double[]> dePe, Set<Long> pisos) {
+			List<Arquiteto.Desabamento> montes, List<Explosao> explosoes, List<Trecho> rodovias, Function<Trecho, double[]> dePe, Set<Long> pisos,
+			QuedaNaMetropole.Plano queda) {
 		/** Quanto deixar livre na ponta 'no' da rua 't': na praça, a diagonal dela e 4 (a margem da Sinalizacao); nas esquinas, a beira da outra rua e ESQUINA. */
 		double margem(Povoado no, Trecho t) {
 			if (no.equals(this.centro)) {
@@ -147,6 +149,14 @@ public final class NaCalcada {
 			return false;
 		}
 
+		/**
+		 * A coluna fica numa zona da queda na metrópole que engole o veículo (o núcleo, um monte, o voo baixo, a asa baixa: M4A2h-d, o plano
+		 * do M4A2h, 3.8, "o NaCalcada lê o núcleo, como já lê as explosões")? Sem a queda, nunca.
+		 */
+		boolean naQueda(int x, int z) {
+			return this.queda != null && QuedasNaMetropole.engolida(this.queda, x, z);
+		}
+
 		/** O monte de algum prédio desabado chega na coluna (x, z)? */
 		boolean noMonte(int x, int z) {
 			for (Arquiteto.Desabamento d : this.montes) {
@@ -174,13 +184,13 @@ public final class NaCalcada {
 
 	/** O bairro da vila: 'rodovias' são as que passam perto dela (as da planta); 'sinais', o mobiliário dela (o piso). */
 	public static Bairro daVila(PlantaDaVila planta, List<Trecho> rodovias, Sinalizacao sinais) {
-		return de(planta.vila(), PlantaDaVila.PRACA, false, planta.ruas(), planta.predios(), planta.explosoes(), rodovias, t -> null, sinais);
+		return de(planta.vila(), PlantaDaVila.PRACA, false, planta.ruas(), planta.predios(), planta.explosoes(), rodovias, t -> null, sinais, null);
 	}
 
 	/** O bairro da metrópole: das rodovias que terminam nela, só conta o pedaço de pé; 'sinais', o mobiliário dela (o piso). */
 	public static Bairro daMetropole(PlantaDaMetropole planta, List<Trecho> rodovias, Sinalizacao sinais) {
 		return de(planta.metropole(), PlantaDaMetropole.PRACA, true, planta.ruas(), planta.predios(), planta.explosoes(), rodovias,
-				planta::rodoviaConstruida, sinais);
+				planta::rodoviaConstruida, sinais, planta.queda());
 	}
 
 	/** As colunas em que o mobiliário troca a laje da calçada pelo piso (a PLATAFORMA e a SAPATA). */
@@ -200,7 +210,7 @@ public final class NaCalcada {
 	}
 
 	private static Bairro de(Povoado centro, int praca, boolean metropole, List<Trecho> ruas, List<Predio> predios, List<Explosao> explosoes,
-			List<Trecho> rodovias, Function<Trecho, double[]> dePe, Sinalizacao sinais) {
+			List<Trecho> rodovias, Function<Trecho, double[]> dePe, Sinalizacao sinais, QuedaNaMetropole.Plano queda) {
 		Map<Long, List<Trecho>> incidentes = new LinkedHashMap<>();
 		for (Trecho t : ruas) {
 			for (Povoado no : new Povoado[] {t.a(), t.b()}) {
@@ -229,7 +239,13 @@ public final class NaCalcada {
 				montes.add(d);
 			}
 		}
-		return new Bairro(centro, praca, metropole, incidentes, perto, montes, List.copyOf(explosoes), List.copyOf(rodovias), dePe, pisos(sinais));
+		return new Bairro(centro, praca, metropole, incidentes, perto, montes, List.copyOf(explosoes), List.copyOf(rodovias), dePe, pisos(sinais),
+				queda);
+	}
+
+	/** Esquece os bairros guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
+	static void esquecer() {
+		BAIRROS.clear();
 	}
 
 	/**
@@ -364,7 +380,8 @@ public final class NaCalcada {
 			}
 			Leito leito = Leito.em(vizinhas, col[0], col[1]);
 			if (leito == null || leito.rua().semente() != t.semente() || leito.faixa() != Leito.Faixa.CALCADA
-					|| desgaste.ruido(col[0], col[1], 2.0, 14) < Leito.SEM_LAJE || b.noMonte(col[0], col[1]) || b.noPiso(col[0], col[1])) {
+					|| desgaste.ruido(col[0], col[1], 2.0, 14) < Leito.SEM_LAJE || b.noMonte(col[0], col[1]) || b.noPiso(col[0], col[1])
+					|| b.naQueda(col[0], col[1])) {
 				return null;
 			}
 			double aqui = Leito.topoDaCalcada(desgaste, col[0], col[1], greide.altura(t, Math.max(0, Math.min(t.comprimento(), leito.estacao()))));
