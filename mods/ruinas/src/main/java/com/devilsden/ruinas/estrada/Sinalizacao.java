@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 import com.devilsden.ruinas.cidade.Arquiteto;
@@ -15,6 +16,10 @@ import com.devilsden.ruinas.cidade.Explosao;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole.EstadoForcado;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole.Forcado;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole.Zona;
 import com.devilsden.ruinas.cidade.Rotatoria;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -53,6 +58,13 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * pista) sai da mesma regra da Estrada (Leito). Só o y de uma peça DEITADA NA PISTA (NO_CHAO) é lido no
  * mundo, na própria coluna (o buraco, a areia por cima). ⚑ Todos os números são proposta do agente, para o
  * dono ajustar pelas fotos.
+ *
+ * Na cidade da QUEDA DE AVIÃO (M4A2h-c, 10/10/2026; o plano do M4A2h, 3.7 e 4.8): o mobiliário lê o plano da queda (a planta pronta já o
+ * tem), sem mudar nenhuma outra decisão daqui (o lugar, o sorteio, a vizinha de cada peça são os de antes): o objeto cuja pegada encosta
+ * no NÚCLEO ou num MONTE (as colunas que o ObrasDaQueda reescreve) não nasce; o de perto (o voo baixo, a asa baixa, o fogo) nasce num
+ * estado que já existe, o da tabela 4.8 pela coluna mais atingida da pegada; o caído deita para fora do núcleo (o semáforo troca o lado,
+ * e, se os dois encostam, fica o toco; a placa fica no toco); a faixa de pedestre não é pintada no núcleo nem nos montes. Nenhum bloco
+ * novo. O que a queda mudou fica anotado (naQueda: as medidas e o /dd).
  */
 public final class Sinalizacao {
 	/**
@@ -203,6 +215,15 @@ public final class Sinalizacao {
 		}
 	}
 
+	/**
+	 * Um objeto que a queda de avião mudou (M4A2h-c): o tipo, a coluna que decidiu (a mais atingida da pegada; a do pé, se a queda só o
+	 * pegou por uma peça caída) e a zona dela, o estado de antes (o sorteio de sempre), o da tabela 4.8 (o EstadoForcado, ou "-") e o que
+	 * ficou ("nao_nasce": não nasceu; "toco": o caído que não deitava fora do núcleo; na faixa, "apagada" e quantas linhas sobraram).
+	 */
+	public record NaQueda(Tipo tipo, QuedaNaMetropole.Objeto objeto, int x, int z, QuedaNaMetropole.Zona zona, String antes, String tabela,
+			String depois) {
+	}
+
 	private final List<Objeto> objetos;
 	private final List<Pintura> pinturas;
 	private final Map<Long, List<Objeto>> porChunk = new HashMap<>();
@@ -213,6 +234,8 @@ public final class Sinalizacao {
 	private volatile Map<Long, List<double[]>> reservas;
 	/** As reservas de fora do mobiliário, pela semente do trecho: as da cancela da passagem de nível (M4A1a). */
 	private final Map<Long, List<double[]>> extras = new HashMap<>();
+	/** O que a queda de avião mudou (M4A2h-c), na ordem do planejamento; vazio fora da cidade da queda. */
+	private List<NaQueda> naQueda = List.of();
 
 	private Sinalizacao(List<Objeto> objetos, List<Pintura> pinturas, Map<Long, List<Ponto>> pontos, Map<Long, List<Bicicletario>> bicicletarios,
 			Map<Long, Trecho> ruas) {
@@ -263,6 +286,11 @@ public final class Sinalizacao {
 	/** Todas as pinturas. */
 	public List<Pintura> pinturas() {
 		return this.pinturas;
+	}
+
+	/** O que a queda de avião mudou no mobiliário (M4A2h-c): os forçados, os que não nasceram, as faixas apagadas. */
+	public List<NaQueda> naQueda() {
+		return this.naQueda;
 	}
 
 	/** Os objetos com algum bloco no chunk (cx, cz) (o escritor só põe os blocos de dentro dele). */
@@ -407,11 +435,23 @@ public final class Sinalizacao {
 
 	/** O mobiliário da metrópole: das rodovias que terminam nela, só conta o pedaço de pé. */
 	public static Sinalizacao daMetropole(PlantaDaMetropole planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias) {
+		return daMetropole(planta, povoados, greide, desgaste, rodovias, Set.of());
+	}
+
+	/**
+	 * O mobiliário da metrópole com as regras da parte c desligadas (só as provas dos testes: ObrasDaQueda.Regra.MOBILIARIO desligada, o
+	 * mobiliário não lê a queda).
+	 */
+	static Sinalizacao daMetropole(PlantaDaMetropole planta, Povoados povoados, Greide greide, Desgaste desgaste, List<Trecho> rodovias,
+			Set<ObrasDaQueda.Regra> desligadas) {
 		Plano plano = new Plano(povoados, greide, desgaste);
 		// as bocas da rotatória do centro (07/10/2026): a placa de dê a preferência e a faixa de pedestre
 		plano.rotatoria = planta.rotatoria();
+		// a queda de avião dentro da metrópole (M4A2h-c): o plano dela, ou null (as outras 19 de cada 20)
+		plano.queda = desligadas.contains(ObrasDaQueda.Regra.MOBILIARIO) ? null : planta.queda();
 		Sinalizacao s = plano.cidade(planta.metropole(), true, PlantaDaMetropole.PRACA, planta.ruas(), planta.predios(), planta.explosoes(), rodovias,
 				planta::rodoviaConstruida);
+		s.naQueda = List.copyOf(plano.naQueda);
 		// o afundamento do metrô (M4A1c) abre a pista da avenida: entra nas reservas dela, e os carros desviam
 		if (planta.metro() != null) {
 			for (int[] b : planta.metro().afundamentos()) {
@@ -457,6 +497,76 @@ public final class Sinalizacao {
 		return s;
 	}
 
+	// ------------------------------------------------------------------------------ a queda de avião (M4A2h-c)
+	/**
+	 * O quanto o semáforo está estragado, para o "no mínimo" do fogo (a tabela 4.8: "a estrutura ou pior"): o apagado e o torto ainda têm
+	 * as cabeças de pé; a estrutura é só o ferro; o amassado, o caído e o sumido já estão no chão. ⚑ proposta do agente (a ordem do enum
+	 * põe o caído antes da estrutura).
+	 */
+	static int danoDoSemaforo(EstadoDoPoste e) {
+		return switch (e) {
+			case APAGADO -> 0;
+			case TORTO -> 1;
+			case ESTRUTURA -> 2;
+			case AMASSADO -> 3;
+			case CAIDO -> 4;
+			case SUMIDO -> 5;
+		};
+	}
+
+	/**
+	 * O estado do semáforo que a queda força (a tabela 4.8 do plano: o caído, o sumido, a estrutura), ou o de antes ('f' null: longe dela);
+	 * no fogo ("a estrutura ou pior"), o de antes se já for tão estragado quanto.
+	 */
+	static EstadoDoPoste semaforoNaQueda(EstadoDoPoste antes, Forcado f) {
+		if (f == null) {
+			return antes;
+		}
+		EstadoDoPoste forcado = switch (f.estado()) {
+			case CAIDO -> EstadoDoPoste.CAIDO;
+			case SUMIDO, NAO_NASCE -> EstadoDoPoste.SUMIDO;
+			default -> EstadoDoPoste.ESTRUTURA;
+		};
+		return f.noMinimo() && danoDoSemaforo(antes) >= danoDoSemaforo(forcado) ? antes : forcado;
+	}
+
+	/** O estado da placa que a queda força (a sumida, a caída, o toco); no fogo ("a caída ou pior"), o de antes se já for tão estragada. */
+	static EstadoDaPlaca placaNaQueda(EstadoDaPlaca antes, Forcado f) {
+		if (f == null) {
+			return antes;
+		}
+		EstadoDaPlaca forcado = switch (f.estado()) {
+			case SUMIDO, NAO_NASCE -> EstadoDaPlaca.SUMIDA;
+			case TOCO -> EstadoDaPlaca.TOCO;
+			default -> EstadoDaPlaca.CAIDA;
+		};
+		return f.noMinimo() && antes.ordinal() >= forcado.ordinal() ? antes : forcado;
+	}
+
+	/** O estado do abrigo que a queda força (o sumido, o destruído, a estrutura); no fogo ("a estrutura ou pior"), o de antes se já for. */
+	static EstadoDoAbrigo abrigoNaQueda(EstadoDoAbrigo antes, Forcado f) {
+		if (f == null) {
+			return antes;
+		}
+		EstadoDoAbrigo forcado = switch (f.estado()) {
+			case SUMIDO, NAO_NASCE -> EstadoDoAbrigo.SUMIDO;
+			case ESTRUTURA -> EstadoDoAbrigo.ESTRUTURA;
+			default -> EstadoDoAbrigo.DESTRUIDO;
+		};
+		return f.noMinimo() && antes.ordinal() >= forcado.ordinal() ? antes : forcado;
+	}
+
+	/** O tipo do objeto de cada placa (para a anotação da queda). */
+	private static Tipo tipoDaPlaca(Coisa coisa) {
+		return switch (coisa) {
+			case PLACA_PARE -> Tipo.PARE;
+			case PLACA_PEDESTRE -> Tipo.PEDESTRE;
+			case PLACA_ATENCAO -> Tipo.ATENCAO;
+			case PLACA_PREFERENCIA -> Tipo.PREFERENCIA;
+			default -> Tipo.PONTO_METROPOLE;
+		};
+	}
+
 	// ------------------------------------------------------------------------------ o planejamento
 	/** Uma rua que chega no cruzamento: o trecho e o rumo de quem chega (u, de fora para o nó). */
 	private record Aprox(Trecho t, int ux, int uz, Via via, double comprimento) {
@@ -488,11 +598,72 @@ public final class Sinalizacao {
 		private List<double[]> evitar = List.of();
 		/** A rotatória do centro da metrópole (07/10/2026), ou null (a vila, a rodovia). */
 		private Rotatoria rotatoria;
+		/** A queda de avião da metrópole (M4A2h-c), ou null (a vila, a rodovia, as outras 19 de cada 20 metrópoles). */
+		private QuedaNaMetropole.Plano queda;
+		/** O que a queda mudou (Sinalizacao.naQueda). */
+		private final List<NaQueda> naQueda = new ArrayList<>();
 
 		Plano(Povoados povoados, Greide greide, Desgaste desgaste) {
 			this.povoados = povoados;
 			this.greide = greide;
 			this.desgaste = desgaste;
+		}
+
+		/** A coluna mais atingida pela queda entre 'colunas' ({x, z}): a de zona mais forte (o núcleo, o monte, o voo baixo, a asa baixa, o fogo); null se todas fora. */
+		private int[] pior(List<int[]> colunas) {
+			int[] pior = null;
+			Zona zp = Zona.FORA;
+			for (int[] c : colunas) {
+				Zona z = this.queda.zona(c[0], c[1]);
+				if (z.ordinal() < zp.ordinal()) {
+					zp = z;
+					pior = c;
+				}
+			}
+			return pior;
+		}
+
+		/** O estado forçado do objeto pela queda na coluna mais atingida da pegada ({x, z, a zona}), ou null (sem queda ou longe dela). */
+		private Forcado forcado(QuedaNaMetropole.Objeto o, int[] decide) {
+			return this.queda == null || decide == null ? null : this.queda.estadoDoObjeto(o, decide[0], decide[1]);
+		}
+
+		/** Alguma peça (a coluna de algum bloco, a deitada no chão inclusive) cai no núcleo ou num monte da queda? */
+		private boolean encosta(List<Bloco> blocos) {
+			if (this.queda == null) {
+				return false;
+			}
+			for (Bloco b : blocos) {
+				Zona z = this.queda.zona(b.x(), b.z());
+				if (z == Zona.NUCLEO || z == Zona.MONTE) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** Anota o que a queda fez com o objeto (Sinalizacao.naQueda). */
+		private void anotar(Tipo tipo, QuedaNaMetropole.Objeto o, int x, int z, String antes, Forcado f, String depois) {
+			this.naQueda.add(new NaQueda(tipo, o, x, z, this.queda.zona(x, z), antes, f == null ? "-" : f.estado().name().toLowerCase(Locale.ROOT)
+					+ (f.noMinimo() ? " ou pior" : ""), depois));
+		}
+
+		/** As linhas da faixa de pedestre fora do núcleo e dos montes da queda (a faixa não é pintada neles). */
+		private List<Pintura> foraDaQueda(List<Pintura> linhas, int x, int z) {
+			if (this.queda == null) {
+				return linhas;
+			}
+			List<Pintura> fora = new ArrayList<>(linhas.size());
+			for (Pintura p : linhas) {
+				Zona zo = this.queda.zona(p.x(), p.z());
+				if (zo != Zona.NUCLEO && zo != Zona.MONTE) {
+					fora.add(p);
+				}
+			}
+			if (fora.size() < linhas.size()) {
+				this.anotar(Tipo.FAIXA, null, x, z, linhas.size() + " linhas", null, fora.isEmpty() ? "nao_nasce" : "apagada, " + fora.size() + " linhas");
+			}
+			return fora;
 		}
 
 		private double dado(long a, long b, long canal) {
@@ -846,6 +1017,28 @@ public final class Sinalizacao {
 			int topo = braco ? b.y() + (v.via() == Via.AVENIDA ? 5 : 4) + mais : b.y() + 3 + mais;
 			int fa = rumo(-a.ux(), -a.uz());
 			int fb = rumo(rx, rz);
+			// a queda de avião (M4A2h-c): o semáforo cuja pegada (o pé e o braço por cima da rua) encosta no núcleo ou num monte não nasce; o
+			// de perto nasce no estado forçado (a tabela 4.8 do plano), pela coluna mais atingida da pegada
+			EstadoDoPoste antes = estado;
+			Forcado forcado = null;
+			int[] decide = null;
+			if (this.queda != null) {
+				List<int[]> pegada = new ArrayList<>();
+				pegada.add(new int[] {cx, cz});
+				if (braco) {
+					int ponta = ao - (v.via() == Via.AVENIDA ? 3 : 1);
+					for (int i = 1; i <= ponta; i++) {
+						pegada.add(new int[] {cx - a.ux() * i, cz - a.uz() * i});
+					}
+				}
+				decide = this.pior(pegada);
+				forcado = this.forcado(QuedaNaMetropole.Objeto.SEMAFORO, decide);
+				if (forcado != null && forcado.estado() == EstadoForcado.NAO_NASCE) {
+					this.anotar(Tipo.SEMAFORO, QuedaNaMetropole.Objeto.SEMAFORO, decide[0], decide[1], antes.name().toLowerCase(Locale.ROOT), forcado, "nao_nasce");
+					return null;
+				}
+				estado = semaforoNaQueda(estado, forcado);
+			}
 			List<Bloco> bl = new ArrayList<>();
 			if (b.sapata()) {
 				bl.add(new Bloco(cx, b.y() - 1, cz, Coisa.SAPATA, 0, 0, false));
@@ -950,6 +1143,10 @@ public final class Sinalizacao {
 						}
 						falhas += this.deitar(lista, deitado, cx + d[0] * comprimento, cz + d[1] * comprimento, Coisa.SEMAFORO,
 								(int) (this.dado(sn, k, 813) * 4), CABECA_CAIDA, false) ? 0 : 1;
+						// a queda de avião (M4A2h-c): o caído deita para fora do núcleo e dos montes (o lado que encosta só se os dois encostam)
+						if (this.encosta(deitado)) {
+							falhas += 1000;
+						}
 						if (falhas < menosFalhas) {
 							melhor = deitado;
 							rumoDaQueda = rumo(d[0], d[1]);
@@ -965,6 +1162,29 @@ public final class Sinalizacao {
 				}
 				// levaram o metal: o toco cortado, com as lascas (as juntas do poste, 07/10/2026)
 				case SUMIDO -> bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, fb, JuntasDoPoste.Forma.TOCO.ordinal(), false));
+			}
+			if (this.encosta(bl)) {
+				// a queda (M4A2h-c): o caído que encosta dos dois lados fica no toco cortado; o que ainda encosta (a cabeça caída do amassado)
+				// não nasce
+				String depois = "nao_nasce";
+				if (estado == EstadoDoPoste.CAIDO) {
+					bl.clear();
+					if (b.sapata()) {
+						bl.add(new Bloco(cx, b.y() - 1, cz, Coisa.SAPATA, 0, 0, false));
+					}
+					bl.add(new Bloco(cx, b.y(), cz, Coisa.POSTE, fb, JuntasDoPoste.Forma.TOCO.ordinal(), false));
+					estado = EstadoDoPoste.SUMIDO;
+					depois = "toco";
+				}
+				int[] onde = decide != null ? decide : new int[] {cx, cz};
+				if (this.encosta(bl)) {
+					this.anotar(Tipo.SEMAFORO, QuedaNaMetropole.Objeto.SEMAFORO, onde[0], onde[1], antes.name().toLowerCase(Locale.ROOT), forcado, "nao_nasce");
+					return null;
+				}
+				this.anotar(Tipo.SEMAFORO, QuedaNaMetropole.Objeto.SEMAFORO, onde[0], onde[1], antes.name().toLowerCase(Locale.ROOT), forcado, depois);
+			} else if (forcado != null) {
+				this.anotar(Tipo.SEMAFORO, QuedaNaMetropole.Objeto.SEMAFORO, decide[0], decide[1], antes.name().toLowerCase(Locale.ROOT), forcado,
+						estado.name().toLowerCase(Locale.ROOT));
 			}
 			String nome = estado.name().toLowerCase(Locale.ROOT) + (braco ? ", com braço" : ", coluna");
 			return new Objeto(Tipo.SEMAFORO, nome, cx, b.y(), cz, fa, ligar(bl), sementes(lista));
@@ -1007,10 +1227,14 @@ public final class Sinalizacao {
 					}
 				}
 				if (cabe) {
-					this.pinturas.addAll(linhas);
 					int meio = inicio + largura / 2;
-					this.objetos.add(new Objeto(Tipo.FAIXA, String.format(Locale.ROOT, "gasta %.0f%%", gasto * 100), no.x() + ox * meio,
-							linhas.get(0).y() + 1, no.z() + oz * meio, rumo(ox, oz), List.of(), sementes(lista)));
+					// a queda de avião (M4A2h-c): a faixa não é pintada no núcleo nem nos montes (o lugar e a última linha ficam os de antes)
+					List<Pintura> pintadas = this.foraDaQueda(linhas, no.x() + ox * meio, no.z() + oz * meio);
+					this.pinturas.addAll(pintadas);
+					if (!pintadas.isEmpty()) {
+						this.objetos.add(new Objeto(Tipo.FAIXA, String.format(Locale.ROOT, "gasta %.0f%%", gasto * 100), no.x() + ox * meio,
+								linhas.get(0).y() + 1, no.z() + oz * meio, rumo(ox, oz), List.of(), sementes(lista)));
+					}
 					return inicio + largura - 1;
 				}
 			}
@@ -1138,7 +1362,10 @@ public final class Sinalizacao {
 				int facing = rumo(ox, oz);
 				EstadoDaPlaca estado = this.blocosDaPlaca(bl, lista, l, this.base(l, x, z), x, z, coisa, facing, this.dado(sn, k, 862),
 						this.dado(sn, k, 863), true);
-				this.objetos.add(new Objeto(tipo, estado.name().toLowerCase(Locale.ROOT), x, this.base(l, x, z).y(), z, facing, bl, sementes(lista)));
+				// null: a queda de avião a levou (M4A2h-c); o lugar conta como posto (as outras placas do cruzamento ficam as de antes)
+				if (estado != null) {
+					this.objetos.add(new Objeto(tipo, estado.name().toLowerCase(Locale.ROOT), x, this.base(l, x, z).y(), z, facing, bl, sementes(lista)));
+				}
 				return true;
 			}
 			return false;
@@ -1147,17 +1374,30 @@ public final class Sinalizacao {
 		/**
 		 * Os blocos de uma placa no pé (x, b.y, z), olhando para 'facing': inteira (45%), torta (22%), caída
 		 * atrás do pé (15%; sem 'podeCair', o toco), só o toco (12%) ou sumida (6%); 30% furadas. Toda placa
-		 * tem a sua ferrugem (o grauDaFerrugem, pela coluna do pé, canal 864), também o toco e a caída.
+		 * tem a sua ferrugem (o grauDaFerrugem, pela coluna do pé, canal 864), também o toco e a caída. Na cidade da queda de avião (M4A2h-c):
+		 * null (não nasce: o pé no núcleo ou num monte, nada entra em 'bl'), ou o estado forçado pela coluna do pé; a caída que deitaria no
+		 * núcleo ou num monte fica no toco.
 		 */
 		private EstadoDaPlaca blocosDaPlaca(List<Bloco> bl, List<Trecho> lista, Leito l, Base b, int x, int z, Coisa coisa, int facing, double sorteio,
 				double furo, boolean podeCair) {
 			EstadoDaPlaca estado = sorteio < 0.45 ? EstadoDaPlaca.INTEIRA : sorteio < 0.67 ? EstadoDaPlaca.TORTA : sorteio < 0.82 ? EstadoDaPlaca.CAIDA
 					: sorteio < 0.94 ? EstadoDaPlaca.TOCO : EstadoDaPlaca.SUMIDA;
+			EstadoDaPlaca antes = estado;
+			Forcado forcado = this.queda == null ? null : this.forcado(QuedaNaMetropole.Objeto.PLACA, new int[] {x, z});
+			if (forcado != null) {
+				if (forcado.estado() == EstadoForcado.NAO_NASCE) {
+					this.anotar(tipoDaPlaca(coisa), QuedaNaMetropole.Objeto.PLACA, x, z, antes.name().toLowerCase(Locale.ROOT), forcado, "nao_nasce");
+					return null;
+				}
+				estado = placaNaQueda(estado, forcado);
+			}
 			if (estado == EstadoDaPlaca.CAIDA && !podeCair) {
 				estado = EstadoDaPlaca.TOCO;
 			}
 			boolean furada = furo < 0.3;
 			int ferrugem = grauDaFerrugem(this.dado(x, z, 864));
+			int inicio = bl.size();
+			boolean pelaQueda = false;
 			if (b.sapata()) {
 				bl.add(new Bloco(x, b.y() - 1, z, Coisa.SAPATA, 0, 0, false));
 			}
@@ -1171,13 +1411,23 @@ public final class Sinalizacao {
 					// o toco no pé e a placa deitada de costas, um bloco atrás dele
 					bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false, ferrugem));
 					int[] frente = passo(facing);
+					int deitada = bl.size();
 					if (!this.deitar(lista, bl, x - frente[0], z - frente[1], coisa, facing, PLACA_CAIDA, furada, ferrugem)) {
-						return EstadoDaPlaca.TOCO;
+						estado = EstadoDaPlaca.TOCO;
+					} else if (this.encosta(bl.subList(inicio, bl.size()))) {
+						// a queda (M4A2h-c): a placa deitada (com a calçada inteira debaixo dela) cairia no núcleo ou num monte; fica o toco
+						bl.subList(deitada, bl.size()).clear();
+						estado = EstadoDaPlaca.TOCO;
+						pelaQueda = true;
 					}
 				}
 				case TOCO -> bl.add(new Bloco(x, b.y(), z, coisa, facing, PLACA_TOCO, false, ferrugem));
 				default -> {
 				}
+			}
+			if (forcado != null || pelaQueda) {
+				this.anotar(tipoDaPlaca(coisa), QuedaNaMetropole.Objeto.PLACA, x, z, antes.name().toLowerCase(Locale.ROOT), forcado,
+						estado.name().toLowerCase(Locale.ROOT));
 			}
 			return estado;
 		}
@@ -1236,7 +1486,9 @@ public final class Sinalizacao {
 			// sem cair de costas: a placa caída deita pela regra do Leito, que não conhece a calçada da rotatória (vira o toco)
 			EstadoDaPlaca estado = this.blocosDaPlaca(bl, lista, null, new Base(b[0], b[1] == 1, b[0] - 2, false), x, z, Coisa.PLACA_PREFERENCIA,
 					facing, this.dado(sr, k, Rotatoria.C_PLACA_ESTADO), this.dado(sr, k, Rotatoria.C_PLACA_FURO), false);
-			this.objetos.add(new Objeto(Tipo.PREFERENCIA, estado.name().toLowerCase(Locale.ROOT), x, b[0], z, facing, bl, sementes(lista)));
+			if (estado != null) {
+				this.objetos.add(new Objeto(Tipo.PREFERENCIA, estado.name().toLowerCase(Locale.ROOT), x, b[0], z, facing, bl, sementes(lista)));
+			}
 			return true;
 		}
 
@@ -1259,8 +1511,12 @@ public final class Sinalizacao {
 			if (linhas.isEmpty()) {
 				return;
 			}
-			this.pinturas.addAll(linhas);
 			int[] meio = r.noBraco(k, r.calcada() + 2, 0);
+			List<Pintura> pintadas = this.foraDaQueda(linhas, meio[0], meio[1]);
+			if (pintadas.isEmpty()) {
+				return;
+			}
+			this.pinturas.addAll(pintadas);
 			this.objetos.add(new Objeto(Tipo.FAIXA, String.format(Locale.ROOT, "rotatória, gasta %.0f%%", gasto * 100), meio[0], linhas.get(0).y() + 1,
 					meio[1], facing, List.of(), sementes(lista)));
 		}
@@ -1364,6 +1620,29 @@ public final class Sinalizacao {
 				estado = e < 0.25 ? EstadoDoAbrigo.INTEIRO : e < 0.50 ? EstadoDoAbrigo.SEM_VIDRO : e < 0.65 ? EstadoDoAbrigo.SEM_TETO
 						: e < 0.80 ? EstadoDoAbrigo.ESTRUTURA : e < 0.92 ? EstadoDoAbrigo.DESTRUIDO : EstadoDoAbrigo.SUMIDO;
 			}
+			// a queda de avião (M4A2h-c): o abrigo cuja pegada (as 2 fileiras de colunas) encosta no núcleo ou num monte não nasce (o ponto da
+			// linha fica: o ônibus dele é do mod Carros, que tira o que a queda engole); o de perto, no estado forçado (a tabela 4.8)
+			EstadoDoAbrigo estadoAntes = estado;
+			Forcado forcado = null;
+			int[] decide = null;
+			if (this.queda != null) {
+				List<int[]> pegada = new ArrayList<>();
+				for (int i = 0; i < n; i++) {
+					for (int o : new int[] {oF, oT}) {
+						pegada.add(new int[] {t.a().x() + ux * (s0 + i) + nx * o, t.a().z() + uz * (s0 + i) + nz * o});
+					}
+				}
+				decide = this.pior(pegada);
+				forcado = this.forcado(QuedaNaMetropole.Objeto.ABRIGO, decide);
+				if (forcado != null && forcado.estado() == EstadoForcado.NAO_NASCE) {
+					this.anotar(Tipo.PONTO_METROPOLE, QuedaNaMetropole.Objeto.ABRIGO, decide[0], decide[1], estadoAntes.name().toLowerCase(Locale.ROOT),
+							forcado, "nao_nasce");
+					this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, n, lado, true));
+					return;
+				}
+				estado = abrigoNaQueda(estado, forcado);
+			}
+			int notas = this.naQueda.size();
 			List<Trecho> soEle = List.of(t);
 			List<Bloco> bl = new ArrayList<>();
 			boolean deBanco = estado != EstadoDoAbrigo.SUMIDO || this.dado(ts, lado, 826) < 0.5;
@@ -1442,10 +1721,23 @@ public final class Sinalizacao {
 				}
 			}
 			int im = n / 2;
+			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, n, lado, true));
+			if (this.encosta(bl)) {
+				// a queda (M4A2h-c): uma chapa caída ou a placa do ponto no núcleo ou num monte; o abrigo não nasce
+				int[] onde = decide != null ? decide : new int[] {t.a().x() + ux * (s0 + im) + nx * oF, t.a().z() + uz * (s0 + im) + nz * oF};
+				// a placa do ponto ia com ele: a anotação dela sai
+				this.naQueda.subList(notas, this.naQueda.size()).clear();
+				this.anotar(Tipo.PONTO_METROPOLE, QuedaNaMetropole.Objeto.ABRIGO, onde[0], onde[1], estadoAntes.name().toLowerCase(Locale.ROOT), forcado,
+						"nao_nasce");
+				return;
+			}
+			if (forcado != null) {
+				this.anotar(Tipo.PONTO_METROPOLE, QuedaNaMetropole.Objeto.ABRIGO, decide[0], decide[1], estadoAntes.name().toLowerCase(Locale.ROOT), forcado,
+						estado.name().toLowerCase(Locale.ROOT));
+			}
 			// só a estrutura: os pilares das pontas dobram no alto para a viga (as juntas do poste, 07/10/2026)
 			this.objetos.add(new Objeto(Tipo.PONTO_METROPOLE, estado.name().toLowerCase(Locale.ROOT), t.a().x() + ux * (s0 + im) + nx * oF, y[im] + 2,
 					t.a().z() + uz * (s0 + im) + nz * oF, paraARua, ligar(bl), List.of(ts)));
-			this.pontos.computeIfAbsent(ts, c -> new ArrayList<>()).add(new Ponto(s0, n, lado, true));
 		}
 
 		/**
@@ -1887,9 +2179,12 @@ public final class Sinalizacao {
 				List<Bloco> bl = new ArrayList<>();
 				Base b = this.base(l, x, z);
 				EstadoDaPlaca estado = this.blocosDaPlaca(bl, soEle, l, b, x, z, c.coisa(), facing, this.dado(ts, n, 837), this.dado(ts, n, 838), true);
-				this.objetos.add(new Objeto(c.tipo(), estado.name().toLowerCase(Locale.ROOT) + (c.prioridade() == 2 ? ", antes do trecho destruído"
-						: c.prioridade() == 3 ? ", antes da descida" : c.tipo() == Tipo.PARE ? ", no fim da rodovia" : ", na entrada da cidade"), x, b.y(), z,
-						facing, bl, List.of(ts)));
+				// null: a queda de avião da metrópole a levou (M4A2h-c: a PARE do fim da rodovia); o sorteio das outras fica o de antes
+				if (estado != null) {
+					this.objetos.add(new Objeto(c.tipo(), estado.name().toLowerCase(Locale.ROOT) + (c.prioridade() == 2 ? ", antes do trecho destruído"
+							: c.prioridade() == 3 ? ", antes da descida" : c.tipo() == Tipo.PARE ? ", no fim da rodovia" : ", na entrada da cidade"), x, b.y(),
+							z, facing, bl, List.of(ts)));
+				}
 				n++;
 			}
 		}

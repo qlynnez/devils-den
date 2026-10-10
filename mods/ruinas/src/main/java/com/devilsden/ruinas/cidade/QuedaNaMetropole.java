@@ -18,7 +18,9 @@ import com.devilsden.ruinas.cidade.FaixaDoAviao.Lamina;
 import com.devilsden.ruinas.cidade.FaixaDoAviao.Medidas;
 import com.devilsden.ruinas.cidade.FaixaDoAviao.Parte;
 import com.devilsden.ruinas.cidade.FaixaDoAviao.Variante;
+import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.QuedasDoMundo;
 import com.devilsden.ruinas.povoado.Aeroportos;
@@ -331,10 +333,15 @@ public final class QuedaNaMetropole {
 	 * MOTOR_NO_PREDIO (o miolo do motor somado por prédio e por lado através dos grupos de τ; desligada, a conta de antes: só dentro de
 	 * cada grupo de mesmo τ, e o motor nunca saía num prédio), ASA_SEPARA (o só a asa sem armação é o arrasado da asa, a crítica, 1;
 	 * desligada, fica só a asa) e PEGADA_DO_POSTE (o poste não nasce se o pé, o braço ou o caído encosta no núcleo ou num monte, o plano,
-	 * 3.7; desligada, só o pé).
+	 * 3.7; desligada, só o pé). Desde a parte c (10/10/2026): FUNDO_SOBRE_O_METRO (sobre a linha rasa do metrô, nenhuma marca cava mais que
+	 * 1: o sulco, a bacia em T e os riscos; desligada, o fundo de cada marca, e a bacia de 2 abre o teto do túnel raso), PISO_DO_LOTE (a
+	 * base do núcleo dentro de um lote é o piso dele; desligada, o chão da planta, e a beira do núcleo sai num degrau no chão do lote),
+	 * ASFALTO_DA_RUA (a base na rua é o asfalto que a Estrada põe, o greide da rua; desligada, o chão da planta menos 1, que erra de 1 em 5%
+	 * das colunas) e PONTAS_DO_SULCO (a beira fecha as pontas do sulco; desligada, só os lados, e o fundo encosta no chão de fora).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
-		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE }
+		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE,
+		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -765,6 +772,29 @@ public final class QuedaNaMetropole {
 				}
 			}
 			return new ArrayList<>(achados.values());
+		}
+
+		/**
+		 * O ASFALTO da rua em (x, z) como a Estrada o põe (o y do bloco da pista: o greide da rua que fica com a coluna, pela regra do Leito, a
+		 * mesma da Estrada e do mobiliário), ou Integer.MIN_VALUE (a coluna não é da faixa de nenhuma rua). Desde a parte c (10/10/2026): o
+		 * chão da planta menos 1 (o asfalto combinado das quatro linhas da grade, PM:471) fica de 1 abaixo a 1 acima do da Estrada em 5% das
+		 * colunas da rua no núcleo, e a beira do núcleo saía num degrau.
+		 */
+		int asfalto(int x, int z) {
+			List<Trecho> perto = new ArrayList<>(4);
+			List<Trecho> todas = this.planta.ruas();
+			int m = Estrada.TALUDE + 1;
+			for (int i = 0; i < this.ruas.size(); i++) {
+				int[] r = this.ruas.get(i);
+				if (x >= r[0] - m && x <= r[2] + m && z >= r[1] - m && z <= r[3] + m) {
+					perto.add(todas.get(i));
+				}
+			}
+			Leito l = perto.isEmpty() ? null : Leito.em(perto, x, z);
+			if (l == null || l.faixa() == Leito.Faixa.FORA) {
+				return Integer.MIN_VALUE;
+			}
+			return (int) Math.floor(this.greide.altura(l.rua(), l.estacao()));
 		}
 
 		/** A coluna é de uma rua ou avenida da cidade (a pista, o canteiro, a calçada)? */
@@ -3158,9 +3188,25 @@ public final class QuedaNaMetropole {
 			return this.marcaPelaConta(x, z);
 		}
 
-		/** A base da coluna: o asfalto (o y do bloco da pista) na rua, o chão da planta fora dela. */
+		/**
+		 * A base da coluna: o asfalto (o y do bloco da pista) na rua, o piso do lote (o y do chão do prédio: a Construcao aplaina o lote nele, e o
+		 * arrasado o deixa) dentro de um lote, o chão da planta fora deles. ⛑ 10/10/2026, a parte c: dentro do lote era o chão da planta, que
+		 * fica de 3 abaixo a 3 acima do piso (medido: 14% das colunas do núcleo nos lotes a 2 ou mais dele, nas 61 primeiras quedas do mundo 11),
+		 * e a beira do núcleo saía um degrau de até 4 no chão do lote arrasado (o ObrasDaQuedaTest, o limiar).
+		 */
 		public int base(int x, int z) {
-			return this.cidade.planta.chaoDaPlanta(x, z) - (this.cidade.rua(x, z) ? 1 : 0);
+			Predio lote = this.cidade.regras.liga(Regra.PISO_DO_LOTE) ? this.cidade.loteEm(x, z) : null;
+			if (lote != null) {
+				return lote.piso();
+			}
+			boolean rua = this.cidade.rua(x, z);
+			if (rua && this.cidade.regras.liga(Regra.ASFALTO_DA_RUA)) {
+				int asfalto = this.cidade.asfalto(x, z);
+				if (asfalto != Integer.MIN_VALUE) {
+					return asfalto;
+				}
+			}
+			return this.cidade.planta.chaoDaPlanta(x, z) - (rua ? 1 : 0);
 		}
 
 		/** O TOPO da coluna do núcleo (o y do bloco de cima): a base mais a marca; fora do núcleo, Integer.MIN_VALUE. */
@@ -3253,17 +3299,22 @@ public final class QuedaNaMetropole {
 				}
 			} else {
 				double raio = s.medidas.raio();
-				double[] slh = k.noDeslize(px, 0, pz, raio, 0);
+				double[] slh = k.noDeslize(px, 0, pz, raio, 1);
 				double meiaSulco = this.larguraDoSulco / 2;
-				if (slh != null && slh[0] <= this.fimDoSulco) {
+				if (slh != null && (slh[0] < k.voo || slh[0] > this.fimDoSulco) && slh[0] >= k.voo - 1 && slh[0] <= this.fimDoSulco + 1
+						&& Math.abs(slh[1]) <= meiaSulco + 1 && this.cidade.regras.liga(Regra.PONTAS_DO_SULCO)) {
+					// as PONTAS do sulco fechadas pela beira (⛑ 10/10/2026, a parte c: a beira só corria dos lados, e o fundo de 2 do começo e do
+					// fim do sulco encostava direto no chão de fora; no canteiro da avenida, o degrau de 3 a 4: o ObrasDaQuedaTest, o limiar)
+					no = true;
+					beira = true;
+					revirada = ruido < 0.7;
+					delta = revirada ? 1 : 0;
+				} else if (slh != null && slh[0] >= k.voo && slh[0] <= this.fimDoSulco) {
 					double a = Math.abs(slh[1]);
 					if (a <= meiaSulco) {
 						no = true;
 						revirada = true;
 						delta = -(int) s.fundoDoSulco;
-						if (this.sobreLinhaRasa(x, z)) {
-							delta = -1;
-						}
 					} else if (a <= meiaSulco + 1) {
 						no = true;
 						beira = true;
@@ -3332,6 +3383,12 @@ public final class QuedaNaMetropole {
 			}
 			if (!no || !this.podeCavar(x, z)) {
 				return null;
+			}
+			// sobre a linha rasa do metrô (o teto do túnel a 2 ou mais abaixo do asfalto: doc 11, "As faixas"), nada cava mais que 1, o sulco, a
+			// bacia ou os riscos (⛑ 10/10/2026, a parte c: só o sulco tinha a regra, e a bacia em T, de 1 a 2 de fundo, cavava 2 em cima do
+			// túnel raso em 11 colunas das 61 primeiras quedas do mundo 11; a regra FUNDO_SOBRE_O_METRO desligada, só a prova do teste)
+			if (delta < -1 && this.cidade.regras.liga(Regra.FUNDO_SOBRE_O_METRO) && this.sobreLinhaRasa(x, z)) {
+				delta = -1;
 			}
 			queimado |= this.noFogo(x, z);
 			return new Marca(delta, this.cidade.rua(x, z), revirada, beira, queimado);
@@ -3639,6 +3696,20 @@ public final class QuedaNaMetropole {
 			return true;
 		}
 
+		/**
+		 * A coluna é da ZONA DO ARRASADO de um lote (o que o corte leva do piso para cima: o lote fica aberto para o céu no piso)? Fora dos
+		 * lotes e no lote sem o arrasado, não. Desde a parte c (10/10/2026, a revisão): o chão queimado entra no lote arrasado (a mesma zona
+		 * do podeCavar e do lugarDePeca).
+		 */
+		public boolean noArrasado(int x, int z) {
+			Predio lote = this.cidade.loteEm(x, z);
+			if (lote == null) {
+				return false;
+			}
+			Corte co = this.porSemente.get(lote.semente());
+			return co != null && co.classe() == Classe.ARRASADO && this.naZonaDoArrasado(co, x, z);
+		}
+
 		// ======================================================================================= a API: o ar, a cauda, o fogo
 		/** Os destroços do ar (a asa de fora, a asa inteira, o motor), em ordem de τ. */
 		public List<Destroco> destrocos() {
@@ -3656,6 +3727,14 @@ public final class QuedaNaMetropole {
 
 		public Fogo fogo() {
 			return this.fogo;
+		}
+
+		/**
+		 * O ALCANCE do fogo: a maior distância do centro em que o noFogo ainda pode valer (o raio vezes a beira mais larga), 0 sem fogo. Desde a
+		 * parte c (10/10/2026, a revisão): o tom da pista queimada é um por rua, pelo pedaço dela a até aqui.
+		 */
+		public double alcanceDoFogo() {
+			return this.fogo.tem() ? this.fogo.raio() * BEIRA_DO_FOGO[1] : 0;
 		}
 
 		/** A coluna fica no fogo (o raio com a beira de 0,7 a 1,25 pelo ruído do ângulo)? */

@@ -45,6 +45,28 @@ public record Leito(Trecho rua, double estacao, double lado, Faixa faixa) {
 	}
 
 	/**
+	 * A árvore morta do canteiro na coluna da estação e do lado dados, pela conta (a regra do Estrada.canteiro, sem o mundo; desde o M4A2h-c,
+	 * 10/10/2026): a altura do tronco (2 a 5), ou 0 (a coluna não tem árvore: fora do meio do canteiro, entre as árvores, ou a que caiu ou
+	 * foi cortada).
+	 */
+	public static int arvoreDoCanteiro(Trecho t, double estacao, double lado, Desgaste d) {
+		long k = (long) Math.floor(estacao / Estrada.ESPACO_ARVORE);
+		double noTrecho = estacao - k * Estrada.ESPACO_ARVORE;
+		boolean arvore = Math.abs(lado) < 0.5 && noTrecho >= Estrada.ESPACO_ARVORE / 2 && noTrecho < Estrada.ESPACO_ARVORE / 2 + 1
+				&& d.dado(t.semente(), k, 42) < 0.7;
+		return arvore ? 2 + (int) (d.dado(t.semente(), k, 43) * 4) : 0;
+	}
+
+	/**
+	 * A coluna da via vira PONTE (o tabuleiro de concreto com os pilares, sem aterro)? O asfalto em h e o chão firme em 'chao' a mais de
+	 * Estrada.VAO_DA_PONTE de vão; até isso, aterro (a regra de limiar do Estrada.construir, desde o M4A2h-c, 10/10/2026). Quem cava perto da
+	 * rua cava depois dela (a queda: ObrasDaQueda); o ObrasDaQuedaTest confere com esta mesma conta.
+	 */
+	public static boolean ponte(int h, int chao) {
+		return h - chao - 1 > Estrada.VAO_DA_PONTE;
+	}
+
+	/**
 	 * A faixa da via a 'a' blocos do meio dela (a = |lado|). A mesma regra da Estrada.construir. Na FERROVIA (M4A1a),
 	 * que a Estrada não constrói, a PISTA é o lastro e a CALCADA a berma: nenhum carro nem mobiliário pergunta por ela.
 	 */
