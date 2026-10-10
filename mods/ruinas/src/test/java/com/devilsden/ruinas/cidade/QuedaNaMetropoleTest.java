@@ -64,9 +64,11 @@ import com.devilsden.ruinas.povoado.Terminais;
  * 1. uma em vinte: a fração das sorteadas pelo dado (sem a chave) a até 3 desvios de 5%; a prova, a chance de 10%;
  * 2. as outras dezenove ficam iguais: o HASH DE ANTES (HashDeAntes, tirado no main antes de qualquer mudança): a planta e a sinalização de 3
  *    metrópoles sem a queda e de 2 vilas e 300 desenhos (o projetar não mudou com a extração do desenho cru); a prova, a chave ligada (as 3
- *    com a queda) muda o hash;
- * 3. toda sorteada acha caminho (nos mundos e com a chave; os motivos de cada recusa; o jeito sorteado acha em 97% ou mais); a prova, 1
- *    tentativa só e sem trocar de jeito;
+ *    com a queda) muda o hash (o plano, 5.2, pedia o dado "tem queda" tirado num canal comum; o Povoados.dado é uma conta sem estado, e
+ *    tirá-lo noutro canal não mexe em nenhum outro sorteio: aquela prova não reprovaria);
+ * 3. toda sorteada acha caminho (nos mundos e com a chave; os motivos de cada recusa; o jeito sorteado acha em 99% ou mais, a meta da
+ *    crítica, 3); a prova, 1 tentativa só e sem trocar de jeito; e o plano sem lugar não sai pelo queda() da planta (a planta fica a de
+ *    antes), com a mesma prova;
  * 4. longe de quê: cada linha da tabela 3.3 na UNIÃO do que o plano escreve ou põe (a crítica, 3: o núcleo, os montes, os lugares das peças,
  *    onde caem as peças do voo), mais o voo sobre a praça e a linha acima do chão (a crítica, 4); a prova de cada uma, a regra desligada;
  * 5. a mesma queda em qualquer ordem (outra instância, as cidades na ordem inversa) e o índice por chunk igual à conta; a prova, outra
@@ -83,7 +85,9 @@ import com.devilsden.ruinas.povoado.Terminais;
  *     rodadas), a mediana do caminho; e o teto das medidas do chão cru.
  * E mais: o degradê do dono (a resposta 2), a silhueta do dono (a resposta 3), a API do plano (o que as partes b, c e d leem; desde a
  * revisão de 10/10/2026, também S: o lote aberto arrasado e S como lugar de peça, com a prova), pela avenida o deslize na avenida (a
- * crítica, 6, com a prova) e a crista entre as amostras do chão cru (a crítica, 4b, com a prova). As medidas saem como [medida]
+ * crítica, 6, com a prova) e a crista entre as amostras do chão cru (a crítica, 4b, com a prova). Desde a segunda revisão (10/10/2026),
+ * cada um com a prova: o motor que sai num prédio (D 3.2), o E sem armação como o arrasado da asa (a crítica, 1), os postes da rua pela
+ * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. As medidas saem como [medida]
  * (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
  */
 class QuedaNaMetropoleTest {
@@ -98,8 +102,12 @@ class QuedaNaMetropoleTest {
 	 * ⛑ 10/10/2026, a revisão da parte a (era 0x0BA18EB710880000L): o chão cru pelo teto das células debaixo do eixo e da ponta da asa (as
 	 * recusas pelo chão cru de 14 a 18, e outros lugares aceitos nessas cidades) e o lote aberto arrasado (o parque e o estacionamento onde a
 	 * fuselagem passa no chão; S num deles não é mais a parada no prédio).
+	 * ⛑ 10/10/2026, a segunda revisão da parte a (era 0x9C78E9801E65EB70L): o motor sai no prédio que o arrancou (o miolo dele somado no
+	 * prédio inteiro, através dos grupos de τ: antes, contado só dentro de cada grupo, nenhum saía num prédio; os rasgos caíram de 1.088
+	 * para 703), o E sem armação é o arrasado da asa (a crítica, 1: 428 prédios) e a silhueta recalibrada (0,66 → 0,9: de 14,8 de volta a
+	 * 20,5% das quedas).
 	 */
-	static final long HASH_DOS_PLANOS = 0x9C78E9801E65EB70L;
+	static final long HASH_DOS_PLANOS = 0x81597FAAD8C3BE7CL;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};
@@ -127,10 +135,11 @@ class QuedaNaMetropoleTest {
 
 	/**
 	 * A planta da metrópole como o jogo a faz (as rodovias da cidade com o acesso do aeroporto, o sítio dele, o greide do mundo), com as
-	 * regras dadas, sem guardar no Rodovias (a memória dos testes): o plano da queda (null se ela não tem).
+	 * regras dadas, sem guardar no Rodovias (a memória dos testes): o plano da queda da sorteada, com o sem lugar (o quedaSorteada; null
+	 * se ela não tem). O queda() da planta, o das partes b, c e d, é null no sem lugar (o planoSemLugar confere).
 	 */
 	static Plano plano(Rodovias r, Povoado m, Regras regras) {
-		return planta(r, m, regras).queda();
+		return planta(r, m, regras).quedaSorteada();
 	}
 
 	static PlantaDaMetropole planta(Rodovias r, Povoado m, Regras regras) {
@@ -180,7 +189,8 @@ class QuedaNaMetropoleTest {
 	record Leve(Jeito jeito, Jeito jeitoSorteado, String familia, boolean doAeroporto, Lugar lugar, double rumoNaGrade, int primeiraAsa,
 			Parada parada, boolean silhueta, boolean silhuetaSorteada, PoseDaCauda cauda, Map<String, Integer> classes, int golpeados, int trocados,
 			int tiradas, long medidas, double deslize, double voo, double primeiroToque, double[] degrade, boolean comFogo, int montes,
-			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda, double naAvenida, String loteDeS, boolean pecaEmS) {
+			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda, double naAvenida, String loteDeS, boolean pecaEmS,
+			int[] motores, int separados) {
 		Leve(Plano q) {
 			this(q.jeito(), q.jeitoSorteado(), q.familia(), q.doAeroporto(), q.lugar(), QuedaNaMetropoleTest.rumoNaGrade(q),
 					QuedaNaMetropoleTest.primeiraAsa(q), q.ondeParou(), QuedaNaMetropoleTest.silhueta(q), q.silhuetaSorteada(), q.cauda().pose(),
@@ -189,8 +199,21 @@ class QuedaNaMetropoleTest {
 					q.montes().size(), q.destrocos().size(), q.tentativa() + (q.jeitosTentados() - 1) * q.cidade().regras.tentativas(),
 					QuedaNaMetropoleTest.tipos(q), QuedaNaMetropoleTest.daBorda(q),
 					q.jeito() == Jeito.AVENIDA ? QuedaNaMetropoleTest.naAvenida(q) : Double.NaN, QuedaNaMetropoleTest.loteDeS(q),
-					q.lugarDePeca((int) Math.floor(q.parada()[0]), (int) Math.floor(q.parada()[2])));
+					q.lugarDePeca((int) Math.floor(q.parada()[0]), (int) Math.floor(q.parada()[2])), QuedaNaMetropoleTest.motores(q),
+					(int) q.cortes().stream().filter(Corte::separado).count());
 		}
+	}
+
+	/** Os motores que saíram: {num prédio, no chão, num prédio antes de T}. */
+	static int[] motores(Plano q) {
+		int[] n = new int[3];
+		for (Destroco d : q.destrocos()) {
+			if (d.papel() == QuedaNaMetropole.Papel.MOTOR) {
+				n[d.predio() != 0 ? 0 : 1]++;
+				n[2] += d.predio() != 0 && d.tau() < q.sToque() ? 1 : 0;
+			}
+		}
+		return n;
 	}
 
 	/**
@@ -471,8 +494,10 @@ class QuedaNaMetropoleTest {
 		assertEquals(RESUMOS.size(), achadas, "alguma metrópole ficou sem a queda");
 		assertEquals(sorteadas, achadasSorteadas);
 		assertTrue(sorteadas >= 15, "poucas sorteadas: " + sorteadas);
+		// a meta da crítica, 3: 99% ou mais achadas com 48 tentativas em cada jeito (a conta é fixa pelas sementes: o limite é a meta, sem a
+		// folga de uma amostra; a primeira medida, 99,1, 99,3 e 100%)
 		for (Map.Entry<Jeito, int[]> e : porJeito.entrySet()) {
-			assertTrue(e.getValue()[1] >= 0.97 * e.getValue()[0], "o jeito " + e.getKey() + " sem lugar em muitas: " + t);
+			assertTrue(e.getValue()[1] >= 0.99 * e.getValue()[0], "o jeito " + e.getKey() + " sem lugar em muitas (a meta, 99%): " + t);
 		}
 		// a prova: com 1 tentativa e sem trocar de jeito, alguma metrópole fica sem lugar
 		Rodovias w = MUNDOS.get(11L);
@@ -485,6 +510,45 @@ class QuedaNaMetropoleTest {
 			semLugar += plano(w, m, Regras.PADRAO.comTodas(true).comTentativas(1, false)).semLugar() ? 1 : 0;
 		}
 		assertTrue(semLugar > 0, "com 1 tentativa todas acharam lugar: o teste não prova nada");
+	}
+
+	/**
+	 * O PLANO SEM LUGAR (a segunda revisão da parte a, 10/10/2026): o queda() da planta, o que as partes b, c e d leem, é null nele (a API da
+	 * linha, do chão e das zonas não responde sem o caminho), e a planta é a de antes, igual à da mesma cidade sem a queda (nenhuma ficha
+	 * trocada, nenhuma explosão tirada); o quedaSorteada das medidas o mostra, com o resumo. A prova: com 1 tentativa só e sem trocar de
+	 * jeito, os planos sem lugar existem (o quedaSorteada não nulo, sem lugar): um queda() que os devolvesse reprova.
+	 */
+	@Test
+	void oPlanoSemLugarNaoSaiPelaPlanta() {
+		Rodovias w = MUNDOS.get(11L);
+		Regras uma = Regras.PADRAO.comTodas(true).comTentativas(1, false);
+		int semLugar = 0;
+		int achadas = 0;
+		int k = 0;
+		for (Povoado m : metropoles(w)) {
+			if (k++ >= 40) {
+				break;
+			}
+			PlantaDaMetropole pl = planta(w, m, uma);
+			Plano q = pl.quedaSorteada();
+			assertNotNull(q, "com a chave, a metrópole sem o plano: " + m);
+			if (!q.semLugar()) {
+				assertTrue(pl.queda() == q, "o plano achado não sai pela planta");
+				achadas++;
+				continue;
+			}
+			semLugar++;
+			assertNull(pl.queda(), "o plano sem lugar sai pelo queda() da planta: " + m);
+			assertEquals(HashDeAntes.daPlanta(planta(w, m, Regras.PADRAO.comChance(0))), HashDeAntes.daPlanta(pl), "a planta sem lugar mudou: " + m);
+			// o resumo responde
+			assertFalse(q.motivos().isEmpty());
+			assertNotNull(q.familia());
+			assertNotNull(q.jeito());
+			assertTrue(q.toString().contains("sem lugar"));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o plano sem lugar (1 tentativa, sem trocar de jeito, 40 metrópoles do mundo 11): %d sem lugar, todos null "
+				+ "no queda() da planta e com a planta de antes; %d achados%n", semLugar, achadas);
+		assertTrue(semLugar > 0 && achadas > 0, "sem os dois casos, o teste não prova nada: " + semLugar + " e " + achadas);
 	}
 
 	// ======================================================================================= 4. longe de quê
@@ -1605,6 +1669,24 @@ class QuedaNaMetropoleTest {
 			if (b[0] < pr.x0() || b[3] > pr.x1() || b[2] < pr.z0() || b[5] > pr.z1()) {
 				p.add("o golpe fora do lote de " + pr);
 			}
+			// o E sem armação é o arrasado da asa (a crítica, 1): nenhum só a asa golpeado pela varredura sem armação, fora do lote aberto; o
+			// arrasado da asa tira o lote inteiro do fundo da fenda para cima (o Plano.em nos quatro cantos do lote, no fundo da fenda e no
+			// alto dela: o alto do desenho pode passar do número de andares, o telhado e a torre da igreja)
+			if (co.classe() == Classe.SO_A_ASA && !co.armacao() && !QuedaNaMetropole.aberto(pr) && co.miolo() + co.casca() > 0) {
+				p.add("o só a asa sem armação de pé: " + pr.tipo());
+			}
+			if (co.separado()) {
+				if (co.classe() != Classe.ARRASADO || co.armacao()) {
+					p.add("o arrasado da asa como " + co.classe() + (co.armacao() ? ", com armação" : ""));
+				}
+				for (int[] canto : new int[][] {{pr.x0(), pr.z0()}, {pr.x1(), pr.z0()}, {pr.x0(), pr.z1()}, {pr.x1(), pr.z1()}}) {
+					for (int y : new int[] {Math.max(pr.piso() + 1, co.fundo()), Math.max(pr.piso() + 1, co.caixa()[4])}) {
+						if (q.em(co, canto[0], y, canto[1]) != FaixaDoAviao.Parte.MIOLO) {
+							p.add("o arrasado da asa deixa o canto de " + pr.tipo() + " em " + canto[0] + "," + y + "," + canto[1]);
+						}
+					}
+				}
+			}
 		}
 		for (long chave : q.chunks()) {
 			int cx = (int) (chave >> 32);
@@ -1726,6 +1808,170 @@ class QuedaNaMetropoleTest {
 		assertEquals(QuedaNaMetropole.EstadoForcado.NAO_NASCE, Plano.forcado(Objeto.ABRIGO, Zona.MONTE, 0.9).estado());
 		assertTrue(Plano.forcado(Objeto.PLACA, Zona.FOGO, 0.1).noMinimo());
 		assertTrue(golpeados.stream().mapToDouble(Double::doubleValue).sum() > 0);
+		// o E sem armação é o arrasado da asa (a crítica, 1; a segunda revisão, 10/10/2026): a prova, sem a regra o só a asa sem armação fica
+		// de pé (a API acima o pega)
+		int separados = 0;
+		for (Leve v : leves()) {
+			separados += v.separados();
+		}
+		Rodovias w = MUNDOS.get(11L);
+		int dePe = 0;
+		int k = 0;
+		for (Povoado m : metropoles(w)) {
+			if (k++ >= 20 || dePe > 0) {
+				break;
+			}
+			Plano sem = plano(w, m, Regras.PADRAO.comTodas(true).sem(Regra.ASA_SEPARA));
+			dePe += !sem.semLugar() && api(sem).stream().anyMatch(x -> x.startsWith("o só a asa sem armação")) ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o arrasado da asa (o E sem armação, a crítica, 1): %d prédios nas %d quedas; a prova, sem a regra, o só a "
+				+ "asa sem armação de pé em %d cidade(s)%n", separados, leves().size(), dePe);
+		assertTrue(separados > 0, "nenhum arrasado da asa: a regra não foi conferida");
+		assertTrue(dePe > 0, "sem a regra, nenhum só a asa sem armação: o teste não prova nada");
+	}
+
+	// ======================================================================================= o motor sai no prédio (D 3.2)
+	/**
+	 * O MOTOR SAI NUM PRÉDIO (D 3.2, "quando bate num prédio na altura dele"; a crítica, 7: "o motor no prédio que o arrancou"; a segunda
+	 * revisão da parte a, 10/10/2026): o miolo do motor somado no prédio inteiro, por lado, através dos grupos de τ. Nos rasantes, alguma
+	 * fração tem um destroço MOTOR num prédio (a semente dele), e cada um é de um prédio golpeado do plano (o corte com golpe, o primeiro τ
+	 * antes do do motor). A prova: a conta de antes, só dentro de cada grupo de mesmo τ (MOTOR_NO_PREDIO desligada), não solta nenhum (o τ é
+	 * contínuo: um ou dois blocos por grupo).
+	 */
+	@Test
+	void oMotorSaiNoPredio() {
+		int rasantes = 0;
+		int comMotorNoPredio = 0;
+		int[] soma = new int[3];
+		for (Leve v : leves()) {
+			soma[0] += v.motores()[0];
+			soma[1] += v.motores()[1];
+			soma[2] += v.motores()[2];
+			if (v.jeito() != Jeito.MERGULHO) {
+				rasantes++;
+				comMotorNoPredio += v.motores()[0] > 0 ? 1 : 0;
+			}
+		}
+		List<String> problemas = new ArrayList<>();
+		for (Plano q : planosGuardados()) {
+			for (Destroco d : q.destrocos()) {
+				if (d.papel() != QuedaNaMetropole.Papel.MOTOR || d.predio() == 0) {
+					continue;
+				}
+				Corte co = q.corte(d.predio());
+				if (co == null || !co.classe().golpe() || co.tau() > d.tau() + 1e-9) {
+					problemas.add(q + ": o motor num prédio sem o golpe dele (" + (co == null ? "sem corte" : co.classe() + ", τ " + co.tau()) + ")");
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os motores: %d soltos num prédio (%d antes de T) e %d no chão, nas %d quedas; os rasantes com algum motor "
+				+ "num prédio: %d de %d (%.0f%%)%n", soma[0], soma[2], soma[1], leves().size(), comMotorNoPredio, rasantes, 100.0 * comMotorNoPredio / rasantes);
+		assertTrue(problemas.isEmpty(), problemas.toString());
+		assertTrue(comMotorNoPredio >= 0.25 * rasantes, "o motor num prédio em só " + comMotorNoPredio + " de " + rasantes + " rasantes");
+		// a prova: a conta por grupo de τ não solta nenhum motor num prédio
+		Rodovias w = MUNDOS.get(11L);
+		int porGrupo = 0;
+		int rasantesDaProva = 0;
+		int k = 0;
+		for (Povoado m : metropoles(w)) {
+			if (k++ >= 40) {
+				break;
+			}
+			Plano q = plano(w, m, Regras.PADRAO.comTodas(true).sem(Regra.MOTOR_NO_PREDIO));
+			if (q.semLugar() || q.jeito() == Jeito.MERGULHO) {
+				continue;
+			}
+			rasantesDaProva++;
+			porGrupo += motores(q)[0] > 0 ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova do motor no prédio: pela conta de antes (só dentro de cada grupo de τ), %d de %d rasantes do mundo "
+				+ "11 com um motor num prédio%n", porGrupo, rasantesDaProva);
+		assertTrue(rasantesDaProva > 0 && porGrupo < 0.25 * rasantesDaProva, "a conta por grupo de τ passou: o teste não prova nada");
+	}
+
+	// ======================================================================================= os postes de luz da rua (o plano, 3.7)
+	/**
+	 * OS POSTES DA RUA (o plano, 2.2 e 3.7; a segunda revisão da parte a, 10/10/2026): em todos os postes das ruas das quedas guardadas, o
+	 * poste que nasce (o estadoDoPoste) não tem nenhuma coluna da pegada (o pé, o braço do inteiro, o caído: as PostesDeLuz.pecas) no núcleo
+	 * nem num monte; o estado forçado segue a tabela 4.8 na zona do pé; e é conta pura (o mesmo poste duas vezes dá o mesmo). A prova: só a
+	 * coluna do pé (PEGADA_DO_POSTE desligada, o estadoDoObjeto de antes) deixa o braço ou o caído no núcleo ou num monte.
+	 */
+	@Test
+	void osPostesDaRua() {
+		Map<String, Integer> estados = new TreeMap<>();
+		int[] contas = new int[4];
+		int pegos = 0;
+		List<String> problemas = new ArrayList<>();
+		for (Resumo r : RESUMOS) {
+			Plano q = r.plano();
+			if (q == null || q.semLugar()) {
+				continue;
+			}
+			Rodovias w = MUNDOS.get(r.sal());
+			List<com.devilsden.ruinas.estrada.PostesDeLuz.Poste> perto = postesPerto(q, w);
+			for (com.devilsden.ruinas.estrada.PostesDeLuz.Poste p : perto) {
+				contas[0]++;
+				com.devilsden.ruinas.estrada.PostesDeLuz.Poste f = q.estadoDoPoste(p);
+				if (f == null) {
+					contas[1]++;
+					assertTrue(q.apagaPoste(p));
+					continue;
+				}
+				assertFalse(q.apagaPoste(p));
+				estados.merge(p.estado() + "→" + f.estado(), 1, Integer::sum);
+				contas[2] += f != p ? 1 : 0;
+				contas[3] += f.estado() == com.devilsden.ruinas.estrada.PostesDeLuz.Estado.CAIDO && f.dirX() == -p.dirX() && f.dirZ() == -p.dirZ() ? 1 : 0;
+				if (encosta(q, f)) {
+					problemas.add(q + ": o poste " + f.estado() + " em " + f.x() + "," + f.z() + " encosta no núcleo ou num monte");
+				}
+				QuedaNaMetropole.Forcado fo = q.estadoDoObjeto(Objeto.POSTE, p.x(), p.z());
+				if (fo != null && !fo.noMinimo() && f.estado().name().equals("INTEIRO")) {
+					problemas.add(q + ": o poste da zona " + q.zona(p.x(), p.z()) + " ficou inteiro");
+				}
+				com.devilsden.ruinas.estrada.PostesDeLuz.Poste deNovo = q.estadoDoPoste(p);
+				if (!f.equals(deNovo)) {
+					problemas.add(q + ": o poste mudou na segunda conta");
+				}
+			}
+			if (pegos == 0) {
+				Plano sem = plano(w, r.m(), Regras.PADRAO.comTodas(true).sem(Regra.PEGADA_DO_POSTE));
+				for (com.devilsden.ruinas.estrada.PostesDeLuz.Poste p : postesPerto(sem, w)) {
+					com.devilsden.ruinas.estrada.PostesDeLuz.Poste f = sem.estadoDoPoste(p);
+					pegos += f != null && encosta(sem, f) ? 1 : 0;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] os postes da rua perto das %d quedas guardadas: %d postes, %d não nascem, %d mudados pela queda (%d caídos "
+				+ "virados para fora do núcleo); de → para %s; a prova, só o pé: %d postes com o braço ou o caído no núcleo ou num monte%n",
+				planosGuardados().size(), contas[0], contas[1], contas[2], contas[3], estados, pegos);
+		assertTrue(problemas.isEmpty(), problemas.subList(0, Math.min(5, problemas.size())).toString());
+		assertTrue(contas[1] > 0 && contas[2] > 0, "nenhum poste apagado ou mudado: a regra não foi conferida");
+		assertTrue(pegos > 0, "só com o pé, nenhum poste encosta: o teste não prova nada");
+	}
+
+	/** Os postes das ruas da cidade com o pé a até 4 da extensão da queda. */
+	static List<com.devilsden.ruinas.estrada.PostesDeLuz.Poste> postesPerto(Plano q, Rodovias w) {
+		int[] e = q.extensao();
+		List<com.devilsden.ruinas.estrada.PostesDeLuz.Poste> l = new ArrayList<>();
+		for (com.devilsden.ruinas.povoado.Povoados.Trecho t : q.cidade().planta.ruas()) {
+			for (com.devilsden.ruinas.estrada.PostesDeLuz.Poste p : com.devilsden.ruinas.estrada.PostesDeLuz.doTrecho(t, w.desgaste())) {
+				if (p.x() >= e[0] - 4 && p.x() <= e[2] + 4 && p.z() >= e[1] - 4 && p.z() <= e[3] + 4) {
+					l.add(p);
+				}
+			}
+		}
+		return l;
+	}
+
+	/** Alguma coluna da pegada do poste (as peças dele) é do núcleo ou de um monte? */
+	static boolean encosta(Plano q, com.devilsden.ruinas.estrada.PostesDeLuz.Poste p) {
+		for (com.devilsden.ruinas.estrada.PostesDeLuz.Peca pc : com.devilsden.ruinas.estrada.PostesDeLuz.pecas(p)) {
+			Zona z = q.zona(p.x() + pc.dx(), p.z() + pc.dz());
+			if (z == Zona.NUCLEO || z == Zona.MONTE) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// ======================================================================================= a sinalização da cidade da queda

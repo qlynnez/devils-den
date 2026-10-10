@@ -1,7 +1,9 @@
 package com.devilsden.ruinas.estrada;
 
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
 
@@ -33,6 +35,10 @@ import net.minecraft.world.level.saveddata.SavedData;
  * geradas. Agora ele recusa também o mundo com a MARCA DO NASCIMENTO (o Rodovias do mundo, ao nascer, marca 'rodovias_nasceu' no arquivo;
  * o setDirty pela thread do servidor) e o mundo JÁ INICIALIZADO (o level.dat: o MinecraftServer.createLevels só o marca depois do
  * setInitialSpawn; vale também para o mundo de antes da marca). A conta da recusa é pura (podeLigar), com o teste.</li>
+ * <li>A LIGAÇÃO PURA (a segunda revisão, 10/10/2026): o ligar e o nascimento do Rodovias passam pela conta pura com a chave inteira
+ * (ligar(chave, o Rodovias vivo, o level.dat, as recusas) e aoNascer(chave, o servidor)), e o teste a exercita com a chave lida do
+ * arquivo; a prova é a própria produção com as recusas de antes (só o Rodovias vivo). Só os três valores que o mundo devolve (a chave
+ * guardada no LOAD, o Rodovias.jaNasceu e o isInitialized do level.dat) ficam para o roteiro da parte e.</li>
  * </ul>
  */
 public final class ChaveDaQuedaNaMetropole extends SavedData {
@@ -118,36 +124,70 @@ public final class ChaveDaQuedaNaMetropole extends SavedData {
 	}
 
 	/**
-	 * O Rodovias do mundo NASCE (qualquer thread: a geração ou um comando): a chave do LOAD, sem ler o armazém, e a marca do nascimento.
-	 * Sem a chave do LOAD (fora da thread do servidor), a desligada, a do pack.
+	 * O Rodovias do mundo NASCE (qualquer thread: a geração ou um comando): a chave do LOAD, sem ler o armazém, e a marca do nascimento
+	 * (aoNascer, a ligação pura).
 	 */
 	static boolean aoNascerORodovias(ServerLevel level) {
 		ChaveDaQuedaNaMetropole c = aberta(level);
 		if (c == null) {
 			DevilsDenRuinas.LOGGER.error("[{}] a chave da queda na metrópole não foi lida no LOAD do mundo: fica desligada", DevilsDenRuinas.MOD_ID);
+		}
+		return aoNascer(c, level.getServer());
+	}
+
+	/**
+	 * O NASCIMENTO, a ligação pura (a segunda revisão, 10/10/2026: o teste a exercita): a chave lida no LOAD ('c'; null fora da thread do
+	 * servidor sem o LOAD, e então a desligada, a do pack) marca o nascimento do Rodovias ('servidor': o MinecraftServer, que faz o
+	 * setDirty) e diz se a queda vai em toda metrópole.
+	 */
+	static boolean aoNascer(ChaveDaQuedaNaMetropole c, Executor servidor) {
+		if (c == null) {
 			return false;
 		}
-		c.marcarNascimento(level.getServer());
+		c.marcarNascimento(servidor);
 		return c.todas;
 	}
+
+	/** O que recusa o ligar: a marca do nascimento salva no arquivo, o mundo já inicializado (o level.dat) e o Rodovias vivo nesta sessão. */
+	enum Recusa { MARCA_DO_NASCIMENTO, MUNDO_INICIALIZADO, RODOVIAS_VIVO }
+
+	/**
+	 * As recusas do jogo: todas. Só a prova do teste passa menos (a regra de antes da revisão, só o RODOVIAS_VIVO, que deixava ligar o
+	 * mundo reaberto numa sessão nova): nunca no jogo.
+	 */
+	static final Set<Recusa> RECUSAS = Collections.unmodifiableSet(EnumSet.allOf(Recusa.class));
 
 	/**
 	 * A chave pode ligar? Só no mundo NOVO: sem a marca do nascimento salva no arquivo, sem o Rodovias vivo nesta sessão e com o mundo ainda
 	 * não inicializado (o level.dat; o mundo reaberto já é inicializado, mesmo o de antes da marca).
 	 */
 	static boolean podeLigar(boolean nasceuSalvo, boolean rodoviasVivo, boolean mundoInicializado) {
-		return !nasceuSalvo && !rodoviasVivo && !mundoInicializado;
+		return podeLigar(nasceuSalvo, rodoviasVivo, mundoInicializado, RECUSAS);
+	}
+
+	/** A conta do podeLigar com as recusas dadas (o jogo: RECUSAS; a prova do teste: só as de antes). */
+	static boolean podeLigar(boolean nasceuSalvo, boolean rodoviasVivo, boolean mundoInicializado, Set<Recusa> recusas) {
+		return !(nasceuSalvo && recusas.contains(Recusa.MARCA_DO_NASCIMENTO)) && !(rodoviasVivo && recusas.contains(Recusa.RODOVIAS_VIVO))
+				&& !(mundoInicializado && recusas.contains(Recusa.MUNDO_INICIALIZADO));
 	}
 
 	/**
 	 * LIGA a chave no mundo (só o mod dev, na thread do servidor, no ServerWorldEvents.LOAD do mundo principal de um mundo de teste NOVO,
 	 * antes do setInitialSpawn): false se o mundo não é novo (podeLigar: algum chunk pode já ter sido gerado sem a chave, e a cidade sairia
-	 * cortada pela metade). Salva com o mundo.
+	 * cortada pela metade). Salva com o mundo. Daqui só saem os três valores do mundo (a chave do LOAD, o Rodovias vivo, o level.dat): a
+	 * ligação é a conta pura de baixo, com o teste; o que o mundo devolve se confere no roteiro da parte e.
 	 */
 	public static boolean ligar(ServerLevel level) {
 		ServerLevel principal = level.getServer().overworld();
-		ChaveDaQuedaNaMetropole c = aberta(principal);
-		if (c == null || !podeLigar(c.nasceu, Rodovias.jaNasceu(principal), level.getServer().getWorldData().overworldData().isInitialized())) {
+		return ligar(aberta(principal), Rodovias.jaNasceu(principal), level.getServer().getWorldData().overworldData().isInitialized(), RECUSAS);
+	}
+
+	/**
+	 * A LIGAÇÃO, pura (a segunda revisão, 10/10/2026: o teste a exercita com a chave lida do arquivo): a chave do LOAD ('c', ou null), o
+	 * Rodovias vivo e o level.dat contra as recusas; liga e marca para salvar, ou recusa sem mexer na chave.
+	 */
+	static boolean ligar(ChaveDaQuedaNaMetropole c, boolean rodoviasVivo, boolean mundoInicializado, Set<Recusa> recusas) {
+		if (c == null || !podeLigar(c.nasceu, rodoviasVivo, mundoInicializado, recusas)) {
 			return false;
 		}
 		c.ligar();

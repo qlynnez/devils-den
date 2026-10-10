@@ -49,6 +49,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 class PreviaDaQuedaNaMetropoleTest {
 	static final int POR_JEITO = 6;
 	static final Map<Classe, Color> CLASSES = new EnumMap<>(Classe.class);
+	/** O arrasado da asa (o E sem armação: a crítica, 1; a segunda revisão, 10/10/2026), mais claro que o arrasado da fuselagem. */
+	static final Color DA_ASA = new Color(0xE88A80);
 
 	static {
 		// ⛑ 10/10/2026, olhando as 18 prévias: o sopro em amarelo forte era a maior mancha da prancha (a faixa de 30 de cada lado) e
@@ -78,6 +80,7 @@ class PreviaDaQuedaNaMetropoleTest {
 		itens.add(new Object[] {"B alto cortado", CLASSES.get(Classe.ALTO_CORTADO)});
 		itens.add(new Object[] {"C rasgo", CLASSES.get(Classe.RASGO)});
 		itens.add(new Object[] {"D arrasado", CLASSES.get(Classe.ARRASADO)});
+		itens.add(new Object[] {"D da asa (sem armação)", DA_ASA});
 		itens.add(new Object[] {"E só a asa", CLASSES.get(Classe.SO_A_ASA)});
 		itens.add(new Object[] {"P parada", CLASSES.get(Classe.PARADA)});
 		itens.add(new Object[] {"silhueta", new Color(0x20E020)});
@@ -92,7 +95,7 @@ class PreviaDaQuedaNaMetropoleTest {
 		itens.add(new Object[] {"o voo E-T", new Color(0x1030C0)});
 		itens.add(new Object[] {"o deslize T-S", Color.BLACK});
 		itens.add(new Object[] {"fogo / bairro", new Color(0xFF6000)});
-		itens.add(new Object[] {"motor do ar", new Color(0x00FF80)});
+		itens.add(new Object[] {"motor do ar (cheio: num prédio)", new Color(0x00FF80)});
 		itens.add(new Object[] {"asa do ar", new Color(0x00C0FF)});
 		g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
 		java.awt.FontMetrics fm = g.getFontMetrics();
@@ -197,7 +200,7 @@ class PreviaDaQuedaNaMetropoleTest {
 				if (p != null) {
 					Corte co = q.corte(p);
 					if (co != null) {
-						cor = CLASSES.get(co.classe());
+						cor = co.separado() ? DA_ASA : CLASSES.get(co.classe());
 						if (co.silhueta()) {
 							cor = new Color(0x20E020);
 						}
@@ -257,6 +260,10 @@ class PreviaDaQuedaNaMetropoleTest {
 		for (Destroco de : q.destrocos()) {
 			g.setColor(de.papel() == QuedaNaMetropole.Papel.MOTOR ? new Color(0x00FF80) : new Color(0x00C0FF));
 			circulo(g, de.x(), de.z(), 2, ext, esc);
+			if (de.papel() == QuedaNaMetropole.Papel.MOTOR && de.predio() != 0) {
+				// o motor que saiu no prédio que o arrancou (a segunda revisão, 10/10/2026)
+				g.fillOval((int) ((de.x() - 2 - ext[0]) * esc), (int) ((de.z() - 2 - ext[1]) * esc), 4 * esc, 4 * esc);
+			}
 			if (!Double.isNaN(de.caiX())) {
 				linha(g, de.x(), de.z(), de.caiX(), de.caiZ(), ext, esc);
 			}

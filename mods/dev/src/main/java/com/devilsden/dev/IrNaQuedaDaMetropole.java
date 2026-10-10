@@ -152,7 +152,8 @@ final class IrNaQuedaDaMetropole {
 			s.put("distancia", Math.round(Math.hypot(m.x() - centro.getX(), m.z() - centro.getZ())));
 			if (comCaminho) {
 				PlantaDaMetropole pl = rodovias.plantaDaMetropole(m);
-				Plano q = pl.queda();
+				// o plano da sorteada, com o sem lugar (o queda() da planta é null nele: o contrato das partes b, c e d)
+				Plano q = pl.quedaSorteada();
 				Map<String, Object> c = caminho(q);
 				s.put("caminho", c);
 				if (q.semLugar()) {

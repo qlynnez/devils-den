@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -30,7 +31,11 @@ import net.minecraft.nbt.CompoundTag;
  * - ligada, salva no arquivo do mundo e lida de novo (o mundo reaberto numa sessão sem o passo do roteiro) continua ligada; a prova: a
  *   chave desligada salva e lida continua desligada (o arquivo carrega o valor, não um padrão);
  * - a chave só liga num mundo NOVO (a revisão, 10/10/2026): a marca do nascimento do Rodovias salva com o mundo, o mundo inicializado e o
- *   Rodovias vivo recusam; a prova: a regra de antes (só o Rodovias vivo) ligava no mundo reaberto;
+ *   Rodovias vivo recusam; a prova: a regra de antes (só o Rodovias vivo, pela conta da produção) ligava no mundo reaberto;
+ * - a ligação (a segunda revisão, 10/10/2026): o ligar e o nascimento pela conta pura que o jogo chama, com a chave lida do arquivo, a
+ *   sessão inteira (o mundo novo, o Rodovias que nasce, o mundo reaberto, o do pack, sem a chave do LOAD); a prova: a mesma ligação com
+ *   as recusas de antes liga o mundo do pack reaberto. O que o mundo devolve (a chave guardada no LOAD, o Rodovias.jaNasceu, o
+ *   isInitialized do level.dat) fica para o roteiro da parte e;
  * - o Rodovias lê a chave (um parâmetro, nos testes; o mundo, no jogo) e toda metrópole tem a queda com ela; sem ela, só as sorteadas;
  * - nenhum estático mutável guarda a chave (o fonte da queda, da planta, do Rodovias e da chave lido); a prova: um "static boolean" no
  *   texto é pego.
@@ -63,15 +68,14 @@ class ChaveDaQuedaNaMetropoleTest {
 		assertFalse(ChaveDaQuedaNaMetropole.carregar(new CompoundTag()).todas(), "o arquivo sem a chave liga a queda");
 	}
 
-	/** A regra de antes da revisão (10/10/2026): só o Rodovias vivo na memória recusava. */
-	static boolean podeLigarAntes(boolean nasceuSalvo, boolean rodoviasVivo, boolean mundoInicializado) {
-		return !rodoviasVivo;
-	}
+	/** A regra de antes da revisão (10/10/2026), pela própria produção: só o Rodovias vivo na memória recusava. */
+	static final Set<ChaveDaQuedaNaMetropole.Recusa> ANTES = Set.of(ChaveDaQuedaNaMetropole.Recusa.RODOVIAS_VIVO);
 
 	/**
 	 * A CHAVE SÓ LIGA NUM MUNDO NOVO (a revisão da parte a, 10/10/2026): a marca do nascimento do Rodovias fica salva com o mundo, e o ligar
 	 * recusa o mundo com a marca, o mundo já inicializado (o level.dat) e o Rodovias vivo nesta sessão. A prova: a regra de antes (só o
-	 * Rodovias vivo) deixa ligar o mundo reaberto numa sessão nova, com as metrópoles já em parte geradas sem a queda.
+	 * Rodovias vivo; a conta da produção com as recusas de antes) deixa ligar o mundo reaberto numa sessão nova, com as metrópoles já em
+	 * parte geradas sem a queda.
 	 */
 	@Test
 	void aChaveSoLigaNumMundoNovo() {
@@ -95,13 +99,61 @@ class ChaveDaQuedaNaMetropoleTest {
 		assertFalse(ChaveDaQuedaNaMetropole.podeLigar(false, true, false));
 		// a marca do arquivo sem a chave: o mundo de antes da marca não tem a etiqueta, e a falta dela não é a marca
 		assertFalse(ChaveDaQuedaNaMetropole.carregar(new CompoundTag()).nasceu());
-		// a prova: a regra de antes ligava nos três mundos que não são novos e que o Rodovias desta sessão ainda não viu
-		assertTrue(podeLigarAntes(true, false, true) && podeLigarAntes(true, false, false) && podeLigarAntes(false, false, true),
-				"a regra de antes já recusava: o teste não prova nada");
+		// a prova: a regra de antes (a conta da produção com só o Rodovias vivo) ligava nos três mundos que não são novos e que o Rodovias
+		// desta sessão ainda não viu
+		assertTrue(ChaveDaQuedaNaMetropole.podeLigar(true, false, true, ANTES) && ChaveDaQuedaNaMetropole.podeLigar(true, false, false, ANTES)
+				&& ChaveDaQuedaNaMetropole.podeLigar(false, false, true, ANTES), "a regra de antes já recusava: o teste não prova nada");
+		assertEquals(ChaveDaQuedaNaMetropole.podeLigar(false, false, false), ChaveDaQuedaNaMetropole.podeLigar(false, false, false,
+				ChaveDaQuedaNaMetropole.RECUSAS));
 		// a marca só uma vez (o segundo nascimento, outra sessão, não pede outro setDirty)
 		int[] pedidos = {0};
 		reaberta.marcarNascimento(r -> pedidos[0]++);
 		assertEquals(0, pedidos[0]);
+	}
+
+	/**
+	 * A LIGAÇÃO (a segunda revisão, 10/10/2026): o ligar e o nascimento do Rodovias pela conta pura que o jogo chama (ligar(chave, o Rodovias
+	 * vivo, o level.dat, as recusas) e aoNascer(chave, o servidor)), com a chave inteira lida do arquivo, a sessão toda: o mundo novo liga
+	 * no LOAD; o Rodovias nasce, marca e lê a chave ligada; o mundo salvo e reaberto continua ligado e não liga de novo; o mundo reaberto
+	 * que nunca teve a chave não a liga (nem com o Rodovias ainda morto nesta sessão), e a recusa não mexe na chave; sem a chave do LOAD, a
+	 * desligada. A prova: as recusas de antes (só o Rodovias vivo) ligam o mundo reaberto pela mesma ligação.
+	 */
+	@Test
+	void aLigacaoComAChaveDoArquivo() {
+		Set<ChaveDaQuedaNaMetropole.Recusa> jogo = ChaveDaQuedaNaMetropole.RECUSAS;
+		// o mundo novo: o LOAD lê o arquivo que não existe (a chave nova), o ligar do mod dev vem antes do setInitialSpawn
+		ChaveDaQuedaNaMetropole nova = ChaveDaQuedaNaMetropole.carregar(new CompoundTag());
+		assertTrue(ChaveDaQuedaNaMetropole.ligar(nova, false, false, jogo), "o mundo novo não ligou");
+		assertTrue(nova.todas() && nova.isDirty());
+		// o primeiro chunk: o Rodovias nasce (a geração), marca o nascimento e lê a chave ligada
+		int[] pedidos = {0};
+		assertTrue(ChaveDaQuedaNaMetropole.aoNascer(nova, r -> {
+			pedidos[0]++;
+			r.run();
+		}), "o Rodovias nasceu com a chave desligada");
+		assertTrue(nova.nasceu());
+		assertEquals(1, pedidos[0], "o setDirty da marca não foi pela thread do servidor");
+		// o ligar de novo na mesma sessão (o Rodovias vivo, o mundo já inicializado): recusa
+		assertFalse(ChaveDaQuedaNaMetropole.ligar(nova, true, true, jogo));
+		// o mundo salvo e reaberto: a chave e a marca do arquivo; o Rodovias lê a ligada
+		ChaveDaQuedaNaMetropole reaberta = ChaveDaQuedaNaMetropole.carregar(nova.save(new CompoundTag()));
+		assertTrue(ChaveDaQuedaNaMetropole.aoNascer(reaberta, Runnable::run), "o mundo reaberto perdeu a chave");
+		// o mundo do pack, reaberto numa sessão nova (a marca, o level.dat inicializado, nenhum Rodovias ainda): não liga, e a chave fica
+		ChaveDaQuedaNaMetropole doPack = new ChaveDaQuedaNaMetropole();
+		doPack.marcarNascimento(Runnable::run);
+		ChaveDaQuedaNaMetropole doPackReaberto = ChaveDaQuedaNaMetropole.carregar(doPack.save(new CompoundTag()));
+		assertFalse(ChaveDaQuedaNaMetropole.ligar(doPackReaberto, false, true, jogo), "a chave ligou num mundo do pack reaberto");
+		assertFalse(doPackReaberto.todas() || doPackReaberto.isDirty(), "a recusa mexeu na chave");
+		assertFalse(ChaveDaQuedaNaMetropole.aoNascer(doPackReaberto, Runnable::run));
+		// o mundo de antes da marca (sem a etiqueta), reaberto: o level.dat recusa
+		assertFalse(ChaveDaQuedaNaMetropole.ligar(ChaveDaQuedaNaMetropole.carregar(new CompoundTag()), false, true, jogo));
+		// sem a chave do LOAD: não liga, e o Rodovias nasce com a desligada (a do pack)
+		assertFalse(ChaveDaQuedaNaMetropole.ligar(null, false, false, jogo));
+		assertFalse(ChaveDaQuedaNaMetropole.aoNascer(null, Runnable::run));
+		// a prova: com as recusas de antes, a mesma ligação liga o mundo do pack reaberto
+		ChaveDaQuedaNaMetropole prova = ChaveDaQuedaNaMetropole.carregar(doPack.save(new CompoundTag()));
+		assertTrue(ChaveDaQuedaNaMetropole.ligar(prova, false, true, ANTES), "as recusas de antes já recusavam: o teste não prova nada");
+		assertTrue(prova.todas());
 	}
 
 	@Test

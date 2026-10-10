@@ -433,6 +433,7 @@ dentro que o motor + 2; em T, cada asa que sobrou quebra na raiz em 50% (D 3.2).
 | C, o rasgo | o alto > o topo da faixa, **num prédio de até 20 de fundo ao longo da linha** (senão vira B); o colapso parcial pelo balanço | D 4.1; o fundo, proposta (PM:67) |
 | D, o arrasado | o fundo da faixa da fuselagem a até 4 do piso: a faixa da fuselagem + 3 a 6 de cada lado ao piso | D 4.1 |
 | E, só a asa | a fenda de 1 a 3 de alto | D 4.1 |
+| **o E sem armação é um arrasado** | na casa, na lojinha (a loja, a farmácia, a conveniência), na igreja e no muro, sem aço, a fenda da asa separa o prédio e ele cai: o plano o classifica como D, o arrasado da asa (`Corte.separado`), e tira o lote inteiro do fundo da fenda para cima; o núcleo, os montes e os lugares das peças seguem a classe. Com armação, fica E (os andares de cima presos no aço) | a crítica, 1 (escrito na segunda revisão da parte a, 10/10/2026) |
 | a silhueta na fachada | ~50% das quedas, só o primeiro rasgo | D 4.1 |
 | o balanço; a fatia fina | concreto 4, aço 6; parede sozinha > 12 desce até 8 | D 4.2 |
 | o vidro | na faixa e até 6 dela, vazio 70 / quebrado 30; no raio do fogo, o mesmo; até 20 a 40 da linha, inteiro 10 / quebrado 40 / vazio 50; além, o da cidade | D 4.3 |

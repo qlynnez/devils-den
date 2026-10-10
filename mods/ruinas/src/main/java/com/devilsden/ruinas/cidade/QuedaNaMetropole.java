@@ -19,6 +19,7 @@ import com.devilsden.ruinas.cidade.FaixaDoAviao.Medidas;
 import com.devilsden.ruinas.cidade.FaixaDoAviao.Parte;
 import com.devilsden.ruinas.cidade.FaixaDoAviao.Variante;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.QuedasDoMundo;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
@@ -55,12 +56,13 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * troca as fichas antes de sair (todos os leitores seguem juntos).</li>
  * <li>A VARREDURA: o desenho CRU (Arquiteto.desenhoCru: o desenho de antes do estrago) dos prédios do caminho escolhido, bloco a bloco
  * contra a silhueta arrastada pela linha (o avião rígido: a asa chega num lugar 0,45 do comprimento depois do nariz); as asas quebram
- * (a resistência W de cada uma), os motores saem (num prédio ou de 20 a 60 depois de T), a força se gasta SÓ NO CHÃO (de T em diante: o
- * atrito e os blocos), e o avião para em S (D, ou antes).</li>
+ * (a resistência W de cada uma), os motores saem (num prédio, com 6 blocos de miolo somados nele, ou de 20 a 60 depois de T), a força
+ * se gasta SÓ NO CHÃO (de T em diante: o atrito e os blocos), e o avião para em S (D, ou antes).</li>
  * <li>AS CLASSES dos prédios (o estudo da destruição, 4.1, e a crítica, 1 e 5): o sopro, o alto cortado, o rasgo (só num prédio de até 20
- * de fundo; senão vira alto cortado), o arrasado, só a asa e a PARADA (S dentro do prédio). O lote aberto (o parque, o estacionamento)
- * onde a fuselagem passa no chão fica arrasado, e o avião parado nele não é a parada no prédio. A silhueta (o dono: ~20% das quedas,
- * prédios de até 6 andares, com uma asa já perdida).</li>
+ * de fundo; senão vira alto cortado), o arrasado, só a asa e a PARADA (S dentro do prédio). O só a asa SEM ARMAÇÃO é o arrasado da asa
+ * (a crítica, 1: a fenda separa o prédio sem aço, e ele cai). O lote aberto (o parque, o estacionamento) onde a fuselagem passa no chão
+ * fica arrasado, e o avião parado nele não é a parada no prédio. A silhueta (o dono: ~20% das quedas, prédios de até 6 andares, com uma
+ * asa já perdida).</li>
  * <li>O CHÃO, OS MONTES, AS ZONAS: o núcleo (as colunas que o chão da queda reescreve, separado dos lugares das peças: a crítica, 2), a
  * marca de cada coluna e o topo, os montes, as zonas do mobiliário forçado (o estudo da destruição, 5.4), o fogo e o bairro, o índice por
  * chunk.</li>
@@ -168,7 +170,10 @@ public final class QuedaNaMetropole {
 	static final double CUSTO_DO_MIOLO = 2;
 	static final double CUSTO_DA_CASCA = 1;
 	static final double[] RESISTENCIA_DA_ASA = {120, 120, 200, 350};
-	/** O motor sai quando o miolo dele arranca isto de um prédio (D 3.2: "quando bate num prédio na altura dele"). */
+	/**
+	 * O motor sai quando o miolo dele arranca isto de um prédio, somado por lado em todo o prédio (D 3.2: "quando bate num prédio na altura
+	 * dele"; a segunda revisão, 10/10/2026: contado só dentro de cada grupo de mesmo τ, de um ou dois blocos, o motor nunca saía num prédio).
+	 */
 	static final int MOTOR_SOLTA = 6;
 	/** O motor que chega ao chão sai de 20 a 60 depois de T (os riscos dos motores, D 5.1). */
 	static final double[] MOTOR_NO_CHAO = {20, 60};
@@ -201,9 +206,11 @@ public final class QuedaNaMetropole {
 	/**
 	 * A SILHUETA (o dono, 10/10/2026: "Sim, em poucas quedas": ~20%, só prédios de até 6 andares, quebrada de um lado): sorteada nesta chance
 	 * entre as quedas em que o primeiro rasgo elegível existe (com armação, até 6 andares, uma asa perdida e a outra inteira). ⚑ Calibrada na
-	 * medida (QuedaNaMetropoleTest, a variedade): a fração das quedas com a silhueta perto de 20%.
+	 * medida (QuedaNaMetropoleTest, a variedade): a fração das quedas com a silhueta perto de 20%. ⛑ 10/10/2026, a segunda revisão (era
+	 * 0,66): com o motor saindo no prédio que o arrancou, os rasgos caíram de 1.088 para 701 nas 609 quedas (o prédio golpeado só pelo motor
+	 * que seguia preso deixou de ser rasgo), e a silhueta, de 20,4 para 14,8%.
 	 */
-	static final double SILHUETA = 0.66;
+	static final double SILHUETA = 0.9;
 	static final int ANDARES_DA_SILHUETA = 6;
 	/** A cauda (D 7.1): de pé 45%, deitada 30%, presa num prédio 25% (só num alto cortado de 3 a 8 andares antes de T; senão deitada). */
 	static final double[] CAUDA = {0.45, 0.75};
@@ -320,10 +327,14 @@ public final class QuedaNaMetropole {
 	 * DESLIZE_NA_AVENIDA (a crítica, 6: o deslize no eixo da avenida, a linha dobrando em T; desligada, o deslize segue o rumo torto do
 	 * voo), TETO_DO_CHAO_CRU (o chão cru pelo teto de cada célula de 4 debaixo do eixo e da ponta da asa de baixo, célula a célula;
 	 * desligada, a medida de antes: um canto só, a cada PASSO_DO_CHAO_CRU) e LOTE_ABERTO (o parque e o estacionamento onde a fuselagem
-	 * passa no chão ficam arrasados, e o avião parado num deles não é a parada no prédio).
+	 * passa no chão ficam arrasados, e o avião parado num deles não é a parada no prédio). Desde a segunda revisão (10/10/2026):
+	 * MOTOR_NO_PREDIO (o miolo do motor somado por prédio e por lado através dos grupos de τ; desligada, a conta de antes: só dentro de
+	 * cada grupo de mesmo τ, e o motor nunca saía num prédio), ASA_SEPARA (o só a asa sem armação é o arrasado da asa, a crítica, 1;
+	 * desligada, fica só a asa) e PEGADA_DO_POSTE (o poste não nasce se o pé, o braço ou o caído encosta no núcleo ou num monte, o plano,
+	 * 3.7; desligada, só o pé).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
-		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO }
+		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -433,11 +444,13 @@ public final class QuedaNaMetropole {
 	 * da linha que passa pelo lote (sMin, sMax), a caixa dos blocos golpeados {x0, y0, z0, x1, y1, z1} (mundo), quantos blocos de miolo e
 	 * de casca, o fundo da faixa (o y do mundo mais baixo dos golpes) e a altura do corte acima do piso, a entrada e a saída da linha no
 	 * lote ({x, z}), a meia largura do arrasado (a faixa da fuselagem mais 3 a 6), o estado da silhueta no prédio, se a silhueta fica (o
-	 * dono: ~20% das quedas) e se o alto do prédio sai inteiro acima do fundo da faixa (o alto cortado e a regra do fundo).
+	 * dono: ~20% das quedas), se o alto do prédio sai inteiro acima do fundo da faixa (o alto cortado e a regra do fundo) e se é o ARRASADO
+	 * DA ASA ('separado': a crítica, 1, "o E sem armação é um arrasado": na casa, na lojinha, na igreja e no muro, sem aço, a fenda da asa
+	 * separa o prédio e ele cai; o Plano.em tira tudo do lote do fundo da fenda para cima, e o entulho vai para o monte do arrasado).
 	 */
 	public record Corte(Predio predio, Classe classe, boolean armacao, double tau, double sMin, double sMax, int[] caixa, int miolo, int casca,
 			int fundo, double alturaDoCorte, double[] entrada, double[] saida, double meiaDoArrasado, Estado estado, boolean silhueta,
-			boolean ateOAlto) {
+			boolean ateOAlto, boolean separado) {
 		/** O alto do sorteio do prédio fica desligado (a crítica, 17: só nos prédios com golpe, nunca no sopro nem no bairro). */
 		public boolean altoDesligado() {
 			return this.classe.golpe();
@@ -1860,7 +1873,8 @@ public final class QuedaNaMetropole {
 		int[] caixa = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
 		double coroa = -Double.MAX_VALUE;
 		int altoGolpeado = Integer.MIN_VALUE;
-		int motorMiolo;
+		/** O miolo do motor arrancado deste prédio, por lado ({o esquerdo, o direito}), somado através dos grupos de τ. */
+		final int[] motorMiolo = new int[2];
 		Estado estado;
 
 		Golpeado(Predio p, boolean armacao, int[] topoDaColuna, int largura) {
@@ -2101,6 +2115,9 @@ public final class QuedaNaMetropole {
 			this.forca = forca;
 			double custo = 0;
 			double[] contaDaAsa = new double[2];
+			// o motor sai num prédio pelo miolo dele somado no prédio inteiro (Golpeado.motorMiolo, através dos grupos de τ); a regra desligada
+			// (só a prova) volta à conta de antes, só dentro de cada grupo de mesmo τ (o τ é contínuo: um ou dois blocos por grupo)
+			boolean motorPorPredio = c.regras.liga(Regra.MOTOR_NO_PREDIO);
 			// os acontecimentos marcados: a quebra na raiz em T e os motores no chão (de 20 a 60 depois de T)
 			List<double[]> marcados = new ArrayList<>();
 			if (!mergulho) {
@@ -2171,6 +2188,7 @@ public final class QuedaNaMetropole {
 						}
 					}
 					if (t.lamina() == 1 && t.parte() == 2) {
+						lista.get(t.predio()).motorMiolo[t.lado() < 0 ? 0 : 1]++;
 						motorNoPredio.merge(t.lado() * (t.predio() + 1), 1, Integer::sum);
 					}
 					this.registrar(lista.get(t.predio()), t, k, m);
@@ -2190,8 +2208,10 @@ public final class QuedaNaMetropole {
 				}
 				for (Map.Entry<Integer, Integer> e : motorNoPredio.entrySet()) {
 					int lado = e.getKey() < 0 ? -1 : 1;
-					if (e.getValue() >= MOTOR_SOLTA && estado.motor(lado)) {
-						this.destrocoDoMotor(lado, tau, so, k, lista.get(Math.abs(e.getKey()) - 1).predio.semente());
+					Golpeado gm = lista.get(Math.abs(e.getKey()) - 1);
+					int miolo = motorPorPredio ? gm.motorMiolo[lado < 0 ? 0 : 1] : e.getValue();
+					if (miolo >= MOTOR_SOLTA && estado.motor(lado)) {
+						this.destrocoDoMotor(lado, tau, so, k, gm.predio.semente());
 						estado = estado.semMotor(lado);
 						this.mudancas.add(new Mudanca(tau, estado));
 					}
@@ -2545,6 +2565,7 @@ public final class QuedaNaMetropole {
 			for (Golpeado g : emOrdem) {
 				Predio p = g.predio;
 				Classe classe;
+				boolean separado = false;
 				double[] projVoo = projetar(p, k.ex, k.ez, k.fx, k.fz, -k.fz, k.fx);
 				double fundoAoLongo = projVoo[1] - projVoo[0];
 				boolean noLote = p.contem((int) Math.floor(pS[0]), (int) Math.floor(pS[1]));
@@ -2558,6 +2579,12 @@ public final class QuedaNaMetropole {
 					} else {
 						classe = Classe.RASGO;
 					}
+				} else if (g.asa && !g.armacao && !aberto(p) && c.regras.liga(Regra.ASA_SEPARA)) {
+					// o E SEM ARMAÇÃO É UM ARRASADO (a crítica, 1; o plano, 4.4): sem o aço que segura os andares de cima, a fenda da asa separa
+					// o prédio e ele cai (o desabar da parte b o derrubaria do mesmo jeito); o núcleo, os montes e os lugares das peças seguem
+					// a classe. O parque e o estacionamento não têm o que cair
+					classe = Classe.ARRASADO;
+					separado = true;
 				} else {
 					classe = Classe.SO_A_ASA;
 				}
@@ -2593,7 +2620,7 @@ public final class QuedaNaMetropole {
 				double meiaDoArrasado = m.raio() + 1 + entre(ALEM_DA_FUSELAGEM, c.dado(p.semente(), C_PREDIO));
 				int[] caixa = g.caixa[0] == Integer.MAX_VALUE ? new int[] {p.x0(), p.piso() + 1, p.z0(), p.x1(), p.piso() + 1, p.z1()} : g.caixa.clone();
 				Corte corte = new Corte(p, classe, g.armacao, g.tau, sIn, Math.max(sIn, sOut), caixa, g.miolo, g.casca, fundo, fundo - p.piso(),
-						entrada, saida, meiaDoArrasado, estado, silhueta, ateOAlto);
+						entrada, saida, meiaDoArrasado, estado, silhueta, ateOAlto, separado);
 				this.cortes.add(corte);
 				this.porSemente.put(p.semente(), corte);
 			}
@@ -2620,7 +2647,7 @@ public final class QuedaNaMetropole {
 				if (deLado && (logoAcima || Math.max(Math.abs(proj[2]), Math.abs(proj[3])) > meia && fundo - alto <= SOPRO_DE_LADO)) {
 					Corte corte = new Corte(p, Classe.SOPRO, false, Double.NaN, proj[0], proj[1], new int[] {p.x0(), p.piso(), p.z0(), p.x1(), p.piso(), p.z1()},
 							0, 0, p.piso(), 0, k.ponto(Math.max(0, proj[0])), k.ponto(Math.min(k.voo, Math.max(0, proj[1]))), 0,
-							this.estado(Math.max(0, proj[0])), false, false);
+							this.estado(Math.max(0, proj[0])), false, false, false);
 					this.cortes.add(corte);
 					this.porSemente.put(p.semente(), corte);
 				}
@@ -2784,7 +2811,11 @@ public final class QuedaNaMetropole {
 			return this.semente;
 		}
 
-		/** Nenhum lugar serviu em nenhum jeito (um defeito que a contagem mostra: a meta é nunca). */
+		/**
+		 * Nenhum lugar serviu em nenhum jeito (um defeito que a contagem mostra: a meta é nunca). O plano sem lugar não sai pelo queda() da
+		 * planta (null: a planta é a de antes), só pelo quedaSorteada() das medidas; dele, só o resumo responde (semLugar, recusas, motivos,
+		 * jeito, jeitoSorteado, familia, medidas, variante, doAeroporto, metropole, semente).
+		 */
 		public boolean semLugar() {
 			return this.semLugar;
 		}
@@ -3038,7 +3069,8 @@ public final class QuedaNaMetropole {
 		/**
 		 * O que o corte do prédio faz no bloco (x, y, z) do mundo (a parte b aplica no desenho, depois do estragar e antes do desabar): a
 		 * silhueta arrastada (faixa) e, pela classe, o alto cortado (tudo acima do fundo da faixa, dentro da largura dela), o arrasado (a faixa
-		 * da fuselagem mais 3 a 6 de cada lado, até o piso), o arrasado do mergulho (o disco em volta da cratera) e os estilhaços.
+		 * da fuselagem mais 3 a 6 de cada lado, até o piso), o arrasado da asa (o E sem armação: o lote inteiro do fundo da fenda para cima),
+		 * o arrasado do mergulho (o disco em volta da cratera) e os estilhaços.
 		 */
 		public Parte em(Corte co, int x, int y, int z) {
 			Predio p = co.predio();
@@ -3061,6 +3093,10 @@ public final class QuedaNaMetropole {
 				}
 			}
 			if (co.classe() == Classe.ARRASADO) {
+				// o arrasado da asa (o E sem armação, a crítica, 1): o que a fenda separou cai, o lote inteiro do fundo dela para cima
+				if (co.separado() && y >= co.fundo()) {
+					return Parte.MIOLO;
+				}
 				if (k.jeito == Jeito.MERGULHO) {
 					double dx = x + 0.5 - k.dx;
 					double dz = z + 0.5 - k.dz;
@@ -3466,6 +3502,79 @@ public final class QuedaNaMetropole {
 				};
 			}
 			return null;
+		}
+
+		/**
+		 * O POSTE DE LUZ DA RUA como a queda o deixa (o plano, 2.2, 3.7 e 4.8; a segunda revisão da parte a, 10/10/2026), ou null: NÃO NASCE.
+		 * O braço do inteiro passa até 2 blocos para o chunk vizinho e o caído deita 4 ao longo da rua: decidido aqui, pela conta, sai igual
+		 * em qualquer ordem de chunks (o estadoDoObjeto olha só a coluna do pé). Pela ordem:
+		 * <ol>
+		 * <li>o estado forçado da zona do PÉ (a tabela 4.8, o objeto POSTE: no núcleo e no monte não nasce; no voo baixo, na asa baixa e no
+		 * fogo, o sumido, o caído ou o toco; o "no mínimo" do fogo deixa o poste que já estava assim ou pior); o toco novo, de 1 a 3 de alto
+		 * (o do batido fica);</li>
+		 * <li>o CAÍDO (o forçado ou o de antes) cujo comprimento encosta no núcleo ou num monte deita PARA FORA, para o outro lado da rua (a
+		 * direção e o lado trocados: o "fora" fica o mesmo); se os dois lados encostam, fica o toco;</li>
+		 * <li>a PEGADA (as colunas das PostesDeLuz.pecas: o pé, o braço do inteiro, o caído) que ainda encosta no núcleo ou num monte: não nasce
+		 * (o apagaPoste).</li>
+		 * </ol>
+		 * Fora das zonas e longe do núcleo, o mesmo poste. A parte c chama aqui no passo dos postes (o Estrada.place, ao lado do apagaPoste da
+		 * ferrovia), e o NoPoste do Carros lê o mesmo (o carro batido só no poste que nasce).
+		 */
+		public PostesDeLuz.Poste estadoDoPoste(PostesDeLuz.Poste p) {
+			Forcado f = this.estadoDoObjeto(Objeto.POSTE, p.x(), p.z());
+			PostesDeLuz.Poste q = p;
+			if (f != null) {
+				if (f.estado() == EstadoForcado.NAO_NASCE) {
+					return null;
+				}
+				PostesDeLuz.Estado novo = switch (f.estado()) {
+					case SUMIDO -> PostesDeLuz.Estado.SUMIDO;
+					case CAIDO -> PostesDeLuz.Estado.CAIDO;
+					default -> PostesDeLuz.Estado.TOCO;
+				};
+				if (!f.noMinimo() || p.estado().ordinal() < novo.ordinal()) {
+					q = this.posteCom(p, novo);
+				}
+			}
+			if (!this.cidade.regras.liga(Regra.PEGADA_DO_POSTE)) {
+				// só a prova: a regra de antes, só a coluna do pé (o estadoDoObjeto)
+				return q;
+			}
+			if (q.estado() == PostesDeLuz.Estado.CAIDO && this.encostaNoNucleo(q)) {
+				PostesDeLuz.Poste virado = new PostesDeLuz.Poste(q.k(), q.estacao(), -q.lado(), q.x(), q.z(), -q.dirX(), -q.dirZ(), q.estado(), q.toco(),
+						q.forte());
+				q = this.encostaNoNucleo(virado) ? this.posteCom(q, PostesDeLuz.Estado.TOCO) : virado;
+			}
+			return this.encostaNoNucleo(q) ? null : q;
+		}
+
+		/** O poste não nasce (o estadoDoPoste é null: o pé, o braço ou o caído encosta no núcleo ou num monte)? */
+		public boolean apagaPoste(PostesDeLuz.Poste p) {
+			return this.estadoDoPoste(p) == null;
+		}
+
+		/** O poste no estado novo: a altura do toco (o do batido fica; o novo, de 1 a 3 pelo sorteio da coluna), o caído 1, o sumido 0. */
+		private PostesDeLuz.Poste posteCom(PostesDeLuz.Poste p, PostesDeLuz.Estado estado) {
+			int toco = switch (estado) {
+				case TOCO -> p.estado() == PostesDeLuz.Estado.BATIDO || p.estado() == PostesDeLuz.Estado.TOCO ? p.toco()
+						: Math.min(3, 1 + (int) (3 * this.cidade.povoados.dado(this.semente ^ chave(p.x(), p.z()) * 0x9E3779B97F4A7C15L,
+								Objeto.values().length, C_OBJETO)));
+				case CAIDO -> 1;
+				case SUMIDO -> 0;
+				default -> p.toco();
+			};
+			return new PostesDeLuz.Poste(p.k(), p.estacao(), p.lado(), p.x(), p.z(), p.dirX(), p.dirZ(), estado, toco, false);
+		}
+
+		/** Alguma coluna da pegada do poste (as das PostesDeLuz.pecas dele) é do núcleo ou de um monte? */
+		private boolean encostaNoNucleo(PostesDeLuz.Poste p) {
+			for (PostesDeLuz.Peca pc : PostesDeLuz.pecas(p)) {
+				Zona z = this.zona(p.x() + pc.dx(), p.z() + pc.dz());
+				if (z == Zona.NUCLEO || z == Zona.MONTE) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/** O carro de pegada [x0, x1] × [z0, z1] sai da rua (o núcleo, um monte, o voo baixo ou a asa baixa: a crítica, 11)? */

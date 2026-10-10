@@ -95,7 +95,7 @@ public final class PlantaDaMetropole implements Planta {
 	private final List<int[]> reservas = new ArrayList<>();
 	/** A rotatória do centro (07/10/2026): no lugar da praça de calçada. */
 	private Rotatoria rotatoria;
-	/** A queda de avião dentro da metrópole (M4A2h, o passo 6): o plano dela, ou null (as outras 19 de cada 20). */
+	/** A queda de avião dentro da metrópole (M4A2h, o passo 6): o plano da sorteada (com o sem lugar), ou null (as outras 19 de cada 20). */
 	private QuedaNaMetropole.Plano queda;
 
 	private PlantaDaMetropole(Povoado metropole) {
@@ -297,8 +297,20 @@ public final class PlantaDaMetropole implements Planta {
 		return planta;
 	}
 
-	/** A queda de avião dentro da metrópole (M4A2h): o plano dela, ou null (as outras 19 de cada 20 metrópoles). */
+	/**
+	 * A queda de avião dentro da metrópole (M4A2h): o plano dela, ou null: as outras 19 de cada 20 metrópoles E a sorteada que não achou
+	 * lugar em nenhum jeito (a segunda revisão da parte a, 10/10/2026: o plano sem lugar não tem linha, e a API dele não responde). É o
+	 * contrato das partes b, c e d: queda() != null é a cidade com o avião, e a planta da sem lugar é a de antes (nada trocado, nada tirado).
+	 */
 	public QuedaNaMetropole.Plano queda() {
+		return this.queda == null || this.queda.semLugar() ? null : this.queda;
+	}
+
+	/**
+	 * O plano da metrópole SORTEADA, com o sem lugar (só as medidas e o /dd metropole quedas: os motivos das recusas). O plano sem lugar só
+	 * responde o resumo (semLugar, recusas, motivos, jeitoSorteado, a família, a variante); a linha, os cortes, o chão e as zonas não.
+	 */
+	public QuedaNaMetropole.Plano quedaSorteada() {
 		return this.queda;
 	}
 
