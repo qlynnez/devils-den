@@ -27,7 +27,8 @@ import com.devilsden.ruinas.povoado.Povoados.Tipo;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
- * ONDE FICAM AS PISTAS DE TERRA (M4A2g, 09/10/2026): a chance da cidade sem aeroporto (a vila e a metrópole), a busca do sítio (quase
+ * ONDE FICAM AS PISTAS DE TERRA (M4A2g, 09/10/2026): a chance da cidade sem aeroporto (a vila e a metrópole; desde a decisão do dono do
+ * mesmo dia, a metade: ~1 pista em cada 20 cidades sem aeroporto, umaEmCadaVinteCidadesSemAeroporto), a busca do sítio (quase
  * toda cidade sorteada acha lugar; os motivos de cada recusa), as folgas nunca violadas (medidas aqui pelas COLUNAS do núcleo, contra
  * os pontos de verdade das rodovias, dos trilhos, das reservas, das cidades, das ruínas, dos vulcões e dos aeroportos: não pela conta
  * analítica do código), a trilha (o comprimento, longe dos trilhos e das outras rodovias, sem entrar em cidade nem cruzar a rodovia da
@@ -127,8 +128,11 @@ class PistasTest {
 		assertTrue(vilas > 5000, "vilas: " + vilas);
 		assertTrue(dentroDe3Sigma(vilasSorteadas, vilas, Pistas.CHANCE_NA_VILA), "vilas sorteadas: " + vilasSorteadas + " de " + vilas);
 		assertTrue(dentroDe3Sigma(metropolesSorteadas, metropoles, Pistas.CHANCE_NA_METROPOLE), "metrópoles: " + metropolesSorteadas + " de " + metropoles);
-		// a prova: contra a chance 5 pontos acima, a mesma contagem reprova
+		// a prova: contra a chance 5 pontos acima, a mesma contagem reprova; e contra as chances de antes da decisão do dono (09/10/2026,
+		// "Menos pistas": a metade; antes, 16% e 30%)
 		assertFalse(dentroDe3Sigma(vilasSorteadas, vilas, Pistas.CHANCE_NA_VILA + 0.05));
+		assertFalse(dentroDe3Sigma(vilasSorteadas, vilas, 2 * Pistas.CHANCE_NA_VILA), "as vilas na chance de antes");
+		assertFalse(dentroDe3Sigma(metropolesSorteadas, metropoles, 2 * Pistas.CHANCE_NA_METROPOLE), "as metrópoles na chance de antes");
 	}
 
 	@Test
@@ -177,8 +181,47 @@ class PistasTest {
 				+ " a primeira trilha p10 %.0f, p50 %.0f, p90 %.0f blocos%n", medidas.get(medidas.size() / 2), medidas.get(medidas.size() * 9 / 10),
 				medidas.get(medidas.size() - 1), recusados.get(recusados.size() / 2), recusados.get(recusados.size() * 9 / 10),
 				trilhas.get(trilhas.size() / 10), trilhas.get(trilhas.size() / 2), trilhas.get(trilhas.size() * 9 / 10));
-		assertTrue(sorteadas > 300, "cidades sorteadas: " + sorteadas);
+		// desde a decisão do dono (09/10/2026, a metade das chances), ~250 nos dois mundos (eram 513)
+		assertTrue(sorteadas > 150, "cidades sorteadas: " + sorteadas);
 		assertTrue(achadas >= 0.6 * sorteadas, "acharam lugar: " + achadas + " de " + sorteadas);
+	}
+
+	/**
+	 * UMA EM CADA VINTE (a decisão do dono, 09/10/2026: "Menos pistas", docs/design/01-capitulo-1-ambientacao.md, "As pistas de terra e as
+	 * quedas vistas pelo dono"): nos dois mundos, as pistas de terra ficam de 3,5% a 7,5% das cidades sem aeroporto (as vilas e as
+	 * metrópoles sem o sítio do aeroporto; ~1 em cada 20; eram ~1 em cada 10). A prova: o dobro das pistas (o que as chances de antes
+	 * davam: as pistas de agora são as de antes com o dado abaixo da chance nova, a outra metade sumiu) sai da faixa.
+	 */
+	@Test
+	void umaEmCadaVinteCidadesSemAeroporto() {
+		int cidades = 0;
+		int semAeroporto = 0;
+		int pistas = 0;
+		StringBuilder porMundo = new StringBuilder();
+		for (Mundo w : MUNDOS) {
+			int doMundo = 0;
+			for (Povoado c : w.cidades()) {
+				cidades++;
+				boolean comAeroporto = c.tipo() == Tipo.METROPOLE && w.aeroportos().sitio(c) != null;
+				semAeroporto += comAeroporto ? 0 : 1;
+				Sitio s = w.pistas().sitio(c);
+				if (s != null) {
+					assertFalse(comAeroporto, "a pista de terra numa cidade com aeroporto: " + c);
+					assertTrue(w.pistas().dado(Pistas.semente(c), 0, Pistas.C_TEM) < Pistas.chance(c), "a pista sem o dado abaixo da chance: " + c);
+					doMundo++;
+				}
+			}
+			pistas += doMundo;
+			porMundo.append(String.format(Locale.ROOT, "mundo %d: %d pistas de %d cidades; ", w.sal(), doMundo, w.cidades().size()));
+		}
+		double fracao = (double) pistas / semAeroporto;
+		System.out.printf(Locale.ROOT, "[medida] uma em cada vinte: %d pistas de terra em %d cidades sem aeroporto (%.1f%%: 1 em cada %.1f; de todas as %d cidades,"
+				+ " %.1f%%), ~%.0f por mundo de 98 × 98 km; %s%n", pistas, semAeroporto, 100 * fracao, 1 / fracao, cidades, 100.0 * pistas / cidades,
+				(double) pistas / MUNDOS.size(), porMundo);
+		assertTrue(fracao >= 0.035 && fracao <= 0.075, "as pistas em " + String.format(Locale.ROOT, "%.1f%%", 100 * fracao) + " das cidades sem aeroporto");
+		// a prova: o dobro (as chances de antes) sai da faixa
+		double dobro = 2.0 * pistas / semAeroporto;
+		assertFalse(dobro >= 0.035 && dobro <= 0.075, "o dobro das pistas passaria");
 	}
 
 	// ============================================================================================ as folgas

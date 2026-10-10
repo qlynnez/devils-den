@@ -8,12 +8,14 @@
 # fotos do teste_m4s), o CAMPO (o resto do núcleo e a borda) fica a até 3 do chão cru em cada coluna (o teto do campo).
 # Mundo NOVO (teste_m4u, a semente 20261003: as quedas só nascem em chunk novo; o teste_m4t pode ter as quedas sem o teto do campo, e o
 # teste_m4s as da regra antiga).
-# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~4.500
-# medidas, ~11 s, e o "corte" mais ~8.200, ~16 s): saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos,
-# por porte, por tipo e por lugar, a H1 e a H2: as sorteadas, as achadas, as sem lugar, os motivos de cada lugar recusado, com o
+# A MEDIDA VEM PRIMEIRO, sem visitar nada (só o chão cru, ~2 ms cada medida; no relevo dos testes, a caixa de raio 32.000 pede ~7.400
+# medidas, ~15 s, e o "corte" mais ~12.100, ~24 s, desde o dobro das quedas no ermo, 09/10/2026):
+# saida/m4a2fg_quedas/quedas_sorteadas.json (as quedas SORTEADAS a até 32.000 blocos, por porte, por tipo e por lugar, a H1 e a H2:
+# as sorteadas, as achadas, as sem lugar, os motivos de cada lugar recusado, com o
 # "chao_assento", o "chao_volta" e o "chao_degrau", e o corte e o aterro de cada achada nas células do gerador: o "maior_nos_cantos",
 # um piso, e o "teto_por_coluna", e os dois de cada pedaço, o "assento", a "volta" e o "campo", com o "teto_da_regra", 4, 6 e 3; o
-# esperado: nenhum acima do da regra, e as mesmas 12 de 15 achadas do teste_m4t) e saida/m4a2fg_pistas/pistas_contagem.json.
+# esperado: nenhum acima do da regra, e as 12 de 15 achadas do teste_m4t mais as novas do dobro das quedas no ermo, a decisão do dono de
+# 09/10/2026: ~7 a 8 sorteadas a mais, ~22 sorteadas e ~19 achadas na caixa) e saida/m4a2fg_pistas/pistas_contagem.json.
 # As fotos em DOIS LUGARES SÓ (gerar chunk longe é lento; o roteiro inteiro cabe nos 20 minutos do executor, a distância de visão 16):
 # A, a queda de JATO DO ERMO mais perto (a cena jato_ermo: o jato regional, o médio ou o largo, só a H2), e B, a queda da APROXIMAÇÃO
 # (a H1) mais perto dali. A é sempre do ermo e B sempre da aproximação: nunca a mesma queda (⛑ a revisão de 09/10/2026: com a cena
@@ -23,8 +25,9 @@
 # a até ~100 do chão: as nuvens da 1.20.1 ficam em y 192, e o "ir" desce a câmera que passaria delas (o chat diz; num morro de y 186 ou
 # mais, ela fica acima das nuvens, a 5 do chão, e o chat diz também). A contagem pequena em cada lugar (o /dd aviao contar 1500) diz o
 # "chao_no_mundo" da queda com os chunks carregados (o esperado: 0) e o corte e o aterro dela (o piso e o teto).
-# ⚠ O JATO DO ERMO OU A H1 PODEM NÃO EXISTIR a até 32.000 (no relevo dos testes, ~2 jatos do ermo e ~1 a 2 H1 esperados; a medida do
-# começo diz: a "lista" com o onde e o porte de cada achada): o "ir" que não acha diz "só há N" no chat, a câmera fica onde estava, e
+# ⚠ O JATO DO ERMO OU A H1 PODEM NÃO EXISTIR a até 32.000 (no relevo dos testes, ~5 jatos do ermo, desde o dobro, e ~1 a 2 H1
+# esperados; a medida do começo diz: a "lista" com o onde e o porte de cada achada): o "ir" que não acha diz "só há N" no chat, a
+# câmera fica onde estava, e
 # as fotos daquele lugar repetem as do anterior (ou mostram o ermo vazio, se for o A). As fotos das pistas de terra ficam no roteiro
 # m4a2g-pistas.txt (cada câmera delas é outro teleporte longe).
 # O que olhar: em A e em B, o assento plano debaixo do destroço principal e a volta dele ao chão sem paredão; o campo de destroços
