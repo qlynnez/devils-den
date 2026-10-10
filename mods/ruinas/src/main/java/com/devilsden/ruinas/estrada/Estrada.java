@@ -15,6 +15,7 @@ import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.cidade.Construcao;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.cidade.Terraplenagem;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Posicao;
@@ -65,8 +66,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * terminal de carga (ChaoDoTerminal, 07/10/2026: o núcleo em H − 1 e o talude). No centro da metrópole, a rotatória
  * (ObrasDaRotatoria, 07/10/2026) fica com as colunas dela, no lugar da avenida. Depois das estradas, o mesmo chunk recebe os
  * trilhos (Trilhos, M4A1a: a via, as obras e a passagem de nível; antes dos postes, que pulam o trilho), os
- * prédios das vilas e das ruínas (Construcao), o mobiliário das ruas (Sinalizacao, Mobiliario: os
- * semáforos, as faixas de pedestre, as placas e os pontos de ônibus) e o metrô (ObrasDoMetro, M4A1c).
+ * prédios das vilas e das ruínas (Construcao), o chão da queda de avião dentro da metrópole (ObrasDaQueda, M4A2h-c), o mobiliário
+ * das ruas (Sinalizacao, Mobiliario: os semáforos, as faixas de pedestre, as placas e os pontos de ônibus) e o metrô (ObrasDoMetro,
+ * M4A1c).
  */
 public class Estrada extends Feature<NoneFeatureConfiguration> {
 	/** Meia largura da pista da rodovia: 7 blocos de asfalto (as larguras de cada via estão em Povoados.Via). */
@@ -133,10 +135,12 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		fez = ObrasDaRotatoria.construir(level, x0, z0, rodovias, colunas) || fez;
 		// as pistas de terra (M4A2g): o chão, o leito, a trilha e a mobília; antes das ruas (a trilha termina na beira da rodovia)
 		fez = ChaoDaPista.construir(level, x0, z0, rodovias) || fez;
+		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
+		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {
 			for (int i = 0; i < 256; i++) {
 				if (colunas[i] != null) {
-					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i]);
+					construir(level, rodovias.desgaste(), x0 + (i & 15), z0 + (i >> 4), colunas[i], quedas);
 					fez = true;
 				}
 			}
@@ -145,13 +149,16 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// (que pulam o trilho e as reservas da cancela), dos prédios, do mobiliário e dos carros
 		boolean trilhos = Trilhos.construir(level, x0, z0, rodovias, colunas);
 		if (colunas != null && fez) {
-			postes(level, rodovias, x0, z0, trechos, colunas);
+			postes(level, rodovias, x0, z0, trechos, colunas, quedas);
 		}
 		fez |= trilhos;
 		// a cerca e a mobília do aeroporto (M4A1d): depois das ruas (o limparAcima delas não as apaga), antes dos prédios
 		fez = ChaoDoAeroporto.mobiliar(level, x0, z0, rodovias) || fez;
 		// depois das estradas, os prédios das vilas e das ruínas, o mobiliário das ruas e o que os outros mods pediram (os carros)
 		fez = Construcao.construir(level, x0, z0, rodovias) || fez;
+		// o chão da queda de avião dentro da metrópole (M4A2h-c, ObrasDaQueda): depois dos prédios (antes, a fundação encheria a vala e a rua
+		// viraria ponte em cima dela), antes do mobiliário (que já sai sem o que a queda pegou)
+		fez = ObrasDaQueda.construir(level, x0, z0, rodovias) || fez;
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
 		// Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods.
 		fez = Mobiliario.construir(level, x0, z0, rodovias, trechos) || fez;
@@ -204,7 +211,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	}
 
 	// ------------------------------------------------------------------------------ uma coluna
-	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c) {
+	private static void construir(WorldGenLevel level, Desgaste d, int x, int z, Coluna c, List<QuedaNaMetropole.Plano> quedas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		double a = Math.abs(c.lado());
 		Via via = c.trecho().via();
@@ -214,7 +221,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		int h = (int) Math.floor(c.altura());
 		boolean meioBloco = c.altura() - h >= 0.5;
 		int chao = chao(level, pos, x, z);
-		boolean ponte = h - chao - 1 > VAO_DA_PONTE;
+		boolean ponte = Leito.ponte(h, chao);
 		Piso piso = Piso.de(level.getBiome(pos.set(x, h, z)));
 		boolean destruido = d.destruido(c.trecho(), c.estacao());
 
@@ -243,7 +250,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		if (destruido) {
 			entulho(level, pos, x, z, h, piso, d);
 		} else if (faixa == Leito.Faixa.CANTEIRO) {
-			canteiro(level, pos, x, z, h, meioBloco, c, d);
+			canteiro(level, pos, x, z, h, meioBloco, c, d, quedas);
 		} else if (faixa == Leito.Faixa.PISTA) {
 			pista(level, pos, x, z, h, meioBloco, ponte, piso, d, c, meiaPista);
 		} else if (ponte) {
@@ -281,17 +288,14 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 
 	/**
 	 * O canteiro central da avenida (M3c3): a calçada levantada como a do lado, com uma árvore morta a
-	 * cada ESPACO_ARVORE blocos na coluna do meio (algumas caíram ou foram cortadas).
+	 * cada ESPACO_ARVORE blocos na coluna do meio (algumas caíram ou foram cortadas). Na cidade da queda de avião (M4A2h-c), a árvore
+	 * no núcleo, num monte, no voo baixo ou na asa baixa sai inteira ou fica o toco de 1 (ObrasDaQueda.arvore, pela conta).
 	 */
 	private static void canteiro(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int h, boolean meioBloco, Coluna c,
-			Desgaste d) {
+			Desgaste d, List<QuedaNaMetropole.Plano> quedas) {
 		colocar(level, pos.set(x, h, z), BlocosRuinas.CALCADA);
-		long k = (long) Math.floor(c.estacao() / ESPACO_ARVORE);
-		double noTrecho = c.estacao() - k * ESPACO_ARVORE;
-		boolean arvore = Math.abs(c.lado()) < 0.5 && noTrecho >= ESPACO_ARVORE / 2 && noTrecho < ESPACO_ARVORE / 2 + 1
-				&& d.dado(c.trecho().semente(), k, 42) < 0.7;
-		if (arvore) {
-			int altura = 2 + (int) (d.dado(c.trecho().semente(), k, 43) * 4);
+		int altura = ObrasDaQueda.arvore(quedas, x, z, Leito.arvoreDoCanteiro(c.trecho(), c.estacao(), c.lado(), d), Set.of());
+		if (altura > 0) {
 			for (int y = h + 1; y <= h + altura; y++) {
 				colocar(level, pos.set(x, y, z), BlocosTerra.TRONCO_MORTO);
 			}
@@ -385,9 +389,12 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * um toco; 20% caídos ao longo da estrada; 20% sumidos). Aqui, o que depende do mundo: a coluna é do próprio chunk
 	 * e do próprio trecho, e o poste fica em cima do que estiver ali (o acostamento, a calçada, a mureta da ponte) se
 	 * for firme e na altura da pista. O batido força a base (07/10/2026): a laje da calçada debaixo dele vira concreto
-	 * (a sapata, como a do semáforo), e ele existe até onde a laje recusaria o poste.
+	 * (a sapata, como a do semáforo), e ele existe até onde a laje recusaria o poste. Na cidade da queda de avião (M4A2h-c), o poste é o
+	 * que a queda deixa (ObrasDaQueda.poste: o estado forçado, o caído para fora do núcleo, e o que encostaria no núcleo ou num monte, com
+	 * o pé, o braço ou o caído, não nasce), pela conta: o braço e o caído passam para o chunk vizinho.
 	 */
-	private static void postes(WorldGenLevel level, Rodovias rodovias, int x0, int z0, List<Trecho> trechos, Coluna[] colunas) {
+	private static void postes(WorldGenLevel level, Rodovias rodovias, int x0, int z0, List<Trecho> trechos, Coluna[] colunas,
+			List<QuedaNaMetropole.Plano> quedas) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 		Desgaste d = rodovias.desgaste();
 		for (Trecho t : trechos) {
@@ -404,14 +411,18 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 			if (menor > maior) {
 				continue;
 			}
-			for (PostesDeLuz.Poste p : PostesDeLuz.entre(t, d, menor, maior)) {
-				int bx = p.x();
-				int bz = p.z();
+			for (PostesDeLuz.Poste deAntes : PostesDeLuz.entre(t, d, menor, maior)) {
+				int bx = deAntes.x();
+				int bz = deAntes.z();
 				if (bx < x0 || bx > x0 + 15 || bz < z0 || bz > z0 + 15) {
 					continue;
 				}
 				Coluna c = colunas[(bz - z0) * 16 + (bx - x0)];
-				if (c == null || c.trecho() != t || ferrovia != null && ferrovia.apagaPoste(p)) {
+				if (c == null || c.trecho() != t || ferrovia != null && ferrovia.apagaPoste(deAntes)) {
+					continue;
+				}
+				PostesDeLuz.Poste p = ObrasDaQueda.poste(quedas, deAntes, Set.of());
+				if (p == null) {
 					continue;
 				}
 				// o poste fica em cima do que estiver ali (acostamento, mureta da ponte), se for firme e na altura da pista

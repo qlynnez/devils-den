@@ -913,7 +913,87 @@ postes → a Construcao (os prédios já cortados) → o ObrasDaQueda → o Mobi
 (Vazia: a parte b escreve aqui. O que ela lê: o corte de cada prédio e o golpe de cada bloco, acima.)
 
 #### O chão, os postes e o mobiliário (M4A2h-c)
-(Vazia: a parte c escreve aqui. O que ela lê: o núcleo, as marcas, os montes, as zonas e os estados forçados, acima.)
+Feita em 10/10/2026 (o plano, 3.6, 3.7 e 5.4, com a crítica, 2, 3, 8 e 16). Nenhum bloco novo, nenhum líquido nem fogo do jogo; ⚑ os
+números que não são do plano são proposta do agente.
+- **Onde roda:** o `ObrasDaQueda`, uma linha no `Estrada.place` depois da `Construcao` (os prédios já cortados: antes, a fundação
+  encheria a vala e a rua viraria ponte em cima dela) e antes do `Mobiliario`. É a conta pura do chunk (`doChunk`: cada coluna com as
+  FAIXAS na ordem de escrita, sem nada do Minecraft) e a escrita fina dela (`construir`), só nas colunas do próprio chunk; o mundo só é
+  lido nelas (o bioma, o vão debaixo do topo, o bloco que queima). Nada no índice da queda (`porChunk`), nada aqui.
+- **O núcleo** (a zona NUCLEO do índice): o TOPO é o `topo` do plano, a mesma função que o mod Carros lê; o vão de baixo (a caverna, o
+  buraco da pista, o meio bloco de uma laje) enche com a terra do bioma até 12 (primeiro: a areia e o cascalho do topo nunca ficam no
+  ar), o topo é escrito e tudo de cima sai, pelo laço próprio (a crítica, 16: nada do `limparAcima` nem do "derrubar", que tira troncos
+  dos chunks vizinhos conforme a ordem deles; a árvore do canteiro é de uma coluna só e sai inteira com ela). O material pela marca: a
+  terra revirada do bioma (`Piso.aterro`) no fundo e na terra jogada; o asfalto rachado onde era a pista; a calçada, sem a laje de
+  cima, onde era a calçada e o canteiro (o canteiro esmagado); o chão do bioma no lote arrasado; o concreto queimado (o pavimento) e o
+  chão queimado (a terra) no fogo e no rastro do combustível; e A IDADE (o estudo da destruição, 9, "nada fresco"): o fundo coberto pela
+  areia do bioma (`Piso.cobertura`) em 20 a 40% do comprimento, em trechos de 8, só do lado do vento da cidade (no mergulho, a metade
+  da cratera do lado do vento). Os canais da parte c: 1680 (a idade), 1681 (os trechos), 1682 (os pedaços do monte).
+- **Os montes fora dos lotes** (a zona MONTE fora de todo lote; o do lote golpeado é do Arquiteto, a parte b): a altura do `monte` do
+  plano em blocos inteiros e a laje de entulho no meio bloco que sobra (como o monte do desabamento, o `Construcao.monteNaRua`), os
+  pedaços como os dele (a viga 8%, deitada no rumo do deslize; o concreto rachado 22%; o entulho), em cima da SUPERFÍCIE pela conta
+  (`ObrasDaQueda.superficie`: a regra da Estrada pela faixa do `Leito` e o greide, a laje da calçada e a do meio bloco trocadas pelo
+  primeiro pedaço; fora da rua, o chão da planta), nunca a do heightmap; o vão debaixo da base (o buraco da pista) enche com a terra.
+- **O chão queimado fora do núcleo** (a crítica, 8): as colunas fora dos lotes a até o raio do fogo (o `noFogo`, com a beira pelo ruído),
+  longe da praça e dentro do chão aplainado, no bloco da superfície pela conta; o escritor queima o bloco inteiro aberto para o céu (o
+  pavimento vira o concreto queimado; a terra, o chão queimado) e escurece a laje do asfalto da pista de meio bloco (a do asfalto rachado:
+  a altura não muda, e os carros e o mobiliário seguem apoiados nela); a laje da calçada e a do canteiro ficam. ⛑ 10/10/2026, a prévia:
+  só o bloco inteiro queimando, a rua em rampa saía em listras de preto e cinza a cada 6 blocos (o meio bloco do greide).
+- **Os postes de luz:** o `Estrada.postes` pergunta ao `ObrasDaQueda.poste`, que é o `estadoDoPoste` do plano (a pegada inteira: o pé, o
+  braço, o caído), pela conta; o que não nasce sai antes do mundo ser lido.
+- **As árvores do canteiro:** a regra da árvore morta do canteiro foi para o `Leito.arvoreDoCanteiro` (a conta, sem o mundo), e o
+  `Estrada.canteiro` pergunta ao `ObrasDaQueda.arvore`: no núcleo, num monte, no voo baixo e na asa baixa ela sai inteira ou fica o toco de
+  1 (a tabela 4.8; no fogo, como está). Nunca meia árvore.
+- **O mobiliário** (a `Sinalizacao.daMetropole`, que lê o `queda` da planta pronta): nenhuma outra decisão muda (o lugar, o sorteio e a
+  vizinha de cada peça são os de antes; a placa e a faixa que a queda levou contam como postas). O objeto cuja pegada (o pé e o braço do
+  semáforo, o pé da placa, as duas fileiras do abrigo) encosta no núcleo ou num monte não nasce; o de perto nasce no estado da tabela 4.8
+  pela coluna mais atingida da pegada (o sorteio do `estadoDoObjeto` dela), no fogo "o mínimo ou pior" (no semáforo, ⚑ a ordem do estrago:
+  o apagado e o torto viram a estrutura; o amassado, o caído e o sumido ficam). O caído deita para fora do núcleo: o semáforo troca o lado
+  e, se os dois encostam, fica o toco cortado; a placa fica no toco. A faixa de pedestre não é pintada no núcleo nem nos montes. O abrigo
+  que não nasce deixa o ponto da linha (o ônibus é do mod Carros, que tira o que a queda engole). O que a queda mudou fica anotado
+  (`naQueda`: o tipo, a coluna, a zona, o estado de antes, o da tabela e o que ficou), para as medidas e o `/dd` da parte e.
+- **O que a parte c mudou na API do plano** (o `QuedaNaMetropole`; o hash dos 500 planos não muda, a assinatura não tem as marcas): a base
+  do núcleo dentro do lote é o PISO dele (era o chão da planta, de 3 abaixo a 3 acima do piso: a beira saía num degrau de até 4 no chão do
+  lote arrasado); a base na rua é o asfalto que a Estrada põe (o greide da rua do `Leito`, o `Cidade.asfalto`; o chão da planta menos 1
+  errava de 1 em 5% das colunas da rua no núcleo); a beira fecha as PONTAS do sulco (só corria dos lados, e o fundo de 2 do fim do sulco
+  encostava no canteiro da avenida: o degrau de 3); e, sobre a linha rasa do metrô, nenhuma marca cava mais que 1 (só o sulco tinha a
+  regra, e a bacia em T cavava 2 em cima do túnel raso). Cada uma com a regra dela, desligada só na prova (PISO_DO_LOTE, ASFALTO_DA_RUA,
+  PONTAS_DO_SULCO, FUNDO_SOBRE_O_METRO). O mod Carros lê o mesmo `topo`: segue junto.
+- **As regras da prova da parte c** (`ObrasDaQueda.Regra`, nunca no jogo): LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES e MOBILIARIO (os postes, o
+  mobiliário e as árvores sem ler a queda).
+- **O que ficou de fora:** a laje de asfalto rachado solta na borda do núcleo (o plano, 4.5, "15 a 30%, só na borda"): toda coluna da beira
+  é lugar de peça do mod Carros (o `lugarDePeca`), e o plano pede só bloco inteiro onde o Carros põe peça (3.6); a laje em cima do topo
+  deixaria a peça meio bloco enterrada. Fica para a integração com a parte d decidir. A laje da calçada e a do canteiro não queimam (não há
+  laje queimada: bloco novo, pergunta ao dono).
+
+Medido (ObrasDaQuedaTest, 10/10/2026, na conta: as 500 primeiras metrópoles dos 5 mundos do FerroviasTest com a chave "todas", 75.887
+chunks, ~60 s com um mundo por thread; sem rodada no jogo). Cada linha com a prova (a regra da produção desligada, ou a ordem trocada):
+
+| o quê | medida |
+|---|---|
+| 1. a ordem dos chunks | 1.355 chunks de 8 quedas embaralhados em instâncias novas: as obras (21.451 colunas), os postes e o mobiliário de cada chunk iguais; o mundo que os postes e a obra escrevem (o simulador das duas escritas que cruzam a divisa) igual nas duas ordens. A prova: o poste sem a conta da queda (MOBILIARIO) muda o mundo com a ordem (1 de 40 quedas: o braço do vizinho por cima da vala, cortado ou no ar). Só pelo pé (a regra de antes da segunda revisão da parte a), 0 de 20: perto do sulco a asa já derruba o poste, e o caído que entra no núcleo sai cortado nas duas ordens |
+| 2. o topo é um só | 491.115 colunas do núcleo nas 500 quedas, todas do índice e com o `topo` do plano; a coluna simulada (a de antes pela conta: a laje, a árvore, o chão; as faixas da obra) acaba no topo em todas. As marcas: −6 a −3 (a cratera) 10.331, −2 185.668, −1 153.803, 0 46.897, +1 88.466, +2 5.950; os materiais: chão queimado 216.330, terra 205.966, areia da idade 40.761, concreto queimado 10.216, asfalto rachado 7.319, chão 5.884, calçada 4.639. A prova: sem limpar acima, 10.350 colunas de 10 quedas acabam fora do topo |
+| 3. nenhum limiar acordado | nas 117.906 beiras do núcleo fora da cratera, o degrau criado (com a obra menos sem ela) de −2 a 2 (2.610 beiras com 2); na pista plana, 0 de 6.738 beiras com degrau; na rampa da cratera (7.814), até 2. Nenhuma das 325.469 colunas do núcleo na rua vira ponte na ordem do `Estrada.place` (lida do fonte: as ruas, a Construcao, a obra, o Mobiliario). As provas: a obra antes das ruas, 82 pontes e 229.883 valas aterradas; a base do lote pelo chão da planta, o degrau criado até 4 (65 de 3); as pontas do sulco abertas (pela avenida), até 3 (44); a base da rua pelo chão da planta, 9 de 294 beiras da pista plana com degrau |
+| 4. o metrô | 2.392 colunas do núcleo sobre a linha rasa (em 18 quedas): nenhuma cava mais que 1, nenhuma no teto do túnel (o topo do lastro + 7) ou abaixo; nenhuma coluna da cratera a menos de 3 de uma linha; nenhuma coluna do núcleo nem dos montes nas reservas dos acessos e nos afundamentos. A prova: o fundo de cada marca sobre a rasa, 286 colunas cavando 2 em 5 quedas |
+| 5. nada de pé no núcleo nem nos montes | 160.262 postes perto das quedas: 1.395 não nascem, 1.837 mudados, nenhuma peça (o pé, o braço, o caído) no núcleo ou num monte; 249.089 objetos do mobiliário, nenhum bloco nem linha de faixa neles. Não nasceram 693 semáforos, 212 abrigos e 119 placas (as do ponto de ônibus inclusive); 232 faixas inteiras e 724 em parte apagadas. A prova: o mobiliário sem ler a queda, em 20 quedas, 293 peças de poste, 424 blocos e 690 linhas de faixa no núcleo ou num monte |
+| 6. os estados forçados | todo objeto na zona forçada num estado da tabela 4.8 (o fogo, o mínimo ou pior), e as chances a 3 desvios: o poste na asa baixa (1.465) toco 576, caído 609, sumido 280; o semáforo na asa baixa (437) estrutura 161, caído 186, sumido 90, no voo baixo (71) caído 30, sumido 41; a placa na asa baixa (285) toco 109, caído 113, sumido 63; o abrigo na asa baixa (168) destruído 80, estrutura 88; a árvore no voo baixo (248) saiu 181, toco 67, na asa baixa (423) saiu 230, toco 193. A prova: o mobiliário sem ler a queda, em 30 quedas, 99 objetos fora da tabela (o poste inteiro na asa baixa, o semáforo apagado, o abrigo inteiro) |
+| 7. os montes | 342.442 colunas de monte fora dos lotes: nenhuma num lote, nenhuma além do raio − 24; o monte do plano em nenhum lote intocado; 263.918 colunas de chão queimado fora do núcleo. A prova: sem a regra do lote, 6.167 colunas de monte em lotes de 20 quedas |
+| 8. nenhuma meia árvore | 3.719 árvores do canteiro nas zonas (540 nos montes): 2.067 saem com o núcleo, 540 com o monte, no voo baixo 181 saem e 67 ficam no toco, na asa baixa 230 e 193, no fogo 441 ficam; nenhuma meia árvore. A prova: a árvore sem ler a queda, 14 meias árvores (o tronco furando o monte) em 10 quedas |
+| 9. o custo | a conta do chunk 0,03 ms na mediana (p99 0,7 ms; o teto do plano, 4.9: 1 ms a mais por chunk); a sinalização da cidade da queda igual à de sem ela (+1%; o teto: + 20%). Por queda: 923 colunas do núcleo na mediana (de 197 a 2.255), o corte mais fundo 2 (até 6, a cratera), 647 colunas de monte (até 2.352), 428 queimadas fora do núcleo |
+
+A prévia (`PreviaDasObrasDaQuedaTest`, os PNG na pasta da variável DEVILSDEN_PREVIAS): 2 quedas de cada jeito do mundo 11, inteira e de
+perto (o núcleo com 20 em volta): o núcleo pelo material e pela fundura, os montes pela altura, o chão queimado, as ruas, os lotes, as
+árvores do canteiro, os postes e o mobiliário (de pé, mudados, os que não nasceram). Conferidas pelo agente em 10/10/2026: pela avenida, o
+sulco corre no canteiro e come a avenida de calçada a calçada; pela grade, a diagonal pelos quarteirões com os montes nas fachadas e no
+cruzamento do fim; o mergulho, a cratera no cruzamento com o queimado em volta e sem monte (o plano não põe monte no mergulho). A mudança
+que saiu delas: as listras do queimado na rua em rampa (acima). O que olhar nas fotos do jogo (a parte e): o canteiro de pé dentro do
+fogo (a laje não queima), a idade lida como areia e não como mancha, o degrau de 2 do fim do sulco no canteiro.
+
+Onde quebra: **degrau de 3 ou mais na beira do sulco** (a base do plano deixou de ser a superfície da Estrada, ou a beira deixou de fechar
+uma ponta: o `nenhumLimiarAcordado`); **a vala aterrada ou a rua em ponte por cima dela** (o `ObrasDaQueda.construir` saiu de depois da
+Construcao: o teste lê a ordem no fonte); **meio semáforo ou meia placa na beira da vala** (o objeto passou a ser decidido sem a pegada
+inteira, ou alguém escreve o mobiliário no núcleo: o `nadaDePeNoNucleo`); **galho de árvore voando em cima do monte** (o canteiro deixou
+de perguntar ao `ObrasDaQueda.arvore`); **a areia ou o cascalho do fundo caindo** (o vão debaixo do topo deixou de ser enchido antes do
+topo).
 
 ## Medido
 
