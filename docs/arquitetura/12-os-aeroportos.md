@@ -608,7 +608,7 @@ A tabela de cima foi medida com as chances de antes (16% e 30%). Com a metade (8
 | o quê | medida |
 |---|---|
 | quem tem (6 mundos, só a chance) | 675 de 8.652 vilas (7,8%; a chance 8%), 101 de 587 metrópoles sem o raio do aeroporto (17,2%; 15%); as chances de antes (o dobro) reprovam as duas contagens |
-| uma em cada vinte (o `umaEmCadaVinteCidadesSemAeroporto`, os mundos 11 e 22) | **165 pistas em 3.064 cidades sem aeroporto: 5,4%, 1 em cada 18,6** (de todas as 3.108 cidades, 5,3%); 85 e 80 pistas, **~83 por mundo de 98 × 98 km** (eram 159 e 172, 10,8% das cidades sem aeroporto); a faixa do teste, de 3,5% a 7,5% das cidades sem aeroporto (o dobro, o de antes, reprova). No jogo, a mesma fração: num `/dd pista contar`, cada sorteada e cada pista de antes fica com a chance de 1/2 |
+| uma em cada vinte (o `umaEmCadaVinteCidadesSemAeroporto`, os mundos 11 e 22) | **165 pistas em 3.064 cidades sem aeroporto: 5,4%, 1 em cada 18,6** (de todas as 3.108 cidades, 5,3%); 85 e 80 pistas, **~83 por mundo de 98 × 98 km** (eram 159 e 172, 10,8% das cidades sem aeroporto); a faixa do teste, de 3,5% a 7,5% das cidades sem aeroporto; a prova do teste, pelo sorteio do código (⛑ a revisão de 09/10/2026: era o dobro das pistas de agora, só aritmética, que só reprovaria de 3,5% a 3,75%): as 513 cidades elegíveis com o dado abaixo das chances de antes, vezes os 64,7% das sorteadas de agora que acham lugar, ~332 pistas, 10,8% (fora da faixa; a prova exata, à mão, abaixo: 331). No jogo, a mesma fração: num `/dd pista contar`, cada sorteada e cada pista de antes fica com a chance de 1/2 |
 | o sítio | 165 de 255 sorteadas e elegíveis acharam lugar (65%, como antes; 152 vilas e 13 metrópoles), 5 metrópoles com aeroporto sorteadas ficam de fora; as folgas 40: 34, 80: 37, 130: 35, 190: 27, 260: 32; os comprimentos 320: 34, 352: 32, 384: 30, 416: 29, 448: 22, 480: 18 |
 | o custo | as medidas do chão cru por pista p50 62, p90 189, a maior 531; os sítios dos dois mundos, 2,0 e 3,2 s (eram 3,8 e 5,1 s) |
 | as folgas, o chão e a ordem | as 165 pistas: nenhuma folga violada; o chão nas medidas até 14, no núcleo a 2,4 de H em média, p90 5, o maior 12; as 85 do mundo 11 iguais noutra ordem |
@@ -879,8 +879,9 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   ~4.500, ~800, ~11 s e ~8.200, ~16 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
   quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão de cada queda, diferentes: o
   **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteNasCelulas`, desde a revisão de 09/10/2026: o chão cru nos cantos
-  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.540 medidas
-  por queda no relevo dos testes, 1 a cada ~17,6 colunas, ~3 s, do teco-teco ~530 ao jato largo ~3.160, ~6 s, na thread do servidor;
+  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.420 medidas
+  por queda no relevo dos testes (desde o dobro das quedas no ermo; eram ~1.540: a mistura do teste ganhou quedas do ermo, de aviões
+  menores), 1 a cada ~17,7 colunas, ~3 s, do teco-teco ~500 ao jato largo ~3.150, ~6 s, na thread do servidor;
   o que o jogo já mediu da queda, guardado, não conta de novo; o
   "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; desde a segunda
   medida do jogo, 09/10/2026, os dois de cada PEDAÇO, o "assento", a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, e o
@@ -1014,7 +1015,7 @@ achadas, 1 a cada 547 km²: as de antes, iguais; por 4.096 km², ~7,9 sorteadas 
     até 5** em vez de 6 (1 queda a menos em 472 no ermo e 1 em 428 na aproximação; mudaria o lugar dessas no jogo); **recusar o lugar**
     quando o campo passa do teto (mediria os cantos do campo inteiro em cada lugar tentado, ~1.500 medidas a cada um, e tiraria do lugar,
     no relevo nas células, 9 de 167 quedas pelo teto de cada coluna, 0 só pelos cantos; no serrilhado, 15 e 5 de 165: elas iriam para
-    outro lugar ou ficariam sem lugar). O preço do teto: ~1.540 medidas do chão cru por queda achada (~3 s no jogo, espalhados pelos chunks dela; uma
+    outro lugar ou ficariam sem lugar). O preço do teto: ~1.420 medidas do chão cru por queda achada (eram ~1.540 antes do dobro do dono; ~3 s no jogo, espalhados pelos chunks dela; uma
     queda a cada ~220 a 270 km² desde o dobro do dono; eram ~340 a 550), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
     num jato largo (a revisão de 09/10/2026; "Onde quebra, e como se percebe", um chunk lento). O `/dd aviao quedas 32000 NOME corte` diz, de cada queda e da caixa, o maior de cada pedaço (o
     "assento", a "volta" e o "campo") contra o teto da regra dele.

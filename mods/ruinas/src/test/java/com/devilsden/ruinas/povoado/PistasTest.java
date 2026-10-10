@@ -189,14 +189,19 @@ class PistasTest {
 	/**
 	 * UMA EM CADA VINTE (a decisão do dono, 09/10/2026: "Menos pistas", docs/design/01-capitulo-1-ambientacao.md, "As pistas de terra e as
 	 * quedas vistas pelo dono"): nos dois mundos, as pistas de terra ficam de 3,5% a 7,5% das cidades sem aeroporto (as vilas e as
-	 * metrópoles sem o sítio do aeroporto; ~1 em cada 20; eram ~1 em cada 10). A prova: o dobro das pistas (o que as chances de antes
-	 * davam: as pistas de agora são as de antes com o dado abaixo da chance nova, a outra metade sumiu) sai da faixa.
+	 * metrópoles sem o sítio do aeroporto; ~1 em cada 20; eram ~1 em cada 10). A prova, pelo sorteio do código (o dado, a chance e a
+	 * elegibilidade do Pistas; o dado daqui é o do sorteada, conferido cidade a cidade): as cidades elegíveis com o dado abaixo das chances
+	 * de antes (o dobro: 16% e 30%) são as sorteadas de antes; o sítio de uma cidade não lê os das outras, e elas acham lugar na fração
+	 * medida aqui (as sorteadas de agora são uma amostra delas): as pistas de antes, estimadas assim, saem da faixa. A prova exata, com as
+	 * chances de antes no Pistas (o sítio de cada uma buscado), foi à mão: doc 12, "Medido com as chances do dono".
 	 */
 	@Test
 	void umaEmCadaVinteCidadesSemAeroporto() {
 		int cidades = 0;
 		int semAeroporto = 0;
 		int pistas = 0;
+		int sorteadasElegiveis = 0;
+		int deAntesElegiveis = 0;
 		StringBuilder porMundo = new StringBuilder();
 		for (Mundo w : MUNDOS) {
 			int doMundo = 0;
@@ -204,10 +209,15 @@ class PistasTest {
 				cidades++;
 				boolean comAeroporto = c.tipo() == Tipo.METROPOLE && w.aeroportos().sitio(c) != null;
 				semAeroporto += comAeroporto ? 0 : 1;
+				double dado = w.pistas().dado(Pistas.semente(c), 0, Pistas.C_TEM);
+				assertEquals(dado < Pistas.chance(c), w.pistas().sorteada(c), "o dado daqui e o sorteio do código: " + c);
+				boolean elegivel = w.pistas().elegivel(c);
+				sorteadasElegiveis += elegivel && dado < Pistas.chance(c) ? 1 : 0;
+				deAntesElegiveis += elegivel && dado < 2 * Pistas.chance(c) ? 1 : 0;
 				Sitio s = w.pistas().sitio(c);
 				if (s != null) {
 					assertFalse(comAeroporto, "a pista de terra numa cidade com aeroporto: " + c);
-					assertTrue(w.pistas().dado(Pistas.semente(c), 0, Pistas.C_TEM) < Pistas.chance(c), "a pista sem o dado abaixo da chance: " + c);
+					assertTrue(dado < Pistas.chance(c), "a pista sem o dado abaixo da chance: " + c);
 					doMundo++;
 				}
 			}
@@ -215,13 +225,16 @@ class PistasTest {
 			porMundo.append(String.format(Locale.ROOT, "mundo %d: %d pistas de %d cidades; ", w.sal(), doMundo, w.cidades().size()));
 		}
 		double fracao = (double) pistas / semAeroporto;
+		double achaLugar = (double) pistas / Math.max(1, sorteadasElegiveis);
+		double deAntes = deAntesElegiveis * achaLugar / semAeroporto;
 		System.out.printf(Locale.ROOT, "[medida] uma em cada vinte: %d pistas de terra em %d cidades sem aeroporto (%.1f%%: 1 em cada %.1f; de todas as %d cidades,"
-				+ " %.1f%%), ~%.0f por mundo de 98 × 98 km; %s%n", pistas, semAeroporto, 100 * fracao, 1 / fracao, cidades, 100.0 * pistas / cidades,
-				(double) pistas / MUNDOS.size(), porMundo);
+				+ " %.1f%%), ~%.0f por mundo de 98 × 98 km; %s; as de antes (a prova): %d elegíveis com o dado abaixo das chances de antes, vezes os %.1f%% das"
+				+ " sorteadas de agora que acham lugar (%d de %d), ~%.0f pistas, %.1f%% das cidades sem aeroporto%n", pistas, semAeroporto, 100 * fracao, 1 / fracao,
+				cidades, 100.0 * pistas / cidades, (double) pistas / MUNDOS.size(), porMundo, deAntesElegiveis, 100 * achaLugar, pistas, sorteadasElegiveis,
+				deAntesElegiveis * achaLugar, 100 * deAntes);
 		assertTrue(fracao >= 0.035 && fracao <= 0.075, "as pistas em " + String.format(Locale.ROOT, "%.1f%%", 100 * fracao) + " das cidades sem aeroporto");
-		// a prova: o dobro (as chances de antes) sai da faixa
-		double dobro = 2.0 * pistas / semAeroporto;
-		assertFalse(dobro >= 0.035 && dobro <= 0.075, "o dobro das pistas passaria");
+		// a prova, pelo sorteio do código: as pistas de antes (as chances de antes) saem da faixa
+		assertFalse(deAntes >= 0.035 && deAntes <= 0.075, "as pistas de antes passariam: " + String.format(Locale.ROOT, "%.1f%%", 100 * deAntes));
 	}
 
 	// ============================================================================================ as folgas

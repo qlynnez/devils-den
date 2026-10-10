@@ -515,8 +515,9 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     (~15 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 17 sorteadas, desde o dobro das quedas no ermo e a metade das pistas, as
     quantidades do dono de 09/10/2026; antes, 9 sorteadas, ~4.500 e ~800, ~11 s), e o "corte" mais ~12.100 (~24 s; antes, ~8.200,
     ~16 s; o chão inteiro de cada
-    queda, o núcleo e a borda, uma medida a cada ~17,6 colunas: ~1.540 por queda no relevo dos testes, ~3 s, do teco-teco ~530 ao
-    jato largo ~3.160, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
+    queda, o núcleo e a borda, uma medida a cada ~17,7 colunas: ~1.420 por queda no relevo dos testes desde o dobro das quedas no
+    ermo, eram ~1.540: a mistura do teste ganhou quedas do ermo, de aviões menores; ~3 s, do teco-teco ~500 ao
+    jato largo ~3.150, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
     e, com o "corte", de cada pedaço o maior nos cantos e o teto por coluna, com o da regra: "o assento 4 e 4 (a regra, até 4), a volta
     4 e 5 (até 6), o campo 2 e 3 (até 3)").
 - As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
