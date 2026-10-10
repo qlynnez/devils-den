@@ -33,6 +33,11 @@ public final class Vagas {
 	private Vagas() {
 	}
 
+	/** Esquece os carros guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
+	static void esquecer() {
+		GUARDADOS.clear();
+	}
+
 	/**
 	 * Os tipos de prédio que podem ter carros: os que têm vagas pintadas e o posto (as bombas). Desde o M4A1b, o armazém e o
 	 * pátio de carga do terminal (as vagas dos caminhões, na DOCA da Mistura: caminhões ~70% e picapes).

@@ -32,6 +32,11 @@ public final class NaFrente {
 	private NaFrente() {
 	}
 
+	/** Esquece os carros guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
+	static void esquecer() {
+		GUARDADOS.clear();
+	}
+
 	/** Os prédios que podem ter um veículo na frente. */
 	public static boolean temCarros(Predio.Tipo tipo) {
 		return switch (tipo) {

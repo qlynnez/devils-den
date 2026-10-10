@@ -43,6 +43,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * (o Grupo: um dono por célula), as peças soltas como os veículos, e por último o chão queimado das cenas com fogo (o concreto
  * queimado no pavimento, o chão queimado na terra: os blocos do aeroporto, só no bloco de cima firme que não é de veículo) e os blocos
  * miúdos (a mala e a chapa retorcida: só na célula livre, em cima de bloco firme).
+ * Desde o M4A2h-d (10/10/2026), A QUEDA DE AVIÃO DENTRO DA METRÓPOLE (QuedasNaMetropole): o FILTRO ÚNICO tira das listas de antes (a
+ * Frota, a rotatória, as vagas, a frente dos prédios, as paleteiras) todo veículo no núcleo, num monte, no voo baixo ou na asa baixa da
+ * queda, ou encostado no avião ou num jogado; o avião vai no laço dos aviões, os carros jogados depois das paleteiras e os montes de
+ * meio cobrir por último. Na cidade sem a queda (e fora dela), nada muda.
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	@Override
@@ -78,10 +82,19 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		avioes = quedas.junto(avioes);
 		// os teco-tecos das pistas de terra perto das cidades sem aeroporto (M4A2g): somados aos dos aeroportos, o mesmo laço
 		avioes = NasPistasDeTerra.somar(avioes, rodovias, x0, z0, x0 + 15, z0 + 15);
+		// a queda de avião dentro da metrópole (M4A2h-d): o FILTRO ÚNICO tira todo veículo de antes (a Frota, a rotatória, as vagas, a frente
+		// dos prédios, as motos e as bicicletas, as paleteiras) que encosta no núcleo, num monte, no voo baixo, na asa baixa, no avião ou
+		// num jogado; o avião vai no laço dos aviões; os jogados depois das paleteiras; os montes por último. Sem a queda perto, nada muda
+		QuedasNaMetropole.NoChunk metropole = QuedasNaMetropole.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		if (!metropole.planos().isEmpty()) {
+			carros.removeIf(metropole::engole);
+			paleteiras.removeIf(p -> metropole.engole(p.carro()));
+		}
+		avioes = metropole.junto(avioes);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
-				&& quedas.montes().isEmpty()) {
+				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -127,10 +140,15 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		for (Paleteiras.Paleteira v : paleteiras) {
 			fez |= colocar(level, v.carro(), Mecanismo.REPOUSO, x0, z0, pos);
 		}
+		// os carros jogados da queda na metrópole (M4A2h-d): depois do avião, como os veículos do pátio
+		for (Avioes.PecaSolta j : metropole.jogados()) {
+			fez |= colocar(level, j.carro(), Mecanismo.REPOUSO, x0, z0, pos);
+		}
 		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
 		fez |= queimar(level, avioes.queimar(), pos);
 		fez |= miudos(level, avioes.miudos(), pos);
 		fez |= quedas.montes(level, pos);
+		fez |= metropole.montes(level, pos);
 		return fez;
 	}
 

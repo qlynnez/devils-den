@@ -46,6 +46,85 @@ final class CenasDasQuedas {
 	private CenasDasQuedas() {
 	}
 
+	/**
+	 * O LUGAR DA QUEDA que as cenas daqui leem (M4A2h-d, 10/10/2026; o plano do M4A2h, 3.9: "o cravado e o caiu do céu passam a receber os
+	 * pontos de impacto (QuedasDoMundo.Ponto, público), não a Queda do ermo"): a direção ({x, z}, unitária), a inclinação da queda (graus),
+	 * o primeiro toque e o comprimento do caminho, o destroço principal (o centro do fogo) e o raio do fogo, os pontos de impacto (o
+	 * primeiro, o buraco do nariz; as craterinhas) e a SUPERFÍCIE na coluna (o topo do chão planejado mais 1, sem a marca: o nariz cravado
+	 * fica abaixo dela). A queda do ermo (doErmo) e a queda na metrópole (QuedasNaMetropole) dão os seus; o ermo sai igual (o hash de antes:
+	 * QuedasTest.osPlanosDoErmoSaoOsDeAntes).
+	 */
+	interface Lugar {
+		double[] direcao();
+
+		double inclinacao();
+
+		double[] toque();
+
+		double comprimento();
+
+		double[] principal();
+
+		double raioDoFogo();
+
+		List<Ponto> pontos();
+
+		double superficie(int x, int z);
+
+		/**
+		 * A fração do resto do avião que o nariz cravado precisa pôr (a do ermo, metade; a da cidade, menos: o chão dela é picado, e o resto
+		 * espalhado atrás do nariz cai em boa parte nos lotes de pé).
+		 */
+		default double resto() {
+			return 0.5;
+		}
+	}
+
+	/** O lugar de uma queda do ermo (a Queda das Ruínas, como sempre). */
+	static Lugar doErmo(Queda q) {
+		return new Lugar() {
+			@Override
+			public double[] direcao() {
+				return q.direcao();
+			}
+
+			@Override
+			public double inclinacao() {
+				return q.inclinacao();
+			}
+
+			@Override
+			public double[] toque() {
+				return q.toque();
+			}
+
+			@Override
+			public double comprimento() {
+				return q.comprimento();
+			}
+
+			@Override
+			public double[] principal() {
+				return q.principal();
+			}
+
+			@Override
+			public double raioDoFogo() {
+				return q.raioDoFogo();
+			}
+
+			@Override
+			public List<Ponto> pontos() {
+				return q.pontos();
+			}
+
+			@Override
+			public double superficie(int x, int z) {
+				return q.alvoLiso(x, z) + 1;
+			}
+		};
+	}
+
 	/** A seção solta 'p' no meio, girada (rumo, inclinação, rolagem), com o acabamento: o Carro na origem (como o CenasDosAvioes.secaoSolta). */
 	static Carro solta(Ficha fi, Montagem.Parte p, Montagem.Acabamento a, float rumo, float incl, float rol) {
 		FamiliaDeAviao.Secao s = p.secao();
@@ -58,7 +137,11 @@ final class CenasDasQuedas {
 
 	/** O NARIZ CRAVADO (a classe, acima). Devolve se pôs. */
 	static boolean cravado(Mesa m, Ficha fi, Queda q) {
-		Contexto ctx = Contexto.FORA;
+		return cravado(m, fi, doErmo(q), Contexto.FORA);
+	}
+
+	/** O mesmo, no lugar dado (a queda do ermo ou a da metrópole: Lugar) e no contexto. */
+	static boolean cravado(Mesa m, Ficha fi, Lugar q, Contexto ctx) {
 		Ponto buraco = q.pontos().isEmpty() ? null : q.pontos().get(0);
 		Montagem.Parte nariz = CenasDosAvioes.parte(fi.partes, Papel.NARIZ, 0);
 		if (buraco == null || buraco.impacto() != Impacto.BURACO || nariz == null) {
@@ -71,8 +154,8 @@ final class CenasDasQuedas {
 		Function<Montagem.Parte, Montagem.Acabamento> base = CenasDosAvioes.acabamento(fi);
 		Montagem.Acabamento a = CenasDosAvioes.soltaRasgada(fi, nariz, base.apply(nariz), qq);
 		float rol = (float) ((qq.nextDouble() - 0.5) * 12);
-		double superficie = q.alvoLiso((int) Math.floor(buraco.x()), (int) Math.floor(buraco.z())) + 1;
-		Lote l = new Lote(m.chao);
+		double superficie = q.superficie((int) Math.floor(buraco.x()), (int) Math.floor(buraco.z()));
+		Lote l = new Lote(CenasDosAvioes.chao(m, ctx));
 		boolean cravou = false;
 		fora:
 		for (double mais : INCLINACOES) {
@@ -139,7 +222,7 @@ final class CenasDasQuedas {
 				postas++;
 			}
 		}
-		if (postas * 2 < pedidas) {
+		if (postas < pedidas * q.resto()) {
 			m.recusa("nariz_sem_o_resto");
 			return false;
 		}
@@ -152,7 +235,7 @@ final class CenasDasQuedas {
 	 * As peças e os miúdos ao longo do caminho (de t0 a t1, de lado a σ), sorteados como no destroçado: a peça queimada perto do fogo (o
 	 * círculo da queda), nenhuma peça nos pequenos (CenasDosAvioes.semPecas).
 	 */
-	static void pecasEMiudos(Mesa m, Lote l, Ficha fi, Queda q, double[] s, double[] dir, double comp, double t0, double t1, double sigma, int[] pecas,
+	static void pecasEMiudos(Mesa m, Lote l, Ficha fi, Lugar q, double[] s, double[] dir, double comp, double t0, double t1, double sigma, int[] pecas,
 			int[] miudos, Contexto ctx) {
 		SplittableRandom qp = new SplittableRandom(fi.q.nextLong());
 		int np = CenasDosAvioes.semPecas(fi) ? 0 : pecas[0] + qp.nextInt(pecas[1] - pecas[0] + 1);
@@ -193,8 +276,12 @@ final class CenasDasQuedas {
 	 * destroço principal, para a contagem e a câmera.
 	 */
 	static boolean soAsPecas(Mesa m, Ficha fi, Queda q) {
-		Contexto ctx = Contexto.FORA;
-		Lote l = new Lote(m.chao);
+		return soAsPecas(m, fi, doErmo(q), Contexto.FORA);
+	}
+
+	/** O mesmo, no lugar dado (a queda do ermo ou a da metrópole: Lugar) e no contexto. */
+	static boolean soAsPecas(Mesa m, Ficha fi, Lugar q, Contexto ctx) {
+		Lote l = new Lote(CenasDosAvioes.chao(m, ctx));
 		double[] dir = q.direcao();
 		pecasEMiudos(m, l, fi, q, q.toque(), dir, q.comprimento(), 0, 1, 8, PECAS_DO_NARIZ, MIUDOS_DO_NARIZ, ctx);
 		if (l.tamanho() == 0 && l.miudos.isEmpty()) {
@@ -202,7 +289,7 @@ final class CenasDasQuedas {
 			return false;
 		}
 		double[] pr = q.principal();
-		Aviao av = CenasDosAvioes.resumo(m, fi, Quedas.SO_AS_PECAS, new double[] {pr[0], m.chao.altura(pr[0], pr[1]), pr[1]}, Trens.rumo(dir[0], dir[1]),
+		Aviao av = CenasDosAvioes.resumo(m, fi, Quedas.SO_AS_PECAS, new double[] {pr[0], CenasDosAvioes.chao(m, ctx).altura(pr[0], pr[1]), pr[1]}, Trens.rumo(dir[0], dir[1]),
 				null, null, Double.NaN, null, false);
 		return Avioes.por(m, l, av, ctx);
 	}
@@ -211,7 +298,11 @@ final class CenasDasQuedas {
 
 	/** A CAUDA DE PÉ, "o que caiu do céu" (a classe, acima). Devolve se pôs. */
 	static boolean caiuDoCeu(Mesa m, Ficha fi, Queda q) {
-		Contexto ctx = Contexto.FORA;
+		return caiuDoCeu(m, fi, doErmo(q), Contexto.FORA);
+	}
+
+	/** O mesmo, no lugar dado (a queda do ermo ou a da metrópole: Lugar) e no contexto. */
+	static boolean caiuDoCeu(Mesa m, Ficha fi, Lugar q, Contexto ctx) {
 		List<Montagem.Parte> cauda = new ArrayList<>();
 		for (Montagem.Parte p : fi.partes) {
 			Papel papel = p.secao().papel();
@@ -234,13 +325,13 @@ final class CenasDasQuedas {
 					CenasDosAvioes.bits(p.tipo(), "cinta_frente", "cinta_tras"));
 		};
 		double[] pr = q.principal();
-		Lote l = new Lote(m.chao);
+		Lote l = new Lote(CenasDosAvioes.chao(m, ctx));
 		boolean emPe = false;
 		for (int vez = 0; vez < CenasDosAvioes.CAUDA_DE_PE + 2 && !emPe; vez++) {
 			double ang = qq.nextDouble() * 2 * Math.PI;
 			double r = vez * 1.5;
 			float rg = (float) (rumo + (qq.nextDouble() - 0.5) * 80);
-			PoseNosApoios.Resultado res = CenasDosAvioes.deitar(m, cauda, ac, pr[0] + Math.cos(ang) * r, pr[1] + Math.sin(ang) * r, rg, false);
+			PoseNosApoios.Resultado res = CenasDosAvioes.deitar(m, cauda, ac, pr[0] + Math.cos(ang) * r, pr[1] + Math.sin(ang) * r, rg, false, ctx);
 			if (CenasDosAvioes.apoiosDoDeitado(m, res, ctx) == null || !CenasDosAvioes.contatosFirmes(m, res, cauda, ac, ctx)) {
 				m.recusa("cauda_de_pe_sem_apoio");
 				continue;
@@ -278,7 +369,7 @@ final class CenasDasQuedas {
 		}
 		double[] s = q.toque();
 		pecasEMiudos(m, l, fi, q, s, dir, q.comprimento(), 0, 1, 8, PECAS_DA_CAUDA, MIUDOS_DA_CAUDA, ctx);
-		double y = m.chao.altura(pr[0], pr[1]);
+		double y = CenasDosAvioes.chao(m, ctx).altura(pr[0], pr[1]);
 		Aviao av = CenasDosAvioes.resumo(m, fi, "cauda_de_pe", new double[] {pr[0], y, pr[1]}, rumo, null, null, Double.NaN, null, false);
 		return Avioes.por(m, l, av, ctx);
 	}

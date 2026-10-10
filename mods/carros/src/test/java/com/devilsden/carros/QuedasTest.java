@@ -1443,4 +1443,41 @@ class QuedasTest {
 		// a prova: os mesmos planos sem o último dão outro hash
 		assertTrue(hashDosPlanos(PLANOS.subList(0, PLANOS.size() - 1)) != h);
 	}
+
+	/**
+	 * O ERMO NÃO MUDA COM A ORDEM DA CIDADE (M4A2h-d, 10/10/2026; o plano do M4A2h, 5.5, teste 8): o destroçado ganhou a ordem dos papéis
+	 * como parâmetro (a da cidade: QuedasNaMetropole.ordem, os motores na frente, de 0,85 a 1,15), e o ermo segue com a de sempre (o hash
+	 * de antes, aqui e no osPlanosDoErmoSaoOsDeAntes). A prova: as quedas do destroçado (o tipo QUEDA) com a ordem da cidade dão outros
+	 * planos.
+	 */
+	@Test
+	void oErmoNaoMudaComAOrdemDaCidade() {
+		assertEquals(HASH_DOS_PLANOS_DE_ANTES, hashDosPlanos(PLANOS), "o ermo mudou");
+		// os números da junção (doc 13, "Medido", a junção): 935 de 940 na cena do tipo (as outras, na saída)
+		int naCena = 0;
+		for (Quedas.Plano pl : PLANOS) {
+			Avioes.Aviao a = pl.aviao();
+			naCena += a != null && !a.jeito().equals(Quedas.DESTROCADO_DE_SAIDA) && !a.jeito().equals(Quedas.SO_AS_PECAS) ? 1 : 0;
+		}
+		assertEquals(935, naCena, "as quedas do ermo na cena do tipo");
+		List<Quedas.Plano> comACidade = new ArrayList<>();
+		int trocadas = 0;
+		int diferentes = 0;
+		for (int i = 0; i < PLANOS.size(); i++) {
+			Quedas.Plano pl = PLANOS.get(i);
+			if (pl.queda().tipo() != Tipo.QUEDA || trocadas >= 20) {
+				comACidade.add(pl);
+				continue;
+			}
+			trocadas++;
+			long mundoDoPlano = i < DO_MUNDO.size() ? Avioes.mundo(mundo) : MUNDO;
+			Quedas.Plano outro = Quedas.calcular(pl.queda(), mundoDoPlano, Quedas.PELA_CENA, QuedasNaMetropole::ordem);
+			diferentes += hashDosPlanos(List.of(outro)) != hashDosPlanos(List.of(pl)) ? 1 : 0;
+			comACidade.add(outro);
+		}
+		System.out.printf(Locale.ROOT, "[medida] o ermo com a ordem da cidade (a prova do teste 8 da parte d): %d quedas do destroçado trocadas, %d planos diferentes%n",
+				trocadas, diferentes);
+		assertTrue(trocadas > 0 && diferentes > 0, "a prova: a ordem da cidade não mudou nenhum destroçado");
+		assertTrue(hashDosPlanos(comACidade) != HASH_DOS_PLANOS_DE_ANTES, "a prova: o hash não viu a ordem da cidade");
+	}
 }

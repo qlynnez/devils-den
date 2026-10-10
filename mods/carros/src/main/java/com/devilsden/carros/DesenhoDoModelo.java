@@ -182,6 +182,24 @@ public final class DesenhoDoModelo {
 	private static final Map<TipoDeCarro, JsonObject> JSONS = new EnumMap<>(TipoDeCarro.class);
 	private static final Map<TipoDeCarro, List<Cubo>> CUBOS = new EnumMap<>(TipoDeCarro.class);
 	private static final Map<TipoDeCarro, Set<String>> FORMAS = new EnumMap<>(TipoDeCarro.class);
+	/**
+	 * Os cubos com alguma face (pela identidade do cubo) e a forma do nome de cada grupo (FORMA: a zona e o número; NENHUMA), guardados.
+	 * ⛑ 10/10/2026, o perfil da queda na metrópole: o desenhado lia as 6 faces no JSON e casava o nome de cada grupo a cada desenho (~20%
+	 * da conta do avião); a resposta é a mesma.
+	 */
+	private static final Map<Cubo, Boolean> COM_FACE = java.util.Collections.synchronizedMap(new java.util.IdentityHashMap<>());
+	private static final Map<String, FormaDoGrupo> FORMA_DO_GRUPO = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** A forma no nome de um grupo ("…__frente_2": a zona e o número). */
+	private record FormaDoGrupo(Amassado.Zona zona, String nome, int forma) {
+		static final FormaDoGrupo NENHUMA = new FormaDoGrupo(null, null, -1);
+
+		static FormaDoGrupo de(String grupo) {
+			Matcher m = FORMA.matcher(grupo);
+			return m.matches() ? new FormaDoGrupo(Amassado.Zona.valueOf(m.group(1).toUpperCase(Locale.ROOT)), m.group(1), Integer.parseInt(m.group(2)))
+					: NENHUMA;
+		}
+	}
 
 	/**
 	 * O .bbmodel do tipo. Get, calcular fora, putIfAbsent; só os aviões ficam guardados (os 31 de antes são lidos uma vez, no teste
@@ -209,6 +227,7 @@ public final class DesenhoDoModelo {
 		CUBOS.clear();
 		FORMAS.clear();
 		VISIVEIS.clear();
+		COM_FACE.clear();
 	}
 
 	public static List<Cubo> cubos(TipoDeCarro t) throws IOException {
@@ -294,24 +313,26 @@ public final class DesenhoDoModelo {
 		if (c.de()[0] == c.ate()[0] && c.de()[1] == c.ate()[1] && c.de()[2] == c.ate()[2]) {
 			return false;
 		}
-		boolean algumaFace = false;
-		for (String f : new String[] {"north", "south", "east", "west", "up", "down"}) {
-			algumaFace |= !c.nula(f);
-		}
+		boolean algumaFace = COM_FACE.computeIfAbsent(c, k -> {
+			boolean alguma = false;
+			for (String f : new String[] {"north", "south", "east", "west", "up", "down"}) {
+				alguma |= !k.nula(f);
+			}
+			return alguma;
+		});
 		if (!algumaFace) {
 			return false;
 		}
 		TipoDeCarro t = carro.tipo();
 		for (Grupo g : c.grupos()) {
 			String n = g.nome();
-			Matcher m = FORMA.matcher(n);
-			if (m.matches()) {
-				Amassado.Zona z = Amassado.Zona.valueOf(m.group(1).toUpperCase(Locale.ROOT));
-				int f = Amassado.forma(carro.amassado(), z);
-				if (!formas(t).contains(m.group(1) + "/" + f)) {
+			FormaDoGrupo fg = FORMA_DO_GRUPO.computeIfAbsent(n, FormaDoGrupo::de);
+			if (fg != FormaDoGrupo.NENHUMA) {
+				int f = Amassado.forma(carro.amassado(), fg.zona());
+				if (!formas(t).contains(fg.nome() + "/" + f)) {
 					f = 0;
 				}
-				if (Integer.parseInt(m.group(2)) != f) {
+				if (fg.forma() != f) {
 					return false;
 				}
 			} else if (n.startsWith("extra_")) {

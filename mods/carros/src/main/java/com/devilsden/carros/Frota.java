@@ -75,6 +75,12 @@ public final class Frota {
 	private Frota() {
 	}
 
+	/** Esquece os carros e as cidades guardados (o mundo novo: DevilsDenCarros.esquecerOMundo; os testes). */
+	static void esquecer() {
+		GUARDADAS.clear();
+		CIDADES.clear();
+	}
+
 	/** Os carros do trecho, sorteados uma vez e guardados. */
 	public static List<Carro> daEstrada(Rodovias rodovias, Trecho t) {
 		if (GUARDADAS.size() > 8192) {
@@ -88,7 +94,7 @@ public final class Frota {
 			// na cidade (07/10/2026): o batido no poste só onde o poste é da rua (NoPoste.conferir) e as motos e as bicicletas
 			// nas calçadas (NaCalcada); os dois precisam das outras ruas (o bairro)
 			NaCalcada.Bairro bairro = NaCalcada.bairro(rodovias, t);
-			NoPoste.conferir(t, bairro, carros);
+			NoPoste.conferir(t, bairro, carros, rodovias.desgaste());
 			NaCalcada.estacionar(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), bairro, reservas, carros);
 			// a ferrovia (M4A1a): as reservas da cancela já vêm nas da rodovia; aqui sai quem ficaria em cima da via (menos o de
 			// rodas no asfalto, na passagem de nível) e o batido no poste que não nasce (NoTrilho)

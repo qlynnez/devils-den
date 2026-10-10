@@ -189,6 +189,14 @@ public final class Quedas {
 
 	/** O mesmo, começando por 'desde' (PELA_CENA no jogo; os testes forçam a saída). */
 	static Plano calcular(Queda q, long mundo, int desde) {
+		return calcular(q, mundo, desde, CenasDosAvioes.ORDEM_DE_SEMPRE);
+	}
+
+	/**
+	 * O mesmo, com a ordem do destroçado dada (M4A2h-d, 10/10/2026): a de sempre no jogo (CenasDosAvioes.tDoPapel); a prova do
+	 * QuedasTest.oErmoNaoMudaComAOrdemDaCidade passa a da cidade (QuedasNaMetropole.ordem).
+	 */
+	static Plano calcular(Queda q, long mundo, int desde, java.util.function.Function<FamiliaDeAviao.Papel, double[]> ordem) {
 		long t0 = System.nanoTime();
 		ChaoDasQuedas chao = new ChaoDasQuedas(q);
 		long semente = Povoados.mistura(q.semente() ^ SAL_CENA);
@@ -213,7 +221,7 @@ public final class Quedas {
 			switch (q.tipo()) {
 				case QUEDA -> {
 					for (int v = 0; v < VEZES && !posto; v++) {
-						posto = CenasDosAvioes.destrocado(m, fi, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, "queda");
+						posto = CenasDosAvioes.destrocado(m, fi, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, "queda", ordem);
 					}
 				}
 				case BARRIGA -> {
@@ -240,7 +248,7 @@ public final class Quedas {
 					: CenasDosAvioes.ficha(m, f, n, ponta, sementeDoAviao, 3, q.raioDoFogo() > 0, Cena.ACIDENTE, -1);
 			boolean tentou = q.tipo() == Tipo.QUEDA && desde == PELA_CENA;
 			for (int v = 0; v < VEZES && !posto && !tentou && desde <= PELO_DESTROCADO; v++) {
-				posto = CenasDosAvioes.destrocado(m, d3, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, DESTROCADO_DE_SAIDA);
+				posto = CenasDosAvioes.destrocado(m, d3, s[0], s[1], d[0], d[1], q.comprimento(), p, Contexto.FORA, DESTROCADO_DE_SAIDA, ordem);
 			}
 			if (!posto) {
 				posto = CenasDasQuedas.soAsPecas(m, d3, q);

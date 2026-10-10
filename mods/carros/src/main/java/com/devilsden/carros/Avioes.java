@@ -379,6 +379,11 @@ public final class Avioes {
 		final List<Fogo> fogos = new ArrayList<>();
 		final Map<String, Integer> recusas = new TreeMap<>();
 		final Map<String, Integer> sorteados = new TreeMap<>();
+		/**
+		 * Os TOMBOS NO CHÃO DO LUGAR (CenasDosAvioes.noChaoDoLugar: a seção solta tombada sobre o degrau) que a mesa ainda paga: sem limite
+		 * no aeroporto, no ermo e na pista de terra; a queda na metrópole põe o teto dela (QuedasNaMetropole.TOMBOS_NO_LUGAR: o custo).
+		 */
+		int tombosDoLugar = Integer.MAX_VALUE;
 
 		Mesa(PlantaDoAeroporto p, long mundo, Function<Predio, Volume> volumes) {
 			this.p = p;
@@ -858,6 +863,16 @@ public final class Avioes {
 		return !q.solida() || q == Peca.ENTULHO;
 	}
 
+	/**
+	 * A célula (x, y, z) fica livre no desenho do prédio de um andar da queda na metrópole (Contexto.andares)? Fora do lote, sim; dentro,
+	 * só no bloco vazio do desenho: ao contrário do hangar esmagado, o ENTULHO do prédio conta (⛑ 10/10/2026, o contrato do
+	 * QuedasNaMetropoleTest: o motor e a roda postos no térreo da parada com as células dentro do entulho dele, a coluna sem o chão de
+	 * verdade).
+	 */
+	static boolean livreNoPredio(Predio p, Volume v, int x, int y, int z) {
+		return !p.contem(x, z) || !v.em(x - p.x0(), y - p.piso(), z - p.z0()).solida();
+	}
+
 	/** O piso do hangar está de pé na coluna (a célula 0 do desenho é sólida)? */
 	static boolean pisoNoHangar(Predio hangar, Volume v, int x, int z) {
 		return !hangar.contem(x, z) || v.em(x - hangar.x0(), 0, z - hangar.z0()).solida();
@@ -895,10 +910,63 @@ public final class Avioes {
 
 	// ============================================================================================ pôr na mesa
 
-	/** Onde o objeto vai: o hangar do avião (e o desenho dele: Volume) ou nenhum, e se pode ficar no pátio (só na fase das posições). */
-	record Contexto(Predio hangar, Volume volume, boolean patio) {
+	/**
+	 * Onde o objeto vai: o hangar do avião (e o desenho dele: Volume) ou nenhum, se pode ficar no pátio (só na fase das posições) e, desde
+	 * o M4A2h-d (10/10/2026; a crítica do plano do M4A2h, 8: "o chão do avião é de duas dimensões" e o Contexto tinha um hangar só), os
+	 * ANDARES dos prédios onde a cena se apoia (a queda na metrópole: a cauda presa na laje cortada de um prédio, o nariz dentro do térreo
+	 * da parada, o rastro no piso de um rasgo, a peça do ar que ficou no prédio). Cada andar abre o lote do prédio para a cena, no nível
+	 * dele (o chão de cada coluna do lote é o do desenho naquele andar: ChaoDosAvioes.em), com o desenho como colisão (o caso do hangar,
+	 * para vários prédios). Sem andares (o aeroporto, o ermo, a pista de terra), o de antes.
+	 */
+	record Contexto(Predio hangar, Volume volume, boolean patio, List<Andar> andares) {
 		static final Contexto FORA = new Contexto(null, null, false);
 		static final Contexto PATIO = new Contexto(null, null, true);
+
+		Contexto(Predio hangar, Volume volume, boolean patio) {
+			this(hangar, volume, patio, List.of());
+		}
+
+		Contexto {
+			andares = List.copyOf(andares);
+		}
+
+		/** O mesmo contexto com mais um andar (o de um prédio que já tem andar fica o de antes). */
+		Contexto com(Andar a) {
+			if (this.andarDe(a.predio()) != null) {
+				return this;
+			}
+			List<Andar> l = new ArrayList<>(this.andares);
+			l.add(a);
+			return new Contexto(this.hangar, this.volume, this.patio, l);
+		}
+
+		/** O andar do prédio (pela semente), ou null. */
+		Andar andarDe(Predio p) {
+			for (Andar a : this.andares) {
+				if (a.predio().semente() == p.semente()) {
+					return a;
+				}
+			}
+			return null;
+		}
+
+		/** O andar do prédio cujo lote tem a coluna (x, z), ou null. */
+		Andar andarEm(int x, int z) {
+			for (Andar a : this.andares) {
+				if (a.predio().contem(x, z)) {
+					return a;
+				}
+			}
+			return null;
+		}
+	}
+
+	/**
+	 * O ANDAR de um prédio onde uma cena se apoia (M4A2h-d, 10/10/2026; a crítica do plano do M4A2h, 8): o prédio, o desenho dele (o Volume
+	 * do Rodovias: cortado pela queda depois da parte b do M4A2h) e o y do mundo do bloco em que a cena se apoia, no máximo (o chão de cada
+	 * coluna do lote é o bloco firme mais alto do desenho até ele; Integer.MAX_VALUE: o alto do que ficou, a laje cortada).
+	 */
+	record Andar(Predio predio, Volume volume, int nivel) {
 	}
 
 	/**
@@ -1094,6 +1162,8 @@ public final class Avioes {
 		if (minhas.isEmpty()) {
 			return "sem_celula";
 		}
+		// o chão no contexto (os andares dos prédios da cena: a queda na metrópole; sem andares, o da mesa)
+		ChaoDosAvioes chao = m.chao.em(ctx);
 		boolean meio = false;
 		for (long ch : minhas) {
 			int x = BlockPos.getX(ch);
@@ -1103,11 +1173,15 @@ public final class Avioes {
 			if (m.ocupadas.contains(ch)) {
 				return "celula_ocupada";
 			}
-			if (m.chao.proibida(x, z, ctx.hangar(), ctx.patio())) {
+			if (chao.proibida(x, z, ctx.hangar(), ctx.patio())) {
 				return "coluna_proibida";
 			}
 			if (ctx.hangar() != null && !livreNoHangar(ctx.hangar(), ctx.volume(), x, y, z)) {
 				return "no_desenho_do_hangar";
+			}
+			Andar andar = ctx.andares().isEmpty() ? null : ctx.andarEm(x, z);
+			if (andar != null && !livreNoPredio(andar.predio(), andar.volume(), x, y, z)) {
+				return "no_desenho_do_predio";
 			}
 		}
 		if (!meio) {
@@ -1146,7 +1220,7 @@ public final class Avioes {
 			}
 		}
 		double[] e = ca.caixa().envelope();
-		for (CaixaAlta o : m.chao.mobilia((int) Math.floor(e[0]) - 1, (int) Math.floor(e[1]) - 1, (int) Math.floor(e[2]) + 1, (int) Math.floor(e[3]) + 1)) {
+		for (CaixaAlta o : chao.mobilia((int) Math.floor(e[0]) - 1, (int) Math.floor(e[1]) - 1, (int) Math.floor(e[2]) + 1, (int) Math.floor(e[3]) + 1)) {
 			if (ca.cruza(o, 0.05)) {
 				return "mobilia";
 			}

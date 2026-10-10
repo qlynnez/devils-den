@@ -3,6 +3,7 @@ package com.devilsden.carros;
 import com.devilsden.ruinas.estrada.Estrada;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.resources.ResourceLocation;
 
 import org.slf4j.Logger;
@@ -23,7 +24,26 @@ public class DevilsDenCarros implements ModInitializer {
 	public void onInitialize() {
 		BlocosCarros.iniciar();
 		Estrada.DEPOIS.add(new Estacionar());
+		// o que depende da chave da queda na metrópole (M4A2h-d, 10/10/2026: a chave é do arquivo do mundo, não da semente): os carros
+		// guardados pela semente da rua, do prédio e da cidade (a Frota e o bairro leem a queda: o NoPoste e o NaCalcada; as vagas, a frente
+		// dos prédios e as paleteiras, o desenho dos prédios, que a queda corta) e os planos do avião da cidade recomeçam a cada mundo aberto;
+		// sem isso, o mundo antigo e o novo da mesma semente, abertos na mesma sessão, trocavam os carros guardados
+		ServerWorldEvents.LOAD.register((servidor, mundo) -> esquecerOMundo());
 		LOGGER.info("[{}] carregado", MOD_ID);
+	}
+
+	/**
+	 * Esquece o que foi guardado e depende da chave da queda na metrópole (a Frota, o bairro, a rotatória, as vagas, a frente dos prédios, as
+	 * paleteiras, os planos do avião da cidade).
+	 */
+	static void esquecerOMundo() {
+		Frota.esquecer();
+		NaCalcada.esquecer();
+		NaRotatoria.esquecer();
+		Vagas.esquecer();
+		NaFrente.esquecer();
+		Paleteiras.esquecer();
+		QuedasNaMetropole.esquecer();
 	}
 
 	public static ResourceLocation id(String caminho) {

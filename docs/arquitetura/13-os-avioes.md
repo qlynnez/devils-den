@@ -1812,4 +1812,151 @@ acréscimos vizinhos (os dois construtores de fora do aeroporto da `Avioes.Mesa`
   novo teste_m4v (a mesma semente): a caixa dele deve mostrar 28 quedas sorteadas, a conta exata do sorteio
   (o `aCaixaDoRoteiroPelaSementeDoJogo` das Ruínas, [[12-os-aeroportos]], "Medido", a junção).
 
+## O avião e os carros da queda na metrópole (M4A2h-d, 10/10/2026: QuedasNaMetropole, ChaoDaMetropole)
+
+O plano da queda é do mod Ruínas ([[08-cidades-e-estradas]], "A queda de avião dentro da metrópole (M4A2h)": a cidade sorteada, o
+caminho, a faixa, os prédios cortados, o núcleo, os montes, o mobiliário forçado); aqui, o AVIÃO que ficou na cidade e os CARROS que a
+queda tirou da rua (o plano do M4A2h, 5.5, com a crítica). ⚑ Tudo é proposta do agente; nada foi visto no jogo. As partes b (os prédios
+cortados) e c (as obras da queda: o núcleo, os montes, o mobiliário) correram em paralelo com esta: os testes daqui rodaram com o
+desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo depois das partes b e c", abaixo).
+
+### Como funciona
+- **O plano do avião** (`QuedasNaMetropole.calcular`, uma vez por cidade com a queda e guardado, o mapa recomeça ao passar de 256): a
+  mesa de fora do aeroporto no chão da metrópole (`ChaoDaMetropole`), a ficha da família, dos tonéis e da ponta da VARIANTE das Ruínas
+  (`QuedaNaMetropole.Plano.variante`: a faixa é o avião), D3, e a do fogo para o que fica dentro dele (`noFogo`: o queimado, a cor
+  desbotada, sem vidro). A cena pelo jeito do plano: os RASANTES (pela grade, pela avenida e a parada no prédio) e o MERGULHO (o nariz
+  cravado; quando a cauda do plano é a de pé, "o que caiu do céu", a cauda para cima: `CenasDasQuedas.cravado` e `caiuDoCeu`, que
+  passaram a ler um `CenasDasQuedas.Lugar`: o do ermo, `doErmo`, e o da cidade, com os pontos de impacto das Ruínas); o que não cabe
+  vai para a SAÍDA (o destroçado na ordem da cidade, e senão só as peças e os miúdos).
+- **A ordem da cidade** (a crítica, 7; `QuedasNaMetropole.ordem`, na escala u: 0 em T, 1 em S): o nariz de 0,92 a 1, contra a última
+  fachada; o pedaço do tonel da asa de 0,8 a 0,95, com as asas que ficaram presas até S; os pedaços de trás de 0,6 a 0,8, CADA UM ATRÁS
+  DO DE ANTES (`VAO_DOS_PEDACOS`: na escala u, os pedaços de um deslize curto se encostavam); a cauda de 0,55 a 0,8 e ATRÁS DO ÚLTIMO
+  PEDAÇO (no deslize curto, a fuselagem passa da faixa dela: a prévia de cima mostrou a cauda no meio dos pedaços), de pé, deitada, ou
+  presa no prédio de alto cortado; os motores JOGADOS PARA A FRENTE, de 0,85 a 1,15, de 6 a 20 do lado deles. As seções soltas deitam com
+  o comprido AO LONGO DA RUA ali (`giroNaRua`: o rumo da rua, a mais larga que comprida de través, e o sorteio do rumo em `GIRO_NA_RUA`
+  do do ermo; sem isso, a asa de fora ficava atravessada na rua e quase nunca cabia). As peças do AR só por um
+  acontecimento do plano (os `Destroco`: a asa de fora e a asa inteira na coluna livre ao pé da fachada onde quebraram; o motor que
+  ficou no prédio, no alto dele); os painéis que caem dos cortes, o rastro no piso de cada rasgo e de cada alto cortado, as peças e os
+  miúdos ao longo da linha. A fuselagem em 2 a 4 pedaços (`PEDACOS`, por família); pela avenida, o partido em S (de 0,75 a 0,95,
+  girados de 3 a 10 graus). O destroçado ganhou a ordem como parâmetro (`CenasDosAvioes.destrocado` com a ordem; a de sempre,
+  `ORDEM_DE_SEMPRE`, no aeroporto e no ermo).
+- **A cauda:** a do plano (as chances das Ruínas, 45/30/25). A de pé e a presa tentam `CAUDA_TENTATIVAS` lugares (a primeira com os
+  profundores; as outras sem eles, soltos ao lado: o grupo inteiro é largo demais para o sulco e o lote), girada até `GIRO_DA_CAUDA` do
+  rumo; a presa pelos 3 pontos de baixo na laje que ficou (o andar do prédio, no contexto), com os 3 apoios a até 0,05 dela
+  (`apoiosNaLaje`). A que não cabe fica deitada (as seções soltas).
+- **O chão** (`ChaoDaMetropole`, filho do `ChaoDosAvioes`; a crítica, 2 e 8): UMA ALTURA POR COLUNA, só onde a conta a sabe:
+  - no NÚCLEO, o topo da conta (`QuedaNaMetropole.Plano.topo`: a parte c escreve o mesmo);
+  - no lote do ARRASADO (a máscara das peças, `naMascara`), o bloco firme mais alto do desenho do prédio (o `Rodovias.volume`, o mesmo da
+    Construcao) a até `ALTO_DO_PISO` acima do piso (o térreo e o entulho; o telhado de pé não é chão);
+  - na RUA, a regra da Estrada pelo Leito (a pista com a laje de meio bloco no greide de meio bloco, sem ela na cobertura, no buraco e na
+    borda esfarelada; a calçada e o canteiro, as do Leito), em meios blocos;
+  - a coluna PROIBIDA tem a altura do que está nela (o OBSTÁCULO): o lote de pé (o desenho; fora da máscara, o teto dele, `tetoDoLote`),
+    o monte (o de baixo mais o `monte` das Ruínas), a árvore morta do canteiro (a regra da Estrada, no estado que a queda deixa), a rua
+    que a conta não dá (o monte da cobertura, a mobília no piso, o trecho destruído, o empate, a explosão: 3 acima do greide); o que a
+    conta não sabe, `ALTO` acima do meio da cidade. Nenhuma célula vai nela, e o desenho que passa por cima não entra no que ela tem.
+  - a MOBÍLIA ALTA (o que nada pode encostar): os blocos da Sinalizacao que nascem (cada um no y dele), as peças dos postes no estado
+    que a queda deixa (`estadoDoPoste`, cada peça no y dela) e o tronco das árvores mortas do canteiro.
+- **Os andares** (a crítica, 8; `Avioes.Contexto` com os `Avioes.Andar`: o prédio, o desenho e o nível): a cena que se apoia num prédio
+  pede o chão no contexto dela (`ChaoDosAvioes.em`): o lote do prédio fica aberto, e o chão de cada coluna é o bloco firme mais alto do
+  desenho até o nível (a cauda presa e o alto cortado, o alto do que ficou; a parada, o térreo; o rasgo, o fundo dele). O `Avioes.confere`
+  confere as células contra o desenho do andar (`livreNoPredio`: ao contrário do hangar esmagado, o entulho conta).
+- **O fogo:** a cena é a do ACIDENTE, e o mod Carros não queima o chão (o chão queimado da cidade é da parte c, com o raio das Ruínas:
+  o teto de 25 das quedas do ermo não vale aqui); o que fica dentro do fogo sai queimado.
+- **O filtro único** (`Estacionar`, a crítica, 11): das listas de antes (a Frota, a rotatória, as vagas, a frente dos prédios, as
+  paleteiras) sai todo veículo com o meio ou uma célula no núcleo, num monte, no voo baixo ou na asa baixa, ou encostado (a FOLGA) no
+  avião ou num jogado (`QuedasNaMetropole.engole`). O `NoPoste` só deixa o carro batido no poste que a queda deixa batido, e o
+  `NaCalcada` não estaciona moto nem bicicleta na calçada que a queda engole.
+- **Os jogados** (o plano, 4.8): dos carros que a queda tirou da Frota, 60% voltam (o sal `0xCA77_0019`): o que estava a até 12 de S,
+  empurrado na frente do nariz (de 0 a 4); os outros, jogados de lado (de 2 a 10 além da faixa da fuselagem, do lado de onde estavam),
+  girados de 30 a 150 graus; capotados 35%, de lado 35% e na diagonal 15% (de lado, sem o apoio), de rodas 15%, com os amassados
+  pesados; o ônibus tombado. Dentro do fogo, o QUEIMADO BARATO (sem arte nova: a cor desbotada pelo calor, a ferrugem 3, sem vidro, sem
+  pneu), decidido pelo lugar onde ele fica. Cada um tenta 6 lugares; nunca no núcleo nem num monte; o que não cabe some debaixo do
+  entulho (no mergulho sem deslize, todos).
+- **Os montes de meio cobrir** (como os do ermo): em volta das seções soltas, das peças e do nariz meio coberto (40%), na célula de cima
+  do núcleo; de entulho em metade das quedas, do chão do bioma na outra, o chão queimado no núcleo queimado (o sal `0xCA77_001A`).
+- **No mundo:** o `Estacionar` pede o chunk (`QuedasNaMetropole.perto`), tira os de antes, soma o avião aos aviões (o mesmo laço), põe os
+  jogados depois das paleteiras e os montes por último. Sem a queda perto, nada muda (os hashes de antes).
+- **Os sais:** `0xCA77_0018` (a cena), `0xCA77_0019` (os jogados) e `0xCA77_001A` (os montes), dos livres do Carros.
+- **A chave e o que fica guardado:** a chave da queda é do arquivo do mundo, não da semente, e a Frota e o bairro guardados passaram a ler
+  a queda (o `NoPoste` e o `NaCalcada`), e o desenho dos prédios que a queda corta muda as vagas, a frente dos prédios e as paleteiras:
+  o `DevilsDenCarros` esquece os carros guardados pela semente (a Frota, o bairro, a rotatória, as vagas, a frente dos prédios, as
+  paleteiras) e os planos do avião da cidade a cada mundo aberto (`esquecerOMundo`, no LOAD); sem isso, o mundo antigo e o novo da mesma
+  semente, abertos na mesma sessão, trocavam os carros guardados. O QuedasNaMetropoleTest esquece o mesmo antes e depois (o mundo 11 sem
+  a chave das outras classes).
+- **O ermo:** o `Quedas.calcular` ganhou a ordem do destroçado como parâmetro (a de sempre no jogo; a prova do teste 8 passa a da
+  cidade).
+- **O que esta parte acrescentou na API da parte a** (`QuedaNaMetropole.Plano`, o menor possível): `naMascara` (a máscara das peças sem
+  a faixa) e `campoDoMergulho` (o campo do mergulho para a cena).
+- **O custo** (o plano, 4.9: 150 ms por queda): ⛑ 10/10/2026, a primeira medida deu ~900 ms na mediana, e o perfil (o JFR) achou: o tombo
+  das seções soltas sobre o degrau em todo lugar sem chão plano (agora um por seção e até `TOMBOS_DA_CENA` por queda, e o teto da mesa,
+  `TOMBOS_NO_LUGAR`, que o aeroporto e o ermo não têm), as faces e os nomes dos grupos lidos no JSON a cada desenho (o `DesenhoDoModelo`
+  guarda os dois: a mesma resposta), a Frota de toda rua da extensão (agora só a das ruas perto de um chunk que engole) e o desenho de
+  todo lote em volta (o teto do lote fora da máscara).
+
+### Medido (na conta, 10/10/2026: o QuedasNaMetropoleTest, o mundo 11 das Ruínas com a chave, sem as partes b e c)
+No mundo 11 do relevo de mentira das Ruínas (o do HashDeAntes: os povoados com os vulcões, o Rodovias de verdade) com a CHAVE (toda
+metrópole com a queda: 115 quedas, de todos os jeitos e famílias). Os números de antes da parte b (o desenho dos prédios sem o corte) e da
+c (sem as obras).
+- **Os jeitos:** 90 rasantes postos pela cena (pela grade 42, pela avenida 40, a parada no prédio 8); o mergulho, 3 (o nariz cravado 2, a
+  cauda para cima 1); a saída, 22 (o destroçado 2, só as peças 20: quase todas mergulhos, o nariz sem o resto).
+- **As seções:** nos 90 rasantes, 491 postas de 1.272 pedidas; por papel (e em quantas quedas): o nariz 79 (79), os tonéis 174 (84), o
+  tonel da asa 25 (25), os motores 140 (83), a cauda 17 (17), a deriva 8 (8), os profundores 34 (24), a asa de fora 12 (11), a de dentro
+  2 (2). ⚠ As asas quase nunca cabem: sem a parte b, a faixa delas (os lotes arrasados) ainda tem os telhados, que não são chão.
+- **O contrato:** 95 quedas com seções, 2.318 objetos (as seções, as peças e os jogados): um dono por célula, o bloco do meio, nenhuma
+  listra, nada encostado, o ponto mais baixo de cada grupo a até 0,03 do chão de verdade (o tirado no teste, sem o ChaoDaMetropole) e a
+  face de baixo a até 0,85; nenhuma célula dentro de bloco sólido de prédio de pé (479 objetos com o meio num lote).
+- **A cauda** (a do plano → a posta): a deitada, 19 deitadas e 28 sem lugar; a de pé, 2 de pé, 14 deitadas e 33 sem lugar; a presa, 0
+  presas, 7 deitadas e 12 sem lugar (sem a laje cortada da parte b).
+- **A ordem da cidade:** 133 motores do chão de 0,85 a 1,15 (a folga: a busca da seção solta, 11 blocos, na escala do deslize); 7 caudas
+  do chão na faixa ou atrás da fuselagem; nenhuma seção do chão antes de T; 18 seções e 17 peças do ar, cada uma a até a busca (5) do
+  ponto onde o acontecimento dela a deixa cair. A prova (a ordem do destroçado de sempre, nas 15 primeiras quedas) reprova.
+- **Os jogados:** 57 dos 387 carros tirados (60% voltam; os outros não acham lugar: 1.244 recusas "jogado_sem_chao"); capotados 17, de
+  lado 35 (com a diagonal), de rodas 5 (as chances do plano, a 3 desvios); 7 queimados, todos dentro do fogo.
+- **O filtro único:** em 10 quedas (8.713 chunks), 8.386 veículos de antes; 197 no caminho sem o filtro (48 debaixo da asa baixa), os
+  197 tirados.
+- **O resto do mundo igual:** 3 metrópoles sem a queda (771 chunks) sem plano nem filtro; o `FrotaSemAQuedaTest` e o `AvioesDeAntesTest`
+  com os hashes de antes; o ermo com o hash de antes (0xC8EF658C126AC1E1) e 935 de 940 na cena do tipo, e com a ordem da cidade, 20 de 20
+  destroçados mudam (a prova do `oErmoNaoMudaComAOrdemDaCidade`).
+- **A ordem dos chunks:** 3.181 chunks iguais (625 coisas postas) numa instância nova do mundo, com os chunks embaralhados; a conta dá o
+  mesmo duas vezes (o `oCusto` confere).
+- **A faixa é o avião:** os 115 aviões com a família, os tonéis e a ponta da variante das Ruínas; a tabela da `FaixaDoAviao` contra o
+  desenho (±0,5) bate, menos a deriva do jato_medio ("O que o dono decide").
+- **O custo** (o teto do plano, 4.9: 150 ms por queda; a máquina carregada pelas outras partes, o tempo de CPU do Windows em passos de
+  15,6 ms; seis rodadas): o plano do avião, de 78 a 109 ms de CPU na mediana (p90 de 172 a 266, o maior ~375 a 453) com o que o mundo
+  faz de todo jeito já feito; a primeira conta (fria: a Frota das ruas, os desenhos dos prédios, a sinalização), de 141 a 203 ms de CPU
+  (o relógio, de 145 a 232); por fase, a mediana no relógio: a cena ~110 a 145 (a cauda ~33, a
+  fuselagem ~34 a 46, as peças ~10), os jogados ~19 a 27, o chão ~8 a 12. Cada chunk depois do plano, ~0,005 ms; o chunk que monta o
+  plano, ~175 ms (uma vez por cidade com a queda).
+
+### O que rodar de novo depois das partes b e c
+- **Com a parte b (os prédios cortados):** o `QuedasNaMetropoleTest` inteiro. O chão do arrasado passa a ser o do térreo de verdade (hoje,
+  quase sempre o telhado de pé, que a regra do `ALTO_DO_PISO` recusa), a cauda presa passa a achar a laje cortada (hoje, nenhuma presa),
+  a parada acha o térreo aberto (hoje, o nariz fica na frente da fachada: "metropole_nariz_fora_do_terreo") e o rastro do rasgo, o piso
+  dele. O contrato, a "nenhuma célula dentro de prédio de pé" (que hoje pula o núcleo: vazio no desenho cortado), a cauda (as presas
+  devem passar de 0) e o custo.
+- **Com a parte c (as obras):** a mobília do `ChaoDaMetropole` (o objeto caído e a estrutura do queimado da Sinalizacao: hoje, as caixas
+  do objeto de pé; o toco da árvore, a caixa da inteira) e os montes (a altura que a parte c põe); o `NoPoste` e o `NaCalcada` com o
+  mobiliário dela; e, no jogo, o roteiro da parte e.
+
+### O que o dono decide
+- Os números da cena (a ordem da cidade, quantos pedaços, os jogados: quantos voltam, as poses, o queimado) são os do plano do M4A2h
+  (4.7 e 4.8, propostas do agente); a foto decide.
+- **A trava de coerência** (10/10/2026, o teste 4: a tabela da `FaixaDoAviao` contra os modelos das famílias): o topo da deriva do
+  jato_medio é 7,93 na tabela (a altura nominal de 11,8 m menos o eixo) e 7,33 no desenho (11,2 m); a deriva do jato_largo passa 3,25 m do
+  fim do cone (o comprimento da tabela, 55, 61,5 e 68, é o da fuselagem; com a deriva, 58,3, 64,8 e 71,3). As duas são da tabela da
+  parte a (as Ruínas); o teste aceita só a primeira, reportada, e reprova quando ela sumir. O dono (ou a integração) decide qual vale.
+
+### Onde quebra, e como se percebe
+- **Um pedaço do avião dentro da laje da calçada, de um monte ou de um prédio de pé:** a coluna proibida perdeu o OBSTÁCULO (a altura
+  do que está nela); o contrato do `QuedasNaMetropoleTest` pega ("entra no chão", com a coluna e o chão dela).
+- **Uma célula do avião dentro do entulho do térreo:** o `livreNoPredio` do `Avioes.confere` voltou a deixar o entulho livre; o contrato
+  pega.
+- **Um carro de antes debaixo da asa ou dentro do sulco:** o filtro único saiu do `Estacionar` ou a zona mudou nas Ruínas; o
+  `nenhumCarroDeAntesNaFaixa` pega (a prova: o filtro desligado acha os carros).
+- **O motor atrás da cauda, a cauda na frente do nariz:** a ordem da cidade voltou a ser a do destroçado de sempre (o `tDoPapel`); o
+  `aOrdemDaCidade` pega (a prova é essa troca).
+- **O ermo ou uma cidade sem a queda mudou:** o `QuedasTest.oErmoNaoMudaComAOrdemDaCidade` e o `osPlanosDoErmoSaoOsDeAntes` (o hash de
+  antes), o `FrotaSemAQuedaTest` e o `asCidadesSemAQuedaNaoMudam` pegam.
+- **O plano ficou caro:** o `oCusto` (a CPU, o menor de duas contas) passa do teto de 150 ms.
+
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]
