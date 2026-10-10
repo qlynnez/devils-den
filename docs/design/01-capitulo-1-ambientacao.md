@@ -499,6 +499,45 @@ principal é maior e recusa um pouco mais de lugar, e os mesmos 41% dão ~1 qued
 teste): ainda "~170" na média, e a chance ficou 41%. Para o 170 de novo, 42% (~169) ([[../arquitetura/12-os-aeroportos]], "O que o
 dono decide" das quedas).
 
+## A queda de avião dentro das metrópoles (pedido do dono, 10/10/2026)
+
+O agente mandou a prancha final das quedas (`docs/design/fotos/m4a2f/prancha-m4a2f-quedas.png`) e disse que, no chão do jogo, os
+aviões grandes (o turbo-hélice e o jato largo) ainda achavam lugar menos que os outros, perguntando se ajustava a busca de lugar
+deles. O dono (ditado, 10/10/2026):
+
+> "Quando essa questão dos aviões grandes, em que eles não acham um lugar para cair, já que a gente está tendo esse problema, eu
+> também tinha uma outra ideia: a gente simula a queda de um avião dentro das grandes cidades. Vamos otimizar isso, fazer as duas
+> ideias juntas e resolver esse problema."
+>
+> "Assim, eu quero que você, já que é um evento raro mesmo, pegue e crie uma a cada 70 cidades. Quando o jogador andar, ele vai
+> encontrar isso que eu estou falando: as cidades maiores, as metrópoles. Uma a cada 70 cidades vai estar muito destruída por conta
+> da queda de um avião que acabou caindo nessa cidade, destruindo prédios e ruas. Vai ser realmente uma catástrofe."
+>
+> "Eu quero que você gere um novo algoritmo, gere um novo mod, se necessário, para fazer essa simulação: quando a cidade já está de
+> pé, simular realmente o avião caindo, levando tudo com ele e destruindo esse cenário."
+>
+> "Como eu disse, já que já é um evento raro um avião grande aparecer, a gente vai continuar lidando com essa raridade. Então, como
+> eu falei, uma a cada 70 cidades das metrópoles das maiores vai ter a chance de um avião simplesmente passar rasgado e quebrar tudo
+> no caminho dele."
+>
+> "Eu admito que, olhando para o mapa (que eu nem tenho mais acesso nesse chat porque já faz um tempo), eu não sei se 70 cidades, 70
+> metrópoles das maiores, é muita coisa ou é pouca coisa. Então, a gente vai ter que ver como é que fica essa questão, porque, se for
+> também para nunca aparecer, também não faz sentido. Talvez faça mais sentido a gente abaixar o número de metrópoles para que se
+> torne um evento mais comum dentro do jogo. A ideia é que seja um evento raro, mas que o jogador consiga encontrar."
+>
+> "Acho que a ideia seria isso: em vez de a gente ajustar a busca de lugar para os grandes, a gente pode sugerir esse evento raro no
+> mapa, em que os grandes são gerados dentro das próprias cidades mesmo."
+>
+> "Aí, sim, depois desse ajuste final do M4A2, aí a gente pode partir finalmente para o M4A3, tá?"
+
+O agente mediu (os mundos de teste de 98 × 98 km: ~98 metrópoles cada, 37 das maiores, as de metrô) e perguntou a frequência e o
+ermo (as opções que o dono escolheu, 10/10/2026):
+- **A frequência:** **"1 em 20 metrópoles"** (a opção: ~5 por mundo de teste; quem visitar 15 metrópoles tem ~55% de chance de
+  achar uma: rara, mas encontrável). As outras opções eram 1 em 10, 1 em 70 das maiores (~8% para quem visitar 15) e 1 em 70 de
+  todas (~20%).
+- **O ermo:** **"Continuam no ermo"** (a opção: o ermo fica como está, com os grandes que acham lugar, e a queda na metrópole entra
+  a mais).
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
