@@ -18,9 +18,11 @@
 # "chao_assento", o "chao_volta" e o "chao_degrau", a beira e a volta de cada assento, e o corte e o aterro de cada achada nas células
 # do gerador: o "maior_nos_cantos", um piso, e o "teto_por_coluna", e os dois de cada pedaço, o "assento", a "volta" e o "campo", com
 # o "teto_da_regra", 4, 6 e 3). O ESPERADO: nenhum pedaço acima do da regra, e 28 SORTEADAS NA CAIXA, NEM MAIS NEM MENOS (a conta
-# exata do sorteio desta semente, 10/10/2026, que acerta as 14 do ermo que o jogo mediu no teste_m4t com a chance do estudo: 27 no
-# ermo, o teco-teco 13, o jato médio 4, o bimotor 3, o jato regional 3, o turbo-hélice 2, o largo 2; a queda inteira 12, o nariz 10, a
-# cauda 3, a barriga 2; e a H1 de antes, o jato regional; outro número é a trava de coerência); as achadas dependem do chão do jogo:
+# exata do sorteio desta semente, 10/10/2026, no repositório: o aCaixaDoRoteiroPelaSementeDoJogo do QuedasDoMundoTest, mods/ruinas,
+# que refaz o sal dos vulcões da semente pelo ruído do jogo e acerta o que o jogo já mediu nela, a caldeira do vulcão em (-967, 934),
+# as 14 do ermo do teste_m4t com a chance do estudo e as caudas das fotos do teste_m4u: 27 no ermo, o teco-teco 13, o jato médio 4, o
+# bimotor 3, o jato regional 3, o turbo-hélice 2, o largo 2; a queda inteira 12, o nariz 10, a cauda 3, a barriga 2; e a H1 de antes,
+# o jato regional; outro número é a trava de coerência); as achadas dependem do chão do jogo:
 # ~23 a ~25 no ermo (~23 com os 86% do ermo do teste_m4t, ~25 com os 93,6% dos mundos de relevo dos testes; a 2 desvios, de ~20 a 27:
 # dentro disso é o chão, não a trava), 1 a cada ~170 a ~190 km² (as 64 células da caixa, 4.295 km²); a H1 ficou sem lugar no teste_m4t
 # (18 lugares recusados pela ruína). E saida/m4a2fg_pistas/pistas_contagem.json.

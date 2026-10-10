@@ -4,6 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -43,6 +47,16 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.povoado.Terminais;
 import com.devilsden.terra.vulcao.Vulcoes;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 
 /**
  * AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (M4A2f, 09/10/2026; QuedasDoMundo; o plano do M4A2, 5 e 8.3, a crítica, 7 e 19, e o estudo da
@@ -78,6 +92,8 @@ import com.devilsden.terra.vulcao.Vulcoes;
  *   no relevo (aRegraDosAssentosAchaLugarParaTodoPorte, com o chão suave e a regra do estudo ao lado, impressos); os três mundos de
  *   novo no chão suave (osMundosNoChaoSuave: as contagens e o longe de tudo, impressos ao lado);
  * - as sorteadas de uma caixa (o /dd aviao quedas: as mesmas achadas da conta do mundo) e o custo da caixa de raio 32.000;
+ * - a caixa do roteiro m4a2-fg pela semente do jogo (desde 10/10/2026, aCaixaDoRoteiroPelaSementeDoJogo: a semente 20261003, o sal
+ *   refeito do ruído do jogo; o vulcão e as sorteadas que o jogo mediu, e as 28 sorteadas que o roteiro espera);
  * - a ordem dos chunks não muda nada (outra instância, os chunks embaralhados);
  * - as contagens por mundo e o custo (impressos: docs/arquitetura/12-os-aeroportos.md).
  * Cada conferência tem a prova de que sabe falhar (o dado estragado de propósito, no fim de cada teste).
@@ -972,6 +988,8 @@ class QuedasDoMundoTest {
 		int conferidas = 0;
 		int abertas = 0;
 		double angulo = 0;
+		// a mais torta: a distância da cabeceira e o lado
+		double[] maisTorta = new double[2];
 		int[] pousando = new int[2];
 		for (Mundo w : MUNDOS) {
 			for (Queda q : w.todas()) {
@@ -1000,7 +1018,12 @@ class QuedasDoMundoTest {
 					|| foraDoCone(daCabeceira, v)) {
 				p.add(String.format(Locale.ROOT, "%s: o destroço principal a %.0f da cabeceira e %.0f do eixo", q, daCabeceira, v));
 			}
-			angulo = Math.max(angulo, Math.toDegrees(Math.atan2(Math.abs(v), daCabeceira)));
+			double esteAngulo = Math.toDegrees(Math.atan2(Math.abs(v), daCabeceira));
+			if (esteAngulo > angulo) {
+				angulo = esteAngulo;
+				maisTorta[0] = daCabeceira;
+				maisTorta[1] = v;
+			}
 			// além da faixa do estudo (as tentativas depois das NA_LINHA primeiras: a faixa aberta)
 			abertas += daCabeceira > QuedasDoMundo.LONGE_DA_CABECEIRA + 1 || Math.abs(v) > QuedasDoMundo.LATERAL + 1 ? 1 : 0;
 			double[] d = q.direcao();
@@ -1009,8 +1032,9 @@ class QuedasDoMundoTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a aproximação: %d conferidas com a planta; a menor distância ao alcance da planta %.1f (o exigido 16); "
 				+ "pousando %d, decolando %d; %d de %d além da faixa do estudo (a faixa aberta, depois das %d primeiras tentativas); o mais torto a %.1f graus "
-				+ "do eixo (o canto da faixa do estudo, %.1f)%n", conferidas, menor[0], pousando[0], pousando[1], abertas, APROXIMACAO.size(),
-				QuedasDoMundo.NA_LINHA, angulo, Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL, QuedasDoMundo.PERTO_DA_CABECEIRA)));
+				+ "do eixo, a %.0f da cabeceira e %.0f de lado (o canto da faixa do estudo, %.1f)%n", conferidas, menor[0], pousando[0], pousando[1], abertas,
+				APROXIMACAO.size(), QuedasDoMundo.NA_LINHA, angulo, maisTorta[0], Math.abs(maisTorta[1]),
+				Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL, QuedasDoMundo.PERTO_DA_CABECEIRA)));
 		assertTrue(p.isEmpty(), p.size() + " problemas: " + p.subList(0, Math.min(10, p.size())));
 		assertTrue(angulo <= Math.toDegrees(Math.atan2(QuedasDoMundo.LATERAL + 1, QuedasDoMundo.PERTO_DA_CABECEIRA - 1)), "o mais torto: " + angulo);
 		// a prova do cone (⛑ 09/10/2026, a revisão): a faixa aberta da primeira versão (±600 em qualquer distância) punha o destroço a 400
@@ -2789,6 +2813,200 @@ class QuedasDoMundoTest {
 		System.out.printf(Locale.ROOT, "[medida] o /dd aviao quedas 32000 ... corte: nas células, %d medidas (%.0f s no jogo), o piso %.0f e o teto %.0f; a cada 8 (a "
 				+ "primeira versão), %d medidas (%.0f s), o maior %.0f%n", nasCelulas, nasCelulas * 0.002, piso, teto, medidasACada8, medidasACada8 * 0.002, aCada8);
 		assertTrue(piso <= teto, "o piso " + piso + " e o teto " + teto);
+	}
+
+	// ============================================================================================== a caixa do roteiro
+
+	/** A semente do mundo dos roteiros das quedas (o teste_m4s, o teste_m4t, o teste_m4u e o teste_m4v do roteiro m4a2-fg). */
+	static final long SEMENTE_DO_ROTEIRO = 20261003L;
+	/** O raio da caixa do roteiro: o /dd aviao quedas 32000 na origem (o "dd ir 0 0" antes dele). */
+	static final int RAIO_DA_CAIXA_DO_ROTEIRO = 32000;
+	/**
+	 * O que o jogo mediu na caixa do roteiro com a chance do estudo (09/10/2026, o teste_m4t; a "Medido no jogo" do doc 12): as 14 sorteadas
+	 * do ermo, por porte, e a H1 (sem lugar no jogo).
+	 */
+	static final Map<String, Integer> ERMO_DO_TESTE_M4T = new TreeMap<>(Map.of("teco_teco", 8, "bimotor", 2, "turboelice_regional", 2, "jato_regional", 1,
+			"jato_medio", 1));
+	static final List<String> H1_DO_TESTE_M4T = List.of("jato_regional");
+	/**
+	 * O que o roteiro m4a2-fg espera na caixa com a CHANCE_ERMO (o "28 SORTEADAS NA CAIXA" dele e do doc 12, "Medido", a junção): 27 no
+	 * ermo e a H1. Mudou a chance ou o sorteio, mudam os três juntos.
+	 */
+	static final int ERMO_DO_ROTEIRO = 27;
+	static final int SORTEADAS_DO_ROTEIRO = 28;
+
+	/**
+	 * O sal dos vulcões do mundo da 'semente', pela conta do jogo (o 1.20.1: o RandomState e o Noises.instantiate): o algoritmo do
+	 * noise_settings devilsden_terra:ermo (o Xoroshiro: sem o legacy_random_source), o fromHashOf do nome do ruído devilsden_terra:vulcao
+	 * (o SalDosVulcoes.RUIDO), o NormalNoise com os parâmetros do vulcao.json (normalNoise) e as três amostras do Vulcoes.salDoRuido (a
+	 * conta do SalDosVulcoes). Os dois JSON são lidos do mod Terra: o que mudar lá muda aqui.
+	 */
+	static long salDoJogo(long semente) throws IOException {
+		Path worldgen = Path.of("../terra/src/main/resources/data/devilsden_terra/worldgen");
+		JsonObject terreno = JsonParser.parseString(Files.readString(worldgen.resolve("noise_settings/ermo.json"), StandardCharsets.UTF_8)).getAsJsonObject();
+		JsonObject ruido = JsonParser.parseString(Files.readString(worldgen.resolve("noise/vulcao.json"), StandardCharsets.UTF_8)).getAsJsonObject();
+		WorldgenRandom.Algorithm algoritmo = terreno.get("legacy_random_source").getAsBoolean() ? WorldgenRandom.Algorithm.LEGACY
+				: WorldgenRandom.Algorithm.XOROSHIRO;
+		JsonArray a = ruido.getAsJsonArray("amplitudes");
+		double[] amplitudes = new double[a.size()];
+		for (int i = 0; i < amplitudes.length; i++) {
+			amplitudes[i] = a.get(i).getAsDouble();
+		}
+		RandomSource gerador = algoritmo.newInstance(semente).forkPositional().fromHashOf(new ResourceLocation("devilsden_terra", "vulcao"));
+		return Vulcoes.salDoRuido(normalNoise(gerador, ruido.get("firstOctave").getAsInt(), amplitudes));
+	}
+
+	/** O fator da entrada da segunda amostra do NormalNoise do 1.20.1 (o INPUT_FACTOR dele). */
+	static final double ENTRADA_DO_NORMAL_NOISE = 1.0181268882175227;
+
+	/**
+	 * O NormalNoise.create do 1.20.1, pelos PerlinNoise do jogo: dois PerlinNoise.create do mesmo gerador, a segunda amostra com a entrada
+	 * vezes ENTRADA_DO_NORMAL_NOISE, e a soma vezes 1/6 sobre o desvio esperado, 0,1 × (1 + 1 / (k − j + 1)), j e k a primeira e a última
+	 * oitava de amplitude não nula, como no construtor dele. Refeito aqui porque o NormalNoise.NoiseParameters pede o Bootstrap do jogo (os
+	 * registros), que os testes não têm. A prova de que a conta é a do jogo: o aCaixaDoRoteiroPelaSementeDoJogo (o vulcão e as sorteadas
+	 * que o jogo mediu).
+	 */
+	static Vulcoes.Ruido normalNoise(RandomSource gerador, int primeiraOitava, double[] amplitudes) {
+		PerlinNoise primeiro = PerlinNoise.create(gerador, primeiraOitava, new DoubleArrayList(amplitudes));
+		PerlinNoise segundo = PerlinNoise.create(gerador, primeiraOitava, new DoubleArrayList(amplitudes));
+		int menor = Integer.MAX_VALUE;
+		int maior = Integer.MIN_VALUE;
+		for (int i = 0; i < amplitudes.length; i++) {
+			if (amplitudes[i] != 0.0) {
+				menor = Math.min(menor, i);
+				maior = Math.max(maior, i);
+			}
+		}
+		double fator = 0.16666666666666666 / (0.1 * (1.0 + 1.0 / (maior - menor + 1)));
+		return (x, y, z) -> (primeiro.getValue(x, y, z) + segundo.getValue(x * ENTRADA_DO_NORMAL_NOISE, y * ENTRADA_DO_NORMAL_NOISE,
+				z * ENTRADA_DO_NORMAL_NOISE)) * fator;
+	}
+
+	/** O mundo de uma semente pelas contas do jogo (as do Rodovias.de: o SalDosPovoados e os centrosDosVulcoes), no chão de relevo. */
+	private record MundoDaSemente(long sal, Povoados povoados, QuedasDoMundo quedas, AtomicLong medidas, AtomicLong dasPistas) {
+	}
+
+	static MundoDaSemente mundoDaSemente(long semente) throws IOException {
+		long sal = salDoJogo(semente);
+		Povoados p = povoados(sal);
+		Ferrovias.Vulcoes v = (x0, z0, x1, z1) -> Rodovias.centrosDosVulcoes(sal, x0, z0, x1, z1);
+		Ferrovias f = new Ferrovias(p, QuedasDoMundoTest::chao, v);
+		Aeroportos a = new Aeroportos(p, f, v);
+		AtomicLong medidas = new AtomicLong();
+		AtomicLong dasPistas = new AtomicLong();
+		Greide g = new Greide((x, z) -> {
+			medidas.incrementAndGet();
+			return chao(x, z);
+		});
+		Pistas pi = new Pistas(p, f, a, v, (x, z) -> {
+			dasPistas.incrementAndGet();
+			return chao(x, z);
+		});
+		return new MundoDaSemente(sal, p, new QuedasDoMundo(p, f, a, v, g, new Desgaste(p), pi), medidas, dasPistas);
+	}
+
+	/** As sorteadas do ermo da caixa com o dado da célula abaixo de 'chance' (as que a chance de antes sorteava), por porte. */
+	static Map<String, Integer> doErmoAbaixoDe(MundoDaSemente w, List<QuedasDoMundo.Sorteada> caixa, double chance) {
+		Map<String, Integer> portes = new TreeMap<>();
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.onde() == Onde.ERMO && dadoDaCelula(w.povoados(), Math.floorDiv(so.x(), QuedasDoMundo.CELULA_ERMO),
+					Math.floorDiv(so.z(), QuedasDoMundo.CELULA_ERMO)) < chance) {
+				portes.merge(so.porte(), 1, Integer::sum);
+			}
+		}
+		return portes;
+	}
+
+	/** Os portes das H1 sorteadas da caixa, em ordem. */
+	static List<String> h1DaCaixa(List<QuedasDoMundo.Sorteada> caixa) {
+		return caixa.stream().filter(so -> so.onde() == Onde.APROXIMACAO).map(QuedasDoMundo.Sorteada::porte).sorted().toList();
+	}
+
+	/** "CAUDA jato_medio": o tipo e o porte da sorteada do ermo da célula do ponto (x, z) da caixa ("nada": nenhuma). */
+	static String daCelulaDoPonto(List<QuedasDoMundo.Sorteada> caixa, int x, int z) {
+		int cx = Math.floorDiv(x, QuedasDoMundo.CELULA_ERMO);
+		int cz = Math.floorDiv(z, QuedasDoMundo.CELULA_ERMO);
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.onde() == Onde.ERMO && Math.floorDiv(so.x(), QuedasDoMundo.CELULA_ERMO) == cx && Math.floorDiv(so.z(), QuedasDoMundo.CELULA_ERMO) == cz) {
+				return so.tipo() + " " + so.porte();
+			}
+		}
+		return "nada";
+	}
+
+	/**
+	 * A CAIXA DO ROTEIRO PELA SEMENTE DO JOGO (10/10/2026, a revisão da junção das quantidades do dono com os retoques: o 28 do roteiro
+	 * m4a2-fg vinha de uma conta à mão, fora do repositório). O /dd aviao quedas 32000 na origem do mundo da semente 20261003 (o do
+	 * teste_m4t, do teste_m4u e do teste_m4v), pelo sal que o jogo tira dessa semente (salDoJogo) e as contas de sempre, no chão de
+	 * relevo. O SORTEIO (a H1 de cada aeroporto e a H2 de cada célula com o meio na caixa) não depende do chão, e o jogo o mediu: a
+	 * caldeira do vulcão desta semente em (-967, 934) (03/10/2026, a lição semente-no-terreno-vem-de-um-ruido); no teste_m4t (09/10/2026,
+	 * a chance do estudo), 14 sorteadas no ermo (o teco-teco 8, o bimotor 2, o turbo-hélice 2, o jato regional 1 e o médio 1) e a H1 (o
+	 * jato regional); no teste_m4u, a cauda de pé do jato regional em (-22.972, 2.322) e a do jato médio em (1.620, -1.620). Conferido
+	 * isso pelo dado das células (abaixo de 13%), o que o roteiro espera com a CHANCE_ERMO: 27 sorteadas no ermo e a H1, 28 na caixa. As
+	 * achadas e o custo dependem do chão (impressos: na conta do relevo e no jogo). A prova: a semente seguinte não dá a caixa do jogo.
+	 */
+	@Test
+	void aCaixaDoRoteiroPelaSementeDoJogo() throws IOException {
+		int r = RAIO_DA_CAIXA_DO_ROTEIRO;
+		MundoDaSemente w = mundoDaSemente(SEMENTE_DO_ROTEIRO);
+		Vulcoes.Centro vulcao = Vulcoes.centro(w.sal(), -967, 934);
+		assertEquals("-967, 934", vulcao.x() + ", " + vulcao.z(), "o vulcão da semente " + SEMENTE_DO_ROTEIRO + " (a caldeira medida no jogo)");
+		long t0 = System.nanoTime();
+		List<QuedasDoMundo.Sorteada> caixa = w.quedas().sorteadasNaCaixa(-r, -r, r, r);
+		double segundos = (System.nanoTime() - t0) / 1e9;
+		long dasQuedas = w.medidas().get();
+		long dasPistas = w.dasPistas().get();
+		// o que o jogo mediu (a chance do estudo): a prova de que a conta do sal e do sorteio é a do jogo
+		Map<String, Integer> doEstudo = doErmoAbaixoDe(w, caixa, CHANCE_DO_ESTUDO);
+		assertEquals(ERMO_DO_TESTE_M4T, doEstudo, "as sorteadas do ermo com a chance do estudo (o jogo, o teste_m4t)");
+		assertEquals(H1_DO_TESTE_M4T, h1DaCaixa(caixa), "a H1 da caixa (o jogo, o teste_m4t)");
+		assertEquals("CAUDA jato_regional", daCelulaDoPonto(caixa, -22972, 2322), "a cauda de pé das fotos do teste_m4u em (-22.972, 2.322)");
+		assertEquals("CAUDA jato_medio", daCelulaDoPonto(caixa, 1620, -1620), "a cauda de pé das fotos do teste_m4u em (1.620, -1.620)");
+		// o que o roteiro espera (a CHANCE_ERMO)
+		Map<String, Integer> portes = new TreeMap<>();
+		Map<String, Integer> tipos = new TreeMap<>();
+		List<String> semLugar = new ArrayList<>();
+		int ermo = 0;
+		int achadasNoErmo = 0;
+		int jatos = 0;
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.onde() != Onde.ERMO) {
+				continue;
+			}
+			ermo++;
+			achadasNoErmo += so.achada() ? 1 : 0;
+			jatos += so.porte().startsWith("jato") ? 1 : 0;
+			portes.merge(so.porte(), 1, Integer::sum);
+			tipos.merge(so.tipo().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+			if (!so.achada()) {
+				semLugar.add(String.format(Locale.ROOT, "%s %s da célula (%d, %d)", so.tipo(), so.porte(), Math.floorDiv(so.x(), QuedasDoMundo.CELULA_ERMO),
+						Math.floorDiv(so.z(), QuedasDoMundo.CELULA_ERMO)));
+			}
+		}
+		long achadasH1 = caixa.stream().filter(so -> so.onde() == Onde.APROXIMACAO && so.achada()).count();
+		// o "corte" (o corteNasCelulas de cada achada)
+		long antes = w.medidas().get();
+		for (QuedasDoMundo.Sorteada so : caixa) {
+			if (so.achada()) {
+				w.quedas().corteNasCelulas(so.queda());
+			}
+		}
+		long doCorte = w.medidas().get() - antes;
+		System.out.printf(Locale.ROOT, "[medida] a caixa do roteiro (o /dd aviao quedas %d na origem do mundo da semente %d, o sal %d; a caldeira em (%d, %d)): "
+				+ "com a chance do estudo, no ermo %s (o jogo, o teste_m4t: %s) e a H1 %s; com a chance %.0f%%, %d sorteadas (%d no ermo: %s; %s; %d jatos; "
+				+ "e a H1), %d achadas no ermo na conta do relevo (sem lugar: %s) e %d H1; %d medidas das quedas e %d dos sítios das pistas (%.0f s no jogo, "
+				+ "a ~2 ms cada) e, com o \"corte\", mais %d (%.0f s); a conta, %.2f s%n", r, SEMENTE_DO_ROTEIRO, w.sal(), vulcao.x(), vulcao.z(), doEstudo,
+				ERMO_DO_TESTE_M4T, h1DaCaixa(caixa), 100 * QuedasDoMundo.CHANCE_ERMO, caixa.size(), ermo, portes, tipos, jatos, achadasNoErmo, semLugar, achadasH1,
+				dasQuedas, dasPistas, (dasQuedas + dasPistas) * 0.002, doCorte, doCorte * 0.002, segundos);
+		assertEquals(ERMO_DO_ROTEIRO, ermo, "as sorteadas do ermo da caixa do roteiro (o roteiro m4a2-fg e o doc 12 dizem " + ERMO_DO_ROTEIRO + ")");
+		assertEquals(SORTEADAS_DO_ROTEIRO, caixa.size(), "as sorteadas da caixa do roteiro (o roteiro m4a2-fg e o doc 12 dizem " + SORTEADAS_DO_ROTEIRO + ")");
+		// a prova: a semente seguinte não dá a caixa do jogo (nem o vulcão, nem as sorteadas da chance do estudo)
+		MundoDaSemente outra = mundoDaSemente(SEMENTE_DO_ROTEIRO + 1);
+		Vulcoes.Centro outroVulcao = Vulcoes.centro(outra.sal(), -967, 934);
+		List<QuedasDoMundo.Sorteada> outraCaixa = outra.quedas().sorteadasNaCaixa(-r, -r, r, r);
+		assertFalse(outroVulcao.x() == -967 && outroVulcao.z() == 934, "o vulcão da semente seguinte no lugar do jogo");
+		assertFalse(doErmoAbaixoDe(outra, outraCaixa, CHANCE_DO_ESTUDO).equals(ERMO_DO_TESTE_M4T) && h1DaCaixa(outraCaixa).equals(H1_DO_TESTE_M4T),
+				"a semente seguinte deu a caixa do jogo");
 	}
 
 	/**

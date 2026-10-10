@@ -42,6 +42,20 @@ public final class Vulcoes {
 	private Vulcoes() {
 	}
 
+	/** Um ruído amostrado em (x, y, z): o NormalNoise.getValue do jogo (SalDosVulcoes) ou o mesmo ruído refeito num teste. */
+	@FunctionalInterface
+	public interface Ruido {
+		double em(double x, double y, double z);
+	}
+
+	/**
+	 * O "sal" do mundo pelo ruído dos vulcões: as três amostras, longe uma da outra (o lugar delas fica só aqui: o jogo, pelo
+	 * SalDosVulcoes, e os testes que refazem o ruído de uma semente, 10/10/2026, a caixa do roteiro m4a2-fg, usam a mesma conta).
+	 */
+	public static long salDoRuido(Ruido ruido) {
+		return salDeAmostras(ruido.em(0.5, 0.0, 0.5), ruido.em(10000.25, 0.0, -30000.75), ruido.em(-77777.5, 0.0, 55555.5));
+	}
+
 	/** Junta três amostras de ruído num só número (o "sal" do mundo, ver SalDosVulcoes). */
 	public static long salDeAmostras(double a, double b, double c) {
 		return mistura(Double.doubleToLongBits(a) ^ mistura(Double.doubleToLongBits(b) ^ mistura(Double.doubleToLongBits(c))));
