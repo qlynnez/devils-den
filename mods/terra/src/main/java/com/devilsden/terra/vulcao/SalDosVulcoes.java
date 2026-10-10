@@ -22,8 +22,7 @@ public final class SalDosVulcoes {
 	}
 
 	public static long de(NormalNoise ruido) {
-		return Vulcoes.salDeAmostras(ruido.getValue(0.5, 0.0, 0.5), ruido.getValue(10000.25, 0.0, -30000.75),
-				ruido.getValue(-77777.5, 0.0, 55555.5));
+		return Vulcoes.salDoRuido(ruido::getValue);
 	}
 
 	public static long de(ServerLevel level) {

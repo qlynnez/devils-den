@@ -534,7 +534,10 @@ public final class QuedasDoMundo {
 	 * os 42% estimados na pergunta usavam os 94,8% dos mundos de relevo com o dobro, uma amostra pequena). A célula ficou a mesma (a chance
 	 * sobe, e não a grade): a margem de 800, a distância da H1 e a da pista de terra não mudam, uma queda por célula continua (o teto seria
 	 * ~1 achada a cada ~70 km², todas as células), e as sorteadas de antes continuam sorteadas, com os mesmos sorteios (o dado delas abaixo
-	 * de 26%); as novas são as células com o dado de 26% a 41%.
+	 * de 26%); as novas são as células com o dado de 26% a 41%. Desde a junção com o contorno irregular do assento (10/10/2026), o assento
+	 * maior recusa mais lugar: ~95,4% das sorteadas acham lugar no ermo vazio dos testes, 67,1 / (0,41 × 0,954) = ~172; medido, 1 achada a
+	 * cada ~173 km² no vazio e ~181 nos três mundos de relevo, na faixa do teste (de 145 a 200; com 42%, ~169 e ~178:
+	 * docs/arquitetura/12-os-aeroportos.md, "Medido", a junção).
 	 */
 	public static final int CELULA_ERMO = 8192;
 	static final double CHANCE_ERMO = 0.41;
@@ -882,11 +885,12 @@ public final class QuedasDoMundo {
 	 * o do mundo (nenhum chunk precisa existir: o mod Carros pede a mesma conta antes deles), e não depende da ordem dos chunks; quem pede
 	 * primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número (as duas escritas são iguais). O ChaoDaQueda pede, num
 	 * chunk, os cantos das células dele (25) e as colunas que eles não certificam; o plano das cenas do mod Carros, os das colunas que ele
-	 * lê (~105 por queda no relevo dos testes desde a decisão do dono de 09/10/2026, eram ~128 com a chance do estudo: o QuedasTest,
-	 * oChunkQueMontaOPlanoPagaAsMedidasDele). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17,7 colunas (~1.390 por
-	 * queda desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo: a mistura do teste ganhou quedas do ermo, de aviões
-	 * menores; eram ~1.540 com a chance do estudo e ~1.420 com o dobro; ~2,8 s no jogo espalhados pelos chunks dela; o pior chunk das 413
-	 * quedas, 65 medidas, e no relevo serrilhado 139: QuedasDoMundoTest, oTetoDoCampoEOCusto).
+	 * lê (~100 por queda no relevo dos testes desde a junção das quantidades do dono com o contorno irregular do assento, 10/10/2026; ~105
+	 * com as quantidades sem o contorno, ~128 com a chance do estudo: o QuedasTest, oChunkQueMontaOPlanoPagaAsMedidasDele). O chão inteiro
+	 * de uma queda, no relevo dos testes, ~1 medida a cada 19,3 colunas (~1.270 por queda desde a junção, 10/10/2026: o assento maior é
+	 * medido na conferência do lugar e fica guardado; ~1.390 com as quantidades do dono sem o contorno, ~1.420 com o dobro e ~1.540 com a
+	 * chance do estudo; ~2,5 s no jogo espalhados pelos chunks dela; o pior chunk das 409 quedas, 37 medidas, e no relevo serrilhado 139:
+	 * QuedasDoMundoTest, oTetoDoCampoEOCusto).
 	 */
 	static final class ChaoCru implements Cru {
 		private static final int NAO_MEDIDO = Integer.MIN_VALUE;

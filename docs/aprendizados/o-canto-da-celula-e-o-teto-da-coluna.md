@@ -1,6 +1,6 @@
 ---
 title: O chão cru do 1.20.1 vem em células de 4, e os cantos delas dão o teto de cada coluna; uma grade mais rala dá só um piso
-atualizado: 09/10/2026
+atualizado: 10/10/2026
 forca: FORTE
 tema: jogo
 responde: "o corte (o aterro) fica até N" · "vamos medir o chão a cada 8 (a cada 16)" · "o limite vale em toda coluna?" · "o maior medido foi X, então está garantido" · "quantas medidas do chão cru eu preciso?" · "fora do assento a obra segue o chão, não precisa de teto"
@@ -54,7 +54,10 @@ do canto mais alto e do mais baixo da célula dela; senão, ela é medida e o al
   largo, ~1,4 s) e a conferência do lugar 1% mais cara. Desde a decisão do dono de 09/10/2026 (~1 queda a cada 170 km² no ermo, 41%
   das células), a mistura do teste ganhou quedas do ermo, de aviões menores: ~1.390 por queda (1.386 no `oTetoDoCampoEOCusto`, ~2,8
   s), o pior chunk 65 nas 413 quedas do relevo e 139 no serrilhado (o maior de mais quedas), o chunk que monta o plano ~123 em média e
-  o mesmo até ~695; o custo por coluna quase não mudou (1 a cada ~17,7). Com o teto 2, a célula só dispensa a
+  o mesmo até ~695; o custo por coluna quase não mudou (1 a cada ~17,7). Desde a junção com o contorno irregular do assento
+  (10/10/2026), o assento maior e a volta mais larga são medidos já na conferência do lugar (~565 por queda sorteada, eram ~480) e
+  ficam guardados: o chão inteiro ~1.270 por queda (1 a cada ~19,3 colunas, ~2,5 s), o pior chunk 37 nas 409 quedas do relevo e 139
+  no serrilhado, o chunk que monta o plano ~117 em média e até ~744 (~1,5 s). Com o teto 2, a célula só dispensa a
   coluna se os cantos variam até 4: o pior chunk ~140 (~190 no serrilhado) e a conferência 7% mais cara.
 
 ## Como usar

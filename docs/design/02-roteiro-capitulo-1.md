@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 09/10/2026
+atualizado: 10/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -605,6 +605,10 @@ cada um com fotos:
   quedas). À trava de coerência dos ~170 km² da opção (o dobro aplicado dava ~1 queda a cada ~270 km² na média), o dono respondeu no
   mesmo dia "~1 a cada 170 km²": **aplicado em 09/10/2026, 41% das células do ermo, ~1 queda a cada ~170 km² na média** (o build
   passa; nos mundos de teste, ~1 a cada 176; [[../arquitetura/12-os-aeroportos]], "Medido com ~1 queda a cada 170 km² no ermo").
+  **A junção das quantidades com os retoques das fotos (10/10/2026):** o build inteiro passa como juntou; ~1 queda a cada ~173 km² no
+  ermo dos testes (181 nos mundos de teste), as cenas em 935 de 940 quedas e nenhuma seção solta de pé ou fora do apoio
+  ([[../arquitetura/12-os-aeroportos]] e [[../arquitetura/13-os-avioes]], "Medido", a junção); **esperando as fotos** no mundo novo
+  teste_m4v (o roteiro `m4a2-fg.txt`: a caixa deve mostrar 28 quedas sorteadas).
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens

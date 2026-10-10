@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 09/10/2026
+atualizado: 10/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -87,8 +87,9 @@ Comece aqui:
   assento e as seções soltas deitadas; refeitos na revisão do mesmo dia: o assento da primeira correção ainda era um círculo
   deslocado, e a deriva em T e a cabine do teco-teco ainda ficavam de lado; e na segunda revisão: os degraus da volta ainda eram
   anéis paralelos à beira, e as seções soltas ainda ficavam numa ponta, agora o perfil da volta e a seção solta acomodada; e na
-  terceira: as soltas ainda pairavam encostadas na beira de um degrau, agora apoiadas no chão de verdade), esperando
-  as fotos de novo. Ver [[12-os-aeroportos]] e
+  terceira: as soltas ainda pairavam encostadas na beira de um degrau, agora apoiadas no chão de verdade); juntados em 10/10/2026 com
+  as quantidades do dono (~1 queda a cada ~170 km² no ermo, a metade das pistas de terra; o build inteiro passa e a junção foi medida),
+  esperando as fotos de novo, no mundo novo teste_m4v. Ver [[12-os-aeroportos]] e
   [[13-os-avioes]], "A integração do M4A2f e g".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).

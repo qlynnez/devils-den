@@ -1,6 +1,6 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 03/10/2026
+atualizado: 10/10/2026
 cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
 ---
 
@@ -133,7 +133,9 @@ O bioma vulcânico é o mais raro (5%), e cada um tem um vulcão de ~100 blocos 
   - em volta dele, a região vulcânica: um disco de raio ~520 (de 463 a 577, com a borda
     ondulada), ou seja, ~1 km de diâmetro;
   - a semente chega pelo "sal" de um ruído próprio
-    ([[../aprendizados/semente-no-terreno-vem-de-um-ruido]]).
+    ([[../aprendizados/semente-no-terreno-vem-de-um-ruido]]); as três amostras do ruído ficam no
+    `Vulcoes.salDoRuido` (desde 10/10/2026: o SalDosVulcoes do jogo e o teste das Ruínas que refaz o
+    sal de uma semente, a caixa do roteiro m4a2-fg, usam a mesma conta: [[12-os-aeroportos]]).
 - **O relevo (DensidadeVulcao "altura"):** o cone soma ao offset do terreno. São 100 blocos num
   platô de raio 20, descendo côncavo até o chão em raio 300. Como entra no terreno, cavernas e
   regras de superfície valem nele. Medido: topo em Y 172, com o chão em volta na média Y 77.
