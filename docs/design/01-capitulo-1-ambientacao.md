@@ -538,6 +538,17 @@ ermo (as opções que o dono escolheu, 10/10/2026):
 - **O ermo:** **"Continuam no ermo"** (a opção: o ermo fica como está, com os grandes que acham lugar, e a queda na metrópole entra
   a mais).
 
+Correção do agente (10/10/2026, a crítica do plano em `docs/design/estudos/m4a2h/critica.md`, ponto 19): o "~98 metrópoles por mundo
+de teste, 37 das maiores" da pergunta estava errado; medido, são ~122 (de 104 a 136) e 46 das maiores (o 37 era a porcentagem, 37,4%).
+O agente perguntou de novo, junto com o resto do plano (as opções que o dono escolheu, 10/10/2026):
+- **A frequência:** **"Manter 1 em 20"** (a opção: vale a chance por cidade, ~6 quedas por mundo de teste, ~55% de achar uma em 15
+  metrópoles visitadas).
+- **O "muito destruída":** **"Degradê em volta do rasgo"** (a opção: o caminho do avião arrasado, os quarteirões em volta mais
+  destruídos e queimados, diminuindo com a distância; longe dele, a cidade normal). As outras eram só o caminho e o fogo, ou a cidade
+  inteira pior.
+- **A silhueta do avião na fachada:** a pergunta avisou que lembra as fotos do 11 de setembro. O dono: **"Sim, em poucas quedas"** (a
+  opção: em ~20% das quedas, só em prédios baixos, até 6 andares, quebrada de um lado).
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod
