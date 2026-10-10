@@ -528,7 +528,8 @@ o ChaoDaQueda, no Estrada.place); esta parte põe o avião. ⚑ Proposta do agen
   chão no caminho e só o **assento** do destroço principal é plano (o tonel da asa, o avião partido, o buraco do nariz, a cauda de pé);
   desde a segunda medida do jogo (09/10/2026), o **campo** fica a até 3 do chão cru em cada coluna (o teto do campo das Ruínas: a conta
   mede o chão cru do gerador sob demanda, os cantos das células e as colunas que eles não certificam, e guarda na queda; o plano das
-  cenas pede ~130 medidas por queda no relevo dos testes, ~0,25 s no jogo, e até ~680 num jato largo, de uma vez, na primeira vez que
+  cenas pede ~105 medidas por queda no relevo dos testes desde a decisão do dono de 09/10/2026 (eram ~128 com a chance do estudo),
+  ~0,2 s no jogo, e até ~680 num jato largo, de uma vez, na primeira vez que
   um chunk pede a queda: esse chunk paga até ~695 com as dele, ~1,4 s, uma vez por queda (a revisão de 09/10/2026, o
   `oChunkQueMontaOPlanoPagaAsMedidasDele`; [[12-os-aeroportos]], "Onde quebra, e como se percebe"), e o resto do chão
   é o `ChaoDaQueda` que pede, chunk a chunk; nenhum chunk precisa existir, e a ordem deles não muda nada). As cenas daqui não mudaram: a seção solta acha o lugar plano dela em volta do ponto pedido (a busca de 10), e o grupo deitado (a

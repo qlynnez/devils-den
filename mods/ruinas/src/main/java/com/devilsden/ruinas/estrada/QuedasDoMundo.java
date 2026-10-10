@@ -478,7 +478,8 @@ public final class QuedasDoMundo {
 	 * o do mundo (nenhum chunk precisa existir: o mod Carros pede a mesma conta antes deles), e não depende da ordem dos chunks; quem pede
 	 * primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número (as duas escritas são iguais). O ChaoDaQueda pede, num
 	 * chunk, os cantos das células dele (25) e as colunas que eles não certificam; o plano das cenas do mod Carros, os das colunas que ele
-	 * lê (~130 por queda no relevo dos testes). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17,7 colunas (~1.390 por
+	 * lê (~105 por queda no relevo dos testes desde a decisão do dono de 09/10/2026, eram ~128 com a chance do estudo: o QuedasTest,
+	 * oChunkQueMontaOPlanoPagaAsMedidasDele). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17,7 colunas (~1.390 por
 	 * queda desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo: a mistura do teste ganhou quedas do ermo, de aviões
 	 * menores; eram ~1.540 com a chance do estudo e ~1.420 com o dobro; ~2,8 s no jogo espalhados pelos chunks dela; o pior chunk das 413
 	 * quedas, 65 medidas, e no relevo serrilhado 139: QuedasDoMundoTest, oTetoDoCampoEOCusto).

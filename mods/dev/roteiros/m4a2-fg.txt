@@ -15,7 +15,9 @@
 # "chao_assento", o "chao_volta" e o "chao_degrau", e o corte e o aterro de cada achada nas células do gerador: o "maior_nos_cantos",
 # um piso, e o "teto_por_coluna", e os dois de cada pedaço, o "assento", a "volta" e o "campo", com o "teto_da_regra", 4, 6 e 3; o
 # esperado: nenhum acima do da regra, e as 12 de 15 achadas do teste_m4t mais as novas da decisão do dono de 09/10/2026, ~1 queda a
-# cada 170 km² no ermo, 41% das células: ~16 sorteadas a mais no ermo, ~31 sorteadas e ~27 a 28 achadas na caixa, 1 a cada ~150 km²) e
+# cada 170 km² no ermo, 41% das células: ~16 ± 3 sorteadas a mais no ermo, ~31 ± 3 sorteadas na caixa com a H1 (a 2 desvios, de 25 a
+# 38) e ~26 a 28 achadas (~26 com os 86% que acharam lugar no ermo do teste_m4t, ~27,5 com os 96,5% do relevo dos testes; a 2
+# desvios, de ~20 a ~34), 1 a cada ~150 a 160 km²; dentro dessas faixas é o sorteio, não a trava de coerência) e
 # saida/m4a2fg_pistas/pistas_contagem.json.
 # As fotos em DOIS LUGARES SÓ (gerar chunk longe é lento; o roteiro inteiro cabe nos 20 minutos do executor, a distância de visão 16):
 # A, a queda de JATO DO ERMO mais perto (a cena jato_ermo: o jato regional, o médio ou o largo, só a H2), e B, a queda da APROXIMAÇÃO
