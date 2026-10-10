@@ -592,7 +592,8 @@ cada um com fotos:
   M4A2f e g"); vistas no jogo em 09/10/2026 (o roteiro das duas juntas, `mods/dev/roteiros/m4a2-fg.txt`, no mundo novo teste_m4u),
   e dois defeitos das fotos corrigidos na conta no mesmo dia (o assento redondo do destroço principal, com os anéis da volta, e a asa
   inteira do teco-teco de pé como um poste: [[../arquitetura/12-os-aeroportos]], "O chão", e [[../arquitetura/13-os-avioes]], "As
-  seções soltas ficam deitadas"); **esperando as fotos de novo** (as propostas do agente para o dono julgar). Para o
+  seções soltas ficam deitadas"), refeitos na revisão do mesmo dia (o assento ainda saía um círculo deslocado; a deriva em T e a
+  cabine do teco-teco ainda ficavam de lado); **esperando as fotos de novo** (as propostas do agente para o dono julgar). Para o
   dono, as propostas das duas partes (as taxas, as distâncias, as cenas, a variedade das pistas: o "O que o dono decide" de cada uma,
   nos docs 12 e 13). Ainda falta a revisão da taxa de 20%.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):

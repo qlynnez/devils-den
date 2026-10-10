@@ -84,8 +84,9 @@ Comece aqui:
   regra dos assentos com o teto do campo): vistos no jogo em 09/10/2026 (o roteiro das duas, `mods/dev/roteiros/m4a2-fg.txt`, no
   teste_m4u: 12 de 15 quedas sorteadas acharam lugar, cada pedaço do chão no teto dele); dois defeitos das fotos corrigidos na conta
   no mesmo dia, o assento redondo com os anéis da volta e a asa inteira do teco-teco de pé como um poste (o contorno irregular do
-  assento e as seções soltas deitadas), esperando as fotos de novo. Ver [[12-os-aeroportos]] e [[13-os-avioes]], "A integração do
-  M4A2f e g".
+  assento e as seções soltas deitadas; refeitos na revisão do mesmo dia: o assento da primeira correção ainda era um círculo
+  deslocado, e a deriva em T e a cabine do teco-teco ainda ficavam de lado), esperando as fotos de novo. Ver [[12-os-aeroportos]] e
+  [[13-os-avioes]], "A integração do M4A2f e g".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

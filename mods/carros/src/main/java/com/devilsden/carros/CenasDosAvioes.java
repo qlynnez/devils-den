@@ -1765,7 +1765,7 @@ final class CenasDosAvioes {
 				double lado = (q.nextDouble() - 0.5) * 8;
 				double sx = centroPrincipal[0] - dir[0] * d + dir[1] * lado;
 				double sz = centroPrincipal[2] - dir[1] * d - dir[0] * lado;
-				float[] giroSolta = giroDaSolta(p, q, rumo);
+				float[] giroSolta = giroDaSolta(fi, p, a, q, rumo);
 				secaoSolta(m, l, fi, p, a, giroSolta[0], giroSolta[1], giroSolta[2], sx, sz, 8, ctx);
 			}
 			escombros(m, l, fi, 0, l.tamanho(), ctx);
@@ -1936,31 +1936,68 @@ final class CenasDosAvioes {
 	}
 
 	/**
-	 * O giro de uma seção solta pela forma dela (FormaDaSolta) {rumo, inclinação, rolagem}: a fuselagem de rodas (55%: ±15), de lado (30%)
-	 * ou virada (15%); a deriva deitada de lado; o motor qualquer; as peças planas e a asa inteira dos pequenos quase deitadas (de costas em
-	 * 25%). ⛑ 09/10/2026, as fotos do jogo (o mundo teste_m4u, o teco-teco em (28.982, −22.227)): o giro ia pelo papel, e a asa inteira
-	 * do teco-teco e do bimotor (o papel TONEL_ASA, "da fuselagem") ficava de lado em 30% das vezes: a asa de pé, ~11 blocos de altura,
-	 * como um poste (no QuedasTest, 36 de 2.222 seções soltas, todas essa asa; o asSecoesSoltasFicamDeitadas).
+	 * O giro de uma seção solta pela forma dela (FormaDaSolta, pelo desenho dela: 'a' é o acabamento, com o que a seção perdeu rasgada)
+	 * {rumo, inclinação, rolagem}: a fuselagem roliça de rodas (55%: ±15), de lado (30%) ou virada (15%); a roliça com hastes de rodas
+	 * (70%) ou virada (30%), nunca de lado; a deriva deitada de lado; a deriva em T de cabeça para baixo, sobre o profundor; o motor
+	 * qualquer; as peças planas e a asa inteira dos pequenos quase deitadas (de costas em 25%). ⛑ 09/10/2026, as fotos do jogo (o mundo
+	 * teste_m4u, o teco-teco em (28.982, −22.227)): o giro ia pelo papel, e a asa inteira do teco-teco e do bimotor (o papel TONEL_ASA, "da
+	 * fuselagem") ficava de lado em 30% das vezes: a asa de pé, ~11 blocos de altura, como um poste (no QuedasTest, 36 de 2.222 seções
+	 * soltas, todas essa asa; o asSecoesSoltasFicamDeitadas). ⛑ A revisão do mesmo dia: a deriva em T do turbo-hélice deitada de lado
+	 * ficava com o profundor de pé, ~7,3 blocos, e a cabine e a cauda dos pequenos de lado ficavam na ponta de uma haste ou de um
+	 * profundor, a fuselagem até ~1,8 bloco acima do chão (o EM_T e o COM_HASTES).
 	 */
-	static float[] giroDaSolta(Montagem.Parte p, SplittableRandom q, float rumo) {
+	static float[] giroDaSolta(Ficha fi, Montagem.Parte p, Montagem.Acabamento a, SplittableRandom q, float rumo) {
 		Papel papel = p.secao().papel();
-		FormaDaSolta forma = forma(papel, p.tipo());
+		FormaDaSolta forma = forma(papel, p.tipo(), desenhoDeitado(fi, p, a));
 		boolean tubo = forma == FormaDaSolta.ROLICA && papel.daFuselagem();
+		boolean hastes = forma == FormaDaSolta.COM_HASTES;
 		double u = q.nextDouble();
-		float r = (float) (rumo + (q.nextDouble() - 0.5) * (tubo ? 70 : 80));
+		float r = (float) (rumo + (q.nextDouble() - 0.5) * (tubo || hastes ? 70 : 80));
 		float incl = (float) ((q.nextDouble() - 0.5) * 14);
 		float rol;
 		if (tubo) {
 			rol = (float) (u < 0.55 ? (q.nextDouble() - 0.5) * 30 : u < 0.85 ? (q.nextBoolean() ? 1 : -1) * (80 + q.nextDouble() * 20)
 					: 180 + (q.nextDouble() - 0.5) * 30);
+		} else if (hastes) {
+			rol = (float) ((q.nextDouble() - 0.5) * 30 + (u < 0.7 ? 0 : 180));
 		} else if (forma == FormaDaSolta.DERIVA) {
 			rol = (float) ((q.nextBoolean() ? 1 : -1) * (84 + q.nextDouble() * 8));
+		} else if (forma == FormaDaSolta.EM_T) {
+			rol = (float) (180 + (q.nextDouble() - 0.5) * 16);
 		} else if (papel == Papel.MOTOR) {
 			rol = (float) (q.nextDouble() * 360 - 180);
 		} else {
 			rol = (float) ((q.nextDouble() - 0.5) * 16 + (u < 0.25 ? 180 : 0));
 		}
 		return new float[] {r, incl, rol};
+	}
+
+	/**
+	 * O desenho da seção solta sem giro {a largura (o x do modelo), a altura (o y)}, em blocos: o Carro dela no meio, sem rumo, inclinação
+	 * nem rolagem, com o acabamento (o que ela perdeu rasgada: a deriva sem o profundor deixa de ser em T). O mesmo estado do secaoSolta
+	 * (o desenho guardado é o mesmo).
+	 */
+	static double[] desenhoDeitado(Ficha fi, Montagem.Parte p, Montagem.Acabamento a) {
+		FamiliaDeAviao.Secao s = p.secao();
+		FamiliaDeAviao.Secao noMeio = new FamiliaDeAviao.Secao(s.papel(), s.tipo(), 0, 0, 0, s.rolagem(), s.lado(), s.viravel());
+		return medidas(Montagem.carro(new Montagem.Parte(noMeio, p.tipo(), p.ordem(), p.virada(), p.extras()), new Montagem.Pose(0, 0, 0, 0, 0, 0),
+				Intermunicipais.coerente(p, a), fi.semente));
+	}
+
+	/** {a largura, a altura} do desenho do Carro no espaço do modelo (blocos; o x e o y, sem o giro dele). */
+	static double[] medidas(Carro c) {
+		float[] m = modelo(c);
+		double x0 = Double.MAX_VALUE;
+		double x1 = -Double.MAX_VALUE;
+		double y0 = Double.MAX_VALUE;
+		double y1 = -Double.MAX_VALUE;
+		for (int i = 0; i < m.length; i += 3) {
+			x0 = Math.min(x0, m[i]);
+			x1 = Math.max(x1, m[i]);
+			y0 = Math.min(y0, m[i + 1]);
+			y1 = Math.max(y1, m[i + 1]);
+		}
+		return new double[] {x1 - x0, y1 - y0};
 	}
 
 	/**
@@ -1971,48 +2008,76 @@ final class CenasDosAvioes {
 	 * - PLANA: a peça plana (a asa de dentro e a de fora, o profundor) e a ASA INTEIRA dos pequenos (o tonel da asa do teco-teco e do
 	 *   bimotor: as duas metades numa seção só, larga ASA_INTEIRA vezes o comprimento ou mais): deitada ou de costas, o PLANO dela (o y do
 	 *   modelo é a normal) quase na horizontal;
-	 * - DERIVA: a deriva, uma placa em pé no avião: deitada de lado (a normal é o x do modelo) quase na horizontal.
+	 * - DERIVA: a deriva, uma placa em pé no avião: deitada de lado (a normal é o x do modelo) quase na horizontal;
+	 * - EM_T (a revisão de 09/10/2026): a deriva com o PROFUNDOR EM T (a do turbo-hélice, o desenho largo ao menos EM_T vezes a altura: 7,3
+	 *   blocos de profundor contra 3,7 a 5,1 de deriva). Deitada de lado, o profundor ficava de pé, ~7,3 blocos, e a deriva em balanço no
+	 *   meio dele; agora de cabeça para baixo, o T invertido (⊥) sobre o profundor: o PLANO do profundor (o y do modelo é a normal) quase na
+	 *   horizontal, e a deriva para cima. Sem o profundor (rasgado), é a DERIVA;
+	 * - COM_HASTES (a revisão de 09/10/2026): a roliça com hastes ou profundores finos que saem muito da fuselagem (o desenho largo mais de
+	 *   COM_HASTES vezes a altura: a cabine do teco-teco, 5,3 a 5,8 blocos de hastes contra 1,6 de altura; a cauda do teco-teco, 3,4
+	 *   contra 1,4 a 1,9; a do bimotor, 4,3 contra 2,2). De lado, ela ficava na ponta da haste ou do profundor de baixo, a fuselagem até
+	 *   ~1,8 bloco acima do chão; agora de rodas ou virada, nunca de lado (o EIXO quase na horizontal, como a roliça). As roliças lisas
+	 *   ficam até ~1,2 (o tonel da asa do turbo-hélice, o motor do jato regional). O motor fica de fora: ele rola livre.
 	 */
 	enum FormaDaSolta {
-		ROLICA, PLANA, DERIVA
+		ROLICA, PLANA, DERIVA, EM_T, COM_HASTES
 	}
 
 	/** A seção do tonel da asa larga ao menos isto vezes o comprimento é a asa inteira (a dos pequenos: o teco-teco 6,3, o bimotor 5,1). */
 	static final double ASA_INTEIRA = 2.5;
+	/** A deriva cujo desenho é largo ao menos isto vezes a altura tem o profundor em T (EM_T; as derivas sem ele, até 0,3). */
+	static final double EM_T = 0.8;
+	/** A roliça cujo desenho é largo mais que isto vezes a altura tem hastes (COM_HASTES; as lisas, até ~1,2; as com hastes, 1,9 ou mais). */
+	static final double COM_HASTES = 1.5;
 	/**
-	 * A INCLINAÇÃO MÁXIMA de uma seção solta deitada, por forma (graus; ⚑ proposta do agente): a roliça, o eixo até 20 da horizontal; a
-	 * plana e a deriva, o plano até 20 do chão (deitada ou de costas; encostada no amassado, na ponta do flape). O giro das soltas fica em
-	 * até ~15 (a inclinação de ±7, a rolagem de ±8 e a rolagem da seção no avião, o diedro; no QuedasTest, 14,8). As que ficam de pé ou
-	 * cravadas de propósito não contam: o nariz cravado (a inclinação da queda, no buraco) e a cauda de pé (o grupo da cauda, da deriva e
-	 * dos profundores).
+	 * A INCLINAÇÃO MÁXIMA de uma seção solta deitada, por forma (graus; ⚑ proposta do agente): a roliça e a roliça com hastes, o eixo até
+	 * 20 da horizontal; a plana, a deriva e a deriva em T, o plano até 20 do chão (deitada ou de costas; encostada no amassado, na ponta do
+	 * flape); a deriva em T, de cabeça para baixo. O giro das soltas fica em até ~15 (a inclinação de ±7, a rolagem de ±8 e a rolagem da
+	 * seção no avião, o diedro). De lado, nenhuma seção solta fica mais alta que 1,2 vez a altura dela deitada mais meio bloco (o
+	 * QuedasTest; o motor, que rola livre, fica de fora). As que ficam de pé ou cravadas de propósito não contam: o nariz cravado (a
+	 * inclinação da queda, no buraco) e a cauda de pé (o grupo da cauda, da deriva e dos profundores).
 	 */
-	static final double[] INCLINACAO_MAXIMA = {20, 20, 20};
+	static final double[] INCLINACAO_MAXIMA = {20, 20, 20, 20, 20};
 
-	/** A forma da seção solta pelo papel e pelo tipo (FormaDaSolta). */
-	static FormaDaSolta forma(Papel papel, TipoDeCarro tipo) {
+	/** A forma da seção solta pelo papel, pelo tipo e pelo desenho dela sem giro ({a largura, a altura}: desenhoDeitado). */
+	static FormaDaSolta forma(Papel papel, TipoDeCarro tipo, double[] desenho) {
 		if (papel == Papel.DERIVA) {
-			return FormaDaSolta.DERIVA;
+			return desenho[0] >= EM_T * desenho[1] ? FormaDaSolta.EM_T : FormaDaSolta.DERIVA;
 		}
 		if (papel.espelhada() || papel == Papel.TONEL_ASA && tipo.largura >= ASA_INTEIRA * tipo.comprimento) {
 			return FormaDaSolta.PLANA;
 		}
-		return FormaDaSolta.ROLICA;
+		return papel != Papel.MOTOR && desenho[0] > COM_HASTES * desenho[1] ? FormaDaSolta.COM_HASTES : FormaDaSolta.ROLICA;
+	}
+
+	/** A forma de uma seção posta (o desenho dela no espaço do modelo, sem o giro). */
+	static FormaDaSolta forma(Papel papel, Carro c) {
+		return forma(papel, c.tipo(), medidas(c));
 	}
 
 	/**
-	 * A INCLINAÇÃO de uma seção posta (graus), pela forma dela: a roliça, o eixo (o z do modelo) contra a horizontal; a plana, o plano (a
-	 * normal, o y do modelo) contra o chão, de rodas ou de costas; a deriva, o plano dela (a normal, o x do modelo) contra o chão.
+	 * A INCLINAÇÃO de uma seção posta (graus), pela forma dela: a roliça (lisa ou com hastes), o eixo (o z do modelo) contra a horizontal;
+	 * a plana, o plano (a normal, o y do modelo) contra o chão, de rodas ou de costas; a deriva, o plano dela (a normal, o x do modelo)
+	 * contra o chão; a deriva em T, o plano do profundor (o y do modelo) contra o chão, de cabeça para baixo (de pé, o T, conta 180 menos o
+	 * ângulo: a deriva para baixo, apoiada na ponta). A roliça com hastes de lado não é a inclinação: é a altura (o QuedasTest confere a
+	 * altura de lado de toda seção solta contra a dela deitada; a metade do partido tomba pelos 3 apoios e pode ficar apoiada na ponta do
+	 * profundor e na fuselagem, ~50 graus de rolagem e baixa).
 	 */
 	static double inclinacao(Carro c, FormaDaSolta f) {
 		Postura.Matriz m = Postura.matriz(c);
 		double[] o = m.noMundo(0, 0, 0);
 		double[] e = switch (f) {
-			case ROLICA -> m.noMundo(0, 0, 1);
-			case PLANA -> m.noMundo(0, 1, 0);
+			case ROLICA, COM_HASTES -> m.noMundo(0, 0, 1);
+			case PLANA, EM_T -> m.noMundo(0, 1, 0);
 			case DERIVA -> m.noMundo(1, 0, 0);
 		};
-		double y = Math.abs(e[1] - o[1]) / Math.sqrt((e[0] - o[0]) * (e[0] - o[0]) + (e[1] - o[1]) * (e[1] - o[1]) + (e[2] - o[2]) * (e[2] - o[2]));
-		return f == FormaDaSolta.ROLICA ? Math.toDegrees(Math.asin(Math.min(1, y))) : Math.toDegrees(Math.acos(Math.min(1, y)));
+		double n = Math.sqrt((e[0] - o[0]) * (e[0] - o[0]) + (e[1] - o[1]) * (e[1] - o[1]) + (e[2] - o[2]) * (e[2] - o[2]));
+		if (f == FormaDaSolta.EM_T) {
+			// de cabeça para baixo: o y do modelo para baixo (o ângulo dele com o "para baixo")
+			return Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, -(e[1] - o[1]) / n))));
+		}
+		double y = Math.abs(e[1] - o[1]) / n;
+		return f == FormaDaSolta.ROLICA || f == FormaDaSolta.COM_HASTES ? Math.toDegrees(Math.asin(Math.min(1, y))) : Math.toDegrees(Math.acos(Math.min(1, y)));
 	}
 
 	/** A chance do D2 dos pequenos (as PEQUENAS) ser o CAPOTADO, antes do partido (proposta do agente; o plano, 5: "o virado pelo vento"). */
@@ -2161,7 +2226,7 @@ final class CenasDosAvioes {
 				w = ponto(sx, sz, dx, dz, lado, comp, t[0] + (t[1] - t[0]) * q.nextDouble(), q, radial);
 			}
 			Montagem.Acabamento a = soltaRasgada(fi, p, base.apply(p), q);
-			float[] g = giroDaSolta(p, q, rumo);
+			float[] g = giroDaSolta(fi, p, a, q, rumo);
 			if (secaoSolta(m, l, fi, p, a, g[0], g[1], g[2], w[0], w[1], 10, ctx)) {
 				postas++;
 				if (papel == Papel.TONEL_ASA && principal == null) {

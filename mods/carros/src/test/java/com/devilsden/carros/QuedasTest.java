@@ -49,7 +49,8 @@ import net.minecraft.core.BlockPos;
  *   0,03), e debaixo da face de baixo o vão fica até VAO_DA_PECA;
  * - o nariz cravado fica no buraco (a ponta ao menos 1 abaixo da superfície, a inclinação da queda) e a cauda de pé fica de pé;
  * - as seções soltas ficam deitadas (desde as fotos do jogo de 09/10/2026: a asa inteira do teco-teco de pé, como um poste): a
- *   inclinação de cada uma até o limite da forma dela (CenasDosAvioes.INCLINACAO_MAXIMA);
+ *   inclinação de cada uma até o limite da forma dela (CenasDosAvioes.INCLINACAO_MAXIMA) e, desde a revisão do mesmo dia (a deriva em
+ *   T de lado, com o profundor de pé), de lado a altura até a dela deitada (ALTURA_DE_LADO);
  * - a saída (a cena do tipo que não cabe): o destroçado ao longo do caminho, ou só as peças e os miúdos; nenhuma cicatriz vazia;
  * - os montes: só nas células livres da camada de cima do chão, ao lado da pegada da seção solta ou da peça meio coberta, longe dos
  *   outros objetos; o queimado só no chão queimado da queda; meio coberta a ~35% (a ±3σ);
@@ -71,11 +72,14 @@ class QuedasTest {
 	/** De cada chão do mundo vazio, cada queda {a semente, as medidas do chão cru que o plano dela pediu} (o oChunkQueMontaOPlano). */
 	private static final Map<String, List<long[]>> DO_PLANO_POR_QUEDA = new HashMap<>();
 	/**
-	 * O teto das medidas do chão cru do chunk que monta o plano de uma queda, no relevo (o calibrado pelo jogo; ~2 ms cada, ~1,6 s): o
+	 * O teto das medidas do chão cru do chunk que monta o plano de uma queda, no relevo (o calibrado pelo jogo; ~2 ms cada, ~1,9 s): o
 	 * medido em 09/10/2026, 695 (o plano do jato largo, 677, e o pior chunk dele), com uma folga de ~15% (a guarda contra o plano ou o
-	 * campo que passam a medir mais).
+	 * campo que passam a medir mais), 800. ⛑ A revisão do contorno do assento (09/10/2026): 891, uma queda inteira de jato largo da
+	 * aproximação que o assento maior mandou para outro lugar, num chão mais áspero (o destroçado tentado de novo, 15 seções soltas sem
+	 * lugar; a média do chunk ficou em ~141, e a do jato largo em ~326, como antes; no serrilhado, 672, e antes do contorno ele chegava a
+	 * 905): o teto passou a 950 (~1,9 s, uma vez por queda).
 	 */
-	static final long PIOR_CHUNK_COM_O_PLANO = 800;
+	static final long PIOR_CHUNK_COM_O_PLANO = 950;
 	private static Rodovias mundo;
 	private static double msPorQueda;
 
@@ -516,10 +520,15 @@ class QuedasTest {
 	 * das soltas, CenasDosAvioes.giroDaSolta, tratava o tonel da asa dos pequenos como fuselagem e o rolava de lado em 30% das vezes). Em
 	 * cada seção que é um grupo só dela (a seção solta do destroçado e da saída, o resto do nariz cravado, os pedaços da cauda de pé, as
 	 * soltas e as metades de uma seção do partido), menos o NARIZ CRAVADO (inclinado de propósito, no buraco), a inclinação pela forma dela
-	 * (CenasDosAvioes.FormaDaSolta: o eixo da roliça, o plano da plana e o da deriva) fica até a INCLINACAO_MAXIMA da forma; a cauda de pé
-	 * (de pé de propósito) é um grupo de várias e não entra. Impressos: as soltas e as de cima do limite por cena (o jeito do avião) e por
-	 * porte, e, por forma, a maior inclinação e a maior altura do desenho (o alto menos o baixo: o poste da asa de pé, ~11). A prova: a asa
-	 * inteira de um pequeno rolada de lado (o giro de antes) é pega.
+	 * (CenasDosAvioes.FormaDaSolta, pelo desenho dela: o eixo da roliça, o plano da plana, o da deriva, o do profundor da deriva em T de
+	 * cabeça para baixo e o das hastes da roliça com hastes) fica até a INCLINACAO_MAXIMA da forma; e, sem olhar a forma (⛑ a revisão do
+	 * mesmo dia: a deriva em T do turbo-hélice deitada de lado, com o profundor de pé, ~7,3 blocos, e a cabine do teco-teco de lado na
+	 * ponta de uma haste passavam), DE LADO (a rolagem mais perto de ±90 que de 0 e de 180) a altura do desenho fica até ALTURA_DE_LADO
+	 * vezes a altura dela deitada (o mesmo giro, rolado de volta a 90 graus: de rodas ou virada) mais FOLGA_DE_LADO. A cauda de pé (de pé
+	 * de propósito) é um grupo de várias e não entra. Impressos: as soltas e as de cima do limite por cena (o jeito do avião) e por porte,
+	 * e, por forma, a maior inclinação, a maior altura do desenho (o alto menos o baixo: o poste da asa de pé, ~11) e a maior razão de
+	 * lado contra deitada. As provas: a asa inteira de um pequeno rolada de lado (o giro de antes do primeiro conserto), a deriva em T e a
+	 * cabine do teco-teco de lado (o giro de antes da revisão) são pegas, as duas pela altura de lado.
 	 */
 	@Test
 	void asSecoesSoltasFicamDeitadas() {
@@ -539,36 +548,85 @@ class QuedasTest {
 		porCena.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
 		t.append("por porte: ");
 		porPorte.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
-		t.append("por forma, a maior inclinação e a maior altura: ");
-		porForma.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %.1f graus e %.1f blocos (%d soltas); ", k, c[0], c[1], (int) c[2])));
-		System.out.printf(Locale.ROOT, "[medida] as seções soltas (%d em %d quedas), as acima do limite da inclinação (%s): %s%n", soltas, PLANOS.size(),
-				java.util.Arrays.toString(CenasDosAvioes.INCLINACAO_MAXIMA), t);
+		t.append("por forma, a maior inclinação, a maior altura, a maior razão de lado contra deitada: ");
+		porForma.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %.1f graus, %.1f blocos e %.2f (%d soltas, %d de lado); ", k, c[0], c[1], c[4],
+				(int) c[2], (int) c[3])));
+		System.out.printf(Locale.ROOT, "[medida] as seções soltas (%d em %d quedas), as acima do limite da inclinação (%s) ou mais altas de lado que %.2f vezes "
+				+ "deitadas mais %.1f: %s%n", soltas, PLANOS.size(), java.util.Arrays.toString(CenasDosAvioes.INCLINACAO_MAXIMA), ALTURA_DE_LADO, FOLGA_DE_LADO, t);
 		assertTrue(soltas > 1000, "poucas soltas: " + soltas);
 		semProblemas("as seções soltas deitadas", p);
-		// a prova: a asa inteira de um pequeno (o tonel da asa do teco-teco ou do bimotor), rolada de lado como no giro de antes, é pega
+		// as provas: a asa inteira de um pequeno de lado (o giro do primeiro conserto pegou), a deriva em T de lado e a cabine do teco-teco
+		// de lado (o giro de antes da revisão), as duas pela altura de lado (sem olhar a forma)
 		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
-		boolean provou = false;
+		assertTrue(provaDeLado(c -> papeis.get(c.tipo()) == Papel.TONEL_ASA && CenasDosAvioes.forma(Papel.TONEL_ASA, c) == CenasDosAvioes.FormaDaSolta.PLANA, 90,
+				false), "a asa inteira de pé passou (ou nenhuma asa inteira solta nas quedas)");
+		assertTrue(provaDeLado(c -> CenasDosAvioes.forma(papeis.get(c.tipo()), c) == CenasDosAvioes.FormaDaSolta.EM_T, 88, true),
+				"a deriva em T de lado passou (ou nenhuma deriva em T solta nas quedas)");
+		assertTrue(provaDeLado(c -> (c.tipo() == TipoDeCarro.AVIAO_TT_CABINE || c.tipo() == TipoDeCarro.AVIAO_TT_CABINE_B)
+				&& CenasDosAvioes.forma(Papel.NARIZ, c) == CenasDosAvioes.FormaDaSolta.COM_HASTES, 90, true), "a cabine do teco-teco de lado passou (ou nenhuma solta)");
+	}
+
+	/** De lado, a altura de uma seção solta fica até isto vezes a altura dela deitada (de rodas ou virada, o mesmo giro) mais FOLGA_DE_LADO. */
+	static final double ALTURA_DE_LADO = 1.2;
+	static final double FOLGA_DE_LADO = 0.5;
+
+	/**
+	 * A PROVA de lado: a primeira seção solta das quedas em que 'qual' vale, rolada para 'rolagem' (de lado, como o giro de antes), é pega
+	 * pelo soltasDeitadas (com 'pelaAltura', pela altura de lado: sem olhar a forma). Falso se nenhuma seção serve.
+	 */
+	static boolean provaDeLado(java.util.function.Predicate<Carro> qual, float rolagem, boolean pelaAltura) {
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
 		for (Quedas.Plano pl : PLANOS) {
+			if (pl.aviao() == null) {
+				continue;
+			}
 			List<Avioes.Secao> secoes = new ArrayList<>(pl.avioes().secoes());
-			for (int i = 0; i < secoes.size() && !provou; i++) {
+			for (int i = 0; i < secoes.size(); i++) {
 				Carro c = secoes.get(i).carro();
-				if (papeis.get(c.tipo()) != Papel.TONEL_ASA || CenasDosAvioes.forma(Papel.TONEL_ASA, c.tipo()) != CenasDosAvioes.FormaDaSolta.PLANA
-						|| sozinhas(pl).get(secoes.get(i).centro()) != 1) {
+				// a seção solta (um grupo só dela), menos o nariz cravado (inclinado de propósito: o soltasDeitadas não o confere)
+				if (sozinhas(pl).get(secoes.get(i).centro()) != 1 || papeis.get(c.tipo()) == Papel.NARIZ && "cravado".equals(pl.aviao().jeito())
+						|| !qual.test(c)) {
 					continue;
 				}
-				Carro dePe = new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), c.rolagem() + 90, c.apoio(), c.cor(), c.cor2(), c.ferrugem(),
-						c.vidro(), c.rodas(), c.portaAberta(), c.portaFaltando(), c.amassado(), c.extras(), c.fila(), c.semente());
 				Avioes.Secao s = secoes.get(i);
-				secoes.set(i, new Avioes.Secao(dePe, s.ordem(), s.centro(), s.celulas(), s.chunks(), s.aviao()));
+				secoes.set(i, new Avioes.Secao(rolado(c, rolagem), s.ordem(), s.centro(), s.celulas(), s.chunks(), s.aviao()));
 				Quedas.Plano estragado = new Quedas.Plano(pl.queda(), AvioesTest.com(pl.avioes(), secoes, pl.avioes().pecas(), pl.avioes().avioes()), pl.montes());
-				assertFalse(soltasDeitadas(estragado, new TreeMap<>(), new TreeMap<>(), new TreeMap<>()).isEmpty(), "a asa inteira de pé passou");
-				provou = true;
-			}
-			if (provou) {
-				break;
+				List<String> p = soltasDeitadas(estragado, new TreeMap<>(), new TreeMap<>(), new TreeMap<>());
+				System.out.printf(Locale.ROOT, "[medida] a prova de lado (%s rolada a %.0f): %s%n", c.tipo(), rolagem, p);
+				return pelaAltura ? p.stream().anyMatch(k -> k.contains("de lado")) : !p.isEmpty();
 			}
 		}
-		assertTrue(provou, "nenhuma asa inteira solta nas quedas (a prova)");
+		return false;
+	}
+
+	/** O Carro com outra rolagem (o mesmo lugar, rumo e inclinação). */
+	static Carro rolado(Carro c, float rolagem) {
+		return new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), rolagem, c.apoio(), c.cor(), c.cor2(), c.ferrugem(), c.vidro(), c.rodas(),
+				c.portaAberta(), c.portaFaltando(), c.amassado(), c.extras(), c.fila(), c.semente());
+	}
+
+	/** A altura do desenho do Carro no giro dele (blocos: o ponto mais alto menos o mais baixo). */
+	static double alturaDoDesenho(Carro c) {
+		double[] d = CenasDosAvioes.desenho(c);
+		double baixo = Double.MAX_VALUE;
+		double alto = -Double.MAX_VALUE;
+		for (int i = 1; i < d.length; i += 3) {
+			baixo = Math.min(baixo, d[i]);
+			alto = Math.max(alto, d[i]);
+		}
+		return alto - baixo;
+	}
+
+	/**
+	 * A ALTURA DEITADA de uma seção DE LADO (a rolagem mais perto de ±90 que de 0 e de 180): a maior das duas alturas do mesmo giro rolado
+	 * de volta a 90 graus (uma de rodas, a outra virada); NaN se ela não está de lado.
+	 */
+	static double alturaDeitada(Carro c) {
+		double r = ((c.rolagem() % 360) + 360) % 360;
+		if (Math.round(r / 90) % 2 == 0) {
+			return Double.NaN;
+		}
+		return Math.max(alturaDoDesenho(rolado(c, c.rolagem() - 90)), alturaDoDesenho(rolado(c, c.rolagem() + 90)));
 	}
 
 	/** Quantas seções há no grupo de cada seção (o centro do grupo é o mesmo vetor: 1 é a seção solta). */
@@ -581,8 +639,9 @@ class QuedasTest {
 	}
 
 	/**
-	 * As seções soltas de um plano (asSecoesSoltasFicamDeitadas) acima do limite da inclinação da forma delas; 'porCena' e 'porPorte'
-	 * recebem {as soltas, as acima}, 'porForma' {a maior inclinação, a maior altura do desenho, as soltas}.
+	 * As seções soltas de um plano (asSecoesSoltasFicamDeitadas) acima do limite da inclinação da forma delas, ou mais altas de lado que
+	 * deitadas (ALTURA_DE_LADO e FOLGA_DE_LADO); 'porCena' e 'porPorte' recebem {as soltas, as acima}, 'porForma' {a maior inclinação, a
+	 * maior altura do desenho, as soltas, as de lado, a maior razão de lado contra deitada}.
 	 */
 	static List<String> soltasDeitadas(Quedas.Plano pl, Map<String, int[]> porCena, Map<String, int[]> porPorte, Map<String, double[]> porForma) {
 		List<String> p = new ArrayList<>();
@@ -598,28 +657,35 @@ class QuedasTest {
 			if (porGrupo.get(s.centro()) != 1 || papel == Papel.NARIZ && "cravado".equals(a.jeito())) {
 				continue;
 			}
-			CenasDosAvioes.FormaDaSolta f = CenasDosAvioes.forma(papel, c.tipo());
+			CenasDosAvioes.FormaDaSolta f = CenasDosAvioes.forma(papel, c);
 			double incl = CenasDosAvioes.inclinacao(c, f);
-			double alto = -Double.MAX_VALUE;
-			double baixo = Double.MAX_VALUE;
-			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
-				alto = Math.max(alto, k.p()[1]);
-				baixo = Math.min(baixo, k.p()[1]);
-			}
-			boolean acima = incl > CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()] + 1e-3;
+			double altura = alturaDoDesenho(c);
+			// de lado contra deitada (o motor rola livre: a nacele é redonda, e o pilone que sai dela é curto)
+			double deitada = papel == Papel.MOTOR ? Double.NaN : alturaDeitada(c);
+			boolean inclinada = incl > CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()] + 1e-3;
+			boolean deLado = !Double.isNaN(deitada) && altura > ALTURA_DE_LADO * deitada + FOLGA_DE_LADO + 1e-6;
+			boolean acima = inclinada || deLado;
 			int[] pc = porCena.computeIfAbsent(a.jeito(), k -> new int[2]);
 			int[] pp = porPorte.computeIfAbsent(a.familia(), k -> new int[2]);
 			pc[0]++;
 			pp[0]++;
 			pc[1] += acima ? 1 : 0;
 			pp[1] += acima ? 1 : 0;
-			double[] pf = porForma.computeIfAbsent(f.name(), k -> new double[3]);
+			double[] pf = porForma.computeIfAbsent(f.name(), k -> new double[5]);
 			pf[0] = Math.max(pf[0], incl);
-			pf[1] = Math.max(pf[1], alto - baixo);
+			pf[1] = Math.max(pf[1], altura);
 			pf[2]++;
-			if (acima) {
+			if (!Double.isNaN(deitada)) {
+				pf[3]++;
+				pf[4] = Math.max(pf[4], altura / deitada);
+			}
+			if (inclinada) {
 				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s inclinada %.1f graus (o limite %.0f), %.1f blocos de altura", nome(pl, c), a.jeito(), papel,
-						f, incl, CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()], alto - baixo));
+						f, incl, CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()], altura));
+			}
+			if (deLado) {
+				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s de lado com %.1f blocos de altura (deitada, %.1f: o limite %.1f)", nome(pl, c), a.jeito(),
+						papel, f, altura, deitada, ALTURA_DE_LADO * deitada + FOLGA_DE_LADO));
 			}
 		}
 		return p;

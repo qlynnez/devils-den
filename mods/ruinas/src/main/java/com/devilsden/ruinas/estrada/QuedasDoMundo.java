@@ -236,31 +236,44 @@ public final class QuedasDoMundo {
 	 * DISCO perfeito, e a volta smoothstep em volta dele fazia os degraus em ANÉIS concêntricos, uma plataforma redonda de obra, sobretudo
 	 * vista de cima: a cauda de pé do jato regional em (−22.972, 2.322) e a do jato médio em (1.620, −1.620); o dono: nada com cara de
 	 * padrão). O raio da beira muda com o ângulo θ em volta do centro do assento, medido a partir do rumo da queda (dx, dz):
-	 * - um ruído BAIXO e DETERMINÍSTICO do ângulo: HARMONICOS_DO_ASSENTO harmônicos (o k-ésimo com o peso de meio a 1, dividido por k, e a
-	 *   fase sorteada; a soma levada de 0 a 1 pela faixa dela em ANGULOS_DO_CONTORNO direções, faixaR), o raio de antes vezes de 1 a
-	 *   1 + IRREGULAR_DO_ASSENTO: a beira só cresce (as cenas do mod Carros contam com o chão plano até o raio de antes) e não toca o raio de
-	 *   antes num arco, só num ponto ou noutro;
-	 * - nos tipos que DESLIZAM (a QUEDA inteira e a BARRIGA), alongado ao longo do caminho: 1 + atras·cos²θ para trás (por onde o avião veio)
-	 *   e 1 + frente·cos²θ à frente (ALONGADO_ATRAS e ALONGADO_A_FRENTE, por tipo);
-	 * - a LARGURA DA VOLTA também muda com o ângulo (outros harmônicos, faixaV: VOLTA_DO_ASSENTO vezes de 1 a 1 + IRREGULAR_DA_VOLTA, nunca
-	 *   mais íngreme que a de antes): os degraus da volta não ficam paralelos à beira, e um anel não repete o outro.
+	 * - um ruído BAIXO e DETERMINÍSTICO do ângulo: os harmônicos de PRIMEIRO_HARMONICO (2) a HARMONICO_MAIOR (6), cada um com o peso de
+	 *   meio a 1 e a fase sorteada; a soma levada de 0 a 1 pela faixa dela em ANGULOS_DO_CONTORNO direções (faixaR), elevada ao 'expoente'
+	 *   (os altos viram lobos e os baixos ficam perto da forma de base); o raio de base vezes de 1 a 1 + 'irregular': a beira só cresce (as
+	 *   cenas do mod Carros contam com o chão plano até o raio de base) e não toca o raio de base num arco, só num ponto ou noutro. Sem o
+	 *   harmônico 1: r = R + a·cos(θ + φ) é, até a primeira ordem, o MESMO círculo com o centro em outro lugar (⛑ a revisão de 09/10/2026:
+	 *   com o k = 1 e os pesos divididos por k, ele fazia ~69% da faixa do ruído, na mediana, e o assento da cauda saía um círculo
+	 *   deslocado, a ~0,2 a 0,4 bloco da forma regular mais perto);
+	 * - nos tipos que DESLIZAM (a QUEDA inteira, a BARRIGA e o NARIZ), alongado ao longo do caminho: 1 + atras·cos²θ para trás (por onde o
+	 *   avião veio) e 1 + frente·cos²θ à frente (ALONGADO_ATRAS e ALONGADO_A_FRENTE, por tipo);
+	 * - um LOBO de lado (o NARIZ e a CAUDA, LOBO_DO_ASSENTO: a terra que a seção empurrou caindo): 1 + lobo·cos³(θ − θL) do lado do lobo
+	 *   (o cosseno positivo), a direção θL sorteada longe do rumo (como as fases);
+	 * - a LARGURA DA VOLTA também muda com o ângulo (outros harmônicos de 2 a 6, faixaV: 'volta' vezes de 1 a 1 + 'irregularDaVolta',
+	 *   nunca mais íngreme que a de antes): os degraus da volta não ficam paralelos à beira, e um anel não repete o outro.
 	 * As FASES ficam de 30 a 150 graus, ou de 210 a 330 (o seno delas, ao menos metade): a beira nunca fica simétrica em volta do rumo (o
 	 * espelho de um disco, de uma cápsula, de uma elipse alinhada). Os harmônicos de cada direção saem da direção mesmo (cos kθ e sen kθ
-	 * pela recorrência do seno e do cosseno da soma: nenhuma função transcendental na conta de cada coluna); as faixas, uma vez, pelo
-	 * StrictMath: a mesma conta em toda máquina. Os sorteios são da queda (o canal C_ASSENTO, antes dos lugares); o rumo, do lugar.
-	 * {ar, br} e {av, bv}: os harmônicos do raio e da volta, o k-ésimo peso·cos(fase) e peso·sen(fase).
+	 * pela recorrência do seno e do cosseno da soma: nenhuma função transcendental na conta de cada coluna); as faixas e a direção do
+	 * lobo, uma vez, pelo StrictMath: a mesma conta em toda máquina. Os sorteios são da queda (o canal C_ASSENTO, antes dos lugares); o
+	 * rumo, do lugar. {ar, br} e {av, bv}: os harmônicos do raio e da volta, o k-ésimo (o índice k − 1; o 0, o harmônico 1, fica zero)
+	 * peso·cos(fase) e peso·sen(fase); {loboC, loboS}: a direção do lobo (o cosseno e o seno de θL).
 	 */
-	public record Contorno(double dx, double dz, double[] ar, double[] br, double[] faixaR, double[] av, double[] bv, double[] faixaV, double atras,
-			double frente) {
-		/** O fator do raio da beira na direção (c, s) (c ao longo do rumo, s de lado): de 1 a (1 + IRREGULAR_DO_ASSENTO) × o alongado. */
+	public record Contorno(double dx, double dz, double[] ar, double[] br, double[] faixaR, double irregular, int expoente, double[] av, double[] bv,
+			double[] faixaV, double irregularDaVolta, double atras, double frente, double lobo, double loboC, double loboS) {
+		/** O fator do raio da beira na direção (c, s) (c ao longo do rumo, s de lado): de 1 a (1 + irregular) × o alongado × o lobo. */
 		public double fatorDoRaio(double c, double s) {
 			double alonga = 1 + (c < 0 ? this.atras : this.frente) * c * c;
-			return alonga * (1 + IRREGULAR_DO_ASSENTO * naFaixa(soma(this.ar, this.br, c, s), this.faixaR));
+			double l = c * this.loboC + s * this.loboS;
+			double comLobo = l > 0 ? 1 + this.lobo * l * l * l : 1;
+			double f = naFaixa(soma(this.ar, this.br, c, s), this.faixaR);
+			double fe = 1;
+			for (int i = 0; i < this.expoente; i++) {
+				fe *= f;
+			}
+			return alonga * comLobo * (1 + this.irregular * fe);
 		}
 
-		/** O fator da largura da volta na direção (c, s): de 1 a 1 + IRREGULAR_DA_VOLTA. */
+		/** O fator da largura da volta na direção (c, s): de 1 a 1 + irregularDaVolta. */
 		public double fatorDaVolta(double c, double s) {
-			return 1 + IRREGULAR_DA_VOLTA * naFaixa(soma(this.av, this.bv, c, s), this.faixaV);
+			return 1 + this.irregularDaVolta * naFaixa(soma(this.av, this.bv, c, s), this.faixaV);
 		}
 	}
 
@@ -269,7 +282,10 @@ public final class QuedasDoMundo {
 		return Math.max(0, Math.min(1, (v - faixa[0]) / (faixa[1] - faixa[0])));
 	}
 
-	/** A soma dos harmônicos na direção (c, s) = (cos θ, sen θ): Σ a_k·cos kθ − b_k·sen kθ (k de 1 em diante), pela recorrência. */
+	/**
+	 * A soma dos harmônicos na direção (c, s) = (cos θ, sen θ): Σ a_k·cos kθ − b_k·sen kθ (k de 1 em diante: o índice k − 1), pela
+	 * recorrência.
+	 */
 	static double soma(double[] a, double[] b, double c, double s) {
 		double ck = c;
 		double sk = s;
@@ -284,36 +300,49 @@ public final class QuedasDoMundo {
 	}
 
 	/**
-	 * O CONTORNO de uma queda no lugar de rumo 'dir' (os sorteios 'u' da queda, 6 por harmônico: o peso, a fase e o lado da fase do raio e
-	 * os da volta) e o alongado do tipo.
+	 * O CONTORNO de uma queda no lugar de rumo 'dir' (os sorteios 'u' da queda: 6 por harmônico, o peso, a fase e o lado da fase do raio e
+	 * os da volta; e os 3 do lobo, a fase, o lado dela e o tamanho) e o alongado e o lobo do tipo.
 	 */
 	static Contorno contorno(double[] u, Tipo tipo, double[] dir) {
-		int n = HARMONICOS_DO_ASSENTO;
+		int n = HARMONICO_MAIOR;
 		double[] ar = new double[n];
 		double[] br = new double[n];
 		double[] av = new double[n];
 		double[] bv = new double[n];
-		for (int k = 1; k <= n; k++) {
-			int i = (k - 1) * 6;
-			double[] h = harmonico(k, u[i], u[i + 1], u[i + 2]);
+		int i = 0;
+		for (int k = PRIMEIRO_HARMONICO; k <= n; k++) {
+			double[] h = harmonico(1, u[i], u[i + 1], u[i + 2]);
 			ar[k - 1] = h[0];
 			br[k - 1] = h[1];
-			h = harmonico(k, u[i + 3], u[i + 4], u[i + 5]);
+			h = harmonico(1, u[i + 3], u[i + 4], u[i + 5]);
 			av[k - 1] = h[0];
 			bv[k - 1] = h[1];
+			i += 6;
 		}
-		return new Contorno(dir[0], dir[1], ar, br, faixa(ar, br), av, bv, faixa(av, bv), ALONGADO_ATRAS[tipo.ordinal()], ALONGADO_A_FRENTE[tipo.ordinal()]);
+		double[] lobo = LOBO_DO_ASSENTO[tipo.ordinal()];
+		double fase = fase(u[i], u[i + 1]);
+		return new Contorno(dir[0], dir[1], ar, br, faixa(ar, br), IRREGULAR_DO_ASSENTO, EXPOENTE_DO_ASSENTO, av, bv, faixa(av, bv), IRREGULAR_DA_VOLTA,
+				ALONGADO_ATRAS[tipo.ordinal()], ALONGADO_A_FRENTE[tipo.ordinal()], lobo[0] + u[i + 2] * (lobo[1] - lobo[0]), StrictMath.cos(fase),
+				StrictMath.sin(fase));
 	}
 
-	/** O harmônico k {peso·cos(fase), peso·sen(fase)}: o peso de meio a 1, dividido por k; a fase de 30 a 150 graus, ou de 210 a 330. */
-	private static double[] harmonico(int k, double uPeso, double uFase, double uLado) {
-		double peso = (0.5 + 0.5 * uPeso) / k;
-		double fase = Math.PI / 6 + uFase * (2 * Math.PI / 3) + (uLado < 0.5 ? 0 : Math.PI);
+	/**
+	 * Um harmônico {peso·cos(fase), peso·sen(fase)}: o peso de meio a 1, dividido por 'divisor' (o contorno de agora, 1; o de antes da
+	 * revisão de 09/10/2026 dividia pelo k: o QuedasDoMundoTest o refaz para a prova); a fase de 30 a 150 graus, ou de 210 a 330.
+	 */
+	static double[] harmonico(int divisor, double uPeso, double uFase, double uLado) {
+		double peso = (0.5 + 0.5 * uPeso) / divisor;
+		double fase = fase(uFase, uLado);
 		return new double[] {peso * StrictMath.cos(fase), peso * StrictMath.sin(fase)};
 	}
 
+	/** Uma fase longe do rumo: de 30 a 150 graus, ou de 210 a 330 (o seno, ao menos metade). */
+	static double fase(double uFase, double uLado) {
+		return Math.PI / 6 + uFase * (2 * Math.PI / 3) + (uLado < 0.5 ? 0 : Math.PI);
+	}
+
 	/** A FAIXA da soma dos harmônicos {a menor, a maior} em ANGULOS_DO_CONTORNO direções (naFaixa a leva de 0 a 1). */
-	private static double[] faixa(double[] a, double[] b) {
+	static double[] faixa(double[] a, double[] b) {
 		double menor = Double.MAX_VALUE;
 		double maior = -Double.MAX_VALUE;
 		for (int i = 0; i < ANGULOS_DO_CONTORNO; i++) {
@@ -496,19 +525,29 @@ public final class QuedasDoMundo {
 	static final double[] ASSENTO_DO_NARIZ = {10, 10, 11, 12, 13, 14};
 	static final double[] ASSENTO_DA_CAUDA = {12, 12, 14, 15, 16, 19};
 	/**
-	 * O CONTORNO IRREGULAR DO ASSENTO (09/10/2026, as fotos do jogo; ⚑ proposta do agente: Contorno): os harmônicos do ângulo, a amplitude
-	 * do raio da beira (o raio de antes vezes de 1 a 1 + IRREGULAR_DO_ASSENTO), a da largura da volta (VOLTA_DO_ASSENTO vezes de 1 a 1 +
-	 * IRREGULAR_DA_VOLTA) e o alongado ao longo do caminho por tipo (QUEDA, BARRIGA, NARIZ, CAUDA: para trás, por onde o avião deslizou; à
-	 * frente, nenhum: ele parou ali). O assento e a volta nunca ficam menores que os de antes. ⛑ 09/10/2026, medido nesta revisão: com o
-	 * ruído em volta do raio de antes (de 0,85 a 1,25 dele) e a volta de 7,2 a 16,8, as cenas do mod Carros cabiam pior (no QuedasTest, o
-	 * destroçado sem lugar de 3 para 9 vezes, a cauda de pé sem apoio de 36 para 49) e o plano de um jato largo, no mesmo lugar, pedia
-	 * 991 medidas do chão cru em vez de 538 (o destroçado tentado de novo): o assento das cenas encolhia e a volta ficava mais íngreme.
+	 * O CONTORNO IRREGULAR DO ASSENTO (09/10/2026, as fotos do jogo; ⚑ proposta do agente: Contorno): os harmônicos do ângulo (de
+	 * PRIMEIRO_HARMONICO a HARMONICO_MAIOR), a amplitude do raio da beira (o raio de base vezes de 1 a 1 + IRREGULAR_DO_ASSENTO, o ruído
+	 * elevado a EXPOENTE_DO_ASSENTO), a da largura da volta (VOLTA_DO_ASSENTO vezes de 1 a 1 + IRREGULAR_DA_VOLTA), o alongado ao longo do
+	 * caminho por tipo (QUEDA, BARRIGA, NARIZ, CAUDA: para trás, por onde o avião deslizou; à frente, nenhum: ele parou ali) e o lobo de
+	 * lado por tipo ({o menor, o maior}). O assento e a volta nunca ficam menores que os de antes. ⛑ 09/10/2026, medido na primeira versão:
+	 * com o ruído em volta do raio de antes (de 0,85 a 1,25 dele) e a volta de 7,2 a 16,8, as cenas do mod Carros cabiam pior (no
+	 * QuedasTest, o destroçado sem lugar de 3 para 9 vezes, a cauda de pé sem apoio de 36 para 49) e o plano de um jato largo, no mesmo
+	 * lugar, pedia 991 medidas do chão cru em vez de 538 (o destroçado tentado de novo): o assento das cenas encolhia e a volta ficava mais
+	 * íngreme. ⛑ A revisão do mesmo dia: os harmônicos de 1 a 4 com o peso dividido por k e a amplitude de 0,25 deixavam a cauda e o nariz
+	 * num círculo deslocado (o k = 1 só translada), a 0,2 a 0,4 bloco da forma regular mais perto; agora de 2 a 6, sem dividir, a
+	 * amplitude de 0,45 com o ruído ao quadrado (os lobos, e a área de ~1,4 vez a de base em vez de ~1,6 com o ruído direto), e o lobo
+	 * ou o alongado também no nariz e na cauda (o QuedasDoMundoTest, oAssentoNaoERedondoNemAVoltaFazAneis).
 	 */
-	static final int HARMONICOS_DO_ASSENTO = 4;
-	static final double IRREGULAR_DO_ASSENTO = 0.25;
+	static final int PRIMEIRO_HARMONICO = 2;
+	static final int HARMONICO_MAIOR = 6;
+	static final double IRREGULAR_DO_ASSENTO = 0.45;
+	static final int EXPOENTE_DO_ASSENTO = 2;
 	static final double IRREGULAR_DA_VOLTA = 0.4;
-	static final double[] ALONGADO_ATRAS = {0.3, 0.2, 0, 0};
+	static final double[] ALONGADO_ATRAS = {0.3, 0.2, 0.15, 0};
 	static final double[] ALONGADO_A_FRENTE = {0, 0, 0, 0};
+	static final double[][] LOBO_DO_ASSENTO = {{0, 0}, {0, 0}, {0.08, 0.16}, {0.12, 0.25}};
+	/** Os sorteios do contorno de uma queda (no canal C_ASSENTO): 6 por harmônico (o raio e a volta) e 3 do lobo. */
+	static final int SORTEIOS_DO_CONTORNO = 6 * (HARMONICO_MAIOR - PRIMEIRO_HARMONICO + 1) + 3;
 	/** O núcleo: a meia largura (a seção solta, a busca em volta dela e o espalhamento de lado do campo de destroços). */
 	static final double NUCLEO = 24;
 	/** Longe de quê (blocos; o estudo, 6.4), na aproximação (H1) e no ermo (H2): a beira do núcleo mais a BORDA até a coisa. */
@@ -559,7 +598,7 @@ public final class QuedasDoMundo {
 	public static final long C_NARIZ = 1615;
 	public static final long C_CRATERINHAS = 1616;
 	public static final long C_SEMENTE = 1617;
-	/** O contorno irregular do assento (09/10/2026: Contorno; os índices de 0 a 6 × HARMONICOS_DO_ASSENTO − 1). */
+	/** O contorno irregular do assento (09/10/2026: Contorno; os índices de 0 a SORTEIOS_DO_CONTORNO − 1). */
 	public static final long C_ASSENTO = 1618;
 	/** Os ruídos de coluna (o dado nas coordenadas, sem sal): a beira do sulco e a terra jogada, a fuligem, a terra revirada. */
 	public static final long R_SULCO = 1640;
@@ -1526,7 +1565,7 @@ public final class QuedasDoMundo {
 		double[] craterinhas = {this.dado(a, 1, C_CRATERINHAS), this.dado(a, 2, C_CRATERINHAS), this.dado(a, 3, C_CRATERINHAS),
 				this.dado(a, 4, C_CRATERINHAS), this.dado(a, 5, C_CRATERINHAS), this.dado(a, 6, C_CRATERINHAS)};
 		long semente = Povoados.mistura(a ^ (long) (this.dado(a, 0, C_SEMENTE) * (1L << 53)));
-		double[] contorno = new double[6 * HARMONICOS_DO_ASSENTO];
+		double[] contorno = new double[SORTEIOS_DO_CONTORNO];
 		for (int i = 0; i < contorno.length; i++) {
 			contorno[i] = this.dado(a, i, C_ASSENTO);
 		}
