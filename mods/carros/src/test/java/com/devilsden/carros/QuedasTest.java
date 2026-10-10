@@ -48,6 +48,9 @@ import net.minecraft.core.BlockPos;
  * - nada flutua nem entra no chão: o ponto mais baixo do desenho de cada grupo e de cada peça encosta no chão da conta (de -0,03 a
  *   0,03), e debaixo da face de baixo o vão fica até VAO_DA_PECA;
  * - o nariz cravado fica no buraco (a ponta ao menos 1 abaixo da superfície, a inclinação da queda) e a cauda de pé fica de pé;
+ * - as seções soltas ficam deitadas (desde as fotos do jogo de 09/10/2026: a asa inteira do teco-teco de pé, como um poste): a
+ *   inclinação de cada uma até o limite da forma dela (CenasDosAvioes.INCLINACAO_MAXIMA) e, desde a revisão do mesmo dia (a deriva em
+ *   T de lado, com o profundor de pé), de lado a altura até a dela deitada (ALTURA_DE_LADO);
  * - a saída (a cena do tipo que não cabe): o destroçado ao longo do caminho, ou só as peças e os miúdos; nenhuma cicatriz vazia;
  * - os montes: só nas células livres da camada de cima do chão, ao lado da pegada da seção solta ou da peça meio coberta, longe dos
  *   outros objetos; o queimado só no chão queimado da queda; meio coberta a ~35% (a ±3σ);
@@ -69,9 +72,14 @@ class QuedasTest {
 	/** De cada chão do mundo vazio, cada queda {a semente, as medidas do chão cru que o plano dela pediu} (o oChunkQueMontaOPlano). */
 	private static final Map<String, List<long[]>> DO_PLANO_POR_QUEDA = new HashMap<>();
 	/**
-	 * O teto das medidas do chão cru do chunk que monta o plano de uma queda, no relevo (o calibrado pelo jogo; ~2 ms cada, ~1,6 s): o
+	 * O teto das medidas do chão cru do chunk que monta o plano de uma queda, no relevo (o calibrado pelo jogo; ~2 ms cada, ~1,9 s): o
 	 * medido em 09/10/2026, 695 (o plano do jato largo, 677, e o pior chunk dele), com uma folga de ~15% (a guarda contra o plano ou o
-	 * campo que passam a medir mais).
+	 * campo que passam a medir mais), 800. ⛑ A revisão do contorno do assento (09/10/2026): 891, uma queda inteira de jato largo da
+	 * aproximação que o assento maior mandou para outro lugar, num chão mais áspero (o destroçado tentado de novo, 15 seções soltas sem
+	 * lugar; a média do chunk ficou em ~141, e a do jato largo em ~326, como antes; no serrilhado, 672, e antes do contorno ele chegava a
+	 * 905): o teto passou a 950 (~1,9 s, uma vez por queda). ⛑ A segunda revisão do mesmo dia (o perfil da volta, a seção solta acomodada e
+	 * a metade de uma seção do partido como seção solta): 768 (um jato largo da queda inteira; a média ~146, a do jato largo ~324; no
+	 * serrilhado, 744): o teto voltou a 800.
 	 */
 	static final long PIOR_CHUNK_COM_O_PLANO = 800;
 	private static Rodovias mundo;
@@ -505,6 +513,588 @@ class QuedasTest {
 		}
 		contagem[0] = narizes;
 		contagem[1] = caudas;
+		return p;
+	}
+
+	/**
+	 * AS SEÇÕES SOLTAS FICAM DEITADAS (⛑ 09/10/2026, as fotos do jogo no mundo teste_m4u: na queda inteira do teco-teco de 2 tonéis em
+	 * (28.982, −22.227), uma seção comprida e fina, a ASA INTEIRA do teco-teco, ficou DE PÉ, ~11 blocos de altura, como um poste: o giro
+	 * das soltas, CenasDosAvioes.giroDaSolta, tratava o tonel da asa dos pequenos como fuselagem e o rolava de lado em 30% das vezes). Em
+	 * cada seção que é um grupo só dela (a seção solta do destroçado e da saída, o resto do nariz cravado, os pedaços da cauda de pé, as
+	 * soltas e as metades de uma seção do partido), menos o NARIZ CRAVADO (inclinado de propósito, no buraco), a inclinação pela forma dela
+	 * (CenasDosAvioes.FormaDaSolta, pelo desenho dela: o eixo da roliça, o plano da plana, o da deriva, o do profundor da deriva em T de
+	 * cabeça para baixo e o das hastes da roliça com hastes) fica até a INCLINACAO_MAXIMA da forma; e, sem olhar a forma (⛑ a revisão do
+	 * mesmo dia: a deriva em T do turbo-hélice deitada de lado, com o profundor de pé, ~7,3 blocos, e a cabine do teco-teco de lado na
+	 * ponta de uma haste passavam), DE LADO (a rolagem mais perto de ±90 que de 0 e de 180) a altura do desenho fica até ALTURA_DE_LADO
+	 * vezes a altura dela deitada (o mesmo giro, rolado de volta a 90 graus: de rodas ou virada) mais FOLGA_DE_LADO. A cauda de pé (de pé
+	 * de propósito) é um grupo de várias e não entra. Impressos: as soltas e as de cima do limite por cena (o jeito do avião) e por porte,
+	 * e, por forma, a maior inclinação, a maior altura do desenho (o alto menos o baixo: o poste da asa de pé, ~11) e a maior razão de
+	 * lado contra deitada. As provas: a asa inteira de um pequeno rolada de lado (o giro de antes do primeiro conserto), a deriva em T e a
+	 * cabine do teco-teco de lado (o giro de antes da revisão) são pegas, as duas pela altura de lado.
+	 * <p>
+	 * E APOIADAS NO CHÃO DE VERDADE (⛑ a segunda revisão de 09/10/2026, num chão plano; ⛑ a terceira, no chão da queda): o centro de massa
+	 * de cada uma (o meio dos cubos desenhados pesado pelo volume, cada medida ao menos 1 px: centroDeMassa, contado aqui) fica em cima da
+	 * casca dos pontos do desenho a até APOIO do chão debaixo de cada um (o topo da conta das Ruínas), a até FORA_DO_APOIO dela
+	 * (apoioNoChao): a seção equilibrada numa ponta tomba, e a encostada só na beira de um degrau, o resto no ar sobre o de baixo, também.
+	 * Até a terceira revisão o teste conferia o apoio só num chão plano (o centro de massa contra os pontos até APOIO do mais baixo do
+	 * desenho), e no chão da queda só imprimia: 59 de 2.057 soltas ficavam assim, em ~1 de cada 6 quedas com soltas no relevo (a
+	 * secaoSolta acomodava num chão plano e punha no lugar pelo ponto mais baixo). Impressos, por forma e pela rolagem (de rodas, de lado,
+	 * virada): as soltas, o maior fora do apoio e a menor área do apoio no chão de verdade; e as TOMBADAS NO CHÃO DO LUGAR (as que num chão
+	 * plano não param: deitadas sobre um degrau). As provas do apoio: os giros de antes da acomodação (CenasDosAvioes.acomodada) nas seções
+	 * das quedas, postos no chão de verdade pelo ponto mais baixo, todos pegos, e acomodados, num chão plano, todos apoiados: a cabine do
+	 * teco-teco virada a −172 graus (a da revisão: na ponta de uma haste), a cauda do teco-teco e a do bimotor viradas (em pé sobre a
+	 * deriva), a cauda do teco-teco de rodas na pose exata (só na bequilha), a deriva em T de cabeça para baixo a −175 (numa ponta do
+	 * profundor) e a asa inteira dos pequenos a 8 graus (numa ponta); e a prova do degrau (provaDoDegrau): as tombadas no chão do lugar
+	 * com a pose de antes da terceira revisão (acomodada num chão plano e posta no mesmo lugar pelo ponto mais baixo) pairam e são pegas.
+	 */
+	@Test
+	void asSecoesSoltasFicamDeitadas() {
+		Map<String, int[]> porCena = new TreeMap<>();
+		Map<String, int[]> porPorte = new TreeMap<>();
+		Map<String, double[]> porForma = new TreeMap<>();
+		Map<String, double[]> porPose = new TreeMap<>();
+		List<String> p = new ArrayList<>();
+		for (Quedas.Plano pl : PLANOS) {
+			p.addAll(soltasDeitadas(pl, porCena, porPorte, porForma, porPose));
+		}
+		StringBuilder t = new StringBuilder();
+		int soltas = 0;
+		for (int[] c : porCena.values()) {
+			soltas += c[0];
+		}
+		t.append("por cena: ");
+		porCena.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
+		t.append("por porte: ");
+		porPorte.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d de %d; ", k, c[1], c[0])));
+		t.append("por forma, a maior inclinação, a maior altura, a maior razão de lado contra deitada: ");
+		porForma.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %.1f graus, %.1f blocos e %.2f (%d soltas, %d de lado; o maior fora do apoio %.3f); ", k,
+				c[0], c[1], c[4], (int) c[2], (int) c[3], c[5])));
+		t.append("por forma e pela rolagem, as soltas, as tombadas no chão do lugar (num chão plano não param), o maior fora do apoio e a menor área do apoio no "
+				+ "chão de verdade: ");
+		porPose.forEach((k, c) -> t.append(String.format(Locale.ROOT, "%s %d, %d, %.3f e %.2f; ", k, (int) c[0], (int) c[3], c[1], c[2])));
+		System.out.printf(Locale.ROOT, "[medida] as seções soltas (%d em %d quedas), as acima do limite da inclinação (%s), mais altas de lado que %.2f vezes "
+				+ "deitadas mais %.1f ou com o centro de massa a mais de %.2f fora do apoio no chão de verdade (os pontos do desenho até %.2f do chão debaixo "
+				+ "deles): %s%n", soltas, PLANOS.size(), java.util.Arrays.toString(CenasDosAvioes.INCLINACAO_MAXIMA), ALTURA_DE_LADO, FOLGA_DE_LADO,
+				FORA_DO_APOIO, APOIO, t);
+		// por queda: as quedas com soltas e as com uma solta fora do apoio no chão de verdade, por chão
+		Map<String, int[]> porQueda = new TreeMap<>();
+		for (int i = 0; i < PLANOS.size(); i++) {
+			Quedas.Plano pl = PLANOS.get(i);
+			int[] f = soltasNoChao(pl);
+			if (f[0] > 0) {
+				int[] c = porQueda.computeIfAbsent(CHAO_DO_PLANO.get(i), k -> new int[3]);
+				c[0]++;
+				c[1] += f[1] > 0 ? 1 : 0;
+				c[2] += f[2] > 0 ? 1 : 0;
+			}
+		}
+		StringBuilder tq = new StringBuilder();
+		porQueda.forEach((k, c) -> tq.append(String.format(Locale.ROOT, "%s %d quedas com soltas, %d com uma fora do apoio, %d com uma tombada no chão do lugar; ",
+				k, c[0], c[1], c[2])));
+		System.out.printf(Locale.ROOT, "[medida] as soltas no chão de verdade, por queda: %s%n", tq);
+		assertTrue(soltas > 1000, "poucas soltas: " + soltas);
+		semProblemas("as seções soltas deitadas", p);
+		// as provas: a asa inteira de um pequeno de lado (o giro do primeiro conserto pegou), a deriva em T de lado e a cabine do teco-teco
+		// de lado (o giro de antes da revisão), as duas pela altura de lado (sem olhar a forma)
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		assertTrue(provaDeLado(c -> papeis.get(c.tipo()) == Papel.TONEL_ASA && CenasDosAvioes.forma(Papel.TONEL_ASA, c) == CenasDosAvioes.FormaDaSolta.PLANA, 90,
+				false), "a asa inteira de pé passou (ou nenhuma asa inteira solta nas quedas)");
+		assertTrue(provaDeLado(c -> CenasDosAvioes.forma(papeis.get(c.tipo()), c) == CenasDosAvioes.FormaDaSolta.EM_T, 88, true),
+				"a deriva em T de lado passou (ou nenhuma deriva em T solta nas quedas)");
+		assertTrue(provaDeLado(c -> (c.tipo() == TipoDeCarro.AVIAO_TT_CABINE || c.tipo() == TipoDeCarro.AVIAO_TT_CABINE_B)
+				&& CenasDosAvioes.forma(Papel.NARIZ, c) == CenasDosAvioes.FormaDaSolta.COM_HASTES, 90, true), "a cabine do teco-teco de lado passou (ou nenhuma solta)");
+		// as provas do apoio (a segunda revisão): os giros de antes da acomodação, pegos; acomodados, apoiados
+		assertTrue(provaDoApoio(c -> c.tipo() == TipoDeCarro.AVIAO_TT_CABINE_B || c.tipo() == TipoDeCarro.AVIAO_TT_CABINE, 0, -172),
+				"a cabine do teco-teco virada na ponta da haste passou (ou nenhuma solta)");
+		assertTrue(provaDoApoio(c -> c.tipo() == TipoDeCarro.AVIAO_TT_CAUDA_B, 0, 172), "a cauda do teco-teco virada, em pé sobre a deriva, passou (ou nenhuma solta)");
+		assertTrue(provaDoApoio(c -> c.tipo() == TipoDeCarro.AVIAO_BM_CAUDA, 0, 172), "a cauda do bimotor virada, em pé sobre a deriva, passou (ou nenhuma solta)");
+		assertTrue(provaDoApoio(c -> c.tipo() == TipoDeCarro.AVIAO_TT_CAUDA_B, 0, 0), "a cauda do teco-teco de rodas, só na bequilha, passou (ou nenhuma solta)");
+		assertTrue(provaDoApoio(c -> CenasDosAvioes.forma(papeis.get(c.tipo()), c) == CenasDosAvioes.FormaDaSolta.EM_T, 0, -175),
+				"a deriva em T numa ponta do profundor passou (ou nenhuma solta)");
+		assertTrue(provaDoApoio(c -> c.tipo() == TipoDeCarro.AVIAO_TT_ASA, 0, 8), "a asa inteira do teco-teco numa ponta passou (ou nenhuma solta)");
+		// a prova do degrau (a terceira revisão): a pose de antes, acomodada num chão plano e posta pelo ponto mais baixo no mesmo lugar
+		assertTrue(provaDoDegrau(), "a seção encostada na beira de um degrau, o resto no ar, passou (ou nenhuma tombada no chão do lugar)");
+	}
+
+	/**
+	 * As soltas de um plano no chão de verdade {as soltas, as com o centro de massa fora do apoio (apoioNoChao), as tombadas no chão do
+	 * lugar (num chão plano não param: foraDoApoio)}; o nariz cravado fica de fora (inclinado de propósito, no buraco).
+	 */
+	static int[] soltasNoChao(Quedas.Plano pl) {
+		int[] f = new int[3];
+		if (pl.aviao() == null) {
+			return f;
+		}
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		Map<double[], Integer> grupos = sozinhas(pl);
+		for (Avioes.Secao s : pl.avioes().secoes()) {
+			Carro c = s.carro();
+			if (grupos.get(s.centro()) != 1 || papeis.get(c.tipo()) == Papel.NARIZ && "cravado".equals(pl.aviao().jeito())) {
+				continue;
+			}
+			f[0]++;
+			f[1] += apoioNoChao(pl.queda(), c)[0] > FORA_DO_APOIO ? 1 : 0;
+			f[2] += foraDoApoio(c) > FORA_DO_APOIO ? 1 : 0;
+		}
+		return f;
+	}
+
+	/**
+	 * A PROVA DO DEGRAU (a terceira revisão de 09/10/2026): as soltas TOMBADAS NO CHÃO DO LUGAR (as que num chão plano não param: deitadas
+	 * sobre um degrau, CenasDosAvioes.acomodadaNoChao) com a pose de antes da revisão, a acomodada num chão plano (CenasDosAvioes.acomodada)
+	 * posta no mesmo lugar pelo ponto mais baixo do desenho (assentada): ao menos metade delas fica com o centro de massa fora do apoio no
+	 * chão de verdade, e a primeira dessas é pega pelo soltasDeitadas no plano dela. Impressos: quantas, quantas fora do apoio e PAIRANDO
+	 * (mais da metade das colunas da face de baixo, as com o ponto mais baixo a até meio bloco do mais baixo de todos, a mais de 0,35 do
+	 * chão: a asa inteira do teco-teco ~0,75 acima do terraço, encostada só no canto do degrau), e em quantas quedas. Falso se nenhuma
+	 * serve.
+	 */
+	static boolean provaDoDegrau() {
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		int n = 0;
+		int fora = 0;
+		int pairando = 0;
+		double maior = 0;
+		Set<Queda> quedas = new HashSet<>();
+		Set<Queda> quedasFora = new HashSet<>();
+		Carro primeira = null;
+		Quedas.Plano dela = null;
+		for (Quedas.Plano pl : PLANOS) {
+			if (pl.aviao() == null) {
+				continue;
+			}
+			Map<double[], Integer> grupos = sozinhas(pl);
+			for (Avioes.Secao s : pl.avioes().secoes()) {
+				Carro c = s.carro();
+				if (grupos.get(s.centro()) != 1 || papeis.get(c.tipo()) == Papel.NARIZ && "cravado".equals(pl.aviao().jeito()) || foraDoApoio(c) <= FORA_DO_APOIO) {
+					continue;
+				}
+				n++;
+				quedas.add(pl.queda());
+				Carro antes = assentada(pl.queda(), CenasDosAvioes.acomodada(c));
+				double f = apoioNoChao(pl.queda(), antes)[0];
+				if (f > FORA_DO_APOIO) {
+					fora++;
+					quedasFora.add(pl.queda());
+					maior = Math.max(maior, f);
+					pairando += pairado(pl.queda(), antes) > 0.5 ? 1 : 0;
+					if (primeira == null) {
+						primeira = c;
+						dela = pl;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova do degrau: %d soltas tombadas no chão do lugar (em %d quedas); com a pose de antes (acomodada num chão plano, "
+				+ "posta no mesmo lugar pelo ponto mais baixo), %d fora do apoio no chão de verdade (até %.2f; em %d quedas), %d pairando%n", n, quedas.size(), fora,
+				maior, quedasFora.size(), pairando);
+		if (primeira == null) {
+			return false;
+		}
+		Carro alvo = primeira;
+		List<String> p = estragada(dela, c -> c == alvo, CenasDosAvioes::acomodada, "acomodada num chão plano (a pose de antes da terceira revisão)");
+		return n > 0 && fora * 2 >= n && p != null && p.stream().anyMatch(k -> k.contains("fora do apoio"));
+	}
+
+	/**
+	 * A fração das colunas da FACE DE BAIXO (as com o ponto mais baixo do desenho a até meio bloco do mais baixo de todos) com o ponto mais
+	 * baixo a mais de 0,35 do chão de verdade debaixo dela (a seção pairando: o vão de 0,35 a VAO_DA_PECA).
+	 */
+	static double pairado(Queda q, Carro c) {
+		Map<Long, Double> menor = new HashMap<>();
+		double baixo = Double.MAX_VALUE;
+		double[] d = CenasDosAvioes.desenho(List.of(c), true);
+		for (int i = 0; i < d.length; i += 3) {
+			menor.merge(coluna((int) Math.floor(d[i]), (int) Math.floor(d[i + 2])), d[i + 1], Math::min);
+			baixo = Math.min(baixo, d[i + 1]);
+		}
+		int face = 0;
+		int alto = 0;
+		for (Map.Entry<Long, Double> e : menor.entrySet()) {
+			double ch = altura(q, (int) (e.getKey() >> 32), (int) (long) e.getKey());
+			if (Double.isNaN(ch) || e.getValue() >= baixo + 0.5) {
+				continue;
+			}
+			face++;
+			alto += e.getValue() - ch > 0.35 ? 1 : 0;
+		}
+		return face == 0 ? 0 : alto / (double) face;
+	}
+
+	/**
+	 * O Carro posto no chão de verdade da queda pelo ponto mais baixo do desenho (como a secaoSolta: o chão a somar para o ponto mais alto
+	 * contra o chão da coluna dele encostar), no mesmo lugar e no mesmo giro.
+	 */
+	static Carro assentada(Queda q, Carro c) {
+		double[] d = CenasDosAvioes.desenho(List.of(c), true);
+		double subir = -Double.MAX_VALUE;
+		for (int i = 0; i < d.length; i += 3) {
+			double ch = altura(q, (int) Math.floor(d[i]), (int) Math.floor(d[i + 2]));
+			if (!Double.isNaN(ch)) {
+				subir = Math.max(subir, ch - d[i + 1]);
+			}
+		}
+		return subir == -Double.MAX_VALUE ? c : c.comChao(c.chao() + subir);
+	}
+
+	/** De lado, a altura de uma seção solta fica até isto vezes a altura dela deitada (de rodas ou virada, o mesmo giro) mais FOLGA_DE_LADO. */
+	static final double ALTURA_DE_LADO = 1.2;
+	static final double FOLGA_DE_LADO = 0.5;
+	/**
+	 * O APOIO (a segunda revisão de 09/10/2026, num chão plano; a terceira, no chão de verdade: apoioNoChao; ⚑ proposta do agente): os pontos
+	 * do desenho até APOIO acima do mais baixo (no chão de verdade, do chão debaixo de cada um) encostam (o chão de verdade não é uma mesa:
+	 * a folga de ~2 px), e o centro de massa fica a até FORA_DO_APOIO da casca deles (blocos). Os mesmos números do
+	 * CenasDosAvioes.apoiadaNoChao.
+	 */
+	static final double APOIO = 0.15;
+	static final double FORA_DO_APOIO = 0.05;
+
+	/**
+	 * A PROVA de lado: a primeira seção solta das quedas em que 'qual' vale, rolada para 'rolagem' (de lado, como o giro de antes), é pega
+	 * pelo soltasDeitadas (com 'pelaAltura', pela altura de lado: sem olhar a forma). Falso se nenhuma seção serve.
+	 */
+	static boolean provaDeLado(java.util.function.Predicate<Carro> qual, float rolagem, boolean pelaAltura) {
+		List<String> p = estragada(qual, c -> rolado(c, rolagem), "rolada a " + rolagem);
+		return p != null && (pelaAltura ? p.stream().anyMatch(k -> k.contains("de lado")) : !p.isEmpty());
+	}
+
+	/**
+	 * A PROVA do apoio: as seções soltas das quedas em que 'qual' vale, com a inclinação e a rolagem de um giro de antes da acomodação (o
+	 * mesmo rumo): ao menos metade delas fica fora do apoio num chão plano (o estado de cada uma muda: o amassado, a haste rasgada), e a
+	 * primeira dessas, posta no chão de verdade pelo ponto mais baixo (assentada), é pega pelo soltasDeitadas no plano dela; todas,
+	 * acomodadas num chão plano (CenasDosAvioes.acomodada), ficam apoiadas nele. Falso se nenhuma seção serve.
+	 */
+	static boolean provaDoApoio(java.util.function.Predicate<Carro> qual, float inclinacao, float rolagem) {
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		int n = 0;
+		int pegas = 0;
+		int acomodadas = 0;
+		double maior = 0;
+		for (Quedas.Plano pl : PLANOS) {
+			if (pl.aviao() == null) {
+				continue;
+			}
+			Map<double[], Integer> grupos = sozinhas(pl);
+			for (Avioes.Secao s : pl.avioes().secoes()) {
+				Carro c = s.carro();
+				if (grupos.get(s.centro()) != 1 || papeis.get(c.tipo()) == Papel.NARIZ && "cravado".equals(pl.aviao().jeito()) || !qual.test(c)) {
+					continue;
+				}
+				Carro e = c.comAngulos(inclinacao, rolagem);
+				double fora = foraDoApoio(e);
+				n++;
+				pegas += fora > FORA_DO_APOIO ? 1 : 0;
+				maior = Math.max(maior, fora);
+				acomodadas += foraDoApoio(CenasDosAvioes.acomodada(e)) <= FORA_DO_APOIO ? 1 : 0;
+			}
+		}
+		List<String> p = estragada(c -> qual.test(c) && foraDoApoio(c.comAngulos(inclinacao, rolagem)) > FORA_DO_APOIO, c -> c.comAngulos(inclinacao, rolagem),
+				String.format(Locale.ROOT, "inclinada a %.0f e rolada a %.0f", inclinacao, rolagem));
+		System.out.printf(Locale.ROOT, "[medida] a prova do apoio (inclinada a %.0f e rolada a %.0f): %d de %d fora do apoio (até %.2f), acomodadas, %d de %d apoiadas%n",
+				inclinacao, rolagem, pegas, n, maior, acomodadas, n);
+		return n > 0 && pegas * 2 >= n && acomodadas == n && p != null && p.stream().anyMatch(k -> k.contains("fora do apoio"));
+	}
+
+	/**
+	 * Os problemas do soltasDeitadas com a primeira seção solta das quedas em que 'qual' vale ESTRAGADA ('estragar'; no mesmo plano, posta
+	 * no chão de verdade pelo ponto mais baixo do desenho: assentada); null se nenhuma seção serve.
+	 */
+	static List<String> estragada(java.util.function.Predicate<Carro> qual, java.util.function.UnaryOperator<Carro> estragar, String como) {
+		for (Quedas.Plano pl : PLANOS) {
+			List<String> p = estragada(pl, qual, estragar, como);
+			if (p != null) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	/** O mesmo, num plano só. */
+	static List<String> estragada(Quedas.Plano pl, java.util.function.Predicate<Carro> qual, java.util.function.UnaryOperator<Carro> estragar, String como) {
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		if (pl.aviao() == null) {
+			return null;
+		}
+		List<Avioes.Secao> secoes = new ArrayList<>(pl.avioes().secoes());
+		for (int i = 0; i < secoes.size(); i++) {
+			Carro c = secoes.get(i).carro();
+			// a seção solta (um grupo só dela), menos o nariz cravado (inclinado de propósito: o soltasDeitadas não o confere)
+			if (sozinhas(pl).get(secoes.get(i).centro()) != 1 || papeis.get(c.tipo()) == Papel.NARIZ && "cravado".equals(pl.aviao().jeito())
+					|| !qual.test(c)) {
+				continue;
+			}
+			Avioes.Secao s = secoes.get(i);
+			secoes.set(i, new Avioes.Secao(assentada(pl.queda(), estragar.apply(c)), s.ordem(), s.centro(), s.celulas(), s.chunks(), s.aviao()));
+			Quedas.Plano estragado = new Quedas.Plano(pl.queda(), AvioesTest.com(pl.avioes(), secoes, pl.avioes().pecas(), pl.avioes().avioes()), pl.montes());
+			List<String> p = soltasDeitadas(estragado, new TreeMap<>(), new TreeMap<>(), new TreeMap<>(), new TreeMap<>());
+			System.out.printf(Locale.ROOT, "[medida] a prova (%s %s): %s%n", c.tipo(), como, p);
+			return p;
+		}
+		return null;
+	}
+
+	/**
+	 * O quanto o centro de massa da seção, num CHÃO PLANO, fica fora do APOIO dela (blocos; 0 dentro): o centro de massa é o meio dos
+	 * cubos desenhados pesado pelo volume, cada medida ao menos 1 px (centroDeMassa, contado aqui), e o apoio, a casca dos pontos do
+	 * desenho até APOIO acima do mais baixo. {o fora, a área do apoio}.
+	 */
+	static double[] apoio(Carro c) {
+		double[] d = CenasDosAvioes.desenho(c);
+		double baixo = Double.MAX_VALUE;
+		for (int i = 1; i < d.length; i += 3) {
+			baixo = Math.min(baixo, d[i]);
+		}
+		List<double[]> encostam = new ArrayList<>();
+		for (int i = 0; i < d.length; i += 3) {
+			if (d[i + 1] <= baixo + APOIO) {
+				encostam.add(new double[] {d[i], d[i + 2]});
+			}
+		}
+		double[] cm = centroDeMassa(c);
+		List<double[]> h = cascaDoApoio(encostam);
+		return new double[] {foraDaCasca(new double[] {cm[0], cm[2]}, h), area(h)};
+	}
+
+	/**
+	 * O CENTRO DE MASSA da seção no giro dela (blocos, relativo ao meio: o espaço do desenho), contado aqui: o meio de cada cubo que o
+	 * CarroRenderer desenha (DesenhoDoModelo.desenhado) pesado pelo volume, cada medida ao menos 1 px.
+	 */
+	static double[] centroDeMassa(Carro c) {
+		Postura.Matriz m = Postura.matriz(c);
+		double e = c.tipo().escala / 16.0;
+		double[] cm = new double[3];
+		double v = 0;
+		try {
+			for (DesenhoDoModelo.Cubo k : DesenhoDoModelo.cubos(c.tipo())) {
+				if (!DesenhoDoModelo.desenhado(k, c)) {
+					continue;
+				}
+				double vol = Math.max(1, Math.abs(k.ate()[0] - k.de()[0])) * Math.max(1, Math.abs(k.ate()[1] - k.de()[1]))
+						* Math.max(1, Math.abs(k.ate()[2] - k.de()[2]));
+				double[] meio = k.conta((k.de()[0] + k.ate()[0]) / 2.0, (k.de()[1] + k.ate()[1]) / 2.0, (k.de()[2] + k.ate()[2]) / 2.0);
+				double[] w = m.noMundo(meio[0] * e, meio[1] * e, meio[2] * e);
+				for (int i = 0; i < 3; i++) {
+					cm[i] += w[i] * vol;
+				}
+				v += vol;
+			}
+		} catch (java.io.IOException ex) {
+			throw new java.io.UncheckedIOException(ex);
+		}
+		return new double[] {cm[0] / v, cm[1] / v, cm[2] / v};
+	}
+
+	/** O quanto o centro de massa fica fora do apoio num chão plano (apoio). */
+	static double foraDoApoio(Carro c) {
+		return apoio(c)[0];
+	}
+
+	/**
+	 * O APOIO NO CHÃO DE VERDADE da queda (o topo da conta das Ruínas; o chão em degraus de bloco) {o quanto o centro de massa fica fora,
+	 * a área do apoio}: o apoio é a casca dos pontos do desenho até APOIO acima do chão debaixo de cada um; sem nenhum, o fora é MAX_VALUE
+	 * (a seção flutua).
+	 */
+	static double[] apoioNoChao(Queda q, Carro c) {
+		double[] d = CenasDosAvioes.desenho(List.of(c), true);
+		List<double[]> encostam = new ArrayList<>();
+		for (int i = 0; i < d.length; i += 3) {
+			double ch = altura(q, (int) Math.floor(d[i]), (int) Math.floor(d[i + 2]));
+			if (!Double.isNaN(ch) && d[i + 1] - ch <= APOIO) {
+				encostam.add(new double[] {d[i], d[i + 2]});
+			}
+		}
+		if (encostam.isEmpty()) {
+			return new double[] {Double.MAX_VALUE, 0};
+		}
+		double[] cm = centroDeMassa(c);
+		List<double[]> h = cascaDoApoio(encostam);
+		return new double[] {foraDaCasca(new double[] {c.x() + cm[0], c.z() + cm[2]}, h), area(h)};
+	}
+
+	/** A área do polígono {x, z} (0 com menos de 3 pontos). */
+	static double area(List<double[]> h) {
+		double area = 0;
+		for (int i = 0; h.size() >= 3 && i < h.size(); i++) {
+			double[] a = h.get(i);
+			double[] b = h.get((i + 1) % h.size());
+			area += (a[0] * b[1] - a[1] * b[0]) / 2;
+		}
+		return Math.abs(area);
+	}
+
+	/** A casca convexa dos pontos {x, z} (a cadeia monótona), em volta (contra o relógio, x para a direita e z para cima). */
+	static List<double[]> cascaDoApoio(List<double[]> pontos) {
+		List<double[]> s = new ArrayList<>(pontos);
+		s.sort((a, b) -> a[0] != b[0] ? Double.compare(a[0], b[0]) : Double.compare(a[1], b[1]));
+		if (s.size() < 3) {
+			return s;
+		}
+		double[][] h = new double[2 * s.size()][];
+		int k = 0;
+		for (double[] q : s) {
+			while (k >= 2 && giro(h[k - 2], h[k - 1], q) <= 0) {
+				k--;
+			}
+			h[k++] = q;
+		}
+		for (int i = s.size() - 2, t = k + 1; i >= 0; i--) {
+			double[] q = s.get(i);
+			while (k >= t && giro(h[k - 2], h[k - 1], q) <= 0) {
+				k--;
+			}
+			h[k++] = q;
+		}
+		return new ArrayList<>(java.util.Arrays.asList(h).subList(0, Math.max(1, k - 1)));
+	}
+
+	static double giro(double[] o, double[] a, double[] b) {
+		return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+	}
+
+	/** A distância do ponto até o segmento de 'a' a 'b' ({x, z}). */
+	static double aoSegmento(double[] p, double[] a, double[] b) {
+		double vx = b[0] - a[0];
+		double vz = b[1] - a[1];
+		double l2 = vx * vx + vz * vz;
+		double t = l2 == 0 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / l2));
+		return Math.hypot(p[0] - a[0] - vx * t, p[1] - a[1] - vz * t);
+	}
+
+	/** O quanto o ponto fica fora da casca (0 dentro; a ponta e a aresta não têm dentro). */
+	static double foraDaCasca(double[] p, List<double[]> h) {
+		if (h.size() == 1) {
+			return Math.hypot(p[0] - h.get(0)[0], p[1] - h.get(0)[1]);
+		}
+		if (h.size() == 2) {
+			return aoSegmento(p, h.get(0), h.get(1));
+		}
+		boolean dentro = true;
+		double menor = Double.MAX_VALUE;
+		for (int i = 0; i < h.size(); i++) {
+			double[] a = h.get(i);
+			double[] b = h.get((i + 1) % h.size());
+			if (giro(a, b, p) < 0) {
+				dentro = false;
+			}
+			menor = Math.min(menor, aoSegmento(p, a, b));
+		}
+		return dentro ? 0 : menor;
+	}
+
+	/** A pose pela rolagem: de rodas (até 45 de 0), virada (até 45 de 180) ou de lado. */
+	static String pose(Carro c) {
+		double r = ((c.rolagem() % 360) + 360) % 360;
+		return r < 45 || r > 315 ? "rodas" : r > 135 && r < 225 ? "virada" : "lado";
+	}
+
+	/** O Carro com outra rolagem (o mesmo lugar, rumo e inclinação). */
+	static Carro rolado(Carro c, float rolagem) {
+		return new Carro(c.tipo(), c.x(), c.z(), c.chao(), c.rumo(), c.inclinacao(), rolagem, c.apoio(), c.cor(), c.cor2(), c.ferrugem(), c.vidro(), c.rodas(),
+				c.portaAberta(), c.portaFaltando(), c.amassado(), c.extras(), c.fila(), c.semente());
+	}
+
+	/** A altura do desenho do Carro no giro dele (blocos: o ponto mais alto menos o mais baixo). */
+	static double alturaDoDesenho(Carro c) {
+		double[] d = CenasDosAvioes.desenho(c);
+		double baixo = Double.MAX_VALUE;
+		double alto = -Double.MAX_VALUE;
+		for (int i = 1; i < d.length; i += 3) {
+			baixo = Math.min(baixo, d[i]);
+			alto = Math.max(alto, d[i]);
+		}
+		return alto - baixo;
+	}
+
+	/**
+	 * A ALTURA DEITADA de uma seção DE LADO (a rolagem mais perto de ±90 que de 0 e de 180): a maior das duas alturas do mesmo giro rolado
+	 * de volta a 90 graus (uma de rodas, a outra virada); NaN se ela não está de lado.
+	 */
+	static double alturaDeitada(Carro c) {
+		double r = ((c.rolagem() % 360) + 360) % 360;
+		if (Math.round(r / 90) % 2 == 0) {
+			return Double.NaN;
+		}
+		return Math.max(alturaDoDesenho(rolado(c, c.rolagem() - 90)), alturaDoDesenho(rolado(c, c.rolagem() + 90)));
+	}
+
+	/** Quantas seções há no grupo de cada seção (o centro do grupo é o mesmo vetor: 1 é a seção solta). */
+	static Map<double[], Integer> sozinhas(Quedas.Plano pl) {
+		Map<double[], Integer> porGrupo = new java.util.IdentityHashMap<>();
+		for (Avioes.Secao s : pl.avioes().secoes()) {
+			porGrupo.merge(s.centro(), 1, Integer::sum);
+		}
+		return porGrupo;
+	}
+
+	/**
+	 * As seções soltas de um plano (asSecoesSoltasFicamDeitadas) acima do limite da inclinação da forma delas, mais altas de lado que
+	 * deitadas (ALTURA_DE_LADO e FOLGA_DE_LADO) ou com o centro de massa fora do apoio no chão de verdade (apoioNoChao, FORA_DO_APOIO);
+	 * 'porCena' e 'porPorte' recebem {as soltas, as acima}, 'porForma' {a maior inclinação, a maior altura do desenho, as soltas, as de lado,
+	 * a maior razão de lado contra deitada, o maior fora do apoio}, e 'porPose' (a forma e a pose pela rolagem) {as soltas, o maior fora do
+	 * apoio, a menor área do apoio, as tombadas no chão do lugar (num chão plano não param: foraDoApoio)}.
+	 */
+	static List<String> soltasDeitadas(Quedas.Plano pl, Map<String, int[]> porCena, Map<String, int[]> porPorte, Map<String, double[]> porForma,
+			Map<String, double[]> porPose) {
+		List<String> p = new ArrayList<>();
+		Avioes.Aviao a = pl.aviao();
+		if (a == null) {
+			return p;
+		}
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		Map<double[], Integer> porGrupo = sozinhas(pl);
+		for (Avioes.Secao s : pl.avioes().secoes()) {
+			Carro c = s.carro();
+			Papel papel = papeis.get(c.tipo());
+			if (porGrupo.get(s.centro()) != 1 || papel == Papel.NARIZ && "cravado".equals(a.jeito())) {
+				continue;
+			}
+			CenasDosAvioes.FormaDaSolta f = CenasDosAvioes.forma(papel, c);
+			double incl = CenasDosAvioes.inclinacao(c, f);
+			double altura = alturaDoDesenho(c);
+			// de lado contra deitada (o motor rola livre: a nacele é redonda, e o pilone que sai dela é curto)
+			double deitada = papel == Papel.MOTOR ? Double.NaN : alturaDeitada(c);
+			boolean inclinada = incl > CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()] + 1e-3;
+			if (inclinada && f == CenasDosAvioes.FormaDaSolta.EM_T && altura <= alturaDoDesenho(c.comAngulos(0, 180)) + FOLGA_DE_LADO) {
+				// a deriva em T acomodada que tombou de frente ou de trás sobre a ponta da deriva (o leme caído tira o centro de massa de cima da
+				// corda do profundor: CenasDosAvioes.INCLINACAO_MAXIMA) vale se fica mais baixa que de cabeça para baixo (o ⊥)
+				inclinada = false;
+			}
+			boolean deLado = !Double.isNaN(deitada) && altura > ALTURA_DE_LADO * deitada + FOLGA_DE_LADO + 1e-6;
+			double[] ap = apoioNoChao(pl.queda(), c);
+			boolean semApoio = ap[0] > FORA_DO_APOIO;
+			boolean acima = inclinada || deLado || semApoio;
+			int[] pc = porCena.computeIfAbsent(a.jeito(), k -> new int[2]);
+			int[] pp = porPorte.computeIfAbsent(a.familia(), k -> new int[2]);
+			pc[0]++;
+			pp[0]++;
+			pc[1] += acima ? 1 : 0;
+			pp[1] += acima ? 1 : 0;
+			double[] pf = porForma.computeIfAbsent(f.name(), k -> new double[6]);
+			pf[0] = Math.max(pf[0], incl);
+			pf[1] = Math.max(pf[1], altura);
+			pf[2]++;
+			if (!Double.isNaN(deitada)) {
+				pf[3]++;
+				pf[4] = Math.max(pf[4], altura / deitada);
+			}
+			pf[5] = Math.max(pf[5], ap[0]);
+			double[] po = porPose.computeIfAbsent(f.name() + " " + pose(c), k -> new double[] {0, 0, Double.MAX_VALUE, 0});
+			po[0]++;
+			po[3] += foraDoApoio(c) > FORA_DO_APOIO ? 1 : 0;
+			po[1] = Math.max(po[1], ap[0]);
+			po[2] = Math.min(po[2], ap[1]);
+			if (semApoio) {
+				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s %s (rolagem %.0f, inclinação %.1f) com o centro de massa a %.2f fora do apoio no chão "
+						+ "de verdade (a área do apoio %.2f)", nome(pl, c), a.jeito(), papel, f, pose(c), c.rolagem(), c.inclinacao(), ap[0], ap[1]));
+			}
+			if (inclinada) {
+				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s inclinada %.1f graus (o limite %.0f), %.1f blocos de altura", nome(pl, c), a.jeito(), papel,
+						f, incl, CenasDosAvioes.INCLINACAO_MAXIMA[f.ordinal()], altura));
+			}
+			if (deLado) {
+				p.add(String.format(Locale.ROOT, "%s (%s): a seção %s %s de lado com %.1f blocos de altura (deitada, %.1f: o limite %.1f)", nome(pl, c), a.jeito(),
+						papel, f, altura, deitada, ALTURA_DE_LADO * deitada + FOLGA_DE_LADO));
+			}
+		}
 		return p;
 	}
 

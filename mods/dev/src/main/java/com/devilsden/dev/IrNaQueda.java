@@ -378,7 +378,11 @@ final class IrNaQueda {
 				m.put("caminho", Math.round(q.comprimento()));
 				m.put("fogo", Math.round(q.raioDoFogo() * 10) / 10.0);
 				if (q.assento() != null) {
-					m.put("assento", Map.of("raio", Math.round(q.assento().raio()), "nivel", q.assento().nivel()));
+					// o raio de antes e, desde o contorno irregular (09/10/2026), a beira e a volta de cada ângulo: o menor e o maior
+					double[] fx = q.assento().faixas();
+					m.put("assento", Map.of("raio", Math.round(q.assento().raio()), "nivel", q.assento().nivel(), "beira",
+							List.of(Math.round(fx[0] * 10) / 10.0, Math.round(fx[1] * 10) / 10.0), "volta",
+							List.of(Math.round(fx[2] * 10) / 10.0, Math.round(fx[3] * 10) / 10.0)));
 				}
 				if (comCorte) {
 					QuedasDoMundo.CorteDoChao ca = r.quedas().corteNasCelulas(q);

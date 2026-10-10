@@ -81,8 +81,15 @@ Comece aqui:
   `mods/dev/roteiros/m4a2-integracao.txt`; as pranchas em `docs/design/fotos/m4a2/`). Ver [[13-os-avioes]], "A integração do M4A2".
 - **M4A2f e g (as quedas de avião fora dos aeroportos e as pistas de terra) feitos na conta em 09/10/2026 e juntados na integração do
   mesmo dia** (o build inteiro passa; a queda foge da pista de terra; pelas duas medidas do jogo do mesmo dia, o chão das quedas é a
-  regra dos assentos com o teto do campo): sem fotos ainda (o roteiro das duas, `mods/dev/roteiros/m4a2-fg.txt`, no teste_m4u). Ver
-  [[12-os-aeroportos]] e [[13-os-avioes]], "A integração do M4A2f e g".
+  regra dos assentos com o teto do campo): vistos no jogo em 09/10/2026 (o roteiro das duas, `mods/dev/roteiros/m4a2-fg.txt`, no
+  teste_m4u: 12 de 15 quedas sorteadas acharam lugar, cada pedaço do chão no teto dele); dois defeitos das fotos corrigidos na conta
+  no mesmo dia, o assento redondo com os anéis da volta e a asa inteira do teco-teco de pé como um poste (o contorno irregular do
+  assento e as seções soltas deitadas; refeitos na revisão do mesmo dia: o assento da primeira correção ainda era um círculo
+  deslocado, e a deriva em T e a cabine do teco-teco ainda ficavam de lado; e na segunda revisão: os degraus da volta ainda eram
+  anéis paralelos à beira, e as seções soltas ainda ficavam numa ponta, agora o perfil da volta e a seção solta acomodada; e na
+  terceira: as soltas ainda pairavam encostadas na beira de um degrau, agora apoiadas no chão de verdade), esperando
+  as fotos de novo. Ver [[12-os-aeroportos]] e
+  [[13-os-avioes]], "A integração do M4A2f e g".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

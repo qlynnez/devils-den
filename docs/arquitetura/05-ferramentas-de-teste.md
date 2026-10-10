@@ -506,7 +506,8 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     a regra do chão; o total, por porte, por tipo e por lugar (a H1 e a H2), as sorteadas, as achadas, as sem lugar e os motivos de
     cada lugar recusado (o "chao_assento", o "chao_volta", o "chao_degrau", a "rodovia", o "vulcao"...); os km² por queda achada no
     ermo; cada sorteada (onde, o tipo, o porte, achada ou não, o meio do sítio do aeroporto ou da célula, o destroço principal, o
-    caminho, o fogo, o assento, as tentativas e os motivos) e, com "corte", o corte e o aterro de cada achada pelas células do
+    caminho, o fogo, o assento (o raio de base e o nível; desde o contorno irregular de 09/10/2026, a "beira" e a "volta": o menor e o
+    maior raio da beira e a volta mais estreita e a mais larga, em 360 ângulos), as tentativas e os motivos) e, com "corte", o corte e o aterro de cada achada pelas células do
     gerador (o "maior_nos_cantos", um piso, e o "teto_por_coluna", o teto; desde o teto do campo, 09/10/2026, no chão inteiro e os dois
     de cada PEDAÇO, o "assento", a "volta" e o "campo", com o "teto_da_regra" de cada um, 4, 6 e 3; o "corte_aterro" da caixa junta os
     de todas, o maior de cada pedaço, com as "medidas_do_chao_cru"; ⛑ a revisão de 09/10/2026: era o maior a cada 8, 1 de 64 colunas,

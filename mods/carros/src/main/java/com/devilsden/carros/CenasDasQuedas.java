@@ -134,7 +134,7 @@ final class CenasDasQuedas {
 			double x = s[0] + dir[0] * comp * t - dir[1] * g;
 			double z = s[1] + dir[1] * comp * t + dir[0] * g;
 			Montagem.Acabamento ap = CenasDosAvioes.soltaRasgada(fi, p, base.apply(p), qq);
-			float[] giro = CenasDosAvioes.giroDaSolta(p.secao().papel(), qq, rumo);
+			float[] giro = CenasDosAvioes.giroDaSolta(fi, p, ap, qq, rumo);
 			if (CenasDosAvioes.secaoSolta(m, l, fi, p, ap, giro[0], giro[1], giro[2], x, z, 8, ctx)) {
 				postas++;
 			}
@@ -273,7 +273,7 @@ final class CenasDasQuedas {
 			Montagem.Parte p = pedacos.get(k);
 			k = proximoPapel(pedacos, k);
 			Montagem.Acabamento a = CenasDosAvioes.soltaRasgada(fi, p, base.apply(p), qq);
-			float[] giro = CenasDosAvioes.giroDaSolta(p.secao().papel(), qq, rumo);
+			float[] giro = CenasDosAvioes.giroDaSolta(fi, p, a, qq, rumo);
 			CenasDosAvioes.secaoSolta(m, l, fi, p, a, giro[0], giro[1], giro[2], c.x(), c.z(), c.raio() + 6, ctx);
 		}
 		double[] s = q.toque();
