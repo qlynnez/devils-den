@@ -1,6 +1,7 @@
 # M4A2f, AS QUEDAS DE AVIÃO FORA DOS AEROPORTOS (09/10/2026; proposta do agente): a H1, na linha de aproximação ou de decolagem de um
 # aeroporto (~15% deles, de 400 a 3.000 blocos da cabeceira, sempre além das luzes de aproximação), e a H2, no ermo, longe de tudo
-# (~1 sorteada a cada 258 km² desde a decisão do dono de 09/10/2026, o dobro; era ~1 a cada 516). Os quatro tipos: o CAMPO (a queda
+# (~1 queda achada a cada 170 km² na média desde a decisão do dono de 09/10/2026, 41% das células; era ~1 sorteada a cada 516). Os
+# quatro tipos: o CAMPO (a queda
 # inteira: o destroçado ao longo do caminho, o sulco no começo), a BARRIGA (o partido em 2 ou 3 no fim do sulco), o nariz CRAVADO (a
 # seção do nariz no buraco que ela abriu, inclinada de 20 a 35 graus, o resto
 # espalhado atrás) e a CAUDA DE PÉ (o que caiu do céu: a cauda de pé e de 1 a 2 pedaços sozinhos, cada um na craterinha dele).

@@ -779,7 +779,7 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
 
   | | H1, a aproximação | H2, o ermo |
   |---|---|---|
-  | quem tem | 15% dos aeroportos | uma grade própria de 8.192 × 8.192 com 26% (~1 sorteada a cada 258 km²; ⚑ o dono, 09/10/2026, "Mais comuns": o dobro dos 13% do estudo, ~1 a cada 516 km²) |
+  | quem tem | 15% dos aeroportos | uma grade própria de 8.192 × 8.192 com **41%** (~1 queda achada a cada **170 km²** na média; ⚑ o dono, 09/10/2026: "Mais comuns" e, à trava de coerência, "~1 a cada 170 km²"; o estudo, 13%, ~1 sorteada a cada 516 km²; o dobro, 26%, aplicado antes da resposta, ~1 achada a cada ~270 km²) |
   | o destroço principal | no prolongamento do eixo da pista, de 400 a 3.000 da cabeceira (o quadrado do sorteio: mais perto mais vezes), a até ±150 do eixo, nas 8 primeiras tentativas; nas seguintes (desde 09/10/2026), a faixa abre aos poucos, até 7.000 da cabeceira na última e, de lado, num **cone**: a lateral até 0,15 da distância, entre ±150 e ±600 (no morro, a linha inteira fica no mesmo relevo). Nenhum lugar fica mais torto que o canto da faixa do estudo (150 de lado a 400: 20,6 graus do eixo), e depois de 1.000 da cabeceira, a até 8,5 graus (⛑ a revisão de 09/10/2026: a primeira versão abria ±600 em qualquer distância, até 56 graus do eixo, o campo correndo ao lado do aeroporto; e ia só até 5.000) | dentro da célula, a 800 da borda dela (duas quedas de células vizinhas nunca se encostam) |
   | a direção | pousando (para a pista, 65%) ou decolando (para fora), até 25 graus torta | qualquer uma |
   | a família (o porte) | a do acidente da planta do aeroporto: o regional, o teco-teco 15%, o turbo-hélice 34%, o jato regional 25%, o médio 26%; o internacional, o médio e o largo, meio a meio | qualquer uma, os jatos grandes mais raros: o teco-teco 25%, o bimotor 20%, o turbo-hélice 20%, o jato regional 15%, o médio 13%, o largo 7% |
@@ -874,14 +874,16 @@ caídos fora dos aeroportos"). ⚑ Os números são proposta do agente.
   m4a2-fg, o lugar A, do ermo, nunca é a H1 do lugar B) do `/dd aviao`; o `/dd aviao contar`, que diz também as quedas (desde
   09/10/2026, com as sorteadas da caixa por porte e por tipo); e o **`/dd aviao quedas RAIO NOME [corte]`** (09/10/2026: as quedas
   SORTEADAS a até 64.000 blocos sem visitar nada, só o chão cru, por porte, por tipo e por lugar, com os motivos de cada lugar recusado;
-  no relevo dos testes, a caixa de raio 32.000 pede ~7.100 medidas do chão cru das quedas e ~300 das pistas de terra, ~15 s, e o
-  "corte" mais ~12.100, ~24 s, desde as quantidades do dono de 09/10/2026, o dobro das quedas no ermo e a metade das pistas; antes,
-  ~4.500, ~800, ~11 s e ~8.200, ~16 s) ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
+  no relevo dos testes, a caixa de raio 32.000 pede ~10.200 medidas do chão cru das quedas e ~600 das pistas de terra, ~21 s, e o
+  "corte" mais ~18.200, ~36 s, desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo; com o dobro das quedas no ermo
+  e a metade das pistas, ~7.100, ~300, ~15 s e ~12.100, ~24 s; antes das quantidades do dono, ~4.500, ~800, ~11 s e ~8.200, ~16 s)
+  ([[05-ferramentas-de-teste]]; o roteiro `mods/dev/roteiros/m4a2f-quedas.txt`, num mundo novo; o das
   quedas e das pistas de terra juntas, `mods/dev/roteiros/m4a2-fg.txt`). Duas medidas do chão de cada queda, diferentes: o
   **"corte_aterro"** (em toda queda, pela conta: `QuedasDoMundo.corteNasCelulas`, desde a revisão de 09/10/2026: o chão cru nos cantos
-  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.420 medidas
-  por queda no relevo dos testes (desde o dobro das quedas no ermo; eram ~1.540: a mistura do teste ganhou quedas do ermo, de aviões
-  menores), 1 a cada ~17,7 colunas, ~3 s, do teco-teco ~500 ao jato largo ~3.150, ~6 s, na thread do servidor;
+  das células de 4 com uma coluna no chão da queda e as colunas que eles não certificam, ~2 ms cada: o chão inteiro, ~1.390 medidas
+  por queda no relevo dos testes (desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo; com o dobro, ~1.420, e com a
+  chance do estudo, ~1.540: a mistura do teste ganha quedas do ermo, de aviões menores), 1 a cada ~17,7 colunas, ~2,8 s, do teco-teco
+  ~510 ao jato largo ~3.140, ~6 s, na thread do servidor;
   o que o jogo já mediu da queda, guardado, não conta de novo; o
   "maior_nos_cantos", um PISO do maior de cada coluna, e o "teto_por_coluna", o TETO, o maior que uma coluna pode ter; desde a segunda
   medida do jogo, 09/10/2026, os dois de cada PEDAÇO, o "assento", a "volta" e o "campo", cada um com o "teto_da_regra", 4, 6 e 3, e o
@@ -969,7 +971,8 @@ campo em 505 colunas (até 6); e, à mão, o campo sem o `Math.max` do canto mai
 78: o `oCampoDeitaNoChaoDeVerdadeNaCrista` reprova).
 
 ### Medido com o dobro das quedas no ermo (na conta, QuedasDoMundoTest, 09/10/2026: a decisão do dono; o chão de RELEVO, calibrado pelo jogo)
-A tabela de cima foi medida com a chance de 13%. Com 26% (o dobro, a decisão do dono), as sorteadas de antes continuam sorteadas, com
+A tabela de cima foi medida com a chance de 13%. Com 26% (o dobro, a decisão do dono; ⛑ no mesmo dia, a resposta dele à trava de
+coerência levou a 41%: a seção seguinte), as sorteadas de antes continuam sorteadas, com
 os mesmos sorteios (o dado da célula abaixo de 13%), e as novas são as células de 13% a 26%; a H1, as regras do chão e as distâncias
 não mudaram. Com a metade das pistas de terra (a mesma decisão), a queda que fugia de uma pista que sumiu volta ao lugar dela.
 
@@ -988,14 +991,44 @@ não mudaram. Com a metade das pistas de terra (a mesma decisão), a queda que f
 A prova pelo código de produção, à mão (09/10/2026): com a chance de antes (13%), o `oDobroDasQuedasNoErmo` reprova (55 sorteadas e 53
 achadas, 1 a cada 547 km²: as de antes, iguais; por 4.096 km², ~7,9 sorteadas e ~7,6 achadas).
 
+### Medido com ~1 queda a cada 170 km² no ermo (na conta, QuedasDoMundoTest, 09/10/2026: a decisão do dono; o chão de RELEVO, calibrado pelo jogo)
+As tabelas de cima foram medidas com a chance do estudo (13%) e com o dobro (26%). À trava de coerência, o dono respondeu "~1 a cada
+170 km²" (vale o número, na média; [[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas pelo dono"). A
+chance que dá ~170 km² por queda ACHADA, na média: a célula tem 67,1 km², e no relevo dos testes ~96,5% das sorteadas acham lugar
+(a curva abaixo), 67,1 / (170 × 0,965) = **0,41**. Os ~42% da pergunta usavam os 94,8% dos mundos de relevo com o dobro, uma amostra
+pequena (as células de 13% a 26% deles acharam lugar menos: 56 de 60). A célula de 8.192, a margem de 800 (uma queda por célula), as
+distâncias, a H1 (15%), os portes, os tipos e os sais não mudaram: as sorteadas de antes continuam, com os mesmos sorteios, e as novas
+são as células de 26% a 41%. Uma queda por célula não impede os 170 km² (o teto, todas as células sorteadas, seria ~1 achada a cada
+~70 km²), e a margem segura o espaçamento: o chão de uma queda vai a até ~520 do destroço principal (a queda inteira de um jato médio
+ou largo no ermo: 95% de um caminho de 500 atrás dele, mais a meia largura de 33 e a borda), e duas quedas de células vizinhas ficam a
+pelo menos ~560 uma da outra (o exigido entre elas, 300: o `entreElas` confere).
+
+| o quê | medida |
+|---|---|
+| os mundos de relevo (o `umaQuedaACada170Km2NoErmo`, que era o `oDobroDasQuedasNoErmo`: os 3 mundos, 432 células, 28.991 km²) | **171 sorteadas no ermo (39,6%; a chance 41%) e 165 achadas (96,5%): 1 a cada 176 km²** (os três mundos sortearam 0,6 desvio abaixo da chance; o mundo vazio, abaixo, dá 170); por mundo, 55, 54 e 56 achadas (1 a cada 176, 179 e 173 km²); as de antes continuam: o dado abaixo de 13%, 55 sorteadas e 53 achadas (547 km²), e abaixo de 26%, 115 e 109 (266 km²), as das tabelas de cima; as novas (de 26% a 41%), 56 sorteadas e 56 achadas; por porte, as achadas de cada sorteada: o teco-teco 43 de 45, o bimotor 33 de 33, o turbo-hélice 30 de 31, o jato regional 29 de 30, o médio 17 de 19, o largo 13 de 13. A aproximação não mudou (7 de 67 aeroportos). A faixa do teste, **de 145 a 200 km² por achada**, não segue a constante (as de antes, 547 e 266, reprovam) |
+| **o que o jogo deve mostrar** por 4.096 km² (a caixa do `/dd aviao quedas 32000`: 61 células do ermo) | **~25 sorteadas no ermo e ~24 achadas, 1 a cada ~170 km²** (eram ~15,9 e ~15 com o dobro, ~7,9 e ~7,6 com a chance do estudo); nos mundos de relevo, 23,3 achadas por 4.096 km². No **teste_m4u** (a semente 20261003, a do teste_m4t: o jogo mediu ali 14 sorteadas e 12 achadas no ermo da caixa com 13%, mais que as ~8 da chance; a caixa pega as 64 células com o meio nela), as 14 continuam e entram ~16 novas (as 50 células sem queda, cada uma com a chance de 0,28 / 0,87): **~30 sorteadas e ~27 a 28 achadas no ermo, 1 a cada ~150 km²**; com a H1 da caixa (sorteada e sem lugar no teste_m4t), ~31 sorteadas |
+| a curva (à mão, 09/10/2026: a chance em 60% uma vez, e cada célula com o dado dela; a H2 não lê outra H2, e a H1 nunca lê a H2, então o lugar de cada célula não depende da chance) | 1 achada a cada, nos mundos de relevo e no mundo vazio: com 38%, 189 e 185 km²; 40%, 180 e 175; **41%, 176 e 170**; 42%, 173 e 166; 43%, 169 e 162; 44%, 163 e 158; 50%, 145 e 142. A fração que acha lugar, de 96% a 97% em toda faixa do dado (até 60%: 246 de 254 nos mundos de relevo e 2.040 de 2.118 no vazio) |
+| o mundo vazio de relevo (60 × 60 células) | 1.464 sorteadas (40,7%) e 1.417 achadas (96,8%): **1 a cada 170 km²** (eram 941 e 910 com o dobro, 472 e 456 antes); por porte, de 95% a 98% (o teco-teco 361 de 368, o bimotor 292 de 299, o turbo-hélice 260 de 270, o jato regional 212 de 222, o médio 181 de 190, o largo 111 de 115); por tipo, de 96% a 98% (a queda inteira 648 de 676, a barriga 276 de 283, o nariz 344 de 353, a cauda 149 de 152); os tipos e o fogo nas chances (o fogo em 697, o esperado 694,7) |
+| longe de tudo (172 quedas dos mundos de relevo) | nenhuma abaixo do exigido, nem entre elas; a menor sobra, a mesma de antes: o povoado 5,4, a ruína 6,6, a rodovia 9,5, o vulcão 9,6, o trilho 156,1, a trilha da pista 160,0, o chão da pista de terra 313,6 |
+| a superfície e o teto de cada coluna (362 quedas; o `oCorteDeCadaColunaTemTeto`, 413 no relevo e 411 no serrilhado) | o assento até 4, a volta até 5, o campo até 3: nenhuma coluna além do teto; no serrilhado, a regra de antes (o campo sem teto) até 7 (1.480 colunas além de 3) |
+| a calibração (a regra do estudo nos mundos de relevo) | o chão recusou 531 de 1.009 lugares (53%; no jogo, 60%: dentro da faixa de 40% a 79%) |
+| o custo | a conferência do lugar, ~480 medidas por queda sorteada (476 no ermo vazio); o chão inteiro de cada queda achada, **~1.390** (1.386 nas 413 do relevo, 1 a cada 17,7 colunas, ~2,8 s; o teco-teco ~510, o jato largo ~3.140; o pior chunk 65, ~130 ms; no serrilhado, 1.407 e 139, ~280 ms): por 4.096 km² explorados, ~24 quedas, **~33.000 medidas (~67 s espalhados pelos chunks delas**; com o dobro, ~21.000, ~43 s; com a chance do estudo, ~11.700, ~23 s); nos mundos de relevo, **de 22.825 a 34.461 medidas por mundo na conferência** (eram 15.197 a 24.389 com o dobro e 8.224 a 11.982 com a chance do estudo: **~46 a 69 s** espalhados pela exploração de 98 × 98 km) e de 1.273 a 4.727 dos sítios das pistas de terra (eram 734 a 3.225); a conta, ~1,5 s por mundo |
+| o `/dd aviao quedas 32000` (o mundo 11, o `asSorteadasDaCaixaEOCusto`) | 24 sorteadas e 23 achadas (eram 17 e 16 com o dobro, 9 e 9 antes); 10.168 medidas das quedas e 574 dos sítios das pistas (**~21 s**; eram 7.090 e 312, ~15 s); com o "corte", mais 18.235 (**~36 s**; eram 12.106, ~24 s); por pedaço, o assento 4 e 4, a volta 4 e 5 e o campo 2 e 3, como antes; a conta, 0,13 s |
+| a ordem dos chunks | 978 chunks iguais (6 quedas do mundo 11) |
+
+A prova pelo código de produção, à mão (09/10/2026): com a chance do estudo (13%) e com o dobro (26%) no `QuedasDoMundo.CHANCE_ERMO`,
+o `umaQuedaACada170Km2NoErmo` reprova na faixa do dono: 1 achada a cada 547 km² (55 sorteadas e 53 achadas) e a cada 266 km² (115 e
+109), fora da faixa de 145 a 200 (a conta das sorteadas, que segue a constante, passa nas duas: a falha é a faixa).
+
 ### O que o dono decide
-- **A taxa do ermo: decidida pelo dono em 09/10/2026** ("Mais comuns", vendo a prancha provisória das quedas;
-  [[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas pelo dono"): o dobro, **26%** das células de 8.192 (eram
-  13%, a do estudo). A taxa da H1 (15% dos aeroportos) ficou (a pergunta foi só das quedas no ermo), e as distâncias da tabela, os tipos
-  e as chances deles, a família pelo lugar e o fogo continuam proposta do agente. ⚑ A trava de coerência (o "Medido com o dobro das
-  quedas no ermo", acima): a opção dizia "~1 a cada 170 km²", o dobro da contagem de um mundo só (o teste_m4t, ~1 a cada 340), que
-  ficou acima da média da chance; o dobro aplicado dá ~1 a cada ~270 km² na média (~220 no teste_m4t), e os ~170 pediriam ~42%: o
-  dono diz qual vale.
+- **A taxa do ermo: decidida pelo dono em 09/10/2026** ([[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas
+  pelo dono"): vendo a prancha provisória das quedas, "Mais comuns" (a opção: o dobro, ~1 a cada 170 km²), aplicado primeiro como o
+  dobro da chance (26%; o "Medido com o dobro das quedas no ermo", acima); à trava de coerência (a opção dizia "~1 a cada 170 km²", o
+  dobro da contagem de um mundo só, o teste_m4t, ~1 a cada 340, que ficou acima da média da chance; o dobro aplicado dava ~1 a cada ~270
+  km² na média), o dono respondeu no mesmo dia **"~1 a cada 170 km²"**: vale o número, na média. Aplicado: **41%** das células de 8.192
+  (eram 13%, a do estudo; o "Medido com ~1 queda a cada 170 km² no ermo", acima). A taxa da H1 (15% dos aeroportos) ficou (a pergunta
+  foi só das quedas no ermo), e as distâncias da tabela, os tipos e as chances deles, a família pelo lugar e o fogo continuam proposta
+  do agente.
 - **A regra do chão** (a trava de coerência, 09/10/2026; ⚑ a troca é proposta do agente, para o dono julgar pelas fotos): este
   documento dizia "a do estudo só muda com o dono". As duas versões:
   - a **regra do estudo** (6.1: "o lugar só serve se o cru numa grade de 16 dentro do corredor variar ≤ 8", mais o degrau de 6 entre
@@ -1015,8 +1048,9 @@ achadas, 1 a cada 547 km²: as de antes, iguais; por 4.096 km², ~7,9 sorteadas 
     até 5** em vez de 6 (1 queda a menos em 472 no ermo e 1 em 428 na aproximação; mudaria o lugar dessas no jogo); **recusar o lugar**
     quando o campo passa do teto (mediria os cantos do campo inteiro em cada lugar tentado, ~1.500 medidas a cada um, e tiraria do lugar,
     no relevo nas células, 9 de 167 quedas pelo teto de cada coluna, 0 só pelos cantos; no serrilhado, 15 e 5 de 165: elas iriam para
-    outro lugar ou ficariam sem lugar). O preço do teto: ~1.420 medidas do chão cru por queda achada (eram ~1.540 antes do dobro do dono; ~3 s no jogo, espalhados pelos chunks dela; uma
-    queda a cada ~220 a 270 km² desde o dobro do dono; eram ~340 a 550), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
+    outro lugar ou ficariam sem lugar). O preço do teto: ~1.390 medidas do chão cru por queda achada (desde a decisão do dono de 09/10/2026;
+    eram ~1.540 com a chance do estudo e ~1.420 com o dobro; ~2,8 s no jogo, espalhados pelos chunks dela; uma
+    queda a cada ~170 km² na média desde a decisão do dono, ~150 no teste_m4u; eram ~340 a 550), das quais as do plano das cenas vão de uma vez no chunk que o monta: ~0,3 s em média e até ~1,4 s
     num jato largo (a revisão de 09/10/2026; "Onde quebra, e como se percebe", um chunk lento). O `/dd aviao quedas 32000 NOME corte` diz, de cada queda e da caixa, o maior de cada pedaço (o
     "assento", a "volta" e o "campo") contra o teto da regra dele.
   - **A geometria da H1 mudou** (proposta do agente): nas 8 primeiras tentativas, a faixa do estudo (400 a 3.000 da cabeceira, ±150);
@@ -1054,11 +1088,12 @@ achadas, 1 a cada 547 km²: as de antes, iguais; por 4.096 km², ~7,9 sorteadas 
   só confere que o mundo bate com a conta.
 - **Um chunk lento perto de uma queda:** o teto do campo mede o chão cru sob demanda (os cantos das células do chunk e as colunas que
   eles não certificam, ~2 ms cada, na geração do chunk); no relevo dos testes, o `ChaoDaQueda` pede no pior chunk ~40 medidas (~80
-  ms) e, no serrilhado, ~130 (~250 ms). Mas o chunk que MONTA O PLANO das cenas (o primeiro que chega a 2 blocos da queda: o
+  ms) e, no serrilhado, ~130 (~250 ms) (o `oTetoDoCampoEOCusto`, 167 quedas; com as 413 da decisão do dono de 09/10/2026, o pior chunk
+  achado foi 65, ~130 ms, e no serrilhado 139, ~280 ms). Mas o chunk que MONTA O PLANO das cenas (o primeiro que chega a 2 blocos da queda: o
   `Quedas.perto` do Estacionar do mod Carros) paga, de uma vez, também as medidas do plano (a revisão de 09/10/2026, o
   `oChunkQueMontaOPlanoPagaAsMedidasDele` do QuedasTest, as 122 quedas do relevo e as 120 do serrilhado): no relevo, ~146 em média
   (~0,3 s), do teco-teco ~41 (até 89) ao jato largo ~320, e **até ~695 num jato largo (~1,4 s)**; no serrilhado, até ~905 (~1,8 s). É
-  uma vez por queda (uma a cada ~220 a 270 km² desde o dobro do dono), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
+  uma vez por queda (uma a cada ~170 km² na média desde a decisão do dono de 09/10/2026), num chunk só, e as medidas do plano entram nas do chão inteiro (o plano só mede o chão
   da queda: o teste confere). Se o jogo mostrar mais, o relevo do lugar varia mais que 6 numa célula em muitas colunas (a encosta
   íngreme, os dentes das serras): as "medidas_do_chao_cru_do_campo" de cada queda do `/dd aviao contar` dizem quantas ela já tinha
   pedido no jogo antes do comando (lidas antes de o comando montar o plano e medir o corte), e as "medidas_do_chao_cru_do_plano_agora",

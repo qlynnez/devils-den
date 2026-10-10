@@ -605,7 +605,7 @@ do ComposicoesTest) ficou ao lado, e o mundo de teste (o do ComposicoesTest, sal
 | as recusas que mais pesaram | o campo que encosta no que já foi posto (17.722 tentativas), a seção solta sem lugar (260), a metade do partido que entra no chão (75), o apoio fora do chão firme (47) |
 | a ordem dos chunks | 885 chunks iguais, 469 coisas postas |
 | com o teto do campo das Ruínas (09/10/2026, a segunda medida do jogo; o mesmo teste, mais o mundo vazio no **relevo serrilhado**, os dentes das serras, mais áspero que o relevo e NÃO calibrado pelo jogo) | 390 quedas: as 19 do mundo de teste, 122 no relevo, 129 no suave e 120 no serrilhado; **couberam na cena do tipo 383 de 390** (o relevo 120 de 122 e o suave 126 de 129, os mesmos de antes; o serrilhado 118 de 120, o nariz 21 de 23); as 7 que sobraram, narizes, no destroçado de saída; o contrato inteiro em 6.607 seções e peças (nada flutua nem entra no chão: a até 0,03 do chão da conta, no serrilhado também); 70 narizes cravados e 31 caudas de pé; a ordem dos chunks, 885 iguais. As medidas do chão cru que o plano das cenas pede (o teto do campo, sob demanda): ~128 por queda no relevo, ~116 no suave e ~131 no serrilhado (~0,25 s no jogo); a conta das cenas, ~11 a 14 ms por queda |
-| o chunk que monta o plano (a revisão de 09/10/2026, o `oChunkQueMontaOPlanoPagaAsMedidasDele`: as 122 quedas do relevo e as 120 do serrilhado, cada uma em duas cópias, uma com o plano e uma com o chão inteiro chunk a chunk) | o plano pede ~128 medidas por queda no relevo, **até 677** (um jato largo, de uma vez); o pior chunk do chão sem o plano, 30; o chunk que monta o plano paga até o plano mais o pior chunk: **~146 em média (~0,3 s) e até 695 (~1,4 s)**; por porte, a média e o maior: teco-teco 41 e 89, bimotor 47 e 87, turbo-hélice 112 e 309, jato regional 150 e 408, jato médio 225 e 489, jato largo 320 e 695. No serrilhado, o plano até 733 e o chunk até 905 (~1,8 s). O plano só mede o chão da queda (depois do chão inteiro, ele não mede mais nada): as medidas dele entram nas ~1.540 do chão inteiro ([[12-os-aeroportos]]). O teto do teste, 800 no relevo (a prova: com 350, o primeiro palpite, ele falhou com 695) |
+| o chunk que monta o plano (a revisão de 09/10/2026, o `oChunkQueMontaOPlanoPagaAsMedidasDele`: as 122 quedas do relevo e as 120 do serrilhado, cada uma em duas cópias, uma com o plano e uma com o chão inteiro chunk a chunk) | o plano pede ~128 medidas por queda no relevo, **até 677** (um jato largo, de uma vez); o pior chunk do chão sem o plano, 30; o chunk que monta o plano paga até o plano mais o pior chunk: **~146 em média (~0,3 s) e até 695 (~1,4 s)**; por porte, a média e o maior: teco-teco 41 e 89, bimotor 47 e 87, turbo-hélice 112 e 309, jato regional 150 e 408, jato médio 225 e 489, jato largo 320 e 695. No serrilhado, o plano até 733 e o chunk até 905 (~1,8 s). O plano só mede o chão da queda (depois do chão inteiro, ele não mede mais nada): as medidas dele entram nas do chão inteiro (~1.390 por queda no relevo dos testes desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo; eram ~1.540 quando esta linha foi medida, com a chance do estudo: [[12-os-aeroportos]]). O teto do teste, 800 no relevo (a prova: com 350, o primeiro palpite, ele falhou com 695) |
 
 ### Medido com o dobro das quedas no ermo (na conta, QuedasTest, 09/10/2026: a decisão do dono)
 As tabelas de cima foram medidas com a chance do ermo de 13%. Com 26% (o dobro, [[12-os-aeroportos]], "O que o dono decide"), o
@@ -620,10 +620,25 @@ mesmo teste tem mais quedas (as células de 13% a 26%; as de antes continuam, co
 | o chunk que monta o plano (199 quedas no relevo e 197 no serrilhado) | o plano ~109 medidas por queda no relevo (o maior 677), o chunk que monta o plano ~127 em média e **até 695 (~1,4 s)**, o mesmo jato largo de antes; no serrilhado, até 905 (~1,8 s); o teto do teste, 800, passa |
 | a ordem dos chunks | 885 chunks iguais, 469 coisas postas |
 
+### Medido com ~1 queda a cada 170 km² no ermo (na conta, QuedasTest, 09/10/2026: a decisão do dono)
+No mesmo dia, à trava de coerência, o dono respondeu "~1 a cada 170 km²" (vale o número, na média): a chance do ermo foi a **41%**
+([[12-os-aeroportos]], "Medido com ~1 queda a cada 170 km² no ermo"). O mesmo teste tem mais quedas (as células de 26% a 41%; as de
+antes continuam, com os mesmos sorteios), e as cenas cabem do mesmo jeito:
+
+| o quê | medida |
+|---|---|
+| as quedas | 950 (eram 646 com o dobro e 390 antes): 57 do mundo de teste, 294 no relevo, 307 no suave e 292 no serrilhado (eram 38, 199, 212 e 197); 8,3 ms por queda (a conta das cenas) |
+| couberam na cena do tipo | **940 de 950** (99%): no relevo, 291 de 294 (o nariz 66 de 69, os 3 do jato largo); no suave, 304 de 307 (o nariz 70 de 73); no serrilhado, 288 de 292 (o nariz 65 de 68 e a barriga 53 de 54); no mundo de teste, 57 de 57. As 10 que sobraram, 9 narizes ("nariz_sem_o_resto") e 1 barriga, no destroçado de saída; nenhuma cicatriz vazia |
+| o contrato | 14.030 seções e peças: um dono por célula, o bloco do meio, nenhuma listra, nada encostado, nada flutua nem entra no chão; 209 narizes cravados e 97 caudas de pé |
+| o que foi posto | 7.281 seções, 6.749 peças, 33.397 miúdos e 64.602 células de monte; as famílias: o teco-teco 230, o bimotor 184, o turbo-hélice 175, o jato médio 140, o regional 124, o largo 97 |
+| o chunk que monta o plano (294 quedas no relevo e 292 no serrilhado) | o plano ~105 medidas por queda no relevo (o maior 677), o pior chunk sem o plano 65, o chunk que monta o plano ~123 em média e **até 695 (~1,4 s)**, o mesmo jato largo de antes; no serrilhado, o pior chunk sem o plano 172 e o que monta o plano até 905 (~1,8 s); o teto do teste, 800, passa |
+| a ordem dos chunks | 885 chunks iguais, 457 coisas postas |
+
 ### O que o dono decide
-- **Quantas no ermo: decidido pelo dono em 09/10/2026** ("Mais comuns", o dobro; [[../design/01-capitulo-1-ambientacao]], "As pistas de
-  terra e as quedas vistas pelo dono"): a taxa, as contas do jogo e a trava de coerência dos ~170 km² da opção estão em
-  [[12-os-aeroportos]] ("O que o dono decide" das quedas). Daqui, nada mudou: só há mais quedas, e as cenas cabem nelas.
+- **Quantas no ermo: decidido pelo dono em 09/10/2026** ("Mais comuns" e, à trava de coerência, "~1 a cada 170 km²": vale o número, na
+  média; [[../design/01-capitulo-1-ambientacao]], "As pistas de terra e as quedas vistas pelo dono"): 41% das células do ermo (o dobro,
+  26%, aplicado antes da resposta, ficou só nas tabelas datadas); a taxa e as contas do jogo estão em [[12-os-aeroportos]] ("O que o
+  dono decide" das quedas). Daqui, nada mudou: só há mais quedas, e as cenas cabem nelas.
 - As cenas, as chances e os montes de areia (meio cobertos): proposta do agente; a foto decide.
 - O chão das quedas é a regra dos assentos das Ruínas desde 09/10/2026 (proposta do agente, a trava de coerência:
   [[12-os-aeroportos]], "O que o dono decide"), e desde a segunda medida do jogo do mesmo dia o campo tem teto (3 em cada coluna,

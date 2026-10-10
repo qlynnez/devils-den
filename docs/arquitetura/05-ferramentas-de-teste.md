@@ -511,13 +511,13 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     de cada PEDAÇO, o "assento", a "volta" e o "campo", com o "teto_da_regra" de cada um, 4, 6 e 3; o "corte_aterro" da caixa junta os
     de todas, o maior de cada pedaço, com as "medidas_do_chao_cru"; ⛑ a revisão de 09/10/2026: era o maior a cada 8, 1 de 64 colunas,
     um piso que tendia a não ver o maior); o tempo (a conta e o corte) e os motivos do jogo todo. O CUSTO é o do chão cru (~2 ms cada
-    medida): a caixa de raio 32.000 (64 × 64 km), no relevo dos testes, ~7.100 medidas das quedas e ~300 dos sítios das pistas de terra
-    (~15 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 17 sorteadas, desde o dobro das quedas no ermo e a metade das pistas, as
-    quantidades do dono de 09/10/2026; antes, 9 sorteadas, ~4.500 e ~800, ~11 s), e o "corte" mais ~12.100 (~24 s; antes, ~8.200,
-    ~16 s; o chão inteiro de cada
-    queda, o núcleo e a borda, uma medida a cada ~17,7 colunas: ~1.420 por queda no relevo dos testes desde o dobro das quedas no
-    ermo, eram ~1.540: a mistura do teste ganhou quedas do ermo, de aviões menores; ~3 s, do teco-teco ~500 ao
-    jato largo ~3.150, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
+    medida): a caixa de raio 32.000 (64 × 64 km), no relevo dos testes, ~10.200 medidas das quedas e ~600 dos sítios das pistas de
+    terra (~21 s; o QuedasDoMundoTest, asSorteadasDaCaixaEOCusto: 24 sorteadas, desde a decisão do dono de 09/10/2026, ~1 queda a cada
+    170 km² no ermo; com o dobro das quedas no ermo e a metade das pistas, 17 sorteadas, ~7.100 e ~300, ~15 s; antes das quantidades do
+    dono, 9 sorteadas, ~4.500 e ~800, ~11 s), e o "corte" mais ~18.200 (~36 s; com o dobro, ~12.100, ~24 s; antes, ~8.200, ~16 s; o
+    chão inteiro de cada queda, o núcleo e a borda, uma medida a cada ~17,7 colunas: ~1.390 por queda no relevo dos testes desde a
+    decisão do dono, ~1.420 com o dobro e ~1.540 antes: a mistura do teste ganha quedas do ermo, de aviões menores; ~2,8 s, do
+    teco-teco ~510 ao jato largo ~3.140, ~6 s, na thread do servidor; o QuedasDoMundoTest, oTetoDoCampoEOCusto). O chat diz o resumo (as achadas e as sorteadas de cada porte, de cada tipo e de cada lugar
     e, com o "corte", de cada pedaço o maior nos cantos e o teto por coluna, com o da regra: "o assento 4 e 4 (a regra, até 4), a volta
     4 e 5 (até 6), o campo 2 e 3 (até 3)").
 - As pistas de terra (desde o M4A2g, 09/10/2026, em IrNaPista; ver [[12-os-aeroportos]] e [[13-os-avioes]]):
