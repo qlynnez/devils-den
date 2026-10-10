@@ -490,6 +490,10 @@ de três vezes a chance de antes). Fica o dobro até o dono dizer qual dos dois 
 O dono respondeu no mesmo dia (09/10/2026), à pergunta da trava de coerência: **"~1 a cada 170 km²"** (a opção: vale o número, e
 a chance sobe para chegar a ~170 km² na média, umas 3 vezes as quedas de antes).
 
+Aplicado em 09/10/2026 ([[../arquitetura/12-os-aeroportos]], "O que o dono decide" das quedas): 41% das células do ermo, ~1 queda a
+cada ~170 km² na média (medido: a chance que dá ~170 km² por queda que acha lugar, não os 42% estimados na pergunta; nos mundos de
+teste, ~1 a cada 176).
+
 ## A ordem depois do M4A2, e as animações por último (08/10/2026)
 
 O dono mudou a ordem dos próximos passos. As animações "ficarão por último. No planejamento, elas estavam como o próximo mod

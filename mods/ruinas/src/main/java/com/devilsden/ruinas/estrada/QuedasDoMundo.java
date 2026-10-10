@@ -38,8 +38,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * alcance da planta do aeroporto (Sitio.alcance: a cerca, as luzes de aproximação até 150 ou 300 além da cabeceira, + 2, e a MISTURA
  * de 48): a queda nunca derruba uma luz de aproximação nem mexe no chão da planta, e a planta nunca a lê (os acidentes da própria
  * planta ficam no corredor dela, a até 60 da cerca: a crítica, 7). A família é a do aeroporto (os portes do acidente da planta).</li>
- * <li>H2, O ERMO ({@link Onde#ERMO}): numa grade própria de CELULA_ERMO (8.192) com CHANCE_ERMO (26%, o dobro do estudo pela decisão do
- * dono de 09/10/2026: ~1 sorteada a cada 258 km²), o destroço
+ * <li>H2, O ERMO ({@link Onde#ERMO}): numa grade própria de CELULA_ERMO (8.192) com CHANCE_ERMO (41%, a decisão do dono de 09/10/2026:
+ * ~1 queda achada a cada 170 km² na média; o estudo, 13%), o destroço
  * principal sorteado dentro da célula (a MARGEM_DO_ERMO da borda: duas quedas de células vizinhas nunca se encostam), em qualquer
  * rumo; longe de tudo. A família, qualquer uma, com os jatos grandes mais raros.</li>
  * </ul>
@@ -164,15 +164,18 @@ public final class QuedasDoMundo {
 	/** H1: os aeroportos com a queda na linha de aproximação ou de decolagem (o estudo, 4.2: 15%). */
 	static final double CHANCE_APROXIMACAO = 0.15;
 	/**
-	 * H2: a grade do ermo e a chance de cada célula. O estudo: 8.192 × 8.192 com 13%, ~1 a cada 516 km². O DONO, 09/10/2026 ("Mais
-	 * comuns", docs/design/01-capitulo-1-ambientacao.md, "As pistas de terra e as quedas vistas pelo dono"): o dobro, 26%, ~1 sorteada a
-	 * cada 258 km². A célula ficou a mesma (o dobro pela chance, e não por uma grade menor): a margem de 800, a distância da H1 e a da pista
-	 * de terra não mudam, uma queda por célula continua, e as sorteadas de antes continuam sorteadas, com os mesmos sorteios (o dado delas
-	 * abaixo de 13%; o lugar só muda na que fugia de uma pista de terra que sumiu, a metade das pistas do mesmo dia); as novas são as
-	 * células com o dado de 13% a 26%.
+	 * H2: a grade do ermo e a chance de cada célula. O estudo: 8.192 × 8.192 com 13%, ~1 a cada 516 km². O DONO, 09/10/2026
+	 * (docs/design/01-capitulo-1-ambientacao.md, "As pistas de terra e as quedas vistas pelo dono"): "Mais comuns" (a opção: o dobro, ~1 a
+	 * cada 170 km²), aplicado primeiro como o dobro da chance (26%: ~1 achada a cada ~270 km² na média, porque os ~340 km² da pergunta eram
+	 * de um mundo só); à trava de coerência, o dono respondeu "~1 a cada 170 km²": vale o número, NA MÉDIA. A chance é a que dá ~170 km²
+	 * por queda ACHADA: 41% (a célula tem 67,1 km²; no relevo dos testes, ~96,5% das sorteadas acham lugar: 67,1 / (0,41 × 0,965) = ~170;
+	 * os 42% estimados na pergunta usavam os 94,8% dos mundos de relevo com o dobro, uma amostra pequena). A célula ficou a mesma (a chance
+	 * sobe, e não a grade): a margem de 800, a distância da H1 e a da pista de terra não mudam, uma queda por célula continua (o teto seria
+	 * ~1 achada a cada ~70 km², todas as células), e as sorteadas de antes continuam sorteadas, com os mesmos sorteios (o dado delas abaixo
+	 * de 26%); as novas são as células com o dado de 26% a 41%.
 	 */
 	public static final int CELULA_ERMO = 8192;
-	static final double CHANCE_ERMO = 0.26;
+	static final double CHANCE_ERMO = 0.41;
 	/** O destroço principal do ermo fica a isto da borda da célula (duas quedas de células vizinhas nunca se encostam). */
 	static final int MARGEM_DO_ERMO = 800;
 	/**
@@ -475,9 +478,11 @@ public final class QuedasDoMundo {
 	 * o do mundo (nenhum chunk precisa existir: o mod Carros pede a mesma conta antes deles), e não depende da ordem dos chunks; quem pede
 	 * primeiro paga a medida, e duas threads que pedem juntas medem o mesmo número (as duas escritas são iguais). O ChaoDaQueda pede, num
 	 * chunk, os cantos das células dele (25) e as colunas que eles não certificam; o plano das cenas do mod Carros, os das colunas que ele
-	 * lê (~130 por queda no relevo dos testes). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17 colunas (~1.540 por
-	 * queda, ~3 s no jogo espalhados pelos chunks dela; o pior chunk, ~40 medidas, e no relevo serrilhado ~130: QuedasDoMundoTest,
-	 * oTetoDoCampoEOCusto).
+	 * lê (~105 por queda no relevo dos testes desde a decisão do dono de 09/10/2026, eram ~128 com a chance do estudo: o QuedasTest,
+	 * oChunkQueMontaOPlanoPagaAsMedidasDele). O chão inteiro de uma queda, no relevo dos testes, ~1 medida a cada 17,7 colunas (~1.390 por
+	 * queda desde a decisão do dono de 09/10/2026, ~1 queda a cada 170 km² no ermo: a mistura do teste ganhou quedas do ermo, de aviões
+	 * menores; eram ~1.540 com a chance do estudo e ~1.420 com o dobro; ~2,8 s no jogo espalhados pelos chunks dela; o pior chunk das 413
+	 * quedas, 65 medidas, e no relevo serrilhado 139: QuedasDoMundoTest, oTetoDoCampoEOCusto).
 	 */
 	static final class ChaoCru implements Cru {
 		private static final int NAO_MEDIDO = Integer.MIN_VALUE;

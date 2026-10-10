@@ -596,7 +596,9 @@ cada um com fotos:
   **As quantidades vistas pelo dono em 09/10/2026** (a prancha das pistas de terra e a provisória das quedas; [[01-capitulo-1-ambientacao]],
   "As pistas de terra e as quedas vistas pelo dono"): **menos pistas** (a metade, ~1 em cada 20 cidades sem aeroporto) e **o dobro das
   quedas no ermo**, aplicados no mesmo dia (o build passa; [[../arquitetura/12-os-aeroportos]], "O que o dono decide" das pistas e das
-  quedas). Fica para o dono a trava de coerência dos ~170 km² da opção (o dobro aplicado dá ~1 queda a cada ~270 km² na média).
+  quedas). À trava de coerência dos ~170 km² da opção (o dobro aplicado dava ~1 queda a cada ~270 km² na média), o dono respondeu no
+  mesmo dia "~1 a cada 170 km²": **aplicado em 09/10/2026, 41% das células do ermo, ~1 queda a cada ~170 km² na média** (o build
+  passa; nos mundos de teste, ~1 a cada 176; [[../arquitetura/12-os-aeroportos]], "Medido com ~1 queda a cada 170 km² no ermo").
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
