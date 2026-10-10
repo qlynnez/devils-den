@@ -607,8 +607,12 @@ cada um com fotos:
   passa; nos mundos de teste, ~1 a cada 176; [[../arquitetura/12-os-aeroportos]], "Medido com ~1 queda a cada 170 km² no ermo").
   **A junção das quantidades com os retoques das fotos (10/10/2026):** o build inteiro passa como juntou; ~1 queda a cada ~173 km² no
   ermo dos testes (181 nos mundos de teste), as cenas em 935 de 940 quedas e nenhuma seção solta de pé ou fora do apoio
-  ([[../arquitetura/12-os-aeroportos]] e [[../arquitetura/13-os-avioes]], "Medido", a junção); **esperando as fotos** no mundo novo
-  teste_m4v (o roteiro `m4a2-fg.txt`: a caixa deve mostrar 28 quedas sorteadas).
+  ([[../arquitetura/12-os-aeroportos]] e [[../arquitetura/13-os-avioes]], "Medido", a junção). **Visto no jogo em 10/10/2026** (o
+  mundo novo teste_m4v): a caixa de raio 32.000 mostrou as 28 sorteadas previstas e 22 achadas (o ermo 22 de 27; o teco-teco 13 de
+  13, o bimotor 3 de 3, o jato médio 4 de 4, o jato regional 2 de 4, o turbo-hélice 0 de 2, o jato largo 0 de 2), o corte e o aterro
+  dentro dos tetos (o assento 4, a volta 6, o campo 3); nas fotos, nenhum círculo, anel ou peça de pé. A prancha final mandada ao
+  dono: `docs/design/fotos/m4a2f/prancha-m4a2f-quedas.png`. Observação do agente: no chão do jogo, os aviões grandes (o turbo-hélice
+  e o jato largo) ainda acham lugar menos que no relevo dos testes.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
   com a animação (o dono prevê o Blender, "até o braço do personagem abrindo a porta"), e mostra o que tem dentro: o loot provisório do jogo, como o do M3d, até os itens
