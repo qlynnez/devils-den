@@ -23,6 +23,7 @@ import com.devilsden.ruinas.cidade.PlantaDaRuina;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
 import com.devilsden.ruinas.cidade.PlantaDoAeroporto;
 import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Aeroportos;
 import com.devilsden.ruinas.povoado.Estacoes;
@@ -97,6 +98,11 @@ public final class Rodovias {
 	private final PistasDoMundo pistas;
 	/** Os estilos dos prédios em (x, z): os do piso (o bioma), pela fonte de biomas. */
 	private final EstilosEm estilosEm;
+	/**
+	 * As regras da queda de avião dentro das metrópoles (M4A2h): as do jogo, com a chave "todas" do mundo (ChaveDaQuedaNaMetropole: salva no
+	 * mundo, lida uma vez aqui; nos testes, um parâmetro). Nunca um estático.
+	 */
+	private final QuedaNaMetropole.Regras regrasDaQueda;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
@@ -157,8 +163,17 @@ public final class Rodovias {
 	 * PlantaDoAeroportoTest, que pede o acesso pelo trechosPerto antes da planta do aeroporto (crítica 3.2).
 	 */
 	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm) {
+		this(povoados, chao, vulcoes, estilosEm, false);
+	}
+
+	/**
+	 * Com a chave "todas" da queda na metrópole (M4A2h: o mundo de teste em que toda metrópole tem a queda; o jogo a lê do mundo, os testes
+	 * passam aqui).
+	 */
+	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm, boolean quedaEmTodaMetropole) {
 		this.povoados = povoados;
 		this.estilosEm = estilosEm;
+		this.regrasDaQueda = QuedaNaMetropole.Regras.PADRAO.comTodas(quedaEmTodaMetropole);
 		this.greide = new Greide((x, z) -> {
 			long inicio = System.nanoTime();
 			int y = chao.em(x, z);
@@ -206,12 +221,24 @@ public final class Rodovias {
 			BiomeSource biomas = gerador.getBiomeSource();
 			Climate.Sampler amostrador = estado.sampler();
 			long salDosVulcoes = SalDosVulcoes.de(mundo);
+			// a chave "todas" da queda na metrópole (M4A2h), salva no mundo: lida uma vez, aqui
+			boolean todas = ChaveDaQuedaNaMetropole.de(mundo).todas();
 			// getBaseHeight devolve o primeiro ar acima do chão; o topo do chão é um abaixo
-			return new Rodovias(SalDosPovoados.de(mundo),
-					(x, z) -> gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, mundo, estado) - 1,
-					(x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z), amostrador)),
-					(x0, z0, x1, z1) -> centrosDosVulcoes(salDosVulcoes, x0, z0, x1, z1));
+			Rodovias.PisoEm pisoEm = (x, z) -> Piso.de(biomas.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(64), QuartPos.fromBlock(z),
+					amostrador));
+			return new Rodovias(SalDosPovoados.de(mundo), (x, z) -> gerador.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, mundo, estado) - 1,
+					(x0, z0, x1, z1) -> centrosDosVulcoes(salDosVulcoes, x0, z0, x1, z1), (x, z) -> pisoEm.em(x, z).estilos, todas);
 		});
+	}
+
+	/** O Rodovias deste mundo já nasceu (algum chunk já foi gerado)? A ChaveDaQuedaNaMetropole só liga antes. */
+	static synchronized boolean jaNasceu(ServerLevel level) {
+		return POR_MUNDO.containsKey(level);
+	}
+
+	/** As regras da queda de avião dentro das metrópoles deste mundo (M4A2h: a chave "todas" lida do mundo). */
+	public QuedaNaMetropole.Regras regrasDaQueda() {
+		return this.regrasDaQueda;
 	}
 
 	/** Os centros dos vulcões (um por quadrado de Vulcoes.CELULA, sempre) cujo quadrado encosta no retângulo: {x, z}. */
@@ -472,10 +499,20 @@ public final class Rodovias {
 				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z())));
 	}
 
-	/** A planta da metrópole (M3c3), feita uma vez e guardada. */
+	/**
+	 * A planta da metrópole (M3c3), feita uma vez e guardada. Desde o M4A2h (10/10/2026), com o sítio do aeroporto da cidade e as regras da
+	 * queda (a chave do mundo): o sítio e as rodovias são pedidos antes (um computeIfAbsent nunca chama outro no mesmo mapa: o "Recursive
+	 * update"), e a queda é calculada dentro da planta, sem tocar outro mapa.
+	 */
 	public PlantaDaMetropole plantaDaMetropole(Povoado metro) {
-		return this.metropoles.computeIfAbsent(metro.semente(), chave -> PlantaDaMetropole.de(metro, this.povoados, this.greide,
-				this.rodoviasDaCidade(metro), this.estilosEm.em(metro.x(), metro.z())));
+		PlantaDaMetropole guardada = this.metropoles.get(metro.semente());
+		if (guardada != null) {
+			return guardada;
+		}
+		Aeroportos.Sitio sitio = this.aeroportos.aeroportos().sitio(metro);
+		List<Trecho> rodovias = this.rodoviasDaCidade(metro);
+		return this.metropoles.computeIfAbsent(metro.semente(), chave -> PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias,
+				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda));
 	}
 
 	/**

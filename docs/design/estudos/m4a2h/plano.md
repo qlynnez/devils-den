@@ -60,7 +60,7 @@ das Ruínas e dos Carros; um mod à parte teria de pedir licença a eles em cada
 
 | fonte | o que diz |
 |---|---|
-| o pedido, a resposta das opções e a memória [[queda-na-metropole]]; D F15 | "~98 metrópoles por mundo de teste, 37 das maiores"; "1 em 20: ~5 por mundo" |
+| o pedido, a resposta das opções e a memória [[queda-na-metropole]]; D F15 | "~98 metrópoles por mundo de teste, 37 das maiores"; "1 em 20: ~5 por mundo" (⛑ errado, a crítica, 19: são as linhas de baixo; a memória e o capítulo já trazem a correção, 10/10/2026) |
 | o FerroviasTest (a saída do build de 09/10/2026, `TEST-com.devilsden.ruinas.povoado.FerroviasTest.xml`, conferida para este plano) | mundos 11, 22, 33, 44 e 55: **115, 132, 104, 136 e 122 metrópoles**, 609 em 5 mundos de 9.664 km², **121,8 por mundo** |
 | o AeroportosTest e o PistasTest (doc 12, "Medido") | 126 e 123 por mundo |
 | C 1, medido nas plantas de verdade | 46 com metrô por mundo (**37,4%**): o "37 das maiores" do texto parece ser a fração, não a contagem |
@@ -737,6 +737,9 @@ Cada teste abaixo traz **a prova**: o que, quebrado de propósito, o faz falhar.
    a queda mais perto, de um ponto qualquer, fica em ~19 km com 1 em 20 e ~20 a 21 km com 1 em 24 (entre as medidas de 1 em 20 e 1 em
    30, C 3.3). **Recomendo manter 1 em 20**: é a escolha que o dono fez em palavras, e quem visita 15 metrópoles acha uma em ~54% (com 1
    em 24, ~47%).
+   ⛑ Respondida (10/10/2026): o dono escolheu "Manter 1 em 20" ([[../../01-capitulo-1-ambientacao]]). Medido na parte a, no mesmo dia
+   (o QuedaNaMetropoleTest, os 5 mundos do FerroviasTest): 31 de 609 metrópoles sorteadas, **6,2 por mundo** (de 4 a 11); o "~98" e o
+   "~5" não valem mais em nenhuma conta deste plano.
 2. **O "muito destruída".** O dono disse que a cidade "vai estar muito destruída por conta da queda". Nas medidas, o avião toca ~34
    prédios (4,5% da cidade) num rasgo de ~630 blocos; com o bairro queimado em volta, a queda de um jato largo cobre ~6% do chão da
    cidade (D 0). As opções: (a) **só o caminho do
@@ -744,6 +747,10 @@ Cada teste abaixo traz **a prova**: o que, quebrado de propósito, o faz falhar.
    isso **e a cidade inteira um pouco mais destruída** (o estado da cidade, hoje de 0,25 a 0,65, PM:242, vezes 0,7 só nas cidades com a
    queda). **Recomendo (a)**, com a (b) pronta como um número para ligar depois das fotos. Pode responder agora ou ao ver as fotos; até
    lá, vale a (a).
+   ⛑ Respondida (10/10/2026): o dono escolheu uma terceira, o **"Degradê em volta do rasgo"** (o caminho arrasado, os quarteirões em
+   volta mais destruídos e queimados, diminuindo com a distância; longe dele, a cidade normal). Feito na parte a (a crítica, 10): ver
+   [[../../../arquitetura/08-cidades-e-estradas]], "A queda de avião dentro da metrópole". E a silhueta, perguntada junto: "em poucas
+   quedas" (~20%).
 
 ### 7.2 Decidido pelo padrão recomendado (para o dono saber; muda com uma palavra dele)
 

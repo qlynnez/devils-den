@@ -12,6 +12,7 @@ import com.devilsden.ruinas.cidade.Predio.Estilo;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.estrada.Greide;
+import com.devilsden.ruinas.povoado.Aeroportos.Sitio;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -94,6 +95,8 @@ public final class PlantaDaMetropole implements Planta {
 	private final List<int[]> reservas = new ArrayList<>();
 	/** A rotatória do centro (07/10/2026): no lugar da praça de calçada. */
 	private Rotatoria rotatoria;
+	/** A queda de avião dentro da metrópole (M4A2h, o passo 6): o plano dela, ou null (as outras 19 de cada 20). */
+	private QuedaNaMetropole.Plano queda;
 
 	private PlantaDaMetropole(Povoado metropole) {
 		this.metropole = metropole;
@@ -129,8 +132,21 @@ public final class PlantaDaMetropole implements Planta {
 		return Collections.unmodifiableList(this.explosoes);
 	}
 
-	/** A planta da metrópole. 'rodovias' são as que passam perto dela; 'pesos', os estilos do bioma do centro. */
+	/**
+	 * A planta da metrópole. 'rodovias' são as que passam perto dela; 'pesos', os estilos do bioma do centro. Sem o aeroporto (o sítio null)
+	 * e com as regras do jogo (QuedaNaMetropole.Regras.PADRAO: a queda em 1 de cada 20, pelo dado): a planta dos testes que não usam o
+	 * Rodovias. O jogo passa pelo Rodovias.plantaDaMetropole (o sítio do aeroporto e a chave do mundo).
+	 */
 	public static PlantaDaMetropole de(Povoado metro, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos) {
+		return de(metro, povoados, greide, rodovias, pesos, null, QuedaNaMetropole.Regras.PADRAO);
+	}
+
+	/**
+	 * A planta da metrópole com o sítio do aeroporto dela ('sitio', ou null; pedido antes, como as rodovias: um computeIfAbsent nunca
+	 * chama outro no mesmo mapa) e as regras da queda ('regras': a chave "todas" do mundo de teste; as regras desligadas só nas provas).
+	 */
+	public static PlantaDaMetropole de(Povoado metro, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos, Sitio sitio,
+			QuedaNaMetropole.Regras regras) {
 		PlantaDaMetropole planta = new PlantaDaMetropole(metro);
 		long sm = metro.semente();
 		int cx = metro.x();
@@ -271,7 +287,32 @@ public final class PlantaDaMetropole implements Planta {
 			planta.explosoes.add(new Explosao(cx + Math.cos(angulo) * distancia, alturaDoCentro + 2 + povoados.dado(sm, 7, e) * 70,
 					cz + Math.sin(angulo) * distancia, 8 + povoados.dado(sm, 8, e) * 14));
 		}
+
+		// 6. a queda de avião dentro da metrópole (M4A2h, 10/10/2026): em 1 de cada 20 (o dado da semente com o sal próprio, num canal só
+		// dele: sem a queda, nada aqui muda). O plano troca as fichas dos prédios do degradê e tira as explosões da faixa antes de a planta
+		// sair: todos os leitores seguem juntos (a crítica, 10)
+		if (QuedaNaMetropole.tem(povoados, metro, regras)) {
+			planta.queda = QuedaNaMetropole.planejar(planta, povoados, greide, rodovias, sitio, regras);
+		}
 		return planta;
+	}
+
+	/** A queda de avião dentro da metrópole (M4A2h): o plano dela, ou null (as outras 19 de cada 20 metrópoles). */
+	public QuedaNaMetropole.Plano queda() {
+		return this.queda;
+	}
+
+	/** O degradê da queda (M4A2h): as fichas novas (pela semente) no lugar das de antes, na mesma ordem da lista. */
+	void trocarPredios(Map<Long, Predio> novos) {
+		if (novos.isEmpty()) {
+			return;
+		}
+		this.predios.replaceAll(p -> novos.getOrDefault(p.semente(), p));
+	}
+
+	/** As explosões que encostam na faixa da queda saem (M4A2h; o estudo da destruição, 9): só nesta cidade. */
+	void tirarExplosoes(List<Explosao> tiradas) {
+		this.explosoes.removeAll(tiradas);
 	}
 
 	/** A linha de número i (contando do centro) é avenida? */

@@ -45,10 +45,39 @@ public final class Arquiteto {
 	/** O prédio do lote, pronto: x a partir de x0, z a partir de z0, y a partir do piso. */
 	public static Volume projetar(Predio p, List<Explosao> explosoes) {
 		SplittableRandom r = new SplittableRandom(p.semente());
+		Desenho desenho = desenho(p, r);
+		Volume v = desenho.volume().girado(p.frente());
+		if (p.tipo() == Tipo.ROTATORIA) {
+			// o centro da rotatória traz o próprio estrago (Monumentos); as explosões não o tocam, e nada fica voando
+			desabar(v, r);
+		} else if (p.tipo() != Tipo.PRACA) {
+			estragar(v, p, explosoes, desenho.armacao(), r);
+			desabar(v, r);
+			monteNoLote(v, p);
+			entulhoDentro(v, p.estado(), r);
+			consertarBombas(v);
+			guardar(v, p);
+		}
+		return v;
+	}
+
+	/**
+	 * O DESENHO CRU do prédio (M4A2h, 10/10/2026; o plano, 3.5, e a crítica, 10): o desenho de antes de qualquer estrago, já girado para a
+	 * rua (x a partir de x0, z a partir de z0, y a partir do piso), com a armação. É o mesmo desenho do projetar (a mesma semente, o mesmo
+	 * sorteio do começo): a queda na metrópole o lê para achar o golpe na forma de verdade (o recuo das torres, o corpo dentro do lote). Ele
+	 * não lê a queda: não há ciclo.
+	 */
+	static Desenho desenhoCru(Predio p) {
+		Desenho d = desenho(p, new SplittableRandom(p.semente()));
+		return new Desenho(d.volume().girado(p.frente()), d.armacao());
+	}
+
+	/** O desenho do tipo do prédio (de frente para o norte), pelo sorteio r (o começo do sorteio do projetar). */
+	private static Desenho desenho(Predio p, SplittableRandom r) {
 		boolean troca = p.frente() == Predio.Frente.LESTE || p.frente() == Predio.Frente.OESTE;
 		int w = troca ? p.profundidade() : p.largura();
 		int d = troca ? p.largura() : p.profundidade();
-		Desenho desenho = switch (p.tipo()) {
+		return switch (p.tipo()) {
 			case CASA -> casa(w, d, p.andares(), p.estado(), r);
 			case SOBRADO -> sobrado(w, d, p.andares(), p.estado(), r);
 			case ESQUELETO -> esqueleto(w, d, p.andares(), r);
@@ -64,19 +93,6 @@ public final class Arquiteto {
 			case ROTATORIA -> Monumentos.desenhar(Monumentos.centro(p), w, d, p.estado(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
-		Volume v = desenho.volume().girado(p.frente());
-		if (p.tipo() == Tipo.ROTATORIA) {
-			// o centro da rotatória traz o próprio estrago (Monumentos); as explosões não o tocam, e nada fica voando
-			desabar(v, r);
-		} else if (p.tipo() != Tipo.PRACA) {
-			estragar(v, p, explosoes, desenho.armacao(), r);
-			desabar(v, r);
-			monteNoLote(v, p);
-			entulhoDentro(v, p.estado(), r);
-			consertarBombas(v);
-			guardar(v, p);
-		}
-		return v;
 	}
 
 	// ----------------------------------------------------------------------------------- a casa
