@@ -41,7 +41,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * /dd aviao ir CENA INDICE VISTA DIST ALT   a câmera a DIST blocos do avião (o INDICE-ésimo mais perto da CENA), ALT acima do chão dele
  * /dd aviao contar RAIO NOME                a contagem dos aviões dos aeroportos a até RAIO blocos, pela conta (Avioes: sem gerar
  *                                           terreno), em saida/NOME/avioes_contagem.json; nos chunks já carregados, o VÃO medido no
- *                                           mundo debaixo de cada apoio dos aviões de rodas (a crítica do M4A2, 2)
+ *                                           mundo debaixo de cada apoio dos aviões de rodas (a crítica do M4A2, 2); com as quedas fora dos
+ *                                           aeroportos (IrNaQueda) e, desde o M4A2h-e (10/10/2026), as quedas dentro das metrópoles
+ *                                           (IrNaQuedaDaMetropole.contagem: "quedas_nas_metropoles")
  * </pre>
  * CENA: posicao, hangar, aviacao_geral, taxiway, pista, fora (fora da pista), acidente, atingido (o D3 em volta da cratera da
  * fileira), esmagado (no hangar desabado) e fogo (qualquer cena com o fogo). VISTA, em volta do avião, pelo rumo dele: lado (o
@@ -281,6 +283,9 @@ final class IrNoAviao {
 		// as quedas fora dos aeroportos (M4A2f, 09/10/2026: IrNaQueda)
 		Map<String, Object> quedas = IrNaQueda.contagem(level, rodovias, centro, raio);
 		json.put("quedas_fora_dos_aeroportos", quedas);
+		// as quedas de avião dentro das metrópoles (M4A2h-e, 10/10/2026: IrNaQuedaDaMetropole, a mesma do /dd metropole queda contar)
+		Map<String, Object> naMetropole = IrNaQuedaDaMetropole.contagem(level, rodovias, centro, raio);
+		json.put("quedas_nas_metropoles", naMetropole);
 		json.put("tempo_ms", (System.nanoTime() - inicio) / 1_000_000);
 		try {
 			Path pasta = fonte.getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
@@ -293,8 +298,8 @@ final class IrNoAviao {
 		}
 		int total = porCena.values().stream().mapToInt(Integer::intValue).sum();
 		String texto = String.format(Locale.ROOT, "[dd] aviao contar '%s' (raio %d): %d aeroportos, %d aviões %s; %d seções, %d peças, %d miúdos;"
-				+ " vão no mundo em %d apoios; %s; %.1f s", nome, raio, lista.size(), total, porCena, secoes, pecas, miudos, vaos.size(),
-				IrNaQueda.resumo(quedas), (System.nanoTime() - inicio) / 1e9);
+				+ " vão no mundo em %d apoios; %s; %s; %.1f s", nome, raio, lista.size(), total, porCena, secoes, pecas, miudos, vaos.size(),
+				IrNaQueda.resumo(quedas), IrNaQuedaDaMetropole.resumo(naMetropole), (System.nanoTime() - inicio) / 1e9);
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return 1;

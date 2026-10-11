@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 10/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -32,7 +32,19 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | foto NOME | foto sem a interface, em screenshots/NOME.png |
 | sincronizar TICKS | espera o servidor terminar todos os comandos já enviados (no máximo TICKS) |
 | distancia CHUNKS | a distância de visão do jogo (2 a 32). Foto de longe pede 32; volte a 12 antes de sair |
+| chave NOME | (desde o M4A2h-e, 10/10/2026) liga uma chave do mundo de teste NOVO; vem ANTES do `mundo` (o `Roteiro` recusa a chave depois dele, sem ele ou com o nome errado). Hoje há uma: `queda_em_toda_metropole` (abaixo) |
 | sair | fecha o mundo e o jogo |
+
+**A chave da queda em toda metrópole** (o passo `chave queda_em_toda_metropole`; o plano do M4A2h, 5.6, com a crítica, 9; a chave é das
+Ruínas, [[08-cidades-e-estradas]], "A queda de avião dentro da metrópole"): liga a `ChaveDaQuedaNaMetropole`, salva no mundo, e toda
+metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a liga, e o mod dev nunca entra no pack). Como vai:
+1. o executor PEDE (o `ChaveDoRoteiro`, no mod dev) antes de criar o mundo;
+2. o `ServerWorldEvents.LOAD` do mundo principal LIGA (o `ChaveDaQuedaNaMetropole.ligar`: só no mundo novo, antes de qualquer chunk;
+   recusa o mundo com a marca do nascimento do Rodovias, o level.dat já inicializado e o Rodovias vivo na sessão);
+3. o `SERVER_STARTED` CONFERE a chave que o Rodovias do mundo leu (o `regrasDaQueda`);
+4. o executor, com o mundo aberto, escreve no `roteiro.log` "ligada no mundo novo", "já estava ligada" (o mundo da chave reaberto: o
+   ligar recusa e a chave salva vale; é a conferência do jogo que a parte a deixou para cá) ou "RECUSADA" (o mundo velho sem a chave), e
+   aí o roteiro PARA (as fotos da variedade sairiam de cidades sem a queda): apague o mundo ou troque o nome no passo `mundo`.
 
 ### Os comandos do jogo
 - `/dd mapa RAIO NOME`: gera o quadrado em volta de quem chamou, até 40 ms por tick, e salva em
@@ -102,6 +114,10 @@ O agente lê as imagens e os números; o dono aprova pelas fotos. O mod nunca en
 | m4a2f-quedas.txt | o M4A2f, as quedas de avião fora dos aeroportos (09/10/2026), num mundo NOVO (teste_m4a2f): a contagem (`/dd aviao contar`, a parte das quedas: o "corte_aterro" e, no fim, o "chao_no_mundo") antes e no fim, e as quedas pela câmera `/dd aviao ir CENA`: a H1 na linha da pista, a H2 no ermo, o campo de destroços, a barriga, o nariz cravado e a cauda de pé ([[12-os-aeroportos]] e [[13-os-avioes]], as quedas). Nada fotografado ainda |
 | m4a2g-pistas.txt | o M4A2g, as pistas de terra (09/10/2026), num mundo NOVO (teste_m4a2g): a contagem (`/dd pista contar`) antes e no fim, e a pista de cima, de lado e da cabeceira, o hangarzinho, os aviões, a biruta, os tambores e a trilha ([[12-os-aeroportos]] e [[13-os-avioes]], as pistas de terra). Nada fotografado ainda |
 | m4a2-fg.txt | a integração do M4A2f e g, refeita com a regra dos assentos das quedas (09/10/2026), num mundo NOVO (desde a junção das quantidades do dono com os retoques das quedas, 10/10/2026, o teste_m4v, a semente 20261003: o teste_m4u, o do teto do campo, já tem as quedas do assento redondo e da chance do estudo; o teste_m4t, onde o integrador mediu a regra dos assentos sem o teto, as dela; o teste_m4s, a regra do estudo; o roteiro diz o que a caixa deve mostrar, 28 quedas sorteadas, a conta exata do sorteio, presa no aCaixaDoRoteiroPelaSementeDoJogo do QuedasDoMundoTest): a medida primeiro, sem visitar (o `/dd aviao quedas 32000 ... corte` e o `/dd pista contar 8000`); as fotos em dois lugares só (o jato do ermo mais perto, a cena jato_ermo desde a revisão de 09/10/2026: de cima, de 3/4, de trás ao longo do caminho e de lado; e a queda da aproximação mais perto dali, nunca a mesma: de cima, de 3/4 e de lado), a segunda câmera de cada queda com o índice 0, a de cima a até ~100 do chão (as nuvens em y 192), a distância de visão 16, e o `/dd aviao contar 1500` em cada lugar (o "chao_no_mundo"); as fotos das pistas de terra ficam no m4a2g-pistas.txt ([[12-os-aeroportos]] e [[13-os-avioes]]). Nada fotografado ainda com a regra de hoje; a primeira versão (no teste_m4s) foi a da medida do jogo da regra antiga, a segunda (no teste_m4t), a da regra dos assentos sem o teto do campo (o campo de um teco-teco cortou 14: [[12-os-aeroportos]], "Medido no jogo"), e a terceira (no teste_m4u), a do teto do campo com o assento redondo (as fotos do assento redondo e da asa de pé, corrigidos na conta) |
+| m4a2h-metropole.txt | o M4A2h-e, a queda de avião dentro da metrópole no jogo (10/10/2026), num mundo NOVO (teste_m4a2h, a semente 20261003, SEM a chave: o mundo de 1 em 20): a medida primeiro, sem visitar (`/dd metropole quedas 64000 m4a2h_quedas caminho`: o esperado, 224 metrópoles na caixa e 11 SORTEADAS, a conta exata do `aCaixaDoRoteiroPelaSementeDoJogo` do `QuedaNaMetropoleTest`; outro número é a trava de coerência; as 11 achadas e nenhuma sem lugar); depois A, a queda mais perto da origem (pelo sorteio, a cidade em (-17.096, 8.354), a ~19 km; na conta do relevo, o jato médio pela avenida): a entrada de fora com a distância de visão 32 e 4 min de espera (250 para fora da borda pela linha, 60 acima, olhando o primeiro prédio golpeado: o skyline com o degrau; e a mesma a 100, que alcança o primeiro golpe mais fundo), e com a 16 a torre cortada de perto e de lado a 150 de través (a rampa dos cortes), a rodovia, de cima, de frente no eixo (o V), o deslize, S de 3/4, a cauda, dentro de um andar rasgado e a rotatória de pé; no fim, o `/dd metropole queda contar 1500` (o "no_mundo"). Nada fotografado ainda |
+| m4a2h-metropole-b.txt | o mesmo mundo do m4a2h-metropole, reaberto (rode aquele antes): B, a segunda queda mais perto da origem (o `execute positioned 0 90 0`: pelo sorteio, a cidade em (-41.577, 4.059), a ~41,8 km, também a mais perto de A; na conta do relevo, o jato largo pela grade): a entrada de fora (como em A), de cima, S de 3/4 e a rodovia, e o contar 1500. O roteiro do M4A2h ficou em dois porque cada cidade é um lugar longe e a entrada pede a distância 32 (no máximo 2 lugares longe por roteiro; cada um cabe nos 20 minutos do executor com folga: o `IrNaQuedaDaMetropoleTest` confere as esperas e os lugares). Nada fotografado ainda |
+| m4a2h-variedade.txt | a variedade das quedas na metrópole (10/10/2026), num mundo NOVO com o passo `chave queda_em_toda_metropole` (teste_m4a2h_todas, a mesma semente: toda metrópole com a queda; o roteiro para se a chave não valer): a medida das cidades da caixa de 32 km (`/dd metropole quedas 16000 m4a2h_todas caminho`), e duas quedas pelo filtro do "ir", 4 fotos cada (a entrada a 150 para fora da borda, de cima, S de 3/4, a cauda) e o contar 1500: a pela grade do jato largo mais perto da origem e, dali, a pela avenida do jato médio (previstas na conta do relevo em (2.348, 8.635) e (-2.860, 14.275)). Nada fotografado ainda |
+| m4a2h-variedade-b.txt | o mesmo mundo da chave, reaberto, com o passo `chave` de novo: a CONFERÊNCIA DO MUNDO DA CHAVE REABERTO (o log diz "já estava ligada"; a parte a deixou para o jogo); o mergulho do turbo-hélice e a queda mais perto da origem, qualquer (previstas em (4.295, -5.063) e (-2.720, -4.573): o jato regional parado dentro de um prédio, com a câmera do rasgo), 4 fotos cada e o contar 1500. Os dois da variedade cobrem os três jeitos e as quatro famílias. Nada fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -425,7 +441,93 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     `quedaSorteada()` da planta, com o sem lugar; desde a segunda revisão da parte a, 10/10/2026, o `queda()` é null nele, o contrato
     das partes b, c e d). O chat diz o resumo e se a chave
     "todas" está ligada no mundo (ela passa por cima do dado: aí toda metrópole da caixa é sorteada). O número exato de sorteadas de
-    uma caixa é a trava de coerência do roteiro da parte e (a mesma conta, pela semente do jogo).
+    uma caixa é a trava de coerência do roteiro da parte e (a mesma conta, pela semente do jogo: o `aCaixaDoRoteiroPelaSementeDoJogo`
+    do `QuedaNaMetropoleTest`, abaixo). Desde a parte e (10/10/2026), com "caminho", também o tempo da planta FRIA de cada sorteada
+    (`ms_da_planta`: a planta e o plano da queda, o que a primeira visita da cidade paga além do terreno) e o da metrópole sem a queda
+    mais perto dela (`sem_a_queda_mais_perto`, para comparar: o custo que a queda acrescenta), e as quedas A e B do roteiro
+    (`quedas_do_roteiro`: A, a achada mais perto do centro da caixa; B, a achada mais perto de A).
+  - `/dd metropole queda contar RAIO NOME` (desde a parte e, 10/10/2026): as quedas das metrópoles cujo círculo chega a até RAIO blocos
+    (de 64 a 16.000), pela conta, em `saida/NOME/queda_na_metropole.json`; o chat diz o resumo. De cada cidade:
+    - o centro, o raio, o metrô, o aeroporto e a distância;
+    - o caminho: a família, os tonéis, o jeito (e o sorteado), o rumo do voo e o do deslize (graus, como o yaw do jogo), a descida, a
+      rolagem, o lugar de D, D, T, E e S, onde parou, o voo, o deslize, o primeiro toque, a cauda, o fogo, o degradê, as explosões
+      tiradas, os montes, os destroços do ar;
+    - os prédios por classe (A a E e P) e por tipo, e onde ficou a silhueta;
+    - o mobiliário forçado: os objetos que a queda mudou na sinalização (o `naQueda` da `Sinalizacao`, por tipo e pelo que ficou) e os
+      postes de luz das ruas da extensão da queda pelo `estadoDoPoste` do plano (os que não nascem e os mudados, pelo estado);
+    - os carros tirados, os varridos pelo avião, os jogados e os queimados (o `QuedasNaMetropole` do mod Carros);
+    - a cena do avião: o jeito dela, se partiu, a cauda que ficou, as seções pedidas e postas, as seções, as peças, os miúdos, os
+      montes de meio cobrir, os rasgos com o rastro, as recusas por motivo e as postas por papel;
+    - o custo: o caminho, o plano, o avião (ms), as medidas do chão cru (o teto do teste, 1.000) e a planta fria, se o dev a pediu
+      primeiro;
+    - o "no_mundo", só nos chunks carregados (a crítica do plano, 15; o esperado: 0 em todos): o NÚCLEO (as colunas cujo topo no mundo,
+      sem o avião, os carros e os miúdos, difere do `topo` da conta, fora das colunas dos montes de meio cobrir do mod Carros), os MONTES
+      fora dos lotes (as colunas do `ObrasDaQueda.doChunk` com o topo do mundo diferente do da obra), os FLUIDOS E O FOGO na caixa da
+      queda, do chão da cidade − 24 para cima (o plano, 3.10: a água, a lava, os líquidos do ermo, o fogo, a fogueira, o magma), as
+      ENTIDADES na caixa (sem os jogadores) e os PEDAÇOS SOLTOS dos prédios golpeados com o lote inteiro carregado (os blocos firmes do
+      lote, sem os veículos, que não se ligam ao chão dele pelas seis faces: o desabar do Arquiteto conferido no mundo), com até 8
+      exemplos de cada;
+    - desde a revisão da parte e (10/10/2026; a crítica do plano, 15: "as lâminas e os pedaços pendurados achados no mundo" e "os pisos
+      onde as peças se apoiam"), também no "no_mundo": nos mesmos prédios golpeados, as LÂMINAS (`laminas`: as colunas finas no mundo,
+      a regra do pedaço fino do `Balanco` das Ruínas, mais de 16 acima da base larga de 6 × 6 colunas, sem o vidro e sem o entulho solto
+      pelo tipo da conta; `alem_da_conta`, as que não são finas no desenho do prédio, o `Rodovias.volume` com o corte: o esperado, 0; e
+      `colunas_finas`, todas as finas do mundo, a medida, com o mastro e a torre da igreja finos de propósito) e os PENDURADOS
+      (`pendurados.blocos`: os blocos da estrutura mais longe de um apoio na camada que o limite do balanço, 4 o concreto e 6 o aço, e
+      que o mesmo bloco no desenho: a laje em balanço que ainda encosta por uma face, que os soltos não acham; o esperado, 0; os
+      pendurados e as lâminas do próprio desenho são dos testes das Ruínas, o `Balanco`); os APOIOS do avião (`apoios`: de cada grupo
+      rígido de seções do mod Carros, como o pedaço da fuselagem com as asas e a cauda com a deriva, de cada peça e de cada carro jogado
+      com os chunks carregados, o vão de cada coluna da célula mais baixa ao primeiro bloco firme de baixo, sem os veículos, como o vão
+      debaixo de cada apoio do `/dd aviao contar`: `pecas_com_vao`, as que não encostam em lugar nenhum, o esperado 0;
+      `colunas_da_face_com_vao`, as colunas da face de baixo com vão, a medida, o degrau de 1 do chão entra; e
+      `colunas_da_face_penduradas`, as com vão de 2 ou mais, a seção pendurada sobre um piso cortado ou a cauda presa numa laje que o
+      mundo não tem, o esperado 0 ⚑, com até 8 exemplos); e os MONTES DO AVIÃO (`montes_do_aviao`: as colunas dos montes de meio cobrir
+      do mod Carros, que o núcleo deixa de fora, com o topo do mundo no monte ou no chão debaixo dele; outro, `diferentes`, o esperado 0);
+    - o total soma os números de todas, e as sorteadas sem lugar ficam contadas à parte. O chat diz, de todas: o núcleo, os montes, os
+      montes do avião, os fluidos e o fogo, as entidades, os soltos, as lâminas além da conta, os pendurados, as peças com vão e as
+      colunas penduradas da face de baixo.
+  - `/dd metropole queda ir CENA INDICE VISTA DIST ALT [JEITO] [FAMILIA]` (desde a parte e, 10/10/2026): a câmera na INDICE-ésima queda
+    mais perto (pelo centro da cidade, contado da posição do comando: com `execute positioned X Y Z run`, de lá; a até 20.000 blocos e, sem
+    achar, a até 64.000; só faz as plantas que a busca precisa) com o JEITO (avenida, grade, mergulho ou qualquer) e a FAMILIA (o id do
+    avião: turboelice_regional, jato_regional, jato_medio, jato_largo ou qualquer) pedidos. As CENAs:
+    - principal (S, onde o nariz parou), toque (T), deslize (o meio de T a S) e cima (o meio do rasgo, do primeiro prédio golpeado a S);
+    - entrada: a borda da cidade pela linha (sem a linha entrando pela borda, E), olhando o primeiro prédio golpeado no voo (sem ele, a
+      linha na borda) na altura da linha; a VISTA tras recua pela própria linha, para fora da cidade (o roteiro: DIST 250, ALT 60, o
+      skyline com o degrau dos cortes; o primeiro golpe fica de 90 a 373 para dentro da borda nas 10 quedas do `IrNaQuedaDaMetropoleTest`,
+      10/10/2026, e a distância de visão 32, 512 blocos, alcança 262 para dentro; a 24, só 134);
+    - rodovia: o encontro da rodovia de pé (com o acesso do aeroporto) mais perto do rasgo (a linha do primeiro prédio golpeado a S),
+      olhando o ponto do rasgo mais perto dele (no voo, na altura da linha); o rumo das VISTAs é o da rodovia no encontro, para dentro
+      da cidade (a tangente dela nos últimos 4 blocos do pedaço de pé), e a VISTA tras recua pela rodovia (desde a revisão da parte e,
+      10/10/2026: antes o rumo era o do encontro para o ponto do rasgo, de 1 a 59 graus fora da rodovia, e a câmera do roteiro, "rodovia
+      0 tras 20 12", ficava de 1 a 17 blocos fora do eixo nas 40 quedas mais perto da origem do mundo de mentira; agora, a 0 nas 10 do
+      `IrNaQuedaDaMetropoleTest`);
+    - torre: o alto cortado de 10 andares ou mais (ou do tipo torre) mais perto de quem chamou (sem ele, qualquer alto cortado), a ALT
+      contada do corte (o fundo da faixa);
+    - rasgo: o meio do andar rasgado mais perto (sem rasgo, a parada no prédio), e silhueta: a fachada da entrada do prédio da silhueta;
+      nos dois a ALT conta do eixo da linha (0 é o olho no eixo: "rasgo 0 tras 6 0" fica dentro do andar rasgado);
+    - cauda: a seção da cauda que o mod Carros pôs (a de pé, a deitada ou a presa no prédio);
+    - metro: o núcleo sobre o túnel do metrô mais perto de S (sem ele, o ponto da linha do metrô mais perto do rasgo);
+    - rotatoria: o centro da rotatória de pé, olhado na altura do monumento, com o rumo para o rasgo (a VISTA tras põe o rasgo atrás).
+    As VISTAs, pelo rumo do avião ali (o do voo antes de T, o do deslize depois; na rodovia, o da rodovia no encontro, para dentro da
+    cidade; na rotatória, o do centro para o rasgo): lado (o esquerdo), outro_lado, frente, tras, diagonal (3/4 da frente, do lado
+    esquerdo), diagonal_tras e cima (de cima, com o avião voando da esquerda para a direita na foto). A câmera fica ABAIXO DAS NUVENS: o
+    pé em y 180 no máximo (as nuvens da 1.20.1 ficam em y 192), mas nunca a menos de 3 do ponto olhado (o lugar alto: fica acima delas,
+    e o chat diz). E fica FORA DOS PRÉDIOS (desde a revisão da parte e, 10/10/2026: nas 40 quedas mais perto da origem do mundo de
+    mentira, o olho de 15 das ~480 câmeras dos roteiros caía num bloco de prédio, e o pé de 24): a câmera cuja caixa (0,6 × 1,8, do pé à
+    cabeça) tem um bloco do desenho de um lote (o `Rodovias.volume`, com o corte), o chão da conta ou uma célula do avião ou de um carro
+    jogado, ou cujo olho fica numa sala de um prédio (um bloco do desenho acima dele na coluna; nas cenas rasgo e silhueta, de dentro de
+    propósito, a sala não conta), ANDA pela vista, na mesma altura, para o ponto olhado, um bloco de cada vez, até ficar livre (até 3
+    dele); sem achar (ou de cima), SOBE na coluna para 2 acima do alto dela (o prédio, o chão, o avião). Ela continua olhando o lugar,
+    e o chat diz onde estava e o que fez (⚑ andar primeiro é proposta do agente: a foto fica com o mesmo ângulo). As árvores, os postes
+    e a mobília da rua não contam. Medido no `IrNaQuedaDaMetropoleTest` (10/10/2026): das 1.552 câmeras das 10 quedas (as 13 dos
+    roteiros e a grade de toda cena e toda vista a 45 com 15 de alto e a 60 com 5), o olho de 81 caía num bloco (1 das dos roteiros) e o
+    de 152 numa sala; depois do livre, nenhuma (ele andou em 202 e subiu em 12). O chat diz
+    a cidade (o centro, o raio, o metrô, o aeroporto, a distância), a família, os tonéis, o jeito, "S em (x, z)" (duas vistas com o mesmo
+    S são a mesma queda), onde parou, os prédios tocados por classe, o lugar da cena e a câmera. A cena que a queda não tem (a torre sem
+    alto cortado, o rasgo sem rasgo nem parada, a silhueta nas ~80% sem ela, a cauda que não coube, o metrô na cidade sem metrô) diz o
+    motivo, e a câmera fica; sem achar a queda, "só há N quedas". Depois do primeiro "ir" de uma queda, as outras vistas dela usam o
+    índice 0 com o mesmo jeito e a mesma família.
+  - o `/dd aviao contar` ganha a parte `quedas_nas_metropoles` (desde a parte e, 10/10/2026): a mesma contagem do `/dd metropole queda
+    contar`, com o RAIO dele, e o resumo no chat.
 - O terminal de carga e as estações (desde o M4A1b, em CargaNaFerrovia; ver [[10-a-ferrovia]]):
   - `/dd ferrovia ir TIPO INDICE VISTA DIST ALT` ganha os TIPOs galpao (o meio de um armazém), terminal (a testa, na frente
     dos para-choques), conteineres (o meio de uma pilha), portico, estacao (a de testa: o prédio ou o largo) e parada (a
@@ -589,12 +691,33 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
 - **Mapa com "ar" no bloco do topo**: é sinal de altura lida errada. O caso real está na lição
   getheight-do-chunk-ja-e-o-topo.
 - **Rodada que não fecha**: há um limite de 20 minutos, e depois o jogo fecha sozinho.
+- **O roteiro da variedade para logo depois do mundo** (desde o M4A2h-e): o log diz "a chave queda_em_toda_metropole RECUSADA": o mundo
+  já existia sem a chave (ela só liga no mundo novo, antes de qualquer chunk). Apague o mundo ou troque o nome no passo `mundo`. Se o
+  log disser "não chegou ao mundo", o `ServerWorldEvents.LOAD` do mod dev não rodou (o `ChaveDoRoteiro` não está registrado no
+  `DevilsDenDev`).
+- **A foto da queda na metrópole igual à anterior**: o "ir" não achou a cena (a torre, o rasgo, a silhueta, a cauda, o metrô) ou a
+  queda; o chat e o log do servidor dizem o motivo. O `no_mundo` do `/dd metropole queda contar` diferente de 0: o mundo não bate com a
+  conta (o núcleo, os montes ou os montes do avião escritos por outra coisa, um fluido ou fogo na caixa, uma entidade, um pedaço solto,
+  uma lâmina ou um pendurado num prédio golpeado além do desenho, uma peça do avião pairando ou pendurada sobre um piso que o mundo não
+  tem); os exemplos dizem onde. A câmera que "andou" ou "subiu" (o chat): ela caía num prédio, no chão ou no avião, e foi para o ar.
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste**, 33 casos ao todo:
-  - RoteiroTest (8), CoresTest (6) e, desde o M4A2a, VitrineDosAvioesTest (2: as cenas cabem no pátio e cada seção ganha o
-    bloco do meio; o tempo da conta de um avião);
+- **Lógica pura tem teste**, 55 casos ao todo (contados no build de 10/10/2026: 38 no dev, 6 no Terra e 11 na Atmosfera):
+  - RoteiroTest (10: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`), CoresTest
+    (6) e, desde o M4A2a, VitrineDosAvioesTest (4: as cenas cabem no pátio e cada seção ganha o bloco do meio; a ferrugem de cada cena;
+    nada do desenho entra no chão nem fica solto, e as seções não se cruzam; o tempo da conta de um avião), e as vitrines das famílias:
+    VitrineIntermunicipalTest (1: as cenas cabem, encostam no chão e não se cruzam), VitrineNacionalTest (2: as cenas cabem, nada entra no
+    chão e as seções não se cruzam; o esquema nacional e a ferrugem de cada cena) e VitrineInternacionalTest (3: as cenas cabem, ganham
+    o bloco do meio, nada entra no chão nem se cruza; os dois curtos da cena 0 não se encostam; a ferrugem e os doze esquemas);
+  - desde o M4A2h-e (10/10/2026), IrNaQuedaDaMetropoleTest (10, num mundo de mentira com a chave: cada cena acha o lugar dela, e só a que
+    a queda não tem falha, a cauda e a rodovia conferidas por outro caminho, as medidas da cena do mod Carros e as rodovias de pé; a
+    câmera abaixo das nuvens e olhando o lugar; a entrada de trás fora da cidade; desde a revisão da parte e, a câmera de trás da
+    rodovia no eixo dela e a câmera fora dos prédios, cada uma com a prova, a câmera de antes; os comandos da queda nos roteiros m4a2h
+    existem; cada roteiro m4a2h cabe nos 20 minutos, com as esperas no orçamento de 12 e no máximo 2 lugares longe; a contagem com as
+    chaves que este doc promete; desde a revisão, os prédios golpeados num mundo igual à conta sem soltos, lâminas nem pendurados, com
+    as provas do térreo tirado, da lâmina e do bloco voando, e os apoios do avião, com as provas da peça pairando e da pendurada) e
+    ChaveDoRoteiroTest (2: vale a chave que o Rodovias leu; só pede a chave que existe);
   - no Terra, VulcoesTest (6: tamanho, raridade e altura do vulcão);
   - na Atmosfera, NeblinaDaManhaTest (5) e AgendaTest (6). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.

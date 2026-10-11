@@ -4,7 +4,9 @@ import com.devilsden.dev.mapa.TarefaMapa;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,8 +46,13 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaQueda.registrar(dispatcher));
 		// as pistas de terra (M4A2g, 09/10/2026): /dd pista ir CENA e contar
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaPista.registrar(dispatcher));
-		// a queda de avião dentro das metrópoles (M4A2h-a, 10/10/2026): /dd metropole quedas RAIO NOME [caminho]
+		// a queda de avião dentro das metrópoles (M4A2h-a, 10/10/2026): /dd metropole quedas RAIO NOME [caminho]; desde a parte e
+		// (10/10/2026), /dd metropole queda contar RAIO NOME e /dd metropole queda ir CENA INDICE VISTA DIST ALT [JEITO] [FAMILIA]
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaQuedaDaMetropole.registrar(dispatcher));
+		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
+		// principal, conferida no SERVER_STARTED
+		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);
+		ServerLifecycleEvents.SERVER_STARTED.register(ChaveDoRoteiro::aoComecar);
 		ServerTickEvents.END_SERVER_TICK.register(server -> TarefaMapa.tick());
 		LOGGER.info("[{}] carregado (ferramentas de teste)", MOD_ID);
 	}

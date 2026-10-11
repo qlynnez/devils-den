@@ -89,8 +89,9 @@ import com.devilsden.ruinas.povoado.Terminais;
  * cada um com a prova: o motor que sai num prédio (D 3.2), o E sem armação como o arrasado da asa (a crítica, 1), os postes da rua pela
  * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. Desde a integração do M4A2h (10/10/2026), cada um com a
  * prova: a silhueta legível e o fogo atrás do nariz; e, desde a revisão dela, o leito da cauda presa e a laje solta pelas regras do plano
- * (oLeitoEALajeDoPlano, com a presa por família). As medidas saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "A queda de
- * avião dentro da metrópole").
+ * (oLeitoEALajeDoPlano, com a presa por família). Desde a parte e (10/10/2026): a caixa do roteiro m4a2h-metropole pela semente do
+ * jogo (aCaixaDoRoteiroPelaSementeDoJogo: a lista exata das sorteadas, A e B; a prova, a semente seguinte). As medidas saem como
+ * [medida] (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
  */
 class QuedaNaMetropoleTest {
 	static final long[] SAIS = {11, 22, 33, 44, 55};
@@ -2374,5 +2375,152 @@ class QuedaNaMetropoleTest {
 		assertNotNull(pl.queda());
 		Sinalizacao s = Sinalizacao.daMetropole(pl, w.povoados(), w.greide(), w.desgaste(), w.rodoviasDaCidade(r.m()));
 		assertFalse(s.objetos().isEmpty());
+	}
+
+	// ============================================================================== a caixa do roteiro pela semente do jogo (a parte e)
+	/** A semente do mundo dos roteiros (o teste_m4a2h e o teste_m4a2h_todas, como os das quedas do ermo). */
+	static final long SEMENTE_DO_ROTEIRO = 20261003L;
+	/** A caixa do /dd metropole quedas 64000 m4a2h_quedas, na origem (o "dd ir 0 0" põe o jogador em (0, 0)). */
+	static final int RAIO_DA_CAIXA_DO_ROTEIRO = 64000;
+	/** As metrópoles da caixa do roteiro (as da conta do /dd metropole quedas: o centro dentro do quadrado). */
+	static final int METROPOLES_DA_CAIXA_DO_ROTEIRO = 224;
+	/**
+	 * As metrópoles SORTEADAS na caixa do roteiro (o dado de cada cidade contra 1 em 20, sem a chave), pelo centro {x, z}, na ordem das
+	 * células (a do /dd metropole quedas: cx, depois cz). A conta exata do sorteio da semente, 10/10/2026: outro número no jogo é a trava
+	 * de coerência (o roteiro m4a2h-metropole diz quantas).
+	 */
+	static final int[][] SORTEADAS_DO_ROTEIRO = {{-48211, -56654}, {-47748, 7300}, {-38839, -63936}, {-41577, 4059}, {-26524, -41478},
+			{-17096, 8354}, {-13457, 47627}, {16878, -46985}, {14530, 39205}, {47195, 39949}, {53153, -28498}};
+	/** A e B do roteiro: a sorteada mais perto da origem e a segunda (B é também a mais perto de A). */
+	static final int[] A_DO_ROTEIRO = {-17096, 8354};
+	static final int[] B_DO_ROTEIRO = {-41577, 4059};
+
+	/** As metrópoles da caixa de raio 'raio' em volta de (px, pz), na ordem das células: a mesma conta do IrNaQuedaDaMetropole.daCaixa (dev). */
+	static List<Povoado> caixa(Povoados p, int px, int pz, int raio) {
+		List<Povoado> l = new ArrayList<>();
+		for (int cx = Math.floorDiv(px - raio, Povoados.CELULA_METROPOLE); cx <= Math.floorDiv(px + raio, Povoados.CELULA_METROPOLE); cx++) {
+			for (int cz = Math.floorDiv(pz - raio, Povoados.CELULA_METROPOLE); cz <= Math.floorDiv(pz + raio, Povoados.CELULA_METROPOLE); cz++) {
+				Povoado m = p.metropoleDaCelula(cx, cz);
+				if (m != null && Math.abs(m.x() - px) <= raio && Math.abs(m.z() - pz) <= raio) {
+					l.add(m);
+				}
+			}
+		}
+		return l;
+	}
+
+	static String centros(List<Povoado> l) {
+		StringBuilder t = new StringBuilder();
+		for (Povoado m : l) {
+			t.append('(').append(m.x()).append(", ").append(m.z()).append(") ");
+		}
+		return t.toString().strip();
+	}
+
+	static String centros(int[][] l) {
+		StringBuilder t = new StringBuilder();
+		for (int[] c : l) {
+			t.append('(').append(c[0]).append(", ").append(c[1]).append(") ");
+		}
+		return t.toString().strip();
+	}
+
+	/** A sorteada mais perto de (x, z), tirando 'fora' (no empate, a de semente menor: a mesma regra do dev). */
+	static Povoado maisPerto(List<Povoado> l, double x, double z, Povoado fora) {
+		return l.stream().filter(m -> m != fora).min(Comparator.comparingDouble((Povoado m) -> Math.hypot(m.x() - x, m.z() - z))
+				.thenComparingLong(Povoado::semente)).orElse(null);
+	}
+
+	/**
+	 * A CAIXA DO ROTEIRO PELA SEMENTE DO JOGO (M4A2h-e, 10/10/2026; o plano do M4A2h, 5.6, com a crítica, 15): o /dd metropole quedas 64000
+	 * na origem do mundo da semente 20261003 (o teste_m4a2h do roteiro m4a2h-metropole), pelo sal que o jogo tira dessa semente (o
+	 * QuedasDoMundoTest.salDoJogo, pelo SementeDoJogo; o mesmo do aCaixaDoRoteiroPelaSementeDoJogo das quedas do ermo, que acerta a caldeira
+	 * do vulcão e as quedas que o jogo mediu) e os povoados dele (o SalDosPovoados). O SORTEIO (o dado de cada cidade) não depende do chão:
+	 * a lista exata das sorteadas, e A e B do roteiro (a mais perto da origem e a segunda). Com a chave "todas" (o mundo da variedade), toda
+	 * metrópole da caixa é sorteada; sem ela, o sorteio é o de 1 em 20 (o umaEmVinte). As achadas dependem do chão do jogo (as esquinas da
+	 * planta vêm do chão cru): só impressas, na conta do relevo, com o jeito e a família de A e de B e as quedas previstas para o roteiro da
+	 * variedade (a chave: a da grade do jato largo mais perto da origem, a da avenida do jato médio mais perto dela, a do mergulho do
+	 * turbo-hélice e a mais perto da origem). A prova: a semente seguinte não dá a caixa (nem o vulcão do jogo).
+	 */
+	@Test
+	void aCaixaDoRoteiroPelaSementeDoJogo() throws IOException {
+		int r = RAIO_DA_CAIXA_DO_ROTEIRO;
+		long sal = com.devilsden.ruinas.estrada.SementeDoJogo.salDosVulcoes(SEMENTE_DO_ROTEIRO);
+		com.devilsden.terra.vulcao.Vulcoes.Centro vulcao = com.devilsden.terra.vulcao.Vulcoes.centro(sal, -967, 934);
+		assertEquals("-967, 934", vulcao.x() + ", " + vulcao.z(), "o vulcão da semente " + SEMENTE_DO_ROTEIRO + " (a caldeira medida no jogo)");
+		Povoados p = HashDeAntes.povoados(sal);
+		List<Povoado> daCaixa = caixa(p, 0, 0, r);
+		List<Povoado> sorteadas = new ArrayList<>();
+		int comAChave = 0;
+		for (Povoado m : daCaixa) {
+			if (QuedaNaMetropole.tem(p, m, Regras.PADRAO)) {
+				sorteadas.add(m);
+			}
+			comAChave += QuedaNaMetropole.tem(p, m, Regras.PADRAO.comTodas(true)) ? 1 : 0;
+		}
+		assertEquals(METROPOLES_DA_CAIXA_DO_ROTEIRO, daCaixa.size(), "as metrópoles da caixa do roteiro");
+		assertEquals(centros(SORTEADAS_DO_ROTEIRO), centros(sorteadas), "as sorteadas da caixa do roteiro (o roteiro m4a2h-metropole diz "
+				+ SORTEADAS_DO_ROTEIRO.length + ")");
+		assertEquals(daCaixa.size(), comAChave, "com a chave, toda metrópole da caixa tem a queda");
+		Povoado a = maisPerto(sorteadas, 0, 0, null);
+		Povoado b = maisPerto(sorteadas, 0, 0, a);
+		assertEquals(A_DO_ROTEIRO[0] + ", " + A_DO_ROTEIRO[1], a.x() + ", " + a.z(), "A, a sorteada mais perto da origem");
+		assertEquals(B_DO_ROTEIRO[0] + ", " + B_DO_ROTEIRO[1], b.x() + ", " + b.z(), "B, a segunda mais perto da origem");
+		assertEquals(b, maisPerto(sorteadas, a.x(), a.z(), a), "B não é a mais perto de A (o /dd metropole quedas diz a mais perto de A)");
+		// as achadas na conta do relevo (o chão do jogo pode mudar o caminho, não a cidade): impressas, com A e B
+		Rodovias w = new Rodovias(p, RelevoDeMentira::chao, HashDeAntes.vulcoes(sal), (x, z) -> PESOS, false);
+		int achadas = 0;
+		String[] ab = new String[2];
+		for (Povoado m : sorteadas) {
+			Plano q = plano(w, m, Regras.PADRAO);
+			achadas += q.semLugar() ? 0 : 1;
+			if (m == a || m == b) {
+				ab[m == a ? 0 : 1] = String.format(Locale.ROOT, "%s, %s (a %.0f da origem, raio %d)", m == a ? "A" : "B", q, Math.hypot(m.x(), m.z()),
+						m.raio());
+			}
+		}
+		// o roteiro da variedade (a chave): as quedas mais perto, pela ordem dos centros, até achar as quatro previstas
+		Rodovias t = new Rodovias(p, RelevoDeMentira::chao, HashDeAntes.vulcoes(sal), (x, z) -> PESOS, true);
+		Plano p1 = variedade(t, daCaixa, 0, 0, Jeito.GRADE, "jato_largo");
+		Plano p3 = variedade(t, daCaixa, 0, 0, Jeito.MERGULHO, "turboelice_regional");
+		Plano p4 = variedade(t, daCaixa, 0, 0, null, null);
+		Plano p2 = p1 == null ? null : variedade(t, daCaixa, p1.metropole().x(), p1.metropole().z(), Jeito.AVENIDA, "jato_medio");
+		String v1 = String.valueOf(p1);
+		String v2 = String.valueOf(p2);
+		String v3 = String.valueOf(p3);
+		String v4 = String.valueOf(p4);
+		System.out.printf(Locale.ROOT, "[medida] a caixa do roteiro m4a2h-metropole (o /dd metropole quedas %d na origem do mundo da semente %d, o sal %d): %d "
+				+ "metrópoles, %d sorteadas (%s); na conta do relevo, %d achadas; %s; %s. O roteiro da variedade (a chave, na conta do relevo): a grade do "
+				+ "jato largo, %s; dali, a avenida do jato médio, %s; o mergulho do turbo-hélice, %s; a mais perto da origem, %s%n", r, SEMENTE_DO_ROTEIRO,
+				sal, daCaixa.size(), sorteadas.size(), centros(sorteadas), achadas, ab[0], ab[1], v1, v2, v3, v4);
+		assertEquals(sorteadas.size(), achadas, "na conta do relevo, alguma sorteada da caixa ficou sem lugar");
+		// a prova: a semente seguinte não dá a caixa do jogo (nem o vulcão)
+		long outroSal = com.devilsden.ruinas.estrada.SementeDoJogo.salDosVulcoes(SEMENTE_DO_ROTEIRO + 1);
+		com.devilsden.terra.vulcao.Vulcoes.Centro outroVulcao = com.devilsden.terra.vulcao.Vulcoes.centro(outroSal, -967, 934);
+		Povoados outro = HashDeAntes.povoados(outroSal);
+		List<Povoado> outras = new ArrayList<>();
+		for (Povoado m : caixa(outro, 0, 0, r)) {
+			if (QuedaNaMetropole.tem(outro, m, Regras.PADRAO)) {
+				outras.add(m);
+			}
+		}
+		assertFalse(outroVulcao.x() == -967 && outroVulcao.z() == 934, "o vulcão da semente seguinte no lugar do jogo");
+		assertFalse(centros(SORTEADAS_DO_ROTEIRO).equals(centros(outras)), "a semente seguinte deu as sorteadas da caixa do roteiro");
+	}
+
+	/**
+	 * A queda do mundo da chave mais perto de (x, z) (pelo centro da cidade, a ordem do /dd metropole queda ir) com o jeito e a família
+	 * pedidos (null: qualquer), na conta do relevo, ou null; só as plantas que a busca precisa.
+	 */
+	static Plano variedade(Rodovias t, List<Povoado> daCaixa, double x, double z, Jeito jeito, String familia) {
+		List<Povoado> ordem = new ArrayList<>(daCaixa);
+		ordem.sort(Comparator.comparingDouble((Povoado m) -> Math.hypot(m.x() - x, m.z() - z)).thenComparingLong(Povoado::semente));
+		for (Povoado m : ordem) {
+			Plano q = plano(t, m, Regras.PADRAO.comTodas(true));
+			if (!q.semLugar() && (jeito == null || q.jeito() == jeito) && (familia == null || q.familia().equals(familia))) {
+				return q;
+			}
+		}
+		return null;
 	}
 }
