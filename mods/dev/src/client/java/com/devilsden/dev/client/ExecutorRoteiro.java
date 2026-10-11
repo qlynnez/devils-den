@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import com.devilsden.dev.ChaveDoRoteiro;
 import com.devilsden.dev.DevilsDenDev;
 import com.devilsden.dev.roteiro.Passo;
 import com.devilsden.dev.roteiro.Roteiro;
@@ -40,7 +41,8 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
  * (biomas, terreno). Sem isso, o mundo nasceria sem o conteúdo do Devils Den.
  */
 public final class ExecutorRoteiro {
-	private static final long TEMPO_MAXIMO_MS = 20 * 60 * 1000L;
+	/** O limite da rodada (o do Roteiro: o IrNaQuedaDaMetropoleTest confere que os roteiros do M4A2h cabem nele). */
+	private static final long TEMPO_MAXIMO_MS = Roteiro.TEMPO_MAXIMO_MS;
 	private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
 	private static ExecutorRoteiro atual;
 
@@ -57,6 +59,8 @@ public final class ExecutorRoteiro {
 	private int sinal;
 	private boolean sinalEnviado;
 	private int teclasIgnoradas;
+	/** A chave pedida pelo passo "chave" (M4A2h-e), conferida quando o mundo abrir; null sem pedido. */
+	private String chavePedida;
 
 	private ExecutorRoteiro(List<Passo> passos, Path dir, Path emExecucao) {
 		this.passos = passos;
@@ -175,6 +179,12 @@ public final class ExecutorRoteiro {
 				mc.options.renderDistance().set(passo.inteiro(0));
 				this.avancar(passo);
 			}
+			case "chave" -> {
+				// a chave do mundo de teste NOVO (M4A2h-e): pedida aqui, ligada no LOAD do mundo principal, conferida depois do "mundo"
+				ChaveDoRoteiro.pedir(passo.texto(0));
+				this.chavePedida = passo.texto(0);
+				this.avancar(passo);
+			}
 			case "sair" -> this.sair(mc);
 			default -> throw new IllegalStateException("ação sem execução: " + passo.acao());
 		}
@@ -197,9 +207,35 @@ public final class ExecutorRoteiro {
 			return;
 		}
 		if (mc.level != null && mc.player != null && mc.screen == null) {
+			if (this.chavePedida != null && !this.conferirChave(mc)) {
+				return;
+			}
 			this.espera = 40;
 			this.avancar(passo);
 		}
+	}
+
+	/**
+	 * A chave pedida antes do "mundo" (M4A2h-e): o resultado do LOAD e do SERVER_STARTED (ChaveDoRoteiro). Ligada no mundo novo ou já ligada
+	 * (o mundo da chave reaberto): segue. Recusada (o mundo velho sem a chave) ou sem resposta: o roteiro para, porque as fotos da variedade
+	 * sairiam de cidades sem a queda.
+	 */
+	private boolean conferirChave(Minecraft mc) {
+		ChaveDoRoteiro.Resultado r = ChaveDoRoteiro.resultado();
+		String nome = this.chavePedida;
+		this.chavePedida = null;
+		if (r == null || !r.nome().equals(nome)) {
+			this.registrar("ERRO: a chave " + nome + " não chegou ao mundo (o LOAD do mundo principal não a viu)");
+			this.sair(mc);
+			return false;
+		}
+		this.registrar(r.texto());
+		if (!r.vale()) {
+			this.registrar("ERRO: o roteiro para (a chave " + nome + " não vale neste mundo)");
+			this.sair(mc);
+			return false;
+		}
+		return true;
 	}
 
 	private void foto(Minecraft mc, Passo passo) {

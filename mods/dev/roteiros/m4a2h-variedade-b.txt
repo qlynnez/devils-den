@@ -1,0 +1,60 @@
+# M4A2h-e, A VARIEDADE DAS QUEDAS DE AVIÃO DENTRO DAS METRÓPOLES, a parte 2 (10/10/2026; proposta do agente): o MESMO mundo da chave
+# do m4a2h-variedade.txt (teste_m4a2h_todas, reaberto: rode aquele antes), com o passo "chave" de novo. Aqui ele é a CONFERÊNCIA DO
+# MUNDO DA CHAVE REABERTO (a que a parte a deixou para o jogo: a leitura no LOAD, a marca salva, o level.dat): o ligar recusa o mundo que
+# não é novo, e o log tem de dizer "a chave queda_em_toda_metropole já estava ligada neste mundo" (a chave salva vale); "RECUSADA" quer
+# dizer que a chave não ficou salva no mundo, e o roteiro para. Sem o roteiro de antes, o passo cria o mundo novo com a chave, e as fotos
+# valem do mesmo jeito (só a conferência do reaberto fica para outra rodada).
+# Dois lugares, cada um contado da ORIGEM (o "execute positioned 0 90 0": o jogador reabre onde o roteiro de antes o deixou):
+#   3. o MERGULHO do TURBO-HÉLICE mais perto (previsto na conta do relevo: a cidade em (4.295, -5.063), a ~6,6 km);
+#   4. a queda mais perto, qualquer (prevista: a de (-2.720, -4.573), a ~5,3 km, o jato regional pela grade, parado dentro de um prédio:
+#      a parada no prédio, com a câmera do rasgo, que cai nela quando a queda não tem o rasgo).
+# As outras câmeras de cada lugar usam o índice 0 com o mesmo filtro. O que olhar: a cratera do mergulho (a borda, os estilhaços, o nariz
+# cravado ou o que caiu do céu) e o turbo-hélice (a asa alta); o nariz dentro do térreo e os andares de cima desabados sobre ele (a
+# parada); o que se repete igual entre as quatro quedas.
+chave queda_em_toda_metropole
+mundo teste_m4a2h_todas 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+# ------------------------------------------------------------------------------------------- 3. o mergulho do turbo-hélice (o teleporte longe 1)
+comando execute positioned 0 90 0 run dd metropole queda ir entrada 0 tras 150 45 mergulho turboelice_regional
+sincronizar 6000
+esperar 1200
+foto m4a2h_v_mergulho_entrada
+comando dd metropole queda ir cima 0 cima 0 105 mergulho turboelice_regional
+sincronizar 2000
+esperar 600
+foto m4a2h_v_mergulho_cima
+comando dd metropole queda ir principal 0 diagonal 45 15 mergulho turboelice_regional
+sincronizar 2000
+esperar 400
+foto m4a2h_v_mergulho_s
+comando dd metropole queda ir cauda 0 lado 25 8 mergulho turboelice_regional
+sincronizar 2000
+esperar 300
+foto m4a2h_v_mergulho_cauda
+comando dd metropole queda contar 1500 m4a2h_v_mergulho
+sincronizar 6000
+# ------------------------------------------------------------------------------------------- 4. a mais perto da origem (o teleporte longe 2)
+comando execute positioned 0 90 0 run dd metropole queda ir entrada 0 tras 150 45
+sincronizar 6000
+esperar 1200
+foto m4a2h_v_perto_entrada
+comando dd metropole queda ir cima 0 cima 0 105
+sincronizar 2000
+esperar 600
+foto m4a2h_v_perto_cima
+comando dd metropole queda ir principal 0 diagonal 45 15
+sincronizar 2000
+esperar 400
+foto m4a2h_v_perto_s
+comando dd metropole queda ir rasgo 0 tras 6 0
+sincronizar 2000
+esperar 300
+foto m4a2h_v_perto_rasgo
+comando dd metropole queda contar 1500 m4a2h_v_perto
+sincronizar 6000
+sair

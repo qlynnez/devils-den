@@ -1,0 +1,109 @@
+# M4A2h-e, A QUEDA DE AVIÃO DENTRO DA METRÓPOLE no jogo, a parte A (10/10/2026; o plano do M4A2h, 5.6, com a crítica; proposta do
+# agente). Em 1 de cada 20 metrópoles, um avião grande caiu dentro da cidade (o pedido do dono, 10/10/2026: docs/design/
+# 01-capitulo-1-ambientacao.md, "A queda de avião dentro das metrópoles"): o voo corta o alto das torres numa linha que desce, toca o
+# chão em T e se arrasta até S, partido; ficam os prédios cortados, a rua rasgada, os carros jogados, os postes caídos, o bairro em
+# volta queimado e, longe do rasgo, a cidade normal (o degradê do dono). docs/arquitetura/08 (a planta da queda, os prédios cortados,
+# o chão) e 13 (o avião e os carros); os comandos, docs/arquitetura/05.
+# Mundo NOVO (teste_m4a2h, a semente 20261003): as quedas só nascem em chunk novo. SEM a chave: é o mundo de 1 em 20.
+# A MEDIDA VEM PRIMEIRO, sem visitar: /dd metropole quedas 64000 m4a2h_quedas caminho, em saida/m4a2h_quedas/quedas_nas_metropoles.json
+# (a caixa de 128 × 128 km em volta da origem: as sorteadas, as achadas, as sem lugar e os motivos; o tempo da planta fria de cada
+# sorteada e o da metrópole sem a queda mais perto dela; A e B, as "quedas_do_roteiro"). O ESPERADO: 224 METRÓPOLES NA CAIXA E 11
+# SORTEADAS, NEM MAIS NEM MENOS (a conta exata do sorteio desta semente, 10/10/2026, no repositório: o aCaixaDoRoteiroPelaSementeDoJogo
+# do QuedaNaMetropoleTest, mods/ruinas, pelo sal que o jogo tira da semente, a mesma conta do QuedasDoMundoTest, que acerta o vulcão e
+# as quedas do ermo que o jogo mediu; a lista com os centros está no teste); outro número é a TRAVA DE COERÊNCIA. As achadas dependem da
+# planta do jogo (as esquinas vêm do chão cru): o esperado, as 11 achadas e nenhuma sem lugar (na conta do relevo dos testes, 11 de 11);
+# a diferença é a trava (a crítica, 15).
+# As fotos em DOIS LUGARES no total (gerar chunk longe é lento, e a cidade é pesada): A aqui (a queda mais perto da origem) e B no
+# roteiro m4a2h-metropole-b.txt (a segunda mais perto da origem, no mesmo mundo reaberto). Previstas pelo sorteio (exato) e, o jeito e a
+# família, na conta do relevo (o chão do jogo pode mudar o caminho, nunca a cidade sorteada nem o avião): A, a cidade em (-17.096, 8.354),
+# a ~19 km da origem, de raio 401, o jato médio pela avenida, parado no destroço planejado; B, a de (-41.577, 4.059), a ~41,8 km, de raio
+# 386, o jato largo pela grade, parado na rua (o QuedaNaMetropoleTest imprime os dois).
+# A ENTRADA vem primeiro, com a distância de visão 32 e 4 minutos de espera: a câmera 250 blocos para fora da borda da cidade, pela
+# própria linha do avião, 60 acima do chão, olhando o primeiro prédio golpeado no voo (o skyline com o degrau dos cortes). O primeiro
+# golpe fica para dentro da borda: de 90 a 373 blocos nas 10 quedas do IrNaQuedaDaMetropoleTest (a mediana ~250, 10/10/2026), 165 na
+# mediana no estudo da cidade; a distância 24 (384 blocos) só alcança 134 para dentro, a 32 (512), 262. Por isso, logo depois, a mesma
+# entrada a 100 para fora da borda (alcança 412 para dentro). As outras câmeras com a 16.
+# Em A, a câmera usa o índice 0 (depois do primeiro "ir", a queda mais perto é a mesma); o chat diz "S em (x, z)": duas fotos com o mesmo S
+# são a mesma queda. A câmera fica abaixo das nuvens (o pé em y 180 no máximo). A contagem pequena no fim (o /dd metropole queda contar
+# 1500) diz o "no_mundo" com os chunks carregados: o núcleo e os montes com o topo do mundo diferente da conta, os fluidos e o fogo, as
+# entidades e os pedaços soltos nos prédios golpeados (o esperado: 0 em todos).
+# O QUE OLHAR: o corte em linha (nunca em bolas), descendo de torre em torre até T; nada pendurado nem flutuando; nenhum carro inteiro,
+# semáforo de pé ou placa inteira no rasgo; a rotatória de pé; nenhuma marca fora do círculo; o queimado subindo das janelas, sem parede
+# inteira preta; a cauda e os pedaços na ordem (o nariz em S, a cauda atrás); o que se repete igual entre A e B.
+# ⚠ Uma CENA que a queda não tem (a torre sem alto cortado, o rasgo sem rasgo nem parada, a cauda que não coube) diz o motivo no chat, a
+# câmera fica onde estava, e a foto repete a anterior.
+mundo teste_m4a2h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd ir 0 0 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a medida (sem visitar)
+comando dd metropole quedas 64000 m4a2h_quedas caminho
+sincronizar 12000
+# ------------------------------------------------------------------------------------------- A: a entrada, de fora (o teleporte longe)
+distancia 32
+comando dd metropole queda ir entrada 0 tras 250 60
+sincronizar 6000
+esperar 4800
+foto m4a2h_a_entrada
+# a mesma entrada mais perto (100 para fora da borda: com a 32, alcança 412 para dentro, o primeiro golpe fundo também)
+comando dd metropole queda ir entrada 0 tras 100 40
+sincronizar 2000
+esperar 300
+foto m4a2h_a_entrada_perto
+distancia 16
+# a torre cortada mais perto, na altura do corte, e de lado a 150 de través à linha (a rampa dos cortes)
+comando dd metropole queda ir torre 0 lado 60 5
+sincronizar 2000
+esperar 600
+foto m4a2h_a_torre
+comando dd metropole queda ir torre 0 lado 150 15
+sincronizar 2000
+esperar 400
+foto m4a2h_a_lado_150
+# a rodovia: do encontro de pé mais perto da linha, olhando o rasgo
+comando dd metropole queda ir rodovia 0 tras 20 12
+sincronizar 2000
+esperar 600
+foto m4a2h_a_rodovia
+# de cima (o meio do rasgo, abaixo das nuvens; o avião voando da esquerda para a direita)
+comando dd metropole queda ir cima 0 cima 0 105
+sincronizar 2000
+esperar 600
+foto m4a2h_a_cima
+# de frente no eixo, olhando para trás pela linha (o V), e o deslize
+comando dd metropole queda ir principal 0 frente 120 40
+sincronizar 2000
+esperar 400
+foto m4a2h_a_frente
+comando dd metropole queda ir deslize 0 diagonal 60 20
+sincronizar 2000
+esperar 400
+foto m4a2h_a_deslize
+# S de 3/4 e a cauda
+comando dd metropole queda ir principal 0 diagonal 45 15
+sincronizar 2000
+esperar 300
+foto m4a2h_a_s
+comando dd metropole queda ir cauda 0 lado 25 8
+sincronizar 2000
+esperar 300
+foto m4a2h_a_cauda
+# dentro de um andar rasgado (o olho no eixo, 6 para trás do meio do rasgo)
+comando dd metropole queda ir rasgo 0 tras 6 0
+sincronizar 2000
+esperar 300
+foto m4a2h_a_rasgo
+# a rotatória de pé, com o rasgo atrás dela
+comando dd metropole queda ir rotatoria 0 tras 60 20
+sincronizar 2000
+esperar 600
+foto m4a2h_a_rotatoria
+# ------------------------------------------------------------------------------------------- a contagem de A (o "no_mundo")
+comando dd metropole queda contar 1500 m4a2h_contagem_a
+sincronizar 6000
+sair

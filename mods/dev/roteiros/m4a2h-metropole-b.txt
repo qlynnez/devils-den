@@ -1,0 +1,44 @@
+# M4A2h-e, A QUEDA DE AVIÃO DENTRO DA METRÓPOLE no jogo, a parte B (10/10/2026; o plano do M4A2h, 5.6; proposta do agente): a segunda
+# queda mais perto da origem, no MESMO mundo do m4a2h-metropole.txt (teste_m4a2h, reaberto: rode aquele antes; as quedas só nascem em
+# chunk novo, e as de B ainda não foram geradas por ele). O roteiro ficou em dois porque cada cidade é um lugar longe e a entrada pede a
+# distância de visão 32 (gerar a cidade com folga nos 20 minutos do executor: um lugar por rodada).
+# B é a de índice 1 contado da ORIGEM (o "execute positioned 0 90 0": o jogador reabre onde o roteiro A o deixou, em A): pelo sorteio
+# (exato), a cidade em (-41.577, 4.059), a ~41,8 km da origem, de raio 386 (é também a sorteada mais perto de A); na conta do relevo, o
+# jato largo pela grade, parado na rua (o QuedaNaMetropoleTest imprime). Depois do primeiro "ir", as câmeras de B usam o índice 0 (a
+# queda mais perto da câmera é a própria B).
+# Em B: a entrada de fora (como em A: 250 e 100 para fora da borda pela linha, olhando o primeiro prédio golpeado), de cima, S de 3/4 e
+# a rodovia; no fim, o /dd metropole queda contar 1500 (o "no_mundo": o esperado, 0 em todos).
+# O que olhar: o mesmo de A, e o que se repete igual entre as duas quedas (a regra do dono: nada com cara de padrão).
+mundo teste_m4a2h 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+# ------------------------------------------------------------------------------------------- B: a entrada, de fora (o teleporte longe)
+distancia 32
+comando execute positioned 0 90 0 run dd metropole queda ir entrada 1 tras 250 60
+sincronizar 6000
+esperar 4800
+foto m4a2h_b_entrada
+comando dd metropole queda ir entrada 0 tras 100 40
+sincronizar 2000
+esperar 300
+foto m4a2h_b_entrada_perto
+distancia 16
+comando dd metropole queda ir cima 0 cima 0 105
+sincronizar 2000
+esperar 600
+foto m4a2h_b_cima
+comando dd metropole queda ir principal 0 diagonal 45 15
+sincronizar 2000
+esperar 400
+foto m4a2h_b_s
+comando dd metropole queda ir rodovia 0 tras 20 12
+sincronizar 2000
+esperar 600
+foto m4a2h_b_rodovia
+# ------------------------------------------------------------------------------------------- a contagem de B (o "no_mundo")
+comando dd metropole queda contar 1500 m4a2h_contagem_b
+sincronizar 6000
+sair

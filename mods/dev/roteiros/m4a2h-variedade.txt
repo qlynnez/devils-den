@@ -1,0 +1,74 @@
+# M4A2h-e, A VARIEDADE DAS QUEDAS DE AVIÃO DENTRO DAS METRÓPOLES, a parte 1 (10/10/2026; o plano do M4A2h, 5.6, com a crítica, 9;
+# proposta do agente): uma queda de cada jeito perto da origem, o jato largo e o turbo-hélice ao menos uma vez, de 3 a 4 fotos cada (a
+# entrada, de cima, S de 3/4 e a cauda). Para achar todas perto, o mundo é o da CHAVE: o passo "chave queda_em_toda_metropole", ANTES do
+# "mundo", liga no mundo NOVO a chave "todas" das Ruínas (a ChaveDaQuedaNaMetropole, salva no mundo): toda metrópole dele tem a queda.
+# É outro mundo (teste_m4a2h_todas), só para fotografar a variedade; o do pack nunca liga a chave, e o mod dev nunca entra no pack. O log
+# diz "a chave queda_em_toda_metropole ligada no mundo novo"; se o mundo já existir sem a chave, diz "RECUSADA" e o roteiro PARA (apague o
+# mundo). A mesma semente do m4a2h-metropole.txt (20261003): as mesmas cidades, com e sem a queda (a foto de antes e depois da crítica,
+# 15: a mesma câmera, pelo lugar que o log escreve, no teste_m4a2h; fica para a integração).
+# Os quatro lugares em dois roteiros (gerar a cidade longe é lento; a distância de visão 16): aqui
+#   1. a queda PELA GRADE do JATO LARGO mais perto da origem;
+#   2. dali, a PELA AVENIDA do JATO MÉDIO mais perto;
+# e no m4a2h-variedade-b.txt (o mesmo mundo reaberto) 3. o MERGULHO do TURBO-HÉLICE e 4. a queda mais perto da origem, qualquer. Os quatro
+# jeitos e famílias saem no jogo pelo filtro do "ir" (o jeito e a família de cada queda não dependem do chão, salvo o jeito que não
+# acha lugar e troca); previstos na conta do relevo (o QuedaNaMetropoleTest, aCaixaDoRoteiroPelaSementeDoJogo, 10/10/2026): 1. a cidade
+# em (2.348, 8.635), a ~8,9 km; 2. a de (-2.860, 14.275), a ~7,7 km da 1; 3. a de (4.295, -5.063), a ~6,6 km; 4. a de (-2.720, -4.573), a
+# ~5,3 km, o jato regional pela grade, parado DENTRO de um prédio (a parada no prédio). As quatro famílias, os três jeitos.
+# A primeira câmera de cada lugar pede o jeito e a família; as outras, os mesmos, com o índice 0 (a queda mais perto da câmera é a dela).
+# A entrada aqui é a 150 para fora da borda (com a 16, a 250 a cidade quase não aparece). O chat de cada "ir" diz a cidade, a família, o
+# jeito e "S em (x, z)". A medida no começo (o /dd metropole quedas 16000, com o caminho: as cidades da caixa de 32 km, todas com a queda
+# pela chave) diz o jeito e a família de cada uma no jogo; o contar 1500 de cada lugar, o "no_mundo" (o esperado: 0).
+# O que olhar: a variedade entre os jeitos (o rasgo comprido pela grade, o deslize pela avenida, a cratera do mergulho) e entre os aviões;
+# o que se repete igual (a regra do dono: nada com cara de padrão).
+chave queda_em_toda_metropole
+mundo teste_m4a2h_todas 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd ir 0 0 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a medida (as cidades da chave)
+comando dd metropole quedas 16000 m4a2h_todas caminho
+sincronizar 12000
+# ------------------------------------------------------------------------------------------- 1. pela grade, o jato largo (o teleporte longe 1)
+comando dd metropole queda ir entrada 0 tras 150 45 grade jato_largo
+sincronizar 6000
+esperar 1200
+foto m4a2h_v_grade_entrada
+comando dd metropole queda ir cima 0 cima 0 105 grade jato_largo
+sincronizar 2000
+esperar 600
+foto m4a2h_v_grade_cima
+comando dd metropole queda ir principal 0 diagonal 45 15 grade jato_largo
+sincronizar 2000
+esperar 400
+foto m4a2h_v_grade_s
+comando dd metropole queda ir cauda 0 lado 25 8 grade jato_largo
+sincronizar 2000
+esperar 300
+foto m4a2h_v_grade_cauda
+comando dd metropole queda contar 1500 m4a2h_v_grade
+sincronizar 6000
+# ------------------------------------------------------------------------------------------- 2. pela avenida, o jato médio (o teleporte longe 2)
+comando dd metropole queda ir entrada 0 tras 150 45 avenida jato_medio
+sincronizar 6000
+esperar 1200
+foto m4a2h_v_avenida_entrada
+comando dd metropole queda ir cima 0 cima 0 105 avenida jato_medio
+sincronizar 2000
+esperar 600
+foto m4a2h_v_avenida_cima
+comando dd metropole queda ir principal 0 diagonal 45 15 avenida jato_medio
+sincronizar 2000
+esperar 400
+foto m4a2h_v_avenida_s
+comando dd metropole queda ir cauda 0 lado 25 8 avenida jato_medio
+sincronizar 2000
+esperar 300
+foto m4a2h_v_avenida_cauda
+comando dd metropole queda contar 1500 m4a2h_v_avenida
+sincronizar 6000
+sair
