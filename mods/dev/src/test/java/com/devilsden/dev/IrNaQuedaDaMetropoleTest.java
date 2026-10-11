@@ -13,10 +13,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
@@ -24,6 +26,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import com.devilsden.carros.QuedasNaMetropole;
 import com.devilsden.carros.Trens;
 import com.devilsden.dev.IrNaQuedaDaMetropole.Achada;
 import com.devilsden.dev.IrNaQuedaDaMetropole.Camera;
@@ -31,12 +34,17 @@ import com.devilsden.dev.IrNaQuedaDaMetropole.Lugar;
 import com.devilsden.dev.IrNaQuedaDaMetropole.SemACena;
 import com.devilsden.dev.roteiro.Passo;
 import com.devilsden.dev.roteiro.Roteiro;
+import com.devilsden.ruinas.cidade.Peca;
+import com.devilsden.ruinas.cidade.PlantaDaMetropole;
+import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Classe;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Corte;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Ferrovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 import net.minecraft.core.BlockPos;
 
@@ -45,15 +53,20 @@ import net.minecraft.core.BlockPos;
  * de mentira com a chave "todas" (toda metrópole com a queda; o chão ondulado, sem vulcões), pelo Rodovias de verdade e pelo plano do avião
  * do mod Carros. Cada teste com a prova, pela produção:
  * 1. cada cena acha o lugar dela, e só a que a queda não tem falha (a torre sem alto cortado, o rasgo sem rasgo nem parada, a silhueta
- *    sem a silhueta, o metrô na cidade sem metrô); a prova: as falhas que acontecem, uma a uma, contra a conta do plano;
+ *    sem a silhueta, o metrô na cidade sem metrô, a cauda que a cena do mod Carros não pôs, a cidade sem rodovia de pé); a prova: as
+ *    falhas que acontecem, uma a uma, contra a conta do plano, e a cauda posta numa queda e não posta noutra;
  * 2. a câmera fica abaixo das nuvens (o pé em y 180 no máximo, nunca a menos de 3 do ponto olhado), olha o lugar e, de cima, põe o avião
  *    voando da esquerda para a direita; a entrada de trás fica fora da cidade; a prova: sem o teto, a câmera alta passa das nuvens, e a
- *    entrada de frente fica dentro;
+ *    entrada de frente fica dentro; desde a revisão (10/10/2026), a de trás da rodovia fica no eixo dela (a prova: o rumo de antes) e a
+ *    câmera fica fora dos prédios (a prova: a câmera de antes, num bloco);
  * 3. os comandos da queda nos roteiros m4a2h-*.txt existem (a cena, a vista, o jeito, a família e os números nos limites do comando); a
  *    prova: a linha com uma cena que não existe;
  * 4. cada roteiro m4a2h-*.txt cabe nos 20 minutos do executor (as esperas no orçamento) com no máximo 2 lugares longe; a prova: o
  *    roteiro com 3 lugares;
- * 5. a contagem diz o que o doc 05 promete (as chaves do JSON) e os números batem entre si; a prova: o JSON sem os carros.
+ * 5. a contagem diz o que o doc 05 promete (as chaves do JSON) e os números batem entre si; a prova: o JSON sem os carros;
+ * 6. desde a revisão, as contas do no_mundo: num mundo igual à conta, nenhum solto, lâmina ou pendurado nos prédios golpeados (as provas:
+ *    o térreo de meio prédio tirado, a lâmina de 2 colunas, o bloco voando), e o vão debaixo do avião (as provas: a peça pairando e a
+ *    pendurada sobre um piso cortado).
  */
 class IrNaQuedaDaMetropoleTest {
 	static final double[] PESOS = {25, 25, 25, 25};
@@ -134,11 +147,19 @@ class IrNaQuedaDaMetropoleTest {
 		for (String alguma : List.of("rodovia", "torre", "rasgo", "cauda")) {
 			assertTrue(porCena.get(alguma)[0] > 0, "a cena " + alguma + " em nenhuma queda");
 		}
-		// a prova: a falha acontece (a cena que a queda não tem), e é a que a conta do plano diz
+		// a prova: a falha acontece (a cena que a queda não tem), e é a que a conta do plano diz; na cauda, pela produção, uma queda com a
+		// cauda posta e outra sem (as medidas da cena dizem qual, e o lugar tem de concordar nas duas)
 		assertFalse(falhas.isEmpty(), "nenhuma cena falhou nas " + QUEDAS + " quedas: a prova não aconteceu");
+		assertTrue(porCena.get("cauda")[0] > 0 && porCena.get("cauda")[1] > 0, "a cauda posta e a sem cauda nas " + QUEDAS + " quedas: "
+				+ Arrays.toString(porCena.get("cauda")));
 	}
 
-	/** A queda não tem o que a cena pede (a conta do plano, sem o lugar): a mesma regra do lugar, conferida por outro caminho. */
+	/**
+	 * A queda não tem o que a cena pede (a conta do plano, sem o lugar): a mesma regra do lugar, conferida por outro caminho. A cauda pela
+	 * pose que ficou nas medidas da cena do mod Carros (o lugar procura a seção posta com o papel "cauda"); a rodovia pelas rodovias da
+	 * cidade com o pedaço de pé (o lugar procura o encontro mais perto do rasgo). ⛑ 10/10/2026, a revisão da parte e: as duas chamavam o
+	 * próprio lugar, e os dois asserts delas nunca podiam falhar.
+	 */
 	static boolean semACena(String cena, Achada a) {
 		List<Corte> cortes = a.queda().cortes();
 		return switch (cena) {
@@ -147,14 +168,15 @@ class IrNaQuedaDaMetropoleTest {
 			case "silhueta" -> cortes.stream().noneMatch(Corte::silhueta);
 			case "metro" -> a.planta().metro() == null;
 			case "rotatoria" -> a.planta().rotatoria() == null;
-			case "cauda", "rodovia" -> lugarOuNadaSemExcecao(cena, a);
+			case "cauda" -> QuedasNaMetropole.daQueda(a.planta(), mundo).medidas().cauda() == null;
+			case "rodovia" -> rodoviasDePe(a).isEmpty();
 			default -> false;
 		};
 	}
 
-	/** A cauda e a rodovia dependem do que a cena do avião pôs e das rodovias de pé: a falha delas é a que o próprio lugar diz. */
-	private static boolean lugarOuNadaSemExcecao(String cena, Achada a) {
-		return lugarOuNada(cena, a) == null;
+	/** As rodovias da cidade com o pedaço de pé (a planta as construiu até o encontro). */
+	static List<Trecho> rodoviasDePe(Achada a) {
+		return mundo.rodoviasDaCidade(a.planta().metropole()).stream().filter(t -> a.planta().rodoviaConstruida(t) != null).toList();
 	}
 
 	// ============================================================================================================ 2. a câmera
@@ -241,6 +263,211 @@ class IrNaQuedaDaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] a entrada de trás a 250: %d de %d fora da cidade (%d com E dentro dela); o primeiro golpe a %s da borda%n",
 				fora, quedas.size(), funda, doGolpe);
 		assertTrue(fora > 0, "nenhuma linha entrando pela borda");
+	}
+
+	/** A distância de (x, z) ao eixo da rodovia mais perto da lista (os pontos do trecho, ligados em linha reta). */
+	static double foraDoEixo(List<Trecho> rodovias, double x, double z) {
+		double melhor = Double.MAX_VALUE;
+		for (Trecho t : rodovias) {
+			for (int i = 0; i + 1 < t.xs().length; i++) {
+				double ax = t.xs()[i];
+				double az = t.zs()[i];
+				double dx = t.xs()[i + 1] - ax;
+				double dz = t.zs()[i + 1] - az;
+				double n = dx * dx + dz * dz;
+				double f = n < 1e-12 ? 0 : Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / n));
+				melhor = Math.min(melhor, Math.hypot(x - ax - f * dx, z - az - f * dz));
+			}
+		}
+		return melhor;
+	}
+
+	/**
+	 * A RODOVIA DE TRÁS fica NA RODOVIA (a revisão da parte e, 10/10/2026: a VISTA tras recuava pelo rumo do encontro para o rasgo, que
+	 * ficava de 1 a 59 graus fora dela, e a câmera "rodovia 0 tras 20 12" do roteiro, de 1 a 17 blocos fora do eixo, nas 40 quedas mais perto
+	 * da origem deste mundo): o rumo é o da rodovia no encontro (rumoDaRodovia), e a câmera do roteiro fica a até a borda da rodovia
+	 * (Via.RODOVIA.borda, 4,5) do eixo de uma rodovia de pé da cidade. A prova: o rumo de antes (do encontro para o ponto do rasgo que a câmera
+	 * olha), pela mesma câmera, põe alguma fora.
+	 */
+	@Test
+	void aRodoviaDeTrasFicaNaRodovia() {
+		List<Long> agora = new ArrayList<>();
+		List<Long> antes = new ArrayList<>();
+		double borda = Povoados.Via.RODOVIA.borda;
+		for (Achada a : quedas) {
+			Lugar l = lugarOuNada("rodovia", a);
+			if (l == null) {
+				continue;
+			}
+			List<Trecho> dePe = rodoviasDePe(a);
+			Camera c = IrNaQuedaDaMetropole.camera(l, "tras", 20, 12, IrNaQuedaDaMetropole.ABAIXO_DAS_NUVENS);
+			double d = foraDoEixo(dePe, c.x(), c.z());
+			agora.add(Math.round(d));
+			assertTrue(d <= borda, "a câmera de trás da rodovia a " + d + " do eixo (" + a.queda() + ")");
+			// a prova: o rumo de antes, do encontro para o ponto olhado
+			double[] o = l.olhar();
+			Lugar velho = new Lugar(l.x(), l.z(), l.base(), o, IrNaQuedaDaMetropole.direcao(l.x(), l.z(), o[0], o[2], l.rumo()), l.descricao());
+			Camera cv = IrNaQuedaDaMetropole.camera(velho, "tras", 20, 12, IrNaQuedaDaMetropole.ABAIXO_DAS_NUVENS);
+			antes.add(Math.round(foraDoEixo(dePe, cv.x(), cv.z())));
+		}
+		System.out.printf(Locale.ROOT, "[medida] a câmera \"rodovia 0 tras 20 12\" nas %d quedas: do eixo da rodovia %s (o rumo de antes, %s)%n", agora.size(),
+				agora, antes);
+		assertFalse(agora.isEmpty(), "nenhuma rodovia nas quedas");
+		assertTrue(antes.stream().anyMatch(d -> d > borda), "o rumo de antes também ficava na rodovia: a prova não aconteceu " + antes);
+	}
+
+	/** As câmeras da queda dos roteiros m4a2h-*.txt, sem repetir: {cena, vista, dist, alt}. */
+	static List<List<String>> camerasDosRoteiros() throws IOException {
+		Set<List<String>> l = new java.util.LinkedHashSet<>();
+		for (List<Passo> r : roteiros().values()) {
+			for (Passo p : r) {
+				String c = p.acao().equals("comando") ? semExecute(p.resto(0)) : "";
+				if (c.startsWith("dd metropole queda ir")) {
+					String[] t = c.split("\\s+");
+					l.add(List.of(t[4], t[6], t[7], t[8]));
+				}
+			}
+		}
+		return new ArrayList<>(l);
+	}
+
+	/** O lote da planta com o bloco (x, y, z) sólido no desenho (os lotes um a um, pelo Rodovias.volume), ou null. */
+	static Predio noBloco(Achada a, int x, int y, int z) {
+		for (Predio p : a.planta().predios()) {
+			if (x >= p.x0() && x <= p.x1() && z >= p.z0() && z <= p.z1()) {
+				Volume v = mundo.volume(p, a.planta().explosoes());
+				if (v.dentro(x - p.x0(), y - p.piso(), z - p.z0()) && v.em(x - p.x0(), y - p.piso(), z - p.z0()).solida()) {
+					return p;
+				}
+			}
+		}
+		return null;
+	}
+
+	/** O lote da planta com um bloco sólido do desenho acima de (x, y, z) na coluna, com y no prédio (numa sala dele), ou null. */
+	static Predio naSala(Achada a, int x, int y, int z) {
+		for (Predio p : a.planta().predios()) {
+			if (x >= p.x0() && x <= p.x1() && z >= p.z0() && z <= p.z1() && y >= p.piso()) {
+				Volume v = mundo.volume(p, a.planta().explosoes());
+				for (int ly = y - p.piso() + 1; ly < v.altura; ly++) {
+					if (v.dentro(x - p.x0(), ly, z - p.z0()) && v.em(x - p.x0(), ly, z - p.z0()).solida()) {
+						return p;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	/** O que ocupa o bloco do ponto (x, y, z), pela conta direto: o avião (as células do plano do mod Carros), um prédio ou o chão; null se nada. */
+	static String ocupado(Achada a, Set<Long> aviao, double x, double y, double z) {
+		int bx = (int) Math.floor(x);
+		int by = (int) Math.floor(y);
+		int bz = (int) Math.floor(z);
+		if (aviao.contains(BlockPos.asLong(bx, by, bz))) {
+			return "o avião";
+		}
+		Predio p = noBloco(a, bx, by, bz);
+		if (p != null) {
+			return p.tipo() + " de " + p.andares() + " andares";
+		}
+		Povoado m = a.planta().metropole();
+		boolean comChao = Math.hypot(bx + 0.5 - m.x(), bz + 0.5 - m.z()) <= m.raio() - PlantaDaMetropole.BORDA_DO_CHAO;
+		return comChao && by <= IrNaQuedaDaMetropole.chao(a.queda(), a.planta(), x, z) ? "o chão" : null;
+	}
+
+	/** As células do avião e dos carros jogados da queda (o plano do mod Carros). */
+	static Set<Long> celulasDoAviao(Achada a) {
+		QuedasNaMetropole.Plano pl = QuedasNaMetropole.daQueda(a.planta(), mundo);
+		Set<Long> s = new HashSet<>();
+		pl.avioes().secoes().forEach(x -> s.addAll(x.celulas()));
+		pl.avioes().pecas().forEach(x -> s.addAll(x.celulas()));
+		pl.jogados().forEach(x -> s.addAll(x.celulas()));
+		return s;
+	}
+
+	/**
+	 * A CÂMERA FICA FORA DOS PRÉDIOS (a revisão da parte e, 10/10/2026: medido pela produção nas 40 quedas mais perto da origem deste mundo,
+	 * o olho de 15 das ~480 câmeras dos roteiros caía num bloco de prédio, e o pé de 24; a foto sai tomada pela textura e a rodada se perde):
+	 * em cada queda, cada câmera dos roteiros m4a2h passa pelo livre (IrNaQuedaDaMetropole.Obstaculos), e o pé e o olho dela, conferidos pela
+	 * conta direto (os lotes um a um, o Rodovias.volume, o chão, as células do avião), ficam no ar, e o olho fora das salas dos prédios
+	 * (menos nas cenas de dentro de propósito: o rasgo e a silhueta); ela continua olhando o lugar e o chat diz a mudança. Com as dos
+	 * roteiros, a grade de toda cena e toda vista a 45 com 15 de alto e a 60 com 5 (as de rua: as mais arriscadas da medida da revisão). A
+	 * prova: a câmera de antes (a do camera, sem o livre) cai num bloco.
+	 */
+	@Test
+	void aCameraNaoFicaDentroDosPredios() throws IOException {
+		List<List<String>> doRoteiro = camerasDosRoteiros();
+		List<List<String>> cameras = new ArrayList<>(doRoteiro);
+		for (String cena : IrNaQuedaDaMetropole.CENAS) {
+			for (String vista : IrNaQuedaDaMetropole.VISTAS) {
+				cameras.add(List.of(cena, vista, "45", "15"));
+				cameras.add(List.of(cena, vista, "60", "5"));
+			}
+		}
+		int total = 0;
+		int olhoNoBloco = 0;
+		int olhoNoBlocoDoRoteiro = 0;
+		int peNoBloco = 0;
+		int naSala = 0;
+		int andaram = 0;
+		int subiram = 0;
+		List<String> exemplos = new ArrayList<>();
+		for (Achada a : quedas) {
+			IrNaQuedaDaMetropole.Obstaculos o = IrNaQuedaDaMetropole.Obstaculos.de(mundo, a);
+			Set<Long> aviao = celulasDoAviao(a);
+			for (int ic = 0; ic < cameras.size(); ic++) {
+				List<String> k = cameras.get(ic);
+				String cena = k.get(0);
+				String vista = k.get(1);
+				Lugar l = lugarOuNada(cena, a);
+				if (l == null) {
+					continue;
+				}
+				Camera antes = IrNaQuedaDaMetropole.camera(l, vista, Integer.parseInt(k.get(2)), Integer.parseInt(k.get(3)),
+						IrNaQuedaDaMetropole.ABAIXO_DAS_NUVENS);
+				IrNaQuedaDaMetropole.Livre livre = IrNaQuedaDaMetropole.livre(antes, l, cena, vista, o);
+				Camera c = livre.camera();
+				String onde = String.join(" ", k) + " na queda " + a.queda();
+				boolean deDentro = IrNaQuedaDaMetropole.DE_DENTRO.contains(cena);
+				total++;
+				String olho = ocupado(a, aviao, antes.x(), antes.y() + IrNaQuedaDaMetropole.OLHO, antes.z());
+				olhoNoBloco += olho != null ? 1 : 0;
+				olhoNoBlocoDoRoteiro += olho != null && ic < doRoteiro.size() ? 1 : 0;
+				peNoBloco += ocupado(a, aviao, antes.x(), antes.y(), antes.z()) != null ? 1 : 0;
+				naSala += !deDentro && naSala(a, (int) Math.floor(antes.x()), (int) Math.floor(antes.y() + IrNaQuedaDaMetropole.OLHO),
+						(int) Math.floor(antes.z())) != null ? 1 : 0;
+				if (olho != null && exemplos.size() < 4) {
+					exemplos.add(String.format(Locale.ROOT, "%s: o olho em %s em (%.0f, %.0f, %.0f)", String.join(" ", k), olho, antes.x(),
+							antes.y() + IrNaQuedaDaMetropole.OLHO, antes.z()));
+				}
+				// depois do livre: o pé e o olho no ar, fora das salas
+				assertNull(ocupado(a, aviao, c.x(), c.y() + IrNaQuedaDaMetropole.OLHO, c.z()), "o olho dentro: " + onde + " " + livre.mudanca());
+				assertNull(ocupado(a, aviao, c.x(), c.y(), c.z()), "o pé dentro: " + onde + " " + livre.mudanca());
+				if (!deDentro) {
+					assertNull(naSala(a, (int) Math.floor(c.x()), (int) Math.floor(c.y() + IrNaQuedaDaMetropole.OLHO), (int) Math.floor(c.z())),
+							"o olho numa sala: " + onde + " " + livre.mudanca());
+				}
+				assertEquals(livre.mudanca() != null, c != antes, "a mudança e o chat: " + onde);
+				if (livre.mudanca() != null) {
+					andaram += c.y() == antes.y() ? 1 : 0;
+					subiram += c.y() > antes.y() ? 1 : 0;
+				}
+				if (!vista.equals("cima")) {
+					double[] f = Trens.frente(c.yaw());
+					double dx = l.olhar()[0] - c.x();
+					double dz = l.olhar()[2] - c.z();
+					double n = Math.hypot(dx, dz);
+					assertTrue(n < 1e-6 || (f[0] * dx + f[1] * dz) / n > 0.999, "a câmera livre não olha o lugar: " + onde);
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a câmera fora dos prédios: %d câmeras (as %d dos roteiros e a grade, %d no todo) nas %d quedas; antes do "
+				+ "livre, o olho num bloco em %d (%d das dos roteiros), o pé em %d, o olho numa sala em %d; o livre andou pela vista em %d e subiu em %d. "
+				+ "Exemplos: %s%n", total, doRoteiro.size(), cameras.size(), quedas.size(), olhoNoBloco, olhoNoBlocoDoRoteiro, peNoBloco, naSala, andaram,
+				subiram, exemplos);
+		// a prova: sem o livre, a câmera dos roteiros cai num bloco
+		assertTrue(olhoNoBloco > 0, "nenhuma câmera de antes com o olho num bloco: a prova não aconteceu");
 	}
 
 	// ======================================================================================================= 3. os roteiros
@@ -431,5 +658,200 @@ class IrNaQuedaDaMetropoleTest {
 		Map<String, Object> sem = new LinkedHashMap<>(IrNaQuedaDaMetropole.cidade(mundo, a.planta(), a.queda(), centro));
 		sem.remove("carros");
 		assertEquals(List.of("carros.tirados", "carros.jogados"), faltam(sem, CHAVES_DA_CIDADE));
+	}
+
+	// ============================================================================================ 6. o no_mundo (as contas dele)
+	/**
+	 * O mundo de um lote igual à conta: o desenho dele (o Rodovias.volume, com o corte) do piso para cima, o chão firme abaixo do piso; com os
+	 * blocos 'tirados' e os 'postos' (as chaves do BlockPos) mudados.
+	 */
+	static IrNaQuedaDaMetropole.Firme mundoDoLote(Predio p, Volume v, Set<Long> tirados, Set<Long> postos) {
+		return (x, y, z) -> {
+			long k = BlockPos.asLong(x, y, z);
+			if (postos.contains(k)) {
+				return true;
+			}
+			if (tirados.contains(k)) {
+				return false;
+			}
+			return y < p.piso() || v.dentro(x - p.x0(), y - p.piso(), z - p.z0()) && v.em(x - p.x0(), y - p.piso(), z - p.z0()).solida();
+		};
+	}
+
+	/** Os prédios golpeados das quedas (B a E e a parada), sem repetir. */
+	static List<Predio> golpeados(List<Achada> l) {
+		List<Predio> g = new ArrayList<>();
+		for (Achada a : l) {
+			for (Corte co : a.queda().cortes()) {
+				if (co.classe().golpe() && !g.contains(co.predio())) {
+					g.add(co.predio());
+				}
+			}
+		}
+		return g;
+	}
+
+	/** O desenho do prédio golpeado (a planta da queda dele). */
+	static Volume volume(Predio p) {
+		for (Achada a : quedas) {
+			if (a.queda().cortes().stream().anyMatch(co -> co.predio() == p)) {
+				return mundo.volume(p, a.planta().explosoes());
+			}
+		}
+		throw new IllegalArgumentException("o prédio não é de nenhuma queda");
+	}
+
+	/**
+	 * OS PRÉDIOS GOLPEADOS NO MUNDO (a revisão da parte e, 10/10/2026; a crítica, 15: "as lâminas e os pedaços pendurados achados no mundo"):
+	 * num mundo igual à conta, a conferirLote do no_mundo não acha soltos, lâminas além da conta nem pendurados em nenhum prédio golpeado das
+	 * quedas. A prova, pela mesma conta, em mundos estragados: o térreo tirado de meio prédio (a laje do primeiro andar em balanço, ainda
+	 * presa pela outra metade: o "soltos" sozinho não a acha), o prédio alto reduzido a uma lâmina de 2 colunas de largura (o arrasado que
+	 * deixa a fatia de pé) e um bloco voando acima do prédio.
+	 */
+	@Test
+	void osPrediosGolpeadosNoMundoBatemComAConta() {
+		List<Predio> golpeados = golpeados(quedas.subList(0, 4));
+		int finas = 0;
+		for (Predio p : golpeados) {
+			Volume v = volume(p);
+			IrNaQuedaDaMetropole.Lote l = IrNaQuedaDaMetropole.conferirLote(p, v, mundoDoLote(p, v, Set.of(), Set.of()), 320);
+			assertEquals(List.of(), l.soltos().stream().map(Arrays::toString).toList(), "os soltos no mundo igual à conta: " + p);
+			assertEquals(List.of(), l.laminas().stream().map(Arrays::toString).toList(), "as lâminas no mundo igual à conta: " + p);
+			assertEquals(List.of(), l.pendurados().stream().map(Arrays::toString).toList(), "os pendurados no mundo igual à conta: " + p);
+			finas += l.finas();
+		}
+		// as provas, num prédio golpeado largo e alto, de pé (a laje do primeiro andar em mais da metade da metade de oeste; o desenho a mais
+		// de 24 de alto)
+		Predio p = golpeados.stream().filter(IrNaQuedaDaMetropoleTest::largoEAlto).findFirst().orElseThrow();
+		Volume v = volume(p);
+		int w = p.x1() - p.x0() + 1;
+		int d = p.z1() - p.z0() + 1;
+		// 1. o térreo de meio prédio tirado: a laje de cima em balanço
+		Set<Long> terreo = new HashSet<>();
+		for (int x = 0; x < w / 2; x++) {
+			for (int z = 0; z < d; z++) {
+				for (int y = 1; y < Predio.ALTURA_DO_ANDAR; y++) {
+					terreo.add(BlockPos.asLong(p.x0() + x, p.piso() + y, p.z0() + z));
+				}
+			}
+		}
+		IrNaQuedaDaMetropole.Lote semTerreo = IrNaQuedaDaMetropole.conferirLote(p, v, mundoDoLote(p, v, terreo, Set.of()), 320);
+		assertFalse(semTerreo.pendurados().isEmpty(), "a laje em balanço sem o térreo de meio prédio: " + p);
+		// 2. a lâmina: só 2 colunas de pé, pela coluna mais alta do desenho
+		int[] alto = IrNaQuedaDaMetropole.altos(estrutura(v, w, d), pecas(v, w, d), w, v.altura, d);
+		int maisAlta = 0;
+		for (int i = 0; i < alto.length; i++) {
+			maisAlta = alto[i] > alto[maisAlta] ? i : maisAlta;
+		}
+		int lx = Math.min(maisAlta % w, w - 2);
+		Set<Long> fatia = new HashSet<>();
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				for (int y = 1; y < v.altura && (x < lx || x > lx + 1); y++) {
+					fatia.add(BlockPos.asLong(p.x0() + x, p.piso() + y, p.z0() + z));
+				}
+			}
+		}
+		IrNaQuedaDaMetropole.Lote lamina = IrNaQuedaDaMetropole.conferirLote(p, v, mundoDoLote(p, v, fatia, Set.of()), 320);
+		assertFalse(lamina.laminas().isEmpty(), "a lâmina de 2 colunas de " + alto[maisAlta] + " de alto: " + p);
+		// 3. um bloco voando acima do prédio
+		Set<Long> voando = Set.of(BlockPos.asLong(p.x0(), p.piso() + v.altura + 8, p.z0()));
+		assertEquals(1, IrNaQuedaDaMetropole.conferirLote(p, v, mundoDoLote(p, v, Set.of(), voando), 320).soltos().size(), "o bloco voando: " + p);
+		System.out.printf(Locale.ROOT, "[medida] os prédios golpeados no mundo igual à conta: %d prédios das 4 primeiras quedas, nenhum solto, lâmina ou "
+				+ "pendurado (as colunas finas do desenho: %d); as provas no %s de %d andares: o térreo de meio prédio tirado, %d pendurados; a lâmina "
+				+ "de 2 colunas, %d colunas; o bloco voando, 1 solto%n", golpeados.size(), finas, p.tipo(), p.andares(), semTerreo.pendurados().size(),
+				lamina.laminas().size());
+	}
+
+	/** O prédio das provas: largo (14 × 14), com a laje do primeiro andar em mais da metade da metade de oeste e mais de 24 de alto. */
+	static boolean largoEAlto(Predio p) {
+		int w = p.x1() - p.x0() + 1;
+		int d = p.z1() - p.z0() + 1;
+		if (w < 14 || d < 14) {
+			return false;
+		}
+		Volume v = volume(p);
+		int laje = 0;
+		for (int x = 0; x < w / 2; x++) {
+			for (int z = 0; z < d; z++) {
+				laje += v.dentro(x, Predio.ALTURA_DO_ANDAR, z) && v.em(x, Predio.ALTURA_DO_ANDAR, z).solida() ? 1 : 0;
+			}
+		}
+		int[] alto = IrNaQuedaDaMetropole.altos(estrutura(v, w, d), pecas(v, w, d), w, v.altura, d);
+		return laje > w / 2 * d / 2 && Arrays.stream(alto).max().orElse(0) > 24;
+	}
+
+	/** A estrutura do desenho (sólida, sem o vidro), no índice da conferirLote. */
+	static boolean[] estrutura(Volume v, int w, int d) {
+		boolean[] e = new boolean[w * v.altura * d];
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					Peca pc = v.dentro(x, y, z) ? v.em(x, y, z) : Peca.NADA;
+					e[(y * d + z) * w + x] = pc.solida() && !IrNaQuedaDaMetropole.vidro(pc);
+				}
+			}
+		}
+		return e;
+	}
+
+	static Peca[] pecas(Volume v, int w, int d) {
+		Peca[] p = new Peca[w * v.altura * d];
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					p[(y * d + z) * w + x] = v.dentro(x, y, z) ? v.em(x, y, z) : Peca.NADA;
+				}
+			}
+		}
+		return p;
+	}
+
+	/**
+	 * OS APOIOS DO AVIÃO (a revisão da parte e; a crítica, 15: "os pisos onde as peças se apoiam"): a conta do no_mundo acha o vão debaixo de
+	 * um grupo de seções do plano do mod Carros: no chão logo abaixo da face de baixo dele, nenhum vão; a prova, o chão 2 blocos mais baixo
+	 * (a peça pairando: o vão dela) e o chão só debaixo de metade da face de baixo (a seção pendurada sobre um piso cortado: ela ainda
+	 * encosta, e só as colunas penduradas da face a acham). Medido: as peças de 3 quedas no chão da conta (o desenho dos prédios e o chão da
+	 * planta; a rua de meia laje, o greide e a mobília não entram, então não é o esperado do jogo: os grupos de seções encostam todos, e as
+	 * peças pequenas da rua ficam a 1).
+	 */
+	@Test
+	@SuppressWarnings("unchecked")
+	void osApoiosDoAviaoAchamOVao() {
+		Achada a = quedas.get(0);
+		List<IrNaQuedaDaMetropole.Apoiada> pecas = IrNaQuedaDaMetropole.apoiadas(QuedasNaMetropole.daQueda(a.planta(), mundo));
+		IrNaQuedaDaMetropole.Apoiada s = pecas.stream().filter(p -> !p.papel().equals("peca") && !p.papel().equals("jogado")).findFirst().orElseThrow();
+		int baixo = s.celulas().stream().mapToInt(BlockPos::getY).min().orElseThrow();
+		List<Integer> xs = s.celulas().stream().filter(k -> BlockPos.getY(k) == baixo).map(BlockPos::getX).sorted().toList();
+		int meioX = xs.get(xs.size() / 2);
+		Map<String, Object> noChao = IrNaQuedaDaMetropole.apoios((x, y, z) -> y < baixo, List.of(s), p -> true);
+		assertEquals(0, noChao.get("pecas_com_vao"), "a seção no chão: " + noChao);
+		assertEquals(0, noChao.get("colunas_da_face_com_vao"), "a seção no chão: " + noChao);
+		assertEquals(0, noChao.get("colunas_da_face_penduradas"), "a seção no chão: " + noChao);
+		// a prova: a peça pairando 2 acima do chão
+		Map<String, Object> pairando = IrNaQuedaDaMetropole.apoios((x, y, z) -> y < baixo - 2, List.of(s), p -> true);
+		assertEquals(1, pairando.get("pecas_com_vao"), "a seção pairando: " + pairando);
+		assertEquals(2, pairando.get("maior_vao"));
+		assertEquals(pairando.get("colunas_da_face"), pairando.get("colunas_da_face_penduradas"));
+		// a prova: o piso só debaixo de metade da face (cortado)
+		Map<String, Object> pendurada = IrNaQuedaDaMetropole.apoios((x, y, z) -> y < baixo && x <= meioX, List.of(s), p -> true);
+		assertEquals(0, pendurada.get("pecas_com_vao"), "a seção pendurada ainda encosta: " + pendurada);
+		assertTrue((int) pendurada.get("colunas_da_face_penduradas") > 0, "a seção pendurada sobre o piso cortado: " + pendurada);
+		assertFalse(((List<Object>) pendurada.get("exemplos")).isEmpty());
+		// fora do carregado não conta
+		assertEquals(1, IrNaQuedaDaMetropole.apoios((x, y, z) -> false, List.of(s), p -> false).get("pecas_fora_do_carregado"));
+		// medido: as peças de 3 quedas no chão da conta
+		StringBuilder t = new StringBuilder();
+		for (Achada q : quedas.subList(0, 3)) {
+			IrNaQuedaDaMetropole.Obstaculos o = IrNaQuedaDaMetropole.Obstaculos.de(mundo, q);
+			List<IrNaQuedaDaMetropole.Apoiada> l = IrNaQuedaDaMetropole.apoiadas(QuedasNaMetropole.daQueda(q.planta(), mundo));
+			Map<String, Object> m = IrNaQuedaDaMetropole.apoios(o.firmeDaConta(), l, p -> true);
+			Map<String, Object> grupos = IrNaQuedaDaMetropole.apoios(o.firmeDaConta(), l.stream().filter(p -> !p.papel().equals("peca")
+					&& !p.papel().equals("jogado")).toList(), p -> true);
+			t.append(String.format(Locale.ROOT, "%s de %s peças com vão (o maior %s; dos %s grupos de seções, %s), %s de %s colunas da face com vão e %s "
+					+ "penduradas; ", m.get("pecas_com_vao"), m.get("pecas_conferidas"), m.get("maior_vao"), grupos.get("pecas_conferidas"),
+					grupos.get("pecas_com_vao"), m.get("colunas_da_face_com_vao"), m.get("colunas_da_face"), m.get("colunas_da_face_penduradas")));
+		}
+		System.out.printf(Locale.ROOT, "[medida] os apoios do avião no chão da conta (3 quedas): %s%n", t);
 	}
 }

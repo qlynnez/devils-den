@@ -1544,6 +1544,13 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **A cidade da queda com o avião parado num parque sem nada no chão:** a regra do lote aberto (`LOTE_ABERTO`); o `aApiDoPlanoEInteira`
   confere S.
 - **Uma explosão da cidade dentro do rasgo:** o filtro das explosões (o plano tira as que encostam na faixa ou no núcleo) não rodou.
+- **A suíte das Ruínas para no meio, com o "Java heap space"** (o "Gradle Test Executor ... OutOfMemoryError"), e as classes de depois
+  não rodam (as falhas delas ficam escondidas): o executor voltou ao padrão de 512 MB. O `mods/ruinas/build.gradle` dá a ele 1.536 MB
+  desde a revisão do M4A2h-e (10/10/2026); o maior conjunto vivo, pelo log do coletor (o que sobra depois das coletas mistas do G1), é
+  ~658 MB no TerraplenagemDoTerminalTest, ~590 no FerroviasTest, ~521 no QuedasDoMundoTest e ~492 no BeiraDaViaTest. Com 512 MB a suíte
+  caía no TerraplenagemDoTerminalTest (no main de antes, 374 testes de 53 classes) e, com a caixa do roteiro no QuedaNaMetropoleTest, no
+  BeiraDaViaTest (165 testes de 23 classes); com 1.536 MB, as 59 classes (431 testes). Cada classe que guarda os mundos solta no
+  `@AfterAll`.
 
 ## O que conferir antes de mexer
 

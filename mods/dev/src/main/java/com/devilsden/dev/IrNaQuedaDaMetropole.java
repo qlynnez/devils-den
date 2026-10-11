@@ -6,7 +6,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,7 +34,9 @@ import com.devilsden.ruinas.cidade.QuedaNaMetropole.Classe;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Corte;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Jeito;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole.Plano;
+import com.devilsden.ruinas.cidade.Peca;
 import com.devilsden.ruinas.cidade.Rotatoria;
+import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.ObrasDaQueda;
 import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -88,18 +92,21 @@ import net.minecraft.world.phys.AABB;
  * </pre>
  * As CENAs: principal (S, onde o nariz parou), toque (T), deslize (o meio de T a S), entrada (a borda da cidade pela linha, olhando o
  * primeiro prédio golpeado no voo: a VISTA tras recua pela linha, para fora da cidade), rodovia (o encontro da rodovia de pé mais perto
- * do rasgo, a linha do primeiro prédio golpeado a S, olhando o ponto do rasgo mais perto dele: a VISTA tras recua pela rodovia), torre (a
- * torre cortada mais perto de quem chamou, na altura do corte: a ALT conta do corte),
+ * do rasgo, a linha do primeiro prédio golpeado a S, olhando o ponto do rasgo mais perto dele: a VISTA tras recua pela rodovia, o rumo
+ * dela no encontro), torre (a torre cortada mais perto de quem chamou, na altura do corte: a ALT conta do corte),
  * rasgo (o meio do andar rasgado mais perto: a ALT conta do eixo, 0 é o olho no eixo), silhueta (a fachada da entrada do prédio da
  * silhueta, na altura do eixo), cauda (a seção da cauda que o mod Carros pôs), metro (o núcleo sobre o túnel do metrô mais perto de S, ou
  * o ponto da linha do metrô mais perto do rasgo), rotatoria (o centro da rotatória de pé, com o rumo para o rasgo: a VISTA tras põe o
  * rasgo atrás dela) e cima (o meio do rasgo, do primeiro prédio golpeado a S). As VISTAs, pelo rumo do avião ali (o do voo antes de T, o
- * do deslize depois; na rodovia, o do encontro para a linha; na rotatória, o do centro para o rasgo): lado (o esquerdo), outro_lado,
- * frente, tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras e cima (de cima, com o avião voando da esquerda para a direita
- * na foto). A câmera fica ABAIXO DAS NUVENS (o pé em y 180 no máximo: na 1.20.1 elas ficam em y 192), nunca a menos de 3 do ponto que
- * ela olha (num lugar alto, ela fica acima delas, e o chat diz). O chat diz a cidade, a família, o jeito, "S em (x, z)" (duas vistas
- * com o mesmo S são a mesma queda), os prédios tocados e o lugar. A chave "todas" do mundo de teste (ChaveDaQuedaNaMetropole, salva no
- * mundo, ligada pelo passo "chave" do roteiro) põe a queda em toda metrópole: o chat das quedas diz se ela está ligada.
+ * do deslize depois; na rodovia, o da rodovia no encontro, para dentro da cidade; na rotatória, o do centro para o rasgo): lado (o
+ * esquerdo), outro_lado, frente, tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras e cima (de cima, com o avião voando da
+ * esquerda para a direita na foto). A câmera fica ABAIXO DAS NUVENS (o pé em y 180 no máximo: na 1.20.1 elas ficam em y 192), nunca a
+ * menos de 3 do ponto que ela olha (num lugar alto, ela fica acima delas, e o chat diz), e FORA DOS PRÉDIOS (Obstaculos, livre: a
+ * câmera que cai num bloco do desenho de um lote, numa sala dele, no chão ou no avião anda pela vista até o ar, ou sobe para 2 acima do
+ * prédio; nas cenas rasgo e silhueta, de dentro de propósito, só o bloco conta; o chat diz). O chat diz a cidade, a família, o jeito,
+ * "S em (x, z)" (duas vistas com o mesmo S são a mesma queda), os prédios tocados e o lugar. A chave "todas" do mundo de teste
+ * (ChaveDaQuedaNaMetropole, salva no mundo, ligada pelo passo "chave" do roteiro) põe a queda em toda metrópole: o chat das quedas diz se
+ * ela está ligada.
  */
 final class IrNaQuedaDaMetropole {
 	/**
@@ -582,6 +589,7 @@ final class IrNaQuedaDaMetropole {
 				double desde = primeiroGolpe(q);
 				double[] melhor = null;
 				double[] noRasgo = null;
+				double[] rumo = null;
 				double perto = Double.MAX_VALUE;
 				for (Trecho t : r.rodoviasDaCidade(m)) {
 					double[] dePe = planta.rodoviaConstruida(t);
@@ -591,12 +599,14 @@ final class IrNaQuedaDaMetropole {
 					// o encontro: a ponta do pedaço de pé mais perto do centro da cidade (onde a rodovia encontra a primeira rua)
 					double[] p0 = naEstacao(t, dePe[0]);
 					double[] p1 = naEstacao(t, dePe[1]);
-					double[] enc = Math.hypot(p0[0] - m.x(), p0[1] - m.z()) <= Math.hypot(p1[0] - m.x(), p1[1] - m.z()) ? p0 : p1;
+					boolean noComeco = Math.hypot(p0[0] - m.x(), p0[1] - m.z()) <= Math.hypot(p1[0] - m.x(), p1[1] - m.z());
+					double[] enc = noComeco ? p0 : p1;
 					double[] l = naLinha(q, enc[0], enc[1], desde);
 					if (l[1] < perto) {
 						perto = l[1];
 						melhor = enc;
 						noRasgo = l;
+						rumo = rumoDaRodovia(t, noComeco ? dePe[0] : dePe[1], noComeco ? dePe[1] : dePe[0]);
 					}
 				}
 				if (melhor == null) {
@@ -607,9 +617,11 @@ final class IrNaQuedaDaMetropole {
 				int chaoL = chao(q, planta, e[0], e[2]);
 				double olharY = sL < sT ? Math.max(e[1], chaoL + 3) : chaoL + 3;
 				int base = planta.chaoDaPlanta((int) Math.floor(melhor[0]), (int) Math.floor(melhor[1]));
-				return new Lugar(melhor[0], melhor[1], base, new double[] {e[0], olharY, e[2]}, direcao(melhor[0], melhor[1], e[0], e[2], q.rumoDoVoo()),
-						String.format(Locale.ROOT, "o encontro da rodovia em (%.0f, %.0f), a %.0f do rasgo (%s)", melhor[0], melhor[1], noRasgo[1],
-								sL < sT ? "no voo" : "no deslize"));
+				// o rumo das VISTAs é o da rodovia no encontro, para dentro da cidade (a VISTA tras recua por ela, para fora); o pedaço de pé
+				// curto demais para dar o rumo (nunca medido): o do encontro para o rasgo
+				return new Lugar(melhor[0], melhor[1], base, new double[] {e[0], olharY, e[2]}, rumo != null ? rumo
+						: direcao(melhor[0], melhor[1], e[0], e[2], q.rumoDoVoo()), String.format(Locale.ROOT,
+								"o encontro da rodovia em (%.0f, %.0f), a %.0f do rasgo (%s)", melhor[0], melhor[1], noRasgo[1], sL < sT ? "no voo" : "no deslize"));
 			}
 			case "torre" -> {
 				List<Corte> altas = new ArrayList<>();
@@ -735,6 +747,23 @@ final class IrNaQuedaDaMetropole {
 		}
 	}
 
+	/** O trecho de onde sai o rumo da rodovia no encontro (blocos, ao longo dela). */
+	static final double TRECHO_DO_RUMO = 4;
+
+	/**
+	 * O RUMO DA RODOVIA no encontro (a estação 'sEncontro'), para dentro da cidade: do ponto a TRECHO_DO_RUMO dele, para o lado da outra ponta
+	 * do pedaço de pé ('sFora'), até ele (a tangente da rodovia ali). Null se o pedaço de pé não tem comprimento.
+	 */
+	static double[] rumoDaRodovia(Trecho t, double sEncontro, double sFora) {
+		double passo = Math.min(TRECHO_DO_RUMO, Math.abs(sFora - sEncontro));
+		if (passo < 1e-6) {
+			return null;
+		}
+		double[] enc = naEstacao(t, sEncontro);
+		double[] atras = naEstacao(t, sEncontro + Math.signum(sFora - sEncontro) * passo);
+		return direcao(atras[0], atras[1], enc[0], enc[1], null);
+	}
+
 	/** O ponto {x, z} do trecho na estação s (entre os pontos dele). */
 	static double[] naEstacao(Trecho t, double s) {
 		double[] xs = t.xs();
@@ -774,13 +803,232 @@ final class IrNaQuedaDaMetropole {
 		double camZ = l.z() + para[1] * dist;
 		double pedida = l.base() + alt;
 		double camY = pedida <= teto ? pedida : Math.max(teto, Math.min(pedida, o[1] + ACIMA_DO_OLHAR));
+		return apontar(l, vista, camX, camY, camZ, pedida);
+	}
+
+	/** A câmera com o pé em (x, y, z), olhando o ponto do lugar (de cima: o avião voando da esquerda para a direita na foto). */
+	static Camera apontar(Lugar l, String vista, double x, double y, double z, double pedida) {
+		double[] f = l.rumo();
+		double[] o = l.olhar();
 		if (vista.equals("cima")) {
-			return new Camera(camX, camY, camZ, Trens.rumo(f[0], f[1]) - 90, 89.9F, pedida);
+			return new Camera(x, y, z, Trens.rumo(f[0], f[1]) - 90, 89.9F, pedida);
 		}
-		double horizontal = Math.hypot(o[0] - camX, o[2] - camZ);
-		float pitch = (float) Math.toDegrees(Math.atan2(camY + OLHO - o[1], Math.max(0.01, horizontal)));
-		float yaw = (float) Math.toDegrees(Math.atan2(-(o[0] - camX), o[2] - camZ));
-		return new Camera(camX, camY, camZ, yaw, pitch, pedida);
+		double horizontal = Math.hypot(o[0] - x, o[2] - z);
+		float pitch = (float) Math.toDegrees(Math.atan2(y + OLHO - o[1], Math.max(0.01, horizontal)));
+		float yaw = (float) Math.toDegrees(Math.atan2(-(o[0] - x), o[2] - z));
+		return new Camera(x, y, z, yaw, pitch, pedida);
+	}
+
+	// ========================================================================================================= a câmera fora dos prédios
+	/** A meia largura e a altura da caixa do jogador (0,6 × 1,8: a câmera é ele). */
+	static final double MEIA_LARGURA = 0.3;
+	static final double ALTURA_DO_JOGADOR = 1.8;
+	/** A câmera que sobe por cima do que a ocupa fica com o pé tantos blocos acima do alto da coluna (o alto do desenho do prédio). */
+	static final int ACIMA_DO_PREDIO = 2;
+	/** As cenas de dentro do prédio de propósito (a câmera no andar rasgado, na fachada da silhueta): só o bloco conta, a sala não. */
+	static final Set<String> DE_DENTRO = Set.of("rasgo", "silhueta");
+
+	/** A câmera fora dos prédios e o que mudou (null: nada, ela já estava livre). */
+	record Livre(Camera camera, String mudanca) {
+	}
+
+	/**
+	 * O QUE OCUPA O ESPAÇO DA CÂMERA, pela conta (a revisão da parte e, 10/10/2026: nas 40 quedas mais perto da origem de um mundo de
+	 * mentira, o olho de 15 das ~480 câmeras dos roteiros caía num bloco de prédio, e o pé de 24). Os prédios da planta (o desenho de cada
+	 * lote pelo Rodovias.volume: o mesmo que o mundo põe, com o corte da queda; x a partir de x0, y a partir do piso, z a partir de z0, como o
+	 * ChaoDaMetropole.alturaDoDesenho do mod Carros), o chão da conta (o topo do núcleo ou o chão da planta, dentro do chão aplainado: o raio
+	 * menos PlantaDaMetropole.BORDA_DO_CHAO) e as células do avião e dos carros jogados (o QuedasNaMetropole). As árvores, os postes e a
+	 * mobília da rua não contam (finos: a foto passa).
+	 */
+	static final class Obstaculos {
+		private final Rodovias r;
+		private final PlantaDaMetropole planta;
+		private final Plano q;
+		private final double aplainado;
+		private final Map<Long, List<Predio>> lotes = new HashMap<>();
+		/** As células do avião e dos jogados, e o y mais alto delas por coluna. */
+		private final Set<Long> aviao = new HashSet<>();
+		private final Map<Long, Integer> altoDoAviao = new HashMap<>();
+
+		Obstaculos(Rodovias r, PlantaDaMetropole planta, Plano q, QuedasNaMetropole.Plano doAviao) {
+			this.r = r;
+			this.planta = planta;
+			this.q = q;
+			this.aplainado = planta.metropole().raio() - PlantaDaMetropole.BORDA_DO_CHAO;
+			for (Predio p : planta.predios()) {
+				for (int tx = p.x0() >> 4; tx <= p.x1() >> 4; tx++) {
+					for (int tz = p.z0() >> 4; tz <= p.z1() >> 4; tz++) {
+						this.lotes.computeIfAbsent(chave(tx, tz), k -> new ArrayList<>()).add(p);
+					}
+				}
+			}
+			List<Set<Long>> celulas = new ArrayList<>();
+			doAviao.avioes().secoes().forEach(s -> celulas.add(s.celulas()));
+			doAviao.avioes().pecas().forEach(s -> celulas.add(s.celulas()));
+			doAviao.jogados().forEach(s -> celulas.add(s.celulas()));
+			for (Set<Long> s : celulas) {
+				for (long k : s) {
+					this.aviao.add(k);
+					this.altoDoAviao.merge(chave(BlockPos.getX(k), BlockPos.getZ(k)), BlockPos.getY(k), Math::max);
+				}
+			}
+		}
+
+		/** Os obstáculos da queda achada (o plano do avião do mod Carros, guardado por queda). */
+		static Obstaculos de(Rodovias r, Achada a) {
+			return new Obstaculos(r, a.planta(), a.queda(), QuedasNaMetropole.daQueda(a.planta(), r));
+		}
+
+		/** Os lotes da planta que têm a coluna (x, z). */
+		List<Predio> lotesEm(int x, int z) {
+			List<Predio> l = new ArrayList<>(1);
+			for (Predio p : this.lotes.getOrDefault(chave(x >> 4, z >> 4), List.of())) {
+				if (x >= p.x0() && x <= p.x1() && z >= p.z0() && z <= p.z1()) {
+					l.add(p);
+				}
+			}
+			return l;
+		}
+
+		/** O desenho do lote (guardado no Rodovias). */
+		Volume volume(Predio p) {
+			return this.r.volume(p, this.planta.explosoes());
+		}
+
+		/** O chão da conta vale na coluna (dentro do chão aplainado)? */
+		boolean comChao(int x, int z) {
+			return Math.hypot(x + 0.5 - this.planta.metropole().x(), z + 0.5 - this.planta.metropole().z()) <= this.aplainado;
+		}
+
+		/** O que ocupa o bloco (x, y, z): o avião, um bloco sólido do desenho de um prédio ou o chão da conta; null se nada. */
+		String bloco(int x, int y, int z) {
+			return this.aviao.contains(BlockPos.asLong(x, y, z)) ? "o avião" : this.naConta(x, y, z);
+		}
+
+		/** O mundo pela conta, sem o avião: o bloco firme é o do desenho de um prédio ou o do chão (o teste dos apoios lê por aqui). */
+		Firme firmeDaConta() {
+			return (x, y, z) -> this.naConta(x, y, z) != null;
+		}
+
+		/** O bloco sólido do desenho de um prédio ou do chão da conta em (x, y, z) (o que é), ou null. */
+		String naConta(int x, int y, int z) {
+			for (Predio p : this.lotesEm(x, z)) {
+				Volume v = this.volume(p);
+				int lx = x - p.x0();
+				int ly = y - p.piso();
+				int lz = z - p.z0();
+				if (v.dentro(lx, ly, lz) && v.em(lx, ly, lz).solida()) {
+					return predio(p);
+				}
+			}
+			return this.comChao(x, z) && y <= chao(this.q, this.planta, x + 0.5, z + 0.5) ? "o chão" : null;
+		}
+
+		/** O y do bloco sólido mais alto do desenho de um prédio na coluna (como o ChaoDaMetropole.alturaDoDesenho), ou MIN_VALUE. */
+		int altoDoDesenho(int x, int z) {
+			int alto = Integer.MIN_VALUE;
+			for (Predio p : this.lotesEm(x, z)) {
+				Volume v = this.volume(p);
+				for (int ly = v.altura - 1; ly >= 0; ly--) {
+					if (v.dentro(x - p.x0(), ly, z - p.z0()) && v.em(x - p.x0(), ly, z - p.z0()).solida()) {
+						alto = Math.max(alto, p.piso() + ly);
+						break;
+					}
+				}
+			}
+			return alto;
+		}
+
+		/** O alto da coluna: o do desenho dos prédios, o chão da conta e o avião (MIN_VALUE sem nenhum). */
+		int alto(int x, int z) {
+			int alto = Math.max(this.altoDoDesenho(x, z), this.altoDoAviao.getOrDefault(chave(x, z), Integer.MIN_VALUE));
+			return this.comChao(x, z) ? Math.max(alto, chao(this.q, this.planta, x + 0.5, z + 0.5)) : alto;
+		}
+
+		/** O prédio em cuja casca o bloco (x, y, z) fica (entre o piso e o alto do desenho dele na coluna: numa sala), ou null. */
+		Predio dentroDe(int x, int y, int z) {
+			for (Predio p : this.lotesEm(x, z)) {
+				Volume v = this.volume(p);
+				int ly = y - p.piso();
+				if (ly < 0 || ly >= v.altura) {
+					continue;
+				}
+				for (int acima = v.altura - 1; acima > ly; acima--) {
+					if (v.dentro(x - p.x0(), acima, z - p.z0()) && v.em(x - p.x0(), acima, z - p.z0()).solida()) {
+						return p;
+					}
+				}
+			}
+			return null;
+		}
+
+		/**
+		 * O que ocupa a caixa do jogador com o pé em (x, y, z): um bloco (do pé à cabeça, nas colunas da caixa) ou, sem 'soBloco', a casca de um
+		 * prédio em volta do olho (a sala); null se livre.
+		 */
+		String ocupa(double x, double y, double z, boolean soBloco) {
+			for (int bx = (int) Math.floor(x - MEIA_LARGURA); bx <= (int) Math.floor(x + MEIA_LARGURA); bx++) {
+				for (int bz = (int) Math.floor(z - MEIA_LARGURA); bz <= (int) Math.floor(z + MEIA_LARGURA); bz++) {
+					for (int by = (int) Math.floor(y); by <= (int) Math.floor(y + ALTURA_DO_JOGADOR - 1e-6); by++) {
+						String b = this.bloco(bx, by, bz);
+						if (b != null) {
+							return String.format(Locale.ROOT, "um bloco de %s em (%d, %d, %d)", b, bx, by, bz);
+						}
+					}
+				}
+			}
+			if (!soBloco) {
+				Predio p = this.dentroDe((int) Math.floor(x), (int) Math.floor(y + OLHO), (int) Math.floor(z));
+				if (p != null) {
+					return "uma sala de " + predio(p);
+				}
+			}
+			return null;
+		}
+	}
+
+	/** Um prédio no chat: o tipo, os andares e o lote. */
+	static String predio(Predio p) {
+		return String.format(Locale.ROOT, "%s de %d andares (o lote [%d..%d]×[%d..%d])", p.tipo().name().toLowerCase(Locale.ROOT), p.andares(), p.x0(),
+				p.x1(), p.z0(), p.z1());
+	}
+
+	/**
+	 * A CÂMERA FORA DOS PRÉDIOS: a câmera 'c' da cena, se algo a ocupa (Obstaculos.ocupa: o bloco do pé à cabeça; fora das cenas DE_DENTRO,
+	 * também a sala de um prédio em volta do olho), ANDA pela vista, na mesma altura, para o ponto que ela olha, um bloco de cada vez, até
+	 * ficar livre (no máximo até ACIMA_DO_OLHAR dele); sem achar (ou de cima), SOBE na própria coluna para ACIMA_DO_PREDIO acima do alto das
+	 * colunas da caixa dela (o prédio, o chão, o avião). Ela continua olhando o lugar. ⚑ Andar primeiro é proposta do agente (10/10/2026): a
+	 * foto fica com o mesmo ângulo, um pouco mais perto; subir muda a foto inteira.
+	 */
+	static Livre livre(Camera c, Lugar l, String cena, String vista, Obstaculos o) {
+		boolean soBloco = DE_DENTRO.contains(cena);
+		String antes = o.ocupa(c.x(), c.y(), c.z(), soBloco);
+		if (antes == null) {
+			return new Livre(c, null);
+		}
+		double[] alvo = l.olhar();
+		double longe = Math.hypot(alvo[0] - c.x(), alvo[2] - c.z());
+		if (!vista.equals("cima") && longe > ACIMA_DO_OLHAR) {
+			double ux = (alvo[0] - c.x()) / longe;
+			double uz = (alvo[2] - c.z()) / longe;
+			for (int k = 1; k <= longe - ACIMA_DO_OLHAR; k++) {
+				double x = c.x() + ux * k;
+				double z = c.z() + uz * k;
+				if (o.ocupa(x, c.y(), z, soBloco) == null) {
+					return new Livre(apontar(l, vista, x, c.y(), z, c.pedida()), String.format(Locale.ROOT,
+							"a câmera estava em %s e andou %d blocos pela vista, para (%.0f, %.0f, %.0f)", antes, k, x, c.y(), z));
+				}
+			}
+		}
+		int alto = Integer.MIN_VALUE;
+		for (int bx = (int) Math.floor(c.x() - MEIA_LARGURA); bx <= (int) Math.floor(c.x() + MEIA_LARGURA); bx++) {
+			for (int bz = (int) Math.floor(c.z() - MEIA_LARGURA); bz <= (int) Math.floor(c.z() + MEIA_LARGURA); bz++) {
+				alto = Math.max(alto, o.alto(bx, bz));
+			}
+		}
+		double y = Math.max(c.y(), alto + ACIMA_DO_PREDIO);
+		return new Livre(apontar(l, vista, c.x(), y, c.z(), c.pedida()), String.format(Locale.ROOT,
+				"a câmera estava em %s e subiu de %.0f para %.0f (%d acima do alto da coluna)", antes, c.y(), y, ACIMA_DO_PREDIO));
 	}
 
 	// ============================================================================================================== /dd metropole queda ir
@@ -833,12 +1081,18 @@ final class IrNaQuedaDaMetropole {
 			ctx.getSource().sendFailure(Component.literal(falha));
 			return 0;
 		}
-		Camera c = camera(l, vista, IntegerArgumentType.getInteger(ctx, "distancia"), IntegerArgumentType.getInteger(ctx, "altura"), ABAIXO_DAS_NUVENS);
+		Camera pedida = camera(l, vista, IntegerArgumentType.getInteger(ctx, "distancia"), IntegerArgumentType.getInteger(ctx, "altura"),
+				ABAIXO_DAS_NUVENS);
+		// fora dos prédios (a revisão da parte e): a câmera que cai num bloco, numa sala, no chão ou no avião anda pela vista ou sobe
+		Livre livre = livre(pedida, l, cena, vista, Obstaculos.de(rodovias, a));
+		Camera c = livre.camera();
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), c.x(), c.y(), c.z(), c.yaw(), c.pitch());
-		String nuvens = c.y() < c.pedida() - 1e-9 ? String.format(Locale.ROOT, "; a câmera desceu de %.0f para %.0f (as nuvens)", c.pedida(), c.y())
-				: c.y() > ABAIXO_DAS_NUVENS ? String.format(Locale.ROOT, "; o lugar alto: a câmera em %.0f, acima das nuvens", c.y()) : "";
+		String nuvens = pedida.y() < pedida.pedida() - 1e-9 ? String.format(Locale.ROOT, "; a câmera desceu de %.0f para %.0f (as nuvens)", pedida.pedida(),
+				pedida.y()) : "";
+		nuvens += c.y() > ABAIXO_DAS_NUVENS ? String.format(Locale.ROOT, "; o lugar alto: a câmera em %.0f, acima das nuvens", c.y()) : "";
+		nuvens += livre.mudanca() == null ? "" : "; " + livre.mudanca();
 		String texto = String.format(Locale.ROOT, "[dd] queda na metrópole (%s) %d%s: %s; o lugar: %s em (%.0f, %.0f, %.0f); a câmera em (%.0f, %.0f, %.0f)%s", cena,
 				indice, filtro, daQueda, l.descricao(), l.olhar()[0], l.olhar()[1], l.olhar()[2], c.x(), c.y(), c.z(), nuvens);
 		DevilsDenDev.LOGGER.info(texto);
@@ -1052,13 +1306,19 @@ final class IrNaQuedaDaMetropole {
 	 * <li>os fluidos, o fogo, a fogueira e o magma na caixa da queda, do chão da cidade − 24 para cima (o plano, 3.10: nenhum);</li>
 	 * <li>as entidades na caixa da queda, sem os jogadores (nenhuma: o avião e os carros são blocos);</li>
 	 * <li>os pedaços soltos nos prédios golpeados com o lote inteiro carregado: os blocos firmes (sem os veículos) do lote que não se ligam
-	 * ao chão dele (o piso e o de baixo) pelas seis faces (o desabar do Arquiteto no mundo).</li>
+	 * ao chão dele (o piso e o de baixo) pelas seis faces (o desabar do Arquiteto no mundo);</li>
+	 * <li>desde a revisão da parte e (10/10/2026; a crítica, 15, "as lâminas e os pedaços pendurados achados no mundo" e "os pisos onde as
+	 * peças se apoiam"), nesses mesmos prédios, as LÂMINAS e os PENDURADOS que o mundo tem além da conta (lotes), e os APOIOS do avião
+	 * (apoios: o vão debaixo de cada seção, peça e carro jogado) e os MONTES do avião (as colunas dos montes de meio cobrir do mod Carros:
+	 * o topo no mundo é o monte ou o chão debaixo dele).</li>
 	 * </ul>
 	 */
 	static Map<String, Object> noMundo(ServerLevel level, Rodovias r, PlantaDaMetropole planta, Plano q, QuedasNaMetropole.Plano aviao) {
 		Set<Long> montesDoCarro = new HashSet<>();
+		Set<Long> celulasDosMontes = new HashSet<>();
 		for (QuedasNaMetropole.Monte k : aviao.montes()) {
 			montesDoCarro.add(chave(k.x(), k.z()));
+			celulasDosMontes.add(BlockPos.asLong(k.x(), k.y(), k.z()));
 		}
 		int carregados = 0;
 		int[] nucleo = new int[2];
@@ -1121,7 +1381,6 @@ final class IrNaQuedaDaMetropole {
 				en -> !(en instanceof Player))) {
 			entidades.merge(BuiltInRegistries.ENTITY_TYPE.getKey(en.getType()).toString(), 1, Integer::sum);
 		}
-		Map<String, Object> soltos = soltos(level, q);
 		Map<String, Object> m = new LinkedHashMap<>();
 		m.put("chunks_carregados", carregados);
 		m.put("chunks_da_queda", q.chunks().size());
@@ -1130,22 +1389,276 @@ final class IrNaQuedaDaMetropole {
 		m.put("exemplos", exemplos);
 		m.put("fluidos_e_fogo", Map.of("blocos", proibidos.values().stream().mapToInt(Integer::intValue).sum(), "por_bloco", proibidos));
 		m.put("entidades", Map.of("entidades", entidades.values().stream().mapToInt(Integer::intValue).sum(), "por_tipo", entidades));
-		m.put("soltos", soltos);
+		// os prédios golpeados (os soltos, as lâminas e os pendurados), os apoios do avião e os montes dele (a revisão da parte e)
+		m.putAll(lotes(level, r, planta, q, celulasDosMontes));
+		m.put("apoios", apoios(firmeDoMundo(level), apoiadas(aviao), a -> carregados(level, a.chunks())));
+		m.put("montes_do_aviao", montesDoAviao(level, aviao));
 		return m;
 	}
 
+	/** O mundo lido bloco a bloco: o bloco firme (o noMundo lê o ServerLevel, sem os veículos; o teste lê a conta). */
+	interface Firme {
+		boolean em(int x, int y, int z);
+	}
+
+	/** O bloco firme do mundo: nem ar, nem planta (o que se troca), nem pedaço de veículo (o avião, os carros, os miúdos). */
+	static Firme firmeDoMundo(ServerLevel level) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		return (x, y, z) -> {
+			BlockState s = level.getBlockState(pos.set(x, y, z));
+			return !s.isAir() && !s.canBeReplaced() && !veiculo(s);
+		};
+	}
+
+	/** Os chunks (as chaves do mod Carros: Avioes.chunk) estão todos carregados? */
+	static boolean carregados(ServerLevel level, Set<Long> chunks) {
+		for (long k : chunks) {
+			if (!level.hasChunk((int) (k >> 32), (int) k)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	// ------------------------------------------------------------------------------------- os prédios golpeados no mundo (lotes)
+	/** Quantos blocos acima do alto do prédio o lote é lido (o que ficou voando acima dele). */
+	static final int ACIMA_DO_LOTE = 16;
 	/**
-	 * Os PEDAÇOS SOLTOS dos prédios golpeados no mundo (a crítica do plano, 15: "os pedaços pendurados achados no mundo"): em cada prédio com
-	 * golpe (B a E e a parada) com o lote inteiro carregado, os blocos firmes do lote (sem os veículos), do piso − 1 ao alto do prédio + 16,
-	 * que não se ligam pelas seis faces aos de baixo (o piso e o de baixo dele). É o desabar do Arquiteto conferido no mundo: o esperado, 0.
+	 * A regra do pedaço fino e do balanço das Ruínas (o Balanco: a crítica, 5c; D 4.2), lida no mundo: a coluna fina sobe mais de
+	 * ALTURA_DO_PEDACO acima da base larga dela (a altura até onde ela faz parte de um quadrado de LARGURA × LARGURA colunas); o concreto a mais
+	 * de CONCRETO de um apoio na camada, o aço a mais de ACO.
 	 */
-	static Map<String, Object> soltos(ServerLevel level, Plano q) {
+	static final int LARGURA = 6;
+	static final int ALTURA_DO_PEDACO = 16;
+	static final int CONCRETO = 4;
+	static final int ACO = 6;
+	static final int LONGE = Integer.MAX_VALUE / 4;
+
+	/**
+	 * A CONFERÊNCIA DE UM PRÉDIO GOLPEADO no mundo ('mundo', lido no lote do piso − 1 até o alto do prédio + ACIMA_DO_LOTE), contra o desenho
+	 * dele ('conta': o Rodovias.volume, com o corte da queda; x a partir de x0, y a partir do piso, z a partir de z0):
+	 * <ul>
+	 * <li>os SOLTOS: os blocos firmes que não se ligam pelas seis faces aos de baixo (o piso e o de baixo dele): o desabar do Arquiteto;</li>
+	 * <li>as LÂMINAS: as colunas finas no mundo (a regra do pedaço fino, sem o vidro e sem o entulho solto em cima, pelo tipo da conta) que
+	 * não são finas no desenho; e as finas do mundo, todas (a medida: o mastro e a torre da igreja, finos de propósito, entram);</li>
+	 * <li>os PENDURADOS: os blocos da estrutura do mundo (firmes, sem o vidro da conta) mais longe de um apoio na camada (o bloco com o de
+	 * baixo da estrutura; o caminho pelos quatro vizinhos) que o limite (o concreto 4, o aço 6) e que o mesmo bloco no desenho (a laje
+	 * que o desenho aprovado já tem a 5 da parede, numa sala de 12, fica): a laje em balanço que ainda encosta por uma face.</li>
+	 * </ul>
+	 * Os pendurados e as lâminas DO DESENHO são dos testes das Ruínas (o Balanco: nada pendurado contra o desenho de antes do corte); aqui só
+	 * o que o mundo tem além dele (o esperado, 0 nos três). Conta pura, sobre o mundo lido.
+	 */
+	static Lote conferirLote(Predio p, Volume conta, Firme mundo, int alturaMaxima) {
+		int w = p.x1() - p.x0() + 1;
+		int d = p.z1() - p.z0() + 1;
+		int h = Math.min(alturaMaxima - p.piso(), Math.max(conta.altura, p.altura()) + ACIMA_DO_LOTE);
+		// o mundo do piso − 1 (yy 0) para cima
+		int hh = h + 1;
+		boolean[] firme = new boolean[w * d * hh];
+		for (int yy = 0; yy < hh; yy++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					firme[(yy * d + z) * w + x] = mundo.em(p.x0() + x, p.piso() - 1 + yy, p.z0() + z);
+				}
+			}
+		}
+		// os soltos (seis faces, a partir do piso − 1 e do piso)
+		boolean[] visto = new boolean[firme.length];
+		ArrayDeque<Integer> fila = new ArrayDeque<>();
+		for (int i = 0; i < 2 * w * d && i < firme.length; i++) {
+			if (firme[i]) {
+				visto[i] = true;
+				fila.add(i);
+			}
+		}
+		while (!fila.isEmpty()) {
+			int i = fila.poll();
+			int x = i % w;
+			int z = (i / w) % d;
+			int y = i / (w * d);
+			int[][] viz = {{x - 1, z, y}, {x + 1, z, y}, {x, z - 1, y}, {x, z + 1, y}, {x, z, y - 1}, {x, z, y + 1}};
+			for (int[] v : viz) {
+				if (v[0] < 0 || v[0] >= w || v[1] < 0 || v[1] >= d || v[2] < 0 || v[2] >= hh) {
+					continue;
+				}
+				int j = (v[2] * d + v[1]) * w + v[0];
+				if (firme[j] && !visto[j]) {
+					visto[j] = true;
+					fila.add(j);
+				}
+			}
+		}
+		List<int[]> soltos = new ArrayList<>();
+		for (int i = 0; i < firme.length; i++) {
+			if (firme[i] && !visto[i]) {
+				soltos.add(new int[] {p.x0() + i % w, p.piso() - 1 + i / (w * d), p.z0() + (i / w) % d});
+			}
+		}
+		// a estrutura (do piso para cima): a do mundo pelo tipo da conta (o vidro não segura nada); a da conta
+		boolean[] doMundo = new boolean[w * d * h];
+		boolean[] daConta = new boolean[w * d * h];
+		Peca[] pecas = new Peca[w * d * h];
+		for (int y = 0; y < h; y++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					int i = (y * d + z) * w + x;
+					Peca pc = conta.dentro(x, y, z) ? conta.em(x, y, z) : Peca.NADA;
+					pecas[i] = pc;
+					doMundo[i] = firme[((y + 1) * d + z) * w + x] && !vidro(pc);
+					daConta[i] = pc.solida() && !vidro(pc);
+				}
+			}
+		}
+		// os pendurados: mais longe do apoio que o limite e que o desenho
+		int[] dMundo = distancias(doMundo, w, h, d);
+		int[] dConta = distancias(daConta, w, h, d);
+		List<int[]> pendurados = new ArrayList<>();
+		for (int y = 1; y < h; y++) {
+			for (int z = 0; z < d; z++) {
+				for (int x = 0; x < w; x++) {
+					int i = (y * d + z) * w + x;
+					if (doMundo[i] && dMundo[i] > Math.max(aco(pecas[i]) ? ACO : CONCRETO, daConta[i] ? dConta[i] : 0)) {
+						pendurados.add(new int[] {p.x0() + x, p.piso() + y, p.z0() + z, Math.min(dMundo[i], 999)});
+					}
+				}
+			}
+		}
+		// as lâminas: finas no mundo, não no desenho
+		boolean[] finaNoMundo = finas(doMundo, pecas, w, h, d);
+		boolean[] finaNaConta = finas(daConta, pecas, w, h, d);
+		int[] altoNoMundo = altos(doMundo, pecas, w, h, d);
+		int[] base = baseLarga(altoNoMundo, w, d);
+		int finas = 0;
+		List<int[]> laminas = new ArrayList<>();
+		for (int i = 0; i < w * d; i++) {
+			finas += finaNoMundo[i] ? 1 : 0;
+			if (finaNoMundo[i] && !finaNaConta[i]) {
+				laminas.add(new int[] {p.x0() + i % w, p.z0() + i / w, p.piso() + altoNoMundo[i], p.piso() + base[i]});
+			}
+		}
+		return new Lote(soltos, finas, laminas, pendurados);
+	}
+
+	/** O que a conferência de um prédio achou: os soltos {x, y, z}, as finas, as lâminas {x, z, alto, base} e os pendurados {x, y, z, distância}. */
+	record Lote(List<int[]> soltos, int finas, List<int[]> laminas, List<int[]> pendurados) {
+	}
+
+	/** O vidro (o desenho dele muda com o estado do prédio: o Balanco não o conta como apoio). */
+	static boolean vidro(Peca p) {
+		return p == Peca.VIDRO_X || p == Peca.VIDRO_Z || p == Peca.VIDRO_QUEBRADO_X || p == Peca.VIDRO_QUEBRADO_Z || p == Peca.VIDRO_FUME;
+	}
+
+	/** O aço (a viga e o vergalhão: vai até ACO do apoio). */
+	static boolean aco(Peca p) {
+		return p == Peca.VIGA_X || p == Peca.VIGA_Y || p == Peca.VIGA_Z || p == Peca.VERGALHAO;
+	}
+
+	/**
+	 * A distância de cada bloco da estrutura ao APOIO dele na camada (no índice (y·d + z)·w + x): o apoio é o bloco com o de baixo da
+	 * estrutura (no y 0, todo bloco); o caminho, pelos quatro vizinhos da camada; LONGE sem caminho. A conta do Balanco sem o "fica" de baixo
+	 * (o mesmo nos dois lados: o mundo e o desenho).
+	 */
+	static int[] distancias(boolean[] e, int w, int h, int d) {
+		int[] dist = new int[w * h * d];
+		int[] fila = new int[w * d];
+		for (int y = 0; y < h; y++) {
+			int base = y * d * w;
+			int ini = 0;
+			int fim = 0;
+			for (int c = 0; c < w * d; c++) {
+				int i = base + c;
+				if (!e[i]) {
+					continue;
+				}
+				if (y == 0 || e[i - d * w]) {
+					dist[i] = 0;
+					fila[fim++] = c;
+				} else {
+					dist[i] = LONGE;
+				}
+			}
+			while (ini < fim) {
+				int c = fila[ini++];
+				int x = c % w;
+				int z = c / w;
+				for (int k = 0; k < 4; k++) {
+					int xx = x + (k == 0 ? 1 : k == 1 ? -1 : 0);
+					int zz = z + (k == 2 ? 1 : k == 3 ? -1 : 0);
+					if (xx < 0 || zz < 0 || xx >= w || zz >= d) {
+						continue;
+					}
+					int j = base + zz * w + xx;
+					if (e[j] && dist[j] > dist[base + c] + 1) {
+						dist[j] = dist[base + c] + 1;
+						fila[fim++] = zz * w + xx;
+					}
+				}
+			}
+		}
+		return dist;
+	}
+
+	/** O alto de cada coluna (o y do bloco da estrutura mais alto, sem o entulho solto da conta; 0 sem nenhum), no índice z·w + x. */
+	static int[] altos(boolean[] e, Peca[] pecas, int w, int h, int d) {
+		int[] alto = new int[w * d];
+		for (int c = 0; c < w * d; c++) {
+			for (int y = h - 1; y >= 1; y--) {
+				int i = y * d * w + c;
+				if (e[i] && pecas[i] != Peca.ENTULHO && pecas[i] != Peca.ENTULHO_LAJE) {
+					alto[c] = y;
+					break;
+				}
+			}
+		}
+		return alto;
+	}
+
+	/** A base larga de cada coluna: o maior, entre os quadrados de LARGURA × LARGURA que a contêm, do menor alto do quadrado (0 sem nenhum). */
+	static int[] baseLarga(int[] alto, int w, int d) {
+		int[] base = new int[w * d];
+		for (int z0 = 0; z0 + LARGURA <= d; z0++) {
+			for (int x0 = 0; x0 + LARGURA <= w; x0++) {
+				int menor = Integer.MAX_VALUE;
+				for (int z = z0; z < z0 + LARGURA; z++) {
+					for (int x = x0; x < x0 + LARGURA; x++) {
+						menor = Math.min(menor, alto[z * w + x]);
+					}
+				}
+				for (int z = z0; z < z0 + LARGURA; z++) {
+					for (int x = x0; x < x0 + LARGURA; x++) {
+						base[z * w + x] = Math.max(base[z * w + x], menor);
+					}
+				}
+			}
+		}
+		return base;
+	}
+
+	/** As colunas finas: as que sobem mais de ALTURA_DO_PEDACO acima da base larga delas. */
+	static boolean[] finas(boolean[] e, Peca[] pecas, int w, int h, int d) {
+		int[] alto = altos(e, pecas, w, h, d);
+		int[] base = baseLarga(alto, w, d);
+		boolean[] fina = new boolean[w * d];
+		for (int i = 0; i < fina.length; i++) {
+			fina[i] = alto[i] - base[i] > ALTURA_DO_PEDACO;
+		}
+		return fina;
+	}
+
+	/**
+	 * Os PRÉDIOS GOLPEADOS no mundo (B a E e a parada, com o lote inteiro carregado): a conferirLote de cada um, somada em "soltos", "laminas"
+	 * e "pendurados" (até 8 exemplos de cada). As células dos montes do mod Carros não contam (o monte fica em cima do piso, de propósito).
+	 */
+	static Map<String, Object> lotes(ServerLevel level, Rodovias r, PlantaDaMetropole planta, Plano q, Set<Long> celulasDosMontes) {
+		Firme mundo = firmeDoMundo(level);
+		Firme semMontes = (x, y, z) -> !celulasDosMontes.contains(BlockPos.asLong(x, y, z)) && mundo.em(x, y, z);
 		int predios = 0;
 		int foraDoCarregado = 0;
-		int blocos = 0;
 		int comSoltos = 0;
-		List<Object> exemplos = new ArrayList<>();
-		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int finas = 0;
+		List<int[]> soltos = new ArrayList<>();
+		List<int[]> laminas = new ArrayList<>();
+		List<int[]> pendurados = new ArrayList<>();
 		for (Corte co : q.cortes()) {
 			if (!co.classe().golpe()) {
 				continue;
@@ -1162,61 +1675,207 @@ final class IrNaQuedaDaMetropole {
 				continue;
 			}
 			predios++;
-			int w = p.x1() - p.x0() + 1;
-			int d = p.z1() - p.z0() + 1;
-			int y0 = p.piso() - 1;
-			int y1 = Math.min(level.getMaxBuildHeight() - 1, p.piso() + p.altura() + 16);
-			int h = y1 - y0 + 1;
-			boolean[] firme = new boolean[w * d * h];
-			boolean[] visto = new boolean[w * d * h];
-			ArrayDeque<Integer> fila = new ArrayDeque<>();
-			for (int y = 0; y < h; y++) {
-				for (int z = 0; z < d; z++) {
-					for (int x = 0; x < w; x++) {
-						BlockState s = level.getBlockState(pos.set(p.x0() + x, y0 + y, p.z0() + z));
-						int i = (y * d + z) * w + x;
-						firme[i] = !s.isAir() && !s.canBeReplaced() && !veiculo(s);
-						if (firme[i] && y <= 1) {
-							visto[i] = true;
-							fila.add(i);
+			Lote l = conferirLote(p, r.volume(p, planta.explosoes()), semMontes, level.getMaxBuildHeight());
+			comSoltos += l.soltos().isEmpty() ? 0 : 1;
+			finas += l.finas();
+			soltos.addAll(l.soltos());
+			laminas.addAll(l.laminas());
+			pendurados.addAll(l.pendurados());
+		}
+		Map<String, Object> s = new LinkedHashMap<>();
+		s.put("predios_conferidos", predios);
+		s.put("predios_fora_do_carregado", foraDoCarregado);
+		s.put("predios_com_soltos", comSoltos);
+		s.put("blocos", soltos.size());
+		s.put("exemplos", exemplos(soltos));
+		Map<String, Object> la = new LinkedHashMap<>();
+		la.put("colunas_finas", finas);
+		la.put("alem_da_conta", laminas.size());
+		la.put("exemplos", exemplos(laminas));
+		Map<String, Object> pe = new LinkedHashMap<>();
+		pe.put("blocos", pendurados.size());
+		pe.put("exemplos", exemplos(pendurados));
+		Map<String, Object> m = new LinkedHashMap<>();
+		m.put("soltos", s);
+		m.put("laminas", la);
+		m.put("pendurados", pe);
+		return m;
+	}
+
+	/** Até 8 exemplos (as listas dos números). */
+	static List<Object> exemplos(List<int[]> l) {
+		List<Object> e = new ArrayList<>();
+		for (int k = 0; k < l.size() && e.size() < 8; k++) {
+			e.add(Arrays.stream(l.get(k)).boxed().toList());
+		}
+		return e;
+	}
+
+	// ----------------------------------------------------------------------------------------------- os apoios do avião no mundo
+	/** O vão que o apoio procura para baixo (blocos: o do /dd aviao contar, 8). */
+	static final int FUNDO_DO_APOIO = 8;
+
+	/**
+	 * Uma peça do avião nos apoios: o papel (o da cena, "peca" ou "jogado"), o meio, as células e os chunks (as chaves do Avioes). As seções
+	 * de um GRUPO RÍGIDO (o pedaço da fuselagem com as asas, a cauda de pé com a deriva e os profundores em cima dela) são uma peça só: a
+	 * deriva se apoia na seção da cauda, não no chão.
+	 */
+	record Apoiada(String papel, double x, double z, Set<Long> celulas, Set<Long> chunks) {
+	}
+
+	/** Os grupos rígidos das seções (com os papéis da cena: "nariz", "cauda", "tonel_da_asa"...), as peças e os carros jogados do plano do avião. */
+	static List<Apoiada> apoiadas(QuedasNaMetropole.Plano aviao) {
+		List<Apoiada> l = new ArrayList<>();
+		// as seções pelo meio do grupo rígido delas (o mesmo em todas as seções do grupo)
+		Map<List<Double>, List<Avioes.Secao>> grupos = new LinkedHashMap<>();
+		for (Avioes.Secao s : aviao.avioes().secoes()) {
+			List<Double> k = s.centro() == null ? List.of(s.carro().x(), s.carro().z(), (double) s.ordem()) : Arrays.stream(s.centro()).boxed().toList();
+			grupos.computeIfAbsent(k, n -> new ArrayList<>()).add(s);
+		}
+		for (List<Avioes.Secao> g : grupos.values()) {
+			Set<String> papeis = new java.util.TreeSet<>();
+			Set<Long> celulas = new HashSet<>();
+			Set<Long> chunks = new HashSet<>();
+			for (Avioes.Secao s : g) {
+				celulas.addAll(s.celulas());
+				chunks.addAll(s.chunks());
+				for (QuedasNaMetropole.Posta p : aviao.medidas().onde()) {
+					if (p.x() == s.carro().x() && p.z() == s.carro().z()) {
+						papeis.add(p.naCena());
+					}
+				}
+			}
+			l.add(new Apoiada(papeis.isEmpty() ? "secao" : String.join("+", papeis), g.get(0).carro().x(), g.get(0).carro().z(), celulas, chunks));
+		}
+		for (Avioes.PecaSolta s : aviao.avioes().pecas()) {
+			l.add(new Apoiada("peca", s.carro().x(), s.carro().z(), s.celulas(), s.chunks()));
+		}
+		for (Avioes.PecaSolta s : aviao.jogados()) {
+			l.add(new Apoiada("jogado", s.carro().x(), s.carro().z(), s.celulas(), s.chunks()));
+		}
+		return l;
+	}
+
+	/** O vão debaixo da célula (x, y, z): os blocos não firmes até o primeiro firme de baixo (0: apoiada); FUNDO_DO_APOIO sem nenhum até lá. */
+	static int vao(Firme f, int x, int y, int z) {
+		for (int k = 0; k < FUNDO_DO_APOIO; k++) {
+			if (f.em(x, y - 1 - k, z)) {
+				return k;
+			}
+		}
+		return FUNDO_DO_APOIO;
+	}
+
+	/**
+	 * A coluna da face de baixo PENDURADA: o vão dela a partir disto (o degrau de 1 bloco do greide, que a peça deitada inclinada passa por
+	 * cima, fica; o andar cortado, de 4, não). ⚑ Proposta do agente (10/10/2026), até a medida do jogo.
+	 */
+	static final int PENDURADA = 2;
+
+	/**
+	 * Os APOIOS do avião no mundo (a crítica do plano, 15: "os pisos onde as peças se apoiam"; como o vão debaixo de cada apoio do /dd aviao
+	 * contar): de cada grupo rígido de seções, peça e carro jogado com os chunks carregados, o VÃO de cada coluna (da célula mais baixa dele
+	 * ali ao primeiro bloco firme de baixo, sem os veículos: 0 é apoiado). O vão da peça é o menor das colunas dela: a peça pairando (nenhuma
+	 * coluna encosta; o esperado, 0 peças com vão). A FACE DE BAIXO são as colunas com a célula mais baixa da peça (a do contrato da cena: a
+	 * face de baixo encostada): as com vão (a medida: o degrau de 1 bloco do chão entra) e as PENDURADAS, com vão de PENDURADA ou mais (a
+	 * seção que ainda encosta, pendurada sobre um piso cortado, a cauda presa numa laje que o mundo não tem; o esperado, 0).
+	 */
+	static Map<String, Object> apoios(Firme f, List<Apoiada> pecas, Predicate<Apoiada> carregada) {
+		int conferidas = 0;
+		int fora = 0;
+		int comVao = 0;
+		int face = 0;
+		int faceComVao = 0;
+		int penduradas = 0;
+		int maior = 0;
+		List<Object> exemplos = new ArrayList<>();
+		for (Apoiada a : pecas) {
+			if (!carregada.test(a)) {
+				fora++;
+				continue;
+			}
+			conferidas++;
+			Map<Long, Integer> baixo = new HashMap<>();
+			int menorY = Integer.MAX_VALUE;
+			for (long k : a.celulas()) {
+				baixo.merge(chave(BlockPos.getX(k), BlockPos.getZ(k)), BlockPos.getY(k), Math::min);
+				menorY = Math.min(menorY, BlockPos.getY(k));
+			}
+			int menorVao = Integer.MAX_VALUE;
+			int aqui = 0;
+			int[] pior = null;
+			for (Map.Entry<Long, Integer> e : baixo.entrySet()) {
+				int x = (int) (e.getKey() >> 32);
+				int z = (int) (long) e.getKey();
+				int v = vao(f, x, e.getValue(), z);
+				menorVao = Math.min(menorVao, v);
+				if (e.getValue() == menorY) {
+					face++;
+					faceComVao += v > 0 ? 1 : 0;
+					if (v >= PENDURADA) {
+						aqui++;
+						if (pior == null || v > pior[3]) {
+							pior = new int[] {x, e.getValue(), z, v};
 						}
 					}
 				}
 			}
-			while (!fila.isEmpty()) {
-				int i = fila.poll();
-				int x = i % w;
-				int z = (i / w) % d;
-				int y = i / (w * d);
-				int[][] viz = {{x - 1, z, y}, {x + 1, z, y}, {x, z - 1, y}, {x, z + 1, y}, {x, z, y - 1}, {x, z, y + 1}};
-				for (int[] v : viz) {
-					if (v[0] < 0 || v[0] >= w || v[1] < 0 || v[1] >= d || v[2] < 0 || v[2] >= h) {
-						continue;
-					}
-					int j = (v[2] * d + v[1]) * w + v[0];
-					if (firme[j] && !visto[j]) {
-						visto[j] = true;
-						fila.add(j);
-					}
-				}
+			if (menorVao == Integer.MAX_VALUE) {
+				continue;
 			}
-			int aqui = 0;
-			for (int i = 0; i < firme.length; i++) {
-				if (firme[i] && !visto[i]) {
-					aqui++;
-					if (exemplos.size() < 8) {
-						exemplos.add(List.of(p.x0() + i % w, y0 + i / (w * d), p.z0() + (i / w) % d));
-					}
-				}
+			penduradas += aqui;
+			comVao += menorVao > 0 ? 1 : 0;
+			maior = Math.max(maior, menorVao);
+			if ((menorVao > 0 || aqui > 0) && exemplos.size() < 8) {
+				Map<String, Object> ex = new LinkedHashMap<>();
+				ex.put("papel", a.papel());
+				ex.put("meio", ponto(a.x(), a.z()));
+				ex.put("vao", menorVao);
+				ex.put("colunas_penduradas", aqui);
+				ex.put("a_mais_pendurada", pior == null ? null : Arrays.stream(pior).boxed().toList());
+				exemplos.add(ex);
 			}
-			blocos += aqui;
-			comSoltos += aqui > 0 ? 1 : 0;
 		}
 		Map<String, Object> m = new LinkedHashMap<>();
-		m.put("predios_conferidos", predios);
-		m.put("predios_fora_do_carregado", foraDoCarregado);
-		m.put("predios_com_soltos", comSoltos);
-		m.put("blocos", blocos);
+		m.put("pecas_conferidas", conferidas);
+		m.put("pecas_fora_do_carregado", fora);
+		m.put("pecas_com_vao", comVao);
+		m.put("maior_vao", maior);
+		m.put("colunas_da_face", face);
+		m.put("colunas_da_face_com_vao", faceComVao);
+		m.put("colunas_da_face_penduradas", penduradas);
+		m.put("exemplos", exemplos);
+		return m;
+	}
+
+	/**
+	 * Os MONTES DO AVIÃO no mundo (as colunas dos montes de meio cobrir do mod Carros, que o núcleo deixa de fora): o topo do mundo (sem os
+	 * veículos) é o monte (posto) ou o chão debaixo dele (o monte não coube: a célula de um veículo, o de baixo sem face firme); outro topo é
+	 * diferente (o esperado, 0).
+	 */
+	static Map<String, Object> montesDoAviao(ServerLevel level, QuedasNaMetropole.Plano aviao) {
+		int colunas = 0;
+		int postos = 0;
+		int diferentes = 0;
+		List<Object> exemplos = new ArrayList<>();
+		for (QuedasNaMetropole.Monte k : aviao.montes()) {
+			if (!level.hasChunk(k.x() >> 4, k.z() >> 4)) {
+				continue;
+			}
+			colunas++;
+			int t = IrNaQueda.topoNoMundo(level, k.x(), k.z());
+			postos += t == k.y() ? 1 : 0;
+			if (t != k.y() && t != k.y() - 1) {
+				diferentes++;
+				if (exemplos.size() < 8) {
+					exemplos.add(Map.of("x", k.x(), "z", k.z(), "monte", k.y(), "mundo", t));
+				}
+			}
+		}
+		Map<String, Object> m = new LinkedHashMap<>();
+		m.put("colunas", colunas);
+		m.put("postos", postos);
+		m.put("diferentes", diferentes);
 		m.put("exemplos", exemplos);
 		return m;
 	}
@@ -1225,10 +1884,14 @@ final class IrNaQuedaDaMetropole {
 	static String resumo(Map<String, Object> contagem) {
 		Map<?, ?> t = (Map<?, ?>) contagem.get("total");
 		return String.format(Locale.ROOT, "%s quedas nas metrópoles (%s sorteadas sem lugar); no mundo, o núcleo %s de %s colunas diferentes, os montes %s de %s, "
-				+ "%s blocos de fluido ou fogo, %s entidades, %s blocos soltos; %s carros tirados e %s jogados; %s seções do avião", t.get("quedas"),
-				t.get("sorteadas_sem_lugar"), num(t, "no_mundo.nucleo.diferentes"), num(t, "no_mundo.nucleo.colunas"), num(t, "no_mundo.montes.diferentes"),
-				num(t, "no_mundo.montes.colunas"), num(t, "no_mundo.fluidos_e_fogo.blocos"), num(t, "no_mundo.entidades.entidades"),
-				num(t, "no_mundo.soltos.blocos"), num(t, "carros.tirados"), num(t, "carros.jogados"), num(t, "aviao.secoes"));
+				+ "os montes do avião %s de %s, %s blocos de fluido ou fogo, %s entidades, %s blocos soltos, %s lâminas e %s blocos pendurados além da conta, "
+				+ "%s de %s peças do avião com vão e %s de %s colunas da face de baixo penduradas; %s carros tirados e %s jogados; %s seções do avião",
+				t.get("quedas"), t.get("sorteadas_sem_lugar"), num(t, "no_mundo.nucleo.diferentes"), num(t, "no_mundo.nucleo.colunas"),
+				num(t, "no_mundo.montes.diferentes"), num(t, "no_mundo.montes.colunas"), num(t, "no_mundo.montes_do_aviao.diferentes"),
+				num(t, "no_mundo.montes_do_aviao.colunas"), num(t, "no_mundo.fluidos_e_fogo.blocos"), num(t, "no_mundo.entidades.entidades"),
+				num(t, "no_mundo.soltos.blocos"), num(t, "no_mundo.laminas.alem_da_conta"), num(t, "no_mundo.pendurados.blocos"),
+				num(t, "no_mundo.apoios.pecas_com_vao"), num(t, "no_mundo.apoios.pecas_conferidas"), num(t, "no_mundo.apoios.colunas_da_face_penduradas"),
+				num(t, "no_mundo.apoios.colunas_da_face"), num(t, "carros.tirados"), num(t, "carros.jogados"), num(t, "aviao.secoes"));
 	}
 
 	private static Object num(Map<?, ?> t, String chave) {

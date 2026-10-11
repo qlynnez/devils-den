@@ -17,3 +17,13 @@ loom {
 		}
 	}
 }
+
+// A memória do executor dos testes (a revisão do M4A2h-e, 10/10/2026), como a do mods/carros/build.gradle. O padrão do Gradle é 512 MB,
+// e a suíte das Ruínas passa disso: o maior conjunto vivo, medido pelo log do coletor (-Xlog:gc, o que sobra depois das coletas mistas
+// do G1) com as 59 classes, é ~658 MB no TerraplenagemDoTerminalTest, ~590 no FerroviasTest, ~521 no QuedasDoMundoTest e ~492 no
+// BeiraDaViaTest. Com 512 MB o executor caía sem memória no TerraplenagemDoTerminalTest (no main, 374 testes de 53 classes) e, com a
+// caixa do roteiro da parte e no QuedaNaMetropoleTest, já no BeiraDaViaTest (165 testes de 23 classes): as falhas das classes de depois
+// ficavam escondidas. Com 1.536 MB (~2,3 vezes o medido) as 59 classes rodam (431 testes, 27 min com o build).
+test {
+	maxHeapSize = '1536m'
+}

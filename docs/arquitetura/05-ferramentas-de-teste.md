@@ -467,7 +467,24 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
       ENTIDADES na caixa (sem os jogadores) e os PEDAÇOS SOLTOS dos prédios golpeados com o lote inteiro carregado (os blocos firmes do
       lote, sem os veículos, que não se ligam ao chão dele pelas seis faces: o desabar do Arquiteto conferido no mundo), com até 8
       exemplos de cada;
-    - o total soma os números de todas, e as sorteadas sem lugar ficam contadas à parte.
+    - desde a revisão da parte e (10/10/2026; a crítica do plano, 15: "as lâminas e os pedaços pendurados achados no mundo" e "os pisos
+      onde as peças se apoiam"), também no "no_mundo": nos mesmos prédios golpeados, as LÂMINAS (`laminas`: as colunas finas no mundo,
+      a regra do pedaço fino do `Balanco` das Ruínas, mais de 16 acima da base larga de 6 × 6 colunas, sem o vidro e sem o entulho solto
+      pelo tipo da conta; `alem_da_conta`, as que não são finas no desenho do prédio, o `Rodovias.volume` com o corte: o esperado, 0; e
+      `colunas_finas`, todas as finas do mundo, a medida, com o mastro e a torre da igreja finos de propósito) e os PENDURADOS
+      (`pendurados.blocos`: os blocos da estrutura mais longe de um apoio na camada que o limite do balanço, 4 o concreto e 6 o aço, e
+      que o mesmo bloco no desenho: a laje em balanço que ainda encosta por uma face, que os soltos não acham; o esperado, 0; os
+      pendurados e as lâminas do próprio desenho são dos testes das Ruínas, o `Balanco`); os APOIOS do avião (`apoios`: de cada grupo
+      rígido de seções do mod Carros, como o pedaço da fuselagem com as asas e a cauda com a deriva, de cada peça e de cada carro jogado
+      com os chunks carregados, o vão de cada coluna da célula mais baixa ao primeiro bloco firme de baixo, sem os veículos, como o vão
+      debaixo de cada apoio do `/dd aviao contar`: `pecas_com_vao`, as que não encostam em lugar nenhum, o esperado 0;
+      `colunas_da_face_com_vao`, as colunas da face de baixo com vão, a medida, o degrau de 1 do chão entra; e
+      `colunas_da_face_penduradas`, as com vão de 2 ou mais, a seção pendurada sobre um piso cortado ou a cauda presa numa laje que o
+      mundo não tem, o esperado 0 ⚑, com até 8 exemplos); e os MONTES DO AVIÃO (`montes_do_aviao`: as colunas dos montes de meio cobrir
+      do mod Carros, que o núcleo deixa de fora, com o topo do mundo no monte ou no chão debaixo dele; outro, `diferentes`, o esperado 0);
+    - o total soma os números de todas, e as sorteadas sem lugar ficam contadas à parte. O chat diz, de todas: o núcleo, os montes, os
+      montes do avião, os fluidos e o fogo, as entidades, os soltos, as lâminas além da conta, os pendurados, as peças com vão e as
+      colunas penduradas da face de baixo.
   - `/dd metropole queda ir CENA INDICE VISTA DIST ALT [JEITO] [FAMILIA]` (desde a parte e, 10/10/2026): a câmera na INDICE-ésima queda
     mais perto (pelo centro da cidade, contado da posição do comando: com `execute positioned X Y Z run`, de lá; a até 20.000 blocos e, sem
     achar, a até 64.000; só faz as plantas que a busca precisa) com o JEITO (avenida, grade, mergulho ou qualquer) e a FAMILIA (o id do
@@ -478,7 +495,11 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
       skyline com o degrau dos cortes; o primeiro golpe fica de 90 a 373 para dentro da borda nas 10 quedas do `IrNaQuedaDaMetropoleTest`,
       10/10/2026, e a distância de visão 32, 512 blocos, alcança 262 para dentro; a 24, só 134);
     - rodovia: o encontro da rodovia de pé (com o acesso do aeroporto) mais perto do rasgo (a linha do primeiro prédio golpeado a S),
-      olhando o ponto do rasgo mais perto dele (no voo, na altura da linha); a VISTA tras recua pela rodovia;
+      olhando o ponto do rasgo mais perto dele (no voo, na altura da linha); o rumo das VISTAs é o da rodovia no encontro, para dentro
+      da cidade (a tangente dela nos últimos 4 blocos do pedaço de pé), e a VISTA tras recua pela rodovia (desde a revisão da parte e,
+      10/10/2026: antes o rumo era o do encontro para o ponto do rasgo, de 1 a 59 graus fora da rodovia, e a câmera do roteiro, "rodovia
+      0 tras 20 12", ficava de 1 a 17 blocos fora do eixo nas 40 quedas mais perto da origem do mundo de mentira; agora, a 0 nas 10 do
+      `IrNaQuedaDaMetropoleTest`);
     - torre: o alto cortado de 10 andares ou mais (ou do tipo torre) mais perto de quem chamou (sem ele, qualquer alto cortado), a ALT
       contada do corte (o fundo da faixa);
     - rasgo: o meio do andar rasgado mais perto (sem rasgo, a parada no prédio), e silhueta: a fachada da entrada do prédio da silhueta;
@@ -486,10 +507,20 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     - cauda: a seção da cauda que o mod Carros pôs (a de pé, a deitada ou a presa no prédio);
     - metro: o núcleo sobre o túnel do metrô mais perto de S (sem ele, o ponto da linha do metrô mais perto do rasgo);
     - rotatoria: o centro da rotatória de pé, olhado na altura do monumento, com o rumo para o rasgo (a VISTA tras põe o rasgo atrás).
-    As VISTAs, pelo rumo do avião ali (o do voo antes de T, o do deslize depois; na rodovia, o do encontro para a linha; na rotatória, o
-    do centro para o rasgo): lado (o esquerdo), outro_lado, frente, tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras e
-    cima (de cima, com o avião voando da esquerda para a direita na foto). A câmera fica ABAIXO DAS NUVENS: o pé em y 180 no máximo (as
-    nuvens da 1.20.1 ficam em y 192), mas nunca a menos de 3 do ponto olhado (o lugar alto: fica acima delas, e o chat diz). O chat diz
+    As VISTAs, pelo rumo do avião ali (o do voo antes de T, o do deslize depois; na rodovia, o da rodovia no encontro, para dentro da
+    cidade; na rotatória, o do centro para o rasgo): lado (o esquerdo), outro_lado, frente, tras, diagonal (3/4 da frente, do lado
+    esquerdo), diagonal_tras e cima (de cima, com o avião voando da esquerda para a direita na foto). A câmera fica ABAIXO DAS NUVENS: o
+    pé em y 180 no máximo (as nuvens da 1.20.1 ficam em y 192), mas nunca a menos de 3 do ponto olhado (o lugar alto: fica acima delas,
+    e o chat diz). E fica FORA DOS PRÉDIOS (desde a revisão da parte e, 10/10/2026: nas 40 quedas mais perto da origem do mundo de
+    mentira, o olho de 15 das ~480 câmeras dos roteiros caía num bloco de prédio, e o pé de 24): a câmera cuja caixa (0,6 × 1,8, do pé à
+    cabeça) tem um bloco do desenho de um lote (o `Rodovias.volume`, com o corte), o chão da conta ou uma célula do avião ou de um carro
+    jogado, ou cujo olho fica numa sala de um prédio (um bloco do desenho acima dele na coluna; nas cenas rasgo e silhueta, de dentro de
+    propósito, a sala não conta), ANDA pela vista, na mesma altura, para o ponto olhado, um bloco de cada vez, até ficar livre (até 3
+    dele); sem achar (ou de cima), SOBE na coluna para 2 acima do alto dela (o prédio, o chão, o avião). Ela continua olhando o lugar,
+    e o chat diz onde estava e o que fez (⚑ andar primeiro é proposta do agente: a foto fica com o mesmo ângulo). As árvores, os postes
+    e a mobília da rua não contam. Medido no `IrNaQuedaDaMetropoleTest` (10/10/2026): das 1.552 câmeras das 10 quedas (as 13 dos
+    roteiros e a grade de toda cena e toda vista a 45 com 15 de alto e a 60 com 5), o olho de 81 caía num bloco (1 das dos roteiros) e o
+    de 152 numa sala; depois do livre, nenhuma (ele andou em 202 e subiu em 12). O chat diz
     a cidade (o centro, o raio, o metrô, o aeroporto, a distância), a família, os tonéis, o jeito, "S em (x, z)" (duas vistas com o mesmo
     S são a mesma queda), onde parou, os prédios tocados por classe, o lugar da cena e a câmera. A cena que a queda não tem (a torre sem
     alto cortado, o rasgo sem rasgo nem parada, a silhueta nas ~80% sem ela, a cauda que não coube, o metrô na cidade sem metrô) diz o
@@ -666,19 +697,27 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   `DevilsDenDev`).
 - **A foto da queda na metrópole igual à anterior**: o "ir" não achou a cena (a torre, o rasgo, a silhueta, a cauda, o metrô) ou a
   queda; o chat e o log do servidor dizem o motivo. O `no_mundo` do `/dd metropole queda contar` diferente de 0: o mundo não bate com a
-  conta (o núcleo ou os montes escritos por outra coisa, um fluido ou fogo na caixa, uma entidade, um pedaço solto num prédio golpeado);
-  os exemplos dizem onde.
+  conta (o núcleo, os montes ou os montes do avião escritos por outra coisa, um fluido ou fogo na caixa, uma entidade, um pedaço solto,
+  uma lâmina ou um pendurado num prédio golpeado além do desenho, uma peça do avião pairando ou pendurada sobre um piso que o mundo não
+  tem); os exemplos dizem onde. A câmera que "andou" ou "subiu" (o chat): ela caía num prédio, no chão ou no avião, e foi para o ar.
 
 ## O que conferir antes de mexer
 
-- **Lógica pura tem teste**, 43 casos ao todo:
+- **Lógica pura tem teste**, 55 casos ao todo (contados no build de 10/10/2026: 38 no dev, 6 no Terra e 11 na Atmosfera):
   - RoteiroTest (10: desde o M4A2h-e, 10/10/2026, o passo `chave` antes do `mundo` e todo roteiro pronto lido pelo `Roteiro`), CoresTest
-    (6) e, desde o M4A2a, VitrineDosAvioesTest (2: as cenas cabem no pátio e cada seção ganha o
-    bloco do meio; o tempo da conta de um avião);
-  - desde o M4A2h-e (10/10/2026), IrNaQuedaDaMetropoleTest (6, num mundo de mentira com a chave: cada cena acha o lugar dela, e só a que a
-    queda não tem falha; a câmera abaixo das nuvens e olhando o lugar; a entrada de trás fora da cidade; os comandos da queda nos
-    roteiros m4a2h existem; cada roteiro m4a2h cabe nos 20 minutos, com as esperas no orçamento de 12 e no máximo 2 lugares longe; a
-    contagem com as chaves que este doc promete) e ChaveDoRoteiroTest (2: vale a chave que o Rodovias leu; só pede a chave que existe);
+    (6) e, desde o M4A2a, VitrineDosAvioesTest (4: as cenas cabem no pátio e cada seção ganha o bloco do meio; a ferrugem de cada cena;
+    nada do desenho entra no chão nem fica solto, e as seções não se cruzam; o tempo da conta de um avião), e as vitrines das famílias:
+    VitrineIntermunicipalTest (1: as cenas cabem, encostam no chão e não se cruzam), VitrineNacionalTest (2: as cenas cabem, nada entra no
+    chão e as seções não se cruzam; o esquema nacional e a ferrugem de cada cena) e VitrineInternacionalTest (3: as cenas cabem, ganham
+    o bloco do meio, nada entra no chão nem se cruza; os dois curtos da cena 0 não se encostam; a ferrugem e os doze esquemas);
+  - desde o M4A2h-e (10/10/2026), IrNaQuedaDaMetropoleTest (10, num mundo de mentira com a chave: cada cena acha o lugar dela, e só a que
+    a queda não tem falha, a cauda e a rodovia conferidas por outro caminho, as medidas da cena do mod Carros e as rodovias de pé; a
+    câmera abaixo das nuvens e olhando o lugar; a entrada de trás fora da cidade; desde a revisão da parte e, a câmera de trás da
+    rodovia no eixo dela e a câmera fora dos prédios, cada uma com a prova, a câmera de antes; os comandos da queda nos roteiros m4a2h
+    existem; cada roteiro m4a2h cabe nos 20 minutos, com as esperas no orçamento de 12 e no máximo 2 lugares longe; a contagem com as
+    chaves que este doc promete; desde a revisão, os prédios golpeados num mundo igual à conta sem soltos, lâminas nem pendurados, com
+    as provas do térreo tirado, da lâmina e do bloco voando, e os apoios do avião, com as provas da peça pairando e da pendurada) e
+    ChaveDoRoteiroTest (2: vale a chave que o Rodovias leu; só pede a chave que existe);
   - no Terra, VulcoesTest (6: tamanho, raridade e altura do vulcão);
   - na Atmosfera, NeblinaDaManhaTest (5) e AgendaTest (6). Mudou o formato do
   roteiro ou as cores? Ajuste o teste junto.
