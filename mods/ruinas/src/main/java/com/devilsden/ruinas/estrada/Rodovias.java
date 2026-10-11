@@ -474,6 +474,15 @@ public final class Rodovias {
 		return perto;
 	}
 
+	/**
+	 * O retângulo [x0, x1] × [z0, z1] encosta no CHÃO APLAINADO de alguma metrópole (o círculo dela mais PlantaDaMetropole.FORA_DO_CHAO: onde
+	 * a Terraplenagem mexe, mais 1: ela mede do meio da coluna, e o encosta, do canto)? Só os povoados, sem a planta (barato): o
+	 * TerrenoReservado da Terra pergunta em cada cratera e cada espinho do leito seco (11/10/2026).
+	 */
+	public boolean chaoDeMetropoleEncosta(int x0, int z0, int x1, int z1) {
+		return !this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, PlantaDaMetropole.FORA_DO_CHAO + 1).isEmpty();
+	}
+
 	/** O círculo do povoado, alargado de 'folga', encosta no retângulo? */
 	private static boolean encosta(Povoado no, int x0, int z0, int x1, int z1, double folga) {
 		double dx = Math.max(0, Math.max(x0 - no.x(), no.x() - x1));

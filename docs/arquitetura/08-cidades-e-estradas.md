@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 10/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev)
+atualizado: 11/10/2026
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest)
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -904,7 +904,7 @@ postes → a Construcao (os prédios já cortados) → o ObrasDaQueda → o Mobi
 | o bairro queimado: os telhados, as plumas, o vidro | os prédios a até o bairro, com golpe ou não (⛑ a integração, 10/10/2026: o plano, 3.5, dizia "sem corte"; vale o código da parte b, abaixo, "A integração") | o Arquiteto (b), com o sorteio próprio (1670 a 1679) | o desenho | `noBairro`, `fogo` |
 | o monte dentro do lote | só no lote com golpe | o Arquiteto (b) | o desenho | `monte(x, z)`, a mesma função do lado de fora |
 | o núcleo: o sulco, a bacia, a cratera, os riscos, a terra empurrada, o asfalto rachado, o rastro do combustível; a coluna inteira (limpa acima, enche abaixo, o topo pela conta); desde a integração, a laje solta de asfalto rachado da beira, em cima do topo | as colunas do núcleo (a rua, a calçada, o canteiro e a zona do arrasado dos lotes) | o ObrasDaQueda (c), com o laço próprio (a crítica, 16: sem o `limparAcima` nem o `derrubar`) | no `Estrada.place`, depois da Construcao e antes do Mobiliario | `nucleo`, `marca`, `base`, `topo`, `lajeSolta` |
-| o monte fora dos lotes | a rua, a calçada, o canteiro (nunca a praça, as reservas nem além do raio − 24) | o ObrasDaQueda (c) | o mesmo passo | `monte(x, z)` |
+| o monte fora dos lotes | a rua, a calçada, o canteiro (nunca a praça, as reservas nem além do raio − 24); desde 11/10/2026, a coluna limpa da base para cima antes dos pedaços (a árvore morta do terreno, o monte do desabamento, o entulho das explosões) | o ObrasDaQueda (c) | o mesmo passo | `monte(x, z)` |
 | o chão queimado fora do núcleo | as colunas abertas para o céu fora dos prédios de pé, a até o raio do fogo: o chão, o lote aberto, a zona do arrasado e o quintal aberto do lote de pé (lido do desenho do prédio); nunca a calçada nem o canteiro (⛑ a integração, 10/10/2026: a linha dizia "fora dos lotes de pé", e o quintal queima desde a segunda revisão da parte c) | o ObrasDaQueda (c), na altura da conta, nunca a do heightmap (a crítica, 8) | o mesmo passo | `noFogo`, `base`, `noArrasado`, `alcanceDoFogo` e o desenho do lote |
 | o poste de luz: não nasce, o estado forçado, o caído para fora do núcleo | as ruas | os postes do `Estrada.place` (c) | o passo dos postes, antes da Construcao | `estadoDoPoste`, `apagaPoste` (a pegada inteira: o pé, o braço, o caído; a parte a decide, desde a segunda revisão) |
 | o semáforo, a placa, o abrigo, o bicicletário; a faixa de pedestre não pintada no núcleo | as ruas | a `Sinalizacao.daMetropole` (c), posta pelo Mobiliario | o Mobiliario | `estadoDoObjeto`, `nucleo`, `zona` |
@@ -1073,6 +1073,8 @@ números que não são do plano são proposta do agente.
   pedaços como os dele (a viga 8%, deitada no rumo do deslize; o concreto rachado 22%; o entulho), em cima da SUPERFÍCIE pela conta
   (`ObrasDaQueda.superficie`: a regra da Estrada pela faixa do `Leito` e o greide, a laje da calçada e a do meio bloco trocadas pelo
   primeiro pedaço; fora da rua, o chão da planta), nunca a do heightmap; o vão debaixo da base (o buraco da pista) enche com a terra.
+  Desde 11/10/2026 (a primeira rodada no jogo, abaixo), a coluna limpa da base para cima antes dos pedaços, pelo mesmo laço próprio do
+  núcleo (`Regra.MONTE_LIMPO`): o que estava em cima da superfície ficava por cima do monte, 1 a 2 acima da conta.
 - **O chão queimado fora do núcleo** (a crítica, 8; refeito na revisão de 10/10/2026): as colunas a até o raio do fogo (o `noFogo`, com
   a beira pelo ruído), longe da praça e dentro do chão aplainado, abertas para o céu fora dos prédios de pé, na altura da conta e nunca a
   do heightmap (a linha da tabela do contrato, acima, diz "fora dos lotes de pé": o quintal aberto do lote de pé queima desde a segunda
@@ -1132,7 +1134,8 @@ números que não são do plano são proposta do agente.
   mobiliário e as árvores sem ler a queda); desde a revisão (10/10/2026), LOTES_ABERTOS (nenhum lote queima), QUEIMA_PELA_FAIXA (o
   formato do bloco decide: as listras), PECAS_DA_ESTRADA (a peça da estrada por cima segura o bloco), IDADE_COM_RUIDO (os trechos de 8
   cortados no eixo) e BORDA_DO_RASTRO (o rastro em retângulo); desde a segunda revisão (10/10/2026), QUINTAL_ABERTO (o lote de pé
-  inteiro sem fogo: os riscos contornando os lotes).
+  inteiro sem fogo: os riscos contornando os lotes); desde a primeira rodada no jogo (11/10/2026), MONTE_LIMPO (o monte sem limpar
+  acima: o tronco e o monte do desabamento por cima dele).
 - **O que ficou de fora:** a laje de asfalto rachado solta na borda do núcleo (o plano, 4.5, "15 a 30%, só na borda"): toda coluna da beira
   é lugar de peça do mod Carros (o `lugarDePeca`), e o plano pede só bloco inteiro onde o Carros põe peça (3.6); a laje em cima do topo
   deixaria a peça meio bloco enterrada. Fica para a integração com a parte d decidir (⛑ decidido na integração, 10/10/2026: a laje entra,
@@ -1192,7 +1195,10 @@ topo); **listras de claro e preto na rua em rampa dentro do fogo** (o formato do
 com o quintal claro dos dois lados** (o quintal aberto deixou de ler o desenho do prédio: o `oChaoQueimado`); **o chão queimado debaixo
 do caído do poste dependendo da ordem dos chunks** (o queimar voltou a respeitar a peça da estrada: o `aOrdemDosChunks`); **a areia da idade em
 retângulos de 8 cortados no eixo, ou o rastro em retângulo** (o `aIdadeEORastroSemPadrao`); **o pilar de madeira do prédio do lado
-sumindo** (o escritor voltou a chamar o `limparAcima` ou o `derrubar`: o `oEscritorSoMexeNaColuna`).
+sumindo** (o escritor voltou a chamar o `limparAcima` ou o `derrubar`: o `oEscritorSoMexeNaColuna`); **o tronco ou o monte do desabamento
+em cima do monte da queda** (a coluna do monte deixou de limpar da base para cima: o `oMonteAcabaNoTopo`); **o cascalho, a lama seca ou a
+rocha destruída voando sobre a rua, o núcleo ou dentro dos prédios** (a cratera ou o espinho do leito seco deixou de perguntar ao terreno
+reservado: o `TerrenoReservadoTest`).
 
 #### A integração (M4A2h, 10/10/2026: as partes a, b, c e d juntas)
 As partes b, c e d correram em paralelo sobre a parte a e foram juntadas sem o build inteiro. A integração rodou o build com tudo junto,
@@ -1326,6 +1332,64 @@ A REVISÃO DA REVISÃO (11/10/2026; a sonda de quem revisou, conferida aqui):
   (o [[13-os-avioes]]; `aCaudaPresaNoLeito`, a `Regra.SOBRA_DO_LEITO`);
 - a prova da laje solta no contrato do Carros, que repetia o contrato → o [[13-os-avioes]], "A integração do M4A2h";
 - duas datas da prévia das obras (10/10 no lugar de 11/10/2026) → corrigidas.
+
+#### A primeira rodada no jogo (11/10/2026: o que o no_mundo achou, a causa de cada um)
+A rodada m4a2h (os mundos teste_m4a2h, de 1 em 20, e teste_m4a2h_todas, com a chave; a semente 20261003; a caixa bateu com o teste: 224
+metrópoles e 11 sorteadas) achou no "no_mundo" do `/dd metropole queda contar` o que não devia estar lá. A causa de cada um, achada no
+código e no mundo salvo (`run/saves/teste_m4a2h*`, lido com um leitor de Anvil em Python, sem abrir o jogo), e o que mudou (cada um com o
+teste e a prova pela produção, abaixo, "Medido"):
+- **A lava na caixa da queda** (132 blocos na cidade A; 28 na B; 106 pela grade; 13 pela avenida; 69 na de perto, quase toda corrente):
+  toda das cavernas, dos lagos de lava e das fontes do terreno debaixo da cidade, de y 30 a 78, debaixo da rua e dos prédios (na cidade A,
+  o mais raso, um lago de 121 fontes a 7 abaixo da laje da calçada, a ~15 blocos do toque), nenhuma aberta para o céu, nenhuma no rasgo
+  nem encostada nele. O no_mundo contava a caixa inteira dos chunks da queda, do chão da cidade − 24 para cima. Agora conta só a
+  PEGADA da queda (o que ela escreve: o núcleo, os montes, o chão queimado, os lotes golpeados e as células do avião, do piso de cada
+  coluna para cima, e o encostado de lado nela), e os naturais da caixa à parte ([[05-ferramentas-de-teste]]). O mundo não muda: a
+  queda não cava em fluido (o vão debaixo do topo, o ENCHER, troca o fluido pela terra do bioma até o primeiro bloco firme; a beira de 0
+  a 2 cerca o sulco e a bacia, e entre as colunas do núcleo o degrau não passa de 2).
+- **O núcleo acima da conta** (40 de 1.239 colunas na A, 3 de 1.628 pela grade, 7 de 1.019 pela avenida), duas causas:
+  1. a LAJE SOLTA DA BEIRA: a obra põe a laje de asfalto rachado em cima do topo (a integração), e o no_mundo conferia o topo do plano.
+     As 7 da avenida, a da grade e 3 dos 8 exemplos da A, lidas no mundo, são a laje (o asfalto rachado no topo da conta e a laje 1
+     acima).
+     Agora o no_mundo confere o ALTO da obra (`ObrasDaQueda.Coluna.alto`: o topo, e a laje em cima dele);
+  2. o ESCOMBRO DA CRATERA DO CHUNK VIZINHO (os outros 5 exemplos da A, perto de T: a lama seca, o cascalho, a rocha destruída e o
+     pedregulho de 59 a 61, com o ar embaixo, em cima do núcleo de 56 e 57): a cratera do leito seco passa até 13 blocos para o chunk vizinho, e o
+     vizinho decorado depois da cidade escreve nela pelo heightmap da geração, congelado no chão de antes da terraplenagem
+     ([[../aprendizados/a-feature-do-vizinho-escreve-no-chao-de-antes]]). Não é da queda: na cidade A, 177 blocos do escombro voando a
+     até 8 acima do chão na faixa de 90 × 280 em volta dela. Agora a cratera e o espinho do leito seco não nascem no chão aplainado das
+     metrópoles (o `TerrenoReservado` da Terra, que as Ruínas reservam: `Rodovias.chaoDeMetropoleEncosta`, o círculo mais
+     `FORA_DO_CHAO` mais 1; [[06-o-chao-do-mundo]]). Vale para as 20 de cada 20 metrópoles (o escombro voava em todas); os hashes de antes
+     não mudam (são a conta, e a conta não tem feature do terreno).
+- **Os montes acima da conta** (7 de 1.292 pela grade, 6 de 105 pela avenida), duas causas, as duas de antes da obra no mesmo chunk:
+  1. o TRONCO DA ÁRVORE MORTA do terreno de pé no chão que a terraplenagem não mexe (a `Terraplenagem` pula a coluna que já está no
+     alvo, e a árvore fica): o monte de meio bloco é só a laje de entulho, que não troca o tronco (pela grade, (2.467, 8.675): o tronco de
+     86 a 88 em cima da terra, a conta 86);
+  2. o MONTE DO DESABAMENTO do prédio ao lado e o ENTULHO DAS EXPLOSÕES (a `Construcao`, antes da obra): a laje de entulho dele 1 acima
+     dos pedaços da queda (pela grade, (2.496, 8.560) a (2.496, 8.562): a laje a 77, a conta 76; pela avenida, (-2.731, 14.413)).
+  Agora a coluna do monte limpa da base para cima antes dos pedaços (`Regra.MONTE_LIMPO`, o laço próprio do núcleo: a crítica, 16).
+- **Os pendurados e o solto do sobrado rasgado** (13 e 1 na A: o lote [-17.268..-17.255]×[8.110..8.123] e o prédio golpeado vizinho, de
+  z 8.126 em diante): o escombro da cratera do vizinho, o cascalho, a rocha destruída e o pedregulho a 58 e 59, com o piso de tábuas a
+  56 (nenhum do corte do Arquiteto). Some com o terreno reservado.
+- **As peças com o vão de 1 bloco, as colunas penduradas da face de baixo e a cauda do mergulho**: do mod Carros e da conta delas no
+  no_mundo ([[13-os-avioes]], "A primeira rodada no jogo da queda na metrópole").
+- **As câmeras** (a da cauda pela grade entre as paredes dos prédios; a da cidade A olhando o chão queimado, com a cauda atrás do muro):
+  a linha livre até o ponto olhado e a cauda pelo meio das células dela ([[05-ferramentas-de-teste]]).
+
+Medido (na conta, 11/10/2026, cada um com a prova pela produção; a rodada no jogo é a próxima):
+- **O terreno reservado** (`TerrenoReservadoTest`, novo; as 13 metrópoles das células de -2 a 2 do mundo 22, o relevo de mentira): 4.160
+  colunas a até o raio + 16 (o chão aplainado inteiro), todas reservadas; 1.664 longe de toda metrópole, nenhuma; das 3.328 colunas que a
+  terraplenagem muda, 1.235 ficam fora do círculo (a prova: a reserva só do círculo as perderia); 0,001 ms por pergunta. A cratera e o
+  espinho perguntam à reserva com o alcance inteiro antes do primeiro bloco, pelo fonte da Terra (as features só o jogo roda): 0
+  violações; as provas (a cratera sem a pergunta, a cratera com o retângulo só da tigela, o espinho que pergunta depois das placas)
+  reprovam.
+- **O monte acaba no topo** (`ObrasDaQuedaTest.oMonteAcabaNoTopo`, novo): nas 20 primeiras quedas, as 14.522 colunas de monte com o que
+  pode estar em cima da superfície antes da obra (3 blocos de tronco numa coluna; 2 de entulho e a laje na outra), com as faixas da obra:
+  nenhuma fora do topo. A prova (`MONTE_LIMPO` desligada): 13.039.
+- **O núcleo e os montes pelo alto da obra** (`IrNaQuedaDaMetropoleTest`, o mundo de mentira da chave, 5 quedas): no mundo que a obra
+  escreve, 0 de 7.293 colunas do núcleo e 0 de 3.383 de monte diferentes da conta. A prova (pelo topo do plano): 36, as 36 lajes soltas.
+- **Os fluidos pela pegada** (o mesmo teste): a pegada de 5.553 a 10.852 colunas por queda (de 12 a 27 lotes golpeados, de 907 a 2.083
+  células do avião); toda célula do avião dentro dela; dos 4 fluidos de prova, os 2 da queda (no ar acima do piso, encostado de lado) na
+  queda e os 2 naturais (7 abaixo do piso, longe) à parte. A prova (a caixa inteira, a regra de antes): os 4 na queda.
+- **Os apoios pelo desenho** e **a câmera com a linha livre**: no [[05-ferramentas-de-teste]] e no [[13-os-avioes]].
 
 ## Medido
 

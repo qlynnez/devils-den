@@ -53,7 +53,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <li>o MONTE fora dos lotes (a zona MONTE: o alto que caiu para a frente, o arrasado que transborda, a saída do rasgo; o de dentro do lote
  * golpeado é do Arquiteto, a parte b): a altura é a do Plano.monte (os blocos inteiros e a laje de entulho no meio bloco que sobra, como o
  * monte do desabamento: Construcao.monteNaRua), em cima da SUPERFÍCIE da coluna pela conta (a regra da Estrada: a pista, a laje da
- * calçada e do canteiro, o chão da planta fora da rua), nunca a do mundo; o vão debaixo da base (o buraco da pista) enche com a terra;</li>
+ * calçada e do canteiro, o chão da planta fora da rua), nunca a do mundo; o vão debaixo da base (o buraco da pista) enche com a terra, e
+ * tudo da base para cima sai antes dos pedaços, pelo mesmo laço próprio do núcleo (11/10/2026, a primeira rodada no jogo: a árvore morta
+ * do terreno de pé no chão que a terraplenagem não mexe, o monte do desabamento do prédio ao lado e o entulho das explosões ficavam por
+ * cima do monte, 1 a 2 acima da conta);</li>
  * <li>o CHÃO QUEIMADO fora do núcleo e dos montes (a crítica, 8): as colunas a até o raio do fogo (o Plano.noFogo, com a beira pelo
  * ruído) abertas para o céu fora dos prédios de pé, na altura da conta e nunca a do heightmap (o braço do poste do vizinho muda o heightmap
  * conforme a ordem dos chunks). Quem queima decide a FAIXA, pela conta, nunca o formato do bloco (⛑ a revisão de 10/10/2026: pelo formato,
@@ -146,6 +149,20 @@ public final class ObrasDaQueda {
 	 * último pedaço; na queimada, o bloco que queima) e as faixas na ordem de escrita.
 	 */
 	public record Coluna(int x, int z, Tipo tipo, int topo, List<Faixa> faixas) {
+		/**
+		 * O ALTO da coluna: o y do bloco de cima que a obra deixa (o topo; no núcleo com a laje solta da beira, a laje em cima dele). O
+		 * no_mundo do /dd metropole queda contar confere o mundo por aqui (11/10/2026: ele conferia o núcleo pelo topo, e a laje solta da
+		 * beira, posta pela obra, contava como o núcleo 1 acima da conta).
+		 */
+		public int alto() {
+			int a = this.topo;
+			for (Faixa f : this.faixas) {
+				if (f.material() == Material.LAJE_RACHADA) {
+					a = Math.max(a, f.y0());
+				}
+			}
+			return a;
+		}
 	}
 
 	/** As obras de um chunk (as colunas na ordem das linhas: z, depois x). */
@@ -167,10 +184,11 @@ public final class ObrasDaQueda {
 	 * segura o bloco, e o caído do vizinho deixa o mundo pela ordem dos chunks), IDADE_COM_RUIDO (as bordas da idade pelo ruído; desligada,
 	 * os trechos de 8 cortados no eixo) e BORDA_DO_RASTRO (as pontas do rastro desfiadas e a beira dele pela metade; desligada, o retângulo).
 	 * Desde a segunda revisão (10/10/2026): QUINTAL_ABERTO (o quintal aberto do lote de pé queima, pelo Volume; desligada, o lote de pé fica
-	 * inteiro sem fogo, e o chão de fora queima em riscos até a divisa).
+	 * inteiro sem fogo, e o chão de fora queima em riscos até a divisa). Desde a primeira rodada no jogo (11/10/2026): MONTE_LIMPO (a coluna
+	 * do monte limpa da base para cima antes dos pedaços; desligada, o que estava em cima fica: a árvore morta, o monte do desabamento).
 	 */
 	public enum Regra { LIMPAR_ACIMA, MONTE_FORA_DOS_LOTES, MOBILIARIO, LOTES_ABERTOS, QUEIMA_PELA_FAIXA, PECAS_DA_ESTRADA, IDADE_COM_RUIDO,
-		BORDA_DO_RASTRO, QUINTAL_ABERTO }
+		BORDA_DO_RASTRO, QUINTAL_ABERTO, MONTE_LIMPO }
 
 	private ObrasDaQueda() {
 	}
@@ -351,7 +369,7 @@ public final class ObrasDaQueda {
 				Predio lote = loteEm(lotes, x, z);
 				if (zona == Zona.MONTE) {
 					if (lote == null || desligadas.contains(Regra.MONTE_FORA_DOS_LOTES)) {
-						colunas.add(monte(q, planta, ruas, greide, desgaste, povoados, lote, x, z));
+						colunas.add(monte(q, planta, ruas, greide, desgaste, povoados, lote, x, z, desligadas));
 					}
 					continue;
 				}
@@ -566,15 +584,23 @@ public final class ObrasDaQueda {
 		return povoados.dado(q.semente() ^ chave(x, z) * 0x632BE59BD9B4E019L, 0, C_RASTRO) < chance;
 	}
 
-	/** Uma coluna de monte: os pedaços em cima da superfície pela conta, a laje no meio bloco que sobra, o vão de baixo enchido. */
+	/**
+	 * Uma coluna de monte: os pedaços em cima da superfície pela conta, a laje no meio bloco que sobra, o vão de baixo enchido e, antes dos
+	 * pedaços, tudo da base para cima tirado (Regra.MONTE_LIMPO: a coluna acaba no topo da conta, como a do núcleo).
+	 */
 	private static Coluna monte(Plano q, PlantaDaMetropole planta, List<Trecho> ruas, Greide greide, Desgaste desgaste, Povoados povoados,
-			Predio lote, int x, int z) {
+			Predio lote, int x, int z, Set<Regra> desligadas) {
 		double h = q.monte(x, z);
 		int n = (int) Math.floor(h);
 		boolean laje = h - n >= 0.5;
 		int base = (int) Math.floor(superficie(planta, ruas, greide, desgaste, lote, x, z));
-		List<Faixa> faixas = new ArrayList<>(n + 2);
+		List<Faixa> faixas = new ArrayList<>(n + 3);
 		faixas.add(new Faixa(base - 1, base - 1, Material.ENCHER, 0));
+		if (!desligadas.contains(Regra.MONTE_LIMPO)) {
+			// o que estava em cima da superfície sai (a árvore morta do terreno, o monte do desabamento, o entulho das explosões, a laje da
+			// calçada): o laço próprio, como no núcleo (a crítica, 16: nada do limparAcima nem do derrubar)
+			faixas.add(new Faixa(base, base, Material.LIMPAR_ACIMA, 0));
+		}
 		double[] rumo = q.rumoDoDeslize();
 		int eixo = Math.abs(rumo[0]) >= Math.abs(rumo[1]) ? 0 : 2;
 		for (int k = 0; k < n; k++) {

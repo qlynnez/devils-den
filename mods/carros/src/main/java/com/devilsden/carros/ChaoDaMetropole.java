@@ -34,7 +34,10 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * <li>na RUA (a pista e a calçada da planta, pelo Leito das Ruínas, a mesma regra da Estrada), só onde o topo é de bloco inteiro em
  * qualquer bioma: a pista sem a laje de meio bloco (o greide com a fração abaixo de meio) e sem o monte de areia da cobertura, a calçada
  * sem a placa (a quebrada) ou inteira (no greide de meio bloco); nunca no trecho destruído, no monte de um prédio desabado, no piso do
- * mobiliário, perto de uma explosão, no canteiro, no empate de duas ruas;</li>
+ * mobiliário, perto de uma explosão, no canteiro, no empate de duas ruas; o BURACO DA PISTA (desde 11/10/2026, a primeira rodada no
+ * jogo) é o obstáculo com o alto 1 abaixo do asfalto (o fundo do buraco: o Estrada.pista põe nele o piso.buraco, o AR em todo bioma
+ * menos o arenoso, a areia, e a conta não sabe o bioma): nenhuma célula nele, e a face de baixo que passa por cima dele fica 1 acima do
+ * fundo, além do VAO_DA_PECA (o carro jogado com duas colunas em cima do buraco ficava pendurado 2 acima do fundo dele);</li>
  * <li>nunca num monte da queda (a zona MONTE: a parte c põe o bloco só em chão firme, e a altura dele não é só da conta), na praça, nas
  * reservas do metrô, além do raio − 24 nem no pedaço de pé das rodovias (a máscara).</li>
  * </ul>
@@ -95,17 +98,24 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 
 	/** O chão conta a laje solta da beira do núcleo (QuedaNaMetropole.Plano.lajeSolta; falso só na prova: a Regra LAJE_NA_BEIRA). */
 	private final boolean comLajeSolta;
+	/** O buraco da pista é o obstáculo no fundo dele (falso só na prova: a Regra BURACO_ABERTO; o chão de antes, o asfalto inteiro). */
+	private final boolean buracoAberto;
 
 	ChaoDaMetropole(PlantaDaMetropole planta, QuedaNaMetropole.Plano q, Rodovias r) {
 		this(planta, q, r, true);
 	}
 
 	ChaoDaMetropole(PlantaDaMetropole planta, QuedaNaMetropole.Plano q, Rodovias r, boolean comLajeSolta) {
+		this(planta, q, r, comLajeSolta, true);
+	}
+
+	ChaoDaMetropole(PlantaDaMetropole planta, QuedaNaMetropole.Plano q, Rodovias r, boolean comLajeSolta, boolean buracoAberto) {
 		super(planta.chaoDaPlanta(planta.metropole().x(), planta.metropole().z()));
 		this.planta = planta;
 		this.q = q;
 		this.r = r;
 		this.comLajeSolta = comLajeSolta;
+		this.buracoAberto = buracoAberto;
 		this.greide = r.greide();
 		this.desgaste = r.desgaste();
 		this.meio = planta.chaoDaPlanta(planta.metropole().x(), planta.metropole().z());
@@ -223,9 +233,15 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 			int y = this.topoDoDesenho(p, x, z, Integer.MAX_VALUE);
 			return y == Integer.MIN_VALUE || y > p.piso() + ALTO_DO_PISO ? obstaculo(this.alturaDoDesenho(p, x, z)) : new int[] {y, y};
 		}
-		int meios = this.topoDaRuaEmMeios(x, z);
+		boolean[] buraco = new boolean[1];
+		int meios = this.topoDaRuaEmMeios(x, z, buraco);
 		if (meios == Integer.MIN_VALUE) {
 			return obstaculo(this.tetoDaRua(x, z));
+		}
+		if (buraco[0] && this.buracoAberto) {
+			// o buraco da pista: o ar no asfalto (fora do arenoso, a areia; a conta não sabe o bioma): nenhuma célula nele, o alto do obstáculo
+			// no fundo dele (a face de baixo que passa por cima fica 1 acima, além do VAO_DA_PECA), e o desenho alto passa por cima
+			return obstaculo(Math.floorDiv(meios, 2) - 1);
 		}
 		int y = Math.floorDiv(meios, 2);
 		return (meios & 1) == 1 ? new int[] {y - 1, y} : new int[] {y, y};
@@ -327,6 +343,11 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 	 * mobiliário e perto de uma explosão.
 	 */
 	int topoDaRuaEmMeios(int x, int z) {
+		return this.topoDaRuaEmMeios(x, z, new boolean[1]);
+	}
+
+	/** O mesmo, dizendo em 'buraco[0]' se a coluna é um BURACO DA PISTA (o asfalto no y dela é o piso.buraco do Estrada.pista). */
+	int topoDaRuaEmMeios(int x, int z, boolean[] buraco) {
 		List<Trecho> perto = this.ruas.getOrDefault(chave(Math.floorDiv(x, QUADRO), Math.floorDiv(z, QUADRO)), List.of());
 		Leito l = Leito.em(perto, x, z);
 		if (l == null) {
@@ -368,7 +389,10 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 						return Integer.MIN_VALUE;
 					}
 					meios = 2 * h;
-				} else if (this.desgaste.buraco(x, z) || Math.abs(l.lado()) > t.via().meiaPista - 0.9 && this.desgaste.ruido(x, z, 3.0, 9) < 0.3) {
+				} else if (this.desgaste.buraco(x, z)) {
+					meios = 2 * h;
+					buraco[0] = true;
+				} else if (Math.abs(l.lado()) > t.via().meiaPista - 0.9 && this.desgaste.ruido(x, z, 3.0, 9) < 0.3) {
 					meios = 2 * h;
 				} else {
 					meios = meioBloco ? 2 * (h + 1) + 1 : 2 * h;

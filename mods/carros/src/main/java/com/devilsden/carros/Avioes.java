@@ -63,6 +63,11 @@ public final class Avioes {
 	public static final long SAL_ESCADA = 0xCA77_0017L;
 	/** A distância mínima entre as caixas de dois objetos (blocos): a do pátio (NoAeroporto.FOLGA). */
 	public static final double FOLGA = 0.3;
+	/**
+	 * O maior vão debaixo da face de baixo de uma peça (blocos: o contrato das cenas, CenasDosAvioes.VAO_DA_PECA), para quem confere o mundo
+	 * pelo desenho (o no_mundo do /dd metropole queda contar, 11/10/2026).
+	 */
+	public static final double VAO_DA_PECA = CenasDosAvioes.VAO_DA_PECA;
 
 	// ---------------------------------------------------------------------------- as chances (proposta do agente; o plano, 5)
 	/** A lotação das posições (sorteada uma vez por aeroporto): de 20 a 85% no regional, de 30 a 95% no internacional. */
@@ -345,6 +350,16 @@ public final class Avioes {
 		return calcular(p, 0, null, true);
 	}
 
+	/**
+	 * Os pontos do DESENHO dos carros no mundo ({x, y, z} seguidos num vetor só; CenasDosAvioes.desenho): o que o jogador vê, pelo qual as
+	 * cenas apoiam cada objeto no chão (o assento pelo desenho). O no_mundo do /dd metropole queda contar confere os apoios por aqui
+	 * (11/10/2026: pelas células, a peça encostada na laje de meio bloco ficava com a célula de baixo vazia, e o vão de 1 bloco era só a
+	 * célula).
+	 */
+	public static double[] desenhoNoMundo(List<Carro> carros) {
+		return CenasDosAvioes.desenho(carros, true);
+	}
+
 	/** Esquece o que foi guardado (os testes da ordem dos chunks e o fim de cada classe de teste). */
 	static void esquecer() {
 		GUARDADOS.clear();
@@ -384,6 +399,12 @@ public final class Avioes {
 		 * no aeroporto, no ermo e na pista de terra; a queda na metrópole põe o teto dela (QuedasNaMetropole.TOMBOS_NO_LUGAR: o custo).
 		 */
 		int tombosDoLugar = Integer.MAX_VALUE;
+		/**
+		 * A PEÇA APOIADA (11/10/2026, a primeira rodada no jogo da queda na metrópole): a peça solta só fica com o centro de massa em cima do
+		 * que encosta no chão (CenasDosAvioes.apoiadaNoChao, a regra da seção solta). Só a queda na metrópole a liga
+		 * (QuedasNaMetropole.Regra.PECA_APOIADA): o aeroporto, o ermo e a pista de terra ficam como estão.
+		 */
+		boolean pecaApoiada;
 
 		Mesa(PlantaDoAeroporto p, long mundo, Function<Predio, Volume> volumes) {
 			this.p = p;

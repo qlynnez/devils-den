@@ -17,9 +17,13 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * terreno para cima"). Um grupo de 1 a 3 PLACAS finas e inclinadas saindo do chão: cada uma é uma
  * lâmina larga num sentido e fina no outro, que sobe tombando para um lado e afina até a ponta.
  *
- * Tudo cabe a até 14 blocos da origem: dentro do limite que uma feature pode mexer.
+ * Tudo cabe a até 14 blocos da origem: dentro do limite que uma feature pode mexer. Por isso ele passa para os chunks vizinhos, e o
+ * que encosta no TERRENO RESERVADO (o chão aplainado das metrópoles: TerrenoReservado) não nasce, inteiro (11/10/2026).
  */
 public class EspinhoDeRocha extends Feature<NoneFeatureConfiguration> {
+	/** O mais longe da origem que uma placa chega (blocos: a base a 3, o tombo até 0,7 × 10 e a meia largura mais 1). */
+	public static final int ALCANCE = 14;
+
 	public EspinhoDeRocha(Codec<NoneFeatureConfiguration> codec) {
 		super(codec);
 	}
@@ -29,6 +33,10 @@ public class EspinhoDeRocha extends Feature<NoneFeatureConfiguration> {
 		WorldGenLevel level = ctx.level();
 		BlockPos origem = ctx.origin();
 		RandomSource sorte = ctx.random();
+		// o grupo inteiro longe do terreno reservado (até ALCANCE da origem), senão nenhuma placa (TerrenoReservado)
+		if (TerrenoReservado.reservado(level, origem.getX() - ALCANCE, origem.getZ() - ALCANCE, origem.getX() + ALCANCE, origem.getZ() + ALCANCE)) {
+			return false;
+		}
 		// Todas as placas do grupo tombam mais ou menos para o mesmo lado: a mesma "colisão".
 		float rumo = sorte.nextFloat() * Mth.TWO_PI;
 		int placas = 1 + sorte.nextInt(3);

@@ -83,7 +83,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  *    prova do lote trocado); 7c, a idade e o rastro sem cara de padrão (as provas: IDADE_COM_RUIDO e BORDA_DO_RASTRO); e a guarda do
  *    escritor no fonte (a crítica, 16: o laço próprio, o heightmap só no LIMPAR_ACIMA, só a própria coluna; a prova: o fonte trocado);
  *    no 1, também o chão queimado no mundo simulado (a prova: a peça da estrada segurando o bloco) e o prédio de madeira encostado no
- *    núcleo (a prova: o "derrubar" da Estrada);
+ *    núcleo (a prova: o "derrubar" da Estrada); desde a primeira rodada no jogo (11/10/2026), 7d, o monte acaba no topo da conta com o
+ *    tronco e o monte do desabamento em cima da superfície (a prova: MONTE_LIMPO);
  * 8. nenhuma meia árvore: as árvores do canteiro no núcleo, nos montes e nas zonas saem inteiras, ficam no toco ou inteiras; a prova: a
  *    árvore sem ler a queda (o tronco furando o monte);
  * 9. o custo por chunk (o plano, 4.9: 1 ms a mais) e o da sinalização da cidade (+ 20%); a prova: a primeira medida fixa o número.
@@ -1912,6 +1913,16 @@ class ObrasDaQuedaTest {
 						w.queimadas.put(List.of(c.x(), f.y0(), c.z()), tom);
 						continue;
 					}
+					if (c.tipo() == Tipo.MONTE) {
+						// o monte limpa da base para cima antes dos pedaços (MONTE_LIMPO, 11/10/2026): a peça da estrada do vizinho que estivesse
+						// ali sai (a pegada do poste nunca encosta num monte: nenhuma, medido)
+						for (Faixa f : c.faixas()) {
+							if (f.material() == ObrasDaQueda.Material.LIMPAR_ACIMA) {
+								w.pecas.keySet().removeIf(l -> l.get(0) == c.x() && l.get(2) == c.z() && l.get(1) >= f.y0());
+							}
+						}
+						continue;
+					}
 					if (c.tipo() != Tipo.NUCLEO) {
 						continue;
 					}
@@ -2302,6 +2313,60 @@ class ObrasDaQuedaTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a prova dos montes (sem a regra do lote, 20 quedas): %d colunas de monte num lote%n", emLote);
 		assertTrue(emLote > 0, "a prova dos montes não pega");
+	}
+
+	/**
+	 * 7d. O MONTE ACABA NO TOPO DA CONTA (11/10/2026, a primeira rodada no jogo: o no_mundo achou o topo do monte 1 a 2 acima da conta em 7 de
+	 * 1.292 colunas da queda pela grade e 6 de 105 da pela avenida: o tronco da árvore morta do terreno de pé no chão que a terraplenagem não
+	 * mexe, debaixo da laje de entulho que não o troca, e o monte do desabamento do prédio ao lado, com a laje de entulho em cima dos pedaços
+	 * da queda): a coluna simulada com o que pode estar em cima da superfície antes da obra (3 blocos de tronco numa coluna; 2 de entulho e a
+	 * laje na outra), com as faixas da obra, acaba no topo da coluna. A prova: a obra sem limpar o monte (MONTE_LIMPO desligada).
+	 */
+	@Test
+	void oMonteAcabaNoTopo() {
+		long[] agora = montesSimulados(Set.of());
+		long[] antes = montesSimulados(Set.of(ObrasDaQueda.Regra.MONTE_LIMPO));
+		System.out.printf(Locale.ROOT, "[medida] o monte acaba no topo (20 quedas, o tronco e o monte do desabamento em cima da superfície): %d de %d colunas "
+				+ "fora do topo; a prova (sem limpar o monte), %d de %d%n", agora[1], agora[0], antes[1], antes[0]);
+		assertTrue(agora[0] > 1000, "poucos montes: " + agora[0]);
+		assertEquals(0, agora[1], "o monte não acaba no topo da conta");
+		assertTrue(antes[1] > 0, "a prova do monte limpo não pega");
+	}
+
+	/** As colunas de monte das 20 primeiras quedas simuladas com o lixo em cima: {as colunas, as que acabam fora do topo da obra}. */
+	static long[] montesSimulados(Set<ObrasDaQueda.Regra> desligadas) {
+		long colunas = 0;
+		long fora = 0;
+		for (Caso caso : M.casos.subList(0, 20)) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
+			Plano q = planta.queda();
+			Function<Predio, Volume> desenhos = volumes(planta);
+			for (long k : q.chunks()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), desenhos, (int) (k >> 32) * 16, (int) k * 16,
+						desligadas).colunas()) {
+					if (c.tipo() != Tipo.MONTE) {
+						continue;
+					}
+					List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, c.x() & ~15, c.z() & ~15);
+					Simulada s = Simulada.antes(planta, ruas, r.greide(), r.desgaste(), null, c.x(), c.z(), List.of(q), Set.of());
+					int sup = s.alto();
+					if (((c.x() + c.z()) & 1) == 0) {
+						for (int y = sup + 1; y <= sup + 3; y++) {
+							s.por(y, 'T');
+						}
+					} else {
+						s.por(sup + 1, 'S');
+						s.por(sup + 2, 'S');
+						s.por(sup + 3, 'L');
+					}
+					s.aplicar(c);
+					colunas++;
+					fora += s.alto() != c.alto() ? 1 : 0;
+				}
+			}
+		}
+		return new long[] {colunas, fora};
 	}
 
 	/**

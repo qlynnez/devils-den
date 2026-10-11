@@ -1,6 +1,6 @@
 ---
 title: Os aviões — o mod Carros (M4A2): a base (a seção, a montagem, o dono da célula, o desenho), a fatia vertical (o jato_medio), as outras cinco famílias, os aviões nos aeroportos e a integração; os aviões caídos fora dos aeroportos (M4A2f) e os teco-tecos das pistas de terra (M4A2g)
-atualizado: 10/10/2026
+atualizado: 11/10/2026
 cobre: mods/carros, as seções de avião (a Categoria.AVIAO do TipoDeCarro: as caixas explícitas, o raio, a escala, a variante da pintura 2; a Postura sem o assento; Pegada.celulasComRaios e raios), a família (FamiliaDeAviao, FamiliasDeAviao, FamiliaJatoMedio gerada), a montagem (Montagem: as partes, a pose do grupo, o dono de cada célula, o queSaem do desmontar), PoseNosApoios (as guardas, o centro de massa, o tombo), DesenhoDoModelo, CaixaAlta, AmassadoDoAviao, PinturasDeAviao, FacesDoModelo, o Estacionar.Grupo e o colocar público, a CarroBlockEntity com o grupo, o ParteDoCarro com o dono, o client (CarroRenderer: a distância do avião, a guarda, a luz do grupo, as variantes; ModeloDoCarro: as faces nulas e os grupos que faltam; ModelosDosCarros: as variantes), a GuardaDoQuadro das Ruínas usada pelos aviões, os stubs da PlantaDoAeroporto (Acidente, acidentes, Onde.AVIACAO_GERAL), o lab (lab/veiculos/_aviao.py, lab/veiculos/aviao_jm_*.py, lab/amassados.py FORMAS_AVIAO, lab/tipos_java.py --familia, lab/previa_carros.py --montado), os testes AvioesBaseTest e VitrineDosAvioesTest, a vitrine /dd aviao (VitrineDosAvioes) e os roteiros m4a2a-fatia e m4a2a-ferrugem; desde 08/10/2026, o DESGASTE refeito (o dono: "Mais fina e menos": lab/veiculos/_aviao.py, desgaste, GRAUS, RegraDoDesgaste; a camada 4, o <tipo>_ferrugem_4.png em meia resolução; PinturasDeAviao.DESTROCO, QUEIMADO, tinta, camada e queimada; o CarroRenderer tingindo as camadas 4 e 5), a fuligem do queimado com a regra dela (a revisão: a camada 5, o <tipo>_ferrugem_5.png em um quarto da resolução; lab/veiculos/_aviao.py, fuligem, plumas, camada_do_queimado, reduzir) e o tonel em degraus fora do código (o dono escolheu as placas); desde a integração do M4A2 (08/10/2026), as seis famílias juntas: os apoios das rodas de toda família (FamiliaDeAviao.RODAS, apoiosDeRodas, deBequilha) e o contrato da pose (PoseNosApoios), o D1 de cada família, o intermunicipal nas cenas (a pintura particular, as variações, o coerente), o capotado e as peças dos pequenos, a escada embutida nas cenas (Avioes.SAL_ESCADA), a caixa livre do escorregador e da escada (CenasDosAvioes.semCaixa, caixasDasPosicoes), as tentativas da taxiway (Avioes.tentativas), a memória dos testes do mod Carros (o @AfterAll das classes e o maxHeapSize do mods/carros/build.gradle), as leituras sem o CRLF e o roteiro m4a2-integracao; desde 09/10/2026, os aviões caídos fora dos aeroportos do M4A2f (Quedas, CenasDasQuedas, ChaoDasQuedas; o construtor sem a planta do ChaoDosAvioes e a Mesa de fora do aeroporto; o Quedas.perto no Estacionar; o QuedasTest; o IrNaQueda do devilsden_dev e o roteiro m4a2f-quedas) e os teco-tecos das pistas de terra do M4A2g (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerra.somar no Estacionar; o NasPistasDeTerraTest; o IrNaPista do devilsden_dev e o roteiro m4a2g-pistas); a integração das duas (09/10/2026: o sal das pistas, NasPistasDeTerra.SAL_PISTAS 0xCA77_0022, e o osSaisDosAvioesNaoSeRepetem; as câmeras novas, a queimada do aviao ir e o amarrado, o nariz_no_chao, o capotado e a vazia do pista ir; o roteiro m4a2-fg); a regra dos assentos das quedas (09/10/2026: o QuedasTest no chão de relevo, o RelevoDeMentira das Ruínas pelo testImplementation do carros/build.gradle; o roteiro m4a2-fg refeito); o teto do campo das quedas das Ruínas (09/10/2026: o QuedasTest também no relevo serrilhado, com as medidas do chão cru que o plano pede; o roteiro m4a2-fg no teste_m4u); as seções soltas deitadas e o contorno irregular do assento das Ruínas (09/10/2026, as fotos do jogo no teste_m4u: CenasDosAvioes.FormaDaSolta, forma, inclinacao, INCLINACAO_MAXIMA, ASA_INTEIRA e o giroDaSolta pela forma da seção; o asSecoesSoltasFicamDeitadas do QuedasTest); a revisão do mesmo dia (a deriva em T e a roliça com hastes, pelo desenho da seção: FormaDaSolta.EM_T e COM_HASTES, as constantes EM_T e COM_HASTES, desenhoDeitado, medidas e o giroDaSolta com o acabamento; no QuedasTest, a altura de lado contra a deitada, ALTURA_DE_LADO, FOLGA_DE_LADO, alturaDoDesenho, alturaDeitada, rolado e provaDeLado, e o PIOR_CHUNK_COM_O_PLANO de 950); a segunda revisão do mesmo dia (a seção solta acomodada: CenasDosAvioes.acomodada, centroDeMassa, ENCOSTA, TOMBOS, casca, maisPerto, area, apoiadaNoChao, APOIO_NO_CHAO, a secaoSolta com o acomodar e o solto sem ele, a metade de uma seção do partido sem apoio como seção solta, o vidro e a chave do desenho guardado, chave e o centro de massa guardado; Carro.comGiro; no QuedasTest, o apoio num chão plano, apoio, foraDoApoio, centroDeMassa, cascaDoApoio, foraDaCasca, pose, APOIO, FORA_DO_APOIO, provaDoApoio, estragada e foraNoChaoDeVerdade (desde a terceira revisão, apoioNoChao), a deriva em T tombada, e o PIOR_CHUNK_COM_O_PLANO de volta a 800); a terceira revisão do mesmo dia (a seção solta apoiada no chão de verdade: CenasDosAvioes.acomodadaNoChao, eixoDoTombo, primeiroToque, noChaoDoLugar, acomodadaDeitada, cabeSolta, rotacao e comRotacao, a secaoSolta com o tombo no degrau e os lugares do vão, as recusas secao_solta_no_degrau, secao_solta_no_vao e secao_solta_inclinada; no QuedasTest, o apoio no chão de verdade, apoioNoChao, area, soltasNoChao, assentada, pairado, a estragada posta no chão e provaDoDegrau)
 ---
 
@@ -2233,5 +2233,49 @@ agente). As do plano, dos prédios e do chão estão no [[08-cidades-e-estradas]
   ⚑ proposta do agente, as fotos decidem.
 - **A laje solta só na pista** (⚑ proposta do agente, a revisão da integração): o asfalto rachado solto só em cima do asfalto rachado,
   e nunca no queimado (não há laje queimada: bloco novo, pergunta ao dono); 17,5% das beiras na pista.
+
+## A primeira rodada no jogo da queda na metrópole (11/10/2026: o que o no_mundo achou no avião)
+A rodada m4a2h (os mundos teste_m4a2h e teste_m4a2h_todas, a semente 20261003; o roteiro e as outras anomalias, no
+[[08-cidades-e-estradas]], "A primeira rodada no jogo") achou no "no_mundo" do `/dd metropole queda contar`, em cada queda, 1 ou 2 peças
+com o vão de 1 bloco debaixo delas, 1 ou 2 colunas da face de baixo penduradas (o vão de 2) e, no mergulho, a cauda que a câmera não
+achava ("a cena pôs null"). A causa de cada uma, lida no mundo salvo (um leitor de Anvil em Python) e no código, e o que mudou (cada
+regra desligada só na prova: `QuedasNaMetropole.Regra`):
+- **A peça com o vão de 1 bloco** (a cidade A, a peça de 3 × 4 em (-17.236, 8.201): as células a 60, o asfalto a 58, o 59 vazio): a
+  rua de greide de meio bloco tem a laje (ou a faixa de pedestre de meio bloco) até uma estação e o asfalto inteiro depois dela; a peça
+  encostou pela BEIRA do desenho na faixa de pedestre a 59,5, numa coluna onde ela não tem célula (a célula só fica onde a caixa da
+  colisão tem meio bloco ou mais: a `Pegada`), e o resto ficou 0,5 acima do asfalto, dentro do contrato das cenas (o vão debaixo da face
+  até 0,85: `CenasDosAvioes.VAO_DA_PECA`); as células todas no bloco de cima, e o no_mundo, que contava pelas células, achou o vão de 1
+  em todas as colunas. Agora a PEÇA APOIADA (`Regra.PECA_APOIADA`, `Mesa.pecaApoiada`, só na queda na metrópole: o aeroporto, o ermo e a
+  pista de terra ficam como estão): a peça solta só fica com o centro de massa em cima do que encosta no chão (o `apoiadaNoChao`, a
+  regra da seção solta); senão tenta o lugar ao lado. O carro jogado fica como está (com a regra, a volta dos varridos caía de ~40% para
+  ~29%, abaixo da trava; o vão de 1 bloco do jogo era só das peças). E o no_mundo conta os apoios pelo DESENHO (o ponto mais baixo de
+  cada coluna contra a superfície do mundo, a laje contando meio), com as células à parte ([[05-ferramentas-de-teste]]).
+- **As colunas penduradas da face de baixo**: na cidade A, o carro jogado em (-17.221, 8.253) com duas colunas sobre um BURACO DA PISTA
+  (o `Estrada.pista` põe no buraco o `piso.buraco`: o AR em todo bioma menos o arenoso, a areia; o chão do mod Carros contava o asfalto
+  inteiro, e o carro, apoiado na laje da calçada ao lado, ficou 2 acima do fundo do buraco). Agora o BURACO ABERTO
+  (`Regra.BURACO_ABERTO`, o `ChaoDaMetropole`): o buraco é o obstáculo com o alto no fundo dele (nenhuma célula nele, e a face de baixo
+  que passa por cima fica 1 acima do fundo, além do VAO_DA_PECA). As outras (pela avenida, a peça na beira do sulco; no mergulho, a seção
+  na tigela em degraus) eram da conta pelas células (a coluna da célula de baixo com o desenho mais de meio bloco acima do ponto mais
+  baixo dele): pelo desenho, no contrato.
+- **A cauda do mergulho** ("a cena pôs null"): o mergulho (o nariz cravado, o que caiu do céu) e a saída (o destroçado) põem o avião
+  pelas cenas do ermo (o `CenasDasQuedas`, o `CenasDosAvioes`), que não anotam onde ficou cada seção; o mergulho da rodada pôs 6 seções e
+  nenhuma Posta, e a medida da cauda ficou vazia. Agora as POSTAS DO MERGULHO (`Regra.POSTAS_DO_MERGULHO`, `CenaDaCidade.postasDaMesa`):
+  as seções que entram na mesa pela cena do ermo são anotadas pelo papel (o da ficha, pela ordem da seção: o nariz, o tonel da asa, a
+  fuselagem, a cauda, a asa, o motor), e a cauda que ficou é a de pé no caiu do céu e a deitada no cravado e no destroçado (eles não dizem a
+  pose).
+
+### Medido (na conta, 11/10/2026: o QuedasNaMetropoleTest, o mundo 11 das Ruínas com a chave, 115 quedas)
+- **A peça apoiada** (`aPecaApoiada`, novo): 0 de 1.549 peças soltas sem o centro de massa em cima do que encosta no chão do
+  contrato (os jogados, a medida: 53 sem). A prova (a regra desligada, 10 quedas refeitas): 52 de 191.
+- **O buraco da pista** (`oBuracoDaPista`, novo; e o contrato, com o fundo do buraco como o chão): 0 colunas de células do avião e
+  dos jogados num buraco fora do núcleo e dos montes, nas 115 quedas. A prova (o chão de antes, 10 quedas refeitas): 19.
+- **As seções anotadas** (`oMergulhoAnotaAsSecoes`, novo): 644 seções nas 115 quedas (21 mergulhos, 17 com seções), nenhuma sem a
+  Posta; 61 quedas com a seção da cauda, nenhuma sem a cauda nas medidas. A prova (a regra desligada, 5 mergulhos refeitos): 20 seções
+  sem a Posta.
+- **Os jogados** (`osJogados`): dos 388 tirados, 268 varridos, 105 voltam (39,2%; a trava, 35%: com a peça apoiada também nos
+  jogados, a primeira versão desta rodada, 77, 28,7%, e 249 recusas "jogado_sem_apoio_no_chao").
+- **O contrato** (`oContratoDoAviaoNaCidade`): 115 quedas (110 com seções), 2.298 objetos, nenhum problema, com o fundo do buraco da
+  pista como o chão dele (a primeira versão, com o buraco como a coluna que a conta não sabe, achou 4 faces de peças do mergulho sobre um
+  buraco: o buraco é agora o obstáculo no fundo dele); o custo, a primeira conta 141 ms de CPU na mediana (p90 250; a trava, 300).
 
 Vizinhos: [[00-mapa]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[05-ferramentas-de-teste]] · [[../aprendizados/a-mancha-grande-vira-pele-de-onca]]   Origem: [[transportes-m4a1]] · [[ajustes-antes-do-m4a2]] · [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]]

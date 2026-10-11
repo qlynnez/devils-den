@@ -343,10 +343,16 @@ public final class QuedasNaMetropole {
 	 * antes: deitada no chão do sulco, pelo uDaCauda, e o leito que a parte b abriu fica vazio) e PRESA (a cena tenta a presa; desligada SÓ na
 	 * prova da deitada no leito: a presa que não coube, em toda queda que a pede). Desde a revisão da revisão (11/10/2026): SOBRA_DO_LEITO
 	 * (a seção do grupo da cauda sem lugar plano no leito tenta o tombo no meio dele e, sem ele, vai ao chão do sulco pela deitada de sempre;
-	 * desligada, a conta de antes: com uma seção no leito, as outras somem do avião).
+	 * desligada, a conta de antes: com uma seção no leito, as outras somem do avião). Desde a primeira rodada no jogo (11/10/2026):
+	 * BURACO_ABERTO (o buraco da pista é o obstáculo no fundo dele: o ar do piso.buraco; desligada, o chão de antes, o asfalto inteiro, e o
+	 * carro jogado em cima do buraco fica pendurado), PECA_APOIADA (a peça solta com o centro de massa em cima do que encosta,
+	 * Mesa.pecaApoiada; desligada, a de antes: encostada só na beira da laje de meio bloco, o resto até 0,85 no ar; o carro jogado fica
+	 * como está: com a regra, um terço deles deixava de voltar, e o vão de 1 bloco do jogo era só das peças) e
+	 * POSTAS_DO_MERGULHO (as seções que a cena do ermo põe no mergulho e na saída anotadas pelo papel, a cauda inclusive; desligada, a de
+	 * antes: nenhuma, e a câmera da cauda dizia "a cena pôs null").
 	 */
 	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
-		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO }
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO, BURACO_ABERTO, PECA_APOIADA, POSTAS_DO_MERGULHO }
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -529,6 +535,15 @@ public final class QuedasNaMetropole {
 		GUARDADOS.clear();
 	}
 
+	/**
+	 * O CHÃO DA CENA da queda (o ChaoDaMetropole: a altura do topo de cada coluna, o y em que o desenho encosta; na coluna proibida, o alto do
+	 * obstáculo mais 1), para os testes do mod dev (o no_mundo pelo desenho, 11/10/2026).
+	 */
+	public static java.util.function.DoubleBinaryOperator chaoDaCena(PlantaDaMetropole planta, Rodovias r) {
+		ChaoDaMetropole c = new ChaoDaMetropole(planta, planta.queda(), r);
+		return (x, z) -> c.altura((int) Math.floor(x), (int) Math.floor(z));
+	}
+
 	// ================================================================================================== o filtro único
 
 	/**
@@ -599,7 +614,7 @@ public final class QuedasNaMetropole {
 		long t0 = System.nanoTime();
 		Map<String, Double> tempos = new TreeMap<>();
 		QuedaNaMetropole.Plano q = planta.queda();
-		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r, !desligadas.contains(Regra.LAJE_NA_BEIRA));
+		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r, !desligadas.contains(Regra.LAJE_NA_BEIRA), !desligadas.contains(Regra.BURACO_ABERTO));
 		long t = marcar(tempos, "chao", t0);
 		Aeroportos.Sitio sitio = r.aeroportos().aeroportos().sitio(planta.metropole());
 		boolean internacional = FamiliasInternacionais.JATO_LARGO.equals(q.familia())
@@ -607,6 +622,7 @@ public final class QuedasNaMetropole {
 		long semente = Povoados.mistura(q.semente() ^ SAL_CENA);
 		Mesa m = new Mesa(chao, semente, mundo, internacional, Avioes.corDaCidade(planta.metropole().semente()));
 		m.tombosDoLugar = TOMBOS_NO_LUGAR;
+		m.pecaApoiada = !desligadas.contains(Regra.PECA_APOIADA);
 		SplittableRandom rs = m.sorteio(SAL_CENA, 0);
 		long sementeDoAviao = rs.nextLong();
 		// o mergulho: a cauda de pé do plano é "o que caiu do céu" (a cauda para cima); as outras, o nariz cravado
@@ -2129,6 +2145,7 @@ public final class QuedasNaMetropole {
 			double cr = this.q.cratera();
 			this.pedidas = this.fi.partes.size();
 			Ficha fx = this.ficha(d[0], d[1]);
+			int antes = this.m.secoes.size();
 			boolean posto = false;
 			if (cravado) {
 				this.jeito = "cravado";
@@ -2149,8 +2166,52 @@ public final class QuedasNaMetropole {
 			if (!posto) {
 				return false;
 			}
+			this.postasDaMesa(antes, cravado ? PoseDaCauda.DEITADA : PoseDaCauda.DE_PE);
 			this.pecasDoAr();
 			return true;
+		}
+
+		/** O PAPEL NA CENA de uma seção pelo papel dela (o das Postas do rasante: o nariz, o tonel da asa, a fuselagem, a cauda, a asa, o motor). */
+		static String naCena(Papel p) {
+			return switch (p) {
+				case NARIZ -> "nariz";
+				case TONEL_ASA -> "tonel_da_asa";
+				case TONEL -> "fuselagem";
+				case CAUDA, DERIVA, PROFUNDOR -> "cauda";
+				case ASA_INT, ASA_EXT -> "asa";
+				case MOTOR -> "motor";
+			};
+		}
+
+		/**
+		 * AS POSTAS DA CENA DO ERMO (11/10/2026, a primeira rodada no jogo: o mergulho e a saída põem o avião pelas cenas do ermo, o
+		 * CenasDasQuedas e o CenasDosAvioes, que não anotavam onde ficou cada seção, e a câmera da cauda dizia "a cena pôs null" no mergulho
+		 * com a cauda no campo): as seções que entraram na mesa desde 'antes', cada uma pelo papel dela (o da ficha, pela ordem da seção), no
+		 * chão, sem o u (Regra.POSTAS_DO_MERGULHO). A cauda que ficou, se alguma seção dela foi posta: 'pose' (DE_PE no caiu do céu; DEITADA no
+		 * nariz cravado e no destroçado, que não dizem a pose).
+		 */
+		void postasDaMesa(int antes, PoseDaCauda pose) {
+			if (!this.liga(Regra.POSTAS_DO_MERGULHO)) {
+				return;
+			}
+			Map<Integer, Montagem.Parte> porOrdem = new HashMap<>();
+			for (Montagem.Parte p : this.fi.partes) {
+				porOrdem.putIfAbsent(p.ordem(), p);
+			}
+			boolean cauda = false;
+			for (int k = antes; k < this.m.secoes.size(); k++) {
+				Avioes.Secao s = this.m.secoes.get(k);
+				Montagem.Parte p = porOrdem.get(s.ordem());
+				if (p == null) {
+					continue;
+				}
+				String papel = naCena(p.secao().papel());
+				this.onde.add(new Posta(p.secao().papel(), papel, -1, Double.NaN, "chao", 0, p.secao().lado(), s.carro().x(), s.carro().z()));
+				cauda |= papel.equals("cauda");
+			}
+			if (cauda && this.caudaPosta == null) {
+				this.caudaPosta = pose;
+			}
 		}
 
 		/**
@@ -2250,9 +2311,11 @@ public final class QuedasNaMetropole {
 			double[] d = this.q.planejado();
 			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
 			this.pedidas = this.fi.partes.size();
+			int antes = this.m.secoes.size();
 			if (!this.cravadoNosBuracos(this.ficha(d[0], d[1]), fogo, 0)) {
 				return false;
 			}
+			this.postasDaMesa(antes, PoseDaCauda.DEITADA);
 			this.jeito = CRAVADO_SEM_O_RESTO;
 			this.pecasDoAr();
 			return true;
@@ -2308,11 +2371,13 @@ public final class QuedasNaMetropole {
 			double[] r = mergulho ? this.q.rumoDoVoo() : this.q.rumoDoDeslize();
 			double comp = Math.max(30, (this.q.sParada() - this.q.sToque()) * 1.15);
 			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : null;
+			int antes = this.m.secoes.size();
 			for (int v = 0; v < VEZES_DA_SAIDA; v++) {
 				// no mergulho, o "atingido" (o campo em volta da cratera, como o da fileira de crateras da pista); nos rasantes, de T a S
 				if (mergulho ? CenasDosAvioes.destrocado(this.m, this.fi, t[0], t[2], 0, 0, this.q.cratera(), fogo, c, "destrocado_da_metropole", this.ordem)
 						: CenasDosAvioes.destrocado(this.m, this.fi, t[0], t[2], r[0], r[1], comp, fogo, c, "destrocado_da_metropole", this.ordem)) {
 					this.jeito = "destrocado_da_metropole";
+					this.postasDaMesa(antes, PoseDaCauda.DEITADA);
 					return true;
 				}
 			}
