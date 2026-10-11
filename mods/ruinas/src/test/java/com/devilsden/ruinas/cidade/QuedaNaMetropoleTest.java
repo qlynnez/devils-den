@@ -87,8 +87,10 @@ import com.devilsden.ruinas.povoado.Terminais;
  * revisão de 10/10/2026, também S: o lote aberto arrasado e S como lugar de peça, com a prova), pela avenida o deslize na avenida (a
  * crítica, 6, com a prova) e a crista entre as amostras do chão cru (a crítica, 4b, com a prova). Desde a segunda revisão (10/10/2026),
  * cada um com a prova: o motor que sai num prédio (D 3.2), o E sem armação como o arrasado da asa (a crítica, 1), os postes da rua pela
- * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. As medidas saem como [medida]
- * (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
+ * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. Desde a integração do M4A2h (10/10/2026), cada um com a
+ * prova: a silhueta legível e o fogo atrás do nariz; e, desde a revisão dela, o leito da cauda presa e a laje solta pelas regras do plano
+ * (oLeitoEALajeDoPlano, com a presa por família). As medidas saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "A queda de
+ * avião dentro da metrópole").
  */
 class QuedaNaMetropoleTest {
 	static final long[] SAIS = {11, 22, 33, 44, 55};
@@ -106,8 +108,11 @@ class QuedaNaMetropoleTest {
 	 * prédio inteiro, através dos grupos de τ: antes, contado só dentro de cada grupo, nenhum saía num prédio; os rasgos caíram de 1.088
 	 * para 703), o E sem armação é o arrasado da asa (a crítica, 1: 428 prédios) e a silhueta recalibrada (0,66 → 0,9: de 14,8 de volta a
 	 * 20,5% das quedas).
+	 * ⛑ 10/10/2026, a integração do M4A2h (era 0x81597FAAD8C3BE7CL): a tabela da FaixaDoAviao pelo desenho (a deriva do jato médio, o
+	 * comprimento do jato largo até a ponta da deriva, onde cada lâmina e o tonel da asa ficam atrás do nariz por variante, o grupo da cauda),
+	 * a silhueta pela nota (de frente, com a deriva debaixo do telhado), o centro do fogo atrás do nariz e o leito da cauda presa.
 	 */
-	static final long HASH_DOS_PLANOS = 0x81597FAAD8C3BE7CL;
+	static final long HASH_DOS_PLANOS = 0x3DCEB016F0A3AD67L;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};
@@ -190,7 +195,7 @@ class QuedaNaMetropoleTest {
 			Parada parada, boolean silhueta, boolean silhuetaSorteada, PoseDaCauda cauda, Map<String, Integer> classes, int golpeados, int trocados,
 			int tiradas, long medidas, double deslize, double voo, double primeiroToque, double[] degrade, boolean comFogo, int montes,
 			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda, double naAvenida, String loteDeS, boolean pecaEmS,
-			int[] motores, int separados) {
+			int[] motores, int separados, List<double[]> leituras, double[] fogoAtras, String predioDaPresa) {
 		Leve(Plano q) {
 			this(q.jeito(), q.jeitoSorteado(), q.familia(), q.doAeroporto(), q.lugar(), QuedaNaMetropoleTest.rumoNaGrade(q),
 					QuedaNaMetropoleTest.primeiraAsa(q), q.ondeParou(), QuedaNaMetropoleTest.silhueta(q), q.silhuetaSorteada(), q.cauda().pose(),
@@ -200,8 +205,70 @@ class QuedaNaMetropoleTest {
 					QuedaNaMetropoleTest.tipos(q), QuedaNaMetropoleTest.daBorda(q),
 					q.jeito() == Jeito.AVENIDA ? QuedaNaMetropoleTest.naAvenida(q) : Double.NaN, QuedaNaMetropoleTest.loteDeS(q),
 					q.lugarDePeca((int) Math.floor(q.parada()[0]), (int) Math.floor(q.parada()[2])), QuedaNaMetropoleTest.motores(q),
-					(int) q.cortes().stream().filter(Corte::separado).count());
+					(int) q.cortes().stream().filter(Corte::separado).count(), QuedaNaMetropoleTest.leituras(q), QuedaNaMetropoleTest.fogoAtras(q),
+					QuedaNaMetropoleTest.predioDaPresa(q));
 		}
+	}
+
+	/**
+	 * O prédio da cauda presa com o leito (a revisão da integração, 11/10/2026): "o tipo de N andares, no telhado" quando o leito
+	 * fica no andar de cima (o corte só tirou o que estava acima da laje do teto: a laje mais alta do desenho cru debaixo do leito é a do
+	 * último andar), ou "o tipo de N andares, M andares abaixo do teto"; null sem a presa com o leito.
+	 */
+	static String predioDaPresa(Plano q) {
+		QuedaNaMetropole.Cauda ca = q.cauda();
+		if (ca.pose() != PoseDaCauda.PRESA || Double.isNaN(ca.x())) {
+			return null;
+		}
+		Corte co = q.corte(ca.predio());
+		Predio p = co.predio();
+		// o andar da laje do leito, pela mesma conta da parte b (o corte mais baixo do leito, descido até a laje do andar de baixo)
+		Volume v = Arquiteto.desenhoCru(p).volume();
+		int menor = Integer.MAX_VALUE;
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				if (!ca.noLeito(p.x0() + x, p.z0() + z)) {
+					continue;
+				}
+				for (int y = 1; y < v.altura; y++) {
+					if (v.em(x, y, z).solida() && q.em(co, p.x0() + x, p.piso() + y, p.z0() + z) != FaixaDoAviao.Parte.FORA) {
+						menor = Math.min(menor, y);
+						break;
+					}
+				}
+			}
+		}
+		int abaixo = menor == Integer.MAX_VALUE ? -1 : p.andares() - Math.max(0, (menor - 1) / Predio.ALTURA_DO_ANDAR);
+		return p.tipo().name().toLowerCase(Locale.ROOT) + " de " + p.andares() + " andares, " + (abaixo <= 0 ? "no telhado" : abaixo + " abaixo do teto");
+	}
+
+	/**
+	 * O CENTRO DO FOGO ATRÁS DO NARIZ (a integração, 10/10/2026), nos rasantes com fogo: {de S ao centro do fogo (s, ao longo do deslize) menos
+	 * a ponta do nariz até o tonel da asa da variante, de T ao centro}; null sem fogo ou no mergulho.
+	 */
+	static double[] fogoAtras(Plano q) {
+		if (!q.fogo().tem() || q.jeito() == Jeito.MERGULHO) {
+			return null;
+		}
+		double[] t = q.toque();
+		double[] r = q.rumoDoDeslize();
+		double sFogo = q.sToque() + (q.fogo().x() - t[0]) * r[0] + (q.fogo().z() - t[2]) * r[1];
+		return new double[] {q.sParada() - sFogo - q.variante().tonel(), sFogo - q.sToque()};
+	}
+
+	/**
+	 * A LEITURA DE CADA RASGO QUE A ESCOLHA DE ANTES ACEITAVA para a silhueta (até 6 andares, com armação, uma asa quebrada, nos rasantes: a
+	 * integração, 10/10/2026), pela API: {a folga da deriva, o ângulo da entrada, 1 se ficou com a silhueta, o índice da família, o jeito}.
+	 */
+	static List<double[]> leituras(Plano q) {
+		List<double[]> l = new ArrayList<>();
+		for (Corte co : q.cortes()) {
+			if (elegivelAntes(q, co)) {
+				double[] r = leitura(q, co);
+				l.add(new double[] {r[0], r[1], co.silhueta() ? 1 : 0, FaixaDoAviao.indice(q.familia()), q.jeito().ordinal()});
+			}
+		}
+		return l;
 	}
 
 	/** Os motores que saíram: {num prédio, no chão, num prédio antes de T}. */
@@ -685,7 +752,7 @@ class QuedaNaMetropoleTest {
 		// o voo sobre a praça (o ponto mais baixo da silhueta girada) e a linha acima do chão, pela API do plano
 		for (double s = 0; s <= q.sToque(); s += 1) {
 			double[] e = q.eixo(s);
-			Estado est = q.estado(s + q.medidas().asaAtras() * q.variante().comprimento());
+			Estado est = q.estado(s + q.variante().asa());
 			double fundo = e[1] + FaixaDoAviao.fundoGirado(q.medidas(), q.variante(), FaixaDoAviao.inteiro(q.variante()), q.rolagem(s));
 			double meia = q.variante().meiaEnvergadura();
 			double[] f = q.rumoDoVoo();
@@ -1632,15 +1699,338 @@ class QuedaNaMetropoleTest {
 			}
 		}
 		assertTrue(provas > 0, "todo rasgo é elegível: a conferência não prova nada");
+		// A SILHUETA LEGÍVEL (a integração, 10/10/2026): a silhueta no rasgo elegível de maior nota (2 de frente com a deriva debaixo do
+		// telhado, 1 só de frente, 0 os outros), pelas leituras da API de todas as quedas; por família e por jeito, os rasgos elegíveis
+		int[][] porFamilia = new int[4][4];
+		int[][] porJeito = new int[3][4];
+		List<Double> folgas = new ArrayList<>();
+		List<Double> angulos = new ArrayList<>();
+		int silhuetas = 0;
+		int[] porNota = new int[3];
+		List<String> p = new ArrayList<>();
+		List<Leve> vs = leves();
+		for (Leve v : vs) {
+			int maiorNota = -1;
+			double[] daSilhueta = null;
+			for (double[] r : v.leituras()) {
+				boolean deriva = !Double.isNaN(r[0]) && r[0] >= QuedaNaMetropole.FOLGA_DA_DERIVA;
+				boolean frente = !Double.isNaN(r[1]) && r[1] <= QuedaNaMetropole.ANGULO_DA_SILHUETA;
+				for (int[] a : new int[][] {porFamilia[(int) r[3]], porJeito[(int) r[4]]}) {
+					a[0]++;
+					a[1] += frente ? 1 : 0;
+					a[2] += deriva && frente ? 1 : 0;
+					a[3] += r[2] > 0.5 ? 1 : 0;
+				}
+				if (!Double.isNaN(r[0])) {
+					folgas.add(r[0]);
+				}
+				if (!Double.isNaN(r[1])) {
+					angulos.add(r[1]);
+				}
+				if (r[2] > 0.5) {
+					daSilhueta = r;
+				}
+				maiorNota = Math.max(maiorNota, nota(r));
+			}
+			if (daSilhueta == null) {
+				continue;
+			}
+			silhuetas++;
+			porNota[nota(daSilhueta)]++;
+			if (nota(daSilhueta) < maiorNota) {
+				p.add(String.format(Locale.ROOT, "a silhueta com a nota %d e outro rasgo elegível com %d (%s, %s)", nota(daSilhueta), maiorNota, v.familia(),
+						v.jeito()));
+			}
+		}
+		StringBuilder s = new StringBuilder();
+		for (int f = 0; f < 4; f++) {
+			s.append(String.format(Locale.ROOT, "%s %d, %d de frente, %d também com a deriva debaixo do telhado, %d com a silhueta; ", FaixaDoAviao.MEDIDAS.get(f)
+					.porte(), porFamilia[f][0], porFamilia[f][1], porFamilia[f][2], porFamilia[f][3]));
+		}
+		for (Jeito j : Jeito.values()) {
+			s.append(String.format(Locale.ROOT, "%s %d, %d, %d, %d; ", j, porJeito[j.ordinal()][0], porJeito[j.ordinal()][1], porJeito[j.ordinal()][2],
+					porJeito[j.ordinal()][3]));
+		}
+		System.out.printf(Locale.ROOT, "[medida] a silhueta legível (os rasgos elegíveis pela escolha de antes, nos planos de agora, %d quedas): %s a folga da "
+				+ "deriva %s; o ângulo da entrada %s; %d silhuetas: de frente com a deriva debaixo do telhado %d, só de frente %d, de raspão ou com o eixo "
+				+ "ao lado do lote %d%n", vs.size(), s, resumo(folgas), resumo(angulos), silhuetas, porNota[2], porNota[1], porNota[0]);
+		assertTrue(p.isEmpty(), "a silhueta legível: " + p.subList(0, Math.min(10, p.size())));
+		// a prova da leitura: as mesmas quedas com a escolha de antes (SILHUETA_LEGIVEL desligada) põem a silhueta de raspão, ou com a deriva
+		// fora do telhado havendo outro rasgo com ela debaixo
+		int ilegiveis = 0;
+		int antes = 0;
+		int refeitas = 0;
+		int[] deAntes = new int[3];
+		for (Resumo r : RESUMOS) {
+			if (refeitas >= 120) {
+				break;
+			}
+			Plano q = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.SILHUETA_LEGIVEL));
+			if (q.semLugar()) {
+				continue;
+			}
+			refeitas++;
+			int maior = -1;
+			double[] daSilhueta = null;
+			for (double[] l : leituras(q)) {
+				if (l[2] > 0.5) {
+					daSilhueta = l;
+				}
+				maior = Math.max(maior, nota(l));
+			}
+			if (daSilhueta == null) {
+				continue;
+			}
+			antes++;
+			deAntes[nota(daSilhueta)]++;
+			ilegiveis += nota(daSilhueta) < maior ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova da silhueta legível: %d quedas refeitas com a escolha de antes, %d silhuetas (de frente com a "
+				+ "deriva debaixo do telhado %d, só de frente %d, as outras %d), %d com a nota menor que a de outro rasgo elegível%n", refeitas, antes, deAntes[2],
+				deAntes[1], deAntes[0], ilegiveis);
+		assertTrue(ilegiveis > 0, "a prova: a escolha de antes só pôs silhuetas legíveis");
 	}
 
-	/** O rasgo pode ter a silhueta (o dono: até 6 andares, quebrada de um lado; a crítica, 1: com armação; só nos rasantes)? */
-	static boolean elegivel(Plano q, Corte co) {
+	// ======================================================================================= o fogo atrás do nariz (a integração)
+	/**
+	 * O CENTRO DO FOGO ATRÁS DO NARIZ (a integração, 10/10/2026; o plano, 3.9, "o fogo põe o tonel da asa no centro"): em todo rasante com
+	 * fogo, o centro fica a pelo menos a ponta do nariz até o tonel da asa da variante atrás de S (com o nariz até S, o tonel do mod Carros
+	 * não chega mais à frente), ou em T (o deslize mais curto que isso). A prova: as mesmas quedas com a regra desligada (o sorteio de 0,8 a
+	 * 0,95 de T a S, sem saber do avião) põem o centro na frente do que o tonel alcança.
+	 */
+	@Test
+	void oFogoAtrasDoNariz() {
+		int n = 0;
+		int presos = 0;
+		int emT = 0;
+		List<String> p = new ArrayList<>();
+		for (Leve v : leves()) {
+			double[] f = v.fogoAtras();
+			if (f == null) {
+				continue;
+			}
+			n++;
+			if (f[1] < 1e-6) {
+				emT++;
+			} else if (f[0] < -1e-6) {
+				p.add(String.format(Locale.ROOT, "o centro do fogo %.1f na frente do que o tonel alcança (%s, %s)", -f[0], v.familia(), v.jeito()));
+			} else if (f[0] < 1e-6) {
+				presos++;
+			}
+		}
+		int naFrente = 0;
+		int refeitas = 0;
+		for (Resumo r : RESUMOS) {
+			if (refeitas >= 60) {
+				break;
+			}
+			Plano q = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.FOGO_ATRAS_DO_NARIZ));
+			double[] f = q.semLugar() ? null : fogoAtras(q);
+			if (f == null) {
+				continue;
+			}
+			refeitas++;
+			naFrente += f[0] < -1e-6 && f[1] > 1e-6 ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o fogo atrás do nariz: %d rasantes com fogo, %d com o centro puxado para trás (a ponta do nariz até o tonel "
+				+ "da asa antes de S), %d em T (o deslize mais curto); a prova (o sorteio de antes), %d de %d com o centro na frente do que o tonel alcança%n",
+				n, presos, emT, naFrente, refeitas);
+		assertTrue(p.isEmpty(), "o fogo atrás do nariz: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(n > 100 && presos > 0, "poucos rasantes com fogo ou nenhum centro puxado: " + n + ", " + presos);
+		assertTrue(naFrente > 0, "a prova: o sorteio de antes não pôs nenhum centro na frente do tonel");
+	}
+
+	// ======================================================================= o leito e a laje do plano (a revisão da integração)
+	/** Quantas quedas a prova do leito refaz (as de cauda não de pé nos rasantes) e quantas a prova da laje. */
+	static final int PROVAS_DO_LEITO = 250;
+	static final int PROVAS_DA_LAJE = 10;
+
+	/**
+	 * O LEITO DA CAUDA PRESA E A LAJE SOLTA NO PLANO (a revisão da integração, 11/10/2026), pelas regras do plano:
+	 * <ul>
+	 * <li>o LEITO: toda cauda presa do plano tem o leito, e só a presa o tem; por família, quantas quedas ficam com a presa (o jato largo e o
+	 * médio quase nunca: o grupo da cauda deles é largo, e o leito pede a laje de todo andar debaixo dele) e o prédio de cada uma. A prova
+	 * (Regra.LEITO_DA_CAUDA desligada) refaz as quedas de cauda deitada ou presa dos rasantes: nenhuma tem o leito, e a presa de antes volta
+	 * (o último alto cortado de 3 a 8 andares, quase sempre sem lugar para a cauda);</li>
+	 * <li>a LAJE SOLTA: só na beira do núcleo, na PISTA da rua (o Leito pelas ruas da planta, a conta daqui, à parte da do plano), sem a
+	 * marca queimada e sem a terra jogada; na fração da queda (de 15 a 30% dessas colunas, LAJE_NA_BEIRA). A prova (Regra.LAJE_SOLTA
+	 * desligada): nenhuma laje.</li>
+	 * </ul>
+	 */
+	@Test
+	void oLeitoEALajeDoPlano() {
+		int[] presasPorFamilia = new int[4];
+		int[] rasantesPorFamilia = new int[4];
+		List<String> predios = new ArrayList<>();
+		List<String> p = new ArrayList<>();
+		for (int i = 0; i < ALEM.size(); i++) {
+			Leve v = ALEM.get(i);
+			if (v == null || v.jeito() == Jeito.MERGULHO) {
+				continue;
+			}
+			int f = FaixaDoAviao.indice(v.familia());
+			rasantesPorFamilia[f]++;
+			if (v.cauda() == PoseDaCauda.PRESA) {
+				presasPorFamilia[f]++;
+				predios.add(v.familia() + ": " + v.predioDaPresa());
+				if (v.predioDaPresa() == null) {
+					p.add("a cauda presa sem o leito (" + v.familia() + ")");
+				}
+			} else if (v.predioDaPresa() != null) {
+				p.add("o leito sem a cauda presa (" + v.familia() + ")");
+			}
+		}
+		// a prova do leito: as quedas de cauda deitada ou presa dos rasantes, de novo sem a regra
+		int refeitas = 0;
+		int presasSemRegra = 0;
+		int comLeitoSemRegra = 0;
+		int[] semRegraPorFamilia = new int[4];
+		for (int i = 0; i < RESUMOS.size() && refeitas < PROVAS_DO_LEITO; i++) {
+			Leve v = ALEM.get(i);
+			if (v == null || v.jeito() == Jeito.MERGULHO || v.cauda() == PoseDaCauda.DE_PE) {
+				continue;
+			}
+			Resumo r = RESUMOS.get(i);
+			Plano q = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.LEITO_DA_CAUDA));
+			refeitas++;
+			if (q.cauda().pose() == PoseDaCauda.PRESA) {
+				presasSemRegra++;
+				semRegraPorFamilia[FaixaDoAviao.indice(q.familia())]++;
+			}
+			comLeitoSemRegra += Double.isNaN(q.cauda().x()) ? 0 : 1;
+		}
+		// a laje: nas quedas guardadas, cada coluna do núcleo com ela, pela conta daqui (o Leito pelas ruas da planta inteira)
+		int lajes = 0;
+		int beirasNaPista = 0;
+		int lajesSemRegra = 0;
+		int quedasDaLaje = 0;
+		for (Plano q : planosGuardados()) {
+			if (quedasDaLaje++ >= PROVAS_DA_LAJE) {
+				break;
+			}
+			List<Povoados.Trecho> ruas = q.cidade().planta.ruas();
+			Plano sem = plano(MUNDOS.get(salDe(q)), q.metropole(), Regras.PADRAO.comTodas(true).sem(Regra.LAJE_SOLTA));
+			for (long k : q.chunks()) {
+				for (int x = (int) (k >> 32) * 16; x < (int) (k >> 32) * 16 + 16; x++) {
+					for (int z = (int) k * 16; z < (int) k * 16 + 16; z++) {
+						Marca mk = q.marca(x, z);
+						if (mk == null) {
+							continue;
+						}
+						com.devilsden.ruinas.estrada.Leito l = com.devilsden.ruinas.estrada.Leito.em(ruas, x, z);
+						boolean naPista = mk.beira() && mk.rua() && !mk.revirada() && mk.delta() == 0 && !mk.queimado() && l != null
+								&& l.faixa() == com.devilsden.ruinas.estrada.Leito.Faixa.PISTA;
+						beirasNaPista += naPista ? 1 : 0;
+						if (q.lajeSolta(x, z)) {
+							lajes++;
+							if (!naPista) {
+								p.add(String.format(Locale.ROOT, "%s: a laje solta em (%d, %d) fora da pista da beira (%s, %s)", q, x, z, mk, l == null ? null : l.faixa()));
+							}
+						}
+						lajesSemRegra += sem.lajeSolta(x, z) ? 1 : 0;
+					}
+				}
+			}
+		}
+		StringBuilder s = new StringBuilder();
+		for (int f = 0; f < 4; f++) {
+			s.append(String.format(Locale.ROOT, "%s %d de %d rasantes (sem a regra, %d); ", FaixaDoAviao.MEDIDAS.get(f).porte(), presasPorFamilia[f],
+					rasantesPorFamilia[f], semRegraPorFamilia[f]));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa no plano: a presa por família, %s os prédios %s; a prova (sem a regra, %d quedas de cauda "
+				+ "deitada ou presa refeitas), %d presas, %d com o leito%n", s, predios, refeitas, presasSemRegra, comLeitoSemRegra);
+		System.out.printf(Locale.ROOT, "[medida] a laje solta no plano (%d quedas): %d colunas de %d da beira na pista (%.1f%%); a prova (sem a regra), %d%n",
+				Math.min(PROVAS_DA_LAJE, quedasDaLaje), lajes, beirasNaPista, 100.0 * lajes / Math.max(1, beirasNaPista), lajesSemRegra);
+		assertTrue(p.isEmpty(), "o leito e a laje do plano: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(predios.size() > 0, "nenhuma cauda presa com o leito");
+		assertEquals(0, comLeitoSemRegra, "a prova: o leito sem a regra");
+		assertTrue(presasSemRegra > predios.size(), "a prova: sem a regra, a presa de antes não voltou (" + presasSemRegra + ")");
+		assertTrue(lajes > 0 && lajes >= 0.12 * beirasNaPista && lajes <= 0.33 * beirasNaPista, "a laje solta em " + lajes + " de " + beirasNaPista);
+		assertEquals(0, lajesSemRegra, "a prova: a laje sem a regra");
+	}
+
+	/** O sal do mundo do plano (o da semente da metrópole entre os mundos dos testes). */
+	static long salDe(Plano q) {
+		for (Resumo r : RESUMOS) {
+			if (r.plano() == q) {
+				return r.sal();
+			}
+		}
+		throw new IllegalStateException("o plano não é dos guardados: " + q);
+	}
+
+	/** O rasgo que a escolha de antes aceitava (o dono: até 6 andares, quebrada de um lado; a crítica, 1: com armação; só nos rasantes)? */
+	static boolean elegivelAntes(Plano q, Corte co) {
 		double inteira = q.variante().meiaEnvergadura();
 		boolean esq = co.estado().meiaEsquerda() < inteira - 1;
 		boolean dir = co.estado().meiaDireita() < inteira - 1;
 		return co.classe() == Classe.RASGO && q.jeito() != Jeito.MERGULHO && co.predio().andares() <= QuedaNaMetropole.ANDARES_DA_SILHUETA && co.armacao()
 				&& esq != dir;
+	}
+
+	/** O rasgo pode ter a silhueta (a escolha de antes; a nota escolhe entre eles)? */
+	static boolean elegivel(Plano q, Corte co) {
+		return elegivelAntes(q, co);
+	}
+
+	/** A NOTA da silhueta pela leitura {a folga da deriva, o ângulo, ...}: 2 de frente com a deriva debaixo do telhado, 1 só de frente, 0 os outros. */
+	static int nota(double[] r) {
+		if (Double.isNaN(r[1]) || r[1] > QuedaNaMetropole.ANGULO_DA_SILHUETA) {
+			return 0;
+		}
+		return !Double.isNaN(r[0]) && r[0] >= QuedaNaMetropole.FOLGA_DA_DERIVA ? 2 : 1;
+	}
+
+	/**
+	 * A LEITURA DA SILHUETA no prédio, pela API (a integração, 10/10/2026): {a folga da deriva, o ângulo da entrada}. A FOLGA: nas colunas
+	 * do lote em que algum bloco sólido do desenho cru (sem o vidro) é tocado pela DERIVA (o Plano.faixa), o menor (o alto da coluna menos o
+	 * bloco mais alto da deriva ali): 0, a deriva chega ao alto da coluna (passa por cima do telhado); NaN, sem a deriva. O ÂNGULO (graus):
+	 * entre o rumo da linha no lote (o voo; o deslize no prédio golpeado depois de T) e a normal da face do lote por onde o eixo entra,
+	 * achada andando pelo eixo de fora para dentro a cada 1/16 de bloco (NaN: o eixo não passa pelo lote).
+	 */
+	static double[] leitura(Plano q, Corte co) {
+		Predio p = co.predio();
+		Volume v = Arquiteto.desenhoCru(p).volume();
+		int menor = Integer.MAX_VALUE;
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				int alto = -1;
+				int deriva = -1;
+				for (int y = 1; y < v.altura; y++) {
+					Peca pc = v.em(x, y, z);
+					if (!pc.solida() || QuedaNaMetropole.Varredura.vidro(pc)) {
+						continue;
+					}
+					alto = y;
+					if (q.faixa(p.x0() + x, p.piso() + y, p.z0() + z).lamina() == FaixaDoAviao.Lamina.DERIVA) {
+						deriva = y;
+					}
+				}
+				if (deriva >= 0) {
+					menor = Math.min(menor, alto - deriva);
+				}
+			}
+		}
+		boolean noDeslize = co.tau() >= q.sToque();
+		double[] o = noDeslize ? q.toque() : q.entrada();
+		double[] f = noDeslize ? q.rumoDoDeslize() : q.rumoDoVoo();
+		double angulo = Double.NaN;
+		boolean antes = false;
+		for (int i = -16 * 2000; i <= 16 * 2000; i++) {
+			double t = i / 16.0;
+			double x = o[0] + f[0] * t;
+			double z = o[2] + f[1] * t;
+			boolean dentro = x >= p.x0() && x <= p.x1() + 1 && z >= p.z0() && z <= p.z1() + 1;
+			if (dentro && antes) {
+				// a face que o passo atravessou: a do x (normal em x) ou a do z
+				double xa = x - f[0] / 16.0;
+				boolean pelaFaceDoX = xa < p.x0() || xa > p.x1() + 1;
+				angulo = Math.toDegrees(Math.acos(Math.min(1, Math.abs(pelaFaceDoX ? f[0] : f[1]))));
+				break;
+			}
+			antes = !dentro;
+		}
+		return new double[] {menor == Integer.MAX_VALUE ? Double.NaN : menor, angulo};
 	}
 
 	// ======================================================================================= a API do plano

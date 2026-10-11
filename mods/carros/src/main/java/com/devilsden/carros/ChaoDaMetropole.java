@@ -27,10 +27,10 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * cima), só onde a conta a sabe; fora disso a coluna é proibida:
  * <ul>
  * <li>no NÚCLEO da queda, o topo da conta (QuedaNaMetropole.Plano.topo: a coluna inteira é do ObrasDaQueda, a parte c, que escreve o
- * mesmo);</li>
+ * mesmo); com a laje solta de asfalto rachado da beira (QuedaNaMetropole.Plano.lajeSolta; a integração, 10/10/2026), a laje de meio
+ * bloco em cima dele, como a da rua;</li>
  * <li>no LOTE de um prédio arrasado, na zona do arrasado (a máscara das peças do plano: QuedaNaMetropole.Plano.naMascara), o bloco firme
- * mais alto do DESENHO do prédio (o Volume do Rodovias, o mesmo que a Construcao põe: com a parte b, o cortado pela queda; sem ela, o de
- * antes, e o chão do arrasado é o telhado até a parte b ser juntada);</li>
+ * mais alto do DESENHO do prédio (o Volume do Rodovias, o mesmo que a Construcao põe: o cortado pela queda, a parte b);</li>
  * <li>na RUA (a pista e a calçada da planta, pelo Leito das Ruínas, a mesma regra da Estrada), só onde o topo é de bloco inteiro em
  * qualquer bioma: a pista sem a laje de meio bloco (o greide com a fração abaixo de meio) e sem o monte de areia da cobertura, a calçada
  * sem a placa (a quebrada) ou inteira (no greide de meio bloco); nunca no trecho destruído, no monte de um prédio desabado, no piso do
@@ -93,11 +93,19 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 	private Avioes.Contexto ultimoContexto;
 	private ChaoDosAvioes ultimaVista;
 
+	/** O chão conta a laje solta da beira do núcleo (QuedaNaMetropole.Plano.lajeSolta; falso só na prova: a Regra LAJE_NA_BEIRA). */
+	private final boolean comLajeSolta;
+
 	ChaoDaMetropole(PlantaDaMetropole planta, QuedaNaMetropole.Plano q, Rodovias r) {
+		this(planta, q, r, true);
+	}
+
+	ChaoDaMetropole(PlantaDaMetropole planta, QuedaNaMetropole.Plano q, Rodovias r, boolean comLajeSolta) {
 		super(planta.chaoDaPlanta(planta.metropole().x(), planta.metropole().z()));
 		this.planta = planta;
 		this.q = q;
 		this.r = r;
+		this.comLajeSolta = comLajeSolta;
 		this.greide = r.greide();
 		this.desgaste = r.desgaste();
 		this.meio = planta.chaoDaPlanta(planta.metropole().x(), planta.metropole().z());
@@ -189,8 +197,10 @@ final class ChaoDaMetropole extends ChaoDosAvioes {
 	 */
 	private int[] medir(int x, int z) {
 		if (this.q.nucleo(x, z)) {
+			// o topo da conta; com a laje solta da beira (a integração, 10/10/2026: o plano, 4.5, a parte c a escreve em cima do topo), a laje
+			// de meio bloco, como a da rua
 			int t = this.q.topo(x, z);
-			return new int[] {t, t};
+			return this.comLajeSolta && this.q.lajeSolta(x, z) ? new int[] {t, t + 1} : new int[] {t, t};
 		}
 		Predio p = this.lote(x, z);
 		boolean mascara = this.q.naMascara(x, z);

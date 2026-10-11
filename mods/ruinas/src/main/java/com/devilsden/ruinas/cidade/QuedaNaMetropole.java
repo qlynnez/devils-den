@@ -57,7 +57,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * estado × 0,5 a 0,8, e os de perto do rasgo (até o raio do bairro da família), × 0,6 a 0,8 diminuindo até 1 com a distância; a planta
  * troca as fichas antes de sair (todos os leitores seguem juntos).</li>
  * <li>A VARREDURA: o desenho CRU (Arquiteto.desenhoCru: o desenho de antes do estrago) dos prédios do caminho escolhido, bloco a bloco
- * contra a silhueta arrastada pela linha (o avião rígido: a asa chega num lugar 0,45 do comprimento depois do nariz); as asas quebram
+ * contra a silhueta arrastada pela linha (o avião rígido: a asa chega num lugar depois do nariz, o da variante); as asas quebram
  * (a resistência W de cada uma), os motores saem (num prédio, com 6 blocos de miolo somados nele, ou de 20 a 60 depois de T), a força
  * se gasta SÓ NO CHÃO (de T em diante: o atrito e os blocos), e o avião para em S (D, ou antes).</li>
  * <li>AS CLASSES dos prédios (o estudo da destruição, 4.1, e a crítica, 1 e 5): o sopro, o alto cortado, o rasgo (só num prédio de até 20
@@ -214,6 +214,21 @@ public final class QuedaNaMetropole {
 	 */
 	static final double SILHUETA = 0.9;
 	static final int ANDARES_DA_SILHUETA = 6;
+	/**
+	 * A SILHUETA LEGÍVEL (a integração do M4A2h, 10/10/2026; o que a parte b viu nas prévias das fachadas, o doc 08, "Os prédios cortados":
+	 * a deriva do jato largo, 11,3 acima do eixo, passava do telhado do prédio de até 6 andares, e pela avenida o avião batia na fachada
+	 * quase de raspão, o desenho esticado). ⚑ Proposta do agente, pela medida: entre os rasgos elegíveis (até 6 andares, com armação, uma
+	 * asa quebrada), a silhueta fica no de maior NOTA (Varredura.nota): 2, o eixo ENTRA NO LOTE DE FRENTE (por uma face a até
+	 * ANGULO_DA_SILHUETA graus da normal: o desenho esticado no máximo 1/cos dele) com a DERIVA INTEIRA DEBAIXO DO TELHADO (em toda coluna
+	 * que ela toca, o alto do desenho cru fica FOLGA_DA_DERIVA ou mais acima do bloco mais alto dela: o contorno fecha em cima); 1, só de
+	 * frente; 0, os outros; o primeiro entre os de mesma nota. A quebra forçada da asa vale também quando o rasgo de asas inteiras tem a nota
+	 * maior. Como regras duras, a fração do dono caía: a deriva debaixo do telhado deixava a silhueta em 2% das quedas (12 de 609: num prédio
+	 * de até 6 andares o rasgo passa com o eixo alto, e a deriva, de 5,8 a 11,3 acima dele, chega ao telhado na maioria) e só de frente, em
+	 * 11,7% (71 de 609; o QuedaNaMetropoleTest, 10/10/2026). Desligada (a Regra SILHUETA_LEGIVEL), a escolha de antes: o primeiro rasgo
+	 * elegível.
+	 */
+	static final int FOLGA_DA_DERIVA = 1;
+	static final double ANGULO_DA_SILHUETA = 45;
 	/** A cauda (D 7.1): de pé 45%, deitada 30%, presa num prédio 25% (só num alto cortado de 3 a 8 andares antes de T; senão deitada). */
 	static final double[] CAUDA = {0.45, 0.75};
 	static final int[] ANDARES_DA_CAUDA = {3, 8};
@@ -254,6 +269,15 @@ public final class QuedaNaMetropole {
 	static final double[][] CRATERA = {{6, 10}, {6, 10}, {6, 10}, {10, 14}};
 	static final double[] FUNDO_DA_CRATERA = {3, 6};
 	static final double BEIRA_DA_CRATERA = 2;
+	/**
+	 * A LAJE SOLTA DA BEIRA (o plano, 4.5: "o asfalto: rachado em toda a faixa na rua; 15 a 30% em laje rachada, só na borda do núcleo"; a
+	 * integração, 10/10/2026): na beira do núcleo onde o topo fica no asfalto rachado (a pista da rua, sem a terra jogada e sem a marca
+	 * queimada), a laje de asfalto rachado solta em cima do topo, nesta fração (sorteada por queda) das colunas, pelo ruído de cada uma (o
+	 * lajeSolta). A parte c a escreve e o
+	 * chão do mod Carros (o ChaoDaMetropole) a conta como a laje da rua, meio bloco acima do topo: a peça deita em cima dela, e o miúdo não
+	 * vai nela. ⚑ Proposta do agente.
+	 */
+	static final double[] LAJE_NA_BEIRA = {0.15, 0.30};
 	/** O mergulho (D 4.1): o arrasado em volta da cratera até 10 a 25 além dela; a coroa até 1,6 vez, num cone de ±25° à frente. */
 	static final double[] ARRASADO_DO_MERGULHO = {10, 25};
 	static final double COROA_DO_MERGULHO = 1.6;
@@ -337,11 +361,24 @@ public final class QuedaNaMetropole {
 	 * 1: o sulco, a bacia em T e os riscos; desligada, o fundo de cada marca, e a bacia de 2 abre o teto do túnel raso), PISO_DO_LOTE (a
 	 * base do núcleo dentro de um lote é o piso dele; desligada, o chão da planta, e a beira do núcleo sai num degrau no chão do lote),
 	 * ASFALTO_DA_RUA (a base na rua é o asfalto que a Estrada põe, o greide da rua; desligada, o chão da planta menos 1, que erra de 1 em 5%
-	 * das colunas) e PONTAS_DO_SULCO (a beira fecha as pontas do sulco; desligada, só os lados, e o fundo encosta no chão de fora).
+	 * das colunas) e PONTAS_DO_SULCO (a beira fecha as pontas do sulco; desligada, só os lados, e o fundo encosta no chão de fora). Desde a
+	 * integração (10/10/2026): SILHUETA_LEGIVEL (a silhueta no rasgo elegível de maior nota: de frente, ANGULO_DA_SILHUETA, e com a deriva
+	 * debaixo do telhado, FOLGA_DA_DERIVA; desligada, o primeiro rasgo elegível, de raspão ou com a deriva do jato largo por cima do
+	 * telhado) e FOGO_ATRAS_DO_NARIZ
+	 * (o centro do fogo nunca mais perto de S que a ponta do nariz até o tonel da asa da variante; desligada, o sorteio de 0,8 a 0,95 de T a
+	 * S, e o tonel do mod Carros, com o nariz até S, não chega ao centro) e LEITO_DA_CAUDA (a cauda presa só no alto cortado em que o eixo
+	 * do voo atravessa o lote num trecho que a cabe, o leito; desligada, o último alto cortado de 3 a 8 andares, mesmo com o eixo ao lado, e
+	 * sem leito nenhum: a Cauda sai com o meio NaN) e LAJE_SOLTA (a laje de asfalto rachado solta na beira do núcleo, LAJE_NA_BEIRA, só na
+	 * pista sem a marca queimada; desligada, nenhuma). As duas últimas têm a prova no QuedaNaMetropoleTest.oLeitoEALajeDoPlano (o mod
+	 * Carros prova o chão dele com a regra própria, a QuedasNaMetropole.Regra.LAJE_NA_BEIRA, que só desliga a conta da laje no
+	 * ChaoDaMetropole). Desde a revisão da integração (11/10/2026): LAJE_NA_PISTA (a laje solta só onde o topo é o asfalto rachado: a pista,
+	 * sem a marca queimada; desligada, a regra de antes, toda beira da rua, e a laje fica na calçada esmagada e no concreto queimado: a
+	 * prova do ObrasDaQuedaTest.oTopoEUmSo).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
 		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE,
-		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO }
+		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO, SILHUETA_LEGIVEL, FOGO_ATRAS_DO_NARIZ, LEITO_DA_CAUDA, LAJE_SOLTA,
+		LAJE_NA_PISTA }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -430,9 +467,53 @@ public final class QuedaNaMetropole {
 	/** Até onde a peça do ar procura a coluna livre onde cai (blocos, a partir de onde soltou). */
 	static final int QUEDA_DA_PECA = 14;
 
-	/** A cauda: a pose e, presa, o prédio (a semente; 0 nas outras). */
-	public record Cauda(PoseDaCauda pose, long predio) {
+	/**
+	 * A cauda: a pose e, presa, o prédio (a semente; 0 nas outras) e o LEITO dela (a integração, 10/10/2026): o retângulo do lote, no meio do
+	 * trecho em que o eixo do voo o atravessa, ao longo do rumo do voo (rumoX, rumoZ), de meia comprida e meia larga, onde o corte do prédio
+	 * desce até a laje do andar de baixo (a parte b, Arquiteto) e a cauda se deita pelos 3 apoios (a parte d); o meio NaN sem o leito.
+	 */
+	public record Cauda(PoseDaCauda pose, long predio, double x, double z, double rumoX, double rumoZ, double meiaComprida, double meiaLarga) {
+		static Cauda sem(PoseDaCauda pose) {
+			return new Cauda(pose, 0, Double.NaN, Double.NaN, 0, 0, 0, 0);
+		}
+
+		/** A coluna (x, z) fica no leito (o chão plano onde a cauda se deita)? */
+		public boolean noLeito(int x, int z) {
+			return this.foraDoLeito(x, z) <= 0;
+		}
+
+		/**
+		 * Quanto a coluna (x, z) fica fora do retângulo do leito, em blocos (o maior entre o de ao longo do rumo e o de través): 0 ou menos,
+		 * dentro; de 0 a BEIRA_DO_LEITO, a BEIRA irregular em volta dele que a parte b quebra (Arquiteto; a revisão da integração,
+		 * 11/10/2026); +infinito sem o leito.
+		 */
+		public double foraDoLeito(int x, int z) {
+			if (Double.isNaN(this.x)) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double dx = x + 0.5 - this.x;
+			double dz = z + 0.5 - this.z;
+			return Math.max(Math.abs(dx * this.rumoX + dz * this.rumoZ) - this.meiaComprida, Math.abs(-dx * this.rumoZ + dz * this.rumoX) - this.meiaLarga);
+		}
 	}
+
+	/**
+	 * A folga do leito da cauda presa em volta do grupo dela (a cauda, a deriva e os profundores da variante: FaixaDoAviao.Variante), em
+	 * blocos, ao longo e de lado (⚑ proposta do agente: o giro de até 12° da cauda e os passos do mod Carros no leito; ⛑ 10/10/2026, a sonda
+	 * da integração: com o leito da largura da fuselagem, o profundor e a empenagem em T do turbo-hélice batiam no aço para fora do corte
+	 * em volta, e a cauda não encostava).
+	 */
+	static final double FOLGA_DO_LEITO = 2;
+	/**
+	 * A BEIRA do leito (⛑ a revisão da integração, 11/10/2026: o leito saía cortado à faca, um retângulo girado de chão plano e paredes retas
+	 * de 1 a 4 andares, sem o aço para fora: a sonda achou o vizinho de fora 1 andar ou mais acima em 77 a 97% das colunas da beira): de 0
+	 * a BEIRA_DO_LEITO blocos fora do retângulo, a beira que a parte b quebra em degraus que sobem para fora, com a rampa de entulho e o aço
+	 * para fora (⚑ proposta do agente; ⛑ a revisão da revisão, 11/10/2026: de 3 para 6, a margem plana de 1, Arquiteto.MARGEM_DO_LEITO, e o
+	 * alcance da subida de 3 a 4 andares em degraus de menos de um andar, Arquiteto.SUBIDA_DA_BEIRA). O retângulo fica inteiro plano: com o
+	 * fundo menor que ele (o grupo da cauda com 1 de folga), a cena não achou a presa em nenhuma das 3 quedas dos mundos 11, 22 e 33 (o
+	 * centro de massa do grupo não é o meio do retângulo).
+	 */
+	public static final double BEIRA_DO_LEITO = 6;
 
 	/** O fogo: se tem, o centro (o tonel da asa, no chão), o raio e o raio do bairro queimado. */
 	public record Fogo(boolean tem, double x, double z, double raio, double bairro) {
@@ -781,6 +862,15 @@ public final class QuedaNaMetropole {
 		 * colunas da rua no núcleo, e a beira do núcleo saía num degrau.
 		 */
 		int asfalto(int x, int z) {
+			Leito l = this.leito(x, z);
+			if (l == null || l.faixa() == Leito.Faixa.FORA) {
+				return Integer.MIN_VALUE;
+			}
+			return (int) Math.floor(this.greide.altura(l.rua(), l.estacao()));
+		}
+
+		/** O Leito da coluna entre as ruas da planta que podem chegar até ela (a regra da Estrada), ou null. */
+		Leito leito(int x, int z) {
 			List<Trecho> perto = new ArrayList<>(4);
 			List<Trecho> todas = this.planta.ruas();
 			int m = Estrada.TALUDE + 1;
@@ -790,11 +880,13 @@ public final class QuedaNaMetropole {
 					perto.add(todas.get(i));
 				}
 			}
-			Leito l = perto.isEmpty() ? null : Leito.em(perto, x, z);
-			if (l == null || l.faixa() == Leito.Faixa.FORA) {
-				return Integer.MIN_VALUE;
-			}
-			return (int) Math.floor(this.greide.altura(l.rua(), l.estacao()));
+			return perto.isEmpty() ? null : Leito.em(perto, x, z);
+		}
+
+		/** A coluna é da PISTA de uma rua (a faixa do Leito, a mesma que a parte c lê para o asfalto rachado do núcleo)? */
+		boolean pista(int x, int z) {
+			Leito l = this.leito(x, z);
+			return l != null && l.faixa() == Leito.Faixa.PISTA;
 		}
 
 		/** A coluna é de uma rua ou avenida da cidade (a pista, o canteiro, a calçada)? */
@@ -1067,8 +1159,12 @@ public final class QuedaNaMetropole {
 			for (int i = 0; i < manchas; i++) {
 				s.rastro[i] = new double[] {c.dado(20 + 2 * i, C_MARCAS), 6 + 14 * c.dado(21 + 2 * i, C_MARCAS)};
 			}
+			s.lajeNaBeira = entre(LAJE_NA_BEIRA, c.dado(15, C_MARCAS));
 			return s;
 		}
+
+		/** A fração das colunas da beira do núcleo na rua com a laje solta de asfalto rachado (LAJE_NA_BEIRA). */
+		double lajeNaBeira;
 
 		/** A meia envergadura inteira. */
 		double meia() {
@@ -1905,6 +2001,8 @@ public final class QuedaNaMetropole {
 		int altoGolpeado = Integer.MIN_VALUE;
 		/** O miolo do motor arrancado deste prédio, por lado ({o esquerdo, o direito}), somado através dos grupos de τ. */
 		final int[] motorMiolo = new int[2];
+		/** O y do mundo do bloco mais alto que a DERIVA tocou em cada coluna do desenho (Integer.MIN_VALUE: nenhum); null sem a deriva. */
+		int[] derivaAlta;
 		Estado estado;
 
 		Golpeado(Predio p, boolean armacao, int[] topoDaColuna, int largura) {
@@ -1913,6 +2011,57 @@ public final class QuedaNaMetropole {
 			this.topoDaColuna = topoDaColuna;
 			this.largura = largura;
 		}
+
+		/**
+		 * A FOLGA DA DERIVA (a silhueta legível, a integração): nas colunas que a deriva tocou, o menor (o alto do desenho cru da coluna menos
+		 * o bloco mais alto da deriva ali); 1 ou mais, o telhado fica inteiro em cima dela; 0, ela chega ao alto da coluna (passa por cima do
+		 * telhado). NaN: a deriva não tocou o prédio (o voo alto passou por cima dele).
+		 */
+		double folgaDaDeriva() {
+			if (this.derivaAlta == null) {
+				return Double.NaN;
+			}
+			int menor = Integer.MAX_VALUE;
+			for (int i = 0; i < this.derivaAlta.length; i++) {
+				if (this.derivaAlta[i] != Integer.MIN_VALUE) {
+					menor = Math.min(menor, this.topoDaColuna[i] + this.predio.piso() - this.derivaAlta[i]);
+				}
+			}
+			return menor == Integer.MAX_VALUE ? Double.NaN : menor;
+		}
+	}
+
+	/**
+	 * O ÂNGULO DA ENTRADA (graus; a silhueta legível, a integração): entre o rumo (fx, fz) da reta que passa por (ox, oz) e a normal da face
+	 * do lote por onde ela entra nele (o lote é a caixa das colunas x0..x1, z0..z1); 0, de frente; perto de 90, de raspão (o desenho na
+	 * fachada esticado 1/cos). NaN: a reta não entra no lote (o eixo passa ao lado dele) ou nasce dentro dele.
+	 */
+	static double anguloDaEntrada(Predio p, double ox, double oz, double fx, double fz) {
+		double perto = -Double.MAX_VALUE;
+		double longe = Double.MAX_VALUE;
+		int face = -1;
+		double[][] eixos = {{ox, fx, p.x0(), p.x1() + 1}, {oz, fz, p.z0(), p.z1() + 1}};
+		for (int i = 0; i < 2; i++) {
+			double o = eixos[i][0];
+			double f = eixos[i][1];
+			if (Math.abs(f) < 1e-12) {
+				if (o < eixos[i][2] || o > eixos[i][3]) {
+					return Double.NaN;
+				}
+				continue;
+			}
+			double t1 = (eixos[i][2] - o) / f;
+			double t2 = (eixos[i][3] - o) / f;
+			if (Math.min(t1, t2) > perto) {
+				perto = Math.min(t1, t2);
+				face = i;
+			}
+			longe = Math.min(longe, Math.max(t1, t2));
+		}
+		if (face < 0 || perto > longe || perto < 0) {
+			return Double.NaN;
+		}
+		return Math.toDegrees(StrictMath.acos(Math.min(1, Math.abs(face == 0 ? fx : fz))));
 	}
 
 	/** A varredura: as mudanças do estado da silhueta, onde o avião parou, os prédios golpeados e os destroços do ar. */
@@ -1940,8 +2089,7 @@ public final class QuedaNaMetropole {
 			v.cidade = c;
 			Medidas m = so.medidas;
 			Variante va = so.variante;
-			double comp = va.comprimento();
-			double[] atras = {0, m.motorAtras() * comp, m.asaAtras() * comp, m.derivaAtras() * comp};
+			double[] atras = {0, va.motor(), va.asa(), va.deriva()};
 			Estado inteiro = FaixaDoAviao.inteiro(va);
 			double meia = so.meia();
 			double fim = k.fim();
@@ -2027,22 +2175,23 @@ public final class QuedaNaMetropole {
 			v.varrer(c, so, k, lista, toques, atras, null);
 			// a silhueta (o dono: "quebrada de um lado", com uma asa já perdida): sem um rasgo elegível com uma asa só quebrada, a asa de um lado
 			// quebra no ar logo antes do primeiro rasgo elegível com as duas inteiras (a varredura de novo, com os mesmos toques)
-			if (so.silhueta && k.jeito != Jeito.MERGULHO && v.candidatoDaSilhueta(k, so, 1) == null) {
-				Golpeado alvo = v.candidatoDaSilhueta(k, so, 0);
-				if (alvo != null) {
-					Varredura w = new Varredura();
-					w.cidade = c;
-					w.desenhosLidos = v.desenhosLidos;
-					w.blocosLidos = v.blocosLidos;
-					List<Golpeado> nova = new ArrayList<>();
-					for (Golpeado g : lista) {
-						nova.add(new Golpeado(g.predio, g.armacao, g.topoDaColuna, g.largura));
-					}
-					int lado = c.dado(1, C_SILHUETA) < 0.5 ? -1 : 1;
-					w.varrer(c, so, k, nova, toques, atras, new double[] {alvo.tau - 0.5, 2, lado < 0 ? 0 : 1});
-					w.quebraDaSilhueta = true;
-					return w;
+			Golpeado comUma = so.silhueta && k.jeito != Jeito.MERGULHO ? v.candidatoDaSilhueta(k, so, 1) : null;
+			Golpeado alvo = so.silhueta && k.jeito != Jeito.MERGULHO ? v.candidatoDaSilhueta(k, so, 0) : null;
+			// a quebra forçada também quando o rasgo de asas inteiras tem a nota maior que o de uma asa quebrada (a silhueta legível, a
+			// integração: o de frente antes do de raspão)
+			if (alvo != null && (comUma == null || nota(alvo, k, c.regras) > nota(comUma, k, c.regras))) {
+				Varredura w = new Varredura();
+				w.cidade = c;
+				w.desenhosLidos = v.desenhosLidos;
+				w.blocosLidos = v.blocosLidos;
+				List<Golpeado> nova = new ArrayList<>();
+				for (Golpeado g : lista) {
+					nova.add(new Golpeado(g.predio, g.armacao, g.topoDaColuna, g.largura));
 				}
+				int lado = c.dado(1, C_SILHUETA) < 0.5 ? -1 : 1;
+				w.varrer(c, so, k, nova, toques, atras, new double[] {alvo.tau - 0.5, 2, lado < 0 ? 0 : 1});
+				w.quebraDaSilhueta = true;
+				return w;
 			}
 			return v;
 		}
@@ -2067,6 +2216,7 @@ public final class QuedaNaMetropole {
 			List<Golpeado> emOrdem = new ArrayList<>(this.golpeados.values());
 			emOrdem.sort(Comparator.comparingDouble((Golpeado g) -> g.tau).thenComparingLong(g -> g.predio.semente()));
 			double inteira = so.meia();
+			Golpeado primeiro = null;
 			for (Golpeado g : emOrdem) {
 				Predio p = g.predio;
 				double[] proj = projetar(p, k.ex, k.ez, k.fx, k.fz, -k.fz, k.fx);
@@ -2082,11 +2232,43 @@ public final class QuedaNaMetropole {
 					}
 				}
 				int q = (e.meiaEsquerda() < inteira - 1 ? 1 : 0) + (e.meiaDireita() < inteira - 1 ? 1 : 0);
-				if (q == quebradas) {
-					return g;
+				// a SILHUETA LEGÍVEL (a integração): o de maior nota (de frente com a deriva debaixo do telhado, de frente, os outros), o
+				// primeiro entre os de mesma nota
+				if (q == quebradas && (primeiro == null || nota(g, k, this.cidade.regras) > nota(primeiro, k, this.cidade.regras))) {
+					primeiro = g;
 				}
 			}
-			return null;
+			return primeiro;
+		}
+
+		/**
+		 * A NOTA DA SILHUETA no prédio (SILHUETA_LEGIVEL, a integração, 10/10/2026): 2 de frente com a deriva inteira debaixo do telhado, 1 só de
+		 * frente, 0 os outros (de raspão, ou com o eixo ao lado do lote); 0 sempre com a regra desligada (o primeiro, como antes).
+		 */
+		static int nota(Golpeado g, Caminho k, Regras regras) {
+			if (!regras.liga(Regra.SILHUETA_LEGIVEL) || !deFrente(g, k, regras)) {
+				return 0;
+			}
+			return derivaDebaixo(g) ? 2 : 1;
+		}
+
+		/**
+		 * A SILHUETA DE FRENTE no prédio (SILHUETA_LEGIVEL, a integração, 10/10/2026): o eixo entra no lote a até ANGULO_DA_SILHUETA da
+		 * normal da face (pelo voo, ou pelo deslize quando o prédio é golpeado depois de T). A regra desligada (só a prova) aceita todos.
+		 */
+		static boolean deFrente(Golpeado g, Caminho k, Regras regras) {
+			if (!regras.liga(Regra.SILHUETA_LEGIVEL)) {
+				return true;
+			}
+			boolean noDeslize = g.tau >= k.voo && k.deslize > 0;
+			double angulo = noDeslize ? anguloDaEntrada(g.predio, k.tx, k.tz, k.sx, k.sz) : anguloDaEntrada(g.predio, k.ex, k.ez, k.fx, k.fz);
+			return !Double.isNaN(angulo) && angulo <= ANGULO_DA_SILHUETA;
+		}
+
+		/** A DERIVA INTEIRA DEBAIXO DO TELHADO do prédio (a folga dela, FOLGA_DA_DERIVA ou mais: o contorno fecha em cima)? */
+		static boolean derivaDebaixo(Golpeado g) {
+			double folga = g.folgaDaDeriva();
+			return !Double.isNaN(folga) && folga >= FOLGA_DA_DERIVA;
 		}
 
 		/** O bloco é vidro (o desenho dele muda com o estado do prédio: a varredura não o conta). */
@@ -2301,7 +2483,7 @@ public final class QuedaNaMetropole {
 		}
 
 		void destrocoDaAsa(Papel papel, int lado, double tau, double antes, double depois, Sorteio so, Caminho k, int predio, List<Golpeado> lista) {
-			double s = tau - so.medidas.asaAtras() * so.variante.comprimento();
+			double s = tau - so.variante.asa();
 			double[] p = k.ponto(Math.max(0, s));
 			double meio = (antes + depois) / 2;
 			double rx = s <= k.voo ? -k.fz : -k.sz;
@@ -2315,7 +2497,7 @@ public final class QuedaNaMetropole {
 		}
 
 		void destrocoDoMotor(int lado, double tau, Sorteio so, Caminho k, long predio) {
-			double s = tau - so.medidas.motorAtras() * so.variante.comprimento();
+			double s = tau - so.variante.motor();
 			double[] p = k.ponto(Math.max(0, s));
 			double rx = s <= k.voo ? -k.fz : -k.sz;
 			double rz = s <= k.voo ? k.fx : k.sx;
@@ -2359,7 +2541,15 @@ public final class QuedaNaMetropole {
 				}
 				case 1 -> g.motor = true;
 				case 2 -> g.asa = true;
-				default -> g.deriva = true;
+				default -> {
+					g.deriva = true;
+					if (g.derivaAlta == null) {
+						g.derivaAlta = new int[g.topoDaColuna.length];
+						java.util.Arrays.fill(g.derivaAlta, Integer.MIN_VALUE);
+					}
+					int ix = lz * g.largura + lx;
+					g.derivaAlta[ix] = Math.max(g.derivaAlta[ix], wy);
+				}
 			}
 			g.altoGolpeado = Math.max(g.altoGolpeado, g.topoDaColuna[lz * g.largura + lx] + p.piso());
 			if (t.tau() < g.tau) {
@@ -2507,9 +2697,15 @@ public final class QuedaNaMetropole {
 			} else {
 				this.pontos.add(new QuedasDoMundo.Ponto(k.tx, k.tz, QuedasDoMundo.Impacto.CRATERINHA, s.bacia, s.fundoDaBacia, 0));
 			}
-			// o fogo: o tonel da asa, de 0,8 a 0,95 de T a S (no mergulho, na cratera)
+			// o fogo: o tonel da asa, de 0,8 a 0,95 de T a S (no mergulho, na cratera), e nunca mais perto de S que a ponta do nariz até o tonel
+			// da asa da variante (FOGO_ATRAS_DO_NARIZ: com o nariz até S, o tonel não chega mais à frente; ⛑ 10/10/2026, a integração: o centro
+			// sorteado sem saber do avião deixava o tonel da asa do mod Carros além de meio raio dele em ~metade das quedas com fogo)
 			if (s.comFogo) {
-				double[] f = mergulho ? new double[] {k.dx, k.dz} : k.ponto(k.voo + s.centroDoFogo * Math.max(0, this.parada - k.voo));
+				double sFogo = k.voo + s.centroDoFogo * Math.max(0, this.parada - k.voo);
+				if (c.regras.liga(Regra.FOGO_ATRAS_DO_NARIZ)) {
+					sFogo = Math.max(k.voo, Math.min(sFogo, this.parada - s.variante.tonel()));
+				}
+				double[] f = mergulho ? new double[] {k.dx, k.dz} : k.ponto(sFogo);
 				this.fogo = new Fogo(true, f[0], f[1], s.raioDoFogo, s.bairro);
 			} else {
 				this.fogo = new Fogo(false, pS[0], pS[1], 0, s.bairro);
@@ -2589,7 +2785,9 @@ public final class QuedaNaMetropole {
 					golpeados.put(f.getKey(), g);
 				}
 			}
-			boolean silhuetaPosta = false;
+			// a candidata à silhueta (o índice em this.cortes; −1 nenhuma) e a nota dela (a integração, 10/10/2026: Varredura.nota)
+			int candidata = -1;
+			int notaDaCandidata = -1;
 			List<Golpeado> emOrdem = new ArrayList<>(golpeados.values());
 			emOrdem.sort(Comparator.comparingDouble((Golpeado g) -> g.tau).thenComparingLong(g -> g.predio.semente()));
 			for (Golpeado g : emOrdem) {
@@ -2621,13 +2819,16 @@ public final class QuedaNaMetropole {
 				boolean ateOAlto = classe == Classe.ALTO_CORTADO && g.altoGolpeado > g.coroa;
 				Estado estado = this.estado(g.tau);
 				boolean silhueta = false;
-				if (classe == Classe.RASGO && !mergulho && !silhuetaPosta && s.silhueta && p.andares() <= ANDARES_DA_SILHUETA && g.armacao) {
+				if (classe == Classe.RASGO && !mergulho && s.silhueta && p.andares() <= ANDARES_DA_SILHUETA && g.armacao) {
 					double inteira = s.meia();
 					boolean esq = estado.meiaEsquerda() < inteira - 1;
 					boolean dir = estado.meiaDireita() < inteira - 1;
-					if (esq != dir) {
-						silhueta = true;
-						silhuetaPosta = true;
+					// a candidata: a SILHUETA LEGÍVEL (a integração) fica na de maior nota (de frente com a deriva debaixo do telhado, de
+					// frente, as outras), a primeira entre as de mesma nota (desligada a regra, a primeira, como antes)
+					int nota = Varredura.nota(g, k, c.regras);
+					if (esq != dir && nota > notaDaCandidata) {
+						candidata = this.cortes.size();
+						notaDaCandidata = nota;
 					}
 				}
 				// a entrada e a saída da linha no lote: no voo pela projeção do voo; no deslize, pela do deslize (até S)
@@ -2653,6 +2854,14 @@ public final class QuedaNaMetropole {
 						entrada, saida, meiaDoArrasado, estado, silhueta, ateOAlto, separado);
 				this.cortes.add(corte);
 				this.porSemente.put(p.semente(), corte);
+			}
+			if (candidata >= 0) {
+				// a silhueta na candidata de maior nota
+				Corte co = this.cortes.get(candidata);
+				Corte com = new Corte(co.predio(), co.classe(), co.armacao(), co.tau(), co.sMin(), co.sMax(), co.caixa(), co.miolo(), co.casca(), co.fundo(),
+						co.alturaDoCorte(), co.entrada(), co.saida(), co.meiaDoArrasado(), co.estado(), true, co.ateOAlto(), co.separado());
+				this.cortes.set(candidata, com);
+				this.porSemente.put(co.predio().semente(), com);
 			}
 			// o sopro: os prédios perto da faixa no voo (até 30 de lado, ou a faixa de 1 a 6 acima do alto), sem golpe
 			double meia = s.meia();
@@ -2686,19 +2895,123 @@ public final class QuedaNaMetropole {
 
 		private Cauda cauda(Cidade c, Sorteio s, Caminho k) {
 			if (s.cauda < CAUDA[0]) {
-				return new Cauda(PoseDaCauda.DE_PE, 0);
+				return Cauda.sem(PoseDaCauda.DE_PE);
 			}
 			if (s.cauda < CAUDA[1] || k.jeito == Jeito.MERGULHO) {
-				return new Cauda(PoseDaCauda.DEITADA, 0);
+				return Cauda.sem(PoseDaCauda.DEITADA);
 			}
+			// o LEITO (a integração, 10/10/2026): o eixo do voo passa pelo lote num trecho que cabe a cauda (desligado, LEITO_DA_CAUDA: o prédio
+			// de antes, o último alto cortado de 3 a 8 andares antes de T, mesmo com o eixo ao lado do lote, e sem leito nenhum: ⛑ a revisão
+			// da integração, a regra desligada ainda devolvia o leito do último alto cortado quando ele tinha um)
+			double meiaComprida = s.variante.comprimentoDaCauda() / 2 + FOLGA_DO_LEITO;
+			double meiaLarga = s.variante.meiaDaCauda() + FOLGA_DO_LEITO;
+			boolean comLeito = c.regras.liga(Regra.LEITO_DA_CAUDA);
 			Corte melhor = null;
+			double[] leito = null;
 			for (Corte co : this.cortes) {
-				if (co.classe() == Classe.ALTO_CORTADO && co.tau() < k.voo && co.predio().andares() >= ANDARES_DA_CAUDA[0]
-						&& co.predio().andares() <= ANDARES_DA_CAUDA[1] && (melhor == null || co.tau() > melhor.tau())) {
+				if (co.classe() != Classe.ALTO_CORTADO || co.tau() >= k.voo || co.predio().andares() < ANDARES_DA_CAUDA[0]
+						|| co.predio().andares() > ANDARES_DA_CAUDA[1] || melhor != null && co.tau() <= melhor.tau()) {
+					continue;
+				}
+				double[] l = comLeito ? leitoNoLote(co.predio(), k, meiaComprida, meiaLarga) : null;
+				if (l != null || !comLeito) {
 					melhor = co;
+					leito = l;
 				}
 			}
-			return melhor == null ? new Cauda(PoseDaCauda.DEITADA, 0) : new Cauda(PoseDaCauda.PRESA, melhor.predio().semente());
+			if (melhor == null) {
+				return Cauda.sem(PoseDaCauda.DEITADA);
+			}
+			if (leito == null) {
+				return new Cauda(PoseDaCauda.PRESA, melhor.predio().semente(), Double.NaN, Double.NaN, k.fx, k.fz, 0, 0);
+			}
+			return new Cauda(PoseDaCauda.PRESA, melhor.predio().semente(), leito[0], leito[1], k.fx, k.fz, meiaComprida, meiaLarga);
+		}
+
+		/**
+		 * O meio do LEITO DA CAUDA no lote: no trecho em que o eixo do voo (de E, no rumo do voo) atravessa o lote, antes de T, o ponto mais perto
+		 * do meio do trecho em que o retângulo do leito (meia comprida ao longo do rumo, meia larga de lado) cabe inteiro no CORPO do prédio
+		 * (as colunas do desenho cru com peça do primeiro andar para cima: ⛑ 10/10/2026, a sonda da integração, o leito pelo meio do trecho
+		 * no lote pegava o quintal, 11 a 42 colunas no chão, e a cauda ficava na beira, sem os 3 apoios); {x, z}, ou null.
+		 */
+		static double[] leitoNoLote(Predio p, Caminho k, double meiaComprida, double meiaLarga) {
+			double perto = -Double.MAX_VALUE;
+			double longe = Double.MAX_VALUE;
+			double[][] eixos = {{k.ex, k.fx, p.x0(), p.x1() + 1}, {k.ez, k.fz, p.z0(), p.z1() + 1}};
+			for (double[] e : eixos) {
+				if (Math.abs(e[1]) < 1e-12) {
+					if (e[0] < e[2] || e[0] > e[3]) {
+						return null;
+					}
+					continue;
+				}
+				double t1 = (e[2] - e[0]) / e[1];
+				double t2 = (e[3] - e[0]) / e[1];
+				perto = Math.max(perto, Math.min(t1, t2));
+				longe = Math.min(longe, Math.max(t1, t2));
+			}
+			longe = Math.min(longe, k.voo);
+			if (longe - perto < 2 * meiaComprida || perto < 0) {
+				return null;
+			}
+			Volume v = Arquiteto.desenhoCru(p).volume();
+			double meio = (perto + longe) / 2;
+			for (int passo = 0; meio - passo >= perto + meiaComprida || meio + passo <= longe - meiaComprida; passo++) {
+				for (int lado = -1; lado <= 1; lado += 2) {
+					double t = meio + lado * passo;
+					if (t < perto + meiaComprida || t > longe - meiaComprida) {
+						continue;
+					}
+					double cx = k.ex + k.fx * t;
+					double cz = k.ez + k.fz * t;
+					if (leitoNoCorpo(p, v, cx, cz, k.fx, k.fz, meiaComprida, meiaLarga)) {
+						return new double[] {cx, cz};
+					}
+					if (passo == 0) {
+						break;
+					}
+				}
+			}
+			return null;
+		}
+
+		/** A peça do desenho cru no nível de um andar é a laje dele, firme por cima (a laje, a parede, o pilar, a faixa, a base, o piso)? */
+		static boolean lajeDoAndar(Peca p) {
+			return switch (p) {
+				case LAJE, LAJE_VIGA_X, LAJE_VIGA_Z, PISO, PAREDE, PAREDE_GASTA, PILAR, FAIXA, BASE, CONCRETO -> true;
+				default -> false;
+			};
+		}
+
+		/**
+		 * O retângulo do leito (o meio, o rumo, as meias) cabe inteiro no CORPO do prédio: cada coluna dele no lote e com a laje de todo andar
+		 * no desenho cru (lajeDoAndar), num prédio de 2 andares ou mais?
+		 */
+		static boolean leitoNoCorpo(Predio p, Volume v, double cx, double cz, double rx, double rz, double meiaComprida, double meiaLarga) {
+			int r = (int) Math.ceil(Math.sqrt(meiaComprida * meiaComprida + meiaLarga * meiaLarga));
+			for (int x = (int) Math.floor(cx) - r; x <= (int) Math.floor(cx) + r; x++) {
+				for (int z = (int) Math.floor(cz) - r; z <= (int) Math.floor(cz) + r; z++) {
+					double dx = x + 0.5 - cx;
+					double dz = z + 0.5 - cz;
+					if (Math.abs(dx * rx + dz * rz) > meiaComprida || Math.abs(-dx * rz + dz * rx) > meiaLarga) {
+						continue;
+					}
+					if (!p.contem(x, z)) {
+						return false;
+					}
+					// a laje de todo andar (o vão da escada e do poço atravessa os andares: a laje do leito não teria o meio; ⛑ a sonda, o
+					// leito no vão do hospital e do edifício, a cauda com a face de baixo sobre ele)
+					for (int y = Predio.ALTURA_DO_ANDAR; y < Predio.ALTURA_DO_ANDAR * p.andares() && y < v.altura; y += Predio.ALTURA_DO_ANDAR) {
+						if (!lajeDoAndar(v.em(x - p.x0(), y, z - p.z0()))) {
+							return false;
+						}
+					}
+					if (p.andares() < 2) {
+						return false;
+					}
+				}
+			}
+			return true;
 		}
 
 		// ---------------------------------------------------------------------------------------- os montes
@@ -3013,8 +3326,7 @@ public final class QuedaNaMetropole {
 			Caminho k = this.caminho;
 			Medidas m = this.sorteio.medidas;
 			Variante va = this.sorteio.variante;
-			double comp = va.comprimento();
-			double[] atras = {0, m.motorAtras() * comp, m.asaAtras() * comp, m.derivaAtras() * comp};
+			double[] atras = {0, va.motor(), va.asa(), va.deriva()};
 			Golpe melhor = Golpe.NADA;
 			for (int seg = 0; seg < 2; seg++) {
 				double[] slh = seg == 0 ? k.noVoo(x + 0.5, y + 0.5, z + 0.5, 0) : k.noDeslize(x + 0.5, y + 0.5, z + 0.5, m.raio(), 0);
@@ -3157,8 +3469,7 @@ public final class QuedaNaMetropole {
 		/** O fundo da silhueta no lado l do ponto {s, l, h} do voo, com o estado de lá (NaN onde nenhuma lâmina passa). */
 		private double fundoEm(double[] slh) {
 			Medidas m = this.sorteio.medidas;
-			double comp = this.sorteio.variante.comprimento();
-			double tau = Math.abs(slh[1]) <= m.raio() + 1 ? slh[0] : slh[0] + m.asaAtras() * comp;
+			double tau = Math.abs(slh[1]) <= m.raio() + 1 ? slh[0] : slh[0] + this.sorteio.variante.asa();
 			return FaixaDoAviao.fundoEm(m, this.sorteio.variante, this.estado(tau), slh[1]);
 		}
 
@@ -3213,6 +3524,25 @@ public final class QuedaNaMetropole {
 		public int topo(int x, int z) {
 			Marca mk = this.marcaPelaConta(x, z);
 			return mk == null ? Integer.MIN_VALUE : this.base(x, z) + mk.delta();
+		}
+
+		/**
+		 * A LAJE SOLTA DA BEIRA (LAJE_NA_BEIRA; a integração, 10/10/2026): a coluna do núcleo tem, em cima do topo, a laje de asfalto rachado
+		 * solta? Só na beira, onde o topo fica no ASFALTO RACHADO: a PISTA da rua (a faixa do Leito, a mesma regra da parte c para o material
+		 * do topo), sem a terra jogada (a marca 0) e sem a marca queimada (o topo queimado é o concreto queimado, e não há laje queimada); na
+		 * fração sorteada da queda, pelo ruído da coluna (o segundo, à parte do da beira). A parte c escreve a laje no y topo + 1; o mod
+		 * Carros conta o chão meio bloco acima do topo. ⛑ A revisão da integração (11/10/2026): só com a rua da marca, a sonda achou 63% das
+		 * lajes fora do asfalto (na calçada esmagada 180, no concreto queimado 176, no chão 7, de 577 nas 60 primeiras quedas).
+		 */
+		public boolean lajeSolta(int x, int z) {
+			Marca mk = this.marcaPelaConta(x, z);
+			Regras r = this.cidade.regras;
+			boolean naPista = r.liga(Regra.LAJE_NA_PISTA);
+			if (mk == null || !mk.beira() || !mk.rua() || mk.revirada() || mk.delta() != 0 || naPista && mk.queimado() || !r.liga(Regra.LAJE_SOLTA)) {
+				return false;
+			}
+			return this.cidade.povoados.dado(this.semente ^ chave(x, z) * 0x632BE59BD9B4E019L, 1, R_MARCA) < this.sorteio.lajeNaBeira
+					&& (!naPista || this.cidade.pista(x, z));
 		}
 
 		/** A coluna pode ser do chão da queda (a máscara do longe de quê e dos lotes: a crítica, 2)? */
@@ -3345,7 +3675,7 @@ public final class QuedaNaMetropole {
 				if (this.ladoDoRisco != 0) {
 					double[] voo = k.voo2d(px, pz);
 					if (voo[0] >= k.voo - s.riscoAntes && voo[0] <= k.voo
-							&& Math.abs(voo[1] - this.ladoDoRisco * Math.min(s.meia(), this.estado(voo[0] + s.medidas.asaAtras() * s.variante.comprimento())
+							&& Math.abs(voo[1] - this.ladoDoRisco * Math.min(s.meia(), this.estado(voo[0] + s.variante.asa())
 									.meia(this.ladoDoRisco))) <= 0.5 && !no) {
 						no = true;
 						revirada = true;
@@ -3496,7 +3826,7 @@ public final class QuedaNaMetropole {
 					if (Math.abs(lv) <= m.raio() + 1 && barriga - chao <= BAIXO) {
 						return Zona.VOO_BAIXO;
 					}
-					double tauAsa = sv + m.asaAtras() * s.variante.comprimento();
+					double tauAsa = sv + s.variante.asa();
 					int lado = lv < 0 ? -1 : 1;
 					double a = Math.abs(lv);
 					if (tauAsa <= this.parada && a <= this.estado(tauAsa).meia(lado) && a >= m.inicioDaAsa()) {
@@ -3511,7 +3841,7 @@ public final class QuedaNaMetropole {
 			if (k.deslize > 0) {
 				double[] slh = k.noDeslize(px, 0, pz, m.raio(), 0);
 				if (slh != null) {
-					double tauAsa = slh[0] + m.asaAtras() * s.variante.comprimento();
+					double tauAsa = slh[0] + s.variante.asa();
 					int lado = slh[1] < 0 ? -1 : 1;
 					double a = Math.abs(slh[1]);
 					if (slh[0] <= this.parada && a <= m.raio() + 1) {

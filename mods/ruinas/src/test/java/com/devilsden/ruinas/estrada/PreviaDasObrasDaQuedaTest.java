@@ -40,7 +40,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
 /**
  * A PRÉVIA DAS OBRAS DA QUEDA (M4A2h-c, 10/10/2026), sem jogo: de cima, o que o chão, os postes e o mobiliário da cidade da queda ficam (as
  * obras de cada chunk pela conta, o ObrasDaQueda.doChunk; os postes pelo ObrasDaQueda.poste; a sinalização pela Sinalizacao.daMetropole):
- * o núcleo pelo material e pela fundura (o fundo do sulco mais escuro), os montes pela altura, o chão queimado (a pista rachada na cor da
+ * o núcleo pelo material e pela fundura (o fundo do sulco mais escuro) e a laje solta da beira por cima (desde a revisão da integração,
+ * 11/10/2026), os montes pela altura, o chão queimado (a pista rachada na cor da
  * pista de antes, com o ponto claro: no jogo, a cor não muda), as ruas, a calçada e o canteiro, os lotes (o prédio no desenho mais
  * escuro que o quintal aberto, o que queima), as árvores do canteiro (inteira, toco, saiu), os postes de luz (de pé, mudado pela queda, não
  * nasceu), o mobiliário (de pé, forçado, não nasceu: as anotações da Sinalizacao.naQueda) e as faixas de pedestre; a linha de E a T e o
@@ -63,6 +64,8 @@ class PreviaDasObrasDaQuedaTest {
 		MATERIAIS.put(Material.COBERTURA, new Color(0xD8C078));
 		MATERIAIS.put(Material.CONCRETO_QUEIMADO, new Color(0x202020));
 		MATERIAIS.put(Material.CHAO_QUEIMADO, new Color(0x2E2418));
+		// a laje solta de asfalto rachado da beira, em cima do topo (a integração; ⛑ a revisão dela, 11/10/2026: a prévia não a pintava)
+		MATERIAIS.put(Material.LAJE_RACHADA, new Color(0x7A7A90));
 	}
 
 	static Path pasta() throws IOException {
@@ -167,6 +170,7 @@ class PreviaDasObrasDaQuedaTest {
 		int nucleo = 0;
 		int montes = 0;
 		int queimadas = 0;
+		int lajes = 0;
 		for (long k : q.chunks()) {
 			int cx = (int) (k >> 32);
 			int cz = (int) k;
@@ -174,11 +178,20 @@ class PreviaDasObrasDaQuedaTest {
 					cx * 16, cz * 16, Set.of()).colunas()) {
 				Color cor;
 				boolean rachada = false;
+				boolean laje = false;
 				if (c.tipo() == Tipo.NUCLEO) {
 					nucleo++;
 					int delta = q.marca(c.x(), c.z()).delta();
 					cor = MATERIAIS.get(c.faixas().get(1).material());
 					cor = delta < 0 ? escurecer(cor, Math.max(0.35, 1 + 0.12 * delta)) : delta > 0 ? brighter(cor, 0.18 * delta) : cor;
+					// a laje solta em cima do topo: a cor dela, com a borda da cor do topo de baixo
+					laje = c.faixas().stream().anyMatch(f -> f.material() == Material.LAJE_RACHADA);
+					if (laje) {
+						lajes++;
+						g.setColor(cor);
+						g.fillRect((c.x() - x0) * px, (c.z() - z0) * px + topo, px, px);
+						cor = MATERIAIS.get(Material.LAJE_RACHADA);
+					}
 				} else if (c.tipo() == Tipo.MONTE) {
 					montes++;
 					double alto = q.monte(c.x(), c.z());
@@ -194,7 +207,12 @@ class PreviaDasObrasDaQuedaTest {
 					queimadas++;
 				}
 				g.setColor(cor);
-				g.fillRect((c.x() - x0) * px, (c.z() - z0) * px + topo, px, px);
+				if (laje && px >= 4) {
+					// a laje: o quadrado de dentro (meio bloco, por cima do topo)
+					g.fillRect((c.x() - x0) * px + 1, (c.z() - z0) * px + topo + 1, px - 2, px - 2);
+				} else {
+					g.fillRect((c.x() - x0) * px, (c.z() - z0) * px + topo, px, px);
+				}
 				if (rachada && px >= 4) {
 					int d = Math.max(1, px / 3);
 					g.setColor(PONTO_DA_RACHADA);
@@ -308,8 +326,8 @@ class PreviaDasObrasDaQuedaTest {
 		// o título e a legenda
 		g.setColor(Color.BLACK);
 		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 14));
-		String titulo = String.format(Locale.ROOT, "%s, %s, mundo %d: %d colunas do núcleo, %d de monte, %d queimadas; %d postes de pé (%d não nascem), %d "
-				+ "objetos", q.jeito(), q.familia(), sal, nucleo, montes, queimadas, postes, apagados, objetos);
+		String titulo = String.format(Locale.ROOT, "%s, %s, mundo %d: %d colunas do núcleo (%d com a laje solta), %d de monte, %d queimadas; %d postes de pé "
+				+ "(%d não nascem), %d objetos", q.jeito(), q.familia(), sal, nucleo, lajes, montes, queimadas, postes, apagados, objetos);
 		g.drawString(titulo, 6, 18);
 		g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
 		g.drawString(String.format(Locale.ROOT, "%s em (%d, %d); E→T azul, T→S preto; 1 bloco = %d px", q.metropole().tipo(), q.metropole().x(),
@@ -344,6 +362,7 @@ class PreviaDasObrasDaQuedaTest {
 		itens.add(new Object[] {"areia da idade", MATERIAIS.get(Material.COBERTURA)});
 		itens.add(new Object[] {"concreto queimado", MATERIAIS.get(Material.CONCRETO_QUEIMADO)});
 		itens.add(new Object[] {"chão queimado (núcleo)", MATERIAIS.get(Material.CHAO_QUEIMADO)});
+		itens.add(new Object[] {"laje solta de asfalto rachado (na beira; a borda, o topo de baixo)", MATERIAIS.get(Material.LAJE_RACHADA)});
 		itens.add(new Object[] {"monte (mais escuro: mais alto)", new Color(0xC8A070)});
 		itens.add(new Object[] {"queimado fora do núcleo (o chão, o lote aberto, o quintal aberto, a pista preta)", new Color(0x4A4038)});
 		itens.add(new Object[] {"pista (a rachada no fogo tem a mesma cor: no bioma comum, nada muda)", PISTA});

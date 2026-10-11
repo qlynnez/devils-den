@@ -25,6 +25,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.function.Function;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -117,7 +118,9 @@ class ObrasDaQuedaTest {
 	 */
 	static Function<Predio, Volume> volumes(PlantaDaMetropole planta) {
 		Map<Long, Volume> feitos = new HashMap<>();
-		return p -> feitos.computeIfAbsent(p.semente(), k -> Arquiteto.projetar(p, planta.explosoes()));
+		// com o que a queda fez no prédio (o corte da parte b: o Arquiteto.naQueda da planta, a mesma conta do Rodovias.volume; ⛑ 10/10/2026,
+		// a integração do M4A2h: o desenho dos testes era o de antes do corte, e o oDesenhoEODoJogo pegou a diferença)
+		return p -> feitos.computeIfAbsent(p.semente(), k -> Arquiteto.projetar(p, planta.explosoes(), Arquiteto.naQueda(planta.queda(), p)));
 	}
 
 	static List<Povoado> metropoles(Rodovias r) {
@@ -152,6 +155,13 @@ class ObrasDaQuedaTest {
 		long nucleoFaltando;
 		long topoDiferente;
 		long simuladaDiferente;
+		// a laje solta da beira (a integração): as colunas com ela, as da obra fora do plano, as beiras no asfalto
+		long lajesSoltas;
+		long lajesForaDoPlano;
+		/** As colunas da beira do núcleo com o topo no asfalto rachado (a pista sem a marca queimada) e sem a terra jogada. */
+		long beirasNaPista;
+		/** O material do topo debaixo de cada laje solta. */
+		Map<String, Long> debaixoDaLaje = new TreeMap<>();
 		Map<Integer, Long> marcas = new TreeMap<>();
 		Map<String, Long> materiais = new TreeMap<>();
 		// 3. o limiar
@@ -259,6 +269,10 @@ class ObrasDaQuedaTest {
 			this.nucleoFaltando += o.nucleoFaltando;
 			this.topoDiferente += o.topoDiferente;
 			this.simuladaDiferente += o.simuladaDiferente;
+			this.lajesSoltas += o.lajesSoltas;
+			this.lajesForaDoPlano += o.lajesForaDoPlano;
+			this.beirasNaPista += o.beirasNaPista;
+			somar(this.debaixoDaLaje, o.debaixoDaLaje);
 			somar(this.marcas, o.marcas);
 			somar(this.materiais, o.materiais);
 			this.beiras += o.beiras;
@@ -400,6 +414,16 @@ class ObrasDaQuedaTest {
 				SAIS.length, M.chunks, (System.nanoTime() - t0) / 1e9);
 	}
 
+	/**
+	 * Solta os 5 mundos no fim da classe (⛑ 10/10/2026, a integração do M4A2h: com o corte da parte b, o Rodovias de cada mundo guarda as
+	 * plantas das metrópoles da queda e os desenhos cortados que os testes pedem, e, sem soltar, a JVM dos testes do build inteiro estourou a
+	 * memória numa classe de depois).
+	 */
+	@AfterAll
+	static void soltar() {
+		MUNDOS.clear();
+	}
+
 	/** Tudo o que os testes leem de uma queda (o plano não fica guardado: a memória). */
 	static void medir(long sal, Rodovias r, Povoado m, Medidas md) {
 		PlantaDaMetropole planta = planta(r, m, TODAS);
@@ -500,8 +524,24 @@ class ObrasDaQuedaTest {
 			List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, c.x() & ~15, c.z() & ~15);
 			Simulada s = Simulada.antes(planta, ruas, g, d, lote, c.x(), c.z(), quedas, Set.of());
 			s.aplicar(c);
-			if (s.alto() != c.topo() || s.em(c.topo()) != 'S') {
+			// o topo é o bloco inteiro da conta; com a laje solta da beira (a integração), ela fica logo em cima dele, e só nas colunas do plano
+			boolean laje = q.lajeSolta(c.x(), c.z());
+			if (s.em(c.topo()) != 'S' || s.alto() != (laje ? c.topo() + 1 : c.topo()) || laje && s.em(c.topo() + 1) != 'L') {
 				md.simuladaDiferente++;
+			}
+			// o topo debaixo da laje, pelo material que a obra escreve (⛑ a revisão da integração, 11/10/2026: o rótulo dizia "beiras no
+			// asfalto" e contava toda beira da rua, a calçada e o queimado também; 63% das lajes ficavam fora do asfalto)
+			ObrasDaQueda.Material doTopo = c.faixas().get(1).material();
+			if (laje) {
+				md.lajesSoltas++;
+				mais(md.debaixoDaLaje, doTopo.name().toLowerCase(Locale.ROOT));
+			}
+			if (c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA) != laje) {
+				md.lajesForaDoPlano++;
+			}
+			QuedaNaMetropole.Marca mk = q.marca(c.x(), c.z());
+			if (mk.beira() && !mk.revirada() && mk.delta() == 0 && doTopo == ObrasDaQueda.Material.ASFALTO_RACHADO) {
+				md.beirasNaPista++;
 			}
 		}
 		// 3. o limiar: o degrau criado na beira do núcleo, e a rua que viraria ponte ou aterraria a vala se a obra viesse antes dela
@@ -1462,6 +1502,7 @@ class ObrasDaQuedaTest {
 							this.y.put(f.y0(), 'L');
 						}
 					}
+					case LAJE_RACHADA -> this.y.put(f.y0(), 'L');
 					case QUEIMAR -> {
 					}
 					default -> {
@@ -1562,13 +1603,15 @@ class ObrasDaQuedaTest {
 				+ "o controle (só a faixa de antes), em %d de %d%n", chunks, casos.size(), colunas, queimadas, semConta[0], semConta[2], soOPe[0],
 				soOPe[2], soAPeca[1], soAPeca[2], comAPeca[1], comAPeca[2], controle[1], controle[2]);
 		System.out.printf(Locale.ROOT, "[medida] o prédio de madeira encostado no núcleo: %d quedas com troncos de lote (o pilar e a faixa do estilo madeira, "
-				+ "a árvore do parque) a 1 coluna do núcleo, %d troncos ali, %d deles no próprio núcleo acima do topo; com o laço próprio, %d troncos fora "
-				+ "do núcleo mudam e o mundo muda com a ordem em %d quedas; a prova (o derrubar da Estrada): %d troncos fora do núcleo saem, e o mundo muda "
-				+ "com a ordem em %d quedas%n", madeira[0], madeira[1], madeira[2], madeira[3], madeira[4], derrubando[3], derrubando[4]);
+				+ "a árvore do parque) a 1 coluna do núcleo, %d troncos ali (o desenho sem o corte, o pior caso), %d deles no próprio núcleo acima do "
+				+ "topo (no desenho cortado do jogo, o núcleo vazio da parte b: %d); com o laço próprio, %d troncos fora do núcleo mudam e o mundo muda "
+				+ "com a ordem em %d quedas; a prova (o derrubar da Estrada): %d troncos fora do núcleo saem, e o mundo muda com a ordem em %d "
+				+ "quedas%n", madeira[0], madeira[1], madeira[2], madeira[5], madeira[3], madeira[4], derrubando[3], derrubando[4]);
 		assertTrue(semConta[0] > 0, "a prova da ordem dos chunks não pega: o poste sem a conta da queda dá o mesmo mundo em qualquer ordem");
 		assertTrue(comAPeca[1] > 0, "a prova do chão queimado não pega: a peça da estrada por cima dá o mesmo chão em qualquer ordem");
 		assertEquals(0, controle[1], "o chão queimado muda com a ordem sem a peça da estrada contar");
 		assertTrue(madeira[0] > 0 && madeira[2] > 0, "nenhum prédio de madeira com tronco no núcleo: " + madeira[0] + " quedas");
+		assertEquals(0, madeira[5], "tronco no núcleo do desenho cortado (o núcleo vazio da parte b)");
 		assertEquals(0, madeira[3] + madeira[4], "a obra mexe fora das colunas do núcleo");
 		assertTrue(derrubando[3] > 0 && derrubando[4] > 0, "a prova do prédio de madeira não pega");
 	}
@@ -1662,6 +1705,7 @@ class ObrasDaQuedaTest {
 		int noNucleo = 0;
 		int mudam = 0;
 		int comAOrdem = 0;
+		int noNucleoCortado = 0;
 		for (Caso caso : casos) {
 			Rodovias r = MUNDOS.get(caso.sal());
 			PlantaDaMetropole planta = planta(r, caso.m(), TODAS);
@@ -1676,22 +1720,30 @@ class ObrasDaQuedaTest {
 				if (!(p.estilo() == Predio.Estilo.MADEIRA && p.tipo() != Predio.Tipo.ESQUELETO || p.tipo() == Predio.Tipo.PARQUE)) {
 					continue;
 				}
+				// o desenho SEM O CORTE (o pior caso: ⛑ 10/10/2026, a integração do M4A2h, com a parte b o Rodovias.volume dá o desenho
+				// cortado, e o núcleo vazio do lote arrasado já não tem tronco nenhum; o laço da obra continua não podendo mexer fora da coluna,
+				// e o desenho de antes do corte é o que põe tronco no núcleo); e o cortado, o do jogo, conferido sem tronco no núcleo
 				com.devilsden.ruinas.cidade.Volume v = null;
+				com.devilsden.ruinas.cidade.Volume cortado = null;
 				for (int x = p.x0(); x <= p.x1(); x++) {
 					for (int z = p.z0(); z <= p.z1(); z++) {
 						if (!pertoDoNucleo(topos, x, z)) {
 							continue;
 						}
 						if (v == null) {
-							v = r.volume(p, planta.explosoes());
+							v = Arquiteto.projetar(p, planta.explosoes());
+							cortado = Arquiteto.projetar(p, planta.explosoes(), Arquiteto.naQueda(q, p));
 						}
+						Integer topo = topos.get(ObrasDaQueda.chave(x, z));
 						for (int ly = 0; ly < v.altura; ly++) {
 							if (tronco(p, v.em(x - p.x0(), ly, z - p.z0()))) {
 								troncos.add(List.of(x, p.piso() + ly, z));
-								Integer topo = topos.get(ObrasDaQueda.chave(x, z));
 								if (topo != null && p.piso() + ly > topo) {
 									aqui++;
 								}
+							}
+							if (topo != null && p.piso() + ly > topo && ly < cortado.altura && tronco(p, cortado.em(x - p.x0(), ly, z - p.z0()))) {
+								noNucleoCortado++;
 							}
 						}
 					}
@@ -1719,7 +1771,7 @@ class ObrasDaQuedaTest {
 			}
 			comAOrdem += ida.equals(volta) ? 0 : 1;
 		}
-		return new int[] {quedas, encostados, noNucleo, mudam, comAOrdem};
+		return new int[] {quedas, encostados, noNucleo, mudam, comAOrdem, noNucleoCortado};
 	}
 
 	static boolean pertoDoNucleo(Map<Long, Integer> topos, int x, int z) {
@@ -1965,6 +2017,36 @@ class ObrasDaQuedaTest {
 		assertEquals(0, M.nucleoForaDoIndice + M.nucleoFaltando, "o núcleo das obras não é o do índice");
 		assertEquals(0, M.topoDiferente, "o topo da obra não é o do plano");
 		assertEquals(0, M.simuladaDiferente, "a coluna escrita não acaba no topo");
+		// A LAJE SOLTA DA BEIRA (o plano, 4.5; a integração, 10/10/2026): só nas colunas do plano (o lajeSolta), na fração dele das beiras na
+		// pista (de 15 a 30% por queda), e SÓ EM CIMA DO ASFALTO RACHADO (⛑ a revisão da integração: 63% das lajes ficavam na calçada
+		// esmagada, no concreto queimado ou no chão)
+		long foraDoAsfalto = M.lajesSoltas - M.debaixoDaLaje.getOrDefault("asfalto_rachado", 0L);
+		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d colunas de %d beiras na pista (o topo no asfalto rachado; %.1f%%), %d da obra fora do "
+				+ "plano; o topo debaixo dela %s%n", M.lajesSoltas, M.beirasNaPista, 100.0 * M.lajesSoltas / Math.max(1, M.beirasNaPista), M.lajesForaDoPlano,
+				M.debaixoDaLaje);
+		assertEquals(0, M.lajesForaDoPlano, "a laje solta da obra fora das colunas do plano");
+		assertEquals(0, foraDoAsfalto, "a laje solta fora do asfalto rachado: " + M.debaixoDaLaje);
+		double fracao = (double) M.lajesSoltas / Math.max(1, M.beirasNaPista);
+		assertTrue(M.beirasNaPista > 1000 && fracao >= 0.12 && fracao <= 0.33, "a laje solta em " + M.lajesSoltas + " de " + M.beirasNaPista);
+		// a prova da laje no asfalto: as mesmas quedas com a regra de antes no plano (LAJE_NA_PISTA desligada: toda beira da rua) põem a laje
+		// em cima da calçada esmagada e do concreto queimado
+		long provaDaLaje = 0;
+		for (Caso caso : M.casos.subList(0, 10)) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(QuedaNaMetropole.Regra.LAJE_NA_PISTA));
+			Plano q = planta.queda();
+			for (long k : q.chunks()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), volumes(planta), (int) (k >> 32) * 16, (int) k * 16,
+						Set.of()).colunas()) {
+					if (c.tipo() == Tipo.NUCLEO && c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA)
+							&& c.faixas().get(1).material() != ObrasDaQueda.Material.ASFALTO_RACHADO) {
+						provaDaLaje++;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova da laje no asfalto (a regra de antes, 10 quedas): %d lajes fora do asfalto rachado%n", provaDaLaje);
+		assertTrue(provaDaLaje > 0, "a prova: com a regra de antes, nenhuma laje fora do asfalto");
 		// a prova: a obra sem limpar acima (o que estava em cima do topo, o chão, a laje, a árvore, fica)
 		long erradas = 0;
 		for (Caso caso : M.casos.subList(0, 10)) {
