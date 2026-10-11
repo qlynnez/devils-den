@@ -158,7 +158,10 @@ class ObrasDaQuedaTest {
 		// a laje solta da beira (a integração): as colunas com ela, as da obra fora do plano, as beiras no asfalto
 		long lajesSoltas;
 		long lajesForaDoPlano;
-		long beirasNoAsfalto;
+		/** As colunas da beira do núcleo com o topo no asfalto rachado (a pista sem a marca queimada) e sem a terra jogada. */
+		long beirasNaPista;
+		/** O material do topo debaixo de cada laje solta. */
+		Map<String, Long> debaixoDaLaje = new TreeMap<>();
 		Map<Integer, Long> marcas = new TreeMap<>();
 		Map<String, Long> materiais = new TreeMap<>();
 		// 3. o limiar
@@ -268,7 +271,8 @@ class ObrasDaQuedaTest {
 			this.simuladaDiferente += o.simuladaDiferente;
 			this.lajesSoltas += o.lajesSoltas;
 			this.lajesForaDoPlano += o.lajesForaDoPlano;
-			this.beirasNoAsfalto += o.beirasNoAsfalto;
+			this.beirasNaPista += o.beirasNaPista;
+			somar(this.debaixoDaLaje, o.debaixoDaLaje);
 			somar(this.marcas, o.marcas);
 			somar(this.materiais, o.materiais);
 			this.beiras += o.beiras;
@@ -525,14 +529,19 @@ class ObrasDaQuedaTest {
 			if (s.em(c.topo()) != 'S' || s.alto() != (laje ? c.topo() + 1 : c.topo()) || laje && s.em(c.topo() + 1) != 'L') {
 				md.simuladaDiferente++;
 			}
+			// o topo debaixo da laje, pelo material que a obra escreve (⛑ a revisão da integração, 11/10/2026: o rótulo dizia "beiras no
+			// asfalto" e contava toda beira da rua, a calçada e o queimado também; 63% das lajes ficavam fora do asfalto)
+			ObrasDaQueda.Material doTopo = c.faixas().get(1).material();
 			if (laje) {
 				md.lajesSoltas++;
+				mais(md.debaixoDaLaje, doTopo.name().toLowerCase(Locale.ROOT));
 			}
 			if (c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA) != laje) {
 				md.lajesForaDoPlano++;
 			}
-			if (q.marca(c.x(), c.z()).beira() && q.marca(c.x(), c.z()).rua() && !q.marca(c.x(), c.z()).revirada() && q.marca(c.x(), c.z()).delta() == 0) {
-				md.beirasNoAsfalto++;
+			QuedaNaMetropole.Marca mk = q.marca(c.x(), c.z());
+			if (mk.beira() && !mk.revirada() && mk.delta() == 0 && doTopo == ObrasDaQueda.Material.ASFALTO_RACHADO) {
+				md.beirasNaPista++;
 			}
 		}
 		// 3. o limiar: o degrau criado na beira do núcleo, e a rua que viraria ponte ou aterraria a vala se a obra viesse antes dela
@@ -2008,13 +2017,36 @@ class ObrasDaQuedaTest {
 		assertEquals(0, M.nucleoForaDoIndice + M.nucleoFaltando, "o núcleo das obras não é o do índice");
 		assertEquals(0, M.topoDiferente, "o topo da obra não é o do plano");
 		assertEquals(0, M.simuladaDiferente, "a coluna escrita não acaba no topo");
-		// A LAJE SOLTA DA BEIRA (o plano, 4.5; a integração, 10/10/2026): só nas colunas do plano (o lajeSolta), na fração dele das beiras no
-		// asfalto (de 15 a 30% por queda)
-		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d colunas de %d beiras no asfalto (%.1f%%), %d da obra fora do plano%n", M.lajesSoltas,
-				M.beirasNoAsfalto, 100.0 * M.lajesSoltas / Math.max(1, M.beirasNoAsfalto), M.lajesForaDoPlano);
+		// A LAJE SOLTA DA BEIRA (o plano, 4.5; a integração, 10/10/2026): só nas colunas do plano (o lajeSolta), na fração dele das beiras na
+		// pista (de 15 a 30% por queda), e SÓ EM CIMA DO ASFALTO RACHADO (⛑ a revisão da integração: 63% das lajes ficavam na calçada
+		// esmagada, no concreto queimado ou no chão)
+		long foraDoAsfalto = M.lajesSoltas - M.debaixoDaLaje.getOrDefault("asfalto_rachado", 0L);
+		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d colunas de %d beiras na pista (o topo no asfalto rachado; %.1f%%), %d da obra fora do "
+				+ "plano; o topo debaixo dela %s%n", M.lajesSoltas, M.beirasNaPista, 100.0 * M.lajesSoltas / Math.max(1, M.beirasNaPista), M.lajesForaDoPlano,
+				M.debaixoDaLaje);
 		assertEquals(0, M.lajesForaDoPlano, "a laje solta da obra fora das colunas do plano");
-		double fracao = (double) M.lajesSoltas / Math.max(1, M.beirasNoAsfalto);
-		assertTrue(M.beirasNoAsfalto > 1000 && fracao >= 0.12 && fracao <= 0.33, "a laje solta em " + M.lajesSoltas + " de " + M.beirasNoAsfalto);
+		assertEquals(0, foraDoAsfalto, "a laje solta fora do asfalto rachado: " + M.debaixoDaLaje);
+		double fracao = (double) M.lajesSoltas / Math.max(1, M.beirasNaPista);
+		assertTrue(M.beirasNaPista > 1000 && fracao >= 0.12 && fracao <= 0.33, "a laje solta em " + M.lajesSoltas + " de " + M.beirasNaPista);
+		// a prova da laje no asfalto: as mesmas quedas com a regra de antes no plano (LAJE_NA_PISTA desligada: toda beira da rua) põem a laje
+		// em cima da calçada esmagada e do concreto queimado
+		long provaDaLaje = 0;
+		for (Caso caso : M.casos.subList(0, 10)) {
+			Rodovias r = MUNDOS.get(caso.sal());
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(QuedaNaMetropole.Regra.LAJE_NA_PISTA));
+			Plano q = planta.queda();
+			for (long k : q.chunks()) {
+				for (Coluna c : ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), volumes(planta), (int) (k >> 32) * 16, (int) k * 16,
+						Set.of()).colunas()) {
+					if (c.tipo() == Tipo.NUCLEO && c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA)
+							&& c.faixas().get(1).material() != ObrasDaQueda.Material.ASFALTO_RACHADO) {
+						provaDaLaje++;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova da laje no asfalto (a regra de antes, 10 quedas): %d lajes fora do asfalto rachado%n", provaDaLaje);
+		assertTrue(provaDaLaje > 0, "a prova: com a regra de antes, nenhuma laje fora do asfalto");
 		// a prova: a obra sem limpar acima (o que estava em cima do topo, o chão, a laje, a árvore, fica)
 		long erradas = 0;
 		for (Caso caso : M.casos.subList(0, 10)) {

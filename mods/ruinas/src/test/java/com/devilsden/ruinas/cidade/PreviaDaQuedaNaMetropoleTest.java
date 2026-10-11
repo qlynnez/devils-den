@@ -43,7 +43,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * de E a T e o deslize até S, D, os destroços do ar e as explosões que ficaram e as que saíram) e de lado (a linha contra o alto dos prédios
  * golpeados ao longo do caminho, o chão e o fundo e o topo da silhueta), de ao menos 6 quedas de cada jeito; e a silhueta de cada família
  * de frente (o miolo e a casca, inteira e com a asa de um lado quebrada). É para o agente conferir o algoritmo; quem aprova é a foto no
- * jogo (a parte e). A parte b acrescenta a vista das fachadas num método próprio. Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS,
+ * jogo (a parte e). A parte b acrescenta a vista das fachadas num método próprio, e a revisão da integração (11/10/2026), o prédio da
+ * cauda presa com o leito, de cima e em dois cortes (oLeitoDaCaudaPresa). Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS,
  * ou para java.io.tmpdir/devilsden-previas-queda-na-metropole.
  */
 class PreviaDaQuedaNaMetropoleTest {
@@ -531,6 +532,142 @@ class PreviaDaQuedaNaMetropoleTest {
 			case CHAO, CALCADA, BASE -> new Color(0x9A9080);
 			default -> new Color(0xDCD6C8);
 		};
+	}
+
+	// ------------------------------------------------------------------- o leito da cauda presa (a revisão da integração)
+	/** Quantos prédios da cauda presa a prévia mostra (os leitos são raros: ~4 nas 609 quedas dos 5 mundos). */
+	static final int LEITOS = 4;
+
+	/**
+	 * O PRÉDIO DA CAUDA PRESA (⛑ a revisão da integração do M4A2h, 11/10/2026: nenhuma prévia mostrava o leito, e o leito à faca só apareceu
+	 * na sonda): dos mundos dos testes, com a chave, até LEITOS prédios da cauda presa com o leito, cada um de cima (o alto de cada coluna
+	 * pela peça, mais claro quanto mais alto; o retângulo do leito do plano em azul, o alcance da beira em verde) e de lado (dois cortes pelo meio do
+	 * leito: ao longo do rumo do voo e de través), em três colunas: o desenho depois do estrago (antes do corte), o leito à faca (a regra
+	 * BEIRA_DO_LEITO desligada) e o pronto.
+	 */
+	@Test
+	void oLeitoDaCaudaPresa() throws IOException {
+		int feitos = 0;
+		for (long sal : QuedaNaMetropoleTest.SAIS) {
+			if (feitos >= LEITOS) {
+				break;
+			}
+			Rodovias r = QuedaNaMetropoleTest.mundo(sal);
+			for (Povoado m : QuedaNaMetropoleTest.metropoles(r)) {
+				if (feitos >= LEITOS) {
+					break;
+				}
+				Plano q = QuedaNaMetropoleTest.plano(r, m, Regras.PADRAO.comTodas(true));
+				QuedaNaMetropole.Cauda ca = q.semLugar() ? null : q.cauda();
+				if (ca == null || ca.pose() != QuedaNaMetropole.PoseDaCauda.PRESA || Double.isNaN(ca.x())) {
+					continue;
+				}
+				Predio p = q.corte(ca.predio()).predio();
+				String nome = String.format(Locale.ROOT, "queda_leito_da_cauda_%02d_%s_%d_%s", ++feitos, p.tipo().name().toLowerCase(Locale.ROOT), p.andares(),
+						q.familia());
+				ImageIO.write(leito(q, p), "png", pasta().resolve(nome + ".png").toFile());
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prévia do leito da cauda presa: %d prédios, em %s%n", feitos, pasta());
+		assertTrue(feitos >= 2, "poucos prédios da cauda presa: " + feitos);
+	}
+
+	static BufferedImage leito(Plano q, Predio p) {
+		PlantaDaMetropole pl = q.cidade().planta;
+		QuedaNaMetropole.Cauda ca = q.cauda();
+		Arquiteto.NaQueda nq = Arquiteto.naQueda(q, p);
+		List<Volume> etapas = new ArrayList<>();
+		Volume pronto = Arquiteto.projetar(p, pl.explosoes(), nq, java.util.Set.of(), etapas);
+		Volume faca = Arquiteto.projetar(p, pl.explosoes(), nq, java.util.EnumSet.of(Arquiteto.RegraDoCorte.BEIRA_DO_LEITO), null);
+		Volume[] vs = {etapas.get(0), faca, pronto};
+		String[] titulos = {"depois do estrago (antes do corte)", "o leito à faca (a regra desligada)", "o pronto"};
+		int w = pronto.largura;
+		int d = pronto.profundidade;
+		int h = pronto.altura;
+		int alcance = (int) Math.ceil(Math.sqrt(w * w + d * d) / 2) + 2;
+		// a escala pelo tamanho do lote (o sobrado pequeno de perto: ⛑ a primeira prévia, 6 px por bloco, não deixava ver a beira)
+		int esc = Math.max(6, 420 / Math.max(w, d));
+		int escCorte = Math.max(5, 420 / (2 * alcance + 1));
+		int larguraDoCorte = (2 * alcance + 1) * escCorte;
+		int coluna = Math.max(Math.max(w, d) * esc, larguraDoCorte) + 20;
+		int alturaDeCima = Math.max(w, d) * esc + 30;
+		int alturaDoCorte = h * escCorte + 30;
+		BufferedImage img = new BufferedImage(3 * coluna + 10, alturaDeCima + 2 * alturaDoCorte + 60, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = img.createGraphics();
+		g.setColor(new Color(0xEEF2F8));
+		g.fillRect(0, 0, img.getWidth(), img.getHeight());
+		g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 11));
+		for (int i = 0; i < 3; i++) {
+			Volume v = vs[i];
+			int ox = 10 + i * coluna;
+			int oy = 20;
+			g.setColor(Color.BLACK);
+			g.drawString(titulos[i], ox, 14);
+			// de cima: o alto de cada coluna pela peça, mais claro quanto mais alto
+			for (int x = 0; x < w; x++) {
+				for (int z = 0; z < d; z++) {
+					Color cor = null;
+					for (int y = v.altura - 1; y >= 0 && cor == null; y--) {
+						Peca pc = v.em(x, y, z);
+						if (pc.solida()) {
+							Color base = corDaPeca(pc);
+							double t = 0.35 + 0.65 * y / Math.max(1, v.altura - 1);
+							cor = new Color((int) (base.getRed() * t), (int) (base.getGreen() * t), (int) (base.getBlue() * t));
+						}
+					}
+					g.setColor(cor == null ? new Color(0xC9B98F) : cor);
+					g.fillRect(ox + x * esc, oy + z * esc, esc, esc);
+				}
+			}
+			// o retângulo do leito (azul) e o alcance da beira (verde), pelos cantos
+			g.setStroke(new BasicStroke(1.5f));
+			for (int k = 0; k < 2; k++) {
+				double mc = ca.meiaComprida() + (k == 1 ? QuedaNaMetropole.BEIRA_DO_LEITO : 0);
+				double ml = ca.meiaLarga() + (k == 1 ? QuedaNaMetropole.BEIRA_DO_LEITO : 0);
+				g.setColor(k == 0 ? new Color(0x2040FF) : new Color(0x10A010));
+				int[] xs = new int[4];
+				int[] zs = new int[4];
+				double[][] cantos = {{mc, ml}, {mc, -ml}, {-mc, -ml}, {-mc, ml}};
+				for (int c = 0; c < 4; c++) {
+					double wx = ca.x() + ca.rumoX() * cantos[c][0] - ca.rumoZ() * cantos[c][1];
+					double wz = ca.z() + ca.rumoZ() * cantos[c][0] + ca.rumoX() * cantos[c][1];
+					xs[c] = ox + (int) Math.round((wx - p.x0()) * esc);
+					zs[c] = oy + (int) Math.round((wz - p.z0()) * esc);
+				}
+				g.drawPolygon(xs, zs, 4);
+			}
+			// de lado: os cortes pelo meio do leito, ao longo do rumo e de través (a peça de cada célula da coluna da reta)
+			for (int k = 0; k < 2; k++) {
+				double rx = k == 0 ? ca.rumoX() : -ca.rumoZ();
+				double rz = k == 0 ? ca.rumoZ() : ca.rumoX();
+				int oc = oy + alturaDeCima + k * alturaDoCorte;
+				g.setColor(Color.BLACK);
+				g.drawString(k == 0 ? "corte ao longo do rumo do voo" : "corte de través", ox, oc + 10);
+				for (int t = -alcance; t <= alcance; t++) {
+					int x = (int) Math.floor(ca.x() + rx * t) - p.x0();
+					int z = (int) Math.floor(ca.z() + rz * t) - p.z0();
+					if (x < 0 || z < 0 || x >= w || z >= d) {
+						continue;
+					}
+					boolean noLeito = ca.noLeito(p.x0() + x, p.z0() + z);
+					for (int y = 0; y < v.altura; y++) {
+						Peca pc = v.em(x, y, z);
+						Color cor = pc.solida() ? corDaPeca(pc) : noLeito ? new Color(0xDDEEDD) : null;
+						if (cor != null) {
+							g.setColor(cor);
+							g.fillRect(ox + (t + alcance) * escCorte, oc + 16 + (h - 1 - y) * escCorte, escCorte, escCorte);
+						}
+					}
+				}
+			}
+		}
+		g.setColor(Color.BLACK);
+		g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 13));
+		g.drawString(String.format(Locale.ROOT, "%s, %s: a cauda presa num(a) %s de %d andares; de cima, o leito do plano em azul e o alcance da beira em verde; o aço em "
+				+ "ferrugem, o queimado em preto, o entulho em marrom", q.jeito(), q.familia(), p.tipo().name().toLowerCase(Locale.ROOT), p.andares()), 6,
+				img.getHeight() - 10);
+		g.dispose();
+		return img;
 	}
 
 	// ------------------------------------------------------------------------------------------- a silhueta

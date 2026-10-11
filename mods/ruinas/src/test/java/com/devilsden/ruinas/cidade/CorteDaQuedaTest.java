@@ -56,7 +56,9 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  *    cada fachada abaixo do teto (sem parede inteira preta); a prova, a esfera do PrediosDoAeroporto.queimar; e (a revisão, 10/10/2026)
  *    sem as listras (a borda da laje entre dois andares abertos da face cortada queimada); a prova, a laje como a parede de cima;
  * 9. o custo: o desenho dos golpeados de uma cidade contra o teto do plano (4.9: 0,3 s); a prova, um teto de 1 ms reprova;
- * e a crítica, 1: os rasgos com os andares de cima de pé, por tipo; a prova, a asa como miolo.
+ * e a crítica, 1: os rasgos com os andares de cima de pé, por tipo; a prova, a asa como miolo. Desde a integração do M4A2h (10/10/2026):
+ * o leito da cauda presa plano e firme (a prova, sem o leito); e, desde a revisão dela (11/10/2026), a beira do leito sem a parede reta,
+ * com o aço para fora (a prova, o leito à faca).
  * As medidas saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "Os prédios cortados").
  */
 class CorteDaQuedaTest {
@@ -128,14 +130,87 @@ class CorteDaQuedaTest {
 		java.util.Arrays.fill(NO_BAIRRO, 0);
 	}
 
-	/** O leito de cada prédio da cauda presa: {as colunas do leito no lote, as planas e firmes no desenho do jogo, as planas e firmes na prova}. */
+	/**
+	 * O leito de cada prédio da cauda presa: {as colunas do leito no lote, as planas e firmes no desenho do jogo, as planas e firmes na prova
+	 * (sem o leito), as colunas da beira do chão plano, as de parede reta, as mesmas duas na prova da beira (BEIRA_DO_LEITO desligada: o
+	 * leito à faca), o maior degrau da beira, o mesmo na prova, as colunas da beira com o aço para fora, as mesmas na prova}.
+	 */
 	static final List<int[]> LEITOS = new ArrayList<>();
 	/** Os golpeados: {todos, os no bairro queimado, os do bairro com telha no desenho de antes do corte}. */
 	static final int[] NO_BAIRRO = new int[3];
 
 	/**
-	 * O LEITO no desenho: {as colunas do leito no lote, as que têm o topo (o bloco sólido mais alto) no nível mais comum delas e firme por
-	 * cima (a laje, a parede, o pilar, o piso, o queimado, o entulho: o firme do mod Carros)}.
+	 * A BEIRA DO LEITO no desenho (a revisão da integração, 11/10/2026: o molde do faca e do degrau): o CHÃO PLANO é o conjunto das colunas a
+	 * até BEIRA_DO_LEITO + 1 fora do leito com o alto (o bloco mais alto sem o aço e o vidro: o entulho conta, a rampa de entulho não é
+	 * parede) no nível do leito (o mais comum dele); a beira dele, as colunas do chão plano com uma vizinha (das 4, no lote) fora dele. {as
+	 * colunas da beira, as de PAREDE RETA (a vizinha de fora 1 andar ou mais acima: a parede de pé encostada no chão plano), o maior degrau,
+	 * as colunas de 0 a BEIRA_DO_LEITO fora do leito com o aço para fora no alto (a viga e o vergalhão acima do resto)}.
+	 */
+	static int[] beira(QuedaNaMetropole.Cauda ca, Predio p, Volume v) {
+		int w = v.largura;
+		int d = v.profundidade;
+		int[] alto = new int[w * d];
+		Map<Integer, Integer> niveis = new java.util.TreeMap<>();
+		int aco = 0;
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				int a = -1;
+				boolean acoNoAlto = false;
+				for (int y = v.altura - 1; y >= 0 && a < 0; y--) {
+					Peca pc = v.em(x, y, z);
+					if (Balanco.aco(pc)) {
+						acoNoAlto = true;
+					} else if (Balanco.estrutura(pc, false)) {
+						a = y;
+					}
+				}
+				alto[z * w + x] = a;
+				double fora = ca.foraDoLeito(p.x0() + x, p.z0() + z);
+				if (fora <= 0) {
+					niveis.merge(a, 1, Integer::sum);
+				} else if (fora <= QuedaNaMetropole.BEIRA_DO_LEITO && acoNoAlto) {
+					aco++;
+				}
+			}
+		}
+		int fundo = niveis.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(-1);
+		boolean[] plano = new boolean[w * d];
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				plano[z * w + x] = alto[z * w + x] == fundo && ca.foraDoLeito(p.x0() + x, p.z0() + z) <= QuedaNaMetropole.BEIRA_DO_LEITO + 1;
+			}
+		}
+		int[][] viz = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+		int colunas = 0;
+		int retas = 0;
+		int maior = 0;
+		for (int x = 0; x < w; x++) {
+			for (int z = 0; z < d; z++) {
+				if (!plano[z * w + x]) {
+					continue;
+				}
+				int degrau = Integer.MIN_VALUE;
+				for (int[] n : viz) {
+					int xx = x + n[0];
+					int zz = z + n[1];
+					if (xx >= 0 && zz >= 0 && xx < w && zz < d && !plano[zz * w + xx]) {
+						degrau = Math.max(degrau, alto[zz * w + xx] - fundo);
+					}
+				}
+				if (degrau == Integer.MIN_VALUE) {
+					continue;
+				}
+				colunas++;
+				retas += degrau >= Arquiteto.A ? 1 : 0;
+				maior = Math.max(maior, degrau);
+			}
+		}
+		return new int[] {colunas, retas, maior, aco};
+	}
+
+	/**
+	 * O LEITO no desenho: {as colunas do leito no lote, as que têm o topo (o bloco sólido mais alto) no nível mais comum delas e firme
+	 * por cima (a laje, a parede, o pilar, o piso, o queimado, o entulho: o firme do mod Carros)}.
 	 */
 	static int[] leito(QuedaNaMetropole.Cauda ca, Predio p, Volume v) {
 		Map<Integer, Integer> niveis = new java.util.TreeMap<>();
@@ -174,29 +249,56 @@ class CorteDaQuedaTest {
 
 	/**
 	 * O LEITO DA CAUDA PRESA (a integração do M4A2h, 10/10/2026; o plano, 3.9: "a cauda presa pelos 3 pontos de baixo na laje que ficou"): no
-	 * prédio da cauda presa, as colunas do leito do plano descem até a laje do andar de baixo do corte, planas e firmes, sem nada em cima (o
-	 * mod Carros deita a cauda ali pelos 3 apoios). A prova: o mesmo prédio sem o leito (LEITO_DA_CAUDA desligada), o topo do corte de
-	 * paredes, de aço para fora e de lajes de andares diferentes.
+	 * prédio da cauda presa, as colunas do leito do plano descem até a laje do andar de baixo do corte, planas e firmes, sem nada em
+	 * cima (o mod Carros deita a cauda ali pelos 3 apoios). A prova: o mesmo prédio sem o leito (LEITO_DA_CAUDA desligada), o topo do corte
+	 * de paredes, de aço para fora e de lajes de andares diferentes. E (a revisão da integração) A BEIRA SEM A PAREDE RETA (o molde do faca e
+	 * do degrau: o dono, nada com cara de padrão): no máximo PAREDE_RETA das colunas da beira do chão plano com a parede de pé de 1 andar ou
+	 * mais encostada, e o aço para fora em volta. A prova: o leito à faca (BEIRA_DO_LEITO desligada), o retângulo de paredes retas.
 	 */
 	@Test
 	void oLeitoDaCaudaPresa() {
-		int colunas = 0;
-		int planas = 0;
-		int planasNaProva = 0;
+		int[] soma = new int[13];
+		int maior = 0;
+		int maiorNaProva = 0;
+		int comPoco = 0;
 		for (int[] l : LEITOS) {
-			colunas += l[0];
-			planas += l[1];
-			planasNaProva += l[2];
+			for (int i = 0; i < 3; i++) {
+				soma[i] += l[i];
+			}
+			if (l[6] == 0) {
+				// o leito sem poço (o fundo no telhado: o corte só tirou o que estava acima da laje do teto), sem parede nenhuma nem à faca: a
+				// beira não se mede nele
+				continue;
+			}
+			comPoco++;
+			for (int i = 3; i < l.length; i++) {
+				soma[i] += l[i];
+			}
+			maior = Math.max(maior, l[7]);
+			maiorNaProva = Math.max(maiorNaProva, l[8]);
 		}
-		System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa: %d prédios, %d colunas, %d planas e firmes (%.1f%%); a prova (sem o leito), %d (%.1f%%)%n",
-				LEITOS.size(), colunas, planas, 100.0 * planas / Math.max(1, colunas), planasNaProva, 100.0 * planasNaProva / Math.max(1, colunas));
+		System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa: %d prédios, %d colunas no leito, %d planas e firmes (%.1f%%); a prova (sem o leito), %d "
+				+ "(%.1f%%)%n", LEITOS.size(), soma[0], soma[1], 100.0 * soma[1] / Math.max(1, soma[0]), soma[2], 100.0 * soma[2] / Math.max(1, soma[0]));
+		System.out.printf(Locale.ROOT, "[medida] a beira do leito (os %d leitos com o poço): %d colunas na beira do chão plano, %d com a parede reta de 1 andar ou mais "
+				+ "(%.1f%%), o maior degrau %d, %d colunas com o aço para fora em volta; a prova (o leito à faca), %d na beira, %d com a parede reta (%.1f%%), o "
+				+ "maior degrau %d, %d com o aço para fora%n", comPoco, soma[3], soma[4], 100.0 * soma[4] / Math.max(1, soma[3]), maior, soma[9], soma[5],
+				soma[6], 100.0 * soma[6] / Math.max(1, soma[5]), maiorNaProva, soma[10]);
 		assertTrue(LEITOS.size() >= 3, "poucos leitos: " + LEITOS.size());
-		assertTrue(planas >= LEITO_PLANO * colunas, "o leito plano e firme em " + planas + " de " + colunas);
-		assertTrue(planasNaProva < LEITO_PLANO * colunas, "a prova: sem o leito, o topo do corte já era plano e firme (" + planasNaProva + ")");
+		assertTrue(comPoco >= 2, "poucos leitos com o poço: " + comPoco);
+		assertTrue(soma[1] >= LEITO_PLANO * soma[0], "o leito plano e firme em " + soma[1] + " de " + soma[0]);
+		assertTrue(soma[2] < LEITO_PLANO * soma[0], "a prova: sem o leito, o topo do corte já era plano e firme (" + soma[2] + ")");
+		assertTrue(soma[4] <= PAREDE_RETA * soma[3], "a beira do leito com a parede reta em " + soma[4] + " de " + soma[3]);
+		assertTrue(soma[9] > 0, "nenhum aço para fora na beira do leito");
+		assertTrue(soma[6] > PAREDE_RETA * soma[5], "a prova: o leito à faca sem a parede reta (" + soma[6] + " de " + soma[5] + ")");
 	}
 
 	/** A fração das colunas do leito planas e firmes (⚑ a primeira medida da integração; o vão da escada e do poço na laje ficam fora). */
 	static final double LEITO_PLANO = 0.85;
+	/**
+	 * A fração máxima das colunas da beira do chão plano com a parede reta (⚑ a revisão da integração, 11/10/2026, a primeira medida: com a
+	 * beira quebrada, 27 de 106, 25,5%, nos 2 leitos com o poço das 500 quedas; o leito à faca, 89 de 111, 80,2%).
+	 */
+	static final double PAREDE_RETA = 0.40;
 
 	/** O golpeado desenhado pelo caminho do jogo (o projetar com o NaQueda), com as etapas, e o que os testes conferem nele. */
 	static Medida medir(int indice, Plano q, PlantaDaMetropole pl, Corte co) {
@@ -243,10 +345,16 @@ class CorteDaQuedaTest {
 		}
 		QuedaNaMetropole.Cauda ca = q.cauda();
 		if (ca.pose() == QuedaNaMetropole.PoseDaCauda.PRESA && ca.predio() == p.semente() && !Double.isNaN(ca.x())) {
-			// o leito da cauda presa (a integração): o desenho do jogo e o da prova (LEITO_DA_CAUDA desligada)
+			// o leito da cauda presa (a integração): o desenho do jogo e o da prova (LEITO_DA_CAUDA desligada); a beira (a revisão da
+			// integração) no do jogo e no da prova da beira (BEIRA_DO_LEITO desligada: o leito à faca)
 			int[] l = leito(ca, p, v);
 			int[] prova = leito(ca, p, Arquiteto.projetar(p, pl.explosoes(), nq, EnumSet.of(RegraDoCorte.LEITO_DA_CAUDA), null));
-			LEITOS.add(new int[] {l[0], l[1], prova[1]});
+			int[] b = beira(ca, p, v);
+			int[] aFaca = beira(ca, p, Arquiteto.projetar(p, pl.explosoes(), nq, EnumSet.of(RegraDoCorte.BEIRA_DO_LEITO), null));
+			LEITOS.add(new int[] {l[0], l[1], prova[1], b[0], b[1], aFaca[0], aFaca[1], b[2], aFaca[2], b[3], aFaca[3], 0, 0});
+			System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa em %s de %d andares (%s): o leito %d colunas, %d planas; a beira %d, %d de parede "
+					+ "reta, o maior degrau %d, o aço para fora %d; à faca %d, %d, %d, %d%n", p.tipo(), p.andares(), q.familia(), l[0], l[1], b[0], b[1], b[2],
+					b[3], aFaca[0], aFaca[1], aFaca[2], aFaca[3]);
 		}
 		return new Medida(indice, co.classe(), p.tipo(), co.armacao(), soltas(v), Balanco.pendurados(v, antes), finos[0], finos[1],
 				noAr(co, antes), alto[0], alto[1], nucleo[0], nucleo[1], bausNoAr(v, antes, p.tipo() != Predio.Tipo.MURO),

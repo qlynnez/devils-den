@@ -226,6 +226,8 @@ public final class QuedasNaMetropole {
 	static final double[][] BURACOS_DO_NARIZ = {{0.45, 0}, {0.3, 0}, {0.6, 0}, {0.45, -1.5}, {0.45, 1.5}};
 	/** Os lugares da cauda presa no leito do plano a partir do meio dele: {ao longo do rumo, de través} (blocos; a integração, 10/10/2026). */
 	static final double[][] PASSOS_NO_LEITO = {{0, 0}, {-1.5, 0}, {1.5, 0}, {0, -1}, {0, 1}};
+	/** O passo dos lugares da cauda deitada no leito (blocos; a revisão da integração, 11/10/2026). */
+	static final double LUGAR_NO_LEITO = 1.5;
 	/**
 	 * As vezes que a saída tenta o destroçado (o do aeroporto e do ermo tenta 3: VEZES_DO_DESTROCADO). ⛑ 10/10/2026, o perfil da sonda: a
 	 * saída custava um terço da conta e quase nunca cabia (o chão picado da cidade): uma vez, e depois só as peças.
@@ -336,10 +338,13 @@ public final class QuedasNaMetropole {
 	 * meio da passagem da linha pelo lote, que pode nem cruzar o lote) e LAJE_NA_BEIRA (o chão conta a laje solta de asfalto rachado da
 	 * beira do núcleo, QuedaNaMetropole.Plano.lajeSolta, meio bloco acima do topo; desligada, o topo só, e a peça deitada em cima dela entra
 	 * meio bloco nela: a prova do contrato) e BURACOS_DO_NARIZ (o nariz cravado tenta os buracos de perto na cratera, BURACOS_DO_NARIZ;
-	 * desligada, só o de sempre, e 2 dos 13 narizes do mundo 11 caem em só as peças).
+	 * desligada, só o de sempre, e 2 dos 13 narizes do mundo 11 caem em só as peças). Desde a revisão da integração (11/10/2026):
+	 * DEITADA_NO_LEITO (a presa que não cabe, ou o grupo da cauda sem a deriva, deita as seções soltas no leito; desligada, a conta de
+	 * antes: deitada no chão do sulco, pelo uDaCauda, e o leito que a parte b abriu fica vazio) e PRESA (a cena tenta a presa; desligada SÓ na
+	 * prova da deitada no leito: a presa que não coube, em toda queda que a pede).
 	 */
 	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
-		LAJE_NA_BEIRA, BURACOS_DO_NARIZ }
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA }
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -1592,9 +1597,9 @@ public final class QuedasNaMetropole {
 			for (Montagem.Parte p : cauda) {
 				(p.secao().papel() == Papel.PROFUNDOR ? profundores : semProfundores).add(p);
 			}
-			if (pose == PoseDaCauda.PRESA && temDeriva) {
+			if (pose == PoseDaCauda.PRESA) {
 				Corte co = this.q.corte(this.q.cauda().predio());
-				if (co != null) {
+				if (co != null && temDeriva && this.liga(Regra.PRESA)) {
 					double[] onde = this.presa(cauda, co, CAUDA_COM_PROFUNDORES);
 					if (onde == null && !profundores.isEmpty()) {
 						onde = this.presa(semProfundores, co, CAUDA_TENTATIVAS - CAUDA_COM_PROFUNDORES);
@@ -1610,6 +1615,13 @@ public final class QuedasNaMetropole {
 					}
 				}
 				this.m.recusa("metropole_cauda_presa_sem_laje");
+				// a presa que não coube (ou sem a deriva): as seções soltas DEITADAS NO LEITO, onde a parte b abriu o prédio (⛑ a
+				// revisão da integração, 11/10/2026: deitada no chão do sulco, longe do prédio, o leito ficava uma vala retangular vazia de 1 a 4
+				// andares, em 1 das 3 presas pedidas dos mundos 11, 22 e 33)
+				if (co != null && this.liga(Regra.DEITADA_NO_LEITO) && this.deitadaNoLeito(cauda, co)) {
+					this.caudaPosta = PoseDaCauda.DEITADA;
+					return;
+				}
 			}
 			if (pose == PoseDaCauda.DE_PE && temDeriva) {
 				for (int vez = 0; vez < CAUDA_TENTATIVAS; vez++) {
@@ -1676,8 +1688,9 @@ public final class QuedasNaMetropole {
 
 		/**
 		 * A CAUDA PRESA no prédio de alto cortado (o plano, 3.9; D 7.2): deitada pelos 3 pontos de baixo na laje que ficou (o chão do
-		 * andar do prédio no contexto: o bloco firme mais alto do desenho), no meio da passagem da linha pelo lote, girada até GIRO_DA_CAUDA,
-		 * em até 'vezes' lugares; o maior vão dos 3 apoios até a laje vai para as medidas. Devolve o lugar {x, z}, ou null.
+		 * andar do prédio no contexto: o bloco firme mais alto do desenho), no leito do plano (desde a integração; sem ele, no meio da
+		 * passagem da linha pelo lote), girada até GIRO_DA_CAUDA, em até 'vezes' lugares; o vão das 3 guardas da pose até a laje (o
+		 * PoseNosApoios, antes do encostar) vai para as medidas. Devolve o lugar {x, z}, ou null.
 		 */
 		double[] presa(List<Montagem.Parte> cauda, Corte co, int vezes) {
 			double[] a = co.entrada();
@@ -1706,8 +1719,8 @@ public final class QuedasNaMetropole {
 					continue;
 				}
 				float rg = (float) (Trens.rumo(rv[0], rv[1]) + (this.qq.nextDouble() * 2 - 1) * GIRO_DA_CAUDA);
-				// a pose pelos 3 pontos de baixo na laje (o deitar, com o chão do andar), o desenho encostado, os 3 apoios conferidos pelo
-				// desenho (apoiosNaLaje); senão, o próximo lugar
+				// a pose pelos 3 pontos de baixo na laje (o deitar, com o chão do andar), o desenho encostado, o vão das 3 guardas conferido
+				// (abaixo); senão, o próximo lugar
 				int antes = this.l.tamanho();
 				int postasAntes = this.onde.size();
 				Montagem.Pose posta = this.presaNaLaje(cauda, x, z, rg, co.predio().semente());
@@ -1720,7 +1733,8 @@ public final class QuedasNaMetropole {
 				// desenho fica para a cauda de pé do chão)
 				double vao = this.vaoDaPresa <= APOIO_NA_LAJE ? this.vaoDaPresa : Double.NaN;
 				if (Double.isNaN(vao)) {
-					// sem os 3 apoios no desenho: tira do lote e tenta o próximo
+					// sem os 3 apoios das guardas na laje: tira do lote e tenta o próximo (o teste mede os da pose posta por conta própria:
+					// QuedasNaMetropoleTest.apoiosDaPose)
 					this.m.recusa("metropole_cauda_presa_sem_3_apoios");
 					this.l.cortar(antes);
 					while (this.onde.size() > postasAntes) {
@@ -1732,6 +1746,45 @@ public final class QuedasNaMetropole {
 				return new double[] {x, z};
 			}
 			return null;
+		}
+
+		/**
+		 * A CAUDA DEITADA NO LEITO (a revisão da integração, 11/10/2026): a presa que não coube, as seções do grupo da cauda soltas
+		 * (acomodadas, no andar do prédio: o contexto) nos lugares do leito do plano (QuedaNaMetropole.Cauda.noLeito), do meio para
+		 * as pontas, a cada LUGAR_NO_LEITO blocos ao longo do rumo e de través; cada seção no primeiro lugar em que cabe. Devolve se alguma
+		 * ficou (sem o leito no plano, nenhuma).
+		 */
+		boolean deitadaNoLeito(List<Montagem.Parte> cauda, Corte co) {
+			QuedaNaMetropole.Cauda ca = this.q.cauda();
+			if (Double.isNaN(ca.x())) {
+				return false;
+			}
+			// os lugares do leito, do meio para fora (o retângulo menos meio bloco de margem)
+			double mc = ca.meiaComprida() - 0.5;
+			double ml = ca.meiaLarga() - 0.5;
+			List<double[]> lugares = new ArrayList<>();
+			for (double a = 0; a <= mc + 1e-9; a += LUGAR_NO_LEITO) {
+				for (double b = 0; b <= ml + 1e-9; b += LUGAR_NO_LEITO) {
+					for (int sa = a == 0 ? 1 : -1; sa <= 1; sa += 2) {
+						for (int sb = b == 0 ? 1 : -1; sb <= 1; sb += 2) {
+							lugares.add(new double[] {ca.x() + ca.rumoX() * a * sa - ca.rumoZ() * b * sb, ca.z() + ca.rumoZ() * a * sa + ca.rumoX() * b * sb,
+									a * a + b * b});
+						}
+					}
+				}
+			}
+			lugares.sort((u, w) -> Double.compare(u[2], w[2]));
+			Rotulo rot = new Rotulo("cauda", -1, co.predio().semente(), "predio", false);
+			boolean alguma = false;
+			for (Montagem.Parte p : cauda) {
+				for (double[] l : lugares) {
+					if (ca.noLeito((int) Math.floor(l[0]), (int) Math.floor(l[1])) && this.soltaEm(p, l[0], l[1], 0, Double.NaN, rot, false)) {
+						alguma = true;
+						break;
+					}
+				}
+			}
+			return alguma;
 		}
 
 		/** O maior vão dos 3 apoios da pose da última cauda presa deitada (PoseNosApoios.Resultado.vao: as guardas contra a laje). */

@@ -271,8 +271,9 @@ public final class QuedaNaMetropole {
 	static final double BEIRA_DA_CRATERA = 2;
 	/**
 	 * A LAJE SOLTA DA BEIRA (o plano, 4.5: "o asfalto: rachado em toda a faixa na rua; 15 a 30% em laje rachada, só na borda do núcleo"; a
-	 * integração, 10/10/2026): na beira do núcleo onde era rua e o topo fica no asfalto (sem a terra jogada), a laje de asfalto rachado
-	 * solta em cima do topo, nesta fração (sorteada por queda) das colunas, pelo ruído de cada uma (o lajeSolta). A parte c a escreve e o
+	 * integração, 10/10/2026): na beira do núcleo onde o topo fica no asfalto rachado (a pista da rua, sem a terra jogada e sem a marca
+	 * queimada), a laje de asfalto rachado solta em cima do topo, nesta fração (sorteada por queda) das colunas, pelo ruído de cada uma (o
+	 * lajeSolta). A parte c a escreve e o
 	 * chão do mod Carros (o ChaoDaMetropole) a conta como a laje da rua, meio bloco acima do topo: a peça deita em cima dela, e o miúdo não
 	 * vai nela. ⚑ Proposta do agente.
 	 */
@@ -367,12 +368,17 @@ public final class QuedaNaMetropole {
 	 * (o centro do fogo nunca mais perto de S que a ponta do nariz até o tonel da asa da variante; desligada, o sorteio de 0,8 a 0,95 de T a
 	 * S, e o tonel do mod Carros, com o nariz até S, não chega ao centro) e LEITO_DA_CAUDA (a cauda presa só no alto cortado em que o eixo
 	 * do voo atravessa o lote num trecho que a cabe, o leito; desligada, o último alto cortado de 3 a 8 andares, mesmo com o eixo ao lado, e
-	 * sem leito) e LAJE_SOLTA (a laje de asfalto rachado solta na beira do núcleo, LAJE_NA_BEIRA; desligada, nenhuma: a prova do chão do
-	 * mod Carros, que a conta).
+	 * sem leito nenhum: a Cauda sai com o meio NaN) e LAJE_SOLTA (a laje de asfalto rachado solta na beira do núcleo, LAJE_NA_BEIRA, só na
+	 * pista sem a marca queimada; desligada, nenhuma). As duas últimas têm a prova no QuedaNaMetropoleTest.oLeitoEALajeDoPlano (o mod
+	 * Carros prova o chão dele com a regra própria, a QuedasNaMetropole.Regra.LAJE_NA_BEIRA, que só desliga a conta da laje no
+	 * ChaoDaMetropole). Desde a revisão da integração (11/10/2026): LAJE_NA_PISTA (a laje solta só onde o topo é o asfalto rachado: a pista,
+	 * sem a marca queimada; desligada, a regra de antes, toda beira da rua, e a laje fica na calçada esmagada e no concreto queimado: a
+	 * prova do ObrasDaQuedaTest.oTopoEUmSo).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
 		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE,
-		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO, SILHUETA_LEGIVEL, FOGO_ATRAS_DO_NARIZ, LEITO_DA_CAUDA, LAJE_SOLTA }
+		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO, SILHUETA_LEGIVEL, FOGO_ATRAS_DO_NARIZ, LEITO_DA_CAUDA, LAJE_SOLTA,
+		LAJE_NA_PISTA }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -471,14 +477,23 @@ public final class QuedaNaMetropole {
 			return new Cauda(pose, 0, Double.NaN, Double.NaN, 0, 0, 0, 0);
 		}
 
-		/** A coluna (x, z) fica no leito? */
+		/** A coluna (x, z) fica no leito (o chão plano onde a cauda se deita)? */
 		public boolean noLeito(int x, int z) {
+			return this.foraDoLeito(x, z) <= 0;
+		}
+
+		/**
+		 * Quanto a coluna (x, z) fica fora do retângulo do leito, em blocos (o maior entre o de ao longo do rumo e o de través): 0 ou menos,
+		 * dentro; de 0 a BEIRA_DO_LEITO, a BEIRA irregular em volta dele que a parte b quebra (Arquiteto; a revisão da integração,
+		 * 11/10/2026); +infinito sem o leito.
+		 */
+		public double foraDoLeito(int x, int z) {
 			if (Double.isNaN(this.x)) {
-				return false;
+				return Double.POSITIVE_INFINITY;
 			}
 			double dx = x + 0.5 - this.x;
 			double dz = z + 0.5 - this.z;
-			return Math.abs(dx * this.rumoX + dz * this.rumoZ) <= this.meiaComprida && Math.abs(-dx * this.rumoZ + dz * this.rumoX) <= this.meiaLarga;
+			return Math.max(Math.abs(dx * this.rumoX + dz * this.rumoZ) - this.meiaComprida, Math.abs(-dx * this.rumoZ + dz * this.rumoX) - this.meiaLarga);
 		}
 	}
 
@@ -489,6 +504,14 @@ public final class QuedaNaMetropole {
 	 * em volta, e a cauda não encostava).
 	 */
 	static final double FOLGA_DO_LEITO = 2;
+	/**
+	 * A BEIRA do leito (⛑ a revisão da integração, 11/10/2026: o leito saía cortado à faca, um retângulo girado de chão plano e paredes retas
+	 * de 1 a 4 andares, sem o aço para fora: a sonda achou o vizinho de fora 1 andar ou mais acima em 77 a 97% das colunas da beira): de 0
+	 * a BEIRA_DO_LEITO blocos fora do retângulo, a beira que a parte b quebra em degraus de altura sorteada, com a rampa de entulho e o aço
+	 * para fora (⚑ proposta do agente). O retângulo fica inteiro plano: com o fundo menor que ele (o grupo da cauda com 1 de folga), a cena
+	 * não achou a presa em nenhuma das 3 quedas dos mundos 11, 22 e 33 (o centro de massa do grupo não é o meio do retângulo).
+	 */
+	public static final double BEIRA_DO_LEITO = 3;
 
 	/** O fogo: se tem, o centro (o tonel da asa, no chão), o raio e o raio do bairro queimado. */
 	public record Fogo(boolean tem, double x, double z, double raio, double bairro) {
@@ -837,6 +860,15 @@ public final class QuedaNaMetropole {
 		 * colunas da rua no núcleo, e a beira do núcleo saía num degrau.
 		 */
 		int asfalto(int x, int z) {
+			Leito l = this.leito(x, z);
+			if (l == null || l.faixa() == Leito.Faixa.FORA) {
+				return Integer.MIN_VALUE;
+			}
+			return (int) Math.floor(this.greide.altura(l.rua(), l.estacao()));
+		}
+
+		/** O Leito da coluna entre as ruas da planta que podem chegar até ela (a regra da Estrada), ou null. */
+		Leito leito(int x, int z) {
 			List<Trecho> perto = new ArrayList<>(4);
 			List<Trecho> todas = this.planta.ruas();
 			int m = Estrada.TALUDE + 1;
@@ -846,11 +878,13 @@ public final class QuedaNaMetropole {
 					perto.add(todas.get(i));
 				}
 			}
-			Leito l = perto.isEmpty() ? null : Leito.em(perto, x, z);
-			if (l == null || l.faixa() == Leito.Faixa.FORA) {
-				return Integer.MIN_VALUE;
-			}
-			return (int) Math.floor(this.greide.altura(l.rua(), l.estacao()));
+			return perto.isEmpty() ? null : Leito.em(perto, x, z);
+		}
+
+		/** A coluna é da PISTA de uma rua (a faixa do Leito, a mesma que a parte c lê para o asfalto rachado do núcleo)? */
+		boolean pista(int x, int z) {
+			Leito l = this.leito(x, z);
+			return l != null && l.faixa() == Leito.Faixa.PISTA;
 		}
 
 		/** A coluna é de uma rua ou avenida da cidade (a pista, o canteiro, a calçada)? */
@@ -2865,7 +2899,8 @@ public final class QuedaNaMetropole {
 				return Cauda.sem(PoseDaCauda.DEITADA);
 			}
 			// o LEITO (a integração, 10/10/2026): o eixo do voo passa pelo lote num trecho que cabe a cauda (desligado, LEITO_DA_CAUDA: o prédio
-			// de antes, o último alto cortado de 3 a 8 andares antes de T, mesmo com o eixo ao lado do lote)
+			// de antes, o último alto cortado de 3 a 8 andares antes de T, mesmo com o eixo ao lado do lote, e sem leito nenhum: ⛑ a revisão
+			// da integração, a regra desligada ainda devolvia o leito do último alto cortado quando ele tinha um)
 			double meiaComprida = s.variante.comprimentoDaCauda() / 2 + FOLGA_DO_LEITO;
 			double meiaLarga = s.variante.meiaDaCauda() + FOLGA_DO_LEITO;
 			boolean comLeito = c.regras.liga(Regra.LEITO_DA_CAUDA);
@@ -2876,7 +2911,7 @@ public final class QuedaNaMetropole {
 						|| co.predio().andares() > ANDARES_DA_CAUDA[1] || melhor != null && co.tau() <= melhor.tau()) {
 					continue;
 				}
-				double[] l = leitoNoLote(co.predio(), k, meiaComprida, meiaLarga);
+				double[] l = comLeito ? leitoNoLote(co.predio(), k, meiaComprida, meiaLarga) : null;
 				if (l != null || !comLeito) {
 					melhor = co;
 					leito = l;
@@ -3491,15 +3526,21 @@ public final class QuedaNaMetropole {
 
 		/**
 		 * A LAJE SOLTA DA BEIRA (LAJE_NA_BEIRA; a integração, 10/10/2026): a coluna do núcleo tem, em cima do topo, a laje de asfalto rachado
-		 * solta? Só na beira, onde era rua e o topo fica no asfalto (a marca 0, sem a terra jogada), na fração sorteada da queda, pelo ruído da
-		 * coluna (o segundo, à parte do da beira). A parte c escreve a laje no y topo + 1; o mod Carros conta o chão meio bloco acima do topo.
+		 * solta? Só na beira, onde o topo fica no ASFALTO RACHADO: a PISTA da rua (a faixa do Leito, a mesma regra da parte c para o material
+		 * do topo), sem a terra jogada (a marca 0) e sem a marca queimada (o topo queimado é o concreto queimado, e não há laje queimada); na
+		 * fração sorteada da queda, pelo ruído da coluna (o segundo, à parte do da beira). A parte c escreve a laje no y topo + 1; o mod
+		 * Carros conta o chão meio bloco acima do topo. ⛑ A revisão da integração (11/10/2026): só com a rua da marca, a sonda achou 63% das
+		 * lajes fora do asfalto (na calçada esmagada 180, no concreto queimado 176, no chão 7, de 577 nas 60 primeiras quedas).
 		 */
 		public boolean lajeSolta(int x, int z) {
 			Marca mk = this.marcaPelaConta(x, z);
-			if (mk == null || !mk.beira() || !mk.rua() || mk.revirada() || mk.delta() != 0 || !this.cidade.regras.liga(Regra.LAJE_SOLTA)) {
+			Regras r = this.cidade.regras;
+			boolean naPista = r.liga(Regra.LAJE_NA_PISTA);
+			if (mk == null || !mk.beira() || !mk.rua() || mk.revirada() || mk.delta() != 0 || naPista && mk.queimado() || !r.liga(Regra.LAJE_SOLTA)) {
 				return false;
 			}
-			return this.cidade.povoados.dado(this.semente ^ chave(x, z) * 0x632BE59BD9B4E019L, 1, R_MARCA) < this.sorteio.lajeNaBeira;
+			return this.cidade.povoados.dado(this.semente ^ chave(x, z) * 0x632BE59BD9B4E019L, 1, R_MARCA) < this.sorteio.lajeNaBeira
+					&& (!naPista || this.cidade.pista(x, z));
 		}
 
 		/** A coluna pode ser do chão da queda (a máscara do longe de quê e dos lotes: a crítica, 2)? */

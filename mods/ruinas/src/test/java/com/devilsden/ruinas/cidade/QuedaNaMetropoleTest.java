@@ -87,8 +87,10 @@ import com.devilsden.ruinas.povoado.Terminais;
  * revisão de 10/10/2026, também S: o lote aberto arrasado e S como lugar de peça, com a prova), pela avenida o deslize na avenida (a
  * crítica, 6, com a prova) e a crista entre as amostras do chão cru (a crítica, 4b, com a prova). Desde a segunda revisão (10/10/2026),
  * cada um com a prova: o motor que sai num prédio (D 3.2), o E sem armação como o arrasado da asa (a crítica, 1), os postes da rua pela
- * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. As medidas saem como [medida]
- * (docs/arquitetura/08-cidades-e-estradas.md, "A queda de avião dentro da metrópole").
+ * pegada inteira (o plano, 3.7) e o plano sem lugar fora do queda() da planta. Desde a integração do M4A2h (10/10/2026), cada um com a
+ * prova: a silhueta legível e o fogo atrás do nariz; e, desde a revisão dela, o leito da cauda presa e a laje solta pelas regras do plano
+ * (oLeitoEALajeDoPlano, com a presa por família). As medidas saem como [medida] (docs/arquitetura/08-cidades-e-estradas.md, "A queda de
+ * avião dentro da metrópole").
  */
 class QuedaNaMetropoleTest {
 	static final long[] SAIS = {11, 22, 33, 44, 55};
@@ -193,7 +195,7 @@ class QuedaNaMetropoleTest {
 			Parada parada, boolean silhueta, boolean silhuetaSorteada, PoseDaCauda cauda, Map<String, Integer> classes, int golpeados, int trocados,
 			int tiradas, long medidas, double deslize, double voo, double primeiroToque, double[] degrade, boolean comFogo, int montes,
 			int destrocos, int tentativa, Map<String, Integer> tipos, double daBorda, double naAvenida, String loteDeS, boolean pecaEmS,
-			int[] motores, int separados, List<double[]> leituras, double[] fogoAtras) {
+			int[] motores, int separados, List<double[]> leituras, double[] fogoAtras, String predioDaPresa) {
 		Leve(Plano q) {
 			this(q.jeito(), q.jeitoSorteado(), q.familia(), q.doAeroporto(), q.lugar(), QuedaNaMetropoleTest.rumoNaGrade(q),
 					QuedaNaMetropoleTest.primeiraAsa(q), q.ondeParou(), QuedaNaMetropoleTest.silhueta(q), q.silhuetaSorteada(), q.cauda().pose(),
@@ -203,8 +205,41 @@ class QuedaNaMetropoleTest {
 					QuedaNaMetropoleTest.tipos(q), QuedaNaMetropoleTest.daBorda(q),
 					q.jeito() == Jeito.AVENIDA ? QuedaNaMetropoleTest.naAvenida(q) : Double.NaN, QuedaNaMetropoleTest.loteDeS(q),
 					q.lugarDePeca((int) Math.floor(q.parada()[0]), (int) Math.floor(q.parada()[2])), QuedaNaMetropoleTest.motores(q),
-					(int) q.cortes().stream().filter(Corte::separado).count(), QuedaNaMetropoleTest.leituras(q), QuedaNaMetropoleTest.fogoAtras(q));
+					(int) q.cortes().stream().filter(Corte::separado).count(), QuedaNaMetropoleTest.leituras(q), QuedaNaMetropoleTest.fogoAtras(q),
+					QuedaNaMetropoleTest.predioDaPresa(q));
 		}
+	}
+
+	/**
+	 * O prédio da cauda presa com o leito (a revisão da integração, 11/10/2026): "o tipo de N andares, no telhado" quando o leito
+	 * fica no andar de cima (o corte só tirou o que estava acima da laje do teto: a laje mais alta do desenho cru debaixo do leito é a do
+	 * último andar), ou "o tipo de N andares, M andares abaixo do teto"; null sem a presa com o leito.
+	 */
+	static String predioDaPresa(Plano q) {
+		QuedaNaMetropole.Cauda ca = q.cauda();
+		if (ca.pose() != PoseDaCauda.PRESA || Double.isNaN(ca.x())) {
+			return null;
+		}
+		Corte co = q.corte(ca.predio());
+		Predio p = co.predio();
+		// o andar da laje do leito, pela mesma conta da parte b (o corte mais baixo do leito, descido até a laje do andar de baixo)
+		Volume v = Arquiteto.desenhoCru(p).volume();
+		int menor = Integer.MAX_VALUE;
+		for (int x = 0; x < v.largura; x++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				if (!ca.noLeito(p.x0() + x, p.z0() + z)) {
+					continue;
+				}
+				for (int y = 1; y < v.altura; y++) {
+					if (v.em(x, y, z).solida() && q.em(co, p.x0() + x, p.piso() + y, p.z0() + z) != FaixaDoAviao.Parte.FORA) {
+						menor = Math.min(menor, y);
+						break;
+					}
+				}
+			}
+		}
+		int abaixo = menor == Integer.MAX_VALUE ? -1 : p.andares() - Math.max(0, (menor - 1) / Predio.ALTURA_DO_ANDAR);
+		return p.tipo().name().toLowerCase(Locale.ROOT) + " de " + p.andares() + " andares, " + (abaixo <= 0 ? "no telhado" : abaixo + " abaixo do teto");
 	}
 
 	/**
@@ -1803,6 +1838,125 @@ class QuedaNaMetropoleTest {
 		assertTrue(p.isEmpty(), "o fogo atrás do nariz: " + p.subList(0, Math.min(10, p.size())));
 		assertTrue(n > 100 && presos > 0, "poucos rasantes com fogo ou nenhum centro puxado: " + n + ", " + presos);
 		assertTrue(naFrente > 0, "a prova: o sorteio de antes não pôs nenhum centro na frente do tonel");
+	}
+
+	// ======================================================================= o leito e a laje do plano (a revisão da integração)
+	/** Quantas quedas a prova do leito refaz (as de cauda não de pé nos rasantes) e quantas a prova da laje. */
+	static final int PROVAS_DO_LEITO = 250;
+	static final int PROVAS_DA_LAJE = 10;
+
+	/**
+	 * O LEITO DA CAUDA PRESA E A LAJE SOLTA NO PLANO (a revisão da integração, 11/10/2026), pelas regras do plano:
+	 * <ul>
+	 * <li>o LEITO: toda cauda presa do plano tem o leito, e só a presa o tem; por família, quantas quedas ficam com a presa (o jato largo e o
+	 * médio quase nunca: o grupo da cauda deles é largo, e o leito pede a laje de todo andar debaixo dele) e o prédio de cada uma. A prova
+	 * (Regra.LEITO_DA_CAUDA desligada) refaz as quedas de cauda deitada ou presa dos rasantes: nenhuma tem o leito, e a presa de antes volta
+	 * (o último alto cortado de 3 a 8 andares, quase sempre sem lugar para a cauda);</li>
+	 * <li>a LAJE SOLTA: só na beira do núcleo, na PISTA da rua (o Leito pelas ruas da planta, a conta daqui, à parte da do plano), sem a
+	 * marca queimada e sem a terra jogada; na fração da queda (de 15 a 30% dessas colunas, LAJE_NA_BEIRA). A prova (Regra.LAJE_SOLTA
+	 * desligada): nenhuma laje.</li>
+	 * </ul>
+	 */
+	@Test
+	void oLeitoEALajeDoPlano() {
+		int[] presasPorFamilia = new int[4];
+		int[] rasantesPorFamilia = new int[4];
+		List<String> predios = new ArrayList<>();
+		List<String> p = new ArrayList<>();
+		for (int i = 0; i < ALEM.size(); i++) {
+			Leve v = ALEM.get(i);
+			if (v == null || v.jeito() == Jeito.MERGULHO) {
+				continue;
+			}
+			int f = FaixaDoAviao.indice(v.familia());
+			rasantesPorFamilia[f]++;
+			if (v.cauda() == PoseDaCauda.PRESA) {
+				presasPorFamilia[f]++;
+				predios.add(v.familia() + ": " + v.predioDaPresa());
+				if (v.predioDaPresa() == null) {
+					p.add("a cauda presa sem o leito (" + v.familia() + ")");
+				}
+			} else if (v.predioDaPresa() != null) {
+				p.add("o leito sem a cauda presa (" + v.familia() + ")");
+			}
+		}
+		// a prova do leito: as quedas de cauda deitada ou presa dos rasantes, de novo sem a regra
+		int refeitas = 0;
+		int presasSemRegra = 0;
+		int comLeitoSemRegra = 0;
+		int[] semRegraPorFamilia = new int[4];
+		for (int i = 0; i < RESUMOS.size() && refeitas < PROVAS_DO_LEITO; i++) {
+			Leve v = ALEM.get(i);
+			if (v == null || v.jeito() == Jeito.MERGULHO || v.cauda() == PoseDaCauda.DE_PE) {
+				continue;
+			}
+			Resumo r = RESUMOS.get(i);
+			Plano q = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.LEITO_DA_CAUDA));
+			refeitas++;
+			if (q.cauda().pose() == PoseDaCauda.PRESA) {
+				presasSemRegra++;
+				semRegraPorFamilia[FaixaDoAviao.indice(q.familia())]++;
+			}
+			comLeitoSemRegra += Double.isNaN(q.cauda().x()) ? 0 : 1;
+		}
+		// a laje: nas quedas guardadas, cada coluna do núcleo com ela, pela conta daqui (o Leito pelas ruas da planta inteira)
+		int lajes = 0;
+		int beirasNaPista = 0;
+		int lajesSemRegra = 0;
+		int quedasDaLaje = 0;
+		for (Plano q : planosGuardados()) {
+			if (quedasDaLaje++ >= PROVAS_DA_LAJE) {
+				break;
+			}
+			List<Povoados.Trecho> ruas = q.cidade().planta.ruas();
+			Plano sem = plano(MUNDOS.get(salDe(q)), q.metropole(), Regras.PADRAO.comTodas(true).sem(Regra.LAJE_SOLTA));
+			for (long k : q.chunks()) {
+				for (int x = (int) (k >> 32) * 16; x < (int) (k >> 32) * 16 + 16; x++) {
+					for (int z = (int) k * 16; z < (int) k * 16 + 16; z++) {
+						Marca mk = q.marca(x, z);
+						if (mk == null) {
+							continue;
+						}
+						com.devilsden.ruinas.estrada.Leito l = com.devilsden.ruinas.estrada.Leito.em(ruas, x, z);
+						boolean naPista = mk.beira() && mk.rua() && !mk.revirada() && mk.delta() == 0 && !mk.queimado() && l != null
+								&& l.faixa() == com.devilsden.ruinas.estrada.Leito.Faixa.PISTA;
+						beirasNaPista += naPista ? 1 : 0;
+						if (q.lajeSolta(x, z)) {
+							lajes++;
+							if (!naPista) {
+								p.add(String.format(Locale.ROOT, "%s: a laje solta em (%d, %d) fora da pista da beira (%s, %s)", q, x, z, mk, l == null ? null : l.faixa()));
+							}
+						}
+						lajesSemRegra += sem.lajeSolta(x, z) ? 1 : 0;
+					}
+				}
+			}
+		}
+		StringBuilder s = new StringBuilder();
+		for (int f = 0; f < 4; f++) {
+			s.append(String.format(Locale.ROOT, "%s %d de %d rasantes (sem a regra, %d); ", FaixaDoAviao.MEDIDAS.get(f).porte(), presasPorFamilia[f],
+					rasantesPorFamilia[f], semRegraPorFamilia[f]));
+		}
+		System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa no plano: a presa por família, %s os prédios %s; a prova (sem a regra, %d quedas de cauda "
+				+ "deitada ou presa refeitas), %d presas, %d com o leito%n", s, predios, refeitas, presasSemRegra, comLeitoSemRegra);
+		System.out.printf(Locale.ROOT, "[medida] a laje solta no plano (%d quedas): %d colunas de %d da beira na pista (%.1f%%); a prova (sem a regra), %d%n",
+				Math.min(PROVAS_DA_LAJE, quedasDaLaje), lajes, beirasNaPista, 100.0 * lajes / Math.max(1, beirasNaPista), lajesSemRegra);
+		assertTrue(p.isEmpty(), "o leito e a laje do plano: " + p.subList(0, Math.min(10, p.size())));
+		assertTrue(predios.size() > 0, "nenhuma cauda presa com o leito");
+		assertEquals(0, comLeitoSemRegra, "a prova: o leito sem a regra");
+		assertTrue(presasSemRegra > predios.size(), "a prova: sem a regra, a presa de antes não voltou (" + presasSemRegra + ")");
+		assertTrue(lajes > 0 && lajes >= 0.12 * beirasNaPista && lajes <= 0.33 * beirasNaPista, "a laje solta em " + lajes + " de " + beirasNaPista);
+		assertEquals(0, lajesSemRegra, "a prova: a laje sem a regra");
+	}
+
+	/** O sal do mundo do plano (o da semente da metrópole entre os mundos dos testes). */
+	static long salDe(Plano q) {
+		for (Resumo r : RESUMOS) {
+			if (r.plano() == q) {
+				return r.sal();
+			}
+		}
+		throw new IllegalStateException("o plano não é dos guardados: " + q);
 	}
 
 	/** O rasgo que a escolha de antes aceitava (o dono: até 6 andares, quebrada de um lado; a crítica, 1: com armação; só nos rasantes)? */
