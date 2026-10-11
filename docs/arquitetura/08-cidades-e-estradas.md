@@ -1254,8 +1254,9 @@ As decisões (a medida de cada uma):
   da rua como "no asfalto" (as 22.326). Agora (`Regra.LAJE_NA_PISTA`): 1.640 das 9.364 colunas da beira na pista com a laje (17,5%),
   todas em cima do asfalto rachado, nenhuma da obra fora do plano (`oTopoEUmSo`; a prova, a regra de antes em 10 quedas, 91 lajes fora
   do asfalto); no plano, nas 10 primeiras quedas guardadas, 50 de 239 (20,9%), cada uma na pista pelo Leito das ruas da planta, e
-  nenhuma sem a `Regra.LAJE_SOLTA` (`oLeitoEALajeDoPlano`); no mod Carros, 7 objetos deitados nela, em 6 quedas (a prova: o chão da
-  produção sem ela fica meio bloco abaixo da face dos 7). A prévia das obras pinta a laje por cima do topo (olhada pelo agente: na beira
+  nenhuma sem a `Regra.LAJE_SOLTA` (`oLeitoEALajeDoPlano`); no mod Carros, 7 objetos deitados nela, em 6 quedas (a prova pelo
+  contrato, desde a revisão da revisão: a cena sem a regra no mundo 22 deixa 3 objetos dentro da laje em 3 das 55 quedas refeitas; o
+  [[13-os-avioes]]). A prévia das obras pinta a laje por cima do topo (olhada pelo agente: na beira
   da pista, ao lado do asfalto rachado). ⚑ Proposta do agente: a laje entra (o plano a pedia) e o Carros a conta, em vez de tirá-la de
   toda coluna onde ele pode pôr peça.
 - **O leito da cauda presa** (a parte b, `RegraDoCorte.LEITO_DA_CAUDA`; o plano, `Cauda.noLeito`): nenhuma cauda presa aparecia com o
@@ -1267,16 +1268,26 @@ As decisões (a medida de cada uma):
   ⛑ A revisão da integração (11/10/2026): o leito saía cortado à faca (o retângulo girado de chão plano e paredes retas de 1 a 4 andares,
   sem o aço para fora: na sonda da revisão, o vizinho de fora 1 andar ou mais acima em 77 a 97% das colunas da beira, e no mapa de alturas
   uma vala reta de 11 a 12 colunas). Agora, em volta do retângulo, a BEIRA quebrada (`RegraDoCorte.BEIRA_DO_LEITO`; ⚑ proposta do
-  agente): o contorno pelo ruído (de 1 a 3 blocos além do retângulo, em manchas de 2), o corte em degraus que sobem para fora (também no
-  telhado que a faixa não cortou, ao lado do leito mais largo que o furo), o aço para fora de 1 a 4 e o ferro puxado, e o andar esmagado
-  escorrendo para o leito numa rampa de entulho. O retângulo segue inteiro plano: com o chão plano só no grupo da cauda e 1 de folga, a
-  cena não achou a presa em nenhuma das 3 quedas que a pedem nos mundos 11, 22 e 33 (o centro de massa do grupo não é o meio do
-  retângulo, e a rampa ficava debaixo dos profundores). Medido: 3 prédios nas 500 quedas, 401 colunas do leito, 391 planas e firmes
-  (97,5%; a prova, sem o leito, 227); a beira, nos 2 leitos com o poço (o terceiro fica no telhado, sem parede nenhuma), 20 de 123
-  colunas da beira do chão plano com a parede reta de 1 andar ou mais (16,3%; a trava, 40%), o maior degrau 10, o aço para fora em 45
-  colunas da beira; a prova (o leito à faca), 97 de 119 (81,5%), o maior degrau 12, o aço em 35 (o do corte de antes, mais longe). A
-  prévia nova (`queda_leito_da_cauda_*`, o prédio de cima e em dois cortes, antes do corte, à faca e pronto), olhada pelo agente: a
-  rampa de entulho e o aço em volta, o contorno sem a linha reta do retângulo. ⚠ A presa fica rara e SÓ NO TURBO-HÉLICE: a cauda das 609 quedas, de pé 267, deitada 338 e presa 4 (antes,
+  agente): o corte em degraus que SOBEM PARA FORA até a altura do corte de antes (também no telhado que a faixa não cortou, ao lado do
+  leito mais largo que o furo), o aço para fora de 1 a 4 e o ferro puxado, e o andar esmagado escorrendo para cada degrau numa rampa de
+  entulho. ⛑ A revisão da revisão (11/10/2026): a beira sorteava o alcance de 1 a 3 sem olhar o alto do corte e só fazia a rampa no
+  andar logo acima do leito; a medida de antes olhava só o primeiro anel em volta do chão plano, e a rampa de entulho escondia a parede
+  de pé logo atrás dela (no edifício de 8 do mundo 11, um salto de 8 a 14 blocos a 2 ou 3 colunas da borda, paralelo ao retângulo: a
+  parede reta só empurrada para fora). Agora, depois de uma MARGEM plana de 1 bloco (`MARGEM_DO_LEITO`: com a subida desde a borda, a
+  presa do sobrado de 4 do mundo 22 saía dos 3 apoios nos 5 lugares do leito, o grupo girado apoiado na subida), o ALCANCE vem do alto
+  do corte (a subida de `SUBIDA_DA_BEIRA`, 2,5 blocos por coluna, de 0,7 a 1,3 dela em manchas de 2: o contorno pelo ruído), até a
+  `BEIRA_DO_LEITO` (de 3 para 6 blocos), o degrau é a fração do alto pela distância (±1 bloco de ruído por coluna), e a rampa de
+  entulho vai em todo degrau (só no ar: o baú, a escada e o vidro ficam). O retângulo segue inteiro plano: com o chão plano só no
+  grupo da cauda e 1 de folga, a cena não achou a presa em nenhuma das 3 quedas que a pedem nos mundos 11, 22 e 33 (o centro de massa
+  do grupo não é o meio do retângulo, e a rampa ficava debaixo dos profundores). Medido (o leito em todas as 609 quedas, desde a
+  revisão da revisão: nas 500, eram 3 prédios): 4 prédios, 535 colunas do leito, 508 planas e firmes (95,0%; a prova, sem o leito,
+  283); a beira pelos RAIOS (de cada coluna da borda do leito, para fora pela normal do lado mais perto, até 8 fora dele, 2 além da
+  beira; o entulho da rampa conta como chão), nos 3 leitos com o poço (o quarto fica no telhado, sem parede nenhuma): 25 de 120 raios
+  com a parede de 1 andar ou mais (20,8%; a trava, 40%), nenhum com a de 2 andares (a trava, 5%), o maior degrau 7, o aço para fora
+  em 95 colunas da beira; a beira de antes, pelos raios até 5, 40 de 120 (33,3%) e 9 com a de 2 andares; a prova (o leito à faca),
+  96 de 120 (80,0%) e 30 com a de 2 andares (25,0%), o maior degrau 12, o aço em 64. A prévia (`queda_leito_da_cauda_*`, o prédio de
+  cima e em dois cortes, antes do corte, à faca e pronto), olhada de novo pelo agente: a margem plana em volta do leito e a rampa de
+  entulho subindo dela até a fachada em degraus, o aço em volta. ⚠ A presa fica rara e SÓ NO TURBO-HÉLICE: a cauda das 609 quedas, de pé 267, deitada 338 e presa 4 (antes,
   presa 88, quase todas sem lugar para a cauda); as 4 são do turboelice_regional (4 dos 118 rasantes dele; o jato largo 0 de 174, o
   médio 0 de 148 e o regional 0 de 55: o grupo da cauda dos jatos não cabe com a laje de todo andar debaixo dele; sem a regra, a presa de
   antes volta em 81 das 250 quedas refeitas, das quatro famílias, nenhuma com o leito; `oLeitoEALajeDoPlano`), e uma delas (o hospital
@@ -1306,6 +1317,15 @@ A REVISÃO DA INTEGRAÇÃO (11/10/2026; a sonda de quem revisou, conferida e ref
 - a presa só no turbo-hélice e o leito no telhado, fora do que o dono decide → no [[13-os-avioes]], "O que o dono decide";
 - a tabela da parte a e a contagem dos testes desatualizadas → atualizadas no lugar (abaixo, "Medido");
 - nenhuma prévia da laje nem do leito → a laje na prévia das obras e o prédio da presa (`queda_leito_da_cauda_*`), olhadas.
+
+A REVISÃO DA REVISÃO (11/10/2026; a sonda de quem revisou, conferida aqui):
+- a beira do leito medida só no primeiro anel, com a rampa de entulho escondendo a parede de pé atrás dela → a medida pelos raios até
+  2 além da beira, e a beira que sobe pelo alto do corte com a rampa em todo degrau (acima, "O leito da cauda presa"; a parede de 2
+  andares de 9 raios para nenhum);
+- a cauda deitada no leito perdia as seções sem lugar nele (a deriva também) → cada uma tenta o tombo no leito e depois o chão do sulco
+  (o [[13-os-avioes]]; `aCaudaPresaNoLeito`, a `Regra.SOBRA_DO_LEITO`);
+- a prova da laje solta no contrato do Carros, que repetia o contrato → o [[13-os-avioes]], "A integração do M4A2h";
+- duas datas da prévia das obras (10/10 no lugar de 11/10/2026) → corrigidas.
 
 ## Medido
 
@@ -1572,9 +1592,9 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
 | o quê | medida |
 |---|---|
 | o plano (QuedaNaMetropoleTest, as 609 quedas dos 5 mundos) | a silhueta em 126 (20,7%; sorteada em 562), de frente com a deriva debaixo do telhado 12, só de frente 60, de raspão 54 (a prova da nota: a escolha de antes, em 120 quedas, 2 com a nota menor que a de outro elegível); onde parou: na rua 519, num parque 30, num estacionamento 16, num lote de prédio 44 (a parada no prédio; eram 48); a cauda de pé 267, deitada 338, presa 4 (eram 254 e 88: a presa só com o leito); o fogo em 495, o centro puxado para trás do tonel em 254 de 401 rasantes com fogo; os motores, 944 soltos num prédio, algum num prédio em 479 dos 495 rasantes; o arrasado da asa em 408 prédios; a presa por família (a revisão): o turbo-hélice 4 de 118 rasantes, o jato largo, o médio e o regional 0 de 377, uma no telhado (o hospital de 6); a prova (sem a `Regra.LEITO_DA_CAUDA`, 250 quedas refeitas), 81 presas de antes, nenhuma com o leito; a laje solta no plano, 50 de 239 beiras na pista (20,9%, as 10 primeiras quedas), nenhuma sem a `Regra.LAJE_SOLTA`; o hash dos 500 primeiros planos 0x3DCEB016F0A3AD67 (a revisão não o mudou: a laje não é do hash, e o leito com a regra ligada é o mesmo); o custo, o caminho 0,8 ms e o plano 40 ms na mediana (p90 83), no pior (o menor de 3) 12,4 e 134 ms, contra os tetos de 50 e 300 (na integração, 52 ms na mediana e 150 no pior: a máquina) |
-| os prédios cortados (CorteDaQuedaTest, 500 quedas, 6.395 golpeados) | nada solto (0 peças), nada pendurado (0 blocos em balanço, 0 colunas finas, 0 paredes sozinhas), nenhum baú no ar, o golpe no ar em 12 (0,2%); o leito da cauda presa em 3 prédios, 391 de 401 colunas planas e firmes (a prova, 227); a beira do leito (a revisão), 20 de 123 colunas da beira do chão plano com a parede reta (16,3%), o aço para fora em 45 (a prova, à faca: 97 de 119, 81,5%); o bairro queimado em 1.733 golpeados (46 com telha) |
+| os prédios cortados (CorteDaQuedaTest, 500 quedas, 6.395 golpeados) | nada solto (0 peças), nada pendurado (0 blocos em balanço, 0 colunas finas, 0 paredes sozinhas), nenhum baú no ar, o golpe no ar em 12 (0,2%); o leito da cauda presa (em todas as 609 quedas) em 4 prédios, 508 de 535 colunas planas e firmes (a prova, 283); a beira do leito (a revisão da revisão: os raios até 2 além da beira, nos 3 leitos com o poço), 25 de 120 raios com a parede de 1 andar ou mais (20,8%), nenhum com a de 2, o aço para fora em 95 (a prova, à faca: 96 de 120, 80,0%, e 30 com a de 2 andares); o bairro queimado em 1.733 golpeados (46 com telha) |
 | a obra (ObrasDaQuedaTest, 500 quedas) | o topo é um só: 491.208 colunas do núcleo, todas com o topo do plano; a laje solta (a revisão: só na pista) em 1.640 das 9.364 beiras na pista (17,5%), todas em cima do asfalto rachado, nenhuma fora do plano (a prova, a regra de antes em 10 quedas: 91 fora do asfalto; antes da revisão, 5.133 lajes em toda beira da rua, 63% fora do asfalto); o desenho dos testes igual ao do jogo (o cortado) em 1.425 de 1.425 lotes (a prova, o lote seguinte: 1.425 diferentes); o pilar de madeira, no desenho sem o corte, 2.301 troncos a 1 do núcleo em 58 quedas, e no cortado 0 no núcleo; o chão queimado, 248.368 de 433.392 colunas no fogo (o lote arrasado 29.284, o quintal aberto 29.014, a calçada e o canteiro 0); a ordem dos chunks, 21.134 colunas iguais em 1.349 chunks; nada de pé no núcleo nem nos montes (160.262 postes, 249.097 objetos); a conta do chunk, 0,05 ms na mediana; as provas, as mesmas da tabela da parte c, todas pegando |
-| o avião (QuedasNaMetropoleTest, o mundo 11, 115 quedas) | o contrato com os prédios cortados e o chão da parte c: 2.530 objetos, nada flutua nem entra no chão, nenhuma célula dentro de prédio de pé (644 com o meio num lote); a laje solta debaixo de 7 objetos; a cauda presa em 2 das 3 quedas que a pedem nos mundos 11, 22 e 33, com os 3 apoios da pose posta medidos no teste, e a terceira deitada no leito (o leito nunca vazio); o chão da parte c (`oChaoDaParteC`) e os postes dela (`oMobiliarioDaParteC`) conferidos, acima (o resto no [[13-os-avioes]]) |
+| o avião (QuedasNaMetropoleTest, o mundo 11, 115 quedas) | o contrato com os prédios cortados e o chão da parte c: 2.540 objetos (2.530 antes da revisão da revisão: a beira nova), nada flutua nem entra no chão, nenhuma célula dentro de prédio de pé (645 com o meio num lote); a laje solta debaixo de 7 objetos (a prova pelo contrato, a cena sem a regra no mundo 22: 3 objetos dentro da laje em 3 das 55 quedas refeitas); a cauda presa em 2 das 4 quedas que a pedem nos mundos 11, 22, 33 e 55, com os 3 apoios da pose posta medidos no teste, e as outras deitadas no leito (o leito nunca vazio, o grupo da cauda nunca menor que pela conta de antes); o chão da parte c (`oChaoDaParteC`) e os postes dela (`oMobiliarioDaParteC`) conferidos, acima (o resto no [[13-os-avioes]]) |
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -1692,8 +1712,10 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   marca (sem a faixa da pista e sem a marca queimada); o `ObrasDaQuedaTest.oTopoEUmSo` pega (o topo debaixo de toda laje é o asfalto
   rachado; a prova desliga a `Regra.LAJE_NA_PISTA`) e o `QuedaNaMetropoleTest.oLeitoEALajeDoPlano` confere a pista pelo Leito.
 - **O leito da cauda presa como uma vala reta de paredes lisas:** a beira do leito voltou à faca (o retângulo inteiro descendo, sem o
-  degrau sorteado, a rampa de entulho e o aço para fora); o `CorteDaQuedaTest.oLeitoDaCaudaPresa` pega (a parede reta na beira do chão
-  plano; a prova desliga a `RegraDoCorte.BEIRA_DO_LEITO`). A prévia `queda_leito_da_cauda_*` mostra o prédio de cima e em dois cortes.
+  degrau que sobe para fora, a rampa de entulho e o aço para fora), ou a parede reta só foi empurrada para fora (o alcance da beira sem
+  olhar o alto do corte, a rampa só no andar de baixo); o `CorteDaQuedaTest.oLeitoDaCaudaPresa` pega (os raios da borda do leito até 2
+  além da beira com a parede de 1 andar ou mais, e os com a de 2 andares; a prova desliga a `RegraDoCorte.BEIRA_DO_LEITO`). A prévia
+  `queda_leito_da_cauda_*` mostra o prédio de cima e em dois cortes.
 - **O leito da cauda sem a regra, ou a presa sem leito:** o `cauda()` do plano voltou a devolver o leito com a `Regra.LEITO_DA_CAUDA`
   desligada (ou a presa sem ele com ela ligada); o `oLeitoEALajeDoPlano` pega.
 

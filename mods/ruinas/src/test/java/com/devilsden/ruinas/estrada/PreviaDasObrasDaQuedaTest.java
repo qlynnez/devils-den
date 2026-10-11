@@ -41,7 +41,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * A PRÉVIA DAS OBRAS DA QUEDA (M4A2h-c, 10/10/2026), sem jogo: de cima, o que o chão, os postes e o mobiliário da cidade da queda ficam (as
  * obras de cada chunk pela conta, o ObrasDaQueda.doChunk; os postes pelo ObrasDaQueda.poste; a sinalização pela Sinalizacao.daMetropole):
  * o núcleo pelo material e pela fundura (o fundo do sulco mais escuro) e a laje solta da beira por cima (desde a revisão da integração,
- * 10/10/2026), os montes pela altura, o chão queimado (a pista rachada na cor da
+ * 11/10/2026), os montes pela altura, o chão queimado (a pista rachada na cor da
  * pista de antes, com o ponto claro: no jogo, a cor não muda), as ruas, a calçada e o canteiro, os lotes (o prédio no desenho mais
  * escuro que o quintal aberto, o que queima), as árvores do canteiro (inteira, toco, saiu), os postes de luz (de pé, mudado pela queda, não
  * nasceu), o mobiliário (de pé, forçado, não nasceu: as anotações da Sinalizacao.naQueda) e as faixas de pedestre; a linha de E a T e o
@@ -64,7 +64,7 @@ class PreviaDasObrasDaQuedaTest {
 		MATERIAIS.put(Material.COBERTURA, new Color(0xD8C078));
 		MATERIAIS.put(Material.CONCRETO_QUEIMADO, new Color(0x202020));
 		MATERIAIS.put(Material.CHAO_QUEIMADO, new Color(0x2E2418));
-		// a laje solta de asfalto rachado da beira, em cima do topo (a integração; ⛑ a revisão dela, 10/10/2026: a prévia não a pintava)
+		// a laje solta de asfalto rachado da beira, em cima do topo (a integração; ⛑ a revisão dela, 11/10/2026: a prévia não a pintava)
 		MATERIAIS.put(Material.LAJE_RACHADA, new Color(0x7A7A90));
 	}
 

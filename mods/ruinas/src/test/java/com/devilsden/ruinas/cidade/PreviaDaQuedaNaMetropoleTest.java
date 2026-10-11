@@ -619,8 +619,10 @@ class PreviaDaQuedaNaMetropoleTest {
 					g.fillRect(ox + x * esc, oy + z * esc, esc, esc);
 				}
 			}
-			// o retângulo do leito (azul) e o alcance da beira (verde), pelos cantos
+			// o retângulo do leito (azul) e o alcance da beira (verde), pelos cantos, só dentro do lote (⛑ a revisão da revisão, 11/10/2026:
+			// com a beira de 5, o verde saía do lote e riscava os cortes de baixo)
 			g.setStroke(new BasicStroke(1.5f));
+			g.setClip(ox, oy, w * esc, d * esc);
 			for (int k = 0; k < 2; k++) {
 				double mc = ca.meiaComprida() + (k == 1 ? QuedaNaMetropole.BEIRA_DO_LEITO : 0);
 				double ml = ca.meiaLarga() + (k == 1 ? QuedaNaMetropole.BEIRA_DO_LEITO : 0);
@@ -636,6 +638,7 @@ class PreviaDaQuedaNaMetropoleTest {
 				}
 				g.drawPolygon(xs, zs, 4);
 			}
+			g.setClip(null);
 			// de lado: os cortes pelo meio do leito, ao longo do rumo e de través (a peça de cada célula da coluna da reta)
 			for (int k = 0; k < 2; k++) {
 				double rx = k == 0 ? ca.rumoX() : -ca.rumoZ();

@@ -507,11 +507,13 @@ public final class QuedaNaMetropole {
 	/**
 	 * A BEIRA do leito (⛑ a revisão da integração, 11/10/2026: o leito saía cortado à faca, um retângulo girado de chão plano e paredes retas
 	 * de 1 a 4 andares, sem o aço para fora: a sonda achou o vizinho de fora 1 andar ou mais acima em 77 a 97% das colunas da beira): de 0
-	 * a BEIRA_DO_LEITO blocos fora do retângulo, a beira que a parte b quebra em degraus de altura sorteada, com a rampa de entulho e o aço
-	 * para fora (⚑ proposta do agente). O retângulo fica inteiro plano: com o fundo menor que ele (o grupo da cauda com 1 de folga), a cena
-	 * não achou a presa em nenhuma das 3 quedas dos mundos 11, 22 e 33 (o centro de massa do grupo não é o meio do retângulo).
+	 * a BEIRA_DO_LEITO blocos fora do retângulo, a beira que a parte b quebra em degraus que sobem para fora, com a rampa de entulho e o aço
+	 * para fora (⚑ proposta do agente; ⛑ a revisão da revisão, 11/10/2026: de 3 para 6, a margem plana de 1, Arquiteto.MARGEM_DO_LEITO, e o
+	 * alcance da subida de 3 a 4 andares em degraus de menos de um andar, Arquiteto.SUBIDA_DA_BEIRA). O retângulo fica inteiro plano: com o
+	 * fundo menor que ele (o grupo da cauda com 1 de folga), a cena não achou a presa em nenhuma das 3 quedas dos mundos 11, 22 e 33 (o
+	 * centro de massa do grupo não é o meio do retângulo).
 	 */
-	public static final double BEIRA_DO_LEITO = 3;
+	public static final double BEIRA_DO_LEITO = 6;
 
 	/** O fogo: se tem, o centro (o tonel da asa, no chão), o raio e o raio do bairro queimado. */
 	public record Fogo(boolean tem, double x, double z, double raio, double bairro) {

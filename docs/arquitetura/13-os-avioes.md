@@ -1870,14 +1870,18 @@ desenho dos prédios de antes (sem o corte) e sem as obras ("O que rodar de novo
   rumo; a presa pelos 3 pontos de baixo na laje que ficou (o andar do prédio, no contexto), no fundo do leito do plano (desde a
   integração), com o vão das 3 guardas da pose até a laje a até 0,05 (`PoseNosApoios`; o `apoiosNaLaje` do desenho fica para a cauda de
   pé do chão). A que não cabe fica deitada (as seções soltas, com os `PASSOS_DA_CAUDA` para trás); ⛑ desde a revisão da integração
-  (11/10/2026), a presa que não cabe deita as seções soltas no fundo do leito (`deitadaNoLeito`), e só sem lugar nele vai ao chão.
+  (11/10/2026), a presa que não cabe deita as seções soltas no fundo do leito (`deitadaNoLeito`), SEÇÃO A SEÇÃO: cada uma no primeiro
+  lugar plano do leito e, sem ele, no tombo no meio do leito; só a que não achou lugar nele vai ao chão do sulco, pela deitada de sempre
+  (⛑ a revisão da revisão, 11/10/2026, a `Regra.SOBRA_DO_LEITO`: uma seção no leito bastava, e as outras sumiam do avião, a deriva
+  também).
 - **A face de baixo** (`faceNoChao`, só na cidade): todo objeto que a cena põe (a peça, a seção solta, o grupo deitado, a cauda, o jogado)
   fica com a face de baixo (o desenho a até meio bloco do ponto mais baixo, coluna a coluna) só sobre colunas que a conta conhece; o que
   pende sobre o monte, o lote de pé ou o que a conta não sabe sai do lote (⛑ a revisão: o `peloDesenho` mede o vão contra a altura do
   obstáculo, e a peça com a beirada sobre o monte ficava a um bloco da rua de verdade). As cenas do aeroporto e do ermo ficam como estão.
 - **As regras da prova** (`QuedasNaMetropole.Regra`, o molde do `QuedaNaMetropole.Regras`: só os testes as desligam): `NARIZ_ATE_S`,
   `TONEL_NO_FOGO` e `RASTRO_NO_CORTE` (a primeira revisão); `JOGADOS_VARRIDOS`, `CAUDA_ATRAS`, `NARIZ_NA_FRENTE` e
-  `MERGULHO_NA_CIDADE` (a segunda); desligada, a conta de antes da revisão dela.
+  `MERGULHO_NA_CIDADE` (a segunda); `CAUDA_NO_LEITO`, `LAJE_NA_BEIRA` e `BURACOS_DO_NARIZ` (a integração); `DEITADA_NO_LEITO` e
+  `PRESA` (a revisão da integração); `SOBRA_DO_LEITO` (a revisão da revisão); desligada, a conta de antes da revisão dela.
 - **O chão** (`ChaoDaMetropole`, filho do `ChaoDosAvioes`; a crítica, 2 e 8): UMA ALTURA POR COLUNA, só onde a conta a sabe:
   - no NÚCLEO, o topo da conta (`QuedaNaMetropole.Plano.topo`: a parte c escreve o mesmo);
   - no lote do ARRASADO (a máscara das peças, `naMascara`), o bloco firme mais alto do desenho do prédio (o `Rodovias.volume`, o mesmo da
@@ -2092,6 +2096,9 @@ c (sem as obras); os da segunda revisão do mesmo dia (o build inteiro dela), e 
 - **O leito da cauda presa vazio, uma vala no prédio sem nada dentro:** a presa que não coube voltou a ir deitada para o chão do sulco;
   o `aCaudaPresaNoLeito` pega (toda queda com a presa e o leito tem uma seção do avião no leito; a prova desliga a
   `Regra.DEITADA_NO_LEITO` com a `Regra.PRESA`).
+- **A deriva ou um profundor sumido da cauda deitada no leito:** a seção sem lugar no leito voltou a sumir (a cena dava o leito por
+  feito com uma seção); o `aCaudaPresaNoLeito` pega (o grupo da cauda posto nunca menor que pela conta de antes, deitado no chão do
+  sulco; a prova desliga a `Regra.SOBRA_DO_LEITO`).
 - **A cauda presa de lado, prestes a tombar:** a pose posta saiu dos 3 apoios (um deslize sem os apoios de novo); o `aCauda` e o
   `aCaudaPresaNoLeito` medem os apoios da pose posta por conta própria (`apoiosDaPose`: o centro de massa dentro do fecho dos contatos
   das caixas com a laje), e a prova gira o chão 10° em volta do eixo do grupo.
@@ -2142,26 +2149,39 @@ agente). As do plano, dos prédios e do chão estão no [[08-cidades-e-estradas]
   ⛑ A revisão da integração (11/10/2026): o teste lia esse mesmo vão da produção (o `apoiosDaCauda`), que só sai até 0,05, e a
   conferência não reprovava nunca; agora o teste mede os 3 APOIOS DA POSE POSTA por conta própria (`apoiosDaPose`: os cantos das caixas
   da colisão de cada seção posta contra a laje do desenho cortado, e o centro de massa do grupo dentro do fecho dos contatos), e a prova
-  gira o chão 10° em volta do eixo do grupo (a pose deslocada, baixada até encostar). Medido: nos mundos 11, 22 e 33, 3 quedas pedem a
-  presa com o leito e 2 ficam presas, com 29 e 24 contatos e o centro de massa a 0,17 e 1,14 dentro do fecho (a pose deslocada, sem
-  fecho nenhum: os contatos numa linha); a prova (sem o leito), 0. A presa que não coube (a terceira) deita as seções soltas NO LEITO
-  (`deitadaNoLeito`; ⛑ a revisão: ia deitada no chão do sulco, e o leito ficava uma vala vazia): toda queda com a presa e o leito tem uma
-  seção do avião no leito; a prova, sem a presa (a `Regra.PRESA`), a cauda deitada no leito em 3 de 3, e com a regra de antes
-  (`DEITADA_NO_LEITO` desligada também) o leito vazio em 3. ⚠ A presa fica rara (o plano pede 25% das quedas, e o leito cabe em ~0,7%
-  delas, só no turbo-hélice): "O que o dono decide", abaixo.
+  gira o chão 10° em volta do eixo do grupo (a pose deslocada, baixada até encostar). Medido: nos mundos 11, 22, 33 e 55 (o 55 desde a
+  revisão da revisão, 11/10/2026), 4 quedas pedem a presa com o leito e 2 ficam presas, com 29 e 24 contatos e o centro de massa a 0,17
+  e 1,14 dentro do fecho (a pose deslocada, sem fecho nenhum: os contatos numa linha); a prova (sem o leito), 0. A presa que não coube
+  deita as seções soltas NO LEITO (`deitadaNoLeito`; ⛑ a revisão: ia deitada no chão do sulco, e o leito ficava uma vala vazia): toda
+  queda com a presa e o leito tem uma seção do avião no leito; a prova, sem a presa (a `Regra.PRESA`), a cauda deitada no leito em 4 de
+  4, e com a regra de antes (`DEITADA_NO_LEITO` desligada também) o leito vazio em 4. ⛑ A revisão da revisão (11/10/2026): o leito com
+  uma seção bastava, e as outras sumiam do avião (a sonda de quem revisou: na queda da avenida do mundo 11, só a cauda, sem a deriva, 7
+  de 10 seções; pela conta de antes, a cauda e a deriva no chão, 8); agora cada seção sem lugar plano no leito tenta o tombo no meio dele
+  e, sem ele, vai ao chão do sulco pela deitada de sempre (`Regra.SOBRA_DO_LEITO`). As seções do grupo da cauda postas (no jogo, sem a
+  presa e pela conta de antes): 2/2/2, 2/2/0, 2/1/0 e 2/2/2, nunca menos que pela conta de antes; a prova (a sobra desligada), a queda
+  da avenida do mundo 55 fica com 1 (só a cauda no leito), contra 2 pela conta de antes (a da avenida do mundo 11 deixou de servir de
+  prova: com a margem plana da beira nova, a deriva cabe deitada no leito). ⚠ A presa fica rara (o plano pede 25% das quedas, e o leito
+  cabe em ~0,7% delas, só no turbo-hélice): "O que o dono decide", abaixo.
 - **A laje solta da beira** (a pendência da parte c): o plano diz onde (`lajeSolta`, 15 a 30% das colunas da beira com o topo no asfalto
   rachado: a pista, sem a marca queimada; ⛑ a revisão da integração, 11/10/2026: antes, toda beira da rua, e 63% das lajes ficavam na
   calçada esmagada, no concreto queimado ou no chão), a parte c a escreve em cima do topo, e o chão do Carros (`ChaoDaMetropole`) a conta
   como a laje da rua, meio bloco acima: a peça deita nela, e o miúdo não vai nela. Medido: 7 objetos deitados nela, em 6 quedas (eram 20
-  em 18 com a laje em toda beira da rua); a prova: debaixo dos 7, o chão da produção sem ela (a `Regra.LAJE_NA_BEIRA` desligada) fica
-  meio bloco abaixo da face, e a cena sem a regra os deitaria dentro da laje (⛑ a revisão: a prova refazia as quedas sem a regra e
-  contava o que entrava no chão; com a laje só na pista, nenhum objeto das quedas refeitas parava em cima dela).
+  em 18 com a laje em toda beira da rua). A prova PELO CONTRATO (⛑ a revisão da revisão, 11/10/2026: a prova de antes comparava a face
+  dos 7 com o chão da produção sem a laje, meio bloco abaixo por construção, e dava sempre o mesmo número que o contrato acabara de
+  passar; e no mundo 11 a cena sem a regra não deixava nenhum objeto na laje): a cena refeita com a `Regra.LAJE_NA_BEIRA` desligada nas
+  quedas do mundo 22, até 3 com algum objeto DENTRO DA LAJE pelo chão do contrato (o ponto do desenho mais de 0,03 abaixo dele numa
+  coluna da laje, o que o `noChao` acusa como "entra no chão"): 3 objetos em 3 das 55 quedas refeitas; nas mesmas com a regra,
+  nenhum. A sonda da revisão da revisão, nos mundos 22 e 33 inteiros (236 quedas): sem a regra, 12 objetos entram no chão; com ela, 16
+  deitados na laje e nenhum entra. ⚠ A mesma sonda achou, com a regra, 3 peças soltas (2 rodas e 1 perna do trem, em 3 quedas dos
+  mundos 22 e 33, duas delas mergulhos) com a face de baixo sobre uma coluna que o chão do contrato não sabe: o contrato só roda no
+  mundo 11, e isso fica para conferir (não é da laje).
 
-### Medido (na conta, 10/10/2026: o QuedasNaMetropoleTest com as partes b e c juntadas, o mundo 11 das Ruínas com a chave; refeito na revisão da integração, 11/10/2026, no build inteiro)
-- **O contrato** com os prédios cortados e o chão da parte c: 115 quedas (111 com seções), 2.530 objetos (na integração, 2.532): nada
-  flutua nem entra no chão (a 0,03 do chão da conta: o topo do núcleo com a laje solta, o desenho cortado no lote, a rua), nenhuma
-  célula dentro de prédio de pé (644 objetos com o meio num lote: o arrasado, a cauda presa, a parada, o rastro do rasgo); a laje solta
-  debaixo de 7 objetos, em 6 quedas (a revisão: só na pista).
+### Medido (na conta, 10/10/2026: o QuedasNaMetropoleTest com as partes b e c juntadas, o mundo 11 das Ruínas com a chave; refeito na revisão da integração e na revisão dela, 11/10/2026, no build inteiro)
+- **O contrato** com os prédios cortados e o chão da parte c: 115 quedas (111 com seções), 2.540 objetos (na integração, 2.532; na
+  revisão dela, 2.530; a beira nova do leito, na revisão da revisão, mudou o desenho do prédio da presa): nada flutua nem entra no chão
+  (a 0,03 do chão da conta: o topo do núcleo com a laje solta, o desenho cortado no lote, a rua), nenhuma célula dentro de prédio de pé
+  (645 objetos com o meio num lote: o arrasado, a cauda presa, a parada, o rastro do rasgo); a laje solta debaixo de 7 objetos, em 6
+  quedas (a revisão: só na pista; a prova pelo contrato, no mundo 22, acima).
 - **O chão da parte c debaixo do avião** (`oChaoDaParteC`, novo): nas colunas que o `ObrasDaQueda.doChunk` escreve nas 30 primeiras
   quedas, as 30.525 do núcleo na mesma altura do chão do Carros (o topo, e a laje solta meio bloco acima), e nas 20.461 de monte o
   obstáculo do Carros nunca abaixo do monte da obra (igual em 3.029; acima no resto, de sobra: a coluna do monte é proibida). As provas:
@@ -2176,11 +2196,12 @@ agente). As do plano, dos prédios e do chão estão no [[08-cidades-e-estradas]
   fração do resto 7, a cauda de pé 5; antes da integração, 14). A parada no prédio: o nariz no térreo aberto em 3 das 9 (antes da parte b,
   nenhuma); nas outras, o entulho do desabamento da entrada (a parte b) e o aço do furo ficam no caminho do nariz, e ele fica na frente da
   fachada.
-- **As seções** nos rasantes: 591 postas de 1.310 pedidas; as asas de fora em 12 quedas (antes, 7: os lotes arrasados já não são telhado),
-  a de dentro em 3; a cauda em 56 de 93 rasantes. A cauda (a do plano para a posta): a presa do plano no mundo 11, 1 presa e 1 deitada
-  no leito; nos mundos 11, 22 e 33, 2 presas de 3, com os 3 apoios da pose posta (29 e 24 contatos das caixas na laje, o centro de massa
-  a 0,17 e 1,14 dentro do fecho; a prova, o chão girado 10°, sem fecho nenhum), e a terceira deitada no leito; sem a presa, a cauda
-  deitada no leito em 3 de 3 (a prova, a regra de antes: o leito vazio em 3).
+- **As seções** nos rasantes: 592 postas de 1.310 pedidas (591 antes da revisão da revisão: a deriva da cauda deitada no leito); as
+  asas de fora em 12 quedas (antes, 7: os lotes arrasados já não são telhado), a de dentro em 3; a cauda em 56 de 93 rasantes, a deriva
+  em 21. A cauda (a do plano para a posta): a presa do plano no mundo 11, 1 presa e 1 deitada no leito; nos mundos 11, 22, 33 e 55, 2
+  presas de 4, com os 3 apoios da pose posta (29 e 24 contatos das caixas na laje, o centro de massa a 0,17 e 1,14 dentro do fecho; a
+  prova, o chão girado 10°, sem fecho nenhum), e as outras deitadas no leito; sem a presa, a cauda deitada no leito em 4 de 4 (a prova,
+  a regra de antes: o leito vazio em 4); o grupo da cauda nunca menor que pela conta de antes (a prova, a sobra do leito desligada: 1).
 - **O tonel da asa no fogo:** a até meio raio do centro em 26 de 38 rasantes com fogo e o tonel no chão, 37 dentro do fogo; o nariz na
   cratera, 12 de 13 (a prova, só o buraco de sempre, 10).
 - **Os jogados:** dos 388 tirados, 268 varridos, 107 voltam (39,9%), 2 empurrados na frente do nariz e 105 de lado; 6 queimados.
@@ -2199,9 +2220,10 @@ agente). As do plano, dos prédios e do chão estão no [[08-cidades-e-estradas]
   presa vira um achado raro do turbo-hélice; as outras ficam deitadas, e a presa que não coube deita no leito), ou a presa aceita o leito
   em mais prédios (sem a laje de todo andar: o vão da escada no meio dele) com menos chance de caber, ou pede o leito ao menos 1 andar
   abaixo do teto (sai o do telhado: 3 de 609).
-- **A beira quebrada do leito** (⚑ proposta do agente, a revisão da integração: o contorno pelo ruído, os degraus que sobem para fora, a
-  rampa de entulho do andar esmagado e o aço para fora em volta; o [[08-cidades-e-estradas]], "A integração"), ou o leito à faca de
-  antes (o retângulo de paredes retas).
+- **A beira quebrada do leito** (⚑ proposta do agente, a revisão da integração, refeita na revisão dela: a margem plana de 1 bloco em
+  volta do leito, os degraus que sobem para fora até a altura do corte em até 6 blocos, a rampa de entulho do andar esmagado em todo
+  degrau, o contorno pelo ruído e o aço para fora em volta; o [[08-cidades-e-estradas]], "A integração"), ou o leito à faca de antes (o
+  retângulo de paredes retas). A beira come mais do prédio em volta do leito: no sobrado de 4, quase todo o resto dele.
 - **O nariz nos buracos de perto** (⚑ proposta do agente): ou o fundo plano na cratera, como o do ermo (muda a cratera de todo mergulho).
 - **A parada no prédio com o nariz fora do térreo** (6 das 9): o entulho do desabamento da entrada e o aço do furo, da parte b, ficam no
   caminho do nariz. Pode ficar (o nariz na frente da fachada desabada), ou a parte b deixa o térreo da parada sem o entulho no rumo do

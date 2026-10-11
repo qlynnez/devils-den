@@ -1218,9 +1218,9 @@ public final class Arquiteto {
 	 * <li>LEITO_DA_CAUDA (a integração do M4A2h, 10/10/2026): no prédio da cauda presa, o fundo do leito do plano desce até a laje do andar
 	 * de baixo do corte, sem nada em cima (desligada: o topo do corte fica de paredes, de aço para fora e de lajes de andares diferentes, e a
 	 * cauda presa não acha os 3 apoios);</li>
-	 * <li>BEIRA_DO_LEITO (a revisão da integração, 11/10/2026): a beira do leito quebrada, em degraus de altura sorteada que sobem para fora,
-	 * com o contorno pelo ruído e o aço para fora (desligada: o leito de antes, o retângulo inteiro do plano à faca, de chão plano e paredes
-	 * retas de 1 a 4 andares).</li>
+	 * <li>BEIRA_DO_LEITO (a revisão da integração, 11/10/2026; refeita na revisão dela): a beira do leito quebrada, em degraus que sobem para
+	 * fora até a altura do corte, com a rampa de entulho, o contorno pelo ruído e o aço para fora (desligada: o leito de antes, o retângulo
+	 * inteiro do plano à faca, de chão plano e paredes retas de 1 a 4 andares).</li>
 	 * </ul>
 	 */
 	public enum RegraDoCorte { CORTE_ANTES_DO_DESABAR, BALANCO, ALTO_DESLIGADO, SORTEIO_PROPRIO, NUCLEO_VAZIO, GUARDADOS_NO_FIM, FOGO_QUE_SOBE,
@@ -1322,6 +1322,18 @@ public final class Arquiteto {
 	/** O alto cortado (B, D 4.1): a borda com ±1 de ruído em trechos de 2 a 4; o aço para fora 1 a 4; o ferro puxado em 30%, de 1 a 3. */
 	static final int[] TRECHO_DA_BORDA = {2, 4};
 	static final int[] ACO_PARA_FORA = {1, 4};
+	/**
+	 * A subida média da beira do leito da cauda presa por coluna, em blocos (⚑ proposta do agente, a revisão da revisão da integração,
+	 * 11/10/2026: menos que um andar, A; com o ruído, o degrau de um andar ou mais fica raro).
+	 */
+	static final double SUBIDA_DA_BEIRA = 2.5;
+	/**
+	 * A margem plana em volta do leito da cauda presa, em blocos, antes da subida da beira (⚑ proposta do agente, a revisão da revisão da
+	 * integração, 11/10/2026: com a subida desde a borda do leito, a presa do sobrado de 4 do mundo 22 saía dos 3 apoios nos 5 lugares do
+	 * leito, com o vão das guardas de 2,2 a 3,5 blocos, o grupo da cauda girado apoiado na subida encostada no leito; com a margem, presa de
+	 * novo, como com a beira de antes).
+	 */
+	static final double MARGEM_DO_LEITO = 1;
 	static final double FERRO_PUXADO = 0.3;
 	static final int[] VIGA_DEITADA = {1, 3};
 	/**
@@ -1760,13 +1772,17 @@ public final class Arquiteto {
 		/**
 		 * A BEIRA DO LEITO (⛑ a revisão da integração, 11/10/2026: o leito saía cortado à faca, o retângulo girado de chão plano e paredes
 		 * retas de 1 a 4 andares, sem o aço para fora nem o ferro puxado, e no mapa de alturas uma vala reta de 11 a 12 colunas; o dono: nada
-		 * com cara de padrão). Nas colunas do corpo do prédio (com a laje do leito debaixo) de 0 a BEIRA_DO_LEITO blocos fora do leito, até um
-		 * alcance sorteado em manchas de 2 (o contorno pelo ruído: de 1 a BEIRA_DO_LEITO), o corte desce até um degrau que sobe para fora (a
-		 * fração (fora / beira)^1,5 do que o corte de antes ficava acima do leito, com ±0,2 de ruído por coluna; a coluna que a faixa não
-		 * cortou, o telhado inteiro ao lado do leito mais largo que o furo, conta do alto dela); do degrau para cima o concreto cai e o aço fica
-		 * de 1 a 4 (o ACO_PARA_FORA da borda do alto: a casca), e o ferro puxado dobra o de cima como no resto do corte (o cortadoEm). Onde o
-		 * degrau fica no andar logo acima do leito, o ANDAR ESMAGADO escorre para ele: o entulho da laje do leito até logo abaixo do degrau (a
-		 * rampa; rampaDoLeito, depois do corte), e a beira sobe em rampa de entulho até os andares que ficaram. ⚑ Proposta do agente.
+		 * com cara de padrão). Nas colunas do corpo do prédio (com a laje do leito debaixo) de 0 a BEIRA_DO_LEITO blocos fora do leito, o corte
+		 * desce até a laje do leito na MARGEM_DO_LEITO e, dela para fora, até um DEGRAU QUE SOBE PARA FORA: a fração (fora − margem) / alcance
+		 * do que o corte de antes ficava acima do leito (a coluna que a faixa não cortou, o telhado inteiro ao lado do leito mais largo que o
+		 * furo, conta do alto dela), com ±1 bloco de ruído por coluna. O ALCANCE é o da subida de SUBIDA_DA_BEIRA blocos por coluna (o alto de
+		 * antes dividido por ela), de 0,7 a 1,3 dele em manchas de 2 (o contorno pelo ruído), até a BEIRA_DO_LEITO menos a margem: a subida
+		 * chega à coluna intocada sem a parede de andares (⛑ a revisão da revisão, 11/10/2026: com o alcance sorteado de 1 a 3 sem olhar o
+		 * alto, a coluna intocada ficava logo atrás da última rebaixada com 2 a 3 andares de diferença, a parede reta só empurrada 1 ou 2
+		 * colunas para fora). Do degrau para cima o concreto cai e o aço fica de 1 a 4
+		 * (o ACO_PARA_FORA da borda do alto: a casca), e o ferro puxado dobra o de cima como no resto do corte (o cortadoEm). O ANDAR ESMAGADO
+		 * escorre para cada degrau: o entulho da laje do leito até logo abaixo dele (a rampa; rampaDoLeito, depois do corte), e a beira sobe em
+		 * rampa de entulho até os andares que ficaram. ⚑ Proposta do agente.
 		 */
 		void beiraDoLeito(Volume v, byte[] parte, QuedaNaMetropole.Cauda ca, int nivel) {
 			int w = v.largura;
@@ -1791,14 +1807,18 @@ public final class Arquiteto {
 					if (c <= nivel + 1) {
 						continue;
 					}
-					double alcance = beira * (0.35 + 0.65 * this.u(C_CORTE, Math.floorDiv(wx, 2), -6, Math.floorDiv(wz, 2)));
-					if (fora > alcance) {
-						continue;
+					int alto = c - nivel - 1;
+					// a margem plana em volta do leito, e dela para fora a subida
+					double subida = fora - MARGEM_DO_LEITO;
+					int degrau = nivel + 1;
+					if (subida > 0) {
+						double alcance = Math.min(beira - MARGEM_DO_LEITO, Math.max(1, alto / SUBIDA_DA_BEIRA
+								* (0.7 + 0.6 * this.u(C_CORTE, Math.floorDiv(wx, 2), -6, Math.floorDiv(wz, 2)))));
+						if (subida >= alcance) {
+							continue;
+						}
+						degrau = Math.max(nivel + 1, nivel + 1 + (int) Math.round(alto * subida / alcance + (this.u(C_CORTE, wx, -7, wz) - 0.5) * 2));
 					}
-					// a fração elevada a 1,5 pela raiz (exata em toda máquina: o desenho é o mesmo no servidor e nos testes)
-					double r = fora / beira;
-					double f = r * Math.sqrt(r) + (this.u(C_CORTE, wx, -7, wz) - 0.5) * 0.4;
-					int degrau = nivel + 1 + (int) Math.round((c - nivel - 1) * Math.max(0, Math.min(1, f)));
 					if (degrau >= c) {
 						continue;
 					}
@@ -1810,16 +1830,16 @@ public final class Arquiteto {
 						}
 					}
 					this.cortadoEm[z * w + x] = degrau;
-					if (degrau - nivel - 1 <= A) {
-						this.rampa.add(new int[] {x, z, degrau - 1});
-					}
+					this.rampa.add(new int[] {x, z, degrau - 1});
 				}
 			}
 		}
 
 		/**
-		 * A RAMPA DO LEITO (depois do corte): nas colunas da beira com o degrau no andar logo acima do leito, o entulho do andar esmagado da
-		 * laje do leito até logo abaixo do degrau, só no ar e em cima do firme (a laje e o que ficou); o de cima, a laje de entulho em metade.
+		 * A RAMPA DO LEITO (depois do corte): nas colunas da beira, o entulho do andar esmagado da laje do leito até logo abaixo do degrau,
+		 * só no ar (nada do desenho sai: o baú, a escada, o vidro ficam) e em cima do firme (a laje e o que ficou); o de cima, a laje de
+		 * entulho em metade. Desde a revisão da revisão (11/10/2026), em todo degrau, e não só no do andar logo acima do leito: o alto da
+		 * coluna fica o do degrau, e não a laje do andar dele (a subida em degraus de um andar).
 		 */
 		void rampaDoLeito(Volume v) {
 			if (this.rampa == null) {
@@ -1829,7 +1849,7 @@ public final class Arquiteto {
 				int x = c[0];
 				int z = c[1];
 				for (int y = this.nivelDoLeito + 1; y <= c[2] && y < v.altura; y++) {
-					if (v.em(x, y, z).solida() || !v.em(x, y - 1, z).solida()) {
+					if (v.em(x, y, z) != Peca.AR || !v.em(x, y - 1, z).solida()) {
 						continue;
 					}
 					v.por(x, y, z, y == c[2] && this.u(C_CORTE, this.p.x0() + x, -9, this.p.z0() + z) < 0.5 ? Peca.ENTULHO_LAJE : Peca.ENTULHO);

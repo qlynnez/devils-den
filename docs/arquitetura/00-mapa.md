@@ -100,7 +100,8 @@ Comece aqui:
   cortados), c (o chão, os postes e o mobiliário) e d (o avião e os carros), e juntado na integração do mesmo dia** (o build inteiro
   passa; as decisões que cruzavam as partes, medidas: a silhueta legível, o centro do fogo atrás do nariz, o leito da cauda presa, a laje
   solta da beira, a tabela da faixa pelo desenho; revistas em 11/10/2026: a beira quebrada do leito, a cauda deitada no leito, a laje só
-  na pista, os 3 apoios medidos na pose posta): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
+  na pista, os 3 apoios medidos na pose posta; e de novo no mesmo dia: a beira que sobe pelo alto do corte, o grupo da cauda
+  inteiro, a prova da laje pelo contrato): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
   metrópole (M4A2h)", e [[13-os-avioes]], "O avião e os carros da queda na metrópole".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).

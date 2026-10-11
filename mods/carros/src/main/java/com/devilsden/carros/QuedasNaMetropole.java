@@ -341,10 +341,12 @@ public final class QuedasNaMetropole {
 	 * desligada, só o de sempre, e 2 dos 13 narizes do mundo 11 caem em só as peças). Desde a revisão da integração (11/10/2026):
 	 * DEITADA_NO_LEITO (a presa que não cabe, ou o grupo da cauda sem a deriva, deita as seções soltas no leito; desligada, a conta de
 	 * antes: deitada no chão do sulco, pelo uDaCauda, e o leito que a parte b abriu fica vazio) e PRESA (a cena tenta a presa; desligada SÓ na
-	 * prova da deitada no leito: a presa que não coube, em toda queda que a pede).
+	 * prova da deitada no leito: a presa que não coube, em toda queda que a pede). Desde a revisão da revisão (11/10/2026): SOBRA_DO_LEITO
+	 * (a seção do grupo da cauda sem lugar plano no leito tenta o tombo no meio dele e, sem ele, vai ao chão do sulco pela deitada de sempre;
+	 * desligada, a conta de antes: com uma seção no leito, as outras somem do avião).
 	 */
 	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
-		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA }
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO }
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -1617,10 +1619,18 @@ public final class QuedasNaMetropole {
 				this.m.recusa("metropole_cauda_presa_sem_laje");
 				// a presa que não coube (ou sem a deriva): as seções soltas DEITADAS NO LEITO, onde a parte b abriu o prédio (⛑ a
 				// revisão da integração, 11/10/2026: deitada no chão do sulco, longe do prédio, o leito ficava uma vala retangular vazia de 1 a 4
-				// andares, em 1 das 3 presas pedidas dos mundos 11, 22 e 33)
-				if (co != null && this.liga(Regra.DEITADA_NO_LEITO) && this.deitadaNoLeito(cauda, co)) {
-					this.caudaPosta = PoseDaCauda.DEITADA;
-					return;
+				// andares, em 1 das 3 presas pedidas dos mundos 11, 22 e 33); as que não acharam lugar nele vão ao chão do sulco pela deitada de
+				// sempre (⛑ a revisão da revisão, 11/10/2026: o leito com uma seção bastava, e as outras sumiam do avião: a deriva, a que diz
+				// que é a cauda, na queda da avenida do mundo 11)
+				if (co != null && this.liga(Regra.DEITADA_NO_LEITO)) {
+					List<Montagem.Parte> sobra = this.deitadaNoLeito(cauda, co);
+					if (sobra.size() < cauda.size()) {
+						this.caudaPosta = PoseDaCauda.DEITADA;
+						if (this.liga(Regra.SOBRA_DO_LEITO)) {
+							this.deitada(cauda, sobra, faixa);
+						}
+						return;
+					}
 				}
 			}
 			if (pose == PoseDaCauda.DE_PE && temDeriva) {
@@ -1643,14 +1653,25 @@ public final class QuedasNaMetropole {
 				this.m.recusa("metropole_cauda_de_pe_sem_lugar");
 			}
 			// deitada: as seções soltas
-			double u = this.uDaCauda(faixa, cauda);
-			boolean alguma = false;
-			for (Montagem.Parte p : cauda) {
-				alguma |= this.solta(p, u + (this.qq.nextDouble() - 0.5) * 0.04, (this.qq.nextDouble() - 0.5) * 4, 6, Rotulo.chao("cauda"));
-			}
-			if (alguma) {
+			if (this.deitada(cauda, cauda, faixa)) {
 				this.caudaPosta = PoseDaCauda.DEITADA;
 			}
+		}
+
+		/**
+		 * A CAUDA DEITADA no chão do sulco: as seções 'partes' do grupo 'cauda' soltas (acomodadas, com o tombo) no u da cauda (o do grupo
+		 * inteiro, uDaCauda), cada uma a até 2 de lado. Devolve se alguma ficou.
+		 */
+		boolean deitada(List<Montagem.Parte> cauda, List<Montagem.Parte> partes, double[] faixa) {
+			if (partes.isEmpty()) {
+				return false;
+			}
+			double u = this.uDaCauda(faixa, cauda);
+			boolean alguma = false;
+			for (Montagem.Parte p : partes) {
+				alguma |= this.solta(p, u + (this.qq.nextDouble() - 0.5) * 0.04, (this.qq.nextDouble() - 0.5) * 4, 6, Rotulo.chao("cauda"));
+			}
+			return alguma;
 		}
 
 		/**
@@ -1751,13 +1772,14 @@ public final class QuedasNaMetropole {
 		/**
 		 * A CAUDA DEITADA NO LEITO (a revisão da integração, 11/10/2026): a presa que não coube, as seções do grupo da cauda soltas
 		 * (acomodadas, no andar do prédio: o contexto) nos lugares do leito do plano (QuedaNaMetropole.Cauda.noLeito), do meio para
-		 * as pontas, a cada LUGAR_NO_LEITO blocos ao longo do rumo e de través; cada seção no primeiro lugar em que cabe. Devolve se alguma
-		 * ficou (sem o leito no plano, nenhuma).
+		 * as pontas, a cada LUGAR_NO_LEITO blocos ao longo do rumo e de través; cada seção no primeiro lugar em que cabe e, sem lugar plano
+		 * nenhum, o tombo no meio do leito (a revisão da revisão, 11/10/2026; a Regra SOBRA_DO_LEITO). Devolve as seções que não ficaram nele
+		 * (sem o leito no plano, todas), na ordem do grupo.
 		 */
-		boolean deitadaNoLeito(List<Montagem.Parte> cauda, Corte co) {
+		List<Montagem.Parte> deitadaNoLeito(List<Montagem.Parte> cauda, Corte co) {
 			QuedaNaMetropole.Cauda ca = this.q.cauda();
 			if (Double.isNaN(ca.x())) {
-				return false;
+				return cauda;
 			}
 			// os lugares do leito, do meio para fora (o retângulo menos meio bloco de margem)
 			double mc = ca.meiaComprida() - 0.5;
@@ -1775,16 +1797,23 @@ public final class QuedasNaMetropole {
 			}
 			lugares.sort((u, w) -> Double.compare(u[2], w[2]));
 			Rotulo rot = new Rotulo("cauda", -1, co.predio().semente(), "predio", false);
-			boolean alguma = false;
+			List<Montagem.Parte> sobra = new ArrayList<>();
 			for (Montagem.Parte p : cauda) {
+				boolean posta = false;
 				for (double[] l : lugares) {
 					if (ca.noLeito((int) Math.floor(l[0]), (int) Math.floor(l[1])) && this.soltaEm(p, l[0], l[1], 0, Double.NaN, rot, false)) {
-						alguma = true;
+						posta = true;
 						break;
 					}
 				}
+				if (!posta && this.liga(Regra.SOBRA_DO_LEITO)) {
+					posta = this.tombada(p, ca.x(), ca.z(), Double.NaN, rot);
+				}
+				if (!posta) {
+					sobra.add(p);
+				}
 			}
-			return alguma;
+			return sobra;
 		}
 
 		/** O maior vão dos 3 apoios da pose da última cauda presa deitada (PoseNosApoios.Resultado.vao: as guardas contra a laje). */

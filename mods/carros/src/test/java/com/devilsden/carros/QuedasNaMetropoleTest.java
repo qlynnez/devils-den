@@ -365,19 +365,10 @@ class QuedasNaMetropoleTest {
 		return p;
 	}
 
-	/**
-	 * Os grupos (o avião, as peças, os jogados) com a face de baixo sobre uma coluna da laje solta da beira (deitados nela): {os grupos, os
-	 * que o chão do Carros SEM A LAJE (o ChaoDaMetropole da produção com a regra LAJE_NA_BEIRA desligada) deixaria meio bloco acima do chão
-	 * numa coluna da laje: a cena sem a regra os deitaria meio bloco mais baixo, dentro dela}.
-	 */
-	static int[] sobreALaje(QuedasNaMetropole.Plano pl) {
-		Map<Integer, List<AvioesTest.Obj>> grupos = new TreeMap<>();
-		for (AvioesTest.Obj o : objetos(pl)) {
-			grupos.computeIfAbsent(o.grupo(), k -> new ArrayList<>()).add(o);
-		}
-		ChaoDaMetropole semLaje = null;
-		int[] n = new int[2];
-		for (List<AvioesTest.Obj> g : grupos.values()) {
+	/** Os grupos (o avião, as peças, os jogados) com a face de baixo sobre uma coluna da laje solta da beira (deitados nela). */
+	static int sobreALaje(QuedasNaMetropole.Plano pl) {
+		int n = 0;
+		for (List<AvioesTest.Obj> g : grupos(pl).values()) {
 			Map<Long, Double> menor = new HashMap<>();
 			double maisBaixo = Double.MAX_VALUE;
 			for (AvioesTest.Obj o : g) {
@@ -388,23 +379,51 @@ class QuedasNaMetropoleTest {
 				}
 			}
 			boolean naLaje = false;
-			boolean acimaSemLaje = false;
 			for (Map.Entry<Long, Double> e : menor.entrySet()) {
-				int x = (int) (e.getKey() >> 32);
-				int z = (int) (long) e.getKey();
-				if (e.getValue() < maisBaixo + 0.5 && pl.queda().lajeSolta(x, z)) {
-					naLaje = true;
-					if (semLaje == null) {
-						semLaje = new ChaoDaMetropole(planta(pl), pl.queda(), mundo, false);
-					}
-					acimaSemLaje |= e.getValue() - semLaje.altura(x + 0.5, z + 0.5) >= 0.45;
-				}
+				naLaje |= e.getValue() < maisBaixo + 0.5 && pl.queda().lajeSolta((int) (e.getKey() >> 32), (int) (long) e.getKey());
 			}
-			n[0] += naLaje ? 1 : 0;
-			n[1] += acimaSemLaje ? 1 : 0;
+			n += naLaje ? 1 : 0;
 		}
 		return n;
 	}
+
+	/**
+	 * Os grupos (o avião, as peças, os jogados) com um ponto do desenho DENTRO DA LAJE SOLTA da beira: numa coluna dela, abaixo do chão da
+	 * conta (chaoDeVerdade: a laje meio bloco acima do topo) mais que ENTRA, o que o contrato (noChao) acusa como "entra no chão". A planta e
+	 * o mundo dados (a prova da laje, no mundo PROVA_DA_LAJE).
+	 */
+	static int dentroDaLaje(QuedasNaMetropole.Plano pl, PlantaDaMetropole planta, Rodovias r) {
+		int n = 0;
+		for (List<AvioesTest.Obj> g : grupos(pl).values()) {
+			boolean dentro = false;
+			for (AvioesTest.Obj o : g) {
+				for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(o.c())) {
+					double[] w = k.p();
+					int x = (int) Math.floor(w[0]);
+					int z = (int) Math.floor(w[2]);
+					if (pl.queda().lajeSolta(x, z)) {
+						double chao = chaoDeVerdade(pl.queda(), planta, r, x, z, w[1]);
+						dentro |= !Double.isNaN(chao) && w[1] - chao < -ENTRA;
+					}
+				}
+			}
+			n += dentro ? 1 : 0;
+		}
+		return n;
+	}
+
+	/** Os objetos do plano por grupo rígido (o avião, as peças, cada jogado). */
+	static Map<Integer, List<AvioesTest.Obj>> grupos(QuedasNaMetropole.Plano pl) {
+		Map<Integer, List<AvioesTest.Obj>> grupos = new TreeMap<>();
+		for (AvioesTest.Obj o : objetos(pl)) {
+			grupos.computeIfAbsent(o.grupo(), k -> new ArrayList<>()).add(o);
+		}
+		return grupos;
+	}
+
+	/** O mundo da prova da laje solta (no mundo 11, nenhum objeto da cena sem a regra parava na laje) e quantas quedas a provam. */
+	static final long PROVA_DA_LAJE = 22;
+	static final int LAJES_DA_PROVA = 3;
 
 	@Test
 	void oContratoDoAviaoNaCidade() {
@@ -452,22 +471,52 @@ class QuedasNaMetropoleTest {
 		semProblemas("o contrato", p);
 		assertTrue(objetos > 500, "poucos objetos: " + objetos);
 		// A LAJE SOLTA DA BEIRA (a integração, 10/10/2026): os objetos com o ponto mais baixo sobre uma coluna dela (deitados nela; o contrato,
-		// acima, os confere contra o chão da conta com a laje); a prova: debaixo desses mesmos objetos, o chão da produção sem a laje (a Regra
-		// LAJE_NA_BEIRA desligada: o topo só) fica meio bloco abaixo da face deles, e a cena sem a regra os deitaria dentro dela. ⛑ A revisão
-		// da integração (11/10/2026): a prova refazia as quedas com a regra desligada e contava o que entrava no chão; com a laje só na pista,
-		// os 7 objetos deitados nela caem em 6 quedas, e nenhum objeto das quedas refeitas parava em cima de uma laje (0)
+		// acima, os confere contra o chão da conta com a laje). A PROVA PELO CONTRATO (⛑ a revisão da revisão, 11/10/2026: a prova de antes
+		// comparava a face desses objetos com o chão da produção sem a laje, meio bloco abaixo por construção, e repetia o contrato que acabara
+		// de passar): a cena refeita com a Regra LAJE_NA_BEIRA desligada nas quedas do mundo PROVA_DA_LAJE (no mundo 11, a cena sem a regra
+		// não deixava nenhum objeto na laje), até LAJES_DA_PROVA quedas com algum objeto DENTRO DA LAJE pelo chão do contrato; e as mesmas
+		// quedas com a regra, nenhum
 		int naLaje = 0;
 		int quedasComLaje = 0;
-		int provaDaLaje = 0;
 		for (QuedasNaMetropole.Plano k : PLANOS) {
-			int[] aqui = sobreALaje(k);
-			naLaje += aqui[0];
-			provaDaLaje += aqui[1];
-			quedasComLaje += aqui[0] > 0 ? 1 : 0;
+			int aqui = sobreALaje(k);
+			naLaje += aqui;
+			quedasComLaje += aqui > 0 ? 1 : 0;
 		}
-		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d objetos deitados nela, em %d quedas; a prova (o chão da produção sem ela debaixo deles), "
-				+ "%d ficariam meio bloco acima dele (a cena sem a regra os deitaria dentro da laje)%n", naLaje, quedasComLaje, provaDaLaje);
-		assertTrue(naLaje > 0 && provaDaLaje > 0, "a laje solta: " + naLaje + " objetos nela, a prova " + provaDaLaje);
+		int refeitas = 0;
+		int provadas = 0;
+		int dentroSemARegra = 0;
+		int dentroComARegra = 0;
+		int naLajeComARegra = 0;
+		DevilsDenCarros.esquecerOMundo();
+		Rodovias rp = mundo(PROVA_DA_LAJE, true);
+		long cp = Avioes.mundo(rp);
+		for (Povoado m : metropoles(rp)) {
+			if (provadas >= LAJES_DA_PROVA) {
+				break;
+			}
+			PlantaDaMetropole pp = rp.plantaDaMetropole(m);
+			if (pp.queda() == null) {
+				continue;
+			}
+			refeitas++;
+			int sem = dentroDaLaje(QuedasNaMetropole.calcular(pp, rp, cp, QuedasNaMetropole::ordem, Set.of(QuedasNaMetropole.Regra.LAJE_NA_BEIRA)), pp, rp);
+			if (sem == 0) {
+				continue;
+			}
+			provadas++;
+			dentroSemARegra += sem;
+			QuedasNaMetropole.Plano com = QuedasNaMetropole.calcular(pp, rp, cp);
+			dentroComARegra += dentroDaLaje(com, pp, rp);
+			naLajeComARegra += sobreALaje(com);
+		}
+		DevilsDenCarros.esquecerOMundo();
+		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d objetos deitados nela, em %d quedas; a prova (a cena sem a regra, no mundo %d): %d "
+				+ "objetos dentro da laje em %d das %d quedas refeitas, e nas mesmas com a regra, %d dentro (%d deitados nela)%n", naLaje, quedasComLaje,
+				PROVA_DA_LAJE, dentroSemARegra, provadas, refeitas, dentroComARegra, naLajeComARegra);
+		assertTrue(naLaje > 0, "nenhum objeto deitado na laje solta");
+		assertEquals(LAJES_DA_PROVA, provadas, "a prova da laje: a cena sem a regra deixou objetos dentro dela em só " + provadas + " quedas");
+		assertEquals(0, dentroComARegra, "a laje solta: com a regra, objetos dentro dela nas quedas da prova");
 		// a prova: o chão um quarto de bloco acima (tudo entra nele), uma célula repetida
 		QuedasNaMetropole.Plano pl = null;
 		for (QuedasNaMetropole.Plano k : PLANOS) {
@@ -1956,7 +2005,7 @@ class QuedasNaMetropoleTest {
 		int[] dePe = porPose.getOrDefault(PoseDaCauda.DE_PE, new int[2]);
 		assertTrue(dePe[1] >= CAUDAS_DE_PE * dePe[0], String.format(Locale.ROOT, "a de pé posta em %d de %d (a trava: %.0f%%)", dePe[1], dePe[0],
 				CAUDAS_DE_PE * 100));
-		// a PRESA no mundo 11: as do plano com o leito (a contagem e as provas, pelos mundos 11, 22 e 33, no aCaudaPresaNoLeito)
+		// a PRESA no mundo 11: as do plano com o leito (a contagem e as provas, pelos mundos de MUNDOS_DA_PRESA, no aCaudaPresaNoLeito)
 		if (umaPresa != null) {
 			// as provas da presa: a laje um quarto de bloco abaixo (o chão da conta), o grupo da cauda presa flutua (o contrato pega); e a pose
 			// deslocada (o chão girado PROVA_DOS_APOIOS graus em volta do eixo do grupo, o grupo baixado até encostar), fora dos 3 apoios
@@ -1984,8 +2033,8 @@ class QuedasNaMetropoleTest {
 
 	/**
 	 * A CAUDA PRESA NO LEITO (a integração, 10/10/2026; o plano, 3.9: a cauda presa "pelos 3 pontos de baixo na laje que ficou"), nos mundos
-	 * 11, 22 e 33 (no mundo 11, o plano pede a presa com o leito em poucas quedas): as quedas em que o plano pede a cauda presa, com o leito
-	 * (o eixo do voo atravessa o corpo do prédio com a laje de todo andar, e a parte b desce o corte até ela), o avião da cidade de cada
+	 * de MUNDOS_DA_PRESA (no mundo 11, o plano pede a presa com o leito em poucas quedas): as quedas em que o plano pede a cauda presa,
+	 * com o leito (o eixo do voo atravessa o corpo do prédio com a laje de todo andar, e a parte b desce o corte até ela), o avião da cidade de cada
 	 * uma, e quantas ficam presas (a trava, PRESAS_POSTAS), cada uma no leito e com os 3 APOIOS DA POSE POSTA medidos aqui (apoiosDaPose: o
 	 * centro de massa dentro do fecho dos contatos das caixas com a laje). As provas: as mesmas quedas com a cauda presa pela conta de antes
 	 * (a Regra CAUDA_NO_LEITO desligada: o meio da passagem da linha pelo lote, sem o leito) põem menos presas; e cada presa com a pose
@@ -1998,6 +2047,10 @@ class QuedasNaMetropoleTest {
 	 * a cauda deitada no fundo dele). A prova da deitada no leito: as mesmas quedas sem a presa (a Regra PRESA desligada: a presa que não
 	 * coube, em toda queda) ficam com a cauda deitada no fundo; e com a regra de antes (DEITADA_NO_LEITO também desligada: deitada no chão
 	 * do sulco), com o leito vazio.
+	 * <p>
+	 * E O GRUPO DA CAUDA INTEIRO (⛑ a revisão da revisão, 11/10/2026: com uma seção no leito, as que não cabiam nele sumiam do avião, a
+	 * deriva também): no jogo e sem a presa, as seções da cauda, da deriva e dos profundores postas nunca ficam menos que pela conta de
+	 * antes (deitadas no chão do sulco). A prova: a Regra SOBRA_DO_LEITO desligada (com uma no leito, as outras somem) põe menos em alguma.
 	 */
 	@Test
 	void aCaudaPresaNoLeito() {
@@ -2007,8 +2060,10 @@ class QuedasNaMetropoleTest {
 		int deslocadasNosApoios = 0;
 		int deitadasNoFundo = 0;
 		int vaziasNaProva = 0;
+		int perdidasNaProva = 0;
 		List<String> p = new ArrayList<>();
 		List<String> apoios = new ArrayList<>();
+		List<String> grupos = new ArrayList<>();
 		for (long sal : MUNDOS_DA_PRESA) {
 			DevilsDenCarros.esquecerOMundo();
 			Rodovias r = sal == SAL ? mundo : mundo(sal, true);
@@ -2053,20 +2108,45 @@ class QuedasNaMetropoleTest {
 				QuedasNaMetropole.Plano noChao = QuedasNaMetropole.calcular(pl, r, c, QuedasNaMetropole::ordem,
 						Set.of(QuedasNaMetropole.Regra.PRESA, QuedasNaMetropole.Regra.DEITADA_NO_LEITO));
 				vaziasNaProva += secoesNoLeito(noChao) == 0 ? 1 : 0;
+				// o grupo da cauda inteiro (a revisão da revisão): no jogo e sem a presa, nunca menos seções dele que pela conta de antes
+				// (deitada no chão do sulco); a prova, a sobra do leito desligada (a regra de antes: uma seção no leito bastava, e as outras
+				// sumiam)
+				int doGrupoAntes = grupoDaCauda(noChao);
+				grupos.add(grupoDaCauda(a) + "/" + grupoDaCauda(semPresa) + "/" + doGrupoAntes);
+				if (grupoDaCauda(a) < doGrupoAntes || grupoDaCauda(semPresa) < doGrupoAntes) {
+					p.add(String.format(Locale.ROOT, "%s: o grupo da cauda com %d seções (sem a presa, %d), e %d pela conta de antes", q, grupoDaCauda(a),
+							grupoDaCauda(semPresa), doGrupoAntes));
+				}
+				QuedasNaMetropole.Plano semSobra = QuedasNaMetropole.calcular(pl, r, c, QuedasNaMetropole::ordem,
+						Set.of(QuedasNaMetropole.Regra.PRESA, QuedasNaMetropole.Regra.SOBRA_DO_LEITO));
+				perdidasNaProva += grupoDaCauda(semSobra) < doGrupoAntes ? 1 : 0;
 			}
 		}
 		DevilsDenCarros.esquecerOMundo();
-		System.out.printf(Locale.ROOT, "[medida] a cauda presa no leito (os mundos 11, 22 e 33): %d quedas pedem a presa com o leito, %d presas (os 3 apoios da "
+		System.out.printf(Locale.ROOT, "[medida] a cauda presa no leito (os mundos 11, 22, 33 e 55): %d quedas pedem a presa com o leito, %d presas (os 3 apoios da "
 				+ "pose posta: %s); a prova (a conta de antes, sem o leito), %d presas; a pose deslocada %.0f° nos apoios em %d%n", pedidas, presas, apoios,
 				presasAntes, PROVA_DOS_APOIOS, deslocadasNosApoios);
 		System.out.printf(Locale.ROOT, "[medida] o leito nunca vazio: sem a presa, a cauda deitada no fundo do leito em %d de %d; a prova (deitada no chão do "
 				+ "sulco, a regra de antes), o leito vazio em %d%n", deitadasNoFundo, pedidas, vaziasNaProva);
+		System.out.printf(Locale.ROOT, "[medida] o grupo da cauda inteiro (as seções da cauda, da deriva e dos profundores postas: no jogo/sem a presa/pela conta "
+				+ "de antes, deitada no chão do sulco): %s; a prova (a sobra do leito desligada), o grupo menor que pela conta de antes em %d%n", grupos,
+				perdidasNaProva);
 		semProblemas("a cauda presa", p);
 		assertTrue(presas > 0 && presas >= PRESAS_POSTAS * pedidas, String.format(Locale.ROOT, "a cauda presa em %d de %d (a trava: %.0f%%)", presas, pedidas,
 				PRESAS_POSTAS * 100));
 		assertTrue(presasAntes < presas, "a prova: a conta de antes pôs tantas presas quanto o leito (" + presasAntes + ")");
 		assertEquals(0, deslocadasNosApoios, "a prova: a pose deslocada ainda nos 3 apoios");
 		assertTrue(vaziasNaProva > 0, "a prova: com a regra de antes, nenhum leito vazio");
+		assertTrue(perdidasNaProva > 0, "a prova: com a sobra do leito desligada, nenhuma seção do grupo da cauda perdida");
+	}
+
+	/** As seções do grupo da cauda (a cauda, a deriva e os profundores) que a cena pôs. */
+	static int grupoDaCauda(QuedasNaMetropole.Plano pl) {
+		int n = 0;
+		for (QuedasNaMetropole.Posta po : pl.medidas().onde()) {
+			n += po.papel() == Papel.CAUDA || po.papel() == Papel.DERIVA || po.papel() == Papel.PROFUNDOR ? 1 : 0;
+		}
+		return n;
 	}
 
 	/** O giro do chão da prova dos 3 apoios da presa (graus, em volta do eixo do grupo da cauda). */
@@ -2169,8 +2249,12 @@ class QuedasNaMetropoleTest {
 		return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 	}
 
-	/** Os mundos da contagem da cauda presa (o 11 é o dos outros testes). */
-	static final long[] MUNDOS_DA_PRESA = {11, 22, 33};
+	/**
+	 * Os mundos da contagem da cauda presa (o 11 é o dos outros testes; ⛑ a revisão da revisão da integração, 11/10/2026: o 55 também, o da
+	 * única queda das 609 com a seção do grupo da cauda sem lugar no leito, a prova da Regra SOBRA_DO_LEITO; o 44 não tem a presa com o
+	 * leito).
+	 */
+	static final long[] MUNDOS_DA_PRESA = {11, 22, 33, 55};
 
 	/**
 	 * A TRAVA da cauda (10/10/2026, o medido na segunda revisão, sem a parte b: a seção da cauda em 54 de 89 rasantes, 61%, e a de pé posta

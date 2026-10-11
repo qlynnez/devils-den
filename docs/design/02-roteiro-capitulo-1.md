@@ -618,7 +618,8 @@ cada um com fotos:
   avião e os carros) feitas na conta e juntadas na integração** (o build inteiro passa: [[../arquitetura/08-cidades-e-estradas]], "A
   queda de avião dentro da metrópole (M4A2h)", e [[../arquitetura/13-os-avioes]], "O avião e os carros da queda na metrópole"), com as
   decisões que cruzavam as partes tomadas pela medida (propostas do agente para o dono julgar nas fotos) e revistas em 11/10/2026 (o leito
-  da cauda presa sem a cara de corte à faca e nunca vazio, a laje solta só na pista, os 3 apoios medidos na pose posta); **falta a parte
+  da cauda presa sem a cara de corte à faca e nunca vazio, a laje solta só na pista, os 3 apoios medidos na pose posta; e de novo no
+  mesmo dia: a beira do leito que sobe em degraus até o corte, sem parede de 2 andares, e o grupo da cauda sem perder a deriva); **falta a parte
   e** (os comandos do `/dd` e os roteiros, em paralelo) **e a rodada no jogo**.
 - **M4b — Procurar o loot** (⚑ as animações vão para o fim, decisão do dono de 08/10/2026; ver "A ordem depois do M4A2"):
   o botão direito abre o porta-malas (por trás) ou a porta (pelo lado),
