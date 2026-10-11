@@ -37,11 +37,11 @@ public final class FaixaDoAviao {
 
 	/**
 	 * As medidas de uma família (blocos; a altura a partir do eixo da fuselagem): o raio da fuselagem, a asa alta (o turbo-hélice) ou
-	 * baixa, a altura do meio da asa na raiz, o lado, a altura e o raio do meio de cada motor, o topo da deriva e onde cada lâmina fica
-	 * atrás do nariz (a fração do comprimento: o avião é rígido ao longo da linha, e a asa chega num lugar depois do nariz).
+	 * baixa, a altura do meio da asa na raiz, o lado, a altura e o raio do meio de cada motor e o topo da deriva. Onde cada lâmina fica atrás
+	 * do nariz é da VARIANTE (o avião é rígido ao longo da linha, e a asa chega num lugar depois do nariz).
 	 */
 	public record Medidas(String porte, double raio, boolean asaAlta, double raizDaAsa, double motorLado, double motorAltura, double motorRaio,
-			double topoDaDeriva, double asaAtras, double motorAtras, double derivaAtras) {
+			double topoDaDeriva) {
 		/** Onde a asa começa, de lado (a raiz, encostada na fuselagem). */
 		public double inicioDaAsa() {
 			return this.raio * 0.9;
@@ -49,10 +49,17 @@ public final class FaixaDoAviao {
 	}
 
 	/**
-	 * Uma VARIANTE da família (o que o mod Carros monta, pelos tonéis): o comprimento (m), a meia envergadura inteira (com a ponta curva, se
-	 * tem), a altura do meio da asa na ponta (o diedro) e se tem a ponta curva (a aleta).
+	 * Uma VARIANTE da família (o que o mod Carros monta, pelos tonéis): o comprimento (m, o de tudo no desenho: da ponta do nariz à ponta da
+	 * cauda ou da deriva, a que for mais atrás), a meia envergadura inteira (com a ponta curva, se tem), a altura do meio da asa na ponta (o
+	 * diedro), se tem a ponta curva (a aleta) e ONDE CADA LÂMINA FICA ATRÁS DA PONTA DO NARIZ (m, ao longo do avião, no desenho): a ASA (o
+	 * meio dela, da frente da raiz ao fim da ponta), o MOTOR (o meio da nacele), a DERIVA (o meio dela) e o TONEL DA ASA (o meio da seção
+	 * TONEL_ASA: o centro do fogo, o tanque); e O GRUPO DA CAUDA (a cauda, a deriva e os profundores: o comprimento e a meia largura, o
+	 * leito da cauda presa). ⛑ 10/10/2026, a integração do M4A2h: eram frações do comprimento iguais em toda família (a asa a
+	 * 0,45, o motor a 0,40, a deriva a 0,88); nas variantes compridas o tonel a mais fica na frente da asa, e a asa e o motor do jato largo de
+	 * 4 e 5 tonéis ficavam até ~9 blocos na frente dos do desenho.
 	 */
-	public record Variante(int toneis, double comprimento, double meiaEnvergadura, double pontaDaAsa, boolean ponta) {
+	public record Variante(int toneis, double comprimento, double meiaEnvergadura, double pontaDaAsa, boolean ponta, double asa, double motor,
+			double deriva, double tonel, double comprimentoDaCauda, double meiaDaCauda) {
 	}
 
 	/** O estado da silhueta num ponto da linha: a meia envergadura de cada lado (o raio da fuselagem: a asa toda caiu) e os motores presos. */
@@ -82,31 +89,47 @@ public final class FaixaDoAviao {
 	/**
 	 * As famílias grandes (o turbo-hélice e os três jatos; o teco-teco e o bimotor nunca caem na cidade). Os números, dos modelos (px / 16):
 	 * - turboelice_regional: o eixo a 30 px, o raio 23; a asa alta a 60 px (+1,88), a ponta a ±215,9 px (13,49); os motores a ±66 px e 44 px
-	 *   (+0,88), a nacele de raio ~11 px (0,69); a altura 7,65 m (122,4 px: a deriva a +5,78); 22,67 e 27,17 m;
+	 *   (+0,88), a nacele de raio ~11 px (0,69); a altura 7,65 m (122,4 px: a deriva a +5,78);
 	 * - jato_regional: o eixo a 50 px, o raio 25,5; a asa de −0,72 na raiz a −0,23 na ponta (±203,3 px, 12,71; com a ponta curva, 13,18); os
-	 *   motores a ±64 px e 19 px (−1,94), a nacele de raio 12 px (0,75); a altura 9,80 m (a deriva a +6,68); 31,69 e 36,19 m;
+	 *   motores a ±64 px e 19 px (−1,94), a nacele de raio 12 px (0,75); a altura 9,80 m (a deriva a +6,68);
 	 * - jato_medio: o eixo a 62 px, o raio 31,5; a asa de −1,18 na raiz a −0,05 na ponta (±273,0 px, 17,06; com a ponta curva, ~17,9); os
-	 *   motores a ±92 px e 25 px (−2,31), a nacele de raio 17,5 px (1,09); a altura 11,8 m (a deriva a +7,93); 31,69, 37,56 e 43,44 m;
+	 *   motores a ±92 px e 25 px (−2,31), a nacele de raio 17,5 px (1,09); a deriva a +7,33 (o desenho: 11,2 m de altura; ⛑ 10/10/2026, a
+	 *   integração do M4A2h: era +7,93, a altura nominal da família, 11,8 m, menos o eixo, e a trava de coerência da parte d a pegou contra
+	 *   o desenho);
 	 * - jato_largo: o eixo a 88 px, o raio 45; a asa de −1,88 na raiz a −0,07 na ponta curta (±378,4 px, 23,65) e +0,53 na longa (±477,9
 	 *   px, 29,87; com a aleta, 30,21); os motores a ±149,4 px e 35 px (−3,31), a nacele de raio 24 px (1,5); a altura 16,8 m (a deriva a
-	 *   +11,3); 55,0 (a asa curta), 61,5 e 68,0 m (a longa).
-	 * Onde cada lâmina fica atrás do nariz (a fração do comprimento, proposta do agente, das seções dos modelos): a asa a 0,45, os motores a
-	 * 0,40, a deriva a 0,88.
+	 *   +11,3).
+	 * O COMPRIMENTO e onde cada lâmina fica atrás da ponta do nariz, de cada variante, saem do avião montado pelo mod Carros (o
+	 * QuedasNaMetropoleTest, a sonda da integração de 10/10/2026: os cantos desenhados das seções). ⛑ A integração do M4A2h: o comprimento
+	 * do jato largo era o da fuselagem até o fim do cone (55, 61,5 e 68), e a deriva passa 3,25 dele; o da tabela é um só, o de tudo no
+	 * desenho (58,3, 64,8 e 71,3; nas outras famílias, a diferença era de 0,04 a 0,23).
 	 */
 	public static final List<Medidas> MEDIDAS = List.of(
-			new Medidas("turboelice_regional", 1.4375, true, 1.88, 4.125, 0.875, 0.69, 5.78, 0.45, 0.40, 0.88),
-			new Medidas("jato_regional", 1.59, false, -0.72, 4.0, -1.94, 0.75, 6.68, 0.45, 0.40, 0.88),
-			new Medidas("jato_medio", 1.97, false, -1.18, 5.75, -2.31, 1.09, 7.93, 0.45, 0.40, 0.88),
-			new Medidas("jato_largo", 2.81, false, -1.88, 9.34, -3.31, 1.5, 11.3, 0.45, 0.40, 0.88));
+			new Medidas("turboelice_regional", 1.4375, true, 1.88, 4.125, 0.875, 0.69, 5.78),
+			new Medidas("jato_regional", 1.59, false, -0.72, 4.0, -1.94, 0.75, 6.68),
+			new Medidas("jato_medio", 1.97, false, -1.18, 5.75, -2.31, 1.09, 7.33),
+			new Medidas("jato_largo", 2.81, false, -1.88, 9.34, -3.31, 1.5, 11.3));
 
-	/** As variantes de cada família, na ordem de MEDIDAS. */
+	/**
+	 * As variantes de cada família, na ordem de MEDIDAS: {os tonéis, o comprimento, a meia envergadura, o diedro da ponta, a ponta curva, a
+	 * asa, o motor, a deriva, o tonel da asa (atrás da ponta do nariz), o comprimento e a meia largura do grupo da cauda}.
+	 */
 	public static final List<List<Variante>> VARIANTES = List.of(
-			List.of(new Variante(1, 22.67, 13.49, 1.88, false), new Variante(2, 27.17, 13.49, 1.88, false)),
-			List.of(new Variante(2, 31.69, 12.71, -0.23, false), new Variante(2, 31.69, 13.18, -0.23, true), new Variante(4, 36.19, 12.71, -0.23, false),
-					new Variante(4, 36.19, 13.18, -0.23, true)),
-			List.of(new Variante(1, 31.69, 17.06, -0.05, false), new Variante(1, 31.69, 17.9, -0.05, true), new Variante(2, 37.56, 17.06, -0.05, false),
-					new Variante(2, 37.56, 17.9, -0.05, true), new Variante(3, 43.44, 17.06, -0.05, false), new Variante(3, 43.44, 17.9, -0.05, true)),
-			List.of(new Variante(3, 55.0, 23.65, -0.07, false), new Variante(4, 61.5, 30.21, 0.53, true), new Variante(5, 68.0, 30.21, 0.53, true)));
+			List.of(new Variante(1, 22.86, 13.49, 1.88, false, 12.83, 11.97, 20.30, 12.53, 7.80, 3.66),
+					new Variante(2, 27.36, 13.49, 1.88, false, 12.83, 11.97, 24.80, 12.53, 7.80, 3.66)),
+			List.of(new Variante(2, 31.73, 12.71, -0.23, false, 15.70, 12.97, 28.86, 14.47, 12.38, 5.28),
+					new Variante(2, 31.73, 13.18, -0.23, true, 15.85, 12.97, 28.86, 14.47, 12.38, 5.28),
+					new Variante(4, 36.23, 12.71, -0.23, false, 17.95, 15.22, 33.36, 16.72, 12.38, 5.28),
+					new Variante(4, 36.23, 13.18, -0.23, true, 18.10, 15.22, 33.36, 16.72, 12.38, 5.28)),
+			List.of(new Variante(1, 31.92, 17.06, -0.05, false, 17.85, 14.03, 27.95, 15.91, 13.00, 6.11),
+					new Variante(1, 31.92, 17.9, -0.05, true, 18.28, 14.03, 27.95, 15.91, 13.00, 6.11),
+					new Variante(2, 37.79, 17.06, -0.05, false, 17.85, 14.03, 33.82, 15.91, 13.00, 6.11),
+					new Variante(2, 37.79, 17.9, -0.05, true, 18.28, 14.03, 33.82, 15.91, 13.00, 6.11),
+					new Variante(3, 43.67, 17.06, -0.05, false, 23.72, 19.91, 39.70, 21.78, 13.00, 6.11),
+					new Variante(3, 43.67, 17.9, -0.05, true, 24.15, 19.91, 39.70, 21.78, 13.00, 6.11)),
+			List.of(new Variante(3, 58.30, 23.65, -0.07, false, 32.26, 28.59, 52.85, 29.53, 16.75, 9.50),
+					new Variante(4, 64.80, 30.21, 0.53, true, 40.99, 35.09, 59.35, 36.03, 16.75, 9.50),
+					new Variante(5, 71.30, 30.21, 0.53, true, 40.99, 35.09, 65.85, 36.03, 16.75, 9.50)));
 
 	/** A espessura da fenda da asa: 3 na raiz e 1 na ponta (D 3.2). */
 	static final double ASA_NA_RAIZ = 3;

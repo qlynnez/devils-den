@@ -124,6 +124,8 @@ public final class ObrasDaQueda {
 		ASFALTO_RACHADO, CALCADA, CHAO, TERRA, COBERTURA, CONCRETO_QUEIMADO, CHAO_QUEIMADO,
 		/** O monte: os pedaços (a viga: v = eixo, 0 x, 2 z) e a laje de entulho do meio bloco de cima. */
 		ENTULHO, CONCRETO_RACHADO, VIGA, LAJE_DE_ENTULHO,
+		/** A laje solta de asfalto rachado na beira do núcleo, em cima do topo (QuedaNaMetropole.Plano.lajeSolta; a integração, 10/10/2026). */
+		LAJE_RACHADA,
 		/**
 		 * O bloco de y, aberto para o céu (as peças da estrada por cima não contam), vira queimado: o pavimento, o concreto queimado; a terra,
 		 * o chão queimado; a laje do asfalto, a do asfalto rachado. Na variante RACHADO (a pista em rampa), o asfalto inteiro vira o asfalto
@@ -236,6 +238,7 @@ public final class ObrasDaQueda {
 					}
 				}
 				case QUEIMAR -> queimar(level, pos, x, f.y0(), z, f.v());
+				case LAJE_RACHADA -> level.setBlock(pos.set(x, f.y0(), z), BlocosRuinas.LAJE_DE_ASFALTO_RACHADO.defaultBlockState(), 2);
 				case LAJE_DE_ENTULHO -> {
 					// a laje de entulho troca o ar, a planta e a laje da coluna (a da calçada, a do asfalto de meio bloco)
 					BlockState s = level.getBlockState(pos.set(x, f.y0(), z));
@@ -522,6 +525,10 @@ public final class ObrasDaQueda {
 		faixas.add(new Faixa(topo, topo, m, 0));
 		if (!desligadas.contains(Regra.LIMPAR_ACIMA)) {
 			faixas.add(new Faixa(topo + 1, topo + 1, Material.LIMPAR_ACIMA, 0));
+		}
+		if (q.lajeSolta(x, z)) {
+			// a laje solta de asfalto rachado na beira (o plano, 4.5; a integração): depois do limpar, em cima do topo
+			faixas.add(new Faixa(topo + 1, topo + 1, Material.LAJE_RACHADA, 0));
 		}
 		return new Coluna(x, z, Tipo.NUCLEO, topo, List.copyOf(faixas));
 	}

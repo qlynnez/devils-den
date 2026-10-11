@@ -33,6 +33,8 @@ import com.devilsden.ruinas.cidade.QuedaNaMetropole.Zona;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.Desgaste;
 import com.devilsden.ruinas.estrada.Leito;
+import com.devilsden.ruinas.estrada.ObrasDaQueda;
+import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.RelevoDeMentira;
 import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
@@ -45,16 +47,19 @@ import net.minecraft.core.BlockPos;
  * O AVIÃO E OS CARROS DA QUEDA DENTRO DA METRÓPOLE (M4A2h-d, 10/10/2026; o plano do M4A2h, 5.5, com a crítica; QuedasNaMetropole,
  * ChaoDaMetropole). No mundo 11 do relevo de mentira das Ruínas (o do HashDeAntes e do QuedaNaMetropoleTest: os povoados com os vulcões, o
  * Rodovias de verdade) com a CHAVE (toda metrópole tem a queda: ~115 quedas, de todos os jeitos e famílias), o plano do avião de cada
- * queda, e os 11 testes da parte d, cada um com a PROVA de que sabe falhar (o código de produção com o dado ou a regra estragada):
+ * queda, e os 11 testes da parte d (mais os 2 da integração, no 1 e no 3), cada um com a PROVA de que sabe falhar (o código de produção
+ * com o dado ou a regra estragada):
  * <ol>
  * <li>o CONTRATO (o molde do QuedasTest): um dono por célula, cada uma da pegada do dono e fora do chão, a coluna do meio com uma, nenhuma
  * listra; nada se encosta; NADA FLUTUA NEM ENTRA NO CHÃO pelo DESENHO, contra o chão da conta tirado aqui, sem o ChaoDaMetropole (o topo
  * do núcleo da QuedaNaMetropole; no lote, o desenho do prédio pelo Rodovias.volume, o piso aberto debaixo do objeto; na rua, a regra da
- * Estrada pelo Leito, o greide e o desgaste): o ponto mais baixo encosta (de −0,03 a 0,03) e a face de baixo fica a até 0,85;</li>
+ * Estrada pelo Leito, o greide e o desgaste): o ponto mais baixo encosta (de −0,03 a 0,03) e a face de baixo fica a até 0,85; e (1b,
+ * a integração) O CHÃO DA PARTE C: o ChaoDaMetropole contra as colunas que o ObrasDaQueda.doChunk escreve (o núcleo e os montes);</li>
  * <li>NENHUMA CÉLULA DENTRO DE PRÉDIO DE PÉ: nenhuma célula do avião nem de um carro jogado num bloco sólido do desenho do prédio;</li>
  * <li>NENHUM CARRO DE ANTES NA FAIXA: os veículos que o Estacionar põe (Estacionar.veiculosDoChunk: a Frota, a rotatória, as vagas, a
  * frente dos prédios, as paleteiras, e o filtro único) nos chunks da queda, sem nenhum no núcleo, num monte, no voo baixo ou na asa
- * baixa, nem encostado no avião;</li>
+ * baixa, nem encostado no avião; e (3b, a integração) O MOBILIÁRIO DA PARTE C: os postes no estado da queda contra os veículos, e o
+ * batido só no poste que a queda deixa batido;</li>
  * <li>A FAIXA É O AVIÃO: a tabela da FaixaDoAviao contra os modelos das famílias do mod Carros (±0,5) e a envergadura e o comprimento da
  * cena iguais aos da variante;</li>
  * <li>A ORDEM DA CIDADE (a crítica, 7), pelo meio de onde cada seção ficou: nenhuma peça do chão antes de T, o nariz até S, cada pedaço
@@ -62,8 +67,8 @@ import net.minecraft.core.BlockPos;
  * do chão de 0,85 a 1,15, as do ar perto do acontecimento delas; nos dois jeitos (a grade e o partido), a cauda atrás de toda seção da
  * fuselagem posta e nenhum tonel na frente do nariz; e (5b) O TONEL DA ASA NO FOGO (o plano, 3.9), (5c) O RASTRO DOS RASGOS visto pelo
  * furo (a crítica, 13: em 70% ou mais deles) e (5d) O MERGULHO pela cena do plano (o nariz cravado ou "o que caiu do céu", a trava);</li>
- * <li>A CAUDA: a pose da cauda posta, a seção da cauda nos rasantes (a trava), a presa (a pendência da parte b) e os 3 apoios no desenho
- * a até 0,05 da laje;</li>
+ * <li>A CAUDA: a pose da cauda posta, a seção da cauda nos rasantes (a trava), a presa no leito do plano (a trava; desde a integração) e
+ * os 3 apoios no desenho a até 0,05 da laje;</li>
  * <li>OS JOGADOS: as poses (capotado, de lado, de rodas) nas chances, o queimado só dentro do fogo, os empurrados na frente do nariz
  * posto, os de lado ao lado de onde estavam (só os que o avião varreu), os que voltam (a trava);</li>
  * <li>(o ermo igual: QuedasTest.oErmoNaoMudaComAOrdemDaCidade, ao lado do osPlanosDoErmoSaoOsDeAntes);</li>
@@ -71,10 +76,10 @@ import net.minecraft.core.BlockPos;
  * <li>A ORDEM DOS CHUNKS: o que cada chunk põe é o mesmo com os chunks embaralhados, noutra instância do mundo;</li>
  * <li>O CUSTO: o plano do avião na primeira conta (a fria, a que o jogo paga) e o chunk que o monta (o plano, 4.9).</li>
  * </ol>
- * Os números ficam impressos ([medida]: docs/arquitetura/13-os-avioes.md, "O avião e os carros da queda na metrópole"). ⚠ Sem a parte b
- * juntada, o desenho dos prédios é o de antes (sem o corte): o chão do arrasado é o do térreo de pé (quase nenhum), a cauda presa fica
- * no telhado do alto cortado, a parada no prédio não acha o térreo aberto e o resto do nariz cravado e a cauda de pé do mergulho não
- * acham os lotes arrasados em volta da cratera (ainda telhado). Rodar de novo na integração.
+ * Os números ficam impressos ([medida]: docs/arquitetura/13-os-avioes.md, "O avião e os carros da queda na metrópole"). Desde a
+ * integração do M4A2h (10/10/2026), com as partes b e c juntadas: o desenho dos prédios é o cortado (o Rodovias.volume com o corte da
+ * parte b: o térreo do arrasado, a laje do leito da cauda presa, o térreo aberto da parada), o chão do núcleo é o que a parte c escreve
+ * (o topo da conta, com a laje solta da beira) e o chão do contrato o conta.
  */
 class QuedasNaMetropoleTest {
 	static final long SAL = HashDeAntes.MUNDO;
@@ -192,7 +197,8 @@ class QuedasNaMetropoleTest {
 	static double chaoDeVerdade(QuedasNaMetropole.Plano pl, int x, int z, double ate) {
 		QuedaNaMetropole.Plano q = pl.queda();
 		if (q.nucleo(x, z)) {
-			return q.topo(x, z) + 1;
+			// com a laje solta da beira (a integração: a parte c a escreve em cima do topo), meio bloco acima
+			return q.topo(x, z) + (q.lajeSolta(x, z) ? 1.5 : 1);
 		}
 		PlantaDaMetropole planta = planta(pl);
 		for (Predio p : planta.predios()) {
@@ -355,6 +361,32 @@ class QuedasNaMetropoleTest {
 		return p;
 	}
 
+	/** Os grupos (o avião, as peças, os jogados) com a face de baixo sobre uma coluna da laje solta da beira (deitados nela). */
+	static int sobreALaje(QuedasNaMetropole.Plano pl) {
+		Map<Integer, List<AvioesTest.Obj>> grupos = new TreeMap<>();
+		for (AvioesTest.Obj o : objetos(pl)) {
+			grupos.computeIfAbsent(o.grupo(), k -> new ArrayList<>()).add(o);
+		}
+		int n = 0;
+		for (List<AvioesTest.Obj> g : grupos.values()) {
+			Map<Long, Double> menor = new HashMap<>();
+			double maisBaixo = Double.MAX_VALUE;
+			for (AvioesTest.Obj o : g) {
+				for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(o.c())) {
+					double[] w = k.p();
+					menor.merge(AvioesTest.coluna((int) Math.floor(w[0]), (int) Math.floor(w[2])), w[1], Math::min);
+					maisBaixo = Math.min(maisBaixo, w[1]);
+				}
+			}
+			boolean naLaje = false;
+			for (Map.Entry<Long, Double> e : menor.entrySet()) {
+				naLaje |= e.getValue() < maisBaixo + 0.5 && pl.queda().lajeSolta((int) (e.getKey() >> 32), (int) (long) e.getKey());
+			}
+			n += naLaje ? 1 : 0;
+		}
+		return n;
+	}
+
 	@Test
 	void oContratoDoAviaoNaCidade() {
 		List<String> p = new ArrayList<>();
@@ -400,6 +432,23 @@ class QuedasNaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] as seções dos %d rasantes: %d postas de %d pedidas; por papel: %s%n", rasantes, postas, pedidas, r);
 		semProblemas("o contrato", p);
 		assertTrue(objetos > 500, "poucos objetos: " + objetos);
+		// A LAJE SOLTA DA BEIRA (a integração, 10/10/2026): os objetos com o ponto mais baixo sobre uma coluna dela (deitados nela); a prova,
+		// as mesmas quedas com o chão sem ela (a Regra LAJE_NA_BEIRA desligada: o topo só) entram meio bloco nela
+		int naLaje = 0;
+		int quedasComLaje = 0;
+		int provaDaLaje = 0;
+		for (QuedasNaMetropole.Plano k : PLANOS) {
+			int aqui = sobreALaje(k);
+			naLaje += aqui;
+			if (aqui > 0 && quedasComLaje++ < 12) {
+				QuedasNaMetropole.Plano sem = QuedasNaMetropole.calcular(planta(k), mundo, cores, QuedasNaMetropole::ordem,
+						Set.of(QuedasNaMetropole.Regra.LAJE_NA_BEIRA));
+				provaDaLaje += (int) noChao(sem, 0).stream().filter(x -> x.contains("entra no chão")).count();
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d objetos deitados nela, em %d quedas; a prova (o chão sem ela, 12 quedas), %d entram no "
+				+ "chão%n", naLaje, quedasComLaje, provaDaLaje);
+		assertTrue(naLaje > 0 && provaDaLaje > 0, "a laje solta: " + naLaje + " objetos nela, a prova " + provaDaLaje);
 		// a prova: o chão um quarto de bloco acima (tudo entra nele), uma célula repetida
 		QuedasNaMetropole.Plano pl = null;
 		for (QuedasNaMetropole.Plano k : PLANOS) {
@@ -419,6 +468,73 @@ class QuedasNaMetropoleTest {
 		QuedasNaMetropole.Plano estragado = new QuedasNaMetropole.Plano(pl.queda(), AvioesTest.com(pl.avioes(), secoes, pl.avioes().pecas(),
 				pl.avioes().avioes()), pl.jogados(), pl.tirados(), pl.montes(), pl.medidas());
 		assertFalse(celulas(estragado).isEmpty(), "a prova da célula");
+	}
+
+	// ============================================================================================== 1b. o chão da parte c
+	/**
+	 * O CHÃO DA PARTE C DEBAIXO DO AVIÃO (a integração, 10/10/2026): nas colunas que o ObrasDaQueda escreve (a conta pura do chunk, a mesma
+	 * do jogo), o chão do mod Carros (o ChaoDaMetropole) é o da obra: no NÚCLEO, a mesma altura (o topo, e a laje solta da beira meio bloco
+	 * acima); no MONTE fora dos lotes, o obstáculo do Carros cobre o monte da obra (a altura dele, os blocos inteiros e a laje de entulho do
+	 * meio bloco, nunca acima do obstáculo: a peça que passa por cima não entra nele). A prova: o chão do Carros sem a laje solta (a
+	 * Regra.LAJE_NA_BEIRA desligada) fica meio bloco abaixo da obra nas colunas da laje; e o monte da obra passa da superfície da rua debaixo
+	 * dele (o chão sem o monte ficaria abaixo dele).
+	 */
+	@Test
+	void oChaoDaParteC() {
+		long nucleo = 0;
+		long montes = 0;
+		long montesIguais = 0;
+		long acimaDaRua = 0;
+		long semLajeDiferentes = 0;
+		double maiorFolga = 0;
+		List<String> p = new ArrayList<>();
+		int quedas = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (quedas++ >= 30) {
+				break;
+			}
+			QuedaNaMetropole.Plano q = pl.queda();
+			PlantaDaMetropole planta = planta(pl);
+			ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, mundo);
+			ChaoDaMetropole semLaje = new ChaoDaMetropole(planta, q, mundo, false);
+			for (long k : q.chunks()) {
+				int x0 = (int) (k >> 32) * 16;
+				int z0 = (int) k * 16;
+				ObrasDaQueda.Obras obras = ObrasDaQueda.doChunk(q, planta, mundo.greide(), mundo.desgaste(), mundo.povoados(),
+						pr -> mundo.volume(pr, planta.explosoes()), x0, z0, Set.of());
+				for (ObrasDaQueda.Coluna c : obras.colunas()) {
+					boolean laje = c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA
+							|| f.material() == ObrasDaQueda.Material.LAJE_DE_ENTULHO);
+					if (c.tipo() == ObrasDaQueda.Tipo.NUCLEO) {
+						nucleo++;
+						double daObra = c.topo() + (laje ? 1.5 : 1);
+						if (Math.abs(chao.altura(c.x(), c.z()) - daObra) > 1e-9) {
+							p.add(String.format(Locale.ROOT, "%s: o núcleo em (%d, %d), a obra %.1f e o Carros %.1f", q, c.x(), c.z(), daObra, chao.altura(c.x(), c.z())));
+						}
+						semLajeDiferentes += Math.abs(semLaje.altura(c.x(), c.z()) - daObra) > 1e-9 ? 1 : 0;
+					} else if (c.tipo() == ObrasDaQueda.Tipo.MONTE) {
+						montes++;
+						double daObra = c.topo() + (laje ? 0.5 : 1);
+						double doCarros = chao.altura(c.x(), c.z());
+						if (doCarros < daObra - 1e-9) {
+							p.add(String.format(Locale.ROOT, "%s: o monte em (%d, %d), a obra %.1f acima do obstáculo do Carros %.1f", q, c.x(), c.z(), daObra, doCarros));
+						}
+						montesIguais += Math.abs(doCarros - daObra) < 1e-9 ? 1 : 0;
+						maiorFolga = Math.max(maiorFolga, doCarros - daObra);
+						List<Trecho> ruas = ObrasDaQueda.ruasPerto(planta, x0, z0);
+						acimaDaRua += daObra > ObrasDaQueda.superficie(planta, ruas, mundo.greide(), mundo.desgaste(), null, c.x(), c.z()) + 1e-9 ? 1 : 0;
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o chão da parte c debaixo do avião (%d quedas): %d colunas do núcleo iguais ao chão do Carros; %d colunas de monte, o "
+				+ "obstáculo do Carros na altura da obra em %d e acima dela no resto (o maior, %.1f: a coluna fora da rua e do lote, o ALTO); as provas: o chão "
+				+ "sem a laje solta, %d colunas do núcleo diferentes da obra; %d montes acima da rua debaixo deles%n", Math.min(30, PLANOS.size()), nucleo,
+				montes, montesIguais, maiorFolga, semLajeDiferentes, acimaDaRua);
+		semProblemas("o chão da parte c", p);
+		assertTrue(nucleo > 10_000 && montes > 1000, "pouco chão: " + nucleo + ", " + montes);
+		assertTrue(semLajeDiferentes > 0, "a prova: o chão sem a laje solta igual ao da obra");
+		assertTrue(acimaDaRua > 0, "a prova: nenhum monte acima da rua");
 	}
 
 	// ============================================================================================== 2. nenhuma célula dentro de prédio
@@ -573,6 +689,162 @@ class QuedasNaMetropoleTest {
 		assertTrue(semFiltro > 0 && debaixoDaAsa > 0, "a prova: sem o filtro, nada no caminho (" + semFiltro + ", " + debaixoDaAsa + ")");
 	}
 
+	/**
+	 * As colunas das peças dos postes de luz das ruas da queda (as PostesDeLuz.pecas: o pé, o toco, o caído deitado), cada uma com o poste
+	 * dela: no estado que a parte c escreve ('daQueda': o QuedaNaMetropole.Plano.estadoDoPoste, o caído forçado, o virado para fora do
+	 * núcleo, o que não nasce) ou no de antes (o PostesDeLuz.doTrecho, sem a queda).
+	 */
+	static Map<Long, PostesDeLuz.Poste> colunasDosPostes(QuedasNaMetropole.Plano pl, boolean daQueda) {
+		QuedaNaMetropole.Plano q = pl.queda();
+		int[] e = q.extensao();
+		Map<Long, PostesDeLuz.Poste> colunas = new HashMap<>();
+		for (Trecho t : planta(pl).ruas()) {
+			for (PostesDeLuz.Poste p0 : PostesDeLuz.doTrecho(t, mundo.desgaste())) {
+				if (p0.x() < e[0] - 48 || p0.x() > e[2] + 48 || p0.z() < e[1] - 48 || p0.z() > e[3] + 48) {
+					continue;
+				}
+				PostesDeLuz.Poste p = daQueda ? q.estadoDoPoste(p0) : p0;
+				if (p == null) {
+					continue;
+				}
+				for (PostesDeLuz.Peca pc : PostesDeLuz.pecas(p)) {
+					// só o que fica embaixo (o pé, o toco, o caído deitado no chão): o braço e a luminária do inteiro ficam a 5 do chão, por cima
+					// da pista, e o ônibus passa debaixo deles
+					if (pc.dy() <= 1) {
+						colunas.put(chave(p.x() + pc.dx(), p.z() + pc.dz()), p);
+					}
+				}
+			}
+		}
+		return colunas;
+	}
+
+	/** O veículo com uma coluna (o meio ou uma célula) numa peça de poste de 'colunas', menos o poste em que o batido bateu: o poste, ou null. */
+	static PostesDeLuz.Poste noPoste(Carro c, Map<Long, PostesDeLuz.Poste> colunas) {
+		int[] dele = NoPoste.batidoNoPoste(c) ? NoPoste.poste(c) : null;
+		List<int[]> cols = new ArrayList<>();
+		cols.add(new int[] {c.mestreX(), c.mestreZ()});
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			cols.add(new int[] {cel.x(), cel.z()});
+		}
+		for (int[] col : cols) {
+			PostesDeLuz.Poste p = colunas.get(chave(col[0], col[1]));
+			if (p != null && !(dele != null && p.x() == dele[0] && p.z() == dele[1])) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	private static long chave(int x, int z) {
+		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+	}
+
+	/**
+	 * O MOBILIÁRIO DA PARTE C E OS CARROS DE ANTES (a integração, 10/10/2026): os postes de luz que a parte c escreve na cidade da queda (o
+	 * estado do plano: o caído forçado, o virado para fora do núcleo, o que não nasce) contra os veículos que o Estacionar põe nos chunks da
+	 * queda: nenhum veículo com uma coluna numa peça de poste (o pé, o toco, o caído deitado), menos o batido no poste dele; e o batido no
+	 * poste só onde a queda deixa o poste batido (o NoPoste.batidoDePe: o mesmo estadoDoPoste que a parte c escreve). O mobiliário das ruas
+	 * (o semáforo, a placa, o abrigo) entra nas reservas da Frota pela mesma Sinalizacao que o Mobiliario escreve (a da planta com a queda).
+	 * A prova: a Frota das ruas da queda com a regra de antes do batido (o NoPoste.conferir sem perguntar à queda) e o filtro único deixa
+	 * carros batidos em postes que a queda derruba, apaga ou deixa no toco. Nenhum veículo numa peça de poste da queda, nem sem o filtro: o
+	 * caído forçado e o virado ficam onde a Frota e o NaCalcada já não põem nada (medido; nenhuma regra de produção os põe lá, e essa metade
+	 * do teste é a guarda).
+	 */
+	@Test
+	void oMobiliarioDaParteC() {
+		List<String> p = new ArrayList<>();
+		int quedas = 0;
+		int veiculos = 0;
+		int batidos = 0;
+		int semFiltro = 0;
+		int deAntes = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (quedas >= 20) {
+				break;
+			}
+			quedas++;
+			Map<Long, PostesDeLuz.Poste> daQueda = colunasDosPostes(pl, true);
+			Map<Long, PostesDeLuz.Poste> antes = colunasDosPostes(pl, false);
+			int[] e = pl.queda().extensao();
+			Set<String> vistos = new HashSet<>();
+			Set<String> vistosSemFiltro = new HashSet<>();
+			for (int x0 = Math.floorDiv(e[0], 16) * 16; x0 <= e[2]; x0 += 16) {
+				for (int z0 = Math.floorDiv(e[1], 16) * 16; z0 <= e[3]; z0 += 16) {
+					QuedasNaMetropole.NoChunk n = QuedasNaMetropole.perto(mundo, x0, z0, x0 + 15, z0 + 15);
+					for (Carro c : doEstacionar(mundo, x0, z0, n)) {
+						if (!vistos.add(nome(pl, c))) {
+							continue;
+						}
+						veiculos++;
+						PostesDeLuz.Poste po = noPoste(c, daQueda);
+						if (po != null) {
+							PostesDeLuz.Poste deAntesDele = antes.get(chave(po.x(), po.z()));
+							p.add(nome(pl, c) + ": numa peça do poste " + po.estado() + " de (" + po.x() + ", " + po.z() + ")" + (deAntesDele == null
+									|| deAntesDele.estado() != po.estado() || deAntesDele.dirX() != po.dirX() ? ", mudado pela queda (era "
+											+ (deAntesDele == null ? "?" : deAntesDele.estado()) + ")" : ", o de antes"));
+						}
+						deAntes += noPoste(c, antes) != null ? 1 : 0;
+						if (NoPoste.batidoNoPoste(c)) {
+							batidos++;
+							int[] k = NoPoste.poste(c);
+							PostesDeLuz.Poste dele = daQueda.get(chave(k[0], k[1]));
+							if (dele == null || dele.estado() != PostesDeLuz.Estado.BATIDO) {
+								p.add(nome(pl, c) + ": batido num poste que a queda deixa " + (dele == null ? "sem nascer" : dele.estado()));
+							}
+						}
+					}
+					for (Carro c : doEstacionar(mundo, x0, z0, QuedasNaMetropole.NoChunk.NADA)) {
+						if (vistosSemFiltro.add(nome(pl, c))) {
+							semFiltro += noPoste(c, daQueda) != null ? 1 : 0;
+						}
+					}
+				}
+			}
+		}
+		// a prova: a Frota de cada rua da queda com a regra de antes do batido (o NoPoste.conferir sem o desgaste: sem perguntar à queda) e o
+		// filtro único do Estacionar deixa o carro batido num poste que a parte c não escreve batido
+		int provas = 0;
+		int quedasDaProva = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (quedasDaProva++ >= 40) {
+				break;
+			}
+			int[] e = pl.queda().extensao();
+			Map<Long, PostesDeLuz.Poste> daQueda = colunasDosPostes(pl, true);
+			for (Trecho t : planta(pl).ruas()) {
+				boolean perto = false;
+				for (int i = 1; i < t.xs().length && !perto; i++) {
+					// a caixa de cada pedaço da linha da rua cruza a extensão da queda (com 32 de sobra)?
+					perto = Math.max(t.xs()[i - 1], t.xs()[i]) >= e[0] - 32 && Math.min(t.xs()[i - 1], t.xs()[i]) <= e[2] + 32
+							&& Math.max(t.zs()[i - 1], t.zs()[i]) >= e[1] - 32 && Math.min(t.zs()[i - 1], t.zs()[i]) <= e[3] + 32;
+				}
+				if (!perto) {
+					continue;
+				}
+				com.devilsden.ruinas.estrada.Sinalizacao sinal = mundo.sinalizacaoDe(t);
+				List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
+				List<Carro> carros = new ArrayList<>(Frota.sortear(t, mundo.greide(), mundo.desgaste(), Frota.cidade(mundo, t), reservas,
+						sinal != null ? sinal.pontosDeOnibus(t) : List.of(), sinal != null ? sinal.bicicletarios(t) : List.of()));
+				NoPoste.conferir(t, NaCalcada.bairro(mundo, t), carros);
+				for (Carro c : carros) {
+					if (!NoPoste.batidoNoPoste(c) || QuedasNaMetropole.engole(List.of(pl), c)) {
+						continue;
+					}
+					int[] k = NoPoste.poste(c);
+					PostesDeLuz.Poste dele = daQueda.get(chave(k[0], k[1]));
+					provas += dele == null || dele.estado() != PostesDeLuz.Estado.BATIDO ? 1 : 0;
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] o mobiliário da parte c e os carros de antes: %d quedas, %d veículos postos, %d batidos no poste; numa peça "
+				+ "de poste do estado de antes %d; sem o filtro, %d numa peça de poste da queda; a prova (o batido pela regra de antes e o filtro, %d "
+				+ "quedas), %d batidos num poste que a queda não deixa batido%n", quedas, veiculos, batidos, deAntes, semFiltro, Math.min(40, PLANOS.size()), provas);
+		semProblemas("o mobiliário da parte c", p);
+		assertTrue(veiculos > 1000 && batidos > 50, "poucos veículos: " + veiculos + ", " + batidos);
+		assertTrue(provas > 0, "a prova: pela regra de antes, nenhum batido num poste que a queda muda");
+	}
+
 	// ============================================================================================== 4. a faixa é o avião
 
 	/** O avião de 'n' tonéis montado de rodas no chão plano, de frente para o norte (o espaço do avião = o do mundo, x à direita). */
@@ -595,8 +867,24 @@ class QuedasNaMetropoleTest {
 		double[] motor = {Double.MAX_VALUE, -Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE};
 		double deriva = -Double.MAX_VALUE;
 		double[] fz = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		// ao longo do avião (z): a asa, a deriva, o meio do motor (da direita) e o do tonel da asa, e o do nariz (de que lado fica a ponta)
+		double[] asaZ = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		double[] derivaZ = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		double motorZ = Double.NaN;
+		double tonelZ = Double.NaN;
+		double narizZ = Double.NaN;
+		// o grupo da cauda (a cauda, a deriva e os profundores): o comprimento e a meia largura
+		double[] caudaZ = {Double.MAX_VALUE, -Double.MAX_VALUE};
+		double caudaX = 0;
 		for (Carro c : montado(f, n, ponta)) {
 			Papel papel = papeis.get(c.tipo());
+			if (papel == Papel.MOTOR && c.x() > 0) {
+				motorZ = c.z();
+			} else if (papel == Papel.TONEL_ASA) {
+				tonelZ = c.z();
+			} else if (papel == Papel.NARIZ) {
+				narizZ = c.z();
+			}
 			for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
 				double[] w = k.p();
 				meia = Math.max(meia, Math.abs(w[0]));
@@ -614,6 +902,17 @@ class QuedasNaMetropoleTest {
 				}
 				if (papel == Papel.DERIVA) {
 					deriva = Math.max(deriva, w[1]);
+					derivaZ[0] = Math.min(derivaZ[0], w[2]);
+					derivaZ[1] = Math.max(derivaZ[1], w[2]);
+				}
+				if (papel == Papel.ASA_INT || papel == Papel.ASA_EXT) {
+					asaZ[0] = Math.min(asaZ[0], w[2]);
+					asaZ[1] = Math.max(asaZ[1], w[2]);
+				}
+				if (papel == Papel.CAUDA || papel == Papel.DERIVA || papel == Papel.PROFUNDOR) {
+					caudaZ[0] = Math.min(caudaZ[0], w[2]);
+					caudaZ[1] = Math.max(caudaZ[1], w[2]);
+					caudaX = Math.max(caudaX, Math.abs(w[0]));
 				}
 				if (papel != null && papel.daFuselagem()) {
 					fz[0] = Math.min(fz[0], w[2]);
@@ -621,16 +920,21 @@ class QuedasNaMetropoleTest {
 				}
 			}
 		}
+		// a ponta do nariz: a ponta do desenho do lado do nariz
+		double pontaZ = Math.abs(narizZ - z0) <= Math.abs(narizZ - z1) ? z0 : z1;
 		return new double[] {meia, z1 - z0, (tonel[1] - tonel[0]) / 2, (motor[0] + motor[1]) / 2, (motor[2] + motor[3]) / 2 - eixo,
-				(motor[1] - motor[0]) / 2, deriva - eixo, fz[1] - fz[0]};
+				(motor[1] - motor[0]) / 2, deriva - eixo, fz[1] - fz[0], Math.abs((asaZ[0] + asaZ[1]) / 2 - pontaZ), Math.abs(motorZ - pontaZ),
+				Math.abs((derivaZ[0] + derivaZ[1]) / 2 - pontaZ), Math.abs(tonelZ - pontaZ), caudaZ[1] - caudaZ[0], caudaX};
 	}
 
 	/**
-	 * ⚠ AS DIVERGÊNCIAS DA TABELA REPORTADAS (a trava de coerência, 10/10/2026: a tabela é da parte a, nas Ruínas; quem decide é o dono):
-	 * o topo da deriva do jato_medio, 7,93 na FaixaDoAviao (a altura nominal de 11,8 m menos o eixo) e 7,33 no desenho (11,2 m). O teste
-	 * as aceita só enquanto existirem: corrigida a tabela, a linha sai daqui (o teste reprova a divergência que sumiu).
+	 * AS DIVERGÊNCIAS DA TABELA REPORTADAS (a trava de coerência: a tabela é da parte a, nas Ruínas): nenhuma. ⛑ 10/10/2026, a integração do
+	 * M4A2h: a tabela foi corrigida pelo desenho, o topo da deriva do jato_medio (era 7,93, a altura nominal de 11,8 m menos o eixo; o
+	 * desenho, 7,33) e o comprimento do jato_largo (era o da fuselagem até o fim do cone, 55, 61,5 e 68; a deriva passa 3,25 dele, e o
+	 * comprimento do avião, o de todas as famílias, vai até a ponta dela: 58,3, 64,8 e 71,3). O teste aceita uma divergência só enquanto ela
+	 * existir: a que sumir reprova.
 	 */
-	static final Set<String> DIVERGENCIAS_REPORTADAS = Set.of("jato_medio: o topo da deriva");
+	static final Set<String> DIVERGENCIAS_REPORTADAS = Set.of();
 
 	/** A tabela da FaixaDoAviao contra o desenho de cada variante (±0,5): os problemas ('reportadas': as divergências achadas da lista). */
 	static List<String> faixaContraDesenho(Function<FaixaDoAviao.Variante, int[]> comoMontar) {
@@ -645,14 +949,15 @@ class QuedasNaMetropoleTest {
 				int[] m = comoMontar.apply(va);
 				double[] d = medidasDoDesenho(f, m[0], m[1] == 1);
 				String quem = md.porte() + " de " + va.toneis() + " tonéis" + (va.ponta() ? " com a ponta" : "");
-				// o comprimento: o da fuselagem (do nariz ao fim da cauda) ou o de tudo (com a deriva), o mais perto (as famílias declaram de
-				// jeitos diferentes: o turbo-hélice até a ponta da deriva, 22,86 e 22,67; o jato largo até o fim do cone, 55,05 e 55, a deriva
-				// passa 3,25 dele)
-				double comprimento = Math.abs(d[7] - va.comprimento()) <= Math.abs(d[1] - va.comprimento()) ? d[7] : d[1];
+				// o comprimento: o de tudo, do nariz à ponta da cauda ou da deriva (⛑ 10/10/2026, a integração: o teste aceitava o da fuselagem
+				// ou o de tudo, o mais perto, e o jato largo passava pelo da fuselagem, 55, com a deriva 3,25 além dele)
+				double comprimento = d[1];
 				double[][] pares = {{d[0], va.meiaEnvergadura()}, {comprimento, va.comprimento()}, {d[2], md.raio()}, {d[3], md.motorLado()},
-						{d[4], md.motorAltura()}, {d[5], md.motorRaio()}, {d[6], md.topoDaDeriva()}};
+						{d[4], md.motorAltura()}, {d[5], md.motorRaio()}, {d[6], md.topoDaDeriva()}, {d[8], va.asa()}, {d[9], va.motor()}, {d[10], va.deriva()},
+						{d[11], va.tonel()}, {d[12], va.comprimentoDaCauda()}, {d[13], va.meiaDaCauda()}};
 				String[] nomes = {"a meia envergadura", "o comprimento", "o raio da fuselagem", "o lado do motor", "a altura do motor", "o raio do motor",
-						"o topo da deriva"};
+						"o topo da deriva", "a asa atrás do nariz", "o motor atrás do nariz", "a deriva atrás do nariz", "o tonel da asa atrás do nariz",
+						"o comprimento do grupo da cauda", "a meia largura do grupo da cauda"};
 				for (int i = 0; i < pares.length; i++) {
 					if (Math.abs(pares[i][0] - pares[i][1]) > 0.5) {
 						String chave = md.porte() + ": " + nomes[i];
@@ -664,9 +969,10 @@ class QuedasNaMetropoleTest {
 					}
 				}
 				System.out.printf(Locale.ROOT, "[medida] a faixa e o desenho, %s: a meia envergadura %.2f (%.2f), o comprimento da fuselagem %.2f (%.2f; o de tudo, "
-						+ "com a deriva, %.2f), o raio %.2f (%.2f), o motor a %.2f e %.2f (%.2f e %.2f), raio %.2f (%.2f), a deriva %.2f (%.2f)%n", quem, d[0],
-						va.meiaEnvergadura(), d[7], va.comprimento(), d[1], d[2], md.raio(), d[3], d[4], md.motorLado(), md.motorAltura(), d[5], md.motorRaio(), d[6],
-						md.topoDaDeriva());
+						+ "com a deriva, %.2f), o raio %.2f (%.2f), o motor a %.2f e %.2f (%.2f e %.2f), raio %.2f (%.2f), a deriva %.2f (%.2f); atrás da ponta do "
+						+ "nariz, a asa %.2f (%.2f), o motor %.2f (%.2f), a deriva %.2f (%.2f), o tonel da asa %.2f (%.2f)%n", quem, d[0], va.meiaEnvergadura(), d[7],
+						va.comprimento(), d[1], d[2], md.raio(), d[3], d[4], md.motorLado(), md.motorAltura(), d[5], md.motorRaio(), d[6], md.topoDaDeriva(), d[8],
+						va.asa(), d[9], va.motor(), d[10], va.deriva(), d[11], va.tonel());
 			}
 		}
 		return p;
@@ -795,11 +1101,13 @@ class QuedasNaMetropoleTest {
 						w[0], comp, md.jeito()));
 			}
 			if (po.pedaco() >= 0) {
-				double[] a = pedacos.computeIfAbsent(po.pedaco(), k -> new double[] {0, -Double.MAX_VALUE, Double.MAX_VALUE, 0});
+				double[] a = pedacos.computeIfAbsent(po.pedaco(), k -> new double[] {0, -Double.MAX_VALUE, Double.MAX_VALUE, 0, 0});
 				a[0] += w[0];
 				a[1] = Math.max(a[1], w[1]);
 				a[2] = Math.min(a[2], w[2]);
 				a[3]++;
+				// o comprimento das seções postas (blocos): o pedaço posto em parte deixa o vão das que não couberam
+				a[4] += (w[1] - w[2]) * comp;
 				doTonel = po.naCena().equals("tonel_da_asa") ? po.pedaco() : doTonel;
 				if (po.pedaco() == 0 && w[0] > 1 + NARIZ_ALEM_DE_S / comp) {
 					p.add(String.format(Locale.ROOT, "%s: a seção %s do pedaço do nariz com o meio %.1f blocos além de S (u %.3f)", pl.queda(), po.papel(),
@@ -941,16 +1249,26 @@ class QuedasNaMetropoleTest {
 	 */
 	static double vaoAteOdaFrente(Map<Integer, double[]> pedacos, List<double[]> exts, int i, double meio, double frente, double comp) {
 		double fimDaFrente = Double.NaN;
+		int daFrente = -1;
 		for (Map.Entry<Integer, double[]> e : pedacos.entrySet()) {
 			double fim = e.getValue()[2];
 			if (e.getKey() != i && e.getValue()[0] / e.getValue()[3] > meio && (Double.isNaN(fimDaFrente) || fim < fimDaFrente)) {
 				fimDaFrente = fim;
+				daFrente = e.getKey();
 			}
 		}
 		double faltam = 0;
 		for (int k = 0; k < exts.size(); k++) {
 			if (!pedacos.containsKey(k)) {
 				faltam += exts.get(k)[0] + exts.get(k)[1] + QuedasNaMetropole.VAO_DOS_PEDACOS;
+			}
+		}
+		// ⛑ 10/10/2026, a integração: o pedaço posto EM PARTE (seção a seção, com seções sem lugar) deixa o vão delas, como o pedaço inteiro
+		// que não coube (o comprimento dele menos o das seções postas); antes, a seção de trás do pedaço do tonel da asa, posta sozinha,
+		// contava o vão das da frente, que não couberam (11 blocos), como pulo
+		for (int k : new int[] {i, daFrente}) {
+			if (k >= 0 && k < exts.size() && pedacos.containsKey(k)) {
+				faltam += Math.max(0, exts.get(k)[0] + exts.get(k)[1] - pedacos.get(k)[4]);
 			}
 		}
 		if (Double.isNaN(fimDaFrente)) {
@@ -1175,6 +1493,37 @@ class QuedasNaMetropoleTest {
 
 	/** A busca do pedaço do tonel da asa em volta do centro do fogo (blocos: TENTATIVAS_DO_TONEL, 6, e o deslize). */
 	static final double BUSCA_DO_TONEL = 7;
+	/**
+	 * A busca da seção solta do pedaço que não coube inteiro (blocos: os passos ao longo da linha, o anel de 6 e o passo de 1,5 dele, que é
+	 * também o quanto o lugar da seção no pedaço fica do centro do fogo): a do pedaço do nariz (QuedasNaMetropole.PASSOS_DO_NARIZ, até 10
+	 * para trás) e a dos outros (PASSOS_DA_SOLTA, 5).
+	 */
+	static final double BUSCA_DO_NARIZ_EM_SECOES = 10 + 6 + 1.5;
+	static final double BUSCA_DA_SOLTA = 5 + 6 + 1.5;
+
+	/**
+	 * A busca que vale para o tonel da asa posto: a do pedaço inteiro (BUSCA_DO_TONEL) ou, no pedaço posto seção a seção (as seções dele com
+	 * u pedidos diferentes), a da seção solta (⛑ 10/10/2026, a integração: o tonel da asa do pedaço do nariz posto seção a seção recuou 15,5
+	 * blocos do lugar dele, dentro da busca do nariz, e o teste pedia a do pedaço inteiro).
+	 */
+	static double buscaDoTonel(QuedasNaMetropole.Plano pl) {
+		int doTonel = -1;
+		for (QuedasNaMetropole.Posta po : pl.medidas().onde()) {
+			if (po.papel() == Papel.TONEL_ASA && po.pedaco() >= 0) {
+				doTonel = po.pedaco();
+			}
+		}
+		Set<Double> pedidos = new HashSet<>();
+		for (QuedasNaMetropole.Posta po : pl.medidas().onde()) {
+			if (po.pedaco() == doTonel && po.jeito().equals("chao")) {
+				pedidos.add(po.u());
+			}
+		}
+		if (doTonel < 0 || pedidos.size() <= 1) {
+			return BUSCA_DO_TONEL;
+		}
+		return doTonel == 0 ? BUSCA_DO_NARIZ_EM_SECOES : BUSCA_DA_SOLTA;
+	}
 
 	@Test
 	void oTonelDaAsaNoFogo() {
@@ -1197,7 +1546,7 @@ class QuedasNaMetropoleTest {
 			dentro += (int) t[2];
 			double minimo = minimoAteOFogo(pl);
 			pelaOrdem += t[0] > t[1] / 2 && minimo > 0 ? 1 : 0;
-			if (t[0] > minimo + Math.max(t[1] / 2, BUSCA_DO_TONEL)) {
+			if (t[0] > minimo + Math.max(t[1] / 2, buscaDoTonel(pl))) {
 				p.add(String.format(Locale.ROOT, "%s: o tonel da asa a %.1f do centro do fogo (o raio %.1f; a ordem deixa %.1f; %s do fogo)", pl.queda(), t[0], t[1],
 						minimo, t[2] == 1 ? "dentro" : "fora"));
 			}
@@ -1219,7 +1568,7 @@ class QuedasNaMetropoleTest {
 			QuedasNaMetropole.Plano outro = QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem,
 					Set.of(QuedasNaMetropole.Regra.TONEL_NO_FOGO));
 			double[] t = tonelNoFogo(outro);
-			if (t != null && t[0] > minimoAteOFogo(outro) + Math.max(t[1] / 2, BUSCA_DO_TONEL)) {
+			if (t != null && t[0] > minimoAteOFogo(outro) + Math.max(t[1] / 2, buscaDoTonel(outro))) {
 				foraAntes++;
 			}
 		}
@@ -1461,6 +1810,14 @@ class QuedasNaMetropoleTest {
 	 * trás, não o alvo (o plano: toda queda pela cena); ⚠ a diferença é pendência (o doc 13, "O que o dono decide").
 	 */
 	static final double MERGULHOS_PELA_CENA = 0.60;
+	/** A TRAVA do nariz na cratera (a integração, 10/10/2026): a fração mínima dos mergulhos do nariz cravado com o nariz posto. */
+	static final double NARIZES_NA_CRATERA = 0.85;
+
+	/** O nariz do mergulho posto na cratera (a cena cravado, ou o nariz sem a fração do resto)? */
+	static boolean narizPosto(QuedasNaMetropole.Plano pl) {
+		String j = pl.medidas().jeito();
+		return j.equals("cravado") || j.equals(QuedasNaMetropole.CRAVADO_SEM_O_RESTO);
+	}
 
 	@Test
 	void oMergulho() {
@@ -1495,6 +1852,24 @@ class QuedasNaMetropoleTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] a prova do mergulho: com a conta de antes, %d de %d pela cena%n", antes, n);
 		assertTrue(antes < MERGULHOS_PELA_CENA * n, "a prova: a conta de antes passou na trava (" + antes + " de " + n + ")");
+		// O NARIZ NA CRATERA (a integração, 10/10/2026): dos mergulhos do nariz cravado, os com o nariz posto (com o resto ou sem a fração
+		// dele), pelos buracos de perto (BURACOS_DO_NARIZ); a prova, só o buraco de sempre (a Regra BURACOS_DO_NARIZ desligada)
+		int narizes = 0;
+		int comONariz = 0;
+		int comONarizAntes = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (pl.queda().jeito() != QuedaNaMetropole.Jeito.MERGULHO || pl.queda().cauda().pose() == PoseDaCauda.DE_PE) {
+				continue;
+			}
+			narizes++;
+			comONariz += narizPosto(pl) ? 1 : 0;
+			comONarizAntes += narizPosto(QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem,
+					Set.of(QuedasNaMetropole.Regra.BURACOS_DO_NARIZ))) ? 1 : 0;
+		}
+		System.out.printf(Locale.ROOT, "[medida] o nariz na cratera: %d mergulhos do nariz cravado, o nariz posto em %d; a prova (só o buraco de sempre), em %d%n",
+				narizes, comONariz, comONarizAntes);
+		assertTrue(comONariz > comONarizAntes, "a prova: os buracos de perto não puseram mais nariz que o de sempre");
+		assertTrue(comONariz >= NARIZES_NA_CRATERA * narizes, "o nariz na cratera em " + comONariz + " de " + narizes);
 	}
 
 	// ============================================================================================== 6. a cauda
@@ -1512,11 +1887,15 @@ class QuedasNaMetropoleTest {
 			PoseDaCauda posta = pl.medidas().cauda();
 			poses.computeIfAbsent(plano + "->" + posta, k -> new int[1])[0]++;
 			if (posta == PoseDaCauda.PRESA) {
+				// a PRESA (a integração, 10/10/2026): os 3 apoios da pose a até 0,05 da laje (o vão medido nas guardas: o plano, 5.5, teste 6),
+				// a seção da cauda no leito do plano, e o desenho dela encostado na laje do prédio (o contrato, oContratoDoAviaoNaCidade: o chão
+				// do lote é o desenho cortado)
 				presas++;
 				List<Carro> cauda = caudaPosta(pl);
-				double vao = apoiosNaLaje(pl, cauda, 0);
-				if (Double.isNaN(vao) || vao > QuedasNaMetropole.APOIO_NA_LAJE + 1e-9) {
-					p.add(pl.queda() + ": a cauda presa sem os 3 apoios a até 0,05 da laje (" + vao + ")");
+				double vao = pl.medidas().apoiosDaCauda();
+				boolean noLeito = cauda.stream().anyMatch(c -> pl.queda().cauda().noLeito(c.mestreX(), c.mestreZ()));
+				if (Double.isNaN(vao) || vao > QuedasNaMetropole.APOIO_NA_LAJE + 1e-9 || !noLeito) {
+					p.add(pl.queda() + ": a cauda presa sem os 3 apoios a até 0,05 da laje (" + vao + ") ou fora do leito (" + noLeito + ")");
 				} else {
 					maior = Math.max(maior, vao);
 				}
@@ -1557,16 +1936,13 @@ class QuedasNaMetropoleTest {
 		int[] dePe = porPose.getOrDefault(PoseDaCauda.DE_PE, new int[2]);
 		assertTrue(dePe[1] >= CAUDAS_DE_PE * dePe[0], String.format(Locale.ROOT, "a de pé posta em %d de %d (a trava: %.0f%%)", dePe[1], dePe[0],
 				CAUDAS_DE_PE * 100));
-		// a PRESA: sem a parte b (o desenho dos prédios sem o corte), o alto cortado tem o telhado de pé, e nenhuma acha a laje; a pendência
-		// fica explícita aqui: com a parte b juntada, as presas aparecem e a marca sai (o teste reprova a marca que sobrou)
-		if (presas == 0) {
-			assertTrue(PRESA_ESPERA_A_PARTE_B, "nenhuma cauda presa, e a pendência da parte b foi tirada");
-		} else {
-			assertFalse(PRESA_ESPERA_A_PARTE_B, "a cauda presa apareceu (" + presas + "): tire a pendência PRESA_ESPERA_A_PARTE_B");
-		}
+		// a PRESA no mundo 11: as do plano com o leito (a contagem e as provas, pelos mundos 11, 22 e 33, no aCaudaPresaNoLeito)
 		if (umaPresa != null) {
-			// a prova da presa: a laje um quarto de bloco abaixo, os apoios não encostam
-			assertTrue(Double.isNaN(apoiosNaLaje(daPresa, umaPresa, -0.25)), "a prova da laje");
+			// a prova da presa: a laje um quarto de bloco abaixo (o chão da conta), o grupo da cauda presa flutua (o contrato pega)
+			QuedasNaMetropole.Plano comAPresa = daPresa;
+			List<Carro> grupoDaPresa = umaPresa;
+			assertTrue(noChao(comAPresa, -0.25).stream().anyMatch(x -> x.contains("flutua") && grupoDaPresa.stream().anyMatch(c -> x.startsWith(nome(comAPresa,
+					c)))), "a prova da laje");
 		}
 		// a prova dos 3 apoios (roda sempre, sem a presa): as caudas postas no chão contra o chão de verdade (o do contrato) seguram pelos 3
 		// apoios, e com a laje deslocada um quarto de bloco para baixo (o desenho no ar) não seguram
@@ -1585,6 +1961,62 @@ class QuedasNaMetropoleTest {
 	}
 
 	/**
+	 * A CAUDA PRESA NO LEITO (a integração, 10/10/2026; o plano, 3.9: a cauda presa "pelos 3 pontos de baixo na laje que ficou"), nos mundos
+	 * 11, 22 e 33 (no mundo 11, o plano pede a presa com o leito em poucas quedas): as quedas em que o plano pede a cauda presa, com o leito
+	 * (o eixo do voo atravessa o corpo do prédio com a laje de todo andar, e a parte b desce o corte até ela), o avião da cidade de cada
+	 * uma, e quantas ficam presas (a trava, PRESAS_POSTAS), cada uma com os 3 apoios da pose a até 0,05 da laje e no leito. A prova: as
+	 * mesmas quedas com a cauda presa pela conta de antes (a Regra CAUDA_NO_LEITO desligada: o meio da passagem da linha pelo lote, sem o
+	 * leito) põem menos presas. ⛑ Antes da integração, nenhuma presa: sem o corte, o telhado de pé; com o corte e sem o leito, o topo de
+	 * paredes, de aço para fora e de lajes de andares diferentes, e o eixo ao lado do lote em 7 dos 19 prédios do mundo 11.
+	 */
+	@Test
+	void aCaudaPresaNoLeito() {
+		int pedidas = 0;
+		int presas = 0;
+		int presasAntes = 0;
+		List<String> p = new ArrayList<>();
+		List<Double> vaos = new ArrayList<>();
+		for (long sal : MUNDOS_DA_PRESA) {
+			DevilsDenCarros.esquecerOMundo();
+			Rodovias r = sal == SAL ? mundo : mundo(sal, true);
+			long c = sal == SAL ? cores : Avioes.mundo(r);
+			for (Povoado m : metropoles(r)) {
+				PlantaDaMetropole pl = r.plantaDaMetropole(m);
+				QuedaNaMetropole.Plano q = pl.queda();
+				if (q == null || q.cauda().pose() != PoseDaCauda.PRESA || Double.isNaN(q.cauda().x())) {
+					continue;
+				}
+				pedidas++;
+				QuedasNaMetropole.Plano a = QuedasNaMetropole.calcular(pl, r, c);
+				if (a.medidas().cauda() == PoseDaCauda.PRESA) {
+					presas++;
+					double vao = a.medidas().apoiosDaCauda();
+					vaos.add(vao);
+					boolean noLeito = false;
+					for (QuedasNaMetropole.Posta po : a.medidas().onde()) {
+						noLeito |= po.papel() == Papel.CAUDA && q.cauda().noLeito((int) Math.floor(po.x()), (int) Math.floor(po.z()));
+					}
+					if (Double.isNaN(vao) || vao > QuedasNaMetropole.APOIO_NA_LAJE + 1e-9 || !noLeito) {
+						p.add(q + ": a cauda presa com o vão dos 3 apoios " + vao + " ou fora do leito (" + noLeito + ")");
+					}
+				}
+				QuedasNaMetropole.Plano antes = QuedasNaMetropole.calcular(pl, r, c, QuedasNaMetropole::ordem, Set.of(QuedasNaMetropole.Regra.CAUDA_NO_LEITO));
+				presasAntes += antes.medidas().cauda() == PoseDaCauda.PRESA ? 1 : 0;
+			}
+		}
+		DevilsDenCarros.esquecerOMundo();
+		System.out.printf(Locale.ROOT, "[medida] a cauda presa no leito (os mundos 11, 22 e 33): %d quedas pedem a presa com o leito, %d presas (os vãos dos 3 "
+				+ "apoios %s); a prova (a conta de antes, sem o leito), %d presas%n", pedidas, presas, vaos, presasAntes);
+		semProblemas("a cauda presa", p);
+		assertTrue(presas > 0 && presas >= PRESAS_POSTAS * pedidas, String.format(Locale.ROOT, "a cauda presa em %d de %d (a trava: %.0f%%)", presas, pedidas,
+				PRESAS_POSTAS * 100));
+		assertTrue(presasAntes < presas, "a prova: a conta de antes pôs tantas presas quanto o leito (" + presasAntes + ")");
+	}
+
+	/** Os mundos da contagem da cauda presa (o 11 é o dos outros testes). */
+	static final long[] MUNDOS_DA_PRESA = {11, 22, 33};
+
+	/**
 	 * A TRAVA da cauda (10/10/2026, o medido na segunda revisão, sem a parte b: a seção da cauda em 54 de 89 rasantes, 61%, e a de pé posta
 	 * em 7 das 38 quedas que o plano pede de pé, 18%; na primeira revisão, 43 de 89 e 5 de 38: a cauda atrás de toda seção da fuselagem
 	 * posta, também pela avenida, achou mais lugar; o alvo do plano é toda queda com a cauda, a de pé em 45% delas: ⚠ a diferença é
@@ -1593,8 +2025,11 @@ class QuedasNaMetropoleTest {
 	 */
 	static final double CAUDAS_POSTAS = 0.55;
 	static final double CAUDAS_DE_PE = 0.15;
-	/** ⚠ A PENDÊNCIA DA PARTE B: sem o corte no desenho, nenhuma cauda presa acha a laje. Juntada a parte b, as presas aparecem: tire isto. */
-	static final boolean PRESA_ESPERA_A_PARTE_B = true;
+	/**
+	 * A TRAVA da cauda presa (a integração, 10/10/2026, o medido com o corte da parte b e o leito do plano): a fração mínima das quedas que o
+	 * plano pede com a cauda presa em que ela fica presa. Trava contra a volta para trás; o alvo do plano é toda presa pedida.
+	 */
+	static final double PRESAS_POSTAS = 0.5;
 
 	/** Os grupos da cauda postos no chão (os Carros de cada grupo rígido com a seção da CAUDA, a Posta "chao"). */
 	static List<List<Carro>> caudasNoChao(QuedasNaMetropole.Plano pl) {
@@ -1670,30 +2105,6 @@ class QuedasNaMetropoleTest {
 			}
 		}
 		return l;
-	}
-
-	/** Os 3 apoios no desenho contra a laje do prédio (o desenho dele pelo Rodovias: o bloco sólido mais alto) mais 'subir'. */
-	static double apoiosNaLaje(QuedasNaMetropole.Plano pl, List<Carro> cauda, double subir) {
-		PlantaDaMetropole planta = planta(pl);
-		Predio predio = pl.queda().corte(pl.queda().cauda().predio()).predio();
-		Volume desenho = mundo.volume(predio, planta.explosoes());
-		ChaoDosAvioes laje = new ChaoDosAvioes(0) {
-			@Override
-			int[] coluna(int x, int z) {
-				if (!predio.contem(x, z)) {
-					return null;
-				}
-				int y = ChaoDaMetropole.topoDoDesenho(predio, desenho, x, z, Integer.MAX_VALUE);
-				return y == Integer.MIN_VALUE ? null : new int[] {y, y};
-			}
-
-			@Override
-			public double altura(double x, double z) {
-				int[] c = this.coluna((int) Math.floor(x), (int) Math.floor(z));
-				return c == null ? -4096 : c[1] + 1 + subir;
-			}
-		};
-		return QuedasNaMetropole.apoiosNaLaje(cauda, laje);
 	}
 
 	// ============================================================================================== 7. os jogados

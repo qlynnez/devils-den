@@ -218,6 +218,15 @@ public final class QuedasNaMetropole {
 	static final int CAUDA_TENTATIVAS = 3;
 	static final int CAUDA_COM_PROFUNDORES = 1;
 	/**
+	 * Os BURACOS DO NARIZ na cratera do mergulho: {a fração do raio da cratera à frente de D, de través em blocos}; o primeiro é o de sempre
+	 * (o do ermo, a 0,45). ⛑ 10/10/2026, a integração: a cratera da cidade é a tigela em degraus de 1 bloco das Ruínas (no ermo, o buraco do
+	 * nariz tem o fundo plano), e em 2 dos 13 narizes cravados do mundo 11 nenhuma das 50 poses do nariz encostava (o "chão mole": a face de
+	 * baixo sobre dois degraus); ⚑ proposta do agente: os de perto, um pouco mais para dentro, para fora e de lado.
+	 */
+	static final double[][] BURACOS_DO_NARIZ = {{0.45, 0}, {0.3, 0}, {0.6, 0}, {0.45, -1.5}, {0.45, 1.5}};
+	/** Os lugares da cauda presa no leito do plano a partir do meio dele: {ao longo do rumo, de través} (blocos; a integração, 10/10/2026). */
+	static final double[][] PASSOS_NO_LEITO = {{0, 0}, {-1.5, 0}, {1.5, 0}, {0, -1}, {0, 1}};
+	/**
 	 * As vezes que a saída tenta o destroçado (o do aeroporto e do ermo tenta 3: VEZES_DO_DESTROCADO). ⛑ 10/10/2026, o perfil da sonda: a
 	 * saída custava um terço da conta e quase nunca cabia (o chão picado da cidade): uma vez, e depois só as peças.
 	 */
@@ -322,9 +331,15 @@ public final class QuedasNaMetropole {
 	 * seção da fuselagem posta, também pela avenida; desligada, o sorteio cru de 0,75 a 0,9 no partido), NARIZ_NA_FRENTE (nenhum tonel na
 	 * frente do meio do nariz posto além da FOLGA_DO_NARIZ; o pedaço do nariz seção a seção segue o recuo do nariz, e o fim de cada pedaço
 	 * sai das seções postas; desligada, a conta de antes) e MERGULHO_NA_CIDADE (o caiu do céu tenta D e a meia cratera depois do lugar à
-	 * frente dela; o nariz cravado sem a exigência do resto antes de só as peças; desligada, a conta de antes).
+	 * frente dela; o nariz cravado sem a exigência do resto antes de só as peças; desligada, a conta de antes). Desde a integração do M4A2h
+	 * (10/10/2026): CAUDA_NO_LEITO (a cauda presa no leito do plano, onde a parte b desce o corte até a laje; desligada, a conta de antes: o
+	 * meio da passagem da linha pelo lote, que pode nem cruzar o lote) e LAJE_NA_BEIRA (o chão conta a laje solta de asfalto rachado da
+	 * beira do núcleo, QuedaNaMetropole.Plano.lajeSolta, meio bloco acima do topo; desligada, o topo só, e a peça deitada em cima dela entra
+	 * meio bloco nela: a prova do contrato) e BURACOS_DO_NARIZ (o nariz cravado tenta os buracos de perto na cratera, BURACOS_DO_NARIZ;
+	 * desligada, só o de sempre, e 2 dos 13 narizes do mundo 11 caem em só as peças).
 	 */
-	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE }
+	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ }
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -577,7 +592,7 @@ public final class QuedasNaMetropole {
 		long t0 = System.nanoTime();
 		Map<String, Double> tempos = new TreeMap<>();
 		QuedaNaMetropole.Plano q = planta.queda();
-		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r);
+		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r, !desligadas.contains(Regra.LAJE_NA_BEIRA));
 		long t = marcar(tempos, "chao", t0);
 		Aeroportos.Sitio sitio = r.aeroportos().aeroportos().sitio(planta.metropole());
 		boolean internacional = FamiliasInternacionais.JATO_LARGO.equals(q.familia())
@@ -1668,10 +1683,25 @@ public final class QuedasNaMetropole {
 			double[] a = co.entrada();
 			double[] b = co.saida();
 			double[] rv = this.q.rumoDoVoo();
-			for (int vez = 0; vez < vezes; vez++) {
-				double t = 0.5 + (this.qq.nextDouble() - 0.5) * 0.6;
-				double x = a[0] + (b[0] - a[0]) * t;
-				double z = a[1] + (b[1] - a[1]) * t;
+			QuedaNaMetropole.Cauda leito = this.q.cauda();
+			boolean noLeito = !Double.isNaN(leito.x()) && this.liga(Regra.CAUDA_NO_LEITO);
+			int lugares = noLeito ? Math.max(vezes, PASSOS_NO_LEITO.length) : vezes;
+			for (int vez = 0; vez < lugares; vez++) {
+				double x;
+				double z;
+				if (noLeito) {
+					// O LEITO DO PLANO (a integração, 10/10/2026: a parte b desce o corte até a laje ali): o meio dele e, nas outras vezes, um
+					// pouco para a frente, para trás ou de lado (PASSOS_NO_LEITO: ao longo do rumo e de través); ⛑ antes, o meio da passagem da
+					// linha pelo lote, que em 7 dos 19 prédios nem cruza o lote (o eixo passa ao lado), e o topo do corte de paredes, aço e lajes
+					// de andares diferentes
+					double[] passo = PASSOS_NO_LEITO[vez % PASSOS_NO_LEITO.length];
+					x = leito.x() + leito.rumoX() * passo[0] - leito.rumoZ() * passo[1];
+					z = leito.z() + leito.rumoZ() * passo[0] + leito.rumoX() * passo[1];
+				} else {
+					double t = 0.5 + (this.qq.nextDouble() - 0.5) * 0.6;
+					x = a[0] + (b[0] - a[0]) * t;
+					z = a[1] + (b[1] - a[1]) * t;
+				}
 				if (!co.predio().contem((int) Math.floor(x), (int) Math.floor(z))) {
 					continue;
 				}
@@ -1684,7 +1714,11 @@ public final class QuedasNaMetropole {
 				if (posta == null) {
 					continue;
 				}
-				double vao = apoiosNaLaje(this.carrosDoLote(antes), CenasDosAvioes.chao(this.m, this.ctx));
+				// OS 3 APOIOS DA POSE a até APOIO_NA_LAJE da laje (o plano, 5.5, teste 6; ⛑ 10/10/2026, a integração: o desenho da cauda de
+				// barriga encosta na laje numa linha, a da barriga do cone, e a casca dos pontos do desenho a até 0,05 não tinha área nem segurava
+				// o meio do grupo em nenhuma das tentativas da sonda, com a pose pelos 3 apoios das guardas a 0,00 da laje: o apoiosNaLaje do
+				// desenho fica para a cauda de pé do chão)
+				double vao = this.vaoDaPresa <= APOIO_NA_LAJE ? this.vaoDaPresa : Double.NaN;
 				if (Double.isNaN(vao)) {
 					// sem os 3 apoios no desenho: tira do lote e tenta o próximo
 					this.m.recusa("metropole_cauda_presa_sem_3_apoios");
@@ -1699,6 +1733,9 @@ public final class QuedasNaMetropole {
 			}
 			return null;
 		}
+
+		/** O maior vão dos 3 apoios da pose da última cauda presa deitada (PoseNosApoios.Resultado.vao: as guardas contra a laje). */
+		double vaoDaPresa = Double.NaN;
 
 		/** Os Carros do lote do índice 'desde' em diante. */
 		List<Carro> carrosDoLote(int desde) {
@@ -1724,6 +1761,7 @@ public final class QuedasNaMetropole {
 				this.m.recusa("metropole_cauda_presa_sem_apoio");
 				return null;
 			}
+			this.vaoDaPresa = r.vao();
 			Montagem.Pose pose = CenasDosAvioes.encostar(this.m, fx, cauda, r.pose(), ac, this.ctx);
 			if (pose == null) {
 				this.m.recusa("metropole_cauda_presa_no_chao_mole");
@@ -2013,7 +2051,7 @@ public final class QuedasNaMetropole {
 			if (cravado) {
 				this.jeito = "cravado";
 				double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
-				posto = CenasDasQuedas.cravado(this.m, fx, this.lugarDoMergulho(true, fogo, RESTO_DO_CRAVADO), this.ctx);
+				posto = this.cravadoNosBuracos(fx, fogo, RESTO_DO_CRAVADO);
 			} else {
 				this.jeito = "cauda_de_pe";
 				int lugares = this.liga(Regra.MERGULHO_NA_CIDADE) ? PRINCIPAIS_DA_CAUDA.length : 1;
@@ -2039,13 +2077,36 @@ public final class QuedasNaMetropole {
 		 * cratera, o meio da metade da frente, com a fundura dela), a superfície da base e a fração do resto que o nariz cravado pede.
 		 */
 		CenasDasQuedas.Lugar lugarDoMergulho(boolean cravado, double[] principal, double resto) {
+			return this.lugarDoMergulho(cravado, principal, resto, BURACOS_DO_NARIZ[0]);
+		}
+
+		/**
+		 * O NARIZ CRAVADO nos BURACOS da cratera (BURACOS_DO_NARIZ: o do ermo, a 0,45 do raio à frente de D, e, sem lugar ali, os de perto;
+		 * a integração, 10/10/2026): o primeiro que cabe. Devolve se pôs.
+		 */
+		boolean cravadoNosBuracos(Ficha fx, double[] fogo, double resto) {
+			for (double[] b : BURACOS_DO_NARIZ) {
+				if (CenasDasQuedas.cravado(this.m, fx, this.lugarDoMergulho(true, fogo, resto, b), this.ctx)) {
+					return true;
+				}
+				if (!this.liga(Regra.BURACOS_DO_NARIZ)) {
+					return false;
+				}
+			}
+			return false;
+		}
+
+		/** O lugar do mergulho com o buraco do nariz em 'buraco' ({a fração do raio da cratera à frente de D, de través em blocos}). */
+		CenasDasQuedas.Lugar lugarDoMergulho(boolean cravado, double[] principal, double resto, double[] buraco) {
 			double[] d = this.q.planejado();
 			double[] r = this.q.rumoDoVoo();
 			double cr = this.q.cratera();
 			double campo = Math.max(20, this.q.campoDoMergulho());
 			double raioDoFogo = this.q.fogo().tem() ? this.q.fogo().raio() : 0;
 			List<QuedasDoMundo.Ponto> pontos = new ArrayList<>();
-			pontos.add(new QuedasDoMundo.Ponto(d[0] + r[0] * cr * 0.45, d[1] + r[1] * cr * 0.45, QuedasDoMundo.Impacto.BURACO, cr * 0.5, cr * 0.3, 3));
+			double bx = d[0] + r[0] * cr * buraco[0] - r[1] * buraco[1];
+			double bz = d[1] + r[1] * cr * buraco[0] + r[0] * buraco[1];
+			pontos.add(new QuedasDoMundo.Ponto(bx, bz, QuedasDoMundo.Impacto.BURACO, cr * 0.5, cr * 0.3, 3));
 			pontos.addAll(this.q.pontos());
 			QuedaNaMetropole.Plano qp = this.q;
 			return new CenasDasQuedas.Lugar() {
@@ -2107,7 +2168,7 @@ public final class QuedasNaMetropole {
 			double[] d = this.q.planejado();
 			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
 			this.pedidas = this.fi.partes.size();
-			if (!CenasDasQuedas.cravado(this.m, this.ficha(d[0], d[1]), this.lugarDoMergulho(true, fogo, 0), this.ctx)) {
+			if (!this.cravadoNosBuracos(this.ficha(d[0], d[1]), fogo, 0)) {
 				return false;
 			}
 			this.jeito = CRAVADO_SEM_O_RESTO;

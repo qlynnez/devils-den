@@ -805,7 +805,8 @@ a bloco.
 - **O avião:** a família (o jato largo 40%, o médio 30%, o turbo-hélice 20%, o regional 10%; na cidade com aeroporto, metade das quedas
   tem a mistura de famílias do aeroporto e o destroço do lado dele, a ±60° do rumo da cerca), a variante (os tonéis, o comprimento e a
   meia envergadura dos modelos do Carros: a `FaixaDoAviao`, que dá a silhueta de cada lâmina, a fuselagem, o motor, a asa e a deriva,
-  com o miolo e a casca), a força e o fogo (80%).
+  com o miolo e a casca; desde a integração, também onde cada lâmina e o tonel da asa ficam atrás da ponta do nariz, por variante, tirados
+  do desenho), a força e o fogo (80%; o centro, desde a integração, nunca mais perto de S que a ponta do nariz até o tonel da asa).
 - **O jeito e o caminho:** pela avenida (35%), pela grade (45%) ou o mergulho (20%). Até 48 lugares por jeito, cada um com os seus
   sorteios (o lugar k é o mesmo se o k − 1 não serve); sem lugar no jeito sorteado, os outros (a crítica, 3). Na segunda metade das
   tentativas, o deslize encolhe e o rumo da grade fica livre. O destroço principal planejado D fica a 0,15 a 0,65 do raio, num
@@ -834,7 +835,9 @@ a bloco.
   quando o lugar é aceito, antes de sair: o Arquiteto, a sinalização e os carros seguem juntos.
 - **A varredura:** o desenho CRU dos prédios do caminho (`Arquiteto.desenhoCru`: o mesmo desenho de antes do estrago; o `projetar`
   chama a mesma função, e os 300 desenhos do hash de antes não mudaram), sem o vidro, contra a silhueta arrastada pela linha (o avião
-  rígido: a asa chega 0,45 do comprimento depois do nariz, o motor 0,40, a deriva 0,88). As asas quebram pela resistência de cada uma,
+  rígido: a asa, o motor e a deriva chegam cada um no lugar dele atrás da ponta do nariz, o da variante, tirado do desenho; ⛑ até a
+  integração, 0,45, 0,40 e 0,88 do comprimento em toda família, e a asa e o motor do jato largo de 4 e 5 tonéis ficavam ~9 blocos na
+  frente dos do desenho). As asas quebram pela resistência de cada uma,
   os motores saem (no prédio que os arrancou, com 6 blocos de miolo do motor somados nele, por lado; ou, o que chega preso ao chão, de
   20 a 60 depois de T), a raiz da asa quebra em T em metade das quedas pela grade; a força se gasta SÓ NO CHÃO, de T em diante (o atrito
   e os blocos: o miolo custa 2, a casca 1), e o avião para em S (em D, ou antes). ⛑ Até a segunda revisão (10/10/2026), o miolo do motor
@@ -847,9 +850,11 @@ a bloco.
   fenda da asa separa o prédio e ele cai. O plano o classifica como D (`Corte.separado`), e o `em(...)` tira o lote inteiro do fundo da
   fenda para cima (o que a fenda separou; o entulho vai para o monte do arrasado); o núcleo, os montes e os lugares das peças seguem a
   classe. Com armação (a torre, o edifício, o sobrado, o esqueleto), os andares de cima ficam presos no aço e a fachada mostra a fenda:
-  fica E. O parque e o estacionamento não têm o que cair. A silhueta (o dono): no primeiro rasgo elegível (até 6 andares, com armação,
-  uma asa perdida e a outra inteira), sorteada em 90% das quedas que têm um (era 66% até o motor sair no prédio: os rasgos caíram), ~20%
-  de todas; quando nenhuma asa quebrou antes, uma quebra forçada antes do prédio. **O lote aberto** (o parque, o estacionamento; a
+  fica E. O parque e o estacionamento não têm o que cair. A silhueta (o dono): num rasgo elegível (até 6 andares, com armação, uma asa
+  perdida e a outra inteira), sorteada em 90% das quedas que têm um (era 66% até o motor sair no prédio: os rasgos caíram), ~20% de
+  todas; quando nenhuma asa quebrou antes, uma quebra forçada antes do prédio. Desde a integração (10/10/2026), entre os elegíveis vale o
+  de maior NOTA, a SILHUETA LEGÍVEL (abaixo, "A integração"): de frente e com a deriva inteira debaixo do telhado, só de frente, os outros;
+  a quebra forçada também vale quando o rasgo de asas inteiras tem a nota maior. **O lote aberto** (o parque, o estacionamento; a
   revisão, 10/10/2026): onde a faixa da fuselagem
   passa no chão (de T a S, a até o raio + 1), ele é arrasado, golpeado ou não, e o avião parado nele parou no aberto, nunca a parada no
   prédio (não há térreo nem fachada para desabar sobre o nariz). Antes, o parque em que a força acabou nas árvores virava a parada, e o
@@ -896,17 +901,18 @@ postes → a Construcao (os prédios já cortados) → o ObrasDaQueda → o Mobi
 | o degradê (as fichas dos prédios em volta do rasgo) | a planta | o plano (a, feito) | o passo 6 do `PlantaDaMetropole.de` | — |
 | as explosões tiradas da faixa | a planta | o plano (a, feito) | o passo 6 | — |
 | o prédio golpeado: o corte, a fuligem, o vidro, o alto desligado, o núcleo vazio, o balanço | dentro do lote golpeado | o Arquiteto (b) | o desenho (`Rodovias.volume`), posto pela Construcao | `corte`, `faixa`, `em`, `nucleo` |
-| o bairro queimado: os telhados, as plumas, o vidro | os prédios sem golpe a até o bairro | o Arquiteto (b), com o sorteio próprio (1670 a 1679) | o desenho | `noBairro`, `fogo` |
+| o bairro queimado: os telhados, as plumas, o vidro | os prédios a até o bairro, com golpe ou não (⛑ a integração, 10/10/2026: o plano, 3.5, dizia "sem corte"; vale o código da parte b, abaixo, "A integração") | o Arquiteto (b), com o sorteio próprio (1670 a 1679) | o desenho | `noBairro`, `fogo` |
 | o monte dentro do lote | só no lote com golpe | o Arquiteto (b) | o desenho | `monte(x, z)`, a mesma função do lado de fora |
-| o núcleo: o sulco, a bacia, a cratera, os riscos, a terra empurrada, o asfalto rachado, o rastro do combustível; a coluna inteira (limpa acima, enche abaixo, o topo pela conta) | as colunas do núcleo (a rua, a calçada, o canteiro e a zona do arrasado dos lotes) | o ObrasDaQueda (c), com o laço próprio (a crítica, 16: sem o `limparAcima` nem o `derrubar`) | no `Estrada.place`, depois da Construcao e antes do Mobiliario | `nucleo`, `marca`, `base`, `topo` |
+| o núcleo: o sulco, a bacia, a cratera, os riscos, a terra empurrada, o asfalto rachado, o rastro do combustível; a coluna inteira (limpa acima, enche abaixo, o topo pela conta); desde a integração, a laje solta de asfalto rachado da beira, em cima do topo | as colunas do núcleo (a rua, a calçada, o canteiro e a zona do arrasado dos lotes) | o ObrasDaQueda (c), com o laço próprio (a crítica, 16: sem o `limparAcima` nem o `derrubar`) | no `Estrada.place`, depois da Construcao e antes do Mobiliario | `nucleo`, `marca`, `base`, `topo`, `lajeSolta` |
 | o monte fora dos lotes | a rua, a calçada, o canteiro (nunca a praça, as reservas nem além do raio − 24) | o ObrasDaQueda (c) | o mesmo passo | `monte(x, z)` |
-| o chão queimado fora do núcleo | as colunas abertas para o céu fora dos lotes de pé, a até o raio do fogo | o ObrasDaQueda (c), na altura da conta, nunca a do heightmap (a crítica, 8) | o mesmo passo | `noFogo`, `base` |
+| o chão queimado fora do núcleo | as colunas abertas para o céu fora dos prédios de pé, a até o raio do fogo: o chão, o lote aberto, a zona do arrasado e o quintal aberto do lote de pé (lido do desenho do prédio); nunca a calçada nem o canteiro (⛑ a integração, 10/10/2026: a linha dizia "fora dos lotes de pé", e o quintal queima desde a segunda revisão da parte c) | o ObrasDaQueda (c), na altura da conta, nunca a do heightmap (a crítica, 8) | o mesmo passo | `noFogo`, `base`, `noArrasado`, `alcanceDoFogo` e o desenho do lote |
 | o poste de luz: não nasce, o estado forçado, o caído para fora do núcleo | as ruas | os postes do `Estrada.place` (c) | o passo dos postes, antes da Construcao | `estadoDoPoste`, `apagaPoste` (a pegada inteira: o pé, o braço, o caído; a parte a decide, desde a segunda revisão) |
 | o semáforo, a placa, o abrigo, o bicicletário; a faixa de pedestre não pintada no núcleo | as ruas | a `Sinalizacao.daMetropole` (c), posta pelo Mobiliario | o Mobiliario | `estadoDoObjeto`, `nucleo`, `zona` |
 | a árvore do canteiro: sai inteira, o toco | o canteiro | o `canteiro` do `Estrada.place` (c) | o passo das ruas | `estadoDoObjeto(ARVORE, ...)` |
 | os carros de antes: saem os que encostam no núcleo, num monte, no voo baixo ou na asa baixa | as ruas, as vagas, a frente dos prédios, a calçada | o Estacionar e o NaCalcada (d) | os ganchos | `engole` |
 | os carros jogados e os queimados | onde o `lugarDePeca` deixa | o Estacionar (d, o sal 0xCA77_0019) | os ganchos, depois do avião | `lugarDePeca`, `noFogo` |
-| o avião: as seções, as peças do chão, os miúdos, os destroços do ar, a cauda (presa no prédio B) | onde o `lugarDePeca` deixa; a cauda presa, na laje do Volume cortado | o QuedasNaMetropole (d, os sais 0xCA77_0018 e 001A) | os ganchos, no laço dos aviões | `toque`, `parada`, `eixo`, `destrocos`, `cauda`, `pontos`, `lugarDePeca` |
+| o leito da cauda presa: a laje do andar de baixo do corte, sem nada em cima | as colunas do leito do plano no prédio da cauda presa (`Cauda.noLeito`) | o Arquiteto (b) | o desenho | `cauda` (o leito: desde a integração) |
+| o avião: as seções, as peças do chão, os miúdos, os destroços do ar, a cauda (presa no prédio B) | onde o `lugarDePeca` deixa; a cauda presa, no leito do plano, na laje do Volume cortado | o QuedasNaMetropole (d, os sais 0xCA77_0018 e 001A) | os ganchos, no laço dos aviões | `toque`, `parada`, `eixo`, `destrocos`, `cauda`, `pontos`, `lugarDePeca`, `lajeSolta` |
 | o fogo no chão do mod Carros | ninguém: a cena da cidade fica fora, como a do acidente (o chão queimado é do ObrasDaQueda) | — | — | — |
 
 #### Os prédios cortados (M4A2h-b)
@@ -1032,7 +1038,8 @@ que lê mal, para a foto no jogo (a parte e):
 - **a silhueta do dono** (a parte a escolhe o prédio: o primeiro rasgo elegível) fica no prédio de até 6 andares, e a deriva do jato largo
   (11,3 acima do eixo) passa do telhado quando o eixo está a mais de ~12 do piso: o contorno do avião aparece (a fenda da asa, o furo da
   fuselagem, a fenda da deriva), mas sem o telhado em cima da deriva; e pela avenida o avião bate na fachada quase de raspão (4 a 12° da
-  avenida), e o desenho sai esticado. Fica para a integração decidir com as fotos (a escolha é da parte a);
+  avenida), e o desenho sai esticado. Fica para a integração decidir com as fotos (a escolha é da parte a; ⛑ decidido na integração,
+  10/10/2026: a escolha pela nota, abaixo, "A integração");
 - **o fogo em toda janela** do prédio no centro do fogo (90%) fica denso de perto, um risco preto acima de cada janela; a face cortada
   não tem mais a listra por andar (a revisão), mas a torre de 9 da prévia 08 ainda mostra uma linha preta de ~6 blocos num andar (uma
   das queimas que chegam à laje; de qual delas, não separei).
@@ -1069,7 +1076,8 @@ números que não são do plano são proposta do agente.
 - **O chão queimado fora do núcleo** (a crítica, 8; refeito na revisão de 10/10/2026): as colunas a até o raio do fogo (o `noFogo`, com
   a beira pelo ruído), longe da praça e dentro do chão aplainado, abertas para o céu fora dos prédios de pé, na altura da conta e nunca a
   do heightmap (a linha da tabela do contrato, acima, diz "fora dos lotes de pé": o quintal aberto do lote de pé queima desde a segunda
-  revisão, e a linha fica para a integração acertar). QUEM QUEIMA E O TOM SAEM DA CONTA (`ObrasDaQueda.queimada`, a faixa QUEIMAR com o
+  revisão, e a linha fica para a integração acertar; ⛑ acertada na integração, 10/10/2026). QUEM QUEIMA E O TOM SAEM DA CONTA
+  (`ObrasDaQueda.queimada`, a faixa QUEIMAR com o
   tom), nunca do formato do bloco:
   - **nos lotes**, no piso, o que não está de pé: o lote aberto (o parque, o estacionamento, o muro), a zona do arrasado
     (`Plano.noArrasado`: o corte da parte b leva tudo do piso para cima) e, no lote de pé, o QUINTAL ABERTO (`quintalAberto`, lido do
@@ -1127,7 +1135,8 @@ números que não são do plano são proposta do agente.
   inteiro sem fogo: os riscos contornando os lotes).
 - **O que ficou de fora:** a laje de asfalto rachado solta na borda do núcleo (o plano, 4.5, "15 a 30%, só na borda"): toda coluna da beira
   é lugar de peça do mod Carros (o `lugarDePeca`), e o plano pede só bloco inteiro onde o Carros põe peça (3.6); a laje em cima do topo
-  deixaria a peça meio bloco enterrada. Fica para a integração com a parte d decidir. A laje da calçada e a do canteiro não queimam, e a
+  deixaria a peça meio bloco enterrada. Fica para a integração com a parte d decidir (⛑ decidido na integração, 10/10/2026: a laje entra,
+  e o chão do mod Carros a conta como a laje da rua; abaixo, "A integração"). A laje da calçada e a do canteiro não queimam, e a
   pista em rampa fica no asfalto rachado (não há laje queimada: bloco novo, pergunta ao dono). Na conta, 91 das 1.343 ruas no fogo das
   500 quedas são pretas (6.255 colunas da pista) e 1.252 rachadas (93.576): o asfalto rachado tem o tom do asfalto de antes (a média
   60 a 61 de cinza), e no bioma comum a pista no fogo fica como estava (só a faixa pintada some); só no arenoso e no empoeirado ela
@@ -1184,6 +1193,81 @@ com o quintal claro dos dois lados** (o quintal aberto deixou de ler o desenho d
 do caído do poste dependendo da ordem dos chunks** (o queimar voltou a respeitar a peça da estrada: o `aOrdemDosChunks`); **a areia da idade em
 retângulos de 8 cortados no eixo, ou o rastro em retângulo** (o `aIdadeEORastroSemPadrao`); **o pilar de madeira do prédio do lado
 sumindo** (o escritor voltou a chamar o `limparAcima` ou o `derrubar`: o `oEscritorSoMexeNaColuna`).
+
+#### A integração (M4A2h, 10/10/2026: as partes a, b, c e d juntas)
+As partes b, c e d correram em paralelo sobre a parte a e foram juntadas sem o build inteiro. A integração rodou o build com tudo junto,
+achou a causa de cada teste que caiu entre as partes e decidiu as pendências que cruzavam as partes, cada uma pela medida; as escolhas
+que o dono vê nas fotos ficam como ⚑ proposta do agente. As do avião (o mod Carros) estão no [[13-os-avioes]], "A integração do M4A2h".
+
+O que caiu juntando, e a causa:
+- **O desenho da obra e o do jogo** (`ObrasDaQuedaTest`, 273 lotes diferentes): o teste da parte c desenhava o lote sem o corte da parte b
+  (o `Arquiteto.projetar` sem o `NaQueda`), e o jogo, pelo `Rodovias.volume`, desenha com ele. O teste passou a desenhar com o
+  `Arquiteto.naQueda` da planta, como o jogo.
+- **O pilar de madeira encostado no núcleo** (`aOrdemDosChunks`): o pior caso da parte c (o tronco do lote no núcleo, que o laço próprio
+  não pode derrubar para fora dele) sumiu do desenho do jogo: a parte b esvazia o núcleo do arrasado (o núcleo vazio), e no desenho
+  cortado nenhum tronco fica nele. O pior caso agora sai do desenho sem o corte (o que prova o laço próprio), e o teste confere que o
+  desenho cortado deixa 0 troncos no núcleo.
+- **A memória dos testes das Ruínas** (o build inteiro caiu por falta de memória): o `ObrasDaQuedaTest` guardava os 5 mundos dele até o
+  fim da JVM dos testes (512 MB), e com os desenhos cortados da parte b ao lado não cabia. Os mundos saem no fim da classe (`@AfterAll`).
+
+As decisões (a medida de cada uma):
+- **A silhueta legível** (a pendência da parte b; a escolha é do plano, `Regra.SILHUETA_LEGIVEL`): o plano escolhia o primeiro rasgo
+  elegível, e a silhueta saía onde não se lê: a deriva do jato largo (11,3 acima do eixo) passando do telhado, ou, pela avenida, o
+  avião batendo de raspão na fachada (4 a 12°), o desenho esticado. Agora cada elegível tem uma NOTA: 2, de frente (o eixo entra a até
+  45° da normal da fachada, `ANGULO_DA_SILHUETA`, pelo `anguloDaEntrada`) e com a deriva inteira debaixo do telhado (com 1 de folga,
+  `FOLGA_DA_DERIVA`, pela lâmina da deriva da `FaixaDoAviao`); 1, só de frente; 0, os outros. Vale o de maior nota (no empate, o
+  primeiro), e a quebra forçada (nenhuma asa quebrada antes) também vale quando o rasgo de asas inteiras tem a nota maior. Medido nas 609
+  quedas: a silhueta em 126 (20,7%; o dono pede ~20%): de frente com a deriva debaixo do telhado 12, só de frente 60, de raspão (ou o eixo
+  ao lado do lote) 54; o ângulo da entrada, 11° na mediana (p90 42°). A prova (a escolha de antes, 120 quedas): 2 com a nota menor que a
+  de outro elegível. ⚑ Proposta do agente: a nota prefere, não exige. Como regra dura, a silhueta cairia a 12 das 609 (2%, as de frente
+  com a deriva debaixo do telhado) ou a ~12% (só de frente): pela avenida o rumo corre ao longo das fachadas, e o de frente quase não
+  existe. A prévia das fachadas (olhada pelo agente na integração, 10/10/2026) mostra o porquê: a silhueta do edifício de 6 pela avenida
+  (a primeira das prévias, de raspão) sai como um furo no alto, com o aço para fora, e não se lê como um avião. As fotos decidem (a parte
+  e).
+- **O bairro queimado** (o texto contra o código): o plano, 3.5, diz "os prédios a até o raio dele, sem corte"; o código da parte b
+  queima o bairro em todo prédio a até o raio, com golpe ou não. Vale o código: o golpeado no bairro fica mais perto do fogo que o
+  vizinho de pé, e sem o bairro o telhado de telha dele ficaria inteiro ao lado dos vizinhos sem telhado. Medido: 1.733 dos 6.395
+  golpeados das 500 quedas ficam no bairro, 46 deles com telha no desenho de antes do corte. O "sem corte" do plano fica lido como
+  "também os sem corte"; a linha do contrato, acima, diz "com golpe ou não".
+- **A linha do contrato do chão queimado** (a parte c): "fora dos prédios de pé", com o quintal aberto do lote de pé, como a conta faz
+  desde a segunda revisão dela.
+- **A tabela da `FaixaDoAviao`** (a trava de coerência da parte d): o topo da deriva do jato médio, 7,33 (o desenho; era 7,93), o
+  comprimento de toda variante até a ponta da deriva (o do jato largo era o da fuselagem até o fim do cone, 55, 61,5 e 68: agora 58,3,
+  64,8 e 71,3), e, por variante, a asa, o motor, a deriva e o tonel da asa atrás da ponta do nariz e o grupo da cauda (o comprimento e a
+  meia largura), no lugar das frações de toda família. A varredura arrasta cada lâmina pelo lugar dela (a asa e o motor do jato largo de
+  4 e 5 tonéis ficavam ~7 a 9 blocos na frente dos do desenho). O hash dos 500 primeiros planos mudou (0x3DCEB016F0A3AD67).
+- **O centro do fogo** (`Regra.FOGO_ATRAS_DO_NARIZ`): o plano sorteava o centro de 0,8 a 0,95 de T a S sem saber do avião, e o tonel da
+  asa do mod Carros (que fica na ponta do nariz até o tonel atrás do nariz, com o nariz até S) passava de meio raio do centro em ~metade
+  das quedas com fogo. Agora o centro nunca fica mais perto de S que a ponta do nariz até o tonel da variante (e nunca antes de T). Medido:
+  401 rasantes com fogo, 254 com o centro puxado para trás, nenhum até T (o deslize mais curto que a ponta até o tonel); a prova (o sorteio de antes, 60 quedas), 36 com o centro
+  na frente do que o tonel alcança. No mod Carros, o tonel a até meio raio do centro em 25 de 37 (antes, 17 de 38).
+- **A laje solta da beira** (a pendência da parte c, 4.5 do plano: "15 a 30%, só na borda"): entra. O plano diz onde (`lajeSolta`: a
+  coluna da beira do núcleo que era rua, com o topo no asfalto, sem a terra jogada; a fração da queda sorteada de 15 a 30%,
+  `LAJE_NA_BEIRA`, pelo ruído da coluna; `Regra.LAJE_SOLTA`), a parte c escreve a laje de asfalto rachado em cima do topo
+  (`Material.LAJE_RACHADA`), e o chão do mod Carros (`ChaoDaMetropole`) a conta como a laje da rua: o chão meio bloco acima, a peça
+  deita nela e o miúdo não vai nela. Medido: 5.133 das 22.326 colunas da beira no asfalto com a laje (23,0%), nenhuma da obra fora do
+  plano (`oTopoEUmSo`); no mod Carros, 20 objetos deitados nela, em 18 quedas, e a prova (o chão sem ela) deixa 1 entrar meio bloco
+  nela. ⚑ Proposta do agente: a laje entra (o plano a pedia) e o Carros a conta, em vez de tirá-la de toda coluna onde ele pode pôr peça.
+- **O leito da cauda presa** (a parte b, `RegraDoCorte.LEITO_DA_CAUDA`; o plano, `Cauda.noLeito`): nenhuma cauda presa aparecia com o
+  corte (0 de 19 pedidas: o topo do alto cortado é de paredes, de aço para fora e de lajes de andares diferentes). O plano escolhe o
+  prédio da presa só com o LEITO (o eixo do voo cruza o corpo do prédio de 3 a 8 andares, antes de T, com a laje de todo andar debaixo do
+  grupo da cauda da variante e 2 de folga), e a parte b desce o corte até a laje do andar de baixo nas colunas do leito (sem o aço para
+  fora; o entulho que cai nele sai no fim, e a laje só se fecha onde tem apoio embaixo). Medido: 3 prédios nas 500 quedas, 401 colunas
+  do leito, 391 planas e firmes (97,5%); a prova (sem o leito), 227 (56,6%). ⚠ A presa fica rara: a cauda das 609 quedas, de pé 267,
+  deitada 338 e presa 4 (antes, presa 88, quase todas sem lugar para a cauda): o "O que o dono decide" do [[13-os-avioes]].
+- **O chão da parte c debaixo do avião e a altura dos montes:** o chão do mod Carros (`ChaoDaMetropole`) lê o mesmo plano que a obra
+  (o `topo`, o `monte`, a `lajeSolta`); o `oChaoDaParteC` (no mod Carros, novo) o confere contra o `ObrasDaQueda.doChunk`: nas 30
+  primeiras quedas do mundo 11, as 30.525 colunas do núcleo na mesma altura (o topo, e a laje meio bloco acima), e nas 20.461 colunas de
+  monte o obstáculo do Carros nunca abaixo do monte da obra (na mesma altura em 3.029; acima no resto, o de sobra: a coluna proibida
+  fica alta). As provas: o chão do Carros sem a laje solta, 342 colunas do núcleo diferentes da obra; e 18.343 montes acima da rua debaixo
+  deles (o chão sem o monte ficaria abaixo dele).
+- **Os postes e o mobiliário da parte c com os carros de antes** (o `NoPoste` e o `NaCalcada`): o `oMobiliarioDaParteC` (no mod Carros,
+  novo) confere os veículos que o Estacionar põe nos chunks de 20 quedas (4.240) contra os postes no estado que a parte c escreve (o
+  `estadoDoPoste`: o caído forçado, o virado para fora do núcleo, o que não nasce): nenhum numa peça de baixo de um poste (o pé, o toco, o
+  caído deitado), nem sem o filtro único; e os 163 carros batidos no poste, todos num poste que a queda deixa batido (o
+  `NoPoste.batidoDePe`). A prova: pela regra de antes (o `NoPoste.conferir` sem perguntar à queda) e com o filtro, 13 batidos num poste
+  que a queda derruba, apaga ou deixa no toco, em 40 quedas. O semáforo, a placa e o abrigo entram nas reservas da Frota pela mesma
+  `Sinalizacao` que o Mobiliario escreve (a da planta com a queda): o estado forçado de cada um é o mesmo objeto.
 
 ## Medido
 
@@ -1416,7 +1500,7 @@ primeira (o chão cru pelo teto das células, o lote aberto arrasado, a chave li
 | o E sem armação, o arrasado da asa (a crítica, 1; a segunda revisão) | 428 prédios nas 609 quedas (a casa, a lojinha, a igreja, o muro); nenhum só a asa golpeado sem armação fora do lote aberto, e o `em(...)` tira os quatro cantos do lote no fundo e no alto da fenda. A prova: sem a regra (`ASA_SEPARA`), o só a asa sem armação fica de pé |
 | os postes da rua (o plano, 3.7; a segunda revisão) | perto das 40 quedas guardadas, 12.866 postes: 109 não nascem, 160 mudados pela queda (o inteiro: 15 caídos, 13 sumidos, 36 tocos; 10 caídos virados para fora do núcleo); nenhum que nasce com o pé, o braço ou o caído no núcleo ou num monte, e a mesma resposta duas vezes. A prova: só a coluna do pé (`PEGADA_DO_POSTE` desligada) deixa o braço ou o caído no núcleo ou num monte |
 | a mesma queda em qualquer ordem | 8 quedas iguais com as cidades pedidas na ordem inversa, noutra instância; o índice por chunk igual à conta em 525.056 colunas de 2.051 chunks |
-| a conta igual em toda máquina | nenhum seno, cosseno, arco ou potência do Math nas duas classes; o hash dos 500 primeiros planos fixo no teste (0x81597FAAD8C3BE7C desde a segunda revisão: o motor no prédio, o arrasado da asa e a silhueta recalibrada; era 0x9C78E9801E65EB70) |
+| a conta igual em toda máquina | nenhum seno, cosseno, arco ou potência do Math nas duas classes; o hash dos 500 primeiros planos fixo no teste (0x81597FAAD8C3BE7C desde a segunda revisão: o motor no prédio, o arrasado da asa e a silhueta recalibrada; era 0x9C78E9801E65EB70; ⛑ desde a integração, 0x3DCEB016F0A3AD67: a tabela da faixa pelo desenho, a silhueta legível, o fogo atrás do nariz, o leito da cauda e a laje solta, abaixo) |
 | a variedade | os jeitos: avenida 226, grade 269, mergulho 114; as famílias: o jato largo 217, o médio 186, o turbo-hélice 144, o regional 62; D num cruzamento de avenidas 275, de avenida com rua 284, num parque ou estacionamento 50; nos 495 rasantes, o avião parou em D em 72% e dentro de um prédio em 10% (os 48, todos pela grade: pela avenida o deslize corre na rua; eram 57 antes do lote aberto e 51 antes do motor sair no prédio); a cauda de pé 267, deitada 254, presa num prédio 88; o rumo da grade sempre de 20 a 70° das linhas. A prova: o jeito fixo reprova |
 | a silhueta (o dono: "em poucas quedas") | em 125 das 609 (20,5%), sorteada em 562 (a chance de 0,9 nas que têm o rasgo elegível). Com o motor saindo no prédio, os rasgos caíram e, com a chance de antes (0,66), a silhueta ficava em 90 (14,8%): recalibrada |
 | o caminho (só medida) | a tentativa que achou, a 2ª na mediana (p90 a 11ª, a pior a 88ª, já noutro jeito); o voo de E a T, 357 na mediana (p10 156, p90 531, o maior 694); o deslize de T a S, 136 (p90 194, o maior 249; 0 no mergulho); da borda do círculo ao primeiro prédio golpeado, 191 (p10 89, p90 283); os golpeados por tipo, nas 609: edifício 3.527, torre 1.495, sobrado 1.093, loja 528, esqueleto 427, casa 218, farmácia 151, conveniência 109, parque 72, escola 60, estacionamento 50, hospital 46, shopping 43, mercado 37, igreja 34, muro 30, delegacia 28; alguma torre golpeada em 500 das 609 (menos golpeados que na primeira revisão: o motor que saiu não corta mais) |
@@ -1439,6 +1523,17 @@ através); e o título dizia "D , parou". Na segunda revisão (10/10/2026), a pr
 motor que saiu num prédio num círculo cheio; olhadas de novo uma grade do largo e uma do turbo-hélice, uma avenida e um mergulho: os
 motores saem nos primeiros prédios golpeados à altura deles, bem antes de T (por isso quase não sobram os riscos dos motores no chão),
 e o arrasado da asa aparece nas casas e lojinhas da beira da faixa.
+
+### A queda juntada (a integração do M4A2h, 10/10/2026, na conta; sem rodada no jogo)
+As partes a, b, c e d juntas, no build inteiro (o que mudou e por quê: "A integração", acima). Os números da parte a que a integração
+mudou (o resto da tabela acima segue igual, conferido na mesma rodada); os do avião, no [[13-os-avioes]], "A integração do M4A2h".
+
+| o quê | medida |
+|---|---|
+| o plano (QuedaNaMetropoleTest, as 609 quedas dos 5 mundos) | a silhueta em 126 (20,7%; sorteada em 562), de frente com a deriva debaixo do telhado 12, só de frente 60, de raspão 54 (a prova da nota: a escolha de antes, em 120 quedas, 2 com a nota menor que a de outro elegível); onde parou: na rua 519, num parque 30, num estacionamento 16, num lote de prédio 44 (a parada no prédio; eram 48); a cauda de pé 267, deitada 338, presa 4 (eram 254 e 88: a presa só com o leito); o fogo em 495, o centro puxado para trás do tonel em 254 de 401 rasantes com fogo; os motores, 944 soltos num prédio, algum num prédio em 479 dos 495 rasantes; o arrasado da asa em 408 prédios; o hash dos 500 primeiros planos 0x3DCEB016F0A3AD67; o custo, o caminho 1,2 ms e o plano 52 ms na mediana (p90 105), no pior (o menor de 3) 17,9 e 150 ms, contra os tetos de 50 e 300 |
+| os prédios cortados (CorteDaQuedaTest, 500 quedas, 6.395 golpeados) | nada solto (0 peças), nada pendurado (0 blocos em balanço, 0 colunas finas, 0 paredes sozinhas), nenhum baú no ar, o golpe no ar em 12 (0,2%); o leito da cauda presa em 3 prédios, 391 de 401 colunas planas e firmes (a prova, 227); o bairro queimado em 1.733 golpeados (46 com telha) |
+| a obra (ObrasDaQuedaTest, 500 quedas) | o topo é um só: 491.208 colunas do núcleo, todas com o topo do plano; a laje solta em 5.133 das 22.326 beiras no asfalto (23,0%), nenhuma fora do plano; o desenho dos testes igual ao do jogo (o cortado) em 1.425 de 1.425 lotes (a prova, o lote seguinte: 1.425 diferentes); o pilar de madeira, no desenho sem o corte, 2.301 troncos a 1 do núcleo em 58 quedas, e no cortado 0 no núcleo; o chão queimado, 248.368 de 433.392 colunas no fogo (o lote arrasado 29.284, o quintal aberto 29.014, a calçada e o canteiro 0); a ordem dos chunks, 21.134 colunas iguais em 1.349 chunks; nada de pé no núcleo nem nos montes (160.262 postes, 249.097 objetos); a conta do chunk, 0,05 ms na mediana; as provas, as mesmas da tabela da parte c, todas pegando |
+| o avião (QuedasNaMetropoleTest, o mundo 11, 115 quedas) | o contrato com os prédios cortados e o chão da parte c: 2.532 objetos, nada flutua nem entra no chão, nenhuma célula dentro de prédio de pé; o chão da parte c (`oChaoDaParteC`) e os postes dela (`oMobiliarioDaParteC`) conferidos, acima (o resto no [[13-os-avioes]]) |
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -1544,6 +1639,14 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
 - **A cidade da queda com o avião parado num parque sem nada no chão:** a regra do lote aberto (`LOTE_ABERTO`); o `aApiDoPlanoEInteira`
   confere S.
 - **Uma explosão da cidade dentro do rasgo:** o filtro das explosões (o plano tira as que encostam na faixa ou no núcleo) não rodou.
+- **A silhueta do avião com a deriva acima do telhado, ou esticada de raspão, havendo outro rasgo de frente:** a escolha voltou a ser o
+  primeiro elegível (`SILHUETA_LEGIVEL`); o `aSilhuetaDoDono` confere que a silhueta tem a maior nota dos elegíveis.
+- **O tonel da asa do avião longe do fogo, com o fogo à frente do nariz:** o centro do fogo voltou a ser sorteado sem a variante
+  (`FOGO_ATRAS_DO_NARIZ`); o `oFogoAtrasDoNariz` pega.
+- **A cauda presa no ar, num topo de paredes e aço, ou nenhuma presa:** o leito do plano (`Cauda.noLeito`) e o corte da parte b
+  (`LEITO_DA_CAUDA`) desencontraram; o `CorteDaQuedaTest.oLeitoDaCaudaPresa` confere a laje plana e firme nas colunas do leito.
+- **A peça meio bloco dentro da laje solta da beira do núcleo, ou a laje fora do plano:** a obra escreveu a laje onde o plano não diz
+  (`ObrasDaQuedaTest.oTopoEUmSo`) ou o chão do mod Carros deixou de contá-la (o `oChaoDaParteC` do mod Carros).
 
 ## O que conferir antes de mexer
 

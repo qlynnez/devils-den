@@ -26,6 +26,11 @@ Comece aqui:
 - "como é feito um avião (as seções, a montagem, o dono de cada célula, o desenho), como acrescento uma família, como vejo cada
   família (o jato médio, o intermunicipal, o nacional, o internacional), e como os aviões ficam nos aeroportos, nas quedas fora deles e
   nas pistas de terra?" → [[13-os-avioes]].
+- "a cidade tem a queda de avião?" (1 em cada 20 metrópoles, pelo dado da semente dela; a chave "todas" do mundo de teste; o
+  `/dd metropole quedas`) → [[08-cidades-e-estradas]], "A queda de avião dentro da metrópole (M4A2h)";
+- "por que o avião parou ali?" (o caminho, a força gasta só no chão, S; os prédios cortados por classe; e, no mod Carros, a ordem da
+  cidade: o nariz até S, cada pedaço atrás do de antes, a cauda atrás da fuselagem) → [[08-cidades-e-estradas]], "O plano da queda", e
+  [[13-os-avioes]], "O avião e os carros da queda na metrópole".
 - "onde ficam os galpões de carga e as estações de passageiros, e quantos trens e maquinários cada lugar tem?" → [[10-a-ferrovia]].
 - "onde ficam os trens e as máquinas, e como ficam no trilho (ou descarrilados)?" → [[09-os-carros]] e [[10-a-ferrovia]].
 - "onde ficam os trens parados do metrô, e como cabem no túnel?" → [[11-o-metro]] (o vagão: [[09-os-carros]]).
@@ -91,6 +96,11 @@ Comece aqui:
   as quantidades do dono (~1 queda a cada ~170 km² no ermo, a metade das pistas de terra; o build inteiro passa e a junção foi medida),
   esperando as fotos de novo, no mundo novo teste_m4v. Ver [[12-os-aeroportos]] e
   [[13-os-avioes]], "A integração do M4A2f e g".
+- **M4A2h (a queda de avião dentro das metrópoles, 1 em 20) feito na conta em 10/10/2026, nas partes a (o plano), b (os prédios
+  cortados), c (o chão, os postes e o mobiliário) e d (o avião e os carros), e juntado na integração do mesmo dia** (o build inteiro
+  passa; as decisões que cruzavam as partes, medidas: a silhueta legível, o centro do fogo atrás do nariz, o leito da cauda presa, a laje
+  solta da beira, a tabela da faixa pelo desenho): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
+  metrópole (M4A2h)", e [[13-os-avioes]], "O avião e os carros da queda na metrópole".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

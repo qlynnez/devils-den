@@ -96,6 +96,10 @@ public final class Arquiteto {
 				c.monte(v);
 			}
 			entulhoDentro(v, p.estado(), r);
+			if (c != null) {
+				// o leito da cauda presa limpo no fim (a integração do M4A2h): o monte e o entulho caem nas colunas abertas dele
+				c.limparOLeito(v);
+			}
 			consertarBombas(v);
 			if (guardadosNoFim) {
 				guardar(v, p);
@@ -1210,11 +1214,14 @@ public final class Arquiteto {
 	 * <li>ONDA_SEM_CORTE: a onda do vidro também nos prédios sem corte fora do bairro, a até ONDA[1] da linha (o naQueda; desligada: só o
 	 * corte e o bairro, e o vidro ao lado do deslize fica inteiro na queda sem fogo);</li>
 	 * <li>BEIRA_PELO_DESLIZE: a beira da fenda do arrasado que a linha pegou no voo segue pelo deslize, até onde o Plano.em arrasa o lote
-	 * (desligada: a beira acaba em T, e a fenda sobe ao lado do arrasado do deslize, um degrau de pé ao lado da coluna arrasada).</li>
+	 * (desligada: a beira acaba em T, e a fenda sobe ao lado do arrasado do deslize, um degrau de pé ao lado da coluna arrasada);</li>
+	 * <li>LEITO_DA_CAUDA (a integração do M4A2h, 10/10/2026): no prédio da cauda presa, o leito do plano desce até a laje do andar de baixo
+	 * do corte, sem nada em cima (desligada: o topo do corte fica de paredes, de aço para fora e de lajes de andares diferentes, e a cauda
+	 * presa não acha os 3 apoios).</li>
 	 * </ul>
 	 */
 	public enum RegraDoCorte { CORTE_ANTES_DO_DESABAR, BALANCO, ALTO_DESLIGADO, SORTEIO_PROPRIO, NUCLEO_VAZIO, GUARDADOS_NO_FIM, FOGO_QUE_SOBE,
-		ASA_SO_CASCA, FENDA, VIDRO_NAO_APOIA, PASSO_DO_VIDRO, ABERTURA_NA_PAREDE, ONDA_SEM_CORTE, BEIRA_PELO_DESLIZE }
+		ASA_SO_CASCA, FENDA, VIDRO_NAO_APOIA, PASSO_DO_VIDRO, ABERTURA_NA_PAREDE, ONDA_SEM_CORTE, BEIRA_PELO_DESLIZE, LEITO_DA_CAUDA }
 
 	/**
 	 * O que a QUEDA DE AVIÃO DENTRO DA METRÓPOLE faz num prédio (M4A2h-b): o plano da queda, o corte do prédio (null: o prédio sem corte, no
@@ -1595,6 +1602,10 @@ public final class Arquiteto {
 			int[] quebraDaFenda = null;
 			if (co.classe() == QuedaNaMetropole.Classe.ALTO_CORTADO) {
 				this.bordaDoAlto(v, parte);
+				QuedaNaMetropole.Cauda ca = this.plano.cauda();
+				if (ca.pose() == QuedaNaMetropole.PoseDaCauda.PRESA && ca.predio() == this.p.semente() && this.liga(RegraDoCorte.LEITO_DA_CAUDA)) {
+					this.leitoDaCauda(v, parte, ca);
+				}
 			} else if (co.classe() == QuedaNaMetropole.Classe.ARRASADO && !co.separado() && this.p.andares() > ANDARES_DA_FENDA
 					&& this.liga(RegraDoCorte.FENDA)) {
 				// em todo jeito: no mergulho, em volta do disco do arrasado (⛑ 10/10/2026, a revisão: sem ela, o mergulho deixava a face
@@ -1685,6 +1696,81 @@ public final class Arquiteto {
 						}
 					}
 					this.cortadoEm[z * w + x] = c;
+				}
+			}
+		}
+
+		/**
+		 * O LEITO DA CAUDA PRESA (a integração do M4A2h, 10/10/2026; o plano, 3.9: a cauda presa "pelos 3 pontos de baixo na laje que ficou"):
+		 * no prédio da cauda presa, as colunas do leito do plano (QuedaNaMetropole.Cauda.noLeito) descem até a laje do andar logo abaixo do
+		 * corte mais baixo do leito (o piso de um andar: o y múltiplo da altura do andar); tudo acima dela sai, o aço também (sem o aço para
+		 * fora nem o ferro puxado: o cortadoEm fica logo acima da laje), e a laje fica. Sem isso, o topo do corte era de paredes, de vigas e
+		 * pilares de aço para fora e de lajes de andares diferentes (a linha desce pelo prédio), e nenhuma das 19 caudas presas do mundo 11
+		 * achava os 3 apoios (o QuedasNaMetropoleTest).
+		 */
+		void leitoDaCauda(Volume v, byte[] parte, QuedaNaMetropole.Cauda ca) {
+			int w = v.largura;
+			int h = v.altura;
+			int d = v.profundidade;
+			int menor = Integer.MAX_VALUE;
+			List<int[]> colunas = new ArrayList<>();
+			for (int x = 0; x < w; x++) {
+				for (int z = 0; z < d; z++) {
+					if (ca.noLeito(this.p.x0() + x, this.p.z0() + z)) {
+						colunas.add(new int[] {x, z});
+						int c = this.cortadoEm[z * w + x];
+						if (c >= 0) {
+							menor = Math.min(menor, c);
+						}
+					}
+				}
+			}
+			if (colunas.isEmpty() || menor == Integer.MAX_VALUE) {
+				return;
+			}
+			int nivel = Math.max(0, (menor - 1) / A * A);
+			for (int[] c : colunas) {
+				int x = c[0];
+				int z = c[1];
+				parte[(nivel * d + z) * w + x] = 0;
+				for (int y = nivel + 1; y < h; y++) {
+					if (v.em(x, y, z).solida()) {
+						parte[(y * d + z) * w + x] = 2;
+					}
+				}
+				this.cortadoEm[z * w + x] = nivel + 1;
+			}
+			this.leito = colunas;
+			this.nivelDoLeito = nivel;
+		}
+
+		/** As colunas do leito da cauda presa ({x, z} do desenho) e o y da laje dele; null sem o leito. */
+		List<int[]> leito;
+		int nivelDoLeito = -1;
+
+		/**
+		 * O LEITO LIMPO no fim (depois do monte do desabamento, do monte da queda e do entulho de dentro, que caem nas colunas abertas): nada
+		 * acima da laje, e a laje fechada onde tem o firme logo embaixo; o vão da escada e do poço (o ar embaixo) fica aberto, porque a laje
+		 * nele ficaria pendurada (⛑ a integração: tampar o vão deixava 1 bloco pendurado no CorteDaQuedaTest.nadaPendurado). Sem o leito, nada.
+		 */
+		void limparOLeito(Volume v) {
+			if (this.leito == null) {
+				return;
+			}
+			int n = this.nivelDoLeito;
+			for (int[] c : this.leito) {
+				for (int y = n + 1; y < v.altura; y++) {
+					if (v.em(c[0], y, c[1]) != Peca.AR && v.em(c[0], y, c[1]) != Peca.NADA) {
+						v.por(c[0], y, c[1], Peca.AR);
+					}
+				}
+				// a laje inteira onde ela tem o firme logo embaixo (o entulho que o desabar deixou no vão, o pedaço cortado); o vão da escada e do
+				// poço (o ar embaixo) fica: a laje nele ficaria pendurada (o Balanco já rodou)
+				Peca chao = v.em(c[0], n, c[1]);
+				boolean apoiada = n == 0 || v.em(c[0], n - 1, c[1]).solida();
+				if (apoiada && chao != Peca.LAJE && chao != Peca.LAJE_VIGA_X && chao != Peca.LAJE_VIGA_Z && chao != Peca.PISO && chao != Peca.PAREDE
+						&& chao != Peca.PAREDE_GASTA && chao != Peca.PILAR && chao != Peca.BASE && chao != Peca.FAIXA && chao != Peca.QUEIMADO) {
+					v.por(c[0], n, c[1], n == 0 ? Peca.PISO : Peca.LAJE);
 				}
 			}
 		}
