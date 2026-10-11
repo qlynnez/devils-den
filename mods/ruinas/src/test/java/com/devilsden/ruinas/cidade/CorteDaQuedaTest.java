@@ -971,7 +971,9 @@ class CorteDaQuedaTest {
 				+ "arrasados de mais de %d andares: %s os do voo que passam de T (a beira pelo deslize), %d com degrau de %d; a prova, a beira até T, %d "
 				+ "(%d colunas, o maior %d)%n", Balanco.ALTURA_DO_PEDACO, Arquiteto.ANDARES_DA_FENDA, t, comDegrau, peloDeslize, naProva, colunasNaProva,
 				maiorNaProva);
-		assertTrue(peloDeslize > 20, "poucos arrasados do voo que passam de T: " + peloDeslize);
+		// ⛑ 11/10/2026, a catástrofe: o arrasado do voo perto de T fica também na faixa larga (o impacto), e a fenda dele sobe da beira dela; a
+		// beira pelo deslize só muda o desenho em ~9 das 500 quedas (eram 44): o teto de baixo foi de 20 para 5
+		assertTrue(peloDeslize > 5, "poucos arrasados do voo que passam de T: " + peloDeslize);
 		assertEquals(0, comDegrau, "o degrau nos arrasados do voo que passam de T: " + exemplos);
 		porJeito.forEach((k, c) -> assertEquals(0, c[1], "o degrau ao lado do arrasado no " + k + ": " + t + exemplos));
 		assertTrue(naProva > 0, "com a beira até T nenhum degrau: o teste não prova nada");

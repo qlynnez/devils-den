@@ -1348,6 +1348,12 @@ public final class Arquiteto {
 	 * a 3 acima da quebra).
 	 */
 	static final int ANDARES_DA_FENDA = 4;
+	/**
+	 * As voltas do balanço com o desabar no prédio golpeado (até nada mais cair). ⛑ 11/10/2026, a catástrofe: com o degradê forte (o estado
+	 * mais baixo, o estrago maior antes do corte), 4 voltas deixavam a parede sozinha que o último desabar criava em 36 blocos de 674
+	 * golpeados (o CorteDaQuedaTest.nadaPendurado); com 8, o balanço chega ao fim.
+	 */
+	static final int VOLTAS_DO_BALANCO = 8;
 	static final double[] INCLINACAO = {0.5, 2.5};
 	static final double LARGURA_DA_QUEBRA = 6;
 	/**
@@ -1565,7 +1571,7 @@ public final class Arquiteto {
 			}
 			SplittableRandom q = this.sorteio(C_BALANCO);
 			boolean vidroApoia = !this.liga(RegraDoCorte.VIDRO_NAO_APOIA);
-			for (int volta = 0; volta < 4 && Balanco.aplicar(v, antes, q, vidroApoia) > 0; volta++) {
+			for (int volta = 0; volta < VOLTAS_DO_BALANCO && Balanco.aplicar(v, antes, q, vidroApoia) > 0; volta++) {
 				desabar(v, r);
 			}
 		}
@@ -1980,6 +1986,12 @@ public final class Arquiteto {
 							}
 						}
 					}
+					if (this.corte.pelaFaixa()) {
+						// o arrasado da FAIXA LARGA (a catástrofe, 11/10/2026): a fenda sobe a partir da beira dela (no mergulho, o disco irregular
+						// no lugar do redondo: a mesma zona do Plano.em)
+						double eFaixa = this.plano.foraDoArrasado(this.p, px, pz);
+						e = mergulho ? eFaixa : Math.min(e, eFaixa);
+					}
 					if (e <= 0) {
 						continue;
 					}
@@ -2112,7 +2124,11 @@ public final class Arquiteto {
 				return;
 			}
 			double longe = distanciaAoLote(this.p, f.x(), f.z());
-			boolean noFogo = longe <= f.raio() * 1.25;
+			// o fogo do tonel e as chamas espalhadas (a catástrofe, 11/10/2026: o Plano.chamas; sem elas, só o do tonel)
+			boolean noFogo = false;
+			for (double[] ch : this.plano.chamas()) {
+				noFogo |= distanciaAoLote(this.p, ch[0], ch[1]) <= ch[2] * 1.25;
+			}
 			if (!noFogo && !this.queda.bairro()) {
 				return;
 			}
@@ -2140,9 +2156,8 @@ public final class Arquiteto {
 				int wz = this.p.z0() + a[2];
 				double chance = chanceDoBairro;
 				if (this.plano.noFogo(wx, wz)) {
-					double dx = wx + 0.5 - f.x();
-					double dz = wz + 0.5 - f.z();
-					chance = Math.max(chance, PLUMA_PERTO - (PLUMA_PERTO - PLUMA_NA_BEIRA) * Math.min(1, Math.sqrt(dx * dx + dz * dz) / Math.max(1, f.raio())));
+					// pela chama mais perto (o fogo do tonel ou uma espalhada)
+					chance = Math.max(chance, PLUMA_PERTO - (PLUMA_PERTO - PLUMA_NA_BEIRA) * Math.min(1, this.plano.fogoEm(wx + 0.5, wz + 0.5)));
 				}
 				if (this.u(C_FULIGEM, wx, wy, wz) < chance) {
 					this.pluma(v, a);

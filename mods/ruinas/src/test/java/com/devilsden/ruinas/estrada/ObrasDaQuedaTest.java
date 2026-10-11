@@ -158,6 +158,8 @@ class ObrasDaQuedaTest {
 		long simuladaDiferente;
 		// a laje solta da beira (a integração): as colunas com ela, as da obra fora do plano, as beiras no asfalto
 		long lajesSoltas;
+		/** As lajes soltas do chão da faixa larga (a catástrofe, 11/10/2026: o asfalto arrancado em placas nos riscos da pista), à parte. */
+		long lajesDaFaixa;
 		long lajesForaDoPlano;
 		/** As colunas da beira do núcleo com o topo no asfalto rachado (a pista sem a marca queimada) e sem a terra jogada. */
 		long beirasNaPista;
@@ -183,6 +185,8 @@ class ObrasDaQuedaTest {
 		long fundoSobreRasa;
 		long abaixoDoTeto;
 		long crateraPertoDoMetro;
+		/** As colunas do chão da faixa larga que cavam (a valeta) a menos de 3 de uma linha do metrô (a catástrofe, 11/10/2026). */
+		long valetaPertoDoMetro;
 		long naReserva;
 		// 5. de pé no núcleo
 		long postes;
@@ -271,6 +275,7 @@ class ObrasDaQuedaTest {
 			this.topoDiferente += o.topoDiferente;
 			this.simuladaDiferente += o.simuladaDiferente;
 			this.lajesSoltas += o.lajesSoltas;
+			this.lajesDaFaixa += o.lajesDaFaixa;
 			this.lajesForaDoPlano += o.lajesForaDoPlano;
 			this.beirasNaPista += o.beirasNaPista;
 			somar(this.debaixoDaLaje, o.debaixoDaLaje);
@@ -292,6 +297,7 @@ class ObrasDaQuedaTest {
 			this.fundoSobreRasa += o.fundoSobreRasa;
 			this.abaixoDoTeto += o.abaixoDoTeto;
 			this.crateraPertoDoMetro += o.crateraPertoDoMetro;
+			this.valetaPertoDoMetro += o.valetaPertoDoMetro;
 			this.naReserva += o.naReserva;
 			this.postes += o.postes;
 			this.postesQueNascem += o.postesQueNascem;
@@ -533,15 +539,20 @@ class ObrasDaQuedaTest {
 			// o topo debaixo da laje, pelo material que a obra escreve (⛑ a revisão da integração, 11/10/2026: o rótulo dizia "beiras no
 			// asfalto" e contava toda beira da rua, a calçada e o queimado também; 63% das lajes ficavam fora do asfalto)
 			ObrasDaQueda.Material doTopo = c.faixas().get(1).material();
+			QuedaNaMetropole.Marca mk = q.marca(c.x(), c.z());
 			if (laje) {
-				md.lajesSoltas++;
+				// a laje do chão da faixa larga (a catástrofe) à parte da laje da beira (a fração da beira é a do plano)
+				if (mk.leque()) {
+					md.lajesDaFaixa++;
+				} else {
+					md.lajesSoltas++;
+				}
 				mais(md.debaixoDaLaje, doTopo.name().toLowerCase(Locale.ROOT));
 			}
 			if (c.faixas().stream().anyMatch(f -> f.material() == ObrasDaQueda.Material.LAJE_RACHADA) != laje) {
 				md.lajesForaDoPlano++;
 			}
-			QuedaNaMetropole.Marca mk = q.marca(c.x(), c.z());
-			if (mk.beira() && !mk.revirada() && mk.delta() == 0 && doTopo == ObrasDaQueda.Material.ASFALTO_RACHADO) {
+			if (!mk.leque() && mk.beira() && !mk.revirada() && mk.delta() == 0 && doTopo == ObrasDaQueda.Material.ASFALTO_RACHADO) {
 				md.beirasNaPista++;
 			}
 		}
@@ -574,8 +585,15 @@ class ObrasDaQuedaTest {
 					md.abaixoDoTeto++;
 				}
 			}
-			if (q.jeito() == Jeito.MERGULHO && metro != null && distanciaDasLinhas(metro, c.x(), c.z()) < 3) {
-				md.crateraPertoDoMetro++;
+			// a cratera (o núcleo de antes do mergulho); o chão da faixa larga (a catástrofe, a marca do leque) não é cratera, mas não cava perto
+			QuedaNaMetropole.Marca mc = q.marca(c.x(), c.z());
+			if (metro != null && distanciaDasLinhas(metro, c.x(), c.z()) < 3) {
+				if (q.jeito() == Jeito.MERGULHO && !mc.leque()) {
+					md.crateraPertoDoMetro++;
+				}
+				if (mc.leque() && mc.delta() < 0) {
+					md.valetaPertoDoMetro++;
+				}
 			}
 			if (emAlguma(reservas, c.x(), c.z())) {
 				md.naReserva++;
@@ -2031,10 +2049,10 @@ class ObrasDaQuedaTest {
 		// A LAJE SOLTA DA BEIRA (o plano, 4.5; a integração, 10/10/2026): só nas colunas do plano (o lajeSolta), na fração dele das beiras na
 		// pista (de 15 a 30% por queda), e SÓ EM CIMA DO ASFALTO RACHADO (⛑ a revisão da integração: 63% das lajes ficavam na calçada
 		// esmagada, no concreto queimado ou no chão)
-		long foraDoAsfalto = M.lajesSoltas - M.debaixoDaLaje.getOrDefault("asfalto_rachado", 0L);
+		long foraDoAsfalto = M.lajesSoltas + M.lajesDaFaixa - M.debaixoDaLaje.getOrDefault("asfalto_rachado", 0L);
 		System.out.printf(Locale.ROOT, "[medida] a laje solta da beira: %d colunas de %d beiras na pista (o topo no asfalto rachado; %.1f%%), %d da obra fora do "
-				+ "plano; o topo debaixo dela %s%n", M.lajesSoltas, M.beirasNaPista, 100.0 * M.lajesSoltas / Math.max(1, M.beirasNaPista), M.lajesForaDoPlano,
-				M.debaixoDaLaje);
+				+ "plano; a do chão da faixa larga, %d; o topo debaixo delas %s%n", M.lajesSoltas, M.beirasNaPista, 100.0 * M.lajesSoltas / Math.max(1,
+						M.beirasNaPista), M.lajesForaDoPlano, M.lajesDaFaixa, M.debaixoDaLaje);
 		assertEquals(0, M.lajesForaDoPlano, "a laje solta da obra fora das colunas do plano");
 		assertEquals(0, foraDoAsfalto, "a laje solta fora do asfalto rachado: " + M.debaixoDaLaje);
 		double fracao = (double) M.lajesSoltas / Math.max(1, M.beirasNaPista);
@@ -2107,9 +2125,11 @@ class ObrasDaQuedaTest {
 		// as provas da forma do núcleo (a parte c, 10/10/2026), cada regra desligada nas quedas em que ela conta: a base do lote pelo chão da
 		// planta (o degrau no chão do lote arrasado), as pontas do sulco abertas (o fundo de 2 encostando no canteiro da avenida) e a base da
 		// rua pelo chão da planta (o degrau na pista plana)
-		Medidas lote = degrausSem(Regra.PISO_DO_LOTE, M.comNucleoNoLote);
-		Medidas pontas = degrausSem(Regra.PONTAS_DO_SULCO, M.pelaAvenida);
-		Medidas asfalto = degrausSem(Regra.ASFALTO_DA_RUA, M.casos);
+		Medidas lote = degrausSem(M.comNucleoNoLote, Regra.PISO_DO_LOTE);
+		// as pontas abertas: sem a faixa larga também (a catástrofe, 11/10/2026: o chão do leque cerca as pontas do sulco, e o fundo de 2 não
+		// encosta mais no chão de fora; a regra segue valendo onde o leque não chega)
+		Medidas pontas = degrausSem(M.pelaAvenida, Regra.PONTAS_DO_SULCO, Regra.FAIXA_LARGA);
+		Medidas asfalto = degrausSem(M.casos, Regra.ASFALTO_DA_RUA);
 		System.out.printf(Locale.ROOT, "[medida] as provas da forma do núcleo (20 quedas cada): a base do lote pelo chão da planta, o degrau criado %s; as "
 				+ "pontas do sulco abertas (pela avenida), %s; a base da rua pelo chão da planta, %d de %d beiras na pista plana com degrau%n",
 				lote.degrauCriado, pontas.degrauCriado, asfalto.pistaPlanaComDegrau, asfalto.pistaPlana);
@@ -2119,11 +2139,11 @@ class ObrasDaQuedaTest {
 	}
 
 	/** Os degraus da beira do núcleo com a regra do plano desligada, nas 20 primeiras quedas da lista. */
-	static Medidas degrausSem(Regra regra, List<Caso> casos) {
+	static Medidas degrausSem(List<Caso> casos, Regra... regras) {
 		Medidas md = new Medidas();
 		for (Caso caso : casos.subList(0, Math.min(20, casos.size()))) {
 			Rodovias r = MUNDOS.get(caso.sal());
-			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(regra));
+			PlantaDaMetropole planta = planta(r, caso.m(), TODAS.sem(regras));
 			Plano q = planta.queda();
 			Map<Long, Coluna> nucleo = new HashMap<>();
 			Function<Predio, Volume> desenhos = volumes(planta);
@@ -2156,6 +2176,7 @@ class ObrasDaQuedaTest {
 		assertEquals(0, M.fundoSobreRasa, "o núcleo cava mais que 1 sobre a linha rasa");
 		assertEquals(0, M.abaixoDoTeto, "o núcleo no teto do túnel");
 		assertEquals(0, M.crateraPertoDoMetro, "a cratera perto do metrô");
+		assertEquals(0, M.valetaPertoDoMetro, "a valeta do chão da faixa larga perto do metrô");
 		assertEquals(0, M.naReserva, "o chão da queda nas reservas do metrô");
 		// a prova: a regra do fundo desligada (o sulco e a bacia com o fundo de 2 em cima do túnel raso)
 		long fundas = 0;
@@ -2509,7 +2530,9 @@ class ObrasDaQuedaTest {
 				+ "corridas ao longo do sulco, %.0f%% com o comprimento múltiplo de 8 (± 1); o rastro: %d colunas fora do fogo, %d queimadas; %d fatias, "
 				+ "%d cheias; %d pontas, %d desfiadas%n", M.candidatas, M.cobertas, 100.0 * M.cobertas / Math.max(1, M.candidatas), M.cobertasDoOutroLado,
 				M.corridas.size(), 100 * deOito, M.rastro, M.rastroQueimado, M.fatiasDoRastro, M.fatiasCheias, M.pontasDoRastro, M.pontasDesfiadas);
-		assertTrue(M.candidatas > 50_000 && M.corridas.size() > 500 && M.fatiasDoRastro > 500 && M.pontasDoRastro > 500, "pouca idade ou rastro");
+		// ⛑ 11/10/2026, a catástrofe: as chamas espalhadas pelo deslize queimam boa parte do sulco (o queimado no lugar da terra e da areia), e
+		// as corridas da idade caíram de 622 para ~290 nas 500 quedas: o teto de baixo delas foi de 500 para 200
+		assertTrue(M.candidatas > 50_000 && M.corridas.size() > 200 && M.fatiasDoRastro > 500 && M.pontasDoRastro > 500, "pouca idade ou rastro");
 		double cobertas = (double) M.cobertas / M.candidatas;
 		assertTrue(cobertas >= 0.15 && cobertas <= 0.45, "a idade fora de 20 a 40%: " + cobertas);
 		assertTrue(M.cobertasDoOutroLado > 0.03 * M.cobertas, "a idade cortada no eixo: " + M.cobertasDoOutroLado + " de " + M.cobertas);

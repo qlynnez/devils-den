@@ -432,6 +432,53 @@ class QuedasNaMetropoleTest {
 	static final long PROVA_DA_LAJE = 22;
 	static final int LAJES_DA_PROVA = 3;
 
+	/** As regras do avião na faixa larga (a catástrofe, 11/10/2026), desligadas juntas na prova. */
+	static final Set<QuedasNaMetropole.Regra> SEM_A_FAIXA = Set.of(QuedasNaMetropole.Regra.CAUDA_NA_FAIXA, QuedasNaMetropole.Regra.PEDACO_AO_LADO,
+			QuedasNaMetropole.Regra.ASAS_NA_FAIXA, QuedasNaMetropole.Regra.CAUDA_NA_CAMA);
+
+	/** {as caudas de pé postas nos rasantes que a pedem, os rasantes que a pedem, as seções das asas postas, os pedaços da fuselagem postos}. */
+	static int[] oAviaoNaFaixa(List<QuedasNaMetropole.Plano> planos) {
+		int[] n = new int[4];
+		for (QuedasNaMetropole.Plano pl : planos) {
+			QuedaNaMetropole.Plano q = pl.queda();
+			if (q.jeito() == QuedaNaMetropole.Jeito.MERGULHO) {
+				continue;
+			}
+			if (q.cauda().pose() == PoseDaCauda.DE_PE) {
+				n[1]++;
+				n[0] += pl.medidas().cauda() == PoseDaCauda.DE_PE ? 1 : 0;
+			}
+			for (QuedasNaMetropole.Posta p : pl.medidas().onde()) {
+				n[2] += "asa".equals(p.naCena()) ? 1 : 0;
+				n[3] += "fuselagem".equals(p.naCena()) || "nariz".equals(p.naCena()) || "tonel_da_asa".equals(p.naCena()) ? 1 : 0;
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * O AVIÃO NA FAIXA LARGA (a catástrofe, 11/10/2026; ⚑ proposta do agente): o plano das Ruínas abre o chão da largura do avião, e a cena
+	 * tenta ali o que não coube no sulco: a cauda de pé na CAMA do plano e ao lado do sulco, os pedaços da fuselagem escorregados para o lado,
+	 * as asas no impacto. Nos rasantes do mundo 11 com a chave: a cauda de pé em 35% ou mais dos que a pedem, e com as regras (SEM_A_FAIXA)
+	 * desligadas nas mesmas quedas (a prova), menos caudas de pé e menos asas.
+	 */
+	@Test
+	void oAviaoNaFaixaLarga() {
+		int[] com = oAviaoNaFaixa(PLANOS);
+		List<QuedasNaMetropole.Plano> sem = new ArrayList<>();
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (pl.queda().jeito() != QuedaNaMetropole.Jeito.MERGULHO) {
+				sem.add(QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem, SEM_A_FAIXA));
+			}
+		}
+		int[] semFaixa = oAviaoNaFaixa(sem);
+		System.out.printf(Locale.ROOT, "[medida] o avião na faixa larga (os rasantes do mundo %d): a cauda de pé em %d de %d que a pedem, %d seções das asas, "
+				+ "%d da fuselagem; sem as regras (a prova), a cauda de pé em %d, %d das asas, %d da fuselagem%n", SAL, com[0], com[1], com[2], com[3], semFaixa[0],
+				semFaixa[2], semFaixa[3]);
+		assertTrue(com[1] > 10 && com[0] >= 0.35 * com[1], "pouca cauda de pé: " + com[0] + " de " + com[1]);
+		assertTrue(semFaixa[0] < com[0] && semFaixa[2] < com[2], "a prova: sem as regras, a cauda de pé e as asas não caíram");
+	}
+
 	@Test
 	void oContratoDoAviaoNaCidade() {
 		List<String> p = new ArrayList<>();

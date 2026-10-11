@@ -466,36 +466,38 @@ public final class ObrasDaQueda {
 	 * as ruas fica no cruzamento, onde o Leito troca de rua.
 	 */
 	static int tomDaPista(Plano q, Trecho rua, Greide greide) {
-		QuedaNaMetropole.Fogo f = q.fogo();
 		// o pedaço da rua cujas colunas da pista podem estar no fogo: as estações a até o alcance mais a meia pista (a coluna da pista fica a
-		// até a meia pista da linha dela) e a folga de meio bloco, a corda do círculo em cada segmento do trecho
-		double r = q.alcanceDoFogo() + rua.via().meiaPista + 0.75;
+		// até a meia pista da linha dela) e a folga de meio bloco, a corda do círculo em cada segmento do trecho; desde a catástrofe
+		// (11/10/2026), o de cada chama (o fogo do tonel e as espalhadas: o Plano.alcancesDoFogo), juntos
 		double s0 = Double.MAX_VALUE;
 		double s1 = -Double.MAX_VALUE;
 		double[] xs = rua.xs();
 		double[] zs = rua.zs();
 		double[] ss = rua.s();
-		for (int i = 0; i + 1 < xs.length; i++) {
-			double ex = xs[i + 1] - xs[i];
-			double ez = zs[i + 1] - zs[i];
-			double len2 = ex * ex + ez * ez;
-			double fx = xs[i] - f.x();
-			double fz = zs[i] - f.z();
-			// |(xs, zs) + u e − c|² = r²: a u² + 2 b u + cc = 0
-			double b = fx * ex + fz * ez;
-			double cc = fx * fx + fz * fz - r * r;
-			double disc = b * b - len2 * cc;
-			if (len2 <= 0 || disc < 0) {
-				continue;
+		for (double[] f : q.alcancesDoFogo()) {
+			double r = f[2] + rua.via().meiaPista + 0.75;
+			for (int i = 0; i + 1 < xs.length; i++) {
+				double ex = xs[i + 1] - xs[i];
+				double ez = zs[i + 1] - zs[i];
+				double len2 = ex * ex + ez * ez;
+				double fx = xs[i] - f[0];
+				double fz = zs[i] - f[1];
+				// |(xs, zs) + u e − c|² = r²: a u² + 2 b u + cc = 0
+				double b = fx * ex + fz * ez;
+				double cc = fx * fx + fz * fz - r * r;
+				double disc = b * b - len2 * cc;
+				if (len2 <= 0 || disc < 0) {
+					continue;
+				}
+				double raiz = Math.sqrt(disc);
+				double u0 = Math.max(0, (-b - raiz) / len2);
+				double u1 = Math.min(1, (-b + raiz) / len2);
+				if (u0 > u1) {
+					continue;
+				}
+				s0 = Math.min(s0, ss[i] + u0 * (ss[i + 1] - ss[i]));
+				s1 = Math.max(s1, ss[i] + u1 * (ss[i + 1] - ss[i]));
 			}
-			double raiz = Math.sqrt(disc);
-			double u0 = Math.max(0, (-b - raiz) / len2);
-			double u1 = Math.min(1, (-b + raiz) / len2);
-			if (u0 > u1) {
-				continue;
-			}
-			s0 = Math.min(s0, ss[i] + u0 * (ss[i + 1] - ss[i]));
-			s1 = Math.max(s1, ss[i] + u1 * (ss[i + 1] - ss[i]));
 		}
 		if (s0 > s1) {
 			return RACHADO;
@@ -531,9 +533,16 @@ public final class ObrasDaQueda {
 				m = queimado ? Material.CHAO_QUEIMADO : Material.CHAO;
 			} else if (queimado) {
 				m = Material.CONCRETO_QUEIMADO;
+			} else if (mk.leque() && q.entulhoNaRua(x, z)) {
+				// o chão da faixa larga (a catástrofe, 11/10/2026): o entulho derramado na rua, em riscos no rumo
+				m = Material.ENTULHO;
 			} else {
 				m = l.faixa() == Leito.Faixa.PISTA ? Material.ASFALTO_RACHADO : Material.CALCADA;
 			}
+		} else if (mk.leque()) {
+			// o lote arrasado debaixo da faixa larga (a catástrofe): o entulho do prédio, com os riscos de concreto rachado no rumo; queimado, o
+			// concreto queimado
+			m = queimado ? Material.CONCRETO_QUEIMADO : q.concretoNoLote(x, z) ? Material.CONCRETO_RACHADO : Material.ENTULHO;
 		} else {
 			m = queimado ? Material.CHAO_QUEIMADO : Material.CHAO;
 		}

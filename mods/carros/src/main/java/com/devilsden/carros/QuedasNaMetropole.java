@@ -352,7 +352,24 @@ public final class QuedasNaMetropole {
 	 * antes: nenhuma, e a câmera da cauda dizia "a cena pôs null").
 	 */
 	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
-		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO, BURACO_ABERTO, PECA_APOIADA, POSTAS_DO_MERGULHO }
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO, BURACO_ABERTO, PECA_APOIADA, POSTAS_DO_MERGULHO, CAUDA_NA_FAIXA,
+		PEDACO_AO_LADO, ASAS_NA_FAIXA, CAUDA_NA_CAMA }
+
+	/**
+	 * O AVIÃO NA FAIXA LARGA (a catástrofe, 11/10/2026: o plano das Ruínas abre o chão da largura do avião, o impacto, a asa no deslize e o
+	 * leque; ⚑ proposta do agente): o que não coube no sulco tenta o chão plano ao lado dele (as Regras CAUDA_NA_FAIXA, PEDACO_AO_LADO e
+	 * ASAS_NA_FAIXA). A CAUDA DE PÉ tenta CAUDA_NA_FAIXA lugares de cada lado, alternando, a meia largura dela mais a beira do sulco de lado
+	 * (a cada CAUDA_PASSO_DE_LADO blocos mais longe), girada até GIRO_DA_CAUDA_NA_FAIXA; os PEDAÇOS da fuselagem, um de cada lado, ao lado
+	 * da beira do sulco (escorregaram para fora dele); as ASAS que não acharam lugar onde caíram, no IMPACTO (de ASA_NO_IMPACTO da meia
+	 * envergadura depois de T, de LADO_DA_ASA_NO_IMPACTO dela de lado, no lado dela). E a CAUDA DE PÉ tenta primeiro a CAMA DA CAUDA do plano
+	 * (QuedaNaMetropole.Plano.camaDaCauda: o chão raspado plano ao lado do sulco; CAUDA_NA_CAMA), no rumo do deslize, com os profundores e
+	 * depois sem eles.
+	 */
+	static final int CAUDA_NA_FAIXA = 6;
+	static final double CAUDA_PASSO_DE_LADO = 3;
+	static final double GIRO_DA_CAUDA_NA_FAIXA = 25;
+	static final double[] ASA_NO_IMPACTO = {0.1, 0.6};
+	static final double[] LADO_DA_ASA_NO_IMPACTO = {0.35, 0.75};
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -1317,11 +1334,17 @@ public final class QuedasNaMetropole {
 				}
 			}
 			double ateAFrente = frenteZ == Double.MAX_VALUE ? 0 : (c[2] - frenteZ) / 16.0;
-			for (int vez = 0; vez < Math.min(vezes, tentativas.length); vez++) {
-				double[] tentativa = tentativas[vez];
+			// a FAIXA LARGA (a catástrofe, PEDACO_AO_LADO): depois das tentativas no sulco, o pedaço escorregado para fora dele, um de cada lado
+			// (o lado sorteado primeiro), a beira do sulco e o raio da fuselagem de lado, pouco girado
+			int aoLado = vezes >= tentativas.length && this.liga(Regra.PEDACO_AO_LADO) && this.temFaixaLarga() ? 2 : 0;
+			double foraDoSulco = this.q.larguraDoSulco() / 2 + 1.5 + this.q.medidas().raio() + 0.5;
+			for (int vez = 0; vez < Math.min(vezes, tentativas.length) + aoLado; vez++) {
+				boolean deLado = vez >= Math.min(vezes, tentativas.length);
+				double[] tentativa = deLado ? new double[] {0, 0.3, 1} : tentativas[vez];
 				double uu = u + tentativa[0] * 4 / this.linha.comp;
 				float rg = (float) (this.linha.rumo() + giro * tentativa[1]);
-				double[] alvo = this.linha.ponto(uu, lado * tentativa[2]);
+				double ladoAqui = deLado ? (vez == Math.min(vezes, tentativas.length) ? 1 : -1) * (lado < 0 ? -1 : 1) * foraDoSulco : lado * tentativa[2];
+				double[] alvo = this.linha.ponto(uu, ladoAqui);
 				double[] fr = Trens.frente(rg);
 				double tx = frente ? alvo[0] - fr[0] * ateAFrente : alvo[0];
 				double tz = frente ? alvo[1] - fr[1] * ateAFrente : alvo[1];
@@ -1650,6 +1673,26 @@ public final class QuedasNaMetropole {
 				}
 			}
 			if (pose == PoseDaCauda.DE_PE && temDeriva) {
+				// a CAMA DA CAUDA (a catástrofe, 11/10/2026): o chão plano que o plano raspou para ela, primeiro
+				double[] cama = this.liga(Regra.CAUDA_NA_CAMA) ? this.q.camaDaCauda() : null;
+				for (int vez = 0; cama != null && vez < 2; vez++) {
+					boolean inteira = vez == 0 || profundores.isEmpty();
+					if (vez == 1 && profundores.isEmpty()) {
+						break;
+					}
+					double u = this.linha.uEm(cama[0], cama[1])[0];
+					float rg = (float) (Trens.rumo(cama[2], cama[3]) + (this.qq.nextDouble() * 2 - 1) * 4);
+					if (this.dePe(inteira ? cauda : semProfundores, cama[0], cama[1], rg, u, Rotulo.chao("cauda")) != null) {
+						this.caudaPosta = PoseDaCauda.DE_PE;
+						if (!inteira) {
+							for (Montagem.Parte p : profundores) {
+								double[] w = {cama[0] - cama[3] * p.secao().lado() * cama[5], cama[1] + cama[2] * p.secao().lado() * cama[5]};
+								this.soltaEm(p, w[0], w[1], 6, u, Rotulo.chao("cauda"));
+							}
+						}
+						return;
+					}
+				}
 				for (int vez = 0; vez < CAUDA_TENTATIVAS; vez++) {
 					boolean inteira = vez < CAUDA_COM_PROFUNDORES || profundores.isEmpty();
 					double u = this.uDaCauda(faixa, cauda);
@@ -1664,6 +1707,29 @@ public final class QuedasNaMetropole {
 							}
 						}
 						return;
+					}
+				}
+				// a FAIXA LARGA (a catástrofe): o chão plano ao lado do sulco, de cada lado, mais longe a cada par, mais girada
+				if (this.liga(Regra.CAUDA_NA_FAIXA) && this.temFaixaLarga()) {
+					double meiaDaCauda = this.q.variante().meiaDaCauda();
+					int primeiro = this.qq.nextBoolean() ? 1 : -1;
+					for (int vez = 0; vez < CAUDA_NA_FAIXA; vez++) {
+						boolean inteira = vez < 2 || profundores.isEmpty();
+						double u = this.uDaCauda(faixa, cauda);
+						int sinal = vez % 2 == 0 ? primeiro : -primeiro;
+						double lado = sinal * (this.q.larguraDoSulco() / 2 + 1.5 + (inteira ? meiaDaCauda : 2.5) + CAUDA_PASSO_DE_LADO * (vez / 2));
+						float rg = (float) (this.linha.rumo() + (this.qq.nextDouble() * 2 - 1) * GIRO_DA_CAUDA_NA_FAIXA);
+						double[] w = this.linha.ponto(u, lado);
+						if (this.dePe(inteira ? cauda : semProfundores, w[0], w[1], rg, u, Rotulo.chao("cauda")) != null) {
+							this.caudaPosta = PoseDaCauda.DE_PE;
+							if (!inteira) {
+								for (Montagem.Parte p : profundores) {
+									this.solta(p, u + (this.qq.nextDouble() - 0.5) * 0.04, lado + p.secao().lado() * (3 + 2 * this.qq.nextDouble()), 6,
+											Rotulo.chao("cauda"));
+								}
+							}
+							return;
+						}
 					}
 				}
 				this.m.recusa("metropole_cauda_de_pe_sem_lugar");
@@ -1890,14 +1956,28 @@ public final class QuedasNaMetropole {
 					continue;
 				}
 				Destroco d = doAr.get(p);
+				boolean posta;
 				if (d != null) {
-					this.doAr(p, d, 5);
+					posta = this.doAr(p, d, 5);
 				} else {
 					// a presa que não coube no pedaço: ao lado do tonel da asa, no lado dela
 					double u = this.entre(this.ordem.apply(Papel.TONEL_ASA));
-					this.solta(p, u, p.secao().lado() * (Math.abs(p.secao().x()) / 16.0), 6, Rotulo.chao("asa"));
+					posta = this.solta(p, u, p.secao().lado() * (Math.abs(p.secao().x()) / 16.0), 6, Rotulo.chao("asa"));
+				}
+				if (!posta && this.liga(Regra.ASAS_NA_FAIXA) && this.temFaixaLarga()) {
+					// a FAIXA LARGA (a catástrofe): a asa que não achou lugar onde caiu fica no IMPACTO, do lado dela (o chão dos lotes arrasados)
+					double meia = this.q.variante().meiaEnvergadura();
+					double u = this.entre(ASA_NO_IMPACTO) * meia / Math.max(1e-6, this.linha.comp);
+					double lado = (p.secao().lado() < 0 ? -1 : 1) * this.entre(LADO_DA_ASA_NO_IMPACTO) * meia;
+					this.solta(p, u, lado, 6, Rotulo.chao("asa"), false);
 				}
 			}
+		}
+
+		/** O plano tem a FAIXA LARGA (a catástrofe: o chão da largura do avião em T)? */
+		boolean temFaixaLarga() {
+			double[] t = this.q.toque();
+			return !Double.isInfinite(this.q.foraDaFaixa(t[0], t[2]));
 		}
 
 		/** Uma seção do ar (o acontecimento 'd'): na coluna livre dele, ou, sem ela, no alto do prédio do acontecimento. */

@@ -171,9 +171,17 @@ public final class Rodovias {
 	 * passam aqui).
 	 */
 	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm, boolean quedaEmTodaMetropole) {
+		this(povoados, chao, vulcoes, estilosEm, QuedaNaMetropole.Regras.PADRAO.comTodas(quedaEmTodaMetropole));
+	}
+
+	/**
+	 * Com as REGRAS da queda na metrópole dadas (só as provas dos testes: as regras desligadas do plano, para a cidade inteira, os desenhos
+	 * dos prédios e o mod Carros seguirem juntos; a catástrofe, 11/10/2026). O jogo passa pelo de cima (as regras de sempre, com a chave).
+	 */
+	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm, QuedaNaMetropole.Regras regras) {
 		this.povoados = povoados;
 		this.estilosEm = estilosEm;
-		this.regrasDaQueda = QuedaNaMetropole.Regras.PADRAO.comTodas(quedaEmTodaMetropole);
+		this.regrasDaQueda = regras;
 		this.greide = new Greide((x, z) -> {
 			long inicio = System.nanoTime();
 			int y = chao.em(x, z);
