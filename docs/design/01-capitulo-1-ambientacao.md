@@ -572,6 +572,19 @@ Os próximos passos, na ordem dele:
 Observação do agente: o dono não citou o M4c (a sucata) nem os M5 a M7 (radiação e crateras, estações e temperatura, flora
 mutante); a posição deles fica para perguntar quando chegarem.
 
+## A corrida de expansão (pedido do dono, 15/10/2026)
+
+O dono, com a cota renovada e ~48 horas de tokens: "terminar a queda do avião o mais rápido possível e, em seguida, passar para a
+próxima fase, o M4A3." Depois, "o mod de decoração, que exigirá um pouco mais de atenção; por enquanto, reúna as ideias gerais.
+Concentre-se nos interiores das cidades, como nos escritórios, nas vendinhas, nos mercados, etc. e itens típicos de farmácias,
+hospitais, shoppings, praças, etc." Também "as plantas industriais e os bloqueios militares". "O objetivo não é acertar tudo de
+primeira, mas criar uma base que eu possa revisar e ajustar futuramente." "Não buscamos perfeição, apenas cobrir o maior terreno
+possível no menor tempo." O mod de animação fica de fora. Ele revisa depois pelas pranchas, imagens e resumos.
+
+O agente apresentou a estimativa (16 a 25 M de tokens dos agentes, 32 a 50 h de máquina, perto de uma cota semanal inteira) e a
+ordem; o dono escolheu **"Sim, tudo em sequência"**: queda → M4A3 (polícia e presídios) → militares → plantas industriais →
+decoração, uma revisão só por etapa, sem parar para perguntar.
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
