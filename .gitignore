@@ -30,3 +30,6 @@ __pycache__/
 *.DS_Store
 Thumbs.db
 desktop.ini
+
+# Chaves e segredos (nunca no Git)
+*.env
