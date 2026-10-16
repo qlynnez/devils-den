@@ -1797,6 +1797,10 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   do bloqueio e os carros do estacionamento por cima; `PreviaDosPresidiosTest`: 3 presídios do mundo 11 de cima numa janela de 640 blocos
   com a cidade, as ruas, os lotes, as rodovias e o acesso): o presídio lê como isolado, na franja da cidade, com o campo aberto em volta;
   conferidas pelo agente, a palavra final é a foto no jogo.
+- **O build inteiro** (17/10/2026, com a máquina dividida com outros dois builds): passa, menos os dois testes de TEMPO do mod Carros: o
+  `AvioesBaseTest.oDesmontar...` (5,58 ms contra 5; passou sozinho logo depois) e o `QuedasNaMetropoleTest.oCusto` (a primeira conta
+  fria, 359 ms de CPU contra a trava de 300). O `oCusto` falha igual no commit de antes desta mudança (f19eb59), rodado na mesma carga
+  (343,8 ms; o avião sozinho 140,6 ms contra 109,4 aqui): é a medida de tempo, não a conta.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
