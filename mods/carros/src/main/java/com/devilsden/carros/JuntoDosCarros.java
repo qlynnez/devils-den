@@ -323,6 +323,15 @@ public final class JuntoDosCarros {
 	 * nunca no trecho destruído. Os lugares de reserva: 2, 4 e 6 blocos adiante ou atrás, no mesmo lado.
 	 */
 	public static List<Solta> daRodovia(Trecho t, Greide greide, Desgaste desgaste) {
+		return daRodovia(t, greide, desgaste, null);
+	}
+
+	/**
+	 * O mesmo, só com os pneus cujo ponto sorteado cai na caixa 'perto' (x0, z0, x1, z1; null: todos). ⛑ 16/10/2026 (a revisão): o
+	 * chunk montava os 7 lugares (o ponto, o greide, a coluna do meio) de TODOS os pneus de cada rodovia perto, a cada chunk; agora só os
+	 * de perto. Os sorteios são os mesmos (todos tirados antes da caixa): o pneu de perto sai igual com ou sem ela.
+	 */
+	static List<Solta> daRodovia(Trecho t, Greide greide, Desgaste desgaste, double[] perto) {
 		if (t.via() != Via.RODOVIA) {
 			return List.of();
 		}
@@ -338,6 +347,13 @@ public final class JuntoDosCarros {
 			int ferrugem = 1 + r.nextInt(3);
 			long semente = r.nextLong();
 			double proximo = ESPACO_NA_RODOVIA[0] + (ESPACO_NA_RODOVIA[1] - ESPACO_NA_RODOVIA[0]) * r.nextDouble();
+			if (perto != null) {
+				double[] p0 = Povoados.pontoNaEstacao(t, Math.max(0, Math.min(t.comprimento(), s)));
+				if (p0[0] < perto[0] || p0[0] > perto[2] || p0[1] < perto[1] || p0[1] > perto[3]) {
+					s += proximo;
+					continue;
+				}
+			}
 			List<Carro> lugares = new ArrayList<>();
 			for (double passo : new double[] {0, 2, -2, 4, -4, 6, -6}) {
 				double e = s + passo;
@@ -466,7 +482,9 @@ public final class JuntoDosCarros {
 			}
 			double[] dePe = null;
 			boolean pedido = false;
-			for (Solta pc : daRodovia(t, rodovias.greide(), rodovias.desgaste())) {
+			// a caixa: a do filtro de baixo (10 blocos) mais os 6 da reserva e a meia largura do acostamento (4,5)
+			double[] caixa = {x0 - 21, z0 - 21, x0 + 37, z0 + 37};
+			for (Solta pc : daRodovia(t, rodovias.greide(), rodovias.desgaste(), caixa)) {
 				Carro p = pc.primeiro();
 				if (p.x() < x0 - 10 || p.x() > x0 + 26 || p.z() < z0 - 10 || p.z() > z0 + 26) {
 					continue;

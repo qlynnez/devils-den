@@ -16,11 +16,13 @@ import java.util.TreeMap;
 import org.junit.jupiter.api.Test;
 
 import com.devilsden.ruinas.cidade.Arquiteto;
+import com.devilsden.ruinas.cidade.HashDeAntes;
 import com.devilsden.ruinas.cidade.Peca;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.estrada.Desgaste;
+import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.estrada.Greide;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
@@ -430,5 +432,101 @@ class JuntoDosCarrosTest {
 				assertTrue(Pegada.temMeio(c), t + " rolagem " + rolagem + ": sem o bloco do meio");
 			}
 		}
+	}
+
+	/**
+	 * ⛑ 16/10/2026 (a revisão): a caixa do daRodovia (o chunk só monta os pneus de perto) não muda nenhum pneu: todo pneu da conta inteira
+	 * que o filtro do candidatos aceitaria (o sorteado a até 10 blocos do chunk) sai na conta com a caixa, igual.
+	 */
+	@Test
+	void aCaixaDoAcostamentoNaoMudaNenhumPneu() {
+		Greide g = terreno();
+		Desgaste d = new Desgaste(SAL);
+		List<Frota.Cidade> cidades = new ArrayList<>();
+		int conferidos = 0;
+		for (Trecho t : trechos(g, cidades)) {
+			List<JuntoDosCarros.Solta> todos = JuntoDosCarros.daRodovia(t, g, d);
+			for (JuntoDosCarros.Solta pc : todos) {
+				Carro p = pc.primeiro();
+				int x0 = Math.floorDiv((int) Math.floor(p.x()), 16) * 16;
+				int z0 = Math.floorDiv((int) Math.floor(p.z()), 16) * 16;
+				for (int[] viz : new int[][] {{0, 0}, {-16, 0}, {16, 0}, {0, -16}, {0, 16}}) {
+					int cx = x0 + viz[0];
+					int cz = z0 + viz[1];
+					if (p.x() < cx - 10 || p.x() > cx + 26 || p.z() < cz - 10 || p.z() > cz + 26) {
+						continue;
+					}
+					List<JuntoDosCarros.Solta> comCaixa = JuntoDosCarros.daRodovia(t, g, d, new double[] {cx - 21, cz - 21, cx + 37, cz + 37});
+					assertTrue(comCaixa.contains(pc), "o pneu sumiu com a caixa do chunk (" + cx + ", " + cz + "): " + p);
+					assertTrue(comCaixa.size() < todos.size() || todos.size() <= 2, "a caixa não cortou nada");
+					conferidos++;
+				}
+			}
+		}
+		System.out.printf("[medida] a caixa do acostamento: %d pneus conferidos%n", conferidos);
+		assertTrue(conferidos > 20, "poucos pneus conferidos: " + conferidos);
+	}
+
+	/**
+	 * ⛑ 16/10/2026 (a revisão): O CUSTO das peças no chunk, no mundo 11 de verdade (o Rodovias do jogo, as ruas, as vagas e os postos de
+	 * uma metrópole e as rodovias que saem dela): os candidatos e o noChunk (com o chão todo plano e livre: o pior caso, todo lugar vai até
+	 * o fim da conta) ao lado do veiculosDoChunk de antes, chunk a chunk, na segunda passada (a primeira aquece os guardados).
+	 */
+	@Test
+	void oCustoPorChunk() {
+		// os guardados pela semente (a Frota, as vagas...) de outra classe e deste mundo não passam de um teste para o outro
+		DevilsDenCarros.esquecerOMundo();
+		try {
+			medirOCusto();
+		} finally {
+			DevilsDenCarros.esquecerOMundo();
+		}
+	}
+
+	private static void medirOCusto() {
+		Rodovias mundo = HashDeAntes.mundo();
+		Povoado m = QuedasNaMetropoleTest.metropoles(mundo).get(0);
+		JuntoDosCarros.Chao plano = new JuntoDosCarros.Chao() {
+			@Override
+			public double topo(int bx, int bz, double perto) {
+				return perto;
+			}
+
+			@Override
+			public boolean livre(int x, int y, int z) {
+				return true;
+			}
+		};
+		int raio = 14;
+		double antes = 0;
+		double pecas = 0;
+		double pior = 0;
+		int chunks = 0;
+		int postas = 0;
+		for (int passada = 0; passada < 2; passada++) {
+			for (int cx = -raio; cx < raio; cx++) {
+				for (int cz = -raio; cz < raio; cz++) {
+					int x0 = Math.floorDiv(m.x(), 16) * 16 + cx * 16;
+					int z0 = Math.floorDiv(m.z(), 16) * 16 + cz * 16;
+					long t0 = System.nanoTime();
+					List<Carro> carros = Estacionar.veiculosDoChunk(mundo, x0, z0, QuedasNaMetropole.NoChunk.NADA).carros();
+					long t1 = System.nanoTime();
+					List<JuntoDosCarros.Solta> candidatos = JuntoDosCarros.candidatos(mundo, x0, z0, carros);
+					List<Carro> aqui = JuntoDosCarros.noChunk(candidatos, carros, x0, z0, plano);
+					long t2 = System.nanoTime();
+					if (passada == 1) {
+						antes += (t1 - t0) / 1e6;
+						pecas += (t2 - t1) / 1e6;
+						pior = Math.max(pior, (t2 - t1) / 1e6);
+						chunks++;
+						postas += aqui.size();
+					}
+				}
+			}
+		}
+		System.out.printf(java.util.Locale.ROOT, "[medida] o custo das peças em %d chunks da metrópole: %.3f ms por chunk (o pior, %.2f ms), ao lado de %.3f ms "
+				+ "do veiculosDoChunk; %d peças postas no chão plano%n", chunks, pecas / chunks, pior, antes / chunks, postas);
+		assertTrue(postas > 0, "nenhuma peça na metrópole");
+		assertTrue(pecas / chunks < 2.0, "as peças custam " + pecas / chunks + " ms por chunk");
 	}
 }

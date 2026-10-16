@@ -20,6 +20,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -136,7 +138,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
 		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, carros);
 		if (!metropole.planos().isEmpty()) {
-			pecasSoltas.removeIf(p -> metropole.engole(p.primeiro()));
+			// ⛑ 16/10/2026 (a revisão): todos os lugares, não só o sorteado (a reserva também não cai na faixa da queda); tirar a peça inteira
+			// num chunk só nunca a põe duas vezes (o noChunk para no primeiro lugar de outro chunk)
+			pecasSoltas.removeIf(p -> p.lugares().stream().anyMatch(metropole::engole));
 		}
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
 				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty()) {
@@ -361,6 +365,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				}
 				AABB k = forma.bounds();
 				if (k.minX > 0.01 || k.maxX < 0.99 || k.minZ > 0.01 || k.maxZ < 0.99 || k.minY > 0.01) {
+					return Double.NaN;
+				}
+				// ⛑ 16/10/2026 (a revisão das peças): a caixa cheia não basta; a FACE DE CIMA tem de ser inteira (a escada, o caldeirão, o funil
+				// e a cerca de canto a canto têm a caixa cheia e o topo vazado: a peça ficava no ar sobre o degrau de baixo)
+				if (Shapes.joinIsNotEmpty(Shapes.box(0, k.maxY - 1.0E-3, 0, 1, k.maxY, 1), forma, BooleanOp.ONLY_FIRST)) {
 					return Double.NaN;
 				}
 				return y + k.maxY;

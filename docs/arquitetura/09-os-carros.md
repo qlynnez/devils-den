@@ -841,7 +841,7 @@ postos, escolhe de cada peça o primeiro lugar que serve:
   e o que cai noutro chunk é decidido lá (a peça para aqui; as reservas depois dele também são de lá). Assim a peça sai uma vez só,
   gere-se primeiro o chunk que for;
 - o CHÃO de um topo só em todas as colunas que a sombra toca (o `ChaoDoMundo` do Estacionar: o primeiro bloco de cima para baixo que
-  não é ar, planta ou entulho, com a forma de colisão cheia no chão; o de outro veículo recusa), de 1 abaixo a 0,5 acima do chão do
+  não é ar, planta ou entulho, com a forma de colisão cheia no chão e a FACE DE CIMA inteira, desde a revisão de 16/10/2026: a escada, o caldeirão e o funil recusam; o de outro veículo recusa), de 1 abaixo a 0,5 acima do chão do
   carro: nada flutua nem entra no chão; o degrau, o meio-fio debaixo de uma parte, o barranco e a parede recusam;
 - o bloco do meio (a coluna do meio com 3 ou mais das 16 retas da Pegada: a roda de pé, de 4 px, é empurrada de até 0,14 bloco pelo
   `comMeio`);
@@ -851,7 +851,7 @@ postos, escolhe de cada peça o primeiro lugar que serve:
 ⚑ **Os carros não mudam**: as peças são acréscimo. Nenhum sorteio da Frota, das Vagas, da Mistura nem das Pinturas é tocado; a
 impressão digital dos sorteios da rua (`MilitaresTest.osSorteiosDosCarrosDeHojeNaoMudam`) dá o mesmo número de antes, com as peças
 de fora como os militares; o `JuntoDosCarrosTest` confere que a lista dos carros de cada trecho sai igual. No chunk sem nada, as peças
-contam no "nada a pôr" do Estacionar; o filtro da queda na metrópole tira a peça cujo primeiro lugar ela engole.
+contam no "nada a pôr" do Estacionar; o filtro da queda na metrópole tira a peça que tem algum lugar (o sorteado ou um de reserva) que ela engole (desde a revisão de 16/10/2026; antes, só o primeiro). Os pneus do acostamento: o chunk só monta os lugares dos de perto (a caixa do `daRodovia`, com os mesmos sorteios; o `JuntoDosCarrosTest.aCaixaDoAcostamentoNaoMudaNenhumPneu` confere).
 
 **As prévias:** `python lab/previa_carros.py peca_porta_de_carro --cor 8E3328 --ferrugem 2` (e `peca_roda_de_carro`, `peca_capo --cor
 3F5C80`, `peca_para_choque`, `peca_miudezas --extras todos`, `peca_pneus_empilhados --extras todos`); a de cima, sem jogo, pelo
@@ -936,6 +936,10 @@ ALT` e `/dd pecas contar RAIO` ([[05-ferramentas-de-teste]]); o roteiro é o `mo
   não 50). ⛑ 16/10/2026: a roda de carro feita com o `_peca.roda` (o de raio 9 do avião) tinha, no raio 5, a beira de uma coluna do
   murcho no plano da do aro e da do cheio (o TrensTest achou 8 pares): a `_peca_carro.roda` escolhe outras frações das colunas e põe
   o murcho em quartos de pixel.
+- ⛑ O custo (a revisão de 16/10/2026, `oCustoPorChunk`): em 784 chunks de uma metrópole do mundo 11 (o Rodovias de verdade), os
+  candidatos e o `noChunk` no chão todo plano e livre (o pior caso) custam 0,23 ms por chunk (o pior, 1,1 ms), ao lado de 0,29 ms do
+  `veiculosDoChunk`; o teste reprova acima de 2 ms. A caixa do `daRodovia` (só os pneus de perto do chunk) não muda nenhum pneu (235
+  conferidos).
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar
