@@ -65,7 +65,9 @@ Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétr
 
 - `PlantaDaIndustria` (uma por distrito, guardada no `IndustriasDoMundo`): os lotes no mundo (cada um girado com a frente para a
   espinha: a regra do `Volume.girado`, a `Colocada`), a entrada, o acesso escolhido (o primeiro candidato que não passa num posto da
-  beira da rodovia nem no núcleo com a mistura de outro distrito), a altura da junção (o greide da rodovia na estação dela), a cerca, o estado de cada lote (de 0,25 a 0,9: o que
+  beira da rodovia nem no núcleo com a mistura de outro distrito), a altura da junção (o greide da rodovia na estação dela; ⚠ achado na
+  revisão do presídio, 17/10/2026, não consertado aqui: o `IndustriasDoMundo.trechoDaJuncao` acha o trecho pelo `(long)` da semente
+  guardada no `double[]`, que perde os bits, e a junção cai no plano B, o chão cru: [[../aprendizados/a-semente-no-double-perde-os-bits]]), a cerca, o estado de cada lote (de 0,25 a 0,9: o que
   sobrou), os veículos e os marcos (para a câmera do dev). E o que cada coluna é (`PlantaDaIndustria.Chao`): a rua, o lote, a entrada, o
   pátio de dentro da cerca, a cerca, a beira de fora, a mistura (16, a volta ao natural), o acesso (7 de asfalto) e o talude dele (6).
 - `Desenhos` desenha cada lote numa `Obra` (u ao longo da frente, v o fundo, y = 0 a camada do chão, y ≥ 1 o que fica de pé; até 60 de

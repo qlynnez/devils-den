@@ -9,7 +9,6 @@ import java.util.SplittableRandom;
 
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDaVila;
-import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.QuedaNaMetropole;
 import com.devilsden.ruinas.estrada.Sinalizacao.Bloco;
 import com.devilsden.ruinas.estrada.Sinalizacao.Coisa;
@@ -27,9 +26,10 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * os CONES (em pé e caídos) em leque antes delas, os CAVALETES listrados junto, às vezes a BARREIRA de concreto depois, e às vezes a FILA de
  * 1 ou 2 carros parados antes dos cones. Na rua, fecha a pista inteira; na avenida, um lado do canteiro (às vezes os dois).
  *
- * Quantos: na metrópole, 1 + raio / 150, mais UM SEMPRE na rua da fachada do presídio (se ela tem); nas vilas, 25% com um. Avenida 60%, rua
- * 40%. Onde não: a menos de LONGE_DA_ESQUINA de uma esquina, num ponto de ônibus, numa reserva do mobiliário (com o afundamento do metrô),
- * num trecho destruído (Desgaste), na rua que chega na rotatória do centro, no núcleo, num monte ou no voo baixo da queda na metrópole, nem
+ * Quantos: na metrópole, 1 + raio / 150; nas vilas, 25% com um. Avenida 60%, rua 40%. (Até 17/10/2026, mais um na rua da fachada do
+ * presídio; o presídio saiu da cidade, e o bloqueio da frente dele agora fica na esplanada dele: PrediosDoPresidio.bloqueio.) Onde não:
+ * a menos de LONGE_DA_ESQUINA de uma esquina, num ponto de ônibus, numa reserva do mobiliário (com o afundamento do metrô), num trecho
+ * destruído (Desgaste), na rua que chega na rotatória do centro, no núcleo, num monte ou no voo baixo da queda na metrópole, nem
  * a menos de 40 blocos de outro bloqueio. O sorteio é próprio (o sal SAL), nos canais 1710 a 1749: nada de antes muda.
  *
  * As RESERVAS de cada bloqueio, no formato da Sinalizacao ({estação de, até, lado de, até}), vão para a Frota: o carro sorteado ali é
@@ -65,7 +65,7 @@ public final class Bloqueios {
 	 * (para o mod Carros), as reservas ({estação de, até, lado de, até}) e o ponto de referência (o meio, para o /dd).
 	 */
 	public record Bloqueio(Trecho t, double estacao, Tipo tipo, Arranjo arranjo, List<Bloco> blocos, List<Veiculo> veiculos, List<double[]> reservas,
-			int x, int z, boolean doPresidio) {
+			int x, int z) {
 	}
 
 	private final List<Bloqueio> lista;
@@ -111,7 +111,7 @@ public final class Bloqueios {
 		return ((long) x << 32) ^ (z & 0xFFFFFFFFL);
 	}
 
-	/** Todos os bloqueios da cidade, na ordem em que foram planejados (o do presídio primeiro). */
+	/** Todos os bloqueios da cidade, na ordem em que foram planejados. */
 	public List<Bloqueio> lista() {
 		return this.lista;
 	}
@@ -127,14 +127,10 @@ public final class Bloqueios {
 	}
 
 	// =================================================================================================== as entradas
-	/** Os bloqueios da metrópole: 1 + raio / 150 nas ruas e avenidas, mais o da rua da fachada do presídio (se ele existe). */
+	/** Os bloqueios da metrópole: 1 + raio / 150 nas ruas e avenidas. */
 	public static Bloqueios daMetropole(PlantaDaMetropole planta, Sinalizacao sinal, Povoados povoados, Greide greide, Desgaste desgaste) {
 		Povoado m = planta.metropole();
 		Plano plano = new Plano(m, planta.ruas(), sinal, desgaste, planta.queda());
-		Predio presidio = planta.presidio();
-		if (presidio != null) {
-			plano.naFachada(presidio);
-		}
 		int quantos = 1 + m.raio() / 150;
 		for (int k = 0; k < quantos; k++) {
 			plano.sortear(k, plano.r.nextDouble() < 0.6 ? Via.AVENIDA : Via.RUA);
@@ -181,48 +177,6 @@ public final class Bloqueios {
 			return t.via() == via && !t.a().equals(this.cidade) && !t.b().equals(this.cidade) && t.comprimento() >= 2 * LONGE_DA_ESQUINA + 24;
 		}
 
-		/** O bloqueio da rua da fachada do presídio: o trecho paralelo à fachada, com o meio-fio a até 14 blocos, no meio dela. */
-		void naFachada(Predio p) {
-			int cx = (p.x0() + p.x1()) / 2;
-			int cz = (p.z0() + p.z1()) / 2;
-			int[] m = switch (p.frente()) {
-				case NORTE -> new int[] {cx, p.z0() - 1, 0, -1};
-				case SUL -> new int[] {cx, p.z1() + 1, 0, 1};
-				case LESTE -> new int[] {p.x1() + 1, cz, 1, 0};
-				case OESTE -> new int[] {p.x0() - 1, cz, -1, 0};
-			};
-			Trecho melhor = null;
-			Povoados.Posicao pos = null;
-			for (Trecho t : this.ruas) {
-				Povoados.Posicao q = Povoados.posicao(t, m[0] + 0.5, m[1] + 0.5);
-				if (q == null || Math.abs(q.lado()) > 14 || q.estacao() < LONGE_DA_ESQUINA || q.estacao() > t.comprimento() - LONGE_DA_ESQUINA) {
-					continue;
-				}
-				double[] dir = Povoados.direcaoNaEstacao(t, q.estacao());
-				if (Math.abs(dir[0] * m[2] + dir[1] * m[3]) > 0.3) {
-					continue;
-				}
-				if (pos == null || Math.abs(q.lado()) < Math.abs(pos.lado())) {
-					melhor = t;
-					pos = q;
-				}
-			}
-			if (melhor == null) {
-				this.recusar("presídio sem rua");
-				return;
-			}
-			// o bloqueio um pouco ao lado do portão (a portaria fica livre): 8 a 12 blocos para um lado ou o outro
-			SplittableRandom q = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL ^ 1711));
-			double desvio = (q.nextBoolean() ? 1 : -1) * (6 + q.nextInt(4));
-			for (double tentativa : new double[] {desvio, -desvio, desvio / 2, -desvio / 2, 0}) {
-				Bloqueio b = this.montar(melhor, pos.estacao() + tentativa, q, true);
-				if (b != null) {
-					this.feitos.add(b);
-					return;
-				}
-			}
-		}
-
 		/** Um bloqueio sorteado numa rua da via (ou, sem nenhuma, da outra): até 24 tentativas. */
 		void sortear(int k, Via via) {
 			List<Trecho> daVia = new ArrayList<>();
@@ -248,7 +202,7 @@ public final class Bloqueios {
 				double de = LONGE_DA_ESQUINA + 10;
 				double ate = t.comprimento() - LONGE_DA_ESQUINA - 10;
 				double s = de + q.nextDouble() * Math.max(0, ate - de);
-				Bloqueio b = this.montar(t, s, q, false);
+				Bloqueio b = this.montar(t, s, q);
 				if (b != null) {
 					this.feitos.add(b);
 					return;
@@ -260,7 +214,7 @@ public final class Bloqueios {
 		 * O bloqueio no trecho t, na estação s (o meio das viaturas), pelo sorteio q; null se ali não serve. Os lados fechados: na rua, a
 		 * pista inteira (os dois sentidos); na avenida, um lado do canteiro (em 25%, os dois).
 		 */
-		Bloqueio montar(Trecho t, double s, SplittableRandom q, boolean doPresidio) {
+		Bloqueio montar(Trecho t, double s, SplittableRandom q) {
 			Via via = t.via();
 			// todos os sorteios antes de conferir (o mesmo bloqueio sai igual em qualquer ordem)
 			double uArranjo = q.nextDouble();
@@ -408,8 +362,7 @@ public final class Bloqueios {
 			if (sMin < LONGE_DA_ESQUINA || sMax > t.comprimento() - LONGE_DA_ESQUINA) {
 				return this.recusar("esquina");
 			}
-			// o do presídio passa por cima do ponto de ônibus da fachada (o ônibus do ponto sai: as reservas dele vão para a Frota)
-			for (Sinalizacao.Ponto ponto : doPresidio ? List.<Sinalizacao.Ponto>of() : this.sinal.pontosDeOnibus(t)) {
+			for (Sinalizacao.Ponto ponto : this.sinal.pontosDeOnibus(t)) {
 				if (ponto.estacao() + ponto.comprimento() > sMin - 4 && ponto.estacao() < sMax + 4) {
 					return this.recusar("ponto de ônibus");
 				}
@@ -443,7 +396,7 @@ public final class Bloqueios {
 				}
 			}
 			return new Bloqueio(t, s, Tipo.POLICIA, arranjo, List.copyOf(blocos), List.copyOf(veiculos), List.copyOf(reservas),
-					(int) Math.floor(centro[0]), (int) Math.floor(centro[1]), doPresidio);
+					(int) Math.floor(centro[0]), (int) Math.floor(centro[1]));
 		}
 
 		/** Uma peça deitada no chão da pista na estação s, no lado l (a coluna do bloco; a peça repetida na mesma coluna não entra). */

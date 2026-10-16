@@ -1,6 +1,6 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
@@ -122,7 +122,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | industriais.txt | o M4A5, os DISTRITOS INDUSTRIAIS (16/10/2026), num mundo NOVO (teste_m4a5): a contagem (`/dd industria contar`) antes e no fim, o distrito mais perto do spawn inteiro (de 3/4, de cima e de trás), a portaria, o escritório, a caixa d'água, o acesso, cada tipo de planta de frente para a rua e os marcos (o galpão de dente de serra, a chaminé, o alto-forno, os tanques, a torre de processo, o flare, os silos, o elevador, o forno, o transformador, a torre de transmissão, o armazém) e um segundo distrito ([[15-a-industria]]). Nada fotografado ainda |
 | militares-bases.txt | as BASES MILITARES e os BLOQUEIOS MILITARES das rodovias (16/10/2026), num mundo NOVO (teste_militares): a contagem (`/dd base contar` e `/dd bloqueio_militar contar`) antes e no fim, a base mais perto do spawn inteira (de 3/4, de cima e de trás), a portaria (a cerca dupla, a cancela, as guaritas), o pátio das viaturas, o heliponto, o hangar, a torre de vigia, o paiol, o alojamento, a pista e o transporte da base aérea mais perto, o bloqueio do acesso da base e dois bloqueios das entradas das metrópoles com a fila ([[16-as-bases-militares]]). Nada fotografado ainda |
 | pecas-soltas.txt | as PEÇAS SOLTAS junto dos carros (16/10/2026), num mundo NOVO (teste_pecas, a semente 20261003, a partir da metrópole do m4a-carros): a contagem (`/dd pecas contar`) no começo e no meio, as rodas junto do carro sem rodas (de 3/4 e de cima), a roda grande, a porta caída, o capô, o para-choque, as miudezas, o pneu do acostamento e as pilhas de pneus dos postos ([[09-os-carros]], "As peças soltas junto dos carros"). Nada fotografado ainda |
-| m4a3.txt | o M4A3, a polícia e os presídios (16/10/2026), num mundo NOVO (teste_m4a3, a semente 20261003): a contagem primeiro (`/dd presidio contar` e `/dd bloqueio contar`), o presídio 0 da quina, da rua (a portaria), de dentro (o pátio dos veículos com o ônibus de presos) e de cima, o 1 da quina e o 2 pelo fundo (o rombo), os bloqueios 0 a 3 (diagonal, cima, frente, lado) e a delegacia mais perto (a viatura de 45%); a contagem dos bloqueios no fim |
+| m4a3.txt | o M4A3, a polícia e os presídios, com o PRESÍDIO FORA DA CIDADE (17/10/2026), num mundo NOVO (teste_presidio, a semente 20261003, a distância 20): a contagem primeiro (`/dd presidio contar` e `/dd bloqueio contar`), o presídio 0 isolado com a cidade ao fundo (de trás e alto), de lado, de cima, da quina, do portão de fora, do acesso (da junção com a rodovia), o bloqueio da esplanada e o pátio dos veículos; os presídios 1 e 2 com a cidade ao fundo e o 1 pelo fundo (o rombo e o rasgo da cerca); os bloqueios das cidades 0 a 2 e a delegacia mais perto (a viatura de 45%); a contagem dos presídios no fim. Ainda não rodado |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -432,17 +432,23 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     `saida/NOME/rotatoria_contagem.json`: por cidade, a ilha, o anel e a calçada, o centro (o tipo, o estrago, a frente, o
     piso), os objetos por estado, as placas e as faixas das bocas, os carros do anel e os acessos do metrô da praça; e os
     totais (os centros por tipo, as placas, as faixas, os carros, os acessos).
-- A polícia e os presídios (desde o M4A3, 16/10/2026, em IrNaPolicia; ver [[08-cidades-e-estradas]] e [[09-os-carros]]):
-  - `/dd presidio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo presídio mais perto (nas metrópoles a até 20.000 blocos, da mais perto
-    para a mais longe; desde a revisão de 16/10/2026, só faz a planta das que o dado deu com presídio e para quando já achou o
-    bastante: antes, fazia todas as plantas a até 9.000 blocos, minutos parado). VISTA: quina (a diagonal da quina da frente, olhando o meio), fora (da rua, olhando a
-    portaria), dentro (no meio do pátio dos veículos, olhando os pavilhões), fundo (atrás do muro do fundo) e cima. ALT acima do piso.
+- A polícia e os presídios (desde o M4A3, 16/10/2026, em IrNaPolicia; o presídio fora da cidade desde 17/10/2026; ver
+  [[08-cidades-e-estradas]] e [[09-os-carros]]):
+  - `/dd presidio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo presídio mais perto (das metrópoles a até 20.000 blocos, da mais perto
+    para a mais longe; só pede a planta das que o dado deu com presídio e para quando já achou o bastante). VISTA: cidade (atrás do
+    presídio, do lado de longe da cidade, a DIST do fundo, olhando por cima dele para a frente: o presídio isolado com a cidade ao fundo),
+    lado (de lado, a DIST da cerca: a cidade de um lado e o campo do outro), quina (a diagonal da quina da frente, olhando o meio), fora
+    (do acesso, a DIST do portão de fora, olhando a esplanada), acesso (da junção com a rodovia, além dela, olhando o presídio), esplanada
+    (perto do portão, olhando o bloqueio policial), dentro (no meio do pátio dos veículos, olhando os pavilhões), fundo (atrás da cerca do
+    fundo) e cima. ALT acima do piso (no acesso, da junção). O chat diz o lote, a frente, o miolo, a folga da borda da cidade e o acesso.
     O `/dd ir_predio presidio ...` de sempre também acha o tipo;
-  - `/dd presidio contar RAIO NOME`: as metrópoles a até RAIO blocos com e sem presídio, e de cada presídio o lote, a frente, os
-    andares, o estado, os veículos do pátio por tipo e se a cidade tem a queda (`saida/NOME/presidio_contagem.json`);
+  - `/dd presidio contar RAIO NOME`: as metrópoles a até RAIO blocos (as sorteadas, as com presídio e as sem lugar), e de cada presídio a
+    cidade, o lote, a frente, o miolo, os andares, o estado, a folga da borda da cidade, o acesso e a rampa, os veículos por tipo (o pátio,
+    o bloqueio, o estacionamento) e as peças do bloqueio (`saida/NOME/presidio_contagem.json`; os motivos dos candidatos no log);
   - `/dd bloqueio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo bloqueio policial mais perto (nas vilas e metrópoles a até 16.000
     blocos, da cidade mais perto para a mais longe, parando quando já há o bastante; a revisão de 16/10/2026). VISTA: frente (ao longo da rua, de quem chega), lado (da calçada), diagonal e cima. O chat diz o
-    arranjo, a via, as peças, os veículos planejados e os que couberam, e se é o da fachada do presídio;
+    arranjo, a via, as peças, os veículos planejados e os que couberam (o bloqueio da frente do presídio é o da esplanada dele: `/dd
+    presidio ir 0 esplanada`);
   - `/dd bloqueio contar RAIO NOME`: os bloqueios das cidades a até RAIO blocos (`saida/NOME/bloqueio_contagem.json`): por bloqueio, a
     via, o arranjo, as peças (os caídos à parte), as viaturas e a fila no mundo; os totais e as recusas (os motivos dos lugares que não
     serviram).

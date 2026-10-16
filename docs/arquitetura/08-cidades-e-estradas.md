@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
-atualizado: 16/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, o passo 4c da PlantaDaMetropole, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PresidioNaMetropoleTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev)
+atualizado: 17/10/2026
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 17/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt)
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -1416,18 +1416,80 @@ destruídos. A passada visual (`QuedaNaMetropole`, a seção "a catástrofe"; as
   jogados de volta em 10% dos varridos (a maioria some debaixo do entulho do leque).
 - **As 19 de 20 metrópoles sem queda e o ermo** não mudam (os hashes de antes: `FrotaSemAQuedaTest`, `AvioesDeAntesTest`, `HashDeAntes`).
 
-### O presídio (PrediosDoPresidio, o passo 4c da PlantaDaMetropole; M4A3, 16/10/2026)
+### O presídio fora da cidade (o pacote presidio e PrediosDoPresidio; M4A3, 16/10/2026; fora da cidade desde 17/10/2026)
 O pedido do dono (08/10/2026, [[../design/01-capitulo-1-ambientacao]]): "Prisões e presídios: incluir o ônibus dos presidiários e mais
-presença nas ruas da polícia, como viaturas fazendo bloqueios". O desenho, o lugar e os números são **proposta do agente** (o plano:
-`docs/design/estudos/expansao/m4a3-policia-presidios.md`).
-- **Onde:** o passo 4c da `PlantaDaMetropole.de`, depois dos lotes e antes das explosões e da queda: em `CHANCE_DO_PRESIDIO` (50%) das
-  metrópoles, pelo dado próprio (`SAL_PRESIDIO`, os canais 1700 "tem", 1701 qual quarteirão, 1702 os andares), um dos quarteirões
-  inteiros que SOBRARAM livres (o `quarteiroes` guarda as sobras), no anel de fora (`ANEL_DO_PRESIDIO`: o meio a mais de 0,6 do raio),
-  onde o desenho cabe (`PrediosDoPresidio.cabe`: 30 de fachada, 34 de fundo) e longe dos acessos do metrô. Os lotes que tinham caído
-  nele saem e entra o `Tipo.PRESIDIO` (no fim do enum: conta como estabelecimento). `PlantaDaMetropole.presidio()` devolve a ficha (a da
-  lista: a queda pode tê-la trocado). Sem o presídio, nada da planta muda: a prova é o `PresidioNaMetropoleTest` (a planta com ele é a de
-  antes, a mesma conta com o passo desligado, menos os lotes do quarteirão, mais ele). As vilas ficam sem: a delegacia delas tem as celas.
-- **O desenho** (`PrediosDoPresidio.desenhar`, de frente para o norte): o adro com o mastro; a muralha de concreto de 6 a 8 com a
+presença nas ruas da polícia, como viaturas fazendo bloqueios". A ressalva dele depois da corrida (17/10/2026): "bem como uma base
+militar, seria interessante que o presídio ficasse periférico à cidade, porque obviamente na vida real jamais seria construído um presídio
+no meio de prédios comerciais". Até 17/10/2026 o presídio ocupava um quarteirão do anel de fora da metrópole (o passo 4c da
+`PlantaDaMetropole`); agora ele fica FORA do tecido urbano, na franja da cidade, com o terreno aberto em volta e um acesso asfaltado próprio
+até a rodovia, no molde das bases militares ([[16-as-bases-militares]]). O desenho, o lugar e os números são **proposta do agente** (o
+plano de antes: `docs/design/estudos/expansao/m4a3-policia-presidios.md`).
+- **A cidade volta à planta de antes:** o passo 4c saiu da `PlantaDaMetropole` (o arquivo é o de antes do M4A3, linha a linha), e o
+  bloqueio da rua da fachada saiu dos `Bloqueios`. A prova: o `HASH_DOS_PLANOS` da queda na metrópole VOLTOU ao número de antes do M4A3
+  (`QuedaNaMetropoleTest`), e a planta de cada metrópole com o M4A3 ligado é a do mundo sem ele (`PresidiosTest.aCidadeVoltaAPlantaDeAntes`;
+  o `asOutrasDezenoveFicamIguais`).
+- **Quem tem** (`Presidios`, a conta pura): a metrópole, pelo MESMO dado do M4A3 (`Presidios.sorteada`: o sal `SAL_PRESIDIO`, o canal 1700,
+  `CHANCE` 50%): as mesmas metrópoles sorteiam; uma parte não acha lugar. As vilas ficam sem: a delegacia delas tem as celas. Os outros
+  sorteios nos canais 1701 a 1709 (`Presidios.CANAIS`: a folga, os andares, o giro, o tamanho do miolo, o estado, os ruídos do chão).
+- **Onde** (`Presidios.sitio`): o NÚCLEO (o lote do prédio, alinhado ao mundo) a raio + folga do centro (`FOLGAS`: 40, 64, 96 ou 140, a
+  partir da sorteada: a franja da cidade ou logo além), num dos 16 rumos a partir do giro, com a FRENTE (a portaria de fora) virada para a
+  cidade. O primeiro candidato que passa: longe dos vulcões (640), das outras cidades (raio + 100; o Voronoi com 20), das rodovias (40), dos
+  trilhos (64) e das reservas da ferrovia (48), das ruínas (raio + 36), dos aeroportos (96 do alcance, 48 do acesso), das pistas de terra,
+  das quedas, dos distritos industriais e das BASES MILITARES (48 do alcance), dos postos (32); o chão cru com no máximo 16 de desnível na
+  grade de 16 (H é a mediana). O ACESSO (`Presidios.acessos`): da portaria de fora até a beira de uma das 3 rodovias mais perto (a junção a
+  raio + 40 do centro ou mais; também a mais perto entre as que ficam tão longe do centro quanto a portaria, para o acesso não mergulhar
+  na cidade), reto ou com a SAÍDA reta de 14 ou 28 para fora e a curva, de 16 a 300 blocos, longe das cidades (raio + 32: o talude não
+  entra no chão aplainado), das ruínas, das reservas da ferrovia, dos aeroportos e dos acessos deles, das pistas, das quedas, dos distritos
+  e das bases (11 da caixa: o asfalto e o talude inteiros fora), das outras rodovias, dos trilhos, dos POSTOS (11) e dos BLOQUEIOS
+  MILITARES (16 da caixa: a junção não cai num deles); o acesso se AFASTA do lote (`SAIDA_DO_LOTE`: da portaria, meio bloco de afastamento
+  por bloco andado, uns 30°, até `LONGE_DO_LOTE`, 9,5; o resto do acesso, sempre a 9,5 do núcleo: nada de asfalto colado na cerca); a
+  junção na altura do ASFALTO da rodovia (o greide do trecho), com a rodovia no chão ali (o greide a até 4 do chão cru: nem ponte nem corte
+  fundo) e INTEIRA (nenhum pedaço destruído do `Desgaste` a até 11,5 da junção: `PresidiosDoMundo.alturaDaJuncao`), e a RAMPA de no
+  máximo 1 em 4 e 14 no todo.
+- **⛑ A revisão (17/10/2026, no mesmo dia):** quatro defeitos da primeira versão, consertados na conta (os números de "A polícia e os
+  presídios", abaixo, já são os de depois):
+  - **a junção na altura do chão cru:** a semente do trecho ia no `double[]` do acesso, e o `(long) a[6]` do `trechoDaJuncao` nunca dava
+    a semente de 64 bits; o trecho não era achado, a junção caía na altura do chão cru (não na do asfalto) e a conferência "a rodovia no
+    chão" não conferia nada. Agora compara como double ([[../aprendizados/a-semente-no-double-perde-os-bits]]); o mesmo defeito está no
+    `BasesDoMundo` e no `IndustriasDoMundo`, não mexidos aqui (as bases e os distritos geram igual);
+  - **o acesso colado na cerca:** o acesso direto da portaria podia sair quase paralelo à frente (26 de 94 a menos de 20°, até 34 blocos
+    de asfalto rente à cerca, subindo ou descendo ao lado do lote em H); agora sai a uns 30° ou mais, e o acesso com a saída reta e a
+    curva passou de 19 (de 94) para 40 (de 93);
+  - **o acesso num buraco da rodovia:** a junção podia cair num pedaço destruído da rodovia (o `Desgaste`); agora não;
+  - **as peças debaixo das viaturas:** 33 de 297 viaturas do bloqueio da esplanada cobriam um cavalete ou um cone (a peça atravessada no
+    carro); agora a peça que cairia debaixo de uma viatura fica de fora (`PrediosDoPresidio.MEIA_VIATURA`, os sorteios seguem iguais), e o
+    `NoPresidioTest` confere com a Pegada de verdade que nenhum veículo fica em cima de uma peça. E a folga do acesso às caixas das pistas,
+    das quedas, dos distritos e das bases passou de 8 para 11 (com 8, o talude de 9,5 entrava até 1,5 bloco no chão de quem já o fez).
+- **A ordem de leitura (o nível 4):** o sítio lê os povoados, a ferrovia, os aeroportos, as pistas de terra, as quedas, os distritos (uma
+  `Industrias` própria, como as bases), as bases e os bloqueios militares (o `BasesDoMundo` do Rodovias), os postos, o chão cru e o greide na
+  junção; a planta (`PlantaDoPresidio`) lê o sítio e os sítios dos outros presídios (o acesso desvia deles). **Ninguém lê os presídios**:
+  só o `Rodovias.plantasPerto` (que entrega o prédio à `Construcao`, ao mod Carros e ao mod Decoração), as obras do chunk, o terreno
+  reservado e o dev. O `PresidiosDoMundo` fica guardado no próprio Rodovias (`Rodovias.presidios`), e no mundo sem o M4A3 (`semM4A3`) é o
+  `NENHUM`.
+- **A planta** (`PlantaDoPresidio`, uma por presídio, implementa `Planta`): o prédio `Tipo.PRESIDIO` do lote inteiro (o piso em H, a frente
+  para a cidade, o estado de 0,3 a 0,9, o estilo concreto ou reboco), sem explosões; o acesso escolhido ({a portaria, a curva, a junção, a
+  rodovia, a estação, a altura da junção}); o que cada coluna é (`chao`: o núcleo em H, o acesso de 7 de asfalto em rampa pelo comprimento,
+  o talude dele de 6, a MISTURA de 12 voltando ao natural) e o `alvo`.
+- **O chão no chunk** (`ObrasDoPresidio.construir`, no `Estrada.place` depois das bases militares e antes das ruas: a rodovia faz o talude
+  dela por cima da junção): o núcleo aterrado ou cortado até H, o acesso de asfalto (rachado e manchado), o talude e a mistura; o prédio é
+  da `Construcao` depois, como todo prédio. As peças do bloqueio (`ObrasDoPresidio.pecas`, depois do mobiliário). O terreno reservado da
+  Terra (`PresidiosDoMundo.reservado`, no `DevilsDenRuinas`): a cratera e o espinho não nascem no alcance.
+- **O sítio desenhado** (`PrediosDoPresidio.desenhar`, de frente para o norte, a portaria de fora em z = 0): a CERCA DE FORA no contorno do
+  lote (o alambrado de 4 nos postes a cada 4, a CONCERTINA por cima, o portão de fora aberto, de 9, na largura do acesso), as TORRES DE LUZ
+  nos 4 cantos (o poste de 8 com o holofote apagado; 25% partidas), os RASGOS da cerca (na frente de cada rombo da muralha: a fuga passou
+  por ali; sem rombo, um em 25%); a FAIXA DE SEGURANÇA (`FAIXA`, 9 dos lados e do fundo: o chão aberto, nada de pé); a ESPLANADA da frente
+  (`ESPLANADA`, 30): a pista de asfalto de 7 do portão até o adro, os postes de luz dos dois lados a cada 10, o ESTACIONAMENTO dos visitantes
+  de um lado (6 de fundo, as vagas de 3 pintadas) e a GUARITA DE FORA do outro, junto do portão; e o MIOLO, o presídio murado de antes
+  (`PrediosDoPresidio.miolo`, o mesmo desenho do M4A3, sorteado primeiro: bloco a bloco o de antes) em (`FAIXA`, `ESPLANADA`), de 34 a 50 de
+  fachada e 38 a 52 de fundo (o lote inteiro de 52 × 77 a 68 × 91). O de fora sai de um sorteio próprio (`SAL_DE_FORA`): o sorteio do prédio
+  segue para o estrago como antes.
+- **O BLOQUEIO POLICIAL na frente** (`PrediosDoPresidio.bloqueio`; antes, na rua da fachada): na pista da esplanada, 2 VIATURAS atravessadas
+  (o arranjo do bloqueio da rua: em V 40%, em linha 35%, uma de lado 25%; a porta do motorista aberta em 55%; a primeira batida em 20%), o
+  leque de 4 a 6 CONES do lado de quem chega pelo portão (30% caídos), 2 ou 3 CAVALETES de través (20% caídos) e, em 35%, a BARREIRA de
+  concreto atrás das viaturas (a peça que cairia debaixo de uma viatura fica de fora: `MEIA_VIATURA`, 2,6 × 1,6 de meia em volta do meio
+  dela); os CARROS LARGADOS no estacionamento (`PrediosDoPresidio.estacionados`: cada vaga em 35%). As viaturas, o
+  ônibus e os carros são do mod Carros ([[09-os-carros]], `NoPresidio`).
+- **O miolo** (`PrediosDoPresidio.miolo`, de frente para o norte): o adro com o mastro; a muralha de concreto de 6 a 8 com a
   CONCERTINA por cima (no semiaberto, 25%, o alambrado de 4); a portaria no meio da fachada (a eclusa coberta entre dois portões de aço,
   `Estabelecimentos.portaDeAco`); a administração de 2 andares à esquerda (as janelas gradeadas, a faixa azul, a escada) e a sala da
   revista à direita, com as portas para a eclusa; o PÁTIO DOS VEÍCULOS (o asfalto de `PATIO_Z0` a `PATIO_Z1`, livre: o mod Carros o lê
@@ -1444,14 +1506,14 @@ presença nas ruas da polícia, como viaturas fazendo bloqueios". O desenho, o l
 
 ### Os bloqueios policiais (Bloqueios; M4A3, 16/10/2026)
 - **A conta** (`Bloqueios`, pura, guardada no `Rodovias.bloqueios` por cidade, À PARTE da `Sinalizacao`, que ela só lê): na metrópole,
-  1 + raio / 150 bloqueios (60% em avenida, 40% em rua) e mais um na rua da fachada do presídio; em `CHANCE_NA_VILA` (25%) das vilas, um.
+  1 + raio / 150 bloqueios (60% em avenida, 40% em rua); em `CHANCE_NA_VILA` (25%) das vilas, um. (Até 17/10/2026, mais um na rua da
+  fachada do presídio; com o presídio fora da cidade, o da frente dele é o da esplanada: acima.)
   Cada um: 2 ou 3 viaturas atravessadas (o arranjo `V`, `LINHA` ou `DE_LADO`; na avenida, na diagonal, uma atrás da outra, e às vezes a
   terceira parada atrás da barreira), os CONES em leque antes delas (30% caídos), os CAVALETES junto (20% caídos), às vezes a BARREIRA de
   concreto (só na avenida) e a FILA de 1 ou 2 carros parados antes dos cones. Na rua fecha a pista inteira (os cones dos dois lados); na
   avenida, um lado do canteiro (em 25%, os dois). A viatura do primeiro lado sai batida em 20%.
-- **Onde não** (as recusas, contadas em `recusas()`): a menos de `LONGE_DA_ESQUINA` (12) de uma ponta do trecho, num ponto de ônibus (menos
-  o da fachada do presídio, que passa por cima: o ônibus do ponto sai), numa reserva do mobiliário (com o afundamento do metrô), num
-  trecho destruído, na rua que chega na rotatória, a menos de 40 de outro bloqueio, nem na zona da queda na metrópole (o núcleo, os
+- **Onde não** (as recusas, contadas em `recusas()`): a menos de `LONGE_DA_ESQUINA` (12) de uma ponta do trecho, num ponto de ônibus, numa
+  reserva do mobiliário (com o afundamento do metrô), num trecho destruído, na rua que chega na rotatória, a menos de 40 de outro bloqueio, nem na zona da queda na metrópole (o núcleo, os
   montes, o voo baixo, a asa baixa, o fogo: `QuedaNaMetropole.Plano.zona`). O sorteio é próprio (`Bloqueios.SAL`).
 - **No mundo:** as peças são `Sinalizacao.Bloco` deitados no chão (y `NO_CHAO`) das coisas novas `Coisa.CONE`, `CAVALETE` e `BARREIRA`; o
   `Mobiliario` as escreve no fim, com as mesmas regras da peça deitada (o chão firme da própria coluna), pelo `Rodovias.bloqueiosPerto`. As
@@ -1727,16 +1789,43 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
 | a obra (ObrasDaQuedaTest, 500 quedas) | o topo é um só: 491.208 colunas do núcleo, todas com o topo do plano; a laje solta (a revisão: só na pista) em 1.640 das 9.364 beiras na pista (17,5%), todas em cima do asfalto rachado, nenhuma fora do plano (a prova, a regra de antes em 10 quedas: 91 fora do asfalto; antes da revisão, 5.133 lajes em toda beira da rua, 63% fora do asfalto); o desenho dos testes igual ao do jogo (o cortado) em 1.425 de 1.425 lotes (a prova, o lote seguinte: 1.425 diferentes); o pilar de madeira, no desenho sem o corte, 2.301 troncos a 1 do núcleo em 58 quedas, e no cortado 0 no núcleo; o chão queimado, 248.368 de 433.392 colunas no fogo (o lote arrasado 29.284, o quintal aberto 29.014, a calçada e o canteiro 0); a ordem dos chunks, 21.134 colunas iguais em 1.349 chunks; nada de pé no núcleo nem nos montes (160.262 postes, 249.097 objetos); a conta do chunk, 0,05 ms na mediana; as provas, as mesmas da tabela da parte c, todas pegando |
 | o avião (QuedasNaMetropoleTest, o mundo 11, 115 quedas) | o contrato com os prédios cortados e o chão da parte c: 2.540 objetos (2.530 antes da revisão da revisão: a beira nova), nada flutua nem entra no chão, nenhuma célula dentro de prédio de pé (645 com o meio num lote); a laje solta debaixo de 7 objetos (a prova pelo contrato, a cena sem a regra no mundo 22: 3 objetos dentro da laje em 3 das 55 quedas refeitas); a cauda presa em 2 das 4 quedas que a pedem nos mundos 11, 22, 33 e 55, com os 3 apoios da pose posta medidos no teste, e as outras deitadas no leito (o leito nunca vazio, o grupo da cauda nunca menor que pela conta de antes); o chão da parte c (`oChaoDaParteC`) e os postes dela (`oMobiliarioDaParteC`) conferidos, acima (o resto no [[13-os-avioes]]) |
 
-### A polícia e os presídios (M4A3, 16/10/2026, na conta; sem rodada no jogo)
-- **O presídio** (`PresidioNaMetropoleTest`, 200 metrópoles sintéticas de raio 380 a 520): 85 com o presídio (42,5%; o dado deu 85, e
-  todas acharam o quarteirão); o limite da mudança conferido em 60 (27 com, 33 sem: as sem saíram iguais, as com, a de antes menos os
-  lotes dele mais ele). O desenho (`PrediosDoPresidioTest`, 200 sementes): o rombo em 86 de 200 (43%), 30% das portas das celas
-  arrombadas em 2.432 celas, o pátio sempre livre, nada voando em 120 projetados com o estrago.
-- **Os bloqueios** (`BloqueiosTest`, 30 metrópoles): 116 de 124 pedidos (94%), o da fachada do presídio em 14 de 19 (as recusas: a
-  esquina e o mobiliário), os arranjos LINHA 48, V 42, DE_LADO 26, avenida 59 e rua 57, 887 cones (272 caídos), 75 carros na fila; nas
-  vilas, 14 de 80 com um (17,5%); nas metrópoles com a queda, nenhuma peça na zona dela (215 conferidas).
-- **As prévias** (`PreviaDoPresidioTest`, os PNG da planta de cima, da fachada e do corte): a muralha fechada com a portaria, o pátio
-  de asfalto atrás dela, o muro de dentro, o pavilhão e a quadra; conferidas pelo agente, a palavra final é a foto no jogo.
+### A polícia e os presídios (M4A3, 16/10/2026; o presídio fora da cidade, 17/10/2026; na conta, sem rodada no jogo)
+- **Antes, no quarteirão** (16/10/2026, o teste que saiu): 85 de 200 metrópoles sintéticas com o presídio (42,5%).
+- **O presídio fora da cidade** (`PresidiosTest`, os mundos 11 e 22 com o Rodovias inteiro, 17/10/2026, depois da revisão): 93 de 247
+  metrópoles com o presídio (37,7%; 118 sorteadas pelo dado de 50%, 79% delas acharam lugar; antes da revisão, 97, 39,3%); as folgas da
+  borda 40 (10), 64 (33), 96 (27) e 140 (23); da borda da cidade até a cerca de fora, 90 blocos em média; o que mais recusa candidato é o
+  acesso (1.482 de 2.569 candidatos nos dois mundos), depois o chão (304), as rodovias (231) e os vulcões (185); 93 acessos (40 com a
+  saída reta e a curva), 192 blocos em média, a maior rampa de 14; todas as folgas conferidas contra os pontos de verdade (as rodovias, as
+  outras cidades, os trilhos, os aeroportos, as pistas, as quedas, os distritos, as bases, os postos, as ruínas; o acesso fora das
+  cidades, afastado do lote, e a junção achada, na altura do asfalto, na rodovia inteira e longe dos bloqueios militares); a ordem dos
+  pedidos não muda nada; O RESTO IGUAL (538 linhas do retrato: os aeroportos, as pistas, as quedas, os distritos, as bases, os bloqueios
+  militares e policiais, os postos e as plantas das cidades, com os presídios calculados antes e sem eles); A CIDADE COM A PLANTA DE ANTES
+  (12 metrópoles, 5 delas sorteadas, iguais ao mundo sem o M4A3, nenhum PRESIDIO dentro); o chão do presídio só no alcance e fora das
+  cidades (148.104 colunas, de 2 em 2); o plantasPerto entrega o presídio sozinho no lote. O custo: com as bases e os distritos já
+  feitos, os presídios das 115 metrópoles do mundo 11 em 2,7 s (~23 ms por metrópole, uma vez; a `Industrias` própria refaz os distritos).
+- **O desenho** (`PrediosDoPresidioTest`, 200 sementes): o miolo IGUAL ao desenho de antes, bloco a bloco, em 200 presídios (6,1 milhões
+  de células), e o sorteio do prédio segue igual para o estrago; o rombo em 91 de 200, 30% das portas das celas arrombadas (3.060
+  celas), o pátio sempre livre; a cerca de fora fechada menos o portão e os rasgos, rasgada em 111 de 200, e os 103 rombos com o rasgo
+  na frente; a faixa e a pista da esplanada livres; o bloqueio em 160 presídios: 801 cones, 373 cavaletes (eram 406: os 33 debaixo de uma
+  viatura saíram na revisão), a barreira em 52 (32%), 320 viaturas, tudo no asfalto livre; 318 carros no estacionamento; nada voando em
+  120 projetados com o estrago. No mod Carros (`NoPresidioTest`, 80 presídios): o ônibus em 46, 145 de 160 viaturas do bloqueio couberam,
+  nenhuma célula de veículo em cima de uma peça do bloqueio.
+- **A queda na metrópole** (`QuedaNaMetropoleTest`): o `HASH_DOS_PLANOS` dos 500 planos voltou a 0x1670BCC282AA849EL, o de antes do M4A3
+  (no quarteirão, o presídio mudava a queda das cidades com ele: 0x026869165C23D581L). A Frota da cidade do hash (`FrotaSemAQuedaTest`)
+  ficou igual (a cidade não sorteou o presídio): 3 de 661 ruas mudam, todas com bloqueio.
+- **Os bloqueios das cidades** (`BloqueiosTest`, 30 metrópoles, sem o da fachada desde 17/10/2026): 102 de 105 pedidos, os arranjos LINHA
+  44, V 36, DE_LADO 22, avenida 56 e rua 46, 762 cones (238 caídos), 64 carros na fila; nas vilas, 14 de 80 com um (17,5%); nas
+  metrópoles com a queda, nenhuma peça na zona dela (190 conferidas).
+- **As prévias** (`PreviaDoPresidioTest`: a planta de cima, a fachada do portão de fora e o corte de 4 sítios, com as peças e as viaturas
+  do bloqueio e os carros do estacionamento por cima; `PreviaDosPresidiosTest`: 3 presídios do mundo 11 de cima numa janela de 640 blocos
+  com a cidade, as ruas, os lotes, as rodovias e o acesso): o presídio lê como isolado, na franja da cidade, com o campo aberto em volta;
+  conferidas pelo agente, a palavra final é a foto no jogo.
+- **O build inteiro** (17/10/2026, com a máquina dividida com outros dois builds): passa, menos os dois testes de TEMPO do mod Carros: o
+  `AvioesBaseTest.oDesmontar...` (5,58 ms contra 5; passou sozinho logo depois) e o `QuedasNaMetropoleTest.oCusto` (a primeira conta
+  fria, 359 ms de CPU contra a trava de 300). O `oCusto` falha igual no commit de antes desta mudança (f19eb59), rodado na mesma carga
+  (343,8 ms; o avião sozinho 140,6 ms contra 109,4 aqui): é a medida de tempo, não a conta. Na revisão (17/10/2026, o mesmo dia, com a
+  máquina dividida com outros builds): o build inteiro PASSOU, todos os testes de todos os mods, os dois de tempo também (a primeira
+  conta fria do `oCusto`, 234 ms de CPU na mediana), em 40 min.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
@@ -1867,6 +1956,14 @@ A 2a mediu o custo do chão cru (~2 ms por medida), e a medida passou de 8 em 8 
   caía no TerraplenagemDoTerminalTest (no main de antes, 374 testes de 53 classes) e, com a caixa do roteiro no QuedaNaMetropoleTest, no
   BeiraDaViaTest (165 testes de 23 classes); com 1.536 MB, as 59 classes (431 testes). Cada classe que guarda os mundos solta no
   `@AfterAll`.
+- **Um prédio dentro do presídio, ou o presídio colado na cidade** (17/10/2026): alguém novo nasce fora das cidades sem que o sítio do
+  presídio o leia (o presídio é o nível 4: lê tudo o que está fora das cidades), ou uma folga do `Presidios` encolheu. O
+  `PresidiosTest.oPlantasPertoEntregaOPresidioSozinhoNoLote` e o `asFolgasNuncaSaoVioladas` pegam; uma conta nova fora das cidades entra
+  nos `Obstaculos` do `Presidios` (e na conferência do teste).
+- **O presídio sem estrada**: todos os acessos candidatos cortam outro presídio (o `PresidiosDoMundo.lotesAEvitar`) e a planta fica com
+  o acesso null; o `PresidiosTest.oAcessoEscolhidoNaoCortaOutroPresidioNemBaseNemDistrito` reprova.
+- **A cidade com um presídio dentro de novo, ou a planta dela mudada**: o `HASH_DOS_PLANOS` do `QuedaNaMetropoleTest` e o
+  `PresidiosTest.aCidadeVoltaAPlantaDeAntes` pegam (a planta da metrópole não lê o presídio).
 
 ## O que conferir antes de mexer
 

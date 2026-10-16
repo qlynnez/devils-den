@@ -72,8 +72,12 @@ class FrotaSemAQuedaTest {
 		assertFalse(HashDeAntes.hash(new ArrayList<Object>(deAntes.subList(0, deAntes.size() - 1))) == h);
 	}
 
+	/**
+	 * Com o M4A3 só mudam as ruas com bloqueio policial. Desde 17/10/2026 o presídio fica fora da cidade: a planta é a de antes, e nenhuma rua
+	 * muda por ele (antes, as ruas perto dele também podiam mudar).
+	 */
 	@Test
-	void comOM4A3SoMudamAsRuasDosBloqueiosEDoPresidio() {
+	void comOM4A3SoMudamAsRuasDosBloqueios() {
 		Rodovias r = ComposicoesTest.mundo(11);
 		Povoado cidade = cidade(r);
 		List<List<Carro>> agora = frota(r, cidade);
@@ -82,7 +86,6 @@ class FrotaSemAQuedaTest {
 		NaCalcada.esquecer();
 		NoBloqueio.esquecer();
 		PlantaDaMetropole pl = r.plantaDaMetropole(cidade);
-		com.devilsden.ruinas.cidade.Predio presidio = pl.presidio();
 		int mudaram = 0;
 		int comBloqueio = 0;
 		for (int k = 0; k < pl.ruas().size(); k++) {
@@ -93,13 +96,11 @@ class FrotaSemAQuedaTest {
 				continue;
 			}
 			mudaram++;
-			boolean pertoDoPresidio = presidio != null && presidio.encosta(Math.min(rua.a().x(), rua.b().x()), Math.min(rua.a().z(), rua.b().z()),
-					Math.max(rua.a().x(), rua.b().x()), Math.max(rua.a().z(), rua.b().z()), 20);
-			assertTrue(bloqueio || pertoDoPresidio, "a rua " + k + " mudou sem bloqueio nem presídio perto");
+			assertTrue(bloqueio, "a rua " + k + " mudou sem bloqueio");
 		}
 		long h = HashDeAntes.hash(new ArrayList<Object>(agora));
-		System.out.printf(Locale.ROOT, "[medida] com o M4A3: %d de %d ruas mudaram (%d com bloqueio; presídio: %s), o hash 0x%016XL%n", mudaram,
-				pl.ruas().size(), comBloqueio, presidio != null, h);
+		System.out.printf(Locale.ROOT, "[medida] com o M4A3: %d de %d ruas mudaram (%d com bloqueio; o presídio sorteado: %s, fora da cidade), o hash "
+				+ "0x%016XL%n", mudaram, pl.ruas().size(), comBloqueio, com.devilsden.ruinas.presidio.Presidios.sorteada(r.povoados(), cidade), h);
 		assertEquals(HASH_DA_FROTA_COM_O_M4A3, h, "a Frota com o M4A3 mudou");
 	}
 }
