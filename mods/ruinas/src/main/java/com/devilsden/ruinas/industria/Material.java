@@ -1,0 +1,59 @@
+package com.devilsden.ruinas.industria;
+
+/**
+ * O QUE VAI EM CADA BLOCO DAS ESTRUTURAS DA INDÚSTRIA (M4A5, 16/10/2026), sem dizer ainda de que bloco do jogo: a ObrasDaIndustria escolhe
+ * (só blocos das Ruínas e da Terra, e uns poucos do jogo que o projeto já usa: a corrente, a escada de mão, o alçapão de ferro, o
+ * cascalho). Nenhum é água, lava nem fogo (a regra do dono): o IndustriasTest confere a lista.
+ * <p>
+ * O JEITO de cada um diz o que o 'dir' da célula quer dizer (Obra): SIMPLES (nada), EIXO (0 o eixo u, 1 o y, 2 o v), PAINEL (o painel
+ * corre ao longo de u, 0, ou de v, 2), VIRADO (0 norte = a frente, −v; 1 leste, +u; 2 sul, +v; 3 oeste, −u) e TRELICA (o eixo, como o
+ * painel; a barra SOBE para o + do eixo). O 'extra' (de 0 a 15) é a forma do pallet e a cor do contêiner.
+ */
+public enum Material {
+	/** Nada: a célula não mexe no mundo. */
+	NADA(Jeito.SIMPLES, false),
+	/** O ar de propósito (o vão aberto dentro de uma estrutura que corta o que estava ali). */
+	AR(Jeito.SIMPLES, false),
+	CONCRETO(Jeito.SIMPLES, true), CONCRETO_RACHADO(Jeito.SIMPLES, true), REBOCO(Jeito.SIMPLES, true), REBOCO_RACHADO(Jeito.SIMPLES, true),
+	TIJOLO(Jeito.SIMPLES, true), ENTULHO(Jeito.SIMPLES, true), CHAPA(Jeito.SIMPLES, true), TELHA(Jeito.SIMPLES, true),
+	ASFALTO(Jeito.SIMPLES, true), CASCALHO(Jeito.SIMPLES, true), PINTURA_AMARELA(Jeito.SIMPLES, true), TAMBOR(Jeito.SIMPLES, false),
+	PNEUS(Jeito.SIMPLES, false), TABUAS(Jeito.SIMPLES, true),
+	/** As lajes (a metade de baixo do bloco). */
+	LAJE_CONCRETO(Jeito.SIMPLES, false), LAJE_ENTULHO(Jeito.SIMPLES, false), LAJE_TELHA(Jeito.SIMPLES, false),
+	/** A grade do piso das plataformas (o alçapão de ferro fechado, na metade de cima). */
+	GRADE_DE_PISO(Jeito.SIMPLES, false),
+	/** A viga de aço, o tubo (o poste deitado ou de pé) e a corrente. */
+	VIGA(Jeito.EIXO, true), TUBO(Jeito.EIXO, false), CORRENTE(Jeito.EIXO, false),
+	/** Os painéis: a grade enferrujada (o guarda-corpo, as aletas do transformador), o vidro sujo, o quebrado, o alambrado e o portão. */
+	GRADE(Jeito.PAINEL, false), VIDRO(Jeito.PAINEL, false), VIDRO_QUEBRADO(Jeito.PAINEL, false), ALAMBRADO(Jeito.PAINEL, false),
+	PORTAO(Jeito.PAINEL, false),
+	/** A treliça (o painel com a barra diagonal): a que sobe, a que desce e a cruz. */
+	TRELICA_SOBE(Jeito.TRELICA, false), TRELICA_DESCE(Jeito.TRELICA, false), TRELICA_CRUZ(Jeito.TRELICA, false),
+	/** A escada de telha (o dente de serra), a de concreto, a escada de mão, o pallet e o contêiner (a chapa e a porta). */
+	ESCADA_TELHA(Jeito.VIRADO, false), ESCADA_CONCRETO(Jeito.VIRADO, false), ESCADA_DE_MAO(Jeito.VIRADO, false), PALLET(Jeito.VIRADO, false),
+	CONTEINER(Jeito.VIRADO, true), CONTEINER_PORTA(Jeito.VIRADO, true);
+
+	/** O que o 'dir' da célula quer dizer. */
+	public enum Jeito {
+		SIMPLES, EIXO, PAINEL, VIRADO, TRELICA
+	}
+
+	public final Jeito jeito;
+	/** É um bloco cheio (que segura o que vem em cima e o que encosta do lado)? */
+	public final boolean cheio;
+
+	Material(Jeito jeito, boolean cheio) {
+		this.jeito = jeito;
+		this.cheio = cheio;
+	}
+
+	/** Põe alguma coisa no mundo (não é NADA)? */
+	public boolean poe() {
+		return this != NADA;
+	}
+
+	/** Um bloco sólido de verdade (não é NADA nem AR)? */
+	public boolean solido() {
+		return this != NADA && this != AR;
+	}
+}

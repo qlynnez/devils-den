@@ -46,6 +46,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaQueda.registrar(dispatcher));
 		// as pistas de terra (M4A2g, 09/10/2026): /dd pista ir CENA e contar
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaPista.registrar(dispatcher));
+		// os distritos industriais (M4A5, 16/10/2026)
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaIndustria.registrar(dispatcher));
 		// a queda de avião dentro das metrópoles (M4A2h-a, 10/10/2026): /dd metropole quedas RAIO NOME [caminho]; desde a parte e
 		// (10/10/2026), /dd metropole queda contar RAIO NOME e /dd metropole queda ir CENA INDICE VISTA DIST ALT [JEITO] [FAMILIA]
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaQuedaDaMetropole.registrar(dispatcher));

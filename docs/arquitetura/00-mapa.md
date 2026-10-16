@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 10/10/2026
+atualizado: 16/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -36,6 +36,8 @@ Comece aqui:
 - "onde ficam os trens parados do metrô, e como cabem no túnel?" → [[11-o-metro]] (o vagão: [[09-os-carros]]).
 - "que móveis tem dentro dos prédios (o escritório, a vendinha, o mercado, a farmácia, o hospital, a praça), como os cômodos são achados
   e como os móveis desviam da porta, da escada e dos carros?" → [[14-a-decoracao]].
+- "que metrópole tem distrito industrial, onde ele fica, que plantas tem (a metalúrgica, a química, os silos, a subestação) e como são as
+  estruturas, o estrago e os veículos parados?" → [[15-a-industria]].
 
 | documento | responde |
 |---|---|
@@ -53,6 +55,7 @@ Comece aqui:
 | [[13-os-avioes]] | os aviões (M4A2, no mod Carros): a seção de avião (a Categoria.AVIAO: as caixas explícitas, o raio de 10 m, a meia escala, as variantes da pintura 2), a família e a montagem (a pose do grupo, o espelho, o tonel virado), o dono de cada célula, a pose pelos 3 apoios, o casco de placas giradas e a arte por posição, o desgaste (o parado em pontos e escorridos, o destroço e o queimado), os amassados da destruição, o desenho (a distância do avião, a guarda, a luz do grupo), as seis famílias (o jato médio; o teco-teco, o bimotor e o turbo-hélice; o jato regional; o jato largo), os aviões nos aeroportos (as cenas de cada grau, as peças soltas, os miúdos, o fogo), os aviões caídos fora dos aeroportos (as cenas de cada tipo de queda, a saída, os montes de areia) e os teco-tecos das pistas de terra, a integração das partes, as vitrines, como acrescentar uma família e os números medidos |
 | [[14-a-decoracao]] | a decoração (a 1ª e a 2ª leva, 15/10/2026, o mod devilsden_decoracao): os 85 móveis e os três estados (inteiro, gasto, tombado), os modelos e as texturas por código, os cômodos do Volume pronto (a porta, as entradas, a escada), os ambientes por tipo de prédio, as receitas e as regras (o caminho aberto, a densidade), o gancho que mobilia sem mudar os prédios e desvia dos veículos, o lixo nas calçadas, as prévias e os roteiros |
 | [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos; desde 09/10/2026, as pistas de terra perto das cidades sem aeroporto (o sítio, a planta, o chão, o hangarzinho e a mobília) e as quedas de avião fora dos aeroportos (na linha da pista e no ermo: onde, longe de quê, também da pista de terra, e o chão da queda) |
+| [[15-a-industria]] | os distritos industriais (M4A5, a 1ª rodada, 16/10/2026, no mod Ruínas): quem tem (~1/3 das metrópoles), o sítio do lado de uma rodovia de saída (longe das pistas de terra e das quedas), a espinha, a portaria, a entrada, os lotes de cada tipo (a metalúrgica com o dente de serra, a chaminé e o alto-forno; a química com os tanques, as torres, a tubovia e o flare; os silos com o elevador e o forno; a subestação com os transformadores, os pórticos e a torre), o armazém, o estrago, nada voando, as obras no chunk, os veículos parados do mod Carros, as prévias e o roteiro |
 
 ## Estado em 06/10/2026
 
@@ -106,6 +109,9 @@ Comece aqui:
   na pista, os 3 apoios medidos na pose posta; e de novo no mesmo dia: a beira que sobe pelo alto do corte, o grupo da cauda
   inteiro, a prova da laje pelo contrato): sem rodada no jogo. Ver [[08-cidades-e-estradas]], "A queda de avião dentro da
   metrópole (M4A2h)", e [[13-os-avioes]], "O avião e os carros da queda na metrópole".
+- **M4A5 (os distritos industriais, a 1ª rodada) feito na conta em 16/10/2026** (o build inteiro passa): ~1/3 das metrópoles com
+  distrito, as quatro plantas (a metalúrgica, a química, os silos, a subestação) e o armazém, o estrago, os veículos parados; vistos só
+  nas prévias da conta, sem rodada no jogo (o roteiro `industriais.txt`). Ver [[15-a-industria]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 
