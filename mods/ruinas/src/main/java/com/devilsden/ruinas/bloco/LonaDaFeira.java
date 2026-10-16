@@ -15,13 +15,13 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A LONA desbotada da barraca da feira (a ressalva 5 do dono, 17/10/2026; proposta do agente): o pano fino de 1,5 px no pé do bloco, na COR
+ * A LONA desbotada da barraca da feira (a ressalva 5 do dono, 16/10/2026; proposta do agente): o pano fino de 1,5 px no pé do bloco, na COR
  * desbotada (o azul, o laranja, o verde, o amarelo, o vermelho), com a sujeira, as manchas de chuva e o pano puído. Em cima dos canos da
  * barraca é o teto; no chão, a lona que caiu. A FORMA: INTEIRA, RASGADA (os rasgos e os furos: o céu aparece) ou CAIDA (a aba pendurada
  * na beira do teto, na face da FACING, com a ponta rasgada). Os modelos e as texturas saem do lab/gera_comercio.py, com o nome
  * lona_da_feira_COR (o bloco é o lona_da_feira). Não é a Lona das barracas dos soldados (o pano grosso verde-oliva ou areia, a rampa de
  * 45 graus e a parede, do lab/gera_militar.py): as duas nasceram no mesmo dia em frentes paralelas, com a forma e a função diferentes, e
- * ficaram dois blocos (17/10/2026).
+ * ficaram dois blocos (16/10/2026).
  */
 public class LonaDaFeira extends Letreiro {
 	public enum Cor implements StringRepresentable {

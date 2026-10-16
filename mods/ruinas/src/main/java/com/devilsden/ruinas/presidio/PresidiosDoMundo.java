@@ -26,7 +26,7 @@ import com.devilsden.ruinas.presidio.Presidios.Sitio;
 import net.minecraft.server.level.ServerLevel;
 
 /**
- * OS PRESÍDIOS DE UM MUNDO (17/10/2026): o sítio de cada um (Presidios, a conta pura) e a planta (PlantaDoPresidio), feitos uma vez e
+ * OS PRESÍDIOS DE UM MUNDO (16/10/2026): o sítio de cada um (Presidios, a conta pura) e a planta (PlantaDoPresidio), feitos uma vez e
  * guardados, e o que o resto pergunta por retângulo (o Rodovias.plantasPerto: a Construcao, o mod Carros e o mod Decoração; as obras do
  * chunk, o terreno reservado, o dev). Um objeto por Rodovias, guardado no próprio Rodovias (Rodovias.presidios, como as bases: um mapa
  * estático fraco por Rodovias o prenderia na memória). No mundo sem o M4A3 (as provas dos hashes de antes), NENHUM.
@@ -145,7 +145,7 @@ public final class PresidiosDoMundo {
 
 	/**
 	 * O trecho da rodovia da junção do acesso candidato ({px, pz, kx, kz, jx, jz, semente do trecho, estação}), ou null.
-	 * ⛑ 17/10/2026 (a revisão): a semente do trecho vai no double[] do acesso, que só guarda 53 bits; o "(long) a[6]" de antes quase nunca dava
+	 * ⛑ 16/10/2026 (a revisão): a semente do trecho vai no double[] do acesso, que só guarda 53 bits; o "(long) a[6]" de antes quase nunca dava
 	 * a semente de 64 bits, o trecho não era achado e a junção ficava na altura do chão cru (não na do asfalto da rodovia, que pode estar num
 	 * aterro ou num corte), e a conferência "a rodovia no chão na junção" não conferia nada. Agora compara como double, só as rodovias.
 	 */

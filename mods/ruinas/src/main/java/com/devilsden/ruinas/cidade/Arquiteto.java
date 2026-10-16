@@ -101,11 +101,11 @@ public final class Arquiteto {
 				c.limparOLeito(v);
 			}
 			consertarBombas(v);
-			// o banco (17/10/2026): o caixa eletrônico sem a outra metade e a porta do cofre sem os quatro quartos saem inteiros
+			// o banco (16/10/2026): o caixa eletrônico sem a outra metade e a porta do cofre sem os quatro quartos saem inteiros
 			if (p.tipo() == Tipo.BANCO) {
 				consertarComercio(v);
 			}
-			// a oficina (⛑ 17/10/2026, a revisão): o que o desabar deixou em cima do fosso ficaria voando sobre o buraco no mundo
+			// a oficina (⛑ 16/10/2026, a revisão): o que o desabar deixou em cima do fosso ficaria voando sobre o buraco no mundo
 			if (p.tipo() == Tipo.OFICINA) {
 				taparOFosso(v);
 			}
@@ -2439,7 +2439,7 @@ public final class Arquiteto {
 			// a ferrovia (M4A1b)
 			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
 			case ESTACAO -> "escritorio";
-			// o comércio (17/10/2026), provisório como o resto: a agência como o escritório, a oficina como o galpão; a feira não guarda
+			// o comércio (16/10/2026), provisório como o resto: a agência como o escritório, a oficina como o galpão; a feira não guarda
 			case BANCO -> "escritorio";
 			case OFICINA -> "galpao";
 			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA, FEIRA -> null;
@@ -2806,7 +2806,7 @@ public final class Arquiteto {
 	}
 
 	/**
-	 * As peças de várias partes do comércio (17/10/2026) que o estrago partiu saem inteiras: o CAIXA ELETRÔNICO sem a outra metade (como a
+	 * As peças de várias partes do comércio (16/10/2026) que o estrago partiu saem inteiras: o CAIXA ELETRÔNICO sem a outra metade (como a
 	 * bomba) e a PORTA DO COFRE fora de um quadrado de 2 × 2 do mesmo rumo (o disco não fica pela metade). Não sorteia nada.
 	 */
 	static void consertarComercio(Volume v) {
@@ -2842,7 +2842,7 @@ public final class Arquiteto {
 	}
 
 	/**
-	 * O FOSSO da oficina (⛑ 17/10/2026, a revisão): no mundo, a Construcao cava o FOSSO (o piso e o bloco de baixo) e o degrau (o piso); no
+	 * O FOSSO da oficina (⛑ 16/10/2026, a revisão): no mundo, a Construcao cava o FOSSO (o piso e o bloco de baixo) e o degrau (o piso); no
 	 * desenho eles são peças sólidas, e o desabar (o pedaço do telhado que a explosão soltou cai no primeiro sólido de baixo) pode deixar o
 	 * entulho em cima deles, que no mundo voaria sobre o buraco (1 em ~1.500 oficinas com a explosão em cima do fosso, a medida da revisão).
 	 * A célula do fosso com algo sólido em cima vira o ENTULHO que tapou o buraco ali. Não sorteia nada.

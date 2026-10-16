@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 import com.devilsden.ruinas.cidade.Predio.Frente;
 
 /**
- * A PRÉVIA DO PRESÍDIO (M4A3, 15/10/2026; o sítio fora da cidade desde 17/10/2026), sem jogo: para cada um de 4 presídios (o projetar
+ * A PRÉVIA DO PRESÍDIO (M4A3, 15/10/2026; o sítio fora da cidade desde 16/10/2026), sem jogo: para cada um de 4 presídios (o projetar
  * inteiro do lote do sítio, com o estrago), a PLANTA DE CIMA (a peça mais alta de cada coluna, mais clara quanto mais alta: a cerca de fora,
  * a faixa, a esplanada e o miolo), a FACHADA (do portão de fora) e o CORTE atravessado no meio do primeiro pavilhão. O sítio com a cidade
  * ao lado é a PreviaDosPresidiosTest (no pacote presidio).

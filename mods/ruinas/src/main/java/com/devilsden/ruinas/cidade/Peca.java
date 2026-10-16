@@ -88,7 +88,7 @@ public enum Peca {
 	// ------------------------------------------------------------ o presídio (M4A3, 15/10/2026)
 	/** O arame em rolo por cima da muralha e do alambrado (o rumo dá o eixo, como o ALAMBRADO) e o holofote apagado da guarita (o rumo é a frente). */
 	CONCERTINA, HOLOFOTE,
-	// --------------------------------------------- o comércio: o banco, a oficina e a feira (a ressalva 5 do dono, 17/10/2026)
+	// --------------------------------------------- o comércio: o banco, a oficina e a feira (a ressalva 5 do dono, 16/10/2026)
 	/**
 	 * O BANCO: o CAIXA ELETRÔNICO arrombado na fachada (dois blocos de alto: a metade sai pela vizinhança; rumo: para onde a tela olha),
 	 * a PORTA DO COFRE redonda, aberta (2 × 2 blocos: a parte sai pela vizinhança; rumo: para onde a face de fora olha) e as GAVETAS DO

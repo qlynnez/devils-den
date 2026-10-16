@@ -34,7 +34,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * A câmera e a contagem do comércio das cidades (a ressalva 5 do dono, 17/10/2026: o banco, a oficina mecânica e a feira):
+ * A câmera e a contagem do comércio das cidades (a ressalva 5 do dono, 16/10/2026: o banco, a oficina mecânica e a feira):
  * <pre>
  * /dd comercio ir TIPO INDICE VISTA DIST ALT   a câmera no INDICE-ésimo banco, oficina ou feira (TIPO) mais perto: VISTA quina (a diagonal
  *                                              da quina da frente, olhando o meio), fora (da rua, olhando a fachada), dentro (no térreo,

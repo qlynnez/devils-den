@@ -18,7 +18,7 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
- * AS RODOVIAS DE ANTES (17/10/2026, a revisão da 2ª rodada dos militares e das peças soltas): a prova de que o resto das rodovias gera
+ * AS RODOVIAS DE ANTES (16/10/2026, a revisão da 2ª rodada dos militares e das peças soltas): a prova de que o resto das rodovias gera
  * igual. No mundo 11 do ComposicoesTest, as rodovias a até raio + 420 das 115 metrópoles das 16 × 16 células (252 trechos): por trecho,
  * a FROTA inteira (os carros civis, com as reservas dos bloqueios militares), as PEÇAS SOLTAS de cada carro (a roda solta só pelo tipo, a
  * semente, as rodas, a ferrugem e o número de lugares: ela deitou DE PROPÓSITO, a ressalva 4 do dono, e o lugar da que era de pé mudou) e
@@ -29,7 +29,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * ou as peças das rodovias de hoje mudaram.
  */
 class RodoviasDeAntesTest {
-	/** Medido em 17/10/2026 no main de antes (f19eb59) e neste ramo: o mesmo número (5.046 carros em 252 rodovias, 85 com bloqueio militar). */
+	/** Medido em 16/10/2026 no main de antes (f19eb59) e neste ramo: o mesmo número (5.046 carros em 252 rodovias, 85 com bloqueio militar). */
 	static final long DIGITAL_DAS_RODOVIAS = 0x8CDB349FEDE6245CL;
 
 	@Test

@@ -82,7 +82,7 @@ class PreviaDosInterioresTest {
 				{Mobilia.SECADOR_DE_CABELO, 0xD0D0D8}, {Mobilia.QUADRO_NA_PAREDE, 0xC060C0}, {Mobilia.VASO_DECORATIVO, 0xB06040},
 				{Mobilia.CORTINA_RASGADA, 0x9A7A60}, {Mobilia.SACO_NA_LAJE, 0x181818}, {Mobilia.SACOS_NA_LAJE, 0x303030},
 				{Mobilia.CAIXA_NA_LAJE, 0xB89060}, {Mobilia.ENTULHO_NA_LAJE, 0x908880}, {Mobilia.PNEU_NA_LAJE, 0x404040},
-				// o comércio (17/10/2026)
+				// o comércio (16/10/2026)
 				{Mobilia.ORGANIZADOR_DE_FILA, 0x4060C0}, {Mobilia.MOTOR_NO_CAVALETE, 0x585858}, {Mobilia.COMPRESSOR_DE_AR, 0xB03028}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
@@ -155,7 +155,7 @@ class PreviaDosInterioresTest {
 				// a 4ª leva: o posto (a conveniência e a oficina), as caras novas da loja, o estoque do mercado
 				{"posto", Tipo.POSTO, 1, Ambiente.OFICINA}, {"loja_lavanderia", Tipo.LOJA, 1, Ambiente.LAVANDERIA},
 				{"loja_cabeleireiro", Tipo.LOJA, 1, Ambiente.CABELEIREIRO}, {"casa_sobrado", Tipo.SOBRADO, 1, Ambiente.BANHEIRO},
-				// o comércio (17/10/2026): a agência do banco, a oficina mecânica e a feira
+				// o comércio (16/10/2026): a agência do banco, a oficina mecânica e a feira
 				{"banco", Tipo.BANCO, 1, Ambiente.AGENCIA}, {"oficina_mecanica", Tipo.OFICINA, 1, Ambiente.MECANICA}, {"feira", Tipo.FEIRA, 1}};
 		Path saida = pasta();
 		int feitas = 0;

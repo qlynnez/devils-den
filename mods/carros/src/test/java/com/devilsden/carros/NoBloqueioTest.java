@@ -25,7 +25,7 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * AS VIATURAS DOS BLOQUEIOS (M4A3, 16/10/2026), nas metrópoles sintéticas do BloqueiosTest: as viaturas de um bloqueio não se encostam (a
  * Pegada), nenhum carro da Frota da rua encosta nelas (as reservas dos bloqueios entram na Frota), todas assentadas na pista (a folga das
  * rodas); e a ficha do ônibus tem o acessório "grades" com a chance 0 (só a pintura liga). Os veículos do presídio (o pátio, o bloqueio da
- * esplanada e o estacionamento, desde 17/10/2026 fora da cidade) são do NoPresidioTest.
+ * esplanada e o estacionamento, desde 16/10/2026 fora da cidade) são do NoPresidioTest.
  */
 class NoBloqueioTest {
 	private static final Povoados POVOADOS = new Povoados(91, (x, z) -> false);

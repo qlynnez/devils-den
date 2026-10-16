@@ -6,7 +6,7 @@ import com.devilsden.ruinas.industria.Material;
 import com.devilsden.ruinas.industria.Obra;
 
 /**
- * O ACAMPAMENTO DOS SOLDADOS (17/10/2026; a ressalva do dono depois da corrida: "Bloqueios militares em rodovias: senti a falta da adição
+ * O ACAMPAMENTO DOS SOLDADOS (16/10/2026; a ressalva do dono depois da corrida: "Bloqueios militares em rodovias: senti a falta da adição
  * de algumas tendas improvisadas dos soldados, onde apenas colocar um veículo blindado estacionado deu a impressão de ser muito
  * superficial"; o pedido do orquestrador: as tendas também nas bases; tudo aqui é PROPOSTA do agente). O desenho, numa Obra (a do
  * pacote industria), de um retângulo de lu (ao longo da via) × lv (para longe dela: v = 0 é a beira de quem chega da via), y = 0 a camada

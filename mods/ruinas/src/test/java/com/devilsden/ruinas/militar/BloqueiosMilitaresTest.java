@@ -160,7 +160,7 @@ class BloqueiosMilitaresTest {
 	}
 
 	/**
-	 * ⛑ 17/10/2026 (a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos soldados"): O ACAMPAMENTO ao lado da
+	 * ⛑ 16/10/2026 (a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos soldados"): O ACAMPAMENTO ao lado da
 	 * via, atrás dos sacos de areia. Toda coluna da obra dele longe da pista (a 8 do eixo ou mais: os sacos vão até MEIA + 3), fora das
 	 * cidades, longe dos postos e das outras rodovias; no acesso da base, fora do núcleo; o chão da conta a até 3 do nível dele (4 nas
 	 * colunas fora da grade de 2 em 2 da busca); a obra sem
@@ -282,7 +282,7 @@ class BloqueiosMilitaresTest {
 			for (BloqueiosMilitares.Veiculo v : x.veiculos()) {
 				s.append(v.tipo()).append(v.s()).append(v.lado()).append(v.semente()).append(' ');
 			}
-			// o acampamento (a revisão, 17/10/2026): o lugar, o nível, a frente e as células
+			// o acampamento (a revisão, 16/10/2026): o lugar, o nível, a frente e as células
 			for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : x.acampamentos()) {
 				s.append(java.util.Arrays.toString(a.retangulo())).append(a.y0()).append(a.frente()).append(java.util.Arrays.deepHashCode(a.obra().colunas()))
 						.append(' ');
@@ -292,7 +292,7 @@ class BloqueiosMilitaresTest {
 	}
 
 	/**
-	 * ⛑ 17/10/2026 (a revisão do acampamento): nenhum acampamento dos bloqueios (das entradas e dos acessos das bases) encosta num prédio
+	 * ⛑ 16/10/2026 (a revisão do acampamento): nenhum acampamento dos bloqueios (das entradas e dos acessos das bases) encosta num prédio
 	 * do mundo (as ruínas soltas, as vilas, os postos e os prédios da beira das rodovias: o Rodovias.plantasPerto), com 1 de folga: o
 	 * acampamento aplaina o chão e limpa o que está em cima (a ruína ficava cortada ao meio, com a barraca dentro).
 	 */
@@ -333,7 +333,7 @@ class BloqueiosMilitaresTest {
 	}
 
 	/**
-	 * ⛑ 17/10/2026 (a revisão do acampamento): TODO CHUNK que tem uma coluna do acampamento acha o bloqueio dele (o
+	 * ⛑ 16/10/2026 (a revisão do acampamento): TODO CHUNK que tem uma coluna do acampamento acha o bloqueio dele (o
 	 * BasesDoMundo.bloqueiosPerto que o ObrasDaBase.pecas pergunta), o das entradas e o dos acessos das bases. O acampamento do acesso vai
 	 * a até ~26 do eixo da estrada da base, e o alcance da planta só a 11: o chunk de fora do alcance não achava a planta, e a parte de
 	 * lá do acampamento não nascia (a barraca cortada na divisa do chunk).

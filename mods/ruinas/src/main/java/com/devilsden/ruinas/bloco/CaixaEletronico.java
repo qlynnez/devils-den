@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 /**
- * O CAIXA ELETRÔNICO arrombado da fachada do banco (a ressalva 5 do dono, 17/10/2026; proposta do agente): o gabinete de aço de dois
+ * O CAIXA ELETRÔNICO arrombado da fachada do banco (a ressalva 5 do dono, 16/10/2026; proposta do agente): o gabinete de aço de dois
  * blocos de alto, embutido na parede, com a frente (FACING) para a rua. Embaixo, o cofre do caixa; em cima, a tela apagada e trincada,
  * o teclado e a boca do cartão. A FORMA: ABERTO (a porta do cofre de baixo arrancada da dobradiça, pendurada aberta, o cofre vazio) ou
  * ARRANCADO (a frente toda arrancada: a tela estourada, o teclado sumido, o buraco escuro). Sem letra, sem logo. Como a bomba do posto,

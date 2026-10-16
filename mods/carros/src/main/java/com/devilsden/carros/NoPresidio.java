@@ -17,7 +17,7 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.presidio.PlantaDoPresidio;
 
 /**
- * OS VEÍCULOS DO PRESÍDIO (M4A3, 15/10/2026; o pedido do dono: "incluir o ônibus dos presidiários"; desde 17/10/2026 o presídio fica fora
+ * OS VEÍCULOS DO PRESÍDIO (M4A3, 15/10/2026; o pedido do dono: "incluir o ônibus dos presidiários"; desde 16/10/2026 o presídio fica fora
  * da cidade, e o lote dele é o sítio inteiro: PrediosDoPresidio):
  * <ul>
  * <li>o PÁTIO DOS VEÍCULOS atrás da portaria do miolo (PrediosDoPresidio.patioDosVeiculos), ao comprido, em duas fileiras: o ÔNIBUS DE

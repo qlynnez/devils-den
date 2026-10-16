@@ -106,7 +106,7 @@ public final class Rodovias {
 	/** Os centros dos vulcões (os do construtor), para as contas de fora que precisam deles (as bases militares, 16/10/2026). */
 	private final Ferrovias.Vulcoes vulcoes;
 	private volatile com.devilsden.ruinas.militar.BasesDoMundo bases;
-	/** Os presídios fora das cidades (17/10/2026: o nível 4, lê as bases; ninguém do Rodovias os lê, só o plantasPerto os entrega). */
+	/** Os presídios fora das cidades (16/10/2026: o nível 4, lê as bases; ninguém do Rodovias os lê, só o plantasPerto os entrega). */
 	private volatile com.devilsden.ruinas.presidio.PresidiosDoMundo presidios;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
@@ -131,9 +131,9 @@ public final class Rodovias {
 	private final Map<Long, Sinalizacao> sinaisDasRodovias = new ConcurrentHashMap<>();
 	/** Os bloqueios policiais de cada cidade (M4A3, Bloqueios): à parte da sinalização, que eles leem. */
 	private final Map<Long, Bloqueios> bloqueiosDasCidades = new ConcurrentHashMap<>();
-	/** O M4A3 ligado (o presídio, fora das cidades desde 17/10/2026, e os bloqueios); desligado só nas provas dos hashes de antes (semM4A3). */
+	/** O M4A3 ligado (o presídio, fora das cidades desde 16/10/2026, e os bloqueios); desligado só nas provas dos hashes de antes (semM4A3). */
 	private boolean m4a3 = true;
-	/** O comércio ligado (o banco, a oficina e a feira, 17/10/2026); desligado só nas provas dos hashes de antes (semComercio). */
+	/** O comércio ligado (o banco, a oficina e a feira, 16/10/2026); desligado só nas provas dos hashes de antes (semComercio). */
 	private boolean comercio = true;
 	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
@@ -270,7 +270,7 @@ public final class Rodovias {
 	}
 
 	/**
-	 * O mundo SEM O COMÉRCIO (o banco, a oficina e a feira da ressalva 5 do dono, 17/10/2026, desligados): só as provas dos hashes de antes,
+	 * O mundo SEM O COMÉRCIO (o banco, a oficina e a feira da ressalva 5 do dono, 16/10/2026, desligados): só as provas dos hashes de antes,
 	 * que mostram que tirando o comércio a conta volta a ser a de antes. Chamar antes de qualquer planta.
 	 */
 	public Rodovias semComercio() {
@@ -296,7 +296,7 @@ public final class Rodovias {
 	}
 
 	/**
-	 * Os presídios deste mundo (17/10/2026: fora das cidades, na franja delas), feitos uma vez e guardados AQUI, como as bases; no mundo
+	 * Os presídios deste mundo (16/10/2026: fora das cidades, na franja delas), feitos uma vez e guardados AQUI, como as bases; no mundo
 	 * sem o M4A3, nenhum. O plantasPerto os entrega (o prédio de cada um).
 	 */
 	public com.devilsden.ruinas.presidio.PresidiosDoMundo presidios() {
@@ -853,7 +853,7 @@ public final class Rodovias {
 		perto.addAll(this.estacoesPerto(x0, z0, x1, z1, 40));
 		// o hangarzinho das pistas de terra (M4A2g)
 		perto.addAll(this.pistas.perto(x0, z0, x1, z1, 40));
-		// o presídio fora da cidade (17/10/2026): o prédio do sítio inteiro; ninguém nasce em cima dele (o sítio lê todos)
+		// o presídio fora da cidade (16/10/2026): o prédio do sítio inteiro; ninguém nasce em cima dele (o sítio lê todos)
 		perto.addAll(this.presidios().perto(x0, z0, x1, z1, 40));
 		int folga = 34 + 40;
 		for (int cx = Math.floorDiv(x0 - folga, Povoados.CELULA_RUINA); cx <= Math.floorDiv(x1 + folga, Povoados.CELULA_RUINA); cx++) {

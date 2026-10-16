@@ -15,7 +15,7 @@ import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 
 /**
- * OS CARROS DA OFICINA MECÂNICA (a ressalva 5 do dono, 17/10/2026: "oficinas mecânicas nas cidades"; o desenho é o PrediosDoComercio das
+ * OS CARROS DA OFICINA MECÂNICA (a ressalva 5 do dono, 16/10/2026: "oficinas mecânicas nas cidades"; o desenho é o PrediosDoComercio das
  * Ruínas). Proposta do agente, conta pura e guardada (o sal 0xCA77_0030L, pela semente da oficina):
  * <ul>
  * <li>o carro EM CIMA DO FOSSO (70% das oficinas que têm o fosso), ao comprido dele;</li>
@@ -29,7 +29,7 @@ import com.devilsden.ruinas.povoado.Povoados;
  * </ul>
  * Só onde cabe no desenho (Vagas.cabe: nada de pé nas células do carro, o chão inteiro). As peças da ficha dos carros da oficina (o
  * JuntoDosCarros.doCarro, com a roda que pode ficar de pé) não entram: as da oficina são estas (o Estacionar tira os carros dela da lista),
- * e desde a revisão (17/10/2026) também as do carro do meio-fio (o NaFrente da oficina: as rodas deitadas, pecasDaFrente).
+ * e desde a revisão (16/10/2026) também as do carro do meio-fio (o NaFrente da oficina: as rodas deitadas, pecasDaFrente).
  */
 public final class NaOficina {
 	private static final Map<Long, List<Carro>> GUARDADOS = new ConcurrentHashMap<>();
@@ -310,7 +310,7 @@ public final class NaOficina {
 	}
 
 	/**
-	 * ⛑ 17/10/2026 (a revisão): AS RODAS DO CARRO DO MEIO-FIO da oficina (o NaFrente, desmontado: sem as rodas em 60%) também DEITADAS, no
+	 * ⛑ 16/10/2026 (a revisão): AS RODAS DO CARRO DO MEIO-FIO da oficina (o NaFrente, desmontado: sem as rodas em 60%) também DEITADAS, no
 	 * chão da rua dele. Antes ele levava as peças da ficha (JuntoDosCarros.doCarro), onde a roda podia sair de pé, o que a ressalva 4 do dono
 	 * recusou. Um sorteio só delas (as peças de dentro da oficina não mudam).
 	 */

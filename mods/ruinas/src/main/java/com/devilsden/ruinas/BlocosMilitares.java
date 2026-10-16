@@ -23,7 +23,7 @@ import net.minecraft.world.level.material.MapColor;
  * os SACOS DE AREIA, a parede de sacos em três fiadas desencontradas, ao longo de x quando a frente é o norte (a PecaVirada, como a
  * barreira de concreto). A concertina, o holofote e a barreira de concreto são os da polícia (BlocosDaPolicia).
  * <p>
- * ⛑ 17/10/2026 (a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos soldados, onde apenas colocar um veículo
+ * ⛑ 16/10/2026 (a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos soldados, onde apenas colocar um veículo
  * blindado estacionado deu a impressão de ser muito superficial"): O ACAMPAMENTO dos soldados, nos bloqueios e nas bases: a LONA das
  * barracas (verde-oliva e areia; a rampa, a rasgada e a parede: Lona), a VARA da estrutura (Vara), o CATRE, a MESA DOBRÁVEL, os GALÕES,
  * a CAIXA MILITAR, o VARAL com os panos e o LIXO do acampamento (as PecaVirada). As texturas e os JSON saem do lab/gera_militar.py. Sem
@@ -32,7 +32,7 @@ import net.minecraft.world.level.material.MapColor;
 public final class BlocosMilitares {
 	public static final Block SACOS_DE_AREIA = registrar("sacos_de_areia", new PecaVirada(BlockBehaviour.Properties.of().mapColor(MapColor.SAND)
 			.strength(1.2F, 4.0F).sound(SoundType.WOOL).noOcclusion(), Block.box(0, 0, 2, 16, 16, 14)));
-	// o acampamento (17/10/2026)
+	// o acampamento (16/10/2026)
 	public static final Block LONA_VERDE = registrar("lona_verde", new Lona(lona(MapColor.COLOR_GREEN)));
 	public static final Block LONA_AREIA = registrar("lona_areia", new Lona(lona(MapColor.SAND)));
 	public static final Block VARA = registrar("vara", new Vara(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F)

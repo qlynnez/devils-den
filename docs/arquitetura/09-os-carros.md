@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 17/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 17/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest)
+atualizado: 16/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest); desde 16/10/2026, as PEÇAS SOLTAS junto dos carros (JuntoDosCarros e o ChaoDoMundo do Estacionar; os tipos PECA_RODA_DE_CARRO, PECA_PORTA_DE_CARRO, PECA_CAPO, PECA_PARA_CHOQUE, PECA_MIUDEZAS e PECA_PNEUS_EMPILHADOS; lab/veiculos/peca_*.py e _peca_carro.py; os testes JuntoDosCarrosTest e PreviaDasPecasSoltasTest; o /dd pecas do devilsden_dev, IrNasPecas); desde 16/10/2026, os carros da OFICINA mecânica (NaOficina, o carro do meio-fio da oficina no NaFrente; o teste NaOficinaTest)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -97,7 +97,7 @@ No meio-fio da rua da fachada, com uma chance por prédio (proposta do agente): 
 era 25%: só o limiar subiu, as de antes ficam onde estavam; a porta aberta em 40%; em 8% das delegacias, num sorteio próprio, também o
 ÔNIBUS DE PRESOS, `NaFrente.onibusNaDelegacia`), a ambulância no hospital (30%, a porta de trás aberta em 35%), o caminhão de
 bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e no galpão (20%) e a
-moto na loja, na farmácia e na conveniência (12%); desde 17/10/2026, o carro desmontado na oficina mecânica (50%: o hatch, o sedã, a
+moto na loja, na farmácia e na conveniência (12%); desde 16/10/2026, o carro desmontado na oficina mecânica (50%: o hatch, o sedã, a
 picape ou a van, sem as rodas em 60% ou nos aros, o porta-malas aberto em 30%, pela semente do sorteio: nenhum sorteio de antes muda). O lugar é o meio da fachada ou, se ali encosta num carro
 da rua ou no mobiliário (o ponto de ônibus), 6 ou 12 blocos adiante; se nada serve, fica sem.
 
@@ -111,7 +111,7 @@ em [[08-cidades-e-estradas]]).
   sem palavra). A textura continua de 512 x 512 (497 linhas usadas: com as barras a cada 5 px ela passava de 512 e dobrava).
 - **O PÁTIO DO PRESÍDIO** (`NoPresidio`, o sal `0xCA77_0021L`): em duas fileiras ao comprido do pátio dos veículos, o ônibus de presos em
   60% dos presídios (1 ou 2) e as viaturas nos lugares que sobram (cada uma em 70%); só onde cabe no desenho (`Vagas.cabe`).
-- **A ESPLANADA DO PRESÍDIO FORA DA CIDADE** (17/10/2026; o presídio em [[08-cidades-e-estradas]], "O presídio fora da cidade"): o
+- **A ESPLANADA DO PRESÍDIO FORA DA CIDADE** (16/10/2026; o presídio em [[08-cidades-e-estradas]], "O presídio fora da cidade"): o
   `NoPresidio` também põe as VIATURAS DO BLOQUEIO da pista da esplanada (`PrediosDoPresidio.bloqueio`: o lugar e o giro do plano, a porta do
   motorista aberta, a batida com os amassados de frente; o sal `0xCA77_0022L`; antes era o bloqueio da rua da fachada, pelo `NoBloqueio`) e
   os CARROS LARGADOS no estacionamento dos visitantes (`PrediosDoPresidio.estacionados`: o hatch, o sedã, a picape, a van; o sal
@@ -119,7 +119,7 @@ em [[08-cidades-e-estradas]]).
   metrópole dona (o `NoPresidio.doPredio` recebe a planta: a `PlantaDoPresidio`); o `Estacionar` passa a planta do laço dos prédios.
   **Medido (`NoPresidioTest`, 80 presídios sintéticos):** o ônibus no pátio em 46 (57%), 414 viaturas no pátio, 145 das 160 viaturas do
   bloqueio postas (91%: as outras encostariam num poste de luz ou no entulho do estrago), 168 carros dos visitantes (35% das vagas);
-  nenhum par na mesma coluna e, desde a revisão (17/10/2026), nenhuma célula de veículo em cima de uma peça do bloqueio (antes, 33 de 297
+  nenhum par na mesma coluna e, desde a revisão (16/10/2026), nenhuma célula de veículo em cima de uma peça do bloqueio (antes, 33 de 297
   viaturas cobriam um cavalete ou um cone, que ficava atravessado no carro; a peça debaixo da viatura saiu do plano, nas Ruínas:
   `PrediosDoPresidio.MEIA_VIATURA`). No mundo 11 do `ComposicoesTest`, 6 presídios conferidos fora da cidade, e a primeira viatura do bloqueio
   de cada um chega no chunk dela pelo `Estacionar.veiculosDoChunk`.
@@ -132,7 +132,7 @@ em [[08-cidades-e-estradas]]).
   deixa o pedaço do carro tomar o lugar do cone, do cavalete e da barreira (o deslize da `Frota.naPista` tira o veículo um pouco do lugar
   do plano, e a peça ficava atravessando a lataria).
 
-### A oficina mecânica (NaOficina; a ressalva 5 do dono, 17/10/2026)
+### A oficina mecânica (NaOficina; a ressalva 5 do dono, 16/10/2026)
 O dono pediu as oficinas mecânicas nas cidades ([[08-cidades-e-estradas]], "O comércio": o desenho com o fosso, o elevador e os portões);
 aqui, os carros desmontados de dentro e da frente delas. Proposta do agente, conta pura e guardada (o sal `0xCA77_0030L`, pela semente da
 oficina), lendo o Volume do desenho:
@@ -149,11 +149,11 @@ oficina), lendo o Volume do desenho:
   nenhuma roda de pé do `JuntoDosCarros.doCarro` aparecer ali;
 - **no mundo:** o `Estacionar.veiculosDoChunk` soma os carros da oficina aos de antes (como os do presídio: passam pelo filtro único da
   queda e entram no `veiculos` da decoração, que não põe móvel nas células deles); as peças, no `construir`, junto das outras.
-- **medido (17/10/2026, na conta; sem rodada no jogo; `NaOficinaTest`):** 400 oficinas sintéticas, 641 carros (327 sem rodas): no
+- **medido (16/10/2026, na conta; sem rodada no jogo; `NaOficinaTest`):** 400 oficinas sintéticas, 641 carros (327 sem rodas): no
   fosso 265 de 389 com fosso, no elevador 277 de 377 com elevador, no pátio 106; 1.618 peças candidatas (870 rodas deitadas, 597
   pilhas de pneus, 151 capôs), 1.528 postas no chunk. Na primeira metrópole do mundo 11, 11 oficinas (7 com o carro no meio-fio) e
   a Frota das 661 ruas igual com e sem o comércio.
-- **a revisão (17/10/2026, `NaOficinaEmTodosOsTamanhosTest`):** todos os tamanhos que a escolha dos lotes aceita (de 10 x 9 a 24 x 24,
+- **a revisão (16/10/2026, `NaOficinaEmTodosOsTamanhosTest`):** todos os tamanhos que a escolha dos lotes aceita (de 10 x 9 a 24 x 24,
   as quatro frentes, metade com uma explosão): 960 oficinas, 1.485 carros, todos cabendo no desenho e dentro do lote, 3.758 peças
   candidatas com as rodas deitadas, nenhuma exceção. O carro do MEIO-FIO da oficina (o NaFrente) levava as peças da ficha
   (`JuntoDosCarros.doCarro`), onde a roda podia sair de pé (o que a ressalva 4 do dono recusou): agora o `NaOficina.foraDasOficinas` o
@@ -849,7 +849,7 @@ leva a FERRUGEM DOS CARROS, as manchas da lataria, e não a regra fina dos aviõ
 
 | tipo | medidas (px) | o que é |
 |---|---|---|
-| PECA_RODA_DE_CARRO | 10 x 4 (de pé) | a roda de carro de 62 cm: o pneu cheio (rodas 0), o murcho (1) ou só o aro (2), com o disco pintado do `_peca.py`; sempre deitada (±90) desde 17/10/2026 (o modelo ainda serve de pé, rolagem 0) |
+| PECA_RODA_DE_CARRO | 10 x 4 (de pé) | a roda de carro de 62 cm: o pneu cheio (rodas 0), o murcho (1) ou só o aro (2), com o disco pintado do `_peca.py`; sempre deitada (±90) desde 16/10/2026 (o modelo ainda serve de pé, rolagem 0) |
 | PECA_PORTA_DE_CARRO | 16 x 20 x 2 | a porta caída de face para cima, na COR DO CARRO, com a moldura da janela vazia, a maçaneta, o friso e a ponta de trás torta |
 | PECA_CAPO | 18 x 26 x 2 | o capô amassado na cor do carro, com o vinco atravessado e o canto torto |
 | PECA_PARA_CHOQUE | 28 x 4 x 2 | o para-choque de plástico escuro dobrado no meio, as quinas viradas e os suportes de aço arrancados |
@@ -862,7 +862,7 @@ ordinal deles).
 
 **Onde ficam** (`JuntoDosCarros`; as chances são constantes no começo da classe):
 - o carro SEM RODAS (rodas 2): em 75%, a roda largada (30% deles, duas, uma de cada lado), DEITADA no chão a até 1 bloco; o caminhão
-  e o ônibus sem rodas, a roda grande em 50%. A roda solta sai cheia ou murcha. ⛑ 17/10/2026, a ressalva do dono ("vi uma roda de um
+  e o ônibus sem rodas, a roda grande em 50%. A roda solta sai cheia ou murcha. ⛑ 16/10/2026, a ressalva do dono ("vi uma roda de um
   carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que num cenário real, elas estariam caídas"): a de pé
   encostada na lataria (35%) saiu; o dado dela continua sendo tirado (`RODA_DE_PE`), e a roda que já era deitada sai igual; a que era
   de pé deita no lugar da deitada, com o lado da rolagem pelo giro (o `JuntoDosCarrosTest.nenhumaRodaSoltaDePe`);
@@ -872,8 +872,8 @@ ordinal deles).
   frente pesada (35%), caído na frente; as MIUDEZAS: os cacos (o sem vidro batido ou virado, 50%; o trincado batido, 12%), o retrovisor
   do lado amassado (35%) e a calota do carro só com os aros (20%), juntos numa peça só, do lado;
 - um PNEU SOLTO no ACOSTAMENTO da rodovia a cada 250 a 700 blocos (de um lado ou do outro, no meio do acostamento, deitado: desde
-  17/10/2026 a metade de pé também deita; nunca no trecho destruído nem fora do pedaço de pé, como a Frota);
-- as PILHAS DE PNEUS dos POSTOS: de 1 a 3 pilhas (de 2 a 5 pneus: 20, 35, 30 e 15%) e de 0 a 2 pneus soltos (deitados desde 17/10/2026),
+  16/10/2026 a metade de pé também deita; nunca no trecho destruído nem fora do pedaço de pé, como a Frota);
+- as PILHAS DE PNEUS dos POSTOS: de 1 a 3 pilhas (de 2 a 5 pneus: 20, 35, 30 e 15%) e de 0 a 2 pneus soltos (deitados desde 16/10/2026),
   cada um numa célula a
   céu aberto (nada em cima até o alto do desenho: nunca debaixo da cobertura, da oficina nem da loja) com o chão do lote, encostada
   numa parede de 2 de altura, nos PNEUS ou nos TAMBORES do pátio (o Volume do posto). As pilhas de dentro da oficina são da
@@ -968,10 +968,10 @@ ALT` e `/dd pecas contar RAIO` ([[05-ferramentas-de-teste]]); o roteiro é o `mo
   681 carros: 347 peças candidatas, 137 postas (39%): 66 rodas de carro, 7 rodas grandes, 7 portas, 11 capôs, 17 para-choques, 29
   miudezas; 23 pneus no acostamento (0,7 por km). Dos 95 carros sem rodas, 44 com a roda perto; dos 35 sem porta, 7 com ela no chão
   (a porta, de 1 x 1,25 bloco e fina, só cabe no chão de um topo só e de bloco inteiro: a rua da metrópole sintética tem o meio-fio e
-  os degraus de meio bloco). ⛑ 17/10/2026 (toda roda deitada): 135 postas (64 rodas de carro, 7 grandes, 7 portas, 11 capôs, 18
+  os degraus de meio bloco). ⛑ 16/10/2026 (toda roda deitada): 135 postas (64 rodas de carro, 7 grandes, 7 portas, 11 capôs, 18
   para-choques, 28 miudezas), 21 pneus no acostamento (0,6 por km), 44 dos 95 sem rodas com a roda perto; o `nenhumaRodaSoltaDePe`
   confere todos os lugares de todas as rodas (80 junto dos carros, 8 grandes; 68 no acostamento; 123 nos postos), nenhuma de pé.
-  A prova de que o resto saiu igual (a revisão, 17/10/2026, o `RodoviasDeAntesTest`): no mundo 11 do `ComposicoesTest`, as 252
+  A prova de que o resto saiu igual (a revisão, 16/10/2026, o `RodoviasDeAntesTest`): no mundo 11 do `ComposicoesTest`, as 252
   rodovias perto das 115 metrópoles, a Frota inteira (5.046 carros), as peças soltas de cada carro (a roda só pelo sorteio dela: o
   lugar da que era de pé mudou de propósito) e os pneus do acostamento (sem o rumo e a rolagem; o `comMeio` empurra o x e o z de uns
   centésimos pela forma) saem iguais ao main de antes (f19eb59), trecho a trecho. Fica de fora, para o dono decidir: a roda do trem de

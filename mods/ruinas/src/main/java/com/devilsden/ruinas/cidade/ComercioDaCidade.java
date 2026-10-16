@@ -11,7 +11,7 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
- * ONDE FICAM O BANCO, A OFICINA E A FEIRA (a ressalva 5 do dono, 17/10/2026: "gostaria de adicionar bancos e oficinas mecânicas nas
+ * ONDE FICAM O BANCO, A OFICINA E A FEIRA (a ressalva 5 do dono, 16/10/2026: "gostaria de adicionar bancos e oficinas mecânicas nas
  * cidades, além de adicionar uma estrutura com ocorrência baixa nas cidades menores: as 'feirinhas'"). Conta pura, chamada pela planta da
  * vila (depois dos lotes) e pela da metrópole (depois da queda: o plano dela não muda). Tudo com o SAL próprio, num canal só dele: sem o
  * comércio (Rodovias.semComercio, só nas provas), nada aqui roda, e a planta é a de antes. O LIMITE da mudança: o banco e a oficina são

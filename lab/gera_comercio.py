@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""GERA OS BLOCOS DO COMERCIO DAS CIDADES (a ressalva 5 do dono, 17/10/2026: os bancos, as oficinas mecanicas e as feirinhas; mod
+"""GERA OS BLOCOS DO COMERCIO DAS CIDADES (a ressalva 5 do dono, 16/10/2026: os bancos, as oficinas mecanicas e as feirinhas; mod
 Ruinas; proposta do agente): as texturas 16 x 16 (por codigo), os modelos de bloco e de item, os blockstates, o loot, os nomes (pt_br e
 en_us) e as tags da picareta e do machado de:
 - o CAIXA ELETRONICO arrombado (dois blocos de alto: embaixo o cofre do caixa, em cima a tela e o teclado; ABERTO: a porta do cofre
@@ -11,7 +11,7 @@ en_us) e as tags da picareta e do machado de:
 - a BANCA DA FEIRA (a mesa de tabuas nos cavaletes com os caixotes: as frutas podres, as secas, vazia, a balanca; a tombada; os caixotes
   no chao);
 - a LONA DA FEIRA desbotada da barraca (cinco cores; inteira, rasgada, caida na beira do teto). O bloco, os modelos e as texturas
-  se chamam lona_da_feira (17/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados, do lab/gera_militar.py.
+  se chamam lona_da_feira (16/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados, do lab/gera_militar.py.
 Sem palavra, sem logo, envelhecido; nada e comida de verdade. A arte e toda por codigo (nunca da Mojang).
 
 *** AS CONVENCOES ***
@@ -579,7 +579,7 @@ def banca_da_feira():
 
 
 def lona():
-    # o nome lona_da_feira (17/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados (lab/gera_militar.py); o sorteio da
+    # o nome lona_da_feira (16/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados (lab/gera_militar.py); o sorteio da
     # textura continua pelo nome "lona_COR" (a mesma arte de antes)
     for cor in CORES:
         t = {"lona": tex("lona_da_feira_" + cor), "rasgada": tex("lona_da_feira_" + cor + "_rasgada")}

@@ -25,7 +25,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
 import com.devilsden.ruinas.povoado.Terminais;
 
 /**
- * ONDE FICA O PRESÍDIO (17/10/2026; a ressalva do dono depois da corrida, docs/design/01: "bem como uma base militar, seria interessante que
+ * ONDE FICA O PRESÍDIO (16/10/2026; a ressalva do dono depois da corrida, docs/design/01: "bem como uma base militar, seria interessante que
  * o presídio ficasse periférico à cidade, porque obviamente na vida real jamais seria construído um presídio no meio de prédios
  * comerciais"). Desde o M4A3 (16/10/2026) o presídio ocupava um quarteirão do anel de fora da metrópole; agora ele fica FORA do tecido
  * urbano, na franja da cidade, com o terreno aberto em volta e um acesso asfaltado próprio até a rodovia. Conta pura, no molde do sítio das
@@ -102,7 +102,7 @@ public final class Presidios {
 	/** A altura da junção que diz "este acesso não serve" (o trecho não achado, a rodovia destruída ali: PresidiosDoMundo.alturaDaJuncao). */
 	public static final int SEM_JUNCAO = Integer.MIN_VALUE;
 	/**
-	 * O acesso se afasta do lote (a revisão, 17/10/2026: o acesso direto da portaria saía quase rente à cerca da frente, o asfalto colado nela
+	 * O acesso se afasta do lote (a revisão, 16/10/2026: o acesso direto da portaria saía quase rente à cerca da frente, o asfalto colado nela
 	 * por até 30 blocos, subindo ou descendo ao lado do lote em H): da portaria, no mínimo SAIDA_DO_LOTE de afastamento por bloco andado
 	 * (uns 30°), até LONGE_DO_LOTE (o asfalto e o talude inteiros fora do lote); o resto do acesso, sempre a LONGE_DO_LOTE.
 	 */
@@ -660,7 +660,7 @@ public final class Presidios {
 					return false;
 				}
 			}
-			// a largura do acesso com o talude (a revisão, 17/10/2026: com 8, o talude de 9,5 entrava até 1,5 bloco no alcance de quem já
+			// a largura do acesso com o talude (a revisão, 16/10/2026: com 8, o talude de 9,5 entrava até 1,5 bloco no alcance de quem já
 			// fez o chão antes, a borda da queda, a mistura da base e do distrito)
 			for (List<int[]> caixas : List.of(ob.pistas(), ob.quedas(), ob.distritos(), ob.bases())) {
 				for (int[] al : caixas) {

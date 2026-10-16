@@ -26,7 +26,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * os CONES (em pé e caídos) em leque antes delas, os CAVALETES listrados junto, às vezes a BARREIRA de concreto depois, e às vezes a FILA de
  * 1 ou 2 carros parados antes dos cones. Na rua, fecha a pista inteira; na avenida, um lado do canteiro (às vezes os dois).
  *
- * Quantos: na metrópole, 1 + raio / 150; nas vilas, 25% com um. Avenida 60%, rua 40%. (Até 17/10/2026, mais um na rua da fachada do
+ * Quantos: na metrópole, 1 + raio / 150; nas vilas, 25% com um. Avenida 60%, rua 40%. (Até 16/10/2026, mais um na rua da fachada do
  * presídio; o presídio saiu da cidade, e o bloqueio da frente dele agora fica na esplanada dele: PrediosDoPresidio.bloqueio.) Onde não:
  * a menos de LONGE_DA_ESQUINA de uma esquina, num ponto de ônibus, numa reserva do mobiliário (com o afundamento do metrô), num trecho
  * destruído (Desgaste), na rua que chega na rotatória do centro, no núcleo, num monte ou no voo baixo da queda na metrópole, nem

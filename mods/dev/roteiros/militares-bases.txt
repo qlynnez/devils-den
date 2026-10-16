@@ -1,4 +1,4 @@
-# AS BASES MILITARES E OS BLOQUEIOS MILITARES DAS RODOVIAS, A 2ª RODADA (17/10/2026; as ressalvas do dono depois da corrida, em
+# AS BASES MILITARES E OS BLOQUEIOS MILITARES DAS RODOVIAS, A 2ª RODADA (16/10/2026; as ressalvas do dono depois da corrida, em
 # docs/design/01-capitulo-1-ambientacao.md: "seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria
 # mais marcante" e "senti a falta da adição de algumas tendas improvisadas dos soldados"; o que foi feito em
 # docs/arquitetura/16-as-bases-militares.md). Num mundo NOVO (teste_militares_aerea): as bases, os bloqueios e os acampamentos só nascem

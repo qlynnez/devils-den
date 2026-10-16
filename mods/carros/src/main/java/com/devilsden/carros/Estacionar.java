@@ -87,7 +87,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
 					carros.addAll(NaFrente.doPredio(rodovias, p));
 				}
-				// o ônibus de presos e as viaturas no pátio do presídio (M4A3); desde 17/10/2026, fora da cidade, também as viaturas do bloqueio
+				// o ônibus de presos e as viaturas no pátio do presídio (M4A3); desde 16/10/2026, fora da cidade, também as viaturas do bloqueio
 				// e os carros largados na esplanada dele
 				if (p.tipo() == Predio.Tipo.PRESIDIO && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
 					for (Carro c : NoPresidio.doPredio(planta, p, () -> rodovias.volume(p, planta.explosoes()))) {
@@ -97,7 +97,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 						}
 					}
 				}
-				// os carros desmontados da oficina mecânica (17/10/2026): em cima do fosso, entre as colunas do elevador e no pátio da frente
+				// os carros desmontados da oficina mecânica (16/10/2026): em cima do fosso, entre as colunas do elevador e no pátio da frente
 				if (p.tipo() == Predio.Tipo.OFICINA && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
 					for (Carro c : NaOficina.doPredio(p, () -> rodovias.volume(p, planta.explosoes()))) {
 						int a = TipoDeCarro.ALCANCE_DA_RUA;
@@ -146,7 +146,7 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
-		// os carros da oficina mecânica (17/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
+		// os carros da oficina mecânica (16/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
 		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, NaOficina.foraDasOficinas(rodovias, x0, z0, carros));
 		pecasSoltas.addAll(NaOficina.pecasPerto(rodovias, x0, z0));
 		if (!metropole.planos().isEmpty()) {

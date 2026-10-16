@@ -11,7 +11,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A VARA da estrutura das barracas e dos varais (17/10/2026; proposta do agente): o pau descascado de 3 px, de pé (eixo Y: o pé da
+ * A VARA da estrutura das barracas e dos varais (16/10/2026; proposta do agente): o pau descascado de 3 px, de pé (eixo Y: o pé da
  * cumeeira, o poste do varal) ou deitado (X ou Z). O modelo sai do lab/gera_militar.py.
  */
 public class Vara extends RotatedPillarBlock {

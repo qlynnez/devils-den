@@ -241,7 +241,7 @@ public final class ObrasDaIndustria {
 			case PINTURA_BRANCA -> BlocosDoAeroporto.PINTURA_BRANCA.defaultBlockState();
 			case PLACA_DE_CONCRETO -> BlocosDoAeroporto.PLACA_DE_CONCRETO.defaultBlockState();
 			case CHAO_QUEIMADO -> BlocosDoAeroporto.CHAO_QUEIMADO.defaultBlockState();
-			// o acampamento dos soldados (17/10/2026)
+			// o acampamento dos soldados (16/10/2026)
 			case LONA -> ((extra & 1) == 0 ? com.devilsden.ruinas.BlocosMilitares.LONA_VERDE : com.devilsden.ruinas.BlocosMilitares.LONA_AREIA)
 					.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(c.rumo(dir)))
 					.setValue(com.devilsden.ruinas.bloco.Lona.FORMA, com.devilsden.ruinas.bloco.Lona.Forma.values()[Math.min(2, (extra >> 1) & 3)]);

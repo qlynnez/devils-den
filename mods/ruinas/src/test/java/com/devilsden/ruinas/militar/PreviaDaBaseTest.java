@@ -101,7 +101,7 @@ class PreviaDaBaseTest {
 			case SACOS_DE_AREIA -> 0xB09A6A;
 			case HOLOFOTE -> 0xE0E040;
 			case BARREIRA -> 0xC8C4BC;
-			// o acampamento (17/10/2026); a lona pela cor do extra (corDe)
+			// o acampamento (16/10/2026); a lona pela cor do extra (corDe)
 			case LONA -> 0x56603A;
 			case VARA -> 0x8A7458;
 			case CATRE -> 0x4E5A34;
@@ -231,7 +231,7 @@ class PreviaDaBaseTest {
 	}
 
 	static void pecasEVeiculos(BufferedImage img, int x0, int z0, int px, BloqueiosMilitares.Bloqueio b) {
-		// o acampamento ao lado da via (17/10/2026): o topo de cada coluna da obra dele, sombreado pela altura
+		// o acampamento ao lado da via (16/10/2026): o topo de cada coluna da obra dele, sombreado pela altura
 		for (Colocada a : b.acampamentos()) {
 			int[] r = a.retangulo();
 			for (int x = r[0]; x <= r[2]; x++) {

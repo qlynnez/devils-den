@@ -76,7 +76,7 @@ public enum Ambiente {
 	CABELEIREIRO,
 	/** O estoque do fundo do mercado: as prateleiras porta-pallet, os engradados, as caixas, os tambores. */
 	DEPOSITO,
-	// --------------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 17/10/2026)
+	// --------------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 16/10/2026)
 	/**
 	 * O salão da AGÊNCIA do banco (o cômodo do térreo mais perto da fachada): os organizadores de fila em frente do balcão dos caixas, as
 	 * fileiras de cadeiras de espera viradas para ele, as mesas dos gerentes com as cadeiras, os arquivos, o bebedouro, a papelada.
@@ -108,7 +108,7 @@ public enum Ambiente {
 			Map.entry("ESCOLA", ESCOLA), Map.entry("IGREJA", IGREJA), Map.entry("CASA", SALA), Map.entry("SOBRADO", SALA), Map.entry("EDIFICIO", SALA),
 			// a 3ª leva: a delegacia e os bombeiros; o presídio do M4A3 (ainda não existe no main: liga pelo nome quando nascer)
 			Map.entry("DELEGACIA", DELEGACIA), Map.entry("BOMBEIROS", BOMBEIROS), Map.entry("PRESIDIO", CELA),
-			// o comércio (17/10/2026): a agência do banco, a oficina mecânica e a feira a céu aberto
+			// o comércio (16/10/2026): a agência do banco, a oficina mecânica e a feira a céu aberto
 			Map.entry("BANCO", AGENCIA), Map.entry("OFICINA", MECANICA), Map.entry("FEIRA", FEIRA),
 			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
 			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),

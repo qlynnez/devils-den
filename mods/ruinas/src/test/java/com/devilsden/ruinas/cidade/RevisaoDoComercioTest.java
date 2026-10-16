@@ -18,7 +18,7 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
- * A REVISÃO DO COMÉRCIO (17/10/2026): o que o PrediosDoComercioTest não via, porque olha o desenho como o Volume o guarda e não como o mundo
+ * A REVISÃO DO COMÉRCIO (16/10/2026): o que o PrediosDoComercioTest não via, porque olha o desenho como o Volume o guarda e não como o mundo
  * o constrói.
  * <ul>
  * <li>O FOSSO da oficina é AR no mundo (a Construcao cava o piso e o bloco de baixo): o que o estrago, a explosão ou o desabar deixa em cima

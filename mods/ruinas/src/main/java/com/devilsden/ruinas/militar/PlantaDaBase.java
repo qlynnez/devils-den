@@ -101,7 +101,7 @@ public final class PlantaDaBase {
 	}
 
 	/**
-	 * O terreno do acampamento do bloqueio do acesso (17/10/2026): o chão da coluna como a planta vai deixar (o alvo, pelo chão cru da
+	 * O terreno do acampamento do bloqueio do acesso (16/10/2026): o chão da coluna como a planta vai deixar (o alvo, pelo chão cru da
 	 * leitura) e o lugar: fora do núcleo (a 4 dele), longe das rodovias (o talude delas), das cidades, dos trilhos e dos lotes a evitar (os
 	 * postos e as outras bases).
 	 */

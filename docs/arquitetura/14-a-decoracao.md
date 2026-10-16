@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
-atualizado: 17/10/2026
+atualizado: 16/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4
 ---
 
@@ -32,7 +32,7 @@ pouca gôndola, a enfermaria vazia, a mangueira que parecia bandeja, a gôndola 
 fina e a casa que escolhia os cômodos só pelo tamanho. Tudo consertado, mais a variedade barata: a oficina do posto, a lavanderia e o
 cabeleireiro (caras novas da loja), o quadro e o vaso nas paredes, a cortina rasgada nas janelas. Detalhes na seção "A 4ª leva", abaixo.
 
-Desde 17/10/2026, **o comércio das cidades** (a ressalva 5 do dono: o banco, a oficina mecânica e a feira das Ruínas,
+Desde 16/10/2026, **o comércio das cidades** (a ressalva 5 do dono: o banco, a oficina mecânica e a feira das Ruínas,
 [[08-cidades-e-estradas]]): os ambientes AGENCIA, CAIXAS, MECANICA e FEIRA e mais 3 móveis (122 ao todo): o organizador de fila, o motor
 no cavalete e o compressor de ar. Detalhes na seção "O comércio", abaixo.
 
@@ -114,7 +114,7 @@ a ESTACAO são escritório; a LOJA, a CONVENIENCIA e o POSTO, vendinha; o MERCAD
 praça; o SHOPPING e o TERMINAL, shopping; a ESCOLA; a IGREJA; a CASA, o SOBRADO e o EDIFICIO, casa. A DELEGACIA e os BOMBEIROS esperam
 a 3ª leva. O PRESIDIO (M4A3, 16/10/2026; proposta do agente) é a CELA: só o cômodo fechado de 4 a 12 células (a cela com a porta de
 grade fechada) ganha a cama de solteiro e a privada (às vezes a papelada); a cela arrombada se junta ao corredor e fica sem móvel, e o
-corredor, a administração e a sala da revista também (o refeitório não existe no desenho: anotado para a 3ª leva). Desde 17/10/2026 o
+corredor, a administração e a sala da revista também (o refeitório não existe no desenho: anotado para a 3ª leva). Desde 16/10/2026 o
 presídio fica fora da cidade, e o lote dele é o sítio inteiro (a cerca, a faixa, a esplanada e o presídio murado, [[08-cidades-e-estradas]]):
 o gancho continua achando o prédio pelo `Rodovias.plantasPerto` e mobilia as celas pelo tipo, como antes; a guarita de fora da esplanada é
 um cômodo de 1 célula, pequeno demais para a cela, e fica vazia. `Interiores.ambientes` resolve cômodo a cômodo (todos os sorteios com o sal das caras, à parte do dos móveis):
@@ -223,8 +223,8 @@ das células dos veículos do distrito (o `NaIndustria.perto`).
   lavar, o cesto de roupa, a cadeira de cabeleireiro, a bancada com espelho, o secador de capacete, o quadro na parede, o vaso de
   cerâmica, a cortina rasgada e os cinco do lixo na laje.
 
-### O comércio (17/10/2026: o banco, a oficina mecânica e a feira)
-A ressalva 5 do dono (17/10/2026): "gostaria de adicionar bancos e oficinas mecânicas nas cidades [...] as 'feirinhas'". Os prédios são
+### O comércio (16/10/2026: o banco, a oficina mecânica e a feira)
+A ressalva 5 do dono (16/10/2026): "gostaria de adicionar bancos e oficinas mecânicas nas cidades [...] as 'feirinhas'". Os prédios são
 das Ruínas ([[08-cidades-e-estradas]], "O comércio"); aqui, o que fica dentro deles. Proposta do agente:
 - **A tabela** (`Ambiente.POR_NOME`): o BANCO é a AGENCIA, a OFICINA é a MECANICA (a oficina do posto continua a OFICINA, a receita de
   antes) e a FEIRA é a FEIRA, a céu aberto (o `Comodos.aoAr`, como a praça). A oficina mecânica usa o `Comodos.comOficina`.
@@ -294,7 +294,7 @@ em cima dela; só se a laje de baixo está mesmo ali.
   prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel; desde a revisão, a gravação inteira e sem sobra: a tabela, ou os itens, e o
   nome), `InterioresDaIndustriaTest` (as obras da
   entrada e dos cinco tipos de lote: nada dentro de bloco nem voando, o escritório, o refeitório e o galpão com os móveis deles, a
-  colocada girada nos quatro rumos), `InterioresDoComercioTest` (a revisão de 17/10/2026: o banco, a oficina e a feira em todos os
+  colocada girada nos quatro rumos), `InterioresDoComercioTest` (a revisão de 16/10/2026: o banco, a oficina e a feira em todos os
   tamanhos que a escolha dos lotes aceita, as quatro frentes: 1.156 prédios, 40.872 móveis, nenhum fora do lote, em cima de outro, dentro
   de uma peça, voando nem em cima do fosso) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
   bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades.

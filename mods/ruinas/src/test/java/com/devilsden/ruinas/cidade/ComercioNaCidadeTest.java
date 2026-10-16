@@ -20,11 +20,11 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
- * ONDE FICAM O BANCO, A OFICINA E A FEIRA (a ressalva 5 do dono, 17/10/2026; ComercioDaCidade). As frequências (proposta do agente) em
+ * ONDE FICAM O BANCO, A OFICINA E A FEIRA (a ressalva 5 do dono, 16/10/2026; ComercioDaCidade). As frequências (proposta do agente) em
  * centenas de vilas e de metrópoles sintéticas, e O LIMITE DA MUDANÇA: a planta com o comércio é a de antes (a mesma conta com ele
  * desligado) com os lotes trocados (o mesmo retângulo, a mesma semente, o mesmo piso, a mesma frente, o mesmo estado; só o tipo, os andares
  * e o estilo novos) e, na vila da feira, menos os lotes do quarteirão dela, mais a FEIRA. As ruas, as explosões e o plano da queda de
- * avião, iguais (o presídio fica fora das cidades desde 17/10/2026: a planta não o tem). E no mundo do jogo (o mundo 11 dos hashes de antes): as 5 cidades do hash com e sem o comércio, pela mesma prova.
+ * avião, iguais (o presídio fica fora das cidades desde 16/10/2026: a planta não o tem). E no mundo do jogo (o mundo 11 dos hashes de antes): as 5 cidades do hash com e sem o comércio, pela mesma prova.
  */
 class ComercioNaCidadeTest {
 	private static final Povoados POVOADOS = new Povoados(77, (x, z) -> false);

@@ -58,12 +58,12 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		ROTATORIA,
 		/**
 		 * O PRESÍDIO da metrópole (M4A3, 15/10/2026; PrediosDoPresidio): murado, com as guaritas, a portaria, a administração, os pavilhões
-		 * das celas, o pátio do banho de sol e o pátio dos veículos. Desde 17/10/2026, fora da cidade (presidio.Presidios): o lote é o sítio
+		 * das celas, o pátio do banho de sol e o pátio dos veículos. Desde 16/10/2026, fora da cidade (presidio.Presidios): o lote é o sítio
 		 * inteiro, com a cerca de fora, a faixa de segurança e a esplanada. Conta como estabelecimento. ⚑ No fim do enum.
 		 */
 		PRESIDIO,
 		/**
-		 * O COMÉRCIO das cidades (a ressalva 5 do dono, 17/10/2026; PrediosDoComercio, ComercioDaCidade): o BANCO (a agência, num lote de
+		 * O COMÉRCIO das cidades (a ressalva 5 do dono, 16/10/2026; PrediosDoComercio, ComercioDaCidade): o BANCO (a agência, num lote de
 		 * casa da metrópole e das vilas médias: a fachada sóbria, a porta de vidro quebrada, os caixas eletrônicos arrombados, o balcão dos
 		 * caixas com o vidro, o cofre com a porta redonda aberta), a OFICINA mecânica (o galpão de rua com os portões de enrolar, o fosso, o
 		 * elevador de carro) e a FEIRA (a feirinha a céu aberto num quarteirão das vilas: as barracas de lona e as bancas de caixotes).

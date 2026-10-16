@@ -13,7 +13,7 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.terra.vulcao.Vulcoes;
 
 /**
- * O MUNDO DE TESTE DOS PRESÍDIOS (17/10/2026): o Rodovias inteiro dos mundos de teste da indústria e das bases (os sais 11 e 22, no chão de
+ * O MUNDO DE TESTE DOS PRESÍDIOS (16/10/2026): o Rodovias inteiro dos mundos de teste da indústria e das bases (os sais 11 e 22, no chão de
  * relevo, com os postos, as pistas de terra, as quedas, os distritos industriais e as bases militares) e o PresidiosDoMundo.de dele, como
  * no jogo. Guardado por sal (os testes dividem o mesmo; o 'novo' faz outro do zero, para as provas de ordem).
  */

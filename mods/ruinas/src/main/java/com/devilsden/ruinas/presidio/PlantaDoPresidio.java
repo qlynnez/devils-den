@@ -15,7 +15,7 @@ import com.devilsden.ruinas.povoado.Roteador;
 import com.devilsden.ruinas.presidio.Presidios.Sitio;
 
 /**
- * A PLANTA DE UM PRESÍDIO FORA DA CIDADE (17/10/2026), feita uma vez a partir do sítio (Presidios) e guardada (PresidiosDoMundo): o PRÉDIO
+ * A PLANTA DE UM PRESÍDIO FORA DA CIDADE (16/10/2026), feita uma vez a partir do sítio (Presidios) e guardada (PresidiosDoMundo): o PRÉDIO
  * (o Predio PRESIDIO do lote inteiro: a cerca de fora, a faixa de segurança, a esplanada com o bloqueio policial e o presídio murado de
  * sempre, PrediosDoPresidio; a Construcao o põe no mundo como todo prédio, pelo Rodovias.plantasPerto, e o mod Decoração mobilia as celas
  * pelo tipo), o ACESSO escolhido (a reta da portaria de fora até a beira da rodovia, com a altura da junção) e o que cada coluna é (chao):

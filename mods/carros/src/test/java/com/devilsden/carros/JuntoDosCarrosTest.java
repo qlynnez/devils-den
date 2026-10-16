@@ -435,7 +435,7 @@ class JuntoDosCarrosTest {
 	}
 
 	/**
-	 * ⛑ 17/10/2026 (a ressalva do dono: "vi uma roda de um carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que
+	 * ⛑ 16/10/2026 (a ressalva do dono: "vi uma roda de um carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que
 	 * num cenário real, elas estariam caídas"): NENHUMA roda solta de pé, em nenhum lugar de nenhuma peça: a do carro sem rodas (a de carro
 	 * e a grande do caminhão e do ônibus), o pneu do acostamento e o pneu solto do posto ficam deitados (a rolagem de 90 graus, para um lado
 	 * ou para o outro). As pilhas de pneus continuam de pé (são uma pilha).

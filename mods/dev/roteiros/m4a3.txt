@@ -1,5 +1,5 @@
-# M4A3, A POLÍCIA E OS PRESÍDIOS no jogo, COM O PRESÍDIO FORA DA CIDADE (17/10/2026; o pedido do dono de 08/10/2026: "Prisões e presídios:
-# incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como viaturas fazendo bloqueios"; a ressalva de 17/10/2026: "seria
+# M4A3, A POLÍCIA E OS PRESÍDIOS no jogo, COM O PRESÍDIO FORA DA CIDADE (16/10/2026; o pedido do dono de 08/10/2026: "Prisões e presídios:
+# incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como viaturas fazendo bloqueios"; a ressalva de 16/10/2026: "seria
 # interessante que o presídio ficasse periférico à cidade, porque obviamente na vida real jamais seria construído um presídio no meio de
 # prédios comerciais"; o resto é proposta do agente: docs/arquitetura/08-cidades-e-estradas.md, "O presídio fora da cidade"). Mundo NOVO
 # (teste_presidio, a semente 20261003): o presídio, os bloqueios e os veículos só nascem em chunk novo. ⚠ Se o mundo já existe, apague

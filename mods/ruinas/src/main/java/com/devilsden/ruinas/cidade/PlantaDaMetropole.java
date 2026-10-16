@@ -151,7 +151,7 @@ public final class PlantaDaMetropole implements Planta {
 	}
 
 	/**
-	 * A planta com o comércio (o banco e a oficina nos lotes trocados: a ressalva 5 do dono, 17/10/2026; ComercioDaCidade) ligado ou
+	 * A planta com o comércio (o banco e a oficina nos lotes trocados: a ressalva 5 do dono, 16/10/2026; ComercioDaCidade) ligado ou
 	 * desligado ('comComercio' false: só as provas do limite da mudança e dos hashes de antes; sem ele, a planta é a de antes).
 	 */
 	public static PlantaDaMetropole de(Povoado metro, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos, Sitio sitio,
@@ -304,7 +304,7 @@ public final class PlantaDaMetropole implements Planta {
 			planta.queda = QuedaNaMetropole.planejar(planta, povoados, greide, rodovias, sitio, regras);
 		}
 
-		// 7. o comércio (17/10/2026: a ressalva 5 do dono): o banco e a oficina nos lotes trocados, pelo dado de cada lote, com o sal próprio;
+		// 7. o comércio (16/10/2026: a ressalva 5 do dono): o banco e a oficina nos lotes trocados, pelo dado de cada lote, com o sal próprio;
 		// depois da queda (o plano dela não muda) e longe dela (o lote que ela toca fica como estava). Sem o comércio, nada aqui muda
 		if (comComercio) {
 			ComercioDaCidade.naMetropole(planta.predios, metro, povoados, planta.queda());

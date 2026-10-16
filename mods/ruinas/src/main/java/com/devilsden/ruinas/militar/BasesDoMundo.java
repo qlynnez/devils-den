@@ -35,7 +35,7 @@ import net.minecraft.server.level.ServerLevel;
  * postos das rodovias e o chão cru; os bloqueios das entradas leem as rodovias, o greide, o desgaste, os postos, a sinalização da rodovia,
  * os trilhos e o alcance das pistas, das quedas, dos distritos e das BASES. Nenhuma outra conta lê as bases nem os bloqueios militares
  * (só a Frota da rodovia, que descarta o carro sorteado em cima de um bloqueio; e, no jogo, a cratera e o espinho da Terra, pelo terreno
- * reservado: o alcance das bases e, desde 17/10/2026, o acampamento dos bloqueios).
+ * reservado: o alcance das bases e, desde 16/10/2026, o acampamento dos bloqueios).
  */
 public final class BasesDoMundo {
 	private static final int PLANTAS = 64;
@@ -374,7 +374,7 @@ public final class BasesDoMundo {
 	}
 
 	/**
-	 * O retângulo encosta no alcance de alguma base ou, desde 17/10/2026, no ACAMPAMENTO de algum bloqueio militar (o terreno reservado: a
+	 * O retângulo encosta no alcance de alguma base ou, desde 16/10/2026, no ACAMPAMENTO de algum bloqueio militar (o terreno reservado: a
 	 * cratera e o espinho da Terra não nascem ali; a revisão do acampamento: a cratera debaixo dele deixava as colunas fundas sem a parte
 	 * dela, a barraca no ar, e o espinho atravessava a lona)?
 	 */
@@ -439,7 +439,7 @@ public final class BasesDoMundo {
 
 	/**
 	 * O ACAMPAMENTO do bloqueio do acesso vai além do alcance da planta (a estrada da base com FOLGA_DO_ACESSO, 11, de cada lado; o
-	 * acampamento vai a até ~26 do eixo dela): as plantas são buscadas até isto mais longe, e a caixa do bloqueio decide (⛑ 17/10/2026,
+	 * acampamento vai a até ~26 do eixo dela): as plantas são buscadas até isto mais longe, e a caixa do bloqueio decide (⛑ 16/10/2026,
 	 * a revisão: o chunk de fora do alcance não achava a planta, e a parte de lá do acampamento não nascia; o
 	 * BloqueiosMilitaresTest.todoChunkDoAcampamentoAchaOBloqueio).
 	 */

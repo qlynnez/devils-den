@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A LONA DAS BARRACAS DOS SOLDADOS (17/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos
+ * A LONA DAS BARRACAS DOS SOLDADOS (16/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos
  * soldados"; proposta do agente): o pano grosso verde-oliva ou areia (um bloco por cor). A FORMA: a RAMPA (o pano a 45 graus de canto a
  * canto, subindo para a frente: com a facing norte, baixo no sul e alto no norte; duas rampas de cada lado fazem a barraca de duas águas),
  * a RASGADA (a mesma, com os furos) e a PAREDE (o pano de pé, ao longo de x com a facing norte: o fundo da barraca). A forma de colisão

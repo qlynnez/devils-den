@@ -22,7 +22,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * serviço... ficam também perto dos prédios deles"): no meio-fio da rua da fachada, com uma chance por prédio:
  * a viatura na delegacia (25%, a porta aberta em 40%), a ambulância no hospital (30%, a porta de trás aberta em
  * 35%), o caminhão de bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e
- * no galpão (20%), a moto na loja, na farmácia e na conveniência (12%) e, desde 17/10/2026, o carro desmontado na oficina mecânica (50%:
+ * no galpão (20%), a moto na loja, na farmácia e na conveniência (12%) e, desde 16/10/2026, o carro desmontado na oficina mecânica (50%:
  * o hatch, o sedã, a picape ou a van, sem as rodas ou nos aros). O lugar é o meio da fachada ou, se ali
  * encosta num carro da rua (Frota) ou no mobiliário dela (o ponto de ônibus), mais adiante ao longo da fachada;
  * se nada serve, fica sem. Conta pura (CarrosTest): os dois chunks concordam.
@@ -108,7 +108,7 @@ public final class NaFrente {
 			case BOMBEIROS -> 0.10;
 			case MERCADO -> 0.15;
 			case GALPAO -> 0.20;
-			// a oficina mecânica (17/10/2026): o carro esperando o conserto no meio-fio (o sorteio de antes; a oficina é tipo novo)
+			// a oficina mecânica (16/10/2026): o carro esperando o conserto no meio-fio (o sorteio de antes; a oficina é tipo novo)
 			case OFICINA -> 0.5;
 			default -> 0.12;
 		};

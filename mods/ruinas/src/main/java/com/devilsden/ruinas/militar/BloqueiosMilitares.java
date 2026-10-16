@@ -29,7 +29,7 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * </ul>
  * O que tem: a linha de CONCERTINA atravessada antes, as BARREIRAS de concreto em chicana (uma de cada lado, desencontradas), o CAMINHÃO
  * militar atravessado na pista, o JIPE de lado e às vezes o BLINDADO, os ninhos de SACOS DE AREIA nos dois acostamentos (o holofote apagado
- * num deles), o ACAMPAMENTO dos soldados ao lado da pista, atrás dos sacos (desde 17/10/2026, a ressalva do dono: "senti a falta da adição
+ * num deles), o ACAMPAMENTO dos soldados ao lado da pista, atrás dos sacos (desde 16/10/2026, a ressalva do dono: "senti a falta da adição
  * de algumas tendas improvisadas dos soldados"; acampamento: as barracas, o ninho de metralhadora vazio, a mesa, as caixas, os galões, o
  * varal, o lixo) e a FILA de carros civis parados antes, na mão de quem chegava (de 3 a 8 na rodovia). As peças são postas no chão firme
  * da própria coluna (ObrasDaBase.pecas); os veículos, pelo mod Carros (NaBase). As RESERVAS ({estação de, até, lado de, até}) vão para a
@@ -49,11 +49,11 @@ public final class BloqueiosMilitares {
 	public static final long C_ENTRADA = 1790;
 	public static final long C_LUGAR = 1791;
 	public static final long C_COMPOSICAO = 1792;
-	/** O acampamento dos soldados ao lado da via (17/10/2026): o sorteio dele sai da semente da composição com este canal. */
+	/** O acampamento dos soldados ao lado da via (16/10/2026): o sorteio dele sai da semente da composição com este canal. */
 	public static final long C_ACAMPAMENTO = 1793;
 	public static final long[][] CANAIS = {{SAL, C_ENTRADA}, {SAL, C_LUGAR}, {SAL, C_COMPOSICAO}, {SAL, C_ACAMPAMENTO}};
 	/**
-	 * O ACAMPAMENTO (17/10/2026, proposta do agente): a beira dele fica a isto do eixo da via (os sacos de areia vão até MEIA + 3; a reserva
+	 * O ACAMPAMENTO (16/10/2026, proposta do agente): a beira dele fica a isto do eixo da via (os sacos de areia vão até MEIA + 3; a reserva
 	 * da Frota, até MEIA + 4,1), no máximo ACAMPAMENTO_MAIS mais longe; o chão da conta de cada coluna a até DESNIVEL_DO_ACAMPAMENTO do nível
 	 * dele (o chunk aplaina o resto, até ObrasDaBase.APLAINA); a via torta (mais de 20 graus fora do eixo do mundo) só leva uma barraca; sem
 	 * lugar para as duas, uma.
@@ -65,7 +65,7 @@ public final class BloqueiosMilitares {
 	static final double LONA_VERDE = 0.6;
 	/**
 	 * O acampamento fica a isto (mais a meia largura do trilho) de um trilho: fora do talude dele (PlanoDaFerrovia.TALUDE, 16 além da berma;
-	 * ⛑ 17/10/2026, a revisão: com 12, o acampamento podia aplainar o pé do aterro ou do corte da ferrovia).
+	 * ⛑ 16/10/2026, a revisão: com 12, o acampamento podia aplainar o pé do aterro ou do corte da ferrovia).
 	 */
 	static final double LONGE_DO_TRILHO = com.devilsden.ruinas.estrada.PlanoDaFerrovia.TALUDE + 1;
 	/** A rodovia é estreita (Via.RODOVIA: 3,5 de meia pista, 4,5 até o acostamento). */
@@ -90,7 +90,7 @@ public final class BloqueiosMilitares {
 
 	/**
 	 * Um bloqueio militar: onde ("entrada" ou "base"), a cidade, o trecho (null no acesso da base), as peças, os veículos, as reservas, o
-	 * meio e, desde 17/10/2026, os ACAMPAMENTOS ao lado da via (a obra de cada um, com o y0 no nível do chão dele: o chunk aplaina o chão e
+	 * meio e, desde 16/10/2026, os ACAMPAMENTOS ao lado da via (a obra de cada um, com o y0 no nível do chão dele: o chunk aplaina o chão e
 	 * põe a obra, ObrasDaBase.pecas; nenhum quando o lado não serve).
 	 */
 	public record Bloqueio(String onde, Povoado cidade, Trecho t, double estacao, List<Peca> pecas, List<Veiculo> veiculos, List<double[]> reservas, int x,
@@ -494,13 +494,13 @@ public final class BloqueiosMilitares {
 		List<double[]> reservas = List.of(new double[] {sDe, sAte, -MEIA - 4.1, MEIA + 4.1});
 		double[] meio = ponto(t, s, 0);
 		int nivel = (int) Math.floor(ler.altura(t, s));
-		// o acampamento dos soldados ao lado da pista, atrás dos sacos de areia (17/10/2026)
+		// o acampamento dos soldados ao lado da pista, atrás dos sacos de areia (16/10/2026)
 		Colocada acampamento = acampamento((tt, l) -> ponto(t, s + d * tt, d * l), nivel, comp.semente(), terrenoDaRodovia(t, x0, z0, x1, z1, ler), recusas);
 		return new Bloqueio("entrada", c, t, s, List.copyOf(f.pecas()), List.copyOf(veiculos), reservas, (int) Math.floor(meio[0]),
 				(int) Math.floor(meio[1]), nivel, acampamento == null ? List.of() : List.of(acampamento));
 	}
 
-	// ================================================================================================ o acampamento (17/10/2026)
+	// ================================================================================================ o acampamento (16/10/2026)
 	/** O chão da conta e o que há perto de cada coluna, para o acampamento ao lado da via. */
 	public interface Terreno {
 		/** O y do topo do chão da coluna antes do acampamento (o chão cru; no acesso da base, o chão da planta). */
@@ -585,7 +585,7 @@ public final class BloqueiosMilitares {
 	}
 
 	/**
-	 * O ACAMPAMENTO DOS SOLDADOS ao lado do bloqueio (17/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas
+	 * O ACAMPAMENTO DOS SOLDADOS ao lado do bloqueio (16/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas
 	 * improvisadas dos soldados"; os números são PROPOSTA do agente): a obra do Acampamento (uma ou duas barracas, o ninho de metralhadora
 	 * vazio na ponta de quem chega, a mesa, as caixas, os galões, o varal e o lixo), alinhada ao mundo pelo rumo da via mais perto, de
 	 * frente para ela, atrás dos sacos de areia (a beira a BEIRA_DO_ACAMPAMENTO do eixo ou mais longe, até ACAMPAMENTO_MAIS) e no meio do

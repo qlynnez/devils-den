@@ -48,12 +48,12 @@ import net.minecraft.server.level.ServerPlayer;
  *                                                     metrópoles e os dos acessos das bases)
  * /dd bloqueio_militar contar RAIO NOME               os bloqueios militares a até RAIO (onde, as peças, os veículos, os acampamentos, as
  *                                                     recusas), em saida/NOME/bloqueio_militar_contagem.json
- * /dd base_aerea ir CENA INDICE VISTA DIST ALT        o mesmo do base ir, só nas BASES AÉREAS (17/10/2026)
+ * /dd base_aerea ir CENA INDICE VISTA DIST ALT        o mesmo do base ir, só nas BASES AÉREAS (16/10/2026)
  * /dd bloqueio_militar acampamento INDICE VISTA DIST ALT   a câmera no acampamento dos soldados do INDICE-ésimo bloqueio militar mais perto
- *                                                     que tem um (17/10/2026); a frente é a via
+ *                                                     que tem um (16/10/2026); a frente é a via
  * </pre>
  * CENA: inteira, portaria, acesso, bloqueio, patio, heliponto, hangar, pista, transporte, caca, paiol, torre, alojamento, refeitorio,
- * tanques, casamata, bombardeado e, desde 17/10/2026, linha_de_voo, hangar_do_caca, torre_de_controle, helicopteros e acampamento (os
+ * tanques, casamata, bombardeado e, desde 16/10/2026, linha_de_voo, hangar_do_caca, torre_de_controle, helicopteros e acampamento (os
  * marcos da planta). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura a até 4.000 blocos e, se não acha, a
  * até 16.000. O voo e o teleporte do jogador, como o IrNaIndustria.
  */

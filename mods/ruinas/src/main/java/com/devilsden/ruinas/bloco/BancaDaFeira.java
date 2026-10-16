@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A BANCA DE CAIXOTES da feirinha (a ressalva 5 do dono, 17/10/2026: "as feirinhas, onde geralmente são vendidas frutas, comida"; proposta
+ * A BANCA DE CAIXOTES da feirinha (a ressalva 5 do dono, 16/10/2026: "as feirinhas, onde geralmente são vendidas frutas, comida"; proposta
  * do agente): a mesa de tábuas sobre os cavaletes com os caixotes de madeira em cima, de frente (FACING) para o corredor. A FORMA: PODRE (os
  * caixotes com as frutas apodrecidas, as manchas escuras e o mofo), SECA (as frutas secas e murchas), VAZIA (só os caixotes), BALANCA (a
  * balança de pratos e um caixote), TOMBADA (a mesa caída de lado, os caixotes virados no chão) e CHAO (os caixotes empilhados no chão, um

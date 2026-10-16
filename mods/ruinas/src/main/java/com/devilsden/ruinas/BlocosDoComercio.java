@@ -24,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * Os blocos do COMÉRCIO das cidades (a ressalva 5 do dono, 17/10/2026: "bancos e oficinas mecânicas nas cidades" e as "feirinhas"; numa
+ * Os blocos do COMÉRCIO das cidades (a ressalva 5 do dono, 16/10/2026: "bancos e oficinas mecânicas nas cidades" e as "feirinhas"; numa
  * classe à parte, como os da polícia e os militares; proposta do agente):
  * - o banco: o CAIXA ELETRÔNICO arrombado, a PORTA DO COFRE redonda (2 × 2) e as GAVETAS DO COFRE abertas e vazias;
  * - a oficina: a COLUNA DO ELEVADOR de carro e a PORTA DE AÇO AMASSADA (o portão de enrolar torto e furado, um painel como a porta de aço);

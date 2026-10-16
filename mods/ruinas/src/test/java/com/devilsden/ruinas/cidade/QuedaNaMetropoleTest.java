@@ -117,7 +117,7 @@ class QuedaNaMetropoleTest {
 	 * ⛑ 16/10/2026, o M4A3 (era 0x1670BCC282AA849EL): o presídio no quarteirão do anel de fora de metade das metrópoles (os lotes dele saem
 	 * e entra o PRESIDIO): a queda dessas cidades vê o presídio no caminho. As cidades sem presídio dão os planos de antes (a planta delas é
 	 * a de antes: o PresidioNaMetropoleTest e o asOutrasDezenoveFicamIguais).
-	 * ⛑ 17/10/2026, o presídio FORA da cidade (era 0x026869165C23D581L): a ressalva do dono ("jamais seria construído um presídio no meio
+	 * ⛑ 16/10/2026, o presídio FORA da cidade (era 0x026869165C23D581L): a ressalva do dono ("jamais seria construído um presídio no meio
 	 * de prédios comerciais"); o quarteirão volta a ser o de antes, e o hash VOLTA ao de antes do M4A3, o mesmo número: a prova de que a
 	 * cidade voltou à planta de antes onde ele estava.
 	 */
@@ -536,7 +536,7 @@ class QuedaNaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] o hash de antes: as 3 metrópoles sem a queda, as 2 vilas e os 300 desenhos iguais; com a chave, %d das 3 "
 				+ "plantas mudam%n", mudaram);
 		assertEquals(3, mudaram, "a queda não mudou a planta: o hash não prova nada");
-		// o M4A3 (16/10/2026) com o presídio FORA da cidade (17/10/2026): com o presídio e os bloqueios ligados, a planta de TODA metrópole é a
+		// o M4A3 (16/10/2026) com o presídio FORA da cidade (16/10/2026): com o presídio e os bloqueios ligados, a planta de TODA metrópole é a
 		// de antes (o presídio não entra mais nela: as que o sortearam voltaram à planta de antes do M4A3)
 		Rodovias m4a3 = HashDeAntes.comOM4A3();
 		int sorteadas = 0;

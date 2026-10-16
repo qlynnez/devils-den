@@ -359,7 +359,7 @@ def cena(nome):
             ("barreira_de_concreto", {"facing": "north"}, (5, 0, 0)), ("barreira_de_concreto", {"facing": "north"}, (6, 0, 0)),
             ("barreira_de_concreto", {"facing": "east"}, (8, 0, 0)), ("holofote", {"facing": "south"}, (7, 0, 2))]
     if nome == "comercio":
-        # o comércio das cidades (17/10/2026): os dois caixas eletrônicos (o aberto e o arrancado), a porta do cofre (2 x 2) com as
+        # o comércio das cidades (16/10/2026): os dois caixas eletrônicos (o aberto e o arrancado), a porta do cofre (2 x 2) com as
         # gavetas atrás, o elevador de carro (as duas colunas, os braços para dentro), as bancas da feira (as seis formas) e uma barraca
         # (os canos, as bancas, a lona em cima, a aba caída na frente, a lona no chão); a porta amassada é multipart (--modelo
         # porta_de_aco_amassada_side)

@@ -48,7 +48,7 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosDaPolicia.iniciar();
 		// as bases militares e os bloqueios das rodovias (16/10/2026): os sacos de areia
 		BlocosMilitares.iniciar();
-		// o comércio das cidades (a ressalva 5 do dono, 17/10/2026): o banco, a oficina e a feira
+		// o comércio das cidades (a ressalva 5 do dono, 16/10/2026): o banco, a oficina e a feira
 		BlocosDoComercio.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
@@ -65,7 +65,7 @@ public class DevilsDenRuinas implements ModInitializer {
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		// e o das bases militares (16/10/2026), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.militar.BasesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
-		// e o dos presídios fora das cidades (17/10/2026), do mesmo jeito
+		// e o dos presídios fora das cidades (16/10/2026), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.presidio.PresidiosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}

@@ -18,7 +18,7 @@ import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 
 /**
- * OS CARROS DA OFICINA MECÂNICA (a ressalva 5 do dono, 17/10/2026; NaOficina): em 400 oficinas sorteadas (os tamanhos da vila e da
+ * OS CARROS DA OFICINA MECÂNICA (a ressalva 5 do dono, 16/10/2026; NaOficina): em 400 oficinas sorteadas (os tamanhos da vila e da
  * metrópole, as quatro frentes), o carro em cima do fosso (ao comprido dele), o carro entre as colunas do elevador (sem encostar nelas) e o
  * do pátio da frente, todos dentro do lote e cabendo no desenho, desmontados; as peças: as RODAS sempre DEITADAS (a ressalva 4 do dono), o
  * capô, as pilhas de pneus. No chunk (o noChunk, com o chão do desenho), as peças postas ficam no chão, sem encostar nos carros. E o carro

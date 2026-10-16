@@ -38,7 +38,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * A câmera e a contagem da polícia e dos presídios (M4A3, 16/10/2026; o presídio fora da cidade desde 17/10/2026):
+ * A câmera e a contagem da polícia e dos presídios (M4A3, 16/10/2026; o presídio fora da cidade desde 16/10/2026):
  * <pre>
  * /dd presidio ir INDICE VISTA DIST ALT   a câmera no INDICE-ésimo presídio mais perto: VISTA cidade (atrás do presídio, do lado de longe
  *                                         da cidade, olhando por cima dele para a cidade: o presídio isolado com a cidade ao fundo),

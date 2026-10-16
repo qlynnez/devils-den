@@ -15,7 +15,7 @@ import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 
 /**
- * OS CARROS DA OFICINA EM TODOS OS TAMANHOS (a revisão de 17/10/2026): o NaOficinaTest sorteia de 10 a 22 de frente; a escolha dos lotes
+ * OS CARROS DA OFICINA EM TODOS OS TAMANHOS (a revisão de 16/10/2026): o NaOficinaTest sorteia de 10 a 22 de frente; a escolha dos lotes
  * aceita de 10 x 9 até 24 x 24. Em cada tamanho, nas quatro frentes, com e sem a explosão: nenhuma exceção, cada carro cabe no desenho
  * (nada sólido nas células dele, o chão inteiro) e fica dentro do lote, e toda roda solta da oficina sai deitada.
  */

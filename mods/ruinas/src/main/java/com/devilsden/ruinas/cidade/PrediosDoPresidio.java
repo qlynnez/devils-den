@@ -11,7 +11,7 @@ import com.devilsden.ruinas.povoado.Povoados;
 
 /**
  * O PRESÍDIO (M4A3, 15/10/2026; o pedido do dono de 08/10/2026: "Prisões e presídios: incluir o ônibus dos presidiários e mais presença
- * nas ruas da polícia"; o desenho é proposta do agente). Desde 17/10/2026 (a ressalva do dono: "seria interessante que o presídio ficasse
+ * nas ruas da polícia"; o desenho é proposta do agente). Desde 16/10/2026 (a ressalva do dono: "seria interessante que o presídio ficasse
  * periférico à cidade, porque obviamente na vida real jamais seria construído um presídio no meio de prédios comerciais") ele fica FORA da
  * metrópole, na franja dela (o sítio: presidio.Presidios), e o lote do prédio é o SÍTIO INTEIRO, desenhado de frente para o norte (a
  * portaria de fora, z = 0):
@@ -59,7 +59,7 @@ public final class PrediosDoPresidio {
 	/** A guarita: o quadrado no canto. */
 	static final int GUARITA = 3;
 
-	// ------------------------------------------------------------------------------ o sítio de fora (17/10/2026; proposta do agente)
+	// ------------------------------------------------------------------------------ o sítio de fora (16/10/2026; proposta do agente)
 	/** A faixa de segurança dos lados e do fundo: da cerca de fora até a muralha. */
 	public static final int FAIXA = 9;
 	/** A esplanada da frente: da cerca de fora até o adro do miolo (o acesso, o estacionamento, a guarita de fora e o bloqueio). */
@@ -696,7 +696,7 @@ public final class PrediosDoPresidio {
 		return new int[] {Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), troca ? 1 : 0};
 	}
 
-	// ======================================================================== o bloqueio e os carros da esplanada (17/10/2026)
+	// ======================================================================== o bloqueio e os carros da esplanada (16/10/2026)
 	/** O papel de um veículo da esplanada: a viatura do bloqueio (inteira ou batida) ou o carro largado no estacionamento. */
 	public enum Papel { VIATURA, VIATURA_BATIDA, ESTACIONADO }
 
@@ -743,7 +743,7 @@ public final class PrediosDoPresidio {
 			poses.add(new double[] {s + 2.0, l1 - 0.9, r.nextInt(7) - 3});
 		}
 		List<Veiculo> viaturas = new ArrayList<>();
-		// o corpo de cada viatura no mundo {x, z, a frente em x, em z}: nenhuma peça debaixo dele (a revisão, 17/10/2026: 1 em 9 viaturas
+		// o corpo de cada viatura no mundo {x, z, a frente em x, em z}: nenhuma peça debaixo dele (a revisão, 16/10/2026: 1 em 9 viaturas
 		// cobria um cavalete ou um cone, que ficava atravessado no carro)
 		List<double[]> corpos = new ArrayList<>();
 		for (int k = 0; k < poses.size(); k++) {

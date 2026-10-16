@@ -27,7 +27,7 @@ import com.devilsden.ruinas.povoado.Terminais;
  * distritos industriais (Industrias), de que copia a busca:
  * <ul>
  * <li>QUEM TEM: a metrópole, pelo dado da semente dela com o sal próprio (CHANCE; uma parte não acha lugar: ~15% das metrópoles com base,
- * medido no BasesTest); o PORTE: a BASE AÉREA primeiro, em TENTA_A_BASE_AEREA das sorteadas, em qualquer metrópole (⛑ 17/10/2026, a
+ * medido no BasesTest); o PORTE: a BASE AÉREA primeiro, em TENTA_A_BASE_AEREA das sorteadas, em qualquer metrópole (⛑ 16/10/2026, a
  * ressalva do dono, "seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria mais marcante"; antes,
  * 15% e só nas metrópoles de raio 465 ou mais, 3 de 34 bases nos mundos de teste); sem lugar para ela, a busca de novo com o porte
  * sorteado: o POSTO (60%) ou o BATALHÃO (40%);</li>
@@ -48,7 +48,7 @@ public final class Bases {
 	/** A metrópole com base sorteada (uma parte não acha lugar: ~15% das metrópoles ficam com ela). */
 	public static final double CHANCE = 0.30;
 	/**
-	 * O porte da base: o comprimento (ao longo do eixo da portaria) e a largura do núcleo. A base aérea, desde 17/10/2026: de 196 × 128 para
+	 * O porte da base: o comprimento (ao longo do eixo da portaria) e a largura do núcleo. A base aérea, desde 16/10/2026: de 196 × 128 para
 	 * 236 × 184 (a pista de ~210 blocos, a pista de taxiamento, a linha de voo, os hangares dos caças, a torre e o pátio do transporte).
 	 */
 	public enum Porte {
@@ -64,13 +64,13 @@ public final class Bases {
 	}
 
 	/**
-	 * O peso de cada porte no sorteio (o posto, o batalhão, a base aérea). ⛑ 17/10/2026: a base aérea saiu do sorteio (o peso 0): a
+	 * O peso de cada porte no sorteio (o posto, o batalhão, a base aérea). ⛑ 16/10/2026: a base aérea saiu do sorteio (o peso 0): a
 	 * metrópole sorteada TENTA a base aérea primeiro (TENTA_A_BASE_AEREA) e, sem lugar para ela, o posto ou o batalhão destes pesos (antes,
 	 * {50, 35, 15}: a base aérea só nas metrópoles de raio 465 ou mais, 3 de 34 bases nos mundos de teste).
 	 */
 	static final double[] PESOS_DO_PORTE = {60, 40, 0};
 	/**
-	 * A chance de a metrópole sorteada tentar a base aérea primeiro (17/10/2026, a ressalva do dono: "seria legal ter uma base militar das
+	 * A chance de a metrópole sorteada tentar a base aérea primeiro (16/10/2026, a ressalva do dono: "seria legal ter uma base militar das
 	 * forças aéreas, onde a presença de tais veículos seria mais marcante"; a meta, proposta do agente: ~1/3 das bases). A base aérea, a
 	 * maior, acha lugar menos vezes (medido no BasesTest); quem não acha fica com o porte sorteado.
 	 */
@@ -127,7 +127,7 @@ public final class Bases {
 	public static final long C_VEICULOS = 1756;
 	public static final long C_ESTRAGO = 1757;
 	public static final long C_BLOQUEIO = 1758;
-	/** A tentativa da base aérea primeiro (17/10/2026). */
+	/** A tentativa da base aérea primeiro (16/10/2026). */
 	public static final long C_AEREA = 1759;
 	/** Os ruídos de coluna (o dado nas coordenadas, sem sal): as manchas do chão, as rachaduras, o mato, os rasgos da cerca. */
 	public static final long R_MANCHA = 1760;
@@ -297,7 +297,7 @@ public final class Bases {
 		return Porte.values()[Industrias.pesado(PESOS_DO_PORTE, this.dado(semente(c), 0, C_PORTE))];
 	}
 
-	/** A cidade tenta a base aérea primeiro (desde 17/10/2026, em qualquer metrópole)? */
+	/** A cidade tenta a base aérea primeiro (desde 16/10/2026, em qualquer metrópole)? */
 	public boolean tentaABaseAerea(Povoado c) {
 		return this.dado(semente(c), 0, C_AEREA) < TENTA_A_BASE_AEREA;
 	}
@@ -353,7 +353,7 @@ public final class Bases {
 	private Sitio calcular(Povoado c) {
 		long s = semente(c);
 		Obstaculos ob = this.obstaculos(c);
-		// a base aérea primeiro (17/10/2026); sem lugar para ela, o porte sorteado (o posto ou o batalhão), a busca de novo
+		// a base aérea primeiro (16/10/2026); sem lugar para ela, o porte sorteado (o posto ou o batalhão), a busca de novo
 		Sitio achado = this.tentaABaseAerea(c) ? this.buscar(c, s, ob, Porte.BASE_AEREA) : null;
 		if (achado == null) {
 			achado = this.buscar(c, s, ob, this.porte(c));

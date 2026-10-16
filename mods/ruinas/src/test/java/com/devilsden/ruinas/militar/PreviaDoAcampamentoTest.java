@@ -23,7 +23,7 @@ import com.devilsden.ruinas.militar.Bases.Porte;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
- * AS PRÉVIAS DAS RESSALVAS DO DONO (17/10/2026) sem o jogo, para o agente conferir (quem aprova é a foto no jogo): o ACAMPAMENTO dos
+ * AS PRÉVIAS DAS RESSALVAS DO DONO (16/10/2026) sem o jogo, para o agente conferir (quem aprova é a foto no jogo): o ACAMPAMENTO dos
  * soldados em perspectiva (o desenho sozinho, com uma e com duas barracas, novo e estragado; o dos bloqueios das entradas e o do acesso de
  * uma base dos mundos de teste, e o de dentro de uma base), os bloqueios com o acampamento de cima, e a BASE AÉREA nova: o desenho inteiro
  * de cima (os caças em fila, os hangares, a torre, os helicópteros, o transporte) e o pedaço dos hangares e da torre em perspectiva. Os

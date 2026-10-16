@@ -1,4 +1,4 @@
-# O COMÉRCIO DAS CIDADES no jogo (17/10/2026; a ressalva 5 do dono: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além
+# O COMÉRCIO DAS CIDADES no jogo (16/10/2026; a ressalva 5 do dono: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além
 # de adicionar uma estrutura com ocorrência baixa nas cidades menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc.";
 # o resto é proposta do agente, em docs/arquitetura/08-cidades-e-estradas.md, "O comércio"). Mundo NOVO (teste_comercio, a semente
 # 20261003): o banco, a oficina, a feira, os móveis e os carros só nascem em chunk novo. ⚠ Se o mundo já existe, apague antes.

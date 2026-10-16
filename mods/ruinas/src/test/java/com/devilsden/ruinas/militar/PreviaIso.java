@@ -12,7 +12,7 @@ import com.devilsden.ruinas.industria.Material;
 import com.devilsden.ruinas.industria.Obra;
 
 /**
- * A PRÉVIA EM PERSPECTIVA (isométrica) de um pedaço de uma Obra, sem o jogo (17/10/2026; para o agente conferir a forma do acampamento,
+ * A PRÉVIA EM PERSPECTIVA (isométrica) de um pedaço de uma Obra, sem o jogo (16/10/2026; para o agente conferir a forma do acampamento,
  * do hangar e da torre: quem aprova é a foto no jogo). Cada célula é uma caixa do tamanho aproximado do bloco (a lona em RAMPA é a cunha
  * que sobe para o rumo dela; a vara, o pau fino; o catre, a mesa, a caixa, os galões e o lixo, as caixas baixas), as faces de cima,
  * de +u e de +v sombreadas; os veículos pedidos, como caixas de cor (o verde-oliva dos militares). Pintado de trás para a frente.

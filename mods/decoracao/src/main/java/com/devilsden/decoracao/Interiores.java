@@ -53,7 +53,7 @@ public final class Interiores {
 		if (base == Ambiente.PRACA || base == Ambiente.FEIRA) {
 			return Comodos.aoAr(v);
 		}
-		// o posto (a 4ª leva) e a oficina mecânica (17/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
+		// o posto (a 4ª leva) e a oficina mecânica (16/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
 		return p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
 	}
 
@@ -131,7 +131,7 @@ public final class Interiores {
 		// a sala da frente da delegacia (o maior do térreo) e o refeitório do presídio (o maior do térreo, de 40 ou mais: a 3ª leva)
 		int minimo = base == Ambiente.RECEPCAO ? 31 : base == Ambiente.CELA ? 40
 				: base == Ambiente.DELEGACIA || base == Ambiente.MERCADO || base == Ambiente.MECANICA ? 0 : Integer.MAX_VALUE;
-		// o salão da agência (17/10/2026): o cômodo do térreo mais perto da fachada (o balcão dos caixas o separa da área de trás)
+		// o salão da agência (16/10/2026): o cômodo do térreo mais perto da fachada (o balcão dos caixas o separa da área de trás)
 		int salao = base == Ambiente.AGENCIA ? maisPertoDaFachada(p, comodos) : -1;
 		int recepcao = -1;
 		for (int k = 0; k < a.length; k++) {
@@ -154,9 +154,9 @@ public final class Interiores {
 				case CELA -> a[k] = k == recepcao ? Ambiente.REFEITORIO : n < 4 ? Ambiente.NENHUM : Ambiente.CELA;
 				// o mercado (a 4ª leva): o salão é o maior do térreo; os outros, o estoque do fundo
 				case MERCADO -> a[k] = k == recepcao ? Ambiente.MERCADO : Ambiente.DEPOSITO;
-				// o banco (17/10/2026): o salão da frente; os outros do térreo, a área dos caixas; os de cima, os escritórios
+				// o banco (16/10/2026): o salão da frente; os outros do térreo, a área dos caixas; os de cima, os escritórios
 				case AGENCIA -> a[k] = k == salao ? Ambiente.AGENCIA : n < 4 ? Ambiente.NENHUM : c.y == 1 ? Ambiente.CAIXAS : Ambiente.ESCRITORIO;
-				// a oficina mecânica (17/10/2026): o galpão é o maior do térreo; o resto (o escritório da frente), escritório
+				// a oficina mecânica (16/10/2026): o galpão é o maior do térreo; o resto (o escritório da frente), escritório
 				case MECANICA -> a[k] = k == recepcao ? Ambiente.MECANICA : n < 4 ? Ambiente.NENHUM : Ambiente.ESCRITORIO;
 				case VENDINHA -> {
 					if (p.tipo() == Predio.Tipo.LOJA && andar > 0) {
@@ -270,7 +270,7 @@ public final class Interiores {
 
 	/**
 	 * O cômodo do térreo mais perto da fachada (a menor profundidade de uma célula dele, no rumo da frente; no empate, o maior), ou -1: o
-	 * salão da agência do banco (17/10/2026).
+	 * salão da agência do banco (16/10/2026).
 	 */
 	static int maisPertoDaFachada(Predio p, List<Comodo> comodos) {
 		int rumo = switch (p.frente()) {
@@ -1178,7 +1178,7 @@ public final class Interiores {
 		a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
 	}
 
-	// ------------------------------------------------------------- o comércio: o banco, a oficina mecânica e a feira (17/10/2026)
+	// ------------------------------------------------------------- o comércio: o banco, a oficina mecânica e a feira (16/10/2026)
 
 	/** A menor profundidade de uma célula do cômodo no rumo (a beira dele do lado para onde o rumo olha). */
 	private static int linha(Arranjo a, int rumo) {
@@ -1190,7 +1190,7 @@ public final class Interiores {
 	}
 
 	/**
-	 * O SALÃO DA AGÊNCIA (17/10/2026; proposta do agente): a fila em frente do balcão dos caixas (duas fileiras de organizadores com a fita,
+	 * O SALÃO DA AGÊNCIA (16/10/2026; proposta do agente): a fila em frente do balcão dos caixas (duas fileiras de organizadores com a fita,
 	 * o corredor da fila entre elas), as fileiras de cadeiras de espera viradas para o balcão, as mesas dos gerentes (a mesa e a cadeira
 	 * giratória, a cadeira do cliente), os arquivos, o bebedouro, o vaso seco, o quadro e a papelada.
 	 */
@@ -1246,7 +1246,7 @@ public final class Interiores {
 		}
 	}
 
-	/** OS CAIXAS (atrás do balcão de vidro, 17/10/2026): as cadeiras giratórias viradas para o balcão, os gaveteiros, os arquivos, a papelada. */
+	/** OS CAIXAS (atrás do balcão de vidro, 16/10/2026): as cadeiras giratórias viradas para o balcão, os gaveteiros, os arquivos, a papelada. */
 	private static void caixas(Arranjo a, int n) {
 		int frente = a.rumoDaFrente();
 		a.bancada(Mobilia.CADEIRA_GIRATORIA, frente, a.linhaDaFrente(), 0, 99, a.meioLateral(frente), 2, 2 + n / 12);
@@ -1267,7 +1267,7 @@ public final class Interiores {
 	}
 
 	/**
-	 * A OFICINA MECÂNICA (o galpão da rua, 17/10/2026): as bancadas e as prateleiras nas paredes, as pilhas de pneus nos cantos, o compressor,
+	 * A OFICINA MECÂNICA (o galpão da rua, 16/10/2026): as bancadas e as prateleiras nas paredes, as pilhas de pneus nos cantos, o compressor,
 	 * o motor no cavalete, os macacos e os carrinhos de ferramentas, os tambores, os pneus soltos, o armário; a pequena, a receita do posto.
 	 */
 	private static void mecanica(Arranjo a, int n) {
@@ -1312,7 +1312,7 @@ public final class Interiores {
 	}
 
 	/**
-	 * A FEIRA a céu aberto (17/10/2026): o lixo espalhado, os sacos de lixo, as caixas de papelão e os engradados nos corredores e nos becos,
+	 * A FEIRA a céu aberto (16/10/2026): o lixo espalhado, os sacos de lixo, as caixas de papelão e os engradados nos corredores e nos becos,
 	 * as cadeiras de plástico e o banquinho dos feirantes, o carrinho de feira largado. As barracas, as bancas e a lona são das Ruínas.
 	 */
 	private static void feira(Arranjo a, int n) {

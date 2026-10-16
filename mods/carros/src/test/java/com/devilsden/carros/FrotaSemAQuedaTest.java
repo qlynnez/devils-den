@@ -73,12 +73,12 @@ class FrotaSemAQuedaTest {
 	}
 
 	/**
-	 * Com o M4A3 só mudam as ruas com bloqueio policial. Desde 17/10/2026 o presídio fica fora da cidade: a planta é a de antes, e nenhuma rua
+	 * Com o M4A3 só mudam as ruas com bloqueio policial. Desde 16/10/2026 o presídio fica fora da cidade: a planta é a de antes, e nenhuma rua
 	 * muda por ele (antes, as ruas perto dele também podiam mudar).
 	 */
 	@Test
 	void comOM4A3SoMudamAsRuasDosBloqueios() {
-		// sem o comércio (17/10/2026: o banco e a oficina têm a prova própria, o ComercioNaFrotaTest)
+		// sem o comércio (16/10/2026: o banco e a oficina têm a prova própria, o ComercioNaFrotaTest)
 		Rodovias r = ComposicoesTest.mundo(11).semComercio();
 		Povoado cidade = cidade(r);
 		List<List<Carro>> agora = frota(r, cidade);

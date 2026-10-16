@@ -143,7 +143,7 @@ public final class ObrasDaBase {
 	static final int APLAINA = 4;
 
 	/**
-	 * O ACAMPAMENTO dos soldados ao lado do bloqueio (17/10/2026) nas colunas do chunk: o chão da coluna vai para o nível do acampamento (o
+	 * O ACAMPAMENTO dos soldados ao lado do bloqueio (16/10/2026) nas colunas do chunk: o chão da coluna vai para o nível do acampamento (o
 	 * y0 da obra; aterrado com o bloco do chão, ou cortado), o que estava em cima sai (o mato, a árvore: Estrada.limparAcima) e as células da
 	 * obra vão no lugar, giradas pela frente dela. A coluna com água, ou com o chão a mais de APLAINA do nível, fica como estava (sem a parte
 	 * do acampamento dela): o chunk nunca lê o vizinho, e o mesmo acampamento sai igual em qualquer ordem.

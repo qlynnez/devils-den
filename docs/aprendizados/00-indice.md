@@ -1,6 +1,6 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 17/10/2026
+atualizado: 16/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 

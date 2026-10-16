@@ -26,7 +26,7 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
- * A PRÉVIA DO PRESÍDIO FORA DA CIDADE (17/10/2026), sem o jogo: de CIMA, 2 px por bloco, uma janela de LADO blocos em volta de 3 presídios
+ * A PRÉVIA DO PRESÍDIO FORA DA CIDADE (16/10/2026), sem o jogo: de CIMA, 2 px por bloco, uma janela de LADO blocos em volta de 3 presídios
  * do mundo de teste 11: o chão natural (o relevo de mentira, sombreado pela altura), a CIDADE (o círculo, as ruas e os lotes da planta dela),
  * as RODOVIAS, o CHÃO do presídio (a mistura, o talude e o acesso de asfalto até a rodovia) e o PRÉDIO do sítio (o projetar inteiro: a cerca de
  * fora, a faixa, a esplanada, o miolo), com as peças do bloqueio e as viaturas dele por cima. É para o agente conferir se o presídio lê

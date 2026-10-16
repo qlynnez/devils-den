@@ -116,7 +116,7 @@ public final class Guardados {
 			case CELA -> Mobilia.ARMARIO_DE_ACO;
 			case BOMBEIROS -> Mobilia.ARMARIO_DE_BOMBEIRO;
 			case GALPAO, PRACA, MECANICA, FEIRA -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
-			// o banco (17/10/2026): o salão guarda nos arquivos; a área dos caixas, nos gaveteiros
+			// o banco (16/10/2026): o salão guarda nos arquivos; a área dos caixas, nos gaveteiros
 			case AGENCIA -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.GAVETEIRO;
 			case CAIXAS -> u < 0.7 ? Mobilia.GAVETEIRO : Mobilia.ARQUIVO_DE_ACO;
 			case NENHUM -> switch (tipo) {

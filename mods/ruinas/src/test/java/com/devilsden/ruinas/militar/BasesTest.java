@@ -87,7 +87,7 @@ class BasesTest {
 		for (Porte p : Porte.values()) {
 			assertTrue(portes.getOrDefault(p.name(), 0) > 0, "nenhuma base " + p);
 		}
-		// ⛑ 17/10/2026 (a ressalva do dono: a base das forças aéreas mais marcante): ~1/3 das bases são aéreas (a proposta do agente)
+		// ⛑ 16/10/2026 (a ressalva do dono: a base das forças aéreas mais marcante): ~1/3 das bases são aéreas (a proposta do agente)
 		assertTrue(aereas >= 0.25 && aereas <= 0.45, "as bases aéreas fora de ~1/3: " + aereas);
 	}
 

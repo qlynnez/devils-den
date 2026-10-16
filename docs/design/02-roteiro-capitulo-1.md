@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 17/10/2026
+atualizado: 16/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -424,7 +424,7 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    avenidas das metrópoles (1 + raio / 150, mais um na fachada do presídio) e em 25% das vilas; a viatura na delegacia de 25% para 45%;
    as celas mobiliadas (a cama e a privada). [[../arquitetura/08-cidades-e-estradas]] e [[../arquitetura/09-os-carros]]. Falta rodar o
    roteiro `m4a3` num mundo novo e as fotos. O comboio na rodovia ficou no corte (o plano, 6).
-   Situação (17/10/2026): o dono viu as pranchas e achou o presídio excelente, com a ressalva 1 ([[01-capitulo-1-ambientacao]], "As
+   Situação (16/10/2026): o dono viu as pranchas e achou o presídio excelente, com a ressalva 1 ([[01-capitulo-1-ambientacao]], "As
    ressalvas do dono depois da corrida"): o presídio periférico, como uma base militar, e não no meio de prédios comerciais. **Feito na
    conta, para o dono revisar:** o presídio SAIU do quarteirão da metrópole (a planta da cidade voltou à de antes do M4A3, e o hash dos
    planos da queda voltou ao número de antes) e fica na FRANJA da cidade (de 40 a 140 blocos da borda, ~89 em média), com a frente virada
@@ -433,7 +433,7 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    visitantes, a guarita de fora e o BLOQUEIO POLICIAL (que antes ficava na rua da fachada); o ACESSO asfaltado próprio até a rodovia mais
    perto (reto ou com a curva, em rampa suave). O presídio murado (a muralha, as guaritas, os pavilhões, as celas mobiliadas, o pátio com o
    ônibus de presos) é o mesmo desenho de antes. A frequência: o mesmo dado de ~50%; medido, ~38% das metrópoles (79% das sorteadas
-   acharam lugar; antes, no quarteirão, 42,5%). Todos os números são proposta do agente. Revisado no mesmo dia (17/10/2026): o acesso
+   acharam lugar; antes, no quarteirão, 42,5%). Todos os números são proposta do agente. Revisado no mesmo dia (16/10/2026): o acesso
    termina na altura do asfalto da rodovia (antes, na do chão cru), nunca num pedaço destruído dela, e sai do portão afastando-se do
    lote (antes podia correr colado na cerca da frente); nenhum cone ou cavalete do bloqueio debaixo de uma viatura. Vistos só nas prévias
    da conta; falta rodar o roteiro `m4a3` (refeito, num mundo novo: o presídio isolado com a cidade ao fundo) e as fotos.
@@ -450,14 +450,14 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    rodovia; os bloqueios militares na entrada das metrópoles e no acesso de cada base, ~1 para cada 8 da polícia (as barreiras, os
    sacos de areia, os veículos atravessados, a fila de carros civis antes) ([[../arquitetura/16-as-bases-militares]]). Vistos só nas
    prévias da conta; falta rodar o roteiro `militares-bases` no jogo e as fotos.
-   Situação (17/10/2026): a **2ª rodada**, pelas ressalvas do dono depois da corrida ([[01-capitulo-1-ambientacao]], "As ressalvas do
+   Situação (16/10/2026): a **2ª rodada**, pelas ressalvas do dono depois da corrida ([[01-capitulo-1-ambientacao]], "As ressalvas do
    dono depois da corrida"), feita na conta, para o dono revisar: a **base aérea** mais comum (a metrópole sorteada tenta a base aérea
    primeiro: ~1/3 das bases no relevo dos testes, em qualquer metrópole) e mais marcante (a pista de ~210, a pista de taxiamento, a
    linha de voo com os caças em fila, alguns destruídos, os hangares de chapa em arco com o caça dentro, a torre de controle, os
    helicópteros no pátio e no heliponto, o avião de transporte); o **acampamento** dos soldados (as barracas de lona verde ou areia,
    rasgadas, com as varas, os catres, a mesa dobrável, as caixas, os galões, o varal e o lixo; o ninho de metralhadora vazio) ao lado de
    ~85% dos bloqueios das entradas e de ~2/3 dos dos acessos das bases, e dentro de toda base; a **roda solta** sempre deitada (a ressalva 4,
-   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Revisada em 17/10/2026 (o acampamento do
+   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Revisada em 16/10/2026 (o acampamento do
    acesso da base cortado na divisa do chunk, o terreno reservado e o talude da ferrovia; a prova de que a Frota e as peças das rodovias
    saem iguais ao main de antes: [[../arquitetura/16-as-bases-militares]], "A revisão da 2ª rodada"). Vistos só nas prévias da conta;
    falta rodar os roteiros `militares-bases` (num mundo novo, a base aérea e o bloqueio com o acampamento) e `pecas-soltas` (as câmeras
@@ -489,10 +489,10 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
 
 O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.
 
-### A ressalva 5 do dono: os bancos, as oficinas e as feiras (17/10/2026; [[01-capitulo-1-ambientacao]], "As ressalvas do dono depois da corrida")
+### A ressalva 5 do dono: os bancos, as oficinas e as feiras (16/10/2026; [[01-capitulo-1-ambientacao]], "As ressalvas do dono depois da corrida")
 O pedido: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de adicionar uma estrutura com ocorrência baixa nas cidades
 menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc.".
-Situação (17/10/2026): **feito na conta, para o dono revisar** (o desenho, o lugar e todos os números são proposta do agente): a AGÊNCIA
+Situação (16/10/2026): **feito na conta, para o dono revisar** (o desenho, o lugar e todos os números são proposta do agente): a AGÊNCIA
 do BANCO (a fachada de pedra lisa com a faixa colorida sem letra, a porta de vidro quebrada, os caixas eletrônicos arrombados, o balcão
 dos caixas com o vidro, o cofre com as gavetas vazias e a porta redonda aberta) em ~6 lotes por metrópole e em 75% das vilas médias; a
 OFICINA MECÂNICA (os portões de enrolar abertos, amassados ou arrancados, o fosso, o elevador de duas colunas, o escritório, os pneus) em
@@ -500,7 +500,7 @@ OFICINA MECÂNICA (os portões de enrolar abertos, amassados ou arrancados, o fo
 FEIRA (as fileiras de barracas de lona desbotada nos canos, as bancas de caixotes com as frutas podres e secas, a balança, as barracas
 caídas, os pallets nos becos) num quarteirão de 15% das vilas; os móveis da agência, dos caixas, da oficina e da feira (122 móveis)
 ([[../arquitetura/08-cidades-e-estradas]], [[../arquitetura/09-os-carros]], [[../arquitetura/14-a-decoracao]]). Vistos só nas prévias
-da conta; falta rodar o roteiro `cidades-bancos-feiras` num mundo novo e as fotos. Revisado em 17/10/2026: a porta do cofre com o cofre
+da conta; falta rodar o roteiro `cidades-bancos-feiras` num mundo novo e as fotos. Revisado em 16/10/2026: a porta do cofre com o cofre
 à direita tinha a dobradiça longe da parede (virada para o sul agora) e o entulho do desabar podia ficar voando sobre o fosso da oficina
 (raro; agora o tapa); o carro desmontado do meio-fio da oficina ainda podia ter a roda solta de pé (agora deitada, como as de dentro);
 todos os tamanhos de lote, os móveis e os carros conferidos sem exceção nem peça voando.

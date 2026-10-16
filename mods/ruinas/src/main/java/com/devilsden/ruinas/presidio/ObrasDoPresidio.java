@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * O PRESÍDIO FORA DA CIDADE NO CHUNK (17/10/2026; a planta é a PlantaDoPresidio), em dois passos do Estrada.place:
+ * O PRESÍDIO FORA DA CIDADE NO CHUNK (16/10/2026; a planta é a PlantaDoPresidio), em dois passos do Estrada.place:
  * <ul>
  * <li>construir (depois das bases militares, antes das ruas: o acesso termina na beira da rodovia, e a Estrada faz o talude dela por cima):
  * o CHÃO (o núcleo em H, o acesso na rampa dele, o talude e a mistura voltando ao natural; o topo do acesso é o asfalto). O prédio do lote

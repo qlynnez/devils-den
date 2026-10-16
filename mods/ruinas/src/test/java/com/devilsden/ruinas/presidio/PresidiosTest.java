@@ -38,7 +38,7 @@ import com.devilsden.ruinas.povoado.Terminais;
 import com.devilsden.ruinas.presidio.Presidios.Sitio;
 
 /**
- * O PRESÍDIO FORA DA CIDADE (17/10/2026; a ressalva do dono: "seria interessante que o presídio ficasse periférico à cidade"): nos mundos de
+ * O PRESÍDIO FORA DA CIDADE (16/10/2026; a ressalva do dono: "seria interessante que o presídio ficasse periférico à cidade"): nos mundos de
  * teste 11 e 22 (os da indústria e das bases, com o Rodovias inteiro), quantas metrópoles têm presídio (o mesmo dado de 50% do M4A3; uma
  * parte não acha lugar), o presídio na FRANJA da cidade (fora do círculo e do chão aplainado dela, a frente virada para ela), as folgas
  * nunca violadas (medidas contra os pontos de verdade: as rodovias, os trilhos, as cidades, os aeroportos, as pistas de terra, as quedas, os
@@ -209,7 +209,7 @@ class PresidiosTest {
 					assertTrue(d >= o.raio() + Presidios.ACESSO_LONGE_DO_POVOADO - 1, "o acesso dentro de uma cidade: " + s);
 				}
 			}
-			// a junção na altura do ASFALTO da rodovia (a revisão, 17/10/2026: a semente do trecho no double[] perdia os bits de baixo, o
+			// a junção na altura do ASFALTO da rodovia (a revisão, 16/10/2026: a semente do trecho no double[] perdia os bits de baixo, o
 			// trecho não era achado e a junção ficava na altura do chão cru), com a rodovia no chão ali e inteira (não um pedaço destruído)
 			Trecho t = PresidiosDoMundo.trechoDaJuncao(w.rodovias.povoados(), a);
 			assertTrue(t != null, "o trecho da junção não foi achado: " + s);

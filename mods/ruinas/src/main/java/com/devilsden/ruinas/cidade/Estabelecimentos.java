@@ -75,7 +75,7 @@ final class Estabelecimentos {
 			case GALPAO -> Estilo.CONCRETO;
 			case DELEGACIA, BOMBEIROS -> sorteio < 0.5 ? Estilo.REBOCO : sorteio < 0.8 ? Estilo.CONCRETO : Estilo.TIJOLO;
 			case PRESIDIO -> sorteio < 0.7 ? Estilo.CONCRETO : Estilo.REBOCO;
-			// o comércio (17/10/2026): o banco sóbrio (a fachada é de pedra), a oficina de alvenaria simples, a feira no largo de calçada
+			// o comércio (16/10/2026): o banco sóbrio (a fachada é de pedra), a oficina de alvenaria simples, a feira no largo de calçada
 			case BANCO -> sorteio < 0.55 ? Estilo.CONCRETO : Estilo.REBOCO;
 			case OFICINA -> sorteio < 0.6 ? Estilo.CONCRETO : Estilo.REBOCO;
 			case FEIRA -> Estilo.CONCRETO;

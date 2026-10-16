@@ -3,7 +3,7 @@
 (por codigo), o modelo de bloco e de item, o blockstate, o loot, os nomes (pt_br e en_us) e a tag da pa de:
 - os SACOS DE AREIA: a parede de sacos empilhados em tres fiadas desencontradas (a lona desbotada, a costura, a poeira), ao longo
   do eixo x quando a facing e' north (como a barreira de concreto do lab/gera_policia.py).
-- O ACAMPAMENTO DOS SOLDADOS (17/10/2026; a ressalva do dono: "senti a falta da adicao de algumas tendas improvisadas dos soldados"):
+- O ACAMPAMENTO DOS SOLDADOS (16/10/2026; a ressalva do dono: "senti a falta da adicao de algumas tendas improvisadas dos soldados"):
   a LONA das barracas, verde-oliva e areia (a rampa de 45 graus, subindo para o norte quando a facing e' north; a rampa rasgada, com
   os furos; a parede de pe, ao longo de x), a VARA (o pau da estrutura, de pe ou deitado: axis), o CATRE de lona, a MESA dobravel,
   os GALOES, a CAIXA militar, o VARAL com os panos (ao longo de x) e o LIXO do acampamento (latas, papel, embalagens no chao).
@@ -140,7 +140,7 @@ def modelos():
         {"type": "minecraft:item", "name": NS + "sacos_de_areia"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 
-# =========================================================================================== o acampamento (17/10/2026)
+# =========================================================================================== o acampamento (16/10/2026)
 VERDE = np.array((84, 92, 56), float)
 AREIA = np.array((164, 146, 106), float)
 

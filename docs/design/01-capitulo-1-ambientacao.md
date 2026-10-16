@@ -585,7 +585,7 @@ O agente apresentou a estimativa (16 a 25 M de tokens dos agentes, 32 a 50 h de 
 ordem; o dono escolheu **"Sim, tudo em sequência"**: queda → M4A3 (polícia e presídios) → militares → plantas industriais →
 decoração, uma revisão só por etapa, sem parar para perguntar.
 
-## As ressalvas do dono depois da corrida (17/10/2026)
+## As ressalvas do dono depois da corrida (16/10/2026)
 
 O dono viu as pranchas: "Toda a questão da queda do avião na cidade, dos mods de decoração, criação dos veículos e bases
 militares, as indústrias e os presídios estão excelentes." As ressalvas, nas palavras dele:
@@ -599,6 +599,51 @@ militares, as indústrias e os presídios estão excelentes." As ressalvas, nas 
    cenário real, elas estariam caídas."
 5. **Bancos, feiras e oficinas:** "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de adicionar uma estrutura com
    ocorrência baixa nas cidades menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc."
+
+## A atualização de variação (pedido do dono, 16/10/2026)
+
+O dono mandou o pedido por escrito, com o título "Atualização de mundo — Variação, Ambientação e Correções". O objetivo mestre,
+nas palavras dele: "Fazer o jogador sentir que o mundo é genuinamente único e infinito: nunca ver a mesma situação, cidade ou
+estrutura duas vezes andando mais de 10 km. A sensação-alvo é 'sempre tem mais o que explorar' — matar ao máximo o conceito de
+repetitividade." As frentes:
+1. **Correções:**
+   - **Sacos de areia e barracas:** "mais inteligência na geração para evitar resultados bizarros/antinaturais". Na foto do
+     bloqueio, "a tenda aparece literalmente enfincada dentro dos blocos de areia".
+   - **A roda do carro batido** continua a 90° na foto. Verificado pelo agente: a rodada reabriu o mundo antigo `teste_pecas`, gerado
+     antes do conserto, então a foto não prova o conserto.
+   - **As peças de carro** estão "indistinguíveis — parecem blocos pretos genéricos". O dono quer texturas para que a porta caída, o
+     carro cortado ao meio, o para-choque e o capô sejam reconhecíveis. Nas peças novas (motor, radiador, engrenagens), "priorizar
+     textura e reduzir o tamanho do objeto".
+2. **Lixo nas ruas**, expandindo o que já funciona:
+   - lixeiras nas casas, "como as do Brasil mesmo, que são estruturas metálicas na frente das casas";
+   - pequenas caçambas verdes na calçada e no meio da rua onde há comércio;
+   - o caminhão de lixo;
+   - o aterro sanitário, raro, com a chance calibrada por "dados reais (proporção de aterros por número de cidades)";
+   - o lixo espalhado como sacola rasgada: sacolas plásticas, jornais, papel, vidro quebrado, garrafas, latas, "visível mas sem
+     poluir visualmente o cenário".
+3. **Infraestrutura elétrica:**
+   - postes de iluminação nas rodovias, de metal nas grandes cidades e de madeira nas pequenas, com fiação visível, e desgaste:
+     caídos, tortos, quebrados, fios no chão, alguns sem fiação;
+   - torres de alta tensão e subestações em cada cidade ("algumas podem não ter");
+   - uma subestação própria dentro de cada planta industrial.
+4. **O vidro quebrado:** em vez de blocos inteiros, "gerar formas circulares/geométricas no ponto exato do impacto — com níveis de
+   quebra (um clique pode rachar pela metade, ou estourar de primeira com certa probabilidade)".
+5. **Decoração, parte 2:** "identificar itens complementares aos já existentes". O exemplo do escritório: impressora, notebook,
+   papéis no chão ou empilhados nas mesas, a cadeira do chefe diferente da dos funcionários. O mesmo raciocínio vale para todos os
+   ambientes.
+6. **Variações raras de veículos:**
+   - a moto com baú de entrega;
+   - a picape com moto na caçamba;
+   - a bagagem presa no teto;
+   - a carga espalhada no chão em volta do veículo;
+   - a bicicleta atrelada na traseira ou em cima.
+7. **Integração:** "a variação de veículos deve conversar com a variação de decoração/ambiente". Exemplos: a moto tombada na
+   caçamba, a bagagem espalhada ao lado do carro, a folha de papel na mesa e no chão.
+8. **Execução: "operação de pente fino" + autoauditoria.** Cobrir tudo: estruturas, ruas, povoados, a decoração (partes 1 e 2) e os
+   veículos. Depois, auditar: "As ocorrências raras precisam permanecer raras e a decoração deve ser complementar ao ambiente".
+
+Observação do agente: o baú de entrega é "estilo motoboy/iFood" no pedido, mas a regra do projeto proíbe palavras e logos. O
+baú sai liso, na cor sem marca.
 
 ## As decisões do dono (03/10/2026)
 

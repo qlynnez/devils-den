@@ -16,7 +16,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A COLUNA DO ELEVADOR DE CARRO da oficina (a ressalva 5 do dono, 17/10/2026; proposta do agente): o elevador de duas colunas, uma de cada
+ * A COLUNA DO ELEVADOR DE CARRO da oficina (a ressalva 5 do dono, 16/10/2026; proposta do agente): o elevador de duas colunas, uma de cada
  * lado da vaga. A coluna de aço com a tinta descascada e a ferrugem; a PARTE de BAIXO tem a sapata parafusada no chão e o carro do braço
  * com os dois braços baixados apontando para a FACING (para debaixo do carro), com as sapatas de borracha; a do MEIO, o trilho e o cabo; a de
  * CIMA, o topo com a polia. A Construcao acha a parte pela vizinhança (o de baixo sem coluna embaixo, o de cima sem coluna em cima). Os

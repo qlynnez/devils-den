@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A PORTA DO COFRE do banco, redonda e aberta (a ressalva 5 do dono, 17/10/2026; proposta do agente): o disco de aço de 2 m (2 × 2
+ * A PORTA DO COFRE do banco, redonda e aberta (a ressalva 5 do dono, 16/10/2026; proposta do agente): o disco de aço de 2 m (2 × 2
  * blocos) e meio metro de grosso, com os pinos da tranca na borda, o volante no meio e a dobradiça. Fica em pé, de lado para a parede do
  * cofre (aberta a 90 graus). A FACING é para onde a face de fora olha; a PARTE (0 a 3) é o quarto do disco: a coluna (0 ou 1, andando para
  * a direita da FACING girada: o leste quando a frente é o norte) mais 2 na fileira de cima. A Construcao acha a parte pela vizinhança no

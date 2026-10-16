@@ -1,6 +1,6 @@
 ---
 title: A semente de 64 bits não cabe num double; guardada num double[], ela volta outra
-atualizado: 17/10/2026
+atualizado: 16/10/2026
 forca: FORTE
 tema: jogo
 responde: "guardo a semente (a chave) junto dos números do candidato num double[]" · "o trecho (a cidade) não foi achado pela semente" · "a junção ficou na altura do chão, não na da rodovia" · "o plano B nunca deveria rodar"
@@ -18,7 +18,7 @@ responde: "guardo a semente (a chave) junto dos números do candidato num double
   sempre.
 
 ## O que foi medido
-17/10/2026, a revisão do presídio fora da cidade ([[../arquitetura/08-cidades-e-estradas]], "O
+16/10/2026, a revisão do presídio fora da cidade ([[../arquitetura/08-cidades-e-estradas]], "O
 presídio fora da cidade"):
 - **Antes:** o `PresidiosDoMundo.trechoDaJuncao` comparava `t.semente() == (long) a[6]`. O trecho da
   junção do acesso não era achado (já no primeiro presídio conferido), e a altura da junção caía no

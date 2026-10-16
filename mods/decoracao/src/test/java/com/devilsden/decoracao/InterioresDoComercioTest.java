@@ -18,7 +18,7 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.cidade.Volume;
 
 /**
- * OS INTERIORES DO COMÉRCIO EM TODOS OS TAMANHOS (a revisão de 17/10/2026): o InterioresTest sorteia o banco e a oficina de 10 a 20 de
+ * OS INTERIORES DO COMÉRCIO EM TODOS OS TAMANHOS (a revisão de 16/10/2026): o InterioresTest sorteia o banco e a oficina de 10 a 20 de
  * frente; a escolha dos lotes aceita de 10 x 9 até 24 x 24 (e a feira, o quarteirão da vila, até 40 x 40). Em cada tamanho e nas quatro
  * frentes: nenhuma exceção, nenhum móvel em cima do fosso da oficina (no mundo, o fosso é AR), dentro de uma peça do desenho ou fora do lote,
  * nem dois na mesma célula.

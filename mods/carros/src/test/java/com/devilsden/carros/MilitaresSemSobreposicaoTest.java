@@ -106,7 +106,7 @@ class MilitaresSemSobreposicaoTest {
 							System.out.printf(Locale.ROOT, "[achado] %s em %s (%d %d) do bloqueio %s %d,%d%n", c.tipo(), mat, cel.x(), cel.z(), b.onde(), b.x(), b.z());
 							break;
 						}
-						// o acampamento ao lado da via (17/10/2026): nenhuma célula do veículo na coluna de uma barraca, do ninho ou do varal
+						// o acampamento ao lado da via (16/10/2026): nenhuma célula do veículo na coluna de uma barraca, do ninho ou do varal
 						boolean noAcampamento = false;
 						for (Colocada a : b.acampamentos()) {
 							int[] ret = a.retangulo();

@@ -235,7 +235,7 @@ public final class Construcao {
 		for (int y = chao + 1; y < piso; y++) {
 			level.setBlock(pos.set(x, y, z), enchimento, 2);
 		}
-		// o fosso da oficina (a ressalva 5 do dono, 17/10/2026): cavado no piso e no bloco de baixo, com o fundo e a beira de concreto
+		// o fosso da oficina (a ressalva 5 do dono, 16/10/2026): cavado no piso e no bloco de baixo, com o fundo e a beira de concreto
 		fosso(level, pos, x, z, piso, v, lx, lz);
 		Estrada.limparAcima(level, pos, x, piso + 1, z);
 		BlockState chaoDoQuintal = Estrada.chaoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
@@ -257,7 +257,7 @@ public final class Construcao {
 				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
 			}
 			if (ComercioNaConstrucao.doComercio(peca)) {
-				// o banco, a oficina e a feira (17/10/2026): a parte pela vizinhança no desenho, a forma pela posição
+				// o banco, a oficina e a feira (16/10/2026): a parte pela vizinhança no desenho, a forma pela posição
 				estado = ComercioNaConstrucao.estado(v, lx, ly, lz, peca, estado, p.semente(), x, z);
 			}
 			if (Logistica.pallet(peca)) {
@@ -392,7 +392,7 @@ public final class Construcao {
 			// o presídio (M4A3): a concertina ao longo da muralha e o holofote apagado da guarita
 			case CONCERTINA -> painel(BlocosDaPolicia.CONCERTINA, correEmX);
 			case HOLOFOTE -> virado(BlocosDaPolicia.HOLOFOTE, rumo);
-			// o comércio (17/10/2026): o estado de partida; a parte e a forma vêm do ComercioNaConstrucao (o FOSSO é ar: o fosso cava)
+			// o comércio (16/10/2026): o estado de partida; a parte e a forma vêm do ComercioNaConstrucao (o FOSSO é ar: o fosso cava)
 			case CAIXA_ELETRONICO -> virado(BlocosDoComercio.CAIXA_ELETRONICO, rumo);
 			case PORTA_DO_COFRE -> virado(BlocosDoComercio.PORTA_DO_COFRE, rumo);
 			case GAVETAS_DO_COFRE -> virado(BlocosDoComercio.GAVETAS_DO_COFRE, rumo);
@@ -405,7 +405,7 @@ public final class Construcao {
 	}
 
 	/**
-	 * O FOSSO da oficina (17/10/2026): na coluna do FOSSO (no y 0 do desenho), o piso e o bloco de baixo viram ar e o fundo, dois abaixo do
+	 * O FOSSO da oficina (16/10/2026): na coluna do FOSSO (no y 0 do desenho), o piso e o bloco de baixo viram ar e o fundo, dois abaixo do
 	 * piso, é de concreto; no DEGRAU da ponta, só o piso vira ar (o bloco de baixo é o degrau de concreto). A coluna colada no fosso fica
 	 * com o bloco de baixo do piso de concreto (a parede do fosso nunca é a terra crua). O piso da coluna do fosso é posto pelo laço do
 	 * desenho (o FOSSO desenha ar).

@@ -6,7 +6,7 @@ import com.devilsden.ruinas.cidade.Arquiteto.Desenho;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 
 /**
- * O COMÉRCIO DAS CIDADES (a ressalva 5 do dono, 17/10/2026: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de
+ * O COMÉRCIO DAS CIDADES (a ressalva 5 do dono, 16/10/2026: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de
  * adicionar uma estrutura com ocorrência baixa nas cidades menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc."). O
  * desenho de cada um sai de frente para o norte (a rua); o Arquiteto gira e estraga. Tudo sorteado pela semente do prédio: dois do mesmo
  * tipo não saem iguais. ⚑ As medidas, as chances e o que cada um tem são PROPOSTA do agente:
@@ -144,7 +144,7 @@ public final class PrediosDoComercio {
 				v.por(sx, y, z, Peca.AR);
 			}
 		}
-		// ⛑ 17/10/2026 (a revisão): a dobradiça do modelo fica na beira da coluna 0 (a oeste do disco virado para o norte); com o cofre à
+		// ⛑ 16/10/2026 (a revisão): a dobradiça do modelo fica na beira da coluna 0 (a oeste do disco virado para o norte); com o cofre à
 		// direita, o disco virado para o norte deixava a dobradiça na ponta de fora, longe da parede. Virado para o sul, a coluna 0 é a
 		// colada na parede (a face de fora, com o volante, olha o fundo, como a porta que abre para fora de verdade)
 		int rumoDaPorta = cofreAEsquerda ? N : S;

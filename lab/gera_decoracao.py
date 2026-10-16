@@ -1022,7 +1022,7 @@ def pneu_na_laje():
     return descer(pneu_solto(), 8)
 
 
-# ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 17/10/2026)
+# ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 16/10/2026)
 
 
 def organizador_de_fila():
@@ -1200,7 +1200,7 @@ MOVEIS = {
     "caixa_na_laje": ("Caixa de papelão (na laje)", "Cardboard box (on slab)", caixa_na_laje, False, "axe"),
     "entulho_na_laje": ("Entulho solto (na laje)", "Loose rubble (on slab)", entulho_na_laje, False, "pickaxe"),
     "pneu_na_laje": ("Pneu solto (na laje)", "Loose tire (on slab)", pneu_na_laje, False, "pickaxe"),
-    # ---------------------------------------------------------------- o comércio (17/10/2026)
+    # ---------------------------------------------------------------- o comércio (16/10/2026)
     "organizador_de_fila": ("Organizador de fila", "Queue stanchion", organizador_de_fila, True, "pickaxe"),
     "motor_no_cavalete": ("Motor no cavalete", "Engine on a stand", motor_no_cavalete, True, "pickaxe"),
     "compressor_de_ar": ("Compressor de ar", "Air compressor", compressor_de_ar, True, "pickaxe"),

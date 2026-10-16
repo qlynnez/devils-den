@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 /**
- * O ESTADO DOS BLOCOS DO COMÉRCIO na Construcao (a ressalva 5 do dono, 17/10/2026): as peças de várias partes saem pela VIZINHANÇA no
+ * O ESTADO DOS BLOCOS DO COMÉRCIO na Construcao (a ressalva 5 do dono, 16/10/2026): as peças de várias partes saem pela VIZINHANÇA no
  * desenho (nunca no mundo: a coluna de um chunk concorda com a do vizinho, gere-se primeiro o que for), como as juntas do poste; e a FORMA
  * de cada peça sai da POSIÇÃO e da semente do prédio (nada sorteado aqui muda o desenho):
  * - o CAIXA ELETRÔNICO: a metade de cima é a que tem outro embaixo; a forma (aberto 60%, arrancado 40%) pela coluna, a mesma nas duas;

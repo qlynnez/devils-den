@@ -22,11 +22,11 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * avariados e destruídos, o chão queimado debaixo destes) e as CASAMATAS de sacos de areia;</li>
  * <li>no batalhão e na base aérea: o HANGAR (a garagem e a oficina: o galpão de frente aberta), o HELIPONTO (a borda amarela e o H
  * branco: só a letra do heliponto, nenhuma palavra) com o helicóptero, o refeitório e os TANQUES de combustível deitados;</li>
- * <li>na base aérea (refeita em 17/10/2026, a ressalva do dono: "uma base militar das forças aéreas, onde a presença de tais veículos
+ * <li>na base aérea (refeita em 16/10/2026, a ressalva do dono: "uma base militar das forças aéreas, onde a presença de tais veículos
  * seria mais marcante"): o AERÓDROMO do lado +u da rua (aerodromo): a PISTA de ~210 de placas de concreto, a pista de taxiamento, a LINHA
  * DE VOO com os CAÇAS EM FILA (alguns destruídos) e os HELICÓPTEROS no pátio, os HANGARES DOS CAÇAS de chapa em arco abertos para ela
  * com o caça dentro, a TORRE DE CONTROLE pequena e o PÁTIO DO TRANSPORTE com o avião; às vezes o caça na cabeceira;</li>
- * <li>em toda base, desde 17/10/2026 (a ressalva do dono das tendas): o ACAMPAMENTO dos soldados (Acampamento: as barracas de lona, o
+ * <li>em toda base, desde 16/10/2026 (a ressalva do dono das tendas): o ACAMPAMENTO dos soldados (Acampamento: as barracas de lona, o
  * ninho de metralhadora vazio, a mesa, as caixas, os galões, o varal, o lixo), depois de tudo (os sorteios de antes não mudam).</li>
  * </ul>
  * O ESTRAGO: um alojamento bombardeado (a cratera no prédio, o entulho, o chão queimado; sem fogo), a torre de vigia caída, os rasgos da
@@ -160,7 +160,7 @@ public final class DesenhosDaBase {
 			torre(p, c[0], c[1], caida);
 			caidas += caida ? 1 : 0;
 		}
-		// a base aérea: o aeródromo inteiro primeiro (fixo), do lado +u da rua (17/10/2026: a pista maior, a pista de taxiamento, a linha
+		// a base aérea: o aeródromo inteiro primeiro (fixo), do lado +u da rua (16/10/2026: a pista maior, a pista de taxiamento, a linha
 		// de voo com os caças em fila, os hangares com o caça dentro, a torre de controle, os helicópteros e o pátio do transporte)
 		if (porte == Porte.BASE_AEREA) {
 			aerodromo(p);
@@ -221,7 +221,7 @@ public final class DesenhosDaBase {
 			cratera(p, cu, 6, cv, 5 + r.nextInt(3));
 			p.marcos.add(new Marco("bombardeado", cu + 0.5, cv + 0.5, 4));
 		}
-		// o ACAMPAMENTO dos soldados (17/10/2026, depois de tudo: os sorteios de antes não mudam): as barracas de lona, o ninho de
+		// o ACAMPAMENTO dos soldados (16/10/2026, depois de tudo: os sorteios de antes não mudam): as barracas de lona, o ninho de
 		// metralhadora vazio, a mesa, as caixas, os galões, o varal e o lixo, num lugar livre, de frente para a portaria
 		int acampamentos = switch (porte) {
 			case POSTO -> 1;
@@ -451,7 +451,7 @@ public final class DesenhosDaBase {
 	}
 
 	// ============================================================================================ o aeródromo da base aérea
-	/** A pista da base aérea: a largura (17/10/2026: de 18 para 22) e a margem dela até a cerca de dentro. */
+	/** A pista da base aérea: a largura (16/10/2026: de 18 para 22) e a margem dela até a cerca de dentro. */
 	static final int LARGURA_DA_PISTA = 22;
 	/** A pista de taxiamento e a linha de voo (o pátio dos caças em fila), de través. */
 	static final int TAXIAMENTO = 8;
@@ -469,7 +469,7 @@ public final class DesenhosDaBase {
 	static final double CACA_NA_CABECEIRA = 0.6;
 
 	/**
-	 * O AERÓDROMO da base aérea (17/10/2026; a ressalva do dono: "seria legal ter uma base militar das forças aéreas, onde a presença de
+	 * O AERÓDROMO da base aérea (16/10/2026; a ressalva do dono: "seria legal ter uma base militar das forças aéreas, onde a presença de
 	 * tais veículos seria mais marcante"; tudo proposta do agente), do lado +u da rua da portaria, de través (de +u para dentro):
 	 * <ul>
 	 * <li>a PISTA de placas de concreto (LARGURA_DA_PISTA, quase de ponta a ponta do núcleo: ~210 blocos), a borda e as faixas brancas
@@ -654,7 +654,7 @@ public final class DesenhosDaBase {
 	}
 
 	/**
-	 * O HANGAR DO CAÇA (17/10/2026) em (u0, v0): FUNDO_DO_HANGAR de través × LARGURA_DO_HANGAR ao longo da pista, aberto do lado +u (a
+	 * O HANGAR DO CAÇA (16/10/2026) em (u0, v0): FUNDO_DO_HANGAR de través × LARGURA_DO_HANGAR ao longo da pista, aberto do lado +u (a
 	 * linha de voo): o piso de concreto, as paredes de chapa de 6 de altura nos lados e no fundo, o teto de chapa em ARCO (os degraus
 	 * fechados, sem fresta) com os buracos do estado, o fundo do arco fechado, os tambores no canto e o CAÇA dentro, o nariz para fora.
 	 */
@@ -719,7 +719,7 @@ public final class DesenhosDaBase {
 	}
 
 	/**
-	 * A TORRE DE CONTROLE pequena (17/10/2026) em (u0, v0): o fuste de concreto de 5 × 5 com as janelas estreitas e a porta para a rua,
+	 * A TORRE DE CONTROLE pequena (16/10/2026) em (u0, v0): o fuste de concreto de 5 × 5 com as janelas estreitas e a porta para a rua,
 	 * a laje de 7 × 7 em y 11, a cabine de vidro (o quebrado e o vão, pelo estado) com os pilares nos cantos, o teto de chapa, a antena de
 	 * tubo e a escada de mão por fora, do lado da rua.
 	 */

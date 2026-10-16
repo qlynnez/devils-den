@@ -18,7 +18,7 @@ import com.devilsden.ruinas.cidade.Predio.Tipo;
 import com.devilsden.ruinas.estrada.Sinalizacao;
 
 /**
- * O DESENHO DO PRESÍDIO (M4A3, 15/10/2026; o sítio fora da cidade desde 17/10/2026): em 200 sementes, o MIOLO (o presídio murado de
+ * O DESENHO DO PRESÍDIO (M4A3, 15/10/2026; o sítio fora da cidade desde 16/10/2026): em 200 sementes, o MIOLO (o presídio murado de
  * antes) sai igual, bloco a bloco, ao desenho do M4A3 com o mesmo sorteio, e o sorteio do prédio segue igual para o estrago; a muralha
  * fecha o miolo (menos a portaria e os rombos), toda cela tem a porta (de grade ou arrombada) para o corredor livre, a escada chega em todos
  * os andares dos pavilhões, o pátio dos veículos sai livre, a guarita cabe no canto em todo tamanho; a CERCA DE FORA fecha o lote menos o
@@ -190,7 +190,7 @@ class PrediosDoPresidioTest {
 		}
 	}
 
-	// ============================================================================================== o sítio de fora (17/10/2026)
+	// ============================================================================================== o sítio de fora (16/10/2026)
 	@Test
 	void aCercaDeForaFechaOLoteMenosOPortaoEOsRasgos() {
 		SplittableRandom r = new SplittableRandom(1706);

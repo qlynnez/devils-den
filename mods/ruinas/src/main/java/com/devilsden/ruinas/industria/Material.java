@@ -40,7 +40,7 @@ public enum Material {
 	SACOS_DE_AREIA(Jeito.VIRADO, true), CONCERTINA(Jeito.PAINEL, false), HOLOFOTE(Jeito.VIRADO, false), BARREIRA(Jeito.VIRADO, false),
 	PINTURA_BRANCA(Jeito.SIMPLES, true), PLACA_DE_CONCRETO(Jeito.SIMPLES, true), CHAO_QUEIMADO(Jeito.SIMPLES, true),
 	/**
-	 * O ACAMPAMENTO DOS SOLDADOS (17/10/2026, a ressalva do dono das tendas; no fim do enum: o código das células de antes não muda): a
+	 * O ACAMPAMENTO DOS SOLDADOS (16/10/2026, a ressalva do dono das tendas; no fim do enum: o código das células de antes não muda): a
 	 * LONA da barraca (virada: o dir é o lado para onde a rampa SOBE; o extra diz a cor no bit 0, 0 a verde e 1 a areia, e a forma nos bits 1
 	 * e 2: 0 a rampa, 1 a rasgada, 2 a parede, que corre ao longo do u local com o dir 0), a VARA (o eixo), o CATRE (o comprido ao longo do
 	 * u local com o dir 0), a MESA dobrável, os GALÕES, a CAIXA militar, o VARAL (a corda ao longo do u local com o dir 0) e o LIXO do

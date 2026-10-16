@@ -15,7 +15,7 @@ import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.cidade.Predio.Tipo;
 
 /**
- * O DESENHO DO COMÉRCIO (a ressalva 5 do dono, 17/10/2026): em centenas de lotes sorteados (os tamanhos da vila e da metrópole, as quatro
+ * O DESENHO DO COMÉRCIO (a ressalva 5 do dono, 16/10/2026): em centenas de lotes sorteados (os tamanhos da vila e da metrópole, as quatro
  * frentes), o BANCO tem os caixas eletrônicos inteiros na fachada (as duas metades), o cofre com a porta redonda de 2 × 2 (ou nenhuma, se o
  * estrago a levou: nunca pela metade), as gavetas e o chão de concreto dele, o balcão com o vidro, a portinha e a porta da rua livre; a
  * OFICINA tem os portões, o fosso (com o degrau na ponta) ou o elevador (as duas colunas, os braços para dentro), o telhado de chapa e o

@@ -23,7 +23,7 @@ import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
 /**
- * A PRÉVIA DO COMÉRCIO (a ressalva 5 do dono, 17/10/2026), sem jogo: para 3 bancos, 3 oficinas e 3 feiras (o projetar inteiro, com o
+ * A PRÉVIA DO COMÉRCIO (a ressalva 5 do dono, 16/10/2026), sem jogo: para 3 bancos, 3 oficinas e 3 feiras (o projetar inteiro, com o
  * estrago), a PLANTA DE CIMA (a peça mais alta de cada coluna, mais clara quanto mais alta), a FACHADA (da rua), o CORTE atravessado no
  * meio e o TÉRREO (a fatia do y 1: o balcão, o cofre, os caixas, o fosso, o elevador, as bancas); e o MAPA de uma vila com a feira, o
  * banco e a oficina (os lotes pintados pelo tipo). É para o agente conferir a geometria; quem aprova é a foto no jogo. Os PNG vão para
