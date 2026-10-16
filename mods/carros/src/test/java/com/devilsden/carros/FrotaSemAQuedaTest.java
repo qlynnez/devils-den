@@ -58,7 +58,7 @@ class FrotaSemAQuedaTest {
 	@Test
 	void aFrotaDeUmaMetropoleSemAQuedaEADeAntes() {
 		long t0 = System.nanoTime();
-		Rodovias antes = ComposicoesTest.mundo(11).semM4A3();
+		Rodovias antes = ComposicoesTest.mundo(11).semM4A3().semComercio();
 		Povoado cidade = cidade(antes);
 		assertNotNull(cidade);
 		List<List<Carro>> deAntes = frota(antes, cidade);
@@ -74,10 +74,11 @@ class FrotaSemAQuedaTest {
 
 	@Test
 	void comOM4A3SoMudamAsRuasDosBloqueiosEDoPresidio() {
-		Rodovias r = ComposicoesTest.mundo(11);
+		// sem o comércio (17/10/2026: o banco e a oficina têm a prova própria, o ComercioNaFrotaTest)
+		Rodovias r = ComposicoesTest.mundo(11).semComercio();
 		Povoado cidade = cidade(r);
 		List<List<Carro>> agora = frota(r, cidade);
-		List<List<Carro>> deAntes = frota(ComposicoesTest.mundo(11).semM4A3(), cidade);
+		List<List<Carro>> deAntes = frota(ComposicoesTest.mundo(11).semM4A3().semComercio(), cidade);
 		Frota.esquecer();
 		NaCalcada.esquecer();
 		NoBloqueio.esquecer();

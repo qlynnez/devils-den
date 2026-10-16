@@ -96,6 +96,15 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 						}
 					}
 				}
+				// os carros desmontados da oficina mecânica (17/10/2026): em cima do fosso, entre as colunas do elevador e no pátio da frente
+				if (p.tipo() == Predio.Tipo.OFICINA && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
+					for (Carro c : NaOficina.doPredio(p, () -> rodovias.volume(p, planta.explosoes()))) {
+						int a = TipoDeCarro.ALCANCE_DA_RUA;
+						if (c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1) {
+							carros.add(c);
+						}
+					}
+				}
 				if (p.tipo() == Predio.Tipo.MERCADO && p.encosta(x0, z0, x0 + 15, z0 + 15, 4)) {
 					paleteiras.addAll(Paleteiras.doMercadoPerto(p, () -> rodovias.volume(p, planta.explosoes()), x0, z0, x0 + 15, z0 + 15));
 				}
@@ -136,7 +145,9 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
 		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
 		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
-		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, carros);
+		// os carros da oficina mecânica (17/10/2026) têm as peças dela (as rodas deitadas, o capô, as pilhas de pneus: NaOficina), não as da ficha
+		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, NaOficina.foraDasOficinas(rodovias, x0, z0, carros));
+		pecasSoltas.addAll(NaOficina.pecasPerto(rodovias, x0, z0));
 		if (!metropole.planos().isEmpty()) {
 			// ⛑ 16/10/2026 (a revisão): todos os lugares, não só o sorteado (a reserva também não cai na faixa da queda); tirar a peça inteira
 			// num chunk só nunca a põe duas vezes (o noChunk para no primeiro lugar de outro chunk)

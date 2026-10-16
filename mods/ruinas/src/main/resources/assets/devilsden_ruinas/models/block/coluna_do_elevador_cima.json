@@ -1,0 +1,283 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "coluna": "devilsden_ruinas:block/elevador_coluna",
+    "braco": "devilsden_ruinas:block/elevador_braco",
+    "sapata": "devilsden_ruinas:block/elevador_sapata",
+    "particle": "devilsden_ruinas:block/elevador_coluna"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        12,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            4,
+            11,
+            16.0
+          ],
+          "texture": "#coluna"
+        },
+        "south": {
+          "uv": [
+            5,
+            4,
+            11,
+            16.0
+          ],
+          "texture": "#coluna"
+        },
+        "east": {
+          "uv": [
+            6,
+            4,
+            12,
+            16.0
+          ],
+          "texture": "#coluna"
+        },
+        "west": {
+          "uv": [
+            6,
+            4,
+            12,
+            16.0
+          ],
+          "texture": "#coluna"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ],
+          "texture": "#coluna"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            12
+          ],
+          "texture": "#coluna"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0,
+        5.4
+      ],
+      "to": [
+        9,
+        12,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            4,
+            9,
+            16.0
+          ],
+          "texture": "#braco"
+        },
+        "south": {
+          "uv": [
+            7,
+            4,
+            9,
+            16.0
+          ],
+          "texture": "#braco"
+        },
+        "east": {
+          "uv": [
+            5.4,
+            4,
+            6,
+            16.0
+          ],
+          "texture": "#braco"
+        },
+        "west": {
+          "uv": [
+            5.4,
+            4,
+            6,
+            16.0
+          ],
+          "texture": "#braco"
+        },
+        "up": {
+          "uv": [
+            7,
+            5.4,
+            9,
+            6
+          ],
+          "texture": "#braco"
+        },
+        "down": {
+          "uv": [
+            7,
+            5.4,
+            9,
+            6
+          ],
+          "texture": "#braco"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        12,
+        5
+      ],
+      "to": [
+        12,
+        13.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            2.5,
+            12,
+            4
+          ],
+          "texture": "#braco"
+        },
+        "south": {
+          "uv": [
+            4,
+            2.5,
+            12,
+            4
+          ],
+          "texture": "#braco"
+        },
+        "east": {
+          "uv": [
+            5,
+            2.5,
+            13,
+            4
+          ],
+          "texture": "#braco"
+        },
+        "west": {
+          "uv": [
+            5,
+            2.5,
+            13,
+            4
+          ],
+          "texture": "#braco"
+        },
+        "up": {
+          "uv": [
+            4,
+            5,
+            12,
+            13
+          ],
+          "texture": "#braco"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            12,
+            13
+          ],
+          "texture": "#braco"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        13.5,
+        7
+      ],
+      "to": [
+        9.5,
+        15.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#braco"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            0.5,
+            9.5,
+            2.5
+          ],
+          "texture": "#braco"
+        },
+        "east": {
+          "uv": [
+            7,
+            0.5,
+            11,
+            2.5
+          ],
+          "texture": "#braco"
+        },
+        "west": {
+          "uv": [
+            7,
+            0.5,
+            11,
+            2.5
+          ],
+          "texture": "#braco"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            7,
+            9.5,
+            11
+          ],
+          "texture": "#braco"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            7,
+            9.5,
+            11
+          ],
+          "texture": "#braco"
+        }
+      }
+    }
+  ]
+}

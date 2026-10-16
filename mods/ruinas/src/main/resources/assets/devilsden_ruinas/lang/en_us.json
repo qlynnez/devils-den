@@ -110,5 +110,12 @@
   "block.devilsden_ruinas.cone": "Traffic Cone",
   "block.devilsden_ruinas.cavalete": "Barricade Sawhorse",
   "block.devilsden_ruinas.barreira_de_concreto": "Concrete Barrier",
-  "block.devilsden_ruinas.sacos_de_areia": "Sandbags"
+  "block.devilsden_ruinas.sacos_de_areia": "Sandbags",
+  "block.devilsden_ruinas.caixa_eletronico": "Broken-Open ATM",
+  "block.devilsden_ruinas.porta_do_cofre": "Vault Door",
+  "block.devilsden_ruinas.gavetas_do_cofre": "Safe Deposit Boxes",
+  "block.devilsden_ruinas.coluna_do_elevador": "Car Lift Column",
+  "block.devilsden_ruinas.porta_de_aco_amassada": "Dented Roller Shutter",
+  "block.devilsden_ruinas.banca_da_feira": "Market Stall Table",
+  "block.devilsden_ruinas.lona": "Stall Canvas"
 }

@@ -22,7 +22,8 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * serviço... ficam também perto dos prédios deles"): no meio-fio da rua da fachada, com uma chance por prédio:
  * a viatura na delegacia (25%, a porta aberta em 40%), a ambulância no hospital (30%, a porta de trás aberta em
  * 35%), o caminhão de bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e
- * no galpão (20%), a moto na loja, na farmácia e na conveniência (12%). O lugar é o meio da fachada ou, se ali
+ * no galpão (20%), a moto na loja, na farmácia e na conveniência (12%) e, desde 17/10/2026, o carro desmontado na oficina mecânica (50%:
+ * o hatch, o sedã, a picape ou a van, sem as rodas ou nos aros). O lugar é o meio da fachada ou, se ali
  * encosta num carro da rua (Frota) ou no mobiliário dela (o ponto de ônibus), mais adiante ao longo da fachada;
  * se nada serve, fica sem. Conta pura (CarrosTest): os dois chunks concordam.
  */
@@ -40,7 +41,7 @@ public final class NaFrente {
 	/** Os prédios que podem ter um veículo na frente. */
 	public static boolean temCarros(Predio.Tipo tipo) {
 		return switch (tipo) {
-			case DELEGACIA, HOSPITAL, BOMBEIROS, ESCOLA, MERCADO, GALPAO, LOJA, FARMACIA, CONVENIENCIA -> true;
+			case DELEGACIA, HOSPITAL, BOMBEIROS, ESCOLA, MERCADO, GALPAO, LOJA, FARMACIA, CONVENIENCIA, OFICINA -> true;
 			default -> false;
 		};
 	}
@@ -107,6 +108,8 @@ public final class NaFrente {
 			case BOMBEIROS -> 0.10;
 			case MERCADO -> 0.15;
 			case GALPAO -> 0.20;
+			// a oficina mecânica (17/10/2026): o carro esperando o conserto no meio-fio (o sorteio de antes; a oficina é tipo novo)
+			case OFICINA -> 0.5;
 			default -> 0.12;
 		};
 		if (u >= chance) {
@@ -118,8 +121,16 @@ public final class NaFrente {
 			case BOMBEIROS -> TipoDeCarro.BOMBEIRO;
 			case ESCOLA -> TipoDeCarro.ONIBUS;
 			case MERCADO, GALPAO -> TipoDeCarro.CAMINHAO_BAU;
+			case OFICINA -> new TipoDeCarro[] {TipoDeCarro.HATCH, TipoDeCarro.SEDA, TipoDeCarro.PICAPE, TipoDeCarro.VAN}[(int) ((sorteio.semente() >>> 3) & 3)];
 			default -> TipoDeCarro.MOTO;
 		};
+		if (p.tipo() == Predio.Tipo.OFICINA) {
+			// o da oficina, desmontado: sem as rodas (60%) ou só nos aros, o porta-malas aberto em 30% (pela semente do sorteio: nada mais sai do r)
+			int rodas = ((sorteio.semente() >>> 9) & 7) < 5 ? 2 : 1;
+			int malas = ((sorteio.semente() >>> 13) & 7) < 3 && (tipo.portas >> 2 & 1) != 0 ? 2 : -1;
+			sorteio = new Frota.Sorteio(sorteio.cor(), sorteio.cor2(), sorteio.ferrugem(), sorteio.vidro(), rodas, malas, sorteio.portaFaltando(),
+					sorteio.extras(), false, sorteio.giro(), sorteio.semente());
+		}
 		// a rua da fachada: a mais perto, paralela a ela, com o meio-fio a até 12 blocos
 		int[] m = fachada(p);
 		Trecho rua = null;

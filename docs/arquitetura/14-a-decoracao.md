@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4
 ---
 
@@ -31,6 +31,10 @@ pouca gôndola, a enfermaria vazia, a mangueira que parecia bandeja, a gôndola 
 1 bloco, o escritório da indústria igual ao da cidade, os galpões vazios (100 de 180 obras mobiliadas), o lixo da meia-laje só em camada
 fina e a casa que escolhia os cômodos só pelo tamanho. Tudo consertado, mais a variedade barata: a oficina do posto, a lavanderia e o
 cabeleireiro (caras novas da loja), o quadro e o vaso nas paredes, a cortina rasgada nas janelas. Detalhes na seção "A 4ª leva", abaixo.
+
+Desde 17/10/2026, **o comércio das cidades** (a ressalva 5 do dono: o banco, a oficina mecânica e a feira das Ruínas,
+[[08-cidades-e-estradas]]): os ambientes AGENCIA, CAIXAS, MECANICA e FEIRA e mais 3 móveis (122 ao todo): o organizador de fila, o motor
+no cavalete e o compressor de ar. Detalhes na seção "O comércio", abaixo.
 
 É um **mod próprio**, no nível 4: lê as Ruínas (os prédios desenhados, as ruas) e os Carros (para desviar dos veículos); ninguém o lê.
 **Não muda nenhum prédio**: lê o Volume pronto (`Rodovias.volume`, já com o estrago e a queda) e só escreve onde o Volume e o mundo têm
@@ -215,6 +219,32 @@ das células dos veículos do distrito (o `NaIndustria.perto`).
 - Os 18 novos: o painel de controle, o quadro elétrico, a pilha de pneus, o macaco hidráulico, o carrinho de ferramentas, a máquina de
   lavar, o cesto de roupa, a cadeira de cabeleireiro, a bancada com espelho, o secador de capacete, o quadro na parede, o vaso de
   cerâmica, a cortina rasgada e os cinco do lixo na laje.
+
+### O comércio (17/10/2026: o banco, a oficina mecânica e a feira)
+A ressalva 5 do dono (17/10/2026): "gostaria de adicionar bancos e oficinas mecânicas nas cidades [...] as 'feirinhas'". Os prédios são
+das Ruínas ([[08-cidades-e-estradas]], "O comércio"); aqui, o que fica dentro deles. Proposta do agente:
+- **A tabela** (`Ambiente.POR_NOME`): o BANCO é a AGENCIA, a OFICINA é a MECANICA (a oficina do posto continua a OFICINA, a receita de
+  antes) e a FEIRA é a FEIRA, a céu aberto (o `Comodos.aoAr`, como a praça). A oficina mecânica usa o `Comodos.comOficina`.
+- **O banco** (`Interiores.ambientes`): o cômodo do térreo mais perto da fachada (`maisPertoDaFachada`: o balcão dos caixas o separa da área
+  de trás) é a AGENCIA: a FILA (duas fileiras de 3 a 5 ORGANIZADORES a 1 e a 3 do balcão, a fita correndo de um para o outro, o corredor
+  da fila entre elas), as fileiras de CADEIRAS DE ESPERA viradas para o balcão (da 5ª fileira para a frente, com o corredor do meio), as
+  MESAS DOS GERENTES (a mesa com a cadeira giratória e, em 70%, a cadeira do cliente), os arquivos, o bebedouro, o vaso seco, os enfeites,
+  a papelada. Os outros do térreo são os CAIXAS: as cadeiras giratórias encostadas no balcão, viradas para ele (a cada 2 colunas), os
+  gaveteiros e os arquivos, às vezes a mesa, a cadeira caída, a papelada. Os de cima, ESCRITORIO. O COFRE (o chão de concreto) não é
+  cômodo: fica vazio, só com as gavetas das Ruínas.
+- **A oficina mecânica** (MECANICA, o maior do térreo; o escritório da frente é ESCRITORIO): o COMPRESSOR DE AR num canto (75%; ou
+  encostado), as BANCADAS de ferramentas (2 a 6), as PILHAS DE PNEUS nos cantos e nas paredes, as prateleiras, o quadro elétrico, o
+  armário, o MOTOR NO CAVALETE (60%), 1 ou 2 CARRINHOS de ferramentas e MACACOS, os tambores, os pneus soltos, os engradados, o lixo. O
+  fosso não é cômodo (sem o piso) e o Mobiliar nunca põe nas células dos carros desmontados ([[09-os-carros]], `NaOficina`). A pequena
+  (menos de 16 células), a receita da oficina do posto.
+- **A feira** (FEIRA, nos corredores e nos becos): o lixo espalhado, os sacos de lixo, as caixas de papelão, os engradados, 1 a 3
+  CADEIRAS DE PLÁSTICO e às vezes o banquinho dos feirantes, o carrinho de feira largado; as barracas, as bancas e a lona são das Ruínas.
+- **Os guardados** (`Guardados.movel`): na agência, o arquivo (60%) ou o gaveteiro; nos caixas, o gaveteiro (70%) ou o arquivo; na
+  oficina mecânica e na feira, como no galpão (o barril vira o tambor, o baú a bancada).
+- **Os 3 móveis novos** (no fim do `Mobilia`; os modelos no `lab/gera_decoracao.py`, com os materiais de antes): o ORGANIZADOR DE FILA (a
+  base redonda, o poste cromado, a fita azul sem letra até o próximo, a leste), o MOTOR NO CAVALETE (o cavalete vermelho com as rodinhas,
+  o bloco, a tampa de válvulas, as polias, o coletor; sem marca) e o COMPRESSOR DE AR (o tanque deitado, os pés, o cabeçote com o volante,
+  o manômetro, a alça). Todos tombam. A prévia: `PreviaDosInterioresTest` (o banco, a oficina mecânica e a feira).
 
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles

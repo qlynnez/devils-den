@@ -51,6 +51,8 @@ public final class PlantaDaVila implements Planta {
 	private final List<Trecho> ruas = new ArrayList<>();
 	private final List<Predio> predios = new ArrayList<>();
 	private final List<Explosao> explosoes = new ArrayList<>();
+	/** Os quarteirões que sobraram livres dos estabelecimentos grandes, do mais perto do centro para fora (a feira escolhe entre eles). */
+	private final List<ComercioDaCidade.Quarteirao> sobras = new ArrayList<>();
 
 	private PlantaDaVila(Povoado vila) {
 		this.vila = vila;
@@ -91,6 +93,14 @@ public final class PlantaDaVila implements Planta {
 	 * 'pesos' é o quanto cada Estilo aparece (na ordem de Estilo.values()), conforme o bioma.
 	 */
 	public static PlantaDaVila de(Povoado vila, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos) {
+		return de(vila, povoados, greide, rodovias, pesos, true);
+	}
+
+	/**
+	 * A planta com o comércio (o banco, a oficina e a feira: a ressalva 5 do dono, 17/10/2026; ComercioDaCidade) ligado ou desligado
+	 * ('comComercio' false: só as provas do limite da mudança e dos hashes de antes; a planta sem ele é a de antes, igual).
+	 */
+	public static PlantaDaVila de(Povoado vila, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos, boolean comComercio) {
 		PlantaDaVila planta = new PlantaDaVila(vila);
 		long sv = vila.semente();
 		int cx = vila.x();
@@ -172,6 +182,11 @@ public final class PlantaDaVila implements Planta {
 		planta.estabelecimentos(povoados, quarteirao, linhas, altura, greide, rodovias, perto, estadoDaVila, pesos);
 		for (int k = 0; k < planta.ruas.size(); k++) {
 			planta.lotes(povoados, planta.ruas.get(k), altura, rodovias, perto, fundoMaximo, estadoDaVila, pesos);
+		}
+		// 4b. o comércio (17/10/2026): a feira num quarteirão que sobrou (os lotes dele saem), o banco e a oficina nos lotes trocados; um sal
+		// só dele: sem o comércio, nada aqui muda
+		if (comComercio) {
+			ComercioDaCidade.naVila(planta.predios, vila, povoados, planta.sobras, estadoDaVila);
 		}
 
 		// 5. as explosões
@@ -326,6 +341,10 @@ public final class PlantaDaVila implements Planta {
 			Estilo estilo = Estabelecimentos.estilo(tipo, estilo(pesos, povoados.dado(semente, 4, 311)), povoados.dado(semente, 9, 311));
 			int andares = Estabelecimentos.andares(tipo, povoados.dado(semente, 6, 311));
 			this.predios.add(new Predio(tipo, qd.r()[0], qd.r()[1], qd.r()[2], qd.r()[3], andares, qd.piso(), estilo, qd.frente(), estado, semente));
+		}
+		// os que sobraram (o comércio, 17/10/2026: a feira escolhe entre eles; só a lista, nada sorteado aqui)
+		for (Quadra qd : livres) {
+			this.sobras.add(new ComercioDaCidade.Quarteirao(qd.r(), qd.frente(), qd.piso()));
 		}
 	}
 

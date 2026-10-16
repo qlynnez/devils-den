@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.devilsden.ruinas.BlocosDaLogistica;
 import com.devilsden.ruinas.BlocosDaPolicia;
+import com.devilsden.ruinas.BlocosDoComercio;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -234,6 +235,8 @@ public final class Construcao {
 		for (int y = chao + 1; y < piso; y++) {
 			level.setBlock(pos.set(x, y, z), enchimento, 2);
 		}
+		// o fosso da oficina (a ressalva 5 do dono, 17/10/2026): cavado no piso e no bloco de baixo, com o fundo e a beira de concreto
+		fosso(level, pos, x, z, piso, v, lx, lz);
 		Estrada.limparAcima(level, pos, x, piso + 1, z);
 		BlockState chaoDoQuintal = Estrada.chaoDoBioma(level, pos.set(x, piso, z)).defaultBlockState();
 		BlockState asfalto = null;
@@ -252,6 +255,10 @@ public final class Construcao {
 			if (peca == Peca.RELOGIO) {
 				// o relógio parado: a hora pela semente do prédio (M4A1b)
 				estado = estado.setValue(Relogio.HORA, (int) (Povoados.mistura(p.semente() ^ 0x7E_10_610L) & 3));
+			}
+			if (ComercioNaConstrucao.doComercio(peca)) {
+				// o banco, a oficina e a feira (17/10/2026): a parte pela vizinhança no desenho, a forma pela posição
+				estado = ComercioNaConstrucao.estado(v, lx, ly, lz, peca, estado, p.semente(), x, z);
 			}
 			if (Logistica.pallet(peca)) {
 				// o pallet (o ajuste do M4A1): a forma pela posição e pela semente do prédio; o do cais, em cima da laje
@@ -385,8 +392,36 @@ public final class Construcao {
 			// o presídio (M4A3): a concertina ao longo da muralha e o holofote apagado da guarita
 			case CONCERTINA -> painel(BlocosDaPolicia.CONCERTINA, correEmX);
 			case HOLOFOTE -> virado(BlocosDaPolicia.HOLOFOTE, rumo);
+			// o comércio (17/10/2026): o estado de partida; a parte e a forma vêm do ComercioNaConstrucao (o FOSSO é ar: o fosso cava)
+			case CAIXA_ELETRONICO -> virado(BlocosDoComercio.CAIXA_ELETRONICO, rumo);
+			case PORTA_DO_COFRE -> virado(BlocosDoComercio.PORTA_DO_COFRE, rumo);
+			case GAVETAS_DO_COFRE -> virado(BlocosDoComercio.GAVETAS_DO_COFRE, rumo);
+			case ELEVADOR -> virado(BlocosDoComercio.COLUNA_DO_ELEVADOR, rumo);
+			case PORTAO_AMASSADO -> painel(BlocosDoComercio.PORTA_DE_ACO_AMASSADA, correEmX);
+			case BANCA, BANCA_TOMBADA, CAIXOTES -> virado(BlocosDoComercio.BANCA_DA_FEIRA, rumo);
+			case LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA -> virado(BlocosDoComercio.LONA, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
+	}
+
+	/**
+	 * O FOSSO da oficina (17/10/2026): na coluna do FOSSO (no y 0 do desenho), o piso e o bloco de baixo viram ar e o fundo, dois abaixo do
+	 * piso, é de concreto; no DEGRAU da ponta, só o piso vira ar (o bloco de baixo é o degrau de concreto). A coluna colada no fosso fica
+	 * com o bloco de baixo do piso de concreto (a parede do fosso nunca é a terra crua). O piso da coluna do fosso é posto pelo laço do
+	 * desenho (o FOSSO desenha ar).
+	 */
+	private static void fosso(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, int piso, Volume v, int lx, int lz) {
+		Peca pc = v.em(lx, 0, lz);
+		BlockState concreto = BlocosRuinas.CONCRETO.defaultBlockState();
+		if (pc == Peca.FOSSO) {
+			level.setBlock(pos.set(x, piso - 1, z), Blocks.AIR.defaultBlockState(), 2);
+			level.setBlock(pos.set(x, piso - 2, z), concreto, 2);
+		} else if (pc == Peca.FOSSO_DEGRAU) {
+			level.setBlock(pos.set(x, piso - 1, z), concreto, 2);
+		} else if (pc.solida() && (v.em(lx + 1, 0, lz) == Peca.FOSSO || v.em(lx - 1, 0, lz) == Peca.FOSSO || v.em(lx, 0, lz + 1) == Peca.FOSSO
+				|| v.em(lx, 0, lz - 1) == Peca.FOSSO)) {
+			level.setBlock(pos.set(x, piso - 1, z), concreto, 2);
+		}
 	}
 
 	/** Um painel (vidro, grade) ligado ao longo da parede: em X, de leste a oeste; em Z, de norte a sul. */

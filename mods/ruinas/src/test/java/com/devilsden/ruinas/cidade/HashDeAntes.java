@@ -177,14 +177,22 @@ public final class HashDeAntes {
 	/**
 	 * O mundo 11 no chão de relevo, pelo Rodovias de verdade (o caminho do jogo: a planta pelo plantaDaMetropole), SEM O M4A3 (16/10/2026:
 	 * o presídio e os bloqueios mudam as cidades de propósito; o limite deles tem as provas próprias: o PresidioNaMetropoleTest e o
-	 * asOutrasDezenoveFicamIguais com o M4A3).
+	 * asOutrasDezenoveFicamIguais com o M4A3). E sem o comércio (17/10/2026), pelo comOM4A3.
 	 */
 	public static Rodovias mundo() {
 		return comOM4A3().semM4A3();
 	}
 
-	/** O mesmo mundo 11 COM o M4A3 (o presídio e os bloqueios): a prova de que a cidade sem presídio sai igual. */
+	/**
+	 * O mesmo mundo 11 COM o M4A3 (o presídio e os bloqueios): a prova de que a cidade sem presídio sai igual. Sem o comércio (17/10/2026:
+	 * o banco, a oficina e a feira mudam as cidades de propósito; o limite deles tem as provas próprias, o ComercioNaCidadeTest).
+	 */
 	public static Rodovias comOM4A3() {
+		return new Rodovias(povoados(MUNDO), RelevoDeMentira::chao, vulcoes(MUNDO), (x, z) -> PESOS).semComercio();
+	}
+
+	/** O mundo 11 do jogo, com tudo: o M4A3 e o comércio (17/10/2026; o ComercioNaCidadeTest compara com o comOM4A3). */
+	public static Rodovias comTudo() {
 		return new Rodovias(povoados(MUNDO), RelevoDeMentira::chao, vulcoes(MUNDO), (x, z) -> PESOS);
 	}
 

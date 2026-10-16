@@ -36,5 +36,10 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// a polícia e o presídio (M4A3, 15/10/2026): a concertina é recorte, como o alambrado; o cavalete tem os vãos das tábuas
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosDaPolicia.CONCERTINA,
 				com.devilsden.ruinas.BlocosDaPolicia.CAVALETE, com.devilsden.ruinas.BlocosDaPolicia.HOLOFOTE);
+		// o comércio (a ressalva 5 do dono, 17/10/2026): a lona rasgada, os vãos da banca, os furos do portão amassado e o caixa arrombado
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosDoComercio.LONA,
+				com.devilsden.ruinas.BlocosDoComercio.BANCA_DA_FEIRA, com.devilsden.ruinas.BlocosDoComercio.PORTA_DE_ACO_AMASSADA,
+				com.devilsden.ruinas.BlocosDoComercio.CAIXA_ELETRONICO, com.devilsden.ruinas.BlocosDoComercio.COLUNA_DO_ELEVADOR,
+				com.devilsden.ruinas.BlocosDoComercio.PORTA_DO_COFRE);
 	}
 }

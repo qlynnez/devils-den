@@ -1,0 +1,93 @@
+# O COMÉRCIO DAS CIDADES no jogo (17/10/2026; a ressalva 5 do dono: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além
+# de adicionar uma estrutura com ocorrência baixa nas cidades menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc.";
+# o resto é proposta do agente, em docs/arquitetura/08-cidades-e-estradas.md, "O comércio"). Mundo NOVO (teste_comercio, a semente
+# 20261003): o banco, a oficina, a feira, os móveis e os carros só nascem em chunk novo. ⚠ Se o mundo já existe, apague antes.
+# A MEDIDA VEM PRIMEIRO, sem visitar: /dd comercio contar (saida/comercio_*/comercio_contagem.json): os bancos, as oficinas e as feiras das
+# vilas e das metrópoles a até o raio, os carros de dentro das oficinas e o do meio-fio.
+# As câmeras: o banco 0 e o 1 da quina (a fachada de pedra, a faixa sem letra, os caixas eletrônicos arrombados, a porta de vidro), da rua
+# e de dentro (o balcão com o vidro, a portinha, a porta redonda do cofre aberta, as gavetas vazias); a oficina 0 e a 1 da quina e de
+# dentro (os portões, o fosso, o elevador com o carro sem rodas, as rodas DEITADAS, as bancadas, os pneus); a feira 0 de cima e de
+# dentro (as fileiras de barracas, a lona desbotada, as bancas com as frutas podres e secas, a balança, os caixotes, as barracas caídas), e
+# a feira 1 da quina.
+# O QUE OLHAR: nada com letra nem logo (a faixa do banco e da oficina é só a cor); a porta do cofre inteira, em pé, ao lado da boca do
+# cofre (nunca pela metade); o caixa eletrônico com as duas metades; nenhuma roda de pé na oficina; o carro do fosso em cima dele sem
+# afundar; a lona por cima dos canos, a aba pendurada na beira (nunca voando); o corredor da feira livre; nada de comida nova para pegar.
+mundo teste_comercio 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------------- a medida (pela conta)
+comando dd comercio contar 9000 comercio_contagem
+sincronizar 4000
+esperar 200
+# ------------------------------------------------------------------------------------------------- o banco
+comando dd comercio ir banco 0 quina 14 6
+sincronizar 20000
+esperar 400
+foto comercio_banco0_quina
+comando dd comercio ir banco 0 fora 9 2
+sincronizar 6000
+esperar 300
+foto comercio_banco0_fachada
+comando dd comercio ir banco 0 dentro 1 1
+sincronizar 6000
+esperar 300
+foto comercio_banco0_balcao_e_cofre
+comando dd comercio ir banco 1 quina 16 8
+sincronizar 20000
+esperar 400
+foto comercio_banco1_quina
+comando dd comercio ir banco 1 dentro 2 1
+sincronizar 6000
+esperar 300
+foto comercio_banco1_dentro
+# ------------------------------------------------------------------------------------------------- a oficina
+comando dd comercio ir oficina 0 quina 14 6
+sincronizar 20000
+esperar 400
+foto comercio_oficina0_quina
+comando dd comercio ir oficina 0 dentro 0 2
+sincronizar 6000
+esperar 300
+foto comercio_oficina0_dentro
+comando dd comercio ir oficina 0 cima 0 14
+sincronizar 6000
+esperar 300
+foto comercio_oficina0_de_cima
+comando dd comercio ir oficina 1 quina 16 7
+sincronizar 20000
+esperar 400
+foto comercio_oficina1_quina
+comando dd comercio ir oficina 1 dentro 1 2
+sincronizar 6000
+esperar 300
+foto comercio_oficina1_dentro
+# ------------------------------------------------------------------------------------------------- a feira
+comando dd feira ir 0 cima 0 26
+sincronizar 30000
+esperar 400
+foto comercio_feira0_de_cima
+comando dd feira ir 0 quina 12 7
+sincronizar 6000
+esperar 300
+foto comercio_feira0_quina
+comando dd feira ir 0 dentro 4 1
+sincronizar 6000
+esperar 300
+foto comercio_feira0_corredor
+comando dd feira ir 1 quina 14 9
+sincronizar 30000
+esperar 400
+foto comercio_feira1_quina
+# ------------------------------------------------------------------------------------------------- pelo ir_predio (o mesmo banco e a mesma oficina)
+comando dd ir_predio banco 0 fora 10 3 10
+sincronizar 6000
+esperar 300
+foto comercio_irpredio_banco0
+comando dd ir_predio oficina 0 quina 12 5 20
+sincronizar 6000
+esperar 300
+foto comercio_irpredio_oficina0

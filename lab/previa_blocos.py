@@ -358,6 +358,27 @@ def cena(nome):
             cav(0, 2), cav(1, 2), cav(2, 2, "west", "true"),
             ("barreira_de_concreto", {"facing": "north"}, (5, 0, 0)), ("barreira_de_concreto", {"facing": "north"}, (6, 0, 0)),
             ("barreira_de_concreto", {"facing": "east"}, (8, 0, 0)), ("holofote", {"facing": "south"}, (7, 0, 2))]
+    if nome == "comercio":
+        # o comércio das cidades (17/10/2026): os dois caixas eletrônicos (o aberto e o arrancado), a porta do cofre (2 x 2) com as
+        # gavetas atrás, o elevador de carro (as duas colunas, os braços para dentro), as bancas da feira (as seis formas) e uma barraca
+        # (os canos, as bancas, a lona em cima, a aba caída na frente, a lona no chão); a porta amassada é multipart (--modelo
+        # porta_de_aco_amassada_side)
+        atm = lambda x, forma: [("caixa_eletronico", {"facing": "north", "half": "lower", "forma": forma}, (x, 0, 0)),
+                                ("caixa_eletronico", {"facing": "north", "half": "upper", "forma": forma}, (x, 1, 0))]
+        cofre = [("porta_do_cofre", {"facing": "north", "parte": str(p)}, (3 + (p & 1), p >> 1, 0)) for p in range(4)]
+        gavetas = [("gavetas_do_cofre", {"facing": "north"}, (x, y, 2)) for x in (3, 4) for y in (0, 1, 2)]
+        elevador = [("coluna_do_elevador", {"facing": "east", "parte": p}, (7, y, 0)) for y, p in enumerate(("baixo", "meio", "cima"))] + [
+            ("coluna_do_elevador", {"facing": "west", "parte": p}, (10, y, 0)) for y, p in enumerate(("baixo", "meio", "cima"))]
+        bancas = [("banca_da_feira", {"facing": "north", "forma": f}, (13 + i, 0, 0)) for i, f in
+                  enumerate(("podre", "seca", "vazia", "balanca", "tombada", "chao"))]
+        lona = lambda x, y, z, cor, forma="inteira", f="north": ("lona", {"facing": f, "cor": cor, "forma": forma}, (x, y, z))
+        barraca = [poste(x, y, z) for x in (13, 16) for z in (3, 4) for y in (0, 1)] + [
+            ("banca_da_feira", {"facing": "north", "forma": "podre"}, (14, 0, 3)), ("banca_da_feira", {"facing": "north", "forma": "balanca"},
+                                                                                 (15, 0, 3))] + [
+            lona(x, 2, z, "laranja", "rasgada" if (x + z) % 3 == 0 else "inteira") for x in range(13, 17) for z in (2, 3, 4)] + [
+            lona(14, 1, 2, "laranja", "caida"), lona(15, 1, 2, "laranja", "caida")] + [
+            lona(x, 0, z, "azul", "rasgada") for x in (18, 19) for z in (3, 4)]
+        return chao(-1, 20, -2, 5) + atm(0, "aberto") + atm(1, "arrancado") + cofre + gavetas + elevador + bancas + barraca
     if nome == "outros":
         # o totem do metrô caído (o pé arrancado, o cano no chão e o painel) e o mastro da passagem de nível sem o topo
         return chao(-1, 6, -1, 4) + [peca("caido_arrancado", "south", 0, 0, 1), ("poste_caido", {"axis": "z"}, (0, 0, 2)),

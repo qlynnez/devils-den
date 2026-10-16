@@ -101,6 +101,10 @@ public final class Arquiteto {
 				c.limparOLeito(v);
 			}
 			consertarBombas(v);
+			// o banco (17/10/2026): o caixa eletrônico sem a outra metade e a porta do cofre sem os quatro quartos saem inteiros
+			if (p.tipo() == Tipo.BANCO) {
+				consertarComercio(v);
+			}
 			if (guardadosNoFim) {
 				guardar(v, p);
 			}
@@ -142,6 +146,7 @@ public final class Arquiteto {
 					p.semente(), r);
 			case ROTATORIA -> Monumentos.desenhar(Monumentos.centro(p), w, d, p.estado(), r);
 			case PRESIDIO -> PrediosDoPresidio.desenhar(w, d, p.andares(), p.estado(), p.semente(), r);
+			case BANCO, OFICINA, FEIRA -> PrediosDoComercio.desenhar(p.tipo(), w, d, p.andares(), p.estado(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 	}
@@ -2430,7 +2435,10 @@ public final class Arquiteto {
 			// a ferrovia (M4A1b)
 			case ARMAZEM, PATIO_DE_CARGA -> "galpao";
 			case ESTACAO -> "escritorio";
-			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA -> null;
+			// o comércio (17/10/2026), provisório como o resto: a agência como o escritório, a oficina como o galpão; a feira não guarda
+			case BANCO -> "escritorio";
+			case OFICINA -> "galpao";
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA, FEIRA -> null;
 		};
 	}
 
@@ -2464,7 +2472,9 @@ public final class Arquiteto {
 			case ARMAZEM -> 3 + (int) (u * 5);
 			case PATIO_DE_CARGA -> u < 0.3 ? 1 : 0;
 			case ESTACAO -> 1 + (int) (u * 3);
-			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA -> 0;
+			case BANCO -> 1 + (int) (u * 2) + (andares >= 2 ? 1 : 0);
+			case OFICINA -> 1 + (int) (u * 3);
+			case PRACA, PARQUE, TANQUES, PORTICO, PLATAFORMA, ROTATORIA, FEIRA -> 0;
 		};
 		return Math.min(12, n);
 	}
@@ -2472,7 +2482,7 @@ public final class Arquiteto {
 	/** O mercado, a conveniência, o posto, o galpão, o estacionamento e os bombeiros guardam também em barris. */
 	static boolean usaBarril(Tipo tipo) {
 		return switch (tipo) {
-			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR, ARMAZEM, PATIO_DE_CARGA, PRESIDIO -> true;
+			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR, ARMAZEM, PATIO_DE_CARGA, PRESIDIO, OFICINA -> true;
 			default -> false;
 		};
 	}
@@ -2789,6 +2799,66 @@ public final class Arquiteto {
 				}
 			}
 		}
+	}
+
+	/**
+	 * As peças de várias partes do comércio (17/10/2026) que o estrago partiu saem inteiras: o CAIXA ELETRÔNICO sem a outra metade (como a
+	 * bomba) e a PORTA DO COFRE fora de um quadrado de 2 × 2 do mesmo rumo (o disco não fica pela metade). Não sorteia nada.
+	 */
+	static void consertarComercio(Volume v) {
+		for (int y = 0; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (v.em(x, y, z) != Peca.CAIXA_ELETRONICO) {
+						continue;
+					}
+					boolean emCima = v.em(x, y + 1, z) == Peca.CAIXA_ELETRONICO;
+					boolean embaixo = v.em(x, y - 1, z) == Peca.CAIXA_ELETRONICO;
+					// a de baixo pede a de cima; a de cima pede a de baixo; três empilhados não existem no desenho
+					if (!emCima && !embaixo || emCima && embaixo) {
+						v.por(x, y, z, Peca.AR);
+					}
+				}
+			}
+		}
+		boolean mudou = true;
+		while (mudou) {
+			mudou = false;
+			for (int y = 0; y < v.altura; y++) {
+				for (int z = 0; z < v.profundidade; z++) {
+					for (int x = 0; x < v.largura; x++) {
+						if (v.em(x, y, z) == Peca.PORTA_DO_COFRE && !noQuadradoDoCofre(v, x, y, z)) {
+							v.por(x, y, z, Peca.AR);
+							mudou = true;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/** A parte da porta do cofre está num quadrado de 2 × 2 de partes do mesmo rumo (no plano dela: a direita é o rumo + 1)? */
+	private static boolean noQuadradoDoCofre(Volume v, int x, int y, int z) {
+		int rumo = v.rumo(x, y, z);
+		int dx = Estabelecimentos.dx((rumo + 1) & 3);
+		int dz = Estabelecimentos.dz((rumo + 1) & 3);
+		for (int a = -1; a <= 0; a++) {
+			for (int b = -1; b <= 0; b++) {
+				boolean todas = true;
+				for (int i = 0; i <= 1 && todas; i++) {
+					for (int j = 0; j <= 1 && todas; j++) {
+						int px = x + dx * (a + i);
+						int pz = z + dz * (a + i);
+						int py = y + b + j;
+						todas = v.em(px, py, pz) == Peca.PORTA_DO_COFRE && v.rumo(px, py, pz) == rumo;
+					}
+				}
+				if (todas) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static boolean pertoDeEscada(Volume v, int x, int y, int z) {

@@ -6,7 +6,8 @@ import java.util.Set;
 /**
  * Os MÓVEIS da decoração (a 1ª e a 2ª leva, 15/10/2026; a 3ª, 16/10/2026: os guardados, a delegacia, a cela, os bombeiros, o galpão, o
  * refeitório e o lixo na meia-laje; a 4ª, no mesmo dia: a sala de controle da indústria, a oficina do posto, a lavanderia, o cabeleireiro,
- * o quadro, o vaso e a cortina, o lixo de volume na meia-laje; e a ALTURA de verdade dos altos, que dá a colisão de 2 blocos), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
+ * o quadro, o vaso e a cortina, o lixo de volume na meia-laje; e a ALTURA de verdade dos altos, que dá a colisão de 2 blocos; e, em
+ * 17/10/2026, o comércio: o organizador de fila do banco, o motor no cavalete e o compressor da oficina), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
  * móvel caído de frente), se é DUPLO (dois blocos, a cabeceira e os pés: as camas, a escada rolante, a sinuca), se é PASSÁVEL (as camadas
  * no chão e a cesta não fecham o caminho) e a ALTURA do formato (px). A ORDEM é a do lab/gera_decoracao.py (o BlocosDaDecoracaoTest confere os arquivos de cada um).
  * ⚑ Os novos entram no FIM.
@@ -69,7 +70,11 @@ public enum Mobilia {
 	// as paredes e as janelas: o quadro sem desenho, o vaso, a cortina rasgada (o quadro e a cortina não fecham o caminho)
 	QUADRO_NA_PAREDE(false, 1), VASO_DECORATIVO(true, 12), CORTINA_RASGADA(false, 1),
 	// o lixo de volume na calçada de meia-laje (meio bloco abaixo, em cima da laje)
-	SACO_NA_LAJE(false, 2), SACOS_NA_LAJE(false, 3), CAIXA_NA_LAJE(false, 3), ENTULHO_NA_LAJE(false, 1), PNEU_NA_LAJE(false, 1);
+	SACO_NA_LAJE(false, 2), SACOS_NA_LAJE(false, 3), CAIXA_NA_LAJE(false, 3), ENTULHO_NA_LAJE(false, 1), PNEU_NA_LAJE(false, 1),
+	// ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 17/10/2026)
+	// o salão do banco: o organizador de fila (o poste cromado com a fita até o próximo); a oficina mecânica: o motor no cavalete e o
+	// compressor de ar
+	ORGANIZADOR_DE_FILA(true, 15), MOTOR_NO_CAVALETE(true, 14), COMPRESSOR_DE_AR(true, 14);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;

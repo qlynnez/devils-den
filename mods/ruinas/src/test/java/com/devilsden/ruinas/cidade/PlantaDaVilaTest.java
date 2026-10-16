@@ -72,7 +72,9 @@ class PlantaDaVilaTest {
 				if (!predio.tipo().estabelecimento()) {
 					continue;
 				}
-				boolean pequeno = predio.tipo() == Tipo.LOJA || predio.tipo() == Tipo.FARMACIA || predio.tipo() == Tipo.CONVENIENCIA;
+				// o banco e a oficina (o comércio, 17/10/2026) são lotes de casa trocados: contam com os pequenos
+				boolean pequeno = predio.tipo() == Tipo.LOJA || predio.tipo() == Tipo.FARMACIA || predio.tipo() == Tipo.CONVENIENCIA
+						|| predio.tipo() == Tipo.BANCO || predio.tipo() == Tipo.OFICINA;
 				if (pequeno) {
 					lojas++;
 				} else {

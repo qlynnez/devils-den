@@ -87,7 +87,31 @@ public enum Peca {
 	PEDRA, PEDRA_RACHADA, PEDRA_LISA, PEDRA_LAJE, PEDRA_MURO,
 	// ------------------------------------------------------------ o presídio (M4A3, 15/10/2026)
 	/** O arame em rolo por cima da muralha e do alambrado (o rumo dá o eixo, como o ALAMBRADO) e o holofote apagado da guarita (o rumo é a frente). */
-	CONCERTINA, HOLOFOTE;
+	CONCERTINA, HOLOFOTE,
+	// --------------------------------------------- o comércio: o banco, a oficina e a feira (a ressalva 5 do dono, 17/10/2026)
+	/**
+	 * O BANCO: o CAIXA ELETRÔNICO arrombado na fachada (dois blocos de alto: a metade sai pela vizinhança; rumo: para onde a tela olha),
+	 * a PORTA DO COFRE redonda, aberta (2 × 2 blocos: a parte sai pela vizinhança; rumo: para onde a face de fora olha) e as GAVETAS DO
+	 * COFRE abertas e vazias, forrando as paredes de dentro (rumo: para onde as portinhas olham).
+	 */
+	CAIXA_ELETRONICO, PORTA_DO_COFRE, GAVETAS_DO_COFRE,
+	/**
+	 * A OFICINA: o FOSSO (no y 0: a Construcao cava o piso e o bloco de baixo; o fundo é de concreto) e o degrau da ponta dele (cava só o
+	 * piso), a COLUNA DO ELEVADOR de carro (de 1 a 3 de alto; o rumo: para onde os braços apontam) e o PORTÃO de enrolar AMASSADO (o rumo:
+	 * para onde corre, como o PORTAO).
+	 */
+	FOSSO, FOSSO_DEGRAU, ELEVADOR, PORTAO_AMASSADO,
+	/**
+	 * A FEIRA: a BANCA de caixotes (a mesa com as frutas podres, as secas, vazia ou com a balança: a forma pela posição), a banca TOMBADA e
+	 * os CAIXOTES no chão (rumo: a frente); e a LONA desbotada da barraca em cinco cores (no alto, o teto; no chão, a caída; debaixo de outra
+	 * lona, a aba pendurada para o rumo).
+	 */
+	BANCA, BANCA_TOMBADA, CAIXOTES, LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA;
+
+	/** É uma das lonas da feira? */
+	public boolean lona() {
+		return this == LONA_AZUL || this == LONA_LARANJA || this == LONA_VERDE || this == LONA_AMARELA || this == LONA_VERMELHA;
+	}
 
 	public boolean solida() {
 		return this != NADA && this != AR;

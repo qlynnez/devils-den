@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lona": "devilsden_ruinas:block/lona_laranja",
+    "rasgada": "devilsden_ruinas:block/lona_laranja_rasgada",
+    "particle": "devilsden_ruinas:block/lona_laranja"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14
+          ],
+          "texture": "#rasgada"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            14
+          ],
+          "texture": "#rasgada"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            1,
+            14
+          ],
+          "texture": "#rasgada"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            1,
+            14
+          ],
+          "texture": "#rasgada"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1
+          ],
+          "texture": "#rasgada"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            1
+          ],
+          "texture": "#rasgada"
+        }
+      }
+    }
+  ]
+}
