@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/capacetes_no_gancho",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_escura_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto"
+  }
+}

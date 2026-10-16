@@ -31,7 +31,7 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class InterioresTest {
 	static final Tipo[] TIPOS = {Tipo.MERCADO, Tipo.FARMACIA, Tipo.LOJA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.HOSPITAL, Tipo.TORRE, Tipo.PARQUE,
-			Tipo.PRACA, Tipo.SHOPPING, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO};
+			Tipo.PRACA, Tipo.SHOPPING, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.DELEGACIA, Tipo.BOMBEIROS};
 
 	/** Um prédio do tipo, de tamanho e estado sorteados (os lotes como os das plantas: o pequeno de 8 a 13, o grande de 15 a 40). */
 	static Predio predio(Tipo tipo, SplittableRandom r) {
@@ -132,6 +132,10 @@ class InterioresTest {
 		exige(porAmbiente, Ambiente.QUARTO, Mobilia.CAMA_DE_SOLTEIRO, Mobilia.CAMA_DE_CASAL, Mobilia.GUARDA_ROUPA, Mobilia.CRIADO_MUDO);
 		exige(porAmbiente, Ambiente.COZINHA, Mobilia.FOGAO, Mobilia.GELADEIRA, Mobilia.PIA_DE_COZINHA);
 		exige(porAmbiente, Ambiente.BANHEIRO, Mobilia.PRIVADA, Mobilia.PIA_DE_BANHEIRO);
+		// a 3ª leva: a delegacia (com a cela de grade na sala grande), as celas pequenas e os bombeiros
+		exige(porAmbiente, Ambiente.DELEGACIA, Mobilia.MESA_DE_ESCRITORIO, Mobilia.ARQUIVO_DE_ACO, Mobilia.ARMARIO_DE_ARMAS, Mobilia.BALCAO,
+				Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA, Mobilia.BELICHE);
+		exige(porAmbiente, Ambiente.BOMBEIROS, Mobilia.ARMARIO_DE_BOMBEIRO, Mobilia.MANGUEIRA_ENROLADA, Mobilia.CAPACETES_NO_GANCHO);
 		System.out.println("[InterioresTest] os móveis por ambiente: " + porAmbiente);
 	}
 
@@ -232,16 +236,95 @@ class InterioresTest {
 	@Test
 	void osTiposDaLevaTemAmbienteEOsOutrosNao() {
 		for (Tipo t : new Tipo[] {Tipo.TORRE, Tipo.LOJA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.MERCADO, Tipo.FARMACIA, Tipo.HOSPITAL, Tipo.PARQUE,
-				Tipo.PRACA, Tipo.SHOPPING, Tipo.TERMINAL, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO}) {
+				Tipo.PRACA, Tipo.SHOPPING, Tipo.TERMINAL, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.DELEGACIA,
+				Tipo.BOMBEIROS}) {
 			assertNotEquals(Ambiente.NENHUM, Ambiente.doTipo(t), t.name());
 		}
+		// a 3ª leva: a tabela é pelo NOME (o tipo novo das Ruínas sem a linha reprova aqui, não mais na compilação)
 		for (Tipo t : Tipo.values()) {
-			// o switch sem default já obriga a linha; isto só lê todos (o tipo novo sem linha nem compila)
-			Ambiente.doTipo(t);
+			assertTrue(Ambiente.conhecido(t.name()), t + " sem linha no Ambiente.POR_NOME");
 		}
-		Predio lote = predio(Tipo.MERCADO, new SplittableRandom(3));
-		Predio semNada = new Predio(Tipo.DELEGACIA, lote.x0(), lote.z0(), lote.x1(), lote.z1(), 1, 70, Estilo.REBOCO, Frente.NORTE, 1, 7);
-		assertTrue(Interiores.de(semNada, Arquiteto.projetar(semNada, List.of())).isEmpty(), "a delegacia espera o M4A3");
+		// o presídio do M4A3 (ainda não existe no main) já tem a linha: liga sozinho quando o tipo nascer
+		assertEquals(Ambiente.CELA, Ambiente.doNome("PRESIDIO"));
+		assertEquals(Ambiente.NENHUM, Ambiente.doNome("NAO_EXISTE"));
+	}
+
+	@Test
+	void aRecepcaoComAsCadeirasViradasParaOBalcao() {
+		// o retoque da 3ª leva: cada cadeira de espera da recepção olha para o lado do balcão (o produto do rumo com o vetor até o meio dele
+		// é positivo), e o balcão olha para as cadeiras
+		SplittableRandom r = new SplittableRandom(1016);
+		int cadeiras = 0;
+		int viradas = 0;
+		for (int k = 0; k < 60; k++) {
+			Predio p = predio(Tipo.HOSPITAL, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] amb = Interiores.ambientes(p, comodos);
+			List<Interiores.Movel> moveis = Interiores.de(p, v);
+			for (int c = 0; c < comodos.size(); c++) {
+				if (amb[c] != Ambiente.RECEPCAO) {
+					continue;
+				}
+				Comodo cm = comodos.get(c);
+				double bx = 0;
+				double bz = 0;
+				int nb = 0;
+				List<Interiores.Movel> dele = new ArrayList<>();
+				for (Interiores.Movel m : moveis) {
+					if (m.y() - p.piso() == cm.y && cm.contem(m.x() - p.x0(), m.z() - p.z0())) {
+						dele.add(m);
+						if (m.mobilia() == Mobilia.BALCAO || m.mobilia() == Mobilia.BALCAO_COM_CAIXA) {
+							bx += m.x();
+							bz += m.z();
+							nb++;
+						}
+					}
+				}
+				if (nb == 0) {
+					continue;
+				}
+				bx /= nb;
+				bz /= nb;
+				for (Interiores.Movel m : dele) {
+					if (m.mobilia() == Mobilia.CADEIRA_DE_ESPERA && m.estado() != Mobilia.Estado.TOMBADO) {
+						cadeiras++;
+						viradas += Comodos.DX[m.rumo()] * (bx - m.x()) + Comodos.DZ[m.rumo()] * (bz - m.z()) > 0 ? 1 : 0;
+					}
+				}
+			}
+		}
+		assertTrue(cadeiras > 20 && viradas >= cadeiras * 0.85, "as cadeiras da recepção de costas para o balcão: " + viradas + " de " + cadeiras);
+	}
+
+	@Test
+	void aCelaDeGradeFechaComAPortaAberta() {
+		// a cela de grade da delegacia: toda porta de cela tem a grade dos dois lados (na mesma linha) e o miolo atrás dela chega à porta
+		SplittableRandom r = new SplittableRandom(4040);
+		int portas = 0;
+		int fechadas = 0;
+		for (int k = 0; k < 200; k++) {
+			Predio p = predio(Tipo.DELEGACIA, r);
+			Map<Long, Interiores.Movel> porCelula = new HashMap<>();
+			List<Interiores.Movel> moveis = Interiores.de(p, Arquiteto.projetar(p, List.of()));
+			for (Interiores.Movel m : moveis) {
+				porCelula.put(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z(), m);
+			}
+			for (Interiores.Movel m : moveis) {
+				if (m.mobilia() != Mobilia.PORTA_DE_CELA) {
+					continue;
+				}
+				portas++;
+				int lado = (m.rumo() + 1) & 3;
+				int grades = 0;
+				for (int s : new int[] {1, -1}) {
+					Interiores.Movel g = porCelula.get(((long) (m.x() + s * Comodos.DX[lado]) << 40) ^ ((long) m.y() << 20) ^ (m.z() + s * Comodos.DZ[lado]));
+					grades += g != null && g.mobilia() == Mobilia.GRADE_DE_CELA ? 1 : 0;
+				}
+				fechadas += grades >= 1 ? 1 : 0;
+			}
+		}
+		assertTrue(portas > 10 && fechadas == portas, "a porta da cela solta: " + fechadas + " de " + portas);
 	}
 
 	@Test

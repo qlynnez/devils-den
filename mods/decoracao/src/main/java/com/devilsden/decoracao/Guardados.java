@@ -1,0 +1,119 @@
+package com.devilsden.decoracao;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.Peca;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.cidade.Volume;
+import com.devilsden.ruinas.povoado.Povoados;
+
+/**
+ * OS GUARDADOS (a 3ª leva da decoração, 16/10/2026; o overhaul do loot, o pedido do dono de 06/10/2026: "os baús comuns do Minecraft
+ * deixarão de existir", no lugar deles "armários, estantes, gabinetes, mesas, bolsas" — [[loot-overhaul-futuro]]), sem o jogo: cada baú e
+ * cada barril que o desenho das Ruínas pôs no prédio (Arquiteto.guardar: as peças BAU, BARRIL e BARRIL_DEITADO do Volume) vira o MÓVEL
+ * GUARDADO do cômodo onde está (o arquivo no escritório, o guarda-roupa no quarto, a geladeira na cozinha, o armário de remédios na
+ * farmácia, o armário de armas na delegacia, a bancada no galpão...), virado para onde o baú olhava (de costas para a parede).
+ * O LOOT é o MESMO: o Mobiliar lê a tabela e a semente do baú que a Construcao já pôs e passa para o móvel (o "já saqueado" vem junto: o
+ * baú sem tabela vira o móvel vazio). Não muda nada nas Ruínas. Os números (as chances de cada móvel) são proposta do agente.
+ */
+public final class Guardados {
+	/** O sal do sorteio do móvel de cada guardado (à parte dos outros sorteios da decoração). */
+	static final long SAL = 0x6A2DAD05L;
+
+	private Guardados() {
+	}
+
+	/** Um guardado no mundo: o lugar, o móvel, o rumo (para onde a frente olha) e o estado (nunca tombado: o baú estava em pé). */
+	public record Guardado(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, boolean barril) {
+	}
+
+	/** É uma peça de guardar do desenho (o baú, o barril em pé ou deitado)? */
+	public static boolean deGuardar(Peca peca) {
+		return peca == Peca.BAU || peca == Peca.BARRIL || peca == Peca.BARRIL_DEITADO;
+	}
+
+	/** Os guardados do prédio (em coordenadas do mundo), na ordem do Volume. */
+	public static List<Guardado> doPredio(Predio p, Volume v) {
+		List<int[]> achados = new ArrayList<>();
+		for (int y = 1; y < v.altura; y++) {
+			for (int z = 0; z < v.profundidade; z++) {
+				for (int x = 0; x < v.largura; x++) {
+					if (deGuardar(v.em(x, y, z))) {
+						achados.add(new int[] {x, y, z});
+					}
+				}
+			}
+		}
+		if (achados.isEmpty()) {
+			return List.of();
+		}
+		// o ambiente de cada célula de cômodo (o guardado pega o do cômodo vizinho)
+		Map<Long, Ambiente> porCelula = new HashMap<>();
+		if (Ambiente.doTipo(p.tipo()) != Ambiente.NENHUM) {
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+			for (int k = 0; k < comodos.size(); k++) {
+				Comodo c = comodos.get(k);
+				for (int i : c.celulas) {
+					porCelula.put(chave(i % c.largura, c.y, i / c.largura), ambientes[k]);
+				}
+			}
+		}
+		List<Guardado> saida = new ArrayList<>();
+		for (int[] g : achados) {
+			Ambiente a = null;
+			int rumo = v.rumo(g[0], g[1], g[2]);
+			// o cômodo da frente primeiro (o rumo do baú), depois os outros lados
+			for (int k = 0; k < 4 && a == null; k++) {
+				int d = (rumo + k) & 3;
+				Ambiente achado = porCelula.get(chave(g[0] + Comodos.DX[d], g[1], g[2] + Comodos.DZ[d]));
+				a = achado == Ambiente.NENHUM ? null : achado;
+			}
+			long h = Povoados.mistura(p.semente() ^ SAL ^ chave(g[0], g[1], g[2]) * 0x9E3779B97F4A7C15L);
+			double u = (h >>> 11) * 0x1.0p-53;
+			double w = (Povoados.mistura(h) >>> 11) * 0x1.0p-53;
+			boolean barril = v.em(g[0], g[1], g[2]) != Peca.BAU;
+			Mobilia m = movel(a == null ? Ambiente.doTipo(p.tipo()) : a, p.tipo().name(), barril, u);
+			Mobilia.Estado e = w < 0.3 + 0.5 * (1 - Math.max(0, Math.min(1, p.estado()))) ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+			saida.add(new Guardado(p.x0() + g[0], p.piso() + g[1], p.z0() + g[2], m, rumo, e, barril));
+		}
+		return saida;
+	}
+
+	private static long chave(int x, int y, int z) {
+		return ((long) x << 40) ^ ((long) y << 20) ^ (z & 0xFFFFF);
+	}
+
+	/**
+	 * O móvel guardado do ambiente (o sorteio 'u'); sem ambiente (o galpão, o armazém, o hangar, o esqueleto, o muro), pelo tipo do prédio:
+	 * o barril vira o tambor, o baú a bancada de ferramentas ou o armário de aço; o esqueleto e o muro, o gaveteiro largado.
+	 */
+	static Mobilia movel(Ambiente a, String tipo, boolean barril, double u) {
+		return switch (a) {
+			case ESCRITORIO -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
+			case VENDINHA -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
+			case MERCADO -> Mobilia.GELADEIRA_DE_BEBIDAS;
+			case FARMACIA, RECEPCAO -> Mobilia.ARMARIO_DE_REMEDIOS;
+			case ENFERMARIA -> u < 0.3 ? Mobilia.CARRINHO_DE_EMERGENCIA : Mobilia.ARMARIO_DE_REMEDIOS;
+			case LOJA_DE_ROUPA -> u < 0.5 ? Mobilia.GUARDA_ROUPA : Mobilia.ARMARIO_DE_ACO;
+			case ELETRONICOS, SHOPPING, ESCOLA -> Mobilia.ARMARIO_DE_ACO;
+			case BAR, RESTAURANTE, LANCHONETE, PRACA_DE_ALIMENTACAO, REFEITORIO -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_COZINHA;
+			case IGREJA, SALA, BANHEIRO -> Mobilia.GAVETEIRO;
+			case QUARTO -> u < 0.5 ? Mobilia.GUARDA_ROUPA : u < 0.85 ? Mobilia.GAVETEIRO : Mobilia.CRIADO_MUDO;
+			case COZINHA -> u < 0.5 ? Mobilia.GELADEIRA : Mobilia.ARMARIO_DE_COZINHA;
+			case QUITINETE -> u < 0.5 ? Mobilia.GUARDA_ROUPA : Mobilia.GELADEIRA;
+			case DELEGACIA -> u < 0.5 ? Mobilia.ARMARIO_DE_ARMAS : Mobilia.ARQUIVO_DE_ACO;
+			case CELA -> Mobilia.ARMARIO_DE_ACO;
+			case BOMBEIROS -> Mobilia.ARMARIO_DE_BOMBEIRO;
+			case GALPAO, PRACA -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			case NENHUM -> switch (tipo) {
+				case "ESQUELETO", "MURO" -> barril ? Mobilia.TAMBOR : Mobilia.GAVETEIRO;
+				default -> barril ? Mobilia.TAMBOR : u < 0.6 ? Mobilia.BANCADA_DE_FERRAMENTAS : Mobilia.ARMARIO_DE_ACO;
+			};
+		};
+	}
+}

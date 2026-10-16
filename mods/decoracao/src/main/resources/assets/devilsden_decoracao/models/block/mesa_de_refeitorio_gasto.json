@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_refeitorio",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_bege_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto"
+  }
+}

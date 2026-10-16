@@ -1,0 +1,89 @@
+# A DECORAÇÃO, A 3ª LEVA (16/10/2026; o plano em docs/design/estudos/expansao/decoracao.md, seção 6; como funciona em
+# docs/arquitetura/14-a-decoracao.md): os GUARDADOS (o baú e o barril viram o móvel do cômodo, com o mesmo loot: abrir com o botão
+# direito), a DELEGACIA (as mesas, a cela de grade, o armário de armas fechado, os arquivos), os BOMBEIROS (os armários vermelhos, as
+# mangueiras secas, os capacetes no gancho), a INDÚSTRIA (o escritório, o refeitório e os galpões das plantas) e os retoques (o lixo na
+# calçada de meia-laje, as cadeiras da recepção viradas para o balcão).
+# MUNDO NOVO (os móveis só entram nos chunks novos). O que olhar: nenhum baú nem barril do jogo dentro dos prédios; o guardado encostado,
+# de frente para o cômodo; a grade da cela inteira com a porta aberta; nada voando; sem água, sem fogo, sem letra.
+mundo teste_decoracao3 20261016
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir_povoado vila 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a vitrine (os 101 móveis nos três estados)
+comando dd decoracao vitrine
+sincronizar 2000
+esperar 200
+foto decoracao3_vitrine
+# ------------------------------------------------------------------------------------------- os guardados (a vila)
+comando dd decoracao guardado 0
+sincronizar 6000
+esperar 300
+foto decoracao3_guardado_0
+comando dd decoracao guardado 1
+sincronizar 3000
+esperar 300
+foto decoracao3_guardado_1
+comando dd decoracao guardado 2
+sincronizar 3000
+esperar 300
+foto decoracao3_guardado_2
+comando dd decoracao guardado 5
+sincronizar 3000
+esperar 300
+foto decoracao3_guardado_5
+# ------------------------------------------------------------------------------------------- a delegacia e os bombeiros
+comando dd decoracao ir delegacia 0
+sincronizar 6000
+esperar 300
+foto decoracao3_delegacia_0
+comando dd decoracao ir cela 0
+sincronizar 3000
+esperar 300
+foto decoracao3_cela_0
+comando dd decoracao ir bombeiros 0
+sincronizar 6000
+esperar 300
+foto decoracao3_bombeiros_0
+# ------------------------------------------------------------------------------------------- os retoques
+comando dd decoracao ir recepcao 0
+sincronizar 6000
+esperar 300
+foto decoracao3_recepcao_0
+comando dd decoracao lixo 0
+sincronizar 3000
+esperar 300
+foto decoracao3_lixo_0
+comando dd decoracao lixo 4
+sincronizar 3000
+esperar 300
+foto decoracao3_lixo_4
+# ------------------------------------------------------------------------------------------- a indústria (o distrito mais perto)
+distancia 16
+comando dd industria ir escritorio 0 frente 25 8
+sincronizar 30000
+esperar 600
+foto decoracao3_industria_escritorio_fora
+comando dd decoracao industria mesa_de_escritorio 0
+sincronizar 6000
+esperar 300
+foto decoracao3_industria_escritorio
+comando dd decoracao industria mesa_de_refeitorio 0
+sincronizar 6000
+esperar 300
+foto decoracao3_industria_refeitorio
+comando dd decoracao industria prateleira_porta_pallet 0
+sincronizar 6000
+esperar 300
+foto decoracao3_industria_galpao_0
+comando dd decoracao industria bancada_de_ferramentas 0
+sincronizar 6000
+esperar 300
+foto decoracao3_industria_galpao_1
+# ------------------------------------------------------------------------------------------- a contagem
+comando dd decoracao contar 3000 decoracao3_conta
+sincronizar 6000
+sair

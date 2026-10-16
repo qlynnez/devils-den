@@ -1,5 +1,6 @@
 package com.devilsden.decoracao;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.devilsden.carros.Avioes;
+import com.devilsden.carros.NaIndustria;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Estacionar;
 import com.devilsden.carros.Paleteiras;
@@ -20,11 +22,22 @@ import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Estrada;
 import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.povoado.Povoados;
+import com.devilsden.ruinas.industria.IndustriasDoMundo;
+import com.devilsden.ruinas.industria.PlantaDaIndustria;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * Põe os móveis nos interiores (a 1ª leva da decoração, 15/10/2026; o plano, seção 3.6) e, desde a 2ª leva, o lixo nas calçadas, chunk a chunk, pelo gancho das Ruínas
@@ -35,10 +48,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * Os VEÍCULOS: a ordem dos ganchos do Fabric não é garantida (o comentário do Estrada.place), e o carro só põe um pedaço onde está livre;
  * por isso a decoração LÊ os veículos do chunk (os de antes do Estacionar: a Frota, as vagas, a frente dos prédios, as paleteiras dos
  * mercados; e o avião e os jogados da queda na metrópole) e desvia das células deles, venha quem vier primeiro.
+ * Desde a 3ª leva (16/10/2026): os GUARDADOS (o baú e o barril que a Construcao pôs viram o móvel do cômodo, com a mesma tabela de loot e a
+ * mesma semente: Guardados), os interiores da INDÚSTRIA (o escritório, o refeitório e os galpões das plantas: InterioresDaIndustria, desviando
+ * dos veículos do NaIndustria) e o lixo também na calçada de MEIA-LAJE (a camada fina, meio bloco abaixo, em cima da laje).
  * ⚠ Só nos chunks novos: o mundo que já existe não ganha móveis.
  */
 public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	private static final Map<Long, List<Interiores.Movel>> GUARDADOS = new ConcurrentHashMap<>();
+	/** Os guardados (os baús que viram móveis) de cada prédio, e os móveis de cada obra da indústria (pelo canto e pelo y da colocada). */
+	private static final Map<Long, List<Guardados.Guardado>> BAUS = new ConcurrentHashMap<>();
+	private static final Map<Long, List<Interiores.Movel>> DA_INDUSTRIA = new ConcurrentHashMap<>();
 	private static final int GUARDADOS_MAX = 1500;
 	/** Os prédios cuja conta falhou (o aviso sai uma vez só). */
 	private static final Set<Long> FALHAS = ConcurrentHashMap.newKeySet();
@@ -49,6 +68,37 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	/** Esquece os móveis guardados (o mundo novo: o desenho dos prédios depende da chave da queda, que é do mundo). */
 	static void esquecer() {
 		GUARDADOS.clear();
+		BAUS.clear();
+		DA_INDUSTRIA.clear();
+	}
+
+	/** Os guardados do prédio (os baús e os barris do desenho que viram móveis), feitos uma vez e guardados. */
+	public static List<Guardados.Guardado> guardadosDoPredio(Rodovias rodovias, Planta planta, Predio p) {
+		if (BAUS.size() > GUARDADOS_MAX) {
+			BAUS.clear();
+		}
+		List<Guardados.Guardado> g = BAUS.get(p.semente());
+		if (g != null) {
+			return g;
+		}
+		List<Guardados.Guardado> novos = Guardados.doPredio(p, rodovias.volume(p, planta.explosoes()));
+		BAUS.putIfAbsent(p.semente(), novos);
+		return novos;
+	}
+
+	/** Os móveis de uma obra da indústria (a entrada ou um lote), feitos uma vez e guardados. */
+	public static List<Interiores.Movel> daObra(PlantaDaIndustria.Colocada c, InterioresDaIndustria.DeQue de, double estado) {
+		if (DA_INDUSTRIA.size() > GUARDADOS_MAX) {
+			DA_INDUSTRIA.clear();
+		}
+		long chave = Povoados.mistura(((long) c.x0() << 32) ^ (c.z0() & 0xFFFFFFFFL) ^ (long) c.y0() * 0x9E3779B97F4A7C15L);
+		List<Interiores.Movel> m = DA_INDUSTRIA.get(chave);
+		if (m != null) {
+			return m;
+		}
+		List<Interiores.Movel> novos = InterioresDaIndustria.noMundo(c, de, estado);
+		DA_INDUSTRIA.putIfAbsent(chave, novos);
+		return novos;
 	}
 
 	/** Os móveis do prédio, feitos uma vez e guardados. */
@@ -74,7 +124,20 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		boolean fez = false;
 		for (Planta planta : plantas) {
 			for (Predio p : planta.predios()) {
-				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM || !p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
+				if (!p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
+					continue;
+				}
+				// os guardados primeiro (o baú da Construcao vira o móvel do cômodo; o tipo sem ambiente também: o galpão, o armazém)
+				try {
+					for (Guardados.Guardado g : guardadosDoPredio(rodovias, planta, p)) {
+						if (g.x() >= x0 && g.x() <= x0 + 15 && g.z() >= z0 && g.z() <= z0 + 15) {
+							fez |= trocarGuardado(level, pos, g);
+						}
+					}
+				} catch (RuntimeException e) {
+					avisar(x0, z0, e);
+				}
+				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM) {
 					continue;
 				}
 				List<Interiores.Movel> moveis;
@@ -106,6 +169,125 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		} catch (RuntimeException e) {
 			avisar(x0, z0, e);
 		}
+		try {
+			fez |= industria(level, pos, x0, z0);
+		} catch (RuntimeException e) {
+			avisar(x0, z0, e);
+		}
+		return fez;
+	}
+
+	/**
+	 * O GUARDADO (a 3ª leva): onde o mundo tem o baú (ou o barril) que a Construcao pôs, o móvel guardado do cômodo, com a MESMA tabela e a
+	 * MESMA semente do loot (lidas do baú: o "já saqueado", sem tabela, vira o móvel vazio). Sem o baú ali (o mundo velho, o pedaço de carro
+	 * por cima), nada muda.
+	 * A revisão (16/10/2026): passa a gravação INTEIRA do baú (a tabela e a semente, ou os itens que alguém tenha posto, e o nome), para nada
+	 * sumir; e só mexe onde a região deixa escrever (senão o baú perdia o conteúdo e ficava sem o móvel).
+	 */
+	private static boolean trocarGuardado(WorldGenLevel level, BlockPos.MutableBlockPos pos, Guardados.Guardado g) {
+		BlockPos aqui = new BlockPos(g.x(), g.y(), g.z());
+		if (level.isOutsideBuildHeight(aqui) || !level.ensureCanWrite(aqui)) {
+			return false;
+		}
+		BlockState antes = level.getBlockState(aqui);
+		if (!(antes.getBlock() instanceof ChestBlock) && !(antes.getBlock() instanceof BarrelBlock)) {
+			return false;
+		}
+		BlockEntity velho = level.getBlockEntity(aqui);
+		CompoundTag conteudo = paraOGuardado(velho == null ? null : velho.saveWithoutMetadata());
+		// o baú sai antes (senão a região devolvia o baú velho no lugar do móvel novo)
+		level.getChunk(aqui).removeBlockEntity(aqui);
+		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(g.mobilia()).estado(g.rumo(), g.estado()), 2)) {
+			return false;
+		}
+		if (!conteudo.isEmpty() && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
+			// o load lê a tabela e a semente (sorteio na primeira abertura) ou os itens, como o jogo grava; nunca o getItem aqui (o
+			// unpackLootTable sem o mundo do bloco quebra na geração)
+			novo.load(conteudo);
+		}
+		return true;
+	}
+
+	/**
+	 * O que passa do baú para o móvel guardado (sem o jogo): a tabela e a semente do loot (LootTable e LootTableSeed) ou, sem tabela, os
+	 * itens (Items); e o nome (CustomName). O vazio (o já saqueado) volta vazio.
+	 */
+	public static CompoundTag paraOGuardado(CompoundTag bau) {
+		CompoundTag t = new CompoundTag();
+		if (bau == null) {
+			return t;
+		}
+		if (bau.contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, 8)) {
+			t.putString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, bau.getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG));
+			if (bau.contains(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG, 4)) {
+				t.putLong(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG, bau.getLong(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG));
+			}
+		} else if (bau.contains("Items", 9) && !bau.getList("Items", 10).isEmpty()) {
+			t.put("Items", bau.getList("Items", 10).copy());
+		}
+		if (bau.contains("CustomName", 8)) {
+			t.putString("CustomName", bau.getString("CustomName"));
+		}
+		return t;
+	}
+
+	/** A tabela e a semente do loot de um baú. */
+	public record Loot(ResourceLocation tabela, long semente) {
+	}
+
+	/** A tabela e a semente do loot do guardado (lidas como o jogo grava: LootTable e LootTableSeed), ou null (o vazio, o já aberto). */
+	public static Loot loot(BlockEntity be) {
+		return be == null ? null : loot(be.saveWithoutMetadata());
+	}
+
+	/** O mesmo, da gravação do baú. */
+	public static Loot loot(CompoundTag t) {
+		if (!t.contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, 8)) {
+			return null;
+		}
+		ResourceLocation id = ResourceLocation.tryParse(t.getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG));
+		return id == null ? null : new Loot(id, t.getLong(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG));
+	}
+
+	/**
+	 * OS INTERIORES DA INDÚSTRIA (a 3ª leva): o escritório e o refeitório da entrada, os galpões dos lotes, a casa de comando da subestação
+	 * (InterioresDaIndustria), só onde o mundo tem ar e fora das células dos veículos do distrito (o NaIndustria: a ordem dos ganchos não é
+	 * garantida).
+	 */
+	private static boolean industria(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0) {
+		IndustriasDoMundo mundo = IndustriasDoMundo.de(level.getLevel());
+		List<PlantaDaIndustria> perto = mundo.perto(x0, z0, x0 + 15, z0 + 15, 0);
+		if (perto.isEmpty()) {
+			return false;
+		}
+		Set<Long> veiculos = new HashSet<>();
+		for (Carro c : NaIndustria.perto(mundo, x0, z0, x0 + 15, z0 + 15)) {
+			marcar(veiculos, c);
+		}
+		boolean fez = false;
+		for (PlantaDaIndustria p : perto) {
+			List<Object[]> obras = new ArrayList<>();
+			obras.add(new Object[] {p.entrada(), InterioresDaIndustria.DeQue.ENTRADA, 0.6});
+			for (PlantaDaIndustria.LoteNoMundo l : p.lotes()) {
+				obras.add(new Object[] {l.colocada(), InterioresDaIndustria.deQue(l.tipo()), l.estado()});
+			}
+			for (Object[] o : obras) {
+				PlantaDaIndustria.Colocada c = (PlantaDaIndustria.Colocada) o[0];
+				int[] r = c.retangulo();
+				if (r[0] > x0 + 15 || r[2] < x0 || r[1] > z0 + 15 || r[3] < z0) {
+					continue;
+				}
+				for (Interiores.Movel m : daObra(c, (InterioresDaIndustria.DeQue) o[1], (Double) o[2])) {
+					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15 || m.mobilia().duplo()) {
+						continue;
+					}
+					if (cabe(level, pos, m.x(), m.y(), m.z(), veiculos)) {
+						level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+						fez = true;
+					}
+				}
+			}
+		}
 		return fez;
 	}
 
@@ -123,16 +305,28 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		boolean fez = false;
 		for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
 			double topo = Leito.topoDaCalcada(rodovias.desgaste(), l.x(), l.z(), rodovias.greide().altura(l.leito().rua(), l.leito().estacao()));
+			Mobilia qual = l.mobilia();
+			int y;
 			if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
-				continue;
-			}
-			int y = (int) Math.rint(topo);
-			if (!cabe(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
-				continue;
+				// a calçada de MEIA-LAJE (a 3ª leva): a camada fina, meio bloco abaixo (em cima da laje), no bloco de cima da laje; só onde a laje
+				// de baixo está mesmo ali
+				y = (int) Math.floor(topo) + 1;
+				BlockState laje = level.getBlockState(pos.set(l.x(), y - 1, l.z()));
+				if (!(laje.getBlock() instanceof SlabBlock) || laje.getValue(SlabBlock.TYPE) != SlabType.BOTTOM
+						|| veiculosEm(rodovias, veiculos, l.x(), l.z()).contains(BlockPos.asLong(l.x(), y, l.z()))
+						|| !level.getBlockState(pos.set(l.x(), y, l.z())).isAir()) {
+					continue;
+				}
+				qual = LixoNasRuas.naLaje(qual);
+			} else {
+				y = (int) Math.rint(topo);
+				if (!cabe(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
+					continue;
+				}
 			}
 			double u = LixoNasRuas.dado(l.x(), l.z(), 3);
-			Mobilia.Estado e = l.mobilia().tomba && u < 0.25 ? Mobilia.Estado.TOMBADO : u < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
-			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(l.mobilia()).estado(l.rumo(), e), 2);
+			Mobilia.Estado e = qual.tomba && u < 0.25 ? Mobilia.Estado.TOMBADO : u < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(qual).estado(l.rumo(), e), 2);
 			fez = true;
 		}
 		return fez;

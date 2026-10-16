@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_bombeiro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "aco_vermelho": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "veneziana_vermelha": "devilsden_decoracao:block/veneziana_vermelha_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

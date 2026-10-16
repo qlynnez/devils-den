@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/papelada_na_laje",
+  "textures": {
+    "particle": "devilsden_decoracao:block/papel_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto"
+  }
+}

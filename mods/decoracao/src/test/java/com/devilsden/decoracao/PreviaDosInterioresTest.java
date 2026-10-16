@@ -67,7 +67,14 @@ class PreviaDosInterioresTest {
 				{Mobilia.FOGAO, 0xE0E0E0}, {Mobilia.GELADEIRA, 0xF0F0F8}, {Mobilia.PIA_DE_COZINHA, 0xB8B8C0}, {Mobilia.MESA_DE_JANTAR, 0x906840},
 				{Mobilia.PRIVADA, 0xF8F8F0}, {Mobilia.PIA_DE_BANHEIRO, 0xE8E8E0}, {Mobilia.BOX_DE_BANHEIRO, 0xA0C8D8},
 				{Mobilia.SACO_DE_LIXO, 0x101010}, {Mobilia.SACOS_DE_LIXO, 0x282828}, {Mobilia.ENTULHO_SOLTO, 0x888078},
-				{Mobilia.LIXO_ESPALHADO, 0xC8B890}, {Mobilia.PNEU_SOLTO, 0x383838}, {Mobilia.CAIXA_DE_PAPELAO, 0xB08850}};
+				{Mobilia.LIXO_ESPALHADO, 0xC8B890}, {Mobilia.PNEU_SOLTO, 0x383838}, {Mobilia.CAIXA_DE_PAPELAO, 0xB08850},
+				// a 3ª leva
+				{Mobilia.GAVETEIRO, 0x9A7048}, {Mobilia.ARMARIO_DE_COZINHA, 0xC8A878}, {Mobilia.ARMARIO_DE_ARMAS, 0x3E5442},
+				{Mobilia.ARMARIO_DE_BOMBEIRO, 0xB02A22}, {Mobilia.BANCADA_DE_FERRAMENTAS, 0x5A4030}, {Mobilia.TAMBOR, 0x30508A},
+				{Mobilia.GRADE_DE_CELA, 0x101010}, {Mobilia.PORTA_DE_CELA, 0x606060}, {Mobilia.BELICHE, 0x7080A0},
+				{Mobilia.PRIVADA_DE_ACO, 0xC0C4C8}, {Mobilia.MANGUEIRA_ENROLADA, 0xA04A40}, {Mobilia.CAPACETES_NO_GANCHO, 0xE0C030},
+				{Mobilia.PRATELEIRA_PORTA_PALLET, 0xD07028}, {Mobilia.MESA_DE_REFEITORIO, 0xD8CCA8}, {Mobilia.LIXO_NA_LAJE, 0xB0A080},
+				{Mobilia.PAPELADA_NA_LAJE, 0xE0DCC0}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}
@@ -133,7 +140,9 @@ class PreviaDosInterioresTest {
 				{"loja_restaurante", Tipo.LOJA, 1, Ambiente.RESTAURANTE}, {"loja_lanchonete", Tipo.LOJA, 1, Ambiente.LANCHONETE},
 				{"shopping_terreo", Tipo.SHOPPING, 1}, {"shopping_alimentacao", Tipo.SHOPPING, -1, Ambiente.PRACA_DE_ALIMENTACAO},
 				{"escola", Tipo.ESCOLA, 1}, {"igreja", Tipo.IGREJA, 1}, {"casa", Tipo.CASA, 1}, {"sobrado_cima", Tipo.SOBRADO, 5},
-				{"edificio", Tipo.EDIFICIO, 5}};
+				{"edificio", Tipo.EDIFICIO, 5},
+				// a 3ª leva: a delegacia (com a cela de grade) e os bombeiros
+				{"delegacia", Tipo.DELEGACIA, 1}, {"bombeiros", Tipo.BOMBEIROS, 1}};
 		Path saida = pasta();
 		int feitas = 0;
 		for (Object[] caso : casos) {
@@ -167,13 +176,42 @@ class PreviaDosInterioresTest {
 	}
 
 	private static BufferedImage desenhar(Predio p, Volume v, int y, List<Interiores.Movel> moveis, String titulo) {
+		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA;
+		return desenhar(v, y, moveis, titulo + " (" + p.tipo() + ", y " + y + ", estado " + String.format("%.2f", p.estado()) + ")", aoAr, p.x0(),
+				p.z0());
+	}
+
+	/** A INDÚSTRIA (a 3ª leva): a entrada (o escritório e o refeitório) e um galpão de cada tipo de lote, no quadro da obra. */
+	@Test
+	void osInterioresDaIndustria() throws IOException {
+		Path saida = pasta();
+		Object[][] casos = {{"industria_entrada", null}, {"industria_armazem", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.ARMAZEM},
+				{"industria_metalurgica", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.METALURGICA}};
+		for (Object[] caso : casos) {
+			com.devilsden.ruinas.industria.Industrias.TipoDePlanta t = (com.devilsden.ruinas.industria.Industrias.TipoDePlanta) caso[1];
+			com.devilsden.ruinas.industria.Obra.Pronta o = t == null
+					? com.devilsden.ruinas.industria.Desenhos.entrada(150, 50, 75, 1, 4242, 0.85).obra()
+					: com.devilsden.ruinas.industria.Desenhos.planta(t, 90, 80, 4242, 0.85).obra();
+			InterioresDaIndustria.DeQue de = t == null ? InterioresDaIndustria.DeQue.ENTRADA : InterioresDaIndustria.deQue(t);
+			Volume v = InterioresDaIndustria.volume(o);
+			List<Interiores.Movel> todos = InterioresDaIndustria.local(o, de, 4242, 0.85);
+			List<Interiores.Movel> moveis = new ArrayList<>();
+			for (Interiores.Movel m : todos) {
+				if (m.y() == 1) {
+					moveis.add(m);
+				}
+			}
+			ImageIO.write(desenhar(v, 1, moveis, caso[0] + " (y 1)", false, 0, 0), "png", saida.resolve("decoracao_" + caso[0] + ".png").toFile());
+		}
+	}
+
+	private static BufferedImage desenhar(Volume v, int y, List<Interiores.Movel> moveis, String titulo, boolean aoAr, int ox, int oz) {
 		int legenda = 230;
 		BufferedImage img = new BufferedImage(v.largura * E + legenda + 20, Math.max(v.profundidade * E + 40, 400), BufferedImage.TYPE_INT_RGB);
 		Graphics2D g = img.createGraphics();
 		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		g.setColor(new Color(0x2A2A2A));
 		g.fillRect(0, 0, img.getWidth(), img.getHeight());
-		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA;
 		List<Comodos.Comodo> comodos = aoAr ? Comodos.aoAr(v) : Comodos.de(v);
 		for (int x = 0; x < v.largura; x++) {
 			for (int z = 0; z < v.profundidade; z++) {
@@ -214,8 +252,8 @@ class PreviaDosInterioresTest {
 		Map<Mobilia, Integer> conta = new TreeMap<>();
 		g.setStroke(new BasicStroke(2));
 		for (Interiores.Movel m : moveis) {
-			int x = (m.x() - p.x0()) * E;
-			int z = (m.z() - p.z0()) * E;
+			int x = (m.x() - ox) * E;
+			int z = (m.z() - oz) * E;
 			g.setColor(CORES.get(m.mobilia()));
 			g.fillRect(x + 2, z + 2, E - 4, E - 4);
 			g.setColor(Color.BLACK);
@@ -233,7 +271,7 @@ class PreviaDosInterioresTest {
 		int lx = v.largura * E + 12;
 		int ly = 16;
 		g.setColor(Color.WHITE);
-		g.drawString(titulo + " (" + p.tipo() + ", y " + y + ", estado " + String.format("%.2f", p.estado()) + ")", lx, ly);
+		g.drawString(titulo, lx, ly);
 		ly += 18;
 		for (Map.Entry<Mobilia, Integer> e : conta.entrySet()) {
 			g.setColor(CORES.get(e.getKey()));
