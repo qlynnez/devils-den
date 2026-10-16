@@ -44,7 +44,10 @@ public final class PlantaDoPresidio implements Planta {
 		this.predio = new Predio(Predio.Tipo.PRESIDIO, s.x0(), s.z0(), s.x1(), s.z1(), s.andares(), s.altura(), estilo, s.frente(), s.estado(), semente);
 	}
 
-	/** A planta do sítio: o acesso é o primeiro candidato que não passa perto de 'lotesAEvitar' ({x0, z0, x1, z1}); sem nenhum, o primeiro. */
+	/**
+	 * A planta do sítio: o acesso é o primeiro candidato que não passa perto de 'lotesAEvitar' ({x0, z0, x1, z1}); sem nenhum, null (o
+	 * presídio fica sem acesso, como a base: nunca o asfalto por dentro do lote de outro).
+	 */
 	public static PlantaDoPresidio de(Sitio s, Povoados povoados, List<int[]> lotesAEvitar) {
 		double[] escolhido = null;
 		for (double[] a : s.acessos()) {

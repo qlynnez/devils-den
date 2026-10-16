@@ -36,6 +36,11 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
 - Desde 17/10/2026, os PRESÍDIOS fora das cidades (o nível 4) leem as bases e os bloqueios militares: o núcleo do presídio fica a 48 do
   alcance de uma base, e a junção do acesso dele, a 16 da caixa de um bloqueio militar ([[08-cidades-e-estradas]], "O presídio fora da
   cidade"). As bases não leem os presídios: nada daqui muda.
+- ⚠ Achado na revisão do presídio (17/10/2026), NÃO consertado aqui: o `BasesDoMundo.trechoDaJuncao` acha o trecho da junção pelo
+  `(long)` da semente guardada no `double[]` do acesso, que perde os bits de baixo
+  ([[../aprendizados/a-semente-no-double-perde-os-bits]]): o trecho quase nunca é achado, e a altura da junção do acesso da base cai no
+  plano B, o chão cru (e não o greide da rodovia). O conserto muda as bases de propósito (com as provas delas): fica para a rodada delas.
+  O mesmo no `IndustriasDoMundo` ([[15-a-industria]]).
 
 ## A planta e os desenhos (PlantaDaBase, DesenhosDaBase)
 

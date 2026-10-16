@@ -23,7 +23,8 @@ import com.devilsden.ruinas.presidio.PlantaDoPresidio;
 /**
  * OS VEÍCULOS DO PRESÍDIO FORA DA CIDADE (17/10/2026): em 80 presídios sintéticos (as quatro frentes), o ÔNIBUS DE PRESOS sai com as GRADES
  * dentro do pátio, em ~60% deles; as VIATURAS DO BLOQUEIO da esplanada ficam na pista (o asfalto do desenho), atravessadas; os CARROS DOS
- * VISITANTES, no estacionamento; nenhum par na mesma coluna, nenhum em cima de algo do desenho. E no mundo de teste 11 (o Rodovias inteiro):
+ * VISITANTES, no estacionamento; nenhum par na mesma coluna, nenhum em cima de algo do desenho nem de uma peça do bloqueio (o cone, o
+ * cavalete, a barreira: a revisão, 17/10/2026). E no mundo de teste 11 (o Rodovias inteiro):
  * o plantasPerto entrega o presídio fora da cidade, e o veiculosDoChunk do Estacionar põe as viaturas do bloqueio no chunk delas.
  */
 class NoPresidioTest {
@@ -53,6 +54,11 @@ class NoPresidioTest {
 			int[] patio = PrediosDoPresidio.patioDosVeiculos(p);
 			PrediosDoPresidio.Bloqueio b = PrediosDoPresidio.bloqueio(p);
 			planejadas += b.viaturas().size();
+			// as colunas das peças do bloqueio (os cones, os cavaletes, a barreira): nenhum veículo em cima delas (a revisão, 17/10/2026)
+			Set<Long> pecas = new HashSet<>();
+			for (com.devilsden.ruinas.estrada.Sinalizacao.Bloco k : b.pecas()) {
+				pecas.add(((long) k.x() << 32) ^ (k.z() & 0xFFFFFFFFL));
+			}
 			Set<Long> ocupadas = new HashSet<>();
 			boolean onibus = false;
 			for (Carro c : carros) {
@@ -60,6 +66,7 @@ class NoPresidioTest {
 				for (Pegada.Celula cel : Pegada.celulas(c)) {
 					minhas.add(((long) cel.x() << 32) ^ (cel.z() & 0xFFFFFFFFL));
 					assertTrue(p.contem(cel.x(), cel.z()), "um veículo do presídio fora do lote: " + c);
+					assertTrue(!pecas.contains(((long) cel.x() << 32) ^ (cel.z() & 0xFFFFFFFFL)), "um veículo em cima de uma peça do bloqueio: " + c);
 				}
 				for (long k : minhas) {
 					assertTrue(ocupadas.add(k), "dois veículos do presídio na mesma coluna");

@@ -78,6 +78,12 @@ public final class PrediosDoPresidio {
 	/** O sorteio do que fica fora do miolo (a cerca, a esplanada) e o do bloqueio e dos carros da esplanada. */
 	static final long SAL_DE_FORA = 0x0F0E_A5A1_D10A_1717L;
 	public static final long SAL_DO_BLOQUEIO = 0x0B10_C0E1_0D0A_1718L;
+	/**
+	 * A meia viatura {ao longo, de lado} onde o meio da coluna de uma peça do bloqueio não entra: a viatura do mod Carros (68 x 28 dezesseis
+	 * avos: 2,1 x 0,9 de meia) mais a meia coluna e uma folga (medido com a Pegada de verdade: NoPresidioTest, nenhuma célula de veículo em
+	 * cima de uma peça).
+	 */
+	static final double[] MEIA_VIATURA = {2.6, 1.6};
 
 	private PrediosDoPresidio() {
 	}
@@ -706,7 +712,8 @@ public final class PrediosDoPresidio {
 	 * O BLOQUEIO POLICIAL NA FRENTE DO PRESÍDIO (o de antes ficava na rua da fachada; agora, na pista da esplanada, entre o portão de fora e
 	 * o adro): 2 VIATURAS atravessadas no meio da pista (BLOQUEIO_Z), no arranjo do bloqueio da rua (em V 40%, em linha 35%, uma de lado
 	 * 25%), a porta do motorista aberta em 55%, a primeira BATIDA em 20%; o leque de 4 a 6 CONES antes delas, do lado de quem chega pelo
-	 * portão (30% caídos); 2 ou 3 CAVALETES de través (20% caídos); às vezes (35%) a BARREIRA de concreto atrás das viaturas. O sorteio é
+	 * portão (30% caídos); 2 ou 3 CAVALETES de través (20% caídos); às vezes (35%) a BARREIRA de concreto atrás das viaturas; a peça que
+	 * cairia debaixo de uma viatura fica de fora (MEIA_VIATURA; os sorteios seguem iguais). O sorteio é
 	 * próprio (a semente do prédio com SAL_DO_BLOQUEIO). Conta pura: as peças são das obras do chunk (ObrasDoPresidio), as viaturas do mod
 	 * Carros (NoPresidio).
 	 */
@@ -736,6 +743,9 @@ public final class PrediosDoPresidio {
 			poses.add(new double[] {s + 2.0, l1 - 0.9, r.nextInt(7) - 3});
 		}
 		List<Veiculo> viaturas = new ArrayList<>();
+		// o corpo de cada viatura no mundo {x, z, a frente em x, em z}: nenhuma peça debaixo dele (a revisão, 17/10/2026: 1 em 9 viaturas
+		// cobria um cavalete ou um cone, que ficava atravessado no carro)
+		List<double[]> corpos = new ArrayList<>();
 		for (int k = 0; k < poses.size(); k++) {
 			double[] pose = poses.get(k);
 			double[] meio = noMundo(p, u0 + pose[1], pose[0]);
@@ -743,6 +753,7 @@ public final class PrediosDoPresidio {
 			double[] frente = paraOMundo(p.frente(), Math.sin(g), Math.cos(g));
 			Papel papel = k == 0 && uBatida < 0.2 ? Papel.VIATURA_BATIDA : Papel.VIATURA;
 			viaturas.add(new Veiculo(meio[0], meio[1], rumo(frente), papel, r.nextDouble() < 0.55, r.nextLong()));
+			corpos.add(new double[] {meio[0], meio[1], frente[0], frente[1]});
 		}
 		List<Sinalizacao.Bloco> pecas = new ArrayList<>();
 		double[] pista = paraOMundo(p.frente(), 0, 1);
@@ -753,32 +764,42 @@ public final class PrediosDoPresidio {
 			double u = (c + 0.5) / cones;
 			boolean caido = r.nextDouble() < 0.3;
 			int rumo = caido ? r.nextInt(4) : rumoDaPista;
-			peca(pecas, p, u0 + l1 + (l0 - l1) * u, s - (5 + 4 * (1 - u)), Coisa.CONE, rumo, caido ? 1 : 0);
+			peca(pecas, corpos, p, u0 + l1 + (l0 - l1) * u, s - (5 + 4 * (1 - u)), Coisa.CONE, rumo, caido ? 1 : 0);
 		}
 		// os cavaletes de través, junto das viaturas
 		int cavaletes = 2 + r.nextInt(2);
 		for (int c = 0; c < cavaletes; c++) {
 			boolean caido = r.nextDouble() < 0.2;
-			peca(pecas, p, u0 + l0 + largura * (c + 0.5) / cavaletes, s - 4, Coisa.CAVALETE, caido ? r.nextInt(4) : rumoDaPista, caido ? 1 : 0);
+			peca(pecas, corpos, p, u0 + l0 + largura * (c + 0.5) / cavaletes, s - 4, Coisa.CAVALETE, caido ? r.nextInt(4) : rumoDaPista, caido ? 1 : 0);
 		}
 		// a barreira de concreto atrás das viaturas, de través (com as falhas)
 		if (barreira) {
 			for (double l = l0 + 0.5; l <= l1 - 0.3; l += 1) {
 				if (r.nextDouble() < 0.85) {
-					peca(pecas, p, u0 + l, s + 6, Coisa.BARREIRA, rumoDaPista, 0);
+					peca(pecas, corpos, p, u0 + l, s + 6, Coisa.BARREIRA, rumoDaPista, 0);
 				}
 			}
 		}
 		return new Bloqueio(List.copyOf(pecas), List.copyOf(viaturas));
 	}
 
-	/** Uma peça deitada no chão do lote no ponto (u, v) do desenho (a peça repetida na mesma coluna não entra). */
-	private static void peca(List<Sinalizacao.Bloco> pecas, Predio p, double u, double v, Coisa coisa, int rumo, int estado) {
+	/**
+	 * Uma peça deitada no chão do lote no ponto (u, v) do desenho (a peça repetida na mesma coluna não entra, nem a que cai debaixo do corpo
+	 * de uma viatura: o retângulo dela, MEIA_VIATURA, em volta do meio, ao longo da frente).
+	 */
+	private static void peca(List<Sinalizacao.Bloco> pecas, List<double[]> corpos, Predio p, double u, double v, Coisa coisa, int rumo, int estado) {
 		double[] m = noMundo(p, u, v);
 		int x = (int) Math.floor(m[0]);
 		int z = (int) Math.floor(m[1]);
 		for (Sinalizacao.Bloco b : pecas) {
 			if (b.x() == x && b.z() == z) {
+				return;
+			}
+		}
+		for (double[] c : corpos) {
+			double dx = x + 0.5 - c[0];
+			double dz = z + 0.5 - c[1];
+			if (Math.abs(dx * c[2] + dz * c[3]) < MEIA_VIATURA[0] && Math.abs(-dx * c[3] + dz * c[2]) < MEIA_VIATURA[1]) {
 				return;
 			}
 		}

@@ -118,7 +118,9 @@ em [[08-cidades-e-estradas]]).
   metrópole dona (o `NoPresidio.doPredio` recebe a planta: a `PlantaDoPresidio`); o `Estacionar` passa a planta do laço dos prédios.
   **Medido (`NoPresidioTest`, 80 presídios sintéticos):** o ônibus no pátio em 46 (57%), 414 viaturas no pátio, 145 das 160 viaturas do
   bloqueio postas (91%: as outras encostariam num poste de luz ou no entulho do estrago), 168 carros dos visitantes (35% das vagas);
-  nenhum par na mesma coluna. No mundo 11 do `ComposicoesTest`, 6 presídios conferidos fora da cidade, e a primeira viatura do bloqueio
+  nenhum par na mesma coluna e, desde a revisão (17/10/2026), nenhuma célula de veículo em cima de uma peça do bloqueio (antes, 33 de 297
+  viaturas cobriam um cavalete ou um cone, que ficava atravessado no carro; a peça debaixo da viatura saiu do plano, nas Ruínas:
+  `PrediosDoPresidio.MEIA_VIATURA`). No mundo 11 do `ComposicoesTest`, 6 presídios conferidos fora da cidade, e a primeira viatura do bloqueio
   de cada um chega no chunk dela pelo `Estacionar.veiculosDoChunk`.
 - **OS BLOQUEIOS** (`NoBloqueio`, o sal `0xCA77_0020L`): cada veículo do plano (`Bloqueios.Veiculo`) vira um carro na pista
   (`Frota.naPista`, com o giro do plano no lugar do sorteado): a viatura (POLICIA, a farda da cidade, a porta do motorista aberta em 55%;

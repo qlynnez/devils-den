@@ -209,6 +209,22 @@ class PresidiosTest {
 					assertTrue(d >= o.raio() + Presidios.ACESSO_LONGE_DO_POVOADO - 1, "o acesso dentro de uma cidade: " + s);
 				}
 			}
+			// a junção na altura do ASFALTO da rodovia (a revisão, 17/10/2026: a semente do trecho no double[] perdia os bits de baixo, o
+			// trecho não era achado e a junção ficava na altura do chão cru), com a rodovia no chão ali e inteira (não um pedaço destruído)
+			Trecho t = PresidiosDoMundo.trechoDaJuncao(w.rodovias.povoados(), a);
+			assertTrue(t != null, "o trecho da junção não foi achado: " + s);
+			assertEquals((int) Math.floor(w.rodovias.greide().altura(t, a[7])), (int) a[8], "a junção fora da altura do asfalto: " + s);
+			assertTrue(Math.abs(a[8] - w.rodovias.greide().chaoEm((int) Math.floor(a[4]), (int) Math.floor(a[5]))) <= 4, "a rodovia fora do chão na junção");
+			for (double e = a[7] - Presidios.LONGE_DO_LOTE; e <= a[7] + Presidios.LONGE_DO_LOTE; e += 1) {
+				assertFalse(w.rodovias.desgaste().destruido(t, e), "a junção num pedaço destruído da rodovia: " + s);
+			}
+			// o acesso se afasta do lote: da portaria, uns 30° no mínimo; depois, o asfalto e o talude inteiros fora dele
+			double l1 = Math.hypot(a[2] - a[0], a[3] - a[1]);
+			for (double u = 3; u <= l; u += 0.5) {
+				double[] q = pontoDoAcesso(a, u);
+				double minimo = u <= l1 + 1e-9 || l1 < 0.5 ? Math.min(Presidios.SAIDA_DO_LOTE * (u - 2), Presidios.LONGE_DO_LOTE) : Presidios.LONGE_DO_LOTE;
+				assertTrue(s.distanciaAoNucleo(q[0], q[1]) >= minimo - 1, "o acesso rente ao lote: " + s + " a " + u + " da portaria");
+			}
 			// a junção na rodovia, longe dos bloqueios militares (as entradas das metrópoles e os acessos das bases)
 			for (BloqueiosMilitares.Bloqueio b : w.rodovias.bases().bloqueiosPerto((int) Math.floor(a[4]) - 2, (int) Math.floor(a[5]) - 2,
 					(int) Math.floor(a[4]) + 2, (int) Math.floor(a[5]) + 2, 40)) {
@@ -216,6 +232,17 @@ class PresidiosTest {
 				assertTrue(Industrias.distancia(c[0], c[1], c[2], c[3], a[4], a[5]) >= Presidios.ACESSO_LONGE_DO_BLOQUEIO, "a junção num bloqueio militar: " + s);
 			}
 		}
+	}
+
+	/** O ponto do acesso {px, pz, kx, kz, jx, jz, ...} a 'u' blocos da portaria (a saída reta e depois a reta até a junção). */
+	static double[] pontoDoAcesso(double[] a, double u) {
+		double l1 = Math.hypot(a[2] - a[0], a[3] - a[1]);
+		if (u <= l1 && l1 > 1e-9) {
+			return new double[] {a[0] + (a[2] - a[0]) * u / l1, a[1] + (a[3] - a[1]) * u / l1};
+		}
+		double l2 = Math.hypot(a[4] - a[2], a[5] - a[3]);
+		double v = Math.min(1, (u - l1) / l2);
+		return new double[] {a[2] + (a[4] - a[2]) * v, a[3] + (a[5] - a[3]) * v};
 	}
 
 	static List<Povoado> ruinas(MundoDoPresidio w, int[] n) {

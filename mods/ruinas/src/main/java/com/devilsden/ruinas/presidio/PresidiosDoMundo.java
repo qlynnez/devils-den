@@ -119,19 +119,41 @@ public final class PresidiosDoMundo {
 			}
 			return c;
 		};
-		Presidios p = new Presidios(r.povoados(), r.ferrovias(), r.aeroportos().aeroportos(), r.vulcoes(), r.greide()::chaoEm, a -> {
-			Trecho t = trechoDaJuncao(r.povoados(), a);
-			return t == null ? r.greide().chaoEm((int) Math.floor(a[4]), (int) Math.floor(a[5])) : (int) Math.floor(r.greide().altura(t, a[7]));
-		}, dasPistas, dasQuedas, dosDistritos, dasBases, dosPostos, dosBloqueios);
+		Presidios p = new Presidios(r.povoados(), r.ferrovias(), r.aeroportos().aeroportos(), r.vulcoes(), r.greide()::chaoEm,
+				a -> alturaDaJuncao(r.povoados(), r.greide(), r.desgaste(), a), dasPistas, dasQuedas, dosDistritos, dasBases, dosPostos, dosBloqueios);
 		return new PresidiosDoMundo(p, r.povoados(), postos);
 	}
 
-	/** O trecho da rodovia da junção do acesso candidato ({px, pz, kx, kz, jx, jz, semente do trecho, estação}), ou null. */
+	/**
+	 * A altura do asfalto da rodovia na junção do acesso candidato ({px, pz, kx, kz, jx, jz, semente do trecho, estação}): o greide da
+	 * rodovia na estação (o y do bloco). Presidios.SEM_JUNCAO (o candidato não serve) se o trecho não é achado ou se a rodovia SUMIU ali (o
+	 * Desgaste: o pedaço destruído, só o chão com entulho) a até a largura do acesso com o talude, mais 2: o acesso não termina num buraco.
+	 */
+	static int alturaDaJuncao(Povoados povoados, com.devilsden.ruinas.estrada.Greide greide, com.devilsden.ruinas.estrada.Desgaste desgaste, double[] a) {
+		Trecho t = trechoDaJuncao(povoados, a);
+		if (t == null) {
+			return Presidios.SEM_JUNCAO;
+		}
+		double meia = PlantaDoPresidio.MEIO_ACESSO + PlantaDoPresidio.TALUDE_DO_ACESSO + 2;
+		for (double e = a[7] - meia; e <= a[7] + meia; e += 1) {
+			if (desgaste.destruido(t, e)) {
+				return Presidios.SEM_JUNCAO;
+			}
+		}
+		return (int) Math.floor(greide.altura(t, a[7]));
+	}
+
+	/**
+	 * O trecho da rodovia da junção do acesso candidato ({px, pz, kx, kz, jx, jz, semente do trecho, estação}), ou null.
+	 * ⛑ 17/10/2026 (a revisão): a semente do trecho vai no double[] do acesso, que só guarda 53 bits; o "(long) a[6]" de antes quase nunca dava
+	 * a semente de 64 bits, o trecho não era achado e a junção ficava na altura do chão cru (não na do asfalto da rodovia, que pode estar num
+	 * aterro ou num corte), e a conferência "a rodovia no chão na junção" não conferia nada. Agora compara como double, só as rodovias.
+	 */
 	static Trecho trechoDaJuncao(Povoados povoados, double[] a) {
 		int x = (int) Math.floor(a[4]);
 		int z = (int) Math.floor(a[5]);
 		for (Trecho t : povoados.trechosPerto(x - 16, z - 16, x + 16, z + 16, 16)) {
-			if (t.semente() == (long) a[6]) {
+			if (!t.rua() && !t.ferrovia() && (double) t.semente() == a[6]) {
 				return t;
 			}
 		}

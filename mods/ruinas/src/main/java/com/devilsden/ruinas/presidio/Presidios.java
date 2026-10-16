@@ -99,6 +99,15 @@ public final class Presidios {
 	/** A rampa do acesso: no máximo 1 bloco de subida a cada RAMPA de comprimento (a rodovia sobe até 1 em 3), e RAMPA_MAXIMA no todo. */
 	static final double RAMPA = 4;
 	static final double RAMPA_MAXIMA = 14;
+	/** A altura da junção que diz "este acesso não serve" (o trecho não achado, a rodovia destruída ali: PresidiosDoMundo.alturaDaJuncao). */
+	public static final int SEM_JUNCAO = Integer.MIN_VALUE;
+	/**
+	 * O acesso se afasta do lote (a revisão, 17/10/2026: o acesso direto da portaria saía quase rente à cerca da frente, o asfalto colado nela
+	 * por até 30 blocos, subindo ou descendo ao lado do lote em H): da portaria, no mínimo SAIDA_DO_LOTE de afastamento por bloco andado
+	 * (uns 30°), até LONGE_DO_LOTE (o asfalto e o talude inteiros fora do lote); o resto do acesso, sempre a LONGE_DO_LOTE.
+	 */
+	static final double SAIDA_DO_LOTE = 0.5;
+	static final double LONGE_DO_LOTE = PlantaDoPresidio.MEIO_ACESSO + PlantaDoPresidio.TALUDE_DO_ACESSO;
 
 	// -------------------------------------------------------------------------------------------------- o chão
 	static final int DESNIVEL = 16;
@@ -447,6 +456,9 @@ public final class Presidios {
 		List<double[]> saida = new ArrayList<>();
 		for (double[] a : acessos) {
 			int yj = this.alturaDaJuncao.applyAsInt(a);
+			if (yj == SEM_JUNCAO) {
+				continue;
+			}
 			int chao = this.chao.applyAsInt((int) Math.floor(a[4]), (int) Math.floor(a[5]));
 			if (Math.abs(yj - h) <= Math.min(RAMPA_MAXIMA, PlantaDoPresidio.comprimento(a) / RAMPA) && Math.abs(yj - chao) <= 4) {
 				saida.add(new double[] {a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], yj});
@@ -611,7 +623,8 @@ public final class Presidios {
 	}
 
 	/**
-	 * O trecho reto do acesso de a até b serve? 'daPortaria': começa na portaria (os 2 primeiros blocos podem encostar no núcleo);
+	 * O trecho reto do acesso de a até b serve? 'daPortaria': começa na portaria (os 2 primeiros blocos podem encostar no núcleo; depois,
+	 * o acesso se afasta do lote, SAIDA_DO_LOTE por bloco andado, até LONGE_DO_LOTE); fora da portaria, a LONGE_DO_LOTE do núcleo inteiro;
 	 * 'daJuncao': a rodovia onde ele termina (null: o trecho da saída, que não chega em rodovia nenhuma).
 	 */
 	private boolean trechoServe(Sitio s, double[] a, double[] b, Trecho daJuncao, boolean daPortaria, Obstaculos ob) {
@@ -621,8 +634,13 @@ public final class Presidios {
 			double t = (double) i / n;
 			double x = a[0] + (b[0] - a[0]) * t;
 			double z = a[1] + (b[1] - a[1]) * t;
-			if ((!daPortaria || t * comprimento > 2) && s.distanciaAoNucleo(x, z) <= 0) {
-				return false;
+			double andado = t * comprimento;
+			if (!daPortaria || andado > 2) {
+				double longe = s.distanciaAoNucleo(x, z);
+				double minimo = daPortaria ? Math.min(SAIDA_DO_LOTE * (andado - 2), LONGE_DO_LOTE) : LONGE_DO_LOTE;
+				if (longe <= 0 || longe < minimo) {
+					return false;
+				}
 			}
 			if (this.povoados.proibido((int) Math.floor(x), (int) Math.floor(z)) || this.dentroDeCidade(x, z, s.cidade(), ob, ACESSO_LONGE_DO_POVOADO)) {
 				return false;
@@ -642,9 +660,11 @@ public final class Presidios {
 					return false;
 				}
 			}
+			// a largura do acesso com o talude (a revisão, 17/10/2026: com 8, o talude de 9,5 entrava até 1,5 bloco no alcance de quem já
+			// fez o chão antes, a borda da queda, a mistura da base e do distrito)
 			for (List<int[]> caixas : List.of(ob.pistas(), ob.quedas(), ob.distritos(), ob.bases())) {
 				for (int[] al : caixas) {
-					if (Industrias.distancia(al[0], al[1], al[2], al[3], x, z) < 8) {
+					if (Industrias.distancia(al[0], al[1], al[2], al[3], x, z) < PlantaDoPresidio.FOLGA_DO_ACESSO) {
 						return false;
 					}
 				}

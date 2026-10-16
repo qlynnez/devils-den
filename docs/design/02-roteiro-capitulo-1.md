@@ -432,9 +432,11 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    volta, a CERCA DE FORA com a concertina e as torres de luz, a FAIXA DE SEGURANÇA aberta e a ESPLANADA com o estacionamento dos
    visitantes, a guarita de fora e o BLOQUEIO POLICIAL (que antes ficava na rua da fachada); o ACESSO asfaltado próprio até a rodovia mais
    perto (reto ou com a curva, em rampa suave). O presídio murado (a muralha, as guaritas, os pavilhões, as celas mobiliadas, o pátio com o
-   ônibus de presos) é o mesmo desenho de antes. A frequência: o mesmo dado de ~50%; medido, ~39% das metrópoles (82% das sorteadas
-   acharam lugar; antes, no quarteirão, 42,5%). Todos os números são proposta do agente. Vistos só nas prévias da conta; falta rodar o
-   roteiro `m4a3` (refeito, num mundo novo: o presídio isolado com a cidade ao fundo) e as fotos.
+   ônibus de presos) é o mesmo desenho de antes. A frequência: o mesmo dado de ~50%; medido, ~38% das metrópoles (79% das sorteadas
+   acharam lugar; antes, no quarteirão, 42,5%). Todos os números são proposta do agente. Revisado no mesmo dia (17/10/2026): o acesso
+   termina na altura do asfalto da rodovia (antes, na do chão cru), nunca num pedaço destruído dela, e sai do portão afastando-se do
+   lote (antes podia correr colado na cerca da frente); nenhum cone ou cavalete do bloqueio debaixo de uma viatura. Vistos só nas prévias
+   da conta; falta rodar o roteiro `m4a3` (refeito, num mundo novo: o presídio isolado com a cidade ao fundo) e as fotos.
 2. **M4A4 — As forças militares:** as bases militares e os veículos (jipes, helicópteros, aviões militares, caminhões militares);
    os bloqueios militares bem menos frequentes que os da polícia, nas rodovias, em pontos específicos.
    Situação (15/10/2026): os **veículos** feitos, para o dono revisar (o jipe, o caminhão de tropa, o blindado leve, o helicóptero e
