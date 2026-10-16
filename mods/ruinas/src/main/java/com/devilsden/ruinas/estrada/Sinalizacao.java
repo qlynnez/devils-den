@@ -107,7 +107,12 @@ public final class Sinalizacao {
 		/** Um arco do bicicletário: o estado junta a forma e a ferrugem (estadoDoBicicletario); o rumo é a frente (a rua). */
 		BICICLETARIO,
 		/** A placa de dê a preferência (07/10/2026, as bocas da rotatória do centro da metrópole): como as outras placas. */
-		PLACA_PREFERENCIA;
+		PLACA_PREFERENCIA,
+		/**
+		 * As peças do BLOQUEIO POLICIAL (M4A3, 15/10/2026; Bloqueios, à parte desta sinalização): o cone e o cavalete (o estado 1: caído) e a
+		 * barreira de concreto; o rumo é a frente (o cavalete e a barreira atravessam a pista com o rumo da rua).
+		 */
+		CONE, CAVALETE, BARREIRA;
 
 		public boolean placa() {
 			return this == PLACA_PARE || this == PLACA_PEDESTRE || this == PLACA_ATENCAO || this == PLACA_ONIBUS || this == PLACA_PREFERENCIA;

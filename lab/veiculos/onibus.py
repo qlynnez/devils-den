@@ -237,6 +237,29 @@ def extras(m):
     for i, (u0, u1, v0, v1) in enumerate(((2, 5, 1, 6), (1, 6, 2, 5))):
         m.cubo(f"parada_placa{i}", (-MEIO - 1, y0 + v0, z0 + u0), (-MEIO - 0.5, y0 + v1, z0 + u1), "lanterna", grupo="extra_braco_parada")
     m.cubo("parada_mecanismo", (-MEIO - 1, 10, -73), (-MEIO, 15, -71), "aco_escuro", grupo="extra_braco_parada")
+    grades(m)
+
+
+def grades(m):
+    """As GRADES do ônibus de presos (M4A3, 15/10/2026; só a pintura de presídio liga: chance 0, como o braço de parada): as barras de
+    aço escuro por fora das janelas dos dois lados (duas em pé e a travessa em cada janela) e a grade atravessada atrás do motorista
+    (z -63), do piso ao teto. Meio pixel de grossura, encostadas na chapa (x -20,5 e +20,5): só desenho, fora da caixa. Poucas peças de
+    propósito: a textura de 512 tinha 27 linhas livres (com as barras a cada 5 px, ela passava de 512 e dobrava)."""
+    m.grupo("extra_grades", (0, 30, 0))
+    for lado, x0, x1, colunas in (("e", -MEIO - 0.5, -MEIO, [COLUNAS_E]), ("d", MEIO, MEIO + 0.5, list(COLUNAS_D))):
+        for cols in colunas:
+            for a, b in zip(cols, cols[1:]):
+                vao = b - (a + 1)
+                if vao < 6:
+                    continue
+                # duas barras em pé (a um terço e a dois terços do vão) e a travessa no meio da janela
+                for k in (1, 2):
+                    z = a + 1 + round(vao * k / 3) - 0.5
+                    m.cubo(f"grade_{lado}{a}_{k}", (x0, 20, z), (x1, 40, z + 1), "aco_escuro", grupo="extra_grades")
+                m.cubo(f"grade_trav_{lado}{a}", (x0, 30, a + 1), (x1, 31, b), "aco_escuro", grupo="extra_grades")
+    for x in range(-16, 17, 8):
+        m.cubo(f"grade_motorista{x}", (x, 18, -63), (x + 1, 44, -62.5), "aco_escuro", grupo="extra_grades")
+    m.cubo("grade_motorista_trav", (-19, 31, -63), (19, 32, -62.5), "aco_escuro", grupo="extra_grades")
 
 
 def modelo():
@@ -275,7 +298,7 @@ META = {
     "portasDobraveis": True,
     "amassa": True,
     "fundoSemRodas": 3,
-    "extras": {"ar": 0.6, "espelho_e": 0.75, "espelho_d": 0.7, "braco_parada": 0.0},
+    "extras": {"ar": 0.6, "espelho_e": 0.75, "espelho_d": 0.7, "braco_parada": 0.0, "grades": 0.0},
     "cores": CIDADE,
     "cores2": [["D8D2C0", 60], ["B0B2B0", 20], ["A*0.65", 20]],
     "pinturas": {
@@ -284,6 +307,7 @@ META = {
         "escolar": {"cor": [["C8A23A", 1], ["D0AC48", 1], ["BC9632", 1]], "cor2": [["2E2C2A", 1]],
                     "extras": {"braco_parada": 0.5, "ar": 0.15}},
         "rodoviario": {"cor": [["D8D6CE", 1], ["A9ABAD", 1]], "cor2": "uma cor viva de CIDADE"},
+        "presidio": {"cor": [["D8D6CE", 1], ["B4B6B4", 1]], "cor2": "a faixa da farda da polícia da cidade", "extras": {"grades": 1.0}},
     },
     "notas": (
         "PORTAS: as duas ficam no lado DIREITO (TipoDeCarro.portasADireita: deitado, as duas travam com o lado direito "

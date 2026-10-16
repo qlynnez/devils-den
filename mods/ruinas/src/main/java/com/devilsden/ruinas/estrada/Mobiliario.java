@@ -2,6 +2,7 @@ package com.devilsden.ruinas.estrada;
 
 import java.util.List;
 
+import com.devilsden.ruinas.BlocosDaPolicia;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -9,6 +10,7 @@ import com.devilsden.ruinas.bloco.Banco;
 import com.devilsden.ruinas.bloco.Bicicletario;
 import com.devilsden.ruinas.bloco.Cobertura;
 import com.devilsden.ruinas.bloco.FaixaDePedestre;
+import com.devilsden.ruinas.bloco.PecaDeRua;
 import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.PosteCaido;
@@ -56,6 +58,7 @@ public final class Mobiliario {
 	public static boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias, List<Trecho> trechos) {
 		List<Sinalizacao> sinais = rodovias.sinalizacoesPerto(x0, z0, x0 + 15, z0 + 15, trechos);
 		if (sinais.isEmpty()) {
+			// sem cidade nem rodovia perto, também sem bloqueio (o bloqueio é das ruas das cidades)
 			return false;
 		}
 		int cx = x0 >> 4;
@@ -71,6 +74,14 @@ public final class Mobiliario {
 					if (b.x() >= x0 && b.x() <= x0 + 15 && b.z() >= z0 && b.z() <= z0 + 15) {
 						fez |= colocar(level, pos, b);
 					}
+				}
+			}
+		}
+		// os bloqueios policiais das cidades (M4A3): as mesmas regras da peça deitada no chão (o chão firme da própria coluna)
+		for (Bloqueios.Bloqueio bq : rodovias.bloqueiosPerto(x0, z0, x0 + 15, z0 + 15)) {
+			for (Bloco b : bq.blocos()) {
+				if (b.x() >= x0 && b.x() <= x0 + 15 && b.z() >= z0 && b.z() <= z0 + 15) {
+					fez |= colocar(level, pos, b);
 				}
 			}
 		}
@@ -242,6 +253,12 @@ public final class Mobiliario {
 					.setValue(Bicicletario.FERRUGEM, Sinalizacao.ferrugemDoBicicletario(b.estado()));
 			case VIDRO_SUJO, VIDRO_QUEBRADO -> painel(b.coisa() == Coisa.VIDRO_SUJO ? BlocosRuinas.VIDRO_SUJO : BlocosRuinas.VIDRO_QUEBRADO,
 					eixo(b.rumo()) == Direction.Axis.X);
+			// o bloqueio policial (M4A3): o cone e o cavalete em pé ou caídos, a barreira de concreto
+			case CONE -> BlocosDaPolicia.CONE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(PecaDeRua.CAIDO, b.estado() == 1);
+			case CAVALETE -> BlocosDaPolicia.CAVALETE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
+					.setValue(PecaDeRua.CAIDO, b.estado() == 1);
+			case BARREIRA -> BlocosDaPolicia.BARREIRA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente);
 			default -> BlocosRuinas.POSTE.defaultBlockState();
 		};
 	}

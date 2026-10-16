@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 15/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar)
+atualizado: 16/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar); desde 16/10/2026, a polícia e os presídios (M4A3: NoBloqueio, NoPresidio, Pinturas.presidio, o acessório grades do ônibus, o NaFrente.onibusNaDelegacia; o teste NoBloqueioTest)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -89,11 +89,31 @@ guarda. Os números são proposta do agente:
   à parte (o sal 0xCA77_0009, pela estação do bicicletário).
 
 ### Na frente do prédio (NaFrente)
-No meio-fio da rua da fachada, com uma chance por prédio (proposta do agente): a viatura na delegacia (25%,
-a porta aberta em 40%), a ambulância no hospital (30%, a porta de trás aberta em 35%), o caminhão de
+No meio-fio da rua da fachada, com uma chance por prédio (proposta do agente): a viatura na delegacia (45% desde o M4A3, 16/10/2026;
+era 25%: só o limiar subiu, as de antes ficam onde estavam; a porta aberta em 40%; em 8% das delegacias, num sorteio próprio, também o
+ÔNIBUS DE PRESOS, `NaFrente.onibusNaDelegacia`), a ambulância no hospital (30%, a porta de trás aberta em 35%), o caminhão de
 bombeiro no quartel (10%), o escolar na escola (30%), o caminhão-baú no mercado (15%) e no galpão (20%) e a
 moto na loja, na farmácia e na conveniência (12%). O lugar é o meio da fachada ou, se ali encosta num carro
 da rua ou no mobiliário (o ponto de ônibus), 6 ou 12 blocos adiante; se nada serve, fica sem.
+
+### A polícia e os presídios (NoBloqueio, NoPresidio, Pinturas.presidio; M4A3, 16/10/2026)
+O pedido do dono (08/10/2026): "incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como viaturas fazendo bloqueios".
+O resto é proposta do agente (o plano: `docs/design/estudos/expansao/m4a3-policia-presidios.md`; o presídio e o plano dos bloqueios estão
+em [[08-cidades-e-estradas]]).
+- **O ÔNIBUS DE PRESOS** é o ONIBUS de sempre com o acessório novo "grades" (o grupo `extra_grades` do `lab/veiculos/onibus.py`: duas
+  barras e a travessa por fora de cada janela e a grade atrás do motorista; a chance da ficha é 0, como o braço de parada: só a pintura
+  liga) e a pintura de presídio (`Pinturas.presidio`: o branco ou o cinza claro com a faixa na cor escura da farda da polícia da cidade,
+  sem palavra). A textura continua de 512 x 512 (497 linhas usadas: com as barras a cada 5 px ela passava de 512 e dobrava).
+- **O PÁTIO DO PRESÍDIO** (`NoPresidio`, o sal `0xCA77_0021L`): em duas fileiras ao comprido do pátio dos veículos, o ônibus de presos em
+  60% dos presídios (1 ou 2) e de 1 a 3 viaturas nos lugares que sobram; só onde cabe no desenho (`Vagas.cabe`).
+- **OS BLOQUEIOS** (`NoBloqueio`, o sal `0xCA77_0020L`): cada veículo do plano (`Bloqueios.Veiculo`) vira um carro na pista
+  (`Frota.naPista`, com o giro do plano no lugar do sorteado): a viatura (POLICIA, a farda da cidade, a porta do motorista aberta em 55%;
+  a batida com os amassados de frente) e os carros da fila (o hatch, o sedã, a picape, a van). O que encostaria num anterior ou não
+  assenta fica sem. As reservas dos bloqueios entram na Frota da rua (`Rodovias.reservasDosBloqueios`, somadas às do mobiliário no
+  `Frota.daEstrada` e no `NaFrente`): o carro sorteado ali é descartado, o sorteio não muda. No `Estacionar`, o `NoBloqueio.perto` e o
+  `NoPresidio.doPredio` entram nas listas de antes (passam pelo filtro único da queda). Desde a revisão de 16/10/2026, o `Estacionar.livre`
+  deixa o pedaço do carro tomar o lugar do cone, do cavalete e da barreira (o deslize da `Frota.naPista` tira o veículo um pouco do lugar
+  do plano, e a peça ficava atravessando a lataria).
 
 ### O batido no poste (NoPoste; o pedido do dono de 07/10/2026)
 "Insira veículos batidos nos postes como detalhe adicional." Cada poste de luz batido (o estado novo do
@@ -963,6 +983,14 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 | 60 rotatórias (as metrópoles de raio 380 a 520 do teste; uma em quatro no relevo acidentado) | 89 carros no anel; rotatórias com 0, 1, 2, 3 e 4 carros: 13, 19, 16, 10 e 2; 8 bateram na ilha (a frente a até 0,85 bloco do meio-fio) |
 | as rodas | a mais alta a 0,19 bloco do asfalto do anel; nenhuma dentro dele |
 | a trava | nenhuma célula de carro na ilha, no meio-fio, na calçada ou em cima de entulho; nenhum par na mesma coluna; a mesma rotatória dá os mesmos carros |
+
+### Na conta (NoBloqueioTest, 16/10/2026, o M4A3)
+- **Os bloqueios** (16 metrópoles sintéticas): 164 de 179 veículos planejados no mundo (92%; 40 da fila), nenhum par na mesma coluna,
+  todos com a folga das rodas até 0,2; nenhum carro da Frota da rua encosta neles. Desde a revisão (16/10/2026): nenhum veículo com uma
+  coluna no canteiro da avenida nem passando do meio-fio (0 de 164); 6 de 778 peças (cone, cavalete, barreira) caem numa coluna de um
+  veículo do próprio bloqueio (a trava: até 2%), e no mundo o pedaço do carro fica no lugar delas (`Estacionar.livre`).
+- **O pátio do presídio** (24 metrópoles, 9 presídios): o ônibus de presos em 7 (com as grades sempre), 38 viaturas, todos dentro do
+  pátio. A pintura comum nunca liga as grades; a de presídio, sempre (500 sorteios).
 
 ### Na conta (NoTrilhoTest, 07/10/2026, o M4A1a)
 - **O trilho:** em 400 rodovias de mentira cruzando uma linha reta (de 25 a 90°, num chão que sobe devagar, com a laje),

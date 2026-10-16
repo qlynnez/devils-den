@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "listra": "devilsden_ruinas:block/cavalete_listra",
+    "pe": "devilsden_ruinas:block/cavalete_pe",
+    "particle": "devilsden_ruinas:block/cavalete_listra"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        3,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        4
+      ],
+      "to": [
+        16,
+        4,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#listra"
+        },
+        "south": {
+          "texture": "#listra"
+        },
+        "east": {
+          "texture": "#listra"
+        },
+        "west": {
+          "texture": "#listra"
+        },
+        "up": {
+          "texture": "#listra"
+        },
+        "down": {
+          "texture": "#listra"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        10
+      ],
+      "to": [
+        16,
+        3,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#listra"
+        },
+        "south": {
+          "texture": "#listra"
+        },
+        "east": {
+          "texture": "#listra"
+        },
+        "west": {
+          "texture": "#listra"
+        },
+        "up": {
+          "texture": "#listra"
+        },
+        "down": {
+          "texture": "#listra"
+        }
+      }
+    }
+  ]
+}

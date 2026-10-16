@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "caixa": "devilsden_ruinas:block/holofote_caixa",
+    "lente": "devilsden_ruinas:block/holofote_lente",
+    "particle": "devilsden_ruinas:block/holofote_caixa"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        6
+      ],
+      "to": [
+        12,
+        1,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa"
+        },
+        "south": {
+          "texture": "#caixa"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa"
+        },
+        "south": {
+          "texture": "#caixa"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        2
+      ],
+      "to": [
+        13,
+        13,
+        11
+      ],
+      "faces": {
+        "south": {
+          "texture": "#caixa"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        1
+      ],
+      "to": [
+        13,
+        13,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lente"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    }
+  ]
+}

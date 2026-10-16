@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "devilsden_ruinas:escada_de_tabuas_mortas",
-    "devilsden_ruinas:pallet"
+    "devilsden_ruinas:pallet",
+    "devilsden_ruinas:cavalete"
   ]
 }

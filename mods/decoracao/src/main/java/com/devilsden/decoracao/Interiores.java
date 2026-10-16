@@ -137,6 +137,8 @@ public final class Interiores {
 					}
 				}
 				case SHOPPING -> a[k] = n >= CORREDOR_DO_SHOPPING ? Ambiente.SHOPPING : n >= 8 ? caraDoShopping(u) : Ambiente.NENHUM;
+				// o presídio (M4A3): só a cela fechada (o cômodo pequeno) tem móvel; o corredor, a administração e o pátio, nada
+				case CELA -> a[k] = n >= 4 && n <= 12 ? Ambiente.CELA : Ambiente.NENHUM;
 				case SALA -> {
 					if (p.tipo() == Predio.Tipo.EDIFICIO && andar == 0 && n > 40) {
 						a[k] = caraDoShopping(u);
@@ -233,6 +235,7 @@ public final class Interiores {
 			case COZINHA -> cozinha(a, n);
 			case BANHEIRO -> banheiro(a, n);
 			case QUITINETE -> quitinete(a, n);
+			case CELA -> cela(a, n);
 			case NENHUM -> {
 			}
 		}
@@ -725,6 +728,15 @@ public final class Interiores {
 			a.mesaComCadeiras(Mobilia.MESA_DE_JANTAR, Mobilia.CADEIRA_DE_MADEIRA, 0.5);
 		}
 		lixoDeCasa(a, n);
+	}
+
+	/** A cela do presídio (M4A3): a cama de solteiro na parede, a privada no canto e, às vezes, a papelada no chão. */
+	private static void cela(Arranjo a, int n) {
+		a.camas(Mobilia.CAMA_DE_SOLTEIRO, 1);
+		a.canto(Mobilia.PRIVADA);
+		if (a.r.nextDouble() < 0.3) {
+			a.solto(Mobilia.PAPELADA);
+		}
 	}
 
 	/** A casa abandonada: a caixa de papelão, a papelada, o lixo. */

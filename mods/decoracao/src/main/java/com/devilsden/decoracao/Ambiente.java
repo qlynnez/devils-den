@@ -52,6 +52,9 @@ public enum Ambiente {
 	BANHEIRO,
 	/** A casa de um cômodo só (a quitinete): a cama, o fogão, a geladeira, o sofá e a TV juntos. */
 	QUITINETE,
+	// ------------------------------------------------------------------------------------------------ o presídio (M4A3, 16/10/2026)
+	/** A cela do presídio (o cômodo fechado de até 12 células): a cama de solteiro na parede e a privada. Proposta do agente. */
+	CELA,
 	/** Sem móvel (o depósito pequeno demais, o prédio sem interior). */
 	NENHUM;
 
@@ -75,6 +78,8 @@ public enum Ambiente {
 			case CASA, SOBRADO, EDIFICIO -> SALA;
 			// a delegacia e os bombeiros esperam o M4A3 (o plano, seção 2)
 			case DELEGACIA, BOMBEIROS -> NENHUM;
+			// o presídio (M4A3): as celas fechadas (Interiores.ambientes: até 12 células); o resto sem móvel
+			case PRESIDIO -> CELA;
 			// os que não têm interior de morar nem de comprar
 			case ESQUELETO, MURO, ESTACIONAMENTO, GALPAO, HANGAR, TANQUES, ARMAZEM, PATIO_DE_CARGA, PORTICO, PLATAFORMA, ROTATORIA -> NENHUM;
 		};

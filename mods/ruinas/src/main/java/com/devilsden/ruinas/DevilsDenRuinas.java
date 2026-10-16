@@ -44,6 +44,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosDoMetro.iniciar();
 		BlocosDoAeroporto.iniciar();
 		BlocosDaLogistica.iniciar();
+		// a polícia e o presídio (M4A3, 15/10/2026): a concertina, o holofote, o cone, o cavalete e a barreira
+		BlocosDaPolicia.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

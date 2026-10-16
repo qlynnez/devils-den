@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (a 1ª e a 2ª leva): os móveis dos interiores das cidades e o lixo das calçadas
-atualizado: 15/10/2026
+atualizado: 16/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 e decoracao-2
 ---
 
@@ -79,8 +79,10 @@ vitrine, a janela). A praça e o parque usam o `aoAr`: o y 1, sobre a calçada, 
 ### O ambiente de cada cômodo (Ambiente e Interiores.ambientes)
 `Ambiente.doTipo` dá o de base (switch sem default: o tipo novo das Ruínas não compila sem a linha dele): a TORRE, a TORRE_DE_CONTROLE e
 a ESTACAO são escritório; a LOJA, a CONVENIENCIA e o POSTO, vendinha; o MERCADO, a FARMACIA; o HOSPITAL, recepção; o PARQUE e a PRACA,
-praça; o SHOPPING e o TERMINAL, shopping; a ESCOLA; a IGREJA; a CASA, o SOBRADO e o EDIFICIO, casa. A DELEGACIA e os BOMBEIROS esperam o
-M4A3. `Interiores.ambientes` resolve cômodo a cômodo (todos os sorteios com o sal das caras, à parte do dos móveis):
+praça; o SHOPPING e o TERMINAL, shopping; a ESCOLA; a IGREJA; a CASA, o SOBRADO e o EDIFICIO, casa. A DELEGACIA e os BOMBEIROS esperam
+a 3ª leva. O PRESIDIO (M4A3, 16/10/2026; proposta do agente) é a CELA: só o cômodo fechado de 4 a 12 células (a cela com a porta de
+grade fechada) ganha a cama de solteiro e a privada (às vezes a papelada); a cela arrombada se junta ao corredor e fica sem móvel, e o
+corredor, a administração e a sala da revista também (o refeitório não existe no desenho: anotado para a 3ª leva). `Interiores.ambientes` resolve cômodo a cômodo (todos os sorteios com o sal das caras, à parte do dos móveis):
 - o HOSPITAL: o maior cômodo do térreo (mais de 30 células) é a recepção; o resto, os quartos;
 - a LOJA: a **cara** sorteada no térreo (a vendinha 30%, a roupa 20%, o bar 20%, o restaurante 15%, a lanchonete 15%; o saque, 12%, só
   na vendinha); o andar de cima é a casa do dono;

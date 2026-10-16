@@ -114,8 +114,11 @@ class QuedaNaMetropoleTest {
 	 * a silhueta pela nota (de frente, com a deriva debaixo do telhado), o centro do fogo atrás do nariz e o leito da cauda presa.
 	 * ⛑ 11 e 15/10/2026, a catástrofe (era 0x3DCEB016F0A3AD67L): a faixa larga (o impacto, a asa no deslize, o leque largo de beira em onda e
 	 * ponta em arco), o fogo espalhado, o degradê forte, a asa que arranca e a cama da cauda de pé.
+	 * ⛑ 16/10/2026, o M4A3 (era 0x1670BCC282AA849EL): o presídio no quarteirão do anel de fora de metade das metrópoles (os lotes dele saem
+	 * e entra o PRESIDIO): a queda dessas cidades vê o presídio no caminho. As cidades sem presídio dão os planos de antes (a planta delas é
+	 * a de antes: o PresidioNaMetropoleTest e o asOutrasDezenoveFicamIguais).
 	 */
-	static final long HASH_DOS_PLANOS = 0x1670BCC282AA849EL;
+	static final long HASH_DOS_PLANOS = 0x026869165C23D581L;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};
@@ -530,6 +533,19 @@ class QuedaNaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] o hash de antes: as 3 metrópoles sem a queda, as 2 vilas e os 300 desenhos iguais; com a chave, %d das 3 "
 				+ "plantas mudam%n", mudaram);
 		assertEquals(3, mudaram, "a queda não mudou a planta: o hash não prova nada");
+		// o M4A3 (16/10/2026): com o presídio e os bloqueios ligados, a metrópole sem presídio tem a planta de antes; a com presídio muda
+		Rodovias m4a3 = HashDeAntes.comOM4A3();
+		int comPresidio = 0;
+		for (int k = 0; k < 3; k++) {
+			PlantaDaMetropole pl = m4a3.plantaDaMetropole(cidades.get(k));
+			if (pl.presidio() == null) {
+				assertEquals(HASH_DAS_METROPOLES[k][0], HashDeAntes.daPlanta(pl), "a planta sem presídio mudou com o M4A3");
+			} else {
+				comPresidio++;
+				assertTrue(HashDeAntes.daPlanta(pl) != HASH_DAS_METROPOLES[k][0], "o presídio não mudou a planta");
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] com o M4A3: %d das 3 metrópoles do hash têm o presídio; as outras, a planta de antes%n", comPresidio);
 	}
 
 	// ======================================================================================= 3. toda sorteada acha caminho
