@@ -22,6 +22,8 @@ public final class PlantaDaIndustria {
 	/** A meia largura do asfalto do acesso e o talude dele (até onde a altura volta ao chão natural). */
 	public static final double MEIO_ACESSO = 3.5;
 	public static final double TALUDE_DO_ACESSO = 6;
+	/** Até onde o acesso mexe, da reta dele (o asfalto, o talude e 1 de sobra): o alcance da planta e o do sítio (o terreno reservado). */
+	public static final int FOLGA_DO_ACESSO = (int) Math.ceil(MEIO_ACESSO + TALUDE_DO_ACESSO) + 1;
 	/** A cerca fica a isto da borda do núcleo. */
 	public static final int CERCA = 2;
 	/** O estado dos lotes (o que sobrou: de 0 a 1), de ESTADO[0] a ESTADO[1] (proposta do agente). */
@@ -319,7 +321,7 @@ public final class PlantaDaIndustria {
 		Sitio s = this.sitio;
 		int[] a = {s.x0() - Industrias.MISTURA, s.z0() - Industrias.MISTURA, s.x1() + Industrias.MISTURA, s.z1() + Industrias.MISTURA};
 		if (this.acesso != null) {
-			int f = (int) Math.ceil(MEIO_ACESSO + TALUDE_DO_ACESSO) + 1;
+			int f = FOLGA_DO_ACESSO;
 			a[0] = Math.min(a[0], (int) Math.floor(Math.min(this.acesso[0], this.acesso[2])) - f);
 			a[1] = Math.min(a[1], (int) Math.floor(Math.min(this.acesso[1], this.acesso[3])) - f);
 			a[2] = Math.max(a[2], (int) Math.floor(Math.max(this.acesso[0], this.acesso[2])) + f);

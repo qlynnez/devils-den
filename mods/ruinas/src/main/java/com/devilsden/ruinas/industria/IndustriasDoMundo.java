@@ -31,8 +31,9 @@ import net.minecraft.server.level.ServerLevel;
  * objeto por Rodovias (o mundo), guardado AQUI, fora do Rodovias (os ganchos mínimos nos arquivos centrais: o Rodovias não muda).
  * <p>
  * ⚑ A ordem de leitura: o sítio lê os povoados, a ferrovia, os sítios dos aeroportos, os das pistas de terra (o Pistas do Rodovias: a
- * caixa de cada uma), as QUEDAS de avião (o QuedasDoMundo do Rodovias: a caixa do chão de cada uma) e o chão cru; a planta lê o sítio, os
- * POSTOS das rodovias perto do acesso (para o acesso desviar deles) e a altura do greide na junção. Nenhuma outra conta lê os distritos.
+ * caixa de cada uma), as QUEDAS de avião (o QuedasDoMundo do Rodovias: a caixa do chão de cada uma), os POSTOS das rodovias (a
+ * PlantaDaRodovia: o núcleo longe deles) e o chão cru; a planta lê o sítio, os POSTOS perto do acesso e os SÍTIOS dos outros distritos (para
+ * o acesso desviar deles) e a altura do greide na junção. Nenhuma outra conta lê os distritos.
  */
 public final class IndustriasDoMundo {
 	private static final Map<Rodovias, IndustriasDoMundo> POR_MUNDO = new WeakHashMap<>();
@@ -117,11 +118,31 @@ public final class IndustriasDoMundo {
 			}
 			return c;
 		};
-		Industrias ind = new Industrias(r.povoados(), r.ferrovias(), r.aeroportos().aeroportos(), vulcoes, r.greide()::chaoEm, dasPistas, dasQuedas);
+		// os prédios da beira das rodovias (os postos, até ~50 do meio da pista): o núcleo fica longe deles (a revisão do M4A5, 16/10/2026)
+		Industrias.Caixas dosPostos = (x0, z0, x1, z1, folga) -> postosPerto(r.povoados(), t -> r.plantaDaRodovia(t).predios(), x0, z0, x1, z1, folga);
+		Industrias ind = new Industrias(r.povoados(), r.ferrovias(), r.aeroportos().aeroportos(), vulcoes, r.greide()::chaoEm, dasPistas, dasQuedas,
+				dosPostos);
 		return new IndustriasDoMundo(ind, t -> r.plantaDaRodovia(t).predios(), a -> {
 			Trecho t = trechoDaJuncao(r.povoados(), a);
 			return t == null ? (int) Math.round(r.greide().chaoEm((int) Math.floor(a[2]), (int) Math.floor(a[3]))) : (int) Math.floor(r.greide().altura(t, a[5]));
 		});
+	}
+
+	/** As caixas {x0, z0, x1, z1} dos prédios das rodovias (não das ruas nem da ferrovia) que ficam a até 'folga' do retângulo. */
+	public static List<int[]> postosPerto(Povoados povoados, Function<Trecho, List<Predio>> postos, int x0, int z0, int x1, int z1, double folga) {
+		List<int[]> c = new ArrayList<>();
+		// o posto vai até ~50 blocos do meio da pista: as rodovias a até a folga mais 64 do retângulo
+		for (Trecho t : povoados.trechosPerto(x0, z0, x1, z1, folga + 64)) {
+			if (t.rua() || t.ferrovia()) {
+				continue;
+			}
+			for (Predio p : postos.apply(t)) {
+				if (p.x0() - folga <= x1 && p.x1() + folga >= x0 && p.z0() - folga <= z1 && p.z1() + folga >= z0) {
+					c.add(new int[] {p.x0(), p.z0(), p.x1(), p.z1()});
+				}
+			}
+		}
+		return c;
 	}
 
 	/** O trecho da rede com a semente a[4], perto da junção (a[2], a[3]). */
@@ -160,7 +181,11 @@ public final class IndustriasDoMundo {
 		return antes != null ? antes.orElse(null) : p;
 	}
 
-	/** Os lotes dos postos das rodovias perto dos acessos candidatos (o acesso não passa por eles). */
+	/**
+	 * O que o acesso não atravessa: os lotes dos postos das rodovias perto dos acessos candidatos e o núcleo com a mistura dos OUTROS
+	 * distritos (o de uma metrópole vizinha, do outro lado do Voronoi: sem isto, o acesso de um podia cortar a cerca e o pátio do outro;
+	 * a revisão do M4A5, 16/10/2026). Os sítios dos outros são conta pura e não leem planta nenhuma: a ordem não muda nada.
+	 */
 	private List<int[]> lotesAEvitar(Sitio s) {
 		List<int[]> lotes = new ArrayList<>();
 		if (s.acessos().isEmpty()) {
@@ -172,6 +197,11 @@ public final class IndustriasDoMundo {
 			c[1] = Math.min(c[1], Math.min(t[1], t[3]));
 			c[2] = Math.max(c[2], Math.max(t[0], t[2]));
 			c[3] = Math.max(c[3], Math.max(t[1], t[3]));
+		}
+		for (Sitio o : this.industrias.sitiosPerto((int) Math.floor(c[0]), (int) Math.floor(c[1]), (int) Math.ceil(c[2]), (int) Math.ceil(c[3]), 16)) {
+			if (o.cidade().semente() != s.cidade().semente()) {
+				lotes.add(new int[] {o.x0() - Industrias.MISTURA, o.z0() - Industrias.MISTURA, o.x1() + Industrias.MISTURA, o.z1() + Industrias.MISTURA});
+			}
 		}
 		for (Trecho t : this.povoados.trechosPerto((int) Math.floor(c[0]), (int) Math.floor(c[1]), (int) Math.ceil(c[2]), (int) Math.ceil(c[3]), 64)) {
 			if (t.rua() || t.ferrovia()) {

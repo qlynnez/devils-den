@@ -1,7 +1,7 @@
 ---
 title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
 atualizado: 16/10/2026
-cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
+cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, IndustriasNoRodoviasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
 ---
 
 # A indústria (M4A5, a 1ª rodada, 16/10/2026)
@@ -50,21 +50,22 @@ Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétr
   ela, o núcleo a 44 dela e começando na altura do ponto a raio + folga do centro, para fora); as folgas 60, 110, 170, 240 e 320 a partir
   da sorteada; os dois lados; depois, os 16 rumos (o distrito sem rodovia de saída ao lado). O primeiro candidato que passa: longe dos
   vulcões (640), das outras cidades (raio + 120; o Voronoi com 20), das rodovias (40), dos trilhos (80) e das reservas da ferrovia (64),
-  das ruínas (raio + 30), dos aeroportos (150 do alcance, 64 do acesso), das **pistas de terra** (60 do alcance) e das **quedas de avião**
-  (48 da caixa do chão), com o **acesso** livre (a reta da portaria até a beira da rodovia mais perto, até 200, longe dos trilhos, das
+  das ruínas (raio + 30), dos aeroportos (150 do alcance, 64 do acesso), das **pistas de terra** (60 do alcance), das **quedas de avião**
+  (48 da caixa do chão) e, desde a revisão de 16/10/2026, dos **prédios da beira das rodovias** (os postos, 28 do núcleo: o posto vai até
+  ~50 do meio da pista e o núcleo só ficava a 40 dela; o posto, construído depois, caía na cerca ou no chão misturado), com o **acesso** livre (a reta da portaria até a beira da rodovia mais perto, até 200, longe dos trilhos, das
   outras rodovias, das cidades e das ruínas, fora dos aeroportos, das pistas e das quedas, sem cruzar a rodovia da junção) e o chão cru
   com no máximo 20 de desnível na grade de 24 (H é a mediana). **Medido:** o acesso preferido de 40 a 179 blocos (a mediana 72); os
   motivos dos dois mundos: candidatos 7.597, vulcão 690, povoado 32, Voronoi 1.246, rodovia 607, trilho 119, ruína 528, aeroporto 145,
   pista 34, queda 2, acesso 3.105, chão 1.006.
 - A ORDEM DE LEITURA (o nível 2,5): o sítio lê os povoados, a ferrovia, os sítios dos aeroportos, as caixas das pistas de terra e das
-  quedas (por fora: `Industrias.Caixas`) e o chão cru. **Ninguém lê os distritos** (só as obras do chunk, os veículos, o terreno reservado
+  quedas e as dos postos das rodovias (por fora: `Industrias.Caixas`; os postos pela `PlantaDaRodovia`) e o chão cru. **Ninguém lê os distritos** (só as obras do chunk, os veículos, o terreno reservado
   e o dev): o mundo fora deles fica igual ao de antes. Os sorteios: o sal `SAL_INDUSTRIA`, os canais 1800 a 1819 (`Industrias.CANAIS`).
 
 ## A planta e os desenhos
 
 - `PlantaDaIndustria` (uma por distrito, guardada no `IndustriasDoMundo`): os lotes no mundo (cada um girado com a frente para a
   espinha: a regra do `Volume.girado`, a `Colocada`), a entrada, o acesso escolhido (o primeiro candidato que não passa num posto da
-  beira da rodovia), a altura da junção (o greide da rodovia na estação dela), a cerca, o estado de cada lote (de 0,25 a 0,9: o que
+  beira da rodovia nem no núcleo com a mistura de outro distrito), a altura da junção (o greide da rodovia na estação dela), a cerca, o estado de cada lote (de 0,25 a 0,9: o que
   sobrou), os veículos e os marcos (para a câmera do dev). E o que cada coluna é (`PlantaDaIndustria.Chao`): a rua, o lote, a entrada, o
   pátio de dentro da cerca, a cerca, a beira de fora, a mistura (16, a volta ao natural), o acesso (7 de asfalto) e o talude dele (6).
 - `Desenhos` desenha cada lote numa `Obra` (u ao longo da frente, v o fundo, y = 0 a camada do chão, y ≥ 1 o que fica de pé; até 60 de
@@ -83,7 +84,9 @@ Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétr
   asfalto, o concreto, o cascalho), a cerca e as obras (cada célula pelo material, girada pela frente da colocada; a camada y = 0 troca o
   topo do chão). Fora do alcance de um distrito, devolve false sem tocar no mundo.
 - O terreno reservado (`TerrenoReservado`, no `DevilsDenRuinas`): a cratera e o espinho da Terra que encostariam no alcance de um sítio
-  não nascem (pela conta dos sítios, a mesma em qualquer ordem dos chunks).
+  não nascem (pela conta dos sítios, a mesma em qualquer ordem dos chunks). O alcance do sítio leva o acesso com a mesma folga do da
+  planta (`PlantaDaIndustria.FOLGA_DO_ACESSO`, 11: o asfalto, o talude e 1); até a revisão de 16/10/2026 era 6, e o talude da ponta do
+  acesso ficava fora da reserva (41 colunas em 43 distritos do mundo 22).
 - Os ganchos nos arquivos centrais são três linhas (o `Estrada.place`, o `DevilsDenRuinas` e o `DevilsDenCarros`) e a do comando
   (`DevilsDenDev`): o `Rodovias`, o `Predio`, a `Construcao` e a `PlantaDaMetropole` não mudaram (o `IndustriasDoMundo` guarda um por
   Rodovias, de fora).
@@ -104,6 +107,11 @@ depois do `Estacionar`, só onde está livre. **Medido:** 941 veículos pedidos 
   sem se sobrepor e dentro da espinha); a ordem dos pedidos não muda nada; os canais; **a prova de que o resto não muda**: as pistas de
   terra e as quedas de um mundo saem iguais com os distritos calculados antes e sem eles, e o chão do distrito só mexe no alcance dele,
   fora das cidades (o círculo + 30).
+- `IndustriasNoRodoviasTest` (a revisão de 16/10/2026): o mundo 22 com o `Rodovias` de verdade (com os postos). O núcleo longe dos
+  postos (a prova: sem a regra, 1 de 43 distritos com um posto a menos de 28); o terreno reservado cobre toda coluna do acesso (a prova:
+  41 colunas fora do alcance de antes); o acesso não corta outro distrito; os postos perto dos distritos saem iguais num `Rodovias` sem
+  distrito nenhum; o custo. **Medido:** o `perto` 0,001 ms por chunk, o chão e as obras (a conta) 0,08 ms por chunk com distrito, a
+  reserva 0,006 ms por pergunta; os 132 sítios do mundo em 7,8 s (uma vez por metrópole).
 - `PlantaDaIndustriaTest`: nada voando em 200 desenhos de cada tipo e 50 entradas (a conferência independente, com a prova); nenhum
   material de água nem de fogo; a chaminé partida com o pedaço no chão e a inteira com o anel de concreto no alto; o silo oco; a tubovia
   nos pórticos; a girada ida e volta; nos distritos do mundo 11, as obras no núcleo, os lotes de frente para a rua, a portaria na espinha

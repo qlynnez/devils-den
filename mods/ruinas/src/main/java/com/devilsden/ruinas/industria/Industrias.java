@@ -38,8 +38,8 @@ import com.devilsden.ruinas.povoado.Terminais;
  * delas, lidas por fora: 'pistas' e 'quedas'), com o ACESSO livre (a reta da portaria até a beira da rodovia mais perto) e o chão cru
  * plano o bastante (DESNIVEL).</li>
  * </ul>
- * A ORDEM DE LEITURA (o nível 2,5): lê os povoados, a ferrovia, os sítios dos aeroportos, os das pistas de terra e as quedas (as caixas)
- * e o chão cru. Ninguém lê os distritos (a planta deles só é lida pelas obras do chunk, pelos veículos e pelo dev): um mundo sem distrito
+ * A ORDEM DE LEITURA (o nível 2,5): lê os povoados, a ferrovia, os sítios dos aeroportos, os das pistas de terra e as quedas (as caixas),
+ * os prédios da beira das rodovias (as caixas dos postos, desde a revisão de 16/10/2026) e o chão cru. Ninguém lê os distritos (a planta deles só é lida pelas obras do chunk, pelos veículos e pelo dev): um mundo sem distrito
  * num lugar fica igual ao de antes ali. Os sorteios: a semente da cidade com SAL_INDUSTRIA, nos canais 1800 a 1829 (CANAIS).
  */
 public final class Industrias {
@@ -99,6 +99,12 @@ public final class Industrias {
 	/** A caixa da pista de terra (o núcleo, a mistura e a trilha dela) e a da queda de avião (o chão dela) ficam a isto do núcleo. */
 	static final double LONGE_DA_PISTA = 60;
 	static final double LONGE_DA_QUEDA = 48;
+	/**
+	 * Os prédios da beira das rodovias (os postos: até ~50 blocos do meio da pista, mais do que os LONGE_DA_RODOVIA do núcleo) ficam a
+	 * isto do núcleo: a mistura (16) e uma folga. Sem isto, o posto (construído depois, pela Construcao) caía em cima da cerca, do pátio
+	 * ou do chão misturado do distrito (a revisão do M4A5, 16/10/2026).
+	 */
+	static final double LONGE_DO_POSTO = 28;
 	static final double LONGE_DO_VULCAO = 640;
 
 	// --------------------------------------------------------------------------------------- o acesso (proposta do agente)
@@ -155,7 +161,7 @@ public final class Industrias {
 
 	/** Os motivos de cada candidato recusado, somados no jogo todo (o /dd industria contar). */
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "ruina", "aeroporto", "pista",
-			"queda", "acesso", "chao", "chao_demais", "achadas", "sem_lugar"};
+			"queda", "acesso", "chao", "chao_demais", "achadas", "sem_lugar", "posto"};
 	private static final int M_CANDIDATO = 0;
 	private static final int M_VULCAO = 1;
 	private static final int M_POVOADO = 2;
@@ -171,6 +177,7 @@ public final class Industrias {
 	private static final int M_CHAO_DEMAIS = 12;
 	private static final int M_ACHADA = 13;
 	private static final int M_SEM_LUGAR = 14;
+	private static final int M_POSTO = 15;
 	private static final AtomicLongArray CONTAGEM = new AtomicLongArray(MOTIVOS.length);
 
 	/** As caixas {x0, z0, x1, z1} (colunas) de alguma coisa de fora (as pistas de terra, as quedas) que encostam no retângulo alargado. */
@@ -263,11 +270,14 @@ public final class Industrias {
 		/** O que o distrito mexe {x0, z0, x1, z1}: o núcleo com a mistura e os acessos candidatos (com a meia largura deles). */
 		public int[] alcance() {
 			int[] a = {this.x0 - MISTURA, this.z0 - MISTURA, this.x1 + MISTURA, this.z1 + MISTURA};
+			// a mesma folga do alcance da planta (o asfalto e o talude do acesso: PlantaDaIndustria.alcance); com 6, o talude da ponta do
+			// acesso passava até 5 blocos do terreno reservado, e a cratera de fora nascia em cima dele (a revisão do M4A5, 16/10/2026)
+			int f = PlantaDaIndustria.FOLGA_DO_ACESSO;
 			for (double[] t : this.acessos) {
-				a[0] = Math.min(a[0], (int) Math.floor(Math.min(t[0], t[2])) - 6);
-				a[1] = Math.min(a[1], (int) Math.floor(Math.min(t[1], t[3])) - 6);
-				a[2] = Math.max(a[2], (int) Math.floor(Math.max(t[0], t[2])) + 6);
-				a[3] = Math.max(a[3], (int) Math.floor(Math.max(t[1], t[3])) + 6);
+				a[0] = Math.min(a[0], (int) Math.floor(Math.min(t[0], t[2])) - f);
+				a[1] = Math.min(a[1], (int) Math.floor(Math.min(t[1], t[3])) - f);
+				a[2] = Math.max(a[2], (int) Math.floor(Math.max(t[0], t[2])) + f);
+				a[3] = Math.max(a[3], (int) Math.floor(Math.max(t[1], t[3])) + f);
 			}
 			return a;
 		}
@@ -316,6 +326,7 @@ public final class Industrias {
 	private final IntBinaryOperator chao;
 	private final Caixas pistas;
 	private final Caixas quedas;
+	private final Caixas postos;
 	private final Map<Long, Optional<Sitio>> sitios = new ConcurrentHashMap<>();
 	private static final int GUARDADOS = 512;
 
@@ -325,6 +336,13 @@ public final class Industrias {
 	 */
 	public Industrias(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, IntBinaryOperator chao, Caixas pistas,
 			Caixas quedas) {
+		this(povoados, ferrovias, aeroportos, vulcoes, chao, pistas, quedas, NADA);
+	}
+
+	/** Com os prédios da beira das rodovias ('postos': as caixas deles, a PlantaDaRodovia no jogo), que o núcleo evita (LONGE_DO_POSTO). */
+	public Industrias(Povoados povoados, Ferrovias ferrovias, Aeroportos aeroportos, Ferrovias.Vulcoes vulcoes, IntBinaryOperator chao, Caixas pistas,
+			Caixas quedas, Caixas postos) {
+		this.postos = postos;
 		this.povoados = povoados;
 		this.ferrovias = ferrovias;
 		this.aeroportos = aeroportos;
@@ -967,6 +985,12 @@ public final class Industrias {
 		}
 		if (s.acessos().isEmpty()) {
 			return M_ACESSO;
+		}
+		// os postos por último: a PlantaDaRodovia das rodovias perto só é pedida para o candidato que passou em todo o resto
+		for (int[] al : this.postos.perto(n[0], n[1], n[2], n[3], LONGE_DO_POSTO)) {
+			if (distancia(n, al) < LONGE_DO_POSTO) {
+				return M_POSTO;
+			}
 		}
 		return -1;
 	}
