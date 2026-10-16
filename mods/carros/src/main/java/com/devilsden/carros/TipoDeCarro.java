@@ -383,6 +383,30 @@ public enum TipoDeCarro {
 	PECA_ESCOMBRO(new Ficha(Categoria.PECA, 64, 40).abertura(0.0F).eixos(0, 0).massa(0.4F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-32, 2, 9}, {2, 32, 11}})),
+	// --- 16/10/2026: as PEÇAS SOLTAS DOS CARROS (PECA; o pedido do dono de 06/10/2026, "rodas, pneus e peças jogados perto, portas
+	// caídas"): a roda de carro, a porta caída, o capô e o para-choque tortos, as miudezas (os cacos, o retrovisor, a calota) e os pneus
+	// empilhados do posto (lab/veiculos/peca_*.py e _peca_carro.py; as fichas, do lab/tipos_java.py). Quem as põe é o JuntoDosCarros,
+	// pelo Estacionar. Antes dos militares (a ordem dos de antes não muda; a ficha guardada lê o tipo pelo nome) ---
+	PECA_RODA_DE_CARRO(new Ficha(Categoria.PECA, 10, 4).abertura(0.0F).eixos(0, 0).massa(0.02F).portas(0).semRodas(2).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-5, 5, 10}})),
+	PECA_PORTA_DE_CARRO(new Ficha(Categoria.PECA, 16, 20).abertura(0.0F).eixos(0, 0).massa(0.03F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-8, 8, 2}})),
+	PECA_CAPO(new Ficha(Categoria.PECA, 18, 26).abertura(0.0F).eixos(0, 0).massa(0.03F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-9, -2, 1}, {-2, 3, 2}, {3, 9, 1}})),
+	PECA_PARA_CHOQUE(new Ficha(Categoria.PECA, 28, 4).abertura(0.0F).eixos(0, 0).massa(0.02F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-14, 14, 2}})),
+	PECA_MIUDEZAS(new Ficha(Categoria.PECA, 16, 16).abertura(0.0F).eixos(0, 0).massa(0.005F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cacos", "calota", "retrovisor"}, new double[] {0, 0, 0}, 0, 1, 2)
+			.perfil(new int[][] {{-8, 8, 1}, {2, 5, 2, 2}})),
+	PECA_PNEUS_EMPILHADOS(new Ficha(Categoria.PECA, 10, 11).abertura(0.0F).eixos(0, 0).massa(0.1F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"pneu_3", "pneu_4", "pneu_5"}, new double[] {0.6, 0.4, 0.2}, 0, 1, 2)
+			.perfil(new int[][] {{-5, 5, 8}, {-5, 4, 12, 0}, {-4, 5, 16, 1}, {-5, 5, 20, 2}})),
 	// --- M4A4 (15/10/2026): os VEÍCULOS MILITARES (Categoria.MILITAR, fora da rua: nenhum aparece no trânsito comum; quem os põe é o
 	// Militares, para a base e o bloqueio das etapas seguintes). Os modelos em lab/veiculos/jipe.py, caminhao_militar.py, blindado.py,
 	// helicoptero.py e caca.py (a camuflagem e o número pintado: _militar.py); as fichas, do lab/tipos_java.py. O helicóptero e o caça

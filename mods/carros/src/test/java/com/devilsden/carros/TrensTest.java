@@ -678,8 +678,9 @@ class TrensTest {
 					planos.computeIfAbsent(chave, k -> new ArrayList<>()).add(new Face(el.get("name").getAsString(), extra, plano, eixo, sentido, ret));
 				}
 			}
-			// a deriva do avião (M4A2a) é de poucas placas grandes (as peças planas, em meia escala)
-			assertTrue(pintadas > (t.aviao() ? 8 : 50), t + ": as faces pintadas (" + pintadas + ")");
+			// a deriva do avião (M4A2a) é de poucas placas grandes (as peças planas, em meia escala); as peças soltas dos carros (16/10/2026:
+			// a porta, o capô e o para-choque, de 6 e 7 cubos), 20
+			assertTrue(pintadas > (t.aviao() ? 8 : JuntoDosCarros.TIPOS.contains(t) ? 20 : 50), t + ": as faces pintadas (" + pintadas + ")");
 			List<String> brigas = new ArrayList<>();
 			for (List<Face> faces : planos.values()) {
 				for (int i = 0; i < faces.size(); i++) {

@@ -19,6 +19,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Põe os carros no mundo (M4a), chunk a chunk, depois das estradas e dos prédios (o gancho
@@ -48,6 +50,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Frota, a rotatória, as vagas, a frente dos prédios, as paleteiras) todo veículo no núcleo, num monte, no voo baixo ou na asa baixa da
  * queda, ou encostado no avião ou num jogado; o avião vai no laço dos aviões, os carros jogados depois das paleteiras e os montes de
  * meio cobrir por último. Na cidade sem a queda (e fora dela), nada muda.
+ * Desde 16/10/2026, AS PEÇAS SOLTAS (JuntoDosCarros: a roda, a porta, o capô, o para-choque e as miudezas junto dos carros, o pneu do
+ * acostamento e as pilhas de pneus dos postos), depois de todos os veículos do chunk: cada uma de um chunk só, no chão de um topo só, nas
+ * células livres. Os carros não mudam (as peças são acréscimo).
  */
 public final class Estacionar implements Estrada.DepoisDasRuinas {
 	/** Os veículos de antes do chunk (os carros e as paleteiras), já sem os que a queda na metrópole engole. */
@@ -127,8 +132,14 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		avioes = metropole.junto(avioes);
 		// os veículos do pátio dos aeroportos (o ajuste do M4A1)
 		List<NoAeroporto.NoPatio> doAeroporto = NoAeroporto.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		// as peças soltas junto dos carros, os pneus do acostamento e as pilhas dos postos (16/10/2026, JuntoDosCarros): os candidatos
+		// (a conta pura); quem entra se decide depois de todos os veículos do chunk postos (o noChunk, no fim)
+		List<JuntoDosCarros.Solta> pecasSoltas = JuntoDosCarros.candidatos(rodovias, x0, z0, carros);
+		if (!metropole.planos().isEmpty()) {
+			pecasSoltas.removeIf(p -> metropole.engole(p.primeiro()));
+		}
 		if (carros.isEmpty() && daFerrovia.isEmpty() && doMetro.isEmpty() && doAeroporto.isEmpty() && paleteiras.isEmpty() && avioes.vazio()
-				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty()) {
+				&& quedas.montes().isEmpty() && metropole.jogados().isEmpty() && metropole.montes().isEmpty() && pecasSoltas.isEmpty()) {
 			return false;
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -177,6 +188,11 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		// os carros jogados da queda na metrópole (M4A2h-d): depois do avião, como os veículos do pátio
 		for (Avioes.PecaSolta j : metropole.jogados()) {
 			fez |= colocar(level, j.carro(), Mecanismo.REPOUSO, x0, z0, pos);
+		}
+		// as peças soltas (16/10/2026, JuntoDosCarros): depois de todos os veículos do chunk, só onde o chão é um só e as células estão
+		// livres (o mundo responde: ChaoDoMundo); cada peça é de um chunk só
+		for (Carro p : JuntoDosCarros.noChunk(pecasSoltas, carros, x0, z0, new ChaoDoMundo(level, x0, z0))) {
+			fez |= colocar(level, p, Mecanismo.REPOUSO, x0, z0, pos);
 		}
 		// o chão queimado das cenas com fogo (o do acidente é da planta) e, por último, os blocos miúdos
 		fez |= queimar(level, avioes.queimar(), pos);
@@ -305,6 +321,62 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 			fez = true;
 		}
 		return fez;
+	}
+
+	/**
+	 * O CHÃO DO MUNDO para as peças soltas (JuntoDosCarros.Chao), só no chunk de (x0, z0): o topo da coluna é o do primeiro bloco de cima
+	 * para baixo que não é livre (o ar, a planta e o entulho ficam: a peça os toma), a partir de 2 acima da altura pedida e até 3 abaixo;
+	 * ele precisa ter a forma de colisão cheia no chão (de canto a canto em x e em z, do pé dele para cima: o bloco inteiro, o meio bloco),
+	 * e nunca ser de outro veículo. A célula livre da peça é só a do ar, da planta e do entulho (o cone e o cavalete do bloqueio ficam).
+	 */
+	private static final class ChaoDoMundo implements JuntoDosCarros.Chao {
+		private final WorldGenLevel level;
+		private final int x0;
+		private final int z0;
+		private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+
+		ChaoDoMundo(WorldGenLevel level, int x0, int z0) {
+			this.level = level;
+			this.x0 = x0;
+			this.z0 = z0;
+		}
+
+		@Override
+		public double topo(int bx, int bz, double perto) {
+			if (bx < this.x0 || bx > this.x0 + 15 || bz < this.z0 || bz > this.z0 + 15) {
+				return Double.NaN;
+			}
+			int base = (int) Math.floor(perto);
+			for (int y = base + 2; y >= base - 3; y--) {
+				BlockState aqui = this.level.getBlockState(this.pos.set(bx, y, bz));
+				if (livreParaPeca(aqui)) {
+					continue;
+				}
+				if (aqui.is(BlocosCarros.CARRO) || aqui.is(BlocosCarros.PARTE)) {
+					return Double.NaN;
+				}
+				VoxelShape forma = aqui.getCollisionShape(this.level, this.pos);
+				if (forma.isEmpty()) {
+					return Double.NaN;
+				}
+				AABB k = forma.bounds();
+				if (k.minX > 0.01 || k.maxX < 0.99 || k.minZ > 0.01 || k.maxZ < 0.99 || k.minY > 0.01) {
+					return Double.NaN;
+				}
+				return y + k.maxY;
+			}
+			return Double.NaN;
+		}
+
+		@Override
+		public boolean livre(int x, int y, int z) {
+			return livreParaPeca(this.level.getBlockState(this.pos.set(x, y, z)));
+		}
+	}
+
+	/** A peça solta toma o ar, a planta e o entulho (não o cone, o cavalete e a barreira do bloqueio, como o carro). */
+	private static boolean livreParaPeca(BlockState estado) {
+		return estado.isAir() || estado.canBeReplaced() || estado.is(BlocosRuinas.ENTULHO) || estado.is(BlocosRuinas.LAJE_DE_ENTULHO);
 	}
 
 	/** É um bloco da via (o trilho, o da curva, o embutido na pista, o para-choque)? A célula do meio do carro não o apaga. */
