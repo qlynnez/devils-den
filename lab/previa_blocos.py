@@ -19,6 +19,8 @@ desde as juntas em toda parte (07/10/2026), aeroporto (o mastro com a coroa de u
 caída e a abraçadeira vazia; o toco do mastro; o mastro caído com a luminária caída na ponta; a biruta caída; a luz de
 aproximação quebrada; o poste partido da cerca) e outros (o totem do metrô caído e o mastro da passagem de nível sem o
 topo; o poste da rotatória é o da rua: a cena rua).
+Desde 15/10/2026, a decoração: --mod decoracao lê os assets do devilsden_decoracao, e a cena decoracao (ou decoracao_escritorio,
+_loja, _mercado, _farmacia, _hospital, _praca) mostra cada móvel nos três estados (o inteiro, o gasto e o tombado).
 --desenho N escolhe o N-ésimo modelo da lista do blockstate (o sorteio pela posição do jogo) em todos os blocos.
 """
 import json
@@ -236,7 +238,38 @@ def cabeca(estado, facing, pendurado, x, y, z):
     return ("semaforo", {"estado": estado, "facing": facing, "pendurado": pendurado}, (x, y, z))
 
 
+# a decoração (15/10/2026; --mod decoracao): os móveis de cada ambiente, cada um nos três estados (de trás para a frente: o inteiro, o
+# gasto e o tombado), virados para o norte (a frente para quem olha de 3/4)
+AMBIENTES_DA_DECORACAO = {
+    "escritorio": ("mesa_de_escritorio", "mesa_de_baia", "cadeira_giratoria", "arquivo_de_aco", "bebedouro_de_galao", "copiadora",
+                   "vaso_de_planta_seca", "quadro_branco", "papelada"),
+    "loja": ("balcao", "balcao_com_caixa", "prateleira_de_parede", "freezer_horizontal", "geladeira_de_bebidas", "engradados", "banquinho"),
+    "mercado": ("gondola", "caixa_de_mercado", "carrinho_de_compras", "cesta", "banca_de_caixotes"),
+    "farmacia": ("prateleira_de_remedios", "balanca_de_farmacia", "cadeira_de_espera"),
+    "hospital": ("cama_hospitalar", "cadeira_de_rodas", "suporte_de_soro", "biombo", "armario_de_remedios", "carrinho_de_emergencia",
+                 "cilindro_de_oxigenio", "monitor_hospitalar"),
+    "praca": ("banco_de_praca", "lixeira_de_poste", "balanco", "escorregador", "gangorra", "mesa_de_jogos", "bebedouro_seco"),
+}
+
+
+def cena_da_decoracao(nome):
+    qual = nome.split("_", 1)[1] if "_" in nome else None
+    blocos = [b for a, lista in AMBIENTES_DA_DECORACAO.items() if qual in (None, a) for b in lista]
+    cena = []
+    for i, b in enumerate(blocos):
+        for j, estado in enumerate(("inteiro", "gasto", "tombado")):
+            props = {"estado": estado, "facing": "north"}
+            if b == "cama_hospitalar":
+                cena.append((b, {**props, "parte": "cabeceira"}, (i * 2, 0, j * 3)))
+                cena.append((b, {**props, "parte": "pes"}, (i * 2, 0, j * 3 - 1)))
+            else:
+                cena.append((b, props, (i * 2, 0, j * 3)))
+    return cena
+
+
 def cena(nome):
+    if nome.startswith("decoracao"):
+        return cena_da_decoracao(nome)
     if nome == "antes":
         # o defeito que o dono viu: o braço (POSTE deitado) no bloco vizinho e a luminária solta embaixo
         return chao(-3, 1, -1, 1) + [poste(0, y, 0) for y in range(6)] + [poste(-1, 5, 0, "x"), poste(-2, 5, 0, "x"),
@@ -299,6 +332,10 @@ def cena(nome):
 
 
 def main():
+    global ASSETS, NS
+    if arg("mod", "ruinas") == "decoracao":
+        ASSETS = os.path.join(RAIZ, "mods", "decoracao", "src", "main", "resources", "assets", "devilsden_decoracao")
+        NS = "devilsden_decoracao:"
     escala = float(arg("escala", "6"))
     nome_vista = arg("vista", "3/4")
     desenho = int(arg("desenho", "0"))

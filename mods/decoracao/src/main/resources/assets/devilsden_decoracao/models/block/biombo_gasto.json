@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/biombo",
+  "textures": {
+    "particle": "devilsden_decoracao:block/colchao_gasto",
+    "colchao": "devilsden_decoracao:block/colchao_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

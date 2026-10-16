@@ -1,0 +1,85 @@
+package com.devilsden.decoracao.bloco;
+
+import java.util.Locale;
+import java.util.Map;
+
+import com.devilsden.decoracao.Mobilia;
+import com.devilsden.ruinas.bloco.Formas;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Um MÓVEL da decoração (a 1ª leva, 15/10/2026): a FACING (para onde a frente do modelo olha) e o ESTADO (o inteiro, já velho; o gasto; o
+ * tombado, caído de frente). O formato segue a altura do móvel (Mobilia.altura) em pé e uma caixa baixa no tombado. Os modelos e as
+ * texturas saem do lab/gera_decoracao.py.
+ */
+public class BlocoMovel extends HorizontalDirectionalBlock {
+	/** O estado do móvel no mundo (a ordem é a do Mobilia.Estado). */
+	public enum EstadoDoMovel implements StringRepresentable {
+		INTEIRO, GASTO, TOMBADO;
+
+		@Override
+		public String getSerializedName() {
+			return this.name().toLowerCase(Locale.ROOT);
+		}
+
+		public static EstadoDoMovel de(Mobilia.Estado e) {
+			return values()[e.ordinal()];
+		}
+	}
+
+	public static final EnumProperty<EstadoDoMovel> ESTADO = EnumProperty.create("estado", EstadoDoMovel.class);
+	public final Mobilia mobilia;
+	private final Map<Direction, VoxelShape> emPe;
+	private final Map<Direction, VoxelShape> deitado;
+
+	public BlocoMovel(Mobilia mobilia, BlockBehaviour.Properties propriedades) {
+		super(propriedades);
+		this.mobilia = mobilia;
+		double h = Math.max(1, mobilia.altura);
+		this.emPe = Formas.nasQuatro(Block.box(1, 0, 1, 15, h, 15));
+		this.deitado = Formas.nasQuatro(Block.box(0, 0, 0, 16, Math.min(h, 8), 16));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ESTADO, EstadoDoMovel.INTEIRO));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(FACING, ESTADO);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext contexto) {
+		return this.defaultBlockState().setValue(FACING, contexto.getHorizontalDirection().getOpposite());
+	}
+
+	@Override
+	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
+		return (estado.getValue(ESTADO) == EstadoDoMovel.TOMBADO ? this.deitado : this.emPe).get(estado.getValue(FACING));
+	}
+
+	/** O estado do móvel: o rumo (0 norte, 1 leste, 2 sul, 3 oeste) e o estado. */
+	public BlockState estado(int rumo, Mobilia.Estado estado) {
+		return this.defaultBlockState().setValue(FACING, direcao(rumo)).setValue(ESTADO, EstadoDoMovel.de(estado));
+	}
+
+	public static Direction direcao(int rumo) {
+		return switch (rumo & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+	}
+}

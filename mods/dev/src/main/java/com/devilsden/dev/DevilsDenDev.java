@@ -49,6 +49,8 @@ public class DevilsDenDev implements ModInitializer {
 		// a queda de avião dentro das metrópoles (M4A2h-a, 10/10/2026): /dd metropole quedas RAIO NOME [caminho]; desde a parte e
 		// (10/10/2026), /dd metropole queda contar RAIO NOME e /dd metropole queda ir CENA INDICE VISTA DIST ALT [JEITO] [FAMILIA]
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaQuedaDaMetropole.registrar(dispatcher));
+		// a decoração (a 1ª leva, 15/10/2026): /dd decoracao ir AMBIENTE INDICE, contar RAIO NOME e vitrine
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaDecoracao.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);

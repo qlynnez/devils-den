@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/balanca_de_farmacia",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto"
+  }
+}

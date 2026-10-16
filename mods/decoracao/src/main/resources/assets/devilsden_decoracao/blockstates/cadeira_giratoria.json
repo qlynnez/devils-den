@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria"
+    },
+    "estado=inteiro,facing=east": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria",
+      "y": 90
+    },
+    "estado=inteiro,facing=south": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria",
+      "y": 180
+    },
+    "estado=inteiro,facing=west": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria",
+      "y": 270
+    },
+    "estado=gasto,facing=north": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_gasto"
+    },
+    "estado=gasto,facing=east": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_tombado"
+    },
+    "estado=tombado,facing=east": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=south": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=west": {
+      "model": "devilsden_decoracao:block/cadeira_giratoria_tombado",
+      "y": 270
+    }
+  }
+}

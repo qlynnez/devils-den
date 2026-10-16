@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/cilindro_de_oxigenio",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_verde_gasto",
+    "aco_verde": "devilsden_decoracao:block/aco_verde_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/bebedouro_seco",
+  "textures": {
+    "particle": "devilsden_decoracao:block/concreto_gasto",
+    "concreto": "devilsden_decoracao:block/concreto_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

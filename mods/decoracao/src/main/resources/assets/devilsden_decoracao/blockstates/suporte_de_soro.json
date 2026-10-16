@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": {
+      "model": "devilsden_decoracao:block/suporte_de_soro"
+    },
+    "estado=inteiro,facing=east": {
+      "model": "devilsden_decoracao:block/suporte_de_soro",
+      "y": 90
+    },
+    "estado=inteiro,facing=south": {
+      "model": "devilsden_decoracao:block/suporte_de_soro",
+      "y": 180
+    },
+    "estado=inteiro,facing=west": {
+      "model": "devilsden_decoracao:block/suporte_de_soro",
+      "y": 270
+    },
+    "estado=gasto,facing=north": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_gasto"
+    },
+    "estado=gasto,facing=east": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_tombado"
+    },
+    "estado=tombado,facing=east": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=south": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=west": {
+      "model": "devilsden_decoracao:block/suporte_de_soro_tombado",
+      "y": 270
+    }
+  }
+}

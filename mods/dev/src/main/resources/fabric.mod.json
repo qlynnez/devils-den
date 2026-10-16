@@ -25,6 +25,7 @@
 		"devilsden_nucleo": "*",
 		"devilsden_terra": "*",
 		"devilsden_ruinas": "*",
-		"devilsden_carros": "*"
+		"devilsden_carros": "*",
+		"devilsden_decoracao": "*"
 	}
 }

@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "devilsden_decoracao",
+	"version": "${version}",
+	"name": "Devils Den: Decoração",
+	"description": "Os móveis largados dentro dos prédios das cidades: escritórios, vendinhas, mercados, farmácias, hospitais e praças, tudo velho e saqueado.",
+	"authors": [
+		"Devils Den"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.devilsden.decoracao.DevilsDenDecoracao"
+		],
+		"client": [
+			"com.devilsden.decoracao.client.DevilsDenDecoracaoClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"devilsden_nucleo": "*",
+		"devilsden_terra": "*",
+		"devilsden_ruinas": "*",
+		"devilsden_carros": "*"
+	}
+}

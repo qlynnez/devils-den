@@ -11,6 +11,8 @@ dependencies {
 	clientImplementation rootProject.project(':ruinas').sourceSets.client.output
 	implementation project(path: ':carros', configuration: 'namedElements')
 	clientImplementation rootProject.project(':carros').sourceSets.client.output
+	implementation project(path: ':decoracao', configuration: 'namedElements')
+	clientImplementation rootProject.project(':decoracao').sourceSets.client.output
 }
 
 loom {
@@ -35,6 +37,10 @@ loom {
 		"devilsden_carros" {
 			sourceSet("main", ":carros")
 			sourceSet("client", ":carros")
+		}
+		"devilsden_decoracao" {
+			sourceSet("main", ":decoracao")
+			sourceSet("client", ":decoracao")
 		}
 		"devilsden_dev" {
 			sourceSet sourceSets.main

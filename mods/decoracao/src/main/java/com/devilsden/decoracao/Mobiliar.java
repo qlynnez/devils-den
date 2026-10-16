@@ -1,0 +1,133 @@
+package com.devilsden.decoracao;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import com.devilsden.carros.Avioes;
+import com.devilsden.carros.Carro;
+import com.devilsden.carros.Estacionar;
+import com.devilsden.carros.Paleteiras;
+import com.devilsden.carros.Pegada;
+import com.devilsden.carros.QuedasNaMetropole;
+import com.devilsden.decoracao.bloco.BlocoMovel;
+import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
+import com.devilsden.ruinas.cidade.Planta;
+import com.devilsden.ruinas.cidade.Predio;
+import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.estrada.Rodovias;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Põe os móveis nos interiores (a 1ª leva da decoração, 15/10/2026; o plano, seção 3.6), chunk a chunk, pelo gancho das Ruínas
+ * (Estrada.DEPOIS), como os Carros. Para cada prédio com ambiente que encosta no chunk: os móveis dele (Interiores, guardados pela semente
+ * do prédio) que caem no chunk, cada um SÓ onde o mundo tem AR (não derruba parede, entulho, baú nem pedaço de carro) e o bloco de baixo
+ * tem a face de cima firme (nada voa). Não muda o prédio: o desenho das Ruínas fica como estava.
+ *
+ * Os VEÍCULOS: a ordem dos ganchos do Fabric não é garantida (o comentário do Estrada.place), e o carro só põe um pedaço onde está livre;
+ * por isso a decoração LÊ os veículos do chunk (os de antes do Estacionar: a Frota, as vagas, a frente dos prédios, as paleteiras dos
+ * mercados; e o avião e os jogados da queda na metrópole) e desvia das células deles, venha quem vier primeiro.
+ * ⚠ Só nos chunks novos: o mundo que já existe não ganha móveis.
+ */
+public final class Mobiliar implements Estrada.DepoisDasRuinas {
+	private static final Map<Long, List<Interiores.Movel>> GUARDADOS = new ConcurrentHashMap<>();
+	private static final int GUARDADOS_MAX = 1500;
+
+	/** Esquece os móveis guardados (o mundo novo: o desenho dos prédios depende da chave da queda, que é do mundo). */
+	static void esquecer() {
+		GUARDADOS.clear();
+	}
+
+	/** Os móveis do prédio, feitos uma vez e guardados. */
+	public static List<Interiores.Movel> doPredio(Rodovias rodovias, Planta planta, Predio p) {
+		if (GUARDADOS.size() > GUARDADOS_MAX) {
+			GUARDADOS.clear();
+		}
+		List<Interiores.Movel> guardado = GUARDADOS.get(p.semente());
+		if (guardado != null) {
+			return guardado;
+		}
+		// o volume fora do computeIfAbsent (o Rodovias guarda os dele noutro mapa)
+		List<Interiores.Movel> novos = Interiores.de(p, rodovias.volume(p, planta.explosoes()));
+		GUARDADOS.putIfAbsent(p.semente(), novos);
+		return novos;
+	}
+
+	@Override
+	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
+		List<Planta> plantas = rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		Set<Long> veiculos = null;
+		boolean fez = false;
+		for (Planta planta : plantas) {
+			for (Predio p : planta.predios()) {
+				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM || !p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
+					continue;
+				}
+				for (Interiores.Movel m : doPredio(rodovias, planta, p)) {
+					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+						continue;
+					}
+					if (veiculos == null) {
+						veiculos = veiculos(rodovias, x0, z0);
+					}
+					fez |= por(level, pos, m, veiculos);
+				}
+			}
+		}
+		return fez;
+	}
+
+	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos) {
+		pos.set(m.x(), m.y(), m.z());
+		if (veiculos.contains(pos.asLong()) || !level.getBlockState(pos).isAir()) {
+			return false;
+		}
+		BlockState baixo = level.getBlockState(pos.set(m.x(), m.y() - 1, m.z()));
+		if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+			return false;
+		}
+		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
+		BlockState estado = bloco.estado(m.rumo(), m.estado());
+		if (bloco instanceof BlocoMovelDuplo) {
+			estado = estado.setValue(BlocoMovelDuplo.PARTE, m.pes() ? BlocoMovelDuplo.Parte.PES : BlocoMovelDuplo.Parte.CABECEIRA);
+		}
+		level.setBlock(pos.set(m.x(), m.y(), m.z()), estado, 2);
+		return true;
+	}
+
+	/** As células dos veículos do chunk (os de antes, já filtrados pela queda, e o avião e os jogados da queda na metrópole). */
+	static Set<Long> veiculos(Rodovias rodovias, int x0, int z0) {
+		Set<Long> celulas = new HashSet<>();
+		QuedasNaMetropole.NoChunk queda = QuedasNaMetropole.perto(rodovias, x0, z0, x0 + 15, z0 + 15);
+		Estacionar.DeAntes deAntes = Estacionar.veiculosDoChunk(rodovias, x0, z0, queda);
+		for (Carro c : deAntes.carros()) {
+			marcar(celulas, c);
+		}
+		for (Paleteiras.Paleteira p : deAntes.paleteiras()) {
+			marcar(celulas, p.carro());
+		}
+		for (Avioes.Secao s : queda.avioes().secoes()) {
+			marcar(celulas, s.carro());
+		}
+		for (Avioes.PecaSolta j : queda.avioes().pecas()) {
+			marcar(celulas, j.carro());
+		}
+		for (Avioes.PecaSolta j : queda.jogados()) {
+			marcar(celulas, j.carro());
+		}
+		return celulas;
+	}
+
+	private static void marcar(Set<Long> celulas, Carro c) {
+		for (Pegada.Celula cel : Pegada.celulas(c)) {
+			celulas.add(BlockPos.asLong(cel.x(), cel.y(), cel.z()));
+		}
+	}
+}

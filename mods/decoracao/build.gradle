@@ -1,0 +1,23 @@
+// Decoração (a 1ª leva, 15/10/2026; o plano: docs/design/estudos/expansao/decoracao.md): os móveis dos interiores das cidades (o
+// escritório, a vendinha, o mercado, a farmácia, o hospital e a praça). Nível 4: lê as Ruínas (os prédios desenhados) e os Carros (para
+// desviar dos veículos); ninguém o lê. Como funciona: docs/arquitetura/14-a-decoracao.md.
+dependencies {
+	// Entre subprojetos: namedElements (o conjunto main) + a saída do conjunto client à parte (o molde do build.gradle dos Carros).
+	implementation project(path: ':nucleo', configuration: 'namedElements')
+	clientImplementation rootProject.project(':nucleo').sourceSets.client.output
+	implementation project(path: ':terra', configuration: 'namedElements')
+	clientImplementation rootProject.project(':terra').sourceSets.client.output
+	implementation project(path: ':ruinas', configuration: 'namedElements')
+	clientImplementation rootProject.project(':ruinas').sourceSets.client.output
+	implementation project(path: ':carros', configuration: 'namedElements')
+	clientImplementation rootProject.project(':carros').sourceSets.client.output
+}
+
+loom {
+	mods {
+		"devilsden_decoracao" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}

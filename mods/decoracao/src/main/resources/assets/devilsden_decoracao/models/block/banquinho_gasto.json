@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/banquinho",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

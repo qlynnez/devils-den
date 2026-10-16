@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/vaso_de_planta_seca",
+  "textures": {
+    "particle": "devilsden_decoracao:block/concreto_escuro_gasto",
+    "concreto_escuro": "devilsden_decoracao:block/concreto_escuro_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "planta_seca": "devilsden_decoracao:block/planta_seca_gasto"
+  }
+}
