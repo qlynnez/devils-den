@@ -7,6 +7,7 @@ import java.util.Set;
 import com.devilsden.carros.bloco.BlocoMiudo;
 import com.devilsden.carros.bloco.CarroBlockEntity;
 import com.devilsden.carros.bloco.ParteDoCarro;
+import com.devilsden.ruinas.BlocosDaPolicia;
 import com.devilsden.ruinas.BlocosDoAeroporto;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.cidade.Planta;
@@ -312,8 +313,13 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				|| estado.is(BlocosRuinas.PARA_CHOQUE);
 	}
 
-	/** Dá para pôr um pedaço do carro aqui? (ar, planta, entulho ou a laje de entulho) */
+	/**
+	 * Dá para pôr um pedaço do carro aqui? (ar, planta, entulho ou a laje de entulho; desde a revisão do M4A3, 16/10/2026, também o cone, o
+	 * cavalete e a barreira do bloqueio policial: o NoBloqueioTest mediu 6 de 778 peças dentro de uma viatura ou de um carro da fila, que
+	 * ficavam atravessando a lataria; agora o pedaço do carro toma o lugar delas)
+	 */
 	private static boolean livre(BlockState estado) {
-		return estado.isAir() || estado.canBeReplaced() || estado.is(BlocosRuinas.ENTULHO) || estado.is(BlocosRuinas.LAJE_DE_ENTULHO);
+		return estado.isAir() || estado.canBeReplaced() || estado.is(BlocosRuinas.ENTULHO) || estado.is(BlocosRuinas.LAJE_DE_ENTULHO)
+				|| estado.is(BlocosDaPolicia.CONE) || estado.is(BlocosDaPolicia.CAVALETE) || estado.is(BlocosDaPolicia.BARREIRA);
 	}
 }

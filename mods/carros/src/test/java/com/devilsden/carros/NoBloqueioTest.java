@@ -52,6 +52,9 @@ class NoBloqueioTest {
 		int postas = 0;
 		int fila = 0;
 		int batidas = 0;
+		int pecas = 0;
+		int pecasDentro = 0;
+		int foraDaPista = 0;
 		for (int i = 0; i < 16; i++) {
 			Povoado m = new Povoado(Povoados.Tipo.METROPOLE, 5000 + (i % 7) * 3000, -3000 + (i % 5) * 2500, 380 + (i * 37) % 141, 31_000 + i * 97L);
 			Greide g = terreno();
@@ -73,6 +76,27 @@ class NoBloqueioTest {
 					assertTrue(Frota.folgaDasRodas(c, b.t(), g, d) <= Frota.FOLGA_TOLERAVEL + 1e-6, "a viatura no ar: " + c);
 					fila += c.tipo() != TipoDeCarro.POLICIA ? 1 : 0;
 					batidas += c.tipo() == TipoDeCarro.POLICIA && c.amassado() != 0 ? 1 : 0;
+					// a revisão do M4A3 (16/10/2026): o veículo fica na pista (nenhuma coluna dele em cima do canteiro da avenida nem passando
+					// do meio-fio para a calçada; meia coluna de folga)
+					boolean fora = false;
+					double meia = b.t().via().meiaPista;
+					for (long k : minhas) {
+						int cx = (int) (k >> 32);
+						int cz = (int) k;
+						double lado = Math.abs(Povoados.posicao(b.t(), cx + 0.5, cz + 0.5).lado());
+						fora |= lado > meia + 0.5 || b.t().via() == Povoados.Via.AVENIDA && lado < 1.0;
+					}
+					foraDaPista += fora ? 1 : 0;
+				}
+				// a revisão do M4A3 (16/10/2026): as peças do bloqueio dentro de um veículo dele (o deslize da Frota.naPista e o giro tiram o
+				// carro um pouco do lugar do plano). O Estacionar.livre deixa o pedaço do carro tomar o lugar da peça (antes ela ficava
+				// atravessando a lataria); aqui, a medida e a trava de que são poucas
+				for (Sinalizacao.Bloco k : b.blocos()) {
+					long chave = ((long) k.x() << 32) ^ (k.z() & 0xFFFFFFFFL);
+					if (ocupadas.contains(chave)) {
+						pecasDentro++;
+					}
+					pecas++;
 				}
 				// a Frota da rua, com as reservas do mobiliário e as dos bloqueios: nenhum carro em cima das viaturas
 				Trecho t = b.t();
@@ -86,6 +110,10 @@ class NoBloqueioTest {
 			}
 		}
 		System.out.printf("[medida] veículos dos bloqueios: %d de %d planejados (fila %d, viaturas amassadas %d)%n", postas, planejadas, fila, batidas);
+		System.out.printf("[medida] peças dos bloqueios dentro de um veículo: %d de %d%n", pecasDentro, pecas);
+		System.out.printf("[medida] veículos dos bloqueios com alguma coluna fora da pista (o canteiro, a calçada): %d de %d%n", foraDaPista, postas);
+		assertEquals(0, foraDaPista, "veículo do bloqueio no canteiro ou na calçada");
+		assertTrue(pecasDentro <= 0.02 * pecas, "muitas peças do bloqueio dentro das viaturas ou da fila: " + pecasDentro + " de " + pecas);
 		assertTrue(postas >= 0.6 * planejadas, "poucos veículos assentaram: " + postas + " de " + planejadas);
 	}
 

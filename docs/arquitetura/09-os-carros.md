@@ -106,7 +106,9 @@ em [[08-cidades-e-estradas]]).
   a batida com os amassados de frente) e os carros da fila (o hatch, o sedã, a picape, a van). O que encostaria num anterior ou não
   assenta fica sem. As reservas dos bloqueios entram na Frota da rua (`Rodovias.reservasDosBloqueios`, somadas às do mobiliário no
   `Frota.daEstrada` e no `NaFrente`): o carro sorteado ali é descartado, o sorteio não muda. No `Estacionar`, o `NoBloqueio.perto` e o
-  `NoPresidio.doPredio` entram nas listas de antes (passam pelo filtro único da queda).
+  `NoPresidio.doPredio` entram nas listas de antes (passam pelo filtro único da queda). Desde a revisão de 16/10/2026, o `Estacionar.livre`
+  deixa o pedaço do carro tomar o lugar do cone, do cavalete e da barreira (o deslize da `Frota.naPista` tira o veículo um pouco do lugar
+  do plano, e a peça ficava atravessando a lataria).
 
 ### O batido no poste (NoPoste; o pedido do dono de 07/10/2026)
 "Insira veículos batidos nos postes como detalhe adicional." Cada poste de luz batido (o estado novo do
@@ -898,7 +900,9 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 
 ### Na conta (NoBloqueioTest, 16/10/2026, o M4A3)
 - **Os bloqueios** (16 metrópoles sintéticas): 164 de 179 veículos planejados no mundo (92%; 40 da fila), nenhum par na mesma coluna,
-  todos com a folga das rodas até 0,2; nenhum carro da Frota da rua encosta neles.
+  todos com a folga das rodas até 0,2; nenhum carro da Frota da rua encosta neles. Desde a revisão (16/10/2026): nenhum veículo com uma
+  coluna no canteiro da avenida nem passando do meio-fio (0 de 164); 6 de 778 peças (cone, cavalete, barreira) caem numa coluna de um
+  veículo do próprio bloqueio (a trava: até 2%), e no mundo o pedaço do carro fica no lugar delas (`Estacionar.livre`).
 - **O pátio do presídio** (24 metrópoles, 9 presídios): o ônibus de presos em 7 (com as grades sempre), 38 viaturas, todos dentro do
   pátio. A pintura comum nunca liga as grades; a de presídio, sempre (500 sorteios).
 

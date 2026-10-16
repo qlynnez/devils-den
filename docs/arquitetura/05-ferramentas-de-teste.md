@@ -429,14 +429,15 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     piso), os objetos por estado, as placas e as faixas das bocas, os carros do anel e os acessos do metrô da praça; e os
     totais (os centros por tipo, as placas, as faixas, os carros, os acessos).
 - A polícia e os presídios (desde o M4A3, 16/10/2026, em IrNaPolicia; ver [[08-cidades-e-estradas]] e [[09-os-carros]]):
-  - `/dd presidio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo presídio mais perto (nas metrópoles a até 9.000 blocos e, sem achar,
-    a até 20.000; faz as plantas que faltam). VISTA: quina (a diagonal da quina da frente, olhando o meio), fora (da rua, olhando a
+  - `/dd presidio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo presídio mais perto (nas metrópoles a até 20.000 blocos, da mais perto
+    para a mais longe; desde a revisão de 16/10/2026, só faz a planta das que o dado deu com presídio e para quando já achou o
+    bastante: antes, fazia todas as plantas a até 9.000 blocos, minutos parado). VISTA: quina (a diagonal da quina da frente, olhando o meio), fora (da rua, olhando a
     portaria), dentro (no meio do pátio dos veículos, olhando os pavilhões), fundo (atrás do muro do fundo) e cima. ALT acima do piso.
     O `/dd ir_predio presidio ...` de sempre também acha o tipo;
   - `/dd presidio contar RAIO NOME`: as metrópoles a até RAIO blocos com e sem presídio, e de cada presídio o lote, a frente, os
     andares, o estado, os veículos do pátio por tipo e se a cidade tem a queda (`saida/NOME/presidio_contagem.json`);
-  - `/dd bloqueio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo bloqueio policial mais perto (nas vilas e metrópoles a até 6.000
-    blocos e, sem achar, a até 16.000). VISTA: frente (ao longo da rua, de quem chega), lado (da calçada), diagonal e cima. O chat diz o
+  - `/dd bloqueio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo bloqueio policial mais perto (nas vilas e metrópoles a até 16.000
+    blocos, da cidade mais perto para a mais longe, parando quando já há o bastante; a revisão de 16/10/2026). VISTA: frente (ao longo da rua, de quem chega), lado (da calçada), diagonal e cima. O chat diz o
     arranjo, a via, as peças, os veículos planejados e os que couberam, e se é o da fachada do presídio;
   - `/dd bloqueio contar RAIO NOME`: os bloqueios das cidades a até RAIO blocos (`saida/NOME/bloqueio_contagem.json`): por bloqueio, a
     via, o arranjo, as peças (os caídos à parte), as viaturas e a fila no mundo; os totais e as recusas (os motivos dos lugares que não

@@ -109,17 +109,19 @@ final class IrNaPolicia {
 		int altura = IntegerArgumentType.getInteger(ctx, "altura");
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
+		// a revisão (16/10/2026): só pede a planta (segundos cada) das metrópoles que o dado deu com presídio, da mais perto para a mais
+		// longe, e para quando já achou o bastante (antes, todas as plantas a até 9.000 e depois a até 20.000 blocos: minutos parado)
 		List<Predio> achados = new ArrayList<>();
-		for (int busca : new int[] {9000, 20000}) {
-			achados.clear();
-			for (Povoado m : cidades(rodovias, px, pz, busca, true)) {
-				Predio p = rodovias.plantaDaMetropole(m).presidio();
-				if (p != null) {
-					achados.add(p);
-				}
-			}
-			if (achados.size() > indice) {
+		for (Povoado m : cidades(rodovias, px, pz, 20000, true)) {
+			if (achados.size() > indice + 2) {
 				break;
+			}
+			if (!PlantaDaMetropole.temPresidio(rodovias.povoados(), m)) {
+				continue;
+			}
+			Predio p = rodovias.plantaDaMetropole(m).presidio();
+			if (p != null) {
+				achados.add(p);
 			}
 		}
 		achados.sort((a, b) -> Double.compare(Math.hypot((a.x0() + a.x1()) / 2.0 - px, (a.z0() + a.z1()) / 2.0 - pz),
@@ -221,9 +223,16 @@ final class IrNaPolicia {
 	}
 
 	// ============================================================================================= o bloqueio
-	private static List<Bloqueio> bloqueios(Rodovias rodovias, int px, int pz, int raio) {
+	/**
+	 * Os bloqueios das cidades a até 'raio', do mais perto ao mais longe. A revisão (16/10/2026): as cidades vão da mais perto para a mais
+	 * longe e a conta para quando já há 'bastam' bloqueios (cada metrópole custa segundos: antes, todas as plantas a até 6.000 blocos).
+	 */
+	private static List<Bloqueio> bloqueios(Rodovias rodovias, int px, int pz, int raio, int bastam) {
 		List<Bloqueio> lista = new ArrayList<>();
 		for (Povoado c : cidades(rodovias, px, pz, raio, false)) {
+			if (lista.size() >= bastam) {
+				break;
+			}
 			lista.addAll(rodovias.bloqueios(c).lista());
 		}
 		lista.sort((a, b) -> Double.compare(Math.hypot(a.x() - px, a.z() - pz), Math.hypot(b.x() - px, b.z() - pz)));
@@ -239,10 +248,7 @@ final class IrNaPolicia {
 		int altura = IntegerArgumentType.getInteger(ctx, "altura");
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		List<Bloqueio> achados = bloqueios(rodovias, px, pz, 6000);
-		if (achados.size() <= indice) {
-			achados = bloqueios(rodovias, px, pz, 16000);
-		}
+		List<Bloqueio> achados = bloqueios(rodovias, px, pz, 16000, indice + 3);
 		if (achados.size() <= indice) {
 			ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados.size() + " bloqueios a até 16000 blocos"));
 			return 0;

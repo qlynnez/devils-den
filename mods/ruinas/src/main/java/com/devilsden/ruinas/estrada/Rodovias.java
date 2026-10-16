@@ -252,7 +252,6 @@ public final class Rodovias {
 		return POR_MUNDO.containsKey(level);
 	}
 
-	/** As regras da queda de avião dentro das metrópoles deste mundo (M4A2h: a chave "todas" lida do mundo). */
 	/**
 	 * O mundo SEM O M4A3 (o presídio e os bloqueios policiais desligados): só as provas dos hashes de antes (o FrotaSemAQuedaTest, o
 	 * QuedaNaMetropoleTest), que mostram que tirando o M4A3 a conta volta a ser a de antes. Chamar antes de qualquer planta.
@@ -262,6 +261,7 @@ public final class Rodovias {
 		return this;
 	}
 
+	/** As regras da queda de avião dentro das metrópoles deste mundo (M4A2h: a chave "todas" lida do mundo). */
 	public QuedaNaMetropole.Regras regrasDaQueda() {
 		return this.regrasDaQueda;
 	}
