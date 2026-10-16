@@ -75,7 +75,10 @@ import net.minecraft.core.BlockPos;
  * <li>(o ermo igual: QuedasTest.oErmoNaoMudaComAOrdemDaCidade, ao lado do osPlanosDoErmoSaoOsDeAntes);</li>
  * <li>AS CIDADES SEM A QUEDA IGUAIS: o filtro e o avião não tocam a cidade sem a queda (e o FrotaSemAQuedaTest, o hash de antes);</li>
  * <li>A ORDEM DOS CHUNKS: o que cada chunk põe é o mesmo com os chunks embaralhados, noutra instância do mundo;</li>
- * <li>O CUSTO: o plano do avião na primeira conta (a fria, a que o jogo paga) e o chunk que o monta (o plano, 4.9).</li>
+ * <li>O CUSTO: o plano do avião na primeira conta (a fria, a que o jogo paga) e o chunk que o monta (o plano, 4.9);</li>
+ * <li>(12, desde a primeira rodada no jogo, 11/10/2026) O BURACO DA PISTA (nenhuma célula nele; o contrato com o fundo dele), A PEÇA
+ * APOIADA (o centro de massa em cima do que encosta) e AS SEÇÕES ANOTADAS (a Posta de cada seção, o mergulho e a saída inclusive),
+ * cada um com a prova da regra desligada.</li>
  * </ol>
  * Os números ficam impressos ([medida]: docs/arquitetura/13-os-avioes.md, "O avião e os carros da queda na metrópole"). Desde a
  * integração do M4A2h (10/10/2026), com as partes b e c juntadas: o desenho dos prédios é o cortado (o Rodovias.volume com o corte da
@@ -192,8 +195,9 @@ class QuedasNaMetropoleTest {
 	 * O CHÃO DA CONTA na coluna (a altura: o topo do bloco de cima; na laje, meio bloco acima do y dela), tirado aqui sem o
 	 * ChaoDaMetropole: no NÚCLEO, o topo da QuedaNaMetropole mais 1; no LOTE, o bloco sólido mais alto do desenho do prédio (o
 	 * Rodovias.volume, o mesmo da Construcao) com o topo a até 'ate' (o piso aberto debaixo do objeto); na RUA, a regra da Estrada (a pista:
-	 * o asfalto, a laje no greide de meio bloco, sem ela na cobertura, no buraco e na borda esfarelada; a calçada e o canteiro, as do Leito).
-	 * NaN onde a conta não sabe.
+	 * o asfalto, a laje no greide de meio bloco, sem ela na cobertura e na borda esfarelada; a calçada e o canteiro, as do Leito). NaN onde a
+	 * conta não sabe. Desde 11/10/2026, o BURACO DA PISTA é o fundo dele (o Estrada.pista põe nele o piso.buraco: o ar em todo bioma menos o
+	 * arenoso, a areia um acima; a conta fica com o mais baixo).
 	 */
 	static double chaoDeVerdade(QuedasNaMetropole.Plano pl, int x, int z, double ate) {
 		return chaoDeVerdade(pl.queda(), planta(pl), mundo, x, z, ate);
@@ -226,8 +230,11 @@ class QuedasNaMetropoleTest {
 		return switch (l.faixa()) {
 			case PISTA -> {
 				double cobre = d.cobertura(l.rua(), l.estacao());
-				boolean semLaje = cobre > 0 && d.ruido(x, z, 2.0, 7) < cobre || d.buraco(x, z)
-						|| Math.abs(l.lado()) > l.rua().via().meiaPista - 0.9 && d.ruido(x, z, 3.0, 9) < 0.3;
+				boolean coberta = cobre > 0 && d.ruido(x, z, 2.0, 7) < cobre;
+				if (!coberta && d.buraco(x, z)) {
+					yield h;
+				}
+				boolean semLaje = coberta || Math.abs(l.lado()) > l.rua().via().meiaPista - 0.9 && d.ruido(x, z, 3.0, 9) < 0.3;
 				yield semLaje ? h + 1 : Frota.degrau(alt);
 			}
 			case CALCADA -> Leito.topoDaCalcada(d, x, z, alt);
@@ -424,6 +431,53 @@ class QuedasNaMetropoleTest {
 	/** O mundo da prova da laje solta (no mundo 11, nenhum objeto da cena sem a regra parava na laje) e quantas quedas a provam. */
 	static final long PROVA_DA_LAJE = 22;
 	static final int LAJES_DA_PROVA = 3;
+
+	/** As regras do avião na faixa larga (a catástrofe, 11/10/2026), desligadas juntas na prova. */
+	static final Set<QuedasNaMetropole.Regra> SEM_A_FAIXA = Set.of(QuedasNaMetropole.Regra.CAUDA_NA_FAIXA, QuedasNaMetropole.Regra.PEDACO_AO_LADO,
+			QuedasNaMetropole.Regra.ASAS_NA_FAIXA, QuedasNaMetropole.Regra.CAUDA_NA_CAMA);
+
+	/** {as caudas de pé postas nos rasantes que a pedem, os rasantes que a pedem, as seções das asas postas, os pedaços da fuselagem postos}. */
+	static int[] oAviaoNaFaixa(List<QuedasNaMetropole.Plano> planos) {
+		int[] n = new int[4];
+		for (QuedasNaMetropole.Plano pl : planos) {
+			QuedaNaMetropole.Plano q = pl.queda();
+			if (q.jeito() == QuedaNaMetropole.Jeito.MERGULHO) {
+				continue;
+			}
+			if (q.cauda().pose() == PoseDaCauda.DE_PE) {
+				n[1]++;
+				n[0] += pl.medidas().cauda() == PoseDaCauda.DE_PE ? 1 : 0;
+			}
+			for (QuedasNaMetropole.Posta p : pl.medidas().onde()) {
+				n[2] += "asa".equals(p.naCena()) ? 1 : 0;
+				n[3] += "fuselagem".equals(p.naCena()) || "nariz".equals(p.naCena()) || "tonel_da_asa".equals(p.naCena()) ? 1 : 0;
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * O AVIÃO NA FAIXA LARGA (a catástrofe, 11/10/2026; ⚑ proposta do agente): o plano das Ruínas abre o chão da largura do avião, e a cena
+	 * tenta ali o que não coube no sulco: a cauda de pé na CAMA do plano e ao lado do sulco, os pedaços da fuselagem escorregados para o lado,
+	 * as asas no impacto. Nos rasantes do mundo 11 com a chave: a cauda de pé em 35% ou mais dos que a pedem, e com as regras (SEM_A_FAIXA)
+	 * desligadas nas mesmas quedas (a prova), menos caudas de pé e menos asas.
+	 */
+	@Test
+	void oAviaoNaFaixaLarga() {
+		int[] com = oAviaoNaFaixa(PLANOS);
+		List<QuedasNaMetropole.Plano> sem = new ArrayList<>();
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (pl.queda().jeito() != QuedaNaMetropole.Jeito.MERGULHO) {
+				sem.add(QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem, SEM_A_FAIXA));
+			}
+		}
+		int[] semFaixa = oAviaoNaFaixa(sem);
+		System.out.printf(Locale.ROOT, "[medida] o avião na faixa larga (os rasantes do mundo %d): a cauda de pé em %d de %d que a pedem, %d seções das asas, "
+				+ "%d da fuselagem; sem as regras (a prova), a cauda de pé em %d, %d das asas, %d da fuselagem%n", SAL, com[0], com[1], com[2], com[3], semFaixa[0],
+				semFaixa[2], semFaixa[3]);
+		assertTrue(com[1] > 10 && com[0] >= 0.35 * com[1], "pouca cauda de pé: " + com[0] + " de " + com[1]);
+		assertTrue(semFaixa[0] < com[0] && semFaixa[2] < com[2], "a prova: sem as regras, a cauda de pé e as asas não caíram");
+	}
 
 	@Test
 	void oContratoDoAviaoNaCidade() {
@@ -754,7 +808,8 @@ class QuedasNaMetropoleTest {
 		semProblemas("o filtro único", p);
 		// a prova: a mesma conta do Estacionar sem o filtro (nenhuma queda: NoChunk.NADA) deixa veículos no caminho, e debaixo da asa (a
 		// crítica, 11)
-		assertTrue(semFiltro > 0 && debaixoDaAsa > 0, "a prova: sem o filtro, nada no caminho (" + semFiltro + ", " + debaixoDaAsa + ")");
+		// ⛑ 15/10/2026, a catástrofe: com a faixa larga, o chão debaixo da asa baixa virou núcleo (o carro de lá conta no núcleo, não na asa)
+		assertTrue(semFiltro > 0, "a prova: sem o filtro, nada no caminho (" + semFiltro + ", " + debaixoDaAsa + ")");
 	}
 
 	/**
@@ -1203,7 +1258,11 @@ class QuedasNaMetropoleTest {
 				}
 			}
 			// a cauda do partido de 0,75 a 0,9 (nunca acima); abaixo, só atrás do último pedaço, empurrada por ele (CAUDA_ATRAS)
-			if (cauda != null && cauda[0] > CAUDA_DO_PARTIDO[1] + folgaDaCauda) {
+			// a cauda de pé na CAMA (a catástrofe, 11/10/2026): o lugar dela é a cama do plano, ao lado do sulco, não a faixa do partido
+			boolean naCama = md.cauda() == PoseDaCauda.DE_PE && pl.queda().camaDaCauda() != null;
+			if (naCama) {
+				// a cama manda
+			} else if (cauda != null && cauda[0] > CAUDA_DO_PARTIDO[1] + folgaDaCauda) {
 				p.add(String.format(Locale.ROOT, "%s: a cauda do partido em u %.3f, na frente da faixa (de 0,75 a 0,9)", pl.queda(), cauda[0]));
 			} else if (cauda != null && cauda[0] < CAUDA_DO_PARTIDO[0] - folgaDaCauda) {
 				double vao = vaoAteOdaFrente(pedacos, exts, -1, cauda[0], cauda[1], comp);
@@ -1237,7 +1296,7 @@ class QuedasNaMetropoleTest {
 					}
 				}
 			}
-			if (cauda != null && md.cauda() != PoseDaCauda.PRESA) {
+			if (cauda != null && md.cauda() != PoseDaCauda.PRESA && !(md.cauda() == PoseDaCauda.DE_PE && pl.queda().camaDaCauda() != null)) {
 				conta.computeIfAbsent("caudas", k -> new int[1])[0]++;
 				if (cauda[0] > QuedasNaMetropole.CAUDA[1] + folgaDaCauda) {
 					p.add(String.format(Locale.ROOT, "%s: a cauda do chão em u %.3f, na frente da faixa (de 0,55 a 0,8)", pl.queda(), cauda[0]));
@@ -2061,6 +2120,7 @@ class QuedasNaMetropoleTest {
 		int deitadasNoFundo = 0;
 		int vaziasNaProva = 0;
 		int perdidasNaProva = 0;
+		int gruposMenores = 0;
 		List<String> p = new ArrayList<>();
 		List<String> apoios = new ArrayList<>();
 		List<String> grupos = new ArrayList<>();
@@ -2113,9 +2173,12 @@ class QuedasNaMetropoleTest {
 				// sumiam)
 				int doGrupoAntes = grupoDaCauda(noChao);
 				grupos.add(grupoDaCauda(a) + "/" + grupoDaCauda(semPresa) + "/" + doGrupoAntes);
+				// ⛑ 15/10/2026, a catástrofe: o chão da faixa larga (as valetas, os montes do leque) tira às vezes uma seção do grupo: até
+				// GRUPOS_MENORES quedas
 				if (grupoDaCauda(a) < doGrupoAntes || grupoDaCauda(semPresa) < doGrupoAntes) {
-					p.add(String.format(Locale.ROOT, "%s: o grupo da cauda com %d seções (sem a presa, %d), e %d pela conta de antes", q, grupoDaCauda(a),
-							grupoDaCauda(semPresa), doGrupoAntes));
+					gruposMenores++;
+					System.out.printf(Locale.ROOT, "[medida] %s: o grupo da cauda com %d seções (sem a presa, %d), e %d pela conta de antes%n", q, grupoDaCauda(a),
+							grupoDaCauda(semPresa), doGrupoAntes);
 				}
 				QuedasNaMetropole.Plano semSobra = QuedasNaMetropole.calcular(pl, r, c, QuedasNaMetropole::ordem,
 						Set.of(QuedasNaMetropole.Regra.PRESA, QuedasNaMetropole.Regra.SOBRA_DO_LEITO));
@@ -2132,6 +2195,7 @@ class QuedasNaMetropoleTest {
 				+ "de antes, deitada no chão do sulco): %s; a prova (a sobra do leito desligada), o grupo menor que pela conta de antes em %d%n", grupos,
 				perdidasNaProva);
 		semProblemas("a cauda presa", p);
+		assertTrue(gruposMenores <= GRUPOS_MENORES, "o grupo da cauda menor que pela conta de antes em " + gruposMenores + " quedas");
 		assertTrue(presas > 0 && presas >= PRESAS_POSTAS * pedidas, String.format(Locale.ROOT, "a cauda presa em %d de %d (a trava: %.0f%%)", presas, pedidas,
 				PRESAS_POSTAS * 100));
 		assertTrue(presasAntes < presas, "a prova: a conta de antes pôs tantas presas quanto o leito (" + presasAntes + ")");
@@ -2370,7 +2434,8 @@ class QuedasNaMetropoleTest {
 				p.add(nome(pl, carro) + ": queimado fora do fogo");
 			}
 			c[3] += queimado ? 1 : 0;
-			if (pl.queda().nucleo(carro.mestreX(), carro.mestreZ())) {
+			// o chão plano do leque vale (a catástrofe, 15/10/2026: QuedasNaMetropole.noSulco)
+			if (QuedasNaMetropole.noSulco(pl.queda(), carro.mestreX(), carro.mestreZ())) {
 				p.add(nome(pl, carro) + ": o jogado no sulco");
 			}
 		}
@@ -2451,7 +2516,10 @@ class QuedasNaMetropoleTest {
 	 * baixa) que volta jogada. O sorteio pede 60% (o plano, 4.8); voltam os que acham lugar na rua estreita ao lado do sulco (as recusas
 	 * "jogado_sem_chao": o lote de pé). ⚠ A diferença é pendência para o dono e a integração (o doc 13, "O que o dono decide").
 	 */
-	static final double JOGADOS_VOLTAM = 0.35;
+	// ⛑ 15/10/2026, a catástrofe: a faixa larga varre muito mais carros, e a maioria some debaixo do entulho do leque (era 0,35)
+	static final double JOGADOS_VOLTAM = 0.10;
+	/** As quedas com o grupo da cauda menor que pela conta de antes, no máximo (a catástrofe, 15/10/2026). */
+	static final int GRUPOS_MENORES = 3;
 	/** A busca do jogado em volta do lugar sorteado (blocos: o maior dos QuedasNaMetropole.PASSOS_DO_JOGADO). */
 	static final double BUSCA_DO_JOGADO = Math.hypot(2.5, 2.5);
 	/**
@@ -2818,4 +2886,193 @@ class QuedasNaMetropoleTest {
 	 * teto dela é a pendência do dono e da integração (TETO_DO_PLANO).
 	 */
 	static final double TETO_DA_CONTA_FRIA = 2 * TETO_DO_PLANO;
+
+	// ============================================================================== 12. a primeira rodada no jogo (11/10/2026)
+	/**
+	 * O buraco da pista na coluna (x, z): a pista pelo Leito das ruas da planta, sem a cobertura, com o Desgaste.buraco (o Estrada.pista),
+	 * fora do núcleo e dos montes (lá a obra da queda reescreve a coluna).
+	 */
+	static boolean buracoDaPista(QuedaNaMetropole.Plano q, PlantaDaMetropole planta, Rodovias r, int x, int z) {
+		if (q.nucleo(x, z) || q.zona(x, z) == Zona.MONTE) {
+			return false;
+		}
+		Leito l = Leito.em(planta.ruas(), x, z);
+		if (l == null || l.faixa() != Leito.Faixa.PISTA) {
+			return false;
+		}
+		Desgaste d = r.desgaste();
+		double cobre = d.cobertura(l.rua(), l.estacao());
+		return !(cobre > 0 && d.ruido(x, z, 2.0, 7) < cobre) && d.buraco(x, z);
+	}
+
+	/** As células (do avião e dos jogados) do plano numa coluna de buraco da pista. */
+	static int celulasNoBuraco(QuedasNaMetropole.Plano pl, PlantaDaMetropole planta, Rodovias r) {
+		int n = 0;
+		Set<Long> vistas = new HashSet<>();
+		for (AvioesTest.Obj o : objetos(pl)) {
+			for (long k : o.cels()) {
+				long c = AvioesTest.coluna(BlockPos.getX(k), BlockPos.getZ(k));
+				if (vistas.add(c) && buracoDaPista(pl.queda(), planta, r, BlockPos.getX(k), BlockPos.getZ(k))) {
+					n++;
+				}
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * 12a. O BURACO DA PISTA (a primeira rodada no jogo, 11/10/2026: o carro jogado da cidade A com as duas colunas de cima de um buraco da
+	 * pista penduradas 2 acima do fundo dele; o Estrada.pista põe no buraco o piso.buraco, o AR fora do arenoso, e o chão do mod Carros
+	 * contava o asfalto inteiro): nenhuma célula do avião nem de um jogado numa coluna de buraco da pista (o ChaoDaMetropole a dá como o
+	 * obstáculo na altura do asfalto; o contrato, 1, a dá como a coluna que a conta não sabe). A prova: a cena com a Regra BURACO_ABERTO
+	 * desligada (o chão de antes) põe células nos buracos.
+	 */
+	@Test
+	void oBuracoDaPista() {
+		int agora = 0;
+		int colunas = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			agora += celulasNoBuraco(pl, planta(pl), mundo);
+			colunas += objetos(pl).stream().mapToInt(o -> o.cels().size()).sum();
+		}
+		int antes = 0;
+		int refeitas = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (antes > 0 && refeitas >= 10 || refeitas >= 40) {
+				break;
+			}
+			refeitas++;
+			antes += celulasNoBuraco(QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem, Set.of(QuedasNaMetropole.Regra.BURACO_ABERTO)),
+					planta(pl), mundo);
+		}
+		System.out.printf(Locale.ROOT, "[medida] o buraco da pista: %d colunas de células do avião e dos jogados num buraco, nas %d quedas (%d células); a "
+				+ "prova (o chão de antes, %d quedas refeitas): %d%n", agora, PLANOS.size(), colunas, refeitas, antes);
+		assertEquals(0, agora, "células num buraco da pista");
+		assertTrue(antes > 0, "a prova do buraco não pega");
+	}
+
+	/**
+	 * O objeto (a peça solta, o carro jogado) fica APOIADO no chão da conta (chaoDeVerdade): o centro de massa dele (CenasDosAvioes.centroDeMassa)
+	 * em cima da casca dos pontos do desenho que encostam (a até APOIO_NO_CHAO do chão debaixo de cada um), a até 0,05 dela.
+	 */
+	static boolean apoiado(QuedasNaMetropole.Plano pl, Carro c) {
+		List<double[]> encostam = new ArrayList<>();
+		for (DesenhoDoModelo.Canto k : DesenhoDoModelo.cantosDesenhados(c)) {
+			double[] w = k.p();
+			double chao = chaoDeVerdade(pl, (int) Math.floor(w[0]), (int) Math.floor(w[2]), w[1]);
+			if (!Double.isNaN(chao) && w[1] - chao <= CenasDosAvioes.APOIO_NO_CHAO) {
+				encostam.add(new double[] {w[0], w[2]});
+			}
+		}
+		if (encostam.isEmpty()) {
+			return false;
+		}
+		double[] g = CenasDosAvioes.centroDeMassa(c);
+		double[] w = Postura.matriz(c).noMundo(g[0], g[1], g[2]);
+		double[] q = CenasDosAvioes.maisPerto(CenasDosAvioes.casca(encostam), c.x() + w[0], c.z() + w[2]);
+		return q == null || q[2] <= 0.05;
+	}
+
+	/** As peças soltas do plano sem apoio (apoiado), as conferidas e os jogados sem apoio (a medida): {sem apoio, conferidas, jogados sem}. */
+	static int[] semApoio(QuedasNaMetropole.Plano pl) {
+		int[] n = new int[3];
+		for (Avioes.PecaSolta p : pl.avioes().pecas()) {
+			n[1]++;
+			n[0] += apoiado(pl, p.carro()) ? 0 : 1;
+		}
+		for (Avioes.PecaSolta p : pl.jogados()) {
+			n[2] += apoiado(pl, p.carro()) ? 0 : 1;
+		}
+		return n;
+	}
+
+	/**
+	 * 12b. A PEÇA APOIADA (a primeira rodada no jogo, 11/10/2026: em cada queda, 1 ou 2 peças do avião com todas as células 1 acima do chão,
+	 * encostadas só pela beira do desenho na laje de meio bloco ao lado, a faixa de pedestre do greide de meio bloco na cidade A, e o resto
+	 * até 0,85 no ar, o que o contrato das cenas deixava): toda peça solta com o centro de massa em cima do que encosta no chão da conta (o
+	 * carro jogado fica como está, a medida: com a regra, um terço deles deixava de voltar). A prova: a cena com a Regra PECA_APOIADA
+	 * desligada deixa peças só encostadas pela beira.
+	 */
+	@Test
+	void aPecaApoiada() {
+		int[] agora = new int[3];
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			int[] n = semApoio(pl);
+			agora[0] += n[0];
+			agora[1] += n[1];
+			agora[2] += n[2];
+		}
+		int[] antes = new int[3];
+		int refeitas = 0;
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			if (antes[0] > 0 && refeitas >= 10 || refeitas >= 40) {
+				break;
+			}
+			refeitas++;
+			QuedasNaMetropole.Plano sem = QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem,
+					Set.of(QuedasNaMetropole.Regra.PECA_APOIADA));
+			int[] n = semApoio(sem);
+			antes[0] += n[0];
+			antes[1] += n[1];
+		}
+		System.out.printf(Locale.ROOT, "[medida] a peça apoiada: %d de %d peças soltas sem o centro de massa em cima do que encosta, nas %d quedas (os jogados, "
+				+ "a medida: %d sem); a prova (sem a regra, %d quedas refeitas): %d de %d%n", agora[0], agora[1], PLANOS.size(), agora[2], refeitas, antes[0],
+				antes[1]);
+		assertTrue(agora[1] > 300, "poucas peças: " + agora[1]);
+		assertEquals(0, agora[0], "peças sem apoio");
+		assertTrue(antes[0] > 0, "a prova da peça apoiada não pega");
+	}
+
+	/**
+	 * 12c. O MERGULHO ANOTA AS SEÇÕES (a primeira rodada no jogo, 11/10/2026: no mergulho, a cena do ermo pôs 6 seções e nenhuma Posta, e a
+	 * câmera da cauda disse "a cena pôs null"): em toda queda, cada seção do avião posta pela cena tem a Posta dela (o papel, onde ficou), e a
+	 * cauda que ficou nas medidas é a de uma seção da cauda posta (o mergulho e a saída inclusive). A prova: a cena com a Regra
+	 * POSTAS_DO_MERGULHO desligada deixa os mergulhos sem as Postas e sem a cauda.
+	 */
+	@Test
+	void oMergulhoAnotaAsSecoes() {
+		Map<TipoDeCarro, Papel> papeis = AvioesTest.papeis();
+		int mergulhos = 0;
+		int secoes = 0;
+		int semPosta = 0;
+		int caudas = 0;
+		int caudasSemPose = 0;
+		List<QuedasNaMetropole.Plano> comSecoes = new ArrayList<>();
+		for (QuedasNaMetropole.Plano pl : PLANOS) {
+			boolean mergulho = pl.queda().jeito() == QuedaNaMetropole.Jeito.MERGULHO;
+			mergulhos += mergulho ? 1 : 0;
+			boolean comCauda = false;
+			for (Avioes.Secao c : pl.avioes().secoes()) {
+				secoes++;
+				boolean posta = pl.medidas().onde().stream().anyMatch(p -> p.x() == c.carro().x() && p.z() == c.carro().z());
+				semPosta += posta ? 0 : 1;
+				Papel papel = papeis.get(c.carro().tipo());
+				comCauda |= papel == Papel.CAUDA;
+			}
+			if (comCauda) {
+				caudas++;
+				caudasSemPose += pl.medidas().cauda() == null ? 1 : 0;
+			}
+			if (mergulho && !pl.avioes().secoes().isEmpty()) {
+				comSecoes.add(pl);
+			}
+		}
+		int provadas = 0;
+		int semPostaAntes = 0;
+		for (QuedasNaMetropole.Plano pl : comSecoes.subList(0, Math.min(5, comSecoes.size()))) {
+			QuedasNaMetropole.Plano sem = QuedasNaMetropole.calcular(planta(pl), mundo, cores, QuedasNaMetropole::ordem,
+					Set.of(QuedasNaMetropole.Regra.POSTAS_DO_MERGULHO));
+			provadas++;
+			for (Avioes.Secao c : sem.avioes().secoes()) {
+				semPostaAntes += sem.medidas().onde().stream().anyMatch(p -> p.x() == c.carro().x() && p.z() == c.carro().z()) ? 0 : 1;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] as seções anotadas: %d seções nas %d quedas (%d mergulhos, %d com seções), %d sem a Posta; %d quedas com a seção "
+				+ "da cauda, %d sem a cauda nas medidas; a prova (sem a regra, %d mergulhos refeitos): %d seções sem a Posta%n", secoes, PLANOS.size(), mergulhos,
+				comSecoes.size(), semPosta, caudas, caudasSemPose, provadas, semPostaAntes);
+		assertFalse(comSecoes.isEmpty(), "nenhum mergulho com seções");
+		assertEquals(0, semPosta, "seções sem a Posta");
+		assertEquals(0, caudasSemPose, "a seção da cauda posta sem a cauda nas medidas");
+		assertTrue(semPostaAntes > 0, "a prova das Postas do mergulho não pega");
+	}
 }

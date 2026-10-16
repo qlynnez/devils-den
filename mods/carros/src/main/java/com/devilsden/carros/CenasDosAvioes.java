@@ -1150,7 +1150,8 @@ final class CenasDosAvioes {
 	/**
 	 * Uma PEÇA no chão em (x, z): a pose dela (o rumo, a rolagem: Postura assenta), apoiada pelas amostras da caixa (a base de cada uma
 	 * pelo corte da colisão: a mais alta encosta, o vão até VAO_DA_PECA), o chão de quem encosta firme, e a coluna do meio com a célula
-	 * (desliza até meio bloco). Entra no lote se cabe. 'chaoFixo': o chão dado (a peça em cima do avião), ou NaN.
+	 * (desliza até meio bloco). Entra no lote se cabe. 'chaoFixo': o chão dado (a peça em cima do avião), ou NaN. Na queda na metrópole
+	 * (Mesa.pecaApoiada, 11/10/2026), também o centro de massa em cima do que encosta (apoiadaNoChao).
 	 */
 	static boolean peca(Mesa m, Lote l, TipoDeCarro t, double x, double z, float rumo, float rol, int rodas, int extras, int cor, int ferrugem,
 			long semente, Contexto ctx, double chaoFixo) {
@@ -1171,6 +1172,12 @@ final class CenasDosAvioes {
 				continue;
 			}
 			if (!Pegada.temMeio(posta)) {
+				continue;
+			}
+			if (m.pecaApoiada && Double.isNaN(chaoFixo) && !apoiadaNoChao(m, posta, ctx)) {
+				// a peça encostada só na beira de um degrau (a laje de meio bloco, o greide), com o centro de massa no ar: até VAO_DA_PECA
+				// acima do de baixo (a queda na metrópole: Mesa.pecaApoiada)
+				m.recusa("peca_sem_apoio_no_chao");
 				continue;
 			}
 			int ini = l.tamanho();

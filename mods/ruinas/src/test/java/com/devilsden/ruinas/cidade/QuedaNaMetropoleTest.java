@@ -112,8 +112,10 @@ class QuedaNaMetropoleTest {
 	 * ⛑ 10/10/2026, a integração do M4A2h (era 0x81597FAAD8C3BE7CL): a tabela da FaixaDoAviao pelo desenho (a deriva do jato médio, o
 	 * comprimento do jato largo até a ponta da deriva, onde cada lâmina e o tonel da asa ficam atrás do nariz por variante, o grupo da cauda),
 	 * a silhueta pela nota (de frente, com a deriva debaixo do telhado), o centro do fogo atrás do nariz e o leito da cauda presa.
+	 * ⛑ 11 e 15/10/2026, a catástrofe (era 0x3DCEB016F0A3AD67L): a faixa larga (o impacto, a asa no deslize, o leque largo de beira em onda e
+	 * ponta em arco), o fogo espalhado, o degradê forte, a asa que arranca e a cama da cauda de pé.
 	 */
-	static final long HASH_DOS_PLANOS = 0x3DCEB016F0A3AD67L;
+	static final long HASH_DOS_PLANOS = 0x1670BCC282AA849EL;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};
@@ -709,12 +711,21 @@ class QuedaNaMetropoleTest {
 						break;
 					}
 				}
-				if (q.jeito() == Jeito.MERGULHO) {
-					for (int[] t : c.tuneis) {
-						if (aoRetangulo(x, z, t) < QuedaNaMetropole.CRATERA_DO_METRO) {
-							p.add("CRATERA_LONGE_DO_METRO: a cratera em " + x + "," + z);
-							break;
-						}
+				// a cratera (o núcleo de antes do mergulho: a cratera e a beira dela); o chão da faixa larga (a catástrofe, 11/10/2026: a marca
+				// do leque) não é cratera, mas também não cava perto de um túnel (nenhuma valeta a CRATERA_DO_METRO dele)
+				QuedaNaMetropole.Marca mk = q.marca(x, z);
+				boolean daFaixa = mk != null && mk.leque();
+				for (int[] t : c.tuneis) {
+					if (aoRetangulo(x, z, t) >= QuedaNaMetropole.CRATERA_DO_METRO) {
+						continue;
+					}
+					if (q.jeito() == Jeito.MERGULHO && !daFaixa) {
+						p.add("CRATERA_LONGE_DO_METRO: a cratera em " + x + "," + z);
+						break;
+					}
+					if (daFaixa && mk.delta() < 0) {
+						p.add("CRATERA_LONGE_DO_METRO: a valeta da faixa larga em " + x + "," + z);
+						break;
 					}
 				}
 			}
@@ -1630,12 +1641,12 @@ class QuedaNaMetropoleTest {
 		System.out.printf(Locale.ROOT, "[medida] o degradê (o dono): os prédios trocados por queda %s; a razão do estado novo/antigo: os golpeados %.2f, os "
 				+ "vizinhos a até 1/3 do bairro %.2f, de 1/3 a 2/3 %.2f, de 2/3 ao bairro %.2f; mudados além do bairro: %d%n", resumo(trocados), media[0], media[1],
 				media[2], media[3], foraMudados);
-		assertTrue(media[0] >= QuedaNaMetropole.TOCADO[0] - 0.05 && media[0] <= QuedaNaMetropole.TOCADO[1] + 0.05, "os golpeados: " + media[0]);
+		assertTrue(media[0] >= QuedaNaMetropole.TOCADO_FORTE[0] - 0.05 && media[0] <= QuedaNaMetropole.TOCADO_FORTE[1] + 0.05, "os golpeados: " + media[0]);
 		assertTrue(media[1] < media[2] && media[2] < media[3] && media[3] < 1, "o degradê não diminui com a distância: " + java.util.Arrays.toString(media));
 		assertEquals(0, foraMudados, "prédios mudados além do bairro");
 		// a planta troca as fichas: o estado novo está na lista da planta (todos os leitores seguem juntos); cada razão na faixa da regra (o
-		// tocado × 0,5 a 0,8; o vizinho × de 0,6 a 0,8 subindo até 1 pelo smoothstep da distância); e todo prédio a até metade do bairro da
-		// beira do deslize (a conta daqui: T a D menos a meia envergadura) mudou
+		// DEGRADÊ FORTE, a catástrofe, 11/10/2026: o tocado × 0,3 a 0,6; o vizinho × de 0,4 a 0,65 subindo até 1 pelo smoothstep da distância,
+		// até 1,3 vez o bairro); e todo prédio a até metade do bairro da beira do deslize (a conta daqui: T a D menos a meia envergadura) mudou
 		int conferidos = 0;
 		int foraDaRegra = 0;
 		int perdidos = 0;
@@ -1647,9 +1658,9 @@ class QuedaNaMetropoleTest {
 					conferidos++;
 					double razao = t[1] / t[0];
 					double sm = QuedaNaMetropole.smooth(t[3]);
-					boolean dentro = t[2] > 0.5 ? razao >= QuedaNaMetropole.TOCADO[0] - 1e-9 && razao <= QuedaNaMetropole.TOCADO[1] + 1e-9
-							: razao >= QuedaNaMetropole.VIZINHO[0] + (1 - QuedaNaMetropole.VIZINHO[0]) * sm - 1e-9
-									&& razao <= QuedaNaMetropole.VIZINHO[1] + (1 - QuedaNaMetropole.VIZINHO[1]) * sm + 1e-9;
+					boolean dentro = t[2] > 0.5 ? razao >= QuedaNaMetropole.TOCADO_FORTE[0] - 1e-9 && razao <= QuedaNaMetropole.TOCADO_FORTE[1] + 1e-9
+							: razao >= QuedaNaMetropole.VIZINHO_FORTE[0] + (1 - QuedaNaMetropole.VIZINHO_FORTE[0]) * sm - 1e-9
+									&& razao <= QuedaNaMetropole.VIZINHO_FORTE[1] + (1 - QuedaNaMetropole.VIZINHO_FORTE[1]) * sm + 1e-9;
 					foraDaRegra += dentro || t[1] <= QuedaNaMetropole.ESTADO_MINIMO + 1e-9 ? 0 : 1;
 				} else if (q.jeito() != Jeito.MERGULHO && p.tipo() != Predio.Tipo.ROTATORIA && p.estado() > 0.06) {
 					double[] tt = q.toque();
@@ -1669,6 +1680,17 @@ class QuedaNaMetropoleTest {
 		Resumo r = RESUMOS.get(0);
 		Plano sem = plano(MUNDOS.get(r.sal()), r.m(), Regras.PADRAO.comTodas(true).sem(Regra.DEGRADE));
 		assertTrue(sem.estadosTrocados().isEmpty());
+		// a prova do forte: com a DEGRADE_FORTE desligada (o degradê de antes, o tocado × 0,5 a 0,8), algum tocado das primeiras quedas fica
+		// acima do teto do forte (0,6)
+		int acimaDoForte = 0;
+		for (Resumo rr : RESUMOS.subList(0, 10)) {
+			Plano fraco = plano(MUNDOS.get(rr.sal()), rr.m(), Regras.PADRAO.comTodas(true).sem(Regra.DEGRADE_FORTE));
+			for (double[] t : fraco.estadosTrocados().values()) {
+				acimaDoForte += t[2] > 0.5 && t[1] / t[0] > QuedaNaMetropole.TOCADO_FORTE[1] + 1e-9 ? 1 : 0;
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova do degradê forte (o de antes, 10 quedas): %d tocados acima do teto do forte%n", acimaDoForte);
+		assertTrue(acimaDoForte > 0, "a prova do degradê forte não pega");
 	}
 
 	// ======================================================================================= a silhueta do dono (a resposta 3)
@@ -1799,6 +1821,179 @@ class QuedaNaMetropoleTest {
 	 * não chega mais à frente), ou em T (o deslize mais curto que isso). A prova: as mesmas quedas com a regra desligada (o sorteio de 0,8 a
 	 * 0,95 de T a S, sem saber do avião) põem o centro na frente do que o tonel alcança.
 	 */
+	// ======================================================================================= a catástrofe (11/10/2026)
+	/**
+	 * A LARGURA DO CHÃO DESTRUÍDO de uma queda (rasante), ao longo do deslize, a cada 2 blocos de T a S: na reta de través, até 90 de cada
+	 * lado, as colunas do núcleo, de monte ou da zona do arrasado de um lote (o chão que a queda reescreve ou deixa sem prédio). {a mediana no
+	 * impacto (de T a meia envergadura depois), a mediana no deslize, o desvio sobre a média (a largura constante da estrada de terra dá
+	 * perto de 0), a média do último quarto sobre a do segundo (o leque)}; null no mergulho ou no deslize curto.
+	 */
+	static double[] larguraDestruida(Plano q) {
+		if (q.jeito() == Jeito.MERGULHO || q.sParada() - q.sToque() < 24) {
+			return null;
+		}
+		double[] t = q.toque();
+		double[] f = q.rumoDoDeslize();
+		double comp = q.sParada() - q.sToque();
+		double meia = q.variante().meiaEnvergadura();
+		List<Double> todas = new ArrayList<>();
+		List<Double> noImpacto = new ArrayList<>();
+		for (double a = 0; a <= comp; a += 2) {
+			int n = 0;
+			for (double l = -90; l <= 90; l += 1) {
+				int x = (int) Math.floor(t[0] + f[0] * a - f[1] * l);
+				int z = (int) Math.floor(t[2] + f[1] * a + f[0] * l);
+				Zona zo = q.zona(x, z);
+				n += zo == Zona.NUCLEO || zo == Zona.MONTE || q.noArrasado(x, z) ? 1 : 0;
+			}
+			todas.add((double) n);
+			if (a <= meia / 2) {
+				noImpacto.add((double) n);
+			}
+		}
+		double media = 0;
+		for (double v : todas) {
+			media += v;
+		}
+		media /= todas.size();
+		double var = 0;
+		for (double v : todas) {
+			var += (v - media) * (v - media);
+		}
+		int quarto = Math.max(1, todas.size() / 4);
+		double segundo = 0;
+		double ultimo = 0;
+		for (int i = 0; i < quarto; i++) {
+			segundo += todas.get(Math.min(todas.size() - 1, quarto + i));
+			ultimo += todas.get(todas.size() - 1 - i);
+		}
+		List<Double> a = new ArrayList<>(todas);
+		a.sort(null);
+		noImpacto.sort(null);
+		return new double[] {noImpacto.get(noImpacto.size() / 2), a.get(a.size() / 2), Math.sqrt(var / todas.size()) / Math.max(1, media),
+				ultimo / Math.max(1, segundo)};
+	}
+
+	/** As colunas no fogo (noFogo) da extensão da queda; 0 sem fogo. */
+	static long noFogo(Plano q) {
+		if (!q.fogo().tem()) {
+			return 0;
+		}
+		int[] e = q.extensao();
+		long n = 0;
+		for (int x = e[0]; x <= e[2]; x++) {
+			for (int z = e[1]; z <= e[3]; z++) {
+				n += q.noFogo(x, z) ? 1 : 0;
+			}
+		}
+		return n;
+	}
+
+	/**
+	 * A CATÁSTROFE (11/10/2026; a primeira rodada no jogo: de cima, a queda lia como uma estrada de terra estreita, reta e de largura
+	 * constante, e quase nenhum prédio destruído de verdade; ⚑ as propostas do agente, docs/arquitetura/08-cidades-e-estradas.md, "A
+	 * catástrofe"). Cada medida com a prova pela produção (a regra desligada nas mesmas quedas):
+	 * 1. O ARRASADO: os prédios arrasados (D) por queda, na mediana das 609, e nas 40 primeiras sem a FAIXA_LARGA (a prova: menos);
+	 * 2. A FAIXA DA LARGURA DO AVIÃO: nos rasantes guardados, a largura do chão destruído no impacto, na mediana, de 1,5 vez a meia envergadura
+	 *    ou mais (o avião inteiro bate: a fuselagem e as duas asas); a largura não é constante (o desvio sobre a média de 0,1 ou mais em toda
+	 *    queda); o leque (o último quarto do deslize mais largo que o segundo, na mediana). A prova: sem a FAIXA_LARGA, a largura do impacto
+	 *    abaixo da meia envergadura;
+	 * 3. O FOGO ESPALHADO: as colunas no fogo, nas quedas guardadas com fogo, mais que o círculo de antes (a prova: FOGO_ESPALHADO desligada);
+	 * 4. A CAMA DA CAUDA DE PÉ: nos rasantes guardados com a cauda de pé, a cama em metade ou mais; toda coluna dela do núcleo no nível dela
+	 *    (o degrau de até 2 no lugar dela) e sem laje solta; a prova: CAMA_DA_CAUDA desligada, nenhuma.
+	 */
+	@Test
+	void aCatastrofe() {
+		// 1. o arrasado por queda
+		List<Double> arrasados = new ArrayList<>();
+		for (Leve v : leves()) {
+			arrasados.add((double) v.classes().getOrDefault("D", 0));
+		}
+		arrasados.sort(null);
+		double medianaD = arrasados.get(arrasados.size() / 2);
+		List<Double> arrasadosSem = new ArrayList<>();
+		List<Double> impactoSem = new ArrayList<>();
+		List<Double> fogoSem = new ArrayList<>();
+		List<Double> fogoCom = new ArrayList<>();
+		int camasSem = 0;
+		for (Plano q : planosGuardados()) {
+			Plano sem = plano(MUNDOS.get(salDe(q)), q.metropole(), Regras.PADRAO.comTodas(true).sem(Regra.FAIXA_LARGA, Regra.FOGO_ESPALHADO,
+					Regra.CAMA_DA_CAUDA));
+			arrasadosSem.add((double) classes(sem).getOrDefault("D", 0));
+			double[] ls = larguraDestruida(sem);
+			if (ls != null) {
+				impactoSem.add(ls[0] / sem.variante().meiaEnvergadura());
+			}
+			if (q.fogo().tem()) {
+				fogoCom.add((double) noFogo(q));
+				fogoSem.add((double) noFogo(sem));
+			}
+			camasSem += sem.camaDaCauda() != null ? 1 : 0;
+		}
+		arrasadosSem.sort(null);
+		// 2. a largura
+		List<Double> impacto = new ArrayList<>();
+		List<Double> variacao = new ArrayList<>();
+		List<Double> leque = new ArrayList<>();
+		List<Double> deslize = new ArrayList<>();
+		int camas = 0;
+		int dePe = 0;
+		int camaRuim = 0;
+		for (Plano q : planosGuardados()) {
+			double[] l = larguraDestruida(q);
+			if (l != null) {
+				impacto.add(l[0] / q.variante().meiaEnvergadura());
+				deslize.add(l[1]);
+				variacao.add(l[2]);
+				leque.add(l[3]);
+			}
+			if (q.jeito() != Jeito.MERGULHO && q.cauda().pose() == PoseDaCauda.DE_PE) {
+				dePe++;
+				double[] cama = q.camaDaCauda();
+				if (cama != null) {
+					camas++;
+					int r = (int) Math.ceil(Math.sqrt(cama[4] * cama[4] + cama[5] * cama[5])) + 1;
+					for (int x = (int) Math.floor(cama[0]) - r; x <= (int) Math.floor(cama[0]) + r; x++) {
+						for (int z = (int) Math.floor(cama[1]) - r; z <= (int) Math.floor(cama[1]) + r; z++) {
+							double dx = x + 0.5 - cama[0];
+							double dz = z + 0.5 - cama[1];
+							boolean dentro = Math.abs(dx * cama[2] + dz * cama[3]) <= cama[4] && Math.abs(-dx * cama[3] + dz * cama[2]) <= cama[5];
+							if (!dentro || !q.nucleo(x, z)) {
+								continue;
+							}
+							int d = q.topo(x, z) - (int) cama[6];
+							int deltaDaBase = (int) cama[6] - q.base(x, z);
+							boolean noNivel = d == 0 || Math.abs(deltaDaBase) > 2 && Math.abs(d) == Math.abs(deltaDaBase) - 2;
+							camaRuim += !noNivel || q.lajeSolta(x, z) ? 1 : 0;
+						}
+					}
+				}
+			}
+		}
+		Collections.sort(impacto);
+		Collections.sort(impactoSem);
+		Collections.sort(variacao);
+		Collections.sort(leque);
+		Collections.sort(deslize);
+		Collections.sort(fogoCom);
+		Collections.sort(fogoSem);
+		System.out.printf(Locale.ROOT, "[medida] a catástrofe: o arrasado (D) por queda, mediana %.0f nas %d (sem a faixa larga, nas %d guardadas, %.0f); a "
+				+ "largura do chão destruído no impacto sobre a meia envergadura, %s (sem a faixa larga, %s); no deslize, %s; a variação (o desvio "
+				+ "sobre a média), %s; o leque (o último quarto sobre o segundo), %s; as colunas no fogo, %s (sem as chamas, %s); a cama da cauda em %d "
+				+ "de %d rasantes com a cauda de pé (sem a regra, %d), %d colunas dela fora do nível ou com laje%n", medianaD, arrasados.size(),
+				arrasadosSem.size(), arrasadosSem.get(arrasadosSem.size() / 2), resumo(impacto), resumo(impactoSem), resumo(deslize), resumo(variacao),
+				resumo(leque), resumo(fogoCom), resumo(fogoSem), camas, dePe, camasSem, camaRuim);
+		assertTrue(medianaD >= 2 * arrasadosSem.get(arrasadosSem.size() / 2) && medianaD >= 6, "pouco arrasado: " + medianaD);
+		assertTrue(impacto.get(impacto.size() / 2) >= 1.5, "o impacto estreito: " + resumo(impacto));
+		assertTrue(impactoSem.get(impactoSem.size() / 2) < 1.0, "a prova da largura do impacto não pega: " + resumo(impactoSem));
+		assertTrue(variacao.get(0) >= 0.1, "a largura constante (a estrada de terra) em alguma queda: " + resumo(variacao));
+		assertTrue(leque.get(leque.size() / 2) > 1.0, "o leque não abre: " + resumo(leque));
+		assertTrue(fogoCom.get(fogoCom.size() / 2) > 1.3 * fogoSem.get(fogoSem.size() / 2), "o fogo não se espalhou: " + resumo(fogoCom));
+		assertTrue(camas >= dePe / 2 && dePe > 0, "pouca cama da cauda: " + camas + " de " + dePe);
+		assertEquals(0, camaRuim, "a cama da cauda fora do nível ou com laje");
+		assertEquals(0, camasSem, "a prova: a cama sem a regra");
+	}
+
 	@Test
 	void oFogoAtrasDoNariz() {
 		int n = 0;
@@ -1902,6 +2097,7 @@ class QuedaNaMetropoleTest {
 		}
 		// a laje: nas quedas guardadas, cada coluna do núcleo com ela, pela conta daqui (o Leito pelas ruas da planta inteira)
 		int lajes = 0;
+		int lajesDaFaixa = 0;
 		int beirasNaPista = 0;
 		int lajesSemRegra = 0;
 		int quedasDaLaje = 0;
@@ -1919,12 +2115,19 @@ class QuedaNaMetropoleTest {
 							continue;
 						}
 						com.devilsden.ruinas.estrada.Leito l = com.devilsden.ruinas.estrada.Leito.em(ruas, x, z);
-						boolean naPista = mk.beira() && mk.rua() && !mk.revirada() && mk.delta() == 0 && !mk.queimado() && l != null
+						// a pista limpa: o asfalto rachado (sem a terra, a valeta, o morrinho e o queimado); a laje da beira (o núcleo de antes) e a do
+						// chão da faixa larga (a catástrofe, 11/10/2026: o asfalto arrancado em placas, nos riscos da pista), cada uma na sua conta
+						boolean pistaLimpa = mk.rua() && !mk.revirada() && mk.delta() == 0 && !mk.queimado() && l != null
 								&& l.faixa() == com.devilsden.ruinas.estrada.Leito.Faixa.PISTA;
+						boolean naPista = !mk.leque() && mk.beira() && pistaLimpa;
 						beirasNaPista += naPista ? 1 : 0;
 						if (q.lajeSolta(x, z)) {
-							lajes++;
-							if (!naPista) {
+							if (mk.leque()) {
+								lajesDaFaixa++;
+							} else {
+								lajes++;
+							}
+							if (mk.leque() ? !pistaLimpa : !naPista) {
 								p.add(String.format(Locale.ROOT, "%s: a laje solta em (%d, %d) fora da pista da beira (%s, %s)", q, x, z, mk, l == null ? null : l.faixa()));
 							}
 						}
@@ -1940,8 +2143,9 @@ class QuedaNaMetropoleTest {
 		}
 		System.out.printf(Locale.ROOT, "[medida] o leito da cauda presa no plano: a presa por família, %s os prédios %s; a prova (sem a regra, %d quedas de cauda "
 				+ "deitada ou presa refeitas), %d presas, %d com o leito%n", s, predios, refeitas, presasSemRegra, comLeitoSemRegra);
-		System.out.printf(Locale.ROOT, "[medida] a laje solta no plano (%d quedas): %d colunas de %d da beira na pista (%.1f%%); a prova (sem a regra), %d%n",
-				Math.min(PROVAS_DA_LAJE, quedasDaLaje), lajes, beirasNaPista, 100.0 * lajes / Math.max(1, beirasNaPista), lajesSemRegra);
+		System.out.printf(Locale.ROOT, "[medida] a laje solta no plano (%d quedas): %d colunas de %d da beira na pista (%.1f%%) e %d do chão da faixa larga, "
+				+ "todas na pista limpa; a prova (sem a regra), %d%n", Math.min(PROVAS_DA_LAJE, quedasDaLaje), lajes, beirasNaPista,
+				100.0 * lajes / Math.max(1, beirasNaPista), lajesDaFaixa, lajesSemRegra);
 		assertTrue(p.isEmpty(), "o leito e a laje do plano: " + p.subList(0, Math.min(10, p.size())));
 		assertTrue(predios.size() > 0, "nenhuma cauda presa com o leito");
 		assertEquals(0, comLeitoSemRegra, "a prova: o leito sem a regra");

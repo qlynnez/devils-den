@@ -1,7 +1,7 @@
 ---
 title: O chão do mundo — o mod Terra (tipo de mundo, sem água, relevo, biomas, blocos, líquidos, árvores mortas)
-atualizado: 10/10/2026
-cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
+atualizado: 11/10/2026
+cobre: mods/terra (DevilsDenTerra, BlocosTerra, ArvoreMorta, Cratera, EspinhoDeRocha, TerrenoReservado, os pacotes fluido e vulcao, os mixins MundoEstavel, SemMobsComuns, GarrafaNaoPotavel, NetherDesligado e ServidorSemNether, os JSON de data/ e assets/), lab/gera_terra.py, lab/gera_texturas.py e lab/analisa_biomas.py
 ---
 
 # O chão do mundo (mod Terra)
@@ -212,6 +212,20 @@ o respiradouro e a bomba usam a textura do bloco de magma do jogo, pelo nome.
   que são do M5.
 - **EspinhoDeRocha:** 1 a 3 placas finas e inclinadas para o mesmo lado (a mesma "colisão"), de 5 a
   10 blocos, de rocha destruída, pedra e tufo, com lama na base.
+- **O terreno reservado** (`TerrenoReservado`, desde 11/10/2026): a cratera (até 13 blocos da origem)
+  e o espinho (até 14, `EspinhoDeRocha.ALCANCE`) passam para os chunks vizinhos, e o vizinho pode
+  já estar pronto, com a obra do último passo feita; a feature escreve nele pelo heightmap da
+  geração, congelado no chão de antes da obra, e o escombro fica voando
+  ([[../aprendizados/a-feature-do-vizinho-escreve-no-chao-de-antes]]). Antes do primeiro bloco,
+  cada uma pergunta às reservas com o alcance inteiro, e a que encosta não nasce (nunca meia
+  cratera). Quem reserva é o mod de fora, por um gancho (a Terra não depende de ninguém): as Ruínas
+  reservam o chão aplainado das metrópoles (o círculo mais 17: `Rodovias.chaoDeMetropoleEncosta`;
+  [[08-cidades-e-estradas]]). Medido no mundo salvo da primeira rodada da queda na metrópole (a
+  cidade A, 11/10/2026): 177 blocos do escombro voando a até 8 acima do chão na faixa em volta da
+  queda, e os pendurados dos prédios golpeados eram dele. O teste é o `TerrenoReservadoTest`
+  (das Ruínas: a reserva é o chão aplainado inteiro; as duas perguntam antes de escrever, pelo
+  fonte). ⚑ Proposta do agente: só a metrópole por enquanto (as vilas, as rodovias e os aeroportos,
+  a medir).
 
 ### As árvores mortas e o "nenhum mob comum"
 - **ArvoreMorta:** tronco de 4 a 8 blocos, às vezes torto, com galhos secos e nenhuma folha; um

@@ -171,9 +171,17 @@ public final class Rodovias {
 	 * passam aqui).
 	 */
 	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm, boolean quedaEmTodaMetropole) {
+		this(povoados, chao, vulcoes, estilosEm, QuedaNaMetropole.Regras.PADRAO.comTodas(quedaEmTodaMetropole));
+	}
+
+	/**
+	 * Com as REGRAS da queda na metrópole dadas (só as provas dos testes: as regras desligadas do plano, para a cidade inteira, os desenhos
+	 * dos prédios e o mod Carros seguirem juntos; a catástrofe, 11/10/2026). O jogo passa pelo de cima (as regras de sempre, com a chave).
+	 */
+	public Rodovias(Povoados povoados, Greide.Chao chao, Ferrovias.Vulcoes vulcoes, EstilosEm estilosEm, QuedaNaMetropole.Regras regras) {
 		this.povoados = povoados;
 		this.estilosEm = estilosEm;
-		this.regrasDaQueda = QuedaNaMetropole.Regras.PADRAO.comTodas(quedaEmTodaMetropole);
+		this.regrasDaQueda = regras;
 		this.greide = new Greide((x, z) -> {
 			long inicio = System.nanoTime();
 			int y = chao.em(x, z);
@@ -472,6 +480,15 @@ public final class Rodovias {
 			perto.add(this.plantaDaMetropole(metro));
 		}
 		return perto;
+	}
+
+	/**
+	 * O retângulo [x0, x1] × [z0, z1] encosta no CHÃO APLAINADO de alguma metrópole (o círculo dela mais PlantaDaMetropole.FORA_DO_CHAO: onde
+	 * a Terraplenagem mexe, mais 1: ela mede do meio da coluna, e o encosta, do canto)? Só os povoados, sem a planta (barato): o
+	 * TerrenoReservado da Terra pergunta em cada cratera e cada espinho do leito seco (11/10/2026).
+	 */
+	public boolean chaoDeMetropoleEncosta(int x0, int z0, int x1, int z1) {
+		return !this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, PlantaDaMetropole.FORA_DO_CHAO + 1).isEmpty();
 	}
 
 	/** O círculo do povoado, alargado de 'folga', encosta no retângulo? */

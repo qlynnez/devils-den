@@ -19,7 +19,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * destruída, e alguns pedaços soltos em volta. NÃO são as crateras das bombas (mod Crateras, M5):
  * estas são cicatrizes menores do terreno.
  *
- * Tudo cabe a até 13 blocos da origem: dentro do limite que uma feature pode mexer.
+ * Tudo cabe a até 13 blocos da origem: dentro do limite que uma feature pode mexer. Por isso ela passa para os chunks vizinhos, e a
+ * que encosta no TERRENO RESERVADO (o chão aplainado das metrópoles: TerrenoReservado) não nasce, inteira (11/10/2026).
  */
 public class Cratera extends Feature<NoneFeatureConfiguration> {
 	public Cratera(Codec<NoneFeatureConfiguration> codec) {
@@ -33,6 +34,11 @@ public class Cratera extends Feature<NoneFeatureConfiguration> {
 		RandomSource sorte = ctx.random();
 		int raio = 4 + sorte.nextInt(6);
 		int fundo = 2 + sorte.nextInt(3);
+		// a cratera inteira (a tigela, a borda e os pedaços em volta: até raio + 4) longe do terreno reservado, senão nenhum bloco dela (o
+		// vizinho já pronto ficaria com o escombro voando no chão de antes: TerrenoReservado)
+		if (TerrenoReservado.reservado(level, centro.getX() - raio - 4, centro.getZ() - raio - 4, centro.getX() + raio + 4, centro.getZ() + raio + 4)) {
+			return false;
+		}
 		for (int dx = -raio - 4; dx <= raio + 4; dx++) {
 			for (int dz = -raio - 4; dz <= raio + 4; dz++) {
 				double d = Math.sqrt(dx * dx + dz * dz) / raio;

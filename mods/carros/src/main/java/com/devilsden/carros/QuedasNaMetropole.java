@@ -343,10 +343,33 @@ public final class QuedasNaMetropole {
 	 * antes: deitada no chão do sulco, pelo uDaCauda, e o leito que a parte b abriu fica vazio) e PRESA (a cena tenta a presa; desligada SÓ na
 	 * prova da deitada no leito: a presa que não coube, em toda queda que a pede). Desde a revisão da revisão (11/10/2026): SOBRA_DO_LEITO
 	 * (a seção do grupo da cauda sem lugar plano no leito tenta o tombo no meio dele e, sem ele, vai ao chão do sulco pela deitada de sempre;
-	 * desligada, a conta de antes: com uma seção no leito, as outras somem do avião).
+	 * desligada, a conta de antes: com uma seção no leito, as outras somem do avião). Desde a primeira rodada no jogo (11/10/2026):
+	 * BURACO_ABERTO (o buraco da pista é o obstáculo no fundo dele: o ar do piso.buraco; desligada, o chão de antes, o asfalto inteiro, e o
+	 * carro jogado em cima do buraco fica pendurado), PECA_APOIADA (a peça solta com o centro de massa em cima do que encosta,
+	 * Mesa.pecaApoiada; desligada, a de antes: encostada só na beira da laje de meio bloco, o resto até 0,85 no ar; o carro jogado fica
+	 * como está: com a regra, um terço deles deixava de voltar, e o vão de 1 bloco do jogo era só das peças) e
+	 * POSTAS_DO_MERGULHO (as seções que a cena do ermo põe no mergulho e na saída anotadas pelo papel, a cauda inclusive; desligada, a de
+	 * antes: nenhuma, e a câmera da cauda dizia "a cena pôs null").
 	 */
 	enum Regra { NARIZ_ATE_S, TONEL_NO_FOGO, RASTRO_NO_CORTE, JOGADOS_VARRIDOS, CAUDA_ATRAS, NARIZ_NA_FRENTE, MERGULHO_NA_CIDADE, CAUDA_NO_LEITO,
-		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO }
+		LAJE_NA_BEIRA, BURACOS_DO_NARIZ, DEITADA_NO_LEITO, PRESA, SOBRA_DO_LEITO, BURACO_ABERTO, PECA_APOIADA, POSTAS_DO_MERGULHO, CAUDA_NA_FAIXA,
+		PEDACO_AO_LADO, ASAS_NA_FAIXA, CAUDA_NA_CAMA }
+
+	/**
+	 * O AVIÃO NA FAIXA LARGA (a catástrofe, 11/10/2026: o plano das Ruínas abre o chão da largura do avião, o impacto, a asa no deslize e o
+	 * leque; ⚑ proposta do agente): o que não coube no sulco tenta o chão plano ao lado dele (as Regras CAUDA_NA_FAIXA, PEDACO_AO_LADO e
+	 * ASAS_NA_FAIXA). A CAUDA DE PÉ tenta CAUDA_NA_FAIXA lugares de cada lado, alternando, a meia largura dela mais a beira do sulco de lado
+	 * (a cada CAUDA_PASSO_DE_LADO blocos mais longe), girada até GIRO_DA_CAUDA_NA_FAIXA; os PEDAÇOS da fuselagem, um de cada lado, ao lado
+	 * da beira do sulco (escorregaram para fora dele); as ASAS que não acharam lugar onde caíram, no IMPACTO (de ASA_NO_IMPACTO da meia
+	 * envergadura depois de T, de LADO_DA_ASA_NO_IMPACTO dela de lado, no lado dela). E a CAUDA DE PÉ tenta primeiro a CAMA DA CAUDA do plano
+	 * (QuedaNaMetropole.Plano.camaDaCauda: o chão raspado plano ao lado do sulco; CAUDA_NA_CAMA), no rumo do deslize, com os profundores e
+	 * depois sem eles.
+	 */
+	static final int CAUDA_NA_FAIXA = 6;
+	static final double CAUDA_PASSO_DE_LADO = 3;
+	static final double GIRO_DA_CAUDA_NA_FAIXA = 25;
+	static final double[] ASA_NO_IMPACTO = {0.1, 0.6};
+	static final double[] LADO_DA_ASA_NO_IMPACTO = {0.35, 0.75};
 
 	private static final Map<Long, Plano> GUARDADOS = new ConcurrentHashMap<>();
 
@@ -529,6 +552,15 @@ public final class QuedasNaMetropole {
 		GUARDADOS.clear();
 	}
 
+	/**
+	 * O CHÃO DA CENA da queda (o ChaoDaMetropole: a altura do topo de cada coluna, o y em que o desenho encosta; na coluna proibida, o alto do
+	 * obstáculo mais 1), para os testes do mod dev (o no_mundo pelo desenho, 11/10/2026).
+	 */
+	public static java.util.function.DoubleBinaryOperator chaoDaCena(PlantaDaMetropole planta, Rodovias r) {
+		ChaoDaMetropole c = new ChaoDaMetropole(planta, planta.queda(), r);
+		return (x, z) -> c.altura((int) Math.floor(x), (int) Math.floor(z));
+	}
+
 	// ================================================================================================== o filtro único
 
 	/**
@@ -599,7 +631,7 @@ public final class QuedasNaMetropole {
 		long t0 = System.nanoTime();
 		Map<String, Double> tempos = new TreeMap<>();
 		QuedaNaMetropole.Plano q = planta.queda();
-		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r, !desligadas.contains(Regra.LAJE_NA_BEIRA));
+		ChaoDaMetropole chao = new ChaoDaMetropole(planta, q, r, !desligadas.contains(Regra.LAJE_NA_BEIRA), !desligadas.contains(Regra.BURACO_ABERTO));
 		long t = marcar(tempos, "chao", t0);
 		Aeroportos.Sitio sitio = r.aeroportos().aeroportos().sitio(planta.metropole());
 		boolean internacional = FamiliasInternacionais.JATO_LARGO.equals(q.familia())
@@ -607,6 +639,7 @@ public final class QuedasNaMetropole {
 		long semente = Povoados.mistura(q.semente() ^ SAL_CENA);
 		Mesa m = new Mesa(chao, semente, mundo, internacional, Avioes.corDaCidade(planta.metropole().semente()));
 		m.tombosDoLugar = TOMBOS_NO_LUGAR;
+		m.pecaApoiada = !desligadas.contains(Regra.PECA_APOIADA);
 		SplittableRandom rs = m.sorteio(SAL_CENA, 0);
 		long sementeDoAviao = rs.nextLong();
 		// o mergulho: a cauda de pé do plano é "o que caiu do céu" (a cauda para cima); as outras, o nariz cravado
@@ -1301,11 +1334,17 @@ public final class QuedasNaMetropole {
 				}
 			}
 			double ateAFrente = frenteZ == Double.MAX_VALUE ? 0 : (c[2] - frenteZ) / 16.0;
-			for (int vez = 0; vez < Math.min(vezes, tentativas.length); vez++) {
-				double[] tentativa = tentativas[vez];
+			// a FAIXA LARGA (a catástrofe, PEDACO_AO_LADO): depois das tentativas no sulco, o pedaço escorregado para fora dele, um de cada lado
+			// (o lado sorteado primeiro), a beira do sulco e o raio da fuselagem de lado, pouco girado
+			int aoLado = vezes >= tentativas.length && this.liga(Regra.PEDACO_AO_LADO) && this.temFaixaLarga() ? 2 : 0;
+			double foraDoSulco = this.q.larguraDoSulco() / 2 + 1.5 + this.q.medidas().raio() + 0.5;
+			for (int vez = 0; vez < Math.min(vezes, tentativas.length) + aoLado; vez++) {
+				boolean deLado = vez >= Math.min(vezes, tentativas.length);
+				double[] tentativa = deLado ? new double[] {0, 0.3, 1} : tentativas[vez];
 				double uu = u + tentativa[0] * 4 / this.linha.comp;
 				float rg = (float) (this.linha.rumo() + giro * tentativa[1]);
-				double[] alvo = this.linha.ponto(uu, lado * tentativa[2]);
+				double ladoAqui = deLado ? (vez == Math.min(vezes, tentativas.length) ? 1 : -1) * (lado < 0 ? -1 : 1) * foraDoSulco : lado * tentativa[2];
+				double[] alvo = this.linha.ponto(uu, ladoAqui);
 				double[] fr = Trens.frente(rg);
 				double tx = frente ? alvo[0] - fr[0] * ateAFrente : alvo[0];
 				double tz = frente ? alvo[1] - fr[1] * ateAFrente : alvo[1];
@@ -1634,6 +1673,26 @@ public final class QuedasNaMetropole {
 				}
 			}
 			if (pose == PoseDaCauda.DE_PE && temDeriva) {
+				// a CAMA DA CAUDA (a catástrofe, 11/10/2026): o chão plano que o plano raspou para ela, primeiro
+				double[] cama = this.liga(Regra.CAUDA_NA_CAMA) ? this.q.camaDaCauda() : null;
+				for (int vez = 0; cama != null && vez < 2; vez++) {
+					boolean inteira = vez == 0 || profundores.isEmpty();
+					if (vez == 1 && profundores.isEmpty()) {
+						break;
+					}
+					double u = this.linha.uEm(cama[0], cama[1])[0];
+					float rg = (float) (Trens.rumo(cama[2], cama[3]) + (this.qq.nextDouble() * 2 - 1) * 4);
+					if (this.dePe(inteira ? cauda : semProfundores, cama[0], cama[1], rg, u, Rotulo.chao("cauda")) != null) {
+						this.caudaPosta = PoseDaCauda.DE_PE;
+						if (!inteira) {
+							for (Montagem.Parte p : profundores) {
+								double[] w = {cama[0] - cama[3] * p.secao().lado() * cama[5], cama[1] + cama[2] * p.secao().lado() * cama[5]};
+								this.soltaEm(p, w[0], w[1], 6, u, Rotulo.chao("cauda"));
+							}
+						}
+						return;
+					}
+				}
 				for (int vez = 0; vez < CAUDA_TENTATIVAS; vez++) {
 					boolean inteira = vez < CAUDA_COM_PROFUNDORES || profundores.isEmpty();
 					double u = this.uDaCauda(faixa, cauda);
@@ -1648,6 +1707,29 @@ public final class QuedasNaMetropole {
 							}
 						}
 						return;
+					}
+				}
+				// a FAIXA LARGA (a catástrofe): o chão plano ao lado do sulco, de cada lado, mais longe a cada par, mais girada
+				if (this.liga(Regra.CAUDA_NA_FAIXA) && this.temFaixaLarga()) {
+					double meiaDaCauda = this.q.variante().meiaDaCauda();
+					int primeiro = this.qq.nextBoolean() ? 1 : -1;
+					for (int vez = 0; vez < CAUDA_NA_FAIXA; vez++) {
+						boolean inteira = vez < 2 || profundores.isEmpty();
+						double u = this.uDaCauda(faixa, cauda);
+						int sinal = vez % 2 == 0 ? primeiro : -primeiro;
+						double lado = sinal * (this.q.larguraDoSulco() / 2 + 1.5 + (inteira ? meiaDaCauda : 2.5) + CAUDA_PASSO_DE_LADO * (vez / 2));
+						float rg = (float) (this.linha.rumo() + (this.qq.nextDouble() * 2 - 1) * GIRO_DA_CAUDA_NA_FAIXA);
+						double[] w = this.linha.ponto(u, lado);
+						if (this.dePe(inteira ? cauda : semProfundores, w[0], w[1], rg, u, Rotulo.chao("cauda")) != null) {
+							this.caudaPosta = PoseDaCauda.DE_PE;
+							if (!inteira) {
+								for (Montagem.Parte p : profundores) {
+									this.solta(p, u + (this.qq.nextDouble() - 0.5) * 0.04, lado + p.secao().lado() * (3 + 2 * this.qq.nextDouble()), 6,
+											Rotulo.chao("cauda"));
+								}
+							}
+							return;
+						}
 					}
 				}
 				this.m.recusa("metropole_cauda_de_pe_sem_lugar");
@@ -1874,14 +1956,28 @@ public final class QuedasNaMetropole {
 					continue;
 				}
 				Destroco d = doAr.get(p);
+				boolean posta;
 				if (d != null) {
-					this.doAr(p, d, 5);
+					posta = this.doAr(p, d, 5);
 				} else {
 					// a presa que não coube no pedaço: ao lado do tonel da asa, no lado dela
 					double u = this.entre(this.ordem.apply(Papel.TONEL_ASA));
-					this.solta(p, u, p.secao().lado() * (Math.abs(p.secao().x()) / 16.0), 6, Rotulo.chao("asa"));
+					posta = this.solta(p, u, p.secao().lado() * (Math.abs(p.secao().x()) / 16.0), 6, Rotulo.chao("asa"));
+				}
+				if (!posta && this.liga(Regra.ASAS_NA_FAIXA) && this.temFaixaLarga()) {
+					// a FAIXA LARGA (a catástrofe): a asa que não achou lugar onde caiu fica no IMPACTO, do lado dela (o chão dos lotes arrasados)
+					double meia = this.q.variante().meiaEnvergadura();
+					double u = this.entre(ASA_NO_IMPACTO) * meia / Math.max(1e-6, this.linha.comp);
+					double lado = (p.secao().lado() < 0 ? -1 : 1) * this.entre(LADO_DA_ASA_NO_IMPACTO) * meia;
+					this.solta(p, u, lado, 6, Rotulo.chao("asa"), false);
 				}
 			}
+		}
+
+		/** O plano tem a FAIXA LARGA (a catástrofe: o chão da largura do avião em T)? */
+		boolean temFaixaLarga() {
+			double[] t = this.q.toque();
+			return !Double.isInfinite(this.q.foraDaFaixa(t[0], t[2]));
 		}
 
 		/** Uma seção do ar (o acontecimento 'd'): na coluna livre dele, ou, sem ela, no alto do prédio do acontecimento. */
@@ -2129,6 +2225,7 @@ public final class QuedasNaMetropole {
 			double cr = this.q.cratera();
 			this.pedidas = this.fi.partes.size();
 			Ficha fx = this.ficha(d[0], d[1]);
+			int antes = this.m.secoes.size();
 			boolean posto = false;
 			if (cravado) {
 				this.jeito = "cravado";
@@ -2149,8 +2246,52 @@ public final class QuedasNaMetropole {
 			if (!posto) {
 				return false;
 			}
+			this.postasDaMesa(antes, cravado ? PoseDaCauda.DEITADA : PoseDaCauda.DE_PE);
 			this.pecasDoAr();
 			return true;
+		}
+
+		/** O PAPEL NA CENA de uma seção pelo papel dela (o das Postas do rasante: o nariz, o tonel da asa, a fuselagem, a cauda, a asa, o motor). */
+		static String naCena(Papel p) {
+			return switch (p) {
+				case NARIZ -> "nariz";
+				case TONEL_ASA -> "tonel_da_asa";
+				case TONEL -> "fuselagem";
+				case CAUDA, DERIVA, PROFUNDOR -> "cauda";
+				case ASA_INT, ASA_EXT -> "asa";
+				case MOTOR -> "motor";
+			};
+		}
+
+		/**
+		 * AS POSTAS DA CENA DO ERMO (11/10/2026, a primeira rodada no jogo: o mergulho e a saída põem o avião pelas cenas do ermo, o
+		 * CenasDasQuedas e o CenasDosAvioes, que não anotavam onde ficou cada seção, e a câmera da cauda dizia "a cena pôs null" no mergulho
+		 * com a cauda no campo): as seções que entraram na mesa desde 'antes', cada uma pelo papel dela (o da ficha, pela ordem da seção), no
+		 * chão, sem o u (Regra.POSTAS_DO_MERGULHO). A cauda que ficou, se alguma seção dela foi posta: 'pose' (DE_PE no caiu do céu; DEITADA no
+		 * nariz cravado e no destroçado, que não dizem a pose).
+		 */
+		void postasDaMesa(int antes, PoseDaCauda pose) {
+			if (!this.liga(Regra.POSTAS_DO_MERGULHO)) {
+				return;
+			}
+			Map<Integer, Montagem.Parte> porOrdem = new HashMap<>();
+			for (Montagem.Parte p : this.fi.partes) {
+				porOrdem.putIfAbsent(p.ordem(), p);
+			}
+			boolean cauda = false;
+			for (int k = antes; k < this.m.secoes.size(); k++) {
+				Avioes.Secao s = this.m.secoes.get(k);
+				Montagem.Parte p = porOrdem.get(s.ordem());
+				if (p == null) {
+					continue;
+				}
+				String papel = naCena(p.secao().papel());
+				this.onde.add(new Posta(p.secao().papel(), papel, -1, Double.NaN, "chao", 0, p.secao().lado(), s.carro().x(), s.carro().z()));
+				cauda |= papel.equals("cauda");
+			}
+			if (cauda && this.caudaPosta == null) {
+				this.caudaPosta = pose;
+			}
 		}
 
 		/**
@@ -2250,9 +2391,11 @@ public final class QuedasNaMetropole {
 			double[] d = this.q.planejado();
 			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : d.clone();
 			this.pedidas = this.fi.partes.size();
+			int antes = this.m.secoes.size();
 			if (!this.cravadoNosBuracos(this.ficha(d[0], d[1]), fogo, 0)) {
 				return false;
 			}
+			this.postasDaMesa(antes, PoseDaCauda.DEITADA);
 			this.jeito = CRAVADO_SEM_O_RESTO;
 			this.pecasDoAr();
 			return true;
@@ -2308,11 +2451,13 @@ public final class QuedasNaMetropole {
 			double[] r = mergulho ? this.q.rumoDoVoo() : this.q.rumoDoDeslize();
 			double comp = Math.max(30, (this.q.sParada() - this.q.sToque()) * 1.15);
 			double[] fogo = this.q.fogo().tem() ? new double[] {this.q.fogo().x(), this.q.fogo().z()} : null;
+			int antes = this.m.secoes.size();
 			for (int v = 0; v < VEZES_DA_SAIDA; v++) {
 				// no mergulho, o "atingido" (o campo em volta da cratera, como o da fileira de crateras da pista); nos rasantes, de T a S
 				if (mergulho ? CenasDosAvioes.destrocado(this.m, this.fi, t[0], t[2], 0, 0, this.q.cratera(), fogo, c, "destrocado_da_metropole", this.ordem)
 						: CenasDosAvioes.destrocado(this.m, this.fi, t[0], t[2], r[0], r[1], comp, fogo, c, "destrocado_da_metropole", this.ordem)) {
 					this.jeito = "destrocado_da_metropole";
+					this.postasDaMesa(antes, PoseDaCauda.DEITADA);
 					return true;
 				}
 			}
@@ -2644,6 +2789,22 @@ public final class QuedasNaMetropole {
 	/** Os passos em volta de cada lugar do jogado (blocos). */
 	static final double[][] PASSOS_DO_JOGADO = {{0, 0}, {1.5, 0}, {-1.5, 0}, {0, 1.5}, {0, -1.5}, {2.5, 2.5}};
 
+	/**
+	 * A coluna é do SULCO para o jogado (o núcleo e o monte)? ⛑ 15/10/2026, a catástrofe: o chão da FAIXA LARGA (o leque de destroços) é
+	 * núcleo, e o carro jogado não achava lugar em quase nenhuma queda (10.711 recusas no sulco, nenhum empurrado na frente do nariz); no
+	 * chão plano do leque (a marca do leque, sem degrau, sem a terra revirada e sem a laje solta) o jogado fica, em cima do entulho.
+	 */
+	static boolean noSulco(QuedaNaMetropole.Plano q, int x, int z) {
+		if (q.zona(x, z) == Zona.MONTE) {
+			return true;
+		}
+		if (!q.nucleo(x, z)) {
+			return false;
+		}
+		QuedaNaMetropole.Marca mk = q.marca(x, z);
+		return mk == null || !mk.leque() || mk.delta() != 0 || mk.revirada() || q.lajeSolta(x, z);
+	}
+
 	/** O jogado com o meio em (x, z): 1 (posto queimado), 0 (posto) ou −2 (não coube ali). */
 	private static int jogar(Mesa m, Lote l, QuedaNaMetropole.Plano q, Carro[] jeitos, double x, double z) {
 		Carro inteiro = jeitos[0].comLugar(x, z, 0);
@@ -2655,7 +2816,7 @@ public final class QuedasNaMetropole {
 			m.recusa("jogado_sem_chao");
 			return -2;
 		}
-		if (q.nucleo(c.mestreX(), c.mestreZ()) || q.zona(c.mestreX(), c.mestreZ()) == Zona.MONTE) {
+		if (noSulco(q, c.mestreX(), c.mestreZ())) {
 			m.recusa("jogado_no_sulco");
 			return -2;
 		}
@@ -2665,9 +2826,9 @@ public final class QuedasNaMetropole {
 			return -2;
 		}
 		Carro posta = c.comChao(chao);
-		boolean noSulco = q.nucleo(posta.mestreX(), posta.mestreZ()) || q.zona(posta.mestreX(), posta.mestreZ()) == Zona.MONTE;
+		boolean noSulco = noSulco(q, posta.mestreX(), posta.mestreZ());
 		for (Pegada.Celula cel : Pegada.celulas(posta)) {
-			noSulco |= q.nucleo(cel.x(), cel.z()) || q.zona(cel.x(), cel.z()) == Zona.MONTE;
+			noSulco |= noSulco(q, cel.x(), cel.z());
 		}
 		if (noSulco) {
 			m.recusa("jogado_no_sulco");

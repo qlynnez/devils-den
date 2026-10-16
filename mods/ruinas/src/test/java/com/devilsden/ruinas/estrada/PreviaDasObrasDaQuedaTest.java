@@ -66,6 +66,9 @@ class PreviaDasObrasDaQuedaTest {
 		MATERIAIS.put(Material.CHAO_QUEIMADO, new Color(0x2E2418));
 		// a laje solta de asfalto rachado da beira, em cima do topo (a integração; ⛑ a revisão dela, 11/10/2026: a prévia não a pintava)
 		MATERIAIS.put(Material.LAJE_RACHADA, new Color(0x7A7A90));
+		// o chão da faixa larga (a catástrofe, 11/10/2026): o entulho do lote arrasado e derramado na rua, os riscos de concreto rachado
+		MATERIAIS.put(Material.ENTULHO, new Color(0x80726A));
+		MATERIAIS.put(Material.CONCRETO_RACHADO, new Color(0x96948E));
 	}
 
 	static Path pasta() throws IOException {
@@ -363,6 +366,8 @@ class PreviaDasObrasDaQuedaTest {
 		itens.add(new Object[] {"concreto queimado", MATERIAIS.get(Material.CONCRETO_QUEIMADO)});
 		itens.add(new Object[] {"chão queimado (núcleo)", MATERIAIS.get(Material.CHAO_QUEIMADO)});
 		itens.add(new Object[] {"laje solta de asfalto rachado (na beira; a borda, o topo de baixo)", MATERIAIS.get(Material.LAJE_RACHADA)});
+		itens.add(new Object[] {"entulho (o lote arrasado e a rua da faixa larga)", MATERIAIS.get(Material.ENTULHO)});
+		itens.add(new Object[] {"concreto rachado (os riscos no lote arrasado)", MATERIAIS.get(Material.CONCRETO_RACHADO)});
 		itens.add(new Object[] {"monte (mais escuro: mais alto)", new Color(0xC8A070)});
 		itens.add(new Object[] {"queimado fora do núcleo (o chão, o lote aberto, o quintal aberto, a pista preta)", new Color(0x4A4038)});
 		itens.add(new Object[] {"pista (a rachada no fogo tem a mesma cor: no bioma comum, nada muda)", PISTA});

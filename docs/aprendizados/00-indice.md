@@ -1,13 +1,13 @@
 ---
 title: Aprendizados — a porta de entrada
-atualizado: 09/10/2026
+atualizado: 11/10/2026
 cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" ANTES de investigar uma ideia nova
 ---
 
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **29 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **30 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -45,6 +45,7 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[o-canto-da-celula-e-o-teto-da-coluna]] | o chão cru do 1.20.1 vem interpolado em células de 4: o de cada coluna nunca passa do canto mais alto da célula dela, e um limite de terraplenagem só vale por coluna conferido nos cantos de toda célula da obra; uma grade mais rala (8, 16) dá só um piso | FORTE | jogo |
 | [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] | a terraplenagem nova morre em toda divisa que pula e nunca acorda pela metade a regra de limiar da obra vizinha (o pontilhão do trilho, a ponte da rua); o degrau da divisa se mede com e sem ela | FORTE | jogo |
 | [[a-face-paralela-pega-a-luz-do-vizinho]] | sem a oclusão de ambiente, a face paralela ao lado do bloco que fica no lado ou além dele (e toda face paralela, se a colisão é o cubo cheio) pega a luz do vizinho: vizinho opaco, face preta; incline a face de lado 1/128 px, com a aresta para dentro (para fora abre fresta), e ela pega a luz do próprio bloco; antes, meça se a peça escura não é a textura | FORTE | jogo |
+| [[a-feature-do-vizinho-escreve-no-chao-de-antes]] | a feature que passa para o chunk vizinho escreve depois da obra do último passo quando o vizinho é decorado depois, e pelo heightmap da geração (o chão de antes da obra): o escombro fica voando; reserve o terreno da obra pela conta e a feature que encosta não nasce inteira | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -84,6 +85,7 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "vamos aplainar o chão em volta de X" / "o talude encosta na rua (no trilho, na cidade)" / "sobrou um paredão na borda da obra" | [[a-obra-nova-nao-acorda-o-limiar-pela-metade]] |
 | "o corte (o aterro) fica até N" / "vamos medir o chão a cada 8" / "o limite vale em toda coluna?" / "o maior medido foi X, está garantido" / "fora do assento a obra segue o chão, não precisa de teto" | [[o-canto-da-celula-e-o-teto-da-coluna]] |
 | "uma face do modelo saiu preta (escura) no jogo" / "o modelo feito em código passa do bloco" / "um prop (veículo) em bloco maior que o bloco" / "é buraco ou é luz?" / "é luz ou é a textura escura?" / "vou deslocar um vértice de leve" | [[a-face-paralela-pega-a-luz-do-vizinho]] |
+| "tem cascalho (pedra, lama) voando em cima da rua (dentro do prédio)" / "o chão da obra ficou acima da conta" / "o mundo muda com a ordem dos chunks" / "vamos pôr uma feature nova no terreno" | [[a-feature-do-vizinho-escreve-no-chao-de-antes]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

@@ -2,6 +2,8 @@ package com.devilsden.ruinas;
 
 import com.devilsden.ruinas.estrada.ChaveDaQuedaNaMetropole;
 import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.terra.TerrenoReservado;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -49,6 +51,10 @@ public class DevilsDenRuinas implements ModInitializer {
 		// o Rodovias, nas threads da geração, só lê o que ficou guardado (ChaveDaQuedaNaMetropole)
 		ServerWorldEvents.LOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.abrir(mundo));
 		ServerWorldEvents.UNLOAD.register((servidor, mundo) -> ChaveDaQuedaNaMetropole.fechar(mundo));
+		// o terreno reservado da Terra (11/10/2026): as cicatrizes do terreno que passam para os chunks vizinhos (a cratera e o espinho do
+		// leito seco) não nascem no chão aplainado das metrópoles, onde o vizinho já pronto as deixaria voando acima da rua, do núcleo da
+		// queda de avião e dentro dos prédios (TerrenoReservado; Rodovias.chaoDeMetropoleEncosta: pela conta, o mesmo em qualquer ordem)
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> Rodovias.de(level.getLevel()).chaoDeMetropoleEncosta(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

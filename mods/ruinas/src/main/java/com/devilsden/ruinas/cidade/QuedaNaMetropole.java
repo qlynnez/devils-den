@@ -299,6 +299,130 @@ public final class QuedaNaMetropole {
 	static final double SOPRO_DE_LADO = 30;
 	static final double SOPRO_ACIMA = 6;
 
+	// ================================================================ a catástrofe (a primeira rodada no jogo, 11/10/2026; ⚑ proposta)
+	/*
+	 * A CATÁSTROFE (o dono: "muito destruída por conta da queda de um avião", "destruindo prédios e ruas. Vai ser realmente uma catástrofe",
+	 * "um avião simplesmente passar rasgado e quebrar tudo no caminho dele"). A primeira rodada no jogo (11/10/2026) mostrou, de cima, uma
+	 * faixa de terra estreita, reta e de largura constante cruzando a grade, como uma estrada de terra, e quase nenhum prédio destruído de
+	 * verdade (a maioria A, o vidro, e E, a fenda fina da asa). Os números abaixo são proposta do agente, para o dono julgar nas fotos.
+	 */
+	/** Os canais da catástrofe, tirados da reserva (1690 a 1693; de 1694 a 1699 seguem de reserva). */
+	static final long C_FAIXA = 1690;
+	static final long C_LEQUE = 1691;
+	static final long C_CHAMAS = 1692;
+	/** O ruído das colunas da faixa larga (os materiais do chão dela, as manchas da laje). */
+	static final long R_FAIXA = 1693;
+	/**
+	 * O IMPACTO (a zona do toque com a envergadura inteira que chegou a T, de cada lado): de IMPACTO_ATRAS × a meia envergadura antes de T
+	 * (a asa baixa e a ponta encostam antes do nariz) a IMPACTO_FRENTE × ela depois (o avião ainda inteiro arrastando antes das asas
+	 * quebrarem), sorteados por queda, mais largo no meio e afinando nas pontas até 1 − LENTE da envergadura.
+	 */
+	static final double[] IMPACTO_ATRAS = {0.20, 0.35};
+	/**
+	 * A envergadura do impacto nunca abaixo desta fração da inteira: a faixa da LARGURA DO AVIÃO onde ele bate (a asa de fora que quebrou
+	 * nos prédios do voo vem rolando junto e bate no chão com ele; ⚑ proposta do agente, pela rodada: com a envergadura que chegou, o
+	 * impacto do jato largo que perdeu as asas nas torres do voo ficava com 2 × 11 de largura, a fuselagem e os motores).
+	 */
+	static final double FRACAO_NO_TOQUE = 1.0;
+	static final double[] IMPACTO_FRENTE = {0.60, 0.95};
+	static final double LENTE = 0.35;
+	/**
+	 * A BEIRA da faixa larga, nada com cara de padrão: a onda de ± ONDA_DA_BEIRA da meia largura, com nós a cada PASSO_DA_BEIRA blocos ao longo
+	 * da linha (um sorteio por lado), e o dente de ± DENTE_DA_BEIRA blocos de cada coluna.
+	 */
+	static final double ONDA_DA_BEIRA = 0.35;
+	static final double PASSO_DA_BEIRA = 13;
+	static final double DENTE_DA_BEIRA = 1.2;
+	/**
+	 * O LEQUE de destroços (só o chão, e o lote baixo de dentro dele): de T até além de S (ALEM_DE_S do deslize mais LEQUE_ALEM), a meia
+	 * largura abrindo do raio da fuselagem mais LEQUE_NO_TOQUE até LEQUE_NO_FIM × a meia envergadura (pelo menos LEQUE_MINIMO), pela
+	 * FORMA_DO_LEQUE: no fim, mais largo que a envergadura (os pedaços jogados para a frente e para os lados). No miolo
+	 * dele (até MIOLO_DO_LEQUE da meia largura), o lote baixo (até ANDARES_DO_LEQUE andares, o parque, o estacionamento) fica arrasado: os
+	 * pedaços jogados para a frente passam por cima das casas.
+	 */
+	static final double LEQUE_NO_TOQUE = 6;
+	static final double LEQUE_NO_FIM = 2.4;
+	static final double LEQUE_MINIMO = 28;
+	static final double LEQUE_ALEM = 20;
+	/** A forma do leque: a meia largura abre com a fração do comprimento elevada a isto (menos de 1: abre logo depois do impacto). */
+	static final double FORMA_DO_LEQUE = 0.6;
+	static final double MIOLO_DO_LEQUE = 0.7;
+	static final int ANDARES_DO_LEQUE = 5;
+	/**
+	 * O ANEL DO VIDRO: a medida dos prédios sem golpe a até isto da beira da faixa larga (o vidro que a onda do Arquiteto leva; nenhuma
+	 * classe a mais: a onda chega aos prédios sem corte, e o sopro A segue o do voo), e a folga da extensão da queda em volta da faixa.
+	 */
+	static final double ANEL_DO_SOPRO = 10;
+	/** A folga da conta barata da faixa larga (Plano.longeDaFaixa): maior que o maior lote, para a fenda da parte b ter a distância de verdade. */
+	static final double LONGE_DA_FAIXA = 64;
+	/**
+	 * O CHÃO DA FAIXA LARGA (as colunas dela no núcleo), pelo que fez cada marca, nunca em manchas iguais pelo chão todo (a lição
+	 * a-mancha-grande-vira-pele-de-onca): os RISCOS, o ruído alongado no rumo (ESCALA_DO_RISCO ao longo e de lado; cada um com o fio dele), e
+	 * nada redondo. A beira de BEIRA_DA_FAIXA blocos sem cavar; as VALETAS (o risco acima de VALETA) cavam 1 (os pedaços arrastados); no
+	 * impacto, os RISCOS DAS ASAS (a até RISCO_DA_ASA de LUGAR_DO_RISCO da meia envergadura de cada lado) cavam 1; a TERRA JOGADA ao lado do
+	 * sulco (a até TERRA_DO_SULCO da beira dele, em TERRA_JOGADA das colunas); no lote arrasado, o ENTULHO do prédio com os riscos de
+	 * CONCRETO RACHADO (acima de CONCRETO_DA_FAIXA); na rua, o asfalto rachado e a calçada esmagada com o ENTULHO derramado nos riscos acima
+	 * de ENTULHO_NA_RUA e a LAJE SOLTA de asfalto rachado nos riscos acima de LAJE_DA_FAIXA da pista (o asfalto arrancado em placas).
+	 */
+	static final double BEIRA_DA_FAIXA = 1.5;
+	static final double[] ESCALA_DO_RISCO = {7, 1.8};
+	static final double VALETA = 0.72;
+	static final double RISCO_DA_ASA = 1.2;
+	static final double LUGAR_DO_RISCO = 0.6;
+	static final double TERRA_DO_SULCO = 3;
+	/** Além da terra jogada do lado do sulco, mais isto sem valeta de cada lado (o chão plano das seções do avião). */
+	static final double CHAO_DO_AVIAO = 4;
+	static final double TERRA_JOGADA = 0.6;
+	static final double CONCRETO_DA_FAIXA = 0.66;
+	static final double ENTULHO_NA_RUA = 0.68;
+	static final double LAJE_DA_FAIXA = 0.6;
+	/**
+	 * Os MONTES DO LEQUE (o entulho dos prédios arrasados e do avião, espalhado): um a cada AREA_POR_MONTE blocos² do leque, de
+	 * MONTES_DO_LEQUE[0] a [1]; o raio e a altura de cada um, do menor ao maior (o maior no jato largo).
+	 */
+	static final double AREA_POR_MONTE = 160;
+	static final int[] MONTES_DO_LEQUE = {10, 70};
+	static final double[] RAIO_DO_LEQUE = {1.6, 3.6};
+	static final double[] ALTURA_DO_LEQUE = {1.2, 3.0};
+	/**
+	 * As CHAMAS espalhadas (o combustível que vazou pelo caminho; só na queda com fogo): de CHAMAS[0] a [1] de T a S, cada uma de
+	 * RAIO_DA_CHAMA × o raio do fogo, a até LADO_DA_CHAMA × a meia envergadura de lado; e as dos TANQUES DAS ASAS no impacto (uma de cada asa
+	 * que chegou a T), de CHAMA_DA_ASA × o raio do fogo. A beira de cada uma pelo ruído (de 0,7 a 1,25 do raio). ⛑ 15/10/2026, a revisão da
+	 * passada visual: com 0,45 a 0,85 (e 0,45 a 0,8 nas asas), as chamas do jato largo se juntavam num lençol preto uniforme (na prévia de
+	 * cima da avenida, 6.856 colunas queimadas, quase metade do núcleo); menores, ficam manchas separadas.
+	 */
+	static final int[] CHAMAS = {5, 9};
+	static final double[] RAIO_DA_CHAMA = {0.3, 0.55};
+	static final double LADO_DA_CHAMA = 0.8;
+	static final double[] CHAMA_DA_ASA = {0.3, 0.5};
+	static final double ESCALA_DA_CHAMA = 7;
+	/**
+	 * A ASA ARRANCA PEDAÇOS DE ANDAR (não a fenda fina): em volta do plano da asa, a meia altura do rasgo vai de RASGO_NA_RAIZ (um andar)
+	 * na raiz a RASGO_NA_PONTA na ponta, mais o dente de ± 1 de cada coluna; a casca (o concreto cai, o aço fica: o Balanco derruba o que
+	 * ficou pendurado).
+	 */
+	static final double RASGO_NA_RAIZ = Predio.ALTURA_DO_ANDAR;
+	static final double RASGO_NA_PONTA = 0.4 * Predio.ALTURA_DO_ANDAR;
+	/** O DEGRADÊ FORTE: o tocado × 0,2 a 0,45, o vizinho × 0,3 a 0,55, até BAIRRO_DO_DEGRADE × o raio do bairro (a segunda passada, 15/10/2026). */
+	static final double[] TOCADO_FORTE = {0.2, 0.45};
+	static final double[] VIZINHO_FORTE = {0.3, 0.55};
+	static final double BAIRRO_DO_DEGRADE = 2.0;
+	/** O MERGULHO: o disco do arrasado irregular (± ONDA_DO_DISCO do raio pelo ângulo) e o leque à frente, de LEQUE_DO_MERGULHO × o raio dele. */
+	static final double ONDA_DO_DISCO = 0.18;
+	static final double[] LEQUE_DO_MERGULHO = {0.9, 1.8};
+	/**
+	 * A CAMA DA CAUDA DE PÉ (a catástrofe, 11/10/2026; Regra.CAMA_DA_CAUDA; ⚑ proposta do agente: a cauda de pé, o pedaço mais alto do avião,
+	 * o que se vê de longe, quase nunca achava o chão plano dos 3 apoios: 8 de 52 nos rasantes do mundo 11, com a faixa larga sem a cama):
+	 * nos rasantes com a cauda de pé, um retângulo do chão da faixa larga RASPADO PLANO (o topo de todas as colunas no nível da cama, a
+	 * mediana das bases dela, o degrau de até 2), do grupo da cauda da variante mais FOLGA_DA_CAMA de cada lado, ao lado do sulco e dos
+	 * riscos dos motores, na fração CAMA_NO_DESLIZE do deslize (atrás da fuselagem: a cauda solta fica para trás), do lado que cabe
+	 * (CAMA_QUE_SERVE das colunas no chão da queda: a rua e a zona do arrasado). Sem laje solta, sem valeta e sem monte nela. O mod Carros
+	 * tenta a cauda de pé nela primeiro.
+	 */
+	static final double FOLGA_DA_CAMA = 1.5;
+	static final double[] CAMA_NO_DESLIZE = {0.68, 0.6, 0.76};
+	static final double CAMA_QUE_SERVE = 0.9;
+
 	// ===================================================================================================== os tipos
 	/** O jeito de cair (D 2.1). */
 	public enum Jeito { AVENIDA, GRADE, MERGULHO }
@@ -344,8 +468,8 @@ public final class QuedaNaMetropole {
 	/** A pose da cauda (D 7.1 e 7.2). */
 	public enum PoseDaCauda { DE_PE, DEITADA, PRESA }
 
-	/** De onde vem um monte (D 5.2). */
-	public enum Origem { ALTO, ARRASADO, RASGO }
+	/** De onde vem um monte (D 5.2; o LEQUE, os montes espalhados no leque de destroços: a catástrofe, 11/10/2026). */
+	public enum Origem { ALTO, ARRASADO, RASGO, LEQUE }
 
 	/**
 	 * As regras do longe de quê (a tabela 3.3 do plano com a crítica, 3 e 4) e as do caminho. Cada uma pode ser desligada SÓ PARA A PROVA de
@@ -373,12 +497,18 @@ public final class QuedaNaMetropole {
 	 * Carros prova o chão dele com a regra própria, a QuedasNaMetropole.Regra.LAJE_NA_BEIRA, que só desliga a conta da laje no
 	 * ChaoDaMetropole). Desde a revisão da integração (11/10/2026): LAJE_NA_PISTA (a laje solta só onde o topo é o asfalto rachado: a pista,
 	 * sem a marca queimada; desligada, a regra de antes, toda beira da rua, e a laje fica na calçada esmagada e no concreto queimado: a
-	 * prova do ObrasDaQuedaTest.oTopoEUmSo).
+	 * prova do ObrasDaQuedaTest.oTopoEUmSo). Desde a CATÁSTROFE (11/10/2026, a primeira rodada no jogo: a queda lia como uma estrada de terra
+	 * estreita e reta, e não como "muito destruída"; ⚑ proposta do agente): FAIXA_LARGA (a faixa da envergadura no chão: o impacto com a
+	 * envergadura inteira em T, a asa que ficou arrastando no deslize e o leque de destroços que abre até além de S, com a beira em onda;
+	 * os lotes debaixo dela arrasados, o chão dela misturado e os montes do leque; desligada, a faixa de antes: só a fuselagem e o sulco),
+	 * FOGO_ESPALHADO (as chamas ao longo do deslize e as dos tanques das asas no impacto, além do fogo do tonel; desligada, só o círculo de
+	 * antes), DEGRADE_FORTE (o degradê mais forte: TOCADO_FORTE, VIZINHO_FORTE e o alcance BAIRRO_DO_DEGRADE; desligada, o de antes) e
+	 * ASA_ARRANCA (a asa arranca pedaços de andar, o rasgo de RASGO_NA_RAIZ a RASGO_NA_PONTA de meia altura; desligada, a fenda fina de antes).
 	 */
 	public enum Regra { BORDA, PRACA, VOO_SOBRE_A_PRACA, ESTACOES, RESERVAS, CRATERA_LONGE_DO_METRO, RODOVIAS, LINHA_ACIMA_DO_CHAO, CHAO_CRU,
 		RASANTES, FILTRO_DAS_EXPLOSOES, DEGRADE, DESLIZE_NA_AVENIDA, TETO_DO_CHAO_CRU, LOTE_ABERTO, MOTOR_NO_PREDIO, ASA_SEPARA, PEGADA_DO_POSTE,
 		FUNDO_SOBRE_O_METRO, PISO_DO_LOTE, ASFALTO_DA_RUA, PONTAS_DO_SULCO, SILHUETA_LEGIVEL, FOGO_ATRAS_DO_NARIZ, LEITO_DA_CAUDA, LAJE_SOLTA,
-		LAJE_NA_PISTA }
+		LAJE_NA_PISTA, FAIXA_LARGA, FOGO_ESPALHADO, DEGRADE_FORTE, ASA_ARRANCA, CAMA_DA_CAUDA }
 
 	/**
 	 * As REGRAS do plano: a chave "todas" (o mundo de teste da variedade: lida do mundo pelo Rodovias, nunca um estático), a chance, as
@@ -522,9 +652,10 @@ public final class QuedaNaMetropole {
 	/**
 	 * A MARCA de uma coluna do núcleo (D 5.1): quanto o topo fica acima (+) ou abaixo (−) da base (o asfalto na rua, o chão da planta fora
 	 * dela), se a base é a rua, se o topo é a terra revirada (o sulco, a bacia, a cratera, a beira com a terra jogada), se é a beira do núcleo
-	 * (a laje rachada só aqui) e se está queimado (o raio do fogo ou o rastro do combustível).
+	 * (a laje rachada só aqui), se está queimado (o raio do fogo ou o rastro do combustível) e se é do CHÃO DA FAIXA LARGA (o impacto, a asa
+	 * no deslize, o leque; a catástrofe, 11/10/2026: as valetas, a terra jogada, o chão rachado, a laje solta nas manchas da pista).
 	 */
-	public record Marca(int delta, boolean rua, boolean revirada, boolean beira, boolean queimado) {
+	public record Marca(int delta, boolean rua, boolean revirada, boolean beira, boolean queimado, boolean leque) {
 	}
 
 	/**
@@ -534,11 +665,14 @@ public final class QuedaNaMetropole {
 	 * lote ({x, z}), a meia largura do arrasado (a faixa da fuselagem mais 3 a 6), o estado da silhueta no prédio, se a silhueta fica (o
 	 * dono: ~20% das quedas), se o alto do prédio sai inteiro acima do fundo da faixa (o alto cortado e a regra do fundo) e se é o ARRASADO
 	 * DA ASA ('separado': a crítica, 1, "o E sem armação é um arrasado": na casa, na lojinha, na igreja e no muro, sem aço, a fenda da asa
-	 * separa o prédio e ele cai; o Plano.em tira tudo do lote do fundo da fenda para cima, e o entulho vai para o monte do arrasado).
+	 * separa o prédio e ele cai; o Plano.em tira tudo do lote do fundo da fenda para cima, e o entulho vai para o monte do arrasado) e se é
+	 * ARRASADO PELA FAIXA LARGA ('pelaFaixa': a catástrofe, 11/10/2026: o lote debaixo do impacto, da asa que arrasta no deslize ou, baixo,
+	 * no miolo do leque; no mergulho, o disco irregular e o miolo do leque à frente): a zona do arrasado dele é também a da faixa
+	 * (Plano.foraDoArrasado), e a fenda que abre para cima da parte b sobe a partir da beira dela.
 	 */
 	public record Corte(Predio predio, Classe classe, boolean armacao, double tau, double sMin, double sMax, int[] caixa, int miolo, int casca,
 			int fundo, double alturaDoCorte, double[] entrada, double[] saida, double meiaDoArrasado, Estado estado, boolean silhueta,
-			boolean ateOAlto, boolean separado) {
+			boolean ateOAlto, boolean separado, boolean pelaFaixa) {
 		/** O alto do sorteio do prédio fica desligado (a crítica, 17: só nos prédios com golpe, nunca no sopro nem no bairro). */
 		public boolean altoDesligado() {
 			return this.classe.golpe();
@@ -993,6 +1127,38 @@ public final class QuedaNaMetropole {
 		return faixa[0] + (faixa[1] - faixa[0]) * u;
 	}
 
+	/** Um sorteio de 0 a 1 sem estado, pela semente, dois inteiros e o canal (a faixa larga: a catástrofe, 11/10/2026). */
+	static double h01(long semente, long a, long b, long canal) {
+		long h = Povoados.mistura(semente ^ a * 0x632BE59BD9B4E019L ^ b * 0x9E3779B97F4A7C15L ^ canal * 0xD6E8FEB86659FD93L);
+		return (h >>> 11) * 0x1.0p-53;
+	}
+
+	/** O RUÍDO SUAVE de uma dimensão em t (de −1 a 1): um sorteio em cada inteiro, ligados pelo smoothstep; 'fio' separa as ondas. */
+	static double onda(long semente, double t, long canal, long fio) {
+		long i = (long) Math.floor(t);
+		double f = smooth(t - i);
+		long s = semente ^ fio * 0xBF58476D1CE4E5B9L;
+		double a = 2 * h01(s, i, 0, canal) - 1;
+		double b = 2 * h01(s, i + 1, 0, canal) - 1;
+		return a + (b - a) * f;
+	}
+
+	/** A MANCHA: o ruído suave de duas dimensões em (u, v) (de 0 a 1): um sorteio em cada canto inteiro, ligados pelo smoothstep. */
+	static double mancha(long semente, double u, double v, long canal, long fio) {
+		long i = (long) Math.floor(u);
+		long j = (long) Math.floor(v);
+		double fu = smooth(u - i);
+		double fv = smooth(v - j);
+		long s = semente ^ fio * 0xBF58476D1CE4E5B9L;
+		double a = h01(s, i, j, canal);
+		double b = h01(s, i + 1, j, canal);
+		double c = h01(s, i, j + 1, canal);
+		double d = h01(s, i + 1, j + 1, canal);
+		double ab = a + (b - a) * fu;
+		double cd = c + (d - c) * fu;
+		return ab + (cd - ab) * fv;
+	}
+
 	// ============================================================================================== a geometria
 	/** A distância do ponto (px, pz) ao segmento a→b. */
 	static double distSeg(double px, double pz, double ax, double az, double bx, double bz) {
@@ -1160,11 +1326,17 @@ public final class QuedaNaMetropole {
 				s.rastro[i] = new double[] {c.dado(20 + 2 * i, C_MARCAS), 6 + 14 * c.dado(21 + 2 * i, C_MARCAS)};
 			}
 			s.lajeNaBeira = entre(LAJE_NA_BEIRA, c.dado(15, C_MARCAS));
+			// a catástrofe (11/10/2026): os canais próprios, tirados depois de todos (nenhum sorteio de antes muda)
+			s.impactoAtras = entre(IMPACTO_ATRAS, c.dado(0, C_FAIXA));
+			s.impactoFrente = entre(IMPACTO_FRENTE, c.dado(1, C_FAIXA));
 			return s;
 		}
 
 		/** A fração das colunas da beira do núcleo na rua com a laje solta de asfalto rachado (LAJE_NA_BEIRA). */
 		double lajeNaBeira;
+		/** O impacto da faixa larga: antes e depois de T, em meias envergaduras (IMPACTO_ATRAS, IMPACTO_FRENTE). */
+		double impactoAtras;
+		double impactoFrente;
 
 		/** A meia envergadura inteira. */
 		double meia() {
@@ -1933,7 +2105,11 @@ public final class QuedaNaMetropole {
 			rasgo.add(new double[] {k.tx, k.tz, k.dx, k.dz});
 		}
 		double meia = so.meia();
-		double alcance = so.bairro;
+		// o DEGRADÊ FORTE (a catástrofe, 11/10/2026): o tocado e o vizinho mais destruídos, e o vizinho até mais longe
+		boolean forte = c.regras.liga(Regra.DEGRADE_FORTE);
+		double[] fatorDoTocado = forte ? TOCADO_FORTE : TOCADO;
+		double[] fatorDoVizinho = forte ? VIZINHO_FORTE : VIZINHO;
+		double alcance = so.bairro * (forte ? BAIRRO_DO_DEGRADE : 1);
 		double arrasado = k.jeito == Jeito.MERGULHO ? so.cratera + so.arrasadoDoMergulho : 0;
 		for (Predio p : c.predios) {
 			double m;
@@ -1942,7 +2118,7 @@ public final class QuedaNaMetropole {
 					|| arrasado > 0 && distRet(new int[] {p.x0(), p.z0(), p.x1(), p.z1()}, k.dx, k.dz, k.dx, k.dz) <= arrasado;
 			double d = 0;
 			if (tocado) {
-				m = entre(TOCADO, ux);
+				m = entre(fatorDoTocado, ux);
 			} else {
 				d = Double.MAX_VALUE;
 				int[] ret = {p.x0(), p.z0(), p.x1(), p.z1()};
@@ -1956,7 +2132,7 @@ public final class QuedaNaMetropole {
 				if (d >= alcance) {
 					continue;
 				}
-				double kk = entre(VIZINHO, ux);
+				double kk = entre(fatorDoVizinho, ux);
 				m = kk + (1 - kk) * smooth(d / alcance);
 			}
 			double novo = Math.max(ESTADO_MINIMO, p.estado() * m);
@@ -2603,6 +2779,19 @@ public final class QuedaNaMetropole {
 		private final int ladoDoRisco;
 		private final double[] centroDaBacia;
 		private final double[] terra;
+		/**
+		 * A FAIXA LARGA (a catástrofe, 11/10/2026; Regra.FAIXA_LARGA): se vale nesta queda, a meia envergadura de cada lado que chegou a T
+		 * ({a esquerda, a direita}), o impacto {de, até} (em blocos de T ao longo da linha), o fim do leque (de T; no mergulho, de D) e a meia
+		 * largura dele no fim, e as CHAMAS espalhadas ({x, z, raio}, sem o fogo do tonel).
+		 */
+		private final boolean faixaLarga;
+		private final double[] meiaNoToque;
+		private final double[] impacto;
+		private final double fimDoLeque;
+		private final double lequeNoFim;
+		private final List<double[]> chamas;
+		/** A CAMA DA CAUDA DE PÉ ({x, z, o rumo x, z, a meia comprida, a meia larga, o nível}), ou null (CAMA_DA_CAUDA). */
+		private final double[] cama;
 
 		private Plano(Cidade c, Sorteio s, List<Recusa> recusas, double msDoCaminho) {
 			this.metropole = c.m;
@@ -2633,6 +2822,13 @@ public final class QuedaNaMetropole {
 			this.ladoDoRisco = 0;
 			this.centroDaBacia = null;
 			this.terra = null;
+			this.faixaLarga = false;
+			this.meiaNoToque = new double[2];
+			this.impacto = new double[2];
+			this.fimDoLeque = 0;
+			this.lequeNoFim = 0;
+			this.chamas = List.of();
+			this.cama = null;
 		}
 
 		static Plano semLugar(Cidade c, Sorteio s, List<Recusa> recusas, double ms) {
@@ -2722,10 +2918,26 @@ public final class QuedaNaMetropole {
 					this.estilhacos.add(new double[] {x, y, z, 1.5 + 1.5 * c.dado(4 * i + 3, C_ESTILHACOS)});
 				}
 			}
+			// a FAIXA LARGA (a catástrofe, 11/10/2026): a envergadura que chegou a T (nunca menos que FRACAO_NO_TOQUE da inteira: a asa de fora
+			// que quebrou no voo cai junto, rolando), o impacto, o leque e as chamas
+			this.faixaLarga = c.regras.liga(Regra.FAIXA_LARGA);
+			Estado chegou = this.estado(k.voo);
+			double minimo = FRACAO_NO_TOQUE * s.meia();
+			this.meiaNoToque = mergulho ? new double[] {s.meia(), s.meia()}
+					: new double[] {Math.max(minimo, chegou.meiaEsquerda()), Math.max(minimo, chegou.meiaDireita())};
+			double meiaMax = Math.max(this.meiaNoToque[0], this.meiaNoToque[1]);
+			this.impacto = new double[] {-s.impactoAtras * meiaMax, s.impactoFrente * meiaMax};
+			double dS = Math.max(0, this.parada - k.voo);
+			this.fimDoLeque = mergulho ? s.campoDoMergulho : dS + ALEM_DE_S * dS + LEQUE_ALEM;
+			this.lequeNoFim = Math.max(LEQUE_MINIMO, LEQUE_NO_FIM * s.meia());
+			this.chamas = this.espalhar(c, s, k);
 			// os cortes (as classes)
 			this.classificar(c, s, k, v);
 			// a cauda
 			this.cauda = this.cauda(c, s, k);
+			// a cama da cauda de pé (a catástrofe): depois das classes (o chão da queda nos lotes) e da cauda
+			this.cama = this.faixaLarga && !mergulho && this.cauda.pose() == PoseDaCauda.DE_PE && c.regras.liga(Regra.CAMA_DA_CAUDA)
+					? this.camaDaCauda(c, s, k) : null;
 			// os montes
 			this.montes(c, s, k);
 			// a extensão e o índice por chunk
@@ -2743,7 +2955,8 @@ public final class QuedaNaMetropole {
 			// no mergulho, os prédios do arrasado em volta da cratera e os dos estilhaços (lidos aqui: o desenho cru deles, sem a varredura)
 			Map<Long, Classe> forcadas = new HashMap<>();
 			if (mergulho) {
-				for (Predio p : c.prediosEm(k.dx - arrasado, k.dz - arrasado, k.dx + arrasado, k.dz + arrasado)) {
+				// o disco redondo de antes (com a faixa larga, o disco irregular dela, abaixo)
+				for (Predio p : this.faixaLarga ? List.<Predio>of() : c.prediosEm(k.dx - arrasado, k.dz - arrasado, k.dx + arrasado, k.dz + arrasado)) {
 					if (distRet(new int[] {p.x0(), p.z0(), p.x1(), p.z1()}, k.dx, k.dz, k.dx, k.dz) <= arrasado) {
 						forcadas.put(p.semente(), Classe.ARRASADO);
 					}
@@ -2768,7 +2981,22 @@ public final class QuedaNaMetropole {
 					}
 				}
 			}
-			for (Map.Entry<Long, Classe> f : forcadas.entrySet()) {
+			// a FAIXA LARGA (a catástrofe, 11/10/2026): o lote em que ela arrasa alguma coluna (o impacto, a asa no deslize, o disco irregular do
+			// mergulho e, no lote baixo, o miolo do leque) fica arrasado, com a zona dela; o lote da parada no prédio fica a parada
+			Set<Long> pelaFaixa = new HashSet<>();
+			if (this.faixaLarga) {
+				double[] cx = this.caixaDaFaixa(0);
+				for (Predio p : c.prediosEm(cx[0], cx[1], cx[2], cx[3])) {
+					if (!mergulho && this.ondeParou == Parada.NO_PREDIO && p.contem((int) Math.floor(pS[0]), (int) Math.floor(pS[1]))) {
+						continue;
+					}
+					if (this.arrasaAlgo(p)) {
+						forcadas.put(p.semente(), Classe.ARRASADO);
+						pelaFaixa.add(p.semente());
+					}
+				}
+			}
+			for (Map.Entry<Long, Classe> f : new TreeMap<>(forcadas).entrySet()) {
 				if (!golpeados.containsKey(f.getKey())) {
 					Predio p = c.porSemente.get(f.getKey());
 					Arquiteto.Desenho cru = Arquiteto.desenhoCru(p);
@@ -2851,7 +3079,7 @@ public final class QuedaNaMetropole {
 				double meiaDoArrasado = m.raio() + 1 + entre(ALEM_DA_FUSELAGEM, c.dado(p.semente(), C_PREDIO));
 				int[] caixa = g.caixa[0] == Integer.MAX_VALUE ? new int[] {p.x0(), p.piso() + 1, p.z0(), p.x1(), p.piso() + 1, p.z1()} : g.caixa.clone();
 				Corte corte = new Corte(p, classe, g.armacao, g.tau, sIn, Math.max(sIn, sOut), caixa, g.miolo, g.casca, fundo, fundo - p.piso(),
-						entrada, saida, meiaDoArrasado, estado, silhueta, ateOAlto, separado);
+						entrada, saida, meiaDoArrasado, estado, silhueta, ateOAlto, separado, classe == Classe.ARRASADO && pelaFaixa.contains(p.semente()));
 				this.cortes.add(corte);
 				this.porSemente.put(p.semente(), corte);
 			}
@@ -2859,7 +3087,7 @@ public final class QuedaNaMetropole {
 				// a silhueta na candidata de maior nota
 				Corte co = this.cortes.get(candidata);
 				Corte com = new Corte(co.predio(), co.classe(), co.armacao(), co.tau(), co.sMin(), co.sMax(), co.caixa(), co.miolo(), co.casca(), co.fundo(),
-						co.alturaDoCorte(), co.entrada(), co.saida(), co.meiaDoArrasado(), co.estado(), true, co.ateOAlto(), co.separado());
+						co.alturaDoCorte(), co.entrada(), co.saida(), co.meiaDoArrasado(), co.estado(), true, co.ateOAlto(), co.separado(), co.pelaFaixa());
 				this.cortes.set(candidata, com);
 				this.porSemente.put(co.predio().semente(), com);
 			}
@@ -2886,7 +3114,7 @@ public final class QuedaNaMetropole {
 				if (deLado && (logoAcima || Math.max(Math.abs(proj[2]), Math.abs(proj[3])) > meia && fundo - alto <= SOPRO_DE_LADO)) {
 					Corte corte = new Corte(p, Classe.SOPRO, false, Double.NaN, proj[0], proj[1], new int[] {p.x0(), p.piso(), p.z0(), p.x1(), p.piso(), p.z1()},
 							0, 0, p.piso(), 0, k.ponto(Math.max(0, proj[0])), k.ponto(Math.min(k.voo, Math.max(0, proj[1]))), 0,
-							this.estado(Math.max(0, proj[0])), false, false, false);
+							this.estado(Math.max(0, proj[0])), false, false, false, false);
 					this.cortes.add(corte);
 					this.porSemente.put(p.semente(), corte);
 				}
@@ -3067,7 +3295,20 @@ public final class QuedaNaMetropole {
 					}
 				}
 			}
+			if (this.faixaLarga) {
+				this.montesDoLeque(c, s, k);
+			}
 			this.montes.sort(Comparator.comparingLong(Monte::predio).thenComparing(Monte::origem));
+			// o índice dos montes por quadrado de 16 (a catástrofe, 11/10/2026: os montes do leque e dos arrasados da faixa larga passam de
+			// cem numa queda, e o monte de cada coluna percorria a lista inteira, com a caixa de cada um refeita)
+			for (int i = 0; i < this.montes.size(); i++) {
+				int[] b = this.montes.get(i).caixa();
+				for (int qx = Math.floorDiv(b[0], 16); qx <= Math.floorDiv(b[2], 16); qx++) {
+					for (int qz = Math.floorDiv(b[1], 16); qz <= Math.floorDiv(b[3], 16); qz++) {
+						this.montesPorQuadro.computeIfAbsent(chave(qx, qz), kk -> new ArrayList<>()).add(new int[] {b[0], b[1], b[2], b[3], i});
+					}
+				}
+			}
 		}
 
 		// ---------------------------------------------------------------------------------------- a extensão e o índice
@@ -3098,6 +3339,21 @@ public final class QuedaNaMetropole {
 			}
 			for (Monte mo : this.montes) {
 				int[] b = mo.caixa();
+				x0 = Math.min(x0, b[0]);
+				z0 = Math.min(z0, b[1]);
+				x1 = Math.max(x1, b[2]);
+				z1 = Math.max(z1, b[3]);
+			}
+			// a catástrofe (11/10/2026): as chamas espalhadas e a faixa larga
+			for (double[] ch : this.chamas) {
+				double r = ch[2] * BEIRA_DO_FOGO[1] + 1;
+				x0 = Math.min(x0, ch[0] - r);
+				z0 = Math.min(z0, ch[1] - r);
+				x1 = Math.max(x1, ch[0] + r);
+				z1 = Math.max(z1, ch[1] + r);
+			}
+			if (this.faixaLarga) {
+				double[] b = this.caixaDaFaixa(ANEL_DO_SOPRO);
 				x0 = Math.min(x0, b[0]);
 				z0 = Math.min(z0, b[1]);
 				x1 = Math.max(x1, b[2]);
@@ -3143,6 +3399,492 @@ public final class QuedaNaMetropole {
 					}
 				}
 			}
+		}
+
+		// ======================================================================= a faixa larga (a catástrofe, 11/10/2026)
+		/*
+		 * A FAIXA LARGA (Regra.FAIXA_LARGA; ⚑ proposta do agente, pela primeira rodada no jogo: a queda lia como uma estrada de terra estreita,
+		 * reta e de largura constante). O lugar dela é uma conta pura da coluna, na LINHA DA FAIXA (naFaixa: a ao longo dela a partir de T, a
+		 * reta do voo antes de T e o deslize depois; l de lado), feita de pedaços, cada um com a beira em onda (ondaDaBeira, um sorteio por lado)
+		 * e o dente de cada coluna (dente):
+		 * - o IMPACTO: de impacto[0] a impacto[1], a meia envergadura que chegou a T de cada lado, mais larga no meio (a LENTE);
+		 * - a ASA NO DESLIZE: a coluna a do deslize é varrida pela asa quando o nariz está em T + a + a asa atrás dele; a meia envergadura daquele
+		 *   lado nesse τ (o estado do plano: a asa que quebrou na resistência encolhe), até a parada;
+		 * - o LEQUE: de T até o fim do leque, a meia largura abrindo do raio da fuselagem mais LEQUE_NO_TOQUE até lequeNoFim (pela raiz quadrada:
+		 *   abre logo, como o leque de destroços de verdade);
+		 * - no MERGULHO: o DISCO do arrasado irregular (ONDA_DO_DISCO pela direção) e o leque à frente, no rumo do voo, até o campo.
+		 * O que ARRASA (o lote fica do piso para cima no arrasado): o impacto, a asa no deslize, o disco e, só no lote baixo (até
+		 * ANDARES_DO_LEQUE, o parque, o estacionamento, o muro), o MIOLO do leque (MIOLO_DO_LEQUE da largura). O CHÃO (o núcleo da faixa larga,
+		 * onde a parte c reescreve a coluna: a rua e a zona do arrasado dos lotes) é a faixa inteira, com o leque.
+		 */
+
+		/** O ponto (px, pz) na linha da faixa: {a, l} (a de T; antes dele pela reta do voo, depois pelo deslize; no mergulho, de D pelo voo). */
+		private double[] naFaixa(double px, double pz) {
+			Caminho k = this.caminho;
+			double vx = px - k.tx;
+			double vz = pz - k.tz;
+			double noVoo = vx * k.fx + vz * k.fz;
+			if (k.jeito == Jeito.MERGULHO || noVoo < 0) {
+				return new double[] {noVoo, vx * -k.fz + vz * k.fx};
+			}
+			return new double[] {vx * k.sx + vz * k.sz, vx * -k.sz + vz * k.sx};
+		}
+
+		/** O ponto do mundo {x, z} a 'a' ao longo da linha da faixa e 'l' de lado (o inverso do naFaixa). */
+		private double[] daFaixa(double a, double l) {
+			Caminho k = this.caminho;
+			if (k.jeito == Jeito.MERGULHO || a < 0) {
+				return new double[] {k.tx + k.fx * a - k.fz * l, k.tz + k.fz * a + k.fx * l};
+			}
+			return new double[] {k.tx + k.sx * a - k.sz * l, k.tz + k.sz * a + k.sx * l};
+		}
+
+		/** O dente da beira na coluna (x, z): de −DENTE_DA_BEIRA a DENTE_DA_BEIRA. */
+		private double dente(int x, int z) {
+			return DENTE_DA_BEIRA * (2 * h01(this.semente, x, z, R_FAIXA) - 1);
+		}
+
+		/** A onda da beira do pedaço 'fio' do lado de 'l' em 'a' (de 1 − ONDA_DA_BEIRA a 1 + ONDA_DA_BEIRA). */
+		private double ondaDaBeira(double a, double l, long fio) {
+			return 1 + ONDA_DA_BEIRA * onda(this.semente, a / PASSO_DA_BEIRA, C_FAIXA, fio * 2 + (l < 0 ? 0 : 1));
+		}
+
+		/** Quanto (a, l) fica fora do IMPACTO (blocos; 0 ou menos, dentro); +infinito longe dele. */
+		private double foraDoImpacto(double a, double l) {
+			double de = this.impacto[0];
+			double ate = this.impacto[1];
+			if (a < de - 3 || a > ate + 3) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double meio = (de + ate) / 2;
+			double t = Math.max(-1, Math.min(1, (a - meio) / Math.max(1, (ate - de) / 2)));
+			double w = this.meiaNoToque[l < 0 ? 0 : 1] * (1 - LENTE * t * t) * this.ondaDaBeira(a, l, 1);
+			return Math.max(Math.abs(l) - w, Math.max(de - a, a - ate));
+		}
+
+		/** Quanto (a, l) fica fora da ASA NO DESLIZE (a envergadura daquele lado quando a asa passou por a); +infinito sem a asa ali. */
+		private double foraDaAsa(double a, double l) {
+			if (a < 0 || this.caminho.deslize <= 0) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double tau = this.caminho.voo + a + this.sorteio.variante.asa();
+			if (tau > this.parada) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double w = this.estado(tau).meia(l < 0 ? -1 : 1);
+			if (w <= this.sorteio.medidas.raio() + 1) {
+				return Double.POSITIVE_INFINITY;
+			}
+			return Math.abs(l) - w * this.ondaDaBeira(a, l, 2);
+		}
+
+		/** A meia largura do LEQUE em a (sem a onda). */
+		private double meiaDoLeque(double a) {
+			double u = Math.max(0, Math.min(1, a / Math.max(1, this.fimDoLeque)));
+			if (this.caminho.jeito == Jeito.MERGULHO) {
+				return (this.sorteio.cratera + this.sorteio.arrasadoDoMergulho) * entre(LEQUE_DO_MERGULHO, u);
+			}
+			double w0 = this.sorteio.medidas.raio() + LEQUE_NO_TOQUE;
+			double w = w0 + (this.lequeNoFim - w0) * StrictMath.pow(u, FORMA_DO_LEQUE);
+			// a PONTA do leque (a segunda passada, 15/10/2026): além de S o leque fecha em arco (nunca a ponta reta de uma estrada cortada)
+			double dS = Math.max(0, this.parada - this.caminho.voo);
+			if (a > dS && this.fimDoLeque > dS) {
+				double v = Math.min(1, (a - dS) / (this.fimDoLeque - dS));
+				w *= Math.sqrt(Math.max(0, 1 - v * v * 0.85));
+			}
+			return w;
+		}
+
+		/** Quanto (a, l) fica fora do LEQUE ('miolo': a fração da largura, 1 o leque inteiro, MIOLO_DO_LEQUE o miolo). */
+		private double foraDoLeque(double a, double l, double miolo) {
+			if (a < -3 || a > this.fimDoLeque + 3) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double w = this.meiaDoLeque(a) * miolo * this.ondaDaBeira(a, l, 3);
+			return Math.max(Math.abs(l) - w, Math.max(-a, a - this.fimDoLeque));
+		}
+
+		/** Quanto (px, pz) fica fora do DISCO irregular do arrasado do mergulho. */
+		private double foraDoDisco(double px, double pz) {
+			double dx = px - this.caminho.dx;
+			double dz = pz - this.caminho.dz;
+			double r = Math.sqrt(dx * dx + dz * dz);
+			double raio = this.sorteio.cratera + this.sorteio.arrasadoDoMergulho;
+			if (r > raio * (1 + ONDA_DO_DISCO) + 3) {
+				return r - raio * (1 + ONDA_DO_DISCO);
+			}
+			// a onda pela DIREÇÃO (o ruído suave do ponto no círculo de raio 3: sem arco tangente)
+			double ux = r > 0 ? dx / r : 1;
+			double uz = r > 0 ? dz / r : 0;
+			double w = raio * (1 + ONDA_DO_DISCO * (2 * mancha(this.semente, 3 * ux, 3 * uz, C_FAIXA, 5) - 1));
+			return r - w;
+		}
+
+		/** O lote é BAIXO para o miolo do leque (até ANDARES_DO_LEQUE andares, o parque, o estacionamento, o muro)? */
+		static boolean baixo(Predio p) {
+			return p.andares() <= ANDARES_DO_LEQUE || aberto(p) || p.tipo() == Predio.Tipo.MURO;
+		}
+
+		/**
+		 * Quanto a coluna (px, pz) fica fora da FAIXA LARGA (o chão: o impacto, a asa no deslize e o leque; no mergulho, o disco e o leque à
+		 * frente), em blocos, com a beira em onda e o dente da coluna; 0 ou menos, dentro. +infinito sem a faixa larga (a regra desligada).
+		 */
+		public double foraDaFaixa(double px, double pz) {
+			if (!this.faixaLarga || this.caminho == null || this.longeDaFaixa(px, pz)) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double[] al = this.naFaixa(px, pz);
+			double d;
+			if (this.caminho.jeito == Jeito.MERGULHO) {
+				d = Math.min(this.foraDoDisco(px, pz), this.foraDoLeque(al[0], al[1], 1));
+			} else {
+				d = Math.min(Math.min(this.foraDoImpacto(al[0], al[1]), this.foraDaAsa(al[0], al[1])), this.foraDoLeque(al[0], al[1], 1));
+			}
+			return d + this.dente((int) Math.floor(px), (int) Math.floor(pz));
+		}
+
+		/**
+		 * Quanto a coluna (px, pz) do lote p fica fora do que a FAIXA LARGA ARRASA nele (o impacto, a asa no deslize, o disco e, no lote baixo,
+		 * o miolo do leque), em blocos; 0 ou menos, dentro. É a zona do arrasado do lote 'pelaFaixa' (o Plano.em e a fenda que abre para cima
+		 * da parte b, que sobe a partir desta beira). +infinito sem a faixa larga.
+		 */
+		public double foraDoArrasado(Predio p, double px, double pz) {
+			if (!this.faixaLarga || this.caminho == null || this.longeDaFaixa(px, pz)) {
+				return Double.POSITIVE_INFINITY;
+			}
+			double[] al = this.naFaixa(px, pz);
+			double miolo = baixo(p) ? this.foraDoLeque(al[0], al[1], MIOLO_DO_LEQUE) : Double.POSITIVE_INFINITY;
+			double d;
+			if (this.caminho.jeito == Jeito.MERGULHO) {
+				d = Math.min(this.foraDoDisco(px, pz), miolo);
+			} else {
+				d = Math.min(Math.min(this.foraDoImpacto(al[0], al[1]), this.foraDaAsa(al[0], al[1])), miolo);
+			}
+			return d + this.dente((int) Math.floor(px), (int) Math.floor(pz));
+		}
+
+		/**
+		 * A coluna fica longe da faixa larga, fora da caixa dela alargada de LONGE_DA_FAIXA (a conta barata antes da de cada pedaço; a distância
+		 * de verdade só vale até essa folga, que cobre o maior lote em volta: a fenda da parte b sobe pela distância)?
+		 */
+		private boolean longeDaFaixa(double px, double pz) {
+			double[] b = this.caixaRapida;
+			if (b == null) {
+				b = this.caixaDaFaixa(LONGE_DA_FAIXA);
+				this.caixaRapida = b;
+			}
+			return px < b[0] || px > b[2] || pz < b[1] || pz > b[3];
+		}
+
+		/** A caixa da conta barata (caixaDaFaixa alargada de LONGE_DA_FAIXA), feita na primeira pergunta: a conta é a mesma em toda thread. */
+		private volatile double[] caixaRapida;
+
+		/** A faixa larga arrasa alguma coluna do lote? */
+		private boolean arrasaAlgo(Predio p) {
+			for (int x = p.x0(); x <= p.x1(); x++) {
+				for (int z = p.z0(); z <= p.z1(); z++) {
+					if (this.foraDoArrasado(p, x + 0.5, z + 0.5) <= 0) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		/** Alguma coluna do lote fica a até 'folga' da faixa larga? */
+		public boolean pertoDaFaixa(Predio p, double folga) {
+			for (int x = p.x0(); x <= p.x1(); x++) {
+				for (int z = p.z0(); z <= p.z1(); z++) {
+					if (this.foraDaFaixa(x + 0.5, z + 0.5) <= folga) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		/** A caixa {x0, z0, x1, z1} que a faixa larga pode tocar, alargada de 'folga'. */
+		private double[] caixaDaFaixa(double folga) {
+			double meia = Math.max(Math.max(this.meiaNoToque[0], this.meiaNoToque[1]), this.lequeNoFim) * (1 + ONDA_DA_BEIRA) + DENTE_DA_BEIRA + 2 + folga;
+			double de;
+			double ate;
+			if (this.caminho.jeito == Jeito.MERGULHO) {
+				double r = (this.sorteio.cratera + this.sorteio.arrasadoDoMergulho) * Math.max(1 + ONDA_DO_DISCO, LEQUE_DO_MERGULHO[1] * (1 + ONDA_DA_BEIRA));
+				meia = Math.max(meia, r + DENTE_DA_BEIRA + 2 + folga);
+				de = -meia;
+				ate = this.fimDoLeque + 3 + folga;
+			} else {
+				de = this.impacto[0] - 3 - folga;
+				ate = Math.max(this.impacto[1], this.fimDoLeque) + 3 + folga;
+			}
+			double[] b = {Double.MAX_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, -Double.MAX_VALUE};
+			// as pontas e T nos dois rumos (na avenida, a linha dobra em T)
+			for (double a : new double[] {Math.min(de, -1e-9), -1e-9, 0, Math.max(ate, 0)}) {
+				for (double l : new double[] {-meia, meia}) {
+					double[] pp = this.daFaixa(a, l);
+					b[0] = Math.min(b[0], pp[0]);
+					b[1] = Math.min(b[1], pp[1]);
+					b[2] = Math.max(b[2], pp[0]);
+					b[3] = Math.max(b[3], pp[1]);
+				}
+			}
+			return b;
+		}
+
+		/**
+		 * As CHAMAS espalhadas (FOGO_ESPALHADO; só na queda com fogo): de CHAMAS[0] a [1] de T a S (no mergulho, no leque à frente), cada uma
+		 * de RAIO_DA_CHAMA × o raio do fogo, a até LADO_DA_CHAMA × a meia envergadura de lado; e, nos rasantes, as dos TANQUES DAS ASAS no
+		 * impacto (uma de cada asa que chegou a T). {x, z, raio}.
+		 */
+		private List<double[]> espalhar(Cidade c, Sorteio s, Caminho k) {
+			if (!s.comFogo || !c.regras.liga(Regra.FOGO_ESPALHADO)) {
+				return List.of();
+			}
+			List<double[]> l = new ArrayList<>();
+			boolean mergulho = k.jeito == Jeito.MERGULHO;
+			double comprimento = mergulho ? this.fimDoLeque * 0.8 : Math.max(0, this.parada - k.voo);
+			int n = CHAMAS[0] + (int) Math.min(CHAMAS[1] - CHAMAS[0], c.dado(0, C_CHAMAS) * (CHAMAS[1] - CHAMAS[0] + 1));
+			for (int i = 0; i < n && comprimento > 2; i++) {
+				double a = comprimento * (i + 0.15 + 0.7 * c.dado(1 + 4 * i, C_CHAMAS)) / n;
+				double lado = (2 * c.dado(2 + 4 * i, C_CHAMAS) - 1) * (mergulho ? this.meiaDoLeque(a) * 0.6 : LADO_DA_CHAMA * s.meia());
+				double[] p = this.daFaixa(a, lado);
+				l.add(new double[] {p[0], p[1], s.raioDoFogo * entre(RAIO_DA_CHAMA, c.dado(3 + 4 * i, C_CHAMAS))});
+			}
+			if (!mergulho) {
+				for (int ix = 0; ix < 2; ix++) {
+					if (this.meiaNoToque[ix] <= s.medidas.raio() + 2) {
+						continue;
+					}
+					double a = entre(this.impacto, 0.4 + 0.3 * c.dado(40 + ix, C_CHAMAS));
+					double lado = (ix == 0 ? -1 : 1) * 0.55 * this.meiaNoToque[ix];
+					double[] p = this.daFaixa(a, lado);
+					l.add(new double[] {p[0], p[1], s.raioDoFogo * entre(CHAMA_DA_ASA, c.dado(42 + ix, C_CHAMAS))});
+				}
+			}
+			return List.copyOf(l);
+		}
+
+		/**
+		 * Os MONTES DO LEQUE (a catástrofe; Origem.LEQUE): o entulho dos prédios arrasados e do avião espalhado no leque (no mergulho, no leque à
+		 * frente), um a cada AREA_POR_MONTE blocos² dele, de MONTES_DO_LEQUE[0] a [1], cada um um segmento curto no rumo, do raio e da altura
+		 * sorteados (maiores nas famílias maiores). A máscara é a de todo monte (Plano.monte: nunca num lote intocado, na praça, nas reservas
+		 * do metrô, na rodovia, além do raio − 24 nem no núcleo de antes); o chão da faixa larga deixa a coluna do monte para ele.
+		 */
+		private void montesDoLeque(Cidade c, Sorteio s, Caminho k) {
+			boolean mergulho = k.jeito == Jeito.MERGULHO;
+			double area = 0;
+			for (double a = 0; a <= this.fimDoLeque; a += 2) {
+				area += 2 * 2 * this.meiaDoLeque(a);
+			}
+			int n = (int) Math.max(MONTES_DO_LEQUE[0], Math.min(MONTES_DO_LEQUE[1], Math.round(area / AREA_POR_MONTE)));
+			double escala = 0.7 + 0.1 * s.familia;
+			double rx = mergulho ? k.fx : k.sx;
+			double rz = mergulho ? k.fz : k.sz;
+			for (int i = 0; i < n; i++) {
+				double a = this.fimDoLeque * c.dado(4 * i, C_LEQUE);
+				double lado = (2 * c.dado(4 * i + 1, C_LEQUE) - 1) * this.meiaDoLeque(a) * 0.85;
+				double raio = entre(RAIO_DO_LEQUE, c.dado(4 * i + 2, C_LEQUE)) * escala;
+				double altura = entre(ALTURA_DO_LEQUE, c.dado(4 * i + 3, C_LEQUE)) * escala;
+				double[] p = this.daFaixa(a, lado);
+				if (this.cama != null && this.foraDaCama(p[0], p[1]) <= raio + 1) {
+					// nenhum monte na cama da cauda
+					continue;
+				}
+				double meio = raio * 0.5;
+				this.montes.add(new Monte(p[0] - rx * meio, p[1] - rz * meio, p[0] + rx * meio, p[1] + rz * meio, raio, altura, Origem.LEQUE, 0,
+						Povoados.mistura(this.semente ^ C_LEQUE * 0x9E3779B97F4A7C15L ^ i)));
+			}
+		}
+
+		/**
+		 * A ALTURA BRUTA dos montes na coluna (o maior de todos, sem a máscara): o chão da faixa larga deixa a coluna do monte para ele (sem
+		 * ler o Plano.monte, que lê o núcleo: nenhum ciclo).
+		 */
+		private double alturaBruta(int x, int z) {
+			double h = 0;
+			for (int[] b : this.montesPorQuadro.getOrDefault(chave(Math.floorDiv(x, 16), Math.floorDiv(z, 16)), List.of())) {
+				if (x < b[0] || x > b[2] || z < b[1] || z > b[3]) {
+					continue;
+				}
+				h = Math.max(h, this.montes.get(b[4]).altura(x + 0.5, z + 0.5));
+			}
+			return h;
+		}
+
+		/** O índice dos montes por quadrado de 16: {x0, z0, x1, z1, o índice na lista}, em ordem. */
+		private final Map<Long, List<int[]>> montesPorQuadro = new HashMap<>();
+
+		/**
+		 * O RASGO DA ASA no bloco (x, y, z) (ASA_ARRANCA; a catástrofe, 11/10/2026: a asa arranca pedaços de andar, e não a fenda fina): em volta
+		 * do plano da asa (o meio dela em cada l), a meia altura de RASGO_NA_RAIZ na raiz a RASGO_NA_PONTA na ponta, mais a espessura da asa e o
+		 * dente de ± 1 de cada coluna, onde a asa daquele lado ainda estava (o estado no τ dela, até a parada). A casca (o concreto cai, o aço
+		 * fica); FORA longe da asa.
+		 */
+		private Parte rasgoDaAsa(int x, int y, int z) {
+			Caminho k = this.caminho;
+			Medidas m = this.sorteio.medidas;
+			Variante va = this.sorteio.variante;
+			double limite = k.jeito == Jeito.MERGULHO ? k.voo : this.parada;
+			double inteira = this.sorteio.meia();
+			double dente = 2 * h01(this.semente, x, z, R_FAIXA + 16) - 1;
+			for (int seg = 0; seg < 2; seg++) {
+				double[] slh = seg == 0 ? k.noVoo(x + 0.5, y + 0.5, z + 0.5, 0) : k.noDeslize(x + 0.5, y + 0.5, z + 0.5, m.raio(), 0);
+				if (slh == null) {
+					continue;
+				}
+				double a = Math.abs(slh[1]);
+				int lado = slh[1] < 0 ? -1 : 1;
+				double tau = slh[0] + va.asa();
+				if (tau > limite || a < m.inicioDaAsa() || a > this.estado(tau).meia(lado)) {
+					continue;
+				}
+				double fracao = Math.min(1, a / Math.max(1, inteira));
+				double meiaAltura = FaixaDoAviao.meiaEspessura(m, va, a) + RASGO_NA_RAIZ + (RASGO_NA_PONTA - RASGO_NA_RAIZ) * fracao + dente;
+				if (Math.abs(slh[2] - FaixaDoAviao.meioDaAsa(m, va, a)) <= meiaAltura) {
+					return Parte.CASCA;
+				}
+			}
+			return Parte.FORA;
+		}
+
+		/**
+		 * A CAMA DA CAUDA DE PÉ (CAMA_DA_CAUDA): nas frações CAMA_NO_DESLIZE do deslize, do lado sorteado primeiro, o retângulo ao lado do sulco
+		 * e dos riscos dos motores em que CAMA_QUE_SERVE das colunas ficam no chão da queda (podeCavar, longe das rodovias); o nível, a
+		 * mediana das bases delas. Null sem lugar.
+		 */
+		private double[] camaDaCauda(Cidade c, Sorteio s, Caminho k) {
+			double dS = this.parada - k.voo;
+			Variante va = s.variante;
+			double meiaComprida = va.comprimentoDaCauda() / 2 + FOLGA_DA_CAMA;
+			double meiaLarga = va.meiaDaCauda() + FOLGA_DA_CAMA;
+			if (dS < 2 * meiaComprida + 4) {
+				return null;
+			}
+			double dentro = Math.max(this.larguraDoSulco / 2 + 1.5, s.medidas.motorLado() + 1.5);
+			int primeiro = c.dado(2, C_FAIXA) < 0.5 ? -1 : 1;
+			for (double fracao : CAMA_NO_DESLIZE) {
+				double a = Math.max(meiaComprida + 2, fracao * dS);
+				for (int sinal : new int[] {primeiro, -primeiro}) {
+					double l = sinal * (dentro + meiaLarga);
+					double[] centro = this.daFaixa(a, l);
+					double[] cama = {centro[0], centro[1], k.sx, k.sz, meiaComprida, meiaLarga, 0};
+					List<Integer> bases = new ArrayList<>();
+					int total = 0;
+					int r = (int) Math.ceil(Math.sqrt(meiaComprida * meiaComprida + meiaLarga * meiaLarga)) + 1;
+					for (int x = (int) Math.floor(centro[0]) - r; x <= (int) Math.floor(centro[0]) + r; x++) {
+						for (int z = (int) Math.floor(centro[1]) - r; z <= (int) Math.floor(centro[1]) + r; z++) {
+							if (foraDoRetangulo(cama, x + 0.5, z + 0.5) > 0) {
+								continue;
+							}
+							total++;
+							if (this.podeCavar(x, z) && !c.naRodovia(x, z) && !this.pertoDoTunel(x, z)) {
+								bases.add(this.base(x, z));
+							}
+						}
+					}
+					if (total > 0 && bases.size() >= CAMA_QUE_SERVE * total) {
+						Collections.sort(bases);
+						cama[6] = bases.get(bases.size() / 2);
+						return cama;
+					}
+				}
+			}
+			return null;
+		}
+
+		/** Quanto (px, pz) fica fora do retângulo {x, z, rumo x, z, meia comprida, meia larga} (0 ou menos, dentro). */
+		static double foraDoRetangulo(double[] r, double px, double pz) {
+			double dx = px - r[0];
+			double dz = pz - r[1];
+			return Math.max(Math.abs(dx * r[2] + dz * r[3]) - r[4], Math.abs(-dx * r[3] + dz * r[2]) - r[5]);
+		}
+
+		/** Quanto (px, pz) fica fora da cama da cauda (+infinito sem ela). */
+		private double foraDaCama(double px, double pz) {
+			return this.cama == null ? Double.POSITIVE_INFINITY : foraDoRetangulo(this.cama, px, pz);
+		}
+
+		/** A CAMA DA CAUDA DE PÉ (a catástrofe: o mod Carros tenta a cauda de pé nela primeiro): {x, z, rumo x, z, meia comprida, meia larga, nível}, ou null. */
+		public double[] camaDaCauda() {
+			return this.cama == null ? null : this.cama.clone();
+		}
+
+		// ======================================================================= o fogo (com as chamas espalhadas)
+		/** As CHAMAS: o fogo do tonel primeiro (sem fogo, nenhuma) e as espalhadas, {x, z, raio}. */
+		public List<double[]> chamas() {
+			if (!this.fogo.tem()) {
+				return List.of();
+			}
+			List<double[]> l = new ArrayList<>(this.chamas.size() + 1);
+			l.add(new double[] {this.fogo.x(), this.fogo.z(), this.fogo.raio()});
+			for (double[] ch : this.chamas) {
+				l.add(ch.clone());
+			}
+			return l;
+		}
+
+		/**
+		 * Os ALCANCES do fogo, chama a chama ({x, z, o alcance}: o raio vezes a beira mais larga; o fogo do tonel primeiro, com o mesmo
+		 * alcanceDoFogo de antes): onde o noFogo ainda pode valer. A parte c acha o tom da pista de cada rua por eles.
+		 */
+		public List<double[]> alcancesDoFogo() {
+			List<double[]> l = this.chamas();
+			for (double[] ch : l) {
+				ch[2] = ch[2] * BEIRA_DO_FOGO[1];
+			}
+			return l;
+		}
+
+		/**
+		 * O RISCO da coluna (x, z) no chão da faixa larga (de 0 a 1): o ruído alongado no rumo da linha (ESCALA_DO_RISCO ao longo e de lado),
+		 * um por 'fio' (0 as valetas, 1 a laje solta, 2 o concreto rachado do lote, 3 o entulho derramado na rua): as marcas dos pedaços
+		 * arrastados ficam em riscos, nunca em manchas redondas.
+		 */
+		public double riscoDaFaixa(int x, int z, long fio) {
+			double[] al = this.naFaixa(x + 0.5, z + 0.5);
+			return mancha(this.semente, al[0] / ESCALA_DO_RISCO[0], al[1] / ESCALA_DO_RISCO[1], R_FAIXA, fio);
+		}
+
+		/** A coluna do chão da faixa larga na rua com o ENTULHO derramado em cima (o risco 3 acima de ENTULHO_NA_RUA)? */
+		public boolean entulhoNaRua(int x, int z) {
+			return this.riscoDaFaixa(x, z, 3) > ENTULHO_NA_RUA;
+		}
+
+		/** A coluna do chão da faixa larga no lote arrasado com o CONCRETO RACHADO (o risco 2 acima de CONCRETO_DA_FAIXA; senão, o entulho)? */
+		public boolean concretoNoLote(int x, int z) {
+			return this.riscoDaFaixa(x, z, 2) > CONCRETO_DA_FAIXA;
+		}
+
+		/** A coluna fica numa das chamas espalhadas (a beira pelo ruído, de 0,7 a 1,25 do raio)? */
+		private boolean nasChamas(int x, int z) {
+			for (double[] ch : this.chamas) {
+				double dx = x + 0.5 - ch[0];
+				double dz = z + 0.5 - ch[1];
+				double d2 = dx * dx + dz * dz;
+				double r = ch[2] * BEIRA_DO_FOGO[1];
+				if (d2 > r * r) {
+					continue;
+				}
+				double beira = ch[2] * entre(BEIRA_DO_FOGO, mancha(this.semente, x / ESCALA_DA_CHAMA, z / ESCALA_DA_CHAMA, C_CHAMAS, 7));
+				if (d2 <= beira * beira) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * O FOGO EM (x, z): a menor distância a uma chama sobre o raio dela (o fogo do tonel e as espalhadas; 0 no centro, 1 na beira);
+		 * +infinito sem fogo. A parte b sobe as plumas pela chama mais perto (a chance de 90% no centro a 20% na beira).
+		 */
+		public double fogoEm(double x, double z) {
+			double melhor = Double.POSITIVE_INFINITY;
+			for (double[] ch : this.chamas()) {
+				double dx = x - ch[0];
+				double dz = z - ch[1];
+				melhor = Math.min(melhor, Math.sqrt(dx * dx + dz * dz) / Math.max(1, ch[2]));
+			}
+			return melhor;
 		}
 
 		// ======================================================================================= a API: o resumo
@@ -3439,10 +4181,14 @@ public final class QuedaNaMetropole {
 				if (co.separado() && y >= co.fundo()) {
 					return Parte.MIOLO;
 				}
+				// o arrasado da FAIXA LARGA (a catástrofe, 11/10/2026): o impacto, a asa no deslize, o disco irregular, o miolo do leque
+				if (co.pelaFaixa() && this.foraDoArrasado(p, x + 0.5, z + 0.5) <= 0) {
+					return Parte.MIOLO;
+				}
 				if (k.jeito == Jeito.MERGULHO) {
 					double dx = x + 0.5 - k.dx;
 					double dz = z + 0.5 - k.dz;
-					if (Math.sqrt(dx * dx + dz * dz) <= this.sorteio.cratera + this.sorteio.arrasadoDoMergulho) {
+					if (!this.faixaLarga && Math.sqrt(dx * dx + dz * dz) <= this.sorteio.cratera + this.sorteio.arrasadoDoMergulho) {
 						return Parte.MIOLO;
 					}
 				} else {
@@ -3462,6 +4208,12 @@ public final class QuedaNaMetropole {
 				if (dx * dx + dy * dy + dz * dz <= e[3] * e[3]) {
 					return Parte.MIOLO;
 				}
+			}
+			// a ASA ARRANCA pedaços de andar (a catástrofe): no prédio só da asa (E), em volta da fenda fina, o rasgo de até um andar de cada lado
+			// (a casca). ⛑ No rasgo (C), no alto cortado (B) e no arrasado (D), o rasgo largo derrubava os andares de cima do rasgo (de 81 para
+			// 56% de pé: a crítica, 1), deixava paredes sozinhas no alto cortado e o degrau ao lado do arrasado (o CorteDaQuedaTest)
+			if (parte == Parte.FORA && co.classe() == Classe.SO_A_ASA && this.cidade.regras.liga(Regra.ASA_ARRANCA)) {
+				return this.rasgoDaAsa(x, y, z);
 			}
 			return parte;
 		}
@@ -3537,6 +4289,16 @@ public final class QuedaNaMetropole {
 		public boolean lajeSolta(int x, int z) {
 			Marca mk = this.marcaPelaConta(x, z);
 			Regras r = this.cidade.regras;
+			if (mk != null && mk.leque() && this.cama != null && this.foraDaCama(x + 0.5, z + 0.5) <= 0) {
+				// a cama da cauda de pé fica sem a laje solta
+				return false;
+			}
+			if (mk != null && mk.leque()) {
+				// o CHÃO DA FAIXA LARGA (a catástrofe, 11/10/2026): o asfalto arrancado em placas, nas manchas da pista (sem a terra, a valeta, o
+				// morrinho e o queimado)
+				return r.liga(Regra.LAJE_SOLTA) && mk.rua() && !mk.revirada() && mk.delta() == 0 && !mk.queimado() && this.cidade.pista(x, z)
+						&& !this.entulhoNaRua(x, z) && this.riscoDaFaixa(x, z, 1) > LAJE_DA_FAIXA;
+			}
 			boolean naPista = r.liga(Regra.LAJE_NA_PISTA);
 			if (mk == null || !mk.beira() || !mk.rua() || mk.revirada() || mk.delta() != 0 || naPista && mk.queimado() || !r.liga(Regra.LAJE_SOLTA)) {
 				return false;
@@ -3583,10 +4345,14 @@ public final class QuedaNaMetropole {
 
 		private boolean naZonaDoArrasado(Corte co, int x, int z) {
 			Caminho k = this.caminho;
+			// a zona da FAIXA LARGA no lote arrasado por ela (a catástrofe, 11/10/2026: a mesma do Plano.em)
+			if (co.pelaFaixa() && this.foraDoArrasado(co.predio(), x + 0.5, z + 0.5) <= 0) {
+				return true;
+			}
 			if (k.jeito == Jeito.MERGULHO) {
 				double dx = x + 0.5 - k.dx;
 				double dz = z + 0.5 - k.dz;
-				return Math.sqrt(dx * dx + dz * dz) <= this.sorteio.cratera + this.sorteio.arrasadoDoMergulho;
+				return !this.faixaLarga && Math.sqrt(dx * dx + dz * dz) <= this.sorteio.cratera + this.sorteio.arrasadoDoMergulho;
 			}
 			// até a coluna do nariz (o meio dela passa de S por até ~0,7 bloco; a revisão, 10/10/2026: a coluna de S = D, no fim do deslize,
 			// ficava fora do arrasado do lote e não era lugar de peça)
@@ -3711,6 +4477,46 @@ public final class QuedaNaMetropole {
 					}
 				}
 			}
+			boolean leque = false;
+			if (!no && this.cama != null && this.foraDaCama(px, pz) <= 0 && !this.cidade.naRodovia(x, z)) {
+				// a CAMA DA CAUDA DE PÉ (a catástrofe): o chão raspado plano no nível dela, o degrau de até 2 (vence o monte: a coluna é do núcleo)
+				no = true;
+				leque = true;
+				delta = Math.max(-2, Math.min(2, (int) this.cama[6] - this.base(x, z)));
+			}
+			if (!no && this.faixaLarga) {
+				// O CHÃO DA FAIXA LARGA (a catástrofe, 11/10/2026): o impacto, a asa no deslize e o leque (no mergulho, o disco e o leque à frente),
+				// na rua e na zona do arrasado dos lotes (o podeCavar, abaixo), longe das rodovias que chegam; a coluna do monte fica para ele
+				double fora = this.foraDaFaixa(px, pz);
+				if (fora <= 0 && this.alturaBruta(x, z) < 0.5 && !this.cidade.naRodovia(x, z)) {
+					no = true;
+					leque = true;
+					if (fora > -BEIRA_DA_FAIXA) {
+						// a beira: sem cavar e sem a terra (nenhum degrau novo contra o chão de fora: o chão de antes rachado)
+						beira = true;
+					} else {
+						double[] al = this.naFaixa(px, pz);
+						// a valeta longe da terra empurrada e da bacia (o degrau entre elas passaria de 2)
+						boolean livre = (this.terra == null || StrictMath.hypot(px - this.terra[0], pz - this.terra[1]) > 6)
+								&& (this.centroDaBacia == null || StrictMath.hypot(px - this.centroDaBacia[0], pz - this.centroDaBacia[1]) > s.bacia + 2);
+						boolean noImpacto = k.jeito != Jeito.MERGULHO && al[0] >= this.impacto[0] && al[0] <= this.impacto[1];
+						boolean riscoDaAsa = noImpacto
+								&& Math.abs(Math.abs(al[1]) - LUGAR_DO_RISCO * this.meiaNoToque[al[1] < 0 ? 0 : 1]) <= RISCO_DA_ASA;
+						boolean aoLadoDoSulco = k.jeito != Jeito.MERGULHO && al[0] >= 0 && al[0] <= this.fimDoSulco - k.voo
+								&& Math.abs(al[1]) <= this.larguraDoSulco / 2 + 1 + TERRA_DO_SULCO;
+						// nenhuma valeta perto dos túneis do metrô (a cratera e o que cava ficam a CRATERA_DO_METRO ou mais deles)
+						livre &= !this.pertoDoTunel(x, z);
+						// o CHÃO DO AVIÃO ao lado do sulco sem valeta (as seções do mod Carros deitam ao longo da linha: o chão mole as recusa)
+						livre &= k.jeito == Jeito.MERGULHO || Math.abs(al[1]) > this.larguraDoSulco / 2 + 1 + TERRA_DO_SULCO + CHAO_DO_AVIAO;
+						if (livre && (riscoDaAsa || this.riscoDaFaixa(x, z, 0) > VALETA)) {
+							revirada = true;
+							delta = -1;
+						} else {
+							revirada = aoLadoDoSulco && ruido < TERRA_JOGADA;
+						}
+					}
+				}
+			}
 			if (!no || !this.podeCavar(x, z)) {
 				return null;
 			}
@@ -3721,7 +4527,18 @@ public final class QuedaNaMetropole {
 				delta = -1;
 			}
 			queimado |= this.noFogo(x, z);
-			return new Marca(delta, this.cidade.rua(x, z), revirada, beira, queimado);
+			return new Marca(delta, this.cidade.rua(x, z), revirada, beira, queimado, leque);
+		}
+
+		/** A coluna fica a menos de CRATERA_DO_METRO + 1 de um túnel do metrô (a caixa do túnel com o lado, ±TUNEL)? */
+		private boolean pertoDoTunel(int x, int z) {
+			double m = CRATERA_DO_METRO + 1;
+			for (int[] t : this.cidade.tuneis) {
+				if (x >= t[0] - m && x <= t[2] + m && z >= t[1] - m && z <= t[3] + m) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/** A coluna fica em cima de uma linha rasa do metrô (o sulco ali com 1 de fundo: o teto do túnel fica 2 abaixo do asfalto)? */
@@ -3749,21 +4566,15 @@ public final class QuedaNaMetropole {
 		 * núcleo, num lote intocado (só nos lotes golpeados: CO:489), na praça, nas reservas do metrô nem além do raio − 24.
 		 */
 		public double monte(int x, int z) {
-			double h = 0;
-			for (Monte mo : this.montes) {
-				int[] b = mo.caixa();
-				if (x < b[0] || x > b[2] || z < b[1] || z > b[3]) {
-					continue;
-				}
-				h = Math.max(h, mo.altura(x + 0.5, z + 0.5));
-			}
-			if (h <= 0 || !this.podeMonte(x, z)) {
+			double h = this.alturaBruta(x, z);
+			if (h <= 0 || !this.podeMonte(x, z, true)) {
 				return 0;
 			}
 			return h;
 		}
 
-		private boolean podeMonte(int x, int z) {
+		/** O podeMonte; 'conferirMarca' falso quando quem chama já sabe que a coluna não é do núcleo (o zonaPelaConta: a marca, uma vez só). */
+		private boolean podeMonte(int x, int z, boolean conferirMarca) {
 			Cidade c = this.cidade;
 			Regras r = c.regras;
 			if (r.liga(Regra.BORDA) && c.doCentro(x + 0.5, z + 0.5) > c.raio - BORDA) {
@@ -3785,7 +4596,7 @@ public final class QuedaNaMetropole {
 					return false;
 				}
 			}
-			return this.marcaPelaConta(x, z) == null;
+			return !conferirMarca || this.marcaPelaConta(x, z) == null;
 		}
 
 		private boolean naRodovia(int x, int z) {
@@ -3807,7 +4618,9 @@ public final class QuedaNaMetropole {
 			if (this.marcaPelaConta(x, z) != null) {
 				return Zona.NUCLEO;
 			}
-			if (Math.round(this.monte(x, z)) >= 1) {
+			// o monte (a marca já conferida: nula)
+			double h = this.alturaBruta(x, z);
+			if (h > 0 && Math.round(h) >= 1 && this.podeMonte(x, z, false)) {
 				return Zona.MONTE;
 			}
 			Caminho k = this.caminho;
@@ -4011,6 +4824,8 @@ public final class QuedaNaMetropole {
 				naFaixa = slh != null && slh[0] >= k.voo - 10 && slh[0] <= this.parada + ALEM_DE_S * (this.parada - k.voo) + 5
 						&& Math.abs(slh[1]) <= Math.max(this.sorteio.meia(), LADO_DOS_MOTORES) + 2;
 			}
+			// a faixa larga inteira (a catástrofe, 11/10/2026: o impacto, a asa no deslize, o leque, o disco e o leque do mergulho)
+			naFaixa |= this.foraDaFaixa(px, pz) <= 0;
 			if (!naFaixa) {
 				return false;
 			}
@@ -4099,6 +4914,10 @@ public final class QuedaNaMetropole {
 		public boolean noFogo(int x, int z) {
 			if (!this.fogo.tem()) {
 				return false;
+			}
+			// as chamas espalhadas (a catástrofe, 11/10/2026: FOGO_ESPALHADO)
+			if (!this.chamas.isEmpty() && this.nasChamas(x, z)) {
+				return true;
 			}
 			double dx = x + 0.5 - this.fogo.x();
 			double dz = z + 0.5 - this.fogo.z();
@@ -4242,6 +5061,19 @@ public final class QuedaNaMetropole {
 				double d = c.distancia(e.x(), e.z());
 				if (d <= e.raio() && e.y() - e.raio() <= this.cidade.chao(e.x(), e.z()) + 2) {
 					return true;
+				}
+			}
+			// o chão da FAIXA LARGA (a catástrofe, 11/10/2026): a esfera que chega ao chão em cima de uma coluna do núcleo (as cápsulas das
+			// caixas são as do núcleo de antes, mais estreito)
+			if (this.faixaLarga && e.y() - e.raio() <= this.cidade.chao(e.x(), e.z()) + 2
+					&& e.x() + e.raio() >= this.extensao[0] && e.x() - e.raio() <= this.extensao[2] && e.z() + e.raio() >= this.extensao[1]
+					&& e.z() - e.raio() <= this.extensao[3]) {
+				for (int x = (int) Math.floor(e.x() - e.raio()); x <= e.x() + e.raio(); x++) {
+					for (int z = (int) Math.floor(e.z() - e.raio()); z <= e.z() + e.raio(); z++) {
+						if (e.distancia(x, z) <= e.raio() && this.nucleo(x, z)) {
+							return true;
+						}
+					}
 				}
 			}
 			return false;

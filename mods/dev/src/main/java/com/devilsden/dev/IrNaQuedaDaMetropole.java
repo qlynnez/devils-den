@@ -17,9 +17,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 import com.devilsden.carros.Avioes;
+import com.devilsden.carros.Carro;
 import com.devilsden.carros.QuedasNaMetropole;
 import com.devilsden.carros.Trens;
 import com.devilsden.carros.bloco.BlocoCarro;
@@ -56,6 +58,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -68,6 +71,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * As QUEDAS DE AVIÃO DENTRO DAS METRÓPOLES (QuedaNaMetropole, das Ruínas, e QuedasNaMetropole, do mod Carros), debaixo de
@@ -95,15 +99,17 @@ import net.minecraft.world.phys.AABB;
  * do rasgo, a linha do primeiro prédio golpeado a S, olhando o ponto do rasgo mais perto dele: a VISTA tras recua pela rodovia, o rumo
  * dela no encontro), torre (a torre cortada mais perto de quem chamou, na altura do corte: a ALT conta do corte),
  * rasgo (o meio do andar rasgado mais perto: a ALT conta do eixo, 0 é o olho no eixo), silhueta (a fachada da entrada do prédio da
- * silhueta, na altura do eixo), cauda (a seção da cauda que o mod Carros pôs), metro (o núcleo sobre o túnel do metrô mais perto de S, ou
+ * silhueta, na altura do eixo), cauda (o meio das células do grupo da cauda que o mod Carros pôs), metro (o núcleo sobre o túnel do metrô
+ * mais perto de S, ou
  * o ponto da linha do metrô mais perto do rasgo), rotatoria (o centro da rotatória de pé, com o rumo para o rasgo: a VISTA tras põe o
  * rasgo atrás dela) e cima (o meio do rasgo, do primeiro prédio golpeado a S). As VISTAs, pelo rumo do avião ali (o do voo antes de T, o
  * do deslize depois; na rodovia, o da rodovia no encontro, para dentro da cidade; na rotatória, o do centro para o rasgo): lado (o
  * esquerdo), outro_lado, frente, tras, diagonal (3/4 da frente, do lado esquerdo), diagonal_tras e cima (de cima, com o avião voando da
  * esquerda para a direita na foto). A câmera fica ABAIXO DAS NUVENS (o pé em y 180 no máximo: na 1.20.1 elas ficam em y 192), nunca a
- * menos de 3 do ponto que ela olha (num lugar alto, ela fica acima delas, e o chat diz), e FORA DOS PRÉDIOS (Obstaculos, livre: a
- * câmera que cai num bloco do desenho de um lote, numa sala dele, no chão ou no avião anda pela vista até o ar, ou sobe para 2 acima do
- * prédio; nas cenas rasgo e silhueta, de dentro de propósito, só o bloco conta; o chat diz). O chat diz a cidade, a família, o jeito,
+ * menos de 3 do ponto que ela olha (num lugar alto, ela fica acima delas, e o chat diz), FORA DOS PRÉDIOS e COM A LINHA LIVRE até o ponto
+ * que ela olha (Obstaculos, livre: a câmera que cai num bloco do desenho de um lote, numa sala dele, no chão ou no avião, ou cuja linha
+ * até o ponto um bloco corta, anda pela vista até o olho ficar no ar com a linha livre, ou sobe; nas cenas rasgo e silhueta, de dentro de
+ * propósito, a sala não conta; o chat diz; a linha desde 11/10/2026). O chat diz a cidade, a família, o jeito,
  * "S em (x, z)" (duas vistas com o mesmo S são a mesma queda), os prédios tocados e o lugar. A chave "todas" do mundo de teste
  * (ChaveDaQuedaNaMetropole, salva no mundo, ligada pelo passo "chave" do roteiro) põe a queda em toda metrópole: o chat das quedas diz se
  * ela está ligada.
@@ -156,9 +162,19 @@ final class IrNaQuedaDaMetropole {
 
 	/**
 	 * O lugar de uma CENA: o alvo (x, z) em volta do qual a VISTA põe a câmera, a base da ALT (y), o ponto que a câmera olha {x, y, z}, o
-	 * rumo das VISTAs {fx, fz} (unitário) e o que é (o chat).
+	 * rumo das VISTAs {fx, fz} (unitário), o que é (o chat) e o que ela olha, que não tapa a linha da câmera até o ponto (Obstaculos.linha):
+	 * as células do avião olhadas ('doAlvo': a cauda; vazio nas outras cenas: nelas o avião inteiro é o assunto e não tapa nada) e o prédio
+	 * olhado ('doPredio': a torre cortada, o andar rasgado, a fachada da silhueta, o primeiro prédio golpeado da entrada, o monumento da
+	 * rotatória; null nas outras).
 	 */
-	record Lugar(double x, double z, double base, double[] olhar, double[] rumo, String descricao) {
+	record Lugar(double x, double z, double base, double[] olhar, double[] rumo, String descricao, Set<Long> doAlvo, Predio doPredio) {
+		Lugar(double x, double z, double base, double[] olhar, double[] rumo, String descricao) {
+			this(x, z, base, olhar, rumo, descricao, Set.of(), null);
+		}
+
+		Lugar(double x, double z, double base, double[] olhar, double[] rumo, String descricao, Predio doPredio) {
+			this(x, z, base, olhar, rumo, descricao, Set.of(), doPredio);
+		}
 	}
 
 	/** A câmera: o pé (x, y, z), o yaw e o pitch, e a altura pedida (o pé antes do teto das nuvens). */
@@ -546,9 +562,24 @@ final class IrNaQuedaDaMetropole {
 				return noChao(q, planta, e[0], e[2], rumoEm(q, sS), "o meio do deslize, de T a S");
 			}
 			case "cima" -> {
+				// o ponto do rasgo ABERTO PARA O CÉU mais perto do meio dele (11/10/2026: o meio pode ficar debaixo de um prédio que ficou de pé
+				// sobre o rasgo, a asa ou o rasgo do andar, e de cima a foto mostrava o telhado dele)
 				double s0 = primeiroGolpe(q);
-				double[] e = q.eixo((s0 + sS) / 2);
-				return noChao(q, planta, e[0], e[2], rumoEm(q, sS), "o meio do rasgo, do primeiro prédio golpeado a S");
+				double meio = (s0 + sS) / 2;
+				double melhor = meio;
+				procura:
+				for (double d = 0; d <= (sS - s0) / 2 + 1e-9; d += PASSO) {
+					for (double sg : new double[] {meio - d, meio + d}) {
+						double[] e = q.eixo(sg);
+						if (sg >= s0 && sg <= sS && abertoParaOCeu(r, planta, (int) Math.floor(e[0]), (int) Math.floor(e[2]))) {
+							melhor = sg;
+							break procura;
+						}
+					}
+				}
+				double[] e = q.eixo(melhor);
+				return noChao(q, planta, e[0], e[2], rumoEm(q, sS), String.format(Locale.ROOT, "o meio do rasgo, do primeiro prédio golpeado a S%s",
+						Math.abs(melhor - meio) < 1e-9 ? "" : String.format(Locale.ROOT, " (o ponto aberto para o céu a %.0f do meio)", Math.abs(melhor - meio))));
 			}
 			case "entrada" -> {
 				// a BORDA da cidade pela linha (o último s antes de T ainda fora do círculo; sem ele, E): a VISTA tras recua pela própria linha,
@@ -579,9 +610,15 @@ final class IrNaQuedaDaMetropole {
 				double[] o = q.eixo(sOlhar);
 				double[] d = q.eixo(sDentro);
 				int base = planta.chaoDaPlanta((int) Math.floor(d[0]), (int) Math.floor(d[2]));
+				Predio primeiro = null;
+				for (Corte co : q.cortes()) {
+					if (noPredio && co.classe().golpe() && co.sMin() <= s0 + 1e-9) {
+						primeiro = co.predio();
+					}
+				}
 				return new Lugar(b[0], b[2], base, new double[] {o[0], o[1], o[2]}, q.rumoDoVoo(), String.format(Locale.ROOT,
 						"a borda da cidade pela linha, olhando %s (a %.0f da borda e a %.0f de T, a linha %.0f acima do chão)", noPredio
-								? "o primeiro prédio golpeado no voo" : "a linha na borda", sOlhar - sBorda, sT - sOlhar, o[1] - base));
+								? "o primeiro prédio golpeado no voo" : "a linha na borda", sOlhar - sBorda, sT - sOlhar, o[1] - base), primeiro);
 			}
 			case "rodovia" -> {
 				// o RASGO é a linha do primeiro prédio golpeado a S (antes dele, o avião ainda voa alto sobre a cidade inteira: a câmera
@@ -639,7 +676,7 @@ final class IrNaQuedaDaMetropole {
 					throw new SemACena("a queda não tem alto cortado (B)");
 				}
 				double[] c = meio(co);
-				return new Lugar(c[0], c[1], co.fundo(), new double[] {c[0], co.fundo(), c[1]}, q.rumoDoVoo(), "a torre cortada: " + predio(co));
+				return new Lugar(c[0], c[1], co.fundo(), new double[] {c[0], co.fundo(), c[1]}, q.rumoDoVoo(), "a torre cortada: " + predio(co), co.predio());
 			}
 			case "rasgo", "silhueta" -> {
 				List<Corte> l = new ArrayList<>();
@@ -663,25 +700,36 @@ final class IrNaQuedaDaMetropole {
 				double s = cena.equals("silhueta") ? co.sMin() : (co.sMin() + co.sMax()) / 2;
 				double[] e = q.eixo(s);
 				return new Lugar(e[0], e[2], e[1] - OLHO, new double[] {e[0], e[1], e[2]}, rumoEm(q, s), (cena.equals("silhueta")
-						? "a fachada da silhueta: " : "o andar rasgado: ") + predio(co));
+						? "a fachada da silhueta: " : "o andar rasgado: ") + predio(co), co.predio());
 			}
 			case "cauda" -> {
+				// O MEIO DA CAUDA (11/10/2026, a primeira rodada no jogo: a câmera olhava 2 acima do chão debaixo do meio da seção, e a foto saía
+				// com o chão queimado e a cauda fora dela): o meio da caixa das células do GRUPO da seção da cauda (a cauda, a deriva e os
+				// profundores juntos), na altura do meio dela; a linha da câmera até lá passa pelas células dela
 				QuedasNaMetropole.Plano pl = QuedasNaMetropole.daQueda(planta, r);
 				for (QuedasNaMetropole.Posta p : pl.medidas().onde()) {
 					if (!p.naCena().equals("cauda")) {
 						continue;
 					}
-					double base = Double.NaN;
+					Avioes.Secao da = null;
 					for (Avioes.Secao se : pl.avioes().secoes()) {
 						if (se.carro().x() == p.x() && se.carro().z() == p.z()) {
-							base = se.carro().chao();
+							da = se;
 						}
 					}
-					if (Double.isNaN(base)) {
-						base = chao(q, planta, p.x(), p.z()) + 1;
+					if (da == null) {
+						continue;
 					}
-					return new Lugar(p.x(), p.z(), base, new double[] {p.x(), base + 2, p.z()}, rumoEm(q, sS), String.format(Locale.ROOT,
-							"a cauda (%s, pedida %s)", p.jeito(), q.cauda().pose().name().toLowerCase(Locale.ROOT)));
+					Set<Long> celulas = new HashSet<>();
+					for (Avioes.Secao se : pl.avioes().secoes()) {
+						if (se == da || da.centro() != null && Arrays.equals(se.centro(), da.centro())) {
+							celulas.addAll(se.celulas());
+						}
+					}
+					double[] c = meioDasCelulas(celulas);
+					double base = da.carro().chao();
+					return new Lugar(c[0], c[2], base, c, rumoEm(q, sS), String.format(Locale.ROOT, "a cauda (%s, pedida %s), o meio das %d células dela",
+							p.jeito(), q.cauda().pose().name().toLowerCase(Locale.ROOT), celulas.size()), Set.copyOf(celulas), null);
 				}
 				throw new SemACena("a cauda não ficou (o plano pediu " + q.cauda().pose().name().toLowerCase(Locale.ROOT) + "; a cena pôs "
 						+ pl.medidas().cauda() + ")");
@@ -741,10 +789,41 @@ final class IrNaQuedaDaMetropole {
 				double[] e = q.eixo(l[0]);
 				int piso = ro.centro().piso();
 				return new Lugar(cx, cz, piso + 1, new double[] {cx, piso + MEIO_DO_MONUMENTO, cz}, direcao(cx, cz, e[0], e[2], q.rumoDoVoo()),
-						String.format(Locale.ROOT, "o centro da rotatória (%s), a %.0f do rasgo", ro.tipoDoCentro().name().toLowerCase(Locale.ROOT), l[1]));
+						String.format(Locale.ROOT, "o centro da rotatória (%s), a %.0f do rasgo", ro.tipoDoCentro().name().toLowerCase(Locale.ROOT), l[1]),
+						ro.centro());
 			}
 			default -> throw new SemACena("a cena vai de: " + String.join(", ", CENAS));
 		}
+	}
+
+	/** A coluna (x, z) fica aberta para o céu (nenhum bloco sólido do desenho de um lote da planta nela, do piso para cima)? */
+	static boolean abertoParaOCeu(Rodovias r, PlantaDaMetropole planta, int x, int z) {
+		for (Predio p : planta.predios()) {
+			if (!p.contem(x, z)) {
+				continue;
+			}
+			Volume v = r.volume(p, planta.explosoes());
+			for (int ly = 1; ly < v.altura; ly++) {
+				if (v.em(x - p.x0(), ly, z - p.z0()).solida()) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** O meio da caixa das células {x, y, z} (o meio dos blocos). */
+	static double[] meioDasCelulas(Set<Long> celulas) {
+		int[] a = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
+		int[] b = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+		for (long k : celulas) {
+			int[] v = {BlockPos.getX(k), BlockPos.getY(k), BlockPos.getZ(k)};
+			for (int i = 0; i < 3; i++) {
+				a[i] = Math.min(a[i], v[i]);
+				b[i] = Math.max(b[i], v[i]);
+			}
+		}
+		return new double[] {(a[0] + b[0] + 1) / 2.0, (a[1] + b[1] + 1) / 2.0, (a[2] + b[2] + 1) / 2.0};
 	}
 
 	/** O trecho de onde sai o rumo da rodovia no encontro (blocos, ao longo dela). */
@@ -912,7 +991,16 @@ final class IrNaQuedaDaMetropole {
 
 		/** O bloco sólido do desenho de um prédio ou do chão da conta em (x, y, z) (o que é), ou null. */
 		String naConta(int x, int y, int z) {
+			return this.naConta(x, y, z, null);
+		}
+
+		/** O mesmo, sem o prédio 'menos' (o olhado). */
+		String naConta(int x, int y, int z, Predio menos) {
 			for (Predio p : this.lotesEm(x, z)) {
+				if (menos != null && p.x0() == menos.x0() && p.z0() == menos.z0() && p.x1() == menos.x1() && p.z1() == menos.z1()) {
+					// o lote olhado (o mesmo retângulo: a ficha dele pode ter o estado trocado pelo degradê)
+					continue;
+				}
 				Volume v = this.volume(p);
 				int lx = x - p.x0();
 				int ly = y - p.piso();
@@ -963,6 +1051,39 @@ final class IrNaQuedaDaMetropole {
 		}
 
 		/**
+		 * A LINHA do olho (ox, oy, oz) até o ponto do lugar (11/10/2026, a primeira rodada no jogo: a câmera livre de bloco olhava a parede do
+		 * prédio da frente, e a da cauda, o chão): o que a corta (um bloco do desenho de um prédio ou do chão da conta, a cada
+		 * PASSO_DA_LINHA), ou null se livre. O que a câmera olha não tapa: o prédio olhado (Lugar.doPredio) e, na cena da cauda, as células
+		 * dela (Lugar.doAlvo), e só ali o resto do avião tapa (nas outras, o avião é o assunto); nem os últimos PERTO_DO_ALVO blocos antes do
+		 * ponto (PERTO_DAS_CELULAS na cauda: o ponto fica no chão, na fachada ou dentro do corte olhado).
+		 */
+		String linha(double ox, double oy, double oz, Lugar l) {
+			double[] alvo = l.olhar();
+			Set<Long> doAlvo = l.doAlvo();
+			double dx = alvo[0] - ox;
+			double dy = alvo[1] - oy;
+			double dz = alvo[2] - oz;
+			double n = Math.sqrt(dx * dx + dy * dy + dz * dz);
+			double ate = n - (doAlvo.isEmpty() ? PERTO_DO_ALVO : PERTO_DAS_CELULAS);
+			long ultimo = Long.MIN_VALUE;
+			for (double t = 0; t <= ate; t += PASSO_DA_LINHA) {
+				int bx = (int) Math.floor(ox + dx * t / n);
+				int by = (int) Math.floor(oy + dy * t / n);
+				int bz = (int) Math.floor(oz + dz * t / n);
+				long k = BlockPos.asLong(bx, by, bz);
+				if (k == ultimo || doAlvo.contains(k)) {
+					continue;
+				}
+				ultimo = k;
+				String b = !doAlvo.isEmpty() && this.aviao.contains(k) ? "o avião" : this.naConta(bx, by, bz, l.doPredio());
+				if (b != null) {
+					return String.format(Locale.ROOT, "um bloco de %s em (%d, %d, %d), a %.0f do ponto olhado", b, bx, by, bz, n - t);
+				}
+			}
+			return null;
+		}
+
+		/**
 		 * O que ocupa a caixa do jogador com o pé em (x, y, z): um bloco (do pé à cabeça, nas colunas da caixa) ou, sem 'soBloco', a casca de um
 		 * prédio em volta do olho (a sala); null se livre.
 		 */
@@ -993,14 +1114,108 @@ final class IrNaQuedaDaMetropole {
 				p.x1(), p.z0(), p.z1());
 	}
 
+	/** O passo da LINHA da câmera (blocos) e os blocos antes do ponto olhado que ela não confere (as células do alvo: só estes antes dele). */
+	static final double PASSO_DA_LINHA = 0.25;
+	static final double PERTO_DO_ALVO = 4;
+	static final double PERTO_DAS_CELULAS = 1;
+	/** O passo da busca do lugar com a linha livre (blocos, na horizontal e na altura). */
+	static final double PASSO_DA_BUSCA = 4;
+
 	/**
-	 * A CÂMERA FORA DOS PRÉDIOS: a câmera 'c' da cena, se algo a ocupa (Obstaculos.ocupa: o bloco do pé à cabeça; fora das cenas DE_DENTRO,
-	 * também a sala de um prédio em volta do olho), ANDA pela vista, na mesma altura, para o ponto que ela olha, um bloco de cada vez, até
-	 * ficar livre (no máximo até ACIMA_DO_OLHAR dele); sem achar (ou de cima), SOBE na própria coluna para ACIMA_DO_PREDIO acima do alto das
-	 * colunas da caixa dela (o prédio, o chão, o avião). Ela continua olhando o lugar. ⚑ Andar primeiro é proposta do agente (10/10/2026): a
-	 * foto fica com o mesmo ângulo, um pouco mais perto; subir muda a foto inteira.
+	 * A CÂMERA FORA DOS PRÉDIOS E COM A LINHA LIVRE: a câmera 'c' da cena fica onde está se nada a ocupa (Obstaculos.ocupa: o bloco do pé à
+	 * cabeça; fora das cenas DE_DENTRO, também a sala de um prédio em volta do olho) e se a LINHA do olho até o ponto que ela olha não é
+	 * cortada (Obstaculos.linha; 11/10/2026, a primeira rodada no jogo: livre de bloco, a câmera olhava a parede do prédio da frente, e a da
+	 * cauda, o chão queimado; com 'comLinha' falso, só na prova, a regra de antes). Senão ANDA PELA VISTA (a reta do olho até o ponto, em
+	 * 3D: a foto fica com o mesmo ângulo, um pouco mais perto), um bloco de cada vez, até o olho ficar no ar com a linha livre (até
+	 * ACIMA_DO_OLHAR do ponto); sem achar (ou de cima), SOBE na própria coluna, de ACIMA_DO_PREDIO acima do alto das colunas da caixa dela,
+	 * um bloco de cada vez, até a linha ficar livre (até as nuvens, ou ACIMA_DO_OLHAR acima do ponto, o que for mais alto); sem achar, a
+	 * BUSCA, mais perto na horizontal e mais alto (a cada PASSO_DA_BUSCA); sem achar, fica no primeiro lugar livre de bloco e o chat diz
+	 * que a linha continua cortada. Ela continua olhando o lugar.
 	 */
 	static Livre livre(Camera c, Lugar l, String cena, String vista, Obstaculos o) {
+		return livre(c, l, cena, vista, o, true);
+	}
+
+	static Livre livre(Camera c, Lugar l, String cena, String vista, Obstaculos o, boolean comLinha) {
+		if (!comLinha) {
+			return livreDeAntes(c, l, cena, vista, o);
+		}
+		boolean soBloco = DE_DENTRO.contains(cena);
+		double[] alvo = l.olhar();
+		String ocupada = o.ocupa(c.x(), c.y(), c.z(), soBloco);
+		String cortada = ocupada == null ? o.linha(c.x(), c.y() + OLHO, c.z(), l) : null;
+		if (ocupada == null && cortada == null) {
+			return new Livre(c, null);
+		}
+		String antes = ocupada != null ? ocupada : "a linha até o ponto olhado cortada por " + cortada;
+		// 1. ANDA PELA VISTA: a reta do olho até o ponto, um bloco de cada vez (o mesmo ângulo, mais perto)
+		double dx = alvo[0] - c.x();
+		double dy = alvo[1] - c.y() - OLHO;
+		double dz = alvo[2] - c.z();
+		double longe = Math.sqrt(dx * dx + dy * dy + dz * dz);
+		Camera semBloco = null;
+		if (!vista.equals("cima") && longe > ACIMA_DO_OLHAR) {
+			for (int k = 1; k <= longe - ACIMA_DO_OLHAR; k++) {
+				double x = c.x() + dx * k / longe;
+				double y = c.y() + dy * k / longe;
+				double z = c.z() + dz * k / longe;
+				if (o.ocupa(x, y, z, soBloco) != null) {
+					continue;
+				}
+				if (o.linha(x, y + OLHO, z, l) == null) {
+					return new Livre(apontar(l, vista, x, y, z, c.pedida()), String.format(Locale.ROOT,
+							"a câmera estava em %s e andou %d blocos pela vista, para (%.0f, %.0f, %.0f)", antes, k, x, y, z));
+				}
+				if (semBloco == null) {
+					semBloco = apontar(l, vista, x, y, z, c.pedida());
+				}
+			}
+		}
+		// 2. SOBE na própria coluna, de ACIMA_DO_PREDIO acima do alto dela até o teto (as nuvens, ou acima do ponto)
+		int alto = Integer.MIN_VALUE;
+		for (int bx = (int) Math.floor(c.x() - MEIA_LARGURA); bx <= (int) Math.floor(c.x() + MEIA_LARGURA); bx++) {
+			for (int bz = (int) Math.floor(c.z() - MEIA_LARGURA); bz <= (int) Math.floor(c.z() + MEIA_LARGURA); bz++) {
+				alto = Math.max(alto, o.alto(bx, bz));
+			}
+		}
+		double y0 = Math.max(c.y(), alto + ACIMA_DO_PREDIO);
+		double teto = Math.max(Math.max(ABAIXO_DAS_NUVENS, alvo[1] + ACIMA_DO_OLHAR), y0);
+		for (double y = y0; y <= teto; y++) {
+			if (o.ocupa(c.x(), y, c.z(), soBloco) == null && o.linha(c.x(), y + OLHO, c.z(), l) == null) {
+				return new Livre(apontar(l, vista, c.x(), y, c.z(), c.pedida()), String.format(Locale.ROOT,
+						"a câmera estava em %s e subiu de %.0f para %.0f (a linha livre)", antes, c.y(), y));
+			}
+		}
+		// 3. A BUSCA: mais perto na horizontal (a cada PASSO_DA_BUSCA, para o ponto) e mais alto (a cada PASSO_DA_BUSCA, até o teto), o
+		// primeiro lugar livre com a linha livre (o ponto entre prédios altos: de longe e baixo, nenhum lugar da vista o vê)
+		double h = Math.hypot(alvo[0] - c.x(), alvo[2] - c.z());
+		if (!vista.equals("cima") && h > ACIMA_DO_OLHAR) {
+			for (double k = PASSO_DA_BUSCA; k <= h - ACIMA_DO_OLHAR; k += PASSO_DA_BUSCA) {
+				double x = c.x() + (alvo[0] - c.x()) * k / h;
+				double z = c.z() + (alvo[2] - c.z()) * k / h;
+				for (double y = c.y(); y <= teto; y += PASSO_DA_BUSCA) {
+					if (o.ocupa(x, y, z, soBloco) == null && o.linha(x, y + OLHO, z, l) == null) {
+						return new Livre(apontar(l, vista, x, y, z, c.pedida()), String.format(Locale.ROOT,
+								"a câmera estava em %s e foi para (%.0f, %.0f, %.0f), %.0f mais perto e %.0f mais alto (a linha livre)", antes, x, y, z, k,
+								y - c.y()));
+					}
+				}
+			}
+		}
+		if (semBloco != null) {
+			return new Livre(semBloco, String.format(Locale.ROOT, "a câmera estava em %s e andou pela vista para (%.0f, %.0f, %.0f): a linha continua "
+					+ "cortada", antes, semBloco.x(), semBloco.y(), semBloco.z()));
+		}
+		return new Livre(apontar(l, vista, c.x(), y0, c.z(), c.pedida()), String.format(Locale.ROOT,
+				"a câmera estava em %s e subiu de %.0f para %.0f (%d acima do alto da coluna): a linha continua cortada", antes, c.y(), y0,
+				ACIMA_DO_PREDIO));
+	}
+
+	/**
+	 * A câmera fora dos prédios DE ANTES da linha (a revisão da parte e, 10/10/2026; só a prova do teste): a que algo ocupa anda pela vista,
+	 * na mesma altura, até ficar livre de bloco, ou sobe para ACIMA_DO_PREDIO acima do alto da coluna; a linha até o ponto não conta.
+	 */
+	static Livre livreDeAntes(Camera c, Lugar l, String cena, String vista, Obstaculos o) {
 		boolean soBloco = DE_DENTRO.contains(cena);
 		String antes = o.ocupa(c.x(), c.y(), c.z(), soBloco);
 		if (antes == null) {
@@ -1299,18 +1514,20 @@ final class IrNaQuedaDaMetropole {
 	 * O NO_MUNDO (só nos chunks carregados; a crítica do plano, 15): o mundo contra a conta. O esperado em cada número "diferentes",
 	 * "blocos" e "entidades": 0.
 	 * <ul>
-	 * <li>o núcleo: as colunas cujo topo no mundo (o bloco firme mais alto, sem o avião, os carros e os miúdos) difere do topo da conta
-	 * (QuedaNaMetropole.Plano.topo: o chão da queda escrito pelo ObrasDaQueda, o mesmo que o mod Carros lê), fora das colunas dos montes de
-	 * meio cobrir do mod Carros (que ficam em cima dele);</li>
-	 * <li>os montes fora dos lotes: as colunas do ObrasDaQueda.doChunk (a conta do chunk) cujo topo no mundo difere do da obra;</li>
-	 * <li>os fluidos, o fogo, a fogueira e o magma na caixa da queda, do chão da cidade − 24 para cima (o plano, 3.10: nenhum);</li>
+	 * <li>o núcleo e os montes fora dos lotes: as colunas do ObrasDaQueda.doChunk (a conta do chunk) cujo topo no mundo (o bloco firme mais
+	 * alto, sem o avião, os carros e os miúdos) difere do ALTO da obra (o bloco de cima que ela deixa: o topo do plano e, no núcleo com a
+	 * laje solta da beira, a laje; topos), fora das colunas dos montes de meio cobrir do mod Carros (que ficam em cima dele);</li>
+	 * <li>os FLUIDOS E O FOGO na PEGADA da queda (pegada, fluidos: na coluna que a queda escreve, do piso dela para cima, ou encostados de
+	 * lado nela, acima do piso; 11/10/2026: era a caixa inteira dos chunks da queda, do chão da cidade − 24 para cima, e a lava contada nas
+	 * rodadas era toda das cavernas e dos lagos de lava debaixo da cidade); os NATURAIS da caixa (o resto: o terreno debaixo da cidade)
+	 * contados à parte, com o mais raso deles debaixo da pegada;</li>
 	 * <li>as entidades na caixa da queda, sem os jogadores (nenhuma: o avião e os carros são blocos);</li>
 	 * <li>os pedaços soltos nos prédios golpeados com o lote inteiro carregado: os blocos firmes (sem os veículos) do lote que não se ligam
 	 * ao chão dele (o piso e o de baixo) pelas seis faces (o desabar do Arquiteto no mundo);</li>
 	 * <li>desde a revisão da parte e (10/10/2026; a crítica, 15, "as lâminas e os pedaços pendurados achados no mundo" e "os pisos onde as
 	 * peças se apoiam"), nesses mesmos prédios, as LÂMINAS e os PENDURADOS que o mundo tem além da conta (lotes), e os APOIOS do avião
-	 * (apoios: o vão debaixo de cada seção, peça e carro jogado) e os MONTES do avião (as colunas dos montes de meio cobrir do mod Carros:
-	 * o topo no mundo é o monte ou o chão debaixo dele).</li>
+	 * (apoios: desde 11/10/2026, pelo DESENHO, o que o jogador vê, como as cenas o apoiam; pelas células, à parte) e os MONTES do avião (as
+	 * colunas dos montes de meio cobrir do mod Carros: o topo no mundo é o monte ou o chão debaixo dele).</li>
 	 * </ul>
 	 */
 	static Map<String, Object> noMundo(ServerLevel level, Rodovias r, PlantaDaMetropole planta, Plano q, QuedasNaMetropole.Plano aviao) {
@@ -1321,11 +1538,11 @@ final class IrNaQuedaDaMetropole {
 			celulasDosMontes.add(BlockPos.asLong(k.x(), k.y(), k.z()));
 		}
 		int carregados = 0;
-		int[] nucleo = new int[2];
-		int[] montes = new int[2];
-		List<Object> exemplos = new ArrayList<>();
-		Map<String, Integer> proibidos = new TreeMap<>();
+		Topos topos = new Topos();
+		List<int[]> fluidos = new ArrayList<>();
+		List<String> ids = new ArrayList<>();
 		int fundo = planta.chaoDaPlanta(planta.metropole().x(), planta.metropole().z()) - 24;
+		TopoDoMundo topoNoMundo = (x, z) -> IrNaQueda.topoNoMundo(level, x, z);
 		for (long k : q.chunks()) {
 			int cx = (int) (k >> 32);
 			int cz = (int) k;
@@ -1336,23 +1553,8 @@ final class IrNaQuedaDaMetropole {
 			carregados++;
 			ObrasDaQueda.Obras obras = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), p -> r.volume(p, planta.explosoes()), cx * 16,
 					cz * 16, Set.of());
-			for (ObrasDaQueda.Coluna c : obras.colunas()) {
-				if (c.tipo() == ObrasDaQueda.Tipo.QUEIMADA || montesDoCarro.contains(chave(c.x(), c.z()))) {
-					continue;
-				}
-				boolean doNucleo = c.tipo() == ObrasDaQueda.Tipo.NUCLEO;
-				int conta = doNucleo ? q.topo(c.x(), c.z()) : c.topo();
-				int mundo = IrNaQueda.topoNoMundo(level, c.x(), c.z());
-				int[] n = doNucleo ? nucleo : montes;
-				n[0]++;
-				if (mundo != conta) {
-					n[1]++;
-					if (exemplos.size() < 8) {
-						exemplos.add(Map.of("tipo", doNucleo ? "nucleo" : "monte", "x", c.x(), "z", c.z(), "conta", conta, "mundo", mundo));
-					}
-				}
-			}
-			// os fluidos e o fogo (o palette diz depressa se a seção pode ter algum)
+			topos(obras, montesDoCarro, topoNoMundo, true, topos);
+			// os fluidos e o fogo da caixa (o palette diz depressa se a seção pode ter algum): a pegada os separa depois
 			LevelChunkSection[] secoes = ch.getSections();
 			for (int i = 0; i < secoes.length; i++) {
 				LevelChunkSection se = secoes[i];
@@ -1365,9 +1567,9 @@ final class IrNaQuedaDaMetropole {
 						for (int x = 0; x < 16; x++) {
 							BlockState s = se.getBlockState(x, y, z);
 							if (y0 + y >= fundo && PROIBIDO.test(s)) {
-								String id = s.getFluidState().isEmpty() ? BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString()
-										: BuiltInRegistries.FLUID.getKey(s.getFluidState().getType()).toString();
-								proibidos.merge(id, 1, Integer::sum);
+								fluidos.add(new int[] {cx * 16 + x, y0 + y, cz * 16 + z});
+								ids.add(s.getFluidState().isEmpty() ? BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString()
+										: BuiltInRegistries.FLUID.getKey(s.getFluidState().getType()).toString());
 							}
 						}
 					}
@@ -1381,19 +1583,151 @@ final class IrNaQuedaDaMetropole {
 				en -> !(en instanceof Player))) {
 			entidades.merge(BuiltInRegistries.ENTITY_TYPE.getKey(en.getType()).toString(), 1, Integer::sum);
 		}
+		Fluidos f = fluidos(pegada(r, planta, q, aviao), fluidos, ids, true);
 		Map<String, Object> m = new LinkedHashMap<>();
 		m.put("chunks_carregados", carregados);
 		m.put("chunks_da_queda", q.chunks().size());
-		m.put("nucleo", Map.of("colunas", nucleo[0], "diferentes", nucleo[1]));
-		m.put("montes", Map.of("colunas", montes[0], "diferentes", montes[1]));
-		m.put("exemplos", exemplos);
-		m.put("fluidos_e_fogo", Map.of("blocos", proibidos.values().stream().mapToInt(Integer::intValue).sum(), "por_bloco", proibidos));
+		m.put("nucleo", Map.of("colunas", topos.nucleo()[0], "diferentes", topos.nucleo()[1]));
+		m.put("montes", Map.of("colunas", topos.montes()[0], "diferentes", topos.montes()[1]));
+		m.put("exemplos", topos.exemplos());
+		m.put("fluidos_e_fogo", Map.of("blocos", f.naQueda().values().stream().mapToInt(Integer::intValue).sum(), "por_bloco", f.naQueda(), "exemplos",
+				f.exemplos()));
+		Map<String, Object> naturais = new LinkedHashMap<>();
+		naturais.put("blocos", f.naturais().values().stream().mapToInt(Integer::intValue).sum());
+		naturais.put("por_bloco", f.naturais());
+		naturais.put("debaixo_da_pegada", f.debaixo());
+		naturais.put("a_mais_rasa_debaixo_da_pegada", f.debaixo() == 0 ? null : f.maisRasa());
+		m.put("fluidos_naturais", naturais);
 		m.put("entidades", Map.of("entidades", entidades.values().stream().mapToInt(Integer::intValue).sum(), "por_tipo", entidades));
 		// os prédios golpeados (os soltos, as lâminas e os pendurados), os apoios do avião e os montes dele (a revisão da parte e)
 		m.putAll(lotes(level, r, planta, q, celulasDosMontes));
-		m.put("apoios", apoios(firmeDoMundo(level), apoiadas(aviao), a -> carregados(level, a.chunks())));
+		List<Apoiada> apoiadas = apoiadas(aviao);
+		Predicate<Apoiada> carregada = a -> carregados(level, a.chunks());
+		Map<String, Object> apoios = new LinkedHashMap<>(apoiosPeloDesenho(superficieDoMundo(level), apoiadas, carregada));
+		apoios.put("pelas_celulas", apoiosPelasCelulas(firmeDoMundo(level), apoiadas, carregada));
+		m.put("apoios", apoios);
 		m.put("montes_do_aviao", montesDoAviao(level, aviao));
 		return m;
+	}
+
+	// ------------------------------------------------------------------------------------------- o núcleo e os montes no mundo
+	/** O topo de uma coluna do mundo (o y do bloco firme mais alto, sem os veículos: o noMundo lê o ServerLevel; o teste, a conta). */
+	interface TopoDoMundo {
+		int em(int x, int z);
+	}
+
+	/** O núcleo e os montes contra o mundo: {colunas, diferentes} de cada um, e até 8 exemplos. */
+	record Topos(int[] nucleo, int[] montes, List<Object> exemplos) {
+		Topos() {
+			this(new int[2], new int[2], new ArrayList<>());
+		}
+	}
+
+	/**
+	 * O NÚCLEO E OS MONTES DE UM CHUNK contra o mundo, somados em 't': as colunas das obras (sem a queimada e sem as dos montes de meio
+	 * cobrir do mod Carros) com o topo do mundo diferente do ALTO da obra (ObrasDaQueda.Coluna.alto: o topo e, no núcleo com a laje solta
+	 * da beira, a laje). ⛑ 11/10/2026, a primeira rodada no jogo: o núcleo era conferido pelo topo do plano, e a laje solta, que a própria
+	 * obra põe em cima dele, contava como o núcleo 1 acima da conta (as 7 colunas diferentes da queda pela avenida, todas); 'comALaje' falso
+	 * só na prova (a conta de antes).
+	 */
+	static void topos(ObrasDaQueda.Obras obras, Set<Long> montesDoCarro, TopoDoMundo mundo, boolean comALaje, Topos t) {
+		for (ObrasDaQueda.Coluna c : obras.colunas()) {
+			if (c.tipo() == ObrasDaQueda.Tipo.QUEIMADA || montesDoCarro.contains(chave(c.x(), c.z()))) {
+				continue;
+			}
+			boolean doNucleo = c.tipo() == ObrasDaQueda.Tipo.NUCLEO;
+			int conta = comALaje ? c.alto() : c.topo();
+			int noMundo = mundo.em(c.x(), c.z());
+			int[] n = doNucleo ? t.nucleo() : t.montes();
+			n[0]++;
+			if (noMundo != conta) {
+				n[1]++;
+				if (t.exemplos().size() < 8) {
+					t.exemplos().add(Map.of("tipo", doNucleo ? "nucleo" : "monte", "x", c.x(), "z", c.z(), "conta", conta, "mundo", noMundo));
+				}
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------- os fluidos e a pegada da queda
+	/**
+	 * A PEGADA DA QUEDA (11/10/2026, a primeira rodada no jogo: a lava que o no_mundo contava na caixa da queda era a das cavernas, dos lagos
+	 * de lava e das fontes do terreno, de 6 a 30 blocos abaixo da rua, nenhuma aberta para o céu nem na queda, lida no mundo salvo): de
+	 * cada coluna que a queda escreve, o y do bloco mais baixo que ela escreve (o PISO dela): as colunas do ObrasDaQueda (o núcleo, do vão
+	 * enchido debaixo do topo; o monte, do vão debaixo da base; o chão queimado, o bloco que queima), os lotes dos prédios golpeados (o piso
+	 * − 1: o corte, o núcleo vazio, o monte e o entulho ficam do piso para cima) e as células do avião, dos carros jogados, dos miúdos e dos
+	 * montes de meio cobrir do mod Carros (a mais baixa − 1: o chão debaixo delas).
+	 */
+	static Map<Long, Integer> pegada(Rodovias r, PlantaDaMetropole planta, Plano q, QuedasNaMetropole.Plano aviao) {
+		Map<Long, Integer> p = new HashMap<>();
+		for (long k : q.chunks()) {
+			ObrasDaQueda.Obras obras = ObrasDaQueda.doChunk(q, planta, r.greide(), r.desgaste(), r.povoados(), pr -> r.volume(pr, planta.explosoes()),
+					(int) (k >> 32) * 16, (int) k * 16, Set.of());
+			for (ObrasDaQueda.Coluna c : obras.colunas()) {
+				int piso = Integer.MAX_VALUE;
+				for (ObrasDaQueda.Faixa f : c.faixas()) {
+					piso = Math.min(piso, Math.min(f.y0(), f.y1()));
+				}
+				p.merge(chave(c.x(), c.z()), piso, Math::min);
+			}
+		}
+		for (Corte co : q.cortes()) {
+			if (!co.classe().golpe()) {
+				continue;
+			}
+			Predio pr = co.predio();
+			for (int x = pr.x0(); x <= pr.x1(); x++) {
+				for (int z = pr.z0(); z <= pr.z1(); z++) {
+					p.merge(chave(x, z), pr.piso() - 1, Math::min);
+				}
+			}
+		}
+		Consumer<Long> celula = k -> p.merge(chave(BlockPos.getX(k), BlockPos.getZ(k)), BlockPos.getY(k) - 1, Math::min);
+		aviao.avioes().secoes().forEach(x -> x.celulas().forEach(celula));
+		aviao.avioes().pecas().forEach(x -> x.celulas().forEach(celula));
+		aviao.jogados().forEach(x -> x.celulas().forEach(celula));
+		aviao.avioes().miudos().forEach(x -> p.merge(chave(x.x(), x.z()), x.y() - 1, Math::min));
+		aviao.montes().forEach(x -> p.merge(chave(x.x(), x.z()), x.y() - 1, Math::min));
+		return p;
+	}
+
+	/**
+	 * Os fluidos e o fogo da caixa pela pegada: NA QUEDA (naQueda, por bloco, e até 8 exemplos {x, y, z}: o esperado, nenhum) o que fica na
+	 * coluna da pegada do piso dela para cima, ou encostado de lado numa coluna dela acima do piso dela (escorreria para dentro); NATURAIS o
+	 * resto (o terreno debaixo da cidade), com quantos ficam debaixo da pegada e o mais raso deles (o piso da coluna menos o y).
+	 * 'pelaPegada' falso só na prova (a regra de antes: toda a caixa conta como da queda).
+	 */
+	record Fluidos(Map<String, Integer> naQueda, List<Object> exemplos, Map<String, Integer> naturais, int debaixo, int maisRasa) {
+	}
+
+	static Fluidos fluidos(Map<Long, Integer> pegada, List<int[]> blocos, List<String> ids, boolean pelaPegada) {
+		Map<String, Integer> naQueda = new TreeMap<>();
+		Map<String, Integer> naturais = new TreeMap<>();
+		List<Object> exemplos = new ArrayList<>();
+		int debaixo = 0;
+		int maisRasa = Integer.MAX_VALUE;
+		for (int i = 0; i < blocos.size(); i++) {
+			int[] b = blocos.get(i);
+			Integer piso = pegada.get(chave(b[0], b[2]));
+			boolean naPegada = !pelaPegada || piso != null && b[1] >= piso;
+			for (int[] v : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+				Integer lado = pegada.get(chave(b[0] + v[0], b[2] + v[1]));
+				naPegada |= lado != null && b[1] > lado;
+			}
+			if (naPegada) {
+				naQueda.merge(ids.get(i), 1, Integer::sum);
+				if (exemplos.size() < 8) {
+					exemplos.add(List.of(b[0], b[1], b[2]));
+				}
+			} else {
+				naturais.merge(ids.get(i), 1, Integer::sum);
+				if (piso != null) {
+					debaixo++;
+					maisRasa = Math.min(maisRasa, piso - b[1]);
+				}
+			}
+		}
+		return new Fluidos(naQueda, exemplos, naturais, debaixo, maisRasa);
 	}
 
 	/** O mundo lido bloco a bloco: o bloco firme (o noMundo lê o ServerLevel, sem os veículos; o teste lê a conta). */
@@ -1716,11 +2050,11 @@ final class IrNaQuedaDaMetropole {
 	static final int FUNDO_DO_APOIO = 8;
 
 	/**
-	 * Uma peça do avião nos apoios: o papel (o da cena, "peca" ou "jogado"), o meio, as células e os chunks (as chaves do Avioes). As seções
-	 * de um GRUPO RÍGIDO (o pedaço da fuselagem com as asas, a cauda de pé com a deriva e os profundores em cima dela) são uma peça só: a
-	 * deriva se apoia na seção da cauda, não no chão.
+	 * Uma peça do avião nos apoios: o papel (o da cena, "peca" ou "jogado"), o meio, as células, os chunks (as chaves do Avioes) e os carros
+	 * dela (o desenho: o que o jogador vê). As seções de um GRUPO RÍGIDO (o pedaço da fuselagem com as asas, a cauda de pé com a deriva e
+	 * os profundores em cima dela) são uma peça só: a deriva se apoia na seção da cauda, não no chão.
 	 */
-	record Apoiada(String papel, double x, double z, Set<Long> celulas, Set<Long> chunks) {
+	record Apoiada(String papel, double x, double z, Set<Long> celulas, Set<Long> chunks, List<Carro> carros) {
 	}
 
 	/** Os grupos rígidos das seções (com os papéis da cena: "nariz", "cauda", "tonel_da_asa"...), as peças e os carros jogados do plano do avião. */
@@ -1736,22 +2070,25 @@ final class IrNaQuedaDaMetropole {
 			Set<String> papeis = new java.util.TreeSet<>();
 			Set<Long> celulas = new HashSet<>();
 			Set<Long> chunks = new HashSet<>();
+			List<Carro> carros = new ArrayList<>();
 			for (Avioes.Secao s : g) {
 				celulas.addAll(s.celulas());
 				chunks.addAll(s.chunks());
+				carros.add(s.carro());
 				for (QuedasNaMetropole.Posta p : aviao.medidas().onde()) {
 					if (p.x() == s.carro().x() && p.z() == s.carro().z()) {
 						papeis.add(p.naCena());
 					}
 				}
 			}
-			l.add(new Apoiada(papeis.isEmpty() ? "secao" : String.join("+", papeis), g.get(0).carro().x(), g.get(0).carro().z(), celulas, chunks));
+			l.add(new Apoiada(papeis.isEmpty() ? "secao" : String.join("+", papeis), g.get(0).carro().x(), g.get(0).carro().z(), celulas, chunks,
+					List.copyOf(carros)));
 		}
 		for (Avioes.PecaSolta s : aviao.avioes().pecas()) {
-			l.add(new Apoiada("peca", s.carro().x(), s.carro().z(), s.celulas(), s.chunks()));
+			l.add(new Apoiada("peca", s.carro().x(), s.carro().z(), s.celulas(), s.chunks(), List.of(s.carro())));
 		}
 		for (Avioes.PecaSolta s : aviao.jogados()) {
-			l.add(new Apoiada("jogado", s.carro().x(), s.carro().z(), s.celulas(), s.chunks()));
+			l.add(new Apoiada("jogado", s.carro().x(), s.carro().z(), s.celulas(), s.chunks(), List.of(s.carro())));
 		}
 		return l;
 	}
@@ -1773,14 +2110,18 @@ final class IrNaQuedaDaMetropole {
 	static final int PENDURADA = 2;
 
 	/**
-	 * Os APOIOS do avião no mundo (a crítica do plano, 15: "os pisos onde as peças se apoiam"; como o vão debaixo de cada apoio do /dd aviao
-	 * contar): de cada grupo rígido de seções, peça e carro jogado com os chunks carregados, o VÃO de cada coluna (da célula mais baixa dele
-	 * ali ao primeiro bloco firme de baixo, sem os veículos: 0 é apoiado). O vão da peça é o menor das colunas dela: a peça pairando (nenhuma
-	 * coluna encosta; o esperado, 0 peças com vão). A FACE DE BAIXO são as colunas com a célula mais baixa da peça (a do contrato da cena: a
-	 * face de baixo encostada): as com vão (a medida: o degrau de 1 bloco do chão entra) e as PENDURADAS, com vão de PENDURADA ou mais (a
-	 * seção que ainda encosta, pendurada sobre um piso cortado, a cauda presa numa laje que o mundo não tem; o esperado, 0).
+	 * Os APOIOS do avião no mundo PELAS CÉLULAS (a revisão da parte e, 10/10/2026; a crítica do plano, 15: "os pisos onde as peças se
+	 * apoiam"; como o vão debaixo de cada apoio do /dd aviao contar): de cada grupo rígido de seções, peça e carro jogado com os chunks
+	 * carregados, o VÃO de cada coluna (da célula mais baixa dele ali ao primeiro bloco firme de baixo, sem os veículos: 0 é apoiado). O vão
+	 * da peça é o menor das colunas dela; a FACE DE BAIXO são as colunas com a célula mais baixa da peça: as com vão e as PENDURADAS, com vão
+	 * de PENDURADA ou mais. ⛑ 11/10/2026, a primeira rodada no jogo: a célula começa no bloco em que a caixa da colisão tem meio bloco ou
+	 * mais (Pegada), e a peça encostada pela BEIRA do desenho numa coluna sem célula (a laje de meio bloco, o degrau do greide), com as
+	 * células todas sobre o chão de baixo, fica sem nenhuma coluna de vão 0 (a peça de 3 × 4 da cidade A, as células a 60, o asfalto a 58,
+	 * encostada na faixa de pedestre de meio bloco ao lado): pelo desenho ela encosta, e o resto fica até 0,85 no ar (o contrato das cenas,
+	 * o VAO_DA_PECA; a peça apoiada pelo centro de massa do mod Carros, a Regra.PECA_APOIADA, a tira). Fica como a medida (o
+	 * "pelas_celulas"); o esperado é o pelo desenho (apoiosPeloDesenho).
 	 */
-	static Map<String, Object> apoios(Firme f, List<Apoiada> pecas, Predicate<Apoiada> carregada) {
+	static Map<String, Object> apoiosPelasCelulas(Firme f, List<Apoiada> pecas, Predicate<Apoiada> carregada) {
 		int conferidas = 0;
 		int fora = 0;
 		int comVao = 0;
@@ -1848,6 +2189,116 @@ final class IrNaQuedaDaMetropole {
 		return m;
 	}
 
+	/** A superfície do mundo: o y do topo da colisão do bloco firme mais alto em ou abaixo de y na coluna (NaN sem nenhum até FUNDO_DO_APOIO). */
+	interface Superficie {
+		double em(int x, double y, int z);
+	}
+
+	/** A superfície do mundo lido: o bloco firme (nem ar, nem planta, nem veículo) e o alto da colisão dele (a laje de baixo, meio bloco). */
+	static Superficie superficieDoMundo(ServerLevel level) {
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		return (x, y, z) -> {
+			int y0 = (int) Math.floor(y - 1e-9);
+			for (int k = 0; k <= FUNDO_DO_APOIO; k++) {
+				BlockState s = level.getBlockState(pos.set(x, y0 - k, z));
+				if (s.isAir() || s.canBeReplaced() || veiculo(s)) {
+					continue;
+				}
+				VoxelShape forma = s.getCollisionShape(level, pos);
+				if (!forma.isEmpty()) {
+					return y0 - k + forma.max(Direction.Axis.Y);
+				}
+			}
+			return Double.NaN;
+		};
+	}
+
+	/**
+	 * O desenho mais longe do chão que conta como ENCOSTADO (blocos: o vão do apoio das cenas, 0,05, mais a quantização do chão e a
+	 * ENTERRADA). ⚑ Proposta do agente (11/10/2026).
+	 */
+	static final double ENCOSTADO = 0.1;
+
+	/**
+	 * Os APOIOS do avião no mundo PELO DESENHO (11/10/2026, a primeira rodada no jogo: o que o jogador vê, pela regra com que as cenas apoiam
+	 * cada objeto, o CenasDosAvioes.peloDesenho): de cada grupo rígido de seções, peça e carro jogado com os chunks carregados, o ponto mais
+	 * baixo do desenho em cada coluna contra a superfície do mundo debaixo dele (a laje de meio bloco conta meio). O VÃO da peça é o menor
+	 * das colunas: a peça pairando (nenhuma coluna a até ENCOSTADO; o esperado, 0 peças com vão); a FACE DE BAIXO são as colunas com o
+	 * desenho a até meio bloco do ponto mais baixo dele: as com vão (a medida: o degrau de meio bloco da laje entra) e as PENDURADAS, com o
+	 * vão além do contrato das cenas (Avioes.VAO_DA_PECA, 0,85, mais ENCOSTADO: a seção pendurada sobre um piso cortado, o carro sobre o
+	 * buraco da pista; o esperado, 0). O maior vão em blocos, com até 8 exemplos.
+	 */
+	static Map<String, Object> apoiosPeloDesenho(Superficie s, List<Apoiada> pecas, Predicate<Apoiada> carregada) {
+		int conferidas = 0;
+		int fora = 0;
+		int comVao = 0;
+		int face = 0;
+		int faceComVao = 0;
+		int penduradas = 0;
+		double maior = 0;
+		List<Object> exemplos = new ArrayList<>();
+		for (Apoiada a : pecas) {
+			if (!carregada.test(a)) {
+				fora++;
+				continue;
+			}
+			double[] d = Avioes.desenhoNoMundo(a.carros());
+			if (d.length == 0) {
+				continue;
+			}
+			conferidas++;
+			Map<Long, Double> menor = new HashMap<>();
+			double baixo = Double.MAX_VALUE;
+			for (int i = 0; i < d.length; i += 3) {
+				menor.merge(chave((int) Math.floor(d[i]), (int) Math.floor(d[i + 2])), d[i + 1], Math::min);
+				baixo = Math.min(baixo, d[i + 1]);
+			}
+			double apoio = Double.MAX_VALUE;
+			int aqui = 0;
+			double[] pior = null;
+			for (Map.Entry<Long, Double> e : menor.entrySet()) {
+				int x = (int) (e.getKey() >> 32);
+				int z = (int) (long) e.getKey();
+				double y = e.getValue();
+				double sup = s.em(x, y, z);
+				double vao = Double.isNaN(sup) ? FUNDO_DO_APOIO : y - sup;
+				apoio = Math.min(apoio, vao);
+				if (y < baixo + 0.5) {
+					face++;
+					faceComVao += vao > ENCOSTADO ? 1 : 0;
+					if (vao > Avioes.VAO_DA_PECA + ENCOSTADO) {
+						aqui++;
+						if (pior == null || vao > pior[3]) {
+							pior = new double[] {x, y, z, vao};
+						}
+					}
+				}
+			}
+			penduradas += aqui;
+			comVao += apoio > ENCOSTADO ? 1 : 0;
+			maior = Math.max(maior, apoio);
+			if ((apoio > ENCOSTADO || aqui > 0) && exemplos.size() < 8) {
+				Map<String, Object> ex = new LinkedHashMap<>();
+				ex.put("papel", a.papel());
+				ex.put("meio", ponto(a.x(), a.z()));
+				ex.put("vao", arred(apoio, 0.01));
+				ex.put("colunas_penduradas", aqui);
+				ex.put("a_mais_pendurada", pior == null ? null : List.of((int) pior[0], arred(pior[1], 0.01), (int) pior[2], arred(pior[3], 0.01)));
+				exemplos.add(ex);
+			}
+		}
+		Map<String, Object> m = new LinkedHashMap<>();
+		m.put("pecas_conferidas", conferidas);
+		m.put("pecas_fora_do_carregado", fora);
+		m.put("pecas_com_vao", comVao);
+		m.put("maior_vao", arred(maior, 0.01));
+		m.put("colunas_da_face", face);
+		m.put("colunas_da_face_com_vao", faceComVao);
+		m.put("colunas_da_face_penduradas", penduradas);
+		m.put("exemplos", exemplos);
+		return m;
+	}
+
 	/**
 	 * Os MONTES DO AVIÃO no mundo (as colunas dos montes de meio cobrir do mod Carros, que o núcleo deixa de fora): o topo do mundo (sem os
 	 * veículos) é o monte (posto) ou o chão debaixo dele (o monte não coube: a célula de um veículo, o de baixo sem face firme); outro topo é
@@ -1884,11 +2335,13 @@ final class IrNaQuedaDaMetropole {
 	static String resumo(Map<String, Object> contagem) {
 		Map<?, ?> t = (Map<?, ?>) contagem.get("total");
 		return String.format(Locale.ROOT, "%s quedas nas metrópoles (%s sorteadas sem lugar); no mundo, o núcleo %s de %s colunas diferentes, os montes %s de %s, "
-				+ "os montes do avião %s de %s, %s blocos de fluido ou fogo, %s entidades, %s blocos soltos, %s lâminas e %s blocos pendurados além da conta, "
-				+ "%s de %s peças do avião com vão e %s de %s colunas da face de baixo penduradas; %s carros tirados e %s jogados; %s seções do avião",
+				+ "os montes do avião %s de %s, %s blocos de fluido ou fogo na queda (%s naturais na caixa), %s entidades, %s blocos soltos, %s lâminas e %s "
+				+ "blocos pendurados além da conta, %s de %s peças do avião com vão e %s de %s colunas da face de baixo penduradas (pelo desenho); %s carros "
+				+ "tirados e %s jogados; %s seções do avião",
 				t.get("quedas"), t.get("sorteadas_sem_lugar"), num(t, "no_mundo.nucleo.diferentes"), num(t, "no_mundo.nucleo.colunas"),
 				num(t, "no_mundo.montes.diferentes"), num(t, "no_mundo.montes.colunas"), num(t, "no_mundo.montes_do_aviao.diferentes"),
-				num(t, "no_mundo.montes_do_aviao.colunas"), num(t, "no_mundo.fluidos_e_fogo.blocos"), num(t, "no_mundo.entidades.entidades"),
+				num(t, "no_mundo.montes_do_aviao.colunas"), num(t, "no_mundo.fluidos_e_fogo.blocos"), num(t, "no_mundo.fluidos_naturais.blocos"),
+				num(t, "no_mundo.entidades.entidades"),
 				num(t, "no_mundo.soltos.blocos"), num(t, "no_mundo.laminas.alem_da_conta"), num(t, "no_mundo.pendurados.blocos"),
 				num(t, "no_mundo.apoios.pecas_com_vao"), num(t, "no_mundo.apoios.pecas_conferidas"), num(t, "no_mundo.apoios.colunas_da_face_penduradas"),
 				num(t, "no_mundo.apoios.colunas_da_face"), num(t, "carros.tirados"), num(t, "carros.jogados"), num(t, "aviao.secoes"));
