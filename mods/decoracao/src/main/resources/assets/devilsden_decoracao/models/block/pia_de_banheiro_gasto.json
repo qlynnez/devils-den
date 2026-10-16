@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/pia_de_banheiro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/louca_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

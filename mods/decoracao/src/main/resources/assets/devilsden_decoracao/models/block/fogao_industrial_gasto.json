@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/fogao_industrial",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "fogao_topo": "devilsden_decoracao:block/fogao_topo_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

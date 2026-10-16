@@ -34,6 +34,8 @@ public final class Comodos {
 		public final boolean[] reservada;
 		/** Os lados (bits: 1 norte, 2 leste, 4 sul, 8 oeste) com uma parede de encostar, por célula do Volume. */
 		public final byte[] paredes;
+		/** Os lados com um VIDRO (a vitrine, a janela; os mesmos bits): as prateleiras e a vitrine da loja encostam nele (a 2ª leva). */
+		public final byte[] vidros;
 		/** A peça embaixo de cada célula (a praça: a calçada ou o chão). */
 		public final Peca[] piso;
 		final boolean[] dele;
@@ -46,6 +48,7 @@ public final class Comodos {
 			this.entrada = new boolean[n];
 			this.reservada = new boolean[n];
 			this.paredes = new byte[n];
+			this.vidros = new byte[n];
 			this.piso = new Peca[n];
 			this.dele = new boolean[n];
 			for (int c : this.celulas) {
@@ -139,12 +142,15 @@ public final class Comodos {
 					int cz = c / w;
 					cm.piso[c] = v.em(cx, y - 1, cz);
 					byte p = 0;
+					byte vd = 0;
 					for (int k = 0; k < 4; k++) {
 						int nx = cx + DX[k];
 						int nz = cz + DZ[k];
 						Peca vizinha = v.em(nx, y, nz);
 						if (encostavel(vizinha)) {
 							p |= (byte) (1 << k);
+						} else if (vidro(vizinha)) {
+							vd |= (byte) (1 << k);
 						}
 						boolean dentroDoLote = nx >= 0 && nz >= 0 && nx < w && nz < d;
 						boolean vao = !vizinha.solida() && (!dentroDoLote || !boa[nz * w + nx] || porta[nz * w + nx]);
@@ -153,6 +159,7 @@ public final class Comodos {
 						}
 					}
 					cm.paredes[c] = p;
+					cm.vidros[c] = vd;
 					cm.reservada[c] = cm.entrada[c] || (!aoAr && pertoDeEscada(v, cx, y, cz));
 				}
 				saida.add(cm);
@@ -195,6 +202,14 @@ public final class Comodos {
 		return switch (peca) {
 			case PAREDE, PAREDE_GASTA, BASE, PILAR, FAIXA, CONCRETO, CHAPA, PAINEL_VERMELHO, PAINEL_AZUL, PAINEL_VERDE, PAINEL_AMARELO,
 					PAINEL_BRANCO -> true;
+			default -> false;
+		};
+	}
+
+	/** O vidro (inteiro ou quebrado, o fumê): a vitrine e a janela, onde a prateleira também encosta. */
+	static boolean vidro(Peca peca) {
+		return switch (peca) {
+			case VIDRO_X, VIDRO_Z, VIDRO_QUEBRADO_X, VIDRO_QUEBRADO_Z, VIDRO_FUME -> true;
 			default -> false;
 		};
 	}

@@ -1,11 +1,12 @@
 package com.devilsden.decoracao;
 
 import java.util.Locale;
+import java.util.Set;
 
 /**
- * Os MÓVEIS da decoração (a 1ª leva, 15/10/2026), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o móvel
- * caído de frente), se é DUPLO (dois blocos: a cama hospitalar, a cabeceira e os pés), se é PASSÁVEL (a papelada e a cesta: não fecham o
- * caminho) e a ALTURA do formato (px). A ORDEM é a do lab/gera_decoracao.py (o BlocosDaDecoracaoTest confere os arquivos de cada um).
+ * Os MÓVEIS da decoração (a 1ª e a 2ª leva, 15/10/2026), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
+ * móvel caído de frente), se é DUPLO (dois blocos, a cabeceira e os pés: as camas, a escada rolante, a sinuca), se é PASSÁVEL (as camadas
+ * no chão e a cesta não fecham o caminho) e a ALTURA do formato (px). A ORDEM é a do lab/gera_decoracao.py (o BlocosDaDecoracaoTest confere os arquivos de cada um).
  * ⚑ Os novos entram no FIM.
  */
 public enum Mobilia {
@@ -24,7 +25,25 @@ public enum Mobilia {
 	CARRINHO_DE_EMERGENCIA(true, 14), CILINDRO_DE_OXIGENIO(true, 15), MONITOR_HOSPITALAR(true, 16),
 	// a praça
 	BANCO_DE_PRACA(false, 13), LIXEIRA_DE_POSTE(true, 14), BALANCO(false, 16), ESCORREGADOR(false, 16), GANGORRA(false, 7),
-	MESA_DE_JOGOS(false, 12), BEBEDOURO_SECO(false, 13);
+	MESA_DE_JOGOS(false, 12), BEBEDOURO_SECO(false, 13),
+	// ------------------------------------------------------------------------------------------------ a 2ª leva (15/10/2026)
+	// o shopping
+	MANEQUIM(true, 16), ARARA_DE_ROUPAS(true, 15), BANCO_DE_SHOPPING(false, 9), ESCADA_ROLANTE(false, 16), MESA_DE_LANCHONETE(true, 12),
+	CADEIRA_DE_PLASTICO(true, 15), BALCAO_DE_VIDRO(false, 12),
+	// o restaurante e o bar
+	MESA_DE_BAR(true, 12), CADEIRAS_EMPILHADAS(true, 16), MESA_DE_SINUCA(false, 13), GARRAFAS_QUEBRADAS(false, 1), FOGAO_INDUSTRIAL(false, 16),
+	MESA_DE_RESTAURANTE(true, 12), CADEIRA_DE_MADEIRA(true, 16),
+	// a escola
+	CARTEIRA(true, 14), MESA_DO_PROFESSOR(false, 12), QUADRO_NEGRO(true, 14), ARMARIO_DE_ACO(true, 16), ESTANTE_DE_LIVROS(true, 16),
+	// a igreja
+	BANCO_DE_IGREJA(true, 15), ALTAR(false, 15), AMBAO(true, 14), CASTICAL(true, 16), PIA_BATISMAL(false, 13),
+	// a casa
+	CAMA_DE_CASAL(false, 11), CAMA_DE_SOLTEIRO(false, 11), CRIADO_MUDO(true, 10), GUARDA_ROUPA(true, 16), SOFA(true, 15), POLTRONA(true, 16),
+	TV_DE_TUBO(true, 15), MESA_DE_CENTRO(true, 6), TAPETE_SUJO(false, 1), FOGAO(true, 14), GELADEIRA(true, 16), PIA_DE_COZINHA(false, 14),
+	MESA_DE_JANTAR(true, 13), PRIVADA(false, 15), PIA_DE_BANHEIRO(false, 13), BOX_DE_BANHEIRO(false, 16),
+	// o lixo das ruas (e dos cômodos)
+	SACO_DE_LIXO(false, 10), SACOS_DE_LIXO(false, 11), ENTULHO_SOLTO(false, 6), LIXO_ESPALHADO(false, 1), PNEU_SOLTO(false, 4),
+	CAIXA_DE_PAPELAO(true, 11);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -41,14 +60,29 @@ public enum Mobilia {
 		return this.name().toLowerCase(Locale.ROOT);
 	}
 
-	/** Dois blocos (a cabeceira na parede e os pés à frente)? */
+	/** Dois blocos (a cabeceira na parede e os pés à frente: as camas, a escada rolante, a sinuca)? */
 	public boolean duplo() {
-		return this == CAMA_HOSPITALAR;
+		return this == CAMA_HOSPITALAR || this == ESCADA_ROLANTE || this == MESA_DE_SINUCA || this == CAMA_DE_CASAL || this == CAMA_DE_SOLTEIRO;
 	}
 
-	/** Não fecha o caminho (a camada da papelada, a cesta baixa: o jogador passa por cima)? */
+	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
 	public boolean passavel() {
-		return this == PAPELADA || this == CESTA;
+		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS;
+	}
+
+	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
+	private static final Set<Mobilia> DE_MADEIRA = Set.of(MESA_DE_ESCRITORIO, MESA_DE_BAIA, PAPELADA, BALCAO,
+			BALCAO_COM_CAIXA, BANQUINHO, BANCA_DE_CAIXOTES,
+			// a 2ª leva
+			MESA_DE_SINUCA, MESA_DE_RESTAURANTE, CADEIRA_DE_MADEIRA, MESA_DO_PROFESSOR, QUADRO_NEGRO,
+			ESTANTE_DE_LIVROS, BANCO_DE_IGREJA, ALTAR, AMBAO, CAMA_DE_CASAL, CAMA_DE_SOLTEIRO,
+			CRIADO_MUDO, GUARDA_ROUPA, SOFA, POLTRONA, MESA_DE_CENTRO, TAPETE_SUJO,
+			PIA_DE_COZINHA, MESA_DE_JANTAR, SACO_DE_LIXO, SACOS_DE_LIXO, LIXO_ESPALHADO,
+			CAIXA_DE_PAPELAO);
+
+	/** De madeira (o som de madeira e o machado)? */
+	public boolean madeira() {
+		return DE_MADEIRA.contains(this);
 	}
 
 	/** O estado do móvel: o de sempre (já velho), o gasto e o tombado. */

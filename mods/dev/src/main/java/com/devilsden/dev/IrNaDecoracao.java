@@ -40,13 +40,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Os comandos da decoração (a 1ª leva, 15/10/2026), debaixo de {@code /dd decoracao}:
+ * Os comandos da decoração (a 1ª leva, 15/10/2026; a 2ª no mesmo dia), debaixo de {@code /dd decoracao}:
  * <pre>
  * /dd decoracao ir AMBIENTE INDICE      a câmera DENTRO do cômodo mais mobiliado do ambiente, no prédio INDICE (o mais perto é o 0)
  * /dd decoracao contar RAIO NOME        quantos móveis por ambiente e por tipo nos prédios a até RAIO (a conta, sem gerar o mundo)
  * /dd decoracao vitrine                 todos os móveis em grade na frente de quem chamou, nos três estados
+ * /dd decoracao lixo INDICE             a câmera na calçada, olhando o INDICE-ésimo monte de lixo mais perto (a 2ª leva, LixoNasRuas)
  * </pre>
- * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca. A câmera fica no canto do cômodo mais longe do meio dele
+ * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca e, da 2ª leva (15/10/2026), loja_de_roupa,
+ * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete. A câmera fica no canto do cômodo mais longe do meio dele
  * (numa célula sem móvel), na altura dos olhos, olhando para o meio; na praça, 6 acima, olhando para baixo. O chat e o log dizem o prédio,
  * o andar e os móveis do cômodo. ⚠ A vitrine escreve no mundo de teste.
  */
@@ -64,7 +66,10 @@ final class IrNaDecoracao {
 						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 8000))
 								.then(Commands.argument("nome", StringArgumentType.word())
 										.executes(IrNaDecoracao::contar))))
-				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine))));
+				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine))
+				.then(Commands.literal("lixo")
+						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+								.executes(IrNaDecoracao::lixo)))));
 	}
 
 	private record NoPredio(Planta planta, Predio predio) {
@@ -76,8 +81,8 @@ final class IrNaDecoracao {
 		for (Planta planta : rodovias.plantasPerto(px - raio, pz - raio, px + raio, pz + raio)) {
 			for (Predio p : planta.predios()) {
 				Ambiente base = Ambiente.doTipo(p.tipo());
-				boolean serve = alvo == null ? base != Ambiente.NENHUM
-						: alvo == Ambiente.ENFERMARIA ? base == Ambiente.RECEPCAO : base == alvo;
+				// o ambiente do cômodo só sai da conta (a cara da loja, a casa andar a andar): aqui basta o prédio ter ambiente; quem filtra é o ir
+				boolean serve = base != Ambiente.NENHUM && (alvo == null || (alvo == Ambiente.PRACA) == (base == Ambiente.PRACA));
 				if (serve && !vistos.contains(p.semente())) {
 					vistos.add(p.semente());
 					lista.add(new NoPredio(planta, p));
@@ -112,8 +117,11 @@ final class IrNaDecoracao {
 				List<Interiores.Movel> moveis = Mobiliar.doPredio(rodovias, n.planta(), p);
 				Comodos.Comodo melhor = null;
 				int mais = 0;
-				for (Comodos.Comodo c : alvo == Ambiente.PRACA ? Comodos.aoAr(v) : Comodos.de(v)) {
-					if (Interiores.ambiente(p, c) != alvo) {
+				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+				Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+				for (int k = 0; k < comodos.size(); k++) {
+					Comodos.Comodo c = comodos.get(k);
+					if (ambientes[k] != alvo) {
 						continue;
 					}
 					int n2 = 0;
@@ -197,12 +205,14 @@ final class IrNaDecoracao {
 			predios.merge(p.tipo().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
 			Volume v = rodovias.volume(p, n.planta().explosoes());
 			List<Interiores.Movel> moveis = Mobiliar.doPredio(rodovias, n.planta(), p);
-			boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA;
-			for (Comodos.Comodo c : aoAr ? Comodos.aoAr(v) : Comodos.de(v)) {
-				String a = Interiores.ambiente(p, c).name().toLowerCase(Locale.ROOT);
+			List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+			for (int k = 0; k < comodos.size(); k++) {
+				Comodos.Comodo c = comodos.get(k);
+				String a = ambientes[k].name().toLowerCase(Locale.ROOT);
 				for (Interiores.Movel m : moveis) {
 					if (m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0())) {
-						porAmbiente.computeIfAbsent(a, k -> new TreeMap<>()).merge(m.mobilia().id(), 1, Integer::sum);
+						porAmbiente.computeIfAbsent(a, chave -> new TreeMap<>()).merge(m.mobilia().id(), 1, Integer::sum);
 					}
 				}
 			}
@@ -232,7 +242,7 @@ final class IrNaDecoracao {
 	private static int vitrine(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		ServerLevel level = jogador.serverLevel();
-		int x0 = jogador.getBlockX() - 20;
+		int x0 = jogador.getBlockX() - 25;
 		int y = jogador.getBlockY();
 		int z0 = jogador.getBlockZ() + 4;
 		Mobilia[] todos = Mobilia.values();
@@ -241,12 +251,12 @@ final class IrNaDecoracao {
 			coluna.put(todos[i], i);
 		}
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		// o chão de concreto e o ar em cima: 3 fileiras (o inteiro, o gasto, o tombado) de 2 em 2, 13 móveis por linha
+		// o chão de concreto e o ar em cima: 3 fileiras (o inteiro, o gasto, o tombado) de 2 em 2, 17 móveis por linha (a 2ª leva: 85 móveis, 5 linhas)
 		for (Mobilia m : todos) {
 			int i = coluna.get(m);
 			for (int e = 0; e < 3; e++) {
-				int x = x0 + (i % 13) * 3;
-				int z = z0 + (i / 13) * 10 + e * 3;
+				int x = x0 + (i % 17) * 3;
+				int z = z0 + (i / 17) * 10 + e * 3;
 				for (int dx = -1; dx <= 1; dx++) {
 					for (int dz = -1; dz <= 1; dz++) {
 						level.setBlock(pos.set(x + dx, y - 1, z + dz), Blocks.GRAY_CONCRETE.defaultBlockState(), 2);
@@ -265,8 +275,44 @@ final class IrNaDecoracao {
 				}
 			}
 		}
-		jogador.teleportTo(level, x0 + 18, y + 6, z0 - 8, 0, 35);
+		jogador.teleportTo(level, x0 + 25, y + 12, z0 - 10, 0, 45);
 		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine: " + todos.length + " móveis nos 3 estados"), false);
+		return 1;
+	}
+
+	/** A câmera a 5 blocos de um monte de lixo da calçada (o INDICE-ésimo mais perto, num raio de 20 chunks), olhando para ele. */
+	private static int lixo(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<com.devilsden.decoracao.LixoNasRuas.Lixo> todos = new ArrayList<>();
+		for (int cx = (px >> 4) - 20; cx <= (px >> 4) + 20; cx++) {
+			for (int cz = (pz >> 4) - 20; cz <= (pz >> 4) + 20; cz++) {
+				todos.addAll(com.devilsden.decoracao.LixoNasRuas.doChunk(rodovias.trechosPerto(cx * 16, cz * 16, cx * 16 + 15, cz * 16 + 15), cx * 16,
+						cz * 16));
+			}
+		}
+		todos.sort(Comparator.comparingDouble(l -> Math.hypot(l.x() - px, l.z() - pz)));
+		if (indice >= todos.size()) {
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + todos.size() + " montes de lixo a até 20 chunks"));
+			return 0;
+		}
+		com.devilsden.decoracao.LixoNasRuas.Lixo l = todos.get(indice);
+		double topo = com.devilsden.ruinas.estrada.Leito.topoDaCalcada(rodovias.desgaste(), l.x(), l.z(),
+				rodovias.greide().altura(l.leito().rua(), l.leito().estacao()));
+		// a câmera ao longo da calçada (o eixo da rua: o lado mais comprido do trecho perto), 5 blocos antes, olhando para o monte
+		double cx = l.x() + 0.5 - 5;
+		double cz = l.z() + 0.5;
+		float yaw = (float) Math.toDegrees(Math.atan2(-(l.x() + 0.5 - cx), l.z() + 0.5 - cz));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), cx, Math.floor(topo) + 2, cz, yaw, 25);
+		String texto = String.format(Locale.ROOT, "[dd] decoracao lixo %d: %s em (%d, %d), topo da calçada %.1f, rua %s", indice,
+				l.mobilia().id(), l.x(), l.z(), topo, l.leito().rua().via());
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
 	}
 }

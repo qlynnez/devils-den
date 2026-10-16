@@ -412,6 +412,187 @@ def galao(nome, gasto):
     return fim(t)
 
 
+# ================================================================================================= os de desenho da 2ª leva (15/10/2026)
+
+
+def quadro_negro(nome, gasto):
+    """O quadro-negro (o verde-escuro da escola): o pó do giz apagado em manchas e a moldura de madeira; nada escrito (nem um risco
+    que pareça letra: só as manchas largas do apagador)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((42, 70, 54), r, 6)
+    manchas(t, r, 5, (120, 136, 124), (2, 4.5), 0.3)
+    if gasto:
+        manchas(t, r, 5, (70, 60, 44), (1.5, 3.5), 0.45)
+        rachaduras(t, r, 2, (24, 34, 28))
+    for i in range(N):
+        for (y, x) in ((0, i), (N - 1, i), (i, 0), (i, N - 1)):
+            t[y, x, :3] = (120, 88, 56) if not gasto else (110, 100, 86)
+    return fim(t)
+
+
+def livros(nome, gasto):
+    """A frente da estante: as lombadas de cor, de alturas diferentes, sem título nenhum (só a faixa mais escura de uma ou outra); a
+    gasta com os buracos dos que caíram e os tombados deitados."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((70, 50, 34), r, 6)
+    cores = [(120, 40, 36), (40, 60, 100), (60, 90, 50), (150, 120, 70), (90, 70, 110), (170, 160, 140), (40, 40, 44)]
+    for topo in (0, 8):
+        piso = topo + 7
+        x = 0
+        while x < N:
+            w = int(r.choice((1, 1, 2)))
+            if r.random() < (0.9 if not gasto else 0.45):
+                c = np.array(cores[r.integers(len(cores))], float) * (0.7 + 0.3 * r.random())
+                h = int(r.integers(4, 7)) if not (gasto and r.random() < 0.3) else 1
+                t[piso - h:piso, x:min(N, x + w), :3] = c
+                if r.random() < 0.4:
+                    t[piso - h + 1, x:min(N, x + w), :3] = c * 0.6
+            x += w
+        t[piso, :, :3] = (98, 70, 46) if not gasto else (110, 100, 86)
+    poeira(t, r, 0.05 if not gasto else 0.14)
+    return fim(t)
+
+
+def roupas(nome, gasto):
+    """As roupas penduradas na arara (recorte): as peças de cor, de comprimentos diferentes, penduradas da barra; a gasta rala, umas
+    caídas, desbotadas."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    cores = [(150, 40, 40), (40, 60, 120), (200, 190, 160), (60, 100, 60), (30, 30, 34), (180, 120, 60), (120, 80, 130)]
+    for x in range(0, N, 2):
+        if r.random() > (0.85 if not gasto else 0.4):
+            continue
+        c = np.array(cores[r.integers(len(cores))], float)
+        if gasto:
+            c = c * 0.6 + np.array((150, 140, 120), float) * 0.4
+        comp = int(r.integers(8, 15))
+        t[1:1 + comp, x:x + 2, :3] = c * (0.85 + 0.2 * r.random((comp, 1, 1)))
+        t[1:1 + comp, x:x + 2, 3] = 255
+        t[1, x:x + 2, :3] = c * 1.15
+    t[0, :, :3] = (150, 150, 150)
+    t[0, :, 3] = 255
+    return fim(t)
+
+
+def lixo(nome, gasto):
+    """O lixo espalhado no chão (recorte): os papéis amassados, as latas achatadas, os pedaços de plástico; sem rótulo, sem letra."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    pecas = [(214, 210, 196), (190, 170, 120), (150, 150, 156), (120, 40, 36), (40, 70, 120), (60, 60, 60), (170, 150, 110)]
+    for _ in range(10 if not gasto else 14):
+        w, h = r.integers(1, 4), r.integers(1, 3)
+        y0, x0 = r.integers(0, N - h), r.integers(0, N - w)
+        c = np.array(pecas[r.integers(len(pecas))], float) * (0.75 + 0.3 * r.random())
+        t[y0:y0 + h, x0:x0 + w, :3] = c
+        t[y0:y0 + h, x0:x0 + w, 3] = 255
+    return fim(t)
+
+
+def cacos(nome, gasto):
+    """As garrafas quebradas no chão (recorte): os cacos de vidro marrom, verde e claro, um gargalo inteiro."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    for _ in range(16 if not gasto else 22):
+        y, x = r.integers(N), r.integers(N)
+        c = [(90, 50, 20), (40, 90, 40), (170, 180, 170), (120, 60, 30)][r.integers(4)]
+        t[y, x, :3] = np.array(c, float) * (0.8 + 0.4 * r.random())
+        t[y, x, 3] = 255
+        if r.random() < 0.4:
+            t[y, (x + 1) % N, :3] = c
+            t[y, (x + 1) % N, 3] = 255
+    for x in range(5, 9):                                             # o gargalo deitado
+        t[11, x, :3] = (40, 90, 40)
+        t[11, x, 3] = 255
+    return fim(t)
+
+
+def papelao(nome, gasto):
+    """O papelão da caixa: o pardo com as ondas da dobra e a fita (sem letra, sem marca); o gasto molhado de chuva ácida e rasgado."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((170, 132, 86), r, 8)
+    for x in range(0, N, 3):
+        t[:, x, :3] *= 0.94
+    t[7:9, :, :3] = (150, 140, 110)
+    if gasto:
+        manchas(t, r, 6, (110, 86, 56), (1.5, 4), 0.5)          # só as manchas (o risco cruzado parecia um sinal)
+    return fim(t)
+
+
+def saco(nome, gasto):
+    """O saco de lixo preto: o brilho do plástico nas dobras; o gasto rasgado, o lixo aparecendo."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((30, 30, 32), r, 6)
+    for _ in range(5):
+        y, x = r.integers(N), r.integers(N)
+        for i in range(r.integers(3, 7)):
+            t[(y + i) % N, (x + i // 2) % N, :3] += 34
+    poeira(t, r, 0.06, (120, 114, 100))
+    if gasto:
+        for _ in range(2):
+            y, x = r.integers(2, N - 4), r.integers(2, N - 4)
+            t[y:y + 2, x:x + 3, :3] = [(190, 170, 120), (120, 40, 36), (200, 196, 186)][r.integers(3)]
+        poeira(t, r, 0.12, (130, 120, 100))
+    return fim(t)
+
+
+def pneu(nome, gasto):
+    """A banda do pneu: a borracha com os sulcos em diagonal; o gasto careca, rachado, com a poeira nos sulcos."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((32, 32, 32), r, 5)
+    for y in range(N):
+        for x in range(N):
+            if (x + y * 2) % 5 == 0 and not gasto:
+                t[y, x, :3] = (16, 16, 16)
+            elif (x + y * 2) % 5 == 0:
+                t[y, x, :3] = (60, 58, 54)
+    poeira(t, r, 0.08 if not gasto else 0.2, (120, 110, 96))
+    if gasto:
+        rachaduras(t, r, 2, (70, 66, 60))
+    return fim(t)
+
+
+def fogao_topo(nome, gasto):
+    """O tampo do fogão: o esmalte branco e as quatro bocas de ferro (apagadas, frias); o gasto com a ferrugem e a gordura velha."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((216, 214, 206), r, 5)
+    for cy, cx in ((4, 4), (4, 11), (11, 4), (11, 11)):
+        for y in range(cy - 2, cy + 2):
+            for x in range(cx - 2, cx + 2):
+                t[y, x, :3] = (36, 36, 38)
+        t[cy - 1:cy + 1, cx - 1:cx + 1, :3] = (70, 70, 72)
+    if gasto:
+        manchas(t, r, 5, (120, 70, 36), (1, 3), 0.6)
+        manchas(t, r, 3, (90, 80, 56), (2, 3.5), 0.4)
+    return fim(t)
+
+
+def degraus(nome, gasto):
+    """Os degraus da escada rolante parada: o alumínio com os frisos e a faixa amarela da beira (gasta)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((140, 142, 146), r, 6)
+    for x in range(0, N, 2):
+        t[:, x, :3] *= 0.75
+    t[0:2, :, :3] = (186, 160, 50) if not gasto else (140, 120, 60)
+    poeira(t, r, 0.08 if not gasto else 0.2)
+    if gasto:
+        manchas(t, r, 4, (112, 62, 34), (1, 3), 0.6)
+    return fim(t)
+
+
+def azulejo(nome, gasto):
+    """O azulejo branco do banheiro e da cozinha: os quadrados de 4 px com o rejunte cinza; o gasto encardido e trincado."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((222, 222, 216), r, 5)
+    for i in range(N):
+        for k in (0, 4, 8, 12):
+            t[i, k, :3] = (150, 150, 146)
+            t[k, i, :3] = (150, 150, 146)
+    if gasto:
+        manchas(t, r, 5, (150, 140, 100), (1.5, 3.5), 0.4)
+        rachaduras(t, r, 2, (110, 108, 100))
+    return fim(t)
+
+
 # ================================================================================================= a lista
 
 MATERIAIS = {
@@ -459,10 +640,33 @@ MATERIAIS = {
     "planta_seca": planta_seca,
     "corrente": corrente,
     "galao": galao,
+    # ---------------------------------------------------------------- a 2ª leva (15/10/2026)
+    "latao": metal((150, 120, 64)),
+    "louca": plastico((230, 230, 226)),
+    "manequim": plastico((206, 200, 190)),
+    "madeira_media": madeira((136, 100, 66)),
+    "tecido_marrom": tecido((110, 76, 52)),
+    "tecido_bege": tecido((176, 160, 130)),
+    "tecido_vermelho": tecido((128, 40, 38)),
+    "feltro": tecido((42, 98, 60)),
+    "toalha": tecido((214, 208, 190)),
+    "colchao_listrado": tecido((170, 176, 190)),
+    "tapete": tecido((120, 56, 46)),
+    "quadro_negro": quadro_negro,
+    "livros": livros,
+    "roupas": roupas,
+    "lixo": lixo,
+    "cacos": cacos,
+    "papelao": papelao,
+    "saco": saco,
+    "pneu": pneu,
+    "fogao_topo": fogao_topo,
+    "degraus": degraus,
+    "azulejo": azulejo,
 }
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
-RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente"}
+RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos"}
 
 
 def gerar(previa=False):

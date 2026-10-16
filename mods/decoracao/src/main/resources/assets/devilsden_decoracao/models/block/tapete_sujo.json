@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tapete",
+    "tapete": "devilsden_decoracao:block/tapete"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        0
+      ],
+      "to": [
+        15,
+        0.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#tapete"
+        },
+        "south": {
+          "uv": [
+            1,
+            15.5,
+            15,
+            16.0
+          ],
+          "texture": "#tapete"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#tapete"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            15.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#tapete"
+        },
+        "up": {
+          "uv": [
+            1,
+            0.0,
+            15,
+            16.0
+          ],
+          "texture": "#tapete"
+        },
+        "down": {
+          "uv": [
+            1,
+            0.0,
+            15,
+            16.0
+          ],
+          "texture": "#tapete"
+        }
+      }
+    }
+  ]
+}

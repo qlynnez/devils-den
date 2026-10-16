@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/tv_de_tubo",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_escura_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

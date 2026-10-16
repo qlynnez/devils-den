@@ -1,0 +1,142 @@
+# A DECORAÇÃO, A 2ª LEVA (15/10/2026; o plano em docs/design/estudos/expansao/decoracao.md, seção 6): o shopping (as lojas de dentro, a
+# praça de alimentação, a escada rolante parada, os manequins sem rosto), as caras da loja (o bar, o restaurante, a lanchonete, a loja de
+# roupa), a escola, a igreja, a casa (a sala, o quarto, a cozinha, o banheiro, a quitinete), o lixo nas calçadas e os retoques da 1ª leva
+# (o escritório com as mesas agrupadas, a recepção com o balcão perto da porta e as fileiras, as prateleiras no vidro).
+# MUNDO NOVO (os móveis só entram nos chunks novos). Primeiro a vitrine (os 85 móveis nos três estados), depois as câmeras DENTRO dos
+# prédios: o /dd decoracao ir AMBIENTE INDICE põe a câmera no canto do cômodo mais mobiliado do ambiente; o chat e o log dizem o prédio, o
+# andar e os móveis. O /dd decoracao lixo INDICE põe a câmera na calçada, olhando um monte de lixo. No fim, a contagem
+# (saida/decoracao2_conta/decoracao.json).
+mundo teste_decoracao2 20261015
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir_povoado vila 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a vitrine
+comando dd decoracao vitrine
+sincronizar 2000
+esperar 200
+foto decoracao2_vitrine
+# ------------------------------------------------------------------------------------------- as caras da loja (a vila)
+comando dd decoracao ir bar 0
+sincronizar 6000
+esperar 300
+foto decoracao2_bar_0
+comando dd decoracao ir restaurante 0
+sincronizar 6000
+esperar 300
+foto decoracao2_restaurante_0
+comando dd decoracao ir lanchonete 0
+sincronizar 6000
+esperar 300
+foto decoracao2_lanchonete_0
+comando dd decoracao ir loja_de_roupa 0
+sincronizar 6000
+esperar 300
+foto decoracao2_loja_de_roupa_0
+# ------------------------------------------------------------------------------------------- a escola e a igreja
+comando dd ir_predio escola 0 fora 10 5 10
+sincronizar 6000
+esperar 300
+foto decoracao2_escola_fora
+comando dd decoracao ir escola 0
+sincronizar 3000
+esperar 300
+foto decoracao2_escola_0
+comando dd decoracao ir escola 1
+sincronizar 3000
+esperar 300
+foto decoracao2_escola_1
+comando dd ir_predio igreja 0 fora 10 5 10
+sincronizar 6000
+esperar 300
+foto decoracao2_igreja_fora
+comando dd decoracao ir igreja 0
+sincronizar 3000
+esperar 300
+foto decoracao2_igreja_0
+# ------------------------------------------------------------------------------------------- a casa
+comando dd decoracao ir sala 0
+sincronizar 6000
+esperar 300
+foto decoracao2_sala_0
+comando dd decoracao ir quarto 0
+sincronizar 3000
+esperar 300
+foto decoracao2_quarto_0
+comando dd decoracao ir cozinha 0
+sincronizar 3000
+esperar 300
+foto decoracao2_cozinha_0
+comando dd decoracao ir banheiro 0
+sincronizar 3000
+esperar 300
+foto decoracao2_banheiro_0
+comando dd decoracao ir quitinete 0
+sincronizar 3000
+esperar 300
+foto decoracao2_quitinete_0
+# ------------------------------------------------------------------------------------------- o lixo nas calçadas da vila
+comando dd decoracao lixo 0
+sincronizar 3000
+esperar 300
+foto decoracao2_lixo_0
+comando dd decoracao lixo 3
+sincronizar 3000
+esperar 300
+foto decoracao2_lixo_3
+# ------------------------------------------------------------------------------------------- os retoques: a recepção do hospital
+comando dd ir_predio hospital 0 quina 14 12 22
+sincronizar 6000
+esperar 400
+foto decoracao2_hospital_fora
+comando dd decoracao ir recepcao 0
+sincronizar 3000
+esperar 300
+foto decoracao2_recepcao_0
+comando dd decoracao ir farmacia 0
+sincronizar 6000
+esperar 300
+foto decoracao2_farmacia_0
+# ------------------------------------------------------------------------------------------- a metrópole: o shopping, o escritório, o edifício
+comando dd ir_povoado metropole 60 0 90
+sincronizar 8000
+esperar 600
+comando dd ir_predio shopping 0 fora 20 10 20
+sincronizar 8000
+esperar 400
+foto decoracao2_shopping_fora
+comando dd decoracao ir shopping 0
+sincronizar 6000
+esperar 400
+foto decoracao2_shopping_0
+comando dd decoracao ir praca_de_alimentacao 0
+sincronizar 6000
+esperar 400
+foto decoracao2_praca_de_alimentacao_0
+comando dd decoracao ir eletronicos 0
+sincronizar 6000
+esperar 400
+foto decoracao2_eletronicos_0
+comando dd decoracao ir escritorio 0
+sincronizar 6000
+esperar 400
+foto decoracao2_escritorio_0
+comando dd decoracao ir escritorio 1
+sincronizar 6000
+esperar 400
+foto decoracao2_escritorio_1
+comando dd decoracao ir sala 0
+sincronizar 6000
+esperar 400
+foto decoracao2_edificio_sala_0
+comando dd decoracao lixo 0
+sincronizar 6000
+esperar 400
+foto decoracao2_lixo_metropole_0
+# ------------------------------------------------------------------------------------------- a contagem
+comando dd decoracao contar 3000 decoracao2_conta
+sincronizar 6000
+sair

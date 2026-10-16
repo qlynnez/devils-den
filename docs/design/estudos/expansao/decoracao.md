@@ -134,6 +134,11 @@ todos os móveis em grade, em todos os estados) e `/dd decoracao contar RAIO NOM
 3. **A 3ª leva:** os guardados viram móveis (o overhaul do loot, só a troca do bloco; os itens próprios ficam para depois) e as peças
    junto dos veículos.
 
+Situação (15/10/2026): a 1ª leva e a 2ª (menos as linhas dos tipos novos do M4A3, dos militares e das indústrias, que esperam os
+tipos existirem; e o quarto e a cozinha, que passaram da 1ª para a 2ª) estão feitas: [[14-a-decoracao]]. O que mudou do plano: a cara
+"eletrônicos" ficou só nas lojas do shopping e do térreo do edifício; a escada rolante, a sinuca e as camas da casa são de dois blocos;
+o lixo da rua sai da conta da calçada (o LixoNasRuas), não de um bloco de camada.
+
 Se o tempo apertar: entregar só a 1ª leva, com os blocos de 1 bloco (os de 2 blocos como 2 móveis encostados) e o estado só inteiro e
 tombado.
 

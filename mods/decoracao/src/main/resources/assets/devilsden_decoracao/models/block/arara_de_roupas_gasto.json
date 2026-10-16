@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/arara_de_roupas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "roupas": "devilsden_decoracao:block/roupas_gasto"
+  }
+}

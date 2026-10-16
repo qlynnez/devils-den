@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_do_professor",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "papel": "devilsden_decoracao:block/papel_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

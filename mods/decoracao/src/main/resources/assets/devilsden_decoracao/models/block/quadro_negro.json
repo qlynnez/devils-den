@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media",
+    "madeira_media": "devilsden_decoracao:block/madeira_media",
+    "quadro_negro": "devilsden_decoracao:block/quadro_negro"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        15
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            12
+          ],
+          "texture": "#quadro_negro"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            15,
+            2,
+            16.0,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            15,
+            2,
+            16.0,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            15,
+            16.0,
+            16.0
+          ],
+          "texture": "#madeira_media"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        14
+      ],
+      "to": [
+        16,
+        4.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            11.5,
+            16.0,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            11.5,
+            16.0,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "east": {
+          "uv": [
+            14,
+            11.5,
+            15,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "west": {
+          "uv": [
+            14,
+            11.5,
+            15,
+            12
+          ],
+          "texture": "#madeira_media"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#madeira_media"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            14,
+            16.0,
+            15
+          ],
+          "texture": "#madeira_media"
+        }
+      }
+    }
+  ]
+}

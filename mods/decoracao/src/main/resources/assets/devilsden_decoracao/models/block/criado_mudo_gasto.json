@@ -1,0 +1,11 @@
+{
+  "parent": "devilsden_decoracao:block/criado_mudo",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "latao": "devilsden_decoracao:block/latao_gasto",
+    "tecido_bege": "devilsden_decoracao:block/tecido_bege_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

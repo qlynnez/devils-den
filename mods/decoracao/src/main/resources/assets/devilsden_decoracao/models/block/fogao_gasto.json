@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/fogao",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "fogao_topo": "devilsden_decoracao:block/fogao_topo_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

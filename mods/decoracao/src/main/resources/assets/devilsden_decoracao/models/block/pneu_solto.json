@@ -1,0 +1,281 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/pneu",
+    "pneu": "devilsden_decoracao:block/pneu"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        4,
+        4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            1,
+            12,
+            4,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            1,
+            12,
+            4,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            4
+          ],
+          "texture": "#pneu"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            4
+          ],
+          "texture": "#pneu"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        12
+      ],
+      "to": [
+        15,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            12,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            12,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            1,
+            12,
+            15,
+            15
+          ],
+          "texture": "#pneu"
+        },
+        "down": {
+          "uv": [
+            1,
+            12,
+            15,
+            15
+          ],
+          "texture": "#pneu"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        4,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            4,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            4,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            12,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            12,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            1,
+            4,
+            4,
+            12
+          ],
+          "texture": "#pneu"
+        },
+        "down": {
+          "uv": [
+            1,
+            4,
+            4,
+            12
+          ],
+          "texture": "#pneu"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            12,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            12,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            12,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            12,
+            4,
+            15,
+            12
+          ],
+          "texture": "#pneu"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            15,
+            12
+          ],
+          "texture": "#pneu"
+        }
+      }
+    }
+  ]
+}

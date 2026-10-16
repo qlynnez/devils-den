@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/lixo_espalhado",
+  "textures": {
+    "particle": "devilsden_decoracao:block/lixo_gasto",
+    "lixo": "devilsden_decoracao:block/lixo_gasto"
+  }
+}

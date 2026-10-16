@@ -18,6 +18,7 @@ import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.estrada.Leito;
 import com.devilsden.ruinas.estrada.Rodovias;
 
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Põe os móveis nos interiores (a 1ª leva da decoração, 15/10/2026; o plano, seção 3.6), chunk a chunk, pelo gancho das Ruínas
+ * Põe os móveis nos interiores (a 1ª leva da decoração, 15/10/2026; o plano, seção 3.6) e, desde a 2ª leva, o lixo nas calçadas, chunk a chunk, pelo gancho das Ruínas
  * (Estrada.DEPOIS), como os Carros. Para cada prédio com ambiente que encosta no chunk: os móveis dele (Interiores, guardados pela semente
  * do prédio) que caem no chunk, cada um SÓ onde o mundo tem AR (não derruba parede, entulho, baú nem pedaço de carro) e o bloco de baixo
  * tem a face de cima firme (nada voa). Não muda o prédio: o desenho das Ruínas fica como estava.
@@ -87,13 +88,52 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					}
 					continue;
 				}
-				for (Interiores.Movel m : moveis) {
-					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
-						continue;
+				try {
+					for (Interiores.Movel m : moveis) {
+						if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
+							continue;
+						}
+						fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 					}
-					fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+				} catch (RuntimeException e) {
+					// a conta dos veículos (dos Carros) que falha deixa o chunk sem os móveis que faltam; o mundo não cai
+					avisar(x0, z0, e);
 				}
 			}
+		}
+		try {
+			fez |= lixo(level, pos, x0, z0, rodovias, veiculos);
+		} catch (RuntimeException e) {
+			avisar(x0, z0, e);
+		}
+		return fez;
+	}
+
+	private static void avisar(int x0, int z0, RuntimeException e) {
+		if (FALHAS.add(BlockPos.asLong(x0, Integer.MIN_VALUE >> 8, z0))) {
+			DevilsDenDecoracao.LOGGER.warn("[{}] o chunk ({}, {}) ficou com a decoração pela metade", DevilsDenDecoracao.MOD_ID, x0, z0, e);
+		}
+	}
+
+	/**
+	 * O LIXO NAS CALÇADAS (a 2ª leva, LixoNasRuas): o topo da calçada sai da conta (o greide da rua e o Leito.topoDaCalcada, como os
+	 * bicicletários), não do heightmap (senão o lixo subia no teto do ponto de ônibus); na laje de meio bloco não entra (ficaria voando).
+	 */
+	private static boolean lixo(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias, Map<Long, Set<Long>> veiculos) {
+		boolean fez = false;
+		for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
+			double topo = Leito.topoDaCalcada(rodovias.desgaste(), l.x(), l.z(), rodovias.greide().altura(l.leito().rua(), l.leito().estacao()));
+			if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
+				continue;
+			}
+			int y = (int) Math.rint(topo);
+			if (!cabe(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
+				continue;
+			}
+			double u = LixoNasRuas.dado(l.x(), l.z(), 3);
+			Mobilia.Estado e = l.mobilia().tomba && u < 0.25 ? Mobilia.Estado.TOMBADO : u < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(l.mobilia()).estado(l.rumo(), e), 2);
+			fez = true;
 		}
 		return fez;
 	}
@@ -121,17 +161,20 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
 		BlockState estado = bloco.estado(m.rumo(), m.estado());
 		if (bloco instanceof BlocoMovelDuplo) {
-			// a outra metade da cama: os pés ficam à frente da cabeceira (no rumo). Se ela não cabe, nenhuma das duas entra (nada de meia
-			// cama). No chunk vizinho só se confere o veículo (o mundo de lá pode ainda não estar feito; a regra dos Interiores já o livrou).
-			int lado = m.pes() ? (m.rumo() + 2) & 3 : m.rumo() & 3;
-			int ox = m.x() + DX[lado];
-			int oz = m.z() + DZ[lado];
-			Set<Long> deLa = veiculosEm(rodovias, veiculos, ox, oz);
-			boolean noChunk = ox >= x0 && ox <= x0 + 15 && oz >= z0 && oz <= z0 + 15;
-			if (noChunk ? !cabe(level, pos, ox, m.y(), oz, deLa) : deLa.contains(BlockPos.asLong(ox, m.y(), oz))) {
+			// o móvel de dois blocos entra INTEIRO, as duas metades juntas, quando passa a cabeceira (os pés vêm com ela). Antes, cada metade
+			// conferia o ar da outra, e a segunda achava a primeira já posta: saía meia cama. O Interiores só deixa o duplo dentro de um
+			// chunk; se ainda assim a outra metade cair fora deste, nenhuma entra.
+			if (m.pes()) {
 				return false;
 			}
-			estado = estado.setValue(BlocoMovelDuplo.PARTE, m.pes() ? BlocoMovelDuplo.Parte.PES : BlocoMovelDuplo.Parte.CABECEIRA);
+			int ox = m.x() + DX[m.rumo() & 3];
+			int oz = m.z() + DZ[m.rumo() & 3];
+			if (ox < x0 || ox > x0 + 15 || oz < z0 || oz > z0 + 15 || !cabe(level, pos, ox, m.y(), oz, veiculosEm(rodovias, veiculos, ox, oz))) {
+				return false;
+			}
+			level.setBlock(pos.set(m.x(), m.y(), m.z()), estado.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.CABECEIRA), 2);
+			level.setBlock(pos.set(ox, m.y(), oz), estado.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
+			return true;
 		}
 		level.setBlock(pos.set(m.x(), m.y(), m.z()), estado, 2);
 		return true;
