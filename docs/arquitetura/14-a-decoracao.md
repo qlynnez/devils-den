@@ -291,7 +291,9 @@ em cima dela; só se a laje de baixo está mesmo ali.
   prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel; desde a revisão, a gravação inteira e sem sobra: a tabela, ou os itens, e o
   nome), `InterioresDaIndustriaTest` (as obras da
   entrada e dos cinco tipos de lote: nada dentro de bloco nem voando, o escritório, o refeitório e o galpão com os móveis deles, a
-  colocada girada nos quatro rumos) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
+  colocada girada nos quatro rumos), `InterioresDoComercioTest` (a revisão de 17/10/2026: o banco, a oficina e a feira em todos os
+  tamanhos que a escolha dos lotes aceita, as quatro frentes: 1.156 prédios, 40.872 móveis, nenhum fora do lote, em cima de outro, dentro
+  de uma peça, voando nem em cima do fosso) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
   bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades.
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente
   (`decoracao_mercado.png`, `_farmacia`, `_vendinha`, `_conveniencia`, `_hospital_terreo`, `_hospital_quartos`, `_escritorio`, `_parque`,

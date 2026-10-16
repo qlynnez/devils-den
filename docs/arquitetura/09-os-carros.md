@@ -141,6 +141,14 @@ oficina), lendo o Volume do desenho:
   fosso 265 de 389 com fosso, no elevador 277 de 377 com elevador, no pátio 106; 1.618 peças candidatas (870 rodas deitadas, 597
   pilhas de pneus, 151 capôs), 1.528 postas no chunk. Na primeira metrópole do mundo 11, 11 oficinas (7 com o carro no meio-fio) e
   a Frota das 661 ruas igual com e sem o comércio.
+- **a revisão (17/10/2026, `NaOficinaEmTodosOsTamanhosTest`):** todos os tamanhos que a escolha dos lotes aceita (de 10 x 9 a 24 x 24,
+  as quatro frentes, metade com uma explosão): 960 oficinas, 1.485 carros, todos cabendo no desenho e dentro do lote, 3.758 peças
+  candidatas com as rodas deitadas, nenhuma exceção. O carro do MEIO-FIO da oficina (o NaFrente) levava as peças da ficha
+  (`JuntoDosCarros.doCarro`), onde a roda podia sair de pé (o que a ressalva 4 do dono recusou): agora o `NaOficina.foraDasOficinas` o
+  tira da ficha também e o `NaOficina.pecasDaFrente` põe as rodas dele DEITADAS, no chão da rua (um sorteio só delas; o alcance do
+  meio-fio, `ALCANCE_DA_FRENTE`, nos dois). No mundo 11: 142 carros no meio-fio das oficinas, 110 rodas soltas, todas deitadas e vistas
+  pelo chunk de cada lugar delas. O custo do que a oficina soma ao chunk (o `foraDasOficinas` e o `pecasPerto`): 0,084 ms por chunk em
+  784 chunks da metrópole, ao lado de 0,081 ms do `veiculosDoChunk`.
 
 ### O batido no poste (NoPoste; o pedido do dono de 07/10/2026)
 "Insira veículos batidos nos postes como detalhe adicional." Cada poste de luz batido (o estado novo do

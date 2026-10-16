@@ -105,6 +105,10 @@ public final class Arquiteto {
 			if (p.tipo() == Tipo.BANCO) {
 				consertarComercio(v);
 			}
+			// a oficina (⛑ 17/10/2026, a revisão): o que o desabar deixou em cima do fosso ficaria voando sobre o buraco no mundo
+			if (p.tipo() == Tipo.OFICINA) {
+				taparOFosso(v);
+			}
 			if (guardadosNoFim) {
 				guardar(v, p);
 			}
@@ -2832,6 +2836,23 @@ public final class Arquiteto {
 							mudou = true;
 						}
 					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * O FOSSO da oficina (⛑ 17/10/2026, a revisão): no mundo, a Construcao cava o FOSSO (o piso e o bloco de baixo) e o degrau (o piso); no
+	 * desenho eles são peças sólidas, e o desabar (o pedaço do telhado que a explosão soltou cai no primeiro sólido de baixo) pode deixar o
+	 * entulho em cima deles, que no mundo voaria sobre o buraco (1 em ~1.500 oficinas com a explosão em cima do fosso, a medida da revisão).
+	 * A célula do fosso com algo sólido em cima vira o ENTULHO que tapou o buraco ali. Não sorteia nada.
+	 */
+	static void taparOFosso(Volume v) {
+		for (int z = 0; z < v.profundidade; z++) {
+			for (int x = 0; x < v.largura; x++) {
+				Peca chao = v.em(x, 0, z);
+				if ((chao == Peca.FOSSO || chao == Peca.FOSSO_DEGRAU) && v.em(x, 1, z).solida()) {
+					v.por(x, 0, z, Peca.ENTULHO);
 				}
 			}
 		}

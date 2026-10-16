@@ -144,9 +144,13 @@ public final class PrediosDoComercio {
 				v.por(sx, y, z, Peca.AR);
 			}
 		}
+		// ⛑ 17/10/2026 (a revisão): a dobradiça do modelo fica na beira da coluna 0 (a oeste do disco virado para o norte); com o cofre à
+		// direita, o disco virado para o norte deixava a dobradiça na ponta de fora, longe da parede. Virado para o sul, a coluna 0 é a
+		// colada na parede (a face de fora, com o volante, olha o fundo, como a porta que abre para fora de verdade)
+		int rumoDaPorta = cofreAEsquerda ? N : S;
 		for (int k = 1; k <= 2; k++) {
 			for (int y = 1; y <= 2; y++) {
-				v.por(sx + passo * k, y, oz0 + 1, Peca.PORTA_DO_COFRE, N);
+				v.por(sx + passo * k, y, oz0 + 1, Peca.PORTA_DO_COFRE, rumoDaPorta);
 			}
 		}
 

@@ -28,7 +28,8 @@ import com.devilsden.ruinas.povoado.Povoados;
  * dois pneus deitados no pátio.</li>
  * </ul>
  * Só onde cabe no desenho (Vagas.cabe: nada de pé nas células do carro, o chão inteiro). As peças da ficha dos carros da oficina (o
- * JuntoDosCarros.doCarro, com a roda que pode ficar de pé) não entram: as da oficina são estas (o Estacionar tira os carros dela da lista).
+ * JuntoDosCarros.doCarro, com a roda que pode ficar de pé) não entram: as da oficina são estas (o Estacionar tira os carros dela da lista),
+ * e desde a revisão (17/10/2026) também as do carro do meio-fio (o NaFrente da oficina: as rodas deitadas, pecasDaFrente).
  */
 public final class NaOficina {
 	private static final Map<Long, List<Carro>> GUARDADOS = new ConcurrentHashMap<>();
@@ -210,21 +211,7 @@ public final class NaOficina {
 			double dx = -Math.cos(ra);
 			double dz = -Math.sin(ra);
 			if (c.rodas() == 2) {
-				// as rodas tiradas, DEITADAS no chão (rolagem de 90 graus), de um lado ou do outro, mais para a frente ou para trás
-				int n = 1 + (r.nextDouble() < 0.5 ? 1 : 0);
-				for (int i = 0; i < n; i++) {
-					long s = r.nextLong();
-					int rodas = r.nextDouble() < 0.6 ? 0 : 1;
-					float giro = (float) (r.nextDouble() * 360);
-					List<Carro> lugares = new ArrayList<>();
-					for (double[] l : new double[][] {{1.2, 1.55}, {-1.2, 1.55}, {1.2, -1.55}, {-1.2, -1.55}, {0, 1.6}, {0, -1.6}, {2.6, 0}, {-2.6, 0}}) {
-						double ao = (i == 0 ? 1 : -1) * l[0];
-						double lado = l[1];
-						lugares.add(peca(TipoDeCarro.PECA_RODA_DE_CARRO, c.x() + fx * ao + dx * lado, c.z() + fz * ao + dz * lado, chao, giro, 90, 0,
-								Math.max(1, c.ferrugem()), rodas, 0, s));
-					}
-					pecas.add(new JuntoDosCarros.Solta(lugares));
-				}
+				rodasDeitadas(c, chao, r, pecas);
 			}
 			if (capo) {
 				capo = false;
@@ -296,6 +283,51 @@ public final class NaOficina {
 		return pecas;
 	}
 
+	/**
+	 * As rodas tiradas do carro sem rodas, DEITADAS no chão (rolagem de 90 graus), de um lado ou do outro, mais para a frente ou para trás:
+	 * uma ou duas, cada uma com os lugares de reserva.
+	 */
+	private static void rodasDeitadas(Carro c, double chao, SplittableRandom r, List<JuntoDosCarros.Solta> pecas) {
+		double ra = Math.toRadians(c.rumo());
+		double fx = -Math.sin(ra);
+		double fz = Math.cos(ra);
+		double dx = -Math.cos(ra);
+		double dz = -Math.sin(ra);
+		int n = 1 + (r.nextDouble() < 0.5 ? 1 : 0);
+		for (int i = 0; i < n; i++) {
+			long s = r.nextLong();
+			int rodas = r.nextDouble() < 0.6 ? 0 : 1;
+			float giro = (float) (r.nextDouble() * 360);
+			List<Carro> lugares = new ArrayList<>();
+			for (double[] l : new double[][] {{1.2, 1.55}, {-1.2, 1.55}, {1.2, -1.55}, {-1.2, -1.55}, {0, 1.6}, {0, -1.6}, {2.6, 0}, {-2.6, 0}}) {
+				double ao = (i == 0 ? 1 : -1) * l[0];
+				double lado = l[1];
+				lugares.add(peca(TipoDeCarro.PECA_RODA_DE_CARRO, c.x() + fx * ao + dx * lado, c.z() + fz * ao + dz * lado, chao, giro, 90, 0,
+						Math.max(1, c.ferrugem()), rodas, 0, s));
+			}
+			pecas.add(new JuntoDosCarros.Solta(lugares));
+		}
+	}
+
+	/**
+	 * ⛑ 17/10/2026 (a revisão): AS RODAS DO CARRO DO MEIO-FIO da oficina (o NaFrente, desmontado: sem as rodas em 60%) também DEITADAS, no
+	 * chão da rua dele. Antes ele levava as peças da ficha (JuntoDosCarros.doCarro), onde a roda podia sair de pé, o que a ressalva 4 do dono
+	 * recusou. Um sorteio só delas (as peças de dentro da oficina não mudam).
+	 */
+	static List<JuntoDosCarros.Solta> pecasDaFrente(Predio p, List<Carro> naFrente) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL ^ 0xF2E7_E00L));
+		List<JuntoDosCarros.Solta> pecas = new ArrayList<>();
+		for (Carro c : naFrente) {
+			if (c.rodas() == 2) {
+				rodasDeitadas(c, c.chao(), r, pecas);
+			}
+		}
+		return pecas;
+	}
+
+	/** Até onde o carro do meio-fio fica do lote da oficina (o NaFrente: o meio-fio a até 12 da fachada) mais o alcance das peças dele. */
+	static final int ALCANCE_DA_FRENTE = 12 + TipoDeCarro.ALCANCE_DA_RUA + 4;
+
 	private static void embaralhar(List<int[]> l, SplittableRandom r) {
 		for (int i = l.size() - 1; i > 0; i--) {
 			int j = r.nextInt(i + 1);
@@ -305,27 +337,43 @@ public final class NaOficina {
 		}
 	}
 
-	/** As peças das oficinas que encostam no chunk (as dos carros delas, pela lista guardada). */
+	/**
+	 * As peças das oficinas que encostam no chunk (as dos carros delas, pela lista guardada) e as rodas deitadas do carro do meio-fio delas
+	 * (pecasDaFrente).
+	 */
 	public static List<JuntoDosCarros.Solta> pecasPerto(Rodovias rodovias, int x0, int z0) {
 		List<JuntoDosCarros.Solta> lista = new ArrayList<>();
-		for (Planta planta : rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15)) {
+		int a = ALCANCE_DA_FRENTE;
+		for (Planta planta : rodovias.plantasPerto(x0 - a, z0 - a, x0 + 15 + a, z0 + 15 + a)) {
 			for (Predio p : planta.predios()) {
-				if (p.tipo() == Predio.Tipo.OFICINA && p.encosta(x0, z0, x0 + 15, z0 + 15, 3)) {
+				if (p.tipo() != Predio.Tipo.OFICINA) {
+					continue;
+				}
+				if (p.encosta(x0, z0, x0 + 15, z0 + 15, 3)) {
 					Volume v = rodovias.volume(p, planta.explosoes());
 					lista.addAll(pecas(p, v, doPredio(p, () -> v)));
+				}
+				if (p.encosta(x0, z0, x0 + 15, z0 + 15, a)) {
+					lista.addAll(pecasDaFrente(p, NaFrente.doPredio(rodovias, p)));
 				}
 			}
 		}
 		return lista;
 	}
 
-	/** Os carros que NÃO são de uma oficina (dentro do lote de uma OFICINA perto): as peças da ficha (JuntoDosCarros.doCarro) são só deles. */
+	/**
+	 * Os carros que NÃO são de uma oficina (dentro do lote de uma OFICINA perto, ou o carro do meio-fio dela): as peças da ficha
+	 * (JuntoDosCarros.doCarro) são só deles; os da oficina têm as rodas deitadas daqui (pecas e pecasDaFrente).
+	 */
 	public static List<Carro> foraDasOficinas(Rodovias rodovias, int x0, int z0, List<Carro> carros) {
 		List<Predio> oficinas = new ArrayList<>();
-		for (Planta planta : rodovias.plantasPerto(x0 - 16, z0 - 16, x0 + 31, z0 + 31)) {
+		List<Carro> daFrente = new ArrayList<>();
+		int a = ALCANCE_DA_FRENTE;
+		for (Planta planta : rodovias.plantasPerto(x0 - a, z0 - a, x0 + 15 + a, z0 + 15 + a)) {
 			for (Predio p : planta.predios()) {
-				if (p.tipo() == Predio.Tipo.OFICINA) {
+				if (p.tipo() == Predio.Tipo.OFICINA && p.encosta(x0, z0, x0 + 15, z0 + 15, a)) {
 					oficinas.add(p);
+					daFrente.addAll(NaFrente.doPredio(rodovias, p));
 				}
 			}
 		}
@@ -334,7 +382,7 @@ public final class NaOficina {
 		}
 		List<Carro> fora = new ArrayList<>();
 		for (Carro c : carros) {
-			boolean dentro = false;
+			boolean dentro = daFrente.contains(c);
 			for (Predio p : oficinas) {
 				dentro |= p.contem((int) Math.floor(c.x()), (int) Math.floor(c.z()));
 			}

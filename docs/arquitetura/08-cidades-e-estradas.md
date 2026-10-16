@@ -1521,16 +1521,18 @@ os nomes e as tags; sem palavra, sem logo):**
 | peça (`Peca`) | bloco | como a Construcao o escolhe (`ComercioNaConstrucao`) |
 |---|---|---|
 | `CAIXA_ELETRONICO` | `caixa_eletronico` (FACING, a metade, a FORMA aberto ou arrancado) | a metade de cima é a que tem outro embaixo; a forma pela coluna (arrancado 40%) |
-| `PORTA_DO_COFRE` | `porta_do_cofre` (FACING, a PARTE de 0 a 3) | a parte pela vizinhança (a coluna 1 tem outra parte à esquerda; a fileira 1, outra embaixo) |
+| `PORTA_DO_COFRE` | `porta_do_cofre` (FACING, a PARTE de 0 a 3) | a parte pela vizinhança (a coluna 1 tem outra parte à esquerda; a fileira 1, outra embaixo); o rumo é o norte com o cofre à esquerda e o sul com ele à direita, para a coluna 0 (a da dobradiça do modelo) ficar sempre colada na parede do cofre (⛑ a revisão de 17/10/2026: virada sempre para o norte, a dobradiça do cofre da direita ficava na ponta de fora) |
 | `GAVETAS_DO_COFRE` | `gavetas_do_cofre` (`PecaVirada`, o cubo inteiro) | o rumo |
 | `ELEVADOR` | `coluna_do_elevador` (FACING, a PARTE baixo, meio ou cima) | a de baixo sem coluna embaixo, a de cima sem coluna em cima |
 | `PORTAO_AMASSADO` | `porta_de_aco_amassada` (o painel, como a porta de aço) | corre como o PORTAO |
 | `BANCA`, `BANCA_TOMBADA`, `CAIXOTES` | `banca_da_feira` (FACING, a FORMA podre, seca, vazia, balanca, tombada ou chao) | a banca de pé pela posição (as podres 38%, as secas 27%, vazia 20%, a balança 15%) |
 | `LONA_AZUL` a `LONA_VERMELHA` | `lona` (FACING, a COR, a FORMA inteira, rasgada ou caida) | debaixo de outra lona, a aba CAIDA; senão rasgada em 30% |
-| `FOSSO`, `FOSSO_DEGRAU` | (o ar) | a Construcao cava o piso e o bloco de baixo, com o fundo de concreto; no degrau, só o piso; a coluna colada no fosso fica com o bloco de baixo de concreto |
+| `FOSSO`, `FOSSO_DEGRAU` | (o ar) | a Construcao cava o piso e o bloco de baixo, com o fundo de concreto; no degrau, só o piso; a coluna colada no fosso fica com o bloco de baixo de concreto; a célula do fosso com algo em cima vira ENTULHO (`Arquiteto.taparOFosso`) |
 
 - O estrago leva as peças de várias partes inteiras ou nenhuma (`Arquiteto.consertarComercio`, no banco: o caixa sem a outra metade e a
-  porta do cofre fora de um 2 x 2 saem). O cliente põe a lona, a banca, a porta amassada, o caixa, a coluna e a porta do cofre no recorte.
+  porta do cofre fora de um 2 x 2 saem). Na oficina, o `Arquiteto.taparOFosso` (⛑ a revisão de 17/10/2026): no desenho o FOSSO é peça
+  sólida, e o desabar podia deixar o entulho do telhado em cima dele, que no mundo voaria sobre o buraco; a célula do fosso com algo
+  sólido em cima vira o ENTULHO que tapou o buraco ali (não sorteia nada). O cliente põe a lona, a banca, a porta amassada, o caixa, a coluna e a porta do cofre no recorte.
 - A prévia sem o jogo: `python lab/previa_blocos.py comercio` (os dois caixas, a porta do cofre com as gavetas, o elevador, as seis formas
   da banca e uma barraca com a aba e a lona no chão); os desenhos inteiros, pelo `PreviaDoComercioTest`.
 - **Os de fora das Ruínas:** os móveis (o salão da agência, os caixas, a oficina mecânica, a feira a céu aberto) em [[14-a-decoracao]]; os
@@ -1836,6 +1838,14 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   com as barracas, as bancas viradas para o corredor livre e a aba sempre debaixo de outra lona (18.596 lonas no alto e 2.391 no chão).
 - **As prévias** (`PreviaDoComercioTest`, a planta de cima, o térreo, a fachada e o corte de 3 de cada, e o mapa de uma vila com os
   três; `python lab/previa_blocos.py comercio`): conferidas pelo agente, a palavra final é a foto no jogo.
+- **A revisão** (`RevisaoDoComercioTest`, 17/10/2026): o que o `PrediosDoComercioTest` não via, porque olha o desenho e não o mundo (o
+  FOSSO conta como apoio no desenho, e no mundo é AR). Com a explosão em cima do fosso, 4 de 5.857 oficinas ficavam com o entulho voando
+  sobre o buraco: com o `taparOFosso`, nenhuma. A porta do cofre com o cofre à direita tinha a dobradiça na ponta de fora: agora a coluna
+  0 encosta na parede nos dois lados (210 à esquerda e 190 à direita em 400 bancos). Todos os tamanhos que a escolha aceita (o banco e a
+  oficina de 10 x 9 a 24 x 24, a feira de 15 x 15 a 40 x 40, as quatro frentes, com o estrago e as explosões): 1.156 desenhos sem exceção
+  nem peça voando no mundo. No mundo 11 com o comércio (86 cidades das primeiras células): 138 bancos, 227 oficinas e 6 feiras, sem nada
+  voando, sem peça partida e nenhum lote do comércio sobreposto a outro prédio (nem à praça). Os móveis (`InterioresDoComercioTest`, em
+  [[14-a-decoracao]]) e os carros (`NaOficinaEmTodosOsTamanhosTest`, em [[09-os-carros]]) nos mesmos tamanhos.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:
