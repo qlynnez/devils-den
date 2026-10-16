@@ -182,6 +182,7 @@ class InterioresTest {
 			int oz = m.z() + s * Comodos.DZ[m.rumo()];
 			Interiores.Movel outra = porCelula.get(((long) ox << 40) ^ ((long) m.y() << 20) ^ oz);
 			assertTrue(outra != null && outra.mobilia() == m.mobilia() && outra.pes() != m.pes() && outra.rumo() == m.rumo(), "a cama partida: " + m);
+			assertTrue(ox >> 4 == m.x() >> 4 && oz >> 4 == m.z() >> 4, "o duplo atravessa a divisa de chunk (o Mobiliar não o põe): " + m);
 		}
 		// o caminho e a densidade, cômodo a cômodo
 		for (Comodo c : comodos) {

@@ -67,6 +67,8 @@ public final class Interiores {
 			Comodo c = comodos.get(k);
 			Ambiente a = ambientes[k];
 			Arranjo arr = new Arranjo(c, p.estado(), saqueada && a == Ambiente.VENDINHA, r, p.frente());
+			arr.mundoX = p.x0();
+			arr.mundoZ = p.z0();
 			mobiliar(arr, a);
 			for (int i : c.celulas) {
 				if (arr.ocupa[i] == null) {
@@ -755,6 +757,9 @@ public final class Interiores {
 		final int z0;
 		final int z1;
 		int postos;
+		/** O canto do prédio no mundo (o duplo não atravessa a divisa de chunk: o Mobiliar põe as duas metades de uma vez). */
+		int mundoX;
+		int mundoZ;
 		private int[] distancia;
 		private int[] daFrente;
 
@@ -841,6 +846,10 @@ public final class Interiores {
 			int px = x + Comodos.DX[rumo];
 			int pz = z + Comodos.DZ[rumo];
 			if (this.postos + 1 >= this.alvo || !this.livre(x, z) || !this.livre(px, pz)) {
+				return false;
+			}
+			// as duas metades no mesmo chunk: o Mobiliar põe as duas juntas, sem ler o chunk vizinho (nada de meia cama na divisa)
+			if ((this.mundoX + x) >> 4 != (this.mundoX + px) >> 4 || (this.mundoZ + z) >> 4 != (this.mundoZ + pz) >> 4) {
 				return false;
 			}
 			int i = z * this.w + x;

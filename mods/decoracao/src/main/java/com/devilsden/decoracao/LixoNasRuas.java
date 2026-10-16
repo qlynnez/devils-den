@@ -38,16 +38,24 @@ public final class LixoNasRuas {
 		return (h >>> 11) * 0x1.0p-53;
 	}
 
-	/** O lixo das calçadas no chunk de canto (x0, z0), entre os trechos dados (os que não são rua ficam de fora). */
+	/**
+	 * O lixo das calçadas no chunk de canto (x0, z0), entre os trechos dados. A coluna é de quem a Estrada dá (o menor |lado| entre as ruas e
+	 * as RODOVIAS: onde a rua chega na rodovia, a pista da rodovia ganha da calçada da rua) e só vale a calçada de rua; perto do trilho, nada.
+	 */
 	public static List<Lixo> doChunk(List<Trecho> trechos, int x0, int z0) {
-		List<Trecho> ruas = new ArrayList<>();
+		List<Trecho> vias = new ArrayList<>();
+		List<Trecho> trilhos = new ArrayList<>();
+		boolean temRua = false;
 		for (Trecho t : trechos) {
-			if (t.rua()) {
-				ruas.add(t);
+			if (t.ferrovia()) {
+				trilhos.add(t);
+			} else {
+				vias.add(t);
+				temRua |= t.rua();
 			}
 		}
 		List<Lixo> saida = new ArrayList<>();
-		if (ruas.isEmpty()) {
+		if (!temRua) {
 			return saida;
 		}
 		for (int x = x0; x < x0 + 16; x++) {
@@ -55,8 +63,8 @@ public final class LixoNasRuas {
 				if (dado(x, z, 0) >= CHANCE) {
 					continue;
 				}
-				Leito l = Leito.em(ruas, x, z);
-				if (l == null || l.faixa() != Leito.Faixa.CALCADA) {
+				Leito l = Leito.em(vias, x, z);
+				if (l == null || !l.rua().rua() || l.faixa() != Leito.Faixa.CALCADA || (!trilhos.isEmpty() && Leito.em(trilhos, x, z) != null)) {
 					continue;
 				}
 				saida.add(new Lixo(x, z, sortear(dado(x, z, 1)), (int) (dado(x, z, 2) * 4), l));

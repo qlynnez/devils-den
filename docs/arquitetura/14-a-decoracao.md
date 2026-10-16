@@ -113,12 +113,15 @@ O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, o
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
 **ar** ali e o bloco de baixo tem a face de cima firme; nunca nas células dos veículos (o `veiculos`: os de antes do
 `Estacionar.veiculosDoChunk` e o avião e os jogados do `QuedasNaMetropole.perto`), porque a ordem dos ganchos do Fabric não é garantida.
-O de dois blocos só entra se a outra metade também cabe (no mesmo chunk: o ar, o apoio e o veículo; no vizinho, só o veículo). O prédio
-cuja conta falha fica sem móveis, com um aviso no log: a geração não cai. À mão, o item do de dois blocos põe as duas metades.
+O de dois blocos entra inteiro ou não entra: o Interiores só o deixa dentro de um chunk, e o Mobiliar põe as duas metades juntas quando
+passa a cabeceira (confere o ar, o apoio e o veículo das duas). Antes da revisão de 15/10/2026 cada metade conferia o ar da outra, e a
+segunda achava a primeira já posta: saía meia cama. O prédio cuja conta falha fica sem móveis, e o chunk cuja conta dos veículos falha
+fica com os móveis que já entraram, com um aviso no log: a geração não cai. À mão, o item do de dois blocos põe as duas metades.
 
 ### O lixo nas calçadas (LixoNasRuas)
 Conta pura: em cada coluna de **calçada** das ruas das cidades (a rua da vila e a avenida; a mesma regra da Estrada, o `Leito.faixa`;
-nunca a pista, o canteiro, a rodovia nem a ferrovia), com 4% de chance (`CHANCE`), um monte: os sacos (30%), o lixo espalhado (24%), o
+nunca a pista, o canteiro, a rodovia nem a ferrovia; a coluna é de quem a Estrada dá, o menor |lado| entre as ruas e as rodovias, então
+onde a rua chega na rodovia a pista da rodovia ganha; perto do trilho, nada), com 4% de chance (`CHANCE`), um monte: os sacos (30%), o lixo espalhado (24%), o
 entulho (14%), o pneu solto (12%), a caixa de papelão (12%), a papelada (8%); o rumo e o estado também saem da posição. O Mobiliar acha o
 topo da calçada pela conta (o greide da rua e o `Leito.topoDaCalcada`, como os bicicletários; não o heightmap, que punha o lixo no teto do
 ponto de ônibus) e só põe onde o topo é um bloco inteiro (na laje de meio bloco ficaria voando), o mundo tem ar e não há veículo.
@@ -133,10 +136,10 @@ ponto de ônibus) e só põe onde o topo é um bloco inteiro (na laje de meio bl
 
 ## O que conferir antes de mexer
 - Os testes: `ComodosTest` (os casos desenhados à mão), `InterioresTest` (200 prédios de cada tipo, 40 das torres, dos hospitais, dos
-  edifícios e dos shoppings: o AR, o piso, as entradas, a escada, o de dois blocos inteiro, o caminho, a densidade, o mesmo resultado duas
+  edifícios e dos shoppings: o AR, o piso, as entradas, a escada, o de dois blocos inteiro e dentro de um chunk, o caminho, a densidade, o mesmo resultado duas
   vezes, os móveis de cada ambiente das duas levas; o destruído com menos móveis e mais tombados; os retoques: as mesas do escritório
-  agrupadas, o balcão da recepção a até 4 da fachada, a prateleira no vidro), `LixoNasRuasTest` (só na calçada, a rodovia limpa, de tudo
-  um pouco), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
+  agrupadas, o balcão da recepção a até 4 da fachada, a prateleira no vidro), `LixoNasRuasTest` (só na calçada, a rodovia limpa, a pista da rodovia
+  ganha da calçada da rua no encontro, de tudo um pouco), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
   machado) e `PreviaDosInterioresTest` (as plantas baixas, abaixo).
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente
   (`decoracao_mercado.png`, `_farmacia`, `_vendinha`, `_conveniencia`, `_hospital_terreo`, `_hospital_quartos`, `_escritorio`, `_parque`,

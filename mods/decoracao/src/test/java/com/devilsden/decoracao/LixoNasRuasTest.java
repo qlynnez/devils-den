@@ -58,4 +58,22 @@ class LixoNasRuasTest {
 			assertTrue(LixoNasRuas.doChunk(List.of(t), cx, 0).isEmpty() && LixoNasRuas.doChunk(List.of(t), cx, -16).isEmpty());
 		}
 	}
+
+	@Test
+	void ondeARuaChegaNaRodoviaAPistaGanha() {
+		// a rua em z = 0 e a rodovia em x = 0 (perpendicular): nenhum lixo onde a coluna é da rodovia
+		Trecho rua = reta(Via.RUA);
+		Trecho rodovia = new Trecho(null, null, 9, new double[] {0.5, 0.5}, new double[] {-200, 200}, new double[] {0, 400}, Via.RODOVIA);
+		int achados = 0;
+		for (int cx = -64; cx < 64; cx += 16) {
+			for (int cz : new int[] {-16, 0}) {
+				for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(List.of(rua, rodovia), cx, cz)) {
+					assertTrue(Math.abs(l.x() + 0.5 - 0.5) >= Via.RODOVIA.borda || Math.abs(l.x()) >= Math.abs(l.z()),
+							"lixo na rodovia: " + l);
+					achados++;
+				}
+			}
+		}
+		assertTrue(achados > 0, "a rua perto da rodovia ficou sem lixo nenhum");
+	}
 }
