@@ -1,6 +1,6 @@
 # Militares: as bases, os veículos e os bloqueios das rodovias (o plano, 15/10/2026)
 
-atualizado: 15/10/2026
+atualizado: 16/10/2026
 
 **O pedido do dono** (08/10/2026): "Bases militares e os veículos associados: jeeps, helicópteros, aviões militares e caminhões
 militares. Essas aparições de bloqueios militares devem ser bem menos frequentes que as da polícia nas cidades e as vamos incluir nas
@@ -24,7 +24,18 @@ mudou em relação ao plano abaixo, na execução:
 - a API é a `Militares` (`montar`, `colocar`, `colocarInteiro`, `transporte`), e não o `NaBase.java` do plano: a base da etapa
   seguinte chama o `montar` com a semente dela (a família de cor e a camuflagem saem dela) e o `colocar` no gancho de cada chunk;
 - a vitrine é a `/dd militar vitrine` com o `/dd militar ir` (o roteiro `mods/dev/roteiros/m4a4-militares.txt`, só a vitrine).
-Falta: as bases, os bloqueios das rodovias, o loot militar e as fotos no jogo.
+Falta: o loot militar e as fotos no jogo.
+
+**Situação (16/10/2026): as BASES e os BLOQUEIOS feitos na conta** (a 1ª rodada; [[../../../arquitetura/16-as-bases-militares]]). O que
+mudou em relação ao plano abaixo, na execução:
+- o sítio no molde dos distritos industriais (`ruinas/militar/`, não `povoado/` e `estrada/`), lendo também os distritos; os portes
+  como no plano, mas a pista da base aérea é curta (dentro do núcleo, ~170 blocos), e a cerca é sempre a dupla de alambrado com a
+  concertina (o muro ficou de fora);
+- os bloqueios das entradas em 42% das pontas (não 6%): com as recusas (a ponte, o corte, o destruído, os postos), foi o que deu a
+  meta de ~1 para cada 8 da polícia (medido: 1 para 8,7);
+- o bloco novo é só os sacos de areia (o ouriço ficou de fora); a concertina, o holofote e a barreira são os da polícia;
+- os veículos pelo `NaBase` do Carros (não um `NaBase` com o `Estacionar`), a reserva da Frota pelo `BasesDoMundo.reservas`;
+- o dev: `/dd base` e `/dd bloqueio_militar` (não o filtro no `/dd bloqueio`); o roteiro `militares-bases.txt`.
 
 ## 1. O que entra no mundo
 

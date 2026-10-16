@@ -984,6 +984,12 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 | as rodas | a mais alta a 0,19 bloco do asfalto do anel; nenhuma dentro dele |
 | a trava | nenhuma célula de carro na ilha, no meio-fio, na calçada ou em cima de entulho; nenhum par na mesma coluna; a mesma rotatória dá os mesmos carros |
 
+### Na conta (NaBaseTest, 16/10/2026: as bases militares e os bloqueios militares)
+- O `NaBase` (o gancho `Estrada.DEPOIS`) põe os veículos das bases e dos bloqueios militares das rodovias pela API `Militares` (a conta e
+  os números em [[16-as-bases-militares]]): no mundo 11 do `ComposicoesTest`, 179 de 179 veículos das 26 bases montados, nenhum par na
+  mesma coluna; nos 85 bloqueios das entradas, 200 militares e 395 civis da fila postos de 685 pedidos; a `Frota.daEstrada` da rodovia
+  descarta o carro sorteado em cima da reserva do bloqueio militar (`BasesDoMundo.reservas`): 1.685 carros conferidos, nenhum em cima.
+
 ### Na conta (NoBloqueioTest, 16/10/2026, o M4A3)
 - **Os bloqueios** (16 metrópoles sintéticas): 164 de 179 veículos planejados no mundo (92%; 40 da fila), nenhum par na mesma coluna,
   todos com a folga das rodas até 0,2; nenhum carro da Frota da rua encosta neles. Desde a revisão (16/10/2026): nenhum veículo com uma

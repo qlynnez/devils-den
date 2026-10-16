@@ -38,6 +38,8 @@ Comece aqui:
   e como os móveis desviam da porta, da escada e dos carros?" → [[14-a-decoracao]].
 - "que metrópole tem distrito industrial, onde ele fica, que plantas tem (a metalúrgica, a química, os silos, a subestação) e como são as
   estruturas, o estrago e os veículos parados?" → [[15-a-industria]].
+- "que metrópole tem base militar, onde ela fica, o que tem dentro (a cerca dupla, a portaria, o pátio, o heliponto, a pista) e onde
+  ficam os bloqueios militares das rodovias?" → [[16-as-bases-militares]].
 
 | documento | responde |
 |---|---|
@@ -56,6 +58,7 @@ Comece aqui:
 | [[14-a-decoracao]] | a decoração (a 1ª e a 2ª leva, 15/10/2026, o mod devilsden_decoracao): os 85 móveis e os três estados (inteiro, gasto, tombado), os modelos e as texturas por código, os cômodos do Volume pronto (a porta, as entradas, a escada), os ambientes por tipo de prédio, as receitas e as regras (o caminho aberto, a densidade), o gancho que mobilia sem mudar os prédios e desvia dos veículos, o lixo nas calçadas, as prévias e os roteiros |
 | [[12-os-aeroportos]] | os aeroportos (M4A1d, no mod Ruínas): quem tem (as maiores metrópoles, ~20%), o sítio fora da cidade (a ordem de leitura: lê os povoados e a ferrovia), o chão num nível só, a pista com as pinturas e os números, a taxiway, o pátio, o terminal, a torre, os hangares, o acesso até a primeira rua, a cerca, a mobília, as crateras e o estrago; os blocos e as texturas; os números medidos; desde 09/10/2026, as pistas de terra perto das cidades sem aeroporto (o sítio, a planta, o chão, o hangarzinho e a mobília) e as quedas de avião fora dos aeroportos (na linha da pista e no ermo: onde, longe de quê, também da pista de terra, e o chão da queda) |
 | [[15-a-industria]] | os distritos industriais (M4A5, a 1ª rodada, 16/10/2026, no mod Ruínas): quem tem (~1/3 das metrópoles), o sítio do lado de uma rodovia de saída (longe das pistas de terra e das quedas), a espinha, a portaria, a entrada, os lotes de cada tipo (a metalúrgica com o dente de serra, a chaminé e o alto-forno; a química com os tanques, as torres, a tubovia e o flare; os silos com o elevador e o forno; a subestação com os transformadores, os pórticos e a torre), o armazém, o estrago, nada voando, as obras no chunk, os veículos parados do mod Carros, as prévias e o roteiro |
+| [[16-as-bases-militares]] | as bases militares e os bloqueios militares das rodovias (a 1ª rodada, 16/10/2026, no mod Ruínas e no Carros): quem tem (~15% das metrópoles; o posto, o batalhão e a base aérea), o sítio fora da cidade (longe dos aeroportos, das pistas, das quedas, dos distritos industriais e das rodovias), a cerca dupla com a concertina, a portaria, as torres, o pátio das viaturas, o heliponto, o hangar, a pista, o paiol, o estrago; os bloqueios nas entradas das metrópoles e nos acessos das bases (~1 para cada 8 da polícia) com a fila civil; os sacos de areia; os veículos; a prova de que o resto fica igual; as prévias e o roteiro |
 
 ## Estado em 06/10/2026
 
@@ -112,6 +115,10 @@ Comece aqui:
 - **M4A5 (os distritos industriais, a 1ª rodada) feito na conta em 16/10/2026** (o build inteiro passa): ~1/3 das metrópoles com
   distrito, as quatro plantas (a metalúrgica, a química, os silos, a subestação) e o armazém, o estrago, os veículos parados; vistos só
   nas prévias da conta, sem rodada no jogo (o roteiro `industriais.txt`). Ver [[15-a-industria]].
+- **As bases militares e os bloqueios militares das rodovias (a 1ª rodada) feitos na conta em 16/10/2026**: ~15% das metrópoles com
+  base (o posto, o batalhão e a base aérea), os bloqueios nas entradas das metrópoles e nos acessos das bases (1 para cada ~8,7 da
+  polícia), os sacos de areia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `militares-bases.txt`). Ver
+  [[16-as-bases-militares]].
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

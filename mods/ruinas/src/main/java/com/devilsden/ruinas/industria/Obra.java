@@ -30,15 +30,15 @@ public final class Obra {
 		return (short) (m.ordinal() | (dir & 3) << 8 | (extra & 15) << 10);
 	}
 
-	static Material material(int codigo) {
+	public static Material material(int codigo) {
 		return Material.values()[codigo & 0xFF];
 	}
 
-	static int dir(int codigo) {
+	public static int dir(int codigo) {
 		return codigo >> 8 & 3;
 	}
 
-	static int extra(int codigo) {
+	public static int extra(int codigo) {
 		return codigo >> 10 & 15;
 	}
 

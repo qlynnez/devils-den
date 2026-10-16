@@ -113,7 +113,7 @@ public final class ObrasDaIndustria {
 	}
 
 	/** O ruído suave de 0 a 1 (a mistura de 4 dados nas quinas da grade de 'escala'). */
-	static double ruido(com.devilsden.ruinas.povoado.Povoados povo, int x, int z, double escala, long canal) {
+	public static double ruido(com.devilsden.ruinas.povoado.Povoados povo, int x, int z, double escala, long canal) {
 		double gx = x / escala;
 		double gz = z / escala;
 		long a = (long) Math.floor(gx);
@@ -230,11 +230,22 @@ public final class ObrasDaIndustria {
 			case CONTEINER, CONTEINER_PORTA -> BlocosRuinas.CONTEINER.defaultBlockState().setValue(Conteiner.FACING, direcao(c.rumo(dir)))
 					.setValue(Conteiner.COR, Conteiner.Cor.values()[extra % Conteiner.Cor.values().length])
 					.setValue(Conteiner.PARTE, m == Material.CONTEINER_PORTA ? Conteiner.Parte.PORTA : Conteiner.Parte.LADO);
+			// os das bases militares (16/10/2026)
+			case SACOS_DE_AREIA -> com.devilsden.ruinas.BlocosMilitares.SACOS_DE_AREIA.defaultBlockState()
+					.setValue(HorizontalDirectionalBlock.FACING, direcao(c.rumo(dir)));
+			case CONCERTINA -> painel(com.devilsden.ruinas.BlocosDaPolicia.CONCERTINA, c.eixo(dir) == 0);
+			case HOLOFOTE -> com.devilsden.ruinas.BlocosDaPolicia.HOLOFOTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
+					direcao(c.rumo(dir)));
+			case BARREIRA -> com.devilsden.ruinas.BlocosDaPolicia.BARREIRA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,
+					direcao(c.rumo(dir)));
+			case PINTURA_BRANCA -> BlocosDoAeroporto.PINTURA_BRANCA.defaultBlockState();
+			case PLACA_DE_CONCRETO -> BlocosDoAeroporto.PLACA_DE_CONCRETO.defaultBlockState();
+			case CHAO_QUEIMADO -> BlocosDoAeroporto.CHAO_QUEIMADO.defaultBlockState();
 		};
 	}
 
 	/** O rumo do mundo (0 norte, 1 leste, 2 sul, 3 oeste) como Direction. */
-	static Direction direcao(int rumo) {
+	public static Direction direcao(int rumo) {
 		return switch (rumo & 3) {
 			case 1 -> Direction.EAST;
 			case 2 -> Direction.SOUTH;
@@ -248,7 +259,7 @@ public final class ObrasDaIndustria {
 		return b.defaultBlockState().setValue(RotatedPillarBlock.AXIS, a);
 	}
 
-	private static BlockState painel(Block b, boolean emX) {
+	public static BlockState painel(Block b, boolean emX) {
 		BlockState e = b.defaultBlockState();
 		return emX ? e.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true) : e.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
 	}
