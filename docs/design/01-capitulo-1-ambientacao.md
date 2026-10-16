@@ -585,6 +585,21 @@ O agente apresentou a estimativa (16 a 25 M de tokens dos agentes, 32 a 50 h de 
 ordem; o dono escolheu **"Sim, tudo em sequência"**: queda → M4A3 (polícia e presídios) → militares → plantas industriais →
 decoração, uma revisão só por etapa, sem parar para perguntar.
 
+## As ressalvas do dono depois da corrida (17/10/2026)
+
+O dono viu as pranchas: "Toda a questão da queda do avião na cidade, dos mods de decoração, criação dos veículos e bases
+militares, as indústrias e os presídios estão excelentes." As ressalvas, nas palavras dele:
+1. **Presídio na cidade:** "bem como uma base militar, seria interessante que o presídio ficasse periférico à cidade, porque
+   obviamente na vida real jamais seria construído um presídio no meio de prédios comerciais."
+2. **Aviões militares:** "pelas pranchas de fotos, acabei não sendo capaz de ver nenhum avião/aeronave do pelotão militar. Elas
+   existem no jogo? Pois seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria mais marcante."
+3. **Bloqueios militares em rodovias:** "senti a falta da adição de algumas tendas improvisadas dos soldados, onde apenas colocar um
+   veículo blindado estacionado deu a impressão de ser muito superficial."
+4. **Decoração dos veículos:** "vi uma roda de um carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que num
+   cenário real, elas estariam caídas."
+5. **Bancos, feiras e oficinas:** "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de adicionar uma estrutura com
+   ocorrência baixa nas cidades menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc."
+
 ## As decisões do dono (03/10/2026)
 
 | tema | decisão |
