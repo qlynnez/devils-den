@@ -201,7 +201,8 @@ das células dos veículos do distrito (o `NaIndustria.perto`).
 - **A loja:** as caras novas LAVANDERIA (as máquinas de lavar secas em fila, os cestos, o banco) e CABELEIREIRO (as bancadas com o
   espelho e a cadeira virada para ele, o secador de capacete); a cara agora: a vendinha 26%, a roupa 17%, o bar 17%, o restaurante 13%,
   a lanchonete 13%, a lavanderia 7%, o cabeleireiro 7%.
-- **Os enfeites:** o quadro na parede (no alto, de 16 a 26 px, as manchas de cor sem desenho que se reconheça), o vaso de cerâmica e a
+- **Os enfeites:** o quadro na parede (as manchas de cor sem desenho que se reconheça; o bloco fica no bloco de cima do piso, na altura
+  da parede, desde a revisão de 16/10/2026: no bloco do chão, desenhado de 16 a 26 px, a mira não o achava), o vaso de cerâmica e a
   cortina rasgada na janela, no escritório, na recepção, no restaurante, na sala, no quarto, na cozinha, na quitinete e no corredor
   do shopping. O quadro e a cortina não têm colisão (`Mobilia.semColisao`) e não fecham o caminho.
 - **Os modelos:** a gôndola com as três prateleiras e os pacotes também nas pontas (a textura `pacotes` enche a altura); a mangueira de
@@ -224,6 +225,10 @@ O de dois blocos entra inteiro ou não entra: o Interiores só o deixa dentro de
 passa a cabeceira (confere o ar, o apoio e o veículo das duas). Antes da revisão de 15/10/2026 cada metade conferia o ar da outra, e a
 segunda achava a primeira já posta: saía meia cama. O prédio cuja conta falha fica sem móveis, e o chunk cuja conta dos veículos falha
 fica com os móveis que já entraram, com um aviso no log: a geração não cai. À mão, o item do de dois blocos põe as duas metades.
+Desde a revisão da 4ª leva (16/10/2026), o que passa de 1 bloco (`Mobilia.precisaDoDeCima`: os altos que seguram até 2 blocos, as
+bancadas com o painel e o espelho, a cortina) só entra se o bloco de **cima** também tem ar e não é de veículo; o quadro
+(`noBlocoDeCima`) vai no bloco de cima do piso. O guardado alto debaixo de algo vira o gaveteiro, com o mesmo loot. O
+`BlocosDaDecoracaoTest` reprova o modelo de mais de 20 px que não pede o bloco de cima.
 
 ### O lixo nas calçadas (LixoNasRuas)
 Conta pura: em cada coluna de **calçada** das ruas das cidades (a rua da vila e a avenida; a mesma regra da Estrada, o `Leito.faixa`;

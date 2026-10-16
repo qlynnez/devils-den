@@ -975,10 +975,11 @@ def secador_de_cabelo():
 
 
 def quadro_na_parede():
-    """O quadro pendurado na parede, no alto (de 16 a 26 px): a moldura de madeira e a tela com as manchas de cor (sem desenho que se
-    reconheça, sem letra); não tem colisão."""
-    return [B((2, 16, 15), (14, 26, 16), "madeira_escura", {"north": "quadro_abstrato"}, uvdy=16),
-            B((7.5, 26, 15.5), (8.5, 27, 16), "ferro_escuro", uvdy=16)]
+    """O quadro pendurado na parede: a moldura de madeira e a tela com as manchas de cor (sem desenho que se reconheça, sem letra); não
+    tem colisão. A revisão da 4ª leva (16/10/2026): o bloco fica NA ALTURA DO QUADRO (o Mobiliar põe no bloco de cima do piso), de 0 a
+    10 px; antes ficava no bloco do chão, desenhado de 16 a 26, e a mira, que só testa o bloco por onde passa, não achava o quadro."""
+    return [B((2, 0, 15), (14, 10, 16), "madeira_escura", {"north": "quadro_abstrato"}),
+            B((7.5, 10, 15.5), (8.5, 11, 16), "ferro_escuro")]
 
 
 def vaso_decorativo():

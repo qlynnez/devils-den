@@ -102,6 +102,20 @@ public enum Mobilia {
 		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA;
 	}
 
+	/**
+	 * Precisa do bloco de CIMA livre (a revisão da 4ª leva, 16/10/2026): o formato passa de 1 bloco (os altos, que desde a 4ª leva seguram
+	 * até 2 blocos) ou o modelo sobe pela parede (as bancadas com o painel e o espelho, a cortina). Onde o mundo tem algo em cima (o teto
+	 * baixo, o entulho, a laje que caiu), o Mobiliar não põe: o móvel atravessava o teto.
+	 */
+	public boolean precisaDoDeCima() {
+		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA;
+	}
+
+	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
+	public boolean noBlocoDeCima() {
+		return this == QUADRO_NA_PAREDE;
+	}
+
 	/** A camada que fica meio bloco abaixo (em cima da laje de meio bloco da calçada: a 3ª leva)? */
 	public boolean naLaje() {
 		return this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE || this == SACO_NA_LAJE || this == SACOS_NA_LAJE || this == CAIXA_NA_LAJE

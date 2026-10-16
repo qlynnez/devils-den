@@ -67,7 +67,8 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			case LIXO_NA_LAJE, PAPELADA_NA_LAJE -> Block.box(0, -8, 0, 16, -7.5, 16);
 			case ENTULHO_NA_LAJE, PNEU_NA_LAJE -> Block.box(1, -8, 1, 15, -3, 15);
 			case SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE -> Block.box(2, -8, 2, 14, 3, 14);
-			case QUADRO_NA_PAREDE -> Block.box(2, 16, 15, 14, 26, 16);
+			// o quadro fica no bloco de cima do piso, na altura dele (a revisão da 4ª leva: no bloco do chão a mira não o achava)
+			case QUADRO_NA_PAREDE -> Block.box(2, 0, 15, 14, 11, 16);
 			case CORTINA_RASGADA -> Block.box(0, 2, 14.5, 16, 30, 16);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};

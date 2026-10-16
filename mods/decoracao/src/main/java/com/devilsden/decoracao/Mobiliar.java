@@ -197,7 +197,11 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 		CompoundTag conteudo = paraOGuardado(velho == null ? null : velho.saveWithoutMetadata());
 		// o baú sai antes (senão a região devolvia o baú velho no lugar do móvel novo)
 		level.getChunk(aqui).removeBlockEntity(aqui);
-		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(g.mobilia()).estado(g.rumo(), g.estado()), 2)) {
+		// o guardado alto (o guarda-roupa, a geladeira, os armários: seguram até 2 blocos) debaixo de algo (a prateleira, o teto baixo) vira o
+		// gaveteiro, com o mesmo loot (a revisão da 4ª leva: o alto atravessava o que estava em cima)
+		Mobilia qual = g.mobilia().precisaDoDeCima() && !livreEmCima(level, new BlockPos.MutableBlockPos(), g.x(), g.y(), g.z()) ? Mobilia.GAVETEIRO
+				: g.mobilia();
+		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(qual).estado(g.rumo(), g.estado()), 2)) {
 			return false;
 		}
 		if (!conteudo.isEmpty() && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
@@ -281,8 +285,9 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15 || m.mobilia().duplo()) {
 						continue;
 					}
-					if (cabe(level, pos, m.x(), m.y(), m.z(), veiculos)) {
-						level.setBlock(pos.set(m.x(), m.y(), m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+					int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculos);
+					if (y != Integer.MIN_VALUE) {
+						level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
 						fez = true;
 					}
 				}
@@ -349,7 +354,8 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
 			Map<Long, Set<Long>> veiculos, int x0, int z0) {
-		if (!cabe(level, pos, m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()))) {
+		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
+		if (y == Integer.MIN_VALUE) {
 			return false;
 		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
@@ -370,8 +376,32 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			level.setBlock(pos.set(ox, m.y(), oz), estado.setValue(BlocoMovelDuplo.PARTE, BlocoMovelDuplo.Parte.PES), 2);
 			return true;
 		}
-		level.setBlock(pos.set(m.x(), m.y(), m.z()), estado, 2);
+		level.setBlock(pos.set(m.x(), y, m.z()), estado, 2);
 		return true;
+	}
+
+	/**
+	 * O y onde o móvel entra, ou Integer.MIN_VALUE (a revisão da 4ª leva, 16/10/2026): o lugar do cabe e, para o que passa de 1 bloco (os
+	 * altos que seguram até 2 blocos, as bancadas com o painel e o espelho, a cortina), também o bloco de CIMA com ar e sem veículo (senão o
+	 * móvel atravessava o teto baixo, o entulho, a laje caída). O quadro vai no bloco de cima do piso, na altura da parede.
+	 */
+	private static int ondePor(WorldGenLevel level, BlockPos.MutableBlockPos pos, Mobilia m, int x, int y, int z, Set<Long> veiculos) {
+		if (!cabe(level, pos, x, y, z, veiculos)) {
+			return Integer.MIN_VALUE;
+		}
+		if (!m.precisaDoDeCima() && !m.noBlocoDeCima()) {
+			return y;
+		}
+		if (!livreEmCima(level, pos, x, y, z) || veiculos.contains(BlockPos.asLong(x, y + 1, z))) {
+			return Integer.MIN_VALUE;
+		}
+		return m.noBlocoDeCima() ? y + 1 : y;
+	}
+
+	/** O bloco de cima tem ar (e está dentro da altura do mundo). */
+	private static boolean livreEmCima(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z) {
+		pos.set(x, y + 1, z);
+		return !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).isAir();
 	}
 
 	/** As células dos veículos do chunk (os de antes, já filtrados pela queda, e o avião e os jogados da queda na metrópole). */
