@@ -12,7 +12,7 @@
 # cravado ou o que caiu do céu) e o turbo-hélice (a asa alta); o nariz dentro do térreo e os andares de cima desabados sobre ele (a
 # parada); o que se repete igual entre as quatro quedas.
 chave queda_em_toda_metropole
-mundo teste_m4a2h_todas 20261003
+mundo teste_m4a2h_todas_v3 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon

@@ -32,7 +32,7 @@
 # inteira preta; a cauda e os pedaços na ordem (o nariz em S, a cauda atrás); o que se repete igual entre A e B.
 # ⚠ Uma CENA que a queda não tem (a torre sem alto cortado, o rasgo sem rasgo nem parada, a cauda que não coube) diz o motivo no chat, a
 # câmera fica onde estava, e a foto repete a anterior.
-mundo teste_m4a2h 20261003
+mundo teste_m4a2h_v3 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon

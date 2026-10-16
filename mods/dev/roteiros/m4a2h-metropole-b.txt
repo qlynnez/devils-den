@@ -9,7 +9,7 @@
 # Em B: a entrada de fora (como em A: 250 e 100 para fora da borda pela linha, olhando o primeiro prédio golpeado), de cima, S de 3/4 e
 # a rodovia; no fim, o /dd metropole queda contar 1500 (o "no_mundo": o esperado, 0 em todos).
 # O que olhar: o mesmo de A, e o que se repete igual entre as duas quedas (a regra do dono: nada com cara de padrão).
-mundo teste_m4a2h 20261003
+mundo teste_m4a2h_v3 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon

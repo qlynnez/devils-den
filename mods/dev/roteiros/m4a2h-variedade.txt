@@ -21,7 +21,7 @@
 # O que olhar: a variedade entre os jeitos (o rasgo comprido pela grade, o deslize pela avenida, a cratera do mergulho) e entre os aviões;
 # o que se repete igual (a regra do dono: nada com cara de padrão).
 chave queda_em_toda_metropole
-mundo teste_m4a2h_todas 20261003
+mundo teste_m4a2h_todas_v3 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon
