@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios"
+    },
+    "estado=inteiro,facing=east": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios",
+      "y": 90
+    },
+    "estado=inteiro,facing=south": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios",
+      "y": 180
+    },
+    "estado=inteiro,facing=west": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios",
+      "y": 270
+    },
+    "estado=gasto,facing=north": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_gasto"
+    },
+    "estado=gasto,facing=east": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_gasto",
+      "y": 90
+    },
+    "estado=gasto,facing=south": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_gasto",
+      "y": 180
+    },
+    "estado=gasto,facing=west": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_gasto",
+      "y": 270
+    },
+    "estado=tombado,facing=north": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_tombado"
+    },
+    "estado=tombado,facing=east": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_tombado",
+      "y": 90
+    },
+    "estado=tombado,facing=south": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_tombado",
+      "y": 180
+    },
+    "estado=tombado,facing=west": {
+      "model": "devilsden_decoracao:block/prateleira_de_remedios_tombado",
+      "y": 270
+    }
+  }
+}

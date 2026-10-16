@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_de_espera",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_azul_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

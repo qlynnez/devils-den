@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "quadro": "devilsden_decoracao:block/quadro_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        1,
+        2
+      ],
+      "to": [
+        15,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            2,
+            14,
+            12,
+            15
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            2,
+            14,
+            12,
+            15
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            12
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            12
+          ],
+          "texture": "#quadro"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        11.5
+      ],
+      "to": [
+        14,
+        1,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            14,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            15,
+            12,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            15,
+            12,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            2,
+            11.5,
+            14,
+            12
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            2,
+            11.5,
+            14,
+            12
+          ],
+          "texture": "#cromado"
+        }
+      }
+    }
+  ]
+}

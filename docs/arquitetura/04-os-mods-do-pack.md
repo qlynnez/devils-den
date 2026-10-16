@@ -22,6 +22,7 @@ Estado em 06/10/2026 (M4a):
 | `mods/atmosfera` | devilsden_atmosfera | o clima: neblina da manhã, cinzas, vento, chuva ácida e os eventos ([[07-a-atmosfera]]) | núcleo, terra |
 | `mods/ruinas` | devilsden_ruinas | o mapa dos povoados (ruínas, vilas, metrópoles), as rodovias entre eles, com asfalto por bioma, pontes e postes, as vilas e ruínas com os prédios destruídos, os estabelecimentos (nas vilas, na beira das rodovias e soltos no ermo), as metrópoles com os prédios altos e o loot dos baús ([[08-cidades-e-estradas]]); desde o M4A1a, os blocos da ferrovia: o trilho em bloco dono, as curvas, a passagem de nível, o para-choque ([[10-a-ferrovia]]) | núcleo, terra |
 | `mods/carros` | devilsden_carros | os veículos abandonados (M4a): quinze tipos nas rodovias, nas ruas, nas avenidas, nos estacionamentos, nos postos e nos pontos de ônibus, com a pose, os amassados e a colisão, desenhados a partir dos modelos do Blockbench ([[09-os-carros]]) | núcleo, terra, ruínas |
+| `mods/decoracao` | devilsden_decoracao | os móveis dos interiores das cidades (a 1ª leva, 15/10/2026): o escritório, a vendinha, o mercado, a farmácia, o hospital e a praça, postos pelo gancho das Ruínas sem mudar os prédios ([[14-a-decoracao]]) | núcleo, terra, ruínas, carros |
 | `mods/dev` | devilsden_dev | as ferramentas de teste ([[05-ferramentas-de-teste]]); **nunca entra no pack** | todos |
 
 - **Mod novo** entra em três lugares: o `include` do `mods/settings.gradle`, as dependências e

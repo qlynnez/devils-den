@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/bebedouro_de_galao",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "galao": "devilsden_decoracao:block/galao_gasto"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_baia",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tecido_cinza_gasto",
+    "tecido_cinza": "devilsden_decoracao:block/tecido_cinza_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto",
+    "tela": "devilsden_decoracao:block/tela_gasto"
+  }
+}

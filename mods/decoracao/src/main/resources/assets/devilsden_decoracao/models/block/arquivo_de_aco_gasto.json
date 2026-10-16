@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/arquivo_de_aco",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_bege_gasto",
+    "aco_bege": "devilsden_decoracao:block/aco_bege_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_remedios",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "remedios": "devilsden_decoracao:block/remedios_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto"
+  }
+}

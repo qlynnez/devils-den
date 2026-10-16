@@ -1,0 +1,114 @@
+# A DECORAÇÃO, A 1ª LEVA (15/10/2026; o pedido do dono: "Concentre-se nos interiores das cidades, como nos escritórios, nas vendinhas,
+# nos mercados, etc. e itens típicos de farmácias, hospitais, shoppings, praças"; o plano em docs/design/estudos/expansao/decoracao.md).
+# MUNDO NOVO (os móveis só entram nos chunks novos). Primeiro a vitrine (todos os móveis nos três estados: o inteiro, o gasto e o
+# tombado), depois as câmeras DENTRO dos prédios, uma ou duas por ambiente: o /dd decoracao ir AMBIENTE INDICE põe a câmera no canto do
+# cômodo mais mobiliado do ambiente, na altura dos olhos, olhando para o meio (a praça: 6 acima, olhando para baixo); o chat e o log dizem
+# o prédio, o andar e os móveis do cômodo. A busca parte de onde a câmera está e cresce até 8 km. No fim, a contagem (sem gerar o mundo:
+# saida/decoracao1_conta/decoracao.json).
+# A vista de fora do ir_predio de hoje (a fachada) vem antes de cada interior, para o dono ver de que prédio é.
+mundo teste_decoracao1 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir_povoado vila 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a vitrine
+comando dd decoracao vitrine
+sincronizar 2000
+esperar 200
+foto decoracao1_vitrine
+# ------------------------------------------------------------------------------------------- a vendinha (a loja, a conveniência)
+comando dd ir_predio loja 0 fora 8 3 8
+sincronizar 6000
+esperar 300
+foto decoracao1_loja_fora
+comando dd decoracao ir vendinha 0
+sincronizar 3000
+esperar 200
+foto decoracao1_vendinha_0
+comando dd decoracao ir vendinha 1
+sincronizar 6000
+esperar 300
+foto decoracao1_vendinha_1
+comando dd decoracao ir vendinha 2
+sincronizar 6000
+esperar 300
+foto decoracao1_vendinha_2
+# ------------------------------------------------------------------------------------------- a farmácia
+comando dd ir_predio farmacia 0 fora 8 3 8
+sincronizar 6000
+esperar 300
+foto decoracao1_farmacia_fora
+comando dd decoracao ir farmacia 0
+sincronizar 3000
+esperar 200
+foto decoracao1_farmacia_0
+comando dd decoracao ir farmacia 1
+sincronizar 6000
+esperar 300
+foto decoracao1_farmacia_1
+# ------------------------------------------------------------------------------------------- o mercado
+comando dd ir_predio mercado 0 quina 13 9 25
+sincronizar 6000
+esperar 400
+foto decoracao1_mercado_fora
+comando dd decoracao ir mercado 0
+sincronizar 3000
+esperar 300
+foto decoracao1_mercado_0
+comando dd decoracao ir mercado 1
+sincronizar 6000
+esperar 400
+foto decoracao1_mercado_1
+# ------------------------------------------------------------------------------------------- o hospital (a recepção e os quartos)
+comando dd ir_predio hospital 0 quina 14 12 22
+sincronizar 6000
+esperar 400
+foto decoracao1_hospital_fora
+comando dd decoracao ir recepcao 0
+sincronizar 3000
+esperar 300
+foto decoracao1_recepcao_0
+comando dd decoracao ir enfermaria 0
+sincronizar 3000
+esperar 300
+foto decoracao1_enfermaria_0
+comando dd decoracao ir enfermaria 1
+sincronizar 6000
+esperar 300
+foto decoracao1_enfermaria_1
+# ------------------------------------------------------------------------------------------- a praça da vila
+comando dd decoracao ir praca 0
+sincronizar 6000
+esperar 300
+foto decoracao1_praca_0
+# ------------------------------------------------------------------------------------------- a metrópole: o escritório (a torre), o parque
+comando dd ir_povoado metropole 60 0 90
+sincronizar 8000
+esperar 600
+comando dd ir_predio torre 0 saguao 0 1 0
+sincronizar 6000
+esperar 400
+foto decoracao1_torre_saguao
+comando dd decoracao ir escritorio 0
+sincronizar 6000
+esperar 400
+foto decoracao1_escritorio_0
+comando dd decoracao ir escritorio 1
+sincronizar 6000
+esperar 400
+foto decoracao1_escritorio_1
+comando dd decoracao ir escritorio 2
+sincronizar 6000
+esperar 400
+foto decoracao1_escritorio_2
+comando dd decoracao ir praca 0
+sincronizar 6000
+esperar 400
+foto decoracao1_parque_0
+# ------------------------------------------------------------------------------------------- a contagem
+comando dd decoracao contar 3000 decoracao1_conta
+sincronizar 6000
+sair

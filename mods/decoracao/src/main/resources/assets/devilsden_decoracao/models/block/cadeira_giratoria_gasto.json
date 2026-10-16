@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/cadeira_giratoria",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "tecido_cinza": "devilsden_decoracao:block/tecido_cinza_gasto",
+    "plastico_preto": "devilsden_decoracao:block/plastico_preto_gasto"
+  }
+}

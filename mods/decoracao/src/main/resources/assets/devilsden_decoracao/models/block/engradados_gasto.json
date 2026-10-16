@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/engradados",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_vermelho_gasto",
+    "plastico_vermelho": "devilsden_decoracao:block/plastico_vermelho_gasto",
+    "plastico_amarelo": "devilsden_decoracao:block/plastico_amarelo_gasto"
+  }
+}

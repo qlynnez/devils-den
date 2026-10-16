@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/freezer_horizontal",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "aco_branco": "devilsden_decoracao:block/aco_branco_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto"
+  }
+}

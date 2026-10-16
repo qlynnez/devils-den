@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/lixeira_de_poste",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "plastico_laranja": "devilsden_decoracao:block/plastico_laranja_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

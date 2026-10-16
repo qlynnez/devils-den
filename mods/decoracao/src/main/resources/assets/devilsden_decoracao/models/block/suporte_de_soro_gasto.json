@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/suporte_de_soro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cromado_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

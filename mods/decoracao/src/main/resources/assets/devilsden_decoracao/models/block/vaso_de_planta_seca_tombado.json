@@ -1,0 +1,211 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/concreto_escuro_gasto",
+    "concreto_escuro": "devilsden_decoracao:block/concreto_escuro_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "planta_seca": "devilsden_decoracao:block/planta_seca_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        2,
+        11
+      ],
+      "to": [
+        11,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ],
+          "texture": "#concreto_escuro"
+        },
+        "south": {
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ],
+          "texture": "#concreto_escuro"
+        },
+        "east": {
+          "uv": [
+            11,
+            8,
+            16.0,
+            14
+          ],
+          "texture": "#concreto_escuro"
+        },
+        "west": {
+          "uv": [
+            11,
+            8,
+            16.0,
+            14
+          ],
+          "texture": "#concreto_escuro"
+        },
+        "up": {
+          "uv": [
+            5,
+            11,
+            11,
+            16.0
+          ],
+          "texture": "#concreto_escuro"
+        },
+        "down": {
+          "uv": [
+            5,
+            11,
+            11,
+            16.0
+          ],
+          "texture": "#concreto_escuro"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        2.5,
+        10.8
+      ],
+      "to": [
+        10.5,
+        7.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            8.5,
+            10.5,
+            13.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            8.5,
+            10.5,
+            13.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            10.8,
+            8.5,
+            11,
+            13.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            10.8,
+            8.5,
+            11,
+            13.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            10.8,
+            10.5,
+            11
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            10.8,
+            10.5,
+            11
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        1
+      ],
+      "to": [
+        13,
+        5,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#planta_seca"
+        },
+        "down": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#planta_seca"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        1
+      ],
+      "to": [
+        8,
+        10,
+        11
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#planta_seca"
+        },
+        "west": {
+          "uv": [
+            1,
+            6,
+            11,
+            16.0
+          ],
+          "texture": "#planta_seca"
+        }
+      }
+    }
+  ]
+}
