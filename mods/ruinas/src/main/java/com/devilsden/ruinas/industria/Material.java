@@ -31,7 +31,14 @@ public enum Material {
 	TRELICA_SOBE(Jeito.TRELICA, false), TRELICA_DESCE(Jeito.TRELICA, false), TRELICA_CRUZ(Jeito.TRELICA, false),
 	/** A escada de telha (o dente de serra), a de concreto, a escada de mão, o pallet e o contêiner (a chapa e a porta). */
 	ESCADA_TELHA(Jeito.VIRADO, false), ESCADA_CONCRETO(Jeito.VIRADO, false), ESCADA_DE_MAO(Jeito.VIRADO, false), PALLET(Jeito.VIRADO, false),
-	CONTEINER(Jeito.VIRADO, true), CONTEINER_PORTA(Jeito.VIRADO, true);
+	CONTEINER(Jeito.VIRADO, true), CONTEINER_PORTA(Jeito.VIRADO, true),
+	/**
+	 * Os das BASES MILITARES (16/10/2026, o pacote militar; no fim do enum: o código das células das obras de antes não muda): os sacos de
+	 * areia (virados: a parede corre ao longo do u local quando o dir é 0), a concertina (o painel), o holofote apagado e a barreira de
+	 * concreto (virados), a pintura branca do heliponto, a placa de concreto da pista e o chão queimado (o estrago, sem fogo).
+	 */
+	SACOS_DE_AREIA(Jeito.VIRADO, true), CONCERTINA(Jeito.PAINEL, false), HOLOFOTE(Jeito.VIRADO, false), BARREIRA(Jeito.VIRADO, false),
+	PINTURA_BRANCA(Jeito.SIMPLES, true), PLACA_DE_CONCRETO(Jeito.SIMPLES, true), CHAO_QUEIMADO(Jeito.SIMPLES, true);
 
 	/** O que o 'dir' da célula quer dizer. */
 	public enum Jeito {

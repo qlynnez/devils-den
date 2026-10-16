@@ -137,6 +137,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		fez = ChaoDaPista.construir(level, x0, z0, rodovias) || fez;
 		// os distritos industriais (M4A5, 16/10/2026): o chão, a cerca e as obras; o acesso termina na beira da rodovia, como a trilha
 		fez = com.devilsden.ruinas.industria.ObrasDaIndustria.construir(level, x0, z0, com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel())) || fez;
+		// as bases militares (16/10/2026): o chão e a obra do núcleo; o acesso termina na beira da rodovia, como o dos distritos
+		com.devilsden.ruinas.militar.BasesDoMundo bases = com.devilsden.ruinas.militar.BasesDoMundo.de(rodovias);
+		fez = com.devilsden.ruinas.militar.ObrasDaBase.construir(level, x0, z0, bases) || fez;
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {
@@ -164,6 +167,9 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		// o mobiliário das ruas (o ajuste do M4a): depois dos prédios (o entulho já caiu), antes dos carros (que desviam dele).
 		// Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods.
 		fez = Mobiliario.construir(level, x0, z0, rodovias, trechos) || fez;
+		// as peças dos bloqueios militares (16/10/2026: as entradas das metrópoles e os acessos das bases), no chão firme da coluna, com a
+		// rodovia pronta; os veículos deles são do mod Carros (NaBase)
+		fez = com.devilsden.ruinas.militar.ObrasDaBase.pecas(level, x0, z0, bases) || fez;
 		// o metrô (M4A1c): depois do mobiliário (o afundamento abre a pista pronta), antes dos carros e dos trens (que desviam
 		// dele pelas reservas da Sinalizacao). Chamado daqui, e não por um gancho DEPOIS: o Fabric não garante a ordem dos mods
 		fez = ObrasDoMetro.construir(level, x0, z0, rodovias) || fez;

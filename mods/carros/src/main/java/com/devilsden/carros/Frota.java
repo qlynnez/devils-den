@@ -91,7 +91,11 @@ public final class Frota {
 			List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
 			// os bloqueios policiais da rua (M4A3): as reservas deles somadas às do mobiliário; o carro sorteado ali é descartado (o sorteio
 			// não muda)
-			List<double[]> dosBloqueios = rodovias.reservasDosBloqueios(t);
+			List<double[]> dosBloqueios = new ArrayList<>(rodovias.reservasDosBloqueios(t));
+			// os bloqueios militares das entradas das metrópoles (16/10/2026): na rodovia, as reservas deles do mesmo jeito
+			if (!t.rua() && !t.ferrovia()) {
+				dosBloqueios.addAll(com.devilsden.ruinas.militar.BasesDoMundo.de(rodovias).reservas(t));
+			}
 			if (!dosBloqueios.isEmpty()) {
 				List<double[]> juntas = new ArrayList<>(reservas);
 				juntas.addAll(dosBloqueios);

@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 16/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria, IrNaPolicia e IrNaBase), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -120,6 +120,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | m4a2h-variedade-b.txt | o mesmo mundo da chave, reaberto, com o passo `chave` de novo: a CONFERÊNCIA DO MUNDO DA CHAVE REABERTO (o log diz "já estava ligada"; a parte a deixou para o jogo); o mergulho do turbo-hélice e a queda mais perto da origem, qualquer (previstas em (4.295, -5.063) e (-2.720, -4.573): o jato regional parado dentro de um prédio, com a câmera do rasgo), 4 fotos cada e o contar 1500. Os dois da variedade cobrem os três jeitos e as quatro famílias. Nada fotografado ainda |
 | m4a4-militares.txt | o M4A4, os VEÍCULOS MILITARES (15/10/2026), num mundo NOVO (teste_m4a4): a vitrine `/dd militar vitrine` (os 5 tipos nos 3 graus de duas bases e os 2 aviões de transporte) e as fotos de cada um, de 3/4, de lado, avariado, destruído e da 2ª base, o helicóptero e o caça de cima e os transportes ([[09-os-carros]], "Os veículos militares"). A base e o bloqueio militares virão na etapa seguinte. Nada fotografado ainda |
 | industriais.txt | o M4A5, os DISTRITOS INDUSTRIAIS (16/10/2026), num mundo NOVO (teste_m4a5): a contagem (`/dd industria contar`) antes e no fim, o distrito mais perto do spawn inteiro (de 3/4, de cima e de trás), a portaria, o escritório, a caixa d'água, o acesso, cada tipo de planta de frente para a rua e os marcos (o galpão de dente de serra, a chaminé, o alto-forno, os tanques, a torre de processo, o flare, os silos, o elevador, o forno, o transformador, a torre de transmissão, o armazém) e um segundo distrito ([[15-a-industria]]). Nada fotografado ainda |
+| militares-bases.txt | as BASES MILITARES e os BLOQUEIOS MILITARES das rodovias (16/10/2026), num mundo NOVO (teste_militares): a contagem (`/dd base contar` e `/dd bloqueio_militar contar`) antes e no fim, a base mais perto do spawn inteira (de 3/4, de cima e de trás), a portaria (a cerca dupla, a cancela, as guaritas), o pátio das viaturas, o heliponto, o hangar, a torre de vigia, o paiol, o alojamento, a pista e o transporte da base aérea mais perto, o bloqueio do acesso da base e dois bloqueios das entradas das metrópoles com a fila ([[16-as-bases-militares]]). Nada fotografado ainda |
 | m4a3.txt | o M4A3, a polícia e os presídios (16/10/2026), num mundo NOVO (teste_m4a3, a semente 20261003): a contagem primeiro (`/dd presidio contar` e `/dd bloqueio contar`), o presídio 0 da quina, da rua (a portaria), de dentro (o pátio dos veículos com o ônibus de presos) e de cima, o 1 da quina e o 2 pelo fundo (o rombo), os bloqueios 0 a 3 (diagonal, cima, frente, lado) e a delegacia mais perto (a viatura de 45%); a contagem dos bloqueios no fim |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
@@ -710,6 +711,17 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
   - `/dd industria contar RAIO NOME`: os distritos a até RAIO blocos, pela conta, em `saida/NOME/industria_contagem.json`: as
     metrópoles da área (as sorteadas e as com distrito), os motivos no jogo todo, os lotes por tipo, os veículos montados (e os sem
     lugar) e cada distrito (o núcleo, H, a folga, a cerca, o acesso, os lotes com o estado e a entrada).
+- As bases militares e os bloqueios militares das rodovias (desde 16/10/2026, em IrNaBase; ver [[16-as-bases-militares]]):
+  - `/dd base ir CENA INDICE VISTA DIST ALT`: a câmera a DIST blocos da coisa (a INDICE-ésima mais perto), ALT acima dela. CENA: inteira,
+    portaria, acesso (a junção na rodovia), bloqueio (o do acesso), patio, heliponto, hangar, pista, transporte, caca, paiol, torre,
+    alojamento, refeitorio, tanques, casamata e bombardeado (os marcos da planta). As VISTAS e a procura são as do /dd industria;
+  - `/dd base contar RAIO NOME`: as bases a até RAIO blocos, pela conta, em `saida/NOME/base_contagem.json`: as metrópoles da área (as
+    sorteadas e as com base), os motivos no jogo todo, os portes, os veículos montados e cada base (o porte, o núcleo, H, o acesso e a
+    descrição do desenho);
+  - `/dd bloqueio_militar ir INDICE VISTA DIST ALT`: a câmera no INDICE-ésimo bloqueio militar mais perto (os das entradas das
+    metrópoles e os dos acessos das bases);
+  - `/dd bloqueio_militar contar RAIO NOME`: os bloqueios militares a até RAIO blocos, em `saida/NOME/bloqueio_militar_contagem.json`:
+    onde (entrada ou base), as peças, os veículos pedidos e postos, as recusas das metrópoles da área.
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

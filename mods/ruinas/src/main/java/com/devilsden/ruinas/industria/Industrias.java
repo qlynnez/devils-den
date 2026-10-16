@@ -381,7 +381,7 @@ public final class Industrias {
 
 	// ====================================================================================================== o desenho
 	/** O índice sorteado pelos pesos com o dado u (0 a 1). */
-	static int pesado(double[] pesos, double u) {
+	public static int pesado(double[] pesos, double u) {
 		double total = 0;
 		for (double p : pesos) {
 			total += p;
@@ -869,7 +869,7 @@ public final class Industrias {
 	}
 
 	/** Algum ponto do trecho fica a menos de 'folga' do segmento de a até b? */
-	static boolean pertoDaReta(Trecho t, double[] a, double[] b, double folga) {
+	public static boolean pertoDaReta(Trecho t, double[] a, double[] b, double folga) {
 		double x0 = Math.min(a[0], b[0]) - folga - Povoados.PASSO;
 		double x1 = Math.max(a[0], b[0]) + folga + Povoados.PASSO;
 		double z0 = Math.min(a[1], b[1]) - folga - Povoados.PASSO;

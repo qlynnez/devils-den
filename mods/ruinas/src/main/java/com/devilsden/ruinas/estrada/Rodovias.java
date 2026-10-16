@@ -103,6 +103,9 @@ public final class Rodovias {
 	 * mundo, lida uma vez aqui; nos testes, um parâmetro). Nunca um estático.
 	 */
 	private final QuedaNaMetropole.Regras regrasDaQueda;
+	/** Os centros dos vulcões (os do construtor), para as contas de fora que precisam deles (as bases militares, 16/10/2026). */
+	private final Ferrovias.Vulcoes vulcoes;
+	private volatile com.devilsden.ruinas.militar.BasesDoMundo bases;
 	private final Map<Long, PlantaDaVila> vilas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRuina> ruinas = new ConcurrentHashMap<>();
 	private final Map<Long, PlantaDaRodovia> postos = new ConcurrentHashMap<>();
@@ -186,6 +189,7 @@ public final class Rodovias {
 		this.povoados = povoados;
 		this.estilosEm = estilosEm;
 		this.regrasDaQueda = regras;
+		this.vulcoes = vulcoes;
 		this.greide = new Greide((x, z) -> {
 			long inicio = System.nanoTime();
 			int y = chao.em(x, z);
@@ -276,6 +280,28 @@ public final class Rodovias {
 			}
 		}
 		return centros;
+	}
+
+	/** Os centros dos vulcões deste mundo (os do construtor; as bases militares, 16/10/2026). */
+	public Ferrovias.Vulcoes vulcoes() {
+		return this.vulcoes;
+	}
+
+	/**
+	 * As bases militares e os bloqueios militares deste mundo (16/10/2026), feitos uma vez e guardados AQUI (e não num mapa estático: o
+	 * BasesDoMundo lê o Rodovias, e o mapa fraco por Rodovias o prenderia na memória). Ninguém do Rodovias lê as bases.
+	 */
+	public com.devilsden.ruinas.militar.BasesDoMundo bases() {
+		com.devilsden.ruinas.militar.BasesDoMundo b = this.bases;
+		if (b != null) {
+			return b;
+		}
+		synchronized (this) {
+			if (this.bases == null) {
+				this.bases = com.devilsden.ruinas.militar.BasesDoMundo.criar(this);
+			}
+			return this.bases;
+		}
 	}
 
 	public Povoados povoados() {

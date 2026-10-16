@@ -259,7 +259,7 @@ public final class Desenhos {
 	}
 
 	/** A parede: a base de 2 fiadas e a chapa em cima; com o estrago, a chapa que falta (em manchas de 4) e a base rachada. */
-	static Material parede(Obra o, int u, int y, int v, Material base, double falta) {
+	public static Material parede(Obra o, int u, int y, int v, Material base, double falta) {
 		if (y <= 2) {
 			return base == Material.CONCRETO && o.dado(u, y, v, 11) < falta * 0.5 ? Material.CONCRETO_RACHADO : base;
 		}
@@ -268,7 +268,7 @@ public final class Desenhos {
 	}
 
 	/** O vidro: o sujo, o quebrado ou nenhum, pelo estado. */
-	static Material vidro(Obra o, int u, int y, int v, double falta) {
+	public static Material vidro(Obra o, int u, int y, int v, double falta) {
 		double d = o.dado(u, y, v, 14);
 		return d < 0.25 + falta * 0.5 ? Material.NADA : d < 0.55 + falta * 0.3 ? Material.VIDRO_QUEBRADO : Material.VIDRO;
 	}
@@ -470,7 +470,7 @@ public final class Desenhos {
 	}
 
 	/** O pátio de SUCATA em [u0, u1] × [v0, v1]: os montes de chapa, de viga, de vergalhão e de entulho (até 3 de altura). */
-	static void sucata(Obra o, int u0, int v0, int u1, int v1, SplittableRandom r) {
+	public static void sucata(Obra o, int u0, int v0, int u1, int v1, SplittableRandom r) {
 		for (int u = u0; u <= u1; u++) {
 			for (int v = v0; v <= v1; v++) {
 				o.por(u, 0, v, Material.CASCALHO);
@@ -1045,7 +1045,7 @@ public final class Desenhos {
 	 * (a cumeeira ao longo de u: a escada de telha subindo da frente e do fundo até o meio, as empenas de chapa); o estrago tira as telhas
 	 * em manchas e a chapa das paredes.
 	 */
-	static void galpaoSimples(Obra o, int u0, int v0, int w, int d, int hw, Material base, SplittableRandom r, double estado) {
+	public static void galpaoSimples(Obra o, int u0, int v0, int w, int d, int hw, Material base, SplittableRandom r, double estado) {
 		int u1 = u0 + w - 1;
 		int v1 = v0 + d - 1;
 		double falta = 1 - estado;
@@ -1159,7 +1159,7 @@ public final class Desenhos {
 	 * os pilares nos cantos e a cada 4, as paredes, as janelas em fita (o vidro sujo, o quebrado ou nenhum), as lajes, a platibanda, a
 	 * porta na frente (v0); com o estrago, um canto de cima desabado (o entulho no pé).
 	 */
-	static void predioSimples(Obra o, int u0, int v0, int w, int d, int andares, Material parede, double falta, SplittableRandom r) {
+	public static void predioSimples(Obra o, int u0, int v0, int w, int d, int andares, Material parede, double falta, SplittableRandom r) {
 		int u1 = u0 + w - 1;
 		int v1 = v0 + d - 1;
 		o.caixa(u0, 0, v0, u1, 0, v1, Material.CONCRETO);
@@ -1215,7 +1215,7 @@ public final class Desenhos {
 	}
 
 	/** Os PALLETS em grade (nu × nv, com um vão entre eles) a partir de (u0, v0): a forma e a frente sorteadas, alguns empilhados. */
-	static void pallets(Obra o, int u0, int v0, int nu, int nv, SplittableRandom r) {
+	public static void pallets(Obra o, int u0, int v0, int nu, int nv, SplittableRandom r) {
 		for (int i = 0; i < nu; i++) {
 			for (int j = 0; j < nv; j++) {
 				if (r.nextDouble() < 0.2) {
@@ -1227,7 +1227,7 @@ public final class Desenhos {
 	}
 
 	/** Os TAMBORES largados perto de (u0, v0): até 'n', alguns caídos uns sobre os outros (só em cima de outro tambor). */
-	static void tambores(Obra o, int u0, int v0, int n, SplittableRandom r) {
+	public static void tambores(Obra o, int u0, int v0, int n, SplittableRandom r) {
 		for (int k = 0; k < n; k++) {
 			int u = u0 + r.nextInt(5);
 			int v = v0 + r.nextInt(3);
@@ -1240,7 +1240,7 @@ public final class Desenhos {
 	}
 
 	/** Os CONTÊINERES ao longo de u de u0 até u1 (6 × 2 × 2 cada, às vezes 2 empilhados), no v0 (2 de fundo), a cor sorteada. */
-	static void conteineres(Obra o, int u0, int v0, int u1, SplittableRandom r, int maxPilha) {
+	public static void conteineres(Obra o, int u0, int v0, int u1, SplittableRandom r, int maxPilha) {
 		for (int u = u0; u + 5 <= u1; u += 7) {
 			if (r.nextDouble() < 0.25) {
 				continue;
@@ -1262,7 +1262,7 @@ public final class Desenhos {
 	}
 
 	/** As LISTRAS amarelas e pretas no chão (a camada y = 0) de [u0, u1] × [v0, v1], na diagonal (listra, nunca palavra). */
-	static void listras(Obra o, int u0, int v0, int u1, int v1) {
+	public static void listras(Obra o, int u0, int v0, int u1, int v1) {
 		for (int u = u0; u <= u1; u++) {
 			for (int v = v0; v <= v1; v++) {
 				o.por(u, 0, v, Math.floorMod(u + v, 4) < 2 ? Material.PINTURA_AMARELA : Material.ASFALTO);
@@ -1271,7 +1271,7 @@ public final class Desenhos {
 	}
 
 	/** A CAIXA D'ÁGUA ELEVADA (vazia) em (cu, cv), de altura h: as quatro pernas, as treliças no meio, a plataforma, o tanque e a escada. */
-	static void caixaDagua(Obra o, int cu, int cv, int h) {
+	public static void caixaDagua(Obra o, int cu, int cv, int h) {
 		for (int a : new int[] {-2, 2}) {
 			for (int b : new int[] {-2, 2}) {
 				for (int y = 1; y < h; y++) {

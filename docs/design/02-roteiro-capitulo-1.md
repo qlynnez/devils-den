@@ -429,8 +429,14 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    Situação (15/10/2026): os **veículos** feitos, para o dono revisar (o jipe, o caminhão de tropa, o blindado leve, o helicóptero e
    o caça, na categoria MILITAR fora do trânsito, com a camuflagem, os números pintados, a ferrugem e os amassados; o avião de
    transporte é o turbo-hélice com a pintura militar; a API `Militares` para as etapas seguintes;
-   [[../arquitetura/09-os-carros]], "Os veículos militares"); falta rodar o roteiro `m4a4-militares` no jogo e as fotos. A base
-   militar e o bloqueio das rodovias não começaram (dependem do M4A3).
+   [[../arquitetura/09-os-carros]], "Os veículos militares"); falta rodar o roteiro `m4a4-militares` no jogo e as fotos.
+   Situação (16/10/2026): as **bases** e os **bloqueios das rodovias** feitos na conta (a 1ª rodada), para o dono revisar: a base
+   militar em ~15% das metrópoles, fora da cidade (o posto, o batalhão e a base aérea com a pista curta e o transporte; a cerca dupla
+   com a concertina, a portaria com a cancela e as guaritas, as torres de vigia, os alojamentos, o paiol, o pátio das viaturas
+   paradas, avariadas e destruídas, o hangar, o heliponto com o helicóptero, os tanques, os sacos de areia, o estrago), o acesso até a
+   rodovia; os bloqueios militares na entrada das metrópoles e no acesso de cada base, ~1 para cada 8 da polícia (as barreiras, os
+   sacos de areia, os veículos atravessados, a fila de carros civis antes) ([[../arquitetura/16-as-bases-militares]]). Vistos só nas
+   prévias da conta; falta rodar o roteiro `militares-bases` no jogo e as fotos.
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
    Situação (16/10/2026): a **1ª rodada** feita na conta, para o dono revisar (o M4A5, nome do agente; o mapa das plantas no plano
