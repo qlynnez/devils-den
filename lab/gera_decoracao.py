@@ -482,8 +482,12 @@ def gerar():
             item = nome
         escrever(pasta_bs, nome, {"variants": variantes})
         escrever(pasta_i, nome, {"parent": NS + "block/" + item})
+        condicoes = [{"condition": "minecraft:survives_explosion"}]
+        if nome in DUPLOS:
+            # o móvel de dois blocos solta UM item, pela cabeceira (os pés não soltam nada: senão quebrar as duas metades dava dois)
+            condicoes.append({"condition": "minecraft:block_state_property", "block": NS + nome, "properties": {"parte": "cabeceira"}})
         escrever(pasta_loot, nome, {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": NS + nome}],
-                                                                          "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+                                                                          "conditions": condicoes}]})
 
 
 def nomes_e_tags():

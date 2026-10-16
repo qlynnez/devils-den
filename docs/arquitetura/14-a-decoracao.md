@@ -44,7 +44,8 @@ o balanço, o escorregador, a gangorra, a mesa de jogos de concreto com o tabule
   tabuleiro, a esteira, a grade, o caixote, a planta seca, a corrente, o galão vazio. `--previa` salva a folha ampliada na pasta TEMP.
 - `lab/gera_decoracao.py` (chama o de cima): os modelos de cubos de cada móvel (a frente no norte; o encostado com as costas em z = 16),
   o gasto (as mesmas caixas com as texturas gastas; a cama gasta sem o colchão), o tombado (as caixas giradas 90 graus em x, a frente no
-  chão: a função `tombar`), os blockstates, os modelos de item, o loot de cada bloco (solta a si mesmo), as tags e os nomes. A
+  chão: a função `tombar`), os blockstates, os modelos de item, o loot de cada bloco (solta a si mesmo; a cama só pela cabeceira, os pés
+  não soltam nada), as tags e os nomes. A
   conferência do fim reprova o estado sem chave, o modelo ou a textura que falta e a UV fora de 0..16.
 - A prévia sem o jogo: `python lab/previa_blocos.py decoracao_escritorio --mod decoracao` (e `_loja`, `_mercado`, `_farmacia`,
   `_hospital`, `_praca`, ou só `decoracao` para todos): cada móvel nos três estados, de 3/4.
@@ -81,6 +82,9 @@ O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, o
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
 **ar** ali e o bloco de baixo tem a face de cima firme; nunca nas células dos veículos (o `veiculos`: os de antes do
 `Estacionar.veiculosDoChunk` e o avião e os jogados do `QuedasNaMetropole.perto`), porque a ordem dos ganchos do Fabric não é garantida.
+A **cama** só entra se a outra metade também cabe (no mesmo chunk: o ar, o apoio e o veículo; no vizinho, só o veículo, porque o mundo de
+lá pode ainda não estar feito). O prédio cuja conta falha fica sem móveis, com um aviso no log: a geração não cai. À mão, o item da cama
+põe as duas metades (os pés onde se clica, a cabeceira adiante).
 ⚠ Só nos chunks novos.
 
 ## Onde quebra, e como se percebe

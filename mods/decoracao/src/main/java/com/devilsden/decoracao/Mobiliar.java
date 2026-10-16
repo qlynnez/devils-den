@@ -1,5 +1,6 @@
 package com.devilsden.decoracao;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -38,6 +39,11 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	private static final Map<Long, List<Interiores.Movel>> GUARDADOS = new ConcurrentHashMap<>();
 	private static final int GUARDADOS_MAX = 1500;
+	/** Os prédios cuja conta falhou (o aviso sai uma vez só). */
+	private static final Set<Long> FALHAS = ConcurrentHashMap.newKeySet();
+	/** O rumo em x e z (0 norte, 1 leste, 2 sul, 3 oeste; o mesmo do Comodos). */
+	private static final int[] DX = {0, 1, 0, -1};
+	private static final int[] DZ = {-1, 0, 1, 0};
 
 	/** Esquece os móveis guardados (o mundo novo: o desenho dos prédios depende da chave da queda, que é do mundo). */
 	static void esquecer() {
@@ -63,39 +69,68 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	public boolean construir(WorldGenLevel level, int x0, int z0, Rodovias rodovias) {
 		List<Planta> plantas = rodovias.plantasPerto(x0, z0, x0 + 15, z0 + 15);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		Set<Long> veiculos = null;
+		Map<Long, Set<Long>> veiculos = new HashMap<>();
 		boolean fez = false;
 		for (Planta planta : plantas) {
 			for (Predio p : planta.predios()) {
 				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM || !p.encosta(x0, z0, x0 + 15, z0 + 15, 0)) {
 					continue;
 				}
-				for (Interiores.Movel m : doPredio(rodovias, planta, p)) {
+				List<Interiores.Movel> moveis;
+				try {
+					moveis = doPredio(rodovias, planta, p);
+				} catch (RuntimeException e) {
+					// um prédio que a conta não entende fica sem móveis; a geração do mundo não pode cair por causa da decoração
+					if (FALHAS.add(p.semente())) {
+						DevilsDenDecoracao.LOGGER.warn("[{}] o prédio {} em ({}, {}) ficou sem móveis", DevilsDenDecoracao.MOD_ID, p.tipo(), p.x0(),
+								p.z0(), e);
+					}
+					continue;
+				}
+				for (Interiores.Movel m : moveis) {
 					if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
 						continue;
 					}
-					if (veiculos == null) {
-						veiculos = veiculos(rodovias, x0, z0);
-					}
-					fez |= por(level, pos, m, veiculos);
+					fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
 				}
 			}
 		}
 		return fez;
 	}
 
-	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos) {
-		pos.set(m.x(), m.y(), m.z());
-		if (veiculos.contains(pos.asLong()) || !level.getBlockState(pos).isAir()) {
+	/** O lugar serve: não é de veículo, o mundo tem ar e o bloco de baixo tem a face de cima firme. */
+	private static boolean cabe(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, Set<Long> veiculos) {
+		if (veiculos.contains(BlockPos.asLong(x, y, z)) || !level.getBlockState(pos.set(x, y, z)).isAir()) {
 			return false;
 		}
-		BlockState baixo = level.getBlockState(pos.set(m.x(), m.y() - 1, m.z()));
-		if (!baixo.isFaceSturdy(level, pos, Direction.UP)) {
+		return level.getBlockState(pos.set(x, y - 1, z)).isFaceSturdy(level, pos, Direction.UP);
+	}
+
+	/** As células dos veículos do chunk que contém (x, z), feitas uma vez por chamada. */
+	private static Set<Long> veiculosEm(Rodovias rodovias, Map<Long, Set<Long>> veiculos, int x, int z) {
+		int cx = x & ~15;
+		int cz = z & ~15;
+		return veiculos.computeIfAbsent(BlockPos.asLong(cx, 0, cz), k -> veiculos(rodovias, cx, cz));
+	}
+
+	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
+			Map<Long, Set<Long>> veiculos, int x0, int z0) {
+		if (!cabe(level, pos, m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()))) {
 			return false;
 		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
 		BlockState estado = bloco.estado(m.rumo(), m.estado());
 		if (bloco instanceof BlocoMovelDuplo) {
+			// a outra metade da cama: os pés ficam à frente da cabeceira (no rumo). Se ela não cabe, nenhuma das duas entra (nada de meia
+			// cama). No chunk vizinho só se confere o veículo (o mundo de lá pode ainda não estar feito; a regra dos Interiores já o livrou).
+			int lado = m.pes() ? (m.rumo() + 2) & 3 : m.rumo() & 3;
+			int ox = m.x() + DX[lado];
+			int oz = m.z() + DZ[lado];
+			Set<Long> deLa = veiculosEm(rodovias, veiculos, ox, oz);
+			boolean noChunk = ox >= x0 && ox <= x0 + 15 && oz >= z0 && oz <= z0 + 15;
+			if (noChunk ? !cabe(level, pos, ox, m.y(), oz, deLa) : deLa.contains(BlockPos.asLong(ox, m.y(), oz))) {
+				return false;
+			}
 			estado = estado.setValue(BlocoMovelDuplo.PARTE, m.pes() ? BlocoMovelDuplo.Parte.PES : BlocoMovelDuplo.Parte.CABECEIRA);
 		}
 		level.setBlock(pos.set(m.x(), m.y(), m.z()), estado, 2);
