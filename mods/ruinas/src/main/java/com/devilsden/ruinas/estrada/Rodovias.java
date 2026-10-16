@@ -133,6 +133,8 @@ public final class Rodovias {
 	private final Map<Long, Bloqueios> bloqueiosDasCidades = new ConcurrentHashMap<>();
 	/** O M4A3 ligado (o presídio, fora das cidades desde 17/10/2026, e os bloqueios); desligado só nas provas dos hashes de antes (semM4A3). */
 	private boolean m4a3 = true;
+	/** O comércio ligado (o banco, a oficina e a feira, 17/10/2026); desligado só nas provas dos hashes de antes (semComercio). */
+	private boolean comercio = true;
 	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
@@ -264,6 +266,15 @@ public final class Rodovias {
 	 */
 	public Rodovias semM4A3() {
 		this.m4a3 = false;
+		return this;
+	}
+
+	/**
+	 * O mundo SEM O COMÉRCIO (o banco, a oficina e a feira da ressalva 5 do dono, 17/10/2026, desligados): só as provas dos hashes de antes,
+	 * que mostram que tirando o comércio a conta volta a ser a de antes. Chamar antes de qualquer planta.
+	 */
+	public Rodovias semComercio() {
+		this.comercio = false;
 		return this;
 	}
 
@@ -578,7 +589,7 @@ public final class Rodovias {
 	/** A planta da vila, feita uma vez e guardada. */
 	public PlantaDaVila planta(Povoado vila) {
 		return this.vilas.computeIfAbsent(vila.semente(), chave -> PlantaDaVila.de(vila, this.povoados, this.greide,
-				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z())));
+				this.rodoviasDaCidade(vila), this.estilosEm.em(vila.x(), vila.z()), this.comercio));
 	}
 
 	/**
@@ -594,7 +605,7 @@ public final class Rodovias {
 		Aeroportos.Sitio sitio = this.aeroportos.aeroportos().sitio(metro);
 		List<Trecho> rodovias = this.rodoviasDaCidade(metro);
 		return this.metropoles.computeIfAbsent(metro.semente(), chave -> PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias,
-				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda));
+				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda, this.comercio));
 	}
 
 	/**

@@ -54,7 +54,8 @@ impressão de ser muito superficial". O que entrou (tudo **proposta do agente**;
     lugar livre, de frente para a portaria (sem lugar para o de duas barracas, o de uma). **Medido:** 57 em 60 postos, 63 em 60 batalhões
     (dos ~90 pedidos), 120 em 60 bases aéreas.
 - **Os blocos novos** (`BlocosMilitares`, `lab/gera_militar.py`, texturas 16 × 16 por código): a `lona_verde` e a `lona_areia` (a
-  `Lona`: a FORMA rampa, rasgada ou parede, e a facing; a rampa sobe para a frente), a `vara` (a `Vara`, pelo eixo), o `catre`, a
+  `Lona`: a FORMA rampa, rasgada ou parede, e a facing; a rampa sobe para a frente; a lona da feira das vilas é outro bloco, a
+  `lona_da_feira` do comércio, em [[08-cidades-e-estradas]]), a `vara` (a `Vara`, pelo eixo), o `catre`, a
   `mesa_dobravel`, os `galoes`, a `caixa_militar`, o `varal` e o `lixo_de_acampamento` (as `PecaVirada`). Os materiais novos no fim do
   `Material` (`LONA`, com a cor e a forma no extra; `VARA`, `CATRE`, `MESA_DOBRAVEL`, `GALOES`, `CAIXA_MILITAR`, `VARAL`,
   `LIXO_DE_ACAMPAMENTO`): o código das obras de antes não muda.

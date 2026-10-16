@@ -31,7 +31,9 @@ import com.devilsden.ruinas.cidade.Volume;
  */
 class InterioresTest {
 	static final Tipo[] TIPOS = {Tipo.MERCADO, Tipo.FARMACIA, Tipo.LOJA, Tipo.CONVENIENCIA, Tipo.POSTO, Tipo.HOSPITAL, Tipo.TORRE, Tipo.PARQUE,
-			Tipo.PRACA, Tipo.SHOPPING, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.DELEGACIA, Tipo.BOMBEIROS};
+			Tipo.PRACA, Tipo.SHOPPING, Tipo.ESCOLA, Tipo.IGREJA, Tipo.CASA, Tipo.SOBRADO, Tipo.EDIFICIO, Tipo.DELEGACIA, Tipo.BOMBEIROS,
+			// o comércio das cidades (17/10/2026)
+			Tipo.BANCO, Tipo.OFICINA, Tipo.FEIRA};
 
 	/** Um prédio do tipo, de tamanho e estado sorteados (os lotes como os das plantas: o pequeno de 8 a 13, o grande de 15 a 40). */
 	static Predio predio(Tipo tipo, SplittableRandom r) {
@@ -80,6 +82,17 @@ class InterioresTest {
 				lx = 14 + r.nextInt(9);
 				lz = 14 + r.nextInt(9);
 				andares = 4 + r.nextInt(5);
+			}
+			// o comércio (17/10/2026): o banco e a oficina nos lotes de casa da vila e da metrópole, a feira num quarteirão da vila
+			case BANCO, OFICINA -> {
+				lx = 10 + r.nextInt(11);
+				lz = 10 + r.nextInt(10);
+				andares = tipo == Tipo.BANCO && Math.min(lx, lz) >= 11 && r.nextBoolean() ? 2 : 1;
+			}
+			case FEIRA -> {
+				lx = 15 + r.nextInt(14);
+				lz = 15 + r.nextInt(14);
+				andares = 0;
 			}
 			default -> {
 				lx = pequeno ? 8 + r.nextInt(6) : 15 + r.nextInt(26);
@@ -136,6 +149,12 @@ class InterioresTest {
 		exige(porAmbiente, Ambiente.DELEGACIA, Mobilia.MESA_DE_ESCRITORIO, Mobilia.ARQUIVO_DE_ACO, Mobilia.ARMARIO_DE_ARMAS, Mobilia.BALCAO,
 				Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA, Mobilia.BELICHE);
 		exige(porAmbiente, Ambiente.BOMBEIROS, Mobilia.ARMARIO_DE_BOMBEIRO, Mobilia.MANGUEIRA_ENROLADA, Mobilia.CAPACETES_NO_GANCHO);
+		// o comércio (17/10/2026): o salão da agência (a fila, a espera, os gerentes), a área dos caixas, a oficina mecânica e a feira
+		exige(porAmbiente, Ambiente.AGENCIA, Mobilia.ORGANIZADOR_DE_FILA, Mobilia.CADEIRA_DE_ESPERA, Mobilia.MESA_DE_ESCRITORIO, Mobilia.ARQUIVO_DE_ACO);
+		exige(porAmbiente, Ambiente.CAIXAS, Mobilia.CADEIRA_GIRATORIA, Mobilia.GAVETEIRO);
+		exige(porAmbiente, Ambiente.MECANICA, Mobilia.BANCADA_DE_FERRAMENTAS, Mobilia.PILHA_DE_PNEUS, Mobilia.COMPRESSOR_DE_AR, Mobilia.MOTOR_NO_CAVALETE,
+				Mobilia.CARRINHO_DE_FERRAMENTAS, Mobilia.MACACO_HIDRAULICO);
+		exige(porAmbiente, Ambiente.FEIRA, Mobilia.LIXO_ESPALHADO, Mobilia.CADEIRA_DE_PLASTICO);
 		// a 4ª leva: a oficina do posto (e a conveniência dele), as caras novas da loja, o estoque do mercado, a enfermaria cheia e os
 		// enfeites (o quadro, o vaso, a cortina)
 		exige(porAmbiente, Ambiente.OFICINA, Mobilia.BANCADA_DE_FERRAMENTAS, Mobilia.PILHA_DE_PNEUS, Mobilia.MACACO_HIDRAULICO,
@@ -160,7 +179,7 @@ class InterioresTest {
 	}
 
 	private static void conferir(Predio p, Volume v, List<Interiores.Movel> moveis, Map<Ambiente, Map<Mobilia, Integer>> porAmbiente) {
-		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA;
+		boolean aoAr = Ambiente.doTipo(p.tipo()) == Ambiente.PRACA || Ambiente.doTipo(p.tipo()) == Ambiente.FEIRA;
 		List<Comodo> comodos = Interiores.comodos(p, v);
 		Ambiente[] ambientes = Interiores.ambientes(p, comodos);
 		Map<Long, Interiores.Movel> porCelula = new HashMap<>();

@@ -49,6 +49,7 @@ public class DevilsDenCarros implements ModInitializer {
 		NoBloqueio.esquecer();
 		NaBase.esquecer();
 		NoPresidio.esquecer();
+		NaOficina.esquecer();
 		Paleteiras.esquecer();
 		QuedasNaMetropole.esquecer();
 	}

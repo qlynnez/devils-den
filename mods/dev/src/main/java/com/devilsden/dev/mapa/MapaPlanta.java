@@ -51,7 +51,9 @@ public final class MapaPlanta {
 			Map.entry(Predio.Tipo.HOSPITAL, 0xFFFFFF), Map.entry(Predio.Tipo.DELEGACIA, 0x3C64D2), Map.entry(Predio.Tipo.ESCOLA, 0xF0B428),
 			Map.entry(Predio.Tipo.SHOPPING, 0xB43CB4), Map.entry(Predio.Tipo.IGREJA, 0x8C5A3C), Map.entry(Predio.Tipo.BOMBEIROS, 0xC8281E),
 			Map.entry(Predio.Tipo.GALPAO, 0x6E7882), Map.entry(Predio.Tipo.TORRE, 0x5AA0E6), Map.entry(Predio.Tipo.EDIFICIO, 0xA0A0C8),
-			Map.entry(Predio.Tipo.ESTACIONAMENTO, 0x505050), Map.entry(Predio.Tipo.PARQUE, 0x6E8C4E), Map.entry(Predio.Tipo.ROTATORIA, 0xE6E6E6));
+			Map.entry(Predio.Tipo.ESTACIONAMENTO, 0x505050), Map.entry(Predio.Tipo.PARQUE, 0x6E8C4E), Map.entry(Predio.Tipo.ROTATORIA, 0xE6E6E6),
+			// o comércio (17/10/2026): o banco, a oficina mecânica e a feira
+			Map.entry(Predio.Tipo.BANCO, 0x1E3CC8), Map.entry(Predio.Tipo.OFICINA, 0xB4501E), Map.entry(Predio.Tipo.FEIRA, 0xF0A000));
 
 	private MapaPlanta() {
 	}

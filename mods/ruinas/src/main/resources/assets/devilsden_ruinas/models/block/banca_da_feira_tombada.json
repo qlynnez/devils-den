@@ -1,0 +1,392 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tabua": "devilsden_ruinas:block/banca_tabua",
+    "cavalete": "devilsden_ruinas:block/banca_cavalete",
+    "caixote": "devilsden_ruinas:block/banca_caixote",
+    "fundo": "devilsden_ruinas:block/caixote_fundo",
+    "podre": "devilsden_ruinas:block/fruta_podre",
+    "seca": "devilsden_ruinas:block/fruta_seca",
+    "balanca": "devilsden_ruinas:block/balanca",
+    "particle": "devilsden_ruinas:block/banca_tabua"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        13.5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            2.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#tabua"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            2.5,
+            16.0,
+            16.0
+          ],
+          "texture": "#tabua"
+        },
+        "east": {
+          "uv": [
+            1,
+            2.5,
+            2,
+            16.0
+          ],
+          "texture": "#tabua"
+        },
+        "west": {
+          "uv": [
+            1,
+            2.5,
+            2,
+            16.0
+          ],
+          "texture": "#tabua"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#tabua"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            1,
+            16.0,
+            2
+          ],
+          "texture": "#tabua"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        15,
+        1.2,
+        3.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.8,
+            15,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.8,
+            15,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "east": {
+          "uv": [
+            2,
+            14.8,
+            3.2,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "west": {
+          "uv": [
+            2,
+            14.8,
+            3.2,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "up": {
+          "uv": [
+            1,
+            2,
+            15,
+            3.2
+          ],
+          "texture": "#cavalete"
+        },
+        "down": {
+          "uv": [
+            1,
+            2,
+            15,
+            3.2
+          ],
+          "texture": "#cavalete"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        10
+      ],
+      "to": [
+        15,
+        1.2,
+        11.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14.8,
+            15,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "south": {
+          "uv": [
+            1,
+            14.8,
+            15,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "east": {
+          "uv": [
+            10,
+            14.8,
+            11.2,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "west": {
+          "uv": [
+            10,
+            14.8,
+            11.2,
+            16.0
+          ],
+          "texture": "#cavalete"
+        },
+        "up": {
+          "uv": [
+            1,
+            10,
+            15,
+            11.2
+          ],
+          "texture": "#cavalete"
+        },
+        "down": {
+          "uv": [
+            1,
+            10,
+            15,
+            11.2
+          ],
+          "texture": "#cavalete"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        8,
+        6.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            9.5,
+            8,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "south": {
+          "uv": [
+            2,
+            9.5,
+            8,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "east": {
+          "uv": [
+            4,
+            9.5,
+            10,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "west": {
+          "uv": [
+            4,
+            9.5,
+            10,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            8,
+            10
+          ],
+          "texture": "#caixote"
+        }
+      }
+    },
+    {
+      "from": [
+        2.4,
+        0.3,
+        4.4
+      ],
+      "to": [
+        2.8,
+        6,
+        9.6
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4.4,
+            10,
+            9.6,
+            15.7
+          ],
+          "texture": "#podre"
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        0.6,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            8.5,
+            4,
+            15,
+            14
+          ],
+          "texture": "#podre"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        0,
+        11
+      ],
+      "to": [
+        13,
+        4,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            12,
+            13,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "south": {
+          "uv": [
+            9,
+            12,
+            13,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "east": {
+          "uv": [
+            11,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "west": {
+          "uv": [
+            11,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#caixote"
+        },
+        "up": {
+          "uv": [
+            9,
+            11,
+            13,
+            15
+          ],
+          "texture": "#caixote"
+        },
+        "down": {
+          "uv": [
+            9,
+            11,
+            13,
+            15
+          ],
+          "texture": "#caixote"
+        }
+      }
+    }
+  ]
+}

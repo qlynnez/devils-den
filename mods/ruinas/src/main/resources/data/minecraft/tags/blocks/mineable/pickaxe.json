@@ -93,6 +93,11 @@
     "devilsden_ruinas:holofote",
     "devilsden_ruinas:cone",
     "devilsden_ruinas:barreira_de_concreto",
-    "devilsden_ruinas:galoes"
+    "devilsden_ruinas:galoes",
+    "devilsden_ruinas:caixa_eletronico",
+    "devilsden_ruinas:porta_do_cofre",
+    "devilsden_ruinas:gavetas_do_cofre",
+    "devilsden_ruinas:coluna_do_elevador",
+    "devilsden_ruinas:porta_de_aco_amassada"
   ]
 }

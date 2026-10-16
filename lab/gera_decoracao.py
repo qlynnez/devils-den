@@ -1022,6 +1022,38 @@ def pneu_na_laje():
     return descer(pneu_solto(), 8)
 
 
+# ---------------------------------------------------------------- o comércio das cidades (a ressalva 5 do dono, 17/10/2026)
+
+
+def organizador_de_fila():
+    """O organizador de fila do salão do banco: a base redonda de ferro, o poste cromado e a fita (sem letra) indo até o próximo, a leste."""
+    return [B((5, 0, 5), (11, 1, 11), "ferro_escuro"), B((6, 1, 6), (10, 1.5, 10), "ferro_escuro"),
+            B((7.2, 1.5, 7.2), (8.8, 14, 8.8), "cromado"), B((6.8, 14, 6.8), (9.2, 15, 9.2), "cromado"),
+            B((8.8, 12, 7.5), (9.8, 13.6, 8.5), "ferro_escuro"), B((9.8, 12.2, 7.8), (16, 13.4, 8.2), "tecido_azul")]
+
+
+def motor_no_cavalete():
+    """O motor de carro tirado e posto no cavalete da oficina: o cavalete vermelho com as rodinhas, o bloco, a tampa de válvulas, as polias
+    e o coletor (sem marca)."""
+    caixas = [B((3, 6, 4), (13, 7, 12), "aco_vermelho"), B((4, 7, 5), (12, 12, 11), "ferro_escuro"),
+              B((4.5, 12, 6), (11.5, 13.5, 10), "aco_cinza"), B((6, 8, 4), (9, 11, 5), "borracha"),
+              B((9.5, 9, 4.2), (11, 10.5, 5), "cromado"), B((12, 8.5, 6), (13, 11, 10), "ferro_escuro"),
+              B((5, 6.5, 11), (11, 10, 12), "aco_cinza")]
+    for x, z in ((3, 4), (12, 4), (3, 11), (12, 11)):
+        caixas.append(B((x, 1.2, z), (x + 1, 6, z + 1), "aco_vermelho"))
+        caixas.append(B((x - 0.2, 0, z - 0.2), (x + 1.2, 1.2, z + 1.2), "borracha"))
+    return caixas
+
+
+def compressor_de_ar():
+    """O compressor de ar da oficina: o tanque deitado, os pés, o cabeçote com o volante de polia, o manômetro e a alça."""
+    return [B((2, 2, 4), (14, 7, 12), "aco_vermelho"), B((2, 1, 5), (14, 8, 11), "aco_vermelho"),
+            B((3, 0, 5), (4, 1.5, 11), "ferro_escuro"), B((12, 0, 5), (13, 1.5, 11), "ferro_escuro"),
+            B((4, 8, 5), (9, 12, 10), "ferro_escuro"), B((9, 7.5, 6), (10, 12.5, 11), "cromado"),
+            B((11, 8, 7), (12.5, 9.5, 8.5), "cromado"), B((1, 7, 7.5), (2, 10, 8.5), "cromado"),
+            B((5, 12, 6), (8, 13, 9), "aco_cinza")]
+
+
 # o id -> (o nome em português, em inglês, o desenho, tomba?, a ferramenta). A ORDEM é a do enum Mobilia.java (o teste confere).
 MOVEIS = {
     # o escritório
@@ -1168,6 +1200,10 @@ MOVEIS = {
     "caixa_na_laje": ("Caixa de papelão (na laje)", "Cardboard box (on slab)", caixa_na_laje, False, "axe"),
     "entulho_na_laje": ("Entulho solto (na laje)", "Loose rubble (on slab)", entulho_na_laje, False, "pickaxe"),
     "pneu_na_laje": ("Pneu solto (na laje)", "Loose tire (on slab)", pneu_na_laje, False, "pickaxe"),
+    # ---------------------------------------------------------------- o comércio (17/10/2026)
+    "organizador_de_fila": ("Organizador de fila", "Queue stanchion", organizador_de_fila, True, "pickaxe"),
+    "motor_no_cavalete": ("Motor no cavalete", "Engine on a stand", motor_no_cavalete, True, "pickaxe"),
+    "compressor_de_ar": ("Compressor de ar", "Air compressor", compressor_de_ar, True, "pickaxe"),
 }
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)

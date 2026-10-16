@@ -1,7 +1,7 @@
 ---
 title: As cidades e as estradas — o mod Ruínas (os povoados, as rodovias, as vilas e as ruínas)
 atualizado: 17/10/2026
-cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 17/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt)
+cobre: mods/ruinas (DevilsDenRuinas, BlocosRuinas, BlocosDaPolicia, TagsRuinas, os pacotes povoado (Povoados, SalDosPovoados), estrada (Rodovias, Greide, Desgaste, Piso, Estrada, PostesDeLuz, JuntasDoPoste, Leito, Sinalizacao, Mobiliario, ObrasDaRotatoria), cidade (PlantaDaVila, PlantaDaMetropole, Rotatoria, Monumentos, PlantaDaRuina, PlantaDaRodovia, Planta, Predio, Explosao, Arquiteto, Estabelecimentos, PrediosDaMetropole, Volume, Peca, Construcao, Terraplenagem) e bloco (AsfaltoComFaixa, Poste, Luminaria, Viga, Vergalhao, Letreiro, Toldo, Bomba, Bandeira, Forma, FaixaDePedestre, Semaforo, PosteTorto, PosteCaido, PecaDoPoste, Placa, Cobertura, Banco, Bicicletario, Formas), e o client DevilsDenRuinasClient), os testes RotatoriaTest e PreviaDaRotatoriaTest, as partes das rodovias, das vilas, dos estabelecimentos e do mobiliário das ruas em lab/gera_texturas.py, o lab/gera_mobiliario.py (e as juntas do poste, com a prévia lab/previa_blocos.py), o teste JuntasDoPosteTest e os comandos povoados, planta, estabelecimentos, ir_estrada, ir_povoado, ir_predio, mobiliario, ir_rua, comparar_pare, placas, postes (VitrineDosPostes) e metropole (IrNaRotatoria) do devilsden_dev; as juntas em toda parte de 07/10/2026 (o PostesDeLuz.pecas por estado, a peça LUMINARIA_CAIDA, a luminária presa no chão; os postes da rotatória pelas peças da rua; o teste ConferenciaDasJuntasTest e a conferência ConferenciaDasJuntas, usada também pelo RotatoriaTest, pelo PlantaDoAeroportoTest, pelo PlanoDoMetroTest e pelo SinalizacaoDaPassagemTest; as cenas aeroporto e outros da prévia; as peças 16 a 24 do /dd postes); desde 10/10/2026, a queda de avião dentro da metrópole (M4A2h-a: cidade/QuedaNaMetropole e cidade/FaixaDoAviao, o passo 6 da PlantaDaMetropole, o Arquiteto.desenhoCru, o sítio do aeroporto e a chave no Rodovias, estrada/ChaveDaQuedaNaMetropole; os testes QuedaNaMetropoleTest, PreviaDaQuedaNaMetropoleTest e ChaveDaQuedaNaMetropoleTest e o HashDeAntes dos testes; o comando metropole quedas, IrNaQuedaDaMetropole, do devilsden_dev; desde a primeira rodada no jogo, 11/10/2026, a reserva do terreno da Terra para as metrópoles, Rodovias.chaoDeMetropoleEncosta, e o teste TerrenoReservadoTest); desde 16/10/2026, a polícia e os presídios (M4A3: cidade/PrediosDoPresidio, estrada/Bloqueios, os blocos bloco/PecaDeRua e bloco/PecaVirada, o lab/gera_policia.py; os testes PrediosDoPresidioTest, PreviaDoPresidioTest e BloqueiosTest; os comandos presidio e bloqueio, IrNaPolicia, do devilsden_dev); desde 17/10/2026, o presídio fora da cidade (o pacote presidio: Presidios, PresidiosDoMundo, PlantaDoPresidio e ObrasDoPresidio; os ganchos no Rodovias (presidios, plantasPerto), no Estrada.place e no DevilsDenRuinas; os testes PresidiosTest e PreviaDosPresidiosTest; o roteiro m4a3.txt); desde 17/10/2026, o comércio das cidades (a ressalva 5 do dono: cidade/PrediosDoComercio, cidade/ComercioDaCidade, cidade/ComercioNaConstrucao, o passo 4b da PlantaDaVila e o 7 da PlantaDaMetropole, o Rodovias.semComercio, o BlocosDoComercio e os blocos bloco/CaixaEletronico, bloco/PortaDoCofre, bloco/ColunaDoElevador, bloco/BancaDaFeira e bloco/LonaDaFeira, o lab/gera_comercio.py e a cena comercio do lab/previa_blocos.py; os testes PrediosDoComercioTest, ComercioNaCidadeTest e PreviaDoComercioTest; os comandos comercio e feira, IrNoComercio, do devilsden_dev)
 ---
 
 # As cidades e as estradas (mod Ruínas)
@@ -37,6 +37,8 @@ O mod `devilsden_ruinas` é o M3 do capítulo 1, as cidades e as estradas, pedid
 - **a queda de avião dentro das metrópoles (M4A2h, desde 10/10/2026, o pedido do dono):** em 1 de cada 20 metrópoles, o plano
   da queda (a parte a: a conta, o degradê em volta do caminho e as explosões tiradas da faixa; o corte dos prédios, o chão e o
   avião vêm nas partes b, c e d). Ver "A queda de avião dentro da metrópole".
+- **o comércio (desde 17/10/2026, a ressalva 5 do dono):** a agência do BANCO (na metrópole e nas vilas médias), a OFICINA mecânica
+  (nas metrópoles e nas vilas) e a FEIRA a céu aberto (só nas vilas, pouca). Ver "O comércio: o banco, a oficina e a feira".
 
 Depende do núcleo e da Terra (os biomas, os blocos de chão e o sal dos vulcões, onde nada é
 construído). Fala com a Terra **pelas tags de bioma**, como a Atmosfera.
@@ -1520,6 +1522,86 @@ plano de antes: `docs/design/estudos/expansao/m4a3-policia-presidios.md`).
   reservas ({estação de, até, lado de, até}) vão para a Frota (`Rodovias.reservasDosBloqueios`): o carro da rua sorteado ali é descartado.
   As viaturas e a fila são do mod Carros ([[09-os-carros]], `NoBloqueio`). O tipo `MILITAR` fica para os bloqueios militares.
 
+### O comércio: o banco, a oficina e a feira (PrediosDoComercio, ComercioDaCidade; a ressalva 5 do dono, 17/10/2026)
+O pedido do dono (17/10/2026, [[../design/01-capitulo-1-ambientacao]], "As ressalvas do dono depois da corrida"): "gostaria de adicionar
+bancos e oficinas mecânicas nas cidades, além de adicionar uma estrutura com ocorrência baixa nas cidades menores: as 'feirinhas', onde
+geralmente são vendidas frutas, comida, etc.". O desenho, o lugar e **todos os números são proposta do agente**, para o dono ajustar pelas
+fotos. Os três tipos novos (`Tipo.BANCO`, `Tipo.OFICINA`, `Tipo.FEIRA`) ficam no fim do enum e contam como estabelecimento; as peças
+novas, no fim do `Peca` (o hash do Volume lê o ordinal: as de antes não mudam).
+
+**Onde (`ComercioDaCidade`, conta pura, o sal próprio `SAL`; ⚑ proposta do agente):**
+
+| o quê | onde | quanto |
+|---|---|---|
+| a feira | a vila (o passo 4b da `PlantaDaVila`, depois dos lotes): um dos três quarteirões que sobraram dos estabelecimentos grandes mais perto do centro (15 por 15 ou mais); os lotes que caíram nele saem, como no presídio | `FEIRA_NA_VILA` 15% das vilas (o dado; sem quarteirão livre, fica sem) |
+| o banco na vila | as vilas médias (raio de `RAIO_DO_BANCO`, 115, para cima; a vila vai de 90 a 150): um lote trocado de 10 de frente e 9 de fundo ou mais, até 0,7 do raio, primeiro os da cruz das ruas principais (`naCruz`), pelo menor dado de cada lote | `BANCO_NA_VILA` 75%; a de raio 135 ou mais, o segundo em 30% (a 30 do primeiro) |
+| a oficina na vila | um lote trocado de 10 por 9 ou mais, de 0,3 a 0,95 do raio | `OFICINA_NA_VILA` 65%; a de raio 120 ou mais, a segunda em 35% (a 40 da primeira) |
+| o banco e a oficina na metrópole | o passo 7 da `PlantaDaMetropole`, DEPOIS da queda de avião (o plano dela não muda): cada lote de casa (nunca a torre nem um quarteirão inteiro: até 24 de lado) vira um deles pelo dado DELE (um lote a mais ou a menos não muda os outros); o lote que a queda toca (`Arquiteto.naQueda`) fica como estava | o banco 3,5% no centro, 2% até 0,55 do raio, 0,7% até 0,8, nada na borda; a oficina 0,6% até 0,55, 1,5% até 0,8, 2,2% na borda (`BANCO_NA_METROPOLE`, `OFICINA_NA_METROPOLE`) |
+
+- **O lote trocado** (`trocado`) guarda o retângulo, a semente, o piso, a frente e o estado; só o tipo, os andares (o banco de 2 andares
+  em 60% na metrópole e 25% na vila, só no lote de 11 de fundo ou mais) e o estilo (`Estabelecimentos.estilo`) mudam. Viram banco a casa,
+  o sobrado, o esqueleto, o muro, a loja, a farmácia, a conveniência e o edifício; oficina, a casa, o sobrado, o esqueleto, o muro, a
+  loja, o edifício de até 7 andares e o galpão de lote (na metrópole; o galpão da vila é sempre um quarteirão inteiro).
+- **A chave do mundo** (`Rodovias.semComercio`, como o `semM4A3`): só as provas dos hashes de antes desligam o comércio. Sem ele, as
+  plantas são as de antes, bloco a bloco: o `HashDeAntes` (o `mundo()` e o `comOM4A3()`) e o `FrotaSemAQuedaTest` rodam sem ele, com os
+  hashes de antes iguais; o limite da mudança é o `ComercioNaCidadeTest` (em "Medido").
+
+**O desenho (`PrediosDoComercio`, de frente para o norte; o `Arquiteto` gira e estraga):**
+- **O BANCO** (10 x 9 ou mais; o corpo até 16 de largura e 15 de fundo): a calçada da frente; a fachada sóbria de PEDRA LISA com as
+  pilastras de concreto ao lado da porta e a cada 4, a FAIXA colorida na linha do andar, sem letra (o azul 35%, o vermelho 25%, o amarelo
+  20%, o verde 15%, o branco 5%: `corDoBanco`); a PORTA DE VIDRO QUEBRADA (duas folhas: uma arrancada, a outra quebrada no lugar ou
+  sumida; o vidro quebrado em cima); 2 ou 3 CAIXAS ELETRÔNICOS arrombados embutidos na fachada, do lado da porta (dois blocos de alto, a
+  tela para a rua); a MARQUISE de meia laje de concreto sobre a porta e os caixas; as janelas do salão (o vidro fumê em 55%, ou o sujo) e
+  as janelas gradeadas dos lados. Dentro: o SALÃO na frente; o BALCÃO DOS CAIXAS atravessado (o concreto com o vidro em cima até o teto:
+  inteiro, quebrado ou o vão) com a PORTINHA dos funcionários na ponta; atrás dele, a área dos caixas e o COFRE num canto do fundo (de 2
+  a 4 de largura, as paredes e o chão de CONCRETO: nem os móveis nem o loot entram), com as GAVETAS abertas e vazias forrando a parede de
+  fora (e a do fundo, no cofre de 3 de fundo ou mais) e a boca de 2 x 2 na parede de dentro; a PORTA REDONDA do cofre (2 x 2 blocos)
+  ABERTA a 90 graus, em pé na área dos caixas, com a dobradiça na beira de trás da boca. Com 2 andares, a escada atrás do balcão
+  (subindo junto da parede da portinha) e os escritórios em cima, com as janelas em todo o contorno; o ar-condicionado na laje. O loot
+  é o do escritório.
+- **A OFICINA** (10 x 9 ou mais): o PÁTIO de concreto da frente (de 1 a 6 de fundo: 4 ou mais no lote fundo da metrópole, onde cabe o
+  carro); o galpão de rua: a parede baixa e a CHAPA até o alto, o telhado de chapa (sem treliça: a decoração só reconhece o cômodo de
+  concreto debaixo da chapa), o concreto liso no chão das vagas (o entulho do estrago só cai no piso dos lados e do fundo, a vaga fica
+  livre para o carro) e o piso do estilo no resto (só o concreto e o reboco); de 1 a 3 VAGAS de 4 com os PORTÕES de enrolar (`portao`: ABERTO 45%, só a última lâmina em cima; AMASSADO 35%,
+  meio descido, torto e furado, com a beira de baixo irregular; ARRANCADO 20%, um pedaço amassado pendurado), com o pilar entre elas e a
+  FAIXA colorida em cima, sem letra; o FOSSO de inspeção numa vaga (na oficina de uma vaga só, em 70%: de 2 a 4 de comprido e o degrau na
+  ponta) e o ELEVADOR de duas colunas noutra (a coluna de 3 de alto de cada lado da vaga, os braços apontando um para o outro); o
+  ESCRITÓRIO no canto da frente que sobra (4 de largura ou mais: a janela e a porta para a rua, a porta para a oficina, a laje dele); as
+  janelas altas; as pilhas de PNEUS e os TAMBORES no fundo e no pátio (nunca na frente dos portões). O loot é o do galpão (e os barris).
+- **A FEIRA** (o quarteirão, 15 x 15 ou mais): o largo de calçada (com as manchas de chão); as FILAS DUPLAS ao comprido do lado maior (a
+  barraca de 2, o corredor de 3, a barraca de 2 e o beco de 2 até a próxima); as BARRACAS de 3 ou 4, às vezes com 1 de folga: os quatro
+  CANOS (o poste) de 2 de alto, as BANCAS na frente viradas para o corredor (6% tombadas) e, atrás, os CAIXOTES (45%) ou outra banca
+  (25%); a LONA no alto (uma cor por barraca: o azul, o laranja, o verde, o amarelo, o vermelho, desbotados), em 60% com a beira por cima
+  do corredor, com os FUROS (de 6% a 21%, pelo estado); em 30%, a ABA pendurada debaixo da beira; em 20% das que têm a beira, o TOLDO
+  rasgado no lugar dela. As BARRACAS CAÍDAS (de 10% a 30%, pelo estado: um ou dois canos, às vezes partidos, a lona no chão, a banca
+  tombada, os caixotes) e as VAGAS VAZIAS (de 6% a 12%: os montes de caixotes); os pallets e os caixotes nos becos; as árvores mortas nos
+  cantos e dois postes no meio de dois lados. Nada é comida de verdade: as frutas são o desenho da banca. A feira não guarda loot.
+
+**As peças e os blocos (`BlocosDoComercio`; o `lab/gera_comercio.py`: as texturas 16 x 16 por código, os modelos, os blockstates, o loot,
+os nomes e as tags; sem palavra, sem logo):**
+
+| peça (`Peca`) | bloco | como a Construcao o escolhe (`ComercioNaConstrucao`) |
+|---|---|---|
+| `CAIXA_ELETRONICO` | `caixa_eletronico` (FACING, a metade, a FORMA aberto ou arrancado) | a metade de cima é a que tem outro embaixo; a forma pela coluna (arrancado 40%) |
+| `PORTA_DO_COFRE` | `porta_do_cofre` (FACING, a PARTE de 0 a 3) | a parte pela vizinhança (a coluna 1 tem outra parte à esquerda; a fileira 1, outra embaixo); o rumo é o norte com o cofre à esquerda e o sul com ele à direita, para a coluna 0 (a da dobradiça do modelo) ficar sempre colada na parede do cofre (⛑ a revisão de 17/10/2026: virada sempre para o norte, a dobradiça do cofre da direita ficava na ponta de fora) |
+| `GAVETAS_DO_COFRE` | `gavetas_do_cofre` (`PecaVirada`, o cubo inteiro) | o rumo |
+| `ELEVADOR` | `coluna_do_elevador` (FACING, a PARTE baixo, meio ou cima) | a de baixo sem coluna embaixo, a de cima sem coluna em cima |
+| `PORTAO_AMASSADO` | `porta_de_aco_amassada` (o painel, como a porta de aço) | corre como o PORTAO |
+| `BANCA`, `BANCA_TOMBADA`, `CAIXOTES` | `banca_da_feira` (FACING, a FORMA podre, seca, vazia, balanca, tombada ou chao) | a banca de pé pela posição (as podres 38%, as secas 27%, vazia 20%, a balança 15%) |
+| `LONA_AZUL` a `LONA_VERMELHA` | `lona_da_feira` (LonaDaFeira: FACING, a COR, a FORMA inteira, rasgada ou caida; não é a `lona_verde` nem a `lona_areia` das barracas dos soldados, [[16-as-bases-militares]]) | debaixo de outra lona, a aba CAIDA; senão rasgada em 30% |
+| `FOSSO`, `FOSSO_DEGRAU` | (o ar) | a Construcao cava o piso e o bloco de baixo, com o fundo de concreto; no degrau, só o piso; a coluna colada no fosso fica com o bloco de baixo de concreto; a célula do fosso com algo em cima vira ENTULHO (`Arquiteto.taparOFosso`) |
+
+- O estrago leva as peças de várias partes inteiras ou nenhuma (`Arquiteto.consertarComercio`, no banco: o caixa sem a outra metade e a
+  porta do cofre fora de um 2 x 2 saem). Na oficina, o `Arquiteto.taparOFosso` (⛑ a revisão de 17/10/2026): no desenho o FOSSO é peça
+  sólida, e o desabar podia deixar o entulho do telhado em cima dele, que no mundo voaria sobre o buraco; a célula do fosso com algo
+  sólido em cima vira o ENTULHO que tapou o buraco ali (não sorteia nada). O cliente põe a lona, a banca, a porta amassada, o caixa, a coluna e a porta do cofre no recorte.
+- A prévia sem o jogo: `python lab/previa_blocos.py comercio` (os dois caixas, a porta do cofre com as gavetas, o elevador, as seis formas
+  da banca e uma barraca com a aba e a lona no chão); os desenhos inteiros, pelo `PreviaDoComercioTest`.
+- **Os de fora das Ruínas:** os móveis (o salão da agência, os caixas, a oficina mecânica, a feira a céu aberto) em [[14-a-decoracao]]; os
+  carros desmontados da oficina (em cima do fosso, entre as colunas do elevador, no pátio e no meio-fio) e as peças (as rodas DEITADAS, o
+  capô, as pilhas de pneus) em [[09-os-carros]]. No jogo: `/dd comercio ir banco|oficina|feira`, `/dd feira ir`, `/dd comercio contar` e
+  o `/dd ir_predio banco|oficina` ([[05-ferramentas-de-teste]]); o roteiro é o `mods/dev/roteiros/cidades-bancos-feiras.txt` (mundo NOVO).
+
 ## Medido
 
 ### Na conta (PovoadosTest e GreideTest, 04/10/2026, sal de teste)
@@ -1826,6 +1908,33 @@ da tabela da parte a que a integração mudou estão atualizadas nela); os do av
   (343,8 ms; o avião sozinho 140,6 ms contra 109,4 aqui): é a medida de tempo, não a conta. Na revisão (17/10/2026, o mesmo dia, com a
   máquina dividida com outros builds): o build inteiro PASSOU, todos os testes de todos os mods, os dois de tempo também (a primeira
   conta fria do `oCusto`, 234 ms de CPU na mediana), em 40 min.
+
+### O comércio (17/10/2026, na conta; sem rodada no jogo)
+- **Onde** (`ComercioNaCidadeTest`): em 300 vilas sintéticas (raio de 90 a 150), o banco em 133 de 177 vilas médias (75%; 149 bancos,
+  146 na cruz das ruas principais), a oficina em 192 (64%; 222 oficinas) e a feira em 41 (13,7%; o dado deu 42, uma sem quarteirão
+  livre); em 40 metrópoles sintéticas (raio de 380 a 520), 5,8 bancos e 9,8 oficinas por cidade (por zona, do centro para fora, 33,
+  158, 250 e 181 lotes trocados; de edifícios 173, casas 155, sobrados 139, esqueletos 50, muros 46, lojas 36, farmácias 9, galpões 9,
+  conveniências 5). O LIMITE conferido em todas: a planta com o comércio é a de antes com os lotes trocados (o mesmo lugar, a mesma
+  semente, o mesmo piso, a mesma frente, o mesmo estado) e, na vila da feira, menos os lotes do quarteirão dela, mais ela; as ruas, as
+  explosões e o presídio iguais. Nas 6 metrópoles do mundo 11 com a queda de avião (a chave "todas"), o plano da queda igual com e sem o
+  comércio, e nenhum dos 76 lotes trocados tocado por ela. No mundo 11 do jogo (as 3 metrópoles e as 2 vilas do hash de antes), 16
+  bancos, 34 oficinas e nenhuma feira, o resto igual; e a Frota das 661 ruas da primeira metrópole sem a queda, igual com e sem o
+  comércio (`NaOficinaTest`: nenhum lote trocado tinha o desabamento que mudaria o mobiliário de perto).
+- **O desenho** (`PrediosDoComercioTest`): 300 bancos com os 2 ou 3 caixas inteiros na fachada, a porta do cofre de 2 x 2 (de pé nos
+  300 com o estrago sem explosão; com uma explosão dentro, inteira ou nenhuma), as gavetas, o balcão, a porta da rua, nada voando; 300
+  oficinas com o fosso (e o degrau) ou o elevador (as duas colunas de 3, os braços um para o outro) e o telhado de chapa (o fosso em
+  295, o elevador em 285, o escritório em 67); 200 feiras
+  com as barracas, as bancas viradas para o corredor livre e a aba sempre debaixo de outra lona (18.596 lonas no alto e 2.391 no chão).
+- **As prévias** (`PreviaDoComercioTest`, a planta de cima, o térreo, a fachada e o corte de 3 de cada, e o mapa de uma vila com os
+  três; `python lab/previa_blocos.py comercio`): conferidas pelo agente, a palavra final é a foto no jogo.
+- **A revisão** (`RevisaoDoComercioTest`, 17/10/2026): o que o `PrediosDoComercioTest` não via, porque olha o desenho e não o mundo (o
+  FOSSO conta como apoio no desenho, e no mundo é AR). Com a explosão em cima do fosso, 4 de 5.857 oficinas ficavam com o entulho voando
+  sobre o buraco: com o `taparOFosso`, nenhuma. A porta do cofre com o cofre à direita tinha a dobradiça na ponta de fora: agora a coluna
+  0 encosta na parede nos dois lados (210 à esquerda e 190 à direita em 400 bancos). Todos os tamanhos que a escolha aceita (o banco e a
+  oficina de 10 x 9 a 24 x 24, a feira de 15 x 15 a 40 x 40, as quatro frentes, com o estrago e as explosões): 1.156 desenhos sem exceção
+  nem peça voando no mundo. No mundo 11 com o comércio (86 cidades das primeiras células): 138 bancos, 227 oficinas e 6 feiras, sem nada
+  voando, sem peça partida e nenhum lote do comércio sobreposto a outro prédio (nem à praça). Os móveis (`InterioresDoComercioTest`, em
+  [[14-a-decoracao]]) e os carros (`NaOficinaEmTodosOsTamanhosTest`, em [[09-os-carros]]) nos mesmos tamanhos.
 
 ### O que as rodadas ensinaram
 Foram três rodadas no jogo (mundos teste_m3, teste_m3b e teste_m3c). A 1a achou:

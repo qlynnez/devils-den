@@ -489,6 +489,22 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
 
 O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.
 
+### A ressalva 5 do dono: os bancos, as oficinas e as feiras (17/10/2026; [[01-capitulo-1-ambientacao]], "As ressalvas do dono depois da corrida")
+O pedido: "gostaria de adicionar bancos e oficinas mecânicas nas cidades, além de adicionar uma estrutura com ocorrência baixa nas cidades
+menores: as 'feirinhas', onde geralmente são vendidas frutas, comida, etc.".
+Situação (17/10/2026): **feito na conta, para o dono revisar** (o desenho, o lugar e todos os números são proposta do agente): a AGÊNCIA
+do BANCO (a fachada de pedra lisa com a faixa colorida sem letra, a porta de vidro quebrada, os caixas eletrônicos arrombados, o balcão
+dos caixas com o vidro, o cofre com as gavetas vazias e a porta redonda aberta) em ~6 lotes por metrópole e em 75% das vilas médias; a
+OFICINA MECÂNICA (os portões de enrolar abertos, amassados ou arrancados, o fosso, o elevador de duas colunas, o escritório, os pneus) em
+~10 lotes por metrópole e em 65% das vilas, com os carros desmontados dentro, no pátio e no meio-fio e as rodas sempre deitadas; a
+FEIRA (as fileiras de barracas de lona desbotada nos canos, as bancas de caixotes com as frutas podres e secas, a balança, as barracas
+caídas, os pallets nos becos) num quarteirão de 15% das vilas; os móveis da agência, dos caixas, da oficina e da feira (122 móveis)
+([[../arquitetura/08-cidades-e-estradas]], [[../arquitetura/09-os-carros]], [[../arquitetura/14-a-decoracao]]). Vistos só nas prévias
+da conta; falta rodar o roteiro `cidades-bancos-feiras` num mundo novo e as fotos. Revisado em 17/10/2026: a porta do cofre com o cofre
+à direita tinha a dobradiça longe da parede (virada para o sul agora) e o entulho do desabar podia ficar voando sobre o fosso da oficina
+(raro; agora o tapa); o carro desmontado do meio-fio da oficina ainda podia ter a roda solta de pé (agora deitada, como as de dentro);
+todos os tamanhos de lote, os móveis e os carros conferidos sem exceção nem peça voando.
+
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros
 enferrujados e abandonados no meio da estrada; o botão direito abre o porta-malas ou as portas, com

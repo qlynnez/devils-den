@@ -119,5 +119,12 @@
   "block.devilsden_ruinas.galoes": "Jerry Cans",
   "block.devilsden_ruinas.caixa_militar": "Military Crate",
   "block.devilsden_ruinas.varal": "Clothesline",
-  "block.devilsden_ruinas.lixo_de_acampamento": "Camp Litter"
+  "block.devilsden_ruinas.lixo_de_acampamento": "Camp Litter",
+  "block.devilsden_ruinas.caixa_eletronico": "Broken-Open ATM",
+  "block.devilsden_ruinas.porta_do_cofre": "Vault Door",
+  "block.devilsden_ruinas.gavetas_do_cofre": "Safe Deposit Boxes",
+  "block.devilsden_ruinas.coluna_do_elevador": "Car Lift Column",
+  "block.devilsden_ruinas.porta_de_aco_amassada": "Dented Roller Shutter",
+  "block.devilsden_ruinas.banca_da_feira": "Market Stall Table",
+  "block.devilsden_ruinas.lona_da_feira": "Market Stall Canvas"
 }

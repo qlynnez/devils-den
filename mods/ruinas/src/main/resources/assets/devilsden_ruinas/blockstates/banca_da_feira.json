@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,forma=podre": {
+      "model": "devilsden_ruinas:block/banca_da_feira_podre"
+    },
+    "facing=east,forma=podre": {
+      "model": "devilsden_ruinas:block/banca_da_feira_podre",
+      "y": 90
+    },
+    "facing=south,forma=podre": {
+      "model": "devilsden_ruinas:block/banca_da_feira_podre",
+      "y": 180
+    },
+    "facing=west,forma=podre": {
+      "model": "devilsden_ruinas:block/banca_da_feira_podre",
+      "y": 270
+    },
+    "facing=north,forma=seca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_seca"
+    },
+    "facing=east,forma=seca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_seca",
+      "y": 90
+    },
+    "facing=south,forma=seca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_seca",
+      "y": 180
+    },
+    "facing=west,forma=seca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_seca",
+      "y": 270
+    },
+    "facing=north,forma=vazia": {
+      "model": "devilsden_ruinas:block/banca_da_feira_vazia"
+    },
+    "facing=east,forma=vazia": {
+      "model": "devilsden_ruinas:block/banca_da_feira_vazia",
+      "y": 90
+    },
+    "facing=south,forma=vazia": {
+      "model": "devilsden_ruinas:block/banca_da_feira_vazia",
+      "y": 180
+    },
+    "facing=west,forma=vazia": {
+      "model": "devilsden_ruinas:block/banca_da_feira_vazia",
+      "y": 270
+    },
+    "facing=north,forma=balanca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_balanca"
+    },
+    "facing=east,forma=balanca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_balanca",
+      "y": 90
+    },
+    "facing=south,forma=balanca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_balanca",
+      "y": 180
+    },
+    "facing=west,forma=balanca": {
+      "model": "devilsden_ruinas:block/banca_da_feira_balanca",
+      "y": 270
+    },
+    "facing=north,forma=tombada": {
+      "model": "devilsden_ruinas:block/banca_da_feira_tombada"
+    },
+    "facing=east,forma=tombada": {
+      "model": "devilsden_ruinas:block/banca_da_feira_tombada",
+      "y": 90
+    },
+    "facing=south,forma=tombada": {
+      "model": "devilsden_ruinas:block/banca_da_feira_tombada",
+      "y": 180
+    },
+    "facing=west,forma=tombada": {
+      "model": "devilsden_ruinas:block/banca_da_feira_tombada",
+      "y": 270
+    },
+    "facing=north,forma=chao": {
+      "model": "devilsden_ruinas:block/banca_da_feira_chao"
+    },
+    "facing=east,forma=chao": {
+      "model": "devilsden_ruinas:block/banca_da_feira_chao",
+      "y": 90
+    },
+    "facing=south,forma=chao": {
+      "model": "devilsden_ruinas:block/banca_da_feira_chao",
+      "y": 180
+    },
+    "facing=west,forma=chao": {
+      "model": "devilsden_ruinas:block/banca_da_feira_chao",
+      "y": 270
+    }
+  }
+}

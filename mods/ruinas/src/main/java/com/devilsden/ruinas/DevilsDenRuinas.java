@@ -48,6 +48,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		BlocosDaPolicia.iniciar();
 		// as bases militares e os bloqueios das rodovias (16/10/2026): os sacos de areia
 		BlocosMilitares.iniciar();
+		// o comércio das cidades (a ressalva 5 do dono, 17/10/2026): o banco, a oficina e a feira
+		BlocosDoComercio.iniciar();
 		Registry.register(BuiltInRegistries.FEATURE, id("estrada"), ESTRADA);
 		BiomeModifications.addFeature(BiomeSelectors.tag(TagsRuinas.TEM_ESTRADAS), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
 				ESTRADA_NO_MUNDO);

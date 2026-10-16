@@ -119,5 +119,12 @@
   "block.devilsden_ruinas.galoes": "Galões",
   "block.devilsden_ruinas.caixa_militar": "Caixa Militar",
   "block.devilsden_ruinas.varal": "Varal",
-  "block.devilsden_ruinas.lixo_de_acampamento": "Lixo de Acampamento"
+  "block.devilsden_ruinas.lixo_de_acampamento": "Lixo de Acampamento",
+  "block.devilsden_ruinas.caixa_eletronico": "Caixa Eletrônico Arrombado",
+  "block.devilsden_ruinas.porta_do_cofre": "Porta do Cofre",
+  "block.devilsden_ruinas.gavetas_do_cofre": "Gavetas do Cofre",
+  "block.devilsden_ruinas.coluna_do_elevador": "Coluna do Elevador de Carro",
+  "block.devilsden_ruinas.porta_de_aco_amassada": "Porta de Aço Amassada",
+  "block.devilsden_ruinas.banca_da_feira": "Banca da Feira",
+  "block.devilsden_ruinas.lona_da_feira": "Lona da Feira"
 }

@@ -49,11 +49,12 @@ public final class Interiores {
 
 	/** Os cômodos do prédio: os de dentro, ou os pedaços a céu aberto (a praça, o parque). */
 	public static List<Comodo> comodos(Predio p, Volume v) {
-		if (Ambiente.doTipo(p.tipo()) == Ambiente.PRACA) {
+		Ambiente base = Ambiente.doTipo(p.tipo());
+		if (base == Ambiente.PRACA || base == Ambiente.FEIRA) {
 			return Comodos.aoAr(v);
 		}
-		// o posto (a 4ª leva): a oficina de piso de concreto debaixo da chapa também é cômodo
-		return p.tipo() == Predio.Tipo.POSTO ? Comodos.comOficina(v) : Comodos.de(v);
+		// o posto (a 4ª leva) e a oficina mecânica (17/10/2026): a oficina de piso de concreto debaixo da chapa também é cômodo
+		return p.tipo() == Predio.Tipo.POSTO || base == Ambiente.MECANICA ? Comodos.comOficina(v) : Comodos.de(v);
 	}
 
 	/** Os móveis do prédio (em coordenadas do mundo), ou a lista vazia (o tipo sem ambiente). */
@@ -128,8 +129,10 @@ public final class Interiores {
 		}
 		// a recepção do hospital é UMA: o maior cômodo do térreo (com mais de 30 células); os outros do térreo são quartos. Do mesmo jeito,
 		// a sala da frente da delegacia (o maior do térreo) e o refeitório do presídio (o maior do térreo, de 40 ou mais: a 3ª leva)
-		int minimo = base == Ambiente.RECEPCAO ? 31 : base == Ambiente.CELA ? 40 : base == Ambiente.DELEGACIA || base == Ambiente.MERCADO ? 0
-				: Integer.MAX_VALUE;
+		int minimo = base == Ambiente.RECEPCAO ? 31 : base == Ambiente.CELA ? 40
+				: base == Ambiente.DELEGACIA || base == Ambiente.MERCADO || base == Ambiente.MECANICA ? 0 : Integer.MAX_VALUE;
+		// o salão da agência (17/10/2026): o cômodo do térreo mais perto da fachada (o balcão dos caixas o separa da área de trás)
+		int salao = base == Ambiente.AGENCIA ? maisPertoDaFachada(p, comodos) : -1;
 		int recepcao = -1;
 		for (int k = 0; k < a.length; k++) {
 			Comodo c = comodos.get(k);
@@ -151,6 +154,10 @@ public final class Interiores {
 				case CELA -> a[k] = k == recepcao ? Ambiente.REFEITORIO : n < 4 ? Ambiente.NENHUM : Ambiente.CELA;
 				// o mercado (a 4ª leva): o salão é o maior do térreo; os outros, o estoque do fundo
 				case MERCADO -> a[k] = k == recepcao ? Ambiente.MERCADO : Ambiente.DEPOSITO;
+				// o banco (17/10/2026): o salão da frente; os outros do térreo, a área dos caixas; os de cima, os escritórios
+				case AGENCIA -> a[k] = k == salao ? Ambiente.AGENCIA : n < 4 ? Ambiente.NENHUM : c.y == 1 ? Ambiente.CAIXAS : Ambiente.ESCRITORIO;
+				// a oficina mecânica (17/10/2026): o galpão é o maior do térreo; o resto (o escritório da frente), escritório
+				case MECANICA -> a[k] = k == recepcao ? Ambiente.MECANICA : n < 4 ? Ambiente.NENHUM : Ambiente.ESCRITORIO;
 				case VENDINHA -> {
 					if (p.tipo() == Predio.Tipo.LOJA && andar > 0) {
 						daCasa[k] = true;
@@ -261,6 +268,36 @@ public final class Interiores {
 		}
 	}
 
+	/**
+	 * O cômodo do térreo mais perto da fachada (a menor profundidade de uma célula dele, no rumo da frente; no empate, o maior), ou -1: o
+	 * salão da agência do banco (17/10/2026).
+	 */
+	static int maisPertoDaFachada(Predio p, List<Comodo> comodos) {
+		int rumo = switch (p.frente()) {
+			case NORTE -> 0;
+			case LESTE -> 1;
+			case SUL -> 2;
+			case OESTE -> 3;
+		};
+		int melhor = -1;
+		int menor = Integer.MAX_VALUE;
+		for (int k = 0; k < comodos.size(); k++) {
+			Comodo c = comodos.get(k);
+			if (c.y != 1 || c.tamanho() < 4) {
+				continue;
+			}
+			int d = Integer.MAX_VALUE;
+			for (int i : c.celulas) {
+				d = Math.min(d, Arranjo.profundidade(rumo, i % c.largura, i / c.largura));
+			}
+			if (d < menor || d == menor && c.tamanho() > comodos.get(melhor).tamanho()) {
+				menor = d;
+				melhor = k;
+			}
+		}
+		return melhor;
+	}
+
 	/** O ambiente de um cômodo do prédio (o dev e a prévia: a mesma conta do de). */
 	public static Ambiente ambiente(Predio p, List<Comodo> comodos, Comodo c) {
 		return ambientes(p, comodos)[comodos.indexOf(c)];
@@ -302,6 +339,10 @@ public final class Interiores {
 			case LAVANDERIA -> lavanderia(a, n);
 			case CABELEIREIRO -> cabeleireiro(a, n);
 			case DEPOSITO -> deposito(a, n);
+			case AGENCIA -> agencia(a, n);
+			case CAIXAS -> caixas(a, n);
+			case MECANICA -> mecanica(a, n);
+			case FEIRA -> feira(a, n);
 			case NENHUM -> {
 			}
 		}
@@ -1135,6 +1176,170 @@ public final class Interiores {
 			a.solto(Mobilia.CESTO_DE_ROUPA);
 		}
 		a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
+	}
+
+	// ------------------------------------------------------------- o comércio: o banco, a oficina mecânica e a feira (17/10/2026)
+
+	/** A menor profundidade de uma célula do cômodo no rumo (a beira dele do lado para onde o rumo olha). */
+	private static int linha(Arranjo a, int rumo) {
+		int menor = Integer.MAX_VALUE;
+		for (int i : a.c.celulas) {
+			menor = Math.min(menor, Arranjo.profundidade(rumo, i % a.w, i / a.w));
+		}
+		return menor;
+	}
+
+	/**
+	 * O SALÃO DA AGÊNCIA (17/10/2026; proposta do agente): a fila em frente do balcão dos caixas (duas fileiras de organizadores com a fita,
+	 * o corredor da fila entre elas), as fileiras de cadeiras de espera viradas para o balcão, as mesas dos gerentes (a mesa e a cadeira
+	 * giratória, a cadeira do cliente), os arquivos, o bebedouro, o vaso seco, o quadro e a papelada.
+	 */
+	private static void agencia(Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.CADEIRA_DE_ESPERA, 2);
+			return;
+		}
+		int frente = a.rumoDaFrente();
+		int balcao = (frente + 2) & 3;
+		// a fila: os organizadores a 1 e a 3 do balcão (a fita corre de um para o outro), de 3 a 5 seguidos
+		int fundo = linha(a, balcao);
+		int comprimento = 3 + a.r.nextInt(3);
+		for (int d : new int[] {1, 3}) {
+			List<int[]> fileira = new ArrayList<>();
+			for (int i : a.c.celulas) {
+				int x = i % a.w;
+				int z = i / a.w;
+				if (Arranjo.profundidade(balcao, x, z) - fundo == d) {
+					fileira.add(new int[] {x, z, Arranjo.lateral(balcao, x, z)});
+				}
+			}
+			fileira.sort(Comparator.comparingInt(e -> e[2]));
+			int postos = 0;
+			for (int k = 0; k < fileira.size() && postos < comprimento; k++) {
+				int[] e = fileira.get(k);
+				if (k > 0 && postos == 0 && a.r.nextDouble() < 0.4) {
+					continue;
+				}
+				postos += a.por(e[0], e[1], Mobilia.ORGANIZADOR_DE_FILA, frente) ? 1 : 0;
+			}
+		}
+		// as cadeiras de espera viradas para o balcão, da 5ª fileira para a frente, com o corredor do meio
+		a.bancada(Mobilia.CADEIRA_DE_ESPERA, balcao, fundo, 5, 2, a.meioLateral(balcao), 1, 3 + n / 12);
+		for (int k = 1 + n / 35; k > 0; k--) {
+			if (a.ilha(Mobilia.MESA_DE_ESCRITORIO, Mobilia.CADEIRA_GIRATORIA) && a.r.nextDouble() < 0.7) {
+				a.solto(Mobilia.CADEIRA_DE_ESPERA);
+			}
+		}
+		a.corrida(Mobilia.ARQUIVO_DE_ACO, 1 + a.r.nextInt(2));
+		if (a.r.nextDouble() < 0.5) {
+			a.canto(Mobilia.BEBEDOURO_DE_GALAO);
+		}
+		if (a.r.nextDouble() < 0.6) {
+			a.canto(Mobilia.VASO_DE_PLANTA_SECA);
+		}
+		enfeites(a, 0.5, 0.3, 0.2);
+		for (int k = 1 + n / 10; k > 0; k--) {
+			a.solto(Mobilia.PAPELADA);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+	}
+
+	/** OS CAIXAS (atrás do balcão de vidro, 17/10/2026): as cadeiras giratórias viradas para o balcão, os gaveteiros, os arquivos, a papelada. */
+	private static void caixas(Arranjo a, int n) {
+		int frente = a.rumoDaFrente();
+		a.bancada(Mobilia.CADEIRA_GIRATORIA, frente, a.linhaDaFrente(), 0, 99, a.meioLateral(frente), 2, 2 + n / 12);
+		a.corrida(Mobilia.GAVETEIRO, 1 + a.r.nextInt(3));
+		a.corrida(Mobilia.ARQUIVO_DE_ACO, 1 + a.r.nextInt(2));
+		if (n >= 20 && a.r.nextDouble() < 0.5) {
+			a.ilha(Mobilia.MESA_DE_ESCRITORIO, Mobilia.CADEIRA_GIRATORIA);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.CADEIRA_GIRATORIA);
+		}
+		for (int k = 1 + n / 8; k > 0; k--) {
+			a.solto(Mobilia.PAPELADA);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+	}
+
+	/**
+	 * A OFICINA MECÂNICA (o galpão da rua, 17/10/2026): as bancadas e as prateleiras nas paredes, as pilhas de pneus nos cantos, o compressor,
+	 * o motor no cavalete, os macacos e os carrinhos de ferramentas, os tambores, os pneus soltos, o armário; a pequena, a receita do posto.
+	 */
+	private static void mecanica(Arranjo a, int n) {
+		if (n < 16) {
+			oficina(a, n);
+			return;
+		}
+		// o compressor num canto (ou encostado numa parede), antes das pilhas de pneus, que ficam com os outros cantos
+		if (a.r.nextDouble() < 0.75 && !a.canto(Mobilia.COMPRESSOR_DE_AR)) {
+			a.corrida(Mobilia.COMPRESSOR_DE_AR, 1);
+		}
+		a.corrida(Mobilia.BANCADA_DE_FERRAMENTAS, 2 + Math.min(4, n / 40));
+		for (int k = 2 + a.r.nextInt(3); k > 0; k--) {
+			a.canto(Mobilia.PILHA_DE_PNEUS);
+		}
+		a.corrida(Mobilia.PILHA_DE_PNEUS, 1 + a.r.nextInt(3));
+		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 1 + a.r.nextInt(3));
+		if (a.r.nextDouble() < 0.6) {
+			a.solto(Mobilia.MOTOR_NO_CAVALETE);
+		}
+		a.corrida(Mobilia.QUADRO_ELETRICO, 1);
+		a.corrida(Mobilia.ARMARIO_DE_ACO, 1 + a.r.nextInt(2));
+		for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+			a.solto(Mobilia.CARRINHO_DE_FERRAMENTAS);
+		}
+		for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+			a.solto(Mobilia.MACACO_HIDRAULICO);
+		}
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.canto(Mobilia.TAMBOR);
+		}
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.PNEU_SOLTO);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.ENGRADADOS);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+		a.solto(Mobilia.LIXO_ESPALHADO);
+	}
+
+	/**
+	 * A FEIRA a céu aberto (17/10/2026): o lixo espalhado, os sacos de lixo, as caixas de papelão e os engradados nos corredores e nos becos,
+	 * as cadeiras de plástico e o banquinho dos feirantes, o carrinho de feira largado. As barracas, as bancas e a lona são das Ruínas.
+	 */
+	private static void feira(Arranjo a, int n) {
+		if (n < 10) {
+			return;
+		}
+		for (int k = 1 + n / 40; k > 0; k--) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+		for (int k = n / 70; k > 0; k--) {
+			a.solto(a.r.nextBoolean() ? Mobilia.SACOS_DE_LIXO : Mobilia.SACO_DE_LIXO);
+		}
+		for (int k = n / 80; k > 0; k--) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+		for (int k = n / 70; k > 0; k--) {
+			a.solto(Mobilia.ENGRADADOS);
+		}
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.CADEIRA_DE_PLASTICO);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.BANQUINHO);
+		}
+		for (int k = a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.CARRINHO_DE_COMPRAS);
+		}
 	}
 
 	/** O que enfeitava as paredes e as janelas (a 4ª leva): o quadro sem desenho, o vaso, a cortina rasgada; cada um com a chance dada. */
