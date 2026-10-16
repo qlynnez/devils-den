@@ -78,7 +78,9 @@ class MilitaresTest {
 	void osSorteiosDosCarrosDeHojeNaoMudam() {
 		long h = 1125899906842597L;
 		for (TipoDeCarro t : TipoDeCarro.values()) {
-			if (t.militar()) {
+			// ⛑ 16/10/2026 (as peças soltas dos carros): os tipos novos das peças (JuntoDosCarros.TIPOS, antes dos militares) ficam de fora,
+			// como os militares: nenhum sorteio da rua os dá, e os de antes não mudam de nome, de categoria nem de ordem (o número é o mesmo)
+			if (t.militar() || JuntoDosCarros.TIPOS.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();

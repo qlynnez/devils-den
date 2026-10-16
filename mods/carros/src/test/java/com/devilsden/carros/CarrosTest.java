@@ -56,7 +56,10 @@ class CarrosTest {
 				continue;
 			}
 			for (float rumo : new float[] {0, 90, 180, 270, 37}) {
-				List<Pegada.Celula> celulas = Pegada.celulas(carro(tipo, rumo, false));
+				// as peças soltas dos carros (16/10/2026): a roda de pé e o para-choque, de 4 px, caem entre as retas da Pegada no meio do
+				// bloco; quem as põe (JuntoDosCarros.comMeio) as empurra até a coluna do meio ter a célula
+				Carro posto = JuntoDosCarros.TIPOS.contains(tipo) ? JuntoDosCarros.comMeio(carro(tipo, rumo, false)) : carro(tipo, rumo, false);
+				List<Pegada.Celula> celulas = Pegada.celulas(posto);
 				Set<Long> colunas = new HashSet<>();
 				int maisAlta = 0;
 				boolean temMestre = false;

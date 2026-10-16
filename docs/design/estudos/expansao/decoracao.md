@@ -52,7 +52,7 @@ são **guardados** (têm o loot: o lugar do overhaul). A coluna "leva" diz em qu
 | **delegacia e presídio** | DELEGACIA, PRESIDIO (M4A3) | o beliche de concreto, a privada de aço, a mesa de interrogatório, o armário de armas vazio ▣, o arquivo ▣ | 2 (depois do M4A3) |
 | **quartel e fábrica** | QUARTEL (militares), FABRICA (indústrias) | o beliche de ferro, o armário de soldado ▣, a bancada de ferramentas ▣, o torno parado, a estante de peças ▣ | 2 (depois das etapas) |
 | **lixo nas ruas** (o dono, 08/10/2026) | as calçadas das cidades, os becos, os lotes vazios | os sacos de lixo (a camada), o lixo espalhado, a caixa de papelão, o colchão velho, a lixeira de rua tombada, a caçamba de entulho ▣, o carrinho de compras na calçada | 2 |
-| **junto dos veículos** ([[props-junto-dos-veiculos]]) | ao lado do carro sem roda, sem porta, batido | a roda solta, o pneu deitado, a porta caída (o `PECA_RODA` e o `PECA_PORTA` já são tipos do mod Carros, `Categoria.PECA`: postos como veículo, sem bloco novo), o para-choque no chão | 3 |
+| **junto dos veículos** ([[props-junto-dos-veiculos]]) | ao lado do carro sem roda, sem porta, batido | a roda solta, o pneu deitado, a porta caída (o `PECA_RODA` e o `PECA_PORTA` já são tipos do mod Carros, `Categoria.PECA`: postos como veículo, sem bloco novo), o para-choque no chão. ⛑ 16/10/2026, FEITO no mod Carros (proposta do agente, para o dono ver): as peças dos aviões eram grandes demais para o carro, e entraram seis tipos novos na escala dele (a roda de carro, a porta, o capô, o para-choque, as miudezas e os pneus empilhados do posto), com o pneu do acostamento das rodovias; como funciona em `docs/arquitetura/09-os-carros.md`, "As peças soltas junto dos carros" | 3 |
 
 **A LOJA ganha a "cara" pela decoração** (sem mexer na planta): a semente do prédio com o sal da decoração sorteia o que a loja era —
 roupa (30%), bar (20%), restaurante (15%), lanchonete (15%), eletrônicos (10%), vazia e saqueada (10%). Assim "restaurantes e bares"
@@ -100,7 +100,7 @@ salas (as mesas soltas); no EDIFICIO, cada apartamento (o cômodo entre as pared
 | `Interiores.java` | as receitas e as regras; a lista dos móveis guardada; o sal e os canais (1850 a 1899, se usar o `Povoados.dado`) |
 | `Mobiliar.java` | o gancho `Estrada.DepoisDasRuinas`: escreve os móveis do chunk |
 | `Guardados.java` | (3ª leva) o baú vira o móvel guardado |
-| (no mod Carros) `C/JuntoDosCarros.java` | (3ª leva) as peças soltas perto do carro sem roda, sem porta, batido (lê a ficha do `Carro`): como as peças são veículos (`PECA_RODA`, `PECA_PORTA`), quem põe é o `Estacionar`, não o gancho da decoração (`C/` é `mods/carros/src/main/java/com/devilsden/carros/`) |
+| (no mod Carros) `C/JuntoDosCarros.java` | (3ª leva) as peças soltas perto do carro sem roda, sem porta, batido (lê a ficha do `Carro`): como as peças são veículos (`PECA_RODA`, `PECA_PORTA`), quem põe é o `Estacionar`, não o gancho da decoração (`C/` é `mods/carros/src/main/java/com/devilsden/carros/`). Feito em 16/10/2026, com os tipos novos na escala do carro (`PECA_RODA_DE_CARRO`, `PECA_PORTA_DE_CARRO` e os outros) |
 
 E fora dele: `mods/settings.gradle` (`include 'decoracao'`), o `build.gradle` do mod (o molde: `lab/mod-teste`, como manda o
 `docs/arquitetura/02-anatomia-de-um-mod.md`; depende das Ruínas e dos Carros como o Carros depende das Ruínas), o `mods/dev/build.gradle`
