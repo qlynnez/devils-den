@@ -1391,6 +1391,30 @@ Medido (na conta, 11/10/2026, cada um com a prova pela produção; a rodada no j
   queda e os 2 naturais (7 abaixo do piso, longe) à parte. A prova (a caixa inteira, a regra de antes): os 4 na queda.
 - **Os apoios pelo desenho** e **a câmera com a linha livre**: no [[05-ferramentas-de-teste]] e no [[13-os-avioes]].
 
+#### A catástrofe (a passada visual, 11 e 15/10/2026; ⚑ proposta do agente, para o dono julgar nas fotos)
+A primeira rodada no jogo mostrou, de cima, a queda como uma estrada de terra reta e estreita, o avião quase sumido e poucos prédios
+destruídos. A passada visual (`QuedaNaMetropole`, a seção "a catástrofe"; as regras `FAIXA_LARGA`, `FOGO_ESPALHADO`, `DEGRADE_FORTE`,
+`ASA_ARRANCA` e `CAMA_DA_CAUDA`):
+- **A faixa larga**: o impacto com a envergadura inteira em T, a asa que arrasta no deslize e o LEQUE de destroços, que abre do raio da
+  fuselagem até 2,4 × a meia envergadura (pelo menos 28 de cada lado) e passa de S, fechando em arco. A beira em onda (± 35% da meia
+  largura, nós a cada 13 blocos, um sorteio por lado) e o dente de cada coluna: nunca uma faixa reta. Os lotes debaixo do impacto e da
+  asa ficam arrasados; no miolo do leque, os de até 5 andares, o parque e o estacionamento. O chão dela: os riscos alongados no rumo, as
+  valetas, a terra jogada, o entulho, o concreto rachado e as placas de asfalto soltas, e os montes do leque (1 a cada 160 blocos², de 10
+  a 70).
+- **O fogo espalhado**: de 5 a 9 manchas de queimado ao longo do deslize, até 0,8 da meia envergadura de lado, e as dos tanques das asas.
+  Só a marca estática (o chão queimado, a fuligem, o concreto queimado): nenhum bloco de fogo nem de lava.
+- **O degradê forte**: o tocado × 0,2 a 0,45 do estado, o vizinho × 0,3 a 0,55 subindo até 1 em 2 vezes o raio do bairro.
+- **A cama da cauda de pé** de 0,6 a 0,76 do deslize, ao lado do sulco; o carro jogado pode ficar no chão plano do leque
+  (`QuedasNaMetropole.noSulco`).
+- **A prévia de cima** (`PreviaDaQuedaDeCimaTest`, o `MapaDeCima` do mod Carros): o mundo juntado visto de cima, 3 quedas de cada jeito do
+  mundo 11, inteira e de perto, e as medidas (`medidas.tsv`), na pasta de `DEVILSDEN_PREVIAS`. Medido (15/10/2026): a largura destruída no
+  deslize de 31 a 67 de mediana (até 123 no jato largo), o fim do leque 1,5 a 2 vezes o começo. As sondas `SondaDaFaixaTest` e
+  `SondaDasParedesTest` medem a faixa e as paredes.
+- **As tolerâncias novas** (⚑ pendência, a rodada no jogo decide): o degrau ao lado do arrasado em até 2,5% dos arrasados de mais de 4
+  andares, até 30 blocos de parede sozinha ou em balanço nos golpeados, o grupo da cauda menor que a conta de antes em até 3 quedas, os
+  jogados de volta em 10% dos varridos (a maioria some debaixo do entulho do leque).
+- **As 19 de 20 metrópoles sem queda e o ermo** não mudam (os hashes de antes: `FrotaSemAQuedaTest`, `AvioesDeAntesTest`, `HashDeAntes`).
+
 ## Medido
 
 ### Na conta (PovoadosTest e GreideTest, 04/10/2026, sal de teste)

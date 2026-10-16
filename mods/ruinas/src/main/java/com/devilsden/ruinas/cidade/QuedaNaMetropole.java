@@ -330,8 +330,8 @@ public final class QuedaNaMetropole {
 	 * A BEIRA da faixa larga, nada com cara de padrão: a onda de ± ONDA_DA_BEIRA da meia largura, com nós a cada PASSO_DA_BEIRA blocos ao longo
 	 * da linha (um sorteio por lado), e o dente de ± DENTE_DA_BEIRA blocos de cada coluna.
 	 */
-	static final double ONDA_DA_BEIRA = 0.22;
-	static final double PASSO_DA_BEIRA = 9;
+	static final double ONDA_DA_BEIRA = 0.35;
+	static final double PASSO_DA_BEIRA = 13;
 	static final double DENTE_DA_BEIRA = 1.2;
 	/**
 	 * O LEQUE de destroços (só o chão, e o lote baixo de dentro dele): de T até além de S (ALEM_DE_S do deslize mais LEQUE_ALEM), a meia
@@ -340,14 +340,14 @@ public final class QuedaNaMetropole {
 	 * dele (até MIOLO_DO_LEQUE da meia largura), o lote baixo (até ANDARES_DO_LEQUE andares, o parque, o estacionamento) fica arrasado: os
 	 * pedaços jogados para a frente passam por cima das casas.
 	 */
-	static final double LEQUE_NO_TOQUE = 3;
-	static final double LEQUE_NO_FIM = 1.3;
-	static final double LEQUE_MINIMO = 14;
-	static final double LEQUE_ALEM = 8;
+	static final double LEQUE_NO_TOQUE = 6;
+	static final double LEQUE_NO_FIM = 2.4;
+	static final double LEQUE_MINIMO = 28;
+	static final double LEQUE_ALEM = 20;
 	/** A forma do leque: a meia largura abre com a fração do comprimento elevada a isto (menos de 1: abre logo depois do impacto). */
-	static final double FORMA_DO_LEQUE = 0.75;
-	static final double MIOLO_DO_LEQUE = 0.75;
-	static final int ANDARES_DO_LEQUE = 3;
+	static final double FORMA_DO_LEQUE = 0.6;
+	static final double MIOLO_DO_LEQUE = 0.7;
+	static final int ANDARES_DO_LEQUE = 5;
 	/**
 	 * O ANEL DO VIDRO: a medida dos prédios sem golpe a até isto da beira da faixa larga (o vidro que a onda do Arquiteto leva; nenhuma
 	 * classe a mais: a onda chega aos prédios sem corte, e o sopro A segue o do voo), e a folga da extensão da queda em volta da faixa.
@@ -380,8 +380,8 @@ public final class QuedaNaMetropole {
 	 * Os MONTES DO LEQUE (o entulho dos prédios arrasados e do avião, espalhado): um a cada AREA_POR_MONTE blocos² do leque, de
 	 * MONTES_DO_LEQUE[0] a [1]; o raio e a altura de cada um, do menor ao maior (o maior no jato largo).
 	 */
-	static final double AREA_POR_MONTE = 240;
-	static final int[] MONTES_DO_LEQUE = {6, 40};
+	static final double AREA_POR_MONTE = 160;
+	static final int[] MONTES_DO_LEQUE = {10, 70};
 	static final double[] RAIO_DO_LEQUE = {1.6, 3.6};
 	static final double[] ALTURA_DO_LEQUE = {1.2, 3.0};
 	/**
@@ -389,9 +389,9 @@ public final class QuedaNaMetropole {
 	 * RAIO_DA_CHAMA × o raio do fogo, a até LADO_DA_CHAMA × a meia envergadura de lado; e as dos TANQUES DAS ASAS no impacto (uma de cada asa
 	 * que chegou a T), de CHAMA_DA_ASA × o raio do fogo. A beira de cada uma pelo ruído (de 0,7 a 1,25 do raio).
 	 */
-	static final int[] CHAMAS = {3, 6};
-	static final double[] RAIO_DA_CHAMA = {0.35, 0.7};
-	static final double LADO_DA_CHAMA = 0.45;
+	static final int[] CHAMAS = {5, 9};
+	static final double[] RAIO_DA_CHAMA = {0.45, 0.85};
+	static final double LADO_DA_CHAMA = 0.8;
 	static final double[] CHAMA_DA_ASA = {0.45, 0.8};
 	static final double ESCALA_DA_CHAMA = 7;
 	/**
@@ -401,13 +401,13 @@ public final class QuedaNaMetropole {
 	 */
 	static final double RASGO_NA_RAIZ = Predio.ALTURA_DO_ANDAR;
 	static final double RASGO_NA_PONTA = 0.4 * Predio.ALTURA_DO_ANDAR;
-	/** O DEGRADÊ FORTE: o tocado × 0,3 a 0,6, o vizinho × 0,4 a 0,65, até BAIRRO_DO_DEGRADE × o raio do bairro. */
-	static final double[] TOCADO_FORTE = {0.3, 0.6};
-	static final double[] VIZINHO_FORTE = {0.4, 0.65};
-	static final double BAIRRO_DO_DEGRADE = 1.3;
+	/** O DEGRADÊ FORTE: o tocado × 0,2 a 0,45, o vizinho × 0,3 a 0,55, até BAIRRO_DO_DEGRADE × o raio do bairro (a segunda passada, 15/10/2026). */
+	static final double[] TOCADO_FORTE = {0.2, 0.45};
+	static final double[] VIZINHO_FORTE = {0.3, 0.55};
+	static final double BAIRRO_DO_DEGRADE = 2.0;
 	/** O MERGULHO: o disco do arrasado irregular (± ONDA_DO_DISCO do raio pelo ângulo) e o leque à frente, de LEQUE_DO_MERGULHO × o raio dele. */
 	static final double ONDA_DO_DISCO = 0.18;
-	static final double[] LEQUE_DO_MERGULHO = {0.7, 1.25};
+	static final double[] LEQUE_DO_MERGULHO = {0.9, 1.8};
 	/**
 	 * A CAMA DA CAUDA DE PÉ (a catástrofe, 11/10/2026; Regra.CAMA_DA_CAUDA; ⚑ proposta do agente: a cauda de pé, o pedaço mais alto do avião,
 	 * o que se vê de longe, quase nunca achava o chão plano dos 3 apoios: 8 de 52 nos rasantes do mundo 11, com a faixa larga sem a cama):
@@ -418,7 +418,7 @@ public final class QuedaNaMetropole {
 	 * tenta a cauda de pé nela primeiro.
 	 */
 	static final double FOLGA_DA_CAMA = 1.5;
-	static final double[] CAMA_NO_DESLIZE = {0.4, 0.3, 0.5};
+	static final double[] CAMA_NO_DESLIZE = {0.68, 0.6, 0.76};
 	static final double CAMA_QUE_SERVE = 0.9;
 
 	// ===================================================================================================== os tipos
@@ -3483,7 +3483,14 @@ public final class QuedaNaMetropole {
 				return (this.sorteio.cratera + this.sorteio.arrasadoDoMergulho) * entre(LEQUE_DO_MERGULHO, u);
 			}
 			double w0 = this.sorteio.medidas.raio() + LEQUE_NO_TOQUE;
-			return w0 + (this.lequeNoFim - w0) * StrictMath.pow(u, FORMA_DO_LEQUE);
+			double w = w0 + (this.lequeNoFim - w0) * StrictMath.pow(u, FORMA_DO_LEQUE);
+			// a PONTA do leque (a segunda passada, 15/10/2026): além de S o leque fecha em arco (nunca a ponta reta de uma estrada cortada)
+			double dS = Math.max(0, this.parada - this.caminho.voo);
+			if (a > dS && this.fimDoLeque > dS) {
+				double v = Math.min(1, (a - dS) / (this.fimDoLeque - dS));
+				w *= Math.sqrt(Math.max(0, 1 - v * v * 0.85));
+			}
+			return w;
 		}
 
 		/** Quanto (a, l) fica fora do LEQUE ('miolo': a fração da largura, 1 o leque inteiro, MIOLO_DO_LEQUE o miolo). */
@@ -5057,7 +5064,8 @@ public final class QuedaNaMetropole {
 			// o chão da FAIXA LARGA (a catástrofe, 11/10/2026): a esfera que chega ao chão em cima de uma coluna do núcleo (as cápsulas das
 			// caixas são as do núcleo de antes, mais estreito)
 			if (this.faixaLarga && e.y() - e.raio() <= this.cidade.chao(e.x(), e.z()) + 2
-					&& (this.foraDaFaixa(e.x(), e.z()) <= e.raio() + 2 * DENTE_DA_BEIRA + 8 || this.foraDaCama(e.x(), e.z()) <= e.raio() + 2)) {
+					&& e.x() + e.raio() >= this.extensao[0] && e.x() - e.raio() <= this.extensao[2] && e.z() + e.raio() >= this.extensao[1]
+					&& e.z() - e.raio() <= this.extensao[3]) {
 				for (int x = (int) Math.floor(e.x() - e.raio()); x <= e.x() + e.raio(); x++) {
 					for (int z = (int) Math.floor(e.z() - e.raio()); z <= e.z() + e.raio(); z++) {
 						if (e.distancia(x, z) <= e.raio() && this.nucleo(x, z)) {

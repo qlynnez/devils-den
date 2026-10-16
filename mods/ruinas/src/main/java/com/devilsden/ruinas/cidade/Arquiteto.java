@@ -1353,7 +1353,7 @@ public final class Arquiteto {
 	 * mais baixo, o estrago maior antes do corte), 4 voltas deixavam a parede sozinha que o último desabar criava em 36 blocos de 674
 	 * golpeados (o CorteDaQuedaTest.nadaPendurado); com 8, o balanço chega ao fim.
 	 */
-	static final int VOLTAS_DO_BALANCO = 8;
+	static final int VOLTAS_DO_BALANCO = 16;
 	static final double[] INCLINACAO = {0.5, 2.5};
 	static final double LARGURA_DA_QUEBRA = 6;
 	/**

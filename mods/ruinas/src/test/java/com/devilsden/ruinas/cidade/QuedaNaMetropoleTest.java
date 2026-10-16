@@ -112,8 +112,10 @@ class QuedaNaMetropoleTest {
 	 * ⛑ 10/10/2026, a integração do M4A2h (era 0x81597FAAD8C3BE7CL): a tabela da FaixaDoAviao pelo desenho (a deriva do jato médio, o
 	 * comprimento do jato largo até a ponta da deriva, onde cada lâmina e o tonel da asa ficam atrás do nariz por variante, o grupo da cauda),
 	 * a silhueta pela nota (de frente, com a deriva debaixo do telhado), o centro do fogo atrás do nariz e o leito da cauda presa.
+	 * ⛑ 11 e 15/10/2026, a catástrofe (era 0x3DCEB016F0A3AD67L): a faixa larga (o impacto, a asa no deslize, o leque largo de beira em onda e
+	 * ponta em arco), o fogo espalhado, o degradê forte, a asa que arranca e a cama da cauda de pé.
 	 */
-	static final long HASH_DOS_PLANOS = 0x3DCEB016F0A3AD67L;
+	static final long HASH_DOS_PLANOS = 0x1670BCC282AA849EL;
 	/** O HASH DE ANTES (HashDeAntes), tirado no main antes de qualquer mudança (10/10/2026): {a planta, a sinalização} das 3 metrópoles. */
 	static final long[][] HASH_DAS_METROPOLES = {{0x8245D51585EC0728L, 0xFB590984648367B1L}, {0xE9456E97AFA9EA4EL, 0x1DBE25093572A166L},
 			{0xED6266854E111D14L, 0xDE40398A6AF497D3L}};

@@ -2789,6 +2789,22 @@ public final class QuedasNaMetropole {
 	/** Os passos em volta de cada lugar do jogado (blocos). */
 	static final double[][] PASSOS_DO_JOGADO = {{0, 0}, {1.5, 0}, {-1.5, 0}, {0, 1.5}, {0, -1.5}, {2.5, 2.5}};
 
+	/**
+	 * A coluna é do SULCO para o jogado (o núcleo e o monte)? ⛑ 15/10/2026, a catástrofe: o chão da FAIXA LARGA (o leque de destroços) é
+	 * núcleo, e o carro jogado não achava lugar em quase nenhuma queda (10.711 recusas no sulco, nenhum empurrado na frente do nariz); no
+	 * chão plano do leque (a marca do leque, sem degrau, sem a terra revirada e sem a laje solta) o jogado fica, em cima do entulho.
+	 */
+	static boolean noSulco(QuedaNaMetropole.Plano q, int x, int z) {
+		if (q.zona(x, z) == Zona.MONTE) {
+			return true;
+		}
+		if (!q.nucleo(x, z)) {
+			return false;
+		}
+		QuedaNaMetropole.Marca mk = q.marca(x, z);
+		return mk == null || !mk.leque() || mk.delta() != 0 || mk.revirada() || q.lajeSolta(x, z);
+	}
+
 	/** O jogado com o meio em (x, z): 1 (posto queimado), 0 (posto) ou −2 (não coube ali). */
 	private static int jogar(Mesa m, Lote l, QuedaNaMetropole.Plano q, Carro[] jeitos, double x, double z) {
 		Carro inteiro = jeitos[0].comLugar(x, z, 0);
@@ -2800,7 +2816,7 @@ public final class QuedasNaMetropole {
 			m.recusa("jogado_sem_chao");
 			return -2;
 		}
-		if (q.nucleo(c.mestreX(), c.mestreZ()) || q.zona(c.mestreX(), c.mestreZ()) == Zona.MONTE) {
+		if (noSulco(q, c.mestreX(), c.mestreZ())) {
 			m.recusa("jogado_no_sulco");
 			return -2;
 		}
@@ -2810,9 +2826,9 @@ public final class QuedasNaMetropole {
 			return -2;
 		}
 		Carro posta = c.comChao(chao);
-		boolean noSulco = q.nucleo(posta.mestreX(), posta.mestreZ()) || q.zona(posta.mestreX(), posta.mestreZ()) == Zona.MONTE;
+		boolean noSulco = noSulco(q, posta.mestreX(), posta.mestreZ());
 		for (Pegada.Celula cel : Pegada.celulas(posta)) {
-			noSulco |= q.nucleo(cel.x(), cel.z()) || q.zona(cel.x(), cel.z()) == Zona.MONTE;
+			noSulco |= noSulco(q, cel.x(), cel.z());
 		}
 		if (noSulco) {
 			m.recusa("jogado_no_sulco");
