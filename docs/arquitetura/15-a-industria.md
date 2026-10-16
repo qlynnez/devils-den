@@ -1,0 +1,124 @@
+---
+title: A indústria — os distritos industriais (M4A5, a 1ª rodada): o sítio, a planta, os desenhos de cada tipo, as obras no chunk e os veículos
+atualizado: 16/10/2026
+cobre: o pacote industria do mod Ruínas (Industrias, IndustriasDoMundo, PlantaDaIndustria, Desenhos, Obra, Material, ObrasDaIndustria), os ganchos no Estrada.place e no DevilsDenRuinas (o terreno reservado), o NaIndustria do mod Carros, o IrNaIndustria do devilsden_dev, os testes IndustriasTest, PlantaDaIndustriaTest, PreviaDaIndustriaTest e NaIndustriaTest, e o roteiro industriais.txt
+---
+
+# A indústria (M4A5, a 1ª rodada, 16/10/2026)
+
+## O que é
+
+O pedido do dono (08/10/2026, [[../design/01-capitulo-1-ambientacao]]): "ainda faltam as plantas industriais: um local no mapa com
+fábricas e estruturas tipicamente industriais. Precisamos mapear essas plantas e seus componentes." Em 15/10/2026 ele autorizou fazer
+em sequência, como base para revisar, a velocidade acima da perfeição. O mapa das plantas e dos componentes é o plano
+(`docs/design/estudos/expansao/industriais.md`); o nome M4A5 e tudo o que segue (os números, as formas) são **proposta do agente**.
+
+A 1ª rodada fez o **distrito industrial** fora das metrópoles, com quatro tipos de planta e o armazém comum:
+
+| lote | o que identifica de longe |
+|---|---|
+| metalúrgica | o galpão de **dente de serra** (a escada de telha descendo para o fundo, o vidro inclinado virado para a rua, a ponte rolante com a corrente), a **chaminé** de tijolo (às vezes partida, o pedaço deitado no pátio), o **alto-forno** frio (o casco afinando, os três regeneradores com a cúpula, o coletor de pó, as tubulações e a **esteira** inclinada do carregamento) ou o pátio de sucata |
+| química | os **tanques** de pé na bacia de contenção **seca** (amassados às vezes), os deitados nos berços, as **torres** de processo (as plataformas de grade, a escada de mão), a **tubovia** (o pórtico de tubos), o mastro do **flare apagado**, a cobertura do carregamento com o caminhão-tanque |
+| silos | a bateria de **silos** (de chapa com o cone, os de grãos; de concreto com a galeria, os de cimento; um rachado às vezes), a **torre do elevador**, a **moega** e a esteira até o alto; no cimento, o **forno deitado** nos pilares, a torre do pré-aquecedor e o pó cinza (o cascalho) no chão |
+| subestação | o cascalho, o alambrado, os **transformadores** (as aletas, os isoladores), os dois **pórticos** com as correntes e os barramentos, a **torre de transmissão** treliçada (às vezes sem um braço) e a casa de comando |
+| armazém | o lote que sobra do lado mais curto da espinha (não é uma das plantas): o galpão de duas águas, a doca, os contêineres |
+
+Em todo distrito: a **cerca** (o muro de concreto em ~35% ou o alambrado nos mourões, com os buracos), a **portaria** (a guarita e a
+cancela de tubo, caída às vezes), o **escritório** (2 a 3 andares, as janelas em fita, o canto de cima desabado às vezes), o
+**refeitório**, a **caixa d'água elevada** (vazia), o **estacionamento** com as vagas pintadas e os carros, a rua principal (a
+**espinha**) e às vezes a de través (a **cruz**), o **acesso** asfaltado até a rodovia mais perto. Em todo lote (menos a subestação):
+o PREENCHIMENTO do que sobra (galpões simples, filas de contêineres, sucata, pallets e tambores), a doca e as **listras amarelas e
+pretas** no chão (listra, nunca palavra).
+
+Fora desta rodada (o plano, "7. O tamanho e o corte"): a montadora, a termelétrica, a fábrica solta das vilas, os blocos novos
+(o tubo com as curvas, a grade de piso, o isolador, o transformador, a faixa de segurança), o loot "industria", as paleteiras da doca
+(o laço do `Paleteiras`), e a usina nuclear, a mina e a siderúrgica com minério (fora de propósito: a lore e a regra "sem minérios").
+
+## Onde fica (Industrias, a conta pura)
+
+- QUEM TEM: a **metrópole**, pelo dado da semente dela com o sal próprio (`Industrias.CHANCE`, 60%); uma parte não acha lugar.
+  **Medido (16/10/2026, `IndustriasTest`, os mundos de teste 11 e 22, 98 × 98 km cada, no chão de relevo):** 83 de 247 metrópoles com
+  distrito (33,6%; o plano pedia ~35%): 40 e 43 por mundo (o plano: ~40).
+- O DESENHO (sorteado antes da busca, `Industrias.desenho`): de 2 a 5 plantas (os pesos 25, 35, 25 e 15), o lado +1 da espinha com a
+  metade arredondada para cima; os tipos pelos pesos 32, 30, 24 e 14 (metalúrgica, química, silos, subestação), nenhum vizinho do mesmo
+  lado igual, os dois de um distrito de 2 diferentes, uma subestação no máximo; o lote de 64 a 100 de largura ao longo da espinha (a
+  subestação de 44 a 56) e de 64 a 92 de fundo (um por lado); com 2 lotes ou mais dos dois lados, a cruz em 50% (depois do primeiro); o
+  lado mais curto ganha o armazém no que sobra (de 44 a 100). A espinha tem 9 de asfalto; a entrada, 44 ao longo dela; a margem, 6 (a
+  cerca a 2 da borda). **Medido:** 22, 29, 21 e 11 distritos de 2, 3, 4 e 5 plantas; 93 metalúrgicas, 68 químicas, 75 silos, 34
+  subestações e 37 armazéns; a cruz em 21 de 83.
+- ONDE: do lado de uma **rodovia de saída** da cidade (a espinha no eixo do mundo mais perto da normal dela, a portaria de frente para
+  ela, o núcleo a 44 dela e começando na altura do ponto a raio + folga do centro, para fora); as folgas 60, 110, 170, 240 e 320 a partir
+  da sorteada; os dois lados; depois, os 16 rumos (o distrito sem rodovia de saída ao lado). O primeiro candidato que passa: longe dos
+  vulcões (640), das outras cidades (raio + 120; o Voronoi com 20), das rodovias (40), dos trilhos (80) e das reservas da ferrovia (64),
+  das ruínas (raio + 30), dos aeroportos (150 do alcance, 64 do acesso), das **pistas de terra** (60 do alcance) e das **quedas de avião**
+  (48 da caixa do chão), com o **acesso** livre (a reta da portaria até a beira da rodovia mais perto, até 200, longe dos trilhos, das
+  outras rodovias, das cidades e das ruínas, fora dos aeroportos, das pistas e das quedas, sem cruzar a rodovia da junção) e o chão cru
+  com no máximo 20 de desnível na grade de 24 (H é a mediana). **Medido:** o acesso preferido de 40 a 179 blocos (a mediana 72); os
+  motivos dos dois mundos: candidatos 7.597, vulcão 690, povoado 32, Voronoi 1.246, rodovia 607, trilho 119, ruína 528, aeroporto 145,
+  pista 34, queda 2, acesso 3.105, chão 1.006.
+- A ORDEM DE LEITURA (o nível 2,5): o sítio lê os povoados, a ferrovia, os sítios dos aeroportos, as caixas das pistas de terra e das
+  quedas (por fora: `Industrias.Caixas`) e o chão cru. **Ninguém lê os distritos** (só as obras do chunk, os veículos, o terreno reservado
+  e o dev): o mundo fora deles fica igual ao de antes. Os sorteios: o sal `SAL_INDUSTRIA`, os canais 1800 a 1819 (`Industrias.CANAIS`).
+
+## A planta e os desenhos
+
+- `PlantaDaIndustria` (uma por distrito, guardada no `IndustriasDoMundo`): os lotes no mundo (cada um girado com a frente para a
+  espinha: a regra do `Volume.girado`, a `Colocada`), a entrada, o acesso escolhido (o primeiro candidato que não passa num posto da
+  beira da rodovia), a altura da junção (o greide da rodovia na estação dela), a cerca, o estado de cada lote (de 0,25 a 0,9: o que
+  sobrou), os veículos e os marcos (para a câmera do dev). E o que cada coluna é (`PlantaDaIndustria.Chao`): a rua, o lote, a entrada, o
+  pátio de dentro da cerca, a cerca, a beira de fora, a mistura (16, a volta ao natural), o acesso (7 de asfalto) e o talude dele (6).
+- `Desenhos` desenha cada lote numa `Obra` (u ao longo da frente, v o fundo, y = 0 a camada do chão, y ≥ 1 o que fica de pé; até 60 de
+  altura), com o `Material` da indústria (nenhum de água nem de fogo). Depois de desenhada, o **suporte** (`Obra.suporte`: tira toda
+  célula que não chega ao chão por uma cadeia de células encostadas; o estrago nunca deixa nada voando) e a compactação (só as células
+  cheias, por coluna). As formas que mudam de raio (a chaminé que afina, o casco do alto-forno, as pernas da torre de transmissão) levam
+  o "ombro" (o anel de baixo fecha até o de cima), senão o de cima ficaria solto.
+- O ESTRAGO pelo estado do lote: as telhas e os vidros que faltam em manchas, a chapa arrancada, o fundo do galpão de serra desabado
+  (abaixo de 0,45), a chaminé partida (35% + metade do que falta), o silo rachado, o tanque amassado, os gomos da tubovia, o braço da
+  torre, o canto de cima do escritório.
+
+## No chunk (ObrasDaIndustria) e os ganchos
+
+- Um passo do `Estrada.place`, depois das pistas de terra e antes das ruas (o acesso termina na beira da rodovia, e a Estrada faz o talude
+  dela por cima): o chão (o aterro com o bloco que já era o do chão, o corte com o "derrubar" das árvores, o topo pelo que a coluna é: o
+  asfalto, o concreto, o cascalho), a cerca e as obras (cada célula pelo material, girada pela frente da colocada; a camada y = 0 troca o
+  topo do chão). Fora do alcance de um distrito, devolve false sem tocar no mundo.
+- O terreno reservado (`TerrenoReservado`, no `DevilsDenRuinas`): a cratera e o espinho da Terra que encostariam no alcance de um sítio
+  não nascem (pela conta dos sítios, a mesma em qualquer ordem dos chunks).
+- Os ganchos nos arquivos centrais são três linhas (o `Estrada.place`, o `DevilsDenRuinas` e o `DevilsDenCarros`) e a do comando
+  (`DevilsDenDev`): o `Rodovias`, o `Predio`, a `Construcao` e a `PlantaDaMetropole` não mudaram (o `IndustriasDoMundo` guarda um por
+  Rodovias, de fora).
+
+## Os veículos (NaIndustria, no mod Carros)
+
+O que os desenhos pedem, pela API de hoje (os tipos de hoje, sem modelo novo): a empilhadeira e o caminhão (baú ou aberto) na doca da
+metalúrgica e do armazém, o caminhão-tanque na cobertura da química, o basculante (cimento) ou o caminhão aberto (grãos) na moega dos
+silos, a picape da subestação e os carros no estacionamento (35% das vagas: o hatch, o sedã, a picape). A pintura da doca (a da vaga no
+carro), a ferrugem de serviço, os amassados de parado, o bloco do meio que desliza até a coluna livre; posto pelo gancho `Estrada.DEPOIS`
+depois do `Estacionar`, só onde está livre. **Medido:** 941 veículos pedidos nos 40 distritos do mundo 11; no `NaIndustriaTest`, 400 de
+400 montados.
+
+## Os testes, as prévias e o roteiro
+
+- `IndustriasTest`: só a metrópole sorteia, perto da chance; ~1/3 das metrópoles com distrito; as folgas medidas contra os pontos de
+  verdade (com a prova: 200 a mais da rodovia reprova); o acesso livre e curto; o desenho (2 a 5 plantas, nenhum vizinho igual, os lotes
+  sem se sobrepor e dentro da espinha); a ordem dos pedidos não muda nada; os canais; **a prova de que o resto não muda**: as pistas de
+  terra e as quedas de um mundo saem iguais com os distritos calculados antes e sem eles, e o chão do distrito só mexe no alcance dele,
+  fora das cidades (o círculo + 30).
+- `PlantaDaIndustriaTest`: nada voando em 200 desenhos de cada tipo e 50 entradas (a conferência independente, com a prova); nenhum
+  material de água nem de fogo; a chaminé partida com o pedaço no chão e a inteira com o anel de concreto no alto; o silo oco; a tubovia
+  nos pórticos; a girada ida e volta; nos distritos do mundo 11, as obras no núcleo, os lotes de frente para a rua, a portaria na espinha
+  e os veículos no chão do distrito.
+- `PreviaDaIndustriaTest`: as prévias sem o jogo, de cima e em isométrica (três distritos do mundo 11, um lote de cada tipo nos estados
+  0,85 e 0,3, a entrada), na pasta da variável DEVILSDEN_PREVIAS. Algumas, em `docs/design/fotos/m4a5/` (16/10/2026).
+- `/dd industria ir CENA INDICE VISTA DIST ALT` e `/dd industria contar RAIO NOME` (o `IrNaIndustria`, em [[05-ferramentas-de-teste]]).
+- O roteiro `mods/dev/roteiros/industriais.txt`, num mundo NOVO (teste_m4a5): ainda não rodado (nada fotografado no jogo).
+
+## O que ficou fraco (para a revisão do dono)
+
+- Visto só nas prévias da conta: nenhuma foto no jogo ainda.
+- As estruturas usam os blocos de hoje (a chapa, a viga, o poste deitado como tubo, o alçapão de ferro como grade de piso, a escada de
+  mão do jogo): o tubo de verdade, a curva e o isolador ficam para os blocos novos.
+- Muito pátio vazio em alguns lotes grandes (o preenchimento é por retângulos livres e às vezes deixa o vazio de propósito).
+- O presídio do M4A3 (em andamento ao mesmo tempo) ainda não é lido pelo sítio: um distrito pode cair perto de um presídio fora da cidade.
+
+Vizinhos: [[08-cidades-e-estradas]] · [[09-os-carros]] · [[12-os-aeroportos]] · [[00-mapa]]

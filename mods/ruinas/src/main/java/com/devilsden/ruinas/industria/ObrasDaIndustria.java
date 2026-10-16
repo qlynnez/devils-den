@@ -1,0 +1,255 @@
+package com.devilsden.ruinas.industria;
+
+import java.util.List;
+
+import com.devilsden.ruinas.BlocosDaLogistica;
+import com.devilsden.ruinas.BlocosDoAeroporto;
+import com.devilsden.ruinas.BlocosRuinas;
+import com.devilsden.ruinas.bloco.Conteiner;
+import com.devilsden.ruinas.bloco.Pallet;
+import com.devilsden.ruinas.bloco.Trelica;
+import com.devilsden.ruinas.estrada.Estrada;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Chao;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
+import com.devilsden.terra.BlocosTerra;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.LadderBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
+
+/**
+ * O DISTRITO INDUSTRIAL CONSTRUÍDO NO CHUNK (M4A5, 16/10/2026; a planta é a PlantaDaIndustria), num passo só do Estrada.place (depois das
+ * pistas de terra, antes das ruas: o acesso termina na beira da rodovia, e a Estrada faz o talude dela por cima), só nas colunas do chunk:
+ * <ul>
+ * <li>o CHÃO: o núcleo em H (o aterro com o bloco que já era o do chão, o corte com o "derrubar" das árvores), o acesso na altura dele, o
+ * talude e a mistura voltando ao natural; o topo pelo que a coluna é (o asfalto da rua e do acesso, o concreto dos lotes e da entrada, o
+ * pátio de dentro da cerca com o concreto gasto, o cascalho e a terra, a faixa de fora);</li>
+ * <li>a CERCA: o muro de concreto ou o alambrado nos mourões, com os buracos;</li>
+ * <li>as OBRAS (a entrada e os lotes: os Desenhos), bloco a bloco, giradas pela frente de cada uma; a camada y = 0 delas troca o topo do
+ * chão (as listras, o cascalho, o piso dos galpões, o asfalto do estacionamento).</li>
+ * </ul>
+ * Fora do alcance de algum distrito, nada: devolve false sem tocar no mundo. Os veículos são do mod Carros (NaIndustria).
+ */
+public final class ObrasDaIndustria {
+	private ObrasDaIndustria() {
+	}
+
+	/** O distrito neste chunk: o chão, a cerca e as obras; diz se mexeu em algo. */
+	public static boolean construir(WorldGenLevel level, int x0, int z0, IndustriasDoMundo mundo) {
+		List<PlantaDaIndustria> perto = mundo.perto(x0, z0, x0 + 15, z0 + 15, 0);
+		if (perto.isEmpty()) {
+			return false;
+		}
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		boolean fez = false;
+		com.devilsden.ruinas.povoado.Povoados povo = mundo.industrias().povoados();
+		for (PlantaDaIndustria p : perto) {
+			for (int x = x0; x <= x0 + 15; x++) {
+				for (int z = z0; z <= z0 + 15; z++) {
+					Chao c = p.chao(x, z);
+					if (c != Chao.FORA) {
+						fez |= coluna(level, pos, p, povo, c, x, z);
+					}
+				}
+			}
+		}
+		for (PlantaDaIndustria p : perto) {
+			for (Colocada c : p.colocadasEm(x0, z0, x0 + 15, z0 + 15)) {
+				fez |= obra(level, pos, c, x0, z0);
+			}
+		}
+		return fez;
+	}
+
+	/** Uma coluna do chão: o aterro ou o corte até o alvo, o topo pelo tipo e a cerca. */
+	private static boolean coluna(WorldGenLevel level, BlockPos.MutableBlockPos pos, PlantaDaIndustria p, com.devilsden.ruinas.povoado.Povoados povo,
+			Chao c, int x, int z) {
+		int natural = Estrada.chao(level, pos, x, z);
+		int alvo = p.alvo(x, z, natural);
+		BlockState topo = level.getBlockState(pos.set(x, natural, z));
+		if (!level.getFluidState(pos.set(x, natural + 1, z)).isEmpty() || topo.isAir()) {
+			topo = Blocks.GRAVEL.defaultBlockState();
+		}
+		if (c == Chao.MISTURA && alvo == natural) {
+			return false;
+		}
+		BlockState embaixo = level.getBlockState(pos.set(x, natural - 1, z));
+		BlockState aterro = embaixo.isAir() || !embaixo.getFluidState().isEmpty() ? topo : embaixo;
+		for (int y = natural + 1; y < alvo; y++) {
+			level.setBlock(pos.set(x, y, z), aterro, 2);
+		}
+		Estrada.limparAcima(level, pos, x, alvo + 1, z);
+		double r = povo.dado(x, z, Industrias.R_RACHADO);
+		double mancha = ruido(povo, x, z, 5, Industrias.R_MANCHA);
+		BlockState novo = switch (c) {
+			case RUA, ACESSO -> (r < 0.35 ? BlocosRuinas.ASFALTO_RACHADO : mancha < 0.12 ? topo.getBlock() : BlocosRuinas.ASFALTO).defaultBlockState();
+			case LOTE -> (mancha < 0.1 ? topo.getBlock() : r < 0.3 ? BlocosRuinas.CONCRETO_RACHADO : BlocosRuinas.CONCRETO).defaultBlockState();
+			case ENTRADA -> (mancha < 0.15 ? topo.getBlock() : r < 0.4 ? BlocosRuinas.CONCRETO_RACHADO : BlocosRuinas.CONCRETO).defaultBlockState();
+			case PATIO -> mancha < 0.3 ? topo : (r < 0.5 ? Blocks.GRAVEL : BlocosRuinas.CONCRETO_RACHADO).defaultBlockState();
+			case CERCA -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case BEIRA -> mancha < 0.5 ? topo : Blocks.GRAVEL.defaultBlockState();
+			default -> topo;
+		};
+		level.setBlock(pos.set(x, alvo, z), novo, 2);
+		if (c == Chao.CERCA) {
+			cerca(level, pos, p, povo, x, z, alvo);
+		} else if ((c == Chao.PATIO || c == Chao.BEIRA || c == Chao.MISTURA || c == Chao.LOTE && mancha < 0.1) && povo.dado(x, z, Industrias.R_MATO) < 0.03) {
+			BlockState arbusto = Blocks.DEAD_BUSH.defaultBlockState();
+			if (arbusto.canSurvive(level, pos.set(x, alvo + 1, z)) && level.getBlockState(pos).isAir()) {
+				level.setBlock(pos, arbusto, 2);
+			}
+		}
+		return true;
+	}
+
+	/** O ruído suave de 0 a 1 (a mistura de 4 dados nas quinas da grade de 'escala'). */
+	static double ruido(com.devilsden.ruinas.povoado.Povoados povo, int x, int z, double escala, long canal) {
+		double gx = x / escala;
+		double gz = z / escala;
+		long a = (long) Math.floor(gx);
+		long b = (long) Math.floor(gz);
+		double fx = gx - a;
+		double fz = gz - b;
+		fx = fx * fx * (3 - 2 * fx);
+		fz = fz * fz * (3 - 2 * fz);
+		double p = povo.dado(a, b, canal);
+		double q = povo.dado(a + 1, b, canal);
+		double s = povo.dado(a, b + 1, canal);
+		double t = povo.dado(a + 1, b + 1, canal);
+		return (p + (q - p) * fx) * (1 - fz) + (s + (t - s) * fx) * fz;
+	}
+
+	/**
+	 * A CERCA na coluna: o muro de concreto (2 de altura, às vezes 3, com os buracos) ou o alambrado (o mourão a cada 4, o painel de 2 de
+	 * altura correndo ao longo da linha, com os buracos); o estrago pelo dado da coluna.
+	 */
+	private static void cerca(WorldGenLevel level, BlockPos.MutableBlockPos pos, PlantaDaIndustria p, com.devilsden.ruinas.povoado.Povoados povo, int x,
+			int z, int h) {
+		double buraco = ruido(povo, x, z, 4, Industrias.R_MATO + 100);
+		if (buraco < 0.18) {
+			return;
+		}
+		Industrias.Sitio s = p.sitio();
+		int[] ab = s.local(x, z);
+		int l = s.comprimento();
+		boolean pontaDeA = ab[0] == PlantaDaIndustria.CERCA || ab[0] == l - 1 - PlantaDaIndustria.CERCA;
+		boolean ladoDeB = ab[1] == s.desenho().bMenos() + PlantaDaIndustria.CERCA || ab[1] == s.desenho().bMais() - PlantaDaIndustria.CERCA;
+		// a linha corre ao longo de b (nas pontas de a) ou de a (nos lados de b); o eixo do mundo de cada um
+		boolean correEmX = pontaDeA ? !s.emX() : s.emX();
+		if (p.muro()) {
+			int altura = buraco < 0.3 ? 1 : povo.dado(x, z, Industrias.R_MATO + 101) < 0.3 ? 3 : 2;
+			for (int y = h + 1; y <= h + altura; y++) {
+				level.setBlock(pos.set(x, y, z), BlocosRuinas.CONCRETO.defaultBlockState(), 2);
+			}
+			return;
+		}
+		boolean mourao = pontaDeA && ladoDeB || Math.floorMod(ab[0] + ab[1], 4) == 0;
+		for (int y = h + 1; y <= h + 2; y++) {
+			if (mourao) {
+				level.setBlock(pos.set(x, y, z), BlocosRuinas.POSTE.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y), 2);
+			} else if (buraco > 0.3 || y == h + 1) {
+				level.setBlock(pos.set(x, y, z), painel(BlocosRuinas.ALAMBRADO, correEmX), 2);
+			}
+		}
+	}
+
+	/** A obra posta nas colunas do chunk: cada célula pelo material, girada pela frente da colocada. */
+	private static boolean obra(WorldGenLevel level, BlockPos.MutableBlockPos pos, Colocada c, int x0, int z0) {
+		int[] r = c.retangulo();
+		boolean fez = false;
+		for (int x = Math.max(x0, r[0]); x <= Math.min(x0 + 15, r[2]); x++) {
+			for (int z = Math.max(z0, r[1]); z <= Math.min(z0 + 15, r[3]); z++) {
+				int[] uv = c.local(x, z);
+				short[] coluna = c.obra().coluna(uv[0], uv[1]);
+				if (coluna == null) {
+					continue;
+				}
+				for (int i = 0; i < coluna.length; i += 2) {
+					int y = c.y0() + coluna[i];
+					int codigo = coluna[i + 1] & 0xFFFF;
+					BlockState estado = estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c);
+					level.setBlock(pos.set(x, y, z), estado, 2);
+					fez = true;
+				}
+			}
+		}
+		return fez;
+	}
+
+	/** O bloco do jogo de um material (o dir e o extra da célula, girados pela colocada). */
+	public static BlockState estado(Material m, int dir, int extra, Colocada c) {
+		return switch (m) {
+			case NADA, AR -> Blocks.AIR.defaultBlockState();
+			case CONCRETO -> BlocosRuinas.CONCRETO.defaultBlockState();
+			case CONCRETO_RACHADO -> BlocosRuinas.CONCRETO_RACHADO.defaultBlockState();
+			case REBOCO -> BlocosRuinas.REBOCO.defaultBlockState();
+			case REBOCO_RACHADO -> BlocosRuinas.REBOCO_RACHADO.defaultBlockState();
+			case TIJOLO -> BlocosRuinas.TIJOLO_QUEIMADO.defaultBlockState();
+			case ENTULHO -> BlocosRuinas.ENTULHO.defaultBlockState();
+			case CHAPA -> BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState();
+			case TELHA -> BlocosRuinas.TELHA.defaultBlockState();
+			case ASFALTO -> BlocosRuinas.ASFALTO.defaultBlockState();
+			case CASCALHO -> Blocks.GRAVEL.defaultBlockState();
+			case PINTURA_AMARELA -> BlocosDoAeroporto.PINTURA_AMARELA.defaultBlockState();
+			case TAMBOR -> BlocosRuinas.TAMBOR.defaultBlockState();
+			case PNEUS -> BlocosRuinas.PNEUS.defaultBlockState();
+			case TABUAS -> BlocosTerra.TABUAS_MORTAS.defaultBlockState();
+			case LAJE_CONCRETO -> BlocosRuinas.LAJE_DE_CONCRETO.defaultBlockState();
+			case LAJE_ENTULHO -> BlocosRuinas.LAJE_DE_ENTULHO.defaultBlockState();
+			case LAJE_TELHA -> BlocosRuinas.LAJE_DE_TELHA.defaultBlockState();
+			case GRADE_DE_PISO -> Blocks.IRON_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP);
+			case VIGA -> eixo(BlocosRuinas.VIGA_DE_METAL, c.eixo(dir));
+			case TUBO -> eixo(BlocosRuinas.POSTE, c.eixo(dir));
+			case CORRENTE -> eixo(Blocks.CHAIN, c.eixo(dir));
+			case GRADE -> painel(BlocosRuinas.GRADE_ENFERRUJADA, c.eixo(dir) == 0);
+			case VIDRO -> painel(BlocosRuinas.VIDRO_SUJO, c.eixo(dir) == 0);
+			case VIDRO_QUEBRADO -> painel(BlocosRuinas.VIDRO_QUEBRADO, c.eixo(dir) == 0);
+			case ALAMBRADO -> painel(BlocosRuinas.ALAMBRADO, c.eixo(dir) == 0);
+			case PORTAO -> painel(BlocosRuinas.PORTA_DE_ACO, c.eixo(dir) == 0);
+			case TRELICA_SOBE, TRELICA_DESCE, TRELICA_CRUZ -> {
+				Trelica.PecaDaTrelica peca = m == Material.TRELICA_CRUZ ? Trelica.PecaDaTrelica.CRUZ
+						: (m == Material.TRELICA_SOBE) != c.invertido(dir) ? Trelica.PecaDaTrelica.SOBE : Trelica.PecaDaTrelica.DESCE;
+				yield BlocosRuinas.TRELICA.defaultBlockState().setValue(Trelica.EIXO, c.eixo(dir) == 0 ? Direction.Axis.X : Direction.Axis.Z)
+						.setValue(Trelica.PECA, peca);
+			}
+			case ESCADA_TELHA -> BlocosRuinas.ESCADA_DE_TELHA.defaultBlockState().setValue(StairBlock.FACING, direcao(c.rumo(dir)));
+			case ESCADA_CONCRETO -> BlocosRuinas.ESCADA_DE_CONCRETO.defaultBlockState().setValue(StairBlock.FACING, direcao(c.rumo(dir)));
+			case ESCADA_DE_MAO -> Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, direcao(c.rumo(dir)));
+			case PALLET -> BlocosDaLogistica.PALLET.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(c.rumo(dir)))
+					.setValue(Pallet.FORMA, Pallet.Forma.values()[extra % Pallet.Forma.values().length]);
+			case CONTEINER, CONTEINER_PORTA -> BlocosRuinas.CONTEINER.defaultBlockState().setValue(Conteiner.FACING, direcao(c.rumo(dir)))
+					.setValue(Conteiner.COR, Conteiner.Cor.values()[extra % Conteiner.Cor.values().length])
+					.setValue(Conteiner.PARTE, m == Material.CONTEINER_PORTA ? Conteiner.Parte.PORTA : Conteiner.Parte.LADO);
+		};
+	}
+
+	/** O rumo do mundo (0 norte, 1 leste, 2 sul, 3 oeste) como Direction. */
+	static Direction direcao(int rumo) {
+		return switch (rumo & 3) {
+			case 1 -> Direction.EAST;
+			case 2 -> Direction.SOUTH;
+			case 3 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
+	}
+
+	private static BlockState eixo(Block b, int eixo) {
+		Direction.Axis a = eixo == 0 ? Direction.Axis.X : eixo == 1 ? Direction.Axis.Y : Direction.Axis.Z;
+		return b.defaultBlockState().setValue(RotatedPillarBlock.AXIS, a);
+	}
+
+	private static BlockState painel(Block b, boolean emX) {
+		BlockState e = b.defaultBlockState();
+		return emX ? e.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true) : e.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
+	}
+}

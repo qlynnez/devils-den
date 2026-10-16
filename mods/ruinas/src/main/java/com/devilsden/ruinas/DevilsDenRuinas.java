@@ -55,6 +55,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		// leito seco) não nascem no chão aplainado das metrópoles, onde o vizinho já pronto as deixaria voando acima da rua, do núcleo da
 		// queda de avião e dentro dos prédios (TerrenoReservado; Rodovias.chaoDeMetropoleEncosta: pela conta, o mesmo em qualquer ordem)
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> Rodovias.de(level.getLevel()).chaoDeMetropoleEncosta(x0, z0, x1, z1));
+		// o chão aplainado dos distritos industriais (M4A5, 16/10/2026): pela conta dos sítios, como o das metrópoles
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

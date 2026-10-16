@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 15/10/2026
+atualizado: 16/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -425,6 +425,14 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    militar e o bloqueio das rodovias não começaram (dependem do M4A3).
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
+   Situação (16/10/2026): a **1ª rodada** feita na conta, para o dono revisar (o M4A5, nome do agente; o mapa das plantas no plano
+   `docs/design/estudos/expansao/industriais.md`): o distrito industrial em ~1/3 das metrópoles, do lado de uma rodovia de saída (a
+   cerca, a portaria, a entrada com o escritório, o refeitório, a caixa d'água e o estacionamento, a espinha e às vezes a cruz, o
+   acesso asfaltado até a rodovia), de 2 a 5 plantas (a metalúrgica com o galpão de dente de serra, a chaminé e o alto-forno frio; a
+   química com os tanques na bacia seca, as torres, a tubovia e o flare apagado; os silos de grãos ou de cimento com o elevador, a
+   esteira e o forno deitado; a subestação com os transformadores, os pórticos e a torre de transmissão) e o armazém, o estado arruinado
+   e os veículos parados ([[../arquitetura/15-a-industria]]). Vistos só nas prévias da conta; falta rodar o roteiro `industriais` no
+   jogo e as fotos. A montadora, a termelétrica, a fábrica solta das vilas e os blocos novos ficam para a 2ª rodada.
 4. **O mod de props:** os blocos de decoração de todas as estruturas das cidades (farmácias, hospitais, mercados, comércios,
    restaurantes, bares, escolas, igrejas), o lixo nas ruas e outros elementos; o loot em móveis ([[loot-overhaul-futuro]]) e os
    interiores ficam aqui.

@@ -24,6 +24,8 @@ public class DevilsDenCarros implements ModInitializer {
 	public void onInitialize() {
 		BlocosCarros.iniciar();
 		Estrada.DEPOIS.add(new Estacionar());
+		// os veículos parados dos distritos industriais (M4A5, 16/10/2026), depois dos de antes
+		Estrada.DEPOIS.add(new NaIndustria());
 		// o que depende da chave da queda na metrópole (M4A2h-d, 10/10/2026: a chave é do arquivo do mundo, não da semente): os carros
 		// guardados pela semente da rua, do prédio e da cidade (a Frota e o bairro leem a queda: o NoPoste e o NaCalcada; as vagas, a frente
 		// dos prédios e as paleteiras, o desenho dos prédios, que a queda corta) e os planos do avião da cidade recomeçam a cada mundo aberto;

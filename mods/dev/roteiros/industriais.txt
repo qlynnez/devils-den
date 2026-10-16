@@ -1,0 +1,123 @@
+# M4A5, AS PLANTAS INDUSTRIAIS (16/10/2026; o dono, 08/10/2026: "ainda faltam as plantas industriais: um local no mapa com fábricas e
+# estruturas tipicamente industriais. Precisamos mapear essas plantas e seus componentes"; o plano em
+# docs/design/estudos/expansao/industriais.md; o que foi feito em docs/arquitetura/15-a-industria.md). Num mundo NOVO (teste_m4a5): os
+# distritos só nascem nos chunks gerados depois do código. A contagem antes (pela conta, sem gerar terreno), o distrito mais perto do
+# spawn inteiro (de 3/4 e de cima), a portaria e o escritório, cada tipo de planta (de frente para a rua) e os marcos (o galpão de dente
+# de serra, a chaminé, o alto-forno, os tanques na bacia seca, a torre de processo, o flare apagado, os silos, a torre do elevador, o
+# forno deitado, o transformador, a torre de transmissão, o armazém, a caixa d'água), o acesso na rodovia, um segundo distrito e a
+# contagem no fim. O que olhar: o distrito lido de longe como indústria (a serra, a chaminé, os silos, os tanques), nada voando, o chão
+# sem degraus entre os lotes, a cerca aberta só na espinha, o acesso chegando na beira da rodovia sem degrau, os caminhões e a
+# empilhadeira na doca, os carros no estacionamento, sem água, sem fogo, sem letreiro. A cena que o distrito mais perto não tem cai no
+# distrito seguinte (a mensagem diz qual).
+mundo teste_m4a5 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd industria contar 8000 m4a5_antes
+# o distrito inteiro: de 3/4 e de cima
+comando dd industria ir inteira 0 diagonal 150 90
+sincronizar 30000
+esperar 600
+foto m4a5_inteira_diagonal
+comando dd industria ir inteira 0 cima 0 180
+sincronizar 8000
+esperar 300
+foto m4a5_inteira_cima
+comando dd industria ir inteira 0 tras 170 60
+sincronizar 8000
+esperar 300
+foto m4a5_inteira_tras
+# a portaria, o escritório, a caixa d'água e o acesso
+comando dd industria ir portaria 0 frente 30 8
+sincronizar 6000
+esperar 300
+foto m4a5_portaria
+comando dd industria ir escritorio 0 diagonal 30 12
+sincronizar 6000
+esperar 300
+foto m4a5_escritorio
+comando dd industria ir caixa_dagua 0 diagonal 24 6
+sincronizar 6000
+esperar 300
+foto m4a5_caixa_dagua
+comando dd industria ir acesso 0 tras 30 8
+sincronizar 6000
+esperar 300
+foto m4a5_acesso
+# as plantas, de frente para a rua
+comando dd industria ir metalurgica 0 frente 70 35
+sincronizar 8000
+esperar 300
+foto m4a5_metalurgica
+comando dd industria ir galpao 0 diagonal 45 25
+sincronizar 6000
+esperar 300
+foto m4a5_galpao_serra
+comando dd industria ir chamine 0 lado 55 15
+sincronizar 6000
+esperar 300
+foto m4a5_chamine
+comando dd industria ir alto_forno 0 diagonal 50 25
+sincronizar 6000
+esperar 300
+foto m4a5_alto_forno
+comando dd industria ir quimica 0 frente 70 35
+sincronizar 8000
+esperar 300
+foto m4a5_quimica
+comando dd industria ir tanques 0 diagonal 45 20
+sincronizar 6000
+esperar 300
+foto m4a5_tanques
+comando dd industria ir torre 0 lado 30 15
+sincronizar 6000
+esperar 300
+foto m4a5_torre_de_processo
+comando dd industria ir flare 0 diagonal 40 20
+sincronizar 6000
+esperar 300
+foto m4a5_flare
+comando dd industria ir silos 0 frente 70 35
+sincronizar 8000
+esperar 300
+foto m4a5_silos
+comando dd industria ir silos_bateria 0 diagonal 45 25
+sincronizar 6000
+esperar 300
+foto m4a5_bateria_de_silos
+comando dd industria ir elevador 0 lado 40 15
+sincronizar 6000
+esperar 300
+foto m4a5_elevador
+comando dd industria ir forno 0 lado 30 8
+sincronizar 6000
+esperar 300
+foto m4a5_forno_deitado
+comando dd industria ir subestacao 0 frente 55 30
+sincronizar 8000
+esperar 300
+foto m4a5_subestacao
+comando dd industria ir transformador 0 diagonal 14 5
+sincronizar 6000
+esperar 300
+foto m4a5_transformador
+comando dd industria ir torre_de_transmissao 0 diagonal 40 15
+sincronizar 6000
+esperar 300
+foto m4a5_torre_de_transmissao
+comando dd industria ir armazem 0 frente 45 20
+sincronizar 6000
+esperar 300
+foto m4a5_armazem
+# um segundo distrito (o 2º mais perto do spawn) e a contagem no fim
+comando dd ir 0 0 2 0 0
+sincronizar 8000
+esperar 200
+comando dd industria ir inteira 1 diagonal 150 90
+sincronizar 30000
+esperar 600
+foto m4a5_inteira_2
+comando dd industria contar 8000 m4a5_depois

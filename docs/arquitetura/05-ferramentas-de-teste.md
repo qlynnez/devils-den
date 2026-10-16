@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
 atualizado: 16/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar; desde 16/10/2026, IrNaIndustria), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -119,6 +119,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | m4a2h-variedade.txt | a variedade das quedas na metrópole (10/10/2026), num mundo NOVO com o passo `chave queda_em_toda_metropole` (teste_m4a2h_todas, a mesma semente: toda metrópole com a queda; o roteiro para se a chave não valer): a medida das cidades da caixa de 32 km (`/dd metropole quedas 16000 m4a2h_todas caminho`), e duas quedas pelo filtro do "ir", 4 fotos cada (a entrada a 150 para fora da borda, de cima, S de 3/4, a cauda) e o contar 1500: a pela grade do jato largo mais perto da origem e, dali, a pela avenida do jato médio (previstas na conta do relevo em (2.348, 8.635) e (-2.860, 14.275)). Nada fotografado ainda |
 | m4a2h-variedade-b.txt | o mesmo mundo da chave, reaberto, com o passo `chave` de novo: a CONFERÊNCIA DO MUNDO DA CHAVE REABERTO (o log diz "já estava ligada"; a parte a deixou para o jogo); o mergulho do turbo-hélice e a queda mais perto da origem, qualquer (previstas em (4.295, -5.063) e (-2.720, -4.573): o jato regional parado dentro de um prédio, com a câmera do rasgo), 4 fotos cada e o contar 1500. Os dois da variedade cobrem os três jeitos e as quatro famílias. Nada fotografado ainda |
 | m4a4-militares.txt | o M4A4, os VEÍCULOS MILITARES (15/10/2026), num mundo NOVO (teste_m4a4): a vitrine `/dd militar vitrine` (os 5 tipos nos 3 graus de duas bases e os 2 aviões de transporte) e as fotos de cada um, de 3/4, de lado, avariado, destruído e da 2ª base, o helicóptero e o caça de cima e os transportes ([[09-os-carros]], "Os veículos militares"). A base e o bloqueio militares virão na etapa seguinte. Nada fotografado ainda |
+| industriais.txt | o M4A5, os DISTRITOS INDUSTRIAIS (16/10/2026), num mundo NOVO (teste_m4a5): a contagem (`/dd industria contar`) antes e no fim, o distrito mais perto do spawn inteiro (de 3/4, de cima e de trás), a portaria, o escritório, a caixa d'água, o acesso, cada tipo de planta de frente para a rua e os marcos (o galpão de dente de serra, a chaminé, o alto-forno, os tanques, a torre de processo, o flare, os silos, o elevador, o forno, o transformador, a torre de transmissão, o armazém) e um segundo distrito ([[15-a-industria]]). Nada fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -685,6 +686,15 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     motivos dos candidatos recusados no jogo todo, cada pista (a cidade, o meio, o tamanho, o eixo, H, a folga, as medidas do chão,
     o estado, o hangarzinho desabado ou do outro lado, a trilha, os objetos, onde ficaram os tambores, os aviões com o vão no mundo
     debaixo dos apoios nos chunks carregados, as recusas e o tempo), os totais e o custo do chão antes e depois.
+- Os distritos industriais (desde o M4A5, 16/10/2026, em IrNaIndustria; ver [[15-a-industria]]):
+  - `/dd industria ir CENA INDICE VISTA DIST ALT`: a câmera a DIST blocos da coisa (a INDICE-ésima mais perto), ALT acima dela. CENA:
+    inteira (o meio do distrito, olhando ao longo da espinha para a portaria), portaria, acesso (a junção na rodovia), cada tipo de lote
+    (metalurgica, quimica, silos, subestacao, armazem: o meio do lote, de frente para a rua) e cada marco dos desenhos (galpao, chamine,
+    alto_forno, tanques, torre, flare, silos_bateria, elevador, forno, transformador, torre_de_transmissao, escritorio, caixa_dagua).
+    As VISTAS e a procura são as do /dd pista; diz no chat o distrito, o lote, a descrição e o estado;
+  - `/dd industria contar RAIO NOME`: os distritos a até RAIO blocos, pela conta, em `saida/NOME/industria_contagem.json`: as
+    metrópoles da área (as sorteadas e as com distrito), os motivos no jogo todo, os lotes por tipo, os veículos montados (e os sem
+    lugar) e cada distrito (o núcleo, H, a folga, a cerca, o acesso, os lotes com o estado e a entrada).
 
 ### Os cuidados que já estão no código
 - **Teclado e mouse do dono.** A janela do jogo pode roubar o foco. Enquanto o roteiro roda, o

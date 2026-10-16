@@ -135,6 +135,8 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		fez = ObrasDaRotatoria.construir(level, x0, z0, rodovias, colunas) || fez;
 		// as pistas de terra (M4A2g): o chão, o leito, a trilha e a mobília; antes das ruas (a trilha termina na beira da rodovia)
 		fez = ChaoDaPista.construir(level, x0, z0, rodovias) || fez;
+		// os distritos industriais (M4A5, 16/10/2026): o chão, a cerca e as obras; o acesso termina na beira da rodovia, como a trilha
+		fez = com.devilsden.ruinas.industria.ObrasDaIndustria.construir(level, x0, z0, com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel())) || fez;
 		// a queda de avião dentro da metrópole (M4A2h-c): as árvores do canteiro e os postes leem o plano dela (conta pura)
 		List<QuedaNaMetropole.Plano> quedas = ObrasDaQueda.quedas(rodovias, x0, z0);
 		if (colunas != null) {
