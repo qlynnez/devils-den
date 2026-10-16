@@ -812,6 +812,11 @@ etapas seguintes.
 ### Na conta (MilitaresTest, 15/10/2026, M4A4: os veículos militares)
 - A categoria: os 5 tipos são os únicos MILITAR, no fim do enum, fora da rua (o peso 0 em todo lugar da Mistura; 2.001 sorteios de
   cada lugar sem nenhum militar); o `ALCANCE` continua 11 e o da rua, 7.
+- ⛑ 16/10/2026 (a revisão do M4A4): os MUNDOS DE HOJE geram igual. O `osSorteiosDosCarrosDeHojeNaoMudam` tira uma impressão
+  digital dos sorteios da rua (os nomes e a ordem dos tipos de antes, 5.000 sorteios da Mistura e do NoPoste em cada lugar, 20
+  pinturas do `Pinturas.de` de cada tipo da rua em cada lugar) e compara com o número medido no código de ANTES dos militares (o
+  commit 916a433, num teste temporário): deu o mesmo, -6243016872178202943. O `Pinturas.de` com um militar devolve a pintura
+  militar (antes caía na cor de vagão do `daFerrovia`); nenhum sorteio de hoje passa por ali.
 - O helicóptero e o caça: todo canto de cubo e de caixa dentro do raio da ficha (141 e 142 px, abaixo dos 160 da régua), toda
   caixa com 9 px ou mais em cada eixo, a largura e o comprimento da geometria normal iguais aos da ficha, o pé mais baixo em y = 0.
   Os de perfil (o jipe, o caminhão, o blindado): as medidas, as formas dos amassados e o bloco mais alto pelo CarrosTest (o

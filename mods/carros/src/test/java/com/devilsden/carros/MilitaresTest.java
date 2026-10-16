@@ -66,6 +66,60 @@ class MilitaresTest {
 		assertEquals(7, TipoDeCarro.ALCANCE_DA_RUA, "o alcance da rua não mudou");
 	}
 
+	/**
+	 * ⛑ 16/10/2026 (a revisão do M4A4): os MUNDOS DE HOJE geram igual. A impressão digital dos sorteios da rua (os nomes e a ordem dos
+	 * tipos de antes, o Mistura.sortear e o NoPoste.tipo em cada lugar, o Pinturas.de de cada tipo da rua) foi medida duas vezes em
+	 * 16/10/2026, com a mesma conta: no código de ANTES dos militares (o commit 916a433, a base do ramo, num teste temporário) e neste
+	 * ramo; deu o mesmo número. Se ela mudar, algum sorteio dos carros de hoje mudou: os mundos já gerados não batem mais.
+	 */
+	static final long DIGITAL_DA_RUA = -6243016872178202943L;
+
+	@Test
+	void osSorteiosDosCarrosDeHojeNaoMudam() {
+		long h = 1125899906842597L;
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			if (t.militar()) {
+				continue;
+			}
+			h = 31 * h + t.name().hashCode();
+			h = 31 * h + t.categoria.ordinal();
+			h = 31 * h + t.ordinal();
+		}
+		for (Mistura.Lugar l : Mistura.Lugar.values()) {
+			for (int i = 0; i < 5000; i++) {
+				double u = i / 5000.0;
+				TipoDeCarro t = Mistura.sortear(l, u);
+				assertFalse(t.militar(), "a Mistura deu um militar em " + l);
+				h = 31 * h + t.ordinal();
+				if (l == Mistura.Lugar.RODOVIA || l == Mistura.Lugar.AVENIDA || l == Mistura.Lugar.RUA_METROPOLE || l == Mistura.Lugar.RUA_VILA) {
+					TipoDeCarro b = NoPoste.tipo(l, u);
+					assertFalse(b.militar(), "o NoPoste deu um militar em " + l);
+					h = 31 * h + b.ordinal();
+				}
+			}
+		}
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			if (!t.categoria.daRua()) {
+				continue;
+			}
+			for (Mistura.Lugar l : Mistura.Lugar.values()) {
+				for (long s = 0; s < 20; s++) {
+					Pinturas.Pintura p = Pinturas.de(t, l, s * 7919L + 13, (s & 1) == 0, new SplittableRandom(s * 31 + t.ordinal()));
+					h = 31 * h + p.cor();
+					h = 31 * h + p.cor2();
+					h = 31 * h + p.extras();
+				}
+			}
+		}
+		// o militar que passar pelo Pinturas.de sai com a pintura militar (não a cor de vagão)
+		for (TipoDeCarro t : Militares.TIPOS) {
+			int cor = Pinturas.de(t, Mistura.Lugar.RODOVIA, 42, false, new SplittableRandom(t.ordinal())).cor();
+			assertTrue(corMilitar(cor, 0), String.format(Locale.ROOT, "%s pelo Pinturas.de: a cor %06X", t, cor));
+		}
+		System.out.println("[medida] a impressão digital dos sorteios da rua: " + h + "L");
+		assertEquals(DIGITAL_DA_RUA, h, "a impressão digital dos sorteios da rua mudou: os mundos de hoje não geram mais igual");
+	}
+
 	private static JsonObject json(TipoDeCarro t) throws IOException {
 		return JsonParser.parseString(Files.readString(MODELOS.resolve(t.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
 	}

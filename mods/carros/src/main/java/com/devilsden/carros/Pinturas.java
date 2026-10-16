@@ -118,6 +118,11 @@ public final class Pinturas {
 		for (int i = 0; i < chances.length; i++) {
 			chances[i] = t.chance(i);
 		}
+		if (t.militar()) {
+			// ⛑ 16/10/2026 (a revisão do M4A4): o militar que chegar aqui sai com a pintura militar (a "cidade" faz o papel da base), não
+			// com a cor de vagão do daFerrovia. Nenhum sorteio de hoje passa por aqui: a Mistura nunca dá um militar
+			return militar(t, cidade, q);
+		}
 		if (!t.categoria.daRua()) {
 			// os trens e o maquinário (M4A1b): a "cidade" faz o papel da linha (a companhia da locomotiva)
 			return daFerrovia(t, cidade, q);

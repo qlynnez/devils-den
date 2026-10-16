@@ -4,6 +4,8 @@ build/
 out/
 classes/
 run/
+# os logs que os testes dos mods escrevem na pasta do mod (o log4j dos testes)
+mods/*/logs/
 
 # IDEs (o dono não usa, mas não custa)
 .idea/

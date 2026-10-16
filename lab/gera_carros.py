@@ -534,7 +534,7 @@ LASCADO = 0.07
 
 def numero(texto, w, h, rng):
     """O alvo (h x w) do número pintado: os algarismos de 3 x 5 na maior escala inteira que cabe (1 px entre eles), no meio
-    da face; 12% dos pixels lascados (a tinta velha). Os militares (M4A4: "numero:RRGGBB:TEXTO")."""
+    da face; LASCADO (7%) dos pixels lascados (a tinta velha). Os militares (M4A4: "numero:RRGGBB:TEXTO")."""
     alvo = np.zeros((h, w), bool)
     n = len(texto)
     if n == 0:
