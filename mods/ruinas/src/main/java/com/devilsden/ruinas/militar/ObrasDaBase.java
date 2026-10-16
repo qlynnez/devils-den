@@ -143,9 +143,11 @@ public final class ObrasDaBase {
 	}
 
 	private static boolean peca(WorldGenLevel level, BlockPos.MutableBlockPos pos, BloqueiosMilitares.Peca p) {
+		// descendo pelas folhas e troncos (a revisão, 16/10/2026: a copa de uma árvore na beira é "sólida" por cima, e o saco de areia ficava nela)
 		int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, p.x(), p.z()) - 1;
 		BlockState s = level.getBlockState(pos.set(p.x(), topo, p.z()));
-		while (topo > level.getMinBuildHeight() && (s.isAir() || s.canBeReplaced() && s.getFluidState().isEmpty())) {
+		while (topo > level.getMinBuildHeight() && (s.isAir() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
+				|| s.canBeReplaced() && s.getFluidState().isEmpty())) {
 			topo--;
 			s = level.getBlockState(pos.set(p.x(), topo, p.z()));
 		}

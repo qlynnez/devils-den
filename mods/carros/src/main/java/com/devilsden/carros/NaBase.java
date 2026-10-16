@@ -152,9 +152,25 @@ public final class NaBase implements Estrada.DepoisDasRuinas {
 			}
 			if (cabe(c, ocupadas)) {
 				carros.add(c);
+			} else if (v.civil() && v.naRodovia() && tipo != TipoDeCarro.HATCH) {
+				// a revisão (16/10/2026): o carro da fila que encosta no da frente (o caminhão-baú tem 9,5 blocos e a fila anda de 7 em 7;
+				// o NaBaseTest perdia ~13% dos veículos dos bloqueios assim) vira um hatch no mesmo lugar, com o mesmo sorteio
+				Carro menor = Frota.naPista(v.t(), greide, desgaste, sorteioDaFila(v), TipoDeCarro.HATCH, v.s(), v.lado(), v.sentido(), Mistura.Lugar.RODOVIA, null);
+				if (menor != null && cabe(menor, ocupadas)) {
+					carros.add(menor);
+				}
 			}
 		}
 		return List.copyOf(carros);
+	}
+
+	/** O sorteio da pintura do carro civil da fila (o mesmo do sortear: a semente dele; a porta aberta ou faltando do civil). */
+	private static Frota.Sorteio sorteioDaFila(BloqueiosMilitares.Veiculo v) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(v.semente() ^ SAL));
+		r.nextInt(DA_FILA.length);
+		Frota.Sorteio s = Frota.sorteio(r, 0, false);
+		return new Frota.Sorteio(s.cor(), s.cor2(), s.ferrugem(), s.vidro(), s.rodas(), s.portaAberta(), s.portaFaltando(), s.extras(), false, v.giro(),
+				s.semente());
 	}
 
 	/** Os veículos de terra (das bases e dos bloqueios militares) com o meio perto do retângulo (o alcance de um veículo). */

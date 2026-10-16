@@ -136,6 +136,6 @@ class NaBaseTest {
 		System.out.printf(Locale.ROOT, "[medida] %d bloqueios das entradas: %d militares e %d civis postos de %d pedidos; %d carros da Frota nas rodovias"
 				+ " deles, nenhum na reserva; %d rodovias sem reserva%n", bloqueios, militares, civis, pedidos, carrosNaRodovia, semReserva);
 		assertTrue(bloqueios > 3);
-		assertTrue(militares + civis >= pedidos * 0.7, "postos: " + (militares + civis) + " de " + pedidos);
+		assertTrue(militares + civis >= pedidos * 0.85, "postos: " + (militares + civis) + " de " + pedidos);
 	}
 }

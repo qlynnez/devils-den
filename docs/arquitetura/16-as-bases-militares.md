@@ -1,7 +1,7 @@
 ---
 title: As bases militares e os bloqueios militares das rodovias (a 1ª rodada): o sítio, a planta, os desenhos, as obras no chunk, os bloqueios e os veículos
 atualizado: 16/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase), o bloco BlocosMilitares (os sacos de areia, lab/gera_militar.py), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest e NaBaseTest, e o roteiro militares-bases.txt
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase), o bloco BlocosMilitares (os sacos de areia, lab/gera_militar.py), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt
 ---
 
 # As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026)
@@ -75,31 +75,40 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
   0 ou 1 no acesso da base).
 - **Onde não:** num trecho destruído (só o miolo: o carro da fila que cair num pedaço destruído fica sem), na ponte ou no corte fundo (o
   greide a mais de 3 do chão cru), a menos de 30 de outra rodovia (a junção), a 36 de um trilho, a 24 de um posto, numa reserva da
-  sinalização da rodovia, a menos de raio + 40 de uma cidade, nem a 16 do alcance das pistas de terra, das quedas, dos distritos e das
-  bases (os acessos deles chegam na rodovia).
+  sinalização da rodovia, a menos de raio + 40 de uma cidade, nem a 16 do alcance das pistas de terra, das quedas, dos distritos, das
+  bases e dos aeroportos, nem do acesso de um aeroporto (os acessos deles chegam na rodovia ou correm ao lado dela; o do aeroporto entrou
+  na revisão de 16/10/2026).
 - **"Bem menos frequentes" (medido, `BloqueiosMilitaresTest`, os mundos 11 e 22):** 128 nas entradas (de 229 pedidos) e 34 nos acessos
   das bases = 162; a polícia esperada nos dois mundos pela regra dela (1 + raio / 150 por metrópole e o do presídio, com os 94% medidos
   no `BloqueiosTest`, e 17,5% das vilas) é ~1.402: **1 militar para cada 8,7 policiais** (a meta do plano, ~1 para 8). As recusas: a ponte
   ou o corte 450, o destruído 264, o acesso de outro 101, o posto 68, a sinalização 10.
 - **No mundo:** as peças são escritas no fim do `Estrada.place` (`ObrasDaBase.pecas`, depois do mobiliário: a rodovia já está
-  pronta), cada uma no chão firme da própria coluna. As reservas ({estação de, até, lado de, até}) vão para a Frota da rodovia
+  pronta), cada uma no chão firme da própria coluna (descendo pelas folhas e troncos de uma árvore da beira). As reservas ({estação de, até, lado de, até}) vão para a Frota da rodovia
   (`BasesDoMundo.reservas`, somadas às dos bloqueios policiais no `Frota.daEstrada`): o carro sorteado ali é descartado (o sorteio não
-  muda). Os veículos são do mod Carros (`NaBase`).
+  muda); a reserva vai de través até a meia pista + 4,1, cobrindo os ninhos de sacos de areia dos acostamentos (a revisão de 16/10/2026:
+  o Estacionar não apaga os sacos, e o carro largado na beira ficaria atravessado neles). Os veículos são do mod Carros (`NaBase`).
 
 ## Os veículos (NaBase, no mod Carros)
 
 Os da base pela `Militares.montar` (a pintura pela semente da base: os da mesma base combinam), o transporte pela `Militares.transporte`;
 os do bloqueio na rodovia pela pose da Frota (`Frota.naPista`: o chão e a inclinação da pista) e, se militar, refeitos por cima com o
 estado dele; os da fila, os carros comuns (o hatch, o sedã, a picape, a van, o caminhão baú); no acesso da base, o civil pelo
-`NaIndustria.deServico`. Um veículo que encostaria num anterior do mesmo lugar (a Pegada) fica sem. Posto pelo gancho `Estrada.DEPOIS`,
+`NaIndustria.deServico`. Um veículo que encostaria num anterior do mesmo lugar (a Pegada) fica sem; o carro da fila que encostaria no da
+frente (o caminhão baú tem 9,5 blocos e a fila anda de 7 em 7) vira um hatch no mesmo lugar (a revisão de 16/10/2026: antes, ~13% dos
+veículos dos bloqueios se perdiam assim). Posto pelo gancho `Estrada.DEPOIS`,
 depois dos de antes, só onde está livre. **Medido (`NaBaseTest`, o mundo 11 do `ComposicoesTest`):** 179 de 179 veículos das 26 bases
 montados (nenhuma base aérea nesse mundo), nenhum par na mesma coluna; nos 85 bloqueios das entradas, 200 militares e 395 civis postos de
-685 pedidos (87%); 1.685 carros da Frota nas rodovias deles e nenhum em cima de um bloqueio.
+685 pedidos (87%) na 1ª rodada, 200 militares e 426 civis (91%) depois da revisão; 1.685 carros da Frota nas rodovias deles e nenhum em cima de um bloqueio.
+**Medido (`MilitaresSemSobreposicaoTest`, a revisão de 16/10/2026, os mundos 11 e 22 do `ComposicoesTest`):** nas 54 bases e nos 213
+bloqueios, nenhum veículo com a lataria num bloco sólido da obra ou numa peça do bloqueio (fora a barreira, que o Estacionar troca);
+nenhum par de bloqueios encostado; nenhuma peça no alcance ou no acesso de um aeroporto; e o transporte de 4 bases aéreas (40 seções),
+procurado mais longe, sem seção em cima de algo nem fora do núcleo.
 
 ## A prova de que o resto fica igual
 
-- `BasesTest.oRestoSaiIgualComOuSemAsBases`: as pistas de terra, as quedas, os distritos industriais e os postos das rodovias de um mundo
-  saem iguais (172 linhas do retrato) com as bases e os bloqueios militares calculados antes e sem eles: ninguém lê as bases.
+- `BasesTest.oRestoSaiIgualComOuSemAsBases`: os aeroportos, as pistas de terra, as quedas, os distritos industriais, os postos das
+  rodovias e os bloqueios policiais de 6 metrópoles de um mundo saem iguais (328 linhas do retrato desde a revisão de 16/10/2026; eram 172)
+  com as bases e os bloqueios militares calculados antes e sem eles: ninguém lê as bases.
 - `BasesTest.oChaoSoMexeNoAlcanceLongeDasCidades`: fora do alcance, o chão é o natural (o `alvo` devolve o natural); dentro, nenhuma
   coluna mexida a menos de raio + 10 de uma cidade (72.935 colunas conferidas, de 2 em 2).
 - `NaBaseTest`: as rodovias sem bloqueio militar não recebem reserva nenhuma (190 no mundo 11): a Frota delas é a de antes; e o
@@ -122,7 +131,8 @@ frente é o norte), a textura da lona e o modelo saem do `lab/gera_militar.py`.
 
 ## Os testes, as prévias e o roteiro
 
-- `BasesTest`, `BloqueiosMilitaresTest`, `PlantaDaBaseTest` (Ruínas) e `NaBaseTest` (Carros): os números acima.
+- `BasesTest`, `BloqueiosMilitaresTest`, `PlantaDaBaseTest` (Ruínas), `NaBaseTest` e `MilitaresSemSobreposicaoTest` (Carros): os
+  números acima.
 - `PreviaDaBaseTest`: as prévias de cima sem o jogo (uma base de cada porte, o bloqueio do acesso de cada uma e dois das entradas), na
   pasta da variável DEVILSDEN_PREVIAS. Algumas, em `docs/design/fotos/militares/` (16/10/2026).
 - `/dd base ir CENA INDICE VISTA DIST ALT`, `/dd base contar RAIO NOME`, `/dd bloqueio_militar ir INDICE VISTA DIST ALT` e
@@ -135,8 +145,8 @@ frente é o norte), a textura da lona e o modelo saem do `lab/gera_militar.py`.
 - A arrumação das partes é a primeira que cabe (com o começo sorteado): a base não tem ruas internas além da da portaria e às vezes fica
   com pátio vazio demais; o refeitório não coube em ~30% dos batalhões.
 - O hangar usa o galpão da indústria (o telhado de telha): o de chapa curva fica para os blocos novos.
-- O transporte e o caça só nas 3 bases aéreas dos mundos de teste; o `NaBaseTest` não teve nenhuma (o transporte em si é o do
-  `MilitaresTest`).
+- O transporte e o caça só nas bases aéreas: o `NaBaseTest` não teve nenhuma; o `MilitaresSemSobreposicaoTest` confere 4, procuradas
+  mais longe (só a lataria contra a obra; o jogo, nada).
 - O bloqueio na rodovia diagonal desenha os sacos de areia em escada (as peças vão coluna a coluna).
 - Fora desta rodada (o plano, "6. O tamanho e o corte"): o loot "militar" do paiol, o ouriço, a trincheira, o bloqueio na cabeceira das
   pontes e o muro de concreto do batalhão (todos com a cerca dupla de alambrado).

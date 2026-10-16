@@ -987,7 +987,7 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
 ### Na conta (NaBaseTest, 16/10/2026: as bases militares e os bloqueios militares)
 - O `NaBase` (o gancho `Estrada.DEPOIS`) põe os veículos das bases e dos bloqueios militares das rodovias pela API `Militares` (a conta e
   os números em [[16-as-bases-militares]]): no mundo 11 do `ComposicoesTest`, 179 de 179 veículos das 26 bases montados, nenhum par na
-  mesma coluna; nos 85 bloqueios das entradas, 200 militares e 395 civis da fila postos de 685 pedidos; a `Frota.daEstrada` da rodovia
+  mesma coluna; nos 85 bloqueios das entradas, 200 militares e 426 civis da fila postos de 685 pedidos (395 antes da revisão de 16/10/2026, que troca pelo hatch o carro da fila que encostaria no da frente); a `Frota.daEstrada` da rodovia
   descarta o carro sorteado em cima da reserva do bloqueio militar (`BasesDoMundo.reservas`): 1.685 carros conferidos, nenhum em cima.
 
 ### Na conta (NoBloqueioTest, 16/10/2026, o M4A3)

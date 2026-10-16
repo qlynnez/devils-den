@@ -240,7 +240,7 @@ class BasesTest {
 		MundoDaBase sem = MundoDaBase.novo(sal);
 		List<String> a = retrato(com);
 		List<String> b = retrato(sem);
-		System.out.printf(Locale.ROOT, "[medida] o retrato do resto (as pistas, as quedas, os distritos, os postos): %d linhas, iguais com e sem as bases%n",
+		System.out.printf(Locale.ROOT, "[medida] o retrato do resto (os aeroportos, as pistas, as quedas, os distritos, os postos, a polícia): %d linhas, iguais com e sem as bases%n",
 				a.size());
 		assertTrue(a.size() > 50);
 		assertEquals(a, b);
@@ -252,6 +252,8 @@ class BasesTest {
 		for (Povoado m : w.metropoles) {
 			Industrias.Sitio d = ind.industrias().sitio(m);
 			r.add("distrito " + (d == null ? "-" : d.assinatura()));
+			// os aeroportos (a revisão, 16/10/2026: os bloqueios militares agora leem o alcance e o acesso deles)
+			r.add("aeroporto " + w.rodovias.aeroportos().aeroportos().sitio(m));
 			int x0 = m.x() - 2000;
 			int z0 = m.z() - 2000;
 			for (Pistas.Sitio p : w.rodovias.pistas().pistas().sitiosPerto(x0, z0, x0 + 4000, z0 + 4000, 0)) {
@@ -259,6 +261,12 @@ class BasesTest {
 			}
 			for (QuedasDoMundo.Queda q : w.rodovias.quedas().perto(x0, z0, x0 + 4000, z0 + 4000, 0)) {
 				r.add("queda " + java.util.Arrays.toString(q.caixa()));
+			}
+		}
+		// os bloqueios policiais de algumas metrópoles (a planta inteira da cidade: só as 6 primeiras)
+		for (Povoado m : w.metropoles.subList(0, Math.min(6, w.metropoles.size()))) {
+			for (com.devilsden.ruinas.estrada.Bloqueios.Bloqueio b : w.rodovias.bloqueios(m).lista()) {
+				r.add("polícia " + b.x() + "," + b.z() + " " + b.estacao() + " " + b.veiculos());
 			}
 		}
 		for (Sitio s : SITIOS.get(w.sal)) {

@@ -455,7 +455,9 @@ public final class BloqueiosMilitares {
 			boolean civil = f.civis().get(i);
 			veiculos.add(new Veiculo(f.tipos().get(i), f.graus().get(i), q.nextLong(), civil, t, s + d * v[0], d * v[1], d, (float) v[2], 0, 0, 0, 0));
 		}
-		List<double[]> reservas = List.of(new double[] {sDe, sAte, -BORDA - 0.6, BORDA + 0.6});
+		// a reserva cobre também os ninhos de sacos de areia dos acostamentos (até MEIA + 3, a revisão de 16/10/2026): o carro da Frota largado
+		// na beira não fica atravessado neles (o Estacionar não apaga os sacos)
+		List<double[]> reservas = List.of(new double[] {sDe, sAte, -MEIA - 4.1, MEIA + 4.1});
 		double[] meio = ponto(t, s, 0);
 		return new Bloqueio("entrada", c, t, s, List.copyOf(f.pecas()), List.copyOf(veiculos), reservas, (int) Math.floor(meio[0]),
 				(int) Math.floor(meio[1]), (int) Math.floor(ler.altura(t, s)));

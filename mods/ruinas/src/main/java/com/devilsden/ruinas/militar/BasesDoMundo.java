@@ -207,6 +207,9 @@ public final class BasesDoMundo {
 				c.addAll(dasPistas.perto(x0, z0, x1, z1, folga));
 				c.addAll(dasQuedas.perto(x0, z0, x1, z1, folga));
 				c.addAll(dosDistritos.perto(x0, z0, x1, z1, folga));
+				// os aeroportos (a revisão, 16/10/2026: o MilitaresSemSobreposicaoTest achou um bloqueio no acesso de um aeroporto, que entra na
+				// metrópole ao lado das rodovias): o alcance e cada pedaço do acesso, como caixas
+				c.addAll(caixasDosAeroportos(r.aeroportos().aeroportos(), x0, z0, x1, z1, folga));
 				return c;
 			}
 
@@ -224,6 +227,31 @@ public final class BasesDoMundo {
 			Trecho t = trechoDaJuncao(r.povoados(), a);
 			return t == null ? (int) Math.round(r.greide().chaoEm((int) Math.floor(a[2]), (int) Math.floor(a[3]))) : (int) Math.floor(r.greide().altura(t, a[5]));
 		}, leitura);
+	}
+
+	/** As caixas dos aeroportos a até 'folga' do retângulo: o alcance e a caixa de cada pedaço do acesso (a curva até a metrópole). */
+	static List<int[]> caixasDosAeroportos(com.devilsden.ruinas.povoado.Aeroportos aeroportos, int x0, int z0, int x1, int z1, double folga) {
+		List<int[]> c = new ArrayList<>();
+		if (aeroportos == null) {
+			return c;
+		}
+		for (com.devilsden.ruinas.povoado.Aeroportos.Sitio s : aeroportos.sitiosPerto(x0, z0, x1, z1, folga, true)) {
+			c.add(s.alcance());
+			Trecho t = s.acesso();
+			for (int i = 0; i + 1 < t.xs().length; i++) {
+				double ax = t.xs()[i];
+				double az = t.zs()[i];
+				double bx = t.xs()[i + 1];
+				double bz = t.zs()[i + 1];
+				if (Math.max(ax, bx) < x0 - folga - 8 || Math.min(ax, bx) > x1 + folga + 8 || Math.max(az, bz) < z0 - folga - 8
+						|| Math.min(az, bz) > z1 + folga + 8) {
+					continue;
+				}
+				c.add(new int[] {(int) Math.floor(Math.min(ax, bx)) - 6, (int) Math.floor(Math.min(az, bz)) - 6, (int) Math.ceil(Math.max(ax, bx)) + 6,
+						(int) Math.ceil(Math.max(az, bz)) + 6});
+			}
+		}
+		return c;
 	}
 
 	/** Algum trilho a menos de 'folga' do ponto? (os pontos do trecho do trilho) */
