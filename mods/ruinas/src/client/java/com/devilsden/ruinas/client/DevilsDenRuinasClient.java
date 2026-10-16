@@ -33,5 +33,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		ModelLoadingPlugin.register(new ModelosDosTrilhos());
 		// o aeroporto (M4A1d)
 		CamadasDoAeroporto.iniciar();
+		// a polícia e o presídio (M4A3, 15/10/2026): a concertina é recorte, como o alambrado; o cavalete tem os vãos das tábuas
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosDaPolicia.CONCERTINA,
+				com.devilsden.ruinas.BlocosDaPolicia.CAVALETE, com.devilsden.ruinas.BlocosDaPolicia.HOLOFOTE);
 	}
 }

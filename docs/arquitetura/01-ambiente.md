@@ -1,6 +1,6 @@
 ---
 title: O ambiente de desenvolvimento — o que está instalado, onde, e para quê
-atualizado: 08/10/2026
+atualizado: 16/10/2026
 cobre: os Javas, Gradle, o MCP mcmodding e seus bancos, Minecraft, CurseForge, Git, o cofre do Obsidian e as ferramentas do lab/
 ---
 
@@ -117,6 +117,7 @@ Node.js v24.21.0 (com npm 12.0.2), Git 2.54.0, Python 3.14.6, winget e Obsidian.
 | `lab/veiculos/_jato_largo.py` | o gerador do jato largo (M4A2d, 08/10/2026; os tipos `aviao_jl_*`): `--familia` escreve a `FamiliasInternacionais.java` (não o `--familia` do `tipos_java.py`, que é só do jato_medio); `--previa` desenha o avião montado em seis vistas (`--toneis` 3, 4 ou 5, `--ponta`, `--ferrugem 0..5`, `--faixa`, `--cauda`, `--cor`, `--cor2`); `--medir` mede a textura dos PNG do mod, por tipo e por camada | ao mexer no jato largo ([[13-os-avioes]]); o `InternacionalTest` confere |
 | `lab/gera_destrocos.py` | gera os dois blocos miúdos dos destroços dos aviões (M4A2e2, 08/10/2026: a mala e a chapa retorcida, 3 formas e 4 cores cada): as texturas por código, os modelos, os blockstates, os nomes e a tag da picareta (as peças soltas dos aviões são veículos: `lab/veiculos/peca_*.py`, com o desgaste em `lab/veiculos/_peca.py`, pelo `gera_carros.py`) | ao mexer nos miúdos ([[13-os-avioes]]) |
 | `lab/gera_decoracao.py` | gera os JSON da decoração (a 1ª e a 2ª leva, 15/10/2026, o mod devilsden_decoracao): os modelos de cubos dos 85 móveis (o inteiro, o gasto e o tombado; os de dois blocos, a cabeceira e os pés), os blockstates, os modelos de item, o loot, as tags e os nomes; chama antes o `lab/gera_texturas_decoracao.py` (os 60 materiais 16 x 16, cada um com a versão gasta; `--previa` salva a folha ampliada); no fim, confere os estados, os modelos, as texturas e as UV | ao mexer nos móveis ([[14-a-decoracao]]); a prévia é o `lab/previa_blocos.py decoracao_AMBIENTE --mod decoracao` |
+| `lab/gera_policia.py` | gera os blocos da polícia e do presídio (M4A3, 16/10/2026, o mod Ruínas): as texturas 16 x 16 por código, os modelos, os blockstates, os itens, o loot, os nomes e as tags da CONCERTINA, do HOLOFOTE, do CONE, do CAVALETE e da BARREIRA de concreto; no fim, confere os estados, os modelos e as texturas | ao mexer nesses blocos ([[08-cidades-e-estradas]]); a prévia é o `lab/previa_blocos.py bloqueio` |
 | `lab/gera_sons.py` | gera os sons por código (ruído filtrado: vento, rajadas, tremor) e converte para OGG com o ffmpeg | ao criar ou mudar som ([[07-a-atmosfera]]) |
 | `lab/analisa_biomas.py` | mede o tamanho dos biomas como o jogador sente: a cada quantos blocos e segundos o bioma muda andando reto, e quantas manchas se veem da torre | ao mexer no tamanho dos biomas ([[06-o-chao-do-mundo]]) |
 | `lab/mod-teste/` | o mod de teste e molde de todo mod novo | ver [[02-anatomia-de-um-mod]] |

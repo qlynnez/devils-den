@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 11/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+atualizado: 16/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 16/10/2026, IrNaPolicia), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -118,6 +118,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | m4a2h-metropole-b.txt | o mesmo mundo do m4a2h-metropole, reaberto (rode aquele antes): B, a segunda queda mais perto da origem (o `execute positioned 0 90 0`: pelo sorteio, a cidade em (-41.577, 4.059), a ~41,8 km, também a mais perto de A; na conta do relevo, o jato largo pela grade): a entrada de fora (como em A), de cima, S de 3/4 e a rodovia, e o contar 1500. O roteiro do M4A2h ficou em dois porque cada cidade é um lugar longe e a entrada pede a distância 32 (no máximo 2 lugares longe por roteiro; cada um cabe nos 20 minutos do executor com folga: o `IrNaQuedaDaMetropoleTest` confere as esperas e os lugares). Nada fotografado ainda |
 | m4a2h-variedade.txt | a variedade das quedas na metrópole (10/10/2026), num mundo NOVO com o passo `chave queda_em_toda_metropole` (teste_m4a2h_todas, a mesma semente: toda metrópole com a queda; o roteiro para se a chave não valer): a medida das cidades da caixa de 32 km (`/dd metropole quedas 16000 m4a2h_todas caminho`), e duas quedas pelo filtro do "ir", 4 fotos cada (a entrada a 150 para fora da borda, de cima, S de 3/4, a cauda) e o contar 1500: a pela grade do jato largo mais perto da origem e, dali, a pela avenida do jato médio (previstas na conta do relevo em (2.348, 8.635) e (-2.860, 14.275)). Nada fotografado ainda |
 | m4a2h-variedade-b.txt | o mesmo mundo da chave, reaberto, com o passo `chave` de novo: a CONFERÊNCIA DO MUNDO DA CHAVE REABERTO (o log diz "já estava ligada"; a parte a deixou para o jogo); o mergulho do turbo-hélice e a queda mais perto da origem, qualquer (previstas em (4.295, -5.063) e (-2.720, -4.573): o jato regional parado dentro de um prédio, com a câmera do rasgo), 4 fotos cada e o contar 1500. Os dois da variedade cobrem os três jeitos e as quatro famílias. Nada fotografado ainda |
+| m4a3.txt | o M4A3, a polícia e os presídios (16/10/2026), num mundo NOVO (teste_m4a3, a semente 20261003): a contagem primeiro (`/dd presidio contar` e `/dd bloqueio contar`), o presídio 0 da quina, da rua (a portaria), de dentro (o pátio dos veículos com o ônibus de presos) e de cima, o 1 da quina e o 2 pelo fundo (o rombo), os bloqueios 0 a 3 (diagonal, cima, frente, lado) e a delegacia mais perto (a viatura de 45%); a contagem dos bloqueios no fim |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -427,6 +428,19 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     `saida/NOME/rotatoria_contagem.json`: por cidade, a ilha, o anel e a calçada, o centro (o tipo, o estrago, a frente, o
     piso), os objetos por estado, as placas e as faixas das bocas, os carros do anel e os acessos do metrô da praça; e os
     totais (os centros por tipo, as placas, as faixas, os carros, os acessos).
+- A polícia e os presídios (desde o M4A3, 16/10/2026, em IrNaPolicia; ver [[08-cidades-e-estradas]] e [[09-os-carros]]):
+  - `/dd presidio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo presídio mais perto (nas metrópoles a até 9.000 blocos e, sem achar,
+    a até 20.000; faz as plantas que faltam). VISTA: quina (a diagonal da quina da frente, olhando o meio), fora (da rua, olhando a
+    portaria), dentro (no meio do pátio dos veículos, olhando os pavilhões), fundo (atrás do muro do fundo) e cima. ALT acima do piso.
+    O `/dd ir_predio presidio ...` de sempre também acha o tipo;
+  - `/dd presidio contar RAIO NOME`: as metrópoles a até RAIO blocos com e sem presídio, e de cada presídio o lote, a frente, os
+    andares, o estado, os veículos do pátio por tipo e se a cidade tem a queda (`saida/NOME/presidio_contagem.json`);
+  - `/dd bloqueio ir INDICE VISTA DIST ALT`: voa até o INDICE-ésimo bloqueio policial mais perto (nas vilas e metrópoles a até 6.000
+    blocos e, sem achar, a até 16.000). VISTA: frente (ao longo da rua, de quem chega), lado (da calçada), diagonal e cima. O chat diz o
+    arranjo, a via, as peças, os veículos planejados e os que couberam, e se é o da fachada do presídio;
+  - `/dd bloqueio contar RAIO NOME`: os bloqueios das cidades a até RAIO blocos (`saida/NOME/bloqueio_contagem.json`): por bloqueio, a
+    via, o arranjo, as peças (os caídos à parte), as viaturas e a fila no mundo; os totais e as recusas (os motivos dos lugares que não
+    serviram).
 - A queda de avião dentro das metrópoles (desde o M4A2h-a, 10/10/2026, em IrNaQuedaDaMetropole; ver [[08-cidades-e-estradas]], "A
   queda de avião dentro da metrópole"):
   - `/dd metropole quedas RAIO NOME [caminho]`: as metrópoles SORTEADAS para a queda a até RAIO blocos (de 64 a 64.000; a caixa de

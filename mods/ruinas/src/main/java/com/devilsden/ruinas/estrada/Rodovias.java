@@ -124,6 +124,10 @@ public final class Rodovias {
 	 */
 	private final Map<Long, Sinalizacao> sinaisDasCidades = new ConcurrentHashMap<>();
 	private final Map<Long, Sinalizacao> sinaisDasRodovias = new ConcurrentHashMap<>();
+	/** Os bloqueios policiais de cada cidade (M4A3, Bloqueios): à parte da sinalização, que eles leem. */
+	private final Map<Long, Bloqueios> bloqueiosDasCidades = new ConcurrentHashMap<>();
+	/** O M4A3 ligado (o presídio e os bloqueios); desligado só nas provas dos hashes de antes (semM4A3). */
+	private boolean m4a3 = true;
 	private static final int SINAIS = 2000;
 	private final Map<Long, List<Trecho>> porRegiao = new LinkedHashMap<>(256, 0.75F, true) {
 		@Override
@@ -249,6 +253,15 @@ public final class Rodovias {
 	}
 
 	/** As regras da queda de avião dentro das metrópoles deste mundo (M4A2h: a chave "todas" lida do mundo). */
+	/**
+	 * O mundo SEM O M4A3 (o presídio e os bloqueios policiais desligados): só as provas dos hashes de antes (o FrotaSemAQuedaTest, o
+	 * QuedaNaMetropoleTest), que mostram que tirando o M4A3 a conta volta a ser a de antes. Chamar antes de qualquer planta.
+	 */
+	public Rodovias semM4A3() {
+		this.m4a3 = false;
+		return this;
+	}
+
 	public QuedaNaMetropole.Regras regrasDaQueda() {
 		return this.regrasDaQueda;
 	}
@@ -533,7 +546,7 @@ public final class Rodovias {
 		Aeroportos.Sitio sitio = this.aeroportos.aeroportos().sitio(metro);
 		List<Trecho> rodovias = this.rodoviasDaCidade(metro);
 		return this.metropoles.computeIfAbsent(metro.semente(), chave -> PlantaDaMetropole.de(metro, this.povoados, this.greide, rodovias,
-				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda));
+				this.estilosEm.em(metro.x(), metro.z()), sitio, this.regrasDaQueda, this.m4a3));
 	}
 
 	/**
@@ -614,6 +627,77 @@ public final class Rodovias {
 					? Sinalizacao.daMetropole(this.plantaDaMetropole(cidade), this.povoados, this.greide, this.desgaste, perto)
 					: Sinalizacao.daVila(this.planta(cidade), this.povoados, this.greide, this.desgaste, perto);
 		});
+	}
+
+	/**
+	 * Os bloqueios policiais da vila ou da metrópole (M4A3, Bloqueios), feitos uma vez e guardados. A sinalização e a planta são pedidas
+	 * antes, fora do computeIfAbsent (um computeIfAbsent nunca chama outro no mesmo mapa).
+	 */
+	public Bloqueios bloqueios(Povoado cidade) {
+		if (!this.m4a3) {
+			return Bloqueios.NENHUM;
+		}
+		Bloqueios guardados = this.bloqueiosDasCidades.get(cidade.semente());
+		if (guardados != null) {
+			return guardados;
+		}
+		if (this.bloqueiosDasCidades.size() > SINAIS) {
+			this.bloqueiosDasCidades.clear();
+		}
+		Sinalizacao sinal = this.sinalizacao(cidade);
+		Bloqueios novos = cidade.tipo() == Povoados.Tipo.METROPOLE
+				? Bloqueios.daMetropole(this.plantaDaMetropole(cidade), sinal, this.povoados, this.greide, this.desgaste)
+				: Bloqueios.daVila(this.planta(cidade), sinal, this.povoados, this.greide, this.desgaste);
+		Bloqueios antes = this.bloqueiosDasCidades.putIfAbsent(cidade.semente(), novos);
+		return antes != null ? antes : novos;
+	}
+
+	/** Os bloqueios das vilas e metrópoles perto do retângulo (o círculo mais 24) com alguma peça nele. */
+	public List<Bloqueios.Bloqueio> bloqueiosPerto(int x0, int z0, int x1, int z1) {
+		List<Bloqueios.Bloqueio> perto = new ArrayList<>();
+		List<Povoado> cidades = new ArrayList<>(this.vilasPerto(x0, z0, x1, z1, 24));
+		cidades.addAll(this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, 24));
+		for (Povoado c : cidades) {
+			for (Bloqueios.Bloqueio b : this.bloqueios(c).lista()) {
+				boolean dentro = false;
+				for (Sinalizacao.Bloco k : b.blocos()) {
+					dentro |= k.x() >= x0 && k.x() <= x1 && k.z() >= z0 && k.z() <= z1;
+				}
+				if (dentro) {
+					perto.add(b);
+				}
+			}
+		}
+		return perto;
+	}
+
+	/** Os bloqueios das vilas e metrópoles cujo círculo (mais 'folga') encosta no retângulo (o mod Carros: as viaturas; o /dd). */
+	public List<Bloqueios.Bloqueio> bloqueiosDasCidadesPerto(int x0, int z0, int x1, int z1, double folga) {
+		List<Bloqueios.Bloqueio> perto = new ArrayList<>();
+		List<Povoado> cidades = new ArrayList<>(this.vilasPerto(x0, z0, x1, z1, folga));
+		cidades.addAll(this.perto(Povoados.Tipo.METROPOLE, x0, z0, x1, z1, folga));
+		for (Povoado c : cidades) {
+			perto.addAll(this.bloqueios(c).lista());
+		}
+		return perto;
+	}
+
+	/**
+	 * As reservas dos bloqueios no trecho (a rua da cidade dona dele; vazio na rodovia): {estação de, até, lado de, até}, para a Frota
+	 * descartar o carro que encostaria nelas.
+	 */
+	public List<double[]> reservasDosBloqueios(Trecho t) {
+		if (!t.rua() || !this.m4a3) {
+			return List.of();
+		}
+		for (Povoado no : this.povoados.nosPerto(t.a().x(), t.a().z(), 1)) {
+			if ((no.tipo() == Povoados.Tipo.VILA || no.tipo() == Povoados.Tipo.METROPOLE) && no.distancia(t.a().x(), t.a().z()) <= no.raio() + 8) {
+				if (this.sinalizacao(no).temARua(t)) {
+					return this.bloqueios(no).reservas(t);
+				}
+			}
+		}
+		return List.of();
 	}
 
 	/**

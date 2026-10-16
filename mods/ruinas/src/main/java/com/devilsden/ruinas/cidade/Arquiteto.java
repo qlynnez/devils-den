@@ -141,6 +141,7 @@ public final class Arquiteto {
 			case ARMAZEM, PATIO_DE_CARGA, PORTICO, ESTACAO, PLATAFORMA -> PrediosDaFerrovia.desenhar(p.tipo(), w, d, p.andares(), p.estado(),
 					p.semente(), r);
 			case ROTATORIA -> Monumentos.desenhar(Monumentos.centro(p), w, d, p.estado(), r);
+			case PRESIDIO -> PrediosDoPresidio.desenhar(w, d, p.andares(), p.estado(), p.semente(), r);
 			default -> Estabelecimentos.desenhar(p.tipo(), w, d, p.andares(), p.estado(), p.semente(), r);
 		};
 	}
@@ -2414,6 +2415,7 @@ public final class Arquiteto {
 			case FARMACIA, HOSPITAL -> "farmacia";
 			case POSTO -> "posto";
 			case DELEGACIA -> "delegacia";
+			case PRESIDIO -> "presidio";
 			case ESCOLA -> "escola";
 			case SHOPPING, LOJA -> "shopping";
 			case IGREJA -> "igreja";
@@ -2452,6 +2454,7 @@ public final class Arquiteto {
 			case MERCADO -> 3 + (int) (u * 4);
 			case HOSPITAL -> 2 + (int) (andares * (0.3 + 0.4 * u));
 			case DELEGACIA, BOMBEIROS -> 2 + (int) (u * 3);
+			case PRESIDIO -> 3 + (int) (u * 5);
 			case ESCOLA, GALPAO -> 2 + (int) (u * 4);
 			case SHOPPING -> 4 + (int) (u * 7);
 			case ESTACIONAMENTO -> u < 0.3 ? 1 : 0;
@@ -2469,7 +2472,7 @@ public final class Arquiteto {
 	/** O mercado, a conveniência, o posto, o galpão, o estacionamento e os bombeiros guardam também em barris. */
 	static boolean usaBarril(Tipo tipo) {
 		return switch (tipo) {
-			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR, ARMAZEM, PATIO_DE_CARGA -> true;
+			case MERCADO, CONVENIENCIA, POSTO, GALPAO, ESTACIONAMENTO, BOMBEIROS, HANGAR, ARMAZEM, PATIO_DE_CARGA, PRESIDIO -> true;
 			default -> false;
 		};
 	}

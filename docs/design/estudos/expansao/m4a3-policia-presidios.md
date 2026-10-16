@@ -1,6 +1,12 @@
 # M4A3: polícia e presídios (o plano, 15/10/2026)
 
-atualizado: 15/10/2026
+atualizado: 16/10/2026
+
+**Situação (16/10/2026): feito, para o dono revisar.** O que mudou do plano, na feitura: as grades do ônibus são poucas (duas barras e a
+travessa por janela: a textura de 512 não cabia mais); a barreira de concreto só na avenida (na rua os dois lados são de quem chega); a
+terceira viatura só na avenida; o rombo deixa o entulho por dentro do lote (fora dele é a rua, que o desenho não toca); o semiaberto tem
+o alambrado simples, não o duplo; o comboio na rodovia ficou no corte (6, item 1). Os comandos novos são `/dd presidio ir|contar` e
+`/dd bloqueio ir|contar` (o `IrNaPolicia`); o roteiro é `mods/dev/roteiros/m4a3.txt`. Como funciona hoje: docs/arquitetura/08 e 09.
 
 **O pedido do dono** (08/10/2026): "Prisões e presídios: incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como
 viaturas fazendo bloqueios." Tudo o mais aqui é **proposta do agente**. Caminhos: `R/` é `mods/ruinas/src/main/java/com/devilsden/ruinas/`,

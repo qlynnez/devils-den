@@ -301,6 +301,29 @@ public final class Pinturas {
 	}
 
 	/**
+	 * O ÔNIBUS DE PRESOS (M4A3, 15/10/2026; o pedido do dono: "incluir o ônibus dos presidiários"): o branco ou o cinza claro, com a faixa na
+	 * cor escura da farda da polícia da cidade ('cidade': a semente dela), sem palavra; as GRADES sempre (o acessório da chance 0, como o
+	 * braço de parada do escolar), os espelhos pela chance da ficha e o ar em 30%.
+	 */
+	public static Pintura presidio(TipoDeCarro t, long cidade, SplittableRandom q) {
+		int[] f = farda(cidade, true, false);
+		int faixa = luz(f[0]) < luz(f[1]) ? f[0] : f[1];
+		int extras = t.bit("grades");
+		if (q.nextDouble() < 0.3) {
+			extras |= t.bit("ar");
+		}
+		if (q.nextDouble() < t.chance(Integer.numberOfTrailingZeros(Math.max(1, t.bit("espelho_e"))))) {
+			extras |= t.bit("espelho_e") | t.bit("espelho_d");
+		}
+		return new Pintura(tom(q.nextBoolean() ? 0xD8D6CE : 0xB4B6B4, q), faixa, extras);
+	}
+
+	/** A luz de uma cor (0 a 255): a escura da farda é a faixa do ônibus de presos. */
+	private static double luz(int cor) {
+		return 0.3 * ((cor >> 16) & 255) + 0.59 * ((cor >> 8) & 255) + 0.11 * (cor & 255);
+	}
+
+	/**
 	 * Uma cor comum, num tom: os pesos da Frota.PALETA, com o branco multiplicado por 'branco' (os veículos de
 	 * trabalho) e o vermelho e o azul por 'vivos' (a moto).
 	 */

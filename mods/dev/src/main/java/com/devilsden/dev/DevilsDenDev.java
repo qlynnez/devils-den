@@ -31,6 +31,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosPostes.registrar(dispatcher));
 		// a rotatória do centro da metrópole (07/10/2026): /dd metropole ir e contar
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaRotatoria.registrar(dispatcher));
+		// a polícia e os presídios (M4A3, 16/10/2026): /dd presidio ir|contar e /dd bloqueio ir|contar
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaPolicia.registrar(dispatcher));
 		// a vitrine dos aviões (M4A2a, 08/10/2026): /dd aviao vitrine e ir
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> VitrineDosAvioes.registrar(dispatcher));
 		// os aviões nos aeroportos (M4A2e2, 08/10/2026): /dd aviao ir CENA e contar

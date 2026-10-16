@@ -104,5 +104,10 @@
   "block.devilsden_ruinas.conteiner": "Contêiner",
   "block.devilsden_ruinas.letreiro_estacao": "Letreiro de Estação",
   "block.devilsden_ruinas.relogio": "Relógio Parado",
-  "block.devilsden_ruinas.pallet": "Pallet"
+  "block.devilsden_ruinas.pallet": "Pallet",
+  "block.devilsden_ruinas.concertina": "Concertina",
+  "block.devilsden_ruinas.holofote": "Holofote Apagado",
+  "block.devilsden_ruinas.cone": "Cone de Trânsito",
+  "block.devilsden_ruinas.cavalete": "Cavalete de Bloqueio",
+  "block.devilsden_ruinas.barreira_de_concreto": "Barreira de Concreto"
 }

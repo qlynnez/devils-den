@@ -74,6 +74,7 @@ final class Estabelecimentos {
 			case POSTO, MERCADO, SHOPPING, CONVENIENCIA -> sorteio < 0.5 ? Estilo.REBOCO : Estilo.CONCRETO;
 			case GALPAO -> Estilo.CONCRETO;
 			case DELEGACIA, BOMBEIROS -> sorteio < 0.5 ? Estilo.REBOCO : sorteio < 0.8 ? Estilo.CONCRETO : Estilo.TIJOLO;
+			case PRESIDIO -> sorteio < 0.7 ? Estilo.CONCRETO : Estilo.REBOCO;
 			case ESCOLA -> sorteio < 0.4 ? Estilo.TIJOLO : sorteio < 0.85 ? Estilo.REBOCO : Estilo.CONCRETO;
 			case FARMACIA -> daVila == Estilo.MADEIRA || sorteio < 0.6 ? Estilo.REBOCO : daVila;
 			default -> daVila;
@@ -1430,7 +1431,7 @@ final class Estabelecimentos {
 	}
 
 	/** O mastro (o poste) com a bandeira rasgada no alto, para o lado 'rumo'; às vezes o vento levou a bandeira. */
-	private static void mastro(Volume v, int x, int z, int altura, int rumo, SplittableRandom r) {
+	static void mastro(Volume v, int x, int z, int altura, int rumo, SplittableRandom r) {
 		for (int y = 1; y <= altura; y++) {
 			v.por(x, y, z, Peca.POSTE);
 		}
@@ -1443,7 +1444,7 @@ final class Estabelecimentos {
 	}
 
 	/** O piso da quadra com as faixas (a borda e o meio) e as traves nas pontas do lado comprido. */
-	private static void quadra(Volume v, int x0, int z0, int x1, int z1) {
+	static void quadra(Volume v, int x0, int z0, int x1, int z1) {
 		boolean emX = x1 - x0 >= z1 - z0;
 		for (int x = x0; x <= x1; x++) {
 			for (int z = z0; z <= z1; z++) {
@@ -1494,7 +1495,7 @@ final class Estabelecimentos {
 	}
 
 	/** O alambrado em volta do retângulo, com os postes a cada 5 e a abertura (de a0 a a1) no lado de z0. */
-	private static void cercaDeAlambrado(Volume v, int x0, int z0, int x1, int z1, int altura, int a0, int a1, SplittableRandom r) {
+	static void cercaDeAlambrado(Volume v, int x0, int z0, int x1, int z1, int altura, int a0, int a1, SplittableRandom r) {
 		for (int x = x0; x <= x1; x++) {
 			for (int z = z0; z <= z1; z++) {
 				boolean borda = x == x0 || x == x1 || z == z0 || z == z1;
@@ -1556,7 +1557,7 @@ final class Estabelecimentos {
 	}
 
 	/** Espalha 'quantos' montes da peça (de 1 até 'pilha' de altura) no retângulo, em cima de chão e longe das escadas. */
-	private static void espalhar(Volume v, Peca peca, int quantos, int x0, int z0, int x1, int z1, int pilha, SplittableRandom r) {
+	static void espalhar(Volume v, Peca peca, int quantos, int x0, int z0, int x1, int z1, int pilha, SplittableRandom r) {
 		if (x1 < x0 || z1 < z0) {
 			return;
 		}

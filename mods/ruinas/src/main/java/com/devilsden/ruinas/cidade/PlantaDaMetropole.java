@@ -97,6 +97,16 @@ public final class PlantaDaMetropole implements Planta {
 	private Rotatoria rotatoria;
 	/** A queda de avião dentro da metrópole (M4A2h, o passo 6): o plano da sorteada (com o sem lugar), ou null (as outras 19 de cada 20). */
 	private QuedaNaMetropole.Plano queda;
+	/** Os quarteirões inteiros que sobraram livres (o passo 4: o presídio escolhe entre os de fora). */
+	private List<Quadra> sobras = List.of();
+	/** O presídio da metrópole (M4A3, o passo 4c), ou null: a metrópole sem presídio. */
+	private Predio presidio;
+	/** O sal do dado do presídio (M4A3, 15/10/2026): um canal só dele (1700 "tem", 1701 qual quarteirão, 1702 os andares). */
+	public static final long SAL_PRESIDIO = 0x0E7A_9E51_D10A_1700L;
+	/** A chance de uma metrópole ter o presídio (proposta do agente). */
+	public static final double CHANCE_DO_PRESIDIO = 0.5;
+	/** O presídio fica no anel de fora: o meio do quarteirão acima desta fração do raio. */
+	public static final double ANEL_DO_PRESIDIO = 0.6;
 
 	private PlantaDaMetropole(Povoado metropole) {
 		this.metropole = metropole;
@@ -147,6 +157,15 @@ public final class PlantaDaMetropole implements Planta {
 	 */
 	public static PlantaDaMetropole de(Povoado metro, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos, Sitio sitio,
 			QuedaNaMetropole.Regras regras) {
+		return de(metro, povoados, greide, rodovias, pesos, sitio, regras, true);
+	}
+
+	/**
+	 * A planta com o presídio ligado ou desligado ('comPresidio' false: só a prova do limite da mudança, PresidioNaMetropoleTest: a planta
+	 * com o presídio é a de antes, menos os lotes do quarteirão dele, mais o PRESIDIO).
+	 */
+	public static PlantaDaMetropole de(Povoado metro, Povoados povoados, Greide greide, List<Trecho> rodovias, double[] pesos, Sitio sitio,
+			QuedaNaMetropole.Regras regras, boolean comPresidio) {
 		PlantaDaMetropole planta = new PlantaDaMetropole(metro);
 		long sm = metro.semente();
 		int cx = metro.x();
@@ -277,6 +296,11 @@ public final class PlantaDaMetropole implements Planta {
 		planta.rotatoria.mobiliar(povoados, planta.reservas);
 		for (int k = 0; k < planta.ruas.size(); k++) {
 			planta.lotes(povoados, planta.ruas.get(k), q, altura, rodovias, perto, estadoDaCidade, pesos);
+		}
+		// 4c. o presídio (M4A3, 15/10/2026): em metade das metrópoles (o dado com o sal próprio, num canal só dele), um quarteirão livre do
+		// anel de fora; os lotes que caíram nele saem e entra o PRESIDIO. Sem o presídio, nada aqui muda; a queda (o passo 6) já o vê
+		if (comPresidio) {
+			planta.presidio(povoados, estadoDaCidade);
 		}
 
 		// 5. as explosões: mais e mais altas que as da vila
@@ -656,6 +680,7 @@ public final class PlantaDaMetropole implements Planta {
 			}
 		}
 		livres.sort(Comparator.comparingDouble(Quadra::distanciaAoCentro));
+		this.sobras = livres;
 		int quantos = Math.min(livres.size(), 6 + this.metropole.raio() / 60);
 		Tipo[] ordem = {Tipo.TORRE, Tipo.TORRE, Tipo.TORRE, Tipo.SHOPPING, Tipo.HOSPITAL, Tipo.PARQUE, Tipo.IGREJA, Tipo.MERCADO, Tipo.ESCOLA,
 				Tipo.ESTACIONAMENTO, Tipo.DELEGACIA, Tipo.BOMBEIROS, Tipo.GALPAO, Tipo.GALPAO, Tipo.ESCOLA, Tipo.PARQUE, Tipo.SHOPPING,
@@ -693,6 +718,69 @@ public final class PlantaDaMetropole implements Planta {
 			}
 			this.predios.add(new Predio(tipo, qd.r()[0], qd.r()[1], qd.r()[2], qd.r()[3], andares, qd.piso(), estilo, qd.frente(), estado, semente));
 		}
+	}
+
+	// ------------------------------------------------------------------------------------------- o presídio (M4A3)
+	/** O dado do presídio da metrópole no canal (1700 "tem", 1701 qual quarteirão, 1702 os andares). */
+	static double dadoDoPresidio(Povoados povoados, Povoado m, long canal) {
+		return povoados.dado(Povoados.mistura(m.semente() ^ SAL_PRESIDIO), canal, 0);
+	}
+
+	/** A metrópole tem o presídio pelo dado (o lugar ainda pode faltar: presidio() diz o que ficou). */
+	public static boolean temPresidio(Povoados povoados, Povoado m) {
+		return m.tipo() == Povoados.Tipo.METROPOLE && dadoDoPresidio(povoados, m, 1700) < CHANCE_DO_PRESIDIO;
+	}
+
+	/** O presídio da metrópole (M4A3), ou null. A ficha da lista (a queda pode tê-la trocado no degradê). */
+	public Predio presidio() {
+		if (this.presidio == null) {
+			return null;
+		}
+		for (Predio p : this.predios) {
+			if (p.tipo() == Tipo.PRESIDIO) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * O passo 4c: entre os quarteirões que sobraram livres, os do anel de fora (o meio a mais de ANEL_DO_PRESIDIO do raio) em que o desenho
+	 * cabe (PrediosDoPresidio.cabe) e que não encostam num acesso do metrô; um deles pelo dado 1701. Os lotes dentro dele saem.
+	 */
+	private void presidio(Povoados povoados, double estadoDaCidade) {
+		if (!temPresidio(povoados, this.metropole)) {
+			return;
+		}
+		List<Quadra> candidatas = new ArrayList<>();
+		for (Quadra qd : this.sobras) {
+			int[] r = qd.r();
+			boolean deLado = qd.frente() == Frente.LESTE || qd.frente() == Frente.OESTE;
+			int w = deLado ? r[3] - r[1] + 1 : r[2] - r[0] + 1;
+			int d = deLado ? r[2] - r[0] + 1 : r[3] - r[1] + 1;
+			if (qd.distanciaAoCentro() < ANEL_DO_PRESIDIO * this.metropole.raio() || !PrediosDoPresidio.cabe(w, d)) {
+				continue;
+			}
+			boolean reservado = false;
+			for (int[] q : this.reservas) {
+				reservado |= r[2] + 1 >= q[0] && r[0] - 1 <= q[2] && r[3] + 1 >= q[1] && r[1] - 1 <= q[3];
+			}
+			if (!reservado) {
+				candidatas.add(qd);
+			}
+		}
+		if (candidatas.isEmpty()) {
+			return;
+		}
+		Quadra qd = candidatas.get(Math.min(candidatas.size() - 1, (int) (dadoDoPresidio(povoados, this.metropole, 1701) * candidatas.size())));
+		int[] r = qd.r();
+		this.predios.removeIf(p -> p.tipo() != Tipo.ROTATORIA && p.encosta(r[0], r[1], r[2], r[3], 0));
+		long semente = Povoados.mistura(this.metropole.semente() ^ SAL_PRESIDIO ^ (r[0] * 31L + r[1] * 131L));
+		int andares = dadoDoPresidio(povoados, this.metropole, 1702) < 0.4 ? 3 : 2;
+		Estilo estilo = Estabelecimentos.estilo(Tipo.PRESIDIO, Estilo.CONCRETO, povoados.dado(semente, 9, 311));
+		this.presidio = new Predio(Tipo.PRESIDIO, r[0], r[1], r[2], r[3], andares, qd.piso(), estilo, qd.frente(),
+				estado(povoados, semente, estadoDaCidade), semente);
+		this.predios.add(this.presidio);
 	}
 
 	/** A rua que passa ao longo da linha (x, se norteSul; senão, z) cobrindo o ponto 'meio' da outra coordenada. */

@@ -65,6 +65,8 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 		List<Carro> carros = new ArrayList<>(Frota.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os do anel da rotatória do centro da metrópole e o que bateu na ilha (07/10/2026)
 		carros.addAll(NaRotatoria.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		// as viaturas e a fila dos bloqueios policiais (M4A3): passam pelo filtro único da queda, como os outros
+		carros.addAll(NoBloqueio.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// as paleteiras (o ajuste do M4A1): as dos terminais de carga e, no laço dos prédios, as dos mercados
 		List<Paleteiras.Paleteira> paleteiras = new ArrayList<>(Paleteiras.dosTerminaisPerto(rodovias, x0, z0, x0 + 15, z0 + 15));
 		// os dos estacionamentos e dos postos que encostam no chunk (o carro não passa da cerca do lote)
@@ -76,6 +78,15 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				// o veículo na frente do prédio (a viatura na delegacia...): no meio-fio, a até 12 blocos da fachada
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
 					carros.addAll(NaFrente.doPredio(rodovias, p));
+				}
+				// o ônibus de presos e as viaturas no pátio do presídio (M4A3)
+				if (p.tipo() == Predio.Tipo.PRESIDIO && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
+					for (Carro c : NoPresidio.doPredio(rodovias, p, () -> rodovias.volume(p, planta.explosoes()))) {
+						int a = TipoDeCarro.ALCANCE_DA_RUA;
+						if (c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1) {
+							carros.add(c);
+						}
+					}
 				}
 				if (p.tipo() == Predio.Tipo.MERCADO && p.encosta(x0, z0, x0 + 15, z0 + 15, 4)) {
 					paleteiras.addAll(Paleteiras.doMercadoPerto(p, () -> rodovias.volume(p, planta.explosoes()), x0, z0, x0 + 15, z0 + 15));

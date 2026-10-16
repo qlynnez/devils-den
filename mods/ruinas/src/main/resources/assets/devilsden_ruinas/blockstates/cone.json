@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "caido=false,facing=north": {
+      "model": "devilsden_ruinas:block/cone"
+    },
+    "caido=true,facing=north": {
+      "model": "devilsden_ruinas:block/cone_caido"
+    },
+    "caido=false,facing=east": {
+      "model": "devilsden_ruinas:block/cone",
+      "y": 90
+    },
+    "caido=true,facing=east": {
+      "model": "devilsden_ruinas:block/cone_caido",
+      "y": 90
+    },
+    "caido=false,facing=south": {
+      "model": "devilsden_ruinas:block/cone",
+      "y": 180
+    },
+    "caido=true,facing=south": {
+      "model": "devilsden_ruinas:block/cone_caido",
+      "y": 180
+    },
+    "caido=false,facing=west": {
+      "model": "devilsden_ruinas:block/cone",
+      "y": 270
+    },
+    "caido=true,facing=west": {
+      "model": "devilsden_ruinas:block/cone_caido",
+      "y": 270
+    }
+  }
+}

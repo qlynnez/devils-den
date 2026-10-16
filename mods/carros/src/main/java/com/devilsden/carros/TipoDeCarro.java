@@ -61,7 +61,7 @@ public enum TipoDeCarro {
 	ONIBUS(new Ficha(Categoria.ONIBUS, 176, 40).abertura(1.3F).eixos(-50, 46).massa(11.0F).portasADireita().portasDobraveis().afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 6}, {6, 8}, {3, 6}, {3, 6}, {0, 0}, {1, 6}, {9, 11}})
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
-			.extras(new String[] {"ar", "braco_parada", "espelho_d", "espelho_e"}, new double[] {0.6, 0, 0.7, 0.75}, 0)
+			.extras(new String[] {"ar", "braco_parada", "espelho_d", "espelho_e", "grades"}, new double[] {0.6, 0, 0.7, 0.75, 0}, 0)
 			.perfil(new int[][] {{-88, 88, 46}, {-30, 14, 50, 0}})),
 	CAMINHAO_BAU(new Ficha(Categoria.CAMINHAO, 152, 40).abertura(-1.9F, true).eixos(-62, 46).massa(10.0F).semRodas(5).afunda(0)
 			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {10, 25}})

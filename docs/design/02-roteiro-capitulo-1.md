@@ -416,6 +416,14 @@ As animações (antes previstas no M4b) vão para o fim: são as mais trabalhosa
 ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
 1. **M4A3 — Polícia e presídios:** as prisões e os presídios, o ônibus dos presidiários e mais polícia nas ruas, com viaturas
    fazendo bloqueios.
+   Situação (16/10/2026): **feito, para o dono revisar** (o plano em `docs/design/estudos/expansao/m4a3-policia-presidios.md`; tudo além do pedido é
+   proposta do agente): o PRESÍDIO num quarteirão do anel de fora de ~50% das metrópoles (a muralha com a concertina ou o semiaberto, as
+   guaritas com o holofote apagado, a portaria com a eclusa, a administração, os pavilhões das celas, o pátio do banho de sol, o pátio dos
+   veículos, o rombo da fuga); o ÔNIBUS DE PRESOS (branco com a faixa da farda e as grades) no pátio de ~60% dos presídios e em 8% das
+   delegacias; os BLOQUEIOS POLICIAIS (2 ou 3 viaturas atravessadas, os cones, os cavaletes, a barreira, a fila de carros) nas ruas e
+   avenidas das metrópoles (1 + raio / 150, mais um na fachada do presídio) e em 25% das vilas; a viatura na delegacia de 25% para 45%;
+   as celas mobiliadas (a cama e a privada). [[../arquitetura/08-cidades-e-estradas]] e [[../arquitetura/09-os-carros]]. Falta rodar o
+   roteiro `m4a3` num mundo novo e as fotos. O comboio na rodovia ficou no corte (o plano, 6).
 2. **M4A4 — As forças militares:** as bases militares e os veículos (jipes, helicópteros, aviões militares, caminhões militares);
    os bloqueios militares bem menos frequentes que os da polícia, nas rodovias, em pontos específicos.
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os

@@ -88,6 +88,10 @@
     "devilsden_ruinas:placa_do_metro",
     "devilsden_ruinas:conteiner",
     "devilsden_ruinas:letreiro_estacao",
-    "devilsden_ruinas:relogio"
+    "devilsden_ruinas:relogio",
+    "devilsden_ruinas:concertina",
+    "devilsden_ruinas:holofote",
+    "devilsden_ruinas:cone",
+    "devilsden_ruinas:barreira_de_concreto"
   ]
 }
