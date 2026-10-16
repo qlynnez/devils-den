@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -450,6 +450,18 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    rodovia; os bloqueios militares na entrada das metrópoles e no acesso de cada base, ~1 para cada 8 da polícia (as barreiras, os
    sacos de areia, os veículos atravessados, a fila de carros civis antes) ([[../arquitetura/16-as-bases-militares]]). Vistos só nas
    prévias da conta; falta rodar o roteiro `militares-bases` no jogo e as fotos.
+   Situação (17/10/2026): a **2ª rodada**, pelas ressalvas do dono depois da corrida ([[01-capitulo-1-ambientacao]], "As ressalvas do
+   dono depois da corrida"), feita na conta, para o dono revisar: a **base aérea** mais comum (a metrópole sorteada tenta a base aérea
+   primeiro: ~1/3 das bases no relevo dos testes, em qualquer metrópole) e mais marcante (a pista de ~210, a pista de taxiamento, a
+   linha de voo com os caças em fila, alguns destruídos, os hangares de chapa em arco com o caça dentro, a torre de controle, os
+   helicópteros no pátio e no heliponto, o avião de transporte); o **acampamento** dos soldados (as barracas de lona verde ou areia,
+   rasgadas, com as varas, os catres, a mesa dobrável, as caixas, os galões, o varal e o lixo; o ninho de metralhadora vazio) ao lado de
+   ~85% dos bloqueios das entradas e de ~2/3 dos dos acessos das bases, e dentro de toda base; a **roda solta** sempre deitada (a ressalva 4,
+   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Revisada em 17/10/2026 (o acampamento do
+   acesso da base cortado na divisa do chunk, o terreno reservado e o talude da ferrovia; a prova de que a Frota e as peças das rodovias
+   saem iguais ao main de antes: [[../arquitetura/16-as-bases-militares]], "A revisão da 2ª rodada"). Vistos só nas prévias da conta;
+   falta rodar os roteiros `militares-bases` (num mundo novo, a base aérea e o bloqueio com o acampamento) e `pecas-soltas` (as câmeras
+   mais perto).
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
    Situação (16/10/2026): a **1ª rodada** feita na conta, para o dono revisar (o M4A5, nome do agente; o mapa das plantas no plano

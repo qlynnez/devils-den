@@ -121,7 +121,9 @@ Comece aqui:
 - **As bases militares e os bloqueios militares das rodovias (a 1ª rodada) feitos na conta em 16/10/2026**: ~15% das metrópoles com
   base (o posto, o batalhão e a base aérea), os bloqueios nas entradas das metrópoles e nos acessos das bases (1 para cada ~8,7 da
   polícia), os sacos de areia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `militares-bases.txt`). Ver
-  [[16-as-bases-militares]].
+  [[16-as-bases-militares]]. **A 2ª rodada (17/10/2026, as ressalvas do dono):** a base aérea em ~1/3 das bases, com a pista maior, os
+  caças em fila, os hangares com o caça, a torre de controle e os helicópteros; o acampamento dos soldados (as barracas de lona, o ninho
+  de metralhadora vazio, a mesa, as caixas, os galões, o varal) nos bloqueios e nas bases; a roda solta sempre deitada ([[09-os-carros]]).
 - **O presídio fora da cidade (a ressalva 1 do dono de 17/10/2026) feito na conta em 17/10/2026**: o presídio saiu do quarteirão da
   metrópole (a planta dela voltou à de antes do M4A3) e fica na franja da cidade, com a cerca de fora, a faixa de segurança, a esplanada
   com o bloqueio policial e o acesso próprio até a rodovia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `m4a3.txt`, num

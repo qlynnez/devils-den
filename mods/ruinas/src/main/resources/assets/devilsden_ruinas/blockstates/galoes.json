@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devilsden_ruinas:block/galoes"
+    },
+    "facing=east": {
+      "model": "devilsden_ruinas:block/galoes",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devilsden_ruinas:block/galoes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devilsden_ruinas:block/galoes",
+      "y": 270
+    }
+  }
+}

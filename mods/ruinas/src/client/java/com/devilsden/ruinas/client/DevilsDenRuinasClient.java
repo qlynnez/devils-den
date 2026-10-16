@@ -36,5 +36,8 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 		// a polícia e o presídio (M4A3, 15/10/2026): a concertina é recorte, como o alambrado; o cavalete tem os vãos das tábuas
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosDaPolicia.CONCERTINA,
 				com.devilsden.ruinas.BlocosDaPolicia.CAVALETE, com.devilsden.ruinas.BlocosDaPolicia.HOLOFOTE);
+		// o acampamento dos soldados (17/10/2026): a lona rasgada tem os furos e o pano do varal a barra desfiada
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.devilsden.ruinas.BlocosMilitares.LONA_VERDE,
+				com.devilsden.ruinas.BlocosMilitares.LONA_AREIA, com.devilsden.ruinas.BlocosMilitares.VARAL);
 	}
 }

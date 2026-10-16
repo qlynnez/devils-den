@@ -57,6 +57,7 @@ class MilitaresSemSobreposicaoTest {
 		int carros = 0;
 		int naObra = 0;
 		int naPeca = 0;
+		int acampamentos = 0;
 		for (long sal : SAIS) {
 			Rodovias r = ComposicoesTest.mundo(sal);
 			BasesDoMundo mundo = BasesDoMundo.de(r);
@@ -95,6 +96,7 @@ class MilitaresSemSobreposicaoTest {
 				for (BloqueiosMilitares.Peca q : b.pecas()) {
 					pecas.put(chave(q.x(), q.z()), q.m());
 				}
+				acampamentos += b.acampamentos().size();
 				for (Carro c : NaBase.sortear(b, r.greide(), r.desgaste())) {
 					carros++;
 					for (Pegada.Celula cel : Pegada.celulas(c)) {
@@ -104,15 +106,30 @@ class MilitaresSemSobreposicaoTest {
 							System.out.printf(Locale.ROOT, "[achado] %s em %s (%d %d) do bloqueio %s %d,%d%n", c.tipo(), mat, cel.x(), cel.z(), b.onde(), b.x(), b.z());
 							break;
 						}
+						// o acampamento ao lado da via (17/10/2026): nenhuma célula do veículo na coluna de uma barraca, do ninho ou do varal
+						boolean noAcampamento = false;
+						for (Colocada a : b.acampamentos()) {
+							int[] ret = a.retangulo();
+							if (cel.x() >= ret[0] && cel.x() <= ret[2] && cel.z() >= ret[1] && cel.z() <= ret[3]) {
+								int[] uv = a.local(cel.x(), cel.z());
+								noAcampamento |= a.obra().coluna(uv[0], uv[1]) != null;
+							}
+						}
+						if (noAcampamento) {
+							naPeca++;
+							System.out.printf(Locale.ROOT, "[achado] %s no acampamento (%d %d) do bloqueio %s %d,%d%n", c.tipo(), cel.x(), cel.z(), b.onde(), b.x(),
+									b.z());
+							break;
+						}
 					}
 				}
 			}
 		}
-		System.out.printf(Locale.ROOT, "[medida] %d bases, %d bloqueios, %d veículos: %d dentro da obra, %d dentro de uma peça%n", bases, bloqueios, carros,
-				naObra, naPeca);
-		assertTrue(bases > 3 && bloqueios > 5);
+		System.out.printf(Locale.ROOT, "[medida] %d bases, %d bloqueios (%d acampamentos), %d veículos: %d dentro da obra, %d dentro de uma peça ou do"
+				+ " acampamento%n", bases, bloqueios, acampamentos, carros, naObra, naPeca);
+		assertTrue(bases > 3 && bloqueios > 5 && acampamentos > 5);
 		assertEquals(0, naObra, "veículo dentro da obra");
-		assertEquals(0, naPeca, "veículo dentro de uma peça do bloqueio");
+		assertEquals(0, naPeca, "veículo dentro de uma peça do bloqueio ou do acampamento");
 	}
 
 	@Test
@@ -185,7 +202,7 @@ class MilitaresSemSobreposicaoTest {
 		for (int cx = 0; cx < 64 && aereas < 4; cx++) {
 			for (int cz = 0; cz < 64 && aereas < 4; cz++) {
 				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
-				if (m == null || m.raio() < com.devilsden.ruinas.militar.Bases.RAIO_DA_BASE_AEREA) {
+				if (m == null) {
 					continue;
 				}
 				PlantaDaBase p = mundo.planta(m);

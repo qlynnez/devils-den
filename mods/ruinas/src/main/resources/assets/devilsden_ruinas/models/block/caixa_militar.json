@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "caixa": "devilsden_ruinas:block/caixa_militar",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "particle": "devilsden_ruinas:block/caixa_militar"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        8,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa"
+        },
+        "south": {
+          "texture": "#caixa"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        8,
+        2.5
+      ],
+      "to": [
+        15.5,
+        9,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caixa"
+        },
+        "south": {
+          "texture": "#caixa"
+        },
+        "east": {
+          "texture": "#caixa"
+        },
+        "west": {
+          "texture": "#caixa"
+        },
+        "up": {
+          "texture": "#caixa"
+        },
+        "down": {
+          "texture": "#caixa"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        6
+      ],
+      "to": [
+        1,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        4,
+        6
+      ],
+      "to": [
+        16,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    }
+  ]
+}

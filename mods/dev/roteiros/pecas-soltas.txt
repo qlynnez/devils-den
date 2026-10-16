@@ -1,6 +1,7 @@
 # AS PEÇAS SOLTAS JUNTO DOS CARROS (16/10/2026; o pedido do dono de 06/10/2026, a memória props-junto-dos-veiculos: "rodas, pneus e
-# peças jogados perto, portas caídas"; como funciona em docs/arquitetura/09-os-carros.md, "As peças soltas"). Tudo PROPOSTA do agente:
-# a roda solta (deitada ou de pé encostada) junto do carro sem rodas, a roda grande junto do caminhão e do ônibus sem rodas, a porta
+# peças jogados perto, portas caídas"; como funciona em docs/arquitetura/09-os-carros.md, "As peças soltas"). ⛑ 17/10/2026 (as ressalvas
+# do dono depois da corrida): toda roda solta DEITADA (nenhuma de pé, nem no acostamento nem no posto) e as câmeras MAIS PERTO das peças
+# (de 3 a 4 blocos, a 2 de altura; antes, de 6 a 8). Tudo PROPOSTA do agente: a roda solta deitada junto do carro sem rodas, a roda grande junto do caminhão e do ônibus sem rodas, a porta
 # caída do lado da porta que falta, o capô amassado na frente do batido pesado, o para-choque torto na ponta amassada, as miudezas
 # (os cacos de vidro, o retrovisor, a calota), um ou outro pneu solto no acostamento da rodovia e as pilhas de pneus encostadas nas
 # paredes dos postos. MUNDO NOVO (as peças só nascem nos chunks novos); a semente é a do m4a-carros (a metrópole e a vila por
@@ -23,57 +24,57 @@ comando dd pecas contar 180
 # ------------------------------------------------------------------------------------------- as rodas junto do carro sem rodas
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir roda 0 diagonal 6 4
+comando dd pecas ir roda 0 diagonal 3 2
 sincronizar 5000
 esperar 300
 foto pecas_roda_0
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir roda 1 diagonal 6 4
+comando dd pecas ir roda 1 diagonal 3 2
 sincronizar 5000
 esperar 300
 foto pecas_roda_1
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir roda 2 cima 0 9
+comando dd pecas ir roda 2 cima 0 6
 sincronizar 5000
 esperar 300
 foto pecas_roda_2_de_cima
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir roda_grande 0 diagonal 8 5
+comando dd pecas ir roda_grande 0 diagonal 4 2
 sincronizar 5000
 esperar 300
 foto pecas_roda_grande_0
 # ------------------------------------------------------------------------------------------- a porta caída
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir porta 0 diagonal 6 4
+comando dd pecas ir porta 0 diagonal 3 2
 sincronizar 5000
 esperar 300
 foto pecas_porta_0
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir porta 1 lado 6 3
+comando dd pecas ir porta 1 lado 3 1
 sincronizar 5000
 esperar 300
 foto pecas_porta_1
 # ------------------------------------------------------------------------------------------- o capô, o para-choque e as miudezas
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir capo 0 diagonal 7 4
+comando dd pecas ir capo 0 diagonal 4 2
 sincronizar 5000
 esperar 300
 foto pecas_capo_0
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir para_choque 0 diagonal 6 4
+comando dd pecas ir para_choque 0 diagonal 3 2
 sincronizar 5000
 esperar 300
 foto pecas_para_choque_0
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir miudezas 0 diagonal 4 3
+comando dd pecas ir miudezas 0 diagonal 3 2
 sincronizar 5000
 esperar 300
 foto pecas_miudezas_0
@@ -86,34 +87,34 @@ foto pecas_miudezas_1_de_cima
 # ------------------------------------------------------------------------------------------- o pneu do acostamento (a rodovia)
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir acostamento 0 diagonal 6 3
+comando dd pecas ir acostamento 0 diagonal 3 2
 sincronizar 6000
 esperar 300
 foto pecas_acostamento_0
 comando dd pecas contar 96
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir acostamento 1 lado 6 2
+comando dd pecas ir acostamento 1 lado 3 1
 sincronizar 6000
 esperar 300
 foto pecas_acostamento_1
 # ------------------------------------------------------------------------------------------- as pilhas de pneus do posto
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir pilha 0 diagonal 7 4
+comando dd pecas ir pilha 0 diagonal 4 2
 sincronizar 6000
 esperar 300
 foto pecas_pilha_0
 comando dd pecas contar 64
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir pilha 1 diagonal 7 4
+comando dd pecas ir pilha 1 diagonal 4 2
 sincronizar 6000
 esperar 300
 foto pecas_pilha_1
 comando dd ir -2720 -4573 80 0 90
 sincronizar 1000
-comando dd pecas ir pilha 2 cima 0 10
+comando dd pecas ir pilha 2 cima 0 6
 sincronizar 6000
 esperar 300
 foto pecas_pilha_2_de_cima

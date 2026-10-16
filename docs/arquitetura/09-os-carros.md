@@ -818,7 +818,7 @@ leva a FERRUGEM DOS CARROS, as manchas da lataria, e não a regra fina dos aviõ
 
 | tipo | medidas (px) | o que é |
 |---|---|---|
-| PECA_RODA_DE_CARRO | 10 x 4 (de pé) | a roda de carro de 62 cm: o pneu cheio (rodas 0), o murcho (1) ou só o aro (2), com o disco pintado do `_peca.py`; de pé (rolagem 0) ou deitada (±90) |
+| PECA_RODA_DE_CARRO | 10 x 4 (de pé) | a roda de carro de 62 cm: o pneu cheio (rodas 0), o murcho (1) ou só o aro (2), com o disco pintado do `_peca.py`; sempre deitada (±90) desde 17/10/2026 (o modelo ainda serve de pé, rolagem 0) |
 | PECA_PORTA_DE_CARRO | 16 x 20 x 2 | a porta caída de face para cima, na COR DO CARRO, com a moldura da janela vazia, a maçaneta, o friso e a ponta de trás torta |
 | PECA_CAPO | 18 x 26 x 2 | o capô amassado na cor do carro, com o vinco atravessado e o canto torto |
 | PECA_PARA_CHOQUE | 28 x 4 x 2 | o para-choque de plástico escuro dobrado no meio, as quinas viradas e os suportes de aço arrancados |
@@ -830,17 +830,20 @@ ordem e os nomes dos de antes não mudam; a ficha guardada lê o tipo pelo nome;
 ordinal deles).
 
 **Onde ficam** (`JuntoDosCarros`; as chances são constantes no começo da classe):
-- o carro SEM RODAS (rodas 2): em 75%, a roda largada (30% deles, duas, uma de cada lado), de pé encostada na lataria (35%; o
-  comprido ao longo do carro, a 0,1 dele) ou deitada a até 1 bloco; o caminhão e o ônibus sem rodas, a roda grande em 50%. A roda
-  solta sai cheia ou murcha;
+- o carro SEM RODAS (rodas 2): em 75%, a roda largada (30% deles, duas, uma de cada lado), DEITADA no chão a até 1 bloco; o caminhão
+  e o ônibus sem rodas, a roda grande em 50%. A roda solta sai cheia ou murcha. ⛑ 17/10/2026, a ressalva do dono ("vi uma roda de um
+  carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que num cenário real, elas estariam caídas"): a de pé
+  encostada na lataria (35%) saiu; o dado dela continua sendo tirado (`RODA_DE_PE`), e a roda que já era deitada sai igual; a que era
+  de pé deita no lugar da deitada, com o lado da rolagem pelo giro (o `JuntoDosCarrosTest.nenhumaRodaSoltaDePe`);
 - o carro SEM UMA PORTA (portaFaltando): em 65%, a porta caída do lado dela (o virado de cabeça para baixo, do outro), na cor e na
   ferrugem dele;
 - o BATIDO: o para-choque da ponta amassada (60% na pesada, 25% na leve; a frente antes da traseira), atravessado na ponta; o capô da
   frente pesada (35%), caído na frente; as MIUDEZAS: os cacos (o sem vidro batido ou virado, 50%; o trincado batido, 12%), o retrovisor
   do lado amassado (35%) e a calota do carro só com os aros (20%), juntos numa peça só, do lado;
-- um PNEU SOLTO no ACOSTAMENTO da rodovia a cada 250 a 700 blocos (de um lado ou do outro, no meio do acostamento, deitado ou de pé
-  ao longo da pista; nunca no trecho destruído nem fora do pedaço de pé, como a Frota);
-- as PILHAS DE PNEUS dos POSTOS: de 1 a 3 pilhas (de 2 a 5 pneus: 20, 35, 30 e 15%) e de 0 a 2 pneus soltos, cada um numa célula a
+- um PNEU SOLTO no ACOSTAMENTO da rodovia a cada 250 a 700 blocos (de um lado ou do outro, no meio do acostamento, deitado: desde
+  17/10/2026 a metade de pé também deita; nunca no trecho destruído nem fora do pedaço de pé, como a Frota);
+- as PILHAS DE PNEUS dos POSTOS: de 1 a 3 pilhas (de 2 a 5 pneus: 20, 35, 30 e 15%) e de 0 a 2 pneus soltos (deitados desde 17/10/2026),
+  cada um numa célula a
   céu aberto (nada em cima até o alto do desenho: nunca debaixo da cobertura, da oficina nem da loja) com o chão do lote, encostada
   numa parede de 2 de altura, nos PNEUS ou nos TAMBORES do pátio (o Volume do posto). As pilhas de dentro da oficina são da
   decoração ([[14-a-decoracao]]).
@@ -934,7 +937,14 @@ ALT` e `/dd pecas contar RAIO` ([[05-ferramentas-de-teste]]); o roteiro é o `mo
   681 carros: 347 peças candidatas, 137 postas (39%): 66 rodas de carro, 7 rodas grandes, 7 portas, 11 capôs, 17 para-choques, 29
   miudezas; 23 pneus no acostamento (0,7 por km). Dos 95 carros sem rodas, 44 com a roda perto; dos 35 sem porta, 7 com ela no chão
   (a porta, de 1 x 1,25 bloco e fina, só cabe no chão de um topo só e de bloco inteiro: a rua da metrópole sintética tem o meio-fio e
-  os degraus de meio bloco).
+  os degraus de meio bloco). ⛑ 17/10/2026 (toda roda deitada): 135 postas (64 rodas de carro, 7 grandes, 7 portas, 11 capôs, 18
+  para-choques, 28 miudezas), 21 pneus no acostamento (0,6 por km), 44 dos 95 sem rodas com a roda perto; o `nenhumaRodaSoltaDePe`
+  confere todos os lugares de todas as rodas (80 junto dos carros, 8 grandes; 68 no acostamento; 123 nos postos), nenhuma de pé.
+  A prova de que o resto saiu igual (a revisão, 17/10/2026, o `RodoviasDeAntesTest`): no mundo 11 do `ComposicoesTest`, as 252
+  rodovias perto das 115 metrópoles, a Frota inteira (5.046 carros), as peças soltas de cada carro (a roda só pelo sorteio dela: o
+  lugar da que era de pé mudou de propósito) e os pneus do acostamento (sem o rumo e a rolagem; o `comMeio` empurra o x e o z de uns
+  centésimos pela forma) saem iguais ao main de antes (f19eb59), trecho a trecho. Fica de fora, para o dono decidir: a roda do trem de
+  pouso nos destroços dos aviões (`CenasDosAvioes`, a `PECA_RODA` de pé em 35%) não é roda de carro e não mudou ([[13-os-avioes]]).
 - Toda peça posta: o bloco do meio, o topo de todas as colunas debaixo dela igual ao chão dela (nada flutua, nada enterrado), a célula
   mais baixa no chão, nenhuma célula nem encosto (a folga de 0,08) com os carros e as outras peças, num chunk só, uma vez só; a mesma
   conta dá as mesmas peças; a lista e o sorteio dos carros saem iguais.

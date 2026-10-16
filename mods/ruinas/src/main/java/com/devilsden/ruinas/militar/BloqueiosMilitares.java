@@ -8,8 +8,11 @@ import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.TreeMap;
 
+import com.devilsden.ruinas.cidade.Predio.Frente;
 import com.devilsden.ruinas.industria.Industrias;
 import com.devilsden.ruinas.industria.Material;
+import com.devilsden.ruinas.industria.Obra;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -26,7 +29,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * </ul>
  * O que tem: a linha de CONCERTINA atravessada antes, as BARREIRAS de concreto em chicana (uma de cada lado, desencontradas), o CAMINHÃO
  * militar atravessado na pista, o JIPE de lado e às vezes o BLINDADO, os ninhos de SACOS DE AREIA nos dois acostamentos (o holofote apagado
- * num deles) e a FILA de carros civis parados antes, na mão de quem chegava (de 3 a 8 na rodovia). As peças são postas no chão firme
+ * num deles), o ACAMPAMENTO dos soldados ao lado da pista, atrás dos sacos (desde 17/10/2026, a ressalva do dono: "senti a falta da adição
+ * de algumas tendas improvisadas dos soldados"; acampamento: as barracas, o ninho de metralhadora vazio, a mesa, as caixas, os galões, o
+ * varal, o lixo) e a FILA de carros civis parados antes, na mão de quem chegava (de 3 a 8 na rodovia). As peças são postas no chão firme
  * da própria coluna (ObrasDaBase.pecas); os veículos, pelo mod Carros (NaBase). As RESERVAS ({estação de, até, lado de, até}) vão para a
  * Frota da rodovia: o carro sorteado ali é descartado (o sorteio não muda).
  * <p>
@@ -44,7 +49,25 @@ public final class BloqueiosMilitares {
 	public static final long C_ENTRADA = 1790;
 	public static final long C_LUGAR = 1791;
 	public static final long C_COMPOSICAO = 1792;
-	public static final long[][] CANAIS = {{SAL, C_ENTRADA}, {SAL, C_LUGAR}, {SAL, C_COMPOSICAO}};
+	/** O acampamento dos soldados ao lado da via (17/10/2026): o sorteio dele sai da semente da composição com este canal. */
+	public static final long C_ACAMPAMENTO = 1793;
+	public static final long[][] CANAIS = {{SAL, C_ENTRADA}, {SAL, C_LUGAR}, {SAL, C_COMPOSICAO}, {SAL, C_ACAMPAMENTO}};
+	/**
+	 * O ACAMPAMENTO (17/10/2026, proposta do agente): a beira dele fica a isto do eixo da via (os sacos de areia vão até MEIA + 3; a reserva
+	 * da Frota, até MEIA + 4,1), no máximo ACAMPAMENTO_MAIS mais longe; o chão da conta de cada coluna a até DESNIVEL_DO_ACAMPAMENTO do nível
+	 * dele (o chunk aplaina o resto, até ObrasDaBase.APLAINA); a via torta (mais de 20 graus fora do eixo do mundo) só leva uma barraca; sem
+	 * lugar para as duas, uma.
+	 */
+	static final double BEIRA_DO_ACAMPAMENTO = 8.5;
+	static final int ACAMPAMENTO_MAIS = 5;
+	static final int DESNIVEL_DO_ACAMPAMENTO = 3;
+	static final double DUAS_BARRACAS = 0.75;
+	static final double LONA_VERDE = 0.6;
+	/**
+	 * O acampamento fica a isto (mais a meia largura do trilho) de um trilho: fora do talude dele (PlanoDaFerrovia.TALUDE, 16 além da berma;
+	 * ⛑ 17/10/2026, a revisão: com 12, o acampamento podia aplainar o pé do aterro ou do corte da ferrovia).
+	 */
+	static final double LONGE_DO_TRILHO = com.devilsden.ruinas.estrada.PlanoDaFerrovia.TALUDE + 1;
 	/** A rodovia é estreita (Via.RODOVIA: 3,5 de meia pista, 4,5 até o acostamento). */
 	static final double MEIA = Via.RODOVIA.meiaPista;
 	static final double BORDA = Via.RODOVIA.borda;
@@ -65,10 +88,14 @@ public final class BloqueiosMilitares {
 		}
 	}
 
-	/** Um bloqueio militar: onde ("entrada" ou "base"), a cidade, o trecho (null no acesso da base), as peças, os veículos, as reservas e o meio. */
+	/**
+	 * Um bloqueio militar: onde ("entrada" ou "base"), a cidade, o trecho (null no acesso da base), as peças, os veículos, as reservas, o
+	 * meio e, desde 17/10/2026, os ACAMPAMENTOS ao lado da via (a obra de cada um, com o y0 no nível do chão dele: o chunk aplaina o chão e
+	 * põe a obra, ObrasDaBase.pecas; nenhum quando o lado não serve).
+	 */
 	public record Bloqueio(String onde, Povoado cidade, Trecho t, double estacao, List<Peca> pecas, List<Veiculo> veiculos, List<double[]> reservas, int x,
-			int z, int y) {
-		/** O retângulo {x0, z0, x1, z1} das peças e dos veículos (com 6 de folga para o comprimento deles). */
+			int z, int y, List<Colocada> acampamentos) {
+		/** O retângulo {x0, z0, x1, z1} das peças, dos acampamentos e dos veículos (com 6 de folga para o comprimento deles). */
 		public int[] caixa() {
 			int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
 			for (Peca p : this.pecas) {
@@ -76,6 +103,13 @@ public final class BloqueiosMilitares {
 				c[1] = Math.min(c[1], p.z());
 				c[2] = Math.max(c[2], p.x());
 				c[3] = Math.max(c[3], p.z());
+			}
+			for (Colocada a : this.acampamentos) {
+				int[] r = a.retangulo();
+				c[0] = Math.min(c[0], r[0]);
+				c[1] = Math.min(c[1], r[1]);
+				c[2] = Math.max(c[2], r[2]);
+				c[3] = Math.max(c[3], r[3]);
 			}
 			for (Veiculo v : this.veiculos) {
 				double[] q = v.naRodovia() ? ponto(v.t(), v.s(), v.lado()) : new double[] {v.x(), v.z()};
@@ -459,15 +493,195 @@ public final class BloqueiosMilitares {
 		// na beira não fica atravessado neles (o Estacionar não apaga os sacos)
 		List<double[]> reservas = List.of(new double[] {sDe, sAte, -MEIA - 4.1, MEIA + 4.1});
 		double[] meio = ponto(t, s, 0);
+		int nivel = (int) Math.floor(ler.altura(t, s));
+		// o acampamento dos soldados ao lado da pista, atrás dos sacos de areia (17/10/2026)
+		Colocada acampamento = acampamento((tt, l) -> ponto(t, s + d * tt, d * l), nivel, comp.semente(), terrenoDaRodovia(t, x0, z0, x1, z1, ler), recusas);
 		return new Bloqueio("entrada", c, t, s, List.copyOf(f.pecas()), List.copyOf(veiculos), reservas, (int) Math.floor(meio[0]),
-				(int) Math.floor(meio[1]), (int) Math.floor(ler.altura(t, s)));
+				(int) Math.floor(meio[1]), nivel, acampamento == null ? List.of() : List.of(acampamento));
+	}
+
+	// ================================================================================================ o acampamento (17/10/2026)
+	/** O chão da conta e o que há perto de cada coluna, para o acampamento ao lado da via. */
+	public interface Terreno {
+		/** O y do topo do chão da coluna antes do acampamento (o chão cru; no acesso da base, o chão da planta). */
+		int chao(int x, int z);
+
+		/** A coluna serve (longe da própria via, das outras rodovias, dos postos, dos trilhos, das cidades e do que o bloqueio evita)? */
+		boolean serve(int x, int z);
+	}
+
+	/** O terreno ao lado do bloqueio na rodovia t (a caixa dele, x0..x1, z0..z1, alargada), pela leitura do mundo. */
+	static Terreno terrenoDaRodovia(Trecho t, int x0, int z0, int x1, int z1, Leitura ler) {
+		int f = 32;
+		List<Trecho> rodovias = ler.rodoviasPerto(x0 - f, z0 - f, x1 + f, z1 + f, 16);
+		List<int[]> postos = ler.postos(t);
+		List<int[]> evitar = ler.evitar(x0 - f, z0 - f, x1 + f, z1 + f, 8);
+		double longeDeOutra = BORDA + com.devilsden.ruinas.estrada.Estrada.TALUDE + 1;
+		return new Terreno() {
+			@Override
+			public int chao(int x, int z) {
+				return ler.chao(x, z);
+			}
+
+			@Override
+			public boolean serve(int x, int z) {
+				double px = x + 0.5;
+				double pz = z + 0.5;
+				for (Trecho o : rodovias) {
+					Povoados.Posicao pos = Povoados.posicao(o, px, pz);
+					double minimo = o.semente() == t.semente() ? BEIRA_DO_ACAMPAMENTO - 0.5 : longeDeOutra;
+					if (pos != null && Math.abs(pos.lado()) < minimo) {
+						return false;
+					}
+				}
+				for (int[] q : postos) {
+					if (Industrias.distancia(q[0], q[1], q[2], q[3], px, pz) < 4) {
+						return false;
+					}
+				}
+				for (int[] q : evitar) {
+					if (Industrias.distancia(q[0], q[1], q[2], q[3], px, pz) < 3) {
+						return false;
+					}
+				}
+				for (Povoado o : ler.cidadesPerto(px, pz)) {
+					if (o.distancia(px, pz) < o.raio() + 30) {
+						return false;
+					}
+				}
+				return !ler.trilhoPerto(px, pz, LONGE_DO_TRILHO);
+			}
+		};
+	}
+
+	/** De 'de' a 'de' + n − 1, de 2 em 2, com a última sempre. */
+	static int[] deDoisEmDois(int de, int n) {
+		int k = (n + 1) / 2 + (n % 2 == 0 ? 1 : 0);
+		int[] s = new int[k];
+		for (int i = 0; i < k; i++) {
+			s[i] = Math.min(de + 2 * i, de + n - 1);
+		}
+		return s;
+	}
+
+	/** A Frente (para onde a obra olha) do rumo do mundo (0 norte, 1 leste, 2 sul, 3 oeste). */
+	static Frente frente(int rumo) {
+		return switch (rumo & 3) {
+			case 1 -> Frente.LESTE;
+			case 2 -> Frente.SUL;
+			case 3 -> Frente.OESTE;
+			default -> Frente.NORTE;
+		};
+	}
+
+	/** O passo do mundo {dx, dz} do u da obra colocada com a frente f (Colocada.mundo). */
+	static int[] passoDoU(Frente f) {
+		return switch (f) {
+			case NORTE -> new int[] {1, 0};
+			case LESTE -> new int[] {0, 1};
+			case SUL -> new int[] {-1, 0};
+			case OESTE -> new int[] {0, -1};
+		};
+	}
+
+	/**
+	 * O ACAMPAMENTO DOS SOLDADOS ao lado do bloqueio (17/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas
+	 * improvisadas dos soldados"; os números são PROPOSTA do agente): a obra do Acampamento (uma ou duas barracas, o ninho de metralhadora
+	 * vazio na ponta de quem chega, a mesa, as caixas, os galões, o varal e o lixo), alinhada ao mundo pelo rumo da via mais perto, de
+	 * frente para ela, atrás dos sacos de areia (a beira a BEIRA_DO_ACAMPAMENTO do eixo ou mais longe, até ACAMPAMENTO_MAIS) e no meio do
+	 * bloqueio (t = 0). Um lado primeiro (sorteado), depois o outro; o lado serve se toda coluna fica longe da via, o chão da conta a até
+	 * DESNIVEL_DO_ACAMPAMENTO do 'nivel' (o y do topo do chão do acampamento: o asfalto do bloqueio) e o terreno 'serve'. A via torta (mais de
+	 * 20 graus fora do eixo do mundo) só leva uma barraca. Null: nenhum lado serviu (o motivo vai para as recusas).
+	 */
+	static Colocada acampamento(Onde onde, int nivel, long semente, Terreno terreno, Map<String, Integer> recusas) {
+		SplittableRandom q = new SplittableRandom(Povoados.mistura(semente ^ SAL ^ C_ACAMPAMENTO * 0x9E37_79B9_7F4A_7C15L));
+		double uDuas = q.nextDouble();
+		int cor = q.nextDouble() < LONA_VERDE ? 0 : 1;
+		double falta = 0.2 + 0.6 * q.nextDouble();
+		long sd = q.nextLong();
+		int primeiro = q.nextBoolean() ? 1 : -1;
+		double[] p0 = onde.em(0, 0);
+		double[] pt = onde.em(1, 0);
+		double[] pl = onde.em(0, 1);
+		double tx = pt[0] - p0[0];
+		double tz = pt[1] - p0[1];
+		double nt = Math.hypot(tx, tz);
+		tx /= nt;
+		tz /= nt;
+		double lx = pl[0] - p0[0];
+		double lz = pl[1] - p0[1];
+		double nl = Math.hypot(lx, lz);
+		lx /= nl;
+		lz /= nl;
+		double angulo = Math.toDegrees(Math.atan2(Math.abs(tz), Math.abs(tx)));
+		boolean torta = Math.min(angulo, 90 - angulo) > 20;
+		boolean duas = !torta && uDuas < DUAS_BARRACAS;
+		int lv = Acampamento.FUNDO;
+		String motivo = "acampamento perto da via";
+		// o de duas barracas nos dois lados; sem lugar, o de uma (mais curto ao longo da via) nos dois lados
+		for (int lu : duas ? new int[] {Acampamento.COM_DUAS, Acampamento.COM_UMA} : new int[] {Acampamento.COM_UMA}) {
+			for (int s : new int[] {primeiro, -primeiro}) {
+				Frente fr = frente(rumo(-s * lx, -s * lz));
+				boolean troca = fr == Frente.LESTE || fr == Frente.OESTE;
+				int wx = troca ? lv : lu;
+				int wz = troca ? lu : lv;
+				int[] du = passoDoU(fr);
+				boolean chegaPeloInicio = du[0] * tx + du[1] * tz > 0;
+				lados: for (int mais = 0; mais <= ACAMPAMENTO_MAIS; mais++) {
+					double[] p = onde.em(0, s * (BEIRA_DO_ACAMPAMENTO + lv / 2.0 + mais));
+					int x0 = (int) Math.round(p[0] - wx / 2.0);
+					int z0 = (int) Math.round(p[1] - wz / 2.0);
+					// a beira: toda coluna do retângulo do lado certo, longe do eixo (a conta da reta local)
+					for (int x = x0; x < x0 + wx; x++) {
+						for (int z = z0; z < z0 + wz; z++) {
+							double l = (x + 0.5 - p0[0]) * lx + (z + 0.5 - p0[1]) * lz;
+							if (l * s < BEIRA_DO_ACAMPAMENTO - 0.5) {
+								continue lados;
+							}
+						}
+					}
+					// o chão e o lugar, de 2 em 2 (com as bordas)
+					boolean serve = true;
+					for (int x : deDoisEmDois(x0, wx)) {
+						if (!serve) {
+							break;
+						}
+						for (int z : deDoisEmDois(z0, wz)) {
+							if (Math.abs(terreno.chao(x, z) - nivel) > DESNIVEL_DO_ACAMPAMENTO) {
+								motivo = "acampamento no chão torto";
+								serve = false;
+								break;
+							}
+							if (!terreno.serve(x, z)) {
+								motivo = "acampamento sem lugar";
+								serve = false;
+								break;
+							}
+						}
+					}
+					if (!serve) {
+						break;
+					}
+					Obra o = new Obra(lu, Acampamento.ALTURA, lv, sd);
+					Acampamento.desenhar(o, 0, 0, lu, lv, lu == Acampamento.COM_DUAS ? 2 : 1, chegaPeloInicio, cor, falta, new SplittableRandom(sd));
+					o.suporte();
+					return new Colocada(o.compactar(), x0, z0, nivel, fr);
+				}
+			}
+		}
+		if (recusas != null) {
+			recusar(recusas, motivo);
+		}
+		return null;
 	}
 
 	/**
 	 * O bloqueio do ACESSO DA BASE: na estrada dela (a reta da junção J até a portaria P), a 'distancia' da junção; a altura do asfalto
-	 * pela da planta ('altura': o y do topo do asfalto no ponto). A fila civil é curta (o acesso é curto: de 0 a 2).
+	 * pela da planta ('altura': o y do topo do asfalto no ponto). A fila civil é curta (o acesso é curto: de 0 a 2). O acampamento ao lado
+	 * da estrada pelo 'terreno' da planta (null: sem acampamento).
 	 */
-	static Bloqueio noAcesso(Povoado c, double[] juncao, double[] portaria, double distancia, long semente, java.util.function.ToIntBiFunction<Double, Double> altura) {
+	static Bloqueio noAcesso(Povoado c, double[] juncao, double[] portaria, double distancia, long semente, java.util.function.ToIntBiFunction<Double, Double> altura,
+			Terreno terreno) {
 		double dx = portaria[0] - juncao[0];
 		double dz = portaria[1] - juncao[1];
 		double l = Math.hypot(dx, dz);
@@ -489,8 +703,10 @@ public final class BloqueiosMilitares {
 					rumoDoJogo + (float) v[2]));
 		}
 		double[] meio = onde.em(0, 0);
+		int nivel = altura.applyAsInt(meio[0], meio[1]);
+		Colocada acampamento = terreno == null ? null : acampamento(onde, nivel, comp.semente(), terreno, null);
 		return new Bloqueio("base", c, null, distancia, List.copyOf(f.pecas()), List.copyOf(veiculos), List.of(), (int) Math.floor(meio[0]),
-				(int) Math.floor(meio[1]), altura.applyAsInt(meio[0], meio[1]));
+				(int) Math.floor(meio[1]), nivel, acampamento == null ? List.of() : List.of(acampamento));
 	}
 
 	@Override

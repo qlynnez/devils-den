@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devilsden_ruinas:block/varal"
+    },
+    "facing=east": {
+      "model": "devilsden_ruinas:block/varal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devilsden_ruinas:block/varal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devilsden_ruinas:block/varal",
+      "y": 270
+    }
+  }
+}

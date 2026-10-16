@@ -24,8 +24,9 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * PECA_PNEUS_EMPILHADOS; a roda grande do caminhão e do ônibus é a PECA_RODA dos aviões), e quem as põe é o Estacionar, lendo a FICHA
  * de cada carro:
  * <ul>
- * <li>o carro SEM RODAS (rodas 2): a roda largada do lado dele, deitada ou de pé encostada na lataria (a do caminhão e do ônibus, a
- * roda grande);</li>
+ * <li>o carro SEM RODAS (rodas 2): a roda largada do lado dele, DEITADA no chão (a do caminhão e do ônibus, a roda grande; a
+ * ressalva do dono de 17/10/2026: "vi uma roda de um carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que
+ * num cenário real, elas estariam caídas": nenhuma roda solta fica mais de pé, nem a do acostamento nem a do posto);</li>
  * <li>o carro SEM UMA PORTA (portaFaltando): a porta caída no chão do lado dela, na cor dele;</li>
  * <li>o BATIDO (os amassados): o para-choque torto na frente ou atrás (a zona amassada), o capô amassado na frente (a frente pesada) e
  * as MIUDEZAS (os cacos do vidro estourado, o retrovisor do lado amassado, a calota do carro só com os aros);</li>
@@ -53,7 +54,11 @@ public final class JuntoDosCarros {
 	static final double RODA = 0.75;
 	static final double SEGUNDA_RODA = 0.3;
 	static final double RODA_DO_GRANDE = 0.5;
-	/** A roda largada fica de pé, encostada na lataria (o resto, deitada). */
+	/**
+	 * A roda largada ficava de pé, encostada na lataria, nesta chance (16/10/2026). ⛑ 17/10/2026 (a ressalva do dono): toda roda solta
+	 * fica DEITADA. O dado continua sendo tirado (os sorteios seguintes de cada roda não mudam: a roda que já era deitada sai igual); a
+	 * que era de pé deita no mesmo lugar sorteado para a deitada, com o lado da rolagem pelo giro (sem tirar dado novo).
+	 */
 	static final double RODA_DE_PE = 0.35;
 	/** A porta que falta está caída do lado dela. */
 	static final double PORTA = 0.65;
@@ -192,17 +197,19 @@ public final class JuntoDosCarros {
 				double eixo = (q.nextBoolean() ? 1 : -1) * comprido / 2 * (0.35 + 0.3 * q.nextDouble());
 				int lado = i > 0 ? -ladoAnterior : q.nextBoolean() ? 1 : -1;
 				ladoAnterior = lado;
-				boolean dePe = q.nextDouble() < RODA_DE_PE;
+				// o dado de antes (de pé ou deitada): tirado, para os sorteios seguintes não mudarem; a de pé agora deita (17/10/2026)
+				boolean eraDePe = q.nextDouble() < RODA_DE_PE;
 				double folga = q.nextDouble();
 				float rumoLivre = (float) (q.nextDouble() * 360);
 				float torto = (float) ((q.nextDouble() - 0.5) * 24);
 				int rodas = q.nextDouble() < 0.45 ? 1 : 0;
 				long s = q.nextLong();
-				float rolagem = dePe ? 0 : q.nextBoolean() ? 90 : -90;
-				// de pé, encostada na lataria (o comprido dela ao longo do carro); deitada, um pouco mais longe
-				double off = dePe ? tr.largura / 32.0 + FOLGA + 0.06 + 0.12 * folga : tr.comprimento / 32.0 + 0.15 + 0.9 * folga;
-				double perto = dePe ? off : tr.comprimento / 32.0 + 0.15;
-				float rumo = dePe ? c.rumo() + torto : rumoLivre;
+				// a deitada de antes tirava o lado da rolagem; a que era de pé o tira do giro (o mesmo número de dados de antes)
+				float rolagem = eraDePe ? (torto >= 0 ? 90 : -90) : q.nextBoolean() ? 90 : -90;
+				// deitada no chão, um pouco afastada da lataria (o diâmetro dela no chão)
+				double off = tr.comprimento / 32.0 + 0.15 + 0.9 * folga;
+				double perto = tr.comprimento / 32.0 + 0.15;
+				float rumo = rumoLivre;
 				Lugar l = (ao, lat, r) -> peca(tr, k.cx + fx * ao + dx * lat, k.cz + fz * ao + dz * lat, c.chao(), r, rolagem, 0,
 						Math.max(1, c.ferrugem()), rodas, 0, s);
 				double ao = meio + eixo;
@@ -319,8 +326,9 @@ public final class JuntoDosCarros {
 
 	/**
 	 * OS PNEUS SOLTOS NO ACOSTAMENTO da rodovia (os candidatos, no chão do greide): um a cada 250 a 700 blocos, de um lado ou do outro,
-	 * no meio do acostamento (de 3,82 a 4,18 do eixo: o acostamento vai de 3,5 a 4,5), deitado ou de pé ao longo da pista (metade cada);
-	 * nunca no trecho destruído. Os lugares de reserva: 2, 4 e 6 blocos adiante ou atrás, no mesmo lado.
+	 * no meio do acostamento (de 3,82 a 4,18 do eixo: o acostamento vai de 3,5 a 4,5), DEITADO (⛑ 17/10/2026, a ressalva do dono: a metade
+	 * que ficava de pé ao longo da pista também deita; o dado continua sendo tirado); nunca no trecho destruído. Os lugares de reserva: 2,
+	 * 4 e 6 blocos adiante ou atrás, no mesmo lado.
 	 */
 	public static List<Solta> daRodovia(Trecho t, Greide greide, Desgaste desgaste) {
 		return daRodovia(t, greide, desgaste, null);
@@ -341,7 +349,8 @@ public final class JuntoDosCarros {
 		while (s < t.comprimento() - 40) {
 			int lado = r.nextBoolean() ? 1 : -1;
 			double off = 3.82 + 0.36 * r.nextDouble();
-			boolean dePe = r.nextDouble() < 0.5;
+			// o dado de antes (de pé ou deitado): tirado, para os pneus seguintes não mudarem; todos deitam (17/10/2026)
+			r.nextDouble();
 			float giro = (float) (r.nextDouble() * 360);
 			int rodas = r.nextDouble() < 0.45 ? 1 : 0;
 			int ferrugem = 1 + r.nextInt(3);
@@ -365,10 +374,7 @@ public final class JuntoDosCarros {
 				// o lado positivo é o da normal (-dirZ, dirX) (Povoados.posicao)
 				double x = p[0] - d[1] * lado * off;
 				double z = p[1] + d[0] * lado * off;
-				float rumoDaPista = (float) Math.toDegrees(Math.atan2(-d[0], d[1]));
-				float rumo = dePe ? rumoDaPista + (giro % 30) - 15 : giro;
-				lugares.add(peca(TipoDeCarro.PECA_RODA_DE_CARRO, x, z, greide.altura(t, e), rumo, dePe ? 0 : (giro < 180 ? 90 : -90), 0, ferrugem, rodas,
-						0, semente));
+				lugares.add(peca(TipoDeCarro.PECA_RODA_DE_CARRO, x, z, greide.altura(t, e), giro, giro < 180 ? 90 : -90, 0, ferrugem, rodas, 0, semente));
 			}
 			if (!lugares.isEmpty()) {
 				pneus.add(new Solta(lugares));
@@ -436,9 +442,9 @@ public final class JuntoDosCarros {
 				}
 				pecas.add(new Solta(List.of(peca(tp, x, z, p.piso() + 1, rumo, 0, 0, 1, 0, extras, semente))));
 			} else {
-				boolean dePe = u < 0.4;
-				pecas.add(new Solta(List.of(peca(TipoDeCarro.PECA_RODA_DE_CARRO, x, z, p.piso() + 1, rumo, dePe ? 0 : 90, 0, 1 + (int) (u * 2.99),
-						u < 0.7 ? 0 : 1, 0, semente))));
+				// o pneu solto do posto: deitado (⛑ 17/10/2026, a ressalva do dono: os 40% que ficavam de pé também deitam)
+				pecas.add(new Solta(List.of(peca(TipoDeCarro.PECA_RODA_DE_CARRO, x, z, p.piso() + 1, rumo, 90, 0, 1 + (int) (u * 2.99), u < 0.7 ? 0 : 1, 0,
+						semente))));
 			}
 		}
 		return pecas;
