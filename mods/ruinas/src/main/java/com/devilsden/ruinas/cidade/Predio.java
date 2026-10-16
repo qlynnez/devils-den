@@ -55,7 +55,13 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 * O centro da rotatória da metrópole (07/10/2026, Rotatoria e Monumentos): a plataforma no meio da ilha com a fonte seca
 		 * ou o monumento. Os 'andares' guardam o tipo do centro (Rotatoria.Centro). Não é estabelecimento. ⚑ No fim do enum.
 		 */
-		ROTATORIA;
+		ROTATORIA,
+		/**
+		 * O PRESÍDIO da metrópole (M4A3, 15/10/2026; PrediosDoPresidio): um quarteirão inteiro do anel de fora, murado, com as guaritas,
+		 * a portaria, a administração, os pavilhões das celas, o pátio do banho de sol e o pátio dos veículos. Conta como estabelecimento.
+		 * ⚑ No fim do enum.
+		 */
+		PRESIDIO;
 
 		/** É um estabelecimento (M3c2), e não uma casa? */
 		public boolean estabelecimento() {

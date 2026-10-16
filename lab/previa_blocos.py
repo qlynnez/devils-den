@@ -341,6 +341,16 @@ def cena(nome):
         aproximacao = [poste(18, 0, 0), peca("toco", "west", 18, 1, 0)]
         cerca = [peca("toco", "east", 21, 0, 0), poste(23, 0, 0), poste(23, 1, 0), poste(23, 2, 0)]
         return chao(-2, 24, -3, 3) + um + dois + toco + caido + biruta + aproximacao + cerca
+    if nome == "bloqueio":
+        # o bloqueio policial e o presídio (M4A3, 16/10/2026): os cones em pé e caídos, os cavaletes em pé e caído, a barreira de
+        # concreto em linha e o holofote apagado da guarita (a concertina é multipart: --modelo concertina_side)
+        cone = lambda x, z, f="north", caido="false": ("cone", {"facing": f, "caido": caido}, (x, 0, z))
+        cav = lambda x, z, f="north", caido="false": ("cavalete", {"facing": f, "caido": caido}, (x, 0, z))
+        return chao(-1, 9, -2, 3, "asfalto") + [
+            cone(0, 0), cone(1, 0, "east", "true"), cone(2, 0), cone(3, 0, "south", "true"),
+            cav(0, 2), cav(1, 2), cav(2, 2, "west", "true"),
+            ("barreira_de_concreto", {"facing": "north"}, (5, 0, 0)), ("barreira_de_concreto", {"facing": "north"}, (6, 0, 0)),
+            ("barreira_de_concreto", {"facing": "east"}, (8, 0, 0)), ("holofote", {"facing": "south"}, (7, 0, 2))]
     if nome == "outros":
         # o totem do metrô caído (o pé arrancado, o cano no chão e o painel) e o mastro da passagem de nível sem o topo
         return chao(-1, 6, -1, 4) + [peca("caido_arrancado", "south", 0, 0, 1), ("poste_caido", {"axis": "z"}, (0, 0, 2)),

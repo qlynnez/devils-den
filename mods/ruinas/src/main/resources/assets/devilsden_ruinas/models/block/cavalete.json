@@ -1,0 +1,202 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "listra": "devilsden_ruinas:block/cavalete_listra",
+    "pe": "devilsden_ruinas:block/cavalete_pe",
+    "particle": "devilsden_ruinas:block/cavalete_listra"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        5
+      ],
+      "to": [
+        3,
+        14,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        10
+      ],
+      "to": [
+        3,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        5
+      ],
+      "to": [
+        15,
+        14,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        0,
+        10
+      ],
+      "to": [
+        15,
+        14,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pe"
+        },
+        "south": {
+          "texture": "#pe"
+        },
+        "east": {
+          "texture": "#pe"
+        },
+        "west": {
+          "texture": "#pe"
+        },
+        "up": {
+          "texture": "#pe"
+        },
+        "down": {
+          "texture": "#pe"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        10,
+        7
+      ],
+      "to": [
+        16,
+        14,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#listra"
+        },
+        "south": {
+          "texture": "#listra"
+        },
+        "east": {
+          "texture": "#listra"
+        },
+        "west": {
+          "texture": "#listra"
+        },
+        "up": {
+          "texture": "#listra"
+        },
+        "down": {
+          "texture": "#listra"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        4,
+        7
+      ],
+      "to": [
+        16,
+        7,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#listra"
+        },
+        "south": {
+          "texture": "#listra"
+        },
+        "east": {
+          "texture": "#listra"
+        },
+        "west": {
+          "texture": "#listra"
+        },
+        "up": {
+          "texture": "#listra"
+        },
+        "down": {
+          "texture": "#listra"
+        }
+      }
+    }
+  ]
+}

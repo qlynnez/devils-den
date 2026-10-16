@@ -104,5 +104,10 @@
   "block.devilsden_ruinas.conteiner": "Shipping Container",
   "block.devilsden_ruinas.letreiro_estacao": "Station Sign",
   "block.devilsden_ruinas.relogio": "Stopped Clock",
-  "block.devilsden_ruinas.pallet": "Pallet"
+  "block.devilsden_ruinas.pallet": "Pallet",
+  "block.devilsden_ruinas.concertina": "Razor Wire Coil",
+  "block.devilsden_ruinas.holofote": "Dead Floodlight",
+  "block.devilsden_ruinas.cone": "Traffic Cone",
+  "block.devilsden_ruinas.cavalete": "Barricade Sawhorse",
+  "block.devilsden_ruinas.barreira_de_concreto": "Concrete Barrier"
 }

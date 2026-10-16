@@ -57,11 +57,27 @@ public final class NaFrente {
 			Set<Trecho> perto = new HashSet<>();
 			int[] m = fachada(p);
 			perto.addAll(rodovias.trechosPerto(m[0] - 12, m[1] - 12, m[0] + 12, m[1] + 12));
-			return sortear(p, List.copyOf(perto), rodovias.greide(), rodovias.desgaste(), t -> Frota.cidade(rodovias, t),
-					t -> Frota.daEstrada(rodovias, t), t -> {
-						Sinalizacao s = rodovias.sinalizacaoDe(t);
-						return s != null ? s.reservas(t) : List.of();
-					});
+			Function<Trecho, List<double[]>> reservas = t -> {
+				Sinalizacao s = rodovias.sinalizacaoDe(t);
+				List<double[]> r = new java.util.ArrayList<>(s != null ? s.reservas(t) : List.of());
+				// os bloqueios policiais (M4A3): o veículo da frente também não encosta neles
+				r.addAll(rodovias.reservasDosBloqueios(t));
+				return r;
+			};
+			List<Carro> carros = sortear(p, List.copyOf(perto), rodovias.greide(), rodovias.desgaste(), t -> Frota.cidade(rodovias, t),
+					t -> Frota.daEstrada(rodovias, t), reservas);
+			if (p.tipo() != Predio.Tipo.DELEGACIA) {
+				return carros;
+			}
+			// o ônibus de presos na frente da delegacia (M4A3): 8%, num sorteio próprio, sem encostar na viatura
+			Carro onibus = onibusNaDelegacia(p, List.copyOf(perto), rodovias.greide(), rodovias.desgaste(), t -> Frota.cidade(rodovias, t),
+					t -> Frota.daEstrada(rodovias, t), reservas, carros);
+			if (onibus == null) {
+				return carros;
+			}
+			List<Carro> com = new java.util.ArrayList<>(carros);
+			com.add(onibus);
+			return List.copyOf(com);
 		});
 	}
 
@@ -85,7 +101,8 @@ public final class NaFrente {
 		Frota.Sorteio sorteio = Frota.sorteio(r, 0, false);
 		double uPorta = r.nextDouble();
 		double chance = switch (p.tipo()) {
-			case DELEGACIA -> 0.25;
+			// a viatura na delegacia (M4A3, 15/10/2026): de 25% para 45% (só o limiar sobe; o sorteio é o mesmo: as de antes ficam onde estavam)
+			case DELEGACIA -> 0.45;
 			case HOSPITAL, ESCOLA -> 0.30;
 			case BOMBEIROS -> 0.10;
 			case MERCADO -> 0.15;
@@ -157,6 +174,68 @@ public final class NaFrente {
 			}
 		}
 		return List.of();
+	}
+
+	/** A chance do ônibus de presos na frente da delegacia (M4A3; proposta do agente). */
+	static final double ONIBUS_NA_DELEGACIA = 0.08;
+
+	/**
+	 * O ÔNIBUS DE PRESOS na frente da delegacia (M4A3): em ONIBUS_NA_DELEGACIA delas (o sal 0xCA77_0022L), no meio-fio da rua da fachada,
+	 * com a pintura de presídio (as grades), nos lugares de 0, ±8 e ±14 blocos do meio da fachada: o primeiro que não encosta no mobiliário,
+	 * nos carros da rua nem na viatura. Null se não tem ou não coube.
+	 */
+	static Carro onibusNaDelegacia(Predio p, List<Trecho> trechos, Greide greide, Desgaste desgaste, Function<Trecho, Frota.Cidade> cidades,
+			Function<Trecho, List<Carro>> daRua, Function<Trecho, List<double[]>> reservas, List<Carro> daFrente) {
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ 0xCA77_0022L));
+		if (r.nextDouble() >= ONIBUS_NA_DELEGACIA) {
+			return null;
+		}
+		Frota.Sorteio sorteio = Frota.sorteio(r, 0, false);
+		sorteio = new Frota.Sorteio(sorteio.cor(), sorteio.cor2(), sorteio.ferrugem(), sorteio.vidro(), sorteio.rodas(), -1, -1, sorteio.extras(), false,
+				sorteio.giro(), sorteio.semente());
+		int[] m = fachada(p);
+		Trecho rua = null;
+		Povoados.Posicao pos = null;
+		for (Trecho t : trechos) {
+			Povoados.Posicao q = Povoados.posicao(t, m[0] + 0.5, m[1] + 0.5);
+			if (q == null || Math.abs(q.lado()) > 12 || q.estacao() < 8 || q.estacao() > t.comprimento() - 8) {
+				continue;
+			}
+			double[] dir = Povoados.direcaoNaEstacao(t, q.estacao());
+			if (Math.abs(dir[0] * m[2] + dir[1] * m[3]) > 0.3) {
+				continue;
+			}
+			if (pos == null || Math.abs(q.lado()) < Math.abs(pos.lado())) {
+				rua = t;
+				pos = q;
+			}
+		}
+		if (rua == null) {
+			return null;
+		}
+		TipoDeCarro tipo = TipoDeCarro.ONIBUS;
+		Via via = rua.via();
+		int ladoDoPredio = pos.lado() >= 0 ? 1 : -1;
+		double lado = ladoDoPredio * Math.min(via.meiaPista - 1, via.meiaPista - tipo.largura / 32.0 - 0.05);
+		Frota.Cidade cidade = cidades.apply(rua);
+		Mistura.Lugar lugar = via == Via.AVENIDA ? Mistura.Lugar.AVENIDA
+				: cidade != null && cidade.metropole() ? Mistura.Lugar.RUA_METROPOLE : Mistura.Lugar.RUA_VILA;
+		List<double[]> reservadas = reservas.apply(rua);
+		List<Carro> outros = new java.util.ArrayList<>(daRua.apply(rua));
+		outros.addAll(daFrente);
+		for (double passo : new double[] {0, 8, -8, 14, -14}) {
+			Carro c = Frota.naPista(rua, greide, desgaste, sorteio, tipo, pos.estacao() + passo, lado, ladoDoPredio, lugar, cidade);
+			if (c == null) {
+				continue;
+			}
+			Pinturas.Pintura e = Pinturas.presidio(tipo, cidade != null ? cidade.semente() : p.semente(),
+					new SplittableRandom(Povoados.mistura(sorteio.semente() ^ 0x7147_0003L)));
+			c = c.comPintura(e.cor(), e.cor2(), e.extras());
+			if (!Frota.encosta(c, rua, reservadas) && !encostaEmAlgum(c, outros)) {
+				return c;
+			}
+		}
+		return null;
 	}
 
 	/** Os blocos do carro encostam nos de algum outro? */

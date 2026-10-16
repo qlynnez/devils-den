@@ -84,7 +84,10 @@ public enum Peca {
 	 * A pedra dos monumentos (Monumentos): os tijolos de pedra, os rachados, a pedra lisa, a laje e o muro (o poste fino de
 	 * pedra: as pernas do cavalo, o braço da estátua, a ponta do obelisco).
 	 */
-	PEDRA, PEDRA_RACHADA, PEDRA_LISA, PEDRA_LAJE, PEDRA_MURO;
+	PEDRA, PEDRA_RACHADA, PEDRA_LISA, PEDRA_LAJE, PEDRA_MURO,
+	// ------------------------------------------------------------ o presídio (M4A3, 15/10/2026)
+	/** O arame em rolo por cima da muralha e do alambrado (o rumo dá o eixo, como o ALAMBRADO) e o holofote apagado da guarita (o rumo é a frente). */
+	CONCERTINA, HOLOFOTE;
 
 	public boolean solida() {
 		return this != NADA && this != AR;

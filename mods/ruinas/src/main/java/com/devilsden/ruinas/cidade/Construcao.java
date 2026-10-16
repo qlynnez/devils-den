@@ -3,6 +3,7 @@ package com.devilsden.ruinas.cidade;
 import java.util.List;
 
 import com.devilsden.ruinas.BlocosDaLogistica;
+import com.devilsden.ruinas.BlocosDaPolicia;
 import com.devilsden.ruinas.BlocosRuinas;
 import com.devilsden.ruinas.DevilsDenRuinas;
 import com.devilsden.ruinas.bloco.AsfaltoComFaixa;
@@ -381,6 +382,9 @@ public final class Construcao {
 			case PEDRA_LISA -> Blocks.SMOOTH_STONE.defaultBlockState();
 			case PEDRA_LAJE -> Blocks.STONE_BRICK_SLAB.defaultBlockState();
 			case PEDRA_MURO -> Blocks.STONE_BRICK_WALL.defaultBlockState();
+			// o presídio (M4A3): a concertina ao longo da muralha e o holofote apagado da guarita
+			case CONCERTINA -> painel(BlocosDaPolicia.CONCERTINA, correEmX);
+			case HOLOFOTE -> virado(BlocosDaPolicia.HOLOFOTE, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}

@@ -89,6 +89,14 @@ public final class Frota {
 		return GUARDADAS.computeIfAbsent(t.semente(), k -> {
 			Sinalizacao sinal = rodovias.sinalizacaoDe(t);
 			List<double[]> reservas = sinal != null ? sinal.reservas(t) : List.of();
+			// os bloqueios policiais da rua (M4A3): as reservas deles somadas às do mobiliário; o carro sorteado ali é descartado (o sorteio
+			// não muda)
+			List<double[]> dosBloqueios = rodovias.reservasDosBloqueios(t);
+			if (!dosBloqueios.isEmpty()) {
+				List<double[]> juntas = new ArrayList<>(reservas);
+				juntas.addAll(dosBloqueios);
+				reservas = juntas;
+			}
 			List<Carro> carros = sortear(t, rodovias.greide(), rodovias.desgaste(), cidade(rodovias, t), reservas,
 					sinal != null ? sinal.pontosDeOnibus(t) : List.of(), sinal != null ? sinal.bicicletarios(t) : List.of());
 			// na cidade (07/10/2026): o batido no poste só onde o poste é da rua (NoPoste.conferir) e as motos e as bicicletas

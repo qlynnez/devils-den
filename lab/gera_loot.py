@@ -98,6 +98,14 @@ TABELAS = {
         item("crossbow", 3, gasto=True), item("shield", 4, gasto=True), item("chainmail_helmet", 3, gasto=True),
         item("chainmail_chestplate", 2, gasto=True), item("spyglass", 2), item("compass", 2),
     ]),
+    # o presídio (M4A3, 15/10/2026; provisório, como o resto): como a delegacia, mais pobre (a cela, o refeitório, a sala da revista)
+    "presidio": ((1, 3), [
+        item("paper", 6, (1, 3)), item("bread", 5), item("bowl", 5, (1, 2)), item("string", 5, (1, 3)), item("chain", 4, (1, 3)),
+        item("iron_nugget", 4, (1, 3)), item("stick", 4, (1, 3)), item("leather", 3), item("book", 2), item("white_wool", 2),
+    ], 70, [
+        item("iron_sword", 2, gasto=True), item("shield", 2, gasto=True), item("chainmail_helmet", 2, gasto=True), item("shears", 2, gasto=True),
+        item("compass", 1),
+    ]),
     # a escola
     "escola": ((2, 4), [
         item("paper", 12, (2, 8)), item("book", 6, (1, 3)), item("writable_book", 3), item("feather", 5, (1, 4)),
