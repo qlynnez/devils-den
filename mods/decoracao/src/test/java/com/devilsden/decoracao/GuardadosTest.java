@@ -99,6 +99,36 @@ class GuardadosTest {
 		assertNull(Mobiliar.loot((net.minecraft.world.level.block.entity.BlockEntity) null));
 	}
 
+	/** A revisão (16/10/2026): a gravação do baú passa inteira e sem sobra (a tabela e a semente, ou os itens, e o nome; nada mais). */
+	@Test
+	void oConteudoDoBauPassaInteiro() {
+		CompoundTag bau = new CompoundTag();
+		bau.putString("LootTable", "devilsden_ruinas:chests/farmacia");
+		bau.putLong("LootTableSeed", 42L);
+		bau.putString("CustomName", "{\"text\":\"x\"}");
+		bau.putString("Lixo", "nao passa");
+		CompoundTag t = Mobiliar.paraOGuardado(bau);
+		assertEquals("devilsden_ruinas:chests/farmacia", t.getString("LootTable"));
+		assertEquals(42L, t.getLong("LootTableSeed"));
+		assertTrue(t.contains("CustomName"));
+		assertTrue(!t.contains("Lixo") && !t.contains("Items"), "só a tabela: " + t);
+		// sem tabela, os itens (o baú que alguém encheu à mão não perde nada)
+		CompoundTag cheio = new CompoundTag();
+		net.minecraft.nbt.ListTag itens = new net.minecraft.nbt.ListTag();
+		CompoundTag um = new CompoundTag();
+		um.putByte("Slot", (byte) 3);
+		um.putString("id", "minecraft:bread");
+		um.putByte("Count", (byte) 2);
+		itens.add(um);
+		cheio.put("Items", itens);
+		CompoundTag t2 = Mobiliar.paraOGuardado(cheio);
+		assertEquals(1, t2.getList("Items", 10).size());
+		assertTrue(!t2.contains("LootTable"));
+		// o já saqueado e o sem baú: vazio (o móvel nasce vazio)
+		assertTrue(Mobiliar.paraOGuardado(new CompoundTag()).isEmpty());
+		assertTrue(Mobiliar.paraOGuardado(null).isEmpty());
+	}
+
 	private static void soDe(Map<Tipo, Map<Mobilia, Integer>> porTipo, Tipo t, Mobilia... permitidos) {
 		Map<Mobilia, Integer> dele = porTipo.getOrDefault(t, Map.of());
 		assertTrue(!dele.isEmpty(), t + " sem guardados");

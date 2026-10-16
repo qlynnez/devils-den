@@ -70,7 +70,7 @@ public enum Ambiente {
 
 	/**
 	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
-	 * (o PRESIDIO do M4A3, feito ao mesmo tempo) já tem a linha e se liga sozinho quando o tipo nascer. O AmbienteTest reprova o tipo das
+	 * (o PRESIDIO do M4A3, feito ao mesmo tempo) já tem a linha e se liga sozinho quando o tipo nascer. O InterioresTest reprova o tipo das
 	 * Ruínas sem linha aqui (antes era o switch sem default que não compilava).
 	 */
 	static final Map<String, Ambiente> POR_NOME = Map.ofEntries(
@@ -87,7 +87,7 @@ public enum Ambiente {
 			Map.entry("HANGAR", NENHUM), Map.entry("TANQUES", NENHUM), Map.entry("ARMAZEM", NENHUM), Map.entry("PATIO_DE_CARGA", NENHUM),
 			Map.entry("PORTICO", NENHUM), Map.entry("PLATAFORMA", NENHUM), Map.entry("ROTATORIA", NENHUM));
 
-	/** O ambiente de BASE do tipo do prédio (pelo nome; o tipo sem linha fica sem móvel, e o AmbienteTest reprova). */
+	/** O ambiente de BASE do tipo do prédio (pelo nome; o tipo sem linha fica sem móvel, e o InterioresTest reprova). */
 	public static Ambiente doTipo(Predio.Tipo tipo) {
 		return doNome(tipo.name());
 	}

@@ -181,20 +181,54 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 	 * O GUARDADO (a 3ª leva): onde o mundo tem o baú (ou o barril) que a Construcao pôs, o móvel guardado do cômodo, com a MESMA tabela e a
 	 * MESMA semente do loot (lidas do baú: o "já saqueado", sem tabela, vira o móvel vazio). Sem o baú ali (o mundo velho, o pedaço de carro
 	 * por cima), nada muda.
+	 * A revisão (16/10/2026): passa a gravação INTEIRA do baú (a tabela e a semente, ou os itens que alguém tenha posto, e o nome), para nada
+	 * sumir; e só mexe onde a região deixa escrever (senão o baú perdia o conteúdo e ficava sem o móvel).
 	 */
 	private static boolean trocarGuardado(WorldGenLevel level, BlockPos.MutableBlockPos pos, Guardados.Guardado g) {
 		BlockPos aqui = new BlockPos(g.x(), g.y(), g.z());
+		if (level.isOutsideBuildHeight(aqui) || !level.ensureCanWrite(aqui)) {
+			return false;
+		}
 		BlockState antes = level.getBlockState(aqui);
 		if (!(antes.getBlock() instanceof ChestBlock) && !(antes.getBlock() instanceof BarrelBlock)) {
 			return false;
 		}
-		Loot loot = loot(level.getBlockEntity(aqui));
+		BlockEntity velho = level.getBlockEntity(aqui);
+		CompoundTag conteudo = paraOGuardado(velho == null ? null : velho.saveWithoutMetadata());
+		// o baú sai antes (senão a região devolvia o baú velho no lugar do móvel novo)
 		level.getChunk(aqui).removeBlockEntity(aqui);
-		level.setBlock(aqui, BlocosDaDecoracao.bloco(g.mobilia()).estado(g.rumo(), g.estado()), 2);
-		if (loot != null && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
-			novo.setLootTable(loot.tabela(), loot.semente());
+		if (!level.setBlock(aqui, BlocosDaDecoracao.bloco(g.mobilia()).estado(g.rumo(), g.estado()), 2)) {
+			return false;
+		}
+		if (!conteudo.isEmpty() && level.getBlockEntity(aqui) instanceof RandomizableContainerBlockEntity novo) {
+			// o load lê a tabela e a semente (sorteio na primeira abertura) ou os itens, como o jogo grava; nunca o getItem aqui (o
+			// unpackLootTable sem o mundo do bloco quebra na geração)
+			novo.load(conteudo);
 		}
 		return true;
+	}
+
+	/**
+	 * O que passa do baú para o móvel guardado (sem o jogo): a tabela e a semente do loot (LootTable e LootTableSeed) ou, sem tabela, os
+	 * itens (Items); e o nome (CustomName). O vazio (o já saqueado) volta vazio.
+	 */
+	public static CompoundTag paraOGuardado(CompoundTag bau) {
+		CompoundTag t = new CompoundTag();
+		if (bau == null) {
+			return t;
+		}
+		if (bau.contains(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, 8)) {
+			t.putString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG, bau.getString(RandomizableContainerBlockEntity.LOOT_TABLE_TAG));
+			if (bau.contains(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG, 4)) {
+				t.putLong(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG, bau.getLong(RandomizableContainerBlockEntity.LOOT_TABLE_SEED_TAG));
+			}
+		} else if (bau.contains("Items", 9) && !bau.getList("Items", 10).isEmpty()) {
+			t.put("Items", bau.getList("Items", 10).copy());
+		}
+		if (bau.contains("CustomName", 8)) {
+			t.putString("CustomName", bau.getString("CustomName"));
+		}
+		return t;
 	}
 
 	/** A tabela e a semente do loot de um baú. */

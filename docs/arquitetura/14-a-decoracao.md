@@ -154,7 +154,10 @@ bebidas ou o armário de cozinha; a escola e o shopping, o armário de aço; a d
 armário de bombeiro; o tipo sem ambiente (o galpão, o armazém, o hangar), o barril vira o tambor e o baú a bancada (60%) ou o armário;
 o esqueleto e o muro, o gaveteiro largado. No mundo, o Mobiliar só troca onde ainda está o baú ou o barril do jogo: lê a tabela e a
 semente do loot dele (`LootTable`, `LootTableSeed`, como o jogo grava), tira o baú e põe o móvel com as mesmas (o "já saqueado", sem
-tabela, vira o móvel vazio). As Ruínas não mudam.
+tabela, vira o móvel vazio). As Ruínas não mudam. Desde a revisão de 16/10/2026 passa a gravação inteira do baú (`Mobiliar.paraOGuardado`:
+a tabela e a semente, ou os itens se alguém encheu à mão, e o nome) pelo `load` do móvel, nunca pelo `getItem` (o sorteio do loot sem o
+mundo do bloco quebraria na geração), e só onde a região deixa escrever (`ensureCanWrite`): senão o baú perdia o conteúdo sem virar móvel.
+O guardado posto à mão com o item renomeado leva o nome (como o baú do jogo).
 
 ### A indústria (InterioresDaIndustria, a 3ª leva)
 A obra pronta de cada lote do distrito (a `Obra.Pronta` do M4A5, no quadro u, y, v) vira um Volume (o y 0 sólido é o piso; o concreto nos
@@ -202,7 +205,8 @@ em cima dela; só se a laje de baixo está mesmo ali.
   agrupadas, o balcão da recepção a até 4 da fachada, a prateleira no vidro), `LixoNasRuasTest` (só na calçada, a rodovia limpa, a pista da rodovia
   ganha da calçada da rua no encontro, de tudo um pouco), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
   machado), `GuardadosTest` (a 3ª leva: um móvel guardado por baú, no lugar e no rumo dele, nunca tombado, o móvel de cada tipo de
-  prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel), `InterioresDaIndustriaTest` (as obras da
+  prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel; desde a revisão, a gravação inteira e sem sobra: a tabela, ou os itens, e o
+  nome), `InterioresDaIndustriaTest` (as obras da
   entrada e dos cinco tipos de lote: nada dentro de bloco nem voando, o escritório, o refeitório e o galpão com os móveis deles, a
   colocada girada nos quatro rumos) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
   bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades.

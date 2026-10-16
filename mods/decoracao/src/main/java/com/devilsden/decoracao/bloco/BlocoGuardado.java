@@ -9,8 +9,10 @@ import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -43,6 +45,14 @@ public class BlocoGuardado extends BlocoMovel implements EntityBlock {
 			jogador.openMenu(guardado);
 		}
 		return InteractionResult.CONSUME;
+	}
+
+	/** O item renomeado na bigorna dá o nome ao móvel (como o baú e o barril do jogo). */
+	@Override
+	public void setPlacedBy(Level mundo, BlockPos pos, BlockState estado, LivingEntity quem, ItemStack item) {
+		if (item.hasCustomHoverName() && mundo.getBlockEntity(pos) instanceof GuardadoBlockEntity guardado) {
+			guardado.setCustomName(item.getHoverName());
+		}
 	}
 
 	@Override
