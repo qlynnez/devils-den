@@ -22,8 +22,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
- * OS BLOQUEIOS POLICIAIS (M4A3, 15/10/2026): o número por metrópole (1 + raio / 150, mais o do presídio) e por vila (25% com um); o da
- * fachada do presídio; nenhuma peça a menos de 12 de uma esquina, num ponto de ônibus, numa reserva do mobiliário, fora da faixa da via;
+ * OS BLOQUEIOS POLICIAIS (M4A3, 15/10/2026): o número por metrópole (1 + raio / 150; o do presídio saiu da cidade com ele em 17/10/2026)
+ * e por vila (25% com um); nenhuma peça a menos de 12 de uma esquina, num ponto de ônibus, numa reserva do mobiliário, fora da faixa da via;
  * as reservas dentro da faixa; duas peças nunca na mesma coluna; o mesmo plano duas vezes; e, na metrópole com a queda, nada no núcleo,
  * nos montes nem no voo baixo.
  */
@@ -83,8 +83,6 @@ class BloqueiosTest {
 		int n = 30;
 		int total = 0;
 		int esperado = 0;
-		int comPresidio = 0;
-		int naFachada = 0;
 		TreeMap<String, Integer> arranjos = new TreeMap<>();
 		TreeMap<String, Integer> vias = new TreeMap<>();
 		int cones = 0;
@@ -95,14 +93,11 @@ class BloqueiosTest {
 			Cidade c = metropole(i, QuedaNaMetropole.Regras.PADRAO);
 			List<Bloqueio> lista = c.bloqueios().lista();
 			c.bloqueios().recusas().forEach((k, v) -> recusas.merge(k, v, Integer::sum));
-			int quer = 1 + c.planta().metropole().raio() / 150 + (c.planta().presidio() != null ? 1 : 0);
+			// desde 17/10/2026 o presídio fica fora da cidade (o bloqueio da frente dele é da esplanada: PrediosDoPresidioTest)
+			int quer = 1 + c.planta().metropole().raio() / 150;
 			esperado += quer;
 			total += lista.size();
 			assertTrue(lista.size() <= quer, "bloqueios demais: " + lista.size());
-			if (c.planta().presidio() != null) {
-				comPresidio++;
-				naFachada += lista.stream().anyMatch(Bloqueio::doPresidio) ? 1 : 0;
-			}
 			for (Bloqueio b : lista) {
 				conferir(b, c.sinal());
 				arranjos.merge(b.arranjo().name(), 1, Integer::sum);
@@ -122,10 +117,9 @@ class BloqueiosTest {
 			Cidade outra = metropole(i, QuedaNaMetropole.Regras.PADRAO);
 			assertEquals(texto(lista), texto(outra.bloqueios().lista()), "o plano mudou na segunda vez");
 		}
-		System.out.printf("[medida] bloqueios: %d de %d pedidos em %d metrópoles; presídio na fachada %d de %d; arranjos %s; vias %s; cones %d "
-				+ "(%d caídos); carros na fila %d; recusas %s%n", total, esperado, n, naFachada, comPresidio, arranjos, vias, cones, caidos, fila, recusas);
+		System.out.printf("[medida] bloqueios: %d de %d pedidos em %d metrópoles; arranjos %s; vias %s; cones %d (%d caídos); carros na fila %d; "
+				+ "recusas %s%n", total, esperado, n, arranjos, vias, cones, caidos, fila, recusas);
 		assertTrue(total >= 0.8 * esperado, "poucos bloqueios: " + total + " de " + esperado);
-		assertTrue(comPresidio == 0 || naFachada >= 0.7 * comPresidio, "o bloqueio da fachada do presídio faltou: " + naFachada + " de " + comPresidio);
 	}
 
 	@Test

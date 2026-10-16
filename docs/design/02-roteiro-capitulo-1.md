@@ -424,6 +424,19 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    avenidas das metrópoles (1 + raio / 150, mais um na fachada do presídio) e em 25% das vilas; a viatura na delegacia de 25% para 45%;
    as celas mobiliadas (a cama e a privada). [[../arquitetura/08-cidades-e-estradas]] e [[../arquitetura/09-os-carros]]. Falta rodar o
    roteiro `m4a3` num mundo novo e as fotos. O comboio na rodovia ficou no corte (o plano, 6).
+   Situação (17/10/2026): o dono viu as pranchas e achou o presídio excelente, com a ressalva 1 ([[01-capitulo-1-ambientacao]], "As
+   ressalvas do dono depois da corrida"): o presídio periférico, como uma base militar, e não no meio de prédios comerciais. **Feito na
+   conta, para o dono revisar:** o presídio SAIU do quarteirão da metrópole (a planta da cidade voltou à de antes do M4A3, e o hash dos
+   planos da queda voltou ao número de antes) e fica na FRANJA da cidade (de 40 a 140 blocos da borda, ~89 em média), com a frente virada
+   para ela, longe das rodovias, das ruínas, dos aeroportos, das pistas, das quedas, dos distritos industriais e das bases militares; em
+   volta, a CERCA DE FORA com a concertina e as torres de luz, a FAIXA DE SEGURANÇA aberta e a ESPLANADA com o estacionamento dos
+   visitantes, a guarita de fora e o BLOQUEIO POLICIAL (que antes ficava na rua da fachada); o ACESSO asfaltado próprio até a rodovia mais
+   perto (reto ou com a curva, em rampa suave). O presídio murado (a muralha, as guaritas, os pavilhões, as celas mobiliadas, o pátio com o
+   ônibus de presos) é o mesmo desenho de antes. A frequência: o mesmo dado de ~50%; medido, ~38% das metrópoles (79% das sorteadas
+   acharam lugar; antes, no quarteirão, 42,5%). Todos os números são proposta do agente. Revisado no mesmo dia (17/10/2026): o acesso
+   termina na altura do asfalto da rodovia (antes, na do chão cru), nunca num pedaço destruído dela, e sai do portão afastando-se do
+   lote (antes podia correr colado na cerca da frente); nenhum cone ou cavalete do bloqueio debaixo de uma viatura. Vistos só nas prévias
+   da conta; falta rodar o roteiro `m4a3` (refeito, num mundo novo: o presídio isolado com a cidade ao fundo) e as fotos.
 2. **M4A4 — As forças militares:** as bases militares e os veículos (jipes, helicópteros, aviões militares, caminhões militares);
    os bloqueios militares bem menos frequentes que os da polícia, nas rodovias, em pontos específicos.
    Situação (15/10/2026): os **veículos** feitos, para o dono revisar (o jipe, o caminhão de tropa, o blindado leve, o helicóptero e
@@ -437,6 +450,18 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    rodovia; os bloqueios militares na entrada das metrópoles e no acesso de cada base, ~1 para cada 8 da polícia (as barreiras, os
    sacos de areia, os veículos atravessados, a fila de carros civis antes) ([[../arquitetura/16-as-bases-militares]]). Vistos só nas
    prévias da conta; falta rodar o roteiro `militares-bases` no jogo e as fotos.
+   Situação (17/10/2026): a **2ª rodada**, pelas ressalvas do dono depois da corrida ([[01-capitulo-1-ambientacao]], "As ressalvas do
+   dono depois da corrida"), feita na conta, para o dono revisar: a **base aérea** mais comum (a metrópole sorteada tenta a base aérea
+   primeiro: ~1/3 das bases no relevo dos testes, em qualquer metrópole) e mais marcante (a pista de ~210, a pista de taxiamento, a
+   linha de voo com os caças em fila, alguns destruídos, os hangares de chapa em arco com o caça dentro, a torre de controle, os
+   helicópteros no pátio e no heliponto, o avião de transporte); o **acampamento** dos soldados (as barracas de lona verde ou areia,
+   rasgadas, com as varas, os catres, a mesa dobrável, as caixas, os galões, o varal e o lixo; o ninho de metralhadora vazio) ao lado de
+   ~85% dos bloqueios das entradas e de ~2/3 dos dos acessos das bases, e dentro de toda base; a **roda solta** sempre deitada (a ressalva 4,
+   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Revisada em 17/10/2026 (o acampamento do
+   acesso da base cortado na divisa do chunk, o terreno reservado e o talude da ferrovia; a prova de que a Frota e as peças das rodovias
+   saem iguais ao main de antes: [[../arquitetura/16-as-bases-militares]], "A revisão da 2ª rodada"). Vistos só nas prévias da conta;
+   falta rodar os roteiros `militares-bases` (num mundo novo, a base aérea e o bloqueio com o acampamento) e `pecas-soltas` (as câmeras
+   mais perto).
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
    Situação (16/10/2026): a **1ª rodada** feita na conta, para o dono revisar (o M4A5, nome do agente; o mapa das plantas no plano

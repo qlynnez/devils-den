@@ -371,7 +371,7 @@ def cena(nome):
             ("coluna_do_elevador", {"facing": "west", "parte": p}, (10, y, 0)) for y, p in enumerate(("baixo", "meio", "cima"))]
         bancas = [("banca_da_feira", {"facing": "north", "forma": f}, (13 + i, 0, 0)) for i, f in
                   enumerate(("podre", "seca", "vazia", "balanca", "tombada", "chao"))]
-        lona = lambda x, y, z, cor, forma="inteira", f="north": ("lona", {"facing": f, "cor": cor, "forma": forma}, (x, y, z))
+        lona = lambda x, y, z, cor, forma="inteira", f="north": ("lona_da_feira", {"facing": f, "cor": cor, "forma": forma}, (x, y, z))
         barraca = [poste(x, y, z) for x in (13, 16) for z in (3, 4) for y in (0, 1)] + [
             ("banca_da_feira", {"facing": "north", "forma": "podre"}, (14, 0, 3)), ("banca_da_feira", {"facing": "north", "forma": "balanca"},
                                                                                  (15, 0, 3))] + [

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "devilsden_ruinas:block/vara"
+    },
+    "axis=z": {
+      "model": "devilsden_ruinas:block/vara",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "devilsden_ruinas:block/vara",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

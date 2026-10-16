@@ -3,7 +3,7 @@ package com.devilsden.ruinas.cidade;
 import com.devilsden.ruinas.bloco.BancaDaFeira;
 import com.devilsden.ruinas.bloco.CaixaEletronico;
 import com.devilsden.ruinas.bloco.ColunaDoElevador;
-import com.devilsden.ruinas.bloco.Lona;
+import com.devilsden.ruinas.bloco.LonaDaFeira;
 import com.devilsden.ruinas.bloco.PortaDoCofre;
 import com.devilsden.ruinas.povoado.Povoados;
 
@@ -56,8 +56,8 @@ final class ComercioNaConstrucao {
 			case BANCA -> estado.setValue(BancaDaFeira.FORMA, formaDaBanca(dado(semente, x * 31 + ly, z, 0xBA2CA)));
 			case BANCA_TOMBADA -> estado.setValue(BancaDaFeira.FORMA, BancaDaFeira.Forma.TOMBADA);
 			case CAIXOTES -> estado.setValue(BancaDaFeira.FORMA, BancaDaFeira.Forma.CHAO);
-			default -> estado.setValue(Lona.COR, cor(peca)).setValue(Lona.FORMA, v.em(lx, ly + 1, lz).lona() ? Lona.Forma.CAIDA
-					: dado(semente, x * 31 + ly, z, 0x1092) < LONA_RASGADA ? Lona.Forma.RASGADA : Lona.Forma.INTEIRA);
+			default -> estado.setValue(LonaDaFeira.COR, cor(peca)).setValue(LonaDaFeira.FORMA, v.em(lx, ly + 1, lz).lona() ? LonaDaFeira.Forma.CAIDA
+					: dado(semente, x * 31 + ly, z, 0x1092) < LONA_RASGADA ? LonaDaFeira.Forma.RASGADA : LonaDaFeira.Forma.INTEIRA);
 		};
 	}
 
@@ -68,13 +68,13 @@ final class ComercioNaConstrucao {
 	}
 
 	/** A cor do bloco da lona pela peça. */
-	static Lona.Cor cor(Peca peca) {
+	static LonaDaFeira.Cor cor(Peca peca) {
 		return switch (peca) {
-			case LONA_AZUL -> Lona.Cor.AZUL;
-			case LONA_LARANJA -> Lona.Cor.LARANJA;
-			case LONA_VERDE -> Lona.Cor.VERDE;
-			case LONA_AMARELA -> Lona.Cor.AMARELA;
-			default -> Lona.Cor.VERMELHA;
+			case LONA_AZUL -> LonaDaFeira.Cor.AZUL;
+			case LONA_LARANJA -> LonaDaFeira.Cor.LARANJA;
+			case LONA_VERDE -> LonaDaFeira.Cor.VERDE;
+			case LONA_AMARELA -> LonaDaFeira.Cor.AMARELA;
+			default -> LonaDaFeira.Cor.VERMELHA;
 		};
 	}
 

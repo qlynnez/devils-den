@@ -87,9 +87,10 @@ public final class Estacionar implements Estrada.DepoisDasRuinas {
 				if (NaFrente.temCarros(p.tipo()) && p.encosta(x0, z0, x0 + 15, z0 + 15, 12 + TipoDeCarro.ALCANCE_DA_RUA)) {
 					carros.addAll(NaFrente.doPredio(rodovias, p));
 				}
-				// o ônibus de presos e as viaturas no pátio do presídio (M4A3)
+				// o ônibus de presos e as viaturas no pátio do presídio (M4A3); desde 17/10/2026, fora da cidade, também as viaturas do bloqueio
+				// e os carros largados na esplanada dele
 				if (p.tipo() == Predio.Tipo.PRESIDIO && p.encosta(x0, z0, x0 + 15, z0 + 15, TipoDeCarro.ALCANCE_DA_RUA)) {
-					for (Carro c : NoPresidio.doPredio(rodovias, p, () -> rodovias.volume(p, planta.explosoes()))) {
+					for (Carro c : NoPresidio.doPredio(planta, p, () -> rodovias.volume(p, planta.explosoes()))) {
 						int a = TipoDeCarro.ALCANCE_DA_RUA;
 						if (c.x() >= x0 - a && c.x() <= x0 + 15 + a + 1 && c.z() >= z0 - a && c.z() <= z0 + 15 + a + 1) {
 							carros.add(c);

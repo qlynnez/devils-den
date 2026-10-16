@@ -1,0 +1,188 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "galao": "devilsden_ruinas:block/galao",
+    "ferro": "devilsden_ruinas:block/ferro_verde",
+    "particle": "devilsden_ruinas:block/galao"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        4
+      ],
+      "to": [
+        6,
+        9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#galao"
+        },
+        "south": {
+          "texture": "#galao"
+        },
+        "east": {
+          "texture": "#galao"
+        },
+        "west": {
+          "texture": "#galao"
+        },
+        "up": {
+          "texture": "#galao"
+        },
+        "down": {
+          "texture": "#galao"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        9,
+        6
+      ],
+      "to": [
+        5.5,
+        10.5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        10.5
+      ],
+      "to": [
+        5,
+        10,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        9,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#galao"
+        },
+        "south": {
+          "texture": "#galao"
+        },
+        "east": {
+          "texture": "#galao"
+        },
+        "west": {
+          "texture": "#galao"
+        },
+        "up": {
+          "texture": "#galao"
+        },
+        "down": {
+          "texture": "#galao"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          0,
+          7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        8.5,
+        9,
+        5
+      ],
+      "to": [
+        11.5,
+        10.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ferro"
+        },
+        "south": {
+          "texture": "#ferro"
+        },
+        "east": {
+          "texture": "#ferro"
+        },
+        "west": {
+          "texture": "#ferro"
+        },
+        "up": {
+          "texture": "#ferro"
+        },
+        "down": {
+          "texture": "#ferro"
+        }
+      },
+      "rotation": {
+        "origin": [
+          10,
+          0,
+          7
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

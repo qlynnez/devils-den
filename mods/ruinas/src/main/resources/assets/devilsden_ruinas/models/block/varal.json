@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "corda": "devilsden_ruinas:block/corda",
+    "pano1": "devilsden_ruinas:block/pano_oliva",
+    "pano2": "devilsden_ruinas:block/pano_caqui",
+    "particle": "devilsden_ruinas:block/corda"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13,
+        7.75
+      ],
+      "to": [
+        16,
+        13.5,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#corda"
+        },
+        "south": {
+          "texture": "#corda"
+        },
+        "east": {
+          "texture": "#corda"
+        },
+        "west": {
+          "texture": "#corda"
+        },
+        "up": {
+          "texture": "#corda"
+        },
+        "down": {
+          "texture": "#corda"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        7,
+        7.9
+      ],
+      "to": [
+        6.5,
+        13,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pano1"
+        },
+        "south": {
+          "texture": "#pano1"
+        },
+        "up": {
+          "texture": "#pano1"
+        },
+        "down": {
+          "texture": "#pano1"
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        8.5,
+        7.9
+      ],
+      "to": [
+        14,
+        13,
+        8.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pano2"
+        },
+        "south": {
+          "texture": "#pano2"
+        },
+        "up": {
+          "texture": "#pano2"
+        },
+        "down": {
+          "texture": "#pano2"
+        }
+      }
+    }
+  ]
+}

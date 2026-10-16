@@ -132,6 +132,57 @@ public final class ObrasDaBase {
 					fez |= peca(level, pos, p);
 				}
 			}
+			for (Colocada a : b.acampamentos()) {
+				fez |= acampamento(level, pos, a, x0, z0);
+			}
+		}
+		return fez;
+	}
+
+	/** O chão do acampamento pode ficar até isto acima ou abaixo do nível dele (o resto é aplainado; mais longe, a coluna fica sem). */
+	static final int APLAINA = 4;
+
+	/**
+	 * O ACAMPAMENTO dos soldados ao lado do bloqueio (17/10/2026) nas colunas do chunk: o chão da coluna vai para o nível do acampamento (o
+	 * y0 da obra; aterrado com o bloco do chão, ou cortado), o que estava em cima sai (o mato, a árvore: Estrada.limparAcima) e as células da
+	 * obra vão no lugar, giradas pela frente dela. A coluna com água, ou com o chão a mais de APLAINA do nível, fica como estava (sem a parte
+	 * do acampamento dela): o chunk nunca lê o vizinho, e o mesmo acampamento sai igual em qualquer ordem.
+	 */
+	static boolean acampamento(WorldGenLevel level, BlockPos.MutableBlockPos pos, Colocada c, int x0, int z0) {
+		int[] r = c.retangulo();
+		int nivel = c.y0();
+		boolean fez = false;
+		for (int x = Math.max(x0, r[0]); x <= Math.min(x0 + 15, r[2]); x++) {
+			for (int z = Math.max(z0, r[1]); z <= Math.min(z0 + 15, r[3]); z++) {
+				int topo = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+				BlockState s = level.getBlockState(pos.set(x, topo, z));
+				while (topo > level.getMinBuildHeight() && (s.isAir() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
+						|| s.canBeReplaced() && s.getFluidState().isEmpty())) {
+					topo--;
+					s = level.getBlockState(pos.set(x, topo, z));
+				}
+				if (!s.getFluidState().isEmpty() || Math.abs(topo - nivel) > APLAINA) {
+					continue;
+				}
+				BlockState chao = s.isCollisionShapeFullBlock(level, pos) ? s : Blocks.COARSE_DIRT.defaultBlockState();
+				for (int y = topo + 1; y <= nivel; y++) {
+					level.setBlock(pos.set(x, y, z), chao, 2);
+				}
+				for (int y = topo; y > nivel; y--) {
+					level.setBlock(pos.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+				Estrada.limparAcima(level, pos, x, nivel + 1, z);
+				int[] uv = c.local(x, z);
+				short[] coluna = c.obra().coluna(uv[0], uv[1]);
+				if (coluna != null) {
+					for (int i = 0; i < coluna.length; i += 2) {
+						int codigo = coluna[i + 1] & 0xFFFF;
+						level.setBlock(pos.set(x, nivel + coluna[i], z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c),
+								2);
+					}
+				}
+				fez = true;
+			}
 		}
 		return fez;
 	}

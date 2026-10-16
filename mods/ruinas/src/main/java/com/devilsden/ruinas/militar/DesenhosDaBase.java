@@ -22,8 +22,12 @@ import com.devilsden.ruinas.militar.Bases.Porte;
  * avariados e destruídos, o chão queimado debaixo destes) e as CASAMATAS de sacos de areia;</li>
  * <li>no batalhão e na base aérea: o HANGAR (a garagem e a oficina: o galpão de frente aberta), o HELIPONTO (a borda amarela e o H
  * branco: só a letra do heliponto, nenhuma palavra) com o helicóptero, o refeitório e os TANQUES de combustível deitados;</li>
- * <li>na base aérea: a PISTA curta de placas de concreto (as faixas brancas da cabeceira e o eixo tracejado) e o PÁTIO das aeronaves
- * com o avião de TRANSPORTE e às vezes o caça.</li>
+ * <li>na base aérea (refeita em 17/10/2026, a ressalva do dono: "uma base militar das forças aéreas, onde a presença de tais veículos
+ * seria mais marcante"): o AERÓDROMO do lado +u da rua (aerodromo): a PISTA de ~210 de placas de concreto, a pista de taxiamento, a LINHA
+ * DE VOO com os CAÇAS EM FILA (alguns destruídos) e os HELICÓPTEROS no pátio, os HANGARES DOS CAÇAS de chapa em arco abertos para ela
+ * com o caça dentro, a TORRE DE CONTROLE pequena e o PÁTIO DO TRANSPORTE com o avião; às vezes o caça na cabeceira;</li>
+ * <li>em toda base, desde 17/10/2026 (a ressalva do dono das tendas): o ACAMPAMENTO dos soldados (Acampamento: as barracas de lona, o
+ * ninho de metralhadora vazio, a mesa, as caixas, os galões, o varal, o lixo), depois de tudo (os sorteios de antes não mudam).</li>
  * </ul>
  * O ESTRAGO: um alojamento bombardeado (a cratera no prédio, o entulho, o chão queimado; sem fogo), a torre de vigia caída, os rasgos da
  * cerca. Depois de desenhada, o suporte (nada voando). Sem água, sem fogo, sem palavra, sem insígnia (o IndustriasTest e o
@@ -156,9 +160,10 @@ public final class DesenhosDaBase {
 			torre(p, c[0], c[1], caida);
 			caidas += caida ? 1 : 0;
 		}
-		// a base aérea: a pista e o pátio das aeronaves primeiro (fixos), do lado +u
+		// a base aérea: o aeródromo inteiro primeiro (fixo), do lado +u da rua (17/10/2026: a pista maior, a pista de taxiamento, a linha
+		// de voo com os caças em fila, os hangares com o caça dentro, a torre de controle, os helicópteros e o pátio do transporte)
 		if (porte == Porte.BASE_AEREA) {
-			pista(p);
+			aerodromo(p);
 		}
 		// o pátio das viaturas primeiro (o maior e o que a base mais precisa), depois as partes, das grandes para as pequenas
 		int[] vagas = switch (porte) {
@@ -168,7 +173,8 @@ public final class DesenhosDaBase {
 		};
 		patio(p, vagas[0], vagas[1]);
 		if (porte != Porte.POSTO) {
-			int hangares = porte == Porte.BASE_AEREA ? 1 + r.nextInt(2) : 1;
+			// na base aérea, a garagem das viaturas (os caças têm os hangares do aeródromo)
+			int hangares = 1;
 			for (int i = 0; i < hangares; i++) {
 				hangar(p, porte);
 			}
@@ -214,6 +220,34 @@ public final class DesenhosDaBase {
 			int cv = (alvo.v0() + alvo.v1()) / 2;
 			cratera(p, cu, 6, cv, 5 + r.nextInt(3));
 			p.marcos.add(new Marco("bombardeado", cu + 0.5, cv + 0.5, 4));
+		}
+		// o ACAMPAMENTO dos soldados (17/10/2026, depois de tudo: os sorteios de antes não mudam): as barracas de lona, o ninho de
+		// metralhadora vazio, a mesa, as caixas, os galões, o varal e o lixo, num lugar livre, de frente para a portaria
+		int acampamentos = switch (porte) {
+			case POSTO -> 1;
+			case BATALHAO -> 1 + r.nextInt(2);
+			case BASE_AEREA -> 2;
+		};
+		int cor = r.nextDouble() < 0.6 ? 0 : 1;
+		int feitos = 0;
+		for (int i = 0; i < acampamentos; i++) {
+			// o de duas barracas; sem lugar para ele (o batalhão é apertado), o de uma
+			int la = Acampamento.COM_DUAS;
+			int[] at = p.achar(la, Acampamento.FUNDO, 2);
+			if (at == null) {
+				la = Acampamento.COM_UMA;
+				at = p.achar(la, Acampamento.FUNDO, 2);
+			}
+			if (at == null) {
+				continue;
+			}
+			Acampamento.desenhar(o, at[0], at[1], la, Acampamento.FUNDO, la == Acampamento.COM_DUAS ? 2 : 1, r.nextBoolean(), cor, p.falta, r);
+			p.parte("acampamento", at[0], at[1], la, Acampamento.FUNDO);
+			p.marcos.add(new Marco("acampamento", at[0] + la / 2.0, at[1] + 1, 1));
+			feitos++;
+		}
+		if (feitos > 0) {
+			p.texto.add(feitos + " acampamento(s) com as barracas");
 		}
 		int tiradas = o.suporte();
 		String descricao = String.format(Locale.ROOT, "%s: %s; %d torre(s)%s%s; estado %.2f (%d soltas tiradas)", porte.name().toLowerCase(Locale.ROOT),
@@ -416,22 +450,54 @@ public final class DesenhosDaBase {
 		p.marcos.add(new Marco("torre", u0 + 2, v0 + 2, 10));
 	}
 
+	// ============================================================================================ o aeródromo da base aérea
+	/** A pista da base aérea: a largura (17/10/2026: de 18 para 22) e a margem dela até a cerca de dentro. */
+	static final int LARGURA_DA_PISTA = 22;
+	/** A pista de taxiamento e a linha de voo (o pátio dos caças em fila), de través. */
+	static final int TAXIAMENTO = 8;
+	static final int LINHA_DE_VOO = 26;
+	/** O fundo (de través) da fileira dos hangares dos caças e a largura (ao longo da pista) de cada um. */
+	static final int FUNDO_DO_HANGAR = 18;
+	static final int LARGURA_DO_HANGAR = 16;
+	/** O passo da fila dos caças na linha de voo (o caça tem 9,5 de envergadura) e o dos helicópteros (o rotor tem ~17,6). */
+	static final int PASSO_DOS_CACAS = 13;
+	static final int PASSO_DOS_HELICOPTEROS = 19;
+	/** As chances (proposta do agente): a vaga da linha de voo vazia, o caça no hangar, o helicóptero na vaga dele, o caça na cabeceira. */
+	static final double VAGA_VAZIA = 0.15;
+	static final double CACA_NO_HANGAR = 0.85;
+	static final double HELICOPTERO_NO_PATIO = 0.85;
+	static final double CACA_NA_CABECEIRA = 0.6;
+
 	/**
-	 * A PISTA da base aérea, do lado +u: as placas de concreto (18 de largura), as faixas brancas da cabeceira nas duas pontas, o eixo
-	 * tracejado; ao lado, o PÁTIO das aeronaves (o asfalto com a faixa amarela de guia), com o avião de transporte e às vezes o caça.
+	 * O AERÓDROMO da base aérea (17/10/2026; a ressalva do dono: "seria legal ter uma base militar das forças aéreas, onde a presença de
+	 * tais veículos seria mais marcante"; tudo proposta do agente), do lado +u da rua da portaria, de través (de +u para dentro):
+	 * <ul>
+	 * <li>a PISTA de placas de concreto (LARGURA_DA_PISTA, quase de ponta a ponta do núcleo: ~210 blocos), a borda e as faixas brancas
+	 * da cabeceira nas duas pontas, o eixo tracejado, as placas rachadas pelo estado;</li>
+	 * <li>o acostamento de cascalho e a PISTA DE TAXIAMENTO de asfalto (a faixa amarela no meio), ligada à pista nas duas pontas e no
+	 * meio;</li>
+	 * <li>a LINHA DE VOO: o asfalto com as vagas pintadas e os CAÇAS EM FILA (o nariz para a pista; parados, avariados e alguns
+	 * destruídos, de barriga, com o chão queimado debaixo), e na frente dela, os HELICÓPTEROS no pátio;</li>
+	 * <li>os HANGARES DOS CAÇAS (a fileira atrás da linha de voo, abertos para ela: as paredes e o teto de chapa em arco, o caça dentro), a
+	 * TORRE DE CONTROLE pequena (o fuste de concreto, a cabine de vidro quebrado, o teto de chapa, a antena e a escada de mão) e o PÁTIO DO
+	 * TRANSPORTE (o avião de transporte parado, de frente para a pista, os tambores e os pallets da carga);</li>
+	 * <li>e às vezes o CAÇA NA CABECEIRA da pista.</li>
+	 * </ul>
+	 * Todo o lado +u fica com o chão pintado (o asfalto, o concreto, o cascalho): o achar das outras partes não entra nele.
 	 */
-	static void pista(Prancheta p) {
+	static void aerodromo(Prancheta p) {
 		Obra o = p.o;
 		SplittableRandom r = p.r;
-		int u1 = o.lu - CERCA_DE_DENTRO - 4;
-		int u0 = u1 - 17;
-		int v0 = CERCA_DE_DENTRO + 16;
+		// a pista
+		int u1 = o.lu - CERCA_DE_DENTRO - 5;
+		int u0 = u1 - LARGURA_DA_PISTA + 1;
+		int v0 = CERCA_DE_DENTRO + 12;
 		int v1 = o.lv - CERCA_DE_DENTRO - 5;
 		int meio = (u0 + u1) / 2;
 		for (int v = v0; v <= v1; v++) {
 			for (int u = u0; u <= u1; u++) {
-				boolean cabeceira = (v - v0 < 5 || v1 - v < 5) && (u - u0) % 3 == 1 && u > u0 + 1 && u < u1 - 1;
-				boolean eixo = (u == meio || u == meio + 1) && (v - v0) % 10 < 5 && v - v0 > 8 && v1 - v > 8;
+				boolean cabeceira = (v - v0 < 6 || v1 - v < 6) && (u - u0) % 3 == 1 && u > u0 + 1 && u < u1 - 1;
+				boolean eixo = (u == meio || u == meio + 1) && (v - v0) % 12 < 6 && v - v0 > 10 && v1 - v > 10;
 				boolean borda = u == u0 || u == u1;
 				boolean rachada = o.dado(u / 2, 0, v / 2, 48) < 0.08 + 0.15 * p.falta;
 				Material m = cabeceira || eixo || borda ? Material.PINTURA_BRANCA : rachada ? Material.CONCRETO_RACHADO : Material.PLACA_DE_CONCRETO;
@@ -440,34 +506,271 @@ public final class DesenhosDaBase {
 		}
 		p.parte("pista", u0, v0, u1 - u0 + 1, v1 - v0 + 1);
 		p.marcos.add(new Marco("pista", meio + 1, (v0 + v1) / 2.0, 0));
-		// o pátio das aeronaves, do lado de dentro da pista, no meio do comprimento
-		int pu1 = u0 - 2;
-		int pu0 = pu1 - 35;
-		int pv0 = (v0 + v1) / 2 - 22;
-		int pv1 = pv0 + 43;
-		for (int v = pv0; v <= pv1; v++) {
-			for (int u = pu0; u <= pu1; u++) {
-				boolean guia = v == (pv0 + pv1) / 2 && u % 4 < 2;
-				o.por(u, 0, v, guia ? Material.PINTURA_AMARELA : Material.ASFALTO);
+		// o acostamento de cascalho (3) e a pista de taxiamento, ligada à pista nas pontas e no meio
+		int tu1 = u0 - 4;
+		int tu0 = tu1 - TAXIAMENTO + 1;
+		int tv0 = v0 + 4;
+		int tv1 = v1 - 4;
+		for (int v = v0; v <= v1; v++) {
+			for (int u = tu1 + 1; u < u0; u++) {
+				o.por(u, 0, v, Material.CASCALHO);
+			}
+			for (int u = tu0; u <= tu1; u++) {
+				boolean dentro = v >= tv0 && v <= tv1;
+				boolean faixa = u == (tu0 + tu1) / 2 && v % 6 < 3;
+				o.por(u, 0, v, !dentro ? Material.CASCALHO : faixa ? Material.PINTURA_AMARELA : Material.ASFALTO);
 			}
 		}
-		// a ligação do pátio com a pista
-		for (int u = pu1 + 1; u < u0; u++) {
-			for (int v = pv0 + 10; v <= pv1 - 10; v++) {
+		int vMeio = (v0 + v1) / 2;
+		for (int[] liga : new int[][] {{tv0, tv0 + 10}, {vMeio - 5, vMeio + 5}, {tv1 - 10, tv1}}) {
+			for (int v = liga[0]; v <= liga[1]; v++) {
+				for (int u = tu1 + 1; u < u0; u++) {
+					o.por(u, 0, v, Material.ASFALTO);
+				}
+			}
+		}
+		p.parte("taxiamento", tu0, v0, u0 - tu0, v1 - v0 + 1);
+		// a fileira dos hangares, a linha de voo e o pátio do transporte, entre a rua e a pista de taxiamento
+		int lu1 = tu0 - 1;
+		int lu0 = lu1 - LINHA_DE_VOO + 1;
+		int hu1 = lu0 - 1;
+		int hu0 = hu1 - FUNDO_DO_HANGAR + 1;
+		int fimDaLinha = v0 + (v1 - v0) * 2 / 3;
+		int pv0 = fimDaLinha + 4;
+		// o chão de todo o lado de cá (o que não for pintado depois fica de concreto rachado e cascalho, em manchas)
+		for (int v = v0; v <= v1; v++) {
+			for (int u = hu0; u <= lu1; u++) {
+				o.por(u, 0, v, o.dado(u / 4, 0, v / 4, 56) < 0.35 ? Material.CASCALHO : Material.CONCRETO_RACHADO);
+			}
+		}
+		// a LINHA DE VOO: o asfalto e as vagas (a linha amarela de cada uma, de través), os helicópteros na frente e os caças em fila
+		int cu = lu0 + LINHA_DE_VOO / 2 + 1;
+		for (int v = v0; v <= fimDaLinha; v++) {
+			for (int u = lu0; u <= lu1; u++) {
 				o.por(u, 0, v, Material.ASFALTO);
 			}
 		}
-		p.parte("patio_das_aeronaves", pu0, pv0, pu1 - pu0 + 1, pv1 - pv0 + 1);
-		// o transporte parado no pátio, de frente para a pista (o nariz para +u), e às vezes o caça na cabeceira
-		int comprimento = r.nextDouble() < 0.5 ? 2 : 1;
-		int grau = r.nextDouble() < 0.4 + 0.3 * p.falta ? 1 : 0;
-		p.veiculos.add(new Veiculo("TRANSPORTE", (pu0 + pu1 + 1) / 2.0, (pv0 + pv1 + 1) / 2.0, 1, (float) (r.nextDouble() * 10 - 5), grau, comprimento));
-		p.marcos.add(new Marco("transporte", (pu0 + pu1 + 1) / 2.0, (pv0 + pv1 + 1) / 2.0, 4));
-		if (r.nextDouble() < 0.6) {
-			p.veiculos.add(new Veiculo("CACA", meio + 1, v1 - 14, 2, (float) (r.nextDouble() * 16 - 8), grauSorteado(r, p.falta), 0));
-			p.marcos.add(new Marco("caca", meio + 1, v1 - 14, 2));
+		int vHeli = v0 + 2 * PASSO_DOS_HELICOPTEROS + 2;
+		for (int k = 0; k < 2; k++) {
+			double hv = v0 + 11 + PASSO_DOS_HELICOPTEROS * k;
+			// o H do pátio (a letra do heliponto, sem palavra) e o círculo amarelo
+			heliNoPatio(o, cu, (int) hv);
+			if (r.nextDouble() < HELICOPTERO_NO_PATIO) {
+				p.veiculos.add(new Veiculo("HELICOPTERO", cu + 0.5, hv + 0.5, 1 + 2 * r.nextInt(2), (float) (r.nextDouble() * 20 - 10),
+						grauSorteado(r, p.falta), 0));
+			}
 		}
-		p.texto.add("a pista de " + (v1 - v0 + 1) + " com o transporte " + (comprimento == 2 ? "longo" : "curto"));
+		p.marcos.add(new Marco("helicopteros", cu + 0.5, v0 + 11 + PASSO_DOS_HELICOPTEROS / 2.0, 3));
+		int cacas = 0;
+		int destruidos = 0;
+		for (int v = vHeli + PASSO_DOS_CACAS / 2; v + PASSO_DOS_CACAS / 2 <= fimDaLinha; v += PASSO_DOS_CACAS) {
+			for (int u = lu0 + 2; u <= lu1 - 2; u++) {
+				if (u % 4 < 2) {
+					o.por(u, 0, v - PASSO_DOS_CACAS / 2, Material.PINTURA_AMARELA);
+				}
+			}
+			if (r.nextDouble() < VAGA_VAZIA) {
+				continue;
+			}
+			// mais destruídos na linha de voo (o bombardeio pegou os caças parados): o destruído em 1 de cada 4 ou 5
+			int grau = r.nextDouble() < 0.18 + 0.12 * p.falta ? 2 : grauSorteado(r, p.falta);
+			float giro = (float) (grau == 2 ? r.nextDouble() * 24 - 12 : r.nextDouble() * 4 - 2);
+			p.veiculos.add(new Veiculo("CACA", cu + 0.5, v + 0.5, 1, giro, grau, 0));
+			cacas++;
+			if (grau == 2) {
+				destruidos++;
+				for (int a = -7; a <= 7; a++) {
+					for (int b = -4; b <= 4; b++) {
+						if (o.dado(cu + a, 0, v + b, 57) < 0.6 - 0.04 * Math.abs(b)) {
+							o.por(cu + a, 0, v + b, Material.CHAO_QUEIMADO);
+						}
+					}
+				}
+			}
+		}
+		p.parte("linha_de_voo", lu0, v0, LINHA_DE_VOO, fimDaLinha - v0 + 1);
+		p.marcos.add(new Marco("linha_de_voo", cu + 0.5, (vHeli + fimDaLinha) / 2.0, 3));
+		// os HANGARES DOS CAÇAS, atrás da linha de voo, abertos para ela
+		int hangares = 0;
+		int hv = vHeli;
+		while (hv + LARGURA_DO_HANGAR - 1 <= fimDaLinha - 14 && hangares < 3) {
+			hangarDoCaca(p, hu0, hv, hangares == 0);
+			hangares++;
+			hv += LARGURA_DO_HANGAR + 8;
+		}
+		// a TORRE DE CONTROLE, depois da fileira dos hangares, do lado da rua
+		int torreV = Math.max(hv, fimDaLinha - 10);
+		torreDeControle(p, hu0 + 1, torreV);
+		// o PÁTIO DO TRANSPORTE: o asfalto da fileira dos hangares até a pista de taxiamento, o avião de frente para a pista
+		for (int v = pv0; v <= v1 - 2; v++) {
+			for (int u = hu0; u <= lu1; u++) {
+				boolean guia = u == (hu0 + lu1) / 2 + 9 && v % 4 < 2;
+				o.por(u, 0, v, guia ? Material.PINTURA_AMARELA : Material.ASFALTO);
+			}
+		}
+		for (int v = pv0 + 6; v <= pv0 + 20; v++) {
+			for (int u = lu1 + 1; u < tu0; u++) {
+				o.por(u, 0, v, Material.ASFALTO);
+			}
+		}
+		double tu = (hu0 + lu1 + 1) / 2.0 + 2;
+		double tvm = (pv0 + v1 - 2 + 1) / 2.0;
+		int comprimento = r.nextDouble() < 0.5 ? 2 : 1;
+		int grauDoTransporte = r.nextDouble() < 0.4 + 0.3 * p.falta ? 1 : 0;
+		p.veiculos.add(new Veiculo("TRANSPORTE", tu, tvm, 1, (float) (r.nextDouble() * 10 - 5), grauDoTransporte, comprimento));
+		p.marcos.add(new Marco("transporte", tu, tvm, 4));
+		// a carga largada no pátio (os tambores e os pallets, no canto de dentro)
+		Desenhos.tambores(o, hu0 + 1, v1 - 6, 5, r);
+		for (int k = 0; k < 3; k++) {
+			o.porSeVazio(hu0 + 1 + 2 * k, 1, pv0 + 1, Material.PALLET, r.nextInt(4));
+		}
+		p.parte("patio_das_aeronaves", hu0, pv0, lu1 - hu0 + 1, v1 - 2 - pv0 + 1);
+		// o caça na cabeceira (taxiando, o nariz para a portaria)
+		if (r.nextDouble() < CACA_NA_CABECEIRA) {
+			p.veiculos.add(new Veiculo("CACA", meio + 1, v1 - 16, 0, (float) (r.nextDouble() * 16 - 8), grauSorteado(r, p.falta), 0));
+			p.marcos.add(new Marco("caca", meio + 1, v1 - 16, 2));
+		}
+		p.texto.add(String.format(Locale.ROOT, "a pista de %d, a linha de voo com %d caças (%d destruídos), %d hangares de caça, a torre de controle e o transporte %s",
+				v1 - v0 + 1, cacas, destruidos, hangares, comprimento == 2 ? "longo" : "curto"));
+	}
+
+	/** O lugar do helicóptero no pátio: o círculo amarelo de raio 6 e o H branco no meio (a letra do heliponto, nenhuma palavra). */
+	static void heliNoPatio(Obra o, int cu, int cv) {
+		for (int a = -7; a <= 7; a++) {
+			for (int b = -7; b <= 7; b++) {
+				double d = Math.hypot(a, b);
+				if (d > 5.5 && d < 6.6) {
+					o.por(cu + a, 0, cv + b, Material.PINTURA_AMARELA);
+				}
+			}
+		}
+		for (int b = -2; b <= 2; b++) {
+			o.por(cu - 2, 0, cv + b, Material.PINTURA_BRANCA);
+			o.por(cu + 2, 0, cv + b, Material.PINTURA_BRANCA);
+		}
+		for (int a = -1; a <= 1; a++) {
+			o.por(cu + a, 0, cv, Material.PINTURA_BRANCA);
+		}
+	}
+
+	/**
+	 * O HANGAR DO CAÇA (17/10/2026) em (u0, v0): FUNDO_DO_HANGAR de través × LARGURA_DO_HANGAR ao longo da pista, aberto do lado +u (a
+	 * linha de voo): o piso de concreto, as paredes de chapa de 6 de altura nos lados e no fundo, o teto de chapa em ARCO (os degraus
+	 * fechados, sem fresta) com os buracos do estado, o fundo do arco fechado, os tambores no canto e o CAÇA dentro, o nariz para fora.
+	 */
+	static void hangarDoCaca(Prancheta p, int u0, int v0, boolean marco) {
+		Obra o = p.o;
+		SplittableRandom r = p.r;
+		int u1 = u0 + FUNDO_DO_HANGAR - 1;
+		int v1 = v0 + LARGURA_DO_HANGAR - 1;
+		int hw = 6;
+		double vc = (v0 + v1) / 2.0;
+		double raio = 10;
+		double base = Math.sqrt(raio * raio - Math.pow(LARGURA_DO_HANGAR / 2.0, 2));
+		int[] alto = new int[LARGURA_DO_HANGAR];
+		for (int k = 0; k < LARGURA_DO_HANGAR; k++) {
+			double dv = v0 + k - vc;
+			alto[k] = hw + 1 + (int) Math.round(Math.sqrt(Math.max(0, raio * raio - dv * dv)) - base);
+		}
+		for (int u = u0; u <= u1; u++) {
+			for (int v = v0; v <= v1; v++) {
+				o.por(u, 0, v, Material.CONCRETO);
+			}
+		}
+		for (int y = 1; y <= hw; y++) {
+			for (int u = u0; u <= u1; u++) {
+				for (int v : new int[] {v0, v1}) {
+					if (o.dado(u, y, v, 58) > 0.25 * p.falta) {
+						o.por(u, y, v, Material.CHAPA);
+					}
+				}
+			}
+			for (int v = v0; v <= v1; v++) {
+				o.por(u0, y, v, Material.CHAPA);
+			}
+		}
+		for (int k = 0; k < LARGURA_DO_HANGAR; k++) {
+			int v = v0 + k;
+			// o degrau do arco desce até o vizinho mais baixo (a parede, nas beiradas): os degraus se encostam pela face, sem fresta
+			int vizinho = Math.min(k > 0 ? alto[k - 1] : hw, k < LARGURA_DO_HANGAR - 1 ? alto[k + 1] : hw);
+			int de = Math.max(hw + 1, Math.min(alto[k], vizinho));
+			for (int u = u0; u <= u1; u++) {
+				boolean buraco = u > u0 && o.dado(u / 3, 9, v / 3, 59) < p.falta * 0.45 && o.dado(u, alto[k], v, 60) < 0.8;
+				for (int y = de; y <= alto[k]; y++) {
+					if (!buraco || u == u1) {
+						o.por(u, y, v, Material.CHAPA);
+					}
+				}
+			}
+			// o fundo do arco fechado
+			for (int y = hw + 1; y < de; y++) {
+				o.por(u0, y, v, Material.CHAPA);
+			}
+		}
+		Desenhos.tambores(o, u0 + 1, v0 + 1, 2, r);
+		if (r.nextDouble() < CACA_NO_HANGAR) {
+			int grau = grauSorteado(r, p.falta * 0.5);
+			p.veiculos.add(new Veiculo("CACA", u0 + 9.75, (v0 + v1 + 1) / 2.0, 1, (float) (r.nextDouble() * 4 - 2), Math.min(1, grau), 0));
+		}
+		p.parte("hangar_do_caca", u0, v0, FUNDO_DO_HANGAR, LARGURA_DO_HANGAR);
+		if (marco) {
+			p.marcos.add(new Marco("hangar_do_caca", u1 + 1, (v0 + v1 + 1) / 2.0, 3));
+		}
+	}
+
+	/**
+	 * A TORRE DE CONTROLE pequena (17/10/2026) em (u0, v0): o fuste de concreto de 5 × 5 com as janelas estreitas e a porta para a rua,
+	 * a laje de 7 × 7 em y 11, a cabine de vidro (o quebrado e o vão, pelo estado) com os pilares nos cantos, o teto de chapa, a antena de
+	 * tubo e a escada de mão por fora, do lado da rua.
+	 */
+	static void torreDeControle(Prancheta p, int u0, int v0) {
+		Obra o = p.o;
+		int a0 = u0 + 1;
+		int b0 = v0 + 1;
+		o.caixa(u0, 0, v0, u0 + 6, 0, v0 + 6, Material.CONCRETO);
+		for (int y = 1; y <= 10; y++) {
+			for (int a = 0; a < 5; a++) {
+				for (int b = 0; b < 5; b++) {
+					boolean borda = a == 0 || a == 4 || b == 0 || b == 4;
+					if (!borda) {
+						continue;
+					}
+					boolean janela = y % 4 == 2 && (a == 2 || b == 2) && y > 1;
+					o.por(a0 + a, y, b0 + b, janela ? (o.dado(a, y, b, 61) < 0.5 ? Material.VIDRO_QUEBRADO : Material.NADA) : Material.CONCRETO,
+							b == 0 || b == 4 ? 0 : 2);
+				}
+			}
+		}
+		// a porta para a rua (o lado −u) e a escada de mão por fora, no mesmo lado
+		o.tirar(a0, 1, b0 + 2);
+		o.tirar(a0, 2, b0 + 2);
+		for (int y = 1; y <= 10; y++) {
+			o.por(a0 - 1, y, b0 + 1, Material.ESCADA_DE_MAO, 3);
+		}
+		o.caixa(u0, 11, v0, u0 + 6, 11, v0 + 6, Material.CONCRETO);
+		for (int y = 12; y <= 14; y++) {
+			for (int a = 0; a < 7; a++) {
+				for (int b = 0; b < 7; b++) {
+					boolean canto = (a == 0 || a == 6) && (b == 0 || b == 6);
+					boolean borda = a == 0 || a == 6 || b == 0 || b == 6;
+					if (canto) {
+						o.por(u0 + a, y, v0 + b, Material.CONCRETO);
+					} else if (borda && y > 12) {
+						double d = o.dado(a, y, b, 62);
+						o.por(u0 + a, y, v0 + b, d < 0.3 * p.falta ? Material.NADA : d < 0.5 ? Material.VIDRO_QUEBRADO : Material.VIDRO,
+								b == 0 || b == 6 ? 0 : 2);
+					} else if (borda) {
+						o.por(u0 + a, y, v0 + b, Material.CHAPA);
+					}
+				}
+			}
+		}
+		o.caixa(u0, 15, v0, u0 + 6, 15, v0 + 6, Material.CHAPA);
+		for (int y = 16; y <= 20; y++) {
+			o.por(u0 + 3, y, v0 + 3, Material.TUBO, 1);
+		}
+		p.parte("torre_de_controle", u0 - 1, v0, 8, 7);
+		p.marcos.add(new Marco("torre_de_controle", u0 + 3.5, v0 + 3.5, 13));
 	}
 
 	/** O grau do veículo: o parado 55%, o avariado 30% e o destruído 15% (mais no estado ruim). */

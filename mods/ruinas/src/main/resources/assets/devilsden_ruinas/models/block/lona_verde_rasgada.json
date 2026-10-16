@@ -1,76 +1,105 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "lona": "devilsden_ruinas:block/lona_verde",
-    "rasgada": "devilsden_ruinas:block/lona_verde_rasgada",
+    "lona": "devilsden_ruinas:block/lona_verde_rasgada",
     "particle": "devilsden_ruinas:block/lona_verde"
   },
   "elements": [
     {
       "from": [
         0,
-        0,
+        7.5,
         0
       ],
       "to": [
         16,
-        1,
+        8.5,
         16
       ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": 45,
+        "rescale": true
+      },
       "faces": {
-        "north": {
-          "uv": [
-            0.0,
-            15,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
-        },
-        "south": {
-          "uv": [
-            0.0,
-            15,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
-        },
-        "east": {
-          "uv": [
-            0.0,
-            15,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
-        },
-        "west": {
-          "uv": [
-            0.0,
-            15,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
-        },
         "up": {
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
+          "texture": "#lona"
         },
         "down": {
+          "texture": "#lona"
+        },
+        "north": {
+          "texture": "#lona",
           "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ],
-          "texture": "#rasgada"
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#lona",
+          "uv": [
+            0,
+            15,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lona",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#lona",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        15,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lona"
+        },
+        "north": {
+          "texture": "#lona"
+        },
+        "south": {
+          "texture": "#lona"
+        },
+        "down": {
+          "texture": "#lona"
+        },
+        "east": {
+          "texture": "#lona"
+        },
+        "west": {
+          "texture": "#lona"
         }
       }
     }

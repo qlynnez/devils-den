@@ -5,7 +5,7 @@ import java.util.List;
 import com.devilsden.ruinas.bloco.BancaDaFeira;
 import com.devilsden.ruinas.bloco.CaixaEletronico;
 import com.devilsden.ruinas.bloco.ColunaDoElevador;
-import com.devilsden.ruinas.bloco.Lona;
+import com.devilsden.ruinas.bloco.LonaDaFeira;
 import com.devilsden.ruinas.bloco.PecaVirada;
 import com.devilsden.ruinas.bloco.PortaDoCofre;
 
@@ -28,7 +28,7 @@ import net.minecraft.world.level.material.MapColor;
  * classe à parte, como os da polícia e os militares; proposta do agente):
  * - o banco: o CAIXA ELETRÔNICO arrombado, a PORTA DO COFRE redonda (2 × 2) e as GAVETAS DO COFRE abertas e vazias;
  * - a oficina: a COLUNA DO ELEVADOR de carro e a PORTA DE AÇO AMASSADA (o portão de enrolar torto e furado, um painel como a porta de aço);
- * - a feira: a BANCA de caixotes e a LONA desbotada da barraca.
+ * - a feira: a BANCA de caixotes e a LONA DA FEIRA desbotada da barraca (não é a Lona das barracas dos soldados, dos BlocosMilitares).
  * As texturas 16 x 16 e os JSON saem do lab/gera_comercio.py. Sem palavra, sem logo; nada é comida de verdade.
  */
 public final class BlocosDoComercio {
@@ -45,8 +45,8 @@ public final class BlocosDoComercio {
 	public static final Block BANCA_DA_FEIRA = registrar("banca_da_feira", new BancaDaFeira(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(1.0F, 2.0F).sound(SoundType.WOOD).noOcclusion()
 			.ignitedByLava()));
-	public static final Block LONA = registrar("lona", new Lona(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.3F)
-			.sound(SoundType.WOOL).noOcclusion().ignitedByLava()));
+	public static final Block LONA_DA_FEIRA = registrar("lona_da_feira", new LonaDaFeira(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL)
+			.strength(0.3F).sound(SoundType.WOOL).noOcclusion().ignitedByLava()));
 
 	private BlocosDoComercio() {
 	}
@@ -61,7 +61,7 @@ public final class BlocosDoComercio {
 	/** Chamado no início do mod (depois dos blocos militares): carrega a classe e põe os blocos na aba de construção. */
 	public static void iniciar() {
 		List<Block> todos = List.of(CAIXA_ELETRONICO, PORTA_DO_COFRE, GAVETAS_DO_COFRE, COLUNA_DO_ELEVADOR, PORTA_DE_ACO_AMASSADA, BANCA_DA_FEIRA,
-				LONA);
+				LONA_DA_FEIRA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 	}
 }

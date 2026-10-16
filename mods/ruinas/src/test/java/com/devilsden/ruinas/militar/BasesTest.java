@@ -77,19 +77,18 @@ class BasesTest {
 			for (Sitio s : SITIOS.get(sal)) {
 				bases++;
 				portes.merge(s.porte().name(), 1, Integer::sum);
-				if (s.porte() == Porte.BASE_AEREA) {
-					assertTrue(s.cidade().raio() >= Bases.RAIO_DA_BASE_AEREA, "base aérea numa metrópole pequena: " + s);
-				}
 			}
 		}
 		double fracao = (double) bases / metropoles;
-		System.out.printf(Locale.ROOT, "[medida] %d de %d metrópoles com base (%.1f%%; %d sorteadas); os portes %s%n", bases, metropoles, 100 * fracao, sorteadas,
-				portes);
+		double aereas = (double) portes.getOrDefault("BASE_AEREA", 0) / Math.max(1, bases);
+		System.out.printf(Locale.ROOT, "[medida] %d de %d metrópoles com base (%.1f%%; %d sorteadas); os portes %s (%.0f%% de bases aéreas)%n", bases, metropoles,
+				100 * fracao, sorteadas, portes, 100 * aereas);
 		assertTrue(fracao >= 0.10 && fracao <= 0.21, "fora de ~15%: " + fracao);
 		for (Porte p : Porte.values()) {
 			assertTrue(portes.getOrDefault(p.name(), 0) > 0, "nenhuma base " + p);
 		}
-		assertTrue(portes.get("POSTO") > portes.get("BASE_AEREA"), "o posto é o mais comum");
+		// ⛑ 17/10/2026 (a ressalva do dono: a base das forças aéreas mais marcante): ~1/3 das bases são aéreas (a proposta do agente)
+		assertTrue(aereas >= 0.25 && aereas <= 0.45, "as bases aéreas fora de ~1/3: " + aereas);
 	}
 
 	@Test

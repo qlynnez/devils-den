@@ -1,24 +1,29 @@
-# M4A3, A POLÍCIA E OS PRESÍDIOS no jogo (16/10/2026; o pedido do dono de 08/10/2026: "Prisões e presídios: incluir o ônibus dos
-# presidiários e mais presença nas ruas da polícia, como viaturas fazendo bloqueios"; o resto é proposta do agente, o plano em
-# docs/design/estudos/expansao/m4a3-policia-presidios.md). Mundo NOVO (teste_m4a3, a semente 20261003): o presídio, os bloqueios e os
-# veículos só nascem em chunk novo. ⚠ Se o mundo já existe, apague antes.
+# M4A3, A POLÍCIA E OS PRESÍDIOS no jogo, COM O PRESÍDIO FORA DA CIDADE (17/10/2026; o pedido do dono de 08/10/2026: "Prisões e presídios:
+# incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como viaturas fazendo bloqueios"; a ressalva de 17/10/2026: "seria
+# interessante que o presídio ficasse periférico à cidade, porque obviamente na vida real jamais seria construído um presídio no meio de
+# prédios comerciais"; o resto é proposta do agente: docs/arquitetura/08-cidades-e-estradas.md, "O presídio fora da cidade"). Mundo NOVO
+# (teste_presidio, a semente 20261003): o presídio, os bloqueios e os veículos só nascem em chunk novo. ⚠ Se o mundo já existe, apague
+# antes.
 # A MEDIDA VEM PRIMEIRO, sem visitar: /dd presidio contar e /dd bloqueio contar (saida/m4a3_*/presidio_contagem.json e
-# bloqueio_contagem.json): as metrópoles com e sem presídio (a conta: ~50%), os veículos do pátio, os bloqueios por cidade, os arranjos,
-# as peças, as viaturas que couberam e as recusas.
-# As câmeras: o presídio 0 da quina (a muralha, as guaritas, os pavilhões), da rua (a portaria, o mastro, o bloqueio da fachada), de dentro
-# (o pátio dos veículos: o ônibus de presos e as viaturas) e de cima; o presídio 1 da quina e o 2 pelo fundo (o rombo, se tem); os
-# bloqueios 0 a 3, da diagonal, de frente e de cima; a delegacia mais perto (a viatura, às vezes o ônibus de presos).
-# O QUE OLHAR: a muralha fechada (sem o vão estranho), a concertina por cima, a guarita com a cabine e o holofote; as celas em fila com as
-# grades e algumas arrombadas; o ônibus branco com a faixa da farda e as grades nas janelas, parado no pátio sem atravessar nada; a
-# viatura atravessada sem afundar no asfalto; os cones em pé e caídos no chão (nunca voando), o cavalete, a barreira; a fila de carros
-# antes dos cones; nenhuma palavra, nenhum logo.
-mundo teste_m4a3 20261003
+# bloqueio_contagem.json): as metrópoles que sortearam o presídio (~50%) e as que acharam lugar, a folga da borda da cidade, o acesso, os
+# veículos (o pátio, o bloqueio da esplanada, o estacionamento); os bloqueios das cidades, os arranjos, as peças e as recusas.
+# As câmeras: o presídio 0 ISOLADO COM A CIDADE AO FUNDO (de trás, alto, olhando por cima dele para a cidade), de lado (a cidade de um lado,
+# o campo do outro), de cima (o terreno aberto em volta), da quina, do acesso (do portão de fora; da junção com a rodovia), o bloqueio da
+# esplanada e o pátio dos veículos; os presídios 1 e 2 com a cidade ao fundo e o 1 pelo fundo (o rombo e o rasgo da cerca, se tem); os
+# bloqueios das cidades 0 a 2; a delegacia mais perto.
+# O QUE OLHAR: o presídio fora do tecido urbano (nenhum prédio comercial em volta, o chão aberto entre ele e a cidade), a cerca de fora
+# com a concertina e as torres de luz, a faixa de segurança livre, a esplanada com o estacionamento e a guarita de fora, o acesso de
+# asfalto até a rodovia (a rampa suave, o talude sem degrau), a muralha fechada, a concertina por cima, a guarita com a cabine e o
+# holofote; as celas em fila com as grades e algumas arrombadas; o ônibus branco com as grades no pátio sem atravessar nada; as viaturas
+# do bloqueio atravessadas na pista da esplanada, sem afundar no asfalto; os cones em pé e caídos no chão (nunca voando); a cidade com a
+# planta de antes (nenhum quarteirão de presídio); nenhuma palavra, nenhum logo.
+mundo teste_presidio 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon
 comando clima parar tempestade_de_areia
 comando clima parar tempestade_de_poeira
-distancia 16
+distancia 20
 # ------------------------------------------------------------------------------------------------- a medida (pela conta)
 comando dd presidio contar 12000 m4a3_presidios
 sincronizar 4000
@@ -26,59 +31,71 @@ esperar 200
 comando dd bloqueio contar 6000 m4a3_bloqueios
 sincronizar 4000
 esperar 200
-# ------------------------------------------------------------------------------------------------- o presídio 0
-comando dd presidio ir 0 quina 30 24
+# ------------------------------------------------------------------------------------------------- o presídio 0, isolado
+comando dd presidio ir 0 cidade 70 45
+sincronizar 40000
+esperar 600
+foto m4a3_presidio0_cidade_ao_fundo
+comando dd presidio ir 0 lado 120 40
 sincronizar 30000
 esperar 400
+foto m4a3_presidio0_de_lado
+comando dd presidio ir 0 cima 0 140
+sincronizar 30000
+esperar 400
+foto m4a3_presidio0_cima
+comando dd presidio ir 0 quina 40 26
+sincronizar 8000
+esperar 300
 foto m4a3_presidio0_quina
-comando dd presidio ir 0 fora 14 3
+comando dd presidio ir 0 fora 18 4
+sincronizar 8000
+esperar 300
+foto m4a3_presidio0_portao_de_fora
+comando dd presidio ir 0 acesso 24 7
+sincronizar 8000
+esperar 300
+foto m4a3_presidio0_acesso
+comando dd presidio ir 0 esplanada 14 4
 sincronizar 6000
 esperar 300
-foto m4a3_presidio0_portaria
+foto m4a3_presidio0_bloqueio
 comando dd presidio ir 0 dentro 0 3
 sincronizar 6000
 esperar 300
 foto m4a3_presidio0_patio
-comando dd presidio ir 0 cima 0 60
-sincronizar 6000
-esperar 300
-foto m4a3_presidio0_cima
 # ------------------------------------------------------------------------------------------------- os presídios 1 e 2
-comando dd presidio ir 1 quina 30 24
-sincronizar 30000
-esperar 400
-foto m4a3_presidio1_quina
-comando dd presidio ir 2 fundo 22 12
-sincronizar 30000
-esperar 400
-foto m4a3_presidio2_fundo
-# ------------------------------------------------------------------------------------------------- os bloqueios
+comando dd presidio ir 1 cidade 70 45
+sincronizar 40000
+esperar 600
+foto m4a3_presidio1_cidade_ao_fundo
+comando dd presidio ir 1 fundo 26 12
+sincronizar 8000
+esperar 300
+foto m4a3_presidio1_fundo
+comando dd presidio ir 2 cidade 70 45
+sincronizar 40000
+esperar 600
+foto m4a3_presidio2_cidade_ao_fundo
+# ------------------------------------------------------------------------------------------------- os bloqueios das cidades
 comando dd bloqueio ir 0 diagonal 14 6
 sincronizar 30000
 esperar 400
 foto m4a3_bloqueio0_diagonal
-comando dd bloqueio ir 0 cima 0 22
-sincronizar 4000
-esperar 300
-foto m4a3_bloqueio0_cima
 comando dd bloqueio ir 1 frente 18 4
 sincronizar 30000
 esperar 400
 foto m4a3_bloqueio1_frente
-comando dd bloqueio ir 2 diagonal 14 6
+comando dd bloqueio ir 2 cima 0 22
 sincronizar 30000
 esperar 400
-foto m4a3_bloqueio2_diagonal
-comando dd bloqueio ir 3 lado 12 4
-sincronizar 30000
-esperar 400
-foto m4a3_bloqueio3_lado
+foto m4a3_bloqueio2_cima
 # ------------------------------------------------------------------------------------------------- a delegacia (a viatura de 45%)
 comando dd ir_predio delegacia 0 fora 10 2 0
 sincronizar 30000
 esperar 400
 foto m4a3_delegacia0
 # ------------------------------------------------------------------------------------------------- a contagem do fim (os chunks carregados)
-comando dd bloqueio contar 6000 m4a3_bloqueios_fim
+comando dd presidio contar 12000 m4a3_presidios_fim
 sincronizar 4000
 esperar 200

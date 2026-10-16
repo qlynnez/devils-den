@@ -27,8 +27,10 @@ import com.devilsden.ruinas.povoado.Terminais;
  * distritos industriais (Industrias), de que copia a busca:
  * <ul>
  * <li>QUEM TEM: a metrópole, pelo dado da semente dela com o sal próprio (CHANCE; uma parte não acha lugar: ~15% das metrópoles com base,
- * medido no BasesTest); o PORTE sorteado: o POSTO (50%), o BATALHÃO (35%) e a BASE AÉREA (15%, só nas metrópoles de raio 465 ou mais;
- * nas outras, o batalhão);</li>
+ * medido no BasesTest); o PORTE: a BASE AÉREA primeiro, em TENTA_A_BASE_AEREA das sorteadas, em qualquer metrópole (⛑ 17/10/2026, a
+ * ressalva do dono, "seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria mais marcante"; antes,
+ * 15% e só nas metrópoles de raio 465 ou mais, 3 de 34 bases nos mundos de teste); sem lugar para ela, a busca de novo com o porte
+ * sorteado: o POSTO (60%) ou o BATALHÃO (40%);</li>
  * <li>O QUE É (o SÍTIO): um retângulo alinhado ao mundo (o NÚCLEO, aplainado em H), com a PORTARIA no meio de uma ponta, virada para a
  * cidade; o chão volta ao natural em MISTURA; o ACESSO de asfalto da portaria até a beira da rodovia mais perto;</li>
  * <li>ONDE: a raio + folga do centro, num dos 16 rumos (a partir do giro sorteado); o primeiro candidato que passa: longe dos vulcões, das
@@ -45,12 +47,12 @@ public final class Bases {
 	// ------------------------------------------------------------------------------------------- quem tem (proposta do agente)
 	/** A metrópole com base sorteada (uma parte não acha lugar: ~15% das metrópoles ficam com ela). */
 	public static final double CHANCE = 0.30;
-	/** A base aérea só nas metrópoles grandes (as que têm metrô). */
-	public static final int RAIO_DA_BASE_AEREA = 465;
-
-	/** O porte da base: o comprimento (ao longo do eixo da portaria) e a largura do núcleo. */
+	/**
+	 * O porte da base: o comprimento (ao longo do eixo da portaria) e a largura do núcleo. A base aérea, desde 17/10/2026: de 196 × 128 para
+	 * 236 × 184 (a pista de ~210 blocos, a pista de taxiamento, a linha de voo, os hangares dos caças, a torre e o pátio do transporte).
+	 */
 	public enum Porte {
-		POSTO(76, 80), BATALHAO(120, 96), BASE_AEREA(196, 128);
+		POSTO(76, 80), BATALHAO(120, 96), BASE_AEREA(236, 184);
 
 		public final int comprimento;
 		public final int largura;
@@ -61,8 +63,18 @@ public final class Bases {
 		}
 	}
 
-	/** O peso de cada porte no sorteio (o posto, o batalhão, a base aérea). */
-	static final double[] PESOS_DO_PORTE = {50, 35, 15};
+	/**
+	 * O peso de cada porte no sorteio (o posto, o batalhão, a base aérea). ⛑ 17/10/2026: a base aérea saiu do sorteio (o peso 0): a
+	 * metrópole sorteada TENTA a base aérea primeiro (TENTA_A_BASE_AEREA) e, sem lugar para ela, o posto ou o batalhão destes pesos (antes,
+	 * {50, 35, 15}: a base aérea só nas metrópoles de raio 465 ou mais, 3 de 34 bases nos mundos de teste).
+	 */
+	static final double[] PESOS_DO_PORTE = {60, 40, 0};
+	/**
+	 * A chance de a metrópole sorteada tentar a base aérea primeiro (17/10/2026, a ressalva do dono: "seria legal ter uma base militar das
+	 * forças aéreas, onde a presença de tais veículos seria mais marcante"; a meta, proposta do agente: ~1/3 das bases). A base aérea, a
+	 * maior, acha lugar menos vezes (medido no BasesTest); quem não acha fica com o porte sorteado.
+	 */
+	public static final double TENTA_A_BASE_AEREA = 0.9;
 
 	/** O chão volta ao natural em MISTURA blocos fora do núcleo. */
 	public static final int MISTURA = 16;
@@ -115,6 +127,8 @@ public final class Bases {
 	public static final long C_VEICULOS = 1756;
 	public static final long C_ESTRAGO = 1757;
 	public static final long C_BLOQUEIO = 1758;
+	/** A tentativa da base aérea primeiro (17/10/2026). */
+	public static final long C_AEREA = 1759;
 	/** Os ruídos de coluna (o dado nas coordenadas, sem sal): as manchas do chão, as rachaduras, o mato, os rasgos da cerca. */
 	public static final long R_MANCHA = 1760;
 	public static final long R_RACHADO = 1761;
@@ -122,7 +136,7 @@ public final class Bases {
 	public static final long R_RASGO = 1763;
 	/** Os pares (sal, canal); nenhum se repete com os de outra conta (BasesTest). */
 	public static final long[][] CANAIS = {{SAL_BASE, C_TEM}, {SAL_BASE, C_PORTE}, {SAL_BASE, C_FOLGA}, {SAL_BASE, C_GIRO}, {SAL_BASE, C_ESTADO},
-			{SAL_BASE, C_ARRANJO}, {SAL_BASE, C_VEICULOS}, {SAL_BASE, C_ESTRAGO}, {SAL_BASE, C_BLOQUEIO}, {0, R_MANCHA}, {0, R_RACHADO}, {0, R_MATO},
+			{SAL_BASE, C_ARRANJO}, {SAL_BASE, C_VEICULOS}, {SAL_BASE, C_ESTRAGO}, {SAL_BASE, C_BLOQUEIO}, {SAL_BASE, C_AEREA}, {0, R_MANCHA}, {0, R_RACHADO}, {0, R_MATO},
 			{0, R_RASGO}};
 
 	private static final String[] MOTIVOS = {"candidatos", "vulcao", "povoado", "voronoi", "rodovia", "trilho", "ruina", "aeroporto", "pista",
@@ -278,10 +292,14 @@ public final class Bases {
 		return c.tipo() == Tipo.METROPOLE && this.dado(semente(c), 0, C_TEM) < CHANCE;
 	}
 
-	/** O porte sorteado da base da cidade (a base aérea só na metrópole de raio RAIO_DA_BASE_AEREA ou mais; nas outras, o batalhão). */
+	/** O porte sorteado da base da cidade quando ela não fica com a base aérea (o posto ou o batalhão). */
 	public Porte porte(Povoado c) {
-		Porte p = Porte.values()[Industrias.pesado(PESOS_DO_PORTE, this.dado(semente(c), 0, C_PORTE))];
-		return p == Porte.BASE_AEREA && c.raio() < RAIO_DA_BASE_AEREA ? Porte.BATALHAO : p;
+		return Porte.values()[Industrias.pesado(PESOS_DO_PORTE, this.dado(semente(c), 0, C_PORTE))];
+	}
+
+	/** A cidade tenta a base aérea primeiro (desde 17/10/2026, em qualquer metrópole)? */
+	public boolean tentaABaseAerea(Povoado c) {
+		return this.dado(semente(c), 0, C_AEREA) < TENTA_A_BASE_AEREA;
 	}
 
 	/** "candidatos 40, vulcao 3, ...": o que aconteceu com os candidatos até agora, neste jogo. */
@@ -335,7 +353,11 @@ public final class Bases {
 	private Sitio calcular(Povoado c) {
 		long s = semente(c);
 		Obstaculos ob = this.obstaculos(c);
-		Sitio achado = this.buscar(c, s, ob);
+		// a base aérea primeiro (17/10/2026); sem lugar para ela, o porte sorteado (o posto ou o batalhão), a busca de novo
+		Sitio achado = this.tentaABaseAerea(c) ? this.buscar(c, s, ob, Porte.BASE_AEREA) : null;
+		if (achado == null) {
+			achado = this.buscar(c, s, ob, this.porte(c));
+		}
 		CONTAGEM.incrementAndGet(achado == null ? M_SEM_LUGAR : M_ACHADA);
 		return achado;
 	}
@@ -404,8 +426,7 @@ public final class Bases {
 	 * A busca em ordem fixa: as folgas a partir da preferida (as maiores, depois as menores) e, em cada uma, os 16 rumos a partir do
 	 * giro. Os sorteios saem todos antes; o chão só é medido no candidato que passou no resto, e no máximo em TENTATIVAS_DO_CHAO deles.
 	 */
-	private Sitio buscar(Povoado c, long s, Obstaculos ob) {
-		Porte porte = this.porte(c);
+	private Sitio buscar(Povoado c, long s, Obstaculos ob, Porte porte) {
 		double giro = this.dado(s, 0, C_GIRO) * 2 * Math.PI;
 		int preferida = Math.min(FOLGAS.length - 1, (int) (this.dado(s, 0, C_FOLGA) * FOLGAS.length));
 		int recusados = 0;

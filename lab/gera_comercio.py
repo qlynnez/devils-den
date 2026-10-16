@@ -10,7 +10,8 @@ en_us) e as tags da picareta e do machado de:
 - a PORTA DE ACO AMASSADA (o portao de enrolar torto e furado: um painel, como a porta de aco);
 - a BANCA DA FEIRA (a mesa de tabuas nos cavaletes com os caixotes: as frutas podres, as secas, vazia, a balanca; a tombada; os caixotes
   no chao);
-- a LONA desbotada da barraca (cinco cores; inteira, rasgada, caida na beira do teto).
+- a LONA DA FEIRA desbotada da barraca (cinco cores; inteira, rasgada, caida na beira do teto). O bloco, os modelos e as texturas
+  se chamam lona_da_feira (17/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados, do lab/gera_militar.py.
 Sem palavra, sem logo, envelhecido; nada e comida de verdade. A arte e toda por codigo (nunca da Mojang).
 
 *** AS CONVENCOES ***
@@ -45,10 +46,10 @@ NOMES = {
     "coluna_do_elevador": ("Coluna do Elevador de Carro", "Car Lift Column"),
     "porta_de_aco_amassada": ("Porta de Aço Amassada", "Dented Roller Shutter"),
     "banca_da_feira": ("Banca da Feira", "Market Stall Table"),
-    "lona": ("Lona de Barraca", "Stall Canvas"),
+    "lona_da_feira": ("Lona da Feira", "Market Stall Canvas"),
 }
 DE_MADEIRA = {"banca_da_feira"}
-SEM_FERRAMENTA = {"lona"}
+SEM_FERRAMENTA = {"lona_da_feira"}
 ESCRITOS = []
 
 
@@ -316,7 +317,7 @@ def texturas():
             for y in range(int(r.integers(0, 8)), 16):
                 if r.random() < 0.8:
                     t[y, cx, :3] = t[y, cx, :3] * 0.84 + np.array((110, 100, 84)) * 0.16
-        salvar(t, "lona_" + nome)
+        salvar(t, "lona_da_feira_" + nome)
         t2 = t.copy()
         r2 = rng("lona_rasgo_" + nome)
         # o rasgo comprido na diagonal e os furos
@@ -337,7 +338,7 @@ def texturas():
                 t2[15, x, 3] = 0
                 if r2.random() < 0.4:
                     t2[14, x, 3] = 0
-        salvar(t2, "lona_" + nome + "_rasgada")
+        salvar(t2, "lona_da_feira_" + nome + "_rasgada")
 
 
 # ======================================================================================================== os modelos
@@ -578,16 +579,19 @@ def banca_da_feira():
 
 
 def lona():
+    # o nome lona_da_feira (17/10/2026): a lona_verde e a lona_areia sao as barracas dos soldados (lab/gera_militar.py); o sorteio da
+    # textura continua pelo nome "lona_COR" (a mesma arte de antes)
     for cor in CORES:
-        t = {"lona": tex("lona_" + cor), "rasgada": tex("lona_" + cor + "_rasgada")}
+        t = {"lona": tex("lona_da_feira_" + cor), "rasgada": tex("lona_da_feira_" + cor + "_rasgada")}
         # o pano fino no pé do bloco: no alto dos canos, o teto; no chão, a lona caída
-        modelo(f"lona_{cor}_inteira", t, [caixa((0, 0, 0), (16, 1, 16), "lona")], "lona_" + cor)
-        modelo(f"lona_{cor}_rasgada", t, [caixa((0, 0, 0), (16, 1, 16), "rasgada")], "lona_" + cor)
+        modelo(f"lona_da_feira_{cor}_inteira", t, [caixa((0, 0, 0), (16, 1, 16), "lona")], "lona_da_feira_" + cor)
+        modelo(f"lona_da_feira_{cor}_rasgada", t, [caixa((0, 0, 0), (16, 1, 16), "rasgada")], "lona_da_feira_" + cor)
         # a aba pendurada na face do norte, de cima a baixo, com a ponta puída
-        modelo(f"lona_{cor}_caida", t, [caixa((0, 2, 0), (16, 16, 1), "rasgada")], "lona_" + cor)
-    estados("lona", {"cor": list(CORES), "forma": ["inteira", "rasgada", "caida"]}, lambda p: f"lona_{p['cor']}_{p['forma']}")
-    item("lona", NS + "block/lona_azul_inteira")
-    loot("lona")
+        modelo(f"lona_da_feira_{cor}_caida", t, [caixa((0, 2, 0), (16, 16, 1), "rasgada")], "lona_da_feira_" + cor)
+    estados("lona_da_feira", {"cor": list(CORES), "forma": ["inteira", "rasgada", "caida"]},
+            lambda p: f"lona_da_feira_{p['cor']}_{p['forma']}")
+    item("lona_da_feira", NS + "block/lona_da_feira_azul_inteira")
+    loot("lona_da_feira")
 
 
 def nomes_e_tags():
@@ -613,7 +617,7 @@ def nomes_e_tags():
 def conferir():
     """Cada estado tem uma chave; cada modelo citado existe; cada textura citada existe; nenhuma UV sai de 0..16."""
     esperados = {"caixa_eletronico": 16, "porta_do_cofre": 16, "gavetas_do_cofre": 4, "coluna_do_elevador": 12, "banca_da_feira": 24,
-                 "lona": 60}
+                 "lona_da_feira": 60}
     erros = []
     for nome in NOMES:
         bs = json.load(open(os.path.join(ASSETS, "blockstates", nome + ".json"), encoding="utf-8"))

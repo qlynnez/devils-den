@@ -12,32 +12,20 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A LONA desbotada da barraca da feira (a ressalva 5 do dono, 17/10/2026; proposta do agente): o pano fino de 1,5 px no pé do bloco, na COR
- * desbotada (o azul, o laranja, o verde, o amarelo, o vermelho), com a sujeira, as manchas de chuva e o pano puído. Em cima dos canos da
- * barraca é o teto; no chão, a lona que caiu. A FORMA: INTEIRA, RASGADA (os rasgos e os furos: o céu aparece) ou CAIDA (a aba pendurada
- * na beira do teto, na face da FACING, com a ponta rasgada). Os modelos e as texturas saem do lab/gera_comercio.py.
+ * A LONA DAS BARRACAS DOS SOLDADOS (17/10/2026; a ressalva do dono: "senti a falta da adição de algumas tendas improvisadas dos
+ * soldados"; proposta do agente): o pano grosso verde-oliva ou areia (um bloco por cor). A FORMA: a RAMPA (o pano a 45 graus de canto a
+ * canto, subindo para a frente: com a facing norte, baixo no sul e alto no norte; duas rampas de cada lado fazem a barraca de duas águas),
+ * a RASGADA (a mesma, com os furos) e a PAREDE (o pano de pé, ao longo de x com a facing norte: o fundo da barraca). A forma de colisão
+ * da rampa é a escada de quatro degraus finos que acompanha o pano (por baixo dele, o vão da barraca). Os modelos e as texturas saem do
+ * lab/gera_militar.py.
  */
 public class Lona extends Letreiro {
-	public enum Cor implements StringRepresentable {
-		AZUL("azul"), LARANJA("laranja"), VERDE("verde"), AMARELA("amarela"), VERMELHA("vermelha");
-
-		private final String nome;
-
-		Cor(String nome) {
-			this.nome = nome;
-		}
-
-		@Override
-		public String getSerializedName() {
-			return this.nome;
-		}
-	}
-
 	public enum Forma implements StringRepresentable {
-		INTEIRA("inteira"), RASGADA("rasgada"), CAIDA("caida");
+		RAMPA("rampa"), RASGADA("rasgada"), PAREDE("parede");
 
 		private final String nome;
 
@@ -51,23 +39,24 @@ public class Lona extends Letreiro {
 		}
 	}
 
-	public static final EnumProperty<Cor> COR = EnumProperty.create("cor", Cor.class);
 	public static final EnumProperty<Forma> FORMA = EnumProperty.create("forma", Forma.class);
-	private static final VoxelShape DEITADA = Block.box(0, 0, 0, 16, 1.5, 16);
-	private static final Map<Direction, VoxelShape> PENDURADA = Formas.nasQuatro(Block.box(0, 3, 0, 16, 16, 1.5));
+
+	private static final Map<Direction, VoxelShape> RAMPA = Formas.nasQuatro(Shapes.or(Block.box(0, 12, 0, 16, 16, 4), Block.box(0, 8, 4, 16, 12, 8),
+			Block.box(0, 4, 8, 16, 8, 12), Block.box(0, 0, 12, 16, 4, 16)));
+	private static final Map<Direction, VoxelShape> PAREDE = Formas.nasQuatro(Block.box(0, 0, 7, 16, 16, 9));
 
 	public Lona(BlockBehaviour.Properties propriedades) {
 		super(propriedades);
-		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(COR, Cor.AZUL).setValue(FORMA, Forma.INTEIRA));
+		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FORMA, Forma.RAMPA));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, COR, FORMA);
+		builder.add(FACING, FORMA);
 	}
 
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
-		return estado.getValue(FORMA) == Forma.CAIDA ? PENDURADA.get(estado.getValue(FACING)) : DEITADA;
+		return (estado.getValue(FORMA) == Forma.PAREDE ? PAREDE : RAMPA).get(estado.getValue(FACING));
 	}
 }

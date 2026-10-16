@@ -23,8 +23,8 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * ONDE FICAM O BANCO, A OFICINA E A FEIRA (a ressalva 5 do dono, 17/10/2026; ComercioDaCidade). As frequências (proposta do agente) em
  * centenas de vilas e de metrópoles sintéticas, e O LIMITE DA MUDANÇA: a planta com o comércio é a de antes (a mesma conta com ele
  * desligado) com os lotes trocados (o mesmo retângulo, a mesma semente, o mesmo piso, a mesma frente, o mesmo estado; só o tipo, os andares
- * e o estilo novos) e, na vila da feira, menos os lotes do quarteirão dela, mais a FEIRA. As ruas, as explosões, o presídio e o plano da
- * queda de avião, iguais. E no mundo do jogo (o mundo 11 dos hashes de antes): as 5 cidades do hash com e sem o comércio, pela mesma prova.
+ * e o estilo novos) e, na vila da feira, menos os lotes do quarteirão dela, mais a FEIRA. As ruas, as explosões e o plano da queda de
+ * avião, iguais (o presídio fica fora das cidades desde 17/10/2026: a planta não o tem). E no mundo do jogo (o mundo 11 dos hashes de antes): as 5 cidades do hash com e sem o comércio, pela mesma prova.
  */
 class ComercioNaCidadeTest {
 	private static final Povoados POVOADOS = new Povoados(77, (x, z) -> false);
@@ -144,12 +144,11 @@ class ComercioNaCidadeTest {
 		for (int i = 0; i < n; i++) {
 			Povoado m = PlantaDoMetroTest.metropole(380 + (i * 29) % 141, 17_500 + i * 53L);
 			PlantaDaMetropole sem = PlantaDaMetropole.de(m, PlantaDoMetroTest.POVOADOS, PlantaDoMetroTest.terreno(i % 4 == 3), List.of(),
-					PlantaDoMetroTest.PESOS, null, SEM_QUEDA, true, false);
+					PlantaDoMetroTest.PESOS, null, SEM_QUEDA, false);
 			PlantaDaMetropole com = PlantaDaMetropole.de(m, PlantaDoMetroTest.POVOADOS, PlantaDoMetroTest.terreno(i % 4 == 3), List.of(),
-					PlantaDoMetroTest.PESOS, null, SEM_QUEDA, true, true);
+					PlantaDoMetroTest.PESOS, null, SEM_QUEDA, true);
 			assertEquals(sem.explosoes(), com.explosoes());
 			assertEquals(sem.ruas().size(), com.ruas().size());
-			assertEquals(sem.presidio(), com.presidio(), "o presídio mudou com o comércio");
 			int[] c = limite(sem.predios(), com.predios(), "metrópole " + i);
 			bancos += c[0];
 			oficinas += c[1];
@@ -181,9 +180,9 @@ class ComercioNaCidadeTest {
 					continue;
 				}
 				PlantaDaMetropole sem = PlantaDaMetropole.de(m, r.povoados(), r.greide(), r.rodoviasDaCidade(m), HashDeAntes.PESOS,
-						r.aeroportos().aeroportos().sitio(m), todas, true, false);
+						r.aeroportos().aeroportos().sitio(m), todas, false);
 				PlantaDaMetropole com = PlantaDaMetropole.de(m, r.povoados(), r.greide(), r.rodoviasDaCidade(m), HashDeAntes.PESOS,
-						r.aeroportos().aeroportos().sitio(m), todas, true, true);
+						r.aeroportos().aeroportos().sitio(m), todas, true);
 				if (com.queda() == null) {
 					continue;
 				}

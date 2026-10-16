@@ -399,7 +399,7 @@ public final class Construcao {
 			case ELEVADOR -> virado(BlocosDoComercio.COLUNA_DO_ELEVADOR, rumo);
 			case PORTAO_AMASSADO -> painel(BlocosDoComercio.PORTA_DE_ACO_AMASSADA, correEmX);
 			case BANCA, BANCA_TOMBADA, CAIXOTES -> virado(BlocosDoComercio.BANCA_DA_FEIRA, rumo);
-			case LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA -> virado(BlocosDoComercio.LONA, rumo);
+			case LONA_AZUL, LONA_LARANJA, LONA_VERDE, LONA_AMARELA, LONA_VERMELHA -> virado(BlocosDoComercio.LONA_DA_FEIRA, rumo);
 			default -> Blocks.AIR.defaultBlockState();
 		};
 	}
