@@ -59,6 +59,27 @@ impressão de ser muito superficial". O que entrou (tudo **proposta do agente**;
   `Material` (`LONA`, com a cor e a forma no extra; `VARA`, `CATRE`, `MESA_DOBRAVEL`, `GALOES`, `CAIXA_MILITAR`, `VARAL`,
   `LIXO_DE_ACAMPAMENTO`): o código das obras de antes não muda.
 - **A roda solta deitada** (a ressalva 4) é do mod Carros: [[09-os-carros]], "As peças soltas".
+- **A revisão da 2ª rodada (17/10/2026)**, os defeitos achados e consertados:
+  - o acampamento do bloqueio do ACESSO DA BASE vai a até ~26 do eixo da estrada da base, e o alcance da planta só a 11 dele: o chunk de
+    fora do alcance não achava a planta, e a parte de lá do acampamento não nascia (a barraca cortada na divisa do chunk; 10 chunks em
+    399 nos mundos 11 e 22). O `BasesDoMundo.bloqueiosPerto` busca as plantas até `ALEM_DO_ALCANCE` (32) mais longe e a caixa do bloqueio
+    decide (o teste `BloqueiosMilitaresTest.todoChunkDoAcampamentoAchaOBloqueio`: todo chunk com uma coluna de acampamento acha o
+    bloqueio dele);
+  - o TERRENO RESERVADO (`BasesDoMundo.reservado`) cobre também os acampamentos dos bloqueios: a cratera e o espinho da Terra não
+    nascem neles (a cratera debaixo deixava as colunas fundas sem a parte delas, a lona no ar; o espinho atravessava a barraca);
+  - o acampamento fica fora do talude da ferrovia (`LONGE_DO_TRILHO`, o `PlanoDaFerrovia.TALUDE` + 1; com 12, podia aplainar o pé do
+    aterro ou do corte dela);
+  - o teste novo `BloqueiosMilitaresTest.oAcampamentoNaoEncostaEmPredio` (nenhum acampamento encosta num prédio do mundo: as ruínas
+    soltas, as vilas, os postos e os prédios da beira das rodovias, com 1 de folga; 0 nos mundos 11 e 22) e o retrato do
+    `oMesmoPlanoEmQualquerOrdem` com o acampamento;
+  - **a prova de que o resto gera igual** (`RodoviasDeAntesTest`, do mod Carros): no mundo 11 do `ComposicoesTest`, as 252 rodovias
+    perto das 115 metrópoles (5.046 carros, 85 rodovias com bloqueio militar): a Frota inteira, as peças soltas de cada carro (a roda
+    só pelo sorteio dela) e os pneus do acostamento (sem o rumo e a rolagem) saem iguais ao main de antes da 2ª rodada (f19eb59, medido
+    num worktree temporário com a mesma conta), trecho a trecho; em 3 rodovias as reservas dos bloqueios militares mudaram com as bases
+    novas, e mesmo assim a Frota saiu igual. O resto do mundo não lê as bases nem os bloqueios (o `BasesTest.oRestoSaiIgualComOuSemAsBases`).
+  - o custo, medido contra o main (o mundo 11 do relevo): o desenho da base aérea de 75 para 125 ms (o núcleo maior), o do batalhão de
+    38 para 57 ms (o acampamento), o do posto igual (27 ms); as plantas das 17 bases e os bloqueios das 115 metrópoles no mesmo tempo
+    (8,1 e 1,7 s; eram 8,3 e 2,4 s): uma vez por metrópole, guardados.
 
 ## O que é
 
@@ -224,6 +245,8 @@ lixo não têm colisão.
 - O hangar dos caças é de chapa em degraus (o arco feito de blocos inteiros); a garagem das viaturas ainda é o galpão da indústria (o
   telhado de telha).
 - A lona em rampa é o pano girado a 45 graus no modelo: no jogo, a luz e a colisão (os degraus finos) podem ler diferente da prévia.
+  A barraca é baixa (a cumeeira a 2 do chão): o jogador não fica de pé dentro dela, só agachado (a revisão, 17/10/2026).
+- A escada de mão da torre de controle termina debaixo da laje da cabine (não há alçapão): é de olhar, não de subir (a revisão).
 - O acampamento fica sem lugar em ~1 de cada 7 bloqueios das entradas e em ~1/3 dos acessos das bases (o chão torto); no chunk, a coluna
   a mais de 4 do nível fica sem a parte dela.
 - O bloqueio na rodovia diagonal desenha os sacos de areia em escada (as peças vão coluna a coluna); o acampamento fica alinhado ao mundo

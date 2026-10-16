@@ -928,6 +928,11 @@ ALT` e `/dd pecas contar RAIO` ([[05-ferramentas-de-teste]]); o roteiro é o `mo
   os degraus de meio bloco). ⛑ 17/10/2026 (toda roda deitada): 135 postas (64 rodas de carro, 7 grandes, 7 portas, 11 capôs, 18
   para-choques, 28 miudezas), 21 pneus no acostamento (0,6 por km), 44 dos 95 sem rodas com a roda perto; o `nenhumaRodaSoltaDePe`
   confere todos os lugares de todas as rodas (80 junto dos carros, 8 grandes; 68 no acostamento; 123 nos postos), nenhuma de pé.
+  A prova de que o resto saiu igual (a revisão, 17/10/2026, o `RodoviasDeAntesTest`): no mundo 11 do `ComposicoesTest`, as 252
+  rodovias perto das 115 metrópoles, a Frota inteira (5.046 carros), as peças soltas de cada carro (a roda só pelo sorteio dela: o
+  lugar da que era de pé mudou de propósito) e os pneus do acostamento (sem o rumo e a rolagem; o `comMeio` empurra o x e o z de uns
+  centésimos pela forma) saem iguais ao main de antes (f19eb59), trecho a trecho. Fica de fora, para o dono decidir: a roda do trem de
+  pouso nos destroços dos aviões (`CenasDosAvioes`, a `PECA_RODA` de pé em 35%) não é roda de carro e não mudou ([[13-os-avioes]]).
 - Toda peça posta: o bloco do meio, o topo de todas as colunas debaixo dela igual ao chão dela (nada flutua, nada enterrado), a célula
   mais baixa no chão, nenhuma célula nem encosto (a folga de 0,08) com os carros e as outras peças, num chunk só, uma vez só; a mesma
   conta dá as mesmas peças; a lista e o sorteio dos carros saem iguais.

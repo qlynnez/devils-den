@@ -143,7 +143,7 @@ public final class PlantaDaBase {
 						return false;
 					}
 				}
-				return !ler.trilhoPerto(px, pz, 12);
+				return !ler.trilhoPerto(px, pz, BloqueiosMilitares.LONGE_DO_TRILHO);
 			}
 		};
 	}

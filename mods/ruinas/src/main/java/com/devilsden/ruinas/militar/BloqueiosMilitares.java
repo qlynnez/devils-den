@@ -63,6 +63,11 @@ public final class BloqueiosMilitares {
 	static final int DESNIVEL_DO_ACAMPAMENTO = 3;
 	static final double DUAS_BARRACAS = 0.75;
 	static final double LONA_VERDE = 0.6;
+	/**
+	 * O acampamento fica a isto (mais a meia largura do trilho) de um trilho: fora do talude dele (PlanoDaFerrovia.TALUDE, 16 além da berma;
+	 * ⛑ 17/10/2026, a revisão: com 12, o acampamento podia aplainar o pé do aterro ou do corte da ferrovia).
+	 */
+	static final double LONGE_DO_TRILHO = com.devilsden.ruinas.estrada.PlanoDaFerrovia.TALUDE + 1;
 	/** A rodovia é estreita (Via.RODOVIA: 3,5 de meia pista, 4,5 até o acostamento). */
 	static final double MEIA = Via.RODOVIA.meiaPista;
 	static final double BORDA = Via.RODOVIA.borda;
@@ -544,7 +549,7 @@ public final class BloqueiosMilitares {
 						return false;
 					}
 				}
-				return !ler.trilhoPerto(px, pz, 12);
+				return !ler.trilhoPerto(px, pz, LONGE_DO_TRILHO);
 			}
 		};
 	}

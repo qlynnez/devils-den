@@ -444,8 +444,11 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    helicópteros no pátio e no heliponto, o avião de transporte); o **acampamento** dos soldados (as barracas de lona verde ou areia,
    rasgadas, com as varas, os catres, a mesa dobrável, as caixas, os galões, o varal e o lixo; o ninho de metralhadora vazio) ao lado de
    ~85% dos bloqueios das entradas e de ~2/3 dos dos acessos das bases, e dentro de toda base; a **roda solta** sempre deitada (a ressalva 4,
-   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Vistos só nas prévias da conta; falta rodar os
-   roteiros `militares-bases` (num mundo novo, a base aérea e o bloqueio com o acampamento) e `pecas-soltas` (as câmeras mais perto).
+   [[../arquitetura/09-os-carros]], "As peças soltas"). Os números são proposta do agente. Revisada em 17/10/2026 (o acampamento do
+   acesso da base cortado na divisa do chunk, o terreno reservado e o talude da ferrovia; a prova de que a Frota e as peças das rodovias
+   saem iguais ao main de antes: [[../arquitetura/16-as-bases-militares]], "A revisão da 2ª rodada"). Vistos só nas prévias da conta;
+   falta rodar os roteiros `militares-bases` (num mundo novo, a base aérea e o bloqueio com o acampamento) e `pecas-soltas` (as câmeras
+   mais perto).
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
    Situação (16/10/2026): a **1ª rodada** feita na conta, para o dono revisar (o M4A5, nome do agente; o mapa das plantas no plano

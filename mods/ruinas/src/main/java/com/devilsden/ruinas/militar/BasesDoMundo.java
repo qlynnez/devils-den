@@ -34,7 +34,8 @@ import net.minecraft.server.level.ServerLevel;
  * ⚑ A ordem de leitura: o sítio lê os povoados, a ferrovia, os aeroportos, as pistas de terra, as quedas, os DISTRITOS INDUSTRIAIS e os
  * postos das rodovias e o chão cru; os bloqueios das entradas leem as rodovias, o greide, o desgaste, os postos, a sinalização da rodovia,
  * os trilhos e o alcance das pistas, das quedas, dos distritos e das BASES. Nenhuma outra conta lê as bases nem os bloqueios militares
- * (só a Frota da rodovia, que descarta o carro sorteado em cima de um bloqueio).
+ * (só a Frota da rodovia, que descarta o carro sorteado em cima de um bloqueio; e, no jogo, a cratera e o espinho da Terra, pelo terreno
+ * reservado: o alcance das bases e, desde 17/10/2026, o acampamento dos bloqueios).
  */
 public final class BasesDoMundo {
 	private static final int PLANTAS = 64;
@@ -372,9 +373,24 @@ public final class BasesDoMundo {
 		return saida;
 	}
 
-	/** O retângulo encosta no alcance de alguma base (o terreno reservado: a cratera e o espinho da Terra não nascem ali)? */
+	/**
+	 * O retângulo encosta no alcance de alguma base ou, desde 17/10/2026, no ACAMPAMENTO de algum bloqueio militar (o terreno reservado: a
+	 * cratera e o espinho da Terra não nascem ali; a revisão do acampamento: a cratera debaixo dele deixava as colunas fundas sem a parte
+	 * dela, a barraca no ar, e o espinho atravessava a lona)?
+	 */
 	public boolean reservado(int x0, int z0, int x1, int z1) {
-		return !this.bases.sitiosPerto(x0, z0, x1, z1, 0).isEmpty();
+		if (!this.bases.sitiosPerto(x0, z0, x1, z1, 0).isEmpty()) {
+			return true;
+		}
+		for (BloqueiosMilitares.Bloqueio b : this.bloqueiosPerto(x0, z0, x1, z1, 0)) {
+			for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : b.acampamentos()) {
+				int[] r = a.retangulo();
+				if (r[0] <= x1 && r[2] >= x0 && r[1] <= z1 && r[3] >= z0) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private List<PlantaDaBase> daRegiao(int rx, int rz) {
@@ -421,6 +437,14 @@ public final class BasesDoMundo {
 		return this.leitura;
 	}
 
+	/**
+	 * O ACAMPAMENTO do bloqueio do acesso vai além do alcance da planta (a estrada da base com FOLGA_DO_ACESSO, 11, de cada lado; o
+	 * acampamento vai a até ~26 do eixo dela): as plantas são buscadas até isto mais longe, e a caixa do bloqueio decide (⛑ 17/10/2026,
+	 * a revisão: o chunk de fora do alcance não achava a planta, e a parte de lá do acampamento não nascia; o
+	 * BloqueiosMilitaresTest.todoChunkDoAcampamentoAchaOBloqueio).
+	 */
+	static final int ALEM_DO_ALCANCE = 32;
+
 	/** Todos os bloqueios militares (os das entradas e os dos acessos das bases) cuja caixa encosta no retângulo alargado de 'folga'. */
 	public List<BloqueiosMilitares.Bloqueio> bloqueiosPerto(int x0, int z0, int x1, int z1, double folga) {
 		List<BloqueiosMilitares.Bloqueio> saida = new ArrayList<>();
@@ -436,7 +460,7 @@ public final class BasesDoMundo {
 				}
 			}
 		}
-		for (PlantaDaBase p : this.perto(x0, z0, x1, z1, folga)) {
+		for (PlantaDaBase p : this.perto(x0, z0, x1, z1, folga + ALEM_DO_ALCANCE)) {
 			BloqueiosMilitares.Bloqueio b = p.bloqueio();
 			if (b != null && encosta(b, x0, z0, x1, z1, folga)) {
 				saida.add(b);

@@ -194,7 +194,7 @@ class BloqueiosMilitaresTest {
 							for (int z = r[1]; z <= r[3]; z++) {
 								Povoados.Posicao pos = Povoados.posicao(b.t(), x + 0.5, z + 0.5);
 								assertTrue(pos == null || Math.abs(pos.lado()) >= BloqueiosMilitares.BEIRA_DO_ACAMPAMENTO - 0.5 - 1e-9,
-										"o acampamento em cima da pista: " + pos.lado());
+										() -> "o acampamento em cima da pista: " + pos.lado());
 								for (Povoado o : w.rodovias.povoados().nosPerto(x, z, 1)) {
 									assertTrue(o.distancia(x, z) > o.raio() + 25, "o acampamento dentro de uma cidade");
 								}
@@ -282,7 +282,103 @@ class BloqueiosMilitaresTest {
 			for (BloqueiosMilitares.Veiculo v : x.veiculos()) {
 				s.append(v.tipo()).append(v.s()).append(v.lado()).append(v.semente()).append(' ');
 			}
+			// o acampamento (a revisão, 17/10/2026): o lugar, o nível, a frente e as células
+			for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : x.acampamentos()) {
+				s.append(java.util.Arrays.toString(a.retangulo())).append(a.y0()).append(a.frente()).append(java.util.Arrays.deepHashCode(a.obra().colunas()))
+						.append(' ');
+			}
 		}
 		return s.toString();
+	}
+
+	/**
+	 * ⛑ 17/10/2026 (a revisão do acampamento): nenhum acampamento dos bloqueios (das entradas e dos acessos das bases) encosta num prédio
+	 * do mundo (as ruínas soltas, as vilas, os postos e os prédios da beira das rodovias: o Rodovias.plantasPerto), com 1 de folga: o
+	 * acampamento aplaina o chão e limpa o que está em cima (a ruína ficava cortada ao meio, com a barraca dentro).
+	 */
+	@Test
+	void oAcampamentoNaoEncostaEmPredio() {
+		int acampamentos = 0;
+		int encostados = 0;
+		for (long sal : SAIS) {
+			MundoDaBase w = MundoDaBase.de(sal);
+			List<BloqueiosMilitares.Bloqueio> todos = new ArrayList<>();
+			for (Povoado m : w.metropoles) {
+				todos.addAll(w.mundo.bloqueios(m).lista());
+			}
+			for (PlantaDaBase p : w.plantas()) {
+				if (p.bloqueio() != null) {
+					todos.add(p.bloqueio());
+				}
+			}
+			for (BloqueiosMilitares.Bloqueio b : todos) {
+				for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : b.acampamentos()) {
+					acampamentos++;
+					int[] r = a.retangulo();
+					for (com.devilsden.ruinas.cidade.Planta pl : w.rodovias.plantasPerto(r[0], r[1], r[2], r[3])) {
+						for (com.devilsden.ruinas.cidade.Predio pr : pl.predios()) {
+							if (pr.encosta(r[0], r[1], r[2], r[3], 1)) {
+								encostados++;
+								System.out.printf(Locale.ROOT, "[achado] o acampamento %s do bloqueio (%s) %d,%d encosta no prédio %s %d,%d-%d,%d%n",
+										java.util.Arrays.toString(r), b.onde(), b.x(), b.z(), pr.tipo(), pr.x0(), pr.z0(), pr.x1(), pr.z1());
+							}
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d acampamentos, %d encostando num prédio%n", acampamentos, encostados);
+		assertTrue(acampamentos > 20);
+		assertEquals(0, encostados, "acampamento encostando num prédio");
+	}
+
+	/**
+	 * ⛑ 17/10/2026 (a revisão do acampamento): TODO CHUNK que tem uma coluna do acampamento acha o bloqueio dele (o
+	 * BasesDoMundo.bloqueiosPerto que o ObrasDaBase.pecas pergunta), o das entradas e o dos acessos das bases. O acampamento do acesso vai
+	 * a até ~26 do eixo da estrada da base, e o alcance da planta só a 11: o chunk de fora do alcance não achava a planta, e a parte de
+	 * lá do acampamento não nascia (a barraca cortada na divisa do chunk).
+	 */
+	@Test
+	void todoChunkDoAcampamentoAchaOBloqueio() {
+		int acampamentos = 0;
+		int chunks = 0;
+		int perdidos = 0;
+		for (long sal : SAIS) {
+			MundoDaBase w = MundoDaBase.de(sal);
+			List<BloqueiosMilitares.Bloqueio> todos = new ArrayList<>();
+			for (Povoado m : w.metropoles) {
+				todos.addAll(w.mundo.bloqueios(m).lista());
+			}
+			for (PlantaDaBase p : w.plantas()) {
+				if (p.bloqueio() != null) {
+					todos.add(p.bloqueio());
+				}
+			}
+			for (BloqueiosMilitares.Bloqueio b : todos) {
+				for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a : b.acampamentos()) {
+					acampamentos++;
+					int[] r = a.retangulo();
+					for (int cx = Math.floorDiv(r[0], 16); cx <= Math.floorDiv(r[2], 16); cx++) {
+						for (int cz = Math.floorDiv(r[1], 16); cz <= Math.floorDiv(r[3], 16); cz++) {
+							chunks++;
+							boolean achou = false;
+							for (BloqueiosMilitares.Bloqueio q : w.mundo.bloqueiosPerto(cx * 16, cz * 16, cx * 16 + 15, cz * 16 + 15, 0)) {
+								for (com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada a2 : q.acampamentos()) {
+									achou |= java.util.Arrays.equals(a2.retangulo(), r) && a2.y0() == a.y0();
+								}
+							}
+							if (!achou) {
+								perdidos++;
+								System.out.printf(Locale.ROOT, "[achado] o chunk %d,%d não acha o bloqueio (%s) %d,%d do acampamento %s%n", cx, cz, b.onde(), b.x(),
+										b.z(), java.util.Arrays.toString(r));
+							}
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] %d acampamentos em %d chunks: %d chunks sem o bloqueio%n", acampamentos, chunks, perdidos);
+		assertTrue(acampamentos > 20);
+		assertEquals(0, perdidos, "chunk do acampamento sem o bloqueio");
 	}
 }
