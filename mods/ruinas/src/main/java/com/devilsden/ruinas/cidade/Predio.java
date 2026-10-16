@@ -57,9 +57,9 @@ public record Predio(Tipo tipo, int x0, int z0, int x1, int z1, int andares, int
 		 */
 		ROTATORIA,
 		/**
-		 * O PRESÍDIO da metrópole (M4A3, 15/10/2026; PrediosDoPresidio): um quarteirão inteiro do anel de fora, murado, com as guaritas,
-		 * a portaria, a administração, os pavilhões das celas, o pátio do banho de sol e o pátio dos veículos. Conta como estabelecimento.
-		 * ⚑ No fim do enum.
+		 * O PRESÍDIO da metrópole (M4A3, 15/10/2026; PrediosDoPresidio): murado, com as guaritas, a portaria, a administração, os pavilhões
+		 * das celas, o pátio do banho de sol e o pátio dos veículos. Desde 17/10/2026, fora da cidade (presidio.Presidios): o lote é o sítio
+		 * inteiro, com a cerca de fora, a faixa de segurança e a esplanada. Conta como estabelecimento. ⚑ No fim do enum.
 		 */
 		PRESIDIO;
 

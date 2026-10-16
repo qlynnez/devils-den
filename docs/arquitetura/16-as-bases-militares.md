@@ -33,6 +33,9 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
 - A ORDEM DE LEITURA (o nível 3): o sítio lê os povoados, a ferrovia, os aeroportos, as caixas das pistas de terra, das quedas, dos
   distritos industriais e dos postos, e o chão cru. **Ninguém lê as bases** (só as obras do chunk, os veículos, o terreno reservado, os
   bloqueios das entradas e o dev). Os sorteios: o sal `SAL_BASE`, os canais 1750 a 1763 (`Bases.CANAIS`).
+- Desde 17/10/2026, os PRESÍDIOS fora das cidades (o nível 4) leem as bases e os bloqueios militares: o núcleo do presídio fica a 48 do
+  alcance de uma base, e a junção do acesso dele, a 16 da caixa de um bloqueio militar ([[08-cidades-e-estradas]], "O presídio fora da
+  cidade"). As bases não leem os presídios: nada daqui muda.
 
 ## A planta e os desenhos (PlantaDaBase, DesenhosDaBase)
 

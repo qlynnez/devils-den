@@ -1,6 +1,6 @@
 ---
 title: Arquitetura — a porta de entrada
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: como o ambiente de desenvolvimento e os mods do Devils Den funcionam HOJE; também é a porta para os outros acervos
 ---
 
@@ -40,6 +40,9 @@ Comece aqui:
   estruturas, o estrago e os veículos parados?" → [[15-a-industria]].
 - "que metrópole tem base militar, onde ela fica, o que tem dentro (a cerca dupla, a portaria, o pátio, o heliponto, a pista) e onde
   ficam os bloqueios militares das rodovias?" → [[16-as-bases-militares]].
+- "que metrópole tem presídio, onde ele fica (fora da cidade, na franja dela, desde 17/10/2026), longe de quê, como é o acesso, a cerca de
+  fora, a faixa de segurança, a esplanada com o bloqueio policial e o presídio murado?" → [[08-cidades-e-estradas]], "O presídio fora da
+  cidade"; os veículos dele (o ônibus de presos, as viaturas, os carros dos visitantes) → [[09-os-carros]].
 
 | documento | responde |
 |---|---|
@@ -119,6 +122,10 @@ Comece aqui:
   base (o posto, o batalhão e a base aérea), os bloqueios nas entradas das metrópoles e nos acessos das bases (1 para cada ~8,7 da
   polícia), os sacos de areia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `militares-bases.txt`). Ver
   [[16-as-bases-militares]].
+- **O presídio fora da cidade (a ressalva 1 do dono de 17/10/2026) feito na conta em 17/10/2026**: o presídio saiu do quarteirão da
+  metrópole (a planta dela voltou à de antes do M4A3) e fica na franja da cidade, com a cerca de fora, a faixa de segurança, a esplanada
+  com o bloqueio policial e o acesso próprio até a rodovia; vistos só nas prévias da conta, sem rodada no jogo (o roteiro `m4a3.txt`, num
+  mundo novo). Ver [[08-cidades-e-estradas]], "O presídio fora da cidade".
 - **O pack está vazio**: ver [[../modpack/00-catalogo]].
 - Plataforma fechada: Fabric + Minecraft 1.20.1 ([[fabric-1-20-1]]).
 

@@ -11,10 +11,7 @@ import java.util.SplittableRandom;
 
 import org.junit.jupiter.api.Test;
 
-import com.devilsden.ruinas.cidade.Arquiteto;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
-import com.devilsden.ruinas.cidade.Predio;
-import com.devilsden.ruinas.cidade.PrediosDoPresidio;
 import com.devilsden.ruinas.estrada.Bloqueios;
 import com.devilsden.ruinas.estrada.Bloqueios.Bloqueio;
 import com.devilsden.ruinas.estrada.Desgaste;
@@ -25,10 +22,10 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 
 /**
- * AS VIATURAS DOS BLOQUEIOS E OS VEÍCULOS DO PÁTIO DO PRESÍDIO (M4A3, 16/10/2026), nas metrópoles sintéticas do BloqueiosTest: as viaturas
- * de um bloqueio não se encostam (a Pegada), nenhum carro da Frota da rua encosta nelas (as reservas dos bloqueios entram na Frota), todas
- * assentadas na pista (a folga das rodas); o ônibus de presos sai com as GRADES e a pintura de presídio, dentro do pátio, em ~60% dos
- * presídios; e a ficha do ônibus tem o acessório "grades" com a chance 0 (só a pintura liga).
+ * AS VIATURAS DOS BLOQUEIOS (M4A3, 16/10/2026), nas metrópoles sintéticas do BloqueiosTest: as viaturas de um bloqueio não se encostam (a
+ * Pegada), nenhum carro da Frota da rua encosta nelas (as reservas dos bloqueios entram na Frota), todas assentadas na pista (a folga das
+ * rodas); e a ficha do ônibus tem o acessório "grades" com a chance 0 (só a pintura liga). Os veículos do presídio (o pátio, o bloqueio da
+ * esplanada e o estacionamento, desde 17/10/2026 fora da cidade) são do NoPresidioTest.
  */
 class NoBloqueioTest {
 	private static final Povoados POVOADOS = new Povoados(91, (x, z) -> false);
@@ -115,39 +112,6 @@ class NoBloqueioTest {
 		assertEquals(0, foraDaPista, "veículo do bloqueio no canteiro ou na calçada");
 		assertTrue(pecasDentro <= 0.02 * pecas, "muitas peças do bloqueio dentro das viaturas ou da fila: " + pecasDentro + " de " + pecas);
 		assertTrue(postas >= 0.6 * planejadas, "poucos veículos assentaram: " + postas + " de " + planejadas);
-	}
-
-	@Test
-	void oOnibusDePresosNoPatioDoPresidio() {
-		int presidios = 0;
-		int comOnibus = 0;
-		int viaturas = 0;
-		for (int i = 0; i < 24; i++) {
-			Povoado m = new Povoado(Povoados.Tipo.METROPOLE, 5000 + (i % 7) * 3000, -3000 + (i % 5) * 2500, 380 + (i * 37) % 141, 41_000 + i * 89L);
-			PlantaDaMetropole p = PlantaDaMetropole.de(m, POVOADOS, terreno(), List.of(), PESOS);
-			Predio pr = p.presidio();
-			if (pr == null) {
-				continue;
-			}
-			presidios++;
-			List<Carro> carros = NoPresidio.sortear(pr, Arquiteto.projetar(pr, p.explosoes()), m.semente());
-			int[] patio = PrediosDoPresidio.patioDosVeiculos(pr);
-			boolean onibus = false;
-			for (Carro c : carros) {
-				assertTrue(c.x() >= patio[0] && c.x() <= patio[2] + 1 && c.z() >= patio[1] && c.z() <= patio[3] + 1, "veículo fora do pátio: " + c);
-				if (c.tipo() == TipoDeCarro.ONIBUS) {
-					onibus = true;
-					assertTrue((c.extras() & TipoDeCarro.ONIBUS.bit("grades")) != 0, "o ônibus de presos sem as grades");
-				} else {
-					assertEquals(TipoDeCarro.POLICIA, c.tipo());
-					viaturas++;
-				}
-			}
-			comOnibus += onibus ? 1 : 0;
-		}
-		System.out.printf("[medida] presídios: %d, com o ônibus no pátio: %d, viaturas no pátio: %d%n", presidios, comOnibus, viaturas);
-		assertTrue(presidios >= 5);
-		assertTrue(comOnibus >= 0.3 * presidios && comOnibus <= 0.9 * presidios, "ônibus: " + comOnibus + " de " + presidios);
 	}
 
 	@Test

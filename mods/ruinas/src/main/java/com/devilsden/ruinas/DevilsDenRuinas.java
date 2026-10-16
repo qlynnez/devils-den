@@ -63,6 +63,8 @@ public class DevilsDenRuinas implements ModInitializer {
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.industria.IndustriasDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		// e o das bases militares (16/10/2026), do mesmo jeito
 		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.militar.BasesDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
+		// e o dos presídios fora das cidades (17/10/2026), do mesmo jeito
+		TerrenoReservado.RESERVAS.add((level, x0, z0, x1, z1) -> com.devilsden.ruinas.presidio.PresidiosDoMundo.de(level.getLevel()).reservado(x0, z0, x1, z1));
 		LOGGER.info("[{}] carregado", MOD_ID);
 	}
 

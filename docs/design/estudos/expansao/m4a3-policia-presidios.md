@@ -8,6 +8,11 @@ terceira viatura só na avenida; o rombo deixa o entulho por dentro do lote (for
 o alambrado simples, não o duplo; o comboio na rodovia ficou no corte (6, item 1). Os comandos novos são `/dd presidio ir|contar` e
 `/dd bloqueio ir|contar` (o `IrNaPolicia`); o roteiro é `mods/dev/roteiros/m4a3.txt`. Como funciona hoje: docs/arquitetura/08 e 09.
 
+**17/10/2026: o presídio saiu da cidade** (a ressalva 1 do dono: "jamais seria construído um presídio no meio de prédios comerciais").
+O lugar no quarteirão do anel de fora (o passo 4c, a seção 2 abaixo) e o bloqueio da rua da fachada valem só como história: o presídio
+agora fica na franja da cidade, no molde das bases militares, com a cerca de fora, a faixa de segurança, a esplanada com o bloqueio
+policial e o acesso próprio até a rodovia (docs/arquitetura/08, "O presídio fora da cidade"). O presídio murado é o mesmo desenho.
+
 **O pedido do dono** (08/10/2026): "Prisões e presídios: incluir o ônibus dos presidiários e mais presença nas ruas da polícia, como
 viaturas fazendo bloqueios." Tudo o mais aqui é **proposta do agente**. Caminhos: `R/` é `mods/ruinas/src/main/java/com/devilsden/ruinas/`,
 `C/` é `mods/carros/src/main/java/com/devilsden/carros/`, `D/` é `mods/dev/src/main/java/com/devilsden/dev/`.
