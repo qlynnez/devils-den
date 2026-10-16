@@ -1,6 +1,6 @@
 ---
 title: Roteiro do capítulo 1 — os mods, como conversam, e os marcos
-atualizado: 10/10/2026
+atualizado: 15/10/2026
 cobre: o plano de construção da ambientação (mods, dependências, estrutura do código, marcos com critério de pronto e situação de cada um)
 ---
 
@@ -418,6 +418,11 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    fazendo bloqueios.
 2. **M4A4 — As forças militares:** as bases militares e os veículos (jipes, helicópteros, aviões militares, caminhões militares);
    os bloqueios militares bem menos frequentes que os da polícia, nas rodovias, em pontos específicos.
+   Situação (15/10/2026): os **veículos** feitos, para o dono revisar (o jipe, o caminhão de tropa, o blindado leve, o helicóptero e
+   o caça, na categoria MILITAR fora do trânsito, com a camuflagem, os números pintados, a ferrugem e os amassados; o avião de
+   transporte é o turbo-hélice com a pintura militar; a API `Militares` para as etapas seguintes;
+   [[../arquitetura/09-os-carros]], "Os veículos militares"); falta rodar o roteiro `m4a4-militares` no jogo e as fotos. A base
+   militar e o bloqueio das rodovias não começaram (dependem do M4A3).
 3. **A fase industrial:** as plantas industriais, um lugar no mapa com fábricas e estruturas industriais (mapear as plantas e os
    componentes).
 4. **O mod de props:** os blocos de decoração de todas as estruturas das cidades (farmácias, hospitais, mercados, comércios,

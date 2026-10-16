@@ -135,9 +135,16 @@ class TrensTest {
 		for (int i = DE_ANTES.length; i < todos.length; i++) {
 			assertFalse(todos[i].categoria.daRua(), todos[i] + ": não é da rua");
 		}
+		// ⛑ 15/10/2026 (M4A4): depois dos aviões e das peças, os MILITARES (Categoria.MILITAR), no fim do enum
+		boolean militares = false;
 		for (int i = deAntes; i < todos.length; i++) {
 			TipoDeCarro.Categoria c = todos[i].categoria;
-			assertTrue(c == TipoDeCarro.Categoria.AVIAO || c == TipoDeCarro.Categoria.PECA, todos[i] + ": depois dos 31, só avião ou peça");
+			militares |= c == TipoDeCarro.Categoria.MILITAR;
+			if (militares) {
+				assertEquals(TipoDeCarro.Categoria.MILITAR, c, todos[i] + ": depois do primeiro militar, só militares");
+			} else {
+				assertTrue(c == TipoDeCarro.Categoria.AVIAO || c == TipoDeCarro.Categoria.PECA, todos[i] + ": depois dos 31, só avião ou peça");
+			}
 		}
 		for (int i = 0; i < deAntes; i++) {
 			assertFalse(todos[i].aviao(), todos[i] + ": um avião antes do fim");
@@ -262,8 +269,9 @@ class TrensTest {
 		// os trens só amassam nos lados (leve, pesada na frente e atrás, raspada) e no teto leve; a frente, só a locomotiva (leve
 		// e batida); a plataforma, o truque e as máquinas, nada (o estudo dos trens, 3.3; o CarrosTest confere no modelo)
 		for (TipoDeCarro t : novos()) {
-			// as seções de avião (M4A2a): as formas pelo papel (AmassadoDoAviao); o AvioesBaseTest confere
-			if (t.aviao()) {
+			// as seções de avião (M4A2a): as formas pelo papel (AmassadoDoAviao); o AvioesBaseTest confere. Os militares (M4A4) amassam
+			// como os carros e os caminhões: o MilitaresTest confere
+			if (t.aviao() || t.militar()) {
 				continue;
 			}
 			for (Amassado.Zona z : Amassado.Zona.values()) {

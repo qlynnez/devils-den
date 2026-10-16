@@ -1,7 +1,7 @@
 ---
 title: As ferramentas de teste (devilsden_dev) — como o agente "vê" o mundo
-atualizado: 11/10/2026
-cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
+atualizado: 16/10/2026
+cobre: mods/dev (ExecutorRoteiro, Roteiro, TarefaMapa, AmostraBiomas, MapaPovoados, MalhaFerroviaria, MapaPlanta, Cores, ComandosDev, ComandosLoot, ComandosCarros, ComandosRuas, ComandosFerrovia, VitrineDaFerrovia, IrNaFerrovia, CargaNaFerrovia, TrensNaFerrovia, ComandosCancela, IrNoMetro, IrNoAeroporto, AeroportosNoMapa, VitrineDosPostes, VitrineDosAvioes e o teste VitrineDosAvioesTest; desde 08/10/2026, IrNoAviao; desde 09/10/2026, IrNaQueda e IrNaPista; desde 10/10/2026, IrNaQuedaDaMetropole e, na parte e do M4A2h, o passo chave do roteiro, ChaveDoRoteiro e os testes IrNaQuedaDaMetropoleTest e ChaveDoRoteiroTest; desde 15/10/2026, VitrineMilitar), os roteiros em mods/dev/roteiros/ e as saídas em C:\Users\pedro\.devilsden-build\run\
 ---
 
 # Ferramentas de teste
@@ -118,6 +118,7 @@ metrópole dele ganha a queda de avião (o mundo da variedade; o do pack nunca a
 | m4a2h-metropole-b.txt | o mesmo mundo do m4a2h-metropole, reaberto (rode aquele antes): B, a segunda queda mais perto da origem (o `execute positioned 0 90 0`: pelo sorteio, a cidade em (-41.577, 4.059), a ~41,8 km, também a mais perto de A; na conta do relevo, o jato largo pela grade): a entrada de fora (como em A), de cima, S de 3/4 e a rodovia, e o contar 1500. O roteiro do M4A2h ficou em dois porque cada cidade é um lugar longe e a entrada pede a distância 32 (no máximo 2 lugares longe por roteiro; cada um cabe nos 20 minutos do executor com folga: o `IrNaQuedaDaMetropoleTest` confere as esperas e os lugares). Nada fotografado ainda |
 | m4a2h-variedade.txt | a variedade das quedas na metrópole (10/10/2026), num mundo NOVO com o passo `chave queda_em_toda_metropole` (teste_m4a2h_todas, a mesma semente: toda metrópole com a queda; o roteiro para se a chave não valer): a medida das cidades da caixa de 32 km (`/dd metropole quedas 16000 m4a2h_todas caminho`), e duas quedas pelo filtro do "ir", 4 fotos cada (a entrada a 150 para fora da borda, de cima, S de 3/4, a cauda) e o contar 1500: a pela grade do jato largo mais perto da origem e, dali, a pela avenida do jato médio (previstas na conta do relevo em (2.348, 8.635) e (-2.860, 14.275)). Nada fotografado ainda |
 | m4a2h-variedade-b.txt | o mesmo mundo da chave, reaberto, com o passo `chave` de novo: a CONFERÊNCIA DO MUNDO DA CHAVE REABERTO (o log diz "já estava ligada"; a parte a deixou para o jogo); o mergulho do turbo-hélice e a queda mais perto da origem, qualquer (previstas em (4.295, -5.063) e (-2.720, -4.573): o jato regional parado dentro de um prédio, com a câmera do rasgo), 4 fotos cada e o contar 1500. Os dois da variedade cobrem os três jeitos e as quatro famílias. Nada fotografado ainda |
+| m4a4-militares.txt | o M4A4, os VEÍCULOS MILITARES (15/10/2026), num mundo NOVO (teste_m4a4): a vitrine `/dd militar vitrine` (os 5 tipos nos 3 graus de duas bases e os 2 aviões de transporte) e as fotos de cada um, de 3/4, de lado, avariado, destruído e da 2ª base, o helicóptero e o caça de cima e os transportes ([[09-os-carros]], "Os veículos militares"). A base e o bloqueio militares virão na etapa seguinte. Nada fotografado ainda |
 | m3c3-metropoles.txt | o M3c3: a metrópole mais perto da vila de teste, de longe (abaixo das nuvens, com a distância de visão 24 e 3 min de espera), o centro de cima e de lado, duas torres, a torre por dentro (num andar de cima, com a visão noturna), dois edifícios, a avenida saindo da praça e a que sobe o morro (pelo lugar exato, com o `tp`), a chegada de uma rodovia, o parque e o estacionamento; a planta e a lista dela. Antes de cada `ir_predio`, a câmera volta ao centro |
 
 | beira-da-via.txt | a beira da via (08/10/2026), num mundo NOVO (teste_m4o, a semente e o lugar do teste_m4n): o só o lastro de frente e de lado, a rampa, a divisa, a rampa numa diagonal, a agulha, a beira da passagem cortada e o arrancado do metrô: o ombro e a berma sem as marcas escuras ([[10-a-ferrovia]], "A beira da via") |
@@ -603,6 +604,14 @@ Os três saem da conta das Ruínas ([[08-cidades-e-estradas]]): acham o lugar se
     vitrine internacional` (VitrineInternacional: 8 cenas de 100 x 84) com `/dd aviao ir internacional N VISTA DIST ALT`. Cada "ir" lê
     a última vitrine dele (a da sessão), e as quatro ficam lado a lado se o jogador anda entre uma e outra (o roteiro
     m4a2-integracao).
+- Os veículos militares (desde o M4A4, 15/10/2026, em VitrineMilitar; ver [[09-os-carros]], "Os veículos militares"):
+  - `/dd militar vitrine [SEMENTE]`: limpa um pátio de concreto a sudeste de quem chamou (120 x 180 blocos, o ar até 16) e põe os
+    militares de nariz para o norte: as colunas o jipe, o caminhão, o blindado, o helicóptero e o caça; as linhas o parado, o
+    avariado e o destruído de duas bases (duas famílias de cor e de camuflagem); na última faixa, os aviões de transporte (o
+    turbo-hélice curto e o longo com a pintura militar). Cada um entra pelo `Militares.colocarInteiro` (o Estacionar de cada chunk).
+    A mensagem diz quantos ficaram sem o bloco do meio (tem de ser 0). ⚠ Escreve no mundo de teste;
+  - `/dd militar ir N VISTA DIST ALT`: a câmera no veículo N da última vitrine (0 a 29: a linha x 5 + a coluna; 30 e 31 os
+    transportes), VISTA lado, frente, tras, diagonal, diagonal_tras ou cima, a DIST blocos e ALT acima do pátio.
 - Os aviões nos aeroportos (desde o M4A2e2, 08/10/2026, em IrNoAviao; ver [[13-os-avioes]]):
   - `/dd aviao ir CENA INDICE VISTA DIST ALT`: a câmera a DIST blocos do avião (o INDICE-ésimo mais perto da CENA: posicao, hangar,
     aviacao_geral, taxiway, pista, fora, acidente, atingido, esmagado e fogo), ALT acima do chão dele; VISTA pelo rumo do avião (lado,
