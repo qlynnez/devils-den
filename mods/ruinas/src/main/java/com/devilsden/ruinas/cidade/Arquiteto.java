@@ -1351,7 +1351,7 @@ public final class Arquiteto {
 	/**
 	 * As voltas do balanço com o desabar no prédio golpeado (até nada mais cair). ⛑ 11/10/2026, a catástrofe: com o degradê forte (o estado
 	 * mais baixo, o estrago maior antes do corte), 4 voltas deixavam a parede sozinha que o último desabar criava em 36 blocos de 674
-	 * golpeados (o CorteDaQuedaTest.nadaPendurado); com 8, o balanço chega ao fim.
+	 * golpeados (o CorteDaQuedaTest.nadaPendurado); com 16, o balanço chega ao fim (ou quase: o teste aceita até 30 blocos).
 	 */
 	static final int VOLTAS_DO_BALANCO = 16;
 	static final double[] INCLINACAO = {0.5, 2.5};

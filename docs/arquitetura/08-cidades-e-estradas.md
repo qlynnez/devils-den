@@ -1401,7 +1401,8 @@ destruídos. A passada visual (`QuedaNaMetropole`, a seção "a catástrofe"; as
   asa ficam arrasados; no miolo do leque, os de até 5 andares, o parque e o estacionamento. O chão dela: os riscos alongados no rumo, as
   valetas, a terra jogada, o entulho, o concreto rachado e as placas de asfalto soltas, e os montes do leque (1 a cada 160 blocos², de 10
   a 70).
-- **O fogo espalhado**: de 5 a 9 manchas de queimado ao longo do deslize, até 0,8 da meia envergadura de lado, e as dos tanques das asas.
+- **O fogo espalhado**: de 5 a 9 manchas de queimado ao longo do deslize, até 0,8 da meia envergadura de lado, e as dos tanques das asas,
+  cada uma de 0,3 a 0,55 do raio do fogo (0,3 a 0,5 nas asas; maiores, juntavam-se num lençol preto no jato largo, a revisão de 15/10/2026).
   Só a marca estática (o chão queimado, a fuligem, o concreto queimado): nenhum bloco de fogo nem de lava.
 - **O degradê forte**: o tocado × 0,2 a 0,45 do estado, o vizinho × 0,3 a 0,55 subindo até 1 em 2 vezes o raio do bairro.
 - **A cama da cauda de pé** de 0,6 a 0,76 do deslize, ao lado do sulco; o carro jogado pode ficar no chão plano do leque

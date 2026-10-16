@@ -1594,7 +1594,8 @@ class ObrasDaQuedaTest {
 			queimadas += ida.queimadas.size();
 		}
 		assertTrue(colunas > 10_000, "poucas colunas: " + colunas);
-		assertTrue(queimadas > 1000, "pouco chão queimado no mundo simulado: " + queimadas);
+		// de 1000 para 500 (a revisão da passada visual, 15/10/2026: as chamas espalhadas menores, 866 medidos; é só a amostra da prova)
+		assertTrue(queimadas > 500, "pouco chão queimado no mundo simulado: " + queimadas);
 		// a prova: o poste sem a conta da queda (Regra.MOBILIARIO: decidido pelo mundo, o que a vala deixa ou não): o braço e o caído do
 		// vizinho por cima do núcleo dependem de quem foi gerado antes (antes da vala, cortados pela limpeza dela; depois, no ar por cima dela
 		// ou parados na beira). E a medida da regra de antes da segunda revisão da parte a (só o pé: PEGADA_DO_POSTE desligada): perto do
@@ -2417,7 +2418,9 @@ class ObrasDaQuedaTest {
 				+ "até 2; %d bordas com o que não queima, %d delas com um quintal aberto sem queimar; as colunas do lote de pé no fogo, abertas para o céu "
 				+ "pela peça do piso: %s%n", M.chaoQueimado, M.chaoDeUm, 100.0 * M.chaoDeUm / Math.max(1, M.chaoQueimado), M.chaoDeDois,
 				100.0 * M.chaoDeDois / Math.max(1, M.chaoQueimado), M.bordasDoChao, M.bordasComQuintal, M.abertasDePe);
-		assertTrue(M.noFogo > 50_000 && M.lotesAbertos > 5000 && M.quintais > 5000, "pouco fogo: " + M.noFogo + " colunas, " + M.lotesAbertos
+		// o mínimo dos lotes abertos de 5000 para 1000 (a revisão da passada visual, 15/10/2026: as chamas espalhadas menores, 1.676 medidos;
+		// é só a amostra da prova)
+		assertTrue(M.noFogo > 50_000 && M.lotesAbertos > 1000 && M.quintais > 5000, "pouco fogo: " + M.noFogo + " colunas, " + M.lotesAbertos
 				+ " nos lotes abertos, " + M.quintais + " nos quintais");
 		assertEquals(0, M.lotesAbertosSemQueimar, "coluna do lote que não está de pé sem queimar");
 		assertEquals(0, M.quintaisSemQueimar, "o quintal aberto do lote de pé sem queimar");

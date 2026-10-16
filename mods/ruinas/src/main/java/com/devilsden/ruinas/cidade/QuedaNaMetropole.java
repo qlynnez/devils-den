@@ -387,12 +387,14 @@ public final class QuedaNaMetropole {
 	/**
 	 * As CHAMAS espalhadas (o combustível que vazou pelo caminho; só na queda com fogo): de CHAMAS[0] a [1] de T a S, cada uma de
 	 * RAIO_DA_CHAMA × o raio do fogo, a até LADO_DA_CHAMA × a meia envergadura de lado; e as dos TANQUES DAS ASAS no impacto (uma de cada asa
-	 * que chegou a T), de CHAMA_DA_ASA × o raio do fogo. A beira de cada uma pelo ruído (de 0,7 a 1,25 do raio).
+	 * que chegou a T), de CHAMA_DA_ASA × o raio do fogo. A beira de cada uma pelo ruído (de 0,7 a 1,25 do raio). ⛑ 15/10/2026, a revisão da
+	 * passada visual: com 0,45 a 0,85 (e 0,45 a 0,8 nas asas), as chamas do jato largo se juntavam num lençol preto uniforme (na prévia de
+	 * cima da avenida, 6.856 colunas queimadas, quase metade do núcleo); menores, ficam manchas separadas.
 	 */
 	static final int[] CHAMAS = {5, 9};
-	static final double[] RAIO_DA_CHAMA = {0.45, 0.85};
+	static final double[] RAIO_DA_CHAMA = {0.3, 0.55};
 	static final double LADO_DA_CHAMA = 0.8;
-	static final double[] CHAMA_DA_ASA = {0.45, 0.8};
+	static final double[] CHAMA_DA_ASA = {0.3, 0.5};
 	static final double ESCALA_DA_CHAMA = 7;
 	/**
 	 * A ASA ARRANCA PEDAÇOS DE ANDAR (não a fenda fina): em volta do plano da asa, a meia altura do rasgo vai de RASGO_NA_RAIZ (um andar)
