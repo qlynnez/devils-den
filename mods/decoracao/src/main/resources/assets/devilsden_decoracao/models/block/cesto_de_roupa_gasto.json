@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/cesto_de_roupa",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vime_gasto",
+    "vime": "devilsden_decoracao:block/vime_gasto",
+    "tecido_azul": "devilsden_decoracao:block/tecido_azul_gasto",
+    "tecido_bege": "devilsden_decoracao:block/tecido_bege_gasto"
+  }
+}

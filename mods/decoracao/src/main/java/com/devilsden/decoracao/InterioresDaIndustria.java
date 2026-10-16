@@ -104,15 +104,19 @@ public final class InterioresDaIndustria {
 			Comodo c = comodos.get(k);
 			int n = c.tamanho();
 			a[k] = switch (de) {
-				case ENTRADA -> n < 6 ? Ambiente.NENHUM : c.y == 1 && n <= 80 ? Ambiente.REFEITORIO : Ambiente.ESCRITORIO;
-				case SUBESTACAO -> n < 6 ? Ambiente.NENHUM : Ambiente.ESCRITORIO;
+				case ENTRADA -> n < 6 ? Ambiente.NENHUM : c.y == 1 && n <= 80 ? Ambiente.REFEITORIO : Ambiente.ESCRITORIO_DA_INDUSTRIA;
+				case SUBESTACAO -> n < 6 ? Ambiente.NENHUM : Ambiente.ESCRITORIO_DA_INDUSTRIA;
 				case LOTE -> n < 12 || !retangular(c) ? Ambiente.NENHUM : Ambiente.GALPAO;
 			};
 		}
 		return a;
 	}
 
-	/** O cômodo enche 85% ou mais da caixa dele (o galpão, não o silo redondo)? */
+	/**
+	 * O cômodo enche 85% ou mais da caixa dele (o galpão, não o silo redondo)? Desde a 4ª leva (16/10/2026), o que está cercado por ele dos
+	 * quatro lados (a máquina, o pilar, o entulho do telhado caído, o tanque dentro do pavilhão) conta como dele: o galpão da metalúrgica,
+	 * cheio de máquinas, ficava vazio. O canto de fora do silo redondo não é cercado: o silo continua vazio.
+	 */
 	static boolean retangular(Comodo c) {
 		int x0 = Integer.MAX_VALUE;
 		int x1 = Integer.MIN_VALUE;
@@ -124,7 +128,24 @@ public final class InterioresDaIndustria {
 			z0 = Math.min(z0, i / c.largura);
 			z1 = Math.max(z1, i / c.largura);
 		}
-		return c.tamanho() >= 0.85 * (x1 - x0 + 1) * (z1 - z0 + 1);
+		int cheias = 0;
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				cheias += c.contem(x, z) || dentro(c, x, z) ? 1 : 0;
+			}
+		}
+		return cheias >= 0.85 * (x1 - x0 + 1) * (z1 - z0 + 1);
+	}
+
+	/** A célula tem o cômodo nos quatro rumos, a até 8 (a máquina no meio do galpão, e não o canto de fora do silo)? */
+	private static boolean dentro(Comodo c, int x, int z) {
+		boolean[] achou = new boolean[4];
+		for (int k = 0; k < 4; k++) {
+			for (int p = 1; p <= 8 && !achou[k]; p++) {
+				achou[k] = c.contem(x + p * Comodos.DX[k], z + p * Comodos.DZ[k]);
+			}
+		}
+		return achou[0] && achou[2] && achou[1] && achou[3];
 	}
 
 	/** Os móveis da obra no quadro LOCAL (x = u, y, z = v), pelo quê e pela semente. */

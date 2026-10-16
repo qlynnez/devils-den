@@ -51,7 +51,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *                                       mesa_de_escritorio...) dos interiores da indústria mais perto (a 3ª leva, InterioresDaIndustria)
  * </pre>
  * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca e, da 2ª leva (15/10/2026), loja_de_roupa,
- * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete. A câmera fica no canto do cômodo mais longe do meio dele
+ * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete e,
+ * da 4ª leva (16/10/2026), oficina, lavanderia, cabeleireiro, deposito, escritorio_da_industria. A câmera fica no canto do cômodo mais longe do meio dele
  * (numa célula sem móvel), na altura dos olhos, olhando para o meio; na praça, 6 acima, olhando para baixo. O chat e o log dizem o prédio,
  * o andar e os móveis do cômodo. ⚠ A vitrine escreve no mundo de teste.
  */

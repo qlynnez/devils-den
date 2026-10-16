@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/carrinho_de_ferramentas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "aco_vermelho": "devilsden_decoracao:block/aco_vermelho_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

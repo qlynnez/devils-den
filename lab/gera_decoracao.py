@@ -52,10 +52,11 @@ def escrever(pasta, nome, obj):
 # ======================================================================================================== a caixa
 
 
-def B(de, ate, mat, faces=None, sem=(), rot=None):
+def B(de, ate, mat, faces=None, sem=(), rot=None, uvdy=0):
     """Uma caixa de 'de' a 'ate' (px) com o material 'mat' em todas as faces; 'faces' troca o de algumas; 'sem' tira faces (o plano
-    de uma face só: a planta, a corrente)."""
-    return {"de": list(de), "ate": list(ate), "mat": mat, "faces": dict(faces or {}), "sem": tuple(sem), "rot": rot}
+    de uma face só: a planta, a corrente). 'uvdy' (a 4ª leva): a UV é a da caixa 'uvdy' px abaixo (o quadro e o espelho no alto da
+    parede, de 16 a 30; o lixo descido para a meia-laje, -8): a textura não fica espremida pela UV cortada em 0..16."""
+    return {"de": list(de), "ate": list(ate), "mat": mat, "faces": dict(faces or {}), "sem": tuple(sem), "rot": rot, "uvdy": uvdy}
 
 
 def uv(face, a, b):
@@ -70,7 +71,9 @@ def uv(face, a, b):
 
 def elemento(c):
     e = {"from": c["de"], "to": c["ate"], "faces": {}}
-    a, b = c["de"], c["ate"]
+    dy = c.get("uvdy", 0)
+    a = [c["de"][0], c["de"][1] - dy, c["de"][2]]
+    b = [c["ate"][0], c["ate"][1] - dy, c["ate"][2]]
     for f in ("north", "south", "east", "west", "up", "down"):
         if f in c["sem"]:
             continue
@@ -93,8 +96,14 @@ def tombar(caixas):
         ate = [b[0], b[2] - zmin, 16 - a[1]]
         faces = {VIRA[f]: m for f, m in c["faces"].items()}
         sem = tuple(VIRA[f] for f in c["sem"])
-        novas.append({"de": de, "ate": ate, "mat": c["mat"], "faces": faces, "sem": sem, "rot": None})
+        novas.append({"de": de, "ate": ate, "mat": c["mat"], "faces": faces, "sem": sem, "rot": None, "uvdy": 0})
     return novas
+
+
+def descer(caixas, dy):
+    """As mesmas caixas 'dy' px mais baixas, com a mesma UV (o lixo de volume na meia-laje, a 4ª leva)."""
+    return [{**c, "de": [c["de"][0], c["de"][1] - dy, c["de"][2]], "ate": [c["ate"][0], c["ate"][1] - dy, c["ate"][2]],
+             "uvdy": c.get("uvdy", 0) - dy} for c in caixas]
 
 
 def materiais(caixas):
@@ -223,10 +232,20 @@ def banquinho():
 
 
 def gondola():
-    return [B((0, 0, 1), (16, 1, 15), "aco_cinza"), B((0, 0, 7.5), (16, 16, 8.5), "aco_cinza"), B((0, 15, 1.5), (16, 16, 14.5), "aco_cinza"),
-            B((0, 1, 2), (16, 15, 7.5), "aco_cinza", {"north": "produtos"}, sem=("up", "down", "south")),
-            B((0, 1, 8.5), (16, 15, 14), "aco_cinza", {"south": "produtos"}, sem=("up", "down", "north")),
-            B((0, 8, 1.5), (16, 9, 2), "aco_cinza"), B((0, 8, 14), (16, 9, 14.5), "aco_cinza")]
+    """A gôndola dupla (a 4ª leva: de lado ela parecia uma caixa): o rodapé, o painel do meio e, dos dois lados, três prateleiras finas
+    com os pacotes em cima (o desenho dos pacotes também nas pontas: de lado se veem as prateleiras e o vão entre elas); os montantes só
+    junto do painel."""
+    caixas = [B((0, 0, 1.5), (16, 1.5, 14.5), "aco_cinza"), B((0, 1.5, 7.5), (16, 16, 8.5), "aco_cinza"),
+              B((0, 15.4, 7), (16, 16.2, 9), "aco_cinza"), B((0, 0, 6.8), (0.6, 16, 9.2), "aco_cinza"), B((15.4, 0, 6.8), (16, 16, 9.2), "aco_cinza")]
+    for y in (1.5, 6.5, 11.5):
+        caixas.append(B((0.2, y, 1.4), (15.8, y + 0.5, 7.5), "aco_cinza"))
+        caixas.append(B((0.2, y, 8.5), (15.8, y + 0.5, 14.6), "aco_cinza"))
+        caixas.append(B((0.2, y - 0.6, 1.2), (15.8, y + 0.6, 1.5), "aco_branco"))
+        caixas.append(B((0.2, y - 0.6, 14.5), (15.8, y + 0.6, 14.8), "aco_branco"))
+        alto = 3.6 if y < 11 else 3.2
+        caixas.append(B((0.6, y + 0.5, 2.2), (15.4, y + 0.5 + alto, 7.3), "pacotes"))
+        caixas.append(B((0.6, y + 0.5, 8.7), (15.4, y + 0.5 + alto, 13.8), "pacotes"))
+    return caixas
 
 
 def caixa_de_mercado():
@@ -794,10 +813,18 @@ def privada_de_aco():
 
 
 def mangueira_enrolada():
-    """A mangueira de incêndio enrolada no chão, SECA (a lona desbotada em voltas) e o esguicho de latão."""
-    return [B((2, 0, 2), (14, 4, 4), "lona"), B((2, 0, 12), (14, 4, 14), "lona"), B((2, 0, 4), (4, 4, 12), "lona"), B((12, 0, 4), (14, 4, 12), "lona"),
-            B((5, 0, 5), (11, 3, 6.5), "lona"), B((5, 0, 9.5), (11, 3, 11), "lona"), B((5, 0, 6.5), (6.5, 3, 9.5), "lona"),
-            B((9.5, 0, 6.5), (11, 3, 9.5), "lona"), B((13, 0, 7), (16, 1.6, 8.6), "latao")]
+    """A mangueira de incêndio enrolada, SECA, DE PÉ (a 4ª leva: a deitada parecia uma bandeja): o rolo redondo (as fatias de 1 px
+    seguindo o círculo, com a espiral da lona na frente e atrás), encostado, e o esguicho de latão no chão."""
+    caixas = []
+    for k in range(13):
+        y0 = k
+        meio = y0 + 0.5 - 6.5
+        meia = (6.5 ** 2 - meio ** 2) ** 0.5
+        if meia < 1:
+            continue
+        caixas.append(B((8 - meia, y0, 9), (8 + meia, y0 + 1, 13.5), "lona", {"north": "mangueira", "south": "mangueira"}))
+    caixas += [B((6.5, 0, 6), (13, 1.4, 7.6), "lona"), B((11.5, 0, 4), (13, 1.4, 6), "lona"), B((10.5, 0, 2.5), (14, 1.8, 4.2), "latao")]
+    return caixas
 
 
 def capacetes_no_gancho():
@@ -845,6 +872,153 @@ def lixo_na_laje():
 
 def papelada_na_laje():
     return [B((0, -8, 0), (16, -7.75, 16), "papel", sem=("north", "south", "east", "west"))]
+
+
+# ---------------------------------------------------------------- a 4ª leva (16/10/2026)
+# a sala de controle da indústria
+
+
+def painel_de_controle():
+    """O painel de controle da sala de controle (o console), APAGADO: o gabinete de aço, o tampo inclinado com os botões e os mostradores
+    (sem letra nem número) e o painel de pé atrás, com os mostradores redondos; encostado (o operador fica na frente)."""
+    return [B((0.5, 0, 5), (15.5, 9, 16), "aco_cinza", {"north": "aco_bege"}), B((0.5, 9, 13), (15.5, 16, 16), "aco_cinza", {"north": "painel_de_botoes"}),
+            B((0.5, 8.6, 5), (15.5, 9.6, 13.2), "aco_cinza", {"up": "painel_de_botoes"}, rot={"origin": [8, 9, 13], "axis": "x", "angle": -22.5}),
+            B((0.5, 9.8, 4.4), (15.5, 10.4, 5.2), "ferro_escuro"), B((0, 15.6, 12.6), (16, 16.4, 16), "aco_cinza")]
+
+
+def quadro_eletrico():
+    """O quadro elétrico de parede (desligado): a caixa de aço com a porta, a fresta, a maçaneta e o eletroduto subindo; encostado."""
+    return [B((2, 2, 12), (14, 15, 16), "aco_cinza"), B((2.4, 2.4, 11.6), (13.6, 14.6, 12), "aco_cinza", {"north": "veneziana_verde"}),
+            B((11.5, 7.5, 11.2), (12.5, 9.5, 11.6), "ferro_escuro"), B((7, 15, 13.5), (9, 16, 15.5), "ferro_escuro"),
+            B((7, 0, 13.5), (9, 2, 15.5), "ferro_escuro")]
+
+
+# a oficina do posto
+
+
+def pilha_de_pneus():
+    """A pilha de pneus velhos (quatro, cada um um pouco torto): a banda e o miolo escuro de cima."""
+    caixas = []
+    for k, (dx, dz) in enumerate(((0, 0), (0.6, -0.4), (-0.5, 0.5), (0.3, 0.6))):
+        y = k * 4
+        caixas.append(B((3 + dx, y + 0.5, 1.5 + dz), (13 + dx, y + 3.5, 14.5 + dz), "pneu", {"up": "borracha", "down": "borracha"}))
+        caixas.append(B((1.5 + dx, y + 0.5, 3 + dz), (14.5 + dx, y + 3.5, 13 + dz), "pneu", {"up": "borracha", "down": "borracha"}))
+        caixas.append(B((4 + dx, y, 4 + dz), (12 + dx, y + 0.5, 12 + dz), "ferro_escuro"))
+        caixas.append(B((4 + dx, y + 3.5, 4 + dz), (12 + dx, y + 4, 12 + dz), "ferro_escuro"))
+    caixas.append(B((5.5, 15.8, 5.5), (10.5, 16, 10.5), "ferro_escuro"))
+    return caixas
+
+
+def macaco_hidraulico():
+    """O macaco jacaré da oficina, largado: o corpo vermelho baixo, as rodinhas, o braço com o prato e o cabo."""
+    caixas = [B((4, 1, 3), (12, 3.5, 13), "plastico_vermelho"), B((5.5, 3.5, 2), (10.5, 5, 6), "ferro_escuro"),
+              B((6, 5, 2.5), (10, 5.6, 5.5), "ferro_escuro"), B((7.4, 2, 13), (8.6, 3, 16), "cromado")]
+    for x, z in ((4, 3), (10.5, 3), (4, 11.5), (10.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 1.2, z + 1.5), "borracha"))
+    return caixas
+
+
+def carrinho_de_ferramentas():
+    """O carrinho de ferramentas vermelho (as gavetas fechadas, vazias), as rodinhas, a bandeja de cima e a alça."""
+    caixas = [B((2, 2, 4), (14, 13, 13), "aco_vermelho"), B((2, 13, 4), (14, 14, 13), "ferro_escuro"),
+              B((3, 11.5, 13), (13, 12.5, 14.6), "cromado")]
+    caixas += gavetas(2, 14, 4, ((2, 4.5), (4.5, 7), (7, 9.5), (9.5, 12.5)), "aco_vermelho")
+    for x, z in ((2.5, 4.5), (11.5, 4.5), (2.5, 10.5), (11.5, 10.5)):
+        caixas.append(B((x, 0, z), (x + 2, 2, z + 2), "borracha"))
+    return caixas
+
+
+# a lavanderia e o cabeleireiro
+
+
+def maquina_de_lavar():
+    """A máquina de lavar de abrir na frente, SECA e parada: o gabinete branco, a porta redonda (o vidro escuro, sem água) e o painel
+    de cima com os botões redondos (sem letra); encostada."""
+    return [B((1, 0, 2), (15, 15, 16), "plastico_branco", {"north": "maquina_frente"}),
+            B((3.5, 2.5, 1.5), (12.5, 11.5, 2), "cromado", {"north": "porta_da_maquina"})]
+
+
+def cesto_de_roupa():
+    """O cesto de vime com a roupa velha amontoada (o pano sem estampa)."""
+    return [B((3, 0, 3), (13, 8, 4), "vime"), B((3, 0, 12), (13, 8, 13), "vime"), B((3, 0, 4), (4, 8, 12), "vime"),
+            B((12, 0, 4), (13, 8, 12), "vime"), B((4, 0, 4), (12, 0.5, 12), "vime"), B((4, 5, 4), (12, 8.5, 12), "tecido_azul"),
+            B((5, 8.5, 6), (10, 9, 11), "tecido_bege")]
+
+
+def cadeira_de_cabeleireiro():
+    """A cadeira de cabeleireiro: o pé redondo cromado, a coluna, o descanso dos pés, o assento e o encosto de couro rachado e os
+    braços."""
+    return [B((4, 0, 4), (12, 1, 12), "cromado"), B((7, 1, 7), (9, 6, 9), "cromado"), B((5, 1.5, 0.5), (11, 2.5, 4), "cromado"),
+            B((3, 6, 3), (13, 9, 13), "couro"), B((3, 9, 11.5), (13, 19, 13.5), "couro"), B((5.5, 19, 11.8), (10.5, 21.5, 13.2), "couro"),
+            B((1.8, 9, 4), (3, 11.5, 12), "couro"), B((13, 9, 4), (14.2, 11.5, 12), "couro"),
+            B((2, 6.5, 6), (2.6, 9, 7), "cromado"), B((13.4, 6.5, 6), (14, 9, 7), "cromado")]
+
+
+def bancada_com_espelho():
+    """A bancada do cabeleireiro: o balcão encostado e, na parede em cima dele, o espelho manchado (de 14 a 30 px: o reflexo é só a
+    mancha, nada desenhado)."""
+    return [B((0, 0, 9), (16, 12, 16), "madeira_clara"), B((0, 12, 8.4), (16, 13, 16), "plastico_bege"),
+            B((0.5, 1, 8.6), (15.5, 11, 9), "madeira_clara"), B((1, 14, 15), (15, 30, 16), "cromado", {"north": "espelho"}, uvdy=14),
+            B((2, 13, 13), (5, 14, 15), "plastico_preto")]
+
+
+def secador_de_cabelo():
+    """O secador de capacete do salão: a cadeira, a haste atrás e o capacete branco por cima (o modelo vai a 24 px)."""
+    caixas = [B((3, 6, 3), (13, 8, 13), "couro"), B((3, 8, 11.5), (13, 15, 13), "couro"), B((7.4, 0, 13.4), (8.6, 21, 14.6), "cromado"),
+              B((4, 17, 5.5), (12, 24, 13.5), "plastico_branco", uvdy=8), B((5, 16.4, 6.5), (11, 17, 12.5), "plastico_preto")]
+    for x, z in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1, 6, z + 1), "cromado"))
+    return caixas
+
+
+# as paredes e as janelas
+
+
+def quadro_na_parede():
+    """O quadro pendurado na parede, no alto (de 16 a 26 px): a moldura de madeira e a tela com as manchas de cor (sem desenho que se
+    reconheça, sem letra); não tem colisão."""
+    return [B((2, 16, 15), (14, 26, 16), "madeira_escura", {"north": "quadro_abstrato"}, uvdy=16),
+            B((7.5, 26, 15.5), (8.5, 27, 16), "ferro_escuro", uvdy=16)]
+
+
+def vaso_decorativo():
+    """O vaso de cerâmica de enfeite, vazio e seco: o pé, a barriga com a faixa escura, o gargalo e a boca (sem pintura que se
+    reconheça)."""
+    return [B((5, 0, 5), (11, 1.5, 11), "ceramica"), B((4, 1.5, 4), (12, 8, 12), "ceramica"), B((3.9, 4.5, 3.9), (12.1, 5.5, 12.1), "madeira_escura"),
+            B((5.5, 8, 5.5), (10.5, 10.5, 10.5), "ceramica"), B((5, 10.5, 5), (11, 12, 11), "ceramica")]
+
+
+def cortina_rasgada():
+    """A cortina rasgada na janela (o pano com os rasgos e os buracos, de recorte): o varão no alto, o pano da esquerda inteiro até
+    embaixo e o da direita mais curto, rasgado; sem colisão."""
+    return [B((0, 30, 14.4), (16, 31, 15.2), "cromado", uvdy=16),
+            B((0, 16, 14.6), (7.5, 30, 14.6), "cortina", sem=("east", "west", "up", "down"), uvdy=16),
+            B((0, 2, 14.6), (7.5, 16, 14.6), "cortina", sem=("east", "west", "up", "down")),
+            B((10, 16, 14.6), (16, 30, 14.6), "cortina", sem=("east", "west", "up", "down"), uvdy=16),
+            B((10, 9, 14.6), (16, 16, 14.6), "cortina", sem=("east", "west", "up", "down"))]
+
+
+# o lixo de volume na calçada de meia-laje (meio bloco abaixo)
+
+
+def saco_na_laje():
+    return descer(saco_de_lixo(), 8)
+
+
+def sacos_na_laje():
+    return descer(sacos_de_lixo(), 8)
+
+
+def caixa_na_laje():
+    return descer(caixa_de_papelao(), 8)
+
+
+def entulho_na_laje():
+    return descer(entulho_solto(), 8)
+
+
+def pneu_na_laje():
+    return descer(pneu_solto(), 8)
 
 
 # o id -> (o nome em português, em inglês, o desenho, tomba?, a ferramenta). A ORDEM é a do enum Mobilia.java (o teste confere).
@@ -969,6 +1143,30 @@ MOVEIS = {
     # o lixo na calçada de meia-laje
     "lixo_na_laje": ("Lixo espalhado (na laje)", "Scattered litter (on slab)", lixo_na_laje, False, "axe"),
     "papelada_na_laje": ("Papelada (na laje)", "Scattered paperwork (on slab)", papelada_na_laje, False, "axe"),
+    # ---------------------------------------------------------------- a 4ª leva (16/10/2026)
+    # a sala de controle da indústria
+    "painel_de_controle": ("Painel de controle (apagado)", "Control console (dead)", painel_de_controle, False, "pickaxe"),
+    "quadro_eletrico": ("Quadro elétrico (desligado)", "Electrical panel (dead)", quadro_eletrico, True, "pickaxe"),
+    # a oficina do posto
+    "pilha_de_pneus": ("Pilha de pneus", "Tire stack", pilha_de_pneus, True, "pickaxe"),
+    "macaco_hidraulico": ("Macaco hidráulico", "Floor jack", macaco_hidraulico, True, "pickaxe"),
+    "carrinho_de_ferramentas": ("Carrinho de ferramentas", "Tool cart", carrinho_de_ferramentas, True, "pickaxe"),
+    # a lavanderia e o cabeleireiro
+    "maquina_de_lavar": ("Máquina de lavar (seca)", "Washing machine (dry)", maquina_de_lavar, True, "pickaxe"),
+    "cesto_de_roupa": ("Cesto de roupa", "Laundry basket", cesto_de_roupa, True, "axe"),
+    "cadeira_de_cabeleireiro": ("Cadeira de cabeleireiro", "Barber chair", cadeira_de_cabeleireiro, True, "pickaxe"),
+    "bancada_com_espelho": ("Bancada com espelho", "Mirror counter", bancada_com_espelho, False, "axe"),
+    "secador_de_cabelo": ("Secador de capacete", "Hood hair dryer", secador_de_cabelo, True, "pickaxe"),
+    # as paredes e as janelas
+    "quadro_na_parede": ("Quadro na parede", "Wall painting", quadro_na_parede, False, "axe"),
+    "vaso_decorativo": ("Vaso de cerâmica", "Ceramic vase", vaso_decorativo, True, "pickaxe"),
+    "cortina_rasgada": ("Cortina rasgada", "Torn curtain", cortina_rasgada, False, "axe"),
+    # o lixo de volume na meia-laje
+    "saco_na_laje": ("Saco de lixo (na laje)", "Trash bag (on slab)", saco_na_laje, False, "axe"),
+    "sacos_na_laje": ("Sacos de lixo (na laje)", "Trash bags (on slab)", sacos_na_laje, False, "axe"),
+    "caixa_na_laje": ("Caixa de papelão (na laje)", "Cardboard box (on slab)", caixa_na_laje, False, "axe"),
+    "entulho_na_laje": ("Entulho solto (na laje)", "Loose rubble (on slab)", entulho_na_laje, False, "pickaxe"),
+    "pneu_na_laje": ("Pneu solto (na laje)", "Loose tire (on slab)", pneu_na_laje, False, "pickaxe"),
 }
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)

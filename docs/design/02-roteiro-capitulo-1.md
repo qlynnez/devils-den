@@ -450,7 +450,10 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    e `decoracao-2` no jogo e as fotos. A **3ª leva** (16/10/2026, 101 móveis): os guardados viram os móveis com o mesmo loot, a
    delegacia, a cela, os bombeiros, o escritório, o refeitório e os galpões das indústrias, o lixo na meia-laje e as cadeiras da
    recepção viradas para o balcão; o presídio liga pelo nome quando o M4A3 trouxer o tipo; falta o roteiro `decoracao-3` no jogo. As
-   peças junto dos carros, os itens próprios do loot e o quartel dos militares não começaram.
+   peças junto dos carros, os itens próprios do loot e o quartel dos militares não começaram. A **4ª leva** (16/10/2026, 119 móveis):
+   os pontos fracos das fotos da 3ª (o mercado em corredores de gôndolas, a enfermaria cheia, a sala de controle e os galpões da
+   indústria, a colisão de 2 blocos dos altos, a casa com o banheiro de uma porta) e a oficina do posto, a lavanderia, o cabeleireiro,
+   os quadros, os vasos e as cortinas; falta o roteiro `decoracao-4` no jogo.
 5. **As animações**, por último (o abrir do porta-malas e das portas do M4b, com o Blender: perguntar antes de instalar).
 
 O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.

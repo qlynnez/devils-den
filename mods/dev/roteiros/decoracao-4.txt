@@ -1,0 +1,102 @@
+# A DECORAÇÃO, A 4ª LEVA (16/10/2026; como funciona em docs/arquitetura/14-a-decoracao.md): os pontos fracos das fotos da 3ª leva
+# consertados (o MERCADO com as gôndolas em corredores e os caixas na frente; a ENFERMARIA com as camas, o soro e o monitor; a mangueira
+# de pé; a gôndola com as pontas abertas; os móveis altos com a colisão de 2 blocos; a SALA DE CONTROLE da indústria; os GALPÕES com o
+# telhado esburacado mobiliados; o lixo de volume na meia-laje; a casa com o banheiro de uma porta e a cozinha perto da sala) e a
+# variedade nova (a OFICINA do posto, a LAVANDERIA e o CABELEIREIRO como caras da loja, o quadro, o vaso e a cortina rasgada).
+# MUNDO NOVO (os móveis só entram nos chunks novos). O que olhar: as gôndolas em fila do fundo até os caixas; de lado, a gôndola mostra as
+# prateleiras; a mangueira é um rolo de pé; o quadro sem desenho que se reconheça; a cortina no vidro; nada voando; sem água, sem fogo,
+# sem letra.
+mundo teste_decoracao4 20261016
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+comando dd ir_povoado vila 90 0 90
+sincronizar 3000
+# ------------------------------------------------------------------------------------------- a vitrine (os 119 móveis nos três estados)
+comando dd decoracao vitrine
+sincronizar 2000
+esperar 200
+foto decoracao4_vitrine
+# ------------------------------------------------------------------------------------------- o mercado e o estoque
+comando dd decoracao ir mercado 0
+sincronizar 6000
+esperar 300
+foto decoracao4_mercado_0
+comando dd decoracao ir mercado 1
+sincronizar 6000
+esperar 300
+foto decoracao4_mercado_1
+comando dd decoracao ir deposito 0
+sincronizar 3000
+esperar 300
+foto decoracao4_deposito_0
+# ------------------------------------------------------------------------------------------- a enfermaria
+comando dd decoracao ir enfermaria 0
+sincronizar 6000
+esperar 300
+foto decoracao4_enfermaria_0
+comando dd decoracao ir enfermaria 1
+sincronizar 3000
+esperar 300
+foto decoracao4_enfermaria_1
+# ------------------------------------------------------------------------------------------- o posto, as caras novas da loja, a casa
+comando dd decoracao ir oficina 0
+sincronizar 6000
+esperar 300
+foto decoracao4_oficina_0
+comando dd decoracao ir vendinha 0
+sincronizar 3000
+esperar 300
+foto decoracao4_vendinha_0
+comando dd decoracao ir lavanderia 0
+sincronizar 6000
+esperar 300
+foto decoracao4_lavanderia_0
+comando dd decoracao ir cabeleireiro 0
+sincronizar 6000
+esperar 300
+foto decoracao4_cabeleireiro_0
+comando dd decoracao ir sala 0
+sincronizar 3000
+esperar 300
+foto decoracao4_sala_0
+comando dd decoracao ir banheiro 0
+sincronizar 3000
+esperar 300
+foto decoracao4_banheiro_0
+comando dd decoracao ir bombeiros 0
+sincronizar 6000
+esperar 300
+foto decoracao4_bombeiros_mangueira
+# ------------------------------------------------------------------------------------------- o lixo de volume na meia-laje
+comando dd decoracao lixo 0
+sincronizar 3000
+esperar 300
+foto decoracao4_lixo_0
+comando dd decoracao lixo 4
+sincronizar 3000
+esperar 300
+foto decoracao4_lixo_4
+# ------------------------------------------------------------------------------------------- a indústria (o distrito mais perto)
+distancia 16
+comando dd industria ir escritorio 0 frente 25 8
+sincronizar 30000
+esperar 600
+comando dd decoracao industria painel_de_controle 0
+sincronizar 6000
+esperar 300
+foto decoracao4_industria_controle
+comando dd decoracao industria prateleira_porta_pallet 0
+sincronizar 6000
+esperar 300
+foto decoracao4_industria_galpao_0
+comando dd decoracao industria carrinho_de_ferramentas 0
+sincronizar 6000
+esperar 300
+foto decoracao4_industria_galpao_1
+# ------------------------------------------------------------------------------------------- a contagem
+comando dd decoracao contar 3000 decoracao4_conta
+sincronizar 6000
+sair

@@ -3,6 +3,7 @@
   "textures": {
     "particle": "devilsden_decoracao:block/lona_gasto",
     "lona": "devilsden_decoracao:block/lona_gasto",
+    "mangueira": "devilsden_decoracao:block/mangueira_gasto",
     "latao": "devilsden_decoracao:block/latao_gasto"
   }
 }

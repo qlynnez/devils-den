@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ceramica",
+    "ceramica": "devilsden_decoracao:block/ceramica",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        1.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1.5,
+        4
+      ],
+      "to": [
+        12,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        4.5,
+        3.9
+      ],
+      "to": [
+        12.1,
+        5.5,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            3.9,
+            3.9,
+            12.1,
+            12.1
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            3.9,
+            3.9,
+            12.1,
+            12.1
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        8,
+        5.5
+      ],
+      "to": [
+        10.5,
+        10.5,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        10.5,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    }
+  ]
+}

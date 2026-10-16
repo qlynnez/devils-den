@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
@@ -54,12 +55,20 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ESTADO, EstadoDoMovel.INTEIRO));
 	}
 
-	/** O formato em pé virado para o norte: a caixa da altura; a grade e a porta da cela, finas; a camada da meia-laje, meio bloco abaixo. */
+	/**
+	 * O formato em pé virado para o norte: a caixa da altura (desde a 4ª leva, a altura de verdade dos altos: o guarda-roupa, a geladeira,
+	 * o manequim, os armários de aço e a prateleira porta-pallet seguram o jogador até 2 blocos); a grade e a porta da cela, finas; as
+	 * camadas e o lixo da meia-laje, meio bloco abaixo; o quadro e a cortina, a placa fina encostada (só o contorno: não têm colisão).
+	 */
 	private static VoxelShape formaEmPe(Mobilia m, double h) {
 		return switch (m) {
 			case GRADE_DE_CELA -> Block.box(0, 0, 7, 16, 16, 9);
 			case PORTA_DE_CELA -> Block.box(0, 0, 0, 2, 16, 9);
 			case LIXO_NA_LAJE, PAPELADA_NA_LAJE -> Block.box(0, -8, 0, 16, -7.5, 16);
+			case ENTULHO_NA_LAJE, PNEU_NA_LAJE -> Block.box(1, -8, 1, 15, -3, 15);
+			case SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE -> Block.box(2, -8, 2, 14, 3, 14);
+			case QUADRO_NA_PAREDE -> Block.box(2, 16, 15, 14, 26, 16);
+			case CORTINA_RASGADA -> Block.box(0, 2, 14.5, 16, 30, 16);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}
@@ -77,6 +86,12 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 	@Override
 	public VoxelShape getShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
 		return (estado.getValue(ESTADO) == EstadoDoMovel.TOMBADO ? this.deitado : this.emPe).get(estado.getValue(FACING));
+	}
+
+	/** O quadro e a cortina (a 4ª leva) não seguram ninguém: o jogador passa (a cortina é pano; o quadro fica no alto, na parede). */
+	@Override
+	public VoxelShape getCollisionShape(BlockState estado, BlockGetter mundo, BlockPos pos, CollisionContext contexto) {
+		return this.mobilia.semColisao() ? Shapes.empty() : super.getCollisionShape(estado, mundo, pos, contexto);
 	}
 
 	/** O estado do móvel: o rumo (0 norte, 1 leste, 2 sul, 3 oeste) e o estado. */

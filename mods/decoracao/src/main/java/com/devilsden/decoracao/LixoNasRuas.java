@@ -33,9 +33,20 @@ public final class LixoNasRuas {
 				? Mobilia.ENTULHO_SOLTO : u < 0.80 ? Mobilia.PNEU_SOLTO : u < 0.92 ? Mobilia.CAIXA_DE_PAPELAO : Mobilia.PAPELADA;
 	}
 
-	/** O monte na calçada de meia-laje: a camada fina, meio bloco abaixo (a papelada fica papelada; o resto vira o lixo espalhado). */
+	/**
+	 * O monte na calçada de meia-laje, meio bloco abaixo (em cima da laje): desde a 4ª leva (16/10/2026), cada um com o seu volume (o saco,
+	 * os sacos, a caixa, o entulho, o pneu; antes tudo virava a camada fina); a papelada e o lixo espalhado, a camada.
+	 */
 	public static Mobilia naLaje(Mobilia m) {
-		return m == Mobilia.PAPELADA ? Mobilia.PAPELADA_NA_LAJE : Mobilia.LIXO_NA_LAJE;
+		return switch (m) {
+			case PAPELADA -> Mobilia.PAPELADA_NA_LAJE;
+			case SACO_DE_LIXO -> Mobilia.SACO_NA_LAJE;
+			case SACOS_DE_LIXO -> Mobilia.SACOS_NA_LAJE;
+			case CAIXA_DE_PAPELAO -> Mobilia.CAIXA_NA_LAJE;
+			case ENTULHO_SOLTO -> Mobilia.ENTULHO_NA_LAJE;
+			case PNEU_SOLTO -> Mobilia.PNEU_NA_LAJE;
+			default -> Mobilia.LIXO_NA_LAJE;
+		};
 	}
 
 	static double dado(int x, int z, int canal) {

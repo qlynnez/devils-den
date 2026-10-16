@@ -74,7 +74,14 @@ class PreviaDosInterioresTest {
 				{Mobilia.GRADE_DE_CELA, 0x101010}, {Mobilia.PORTA_DE_CELA, 0x606060}, {Mobilia.BELICHE, 0x7080A0},
 				{Mobilia.PRIVADA_DE_ACO, 0xC0C4C8}, {Mobilia.MANGUEIRA_ENROLADA, 0xA04A40}, {Mobilia.CAPACETES_NO_GANCHO, 0xE0C030},
 				{Mobilia.PRATELEIRA_PORTA_PALLET, 0xD07028}, {Mobilia.MESA_DE_REFEITORIO, 0xD8CCA8}, {Mobilia.LIXO_NA_LAJE, 0xB0A080},
-				{Mobilia.PAPELADA_NA_LAJE, 0xE0DCC0}};
+				{Mobilia.PAPELADA_NA_LAJE, 0xE0DCC0},
+				// a 4ª leva
+				{Mobilia.PAINEL_DE_CONTROLE, 0x6A8A9A}, {Mobilia.QUADRO_ELETRICO, 0x4A6A52}, {Mobilia.PILHA_DE_PNEUS, 0x1C1C1C},
+				{Mobilia.MACACO_HIDRAULICO, 0xC02828}, {Mobilia.CARRINHO_DE_FERRAMENTAS, 0xE03A30}, {Mobilia.MAQUINA_DE_LAVAR, 0xF4F4EE},
+				{Mobilia.CESTO_DE_ROUPA, 0xB08A50}, {Mobilia.CADEIRA_DE_CABELEIREIRO, 0x3A2A28}, {Mobilia.BANCADA_COM_ESPELHO, 0x9AB0BC},
+				{Mobilia.SECADOR_DE_CABELO, 0xD0D0D8}, {Mobilia.QUADRO_NA_PAREDE, 0xC060C0}, {Mobilia.VASO_DECORATIVO, 0xB06040},
+				{Mobilia.CORTINA_RASGADA, 0x9A7A60}, {Mobilia.SACO_NA_LAJE, 0x181818}, {Mobilia.SACOS_NA_LAJE, 0x303030},
+				{Mobilia.CAIXA_NA_LAJE, 0xB89060}, {Mobilia.ENTULHO_NA_LAJE, 0x908880}, {Mobilia.PNEU_NA_LAJE, 0x404040}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}
@@ -142,7 +149,10 @@ class PreviaDosInterioresTest {
 				{"escola", Tipo.ESCOLA, 1}, {"igreja", Tipo.IGREJA, 1}, {"casa", Tipo.CASA, 1}, {"sobrado_cima", Tipo.SOBRADO, 5},
 				{"edificio", Tipo.EDIFICIO, 5},
 				// a 3ª leva: a delegacia (com a cela de grade) e os bombeiros
-				{"delegacia", Tipo.DELEGACIA, 1}, {"bombeiros", Tipo.BOMBEIROS, 1}};
+				{"delegacia", Tipo.DELEGACIA, 1}, {"bombeiros", Tipo.BOMBEIROS, 1},
+				// a 4ª leva: o posto (a conveniência e a oficina), as caras novas da loja, o estoque do mercado
+				{"posto", Tipo.POSTO, 1, Ambiente.OFICINA}, {"loja_lavanderia", Tipo.LOJA, 1, Ambiente.LAVANDERIA},
+				{"loja_cabeleireiro", Tipo.LOJA, 1, Ambiente.CABELEIREIRO}, {"casa_sobrado", Tipo.SOBRADO, 1, Ambiente.BANHEIRO}};
 		Path saida = pasta();
 		int feitas = 0;
 		for (Object[] caso : casos) {
@@ -186,7 +196,10 @@ class PreviaDosInterioresTest {
 	void osInterioresDaIndustria() throws IOException {
 		Path saida = pasta();
 		Object[][] casos = {{"industria_entrada", null}, {"industria_armazem", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.ARMAZEM},
-				{"industria_metalurgica", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.METALURGICA}};
+				{"industria_metalurgica", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.METALURGICA},
+				// a 4ª leva: os galpões que antes ficavam vazios (o telhado com os buracos)
+				{"industria_quimica", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.QUIMICA},
+				{"industria_silos", com.devilsden.ruinas.industria.Industrias.TipoDePlanta.SILOS}};
 		for (Object[] caso : casos) {
 			com.devilsden.ruinas.industria.Industrias.TipoDePlanta t = (com.devilsden.ruinas.industria.Industrias.TipoDePlanta) caso[1];
 			com.devilsden.ruinas.industria.Obra.Pronta o = t == null

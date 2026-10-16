@@ -65,6 +65,17 @@ public enum Ambiente {
 	REFEITORIO,
 	/** O galpão da indústria: as prateleiras porta-pallet em fileiras, as bancadas de ferramentas, os tambores, os engradados. */
 	GALPAO,
+	// ------------------------------------------------------------------------------------------------ a 4ª leva (16/10/2026)
+	/** O escritório da INDÚSTRIA (a sala de controle): os painéis de controle apagados, os quadros elétricos, as bancadas, os arquivos. */
+	ESCRITORIO_DA_INDUSTRIA,
+	/** A oficina do posto (o piso de concreto debaixo da chapa): a bancada, as pilhas de pneus, o macaco, o carrinho de ferramentas. */
+	OFICINA,
+	/** A cara da loja: as máquinas de lavar (secas) em fila na parede, o balcão, os cestos de roupa, o banco de espera. */
+	LAVANDERIA,
+	/** A cara da loja: as bancadas com o espelho na parede, as cadeiras de cabeleireiro na frente delas, o secador de capacete. */
+	CABELEIREIRO,
+	/** O estoque do fundo do mercado: as prateleiras porta-pallet, os engradados, as caixas, os tambores. */
+	DEPOSITO,
 	/** Sem móvel (o depósito pequeno demais, o prédio sem interior). */
 	NENHUM;
 

@@ -645,6 +645,211 @@ def tambor(nome, gasto):
     return fim(t)
 
 
+# ================================================================================================= a 4ª leva (16/10/2026)
+
+
+def pacotes(nome, gasto):
+    """Os pacotes da gôndola, vistos de frente ou de lado (o desenho enche a altura toda: qualquer fatia lê como uma fileira de pacotes,
+    sem tábua no meio): as caixinhas de cor de larguras e alturas diferentes, sem letra; a gasta quase vazia (o fundo escuro aparece,
+    umas caídas)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((46, 44, 42), r, 5)
+    cores = [(170, 50, 40), (60, 100, 160), (210, 180, 60), (80, 140, 70), (220, 220, 210), (200, 110, 40), (120, 80, 100)]
+    cheia = 0.25 if gasto else 0.85
+    x = 0
+    while x < N:
+        w = int(r.choice((2, 2, 3, 3, 4)))
+        if r.random() < cheia:
+            c = np.array(cores[r.integers(len(cores))], float) * (0.75 + 0.2 * r.random())
+            c = c * 0.75 + np.array((120, 112, 100), float) * 0.25                  # o desbotado
+            topo = int(r.integers(0, 4)) if not (gasto and r.random() < 0.4) else int(r.integers(9, 14))
+            t[topo:N, x:min(N, x + w), :3] = c
+            t[topo, x:min(N, x + w), :3] = np.clip(c * 1.25, 0, 255)
+            t[topo:N, min(N, x + w) - 1, :3] = c * 0.7
+        x += w
+    poeira(t, r, 0.05 if not gasto else 0.14)
+    return fim(t)
+
+
+def painel_de_botoes(nome, gasto):
+    """O painel da sala de controle, APAGADO: o cinza com os botões quadrados (as cores foscas, nenhum aceso), as chaves e os mostradores
+    redondos (o branco sujo com o ponteiro parado); sem letra nem número. O gasto: os botões arrancados (o buraco escuro) e a ferrugem."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((98, 102, 104), r, 6)
+    for cx, cy in ((4, 4), (11, 4)):
+        for y in range(cy - 2, cy + 3):
+            for x in range(cx - 2, cx + 3):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= 5:
+                    t[y, x, :3] = (196, 192, 178)
+        t[cy - 2:cy + 3, cx - 3, :3] *= 0.7
+        t[cy, cx - 1:cx + 2, :3] = (40, 40, 40)
+        t[cy - 1, cx + 1, :3] = (40, 40, 40)
+    for y in (9, 12):
+        for x in range(2, 15, 3):
+            cor = [(120, 50, 44), (60, 90, 60), (150, 130, 60), (60, 70, 100)][r.integers(4)]
+            if gasto and r.random() < 0.4:
+                cor = (24, 24, 24)
+            t[y:y + 2, x:x + 2, :3] = cor
+    t[15, :, :3] *= 0.7
+    poeira(t, r, 0.06)
+    if gasto:
+        manchas(t, r, 4, (112, 62, 34), (1, 2.5), 0.6)
+        poeira(t, r, 0.1)
+    return fim(t)
+
+
+def mangueira(nome, gasto):
+    """A frente do rolo da mangueira (recorte): a espiral da lona (as voltas claras e as frestas escuras) no círculo de raio 6,5 em
+    volta do ponto (8; 9,5) da textura, que é o meio do rolo no modelo; fora do círculo, vazado."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    cor = np.array((150, 60, 50), float) if not gasto else np.array((176, 120, 104), float)
+    for y in range(N):
+        for x in range(N):
+            dx = x + 0.5 - 8
+            dy = y + 0.5 - 9.5
+            d = (dx * dx + dy * dy) ** 0.5
+            if d > 6.6:
+                continue
+            ang = np.arctan2(dy, dx) / (2 * np.pi)
+            volta = (d / 1.6 + ang) % 1.0
+            c = cor * (0.6 if volta < 0.25 else 0.95 + 0.1 * r.random())
+            if d < 1.4:
+                c = np.array((60, 40, 36), float)
+            t[y, x, :3] = c
+            t[y, x, 3] = 255
+    if gasto:
+        for _ in range(5):
+            y, x = r.integers(4, 15), r.integers(2, 14)
+            if t[y, x, 3] > 0:
+                t[y, x, :3] = (200, 190, 170)
+    return fim(t)
+
+
+def maquina_frente(nome, gasto):
+    """A frente da máquina de lavar: o esmalte branco, a faixa do painel em cima com os botões redondos (sem letra) e o lugar da porta
+    (o aro escuro, a porta é a caixa da frente); o gasto amarelado e com a ferrugem na beira de baixo."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((216, 216, 210), r, 5)
+    t[0:4, :, :3] = (190, 190, 186)
+    for x in (3, 6):
+        t[1:3, x:x + 2, :3] = (60, 60, 62)
+    t[1:3, 10:14, :3] = (40, 44, 48)
+    t[4, :, :3] *= 0.8
+    poeira(t, r, 0.05)
+    if gasto:
+        manchas(t, r, 5, (170, 150, 90), (2, 4), 0.35)
+        manchas(t, r, 3, (112, 62, 34), (1, 2), 0.6)
+        t[14:16, :, :3] = t[14:16, :, :3] * 0.6 + np.array((112, 62, 34), float) * 0.4
+    return fim(t)
+
+
+def porta_da_maquina(nome, gasto):
+    """A porta redonda da máquina (no pedaço 3,5..12,5 x 4,5..13,5 da textura, onde o modelo a pega): o aro cromado e o vidro escuro
+    VAZIO (sem água, sem roupa); o gasto com o vidro trincado."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((200, 200, 196), r, 5)
+    for y in range(N):
+        for x in range(N):
+            d = ((x + 0.5 - 8) ** 2 + (y + 0.5 - 9) ** 2) ** 0.5
+            if d <= 3.2:
+                t[y, x, :3] = (36, 42, 46) if (x + y) % 5 else (60, 68, 72)
+            elif d <= 4.4:
+                t[y, x, :3] = (168, 170, 174)
+    if gasto:
+        y, x = 8, 7
+        for _ in range(7):
+            if 0 <= y < N and 0 <= x < N:
+                t[y, x, :3] = (150, 154, 156)
+            y += r.integers(-1, 2)
+            x += 1
+    return fim(t)
+
+
+def vime(nome, gasto):
+    """O vime trançado do cesto: as tiras de palha cruzadas; o gasto acinzentado e com as tiras partidas."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((170, 136, 86), r, 8)
+    for y in range(N):
+        for x in range(N):
+            if (x // 2 + y // 2) % 2 == 0:
+                t[y, x, :3] *= 0.8
+    poeira(t, r, 0.05)
+    if gasto:
+        t[..., :3] = t[..., :3] * 0.7 + np.array((120, 112, 100), float) * 0.3
+        rachaduras(t, r, 3, (70, 56, 40))
+    return fim(t)
+
+
+def couro(nome, gasto):
+    """O couro sintético preto da cadeira (o brilho em listras); o gasto rachado e descascado (o tecido claro aparece)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((42, 36, 34), r, 6)
+    for y in range(0, N, 4):
+        t[y, :, :3] += 12
+    poeira(t, r, 0.05)
+    if gasto:
+        rachaduras(t, r, 4, (110, 100, 88))
+        for _ in range(3):
+            y, x = r.integers(1, N - 3), r.integers(1, N - 4)
+            t[y:y + 2, x:x + 3, :3] = (170, 156, 130)
+    return fim(t)
+
+
+def espelho(nome, gasto):
+    """O espelho do cabeleireiro: o vidro prateado e sujo (o reflexo é só o cinza manchado, nada desenhado), a moldura cromada; o gasto
+    trincado e com a prata descascada (as manchas escuras)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((150, 160, 166), r, 6)
+    for i in range(N):
+        for j in range(4):
+            t[i, (i + j + 2) % N, :3] += 18
+    manchas(t, r, 4, (110, 104, 92), (1.5, 3.5), 0.35)
+    t[0, :, :3] = t[15, :, :3] = (176, 178, 182)
+    t[:, 0, :3] = t[:, 15, :3] = (176, 178, 182)
+    if gasto:
+        manchas(t, r, 6, (60, 56, 50), (1, 2.5), 0.7)
+        rachaduras(t, r, 3, (210, 214, 216))
+    return fim(t)
+
+
+def quadro_abstrato(nome, gasto):
+    """A tela do quadro: as manchas de cor em campos borrados (nada que se reconheça: nem rosto, nem paisagem, nem letra), a moldura
+    escura na beira; o gasto desbotado, mofado e com o rasgo."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((170, 150, 120), r, 8)
+    for cor in ((120, 60, 50), (60, 80, 110), (180, 150, 70), (80, 100, 70)):
+        manchas(t, r, 2, cor, (2.5, 5), 0.7)
+    t[0, :, :3] = t[15, :, :3] = (70, 50, 34)
+    t[:, 0, :3] = t[:, 15, :3] = (70, 50, 34)
+    if gasto:
+        t[1:15, 1:15, :3] = t[1:15, 1:15, :3] * 0.6 + np.array((170, 166, 150), float) * 0.4
+        manchas(t, r, 4, (70, 80, 60), (1, 2.5), 0.6)
+        t[6:9, 9:11, :3] = (40, 34, 30)
+    return fim(t)
+
+
+def cortina(nome, gasto):
+    """A cortina rasgada (recorte): o pano desbotado com as pregas de pé, a barra de baixo esfiapada e os buracos (vazados); a gasta
+    ainda mais rasgada (as tiras soltas)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((150, 118, 96), r, 8)
+    for x in range(N):
+        t[:, x, :3] *= 0.85 if x % 3 == 0 else 1.0
+    poeira(t, r, 0.1)
+    manchas(t, r, 3, (110, 96, 80), (1.5, 3), 0.4)
+    buracos = 3 if not gasto else 7
+    for _ in range(buracos):
+        y, x = r.integers(1, N - 3), r.integers(0, N - 2)
+        t[y:y + int(r.integers(1, 3)), x:x + int(r.integers(1, 3)), 3] = 0
+    for x in range(N):
+        fio = int(r.integers(0, 3 if not gasto else 7))
+        if fio:
+            t[N - fio:N, x, 3] = 0
+    t[..., 3] = np.where(t[..., 3] > 0, 255, 0)
+    return fim(t)
+
+
 # ================================================================================================= a lista
 
 MATERIAIS = {
@@ -721,10 +926,22 @@ MATERIAIS = {
     "veneziana_verde": veneziana((62, 84, 66)),
     "lona": lona,
     "tambor": tambor,
+    # a 4ª leva (16/10/2026)
+    "pacotes": pacotes,
+    "painel_de_botoes": painel_de_botoes,
+    "mangueira": mangueira,
+    "maquina_frente": maquina_frente,
+    "porta_da_maquina": porta_da_maquina,
+    "vime": vime,
+    "couro": couro,
+    "espelho": espelho,
+    "quadro_abstrato": quadro_abstrato,
+    "ceramica": plastico((168, 96, 64)),
+    "cortina": cortina,
 }
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
-RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos"}
+RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina"}
 
 
 def gerar(previa=False):

@@ -53,4 +53,32 @@ class BlocosDaDecoracaoTest {
 					id + ": sem o nome");
 		}
 	}
+
+	/**
+	 * O FORMATO acompanha o modelo (a 4ª leva, 16/10/2026: o guarda-roupa, a geladeira e o manequim seguravam só 1 bloco): o móvel cujo
+	 * modelo passa de 20 px tem a altura (a colisão) até 2 px do topo dele. Ficam de fora a bancada de ferramentas e a do espelho (o painel
+	 * e o espelho na parede, em cima do tampo) e os sem colisão (o quadro, a cortina).
+	 */
+	@Test
+	void osAltosSeguramAteOTopoDoModelo() throws IOException {
+		java.util.regex.Pattern ate = java.util.regex.Pattern.compile("\"to\":\\s*\\[\\s*[-0-9.]+,\\s*([-0-9.]+),");
+		java.util.Set<Mobilia> fora = java.util.Set.of(Mobilia.BANCADA_DE_FERRAMENTAS, Mobilia.BANCADA_COM_ESPELHO);
+		int altos = 0;
+		for (Mobilia m : Mobilia.values()) {
+			if (m.duplo() || m.semColisao() || fora.contains(m)) {
+				continue;
+			}
+			String modelo = Files.readString(ASSETS.resolve("models/block/" + m.id() + ".json"), StandardCharsets.UTF_8);
+			double topo = 0;
+			java.util.regex.Matcher k = ate.matcher(modelo);
+			while (k.find()) {
+				topo = Math.max(topo, Double.parseDouble(k.group(1)));
+			}
+			if (topo > 20) {
+				altos++;
+				assertTrue(m.altura >= topo - 2, m + ": o modelo vai a " + topo + " px e o formato só a " + m.altura);
+			}
+		}
+		assertTrue(altos >= 8, "poucos altos: " + altos);
+	}
 }
