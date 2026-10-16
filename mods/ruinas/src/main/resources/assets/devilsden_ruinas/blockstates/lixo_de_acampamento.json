@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "devilsden_ruinas:block/lixo_de_acampamento"
+    },
+    "facing=east": {
+      "model": "devilsden_ruinas:block/lixo_de_acampamento",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "devilsden_ruinas:block/lixo_de_acampamento",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "devilsden_ruinas:block/lixo_de_acampamento",
+      "y": 270
+    }
+  }
+}

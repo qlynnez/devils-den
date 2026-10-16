@@ -38,7 +38,21 @@ public enum Material {
 	 * concreto (virados), a pintura branca do heliponto, a placa de concreto da pista e o chão queimado (o estrago, sem fogo).
 	 */
 	SACOS_DE_AREIA(Jeito.VIRADO, true), CONCERTINA(Jeito.PAINEL, false), HOLOFOTE(Jeito.VIRADO, false), BARREIRA(Jeito.VIRADO, false),
-	PINTURA_BRANCA(Jeito.SIMPLES, true), PLACA_DE_CONCRETO(Jeito.SIMPLES, true), CHAO_QUEIMADO(Jeito.SIMPLES, true);
+	PINTURA_BRANCA(Jeito.SIMPLES, true), PLACA_DE_CONCRETO(Jeito.SIMPLES, true), CHAO_QUEIMADO(Jeito.SIMPLES, true),
+	/**
+	 * O ACAMPAMENTO DOS SOLDADOS (17/10/2026, a ressalva do dono das tendas; no fim do enum: o código das células de antes não muda): a
+	 * LONA da barraca (virada: o dir é o lado para onde a rampa SOBE; o extra diz a cor no bit 0, 0 a verde e 1 a areia, e a forma nos bits 1
+	 * e 2: 0 a rampa, 1 a rasgada, 2 a parede, que corre ao longo do u local com o dir 0), a VARA (o eixo), o CATRE (o comprido ao longo do
+	 * u local com o dir 0), a MESA dobrável, os GALÕES, a CAIXA militar, o VARAL (a corda ao longo do u local com o dir 0) e o LIXO do
+	 * acampamento (virados).
+	 */
+	LONA(Jeito.VIRADO, false), VARA(Jeito.EIXO, false), CATRE(Jeito.VIRADO, false), MESA_DOBRAVEL(Jeito.VIRADO, false), GALOES(Jeito.VIRADO, false),
+	CAIXA_MILITAR(Jeito.VIRADO, false), VARAL(Jeito.VIRADO, false), LIXO_DE_ACAMPAMENTO(Jeito.VIRADO, false);
+
+	/** O extra da LONA: a cor (0 a verde, 1 a areia) e a forma (0 a rampa, 1 a rasgada, 2 a parede). */
+	public static int lona(int cor, int forma) {
+		return (cor & 1) | (forma & 3) << 1;
+	}
 
 	/** O que o 'dir' da célula quer dizer. */
 	public enum Jeito {

@@ -1,10 +1,64 @@
 ---
-title: As bases militares e os bloqueios militares das rodovias (a 1ª rodada): o sítio, a planta, os desenhos, as obras no chunk, os bloqueios e os veículos
-atualizado: 16/10/2026
-cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase), o bloco BlocosMilitares (os sacos de areia, lab/gera_militar.py), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt
+title: As bases militares e os bloqueios militares das rodovias (a 1ª e a 2ª rodada): o sítio, a planta, os desenhos, o aeródromo, o acampamento, as obras no chunk, os bloqueios e os veículos
+atualizado: 17/10/2026
+cobre: o pacote militar do mod Ruínas (Bases, BasesDoMundo, PlantaDaBase, DesenhosDaBase, BloqueiosMilitares, ObrasDaBase e, desde 17/10/2026, o Acampamento), os blocos BlocosMilitares (os sacos de areia e, desde 17/10/2026, o acampamento: a Lona, a Vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o lixo; lab/gera_militar.py), os testes da 2ª rodada (PreviaDoAcampamentoTest, PreviaIso e os casos novos do BasesTest, do BloqueiosMilitaresTest e do MilitaresSemSobreposicaoTest), os materiais novos do pacote industria (Material), os ganchos no Estrada.place, no DevilsDenRuinas (o terreno reservado) e no Rodovias (o vulcoes), o NaBase e a reserva da Frota no mod Carros, o IrNaBase do devilsden_dev, os testes BasesTest, BloqueiosMilitaresTest, PlantaDaBaseTest, PreviaDaBaseTest, NaBaseTest e MilitaresSemSobreposicaoTest, e o roteiro militares-bases.txt
 ---
 
-# As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026)
+# As bases militares e os bloqueios militares (a 1ª rodada, 16/10/2026; a 2ª, 17/10/2026)
+
+## A 2ª rodada: as ressalvas do dono (17/10/2026)
+
+O dono viu as pranchas da corrida ([[../design/01-capitulo-1-ambientacao]], "As ressalvas do dono depois da corrida"): "Aviões
+militares: pelas pranchas de fotos, acabei não sendo capaz de ver nenhum avião/aeronave do pelotão militar. Elas existem no jogo? Pois
+seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria mais marcante" e "Bloqueios militares em
+rodovias: senti a falta da adição de algumas tendas improvisadas dos soldados, onde apenas colocar um veículo blindado estacionado deu a
+impressão de ser muito superficial". O que entrou (tudo **proposta do agente**; a palavra final é a foto no jogo):
+
+- **A BASE AÉREA MAIS COMUM** (`Bases`): a metrópole sorteada TENTA a base aérea primeiro (`TENTA_A_BASE_AEREA`, 90%; o canal novo
+  `C_AEREA`, 1759), em qualquer metrópole (o `RAIO_DA_BASE_AEREA` de 465 saiu); sem lugar para ela, a busca de novo com o porte
+  sorteado, o posto (60%) ou o batalhão (40%) (`PESOS_DO_PORTE` {60, 40, 0}). **Medido (`BasesTest`, os mundos 11 e 22, o relevo
+  calibrado pelo jogo):** 35 de 247 metrópoles com base (14,2%; eram 34), 11 bases aéreas (31%; eram 3 de 34), 18 postos e 6 batalhões.
+  A base aérea, a maior, acha lugar em ~1 de cada 5 tentativas; num chão plano (o mundo do `ComposicoesTest`) quase toda base vira aérea
+  (20 transportes em 27 bases no `NaBaseTest`).
+- **A BASE AÉREA MAIS MARCANTE** (`DesenhosDaBase.aerodromo`): o núcleo cresceu de 196 × 128 para **236 × 184**. Do lado +u da rua da
+  portaria, de través: a **pista** de placas de concreto de 22 × 212 (a borda e as faixas brancas da cabeceira, o eixo tracejado, as
+  placas rachadas pelo estado), o acostamento de cascalho, a **pista de taxiamento** de 8 (a faixa amarela; ligada à pista nas pontas e
+  no meio), a **linha de voo** de 26 com as vagas pintadas, os **caças em fila** (o nariz para a pista, de 13 em 13; 15% das vagas
+  vazias; o destruído, de barriga, em ~1 de cada 4, com o chão queimado debaixo) e, na frente dela, os **helicópteros no pátio** (o círculo
+  amarelo e o H; 85% cada), a fileira dos **hangares dos caças** (até 3, de 18 × 16, as paredes e o **teto de chapa em arco**, abertos para a
+  linha de voo, o caça dentro em 85%, os tambores no canto), a **torre de controle** pequena (o fuste de concreto de 5 × 5 com as janelas
+  estreitas, a cabine de vidro quebrado em y 12 a 14, o teto de chapa, a antena e a escada de mão) e o **pátio do transporte** (o avião
+  de frente para a pista, os tambores e os pallets da carga); o **caça na cabeceira** em 60%. Do lado −u, o resto da base (o pátio das
+  viaturas, a garagem, os helipontos com o helicóptero, os alojamentos, o refeitório, os tanques, o paiol, as casamatas, as torres de
+  vigia). **Medido (`PlantaDaBaseTest`, 60 desenhos de cada porte):** nada voando; as partes sem se sobrepor; em cada base aérea a pista,
+  a pista de taxiamento, a linha de voo, 3 hangares de caça, a torre de controle e o pátio do transporte; 554 caças e 311 helicópteros
+  pedidos nos 180 desenhos (eram 32 e 205), todos no chão livre.
+- **O ACAMPAMENTO DOS SOLDADOS** (`Acampamento`, novo): as **barracas** de lona de duas águas (verde-oliva em 60%, areia; 4 de largura,
+  5 ou 6 de fundo, a cumeeira a 2 do chão; as rampas de 45 graus, as rasgadas e os vãos no teto pelo estado, o remendo da outra cor; as
+  duas **varas** de pé na entrada, virada para a via, às vezes uma aba fechada; o fundo fechado pela parede de lona; dentro, os **catres** ao
+  comprido, uma caixa, os galões, o lixo), o **ninho de metralhadora vazio** (o U de sacos de areia de 2 de altura, a frente para quem
+  chega, a caixa de munição vazia e o lixo: nenhuma arma) na ponta de quem chega (em 40%, um segundo na outra ponta, virado para quem
+  sai), a **mesa dobrável** com as **caixas** e os **galões** na
+  frente, o **varal** com os panos entre duas varas no fundo e o **lixo** espalhado. Sem fogueira (sem fogo), sem palavra, sem estêncil.
+  - **No bloqueio** (`BloqueiosMilitares.acampamento`, nas entradas e nos acessos das bases): a obra própria (18 × 12 com duas barracas,
+    12 × 12 com uma), alinhada ao mundo pelo rumo da via, de frente para ela, no meio do bloqueio, ATRÁS DOS SACOS: a beira a 8,5 do eixo
+    ou mais (até +5; os sacos vão até 6,5 e a reserva da Frota até 7,6); um lado sorteado primeiro, depois o outro; o de duas barracas
+    só na via reta (a até 20 graus do eixo do mundo, em 75%), senão o de uma. O lado serve com o chão da conta a até 3 do nível (o asfalto
+    do bloqueio; no acesso da base, o chão da planta), longe de outra rodovia (o talude dela), dos postos, das cidades (raio + 30), dos
+    trilhos e do que o bloqueio evita; no acesso, fora do núcleo. No chunk (`ObrasDaBase.acampamento`): o chão de cada coluna vai para o
+    nível (aterrado com o bloco do chão ou cortado, até `APLAINA`, 4; mais longe, a coluna fica sem), o mato e a árvore saem
+    (`Estrada.limparAcima`) e as células da obra vão no lugar. **Medido (`BloqueiosMilitaresTest`):** 111 de 129 bloqueios das entradas
+    com o acampamento (39 com duas barracas) e 23 de 35 nos acessos das bases; a única recusa é o chão torto (18). Os veículos e os
+    pedidos de antes não mudam (a razão com a polícia: 1 para 8,5; eram 8,7).
+  - **Na base** (`DesenhosDaBase`, depois de tudo: os sorteios de antes não mudam): 1 no posto, 1 ou 2 no batalhão, 2 na base aérea, num
+    lugar livre, de frente para a portaria (sem lugar para o de duas barracas, o de uma). **Medido:** 57 em 60 postos, 63 em 60 batalhões
+    (dos ~90 pedidos), 120 em 60 bases aéreas.
+- **Os blocos novos** (`BlocosMilitares`, `lab/gera_militar.py`, texturas 16 × 16 por código): a `lona_verde` e a `lona_areia` (a
+  `Lona`: a FORMA rampa, rasgada ou parede, e a facing; a rampa sobe para a frente), a `vara` (a `Vara`, pelo eixo), o `catre`, a
+  `mesa_dobravel`, os `galoes`, a `caixa_militar`, o `varal` e o `lixo_de_acampamento` (as `PecaVirada`). Os materiais novos no fim do
+  `Material` (`LONA`, com a cor e a forma no extra; `VARA`, `CATRE`, `MESA_DOBRAVEL`, `GALOES`, `CAIXA_MILITAR`, `VARAL`,
+  `LIXO_DE_ACAMPAMENTO`): o código das obras de antes não muda.
+- **A roda solta deitada** (a ressalva 4) é do mod Carros: [[09-os-carros]], "As peças soltas".
 
 ## O que é
 
@@ -17,9 +71,10 @@ esta rodada fez as BASES e os BLOQUEIOS. O plano é o `docs/design/estudos/expan
 
 ## Onde fica a base (Bases, a conta pura)
 
-- QUEM TEM: a **metrópole**, pelo dado da semente dela com o sal próprio (`Bases.CHANCE`, 30%); uma parte não acha lugar. O PORTE: o
-  **posto** (50%), o **batalhão** (35%) e a **base aérea** (15%, só nas metrópoles de raio 465 ou mais; nas outras, o batalhão). Os
-  núcleos: o posto 76 × 80, o batalhão 120 × 96, a base aérea 196 × 128 (o comprimento da portaria para o fundo, a largura de través).
+- QUEM TEM: a **metrópole**, pelo dado da semente dela com o sal próprio (`Bases.CHANCE`, 30%); uma parte não acha lugar. O PORTE (na 1ª
+  rodada; a 2ª está acima): o **posto** (50%), o **batalhão** (35%) e a **base aérea** (15%, só nas metrópoles de raio 465 ou mais; nas
+  outras, o batalhão). Os núcleos: o posto 76 × 80, o batalhão 120 × 96, a base aérea 196 × 128 (236 × 184 desde 17/10/2026; o comprimento
+  da portaria para o fundo, a largura de través).
   **Medido (16/10/2026, `BasesTest`, os mundos de teste 11 e 22 da indústria, com o `Rodovias` inteiro):** 34 de 247 metrópoles com base
   (13,8%; o plano pedia ~15%), 20 postos, 11 batalhões e 3 bases aéreas.
 - ONDE: a raio + folga do centro (as folgas 150, 230, 330 e 450 a partir da sorteada), num dos 16 rumos a partir do giro, o núcleo
@@ -124,31 +179,56 @@ próprio Rodovias, e não num mapa estático que o prenderia na memória), a `Fr
 ganhou os materiais novos e tornou públicos uns ajudantes (o `Desenhos.predioSimples`, o `galpaoSimples`, o `Industrias.pesado`...),
 sem mudar o que eles fazem.
 
-## O bloco novo
+## Os blocos novos
 
 Os **sacos de areia** (`BlocosMilitares.SACOS_DE_AREIA`, a `PecaVirada`: a parede de três fiadas desencontradas ao longo de x quando a
-frente é o norte), a textura da lona e o modelo saem do `lab/gera_militar.py`.
+frente é o norte), a textura da lona e o modelo saem do `lab/gera_militar.py`. Desde 17/10/2026, o mesmo script faz os do acampamento
+(a 2ª rodada, acima): a lona verde e a areia (a rampa de 45 graus é o pano de 1 px girado de canto a canto, com a bainha de cima; a
+colisão é a escada de quatro degraus finos por baixo dele), a vara, o catre, a mesa dobrável, os galões, a caixa militar, o varal e o
+lixo. A lona e o varal são recortados (`DevilsDenRuinasClient`: a rasgada tem os furos, o pano do varal a barra desfiada); o varal e o
+lixo não têm colisão.
 
 ## Os testes, as prévias e o roteiro
 
 - `BasesTest`, `BloqueiosMilitaresTest`, `PlantaDaBaseTest` (Ruínas), `NaBaseTest` e `MilitaresSemSobreposicaoTest` (Carros): os
-  números acima.
-- `PreviaDaBaseTest`: as prévias de cima sem o jogo (uma base de cada porte, o bloqueio do acesso de cada uma e dois das entradas), na
-  pasta da variável DEVILSDEN_PREVIAS. Algumas, em `docs/design/fotos/militares/` (16/10/2026).
+  números acima. Desde 17/10/2026: o `BasesTest` confere ~1/3 de bases aéreas (de 25% a 45%); o
+  `BloqueiosMilitaresTest.oAcampamentoFicaAtrasDosSacosForaDaPista`, o acampamento longe da pista, fora das cidades, dos postos e do
+  núcleo, no chão a até 3 do nível, sem nada voando, só com os materiais dele, com a barraca e o ninho; o `MilitaresSemSobreposicaoTest`,
+  nenhum veículo dos bloqueios numa coluna do acampamento (os mundos 11 e 22 do `ComposicoesTest`: 55 bases, 214 bloqueios, 214
+  acampamentos, 2.373 veículos, nenhum dentro da obra, de uma peça ou do acampamento; o transporte de 4 bases aéreas, 38 seções, nenhuma em
+  cima de algo); o `NaBaseTest` (o mundo 11 do `ComposicoesTest`, plano): 507 de 507 veículos das 27 bases montados, 20 transportes, 181
+  caças e 88 helicópteros.
+- `PreviaDaBaseTest`: as prévias de cima sem o jogo (uma base de cada porte, o bloqueio do acesso de cada uma e dois das entradas, com o
+  acampamento), na pasta da variável DEVILSDEN_PREVIAS. Algumas, em `docs/design/fotos/militares/` (16/10/2026).
+- `PreviaDoAcampamentoTest` (17/10/2026), com a perspectiva isométrica do `PreviaIso` (a lona em rampa é a cunha, os veículos são
+  caixas): o acampamento sozinho (duas barracas novo, duas estragado, uma), os de três bloqueios das entradas e o do acesso de uma base
+  (de cima e em perspectiva), o de dentro de uma base aérea, e a base aérea desenhada inteira de cima, o pedaço dos hangares e a torre de
+  controle em perspectiva. Sete delas em `docs/design/fotos/militares/` (os `previa_2a_*.png`, 17/10/2026).
 - `/dd base ir CENA INDICE VISTA DIST ALT`, `/dd base contar RAIO NOME`, `/dd bloqueio_militar ir INDICE VISTA DIST ALT` e
-  `/dd bloqueio_militar contar RAIO NOME` (o `IrNaBase`, em [[05-ferramentas-de-teste]]).
-- O roteiro `mods/dev/roteiros/militares-bases.txt`, num mundo NOVO (teste_militares): ainda não rodado (nada fotografado no jogo).
+  `/dd bloqueio_militar contar RAIO NOME` (o `IrNaBase`, em [[05-ferramentas-de-teste]]). Desde 17/10/2026: `/dd base_aerea ir CENA
+  INDICE VISTA DIST ALT` (o mesmo, só nas bases aéreas), as cenas `linha_de_voo`, `hangar_do_caca` (a vista `outro_lado` olha a boca do
+  hangar), `torre_de_controle`, `helicopteros` e `acampamento`, e `/dd bloqueio_militar acampamento INDICE VISTA DIST ALT` (o acampamento
+  do INDICE-ésimo bloqueio mais perto que tem um; a `frente` é a via); o contar dos bloqueios diz os acampamentos.
+- O roteiro `mods/dev/roteiros/militares-bases.txt`, num mundo NOVO (teste_militares_aerea, 17/10/2026: a base aérea mais perto inteira,
+  a pista, a linha de voo, um hangar aberto, a torre, os helicópteros, o transporte, o acampamento de dentro; o acampamento de um bloqueio
+  de frente, de 3/4 e de cima, e o bloqueio inteiro com ele): ainda não rodado (nada fotografado no jogo).
 
 ## O que ficou fraco (para a revisão do dono)
 
-- Visto só nas prévias da conta: nenhuma foto no jogo ainda.
+- Visto só nas prévias da conta: nenhuma foto no jogo ainda (nem da 1ª rodada, nem da 2ª).
+- A proporção das bases aéreas depende do relevo: ~1/3 no relevo calibrado pelo jogo dos testes; num chão plano, quase todas (a base
+  aérea, a maior, é a que mais acha lugar quando tudo é plano).
 - A arrumação das partes é a primeira que cabe (com o começo sorteado): a base não tem ruas internas além da da portaria e às vezes fica
-  com pátio vazio demais; o refeitório não coube em ~30% dos batalhões.
-- O hangar usa o galpão da indústria (o telhado de telha): o de chapa curva fica para os blocos novos.
-- O transporte e o caça só nas bases aéreas: o `NaBaseTest` não teve nenhuma; o `MilitaresSemSobreposicaoTest` confere 4, procuradas
-  mais longe (só a lataria contra a obra; o jogo, nada).
-- O bloqueio na rodovia diagonal desenha os sacos de areia em escada (as peças vão coluna a coluna).
-- Fora desta rodada (o plano, "6. O tamanho e o corte"): o loot "militar" do paiol, o ouriço, a trincheira, o bloqueio na cabeceira das
-  pontes e o muro de concreto do batalhão (todos com a cerca dupla de alambrado).
+  com pátio vazio demais (o lado de dentro da base aérea, sobretudo); o refeitório não coube em ~30% dos batalhões; o acampamento de
+  duas barracas não cabe em parte dos batalhões (fica o de uma).
+- O hangar dos caças é de chapa em degraus (o arco feito de blocos inteiros); a garagem das viaturas ainda é o galpão da indústria (o
+  telhado de telha).
+- A lona em rampa é o pano girado a 45 graus no modelo: no jogo, a luz e a colisão (os degraus finos) podem ler diferente da prévia.
+- O acampamento fica sem lugar em ~1 de cada 7 bloqueios das entradas e em ~1/3 dos acessos das bases (o chão torto); no chunk, a coluna
+  a mais de 4 do nível fica sem a parte dela.
+- O bloqueio na rodovia diagonal desenha os sacos de areia em escada (as peças vão coluna a coluna); o acampamento fica alinhado ao mundo
+  (na via torta, só com uma barraca).
+- Fora desta rodada (o plano, "6. O tamanho e o corte"): o loot "militar" do paiol e das caixas, o ouriço, a trincheira, o bloqueio na
+  cabeceira das pontes e o muro de concreto do batalhão (todos com a cerca dupla de alambrado).
 
 Vizinhos: [[08-cidades-e-estradas]] · [[09-os-carros]] · [[15-a-industria]] · [[00-mapa]]

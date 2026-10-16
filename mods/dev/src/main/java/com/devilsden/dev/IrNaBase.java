@@ -15,6 +15,8 @@ import com.devilsden.carros.Carro;
 import com.devilsden.carros.NaBase;
 import com.devilsden.carros.Trens;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.industria.PlantaDaIndustria;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
 import com.devilsden.ruinas.militar.Bases;
 import com.devilsden.ruinas.militar.BasesDoMundo;
 import com.devilsden.ruinas.militar.BloqueiosMilitares;
@@ -44,16 +46,21 @@ import net.minecraft.server.level.ServerPlayer;
  *                                                     veículos, os motivos), em saida/NOME/base_contagem.json
  * /dd bloqueio_militar ir INDICE VISTA DIST ALT       a câmera no INDICE-ésimo bloqueio militar mais perto (os das entradas das
  *                                                     metrópoles e os dos acessos das bases)
- * /dd bloqueio_militar contar RAIO NOME               os bloqueios militares a até RAIO (onde, as peças, os veículos, as recusas), em
- *                                                     saida/NOME/bloqueio_militar_contagem.json
+ * /dd bloqueio_militar contar RAIO NOME               os bloqueios militares a até RAIO (onde, as peças, os veículos, os acampamentos, as
+ *                                                     recusas), em saida/NOME/bloqueio_militar_contagem.json
+ * /dd base_aerea ir CENA INDICE VISTA DIST ALT        o mesmo do base ir, só nas BASES AÉREAS (17/10/2026)
+ * /dd bloqueio_militar acampamento INDICE VISTA DIST ALT   a câmera no acampamento dos soldados do INDICE-ésimo bloqueio militar mais perto
+ *                                                     que tem um (17/10/2026); a frente é a via
  * </pre>
  * CENA: inteira, portaria, acesso, bloqueio, patio, heliponto, hangar, pista, transporte, caca, paiol, torre, alojamento, refeitorio,
- * tanques, casamata, bombardeado (os marcos da planta). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura a até
- * 4.000 blocos e, se não acha, a até 16.000. O voo e o teleporte do jogador, como o IrNaIndustria.
+ * tanques, casamata, bombardeado e, desde 17/10/2026, linha_de_voo, hangar_do_caca, torre_de_controle, helicopteros e acampamento (os
+ * marcos da planta). VISTA: lado, outro_lado, frente, tras, diagonal, diagonal_tras e cima. Procura a até 4.000 blocos e, se não acha, a
+ * até 16.000. O voo e o teleporte do jogador, como o IrNaIndustria.
  */
 final class IrNaBase {
 	private static final List<String> CENAS = List.of("inteira", "portaria", "acesso", "bloqueio", "patio", "heliponto", "hangar", "pista", "transporte",
-			"caca", "paiol", "torre", "alojamento", "refeitorio", "tanques", "casamata", "bombardeado");
+			"caca", "paiol", "torre", "alojamento", "refeitorio", "tanques", "casamata", "bombardeado", "linha_de_voo", "hangar_do_caca", "torre_de_controle",
+			"helicopteros", "acampamento");
 	private static final List<String> VISTAS = List.of("lado", "outro_lado", "frente", "tras", "diagonal", "diagonal_tras", "cima");
 
 	private record Achado(double[] ponto, float rumo, String texto, double distancia) {
@@ -64,13 +71,17 @@ final class IrNaBase {
 
 	static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> ir = Commands.literal("ir");
+		LiteralArgumentBuilder<CommandSourceStack> irNaAerea = Commands.literal("ir");
 		for (String cena : CENAS) {
-			ir.then(Commands.literal(cena).then(camera(c -> irNaBase(c, cena))));
+			ir.then(Commands.literal(cena).then(camera(c -> irNaBase(c, cena, false))));
+			irNaAerea.then(Commands.literal(cena).then(camera(c -> irNaBase(c, cena, true))));
 		}
+		dispatcher.register(Commands.literal("dd").then(Commands.literal("base_aerea").then(irNaAerea)));
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("base").then(ir)
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(64, 16000))
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(IrNaBase::contarBases))))));
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("bloqueio_militar").then(Commands.literal("ir").then(camera(IrNaBase::irNoBloqueio)))
+				.then(Commands.literal("acampamento").then(camera(IrNaBase::irNoAcampamento)))
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(64, 16000))
 						.then(Commands.argument("nome", StringArgumentType.word()).executes(IrNaBase::contarBloqueios))))));
 	}
@@ -94,10 +105,13 @@ final class IrNaBase {
 		return ordenados;
 	}
 
-	private static List<Achado> acharNaBase(BasesDoMundo m, String cena, int px, int pz, int raio) {
+	private static List<Achado> acharNaBase(BasesDoMundo m, String cena, int px, int pz, int raio, boolean soAerea) {
 		List<Achado> saida = new ArrayList<>();
 		for (PlantaDaBase p : m.perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
 			Bases.Sitio s = p.sitio();
+			if (soAerea && s.porte() != Bases.Porte.BASE_AEREA) {
+				continue;
+			}
 			String daBase = String.format(Locale.ROOT, "a base (%s) da metrópole (%d, %d), H %d", s.porte().name().toLowerCase(Locale.ROOT), s.cidade().x(),
 					s.cidade().z(), p.altura());
 			for (PlantaDaBase.Marco k : p.marcos()) {
@@ -125,16 +139,42 @@ final class IrNaBase {
 		return ordenar(saida, px, pz);
 	}
 
-	private static int irNaBase(CommandContext<CommandSourceStack> ctx, String cena) throws CommandSyntaxException {
+	private static int irNaBase(CommandContext<CommandSourceStack> ctx, String cena, boolean soAerea) throws CommandSyntaxException {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		BasesDoMundo mundo = BasesDoMundo.de(jogador.serverLevel());
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
-		List<Achado> achados = acharNaBase(mundo, cena, px, pz, 4000);
+		List<Achado> achados = acharNaBase(mundo, cena, px, pz, 4000, soAerea);
 		if (achados.size() <= IntegerArgumentType.getInteger(ctx, "indice")) {
-			achados = acharNaBase(mundo, cena, px, pz, 16000);
+			achados = acharNaBase(mundo, cena, px, pz, 16000, soAerea);
 		}
-		return voar(ctx, jogador, achados, "base (" + cena + ")");
+		return voar(ctx, jogador, achados, (soAerea ? "base aérea (" : "base (") + cena + ")");
+	}
+
+	/** Os acampamentos dos bloqueios militares (o meio da obra, no nível dele; a frente para a via). */
+	private static List<Achado> acharAcampamentos(BasesDoMundo m, int px, int pz, int raio) {
+		List<Achado> saida = new ArrayList<>();
+		for (BloqueiosMilitares.Bloqueio b : m.bloqueiosPerto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
+			for (Colocada a : b.acampamentos()) {
+				double[] meio = a.mundo(a.obra().lu() / 2.0, a.obra().lv() / 2.0);
+				String texto = String.format(Locale.ROOT, "o acampamento do bloqueio militar (%s) da metrópole (%d, %d): %d x %d, no nível %d", b.onde(),
+						b.cidade().x(), b.cidade().z(), a.obra().lu(), a.obra().lv(), a.y0());
+				saida.add(new Achado(new double[] {meio[0], a.y0() + 1, meio[1]}, PlantaDaIndustria.yaw(a.rumo(0)), texto, 0));
+			}
+		}
+		return ordenar(saida, px, pz);
+	}
+
+	private static int irNoAcampamento(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		BasesDoMundo mundo = BasesDoMundo.de(jogador.serverLevel());
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<Achado> achados = acharAcampamentos(mundo, px, pz, 4000);
+		if (achados.size() <= IntegerArgumentType.getInteger(ctx, "indice")) {
+			achados = acharAcampamentos(mundo, px, pz, 16000);
+		}
+		return voar(ctx, jogador, achados, "acampamento do bloqueio militar");
 	}
 
 	private static int irNoBloqueio(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
@@ -279,6 +319,7 @@ final class IrNaBase {
 		Map<String, Integer> onde = new TreeMap<>();
 		Map<String, Integer> veiculos = new TreeMap<>();
 		Map<String, Integer> recusas = new TreeMap<>();
+		Map<String, Integer> acampamentos = new TreeMap<>();
 		List<Map<String, Object>> lista = new ArrayList<>();
 		for (Povoado c : mundo.povoados().nosPerto(centro.getX(), centro.getZ(), raio / Povoados.CELULA_VILA + 1)) {
 			if (c.tipo() == Povoados.Tipo.METROPOLE && c.distancia(centro.getX(), centro.getZ()) <= raio) {
@@ -298,6 +339,8 @@ final class IrNaBase {
 			m.put("pecas", b.pecas().size());
 			m.put("veiculos_pedidos", b.veiculos().size());
 			m.put("veiculos_postos", carros.size());
+			m.put("acampamentos", b.acampamentos().size());
+			acampamentos.merge(b.onde(), b.acampamentos().size(), Integer::sum);
 			lista.add(m);
 		}
 		Map<String, Object> json = new LinkedHashMap<>();
@@ -306,13 +349,14 @@ final class IrNaBase {
 		json.put("onde", onde);
 		json.put("veiculos", veiculos);
 		json.put("recusas", recusas);
+		json.put("acampamentos", acampamentos);
 		json.put("lista", lista);
 		json.put("tempo_ms", (System.nanoTime() - inicio) / 1_000_000);
 		if (!gravar(fonte, nome, "bloqueio_militar_contagem.json", json)) {
 			return 0;
 		}
-		String texto = String.format(Locale.ROOT, "[dd] bloqueio_militar contar '%s' (raio %d): %s, os veículos %s, as recusas %s; %.1f s", nome, raio, onde,
-				veiculos, recusas, (System.nanoTime() - inicio) / 1e9);
+		String texto = String.format(Locale.ROOT, "[dd] bloqueio_militar contar '%s' (raio %d): %s, os acampamentos %s, os veículos %s, as recusas %s; %.1f s",
+				nome, raio, onde, acampamentos, veiculos, recusas, (System.nanoTime() - inicio) / 1e9);
 		DevilsDenDev.LOGGER.info(texto);
 		fonte.sendSuccess(() -> Component.literal(texto), false);
 		return 1;

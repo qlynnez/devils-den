@@ -1,101 +1,111 @@
-# AS BASES MILITARES E OS BLOQUEIOS MILITARES DAS RODOVIAS (16/10/2026; o dono, 08/10/2026: "Bases militares e os veículos associados:
-# jeeps, helicópteros, aviões militares e caminhões militares. Essas aparições de bloqueios militares devem ser bem menos frequentes que
-# as da polícia nas cidades e as vamos incluir nas rodovias em pontos específicos"; o plano em docs/design/estudos/expansao/militares.md;
-# o que foi feito em docs/arquitetura/16-as-bases-militares.md). Num mundo NOVO (teste_militares): as bases e os bloqueios só nascem nos
-# chunks gerados depois do código. A contagem antes (pela conta, sem gerar terreno), a base mais perto do spawn inteira (de 3/4 e de
-# cima), a portaria (a cerca dupla com a concertina, a cancela, as guaritas, os sacos de areia), o pátio das viaturas, o heliponto, o
-# hangar, a torre de vigia, o paiol, a pista e o transporte (a base aérea, se houver no raio), o bloqueio do acesso da base, dois
-# bloqueios das entradas das metrópoles (com a fila de carros civis antes) e a contagem no fim. O que olhar: a base lida de longe como
-# militar (a cerca dupla, a torre, o pátio em fila), nada voando, o chão sem degraus, os veículos no chão (o helicóptero sem afundar, o
-# jipe e o caminhão na escala do hatch), a camuflagem sem cara de padrão, nenhum símbolo pintado (só os números), sem água, sem fogo, a
-# fila parada antes do bloqueio na mão de quem chegava, os sacos de areia de pé. A cena que a base mais perto não tem cai na seguinte (a
-# mensagem diz qual).
-mundo teste_militares 20261003
+# AS BASES MILITARES E OS BLOQUEIOS MILITARES DAS RODOVIAS, A 2ª RODADA (17/10/2026; as ressalvas do dono depois da corrida, em
+# docs/design/01-capitulo-1-ambientacao.md: "seria legal ter uma base militar das forças aéreas, onde a presença de tais veículos seria
+# mais marcante" e "senti a falta da adição de algumas tendas improvisadas dos soldados"; o que foi feito em
+# docs/arquitetura/16-as-bases-militares.md). Num mundo NOVO (teste_militares_aerea): as bases, os bloqueios e os acampamentos só nascem
+# nos chunks gerados depois do código. A contagem antes (pela conta, sem gerar terreno), a BASE AÉREA mais perto do spawn (o /dd
+# base_aerea ir: só as bases aéreas): inteira de 3/4 e de cima, a pista, a linha de voo com os caças em fila (alguns destruídos), um
+# hangar aberto com o caça dentro, a torre de controle, os helicópteros do pátio e do heliponto, o avião de transporte, o acampamento
+# das barracas de dentro; depois o ACAMPAMENTO de um bloqueio (o /dd bloqueio_militar acampamento: o mais perto que tem um) de frente,
+# de 3/4 e de cima, o bloqueio inteiro com o acampamento ao lado, e a contagem no fim. O que olhar: a base lida de longe como base
+# aérea (a pista comprida, os caças em fila, os hangares de arco), nada voando, o chão sem degraus, os caças e os helicópteros no chão
+# (sem afundar), o caça dentro do hangar sem atravessar a parede nem o teto, as barracas de lona de duas águas (verde ou areia, rasgadas,
+# as varas na entrada, o fundo fechado), os catres dentro, a mesa, as caixas, os galões, o varal com os panos, o lixo, o ninho de
+# metralhadora VAZIO (só os sacos, sem arma), o chão do acampamento plano (o chunk aplaina até 4), nenhuma palavra nem insígnia, sem
+# água, sem fogo. A cena que a base mais perto não tem cai na seguinte (a mensagem diz qual).
+mundo teste_militares_aerea 20261003
 comando gamerule doDaylightCycle false
 comando gamerule doWeatherCycle false
 comando time set noon
 comando clima parar tempestade_de_areia
 comando clima parar tempestade_de_poeira
 distancia 16
-comando dd base contar 8000 militares_antes
-comando dd bloqueio_militar contar 8000 militares_bloqueios_antes
-# a base inteira: de 3/4, de cima e de trás
-comando dd base ir inteira 0 diagonal 110 60
-sincronizar 30000
-esperar 600
-foto militares_base_diagonal
-comando dd base ir inteira 0 cima 0 150
+comando dd base contar 8000 militares_aerea_antes
+comando dd bloqueio_militar contar 8000 militares_aerea_bloqueios_antes
+# ------------------------------------------------------------------------------- a base aérea inteira: de 3/4 e de cima
+comando dd base_aerea ir inteira 0 diagonal 170 100
+sincronizar 40000
+esperar 900
+foto aerea_inteira_diagonal
+comando dd base_aerea ir inteira 0 cima 0 230
+sincronizar 10000
+esperar 400
+foto aerea_inteira_cima
+# ------------------------------------------------------------------------------- a pista, a linha de voo e os hangares
+comando dd base_aerea ir pista 0 diagonal 90 40
+sincronizar 10000
+esperar 400
+foto aerea_pista
+comando dd base_aerea ir linha_de_voo 0 outro_lado 42 12
+sincronizar 8000
+esperar 400
+foto aerea_linha_de_voo
+comando dd base_aerea ir linha_de_voo 0 frente 70 8
+sincronizar 8000
+esperar 400
+foto aerea_linha_de_voo_ao_longo
+comando dd base_aerea ir linha_de_voo 0 cima 0 45
 sincronizar 8000
 esperar 300
-foto militares_base_cima
-comando dd base ir inteira 0 tras 120 45
+foto aerea_linha_de_voo_cima
+comando dd base_aerea ir hangar_do_caca 0 outro_lado 18 3
 sincronizar 8000
-esperar 300
-foto militares_base_tras
-# a portaria: a cerca dupla, a cancela, as guaritas, os sacos de areia
-comando dd base ir portaria 0 frente 22 5
+esperar 400
+foto aerea_hangar_aberto
+comando dd base_aerea ir hangar_do_caca 0 diagonal 26 10
 sincronizar 6000
 esperar 300
-foto militares_portaria
-comando dd base ir portaria 0 diagonal 18 8
+foto aerea_hangar_de_lado
+# ------------------------------------------------------------------------------- a torre de controle, os helicópteros e o transporte
+comando dd base_aerea ir torre_de_controle 0 lado 26 -6
 sincronizar 6000
 esperar 300
-foto militares_portaria_cerca
-# o pátio das viaturas, o heliponto, o hangar, a torre, o paiol
-comando dd base ir patio 0 diagonal 30 12
+foto aerea_torre_de_controle
+comando dd base_aerea ir helicopteros 0 outro_lado 32 10
 sincronizar 6000
 esperar 300
-foto militares_patio
-comando dd base ir patio 0 cima 0 35
+foto aerea_helicopteros_do_patio
+comando dd base_aerea ir heliponto 0 diagonal 24 10
 sincronizar 6000
 esperar 300
-foto militares_patio_cima
-comando dd base ir heliponto 0 diagonal 24 10
+foto aerea_heliponto
+comando dd base_aerea ir transporte 0 outro_lado 42 12
 sincronizar 6000
 esperar 300
-foto militares_heliponto
-comando dd base ir hangar 0 frente 30 6
+foto aerea_transporte
+comando dd base_aerea ir caca 0 diagonal 24 6
 sincronizar 6000
 esperar 300
-foto militares_hangar
-comando dd base ir torre 0 diagonal 16 4
+foto aerea_caca_na_cabeceira
+# ------------------------------------------------------------------------------- o acampamento de dentro da base e a portaria
+comando dd base_aerea ir acampamento 0 frente 14 5
 sincronizar 6000
 esperar 300
-foto militares_torre
-comando dd base ir paiol 0 diagonal 14 5
+foto aerea_acampamento
+comando dd base_aerea ir portaria 0 frente 22 5
 sincronizar 6000
 esperar 300
-foto militares_paiol
-comando dd base ir alojamento 0 diagonal 26 10
-sincronizar 6000
-esperar 300
-foto militares_alojamento
-# a base aérea: a pista e o avião de transporte (a mais perto que tiver)
-comando dd base ir pista 0 cima 0 120
+foto aerea_portaria
+# ------------------------------------------------------------------------------- o acampamento de um bloqueio (o mais perto que tem um)
+comando dd bloqueio_militar acampamento 0 frente 16 5
 sincronizar 30000
 esperar 600
-foto militares_pista_cima
-comando dd base ir transporte 0 diagonal 40 14
+foto bloqueio_acampamento_frente
+comando dd bloqueio_militar acampamento 0 diagonal 18 8
 sincronizar 6000
 esperar 300
-foto militares_transporte
-# o bloqueio do acesso da base (perto da rodovia)
-comando dd base ir bloqueio 0 diagonal 26 10
-sincronizar 30000
-esperar 600
-foto militares_bloqueio_da_base
-# os bloqueios das entradas das metrópoles, com a fila antes
-comando dd bloqueio_militar ir 0 diagonal 30 12
-sincronizar 30000
-esperar 600
-foto militares_bloqueio_0_diagonal
-comando dd bloqueio_militar ir 0 cima 0 40
+foto bloqueio_acampamento_diagonal
+comando dd bloqueio_militar acampamento 0 cima 0 24
 sincronizar 6000
 esperar 300
-foto militares_bloqueio_0_cima
-comando dd bloqueio_militar ir 1 frente 35 6
+foto bloqueio_acampamento_cima
+comando dd bloqueio_militar acampamento 1 diagonal 18 8
 sincronizar 30000
 esperar 600
-foto militares_bloqueio_1_frente
-comando dd base contar 8000 militares_fim
-comando dd bloqueio_militar contar 8000 militares_bloqueios_fim
+foto bloqueio_acampamento_1_diagonal
+# o bloqueio inteiro com o acampamento ao lado (o bloqueio mais perto daqui: o do acampamento 1, ou o da base)
+comando dd bloqueio_militar ir 0 diagonal 34 14
+sincronizar 8000
+esperar 400
+foto bloqueio_com_acampamento
+comando dd base contar 8000 militares_aerea_fim
+comando dd bloqueio_militar contar 8000 militares_aerea_bloqueios_fim

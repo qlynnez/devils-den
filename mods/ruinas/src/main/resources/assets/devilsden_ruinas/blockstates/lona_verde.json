@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,forma=rampa": {
+      "model": "devilsden_ruinas:block/lona_verde_rampa"
+    },
+    "facing=east,forma=rampa": {
+      "model": "devilsden_ruinas:block/lona_verde_rampa",
+      "y": 90
+    },
+    "facing=south,forma=rampa": {
+      "model": "devilsden_ruinas:block/lona_verde_rampa",
+      "y": 180
+    },
+    "facing=west,forma=rampa": {
+      "model": "devilsden_ruinas:block/lona_verde_rampa",
+      "y": 270
+    },
+    "facing=north,forma=rasgada": {
+      "model": "devilsden_ruinas:block/lona_verde_rasgada"
+    },
+    "facing=east,forma=rasgada": {
+      "model": "devilsden_ruinas:block/lona_verde_rasgada",
+      "y": 90
+    },
+    "facing=south,forma=rasgada": {
+      "model": "devilsden_ruinas:block/lona_verde_rasgada",
+      "y": 180
+    },
+    "facing=west,forma=rasgada": {
+      "model": "devilsden_ruinas:block/lona_verde_rasgada",
+      "y": 270
+    },
+    "facing=north,forma=parede": {
+      "model": "devilsden_ruinas:block/lona_verde_parede"
+    },
+    "facing=east,forma=parede": {
+      "model": "devilsden_ruinas:block/lona_verde_parede",
+      "y": 90
+    },
+    "facing=south,forma=parede": {
+      "model": "devilsden_ruinas:block/lona_verde_parede",
+      "y": 180
+    },
+    "facing=west,forma=parede": {
+      "model": "devilsden_ruinas:block/lona_verde_parede",
+      "y": 270
+    }
+  }
+}

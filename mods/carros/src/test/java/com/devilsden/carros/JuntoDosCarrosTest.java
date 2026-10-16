@@ -435,6 +435,61 @@ class JuntoDosCarrosTest {
 	}
 
 	/**
+	 * ⛑ 17/10/2026 (a ressalva do dono: "vi uma roda de um carro perpendicular 90 graus em relação ao solo, o que foi bem estranho, já que
+	 * num cenário real, elas estariam caídas"): NENHUMA roda solta de pé, em nenhum lugar de nenhuma peça: a do carro sem rodas (a de carro
+	 * e a grande do caminhão e do ônibus), o pneu do acostamento e o pneu solto do posto ficam deitados (a rolagem de 90 graus, para um lado
+	 * ou para o outro). As pilhas de pneus continuam de pé (são uma pilha).
+	 */
+	@Test
+	void nenhumaRodaSoltaDePe() {
+		Greide g = terreno();
+		Desgaste d = new Desgaste(SAL);
+		List<Frota.Cidade> cidades = new ArrayList<>();
+		List<Trecho> lista = trechos(g, cidades);
+		int rodas = 0;
+		int grandes = 0;
+		int doAcostamento = 0;
+		int doPosto = 0;
+		for (int i = 0; i < lista.size(); i++) {
+			Trecho t = lista.get(i);
+			List<Carro> doTrecho = cidades.get(i) == null ? Frota.sortear(t, g, d) : Frota.sortear(t, g, d, cidades.get(i));
+			List<JuntoDosCarros.Solta> pecas = new ArrayList<>();
+			for (Carro c : doTrecho) {
+				pecas.addAll(JuntoDosCarros.doCarro(c));
+			}
+			for (JuntoDosCarros.Solta s : pecas) {
+				for (Carro p : s.lugares()) {
+					if (p.tipo() == TipoDeCarro.PECA_RODA_DE_CARRO || p.tipo() == TipoDeCarro.PECA_RODA) {
+						assertEquals(90, Math.abs(p.rolagem()), 1e-6, "a roda solta de pé: " + p);
+						rodas += p == s.primeiro() ? 1 : 0;
+						grandes += p == s.primeiro() && p.tipo() == TipoDeCarro.PECA_RODA ? 1 : 0;
+					}
+				}
+			}
+			for (JuntoDosCarros.Solta s : JuntoDosCarros.daRodovia(t, g, d)) {
+				for (Carro p : s.lugares()) {
+					assertEquals(90, Math.abs(p.rolagem()), 1e-6, "o pneu do acostamento de pé: " + p);
+				}
+				doAcostamento++;
+			}
+		}
+		SplittableRandom r = new SplittableRandom(17);
+		for (int i = 0; i < 120; i++) {
+			Predio p = posto(18 + r.nextInt(9), 16 + r.nextInt(5), Predio.Frente.values()[r.nextInt(4)], r.nextLong());
+			for (JuntoDosCarros.Solta s : JuntoDosCarros.doPosto(p, Arquiteto.projetar(p, List.of()))) {
+				Carro c = s.primeiro();
+				if (c.tipo() == TipoDeCarro.PECA_RODA_DE_CARRO) {
+					assertEquals(90, Math.abs(c.rolagem()), 1e-6, "o pneu solto do posto de pé: " + c);
+					doPosto++;
+				}
+			}
+		}
+		System.out.printf("[medida] as rodas soltas, todas deitadas: %d junto dos carros (%d grandes), %d no acostamento, %d nos postos%n", rodas, grandes,
+				doAcostamento, doPosto);
+		assertTrue(rodas > 20 && doAcostamento > 20 && doPosto > 5, "poucas rodas conferidas");
+	}
+
+	/**
 	 * ⛑ 16/10/2026 (a revisão): a caixa do daRodovia (o chunk só monta os pneus de perto) não muda nenhum pneu: todo pneu da conta inteira
 	 * que o filtro do candidatos aceitaria (o sorteado a até 10 blocos do chunk) sai na conta com a caixa, igual.
 	 */

@@ -305,7 +305,7 @@ public final class BasesDoMundo {
 		if (this.plantas.size() > PLANTAS) {
 			this.plantas.clear();
 		}
-		PlantaDaBase p = PlantaDaBase.de(s, this.povoados, this.lotesAEvitar(s), this.alturaDaJuncao);
+		PlantaDaBase p = PlantaDaBase.de(s, this.povoados, this.lotesAEvitar(s), this.alturaDaJuncao, this.leitura);
 		Optional<PlantaDaBase> antes = this.plantas.putIfAbsent(chave, Optional.of(p));
 		return antes != null ? antes.orElse(null) : p;
 	}

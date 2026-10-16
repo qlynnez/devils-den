@@ -54,7 +54,7 @@ public final class PlantaDaBase {
 	private final List<Marco> marcos = new ArrayList<>();
 	private final BloqueiosMilitares.Bloqueio bloqueio;
 
-	private PlantaDaBase(Sitio s, double[] acesso, int alturaDaJuncao, Povoados povoados) {
+	private PlantaDaBase(Sitio s, double[] acesso, int alturaDaJuncao, Povoados povoados, List<int[]> lotes, BloqueiosMilitares.Leitura ler) {
 		this.sitio = s;
 		this.acesso = acesso;
 		this.alturaDaJuncao = alturaDaJuncao;
@@ -91,7 +91,7 @@ public final class PlantaDaBase {
 			double l = Math.hypot(porta[0] - j[0], porta[1] - j[1]);
 			double dist = Math.max(14, Math.min(BLOQUEIO_NO_ACESSO, l - 30));
 			this.bloqueio = BloqueiosMilitares.noAcesso(s.cidade(), j, porta, dist, Povoados.mistura(semente ^ Bases.C_BLOQUEIO),
-					(x, z) -> this.alturaDoAcesso(x, z));
+					(x, z) -> this.alturaDoAcesso(x, z), ler == null ? null : this.terrenoDoAcesso(ler, lotes));
 			this.marcos.add(new Marco("bloqueio", this.bloqueio.x() + 0.5, this.bloqueio.z() + 0.5, this.bloqueio.y() + 1,
 					(float) Math.toDegrees(Math.atan2(-(porta[0] - j[0]), porta[1] - j[1]))));
 			this.marcos.add(new Marco("acesso", j[0], j[1], alturaDaJuncao + 1, (float) Math.toDegrees(Math.atan2(-(porta[0] - j[0]), porta[1] - j[1]))));
@@ -100,8 +100,65 @@ public final class PlantaDaBase {
 		}
 	}
 
-	/** A planta do sítio: o acesso é o primeiro candidato que não passa perto de 'lotesAEvitar' ({x0, z0, x1, z1}). */
+	/**
+	 * O terreno do acampamento do bloqueio do acesso (17/10/2026): o chão da coluna como a planta vai deixar (o alvo, pelo chão cru da
+	 * leitura) e o lugar: fora do núcleo (a 4 dele), longe das rodovias (o talude delas), das cidades, dos trilhos e dos lotes a evitar (os
+	 * postos e as outras bases).
+	 */
+	private BloqueiosMilitares.Terreno terrenoDoAcesso(BloqueiosMilitares.Leitura ler, List<int[]> lotes) {
+		PlantaDaBase eu = this;
+		double longeDaRodovia = com.devilsden.ruinas.povoado.Povoados.Via.RODOVIA.borda + com.devilsden.ruinas.estrada.Estrada.TALUDE + 1;
+		double[] a = this.acesso;
+		int x0 = (int) Math.floor(Math.min(a[0], a[2])) - 40;
+		int z0 = (int) Math.floor(Math.min(a[1], a[3])) - 40;
+		int x1 = (int) Math.ceil(Math.max(a[0], a[2])) + 40;
+		int z1 = (int) Math.ceil(Math.max(a[1], a[3])) + 40;
+		List<com.devilsden.ruinas.povoado.Povoados.Trecho> rodovias = ler.rodoviasPerto(x0, z0, x1, z1, 16);
+		return new BloqueiosMilitares.Terreno() {
+			@Override
+			public int chao(int x, int z) {
+				return eu.alvo(x, z, ler.chao(x, z));
+			}
+
+			@Override
+			public boolean serve(int x, int z) {
+				double px = x + 0.5;
+				double pz = z + 0.5;
+				if (eu.sitio.distanciaAoNucleo(px, pz) < 4 || eu.distanciaAoAcesso(px, pz) < BloqueiosMilitares.BEIRA_DO_ACAMPAMENTO - 0.5) {
+					return false;
+				}
+				for (com.devilsden.ruinas.povoado.Povoados.Trecho o : rodovias) {
+					com.devilsden.ruinas.povoado.Povoados.Posicao pos = Povoados.posicao(o, px, pz);
+					if (pos != null && Math.abs(pos.lado()) < longeDaRodovia) {
+						return false;
+					}
+				}
+				for (int[] l : lotes) {
+					if (Industrias.distancia(l[0], l[1], l[2], l[3], px, pz) < 3) {
+						return false;
+					}
+				}
+				for (com.devilsden.ruinas.povoado.Povoados.Povoado o : ler.cidadesPerto(px, pz)) {
+					if (o.distancia(px, pz) < o.raio() + 30) {
+						return false;
+					}
+				}
+				return !ler.trilhoPerto(px, pz, 12);
+			}
+		};
+	}
+
+	/** A planta do sítio sem o acampamento do bloqueio do acesso (os testes de antes). */
 	public static PlantaDaBase de(Sitio s, Povoados povoados, List<int[]> lotesAEvitar, ToIntFunction<double[]> alturaDaJuncao) {
+		return de(s, povoados, lotesAEvitar, alturaDaJuncao, null);
+	}
+
+	/**
+	 * A planta do sítio: o acesso é o primeiro candidato que não passa perto de 'lotesAEvitar' ({x0, z0, x1, z1}); a leitura do mundo (o
+	 * chão cru, as rodovias, as cidades, os trilhos) dá o lugar do acampamento do bloqueio do acesso (null: sem acampamento).
+	 */
+	public static PlantaDaBase de(Sitio s, Povoados povoados, List<int[]> lotesAEvitar, ToIntFunction<double[]> alturaDaJuncao,
+			BloqueiosMilitares.Leitura ler) {
 		double[] escolhido = null;
 		for (double[] a : s.acessos()) {
 			boolean livre = true;
@@ -117,7 +174,7 @@ public final class PlantaDaBase {
 			}
 		}
 		int yj = escolhido == null ? s.altura() : alturaDaJuncao.applyAsInt(escolhido);
-		return new PlantaDaBase(s, escolhido, yj, povoados);
+		return new PlantaDaBase(s, escolhido, yj, povoados, lotesAEvitar, ler);
 	}
 
 	static boolean cruza(double[] a, int[] l, double folga) {

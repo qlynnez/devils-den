@@ -101,8 +101,24 @@ class PreviaDaBaseTest {
 			case SACOS_DE_AREIA -> 0xB09A6A;
 			case HOLOFOTE -> 0xE0E040;
 			case BARREIRA -> 0xC8C4BC;
+			// o acampamento (17/10/2026); a lona pela cor do extra (corDe)
+			case LONA -> 0x56603A;
+			case VARA -> 0x8A7458;
+			case CATRE -> 0x4E5A34;
+			case MESA_DOBRAVEL -> 0x7A7058;
+			case GALOES -> 0x46502E;
+			case CAIXA_MILITAR -> 0x5A6236;
+			case VARAL -> 0xB8A880;
+			case LIXO_DE_ACAMPAMENTO -> 0x8A6A4A;
+			case PALLET -> 0x9A7A50;
+			case PNEUS -> 0x222222;
 			default -> 0xFF00FF;
 		};
+	}
+
+	/** A cor do material com o extra (a lona verde ou areia). */
+	static int corDe(Material m, int extra) {
+		return m == Material.LONA && (extra & 1) == 1 ? 0xA89470 : cor(m);
 	}
 
 	static int escurecer(int cor, double f) {
@@ -191,7 +207,7 @@ class PreviaDaBaseTest {
 							Material m = Obra.material(col[i + 1]);
 							if (m.solido()) {
 								y = c.y0() + col[i];
-								cor = cor(m);
+								cor = corDe(m, Obra.extra(col[i + 1]));
 							}
 						}
 					}
@@ -215,6 +231,37 @@ class PreviaDaBaseTest {
 	}
 
 	static void pecasEVeiculos(BufferedImage img, int x0, int z0, int px, BloqueiosMilitares.Bloqueio b) {
+		// o acampamento ao lado da via (17/10/2026): o topo de cada coluna da obra dele, sombreado pela altura
+		for (Colocada a : b.acampamentos()) {
+			int[] r = a.retangulo();
+			for (int x = r[0]; x <= r[2]; x++) {
+				for (int z = r[1]; z <= r[3]; z++) {
+					int[] uv = a.local(x, z);
+					short[] col = a.obra().coluna(uv[0], uv[1]);
+					int cor = 0x7A6E58;
+					int y = 0;
+					if (col != null) {
+						for (int i = 0; i < col.length; i += 2) {
+							Material m = Obra.material(col[i + 1]);
+							if (m.solido()) {
+								y = col[i];
+								cor = corDe(m, Obra.extra(col[i + 1]));
+							}
+						}
+					}
+					int k = escurecer(cor, 0.85 + 0.12 * y);
+					for (int dx = 0; dx < px; dx++) {
+						for (int dz = 0; dz < px; dz++) {
+							int ix = px * (x - x0) + dx;
+							int iz = px * (z - z0) + dz;
+							if (ix >= 0 && iz >= 0 && ix < img.getWidth() && iz < img.getHeight()) {
+								img.setRGB(ix, iz, k);
+							}
+						}
+					}
+				}
+			}
+		}
 		for (BloqueiosMilitares.Peca q : b.pecas()) {
 			for (int dx = 0; dx < px; dx++) {
 				for (int dz = 0; dz < px; dz++) {
