@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""O BLINDADO LEVE (M4A4, 15/10/2026; o plano dos militares, 1.2, "o caminhão-tanque/blindado leve, se couber"; proposta do
+agente): o transporte de tropa 6x6 sobre rodas, 112 x 42 x 35 px (7,0 x 2,6 x 2,2 m; a torre sobe a 2,7 m).
+
+- o CASCO: o de baixo, estreito, entre as rodas; o de cima, largo, por cima delas (as abas), com os lados de chapa; a FRENTE em
+  degraus (a rampa de blindagem que sobe até o teto: o "glacis") com os faróis e as fendas de visão do motorista; o TETO com as
+  escotilhas fechadas; atrás, a RAMPA de embarque (o porta_malas, presa embaixo: cai para trás);
+- as seis RODAS grandes (raio 9), de tração;
+- os ACESSÓRIOS (o lugar sorteia: Pinturas.militar): a TORRE ("torre": o anel, a torre baixa e o cano da metralhadora pesada,
+  sem nada atirando); a REDE de camuflagem rasgada jogada no teto ("rede"); as CAIXAS de ferramenta nas abas ("caixas"); o
+  NÚMERO PINTADO ("numero_a" nos lados, "numero_b" na frente);
+- AMASSA só nos LADOS (as chapas grossas da frente e de trás não mostram a batida): leve, pesada na frente e atrás, raspada.
+
+A camuflagem e a pintura lisa: _militar.camuflagem. Nada escrito, nenhuma insígnia.
+"""
+import os
+import sys
+
+_AQUI = os.path.dirname(os.path.abspath(__file__))
+for _p in (_AQUI, os.path.dirname(_AQUI)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import gera_carros as gc  # noqa: E402
+import _militar as mil  # noqa: E402
+
+EIXOS = [-36, -8, 30]
+RAIO = 9
+X_RODA = 17
+Z0, Z1 = -56, 56            # as pontas do casco
+MEIO = 21                   # a meia largura do casco de cima
+BAIXO = 13                  # a meia largura do casco de baixo
+Y_ABA = 19                  # o fundo das abas (em cima das rodas)
+Y_TETO = 34
+Z_GLACIS = -42              # onde a frente em degraus acaba e o casco começa
+# os degraus da frente (o glacis): (y0, y1, a frente do degrau)
+DEGRAUS = ((8, 14, -56), (14, 19, -55), (19, 23, -53), (23, 27, -50), (27, 31, -47), (31, Y_TETO, -44))
+
+META = {
+    "tipo": "BLINDADO",
+    "categoria": "MILITAR",
+    "comprimento": 112,
+    "largura": 42,
+    "eixoFrente": EIXOS[0],
+    "eixoTras": EIXOS[-1],
+    "raio": RAIO,
+    "abertura": -1.5,
+    "tampaDeLado": False,
+    # só a rampa de trás abre (as escotilhas ficam fechadas)
+    "portas": 4,
+    "massa": 18.0,
+    "amassa": True,
+    "fundoSemRodas": 6,
+    "extras": {"torre": 0.6, "rede": 0.3, "caixas": 0.45, "numero_a": 0.35, "numero_b": 0.25},
+    "cores": [[mil.OLIVA, 60], [mil.AREIA, 25], [mil.CINZA, 15]],
+    "notas": "",
+}
+
+
+def torre(m):
+    """A torre baixa: o anel, o corpo, o mantelete e o cano da metralhadora pesada (para a frente); a escotilha em cima."""
+    g = "extra_torre"
+    m.grupo(g, (0, 0, 0))
+    m.cubo("torre_anel", (-9, Y_TETO + 1, -12), (9, Y_TETO + 2, 6), "aco_escuro", grupo=g)
+    m.cubo("torre_corpo", (-8, Y_TETO + 2, -11), (8, Y_TETO + 8, 5), "pintura", faces={"b": "chassi"}, grupo=g)
+    m.cubo("torre_escotilha", (-4, Y_TETO + 8, -4), (4, Y_TETO + 9, 3), "pintura", grupo=g)
+    m.cubo("torre_mantelete", (-3, Y_TETO + 3, -14), (3, Y_TETO + 7, -11), "pintura", grupo=g)
+    m.cubo("torre_cano", (-1, Y_TETO + 4, -38), (1, Y_TETO + 6, -14), "aco_escuro", grupo=g)
+    m.cubo("torre_boca", (-1.5, Y_TETO + 3.5, -41), (1.5, Y_TETO + 6.5, -38), "aco_escuro", grupo=g)
+
+
+def rede(m):
+    """A rede de camuflagem rasgada, jogada no teto e caindo por um lado (a lona rasgada: os furos)."""
+    g = "extra_rede"
+    m.grupo(g, (0, 0, 0))
+    gc.seg(m, "rede_teto", (-MEIO + 2, Y_TETO + 1, 10), (MEIO - 3, Y_TETO + 2, 50), "lona_rasgada", grupo=g, passo=20)
+    gc.seg(m, "rede_lado", (MEIO + 0.5, Y_TETO - 9, 12), (MEIO + 1, Y_TETO + 1, 46), "lona_rasgada", grupo=g, passo=20)
+
+
+def caixas(m):
+    """As caixas de ferramenta em cima das abas, atrás (pintadas da cor do blindado)."""
+    g = "extra_caixas"
+    m.grupo(g, (0, 0, 0))
+    for ld, x0, x1 in (("e", -MEIO + 1, -MEIO + 6), ("d", MEIO - 6, MEIO - 1)):
+        m.cubo(f"caixa_{ld}", (x0, Y_TETO, 30), (x1, Y_TETO + 4, 44), "pintura", grupo=g)
+        m.cubo(f"caixa_tampa_{ld}", (x0, Y_TETO + 4, 30), (x1, Y_TETO + 5, 44), "aco_escuro", grupo=g)
+
+
+def numeros(m):
+    g = "extra_numero_a"
+    m.grupo(g, (0, 0, 0))
+    mil.numero(m, "numero_a_e", g, "o", -MEIO, ((22, 31), (6, 24)), "1162")
+    mil.numero(m, "numero_a_d", g, "l", MEIO, ((22, 31), (6, 24)), "1162")
+    g = "extra_numero_b"
+    m.grupo(g, (0, 0, 0))
+    mil.numero(m, "numero_b", g, "n", -56, ((-14, -2), (8.5, 13.5)), "27", mil.TINTA_AMARELA)
+
+
+def modelo():
+    m = gc.Modelo("blindado", lado=512)
+    m.abertura = META["abertura"]
+    m.amassa = META["amassa"]
+    m.pos_pintura = mil.camuflagem
+    # só os lados amassam (a chapa grossa da frente e de trás não mostra a batida)
+    m.permitidas = {"frente": ("normal",), "traseira": ("normal",), "teto": ("normal",)}
+
+    # ---------------------------------------------------------------- o casco de baixo (entre as rodas)
+    gc.seg(m, "casco_baixo", (-BAIXO, 6, Z_GLACIS), (BAIXO, Y_ABA, Z1 - 1), "pintura", faces={"b": "chassi"}, passo=26)
+    m.cubo("quilha", (-6, 4, -40), (6, 6, 40), "chassi")
+    # ---------------------------------------------------------------- a frente em degraus (o glacis)
+    for k, (y0, y1, zf) in enumerate(DEGRAUS):
+        meia = BAIXO + 2 if k == 0 else MEIO
+        m.cubo(f"glacis_{k}", (-meia, y0, zf), (meia, y1, Z_GLACIS), "pintura", faces={"s": "nada", "b": "chassi"})
+    for ld, x0 in (("e", -MEIO + 2), ("d", MEIO - 6)):
+        m.cubo(f"farol_{ld}", (x0, 20, -54), (x0 + 4, 22, -53), "aco_escuro", faces={"n": "farol"})
+    # as fendas de visão do motorista (o vidro grosso, escuro), no degrau de cima
+    for k, x0 in enumerate((-15, -9, -3)):
+        m.cubo(f"vidro_visor_{k}", (x0, 28, -47.5), (x0 + 4, 30, -47.5), "vidro")
+    # ---------------------------------------------------------------- o casco de cima: as abas, o miolo, os lados de chapa
+    # o miolo entre as abas (x ±13: o fundo dele não divide o plano com o das abas)
+    gc.seg(m, "miolo", (-BAIXO, Y_ABA, Z_GLACIS), (BAIXO, Y_TETO - 1, Z1 - 1), "chassi", faces={"c": "nada"}, passo=26)
+    for ld, x0, x1 in (("e", -MEIO, -BAIXO), ("d", BAIXO, MEIO)):
+        gc.seg(m, f"aba_{ld}", (x0, Y_ABA, Z_GLACIS), (x1, Y_ABA + 1, Z1 - 1), "pintura", faces={"c": "nada"}, passo=26)
+    for ld, x0, interno in (("e", -MEIO, "l"), ("d", MEIO - 1, "o")):
+        gc.seg(m, f"lado_{ld}", (x0, Y_ABA + 1, Z_GLACIS), (x0 + 1, Y_TETO, Z1 - 1), "pintura", faces={interno: "interior"}, passo=26,
+               zona=f"lado_{ld}")
+    gc.seg(m, "teto", (-MEIO + 1, Y_TETO - 1, Z_GLACIS), (MEIO - 1, Y_TETO, Z1 - 1), "pintura", faces={"b": "nada"}, passo=26)
+    # as escotilhas fechadas do teto (o motorista e a de trás) e o lugar da torre (a tampa redonda)
+    m.cubo("escotilha_motorista", (-16, Y_TETO, -40), (-8, Y_TETO + 1, -32), "pintura")
+    m.cubo("escotilha_tras", (4, Y_TETO, 20), (14, Y_TETO + 1, 30), "pintura")
+    m.cubo("tampa_da_torre", (-6, Y_TETO, -8), (6, Y_TETO + 1, 2), "aco_escuro")
+    # ---------------------------------------------------------------- atrás: a parede, a rampa (porta_malas), as lanternas
+    m.cubo("parede_tras", (-MEIO, 6, Z1 - 1), (MEIO, Y_TETO, Z1), "pintura", faces={"n": "interior"})
+    m.grupo("porta_malas", (0, 6, Z1 + 1))
+    m.cubo("rampa", (-11, 6, Z1), (11, 30, Z1 + 1), "pintura", faces={"n": "interior"}, grupo="porta_malas")
+    for ld, x0 in (("e", -MEIO + 2), ("d", MEIO - 5)):
+        m.cubo(f"lanterna_{ld}", (x0, 26, Z1), (x0 + 3, 29, Z1 + 1), "aco_escuro", faces={"s": "lanterna"})
+    # ---------------------------------------------------------------- os acessórios e as rodas
+    torre(m)
+    rede(m)
+    caixas(m)
+    numeros(m)
+    gc.grupos_vazios(m, "porta_esquerda", "porta_direita")
+    gc.rodas_eixos(m, X_RODA, EIXOS, raio=RAIO, largura=6)
+    # sem as caixas de roda (as rodas ficam por fora do casco de baixo, debaixo das abas)
+    m.cubos = [c for c in m.cubos if not c["nome"].startswith("caixa_de_roda_")]
+    for i, z in enumerate(EIXOS):
+        m.cubo(f"cubo_{i}e", (-BAIXO - 1, 7, z - 2), (-BAIXO, 11, z + 2), "aco_escuro")
+        m.cubo(f"cubo_{i}d", (BAIXO, 7, z - 2), (BAIXO + 1, 11, z + 2), "aco_escuro")
+    return m
+
+
+META["notas"] = (
+    "BLINDADO (M4A4): 112 x 42 px; o casco de baixo em ±13 (y 6..19), as abas e os lados de chapa em ±21 (y 19..34), a frente em "
+    "degraus de z -56 a -42, a rampa de trás (porta_malas, presa embaixo: pivô (0, 6, 57), xRot -1,5) e as rodas de raio 9 nos "
+    "eixos -36, -8 e 30. Abre só a rampa (portas 4). Amassa só os lados (m.permitidas). A torre (extra) sobe o alto a 43."
+)

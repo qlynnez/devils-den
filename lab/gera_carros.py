@@ -519,6 +519,42 @@ def cor_hex(texto):
     return np.array([int(texto[i:i + 2], 16) for i in (0, 2, 4)], float)
 
 
+# os ALGARISMOS do número pintado (os militares, M4A4): 3 x 5 px, de cima para baixo
+ALGARISMOS = {
+    "0": ("111", "101", "101", "101", "111"), "1": ("010", "110", "010", "010", "111"), "2": ("111", "001", "111", "100", "111"),
+    "3": ("111", "001", "111", "001", "111"), "4": ("101", "101", "111", "001", "001"), "5": ("111", "100", "111", "001", "111"),
+    "6": ("111", "100", "111", "101", "111"), "7": ("111", "001", "010", "010", "010"), "8": ("111", "101", "111", "101", "111"),
+    "9": ("111", "101", "111", "001", "111"), "-": ("000", "000", "111", "000", "000"),
+}
+
+
+# a parte do número que a tinta perdeu
+LASCADO = 0.07
+
+
+def numero(texto, w, h, rng):
+    """O alvo (h x w) do número pintado: os algarismos de 3 x 5 na maior escala inteira que cabe (1 px entre eles), no meio
+    da face; 12% dos pixels lascados (a tinta velha). Os militares (M4A4: "numero:RRGGBB:TEXTO")."""
+    alvo = np.zeros((h, w), bool)
+    n = len(texto)
+    if n == 0:
+        return alvo
+    s = max(1, min(h // 5, w // (4 * n - 1)))
+    largura, altura = s * (4 * n - 1), s * 5
+    x0, y0 = max(0, (w - largura) // 2), max(0, (h - altura) // 2)
+    for i, ch in enumerate(texto):
+        linhas = ALGARISMOS.get(ch)
+        if linhas is None:
+            continue
+        for ly, linha in enumerate(linhas):
+            for lx, bit in enumerate(linha):
+                if bit == "1":
+                    xa, ya = x0 + (4 * i + lx) * s, y0 + ly * s
+                    alvo[ya:ya + s, xa:xa + s] = True
+    alvo &= rng.random((h, w)) > LASCADO
+    return alvo
+
+
 def decalque(det, reg, pedido, rng):
     """Os decalques por cima da pintura, na camada dos detalhes (não tingem com a cor do carro): as faixas
     e os símbolos das viaturas e do ônibus. 'pedido' é "faixa:RRGGBB:de:ate" (as linhas da face, de cima),
@@ -572,6 +608,17 @@ def decalque(det, reg, pedido, rng):
         alvo = dist <= r * (0.55 + 0.45 * np.cos(5 * (ang + np.pi / 2)) ** 2)
     elif tipo == "listras":
         alvo = ((xx + yy) // 3) % 2 == 0
+    elif tipo == "numero":
+        # os militares (M4A4, 15/10/2026): o NÚMERO PINTADO ("numero:RRGGBB:TEXTO[:hv]"; o dono: sem palavra nem logo, número pode), em
+        # algarismos de 3 x 5 px na escala que cabe, no meio da face, com a tinta lascada (uns pixels faltando). Só os militares
+        # usam: os de antes não mudam
+        alvo = numero(partes[2], w, h, rng)
+        # a face de cima sai girada na caixa de UV de entidade (medido na prévia, 15/10/2026): "hv" desgira ("h" e "v": um eixo só)
+        giro = partes[3] if len(partes) > 3 else ""
+        if "h" in giro:
+            alvo = alvo[:, ::-1]
+        if "v" in giro:
+            alvo = alvo[::-1, :]
     # (o "batimento", a linha do batimento que a ambulância usava no lugar da cruz, saiu em 07/10/2026: o dono, "basta
     # colocar a cruz vermelha"; a ambulância usa "cruz:RRGGBB:lado")
     det[v0:v1, u0:u1, :3][alvo] = np.clip(cor + (rng.random((int(alvo.sum()), 3)) - 0.5) * 12, 0, 255).astype(np.uint8)
@@ -1207,8 +1254,8 @@ def main():
         base, det, ferr = m.texturas
         salvar(base, os.path.join(TEXTURAS, f"{nome}_pintura.png"))
         caminho2 = os.path.join(TEXTURAS, f"{nome}_pintura2.png")
-        if getattr(m, "aviao", False):
-            # os aviões (M4A2a): a pintura 2 em VARIANTES, <tipo>_pintura2_<k>.png (k de 1 em diante; a variante 0 é sem a
+        if getattr(m, "aviao", False) or getattr(m, "pintura2_variantes", None) is not None:
+            # os aviões (M4A2a) e a camuflagem dos militares (M4A4, 15/10/2026; lab/veiculos/_militar.py): a pintura 2 em VARIANTES, <tipo>_pintura2_<k>.png (k de 1 em diante; a variante 0 é sem a
             # passada), e o k vai nos bits 24 a 27 dos acessórios (TipoDeCarro.variantePintura2)
             variantes = getattr(m, "pintura2_variantes", [])
             for k, arr in enumerate(variantes, 1):

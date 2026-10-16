@@ -50,7 +50,8 @@ FORMAS = {
 # ⛑ 07/10/2026 — a FRENTE deles tambem nao amassava (na frente chata, a linha da batida quase nao aparece); o dono:
 # "seria interessante acrescentar detalhes como o para-choque caido, o vidro estourado ou o motor/radiador expostos".
 # Agora a frente tem as oito formas, sem recuo (FRENTE_RETA, frente_reta). O TipoDeCarro.formas do jogo diz o mesmo.
-FRENTE_RETA = ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro")
+# o caminhão militar (M4A4, 15/10/2026) tem a cabine avançada dos caminhões (lab/veiculos/_caminhao.py): a mesma frente reta
+FRENTE_RETA = ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro", "caminhao_militar")
 SO_LADOS = {"traseira": ("normal",), "teto": ("normal", "leve", "leve_b")}
 PERMITIDAS = {n: SO_LADOS for n in FRENTE_RETA}
 RECUO = {"leve": (1, 1, 1), "parede": (4, 4, 4), "quina_e": (6, 3, 1), "quina_d": (1, 3, 6), "poste": (2, 7, 2),

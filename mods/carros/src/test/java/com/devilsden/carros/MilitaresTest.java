@@ -1,0 +1,333 @@
+package com.devilsden.carros;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.SplittableRandom;
+
+import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+/**
+ * OS VEÍCULOS MILITARES (M4A4, 15/10/2026; o plano dos militares, 4: o "MilitaresTest"): a categoria fora da rua, as fichas contra os
+ * modelos (o helicóptero e o caça de caixas, dentro da régua dos 10 m; os de perfil, o CarrosTest), a pintura militar (as famílias de
+ * cor, a camuflagem, as regras dos acessórios), o Militares.montar (a mesma conta, o mesmo veículo; no chão, nem afundado nem no ar;
+ * o virado sem o que ficaria dentro do chão) e o avião de transporte (o turbo-hélice com a pintura militar, cada seção com o bloco do
+ * meio). As medidas saem impressas ("[medida]").
+ */
+class MilitaresTest {
+	private static final Path MODELOS = Path.of("src/main/resources/assets/devilsden_carros/models/carro");
+	private static final Path TEXTURAS = Path.of("src/main/resources/assets/devilsden_carros/textures/carro");
+	private static final double CHAO = 70;
+
+	@Test
+	void osMilitaresSaoDaCategoriaNovaENuncaAparecemNaRua() {
+		assertEquals(5, Militares.TIPOS.size(), "o jipe, o caminhão, o blindado, o helicóptero e o caça");
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			assertEquals(t.militar(), Militares.TIPOS.contains(t), t + ": a lista dos militares");
+		}
+		for (TipoDeCarro t : Militares.TIPOS) {
+			assertEquals(TipoDeCarro.Categoria.MILITAR, t.categoria, t + ": a categoria");
+			assertFalse(t.categoria.daRua(), t + ": fora da rua");
+			assertFalse(t.aviao(), t + ": não é seção de avião");
+			for (Mistura.Lugar l : Mistura.Lugar.values()) {
+				assertEquals(0, Mistura.peso(t, l), t + " em " + l);
+			}
+		}
+		// a categoria no fim (a ordem dos de antes não muda) e os tipos no fim do enum
+		TipoDeCarro.Categoria[] cs = TipoDeCarro.Categoria.values();
+		assertEquals(TipoDeCarro.Categoria.MILITAR, cs[cs.length - 1]);
+		TipoDeCarro[] todos = TipoDeCarro.values();
+		assertEquals(TipoDeCarro.CACA, todos[todos.length - 1]);
+		// o sorteio da rua nunca dá um militar
+		for (Mistura.Lugar l : Mistura.Lugar.values()) {
+			for (int i = 0; i <= 2000; i++) {
+				assertFalse(Mistura.sortear(l, i / 2000.0 * 0.999999).militar(), "o sorteio de " + l);
+			}
+		}
+		assertTrue(TipoDeCarro.HELICOPTERO.deCaixas() && TipoDeCarro.CACA.deCaixas(), "as aeronaves de caixas");
+		assertFalse(TipoDeCarro.JIPE.deCaixas() || TipoDeCarro.CAMINHAO_MILITAR.deCaixas() || TipoDeCarro.BLINDADO.deCaixas(), "os de terra de perfil");
+		assertEquals(11, TipoDeCarro.ALCANCE, "o alcance não mudou");
+		assertEquals(7, TipoDeCarro.ALCANCE_DA_RUA, "o alcance da rua não mudou");
+	}
+
+	private static JsonObject json(TipoDeCarro t) throws IOException {
+		return JsonParser.parseString(Files.readString(MODELOS.resolve(t.nome() + ".bbmodel"), StandardCharsets.UTF_8)).getAsJsonObject();
+	}
+
+	/** O grupo de cada elemento e os grupos de cima de cada grupo (pelo outliner). */
+	private static void grupos(JsonObject g, List<String> pais, Map<String, List<String>> doElemento) {
+		List<String> estes = new ArrayList<>(pais);
+		estes.add(g.get("name").getAsString());
+		for (JsonElement f : g.getAsJsonArray("children")) {
+			if (f.isJsonPrimitive()) {
+				doElemento.put(f.getAsString(), estes);
+			} else {
+				grupos(f.getAsJsonObject(), estes, doElemento);
+			}
+		}
+	}
+
+	private static float[] numeros(JsonObject o, String chave) {
+		float[] n = new float[3];
+		for (int i = 0; i < 3; i++) {
+			n[i] = o.getAsJsonArray(chave).get(i).getAsFloat();
+		}
+		return n;
+	}
+
+	@Test
+	void asAeronavesCabemNaReguaDos10mEAsFichasBatemComOsModelos() throws IOException {
+		for (TipoDeCarro t : List.of(TipoDeCarro.HELICOPTERO, TipoDeCarro.CACA)) {
+			assertTrue(t.raio > 0 && t.raio <= 160, t + ": o raio " + t.raio);
+			JsonObject j = json(t);
+			Map<String, List<String>> doElemento = new HashMap<>();
+			for (JsonElement g : j.getAsJsonArray("outliner")) {
+				grupos(g.getAsJsonObject(), List.of(), doElemento);
+			}
+			double maior = 0;
+			float minX = Float.MAX_VALUE;
+			float maxX = -Float.MAX_VALUE;
+			float minZ = Float.MAX_VALUE;
+			float maxZ = -Float.MAX_VALUE;
+			float minY = Float.MAX_VALUE;
+			Set<String> extras = new HashSet<>();
+			for (JsonElement e : j.getAsJsonArray("elements")) {
+				JsonObject el = e.getAsJsonObject();
+				float[] de = numeros(el, "from");
+				float[] ate = numeros(el, "to");
+				for (int i = 0; i < 8; i++) {
+					double x = (i & 1) == 0 ? de[0] : ate[0];
+					double y = (i & 2) == 0 ? de[1] : ate[1];
+					double z = (i & 4) == 0 ? de[2] : ate[2];
+					maior = Math.max(maior, Math.sqrt(x * x + y * y + z * z));
+				}
+				minY = Math.min(minY, de[1]);
+				boolean extra = false;
+				for (String g : doElemento.getOrDefault(el.get("uuid").getAsString(), List.of())) {
+					if (g.startsWith("extra_")) {
+						extra = true;
+						extras.add(g.substring(6));
+					}
+				}
+				if (!extra) {
+					minX = Math.min(minX, de[0]);
+					maxX = Math.max(maxX, ate[0]);
+					minZ = Math.min(minZ, de[2]);
+					maxZ = Math.max(maxZ, ate[2]);
+				}
+			}
+			assertTrue(maior <= t.raio + 1e-3, t + ": um canto a " + maior + " px da origem (o raio da ficha, " + t.raio + ")");
+			assertEquals(t.largura, Math.ceil(maxX - minX - 1e-6), 0.01, t + ": a largura");
+			assertEquals(t.comprimento, Math.ceil(maxZ - minZ - 1e-6), 0.01, t + ": o comprimento");
+			// a origem no chão: o pé mais baixo (os esquis; as rodas do trem do caça, que é um acessório) em y = 0
+			assertEquals(0, minY, 0.01, t + ": a origem no chão");
+			for (int i = 0; i < t.quantosExtras(); i++) {
+				assertTrue(extras.contains(t.extra(i)), t + ": o acessório " + t.extra(i) + " no modelo");
+			}
+			for (int[] k : t.caixasDoAviao()) {
+				for (int i = 0; i < 3; i++) {
+					assertTrue(k[i + 3] - k[i] >= 9, t + ": a caixa " + java.util.Arrays.toString(k) + " fina demais");
+				}
+				for (int i = 0; i < 8; i++) {
+					double x = k[(i & 1) == 0 ? 0 : 3];
+					double y = k[(i & 2) == 0 ? 1 : 4];
+					double z = k[(i & 4) == 0 ? 2 : 5];
+					assertTrue(Math.sqrt(x * x + y * y + z * z) <= t.raio + 1e-3, t + ": a caixa " + java.util.Arrays.toString(k) + " fora do raio");
+				}
+			}
+		}
+	}
+
+	@Test
+	void asCamuflagensTemOsPngsEOsNumerosSaoAcessorios() {
+		for (TipoDeCarro t : Militares.TIPOS) {
+			for (int k = 1; k <= Pinturas.CAMUFLAGENS; k++) {
+				assertTrue(Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2_" + k + ".png")), t + ": a camuflagem " + k);
+			}
+			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2_" + (Pinturas.CAMUFLAGENS + 1) + ".png")), t + ": uma variante a mais");
+			assertFalse(Files.exists(TEXTURAS.resolve(t.nome() + "_pintura2.png")), t + ": a pintura 2 única (a camuflagem é em variantes)");
+			assertTrue(t.bit("numero_a") != 0 && t.bit("numero_b") != 0, t + ": os números pintados");
+		}
+	}
+
+	/** A cor está perto de uma das cores militares (o tom: até 12% de poeira e ±4 por canal)? */
+	private static boolean corMilitar(int cor, int coluna) {
+		for (int[] f : Pinturas.MILITAR) {
+			for (int i = coluna == 0 ? 0 : 1; i < (coluna == 0 ? 1 : f.length); i++) {
+				int d = 0;
+				for (int s = 16; s >= 0; s -= 8) {
+					d = Math.max(d, Math.abs(((cor >> s) & 255) - ((f[i] >> s) & 255)));
+				}
+				if (d <= 26) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean tem(TipoDeCarro t, int extras, String nome) {
+		int b = t.bit(nome);
+		return b != 0 && (extras & b) != 0;
+	}
+
+	@Test
+	void aPinturaMilitarSegueAsRegras() {
+		Map<String, Integer> camuflagens = new HashMap<>();
+		for (TipoDeCarro t : Militares.TIPOS) {
+			int[] porVariante = new int[Pinturas.CAMUFLAGENS + 1];
+			Map<String, Integer> acessorios = new HashMap<>();
+			for (int i = 0; i < 3000; i++) {
+				long base = 1000 + i / 10;
+				Pinturas.Pintura p = Pinturas.militar(t, base, new SplittableRandom(i * 7919L + t.ordinal()));
+				int k = TipoDeCarro.variantePintura2(p.extras());
+				int e = p.extras() & ((1 << TipoDeCarro.BIT_DA_PINTURA2) - 1);
+				assertTrue(k >= 0 && k <= Pinturas.CAMUFLAGENS, t + ": a variante " + k);
+				porVariante[k]++;
+				assertTrue(corMilitar(p.cor(), 0), String.format(Locale.ROOT, "%s: a cor %06X não é militar", t, p.cor()));
+				if (k == 0) {
+					assertEquals(p.cor(), p.cor2(), t + ": a pintura lisa tem a cor 2 igual");
+				} else {
+					assertTrue(corMilitar(p.cor2(), 1), String.format(Locale.ROOT, "%s: a cor 2 %06X não é das manchas", t, p.cor2()));
+				}
+				for (String[] par : new String[][] {{"para_brisa", "para_brisa_dobrado"}, {"lona", "lona_rasgada"}, {"rotor", "rotor_torto"},
+					{"cauda", "cauda_partida"}, {"canopi", "canopi_aberto"}, {"rede", "caixas"}}) {
+					assertFalse(tem(t, e, par[0]) && tem(t, e, par[1]), t + ": " + par[0] + " e " + par[1] + " juntos");
+				}
+				assertFalse(tem(t, e, "capota") && !tem(t, e, "para_brisa"), t + ": a capota sem o para-brisa em pé");
+				assertFalse(tem(t, e, "tanque") && !tem(t, e, "trem"), t + ": o tanque sem o trem");
+				assertFalse(t == TipoDeCarro.HELICOPTERO && tem(t, e, "numero_b") && !tem(t, e, "cauda"), t + ": o número do cone sem a cauda");
+				int numeros = (tem(t, e, "numero_a") ? 1 : 0) + (tem(t, e, "numero_b") ? 1 : 0) + (tem(t, e, "numero_c") ? 1 : 0);
+				assertTrue(numeros <= 1, t + ": dois números");
+				for (int b = 0; b < t.quantosExtras(); b++) {
+					if ((e >> b & 1) != 0) {
+						acessorios.merge(t.extra(b), 1, Integer::sum);
+					}
+				}
+			}
+			for (int k = 0; k <= Pinturas.CAMUFLAGENS; k++) {
+				assertTrue(porVariante[k] > 300, t + ": a variante " + k + " quase nunca sai (" + porVariante[k] + ")");
+				camuflagens.merge(t + " k" + k, porVariante[k], Integer::sum);
+			}
+			System.out.println("[medida] " + t + ": as variantes " + java.util.Arrays.toString(porVariante) + ", os acessórios em 3000 " + acessorios);
+		}
+		// a mesma base dá quase sempre a mesma família de cor (os veículos dela combinam)
+		int iguais = 0;
+		int total = 0;
+		for (long base = 0; base < 200; base++) {
+			int a = Pinturas.militar(TipoDeCarro.JIPE, base, new SplittableRandom(base * 31)).cor();
+			int b = Pinturas.militar(TipoDeCarro.CAMINHAO_MILITAR, base, new SplittableRandom(base * 37 + 5)).cor();
+			iguais += Math.abs(((a >> 8) & 255) - ((b >> 8) & 255)) < 30 ? 1 : 0;
+			total++;
+		}
+		System.out.println("[medida] a mesma família de cor no jipe e no caminhão da mesma base: " + iguais + " de " + total);
+		assertTrue(iguais > total * 0.6, "a base escolhe a cor: " + iguais + " de " + total);
+	}
+
+	@Test
+	void oMontarDaSempreOMesmoVeiculoNoChaoSemAfundar() {
+		Map<String, Integer> contas = new HashMap<>();
+		for (TipoDeCarro t : Militares.TIPOS) {
+			SplittableRandom r = new SplittableRandom(t.ordinal() * 101L);
+			for (int i = 0; i < 240; i++) {
+				int grau = i % 3;
+				float rumo = (float) (r.nextDouble() * 360);
+				double x = 100 + r.nextDouble();
+				double z = 200 + r.nextDouble();
+				long semente = r.nextLong();
+				Carro c = Militares.montar(t, x, z, CHAO, rumo, grau, 77, semente);
+				assertEquals(c, Militares.montar(t, x, z, CHAO, rumo, grau, 77, semente), t + ": a mesma conta");
+				assertTrue(Pegada.temMeio(c), t + ": sem o bloco do meio (" + c + ")");
+				int baixo = Integer.MAX_VALUE;
+				for (Pegada.Celula cel : Pegada.celulas(c)) {
+					baixo = Math.min(baixo, cel.y());
+				}
+				assertEquals((int) CHAO, baixo, t + " grau " + grau + " rolagem " + c.rolagem() + ": a célula mais baixa (no chão, nem afundada nem no ar)");
+				// o ponto mais baixo do volume encosta no chão
+				Postura.Matriz m = Postura.matriz(c);
+				double fundo = Double.MAX_VALUE;
+				for (double[] k : t.caixas(c.rodas(), c.amassado(), c.extras())) {
+					for (int q = 0; q < 8; q++) {
+						double[] w = m.noMundo(k[(q & 1) == 0 ? 0 : 3], k[(q & 2) == 0 ? 1 : 4], k[(q & 4) == 0 ? 2 : 5]);
+						fundo = Math.min(fundo, w[1]);
+					}
+				}
+				assertEquals(0, fundo, 1e-6, t + " grau " + grau + " rolagem " + c.rolagem() + ": o fundo encosta no chão");
+				boolean virado = Math.abs(c.rolagem()) >= 20;
+				if (virado) {
+					contas.merge(t + " virado", 1, Integer::sum);
+					assertEquals(Militares.DESTRUIDO, grau, t + ": só o destruído vira");
+					assertFalse(tem(t, c.extras(), "rotor") || tem(t, c.extras(), "rotor_torto"), t + ": deitado com o rotor");
+					assertEquals(0, c.extras() & t.extrasDoTeto, t + ": virado com o do teto");
+				}
+				assertFalse(t == TipoDeCarro.CACA && Math.abs(c.rolagem()) > 0, "o caça não vira (fica de barriga)");
+				if (t == TipoDeCarro.CACA && grau == Militares.DESTRUIDO) {
+					assertFalse(tem(t, c.extras(), "trem"), "o caça destruído fica de barriga");
+				}
+				contas.merge(t + " sem rodas", c.rodas() == 2 ? 1 : 0, Integer::sum);
+				contas.merge(t + " amassado", Amassado.algum(c.amassado()) ? 1 : 0, Integer::sum);
+			}
+		}
+		System.out.println("[medida] o montar em 240 de cada (80 por grau): " + new java.util.TreeMap<>(contas));
+		assertTrue(contas.getOrDefault("JIPE virado", 0) > 5, "o jipe destruído vira às vezes");
+		assertTrue(contas.getOrDefault("HELICOPTERO virado", 0) > 5, "o helicóptero destruído deita às vezes");
+		assertTrue(contas.getOrDefault("JIPE amassado", 0) > 20, "o jipe amassa");
+		assertEquals(0, contas.getOrDefault("CACA amassado", 0), "o caça não amassa");
+	}
+
+	@Test
+	void naoEhTipoMilitarNaoMonta() {
+		boolean erro = false;
+		try {
+			Militares.montar(TipoDeCarro.HATCH, 0, 0, 0, 0, 0, 0, 0);
+		} catch (IllegalArgumentException e) {
+			erro = true;
+		}
+		assertTrue(erro, "o montar recusa o hatch");
+	}
+
+	@Test
+	void oAviaoDeTransporteEhOTurboeliceComAPinturaMilitar() {
+		for (int n = 1; n <= 2; n++) {
+			for (int s = 0; s < 6; s++) {
+				Militares.Transporte tr = Militares.transporte(n, 300.5, 400.5, CHAO, s * 60, s % 2, 55 + s, 9000 + s);
+				Militares.Transporte deNovo = Militares.transporte(n, 300.5, 400.5, CHAO, s * 60, s % 2, 55 + s, 9000 + s);
+				assertEquals(tr.secoes(), deNovo.secoes(), "a mesma conta");
+				assertFalse(tr.secoes().isEmpty());
+				int cor = tr.secoes().get(0).cor();
+				assertTrue(corMilitar(cor, 0), String.format(Locale.ROOT, "o transporte na cor %06X", cor));
+				int baixo = Integer.MAX_VALUE;
+				for (int i = 0; i < tr.secoes().size(); i++) {
+					Carro c = tr.secoes().get(i);
+					assertTrue(c.tipo().name().startsWith("AVIAO_TR_"), "uma seção do turbo-hélice: " + c.tipo());
+					assertEquals(cor, c.cor(), c.tipo() + ": a mesma cor em todo o avião");
+					assertEquals(cor, c.cor2(), c.tipo() + ": sem a faixa da companhia");
+					assertEquals(0, TipoDeCarro.variantePintura2(c.extras()), c.tipo() + ": a pintura 2 desligada");
+					boolean meio = false;
+					for (long k : tr.donos().get(i)) {
+						meio |= net.minecraft.core.BlockPos.getX(k) == c.mestreX() && net.minecraft.core.BlockPos.getZ(k) == c.mestreZ();
+						baixo = Math.min(baixo, net.minecraft.core.BlockPos.getY(k));
+					}
+					assertTrue(meio || tr.donos().get(i).isEmpty(), c.tipo() + ": a seção sem a coluna do meio entre as células dela");
+				}
+				assertEquals((int) CHAO, baixo, "o transporte no chão (as rodas)");
+			}
+		}
+	}
+}

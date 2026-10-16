@@ -301,6 +301,112 @@ public final class Pinturas {
 	}
 
 	/**
+	 * OS MILITARES (M4A4, 15/10/2026; o plano dos militares, 1.2: o verde-oliva, o areia e o cinza, desbotados; a camuflagem; o número
+	 * pintado; nenhuma insígnia). Cada FAMÍLIA de cor: {a cor 1, os tons da cor 2 da camuflagem}. Proposta do agente.
+	 */
+	static final int[][] MILITAR = {
+		{0x56603A, 0x3E3826, 0x34402A, 0x6E6444}, // o verde-oliva: as manchas marrom-escuras, verde-escuras ou terra
+		{0xA89A72, 0x7A6446, 0x8C7A52, 0x5E5640}, // o areia: as manchas marrons ou cáqui
+		{0x6C7072, 0x4A4E50, 0x8A8E8C, 0x3C4044}, // o cinza: as manchas grafite ou cinza-claro
+		{0x707C86, 0x4E5862, 0x8E989E, 0x5A6066}, // o cinza-azulado das aeronaves
+	};
+	/** As famílias de cor de cada jeito (pesos: o oliva, o areia, o cinza, o cinza-azulado): os de terra e as aeronaves. */
+	private static final int[] FAMILIAS_DE_TERRA = {60, 25, 15, 0};
+	private static final int[] FAMILIAS_DO_AR = {25, 5, 20, 50};
+	/** As variantes da camuflagem (a pintura 2: lab/veiculos/_militar.py): 0 a lisa, 1 as manchas grandes, 2 as miúdas. */
+	public static final int CAMUFLAGENS = 2;
+	/** A chance de o veículo seguir o esquema da base (a cor e a camuflagem dela); os outros vieram de outra unidade. */
+	static final double DA_BASE = 0.8;
+
+	/**
+	 * A pintura de um veículo militar (M4A4). 'base': a semente da base (ou do bloqueio): ela escolhe a família de cor e a camuflagem,
+	 * e 80% dos veículos dela as seguem; q: o sorteio próprio do veículo. A cor 2 é a das manchas (na pintura lisa, a mesma cor 1: a
+	 * passada não sai). Os acessórios pela ficha e pelas regras (no máximo um de cada par: o para-brisa em pé ou dobrado, a lona inteira
+	 * ou rasgada, o rotor inteiro ou torto, a cauda inteira ou partida, o canopi fechado ou aberto; a capota só com o para-brisa em pé;
+	 * o tanque do caça só com o trem; o número do cone do helicóptero só com a cauda inteira; no máximo um número; a rede e as caixas do
+	 * blindado, uma ou outra). A variante da camuflagem vai nos bits 24 a 27 dos acessórios (TipoDeCarro.comVariantePintura2).
+	 */
+	public static Pintura militar(TipoDeCarro t, long base, SplittableRandom q) {
+		boolean doAr = t == TipoDeCarro.HELICOPTERO || t == TipoDeCarro.CACA;
+		int[] pesos = doAr ? FAMILIAS_DO_AR : FAMILIAS_DE_TERRA;
+		double uBase = daCidade(base, 0xA4_0001L + (doAr ? 1 : 0));
+		int familia = indiceDoPeso(pesos, uBase);
+		int camuflagem = (int) Math.min(CAMUFLAGENS, daCidade(base, 0xA4_0002L) * 2.6);
+		if (q.nextDouble() >= DA_BASE) {
+			familia = indiceDoPeso(pesos, q.nextDouble());
+			camuflagem = q.nextInt(CAMUFLAGENS + 1);
+		}
+		int[] f = MILITAR[familia];
+		int cor = tom(f[0], q);
+		int cor2 = camuflagem == 0 ? cor : tom(f[1 + q.nextInt(f.length - 1)], q);
+		int extras = 0;
+		for (int i = 0; i < t.quantosExtras(); i++) {
+			if (q.nextDouble() < t.chance(i)) {
+				extras |= 1 << i;
+			}
+		}
+		extras = coerenteMilitar(t, extras, q);
+		return new Pintura(cor, cor2, TipoDeCarro.comVariantePintura2(extras, camuflagem));
+	}
+
+	/** As regras dos acessórios militares (os pares que não andam juntos, o que depende do outro, um número só). */
+	static int coerenteMilitar(TipoDeCarro t, int extras, SplittableRandom q) {
+		extras = umDoPar(t, extras, "para_brisa", "para_brisa_dobrado");
+		extras = umDoPar(t, extras, "lona", "lona_rasgada");
+		extras = umDoPar(t, extras, "rotor", "rotor_torto");
+		extras = umDoPar(t, extras, "cauda", "cauda_partida");
+		extras = umDoPar(t, extras, "canopi", "canopi_aberto");
+		extras = umDoPar(t, extras, "rede", "caixas");
+		if ((extras & t.bit("para_brisa")) == 0) {
+			extras &= ~t.bit("capota");
+		}
+		if ((extras & t.bit("trem")) == 0) {
+			extras &= ~t.bit("tanque");
+		}
+		if (t == TipoDeCarro.HELICOPTERO && (extras & t.bit("cauda")) == 0) {
+			// o número do cone da cauda: só com a cauda inteira
+			extras &= ~t.bit("numero_b");
+		}
+		if ((extras & t.bit("para_brisa_dobrado")) != 0) {
+			extras &= ~t.bit("numero_c");
+		}
+		// no máximo um número (o primeiro que ficou: a ordem alfabética dos acessórios)
+		boolean achou = false;
+		for (String n : new String[] {"numero_a", "numero_b", "numero_c"}) {
+			int b = t.bit(n);
+			if ((extras & b) != 0) {
+				if (achou) {
+					extras &= ~b;
+				}
+				achou = true;
+			}
+		}
+		return extras;
+	}
+
+	/** Dos dois acessórios do par, no máximo um (o primeiro, se os dois saíram). */
+	private static int umDoPar(TipoDeCarro t, int extras, String um, String outro) {
+		int a = t.bit(um);
+		int b = t.bit(outro);
+		return a != 0 && b != 0 && (extras & a) != 0 ? extras & ~b : extras;
+	}
+
+	private static int indiceDoPeso(int[] pesos, double u) {
+		int total = 0;
+		for (int p : pesos) {
+			total += p;
+		}
+		double alvo = u * total;
+		for (int i = 0; i < pesos.length; i++) {
+			alvo -= pesos[i];
+			if (alvo < 0) {
+				return i;
+			}
+		}
+		return 0;
+	}
+
+	/**
 	 * Uma cor comum, num tom: os pesos da Frota.PALETA, com o branco multiplicado por 'branco' (os veículos de
 	 * trabalho) e o vermelho e o azul por 'vivos' (a moto).
 	 */

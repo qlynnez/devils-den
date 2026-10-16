@@ -51,8 +51,8 @@ class CarrosTest {
 	void oCarroOcupaOsBlocosDeleComACabineMaisAlta() {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
 			// a seção de avião (M4A2a; a crítica do M4A2, 1): a colisão nas caixas explícitas e sem o assento, com a origem no meio
-			// da seção (não no chão): o AvioesBaseTest confere o equivalente
-			if (tipo.aviao()) {
+			// da seção (não no chão): o AvioesBaseTest confere o equivalente; o helicóptero e o caça (M4A4), de caixas, o MilitaresTest
+			if (tipo.deCaixas()) {
 				continue;
 			}
 			for (float rumo : new float[] {0, 90, 180, 270, 37}) {
@@ -396,7 +396,7 @@ class CarrosTest {
 	void asMedidasBatemComOsModelosDoBlockbench() throws IOException {
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
 			// a seção de avião (M4A2a): as placas giradas, a meia escala e sem os grupos do carro; o AvioesBaseTest confere
-			if (tipo.aviao()) {
+			if (tipo.deCaixas()) {
 				continue;
 			}
 			JsonObject json = modelo(tipo);
@@ -448,7 +448,7 @@ class CarrosTest {
 		// que o tipo diz
 		for (TipoDeCarro tipo : TipoDeCarro.values()) {
 			// a seção de avião (M4A2a): as formas pelo papel (AmassadoDoAviao, o FORMAS_AVIAO); o AvioesBaseTest confere
-			if (tipo.aviao()) {
+			if (tipo.deCaixas()) {
 				continue;
 			}
 			JsonObject json = modelo(tipo);

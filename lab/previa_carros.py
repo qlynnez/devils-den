@@ -16,7 +16,7 @@ dobram as duas folhas da porta para dentro (pose_das_portas).
                                      [--rodas 0|1|2] [--aberta esquerda|direita|malas] [--extras todos|nenhum|a,b]
                                      [--amassado frente=2,teto=1] [--saida ARQ.png] [--escala N]
                                      [--folha trem] [--trilho] [--hatch] [--truques G0,G1] [--soltos 0,1]
-                                     [--corrida F] [--garfo PX] [--lanca GRAUS]
+                                     [--corrida F] [--garfo PX] [--lanca GRAUS] [--camuflagem K]
 
 A FOLHA DOS TRENS (M4A1b, --folha trem): o lado, o 3/4 (de cima, pela frente e pela esquerda) e de cima. Com --trilho, os
 veículos de trilho (os que têm "truque_0" ou o META "passo") ficam em cima de um pedaço da via de 3 blocos (o lastro, os
@@ -599,7 +599,13 @@ def main():
     pose["rotacoes"].update(pose_das_portas(m, meta, aberta))
     esconder_formas(m, pose, formas, pedidos)
     mecanismo(m, meta, pose, aberta)
-    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, getattr(m, "pintura2", None), cor2, getattr(m, "ferrugem_destroco", None),
+    pintura2 = getattr(m, "pintura2", None)
+    camuflagem = int(arg("camuflagem", "0"))
+    if getattr(m, "pintura2_variantes", None) is not None and not getattr(m, "aviao", False):
+        # os militares (M4A4): a camuflagem é a variante k da pintura 2 (--camuflagem K; 0, a pintura lisa)
+        vs = m.pintura2_variantes
+        pintura2 = vs[camuflagem - 1] if 0 < camuflagem <= len(vs) else None
+    textura = textura_composta(base, det, ferr, cor, vidro, ferrugem, pintura2, cor2, getattr(m, "ferrugem_destroco", None),
                                getattr(m, "ferrugem_queimado", None))
     polis = montar(m, pose)
     titulo = (f"{nome}: cor {cor_hex}, vidro {vidro}, ferrugem {ferrugem}, rodas {rodas}, aberta {aberta or '-'}"

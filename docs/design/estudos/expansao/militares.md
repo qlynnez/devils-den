@@ -11,6 +11,21 @@ M4A4. Tudo o mais aqui é **proposta do agente**. Caminhos: `R/` `mods/ruinas/sr
 Depende do M4A3 (o `Bloqueios.java` e o `NoBloqueio.java` ganham a variante militar). Os modelos dos veículos (a trilha B do [[LEIA]])
 podem ser adiantados durante o M4A3.
 
+**Situação (15/10/2026): os VEÍCULOS feitos** (a trilha B; [[../../../arquitetura/09-os-carros]], "Os veículos militares"). O que
+mudou em relação ao plano abaixo, na execução:
+- o **blindado leve** entrou (o BLINDADO, o 6x6 de transporte de tropa com a torre como acessório: o "se couber" da tarefa); o
+  caminhão-tanque militar ficou de fora;
+- o **helicóptero** coube numa peça só (o rotor de 14 m: o canto mais longe a 141 px, abaixo dos 160 da régua), sem precisar das duas
+  seções; o rotor e a cauda são acessórios (inteiro, torto ou sem; inteira ou partida);
+- o helicóptero e o caça têm a colisão nas caixas explícitas, mas com a **origem no chão** e a Postura assentando (não são seções de
+  avião): `TipoDeCarro.deCaixas`;
+- a **camuflagem** é a pintura 2 em variantes (duas manchas e a lisa), tirada de um ruído no espaço do veículo
+  (`lab/veiculos/_militar.py`), não um material novo do `gera_carros.py`; o **número pintado** é um acessório (dois ou três por tipo);
+- a API é a `Militares` (`montar`, `colocar`, `colocarInteiro`, `transporte`), e não o `NaBase.java` do plano: a base da etapa
+  seguinte chama o `montar` com a semente dela (a família de cor e a camuflagem saem dela) e o `colocar` no gancho de cada chunk;
+- a vitrine é a `/dd militar vitrine` com o `/dd militar ir` (o roteiro `mods/dev/roteiros/m4a4-militares.txt`, só a vitrine).
+Falta: as bases, os bloqueios das rodovias, o loot militar e as fotos no jogo.
+
 ## 1. O que entra no mundo
 
 ### 1.1 A base militar (um sítio fora da metrópole)

@@ -284,6 +284,24 @@ def java_aviao(f):
     return "\t" + "\n\t\t\t".join(linhas)
 
 
+def java_militar_de_caixas(f):
+    """A ficha de um militar de CAIXAS explícitas (M4A4, 15/10/2026: o helicóptero e o caça): a conta da seção de avião
+    (ficha_aviao: o comprimento e a largura da geometria normal, as caixas com a grossura mínima de 9 px, o RAIO), mas na
+    Categoria.MILITAR, com a origem no chão (a Postura assenta), as portas, a corrida e os acessórios do META."""
+    meta = f["meta"]
+    linhas = [f"{meta['tipo']}(new Ficha(Categoria.MILITAR, {f['comprimento']}, {f['largura']}).abertura({meta.get('abertura', 0.0)}F)"
+              f".eixos({meta.get('eixoFrente', 0)}, {meta.get('eixoTras', 0)}).massa({meta['massa']}F)"
+              f".portas({meta.get('portas', 0)}){'.corre(%d)' % meta['corre'] if meta.get('corre') else ''}.semRodas(0).afunda(0)"]
+    linhas.append(".formas(" + ", ".join(f"0b{x:b}" for x in f["formas"]) + ")")
+    if f["nomes"]:
+        nomes = ", ".join(f'"{n}"' for n in f["nomes"])
+        chances = ", ".join(f"{c:g}" for c in f["chances"])
+        linhas.append(f".extras(new String[] {{{nomes}}}, new double[] {{{chances}}})")
+    caixas = ", ".join("{" + ", ".join(str(v) for v in k) + "}" for k in f["caixas"])
+    linhas.append(f".raio({f['raio']}).caixas(new int[][] {{{caixas}}})),")
+    return "\t" + "\n\t\t\t".join(linhas)
+
+
 def _n(v):
     return f"{v:.4f}".rstrip("0").rstrip(".") if abs(v - round(v)) > 1e-9 else str(int(round(v)))
 
@@ -330,6 +348,13 @@ if __name__ == "__main__":
         sys.exit(0)
     pedidos = [a for a in sys.argv[1:] if not a.startswith("--")] or list(g.TIPOS)
     for nome in pedidos:
+        if g.METAS.get(nome, {}).get("caixas"):
+            # os militares de caixas explícitas (M4A4: o helicóptero, o caça)
+            m = g.gerar(nome)
+            f = ficha_aviao(nome, m, dict(g.METAS[nome]))
+            print(java_militar_de_caixas(f))
+            print(f"\t// {nome}: {len(m.cubos)} cubos, textura {m.lado}x{m.altura_textura}, raio {f['raio']} px")
+            continue
         if g.METAS.get(nome, {}).get("categoria") == "AVIAO":
             m = g.gerar(nome)
             f = ficha_aviao(nome, m, dict(g.METAS[nome]))

@@ -383,6 +383,45 @@ public enum TipoDeCarro {
 	PECA_ESCOMBRO(new Ficha(Categoria.PECA, 64, 40).abertura(0.0F).eixos(0, 0).massa(0.4F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-32, 2, 9}, {2, 32, 11}})),
+	// --- M4A4 (15/10/2026): os VEÍCULOS MILITARES (Categoria.MILITAR, fora da rua: nenhum aparece no trânsito comum; quem os põe é o
+	// Militares, para a base e o bloqueio das etapas seguintes). Os modelos em lab/veiculos/jipe.py, caminhao_militar.py, blindado.py,
+	// helicoptero.py e caca.py (a camuflagem e o número pintado: _militar.py); as fichas, do lab/tipos_java.py. O helicóptero e o caça
+	// têm a colisão nas CAIXAS explícitas (como as seções de avião, mas com a origem no chão e a Postura assentando), dentro da régua
+	// dos 10 m (o raio). O avião de transporte não tem tipo: é a família do turbo-hélice regional com a pintura militar (Militares) ---
+	JIPE(new Ficha(Categoria.MILITAR, 66, 30)
+			.abertura(0.0F)
+			.eixos(-22, 19).massa(1.5F)
+			.portas(3)
+			.afunda(0)
+			.formas(0b11111111, 0b1, 0b1, 0b1111111, 0b1111111)
+			.extras(new String[] {"capota", "galoes", "numero_a", "numero_b", "numero_c", "para_brisa", "para_brisa_dobrado", "santo_antonio"}, new double[] {0.45, 0.35, 0.3, 0.25, 0.2, 0.75, 0.15, 0.8}, 0, 4, 5, 6, 7)
+			.perfil(new int[][] {{-34, -32, 9}, {-32, -12, 17}, {-12, -11, 15}, {-11, -10, 18}, {-10, -2, 15}, {-2, 31, 17}, {31, 32, 12}, {-15, 29, 27, 0}, {28, 32, 19, 1}, {-29, -18, 18, 4}, {-15, -14, 26, 5}, {-24, -15, 18, 6}, {4, 5, 26, 7}})),
+	CAMINHAO_MILITAR(new Ficha(Categoria.MILITAR, 128, 40)
+			.abertura(-1.5F)
+			.eixos(-50, 42).massa(10.0F)
+			.semRodas(5)
+			.afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {12, 25}})
+			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"espelhos", "lona", "lona_rasgada", "numero_a", "numero_b", "quebra_sol"}, new double[] {0.7, 0.6, 0.25, 0.35, 0.3, 0.3})
+			.perfil(new int[][] {{-64, -63, 11}, {-63, -62, 26}, {-62, -36, 46}, {-36, -34, 16}, {-34, -31, 31}, {-31, -30, 46}, {-30, -8, 31}, {-8, -7, 46}, {-7, 15, 31}, {15, 16, 46}, {16, 38, 31}, {38, 39, 46}, {39, 60, 31}, {60, 61, 46}, {61, 63, 31}, {63, 64, 29}, {-35, 64, 48, 1}, {-35, 64, 48, 2}, {-64, -62, 45, 5}})),
+	BLINDADO(new Ficha(Categoria.MILITAR, 113, 42)
+			.abertura(-1.5F)
+			.eixos(-36, 30).massa(18.0F)
+			.portas(4)
+			.semRodas(6)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1111111, 0b1111111)
+			.extras(new String[] {"caixas", "numero_a", "numero_b", "rede", "torre"}, new double[] {0.45, 0.35, 0.25, 0.3, 0.6}, 0, 4)
+			.perfil(new int[][] {{-56, -55, 14}, {-55, -54, 19}, {-54, -53, 22}, {-53, -50, 23}, {-50, -47, 27}, {-47, -44, 31}, {-44, -40, 34}, {-40, -32, 35}, {-32, -8, 34}, {-8, 2, 35}, {2, 20, 34}, {20, 30, 35}, {30, 56, 34}, {56, 57, 30}, {30, 44, 39, 0}, {10, 50, 36, 3}, {-41, 6, 43, 4}})),
+	HELICOPTERO(new Ficha(Categoria.MILITAR, 100, 34).abertura(0.0F).eixos(0, 0).massa(5.0F).portas(3).corre(26).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"cauda", "cauda_partida", "numero_a", "numero_b", "rotor", "rotor_torto"}, new double[] {0.8, 0.15, 0.3, 0.3, 0.7, 0.2})
+			.raio(141).caixas(new int[][] {{-17, 0, -60, 17, 40, 8}, {-15, 10, -72, 15, 40, -60}, {-13, 13, -88, 13, 30, -72}, {-9, 40, -44, 9, 50, 6}, {-5, 50, -21, 5, 59, -11}, {-7, 24, 8, 7, 38, 50, 0}, {-5, 28, 50, 5, 38, 96, 0}, {-5, 38, 80, 5, 60, 100, 0}, {-7, 24, 8, 7, 38, 41, 1}})),
+	CACA(new Ficha(Categoria.MILITAR, 232, 152).abertura(0.0F).eixos(0, 0).massa(9.0F).portas(0).semRodas(0).afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.extras(new String[] {"canopi", "canopi_aberto", "numero_a", "numero_b", "tanque", "trem"}, new double[] {0.6, 0.2, 0.35, 0.25, 0.25, 0.7})
+			.raio(142).caixas(new int[][] {{-12, 21, -60, 12, 47, 110}, {-18, 26, -56, 18, 40, -10}, {-10, 26, -80, 10, 42, -60}, {-8, 28, -96, 8, 40, -80}, {-5, 29, -120, 5, 38, -96}, {-28, 27, -23, -12, 36, 40}, {-44, 27, -9, -28, 36, 40}, {-60, 27, 5, -44, 36, 40}, {-76, 27, 19, -60, 36, 40}, {-44, 30, 88, -12, 39, 108}, {12, 27, -23, 28, 36, 40}, {28, 27, -9, 44, 36, 40}, {44, 27, 5, 60, 36, 40}, {60, 27, 19, 76, 36, 40}, {12, 30, 88, 44, 39, 108}, {-5, 47, 74, 5, 86, 112}, {-6, 40, -80, 6, 49, -58, 0}, {-5, 0, -82, 5, 26, -73, 5}, {-20, 0, 2, -11, 30, 12, 5}, {11, 0, 2, 20, 30, 12, 5}})),
 	;
 
 	/**
@@ -393,7 +432,12 @@ public enum TipoDeCarro {
 	public enum Categoria {
 		CARRO, SERVICO, ONIBUS, CAMINHAO, MOTO, BICICLETA, TREM, CARGA, MAQUINA, PECA,
 		/** Uma seção de avião (M4A2a): a colisão nas caixas explícitas, sem o assento, montada com as outras (Montagem). */
-		AVIAO;
+		AVIAO,
+		/**
+		 * Um veículo militar (M4A4, 15/10/2026: o jipe, o caminhão de tropa, o blindado, o helicóptero, o caça): fora da rua (a
+		 * Mistura nunca o sorteia: daRua é por ordinal), só onde a base, o bloqueio e a queda militares o põem (Militares).
+		 */
+		MILITAR;
 
 		public boolean duasRodas() {
 			return this == MOTO || this == BICICLETA;
@@ -553,6 +597,19 @@ public enum TipoDeCarro {
 	/** Uma seção de avião (M4A2a)? */
 	public boolean aviao() {
 		return this.categoria == Categoria.AVIAO;
+	}
+
+	/** Um veículo militar (M4A4)? */
+	public boolean militar() {
+		return this.categoria == Categoria.MILITAR;
+	}
+
+	/**
+	 * A colisão nas CAIXAS explícitas (a seção de avião, M4A2a; o helicóptero e o caça, M4A4) e não no perfil? O militar de caixas tem
+	 * a origem no chão e assenta pela Postura (o aviao() continua só a seção).
+	 */
+	public boolean deCaixas() {
+		return this.caixasExplicitas != null;
 	}
 
 	/** O nome do arquivo (hatch, seda, onibus...). */

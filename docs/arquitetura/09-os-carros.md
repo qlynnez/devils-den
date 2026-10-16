@@ -1,7 +1,7 @@
 ---
 title: Os carros abandonados — o mod Carros (os veículos, onde ficam, a pose, os amassados, o desenho; os trens e o maquinário)
-atualizado: 09/10/2026
-cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes
+atualizado: 15/10/2026
+cobre: mods/carros (DevilsDenCarros, BlocosCarros, TipoDeCarro, Carro, Mecanismo, Frota, Mistura, Pinturas, Amassado, Postura, Vagas, NaFrente, NoPoste, NaCalcada, Bicicletarios, NoTrilho, NaRotatoria (desde 07/10/2026, o teste NaRotatoriaTest), Pegada, Estacionar, o pacote bloco (BlocoCarro, ParteDoCarro, CarroBlockEntity) e o client (DevilsDenCarrosClient, ModelosDosCarros, ModeloDoCarro, CarroRenderer)), os trens e o maquinário no mundo do M4A1b (NaFerrovia, Composicoes, Sanfona, Maquinas, Trens; o teste ComposicoesTest), os modelos e as texturas (lab/gera_carros.py, lab/veiculos/, lab/amassados.py, lab/tipos_java.py, lab/previa_carros.py), o gancho Estrada.DEPOIS das Ruínas e os comandos carros e ir_carro do devilsden_dev (e os tipos dos trens do ferrovia ir, TrensNaFerrovia); o vagão do metrô do M4A1c (lab/veiculos/vagao_do_metro.py, Pinturas.doMetro; o lugar, VagoesDoMetro, está em 11-o-metro); a regra das rodas da via contínua de 07/10/2026 (o Trens.topoDoTrilho pelo ObrasDoTrilho.topoDoLastro, o truque apoiado nos eixos e inclinado: Trens.eixosDoTruque, alturaDoTruque, inclinaDoTruque, noTruque e giraNoTruque; a inclinação dos truques no Mecanismo, na CarroBlockEntity e no CarroRenderer; o mesmo no VagoesDoMetro; as rodas no ComposicoesTest e no VagoesDoMetroTest e o sinal no TrensTest); os veículos de serviço do ajuste do M4A1 (lab/veiculos/escada_de_embarque.py, trator_de_bagagem.py, carreta_de_bagagem.py, paleteira.py e _servico.py; Pinturas.daLogistica; NoAeroporto, Paleteiras; os testes NoAeroportoTest e PaleteirasTest; os comandos aeroporto ir e ferrovia ir com os tipos novos, IrNoAeroporto e LogisticaNaFerrovia); desde o M4A2a (08/10/2026), a Categoria.AVIAO no TipoDeCarro e os testes de antes que ficaram só para as outras categorias (o resto dos aviões em 13-os-avioes); desde o M4A2f e g (09/10/2026), os aviões fora dos aeroportos no Estacionar: os caídos das quedas (Quedas, CenasDasQuedas, ChaoDasQuedas; o QuedasTest) e os teco-tecos das pistas de terra (NasPistasDeTerra, ChaoDaPistaDeTerra; o NasPistasDeTerraTest), com o chão de fora do aeroporto (o construtor sem a planta do ChaoDosAvioes) e a mesa de fora do aeroporto (Avioes.Mesa); a conta deles está em 13-os-avioes; desde o M4A4 (15/10/2026), os VEÍCULOS MILITARES (a Categoria.MILITAR, os tipos JIPE, CAMINHAO_MILITAR, BLINDADO, HELICOPTERO e CACA, o Pinturas.militar, o Militares com o montar, o colocar e o transporte; lab/veiculos/_militar.py, jipe.py, caminhao_militar.py, blindado.py, helicoptero.py e caca.py; o número pintado do gera_carros.decalque; o teste MilitaresTest; a vitrine /dd militar do devilsden_dev, VitrineMilitar)
 ---
 
 # Os carros abandonados (mod Carros)
@@ -48,6 +48,11 @@ E, desde o ajuste do M4A1 (07/10/2026, antes do M4A2), **os veículos de serviç
 da escada de embarque, o trator e a carreta de bagagem, em escala real, no pátio dos aeroportos (o dono: "a escada do carrinho
 parece ridiculamente pequena"; antes eram blocos de 1 m das Ruínas), e a paleteira, nos terminais de carga e nos mercados, junto
 dos pallets das Ruínas (o dono: "a paleteira pode ser considerada um veículo").
+
+E, desde o M4A4 (15/10/2026), **os veículos militares** (o dono, 08/10/2026: "bases militares e os veículos associados: jeeps,
+helicópteros, aviões militares e caminhões militares"; a seção "Os veículos militares"): o jipe, o caminhão de tropa com a lona, o
+blindado leve, o helicóptero e o caça, numa categoria que nunca aparece no trânsito, e o avião de transporte (o turbo-hélice com a
+pintura militar). Por enquanto só os tipos e a API para pô-los: a base militar e o bloqueio das rodovias são a etapa seguinte.
 
 Depende do núcleo, da Terra e das Ruínas: os carros sabem onde ficam as estradas, os lotes e o
 mobiliário das ruas pelas Ruínas, como as Ruínas sabem dos biomas pela Terra.
@@ -677,7 +682,7 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   com a guarda do quadro e as variantes da pintura 2: [[13-os-avioes]], "O desenho".
 
 ### Os modelos e as texturas (lab/)
-- `python lab/gera_carros.py` escreve os 87 `.bbmodel` (os 31 veículos; desde 08/10/2026, as 48 seções de avião das seis famílias e as 8 peças soltas dos aviões: [[13-os-avioes]]) e as texturas, por código, com arte nossa
+- `python lab/gera_carros.py` escreve os 92 `.bbmodel` (os 31 veículos; desde 08/10/2026, as 48 seções de avião das seis famílias e as 8 peças soltas dos aviões: [[13-os-avioes]]; desde 15/10/2026, os 5 militares) e as texturas, por código, com arte nossa
   ([[arte-texturas-e-modelos]]): os quatro carros do começo estão no próprio script; os outros, em
   `lab/veiculos/<tipo>.py`, cada um com o `modelo()` e o `META` (as medidas e as regras). As convenções (a
   frente em -Z, a caixa de UV, os grupos) estão no começo do script; o jogo depende delas.
@@ -705,6 +710,66 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
   `_detalhes_inteiro.png`, e a altura da textura deles não é potência de 2).
 - **Se o dono mexer nas medidas** de um modelo, o TipoDeCarro muda junto (lab/tipos_java.py imprime a
   ficha; o CarrosTest confere).
+
+### Os veículos militares (M4A4, 15/10/2026)
+O pedido do dono (08/10/2026, [[../design/01-capitulo-1-ambientacao]], "A ordem depois do M4A2"): "bases militares e os veículos
+associados: jeeps, helicópteros, aviões militares e caminhões militares". O plano é `docs/design/estudos/expansao/militares.md` (a parte
+dos veículos, 1.2); tudo aqui é proposta do agente. Cinco tipos no fim do enum (depois das peças dos aviões: a ordem dos de antes
+não muda) e a **Categoria.MILITAR** no fim das categorias: fora da rua (o `daRua` é por ordinal), então a Mistura nunca os sorteia e
+nenhum aparece no trânsito comum. Só aparecem onde quem os põe (`Militares`) quiser: a base, o bloqueio e a queda militares das
+etapas seguintes.
+
+| tipo | medidas (m) | o que tem | acessórios (o lugar sorteia) | amassa |
+|---|---|---|---|---|
+| JIPE | 4,1 x 1,9; a borda a 1,06, o para-brisa a 1,6 | o capô reto com a grade de frisos, os para-lamas chatos, a caçamba aberta com as MEIAS-PORTAS (abrem), os bancos, o estepe na parede de trás, as rodas de terra (raio 6) | o para-brisa em pé ou dobrado no capô, o santo-antônio, a capota de lona (só com o para-brisa em pé), os galões, o número (nos lados, no para-choque ou no capô) | a frente e os lados (a traseira não: o estepe ficaria no ar) |
+| CAMINHAO_MILITAR | 8,0 x 2,5 x 3,0 | a cabine avançada dos caminhões (`_caminhao.py`), o 6x6 de rodas simples, a carroceria de tropa (as guardas de aço, os dois bancos compridos, cinco arcos de tubo), a guarda de trás que cai | a lona inteira ou rasgada (sem as duas, os arcos), os espelhos, o quebra-sol, o número (nas guardas ou no para-choque) | como os caminhões (a frente reta, os lados, o teto leve) |
+| BLINDADO | 7,0 x 2,6 x 2,2 (a torre a 2,7) | o casco de baixo entre as rodas e o de cima por cima delas, a frente em degraus com os faróis e as fendas de visão, as escotilhas, a RAMPA de trás (o porta_malas), seis rodas de raio 9 | a torre (o anel, a torre baixa, o cano da metralhadora pesada: nada atirando), a rede de camuflagem rasgada no teto ou as caixas de ferramenta, o número | só os lados |
+| HELICOPTERO | 12,7 x 2,1 (o rotor de 14 m; o cubo a 3,6) | o nariz com o vidro grande do piloto, a cabine com as PORTAS DE CORRER (a ficha `corre`), a carenagem do motor, o mastro, os esquis de tubo | o rotor inteiro ou torto (sem os dois, arrancado), a cauda inteira (o cone, a deriva, o rotor de cauda) ou partida, o número (atrás da cabine ou no cone) | não (o estrago está nos acessórios) |
+| CACA | 14,5 x 9,5 (a deriva a 5,4) | o nariz em degraus até o radar, as tomadas de ar, as asas enflechadas e os estabilizadores em fatias, a deriva, a tubeira; nenhuma arma | o trem de pouso (sem ele, de barriga), o canopi fechado ou aberto (sem os dois, a cabine aberta), o tanque subalar (só com o trem), o número (na deriva ou no nariz) | não |
+
+- **O helicóptero e o caça têm a colisão nas CAIXAS explícitas** (`TipoDeCarro.deCaixas`, como as seções de avião: o perfil dos carros
+  faria um bloco maciço da largura do rotor ou da asa), tiradas do modelo (`m.caixas`) pelo `lab/tipos_java.py` (a `ficha_aviao` com
+  a saída `java_militar_de_caixas`), e cabem na **régua dos 10 m** (o `raio`: 141 e 142 px; o `ALCANCE` continua 11). Ao contrário
+  da seção de avião, a origem fica **no chão** (os esquis e as rodas do trem em y = 0) e a Postura os **assenta** (o `aviao()`
+  continua só a seção): o caça sem o trem desce de barriga, o helicóptero de lado deita na lateral da cabine. O rotor, os
+  estabilizadores e o canopi aberto são só desenho (dá para passar debaixo das pás e da asa: a Pegada põe as células da asa na
+  altura dela).
+- **A pintura** (`Pinturas.militar`): as famílias de cor `Pinturas.MILITAR` (o verde-oliva, o areia, o cinza e o cinza-azulado das
+  aeronaves), desbotadas pelo `tom`; a base (a semente dela) escolhe a família e a camuflagem, e 80% dos veículos dela seguem (os
+  veículos da mesma base combinam). A **CAMUFLAGEM** é a pintura 2 em **variantes** (como a dos aviões: `<tipo>_pintura2_<k>.png`,
+  o k nos bits 24 a 27 dos acessórios): k = 1 as manchas grandes, k = 2 as miúdas, k = 0 a lisa (sem a passada); cada variante tem
+  as manchas claras (a cor 2) e as escuras (a cor 2 x 0,6, o terceiro tom), tiradas de um ruído no espaço do veículo
+  (`lab/veiculos/_militar.py`, `camuflagem`: correm de uma face para a outra sem emenda), só onde a face é da pintura (a lona, o aço
+  e o vidro ficam). Nada de insígnia, estrela nem palavra.
+- **O NÚMERO PINTADO** (a única escrita que o dono deixou): um plano a 0,3 px da face, num acessório `numero_*` (dois ou três por
+  tipo, cada um com os algarismos dele; no máximo um por veículo), pintado pelo decalque `numero` do `gera_carros.py` (algarismos
+  de 3 x 5 px na maior escala que cabe, 7% lascados; o branco sujo ou o amarelo de estêncil). ⛑ 15/10/2026, medido na prévia com
+  "47" sem lascas: a face de pé sai certa e a de cima sai girada 180 graus (o decalque desgira: `hv`).
+- **As regras dos acessórios** (`Pinturas.coerenteMilitar`): um de cada par (o para-brisa em pé ou dobrado, a lona inteira ou
+  rasgada, o rotor inteiro ou torto, a cauda inteira ou partida, o canopi fechado ou aberto, a rede ou as caixas), a capota só com o
+  para-brisa em pé, o tanque só com o trem, o número do cone só com a cauda inteira, um número só.
+- **A API** (`Militares`, para as etapas seguintes):
+  - `Militares.montar(tipo, x, z, chao, rumo, grau, base, semente)`: o veículo pronto (conta pura; a mesma entrada dá o mesmo
+    veículo), no chão plano `chao`; o `grau` 0 o PARADO (a ferrugem de serviço, os pneus murchos às vezes, o vidro trincado, 82% sem
+    amassado), 1 o AVARIADO (sem as rodas em parte, a porta aberta ou faltando, os amassados da batida, o rotor torto, o canopi
+    aberto ou sem, a lona rasgada) e 2 o DESTRUÍDO (sem rodas, os amassados pesados; os de terra virados em 35%, o helicóptero
+    deitado de lado em 40% e sem o rotor, a cauda partida, o caça de barriga). O virado perde o do teto (`extrasDoTeto`). Sem fogo
+    nem lava: o destruído é o desgaste, não a chama. O `montar(tipo, x, z, chao, rumo, semente)` sorteia o grau (60/30/10%);
+  - `Militares.colocar(level, carro, x0, z0)`: as células do chunk de (x0, z0), pelo `Estacionar.colocar` (o pedaço só onde está
+    livre; o bloco do meio com a ficha; a porta de correr pelo `Mecanismo.REPOUSO`): quem chama é o gancho `Estrada.DEPOIS` de cada
+    chunk. Fora da geração (a vitrine), `colocarInteiro` (todos os chunks que o veículo toca: `chunks`);
+  - `Militares.transporte(comprimento, x, z, chao, rumo, grau, base, semente)`: o AVIÃO DE TRANSPORTE, a família do turbo-hélice
+    regional (`Intermunicipais.TURBOELICE`; o 1 curto, o 2 longo) montada pela `Montagem` e assentada nas três rodas pelo
+    `PoseNosApoios`, com o acabamento do `Intermunicipais.acabamento` (o desgaste do grau 0 ou 1) e a pintura militar por cima (o
+    corpo, a asa e a nacele numa cor só, sem a faixa da companhia: a variante 0). Devolve o `Transporte` (as seções, as ordens, o
+    meio, as células de cada uma: `Montagem.donos`), com o `colocar(level, x0, z0)` de cada chunk e o `colocarInteiro`.
+- **A textura:** 36,0 MB na placa de vídeo (os PNG medidos em 15/10/2026): o jipe 4,5, o caminhão 9,0, o blindado 9,0, o helicóptero
+  4,5, o caça 9,0 (cada um com as duas variantes da camuflagem).
+- **As prévias:** `python lab/previa_carros.py jipe --cor 56603A --cor2 3E3826 --camuflagem 1 --extras para_brisa,santo_antonio,capota --folha trem --hatch`
+  (o `--camuflagem K` escolhe a variante da pintura 2 dos militares; 0, a lisa); e o mesmo com `caminhao_militar --extras lona,espelhos`,
+  `blindado --extras torre,caixas`, `helicoptero --extras rotor,cauda` e `caca --extras trem,canopi`.
+- **A vitrine:** `/dd militar vitrine [SEMENTE]` e `/dd militar ir N VISTA DIST ALT` ([[05-ferramentas-de-teste]]); o roteiro das
+  fotos é o `mods/dev/roteiros/m4a4-militares.txt`.
 
 ## Medido
 
@@ -743,6 +808,22 @@ Nas ruas não muda nada: o trilho não entra nas cidades (o pátio fica fora del
 - O `asFacesPintadasDePecasDiferentesNaoDividemOMesmoPlano` não conta a face com a textura nula (o jogo não a monta), trata o
   vidro inteiro e o trincado como dois acessórios (nunca aparecem juntos) e lê as variantes `<tipo>_pintura2_<k>.png`; a deriva,
   de poucas placas grandes, pede 8 faces pintadas (os outros, 50).
+
+### Na conta (MilitaresTest, 15/10/2026, M4A4: os veículos militares)
+- A categoria: os 5 tipos são os únicos MILITAR, no fim do enum, fora da rua (o peso 0 em todo lugar da Mistura; 2.001 sorteios de
+  cada lugar sem nenhum militar); o `ALCANCE` continua 11 e o da rua, 7.
+- O helicóptero e o caça: todo canto de cubo e de caixa dentro do raio da ficha (141 e 142 px, abaixo dos 160 da régua), toda
+  caixa com 9 px ou mais em cada eixo, a largura e o comprimento da geometria normal iguais aos da ficha, o pé mais baixo em y = 0.
+  Os de perfil (o jipe, o caminhão, o blindado): as medidas, as formas dos amassados e o bloco mais alto pelo CarrosTest (o
+  `deCaixas` fica com o MilitaresTest); as faces pintadas que dividiam o mesmo plano, pelo TrensTest (os cinco).
+- A pintura, em 3.000 sorteios de cada tipo (300 bases): as três variantes da camuflagem com 733 a 1.171 cada (a lisa ~36%, as
+  manchas grandes ~38%, as miúdas ~25%); toda cor 1 a até 26 por canal de uma cor militar; nenhum par proibido junto, nenhum
+  veículo com dois números. A mesma família de cor no jipe e no caminhão da mesma base: 173 de 200.
+- O `montar`, em 240 de cada tipo (80 por grau, o rumo ao acaso): a mesma conta dá o mesmo veículo; todos com o bloco do meio, a
+  célula mais baixa no bloco do chão e o ponto mais baixo das caixas a 0 do chão (nem afundado nem no ar), também o virado; só o
+  destruído vira (dos 80 destruídos: o jipe 34, o caminhão 31, o blindado 20, o helicóptero deitado 29, sempre sem o rotor); os de terra amassados em 71 (o blindado, só nos lados) a 161 (o caminhão) de 240, o jipe 153; o caça nunca vira e fica sem o trem no destruído; o caça e o helicóptero não amassam.
+- O transporte (o curto e o longo, 6 de cada): todas as seções do turbo-hélice, na mesma cor militar, sem a faixa (a variante 0),
+  cada uma com a coluna do meio entre as células dela; as rodas no bloco do chão.
 
 ### Na conta (TrensTest, 07/10/2026, M4A1b)
 - 10 testes (desde a revisão do M4A1b; o M4A1c só ajustou a contagem dos tipos e dos de trilho): os 15 de antes no mesmo lugar
@@ -980,5 +1061,10 @@ CarrosTest confere que nenhuma forma dele passa da caixa da colisão (de lado, 2
   `Trens.eixosDoTruque` junto (o TrensTest confere). Um tipo de trilho novo precisa da ficha do trilho (o passo, os pivôs) e entra na
   `Composicoes.compor`. A ordem do sorteio (a cena e a composição de cada trem, depois as máquinas) muda tudo o que vem depois:
   medir de novo (o ComposicoesTest) e trocar os números do Medido.
+
+- **Os militares (M4A4):** o modelo (`lab/veiculos/`) e a ficha andam juntos (`python lab/tipos_java.py jipe caminhao_militar blindado
+  helicoptero caca`; o MilitaresTest, o CarrosTest e o TrensTest). Uma camuflagem nova é mais uma entrada no `VARIANTES` do
+  `_militar.py` e o `Pinturas.CAMUFLAGENS` junto (o MilitaresTest confere os PNG). Um acessório novo muda os bits dos que vêm depois
+  na ordem alfabética (a ficha guardada nos blocos muda de sentido). O helicóptero e o caça não passam da régua dos 10 m (o raio).
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[10-a-ferrovia]] · [[05-ferramentas-de-teste]] · [[04-os-mods-do-pack]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[veiculos-do-dono]]

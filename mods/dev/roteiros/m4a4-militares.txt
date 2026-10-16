@@ -1,0 +1,149 @@
+# M4A4, OS VEÍCULOS MILITARES (15/10/2026; o dono, 08/10/2026: "bases militares e os veículos associados: jeeps, helicópteros, aviões
+# militares e caminhões militares"; o plano em docs/design/estudos/expansao/militares.md, 5). Só a parte dos VEÍCULOS: a vitrine
+# (/dd militar vitrine) num mundo NOVO (teste_m4a4), longe das cidades. As colunas: 0 o jipe, 1 o caminhão de tropa, 2 o blindado,
+# 3 o helicóptero, 4 o caça; as linhas: o parado, o avariado e o destruído da 1ª base (os índices 0 a 14: a linha x 5 + a coluna) e da
+# 2ª (15 a 29); 30 e 31 os aviões de transporte (o turbo-hélice curto e o longo, com a pintura militar). O que olhar: o jipe e o
+# caminhão na escala do hatch, o helicóptero no chão sem afundar (e o deitado, sem o rotor), a camuflagem sem cara de padrão (as
+# duas variantes e a lisa), os números pintados legíveis, nenhum símbolo, o caça de barriga no destruído. A mensagem da vitrine diz
+# quantos ficaram sem o bloco do meio (tem de ser 0). As bases e os bloqueios virão na etapa seguinte (o resto do roteiro do plano).
+mundo teste_m4a4 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd ir -1200 -4600 2 0 0
+sincronizar 8000
+esperar 200
+comando dd militar vitrine
+sincronizar 20000
+esperar 400
+# o pátio inteiro de cima e de longe
+comando dd militar ir 12 diagonal 90 60
+sincronizar 6000
+esperar 300
+foto m4a4_vitrine
+# o jipe: o parado de 3/4 e de lado, o avariado e o destruído
+comando dd militar ir 0 diagonal 9 3
+sincronizar 4000
+esperar 300
+foto m4a4_jipe_parado
+comando dd militar ir 0 lado 9 3
+sincronizar 4000
+esperar 300
+foto m4a4_jipe_lado
+comando dd militar ir 5 diagonal 9 3
+sincronizar 4000
+esperar 300
+foto m4a4_jipe_avariado
+comando dd militar ir 10 diagonal 9 3
+sincronizar 4000
+esperar 300
+foto m4a4_jipe_destruido
+comando dd militar ir 15 diagonal_tras 9 3
+sincronizar 4000
+esperar 300
+foto m4a4_jipe_base2
+# o caminhao: o parado de 3/4 e de lado, o avariado e o destruído
+comando dd militar ir 1 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto m4a4_caminhao_parado
+comando dd militar ir 1 lado 14 5
+sincronizar 4000
+esperar 300
+foto m4a4_caminhao_lado
+comando dd militar ir 6 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto m4a4_caminhao_avariado
+comando dd militar ir 11 diagonal 14 5
+sincronizar 4000
+esperar 300
+foto m4a4_caminhao_destruido
+comando dd militar ir 16 diagonal_tras 14 5
+sincronizar 4000
+esperar 300
+foto m4a4_caminhao_base2
+# o blindado: o parado de 3/4 e de lado, o avariado e o destruído
+comando dd militar ir 2 diagonal 13 5
+sincronizar 4000
+esperar 300
+foto m4a4_blindado_parado
+comando dd militar ir 2 lado 13 5
+sincronizar 4000
+esperar 300
+foto m4a4_blindado_lado
+comando dd militar ir 7 diagonal 13 5
+sincronizar 4000
+esperar 300
+foto m4a4_blindado_avariado
+comando dd militar ir 12 diagonal 13 5
+sincronizar 4000
+esperar 300
+foto m4a4_blindado_destruido
+comando dd militar ir 17 diagonal_tras 13 5
+sincronizar 4000
+esperar 300
+foto m4a4_blindado_base2
+# o helicoptero: o parado de 3/4 e de lado, o avariado e o destruído
+comando dd militar ir 3 diagonal 20 7
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_parado
+comando dd militar ir 3 lado 20 7
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_lado
+comando dd militar ir 8 diagonal 20 7
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_avariado
+comando dd militar ir 13 diagonal 20 7
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_destruido
+comando dd militar ir 18 diagonal_tras 20 7
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_base2
+# o caca: o parado de 3/4 e de lado, o avariado e o destruído
+comando dd militar ir 4 diagonal 22 8
+sincronizar 4000
+esperar 300
+foto m4a4_caca_parado
+comando dd militar ir 4 lado 22 8
+sincronizar 4000
+esperar 300
+foto m4a4_caca_lado
+comando dd militar ir 9 diagonal 22 8
+sincronizar 4000
+esperar 300
+foto m4a4_caca_avariado
+comando dd militar ir 14 diagonal 22 8
+sincronizar 4000
+esperar 300
+foto m4a4_caca_destruido
+comando dd militar ir 19 diagonal_tras 22 8
+sincronizar 4000
+esperar 300
+foto m4a4_caca_base2
+# o helicóptero e o caça de cima
+comando dd militar ir 3 cima 0 28
+sincronizar 4000
+esperar 300
+foto m4a4_helicoptero_cima
+comando dd militar ir 4 cima 0 28
+sincronizar 4000
+esperar 300
+foto m4a4_caca_cima
+# os aviões de transporte (o turbo-hélice com a pintura militar)
+comando dd militar ir 30 diagonal 34 10
+sincronizar 5000
+esperar 300
+foto m4a4_transporte_curto
+comando dd militar ir 31 diagonal 34 10
+sincronizar 5000
+esperar 300
+foto m4a4_transporte_longo
