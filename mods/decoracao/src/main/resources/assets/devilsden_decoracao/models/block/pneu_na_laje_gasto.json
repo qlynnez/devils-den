@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/pneu_na_laje",
+  "textures": {
+    "particle": "devilsden_decoracao:block/pneu_gasto",
+    "pneu": "devilsden_decoracao:block/pneu_gasto"
+  }
+}

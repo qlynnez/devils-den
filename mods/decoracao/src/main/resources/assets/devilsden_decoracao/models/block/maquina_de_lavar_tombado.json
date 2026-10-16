@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "maquina_frente": "devilsden_decoracao:block/maquina_frente_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "porta_da_maquina": "devilsden_decoracao:block/porta_da_maquina_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0.5,
+        1
+      ],
+      "to": [
+        15,
+        14.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            1.5,
+            15,
+            15.5
+          ],
+          "texture": "#plastico_branco"
+        },
+        "south": {
+          "uv": [
+            1,
+            1.5,
+            15,
+            15.5
+          ],
+          "texture": "#plastico_branco"
+        },
+        "east": {
+          "uv": [
+            1,
+            1.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#plastico_branco"
+        },
+        "west": {
+          "uv": [
+            1,
+            1.5,
+            16.0,
+            15.5
+          ],
+          "texture": "#plastico_branco"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            16.0
+          ],
+          "texture": "#plastico_branco"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            16.0
+          ],
+          "texture": "#maquina_frente"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        0.0,
+        4.5
+      ],
+      "to": [
+        12.5,
+        0.5,
+        13.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            15.5,
+            12.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            15.5,
+            13.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            15.5,
+            13.5,
+            16.0
+          ],
+          "texture": "#cromado"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            4.5,
+            12.5,
+            13.5
+          ],
+          "texture": "#cromado"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.5,
+            12.5,
+            13.5
+          ],
+          "texture": "#porta_da_maquina"
+        }
+      }
+    }
+  ]
+}

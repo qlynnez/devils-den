@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/vaso_decorativo",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ceramica_gasto",
+    "ceramica": "devilsden_decoracao:block/ceramica_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto"
+  }
+}

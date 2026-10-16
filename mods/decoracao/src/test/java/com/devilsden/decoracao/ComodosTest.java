@@ -101,6 +101,72 @@ class ComodosTest {
 	}
 
 	@Test
+	void oBuracoNoTetoNaoParteOComodo() {
+		// a 4ª leva (16/10/2026): a faixa de telha caída no meio do galpão (sem teto, mas com teto dos dois lados) continua do cômodo
+		Volume v = caixa(20, 12);
+		for (int x = 1; x < 19; x++) {
+			for (int z = 5; z <= 6; z++) {
+				v.por(x, 4, z, Peca.AR);
+			}
+		}
+		List<Comodo> c = Comodos.de(v);
+		assertEquals(1, c.size(), "um cômodo só");
+		assertEquals(18 * 10, c.get(0).tamanho(), "a faixa sem teto também");
+		assertFalse(c.get(0).entrada[5 * 20 + 9], "a beira do buraco não é entrada");
+		// o terraço (a laje sem teto nenhum em volta) continua fora
+		Volume terraco = caixa(8, 8);
+		for (int x = 0; x < 8; x++) {
+			for (int z = 0; z < 8; z++) {
+				terraco.por(x, 4, z, Peca.AR);
+			}
+		}
+		assertTrue(Comodos.de(terraco).isEmpty());
+	}
+
+	@Test
+	void asPortasDeCadaComodoEADistanciaPelaPassagem() {
+		// a 4ª leva: a sala grande com duas portas (a da rua e a do banheiro), o banheiro com uma só; a distância passa pela porta
+		Volume v = caixa(13, 8);
+		for (int z = 1; z < 7; z++) {
+			for (int y = 1; y <= 3; y++) {
+				v.por(9, y, z, Peca.PAREDE);
+			}
+		}
+		v.por(9, 1, 3, Peca.AR);
+		v.por(9, 2, 3, Peca.AR);
+		v.por(4, 1, 0, Peca.AR);
+		v.por(4, 2, 0, Peca.AR);
+		List<Comodo> c = Comodos.de(v);
+		assertEquals(2, c.size());
+		Comodo sala = c.get(0).tamanho() > c.get(1).tamanho() ? c.get(0) : c.get(1);
+		Comodo banheiro = sala == c.get(0) ? c.get(1) : c.get(0);
+		assertEquals(2, sala.portas);
+		assertEquals(1, banheiro.portas);
+		assertEquals(2, Comodos.distancia(sala, banheiro), "da sala ao banheiro: a porta e o primeiro passo dentro");
+	}
+
+	@Test
+	void aOficinaDoPostoEhOConcretoDebaixoDaChapa() {
+		// a 4ª leva: o piso de concreto debaixo do telhado de chapa (a oficina) conta com o 'comOficina'; debaixo da laje (a cobertura das
+		// bombas), não; e o comum (de) não conta nenhum dos dois
+		Volume v = new Volume(16, 8, 8);
+		for (int x = 0; x < 16; x++) {
+			for (int z = 0; z < 8; z++) {
+				v.por(x, 0, z, Peca.CONCRETO);
+				v.por(x, 4, z, x < 8 ? Peca.CHAPA : Peca.LAJE);
+				boolean borda = x == 0 || x == 7 || z == 7;
+				for (int y = 1; y <= 3; y++) {
+					v.por(x, y, z, borda && x < 8 ? Peca.PAREDE : Peca.NADA);
+				}
+			}
+		}
+		assertTrue(Comodos.de(v).isEmpty());
+		List<Comodo> c = Comodos.comOficina(v);
+		assertEquals(1, c.size(), "só a oficina");
+		assertEquals(6 * 7, c.get(0).tamanho());
+	}
+
+	@Test
 	void aPracaATeuAbertoTemAsEntradasNaBeira() {
 		Volume v = new Volume(10, 4, 10);
 		for (int x = 0; x < 10; x++) {

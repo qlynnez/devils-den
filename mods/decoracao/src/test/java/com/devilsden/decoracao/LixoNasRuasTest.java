@@ -76,4 +76,16 @@ class LixoNasRuasTest {
 		}
 		assertTrue(achados > 0, "a rua perto da rodovia ficou sem lixo nenhum");
 	}
+
+	@Test
+	void naMeiaLajeCadaMonteTemOSeuVolume() {
+		// a 4ª leva (16/10/2026): na calçada de meia-laje o saco, os sacos, a caixa, o entulho e o pneu não viram mais a camada fina
+		for (Mobilia m : new Mobilia[] {Mobilia.SACO_DE_LIXO, Mobilia.SACOS_DE_LIXO, Mobilia.CAIXA_DE_PAPELAO, Mobilia.ENTULHO_SOLTO, Mobilia.PNEU_SOLTO,
+				Mobilia.LIXO_ESPALHADO, Mobilia.PAPELADA}) {
+			Mobilia l = LixoNasRuas.naLaje(m);
+			assertTrue(l.naLaje() && l.passavel(), m + " -> " + l);
+			boolean camada = m == Mobilia.LIXO_ESPALHADO || m == Mobilia.PAPELADA;
+			assertEquals(camada, l == Mobilia.LIXO_NA_LAJE || l == Mobilia.PAPELADA_NA_LAJE, m + " -> " + l);
+		}
+	}
 }

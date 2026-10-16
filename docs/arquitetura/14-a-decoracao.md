@@ -1,10 +1,10 @@
 ---
-title: A decoração — o mod devilsden_decoracao (a 1ª, a 2ª e a 3ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
+title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
 atualizado: 16/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1, decoracao-2 e decoracao-3
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4
 ---
 
-# A decoração (mod devilsden_decoracao, a 1ª, a 2ª e a 3ª leva)
+# A decoração (mod devilsden_decoracao, da 1ª à 4ª leva)
 
 ## O que é
 
@@ -25,6 +25,12 @@ os **bombeiros** (os armários, as mangueiras enroladas secas, os capacetes no g
 galpões das plantas do M4A5) e os retoques (o lixo também na calçada de meia-laje; as cadeiras da recepção viradas para o balcão). O
 presídio (o M4A3, feito ao mesmo tempo noutro ramo) já tem a linha pelo nome: a cela e o refeitório entram quando o tipo PRESIDIO existir.
 Ficam para depois: as peças junto dos carros, os itens próprios do loot (a tabela ainda é a das Ruínas) e o quartel.
+
+A **4ª leva** (16/10/2026, mais 18 móveis, 119 ao todo; o que as fotos da 3ª leva mostraram de fraco, no mesmo dia): o mercado com
+pouca gôndola, a enfermaria vazia, a mangueira que parecia bandeja, a gôndola que de lado parecia caixa, os móveis altos com a colisão de
+1 bloco, o escritório da indústria igual ao da cidade, os galpões vazios (100 de 180 obras mobiliadas), o lixo da meia-laje só em camada
+fina e a casa que escolhia os cômodos só pelo tamanho. Tudo consertado, mais a variedade barata: a oficina do posto, a lavanderia e o
+cabeleireiro (caras novas da loja), o quadro e o vaso nas paredes, a cortina rasgada nas janelas. Detalhes na seção "A 4ª leva", abaixo.
 
 É um **mod próprio**, no nível 4: lê as Ruínas (os prédios desenhados, as ruas) e os Carros (para desviar dos veículos); ninguém o lê.
 **Não muda nenhum prédio**: lê o Volume pronto (`Rodovias.volume`, já com o estrago e a queda) e só escreve onde o Volume e o mundo têm
@@ -169,6 +175,47 @@ vazia); nos LOTES, os galpões (o cômodo de 12 ou mais que enche 85% da caixa d
 comando é escritório. Os móveis voltam ao mundo girados pela colocada; nada de dois blocos. O Mobiliar põe só onde o mundo tem ar e fora
 das células dos veículos do distrito (o `NaIndustria.perto`).
 
+### A 4ª leva (16/10/2026)
+- **Os cômodos** (`Comodos`): o BURACO NO TETO não parte mais o cômodo (a célula de piso bom sem teto conta quando, nos dois rumos de um
+  eixo, a até 16 pelo mesmo piso, acha uma célula com teto; a parede e o vazio cortam a busca, então o terraço da cobertura continua
+  fora). Cada cômodo sabe as `portas` (os grupos de vãos colados nele) e o mapa das passagens do andar (`Comodos.distancia`). O
+  `comOficina` aceita o piso de concreto debaixo do telhado de CHAPA (a oficina do posto; não a cobertura das bombas, de laje).
+- **O mercado:** o salão é o maior do térreo; os outros cômodos, o ESTOQUE (`DEPOSITO`: as prateleiras porta-pallet, os engradados, as
+  caixas). No salão, os caixas em fila a 3 da fachada, de 3 em 3, com a esteira no rumo de quem sai (`caixasNaFrente`); as gôndolas em
+  corredores de través da fachada, do fundo até 5 da frente, a cada 3 (`corredores`), com o corredor do meio nas fileiras compridas; as
+  geladeiras no fundo; os carrinhos perto dos caixas. A densidade do mercado é de 30% a 55% (a do estoque e a do galpão, 25% a 50%;
+  `Arranjo.densidade(estado, ambiente)`). Medido no InterioresTest: 4.729 gôndolas em 29.851 células de 98 salões (16%; 92% de
+  través) e os 431 caixas a até 5 da fachada.
+- **A enfermaria:** uma cama a cada 7 células, o soro ou o monitor ao lado (90%) e às vezes os dois, os biombos, a cadeira do
+  acompanhante, a cortina rasgada (medido: 3.771 camas e 2.760 aparelhos em 760 quartos, uma cama a cada 8,9 células). A escuridão é
+  do prédio (nada aceso): ficou.
+- **A casa:** o banheiro é o menor de até 12 com UMA porta (sem nenhum assim, o menor de até 12); a cozinha é o cômodo mais perto da sala
+  pelas passagens; o resto, quartos (medido: 59 de 59 andares com o de uma porta; a cozinha mais perto da sala em 505 de 505).
+- **A indústria:** o escritório e a casa de comando viram a SALA DE CONTROLE (`ESCRITORIO_DA_INDUSTRIA`: os painéis de controle apagados
+  com a cadeira na frente, os quadros elétricos, as bancadas, os arquivos, os capacetes; a mesa só na sala de 30 ou mais). O galpão
+  conta o que está cercado por ele nos 4 rumos (a máquina, o pilar, o entulho) para ser "retangular", e ganha as bancadas e os carrinhos
+  soltos no meio. Medido: 142 de 180 obras mobiliadas (eram 100); as que sobram são os lotes sem nada coberto (a bacia dos tanques da
+  química, os silos).
+- **O posto:** a loja de conveniência por dentro é a vendinha (já era); a oficina aberta (o concreto debaixo da chapa) é a OFICINA (a
+  bancada, as pilhas de pneus, o macaco, o carrinho de ferramentas, os tambores).
+- **A loja:** as caras novas LAVANDERIA (as máquinas de lavar secas em fila, os cestos, o banco) e CABELEIREIRO (as bancadas com o
+  espelho e a cadeira virada para ele, o secador de capacete); a cara agora: a vendinha 26%, a roupa 17%, o bar 17%, o restaurante 13%,
+  a lanchonete 13%, a lavanderia 7%, o cabeleireiro 7%.
+- **Os enfeites:** o quadro na parede (as manchas de cor sem desenho que se reconheça; o bloco fica no bloco de cima do piso, na altura
+  da parede, desde a revisão de 16/10/2026: no bloco do chão, desenhado de 16 a 26 px, a mira não o achava), o vaso de cerâmica e a
+  cortina rasgada na janela, no escritório, na recepção, no restaurante, na sala, no quarto, na cozinha, na quitinete e no corredor
+  do shopping. O quadro e a cortina não têm colisão (`Mobilia.semColisao`) e não fecham o caminho.
+- **Os modelos:** a gôndola com as três prateleiras e os pacotes também nas pontas (a textura `pacotes` enche a altura); a mangueira de
+  pé, um rolo redondo com a espiral (`mangueira`, de recorte); os altos com a ALTURA de verdade no `Mobilia` (o guarda-roupa 29, a
+  geladeira e o manequim 28, os armários de aço e a prateleira porta-pallet 26, o secador 24): a colisão de 2 blocos. As texturas
+  novas: os pacotes, o painel de botões, a espiral da mangueira, a frente e a porta da máquina, o vime, o couro, o espelho, o quadro, a
+  cerâmica e a cortina (76 materiais). O `B` do gerador ganhou o `uvdy` (a UV da caixa no alto da parede ou descida para a meia-laje).
+- **O lixo na meia-laje:** o saco, os sacos, a caixa, o entulho e o pneu têm a versão descida meio bloco (`SACO_NA_LAJE` etc.); só a
+  papelada e o lixo espalhado viram a camada.
+- Os 18 novos: o painel de controle, o quadro elétrico, a pilha de pneus, o macaco hidráulico, o carrinho de ferramentas, a máquina de
+  lavar, o cesto de roupa, a cadeira de cabeleireiro, a bancada com espelho, o secador de capacete, o quadro na parede, o vaso de
+  cerâmica, a cortina rasgada e os cinco do lixo na laje.
+
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
@@ -178,6 +225,10 @@ O de dois blocos entra inteiro ou não entra: o Interiores só o deixa dentro de
 passa a cabeceira (confere o ar, o apoio e o veículo das duas). Antes da revisão de 15/10/2026 cada metade conferia o ar da outra, e a
 segunda achava a primeira já posta: saía meia cama. O prédio cuja conta falha fica sem móveis, e o chunk cuja conta dos veículos falha
 fica com os móveis que já entraram, com um aviso no log: a geração não cai. À mão, o item do de dois blocos põe as duas metades.
+Desde a revisão da 4ª leva (16/10/2026), o que passa de 1 bloco (`Mobilia.precisaDoDeCima`: os altos que seguram até 2 blocos, as
+bancadas com o painel e o espelho, a cortina) só entra se o bloco de **cima** também tem ar e não é de veículo; o quadro
+(`noBlocoDeCima`) vai no bloco de cima do piso. O guardado alto debaixo de algo vira o gaveteiro, com o mesmo loot. O
+`BlocosDaDecoracaoTest` reprova o modelo de mais de 20 px que não pede o bloco de cima.
 
 ### O lixo nas calçadas (LixoNasRuas)
 Conta pura: em cada coluna de **calçada** das ruas das cidades (a rua da vila e a avenida; a mesma regra da Estrada, o `Leito.faixa`;
@@ -216,12 +267,13 @@ em cima dela; só se a laje de baixo está mesmo ali.
   (`decoracao_mercado.png`, `_farmacia`, `_vendinha`, `_conveniencia`, `_hospital_terreo`, `_hospital_quartos`, `_escritorio`, `_parque`,
   `_praca`; da 2ª leva, `_loja_roupa`, `_loja_bar`, `_loja_restaurante`, `_loja_lanchonete`, `_shopping_terreo`, `_shopping_alimentacao`,
   `_escola`, `_igreja`, `_casa`, `_sobrado_cima`, `_edificio`; da 3ª, `_delegacia`, `_bombeiros`, `_industria_entrada`,
-  `_industria_armazem`, `_industria_metalurgica`) e a rua com o lixo (`decoracao_lixo_nas_ruas.png`), na pasta da variável
+  `_industria_armazem`, `_industria_metalurgica`; da 4ª, `_posto`, `_loja_lavanderia`, `_loja_cabeleireiro`, `_casa_sobrado`, `_industria_quimica`,
+  `_industria_silos`) e a rua com o lixo (`decoracao_lixo_nas_ruas.png`), na pasta da variável
   DEVILSDEN_PREVIAS, ou em `java.io.tmpdir/devilsden-previas-decoracao`.
-- **No jogo:** `/dd decoracao vitrine` (os 101, 17 por linha), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
+- **No jogo:** `/dd decoracao vitrine` (os 119, 17 por linha), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
   mobiliado), `/dd decoracao lixo INDICE` (a câmera na calçada, olhando um monte), `/dd decoracao guardado INDICE` e `/dd decoracao industria MOVEL INDICE` (a 3ª leva: a câmera
   a 3 da frente do guardado, ou do móvel da indústria) e `/dd decoracao contar RAIO NOME` (o `IrNaDecoracao` do devilsden_dev); os
-  roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt` e o `decoracao-3.txt` (mundo novo).
+  roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt`, o `decoracao-3.txt` e o `decoracao-4.txt` (mundo novo).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]

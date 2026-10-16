@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/maquina_de_lavar",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "maquina_frente": "devilsden_decoracao:block/maquina_frente_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "porta_da_maquina": "devilsden_decoracao:block/porta_da_maquina_gasto"
+  }
+}

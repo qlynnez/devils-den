@@ -146,6 +146,12 @@ da recepção viradas para o balcão; o presídio liga pelo nome quando o M4A3 t
 pelo nome (o teste reprova o tipo sem linha), os guardados são os móveis de sempre com o inventário (não um bloco à parte) e as peças
 junto dos veículos ficaram para depois.
 
+Situação (16/10/2026, depois das fotos): a **4ª leva** está feita ([[14-a-decoracao]]): os pontos fracos das fotos (o mercado com as
+gôndolas em corredores, a enfermaria cheia, a mangueira e a gôndola refeitas, a colisão de 2 blocos dos altos, a sala de controle da
+indústria, os galpões com o telhado esburacado mobiliados, o lixo de volume na meia-laje, a casa com o banheiro de uma porta e a
+cozinha perto da sala) e a variedade (a oficina do posto, a lavanderia e o cabeleireiro, o quadro, o vaso, a cortina rasgada): 119
+móveis. Proposta do agente, para o dono revisar no roteiro `decoracao-4`.
+
 Se o tempo apertar: entregar só a 1ª leva, com os blocos de 1 bloco (os de 2 blocos como 2 móveis encostados) e o estado só inteiro e
 tombado.
 

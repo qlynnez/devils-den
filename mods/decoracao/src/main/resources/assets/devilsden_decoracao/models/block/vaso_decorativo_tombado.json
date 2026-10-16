@@ -1,0 +1,350 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/ceramica_gasto",
+    "ceramica": "devilsden_decoracao:block/ceramica_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        1.1,
+        14.5
+      ],
+      "to": [
+        11,
+        7.1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8.9,
+            11,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5,
+            8.9,
+            11,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            14.5,
+            8.9,
+            16.0,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            14.5,
+            8.9,
+            16.0,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5,
+            14.5,
+            11,
+            16.0
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        0.10000000000000009,
+        8
+      ],
+      "to": [
+        12,
+        8.1,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7.9,
+            12,
+            15.9
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            4,
+            7.9,
+            12,
+            15.9
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            8,
+            7.9,
+            14.5,
+            15.9
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            8,
+            7.9,
+            14.5,
+            15.9
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            4,
+            8,
+            12,
+            14.5
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        3.9,
+        0.0,
+        10.5
+      ],
+      "to": [
+        12.1,
+        8.2,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.9,
+            7.8,
+            12.1,
+            16.0
+          ],
+          "texture": "#madeira_escura"
+        },
+        "south": {
+          "uv": [
+            3.9,
+            7.8,
+            12.1,
+            16.0
+          ],
+          "texture": "#madeira_escura"
+        },
+        "east": {
+          "uv": [
+            10.5,
+            7.8,
+            11.5,
+            16.0
+          ],
+          "texture": "#madeira_escura"
+        },
+        "west": {
+          "uv": [
+            10.5,
+            7.8,
+            11.5,
+            16.0
+          ],
+          "texture": "#madeira_escura"
+        },
+        "up": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        },
+        "down": {
+          "uv": [
+            3.9,
+            10.5,
+            12.1,
+            11.5
+          ],
+          "texture": "#madeira_escura"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        1.6,
+        5.5
+      ],
+      "to": [
+        10.5,
+        6.6,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            9.4,
+            10.5,
+            14.4
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            9.4,
+            10.5,
+            14.4
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            9.4,
+            8,
+            14.4
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            9.4,
+            8,
+            14.4
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            8
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1.1,
+        4
+      ],
+      "to": [
+        11,
+        7.1,
+        5.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8.9,
+            11,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "south": {
+          "uv": [
+            5,
+            8.9,
+            11,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "east": {
+          "uv": [
+            4,
+            8.9,
+            5.5,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "west": {
+          "uv": [
+            4,
+            8.9,
+            5.5,
+            14.9
+          ],
+          "texture": "#ceramica"
+        },
+        "up": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        },
+        "down": {
+          "uv": [
+            5,
+            4,
+            11,
+            5.5
+          ],
+          "texture": "#ceramica"
+        }
+      }
+    }
+  ]
+}

@@ -5,7 +5,8 @@ import java.util.Set;
 
 /**
  * Os MÓVEIS da decoração (a 1ª e a 2ª leva, 15/10/2026; a 3ª, 16/10/2026: os guardados, a delegacia, a cela, os bombeiros, o galpão, o
- * refeitório e o lixo na meia-laje), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
+ * refeitório e o lixo na meia-laje; a 4ª, no mesmo dia: a sala de controle da indústria, a oficina do posto, a lavanderia, o cabeleireiro,
+ * o quadro, o vaso e a cortina, o lixo de volume na meia-laje; e a ALTURA de verdade dos altos, que dá a colisão de 2 blocos), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
  * móvel caído de frente), se é DUPLO (dois blocos, a cabeceira e os pés: as camas, a escada rolante, a sinuca), se é PASSÁVEL (as camadas
  * no chão e a cesta não fecham o caminho) e a ALTURA do formato (px). A ORDEM é a do lab/gera_decoracao.py (o BlocosDaDecoracaoTest confere os arquivos de cada um).
  * ⚑ Os novos entram no FIM.
@@ -29,34 +30,46 @@ public enum Mobilia {
 	MESA_DE_JOGOS(false, 12), BEBEDOURO_SECO(false, 13),
 	// ------------------------------------------------------------------------------------------------ a 2ª leva (15/10/2026)
 	// o shopping
-	MANEQUIM(true, 16), ARARA_DE_ROUPAS(true, 15), BANCO_DE_SHOPPING(false, 9), ESCADA_ROLANTE(false, 16), MESA_DE_LANCHONETE(true, 12),
+	MANEQUIM(true, 28), ARARA_DE_ROUPAS(true, 15), BANCO_DE_SHOPPING(false, 9), ESCADA_ROLANTE(false, 16), MESA_DE_LANCHONETE(true, 12),
 	CADEIRA_DE_PLASTICO(true, 15), BALCAO_DE_VIDRO(false, 12),
 	// o restaurante e o bar
-	MESA_DE_BAR(true, 12), CADEIRAS_EMPILHADAS(true, 16), MESA_DE_SINUCA(false, 13), GARRAFAS_QUEBRADAS(false, 1), FOGAO_INDUSTRIAL(false, 16),
+	MESA_DE_BAR(true, 12), CADEIRAS_EMPILHADAS(true, 21), MESA_DE_SINUCA(false, 13), GARRAFAS_QUEBRADAS(false, 1), FOGAO_INDUSTRIAL(false, 16),
 	MESA_DE_RESTAURANTE(true, 12), CADEIRA_DE_MADEIRA(true, 16),
 	// a escola
-	CARTEIRA(true, 14), MESA_DO_PROFESSOR(false, 12), QUADRO_NEGRO(true, 14), ARMARIO_DE_ACO(true, 16), ESTANTE_DE_LIVROS(true, 16),
+	CARTEIRA(true, 14), MESA_DO_PROFESSOR(false, 12), QUADRO_NEGRO(true, 14), ARMARIO_DE_ACO(true, 26), ESTANTE_DE_LIVROS(true, 16),
 	// a igreja
 	BANCO_DE_IGREJA(true, 15), ALTAR(false, 15), AMBAO(true, 14), CASTICAL(true, 16), PIA_BATISMAL(false, 13),
 	// a casa
-	CAMA_DE_CASAL(false, 11), CAMA_DE_SOLTEIRO(false, 11), CRIADO_MUDO(true, 10), GUARDA_ROUPA(true, 16), SOFA(true, 15), POLTRONA(true, 16),
-	TV_DE_TUBO(true, 15), MESA_DE_CENTRO(true, 6), TAPETE_SUJO(false, 1), FOGAO(true, 14), GELADEIRA(true, 16), PIA_DE_COZINHA(false, 14),
+	CAMA_DE_CASAL(false, 11), CAMA_DE_SOLTEIRO(false, 11), CRIADO_MUDO(true, 10), GUARDA_ROUPA(true, 29), SOFA(true, 15), POLTRONA(true, 16),
+	TV_DE_TUBO(true, 15), MESA_DE_CENTRO(true, 6), TAPETE_SUJO(false, 1), FOGAO(true, 14), GELADEIRA(true, 28), PIA_DE_COZINHA(false, 14),
 	MESA_DE_JANTAR(true, 13), PRIVADA(false, 15), PIA_DE_BANHEIRO(false, 13), BOX_DE_BANHEIRO(false, 16),
 	// o lixo das ruas (e dos cômodos)
 	SACO_DE_LIXO(false, 10), SACOS_DE_LIXO(false, 11), ENTULHO_SOLTO(false, 6), LIXO_ESPALHADO(false, 1), PNEU_SOLTO(false, 4),
 	CAIXA_DE_PAPELAO(true, 11),
 	// ------------------------------------------------------------------------------------------------ a 3ª leva (16/10/2026)
 	// os guardados novos (o overhaul do loot: o baú e o barril viram o móvel do cômodo)
-	GAVETEIRO(true, 13), ARMARIO_DE_COZINHA(true, 16), ARMARIO_DE_ARMAS(true, 16), ARMARIO_DE_BOMBEIRO(true, 16),
+	GAVETEIRO(true, 13), ARMARIO_DE_COZINHA(true, 16), ARMARIO_DE_ARMAS(true, 26), ARMARIO_DE_BOMBEIRO(true, 26),
 	BANCADA_DE_FERRAMENTAS(false, 14), TAMBOR(true, 15),
 	// a delegacia e o presídio
 	GRADE_DE_CELA(false, 16), PORTA_DE_CELA(false, 16), BELICHE(false, 16), PRIVADA_DE_ACO(false, 12),
 	// os bombeiros
 	MANGUEIRA_ENROLADA(false, 5), CAPACETES_NO_GANCHO(true, 14),
 	// o galpão e o refeitório (as indústrias)
-	PRATELEIRA_PORTA_PALLET(false, 16), MESA_DE_REFEITORIO(false, 12),
+	PRATELEIRA_PORTA_PALLET(false, 26), MESA_DE_REFEITORIO(false, 12),
 	// o lixo na calçada de meia-laje (a camada fina, meio bloco abaixo: em cima da laje)
-	LIXO_NA_LAJE(false, 1), PAPELADA_NA_LAJE(false, 1);
+	LIXO_NA_LAJE(false, 1), PAPELADA_NA_LAJE(false, 1),
+	// ------------------------------------------------------------------------------------------------ a 4ª leva (16/10/2026)
+	// o escritório da indústria (a sala de controle) e o quadro elétrico
+	PAINEL_DE_CONTROLE(false, 14), QUADRO_ELETRICO(true, 16),
+	// a oficina do posto
+	PILHA_DE_PNEUS(true, 16), MACACO_HIDRAULICO(true, 6), CARRINHO_DE_FERRAMENTAS(true, 14),
+	// a lavanderia e o cabeleireiro (as caras novas da loja)
+	MAQUINA_DE_LAVAR(true, 15), CESTO_DE_ROUPA(true, 9), CADEIRA_DE_CABELEIREIRO(true, 20), BANCADA_COM_ESPELHO(false, 13),
+	SECADOR_DE_CABELO(true, 24),
+	// as paredes e as janelas: o quadro sem desenho, o vaso, a cortina rasgada (o quadro e a cortina não fecham o caminho)
+	QUADRO_NA_PAREDE(false, 1), VASO_DECORATIVO(true, 12), CORTINA_RASGADA(false, 1),
+	// o lixo de volume na calçada de meia-laje (meio bloco abaixo, em cima da laje)
+	SACO_NA_LAJE(false, 2), SACOS_NA_LAJE(false, 3), CAIXA_NA_LAJE(false, 3), ENTULHO_NA_LAJE(false, 1), PNEU_NA_LAJE(false, 1);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -81,12 +94,32 @@ public enum Mobilia {
 	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
 	public boolean passavel() {
 		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS
-				|| this == PORTA_DE_CELA || this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE;
+				|| this == PORTA_DE_CELA || this.naLaje() || this.semColisao();
+	}
+
+	/** Sem colisão nenhuma (a 4ª leva): o quadro pendurado na parede e a cortina rasgada na janela; só o contorno fino para quebrar. */
+	public boolean semColisao() {
+		return this == QUADRO_NA_PAREDE || this == CORTINA_RASGADA;
+	}
+
+	/**
+	 * Precisa do bloco de CIMA livre (a revisão da 4ª leva, 16/10/2026): o formato passa de 1 bloco (os altos, que desde a 4ª leva seguram
+	 * até 2 blocos) ou o modelo sobe pela parede (as bancadas com o painel e o espelho, a cortina). Onde o mundo tem algo em cima (o teto
+	 * baixo, o entulho, a laje que caiu), o Mobiliar não põe: o móvel atravessava o teto.
+	 */
+	public boolean precisaDoDeCima() {
+		return this.altura > 16 || this == BANCADA_DE_FERRAMENTAS || this == BANCADA_COM_ESPELHO || this == CORTINA_RASGADA;
+	}
+
+	/** Vai no bloco de cima do piso (o quadro, na altura da parede: a revisão da 4ª leva), não no bloco do chão. */
+	public boolean noBlocoDeCima() {
+		return this == QUADRO_NA_PAREDE;
 	}
 
 	/** A camada que fica meio bloco abaixo (em cima da laje de meio bloco da calçada: a 3ª leva)? */
 	public boolean naLaje() {
-		return this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE;
+		return this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE || this == SACO_NA_LAJE || this == SACOS_NA_LAJE || this == CAIXA_NA_LAJE
+				|| this == ENTULHO_NA_LAJE || this == PNEU_NA_LAJE;
 	}
 
 	/**
@@ -112,7 +145,9 @@ public enum Mobilia {
 			PIA_DE_COZINHA, MESA_DE_JANTAR, SACO_DE_LIXO, SACOS_DE_LIXO, LIXO_ESPALHADO,
 			CAIXA_DE_PAPELAO,
 			// a 3ª leva
-			GAVETEIRO, ARMARIO_DE_COZINHA, BANCADA_DE_FERRAMENTAS, LIXO_NA_LAJE, PAPELADA_NA_LAJE);
+			GAVETEIRO, ARMARIO_DE_COZINHA, BANCADA_DE_FERRAMENTAS, LIXO_NA_LAJE, PAPELADA_NA_LAJE,
+			// a 4ª leva
+			BANCADA_COM_ESPELHO, QUADRO_NA_PAREDE, CORTINA_RASGADA, CESTO_DE_ROUPA, SACO_NA_LAJE, SACOS_NA_LAJE, CAIXA_NA_LAJE);
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {

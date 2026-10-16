@@ -96,7 +96,13 @@ public final class Guardados {
 		return switch (a) {
 			case ESCRITORIO -> u < 0.6 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
 			case VENDINHA -> u < 0.5 ? Mobilia.GELADEIRA_DE_BEBIDAS : Mobilia.ARMARIO_DE_ACO;
-			case MERCADO -> Mobilia.GELADEIRA_DE_BEBIDAS;
+			// o estoque do mercado (a 4ª leva) guarda o que o salão guardava
+			case MERCADO, DEPOSITO -> Mobilia.GELADEIRA_DE_BEBIDAS;
+			// a 4ª leva: a sala de controle, a oficina, a lavanderia, o cabeleireiro
+			case ESCRITORIO_DA_INDUSTRIA -> u < 0.5 ? Mobilia.ARQUIVO_DE_ACO : Mobilia.ARMARIO_DE_ACO;
+			case OFICINA -> barril ? Mobilia.TAMBOR : Mobilia.BANCADA_DE_FERRAMENTAS;
+			case LAVANDERIA -> Mobilia.ARMARIO_DE_ACO;
+			case CABELEIREIRO -> Mobilia.GAVETEIRO;
 			case FARMACIA, RECEPCAO -> Mobilia.ARMARIO_DE_REMEDIOS;
 			case ENFERMARIA -> u < 0.3 ? Mobilia.CARRINHO_DE_EMERGENCIA : Mobilia.ARMARIO_DE_REMEDIOS;
 			case LOJA_DE_ROUPA -> u < 0.5 ? Mobilia.GUARDA_ROUPA : Mobilia.ARMARIO_DE_ACO;

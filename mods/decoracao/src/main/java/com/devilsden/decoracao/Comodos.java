@@ -18,6 +18,12 @@ import com.devilsden.ruinas.cidade.Volume;
  * dos móveis parte delas.
  *
  * O cômodo A CÉU ABERTO (a praça e o parque): o piso é a calçada, o chão, o piso ou o concreto, só no y 1, sem teto.
+ *
+ * A 4ª leva (16/10/2026): o BURACO NO TETO (a telha que caiu no galpão, a laje que o estrago abriu) não parte mais o cômodo: a célula
+ * sem teto conta quando, nos DOIS rumos de um eixo, a até ALCANCE_DO_BURACO pelo mesmo piso (a parede corta), há uma célula com teto (o
+ * terraço da cobertura, sem teto dos dois lados, continua fora). Cada cômodo sabe quantas PORTAS tem (os grupos de vãos colados nele: o banheiro é o de uma porta
+ * só) e o mapa das passagens do andar (a distância de um cômodo ao outro: a cozinha perto da sala). E a OFICINA do posto: o piso de
+ * concreto conta debaixo do telhado de chapa (comOficina).
  */
 public final class Comodos {
 	private Comodos() {
@@ -38,6 +44,10 @@ public final class Comodos {
 		public final byte[] vidros;
 		/** A peça embaixo de cada célula (a praça: a calçada ou o chão). */
 		public final Peca[] piso;
+		/** Quantas portas (os grupos de vãos e de passagens colados no cômodo; a 4ª leva: o banheiro é o de uma porta só). */
+		public int portas;
+		/** As PASSAGENS do andar (o gargalo: a porta, o corredor de 1), o mesmo mapa para todos os cômodos do y (a 4ª leva). */
+		public boolean[] passagem;
 		final boolean[] dele;
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
@@ -78,15 +88,23 @@ public final class Comodos {
 
 	/** Os cômodos de dentro do prédio, andar por andar (o y crescente), cada um na ordem da busca. */
 	public static List<Comodo> de(Volume v) {
-		return buscar(v, false);
+		return buscar(v, false, false);
+	}
+
+	/** Os cômodos com a OFICINA (o posto, a 4ª leva): o piso de concreto também conta, debaixo do telhado de chapa. */
+	public static List<Comodo> comOficina(Volume v) {
+		return buscar(v, false, true);
 	}
 
 	/** Os pedaços a céu aberto (a praça, o parque): só no y 1. */
 	public static List<Comodo> aoAr(Volume v) {
-		return buscar(v, true);
+		return buscar(v, true, false);
 	}
 
-	private static List<Comodo> buscar(Volume v, boolean aoAr) {
+	/** Até onde se procura o teto em volta da célula sem teto (o buraco do telhado). */
+	static final int ALCANCE_DO_BURACO = 16;
+
+	private static List<Comodo> buscar(Volume v, boolean aoAr, boolean oficina) {
 		int w = v.largura;
 		int d = v.profundidade;
 		List<Comodo> saida = new ArrayList<>();
@@ -97,15 +115,24 @@ public final class Comodos {
 			boolean alguma = false;
 			for (int z = 0; z < d; z++) {
 				for (int x = 0; x < w; x++) {
-					if (aoAr ? boaAoAr(v, x, y, z) : boa(v, x, y, z)) {
+					if (aoAr ? boaAoAr(v, x, y, z) : boa(v, x, y, z, oficina)) {
 						boa[z * w + x] = true;
 						alguma = true;
-						porta[z * w + x] = !aoAr && gargalo(v, x, y, z);
 					}
 				}
 			}
 			if (!alguma) {
 				continue;
+			}
+			if (!aoAr) {
+				// o buraco no teto (a 4ª leva): a célula sem teto, cercada de teto em 3 dos 4 rumos, também conta
+				boolean[] tapado = buracos(v, y, boa, oficina);
+				for (int z = 0; z < d; z++) {
+					for (int x = 0; x < w; x++) {
+						boa[z * w + x] |= tapado[z * w + x];
+						porta[z * w + x] = boa[z * w + x] && gargalo(v, x, y, z);
+					}
+				}
 			}
 			boolean[] visto = new boolean[w * d];
 			for (int i = 0; i < w * d; i++) {
@@ -162,6 +189,8 @@ public final class Comodos {
 					cm.vidros[c] = vd;
 					cm.reservada[c] = cm.entrada[c] || (!aoAr && pertoDeEscada(v, cx, y, cz));
 				}
+				cm.passagem = porta;
+				cm.portas = contarPortas(v, cm, y);
 				saida.add(cm);
 			}
 		}
@@ -170,17 +199,174 @@ public final class Comodos {
 
 	/** A célula de dentro: o piso firme embaixo, o ar nela, nada sólido em cima e um teto até 3 andares acima. */
 	static boolean boa(Volume v, int x, int y, int z) {
-		Peca chao = v.em(x, y - 1, z);
-		boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z;
-		if (!piso || v.em(x, y, z) != Peca.AR || v.em(x, y + 1, z).solida()) {
+		return boa(v, x, y, z, false);
+	}
+
+	/** A mesma, e com 'oficina' também o piso de concreto debaixo do telhado de CHAPA (a oficina do posto; não a cobertura das bombas). */
+	static boolean boa(Volume v, int x, int y, int z, boolean oficina) {
+		if (!chao(v, x, y, z, oficina)) {
 			return false;
 		}
+		Peca teto = teto(v, x, y, z);
+		return teto != null && (v.em(x, y - 1, z) != Peca.CONCRETO || teto == Peca.CHAPA);
+	}
+
+	/** O piso firme embaixo (com 'oficina', também o concreto), o ar na célula e nada sólido em cima (sem olhar o teto). */
+	private static boolean chao(Volume v, int x, int y, int z, boolean oficina) {
+		Peca chao = v.em(x, y - 1, z);
+		if (oficina && chao == Peca.CONCRETO) {
+			// a oficina do posto não desenha o ar de dentro (o NADA: o ar do mundo)
+			return !v.em(x, y, z).solida() && !v.em(x, y + 1, z).solida();
+		}
+		boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z;
+		return piso && v.em(x, y, z) == Peca.AR && !v.em(x, y + 1, z).solida();
+	}
+
+	/** O teto da célula: a primeira peça sólida de 2 a 12 acima, ou null. */
+	private static Peca teto(Volume v, int x, int y, int z) {
 		for (int k = 2; k <= 12; k++) {
-			if (v.em(x, y + k, z).solida()) {
-				return true;
+			Peca p = v.em(x, y + k, z);
+			if (p.solida()) {
+				return p;
 			}
 		}
-		return false;
+		return null;
+	}
+
+	/**
+	 * O BURACO NO TETO (a 4ª leva): as células com o chão bom e sem teto que, nos dois rumos de um eixo (o norte e o sul, ou o leste e o
+	 * oeste), andando pelo chão bom até ALCANCE_DO_BURACO, acham uma célula com teto (a 'boa' do andar): a faixa comprida de telha caída
+	 * também (ela tem teto dos dois lados de través). O terraço da cobertura e a beira aberta do prédio ficam fora (a parede e o vazio
+	 * cortam a busca); o concreto da oficina também (o pátio do posto não vira oficina).
+	 */
+	private static boolean[] buracos(Volume v, int y, boolean[] boa, boolean oficina) {
+		int w = v.largura;
+		int d = v.profundidade;
+		boolean[] tapado = new boolean[w * d];
+		for (int z = 0; z < d; z++) {
+			for (int x = 0; x < w; x++) {
+				if (boa[z * w + x] || !chao(v, x, y, z, false)) {
+					continue;
+				}
+				boolean[] achou = new boolean[4];
+				for (int k = 0; k < 4; k++) {
+					int nx = x;
+					int nz = z;
+					for (int passo = 1; passo <= ALCANCE_DO_BURACO; passo++) {
+						nx += DX[k];
+						nz += DZ[k];
+						if (nx < 0 || nz < 0 || nx >= w || nz >= d || !chao(v, nx, y, nz, oficina)) {
+							break;
+						}
+						if (boa[nz * w + nx]) {
+							achou[k] = true;
+							break;
+						}
+					}
+				}
+				tapado[z * w + x] = achou[0] && achou[2] || achou[1] && achou[3];
+			}
+		}
+		return tapado;
+	}
+
+	/**
+	 * As PORTAS do cômodo (a 4ª leva): os vizinhos abertos que não são dele (a passagem, o vão, o buraco da parede), juntos pela vizinhança
+	 * (a porta larga e o corredor contam uma vez só).
+	 */
+	private static int contarPortas(Volume v, Comodo cm, int y) {
+		int w = cm.largura;
+		int n = cm.dele.length;
+		boolean[] fora = new boolean[n];
+		List<Integer> lista = new ArrayList<>();
+		int[] grupoDe = new int[n];
+		for (int c : cm.celulas) {
+			for (int k = 0; k < 4; k++) {
+				int nx = c % w + DX[k];
+				int nz = c / w + DZ[k];
+				if (nx < 0 || nz < 0 || nx >= w || nz * w + nx >= n) {
+					// a beira do lote também é uma saída
+					if (!v.em(nx, y, nz).solida()) {
+						lista.add(-1);
+					}
+					continue;
+				}
+				int ni = nz * w + nx;
+				if (!cm.dele[ni] && !fora[ni] && !v.em(nx, y, nz).solida()) {
+					fora[ni] = true;
+					lista.add(ni);
+				}
+			}
+		}
+		int grupos = lista.contains(-1) ? 1 : 0;
+		for (int i : lista) {
+			if (i < 0 || grupoDe[i] != 0) {
+				continue;
+			}
+			grupos++;
+			List<Integer> fila = new ArrayList<>();
+			fila.add(i);
+			grupoDe[i] = grupos;
+			for (int k = 0; k < fila.size(); k++) {
+				int a = fila.get(k);
+				for (int j = 0; j < 4; j++) {
+					int nx = a % w + DX[j];
+					int nz = a / w + DZ[j];
+					if (nx < 0 || nz < 0 || nx >= w || nz * w + nx >= n) {
+						continue;
+					}
+					int ni = nz * w + nx;
+					if (fora[ni] && grupoDe[ni] == 0) {
+						grupoDe[ni] = grupos;
+						fila.add(ni);
+					}
+				}
+			}
+		}
+		return grupos;
+	}
+
+	/**
+	 * A distância (em passos, pelas passagens do andar: a porta, o corredor de 1) do cômodo 'de' até o 'ate', no mesmo y; MAX_VALUE se não
+	 * se chega (a 4ª leva: a cozinha perto da sala).
+	 */
+	public static int distancia(Comodo de, Comodo ate) {
+		if (de.y != ate.y || de.passagem == null || de.largura != ate.largura) {
+			return Integer.MAX_VALUE;
+		}
+		int w = de.largura;
+		int n = de.dele.length;
+		int[] dist = new int[n];
+		java.util.Arrays.fill(dist, -1);
+		int[] fila = new int[n];
+		int ini = 0;
+		int fim = 0;
+		for (int c : de.celulas) {
+			dist[c] = 0;
+			fila[fim++] = c;
+		}
+		while (ini < fim) {
+			int a = fila[ini++];
+			for (int k = 0; k < 4; k++) {
+				int nx = a % w + DX[k];
+				int nz = a / w + DZ[k];
+				if (nx < 0 || nz < 0 || nx >= w || nz * w + nx >= n) {
+					continue;
+				}
+				int ni = nz * w + nx;
+				if (dist[ni] >= 0) {
+					continue;
+				}
+				if (ate.dele[ni]) {
+					return dist[a] + 1;
+				}
+				if (de.passagem[ni]) {
+					dist[ni] = dist[a] + 1;
+					fila[fim++] = ni;
+				}
+			}
+		}
+		return Integer.MAX_VALUE;
 	}
 
 	/** A célula a céu aberto (a praça, o parque): a calçada, o chão, o piso ou o concreto embaixo, e nada sólido nela nem em cima. */

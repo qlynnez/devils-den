@@ -136,6 +136,19 @@ class InterioresTest {
 		exige(porAmbiente, Ambiente.DELEGACIA, Mobilia.MESA_DE_ESCRITORIO, Mobilia.ARQUIVO_DE_ACO, Mobilia.ARMARIO_DE_ARMAS, Mobilia.BALCAO,
 				Mobilia.GRADE_DE_CELA, Mobilia.PORTA_DE_CELA, Mobilia.BELICHE);
 		exige(porAmbiente, Ambiente.BOMBEIROS, Mobilia.ARMARIO_DE_BOMBEIRO, Mobilia.MANGUEIRA_ENROLADA, Mobilia.CAPACETES_NO_GANCHO);
+		// a 4ª leva: a oficina do posto (e a conveniência dele), as caras novas da loja, o estoque do mercado, a enfermaria cheia e os
+		// enfeites (o quadro, o vaso, a cortina)
+		exige(porAmbiente, Ambiente.OFICINA, Mobilia.BANCADA_DE_FERRAMENTAS, Mobilia.PILHA_DE_PNEUS, Mobilia.MACACO_HIDRAULICO,
+				Mobilia.CARRINHO_DE_FERRAMENTAS);
+		exige(porAmbiente, Ambiente.LAVANDERIA, Mobilia.MAQUINA_DE_LAVAR, Mobilia.CESTO_DE_ROUPA);
+		exige(porAmbiente, Ambiente.CABELEIREIRO, Mobilia.BANCADA_COM_ESPELHO, Mobilia.CADEIRA_DE_CABELEIREIRO, Mobilia.SECADOR_DE_CABELO);
+		exige(porAmbiente, Ambiente.DEPOSITO, Mobilia.CAIXA_DE_PAPELAO, Mobilia.ENGRADADOS);
+		exige(porAmbiente, Ambiente.ENFERMARIA, Mobilia.CAMA_HOSPITALAR, Mobilia.MONITOR_HOSPITALAR, Mobilia.BIOMBO, Mobilia.ARMARIO_DE_REMEDIOS);
+		exige(porAmbiente, Ambiente.SALA, Mobilia.QUADRO_NA_PAREDE, Mobilia.CORTINA_RASGADA);
+		exige(porAmbiente, Ambiente.RECEPCAO, Mobilia.QUADRO_NA_PAREDE, Mobilia.VASO_DECORATIVO);
+		exige(porAmbiente, Ambiente.SHOPPING, Mobilia.VASO_DECORATIVO);
+		// o posto: a loja de conveniência por dentro (a vendinha) e a oficina
+		exige(porAmbiente, Ambiente.VENDINHA, Mobilia.BALCAO_COM_CAIXA, Mobilia.GELADEIRA_DE_BEBIDAS);
 		System.out.println("[InterioresTest] os móveis por ambiente: " + porAmbiente);
 	}
 
@@ -158,7 +171,9 @@ class InterioresTest {
 			int ly = m.y() - p.piso();
 			int lz = m.z() - p.z0();
 			Peca aqui = v.em(lx, ly, lz);
-			assertTrue(aoAr ? !aqui.solida() : aqui == Peca.AR, "fora do ar do Volume: " + m + " em " + aqui);
+			// a oficina do posto (a 4ª leva): o ar de dentro não é desenhado (o NADA), em cima do concreto
+			boolean daOficina = aqui == Peca.NADA && v.em(lx, ly - 1, lz) == Peca.CONCRETO;
+			assertTrue(aoAr ? !aqui.solida() : aqui == Peca.AR || daOficina, "fora do ar do Volume: " + m + " em " + aqui);
 			assertTrue(v.em(lx, ly - 1, lz).solida(), "voando: " + m);
 			Comodo dele = null;
 			Ambiente amb = null;
@@ -188,8 +203,9 @@ class InterioresTest {
 			assertTrue(outra != null && outra.mobilia() == m.mobilia() && outra.pes() != m.pes() && outra.rumo() == m.rumo(), "a cama partida: " + m);
 			assertTrue(ox >> 4 == m.x() >> 4 && oz >> 4 == m.z() >> 4, "o duplo atravessa a divisa de chunk (o Mobiliar não o põe): " + m);
 		}
-		// o caminho e a densidade, cômodo a cômodo
-		for (Comodo c : comodos) {
+		// o caminho e a densidade, cômodo a cômodo (a densidade do ambiente: o mercado e o galpão enchem mais, a 4ª leva)
+		for (int kc = 0; kc < comodos.size(); kc++) {
+			Comodo c = comodos.get(kc);
 			int livres = 0;
 			int fechados = 0;
 			boolean[] passa = new boolean[c.reservada.length];
@@ -205,7 +221,7 @@ class InterioresTest {
 			if (fechados == 0) {
 				continue;
 			}
-			assertTrue(fechados <= Math.max(2, Math.round(c.tamanho() * Interiores.Arranjo.densidade(p.estado())) + 1),
+			assertTrue(fechados <= Math.max(2, Math.round(c.tamanho() * Interiores.Arranjo.densidade(p.estado(), ambientes[kc])) + 1),
 					"denso demais: " + fechados + " em " + c.tamanho());
 			Set<Integer> vistos = new HashSet<>();
 			List<Integer> fila = new ArrayList<>();
@@ -231,6 +247,154 @@ class InterioresTest {
 			}
 			assertTrue(vistos.size() >= Interiores.CAMINHO * livres - 1e-9, "o caminho fechado: " + vistos.size() + " de " + livres);
 		}
+	}
+
+	/** Os móveis de um cômodo (pelo y e pela célula). */
+	private static List<Interiores.Movel> doComodo(Predio p, Comodo c, List<Interiores.Movel> moveis) {
+		List<Interiores.Movel> dele = new ArrayList<>();
+		for (Interiores.Movel m : moveis) {
+			if (m.y() - p.piso() == c.y && c.contem(m.x() - p.x0(), m.z() - p.z0())) {
+				dele.add(m);
+			}
+		}
+		return dele;
+	}
+
+	@Test
+	void oMercadoCheioDeGondolasEmCorredoresComOsCaixasNaFrente() {
+		// a 4ª leva (16/10/2026; a foto mostrou o mercado com pouca gôndola): o salão (o maior do térreo) com as gôndolas em corredores de
+		// través da fachada e os caixas em fila perto dela; o fundo, o estoque
+		SplittableRandom r = new SplittableRandom(4016);
+		int saloes = 0;
+		int celulas = 0;
+		int gondolas = 0;
+		int caixas = 0;
+		int naFrente = 0;
+		int deTraves = 0;
+		for (int k = 0; k < 100; k++) {
+			Predio p = predio(Tipo.MERCADO, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] amb = Interiores.ambientes(p, comodos);
+			List<Interiores.Movel> moveis = Interiores.de(p, v);
+			for (int c = 0; c < comodos.size(); c++) {
+				if (amb[c] != Ambiente.MERCADO || comodos.get(c).tamanho() < 100) {
+					continue;
+				}
+				Comodo cm = comodos.get(c);
+				saloes++;
+				celulas += cm.tamanho();
+				int linha = Integer.MAX_VALUE;
+				for (int i : cm.celulas) {
+					linha = Math.min(linha, fundo(p, p.x0() + i % cm.largura, p.z0() + i / cm.largura));
+				}
+				int lado = switch (p.frente()) {
+					case NORTE, SUL -> 1;
+					case LESTE, OESTE -> 0;
+				};
+				for (Interiores.Movel m : doComodo(p, cm, moveis)) {
+					if (m.mobilia() == Mobilia.GONDOLA) {
+						gondolas++;
+						deTraves += (m.rumo() & 1) == lado ? 1 : 0;
+					} else if (m.mobilia() == Mobilia.CAIXA_DE_MERCADO) {
+						caixas++;
+						naFrente += fundo(p, m.x(), m.z()) - linha <= 5 ? 1 : 0;
+					}
+				}
+			}
+		}
+		System.out.println("[InterioresTest] o mercado: " + saloes + " salões, " + gondolas + " gôndolas em " + celulas + " células ("
+				+ deTraves + " de través), " + naFrente + " de " + caixas + " caixas na frente");
+		assertTrue(saloes > 40, "poucos salões: " + saloes);
+		assertTrue(gondolas >= celulas * 0.12, "pouca gôndola: " + gondolas + " em " + celulas);
+		assertTrue(deTraves >= gondolas * 0.8, "as gôndolas fora dos corredores: " + deTraves + " de " + gondolas);
+		assertTrue(caixas > saloes && naFrente >= caixas * 0.85, "os caixas longe da frente: " + naFrente + " de " + caixas);
+	}
+
+	@Test
+	void aCasaPoeOBanheiroNoComodoDeUmaPortaEACozinhaPertoDaSala() {
+		// a 4ª leva: o banheiro é o menor (até 12) de uma porta só, quando há um; a cozinha é o cômodo mais perto da sala
+		SplittableRandom r = new SplittableRandom(4017);
+		int banheiros = 0;
+		int deUmaPorta = 0;
+		int comCandidato = 0;
+		int pares = 0;
+		int perto = 0;
+		for (int k = 0; k < 300; k++) {
+			Predio p = predio(k % 3 == 0 ? Tipo.CASA : k % 3 == 1 ? Tipo.SOBRADO : Tipo.EDIFICIO, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] amb = Interiores.ambientes(p, comodos);
+			for (int a = 0; a < comodos.size(); a++) {
+				Comodo c = comodos.get(a);
+				if (amb[a] == Ambiente.BANHEIRO) {
+					banheiros++;
+					boolean havia = false;
+					for (int b = 0; b < comodos.size(); b++) {
+						Comodo o = comodos.get(b);
+						havia |= o.y == c.y && amb[b].daCasa() && amb[b] != Ambiente.SALA && o.tamanho() >= 4 && o.tamanho() <= 12 && o.portas == 1;
+					}
+					if (havia) {
+						comCandidato++;
+						deUmaPorta += c.portas == 1 ? 1 : 0;
+					}
+				}
+				if (amb[a] != Ambiente.SALA) {
+					continue;
+				}
+				for (int b = 0; b < comodos.size(); b++) {
+					if (amb[b] != Ambiente.COZINHA || comodos.get(b).y != c.y) {
+						continue;
+					}
+					pares++;
+					int dc = Comodos.distancia(c, comodos.get(b));
+					boolean melhor = true;
+					for (int q = 0; q < comodos.size(); q++) {
+						if (amb[q] == Ambiente.QUARTO && comodos.get(q).y == c.y && comodos.get(q).tamanho() >= 6) {
+							melhor &= dc <= Comodos.distancia(c, comodos.get(q));
+						}
+					}
+					perto += melhor ? 1 : 0;
+				}
+			}
+		}
+		System.out.println("[InterioresTest] a casa: " + banheiros + " banheiros; " + deUmaPorta + " de uma porta nos " + comCandidato
+				+ " andares que tinham um assim; a cozinha mais perto da sala em " + perto + " de " + pares);
+		assertTrue(banheiros > 50 && deUmaPorta == comCandidato, "o banheiro de mais de uma porta havendo o de uma: " + deUmaPorta + " de " + comCandidato);
+		assertTrue(pares > 50 && perto == pares, "a cozinha longe da sala: " + perto + " de " + pares);
+	}
+
+	@Test
+	void aEnfermariaComAsCamasEOsAparelhos() {
+		// a 4ª leva (a foto mostrou o quarto vazio): a enfermaria de 20 ou mais tem uma cama a cada 12 células, no mínimo, e a cama tem o
+		// soro ou o monitor ao lado
+		SplittableRandom r = new SplittableRandom(4018);
+		int quartos = 0;
+		int celulas = 0;
+		int camas = 0;
+		int aparelhos = 0;
+		for (int k = 0; k < 40; k++) {
+			Predio p = predio(Tipo.HOSPITAL, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Ambiente[] amb = Interiores.ambientes(p, comodos);
+			List<Interiores.Movel> moveis = Interiores.de(p, v);
+			for (int c = 0; c < comodos.size(); c++) {
+				if (amb[c] != Ambiente.ENFERMARIA || comodos.get(c).tamanho() < 20) {
+					continue;
+				}
+				quartos++;
+				celulas += comodos.get(c).tamanho();
+				for (Interiores.Movel m : doComodo(p, comodos.get(c), moveis)) {
+					camas += m.mobilia() == Mobilia.CAMA_HOSPITALAR && !m.pes() ? 1 : 0;
+					aparelhos += m.mobilia() == Mobilia.SUPORTE_DE_SORO || m.mobilia() == Mobilia.MONITOR_HOSPITALAR ? 1 : 0;
+				}
+			}
+		}
+		System.out.println("[InterioresTest] a enfermaria: " + camas + " camas e " + aparelhos + " aparelhos em " + quartos + " quartos ("
+				+ celulas + " células)");
+		assertTrue(quartos > 50 && camas * 12 >= celulas, "poucas camas: " + camas + " em " + celulas);
+		assertTrue(aparelhos >= camas * 0.7, "as camas sem o soro nem o monitor: " + aparelhos + " de " + camas);
 	}
 
 	@Test
