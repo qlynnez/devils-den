@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/gaveteiro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

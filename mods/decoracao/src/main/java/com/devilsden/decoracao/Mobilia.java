@@ -4,7 +4,8 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Os MÓVEIS da decoração (a 1ª e a 2ª leva, 15/10/2026), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
+ * Os MÓVEIS da decoração (a 1ª e a 2ª leva, 15/10/2026; a 3ª, 16/10/2026: os guardados, a delegacia, a cela, os bombeiros, o galpão, o
+ * refeitório e o lixo na meia-laje), sem o jogo: o nome do bloco (o id em minúsculas), se tomba (o estado TOMBADO: o
  * móvel caído de frente), se é DUPLO (dois blocos, a cabeceira e os pés: as camas, a escada rolante, a sinuca), se é PASSÁVEL (as camadas
  * no chão e a cesta não fecham o caminho) e a ALTURA do formato (px). A ORDEM é a do lab/gera_decoracao.py (o BlocosDaDecoracaoTest confere os arquivos de cada um).
  * ⚑ Os novos entram no FIM.
@@ -43,7 +44,19 @@ public enum Mobilia {
 	MESA_DE_JANTAR(true, 13), PRIVADA(false, 15), PIA_DE_BANHEIRO(false, 13), BOX_DE_BANHEIRO(false, 16),
 	// o lixo das ruas (e dos cômodos)
 	SACO_DE_LIXO(false, 10), SACOS_DE_LIXO(false, 11), ENTULHO_SOLTO(false, 6), LIXO_ESPALHADO(false, 1), PNEU_SOLTO(false, 4),
-	CAIXA_DE_PAPELAO(true, 11);
+	CAIXA_DE_PAPELAO(true, 11),
+	// ------------------------------------------------------------------------------------------------ a 3ª leva (16/10/2026)
+	// os guardados novos (o overhaul do loot: o baú e o barril viram o móvel do cômodo)
+	GAVETEIRO(true, 13), ARMARIO_DE_COZINHA(true, 16), ARMARIO_DE_ARMAS(true, 16), ARMARIO_DE_BOMBEIRO(true, 16),
+	BANCADA_DE_FERRAMENTAS(false, 14), TAMBOR(true, 15),
+	// a delegacia e o presídio
+	GRADE_DE_CELA(false, 16), PORTA_DE_CELA(false, 16), BELICHE(false, 16), PRIVADA_DE_ACO(false, 12),
+	// os bombeiros
+	MANGUEIRA_ENROLADA(false, 5), CAPACETES_NO_GANCHO(true, 14),
+	// o galpão e o refeitório (as indústrias)
+	PRATELEIRA_PORTA_PALLET(false, 16), MESA_DE_REFEITORIO(false, 12),
+	// o lixo na calçada de meia-laje (a camada fina, meio bloco abaixo: em cima da laje)
+	LIXO_NA_LAJE(false, 1), PAPELADA_NA_LAJE(false, 1);
 
 	/** Pode tombar (há o modelo deitado)? */
 	public final boolean tomba;
@@ -67,7 +80,26 @@ public enum Mobilia {
 
 	/** Não fecha o caminho (as camadas no chão: a papelada, o tapete, o lixo, os cacos; a cesta baixa: o jogador passa por cima)? */
 	public boolean passavel() {
-		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS;
+		return this == PAPELADA || this == CESTA || this == TAPETE_SUJO || this == LIXO_ESPALHADO || this == GARRAFAS_QUEBRADAS
+				|| this == PORTA_DE_CELA || this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE;
+	}
+
+	/** A camada que fica meio bloco abaixo (em cima da laje de meio bloco da calçada: a 3ª leva)? */
+	public boolean naLaje() {
+		return this == LIXO_NA_LAJE || this == PAPELADA_NA_LAJE;
+	}
+
+	/**
+	 * Os GUARDADOS (a 3ª leva, 16/10/2026; o overhaul do loot, [[loot-overhaul-futuro]]): têm o inventário de 27 e abrem como o baú. O baú e o
+	 * barril que a Construcao põe viram um deles, com a mesma tabela de loot (Guardados); os que o Interiores põe nascem vazios (já revirados).
+	 */
+	private static final Set<Mobilia> GUARDADOS = Set.of(ARQUIVO_DE_ACO, ARMARIO_DE_REMEDIOS, CARRINHO_DE_EMERGENCIA, GELADEIRA_DE_BEBIDAS,
+			ARMARIO_DE_ACO, CRIADO_MUDO, GUARDA_ROUPA, GELADEIRA, GAVETEIRO, ARMARIO_DE_COZINHA, ARMARIO_DE_ARMAS, ARMARIO_DE_BOMBEIRO,
+			BANCADA_DE_FERRAMENTAS, TAMBOR);
+
+	/** Tem o inventário (abre como baú)? */
+	public boolean guardado() {
+		return GUARDADOS.contains(this);
 	}
 
 	/** Os de madeira (e os de pano e de papel): o som de madeira e o machado (a tag "axe" do lab/gera_decoracao.py; o teste confere). */
@@ -78,7 +110,9 @@ public enum Mobilia {
 			ESTANTE_DE_LIVROS, BANCO_DE_IGREJA, ALTAR, AMBAO, CAMA_DE_CASAL, CAMA_DE_SOLTEIRO,
 			CRIADO_MUDO, GUARDA_ROUPA, SOFA, POLTRONA, MESA_DE_CENTRO, TAPETE_SUJO,
 			PIA_DE_COZINHA, MESA_DE_JANTAR, SACO_DE_LIXO, SACOS_DE_LIXO, LIXO_ESPALHADO,
-			CAIXA_DE_PAPELAO);
+			CAIXA_DE_PAPELAO,
+			// a 3ª leva
+			GAVETEIRO, ARMARIO_DE_COZINHA, BANCADA_DE_FERRAMENTAS, LIXO_NA_LAJE, PAPELADA_NA_LAJE);
 
 	/** De madeira (o som de madeira e o machado)? */
 	public boolean madeira() {

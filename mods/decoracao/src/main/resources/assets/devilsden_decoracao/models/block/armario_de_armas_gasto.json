@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_armas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_verde_gasto",
+    "aco_verde": "devilsden_decoracao:block/aco_verde_gasto",
+    "veneziana_verde": "devilsden_decoracao:block/veneziana_verde_gasto",
+    "latao": "devilsden_decoracao:block/latao_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto"
+  }
+}

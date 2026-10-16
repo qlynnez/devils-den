@@ -12,8 +12,8 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  * jogo: em cada coluna de CALÇADA das ruas das cidades (a rua da vila e a avenida da metrópole; nunca a pista, o canteiro, a rodovia nem a
  * ferrovia: a mesma regra da Estrada, o Leito.faixa), com a chance CHANCE, um monte de lixo: os sacos, o lixo espalhado, o entulho, o pneu
  * solto, a caixa de papelão, a papelada. Tudo sai da posição (o sorteio pelo x e pelo z, com o sal do lixo): o chunk gerado antes ou depois
- * dá o mesmo. O Mobiliar põe no mundo só onde o topo da calçada é um bloco inteiro (na laje de meio bloco o lixo ficaria voando), o mundo
- * tem ar e não há veículo. Os números são proposta do agente.
+ * dá o mesmo. O Mobiliar põe no mundo onde o mundo tem ar e não há veículo; desde a 3ª leva (16/10/2026), também na calçada de laje de
+ * meio bloco: lá o monte vira a camada fina (naLaje), desenhada meio bloco abaixo, em cima da laje. Os números são proposta do agente.
  */
 public final class LixoNasRuas {
 	/** A chance de cada coluna de calçada ter um monte de lixo. */
@@ -31,6 +31,11 @@ public final class LixoNasRuas {
 	static Mobilia sortear(double u) {
 		return u < 0.18 ? Mobilia.SACO_DE_LIXO : u < 0.30 ? Mobilia.SACOS_DE_LIXO : u < 0.54 ? Mobilia.LIXO_ESPALHADO : u < 0.68
 				? Mobilia.ENTULHO_SOLTO : u < 0.80 ? Mobilia.PNEU_SOLTO : u < 0.92 ? Mobilia.CAIXA_DE_PAPELAO : Mobilia.PAPELADA;
+	}
+
+	/** O monte na calçada de meia-laje: a camada fina, meio bloco abaixo (a papelada fica papelada; o resto vira o lixo espalhado). */
+	public static Mobilia naLaje(Mobilia m) {
+		return m == Mobilia.PAPELADA ? Mobilia.PAPELADA_NA_LAJE : Mobilia.LIXO_NA_LAJE;
 	}
 
 	static double dado(int x, int z, int canal) {

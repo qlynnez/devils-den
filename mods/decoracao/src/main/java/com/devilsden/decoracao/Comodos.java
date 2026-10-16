@@ -73,8 +73,8 @@ public final class Comodos {
 		}
 	}
 
-	static final int[] DX = {0, 1, 0, -1};
-	static final int[] DZ = {-1, 0, 1, 0};
+	public static final int[] DX = {0, 1, 0, -1};
+	public static final int[] DZ = {-1, 0, 1, 0};
 
 	/** Os cômodos de dentro do prédio, andar por andar (o y crescente), cada um na ordem da busca. */
 	public static List<Comodo> de(Volume v) {

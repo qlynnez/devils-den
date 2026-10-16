@@ -46,6 +46,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * /dd decoracao contar RAIO NOME        quantos móveis por ambiente e por tipo nos prédios a até RAIO (a conta, sem gerar o mundo)
  * /dd decoracao vitrine                 todos os móveis em grade na frente de quem chamou, nos três estados
  * /dd decoracao lixo INDICE             a câmera na calçada, olhando o INDICE-ésimo monte de lixo mais perto (a 2ª leva, LixoNasRuas)
+ * /dd decoracao guardado INDICE         a câmera a 3 blocos da frente do INDICE-ésimo guardado mais perto (a 3ª leva: o baú que virou móvel)
+ * /dd decoracao industria MOVEL INDICE  a câmera a 3 blocos da frente do INDICE-ésimo MOVEL (o id: mesa_de_refeitorio, prateleira_porta_pallet,
+ *                                       mesa_de_escritorio...) dos interiores da indústria mais perto (a 3ª leva, InterioresDaIndustria)
  * </pre>
  * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca e, da 2ª leva (15/10/2026), loja_de_roupa,
  * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete. A câmera fica no canto do cômodo mais longe do meio dele
@@ -69,7 +72,14 @@ final class IrNaDecoracao {
 				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine))
 				.then(Commands.literal("lixo")
 						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
-								.executes(IrNaDecoracao::lixo)))));
+								.executes(IrNaDecoracao::lixo)))
+				.then(Commands.literal("guardado")
+						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+								.executes(IrNaDecoracao::guardado)))
+				.then(Commands.literal("industria")
+						.then(Commands.argument("movel", StringArgumentType.word())
+								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+										.executes(IrNaDecoracao::industria))))));
 	}
 
 	private record NoPredio(Planta planta, Predio predio) {
@@ -278,6 +288,86 @@ final class IrNaDecoracao {
 		jogador.teleportTo(level, x0 + 25, y + 12, z0 - 10, 0, 45);
 		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine: " + todos.length + " móveis nos 3 estados"), false);
 		return 1;
+	}
+
+	/** A câmera a 3 blocos da frente do móvel (no rumo dele), na altura dos olhos, olhando para ele. */
+	private static int olhar(CommandContext<CommandSourceStack> ctx, ServerPlayer jogador, int x, int y, int z, int rumo, String texto) {
+		double cx = x + 0.5 + 3 * Comodos.DX[rumo & 3];
+		double cz = z + 0.5 + 3 * Comodos.DZ[rumo & 3];
+		float yaw = (float) Math.toDegrees(Math.atan2(-(x + 0.5 - cx), z + 0.5 - cz));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), cx, y + 0.1, cz, yaw, 20);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
+	}
+
+	/** O INDICE-ésimo guardado (o baú que virou móvel) dos prédios mais perto. */
+	private static int guardado(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<Object[]> todos = new ArrayList<>();
+		for (Planta planta : rodovias.plantasPerto(px - 1500, pz - 1500, px + 1500, pz + 1500)) {
+			for (Predio p : planta.predios()) {
+				for (com.devilsden.decoracao.Guardados.Guardado g : Mobiliar.guardadosDoPredio(rodovias, planta, p)) {
+					todos.add(new Object[] {g, p});
+				}
+			}
+		}
+		todos.sort(Comparator.comparingDouble(o -> {
+			com.devilsden.decoracao.Guardados.Guardado g = (com.devilsden.decoracao.Guardados.Guardado) o[0];
+			return Math.hypot(g.x() - px, g.z() - pz);
+		}));
+		if (indice >= todos.size()) {
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + todos.size() + " guardados a até 1500 blocos"));
+			return 0;
+		}
+		com.devilsden.decoracao.Guardados.Guardado g = (com.devilsden.decoracao.Guardados.Guardado) todos.get(indice)[0];
+		Predio p = (Predio) todos.get(indice)[1];
+		return olhar(ctx, jogador, g.x(), g.y(), g.z(), g.rumo(), String.format(Locale.ROOT, "[dd] decoracao guardado %d: %s (%s) em (%d, %d, %d), %s %s",
+				indice, g.mobilia().id(), g.barril() ? "era barril" : "era baú", g.x(), g.y(), g.z(), p.tipo(), g.estado()));
+	}
+
+	/** O INDICE-ésimo móvel do tipo dado nos interiores da indústria mais perto. */
+	private static int industria(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Mobilia alvo;
+		try {
+			alvo = Mobilia.valueOf(StringArgumentType.getString(ctx, "movel").toUpperCase(Locale.ROOT));
+		} catch (IllegalArgumentException e) {
+			ctx.getSource().sendFailure(Component.literal("[dd] móvel desconhecido"));
+			return 0;
+		}
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		com.devilsden.ruinas.industria.IndustriasDoMundo mundo = com.devilsden.ruinas.industria.IndustriasDoMundo.de(jogador.serverLevel());
+		for (int raio : new int[] {4000, 16000}) {
+			List<Interiores.Movel> achados = new ArrayList<>();
+			for (com.devilsden.ruinas.industria.PlantaDaIndustria p : mundo.perto(px - raio, pz - raio, px + raio, pz + raio, 0)) {
+				List<Interiores.Movel> todos = new ArrayList<>(Mobiliar.daObra(p.entrada(), com.devilsden.decoracao.InterioresDaIndustria.DeQue.ENTRADA, 0.6));
+				for (com.devilsden.ruinas.industria.PlantaDaIndustria.LoteNoMundo l : p.lotes()) {
+					todos.addAll(Mobiliar.daObra(l.colocada(), com.devilsden.decoracao.InterioresDaIndustria.deQue(l.tipo()), l.estado()));
+				}
+				for (Interiores.Movel m : todos) {
+					if (m.mobilia() == alvo) {
+						achados.add(m);
+					}
+				}
+			}
+			achados.sort(Comparator.comparingDouble(m -> Math.hypot(m.x() - px, m.z() - pz)));
+			if (indice < achados.size()) {
+				Interiores.Movel m = achados.get(indice);
+				return olhar(ctx, jogador, m.x(), m.y(), m.z(), m.rumo(), String.format(Locale.ROOT, "[dd] decoracao industria %s %d: em (%d, %d, %d), %s",
+						alvo.id(), indice, m.x(), m.y(), m.z(), m.estado()));
+			}
+		}
+		ctx.getSource().sendFailure(Component.literal("[dd] nenhum " + alvo.id() + " " + indice + " nos distritos a até 16000 blocos"));
+		return 0;
 	}
 
 	/** A câmera a 5 blocos de um monte de lixo da calçada (o INDICE-ésimo mais perto, num raio de 20 chunks), olhando para ele. */

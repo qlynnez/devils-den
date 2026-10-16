@@ -1,10 +1,10 @@
 ---
-title: A decoração — o mod devilsden_decoracao (a 1ª e a 2ª leva): os móveis dos interiores das cidades e o lixo das calçadas
-atualizado: 15/10/2026
-cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 e decoracao-2
+title: A decoração — o mod devilsden_decoracao (a 1ª, a 2ª e a 3ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
+atualizado: 16/10/2026
+cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1, decoracao-2 e decoracao-3
 ---
 
-# A decoração (mod devilsden_decoracao, a 1ª e a 2ª leva)
+# A decoração (mod devilsden_decoracao, a 1ª, a 2ª e a 3ª leva)
 
 ## O que é
 
@@ -17,6 +17,14 @@ os manequins sem rosto), as caras da LOJA (o bar, o restaurante, a lanchonete, a
 quarto, a cozinha, o banheiro, a quitinete) e o lixo nas calçadas; e os retoques da 1ª (o escritório com as mesas agrupadas, a recepção
 com o balcão perto da porta da frente e as fileiras de cadeiras, as prateleiras também no vidro). Os guardados (o overhaul do loot), as
 peças junto dos carros e os tipos novos (o presídio, o quartel, a fábrica) ficam para a 3ª leva.
+
+A **3ª leva** (16/10/2026, mais 16 móveis, 101 ao todo; o pedido antigo do dono, 06/10/2026, [[loot-overhaul-futuro]]: sem baú do jogo,
+"armários, estantes, gabinetes, mesas, bolsas" com o loot): os **guardados** (o baú e o barril que a Construcao põe viram o móvel do
+cômodo, com o MESMO loot e abrindo como baú), a **delegacia** (as mesas, a cela de grade, o armário de armas vazio e fechado, o arquivo),
+os **bombeiros** (os armários, as mangueiras enroladas secas, os capacetes no gancho), a **indústria** (o escritório, o refeitório e os
+galpões das plantas do M4A5) e os retoques (o lixo também na calçada de meia-laje; as cadeiras da recepção viradas para o balcão). O
+presídio (o M4A3, feito ao mesmo tempo noutro ramo) já tem a linha pelo nome: a cela e o refeitório entram quando o tipo PRESIDIO existir.
+Ficam para depois: as peças junto dos carros, os itens próprios do loot (a tabela ainda é a das Ruínas) e o quartel.
 
 É um **mod próprio**, no nível 4: lê as Ruínas (os prédios desenhados, as ruas) e os Carros (para desviar dos veículos); ninguém o lê.
 **Não muda nenhum prédio**: lê o Volume pronto (`Rodovias.volume`, já com o estrago e a queda) e só escreve onde o Volume e o mundo têm
@@ -33,6 +41,13 @@ ar. O hash de antes das Ruínas e dos Carros fica igual.
 - `BlocosDaDecoracao`: registra um bloco e um item por móvel e a aba própria do criativo ("Devils Den: Decoração"). Os de madeira (e os
   de pano e de papel) soam como madeira e pedem machado; os outros, metal e picareta. Nenhum pega fogo.
 - O cliente (`DevilsDenDecoracaoClient`) põe todos no recorte (o vidro sujo, as grades, as camadas, a planta seca, as roupas).
+- Os **guardados** (desde a 3ª leva, `Mobilia.guardado`): o arquivo de aço, o armário de remédios, o carrinho de emergência, a geladeira
+  de bebidas, o armário de aço, o criado-mudo, o guarda-roupa, a geladeira e os novos (o gaveteiro, o armário de cozinha, o armário de
+  armas, o armário de bombeiro, a bancada de ferramentas, o tambor) são `bloco/BlocoGuardado`: o mesmo móvel com o inventário de 27
+  (`bloco/GuardadoBlockEntity`, o molde do barril do jogo, um tipo só `TIPO_GUARDADO`), abre na tela do baú, solta o que tem quando
+  quebra. Os que o Interiores põe nascem vazios (já revirados); só os que eram baú levam a tabela.
+- As formas finas (a 3ª leva): a grade da cela (o plano de 2 px no meio), a porta da cela aberta (só a folha no lado: passa-se pelo
+  resto) e a camada da meia-laje (meio bloco abaixo do bloco: `LIXO_NA_LAJE`, `PAPELADA_NA_LAJE`).
 
 Os 39 da 1ª leva: o escritório (a mesa, a mesa de baia, a cadeira giratória, o arquivo de aço, o bebedouro de galão vazio, a copiadora, o
 vaso com a planta seca, o quadro branco sem nada escrito, a papelada no chão); a vendinha (o balcão, o balcão com a caixa registradora, a
@@ -50,6 +65,13 @@ o criado-mudo, o guarda-roupa, o sofá, a poltrona, a TV de tubo apagada no rack
 geladeira, a pia seca, a mesa de jantar, a privada seca, a pia de banheiro seca, o box seco); o lixo (o saco, os sacos, o entulho solto, o
 lixo espalhado, o pneu solto, a caixa de papelão). O manequim, o armário de aço, o guarda-roupa e a geladeira passam de um bloco de altura
 no modelo (até 29 px); o formato fica em 16.
+
+Os 16 da 3ª leva: os guardados novos (o gaveteiro, o armário de cozinha, o armário de armas fechado e vazio, os três armários estreitos
+do bombeiro, a bancada com a morsa e o painel vazio, o tambor de 200 litros vazio); a delegacia e o presídio (a grade da cela, a porta da
+cela aberta, o beliche de ferro, a privada de aço seca); os bombeiros (a mangueira enrolada seca, os capacetes no gancho, sem emblema); a
+indústria (a prateleira porta-pallet quase vazia, a mesa comprida do refeitório com os bancos presos); a camada do lixo e da papelada
+na meia-laje. Os armários altos e a prateleira porta-pallet passam de um bloco no modelo (até 26 px); o formato fica em 16. As
+texturas novas: o aço laranja, a veneziana (a porta de vestiário com as frestas, a vermelha e a verde), a lona da mangueira e o tambor.
 
 ### Os modelos e as texturas (o lab)
 - `lab/gera_texturas_decoracao.py`: 60 materiais 16 x 16 por código, cada um em duas versões (a de sempre, já velha, e a `_gasto`: a
@@ -108,6 +130,40 @@ criado-mudo ao lado da de casa), o de dois blocos na parede (a escada rolante) e
 SOLTO. A sala põe o sofá de frente para a TV, a 3 ou 4, com a mesa de centro no meio; a cozinha põe o fogão e a geladeira ao lado da pia;
 a igreja põe o altar no meio do fundo (o encosto mais longe da porta da frente), os castiçais dos lados e o ambão.
 
+O que a 3ª leva acrescentou:
+- os AMBIENTES novos: a DELEGACIA (a sala da frente, o maior do térreo, e as outras salas grandes: o balcão a 2 da porta da frente, a
+  cela de grade num canto em 70% das salas de 40 ou mais, o armário de armas, os arquivos, os grupos de mesas, a mesa do interrogatório,
+  as cadeiras de espera, a papelada); a CELA (a sala de até 20 da delegacia é a própria cela: o beliche e a privada; a sala grande do
+  presídio, até 4 celas de grade); os BOMBEIROS (os armários vermelhos e os capacetes nas paredes, as mangueiras, o banco, a mesa); o
+  REFEITÓRIO (o balcão do bandejão, o fogão industrial, a geladeira, as mesas compridas em fileiras coladas) e o GALPÃO (as prateleiras
+  porta-pallet nas paredes e, no grande, em fileiras com o corredor de 4; a bancada, o armário, os tambores, os engradados, as caixas);
+- a CELA DE GRADE (`Arranjo.cela`): num canto em L, o miolo de 2 ou 3 por 2 ou 3, a grade fechando os dois lados de dentro com a porta
+  aberta no meio de um deles (o caminho entra por ela), a privada no canto e o beliche encostado; entra inteira ou não entra;
+- o retoque da RECEPÇÃO: as cadeiras viram para o balcão (o rumo do meio do cômodo para ele, as fileiras a partir de 2 atrás dele) e o
+  balcão vira para as cadeiras;
+- a tabela do tipo para o ambiente é pelo NOME (`Ambiente.POR_NOME`, não mais o switch sem default): o PRESIDIO já está nela (a CELA de
+  base; o maior do térreo, de 40 ou mais, é o refeitório). O tipo novo das Ruínas sem a linha reprova no InterioresTest.
+
+### Os guardados (Guardados, a 3ª leva)
+Conta pura: cada peça BAU, BARRIL e BARRIL_DEITADO do Volume (o `Arquiteto.guardar`) vira o móvel guardado do cômodo vizinho (o da frente
+do baú primeiro), virado como o baú (de costas para a parede), inteiro ou gasto (nunca tombado): o escritório, o arquivo (60%) ou o
+armário; a vendinha, a geladeira de bebidas ou o armário; o mercado, a geladeira de bebidas; a farmácia e a recepção, o armário de
+remédios (a enfermaria, 30% o carrinho de emergência); o quarto, o guarda-roupa (50%), o gaveteiro ou o criado-mudo; a cozinha, a
+geladeira ou o armário de cozinha; a sala, a igreja e o banheiro, o gaveteiro; o bar, o restaurante e a lanchonete, a geladeira de
+bebidas ou o armário de cozinha; a escola e o shopping, o armário de aço; a delegacia, o armário de armas ou o arquivo; os bombeiros, o
+armário de bombeiro; o tipo sem ambiente (o galpão, o armazém, o hangar), o barril vira o tambor e o baú a bancada (60%) ou o armário;
+o esqueleto e o muro, o gaveteiro largado. No mundo, o Mobiliar só troca onde ainda está o baú ou o barril do jogo: lê a tabela e a
+semente do loot dele (`LootTable`, `LootTableSeed`, como o jogo grava), tira o baú e põe o móvel com as mesmas (o "já saqueado", sem
+tabela, vira o móvel vazio). As Ruínas não mudam.
+
+### A indústria (InterioresDaIndustria, a 3ª leva)
+A obra pronta de cada lote do distrito (a `Obra.Pronta` do M4A5, no quadro u, y, v) vira um Volume (o y 0 sólido é o piso; o concreto nos
+y múltiplos de 4, a laje; o reboco e o tijolo, a parede; a telha, o telhado; o vidro, o portão), e a mesma conta (Comodos e as receitas
+do Interiores) mobilia o que tem teto: na ENTRADA, o escritório e o refeitório (o cômodo do térreo de 6 a 80 células; a guarita fica
+vazia); nos LOTES, os galpões (o cômodo de 12 ou mais que enche 85% da caixa dele: o silo redondo fica vazio); na subestação, a casa de
+comando é escritório. Os móveis voltam ao mundo girados pela colocada; nada de dois blocos. O Mobiliar põe só onde o mundo tem ar e fora
+das células dos veículos do distrito (o `NaIndustria.perto`).
+
 ### No mundo (Mobiliar)
 O gancho `Estrada.DEPOIS` (registrado no `DevilsDenDecoracao`): em cada chunk, os prédios com ambiente que encostam nele, os móveis deles
 (guardados pela semente do prédio, até 1.500 prédios; esquecidos no LOAD do mundo) que caem no chunk. Cada um só entra se o mundo tem
@@ -124,15 +180,20 @@ nunca a pista, o canteiro, a rodovia nem a ferrovia; a coluna é de quem a Estra
 onde a rua chega na rodovia a pista da rodovia ganha; perto do trilho, nada), com 4% de chance (`CHANCE`), um monte: os sacos (30%), o lixo espalhado (24%), o
 entulho (14%), o pneu solto (12%), a caixa de papelão (12%), a papelada (8%); o rumo e o estado também saem da posição. O Mobiliar acha o
 topo da calçada pela conta (o greide da rua e o `Leito.topoDaCalcada`, como os bicicletários; não o heightmap, que punha o lixo no teto do
-ponto de ônibus) e só põe onde o topo é um bloco inteiro (na laje de meio bloco ficaria voando), o mundo tem ar e não há veículo.
+ponto de ônibus) e põe onde o mundo tem ar e não há veículo. Na calçada de **meia-laje** (desde a 3ª leva), o monte vira a camada fina
+(`LixoNasRuas.naLaje`: a papelada fica papelada, o resto o lixo espalhado), posta no bloco de cima da laje e desenhada meio bloco abaixo,
+em cima dela; só se a laje de baixo está mesmo ali.
 ⚠ Só nos chunks novos.
 
 ## Onde quebra, e como se percebe
 - **O cubo roxo no jogo:** um móvel no enum sem os JSON (rodar `python lab/gera_decoracao.py`); o BlocosDaDecoracaoTest reprova antes.
-- **Um tipo novo de prédio (o presídio, o quartel, a fábrica):** o `Ambiente.doTipo` não compila sem a linha dele (de propósito).
+- **Um tipo novo de prédio (o quartel, a fábrica):** o InterioresTest reprova o tipo das Ruínas sem a linha no `Ambiente.POR_NOME`
+  (desde a 3ª leva; antes era o switch que não compilava). O PRESIDIO já tem a linha.
+- **O baú do jogo ainda no prédio:** o chunk foi gerado antes da 3ª leva, ou o baú estava fora do Volume (o Mobiliar só troca os do
+  desenho). O guardado sem loot: o baú já era o saqueado (15%, `Construcao.SAQUEADO`).
 - **O cômodo vazio demais:** o cômodo pode ter virado passagem (o gargalo: o corredor de 1 e o vão entre a escada e a parede não recebem
   nada) ou a densidade do prédio destruído chegou no teto. A prévia mostra as entradas (os pontos verdes).
-- **Pouco lixo na calçada:** a calçada com a laje de meio bloco não recebe (o topo não é inteiro); a metade das calçadas, mais ou menos.
+- **O lixo da meia-laje voando:** a laje de baixo sumiu depois (o mundo editado); o Mobiliar confere a laje na hora de pôr.
 
 ## O que conferir antes de mexer
 - Os testes: `ComodosTest` (os casos desenhados à mão), `InterioresTest` (200 prédios de cada tipo, 40 das torres, dos hospitais, dos
@@ -140,15 +201,21 @@ ponto de ônibus) e só põe onde o topo é um bloco inteiro (na laje de meio bl
   vezes, os móveis de cada ambiente das duas levas; o destruído com menos móveis e mais tombados; os retoques: as mesas do escritório
   agrupadas, o balcão da recepção a até 4 da fachada, a prateleira no vidro), `LixoNasRuasTest` (só na calçada, a rodovia limpa, a pista da rodovia
   ganha da calçada da rua no encontro, de tudo um pouco), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
-  machado) e `PreviaDosInterioresTest` (as plantas baixas, abaixo).
+  machado), `GuardadosTest` (a 3ª leva: um móvel guardado por baú, no lugar e no rumo dele, nunca tombado, o móvel de cada tipo de
+  prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel), `InterioresDaIndustriaTest` (as obras da
+  entrada e dos cinco tipos de lote: nada dentro de bloco nem voando, o escritório, o refeitório e o galpão com os móveis deles, a
+  colocada girada nos quatro rumos) e `PreviaDosInterioresTest` (as plantas baixas, abaixo). O InterioresTest ganhou a delegacia e os
+  bombeiros, a tabela pelo nome (o PRESIDIO), as cadeiras da recepção viradas para o balcão e a porta da cela entre as grades.
 - **As prévias sem o jogo:** o `PreviaDosInterioresTest` escreve a planta baixa de um andar mobiliado de cada ambiente
   (`decoracao_mercado.png`, `_farmacia`, `_vendinha`, `_conveniencia`, `_hospital_terreo`, `_hospital_quartos`, `_escritorio`, `_parque`,
   `_praca`; da 2ª leva, `_loja_roupa`, `_loja_bar`, `_loja_restaurante`, `_loja_lanchonete`, `_shopping_terreo`, `_shopping_alimentacao`,
-  `_escola`, `_igreja`, `_casa`, `_sobrado_cima`, `_edificio`) e a rua com o lixo (`decoracao_lixo_nas_ruas.png`), na pasta da variável
+  `_escola`, `_igreja`, `_casa`, `_sobrado_cima`, `_edificio`; da 3ª, `_delegacia`, `_bombeiros`, `_industria_entrada`,
+  `_industria_armazem`, `_industria_metalurgica`) e a rua com o lixo (`decoracao_lixo_nas_ruas.png`), na pasta da variável
   DEVILSDEN_PREVIAS, ou em `java.io.tmpdir/devilsden-previas-decoracao`.
-- **No jogo:** `/dd decoracao vitrine` (os 85, 17 por linha), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
-  mobiliado), `/dd decoracao lixo INDICE` (a câmera na calçada, olhando um monte) e `/dd decoracao contar RAIO NOME` (o `IrNaDecoracao` do
-  devilsden_dev); os roteiros são o `mods/dev/roteiros/decoracao-1.txt` e o `decoracao-2.txt` (mundo novo).
+- **No jogo:** `/dd decoracao vitrine` (os 101, 17 por linha), `/dd decoracao ir AMBIENTE INDICE` (a câmera dentro do cômodo mais
+  mobiliado), `/dd decoracao lixo INDICE` (a câmera na calçada, olhando um monte), `/dd decoracao guardado INDICE` e `/dd decoracao industria MOVEL INDICE` (a 3ª leva: a câmera
+  a 3 da frente do guardado, ou do móvel da indústria) e `/dd decoracao contar RAIO NOME` (o `IrNaDecoracao` do devilsden_dev); os
+  roteiros são o `mods/dev/roteiros/decoracao-1.txt`, o `decoracao-2.txt` e o `decoracao-3.txt` (mundo novo).
 - Os números (a densidade, o caminho, as chances do estado, das caras e do lixo, as receitas) são proposta do agente, para o dono revisar.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] · [[09-os-carros]] · [[05-ferramentas-de-teste]]   Origem: [[ambientacao-e-a-base]] · [[arte-texturas-e-modelos]] · [[nada-com-cara-de-padrao]] · [[loot-overhaul-futuro]] · [[props-junto-dos-veiculos]]

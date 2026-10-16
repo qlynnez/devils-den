@@ -439,8 +439,10 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
    Situação (15/10/2026): a **1ª e a 2ª leva** feitas, para o dono revisar (o mod `mods/decoracao`: 85 móveis; o escritório, a
    vendinha, o mercado, a farmácia, o hospital e a praça; o shopping, as caras da loja (o bar, o restaurante, a lanchonete, a loja de
    roupa), a escola, a igreja, a casa e o lixo nas calçadas; [[../arquitetura/14-a-decoracao]]); falta rodar os roteiros `decoracao-1`
-   e `decoracao-2` no jogo e as fotos. A 3ª leva (os guardados, as peças junto dos carros) e as linhas dos tipos novos do M4A3, dos
-   militares e das indústrias não começaram.
+   e `decoracao-2` no jogo e as fotos. A **3ª leva** (16/10/2026, 101 móveis): os guardados viram os móveis com o mesmo loot, a
+   delegacia, a cela, os bombeiros, o escritório, o refeitório e os galpões das indústrias, o lixo na meia-laje e as cadeiras da
+   recepção viradas para o balcão; o presídio liga pelo nome quando o M4A3 trouxer o tipo; falta o roteiro `decoracao-3` no jogo. As
+   peças junto dos carros, os itens próprios do loot e o quartel dos militares não começaram.
 5. **As animações**, por último (o abrir do porta-malas e das portas do M4b, com o Blender: perguntar antes de instalar).
 
 O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.

@@ -1,5 +1,7 @@
 package com.devilsden.decoracao;
 
+import java.util.Map;
+
 import com.devilsden.ruinas.cidade.Predio;
 
 /**
@@ -52,32 +54,52 @@ public enum Ambiente {
 	BANHEIRO,
 	/** A casa de um cômodo só (a quitinete): a cama, o fogão, a geladeira, o sofá e a TV juntos. */
 	QUITINETE,
+	// ------------------------------------------------------------------------------------------------ a 3ª leva (16/10/2026)
+	/** A delegacia: o balcão perto da porta, as mesas agrupadas, os arquivos, o armário de armas (vazio, fechado), a cela de grade no canto. */
+	DELEGACIA,
+	/** A cela (a sala pequena da delegacia; o bloco de celas do presídio): o beliche, a privada de aço e, na sala grande, as grades. */
+	CELA,
+	/** O quartel dos bombeiros: os armários vermelhos, os capacetes no gancho, as mangueiras enroladas (secas), o banco, a mesa. */
+	BOMBEIROS,
+	/** O refeitório (o da indústria e o do presídio): as mesas compridas com os bancos presos, o balcão, o fogão industrial, a geladeira. */
+	REFEITORIO,
+	/** O galpão da indústria: as prateleiras porta-pallet em fileiras, as bancadas de ferramentas, os tambores, os engradados. */
+	GALPAO,
 	/** Sem móvel (o depósito pequeno demais, o prédio sem interior). */
 	NENHUM;
 
 	/**
-	 * O ambiente de BASE do tipo do prédio. Switch sem default: o tipo novo do enum das Ruínas (o presídio do M4A3, o quartel, a fábrica) não
-	 * compila sem a linha dele aqui. A LOJA, o SHOPPING, a CASA e a ESCOLA são resolvidos cômodo a cômodo (Interiores.ambientes).
+	 * O ambiente de BASE de cada tipo de prédio, PELO NOME do tipo (a 3ª leva, 16/10/2026): o tipo novo das Ruínas que ainda não existe no main
+	 * (o PRESIDIO do M4A3, feito ao mesmo tempo) já tem a linha e se liga sozinho quando o tipo nascer. O AmbienteTest reprova o tipo das
+	 * Ruínas sem linha aqui (antes era o switch sem default que não compilava).
 	 */
-	public static Ambiente doTipo(Predio.Tipo tipo) {
-		return switch (tipo) {
-			case TORRE, TORRE_DE_CONTROLE, ESTACAO -> ESCRITORIO;
-			case CONVENIENCIA, POSTO -> VENDINHA;
+	static final Map<String, Ambiente> POR_NOME = Map.ofEntries(
+			Map.entry("TORRE", ESCRITORIO), Map.entry("TORRE_DE_CONTROLE", ESCRITORIO), Map.entry("ESTACAO", ESCRITORIO),
+			Map.entry("CONVENIENCIA", VENDINHA), Map.entry("POSTO", VENDINHA),
 			// a LOJA ganha a cara pelo sorteio (a vendinha, a roupa, o bar, o restaurante, a lanchonete)
-			case LOJA -> VENDINHA;
-			case MERCADO -> MERCADO;
-			case FARMACIA -> FARMACIA;
-			case HOSPITAL -> RECEPCAO;
-			case PARQUE, PRACA -> PRACA;
-			case SHOPPING, TERMINAL -> SHOPPING;
-			case ESCOLA -> ESCOLA;
-			case IGREJA -> IGREJA;
-			case CASA, SOBRADO, EDIFICIO -> SALA;
-			// a delegacia e os bombeiros esperam o M4A3 (o plano, seção 2)
-			case DELEGACIA, BOMBEIROS -> NENHUM;
-			// os que não têm interior de morar nem de comprar
-			case ESQUELETO, MURO, ESTACIONAMENTO, GALPAO, HANGAR, TANQUES, ARMAZEM, PATIO_DE_CARGA, PORTICO, PLATAFORMA, ROTATORIA -> NENHUM;
-		};
+			Map.entry("LOJA", VENDINHA), Map.entry("MERCADO", MERCADO), Map.entry("FARMACIA", FARMACIA), Map.entry("HOSPITAL", RECEPCAO),
+			Map.entry("PARQUE", PRACA), Map.entry("PRACA", PRACA), Map.entry("SHOPPING", SHOPPING), Map.entry("TERMINAL", SHOPPING),
+			Map.entry("ESCOLA", ESCOLA), Map.entry("IGREJA", IGREJA), Map.entry("CASA", SALA), Map.entry("SOBRADO", SALA), Map.entry("EDIFICIO", SALA),
+			// a 3ª leva: a delegacia e os bombeiros; o presídio do M4A3 (ainda não existe no main: liga pelo nome quando nascer)
+			Map.entry("DELEGACIA", DELEGACIA), Map.entry("BOMBEIROS", BOMBEIROS), Map.entry("PRESIDIO", CELA),
+			// os que não têm interior de morar nem de comprar (o galpão da cidade e o armazém da ferrovia: os guardados viram a bancada)
+			Map.entry("ESQUELETO", NENHUM), Map.entry("MURO", NENHUM), Map.entry("ESTACIONAMENTO", NENHUM), Map.entry("GALPAO", NENHUM),
+			Map.entry("HANGAR", NENHUM), Map.entry("TANQUES", NENHUM), Map.entry("ARMAZEM", NENHUM), Map.entry("PATIO_DE_CARGA", NENHUM),
+			Map.entry("PORTICO", NENHUM), Map.entry("PLATAFORMA", NENHUM), Map.entry("ROTATORIA", NENHUM));
+
+	/** O ambiente de BASE do tipo do prédio (pelo nome; o tipo sem linha fica sem móvel, e o AmbienteTest reprova). */
+	public static Ambiente doTipo(Predio.Tipo tipo) {
+		return doNome(tipo.name());
+	}
+
+	/** O ambiente de base pelo nome do tipo (o PRESIDIO já tem a linha). */
+	public static Ambiente doNome(String nome) {
+		return POR_NOME.getOrDefault(nome, NENHUM);
+	}
+
+	/** O tipo das Ruínas tem a linha na tabela (mesmo que seja NENHUM)? */
+	public static boolean conhecido(String nome) {
+		return POR_NOME.containsKey(nome);
 	}
 
 	/** O ambiente é da casa (a sala, o quarto, a cozinha, o banheiro, a quitinete)? */

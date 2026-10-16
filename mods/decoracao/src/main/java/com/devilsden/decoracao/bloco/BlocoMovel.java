@@ -49,9 +49,19 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 		super(propriedades);
 		this.mobilia = mobilia;
 		double h = Math.max(1, mobilia.altura);
-		this.emPe = Formas.nasQuatro(Block.box(1, 0, 1, 15, h, 15));
+		this.emPe = Formas.nasQuatro(formaEmPe(mobilia, h));
 		this.deitado = Formas.nasQuatro(Block.box(0, 0, 0, 16, Math.min(h, 8), 16));
 		this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ESTADO, EstadoDoMovel.INTEIRO));
+	}
+
+	/** O formato em pé virado para o norte: a caixa da altura; a grade e a porta da cela, finas; a camada da meia-laje, meio bloco abaixo. */
+	private static VoxelShape formaEmPe(Mobilia m, double h) {
+		return switch (m) {
+			case GRADE_DE_CELA -> Block.box(0, 0, 7, 16, 16, 9);
+			case PORTA_DE_CELA -> Block.box(0, 0, 0, 2, 16, 9);
+			case LIXO_NA_LAJE, PAPELADA_NA_LAJE -> Block.box(0, -8, 0, 16, -7.5, 16);
+			default -> Block.box(1, 0, 1, 15, h, 15);
+		};
 	}
 
 	@Override

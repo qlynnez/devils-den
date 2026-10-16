@@ -593,6 +593,58 @@ def azulejo(nome, gasto):
     return fim(t)
 
 
+# ------------------------------------------------------------------------------------- a 3ª leva (16/10/2026)
+
+
+def veneziana(cor):
+    """A porta do armário de vestiário (o dos bombeiros, o de armas): o metal pintado com as frestas de ventilação no alto (as linhas
+    escuras, sem letra nem número); a gasta descascada e enferrujada."""
+    base_metal = metal(cor)
+
+    def gerar(nome, gasto):
+        t = base_metal(nome, gasto)
+        for y in (2, 4, 6):
+            t[y, 3:13, :3] = np.clip(np.array(cor, float) * 0.35, 0, 255)
+        t[:, 0, :3] *= 0.7
+        t[:, 15, :3] *= 0.7
+        return fim(t)
+    return gerar
+
+
+def lona(nome, gasto):
+    """A mangueira de incêndio enrolada, SECA: a lona trançada (o vermelho desbotado), as voltas marcadas a cada 3 px; a gasta
+    esbranquiçada de sol e rachada."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((156, 62, 52), r, 8)
+    for y in range(N):
+        for x in range(N):
+            if (x + 2 * y) % 3 == 0:
+                t[y, x, :3] *= 0.86
+    for y in (0, 3, 6, 9, 12, 15):
+        t[y, :, :3] *= 0.7
+    poeira(t, r, 0.08)
+    if gasto:
+        manchas(t, r, 6, (190, 170, 150), (1.5, 4), 0.5)
+        rachaduras(t, r, 2, (90, 50, 44))
+    return fim(t)
+
+
+def tambor(nome, gasto):
+    """O tambor de 200 litros (vazio, a tampa fechada): a chapa azul com os dois aros salientes, sem rótulo; o gasto com a ferrugem
+    escorrida dos aros."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((48, 78, 128), r, 8)
+    for y in (4, 5, 10, 11):
+        t[y, :, :3] *= 0.72 if y in (5, 11) else 1.15
+    riscos(t, r, 5, 20)
+    poeira(t, r, 0.06)
+    if gasto:
+        manchas(t, r, 7, (112, 62, 34), (1.5, 3.5), 0.75)
+        for x in r.integers(0, N, 4):
+            t[6:16, x, :3] = t[6:16, x, :3] * 0.5 + np.array((110, 60, 30), float) * 0.5
+    return fim(t)
+
+
 # ================================================================================================= a lista
 
 MATERIAIS = {
@@ -663,6 +715,12 @@ MATERIAIS = {
     "fogao_topo": fogao_topo,
     "degraus": degraus,
     "azulejo": azulejo,
+    # a 3ª leva (16/10/2026)
+    "aco_laranja": metal((188, 104, 40)),
+    "veneziana_vermelha": veneziana((150, 40, 34)),
+    "veneziana_verde": veneziana((62, 84, 66)),
+    "lona": lona,
+    "tambor": tambor,
 }
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)

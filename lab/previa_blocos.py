@@ -20,7 +20,7 @@ caída e a abraçadeira vazia; o toco do mastro; o mastro caído com a luminári
 aproximação quebrada; o poste partido da cerca) e outros (o totem do metrô caído e o mastro da passagem de nível sem o
 topo; o poste da rotatória é o da rua: a cena rua).
 Desde 15/10/2026, a decoração: --mod decoracao lê os assets do devilsden_decoracao, e a cena decoracao (ou decoracao_escritorio,
-_loja, _mercado, _farmacia, _hospital, _praca; e, da 2ª leva, _shopping, _bar, _escola, _igreja, _casa, _lixo) mostra cada móvel nos três
+_loja, _mercado, _farmacia, _hospital, _praca; e, da 2ª leva, _shopping, _bar, _escola, _igreja, _casa, _lixo; e, da 3ª, _guardados, _delegacia, _industria) mostra cada móvel nos três
 estados (o inteiro, o gasto e o tombado).
 --desenho N escolhe o N-ésimo modelo da lista do blockstate (o sorteio pela posição do jogo) em todos os blocos.
 """
@@ -260,6 +260,10 @@ AMBIENTES_DA_DECORACAO = {
     "casa": ("cama_de_casal", "cama_de_solteiro", "criado_mudo", "guarda_roupa", "sofa", "poltrona", "tv_de_tubo", "mesa_de_centro",
              "tapete_sujo", "fogao", "geladeira", "pia_de_cozinha", "mesa_de_jantar", "privada", "pia_de_banheiro", "box_de_banheiro"),
     "lixo": ("saco_de_lixo", "sacos_de_lixo", "entulho_solto", "lixo_espalhado", "pneu_solto", "caixa_de_papelao"),
+    # a 3ª leva (16/10/2026)
+    "guardados": ("gaveteiro", "armario_de_cozinha", "armario_de_armas", "armario_de_bombeiro", "bancada_de_ferramentas", "tambor"),
+    "delegacia": ("grade_de_cela", "porta_de_cela", "beliche", "privada_de_aco", "mangueira_enrolada", "capacetes_no_gancho"),
+    "industria": ("prateleira_porta_pallet", "mesa_de_refeitorio", "lixo_na_laje", "papelada_na_laje"),
 }
 # os de dois blocos (a parte "cabeceira" e a "pes", os pés à frente)
 DUPLOS_DA_DECORACAO = {"cama_hospitalar", "escada_rolante", "mesa_de_sinuca", "cama_de_casal", "cama_de_solteiro"}

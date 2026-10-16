@@ -1,6 +1,6 @@
 # O mod de decoração: os props dos interiores (as ideias gerais e o plano, 15/10/2026)
 
-atualizado: 15/10/2026
+atualizado: 16/10/2026
 
 **O pedido do dono** (15/10/2026): "o mod de decoração, que exigirá um pouco mais de atenção; por enquanto, reúna as ideias gerais.
 Concentre-se nos interiores das cidades, como nos escritórios, nas vendinhas, nos mercados, etc. e itens típicos de farmácias,
@@ -138,6 +138,13 @@ Situação (15/10/2026): a 1ª leva e a 2ª (menos as linhas dos tipos novos do 
 tipos existirem; e o quarto e a cozinha, que passaram da 1ª para a 2ª) estão feitas: [[14-a-decoracao]]. O que mudou do plano: a cara
 "eletrônicos" ficou só nas lojas do shopping e do térreo do edifício; a escada rolante, a sinuca e as camas da casa são de dois blocos;
 o lixo da rua sai da conta da calçada (o LixoNasRuas), não de um bloco de camada.
+
+Situação (16/10/2026): a **3ª leva** está feita ([[14-a-decoracao]]): os guardados viram móveis com o mesmo loot (lido do baú no mundo:
+a tabela e a semente; não precisou tornar pública a `Construcao.semente`, e as Ruínas não mudaram), a delegacia, a cela, os bombeiros, o
+escritório, o refeitório e os galpões da indústria (lidos da obra do M4A5, não de um `Predio.Tipo`), o lixo na meia-laje e as cadeiras
+da recepção viradas para o balcão; o presídio liga pelo nome quando o M4A3 trouxer o tipo. O que mudou do plano: a tabela do ambiente é
+pelo nome (o teste reprova o tipo sem linha), os guardados são os móveis de sempre com o inventário (não um bloco à parte) e as peças
+junto dos veículos ficaram para depois.
 
 Se o tempo apertar: entregar só a 1ª leva, com os blocos de 1 bloco (os de 2 blocos como 2 móveis encostados) e o estado só inteiro e
 tombado.

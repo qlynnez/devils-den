@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""GERA OS JSON DA DECORAÇÃO (o mod devilsden_decoracao, a 1ª e a 2ª leva: 15/10/2026; o plano em docs/design/estudos/expansao/decoracao.md):
+"""GERA OS JSON DA DECORAÇÃO (o mod devilsden_decoracao, a 1ª e a 2ª leva: 15/10/2026; a 3ª: 16/10/2026; o plano em docs/design/estudos/expansao/decoracao.md):
 os modelos de cubos de cada móvel, os blockstates, os modelos de item, os nomes (pt_br e en_us), o loot de cada bloco (solta a si mesmo)
 e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas_decoracao.py (este script o chama).
 
@@ -695,6 +695,158 @@ def caixa_de_papelao():
     return [B((3, 0, 3), (13, 8, 13), "papelao"), B((3, 8, 2.6), (13, 11, 3), "papelao"), B((3, 8, 13), (13, 11, 13.4), "papelao")]
 
 
+# ---------------------------------------------------------------- a 3ª leva (16/10/2026)
+# os guardados novos (o baú e o barril viram o móvel do cômodo; o inventário é do BlocoGuardado)
+
+
+def gaveteiro():
+    """O gaveteiro de madeira (a cômoda de três gavetas), encostado."""
+    return ([B((1, 0, 4), (15, 13, 16), "madeira_media"), B((0.5, 13, 3.5), (15.5, 13.6, 16), "madeira_escura")]
+            + gavetas(1, 15, 4, ((0.5, 4.3), (4.5, 8.5), (8.7, 12.7)), "madeira_media"))
+
+
+def armario_de_cozinha():
+    """O paneleiro de duas portas (o tampo de fórmica bege), encostado."""
+    return [B((0, 0, 3), (16, 16, 16), "madeira_clara"), B((0, 16, 2.5), (16, 17, 16), "plastico_bege"),
+            B((0.5, 1, 2.6), (7.8, 15, 3), "madeira_clara"), B((8.2, 1, 2.6), (15.5, 15, 3), "madeira_clara"),
+            B((6.5, 8, 2.2), (7.3, 11, 2.6), "cromado"), B((8.7, 8, 2.2), (9.5, 11, 2.6), "cromado")]
+
+
+def armario_de_armas():
+    """O armário de armas da delegacia, VAZIO e FECHADO (as portas inteiras, nada à mostra; o cadeado de latão), mais alto que o bloco
+    (o modelo vai a 26 px), encostado."""
+    return [B((1, 0, 3), (15, 26, 16), "aco_verde"),
+            B((1.5, 1, 2.6), (7.8, 25, 3), "aco_verde", {"north": "veneziana_verde"}),
+            B((8.2, 1, 2.6), (14.5, 25, 3), "aco_verde", {"north": "veneziana_verde"}),
+            B((7.4, 12, 2.0), (8.6, 14.5, 2.6), "latao"), B((6.8, 13, 2.3), (9.2, 13.6, 2.6), "ferro_escuro")]
+
+
+def armario_de_bombeiro():
+    """Os três armários estreitos do vestiário dos bombeiros (o vermelho com as frestas no alto), encostados; o modelo vai a 26 px."""
+    caixas = [B((0, 0, 3), (16, 26, 16), "aco_vermelho")]
+    for x0 in (0.4, 5.6, 10.8):
+        caixas.append(B((x0, 1, 2.6), (x0 + 4.8, 25, 3), "aco_vermelho", {"north": "veneziana_vermelha"}))
+        caixas.append(B((x0 + 3.6, 11, 2.2), (x0 + 4.2, 14, 2.6), "cromado"))
+    return caixas
+
+
+def bancada_de_ferramentas():
+    """A bancada do galpão: o tampo grosso de madeira, o gaveteiro de aço embaixo, a prateleira de baixo, a morsa e o painel de
+    ferramentas VAZIO atrás (só os ganchos)."""
+    caixas = [B((0, 12, 1), (16, 14, 15), "madeira_escura"), B((10, 1, 2), (15, 12, 14), "aco_cinza"),
+              B((1, 3, 2), (10, 4, 14), "aco_cinza"), B((2, 14, 2), (6, 16, 5), "ferro_escuro"), B((3, 14.5, 1), (5, 15.5, 2), "ferro_escuro"),
+              B((0, 14, 15), (16, 24, 16), "madeira_clara")]
+    for x, z in ((1, 2), (1, 13), (9, 13)):
+        caixas.append(B((x, 0, z), (x + 1, 12, z + 1), "aco_cinza"))
+    for x in (3, 7, 11):
+        caixas.append(B((x, 19, 14.4), (x + 0.6, 19.6, 15), "ferro_escuro"))
+    caixas += gavetas(10, 15, 2, ((1, 4.5), (4.7, 8.2), (8.4, 11.9)), "aco_cinza")
+    return caixas
+
+
+def tambor_():
+    """O tambor de 200 litros, VAZIO e fechado (sem rótulo): o corpo, os dois aros e o bujão da tampa."""
+    return [B((3, 0, 3), (13, 15, 13), "tambor", {"up": "aco_azul", "down": "aco_azul"}),
+            B((2.6, 4.5, 2.6), (13.4, 5.5, 13.4), "aco_azul"), B((2.6, 10.5, 2.6), (13.4, 11.5, 13.4), "aco_azul"),
+            B((3.4, 15, 3.4), (12.6, 15.4, 12.6), "aco_azul"), B((9, 15.4, 5), (10.5, 16, 6.5), "ferro_escuro")]
+
+
+# a delegacia e o presídio
+
+
+def grade_de_cela():
+    """A grade da cela: as barras de ferro de pé (o plano corre ao longo de x, no meio do bloco), a travessa de baixo, a do meio e a de
+    cima."""
+    caixas = [B((0, 0, 7), (16, 1, 9), "ferro_escuro"), B((0, 15, 7), (16, 16, 9), "ferro_escuro"), B((0, 8, 7.4), (16, 9, 8.6), "ferro_escuro")]
+    for x in (0.2, 3.3, 6.4, 9.5, 12.6, 14.8):
+        caixas.append(B((x, 1, 7.4), (x + 1.2, 15, 8.6), "ferro_escuro"))
+    return caixas
+
+
+def porta_de_cela():
+    """A porta da cela ABERTA: a travessa de cima e o batente na linha da grade; a folha de grade girada na dobradiça, encostada no lado,
+    aberta para a frente (o vão livre para passar)."""
+    caixas = [B((0, 15, 7), (16, 16, 9), "ferro_escuro"), B((0, 0, 7), (1.2, 15, 9), "ferro_escuro"), B((14.8, 0, 7), (16, 15, 9), "ferro_escuro"),
+              B((0.2, 1, 0), (1.4, 2, 7), "ferro_escuro"), B((0.2, 13, 0), (1.4, 14, 7), "ferro_escuro"), B((0.2, 7, 0), (1.4, 8, 7), "ferro_escuro")]
+    for z in (0.3, 3, 5.6):
+        caixas.append(B((0.2, 1, z), (1.4, 14, z + 1.1), "ferro_escuro"))
+    return caixas
+
+
+def beliche():
+    """O beliche de ferro da cela (as duas camas num bloco, os colchões finos e manchados), encostado."""
+    caixas = []
+    for x, z in ((0, 0), (14.5, 0), (0, 14.5), (14.5, 14.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 16, z + 1.5), "ferro_escuro"))
+    for y in (3, 10):
+        caixas.append(B((0, y, 0), (16, y + 1.5, 16), "ferro_escuro"))
+        caixas.append(B((0.6, y + 1.5, 0.6), (15.4, y + 3, 15.4), "colchao_listrado"))
+    return caixas
+
+
+def privada_de_aco():
+    """A privada de aço inox da cela, SECA (o vaso e a pia juntos na parede), encostada."""
+    return [B((4, 0, 6), (12, 4, 15), "cromado"), B((3.5, 4, 3.5), (12.5, 8, 14), "cromado"), B((5, 8, 5), (11, 8.05, 12), "ferro_escuro"),
+            B((3, 4, 13), (13, 11, 16), "cromado"), B((5, 11, 11.5), (11, 12, 16), "cromado"), B((7.6, 11.5, 14), (8.4, 12, 15), "ferro_escuro")]
+
+
+# os bombeiros
+
+
+def mangueira_enrolada():
+    """A mangueira de incêndio enrolada no chão, SECA (a lona desbotada em voltas) e o esguicho de latão."""
+    return [B((2, 0, 2), (14, 4, 4), "lona"), B((2, 0, 12), (14, 4, 14), "lona"), B((2, 0, 4), (4, 4, 12), "lona"), B((12, 0, 4), (14, 4, 12), "lona"),
+            B((5, 0, 5), (11, 3, 6.5), "lona"), B((5, 0, 9.5), (11, 3, 11), "lona"), B((5, 0, 6.5), (6.5, 3, 9.5), "lona"),
+            B((9.5, 0, 6.5), (11, 3, 9.5), "lona"), B((13, 0, 7), (16, 1.6, 8.6), "latao")]
+
+
+def capacetes_no_gancho():
+    """O cabide de parede dos bombeiros: a tábua com os ganchos e os capacetes pendurados (o amarelo e o vermelho, sem emblema)."""
+    caixas = [B((0, 9, 15), (16, 13, 16), "madeira_escura")]
+    for x0, mat in ((1.5, "plastico_amarelo"), (9.5, "plastico_vermelho")):
+        caixas.append(B((x0 + 2, 10, 13.5), (x0 + 3, 11, 15), "ferro_escuro"))
+        caixas.append(B((x0, 5, 9.5), (x0 + 5, 10, 14.5), mat))
+        caixas.append(B((x0 - 0.5, 5, 8.5), (x0 + 5.5, 5.8, 15), mat))
+    return caixas
+
+
+# a indústria: o galpão e o refeitório
+
+
+def prateleira_porta_pallet():
+    """A prateleira porta-pallet do galpão, quase vazia (o modelo vai a 26 px): os montantes laranja, as longarinas azuis, os dois
+    estrados de madeira e uma caixa de papelão esquecida embaixo."""
+    caixas = []
+    for x in (0, 14.5):
+        for z in (1, 13.5):
+            caixas.append(B((x, 0, z), (x + 1.5, 26, z + 1.5), "aco_laranja"))
+    for y in (8, 21):
+        caixas.append(B((0, y, 1), (16, y + 1.5, 2.5), "aco_azul"))
+        caixas.append(B((0, y, 13.5), (16, y + 1.5, 15), "aco_azul"))
+        caixas.append(B((1.5, y + 1.5, 2), (14.5, y + 2.5, 14), "madeira_clara"))
+    caixas.append(B((3, 10, 4), (9, 15, 11), "papelao"))
+    return caixas
+
+
+def mesa_de_refeitorio():
+    """Um pedaço da mesa comprida do refeitório (os vizinhos lado a lado fazem a mesa inteira): o tampo de fórmica, o pé de aço e os dois
+    bancos presos, um de cada lado."""
+    return [B((0, 10, 4), (16, 11, 12), "plastico_bege"), B((7, 0, 6.5), (9, 10, 9.5), "aco_cinza"), B((0, 1, 7.4), (16, 2, 8.6), "aco_cinza"),
+            B((0, 6, 0.5), (16, 7, 3), "plastico_bege"), B((0, 6, 13), (16, 7, 15.5), "plastico_bege"),
+            B((7.5, 0, 1), (8.5, 6, 2.5), "aco_cinza"), B((7.5, 0, 13.5), (8.5, 6, 15), "aco_cinza")]
+
+
+# o lixo na calçada de meia-laje (a camada fina, meio bloco abaixo: o bloco fica em cima da laje e o desenho desce até ela)
+
+
+def lixo_na_laje():
+    return [B((0, -8, 0), (16, -7.75, 16), "lixo", sem=("north", "south", "east", "west"))]
+
+
+def papelada_na_laje():
+    return [B((0, -8, 0), (16, -7.75, 16), "papel", sem=("north", "south", "east", "west"))]
+
+
 # o id -> (o nome em português, em inglês, o desenho, tomba?, a ferramenta). A ORDEM é a do enum Mobilia.java (o teste confere).
 MOVEIS = {
     # o escritório
@@ -795,6 +947,28 @@ MOVEIS = {
     "lixo_espalhado": ("Lixo espalhado", "Scattered litter", lixo_espalhado, False, "axe"),
     "pneu_solto": ("Pneu solto", "Loose tire", pneu_solto, False, "pickaxe"),
     "caixa_de_papelao": ("Caixa de papelão", "Cardboard box", caixa_de_papelao, True, "axe"),
+    # ---------------------------------------------------------------- a 3ª leva (16/10/2026)
+    # os guardados novos
+    "gaveteiro": ("Gaveteiro", "Chest of drawers", gaveteiro, True, "axe"),
+    "armario_de_cozinha": ("Armário de cozinha", "Kitchen cupboard", armario_de_cozinha, True, "axe"),
+    "armario_de_armas": ("Armário de armas (vazio)", "Gun locker (empty)", armario_de_armas, True, "pickaxe"),
+    "armario_de_bombeiro": ("Armário de bombeiro", "Firefighter locker", armario_de_bombeiro, True, "pickaxe"),
+    "bancada_de_ferramentas": ("Bancada de ferramentas", "Workbench", bancada_de_ferramentas, False, "axe"),
+    "tambor": ("Tambor (vazio)", "Steel drum (empty)", tambor_, True, "pickaxe"),
+    # a delegacia e o presídio
+    "grade_de_cela": ("Grade de cela", "Cell bars", grade_de_cela, False, "pickaxe"),
+    "porta_de_cela": ("Porta de cela (aberta)", "Cell door (open)", porta_de_cela, False, "pickaxe"),
+    "beliche": ("Beliche", "Bunk bed", beliche, False, "pickaxe"),
+    "privada_de_aco": ("Privada de aço (seca)", "Steel toilet (dry)", privada_de_aco, False, "pickaxe"),
+    # os bombeiros
+    "mangueira_enrolada": ("Mangueira enrolada (seca)", "Coiled fire hose (dry)", mangueira_enrolada, False, "pickaxe"),
+    "capacetes_no_gancho": ("Capacetes no gancho", "Helmets on hooks", capacetes_no_gancho, True, "pickaxe"),
+    # o galpão e o refeitório
+    "prateleira_porta_pallet": ("Prateleira porta-pallet", "Pallet rack", prateleira_porta_pallet, False, "pickaxe"),
+    "mesa_de_refeitorio": ("Mesa de refeitório", "Canteen table", mesa_de_refeitorio, False, "pickaxe"),
+    # o lixo na calçada de meia-laje
+    "lixo_na_laje": ("Lixo espalhado (na laje)", "Scattered litter (on slab)", lixo_na_laje, False, "axe"),
+    "papelada_na_laje": ("Papelada (na laje)", "Scattered paperwork (on slab)", papelada_na_laje, False, "axe"),
 }
 # os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
 # plastico_branco em cima dele; as outras só trocam as texturas)
