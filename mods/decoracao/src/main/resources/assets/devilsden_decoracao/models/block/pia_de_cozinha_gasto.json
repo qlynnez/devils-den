@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/pia_de_cozinha",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto"
+  }
+}

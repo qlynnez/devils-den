@@ -52,7 +52,22 @@ class PreviaDosInterioresTest {
 				{Mobilia.BIOMBO, 0x80C0B0}, {Mobilia.ARMARIO_DE_REMEDIOS, 0xF8F8F8}, {Mobilia.CARRINHO_DE_EMERGENCIA, 0xB02020},
 				{Mobilia.CILINDRO_DE_OXIGENIO, 0x306040}, {Mobilia.MONITOR_HOSPITALAR, 0xC8B890}, {Mobilia.BANCO_DE_PRACA, 0x6A4A2A},
 				{Mobilia.LIXEIRA_DE_POSTE, 0xE07020}, {Mobilia.BALANCO, 0x3050A0}, {Mobilia.ESCORREGADOR, 0xE0C030},
-				{Mobilia.GANGORRA, 0xA06A40}, {Mobilia.MESA_DE_JOGOS, 0x909090}, {Mobilia.BEBEDOURO_SECO, 0xB0B0A8}};
+				{Mobilia.GANGORRA, 0xA06A40}, {Mobilia.MESA_DE_JOGOS, 0x909090}, {Mobilia.BEBEDOURO_SECO, 0xB0B0A8},
+				// a 2ª leva
+				{Mobilia.MANEQUIM, 0xF0D8C0}, {Mobilia.ARARA_DE_ROUPAS, 0xC060A0}, {Mobilia.BANCO_DE_SHOPPING, 0x707080},
+				{Mobilia.ESCADA_ROLANTE, 0x9090A0}, {Mobilia.MESA_DE_LANCHONETE, 0xE8E8E0}, {Mobilia.CADEIRA_DE_PLASTICO, 0xFFFFFF},
+				{Mobilia.BALCAO_DE_VIDRO, 0x90D0E0}, {Mobilia.MESA_DE_BAR, 0xE0C020}, {Mobilia.CADEIRAS_EMPILHADAS, 0xD0D0C8},
+				{Mobilia.MESA_DE_SINUCA, 0x2A7040}, {Mobilia.GARRAFAS_QUEBRADAS, 0x508030}, {Mobilia.FOGAO_INDUSTRIAL, 0xA0A0A8},
+				{Mobilia.MESA_DE_RESTAURANTE, 0xE0D8C0}, {Mobilia.CADEIRA_DE_MADEIRA, 0x8A6040}, {Mobilia.CARTEIRA, 0x3050A0},
+				{Mobilia.MESA_DO_PROFESSOR, 0x7A5030}, {Mobilia.QUADRO_NEGRO, 0x204030}, {Mobilia.ARMARIO_DE_ACO, 0x4060A8},
+				{Mobilia.ESTANTE_DE_LIVROS, 0x603820}, {Mobilia.BANCO_DE_IGREJA, 0x9A7048}, {Mobilia.ALTAR, 0xF8F0E0},
+				{Mobilia.AMBAO, 0x5A3820}, {Mobilia.CASTICAL, 0xC8A040}, {Mobilia.PIA_BATISMAL, 0xA0A098}, {Mobilia.CAMA_DE_CASAL, 0x3858A0},
+				{Mobilia.CAMA_DE_SOLTEIRO, 0x5878C0}, {Mobilia.CRIADO_MUDO, 0x8A6A40}, {Mobilia.GUARDA_ROUPA, 0x6A4A28}, {Mobilia.SOFA, 0x7A4A30},
+				{Mobilia.POLTRONA, 0xB0A080}, {Mobilia.TV_DE_TUBO, 0x181818}, {Mobilia.MESA_DE_CENTRO, 0x503020}, {Mobilia.TAPETE_SUJO, 0x903830},
+				{Mobilia.FOGAO, 0xE0E0E0}, {Mobilia.GELADEIRA, 0xF0F0F8}, {Mobilia.PIA_DE_COZINHA, 0xB8B8C0}, {Mobilia.MESA_DE_JANTAR, 0x906840},
+				{Mobilia.PRIVADA, 0xF8F8F0}, {Mobilia.PIA_DE_BANHEIRO, 0xE8E8E0}, {Mobilia.BOX_DE_BANHEIRO, 0xA0C8D8},
+				{Mobilia.SACO_DE_LIXO, 0x101010}, {Mobilia.SACOS_DE_LIXO, 0x282828}, {Mobilia.ENTULHO_SOLTO, 0x888078},
+				{Mobilia.LIXO_ESPALHADO, 0xC8B890}, {Mobilia.PNEU_SOLTO, 0x383838}, {Mobilia.CAIXA_DE_PAPELAO, 0xB08850}};
 		for (Object[] l : t) {
 			CORES.put((Mobilia) l[0], new Color((Integer) l[1]));
 		}
@@ -72,16 +87,34 @@ class PreviaDosInterioresTest {
 		}
 	}
 
-	/** O prédio do tipo com mais móveis entre uns sorteados (o estado alto: a prévia mostra a receita cheia). */
-	private static Predio escolher(Tipo tipo, long semente) {
+	/**
+	 * O prédio do tipo com mais móveis entre uns sorteados (o estado alto: a prévia mostra a receita cheia); com 'cara', só os que têm um
+	 * cômodo desse ambiente no y dado.
+	 */
+	private static Predio escolher(Tipo tipo, long semente, Ambiente cara, int y) {
 		SplittableRandom r = new SplittableRandom(semente);
 		Predio melhor = null;
 		int mais = -1;
-		for (int k = 0; k < 12; k++) {
+		for (int k = 0; k < (cara == null ? 12 : 200); k++) {
 			Predio p = InterioresTest.predio(tipo, r);
 			p = new Predio(p.tipo(), p.x0(), p.z0(), p.x1(), p.z1(), p.andares(), p.piso(), p.estilo(), p.frente(), 0.75 + 0.2 * r.nextDouble(),
 					p.semente());
-			int n = Interiores.de(p, Arquiteto.projetar(p, List.of())).size();
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (cara != null) {
+				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+				Ambiente[] amb = Interiores.ambientes(p, comodos);
+				boolean tem = false;
+				for (int c = 0; c < amb.length; c++) {
+					tem |= amb[c] == cara && (y < 0 || comodos.get(c).y == y);
+				}
+				if (!tem) {
+					continue;
+				}
+			}
+			int n = 0;
+			for (Interiores.Movel m : Interiores.de(p, v)) {
+				n += y < 0 || m.y() - p.piso() == y ? 1 : 0;
+			}
 			if (n > mais) {
 				mais = n;
 				melhor = p;
@@ -94,13 +127,33 @@ class PreviaDosInterioresTest {
 	void asPlantasBaixasDeCadaAmbiente() throws IOException {
 		Object[][] casos = {{"mercado", Tipo.MERCADO, 1}, {"farmacia", Tipo.FARMACIA, 1}, {"vendinha", Tipo.LOJA, 1}, {"conveniencia", Tipo.CONVENIENCIA, 1},
 				{"hospital_terreo", Tipo.HOSPITAL, 1}, {"hospital_quartos", Tipo.HOSPITAL, 5}, {"escritorio", Tipo.TORRE, 5}, {"parque", Tipo.PARQUE, 1},
-				{"praca", Tipo.PRACA, 1}};
+				{"praca", Tipo.PRACA, 1},
+				// a 2ª leva (a loja pela cara; o shopping no térreo e no último andar)
+				{"loja_roupa", Tipo.LOJA, 1, Ambiente.LOJA_DE_ROUPA}, {"loja_bar", Tipo.LOJA, 1, Ambiente.BAR},
+				{"loja_restaurante", Tipo.LOJA, 1, Ambiente.RESTAURANTE}, {"loja_lanchonete", Tipo.LOJA, 1, Ambiente.LANCHONETE},
+				{"shopping_terreo", Tipo.SHOPPING, 1}, {"shopping_alimentacao", Tipo.SHOPPING, -1, Ambiente.PRACA_DE_ALIMENTACAO},
+				{"escola", Tipo.ESCOLA, 1}, {"igreja", Tipo.IGREJA, 1}, {"casa", Tipo.CASA, 1}, {"sobrado_cima", Tipo.SOBRADO, 5},
+				{"edificio", Tipo.EDIFICIO, 5}};
 		Path saida = pasta();
 		int feitas = 0;
 		for (Object[] caso : casos) {
-			Predio p = escolher((Tipo) caso[1], 4242 + feitas);
-			Volume v = Arquiteto.projetar(p, List.of());
 			int y = (Integer) caso[2];
+			Predio p = escolher((Tipo) caso[1], 4242 + feitas, caso.length > 3 ? (Ambiente) caso[3] : null, y);
+			if (p == null) {
+				System.out.println("[PreviaDosInterioresTest] nenhum prédio com " + caso[0]);
+				continue;
+			}
+			Volume v = Arquiteto.projetar(p, List.of());
+			if (y < 0) {
+				// o y do cômodo da cara (a praça de alimentação: o andar dela)
+				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
+				Ambiente[] amb = Interiores.ambientes(p, comodos);
+				for (int c = 0; c < amb.length; c++) {
+					if (amb[c] == caso[3]) {
+						y = comodos.get(c).y;
+					}
+				}
+			}
 			List<Interiores.Movel> moveis = new ArrayList<>();
 			for (Interiores.Movel m : Interiores.de(p, v)) {
 				if (m.y() - p.piso() == y) {
@@ -191,5 +244,64 @@ class PreviaDosInterioresTest {
 		}
 		g.dispose();
 		return img;
+	}
+
+	/** O LIXO NAS RUAS (a 2ª leva), visto de cima: a rua da vila e a avenida, a pista escura, a calçada clara, o canteiro e os montes. */
+	@Test
+	void oLixoDasCalcadas() throws IOException {
+		int comprimento = 96;
+		BufferedImage img = new BufferedImage(comprimento * 8 + 240, 2 * 20 * 8 + 30, BufferedImage.TYPE_INT_RGB);
+		Graphics2D g = img.createGraphics();
+		g.setColor(new Color(0x2A2A2A));
+		g.fillRect(0, 0, img.getWidth(), img.getHeight());
+		Map<Mobilia, Integer> conta = new TreeMap<>();
+		int linha = 0;
+		for (com.devilsden.ruinas.povoado.Povoados.Via via : new com.devilsden.ruinas.povoado.Povoados.Via[] {
+				com.devilsden.ruinas.povoado.Povoados.Via.RUA, com.devilsden.ruinas.povoado.Povoados.Via.AVENIDA}) {
+			com.devilsden.ruinas.povoado.Povoados.Trecho t = new com.devilsden.ruinas.povoado.Povoados.Trecho(null, null, 7,
+					new double[] {-500, 500}, new double[] {0.5, 0.5}, new double[] {0, 1000}, via);
+			java.util.Set<Long> lixo = new java.util.HashSet<>();
+			Map<Long, Mobilia> qual = new java.util.HashMap<>();
+			for (int cx = 0; cx < comprimento; cx += 16) {
+				for (int cz : new int[] {-16, 0}) {
+					for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(List.of(t), cx, cz)) {
+						qual.put(((long) l.x() << 32) ^ (l.z() & 0xFFFFFFFFL), l.mobilia());
+						conta.merge(l.mobilia(), 1, Integer::sum);
+					}
+				}
+			}
+			for (int x = 0; x < comprimento; x++) {
+				for (int z = -9; z <= 9; z++) {
+					com.devilsden.ruinas.estrada.Leito l = com.devilsden.ruinas.estrada.Leito.em(List.of(t), x, z);
+					Color c = l == null ? new Color(0x6A5A40) : switch (l.faixa()) {
+						case PISTA -> new Color(0x303034);
+						case CALCADA -> new Color(0xB8B0A0);
+						case CANTEIRO -> new Color(0x8A8070);
+						default -> new Color(0x6A5A40);
+					};
+					int px = x * 8;
+					int pz = linha * 20 * 8 + (z + 9) * 8 + 10;
+					g.setColor(c);
+					g.fillRect(px, pz, 8, 8);
+					Mobilia m = qual.get(((long) x << 32) ^ (z & 0xFFFFFFFFL));
+					if (m != null) {
+						g.setColor(CORES.get(m));
+						g.fillRect(px + 1, pz + 1, 6, 6);
+					}
+				}
+			}
+			linha++;
+		}
+		g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+		int ly = 20;
+		for (Map.Entry<Mobilia, Integer> e : conta.entrySet()) {
+			g.setColor(CORES.get(e.getKey()));
+			g.fillRect(comprimento * 8 + 12, ly - 10, 12, 12);
+			g.setColor(Color.WHITE);
+			g.drawString(e.getKey().id() + " x" + e.getValue(), comprimento * 8 + 30, ly);
+			ly += 16;
+		}
+		g.dispose();
+		ImageIO.write(img, "png", pasta().resolve("decoracao_lixo_nas_ruas.png").toFile());
 	}
 }

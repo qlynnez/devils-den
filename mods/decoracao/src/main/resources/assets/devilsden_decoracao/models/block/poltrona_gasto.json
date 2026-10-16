@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/poltrona",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tecido_bege_gasto",
+    "tecido_bege": "devilsden_decoracao:block/tecido_bege_gasto"
+  }
+}

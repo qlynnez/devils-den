@@ -22,8 +22,8 @@ class BlocosDaDecoracaoTest {
 	void todoMovelTemOsArquivos() throws IOException {
 		String ptBr = Files.readString(ASSETS.resolve("lang/pt_br.json"), StandardCharsets.UTF_8);
 		String enUs = Files.readString(ASSETS.resolve("lang/en_us.json"), StandardCharsets.UTF_8);
-		String tags = Files.readString(RECURSOS.resolve("data/minecraft/tags/blocks/mineable/pickaxe.json"), StandardCharsets.UTF_8)
-				+ Files.readString(RECURSOS.resolve("data/minecraft/tags/blocks/mineable/axe.json"), StandardCharsets.UTF_8);
+		String machado = Files.readString(RECURSOS.resolve("data/minecraft/tags/blocks/mineable/axe.json"), StandardCharsets.UTF_8);
+		String tags = Files.readString(RECURSOS.resolve("data/minecraft/tags/blocks/mineable/pickaxe.json"), StandardCharsets.UTF_8) + machado;
 		for (Mobilia m : Mobilia.values()) {
 			String id = m.id();
 			Path bs = ASSETS.resolve("blockstates/" + id + ".json");
@@ -37,12 +37,18 @@ class BlocosDaDecoracaoTest {
 			String modelo = m.duplo() ? id + "_cabeceira" : id;
 			assertTrue(Files.exists(ASSETS.resolve("models/block/" + modelo + ".json")), id + ": sem o modelo");
 			assertTrue(Files.exists(ASSETS.resolve("models/block/" + modelo + "_gasto.json")), id + ": sem o modelo gasto");
+			if (m.duplo()) {
+				assertTrue(Files.exists(ASSETS.resolve("models/block/" + id + "_pes.json")), id + ": duplo sem os pés");
+				assertTrue(estados.contains(",parte=pes\""), id + ": duplo sem a parte dos pés no blockstate");
+			}
 			if (m.tomba) {
 				assertTrue(Files.exists(ASSETS.resolve("models/block/" + id + "_tombado.json")), id + ": tomba sem o modelo tombado");
 			}
 			assertTrue(Files.exists(ASSETS.resolve("models/item/" + id + ".json")), id + ": sem o modelo de item");
 			assertTrue(Files.exists(RECURSOS.resolve("data/devilsden_decoracao/loot_tables/blocks/" + id + ".json")), id + ": sem o loot");
 			assertTrue(tags.contains("\"devilsden_decoracao:" + id + "\""), id + ": sem a tag da ferramenta");
+			// o de madeira (o som e a dureza do Java) é o do machado (a tag do lab/gera_decoracao.py)
+			assertTrue(m.madeira() == machado.contains("\"devilsden_decoracao:" + id + "\""), id + ": a madeira do Java e a tag do machado divergem");
 			assertTrue(ptBr.contains("\"block.devilsden_decoracao." + id + "\"") && enUs.contains("\"block.devilsden_decoracao." + id + "\""),
 					id + ": sem o nome");
 		}

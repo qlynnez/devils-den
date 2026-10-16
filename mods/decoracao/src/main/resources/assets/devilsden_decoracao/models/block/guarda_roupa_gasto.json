@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/guarda_roupa",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "latao": "devilsden_decoracao:block/latao_gasto"
+  }
+}

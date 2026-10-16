@@ -2,7 +2,6 @@ package com.devilsden.decoracao;
 
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Set;
 
 import com.devilsden.decoracao.bloco.BlocoMovel;
 import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
@@ -21,18 +20,16 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * O registro dos móveis da decoração (a 1ª leva, 15/10/2026): um bloco por Mobilia (com o item, para o dono pôr à mão no criativo) e a aba
+ * O registro dos móveis da decoração (a 1ª e a 2ª leva, 15/10/2026): um bloco por Mobilia (com o item, para o dono pôr à mão no criativo) e a aba
  * própria do criativo ("Devils Den: Decoração"). Os de madeira soam como madeira e pedem machado; os outros, como metal, e pedem picareta
  * (as tags saem do lab/gera_decoracao.py). Nenhum pega fogo (sem fogo no mundo).
  */
 public final class BlocosDaDecoracao {
-	private static final Set<Mobilia> DE_MADEIRA = Set.of(Mobilia.MESA_DE_ESCRITORIO, Mobilia.MESA_DE_BAIA, Mobilia.PAPELADA, Mobilia.BALCAO,
-			Mobilia.BALCAO_COM_CAIXA, Mobilia.BANQUINHO, Mobilia.BANCA_DE_CAIXOTES);
 	private static final Map<Mobilia, BlocoMovel> BLOCOS = new EnumMap<>(Mobilia.class);
 
 	static {
 		for (Mobilia m : Mobilia.values()) {
-			boolean madeira = DE_MADEIRA.contains(m);
+			boolean madeira = m.madeira();
 			BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(madeira ? MapColor.WOOD : MapColor.METAL)
 					.strength(madeira ? 1.5F : 2.0F, 3.0F).sound(madeira ? SoundType.WOOD : SoundType.METAL).noOcclusion();
 			BlocoMovel b = m.duplo() ? new BlocoMovelDuplo(m, p) : new BlocoMovel(m, p);

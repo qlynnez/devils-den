@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/escada_rolante_pes",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_cinza_gasto",
+    "aco_cinza": "devilsden_decoracao:block/aco_cinza_gasto",
+    "degraus": "devilsden_decoracao:block/degraus_gasto",
+    "borracha": "devilsden_decoracao:block/borracha_gasto"
+  }
+}

@@ -1,44 +1,58 @@
 package com.devilsden.decoracao;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.SplittableRandom;
 
 import com.devilsden.decoracao.Comodos.Comodo;
+import com.devilsden.ruinas.cidade.Peca;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.cidade.Volume;
 import com.devilsden.ruinas.povoado.Povoados;
 
 /**
- * OS MÓVEIS DE UM PRÉDIO (a 1ª leva da decoração, 15/10/2026; o plano, seções 2 e 3), sem o jogo: os cômodos do Volume pronto
- * (Comodos), o ambiente de cada um (Ambiente) e as RECEITAS de cada ambiente, com as regras:
+ * OS MÓVEIS DE UM PRÉDIO (a 1ª leva da decoração, 15/10/2026; a 2ª leva no mesmo dia; o plano, seções 2 e 3), sem o jogo: os cômodos do
+ * Volume pronto (Comodos), o ambiente de cada um (ambientes) e as RECEITAS de cada ambiente, com as regras:
  * - nada nas entradas (a célula colada na porta ou no vão) nem a 1 da escada;
  * - o CAMINHO: depois de cada móvel, das entradas se chega a 80% ou mais do piso livre do cômodo (senão o móvel sai);
  * - a DENSIDADE pelo estado do prédio: os móveis que fecham o caminho cobrem até 15% (o destruído) a 40% (o inteiro) do piso;
  * - o ESTADO de cada móvel pelo estado do prédio: o mais destruído tem mais gastos e tombados; a loja saqueada (12% das vendinhas), quase
  *   tudo tombado;
  * - tudo só no AR do Volume (o Mobiliar ainda confere o ar do mundo e desvia dos veículos).
- * As receitas: o ENCOSTADO (a corrida de prateleiras numa parede, virada para dentro), as FILEIRAS (as gôndolas, as baias, as cadeiras de
- * espera, com o corredor), o BALCÃO perto da entrada, as ILHAS (a mesa com a cadeira), os CANTOS e o SOLTO.
+ * As receitas: o ENCOSTADO (a corrida de prateleiras numa parede, virada para dentro; as prateleiras também no vidro), as FILEIRAS (as
+ * gôndolas, as baias, as carteiras, os bancos de igreja, as cadeiras de espera, com o corredor), o BALCÃO perto da entrada (na recepção,
+ * perto da porta da FRENTE), as ILHAS e os GRUPOS de mesas, as MESAS com as cadeiras em volta, os CANTOS, a VITRINE e o SOLTO.
  * O sorteio é próprio (SplittableRandom com o SAL da decoração, pela semente do prédio): não mexe no desenho das Ruínas. Os números são
  * proposta do agente.
  */
 public final class Interiores {
 	/** O sal da decoração (o sorteio próprio, como o do Arquiteto.guardar). */
 	static final long SAL = 0xDEC0_7A_C0_1AL;
+	/** O sal das CARAS (o que a loja era, o que cada loja do shopping era): um sorteio à parte, que não mexe no dos móveis. */
+	static final long SAL_DAS_CARAS = 0xCA2A_5DA_10AL;
 	/** A fração das vendinhas que já foram saqueadas: as prateleiras no chão. */
 	static final double SAQUEADA = 0.12;
 	/** O caminho: das entradas se chega a esta fração do piso livre. */
 	static final double CAMINHO = 0.8;
+	/** O corredor do shopping: o cômodo deste tamanho para cima (o resto são as lojas). */
+	static final int CORREDOR_DO_SHOPPING = 120;
 
 	private Interiores() {
 	}
 
-	/** Um móvel no mundo: o lugar, o tipo, o rumo (0 norte, 1 leste, 2 sul, 3 oeste: para onde a frente olha), o estado e, na cama, os pés. */
+	/** Um móvel no mundo: o lugar, o tipo, o rumo (0 norte, 1 leste, 2 sul, 3 oeste: para onde a frente olha), o estado e, no duplo, os pés. */
 	public record Movel(int x, int y, int z, Mobilia mobilia, int rumo, Mobilia.Estado estado, boolean pes) {
 	}
 
-	/** Os móveis do prédio (em coordenadas do mundo), ou a lista vazia (o tipo sem ambiente nesta leva). */
+	/** Os cômodos do prédio: os de dentro, ou os pedaços a céu aberto (a praça, o parque). */
+	public static List<Comodo> comodos(Predio p, Volume v) {
+		return Ambiente.doTipo(p.tipo()) == Ambiente.PRACA ? Comodos.aoAr(v) : Comodos.de(v);
+	}
+
+	/** Os móveis do prédio (em coordenadas do mundo), ou a lista vazia (o tipo sem ambiente). */
 	public static List<Movel> de(Predio p, Volume v) {
 		Ambiente base = Ambiente.doTipo(p.tipo());
 		if (base == Ambiente.NENHUM) {
@@ -46,12 +60,13 @@ public final class Interiores {
 		}
 		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL));
 		boolean saqueada = base == Ambiente.VENDINHA && r.nextDouble() < SAQUEADA;
-		List<Comodo> comodos = base == Ambiente.PRACA ? Comodos.aoAr(v) : Comodos.de(v);
+		List<Comodo> comodos = comodos(p, v);
+		Ambiente[] ambientes = ambientes(p, comodos);
 		List<Movel> saida = new ArrayList<>();
-		for (Comodo c : comodos) {
-			int andar = (c.y - 1) / Predio.ALTURA_DO_ANDAR;
-			Ambiente a = Ambiente.doComodo(base, andar, c.tamanho());
-			Arranjo arr = new Arranjo(c, p.estado(), saqueada, r);
+		for (int k = 0; k < comodos.size(); k++) {
+			Comodo c = comodos.get(k);
+			Ambiente a = ambientes[k];
+			Arranjo arr = new Arranjo(c, p.estado(), saqueada && a == Ambiente.VENDINHA, r, p.frente());
 			mobiliar(arr, a);
 			for (int i : c.celulas) {
 				if (arr.ocupa[i] == null) {
@@ -64,9 +79,130 @@ public final class Interiores {
 		return saida;
 	}
 
-	/** O ambiente do cômodo (o dev e a prévia: o mesmo sorteio do de). */
-	public static Ambiente ambiente(Predio p, Comodo c) {
-		return Ambiente.doComodo(Ambiente.doTipo(p.tipo()), (c.y - 1) / Predio.ALTURA_DO_ANDAR, c.tamanho());
+	// ----------------------------------------------------------------------------------------------------- o ambiente de cada cômodo
+
+	/** A cara da LOJA de rua (o plano, seção 2; proposta do agente): a vendinha 30%, a roupa 20%, o bar 20%, o restaurante 15%, a lanchonete 15%. */
+	static Ambiente caraDaLoja(double u) {
+		return u < 0.30 ? Ambiente.VENDINHA : u < 0.50 ? Ambiente.LOJA_DE_ROUPA : u < 0.70 ? Ambiente.BAR : u < 0.85 ? Ambiente.RESTAURANTE
+				: Ambiente.LANCHONETE;
+	}
+
+	/** A cara de uma loja do shopping (e do térreo do edifício): a roupa 40%, a lanchonete 20%, os eletrônicos 20%, a vendinha 20%. */
+	static Ambiente caraDoShopping(double u) {
+		return u < 0.40 ? Ambiente.LOJA_DE_ROUPA : u < 0.60 ? Ambiente.LANCHONETE : u < 0.80 ? Ambiente.ELETRONICOS : Ambiente.VENDINHA;
+	}
+
+	/**
+	 * O ambiente de cada cômodo (na ordem da lista). O hospital: o maior cômodo do térreo é a recepção, o resto os quartos. A loja: o térreo tem a cara
+	 * sorteada e o andar de cima é a casa do dono. O shopping e o terminal: o cômodo grande é o corredor; os outros, as lojas (cada uma com a
+	 * cara dela); o maior de cima (fora do térreo), a praça de alimentação. A casa, o sobrado e o edifício: andar a andar, o maior é a
+	 * sala, o segundo a cozinha, o menor pequeno o banheiro e o resto os quartos (o andar de cima da casa e do sobrado é só de quartos); o
+	 * cômodo único é a quitinete; o térreo grande do edifício é uma loja.
+	 */
+	public static Ambiente[] ambientes(Predio p, List<Comodo> comodos) {
+		Ambiente base = Ambiente.doTipo(p.tipo());
+		Ambiente[] a = new Ambiente[comodos.size()];
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(p.semente() ^ SAL_DAS_CARAS));
+		Ambiente cara = p.tipo() == Predio.Tipo.LOJA ? caraDaLoja(r.nextDouble()) : base;
+		boolean[] daCasa = new boolean[a.length];
+		int yMax = 0;
+		for (Comodo c : comodos) {
+			yMax = Math.max(yMax, c.y);
+		}
+		// a recepção do hospital é UMA: o maior cômodo do térreo (com mais de 30 células); os outros do térreo são quartos
+		int recepcao = -1;
+		if (base == Ambiente.RECEPCAO) {
+			for (int k = 0; k < a.length; k++) {
+				Comodo c = comodos.get(k);
+				if (c.y == 1 && c.tamanho() > 30 && (recepcao < 0 || c.tamanho() > comodos.get(recepcao).tamanho())) {
+					recepcao = k;
+				}
+			}
+		}
+		for (int k = 0; k < a.length; k++) {
+			Comodo c = comodos.get(k);
+			int andar = (c.y - 1) / Predio.ALTURA_DO_ANDAR;
+			int n = c.tamanho();
+			long hash = Povoados.mistura(p.semente() ^ SAL_DAS_CARAS ^ ((long) c.y << 32) ^ c.celulas[0]);
+			double u = (hash >>> 11) * 0x1.0p-53;
+			switch (base) {
+				case RECEPCAO -> a[k] = k == recepcao ? Ambiente.RECEPCAO : Ambiente.ENFERMARIA;
+				case VENDINHA -> {
+					if (p.tipo() == Predio.Tipo.LOJA && andar > 0) {
+						daCasa[k] = true;
+					} else {
+						a[k] = cara;
+					}
+				}
+				case SHOPPING -> a[k] = n >= CORREDOR_DO_SHOPPING ? Ambiente.SHOPPING : n >= 8 ? caraDoShopping(u) : Ambiente.NENHUM;
+				case SALA -> {
+					if (p.tipo() == Predio.Tipo.EDIFICIO && andar == 0 && n > 40) {
+						a[k] = caraDoShopping(u);
+					} else {
+						daCasa[k] = true;
+					}
+				}
+				default -> a[k] = base;
+			}
+		}
+		if (base == Ambiente.SHOPPING && yMax > 1) {
+			// a praça de alimentação: o maior cômodo de cima (fora do térreo), se tem 40 células ou mais
+			int melhor = -1;
+			for (int k = 0; k < a.length; k++) {
+				Comodo c = comodos.get(k);
+				if (c.y > 1 && c.tamanho() >= 40 && (melhor < 0 || c.tamanho() > comodos.get(melhor).tamanho())) {
+					melhor = k;
+				}
+			}
+			if (melhor >= 0) {
+				a[melhor] = Ambiente.PRACA_DE_ALIMENTACAO;
+			}
+		}
+		// a casa, andar a andar
+		Map<Integer, List<Integer>> porAndar = new HashMap<>();
+		for (int k = 0; k < a.length; k++) {
+			if (daCasa[k]) {
+				porAndar.computeIfAbsent(comodos.get(k).y, y -> new ArrayList<>()).add(k);
+			}
+		}
+		for (Map.Entry<Integer, List<Integer>> e : porAndar.entrySet()) {
+			boolean deCima = (e.getKey() - 1) / Predio.ALTURA_DO_ANDAR > 0 && p.tipo() != Predio.Tipo.EDIFICIO;
+			casaDoAndar(comodos, e.getValue(), deCima, a);
+		}
+		return a;
+	}
+
+	private static void casaDoAndar(List<Comodo> comodos, List<Integer> indices, boolean deCima, Ambiente[] a) {
+		List<Integer> bons = new ArrayList<>();
+		for (int k : indices) {
+			if (comodos.get(k).tamanho() < 4) {
+				a[k] = Ambiente.NENHUM;
+			} else {
+				bons.add(k);
+			}
+		}
+		bons.sort(Comparator.comparingInt((Integer k) -> -comodos.get(k).tamanho()).thenComparingInt(k -> k));
+		if (bons.isEmpty()) {
+			return;
+		}
+		if (bons.size() == 1) {
+			int k = bons.get(0);
+			a[k] = deCima ? Ambiente.QUARTO : comodos.get(k).tamanho() >= 12 ? Ambiente.QUITINETE : Ambiente.QUARTO;
+			return;
+		}
+		for (int i = 0; i < bons.size(); i++) {
+			int k = bons.get(i);
+			a[k] = deCima ? Ambiente.QUARTO : i == 0 ? Ambiente.SALA : i == 1 ? Ambiente.COZINHA : Ambiente.QUARTO;
+		}
+		int menor = bons.get(bons.size() - 1);
+		if (bons.size() >= 2 && comodos.get(menor).tamanho() <= 12) {
+			a[menor] = Ambiente.BANHEIRO;
+		}
+	}
+
+	/** O ambiente de um cômodo do prédio (o dev e a prévia: a mesma conta do de). */
+	public static Ambiente ambiente(Predio p, List<Comodo> comodos, Comodo c) {
+		return ambientes(p, comodos)[comodos.indexOf(c)];
 	}
 
 	// ----------------------------------------------------------------------------------------------------------- as receitas
@@ -81,6 +217,20 @@ public final class Interiores {
 			case RECEPCAO -> recepcao(a, n);
 			case ENFERMARIA -> enfermaria(a, n);
 			case PRACA -> praca(a, n);
+			case LOJA_DE_ROUPA -> lojaDeRoupa(a, n);
+			case ELETRONICOS -> eletronicos(a, n);
+			case BAR -> bar(a, n);
+			case RESTAURANTE -> restaurante(a, n);
+			case LANCHONETE -> lanchonete(a, n);
+			case SHOPPING -> corredorDoShopping(a, n);
+			case PRACA_DE_ALIMENTACAO -> pracaDeAlimentacao(a, n);
+			case ESCOLA -> escola(a, n);
+			case IGREJA -> igreja(a, n);
+			case SALA -> sala(a, n);
+			case QUARTO -> quarto(a, n);
+			case COZINHA -> cozinha(a, n);
+			case BANHEIRO -> banheiro(a, n);
+			case QUITINETE -> quitinete(a, n);
 			case NENHUM -> {
 			}
 		}
@@ -109,10 +259,13 @@ public final class Interiores {
 		}
 		if (baias) {
 			a.fileiras(Mobilia.MESA_DE_BAIA, 4, Mobilia.CADEIRA_GIRATORIA);
-		} else {
-			for (int k = Math.max(1, n / 14); k > 0; k--) {
-				a.ilha(Mobilia.MESA_DE_ESCRITORIO, Mobilia.CADEIRA_GIRATORIA);
+		} else if (n >= 16) {
+			// a SALA (o retoque da 1ª leva): as mesas agrupadas, frente a frente, com as cadeiras de fora
+			for (int k = Math.max(1, n / 30); k > 0; k--) {
+				a.grupoDeMesas(Mobilia.MESA_DE_ESCRITORIO, Mobilia.CADEIRA_GIRATORIA);
 			}
+		} else {
+			a.ilha(Mobilia.MESA_DE_ESCRITORIO, Mobilia.CADEIRA_GIRATORIA);
 		}
 		for (int k = a.r.nextInt(2 + n / 40); k > 0; k--) {
 			a.solto(Mobilia.CADEIRA_GIRATORIA);
@@ -130,7 +283,7 @@ public final class Interiores {
 			return;
 		}
 		if (!a.saqueada) {
-			a.balcao(2, 1 + a.r.nextInt(3), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO);
+			a.balcao(2, 1 + a.r.nextInt(3), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
 		}
 		a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1 + a.r.nextInt(3));
 		for (int k = 2 + n / 25; k > 0; k--) {
@@ -152,6 +305,7 @@ public final class Interiores {
 			for (int k = 2 + n / 15; k > 0; k--) {
 				a.solto(Mobilia.ENGRADADOS);
 			}
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
 		}
 	}
 
@@ -188,7 +342,7 @@ public final class Interiores {
 			a.corrida(Mobilia.PRATELEIRA_DE_REMEDIOS, 3);
 			return;
 		}
-		a.balcao(2 + (n > 40 ? 1 : 0), 2 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO);
+		a.balcao(2 + (n > 40 ? 1 : 0), 2 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
 		a.corrida(Mobilia.CADEIRA_DE_ESPERA, 2 + a.r.nextInt(2));
 		for (int k = 3 + n / 20; k > 0; k--) {
 			a.corrida(Mobilia.PRATELEIRA_DE_REMEDIOS, 3 + a.r.nextInt(4));
@@ -203,8 +357,11 @@ public final class Interiores {
 	}
 
 	private static void recepcao(Arranjo a, int n) {
-		a.balcao(3, 3 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO);
-		a.fileiras(Mobilia.CADEIRA_DE_ESPERA, 4, null, 6 + n / 25);
+		// o retoque da 1ª leva: o balcão a 2 passos da porta da FRENTE (a fachada), virado para ela, e as fileiras de cadeiras viradas para
+		// o balcão, atrás dele, com o corredor no meio
+		a.balcao(2, 3 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, true);
+		int rumo = a.rumoDaFrente();
+		a.bancada(Mobilia.CADEIRA_DE_ESPERA, rumo, a.linhaDaFrente(), 4, 2, a.meioLateral(rumo), 1, 6 + n / 25);
 		for (int k = 2; k > 0; k--) {
 			a.canto(Mobilia.VASO_DE_PLANTA_SECA);
 		}
@@ -226,7 +383,7 @@ public final class Interiores {
 			}
 			return;
 		}
-		a.camas(Math.max(1, n / 9));
+		a.camas(Mobilia.CAMA_HOSPITALAR, Math.max(1, n / 9));
 		a.corrida(Mobilia.ARMARIO_DE_REMEDIOS, 1 + a.r.nextInt(2));
 		for (int k = a.r.nextInt(3); k > 0; k--) {
 			a.solto(Mobilia.BIOMBO);
@@ -252,6 +409,330 @@ public final class Interiores {
 			a.solto(Mobilia.MESA_DE_JOGOS);
 		}
 		a.solto(Mobilia.BEBEDOURO_SECO);
+		for (int k = n / 120; k > 0; k--) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------------------- a 2ª leva: as lojas
+
+	private static void lojaDeRoupa(Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.ARARA_DE_ROUPAS, 2);
+			a.canto(Mobilia.CAIXA_DE_PAPELAO);
+			return;
+		}
+		// os manequins na vitrine, virados para a rua
+		a.vitrine(Mobilia.MANEQUIM, 1 + a.r.nextInt(3));
+		a.balcao(2 + a.r.nextInt(2), 2, Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
+		for (int k = 2 + n / 20; k > 0; k--) {
+			a.corrida(Mobilia.ARARA_DE_ROUPAS, 2 + a.r.nextInt(3));
+		}
+		if (n > 20) {
+			a.fileiras(Mobilia.ARARA_DE_ROUPAS, 3, null, 3 + n / 15);
+		}
+		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 1 + a.r.nextInt(2));
+		if (a.r.nextDouble() < 0.5) {
+			a.canto(Mobilia.MANEQUIM);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.BANQUINHO);
+		}
+		for (int k = a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+	}
+
+	private static void eletronicos(Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 2);
+			a.canto(Mobilia.CAIXA_DE_PAPELAO);
+			return;
+		}
+		a.balcao(2, 2 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO_DE_VIDRO, false);
+		a.corrida(Mobilia.TV_DE_TUBO, 2 + a.r.nextInt(3));
+		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 2 + a.r.nextInt(3));
+		a.fileiras(Mobilia.BALCAO_DE_VIDRO, 4, null, 2 + n / 15);
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+	}
+
+	private static void bar(Arranjo a, int n) {
+		if (n < 8) {
+			a.canto(Mobilia.ENGRADADOS);
+			a.canto(Mobilia.CADEIRAS_EMPILHADAS);
+			return;
+		}
+		List<int[]> balcao = a.balcao(3, 2 + a.r.nextInt(3), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
+		a.banquetas(balcao, Mobilia.BANQUINHO, 0.7);
+		a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1 + a.r.nextInt(2));
+		a.corrida(Mobilia.PRATELEIRA_DE_PAREDE, 1 + a.r.nextInt(2));
+		if (n > 30 && a.r.nextDouble() < 0.55) {
+			a.duploSolto(Mobilia.MESA_DE_SINUCA);
+		}
+		for (int k = Math.max(1, n / 12); k > 0; k--) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_BAR, Mobilia.CADEIRA_DE_PLASTICO, 0.6);
+		}
+		for (int k = 1 + a.r.nextInt(2); k > 0; k--) {
+			a.canto(Mobilia.CADEIRAS_EMPILHADAS);
+		}
+		a.canto(Mobilia.ENGRADADOS);
+		for (int k = 1 + a.r.nextInt(3); k > 0; k--) {
+			a.solto(Mobilia.GARRAFAS_QUEBRADAS);
+		}
+	}
+
+	private static void restaurante(Arranjo a, int n) {
+		if (n < 8) {
+			// a cozinha do fundo
+			a.corrida(Mobilia.FOGAO_INDUSTRIAL, 2);
+			a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1);
+			return;
+		}
+		a.corrida(Mobilia.FOGAO_INDUSTRIAL, 1 + a.r.nextInt(2));
+		a.balcao(2, 2, Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
+		a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1);
+		for (int k = Math.max(1, n / 10); k > 0; k--) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_RESTAURANTE, Mobilia.CADEIRA_DE_MADEIRA, 0.65);
+		}
+		a.canto(Mobilia.CADEIRAS_EMPILHADAS);
+		a.canto(Mobilia.VASO_DE_PLANTA_SECA);
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.GARRAFAS_QUEBRADAS);
+		}
+	}
+
+	private static void lanchonete(Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.FOGAO_INDUSTRIAL, 1);
+			a.canto(Mobilia.ENGRADADOS);
+			return;
+		}
+		List<int[]> balcao = a.balcao(2, 3 + a.r.nextInt(2), Mobilia.BALCAO_COM_CAIXA, Mobilia.BALCAO, false);
+		a.banquetas(balcao, Mobilia.BANQUINHO, 0.6);
+		a.corrida(Mobilia.FOGAO_INDUSTRIAL, 1 + a.r.nextInt(2));
+		a.corrida(Mobilia.GELADEIRA_DE_BEBIDAS, 1 + a.r.nextInt(2));
+		for (int k = n / 14; k > 0; k--) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_LANCHONETE, Mobilia.CADEIRA_DE_PLASTICO, 0.5);
+		}
+		a.solto(Mobilia.LIXO_ESPALHADO);
+	}
+
+	private static void corredorDoShopping(Arranjo a, int n) {
+		for (int k = 1 + n / 400; k > 0; k--) {
+			a.duploNaParede(Mobilia.ESCADA_ROLANTE);
+		}
+		for (int k = Math.max(2, n / 45); k > 0; k--) {
+			a.solto(Mobilia.BANCO_DE_SHOPPING);
+		}
+		for (int k = 2 + n / 120; k > 0; k--) {
+			a.canto(Mobilia.VASO_DE_PLANTA_SECA);
+		}
+		for (int k = 1 + n / 150; k > 0; k--) {
+			a.solto(Mobilia.LIXEIRA_DE_POSTE);
+		}
+		if (a.r.nextDouble() < 0.5) {
+			a.solto(Mobilia.MANEQUIM);
+		}
+		for (int k = n / 50; k > 0; k--) {
+			a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.solto(Mobilia.CARRINHO_DE_COMPRAS);
+		}
+	}
+
+	private static void pracaDeAlimentacao(Arranjo a, int n) {
+		a.corrida(Mobilia.BALCAO_COM_CAIXA, 1);
+		a.corrida(Mobilia.BALCAO, 3);
+		a.corrida(Mobilia.FOGAO_INDUSTRIAL, 2);
+		for (int k = Math.max(2, n / 12); k > 0; k--) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_LANCHONETE, Mobilia.CADEIRA_DE_PLASTICO, 0.55);
+		}
+		for (int k = 1 + n / 120; k > 0; k--) {
+			a.canto(Mobilia.LIXEIRA_DE_POSTE);
+		}
+		for (int k = n / 30; k > 0; k--) {
+			a.solto(Mobilia.LIXO_ESPALHADO);
+		}
+	}
+
+	// ----------------------------------------------------------------------------------------------- a escola e a igreja
+
+	private static void escola(Arranjo a, int n) {
+		if (n < 8) {
+			a.corrida(Mobilia.ESTANTE_DE_LIVROS, 2);
+			return;
+		}
+		if (n >= 100) {
+			// o pátio coberto, a galeria: os bancos nas paredes, o bebedouro seco, o lixo
+			for (int k = 2 + n / 80; k > 0; k--) {
+				a.corrida(Mobilia.BANCO_DE_SHOPPING, 2 + a.r.nextInt(3));
+			}
+			a.canto(Mobilia.BEBEDOURO_SECO);
+			for (int k = n / 60; k > 0; k--) {
+				a.solto(Mobilia.LIXO_ESPALHADO);
+			}
+			return;
+		}
+		// a sala de aula: o quadro numa parede, a mesa do professor na frente dele e as carteiras em fileiras viradas para o quadro
+		int[] quadro = a.corrida(Mobilia.QUADRO_NEGRO, 3);
+		if (quadro != null) {
+			int rb = quadro[2];
+			int virada = (rb + 2) & 3;
+			// as carteiras primeiro (a sala é pequena: a densidade acaba logo), a partir de 3 do quadro, fileira colada em fileira (a carteira já
+			// tem a cadeira), com o corredor a cada 3 colunas; a mesa do professor entre elas e o quadro
+			int lat = Arranjo.lateral(rb, quadro[0], quadro[1]);
+			a.bancada(Mobilia.CARTEIRA, virada, Arranjo.profundidade(virada, quadro[0], quadro[1]), 3, 1, lat + 1, 3, Integer.MAX_VALUE);
+			a.por(quadro[0] + Comodos.DX[rb], quadro[1] + Comodos.DZ[rb], Mobilia.MESA_DO_PROFESSOR, virada);
+		} else {
+			a.fileiras(Mobilia.CARTEIRA, 2, null);
+		}
+		a.corrida(Mobilia.ARMARIO_DE_ACO, 1 + a.r.nextInt(3));
+		if (a.r.nextDouble() < 0.6) {
+			a.corrida(Mobilia.ESTANTE_DE_LIVROS, 1 + a.r.nextInt(2));
+		}
+		for (int k = n / 20; k > 0; k--) {
+			a.solto(Mobilia.PAPELADA);
+		}
+	}
+
+	private static void igreja(Arranjo a, int n) {
+		if (n < 25) {
+			// a sacristia
+			a.corrida(Mobilia.ARMARIO_DE_ACO, 1);
+			a.canto(Mobilia.CASTICAL);
+			if (a.r.nextDouble() < 0.6) {
+				a.solto(Mobilia.CADEIRA_DE_MADEIRA);
+			}
+			return;
+		}
+		// o altar no fundo (o encosto mais longe da porta da frente), virado para a porta; o ambão e os castiçais do lado; os bancos em
+		// fileiras virados para o altar, com o corredor no meio
+		int[] altar = a.longeDaFrente(Mobilia.ALTAR);
+		int rumoDosBancos;
+		int linha;
+		int meio;
+		if (altar != null) {
+			int ra = altar[2];
+			int lado = (ra + 1) & 3;
+			a.por(altar[0] + Comodos.DX[lado], altar[1] + Comodos.DZ[lado], Mobilia.CASTICAL, ra);
+			a.por(altar[0] - Comodos.DX[lado], altar[1] - Comodos.DZ[lado], Mobilia.CASTICAL, ra);
+			a.por(altar[0] + 3 * Comodos.DX[lado] + Comodos.DX[ra], altar[1] + 3 * Comodos.DZ[lado] + Comodos.DZ[ra], Mobilia.AMBAO, ra);
+			rumoDosBancos = (ra + 2) & 3;
+			linha = Arranjo.profundidade(rumoDosBancos, altar[0], altar[1]);
+			meio = Arranjo.lateral(ra, altar[0], altar[1]);
+			a.bancada(Mobilia.BANCO_DE_IGREJA, rumoDosBancos, linha, 3, 2, meio, 1, Integer.MAX_VALUE);
+		} else {
+			a.fileiras(Mobilia.BANCO_DE_IGREJA, 2, null);
+		}
+		a.canto(Mobilia.PIA_BATISMAL);
+		if (a.r.nextDouble() < 0.5) {
+			a.canto(Mobilia.CASTICAL);
+		}
+	}
+
+	// ------------------------------------------------------------------------------------------------------------ a casa
+
+	private static void sala(Arranjo a, int n) {
+		int[] tv = a.corrida(Mobilia.TV_DE_TUBO, 1);
+		if (tv != null) {
+			// o sofá de frente para a TV, a 3 ou 4 passos, e a mesa de centro no meio
+			int rt = tv[2];
+			int d = 3 + a.r.nextInt(2);
+			int sx = tv[0] + d * Comodos.DX[rt];
+			int sz = tv[1] + d * Comodos.DZ[rt];
+			int lado = (rt + 1) & 3;
+			int virado = (rt + 2) & 3;
+			if (a.por(sx, sz, Mobilia.SOFA, virado)) {
+				a.por(sx + Comodos.DX[lado], sz + Comodos.DZ[lado], Mobilia.SOFA, virado);
+				if (a.r.nextDouble() < 0.5) {
+					a.por(sx - Comodos.DX[lado], sz - Comodos.DZ[lado], Mobilia.SOFA, virado);
+				}
+			}
+			a.por(tv[0] + 2 * Comodos.DX[rt], tv[1] + 2 * Comodos.DZ[rt], Mobilia.MESA_DE_CENTRO, rt);
+			a.por(tv[0] + (d - 1) * Comodos.DX[rt] + 2 * Comodos.DX[lado], tv[1] + (d - 1) * Comodos.DZ[rt] + 2 * Comodos.DZ[lado], Mobilia.POLTRONA,
+					(lado + 2) & 3);
+		} else {
+			a.corrida(Mobilia.SOFA, 3);
+		}
+		a.solto(Mobilia.TAPETE_SUJO);
+		if (a.r.nextDouble() < 0.5) {
+			a.corrida(Mobilia.ESTANTE_DE_LIVROS, 1 + a.r.nextInt(2));
+		}
+		if (a.r.nextDouble() < 0.4) {
+			a.canto(Mobilia.VASO_DE_PLANTA_SECA);
+		}
+		lixoDeCasa(a, n);
+	}
+
+	private static void quarto(Arranjo a, int n) {
+		boolean casal = n >= 12 && a.r.nextDouble() < 0.6;
+		int[] cama = a.camas(casal ? Mobilia.CAMA_DE_CASAL : Mobilia.CAMA_DE_SOLTEIRO, 1);
+		if (!casal && n >= 16 && a.r.nextDouble() < 0.5) {
+			a.camas(Mobilia.CAMA_DE_SOLTEIRO, 1);
+		}
+		if (cama != null) {
+			int lado = a.r.nextBoolean() ? (cama[2] + 1) & 3 : (cama[2] + 3) & 3;
+			a.por(cama[0] + Comodos.DX[lado], cama[1] + Comodos.DZ[lado], Mobilia.CRIADO_MUDO, cama[2]);
+		}
+		a.corrida(Mobilia.GUARDA_ROUPA, 1 + (n > 14 ? a.r.nextInt(2) : 0));
+		if (a.r.nextDouble() < 0.3) {
+			a.solto(Mobilia.TAPETE_SUJO);
+		}
+		lixoDeCasa(a, n);
+	}
+
+	private static void cozinha(Arranjo a, int n) {
+		// a parede da cozinha: o fogão, a pia e a geladeira lado a lado
+		int[] pia = a.corrida(Mobilia.PIA_DE_COZINHA, 1 + a.r.nextInt(2));
+		if (pia != null) {
+			a.aoLado(pia, Mobilia.FOGAO);
+			a.aoLado(pia, Mobilia.GELADEIRA);
+		} else {
+			a.corrida(Mobilia.FOGAO, 1);
+			a.corrida(Mobilia.GELADEIRA, 1);
+		}
+		if (n >= 10) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_JANTAR, Mobilia.CADEIRA_DE_MADEIRA, 0.7);
+		}
+		lixoDeCasa(a, n);
+	}
+
+	private static void banheiro(Arranjo a, int n) {
+		a.corrida(Mobilia.PRIVADA, 1);
+		a.corrida(Mobilia.PIA_DE_BANHEIRO, 1);
+		if (n >= 6) {
+			a.canto(Mobilia.BOX_DE_BANHEIRO);
+		}
+	}
+
+	private static void quitinete(Arranjo a, int n) {
+		a.camas(n >= 20 && a.r.nextBoolean() ? Mobilia.CAMA_DE_CASAL : Mobilia.CAMA_DE_SOLTEIRO, 1);
+		int[] pia = a.corrida(Mobilia.PIA_DE_COZINHA, 1);
+		if (pia != null) {
+			a.aoLado(pia, Mobilia.FOGAO);
+		}
+		a.corrida(Mobilia.GELADEIRA, 1);
+		if (n >= 16) {
+			a.corrida(Mobilia.SOFA, 2);
+			a.corrida(Mobilia.TV_DE_TUBO, 1);
+		}
+		if (n >= 24) {
+			a.mesaComCadeiras(Mobilia.MESA_DE_JANTAR, Mobilia.CADEIRA_DE_MADEIRA, 0.5);
+		}
+		lixoDeCasa(a, n);
+	}
+
+	/** A casa abandonada: a caixa de papelão, a papelada, o lixo. */
+	private static void lixoDeCasa(Arranjo a, int n) {
+		if (a.r.nextDouble() < 0.3) {
+			a.solto(Mobilia.CAIXA_DE_PAPELAO);
+		}
+		if (n > 10 && a.r.nextDouble() < 0.4) {
+			a.solto(a.r.nextBoolean() ? Mobilia.LIXO_ESPALHADO : Mobilia.PAPELADA);
+		}
 	}
 
 	// ----------------------------------------------------------------------------------------------------------- o arranjo
@@ -263,26 +744,51 @@ public final class Interiores {
 		final SplittableRandom r;
 		final double estadoDoPredio;
 		final boolean saqueada;
+		final Predio.Frente frente;
 		final Mobilia[] ocupa;
 		final int[] rumo;
 		final Mobilia.Estado[] estado;
 		final boolean[] pes;
 		final int alvo;
+		final int x0;
+		final int x1;
+		final int z0;
+		final int z1;
 		int postos;
 		private int[] distancia;
+		private int[] daFrente;
 
 		Arranjo(Comodo c, double estadoDoPredio, boolean saqueada, SplittableRandom r) {
+			this(c, estadoDoPredio, saqueada, r, Predio.Frente.NORTE);
+		}
+
+		Arranjo(Comodo c, double estadoDoPredio, boolean saqueada, SplittableRandom r, Predio.Frente frente) {
 			this.c = c;
 			this.w = c.largura;
 			this.r = r;
 			this.estadoDoPredio = Math.max(0, Math.min(1, estadoDoPredio));
 			this.saqueada = saqueada;
+			this.frente = frente;
 			int n = c.reservada.length;
 			this.ocupa = new Mobilia[n];
 			this.rumo = new int[n];
 			this.estado = new Mobilia.Estado[n];
 			this.pes = new boolean[n];
 			this.alvo = Math.max(1, (int) Math.round(c.tamanho() * densidade(this.estadoDoPredio)));
+			int ax0 = Integer.MAX_VALUE;
+			int ax1 = Integer.MIN_VALUE;
+			int az0 = Integer.MAX_VALUE;
+			int az1 = Integer.MIN_VALUE;
+			for (int i : c.celulas) {
+				ax0 = Math.min(ax0, i % this.w);
+				ax1 = Math.max(ax1, i % this.w);
+				az0 = Math.min(az0, i / this.w);
+				az1 = Math.max(az1, i / this.w);
+			}
+			this.x0 = ax0;
+			this.x1 = ax1;
+			this.z0 = az0;
+			this.z1 = az1;
 		}
 
 		/** A fração do piso que os móveis podem cobrir: de 15% (o prédio destruído) a 40% (o inteiro). */
@@ -309,6 +815,9 @@ public final class Interiores {
 
 		/** Põe o móvel, se a célula está livre, cabe na densidade e o caminho continua aberto. */
 		boolean por(int x, int z, Mobilia m, int rumo) {
+			if (m.duplo()) {
+				return this.porDuplo(x, z, m, rumo);
+			}
 			if (!m.passavel() && this.postos >= this.alvo || !this.livre(x, z)) {
 				return false;
 			}
@@ -326,8 +835,9 @@ public final class Interiores {
 			return true;
 		}
 
-		/** A cama: a cabeceira em (x, z), os pés à frente (no rumo). */
+		/** O de dois blocos: a cabeceira em (x, z), os pés à frente (no rumo). */
 		boolean porDuplo(int x, int z, Mobilia m, int rumo) {
+			rumo &= 3;
 			int px = x + Comodos.DX[rumo];
 			int pz = z + Comodos.DZ[rumo];
 			if (this.postos + 1 >= this.alvo || !this.livre(x, z) || !this.livre(px, pz)) {
@@ -405,17 +915,28 @@ public final class Interiores {
 			return this.ocupa[i] == null || this.ocupa[i].passavel();
 		}
 
-		/** As células livres com uma parede de encostar: {x, z, o rumo para dentro}. */
-		List<int[]> encostos() {
+		/** As prateleiras encostam também no vidro (o retoque da 1ª leva: a prateleira atrás da vitrine). */
+		static boolean contraVidro(Mobilia m) {
+			return m == Mobilia.PRATELEIRA_DE_PAREDE || m == Mobilia.PRATELEIRA_DE_REMEDIOS || m == Mobilia.ARARA_DE_ROUPAS;
+		}
+
+		/** Os lados de encostar da célula: a parede e, para quem encosta no vidro, o vidro. */
+		private int encostaveis(int i, boolean vidro) {
+			return this.c.paredes[i] | (vidro ? this.c.vidros[i] : 0);
+		}
+
+		/** As células livres com um lado de encostar: {x, z, o rumo para dentro}. */
+		List<int[]> encostos(boolean vidro) {
 			List<int[]> lista = new ArrayList<>();
 			for (int i : this.c.celulas) {
 				int x = i % this.w;
 				int z = i / this.w;
-				if (!this.livre(x, z) || this.c.paredes[i] == 0) {
+				int lados = this.encostaveis(i, vidro);
+				if (!this.livre(x, z) || lados == 0) {
 					continue;
 				}
 				for (int k = 0; k < 4; k++) {
-					if ((this.c.paredes[i] & (1 << k)) != 0) {
+					if ((lados & (1 << k)) != 0) {
 						lista.add(new int[] {x, z, (k + 2) & 3});
 					}
 				}
@@ -423,9 +944,10 @@ public final class Interiores {
 			return lista;
 		}
 
-		/** A CORRIDA: até 'max' móveis lado a lado ao longo de uma parede, virados para dentro. */
-		int corrida(Mobilia m, int max) {
-			List<int[]> lista = this.encostos();
+		/** A CORRIDA: até 'max' móveis lado a lado ao longo de uma parede, virados para dentro. Devolve o primeiro posto, ou null. */
+		int[] corrida(Mobilia m, int max) {
+			boolean vidro = contraVidro(m);
+			List<int[]> lista = this.encostos(vidro);
 			for (int tentativa = 0; tentativa < 6 && !lista.isEmpty(); tentativa++) {
 				int[] e = lista.get(this.r.nextInt(lista.size()));
 				if (!this.por(e[0], e[1], m, e[2])) {
@@ -439,15 +961,38 @@ public final class Interiores {
 					while (postos < max) {
 						x += Comodos.DX[lado];
 						z += Comodos.DZ[lado];
-						if (!this.c.contem(x, z) || (this.c.paredes[z * this.w + x] & parede) == 0 || !this.por(x, z, m, e[2])) {
+						if (!this.c.contem(x, z) || (this.encostaveis(z * this.w + x, vidro) & parede) == 0 || !this.por(x, z, m, e[2])) {
 							break;
 						}
 						postos++;
 					}
 				}
-				return postos;
+				return e;
 			}
-			return 0;
+			return null;
+		}
+
+		/** Ao lado de um posto encostado ({x, z, rumo}), na mesma parede, de um lado ou do outro: o fogão junto da pia. */
+		boolean aoLado(int[] e, Mobilia m) {
+			int parede = 1 << ((e[2] + 2) & 3);
+			for (int lado : this.r.nextBoolean() ? new int[] {(e[2] + 1) & 3, (e[2] + 3) & 3} : new int[] {(e[2] + 3) & 3, (e[2] + 1) & 3}) {
+				int x = e[0];
+				int z = e[1];
+				for (int passo = 0; passo < 4; passo++) {
+					x += Comodos.DX[lado];
+					z += Comodos.DZ[lado];
+					if (!this.c.contem(x, z) || (this.c.paredes[z * this.w + x] & parede) == 0) {
+						break;
+					}
+					if (this.livre(x, z)) {
+						if (this.por(x, z, m, e[2])) {
+							return true;
+						}
+						break;
+					}
+				}
+			}
+			return this.corrida(m, 1) != null;
 		}
 
 		/** No CANTO (duas paredes em L), virado para longe de uma delas. */
@@ -472,12 +1017,58 @@ public final class Interiores {
 			return false;
 		}
 
+		/** A VITRINE: até 'quantos' colados no vidro, virados para ele (o manequim olhando a rua). */
+		int vitrine(Mobilia m, int quantos) {
+			List<int[]> lista = new ArrayList<>();
+			for (int i : this.c.celulas) {
+				int x = i % this.w;
+				int z = i / this.w;
+				for (int k = 0; k < 4 && this.livre(x, z); k++) {
+					if ((this.c.vidros[i] & (1 << k)) != 0) {
+						lista.add(new int[] {x, z, k});
+					}
+				}
+			}
+			int postos = 0;
+			for (int tentativa = 0; tentativa < quantos * 3 && postos < quantos && !lista.isEmpty(); tentativa++) {
+				int[] e = lista.get(this.r.nextInt(lista.size()));
+				if (this.por(e[0], e[1], m, e[2])) {
+					postos++;
+				}
+			}
+			return postos;
+		}
+
 		/** SOLTO: numa célula livre qualquer, num rumo qualquer. */
 		boolean solto(Mobilia m) {
 			int[] celulas = this.c.celulas;
 			for (int tentativa = 0; tentativa < 10; tentativa++) {
 				int i = celulas[this.r.nextInt(celulas.length)];
 				if (this.por(i % this.w, i / this.w, m, this.r.nextInt(4))) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** O de dois blocos SOLTO, longe da parede (a sinuca no meio do bar). */
+		boolean duploSolto(Mobilia m) {
+			int[] celulas = this.c.celulas;
+			for (int tentativa = 0; tentativa < 12; tentativa++) {
+				int i = celulas[this.r.nextInt(celulas.length)];
+				if (this.c.paredes[i] == 0 && this.porDuplo(i % this.w, i / this.w, m, this.r.nextInt(4))) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** O de dois blocos com a cabeceira na parede, os pés para dentro (a escada rolante). */
+		boolean duploNaParede(Mobilia m) {
+			List<int[]> lista = this.encostos(false);
+			for (int tentativa = 0; tentativa < 8 && !lista.isEmpty(); tentativa++) {
+				int[] e = lista.get(this.r.nextInt(lista.size()));
+				if (this.porDuplo(e[0], e[1], m, e[2])) {
 					return true;
 				}
 			}
@@ -506,6 +1097,71 @@ public final class Interiores {
 		}
 
 		/**
+		 * O GRUPO de mesas (o retoque do escritório "salas"): 2 ou 3 mesas lado a lado e outras tantas atrás, de costas, frente a frente
+		 * com as de cá; cada uma com a cadeira do lado de fora. Só se todas as células do grupo estão livres e longe da parede.
+		 */
+		boolean grupoDeMesas(Mobilia mesa, Mobilia cadeira) {
+			int[] celulas = this.c.celulas;
+			for (int tentativa = 0; tentativa < 15; tentativa++) {
+				int i = celulas[this.r.nextInt(celulas.length)];
+				int x = i % this.w;
+				int z = i / this.w;
+				int f = this.r.nextInt(4);
+				int lado = (f + 1) & 3;
+				int tras = (f + 2) & 3;
+				int largura = 2 + this.r.nextInt(2);
+				boolean cabe = true;
+				for (int l = 0; l < largura && cabe; l++) {
+					int ax = x + l * Comodos.DX[lado];
+					int az = z + l * Comodos.DZ[lado];
+					// a fileira das cadeiras da frente, as duas das mesas e a das cadeiras de trás
+					for (int d = -1; d <= 2 && cabe; d++) {
+						int cx = ax + d * Comodos.DX[tras];
+						int cz = az + d * Comodos.DZ[tras];
+						cabe = this.livre(cx, cz) && (d < 0 || d > 1 || this.c.paredes[cz * this.w + cx] == 0);
+					}
+				}
+				if (!cabe) {
+					continue;
+				}
+				for (int l = 0; l < largura; l++) {
+					int ax = x + l * Comodos.DX[lado];
+					int az = z + l * Comodos.DZ[lado];
+					int bx = ax + Comodos.DX[tras];
+					int bz = az + Comodos.DZ[tras];
+					if (this.por(ax, az, mesa, f) && this.r.nextDouble() < 0.85) {
+						this.por(ax + Comodos.DX[f], az + Comodos.DZ[f], cadeira, tras);
+					}
+					if (this.por(bx, bz, mesa, tras) && this.r.nextDouble() < 0.85) {
+						this.por(bx + Comodos.DX[tras], bz + Comodos.DZ[tras], cadeira, f);
+					}
+				}
+				return true;
+			}
+			return false;
+		}
+
+		/** A MESA com as cadeiras em volta (2 a 4, cada uma com a chance 'cadeiras'), viradas para ela; a mesa longe da parede. */
+		boolean mesaComCadeiras(Mobilia mesa, Mobilia cadeira, double cadeiras) {
+			int[] celulas = this.c.celulas;
+			for (int tentativa = 0; tentativa < 12; tentativa++) {
+				int i = celulas[this.r.nextInt(celulas.length)];
+				int x = i % this.w;
+				int z = i / this.w;
+				if (this.c.paredes[i] != 0 || this.c.vidros[i] != 0 || !this.por(x, z, mesa, this.r.nextInt(4))) {
+					continue;
+				}
+				for (int k = 0; k < 4; k++) {
+					if (this.r.nextDouble() < cadeiras) {
+						this.por(x + Comodos.DX[k], z + Comodos.DZ[k], cadeira, (k + 2) & 3);
+					}
+				}
+				return true;
+			}
+			return false;
+		}
+
+		/**
 		 * As FILEIRAS ao longo do lado comprido do cômodo, a cada 'passo' (a fileira e o corredor), longe 2 das paredes, com uma brecha a
 		 * cada 5 a 8 (o corredor de través). Com 'cadeira', a cadeira na frente de cada móvel, virada para ele (a baia).
 		 */
@@ -513,24 +1169,14 @@ public final class Interiores {
 			this.fileiras(m, passo, cadeira, Integer.MAX_VALUE);
 		}
 
-		/** As fileiras com no máximo 'max' móveis (as cadeiras de espera da recepção: umas fileiras, não um auditório). */
+		/** As fileiras com no máximo 'max' móveis. */
 		void fileiras(Mobilia m, int passo, Mobilia cadeira, int max) {
 			int postos = 0;
-			int x0 = Integer.MAX_VALUE;
-			int x1 = Integer.MIN_VALUE;
-			int z0 = Integer.MAX_VALUE;
-			int z1 = Integer.MIN_VALUE;
-			for (int i : this.c.celulas) {
-				x0 = Math.min(x0, i % this.w);
-				x1 = Math.max(x1, i % this.w);
-				z0 = Math.min(z0, i / this.w);
-				z1 = Math.max(z1, i / this.w);
-			}
-			boolean aoLongoDeX = x1 - x0 >= z1 - z0;
-			int a0 = aoLongoDeX ? x0 : z0;
-			int a1 = aoLongoDeX ? x1 : z1;
-			int b0 = aoLongoDeX ? z0 : x0;
-			int b1 = aoLongoDeX ? z1 : x1;
+			boolean aoLongoDeX = this.x1 - this.x0 >= this.z1 - this.z0;
+			int a0 = aoLongoDeX ? this.x0 : this.z0;
+			int a1 = aoLongoDeX ? this.x1 : this.z1;
+			int b0 = aoLongoDeX ? this.z0 : this.x0;
+			int b1 = aoLongoDeX ? this.z1 : this.x1;
 			int frente = aoLongoDeX ? 2 : 1;
 			for (int b = b0 + 2; b <= b1 - 2; b += passo) {
 				int brecha = a0 + 5 + this.r.nextInt(4);
@@ -556,20 +1202,111 @@ public final class Interiores {
 			}
 		}
 
+		/** A profundidade de (x, z) no eixo do rumo: cresce no sentido OPOSTO ao rumo (para longe da frente que o rumo olha). */
+		static int profundidade(int rumo, int x, int z) {
+			return switch (rumo & 3) {
+				case 0 -> z;
+				case 2 -> -z;
+				case 1 -> -x;
+				default -> x;
+			};
+		}
+
+		/** A coordenada de lado (a de través do rumo). */
+		static int lateral(int rumo, int x, int z) {
+			return (rumo & 1) == 0 ? x : z;
+		}
+
+		/**
+		 * A BANCADA: as fileiras viradas para o rumo (a frente: o quadro, o altar, o balcão), a partir de 'd0' passos atrás da 'linha' da
+		 * frente (a profundidade dela), a cada 'passo'; o corredor de 'meio' (a cada 'corredor' colunas a partir dele; 1 = só o do meio); no
+		 * máximo 'max'. As carteiras, os bancos de igreja, as cadeiras da recepção.
+		 */
+		int bancada(Mobilia m, int rumo, int linha, int d0, int passo, int meio, int corredor, int max) {
+			List<int[]> candidatas = new ArrayList<>();
+			for (int i : this.c.celulas) {
+				int x = i % this.w;
+				int z = i / this.w;
+				int d = profundidade(rumo, x, z) - linha;
+				int l = lateral(rumo, x, z);
+				if (d < d0 || (d - d0) % passo != 0) {
+					continue;
+				}
+				if (corredor <= 1 ? l == meio : Math.floorMod(l - meio, corredor) == 0) {
+					continue;
+				}
+				candidatas.add(new int[] {x, z, d, Math.abs(l - meio)});
+			}
+			candidatas.sort(Comparator.<int[]>comparingInt(e -> e[2]).thenComparingInt(e -> e[3]));
+			int postos = 0;
+			for (int[] e : candidatas) {
+				if (postos >= max) {
+					break;
+				}
+				if (this.por(e[0], e[1], m, rumo)) {
+					postos++;
+				}
+			}
+			return postos;
+		}
+
+		/** O rumo da fachada (a frente do prédio): o NORTE olha para o norte, e assim por diante. */
+		int rumoDaFrente() {
+			return switch (this.frente) {
+				case NORTE -> 0;
+				case LESTE -> 1;
+				case SUL -> 2;
+				case OESTE -> 3;
+			};
+		}
+
+		/** A profundidade da beira do cômodo do lado da fachada. */
+		int linhaDaFrente() {
+			int rumo = this.rumoDaFrente();
+			int menor = Integer.MAX_VALUE;
+			for (int i : this.c.celulas) {
+				menor = Math.min(menor, profundidade(rumo, i % this.w, i / this.w));
+			}
+			return menor;
+		}
+
+		/** O meio do cômodo de través do rumo. */
+		int meioLateral(int rumo) {
+			return (rumo & 1) == 0 ? (this.x0 + this.x1) / 2 : (this.z0 + this.z1) / 2;
+		}
+
 		/** A distância (em passos, pelo cômodo) de cada célula até a entrada mais perto; -1 sem caminho. */
 		int[] distancias() {
-			if (this.distancia != null) {
-				return this.distancia;
+			if (this.distancia == null) {
+				this.distancia = this.busca(false);
 			}
+			return this.distancia;
+		}
+
+		/** A distância até as entradas da FRENTE (as da beira da fachada, a até 2 dela); sem nenhuma, até todas. */
+		int[] distanciasDaFrente() {
+			if (this.daFrente == null) {
+				this.daFrente = this.busca(true);
+			}
+			return this.daFrente;
+		}
+
+		private int[] busca(boolean soDaFrente) {
 			int[] dist = new int[this.ocupa.length];
 			java.util.Arrays.fill(dist, -1);
 			int[] fila = new int[this.c.celulas.length];
 			int ini = 0;
 			int fim = 0;
-			for (int i : this.c.celulas) {
-				if (this.c.entrada[i]) {
-					dist[i] = 0;
-					fila[fim++] = i;
+			int rumo = this.rumoDaFrente();
+			int linha = soDaFrente ? this.linhaDaFrente() : 0;
+			for (int vez = 0; vez < 2 && fim == 0; vez++) {
+				for (int i : this.c.celulas) {
+					boolean serve = this.c.entrada[i]
+							&& (!soDaFrente || vez == 1 || profundidade(rumo, i % this.w, i / this.w) - linha <= 2);
+					if (serve) {
+						dist[i] = 0;
+						fila[fim++] = i;
+					}
 				}
 			}
 			while (ini < fim) {
@@ -583,13 +1320,15 @@ public final class Interiores {
 					}
 				}
 			}
-			this.distancia = dist;
 			return dist;
 		}
 
 		/** O rumo de (x, z) para a entrada (o vizinho mais perto dela). */
 		int paraAEntrada(int x, int z) {
-			int[] dist = this.distancias();
+			return this.paraAEntrada(x, z, this.distancias());
+		}
+
+		int paraAEntrada(int x, int z, int[] dist) {
 			int melhor = 0;
 			int menor = Integer.MAX_VALUE;
 			for (int k = 0; k < 4; k++) {
@@ -605,7 +1344,10 @@ public final class Interiores {
 
 		/** As células livres a 'd' passos da entrada. */
 		List<Integer> aDistancia(int d) {
-			int[] dist = this.distancias();
+			return this.aDistancia(d, this.distancias());
+		}
+
+		List<Integer> aDistancia(int d, int[] dist) {
 			List<Integer> lista = new ArrayList<>();
 			for (int i : this.c.celulas) {
 				if (dist[i] == d && this.livre(i % this.w, i / this.w)) {
@@ -615,32 +1357,71 @@ public final class Interiores {
 			return lista;
 		}
 
-		/** O BALCÃO a 'd' passos da entrada, virado para ela: o primeiro (o da caixa) e os outros de lado, até 'comprimento'. */
-		void balcao(int d, int comprimento, Mobilia primeiro, Mobilia resto) {
-			List<Integer> lista = this.aDistancia(d);
+		/**
+		 * O BALCÃO a 'd' passos da entrada (com 'daFrente', da porta da fachada), virado para ela: o primeiro (o da caixa) e os outros de
+		 * lado, até 'comprimento'. Devolve os postos ({x, z, rumo}).
+		 */
+		List<int[]> balcao(int d, int comprimento, Mobilia primeiro, Mobilia resto, boolean daFrente) {
+			int[] dist = daFrente ? this.distanciasDaFrente() : this.distancias();
+			List<Integer> lista = this.aDistancia(d, dist);
+			List<int[]> postos = new ArrayList<>();
 			for (int tentativa = 0; tentativa < 5 && !lista.isEmpty(); tentativa++) {
 				int i = lista.get(this.r.nextInt(lista.size()));
 				int x = i % this.w;
 				int z = i / this.w;
-				int rumo = this.paraAEntrada(x, z);
+				int rumo = this.paraAEntrada(x, z, dist);
 				if (!this.por(x, z, primeiro, rumo)) {
 					continue;
 				}
-				int postos = 1;
+				postos.add(new int[] {x, z, rumo});
 				for (int lado : new int[] {(rumo + 1) & 3, (rumo + 3) & 3}) {
 					int bx = x;
 					int bz = z;
-					while (postos < comprimento) {
+					while (postos.size() < comprimento) {
 						bx += Comodos.DX[lado];
 						bz += Comodos.DZ[lado];
 						if (!this.por(bx, bz, resto, rumo)) {
 							break;
 						}
-						postos++;
+						postos.add(new int[] {bx, bz, rumo});
 					}
 				}
-				return;
+				return postos;
 			}
+			return postos;
+		}
+
+		/** As BANQUETAS na frente do balcão (do lado do freguês), cada uma com a chance dada. */
+		void banquetas(List<int[]> balcao, Mobilia banqueta, double chance) {
+			for (int[] b : balcao) {
+				if (this.r.nextDouble() < chance) {
+					this.por(b[0] + Comodos.DX[b[2]], b[1] + Comodos.DZ[b[2]], banqueta, (b[2] + 2) & 3);
+				}
+			}
+		}
+
+		/** O ENCOSTO mais longe da porta da frente, para o móvel virado para ela (o altar no fundo da nave). Devolve {x, z, rumo} ou null. */
+		int[] longeDaFrente(Mobilia m) {
+			int[] dist = this.distanciasDaFrente();
+			List<int[]> lista = this.encostos(false);
+			// os do fundo (a até 2 do mais longe da porta), o mais perto do meio da parede primeiro (o altar no meio do fundo, não no canto)
+			int meioX = (this.x0 + this.x1) / 2;
+			int meioZ = (this.z0 + this.z1) / 2;
+			int longe = 0;
+			for (int[] e : lista) {
+				longe = Math.max(longe, dist[e[1] * this.w + e[0]]);
+			}
+			int corte = longe - 2;
+			lista.removeIf(e -> dist[e[1] * this.w + e[0]] < corte);
+			lista.sort(Comparator.<int[]>comparingInt(e -> (e[2] & 1) == 0 ? Math.abs(e[0] - meioX) : Math.abs(e[1] - meioZ))
+					.thenComparingInt(e -> -dist[e[1] * this.w + e[0]]));
+			for (int k = 0; k < Math.min(6, lista.size()); k++) {
+				int[] e = lista.get(k);
+				if (this.por(e[0], e[1], m, e[2])) {
+					return e;
+				}
+			}
+			return null;
 		}
 
 		/** Os CAIXAS do mercado: a 3 passos da entrada, de 2 em 2 (a passagem entre eles), virados para a entrada. */
@@ -665,22 +1446,31 @@ public final class Interiores {
 			}
 		}
 
-		/** As CAMAS na parede (a cabeceira encostada, os pés para dentro), com o soro ou o monitor ao lado da cabeceira. */
-		void camas(int quantas) {
-			List<int[]> lista = this.encostos();
+		/**
+		 * As CAMAS na parede (a cabeceira encostada, os pés para dentro); a hospitalar com o soro ou o monitor ao lado da cabeceira.
+		 * Devolve a cabeceira da última posta ({x, z, rumo}), ou null.
+		 */
+		int[] camas(Mobilia cama, int quantas) {
+			List<int[]> lista = this.encostos(false);
 			int postas = 0;
+			int[] ultima = null;
 			for (int tentativa = 0; tentativa < quantas * 4 && postas < quantas && !lista.isEmpty(); tentativa++) {
 				int[] e = lista.get(this.r.nextInt(lista.size()));
-				if (!this.porDuplo(e[0], e[1], Mobilia.CAMA_HOSPITALAR, e[2])) {
+				if (!this.porDuplo(e[0], e[1], cama, e[2])) {
 					continue;
 				}
 				postas++;
+				ultima = e;
+				if (cama != Mobilia.CAMA_HOSPITALAR) {
+					continue;
+				}
 				int lado = this.r.nextBoolean() ? (e[2] + 1) & 3 : (e[2] + 3) & 3;
 				double u = this.r.nextDouble();
 				if (u < 0.75) {
 					this.por(e[0] + Comodos.DX[lado], e[1] + Comodos.DZ[lado], u < 0.45 ? Mobilia.SUPORTE_DE_SORO : Mobilia.MONITOR_HOSPITALAR, e[2]);
 				}
 			}
+			return ultima;
 		}
 
 		/** Os BANCOS da praça: na beira do caminho (a calçada colada no chão), virados para o caminho; a lixeira às vezes ao lado. */
@@ -689,13 +1479,13 @@ public final class Interiores {
 			for (int i : this.c.celulas) {
 				int x = i % this.w;
 				int z = i / this.w;
-				if (!this.livre(x, z) || this.c.piso[i] != com.devilsden.ruinas.cidade.Peca.CHAO) {
+				if (!this.livre(x, z) || this.c.piso[i] != Peca.CHAO) {
 					continue;
 				}
 				for (int k = 0; k < 4; k++) {
 					int nx = x + Comodos.DX[k];
 					int nz = z + Comodos.DZ[k];
-					if (this.c.contem(nx, nz) && this.c.piso[nz * this.w + nx] == com.devilsden.ruinas.cidade.Peca.CALCADA) {
+					if (this.c.contem(nx, nz) && this.c.piso[nz * this.w + nx] == Peca.CALCADA) {
 						lista.add(new int[] {x, z, k});
 					}
 				}
@@ -738,7 +1528,7 @@ public final class Interiores {
 						cabe = this.livre(x + dx, z + dz);
 					}
 				}
-				if (!cabe || tentativa < 15 && this.c.piso[i] != com.devilsden.ruinas.cidade.Peca.CHAO) {
+				if (!cabe || tentativa < 15 && this.c.piso[i] != Peca.CHAO) {
 					continue;
 				}
 				int rumo = this.r.nextInt(4);

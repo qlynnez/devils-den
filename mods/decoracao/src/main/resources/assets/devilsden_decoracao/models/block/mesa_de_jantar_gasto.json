@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_jantar",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_media_gasto",
+    "madeira_media": "devilsden_decoracao:block/madeira_media_gasto"
+  }
+}

@@ -423,9 +423,11 @@ ordem do dono depois do M4A2 (os nomes dos marcos são proposta do agente):
 4. **O mod de props:** os blocos de decoração de todas as estruturas das cidades (farmácias, hospitais, mercados, comércios,
    restaurantes, bares, escolas, igrejas), o lixo nas ruas e outros elementos; o loot em móveis ([[loot-overhaul-futuro]]) e os
    interiores ficam aqui.
-   Situação (15/10/2026): a **1ª leva** feita, para o dono revisar (o mod `mods/decoracao`: 39 móveis; o escritório, a vendinha, o
-   mercado, a farmácia, o hospital e a praça; [[../arquitetura/14-a-decoracao]]); falta rodar o roteiro `decoracao-1` no jogo e as
-   fotos. A 2ª e a 3ª levas (a casa, o shopping, o bar, a escola, a igreja, o lixo, os guardados, as peças junto dos carros) não começaram.
+   Situação (15/10/2026): a **1ª e a 2ª leva** feitas, para o dono revisar (o mod `mods/decoracao`: 85 móveis; o escritório, a
+   vendinha, o mercado, a farmácia, o hospital e a praça; o shopping, as caras da loja (o bar, o restaurante, a lanchonete, a loja de
+   roupa), a escola, a igreja, a casa e o lixo nas calçadas; [[../arquitetura/14-a-decoracao]]); falta rodar os roteiros `decoracao-1`
+   e `decoracao-2` no jogo e as fotos. A 3ª leva (os guardados, as peças junto dos carros) e as linhas dos tipos novos do M4A3, dos
+   militares e das indústrias não começaram.
 5. **As animações**, por último (o abrir do porta-malas e das portas do M4b, com o Blender: perguntar antes de instalar).
 
 O M4c (a sucata) e os M5 a M7 não entraram na lista do dono: a posição deles fica para perguntar quando chegarem.

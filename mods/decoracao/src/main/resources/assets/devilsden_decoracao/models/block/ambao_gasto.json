@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/ambao",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_escura_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto"
+  }
+}

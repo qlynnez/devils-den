@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/cadeiras_empilhadas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

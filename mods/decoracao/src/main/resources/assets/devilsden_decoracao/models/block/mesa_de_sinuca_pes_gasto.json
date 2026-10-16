@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/mesa_de_sinuca_pes",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_escura_gasto",
+    "madeira_escura": "devilsden_decoracao:block/madeira_escura_gasto",
+    "feltro": "devilsden_decoracao:block/feltro_gasto"
+  }
+}

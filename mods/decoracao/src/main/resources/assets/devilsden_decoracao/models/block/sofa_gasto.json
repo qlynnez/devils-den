@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/sofa",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tecido_marrom_gasto",
+    "tecido_marrom": "devilsden_decoracao:block/tecido_marrom_gasto"
+  }
+}

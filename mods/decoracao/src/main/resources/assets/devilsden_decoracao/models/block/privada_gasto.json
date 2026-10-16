@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/privada",
+  "textures": {
+    "particle": "devilsden_decoracao:block/louca_gasto",
+    "louca": "devilsden_decoracao:block/louca_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto"
+  }
+}

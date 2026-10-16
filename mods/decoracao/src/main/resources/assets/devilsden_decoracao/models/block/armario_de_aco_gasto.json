@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/armario_de_aco",
+  "textures": {
+    "particle": "devilsden_decoracao:block/aco_azul_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto",
+    "ferro_escuro": "devilsden_decoracao:block/ferro_escuro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

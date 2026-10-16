@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""GERA OS JSON DA DECORAÇÃO (o mod devilsden_decoracao, a 1ª leva: 15/10/2026; o plano em docs/design/estudos/expansao/decoracao.md):
+"""GERA OS JSON DA DECORAÇÃO (o mod devilsden_decoracao, a 1ª e a 2ª leva: 15/10/2026; o plano em docs/design/estudos/expansao/decoracao.md):
 os modelos de cubos de cada móvel, os blockstates, os modelos de item, os nomes (pt_br e en_us), o loot de cada bloco (solta a si mesmo)
 e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas_decoracao.py (este script o chama).
 
@@ -11,7 +11,8 @@ e as tags da picareta e do machado. As texturas saem antes, do lab/gera_texturas
   mesmas peças com as texturas "_gasto": a ferrugem, o amarelado, o rasgo; a cama gasta perde o colchão) e TOMBADO (o móvel caído de
   frente: as caixas giradas 90 graus em x, deitadas no chão, com as texturas gastas). O que não tomba (a mesa, o balcão, a cama, o
   banco de praça) tem o tombado igual ao gasto: o Interiores nunca o pede.
-- A cama hospitalar tem dois blocos (a propriedade "parte": a cabeceira, encostada na parede, e os pés, à frente dela).
+- Os de dois blocos (DUPLOS: a cama hospitalar e, desde a 2ª leva, as camas da casa, a escada rolante e a sinuca) têm a propriedade
+  "parte": a cabeceira (encostada na parede) e os pés, à frente dela.
 - Nada de palavra, letra nem logo; sem água (o galão vazio, o bebedouro seco); nada aceso.
 - A conferência do fim reprova o estado sem chave, o modelo citado que não existe, a textura citada que não existe e a UV fora de 0..16.
 
@@ -374,6 +375,326 @@ def bebedouro_seco():
     return [B((5, 0, 5), (11, 10, 11), "concreto"), B((4, 10, 4), (12, 12, 12), "cromado"), B((7.5, 12, 7.5), (8.5, 13, 9), "cromado")]
 
 
+# ======================================================================================================== a 2ª leva (15/10/2026)
+# o shopping
+
+
+def manequim():
+    """O manequim SEM ROSTO (a cabeça lisa, sem olho nem boca): o pé de ferro, a haste, o quadril, o tronco com a blusa e os braços
+    retos; passa de um bloco de altura (o modelo vai até 28 px; o formato fica em 16)."""
+    return [B((5, 0, 5), (11, 1, 11), "ferro_escuro"), B((7.5, 1, 7.5), (8.5, 10, 8.5), "cromado"),
+            B((5, 10, 6.5), (11, 14, 9.5), "manequim"), B((4.5, 14, 6.5), (11.5, 21, 9.5), "tecido_vermelho"),
+            B((3.5, 20, 7), (12.5, 22, 9), "tecido_vermelho"), B((3, 13, 7.5), (4.5, 20, 8.5), "manequim"),
+            B((11.5, 13, 7.5), (13, 20, 8.5), "manequim"), B((7.25, 22, 7.5), (8.75, 23, 8.5), "manequim"),
+            B((6, 23, 6), (10, 28, 10), "manequim")]
+
+
+def arara_de_roupas():
+    return [B((0.5, 0, 5), (1.5, 15, 6), "cromado"), B((14.5, 0, 5), (15.5, 15, 6), "cromado"), B((0.5, 14, 7.5), (15.5, 15, 8.5), "cromado"),
+            B((0.5, 0, 5), (1.5, 1, 11), "cromado"), B((14.5, 0, 5), (15.5, 1, 11), "cromado"),
+            B((0.5, 14, 5), (1.5, 15, 8), "cromado"), B((14.5, 14, 5), (15.5, 15, 8), "cromado"),
+            B((1.5, 2, 8), (14.5, 14, 8), "roupas", sem=("east", "west", "up", "down"))]
+
+
+def banco_de_shopping():
+    return [B((0, 0, 4), (2, 7, 12), "cromado"), B((14, 0, 4), (16, 7, 12), "cromado"), B((0, 7, 3), (16, 9, 13), "tecido_cinza")]
+
+
+def escada_rolante(parte):
+    """A escada rolante PARADA, de dois blocos: os pés (a boca de baixo, à frente) e a cabeceira (a de cima, encostada). Os degraus sobem
+    de 2 em 2 px a cada 4 px, e as laterais acompanham com o corrimão de borracha."""
+    caixas = []
+    for k in range(4):
+        h = (2 + 2 * k) if parte == "pes" else (10 + 2 * k)
+        z0, z1 = 4 * k, 4 * k + 4
+        caixas.append(B((3, 0, z0), (13, h, z1), "aco_cinza", {"up": "degraus"}))
+        caixas.append(B((1, 0, z0), (3, h + 6, z1), "aco_cinza", {"up": "borracha"}))
+        caixas.append(B((13, 0, z0), (15, h + 6, z1), "aco_cinza", {"up": "borracha"}))
+    return caixas
+
+
+def mesa_de_lanchonete():
+    return [B((5, 0, 5), (11, 1, 11), "cromado"), B((7, 1, 7), (9, 11, 9), "cromado"), B((1, 11, 1), (15, 12, 15), "plastico_branco")]
+
+
+def cadeira_de_plastico():
+    caixas = [B((3, 7, 3), (13, 8, 12), "plastico_branco"), B((3, 8, 12), (13, 15, 13.5), "plastico_branco"),
+              B((2.5, 8, 4), (3.5, 11, 12), "plastico_branco"), B((12.5, 8, 4), (13.5, 11, 12), "plastico_branco")]
+    for x, z in ((3, 3), (11.5, 3), (3, 11.5), (11.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 7, z + 1.5), "plastico_branco"))
+    return caixas
+
+
+def balcao_de_vidro():
+    """O expositor de vidro (a loja de eletrônicos, a de relógios): a base de aço, o vidro sujo na frente, nos lados e em cima, e o que
+    sobrou dentro (as caixinhas pretas, o cromado), sem marca."""
+    return [B((1, 0, 2), (15, 4, 14), "aco_branco"), B((1, 4, 13), (15, 12, 14), "aco_branco"),
+            B((1, 4, 2), (15, 12, 2), "vidro", sem=("east", "west", "up", "down")),
+            B((1, 12, 2), (15, 12, 13), "vidro", sem=("north", "south", "east", "west")),
+            B((1, 4, 2), (1, 12, 13), "vidro", sem=("north", "south", "up", "down")),
+            B((15, 4, 2), (15, 12, 13), "vidro", sem=("north", "south", "up", "down")),
+            B((3, 4, 5), (6, 6, 8), "plastico_preto"), B((8, 4, 4), (12, 5, 9), "cromado"), B((4, 4, 10), (11, 6, 12), "plastico_vermelho")]
+
+
+# o restaurante e o bar
+
+
+def mesa_de_bar():
+    caixas = [B((1, 11, 1), (15, 12, 15), "plastico_amarelo"), B((1.5, 10, 1.5), (14.5, 11, 14.5), "plastico_amarelo")]
+    for x, z in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        caixas.append(B((x, 0, z), (x + 1, 10, z + 1), "cromado"))
+    return caixas
+
+
+def cadeiras_empilhadas():
+    caixas = []
+    for x, z in ((3, 3), (11.5, 3), (3, 11.5), (11.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 7, z + 1.5), "plastico_branco"))
+    for k in range(4):
+        caixas.append(B((3, 7 + 2 * k, 3), (13, 8 + 2 * k, 12), "plastico_branco"))
+        caixas.append(B((3, 8 + 2 * k, 12 + 0.3 * k), (13, 15 + 2 * k, 13.5 + 0.3 * k), "plastico_branco"))
+    return caixas
+
+
+def mesa_de_sinuca(parte):
+    """A mesa de sinuca, de dois blocos (a cabeceira e os pés): o feltro verde gasto, a borda de madeira e os pés grossos; sem bola."""
+    fim_z = (14.5, 16) if parte == "cabeceira" else (0, 1.5)
+    perna_z = 12 if parte == "cabeceira" else 1
+    return [B((0, 8, 0), (16, 11, 16), "madeira_escura", {"up": "feltro"}), B((0, 11, 0), (1.5, 12.5, 16), "madeira_escura"),
+            B((14.5, 11, 0), (16, 12.5, 16), "madeira_escura"), B((1.5, 11, fim_z[0]), (14.5, 12.5, fim_z[1]), "madeira_escura"),
+            B((1, 0, perna_z), (4, 8, perna_z + 3), "madeira_escura"), B((12, 0, perna_z), (15, 8, perna_z + 3), "madeira_escura")]
+
+
+def garrafas_quebradas():
+    return [B((0, 0, 0), (16, 0.25, 16), "cacos", sem=("north", "south", "east", "west"))]
+
+
+def fogao_industrial():
+    return [B((0, 0, 2), (16, 12, 15), "cromado", {"up": "fogao_topo"}), B((1, 8, 1.5), (15, 10, 2), "ferro_escuro"),
+            B((0, 12, 14), (16, 16, 16), "cromado"), B((2, 2, 1.6), (14, 7, 2), "ferro_escuro")]
+
+
+def mesa_de_restaurante():
+    return [B((7, 0, 7), (9, 11, 9), "madeira_escura"), B((5, 0, 5), (11, 1, 11), "madeira_escura"), B((1, 11, 1), (15, 12, 15), "toalha"),
+            B((1, 7, 1), (15, 11, 1.5), "toalha"), B((1, 7, 14.5), (15, 11, 15), "toalha"), B((1, 7, 1.5), (1.5, 11, 14.5), "toalha"),
+            B((14.5, 7, 1.5), (15, 11, 14.5), "toalha")]
+
+
+def cadeira_de_madeira():
+    caixas = [B((3, 7, 3), (13, 8, 13), "madeira_media"), B((3, 8, 12), (4.5, 16, 13.5), "madeira_media"),
+              B((11.5, 8, 12), (13, 16, 13.5), "madeira_media"), B((4.5, 11, 12.5), (11.5, 12, 13), "madeira_media"),
+              B((4.5, 14, 12.5), (11.5, 15.5, 13), "madeira_media")]
+    for x, z in ((3, 3), (11.5, 3), (3, 11.5), (11.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 7, z + 1.5), "madeira_media"))
+    return caixas
+
+
+# a escola
+
+
+def carteira():
+    """A carteira com a cadeira presa (uma peça): o tampo na frente (o norte, para onde o aluno olha) e o assento atrás, nos tubos de
+    aço azul."""
+    return [B((2, 11, 1), (14, 12, 7), "madeira_clara"), B((2.5, 9, 1.5), (13.5, 11, 6.5), "aco_azul"),
+            B((2.5, 0, 3), (3.5, 9, 4), "aco_azul"), B((12.5, 0, 3), (13.5, 9, 4), "aco_azul"),
+            B((3, 7, 8), (13, 8, 14), "madeira_clara"), B((3, 8, 14), (13, 14, 15), "madeira_clara"),
+            B((2.5, 0, 9), (3.5, 7, 10), "aco_azul"), B((12.5, 0, 9), (13.5, 7, 10), "aco_azul"),
+            B((2.5, 0, 13.5), (3.5, 14, 14.5), "aco_azul"), B((12.5, 0, 13.5), (13.5, 14, 14.5), "aco_azul"),
+            B((2.5, 0.5, 3), (3.5, 1.5, 14), "aco_azul"), B((12.5, 0.5, 3), (13.5, 1.5, 14), "aco_azul")]
+
+
+def mesa_do_professor():
+    return [B((0, 11, 1), (16, 12, 15), "madeira_media"), B((1, 0, 2), (5, 11, 14), "madeira_media"), B((11, 0, 2), (15, 11, 14), "madeira_media"),
+            B((5, 3, 13), (11, 11, 14), "madeira_media"), B((2, 12, 4), (7, 12.3, 9), "papel", sem=("north", "south", "east", "west"))] + \
+        gavetas(1, 5, 2, ((1, 5), (5, 8), (8, 11)), "madeira_media")
+
+
+def quadro_negro():
+    return [B((0, 4, 15), (16, 14, 16), "madeira_media", {"north": "quadro_negro"}), B((0, 4, 14), (16, 4.5, 15), "madeira_media")]
+
+
+def armario_de_aco():
+    """O armário de aço da escola (o de duas portas, mais alto que um bloco: o modelo vai a 26 px), encostado."""
+    return [B((1, 0, 3), (15, 26, 16), "aco_azul"), B((1.5, 1, 2.6), (7.8, 25, 3), "aco_azul"), B((8.2, 1, 2.6), (14.5, 25, 3), "aco_azul"),
+            B((2.5, 21, 2.4), (6.8, 23, 2.6), "ferro_escuro"), B((9.2, 21, 2.4), (13.5, 23, 2.6), "ferro_escuro"),
+            B((6.5, 11, 2.2), (7.3, 14, 2.6), "cromado"), B((8.7, 11, 2.2), (9.5, 14, 2.6), "cromado")]
+
+
+def estante_de_livros():
+    return estante("madeira_escura", "livros", (0, 8))
+
+
+# a igreja
+
+
+def banco_de_igreja():
+    """O banco de igreja: um bloco de banco (os vizinhos lado a lado fazem o banco comprido); a frente olha para o altar."""
+    return [B((0, 6, 3), (16, 7.5, 11), "madeira_media"), B((0, 7.5, 11), (16, 15, 12.5), "madeira_media"),
+            B((0, 2, 11), (16, 7.5, 12.5), "madeira_media"), B((1, 0, 4), (2.5, 6, 12), "madeira_media"),
+            B((13.5, 0, 4), (15, 6, 12), "madeira_media"), B((0, 1, 15), (16, 2, 16), "madeira_escura")]
+
+
+def altar():
+    """O altar simples: a mesa de madeira com a toalha branca encardida; nenhum símbolo, nenhuma letra."""
+    return [B((1, 0, 3), (15, 14, 13), "madeira_escura"), B((0.5, 14, 2.5), (15.5, 15, 13.5), "toalha"),
+            B((1, 9, 2.4), (15, 14, 3), "toalha")]
+
+
+def ambao():
+    giro = {"origin": [8, 11.5, 8], "axis": "x", "angle": -22.5}
+    return [B((5, 0, 5), (11, 1, 11), "madeira_escura"), B((6.5, 1, 6.5), (9.5, 11, 9.5), "madeira_escura"),
+            B((4, 11, 4), (12, 12.5, 12), "madeira_escura", rot=giro)]
+
+
+def castical():
+    """O castiçal de pé, apagado (a vela é um toco frio)."""
+    return [B((5, 0, 5), (11, 1, 11), "latao"), B((7.5, 1, 7.5), (8.5, 14, 8.5), "latao"), B((6.5, 14, 6.5), (9.5, 15, 9.5), "latao"),
+            B((7, 15, 7), (9, 17, 9), "louca")]
+
+
+def pia_batismal():
+    """A pia batismal SECA (sem água): o pé e a bacia de concreto."""
+    return [B((6, 0, 6), (10, 9, 10), "concreto"), B((5, 0, 5), (11, 1, 11), "concreto_escuro"),
+            B((3, 9, 3), (13, 11, 13), "concreto", {"up": "concreto_escuro"}), B((3, 11, 3), (13, 13, 4), "concreto"),
+            B((3, 11, 12), (13, 13, 13), "concreto"), B((3, 11, 4), (4, 13, 12), "concreto"), B((12, 11, 4), (13, 13, 12), "concreto")]
+
+
+# a casa
+
+
+def cama_de_casa(parte, x0, x1, travesseiros):
+    if parte == "cabeceira":
+        caixas = [B((x0, 0, 14.5), (x1, 15, 16), "madeira_media"), B((x0, 0, 0), (x1, 6, 14.5), "madeira_media"),
+                  B((x0 + 0.5, 6, 0), (x1 - 0.5, 9, 14.5), "colchao_listrado"), B((x0 + 0.5, 9, 0), (x1 - 0.5, 9.5, 6), "tecido_azul")]
+        for a, b in travesseiros:
+            caixas.append(B((a, 9, 9), (b, 10.5, 13.5), "toalha"))
+        return caixas
+    return [B((x0, 0, 0), (x1, 9, 1.5), "madeira_media"), B((x0, 0, 1.5), (x1, 6, 16), "madeira_media"),
+            B((x0 + 0.5, 6, 1.5), (x1 - 0.5, 9, 16), "colchao_listrado"), B((x0 + 0.5, 9, 1.5), (x1 - 0.5, 9.5, 16), "tecido_azul")]
+
+
+def cama_de_casal(parte):
+    return cama_de_casa(parte, 0, 16, ((1.5, 7.5), (8.5, 14.5)))
+
+
+def cama_de_solteiro(parte):
+    return cama_de_casa(parte, 2, 14, ((4, 12),))
+
+
+def criado_mudo():
+    return [B((2, 0, 3), (14, 10, 15), "madeira_media"), B((5, 10, 7), (8, 11, 10), "louca"), B((6, 11, 8), (7, 14, 9), "latao"),
+            B((4.5, 14, 6.5), (8.5, 17, 10.5), "tecido_bege")] + gavetas(2, 14, 3, ((5, 9.5),), "madeira_media")
+
+
+def guarda_roupa():
+    """O guarda-roupa de duas portas (o modelo vai a 29 px, mais alto que o bloco), encostado."""
+    return [B((0, 0, 4), (16, 28, 16), "madeira_media"), B((0, 28, 3.5), (16, 29, 16), "madeira_escura"),
+            B((7.8, 1, 3.6), (8.2, 27, 4), "madeira_escura"), B((6.5, 12, 3.4), (7.3, 16, 4), "latao"), B((8.7, 12, 3.4), (9.5, 16, 4), "latao")]
+
+
+def sofa():
+    """Um bloco de sofá, sem braço (os vizinhos lado a lado fazem o sofá comprido)."""
+    return [B((0, 0, 3), (16, 6, 15), "tecido_marrom"), B((0, 6, 2), (16, 8, 13), "tecido_marrom"), B((0, 6, 13), (16, 15, 16), "tecido_marrom")]
+
+
+def poltrona():
+    return [B((1, 0, 2), (15, 6, 15), "tecido_bege"), B((3, 6, 2), (13, 8, 13), "tecido_bege"), B((1, 6, 13), (15, 16, 15.5), "tecido_bege"),
+            B((1, 6, 2), (3, 11, 13), "tecido_bege"), B((13, 6, 2), (15, 11, 13), "tecido_bege")]
+
+
+def tv_de_tubo():
+    """A TV de tubo, apagada, em cima do rack de madeira: a caixa funda, a tela escura com o reflexo e os botões de lado."""
+    return [B((1, 0, 3), (15, 6, 14), "madeira_escura"), B((3, 6, 4), (13, 15, 13), "plastico_preto"),
+            B((4, 7, 3.6), (11, 14, 4), "plastico_preto", {"north": "tela"}), B((11.5, 11, 3.7), (12.3, 12, 4), "cromado"),
+            B((11.5, 9, 3.7), (12.3, 10, 4), "cromado"), B((5, 7, 13), (11, 13, 15), "plastico_preto")]
+
+
+def mesa_de_centro():
+    caixas = [B((1, 5, 3), (15, 6, 13), "madeira_escura")]
+    for x, z in ((1.5, 3.5), (13.5, 3.5), (1.5, 11.5), (13.5, 11.5)):
+        caixas.append(B((x, 0, z), (x + 1, 5, z + 1), "madeira_escura"))
+    return caixas
+
+
+def tapete_sujo():
+    return [B((1, 0, 0), (15, 0.5, 16), "tapete")]
+
+
+def fogao():
+    return [B((1, 0, 2), (15, 14, 15), "plastico_branco", {"up": "fogao_topo"}), B((3, 3, 1.6), (13, 10, 2), "plastico_preto"),
+            B((3, 10.6, 1.4), (13, 11.2, 1.8), "cromado"), B((2, 12, 1.6), (14, 13.5, 2), "plastico_branco"),
+            B((1, 14, 14), (15, 17, 15), "plastico_branco")]
+
+
+def geladeira():
+    """A geladeira de casa (vazia, a porta fechada; o modelo vai a 28 px), encostada."""
+    return [B((1, 0, 3), (15, 28, 16), "plastico_branco"), B((1, 20, 2.6), (15, 20.4, 3), "plastico_bege"),
+            B((12, 8, 2), (13, 18, 2.6), "cromado"), B((12, 22, 2), (13, 26, 2.6), "cromado")]
+
+
+def pia_de_cozinha():
+    """A pia SECA (sem água): o gabinete, o tampo de inox, a cuba escura e a torneira."""
+    return [B((0, 0, 3), (16, 13, 16), "madeira_clara"), B((0, 13, 2), (16, 14, 16), "cromado"),
+            B((3, 14, 4), (13, 14.05, 12), "ferro_escuro", sem=("north", "south", "east", "west", "down")),
+            B((7.5, 14, 13), (8.5, 17, 14), "cromado"), B((7.5, 16, 10), (8.5, 17, 13), "cromado"),
+            B((7.8, 1, 2.6), (8.2, 12, 3), "madeira_escura")]
+
+
+def mesa_de_jantar():
+    caixas = [B((0, 11, 1), (16, 12.5, 15), "madeira_media")]
+    for x, z in ((1, 2), (13.5, 2), (1, 12.5), (13.5, 12.5)):
+        caixas.append(B((x, 0, z), (x + 1.5, 11, z + 1.5), "madeira_media"))
+    return caixas
+
+
+def privada():
+    """A privada SECA, encostada (a caixa na parede)."""
+    return [B((5, 0, 4), (11, 6, 12), "louca"), B((4, 6, 2), (12, 9, 12), "louca"), B((4, 9, 2), (12, 9.6, 12), "plastico_branco"),
+            B((4, 6, 12), (12, 15, 15.5), "louca"), B((3.5, 15, 11.5), (12.5, 16, 16), "louca")]
+
+
+def pia_de_banheiro():
+    return [B((6, 0, 9), (10, 10, 13), "louca"), B((3, 10, 5), (13, 13, 15), "louca"), B((7.5, 13, 13), (8.5, 15, 14), "cromado"),
+            B((7.5, 14.5, 11), (8.5, 15, 13), "cromado")]
+
+
+def box_de_banheiro():
+    """O box: o piso de azulejo, o vidro sujo na frente e no lado e o chuveiro seco na parede (o encostado)."""
+    return [B((0, 0, 0), (16, 1, 16), "azulejo"), B((0, 1, 0.5), (16, 16, 0.5), "vidro", sem=("east", "west", "up", "down")),
+            B((15.5, 1, 0.5), (15.5, 16, 16), "vidro", sem=("north", "south", "up", "down")),
+            B((7, 13, 14), (9, 14, 16), "cromado"), B((6.5, 12.5, 12), (9.5, 13, 15), "cromado")]
+
+
+# o lixo das ruas
+
+
+def saco_de_lixo():
+    return [B((4, 0, 4), (12, 7, 12), "saco"), B((5, 7, 5), (11, 8, 11), "saco"), B((7, 8, 7), (9, 10, 9), "saco")]
+
+
+def sacos_de_lixo():
+    return [B((1, 0, 2), (8, 7, 9), "saco"), B((8, 0, 1), (15, 6, 8), "saco"), B((4, 0, 8), (12, 8, 15), "saco"),
+            B((5, 6, 4), (11, 11, 10), "saco")]
+
+
+def entulho_solto():
+    return [B((1, 0, 2), (7, 4, 8), "concreto"), B((7, 0, 5), (14, 3, 13), "concreto_escuro"), B((3, 0, 9), (8, 5, 14), "concreto"),
+            B((5, 3, 5), (9, 6, 9), "concreto_escuro"), B((2, 4, 6), (13, 4.6, 6.6), "ferro_escuro")]
+
+
+def lixo_espalhado():
+    return [B((0, 0, 0), (16, 0.25, 16), "lixo", sem=("north", "south", "east", "west"))]
+
+
+def pneu_solto():
+    return [B((1, 0, 1), (15, 4, 4), "pneu"), B((1, 0, 12), (15, 4, 15), "pneu"), B((1, 0, 4), (4, 4, 12), "pneu"),
+            B((12, 0, 4), (15, 4, 12), "pneu")]
+
+
+def caixa_de_papelao():
+    return [B((3, 0, 3), (13, 8, 13), "papelao"), B((3, 8, 2.6), (13, 11, 3), "papelao"), B((3, 8, 13), (13, 11, 13.4), "papelao")]
+
+
 # o id -> (o nome em português, em inglês, o desenho, tomba?, a ferramenta). A ORDEM é a do enum Mobilia.java (o teste confere).
 MOVEIS = {
     # o escritório
@@ -421,23 +742,82 @@ MOVEIS = {
     "gangorra": ("Gangorra", "Seesaw", gangorra, False, "pickaxe"),
     "mesa_de_jogos": ("Mesa de jogos", "Concrete game table", mesa_de_jogos, False, "pickaxe"),
     "bebedouro_seco": ("Bebedouro seco", "Dry drinking fountain", bebedouro_seco, False, "pickaxe"),
+    # ---------------------------------------------------------------- a 2ª leva (15/10/2026)
+    # o shopping
+    "manequim": ("Manequim", "Mannequin", manequim, True, "pickaxe"),
+    "arara_de_roupas": ("Arara de roupas", "Clothes rack", arara_de_roupas, True, "pickaxe"),
+    "banco_de_shopping": ("Banco de shopping", "Mall bench", banco_de_shopping, False, "pickaxe"),
+    "escada_rolante": ("Escada rolante (parada)", "Escalator (stopped)", None, False, "pickaxe"),
+    "mesa_de_lanchonete": ("Mesa de lanchonete", "Food court table", mesa_de_lanchonete, True, "pickaxe"),
+    "cadeira_de_plastico": ("Cadeira de plástico", "Plastic chair", cadeira_de_plastico, True, "pickaxe"),
+    "balcao_de_vidro": ("Balcão de vidro", "Glass display counter", balcao_de_vidro, False, "pickaxe"),
+    # o restaurante e o bar
+    "mesa_de_bar": ("Mesa de bar", "Bar table", mesa_de_bar, True, "pickaxe"),
+    "cadeiras_empilhadas": ("Cadeiras empilhadas", "Stacked chairs", cadeiras_empilhadas, True, "pickaxe"),
+    "mesa_de_sinuca": ("Mesa de sinuca", "Pool table", None, False, "axe"),
+    "garrafas_quebradas": ("Garrafas quebradas", "Broken bottles", garrafas_quebradas, False, "pickaxe"),
+    "fogao_industrial": ("Fogão industrial (apagado)", "Industrial stove (cold)", fogao_industrial, False, "pickaxe"),
+    "mesa_de_restaurante": ("Mesa de restaurante", "Restaurant table", mesa_de_restaurante, True, "axe"),
+    "cadeira_de_madeira": ("Cadeira de madeira", "Wooden chair", cadeira_de_madeira, True, "axe"),
+    # a escola
+    "carteira": ("Carteira escolar", "School desk", carteira, True, "pickaxe"),
+    "mesa_do_professor": ("Mesa do professor", "Teacher's desk", mesa_do_professor, False, "axe"),
+    "quadro_negro": ("Quadro-negro", "Chalkboard", quadro_negro, True, "axe"),
+    "armario_de_aco": ("Armário de aço", "Steel locker", armario_de_aco, True, "pickaxe"),
+    "estante_de_livros": ("Estante de livros", "Bookcase", estante_de_livros, True, "axe"),
+    # a igreja
+    "banco_de_igreja": ("Banco de igreja", "Church pew", banco_de_igreja, True, "axe"),
+    "altar": ("Altar", "Altar", altar, False, "axe"),
+    "ambao": ("Ambão", "Lectern", ambao, True, "axe"),
+    "castical": ("Castiçal (apagado)", "Candlestick (unlit)", castical, True, "pickaxe"),
+    "pia_batismal": ("Pia batismal (seca)", "Baptismal font (dry)", pia_batismal, False, "pickaxe"),
+    # a casa
+    "cama_de_casal": ("Cama de casal", "Double bed", None, False, "axe"),
+    "cama_de_solteiro": ("Cama de solteiro", "Single bed", None, False, "axe"),
+    "criado_mudo": ("Criado-mudo", "Nightstand", criado_mudo, True, "axe"),
+    "guarda_roupa": ("Guarda-roupa", "Wardrobe", guarda_roupa, True, "axe"),
+    "sofa": ("Sofá", "Sofa", sofa, True, "axe"),
+    "poltrona": ("Poltrona", "Armchair", poltrona, True, "axe"),
+    "tv_de_tubo": ("TV de tubo (apagada)", "CRT television (dead)", tv_de_tubo, True, "pickaxe"),
+    "mesa_de_centro": ("Mesa de centro", "Coffee table", mesa_de_centro, True, "axe"),
+    "tapete_sujo": ("Tapete sujo", "Dirty rug", tapete_sujo, False, "axe"),
+    "fogao": ("Fogão (apagado)", "Stove (cold)", fogao, True, "pickaxe"),
+    "geladeira": ("Geladeira", "Refrigerator", geladeira, True, "pickaxe"),
+    "pia_de_cozinha": ("Pia de cozinha (seca)", "Kitchen sink (dry)", pia_de_cozinha, False, "axe"),
+    "mesa_de_jantar": ("Mesa de jantar", "Dining table", mesa_de_jantar, True, "axe"),
+    "privada": ("Privada (seca)", "Toilet (dry)", privada, False, "pickaxe"),
+    "pia_de_banheiro": ("Pia de banheiro (seca)", "Bathroom sink (dry)", pia_de_banheiro, False, "pickaxe"),
+    "box_de_banheiro": ("Box de banheiro (seco)", "Shower stall (dry)", box_de_banheiro, False, "pickaxe"),
+    # o lixo das ruas
+    "saco_de_lixo": ("Saco de lixo", "Trash bag", saco_de_lixo, False, "axe"),
+    "sacos_de_lixo": ("Sacos de lixo", "Trash bags", sacos_de_lixo, False, "axe"),
+    "entulho_solto": ("Entulho solto", "Loose rubble", entulho_solto, False, "pickaxe"),
+    "lixo_espalhado": ("Lixo espalhado", "Scattered litter", lixo_espalhado, False, "axe"),
+    "pneu_solto": ("Pneu solto", "Loose tire", pneu_solto, False, "pickaxe"),
+    "caixa_de_papelao": ("Caixa de papelão", "Cardboard box", caixa_de_papelao, True, "axe"),
 }
-DUPLOS = {"cama_hospitalar": {"cabeceira": cama_cabeceira, "pes": cama_pes}}
-SEM_NO_GASTO = {"colchao"}          # a cama gasta perde o colchão (e o travesseiro, que é o plastico_branco em cima dele)
+# os de dois blocos: as partes e os materiais que o gasto perde (a cama hospitalar gasta fica sem o colchão e sem o travesseiro, que é o
+# plastico_branco em cima dele; as outras só trocam as texturas)
+DUPLOS = {"cama_hospitalar": {"cabeceira": cama_cabeceira, "pes": cama_pes, "tira": {"colchao"}},
+          "escada_rolante": {"cabeceira": lambda: escada_rolante("cabeceira"), "pes": lambda: escada_rolante("pes"), "tira": None},
+          "mesa_de_sinuca": {"cabeceira": lambda: mesa_de_sinuca("cabeceira"), "pes": lambda: mesa_de_sinuca("pes"), "tira": None},
+          "cama_de_casal": {"cabeceira": lambda: cama_de_casal("cabeceira"), "pes": lambda: cama_de_casal("pes"), "tira": None},
+          "cama_de_solteiro": {"cabeceira": lambda: cama_de_solteiro("cabeceira"), "pes": lambda: cama_de_solteiro("pes"), "tira": None}}
+PARTES = ("cabeceira", "pes")
 
 
 def textura(m, gasto):
     return NS + "block/" + m + ("_gasto" if gasto else "")
 
 
-def modelos_do_desenho(pasta, nome, caixas, tomba, duplo=False):
-    """Escreve o inteiro, o gasto e o tombado de um desenho; devolve o nome de cada estado."""
+def modelos_do_desenho(pasta, nome, caixas, tomba, tira=None):
+    """Escreve o inteiro, o gasto e o tombado de um desenho; devolve o nome de cada estado. 'tira': os materiais que o gasto perde."""
     mats = materiais(caixas)
     escrever(pasta, nome, {"parent": "minecraft:block/block",
                            "textures": {"particle": textura(mats[0], False), **{m: textura(m, False) for m in mats}},
                            "elements": [elemento(c) for c in caixas]})
-    if duplo:
-        gastas = [c for c in caixas if c["mat"] not in SEM_NO_GASTO and not (c["mat"] == "plastico_branco" and c["de"][1] >= 10)]
+    if tira:
+        gastas = [c for c in caixas if c["mat"] not in tira and not (c["mat"] == "plastico_branco" and c["de"][1] >= 10)]
         mg = materiais(gastas)
         escrever(pasta, nome + "_gasto", {"parent": "minecraft:block/block",
                                           "textures": {"particle": textura(mg[0], True), **{m: textura(m, True) for m in mg}},
@@ -462,8 +842,8 @@ def gerar():
     for nome, (_, _, fazer, tomba, _) in MOVEIS.items():
         variantes = {}
         if nome in DUPLOS:
-            for parte, desenho in DUPLOS[nome].items():
-                est = modelos_do_desenho(pasta_m, nome + "_" + parte, desenho(), False, duplo=True)
+            for parte in PARTES:
+                est = modelos_do_desenho(pasta_m, nome + "_" + parte, DUPLOS[nome][parte](), False, tira=DUPLOS[nome]["tira"])
                 for estado in ESTADOS:
                     for facing, y in FACINGS.items():
                         v = {"model": NS + "block/" + est[estado]}
@@ -506,7 +886,7 @@ def conferir():
     pasta_t = texturas.TEXTURAS
     for bloco in MOVEIS:
         bs = json.load(open(os.path.join(ASSETS, "blockstates", bloco + ".json"), encoding="utf-8"))["variants"]
-        partes = list(DUPLOS[bloco]) if bloco in DUPLOS else [None]
+        partes = list(PARTES) if bloco in DUPLOS else [None]
         for parte in partes:
             for estado in ESTADOS:
                 for facing in FACINGS:

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/garrafas_quebradas",
+  "textures": {
+    "particle": "devilsden_decoracao:block/cacos_gasto",
+    "cacos": "devilsden_decoracao:block/cacos_gasto"
+  }
+}

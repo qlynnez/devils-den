@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/geladeira",
+  "textures": {
+    "particle": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_branco": "devilsden_decoracao:block/plastico_branco_gasto",
+    "plastico_bege": "devilsden_decoracao:block/plastico_bege_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

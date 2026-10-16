@@ -1,0 +1,9 @@
+{
+  "parent": "devilsden_decoracao:block/box_de_banheiro",
+  "textures": {
+    "particle": "devilsden_decoracao:block/azulejo_gasto",
+    "azulejo": "devilsden_decoracao:block/azulejo_gasto",
+    "vidro": "devilsden_decoracao:block/vidro_gasto",
+    "cromado": "devilsden_decoracao:block/cromado_gasto"
+  }
+}

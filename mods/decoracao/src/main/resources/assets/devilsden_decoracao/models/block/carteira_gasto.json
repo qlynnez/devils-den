@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/carteira",
+  "textures": {
+    "particle": "devilsden_decoracao:block/madeira_clara_gasto",
+    "madeira_clara": "devilsden_decoracao:block/madeira_clara_gasto",
+    "aco_azul": "devilsden_decoracao:block/aco_azul_gasto"
+  }
+}
