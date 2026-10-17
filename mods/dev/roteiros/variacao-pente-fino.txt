@@ -6,8 +6,10 @@
 # teste_var_pente_fino_b, _c.
 # Antes das fotos, pela conta (sem gerar terreno): os postos em volta com o arranjo de cada um (o /dd variedade postos, no log) e as
 # caminhadas do medidor (3 de 10 km a partir das vilas mais perto: as checagens no chat, o relatório no log). Depois, os OITO ARRANJOS, cada
-# um no posto mais perto do spawn (o /dd variedade posto procura a 2, 6 e 16 km): da entrada (a câmera na rodovia, de frente para o posto) e
-# de cima. O roteiro cabe nos 20 minutos se os postos ficam perto (os oito a até ~6 km: o "postos" diz onde estão).
+# um no posto mais perto de onde a câmera está (o /dd variedade posto procura em volta de quem chama, a 2, 6 e 16 km; o primeiro, do
+# spawn): da entrada (a câmera na rodovia, de frente para o posto) e de cima. O OUTRO posto do mesmo arranjo (o índice 1) vem logo depois da
+# vista de cima do índice 0 (a câmera em cima dele: o índice 0 é ele, o 1 é outro; mais adiante, de outro lugar, o índice 1 podia cair no
+# mesmo posto). O roteiro cabe nos 20 minutos se os postos ficam perto (os oito a até ~6 km: o "postos" diz onde estão).
 # O que olhar: oito postos que não se confundem (o CLASSICO de antes; a cobertura DE_LADO, funda, de frente para o fundo; a LOJA_NA_FRENTE
 # na beira com a cobertura do lado e o pátio no fundo; DUAS_COBERTURAS pequenas com o totem no meio; o de CAMINHONEIRO com a cobertura alta,
 # o pátio pintado e o restaurante comprido; o PEQUENO de uma ilha, a casinha e o chão de terra; o INTEGRADO, a cobertura colada na
@@ -34,6 +36,11 @@ comando dd variedade posto classico 0 cima 0 38
 sincronizar 8000
 esperar 300
 foto pente_fino_posto_classico_cima
+# o outro clássico (nada com cara de padrão): o índice 1 a partir de cima do índice 0
+comando dd variedade posto classico 1 diagonal 24 9
+sincronizar 30000
+esperar 600
+foto pente_fino_posto_classico_outro
 comando dd variedade posto de_lado 0 frente 26 7
 sincronizar 30000
 esperar 600
@@ -42,6 +49,11 @@ comando dd variedade posto de_lado 0 cima 0 38
 sincronizar 8000
 esperar 300
 foto pente_fino_posto_de_lado_cima
+# a outra cobertura de lado: o índice 1 a partir de cima do índice 0
+comando dd variedade posto de_lado 1 diagonal 24 9
+sincronizar 30000
+esperar 600
+foto pente_fino_posto_de_lado_outro
 # ------------------------------------------------------------------------------------------- a loja na frente e as duas coberturas
 comando dd variedade posto loja_na_frente 0 frente 26 7
 sincronizar 30000
@@ -97,12 +109,3 @@ comando dd variedade posto sobrado 0 cima 0 40
 sincronizar 8000
 esperar 300
 foto pente_fino_posto_sobrado_cima
-# ------------------------------------------------------------------------------------------- o mesmo arranjo, outro posto (nada com cara de padrão)
-comando dd variedade posto de_lado 1 diagonal 24 9
-sincronizar 30000
-esperar 600
-foto pente_fino_posto_de_lado_outro
-comando dd variedade posto classico 1 diagonal 24 9
-sincronizar 30000
-esperar 600
-foto pente_fino_posto_classico_outro
