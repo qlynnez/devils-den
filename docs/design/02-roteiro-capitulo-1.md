@@ -520,7 +520,8 @@ subestações das cidades, as linhas de alta tensão, a subestação de cada pla
 parte ao meio ou estilhaça no ponto do golpe, nas fachadas e nas obras; [[../arquitetura/19-o-vidro]]), a DECORAÇÃO PARTE 2 (as variantes
 das mesas, das cadeiras e dos balcões, os de parede, a cadeira do chefe, os emprestados e a sala saqueada; [[../arquitetura/14-a-decoracao]]),
 o PENTE FINO (os oito arranjos do posto e o medidor de repetição; [[../arquitetura/08-cidades-e-estradas]],
-[[../arquitetura/05-ferramentas-de-teste]]) e a AUTOAUDITORIA (`docs/design/estudos/variacao/auditoria.md`). Vistos só nas prévias e nos
+[[../arquitetura/05-ferramentas-de-teste]]) e a AUTOAUDITORIA (`docs/design/estudos/variacao/auditoria.md`: as 73 checagens do medidor passam,
+a sala saqueada ficou mais rara; três pontos para o dono). Vistos só nas prévias e nos
 testes; **faltam as fotos da onda 2** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
 novo `teste_var_*`, e o `variacao-onda2`) e as pranchas.
 

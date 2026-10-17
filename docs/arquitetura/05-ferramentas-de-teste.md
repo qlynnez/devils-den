@@ -188,9 +188,18 @@ ocorrências raras precisam permanecer raras e a decoração deve ser complement
   pelo `Interiores.de` com o Volume pronto, as fontes), o resumo de muitas caminhadas e os pontos do censo;
 - **`Fonte`** e **`Fontes`**: a interface das frentes novas (o contrato 8 do plano: `nome()` e `coisas(r, x0, z0, x1, z1)`, com o record
   `Coisa`) e a lista com UMA LINHA RESERVADA por fonte (`lixo`, `aterro`, `postes`, `rede`, `vidro`, `decoracao2`, `veiculos_raros`,
-  `integracao`), vazias até a 2A preenchê-las;
+  `integracao`). A autoauditoria 2A (17/10/2026) escreveu seis, no pacote `variedade.fontes`: `Coleta` (o `lixo`: as lixeiras, as
+  caçambas e os focos do lixo novo, o `foco_solto` longe de todo ponto), `Aterro`, `Rede` (as subestações pela forma e as torres),
+  `Decoracao2` (os cômodos, os móveis novos por ambiente, o `fora:` da complementaridade e a sala saqueada), `VeiculosRaros` (cada
+  variação e o caminhão de lixo, pelo rótulo) e `Integracao` (o caminhão de lixo na rua e junto da caçamba); os `postes` e o `vidro`
+  ficaram vazios (o orçamento: os testes das frentes medem). O medidor chama cada fonte chunk a chunk, nos chunks a até 64 do caminho, e
+  conta os pares da mesma família a até 160 (`par:`); o aterro sanitário entrou nas raras de longe e no censo;
 - **`Relatorio`**: as checagens do plano §11 (os limites duros de toda caminhada, as faixas do censo e da estrada, as catracas, as correções;
-  os números de "hoje" são os do estudo, do main de 16/10/2026) e o texto.
+  os números de "hoje" são os do estudo, do main de 16/10/2026; desde a 2A, o orçamento de saturação, `saturacao`, e a complementaridade,
+  `complementaridade`, com as catracas apertadas nos números de depois das ondas: `docs/design/estudos/variacao/auditoria.md`) e o texto.
+- **O `SaisTest`** (a 2A): lê o código de todos os mods e junta os donos de cada sal (as constantes `SAL...` e a série `0xCA77_` usada
+  direto); nenhum sal com dois donos, salvo os quatro repetidos de antes (`0xCA77_0020`, `0x0021`, `0x0022`, `0x0030`), na lista de exceções
+  com o porquê (trocá-los mudaria os mundos).
 
 Os comandos (no mundo do jogo, pelo `Rodovias.de`; demorados, segundos: o `sincronizar` depois deles no roteiro):
 - `/dd variedade [caminhadas] [km]`: as caminhadas (3 de 10 km, se nada for dito) a partir das vilas mais perto de quem chamou; as

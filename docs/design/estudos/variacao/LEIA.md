@@ -44,7 +44,7 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
 | `estudo-repeticao.md` | a repetição medida em 600 km de caminhada, o medidor proposto, o orçamento de saturação | feito (copiado do worktree `wf_e0e24b42-82b-4` para esta pasta em 16/10/2026, no commit da fase 0) |
 | `sondas/*.java.txt` | as três sondas da repetição, base do medidor da 2P | **copiadas no 1R** (16/10/2026), do mesmo worktree, iguais byte a byte, com a extensão `.java.txt` (fora do build): `SondaDaRepeticaoTest` (das Ruínas), `SondaDosCarrosTest` (do Carros) e `SondaDosComodosTest` (da decoração); 1.738 linhas. Para rodar uma, ela volta para o `src/test/java` do mod dela, no pacote de origem |
 | `critica.md` | a crítica adversária do plano, conferida no código do main em `f84cd3d`: 14 obrigatórios (aplicados no plano) e 16 sugestões | feito |
-| `auditoria.md` | o relatório da autoauditoria | onda 2 |
+| `auditoria.md` | o relatório da autoauditoria | **feito** (17/10/2026): as 73 checagens do `VariedadeTest` cheio passam; a sala saqueada consertada; o que fica para o dono no fim dele |
 
 ## O estado
 
@@ -80,7 +80,9 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
   `02bd107`, 2P `42e351a`; os JSON pelo gerador, iguais) e a costura (a posição nas cinco chamadas do `ObrasDaIndustria.estado` das bases,
   do aterro sanitário e da energia, com as digitais delas iguais; o andar de cima do sobrado do posto como a casa do dono no `Interiores`;
   a `DIGITAL_DAS_RECEITAS` refeita com a prova da regra de antes do posto; as lições da 2G e da 2D no índice; o registro do plano §9 e
-  §10; os docs). **Faltam as fotos** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
+  §10; os docs) e a **autoauditoria 2A** (`auditoria.md`: seis fontes do medidor, o `SaisTest`, as 73 checagens do `VariedadeTest`
+  cheio passando, as catracas apertadas, a sala saqueada de 0,5% para 0,25% dos cômodos; ficam para o dono três raras acima do teto
+  nominal na caminhada, o flanco do pneu e o lixo do acampamento). **Faltam as fotos** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
   novo, e o `variacao-onda2.txt` da integração), as pranchas e o fast-forward do main (o integrador).
 
 ## O custo previsto (o `plano.md` §12)

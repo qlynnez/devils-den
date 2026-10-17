@@ -58,10 +58,10 @@ public final class Relatorio {
 		List<Checagem> l = new ArrayList<>();
 		l.add(ate("duro", "estruturas com o desenho cru idêntico (pior caminhada)", r.maiorRepeticao("TODOS", 0), 0, "0"));
 		int obras = 0;
-		for (String f : List.of("base", "lote_industrial", "acampamento", "distrito")) {
+		for (String f : List.of("base", "lote_industrial", "acampamento", "distrito", "aterro", "fonte:aterro:aterro_sanitario")) {
 			obras = Math.max(obras, r.maiorRepeticao(f, 0));
 		}
-		l.add(ate("duro", "obras idênticas: bases, lotes, acampamentos, distritos (pior)", obras, 0, "0"));
+		l.add(ate("duro", "obras idênticas: bases, lotes, acampamentos, distritos, aterros (pior)", obras, 0, "0"));
 		if (veiculos) {
 			l.add(ate("duro", "veículos com a ficha idêntica (pior caminhada)", r.maiorRepeticao("veiculo", 0), 0, "0"));
 		}
@@ -87,6 +87,7 @@ public final class Relatorio {
 		l.add(ate("duro", "aeroportos a até 512 (pior caminhada)", r.maximo("longe:aeroporto_"), 1, "1"));
 		l.add(ate("duro", "presídios a até 512 (pior caminhada)", r.maximo("longe:presidio"), 1, "1"));
 		l.add(ate("duro", "distritos industriais a até 512 (pior caminhada)", r.maximo("longe:distrito_industrial"), 1, "1"));
+		l.add(ate("duro", "aterros sanitários a até 512 (pior caminhada)", r.maximo("longe:aterro_sanitario"), 1, "— (novo, a 2A)"));
 		l.add(ate("duro", "quedas fora a até 512 (pior caminhada)", r.maximo("longe:queda"), 1, "1"));
 		l.add(ate("duro", "quedas na metrópole (pior caminhada)", r.maximo("rara:queda_na_metropole"), 1, "1"));
 		l.add(ate("duro", "pistas de terra a até 512 (pior caminhada)", r.maximo("longe:pista_de_terra"), 2, "2"));
@@ -109,7 +110,9 @@ public final class Relatorio {
 		List<Checagem> l = new ArrayList<>();
 		Object[][] faixas = {{"metropole", 0.7, 1.3, "0,99"}, {"base", 0.09, 0.18, "0,13"}, {"distrito_industrial", 0.25, 0.45, "0,35"},
 			{"presidio", 0.26, 0.48, "0,37"}, {"aeroporto", 0.12, 0.23, "0,17"}, {"queda_fora", 0.31, 0.58, "0,45"}, {"queda_na_metropole", 0.0, 0.10, "0,06"},
-			{"pista_de_terra", 0.5, 0.92, "0,71"}, {"feira", 1.0, 1.9, "1,48"}, {"bloqueio_militar", 0.47, 0.87, "0,67"}};
+			{"pista_de_terra", 0.5, 0.92, "0,71"}, {"feira", 1.0, 1.9, "1,48"}, {"bloqueio_militar", 0.47, 0.87, "0,67"},
+			// o aterro sanitário (a 2A, 17/10/2026): a faixa do presídio (o plano §11, a crítica, ponto 9)
+			{"aterro_sanitario", 0.26, 0.48, "— (novo)"}};
 		for (Object[] f : faixas) {
 			double[] c = censo.get((String) f[0]);
 			l.add(entre("faixa", "por círculo de 5 km: " + f[0], c == null ? 0 : c[0], (double) f[1], (double) f[2], (String) f[3]));
@@ -130,16 +133,17 @@ public final class Relatorio {
 
 	/** O ARRANJO DO POSTO, a catraca da 2P: repetições por caminhada (a meta, ≤ 0,8 na amostra cheia; na pequena, a folga até 1,2). */
 	public static Checagem arranjoDoPosto(Resumo r, double teto) {
-		return ate("catraca", "o arranjo do posto: repetições por caminhada", r.repeticoes("arranjo_do_posto", 0), teto, "2,23");
+		return ate("catraca", "o arranjo do posto: repetições por caminhada", r.repeticoes("arranjo_do_posto", 0), teto, "2,23; 0,58 depois da 2P");
 	}
 
 	/** As catracas (não piorar; quem melhora aperta o número no mesmo commit: a 2A). */
 	public static List<Checagem> catracas(Resumo r, boolean veiculos, boolean comodos) {
 		List<Checagem> l = new ArrayList<>();
-		l.add(arranjoDoPosto(r, 0.8));
+		// a 2A (17/10/2026): as catracas nos números de depois das ondas (as 60 caminhadas); quem melhorou apertou (o teto: o medido + 0,02)
+		l.add(arranjoDoPosto(r, 0.60));
 		l.add(ate("catraca", "o kit da vila sem o comércio: repetições por caminhada", r.repeticoes("kit_da_vila", 1), 1.13 * 1.1, "1,13 (o kit ficou fora)"));
 		Object[][] silhuetas = {{"OFICINA", 0.62}, {"GALPAO", 0.52}, {"LOJA", 0.37}, {"CONVENIENCIA", 0.25}, {"FARMACIA", 0.22}, {"ESCOLA", 0.16},
-			{"MERCADO", 0.10}, {"POSTO", 0.10}, {"TORRE", 0.81}, {"EDIFICIO", 0.82}};
+			{"MERCADO", 0.10}, {"POSTO", 0.03}, {"TORRE", 0.81}, {"EDIFICIO", 0.82}};
 		for (Object[] s : silhuetas) {
 			l.add(ate("catraca", "silhueta repetida ÷ vista: " + s[0], r.razao((String) s[0], 2), (double) s[1] + 0.02, num((double) s[1])));
 		}
@@ -149,8 +153,10 @@ public final class Relatorio {
 			// o "hoje" dos cômodos: o desta amostra (as 60 caminhadas no RelevoDeMentira, 17/10/2026); o estudo (ER §5) mediu noutra (40
 			// caminhadas no chão de ondas do ComposicoesTest, porque a sonda da decoração não via o relevo das Ruínas), e o escritório saiu 0,65
 			// lá e 0,696 aqui. O teto: o maior dos dois mais 0,02 (a 2D aperta com a parte 2)
-			Object[][] conjuntos = {{"COZINHA", 0.807, "0,80"}, {"BANHEIRO", 0.956, "0,95"}, {"ENFERMARIA", 0.71, "0,71"}, {"ESCOLA", 0.67, "0,67"},
-				{"ESCRITORIO", 0.696, "0,65"}, {"QUARTO", 0.534, "0,53"}};
+			// a 2A (17/10/2026): com a parte 2 da decoração, a cozinha de 0,807 para 0,659, o banheiro 0,956 para 0,927, a enfermaria 0,71 para
+			// 0,597, a escola 0,67 para 0,189 e o escritório 0,696 para 0,196: apertados; o quarto (0,541, dentro do teto) fica
+			Object[][] conjuntos = {{"COZINHA", 0.66, "0,80"}, {"BANHEIRO", 0.93, "0,95"}, {"ENFERMARIA", 0.60, "0,71"}, {"ESCOLA", 0.19, "0,67"},
+				{"ESCRITORIO", 0.20, "0,65"}, {"QUARTO", 0.534, "0,53"}};
 			for (Object[] c : conjuntos) {
 				l.add(ate("catraca", "o conjunto do cômodo repetido ÷ visto: " + c[0], r.razao("comodo:" + c[0], 3), (double) c[1] + 0.02,
 						num((double) c[1]) + " nesta amostra, " + c[2] + " no estudo"));
@@ -160,6 +166,108 @@ public final class Relatorio {
 			l.add(ate("catraca", "o veículo gêmeo: repetidos ÷ vistos", r.razao("veiculo", 1), 0.13, "0,126"));
 			l.add(ate("catraca", "o gêmeo mais repetido numa caminhada", r.maior("veiculo", 1), 7, "7"));
 		}
+		return l;
+	}
+
+	/** As variações raras dos veículos (os rótulos do Variacoes.Variacao; o caminhão de lixo à parte). */
+	static final List<String> VARIACOES = List.of("bagagem_no_teto", "bicicleta_em_cima", "moto_na_cacamba", "bau_de_entrega", "carga_espalhada");
+
+	/** O teto com a folga da amostra para uma média de Poisson (o teto mais 3 desvios da média de n caminhadas). */
+	static double comFolga(double teto, int n) {
+		return teto + 3 * Math.sqrt(teto / Math.max(1, n));
+	}
+
+	/**
+	 * O ORÇAMENTO DE SATURAÇÃO (a 2A, 17/10/2026; o plano §11 e os tetos das frentes, 5.2 a 6.2), pelas fontes: cada variação rara λ ≤ 0,5
+	 * por 10 km e todas ≤ 3 (crítica, ponto 10), o caminhão de lixo λ ≤ 0,8, a carga espalhada ≤ 1, a caçamba ≤ 15 por 10 km, o aterro λ ≤ 0,12
+	 * por caminhada (a até 512), a sala saqueada ≤ 0,5 por caminhada e nenhum item novo da decoração acima de 80% dos cômodos do ambiente
+	 * dele (salvo os que definem o ambiente: o espelho no banheiro, a cadeira do chefe na diretoria), a forma da subestação ≤ 0,8 repetição por
+	 * caminhada. As médias de Poisson com a folga da amostra (3 desvios).
+	 */
+	public static List<Checagem> saturacao(Resumo r) {
+		List<Checagem> l = new ArrayList<>();
+		int n = r.n();
+		double todas = 0;
+		for (String v : VARIACOES) {
+			double m = r.media("fonte:veiculos_raros:" + v);
+			todas += m;
+			l.add(ate("saturacao", "a variação " + v + ": λ por 10 km", m, comFolga(0.5, n), "teto 0,5"));
+		}
+		l.add(ate("saturacao", "todas as variações raras: por 10 km", todas, comFolga(3, n), "teto 3"));
+		l.add(ate("saturacao", "o caminhão de lixo: λ por 10 km", r.media("fonte:veiculos_raros:caminhao_de_lixo"), comFolga(0.8, n), "teto 0,8"));
+		l.add(ate("saturacao", "a carga espalhada: por 10 km", r.media("fonte:veiculos_raros:carga_espalhada"), comFolga(1, n), "teto 1"));
+		l.add(ate("saturacao", "as caçambas: por 10 km", r.media("fonte:lixo:cacamba"), 15, "teto 15"));
+		l.add(ate("saturacao", "o aterro sanitário a até 512: λ por caminhada", r.media("longe:aterro_sanitario"), comFolga(0.12, n), "teto 0,12"));
+		l.add(ate("saturacao", "a sala saqueada: por caminhada", r.media("fonte:decoracao2:sala_saqueada"), comFolga(0.5, n), "teto 0,5"));
+		double pior = 0;
+		String qual = "-";
+		Map<String, Double> comodos = new java.util.TreeMap<>();
+		for (String k : r.chaves("fonte:decoracao2:comodo:")) {
+			comodos.put(k.substring("fonte:decoracao2:comodo:".length()), r.media(k) * n);
+		}
+		for (String k : r.chaves("fonte:decoracao2:")) {
+			String s = k.substring("fonte:decoracao2:".length());
+			int arroba = s.indexOf('@');
+			if (arroba < 0 || s.startsWith("fora:")) {
+				continue;
+			}
+			String ambiente = s.substring(arroba + 1);
+			double total = comodos.getOrDefault(ambiente, 0.0);
+			if (total < 50 || s.equals("ESPELHO_DE_BANHEIRO@BANHEIRO") || s.equals("CADEIRA_DE_DIRETOR@DIRETORIA")) {
+				continue;
+			}
+			double fracao = r.media(k) * n / total;
+			if (fracao > pior) {
+				pior = fracao;
+				qual = s;
+			}
+		}
+		l.add(ate("saturacao", "o item novo mais comum no ambiente dele: " + qual, pior, 0.8, "teto 0,8"));
+		l.add(ate("saturacao", "a forma da subestação das cidades: repetições por caminhada", r.repeticoes("fonte:rede:subestacao", 0), 0.8, "a meta do posto"));
+		return l;
+	}
+
+	/**
+	 * A COMPLEMENTARIDADE (a 2A, 17/10/2026; o pedido do dono, item 8: "a decoração deve ser complementar ao ambiente"), pelas fontes: nenhum
+	 * móvel novo nem emprestado fora dos ambientes dele (Interiores.ONDE e ONDE_EMPRESTADO), nenhum foco do lixo longe de uma lixeira ou de uma
+	 * caçamba, nenhum caminhão de lixo fora da rua de cidade nem longe de uma caçamba; e a mesma rara perto de outra da mesma família (a até
+	 * Medicao.PERTO_DA_MESMA): a fração das caminhadas com um par, contra a folga da amostra.
+	 */
+	public static List<Checagem> complementaridade(Resumo r) {
+		List<Checagem> l = new ArrayList<>();
+		l.add(ate("complem", "móveis novos e emprestados fora do ambiente (pior caminhada)", r.maximo("fonte:decoracao2:fora:"), 0, "0"));
+		l.add(ate("complem", "focos do lixo longe da lixeira e da caçamba (pior caminhada)", r.maximo("fonte:lixo:foco_solto"), 0, "0"));
+		l.add(ate("complem", "caminhões de lixo fora da rua de cidade (pior caminhada)", r.maximo("fonte:integracao:caminhao_fora_da_rua"), 0, "0"));
+		// o caminhão vai "primeiro" à caçamba (o NaColeta: sem caçamba perto, a frente de outro comércio): a fração longe dela é catraca
+		double naColeta = r.media("fonte:integracao:caminhao_na_coleta");
+		double semCacamba = r.media("fonte:integracao:caminhao_sem_cacamba");
+		l.add(ate("catraca", "caminhões de lixo longe da caçamba ÷ caminhões", naColeta + semCacamba == 0 ? 0 : semCacamba / (naColeta + semCacamba), 0.59,
+				"0,57 (a 2A)"));
+		int comPar = 0;
+		double soma = 0;
+		List<String> raras = new ArrayList<>();
+		for (String f : VARIACOES) {
+			raras.add("fonte:veiculos_raros:" + f);
+		}
+		raras.add("fonte:decoracao2:sala_saqueada");
+		raras.add("fonte:aterro:aterro_sanitario");
+		for (String k : raras) {
+			soma += r.media(k) * r.media(k);
+		}
+		for (Medicao.Visto v : r.caminhadas) {
+			int pares = 0;
+			for (String f : VARIACOES) {
+				pares += v.contagem.getOrDefault("par:fonte:veiculos_raros:" + f, 0);
+			}
+			pares += v.contagem.getOrDefault("par:fonte:decoracao2:sala_saqueada", 0);
+			pares += v.contagem.getOrDefault("par:fonte:aterro:aterro_sanitario", 0);
+			comPar += pares > 0 ? 1 : 0;
+		}
+		// o esperado se as raras caíssem ao acaso ao longo dos 10 km (os pares a até d: λ² × d / 10 km, somado nas famílias), com a folga da
+		// amostra (3 desvios): a mais disso, a rara se junta com a da mesma família
+		double p = Math.min(1, soma * Medicao.PERTO_DA_MESMA / 10_000);
+		l.add(ate("complem", "caminhadas com a mesma rara perto de outra (a até 160)", r.n() == 0 ? 0 : comPar / (double) r.n(),
+				p + 3 * Math.sqrt(p * (1 - p) / Math.max(1, r.n())), "— (novo; o acaso mais 3 desvios)"));
 		return l;
 	}
 

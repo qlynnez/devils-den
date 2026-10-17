@@ -297,9 +297,10 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   (o que define o ambiente pode passar), o arquivo revirado raro (4 a 6%), nenhum fora da lista dele (`Interiores.ONDE` e `ONDE_EMPRESTADO`:
   a complementaridade). O botijão saiu da lanchonete (as receitas dela enchem a densidade: 19%) e a longarina da agência (o salão não tem
   fileiras de espera).
-- **A sala saqueada** (a cena rara; `SAL_CENAS`, no máximo uma por prédio): 0,5% dos cômodos de 16 ou mais do escritório, da diretoria, da
-  delegacia, da agência e dos caixas (0,48% medido); os arquivos revirados, as cadeiras e os gaveteiros tombados em 70%, as folhas em 30 a 50%
-  do chão livre, os tampos com os papéis ou vazios. λ ≈ 0,16 por caminhada de 10 km (a conta do ER §3; a meta da crítica, ponto 12: ≤ 0,5).
+- **A sala saqueada** (a cena rara; `SAL_CENAS`, no máximo uma por prédio): 0,25% dos cômodos de 16 ou mais do escritório, da diretoria, da
+  delegacia, da agência e dos caixas (era 0,5%: a autoauditoria 2A, 17/10/2026, mediu nas 60 caminhadas 0,52 por caminhada, até 5 numa
+  caminhada pelo centro de uma metrópole e duas a até 160 blocos em 6 das 60; `docs/design/estudos/variacao/auditoria.md`); os arquivos revirados, as cadeiras e os gaveteiros tombados em 70%, as folhas em 30 a 50%
+  do chão livre, os tampos com os papéis ou vazios. A meta da crítica, ponto 12: ≤ 0,5 por caminhada de 10 km (o medido, na auditoria).
 - **Fora (o corte e o depois):** a indústria (o `InterioresDaIndustria` não tem o pós-passe), os blocos de prioridade B e C, as outras
   cenas, a área de serviço, o berço e o orelhão (perguntas 14 e 15 do plano), os cacos na vitrine estilhaçada (depende do vidro da 2G).
 

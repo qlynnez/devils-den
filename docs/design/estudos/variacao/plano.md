@@ -1021,7 +1021,10 @@ apoio) com o prefixo da família (`coleta_`, `aterro_`, `energia_`, `vidraca_`);
 - **2P:** dev o pacote `variedade` (`Caminhadas`, `Assinaturas`, `Fonte`, `Fontes`, `Medicao`, `Relatorio`), `ComandosVariedade`; teste `VariedadeTest`.
   Registrados na integração da onda 2: o enum `Estabelecimentos.Arranjo` das Ruínas (9.2) e o `Estabelecimentos.naRegraDeAntes`; os
   subcomandos `/dd variedade postos` e `/dd variedade posto` (9.5); a constante `VariacoesTest.DIGITAL_DOS_CHUNKS_COM_OS_POSTOS` (seção 10).
-- **2A:** dev o pacote `variedade.fontes` (as oito) e o teste `SaisTest`.
+- **2A:** dev o pacote `variedade.fontes` (as oito) e o teste `SaisTest`. Feito na integração da onda 2 (17/10/2026): seis fontes (`Coleta`
+  para o `lixo`, `Aterro`, `Rede`, `Decoracao2`, `VeiculosRaros`, `Integracao`; os ajudantes `PorMundo` e `VeiculosDoChunk`), o `postes` e o
+  `vidro` vazios (o orçamento); no `Relatorio`, o `saturacao` e o `complementaridade`; no `Medicao.Resumo`, o `chaves`; a constante
+  `Medicao.PERTO_DA_MESMA` (160); o `SaisTest` com a lista `EXCECOES`.
 
 ### 9.4 Os sais e os canais
 

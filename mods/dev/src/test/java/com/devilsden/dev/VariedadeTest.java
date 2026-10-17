@@ -118,9 +118,14 @@ class VariedadeTest {
 			checagens.addAll(Relatorio.faixasDaEstrada(resumo, true));
 			checagens.addAll(Relatorio.catracas(resumo, true, true));
 			checagens.addAll(Relatorio.correcoes(resumo, true));
+			// a autoauditoria (a 2A, 17/10/2026): o orçamento de saturação e a complementaridade, pelas fontes
+			checagens.addAll(Relatorio.saturacao(resumo));
+			checagens.addAll(Relatorio.complementaridade(resumo));
 		} else {
 			checagens.add(Relatorio.faixasDaEstrada(resumo, false).get(0));
 			checagens.add(Relatorio.arranjoDoPosto(resumo, 1.2));
+			// a complementaridade de limite 0 não depende da amostra: também no build (sem a catraca do caminhão e a fração dos pares)
+			checagens.addAll(Relatorio.complementaridade(resumo).subList(0, 3));
 		}
 		System.out.print(Relatorio.texto(resumo));
 		System.out.print(Relatorio.texto(checagens));

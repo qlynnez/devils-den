@@ -47,6 +47,9 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
 import com.devilsden.ruinas.presidio.PlantaDoPresidio;
 import com.devilsden.ruinas.presidio.Presidios;
+import com.devilsden.ruinas.residuos.AterrosSanitarios;
+import com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo;
+import com.devilsden.ruinas.residuos.PlantaDoAterroSanitario;
 
 /**
  * A MEDIÇÃO do medidor de repetição (a atualização de variação, frente 2P, 17/10/2026; portada das três sondas da fase 0; o estudo, ER §1 a
@@ -134,6 +137,7 @@ public final class Medicao {
 		Map<String, Bloqueios.Bloqueio> policiais = new TreeMap<>();
 		Map<String, BloqueiosMilitares.Bloqueio> militares = new TreeMap<>();
 		Map<Planta, Boolean> plantasLonge = new IdentityHashMap<>();
+		Map<Long, PlantaDoAterroSanitario> aterros = new TreeMap<>();
 		for (long k : vista.ladrilhosLonge) {
 			int x0 = (int) (k >> 32) * 256;
 			int z0 = (int) k * 256;
@@ -169,6 +173,20 @@ public final class Medicao {
 			}
 			for (var a : r.presidios().perto(x0, z0, x1, z1, 0)) {
 				plantasLonge.put(a, true);
+			}
+			for (PlantaDoAterroSanitario a : AterrosSanitariosDoMundo.de(r).perto(x0, z0, x1, z1, 0)) {
+				aterros.put(a.sitio().semente(), a);
+			}
+		}
+		// o aterro sanitário regional (a 2A, 17/10/2026: "o aterro raro como o presídio"), pela cerca do sítio; a forma na família "aterro"
+		for (PlantaDoAterroSanitario a : aterros.values()) {
+			AterrosSanitarios.Sitio s = a.sitio();
+			if (vista.ve(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("rara:aterro_sanitario", 1);
+			}
+			if (vista.veDeLonge(s.x0(), s.z0(), s.x1(), s.z1())) {
+				visto.contar("longe:aterro_sanitario", 1);
+				visto.familia("aterro").por(Povoados.mistura((s.niveis() + "_" + a.lagoas() + "_" + s.frente()).hashCode() * 31L + s.largura() * 1009L + s.fundo()));
 			}
 		}
 		// as raras, de perto (VISTA) e de longe (VISTA_LONGE), pela caixa de cada sítio
@@ -410,26 +428,50 @@ public final class Medicao {
 	}
 
 	// ============================================================================================== as fontes
-	/** As coisas das fontes das frentes a até VISTA_PERTO do caminho: a família "fonte:NOME:FAMILIA" (a assinatura) e o rótulo. */
+	/**
+	 * As coisas das fontes das frentes a até VISTA_PERTO do caminho: a família "fonte:NOME:FAMILIA" (a assinatura) e o rótulo. A fonte é
+	 * chamada chunk a chunk, nos chunks a até VISTA_PERTO (a 2A, 17/10/2026: os veículos e os cômodos custam por chunk, e os ladrilhos de
+	 * 256 em volta do caminho são ~5 vezes a área; a coisa a até VISTA_PERTO cai sempre num desses chunks).
+	 */
 	public static void fontes(Rodovias r, Vista vista, Visto visto, List<Fonte> fontes) {
 		for (Fonte fonte : fontes) {
 			Map<String, Fonte.Coisa> unicas = new TreeMap<>();
-			for (long k : vista.ladrilhos) {
-				int x0 = (int) (k >> 32) * 256;
-				int z0 = (int) k * 256;
-				for (Fonte.Coisa c : fonte.coisas(r, x0, z0, x0 + 255, z0 + 255)) {
+			for (long k : vista.chunks) {
+				int x0 = (int) (k >> 32) * 16;
+				int z0 = (int) k * 16;
+				for (Fonte.Coisa c : fonte.coisas(r, x0, z0, x0 + 15, z0 + 15)) {
 					if (vista.vePerto(c.x(), c.z())) {
 						unicas.putIfAbsent(String.format(Locale.ROOT, "%s:%.2f:%.2f", c.familia(), c.x(), c.z()), c);
 					}
 				}
 			}
+			Map<String, List<Fonte.Coisa>> porFamilia = new TreeMap<>();
 			for (Fonte.Coisa c : unicas.values()) {
 				visto.familia("fonte:" + fonte.nome() + ":" + c.familia()).por(c.assinatura());
 				visto.contar("fonte:" + fonte.nome() + ":" + c.familia(), 1);
 				visto.rotulo("fonte:" + fonte.nome() + ":" + c.familia() + ":" + c.rotulo());
+				porFamilia.computeIfAbsent(c.familia(), k -> new ArrayList<>()).add(c);
+			}
+			// a mesma família perto (a 2A, 17/10/2026: "nenhuma rara perto de outra da mesma família"): os pares a até PERTO_DA_MESMA, só
+			// nas famílias pequenas da caminhada (as raras; as comuns, como os focos e as torres, não contam)
+			for (Map.Entry<String, List<Fonte.Coisa>> e : porFamilia.entrySet()) {
+				List<Fonte.Coisa> l = e.getValue();
+				if (l.size() < 2 || l.size() > 40) {
+					continue;
+				}
+				int pares = 0;
+				for (int i = 0; i < l.size(); i++) {
+					for (int j = i + 1; j < l.size(); j++) {
+						pares += Math.hypot(l.get(i).x() - l.get(j).x(), l.get(i).z() - l.get(j).z()) <= PERTO_DA_MESMA ? 1 : 0;
+					}
+				}
+				visto.contar("par:fonte:" + fonte.nome() + ":" + e.getKey(), pares);
 			}
 		}
 	}
+
+	/** A distância em que duas coisas raras da mesma família contam como "perto" (a vista de 160 do estudo: o que se vê de um ponto). */
+	public static final double PERTO_DA_MESMA = 160;
 
 	/** Tudo o que a caminhada vê: as estruturas, e (se pedidos) os veículos, os cômodos e as fontes. */
 	public static Visto ver(Rodovias r, IndustriasDoMundo ind, Caminho c, boolean veiculos, boolean comodos, List<Fonte> fontes) {
@@ -475,6 +517,19 @@ public final class Medicao {
 				s += v.contagem.getOrDefault(k, 0);
 			}
 			return this.caminhadas.isEmpty() ? 0 : s / this.caminhadas.size();
+		}
+
+		/** As chaves das contagens que começam com o prefixo (em qualquer caminhada), em ordem (a 2A, 17/10/2026). */
+		public java.util.SortedSet<String> chaves(String prefixo) {
+			java.util.TreeSet<String> s = new java.util.TreeSet<>();
+			for (Visto v : this.caminhadas) {
+				for (String k : v.contagem.keySet()) {
+					if (k.startsWith(prefixo)) {
+						s.add(k);
+					}
+				}
+			}
+			return s;
 		}
 
 		/** A soma das contagens cuja chave começa com o prefixo, numa caminhada. */
@@ -674,6 +729,14 @@ public final class Medicao {
 				if (mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1) {
 					ponto(pontos, "posto", mx, mz);
 				}
+			}
+		}
+		for (PlantaDoAterroSanitario a : AterrosSanitariosDoMundo.de(r).perto(x0, z0, x1, z1, 0)) {
+			AterrosSanitarios.Sitio s = a.sitio();
+			double mx = (s.x0() + s.x1()) / 2.0;
+			double mz = (s.z0() + s.z1()) / 2.0;
+			if (mx >= x0 && mx <= x1 && mz >= z0 && mz <= z1) {
+				ponto(pontos, "aterro_sanitario", mx, mz);
 			}
 		}
 		for (QuedasDoMundo.Queda q : r.quedas().perto(x0, z0, x1, z1, 0)) {

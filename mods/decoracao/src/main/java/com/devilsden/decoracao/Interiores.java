@@ -1425,8 +1425,11 @@ public final class Interiores {
 	/**
 	 * A chance da SALA SAQUEADA por cômodo elegível de 16 células ou mais (o escritório, a diretoria, a delegacia, a agência e os caixas; a
 	 * crítica, ponto 12): ~47 escritórios de 16+ por caminhada de 10 km na vista de 64 (ER §3) × 0,5% ≈ 0,25, mais os outros: λ ≤ 0,5.
+	 * ⛑ 17/10/2026, a autoauditoria 2A (as 60 caminhadas do VariedadeTest cheio, com a fonte decoracao2): com 0,5% saíram 0,52 por
+	 * caminhada (acima do teto de 0,5), até 5 numa caminhada que corta o centro de uma metrópole, e duas a até 160 blocos em 6 das 60:
+	 * a metade, 0,25%.
 	 */
-	public static final double SALA_SAQUEADA = 0.005;
+	public static final double SALA_SAQUEADA = 0.0025;
 
 	/** O EMPRÉSTIMO (a capacidade EMP): o bloco de outro mod, posto como ele é (um desenho por objeto real: nada copiado). */
 	public enum Emprestimo {
