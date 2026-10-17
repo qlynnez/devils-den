@@ -610,6 +610,8 @@ public final class BloqueiosMilitares {
 	/**
 	 * O chão da coluna depois da rodovia t (17/10/2026, a conta do Estrada.construir e do Estrada.talude): na pista e no acostamento, o y do
 	 * asfalto; no talude (até Estrada.TALUDE além da borda), o chão cru preso a 1 para 1 do asfalto (o corte e o aterro); fora, o chão cru.
+	 * ⛑ 17/10/2026 (a revisão da 1C): ao lado da ponte (o chão cru fundo demais, Leito.ponte) o Estrada.talude não aterra, e o chão fica o
+	 * cru; sem isto, a conta via um talude que o chunk não faz (o saco e a frente do acampamento num chão que não existe).
 	 */
 	static int chaoDepoisDaRodovia(Trecho t, int x, int z, Leitura ler) {
 		int cru = ler.chao(x, z);
@@ -624,6 +626,9 @@ public final class BloqueiosMilitares {
 		int h = (int) Math.floor(ler.altura(t, pos.estacao()));
 		if (a <= BORDA) {
 			return h;
+		}
+		if (cru < h && com.devilsden.ruinas.estrada.Leito.ponte(h, cru)) {
+			return cru;
 		}
 		int d = (int) Math.ceil(a - BORDA + 1e-6);
 		return Math.max(h - d, Math.min(h + d, cru));

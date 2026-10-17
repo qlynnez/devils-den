@@ -652,13 +652,17 @@ class BloqueiosMilitaresTest {
 	}
 
 	/**
+	 * O p90 da conta quente medido em 17/10/2026 (16,6 ms; com a mediana 2,3 e o maior 24,9; a trava do teste é 10 vezes isto).
+	 */
+	static final double LIMITE_QUENTE_P90 = 17;
+
+	/**
 	 * O CUSTO dos bloqueios de uma metrópole, a conta fria (17/10/2026, a frente 1C: o acampamento novo procura mais lugares e lê o chão de
 	 * cada coluna do desenho, com o talude da rodovia): num mundo novo, o tempo de BasesDoMundo.bloqueios de cada metrópole. Só impresso
 	 * (nenhum teste novo afirma tempo, o plano da variação 2.3); reprova só acima de 10 vezes o medido em 17/10/2026 (LIMITE_QUENTE_P90).
+	 * ⛑ 17/10/2026 (a revisão da 1C): no JOGO o que pesa são as MEDIDAS DO CHÃO CRU (cada ler.chao é um Greide.chaoEm, ~2 ms; no teste o relevo
+	 * de mentira é de graça): a conta de cada metrópole dos mundos 11 e 22 de novo, com a leitura que conta (Contando), só impressa.
 	 */
-	/** O p90 da conta quente medido em 17/10/2026 (16,6 ms; com a mediana 2,3 e o maior 24,9; a trava do teste é 10 vezes isto). */
-	static final double LIMITE_QUENTE_P90 = 17;
-
 	@Test
 	void oCustoDosBloqueiosDeUmaMetropole() {
 		MundoDaBase w = MundoDaBase.novo(SAIS[0]);
@@ -686,6 +690,90 @@ class BloqueiosMilitaresTest {
 				+ " total %.0f ms%n", ms.size(), bloqueios, ms.get(ms.size() / 2), ms.get(ms.size() * 9 / 10), ms.get(ms.size() - 1), soma,
 				quente.get(quente.size() / 2), quente.get(quente.size() * 9 / 10), quente.get(quente.size() - 1), somaQuente);
 		assertTrue(quente.get(quente.size() * 9 / 10) < 10 * LIMITE_QUENTE_P90, "o p90 quente passou de 10 vezes o medido");
+		// as medidas do chão cru (a revisão da 1C): a conta dos bloqueios de cada metrópole dos dois mundos, com o resto já pronto
+		List<Long> porMetropole = new ArrayList<>();
+		List<Long> comBloqueio = new ArrayList<>();
+		long medidas = 0;
+		int nos = 0;
+		for (long sal : SAIS) {
+			MundoDaBase m2 = MundoDaBase.de(sal);
+			for (Povoado m : m2.metropoles) {
+				m2.mundo.bloqueios(m);
+			}
+			for (Povoado m : m2.metropoles) {
+				Contando c = new Contando(m2.mundo.leitura());
+				int n = BloqueiosMilitares.daMetropole(m, m2.rodovias.povoados(), c).lista().size();
+				nos += n;
+				medidas += c.chao;
+				porMetropole.add(c.chao);
+				if (n > 0) {
+					comBloqueio.add(c.chao);
+				}
+			}
+		}
+		Collections.sort(porMetropole);
+		Collections.sort(comBloqueio);
+		System.out.printf(Locale.ROOT, "[medida] o chão cru dos bloqueios (no jogo, ~2 ms cada medida): %d medidas em %d metrópoles (%d bloqueios); por"
+				+ " metrópole a mediana %d, p90 %d, a maior %d; nas com bloqueio a mediana %d, p90 %d, a maior %d (~%.1f s no jogo); %.0f por bloqueio%n", medidas,
+				porMetropole.size(), nos, porMetropole.get(porMetropole.size() / 2), porMetropole.get(porMetropole.size() * 9 / 10),
+				porMetropole.get(porMetropole.size() - 1), comBloqueio.get(comBloqueio.size() / 2), comBloqueio.get(comBloqueio.size() * 9 / 10),
+				comBloqueio.get(comBloqueio.size() - 1), comBloqueio.get(comBloqueio.size() - 1) * 0.002, (double) medidas / Math.max(1, nos));
+	}
+
+	/** A leitura que conta as medidas do chão cru (a revisão da 1C, 17/10/2026: no jogo, cada ler.chao é um Greide.chaoEm, ~2 ms). */
+	static final class Contando implements BloqueiosMilitares.Leitura {
+		final BloqueiosMilitares.Leitura ler;
+		long chao;
+
+		Contando(BloqueiosMilitares.Leitura ler) {
+			this.ler = ler;
+		}
+
+		@Override
+		public List<com.devilsden.ruinas.povoado.Povoados.Trecho> rodoviasPerto(int x0, int z0, int x1, int z1, double folga) {
+			return this.ler.rodoviasPerto(x0, z0, x1, z1, folga);
+		}
+
+		@Override
+		public double altura(com.devilsden.ruinas.povoado.Povoados.Trecho t, double s) {
+			return this.ler.altura(t, s);
+		}
+
+		@Override
+		public int chao(int x, int z) {
+			this.chao++;
+			return this.ler.chao(x, z);
+		}
+
+		@Override
+		public boolean destruido(com.devilsden.ruinas.povoado.Povoados.Trecho t, double s) {
+			return this.ler.destruido(t, s);
+		}
+
+		@Override
+		public List<int[]> postos(com.devilsden.ruinas.povoado.Povoados.Trecho t) {
+			return this.ler.postos(t);
+		}
+
+		@Override
+		public List<double[]> reservasDaSinalizacao(com.devilsden.ruinas.povoado.Povoados.Trecho t) {
+			return this.ler.reservasDaSinalizacao(t);
+		}
+
+		@Override
+		public List<int[]> evitar(int x0, int z0, int x1, int z1, double folga) {
+			return this.ler.evitar(x0, z0, x1, z1, folga);
+		}
+
+		@Override
+		public boolean trilhoPerto(double x, double z, double folga) {
+			return this.ler.trilhoPerto(x, z, folga);
+		}
+
+		@Override
+		public List<Povoado> cidadesPerto(double x, double z) {
+			return this.ler.cidadesPerto(x, z);
+		}
 	}
 
 	@Test

@@ -47,7 +47,13 @@ em `docs/design/estudos/variacao/plano.md`, 5.1. Tudo o que vem abaixo é propos
     29 de 35 nos acessos das bases (antes 23); as recusas, todas o chão que varia mais de 1 (16);
   - o custo (`BloqueiosMilitaresTest.oCustoDosBloqueiosDeUmaMetropole`, só impresso): os bloqueios de uma metrópole com o mundo quente, a
     mediana 2,3 ms, p90 16,6, o maior 24,9 (o terreno guarda o que já leu, `BloqueiosMilitares.lembrando`: os lugares vizinhos repetem as
-    colunas); a conta fria, com o greide, a sinalização e os sítios, a mediana 10,7 ms;
+    colunas); a conta fria, com o greide, a sinalização e os sítios, a mediana 10,7 ms. No JOGO o que pesa é o chão cru (cada medida, um
+    `Greide.chaoEm`, ~2 ms; no teste o relevo de mentira é de graça), contado na revisão de 17/10/2026 (o mesmo teste, a leitura `Contando`):
+    nas 247 metrópoles dos mundos 11 e 22, **61.255 medidas** (475 por bloqueio; nas metrópoles com bloqueio a mediana 497, p90 829, a maior
+    1.161: ~1 s no jogo na mediana e ~2,3 s no pior, uma vez por metrópole), contra **16.094** da regra de antes (`509614a`: 125 por
+    bloqueio; a mediana 94, a maior 347, ~0,2 e ~0,7 s). O preço do chão medido coluna a coluna no desenho, no anel e na frente (a regra
+    de antes media de 2 em 2 um lugar só por lado); baixar sem mudar o resultado pede o teto pelos cantos da célula
+    ([[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]): fica para depois;
   - a beira de 142 acampamentos sem parede de 2 ou mais (a prova: a regra de antes, no mesmo lugar, deixa 3.308 paredes em 103 deles, a
     maior de 5);
   - a rampa em 54 dos 76 acampamentos acima da via (no resto, a ponta de quem sai cai na parede dos sacos ou o chão não se alisa: a
@@ -63,6 +69,11 @@ em `docs/design/estudos/variacao/plano.md`, 5.1. Tudo o que vem abaixo é propos
   altura (`BasesTest.aJuncaoDoAcessoFicaNaAlturaDoAsfalto`, `IndustriasTest.aJuncaoDoAcessoFicaNaAlturaDoAsfalto`); no Carros, o
   `RodoviasDeAntesTest` com as três digitais iguais (a reserva da Frota nos sacos fica), o `NaBaseTest` e o `MilitaresSemSobreposicaoTest`
   passando (nenhum veículo numa peça, no acampamento ou na obra).
+- **A revisão (17/10/2026):** a conta do chão depois da rodovia (`chaoDepoisDaRodovia`) repete também o caso da PONTE do `Estrada.talude`
+  (o chão cru mais de 5 abaixo do asfalto, `Leito.ponte`: o chunk não aterra; a conta via um talude que não existe, e o saco e a frente do
+  acampamento ficavam num chão de mentira; nos mundos 11 e 22 o caso não aparece e os números acima ficam os mesmos); a câmera do
+  `/dd bloqueio_militar acampamento` mira o meio do desenho (não o da obra com o anel, 1,5 para trás); no roteiro, a câmera dos sacos de
+  perto a 4 acima do asfalto (com 2, no corte, ela ficava dentro do barranco); as medidas do chão cru contadas (acima).
 - **As prévias:** `PreviaDoAcampamentoTest.oAcampamentoNoChaoAntesEDepois` (o acampamento com o terreno em volta, num corte, num aterro e no
   plano, antes e depois); o pneu, pelo script do agente (a face de lado, o topo e o bloco, a 10 vezes).
 - **O roteiro:** `mods/dev/roteiros/variacao-correcoes.txt`, no mundo novo `teste_var_correcoes`: os três acampamentos pelo chão (o

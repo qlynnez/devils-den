@@ -36,7 +36,9 @@ comando dd bloqueio_militar acampamento 0 cima 0 26 corte
 sincronizar 8000
 esperar 400
 foto corte_acampamento_cima
-comando dd bloqueio_militar ir 0 lado 9 2
+# os sacos de perto: a 9 do eixo e 4 acima (a revisão, 17/10/2026: no corte, o talude a 9 do eixo chega a 5 acima do asfalto; com 2, a câmera
+# ficava dentro do barranco)
+comando dd bloqueio_militar ir 0 lado 9 4
 sincronizar 8000
 esperar 400
 foto corte_sacos_de_perto
@@ -57,7 +59,7 @@ comando dd bloqueio_militar acampamento 0 cima 0 26 aterro
 sincronizar 8000
 esperar 400
 foto aterro_acampamento_cima
-comando dd bloqueio_militar ir 0 lado 9 2
+comando dd bloqueio_militar ir 0 lado 9 4
 sincronizar 8000
 esperar 400
 foto aterro_sacos_de_perto
@@ -74,7 +76,7 @@ comando dd bloqueio_militar acampamento 0 cima 0 26 plano
 sincronizar 8000
 esperar 400
 foto plano_acampamento_cima
-comando dd bloqueio_militar ir 0 lado 9 2
+comando dd bloqueio_militar ir 0 lado 9 4
 sincronizar 8000
 esperar 400
 foto plano_sacos_de_perto

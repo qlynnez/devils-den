@@ -173,7 +173,8 @@ final class IrNaBase {
 				if (chao != null && !chao.equals(chaoDoAcampamento(b, a))) {
 					continue;
 				}
-				double[] meio = a.mundo(a.obra().lu() / 2.0, a.obra().lv() / 2.0);
+				// o meio do DESENHO (a obra tem o anel do talude nos lados e no fundo desde 17/10/2026: o meio dela fica 1,5 para trás)
+				double[] meio = a.mundo(a.obra().lu() / 2.0, (a.obra().lv() - BloqueiosMilitares.TALUDE_DO_ACAMPAMENTO) / 2.0);
 				String texto = String.format(Locale.ROOT, "o acampamento do bloqueio militar (%s) da metrópole (%d, %d): %d x %d, no nível %d (o asfalto em %d:"
 						+ " %s; %d colunas de rampa)", b.onde(), b.cidade().x(), b.cidade().z(), a.obra().lu(), a.obra().lv(), a.y0(), b.y(),
 						chaoDoAcampamento(b, a), b.rampa().size());
