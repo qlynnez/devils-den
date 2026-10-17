@@ -70,6 +70,11 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 			// o quadro fica no bloco de cima do piso, na altura dele (a revisão da 4ª leva: no bloco do chão a mira não o achava)
 			case QUADRO_NA_PAREDE -> Block.box(2, 0, 15, 14, 11, 16);
 			case CORTINA_RASGADA -> Block.box(0, 2, 14.5, 16, 30, 16);
+			// os de parede da parte 2 (17/10/2026), no bloco de cima do piso, encostados na parede de trás (só o contorno: sem colisão)
+			case RELOGIO_DE_PAREDE -> Block.box(3, 5, 15, 13, 15, 16);
+			case EXTINTOR -> Block.box(5, 0, 11, 11, 12, 16);
+			case ESPELHO_DE_BANHEIRO -> Block.box(2, 1, 13, 14, 15, 16);
+			case BOTIJAO_DE_GAS -> Block.box(4.5, 0, 4.5, 11.5, h, 11.5);
 			default -> Block.box(1, 0, 1, 15, h, 15);
 		};
 	}
@@ -98,6 +103,11 @@ public class BlocoMovel extends HorizontalDirectionalBlock {
 	/** O estado do móvel: o rumo (0 norte, 1 leste, 2 sul, 3 oeste) e o estado. */
 	public BlockState estado(int rumo, Mobilia.Estado estado) {
 		return this.defaultBlockState().setValue(FACING, direcao(rumo)).setValue(ESTADO, EstadoDoMovel.de(estado));
+	}
+
+	/** O mesmo, com a VARIANTE desenhada (a parte 2): só o BlocoMovelComVariante tem; os outros ignoram. */
+	public BlockState estado(int rumo, Mobilia.Estado estado, int variante) {
+		return this.estado(rumo, estado);
 	}
 
 	public static Direction direcao(int rumo) {

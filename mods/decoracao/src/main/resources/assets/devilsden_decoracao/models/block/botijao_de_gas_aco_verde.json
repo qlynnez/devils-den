@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/botijao_de_gas",
+  "textures": {
+    "aco_azul": "devilsden_decoracao:block/aco_verde"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/papeis_espalhados_b",
+  "textures": {
+    "particle": "devilsden_decoracao:block/folhas_soltas_gasto",
+    "folhas_soltas": "devilsden_decoracao:block/folhas_soltas_gasto"
+  }
+}

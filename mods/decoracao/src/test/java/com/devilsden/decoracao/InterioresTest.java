@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -183,12 +184,30 @@ class InterioresTest {
 		List<Comodo> comodos = Interiores.comodos(p, v);
 		Ambiente[] ambientes = Interiores.ambientes(p, comodos);
 		Map<Long, Interiores.Movel> porCelula = new HashMap<>();
+		Set<Long> deParede = new HashSet<>();
 		for (Interiores.Movel m : moveis) {
 			long chave = ((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z();
-			assertTrue(porCelula.put(chave, m) == null, "dois móveis na mesma célula: " + m);
 			int lx = m.x() - p.x0();
 			int ly = m.y() - p.piso();
 			int lz = m.z() - p.z0();
+			if (m.mobilia().naParede()) {
+				// o de parede da parte 2 (17/10/2026): no bloco de cima do piso, no ar do Volume, com a parede de verdade atrás, um por célula
+				assertTrue(deParede.add(chave), "dois de parede na mesma célula: " + m);
+				assertTrue(!v.em(lx, ly + 1, lz).solida(), "o de parede dentro de algo: " + m + " em " + v.em(lx, ly + 1, lz));
+				assertTrue(Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly + 1, lz - Comodos.DZ[m.rumo()])), "o de parede sem a parede atrás: " + m);
+				Comodo dele = null;
+				Ambiente amb = null;
+				for (int k = 0; k < comodos.size(); k++) {
+					if (comodos.get(k).y == ly && comodos.get(k).contem(lx, lz)) {
+						dele = comodos.get(k);
+						amb = ambientes[k];
+					}
+				}
+				assertTrue(dele != null && !dele.reservada[lz * v.largura + lx], "o de parede fora do cômodo ou numa entrada: " + m);
+				porAmbiente.computeIfAbsent(amb, k -> new EnumMap<>(Mobilia.class)).merge(m.mobilia(), 1, Integer::sum);
+				continue;
+			}
+			assertTrue(porCelula.put(chave, m) == null, "dois móveis na mesma célula: " + m);
 			Peca aqui = v.em(lx, ly, lz);
 			// a oficina do posto (a 4ª leva): o ar de dentro não é desenhado (o NADA), em cima do concreto
 			boolean daOficina = aqui == Peca.NADA && v.em(lx, ly - 1, lz) == Peca.CONCRETO;
@@ -207,6 +226,10 @@ class InterioresTest {
 			assertTrue(!dele.reservada[lz * v.largura + lx], "numa entrada ou perto da escada: " + m);
 			if (m.estado() == Mobilia.Estado.TOMBADO) {
 				assertTrue(m.mobilia().tomba, "tombado sem poder tombar: " + m);
+			}
+			if (m.mobilia().noBlocoDeCima()) {
+				// o quadro (a 4ª leva) fica no bloco de cima do piso: a parede de verdade atrás DELE, não a janela que começa ali (a revisão da 2D)
+				assertTrue(Comodos.encostavel(v.em(lx - Comodos.DX[m.rumo()], ly + 1, lz - Comodos.DZ[m.rumo()])), "o quadro sem a parede atrás: " + m);
 			}
 			porAmbiente.computeIfAbsent(amb, k -> new EnumMap<>(Mobilia.class)).merge(m.mobilia(), 1, Integer::sum);
 		}
@@ -611,5 +634,402 @@ class InterioresTest {
 			case LESTE -> p.x1() - x;
 			case OESTE -> x - p.x0();
 		};
+	}
+
+	// ===================================================================================== a parte 2 (a frente 2D, 17/10/2026)
+
+	/**
+	 * A DIGITAL dos móveis das RECEITAS de hoje (tirada na base da onda 2, o ramo variacao/reserva-onda2 em 8259b42e, antes da frente 2D, com
+	 * o Interiores.de de então: 0xD4500E78B75EBA7A em 162.067 móveis): a parte 2 é um pós-passe e os cômodos aprovados não mudam.
+	 */
+	static final long DIGITAL_DAS_RECEITAS = 0xD4500E78B75EBA7AL;
+
+	/** A amostra das provas da parte 2: os tipos do TIPOS (40 dos grandes, 200 dos outros), com a semente de cada tipo. */
+	private interface PorPredio {
+		void ver(Predio p, Volume v);
+	}
+
+	private static void amostra(PorPredio f) {
+		for (Tipo tipo : TIPOS) {
+			SplittableRandom r = new SplittableRandom(2026_10_17L ^ tipo.name().hashCode());
+			int quantos = tipo == Tipo.TORRE || tipo == Tipo.HOSPITAL || tipo == Tipo.EDIFICIO || tipo == Tipo.SHOPPING ? 40 : 200;
+			for (int k = 0; k < quantos; k++) {
+				Predio p = predio(tipo, r);
+				f.ver(p, Arquiteto.projetar(p, List.of()));
+			}
+		}
+	}
+
+	@Test
+	void asReceitasDeHojeNaoMudam() {
+		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente
+		long[] h = {0x2D0A_D161_7A15L};
+		int[] n = {0};
+		amostra((p, v) -> {
+			for (Interiores.Movel m : Interiores.deAntes(p, v)) {
+				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.x());
+				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.y());
+				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.z());
+				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.mobilia().name().hashCode());
+				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.rumo() * 7 + m.estado().ordinal() * 2 + (m.pes() ? 1 : 0));
+				assertEquals(0, m.variante(), "a receita com variante: " + m);
+				n[0]++;
+			}
+		});
+		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h[0]).toUpperCase() + " em " + n[0] + " móveis");
+		assertEquals(DIGITAL_DAS_RECEITAS, h[0], "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
+	}
+
+	/** As trocas no lugar que o pós-passe pode fazer (o de antes -> o novo, na mesma célula e no mesmo rumo). */
+	private static final Map<Mobilia, Set<Mobilia>> TROCAS = Map.of(Mobilia.CADEIRA_GIRATORIA, Set.of(Mobilia.CADEIRA_DE_DIRETOR),
+			Mobilia.CADEIRA_DE_MADEIRA, Set.of(Mobilia.CADEIRA_DE_DIRETOR), Mobilia.ARQUIVO_DE_ACO, Set.of(Mobilia.ARQUIVO_REVIRADO),
+			Mobilia.CADEIRA_DE_ESPERA, Set.of(Mobilia.CADEIRA_EM_LONGARINA));
+	/** O que o pós-passe pode pôr no chão onde não havia nada (os outros da parte 2 vão na parede, no teto ou são emprestados). */
+	private static final Set<Mobilia> NOVOS_DO_CHAO = Set.of(Mobilia.CADEIRA_FIXA, Mobilia.CADEIRA_DE_DIRETOR, Mobilia.BOTIJAO_DE_GAS,
+			Mobilia.PAPEIS_ESPALHADOS, Mobilia.LIVROS_CAIDOS,
+			// a mesa do chefe (a ilha do chefe na sala pequena sem mesa e no salão do andar aberto)
+			Mobilia.MESA_DE_ESCRITORIO);
+
+	@Test
+	void oPosPasseSoTrocaNoLugarEAcrescenta() {
+		// o limite do pós-passe: todo móvel das receitas continua na célula dele, no mesmo rumo, o mesmo ou trocado pela lista; o estado só
+		// muda na troca e na cena; a variante só nos móveis que a têm; o que é novo no chão é da lista; o mesmo resultado duas vezes. A única
+		// saída: o quadro sem a parede de verdade atrás dele no bloco de cima do piso (a janela começa ali: a revisão da 2D)
+		int[] trocados = {0};
+		int[] novos = {0};
+		int[] variados = {0};
+		int[] quadros = new int[2];
+		long[] nanos = new long[2];
+		amostra((p, v) -> {
+			long t0 = System.nanoTime();
+			Interiores.deAntes(p, v);
+			long t1 = System.nanoTime();
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			nanos[0] += t1 - t0;
+			nanos[1] += System.nanoTime() - t1;
+			assertEquals(mob, Interiores.mobiliado(p, v), "o mesmo resultado duas vezes");
+			Map<Long, Interiores.Movel> depois = new HashMap<>();
+			for (Interiores.Movel m : mob.moveis()) {
+				if (!m.mobilia().naParede()) {
+					assertTrue(depois.put(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z(), m) == null, "dois no chão da mesma célula: " + m);
+				}
+				assertTrue(m.variante() < m.mobilia().variantes(), "a variante fora do móvel: " + m);
+			}
+			Set<Long> deAntes = new HashSet<>();
+			for (Interiores.Movel a : Interiores.deAntes(p, v)) {
+				long chave = ((long) a.x() << 40) ^ ((long) a.y() << 20) ^ a.z();
+				if (a.mobilia().noBlocoDeCima()) {
+					quadros[0]++;
+					int lx = a.x() - p.x0() - Comodos.DX[a.rumo()];
+					int lz = a.z() - p.z0() - Comodos.DZ[a.rumo()];
+					if (!Comodos.encostavel(v.em(lx, a.y() - p.piso() + 1, lz))) {
+						// o quadro no ar sai (e a célula dele fica livre para o pós-passe: o que vier é conferido como novo)
+						quadros[1]++;
+						assertTrue(depois.get(chave) == null || depois.get(chave).mobilia() != a.mobilia(), "o quadro no ar ficou: " + a);
+						continue;
+					}
+				}
+				deAntes.add(chave);
+				Interiores.Movel d = depois.get(chave);
+				assertTrue(d != null, "o móvel das receitas sumiu: " + a);
+				boolean troca = d.mobilia() != a.mobilia();
+				assertTrue(!troca || TROCAS.getOrDefault(a.mobilia(), Set.of()).contains(d.mobilia()), "a troca fora da lista: " + a + " -> " + d);
+				assertTrue(d.rumo() == a.rumo() && d.pes() == a.pes(), "o móvel das receitas girou: " + a + " -> " + d);
+				assertTrue(troca || mob.cena() != null || d.estado() == a.estado(), "o estado mudou fora da troca e da cena: " + a + " -> " + d);
+				trocados[0] += troca ? 1 : 0;
+				variados[0] += d.variante() != 0 ? 1 : 0;
+			}
+			for (Map.Entry<Long, Interiores.Movel> e : depois.entrySet()) {
+				if (!deAntes.contains(e.getKey())) {
+					assertTrue(NOVOS_DO_CHAO.contains(e.getValue().mobilia()), "o novo do chão fora da lista: " + e.getValue());
+					novos[0]++;
+				}
+			}
+		});
+		// o custo só é impresso (o plano §2.3, item 4): as receitas sozinhas e as receitas com o pós-passe, na mesma amostra
+		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] o pós-passe: %d trocados no lugar, %d com a variante, %d novos no chão, %d de %d quadros no ar tirados; o custo: as receitas %.0f ms, com o pós-passe %.0f ms%n",
+				trocados[0], variados[0], novos[0], quadros[1], quadros[0], nanos[0] / 1e6, nanos[1] / 1e6);
+		assertTrue(trocados[0] > 0 && variados[0] > 0 && novos[0] > 0, "o pós-passe não fez nada");
+	}
+
+	/** O que a parte 2 pôs num cômodo: os móveis novos (do chão e de parede) e os emprestados. */
+	private record NoComodo(Ambiente ambiente, int tamanho, int dasReceitas, Set<Mobilia> novos, Set<Interiores.Emprestimo> emprestados) {
+	}
+
+	/** Os cômodos da amostra com o que a parte 2 pôs em cada um (o ambiente: o final, com a diretoria). */
+	private static List<NoComodo> comodosDaAmostra() {
+		List<NoComodo> lista = new ArrayList<>();
+		Set<Mobilia> daParte2 = EnumSet.copyOf(Interiores.ONDE.keySet());
+		amostra((p, v) -> {
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			List<Interiores.Movel> antes = Interiores.deAntes(p, v);
+			for (int k = 0; k < comodos.size(); k++) {
+				Comodo c = comodos.get(k);
+				int dasReceitas = doComodo(p, c, antes).size();
+				Set<Mobilia> novos = EnumSet.noneOf(Mobilia.class);
+				for (Interiores.Movel m : doComodo(p, c, mob.moveis())) {
+					if (daParte2.contains(m.mobilia())) {
+						novos.add(m.mobilia());
+					}
+				}
+				Set<Interiores.Emprestimo> emp = EnumSet.noneOf(Interiores.Emprestimo.class);
+				for (Interiores.Emprestado e : mob.emprestados()) {
+					if (e.y() - p.piso() == c.y && c.contem(e.x() - p.x0(), e.z() - p.z0())) {
+						emp.add(e.qual());
+					}
+				}
+				lista.add(new NoComodo(mob.ambientes().get(k), c.tamanho(), dasReceitas, novos, emp));
+			}
+		});
+		return lista;
+	}
+
+	@Test
+	void osItensNovosNasFaixasESoNosAmbientesDeles() {
+		// o plano §6.2: cada item novo em 20 a 60% dos cômodos do ambiente dele (os cômodos com móveis das receitas e de 6 células ou mais);
+		// nenhum acima de 80%, salvo o que define o ambiente (o espelho no banheiro, a cadeira do chefe na diretoria); o raro (o arquivo
+		// revirado: a cena) abaixo de 10%; e nenhum fora da lista dele (a complementaridade)
+		List<NoComodo> lista = comodosDaAmostra();
+		Map<Ambiente, Integer> total = new EnumMap<>(Ambiente.class);
+		Map<String, Integer> com = new java.util.TreeMap<>();
+		for (NoComodo c : lista) {
+			for (Mobilia m : c.novos()) {
+				assertTrue(Interiores.ONDE.get(m).contains(c.ambiente()), m + " fora dos ambientes dele: " + c.ambiente());
+			}
+			for (Interiores.Emprestimo e : c.emprestados()) {
+				assertTrue(Interiores.ONDE_EMPRESTADO.get(e).contains(c.ambiente()), e + " fora dos ambientes dele: " + c.ambiente());
+			}
+			if (c.dasReceitas() == 0 || c.tamanho() < 6) {
+				continue;
+			}
+			total.merge(c.ambiente(), 1, Integer::sum);
+			for (Mobilia m : c.novos()) {
+				com.merge(m + "@" + c.ambiente(), 1, Integer::sum);
+			}
+			for (Interiores.Emprestimo e : c.emprestados()) {
+				com.merge(e + "@" + c.ambiente(), 1, Integer::sum);
+			}
+		}
+		StringBuilder fora = new StringBuilder();
+		StringBuilder relato = new StringBuilder();
+		for (Map.Entry<Mobilia, Set<Ambiente>> e : Interiores.ONDE.entrySet()) {
+			for (Ambiente a : e.getValue()) {
+				fora.append(faixa(e.getKey().name(), a, com, total, relato));
+			}
+		}
+		for (Map.Entry<Interiores.Emprestimo, Set<Ambiente>> e : Interiores.ONDE_EMPRESTADO.entrySet()) {
+			for (Ambiente a : e.getValue()) {
+				fora.append(faixa(e.getKey().name(), a, com, total, relato));
+			}
+		}
+		System.out.println("[InterioresTest] a parte 2 por ambiente (cômodos com o item / cômodos): " + relato);
+		assertTrue(fora.isEmpty(), "fora da faixa: " + fora);
+	}
+
+	/** Confere a fração de um item num ambiente (só com 50 cômodos ou mais na amostra: com menos, o acaso passa de 7 pontos); o defeito ou "". */
+	private static String faixa(String item, Ambiente a, Map<String, Integer> com, Map<Ambiente, Integer> total, StringBuilder relato) {
+		int t = total.getOrDefault(a, 0);
+		int c = com.getOrDefault(item + "@" + a, 0);
+		if (t < 50) {
+			return "";
+		}
+		double f = c / (double) t;
+		relato.append(String.format(java.util.Locale.ROOT, " %s@%s=%.0f%%(%d)", item, a, 100 * f, t));
+		double min = 0.20;
+		double max = 0.60;
+		if (item.equals("ARQUIVO_REVIRADO")) {
+			min = 0;
+			max = 0.10;
+		} else if (item.equals("ESPELHO_DE_BANHEIRO") || item.equals("CADEIRA_DE_DIRETOR") && a == Ambiente.DIRETORIA) {
+			// o que define o ambiente: até 100% (a cadeira fixa da visita não define a diretoria: ela entra onde a densidade da receita ainda
+			// deixa, 24% das diretorias numa amostra 4 vezes maior, a revisão da 2D; fica na faixa de todos)
+			min = 0.40;
+			max = 1.0;
+		} else if (item.equals("CADEIRA_DE_DIRETOR")) {
+			// o delegado e o gerente: um por prédio (a conta é a do aCadeiraDoChefeUmaPorEscritorio); aqui só não sobra
+			min = 0;
+			max = 0.6;
+		}
+		return f < min - 1e-9 || f > max + 1e-9 ? String.format(java.util.Locale.ROOT, " %s@%s=%.0f%% (de %.0f a %.0f%%)", item, a, 100 * f, 100 * min,
+				100 * max) : "";
+	}
+
+	@Test
+	void aCadeiraDoChefeUmaPorEscritorio() {
+		// o plano §6.2: a cadeira do chefe uma por escritório (o andar de escritórios da torre; a delegacia e o banco inteiros), em 40 a 70%
+		// deles
+		SplittableRandom r = new SplittableRandom(2017);
+		int andares = 0;
+		int comChefe = 0;
+		for (int k = 0; k < 60; k++) {
+			Predio p = predio(Tipo.TORRE, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			Map<Integer, Integer> porAndar = new HashMap<>();
+			for (int c = 0; c < comodos.size(); c++) {
+				if (mob.ambientes().get(c) == Ambiente.ESCRITORIO || mob.ambientes().get(c) == Ambiente.DIRETORIA) {
+					porAndar.putIfAbsent(comodos.get(c).y, 0);
+				}
+			}
+			for (Interiores.Movel m : mob.moveis()) {
+				if (m.mobilia() == Mobilia.CADEIRA_DE_DIRETOR) {
+					porAndar.merge(m.y() - p.piso(), 1, Integer::sum);
+				}
+			}
+			for (int q : porAndar.values()) {
+				assertTrue(q <= 1, "duas cadeiras de chefe no mesmo andar");
+				andares++;
+				comChefe += q;
+			}
+		}
+		int predios = 0;
+		int chefes = 0;
+		for (int k = 0; k < 300; k++) {
+			Predio p = predio(k % 2 == 0 ? Tipo.DELEGACIA : Tipo.BANCO, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			int q = 0;
+			for (int c = 0; c < comodos.size(); c++) {
+				Ambiente a = mob.ambientes().get(c);
+				if (a == Ambiente.DELEGACIA || a == Ambiente.AGENCIA) {
+					for (Interiores.Movel m : doComodo(p, comodos.get(c), mob.moveis())) {
+						q += m.mobilia() == Mobilia.CADEIRA_DE_DIRETOR ? 1 : 0;
+					}
+				}
+			}
+			assertTrue(q <= 1, "dois chefes na delegacia ou no banco (fora das diretorias dos andares)");
+			predios++;
+			chefes += q;
+		}
+		double f1 = comChefe / (double) andares;
+		double f2 = chefes / (double) predios;
+		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] a cadeira do chefe: %d de %d andares de escritório (%.0f%%); %d de %d delegacias e bancos (%.0f%%)%n",
+				comChefe, andares, 100 * f1, chefes, predios, 100 * f2);
+		assertTrue(f1 >= 0.40 && f1 <= 0.70, "a diretoria fora de 40 a 70% dos andares: " + f1);
+		assertTrue(f2 >= 0.40 && f2 <= 0.70, "o chefe fora de 40 a 70% das delegacias e dos bancos: " + f2);
+	}
+
+	@Test
+	void aSalaSaqueadaFicaRara() {
+		// a crítica, ponto 12: a sala saqueada entre a metade e o dobro do alvo por cômodo elegível (de 16 ou mais), no máximo uma por prédio;
+		// o λ por caminhada de 10 km sai da contagem do ER §3 (o escritório, 118 cômodos na vista de 64) e tem de ficar em 0,5 ou menos
+		SplittableRandom r = new SplittableRandom(2018);
+		int elegiveis = 0;
+		int escritorios = 0;
+		int escritorios16 = 0;
+		int cenas = 0;
+		for (int k = 0; k < 1500; k++) {
+			Tipo t = k % 5 == 0 ? Tipo.DELEGACIA : k % 5 == 1 ? Tipo.BANCO : Tipo.TORRE;
+			Predio p = predio(t, r);
+			Volume v = Arquiteto.projetar(p, List.of());
+			List<Comodo> comodos = Interiores.comodos(p, v);
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			for (int c = 0; c < comodos.size(); c++) {
+				Ambiente a = mob.ambientes().get(c);
+				boolean deEscritorio = a == Ambiente.ESCRITORIO || a == Ambiente.DIRETORIA;
+				escritorios += deEscritorio ? 1 : 0;
+				if (comodos.get(c).tamanho() >= 16 && (deEscritorio || a == Ambiente.DELEGACIA || a == Ambiente.AGENCIA || a == Ambiente.CAIXAS)) {
+					elegiveis++;
+					escritorios16 += deEscritorio ? 1 : 0;
+				}
+			}
+			if (mob.cena() != null) {
+				cenas++;
+				assertTrue(mob.comodoDaCena() >= 0 && comodos.get(mob.comodoDaCena()).tamanho() >= 16, "a cena num cômodo pequeno");
+				int revirados = 0;
+				for (Interiores.Movel m : doComodo(p, comodos.get(mob.comodoDaCena()), mob.moveis())) {
+					revirados += m.mobilia() == Mobilia.ARQUIVO_REVIRADO || m.mobilia() == Mobilia.PAPEIS_ESPALHADOS ? 1 : 0;
+				}
+				assertTrue(revirados > 0, "a sala saqueada sem nada revirado");
+			}
+		}
+		double taxa = cenas / (double) elegiveis;
+		double lambda = 118.0 * escritorios16 / Math.max(1, escritorios) * taxa * elegiveis / Math.max(1, escritorios16);
+		System.out.printf(java.util.Locale.ROOT, "[InterioresTest] a sala saqueada: %d em %d cômodos elegíveis (%.2f%%; o alvo %.2f%%); λ ≈ %.2f por 10 km%n",
+				cenas, elegiveis, 100 * taxa, 100 * Interiores.SALA_SAQUEADA, lambda);
+		assertTrue(taxa >= Interiores.SALA_SAQUEADA / 2 && taxa <= Interiores.SALA_SAQUEADA * 2, "a sala saqueada fora da faixa: " + taxa);
+		assertTrue(lambda <= 0.5, "a sala saqueada não é rara: λ " + lambda);
+	}
+
+	@Test
+	void asVariantesDaMesaEDaCadeira() {
+		// a mesa de escritório: o monitor de hoje em ~55% (50 a 62%), cada uma das outras 5 aparece; a cadeira giratória nas 3 cores; o balcão
+		// e a mesa de bar com as variantes deles
+		int[] mesa = new int[6];
+		int[] cadeira = new int[3];
+		int[] balcao = new int[4];
+		int[] bar = new int[2];
+		amostra((p, v) -> {
+			for (Interiores.Movel m : Interiores.de(p, v)) {
+				switch (m.mobilia()) {
+					case MESA_DE_ESCRITORIO -> mesa[m.variante()]++;
+					case CADEIRA_GIRATORIA -> cadeira[m.variante()]++;
+					case BALCAO -> balcao[m.variante()]++;
+					case MESA_DE_BAR -> bar[m.variante()]++;
+					default -> {
+					}
+				}
+			}
+		});
+		int mesas = java.util.Arrays.stream(mesa).sum();
+		System.out.println("[InterioresTest] as variantes: a mesa " + java.util.Arrays.toString(mesa) + ", a giratória " + java.util.Arrays.toString(cadeira)
+				+ ", o balcão " + java.util.Arrays.toString(balcao) + ", a mesa de bar " + java.util.Arrays.toString(bar));
+		assertTrue(mesa[0] >= 0.50 * mesas && mesa[0] <= 0.62 * mesas, "o monitor fora de ~55% das mesas: " + mesa[0] + " de " + mesas);
+		for (int[] t : new int[][] {mesa, cadeira, balcao, bar}) {
+			for (int q : t) {
+				assertTrue(q > 0, "uma variante que nunca sai: " + java.util.Arrays.toString(t));
+			}
+		}
+	}
+
+	@Test
+	void osEmprestadosNoLugar() {
+		// a luminária no bloco debaixo do teto (sólido em cima, o ar nela) ou caída no chão livre; o varal de parede a parede no bloco de cima;
+		// a mala no chão de um cômodo; nenhum emprestado em cima de outro
+		int[] q = new int[3];
+		amostra((p, v) -> {
+			Interiores.Mobiliado mob = Interiores.mobiliado(p, v);
+			Set<Long> chao = new HashSet<>();
+			for (Interiores.Movel m : mob.moveis()) {
+				if (!m.mobilia().naParede()) {
+					chao.add(((long) m.x() << 40) ^ ((long) m.y() << 20) ^ m.z());
+				}
+			}
+			Set<Long> vistos = new HashSet<>();
+			for (Interiores.Emprestado e : mob.emprestados()) {
+				int lx = e.x() - p.x0();
+				int ly = e.y() - p.piso() + e.acima();
+				int lz = e.z() - p.z0();
+				assertTrue(vistos.add(((long) e.x() << 40) ^ ((long) (e.y() + e.acima()) << 20) ^ e.z()), "dois emprestados no mesmo bloco: " + e);
+				assertTrue(!v.em(lx, ly, lz).solida(), "o emprestado dentro de algo: " + e + " em " + v.em(lx, ly, lz));
+				if (e.acima() == 0) {
+					assertTrue(v.em(lx, ly - 1, lz).solida() && !chao.contains(((long) e.x() << 40) ^ ((long) e.y() << 20) ^ e.z()),
+							"o emprestado do chão voando ou em cima de um móvel: " + e);
+				}
+				switch (e.qual()) {
+					case LUMINARIA_DE_TETO -> {
+						q[0]++;
+						if (e.forma() < 2) {
+							assertTrue(e.acima() >= 2 && v.em(lx, ly + 1, lz).solida(), "a luminária longe do teto: " + e);
+						} else {
+							assertEquals(0, e.acima(), "a luminária caída fora do chão");
+						}
+					}
+					case VARAL -> {
+						q[1]++;
+						assertEquals(1, e.acima(), "o varal fora do bloco de cima do piso");
+					}
+					case MALA -> {
+						q[2]++;
+						assertEquals(0, e.acima(), "a mala fora do chão");
+					}
+				}
+			}
+		});
+		System.out.println("[InterioresTest] os emprestados: " + q[0] + " luminárias, " + q[1] + " varais (blocos), " + q[2] + " malas");
+		assertTrue(q[0] > 0 && q[1] > 0 && q[2] > 0, "um emprestado que nunca sai");
 	}
 }

@@ -48,6 +48,11 @@ public final class Comodos {
 		public int portas;
 		/** As PASSAGENS do andar (o gargalo: a porta, o corredor de 1), o mesmo mapa para todos os cômodos do y (a 4ª leva). */
 		public boolean[] passagem;
+		/**
+		 * A ALTURA DO TETO de cada célula (a parte 2, 17/10/2026: a capacidade TETO, a luminária pendurada no bloco debaixo dele): quantos
+		 * blocos acima do piso está a primeira peça sólida (de 2 a 12), ou 0 (o buraco no teto, a céu aberto).
+		 */
+		public final byte[] teto;
 		final boolean[] dele;
 
 		Comodo(int y, int largura, int profundidade, List<Integer> celulas) {
@@ -60,6 +65,7 @@ public final class Comodos {
 			this.paredes = new byte[n];
 			this.vidros = new byte[n];
 			this.piso = new Peca[n];
+			this.teto = new byte[n];
 			this.dele = new boolean[n];
 			for (int c : this.celulas) {
 				this.dele[c] = true;
@@ -187,6 +193,7 @@ public final class Comodos {
 					}
 					cm.paredes[c] = p;
 					cm.vidros[c] = vd;
+					cm.teto[c] = (byte) alturaDoTeto(v, cx, y, cz);
 					cm.reservada[c] = cm.entrada[c] || (!aoAr && pertoDeEscada(v, cx, y, cz));
 				}
 				cm.passagem = porta;
@@ -220,6 +227,16 @@ public final class Comodos {
 		}
 		boolean piso = chao == Peca.PISO || chao == Peca.LAJE || chao == Peca.LAJE_VIGA_X || chao == Peca.LAJE_VIGA_Z;
 		return piso && v.em(x, y, z) == Peca.AR && !v.em(x, y + 1, z).solida();
+	}
+
+	/** A altura do teto da célula (a parte 2): de 2 a 12 blocos acima, a primeira peça sólida; 0 sem teto. */
+	static int alturaDoTeto(Volume v, int x, int y, int z) {
+		for (int k = 2; k <= 12; k++) {
+			if (v.em(x, y + k, z).solida()) {
+				return k;
+			}
+		}
+		return 0;
 	}
 
 	/** O teto da célula: a primeira peça sólida de 2 a 12 acima, ou null. */

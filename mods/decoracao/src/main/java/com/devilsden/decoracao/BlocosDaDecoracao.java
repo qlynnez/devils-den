@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.devilsden.decoracao.bloco.BlocoGuardado;
 import com.devilsden.decoracao.bloco.BlocoMovel;
+import com.devilsden.decoracao.bloco.BlocoMovelComVariante;
 import com.devilsden.decoracao.bloco.BlocoMovelDuplo;
 import com.devilsden.decoracao.bloco.GuardadoBlockEntity;
 
@@ -35,7 +36,9 @@ public final class BlocosDaDecoracao {
 			boolean madeira = m.madeira();
 			BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(madeira ? MapColor.WOOD : MapColor.METAL)
 					.strength(madeira ? 1.5F : 2.0F, 3.0F).sound(madeira ? SoundType.WOOD : SoundType.METAL).noOcclusion();
-			BlocoMovel b = m.duplo() ? new BlocoMovelDuplo(m, p) : m.guardado() ? new BlocoGuardado(m, p) : new BlocoMovel(m, p);
+			// a parte 2 (17/10/2026): o móvel com variantes desenhadas (a mesa, a cadeira giratória, o balcão, a mesa de bar)
+			BlocoMovel b = m.duplo() ? new BlocoMovelDuplo(m, p) : m.guardado() ? new BlocoGuardado(m, p)
+					: m.variantes() > 1 ? new BlocoMovelComVariante(m, p) : new BlocoMovel(m, p);
 			ResourceLocation id = DevilsDenDecoracao.id(m.id());
 			Registry.register(BuiltInRegistries.BLOCK, id, b);
 			Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(b, new Item.Properties()));

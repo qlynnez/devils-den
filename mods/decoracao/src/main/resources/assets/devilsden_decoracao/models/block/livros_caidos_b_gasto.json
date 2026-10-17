@@ -1,0 +1,10 @@
+{
+  "parent": "devilsden_decoracao:block/livros_caidos_b",
+  "textures": {
+    "particle": "devilsden_decoracao:block/tecido_vermelho_gasto",
+    "tecido_vermelho": "devilsden_decoracao:block/tecido_vermelho_gasto",
+    "resma": "devilsden_decoracao:block/resma_gasto",
+    "plastico_azul": "devilsden_decoracao:block/plastico_azul_gasto",
+    "tecido_marrom": "devilsden_decoracao:block/tecido_marrom_gasto"
+  }
+}

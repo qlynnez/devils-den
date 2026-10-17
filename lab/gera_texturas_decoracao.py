@@ -296,6 +296,42 @@ def papel(nome, gasto):
     return fim(t)
 
 
+def folhas_soltas(nome, gasto):
+    """As FOLHAS SOLTAS no chão (a parte 2, 17/10/2026; recorte): duas ou três folhas inteiras, tortas e longe uma da outra (a papelada de
+    hoje é o monte); o amarelado e a dobra; sem texto (a linha cinza é só a sombra da dobra)."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = np.zeros((N, N, 4), float)
+    for k in range(3 if not gasto else 2):
+        w, h = int(r.integers(4, 6)), int(r.integers(5, 7))
+        y0 = int(r.integers(0, N - h))
+        x0 = int((k * 5 + r.integers(0, 3)) % (N - w))
+        amarelo = r.uniform(0.1, 0.4 if not gasto else 0.9)
+        cor = np.array((230, 228, 218), float) * (1 - amarelo) + np.array((200, 180, 122), float) * amarelo
+        t[y0:y0 + h, x0:x0 + w, :3] = cor + (r.random((h, w, 1)) - 0.5) * 8
+        t[y0:y0 + h, x0:x0 + w, 3] = 255
+        dobra = y0 + int(r.integers(1, h - 1))
+        t[dobra, x0:x0 + w, :3] = cor * 0.84
+    if gasto:
+        manchas(t, r, 2, (120, 96, 62), (1, 2), 0.5)
+    return fim(t)
+
+
+def resma(nome, gasto):
+    """O papel EMPILHADO (a parte 2: a pilha na mesa, a bandeja da impressora, as folhas na gaveta revirada): o branco com as linhas finas
+    das folhas na horizontal (de lado) e a borda mais escura; o gasto amarelado e úmido nas pontas. Nenhuma letra."""
+    r = rng(nome + ("_g" if gasto else ""))
+    t = base((226, 224, 216), r, 6)
+    for y in range(0, N, 2):
+        t[y, :, :3] *= 0.9 + 0.04 * r.random()
+    t[:, 0, :3] *= 0.86
+    t[:, 15, :3] *= 0.86
+    poeira(t, r, 0.05, (170, 164, 150))
+    if gasto:
+        manchas(t, r, 5, (196, 172, 112), (1.5, 3.5), 0.55)
+        manchas(t, r, 2, (110, 96, 70), (1, 2), 0.45)
+    return fim(t)
+
+
 def quadro(nome, gasto):
     """O quadro branco: o branco gasto com as manchas do apagador (nada escrito) e a moldura de alumínio."""
     r = rng(nome + ("_g" if gasto else ""))
@@ -1045,11 +1081,14 @@ MATERIAIS = {
     "cacos_de_janela": cacos_de_janela,
     "saco_verde": lambda nome, gasto: saco(nome, gasto, (34, 58, 40)),
     "saco_azul": lambda nome, gasto: saco(nome, gasto, (50, 60, 76)),
+    # a parte 2 da decoração (a frente 2D, 17/10/2026): as folhas soltas no chão e o papel empilhado
+    "folhas_soltas": folhas_soltas,
+    "resma": resma,
 }
 
 # as texturas com o vazado (o cliente as põe no RenderType.cutout; o modelo também)
 RECORTE = {"garrafas", "vidro", "papel", "grade", "caixote", "planta_seca", "corrente", "roupas", "lixo", "cacos", "mangueira", "cortina",
-           "lixo_da_sacola", "cacos_de_janela"}
+           "lixo_da_sacola", "cacos_de_janela", "folhas_soltas"}
 
 
 def gerar(previa=False):

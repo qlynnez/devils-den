@@ -43,8 +43,14 @@ import net.minecraft.world.level.block.state.BlockState;
  * Os comandos da decoração (a 1ª leva, 15/10/2026; a 2ª no mesmo dia), debaixo de {@code /dd decoracao}:
  * <pre>
  * /dd decoracao ir AMBIENTE INDICE      a câmera DENTRO do cômodo mais mobiliado do ambiente, no prédio INDICE (o mais perto é o 0)
+ * /dd decoracao ir AMBIENTE INDICE MOVEL  de perto (a revisão da 2D, 17/10/2026): só os cômodos do ambiente com o MOVEL (o id:
+ *                                       espelho_de_banheiro, botijao_de_gas, relogio_de_parede...), e a câmera a até 3 células da frente
+ *                                       dele, dentro do cômodo, olhando para ele (o de parede, na altura dele)
  * /dd decoracao contar RAIO NOME        quantos móveis por ambiente e por tipo nos prédios a até RAIO (a conta, sem gerar o mundo)
  * /dd decoracao vitrine                 todos os móveis em grade na frente de quem chamou, nos três estados
+ * /dd decoracao vitrine parte2          a parte 2 de perto (17/10/2026): os 10 móveis novos nos três estados (os de parede encostados num
+ *                                       bloco), as variantes desenhadas (a mesa, a giratória, o balcão, a mesa de bar) e os emprestados (a
+ *                                       luminária do metrô inteira, pendurada e caída; o varal; a mala nas três formas)
  * /dd decoracao lixo INDICE             a câmera na calçada, olhando o INDICE-ésimo monte de lixo mais perto (a 2ª leva, LixoNasRuas)
  * /dd decoracao guardado INDICE         a câmera a 3 blocos da frente do INDICE-ésimo guardado mais perto (a 3ª leva: o baú que virou móvel)
  * /dd decoracao industria MOVEL INDICE  a câmera a 3 blocos da frente do INDICE-ésimo MOVEL (o id: mesa_de_refeitorio, prateleira_porta_pallet,
@@ -54,7 +60,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * </pre>
  * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca e, da 2ª leva (15/10/2026), loja_de_roupa,
  * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete e,
- * da 4ª leva (16/10/2026), oficina, lavanderia, cabeleireiro, deposito, escritorio_da_industria. A câmera fica no canto do cômodo mais longe do meio dele
+ * da 4ª leva (16/10/2026), oficina, lavanderia, cabeleireiro, deposito, escritorio_da_industria e, da parte 2 (17/10/2026), diretoria (a sala
+ * do chefe, que só o pós-passe sabe: o ambiente final do Interiores.mobiliado) e sala_saqueada (o cômodo da cena rara; o índice conta os
+ * prédios com a cena, e a busca vai a 8.000 blocos). A câmera fica no canto do cômodo mais longe do meio dele
  * (numa célula sem móvel), na altura dos olhos, olhando para o meio; na praça, 6 acima, olhando para baixo. O chat e o log dizem o prédio,
  * o andar e os móveis do cômodo. ⚠ A vitrine escreve no mundo de teste.
  */
@@ -67,12 +75,15 @@ final class IrNaDecoracao {
 				.then(Commands.literal("ir")
 						.then(Commands.argument("ambiente", StringArgumentType.word())
 								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
-										.executes(IrNaDecoracao::ir))))
+										.executes(IrNaDecoracao::ir)
+										.then(Commands.argument("movel", StringArgumentType.word())
+												.executes(IrNaDecoracao::ir)))))
 				.then(Commands.literal("contar")
 						.then(Commands.argument("raio", IntegerArgumentType.integer(64, 8000))
 								.then(Commands.argument("nome", StringArgumentType.word())
 										.executes(IrNaDecoracao::contar))))
-				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine))
+				.then(Commands.literal("vitrine").executes(IrNaDecoracao::vitrine)
+						.then(Commands.literal("parte2").executes(IrNaDecoracao::vitrineDaParte2)))
 				.then(Commands.literal("lixo")
 						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
 								.executes(IrNaDecoracao::lixo)))
@@ -158,13 +169,33 @@ final class IrNaDecoracao {
 		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
 		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
 		Ambiente alvo;
+		String nome = StringArgumentType.getString(ctx, "ambiente").toUpperCase(Locale.ROOT);
+		// a cena rara da parte 2 (17/10/2026): o cômodo da sala saqueada (o ambiente dele é o de antes: o escritório, a delegacia...)
+		boolean cena = nome.equals("SALA_SAQUEADA");
 		try {
-			alvo = Ambiente.valueOf(StringArgumentType.getString(ctx, "ambiente").toUpperCase(Locale.ROOT));
+			alvo = cena ? null : Ambiente.valueOf(nome);
 		} catch (IllegalArgumentException e) {
-			ctx.getSource().sendFailure(Component.literal("[dd] ambiente desconhecido: " + java.util.Arrays.toString(Ambiente.values())));
+			ctx.getSource().sendFailure(Component.literal("[dd] ambiente desconhecido: " + java.util.Arrays.toString(Ambiente.values())
+					+ " ou sala_saqueada"));
 			return 0;
 		}
 		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		// o MOVEL de perto (opcional; a revisão da 2D): só o cômodo que o tem, e a câmera na frente dele
+		Mobilia foco = null;
+		String nomeDoFoco = null;
+		try {
+			nomeDoFoco = StringArgumentType.getString(ctx, "movel");
+		} catch (IllegalArgumentException e) {
+			// sem o argumento: o cômodo inteiro, como sempre
+		}
+		if (nomeDoFoco != null) {
+			try {
+				foco = Mobilia.valueOf(nomeDoFoco.toUpperCase(Locale.ROOT));
+			} catch (IllegalArgumentException e) {
+				ctx.getSource().sendFailure(Component.literal("[dd] móvel desconhecido: " + nomeDoFoco));
+				return 0;
+			}
+		}
 		int px = jogador.getBlockX();
 		int pz = jogador.getBlockZ();
 		// o índice conta os prédios que TÊM um cômodo do ambiente com móveis (a enfermaria: o hospital de mais de um andar)
@@ -174,21 +205,27 @@ final class IrNaDecoracao {
 			for (NoPredio n : predios(rodovias, px, pz, busca, alvo)) {
 				Predio p = n.predio();
 				Volume v = rodovias.volume(p, n.planta().explosoes());
-				List<Interiores.Movel> moveis = Mobiliar.doPredio(rodovias, n.planta(), p);
+				Interiores.Mobiliado mobiliado = Mobiliar.mobiliadoDoPredio(rodovias, n.planta(), p);
+				List<Interiores.Movel> moveis = mobiliado.moveis();
 				Comodos.Comodo melhor = null;
 				int mais = 0;
 				List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
-				Ambiente[] ambientes = Interiores.ambientes(p, comodos);
+				if (cena && mobiliado.cena() == null) {
+					continue;
+				}
 				for (int k = 0; k < comodos.size(); k++) {
 					Comodos.Comodo c = comodos.get(k);
-					if (ambientes[k] != alvo) {
+					if (cena ? k != mobiliado.comodoDaCena() : k >= mobiliado.ambientes().size() || mobiliado.ambientes().get(k) != alvo) {
 						continue;
 					}
 					int n2 = 0;
+					boolean temOFoco = foco == null;
 					for (Interiores.Movel m : moveis) {
-						n2 += m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0()) ? 1 : 0;
+						boolean aqui = m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0());
+						n2 += aqui ? 1 : 0;
+						temOFoco |= aqui && m.mobilia() == foco;
 					}
-					if (n2 > mais) {
+					if (temOFoco && n2 > mais) {
 						mais = n2;
 						melhor = c;
 					}
@@ -199,15 +236,17 @@ final class IrNaDecoracao {
 				if (achados++ < indice) {
 					continue;
 				}
-				return camera(ctx, jogador, p, melhor, moveis, alvo, indice);
+				return camera(ctx, jogador, p, melhor, mobiliado, cena ? Ambiente.ESCRITORIO : alvo, cena ? "sala_saqueada" : null, indice, foco);
 			}
 		}
-		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + alvo + " mobiliado a até 8000 blocos"));
+		ctx.getSource().sendFailure(Component.literal("[dd] só há " + achados + " prédios com " + (cena ? "a sala saqueada" : alvo)
+				+ (foco == null ? "" : " e " + foco.id()) + " mobiliado a até 8000 blocos"));
 		return 0;
 	}
 
-	private static int camera(CommandContext<CommandSourceStack> ctx, ServerPlayer jogador, Predio p, Comodos.Comodo c, List<Interiores.Movel> moveis,
-			Ambiente alvo, int indice) {
+	private static int camera(CommandContext<CommandSourceStack> ctx, ServerPlayer jogador, Predio p, Comodos.Comodo c, Interiores.Mobiliado mobiliado,
+			Ambiente alvo, String rotulo, int indice, Mobilia foco) {
+		List<Interiores.Movel> moveis = mobiliado.moveis();
 		double mx = 0;
 		double mz = 0;
 		for (int i : c.celulas) {
@@ -220,8 +259,20 @@ final class IrNaDecoracao {
 		Map<Mobilia, Integer> conta = new TreeMap<>();
 		for (Interiores.Movel m : moveis) {
 			if (m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0())) {
-				ocupadas.add(BlockPos.asLong(m.x(), m.y(), m.z()));
+				if (!m.mobilia().naParede()) {
+					ocupadas.add(BlockPos.asLong(m.x(), m.y(), m.z()));
+				}
 				conta.merge(m.mobilia(), 1, Integer::sum);
+			}
+		}
+		// os emprestados da parte 2 no cômodo (a luminária, o varal, a mala) e os do chão também ocupam a célula
+		Map<String, Integer> emprestados = new TreeMap<>();
+		for (Interiores.Emprestado e : mobiliado.emprestados()) {
+			if (e.y() == p.piso() + c.y && c.contem(e.x() - p.x0(), e.z() - p.z0())) {
+				emprestados.merge(e.qual().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+				if (e.acima() == 0) {
+					ocupadas.add(BlockPos.asLong(e.x(), e.y(), e.z()));
+				}
 			}
 		}
 		int melhor = c.celulas[0];
@@ -243,11 +294,51 @@ final class IrNaDecoracao {
 		boolean aoAr = alvo == Ambiente.PRACA;
 		double cy = p.piso() + c.y + (aoAr ? 6 : 0.1);
 		float pitch = aoAr ? 40 : 12;
+		String deQuem = "";
+		if (foco != null) {
+			// DE PERTO (a revisão da 2D): a câmera a até 3 células da frente do primeiro MOVEL do cômodo (sem móvel que feche a célula dela),
+			// ou de um lado, ou de trás; olhando para ele, na altura dele (o de parede no bloco de cima do piso)
+			for (Interiores.Movel m : moveis) {
+				if (m.mobilia() != foco || m.y() != p.piso() + c.y || !c.contem(m.x() - p.x0(), m.z() - p.z0())) {
+					continue;
+				}
+				int ix = m.x() - p.x0();
+				int iz = m.z() - p.z0();
+				int melhorD = 0;
+				int melhorR = m.rumo();
+				for (int r : new int[] {m.rumo() & 3, (m.rumo() + 1) & 3, (m.rumo() + 3) & 3, (m.rumo() + 2) & 3}) {
+					int d = 0;
+					for (int k = 1; k <= 3 && c.contem(ix + k * Comodos.DX[r], iz + k * Comodos.DZ[r]); k++) {
+						d = k;
+					}
+					while (d > 0 && ocupadas.contains(BlockPos.asLong(m.x() + d * Comodos.DX[r], m.y(), m.z() + d * Comodos.DZ[r]))) {
+						d--;
+					}
+					if (d > melhorD) {
+						melhorD = d;
+						melhorR = r;
+					}
+					if (d >= 2) {
+						break;
+					}
+				}
+				if (melhorD > 0) {
+					cx = m.x() + 0.5 + melhorD * Comodos.DX[melhorR];
+					cz = m.z() + 0.5 + melhorD * Comodos.DZ[melhorR];
+					yaw = (float) Math.toDegrees(Math.atan2(-(m.x() + 0.5 - cx), m.z() + 0.5 - cz));
+					double altura = m.mobilia().naParede() ? 1.5 : 0.45;
+					pitch = (float) Math.toDegrees(Math.atan2(0.1 + 1.62 - altura, melhorD));
+					deQuem = String.format(Locale.ROOT, "; de perto: %s em (%d, %d, %d), a %d", foco.id(), m.x(), m.y(), m.z(), melhorD);
+				}
+				break;
+			}
+		}
 		jogador.getAbilities().flying = true;
 		jogador.onUpdateAbilities();
 		jogador.teleportTo(jogador.serverLevel(), cx, cy, cz, yaw, pitch);
-		String texto = String.format(Locale.ROOT, "[dd] decoracao %s %d: %s em (%d, %d) a (%d, %d), andar y %d, estado %.2f, cômodo de %d células: %s",
-				alvo.name().toLowerCase(Locale.ROOT), indice, p.tipo(), p.x0(), p.z0(), p.x1(), p.z1(), c.y, p.estado(), c.tamanho(), conta);
+		String texto = String.format(Locale.ROOT, "[dd] decoracao %s %d: %s em (%d, %d) a (%d, %d), andar y %d, estado %.2f, cômodo de %d células: %s%s%s",
+				rotulo != null ? rotulo : alvo.name().toLowerCase(Locale.ROOT), indice, p.tipo(), p.x0(), p.z0(), p.x1(), p.z1(), c.y, p.estado(),
+				c.tamanho(), conta, emprestados.isEmpty() ? "" : "; emprestados " + emprestados, deQuem);
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
@@ -260,19 +351,29 @@ final class IrNaDecoracao {
 		String nome = StringArgumentType.getString(ctx, "nome");
 		Map<String, Map<String, Integer>> porAmbiente = new TreeMap<>();
 		Map<String, Integer> predios = new TreeMap<>();
+		Map<String, Integer> cenas = new TreeMap<>();
 		for (NoPredio n : predios(rodovias, jogador.getBlockX(), jogador.getBlockZ(), raio, null)) {
 			Predio p = n.predio();
 			predios.merge(p.tipo().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
 			Volume v = rodovias.volume(p, n.planta().explosoes());
-			List<Interiores.Movel> moveis = Mobiliar.doPredio(rodovias, n.planta(), p);
+			Interiores.Mobiliado mobiliado = Mobiliar.mobiliadoDoPredio(rodovias, n.planta(), p);
 			List<Comodos.Comodo> comodos = Interiores.comodos(p, v);
-			Ambiente[] ambientes = Interiores.ambientes(p, comodos);
-			for (int k = 0; k < comodos.size(); k++) {
+			if (mobiliado.cena() != null) {
+				cenas.merge(mobiliado.cena().name().toLowerCase(Locale.ROOT), 1, Integer::sum);
+			}
+			for (int k = 0; k < comodos.size() && k < mobiliado.ambientes().size(); k++) {
 				Comodos.Comodo c = comodos.get(k);
-				String a = ambientes[k].name().toLowerCase(Locale.ROOT);
-				for (Interiores.Movel m : moveis) {
+				String a = mobiliado.ambientes().get(k).name().toLowerCase(Locale.ROOT);
+				for (Interiores.Movel m : mobiliado.moveis()) {
 					if (m.y() == p.piso() + c.y && c.contem(m.x() - p.x0(), m.z() - p.z0())) {
 						porAmbiente.computeIfAbsent(a, chave -> new TreeMap<>()).merge(m.mobilia().id(), 1, Integer::sum);
+					}
+				}
+				// os emprestados da parte 2 (17/10/2026), com o prefixo do mod de onde vêm
+				for (Interiores.Emprestado e : mobiliado.emprestados()) {
+					if (e.y() == p.piso() + c.y && c.contem(e.x() - p.x0(), e.z() - p.z0())) {
+						porAmbiente.computeIfAbsent(a, chave -> new TreeMap<>()).merge("emprestado:" + e.qual().name().toLowerCase(Locale.ROOT), 1,
+								Integer::sum);
 					}
 				}
 			}
@@ -282,6 +383,7 @@ final class IrNaDecoracao {
 		json.put("raio", raio);
 		json.put("predios", predios);
 		json.put("moveis", porAmbiente);
+		json.put("cenas", cenas);
 		try {
 			Path pasta = ctx.getSource().getServer().getServerDirectory().toPath().resolve("saida").resolve(nome);
 			Files.createDirectories(pasta);
@@ -293,7 +395,7 @@ final class IrNaDecoracao {
 		}
 		Map<String, Integer> resumo = new TreeMap<>();
 		porAmbiente.forEach((a, m) -> resumo.put(a, m.values().stream().mapToInt(Integer::intValue).sum()));
-		String texto = "[dd] decoracao contar " + raio + ": prédios " + predios + "; móveis por ambiente " + resumo;
+		String texto = "[dd] decoracao contar " + raio + ": prédios " + predios + "; móveis por ambiente " + resumo + "; cenas " + cenas;
 		DevilsDenDev.LOGGER.info(texto);
 		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
 		return 1;
@@ -337,6 +439,85 @@ final class IrNaDecoracao {
 		}
 		jogador.teleportTo(level, x0 + 25, y + 12, z0 - 10, 0, 45);
 		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine: " + todos.length + " móveis nos 3 estados"), false);
+		return 1;
+	}
+
+	/**
+	 * A VITRINE DA PARTE 2 (17/10/2026), de perto: os 10 móveis novos nos três estados (os de parede no bloco de cima do piso, encostados num
+	 * bloco de concreto atrás, como no mundo), as variantes desenhadas (cada uma inteira) e os emprestados (a luminária do metrô inteira e
+	 * pendurada debaixo de uma laje e caída no chão; o varal entre dois blocos; a mala deitada, de pé e aberta), em fileiras de 2 em 2.
+	 */
+	private static int vitrineDaParte2(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		ServerLevel level = jogador.serverLevel();
+		int x0 = jogador.getBlockX() - 10;
+		int y = jogador.getBlockY();
+		int z0 = jogador.getBlockZ() + 4;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		// o chão e o ar: 22 x 16 blocos
+		for (int x = x0 - 1; x <= x0 + 21; x++) {
+			for (int z = z0 - 1; z <= z0 + 15; z++) {
+				level.setBlock(pos.set(x, y - 1, z), Blocks.GRAY_CONCRETE.defaultBlockState(), 2);
+				for (int dy = 0; dy < 4; dy++) {
+					level.setBlock(pos.set(x, y + dy, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+			}
+		}
+		// os novos (a fileira de cada estado; o de parede no bloco de cima, com a parede atrás: o bloco ao sul, para o rumo norte)
+		Mobilia[] novos = {Mobilia.CADEIRA_DE_DIRETOR, Mobilia.CADEIRA_FIXA, Mobilia.ARQUIVO_REVIRADO, Mobilia.PAPEIS_ESPALHADOS,
+				Mobilia.RELOGIO_DE_PAREDE, Mobilia.EXTINTOR, Mobilia.ESPELHO_DE_BANHEIRO, Mobilia.BOTIJAO_DE_GAS, Mobilia.CADEIRA_EM_LONGARINA,
+				Mobilia.LIVROS_CAIDOS};
+		for (int i = 0; i < novos.length; i++) {
+			for (int e = 0; e < 3; e++) {
+				int x = x0 + i * 2;
+				int z = z0 + e * 2;
+				Mobilia.Estado estado = Mobilia.Estado.values()[e];
+				BlockState s = BlocosDaDecoracao.bloco(novos[i]).estado(0, estado);
+				if (novos[i].naParede()) {
+					level.setBlock(pos.set(x, y + 1, z + 1), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+					level.setBlock(pos.set(x, y + 1, z), s, 2);
+				} else {
+					level.setBlock(pos.set(x, y, z), s, 2);
+				}
+			}
+		}
+		// as variantes (cada uma inteira, na fileira do móvel)
+		int linha = 0;
+		for (Mobilia m : Mobilia.values()) {
+			if (m.variantes() <= 1) {
+				continue;
+			}
+			for (int v = 0; v < m.variantes(); v++) {
+				level.setBlock(pos.set(x0 + v * 2, y, z0 + 7 + linha * 2), BlocosDaDecoracao.bloco(m).estado(0, Mobilia.Estado.INTEIRO, v), 2);
+			}
+			linha++;
+		}
+		// os emprestados: a luminária (inteira e pendurada debaixo da laje; caída), o varal entre dois blocos, a mala nas três formas
+		int ze = z0 + 7;
+		int xe = x0 + 14;
+		for (int f = 0; f < 3; f++) {
+			BlockState luz = com.devilsden.ruinas.BlocosDoMetro.LUMINARIA_DE_TETO.defaultBlockState()
+					.setValue(com.devilsden.ruinas.bloco.LuminariaDeTeto.ESTADO, com.devilsden.ruinas.bloco.LuminariaDeTeto.Estado.values()[f]);
+			if (f < 2) {
+				level.setBlock(pos.set(xe + f * 2, y + 3, ze), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
+				level.setBlock(pos.set(xe + f * 2, y + 2, ze), luz, 2);
+			} else {
+				level.setBlock(pos.set(xe + f * 2, y, ze), luz, 2);
+			}
+		}
+		level.setBlock(pos.set(xe - 1, y + 1, ze + 3), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+		level.setBlock(pos.set(xe + 3, y + 1, ze + 3), Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+		for (int k = 0; k < 3; k++) {
+			level.setBlock(pos.set(xe + k, y + 1, ze + 3), com.devilsden.ruinas.BlocosMilitares.VARAL.defaultBlockState(), 2);
+		}
+		for (int f = 0; f < 3; f++) {
+			level.setBlock(pos.set(xe + f * 2, y, ze + 6), com.devilsden.carros.BlocosCarros.MALA.estado(f, f, 0), 2);
+		}
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(level, x0 + 10.5, y + 6, z0 - 5, 0, 38);
+		ctx.getSource().sendSuccess(() -> Component.literal("[dd] decoracao vitrine parte2: " + novos.length
+				+ " móveis novos nos 3 estados, as variantes e os emprestados"), false);
 		return 1;
 	}
 

@@ -1,0 +1,163 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza"
+      }
+    ],
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza",
+        "y": 90
+      }
+    ],
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza",
+        "y": 180
+      }
+    ],
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza",
+        "y": 270
+      }
+    ],
+    "estado=gasto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_gasto"
+      }
+    ],
+    "estado=gasto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_gasto",
+        "y": 90
+      }
+    ],
+    "estado=gasto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_gasto",
+        "y": 180
+      }
+    ],
+    "estado=gasto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_gasto",
+        "y": 270
+      }
+    ],
+    "estado=tombado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_tombado"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_tombado"
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_tombado"
+      }
+    ],
+    "estado=tombado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_tombado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_tombado",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_tombado",
+        "y": 90
+      }
+    ],
+    "estado=tombado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_tombado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_tombado",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_tombado",
+        "y": 180
+      }
+    ],
+    "estado=tombado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_tombado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_verde_tombado",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/botijao_de_gas_aco_cinza_tombado",
+        "y": 270
+      }
+    ]
+  }
+}

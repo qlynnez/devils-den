@@ -1,0 +1,6 @@
+{
+  "parent": "devilsden_decoracao:block/botijao_de_gas_tombado",
+  "textures": {
+    "aco_azul": "devilsden_decoracao:block/aco_cinza_gasto"
+  }
+}

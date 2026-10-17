@@ -55,6 +55,84 @@ class BlocosDaDecoracaoTest {
 	}
 
 	/**
+	 * As VARIANTES desenhadas (a parte 2, 17/10/2026; o BlocoMovelComVariante): o blockstate tem a chave "variante" de 0 a 5 em cada estado
+	 * e cada facing, e cada variante que o móvel tem (Mobilia.variantes) tem o modelo inteiro e o gasto (e o tombado, se tomba).
+	 */
+	@Test
+	void asVariantesTemOsModelos() throws IOException {
+		int comVariante = 0;
+		for (Mobilia m : Mobilia.values()) {
+			if (m.variantes() <= 1) {
+				continue;
+			}
+			comVariante++;
+			String estados = Files.readString(ASSETS.resolve("blockstates/" + m.id() + ".json"), StandardCharsets.UTF_8);
+			for (int v = 0; v <= com.devilsden.decoracao.bloco.BlocoMovelComVariante.MAXIMO; v++) {
+				assertTrue(estados.contains(",variante=" + v + "\""), m + ": falta a variante " + v + " no blockstate");
+			}
+			for (int v = 1; v < m.variantes(); v++) {
+				String nome = m.id() + "_v" + v;
+				assertTrue(Files.exists(ASSETS.resolve("models/block/" + nome + ".json")), m + ": sem o modelo da variante " + v);
+				assertTrue(Files.exists(ASSETS.resolve("models/block/" + nome + "_gasto.json")), m + ": sem o gasto da variante " + v);
+				assertTrue(!m.tomba || Files.exists(ASSETS.resolve("models/block/" + nome + "_tombado.json")), m + ": sem o tombado da variante " + v);
+				assertTrue(estados.contains("block/" + nome + "\""), m + ": o blockstate não usa a variante " + v);
+			}
+		}
+		assertTrue(comVariante == 4, "a parte 2 tem 4 móveis com variante (a mesa, a giratória, o balcão, a mesa de bar): " + comVariante);
+	}
+
+	/**
+	 * O que PASSA DO BLOCO (a parte 2: o extintor, o espelho e o varal não vão em cima): todo móvel cujo modelo, em qualquer variante ou
+	 * desenho do blockstate, passa de 16 px é Mobilia.passaDoBloco; e os de parede cabem no bloco deles (de 0 a 16).
+	 */
+	@Test
+	void oQuePassaDoBlocoEstaNaLista() throws IOException {
+		java.util.regex.Pattern modelo = java.util.regex.Pattern.compile("\"devilsden_decoracao:block/([a-z0-9_]+)\"");
+		for (Mobilia m : Mobilia.values()) {
+			String estados = Files.readString(ASSETS.resolve("blockstates/" + m.id() + ".json"), StandardCharsets.UTF_8);
+			java.util.regex.Matcher k = modelo.matcher(estados);
+			double topo = 0;
+			double base = 99;
+			while (k.find()) {
+				double[] t = alturas(k.group(1));
+				topo = Math.max(topo, t[1]);
+				base = Math.min(base, t[0]);
+			}
+			if (topo > 16.0001) {
+				assertTrue(m.passaDoBloco(), m + ": o modelo vai a " + topo + " px e o Mobilia.passaDoBloco não sabe");
+			}
+			if (m.naParede()) {
+				assertTrue(base >= 0 && topo <= 16, m + ": o de parede sai do bloco dele (" + base + " a " + topo + ")");
+			}
+		}
+	}
+
+	/** O menor "from" e o maior "to" em y do modelo (seguindo o pai, quando o modelo só troca as texturas). */
+	private static double[] alturas(String nome) throws IOException {
+		String json = Files.readString(ASSETS.resolve("models/block/" + nome + ".json"), StandardCharsets.UTF_8);
+		java.util.regex.Matcher de = java.util.regex.Pattern.compile("\"from\":\\s*\\[\\s*[-0-9.]+,\\s*([-0-9.]+),").matcher(json);
+		java.util.regex.Matcher ate = java.util.regex.Pattern.compile("\"to\":\\s*\\[\\s*[-0-9.]+,\\s*([-0-9.]+),").matcher(json);
+		double base = 99;
+		double topo = -99;
+		boolean achou = false;
+		while (de.find()) {
+			base = Math.min(base, Double.parseDouble(de.group(1)));
+			achou = true;
+		}
+		while (ate.find()) {
+			topo = Math.max(topo, Double.parseDouble(ate.group(1)));
+		}
+		if (!achou) {
+			java.util.regex.Matcher pai = java.util.regex.Pattern.compile("\"parent\":\\s*\"devilsden_decoracao:block/([a-z0-9_]+)\"").matcher(json);
+			if (pai.find()) {
+				return alturas(pai.group(1));
+			}
+			return new double[] {0, 0};
+		}
+		return new double[] {base, topo};
+	}
+
+	/**
 	 * O FORMATO acompanha o modelo (a 4ª leva, 16/10/2026: o guarda-roupa, a geladeira e o manequim seguravam só 1 bloco): o móvel cujo
 	 * modelo passa de 20 px tem a altura (a colisão) até 2 px do topo dele. Ficam de fora a bancada de ferramentas e a do espelho (o painel
 	 * e o espelho na parede, em cima do tampo) e os sem colisão (o quadro, a cortina).

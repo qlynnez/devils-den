@@ -57,7 +57,7 @@ import net.minecraft.world.level.block.state.properties.SlabType;
  * ⚠ Só nos chunks novos: o mundo que já existe não ganha móveis.
  */
 public final class Mobiliar implements Estrada.DepoisDasRuinas {
-	private static final Map<Long, List<Interiores.Movel>> GUARDADOS = new ConcurrentHashMap<>();
+	private static final Map<Long, Interiores.Mobiliado> GUARDADOS = new ConcurrentHashMap<>();
 	/** Os guardados (os baús que viram móveis) de cada prédio, e os móveis de cada obra da indústria (pelo canto e pelo y da colocada). */
 	private static final Map<Long, List<Guardados.Guardado>> BAUS = new ConcurrentHashMap<>();
 	private static final Map<Long, List<Interiores.Movel>> DA_INDUSTRIA = new ConcurrentHashMap<>();
@@ -106,15 +106,20 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/** Os móveis do prédio, feitos uma vez e guardados. */
 	public static List<Interiores.Movel> doPredio(Rodovias rodovias, Planta planta, Predio p) {
+		return mobiliadoDoPredio(rodovias, planta, p).moveis();
+	}
+
+	/** O prédio mobiliado (os móveis, os emprestados da parte 2, o ambiente final de cada cômodo e a cena), feito uma vez e guardado. */
+	public static Interiores.Mobiliado mobiliadoDoPredio(Rodovias rodovias, Planta planta, Predio p) {
 		if (GUARDADOS.size() > GUARDADOS_MAX) {
 			GUARDADOS.clear();
 		}
-		List<Interiores.Movel> guardado = GUARDADOS.get(p.semente());
+		Interiores.Mobiliado guardado = GUARDADOS.get(p.semente());
 		if (guardado != null) {
 			return guardado;
 		}
 		// o volume fora do computeIfAbsent (o Rodovias guarda os dele noutro mapa)
-		List<Interiores.Movel> novos = Interiores.de(p, rodovias.volume(p, planta.explosoes()));
+		Interiores.Mobiliado novos = Interiores.mobiliado(p, rodovias.volume(p, planta.explosoes()));
 		GUARDADOS.putIfAbsent(p.semente(), novos);
 		return novos;
 	}
@@ -143,9 +148,9 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 				if (Ambiente.doTipo(p.tipo()) == Ambiente.NENHUM) {
 					continue;
 				}
-				List<Interiores.Movel> moveis;
+				Interiores.Mobiliado mobiliado;
 				try {
-					moveis = doPredio(rodovias, planta, p);
+					mobiliado = mobiliadoDoPredio(rodovias, planta, p);
 				} catch (RuntimeException e) {
 					// um prédio que a conta não entende fica sem móveis; a geração do mundo não pode cair por causa da decoração
 					if (FALHAS.add(p.semente())) {
@@ -155,11 +160,17 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 					continue;
 				}
 				try {
-					for (Interiores.Movel m : moveis) {
+					for (Interiores.Movel m : mobiliado.moveis()) {
 						if (m.x() < x0 || m.x() > x0 + 15 || m.z() < z0 || m.z() > z0 + 15) {
 							continue;
 						}
 						fez |= por(level, pos, m, rodovias, veiculos, x0, z0);
+					}
+					// os emprestados da parte 2 (a luminária do metrô, o varal, a mala), depois dos móveis
+					for (Interiores.Emprestado e : mobiliado.emprestados()) {
+						if (e.x() >= x0 && e.x() <= x0 + 15 && e.z() >= z0 && e.z() <= z0 + 15) {
+							fez |= emprestar(level, pos, e, veiculosEm(rodovias, veiculos, e.x(), e.z()));
+						}
 					}
 				} catch (RuntimeException e) {
 					// a conta dos veículos (dos Carros) que falha deixa o chunk sem os móveis que faltam; o mundo não cai
@@ -463,12 +474,21 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	private static boolean por(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Rodovias rodovias,
 			Map<Long, Set<Long>> veiculos, int x0, int z0) {
+		if (m.mobilia().naParede()) {
+			return porNaParede(level, pos, m, veiculosEm(rodovias, veiculos, m.x(), m.z()), x0, z0);
+		}
 		int y = ondePor(level, pos, m.mobilia(), m.x(), m.y(), m.z(), veiculosEm(rodovias, veiculos, m.x(), m.z()));
 		if (y == Integer.MIN_VALUE) {
 			return false;
 		}
+		// o quadro (a 4ª leva) também confere a parede no bloco DELE (a parte 2, 17/10/2026): a receita olha a parede do piso, e em 35% dos
+		// quadros (739 de 2.094 na amostra do InterioresTest) o bloco de cima é a janela, o vidro ou o vão: o quadro ficava no ar, na frente dela.
+		// A conta já o tira (Interiores.parteDois, no Volume); aqui é a rede, só no chunk deste (a revisão da 2D)
+		if (m.mobilia().noBlocoDeCima() && !paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
+			return false;
+		}
 		BlocoMovel bloco = BlocosDaDecoracao.bloco(m.mobilia());
-		BlockState estado = bloco.estado(m.rumo(), m.estado());
+		BlockState estado = bloco.estado(m.rumo(), m.estado(), m.variante());
 		if (bloco instanceof BlocoMovelDuplo) {
 			// o móvel de dois blocos entra INTEIRO, as duas metades juntas, quando passa a cabeceira (os pés vêm com ela). Antes, cada metade
 			// conferia o ar da outra, e a segunda achava a primeira já posta: saía meia cama. O Interiores só deixa o duplo dentro de um
@@ -505,6 +525,76 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 			return Integer.MIN_VALUE;
 		}
 		return m.noBlocoDeCima() ? y + 1 : y;
+	}
+
+	/**
+	 * O DE PAREDE da parte 2 (o relógio, o extintor, o espelho: Mobilia.naParede), no bloco de cima do piso: só onde ele tem ar e nenhum
+	 * veículo, e a parede de trás (no rumo oposto ao da frente) tem a face firme virada para ele (nada pendurado no ar). O móvel do chão
+	 * embaixo, se houver, fica.
+	 */
+	private static boolean porNaParede(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Movel m, Set<Long> veiculos, int x0, int z0) {
+		int y = m.y() + 1;
+		pos.set(m.x(), y, m.z());
+		if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(m.x(), y, m.z())) || !level.getBlockState(pos).isAir()) {
+			return false;
+		}
+		if (!paredeAtras(level, pos, m.x(), y, m.z(), m.rumo(), x0, z0)) {
+			return false;
+		}
+		level.setBlock(pos.set(m.x(), y, m.z()), BlocosDaDecoracao.bloco(m.mobilia()).estado(m.rumo(), m.estado()), 2);
+		return true;
+	}
+
+	/**
+	 * A parede atrás do de parede (no rumo oposto ao da frente, no mesmo y) tem a face firme virada para ele (nada pendurado no ar). Só
+	 * olha o mundo DENTRO do chunk (x0, z0): a parede no chunk vizinho pode ainda não existir (o prédio dele é posto quando ele for decorado),
+	 * e o de parede sairia ou não pela ordem dos chunks (a revisão da 2D, 17/10/2026; o mesmo jeito do duplo, que nunca lê o vizinho). Lá,
+	 * vale a conta: o Interiores só deixa o de parede e o quadro com a parede de verdade atrás deles no Volume.
+	 */
+	private static boolean paredeAtras(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z, int rumo, int x0, int z0) {
+		Direction frente = BlocoMovel.direcao(rumo);
+		int px = x - frente.getStepX();
+		int pz = z - frente.getStepZ();
+		if (px < x0 || px > x0 + 15 || pz < z0 || pz > z0 + 15) {
+			return true;
+		}
+		pos.set(px, y, pz);
+		return !level.isOutsideBuildHeight(pos) && level.getBlockState(pos).isFaceSturdy(level, pos, frente);
+	}
+
+	/**
+	 * O EMPRESTADO da parte 2 (o bloco das Ruínas ou dos Carros, como ele é): a luminária do metrô no bloco debaixo do teto (só onde ele tem
+	 * ar e o de cima tem a face de baixo firme: o teto) ou caída no chão; o varal no bloco de cima do piso (só no ar); a mala no chão (o lugar
+	 * do cabe). Fora dos veículos.
+	 */
+	private static boolean emprestar(WorldGenLevel level, BlockPos.MutableBlockPos pos, Interiores.Emprestado e, Set<Long> veiculos) {
+		int y = e.y() + e.acima();
+		BlockState estado = switch (e.qual()) {
+			case LUMINARIA_DE_TETO -> com.devilsden.ruinas.BlocosDoMetro.LUMINARIA_DE_TETO.defaultBlockState()
+					.setValue(com.devilsden.ruinas.bloco.LuminariaDeTeto.EIXO, (e.rumo() & 1) == 1 ? Direction.Axis.X : Direction.Axis.Z)
+					.setValue(com.devilsden.ruinas.bloco.LuminariaDeTeto.ESTADO, com.devilsden.ruinas.bloco.LuminariaDeTeto.Estado.values()[Math.min(2, e.forma())]);
+			case VARAL -> com.devilsden.ruinas.BlocosMilitares.VARAL.defaultBlockState()
+					.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, BlocoMovel.direcao(e.rumo()));
+			case MALA -> com.devilsden.carros.BlocosCarros.MALA.estado(e.forma() % 3, e.forma() / 3, e.rumo());
+		};
+		if (e.acima() == 0) {
+			if (!cabe(level, pos, e.x(), y, e.z(), veiculos)) {
+				return false;
+			}
+		} else {
+			pos.set(e.x(), y, e.z());
+			if (level.isOutsideBuildHeight(pos) || veiculos.contains(BlockPos.asLong(e.x(), y, e.z())) || !level.getBlockState(pos).isAir()) {
+				return false;
+			}
+			if (e.qual() == Interiores.Emprestimo.LUMINARIA_DE_TETO) {
+				pos.set(e.x(), y + 1, e.z());
+				if (level.isOutsideBuildHeight(pos) || !level.getBlockState(pos).isFaceSturdy(level, pos, Direction.DOWN)) {
+					return false;
+				}
+			}
+		}
+		level.setBlock(pos.set(e.x(), y, e.z()), estado, 2);
+		return true;
 	}
 
 	/** O bloco de cima tem ar (e está dentro da altura do mundo). */
