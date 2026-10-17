@@ -11,8 +11,10 @@ import com.devilsden.ruinas.bloco.ParaChoque;
 import com.devilsden.ruinas.bloco.PecaDoPoste;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.Trilho;
+import com.devilsden.ruinas.bloco.VidroQuebravel;
 import com.devilsden.ruinas.cidade.PlantaDaMetropole;
 import com.devilsden.ruinas.cidade.PlantaDoMetro;
+import com.devilsden.ruinas.cidade.VidroNaConstrucao;
 import com.devilsden.ruinas.estrada.PlanoDoMetro.Coluna;
 import com.devilsden.ruinas.estrada.PlanoDoMetro.Faixa;
 import com.devilsden.ruinas.estrada.PlanoDoMetro.Plano;
@@ -99,8 +101,10 @@ public final class ObrasDoMetro {
 				continue;
 			}
 			BlockState b = bloco(f);
+			boolean vidro = f.material() == PlanoDoMetro.Material.VIDRO_SUJO || f.material() == PlanoDoMetro.Material.VIDRO_QUEBRADO;
 			for (int y = f.y0(); y <= f.y1(); y++) {
-				level.setBlock(pos.set(x, y, z), b, 2);
+				// o vidro (a frente 2G, 17/10/2026): a vidraça com o estágio e o ponto pelo dado da posição, bloco a bloco
+				level.setBlock(pos.set(x, y, z), vidro ? vidraca(f, x, y, z) : b, 2);
 			}
 		}
 	}
@@ -151,12 +155,19 @@ public final class ObrasDoMetro {
 			};
 			case PLACA -> BlocosDoMetro.PLACA_DO_METRO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, direcao(v & 3));
 			case GRADE -> painel(BlocosRuinas.GRADE_ENFERRUJADA, v);
-			case VIDRO_SUJO -> painel(BlocosRuinas.VIDRO_SUJO, v);
-			case VIDRO_QUEBRADO -> painel(BlocosRuinas.VIDRO_QUEBRADO, v);
+			// a vidraça de partida (a frente 2G, 17/10/2026): na coluna, o estágio e o ponto vêm da posição (vidraca)
+			case VIDRO_SUJO, VIDRO_QUEBRADO -> BlocosRuinas.vidraca(new VidroNaConstrucao.Vidro(false, v == 0,
+					f.material() == PlanoDoMetro.Material.VIDRO_QUEBRADO ? VidroQuebravel.Estagio.TRINCADO : VidroQuebravel.Estagio.INTEIRO,
+					VidroNaConstrucao.MEIO));
 			case ENTULHO -> BlocosRuinas.ENTULHO.defaultBlockState();
 			case VERGALHAO -> eixo(BlocosRuinas.VERGALHAO, v);
 			case CHAPA -> BlocosRuinas.CHAPA_ENFERRUJADA.defaultBlockState();
 		};
+	}
+
+	/** A vidraça do metrô (a frente 2G, 17/10/2026): a faixa de vidro, bloco a bloco, pelo dado da posição; a variante é o eixo (0 ao longo de x). */
+	static BlockState vidraca(Faixa f, int x, int y, int z) {
+		return BlocosRuinas.vidraca(VidroNaConstrucao.daPosicao(f.material() == PlanoDoMetro.Material.VIDRO_QUEBRADO, f.v() == 0, x, y, z, 0x3E7_20L));
 	}
 
 	private static BlockState laje(Block bloco, int v) {

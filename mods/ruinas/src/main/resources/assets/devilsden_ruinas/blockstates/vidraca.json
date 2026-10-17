@@ -1,0 +1,319 @@
+{
+  "variants": {
+    "axis=x,estagio=inteiro,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=inteiro,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro"
+    },
+    "axis=z,estagio=inteiro,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_inteiro",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_0"
+    },
+    "axis=z,estagio=trincado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_0",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_1"
+    },
+    "axis=z,estagio=trincado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_1",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_2"
+    },
+    "axis=z,estagio=trincado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_2",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_3"
+    },
+    "axis=z,estagio=trincado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_3",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_4"
+    },
+    "axis=z,estagio=trincado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_4",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_5"
+    },
+    "axis=z,estagio=trincado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_5",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_6"
+    },
+    "axis=z,estagio=trincado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_6",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_7"
+    },
+    "axis=z,estagio=trincado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_7",
+      "y": 90
+    },
+    "axis=x,estagio=trincado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_8"
+    },
+    "axis=z,estagio=trincado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_trincado_8",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_furado_0"
+    },
+    "axis=z,estagio=furado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_furado_0",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_furado_1"
+    },
+    "axis=z,estagio=furado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_furado_1",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_furado_2"
+    },
+    "axis=z,estagio=furado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_furado_2",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_furado_3"
+    },
+    "axis=z,estagio=furado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_furado_3",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_furado_4"
+    },
+    "axis=z,estagio=furado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_furado_4",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_furado_5"
+    },
+    "axis=z,estagio=furado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_furado_5",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_furado_6"
+    },
+    "axis=z,estagio=furado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_furado_6",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_furado_7"
+    },
+    "axis=z,estagio=furado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_furado_7",
+      "y": 90
+    },
+    "axis=x,estagio=furado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_furado_8"
+    },
+    "axis=z,estagio=furado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_furado_8",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_metade_0"
+    },
+    "axis=z,estagio=metade,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_metade_0",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_metade_1"
+    },
+    "axis=z,estagio=metade,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_metade_1",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_metade_2"
+    },
+    "axis=z,estagio=metade,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_metade_2",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_metade_3"
+    },
+    "axis=z,estagio=metade,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_metade_3",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_metade_4"
+    },
+    "axis=z,estagio=metade,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_metade_4",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_metade_5"
+    },
+    "axis=z,estagio=metade,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_metade_5",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_metade_6"
+    },
+    "axis=z,estagio=metade,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_metade_6",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_metade_7"
+    },
+    "axis=z,estagio=metade,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_metade_7",
+      "y": 90
+    },
+    "axis=x,estagio=metade,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_metade_8"
+    },
+    "axis=z,estagio=metade,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_metade_8",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0"
+    },
+    "axis=z,estagio=estilhacado,ponto=0": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1"
+    },
+    "axis=z,estagio=estilhacado,ponto=1": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2"
+    },
+    "axis=z,estagio=estilhacado,ponto=2": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0"
+    },
+    "axis=z,estagio=estilhacado,ponto=3": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1"
+    },
+    "axis=z,estagio=estilhacado,ponto=4": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2"
+    },
+    "axis=z,estagio=estilhacado,ponto=5": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0"
+    },
+    "axis=z,estagio=estilhacado,ponto=6": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_0",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1"
+    },
+    "axis=z,estagio=estilhacado,ponto=7": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_1",
+      "y": 90
+    },
+    "axis=x,estagio=estilhacado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2"
+    },
+    "axis=z,estagio=estilhacado,ponto=8": {
+      "model": "devilsden_ruinas:block/vidraca_estilhacado_2",
+      "y": 90
+    }
+  }
+}

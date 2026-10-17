@@ -16,6 +16,7 @@ import com.devilsden.ruinas.bloco.Placa;
 import com.devilsden.ruinas.bloco.PosteCaido;
 import com.devilsden.ruinas.bloco.PosteTorto;
 import com.devilsden.ruinas.bloco.Semaforo;
+import com.devilsden.ruinas.cidade.VidroNaConstrucao;
 import com.devilsden.ruinas.estrada.Sinalizacao.Bloco;
 import com.devilsden.ruinas.estrada.Sinalizacao.Coisa;
 import com.devilsden.ruinas.estrada.Sinalizacao.Objeto;
@@ -30,7 +31,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -251,8 +251,9 @@ public final class Mobiliario {
 			case BICICLETARIO -> BlocosRuinas.BICICLETARIO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(Bicicletario.ESTADO, Bicicletario.Estado.values()[Sinalizacao.formaDoBicicletario(b.estado())])
 					.setValue(Bicicletario.FERRUGEM, Sinalizacao.ferrugemDoBicicletario(b.estado()));
-			case VIDRO_SUJO, VIDRO_QUEBRADO -> painel(b.coisa() == Coisa.VIDRO_SUJO ? BlocosRuinas.VIDRO_SUJO : BlocosRuinas.VIDRO_QUEBRADO,
-					eixo(b.rumo()) == Direction.Axis.X);
+			// o vidro do abrigo (a frente 2G, 17/10/2026): a vidraça; o temperado quebrado craquela ou desaba em cacos, pelo dado da posição
+			case VIDRO_SUJO, VIDRO_QUEBRADO -> BlocosRuinas.vidraca(VidroNaConstrucao.doAbrigo(b.coisa() == Coisa.VIDRO_QUEBRADO,
+					eixo(b.rumo()) == Direction.Axis.X, b.x(), b.y(), b.z()));
 			// o bloqueio policial (M4A3): o cone e o cavalete em pé ou caídos, a barreira de concreto
 			case CONE -> BlocosDaPolicia.CONE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, frente)
 					.setValue(PecaDeRua.CAIDO, b.estado() == 1);
@@ -269,12 +270,5 @@ public final class Mobiliario {
 	 */
 	private static Block placa(Coisa coisa) {
 		return BuiltInRegistries.BLOCK.get(DevilsDenRuinas.id(Sinalizacao.blocoDaPlaca(coisa)));
-	}
-
-	/** O vidro ligado ao longo do fundo do abrigo: em X, de leste a oeste; em Z, de norte a sul (como o Construcao.painel). */
-	private static BlockState painel(Block bloco, boolean emX) {
-		BlockState estado = bloco.defaultBlockState();
-		return emX ? estado.setValue(IronBarsBlock.EAST, true).setValue(IronBarsBlock.WEST, true)
-				: estado.setValue(IronBarsBlock.NORTH, true).setValue(IronBarsBlock.SOUTH, true);
 	}
 }

@@ -140,5 +140,7 @@
   "block.devilsden_ruinas.cruzeta": "Crossarm",
   "block.devilsden_ruinas.isolador_do_poste": "Pole Insulator",
   "block.devilsden_ruinas.viga_diagonal": "Diagonal Beam",
-  "block.devilsden_ruinas.ponta_da_torre": "Tower Peak"
+  "block.devilsden_ruinas.ponta_da_torre": "Tower Peak",
+  "block.devilsden_ruinas.vidraca": "Window Pane",
+  "block.devilsden_ruinas.vidraca_fume": "Tinted Window Pane"
 }

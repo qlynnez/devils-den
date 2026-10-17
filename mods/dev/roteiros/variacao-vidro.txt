@@ -1,0 +1,182 @@
+# A ATUALIZAÇÃO DE VARIAÇÃO, A FRENTE 2G: O VIDRO (17/10/2026; o pedido do dono de 16/10/2026, docs/design/01-capitulo-1-ambientacao.md, "A
+# atualização de variação", item 4: em vez de blocos inteiros, "gerar formas circulares/geométricas no ponto exato do impacto — com níveis de
+# quebra (um clique pode rachar pela metade, ou estourar de primeira com certa probabilidade)"; o resto é proposta do agente:
+# docs/arquitetura/19-o-vidro.md). MUNDO NOVO (teste_var_vidro, a semente 20261003): a vidraça só nasce em chunk novo; a foto só prova se o
+# log diz "[roteiro] criando o mundo" (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_var_vidro_b, _c.
+# Os dois lugares do roteiro do lixo (a vila (-1625, -5331) e a metrópole (-2720, -4573)): o "/dd vidro ir" procura a até 600 blocos de
+# quem manda e diz no log o estágio, o ponto, o material e o prédio de cada foto; o "contar" diz as frações.
+# O que olhar: nas fachadas, o vidro quebrado nas quatro formas (trincado, furado, metade, estilhaçado), o furo e as trincas em lugares
+# diferentes da placa (os 9 pontos), nunca a fachada toda igual; o inteiro limpo e, nos prédios gastos, uns trincados; a pele de vidro da
+# torre fumê quebrando em fumê (nunca o vidro claro no meio do escuro); o abrigo do ponto de ônibus só craquelado ou em cacos (o temperado
+# não fura nem parte ao meio); a placa de 2 px no meio do bloco, sem os braços do painel de antes, sem as bordas aparecendo entre duas
+# placas; o furo de um lado batendo com o do outro (a vista de dentro); na janela de 1 x 2 com um estilhaçado, os cacos da emenda (sem
+# caixilho no meio: o doc 19, "Os cacos na emenda"). O golpe: cada "/dd vidro golpe mira" é um clique na vidraça que a
+# câmera mira (o log diz o antes e o depois; o sorteio é pelo lugar: a mesma sequência em todo mundo novo). Nada flutuando, nada preto.
+mundo teste_var_vidro 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------- a vila: a casa e a loja
+comando dd ir -1625 -5331 90 0 90
+sincronizar 8000
+esperar 400
+comando dd vidro contar 300
+sincronizar 5000
+comando dd ir_predio casa 0 fora 12 3 10
+sincronizar 5000
+esperar 300
+foto var_vidro_casa_0
+comando dd ir_predio casa 1 quina 14 4 15
+sincronizar 5000
+esperar 300
+foto var_vidro_casa_1
+comando dd ir_predio loja 0 fora 12 3 10
+sincronizar 5000
+esperar 300
+foto var_vidro_loja
+# os cinco estágios de perto (o vidro comum, sujo), nas casas e nos sobrados da vila
+comando dd vidro ir inteiro 0 frente 2 -1 casa
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_inteiro
+comando dd vidro ir trincado 0 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_trincado_0
+comando dd vidro ir trincado 1 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_trincado_1
+comando dd vidro ir furado 0 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_furado_0
+comando dd vidro ir furado 1 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_furado_1
+comando dd vidro ir metade 0 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_metade_0
+comando dd vidro ir metade 1 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_metade_1
+comando dd vidro ir estilhacado 0 frente 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_estilhacado
+# a janela inteira da casa com um estilhaçado (os cacos da emenda, se a janela é de 1 x 2: o doc 19, "Os cacos na emenda")
+comando dd vidro ir estilhacado 1 frente 4 0 casa
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_estilhacado_janela
+# o furo visto de dentro (a face de trás espelhada: o furo bate com o de fora)
+comando dd vidro ir furado 0 tras 2 -1
+sincronizar 5000
+esperar 300
+foto var_vidro_comum_furado_0_de_dentro
+comando dd vidro ir furado 0 frente 6 0 loja
+sincronizar 5000
+esperar 300
+foto var_vidro_loja_furado
+# ------------------------------------------------------------------------------------------- o golpe (uma casa da vila)
+comando dd vidro ir inteiro 2 frente 2 -1 casa
+sincronizar 5000
+esperar 400
+foto var_vidro_golpe_0_antes
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_1
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_2
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_3
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_4
+# o golpe fora do meio (a revisão da 2G, 17/10/2026): a câmera do "vidro ir" mira sempre o meio da placa (o ponto 4); aqui ela gira 7 graus
+# para o lado e para cima, e o acerto cai a ~4 px do meio, na fileira de cima (o ponto 6 ou 8): a trinca e o furo saem no canto que a mira
+# pegou, não no meio (o pedido: "no ponto exato do impacto"). O log diz o acerto em px e o ponto de cada golpe.
+comando dd vidro ir inteiro 3 frente 2 -1 casa
+sincronizar 5000
+esperar 400
+comando tp @s ~ ~ ~ ~7 ~-7
+sincronizar 2000
+esperar 300
+foto var_vidro_golpe_fora_0_antes
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_fora_1
+comando dd vidro golpe mira
+sincronizar 2000
+esperar 400
+foto var_vidro_golpe_fora_2
+# ------------------------------------------------------------------------------------------- a metrópole: a torre com a pele de vidro e o abrigo
+comando dd ir -2720 -4573 120 0 90
+sincronizar 10000
+esperar 400
+comando dd vidro contar 400
+sincronizar 8000
+comando dd ir_predio torre 0 fora 40 20 15
+sincronizar 8000
+esperar 400
+foto var_vidro_torre_0
+comando dd ir_predio torre 1 quina 45 25 20
+sincronizar 8000
+esperar 400
+foto var_vidro_torre_1
+comando dd ir_predio edificio 0 fora 24 10 15
+sincronizar 8000
+esperar 400
+foto var_vidro_edificio
+# os cinco estágios de perto no fumê (a pele de vidro e a fita das torres)
+comando dd vidro ir inteiro 0 frente 2 -1 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_inteiro
+comando dd vidro ir trincado 0 frente 2 -1 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_trincado
+comando dd vidro ir furado 0 frente 2 -1 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_furado
+comando dd vidro ir metade 0 frente 2 -1 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_metade
+comando dd vidro ir estilhacado 0 frente 2 -1 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_estilhacado
+# a pele de vidro de mais longe: as formas misturadas na fachada (nunca toda igual)
+comando dd vidro ir metade 0 frente 9 2 fume
+sincronizar 5000
+esperar 300
+foto var_vidro_fume_fachada
+# o abrigo do ponto de ônibus (o temperado: craquelado ou em cacos)
+comando dd ir_rua ponto_metropole 0 frente 6 2
+sincronizar 5000
+esperar 300
+foto var_vidro_abrigo_0
+comando dd vidro ir trincado 0 frente 3 0 abrigo
+sincronizar 5000
+esperar 300
+foto var_vidro_abrigo_trincado
+comando dd vidro ir estilhacado 0 frente 3 0 abrigo
+sincronizar 5000
+esperar 300
+foto var_vidro_abrigo_estilhacado

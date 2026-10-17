@@ -69,6 +69,8 @@ public class DevilsDenDev implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaColeta.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoAterroSanitario.registrar(dispatcher));
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNaEnergia.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> IrNoVidro.registrar(dispatcher));
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, ambiente) -> ComandosVariedade.registrar(dispatcher));
 		// a chave do mundo de teste pedida pelo roteiro (M4A2h-e, 10/10/2026: o passo "chave", antes do "mundo"): ligada no LOAD do mundo
 		// principal, conferida no SERVER_STARTED
 		ServerWorldEvents.LOAD.register(ChaveDoRoteiro::aoCarregar);

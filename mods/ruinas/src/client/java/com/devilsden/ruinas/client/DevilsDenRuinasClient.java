@@ -21,7 +21,9 @@ public class DevilsDenRuinasClient implements ClientModInitializer {
 				BlocosRuinas.PECA_DA_CANCELA);
 		GuardaDoQuadro.iniciar();
 		BlockEntityRenderers.register(BlocosRuinas.TIPO_CANCELA, CancelaRenderer::new);
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), BlocosRuinas.VIDRO_QUEBRADO, BlocosRuinas.VIDRO_SUJO, BlocosRuinas.VIDRO_FUME);
+		// os vidros de antes e a vidraça que trinca no ponto do golpe (a frente 2G da atualização de variação, 17/10/2026)
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(), BlocosRuinas.VIDRO_QUEBRADO_DE_ANTES, BlocosRuinas.VIDRO_SUJO_DE_ANTES,
+				BlocosRuinas.VIDRO_FUME_DE_ANTES, BlocosRuinas.VIDRACA, BlocosRuinas.VIDRACA_FUME);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), BlocosRuinas.GRADE_ENFERRUJADA, BlocosRuinas.ALAMBRADO, BlocosRuinas.TOLDO_VERMELHO,
 				BlocosRuinas.TOLDO_VERDE, BlocosRuinas.TOLDO_AZUL, BlocosRuinas.BANDEIRA, BlocosRuinas.PLACA_PARE, BlocosRuinas.PLACA_PARE_ESCRITA,
 				BlocosRuinas.PLACA_PEDESTRE, BlocosRuinas.PLACA_ATENCAO, BlocosRuinas.PLACA_ONIBUS, BlocosRuinas.COBERTURA_DO_PONTO);

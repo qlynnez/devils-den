@@ -36,6 +36,8 @@ import com.devilsden.ruinas.bloco.TrilhoNaPassagem;
 import com.devilsden.ruinas.bloco.TrilhoSolto;
 import com.devilsden.ruinas.bloco.Vergalhao;
 import com.devilsden.ruinas.bloco.Viga;
+import com.devilsden.ruinas.bloco.VidroQuebravel;
+import com.devilsden.ruinas.cidade.VidroNaConstrucao;
 import com.devilsden.terra.BlocosTerra;
 
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -52,6 +54,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
@@ -87,6 +90,10 @@ import net.minecraft.world.level.material.MapColor;
  *
  * O BICICLETÁRIO das vilas (pedido do dono de 07/10/2026: "bicicletários (estruturas de ferro) nas cidades
  * menores"): o arco de ferro em U invertido, inteiro, torto ou caído, com a ferrugem de 1 a 3.
+ *
+ * A VIDRAÇA (a atualização de variação, a frente 2G, 17/10/2026; o pedido do dono, item 4): a placa de 2 px que trinca, fura, parte ao
+ * meio ou estilhaça no ponto do golpe, no vidro comum e no fumê. As janelas dos prédios, da indústria, do metrô e do ponto de ônibus saem
+ * nela; o VIDRO QUEBRADO, o VIDRO SUJO e o VIDRO FUMÊ de cima ficaram registrados como os DE ANTES (docs/arquitetura/19-o-vidro.md).
  */
 public final class BlocosRuinas {
 	public static final Block ASFALTO = registrar("asfalto", asfalto());
@@ -108,8 +115,11 @@ public final class BlocosRuinas {
 	public static final Block TIJOLO_QUEIMADO = registrar("tijolo_queimado", parede(MapColor.TERRACOTTA_BROWN));
 	public static final Block ENTULHO = registrar("entulho", new Block(propriedadesDoEntulho()));
 	public static final Block LAJE_DE_ENTULHO = registrar("laje_de_entulho", new SlabBlock(propriedadesDoEntulho()));
-	/** O vidro da janela, quebrado: um painel (como a vidraça do jogo) com furos. Não dá nada ao quebrar, só com toque de seda. */
-	public static final Block VIDRO_QUEBRADO = registrar("vidro_quebrado", new IronBarsBlock(BlockBehaviour.Properties.of()
+	/**
+	 * O vidro da janela, quebrado, DE ANTES (até a frente 2G da atualização de variação, 17/10/2026): um painel (como a vidraça do jogo) com
+	 * furos. Fica registrado (os saves de teste do dono não perdem bloco), fora da geração: as janelas saem na VIDRACA (o VidroQuebravel).
+	 */
+	public static final Block VIDRO_QUEBRADO_DE_ANTES = registrar("vidro_quebrado", new IronBarsBlock(BlockBehaviour.Properties.of()
 			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
 	public static final Block CALCADA = registrar("calcada", new Block(propriedadesDaCalcada()));
 	public static final Block LAJE_DE_CALCADA = registrar("laje_de_calcada", new SlabBlock(propriedadesDaCalcada()));
@@ -118,8 +128,8 @@ public final class BlocosRuinas {
 	public static final Block VERGALHAO = registrar("vergalhao", new Vergalhao(metal().strength(2.0F, 6.0F).noOcclusion()));
 	public static final Block CHAPA_ENFERRUJADA = registrar("chapa_enferrujada", new Block(metal().strength(3.0F, 6.0F)));
 	public static final Block GRADE_ENFERRUJADA = registrar("grade_enferrujada", new IronBarsBlock(metal().strength(4.0F, 6.0F).noOcclusion()));
-	/** O vidro que sobrou inteiro, sujo de poeira. Como o vidro do jogo: quebrado, só com toque de seda. */
-	public static final Block VIDRO_SUJO = registrar("vidro_sujo", new IronBarsBlock(BlockBehaviour.Properties.of()
+	/** O vidro que sobrou inteiro, sujo de poeira, DE ANTES (fora da geração desde a frente 2G, 17/10/2026: ver VIDRO_QUEBRADO_DE_ANTES). */
+	public static final Block VIDRO_SUJO_DE_ANTES = registrar("vidro_sujo", new IronBarsBlock(BlockBehaviour.Properties.of()
 			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
 	public static final Block TELHA = registrar("telha", new Block(propriedadesDaTelha()));
 	public static final Block ESCADA_DE_TELHA = registrar("escada_de_telha", new StairBlock(TELHA.defaultBlockState(), propriedadesDaTelha()));
@@ -154,9 +164,19 @@ public final class BlocosRuinas {
 			.requiresCorrectToolForDrops().strength(4.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
 	public static final Block ALAMBRADO = registrar("alambrado", new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
 			.requiresCorrectToolForDrops().strength(2.0F, 6.0F).sound(SoundType.CHAIN).noOcclusion()));
-	/** O vidro escuro dos prédios comerciais. Como o vidro do jogo: quebrado, só com toque de seda. */
-	public static final Block VIDRO_FUME = registrar("vidro_fume", new IronBarsBlock(BlockBehaviour.Properties.of()
+	/** O vidro escuro dos prédios comerciais, DE ANTES (fora da geração desde a frente 2G, 17/10/2026: ver VIDRO_QUEBRADO_DE_ANTES). */
+	public static final Block VIDRO_FUME_DE_ANTES = registrar("vidro_fume", new IronBarsBlock(BlockBehaviour.Properties.of()
 			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+	/**
+	 * A VIDRAÇA que trinca no ponto do golpe (a atualização de variação, a frente 2G, 17/10/2026; o pedido do dono, item 4): a placa de 2 px
+	 * com os cinco estágios e os 9 pontos (VidroQuebravel), no vidro comum, sujo (VIDRACA) e no fumê do comércio e das torres (VIDRACA_FUME).
+	 * As janelas de todo prédio, da indústria, do metrô e do ponto de ônibus saem nela (VidroNaConstrucao); nada cai, só o inteiro com toque de
+	 * seda.
+	 */
+	public static final Block VIDRACA = registrar("vidraca", new VidroQuebravel(BlockBehaviour.Properties.of()
+			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion(), false));
+	public static final Block VIDRACA_FUME = registrar("vidraca_fume", new VidroQuebravel(BlockBehaviour.Properties.of()
+			.instrument(NoteBlockInstrument.HAT).strength(0.3F).sound(SoundType.GLASS).noOcclusion(), true));
 	public static final Block QUADRA = registrar("quadra", new Block(propriedadesDoConcreto(MapColor.COLOR_CYAN)));
 	public static final Block QUADRA_COM_FAIXA = registrar("quadra_com_faixa", new AsfaltoComFaixa(propriedadesDoConcreto(MapColor.COLOR_CYAN)));
 	public static final Block BANDEIRA = registrar("bandeira", new Bandeira(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL)
@@ -324,20 +344,25 @@ public final class BlocosRuinas {
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daPassagem.forEach(aba::accept));
 		List<Block> todos = List.of(ASFALTO, ASFALTO_RACHADO, ASFALTO_ARENOSO, ASFALTO_EMPOEIRADO, ASFALTO_COM_FAIXA,
 				LAJE_DE_ASFALTO, LAJE_DE_ASFALTO_RACHADO, LAJE_DE_ASFALTO_ARENOSO, LAJE_DE_ASFALTO_EMPOEIRADO,
-				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO,
-				CALCADA, LAJE_DE_CALCADA, VIGA_DE_METAL, VERGALHAO, CHAPA_ENFERRUJADA, GRADE_ENFERRUJADA, VIDRO_SUJO, TELHA,
+				CONCRETO, CONCRETO_RACHADO, REBOCO, REBOCO_RACHADO, TIJOLO_QUEIMADO, ENTULHO, LAJE_DE_ENTULHO, VIDRO_QUEBRADO_DE_ANTES,
+				CALCADA, LAJE_DE_CALCADA, VIGA_DE_METAL, VERGALHAO, CHAPA_ENFERRUJADA, GRADE_ENFERRUJADA, VIDRO_SUJO_DE_ANTES, TELHA,
 				ESCADA_DE_TELHA, LAJE_DE_TELHA, ESCADA_DE_CONCRETO, ESCADA_DE_TABUAS_MORTAS, AR_CONDICIONADO, PAINEL_VERMELHO, PAINEL_AZUL,
 				PAINEL_VERDE, PAINEL_AMARELO, PAINEL_BRANCO, LETREIRO_HOSPITAL, LETREIRO_FARMACIA, LETREIRO_POSTO, LETREIRO_MERCADO,
 				LETREIRO_DELEGACIA, LETREIRO_ESCOLA, LETREIRO_BOMBEIROS, LETREIRO_LOJA, TOLDO_VERMELHO, TOLDO_VERDE, TOLDO_AZUL,
-				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA,
+				BOMBA_DE_COMBUSTIVEL, PORTA_DE_ACO, ALAMBRADO, VIDRO_FUME_DE_ANTES, QUADRA, QUADRA_COM_FAIXA, BANDEIRA, PNEUS, TAMBOR, POSTE, LUMINARIA,
 				FAIXA_DE_PEDESTRE, SEMAFORO, POSTE_TORTO, POSTE_CAIDO, PLACA_PARE, PLACA_PARE_ESCRITA, PLACA_PEDESTRE, PLACA_ATENCAO,
-				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO, BICICLETARIO);
+				PLACA_ONIBUS, COBERTURA_DO_PONTO, BANCO_DO_PONTO, BICICLETARIO, VIDRACA, VIDRACA_FUME);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> todos.forEach(aba::accept));
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> aba.accept(PLACA_PREFERENCIA));
 		List<Block> daFerrovia = List.of(LASTRO, CASCALHO, TRILHO, PASSAGEM, LAJE_DE_PASSAGEM, PARA_CHOQUE, TRILHO_SOLTO, TRELICA);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> daFerrovia.forEach(aba::accept));
 		List<Block> doTerminal = List.of(LAJE_DE_CONCRETO, CONTEINER, LETREIRO_ESTACAO, RELOGIO);
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(aba -> doTerminal.forEach(aba::accept));
+	}
+
+	/** O estado da vidraça (a frente 2G, 17/10/2026): o material, o eixo, o estágio e o ponto que o VidroNaConstrucao deu. */
+	public static BlockState vidraca(VidroNaConstrucao.Vidro v) {
+		return ((VidroQuebravel) (v.fume() ? VIDRACA_FUME : VIDRACA)).estado(v.emX(), v.estagio(), v.ponto());
 	}
 
 	/** A laje feita do mesmo asfalto (ou null, se o bloco não tiver laje). */

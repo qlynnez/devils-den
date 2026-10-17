@@ -42,7 +42,7 @@ public final class Arquiteto {
 	static final int A = Predio.ALTURA_DO_ANDAR;
 
 	/** O desenho e se ele tem armação de aço (o concreto que cai deixa vigas). */
-	record Desenho(Volume volume, boolean armacao) {
+	public record Desenho(Volume volume, boolean armacao) {
 	}
 
 	private Arquiteto() {
@@ -125,7 +125,7 @@ public final class Arquiteto {
 	 * sorteio do começo): a queda na metrópole o lê para achar o golpe na forma de verdade (o recuo das torres, o corpo dentro do lote). Ele
 	 * não lê a queda: não há ciclo.
 	 */
-	static Desenho desenhoCru(Predio p) {
+	public static Desenho desenhoCru(Predio p) {
 		Desenho d = desenho(p, new SplittableRandom(p.semente()));
 		return new Desenho(d.volume().girado(p.frente()), d.armacao());
 	}
