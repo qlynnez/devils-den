@@ -522,9 +522,13 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				}
 				case BRACO -> {
 					if (p.feitio() == PostesDeLuz.Feitio.MADEIRA) {
-						// a cruzeta: só no poste que ficou inteiro de pé; cada pedaço até onde couber
-						if (emPe) {
-							colocarSeLivre(level, pos, estadoDaPeca(c, false, p.feitio()));
+						// a cruzeta: só no poste que ficou inteiro de pé; o meio (com o alto do tronco) vem primeiro, e as pontas só se ele
+						// coube (a revisão da 1E, 17/10/2026: sem o meio, as pontas ficavam no ar, longe do tronco)
+						if (emPe && braco) {
+							boolean posto = colocarSeLivre(level, pos, estadoDaPeca(c, false, p.feitio()));
+							if (c.forma() == JuntasDoPoste.Forma.RETO) {
+								braco = posto;
+							}
 						}
 					} else {
 						braco = emPe && braco && colocarSeLivre(level, pos, estadoDaPeca(c, false));

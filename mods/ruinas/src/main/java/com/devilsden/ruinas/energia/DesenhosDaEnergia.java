@@ -132,6 +132,8 @@ public final class DesenhosDaEnergia {
 		for (int k = 0; k < nTorres; k++) {
 			int tu = nTorres == 1 ? lu / 2 : k == 0 ? lu / 3 : 2 * lu / 3;
 			Desenhos.corpoDaTorre(o, tu, tv, h, h);
+			// a tampa liga o mastro e a ponta às pernas (sem ela, o suporte os tirava e o para-raios da linha chegava no ar; a revisão da 1E)
+			Desenhos.tampaDaTorre(o, tu, tv, h);
 			int[][] pontas = Desenhos.bracosDaTorre(o, tu, tv, h, false, false);
 			o.por(tu, h + 4, tv, Material.PONTA_DA_TORRE);
 			if (k == 0) {

@@ -61,24 +61,30 @@ class PreviaDaEnergiaTest {
 			feitos += salvar(pasta, "energia_subestacao_da_planta_" + f.name().toLowerCase(Locale.ROOT), o.compactar(), "a subestação da planta: " + f);
 		}
 		int i = 0;
-		for (int giro : new int[] {0, 2}) {
+		// a diagonal no giro 3, posta como no mundo (virada para o leste; a revisão da 1E, 17/10/2026): na isométrica, a diagonal posta para o
+		// norte cai de frente para quem olha e some atrás do corpo; a do giro 3 sai de lado
+		for (int giro : new int[] {0, 3}) {
 			for (LinhasDeTransmissao.EstadoDaTorre e : LinhasDeTransmissao.EstadoDaTorre.values()) {
 				LinhasDeTransmissao.Torre t = new LinhasDeTransmissao.Torre(100, 100, 0, 32, 0, i++, e, giro, false);
 				feitos += salvar(pasta, "energia_torre_" + (giro == 0 ? "reta" : "diagonal") + "_" + e.name().toLowerCase(Locale.ROOT), TorresDaLinha.desenho(t),
-						"a torre " + e);
+						"a torre " + e, giro == 3 ? Frente.LESTE : Frente.NORTE);
 			}
 		}
 		assertTrue(feitos >= 15, "prévias: " + feitos);
 	}
 
 	private static int salvar(Path pasta, String nome, Obra.Pronta obra, String descricao) throws IOException {
+		return salvar(pasta, nome, obra, descricao, Frente.NORTE);
+	}
+
+	private static int salvar(Path pasta, String nome, Obra.Pronta obra, String descricao, Frente frente) throws IOException {
 		List<Celula> cel = new ArrayList<>();
 		for (int u = 0; u < obra.lu(); u++) {
 			for (int v = 0; v < obra.lv(); v++) {
 				cel.add(new Celula(u, -1, v, 0x8C8A84));
 			}
 		}
-		PreviaDaIndustriaTest.somar(cel, new Colocada(obra, 0, 0, 0, Frente.NORTE));
+		PreviaDaIndustriaTest.somar(cel, new Colocada(obra, 0, 0, 0, frente));
 		File f = pasta.resolve(nome + ".png").toFile();
 		ImageIO.write(PreviaDaIndustriaTest.iso(cel, 8), "png", f);
 		System.out.println("[medida] prévia: " + f + " (" + descricao + ")");

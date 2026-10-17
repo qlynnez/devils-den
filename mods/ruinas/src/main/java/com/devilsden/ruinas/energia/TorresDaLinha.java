@@ -66,8 +66,9 @@ public final class TorresDaLinha {
 		boolean diagonal = torre.giro() >= 2;
 		switch (torre.estado()) {
 			case INTEIRA, SEM_BRACO -> {
+				// a tampa liga o mastro e a ponta às pernas (sem ela, o suporte tirava os dois: nenhum cabo; a revisão da 1E, 17/10/2026)
 				Desenhos.corpoDaTorre(o, cu, cv, h, h);
-				Desenhos.bracosDaTorre(o, cu, cv, h, torre.estado() == LinhasDeTransmissao.EstadoDaTorre.SEM_BRACO, diagonal);
+				Desenhos.tampaDaTorre(o, cu, cv, h);
 				o.por(cu, h + 4, cv, Material.PONTA_DA_TORRE);
 			}
 			case PARTIDA -> {
@@ -85,6 +86,11 @@ public final class TorresDaLinha {
 			case SO_AS_PERNAS -> Desenhos.corpoDaTorre(o, cu, cv, h, 5 + torre.indice() % 3);
 		}
 		o.suporte();
+		if (torre.dePe()) {
+			// os braços com as correntes DEPOIS do suporte (a revisão da 1E, 17/10/2026): as vigas da diagonal só se tocam pelos cantos (o
+			// modelo de 45 graus), e o suporte, pelas 6 vizinhas, as tirava todas; os braços retos saem iguais
+			Desenhos.bracosDaTorre(o, cu, cv, h, torre.estado() == LinhasDeTransmissao.EstadoDaTorre.SEM_BRACO, diagonal);
+		}
 		return o.compactar();
 	}
 

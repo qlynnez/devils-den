@@ -166,4 +166,57 @@ class NoPosteTest {
 			assertEquals(n[1], n[2], "um batido com o poste fora da calçada da rua dele na " + cidade);
 		}
 	}
+
+	/**
+	 * O BATIDO DO POSTE QUE O MUNDO APAGOU SAI (a revisão da 1E, 17/10/2026): nas rodovias do mundo 11 perto das metrópoles (a escolha do
+	 * RodoviasDeAntesTest), a Frota tem carros batidos em postes que a rede da rodovia apaga no mundo (RedeDaRodovia.apagaNoMundo: o bloqueio
+	 * militar, o alcance de um sítio); o NoPoste.semPosteNoMundo tira esses e só esses. ⚠ O Frota.daEstrada ainda não o chama (a costura da I1).
+	 */
+	@Test
+	void oBatidoDoPosteQueOMundoApagouSai() {
+		com.devilsden.ruinas.estrada.Rodovias r = ComposicoesTest.mundo(11);
+		Map<Long, Trecho> trechos = new TreeMap<>();
+		for (int cx = 0; cx < 16; cx++) {
+			for (int cz = 0; cz < 16; cz++) {
+				Povoado m = r.povoados().metropoleDaCelula(cx, cz);
+				if (m == null) {
+					continue;
+				}
+				int a = m.raio() + 420;
+				for (Trecho t : r.povoados().trechosPerto(m.x() - a, m.z() - a, m.x() + a, m.z() + a, 0)) {
+					if (!t.rua() && !t.ferrovia()) {
+						trechos.put(t.semente(), t);
+					}
+				}
+			}
+		}
+		int batidos = 0;
+		int tirados = 0;
+		for (Trecho t : trechos.values()) {
+			List<Carro> carros = new ArrayList<>(Frota.daEstrada(r, t));
+			List<Carro> antes = new ArrayList<>(carros);
+			NoPoste.semPosteNoMundo(r, t, carros);
+			for (Carro c : antes) {
+				if (carros.contains(c)) {
+					continue;
+				}
+				assertTrue(NoPoste.batidoNoPoste(c), "saiu um carro que não é batido: " + c);
+				tirados++;
+			}
+			for (Carro c : carros) {
+				if (!NoPoste.batidoNoPoste(c)) {
+					continue;
+				}
+				batidos++;
+				int[] q = NoPoste.poste(c);
+				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, r.desgaste())) {
+					if (p.estado() == PostesDeLuz.Estado.BATIDO && Math.abs(p.x() - q[0]) <= 1 && Math.abs(p.z() - q[1]) <= 1) {
+						assertFalse(com.devilsden.ruinas.estrada.RedeDaRodovia.apagaNoMundo(r, p), "o carro batido num poste que o mundo apagou: " + c);
+					}
+				}
+			}
+		}
+		System.out.println("[medida] o batido do poste que o mundo apagou: " + tirados + " tirados, " + batidos + " batidos ficam");
+		assertTrue(tirados > 0 && batidos > 100, "tirados " + tirados + ", batidos " + batidos);
+	}
 }

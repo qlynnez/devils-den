@@ -107,6 +107,41 @@ public final class NoPoste {
 		}
 	}
 
+	/**
+	 * Tira da lista o carro batido no poste que a rede da rodovia apagou no mundo (a revisão da 1E, 17/10/2026: RedeDaRodovia.apagaNoMundo, o
+	 * bloqueio militar e o alcance de um sítio: o poste não nasce, e o carro ficaria batido no nada; 11 dos 199 batidos do mundo 11). Só na
+	 * rodovia, fora da regra de antes. ⚠ Quem chama é o Frota.daEstrada, depois do NoTrilho.conferir: a linha é da costura da I1 (o Frota não é
+	 * da frente 1E, o plano da variação §7.1).
+	 */
+	public static void semPosteNoMundo(com.devilsden.ruinas.estrada.Rodovias rodovias, Trecho t, List<Carro> carros) {
+		if (t.rua() || t.ferrovia() || com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes()) {
+			return;
+		}
+		List<PostesDeLuz.Poste> apagados = new ArrayList<>();
+		for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, rodovias.desgaste())) {
+			if (p.estado() == PostesDeLuz.Estado.BATIDO && com.devilsden.ruinas.estrada.RedeDaRodovia.apagaNoMundo(rodovias, p)) {
+				apagados.add(p);
+			}
+		}
+		if (apagados.isEmpty()) {
+			return;
+		}
+		// o poste(c) é a conta do cano de metal; o tronco de madeira é 1/16 mais grosso: a coluna pode sair 1 bloco ao lado (os batidos ficam a
+		// 36 ou mais um do outro)
+		carros.removeIf(c -> {
+			if (!batidoNoPoste(c)) {
+				return false;
+			}
+			int[] q = poste(c);
+			for (PostesDeLuz.Poste p : apagados) {
+				if (Math.abs(p.x() - q[0]) <= 1 && Math.abs(p.z() - q[1]) <= 1) {
+					return true;
+				}
+			}
+			return false;
+		});
+	}
+
 	/** A coluna {x, z} do poste em que o carro bateu: logo à frente do meio da frente amassada (a conta de noAngulo, ao contrário). */
 	static int[] poste(Carro c) {
 		double r = Math.toRadians(c.rumo());

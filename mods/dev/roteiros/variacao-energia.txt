@@ -5,7 +5,7 @@
 # só prova se o log diz "[roteiro] criando o mundo". A contagem antes (pela conta, sem gerar terreno); a rodovia perto de uma metrópole (o
 # poste de metal com o isolador e os 2 fios, de dia e no fim da tarde), perto de uma vila (o de madeira com a cruzeta e os 3 ou 4 fios), o
 # meio (a madeira sem fio, o pedaço vazio: a vista larga do poste mais perto), os estados (o torto, o inclinado, o caído com o fio no chão, o
-# sem cruzeta, a sequência derrubada com os fios na pista), a subestação de uma metrópole e de uma vila, a linha de alta tensão ao longo da
+# fio partido pendurado, o sem cruzeta, a sequência derrubada com os fios na pista), a subestação de uma metrópole e de uma vila, a linha de alta tensão ao longo da
 # rodovia (de longe, de perto, um vão, a torre que não está inteira) e a subestação de uma planta industrial. No máximo 2 lugares longe
 # (o roteiro cabe nos 20 minutos: a crítica, sugestão 25): as cenas pegam o mais perto do spawn (o índice 0 de cada família).
 # O que olhar: o fio fino e escuro, sem degrau no meio do vão (os dois meios-vãos se encontram), nenhum fio esticado para um poste que falta,
@@ -58,7 +58,7 @@ comando dd energia ir poste 300 frente 120 40
 sincronizar 15000
 esperar 500
 foto energia_o_meio_de_longe
-# ------------------------------------------------------------------------------- os estados: o torto, o inclinado, o sem cruzeta, o caído
+# ------------------------------------------------------------------------------- os estados: o torto, o inclinado, o sem cruzeta, o caído, o partido
 comando dd ir_rua poste_torto 0 frente 8 3
 sincronizar 15000
 esperar 400
@@ -71,10 +71,14 @@ comando dd ir_rua poste_sem_cruzeta 0 frente 10 4
 sincronizar 15000
 esperar 400
 foto energia_madeira_sem_cruzeta
-comando dd ir_rua poste_caido 0 diagonal 9 3
+comando dd energia ir poste 500 diagonal 9 3
 sincronizar 15000
 esperar 400
 foto energia_poste_caido_fio_no_chao
+comando dd energia ir poste 600 lado 12 5
+sincronizar 15000
+esperar 400
+foto energia_fio_partido_pendurado
 # ------------------------------------------------------------------------------- a sequência derrubada (os fios na pista)
 comando dd energia ir poste 400 frente 26 9
 sincronizar 25000

@@ -11,6 +11,7 @@ import com.devilsden.ruinas.energia.LinhasDeTransmissao;
 import com.devilsden.ruinas.energia.LinhasDoMundo;
 import com.devilsden.ruinas.energia.SubestacoesDasCidades;
 import com.devilsden.ruinas.energia.SubestacoesDoMundo;
+import com.devilsden.ruinas.estrada.FichaDosFios;
 import com.devilsden.ruinas.estrada.PostesDeLuz;
 import com.devilsden.ruinas.estrada.RedeDaRodovia;
 import com.devilsden.ruinas.estrada.Rodovias;
@@ -45,7 +46,9 @@ import net.minecraft.server.level.ServerPlayer;
  * <p>
  * O INDICE escolhe também a família (as centenas; o resto é o índice dentro dela, do mais perto ao mais longe): na subestacao, 0 qualquer, 100
  * a da metrópole, 200 a da vila; na torre, 0 qualquer, 100 a que não está inteira; no poste, 0 qualquer, 100 o de metal de pé com fio, 200 o de
- * madeira de pé com fio, 300 o de madeira sem fio (a MADEIRA_SEM_FIO), 400 o da sequência derrubada. Os estados do poste (o torto, o
+ * madeira de pé com fio, 300 o de madeira sem fio (a MADEIRA_SEM_FIO), 400 o da sequência derrubada, 500 o caído com o fio ao chão (o vizinho
+ * de pé desenha o fio até ele) e 600 o de pé com um fio partido pendurado no vão da frente (a revisão da 1E, 17/10/2026). O poste só sai se o
+ * mundo o tem (fora do pedaço que virou rua na metrópole, da passagem de nível e do que a rede apaga). Os estados do poste (o torto, o
  * inclinado, o sem cruzeta, o caído, o batido) também saem pelo /dd ir_rua (poste_torto, poste_inclinado, poste_sem_cruzeta...).
  */
 final class IrNaEnergia {
@@ -61,12 +64,49 @@ final class IrNaEnergia {
 	static void registrar(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> ir = Commands.literal("ir");
 		for (String cena : CENAS) {
-			ir.then(Commands.literal(cena).then(Commands.argument("indice", IntegerArgumentType.integer(0, 500))
+			ir.then(Commands.literal(cena).then(Commands.argument("indice", IntegerArgumentType.integer(0, 999))
 					.then(Commands.argument("vista", StringArgumentType.word()).then(Commands.argument("distancia", IntegerArgumentType.integer(0, 600))
 							.then(Commands.argument("altura", IntegerArgumentType.integer(-20, 400)).executes(c -> ir(c, cena)))))));
 		}
 		dispatcher.register(Commands.literal("dd").then(Commands.literal("energia").then(ir)
 				.then(Commands.literal("contar").then(Commands.argument("raio", IntegerArgumentType.integer(64, 16000)).executes(IrNaEnergia::contar)))));
+	}
+
+	/** A caixa {x0, z0, x1, z1} dos pontos do trecho. */
+	private static int[] caixa(Trecho t) {
+		int[] c = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+		for (int i = 0; i < t.xs().length; i++) {
+			c[0] = Math.min(c[0], (int) Math.floor(t.xs()[i]));
+			c[1] = Math.min(c[1], (int) Math.floor(t.zs()[i]));
+			c[2] = Math.max(c[2], (int) Math.ceil(t.xs()[i]));
+			c[3] = Math.max(c[3], (int) Math.ceil(t.zs()[i]));
+		}
+		return c;
+	}
+
+	/** O vizinho de pé (que segura fio e que o mundo tem) do poste p no mesmo pedaço, no sentido, ou null. */
+	private static PostesDeLuz.Poste vizinhoDePe(Rodovias r, Trecho t, List<RedeDaRodovia.Pedaco> pedacos, RedeDaRodovia.Pedaco pd, PostesDeLuz.Poste p,
+			int sentido) {
+		long kN = p.k() + sentido * (p.feitio() == PostesDeLuz.Feitio.MADEIRA ? 2 : 1);
+		PostesDeLuz.Poste n = PostesDeLuz.daEstacao(t, r.desgaste(), pedacos, kN);
+		return n != null && pd.tem(n.estacao()) && n.seguraFio() && !RedeDaRodovia.apagaNoMundo(r, n) ? n : null;
+	}
+
+	/** O poste caído p recebe o fio ao chão de um vizinho de pé (o vão dos dois não é SEM_FIO: FichaDosFios)? */
+	private static boolean fioAoChao(Rodovias r, Trecho t, List<RedeDaRodovia.Pedaco> pedacos, RedeDaRodovia.Pedaco pd, PostesDeLuz.Poste p) {
+		for (int sentido : new int[] {-1, 1}) {
+			PostesDeLuz.Poste n = vizinhoDePe(r, t, pedacos, pd, p, sentido);
+			if (n != null && FichaDosFios.vao(t, r.desgaste(), pd, Math.min(p.k(), n.k())) != FichaDosFios.Vao.SEM_FIO) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** O vão do poste de pé p para o vizinho de pé da frente tem um fio PARTIDO pendurado (FichaDosFios)? */
+	private static boolean fioPartido(Rodovias r, Trecho t, List<RedeDaRodovia.Pedaco> pedacos, RedeDaRodovia.Pedaco pd, PostesDeLuz.Poste p) {
+		PostesDeLuz.Poste n = vizinhoDePe(r, t, pedacos, pd, p, 1);
+		return n != null && FichaDosFios.vao(t, r.desgaste(), pd, Math.min(p.k(), n.k())) == FichaDosFios.Vao.PARTIDO;
 	}
 
 	/** As rodovias a até 'raio' (sem as ruas e os trilhos). */
@@ -128,10 +168,18 @@ final class IrNaEnergia {
 			default -> {
 				for (Trecho t : rodovias(r, px, pz, Math.min(raio, 3000))) {
 					List<RedeDaRodovia.Pedaco> pedacos = RedeDaRodovia.pedacos(t, r.desgaste());
+					// só os postes que o mundo tem (a revisão da 1E, 17/10/2026): fora do pedaço que virou rua na metrópole, da passagem de
+					// nível e do que a rede apaga no mundo (o bloqueio militar, o alcance de um sítio)
+					int[] cx = caixa(t);
+					double[] dePe = r.faixaConstruida(t, cx[0], cx[1], cx[2], cx[3]);
+					com.devilsden.ruinas.estrada.PassagensDaRodovia ferrovia = r.ferroviaNoChao().passagens(t);
 					for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, r.desgaste())) {
 						RedeDaRodovia.Pedaco pd = RedeDaRodovia.em(pedacos, p.estacao());
 						boolean derrubado = pd.derrubado(p.estacao());
 						if (!p.seguraFio() && !derrubado && p.estado() == PostesDeLuz.Estado.SUMIDO) {
+							continue;
+						}
+						if (dePe != null && (p.estacao() < dePe[0] || p.estacao() > dePe[1]) || ferrovia.apagaPoste(p) || RedeDaRodovia.apagaNoMundo(r, p)) {
 							continue;
 						}
 						boolean serve = switch (familia) {
@@ -140,6 +188,8 @@ final class IrNaEnergia {
 							case 3 -> p.feitio() == PostesDeLuz.Feitio.MADEIRA && pd.regime() == RedeDaRodovia.Regime.MADEIRA_SEM_FIO
 									&& p.estado() == PostesDeLuz.Estado.INTEIRO;
 							case 4 -> derrubado;
+							case 5 -> p.estado() == PostesDeLuz.Estado.CAIDO && !derrubado && pd.comFio() && fioAoChao(r, t, pedacos, pd, p);
+							case 6 -> p.seguraFio() && pd.comFio() && fioPartido(r, t, pedacos, pd, p);
 							default -> true;
 						};
 						if (!serve) {

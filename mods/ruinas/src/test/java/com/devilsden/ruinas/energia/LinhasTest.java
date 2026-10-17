@@ -13,6 +13,9 @@ import org.junit.jupiter.api.Test;
 import com.devilsden.ruinas.cidade.HashDeAntes;
 import com.devilsden.ruinas.estrada.FichaDosFios;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.industria.Material;
+import com.devilsden.ruinas.industria.Obra;
+import com.devilsden.ruinas.industria.PlantaDaIndustria.Colocada;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 import com.devilsden.ruinas.povoado.Povoados.Trecho;
@@ -122,5 +125,70 @@ class LinhasTest {
 		assertTrue(caidas <= 0.15 * torres, "torres caídas demais: " + estados);
 		assertTrue(vaos.getOrDefault("SEM_CABO", 0) <= 0.3 * vaosTodos, "vãos sem cabo demais: " + vaos);
 		assertTrue(ligadas >= 0.8 * comSubestacao, "as pontas com subestação sem ligar: " + ligadas + " de " + comSubestacao);
+	}
+
+	/** O material da obra na célula local (u, y, v); NADA fora dela. */
+	static Material em(Obra.Pronta o, int u, int y, int v) {
+		short[] coluna = o.coluna(u, v);
+		if (coluna != null) {
+			for (int i = 0; i < coluna.length; i += 2) {
+				if (coluna[i] == y) {
+					return Obra.material(coluna[i + 1] & 0xFFFF);
+				}
+			}
+		}
+		return Material.NADA;
+	}
+
+	/**
+	 * OS CABOS PRENDEM NA OBRA (a revisão da 1E, 17/10/2026): em cada giro (o reto em x e em z, as duas diagonais), de pé (a inteira e a sem um
+	 * braço) e nas alturas da linha, a torre desenhada tem a PONTA_DA_TORRE onde a conta põe o BE dos cabos (TorresDaLinha.ponta) e uma
+	 * CORRENTE em cada ponta de condutor (TorresDaLinha.pontas): nenhum cabo preso no ar. Antes, o Obra.suporte tirava o mastro solto (com a
+	 * ponta: nenhum cabo no jogo) e as vigas da diagonal, que só se tocam pelos cantos.
+	 */
+	@Test
+	void osCabosPrendemNaObra() {
+		int conferidas = 0;
+		for (int giro = 0; giro < 4; giro++) {
+			for (LinhasDeTransmissao.EstadoDaTorre e : new LinhasDeTransmissao.EstadoDaTorre[] {LinhasDeTransmissao.EstadoDaTorre.INTEIRA,
+					LinhasDeTransmissao.EstadoDaTorre.SEM_BRACO}) {
+				for (int h : new int[] {LinhasDeTransmissao.ALTURA, LinhasDeTransmissao.ALTURA + LinhasDeTransmissao.ALTURA_MAIS}) {
+					LinhasDeTransmissao.Torre t = new LinhasDeTransmissao.Torre(1000 + giro, 2000 - giro, 70, h, 0, giro, e, giro, false);
+					Colocada c = TorresDaLinha.colocada(t);
+					int[] p = TorresDaLinha.ponta(t);
+					int[] uv = c.local(p[0], p[2]);
+					String onde = "a torre " + e + " de giro " + giro + " e altura " + h;
+					assertTrue(em(c.obra(), uv[0], p[1] - c.y0(), uv[1]) == Material.PONTA_DA_TORRE, onde + ": sem a ponta do mastro (o BE dos cabos)");
+					List<double[]> pontas = TorresDaLinha.pontas(t);
+					for (int k = 0; k < pontas.size(); k++) {
+						double[] q = pontas.get(k);
+						if (q == null) {
+							continue;
+						}
+						int[] w = c.local((int) Math.floor(q[0]), (int) Math.floor(q[2]));
+						Material m = em(c.obra(), w[0], (int) Math.floor(q[1]) - c.y0(), w[1]);
+						assertTrue(m == (k == 0 ? Material.PONTA_DA_TORRE : Material.CORRENTE), onde + ": o cabo " + k + " preso em " + m);
+						conferidas++;
+					}
+					if (giro >= 2) {
+						assertTrue(c.obra().colunas().length > 0 && contar(c.obra(), Material.VIGA_DIAGONAL) >= 10, onde + ": sem as vigas da diagonal");
+					}
+				}
+			}
+		}
+		assertTrue(conferidas > 60, "pontas conferidas: " + conferidas);
+	}
+
+	private static int contar(Obra.Pronta o, Material m) {
+		int n = 0;
+		for (short[] coluna : o.colunas()) {
+			if (coluna == null) {
+				continue;
+			}
+			for (int i = 0; i < coluna.length; i += 2) {
+				n += Obra.material(coluna[i + 1] & 0xFFFF) == m ? 1 : 0;
+			}
+		}
+		return n;
 	}
 }

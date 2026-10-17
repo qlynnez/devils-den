@@ -48,6 +48,11 @@ public final class SubestacoesDasCidades {
 	static final int DESNIVEL_DA_METROPOLE = 8;
 	/** A meia largura do acesso (o cascalho do portão ao acostamento). */
 	static final int MEIO_ACESSO = 2;
+	/**
+	 * A sobra além do corredor do trilho (CorredorDoTrilho: a berma, o talude e a folga, 22 do eixo na linha): o pé da torre e a subestação a
+	 * mais de 30 do eixo do trilho (o plano da variação §5.4 D; a revisão da 1E, 17/10/2026: o livre não olhava o trilho).
+	 */
+	static final int LONGE_DO_TRILHO = 8;
 
 	static final long C_TEM = 1960;
 	static final long C_LADO = 1961;
@@ -294,8 +299,9 @@ public final class SubestacoesDasCidades {
 	}
 
 	/**
-	 * O retângulo está LIVRE para uma obra da energia (a subestação, o pé da torre)? Longe das outras vias (o eixo de cada rodovia, rua e
-	 * ferrovia a mais que a borda dela + 12; a 'proprio' só a mais que 'longeDoProprio'), fora das cidades (o círculo + 24), sem encostar em
+	 * O retângulo está LIVRE para uma obra da energia (a subestação, o pé da torre)? Longe das outras vias (o eixo de cada rodovia e rua a
+	 * mais que a borda dela + 12; a 'proprio' só a mais que 'longeDoProprio'; o trilho, o corredor dele + LONGE_DO_TRILHO, e as reservas dos
+	 * terminais e das estações: CorredorDoTrilho), fora das cidades (o círculo + 24), sem encostar em
 	 * prédio nenhum (as plantas: os postos, as vilas, as metrópoles, os aeroportos, os terminais, as estações, as pistas, os presídios, as
 	 * ruínas), fora do alcance dos sítios (os distritos, as bases, os presídios, o aterro sanitário), dos bloqueios militares, das pistas de
 	 * terra, das quedas, dos aeroportos e a 640 dos vulcões.
@@ -316,6 +322,11 @@ public final class SubestacoesDasCidades {
 					}
 				}
 			}
+		}
+		// os trilhos não são trechos do Povoados: o corredor deles (e as reservas dos terminais e das estações) pela Ferrovias
+		if (!com.devilsden.ruinas.estrada.CorredorDoTrilho.longe(new int[] {x0 - LONGE_DO_TRILHO, z0 - LONGE_DO_TRILHO, x1 + LONGE_DO_TRILHO,
+				z1 + LONGE_DO_TRILHO}, r.ferroviaNoChao().fonteDeTrilhos())) {
+			return 3;
 		}
 		int mx = (x0 + x1) / 2;
 		int mz = (z0 + z1) / 2;

@@ -16,6 +16,8 @@ import com.devilsden.ruinas.cidade.HashDeAntes;
 import com.devilsden.ruinas.cidade.Planta;
 import com.devilsden.ruinas.cidade.Predio;
 import com.devilsden.ruinas.estrada.Rodovias;
+import com.devilsden.ruinas.industria.Material;
+import com.devilsden.ruinas.industria.Obra;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.povoado.Povoados.Povoado;
 
@@ -115,5 +117,34 @@ class SubestacoesTest {
 		List<SubestacoesDasCidades.Sitio> achadas = mundo.perto(q[0], q[1], q[2], q[3], 0);
 		assertTrue(achadas.stream().anyMatch(o -> o.cidade().semente() == c.semente()), "o perto não acha a própria");
 		assertTrue(!s.chegada().isEmpty(), "sem a chegada da linha");
+	}
+
+	/**
+	 * A CHEGADA DA LINHA PRENDE NA OBRA (a revisão da 1E, 17/10/2026): em 120 subestações de metrópole e 120 de vila (os estados alto e baixo),
+	 * cada ponta onde o cabo chega (o mastro e as correntes da torre de chegada, o alto do pórtico, dos postes do H ou do mastro da cabine) é
+	 * uma célula sólida da obra (nenhum cabo chega no ar: o suporte tirava o mastro da torre de chegada), e a coluna dela não atravessa o
+	 * tanque de um transformador (a chapa: o mastro da cabine pequena passava por dentro dele).
+	 */
+	@Test
+	void aChegadaDaLinhaPrendeNaObra() {
+		int pontas = 0;
+		for (int k = 0; k < 240; k++) {
+			double estado = k % 2 == 0 ? 0.35 : 0.95;
+			DesenhosDaEnergia.Desenho d = k < 120 ? DesenhosDaEnergia.grande(7700 + k, estado) : DesenhosDaEnergia.daVila(5100 + k, estado);
+			assertTrue(!d.chegada().isEmpty(), d.descricao() + ": sem a chegada");
+			for (int[] q : d.chegada()) {
+				if (q == null) {
+					continue;
+				}
+				Material m = LinhasTest.em(d.obra(), q[0], q[1], q[2]);
+				assertTrue(m.solido(), d.descricao() + ": a chegada (" + q[0] + ", " + q[1] + ", " + q[2] + ") no ar");
+				short[] coluna = d.obra().coluna(q[0], q[2]);
+				for (int i = 0; i < coluna.length; i += 2) {
+					assertTrue(Obra.material(coluna[i + 1] & 0xFFFF) != Material.CHAPA, d.descricao() + ": a chegada atravessa o tanque do transformador");
+				}
+				pontas++;
+			}
+		}
+		assertTrue(pontas > 400, "pontas conferidas: " + pontas);
 	}
 }

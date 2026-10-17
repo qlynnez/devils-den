@@ -130,6 +130,9 @@ public final class ObrasDaEnergia {
 				if (coluna == null) {
 					continue;
 				}
+				// o monte de vigas da torre partida (a coluna que começa em y = 1, sem a sapata) deita no chão desta coluna, não no chão do
+				// meio da torre (a revisão da 1E, 17/10/2026: no morro, 17 de 110 células do monte ficavam até 3 blocos no ar)
+				int desloca = torre.estado() == LinhasDeTransmissao.EstadoDaTorre.PARTIDA && coluna[0] == 1 ? chao - y0 : 0;
 				for (int i = 0; i < coluna.length; i += 2) {
 					int codigo = coluna[i + 1] & 0xFFFF;
 					if (coluna[i] == 0 && Obra.material(codigo) == com.devilsden.ruinas.industria.Material.CONCRETO) {
@@ -138,11 +141,11 @@ public final class ObrasDaEnergia {
 							level.setBlock(pos.set(x, y, z), BlocosRuinas.CONCRETO.defaultBlockState(), 2);
 						}
 					}
+					level.setBlock(pos.set(x, y0 + coluna[i] + desloca, z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c), 2);
 				}
-				fez |= true;
+				fez = true;
 			}
 		}
-		fez |= obra(level, pos, c, x0, z0);
 		int[] p = TorresDaLinha.ponta(torre);
 		if (p[0] >= x0 && p[0] <= x0 + 15 && p[2] >= z0 && p[2] <= z0 + 15 && level.getBlockEntity(pos.set(p[0], p[1], p[2])) instanceof FiosBlockEntity be) {
 			List<FichaDosFios.Fio> relativos = new ArrayList<>();

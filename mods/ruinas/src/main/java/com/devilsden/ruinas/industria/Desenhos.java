@@ -1024,6 +1024,21 @@ public final class Desenhos {
 		}
 	}
 
+	/**
+	 * A TAMPA do alto da torre (a revisão da 1E, 17/10/2026): o anel de y = h e o meio dele, que ligam o mastro (de h + 1 a h + 3) às pernas.
+	 * Sem ela, o mastro fica a um bloco do braço de cima, solto, e o Obra.suporte o tira, com a PONTA_DA_TORRE que guarda os cabos: a torre da
+	 * linha e a de chegada da subestação a chamam depois do corpoDaTorre; a do lote SUBESTACAO de antes não (fica igual).
+	 */
+	public static void tampaDaTorre(Obra o, int cu, int cv, int h) {
+		for (int k = -1; k <= 1; k++) {
+			o.por(cu + k, h, cv - 1, Material.VIGA, 0);
+			o.por(cu + k, h, cv + 1, Material.VIGA, 0);
+			o.por(cu - 1, h, cv + k, Material.VIGA, 2);
+			o.por(cu + 1, h, cv + k, Material.VIGA, 2);
+		}
+		o.por(cu, h, cv, Material.VIGA, 1);
+	}
+
 	/** O alcance dos dois braços da torre (o de cima e o de baixo); na diagonal, o passo de cada um em u e em v. */
 	public static final int[] ALCANCE_DOS_BRACOS = {5, 7};
 	public static final int[] ALCANCE_NA_DIAGONAL = {4, 5};
@@ -1044,8 +1059,10 @@ public final class Desenhos {
 					continue;
 				}
 				if (diagonal) {
-					// a viga diagonal virada para o norte corre de noroeste a sudeste (o modelo: lab/gera_energia.py), a diagonal (+u, +v) da obra
-					o.por(cu + k, by, cv + k, k == 0 ? Material.VIGA : Material.VIGA_DIAGONAL, 0);
+					// a viga diagonal virada para o norte corre de noroeste a sudeste (o modelo: lab/gera_energia.py), a diagonal (+u, +v) da obra.
+					// Só onde está vazio (a revisão da 1E, 17/10/2026): nas pernas (k = ±1) a perna fica inteira, e a viga encosta nela pelo canto.
+					// As vigas da diagonal só se tocam pelos cantos: quem as chama as põe DEPOIS do Obra.suporte (as 6 vizinhas não as ligam)
+					o.porSeVazio(cu + k, by, cv + k, Material.VIGA_DIAGONAL, 0);
 				} else {
 					o.por(cu + k, by, cv, Material.VIGA, 0);
 				}
@@ -1192,13 +1209,17 @@ public final class Desenhos {
 					}
 				}
 				int tu = espelhada ? u0 + 2 : u1 - 4;
-				transformador(o, tu, tv + 1, falta, r);
-				// o mastro de chegada da linha atrás do transformador
+				// o transformador e, atrás dele, o mastro de chegada da linha. No porte pequeno (o pátio de 6), o transformador fica 1 mais
+				// para a frente e o mastro vai na cerca do fundo (a revisão da 1E, 17/10/2026: antes o mastro atravessava o tanque e o
+				// conservador, e o tanque comia a cerca do fundo)
+				int tz = porte == 0 ? tv : tv + 1;
+				int mv = porte == 0 ? v1 : v1 - 1;
+				transformador(o, tu, tz, falta, r);
 				for (int y = 1; y <= 7; y++) {
-					o.por(tu + 1, y, v1 - 1, Material.TUBO, 1);
+					o.por(tu + 1, y, mv, Material.TUBO, 1);
 				}
-				o.por(tu + 1, 7, v1 - 1, Material.VIGA, 0);
-				chegada.add(new int[] {tu + 1, 7, v1 - 1});
+				o.por(tu + 1, 7, mv, Material.VIGA, 0);
+				chegada.add(new int[] {tu + 1, 7, mv});
 			}
 			case PATIO -> {
 				for (int u = u0; u <= u1; u++) {
