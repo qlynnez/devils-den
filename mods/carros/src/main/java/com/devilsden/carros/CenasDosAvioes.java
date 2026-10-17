@@ -1109,6 +1109,15 @@ final class CenasDosAvioes {
 		return Avioes.PEQUENAS.contains(fi.f.id());
 	}
 
+	/**
+	 * A RODA DE AVIÃO E A PERNA DE UM EIXO DEITADAS (a atualização de variação, 17/10/2026, a frente 1V; o padrão da pergunta 3 do plano: "deitada
+	 * como a do carro; o trem de 4 rodas pode ficar de pé"; a ressalva do dono de 16/10/2026, a roda a 90 graus do chão): a roda solta e a
+	 * perna do trem de pouso de um eixo, que ficavam de pé em 35% e em 25% dos destroços, deitam para o lado que o dado de antes dava (os
+	 * dados são os mesmos: nada mais anda); o truque de 4 rodas (a perna larga) fica como estava. Só os testes da prova ligam isto: com ele, a
+	 * rolagem de antes volta, e o AvioesDeAntesTest e o QuedasTest reproduzem os números de antes (a prova do limite, o plano §10).
+	 */
+	static boolean rodaDePeDeAntes;
+
 	/** Uma peça sorteada ('perto': as do D1, a roda, a porta e o painel; senão, do destroço). */
 	static Pedido pedido(Ficha fi, SplittableRandom q, boolean perto, boolean largo) {
 		double u = q.nextDouble();
@@ -1128,8 +1137,8 @@ final class CenasDosAvioes {
 							: TipoDeCarro.PECA_PORTA;
 		}
 		return switch (t) {
-			case PECA_RODA -> new Pedido(t, ur < 0.35 ? 0 : uo < 0.5 ? 90 : -90, rodas, 0, aluminio);
-			case PECA_PERNA -> new Pedido(t, ur < 0.25 ? 0 : uo < 0.5 ? 90 : -90, ur < 0.25 ? 0 : rodas, 0, aluminio);
+			case PECA_RODA -> new Pedido(t, ur < 0.35 && rodaDePeDeAntes ? 0 : uo < 0.5 ? 90 : -90, rodas, 0, aluminio);
+			case PECA_PERNA -> new Pedido(t, ur < 0.25 && rodaDePeDeAntes ? 0 : uo < 0.5 ? 90 : -90, ur < 0.25 ? 0 : rodas, 0, aluminio);
 			case PECA_PERNA_LARGA -> new Pedido(t, ur < 0.6 ? 0 : uo < 0.5 ? 90 : -90, rodas, 0, aluminio);
 			case PECA_POLTRONAS -> new Pedido(t, ur < 0.35 ? 0 : ur < 0.65 ? 90 : ur < 0.85 ? -90 : 180, 0, 0, corPoltrona);
 			case PECA_CONTEINER -> new Pedido(t, ur < 0.55 ? 0 : ur < 0.9 ? (uo < 0.5 ? 90 : -90) : 180, 0, 0, aluminio);

@@ -51,7 +51,8 @@ FORMAS = {
 # "seria interessante acrescentar detalhes como o para-choque caido, o vidro estourado ou o motor/radiador expostos".
 # Agora a frente tem as oito formas, sem recuo (FRENTE_RETA, frente_reta). O TipoDeCarro.formas do jogo diz o mesmo.
 # o caminhão militar (M4A4, 15/10/2026) tem a cabine avançada dos caminhões (lab/veiculos/_caminhao.py): a mesma frente reta
-FRENTE_RETA = ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro", "caminhao_militar")
+# o caminhão de lixo (a atualização de variação, 17/10/2026): a mesma cabine avançada, a mesma frente reta
+FRENTE_RETA = ("onibus", "caminhao_bau", "caminhao_tanque", "caminhao_aberto", "basculante", "bombeiro", "caminhao_militar", "caminhao_de_lixo")
 SO_LADOS = {"traseira": ("normal",), "teto": ("normal", "leve", "leve_b")}
 PERMITIDAS = {n: SO_LADOS for n in FRENTE_RETA}
 RECUO = {"leve": (1, 1, 1), "parede": (4, 4, 4), "quina_e": (6, 3, 1), "quina_d": (1, 3, 6), "poste": (2, 7, 2),
@@ -151,12 +152,23 @@ def cortar(c, eixo, v):
     return [a, b]
 
 
+def de_acessorio(m, gr):
+    """O grupo é de um acessório (ele ou um grupo de cima dele é um extra_*)? A carga embutida da atualização de variação (17/10/2026:
+    lab/veiculos/_carga_no_carro.py, a bicicleta do teto e a moto da caçamba) tem os grupos dela debaixo do extra_: não amassa nem conta
+    nas medidas da lataria, como os acessórios de antes."""
+    while gr and gr != "carro":
+        if gr.startswith("extra_"):
+            return True
+        gr = m.pais.get(gr, "carro")
+    return False
+
+
 def zonear(m, p, meio):
     """Os 4 carros do começo: corta os cubos nas divisas das regiões e marca a zona de cada pedaço."""
     rs = regioes(p, meio)
     saida = []
     for c in m.cubos:
-        if c["grupo"] in ("rodas", "aros") or c["grupo"].startswith("extra_"):
+        if c["grupo"] in ("rodas", "aros") or de_acessorio(m, c["grupo"]):
             c["zona"] = None
             saida.append(c)
             continue
@@ -215,7 +227,7 @@ def params_das_zonas(m, meio):
     f, t, te, le = caixa("frente"), caixa("traseira"), caixa("teto"), caixa("lado_e") or caixa("lado_d")
     zmin = min(c["de"][2] for c in m.cubos)
     zmax = max(c["ate"][2] for c in m.cubos)
-    ymax = max(c["ate"][1] for c in m.cubos if not c["grupo"].startswith("extra_"))
+    ymax = max(c["ate"][1] for c in m.cubos if not de_acessorio(m, c["grupo"]))
     zF = f[1][2] if f else zmin + (zmax - zmin) * 0.2
     zR = t[0][2] if t else zmax - (zmax - zmin) * 0.2
     yc = f[1][1] if f else 13
@@ -1005,7 +1017,7 @@ def lado(pecas, forma, p, meio, rng):
 def variantes(m, p, meio, rng):
     """Para cada zona e forma, as peças no grupo "<pai>__<zona>_<forma>" (filho do grupo da peça; as amassadas
     escondidas). A peça do mesmo tamanho da normal e sem marca própria reaproveita a caixa de UV ("uv_de")."""
-    y1 = max(c["ate"][1] for c in m.cubos if not c["grupo"].startswith("extra_"))
+    y1 = max(c["ate"][1] for c in m.cubos if not de_acessorio(m, c["grupo"]))
     normais = [c for c in m.cubos if c.get("zona")]
     todos = [c for c in m.cubos if not c.get("zona")]
     por_nome = {c["nome"]: c for c in normais}
@@ -1074,7 +1086,7 @@ def amassar(m, rng):
         # um desenho só, e a forma amassada tem a mesma pintura da normal)
         c.setdefault("fonte", {"nome": c["nome"], "de": list(c["de"]), "ate": list(c["ate"])})
     # a meia largura da lataria (sem as rodas e sem os acessórios: os espelhos do caminhão passam 4 px)
-    meio = max(abs(c["ate"][0]) for c in m.cubos if c["grupo"] not in ("rodas", "aros") and not c["grupo"].startswith("extra_"))
+    meio = max(abs(c["ate"][0]) for c in m.cubos if c["grupo"] not in ("rodas", "aros") and not de_acessorio(m, c["grupo"]))
     meio = round(meio)
     if m.nome in PARAMS:
         p = PARAMS[m.nome]

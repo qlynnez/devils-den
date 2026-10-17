@@ -135,9 +135,12 @@ class TrensTest {
 		for (int i = DE_ANTES.length; i < todos.length; i++) {
 			assertFalse(todos[i].categoria.daRua(), todos[i] + ": não é da rua");
 		}
-		// ⛑ 15/10/2026 (M4A4): depois dos aviões e das peças, os MILITARES (Categoria.MILITAR), no fim do enum
+		// ⛑ 15/10/2026 (M4A4): depois dos aviões e das peças, os MILITARES (Categoria.MILITAR), no fim do enum; ⛑ 17/10/2026 (a atualização de
+		// variação; a crítica do plano, ponto 2): depois do CACA, só os tipos da atualização de variação, na ordem do plano §9.2
 		boolean militares = false;
-		for (int i = deAntes; i < todos.length; i++) {
+		int fim = TipoDeCarro.CACA.ordinal() + 1;
+		assertEquals(MilitaresTest.DA_VARIACAO_NO_FIM, List.of(todos).subList(fim, todos.length), "depois do CACA, só os da variação");
+		for (int i = deAntes; i < fim; i++) {
 			TipoDeCarro.Categoria c = todos[i].categoria;
 			militares |= c == TipoDeCarro.Categoria.MILITAR;
 			if (militares) {
@@ -271,7 +274,8 @@ class TrensTest {
 		for (TipoDeCarro t : novos()) {
 			// as seções de avião (M4A2a): as formas pelo papel (AmassadoDoAviao); o AvioesBaseTest confere. Os militares (M4A4) amassam
 			// como os carros e os caminhões: o MilitaresTest confere
-			if (t.aviao() || t.militar()) {
+			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo (MAQUINA) amassa como os caminhões (a frente reta): o CarrosTest confere
+			if (t.aviao() || t.militar() || MilitaresTest.DA_VARIACAO_NO_FIM.contains(t)) {
 				continue;
 			}
 			for (Amassado.Zona z : Amassado.Zona.values()) {
@@ -578,6 +582,21 @@ class TrensTest {
 		}
 	}
 
+	/** O prefixo da cópia embutida de um tipo da rua (cm_ e ct_, a moto da caçamba; tb_ e tbb_, a bicicleta do teto), ou "". */
+	private static String copia(String dono) {
+		for (String prefixo : new String[] {"cm_", "ct_", "tb_", "tbb_"}) {
+			if (dono.startsWith(prefixo)) {
+				return prefixo;
+			}
+		}
+		return "";
+	}
+
+	/** O grupo do acessório é um dos da atualização de variação (TipoDeCarro.ACESSORIOS_DA_VARIACAO)? */
+	private static boolean daVariacao(String extra) {
+		return extra.startsWith("extra_") && TipoDeCarro.ACESSORIOS_DA_VARIACAO.contains(extra.substring(6));
+	}
+
 	/** Uma face pintada: de quem é, o acessório (ou ""), se é de um plano, o eixo, o sentido e o retângulo nos outros dois. */
 	private record Face(String dono, String extra, boolean plano, int eixo, int sentido, double[] ret) {
 	}
@@ -592,7 +611,19 @@ class TrensTest {
 		// quadrado: a ordem do desenho decide, sem pontilhar; o vidro é assim nos carros), dois sólidos encostados de costas (as
 		// faces ficam uma dentro da outra), as formas amassadas, os acessórios entre si e as peças de giros diferentes.
 		String[] nomesFace = {"west", "east", "down", "up", "north", "south"};
-		for (TipoDeCarro t : novos()) {
+		// ⛑ 17/10/2026 (a atualização de variação; o plano §5.2, as provas): também os carros da rua com os acessórios novos (a carga no teto e na
+		// caçamba, o baú de entrega), só nas brigas em que uma das faces é de um acessório da variação (a geometria de antes deles não muda)
+		List<TipoDeCarro> tipos = new ArrayList<>(novos());
+		for (TipoDeCarro t : TipoDeCarro.values()) {
+			boolean comVariacao = false;
+			for (int i = 0; i < t.quantosExtras(); i++) {
+				comVariacao |= t.daVariacao(i);
+			}
+			if (t.categoria.daRua() && comVariacao) {
+				tipos.add(t);
+			}
+		}
+		for (TipoDeCarro t : tipos) {
 			JsonObject json = json(t);
 			List<BufferedImage> camadas = camadas(t);
 			JsonObject res = json.getAsJsonObject("resolution");
@@ -689,6 +720,14 @@ class TrensTest {
 						Face q = faces.get(j);
 						if (p.dono().equals(q.dono()) || !p.extra().isEmpty() && !q.extra().isEmpty() && !p.extra().equals(q.extra())
 								|| !p.plano() && !q.plano() && p.sentido() != q.sentido()) {
+							continue;
+						}
+						if (t.categoria.daRua() && !daVariacao(p.extra()) && !daVariacao(q.extra())) {
+							continue;
+						}
+						// a cópia embutida de um tipo da rua (a moto da caçamba, a bicicleta do teto: lab/veiculos/_carga_no_carro.py, embutir) é o
+						// modelo dele, que este teste não confere (é da rua): as brigas dentro dela são as do original; as dela com o carro, sim
+						if (!copia(p.dono()).isEmpty() && copia(p.dono()).equals(copia(q.dono()))) {
 							continue;
 						}
 						double area = Math.max(0, Math.min(p.ret()[1], q.ret()[1]) - Math.max(p.ret()[0], q.ret()[0]))

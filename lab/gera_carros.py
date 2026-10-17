@@ -272,6 +272,31 @@ def lateral(m, z0, z1, x_meio, y0, y1, nome, grupo="carro"):
         m.cubo(f"{nome}_{lado}", (x, y0, z0), (x + 1, y1, z1), faces={interno: "interior"}, grupo=g)
 
 
+def _carga():
+    """A ajuda da carga presa no carro (a atualização de variação, 17/10/2026: lab/veiculos/_carga_no_carro.py): o bagageiro, as malas,
+    a lona, a bicicleta do teto e a moto da caçamba, acessórios de chance 0 que o decorador (mods/carros Variacoes) liga."""
+    pasta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "veiculos")
+    if pasta not in sys.path:
+        sys.path.insert(0, pasta)
+    import _carga_no_carro
+    return _carga_no_carro
+
+
+def _teto(m, meio, y, z0, z1, bicicleta=True):
+    """Os ACESSÓRIOS DO TETO da atualização de variação (17/10/2026): o bagageiro (teto_bagageiro) com as malas (teto_malas_a, teto_malas_b)
+    ou a lona (teto_lona) e, nos que levam, a bicicleta no suporte (teto_bicicleta, teto_bicicleta_b). O perfil de cada um vai para o
+    m.perfil_extras (o lab/tipos_java.py lê): o alto dos cubos que não são girados (a regra do CarrosTest)."""
+    cc = _carga()
+    y_carga = cc.bagageiro(m, meio, y, z0, z1)
+    cc.malas_a(m, meio, y_carga, z0, z1)
+    cc.malas_b(m, meio, y_carga, z0, z1)
+    cc.lona(m, meio, y_carga, z0, z1)
+    if bicicleta:
+        m.perfil_extras = getattr(m, "perfil_extras", {})
+        for v in (0, 1):
+            m.perfil_extras["teto_bicicleta" + ("_b" if v else "")] = cc.bicicleta_no_teto(m, meio, y, z0, z1, v)
+
+
 def hatch():
     m = Modelo("hatch")
     meio = 14
@@ -292,6 +317,7 @@ def hatch():
     m.cubo("tampa", (-meio + 1, 3, 25), (meio - 1, 13, 28), faces={"s": "traseira", "n": "interior", "b": "chassi"},
            grupo="porta_malas")
     rodas(m, meio - 2, -18, 17)
+    _teto(m, meio, 23, -7, 23)
     return m
 
 
@@ -314,6 +340,7 @@ def seda():
     m.grupo("porta_malas", (0, 14, 19))
     m.cubo("tampa", (-meio + 1, 13, 19), (meio - 1, 14, 33), faces={"b": "interior"}, grupo="porta_malas")
     rodas(m, meio - 2, -22, 22)
+    _teto(m, meio, 23, -9, 16)
     return m
 
 
@@ -338,6 +365,11 @@ def picape():
     m.grupo("porta_malas", (0, 13, 35))
     m.cubo("tampa", (-meio + 1, 13, 35), (meio - 1, 18, 36), faces={"n": "interior", "s": "traseira"}, grupo="porta_malas")
     rodas(m, meio - 2, -24, 23, raio=5)
+    # a moto na caçamba (a atualização de variação, 17/10/2026): de pé com as cintas, ou tombada; o piso da caçamba em y 13
+    cc = _carga()
+    # (o meio da moto a 23,25: um quarto de px fora da grade das faces da caçamba e da tampa, nenhuma no plano de outra)
+    m.perfil_extras = {"cacamba_moto": cc.moto_na_cacamba(m, 13, 23.25, False), "cacamba_moto_tombada": cc.moto_na_cacamba(m, 13, 23.25, True)}
+    cc.cintas_da_moto(m, 13, 23.25)
     return m
 
 
@@ -370,6 +402,7 @@ def van():
     m.grupo("porta_malas", (0, 28, 32))
     m.cubo("tampa", (-meio + 1, 3, 32), (meio - 1, 28, 33), faces={"n": "interior", "s": "traseira_alta"}, grupo="porta_malas")
     rodas(m, meio - 2, -21, 21, raio=5)
+    _teto(m, meio, 30, -18, 22, bicicleta=False)
     return m
 
 
@@ -926,6 +959,99 @@ def _chapa(base, det, ferr, reg, material, vidro, rng, face):
                 det[y:y + 2, x:x + 2, 3] = 255
 
 
+# ------------------------------------------------------------------------- as peças reconhecíveis (a atualização de variação)
+# 17/10/2026, a frente 1V (o pedido do dono de 16/10/2026: as peças "indistinguíveis — parecem blocos pretos genéricos"; o plano da
+# variação, §5.2 B e C, §9.7): o contraste antes do detalhe. Só as peças soltas dos carros e o caminhão de lixo usam estes: os veículos
+# de antes não leem nenhuma chave nova (os PNG deles só mudam onde o modelo mudou).
+
+
+def _banda(det, reg, rng, face):
+    """A BANDA DE RODAGEM do pneu velho (a arte comum do pneu, §9.7): a borracha cinza de pó e sol (não preta), com os sulcos na
+    diagonal mais escuros, a cada 3 px."""
+    h, w = _bloco(det, reg, (92, 88, 81), 10, rng)
+    u0, v0, u1, v1 = reg
+    yy, xx = np.mgrid[0:h, 0:w]
+    sulco = ((xx + yy) % 3) == 0
+    det[v0:v1, u0:u1, :3][sulco] = (np.array((60, 58, 54)) + (rng.random((int(sulco.sum()), 3)) - 0.5) * 6).clip(0, 255).astype(np.uint8)
+    if face in ("n", "s", "l", "o") and h >= 3:
+        # o OMBRO redondo do pneu: a linha escura em cima e embaixo da banda (na pilha, o vão escuro entre um pneu e o outro)
+        det[v0, u0:u1, :3] = (44, 42, 39)
+        det[v1 - 1, u0:u1, :3] = (44, 42, 39)
+
+
+def _forro(det, reg, rng, face):
+    """O FORRO de dentro da porta caída (de cara para cima, a porta mostra ele): o painel cinza-bege, o descanso de braço (a faixa escura
+    ao comprido), a maçaneta de dentro (o ponto claro), a manivela e o alto-falante redondo (o anel escuro com o miolo)."""
+    h, w = _bloco(det, reg, (132, 124, 110), 10, rng)
+    u0, v0, u1, v1 = reg
+    if h < 4 or w < 6:
+        return
+    yy, xx = np.mgrid[0:h, 0:w]
+    # o descanso de braço: uma faixa de 2 px a um terço, de ponta a ponta do lado mais comprido
+    if w >= h:
+        faixa = (yy >= h // 3) & (yy < h // 3 + 2)
+        cx, cy = w * 0.72, h * 0.70
+    else:
+        faixa = (xx >= w // 3) & (xx < w // 3 + 2)
+        cx, cy = w * 0.70, h * 0.72
+    det[v0:v1, u0:u1, :3][faixa] = (72, 68, 62)
+    r = max(1.5, min(w, h) * 0.18)
+    d = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
+    det[v0:v1, u0:u1, :3][(d <= r) & (d > r - 1)] = (46, 44, 42)
+    det[v0:v1, u0:u1, :3][d <= max(0.6, r * 0.35)] = (70, 68, 64)
+    # a maçaneta de dentro (o cromo) e a manivela
+    det[v0 + max(0, h // 3 - 2), u0 + max(0, w // 5), :3] = (176, 176, 170)
+    det[v0 + min(h - 1, h // 3 + 3), u0 + max(0, w // 5) + 1, :3] = (60, 58, 54)
+
+
+def _esqueleto(det, reg, rng, face):
+    """O ESQUELETO DE REFORÇO de baixo do capô (o primer escuro) com o X claro e as bordas: aparece do lado que levantou."""
+    h, w = _bloco(det, reg, (74, 70, 62), 10, rng)
+    u0, v0, u1, v1 = reg
+    yy, xx = np.mgrid[0:h, 0:w]
+    if h > 1 and w > 1:
+        a = np.abs(yy / max(1, h - 1) - xx / max(1, w - 1)) < 0.6 / max(h, w) * 2
+        b = np.abs(yy / max(1, h - 1) - (1 - xx / max(1, w - 1))) < 0.6 / max(h, w) * 2
+        borda = (yy == 0) | (yy == h - 1) | (xx == 0) | (xx == w - 1)
+        det[v0:v1, u0:u1, :3][a | b | borda] = (104, 98, 86)
+
+
+def _lasca(det, reg, rng, face):
+    """A LASCA DE VIDRO no chão (as miudezas e a moldura da porta): o vidro esverdeado com o pixel de brilho."""
+    h, w = _bloco(det, reg, (124, 140, 144), 12, rng)
+    u0, v0, u1, v1 = reg
+    det[v0, u0, :3] = (214, 222, 224)
+
+
+def _grade_de_carro(det, reg, rng, face):
+    """A GRADE da frente do carro (a frente arrancada): as aletas deitadas escuras e o quadro cinza em volta."""
+    h, w = _bloco(det, reg, (92, 90, 86), 8, rng)
+    u0, v0, u1, v1 = reg
+    for y in range(v0 + 1, v1 - 1, 2):
+        det[y, u0 + 1:u1 - 1, :3] = (32, 32, 31)
+
+
+def _colmeia(det, reg, rng, face):
+    """A COLMEIA do radiador solto (o alumínio, em qualquer face): as aletas claras em pé com o vão escuro entre elas, o quadro de aço e
+    umas aletas amassadas e enferrujadas."""
+    h, w = _bloco(det, reg, (132, 130, 122), 8, rng)
+    u0, v0, u1, v1 = reg
+    for x in range(u0 + 1, u1 - 1, 2):
+        det[v0:v1, x, :3] = (det[v0:v1, x, :3] * 0.55).astype(np.uint8)
+    mancha = (ruido(int(rng.integers(1 << 30)), (h, w), escala=2) > 0.7) & (rng.random((h, w)) < 0.7)
+    det[v0:v1, u0:u1, :3][mancha] = (np.array((112, 64, 34)) + (rng.random((int(mancha.sum()), 3)) - 0.5) * 18).clip(0, 255).astype(np.uint8)
+
+
+MATERIAIS_FIXOS.update({
+    "banda": _banda,
+    "forro": _forro,
+    "esqueleto": _esqueleto,
+    "lasca": _lasca,
+    "grade_de_carro": _grade_de_carro,
+    "colmeia": _colmeia,
+})
+
+
 def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
     u0, v0, u1, v1 = reg
     if u1 <= u0 or v1 <= v0:
@@ -1004,6 +1130,11 @@ def pintar_face(base, det, ferr, reg, material, vidro, rng, face="n"):
             lente[1, 1:min(w - 1, 3)] = np.minimum(255, cor * 0.5 + 140)
         det[v0:v1, u0:u1, :3] = lente.astype(np.uint8)
         det[v0:v1, u0:u1, 3] = 255
+        return
+    if material.startswith("tecido:"):
+        # o pano e o plástico da carga (a atualização de variação, 17/10/2026: as malas, as cintas, os sacos): a cor fixa na camada dos
+        # detalhes, sem tingir e sem ferrugem (o pano não enferruja), com o grão do tecido
+        _bloco(det, reg, cor_hex(material[7:]), 12, rng)
         return
     if material.startswith("cor:"):
         # a pintura de cor fixa (a viatura, o caminhão de bombeiro): vai na camada dos detalhes, sem tingir,

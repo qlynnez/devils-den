@@ -43,9 +43,13 @@ class PreviaDasPecasSoltasTest {
 	private static final int QUADRO = 14;
 	private static final Map<TipoDeCarro, Color> CORES = Map.of(TipoDeCarro.PECA_RODA_DE_CARRO, new Color(30, 30, 30), TipoDeCarro.PECA_RODA,
 			new Color(10, 10, 10), TipoDeCarro.PECA_PORTA_DE_CARRO, new Color(200, 60, 40), TipoDeCarro.PECA_CAPO, new Color(60, 110, 200),
-			TipoDeCarro.PECA_PARA_CHOQUE, new Color(120, 60, 160), TipoDeCarro.PECA_MIUDEZAS, new Color(90, 190, 200));
+			TipoDeCarro.PECA_PARA_CHOQUE, new Color(120, 60, 160), TipoDeCarro.PECA_MIUDEZAS, new Color(90, 190, 200),
+			// 17/10/2026 (a atualização de variação): a frente arrancada, o radiador e as engrenagens
+			TipoDeCarro.PECA_FRENTE_DE_CARRO, new Color(220, 150, 40), TipoDeCarro.PECA_RADIADOR, new Color(150, 150, 140), TipoDeCarro.PECA_ENGRENAGENS,
+			new Color(80, 80, 70));
 	private static final Map<TipoDeCarro, String> LETRAS = Map.of(TipoDeCarro.PECA_RODA_DE_CARRO, "R", TipoDeCarro.PECA_RODA, "G",
-			TipoDeCarro.PECA_PORTA_DE_CARRO, "P", TipoDeCarro.PECA_CAPO, "C", TipoDeCarro.PECA_PARA_CHOQUE, "B", TipoDeCarro.PECA_MIUDEZAS, "M");
+			TipoDeCarro.PECA_PORTA_DE_CARRO, "P", TipoDeCarro.PECA_CAPO, "C", TipoDeCarro.PECA_PARA_CHOQUE, "B", TipoDeCarro.PECA_MIUDEZAS, "M",
+			TipoDeCarro.PECA_FRENTE_DE_CARRO, "F", TipoDeCarro.PECA_RADIADOR, "D", TipoDeCarro.PECA_ENGRENAGENS, "E");
 
 	private record Cena(Trecho t, Carro carro, List<Carro> vizinhos, List<Carro> pecas) {
 	}

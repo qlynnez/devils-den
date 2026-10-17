@@ -97,6 +97,12 @@ def ficha(nome):
     m = g.gerar(nome)
     meta = dict(CARROS.get(nome, {}))
     meta.update(g.METAS.get(nome, {}))
+    # o perfil dos acessórios que o próprio modelo mede (a atualização de variação, 17/10/2026: a carga no teto e na caçamba,
+    # lab/veiculos/_carga_no_carro.py, com a bicicleta e a moto embutidas, de grupos girados que esta conta não gira)
+    if getattr(m, "perfil_extras", None):
+        pe = dict(meta.get("perfilExtras", {}))
+        pe.update(m.perfil_extras)
+        meta["perfilExtras"] = pe
     base = [c for c in m.cubos if normal(c) and c["grupo"] != "rodas" or c["grupo"] == "rodas"]
     base = [c for c in base if extra_de(m, c) is None and not fora_da_caixa(m, c, meta)]
     largura = round(max(c["ate"][0] for c in base) - min(c["de"][0] for c in base), 3)

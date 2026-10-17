@@ -41,17 +41,33 @@ import com.devilsden.ruinas.estrada.GeometriaDoTrilho;
  * b, c, d e e2 do plano) ficam no fim: cada parte escreve só no dela (docs/design/estudos/m4a2/plano.md, 8.2).
  */
 public enum TipoDeCarro {
-	HATCH(new Ficha(Categoria.CARRO, 58, 28).abertura(1.5F).eixos(-18, 17).massa(1.0F)
-			.perfil(new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}})),
-	SEDA(new Ficha(Categoria.CARRO, 68, 28).abertura(1.2F).eixos(-22, 22).massa(1.2F)
-			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}})),
-	PICAPE(new Ficha(Categoria.CARRO, 74, 30).abertura(-1.5F).eixos(-24, 23).massa(1.6F)
-			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}})),
-	VAN(new Ficha(Categoria.CARRO, 68, 30).abertura(1.4F).eixos(-21, 21).massa(1.8F).afunda(1)
-			.perfil(new int[][] {{-34, -28, 12}, {-28, 34, 30}})),
-	PICAPE_DUPLA(new Ficha(Categoria.CARRO, 80, 30).abertura(-1.5F).eixos(-27, 27).massa(2.0F).afunda(2)
-			.extras(new String[] {"capota", "santo_antonio"}, new double[] {0.2, 0.45})
-			.perfil(new int[][] {{-40, -20, 13}, {-20, 13, 25}, {13, 40, 18}, {15, 16, 25, 1}})),
+	HATCH(new Ficha(Categoria.CARRO, 58, 28)
+			.abertura(1.5F)
+			.eixos(-18, 17).massa(1.0F)
+			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5)
+			.perfil(new int[][] {{-29, -9, 13}, {-9, 25, 23}, {25, 29, 13}, {-7, 23, 25, 0}, {-6, 22, 40, 1}, {-6, 22, 40, 2}, {-7, 7, 32, 3}, {-6, 6, 31, 4}, {9, 20, 30, 5}})),
+	SEDA(new Ficha(Categoria.CARRO, 68, 28)
+			.abertura(1.2F)
+			.eixos(-22, 22).massa(1.2F)
+			.extras(new String[] {"teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0, 0, 0, 0, 0, 0}, 0, 1, 2, 3, 4, 5)
+			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-9, 16, 25, 0}, {-10, 18, 40, 1}, {-10, 18, 40, 2}, {-9, 4, 32, 3}, {-8, 4, 31, 4}, {4, 16, 30, 5}})),
+	PICAPE(new Ficha(Categoria.CARRO, 74, 30)
+			.abertura(-1.5F)
+			.eixos(-24, 23).massa(1.6F)
+			.extras(new String[] {"cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada"}, new double[] {0, 0, 0})
+			.perfil(new int[][] {{-37, -14, 13}, {-14, 6, 24}, {6, 37, 18}, {18, 20, 31, 0}, {8, 39, 31, 1}, {8, 39, 25, 2}})),
+	VAN(new Ficha(Categoria.CARRO, 68, 30)
+			.abertura(1.4F)
+			.eixos(-21, 21).massa(1.8F)
+			.afunda(1)
+			.extras(new String[] {"teto_bagageiro", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0, 0, 0, 0}, 0, 1, 2, 3)
+			.perfil(new int[][] {{-34, -28, 12}, {-28, 34, 30}, {-18, 22, 32, 0}, {-18, -4, 39, 1}, {-17, -5, 38, 2}, {3, 14, 37, 3}})),
+	PICAPE_DUPLA(new Ficha(Categoria.CARRO, 80, 30)
+			.abertura(-1.5F)
+			.eixos(-27, 27).massa(2.0F)
+			.afunda(2)
+			.extras(new String[] {"capota", "santo_antonio", "teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b", "teto_lona", "teto_malas_a", "teto_malas_b"}, new double[] {0.2, 0.45, 0, 0, 0, 0, 0, 0}, 2, 3, 4, 5, 6, 7)
+			.perfil(new int[][] {{-40, -20, 13}, {-20, 13, 25}, {13, 40, 18}, {15, 16, 25, 1}, {-19, 12, 27, 2}, {-18, 10, 42, 3}, {-18, 10, 42, 4}, {-19, -5, 34, 5}, {-18, -6, 33, 6}, {-3, 9, 32, 7}})),
 	POLICIA(new Ficha(Categoria.SERVICO, 68, 28).abertura(1.2F).eixos(-22, 22).massa(1.4F).afunda(1)
 			.extras(new String[] {"giroflex", "impulsor"}, new double[] {0.85, 0.7}, 0)
 			.perfil(new int[][] {{-34, -11, 13}, {-11, 18, 23}, {18, 34, 14}, {-2, 2, 25, 0}})),
@@ -88,11 +104,15 @@ public enum TipoDeCarro {
 			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
 			.extras(new String[] {"canhao", "escada", "giroflex"}, new double[] {0.4, 0.75, 0.8}, 0, 1, 2)
 			.perfil(new int[][] {{-64, 64, 44}, {43, 56, 46, 0}, {-44, 50, 46, 1}, {-61, 63, 46, 2}})),
-	MOTO(new Ficha(Categoria.MOTO, 30, 12).abertura(0.8F).eixos(-10, 10).massa(0.12F).portas(4).afunda(0)
+	MOTO(new Ficha(Categoria.MOTO, 30, 12)
+			.abertura(0.8F)
+			.eixos(-10, 10).massa(0.12F)
+			.portas(4)
+			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.extras(new String[] {"bau", "carenagem"}, new double[] {0.25, 0.15})
+			.extras(new String[] {"bau", "carenagem", "entrega"}, new double[] {0.25, 0.15, 0})
 			.secao(new double[][] {{-1, 0}, {1, 0}, {5, 4}, {6, 15}, {6, 18}, {-6, 18}, {-6, 15}, {-5.5, 1.4}, {-4.8, 0.8}})
-			.perfil(new int[][] {{-15, 15, 18}, {8, 15, 19, 0}})),
+			.perfil(new int[][] {{-15, 15, 18}, {8, 15, 19, 0}, {7, 15, 22, 2}})),
 	BICICLETA(new Ficha(Categoria.BICICLETA, 28, 10).abertura(0.0F).eixos(-9, 9).massa(0.015F).portas(0).semRodas(1.5).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"cesta", "garupa"}, new double[] {0.2, 0.35})
@@ -390,23 +410,74 @@ public enum TipoDeCarro {
 	PECA_RODA_DE_CARRO(new Ficha(Categoria.PECA, 10, 4).abertura(0.0F).eixos(0, 0).massa(0.02F).portas(0).semRodas(2).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-5, 5, 10}})),
-	PECA_PORTA_DE_CARRO(new Ficha(Categoria.PECA, 16, 20).abertura(0.0F).eixos(0, 0).massa(0.03F).portas(0).semRodas(0).afunda(0)
+	PECA_PORTA_DE_CARRO(new Ficha(Categoria.PECA, 16, 19)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.03F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.perfil(new int[][] {{-8, 8, 2}})),
-	PECA_CAPO(new Ficha(Categoria.PECA, 18, 26).abertura(0.0F).eixos(0, 0).massa(0.03F).portas(0).semRodas(0).afunda(0)
+			.perfil(new int[][] {{-8, 5, 2}, {5, 8, 3}})),
+	PECA_CAPO(new Ficha(Categoria.PECA, 17, 24)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.03F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
-			.perfil(new int[][] {{-9, -2, 1}, {-2, 3, 2}, {3, 9, 1}})),
+			.perfil(new int[][] {{-9, -4, 3}, {-4, 5, 5}, {5, 9, 3}})),
 	PECA_PARA_CHOQUE(new Ficha(Categoria.PECA, 28, 4).abertura(0.0F).eixos(0, 0).massa(0.02F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.perfil(new int[][] {{-14, 14, 2}})),
-	PECA_MIUDEZAS(new Ficha(Categoria.PECA, 16, 16).abertura(0.0F).eixos(0, 0).massa(0.005F).portas(0).semRodas(0).afunda(0)
+	PECA_MIUDEZAS(new Ficha(Categoria.PECA, 12, 12)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.005F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"cacos", "calota", "retrovisor"}, new double[] {0, 0, 0}, 0, 1, 2)
-			.perfil(new int[][] {{-8, 8, 1}, {2, 5, 2, 2}})),
+			.perfil(new int[][] {{-6, 6, 1}, {1, 4, 2, 2}})),
 	PECA_PNEUS_EMPILHADOS(new Ficha(Categoria.PECA, 10, 11).abertura(0.0F).eixos(0, 0).massa(0.1F).portas(0).semRodas(0).afunda(0)
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"pneu_3", "pneu_4", "pneu_5"}, new double[] {0.6, 0.4, 0.2}, 0, 1, 2)
 			.perfil(new int[][] {{-5, 5, 8}, {-5, 4, 12, 0}, {-4, 5, 16, 1}, {-5, 5, 20, 2}})),
+	// --- A ATUALIZAÇÃO DE VARIAÇÃO (17/10/2026, a frente 1V; o plano da variação §9.2): as PEÇAS NOVAS DOS CARROS (PECA; o pedido do dono de
+	// 16/10/2026: a frente arrancada, o motor, o radiador e as engrenagens, "priorizar textura e reduzir o tamanho do objeto"), depois das
+	// peças de 16/10/2026 e antes dos militares (o JuntoDosCarrosTest exige as peças antes do JIPE; a ficha guardada lê o tipo pelo nome: os
+	// saves não estragam). Os modelos em lab/veiculos/peca_*.py; as fichas, do lab/tipos_java.py. Quem as põe: o JuntoDosCarros e o NaOficina ---
+	PECA_FRENTE_DE_CARRO(new Ficha(Categoria.PECA, 8, 26)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.03F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-4, 4, 3}})),
+	PECA_MOTOR(new Ficha(Categoria.PECA, 7, 9)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.12F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-4, 4, 6}})),
+	PECA_RADIADOR(new Ficha(Categoria.PECA, 10, 14)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.04F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-5, 5, 2}})),
+	PECA_ENGRENAGENS(new Ficha(Categoria.PECA, 6, 7)
+			.abertura(0.0F)
+			.eixos(0, 0).massa(0.02F)
+			.portas(0)
+			.semRodas(0)
+			.afunda(0)
+			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
+			.perfil(new int[][] {{-3, 3, 2}})),
 	// --- M4A4 (15/10/2026): os VEÍCULOS MILITARES (Categoria.MILITAR, fora da rua: nenhum aparece no trânsito comum; quem os põe é o
 	// Militares, para a base e o bloqueio das etapas seguintes). Os modelos em lab/veiculos/jipe.py, caminhao_militar.py, blindado.py,
 	// helicoptero.py e caca.py (a camuflagem e o número pintado: _militar.py); as fichas, do lab/tipos_java.py. O helicóptero e o caça
@@ -446,6 +517,18 @@ public enum TipoDeCarro {
 			.formas(0b1, 0b1, 0b1, 0b1, 0b1)
 			.extras(new String[] {"canopi", "canopi_aberto", "numero_a", "numero_b", "tanque", "trem"}, new double[] {0.6, 0.2, 0.35, 0.25, 0.25, 0.7})
 			.raio(142).caixas(new int[][] {{-12, 21, -60, 12, 47, 110}, {-18, 26, -56, 18, 40, -10}, {-10, 26, -80, 10, 42, -60}, {-8, 28, -96, 8, 40, -80}, {-5, 29, -120, 5, 38, -96}, {-28, 27, -23, -12, 36, 40}, {-44, 27, -9, -28, 36, 40}, {-60, 27, 5, -44, 36, 40}, {-76, 27, 19, -60, 36, 40}, {-44, 30, 88, -12, 39, 108}, {12, 27, -23, 28, 36, 40}, {28, 27, -9, 44, 36, 40}, {44, 27, 5, 60, 36, 40}, {60, 27, 19, 76, 36, 40}, {12, 30, 88, 44, 39, 108}, {-5, 47, 74, 5, 86, 112}, {-6, 40, -80, 6, 49, -58, 0}, {-5, 0, -82, 5, 26, -73, 5}, {-20, 0, 2, -11, 30, 12, 5}, {11, 0, 2, 20, 30, 12, 5}})),
+	// --- A ATUALIZAÇÃO DE VARIAÇÃO (17/10/2026, a frente 1V; o plano §9.2): o CAMINHÃO DE LIXO (o pedido do dono de 16/10/2026, item 2), MAQUINA
+	// (fora da rua: a Mistura nunca o sorteia; quem o põe é o NaColeta), no fim do enum, depois do CACA: nenhum ordinal de antes anda. O modelo
+	// em lab/veiculos/caminhao_de_lixo.py; a pintura, Pinturas.daColeta ---
+	CAMINHAO_DE_LIXO(new Ficha(Categoria.MAQUINA, 136, 40)
+			.abertura(1.3F)
+			.eixos(-54, 34).massa(9.0F)
+			.semRodas(5)
+			.afunda(0)
+			.frenteReta(new int[][] {{0, 0}, {3, 11}, {9, 5}, {3, 11}, {3, 11}, {0, 0}, {1, 11}, {12, 25}})
+			.formas(0b11111111, 0b1, 0b100011, 0b1111111, 0b1111111)
+			.extras(new String[] {"basculador", "espelhos", "giroflex", "quebra_sol", "sacos"}, new double[] {0, 0, 0, 0, 0})
+			.perfil(new int[][] {{-68, -40, 46}, {-40, 6, 47}, {6, 68, 52}, {-60, -57, 49, 2}})),
 	;
 
 	/**
@@ -679,6 +762,22 @@ public enum TipoDeCarro {
 			}
 		}
 		return 0;
+	}
+
+	/**
+	 * OS ACESSÓRIOS DA ATUALIZAÇÃO DE VARIAÇÃO (17/10/2026, a frente 1V; o plano §9.2): a carga presa no teto (o bagageiro, as malas, a lona, a
+	 * bicicleta), na caçamba (a moto de pé ou tombada e as cintas) e o baú de entrega. A chance deles na ficha é 0 e quem os liga é o decorador
+	 * (Variacoes); o nome vem depois dos de antes de cada tipo (o bit é a ordem alfabética: os de antes não andam).
+	 */
+	public static final java.util.Set<String> ACESSORIOS_DA_VARIACAO = java.util.Set.of("teto_bagageiro", "teto_bicicleta", "teto_bicicleta_b",
+			"teto_lona", "teto_malas_a", "teto_malas_b", "cacamba_cintas", "cacamba_moto", "cacamba_moto_tombada", "entrega");
+
+	/**
+	 * O i-ésimo acessório é da atualização de variação? O sorteio da pintura (Pinturas.de) não tira o dado dele (a crítica do plano, ponto 3:
+	 * o NaIndustria.deServico reusa o sorteio depois do Pinturas.de, e um dado a mais mudaria os carros dos distritos de hoje).
+	 */
+	public boolean daVariacao(int i) {
+		return ACESSORIOS_DA_VARIACAO.contains(this.extras[i]);
 	}
 
 	// ------------------------------------------------------------------------------------- as portas

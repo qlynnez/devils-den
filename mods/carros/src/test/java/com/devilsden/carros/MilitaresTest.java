@@ -53,7 +53,10 @@ class MilitaresTest {
 		TipoDeCarro.Categoria[] cs = TipoDeCarro.Categoria.values();
 		assertEquals(TipoDeCarro.Categoria.MILITAR, cs[cs.length - 1]);
 		TipoDeCarro[] todos = TipoDeCarro.values();
-		assertEquals(TipoDeCarro.CACA, todos[todos.length - 1]);
+		// ⛑ 17/10/2026 (a atualização de variação; a crítica do plano, ponto 2): o CACA era o último do enum; agora, depois dele, só os tipos da
+		// atualização de variação, na ordem do plano §9.2 (DA_VARIACAO_NO_FIM: o caminhão de lixo); os militares continuam juntos, nesta ordem
+		assertEquals(DA_VARIACAO_NO_FIM, List.of(todos).subList(TipoDeCarro.CACA.ordinal() + 1, todos.length), "depois do CACA");
+		assertEquals(Militares.TIPOS, List.of(todos).subList(TipoDeCarro.JIPE.ordinal(), TipoDeCarro.CACA.ordinal() + 1), "os militares juntos e em ordem");
 		// o sorteio da rua nunca dá um militar
 		for (Mistura.Lugar l : Mistura.Lugar.values()) {
 			for (int i = 0; i <= 2000; i++) {
@@ -74,13 +77,20 @@ class MilitaresTest {
 	 */
 	static final long DIGITAL_DA_RUA = -6243016872178202943L;
 
+	/**
+	 * Os tipos da ATUALIZAÇÃO DE VARIAÇÃO no fim do enum, depois do CACA, na ordem do plano da variação §9.2 (17/10/2026: o caminhão de lixo,
+	 * MAQUINA, fora da rua). Ficam fora da impressão digital como os militares e as peças (nenhum sorteio da rua os dá).
+	 */
+	static final List<TipoDeCarro> DA_VARIACAO_NO_FIM = List.of(TipoDeCarro.CAMINHAO_DE_LIXO);
+
 	@Test
 	void osSorteiosDosCarrosDeHojeNaoMudam() {
 		long h = 1125899906842597L;
 		for (TipoDeCarro t : TipoDeCarro.values()) {
 			// ⛑ 16/10/2026 (as peças soltas dos carros): os tipos novos das peças (JuntoDosCarros.TIPOS, antes dos militares) ficam de fora,
 			// como os militares: nenhum sorteio da rua os dá, e os de antes não mudam de nome, de categoria nem de ordem (o número é o mesmo)
-			if (t.militar() || JuntoDosCarros.TIPOS.contains(t)) {
+			// ⛑ 17/10/2026 (a atualização de variação): o caminhão de lixo também (DA_VARIACAO_NO_FIM; as peças novas estão no TIPOS)
+			if (t.militar() || JuntoDosCarros.TIPOS.contains(t) || DA_VARIACAO_NO_FIM.contains(t)) {
 				continue;
 			}
 			h = 31 * h + t.name().hashCode();

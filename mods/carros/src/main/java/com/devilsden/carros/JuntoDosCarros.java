@@ -43,11 +43,31 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * nada flutua nem entra no chão; a parede, o meio-fio, o degrau de meio bloco e o barranco recusam a peça), se todas as células dela
  * estão livres (nada dentro de parede, de poste ou de outro veículo) e se não encosta em nenhum veículo nem noutra peça (o retângulo de
  * cada um, com a folga). Os números (as chances, as distâncias) são PROPOSTA do agente.
+ * <p>
+ * AS PEÇAS RECONHECÍVEIS (a atualização de variação, 17/10/2026, a frente 1V; o pedido do dono de 16/10/2026: as peças "indistinguíveis —
+ * parecem blocos pretos genéricos"; o plano da variação §5.2 B e C): a porta de 2 px com o forro, caída de cara no chão em PORTA_DE_CARA (o
+ * forro para cima); o capô em tenda; a FRENTE ARRANCADA (o para-choque na cor do carro com a grade e os faróis) no lugar do para-choque da
+ * frente do batido pesado (o para-choque fica o de trás e o da frente leve), de costas ou de cara no chão; as miudezas menores, com o
+ * retrovisor na cor do carro; o RADIADOR do lado da frente arrancada da batida na parede; as ENGRENAGENS do diferencial aberto do caminhão sem
+ * rodas. Os sorteios novos saem de um sorteio à parte (SAL_DAS_PECAS_NOVAS): os de antes de cada peça não andam, e o que muda nas peças das
+ * rodovias de hoje é só o que o plano lista (a prova do RodoviasDeAntesTest, a digital pelo sorteio).
  */
 public final class JuntoDosCarros {
 	/** Os tipos novos das peças dos carros (a roda grande é a PECA_RODA dos aviões, de antes). */
 	public static final List<TipoDeCarro> TIPOS = List.of(TipoDeCarro.PECA_RODA_DE_CARRO, TipoDeCarro.PECA_PORTA_DE_CARRO, TipoDeCarro.PECA_CAPO,
-			TipoDeCarro.PECA_PARA_CHOQUE, TipoDeCarro.PECA_MIUDEZAS, TipoDeCarro.PECA_PNEUS_EMPILHADOS);
+			TipoDeCarro.PECA_PARA_CHOQUE, TipoDeCarro.PECA_MIUDEZAS, TipoDeCarro.PECA_PNEUS_EMPILHADOS, TipoDeCarro.PECA_FRENTE_DE_CARRO, TipoDeCarro.PECA_MOTOR,
+			TipoDeCarro.PECA_RADIADOR, TipoDeCarro.PECA_ENGRENAGENS);
+	/** O sal do sorteio das peças novas e das escolhas novas das de antes (a atualização de variação, 17/10/2026: o plano, §9.4). */
+	static final long SAL_DAS_PECAS_NOVAS = 0xCA77_0045L;
+	/** A porta caída de cara no chão (o forro para cima); a frente arrancada de cara no chão (as costas pretas para cima). */
+	static final double PORTA_DE_CARA = 0.5;
+	static final double FRENTE_DE_CARA = 0.4;
+	/** O radiador do lado da frente arrancada da batida na parede; as engrenagens do caminhão sem rodas (o diferencial aberto). */
+	static final double RADIADOR = 0.2;
+	/** O para-choque pintado na cor do carro (os outros, o plástico velho, cinza de sol: PLASTICO). */
+	static final double PARA_CHOQUE_PINTADO = 0.6;
+	static final int PLASTICO = 0x6E6A64;
+	static final double ENGRENAGENS_DO_CAMINHAO = 0.15;
 
 	// ------------------------------------------------------------------------------- as chances (PROPOSTA do agente, 16/10/2026)
 	/** O carro sem rodas tem ao menos uma roda largada perto (o caminhão e o ônibus: RODA_DO_GRANDE); 30% deles, duas. */
@@ -136,9 +156,10 @@ public final class JuntoDosCarros {
 
 	/** O veículo tem as peças soltas (os de quatro rodas e mais da rua: o carro, o de serviço, o ônibus, o caminhão)? */
 	static boolean temPecas(TipoDeCarro t) {
+		// o caminhão de lixo (a atualização de variação, 17/10/2026) é MAQUINA, mas é um caminhão da rua: a roda grande do sem rodas, as engrenagens
 		return switch (t.categoria) {
 			case CARRO, SERVICO, ONIBUS, CAMINHAO -> true;
-			default -> false;
+			default -> t == TipoDeCarro.CAMINHAO_DE_LIXO;
 		};
 	}
 
@@ -185,6 +206,14 @@ public final class JuntoDosCarros {
 		// o virado de cabeça para baixo tem a direita do modelo do outro lado
 		boolean deCabeca = Math.abs(c.rolagem()) > 90;
 		List<Solta> pecas = new ArrayList<>();
+		// o sorteio das escolhas novas (17/10/2026): sempre os mesmos dados, na mesma ordem (a porta de cara, a frente de cara, o radiador, as
+		// engrenagens e os lugares delas), tirados de um sorteio à parte: os de antes de cada peça não andam
+		SplittableRandom novas = new SplittableRandom(Povoados.mistura(c.semente() ^ SAL_DAS_PECAS_NOVAS));
+		boolean portaDeCara = novas.nextDouble() < PORTA_DE_CARA;
+		boolean frenteDeCara = novas.nextDouble() < FRENTE_DE_CARA;
+		double uRadiador = novas.nextDouble();
+		double uEngrenagens = novas.nextDouble();
+		boolean paraChoquePintado = novas.nextDouble() < PARA_CHOQUE_PINTADO;
 		// as rodas do sem rodas
 		SplittableRandom q = sorteio(c.semente(), 1);
 		double uRoda = q.nextDouble();
@@ -232,8 +261,10 @@ public final class JuntoDosCarros {
 			double off = meia + 0.12 + 1.0 * q.nextDouble();
 			float rumo = c.rumo() + (q.nextBoolean() ? 0 : 180) + (float) ((q.nextDouble() - 0.5) * 50);
 			long s = q.nextLong();
-			Lugar l = (a, lat, r) -> peca(TipoDeCarro.PECA_PORTA_DE_CARRO, k.cx + fx * a + dx * lat, k.cz + fz * a + dz * lat, c.chao(), r, 0, c.cor(),
-					c.ferrugem(), 0, 0, s);
+			// a porta de cara no chão (17/10/2026): o forro para cima
+			float rolagemDaPorta = portaDeCara ? 180 : 0;
+			Lugar l = (a, lat, r) -> peca(TipoDeCarro.PECA_PORTA_DE_CARRO, k.cx + fx * a + dx * lat, k.cz + fz * a + dz * lat, c.chao(), r, rolagemDaPorta,
+					c.cor(), c.ferrugem(), 0, 0, s);
 			int ld = lado;
 			pecas.add(new Solta(List.of(l.em(ao, lateral(k, ld, off), rumo), l.em(ao, lateral(k, ld, meia + 0.12), rumo),
 					l.em(ao - 0.5, lateral(k, ld, meia + 0.12), rumo), l.em(ao + 0.5, lateral(k, ld, meia + 0.12), rumo),
@@ -264,21 +295,38 @@ public final class JuntoDosCarros {
 		boolean daFrente = frente > 0 && uFrente < (frente == 2 ? PARA_CHOQUE_PESADA : PARA_CHOQUE_LEVE);
 		boolean deTras = !daFrente && traseira > 0 && uTras < (traseira == 2 ? PARA_CHOQUE_PESADA : PARA_CHOQUE_LEVE);
 		if (!grande && (daFrente || deTras)) {
-			double meia = TipoDeCarro.PECA_PARA_CHOQUE.largura / 32.0;
+			// a FRENTE ARRANCADA (17/10/2026) no lugar do para-choque da frente pesada: atravessada na frente (o comprido dela é o x: o rumo do
+			// carro), na cor dele, de costas ou de cara no chão; os mesmos dados de antes, as medidas dela
+			boolean arrancada = daFrente && frente == 2;
+			TipoDeCarro tp = arrancada ? TipoDeCarro.PECA_FRENTE_DE_CARRO : TipoDeCarro.PECA_PARA_CHOQUE;
+			double meia = (arrancada ? tp.comprimento : tp.largura) / 32.0;
 			double longe = meia + 0.12 + 0.8 * q.nextDouble();
 			double centro = (k.b0 + k.b1) / 2;
 			double lat = centro + (q.nextDouble() - 0.5) * (k.b1 - k.b0) * 0.7;
-			float rumo = c.rumo() + 90 + (float) ((q.nextDouble() - 0.5) * 60);
+			float rumo = c.rumo() + (arrancada ? 0 : 90) + (float) ((q.nextDouble() - 0.5) * 60);
 			long s = q.nextLong();
 			int sinal = daFrente ? 1 : -1;
 			double ponta = daFrente ? k.a1 : k.a0;
-			Lugar l = (a, lt, r) -> peca(TipoDeCarro.PECA_PARA_CHOQUE, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, 0, 0, c.ferrugem(),
-					0, 0, s);
-			double comprimento = TipoDeCarro.PECA_PARA_CHOQUE.comprimento / 32.0;
+			float rolagem = arrancada && frenteDeCara ? 180 : 0;
+			int cor = arrancada || paraChoquePintado ? c.cor() : PLASTICO;
+			Lugar l = (a, lt, r) -> peca(tp, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, rolagem, cor, c.ferrugem(), 0, 0, s);
+			double comprimento = (arrancada ? tp.largura : tp.comprimento) / 32.0;
+			float aoLongo = arrancada ? c.rumo() + 90 : c.rumo();
 			pecas.add(new Solta(List.of(l.em(ponta + sinal * longe, lat, rumo), l.em(ponta + sinal * (meia + 0.12), lat, rumo),
 					l.em(ponta + sinal * (meia + 0.12), 2 * centro - lat, rumo),
-					l.em(ponta - sinal * comprimento * 0.5, lateral(k, 1, meia + 0.12), c.rumo()),
-					l.em(ponta - sinal * comprimento * 0.5, lateral(k, -1, meia + 0.12), c.rumo()))));
+					l.em(ponta - sinal * comprimento * 0.5, lateral(k, 1, meia + 0.12), aoLongo),
+					l.em(ponta - sinal * comprimento * 0.5, lateral(k, -1, meia + 0.12), aoLongo))));
+			// o RADIADOR do lado da frente arrancada da batida na parede (17/10/2026; o plano §5.2 C): deitado na frente, do outro lado dela
+			if (arrancada && Amassado.base(Amassado.Zona.FRENTE, c.amassado(Amassado.Zona.FRENTE)) == Amassado.PAREDE && uRadiador < RADIADOR) {
+				TipoDeCarro tr = TipoDeCarro.PECA_RADIADOR;
+				double mr = tr.comprimento / 32.0 + 0.15;
+				double latR = 2 * centro - lat + (lat > centro ? -0.4 : 0.4);
+				float rumoR = c.rumo() + (float) ((novas.nextDouble() - 0.5) * 80);
+				long sr = novas.nextLong();
+				Lugar lr = (a, lt, r) -> peca(tr, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, 0, 0, c.ferrugem(), 0, 0, sr);
+				pecas.add(new Solta(List.of(lr.em(k.a1 + mr + 0.4, latR, rumoR), lr.em(k.a1 + mr, latR, rumoR), lr.em(k.a1 + mr + 0.9, centro, rumoR),
+						lr.em(k.a1 + mr, lateral(k, lat > centro ? -1 : 1, 0.3), rumoR + 90))));
+			}
 		}
 		// as miudezas: os cacos do vidro estourado, o retrovisor do lado amassado, a calota do carro só com os aros
 		q = sorteio(c.semente(), 5);
@@ -305,16 +353,32 @@ public final class JuntoDosCarros {
 				lado = -lado;
 			}
 			double ao = retrovisor ? k.a0 + comprido * 0.72 : meio + (uAo - 0.3) * comprido * 0.8;
-			double off = 0.5 + 0.08 + 0.6 * uOff;
-			Lugar l = (a, lt, r) -> peca(tm, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, 0, 0, c.ferrugem(), 0, extras, sm);
+			// a meia medida da peça (17/10/2026: 12 x 12 px, antes 16) e a folga; o retrovisor na cor do carro (a capa tinge)
+			double meiaM = tm.largura / 32.0;
+			double off = meiaM + 0.08 + 0.6 * uOff;
+			double rente = meiaM + 0.08;
+			Lugar l = (a, lt, r) -> peca(tm, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, 0, c.cor(), c.ferrugem(), 0, extras, sm);
 			int ld = lado;
-			List<Carro> lugares = new ArrayList<>(List.of(l.em(ao, lateral(k, ld, off), rumoMiudo), l.em(ao, lateral(k, ld, 0.58), rumoMiudo),
-					l.em(ao + 0.6, lateral(k, ld, 0.58), rumoMiudo), l.em(ao - 0.6, lateral(k, ld, 0.58), rumoMiudo)));
+			List<Carro> lugares = new ArrayList<>(List.of(l.em(ao, lateral(k, ld, off), rumoMiudo), l.em(ao, lateral(k, ld, rente), rumoMiudo),
+					l.em(ao + 0.6, lateral(k, ld, rente), rumoMiudo), l.em(ao - 0.6, lateral(k, ld, rente), rumoMiudo)));
 			if (!retrovisor) {
 				lugares.add(l.em(ao, lateral(k, -ld, off), rumoMiudo));
-				lugares.add(l.em(ao, lateral(k, -ld, 0.58), rumoMiudo));
+				lugares.add(l.em(ao, lateral(k, -ld, rente), rumoMiudo));
 			}
 			pecas.add(new Solta(lugares));
+		}
+		// as ENGRENAGENS do caminhão sem rodas (17/10/2026; o plano §5.2 C): o diferencial aberto, do lado do eixo de trás
+		if (grande && c.rodas() == 2 && (t.categoria == TipoDeCarro.Categoria.CAMINHAO || t == TipoDeCarro.CAMINHAO_DE_LIXO)
+				&& uEngrenagens < ENGRENAGENS_DO_CAMINHAO) {
+			TipoDeCarro te = TipoDeCarro.PECA_ENGRENAGENS;
+			int lado = novas.nextBoolean() ? 1 : -1;
+			double ao = -t.eixoTras / 16.0 + (novas.nextDouble() - 0.5) * 1.2;
+			float rumoE = (float) (novas.nextDouble() * 360);
+			long se = novas.nextLong();
+			Lugar le = (a, lt, r) -> peca(te, k.cx + fx * a + dx * lt, k.cz + fz * a + dz * lt, c.chao(), r, 0, 0, Math.max(1, c.ferrugem()), 0, 0, se);
+			double m = te.largura / 32.0 + 0.12;
+			pecas.add(new Solta(List.of(le.em(ao, lateral(k, lado, m + 0.3), rumoE), le.em(ao, lateral(k, lado, m), rumoE), le.em(ao, lateral(k, -lado, m),
+					rumoE), le.em(ao + 1, lateral(k, lado, m), rumoE), le.em(ao - 1, lateral(k, lado, m), rumoE))));
 		}
 		return pecas;
 	}

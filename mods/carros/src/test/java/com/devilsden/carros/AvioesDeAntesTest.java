@@ -40,12 +40,27 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * - de 40 pistas de terra sintéticas (a do NasPistasDeTerraTest, a semente 31);
  * - dos 3 primeiros aeroportos e das 3 primeiras pistas de terra do mundo 11 do ComposicoesTest (o Rodovias de verdade: a planta pelo
  *   mundo, os desenhos pelo Rodovias.volume), na ordem das células.
+ * <p>
+ * ⛑ 17/10/2026 (a atualização de variação, a frente 1V; o plano da variação §5.2 A e §10; a crítica, ponto 5): a RODA DE AVIÃO e a PERNA DE UM
+ * EIXO, que ficavam de pé em 35% e em 25% dos destroços, DEITAM (CenasDosAvioes.pedido; o padrão da pergunta 3: "deitada como a do carro; o
+ * trem de 4 rodas pode ficar de pé"). Os três números mudam de propósito, e só por isso: a PROVA DO LIMITE (aRodaDePeDaOsNumerosDeAntes) liga
+ * a rolagem de antes (CenasDosAvioes.rodaDePeDeAntes) e reproduz os três números do M4A2h e o hash das 940 quedas do ermo do QuedasTest (que
+ * pedem as peças ao mesmo CenasDosAvioes.pedido: CenasDasQuedas.java:245).
  */
 class AvioesDeAntesTest {
-	/** Tirados no main (6dee75c) em 10/10/2026: 183 aviões nos 20 + 40 + 6 planos, 12,2 s. */
-	static final long HASH_DOS_AEROPORTOS_DE_ANTES = 0xCDF23C8C60D76895L;
+	/** Tirados no main (6dee75c) em 10/10/2026: 183 aviões nos 20 + 40 + 6 planos, 12,2 s (a roda de avião de pé: a prova os reproduz). */
+	static final long HASH_DOS_AEROPORTOS_DO_M4A2H = 0xCDF23C8C60D76895L;
+	static final long HASH_DAS_PISTAS_DO_M4A2H = 0xA1EA93564FB21CE7L;
+	static final long HASH_DO_MUNDO_DO_M4A2H = 0xCFD58D4BCC2BFBFCL;
+	/** O hash das 940 quedas do ermo do QuedasTest com a roda de pé (o QuedasTest.HASH_DOS_PLANOS_DE_ANTES até 17/10/2026). */
+	static final long HASH_DAS_QUEDAS_DO_M4A2H = 0xC8EF658C126AC1E1L;
+	/**
+	 * Desde 17/10/2026 (a roda de avião e a perna de um eixo deitadas; a frente 1V): os mesmos planos, tirados com a mesma conta. As pistas de terra
+	 * não mudaram (os teco-tecos não têm peças); os aeroportos e o mundo 11, só pela rolagem (a prova: aRodaDePeDaOsNumerosDeAntes).
+	 */
+	static final long HASH_DOS_AEROPORTOS_DE_ANTES = 0x37CBD0E5BFE0CD68L;
 	static final long HASH_DAS_PISTAS_DE_ANTES = 0xA1EA93564FB21CE7L;
-	static final long HASH_DO_MUNDO_DE_ANTES = 0xCFD58D4BCC2BFBFCL;
+	static final long HASH_DO_MUNDO_DE_ANTES = 0xABCD47B2CF4414B8L;
 	static final int AEROPORTOS = 20;
 	static final int PISTAS = 40;
 	static final long MUNDO = 12345;
@@ -72,6 +87,66 @@ class AvioesDeAntesTest {
 	@Test
 	void osAvioesDosAeroportosEDasPistasSaoOsDeAntes() {
 		long t0 = System.nanoTime();
+		long[] h = calcular();
+		System.out.printf(Locale.ROOT, "[medida] o hash de antes dos aviões (a roda deitada, 17/10/2026): %d aeroportos sintéticos 0x%016XL (o de antes "
+				+ "0x%016XL), %d pistas sintéticas 0x%016XL (0x%016XL), o mundo 11 0x%016XL (0x%016XL); %d aviões, %.1f s%n", AEROPORTOS, h[0],
+				HASH_DOS_AEROPORTOS_DE_ANTES, PISTAS, h[1], HASH_DAS_PISTAS_DE_ANTES, h[2], HASH_DO_MUNDO_DE_ANTES, h[3], (System.nanoTime() - t0) / 1e9);
+		assertTrue(h[3] > 100, "poucos aviões: " + h[3]);
+		assertEquals(HASH_DOS_AEROPORTOS_DE_ANTES, h[0], "os aviões dos aeroportos sintéticos mudaram");
+		assertEquals(HASH_DAS_PISTAS_DE_ANTES, h[1], "os teco-tecos das pistas sintéticas mudaram");
+		assertEquals(HASH_DO_MUNDO_DE_ANTES, h[2], "os aviões dos aeroportos e das pistas do mundo 11 mudaram");
+	}
+
+	/**
+	 * A PROVA DO LIMITE da roda deitada (17/10/2026; o plano da variação §10, a crítica, ponto 5): com a rolagem de antes (a roda de pé em 35%, a
+	 * perna de um eixo em 25%: CenasDosAvioes.rodaDePeDeAntes), os três números do M4A2h e o hash das 940 quedas do ermo do QuedasTest saem os de
+	 * antes: a roda e a perna são a única mudança nos aviões. As contas guardadas são esquecidas antes e depois.
+	 */
+	@Test
+	void aRodaDePeDaOsNumerosDeAntes() {
+		long t0 = System.nanoTime();
+		long[] h;
+		long quedas;
+		try {
+			CenasDosAvioes.rodaDePeDeAntes = true;
+			soltar();
+			Quedas.esquecer();
+			h = calcular();
+			quedas = QuedasTest.hashDosPlanos(planosDoErmo());
+		} finally {
+			CenasDosAvioes.rodaDePeDeAntes = false;
+			soltar();
+			Quedas.esquecer();
+		}
+		System.out.printf(Locale.ROOT, "[medida] a prova da roda deitada (com a roda de pé de antes): os aeroportos 0x%016XL (o do M4A2h 0x%016XL), as "
+				+ "pistas 0x%016XL (0x%016XL), o mundo 11 0x%016XL (0x%016XL), as quedas do ermo 0x%016XL (0x%016XL); %.1f s%n", h[0],
+				HASH_DOS_AEROPORTOS_DO_M4A2H, h[1], HASH_DAS_PISTAS_DO_M4A2H, h[2], HASH_DO_MUNDO_DO_M4A2H, quedas, HASH_DAS_QUEDAS_DO_M4A2H,
+				(System.nanoTime() - t0) / 1e9);
+		assertEquals(HASH_DOS_AEROPORTOS_DO_M4A2H, h[0], "a prova: os aeroportos com a roda de pé");
+		assertEquals(HASH_DAS_PISTAS_DO_M4A2H, h[1], "a prova: as pistas com a roda de pé");
+		assertEquals(HASH_DO_MUNDO_DO_M4A2H, h[2], "a prova: o mundo 11 com a roda de pé");
+		assertEquals(HASH_DAS_QUEDAS_DO_M4A2H, quedas, "a prova: as quedas do ermo com a roda de pé");
+	}
+
+	/** Os planos das 940 quedas do ermo do QuedasTest (as do mundo 11 e as do mundo vazio no relevo, no suave e no serrilhado), na ordem dele. */
+	static List<Quedas.Plano> planosDoErmo() {
+		Rodovias w = ComposicoesTest.mundo(11);
+		List<Quedas.Plano> planos = new ArrayList<>();
+		for (com.devilsden.ruinas.estrada.QuedasDoMundo.Queda q : QuedasTest.doMundo(w)) {
+			planos.add(Quedas.calcular(q, Avioes.mundo(w)));
+		}
+		for (String chao : List.of("relevo", "suave", "serrilhado")) {
+			Greide.Chao g = chao.equals("relevo") ? com.devilsden.ruinas.estrada.RelevoDeMentira::chao
+					: chao.equals("serrilhado") ? com.devilsden.ruinas.estrada.RelevoDeMentira::serrilhado : ComposicoesTest::chao;
+			for (com.devilsden.ruinas.estrada.QuedasDoMundo.Queda q : QuedasTest.doMundoVazio(g, 25, 300)) {
+				planos.add(Quedas.calcular(q, MUNDO));
+			}
+		}
+		return planos;
+	}
+
+	/** Os três hashes (os aeroportos sintéticos, as pistas sintéticas, o mundo 11) e o número de aviões. */
+	private static long[] calcular() {
 		// os aeroportos sintéticos (o AvioesTest.medir, com menos aeroportos)
 		Povoados vazio = new Povoados(77, (x, z) -> true);
 		Ferrovias semTrem = new Ferrovias(vazio, (x, z) -> 64, Ferrovias.SEM_VULCOES);
@@ -127,18 +202,11 @@ class AvioesDeAntesTest {
 		long ha = HashDeAntes.hash(aeroportos);
 		long hp = HashDeAntes.hash(pistas);
 		long hm = HashDeAntes.hash(doMundo);
-		System.out.printf(Locale.ROOT, "[medida] o hash de antes dos aviões (o M4A2h): %d aeroportos sintéticos 0x%016XL (o de antes 0x%016XL), %d pistas "
-				+ "sintéticas 0x%016XL (0x%016XL), o mundo 11 (%d aeroportos, %d pistas) 0x%016XL (0x%016XL); %d aviões, %.1f s%n", AEROPORTOS, ha,
-				HASH_DOS_AEROPORTOS_DE_ANTES, PISTAS, hp, HASH_DAS_PISTAS_DE_ANTES, nAeroportos, nPistas, hm, HASH_DO_MUNDO_DE_ANTES, avioes,
-				(System.nanoTime() - t0) / 1e9);
 		assertEquals(3, nAeroportos, "o mundo 11 sem 3 aeroportos");
 		assertEquals(3, nPistas, "o mundo 11 sem 3 pistas de terra");
-		assertTrue(avioes > 100, "poucos aviões: " + avioes);
-		assertEquals(HASH_DOS_AEROPORTOS_DE_ANTES, ha, "os aviões dos aeroportos sintéticos mudaram");
-		assertEquals(HASH_DAS_PISTAS_DE_ANTES, hp, "os teco-tecos das pistas sintéticas mudaram");
-		assertEquals(HASH_DO_MUNDO_DE_ANTES, hm, "os aviões dos aeroportos e das pistas do mundo 11 mudaram");
 		// a prova: os mesmos planos sem o último dão outro hash
 		assertTrue(HashDeAntes.hash(java.util.Arrays.copyOf(aeroportos, AEROPORTOS - 1)) != ha);
 		assertTrue(HashDeAntes.hash(doMundo.subList(0, doMundo.size() - 1)) != hm);
+		return new long[] {ha, hp, hm, avioes};
 	}
 }
