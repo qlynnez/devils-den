@@ -125,7 +125,9 @@ class NoPosteTest {
 					}
 				}
 				assertNotNull(dele, "o batido longe de um poste batido: " + c);
-				assertEquals(2 / 16.0, Math.hypot(dele.x() + 0.5 - mx, dele.z() + 0.5 - mz), 0.01, "a frente não encosta no poste: " + c);
+				// o tronco de madeira da rede da rodovia (a atualização de variação, 17/10/2026) é mais grosso: 3 pixels de raio
+				double raio = dele.feitio() == PostesDeLuz.Feitio.MADEIRA ? 3 / 16.0 : 2 / 16.0;
+				assertEquals(raio, Math.hypot(dele.x() + 0.5 - mx, dele.z() + 0.5 - mz), 0.01, "a frente não encosta no poste: " + c);
 				// torto de 45 a 70 graus com a rua (NoPoste.MENOR a MAIOR), o nariz para o lado do poste
 				double angulo = Math.toDegrees(Math.acos(Math.min(1, Math.abs(fx * dele.dirX() + fz * dele.dirZ()))));
 				assertTrue(angulo > NoPoste.MENOR - 0.5 && angulo < NoPoste.MAIOR + 0.5, "o ângulo com a rua: " + angulo);

@@ -28,12 +28,12 @@ import com.devilsden.ruinas.povoado.Povoados.Povoado;
  * Desenhos sozinhos, estados alto e baixo) e da entrada. Os PNG vão para a pasta da variável DEVILSDEN_PREVIAS, ou para
  * java.io.tmpdir/devilsden-previas-industria.
  */
-class PreviaDaIndustriaTest {
+public class PreviaDaIndustriaTest {
 	/** Uma célula do desenho no mundo: x, y, z e a cor. */
-	record Celula(int x, int y, int z, int cor) {
+	public record Celula(int x, int y, int z, int cor) {
 	}
 
-	static Path pasta() throws IOException {
+	public static Path pasta() throws IOException {
 		String e = System.getenv("DEVILSDEN_PREVIAS");
 		Path pasta = e != null ? Path.of(e) : Path.of(System.getProperty("java.io.tmpdir"), "devilsden-previas-industria");
 		Files.createDirectories(pasta);
@@ -107,7 +107,7 @@ class PreviaDaIndustriaTest {
 	}
 
 	/** As células de uma obra posta. */
-	static void somar(List<Celula> cel, Colocada c) {
+	public static void somar(List<Celula> cel, Colocada c) {
 		int[] r = c.retangulo();
 		for (int x = r[0]; x <= r[2]; x++) {
 			for (int z = r[1]; z <= r[3]; z++) {
@@ -139,7 +139,7 @@ class PreviaDaIndustriaTest {
 		};
 	}
 
-	static int cor(Material m, int extra) {
+	public static int cor(Material m, int extra) {
 		return switch (m) {
 			case CONCRETO, LAJE_CONCRETO, ESCADA_CONCRETO -> 0xA8A49C;
 			case CONCRETO_RACHADO -> 0x8E8A82;
@@ -166,6 +166,8 @@ class PreviaDaIndustriaTest {
 			case PORTAO -> 0x6A6E72;
 			case PALLET -> 0xA08050;
 			case CONTEINER, CONTEINER_PORTA -> new int[] {0x3F5C80, 0x9A3A2E, 0x4C7A4A, 0xC0702C, 0x6B6E72, 0x6A4A30}[extra % 6];
+			// a energia (a atualização de variação, 17/10/2026): a viga diagonal dos braços e a ponta da torre
+			case VIGA_DIAGONAL, PONTA_DA_TORRE -> 0x4E5256;
 			default -> 0xFF00FF;
 		};
 	}
@@ -209,7 +211,7 @@ class PreviaDaIndustriaTest {
 	}
 
 	/** Em isométrica: cada bloco um cubinho de 's' px (o topo claro, o lado esquerdo médio, o direito escuro), do fundo para a frente. */
-	static BufferedImage iso(List<Celula> cel, int s) {
+	public static BufferedImage iso(List<Celula> cel, int s) {
 		int minSx = Integer.MAX_VALUE;
 		int maxSx = Integer.MIN_VALUE;
 		int minSy = Integer.MAX_VALUE;

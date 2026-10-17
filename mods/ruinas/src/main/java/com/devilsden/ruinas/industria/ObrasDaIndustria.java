@@ -261,9 +261,10 @@ public final class ObrasDaIndustria {
 			// ---- a divisa entre o bloco da 1L e o da 1E (o commit de reserva da atualização de variação, 16/10/2026): nenhuma frente edita
 			// estas três linhas, para o git juntar o ramo da 1L e o da 1E sem conflito (o plano da variação, §7.1, as três exceções); cada
 			// frente mexe só nas linhas do bloco dela ----
-			// a energia (a atualização de variação, o bloco da 1E; o commit de reserva, 16/10/2026): provisório: a frente troca
-			case VIGA_DIAGONAL -> BlocosRuinas.VIGA_DE_METAL.defaultBlockState();
-			case PONTA_DA_TORRE -> BlocosRuinas.VIGA_DE_METAL.defaultBlockState();
+			// a energia (a atualização de variação, o bloco da 1E, 17/10/2026): a viga de canto a canto dos braços na diagonal (virada: o rumo 0 e o
+			// 2 dão uma diagonal, o 1 e o 3 a outra) e a ponta do mastro da torre (o bloco que guarda os cabos: FiosBlockEntity)
+			case VIGA_DIAGONAL -> virado(com.devilsden.ruinas.BlocosDaEnergia.VIGA_DIAGONAL, c.rumo(dir));
+			case PONTA_DA_TORRE -> virado(com.devilsden.ruinas.BlocosDaEnergia.PONTA_DA_TORRE, c.rumo(dir));
 		};
 	}
 

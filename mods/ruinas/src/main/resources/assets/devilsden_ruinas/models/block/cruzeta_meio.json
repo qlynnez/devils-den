@@ -1,0 +1,222 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/poste_de_madeira",
+    "topo": "devilsden_ruinas:block/poste_de_madeira_topo",
+    "travessa": "devilsden_ruinas:block/cruzeta",
+    "porcelana": "devilsden_ruinas:block/energia_porcelana",
+    "particle": "devilsden_ruinas:block/cruzeta"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            3,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            3,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            3,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            3,
+            11,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#topo",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#topo",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9,
+        0
+      ],
+      "to": [
+        9.5,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#travessa"
+        },
+        "south": {
+          "texture": "#travessa"
+        },
+        "east": {
+          "texture": "#travessa"
+        },
+        "west": {
+          "texture": "#travessa"
+        },
+        "up": {
+          "texture": "#travessa"
+        },
+        "down": {
+          "texture": "#travessa"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        17,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        14,
+        6.5
+      ],
+      "to": [
+        9.5,
+        14.75,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    },
+    {
+      "from": [
+        6.75,
+        15.5,
+        6.75
+      ],
+      "to": [
+        9.25,
+        16.1,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#porcelana"
+        },
+        "south": {
+          "texture": "#porcelana"
+        },
+        "east": {
+          "texture": "#porcelana"
+        },
+        "west": {
+          "texture": "#porcelana"
+        },
+        "up": {
+          "texture": "#porcelana"
+        },
+        "down": {
+          "texture": "#porcelana"
+        }
+      }
+    }
+  ]
+}

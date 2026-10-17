@@ -420,6 +420,13 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		for (Trecho t : trechos) {
 			// os postes pulam o trilho e a cancela (M4A1a: PassagensDaRodovia.apagaPoste; só geometria)
 			PassagensDaRodovia ferrovia = t.rua() ? null : rodovias.ferroviaNoChao().passagens(t);
+			// a rede da rodovia (a atualização de variação, 17/10/2026): os pedaços do trecho e o pedaço de pé (o vão para um poste que o mundo
+			// não tem termina no último: a passagem de nível, a queda e a rodovia que virou rua na metrópole)
+			List<RedeDaRodovia.Pedaco> pedacos = t.rua() ? null : RedeDaRodovia.pedacos(t, d);
+			double[] dePe = t.rua() ? null : rodovias.faixaConstruida(t, x0 - 80, z0 - 80, x0 + 95, z0 + 95);
+			java.util.function.Predicate<PostesDeLuz.Poste> apagado = q -> ferrovia != null && ferrovia.apagaPoste(q)
+					|| ObrasDaQueda.poste(quedas, q, Set.of()) == null || dePe != null && (q.estacao() < dePe[0] || q.estacao() > dePe[1])
+					|| RedeDaRodovia.apagaNoMundo(rodovias, q);
 			double menor = Double.MAX_VALUE;
 			double maior = -Double.MAX_VALUE;
 			for (Coluna c : colunas) {
@@ -439,6 +446,10 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 				}
 				Coluna c = colunas[(bz - z0) * 16 + (bx - x0)];
 				if (c == null || c.trecho() != t || ferrovia != null && ferrovia.apagaPoste(deAntes)) {
+					continue;
+				}
+				// a rede da rodovia (17/10/2026): nenhum poste num bloqueio militar nem no alcance de um sítio (RedeDaRodovia.apagaNoMundo)
+				if (pedacos != null && RedeDaRodovia.apagaNoMundo(rodovias, deAntes)) {
 					continue;
 				}
 				PostesDeLuz.Poste p = ObrasDaQueda.poste(quedas, deAntes, Set.of());
@@ -462,7 +473,31 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 					level.setBlock(pos, BlocosRuinas.CONCRETO.defaultBlockState(), 2);
 				}
 				poste(level, pos, bx, topo + 1, bz, p);
+				if (pedacos != null) {
+					fios(level, pos, t, d, rodovias.greide(), pedacos, p, topo + 1, apagado);
+				}
 			}
+		}
+	}
+
+	/**
+	 * Os FIOS do poste (a atualização de variação, 17/10/2026; FichaDosFios: os meios-vãos para os vizinhos de pé, o fio ao chão, o pendurado,
+	 * os fios no chão da sequência derrubada), guardados no bloco do alto dele (o isolador do metal, o meio da cruzeta da madeira) ou no toco
+	 * do derrubado, relativos ao bloco. O poste que não ficou inteiro de pé (o alto não coube) não tem o bloco: nada.
+	 */
+	private static void fios(WorldGenLevel level, BlockPos.MutableBlockPos pos, Trecho t, Desgaste d, Greide g, List<RedeDaRodovia.Pedaco> pedacos,
+			PostesDeLuz.Poste p, int base, java.util.function.Predicate<PostesDeLuz.Poste> apagado) {
+		List<FichaDosFios.Fio> fios = FichaDosFios.doPoste(t, d, g, pedacos, p, base, apagado);
+		if (fios.isEmpty()) {
+			return;
+		}
+		int[] onde = p.seguraFio() ? FichaDosFios.blocoDoAlto(p, base) : new int[] {p.x(), base, p.z()};
+		if (level.getBlockEntity(pos.set(onde[0], onde[1], onde[2])) instanceof com.devilsden.ruinas.bloco.FiosBlockEntity be) {
+			List<FichaDosFios.Fio> relativos = new ArrayList<>();
+			for (FichaDosFios.Fio f : fios) {
+				relativos.add(f.relativo(onde[0], onde[1], onde[2]));
+			}
+			be.guardar(relativos);
 		}
 	}
 
@@ -483,9 +518,18 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 					if (!emPe) {
 						return;
 					}
-					emPe = colocarSeLivre(level, pos, estadoDaPeca(c, p.forte()));
+					emPe = colocarSeLivre(level, pos, estadoDaPeca(c, p.forte(), p.feitio()));
 				}
-				case BRACO -> braco = emPe && braco && colocarSeLivre(level, pos, estadoDaPeca(c, false));
+				case BRACO -> {
+					if (p.feitio() == PostesDeLuz.Feitio.MADEIRA) {
+						// a cruzeta: só no poste que ficou inteiro de pé; cada pedaço até onde couber
+						if (emPe) {
+							colocarSeLivre(level, pos, estadoDaPeca(c, false, p.feitio()));
+						}
+					} else {
+						braco = emPe && braco && colocarSeLivre(level, pos, estadoDaPeca(c, false));
+					}
+				}
 				case LUMINARIA -> {
 					if (emPe && braco) {
 						colocarSeLivre(level, pos, estadoDaPeca(c, false));
@@ -496,9 +540,14 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 						deitado = false;
 						continue;
 					}
-					deitado = colocarSeLivre(level, pos.set(x + c.dx(), y + c.dy(), z + c.dz()), estadoDaPeca(c, false));
+					deitado = colocarSeLivre(level, pos.set(x + c.dx(), y + c.dy(), z + c.dz()), estadoDaPeca(c, false, p.feitio()));
 				}
 			}
+		}
+		// o isolador no alto do cotovelo do poste de metal da rede (o bloco que guarda os fios), só no que ficou inteiro de pé
+		if (emPe && p.feitio() == PostesDeLuz.Feitio.METAL && p.estado() == PostesDeLuz.Estado.INTEIRO) {
+			colocarSeLivre(level, pos.set(x, y + p.toco(), z), com.devilsden.ruinas.BlocosDaEnergia.ISOLADOR_DO_POSTE.defaultBlockState()
+					.setValue(HorizontalDirectionalBlock.FACING, com.devilsden.ruinas.industria.ObrasDaIndustria.direcao(Sinalizacao.rumo(p.foraX(), p.foraZ()))));
 		}
 	}
 
@@ -508,14 +557,25 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 	 * mastros, o poste da biruta e o de aproximação, desde as juntas em toda parte, 07/10/2026).
 	 */
 	public static BlockState estadoDaPeca(PostesDeLuz.Peca c, boolean forte) {
+		return estadoDaPeca(c, forte, PostesDeLuz.Feitio.SIMPLES);
+	}
+
+	/**
+	 * O mesmo, pelo feitio do poste (a rede da rodovia, 17/10/2026): no de MADEIRA, o POSTE é o tronco (o toco com as lascas), o DEITADO o
+	 * tronco caído, o TORTO o alto dobrado e o BRACO a cruzeta (o meio e as pontas); o de metal, as peças de hoje.
+	 */
+	public static BlockState estadoDaPeca(PostesDeLuz.Peca c, boolean forte, PostesDeLuz.Feitio feitio) {
+		if (feitio == PostesDeLuz.Feitio.MADEIRA) {
+			return daMadeira(c, forte);
+		}
 		Direction rumo = switch (c.rumo() & 3) {
 			case 1 -> Direction.EAST;
 			case 2 -> Direction.SOUTH;
 			case 3 -> Direction.WEST;
 			default -> Direction.NORTH;
 		};
-		if (c.forma() != JuntasDoPoste.Forma.RETO && c.parte() != PostesDeLuz.Parte.LUMINARIA && c.parte() != PostesDeLuz.Parte.TORTO
-				&& c.parte() != PostesDeLuz.Parte.LUMINARIA_CAIDA) {
+		if (c.forma() != JuntasDoPoste.Forma.RETO && (c.parte() == PostesDeLuz.Parte.POSTE || c.parte() == PostesDeLuz.Parte.BRACO
+				|| c.parte() == PostesDeLuz.Parte.DEITADO)) {
 			return BlocosRuinas.PECA_DO_POSTE.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
 					.setValue(PecaDoPoste.FORMA, PecaDoPoste.Forma.values()[c.forma().ordinal()]);
 		}
@@ -528,6 +588,22 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 					.setValue(PosteTorto.INCLINACAO, forte ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA);
 			case DEITADO -> BlocosRuinas.POSTE_CAIDO.defaultBlockState().setValue(PosteCaido.EIXO, rumo.getAxis());
 			case LUMINARIA_CAIDA -> BlocosRuinas.LUMINARIA.defaultBlockState().setValue(Luminaria.PRESA, Luminaria.Presa.CHAO);
+		};
+	}
+
+	/** O bloco da peça do poste de madeira (o tronco, o caído, o alto dobrado e a cruzeta). */
+	private static BlockState daMadeira(PostesDeLuz.Peca c, boolean forte) {
+		Direction rumo = com.devilsden.ruinas.industria.ObrasDaIndustria.direcao(c.rumo());
+		return switch (c.parte()) {
+			case DEITADO, LUMINARIA_CAIDA -> com.devilsden.ruinas.BlocosDaEnergia.POSTE_DE_MADEIRA.defaultBlockState().setValue(RotatedPillarBlock.AXIS,
+					rumo.getAxis());
+			case TORTO -> com.devilsden.ruinas.BlocosDaEnergia.POSTE_DE_MADEIRA_TORTO.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
+					.setValue(PosteTorto.INCLINACAO, forte ? PosteTorto.Inclinacao.FORTE : PosteTorto.Inclinacao.MEIA);
+			case BRACO, LUMINARIA -> com.devilsden.ruinas.BlocosDaEnergia.CRUZETA.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, rumo)
+					.setValue(com.devilsden.ruinas.bloco.Cruzeta.PARTE, c.forma() == JuntasDoPoste.Forma.PONTA ? com.devilsden.ruinas.bloco.Cruzeta.Parte.PONTA
+							: com.devilsden.ruinas.bloco.Cruzeta.Parte.MEIO);
+			case POSTE -> com.devilsden.ruinas.BlocosDaEnergia.POSTE_DE_MADEIRA.defaultBlockState().setValue(com.devilsden.ruinas.bloco.PosteDeMadeira.FORMA,
+					c.forma() == JuntasDoPoste.Forma.TOCO ? com.devilsden.ruinas.bloco.PosteDeMadeira.Forma.TOCO : com.devilsden.ruinas.bloco.PosteDeMadeira.Forma.RETO);
 		};
 	}
 
@@ -625,7 +701,7 @@ public class Estrada extends Feature<NoneFeatureConfiguration> {
 		return s.is(BlocosRuinas.POSTE) || s.is(BlocosRuinas.LUMINARIA) || s.is(BlocosRuinas.SEMAFORO) || s.is(BlocosRuinas.POSTE_TORTO)
 				|| s.is(BlocosRuinas.POSTE_CAIDO) || s.is(BlocosRuinas.PECA_DO_POSTE) || s.getBlock() instanceof Placa || s.is(BlocosRuinas.COBERTURA_DO_PONTO)
 				|| s.is(BlocosRuinas.BANCO_DO_PONTO) || s.is(BlocosRuinas.CANCELA) || s.is(BlocosRuinas.SINAL_DA_FERROVIA)
-				|| s.is(BlocosRuinas.CRUZ_DA_FERROVIA);
+				|| s.is(BlocosRuinas.CRUZ_DA_FERROVIA) || com.devilsden.ruinas.BlocosDaEnergia.daEstrada(s);
 	}
 
 	private static void colocar(WorldGenLevel level, BlockPos pos, Block bloco) {

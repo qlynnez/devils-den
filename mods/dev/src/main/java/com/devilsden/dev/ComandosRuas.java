@@ -140,13 +140,19 @@ final class ComandosRuas {
 	private record Alvo(int x, int y, int z, int rumo, double meio, String texto, double distancia) {
 	}
 
-	/** O estado do poste de luz pedido (poste_inteiro, poste_caido, poste_toco, poste_batido), ou null. */
+	/**
+	 * O estado do poste de luz pedido (poste_inteiro, poste_caido, poste_toco, poste_batido; e os da rede da rodovia, 17/10/2026: poste_torto,
+	 * poste_inclinado, poste_sem_cruzeta), ou null.
+	 */
 	private static PostesDeLuz.Estado estadoDoPoste(String filtro) {
 		return switch (filtro) {
 			case "poste_inteiro" -> PostesDeLuz.Estado.INTEIRO;
 			case "poste_caido" -> PostesDeLuz.Estado.CAIDO;
 			case "poste_toco" -> PostesDeLuz.Estado.TOCO;
 			case "poste_batido" -> PostesDeLuz.Estado.BATIDO;
+			case "poste_torto" -> PostesDeLuz.Estado.TORTO;
+			case "poste_inclinado" -> PostesDeLuz.Estado.INCLINADO;
+			case "poste_sem_cruzeta" -> PostesDeLuz.Estado.SEM_CRUZETA;
 			default -> null;
 		};
 	}
@@ -170,7 +176,7 @@ final class ComandosRuas {
 						int y = (int) Math.floor(rodovias.greide().altura(t, p.estacao())) + 1;
 						String via = t.rua() ? t.via().name().toLowerCase(Locale.ROOT) : "rodovia";
 						alvos.add(new Alvo(p.x(), y, p.z(), Sinalizacao.rumo(-p.foraX(), -p.foraZ()), estado == PostesDeLuz.Estado.INTEIRO ? 4.0 : 1.0,
-								"poste de luz " + estado.name().toLowerCase(Locale.ROOT) + " (" + via + ")", d));
+								"poste de luz " + estado.name().toLowerCase(Locale.ROOT) + " (" + via + ", " + p.feitio().name().toLowerCase(Locale.ROOT) + ")", d));
 					}
 				}
 			}

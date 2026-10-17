@@ -81,8 +81,21 @@ class PostesDeLuzTest {
 		return lista;
 	}
 
+	/**
+	 * A regra de antes (a atualização de variação, 17/10/2026): as ruas e as avenidas com a rede de hoje, e as rodovias na regra de antes
+	 * (RedeDaRodovia.naRegraDeAntes: a prova de que, sem os regimes, a conta é a de antes, poste a poste). As rodovias com a rede são do
+	 * RedeDaRodoviaTest.
+	 */
 	@Test
 	void aRegraEAMesmaDaEstradaEDaSinalizacao() {
+		conferir(true);
+		RedeDaRodovia.naRegraDeAntes(() -> {
+			conferir(false);
+			return null;
+		});
+	}
+
+	private static void conferir(boolean soAsRuas) {
 		Desgaste d = new Desgaste(SAL);
 		Map<String, Integer> estados = new TreeMap<>();
 		int postes = 0;
@@ -90,6 +103,9 @@ class PostesDeLuzTest {
 		int batidosNaRodovia = 0;
 		SplittableRandom r = new SplittableRandom(7);
 		for (Trecho t : trechos()) {
+			if (soAsRuas && !t.rua()) {
+				continue;
+			}
 			double espaco = PostesDeLuz.espaco(t);
 			List<PostesDeLuz.Poste> todos = PostesDeLuz.doTrecho(t, d);
 			int i = 0;
@@ -138,7 +154,7 @@ class PostesDeLuzTest {
 		System.out.printf("[medida] postes de luz de 40 rodovias, 40 ruas e avenidas e da metrópole de raio 460: %d, %s; batidos na rodovia, %.2f por km%n",
 				postes, estados, batidosNaRodovia / kmDeRodovia);
 		int batidos = estados.getOrDefault("BATIDO", 0);
-		assertTrue(batidos > postes * 0.02 && batidos < postes * 0.05, "batidos: " + batidos + " de " + postes);
+		assertTrue(soAsRuas || batidos > postes * 0.02 && batidos < postes * 0.05, "batidos: " + batidos + " de " + postes);
 	}
 
 	@Test

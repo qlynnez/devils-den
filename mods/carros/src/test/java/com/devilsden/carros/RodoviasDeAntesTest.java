@@ -41,17 +41,20 @@ import com.devilsden.ruinas.povoado.Povoados.Trecho;
  */
 class RodoviasDeAntesTest {
 	/**
-	 * A FROTA de cada rodovia (os carros civis, com as reservas dos bloqueios militares), tirada no commit de reserva da atualização de
-	 * variação (16/10/2026) com a mesma conta. Muda na 1E (o NoPoste com os regimes), com a prova do limite.
+	 * A FROTA de cada rodovia (os carros civis, com as reservas dos bloqueios militares). Tirada no commit de reserva da atualização de
+	 * variação (16/10/2026: 0xA0C92AE02A809713L, a FROTA_DE_ANTES) e mudada de propósito na 1E (17/10/2026: a rede da rodovia; 5.046 carros
+	 * viraram 4.974: o carro de cada poste batido segue os postes da rede, e os carros que desviam das placas da rodovia, que desviam dos
+	 * postes), com a prova do limite: naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes.
 	 */
-	static final long DIGITAL_DA_FROTA = 0xA0C92AE02A809713L;
+	static final long DIGITAL_DA_FROTA = 0x1C3737F8AA497EB6L;
 
 	/**
-	 * AS PEÇAS SOLTAS dos carros da Frota (a roda solta só pelo tipo, a semente, as rodas, a ferrugem e o número de lugares), tirada no commit
-	 * de reserva da atualização de variação (16/10/2026) com a mesma conta. Muda na 1V (as peças reconhecíveis) e na 1E (as peças dos carros
-	 * do poste), cada uma com a prova do limite; o integrador a refaz no merge da 1E.
+	 * AS PEÇAS SOLTAS dos carros da Frota (a roda solta só pelo tipo, a semente, as rodas, a ferrugem e o número de lugares). Tirada no commit
+	 * de reserva da atualização de variação (16/10/2026: 0x78098DD2303BE189L, a PECAS_DE_ANTES); muda na 1V (as peças reconhecíveis) e na 1E
+	 * (17/10/2026: as peças dos carros da Frota nova), cada uma com a prova do limite; o integrador a refaz no merge da 1E (o conflito
+	 * esperado: a crítica, ponto 6).
 	 */
-	static final long DIGITAL_DAS_PECAS = 0x78098DD2303BE189L;
+	static final long DIGITAL_DAS_PECAS = 0x912765FAFBC4698AL;
 
 	/**
 	 * OS PNEUS DO ACOSTAMENTO (o chão, a ferrugem, as rodas, a semente e o número de lugares), tirada no commit de reserva da atualização de
@@ -59,10 +62,44 @@ class RodoviasDeAntesTest {
 	 */
 	static final long DIGITAL_DOS_PNEUS = 0x08CA2B613D93D4E8L;
 
+	/**
+	 * As digitais da REGRA DE ANTES dos postes (a atualização de variação, a frente 1E, 17/10/2026: a prova do limite do plano §10): as do
+	 * commit de reserva. Com os postes de antes (RedeDaRodovia.naRegraDeAntes), a mesma conta dá estas três; com a rede, só a Frota e as peças
+	 * mudam (as dos carros do poste: o NoPoste segue os postes), e a dos pneus fica.
+	 */
+	static final long FROTA_DE_ANTES = 0xA0C92AE02A809713L;
+	static final long PECAS_DE_ANTES = 0x78098DD2303BE189L;
+	static final long PNEUS_DE_ANTES = 0x08CA2B613D93D4E8L;
+
 	@Test
 	void aFrotaEAsPecasDasRodoviasSaemIguais() {
+		Frota.esquecer();
+		long[] d = medir(ComposicoesTest.mundo(11), "");
+		Frota.esquecer();
+		assertAll(() -> assertEquals(DIGITAL_DA_FROTA, d[0], "a Frota das rodovias de hoje mudou"),
+				() -> assertEquals(DIGITAL_DAS_PECAS, d[1], "as peças soltas dos carros das rodovias de hoje mudaram"),
+				() -> assertEquals(DIGITAL_DOS_PNEUS, d[2], "os pneus do acostamento das rodovias de hoje mudaram"));
+	}
+
+	/**
+	 * A PROVA DO LIMITE da rede da rodovia (a 1E, 17/10/2026): na regra de antes dos postes (RedeDaRodovia.naRegraDeAntes: o lado alternado, o
+	 * passo de 36, os cortes de antes, nenhum de madeira), a mesma conta dá as três digitais do commit de reserva. Então tudo o que a Frota e
+	 * as peças mudaram veio dos postes (o NoPoste: os carros do poste, os que saíram para eles e as peças deles; as placas da rodovia, que
+	 * desviam dos postes, e os carros que desviam delas).
+	 */
+	@Test
+	void naRegraDeAntesDosPostesAsDigitaisSaoAsDeAntes() {
+		Frota.esquecer();
+		long[] d = com.devilsden.ruinas.estrada.RedeDaRodovia.naRegraDeAntes(() -> medir(ComposicoesTest.mundo(11), " (na regra de antes dos postes)"));
+		Frota.esquecer();
+		assertAll(() -> assertEquals(FROTA_DE_ANTES, d[0], "a Frota na regra de antes dos postes não é a de antes"),
+				() -> assertEquals(PECAS_DE_ANTES, d[1], "as peças na regra de antes dos postes não são as de antes"),
+				() -> assertEquals(PNEUS_DE_ANTES, d[2], "os pneus na regra de antes dos postes não são os de antes"));
+	}
+
+	/** As três digitais {a Frota, as peças, os pneus} das rodovias do mundo, impressas com o rótulo. */
+	static long[] medir(Rodovias r, String rotulo) {
 		long t0 = System.nanoTime();
-		Rodovias r = ComposicoesTest.mundo(11);
 		BasesDoMundo mundo = BasesDoMundo.de(r);
 		Map<Long, Trecho> trechos = new TreeMap<>();
 		int metropoles = 0;
@@ -117,12 +154,10 @@ class RodoviasDeAntesTest {
 		long frota = HashDeAntes.hash(new ArrayList<Object>(frotas));
 		long asPecas = HashDeAntes.hash(new ArrayList<Object>(dasPecas));
 		long osPneus = HashDeAntes.hash(new ArrayList<Object>(dosPneus));
-		System.out.printf(Locale.ROOT, "[medida] as rodovias de antes: %d metrópoles, %d rodovias (%d com bloqueio militar), %d carros; as impressões "
+		System.out.printf(Locale.ROOT, "[medida] as rodovias de antes%s: %d metrópoles, %d rodovias (%d com bloqueio militar), %d carros; as impressões "
 				+ "digitais: a Frota 0x%016XL, as peças 0x%016XL, os pneus 0x%016XL (as três juntas, a digital de antes do commit de reserva: "
-				+ "0x%016XL); %.1f s%n", metropoles, trechos.size(), comMilitar, carros, frota, asPecas, osPneus, juntas, (System.nanoTime() - t0) / 1e9);
+				+ "0x%016XL); %.1f s%n", rotulo, metropoles, trechos.size(), comMilitar, carros, frota, asPecas, osPneus, juntas, (System.nanoTime() - t0) / 1e9);
 		assertTrue(trechos.size() > 200 && carros > 1000, "poucas rodovias ou poucos carros");
-		assertAll(() -> assertEquals(DIGITAL_DA_FROTA, frota, "a Frota das rodovias de hoje mudou"),
-				() -> assertEquals(DIGITAL_DAS_PECAS, asPecas, "as peças soltas dos carros das rodovias de hoje mudaram"),
-				() -> assertEquals(DIGITAL_DOS_PNEUS, osPneus, "os pneus do acostamento das rodovias de hoje mudaram"));
+		return new long[] {frota, asPecas, osPneus};
 	}
 }

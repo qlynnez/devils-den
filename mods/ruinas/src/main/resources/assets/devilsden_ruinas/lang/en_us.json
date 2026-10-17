@@ -126,5 +126,11 @@
   "block.devilsden_ruinas.coluna_do_elevador": "Car Lift Column",
   "block.devilsden_ruinas.porta_de_aco_amassada": "Dented Roller Shutter",
   "block.devilsden_ruinas.banca_da_feira": "Market Stall Table",
-  "block.devilsden_ruinas.lona_da_feira": "Market Stall Canvas"
+  "block.devilsden_ruinas.lona_da_feira": "Market Stall Canvas",
+  "block.devilsden_ruinas.poste_de_madeira": "Wooden Utility Pole",
+  "block.devilsden_ruinas.poste_de_madeira_torto": "Leaning Wooden Pole",
+  "block.devilsden_ruinas.cruzeta": "Crossarm",
+  "block.devilsden_ruinas.isolador_do_poste": "Pole Insulator",
+  "block.devilsden_ruinas.viga_diagonal": "Diagonal Beam",
+  "block.devilsden_ruinas.ponta_da_torre": "Tower Peak"
 }

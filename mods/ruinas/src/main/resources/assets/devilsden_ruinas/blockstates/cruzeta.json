@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,parte=meio": {
+      "model": "devilsden_ruinas:block/cruzeta_meio"
+    },
+    "facing=north,parte=ponta": {
+      "model": "devilsden_ruinas:block/cruzeta_ponta"
+    },
+    "facing=east,parte=meio": {
+      "model": "devilsden_ruinas:block/cruzeta_meio",
+      "y": 90
+    },
+    "facing=east,parte=ponta": {
+      "model": "devilsden_ruinas:block/cruzeta_ponta",
+      "y": 90
+    },
+    "facing=south,parte=meio": {
+      "model": "devilsden_ruinas:block/cruzeta_meio",
+      "y": 180
+    },
+    "facing=south,parte=ponta": {
+      "model": "devilsden_ruinas:block/cruzeta_ponta",
+      "y": 180
+    },
+    "facing=west,parte=meio": {
+      "model": "devilsden_ruinas:block/cruzeta_meio",
+      "y": 270
+    },
+    "facing=west,parte=ponta": {
+      "model": "devilsden_ruinas:block/cruzeta_ponta",
+      "y": 270
+    }
+  }
+}

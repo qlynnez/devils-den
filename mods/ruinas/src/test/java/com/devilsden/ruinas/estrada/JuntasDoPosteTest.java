@@ -553,6 +553,11 @@ class JuntasDoPosteTest {
 			for (Trecho t : trechos) {
 				for (PostesDeLuz.Poste p : PostesDeLuz.doTrecho(t, d)) {
 					List<PostesDeLuz.Peca> pecas = PostesDeLuz.pecas(p);
+					if (p.feitio() == PostesDeLuz.Feitio.MADEIRA) {
+						// a rede da rodovia (a atualização de variação, 17/10/2026): o poste de madeira tem as peças dele (daMadeira)
+						madeira(p, pecas, medida);
+						continue;
+					}
 					medida.merge(p.estado().name().toLowerCase(), 1, Integer::sum);
 					switch (p.estado()) {
 						case INTEIRO -> {
@@ -593,14 +598,53 @@ class JuntasDoPosteTest {
 								assertEquals(0, pecas.get(k).dy(), "o caído fora do chão");
 							}
 						}
-						case BATIDO -> assertEquals(PostesDeLuz.Parte.TORTO, pecas.get(pecas.size() - 1).parte());
-						case SUMIDO -> assertTrue(pecas.isEmpty());
+						case BATIDO, TORTO -> assertEquals(PostesDeLuz.Parte.TORTO, pecas.get(pecas.size() - 1).parte());
+						case SUMIDO, INCLINADO, SEM_CRUZETA -> assertTrue(pecas.isEmpty() || p.estado() != PostesDeLuz.Estado.SUMIDO);
 					}
 				}
 			}
 		}
 		System.out.println("[medida] os postes de luz de 40 rodovias e 40 ruas e avenidas, pelas peças: " + medida);
 		assertTrue(medida.getOrDefault("inteiro", 0) > 100 && medida.getOrDefault("caido", 0) > 50, medida.toString());
+		assertTrue(medida.getOrDefault("madeira inteiro", 0) > 20, "a madeira da rede: " + medida);
+	}
+
+	/**
+	 * As peças do poste de MADEIRA da rede da rodovia (a atualização de variação, 17/10/2026): o inteiro, o tronco e a cruzeta de 3 no último
+	 * bloco (o meio RETO e as pontas PONTA, de través da estrada, para fora e para dentro); o sem cruzeta, só o tronco; o toco, as lascas no
+	 * alto; o caído, o toco e os deitados ao longo da estrada, no chão; o inclinado e o batido, o alto dobrado para fora da pista.
+	 */
+	private static void madeira(PostesDeLuz.Poste p, List<PostesDeLuz.Peca> pecas, Map<String, Integer> medida) {
+		medida.merge("madeira " + p.estado().name().toLowerCase(), 1, Integer::sum);
+		switch (p.estado()) {
+			case INTEIRO -> {
+				assertEquals(p.toco() + 2, pecas.size(), "o inteiro de madeira: " + pecas);
+				for (int k = 0; k < p.toco() - 1; k++) {
+					assertEquals(PostesDeLuz.Parte.POSTE, pecas.get(k).parte());
+				}
+				PostesDeLuz.Peca meio = pecas.get(p.toco() - 1);
+				assertEquals(PostesDeLuz.Parte.BRACO, meio.parte(), "a cruzeta no alto");
+				assertEquals(Forma.RETO, meio.forma());
+				int[] f = JuntasDoPoste.passo(meio.rumo());
+				assertTrue(Math.abs(f[0] * p.foraX() + f[1] * p.foraZ()) > 0.5, "a cruzeta não fica de través da estrada: " + p);
+				for (PostesDeLuz.Peca ponta : pecas.subList(p.toco(), p.toco() + 2)) {
+					assertEquals(Forma.PONTA, ponta.forma());
+					assertEquals(meio.dy(), ponta.dy());
+					assertEquals(1, Math.abs(ponta.dx()) + Math.abs(ponta.dz()), "a ponta não encosta no meio");
+				}
+			}
+			case SEM_CRUZETA -> assertTrue(pecas.stream().allMatch(c -> c.parte() == PostesDeLuz.Parte.POSTE && c.forma() == Forma.RETO));
+			case TOCO -> assertEquals(Forma.TOCO, pecas.get(pecas.size() - 1).forma());
+			case CAIDO -> {
+				assertEquals(Forma.TOCO, pecas.get(0).forma());
+				for (int k = 1; k < pecas.size(); k++) {
+					assertEquals(PostesDeLuz.Parte.DEITADO, pecas.get(k).parte());
+					assertEquals(0, pecas.get(k).dy(), "o caído fora do chão");
+				}
+			}
+			case INCLINADO, BATIDO, TORTO -> assertEquals(PostesDeLuz.Parte.TORTO, pecas.get(pecas.size() - 1).parte());
+			case SUMIDO -> assertTrue(pecas.isEmpty());
+		}
 	}
 
 	@Test

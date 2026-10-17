@@ -126,5 +126,11 @@
   "block.devilsden_ruinas.coluna_do_elevador": "Coluna do Elevador de Carro",
   "block.devilsden_ruinas.porta_de_aco_amassada": "Porta de Aço Amassada",
   "block.devilsden_ruinas.banca_da_feira": "Banca da Feira",
-  "block.devilsden_ruinas.lona_da_feira": "Lona da Feira"
+  "block.devilsden_ruinas.lona_da_feira": "Lona da Feira",
+  "block.devilsden_ruinas.poste_de_madeira": "Poste de Madeira",
+  "block.devilsden_ruinas.poste_de_madeira_torto": "Poste de Madeira Torto",
+  "block.devilsden_ruinas.cruzeta": "Cruzeta",
+  "block.devilsden_ruinas.isolador_do_poste": "Isolador do Poste",
+  "block.devilsden_ruinas.viga_diagonal": "Viga Diagonal",
+  "block.devilsden_ruinas.ponta_da_torre": "Ponta da Torre"
 }

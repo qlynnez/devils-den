@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "axis=y,forma=reto": {
+      "model": "devilsden_ruinas:block/poste_de_madeira"
+    },
+    "axis=z,forma=reto": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_deitado"
+    },
+    "axis=x,forma=reto": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_deitado",
+      "y": 90
+    },
+    "axis=y,forma=toco": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_toco"
+    },
+    "axis=z,forma=toco": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_deitado"
+    },
+    "axis=x,forma=toco": {
+      "model": "devilsden_ruinas:block/poste_de_madeira_deitado",
+      "y": 90
+    }
+  }
+}

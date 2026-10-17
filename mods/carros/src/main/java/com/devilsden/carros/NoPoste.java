@@ -39,6 +39,10 @@ import com.devilsden.ruinas.povoado.Povoados.Via;
  * (as reservas da Sinalizacao) ou noutro batido, se sai das margens (a praça; a rua que cruza), ou na ponte, fica só o
  * poste dobrado. Num sorteio à parte (o sal 0xCA77_000A, pela semente do trecho e pela estação do poste): os outros
  * carros do trecho não mudam. ⚑ Os números são proposta do agente. Conta pura (NoPosteTest).
+ * <p>
+ * O POSTE DE MADEIRA (a atualização de variação, a frente 1E, 17/10/2026: a rede da rodovia, o PostesDeLuz.Feitio.MADEIRA): o batido de
+ * madeira também tem o carro, com o sorteio próprio (SAL_DA_MADEIRA) e o tronco mais grosso (RAIO_DA_MADEIRA); o tipo, o amassado (o
+ * Amassado.POSTE de hoje) e o resto, a mesma conta.
  */
 public final class NoPoste {
 	/** O ângulo do carro com a rua (graus), de MENOR a MAIOR. */
@@ -50,6 +54,13 @@ public final class NoPoste {
 	static final double LONGE_DA_ESQUINA = 8;
 	/** A meia grossura do poste (o cano de 4 pixels), em blocos. */
 	private static final double RAIO_DO_POSTE = 2 / 16.0;
+	/** A meia grossura do poste de madeira da rede da rodovia (o tronco de 6 pixels; a atualização de variação, 17/10/2026). */
+	private static final double RAIO_DA_MADEIRA = 3 / 16.0;
+	/**
+	 * O sal do sorteio do carro no poste de MADEIRA (a atualização de variação, a frente 1E: o plano §9.4 reserva de 0xCA77_0048 a 0x004B):
+	 * um sorteio à parte, para o carro do poste de metal (0xCA77_000A) ficar o mesmo; o tipo sai da mesma conta (o tipo, intacto).
+	 */
+	static final long SAL_DA_MADEIRA = 0xCA77_0048L;
 
 	private NoPoste() {
 	}
@@ -201,7 +212,8 @@ public final class NoPoste {
 	 * ali não cabe, outros perto dele (de 5 em 5 graus para cada lado, de MENOR a MAIOR), no sentido sorteado e no outro.
 	 */
 	private static Carro noPoste(Trecho t, Greide greide, Desgaste desgaste, Frota.Cidade cidade, List<double[]> reservas, PostesDeLuz.Poste p) {
-		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ 0xCA77_000AL ^ Povoados.mistura(p.k())));
+		long sal = p.feitio() == PostesDeLuz.Feitio.MADEIRA ? SAL_DA_MADEIRA : 0xCA77_000AL;
+		SplittableRandom r = new SplittableRandom(Povoados.mistura(t.semente() ^ sal ^ Povoados.mistura(p.k())));
 		Mistura.Lugar lugar = lugar(t, cidade);
 		TipoDeCarro tipo = tipo(lugar, r.nextDouble());
 		double uAngulo = r.nextDouble();
@@ -246,7 +258,8 @@ public final class NoPoste {
 		double fx = Math.cos(a) * p.dirX() * sentido + Math.sin(a) * p.foraX();
 		double fz = Math.cos(a) * p.dirZ() * sentido + Math.sin(a) * p.foraZ();
 		// o meio da frente amassada (o recuo do meio da forma do poste) encosta na superfície do poste
-		double recua = tipo.comprimento / 32.0 - Amassado.recuo(Amassado.Zona.FRENTE, Amassado.POSTE, 1) / 16.0 + RAIO_DO_POSTE;
+		double raio = p.feitio() == PostesDeLuz.Feitio.MADEIRA ? RAIO_DA_MADEIRA : RAIO_DO_POSTE;
+		double recua = tipo.comprimento / 32.0 - Amassado.recuo(Amassado.Zona.FRENTE, Amassado.POSTE, 1) / 16.0 + raio;
 		double x = p.x() + 0.5 - fx * recua;
 		double z = p.z() + 0.5 - fz * recua;
 		float rumo = (float) Math.toDegrees(Math.atan2(-fx, fz));

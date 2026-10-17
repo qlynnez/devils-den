@@ -1,0 +1,220 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "lado": "devilsden_ruinas:block/poste_de_madeira",
+    "lascas": "devilsden_ruinas:block/energia_lascas",
+    "particle": "devilsden_ruinas:block/poste_de_madeira"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            5,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            5,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            5,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            5,
+            5,
+            11,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lascas",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#lascas",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        7,
+        14,
+        6.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas"
+        },
+        "south": {
+          "texture": "#lascas"
+        },
+        "east": {
+          "texture": "#lascas"
+        },
+        "west": {
+          "texture": "#lascas"
+        },
+        "up": {
+          "texture": "#lascas"
+        },
+        "down": {
+          "texture": "#lascas"
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        11,
+        9.5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas"
+        },
+        "south": {
+          "texture": "#lascas"
+        },
+        "east": {
+          "texture": "#lascas"
+        },
+        "west": {
+          "texture": "#lascas"
+        },
+        "up": {
+          "texture": "#lascas"
+        },
+        "down": {
+          "texture": "#lascas"
+        }
+      }
+    },
+    {
+      "from": [
+        9.5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        12.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas"
+        },
+        "south": {
+          "texture": "#lascas"
+        },
+        "east": {
+          "texture": "#lascas"
+        },
+        "west": {
+          "texture": "#lascas"
+        },
+        "up": {
+          "texture": "#lascas"
+        },
+        "down": {
+          "texture": "#lascas"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        8.5
+      ],
+      "to": [
+        6.5,
+        12,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lascas"
+        },
+        "south": {
+          "texture": "#lascas"
+        },
+        "east": {
+          "texture": "#lascas"
+        },
+        "west": {
+          "texture": "#lascas"
+        },
+        "up": {
+          "texture": "#lascas"
+        },
+        "down": {
+          "texture": "#lascas"
+        }
+      }
+    }
+  ]
+}

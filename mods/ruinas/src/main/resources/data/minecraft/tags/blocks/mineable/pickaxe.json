@@ -98,6 +98,9 @@
     "devilsden_ruinas:porta_do_cofre",
     "devilsden_ruinas:gavetas_do_cofre",
     "devilsden_ruinas:coluna_do_elevador",
-    "devilsden_ruinas:porta_de_aco_amassada"
+    "devilsden_ruinas:porta_de_aco_amassada",
+    "devilsden_ruinas:isolador_do_poste",
+    "devilsden_ruinas:viga_diagonal",
+    "devilsden_ruinas:ponta_da_torre"
   ]
 }
