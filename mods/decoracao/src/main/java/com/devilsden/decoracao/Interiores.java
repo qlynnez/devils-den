@@ -1414,8 +1414,13 @@ public final class Interiores {
 	public static final long SAL_PARTE_2 = 0xDEC0_2A00_0000_2002L;
 	/** O sal das CENAS raras (o plano §9.4): a escolha do cômodo da cena, no máximo uma por prédio. */
 	public static final long SAL_CENAS = 0xCE4A_5A2A_0000_2003L;
-	/** A chance da cadeira do chefe em cada ESCRITÓRIO (o andar de escritórios; a delegacia e o banco, o prédio): o alvo, 40 a 70% deles. */
+	/** A chance da cadeira do chefe em cada ESCRITÓRIO (o andar de escritórios): o alvo, 40 a 70% deles (53% medido). */
 	static final double CHEFE = 0.55;
+	/**
+	 * A chance do chefe (o delegado, o gerente) na DELEGACIA e no BANCO, o prédio inteiro: maior, porque em ~1/5 deles nenhuma mesa tem a cadeira
+	 * na frente (o alvo é o mesmo, 40 a 70% dos prédios).
+	 */
+	static final double CHEFE_DO_PREDIO = 0.65;
 	/**
 	 * A chance da SALA SAQUEADA por cômodo elegível de 16 células ou mais (o escritório, a diretoria, a delegacia, a agência e os caixas; a
 	 * crítica, ponto 12): ~47 escritórios de 16+ por caminhada de 10 km na vista de 64 (ER §3) × 0,5% ≈ 0,25, mais os outros: λ ≤ 0,5.
@@ -1581,7 +1586,7 @@ public final class Interiores {
 		}
 		// a MESA DO CHEFE da delegacia e do banco (o delegado, o gerente): uma por prédio, a mesa com a cadeira na frente de menor dado
 		Ambiente doPredio = Ambiente.doTipo(p.tipo());
-		if ((doPredio == Ambiente.DELEGACIA || doPredio == Ambiente.AGENCIA) && dado(semente, SAL_PARTE_2, 0xC4EF_E000L) < CHEFE) {
+		if ((doPredio == Ambiente.DELEGACIA || doPredio == Ambiente.AGENCIA) && dado(semente, SAL_PARTE_2, 0xC4EF_E000L) < CHEFE_DO_PREDIO) {
 			double menor = 2;
 			int qual = -1;
 			int celula = -1;
@@ -1905,14 +1910,22 @@ public final class Interiores {
 			if (ONDE_EMPRESTADO.get(Emprestimo.MALA).contains(am) && r.nextDouble() < 0.32) {
 				this.mala();
 			}
-			if (ONDE_EMPRESTADO.get(Emprestimo.VARAL).contains(am) && r.nextDouble() < (am == Ambiente.LAVANDERIA ? 0.5 : 0.35)) {
+			if (ONDE_EMPRESTADO.get(Emprestimo.VARAL).contains(am) && r.nextDouble() < (am == Ambiente.LAVANDERIA ? 0.5 : 0.45)) {
 				this.varal();
 			}
 			// a parede: o espelho sobre a pia do banheiro, o relógio, o extintor
 			if (am == Ambiente.BANHEIRO) {
 				for (int i : this.onde(Mobilia.PIA_DE_BANHEIRO)) {
-					if (r.nextDouble() < 0.85) {
-						this.naParede(i, Mobilia.ESPELHO_DE_BANHEIRO, this.a.rumo[i]);
+					if (r.nextDouble() < 0.85 && !this.naParede(i, Mobilia.ESPELHO_DE_BANHEIRO, this.a.rumo[i])) {
+						// a janela em cima da pia: o espelho na parede do lado dela, na mesma parede
+						int rumo = this.a.rumo[i];
+						for (int lado : new int[] {(rumo + 1) & 3, (rumo + 3) & 3}) {
+							int x = i % this.w + Comodos.DX[lado];
+							int z = i / this.w + Comodos.DZ[lado];
+							if (this.c.contem(x, z) && this.naParede(z * this.w + x, Mobilia.ESPELHO_DE_BANHEIRO, rumo)) {
+								break;
+							}
+						}
 					}
 				}
 			}

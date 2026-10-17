@@ -273,7 +273,7 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   cômodo em 85% delas), o balcão (a estufa de salgados, o baleiro, os papéis e o telefone da recepção, pela cara do cômodo) e a mesa de bar
   (as garrafas e os copos, 35% delas). **CIMA**, o de parede no bloco de cima do piso, sem gastar a célula do chão (`Mobilia.naParede`): o
   relógio parado (a mesma arte do mostrador do relógio da estação das Ruínas, quatro horas pela posição), o extintor (embaixo, perto da
-  porta) e o espelho com o armarinho sobre a pia do banheiro; só onde a parede de verdade continua no bloco de cima (a janela começa nele
+  porta) e o espelho com o armarinho sobre a pia do banheiro (com a janela em cima da pia, na parede do lado dela); só onde a parede de verdade continua no bloco de cima (a janela começa nele
   em muitas paredes) e o móvel de baixo não passa do bloco (`Mobilia.passaDoBloco`). **TETO**, o bloco debaixo do teto (a altura do teto de
   cada célula, `Comodo.teto`): a luminária do metrô. **EMP**, o empréstimo de um bloco de outro mod, posto como ele é (um desenho por objeto
   real): a `LUMINARIA_DE_TETO` das Ruínas (a grade de uma a cada 6 a 9 células, cada uma em 80%, inteira, pendurada ou caída no chão pelo
@@ -283,7 +283,7 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   só vira a DIRETORIA (a CADEIRA DE DIRETOR de couro e encosto alto no lugar da giratória, o tampo com o telefone, os papéis ou o notebook,
   as CADEIRAS FIXAS de visita do outro lado da mesa); sem ela, a sala pequena sem mesa ganha a ilha do chefe; sem nenhuma (o andar aberto
   da torre), o salão: a ilha do chefe longe da porta, ou a cadeira de diretor na mesa (ou na baia) mais longe da porta. Na delegacia e no
-  banco, uma por prédio (o delegado, o gerente: 43%), com a cadeira fixa da visita; as outras mesas dos gerentes e da delegacia ganham a
+  banco, uma por prédio (o delegado, o gerente: 51%), com a cadeira fixa da visita; as outras mesas dos gerentes e da delegacia ganham a
   visita em 60 e 50%.
 - **Os 10 móveis novos** (no fim do `Mobilia`, na ordem do plano §9.2): a CADEIRA DE DIRETOR, a CADEIRA FIXA, o ARQUIVO REVIRADO (as gavetas
   puxadas com as folhas; não guarda), os PAPÉIS ESPALHADOS (as folhas soltas, poucas: a papelada é o monte; passáveis), o RELÓGIO DE PAREDE,
@@ -292,7 +292,7 @@ de lavar com a área de serviço ficaram reservados, nessa ordem, para depois de
   entre as carteiras, perto dos bancos da igreja). Texturas novas: as folhas soltas e o papel empilhado (`resma`); o resto com os materiais
   de antes.
 - **As frequências** (o `InterioresTest`, a amostra de 20 tipos; os cômodos com móveis das receitas e de 6 células ou mais): cada item novo
-  entre 20 e 60% dos cômodos de cada ambiente dele (de 21% o varal da quitinete a 54% o extintor do mercado), o espelho no banheiro em 44%
+  entre 20 e 60% dos cômodos de cada ambiente dele (de 24% a longarina da delegacia a 54% o extintor do mercado), o espelho no banheiro em 61%
   (o que define o ambiente pode passar), o arquivo revirado raro (4 a 6%), nenhum fora da lista dele (`Interiores.ONDE` e `ONDE_EMPRESTADO`:
   a complementaridade). O botijão saiu da lanchonete (as receitas dela enchem a densidade: 19%) e a longarina da agência (o salão não tem
   fileiras de espera).
