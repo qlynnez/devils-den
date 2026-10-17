@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "devilsden_ruinas:block/lodo_seco"
+      },
+      {
+        "model": "devilsden_ruinas:block/lodo_seco",
+        "y": 90
+      },
+      {
+        "model": "devilsden_ruinas:block/lodo_seco",
+        "y": 180
+      },
+      {
+        "model": "devilsden_ruinas:block/lodo_seco",
+        "y": 270
+      }
+    ]
+  }
+}

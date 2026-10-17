@@ -1,0 +1,118 @@
+{
+  "variants": {
+    "estado=inteiro,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro"
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b"
+      }
+    ],
+    "estado=inteiro,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b",
+        "y": 90
+      }
+    ],
+    "estado=inteiro,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b",
+        "y": 180
+      }
+    ],
+    "estado=inteiro,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b",
+        "y": 270
+      }
+    ],
+    "estado=gasto,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto"
+      }
+    ],
+    "estado=gasto,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 90
+      }
+    ],
+    "estado=gasto,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 180
+      }
+    ],
+    "estado=gasto,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 270
+      }
+    ],
+    "estado=tombado,facing=north": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto"
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto"
+      }
+    ],
+    "estado=tombado,facing=east": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 90
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 90
+      }
+    ],
+    "estado=tombado,facing=south": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 180
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 180
+      }
+    ],
+    "estado=tombado,facing=west": [
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_gasto",
+        "y": 270
+      },
+      {
+        "model": "devilsden_decoracao:block/cacos_de_vidro_b_gasto",
+        "y": 270
+      }
+    ]
+  }
+}

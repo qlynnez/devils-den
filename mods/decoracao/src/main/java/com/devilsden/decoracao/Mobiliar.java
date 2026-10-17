@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.devilsden.carros.Avioes;
+import com.devilsden.carros.Carga;
 import com.devilsden.carros.NaIndustria;
 import com.devilsden.carros.Carro;
 import com.devilsden.carros.Estacionar;
@@ -25,6 +26,8 @@ import com.devilsden.ruinas.estrada.Rodovias;
 import com.devilsden.ruinas.povoado.Povoados;
 import com.devilsden.ruinas.industria.IndustriasDoMundo;
 import com.devilsden.ruinas.industria.PlantaDaIndustria;
+import com.devilsden.ruinas.povoado.Povoados.Trecho;
+import com.devilsden.ruinas.residuos.AterrosSanitariosDoMundo;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -304,35 +307,141 @@ public final class Mobiliar implements Estrada.DepoisDasRuinas {
 
 	/**
 	 * O LIXO NAS CALÇADAS (a 2ª leva, LixoNasRuas): o topo da calçada sai da conta (o greide da rua e o Leito.topoDaCalcada, como os
-	 * bicicletários), não do heightmap (senão o lixo subia no teto do ponto de ônibus); na laje de meio bloco não entra (ficaria voando).
+	 * bicicletários), não do heightmap (senão o lixo subia no teto do ponto de ônibus); na laje de meio bloco, a camada fina em cima dela.
+	 * Desde a atualização de variação (a frente 1L, 17/10/2026): os montes de hoje (as mesmas colunas, com mais cor), os FOCOS em volta das
+	 * lixeiras e das caçambas (já com a cota: LixoNasRuas.focosDoChunk), as MANCHAS da carga espalhada dos veículos (Carga, do mod Carros) e
+	 * o foco grande da FRENTE DE TRABALHO dos aterros sanitários.
 	 */
 	private static boolean lixo(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias, Map<Long, Set<Long>> veiculos) {
 		boolean fez = false;
-		for (LixoNasRuas.Lixo l : LixoNasRuas.doChunk(rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15), x0, z0)) {
-			double topo = Leito.topoDaCalcada(rodovias.desgaste(), l.x(), l.z(), rodovias.greide().altura(l.leito().rua(), l.leito().estacao()));
-			Mobilia qual = l.mobilia();
-			int y;
-			if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
-				// a calçada de MEIA-LAJE (a 3ª leva): a camada fina, meio bloco abaixo (em cima da laje), no bloco de cima da laje; só onde a laje
-				// de baixo está mesmo ali
-				y = (int) Math.floor(topo) + 1;
-				BlockState laje = level.getBlockState(pos.set(l.x(), y - 1, l.z()));
-				if (!(laje.getBlock() instanceof SlabBlock) || laje.getValue(SlabBlock.TYPE) != SlabType.BOTTOM
-						|| veiculosEm(rodovias, veiculos, l.x(), l.z()).contains(BlockPos.asLong(l.x(), y, l.z()))
-						|| !level.getBlockState(pos.set(l.x(), y, l.z())).isAir()) {
+		List<Trecho> trechos = rodovias.trechosPerto(x0, z0, x0 + 15, z0 + 15);
+		List<LixoNasRuas.Lixo> todos = new ArrayList<>(LixoNasRuas.doChunk(trechos, x0, z0));
+		todos.addAll(LixoNasRuas.focosDoChunk(rodovias, trechos, x0, z0));
+		for (LixoNasRuas.Lixo l : todos) {
+			fez |= porLixo(level, pos, rodovias, veiculos, l, topo(rodovias, l.leito(), l.x(), l.z()));
+		}
+		fez |= manchas(level, pos, x0, z0, rodovias, trechos, veiculos);
+		fez |= frenteDeTrabalho(level, pos, x0, z0, rodovias, veiculos);
+		return fez;
+	}
+
+	/**
+	 * O topo pela conta (o y onde o lixo fica; com meio, a laje de meio bloco embaixo): na calçada da rua, o Leito.topoDaCalcada (a conta de
+	 * sempre); na pista e no acostamento, o asfalto (meio bloco acima na laje da pista).
+	 */
+	static double topo(Rodovias rodovias, Leito l, int x, int z) {
+		if (l.rua().rua() && l.faixa() == Leito.Faixa.CALCADA) {
+			return Leito.topoDaCalcada(rodovias.desgaste(), x, z, rodovias.greide().altura(l.rua(), l.estacao()));
+		}
+		double altura = rodovias.greide().altura(l.rua(), Math.max(0, Math.min(l.rua().comprimento(), l.estacao())));
+		int h = (int) Math.floor(altura);
+		return l.faixa() == Leito.Faixa.PISTA && altura - h >= 0.5 ? h + 1.5 : h + 1;
+	}
+
+	/** Um monte (ou um miúdo) no topo da conta: na laje de meio bloco, a camada fina meio bloco abaixo; senão, só onde cabe. */
+	private static boolean porLixo(WorldGenLevel level, BlockPos.MutableBlockPos pos, Rodovias rodovias, Map<Long, Set<Long>> veiculos, LixoNasRuas.Lixo l,
+			double topo) {
+		Mobilia qual = l.mobilia();
+		int y;
+		if (Math.abs(topo - Math.rint(topo)) > 1e-6) {
+			// a calçada de MEIA-LAJE (a 3ª leva): a camada fina, meio bloco abaixo (em cima da laje), no bloco de cima da laje; só onde a laje
+			// de baixo está mesmo ali
+			y = (int) Math.floor(topo) + 1;
+			BlockState laje = level.getBlockState(pos.set(l.x(), y - 1, l.z()));
+			if (!(laje.getBlock() instanceof SlabBlock) || laje.getValue(SlabBlock.TYPE) != SlabType.BOTTOM
+					|| veiculosEm(rodovias, veiculos, l.x(), l.z()).contains(BlockPos.asLong(l.x(), y, l.z()))
+					|| !level.getBlockState(pos.set(l.x(), y, l.z())).isAir()) {
+				return false;
+			}
+			qual = LixoNasRuas.naLaje(qual);
+		} else {
+			y = (int) Math.rint(topo);
+			if (!cabe(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
+				return false;
+			}
+		}
+		double u = LixoNasRuas.dado(l.x(), l.z(), 3);
+		Mobilia.Estado e = qual.tomba && u < 0.25 ? Mobilia.Estado.TOMBADO : u < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+		level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(qual).estado(l.rumo(), e), 2);
+		return true;
+	}
+
+	/**
+	 * As MANCHAS da carga espalhada em volta dos veículos (o contrato da Carga, mod Carros, frente 1V; o item 7 do pedido do dono: "a bagagem
+	 * espalhada ao lado do carro"): 3 a 8 coisas no círculo de cada mancha, também no asfalto, fora das células que o Carros enche; o que
+	 * cai neste chunk. O lixo do caminhão (LIXO) é o dos focos da caçamba; a bagagem, a mudança e a mercadoria, o papelão, as sacolas e os
+	 * papéis (a mala é do Carros).
+	 */
+	private static boolean manchas(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias, List<Trecho> trechos,
+			Map<Long, Set<Long>> veiculos) {
+		List<Carga.Mancha> manchas = Carga.manchasPerto(rodovias, x0, z0, QuedasNaMetropole.perto(rodovias, x0, z0, x0 + 15, z0 + 15));
+		if (manchas.isEmpty()) {
+			return false;
+		}
+		List<Trecho> vias = new ArrayList<>();
+		for (Trecho t : trechos) {
+			if (!t.ferrovia()) {
+				vias.add(t);
+			}
+		}
+		boolean fez = false;
+		for (Carga.Mancha m : manchas) {
+			Set<Long> ocupadas = new HashSet<>();
+			for (int[] c : m.ocupadas()) {
+				ocupadas.add(LixoNasRuas.chave(c[0], c[c.length - 1]));
+			}
+			int cx = (int) Math.floor(m.x());
+			int cz = (int) Math.floor(m.z());
+			int n = 3 + (int) (LixoNasRuas.dado(cx, cz, (int) (m.semente() & 0xFF), LixoNasRuas.C_MANCHA) * 6);
+			for (int k = 0; k < n; k++) {
+				double ang = LixoNasRuas.dado(cx, cz, k, LixoNasRuas.C_MANCHA_ONDE) * 2 * Math.PI;
+				double r = Math.sqrt(LixoNasRuas.dado(cz, cx, k, LixoNasRuas.C_MANCHA_ONDE)) * m.raio();
+				int x = (int) Math.floor(m.x() + Math.cos(ang) * r);
+				int z = (int) Math.floor(m.z() + Math.sin(ang) * r);
+				if (x < x0 || x > x0 + 15 || z < z0 || z > z0 + 15 || ocupadas.contains(LixoNasRuas.chave(x, z))) {
 					continue;
 				}
-				qual = LixoNasRuas.naLaje(qual);
-			} else {
-				y = (int) Math.rint(topo);
-				if (!cabe(level, pos, l.x(), y, l.z(), veiculosEm(rodovias, veiculos, l.x(), l.z()))) {
+				Leito l = Leito.em(vias, x, z);
+				if (l == null || l.faixa() == Leito.Faixa.FORA || l.faixa() == Leito.Faixa.CANTEIRO) {
 					continue;
+				}
+				double u = LixoNasRuas.dado(x, z, k, LixoNasRuas.C_MANCHA_QUAL);
+				Mobilia qual = switch (m.tipo()) {
+					case LIXO -> LixoNasRuas.doFocoDaCacamba(u);
+					case MUDANCA -> u < 0.6 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.8 ? Mobilia.SACOS_DE_LIXO : Mobilia.PAPELADA;
+					case MERCADORIA -> u < 0.7 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.85 ? Mobilia.SACOLA_RASGADA : Mobilia.GARRAFA_PET;
+					default -> u < 0.35 ? Mobilia.SACOLA_RASGADA : u < 0.6 ? Mobilia.PAPELADA : u < 0.8 ? Mobilia.CAIXA_DE_PAPELAO : Mobilia.JORNAL_NO_CHAO;
+				};
+				LixoNasRuas.Lixo lixo = new LixoNasRuas.Lixo(x, z, qual, (int) (u * 97) & 3, l);
+				fez |= porLixo(level, pos, rodovias, veiculos, lixo, topo(rodovias, l, x, z));
+			}
+		}
+		return fez;
+	}
+
+	/**
+	 * O FOCO GRANDE da frente de trabalho dos aterros sanitários (o lixo à mostra no topo do maciço: AterrosSanitariosDoMundo, a frente 1L):
+	 * os sacos, as sacolas, as caixas e os miúdos espalhados por cima, em ~22% das colunas, onde o mundo tem ar e não há veículo (o caminhão
+	 * de lixo do mod Carros na plataforma da frente, os lugaresDoCaminhao: a revisão da 1L, 17/10/2026; antes, o lixo não desviava dele).
+	 */
+	private static boolean frenteDeTrabalho(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int z0, Rodovias rodovias,
+			Map<Long, Set<Long>> veiculos) {
+		boolean fez = false;
+		for (int[] f : AterrosSanitariosDoMundo.de(rodovias).frentesDeTrabalho(x0, z0, x0 + 15, z0 + 15)) {
+			for (int x = Math.max(x0, f[0]); x <= Math.min(x0 + 15, f[2]); x++) {
+				for (int z = Math.max(z0, f[1]); z <= Math.min(z0 + 15, f[3]); z++) {
+					if (LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE) >= 0.22 || !cabe(level, pos, x, f[4], z, veiculosEm(rodovias, veiculos, x, z))) {
+						continue;
+					}
+					double u = LixoNasRuas.dado(x, z, LixoNasRuas.C_FRENTE_QUAL);
+					Mobilia qual = u < 0.25 ? Mobilia.SACOS_DE_LIXO : u < 0.40 ? Mobilia.SACO_DE_LIXO : u < 0.60 ? Mobilia.SACOLA_RASGADA
+							: u < 0.70 ? Mobilia.CAIXA_DE_PAPELAO : u < 0.78 ? Mobilia.LIXO_ESPALHADO : u < 0.86 ? Mobilia.JORNAL_NO_CHAO
+									: u < 0.93 ? Mobilia.LATAS_AMASSADAS : Mobilia.GARRAFA_PET;
+					Mobilia.Estado e = u * 7 % 1 < 0.7 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
+					level.setBlock(pos.set(x, f[4], z), BlocosDaDecoracao.bloco(qual).estado((int) (u * 31) & 3, e), 2);
+					fez = true;
 				}
 			}
-			double u = LixoNasRuas.dado(l.x(), l.z(), 3);
-			Mobilia.Estado e = qual.tomba && u < 0.25 ? Mobilia.Estado.TOMBADO : u < 0.65 ? Mobilia.Estado.GASTO : Mobilia.Estado.INTEIRO;
-			level.setBlock(pos.set(l.x(), y, l.z()), BlocosDaDecoracao.bloco(qual).estado(l.rumo(), e), 2);
-			fez = true;
 		}
 		return fez;
 	}

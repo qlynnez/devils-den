@@ -1,6 +1,6 @@
 ---
 title: A decoração — o mod devilsden_decoracao (da 1ª à 4ª leva): os móveis dos interiores das cidades e da indústria, os guardados e o lixo das calçadas
-atualizado: 16/10/2026
+atualizado: 17/10/2026
 cobre: mods/decoracao (Mobilia, Ambiente, Comodos, Interiores, InterioresDaIndustria, Guardados, Mobiliar, LixoNasRuas, BlocosDaDecoracao, bloco/BlocoMovel, bloco/BlocoMovelDuplo, bloco/BlocoGuardado, bloco/GuardadoBlockEntity, DevilsDenDecoracao, o cliente), os testes ComodosTest, InterioresTest, InterioresDaIndustriaTest, GuardadosTest, LixoNasRuasTest, BlocosDaDecoracaoTest e PreviaDosInterioresTest, lab/gera_decoracao.py, lab/gera_texturas_decoracao.py, o --mod decoracao do lab/previa_blocos.py, o IrNaDecoracao do devilsden_dev e os roteiros decoracao-1 a decoracao-4
 ---
 
@@ -274,6 +274,14 @@ ponto de ônibus) e põe onde o mundo tem ar e não há veículo. Na calçada de
 em cima dela; só se a laje de baixo está mesmo ali.
 ⚠ Só nos chunks novos.
 
+**A atualização de variação (a frente 1L, 17/10/2026; como funciona em [[17-o-lixo-e-o-aterro]]):** as colunas dos montes são as mesmas
+(o canal 0; a digital das colunas no `LixoNasRuasTest`), com mais cor: a divisão nova do canal 1 (`LixoNasRuas.sortear`: o preto de 42%
+para 26%, o saco em três cores) e os seis MIÚDOS novos no fim da `Mobilia` (a sacola rasgada, o jornal sem letra, a garrafa PET, as garrafas
+de vidro, as latas, os cacos do vidro de janela: sem colisão, dois arranjos pela posição); o pneu solto redondo e cinza (a arte comum do
+pneu) e a pilha de pneus tombada com os pneus deitados. Em volta das lixeiras e das caçambas das Ruínas (o `PontosDeColeta`), os FOCOS, e
+na sarjeta o lixo que o vento junta, com a COTA por célula de 8 blocos de calçada (`LixoNasRuas.focosDaRua`); e o `Mobiliar` enche as
+manchas da carga dos veículos (`Carga`, do mod Carros) e a frente de trabalho do aterro sanitário.
+
 ## Onde quebra, e como se percebe
 - **O cubo roxo no jogo:** um móvel no enum sem os JSON (rodar `python lab/gera_decoracao.py`); o BlocosDaDecoracaoTest reprova antes.
 - **Um tipo novo de prédio (o quartel, a fábrica):** o InterioresTest reprova o tipo das Ruínas sem a linha no `Ambiente.POR_NOME`
@@ -289,7 +297,8 @@ em cima dela; só se a laje de baixo está mesmo ali.
   edifícios e dos shoppings: o AR, o piso, as entradas, a escada, o de dois blocos inteiro e dentro de um chunk, o caminho, a densidade, o mesmo resultado duas
   vezes, os móveis de cada ambiente das duas levas; o destruído com menos móveis e mais tombados; os retoques: as mesas do escritório
   agrupadas, o balcão da recepção a até 4 da fachada, a prateleira no vidro), `LixoNasRuasTest` (só na calçada, a rodovia limpa, a pista da rodovia
-  ganha da calçada da rua no encontro, de tudo um pouco), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
+  ganha da calçada da rua no encontro, de tudo um pouco; desde 17/10/2026, a digital das colunas dos montes, o preto, a cobertura e a cota
+  nas cidades do mundo 11, os focos e os canais), `BlocosDaDecoracaoTest` (os arquivos de cada móvel, as duas partes do de dois blocos, a madeira do Java igual à tag do
   machado), `GuardadosTest` (a 3ª leva: um móvel guardado por baú, no lugar e no rumo dele, nunca tombado, o móvel de cada tipo de
   prédio, o mesmo duas vezes, a tabela e a semente do loot passando do baú para o móvel; desde a revisão, a gravação inteira e sem sobra: a tabela, ou os itens, e o
   nome), `InterioresDaIndustriaTest` (as obras da

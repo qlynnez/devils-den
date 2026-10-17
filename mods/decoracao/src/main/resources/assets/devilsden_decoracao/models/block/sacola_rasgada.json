@@ -1,0 +1,178 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "devilsden_decoracao:block/sacola",
+    "sacola": "devilsden_decoracao:block/sacola",
+    "lixo_da_sacola": "devilsden_decoracao:block/lixo_da_sacola"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        11,
+        3,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "south": {
+          "uv": [
+            5,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "east": {
+          "uv": [
+            6,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "west": {
+          "uv": [
+            6,
+            13,
+            11,
+            16.0
+          ],
+          "texture": "#sacola"
+        },
+        "up": {
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ],
+          "texture": "#sacola"
+        },
+        "down": {
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ],
+          "texture": "#sacola"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        3.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12.5,
+            9,
+            13
+          ],
+          "texture": "#sacola"
+        },
+        "south": {
+          "uv": [
+            6,
+            12.5,
+            9,
+            13
+          ],
+          "texture": "#sacola"
+        },
+        "east": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13
+          ],
+          "texture": "#sacola"
+        },
+        "west": {
+          "uv": [
+            7,
+            12.5,
+            9,
+            13
+          ],
+          "texture": "#sacola"
+        },
+        "up": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": "#sacola"
+        },
+        "down": {
+          "uv": [
+            6,
+            7,
+            9,
+            9
+          ],
+          "texture": "#sacola"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        0.25,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#lixo_da_sacola"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#lixo_da_sacola"
+        }
+      }
+    }
+  ]
+}

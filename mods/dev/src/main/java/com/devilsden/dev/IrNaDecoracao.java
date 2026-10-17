@@ -49,6 +49,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * /dd decoracao guardado INDICE         a câmera a 3 blocos da frente do INDICE-ésimo guardado mais perto (a 3ª leva: o baú que virou móvel)
  * /dd decoracao industria MOVEL INDICE  a câmera a 3 blocos da frente do INDICE-ésimo MOVEL (o id: mesa_de_refeitorio, prateleira_porta_pallet,
  *                                       mesa_de_escritorio...) dos interiores da indústria mais perto (a 3ª leva, InterioresDaIndustria)
+ * /dd decoracao foco INDICE             a câmera a 4 blocos, de cima, do INDICE-ésimo FOCO mais perto: a lixeira ou a caçamba com o lixo
+ *                                       novo em volta (a atualização de variação, a frente 1L, 17/10/2026: LixoNasRuas.focosDaRua)
  * </pre>
  * AMBIENTE: escritorio, vendinha, mercado, farmacia, recepcao, enfermaria, praca e, da 2ª leva (15/10/2026), loja_de_roupa,
  * eletronicos, bar, restaurante, lanchonete, shopping, praca_de_alimentacao, escola, igreja, sala, quarto, cozinha, banheiro, quitinete e,
@@ -80,7 +82,54 @@ final class IrNaDecoracao {
 				.then(Commands.literal("industria")
 						.then(Commands.argument("movel", StringArgumentType.word())
 								.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
-										.executes(IrNaDecoracao::industria))))));
+										.executes(IrNaDecoracao::industria))))
+				.then(Commands.literal("foco")
+						.then(Commands.argument("indice", IntegerArgumentType.integer(0, 200))
+								.executes(IrNaDecoracao::foco)))));
+	}
+
+	/**
+	 * A câmera no INDICE-ésimo FOCO mais perto (a lixeira cheia, caída ou só com o poste, ou a caçamba, com os miúdos em volta: a atualização
+	 * de variação, 17/10/2026), a 4 blocos na diagonal e 3 acima, olhando para ele; o chat diz quantos miúdos a cota deixou entrar.
+	 */
+	private static int foco(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+		ServerPlayer jogador = ctx.getSource().getPlayerOrException();
+		Rodovias rodovias = Rodovias.de(jogador.serverLevel());
+		int indice = IntegerArgumentType.getInteger(ctx, "indice");
+		int px = jogador.getBlockX();
+		int pz = jogador.getBlockZ();
+		List<com.devilsden.ruinas.cidade.PontosDeColeta.Ponto> focos = new ArrayList<>();
+		for (com.devilsden.ruinas.cidade.PontosDeColeta.Ponto p : com.devilsden.ruinas.cidade.PontosDeColeta.perto(rodovias, px - 600, pz - 600, px + 600,
+				pz + 600)) {
+			if (com.devilsden.decoracao.LixoNasRuas.temFoco(p)) {
+				focos.add(p);
+			}
+		}
+		focos.sort(Comparator.comparingDouble(p -> Math.hypot(p.x() - px, p.z() - pz)));
+		if (indice >= focos.size()) {
+			ctx.getSource().sendFailure(Component.literal("[dd] só há " + focos.size() + " focos de lixo a até 600 blocos"));
+			return 0;
+		}
+		com.devilsden.ruinas.cidade.PontosDeColeta.Ponto p = focos.get(indice);
+		int miudos = 0;
+		for (com.devilsden.ruinas.povoado.Povoados.Trecho t : rodovias.trechosPerto(p.x() - 4, p.z() - 4, p.x() + 4, p.z() + 4)) {
+			if (t.rua() && com.devilsden.decoracao.LixoNasRuas.reta(t)) {
+				for (com.devilsden.decoracao.LixoNasRuas.Lixo l : com.devilsden.decoracao.LixoNasRuas.focosDaRua(rodovias, t)) {
+					miudos += Math.max(Math.abs(l.x() - p.x()), Math.abs(l.z() - p.z())) <= 3 ? 1 : 0;
+				}
+			}
+		}
+		double cx = p.x() + 0.5 + 3;
+		double cz = p.z() + 0.5 + 3;
+		float yaw = (float) Math.toDegrees(Math.atan2(-(p.x() + 0.5 - cx), p.z() + 0.5 - cz));
+		jogador.getAbilities().flying = true;
+		jogador.onUpdateAbilities();
+		jogador.teleportTo(jogador.serverLevel(), cx, p.y() + 3, cz, yaw, 40);
+		String texto = String.format(Locale.ROOT, "[dd] decoracao foco %d: %s em (%d, %d, %d), %d miúdos em volta", indice, p.tipo() == com.devilsden.ruinas
+				.cidade.PontosDeColeta.Tipo.CACAMBA ? "a caçamba" : "a lixeira", p.x(), p.y(), p.z(), miudos);
+		DevilsDenDev.LOGGER.info(texto);
+		ctx.getSource().sendSuccess(() -> Component.literal(texto), false);
+		return 1;
 	}
 
 	private record NoPredio(Planta planta, Predio predio) {

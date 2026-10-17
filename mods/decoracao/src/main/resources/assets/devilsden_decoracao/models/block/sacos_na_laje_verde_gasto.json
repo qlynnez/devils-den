@@ -1,0 +1,7 @@
+{
+  "parent": "devilsden_decoracao:block/sacos_na_laje",
+  "textures": {
+    "particle": "devilsden_decoracao:block/saco_verde_gasto",
+    "saco": "devilsden_decoracao:block/saco_verde_gasto"
+  }
+}

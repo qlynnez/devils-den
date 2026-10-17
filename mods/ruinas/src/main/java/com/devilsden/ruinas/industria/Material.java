@@ -51,8 +51,9 @@ public enum Material {
 	/**
 	 * O ATERRO SANITÁRIO (a atualização de variação, o bloco da frente 1L; reservado no commit de reserva, 16/10/2026, o plano da variação
 	 * §4 item 3 e §9.2; no fim do enum: o código das células de antes não muda): o lixo compactado do maciço, a manta da lagoa seca, o lodo
-	 * seco rachado, o fardo de reciclável (virado) e a tampa do dreno de gás. Nenhuma obra os usa ainda; o bloco do jogo de cada um é
-	 * provisório na ObrasDaIndustria.estado (a 1L troca). A 1L mexe só nas linhas deste bloco (o Jeito e o cheio também, se precisar).
+	 * seco rachado, o fardo de reciclável (virado) e a tampa do dreno de gás. Desde 17/10/2026 (a 1L), o bloco do jogo de cada um é o do
+	 * BlocosDoAterroSanitario (o fardo, fora desta rodada, fica o entulho); o maciço e as lagoas são postos coluna a coluna pelo
+	 * ObrasDoAterroSanitario, e as obras pequenas do aterro usam os de sempre. A 1L mexe só nas linhas deste bloco.
 	 */
 	LIXO_COMPACTADO(Jeito.SIMPLES, true), MANTA(Jeito.SIMPLES, false), LODO_SECO(Jeito.SIMPLES, true), FARDO(Jeito.VIRADO, true),
 	TAMPA_DE_DRENO(Jeito.SIMPLES, false),

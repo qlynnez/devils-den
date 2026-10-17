@@ -1,0 +1,8 @@
+{
+  "parent": "devilsden_decoracao:block/garrafas_de_vidro_b",
+  "textures": {
+    "particle": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "vidro_marrom": "devilsden_decoracao:block/vidro_marrom_gasto",
+    "vidro_verde": "devilsden_decoracao:block/vidro_verde_gasto"
+  }
+}

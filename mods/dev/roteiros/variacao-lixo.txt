@@ -1,0 +1,178 @@
+# A ATUALIZAÇÃO DE VARIAÇÃO, A FRENTE 1L: O LIXO (17/10/2026; o pedido do dono de 16/10/2026, docs/design/01-capitulo-1-ambientacao.md, "A
+# atualização de variação", item 2: "lixeiras nas casas, como as do Brasil mesmo, que são estruturas metálicas na frente das casas";
+# "pequenas caçambas verdes na calçada e no meio da rua onde há comércio"; "o aterro sanitário, raro"; "o lixo espalhado como sacola rasgada
+# ... visível mas sem poluir visualmente o cenário"; o resto é proposta do agente: docs/arquitetura/17-o-lixo-e-o-aterro.md). MUNDO NOVO
+# (teste_var_lixo, a semente 20261003): as lixeiras, as caçambas, os miúdos e o aterro só nascem em chunk novo; a foto só prova se o log diz
+# "[roteiro] criando o mundo" (a lição foto-de-mudanca-so-em-mundo-novo). Repetiu a rodada: teste_var_lixo_b, _c.
+# Dois lugares longe, no máximo (a sugestão 25 da crítica): a vila (-1625, -5331) e a metrópole (-2720, -4573), com o aterro sanitário
+# mais perto dela (o "/dd aterro_sanitario ir" procura a até 16.000 blocos; o "contar" diz onde está e vai para o log).
+# O que olhar: as lixeiras de metal na calçada da fachada, no quarto de fora do lote (nunca na frente do portão), os três modelos e os
+# estados (inteira, torta, caída, só o poste), a ferrugem em ponto e escorrido (nunca a mancha grande), a sacola dentro; as caçambas verdes
+# lisas, sem palavra, na calçada, encostadas no meio-fio e roladas no meio da rua; o lixo novo (a sacola rasgada, o jornal sem letra, a
+# garrafa PET, as garrafas de vidro, as latas, os cacos) em volta da lixeira e da caçamba, nunca saturando a calçada (a rua de cima); o
+# pneu solto redondo e cinza; no aterro: a portaria (a guarita, a cancela de tubo), a balança, os degraus do maciço, a rampa, a frente de
+# trabalho com o lixo à mostra e os sacos por cima, os drenos apagados (nada aceso), as lagoas SECAS (a manta preta, o lodo rachado: nada
+# de água), o alambrado com buracos, o cinturão de árvores mortas. Nada flutuando, nada enterrado, nada dentro de outra coisa.
+mundo teste_var_lixo 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 12
+# ------------------------------------------------------------------------------------------- a vila: as lixeiras e o lixo novo
+comando dd ir -1625 -5331 90 0 90
+sincronizar 8000
+esperar 400
+comando dd coleta contar 300
+comando dd coleta ir lixeira 0 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_0
+comando dd coleta ir lixeira 1 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_1
+comando dd coleta ir lixeira 2 frente 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_2
+comando dd coleta ir lixeira 3 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_3
+comando dd coleta ir lixeira 5 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_5
+comando dd coleta ir lixeira 8 lado 4 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_8
+# mais quatro lixeiras (a revisão da 1L, 17/10/2026: os três modelos e as quatro formas são 12 combinações, e o índice é o do mais perto;
+# o log diz o modelo, a forma, a ferrugem e a sacola de cada foto)
+comando dd coleta ir lixeira 4 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_4
+comando dd coleta ir lixeira 6 frente 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_6
+comando dd coleta ir lixeira 7 diagonal 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_7
+comando dd coleta ir lixeira 9 lado 3 1
+sincronizar 5000
+esperar 300
+foto var_lixo_lixeira_9
+comando dd decoracao foco 0
+sincronizar 5000
+esperar 300
+foto var_lixo_foco_0
+comando dd decoracao foco 2
+sincronizar 5000
+esperar 300
+foto var_lixo_foco_2
+comando dd decoracao lixo 0
+sincronizar 5000
+esperar 300
+foto var_lixo_monte_0
+comando dd decoracao lixo 4
+sincronizar 5000
+esperar 300
+foto var_lixo_monte_4
+# a mesma rua de cima: a cota (nada de saturação)
+comando dd coleta ir lixeira 0 cima 0 26
+sincronizar 5000
+esperar 300
+foto var_lixo_rua_de_cima
+comando dd coleta ir lixeira 0 diagonal 22 12
+sincronizar 5000
+esperar 300
+foto var_lixo_rua_de_longe
+# ------------------------------------------------------------------------------------------- a metrópole: as caçambas do comércio
+comando dd ir -2720 -4573 90 0 90
+sincronizar 10000
+esperar 400
+comando dd coleta contar 700
+comando dd coleta ir cacamba 0 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_0
+comando dd coleta ir cacamba 1 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_1
+comando dd coleta ir cacamba 2 lado 5 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_2
+comando dd coleta ir cacamba 3 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_3
+# mais quatro caçambas (a revisão da 1L: a rolada no meio da rua é 15% delas; o log diz o estado e o lugar de cada foto)
+comando dd coleta ir cacamba 4 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_4
+comando dd coleta ir cacamba 5 lado 5 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_5
+comando dd coleta ir cacamba 6 diagonal 4 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_6
+comando dd coleta ir cacamba 7 frente 5 2
+sincronizar 6000
+esperar 300
+foto var_lixo_cacamba_7
+comando dd coleta ir lixeira 0 diagonal 3 1
+sincronizar 6000
+esperar 300
+foto var_lixo_lixeira_metropole_0
+# ------------------------------------------------------------------------------------------- o aterro sanitário (o mais perto da metrópole)
+comando dd aterro_sanitario contar 8000
+comando dd aterro_sanitario ir inteiro 0 cima 0 150
+sincronizar 45000
+esperar 600
+foto var_lixo_aterro_cima
+comando dd aterro_sanitario ir inteiro 0 diagonal 150 70
+sincronizar 30000
+esperar 400
+foto var_lixo_aterro_3_4
+comando dd aterro_sanitario ir portaria 0 frente 14 4
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_portaria
+comando dd aterro_sanitario ir balanca 0 lado 10 4
+sincronizar 8000
+esperar 300
+foto var_lixo_aterro_balanca
+comando dd aterro_sanitario ir degraus 0 frente 34 10
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_degraus
+comando dd aterro_sanitario ir rampa 0 lado 16 6
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_rampa
+comando dd aterro_sanitario ir frente 0 diagonal 16 8
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_frente_de_trabalho
+comando dd aterro_sanitario ir drenos 0 diagonal 6 3
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_dreno
+comando dd aterro_sanitario ir lagoa 0 diagonal 18 10
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_lagoa_seca
+comando dd aterro_sanitario ir cinturao 0 lado 20 6
+sincronizar 15000
+esperar 300
+foto var_lixo_aterro_cinturao

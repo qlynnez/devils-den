@@ -1,29 +1,140 @@
 ---
-title: O lixo e o aterro sanitário (em construção pela frente 1L da atualização de variação)
-atualizado: 16/10/2026
-cobre: em construção pela frente 1L da atualização de variação — as lixeiras de metal na frente das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (mod Ruínas e mod Decoração); hoje só os esboços do commit de reserva, que não mudam nada no mundo
+title: O lixo e o aterro sanitário — as lixeiras de metal das casas, as caçambas verdes do comércio, o lixo novo das calçadas e o aterro sanitário regional (a frente 1L da atualização de variação)
+atualizado: 17/10/2026
+cobre: mod Ruínas (cidade/PontosDeColeta, estrada/ColetaNoChunk, BlocosDaColeta, bloco/Lixeira, bloco/Cacamba, o pacote residuos — AterrosSanitarios, AterrosSanitariosDoMundo, PlantaDoAterroSanitario, DesenhosDoAterroSanitario, ObrasDoAterroSanitario —, BlocosDoAterroSanitario, o bloco da 1L do Material e da ObrasDaIndustria, client/CamadasDoLixo), mod Decoração (LixoNasRuas, Mobiliar, os miúdos novos da Mobilia), dev (IrNaColeta, IrNoAterroSanitario, o foco do IrNaDecoracao), lab/gera_coleta.py, lab/gera_aterro_sanitario.py, as partes novas de lab/gera_decoracao.py e lab/gera_texturas_decoracao.py, a cena coleta do lab/previa_blocos.py, os testes PontosDeColetaTest, AterrosSanitariosTest, PlantaDoAterroSanitarioTest, PreviaDoAterroSanitarioTest e LixoNasRuasTest, e o roteiro variacao-lixo
 ---
 
-# O lixo e o aterro sanitário (em construção)
+# O lixo e o aterro sanitário (a frente 1L da atualização de variação, 17/10/2026)
 
-**Em construção pela frente 1L da atualização de variação.** O pedido do dono está em [[../design/01-capitulo-1-ambientacao]], "A
-atualização de variação (pedido do dono, 16/10/2026)". O que vai entrar (as lixeiras, as caçambas, o lixo novo das calçadas e o aterro
-sanitário, regional, só nas metrópoles), as frequências, os nomes, os sais, os canais e os contratos estão no plano da variação,
-`docs/design/estudos/variacao/plano.md` (a seção 5.3 e as seções 8 a 10). Tudo ali é proposta do agente, salvo o que está entre aspas.
+O pedido do dono está em [[../design/01-capitulo-1-ambientacao]], "A atualização de variação (pedido do dono, 16/10/2026)", item 2:
+"lixeiras nas casas, como as do Brasil mesmo, que são estruturas metálicas na frente das casas"; "pequenas caçambas verdes na calçada e no
+meio da rua onde há comércio"; "o aterro sanitário, raro, com a chance calibrada por dados reais (proporção de aterros por número de
+cidades)"; "o lixo espalhado como sacola rasgada: sacolas plásticas, jornais, papel, vidro quebrado, garrafas, latas, visível mas sem
+poluir visualmente o cenário". O caminhão de lixo é da frente dos veículos (1V). O plano, os nomes, os sais e os contratos estão em
+`docs/design/estudos/variacao/plano.md` (§5.3, §8 a §10). **Tudo aqui é proposta do agente**, salvo o que está entre aspas; os números
+medidos têm a data.
 
-## O que existe hoje (o commit de reserva, 16/10/2026)
+## Como funciona
 
-Só os esboços: as classes compilam e não fazem nada, o mundo gera igual ao de antes e todo teste dá os mesmos números.
+### As lixeiras e as caçambas (Ruínas: o plano é conta pura)
+- **O plano da cidade** (`PontosDeColeta.plano`, feito uma vez por vila ou metrópole e guardado num cache próprio do Rodovias, pelo
+  `Rodovias.sitioDaVariacao`, com teto de 48 cidades): lê a planta (os lotes, as ruas), a Sinalizacao (as peças e os pontos de ônibus) e os
+  postes de luz, **sem mudá-los** (o `HashDeAntes` das cidades fica igual). `PontosDeColeta.perto` entrega os pontos de um retângulo (o
+  contrato §8.1: o `NaColeta` e o filtro da coleta do `Estacionar` do mod Carros, a decoração e o dev).
+- **A lixeira** na casa e no sobrado (`CHANCE_LIXEIRA_VILA` 50% nas vilas, `CHANCE_LIXEIRA_METROPOLE` 44% nas metrópoles, antes das perdas)
+  e no muro da casa derrubada (`CHANCE_LIXEIRA_MURO`, 12%, sempre caída): na calçada da fachada (a rua paralela mais perto do meio dela, a
+  conta do bicicletário), na coluna do meio-fio (55%) ou na de dentro; ao longo da frente, só no **quarto de fora** do lote (a porta e o
+  portão ficam no meio), a 1 da divisa, a 3 ou mais de outro ponto, nunca a menos de 1 de uma peça do mobiliário, de um poste de luz (de pé
+  ou caído) nem de um ponto de ônibus. Os lotes de cada lado de rua andam na ordem da estação: **nunca 4 lixeiras seguidas**. Os modelos (a
+  suspensa 45%, a de grade 35%, a com tampa 20%), a forma (inteira 55, torta 15, caída 12, só o poste 12, sumida 6), a ferrugem (1 a 3: 35,
+  40 e 25%), a sacola dentro (35%). Na cidade da queda de avião, nada no núcleo nem nos montes; perto dela, a inteira vira caída.
+- **A caçamba** no comércio (`PontosDeColeta.chanceDaCacamba`: o mercado, o shopping, a feira, a oficina, o hospital, a conveniência, a
+  escola, a loja, o banco, a farmácia), ao lado da entrada (3 a 5 do meio da fachada): na calçada (50%), na pista encostada no meio-fio (35%)
+  ou **rolada no meio da rua** (15%: de 1 a 4 colunas de pista, girada, metade tombada); no máximo **uma por lado de quarteirão** (o lado de
+  cada trecho de rua). Na pista só onde o asfalto não é meio bloco. O estado: inteira 30, gasta 45, tombada 20 (só na pista), sem a tampa 5.
+- **O estado no Ponto** (o contrato tem um int só): a lixeira guarda a forma, a ferrugem e a sacola (`PontosDeColeta.forma`, `ferrugem`,
+  `cheia`); a caçamba, 0 a 3.
+- **No chunk** (`ColetaNoChunk.construir`, o gancho do `Estrada.place` depois do Mobiliario): o bloco só onde o mundo tem ar, o bloco de
+  cima livre (os modelos passam de 16 px) e o chão firme; na calçada de laje de meio bloco, a laje vira a sapata de calçada inteira (o jeito
+  dos postes e dos bicicletários). O entulho do prédio desabado ganha: o ponto fica sem bloco.
+- **Os blocos** (`BlocosDaColeta`; as texturas e os JSON do `lab/gera_coleta.py`, os arquivos de material com o prefixo `coleta_`): as três
+  `Lixeira` (`lixeira_suspensa`, `lixeira_de_grade`, `lixeira_com_tampa`: a facing para a rua, o estado, a ferrugem e a sacola: 96 estados
+  cada) e a `Cacamba` (`cacamba_de_lixo`: a plástica de 1.000 L, as rodinhas, a tampa; 16 estados). Sem palavra nem marca. O cliente põe as
+  lixeiras no recorte (`CamadasDoLixo`). A lixeira de muro e a caçamba metálica ficam reservadas (o corte).
 
-| onde | o esboço |
-|---|---|
-| Ruínas, `cidade/PontosDeColeta` | o plano das lixeiras e das caçambas (o contrato do plano §8.1); o sal `SAL_COLETA` e os canais 1900 a 1919; por enquanto, nenhum ponto |
-| Ruínas, `estrada/ColetaNoChunk` | o passo do `Estrada.place` depois do mobiliário das ruas e antes das peças dos bloqueios; por enquanto, não põe nada |
-| Ruínas, o pacote `residuos` | `AterrosSanitarios` (o sal `SAL_ATERRO_SANITARIO`, os canais 1920 a 1959), `AterrosSanitariosDoMundo` (o contrato do plano §8.2; vazio, com o reservado já inscrito no terreno reservado do `DevilsDenRuinas`) e `ObrasDoAterroSanitario` (o passo do `Estrada.place` depois dos presídios; não põe nada) |
-| Ruínas | `BlocosDaColeta` e `BlocosDoAterroSanitario` (nenhum bloco ainda); o bloco da 1L no fim do `Material` e os casos dele na `ObrasDaIndustria`, com os blocos provisórios |
-| Ruínas, o cliente | `CamadasDoLixo` (vazio) |
-| dev | `IrNaColeta` e `IrNoAterroSanitario` (os comandos reservados, nenhum registrado ainda) |
+### O lixo novo das calçadas (Decoração)
+- **Os montes de hoje** ficam nas **mesmas colunas** (o canal 0 do `LixoNasRuas`, 4%); muda só a divisão do canal 1 (`LixoNasRuas.sortear`):
+  o saco 12, os sacos 8, o lixo espalhado 12, o entulho 12, o pneu 6, a caixa 12, a papelada 6, a sacola rasgada 12, o jornal 8, a garrafa
+  PET 4, as garrafas de vidro 3, as latas 3, os cacos de vidro 2. O preto (o saco, os sacos e o pneu) cai de 42% para 26%; e o saco sai em
+  **três cores** (o preto, o verde-escuro e o azul-acinzentado: a lista do blockstate, sorteada pela posição).
+- **Os miúdos novos** (no fim da `Mobilia`): `SACOLA_RASGADA`, `JORNAL_NO_CHAO` (as colunas em blocos de cinza, nunca letra),
+  `GARRAFA_PET`, `GARRAFAS_DE_VIDRO`, `LATAS_AMASSADAS` e `CACOS_DE_VIDRO` (o vidro de janela; as `GARRAFAS_QUEBRADAS` são os cacos de
+  garrafa): sem colisão, dois arranjos pela posição (o espelhado), na meia-laje a camada do `LIXO_NA_LAJE`. O `PNEU_SOLTO` virou o anel
+  redondo de oito pedaços, cinza de pó (a arte comum do pneu, §9.7: a banda com a luminância média 76,5; antes 27 a 35), e a `PILHA_DE_PNEUS`
+  tombada, três pneus escorregados e deitados (antes, quatro de pé em fila).
+- **Os focos** (`LixoNasRuas.focosDaRua`, o plano de cada rua feito uma vez e guardado no cache do Rodovias): em volta da lixeira cheia,
+  caída ou só com o poste (90% delas: ~46% das lixeiras), 1 a 3 miúdos a até 2; em volta da caçamba, 2 a 6 (sacos, sacolas, caixas e
+  miúdos) a até 3, mais um na tombada, também na pista quando ela está na pista; e a **sarjeta** (a coluna de pista junto do meio-fio, 1%) e o
+  meio da pista (0,1%).
+- **A cota** (a regra contra a saturação): a calçada de cada lado em células de 8 estações; no máximo 3 coisas de lixo e 1 de volume por
+  célula, o dobro na célula de foco; os montes de hoje e os pontos contam e nunca saem; nenhum lado de quarteirão passa de 10% pelo lixo
+  novo; nada defronte de uma entrada, nada igual encostado, nada a menos de 1 de uma peça do mobiliário, nada em cima de um monte ou de um
+  ponto.
+- **No chunk** (`Mobiliar`): os montes, os focos, as **manchas da carga** dos veículos (o contrato `Carga.manchasPerto` do mod Carros, a 1V:
+  3 a 8 coisas no círculo, também no asfalto, fora das células que o Carros enche) e o **foco grande da frente de trabalho** do aterro (os
+  sacos, as sacolas, as caixas e os miúdos em ~22% das colunas do lixo à mostra, fora das células dos veículos: o caminhão do Carros na
+  plataforma, quando a 1V o puser).
 
-A frente 1L troca este texto pelo "como funciona" quando entregar.
+### O aterro sanitário (Ruínas: o pacote `residuos`)
+- **O dado real e a raridade** (a crítica, ponto 9; o padrão da pergunta 7 ao dono): o SNIS-RS 2020 dá 1 aterro sanitário para cada 7,0
+  municípios, e 87% dos que dividem unidade mandam o lixo para outro: o aterro é **regional**, e o município daqui é a metrópole. Só a
+  metrópole sorteia (`AterrosSanitarios.CHANCE`, 62%), e uma parte não acha lugar.
+- **O lugar** (`AterrosSanitarios`, o molde do sítio do presídio, no nível 5: lê os povoados, a ferrovia, os aeroportos, as pistas de
+  terra, as quedas, os distritos, as bases e os bloqueios militares, os presídios e os postos; ninguém de antes o lê): a raio + folga do
+  centro (`FOLGAS` 300, 420, 560, 720), num dos 16 rumos; longe das outras cidades (+250), das rodovias (40), dos trilhos (80), das ruínas,
+  dos aeroportos (150), das pistas, das quedas, dos distritos, das bases e dos presídios (64) e dos postos; o chão cru com até 24 de desnível
+  **nos pontos medidos** (a grade de 24, como a do presídio: só um piso, a coluna de verdade pode passar; nenhum teto de corte por coluna é
+  prometido: o núcleo vai a H e a mistura volta ao natural, [[../aprendizados/o-canto-da-celula-e-o-teto-da-coluna]]); o ACESSO de asfalto da
+  portaria (virada para a cidade) até a beira da rodovia mais perto (até 400).
+- **A planta** (`PlantaDoAterroSanitario`, numa caixa local u ao longo da frente e v para dentro, girada para o mundo; o núcleo de 180 a 260 ×
+  140 a 200): a faixa da entrada (a portaria com a guarita e a cancela de tubo, a pista de asfalto, a balança de chapa de 3 × 16 no nível da
+  pista com a cabine, a administração de 8 × 6: as obras do `DesenhosDoAterroSanitario`, postas pela Colocada da indústria); o **maciço em
+  degraus** (2 ou 3 níveis de 5, o talude de 1 em 2, a berma de 3 com a canaleta de meia laje; por dentro 2 de lixo compactado e 1 de terra;
+  por cima o chão do bioma e o mato seco); a **rampa** de cascalho na diagonal da face da frente (de 1 em 6 a 1 em 8, cortada de um lado e
+  aterrada do outro) até a **frente de trabalho** (20 a 40 × 20 a 30 no topo, o lixo compactado à mostra, 1 abaixo); os **drenos** de gás
+  apagados (o tubo, a tampa do queimador, a coroa de brita; sorteados no topo a 14 ou mais uns dos outros, sem grade, e ao longo das bermas;
+  o caído só com a tampa no chão); 1 ou 2 **lagoas de chorume secas** (o talude forrado com a manta preta, rasgada pelo estrago, e o lodo seco
+  rachado no fundo, 3 de fundo; o tubo que chega do pé do maciço; nada líquido); o **alambrado** nos mourões, com os buracos; o **cinturão**
+  de árvores mortas por fora, em 2 ou 3 lados; a guarita sem teto no estrago forte.
+- **No chunk** (`ObrasDoAterroSanitario.construir`, o gancho do `Estrada.place` depois dos presídios e antes da energia): o chão de cada
+  coluna pelo alvo da planta (o que estava em cima sai, a árvore inteira), o alambrado, os drenos, o tubo da lagoa, as árvores; depois as
+  obras pequenas. O terreno reservado (`AterrosSanitariosDoMundo.reservado`, inscrito no `DevilsDenRuinas`) cobre o alcance.
+- **Os blocos** (`BlocosDoAterroSanitario`; o `lab/gera_aterro_sanitario.py`, os de material com o prefixo `aterro_`): `lixo_compactado`,
+  `manta_de_pead` (a camada de 1 px), `lodo_seco` e `tampa_de_dreno`; o `Material` da 1L aponta para eles (o fardo, fora desta rodada, fica o
+  entulho).
+- **O contrato** (`AterrosSanitariosDoMundo`, §8.2): `ocupa` (o alcance com a folga de 8: a 1E desvia as torres), `reservado`,
+  `lugaresDoCaminhao` (a rampa, a plataforma da frente de trabalho e, no estrago, o tombado: o `NoAterroSanitario` da 1V), `frentesDeTrabalho`
+  (a decoração) e `perto`/`planta` (o dev).
 
-Vizinhos: [[14-a-decoracao]] (o lixo das calçadas de hoje) · [[08-cidades-e-estradas]] · [[18-a-energia]] · [[00-mapa]]
+## As medidas (17/10/2026, nos testes)
+
+| o quê | medido | o alvo e o teto do plano |
+|---|---|---|
+| a lixeira | 38,8% das casas e dos sobrados (5 vilas e 2 metrópoles do mundo 11); 0 filas de 4 seguidas | 35 a 45%, teto 55% |
+| a caçamba | 1 a cada 5,4 prédios de comércio; 7,3 por 10 km de rua; no máximo 1 por lado de quarteirão | 1 a cada 4 a 6 (~10 por 10 km); teto 15 |
+| o lixo da calçada | 4,29% das colunas (os montes, os pontos e os focos); com a sarjeta e a pista, 4,87% | 5 a 6%, teto 6% (um pouco abaixo do alvo: as metrópoles têm menos casas que o estudo contou) |
+| o preto | 24,1% do lixo da calçada | ≤ 30% |
+| a pista | 0,356% das colunas de pista | ≤ 0,5%, teto 1% |
+| o lado de quarteirão | 35 de 2.558 acima de 10%, todos pelos montes de hoje e pelos pontos (0 pelo lixo novo) | nenhum pelo lixo novo |
+| o aterro | 77 de 247 metrópoles (31%); 0,343 por círculo de 5 km (mundos 11 e 22); λ 0,050 por caminhada de 10 km (60 caminhadas, nenhuma com dois) | 0,26 a 0,48 por círculo; λ ≤ 0,12 |
+| os degraus | 0 vizinhos com mais de 1 de diferença em 12 aterros; da portaria se chega andando à frente de trabalho | — |
+
+## Onde quebra, e como se percebe
+- **O monte que sumiu:** a lixeira (ou a caçamba) ficou na coluna de um monte de hoje: o ponto é das Ruínas e vem antes; o monte não
+  entra no mundo (a conta das colunas não mudou: o `LixoNasRuasTest` prova).
+- **A lixeira sem bloco:** o entulho do prédio desabado na calçada, o bloco de cima ocupado ou o chão mole; o plano ainda a conta (o foco
+  pode sair em volta do nada).
+- **O aterro raro demais ou comum demais:** a `CHANCE` ou as `FOLGAS` (a maioria dos candidatos cai no acesso e no Voronoi: os
+  "motivos" do `/dd aterro_sanitario contar`); o `AterrosSanitariosTest` mede de novo.
+- **O cubo roxo:** um estado sem modelo (rodar o `lab/gera_coleta.py`, o `lab/gera_aterro_sanitario.py` ou o `lab/gera_decoracao.py`).
+- **Os pixels de outro bloco no alto do cesto ou na tampa da caçamba:** uma face sem a UV escrita numa peça que passa de 16 px (o jogo faz
+  a conta pela posição, sai de 0..16 e lê a textura vizinha no atlas; a prévia sem "uv" estica a textura inteira e não mostra). O
+  `lab/gera_coleta.py` escreve a UV de cada face, deslocada para dentro de 0..16, e o `conferir` dele reprova a face sem ela (a revisão de
+  17/10/2026: eram 156 faces).
+
+## O que conferir antes de mexer
+- Os testes: `PontosDeColetaTest` (a calçada e o topo da conta, as peças, a distância entre os pontos, as frequências, a ordem, os canais),
+  `AterrosSanitariosTest` (a média por círculo, o λ por caminhada, a franja, as folgas, a ordem, o resto igual com e sem os aterros, a
+  reserva e o contrato, os canais), `PlantaDoAterroSanitarioTest` (o alcance, os degraus, o caminho até a frente de trabalho, os drenos, as
+  lagoas, as obras), `PreviaDoAterroSanitarioTest` (`aterro_cima_N.png` e `aterro_3_4_N.png`, na pasta da DEVILSDEN_PREVIAS ou em
+  `java.io.tmpdir/devilsden-previas-aterro`) e `LixoNasRuasTest` (a digital das colunas dos montes, o preto, a cobertura e a cota, os
+  focos, os canais).
+- As prévias dos blocos: `python lab/previa_blocos.py coleta` e `python lab/previa_blocos.py decoracao_miudos --mod decoracao` (a cena com
+  os miúdos, o pneu e a pilha).
+- No jogo: `/dd coleta ir lixeira|cacamba INDICE VISTA DIST ALT`, `/dd coleta contar RAIO`, `/dd aterro_sanitario ir CENA INDICE VISTA DIST
+  ALT` (a cena inteiro, portaria, balanca, administracao, degraus, rampa, frente, drenos, lagoa ou cinturao), `/dd aterro_sanitario contar
+  RAIO` e `/dd decoracao foco INDICE`; o roteiro `mods/dev/roteiros/variacao-lixo.txt` (o mundo novo `teste_var_lixo`).
+- Os números (as chances, os tamanhos, as folgas, a cota) são proposta do agente, para o dono revisar pelas fotos.
+
+Vizinhos: [[14-a-decoracao]] (os móveis e o lixo de antes) · [[08-cidades-e-estradas]] · [[18-a-energia]] · [[00-mapa]]   Origem:
+[[nada-com-cara-de-padrao]] · [[sem-fogo-nem-lava]] · [[agua-nao-gerada]] · [[arte-texturas-e-modelos]] · [[props-junto-dos-veiculos]]

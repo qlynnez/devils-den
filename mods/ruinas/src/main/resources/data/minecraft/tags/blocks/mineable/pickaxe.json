@@ -98,6 +98,11 @@
     "devilsden_ruinas:porta_do_cofre",
     "devilsden_ruinas:gavetas_do_cofre",
     "devilsden_ruinas:coluna_do_elevador",
-    "devilsden_ruinas:porta_de_aco_amassada"
+    "devilsden_ruinas:porta_de_aco_amassada",
+    "devilsden_ruinas:lixeira_suspensa",
+    "devilsden_ruinas:lixeira_de_grade",
+    "devilsden_ruinas:lixeira_com_tampa",
+    "devilsden_ruinas:cacamba_de_lixo",
+    "devilsden_ruinas:tampa_de_dreno"
   ]
 }

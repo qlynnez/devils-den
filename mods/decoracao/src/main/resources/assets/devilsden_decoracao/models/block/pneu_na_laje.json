@@ -2,279 +2,588 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "devilsden_decoracao:block/pneu",
-    "pneu": "devilsden_decoracao:block/pneu"
+    "pneu": "devilsden_decoracao:block/pneu",
+    "pneu_flanco": "devilsden_decoracao:block/pneu_flanco"
   },
   "elements": [
     {
       "from": [
-        1,
+        5,
         -8,
-        1
+        1.5
       ],
       "to": [
-        15,
+        11,
         -4,
-        4
+        4.5
       ],
       "faces": {
         "north": {
           "uv": [
-            1,
+            5,
             12,
-            15,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "south": {
           "uv": [
-            1,
+            5,
             12,
-            15,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "east": {
           "uv": [
-            1,
+            1.5,
             12,
-            4,
+            4.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "west": {
           "uv": [
-            1,
+            1.5,
             12,
-            4,
+            4.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "up": {
           "uv": [
-            1,
-            1,
-            15,
-            4
+            5,
+            1.5,
+            11,
+            4.5
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         },
         "down": {
           "uv": [
-            1,
-            1,
-            15,
-            4
+            5,
+            1.5,
+            11,
+            4.5
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         }
       }
     },
     {
       "from": [
-        1,
+        5,
         -8,
-        12
+        11.5
       ],
       "to": [
-        15,
+        11,
         -4,
-        15
+        14.5
       ],
       "faces": {
         "north": {
           "uv": [
-            1,
+            5,
             12,
-            15,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "south": {
           "uv": [
-            1,
+            5,
             12,
-            15,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "east": {
           "uv": [
+            11.5,
             12,
-            12,
-            15,
+            14.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "west": {
           "uv": [
+            11.5,
             12,
-            12,
-            15,
+            14.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "up": {
           "uv": [
-            1,
-            12,
-            15,
-            15
+            5,
+            11.5,
+            11,
+            14.5
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         },
         "down": {
           "uv": [
-            1,
-            12,
-            15,
-            15
+            5,
+            11.5,
+            11,
+            14.5
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         }
       }
     },
     {
       "from": [
-        1,
+        1.5,
         -8,
-        4
+        5
       ],
       "to": [
-        4,
+        4.5,
         -4,
-        12
+        11
       ],
       "faces": {
         "north": {
           "uv": [
-            1,
+            1.5,
             12,
-            4,
+            4.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "south": {
           "uv": [
-            1,
+            1.5,
             12,
-            4,
+            4.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "east": {
           "uv": [
-            4,
+            5,
             12,
-            12,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "west": {
           "uv": [
-            4,
+            5,
             12,
-            12,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "up": {
           "uv": [
-            1,
-            4,
-            4,
-            12
+            1.5,
+            5,
+            4.5,
+            11
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         },
         "down": {
           "uv": [
-            1,
-            4,
-            4,
-            12
+            1.5,
+            5,
+            4.5,
+            11
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         }
       }
     },
     {
       "from": [
-        12,
+        11.5,
         -8,
-        4
+        5
       ],
       "to": [
-        15,
+        14.5,
         -4,
-        12
+        11
       ],
       "faces": {
         "north": {
           "uv": [
+            11.5,
             12,
-            12,
-            15,
+            14.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "south": {
           "uv": [
+            11.5,
             12,
-            12,
-            15,
+            14.5,
             16.0
           ],
           "texture": "#pneu"
         },
         "east": {
           "uv": [
-            4,
+            5,
             12,
-            12,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "west": {
           "uv": [
-            4,
+            5,
             12,
-            12,
+            11,
             16.0
           ],
           "texture": "#pneu"
         },
         "up": {
           "uv": [
-            12,
-            4,
-            15,
-            12
+            11.5,
+            5,
+            14.5,
+            11
           ],
-          "texture": "#pneu"
+          "texture": "#pneu_flanco"
         },
         "down": {
           "uv": [
+            11.5,
+            5,
+            14.5,
+            11
+          ],
+          "texture": "#pneu_flanco"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        -8,
+        1.5
+      ],
+      "to": [
+        11,
+        -4,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
             12,
-            4,
-            15,
-            12
+            11,
+            16.0
           ],
           "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            12,
+            4.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            12,
+            4.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            5,
+            1.5,
+            11,
+            4.5
+          ],
+          "texture": "#pneu_flanco"
+        },
+        "down": {
+          "uv": [
+            5,
+            1.5,
+            11,
+            4.5
+          ],
+          "texture": "#pneu_flanco"
         }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5,
+        -8,
+        11.5
+      ],
+      "to": [
+        11,
+        -4,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            12,
+            14.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            12,
+            14.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            14.5
+          ],
+          "texture": "#pneu_flanco"
+        },
+        "down": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            14.5
+          ],
+          "texture": "#pneu_flanco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        5,
+        -8,
+        1.5
+      ],
+      "to": [
+        11,
+        -4,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            12,
+            4.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            12,
+            4.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            5,
+            1.5,
+            11,
+            4.5
+          ],
+          "texture": "#pneu_flanco"
+        },
+        "down": {
+          "uv": [
+            5,
+            1.5,
+            11,
+            4.5
+          ],
+          "texture": "#pneu_flanco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
+      }
+    },
+    {
+      "from": [
+        5,
+        -8,
+        11.5
+      ],
+      "to": [
+        11,
+        -4,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "south": {
+          "uv": [
+            5,
+            12,
+            11,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            12,
+            14.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "west": {
+          "uv": [
+            11.5,
+            12,
+            14.5,
+            16.0
+          ],
+          "texture": "#pneu"
+        },
+        "up": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            14.5
+          ],
+          "texture": "#pneu_flanco"
+        },
+        "down": {
+          "uv": [
+            5,
+            11.5,
+            11,
+            14.5
+          ],
+          "texture": "#pneu_flanco"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -45
       }
     }
   ]
