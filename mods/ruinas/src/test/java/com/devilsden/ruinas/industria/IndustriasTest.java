@@ -372,6 +372,92 @@ class IndustriasTest {
 		System.out.printf(Locale.ROOT, "[medida] o chão de %d distritos: %d colunas mexidas, todas no alcance e fora das cidades%n", plantas, colunas);
 	}
 
+	/**
+	 * ⛑ 17/10/2026 (a atualização de variação, frente 1C; a lição a-semente-no-double-perde-os-bits): A JUNÇÃO DO ACESSO NA ALTURA DO
+	 * ASFALTO, no mundo de verdade das Ruínas (o Rodovias inteiro dos mundos 11 e 22 e o IndustriasDoMundo.de dele: o MundoDaIndustria tem a
+	 * junção pelo chão cru). Em todo distrito com acesso, o trecho da junção é achado (o plano B, o chão cru, nunca roda) e a altura da
+	 * junção é o greide dele na estação. A PROVA DO LIMITE: a planta refeita com a regra de antes (a semente do double[] lida como long) sai
+	 * com o mesmo acesso, os mesmos lotes e a mesma entrada, os mesmos veículos e o mesmo alcance, e no alcance só as colunas do ACESSO e do
+	 * TALUDE dele mudam de altura; a regra de antes quase nunca achava o trecho.
+	 */
+	@Test
+	void aJuncaoDoAcessoFicaNaAlturaDoAsfalto() {
+		int acessos = 0;
+		int achadosAntes = 0;
+		int juncoesMudaram = 0;
+		long colunasMudaram = 0;
+		int maiorDegrau = 0;
+		for (long sal : SAIS) {
+			Povoados povo = new Povoados(Povoados.mistura(sal ^ 0x50F0AD05_C1DADE5L), (x, z) -> Vulcoes.naRegiao(sal, x, z));
+			com.devilsden.ruinas.estrada.Rodovias r = new com.devilsden.ruinas.estrada.Rodovias(povo, com.devilsden.ruinas.estrada.RelevoDeMentira::chao,
+					MundoDaIndustria.vulcoes(sal), (x, z) -> new double[] {25, 25, 25, 25}, false);
+			IndustriasDoMundo mundo = IndustriasDoMundo.de(r, MundoDaIndustria.vulcoes(sal));
+			for (int cx = 0; cx < MundoDaIndustria.LADO / Povoados.CELULA_METROPOLE; cx++) {
+				for (int cz = 0; cz < MundoDaIndustria.LADO / Povoados.CELULA_METROPOLE; cz++) {
+					Povoado m = povo.metropoleDaCelula(cx, cz);
+					PlantaDaIndustria p = m == null ? null : mundo.planta(m);
+					if (p == null || p.acesso() == null) {
+						continue;
+					}
+					double[] a = p.acesso();
+					acessos++;
+					Trecho t = IndustriasDoMundo.trechoDaJuncao(povo, a);
+					assertTrue(t != null, "o trecho da junção não foi achado: " + p.sitio());
+					assertEquals((int) Math.floor(r.greide().altura(t, a[5])), p.alturaDaJuncao(), "a junção fora da altura do asfalto: " + p.sitio());
+					achadosAntes += trechoDeAntes(povo, a) != null ? 1 : 0;
+					PlantaDaIndustria velha = PlantaDaIndustria.de(p.sitio(), povo, mundo.lotesAEvitar(p.sitio()), b -> {
+						Trecho tt = trechoDeAntes(povo, b);
+						return tt == null ? (int) Math.round(r.greide().chaoEm((int) Math.floor(b[2]), (int) Math.floor(b[3])))
+								: (int) Math.floor(r.greide().altura(tt, b[5]));
+					});
+					assertTrue(java.util.Arrays.equals(velha.acesso(), a), "o acesso mudou");
+					assertEquals(velha.lotes().size(), p.lotes().size(), "os lotes mudaram");
+					for (int i = 0; i < p.lotes().size(); i++) {
+						PlantaDaIndustria.Colocada c1 = p.lotes().get(i).colocada();
+						PlantaDaIndustria.Colocada c2 = velha.lotes().get(i).colocada();
+						assertTrue(java.util.Arrays.equals(c1.retangulo(), c2.retangulo()) && c1.y0() == c2.y0()
+								&& java.util.Arrays.deepEquals(c1.obra().colunas(), c2.obra().colunas()), "a obra de um lote mudou");
+					}
+					assertTrue(p.entrada() == null ? velha.entrada() == null
+							: java.util.Arrays.deepEquals(velha.entrada().obra().colunas(), p.entrada().obra().colunas()), "a entrada mudou");
+					assertEquals(velha.veiculos(), p.veiculos(), "os veículos mudaram");
+					assertTrue(java.util.Arrays.equals(velha.alcance(), p.alcance()), "o alcance mudou");
+					juncoesMudaram += velha.alturaDaJuncao() != p.alturaDaJuncao() ? 1 : 0;
+					maiorDegrau = Math.max(maiorDegrau, Math.abs(velha.alturaDaJuncao() - p.alturaDaJuncao()));
+					int[] al = p.alcance();
+					for (int x = al[0]; x <= al[2]; x++) {
+						for (int z = al[1]; z <= al[3]; z++) {
+							int natural = com.devilsden.ruinas.estrada.RelevoDeMentira.chao(x, z);
+							if (p.alvo(x, z, natural) != velha.alvo(x, z, natural)) {
+								colunasMudaram++;
+								PlantaDaIndustria.Chao ch = p.chao(x, z);
+								assertTrue(ch == PlantaDaIndustria.Chao.ACESSO || ch == PlantaDaIndustria.Chao.TALUDE, "mudou fora do acesso: " + ch);
+							}
+						}
+					}
+				}
+			}
+		}
+		System.out.printf(Locale.ROOT, "[medida] a junção de %d acessos de distrito: o trecho achado em todos (a regra de antes achava %d); a altura mudou"
+				+ " em %d (o maior degrau que ficava na ponta: %d), %d colunas do acesso e do talude mudaram, nenhuma fora deles%n", acessos, achadosAntes,
+				juncoesMudaram, maiorDegrau, colunasMudaram);
+		assertTrue(acessos > 40);
+		assertTrue(achadosAntes < acessos / 4, "a prova: a regra de antes achava o trecho");
+		assertTrue(juncoesMudaram > 0, "a prova: nenhuma junção mudou");
+	}
+
+	/** A busca de antes (até 16/10/2026): a semente do trecho lida do double[] como long (perde os bits de baixo). */
+	static Trecho trechoDeAntes(Povoados povoados, double[] a) {
+		int x = (int) Math.floor(a[2]);
+		int z = (int) Math.floor(a[3]);
+		for (Trecho t : povoados.trechosPerto(x - 16, z - 16, x + 16, z + 16, 16)) {
+			if (t.semente() == (long) a[4]) {
+				return t;
+			}
+		}
+		return null;
+	}
+
 	@Test
 	void osCanaisNaoSeRepetem() {
 		Set<String> vistos = new HashSet<>();

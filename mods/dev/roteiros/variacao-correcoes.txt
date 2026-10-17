@@ -1,0 +1,118 @@
+# A ATUALIZAÇÃO DE VARIAÇÃO, FRENTE 1C: AS CORREÇÕES DO CHÃO (17/10/2026; o pedido do dono de 16/10/2026 em
+# docs/design/01-capitulo-1-ambientacao.md, "A atualização de variação", item 1: os sacos de areia e as barracas, "mais inteligência na
+# geração para evitar resultados bizarros/antinaturais"; na foto do bloqueio, "a tenda aparece literalmente enfincada dentro dos blocos de
+# areia"; o plano em docs/design/estudos/variacao/plano.md, 5.1; o que foi feito em docs/arquitetura/16-as-bases-militares.md, "As correções
+# do chão"). Num mundo NOVO (teste_var_correcoes): o acampamento, os sacos dos ninhos e a junção do acesso só mudam nos chunks gerados
+# depois do código; a foto só prova se o log diz "[roteiro] criando o mundo" (docs/aprendizados/foto-de-mudanca-so-em-mundo-novo.md).
+# A contagem antes (pela conta, sem gerar terreno); três bloqueios militares com o acampamento, pelo chão dele (o /dd bloqueio_militar
+# acampamento com o CHAO no fim: corte, o acampamento 2 ou mais acima do asfalto, a rodovia num corte, o caso da foto do dono; aterro, 2
+# ou mais abaixo; plano), cada um de frente, de 3/4 e de cima, e os sacos dos ninhos de perto (o bloqueio mais perto da câmera é o do
+# acampamento); o acampamento de dentro de uma base; a junção do acesso de uma base e de um distrito, de lado, na altura do asfalto; a
+# pilha de pneus mais perto de um posto; a contagem no fim.
+# O que olhar: o acampamento no nível do terreno, sem buraco nem paredes retas em volta (a beira desce ou sobe de 1 em 1); a rampa de terra
+# batida da pista até ele quando ele fica mais alto que o asfalto; nenhuma lona, vara ou catre encostada nos sacos do ninho (o vão de 1);
+# a parede de sacos de cada acostamento num nível só (o topo de todos igual, as duas pontas também de 2), sem escada, sem saco voando nem
+# enterrado (o nicho cortado no talude que sobe, o calço debaixo do que desce); a ponta do acesso da base e a do distrito na altura do
+# asfalto da rodovia (sem o degrau de antes); o pneu cinza de pó e sol, com a banda e os sulcos (não o bloco preto); nada de fogo, água,
+# palavra ou insígnia. A cena que não existe perto cai na mensagem do /dd (diz quantas há): passar para a seguinte.
+mundo teste_var_correcoes 20261003
+comando gamerule doDaylightCycle false
+comando gamerule doWeatherCycle false
+comando time set noon
+comando clima parar tempestade_de_areia
+comando clima parar tempestade_de_poeira
+distancia 16
+comando dd bloqueio_militar contar 8000 var_correcoes_antes
+# ------------------------------------------------------------------------------- 1. o acampamento na rodovia num CORTE (o caso da foto)
+comando dd bloqueio_militar acampamento 0 frente 18 6 corte
+sincronizar 40000
+esperar 900
+foto corte_acampamento_frente
+comando dd bloqueio_militar acampamento 0 diagonal 22 9 corte
+sincronizar 8000
+esperar 400
+foto corte_acampamento_diagonal
+comando dd bloqueio_militar acampamento 0 cima 0 26 corte
+sincronizar 8000
+esperar 400
+foto corte_acampamento_cima
+# os sacos de perto: a 9 do eixo e 4 acima (a revisão, 17/10/2026: no corte, o talude a 9 do eixo chega a 5 acima do asfalto; com 2, a câmera
+# ficava dentro do barranco)
+comando dd bloqueio_militar ir 0 lado 9 4
+sincronizar 8000
+esperar 400
+foto corte_sacos_de_perto
+comando dd bloqueio_militar ir 0 diagonal 14 5
+sincronizar 6000
+esperar 300
+foto corte_bloqueio_diagonal
+# ------------------------------------------------------------------------------- 2. o acampamento na rodovia num ATERRO
+comando dd bloqueio_militar acampamento 0 frente 18 6 aterro
+sincronizar 40000
+esperar 900
+foto aterro_acampamento_frente
+comando dd bloqueio_militar acampamento 0 diagonal 22 9 aterro
+sincronizar 8000
+esperar 400
+foto aterro_acampamento_diagonal
+comando dd bloqueio_militar acampamento 0 cima 0 26 aterro
+sincronizar 8000
+esperar 400
+foto aterro_acampamento_cima
+comando dd bloqueio_militar ir 0 lado 9 4
+sincronizar 8000
+esperar 400
+foto aterro_sacos_de_perto
+# ------------------------------------------------------------------------------- 3. o acampamento no PLANO
+comando dd bloqueio_militar acampamento 0 frente 18 6 plano
+sincronizar 40000
+esperar 900
+foto plano_acampamento_frente
+comando dd bloqueio_militar acampamento 0 diagonal 22 9 plano
+sincronizar 8000
+esperar 400
+foto plano_acampamento_diagonal
+comando dd bloqueio_militar acampamento 0 cima 0 26 plano
+sincronizar 8000
+esperar 400
+foto plano_acampamento_cima
+comando dd bloqueio_militar ir 0 lado 9 4
+sincronizar 8000
+esperar 400
+foto plano_sacos_de_perto
+# ------------------------------------------------------------------------------- 4. o acampamento de dentro de uma base
+comando dd base ir acampamento 0 frente 14 5
+sincronizar 40000
+esperar 900
+foto base_acampamento_frente
+comando dd base ir acampamento 0 diagonal 18 8
+sincronizar 8000
+esperar 400
+foto base_acampamento_diagonal
+# ------------------------------------------------------------------------------- 5. a junção do acesso: a base e o distrito, de lado, na altura do asfalto
+comando dd base ir acesso 0 lado 16 0
+sincronizar 30000
+esperar 600
+foto base_juncao_de_lado
+comando dd base ir acesso 0 diagonal 20 4
+sincronizar 6000
+esperar 300
+foto base_juncao_diagonal
+comando dd industria ir acesso 0 lado 16 0
+sincronizar 30000
+esperar 600
+foto distrito_juncao_de_lado
+comando dd industria ir acesso 0 diagonal 20 4
+sincronizar 6000
+esperar 300
+foto distrito_juncao_diagonal
+# ------------------------------------------------------------------------------- 6. a pilha de pneus de um posto (a arte nova do bloco das Ruínas)
+comando dd ir_predio posto 0 quina 14 5 20
+sincronizar 30000
+esperar 600
+foto posto_quina
+comando dd ir_bloco devilsden_ruinas:pneus 4 3 200 25
+sincronizar 6000
+esperar 300
+foto pneus_de_perto
+comando dd bloqueio_militar contar 8000 var_correcoes_fim

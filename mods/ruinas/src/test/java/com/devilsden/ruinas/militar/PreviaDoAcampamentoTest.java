@@ -144,6 +144,106 @@ class PreviaDoAcampamentoTest {
 		}
 	}
 
+	/**
+	 * ⛑ 17/10/2026 (a frente 1C; a foto do dono: o acampamento num buraco de paredes retas, "a tenda aparece literalmente enfincada dentro
+	 * dos blocos de areia"): O ACAMPAMENTO NO CHÃO, em perspectiva, com o terreno em volta pela conta (o chão depois da rodovia, o desenho no
+	 * nível, o anel de 1 para 1, a rampa, os sacos dos ninhos no nível da parede): três bloqueios dos mundos de teste, um com a rodovia num
+	 * CORTE (o acampamento acima do asfalto, o caso da foto), um num ATERRO (abaixo) e um no PLANO; cada um DEPOIS e ANTES (a regra de antes:
+	 * o desenho no nível do asfalto, o buraco). O asfalto escuro, o chão cor de areia, a rampa de terra batida, os sacos, a lona.
+	 */
+	@Test
+	void oAcampamentoNoChaoAntesEDepois() throws IOException {
+		BloqueiosMilitaresTest.ComOChao corte = null;
+		BloqueiosMilitaresTest.ComOChao aterro = null;
+		BloqueiosMilitaresTest.ComOChao plano = null;
+		for (BloqueiosMilitaresTest.ComOChao c : BloqueiosMilitaresTest.todosOsAcampamentos()) {
+			int dif = c.a().y0() - c.b().y();
+			if (c.b().t() == null) {
+				continue;
+			}
+			if (corte == null && dif >= 3 && !c.b().rampa().isEmpty()) {
+				corte = c;
+			} else if (aterro == null && dif <= -3) {
+				aterro = c;
+			} else if (plano == null && dif == 0) {
+				plano = c;
+			}
+		}
+		assertTrue(corte != null && aterro != null && plano != null, "faltou um dos três");
+		String[] nomes = {"corte", "aterro", "plano"};
+		BloqueiosMilitaresTest.ComOChao[] casos = {corte, aterro, plano};
+		for (int i = 0; i < 3; i++) {
+			for (boolean velho : new boolean[] {false, true}) {
+				salvar(noChao(casos[i], velho), "chao_acampamento_" + nomes[i] + (velho ? "_antes" : "_depois"));
+			}
+			System.out.printf(Locale.ROOT, "[medida] o acampamento no %s: o bloqueio (%s) %d,%d, o asfalto em y %d, o acampamento em y %d, %d colunas de rampa%n",
+					nomes[i], casos[i].b().onde(), casos[i].b().x(), casos[i].b().z(), casos[i].b().y(), casos[i].a().y0(), casos[i].b().rampa().size());
+		}
+	}
+
+	/** A perspectiva do terreno em volta do acampamento (a janela do retângulo dele com 10 de folga, mais o meio do bloqueio). */
+	static BufferedImage noChao(BloqueiosMilitaresTest.ComOChao c, boolean velho) {
+		int[] r = c.a().retangulo();
+		int x0 = Math.min(r[0], c.b().x()) - 10;
+		int z0 = Math.min(r[1], c.b().z()) - 10;
+		int x1 = Math.max(r[2], c.b().x()) + 10;
+		int z1 = Math.max(r[3], c.b().z()) + 10;
+		java.util.Map<Long, Integer> rampa = new java.util.HashMap<>();
+		for (int[] q : c.b().rampa()) {
+			rampa.put(BloqueiosMilitares.chave(q[0], q[1]), q[2]);
+		}
+		int menor = Integer.MAX_VALUE;
+		int maior = Integer.MIN_VALUE;
+		int[][] h = new int[x1 - x0 + 1][z1 - z0 + 1];
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				h[x - x0][z - z0] = BloqueiosMilitaresTest.depois(c, x, z, velho, rampa);
+				menor = Math.min(menor, h[x - x0][z - z0]);
+				maior = Math.max(maior, h[x - x0][z - z0]);
+			}
+		}
+		int base = menor - 2;
+		int alto = maior - base + Acampamento.ALTURA + 2;
+		Obra o = new Obra(x1 - x0 + 1, alto, z1 - z0 + 1, 1);
+		int nivelDoAcampamento = velho ? c.b().y() : c.a().y0();
+		for (int x = x0; x <= x1; x++) {
+			for (int z = z0; z <= z1; z++) {
+				int y = h[x - x0][z - z0] - base;
+				com.devilsden.ruinas.povoado.Povoados.Posicao pos = c.b().t() == null ? null : com.devilsden.ruinas.povoado.Povoados.posicao(c.b().t(), x + 0.5, z + 0.5);
+				boolean naPista = pos != null && Math.abs(pos.lado()) <= BloqueiosMilitares.BORDA;
+				boolean naRampa = !velho && rampa.containsKey(BloqueiosMilitares.chave(x, z));
+				for (int k = 1; k <= y; k++) {
+					o.por(x - x0, k, z - z0, k < y ? Material.CASCALHO : naPista ? Material.ASFALTO : naRampa ? Material.CHAPA : Material.REBOCO);
+				}
+				// o acampamento: as células no nível dele (só onde o chão ficou no nível: a coluna que o chunk não aplaina fica sem)
+				if (x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3] && h[x - x0][z - z0] == nivelDoAcampamento) {
+					int[] uv = c.a().local(x, z);
+					short[] col = c.a().obra().coluna(uv[0], uv[1]);
+					for (int i = 0; col != null && i < col.length; i += 2) {
+						int codigo = col[i + 1] & 0xFFFF;
+						int yy = nivelDoAcampamento - base + col[i];
+						if (yy >= 1 && yy < alto) {
+							Material m = Obra.material(codigo);
+							int dir = m.jeito == Material.Jeito.EIXO ? c.a().eixo(Obra.dir(codigo)) : c.a().rumo(Obra.dir(codigo));
+							o.por(x - x0, yy, z - z0, m, dir, Obra.extra(codigo));
+						}
+					}
+				}
+			}
+		}
+		// os sacos dos ninhos no nível da parede (antes: no chão da própria coluna, a escada)
+		for (BloqueiosMilitares.Peca p : c.b().pecas()) {
+			if (p.x() < x0 || p.x() > x1 || p.z() < z0 || p.z() > z1 || p.m() == Material.HOLOFOTE) {
+				continue;
+			}
+			int chao = p.nivel() == BloqueiosMilitares.NO_CHAO || velho ? h[p.x() - x0][p.z() - z0] : p.nivel();
+			for (int k = 1; k <= p.pilha(); k++) {
+				o.por(p.x() - x0, chao - base + k, p.z() - z0, p.m(), p.rumo(), 0);
+			}
+		}
+		return PreviaIso.desenhar(o.compactar(), 0, 0, x1 - x0, z1 - z0, 7, List.of());
+	}
+
 	@Test
 	void osBloqueiosComOAcampamento() throws IOException {
 		MundoDaBase w = MundoDaBase.de(BasesTest.SAIS[0]);
