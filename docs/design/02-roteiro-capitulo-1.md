@@ -508,16 +508,21 @@ todos os tamanhos de lote, os móveis e os carros conferidos sem exceção nem p
 ### A atualização de variação (o dono, 16/10/2026; [[01-capitulo-1-ambientacao]], "A atualização de variação")
 O objetivo do dono: "nunca ver a mesma situação, cidade ou estrutura duas vezes andando mais de 10 km". O plano, as frentes e as ondas:
 `docs/design/estudos/variacao/LEIA.md` e `plano.md` (tudo além do pedido é proposta do agente).
-Situação (17/10/2026): **a onda 1 feita e integrada, para o dono revisar** (no ramo `variacao/integracao-onda1`): as CORREÇÕES DO CHÃO (o
+Situação (17/10/2026): **as duas ondas feitas e integradas, para o dono revisar.** A onda 1 (no `main` desde 17/10/2026): as CORREÇÕES DO CHÃO (o
 acampamento dos bloqueios militares no nível do terreno, os sacos num nível só, a barraca longe do ninho, a junção dos acessos das bases e
 dos distritos, o pneu; [[../arquitetura/16-as-bases-militares]]), o LIXO (as lixeiras de metal das casas, as caçambas verdes do comércio, o
 lixo novo das calçadas com os focos e a cota, o aterro sanitário regional; [[../arquitetura/17-o-lixo-e-o-aterro]]), os VEÍCULOS (a roda de
 avião deitada, as peças reconhecíveis e as novas, as variações raras, a carga espalhada, o caminhão de lixo junto das caçambas;
 [[../arquitetura/09-os-carros]], [[../arquitetura/13-os-avioes]]) e a ENERGIA (os postes das rodovias por regime com os fios, as
 subestações das cidades, as linhas de alta tensão, a subestação de cada planta; [[../arquitetura/18-a-energia]],
-[[../arquitetura/15-a-industria]]). Vistos só nas prévias e nos testes; **faltam as fotos** (os roteiros `variacao-correcoes`,
-`variacao-lixo`, `variacao-veiculos` e `variacao-energia`, cada um no seu mundo novo `teste_var_*`, e o da integração) e as pranchas.
-Depois: a onda 2 (o vidro, a decoração parte 2, o pente fino com o medidor e a autoauditoria).
+[[../arquitetura/15-a-industria]]); as fotos e as pranchas da onda 1 tiradas em mundos novos em 17/10/2026
+(`docs/design/fotos/variacao-onda1/`). A onda 2 (no ramo `variacao/integracao-onda2`, 17/10/2026): o VIDRO (a vidraça que trinca, fura,
+parte ao meio ou estilhaça no ponto do golpe, nas fachadas e nas obras; [[../arquitetura/19-o-vidro]]), a DECORAÇÃO PARTE 2 (as variantes
+das mesas, das cadeiras e dos balcões, os de parede, a cadeira do chefe, os emprestados e a sala saqueada; [[../arquitetura/14-a-decoracao]]),
+o PENTE FINO (os oito arranjos do posto e o medidor de repetição; [[../arquitetura/08-cidades-e-estradas]],
+[[../arquitetura/05-ferramentas-de-teste]]) e a AUTOAUDITORIA (`docs/design/estudos/variacao/auditoria.md`). Vistos só nas prévias e nos
+testes; **faltam as fotos da onda 2** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
+novo `teste_var_*`, e o `variacao-onda2`) e as pranchas.
 
 ### M4 — Carros abandonados (em andamento desde 06/10/2026)
 O pedido do dono (03/10/2026, [[01-capitulo-1-ambientacao]], "4. Carros abandonados"): carros

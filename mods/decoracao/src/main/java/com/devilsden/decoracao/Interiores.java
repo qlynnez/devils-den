@@ -196,7 +196,8 @@ public final class Interiores {
 				// a oficina mecânica (16/10/2026): o galpão é o maior do térreo; o resto (o escritório da frente), escritório
 				case MECANICA -> a[k] = k == recepcao ? Ambiente.MECANICA : n < 4 ? Ambiente.NENHUM : Ambiente.ESCRITORIO;
 				case VENDINHA -> {
-					if (p.tipo() == Predio.Tipo.LOJA && andar > 0) {
+					// o andar de cima da loja e o do sobrado do posto (o arranjo SOBRADO da 2P, 17/10/2026): a casa do dono
+					if ((p.tipo() == Predio.Tipo.LOJA || p.tipo() == Predio.Tipo.POSTO) && andar > 0) {
 						daCasa[k] = true;
 					} else if (p.tipo() == Predio.Tipo.POSTO && c.piso[c.celulas[0]] == com.devilsden.ruinas.cidade.Peca.CONCRETO) {
 						// a oficina do posto (a 4ª leva): o piso de concreto debaixo da chapa

@@ -111,7 +111,7 @@ public final class ObrasDaBase {
 				for (int i = 0; i < coluna.length; i += 2) {
 					int y = c.y0() + coluna[i];
 					int codigo = coluna[i + 1] & 0xFFFF;
-					level.setBlock(pos.set(x, y, z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c), 2);
+					level.setBlock(pos.set(x, y, z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c, x, y, z), 2);
 					fez = true;
 				}
 			}
@@ -222,7 +222,7 @@ public final class ObrasDaBase {
 				if (coluna != null) {
 					for (int i = 0; i < coluna.length; i += 2) {
 						int codigo = coluna[i + 1] & 0xFFFF;
-						level.setBlock(pos.set(x, nivel + coluna[i], z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c),
+						level.setBlock(pos.set(x, nivel + coluna[i], z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c, x, nivel + coluna[i], z),
 								2);
 					}
 				}

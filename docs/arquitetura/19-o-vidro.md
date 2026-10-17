@@ -75,9 +75,10 @@ mesma pasta. **Tudo aqui é proposta do agente**, salvo o que está entre aspas;
   `ObrasDaIndustria.obra`, pelo `estado` com a posição) e o metrô (bloco a bloco na faixa de vidro): o inteiro 85% inteiro e 15% trincado,
   o quebrado na divisão do prédio de estado 0,5, sempre o comum. O abrigo do ponto de ônibus (o temperado, `VidroNaConstrucao.doAbrigo`):
   o quebrado só trinca (45%) ou desaba em cacos (55%), nunca fura nem parte ao meio.
-- **As bases militares e o aterro sanitário** chamam o `ObrasDaIndustria.estado` sem a posição (os arquivos são de outras frentes):
-  enquanto o integrador não passar a posição nas cinco chamadas (`ObrasDaBase` 2, `ObrasDoAterroSanitario` 1, `ObrasDaEnergia` 2), o vidro
-  deles sai no painel de antes.
+- **As bases militares, o aterro sanitário e a energia** passam a posição nas cinco chamadas do `ObrasDaIndustria.estado`
+  (`ObrasDaBase` 2, `ObrasDoAterroSanitario` 1, `ObrasDaEnergia` 2; a costura da integração da onda 2, 17/10/2026): o vidro deles trinca
+  como o da indústria. As digitais dessas obras não mudam (o vidro é o bloco do mundo, não a conta do desenho). Só a peça dos bloqueios
+  militares chama o `estado` sem a posição (nenhuma delas é de vidro).
 - **Os três blocos de antes** (`vidro_sujo`, `vidro_quebrado`, `vidro_fume`) ficam registrados, com as constantes renomeadas
   `VIDRO_SUJO_DE_ANTES`, `VIDRO_QUEBRADO_DE_ANTES` e `VIDRO_FUME_DE_ANTES`, fora da geração (os saves de teste do dono não perdem bloco).
 - **O sal** é o `SAL_VIDRO` (`0x71D2_0A00_0ACA_2020L`), com os canais 2020 a 2028 (2029 a 2039 de reserva), num long, nunca num double[]
@@ -124,4 +125,4 @@ golpes, a trinca que passa para o vidro vizinho, o terceiro material (o aramado)
 - Os números (a tabela, as frações, o raio do material) são proposta do agente, para o dono revisar pelas fotos.
 
 Vizinhos: [[00-mapa]] · [[08-cidades-e-estradas]] (os prédios e o ponto de ônibus) · [[14-a-decoracao]] (os cômodos, que leem a peça) ·
-[[15-a-industria]]   Origem: [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]] · [[sem-fogo-nem-lava]]
+[[15-a-industria]] · a lição [[../aprendizados/o-escritor-e-quem-chama]] (os chamadores do `ObrasDaIndustria.estado`)   Origem: [[nada-com-cara-de-padrao]] · [[arte-texturas-e-modelos]] · [[sem-fogo-nem-lava]]

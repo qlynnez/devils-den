@@ -7,7 +7,7 @@ cobre: lições transferíveis, uma regra por arquivo. Leia a coluna "a regra" A
 # Aprendizados
 
 Comece aqui quando a pergunta for "essa ideia já tem resposta?" ou "já tentamos isso?". Leia a
-coluna **a regra** antes de investigar qualquer coisa nova. São **36 lições** hoje.
+coluna **a regra** antes de investigar qualquer coisa nova. São **38 lições** hoje.
 
 Força: **FUNDAMENTAL** decide sozinha (a proposta que a contraria morre ali) · **FORTE** decide
 quase sempre · **ÚTIL** poupa trabalho.
@@ -52,6 +52,8 @@ quase sempre · **ÚTIL** poupa trabalho.
 | [[a-rua-varrida-em-meio-bloco-conta-a-coluna-duas-vezes]] | a rua varrida pela estação e pelo lado contínuos (de meio em meio bloco) visita o mesmo bloco duas vezes: a conta que divide pelo número de colunas (o teto por lado de quarteirão, a cobertura, a cota) guarda o conjunto das colunas vistas, por bloco | FORTE | jogo |
 | [[a-frequencia-por-km-se-mede-na-regiao-inteira]] | a frequência por km de rodovia (com poste, com linha, com fio) se mede em todas as rodovias de uma região de ~24 × 24 km, não só perto das metrópoles (lá o pedaço de metrópole pesa demais); a amostra perto das metrópoles fica para as digitais | FORTE | jogo |
 | [[quem-le-o-desenho-muda-junto]] | o desenho de um prédio é lido por outros mods (os carros das bombas, as pilhas de pneus, os cômodos): mudar o desenho anda a digital deles, com o lugar e o lote intactos; procure quem lê o tipo antes de dizer "o resto igual", e prove com a regra de antes do desenho | FORTE | build |
+| [[o-escritor-e-quem-chama]] | quem escreve um bloco no mundo é quem chama o método que o escreve, não só o `case` dele: antes de dizer "os N escritores" ou "o arquivo é só meu", procure os chamadores do ajudante compartilhado (o `ObrasDaIndustria.estado`, o `Mobiliario.estado`); o que o `case` precisa a mais (a posição, a semente) só chega pelos arquivos deles | ÚTIL | build |
+| [[a-parede-do-piso-nao-e-a-de-cima]] | o que se pendura na parede (o quadro, o relógio, o extintor, o espelho, o varal) confere a parede no bloco onde fica, não a do piso: a janela começa no bloco de cima; no Volume, a peça de trás no y dele; no mundo, a face firme só no mesmo chunk (no vizinho vale a conta) | FORTE | jogo |
 
 Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentação, MCP, tutoriais)
 · **conflito** (mods que brigam entre si) · **jogo** (comportamento dentro do Minecraft).
@@ -98,6 +100,8 @@ Temas: **build** (compilar, empacotar, Java, Gradle) · **fontes** (documentaç�
 | "vou contar as colunas da calçada (da pista) andando pela rua" / "o teto por lado de quarteirão (a cota) passou e não devia" / "varrer a rua de meio em meio bloco" | [[a-rua-varrida-em-meio-bloco-conta-a-coluna-duas-vezes]] |
 | "a cobertura bate no teste mas não no mapa" / "quantos km de rodovia têm X?" / "a amostra do RodoviasDeAntesTest serve para medir?" / "o alvo por km saiu fora" | [[a-frequencia-por-km-se-mede-na-regiao-inteira]] |
 | "mudei só o desenho do prédio, por que a digital do outro mod mudou?" / "o plano diz que a digital fica igual" / "quais digitais um desenho novo muda?" | [[quem-le-o-desenho-muda-junto]] |
+| "quem põe este bloco no mundo?" / "troquei o bloco e as bases (o aterro) mudaram junto" / "o mapa de conflitos diz que o arquivo é só meu" / "o método não tem a posição" | [[o-escritor-e-quem-chama]] |
+| "vou pendurar algo na parede (o quadro, o relógio, o extintor, o espelho, a TV)" / "o enfeite de parede ficou no ar, na frente da janela" / "o cômodo diz que a célula encosta na parede" / "o varal vai de parede a parede" | [[a-parede-do-piso-nao-e-a-de-cima]] |
 | "o MCP mostrou este código, vou usar" | [[mcp-devolve-a-versao-mais-nova]] e [[yarn-nao-e-mojmap]] |
 
 Outros acervos: [[../arquitetura/00-mapa]] · [[../modpack/00-catalogo]] · [[../lore/00-canone]]

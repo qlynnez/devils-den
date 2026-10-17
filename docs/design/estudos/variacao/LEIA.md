@@ -75,7 +75,13 @@ decoração parte 2, pente fino com a autoauditoria), com uma revisão por frent
 - **O portão do orçamento** (depois da I1, `plano.md` §12): o gasto real da fase 0 e da onda 1 contra os 8,5 M previstos (2,2 + 6,3); o que
   sobra até 14 M vira o teto das frentes da onda 2.
 - **A base da onda 2** (o hash do 2R): o ramo `variacao/reserva-onda2` (o commit "Reserva da atualização de variação, onda 2", 17/10/2026, sobre a onda 1 integrada `2ed3d10a`): o worktree de cada frente da onda 2 sai dele.
-- **A onda 2** (2G, 2D, 2P em paralelo; os merges 2G → 2D → 2P; a 2A; a I2): não começou.
+- **A onda 2** (2G, 2D, 2P em paralelo; os merges 2G → 2D → 2P; a 2A; a I2): **feita e integrada** (17/10/2026) no ramo
+  `variacao/integracao-onda2`, que sai do main `90f9258` (a onda 1 com as pranchas): os merges na ordem, sem conflito (2G `70b4fde`, 2D
+  `02bd107`, 2P `42e351a`; os JSON pelo gerador, iguais) e a costura (a posição nas cinco chamadas do `ObrasDaIndustria.estado` das bases,
+  do aterro sanitário e da energia, com as digitais delas iguais; o andar de cima do sobrado do posto como a casa do dono no `Interiores`;
+  a `DIGITAL_DAS_RECEITAS` refeita com a prova da regra de antes do posto; as lições da 2G e da 2D no índice; o registro do plano §9 e
+  §10; os docs). **Faltam as fotos** (os roteiros `variacao-vidro`, `variacao-decoracao2` e `variacao-pente-fino`, cada um no seu mundo
+  novo, e o `variacao-onda2.txt` da integração), as pranchas e o fast-forward do main (o integrador).
 
 ## O custo previsto (o `plano.md` §12)
 

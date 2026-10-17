@@ -106,7 +106,7 @@ public final class ObrasDaEnergia {
 				}
 				for (int i = 0; i < coluna.length; i += 2) {
 					int codigo = coluna[i + 1] & 0xFFFF;
-					level.setBlock(pos.set(x, c.y0() + coluna[i], z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c), 2);
+					level.setBlock(pos.set(x, c.y0() + coluna[i], z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c, x, c.y0() + coluna[i], z), 2);
 					fez = true;
 				}
 			}
@@ -141,7 +141,7 @@ public final class ObrasDaEnergia {
 							level.setBlock(pos.set(x, y, z), BlocosRuinas.CONCRETO.defaultBlockState(), 2);
 						}
 					}
-					level.setBlock(pos.set(x, y0 + coluna[i] + desloca, z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c), 2);
+					level.setBlock(pos.set(x, y0 + coluna[i] + desloca, z), ObrasDaIndustria.estado(Obra.material(codigo), Obra.dir(codigo), Obra.extra(codigo), c, x, y0 + coluna[i] + desloca, z), 2);
 				}
 				fez = true;
 			}

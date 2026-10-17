@@ -994,6 +994,8 @@ apoio) com o prefixo da família (`coleta_`, `aterro_`, `energia_`, `vidraca_`);
 | `Ambiente` (decoração) | 2D | no fim: `DIRETORIA`, `AREA_DE_SERVICO`; reservados: `SALA_DE_REUNIAO`, `CONSULTORIO`, `CENTRO_CIRURGICO`, `ESPERA`, `ALOJAMENTO`, `ADMINISTRACAO`, `REVISTA`, `PARLATORIO` |
 | `Peca`, `Predio.Tipo` (Ruínas) | ninguém | nenhuma entrada nesta atualização (os sítios novos são obras, não prédios). Se for preciso, pede-se ao integrador, e a linha do `Ambiente.POR_NOME` (`Ambiente.java:102`) vai no mesmo commit (o `InterioresTest.java:428` reprova o tipo sem linha) |
 | `Carga.Tipo`, `PontosDeColeta.Tipo`, o estágio do `VidroQuebravel` | o dono da classe | novos |
+| `Estabelecimentos.Arranjo` (Ruínas) | 2P | novo (registrado na integração da onda 2, 17/10/2026): `CLASSICO`, `DE_LADO`, `LOJA_NA_FRENTE`, `DUAS_COBERTURAS`, `CAMINHONEIRO`, `PEQUENO`, `INTEGRADO`, `SOBRADO`; o `CLASSICO` é o desenho de antes, sorteio a sorteio, e o `naRegraDeAntes` (só as provas) põe todo posto nele |
+| `Interiores.Emprestimo`, `Interiores.Cena` (decoração) | 2D | novos (registrados na integração da onda 2): `LUMINARIA_DE_TETO`, `VARAL`, `MALA`; `SALA_SAQUEADA` (a única cena do corte 2) |
 
 ### 9.3 As classes e os pacotes novos
 
@@ -1011,8 +1013,14 @@ apoio) com o prefixo da família (`coleta_`, `aterro_`, `energia_`, `vidraca_`);
   `_carga_no_carro.py`.
 - **2G:** Ruínas `bloco/VidroQuebravel`, `cidade/QuebraDoVidro`, `cidade/VidroNaConstrucao`; testes `QuebraDoVidroTest`, `VidroNaConstrucaoTest`; dev
   `IrNoVidro`; lab `gera_vidro.py`. (O método `Estabelecimentos.vidraca` tem o mesmo nome do bloco novo: só confunde, não colide.)
-- **2D:** decoração `bloco/BlocoMovelComVariante`.
+- **2D:** decoração `bloco/BlocoMovelComVariante`. Registrados na integração da onda 2 (17/10/2026), os nomes que a frente criou fora da
+  tabela: no `Interiores`, os records `Emprestado` e `Mobiliado`, os enums `Emprestimo` e `Cena` (9.2), a classe do pacote `Sala` (o cômodo
+  do pós-passe), o `deAntes(Predio, Volume)` (as receitas, antes do pós-passe: o que a digital das receitas lê) e o `mobiliado(Predio, Volume)`
+  (com o pós-passe); no `Mobiliar`, o `mobiliadoDoPredio(Rodovias, Planta, Predio)`; as texturas `folhas_soltas` e `resma` (com os `_gasto`)
+  da decoração; o argumento `MOVEL` do `/dd decoracao ir` (9.5).
 - **2P:** dev o pacote `variedade` (`Caminhadas`, `Assinaturas`, `Fonte`, `Fontes`, `Medicao`, `Relatorio`), `ComandosVariedade`; teste `VariedadeTest`.
+  Registrados na integração da onda 2: o enum `Estabelecimentos.Arranjo` das Ruínas (9.2) e o `Estabelecimentos.naRegraDeAntes`; os
+  subcomandos `/dd variedade postos` e `/dd variedade posto` (9.5); a constante `VariacoesTest.DIGITAL_DOS_CHUNKS_COM_OS_POSTOS` (seção 10).
 - **2A:** dev o pacote `variedade.fontes` (as oito) e o teste `SaisTest`.
 
 ### 9.4 Os sais e os canais
@@ -1052,8 +1060,8 @@ Cada tabela de canais nova tem o teste "os canais não se repetem e nenhum é de
 | 1E | `/dd energia ir subestacao\|torre\|vao\|poste\|linha INDICE VISTA DIST ALT`, `/dd energia contar RAIO` | `variacao-energia.txt` | `teste_var_energia` |
 | I1 | — | `variacao-onda1.txt` | `teste_var_onda1` |
 | 2G | `/dd vidro ir ESTAGIO INDICE VISTA DIST ALT`, `/dd vidro contar RAIO`, `/dd vidro golpe X Y Z` | `variacao-vidro.txt` | `teste_var_vidro` |
-| 2D | (os de hoje do `/dd decoracao`, com os ambientes novos) | `variacao-decoracao2.txt` | `teste_var_decoracao2` |
-| 2P | `/dd variedade [caminhadas] [km]`, `/dd variedade circulo [raio]` | `variacao-pente-fino.txt` | `teste_var_pente_fino` |
+| 2D | (os de hoje do `/dd decoracao`, com os ambientes novos `diretoria` e `sala_saqueada`), `/dd decoracao vitrine parte2` e o argumento opcional `MOVEL` do `/dd decoracao ir AMBIENTE INDICE MOVEL` (a câmera de perto do móvel novo; registrados na integração da onda 2) | `variacao-decoracao2.txt` | `teste_var_decoracao2` |
+| 2P | `/dd variedade [caminhadas] [km]`, `/dd variedade circulo [raio]`, `/dd variedade postos RAIO`, `/dd variedade posto ARRANJO INDICE VISTA DIST ALT` (os dois últimos registrados na integração da onda 2) | `variacao-pente-fino.txt` | `teste_var_pente_fino` |
 | I2 | — | `variacao-onda2.txt` | `teste_var_onda2` |
 
 A semente de todos é 20261003 (a de sempre). Uma rodada repetida depois de um conserto usa o mundo com sufixo (`teste_var_lixo_b`), nunca o
@@ -1095,6 +1103,9 @@ Legenda: **=** fica igual; **M** muda de propósito, com a prova do limite; **c*
 | os sítios de antes (as pistas, as quedas, os distritos, as bases, os presídios) | **M** (só a junção do acesso das bases e dos distritos) | = | = (o aterro lê, ninguém o lê) | = | = | = | = |
 | os montes de lixo de hoje (as colunas) | = | = | = (as posições); M (o tipo) | = | = | = | = |
 | os cômodos de hoje (antes do pós-passe) | = | = | = | = | = | = | c (onde o kit da vila muda o prédio) |
+| `InterioresTest.DIGITAL_DAS_RECEITAS` (a decoração; a digital das receitas antes do pós-passe, tirada pela 2D na base `8259b42e`: `0xD4500E78B75EBA7A` em 162.067 móveis, guardada como `DIGITAL_DAS_RECEITAS_DE_ANTES`) | = | = | = | = | = | = (o pós-passe não mexe nas receitas: a prova da 2D) | **c** (na integração, 17/10/2026: os arranjos do posto mudam os cômodos dos postos, e o andar de cima do SOBRADO do posto é a casa do dono; a nova `0xB24015796F1595AB` em 161.327 móveis; a prova: na regra de antes do posto, `Estabelecimentos.naRegraDeAntes`, a conta dá `0xD4500E78B75EBA7A` em 162.067, exata: `naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes`) |
+| `VariacoesTest.DIGITAL_DOS_CHUNKS_COM_OS_POSTOS` (o Carros; os veículos dos chunks com os carros das bombas, que leem o desenho do posto) | = | = | = | = | = | = | **M** (a 2P, 17/10/2026: a nova `0x968B8EF2CDCE0BD8`; na regra de antes do posto, as duas de antes, exatas; registrada na integração da onda 2) |
+| as digitais das obras das bases, do aterro sanitário e da energia | = | = | = | = | = (as cinco chamadas do `ObrasDaIndustria.estado` passam a posição na costura da integração: o vidro é o bloco do mundo, não a conta) | = | = |
 | os bloqueios militares (os lugares, as composições e as peças, menos os sacos dos ninhos dos acostamentos) | = (a digital nova, tirada no main; os sacos dos ninhos mudam de propósito, com a prova: crítica, ponto 5) | = | = | = | = | = | = |
 
 **A regra (o protocolo de [[../expansao/LEIA]], "O hash de antes"):** nunca trocar uma constante para o teste passar sem a prova do limite; a

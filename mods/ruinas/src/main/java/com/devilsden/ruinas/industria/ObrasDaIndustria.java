@@ -200,8 +200,9 @@ public final class ObrasDaIndustria {
 	}
 
 	/**
-	 * O bloco do jogo de um material (o dir e o extra da célula, girados pela colocada). O vidro, sem a posição: o painel de antes (as
-	 * bases e o aterro sanitário chamam este; com a posição, o de cima põe a vidraça).
+	 * O bloco do jogo de um material (o dir e o extra da célula, girados pela colocada). O vidro, sem a posição: o painel de antes (só
+	 * a peça dos bloqueios militares chama este; as bases, o aterro sanitário e a energia passam a posição desde a integração da onda 2,
+	 * 17/10/2026: o vidro delas trinca como o resto).
 	 */
 	public static BlockState estado(Material m, int dir, int extra, Colocada c) {
 		return switch (m) {

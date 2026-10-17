@@ -639,10 +639,17 @@ class InterioresTest {
 	// ===================================================================================== a parte 2 (a frente 2D, 17/10/2026)
 
 	/**
-	 * A DIGITAL dos móveis das RECEITAS de hoje (tirada na base da onda 2, o ramo variacao/reserva-onda2 em 8259b42e, antes da frente 2D, com
+	 * A DIGITAL dos móveis das RECEITAS de antes (tirada na base da onda 2, o ramo variacao/reserva-onda2 em 8259b42e, antes da frente 2D, com
 	 * o Interiores.de de então: 0xD4500E78B75EBA7A em 162.067 móveis): a parte 2 é um pós-passe e os cômodos aprovados não mudam.
 	 */
-	static final long DIGITAL_DAS_RECEITAS = 0xD4500E78B75EBA7AL;
+	static final long DIGITAL_DAS_RECEITAS_DE_ANTES = 0xD4500E78B75EBA7AL;
+	/**
+	 * A DIGITAL das receitas com os oito arranjos do posto (a integração da onda 2, 17/10/2026: a 2P muda o desenho do posto de propósito,
+	 * e o andar de cima do SOBRADO do posto é a casa do dono, a costura no Interiores). A prova do limite: na regra de antes do posto
+	 * (Estabelecimentos.naRegraDeAntes, todo posto no CLASSICO) a conta dá a de antes, exata (naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes).
+	 * Medida na integração: 0xB24015796F1595AB em 161.327 móveis (na regra de antes, 0xD4500E78B75EBA7A em 162.067).
+	 */
+	static final long DIGITAL_DAS_RECEITAS = 0xB24015796F1595ABL;
 
 	/** A amostra das provas da parte 2: os tipos do TIPOS (40 dos grandes, 200 dos outros), com a semente de cada tipo. */
 	private interface PorPredio {
@@ -662,9 +669,25 @@ class InterioresTest {
 
 	@Test
 	void asReceitasDeHojeNaoMudam() {
-		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente
-		long[] h = {0x2D0A_D161_7A15L};
+		// a prova do limite (o plano §6.2 e §10): os móveis antes do pós-passe dão a digital de antes da frente (com os postos de hoje)
 		int[] n = {0};
+		long h = digitalDasReceitas(n);
+		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
+		assertEquals(DIGITAL_DAS_RECEITAS, h, "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
+	}
+
+	@Test
+	void naRegraDeAntesDoPostoAsReceitasSaoAsDeAntes() {
+		// a prova do limite da costura da onda 2: o que mudou nas receitas é só o arranjo do posto (e a casa do dono no sobrado dele)
+		int[] n = {0};
+		long h = com.devilsden.ruinas.cidade.Estabelecimentos.naRegraDeAntes(() -> digitalDasReceitas(n));
+		System.out.println("[InterioresTest] na regra de antes do posto: 0x" + Long.toHexString(h).toUpperCase() + " em " + n[0] + " móveis");
+		assertEquals(DIGITAL_DAS_RECEITAS_DE_ANTES, h, "na regra de antes do posto, as receitas não dão a digital de antes");
+	}
+
+	/** A conta da digital das receitas (os móveis antes do pós-passe) na amostra; 'n' recebe quantos móveis. */
+	private static long digitalDasReceitas(int[] n) {
+		long[] h = {0x2D0A_D161_7A15L};
 		amostra((p, v) -> {
 			for (Interiores.Movel m : Interiores.deAntes(p, v)) {
 				h[0] = com.devilsden.ruinas.povoado.Povoados.mistura(h[0] * 31 + m.x());
@@ -676,8 +699,7 @@ class InterioresTest {
 				n[0]++;
 			}
 		});
-		System.out.println("[InterioresTest] a digital das receitas: 0x" + Long.toHexString(h[0]).toUpperCase() + " em " + n[0] + " móveis");
-		assertEquals(DIGITAL_DAS_RECEITAS, h[0], "as receitas de hoje mudaram (a parte 2 é só o pós-passe)");
+		return h[0];
 	}
 
 	/** As trocas no lugar que o pós-passe pode fazer (o de antes -> o novo, na mesma célula e no mesmo rumo). */
